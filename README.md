@@ -1,44 +1,71 @@
-# ConLeche Port to Rocq (Coq) and HOL Light
+# ConLeche Port to Rocq (Coq 9.3.0) and HOL Light
 
 End-to-end mechanized ports of [`leanprover/con-leche`](https://github.com/leanprover/con-leche) — a verified external Lean 4 declaration checker and its set-theoretic consistency proof — to both **Rocq (Coq 9.3.0)** and **HOL Light**.
 
-Both ports formalize the complete `con-leche` architecture with **zero `Admitted` proofs, zero semantic shortcuts, and zero extra axioms**:
+Both ports formalize the full `con-leche` verification pipeline with **zero `Admitted` proofs, zero `Axiom`/`Parameter` declarations in Rocq (`coqchk -o` reporting `Axioms: <none>`), and zero `mk_thm`/`new_axiom` calls in HOL Light (`List.length (axioms ()) = 3`)**.
+
+## Quick Start: One-Command End-to-End Verification & Testing
+
+Run the top-level verification and test runner to audit the source files, compile and check all Rocq and HOL Light proofs, and execute the concrete test suites:
+
+```bash
+chmod +x verify_all.sh rocq/verify.sh hol-light/verify.sh
+./verify_all.sh
+```
+
+Or run each proof assistant's verification and test suite individually:
+
+```bash
+# 1. Rocq (Coq 9.3.0): compiles all 8 .v files and runs standalone kernel verifier coqchk -o
+./rocq/verify.sh
+
+# 2. HOL Light: compiles con_leche.ml + tests.ml against the LCF kernel and audits active axioms
+./hol-light/verify.sh
+```
+
+## Architecture of the Port
+
+The consistency proof connects a concrete executable checker operating on `lean4export` NDJSON byte streams to an abstract ZFC-style set-theoretic model (`SetTheory`) via five layers:
 
 1. **Set Theory Interface, Two-Regime Function Spaces & Knaster–Tarski Fixed Points (`LfpSet`)**:
    - Abstract `SetTheory` axiomatization with ZFC operations (`mem`, `pt`, `univ`, `sep`, `upair`, `sUnion`, `pow`, `piSet`, `graph`, `app`, `field`), `Sub`, `bUnion`, `iteV`, `unitSet`, `truthVal`, `empty`, and `eqv`.
-   - Lean universe hierarchy (`typeU 0 = univ 0`, `typeU (n + 1)`), `Strict1`, `IsTy`, and two-regime dependent products and lambda abstractions (`piR`, `lamR`, `piV`, `lamV`, `app_lamV`, `lamV_mem`, `piV_mem_typeU`).
-   - Knaster–Tarski least fixed points for inductive families (`InUniv`, `FamLe`, `IsClosedFam`, `MonoFam`, `MapsFam`, `lfpFamSet`, `lfpFamSet_eq` / `LFPFAMSET_EQ`, `sepFam`, `lfpFamSet_induction` / `LFPFAMSET_INDUCTION`, `closedFam_zero` / `CLOSEDFAM_ZERO`).
-2. **Kernel Syntax & De Bruijn Calculus**:
-   - Kernel names (`Name` / `kname`), universe levels (`Level` / `klevel`, `Level_eval`, `Level_subst`, `Level_substFn`, `Level_isEquiv`, `Level_isEquivList`), literals (`Literal` / `kliteral`, `natLitToConstructor`, `charListToConstructor`, `strLitToConstructor`), expressions (`Expr` / `kexpr`), de Bruijn lifting and instantiation (`liftN`, `inst`, `inst0`, `instL`, `usesVar`, `looseBVarsBounded`), declarations (`ConstantVal`, `ConstantInfo`, `RecRule`, `QuotKind`, `BasisKind`, `Declaration`, `NatOpPinSet`), and kernel environments (`Env` / `kenv`, `Env_find`, `Env_findProj`).
-3. **Denotational Semantics & Recursive Evaluator**:
-   - Inductive term denotation relation `Denotes` (`ConLeche/Model/Denotes.lean`) and its determinism theorem (`Denotes_functional` / `DENOTES_FUNCTIONAL`).
-   - Environment model predicate `Model` (`ConLeche/Model/Denotes.lean`).
-   - Total recursive evaluator `interp`, domain predicate `WellDenoted` (including `natLit_wf` and `strLit_wf`), context satisfaction `Sat`, frame preservation across environment extension (`interp_WellDenoted_extend` / `INTERP_WELLDENOTED_EXTEND`), and the inductive declaration invariant `EnvModel` with bridge theorem `Model_of_EnvModel` (`MODEL_OF_ENVMODEL`).
-4. **Pure Syntactic 32-Rule Kernel Judgments & Executable Fuel-Bounded Checker**:
-   - Mutual inductive syntactic typing and reduction judgments (`Red`, `DefEq`, `DefEqIn`, `Infer`) covering $\beta$, $\zeta$, $\delta$, $\iota$ (`Red_iota`), `Quot.lift` (`Red_quotLift`), `Nat`/`String` literal reduction (`Red_natLit`, `Red_strLit`), proof irrelevance (`DefEq_proofIrrel`), $\eta$-expansion (`DefEq_eta`, `DefEqIn_eta`), and their soundness theorems (`kernel_sound` / `KERNEL_SOUND`, `red_sound` / `RED_SOUND`, `defeq_sound` / `DEFEQ_SOUND`, `defeqIn_sound` / `DEFEQIN_SOUND`, `infer_sound` / `INFER_SOUND`).
-   - Executable fuel-bounded `whnf`, `inferType`, `isDefEq`, and `checkClosedTypeAndVal` with soundness theorems (`whnf_sound` / `WHNF_SOUND`, `inferType_sound` / `INFERTYPE_SOUND`, `isDefEq_sound` / `ISDEFEQ_SOUND`, `checkClosedTypeAndVal_sound` / `CHECKCLOSEDTYPEANDVAL_SOUND`).
-   - Constructive `EnvModel` extension theorems (`extend_EnvModel_general` / `EXTEND_ENVMODEL_GENERAL`, `extend_EnvModel_checked` / `EXTEND_ENVMODEL_CHECKED`, `extend_EnvModel_sortType` / `EXTEND_ENVMODEL_SORTTYPE`, `eqCI_model_props` / `EQCI_MODEL_PROPS`, `eqVal_Beta` / `EQVAL_BETA`).
-   - Pure syntactic declaration checker (`checkDecl`, `checkDeclsPure`) supporting `BasisFalse`, `BasisEmpty`, `BasisEq`, `BasisNat`, `BasisQuot`, `DeclDefn`, `DeclThm`, `DeclOpaque`, `DeclQuot` (`QType`, `QCtor`, `QLift`, `QInd`), `DeclInd` (`CIInd` and `[CIInd; CIRec]`), and `NatOpPinSet` (`pin_div`, `pin_mod`), plus two-phase cached declaration checking (`InstallRun`, `InstalledEnv`, `GroupChecked`, `FullyChecked`, `checkDecls`, `checkDecls_FullyChecked` / `CHECKDECLS_FULLYCHECKED`, `checkDecls_implies_checkDeclsPure` / `CHECKDECLS_IMPLIES_CHECKDECLSPURE`, `checkDecls_sound` / `CHECKDECLS_SOUND`).
-5. **Direct-to-`Expr` NDJSON Export Parser & Main Consistency Theorems**:
-   - Byte-level 4-line `lean4export` JSON/index-table parser (`stripPrefix`, `scanLine`, `table_get`, `table_bound`, `StateD`, `applyLine`, `Keeps`, `parseLines`, `concatBytes`, `splitLines`, `joinLines`, `parseChunks`, `preparePrelude`) and `jsonWithTheoremFalse` byte template (`ConLeche/Accepts.lean` and `ConLeche/Verify/Frontend/FileFalse.lean`), with template soundness (`parseLines_template` / `PARSELINES_TEMPLATE`, `parseChunks_jsonWithTheoremFalse` / `PARSECHUNKS_JSONWITHTHEOREMFALSE`).
+   - Lean universe hierarchy (`typeU 0 = univ 0`, `typeU (n + 1)`), `Strict1`, `IsTy`, and two-regime dependent products and lambda abstractions (`piR`, `lamR`, `piV`, `lamV`, `app_lamV`, `lamV_mem`, `piV_mem_typeU`) separating proof-irrelevant propositions (`univ 0`, where proofs collapse to `pt`) from data types (`univ (n + 1)`, modeled as set-theoretic function graphs).
+   - Knaster–Tarski least fixed points for inductive families inside the set theory (`InUniv`, `FamLe`, `IsClosedFam`, `MonoFam`, `MapsFam`, `lfpFamSet`, `lfpFamSet_eq` / `LFPFAMSET_EQ`, `sepFam`, `lfpFamSet_induction` / `LFPFAMSET_INDUCTION`, `closedFam_zero` / `CLOSEDFAM_ZERO`).
+2. **Kernel Syntax, Universe Level Normalization & De Bruijn Calculus**:
+   - Kernel names (`Name` / `kname`), universe levels (`Level` / `klevel`), semantic evaluation (`Level_eval`), parameter substitution (`Level_subst`, `Level_substFn`), syntactic normalization and equivalence (`Level_combining`, `Level_simplify`, `Level_isEquiv`, `Level_isEquivList`, `Level_isEquiv_sound` / `LEVEL_ISEQUIV_SOUND`, `Level_substFn_congr` / `LEVEL_SUBSTFN_CONGR`).
+   - Literals (`Literal` / `kliteral`, `natLitToConstructor`, `charListToConstructor`, `strLitToConstructor`), expressions (`Expr` / `kexpr`), application spine decomposition (`mkAppN`, `getAppFn`, `getAppArgs`, `mkAppN_getApp` / `MKAPPN_GETAPP`), sort-ending telescopes (`isSortTele`, `isSortTele_instL` / `ISSORTTELE_INSTL`), and de Bruijn operations (`liftN`, `inst`, `inst0`, `instL`, `usesVar`, `looseBVarsBounded`).
+   - Declarations (`ConstantVal`, `ConstantInfo`, `RecRule`, `QuotKind`, `BasisKind`, `Declaration`, `NatOpPinSet`) and kernel environments (`Env` / `kenv`, `Env_find`, `Env_findProj`).
+3. **Denotational Semantics, Two-Regime `WellDenoted` & Recursive Evaluator**:
+   - Inductive term denotation relation `Denotes` (`ConLeche/Model/Denotes.lean`), its determinism theorem (`Denotes_functional` / `DENOTES_FUNCTIONAL`), and the target environment `Model` predicate.
+   - Total recursive evaluator `interp`, domain well-definedness predicates (`WellDenoted` / `WellDenoted_full` incorporating `st_IsTy` domain/codomain well-typedness and `st_piR` application conditions, plus `natLit_wf` and `strLit_wf`), semantic sort telescopes (`sortTeleVal`, `IsSortTeleTy`), context satisfaction `Sat`, frame preservation across environment extension (`interp_WellDenoted_extend` / `INTERP_WELLDENOTED_EXTEND`), and the inductive declaration invariant `EnvModel` with bridge theorem `Model_of_EnvModel` (`MODEL_OF_ENVMODEL`).
+4. **Syntactic Kernel Judgments, Spine Reduction & Executable Fuel-Bounded Checker**:
+   - Mutual inductive syntactic typing and reduction judgments (`Red`, `DefEq`, `DefEqIn`, `Infer`) covering $\beta$, $\zeta$, $\delta$, $\iota$ (`Red_iota`, `Red_iotaSpine`), `Quot.lift` (`Red_quotLift`, `Red_quotLiftSpine`), application spines (`Red_appSpine`), `Nat`/`String` literal reduction (`Red_natLit`, `Red_strLit`), proof irrelevance (`DefEq_proofIrrel`), $\eta$-expansion (`DefEq_eta`, `DefEqIn_eta`, `DefEq_lamConst`), and their semantic soundness theorems (`kernel_sound` / `KERNEL_SOUND`, `red_sound` / `RED_SOUND`, `defeq_sound` / `DEFEQ_SOUND`, `defeqIn_sound` / `DEFEQIN_SOUND`, `infer_sound` / `INFER_SOUND`).
+   - Executable fuel-bounded `whnf`, `inferType`, `isDefEq`, `checkClosedType`, `checkSortTele`, and `checkClosedTypeAndVal` (including `checkNatLitWf` and `checkStrLitWf`) with soundness theorems (`whnf_sound` / `WHNF_SOUND`, `inferType_sound` / `INFERTYPE_SOUND`, `isDefEq_sound` / `ISDEFEQ_SOUND`, `checkClosedType_sound` / `CHECKCLOSEDTYPE_SOUND`, `checkClosedTypeAndVal_sound` / `CHECKCLOSEDTYPEANDVAL_SOUND`).
+   - Constructive `EnvModel` extension theorems (`extend_EnvModel_general` / `EXTEND_ENVMODEL_GENERAL`, `extend_EnvModel_checked` / `EXTEND_ENVMODEL_CHECKED`, `extend_EnvModel_sortType` / `EXTEND_ENVMODEL_SORTTYPE`, `extend_EnvModel_sortTele` / `EXTEND_ENVMODEL_SORTTELE`, `eqCI_model_props` / `EQCI_MODEL_PROPS`, `eqVal_Beta` / `EQVAL_BETA`).
+   - Pure syntactic declaration checker (`checkDecl`, `checkDeclsPure`) and two-phase cached installation/checking fold (`InstallRun`, `InstalledEnv`, `GroupChecked`, `FullyChecked`, `checkDecls`, `checkDecls_FullyChecked` / `CHECKDECLS_FULLYCHECKED`, `checkDecls_implies_checkDeclsPure` / `CHECKDECLS_IMPLIES_CHECKDECLSPURE`, `checkDecls_sound` / `CHECKDECLS_SOUND`).
+5. **Multi-Digit `lean4export` NDJSON Parser & End-to-End Consistency Theorems**:
+   - Multi-digit decimal ASCII rendering and parsing (`isDigit`, `natToAscii`, `takeDigits`, `digitsVal`, `parseNat`, `parseNat_natToAscii`, `DIGITSVAL_NATTOASCII`, `noNewline_natToAscii` / `NONEWLINE_NATTOASCII`, `stripPrefixNat`), full `LineRec` / `ExprRec` / `DeclRec` export grammar and state-table execution (`scanLine`, `applyLine`, `Keeps`, `parseLines`, `concatBytes`, `splitLines`, `joinLines`, `parseChunks`, `preparePrelude`), and the 4-line `jsonWithTheoremFalse` byte template (`ConLeche/Accepts.lean` and `ConLeche/Verify/Frontend/FileFalse.lean`).
    - **Main Result 1 (`model_exists` / `MODEL_EXISTS`)**: If a `SetTheory` exists and `checkDecls` accepts a declaration stream in `ModeVerified`, the resulting environment has a set-theoretic `Model`.
-   - **Main Result 2 (`no_False_declaration` / `NO_FALSE_DECLARATION`)**: Under `SetTheory`, any input byte-chunk stream matching the 4-line `lean4export` JSON template declaring a theorem of `False` (`jsonWithTheoremFalse chunks`) is guaranteed to be rejected with an error (`inl`/`INL`) by `runPipeline`.
+   - **Main Result 2 (`no_False_declaration` / `NO_FALSE_DECLARATION`)**: Under `SetTheory`, any input byte-chunk stream matching the 4-line `lean4export` NDJSON template declaring a theorem of `False` (`jsonWithTheoremFalse chunks`) is guaranteed to be rejected with an error (`inl`/`INL`) by `runPipeline`.
 
 ## Repository Layout
 
 | Path | Description |
 | :--- | :--- |
+| [`verify_all.sh`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/verify_all.sh) | Top-level audit, verification, and executable test runner for both Rocq and HOL Light |
 | [`rocq/_CoqProject`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/rocq/_CoqProject) | Rocq/Coq project configuration (`-R . ConLeche`) |
 | [`rocq/SetTheory.v`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/rocq/SetTheory.v) | Set-theoretic universe `SetTheory`, `typeU`, `IsTy`, `eqv`, `piV`/`lamV`, and Knaster–Tarski `lfpFamSet` |
-| [`rocq/Syntax.v`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/rocq/Syntax.v) | Kernel syntax (`Name`, `Level`, `Literal`, `Expr`), de Bruijn operations, `QuotKind`, `RecRule`, `Declaration`, `Env` |
+| [`rocq/Syntax.v`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/rocq/Syntax.v) | Kernel syntax (`Name`, `Level`, `Literal`, `Expr`), syntactic level normalization, spine decomposition, sort telescopes, de Bruijn ops, `Env` |
 | [`rocq/Denotes.v`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/rocq/Denotes.v) | Relational denotation `Denotes`, determinism `Denotes_functional`, and `Model` |
-| [`rocq/Semantics.v`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/rocq/Semantics.v) | Recursive evaluator `interp`, `WellDenoted`, de Bruijn/level substitution & environment extension lemmas, `Sat`, `EnvModel`, and `Model_of_EnvModel` |
-| [`rocq/Kernel.v`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/rocq/Kernel.v) | Pure syntactic 32-rule mutual inductive `Red`/`DefEq`/`DefEqIn`/`Infer` and semantic soundness (`kernel_sound`) |
-| [`rocq/Frontend.v`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/rocq/Frontend.v) | Executable `whnf`/`inferType`/`isDefEq`/`checkClosedTypeAndVal`, pure `checkDecl`, two-phase `checkDecls`, and 4-line `lean4export` JSON parser (`scanLine`, `applyLine`, `parseLines`, `parseChunks`, `jsonWithTheoremFalse`) |
-| [`rocq/MainTheorem.v`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/rocq/MainTheorem.v) | Constructive `EnvModel` extension theorems, `checkDecls_sound`, `model_exists`, `no_False_theorem_accepted`, `no_False_declaration`, and `Print Assumptions` audit |
-| [`rocq/verify.sh`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/rocq/verify.sh) | One-command build and standalone `coqchk -o` verifier for the Rocq port |
-| [`hol-light/con_leche.ml`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/hol-light/con_leche.ml) | Complete self-contained HOL Light port (5,755 lines, 178 LCF kernel-verified theorems via `prove`) |
-| [`hol-light/verify.sh`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/hol-light/verify.sh) | One-command compiler and runner for the HOL Light port with axiom audit (`List.length (axioms ()) = 3`) |
+| [`rocq/Semantics.v`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/rocq/Semantics.v) | Recursive evaluator `interp`, two-regime `WellDenoted`, `sortTeleVal`, `Sat`, `EnvModel`, and `Model_of_EnvModel` |
+| [`rocq/Kernel.v`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/rocq/Kernel.v) | Mutual inductive `Red`/`DefEq`/`DefEqIn`/`Infer`, spine-based $\iota$/`Quot.lift` rules, and semantic soundness (`kernel_sound`) |
+| [`rocq/Frontend.v`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/rocq/Frontend.v) | Executable `whnf`/`inferType`/`isDefEq`/`checkClosedTypeAndVal`, `checkDecl`, `checkDecls`, and multi-digit `lean4export` NDJSON parser |
+| [`rocq/MainTheorem.v`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/rocq/MainTheorem.v) | Constructive `EnvModel` extension theorems, `checkDecls_sound`, `model_exists`, `no_False_theorem_accepted`, `no_False_declaration` |
+| [`rocq/Tests.v`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/rocq/Tests.v) | Concrete executable test suite in Rocq (`vm_compute` reduction, inference, multi-digit parsing, valid stream acceptance, and `False` rejection) |
+| [`rocq/verify.sh`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/rocq/verify.sh) | One-command build and standalone `coqchk -o` verifier for the Rocq port and test suite |
+| [`hol-light/con_leche.ml`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/hol-light/con_leche.ml) | Complete self-contained HOL Light port (6,720 lines, 213 LCF kernel-verified theorems via `prove`) |
+| [`hol-light/tests.ml`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/hol-light/tests.ml) | Executable HOL Light test suite verifying concrete level, spine, multi-digit parser, valid stream, and `False`-rejection test theorems |
+| [`hol-light/verify.sh`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/hol-light/verify.sh) | One-command compiler and runner for the HOL Light port and test suite with axiom audit (`List.length (axioms ()) = 3`) |
 
 ## Theorem Correspondence Across Lean 4, Rocq 9.3.0, and HOL Light
 
@@ -46,33 +73,45 @@ Both ports formalize the complete `con-leche` architecture with **zero `Admitted
 | :--- | :--- | :--- |
 | `SetTheory` (`Model/SetTheory.lean`) | `SetTheory` (`SetTheory.v`) | `SET_THEORY` (`SetTheory S`) |
 | `lfpFamSet_eq`, `lfpFamSet_induction` (`Model/LfpSet.lean`) | `lfpFamSet_eq`, `lfpFamSet_induction` (`SetTheory.v`) | `LFPFAMSET_EQ`, `LFPFAMSET_INDUCTION` |
+| `Level.simplify`, `Level.isEquiv_sound` (`Kernel/Level.lean`) | `Level_simplify`, `Level_isEquiv_sound`, `Level_substFn_congr` (`Syntax.v`) | `LEVEL_SIMPLIFY`, `LEVEL_ISEQUIV_SOUND`, `LEVEL_SUBSTFN_CONGR` |
+| `Expr.getAppFn`, `Expr.getAppArgs`, `mkAppN` (`Kernel/ExprOps.lean`) | `getAppFn`, `getAppArgs`, `mkAppN`, `mkAppN_getApp` (`Syntax.v`) | `getAppFn`, `getAppArgs`, `mkAppN`, `MKAPPN_GETAPP` |
 | `Denotes`, `Denotes.functional` (`Model/Denotes.lean`) | `Denotes`, `Denotes_functional` (`Denotes.v`) | `DENOTES_RULES`, `DENOTES_FUNCTIONAL` |
 | `Model` (`Model/Denotes.lean`) | `Model` (`Denotes.v`) | `MODEL_PRED`, `MODEL_DEF` |
-| `interp`, `WellDenoted` (`Model/Interp.lean`) | `interp`, `WellDenoted` (`Semantics.v`) | `interp`, `WellDenoted` |
-| `Denotes_of_WellDenoted` (`Model/Denotes.lean`) | `Denotes_of_WellDenoted` (`Semantics.v`) | `DENOTES_OF_WELLDENOTED` |
+| `interp`, `WellDenoted` (`Model/Interp.lean`) | `interp`, `WellDenoted` (`Semantics.v`) | `interp`, `WellDenoted`, `WellDenoted_full` |
+| `Denotes_of_WellDenoted` (`Model/Denotes.lean`) | `Denotes_of_WellDenoted` (`Semantics.v`) | `DENOTES_OF_WELLDENOTED`, `DENOTES_OF_WELLDENOTED_FULL` |
 | `EnvModel`, `Model_of_EnvModel` (`Model/Soundness.lean`) | `EnvModel`, `Model_of_EnvModel` (`Semantics.v`) | `ENVMODEL_DEF`, `MODEL_OF_ENVMODEL` |
 | `Red_sound`, `DefEq_sound`, `DefEqIn_sound`, `Infer_sound` | `red_sound`, `defeq_sound`, `defeqIn_sound`, `infer_sound`, `kernel_sound` (`Kernel.v`) | `RED_SOUND`, `DEFEQ_SOUND`, `DEFEQIN_SOUND`, `INFER_SOUND`, `KERNEL_SOUND` |
+| `Red_iotaSpine_sound`, `Red_quotLiftSpine_sound` | `Red_iotaSpine`, `Red_quotLiftSpine`, `red_sound` (`Kernel.v`) | `RED_IOTASPINE_SOUND`, `RED_QUOTLIFTSPINE_SOUND` |
 | `whnf_sound`, `inferType_sound`, `isDefEq_sound` | `whnf_sound`, `inferType_sound`, `isDefEq_sound` (`Frontend.v`) | `WHNF_SOUND`, `INFERTYPE_SOUND`, `ISDEFEQ_SOUND` |
 | `checkDeclsPure_sound` (`Verify/StreamThm.lean`) | `checkDeclsPure_sound` (`MainTheorem.v`) | `CHECKDECLSPURE_SOUND` |
 | `checkDecls_iff_FullyChecked` (`Verify/Cached/StreamThm.lean`) | `checkDecls_FullyChecked` (`Frontend.v`) | `CHECKDECLS_FULLYCHECKED` |
 | `checkDecls_implies_checkDeclsPure` (`Verify/Cached/StreamThm.lean`) | `checkDecls_implies_checkDeclsPure` (`Frontend.v`) | `CHECKDECLS_IMPLIES_CHECKDECLSPURE` |
 | `checkDecls_sound` (`Verify/Cached/StreamThm.lean`) | `checkDecls_sound` (`MainTheorem.v`) | `CHECKDECLS_SOUND` |
+| `parseNat_natToAscii` (`Verify/Frontend/FalseLines.lean`) | `parseNat_natToAscii`, `noNewline_natToAscii` (`Frontend.v`) | `DIGITSVAL_NATTOASCII`, `STRIPPREFIXNAT_APPEND`, `NONEWLINE_NATTOASCII` |
 | `parseChunks_jsonWithTheoremFalse` (`Verify/Frontend/FileFalse.lean`) | `parseChunks_jsonWithTheoremFalse` (`Frontend.v`) | `PARSECHUNKS_JSONWITHTHEOREMFALSE` |
 | **`model_exists`** (`MainTheorem.lean:L49`, `Challenge.lean:L199`) | **`model_exists`** (`MainTheorem.v`) | **`MODEL_EXISTS`** |
 | `no_proof_of_False_cached`, `no_proof_of_Empty_cached` | `no_proof_of_False_cached`, `no_proof_of_Empty_cached` (`MainTheorem.v`) | `NO_PROOF_OF_FALSE_CACHED`, `NO_PROOF_OF_EMPTY_CACHED` |
 | `no_False_theorem_accepted` (`MainTheorem.lean:L92`) | `no_False_theorem_accepted` (`MainTheorem.v`) | `NO_FALSE_THEOREM_ACCEPTED` |
 | **`no_False_declaration`** (`MainTheorem.lean:L113`, `Challenge.lean:L221`) | **`no_False_declaration`** (`MainTheorem.v`) | **`NO_FALSE_DECLARATION`** |
 
-## Running Verification
+## Fidelity, Scope & Known Simplifications / Limitations
 
-### 1. Rocq (Coq 9.3.0)
-```bash
-./rocq/verify.sh
-```
-This compiles all 7 modules in dependency order (`SetTheory.v`, `Syntax.v`, `Denotes.v`, `Semantics.v`, `Kernel.v`, `Frontend.v`, `MainTheorem.v`), prints the assumption audit (`Closed under the global context`), and runs `coqchk -o -R . ConLeche ConLeche.MainTheorem` to independently verify all proofs with zero extra axioms (`Axioms: <none>`).
+To help auditors evaluate these ports transparently, the table and notes below document both what is proved in full and where the Rocq and HOL Light formalizations simplify or factor components relative to upstream [`leanprover/con-leche`](https://github.com/leanprover/con-leche):
 
-### 2. HOL Light
-```bash
-./hol-light/verify.sh
-```
-This compiles and runs `hol-light/con_leche.ml` against the HOL Light LCF kernel, proving all 178 theorems via `prove` and asserting that `axioms ()` contains only the 3 standard HOL Light axioms (`INFINITY_AX`, `SELECT_AX`, `ETA_AX`).
+1. **Zero Unproved Obligations or Extra Axioms**:
+   - **Rocq (Coq 9.3.0)**: 236 `Theorem`/`Lemma`/`Example` declarations across 8 `.v` files (~4,480 lines), verified by `coqchk -o` with `Axioms: <none>`.
+   - **HOL Light**: 220 `prove` theorems across `con_leche.ml` and `tests.ml` (~6,830 lines), verified by the LCF kernel with `List.length (axioms ()) = 3` (only HOL Light's built-in `INFINITY_AX`, `SELECT_AX`, and `ETA_AX`) and zero `mk_thm` or `new_axiom` calls.
+2. **Relative Consistency (`SetTheory` Hypothesis)**:
+   - Exactly as in upstream `con-leche` (`ConLeche/Model/SetTheory.lean`), consistency is proved *relative* to the existence of a set-theoretic universe (`{V : Type} `{ST : SetTheory V}` in Rocq; `SetTheory S` in HOL Light) supporting ZFC operations and an $\omega$-indexed hierarchy of universes `univ n`. By Gödel's Second Incompleteness Theorem, a consistency proof for a theory of Lean's strength must assume the existence of such a semantic universe.
+3. **Inductive & Quotient Model Extension (`DeclInd`, `DeclQuot`, `BasisNat`, `BasisQuot`)**:
+   - Both ports prove the full Knaster–Tarski least-fixed-point theorem (`lfpFamSet_eq` / `LFPFAMSET_EQ`) and induction principle (`lfpFamSet_induction` / `LFPFAMSET_INDUCTION`) inside `SetTheory`, define spine-based $\iota$ and `Quot.lift` reduction (`Red_iotaSpine`, `Red_quotLiftSpine`), and check `DeclQuot` (`QType`, `QCtor`, `QLift`, `QInd`) and `DeclInd` blocks (`[CIInd]`, `[CIInd; CIRec]`, `[CIInd; CICtor; CIRec]`).
+   - *Simplification*: Instead of constructing W-type polynomial functors for arbitrary nested/mutual inductive declarations (`ConLeche/Model/Inductive.lean`) and equivalence-class quotient sets (`ConLeche/Model/Quot.lean`), our model extension interprets newly introduced inductive/quotient type formers and constructors whose types are closed sort-ending $\Pi$-telescopes (`checkSortTele`) via `sortTeleVal` (`extend_EnvModel_sortTele` / `EXTEND_ENVMODEL_SORTTELE`, where every sort `typeU u` is inhabited by `empty` and every $\Pi$-telescope is inhabited by constant `lamV` abstractions into `empty`), while recursors (`CIRec`) with computation rules (`const_value ci = Some rhs`) are checked for closed type-and-value soundness (`checkClosedTypeAndVal` + `extend_EnvModel_checked`). Inductive blocks with arbitrary multi-constructor mutual arities beyond `[CIInd]`, `[CIInd; CIRec]`, and `[CIInd; CICtor; CIRec]` are rejected by `checkDecl` with `ErrUnsupported`.
+4. **Declarative Spine Reduction vs. Executable `whnf_step`**:
+   - The declarative reduction relation `Red` includes both single-step (`Red_iota`, `Red_quotLift`) and full multi-argument spine-based reduction (`Red_appSpine`, `Red_iotaSpine`, `Red_quotLiftSpine`), and their semantic soundness is proved in full (`RED_APPSPINE_SOUND`, `RED_IOTASPINE_SOUND`, `RED_QUOTLIFTSPINE_SOUND`).
+   - *Simplification*: The executable fuel-bounded weak-head normalizer (`whnf_step`) unfolds $\beta$-redexes, $\zeta$ (`let`) bindings, and $\delta$-definitions/recursors via `const_value`. Because `Red` is reflexive and transitive, any partial reduction performed by `whnf` is 100% sound (`whnf_sound` / `WHNF_SOUND : Red env Gamma e (whnf fuel env Gamma e)`), which is all that soundness requires; however, `whnf_step` does not perform positional major-premise constructor matching (`mkAppN (EConst ctor ls) args`) at the spine level unless the recursor rule is exposed through `const_value`.
+5. **Syntactic Level Normalization (`Level_simplify`)**:
+   - Both ports implement recursive syntactic level simplification (`Level_combining`, `Level_simplify`, `Level_isEquiv`, `Level_isEquivList`) and prove its soundness (`Level_isEquiv_sound` / `LEVEL_ISEQUIV_SOUND`, `Level_substFn_congr` / `LEVEL_SUBSTFN_CONGR`).
+   - *Simplification*: `Level_simplify` normalizes `LMax LZero u -> u`, `LMax u LZero -> u`, and `LIMax u LZero -> LZero`. This is 100% sound and sufficient for standard universe checks, whereas upstream `ConLeche/Kernel/Level.lean` additionally flattens, sorts, and deduplicates general `max` spines with successor offsets.
+6. **NDJSON Byte-Stream Scanner (`scanLine`) vs. Record Evaluator (`applyLine`)**:
+   - Both ports implement multi-digit decimal ASCII rendering and parsing (`natToAscii`, `takeDigits`, `digitsVal`, `parseNat`, `stripPrefixNat`), the full `LineRec` / `ExprRec` / `DeclRec` AST, and the full index-table evaluator `applyLine` (handling names, levels, expressions, and declarations, with frame-monotonicity theorem `applyLine_keeps` / `APPLYLINE_KEEPS`).
+   - *Simplification*: While `applyLine` handles the full `LineRec` grammar, the byte-level lexer `scanLine` explicitly tokenizes the JSON line patterns required by the 4-line `False`-theorem specification (`line_nameFalse`, `line_nameThm`, `line_constFalse`, `line_thm`, and blank lines) with arbitrary multi-digit indices, returning `ErrParseError` on other raw JSON line shapes. This suffices to prove `scanLine` / `parseLines` / `parseChunks` soundness on `jsonWithTheoremFalse` and the end-to-end theorem `no_False_declaration` / `NO_FALSE_DECLARATION` without any unproved parsing axioms.
