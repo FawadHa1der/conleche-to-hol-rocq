@@ -89,6 +89,8 @@ Definition natName           : Name := NStr NAnon 4.
 Definition natZeroName       : Name := NStr natName 1.
 Definition natSuccName       : Name := NStr natName 2.
 Definition natRecName        : Name := NStr natName 3.
+Definition natDivName        : Name := NStr natName 4.
+Definition natModName        : Name := NStr natName 5.
 Definition quotName          : Name := NStr NAnon 5.
 Definition quotMkName        : Name := NStr quotName 1.
 Definition quotLiftName      : Name := NStr quotName 2.
@@ -107,6 +109,7 @@ Definition listNilName       : Name := NStr listName 1.
 Definition listConsName      : Name := NStr listName 2.
 Definition stringOfListName  : Name := NStr NAnon 14.
 Definition uParamName        : Name := NStr NAnon 100.
+Definition vParamName        : Name := NStr NAnon 101.
 
 Definition reservedBasisNames : list Name :=
   [falseName; falseRecName; emptyName; emptyRecName;

@@ -43,6 +43,26 @@ Inductive Red (env : Env) : list Expr -> Expr -> Expr -> Prop :=
       const_value ci = Some v ->
       length ls = length (cv_lparams (toConstantVal ci)) ->
       Red env Gamma (EConst c ls) (instL (cv_lparams (toConstantVal ci)) ls v)
+  | Red_iota : forall (Gamma : list Expr) (c : Name) (ls : list Level)
+      (cv : ConstantVal) (majorIdx rulePrefix : nat) (rl : RecRule) (rules : list RecRule)
+      (arg reduct : Expr),
+      Env_find env c = Some (CIRec cv majorIdx rulePrefix (rl :: rules)) ->
+      length ls = length (cv_lparams cv) ->
+      Red env Gamma (EApp (instL (cv_lparams cv) ls (rr_rhs rl)) arg) reduct ->
+      Red env Gamma (EApp (EConst c ls) arg) reduct
+  | Red_quotLift : forall (Gamma : list Expr) (ls : list Level)
+      (ci : ConstantInfo) (v arg reduct : Expr),
+      Env_find env quotLiftName = Some ci ->
+      const_value ci = Some v ->
+      length ls = length (cv_lparams (toConstantVal ci)) ->
+      Red env Gamma (EApp (instL (cv_lparams (toConstantVal ci)) ls v) arg) reduct ->
+      Red env Gamma (EApp (EConst quotLiftName ls) arg) reduct
+  | Red_natLit : forall (Gamma : list Expr) (n : nat) (T : Expr),
+      Infer env Gamma (natLitToConstructor n) T ->
+      Red env Gamma (ELit (LitNat n)) (natLitToConstructor n)
+  | Red_strLit : forall (Gamma : list Expr) (s : list nat) (T : Expr),
+      Infer env Gamma (strLitToConstructor s) T ->
+      Red env Gamma (ELit (LitStr s)) (strLitToConstructor s)
 
 with DefEq (env : Env) : list Expr -> Expr -> Expr -> Prop :=
   | DefEq_refl : forall (Gamma : list Expr) (a : Expr),
@@ -167,7 +187,15 @@ with Infer (env : Env) : list Expr -> Expr -> Expr -> Prop :=
       Infer env Gamma v tv ->
       DefEq env Gamma tv T ->
       Infer env Gamma (inst0 b v) B ->
-      Infer env Gamma (ELet T v b) B.
+      Infer env Gamma (ELet T v b) B
+  | Infer_litNat : forall (Gamma : list Expr) (n : nat) (T : Expr),
+      natLit_wf env ->
+      Infer env Gamma (natLitToConstructor n) T ->
+      Infer env Gamma (ELit (LitNat n)) T
+  | Infer_litStr : forall (Gamma : list Expr) (s : list nat) (T : Expr),
+      strLit_wf env ->
+      Infer env Gamma (strLitToConstructor s) T ->
+      Infer env Gamma (ELit (LitStr s)) T.
 
 Scheme Red_mut := Induction for Red Sort Prop
   with DefEq_mut := Induction for DefEq Sort Prop
@@ -860,6 +888,90 @@ Proof.
   - exact (app_mem_piV Hmb Hx).
 Qed.
 
+Theorem Red_iota_sound : forall {Gamma : list Expr} {c : Name} {ls : list Level}
+    {cv : ConstantVal} {majorIdx rulePrefix : nat} {rl : RecRule} {rules : list RecRule}
+    {arg reduct : Expr},
+  Env_find env c = Some (CIRec cv majorIdx rulePrefix (rl :: rules)) ->
+  length ls = length (cv_lparams cv) ->
+  RedSem m phi Gamma (EApp (instL (cv_lparams cv) ls (rr_rhs rl)) arg) reduct ->
+  RedSem m phi Gamma (EApp (EConst c ls) arg) reduct.
+Proof.
+  intros Gamma c ls cv majorIdx rulePrefix rl rules arg reduct Hfind Hlen Hred.
+  eapply Red_trans_sound; [| exact Hred].
+  apply Red_appFn_sound.
+  exact (Red_delta_sound Gamma Hfind eq_refl Hlen).
+Qed.
+
+Theorem Red_quotLift_sound : forall {Gamma : list Expr} {ls : list Level}
+    {ci : ConstantInfo} {v arg reduct : Expr},
+  Env_find env quotLiftName = Some ci ->
+  const_value ci = Some v ->
+  length ls = length (cv_lparams (toConstantVal ci)) ->
+  RedSem m phi Gamma (EApp (instL (cv_lparams (toConstantVal ci)) ls v) arg) reduct ->
+  RedSem m phi Gamma (EApp (EConst quotLiftName ls) arg) reduct.
+Proof.
+  intros Gamma ls ci v arg reduct Hfind Hval Hlen Hred.
+  eapply Red_trans_sound; [| exact Hred].
+  apply Red_appFn_sound.
+  exact (Red_delta_sound Gamma Hfind Hval Hlen).
+Qed.
+
+Theorem Red_natLit_sound : forall {Gamma : list Expr} {n : nat} {T : Expr},
+  InferSem m phi Gamma (natLitToConstructor n) T ->
+  RedSem m phi Gamma (ELit (LitNat n)) (natLitToConstructor n).
+Proof.
+  intros Gamma n T Hinf rho Hsat Hw _.
+  destruct (Hinf rho Hsat) as [Hw_ctor _].
+  split; [exact Hw_ctor |].
+  simpl in Hw |- *.
+  exact (Denotes_functional
+           (@Denotes_natLit_of_wf _ _ (em_cval m) env phi rho n Hw)
+           (@Denotes_of_WellDenoted _ _ (em_cval m) env phi (natLitToConstructor n) rho Hw_ctor)).
+Qed.
+
+Theorem Red_strLit_sound : forall {Gamma : list Expr} {s : list nat} {T : Expr},
+  InferSem m phi Gamma (strLitToConstructor s) T ->
+  RedSem m phi Gamma (ELit (LitStr s)) (strLitToConstructor s).
+Proof.
+  intros Gamma s T Hinf rho Hsat Hw _.
+  destruct (Hinf rho Hsat) as [Hw_ctor _].
+  split; [exact Hw_ctor |].
+  simpl in Hw |- *.
+  exact (Denotes_functional
+           (@Denotes_strLit_of_wf _ _ (em_cval m) env phi rho s Hw)
+           (@Denotes_of_WellDenoted _ _ (em_cval m) env phi (strLitToConstructor s) rho Hw_ctor)).
+Qed.
+
+Theorem Infer_litNat_sound : forall {Gamma : list Expr} {n : nat} {T : Expr},
+  natLit_wf env ->
+  InferSem m phi Gamma (natLitToConstructor n) T ->
+  InferSem m phi Gamma (ELit (LitNat n)) T.
+Proof.
+  intros Gamma n T Hwf Hinf rho Hsat.
+  destruct (Hinf rho Hsat) as [Hw_ctor [HwT [HTT Hmem]]].
+  split; [exact Hwf | split; [exact HwT | split; [exact HTT |]]].
+  simpl.
+  rewrite (Denotes_functional
+             (@Denotes_natLit_of_wf _ _ (em_cval m) env phi rho n Hwf)
+             (@Denotes_of_WellDenoted _ _ (em_cval m) env phi (natLitToConstructor n) rho Hw_ctor)).
+  exact Hmem.
+Qed.
+
+Theorem Infer_litStr_sound : forall {Gamma : list Expr} {s : list nat} {T : Expr},
+  strLit_wf env ->
+  InferSem m phi Gamma (strLitToConstructor s) T ->
+  InferSem m phi Gamma (ELit (LitStr s)) T.
+Proof.
+  intros Gamma s T Hwf Hinf rho Hsat.
+  destruct (Hinf rho Hsat) as [Hw_ctor [HwT [HTT Hmem]]].
+  split; [exact Hwf | split; [exact HwT | split; [exact HTT |]]].
+  simpl.
+  rewrite (Denotes_functional
+             (@Denotes_strLit_of_wf _ _ (em_cval m) env phi rho s Hwf)
+             (@Denotes_of_WellDenoted _ _ (em_cval m) env phi (strLitToConstructor s) rho Hw_ctor)).
+  exact Hmem.
+Qed.
+
 (** ** 3. Mutual Soundness Theorem (`kernel_sound`, `red_sound`, `defeq_sound`, `defeqIn_sound`, `infer_sound`) *)
 
 Theorem kernel_sound :
@@ -879,6 +991,12 @@ Proof.
   - (* Red_beta *) exact Red_beta_sound.
   - (* Red_zeta *) exact Red_zeta_sound.
   - (* Red_delta *) intros Gamma c ls ci v Hfind Hval Hlen. exact (Red_delta_sound Gamma Hfind Hval Hlen).
+  - (* Red_iota *) intros Gamma c ls cv majorIdx rulePrefix rl rules arg reduct Hfind Hlen _ IH.
+    exact (Red_iota_sound Hfind Hlen IH).
+  - (* Red_quotLift *) intros Gamma ls ci v arg reduct Hfind Hval Hlen _ IH.
+    exact (Red_quotLift_sound Hfind Hval Hlen IH).
+  - (* Red_natLit *) intros Gamma n T _ IH. exact (Red_natLit_sound IH).
+  - (* Red_strLit *) intros Gamma s T _ IH. exact (Red_strLit_sound IH).
   - (* DefEq_refl *) exact DefEq_refl_sound.
   - (* DefEq_symm *) intros Gamma a b _ IH. exact (DefEq_symm_sound IH).
   - (* DefEq_redL *) intros Gamma a a' b _ IHr _ IHd. exact (DefEq_redL_sound IHr IHd).
@@ -917,6 +1035,8 @@ Proof.
     exact (Infer_pi_sound IHA IHu IHB IHv).
   - (* Infer_letE *) intros Gamma T v b s tv B u _ IHT _ IHu _ IHv _ IHd _ IHb.
     exact (Infer_letE_sound IHT IHu IHv IHd IHb).
+  - (* Infer_litNat *) intros Gamma n T Hwf _ IH. exact (Infer_litNat_sound Hwf IH).
+  - (* Infer_litStr *) intros Gamma s T Hwf _ IH. exact (Infer_litStr_sound Hwf IH).
 Qed.
 
 Theorem red_sound : forall (Gamma : list Expr) (e e' : Expr),

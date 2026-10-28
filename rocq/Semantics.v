@@ -724,6 +724,7 @@ Qed.
 Definition const_value (ci : ConstantInfo) : option Expr :=
   match ci with
   | CIDefn _ v _ => Some v
+  | CIRec _ _ _ (rl :: _) => Some (rr_rhs rl)
   | _ => None
   end.
 

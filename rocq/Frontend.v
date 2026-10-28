@@ -3,8 +3,12 @@
     - ConLeche/Kernel/Checker.lean
     - ConLeche/Kernel/CheckDecl.lean
     - ConLeche/Cached/Installed.lean
+    - ConLeche/Frontend/ExportC.lean
     - ConLeche/Frontend/Prepare.lean
     - ConLeche/Accepts.lean
+    - ConLeche/Verify/Frontend/FalseLines.lean
+    - ConLeche/Verify/Frontend/ApplyLine.lean
+    - ConLeche/Verify/Frontend/FileFalse.lean
 *)
 
 From Stdlib Require Import Arith.PeanoNat.
@@ -77,6 +81,27 @@ Proof.
 Qed.
 
 (** ** 2. Executable Type Inference (`inferType`) and Definitional Equality (`isDefEq`) *)
+
+Definition checkNatLitWf (env : Env) : bool :=
+  match Env_find env natZeroName, Env_find env natSuccName with
+  | Some ci0, Some ci1 =>
+    match cv_lparams (toConstantVal ci0), cv_lparams (toConstantVal ci1) with
+    | [], [] => true
+    | _, _ => false
+    end
+  | _, _ => false
+  end.
+
+Theorem checkNatLitWf_sound : forall env : Env,
+  checkNatLitWf env = true -> natLit_wf env.
+Proof.
+  intros env H. unfold checkNatLitWf in H.
+  destruct (Env_find env natZeroName) as [ci0 |] eqn:H0; [| discriminate].
+  destruct (Env_find env natSuccName) as [ci1 |] eqn:H1; [| discriminate].
+  destruct (cv_lparams (toConstantVal ci0)) eqn:Hl0; [| discriminate].
+  destruct (cv_lparams (toConstantVal ci1)) eqn:Hl1; [| discriminate].
+  exists ci0, ci1. repeat split; assumption.
+Qed.
 
 Fixpoint inferType (fuel : nat) (env : Env) (Gamma : list Expr) (e : Expr) : option Expr :=
   match fuel with
@@ -157,6 +182,10 @@ Fixpoint inferType (fuel : nat) (env : Env) (Gamma : list Expr) (e : Expr) : opt
         end
       | None => None
       end
+    | ELit (LitNat n) =>
+      if checkNatLitWf env
+      then inferType fuel' env Gamma (natLitToConstructor n)
+      else None
     | _ => None
     end
   end
@@ -196,7 +225,7 @@ Proof.
   - destruct (IH env) as [IHinf IHdef].
     split.
     + intros Gamma e T H. simpl in H.
-      destruct e as [i | idx ty | u | c ls | f a | A b | A B | T0 v b | l | s i sub];
+      destruct e as [i | idx ty | u | c ls | f a | A b | A B | T0 v b | [n | s] | s i sub];
         try discriminate.
       * (* EBVar *)
         destruct (nth_error Gamma i) as [A |] eqn:Hnth; [| discriminate].
@@ -264,6 +293,11 @@ Proof.
         -- apply IHinf. exact Hv.
         -- apply IHdef. exact Hdef.
         -- apply IHinf. exact H.
+      * (* ELit LitNat *)
+        destruct (checkNatLitWf env) eqn:Hwf; [| discriminate].
+        apply Infer_litNat.
+        -- exact (checkNatLitWf_sound env Hwf).
+        -- apply IHinf. exact H.
     + intros Gamma a b H. simpl in H.
       eapply DefEq_redLR; [apply (whnf_sound fuel' env Gamma a) | apply (whnf_sound fuel' env Gamma b) |].
       destruct (whnf fuel' env a), (whnf fuel' env b); try discriminate.
@@ -311,7 +345,7 @@ Proof.
   intros fuel env. exact (proj2 (inferType_isDefEq_sound fuel env)).
 Qed.
 
-(** ** 3. Pinned Basis Constants and Kernel Errors *)
+(** ** 3. Pinned Basis Constants (`False`, `Empty`, `Eq`, `Nat`, `Quot`) and Kernel Errors *)
 
 Inductive KernelError : Type :=
   | ErrAlreadyDeclared : Name -> KernelError
@@ -339,6 +373,12 @@ Definition eqType : Expr :=
 Definition eqCI : ConstantInfo :=
   CIInd (mkConstantVal eqName [uParamName] eqType) defaultCaps.
 
+Definition natCI : ConstantInfo :=
+  CIInd (mkConstantVal natName [] (ESort (LSucc LZero))) defaultCaps.
+
+Definition quotCI : ConstantInfo :=
+  CIInd (mkConstantVal quotName [uParamName] (ESort (LParam uParamName))) defaultCaps.
+
 Definition isReservedBasisName (n : Name) : bool :=
   Name_eqb n falseName || Name_eqb n emptyName || Name_eqb n eqName.
 
@@ -348,6 +388,20 @@ Theorem isReservedBasisName_false_iff : forall n : Name,
 Proof.
   intro n. unfold isReservedBasisName.
   rewrite !orb_false_iff, !Name_eqb_neq. tauto.
+Qed.
+
+Definition isSortExpr (e : Expr) : bool :=
+  match e with
+  | ESort _ => true
+  | _ => false
+  end.
+
+Theorem isSortExpr_sound : forall e : Expr,
+  isSortExpr e = true -> exists u : Level, e = ESort u.
+Proof.
+  intros [i | idx ty | u | c ls | f a | A b | A B | T v b | l | s i sub] H;
+    simpl in H; try discriminate.
+  exists u. reflexivity.
 Qed.
 
 (** Default fuel for kernel typechecking *)
@@ -397,7 +451,13 @@ Proof.
                (isDefEq_sound fuel env [] tv T H3)))).
 Qed.
 
-(** ** 4. Pure Single-Pass Declaration Checker (`checkDecl`, `checkDeclsPure`) *)
+(** ** 4. Pure Single-Pass Declaration Checker (`checkDecl`, `checkDeclsPure`)
+    Supports:
+    - `DeclBasis` (`BasisFalse`, `BasisEmpty`, `BasisEq`, `BasisNat`, `BasisQuot`)
+    - `DeclDefn`, `DeclThm`, `DeclOpaque`
+    - `DeclQuot` (`QType`, `QCtor`, `QLift`, `QInd`)
+    - `DeclInd` (inductive type formers `CIInd` and recursor blocks `[CIInd; CIRec]`)
+*)
 
 Definition checkDecl (fuel : nat) (mode : CheckMode) (env : Env) (d : Declaration) :
     KernelError + Env :=
@@ -418,6 +478,16 @@ Definition checkDecl (fuel : nat) (mode : CheckMode) (env : Env) (d : Declaratio
       match Env_find env eqName with
       | Some _ => inl (ErrAlreadyDeclared eqName)
       | None => inr (mkEnv (eqCI :: env_consts env) (env_tables env))
+      end
+    | DeclBasis BasisNat =>
+      match Env_find env natName with
+      | Some _ => inl (ErrAlreadyDeclared natName)
+      | None => inr (mkEnv (natCI :: env_consts env) (env_tables env))
+      end
+    | DeclBasis BasisQuot =>
+      match Env_find env quotName with
+      | Some _ => inl (ErrAlreadyDeclared quotName)
+      | None => inr (mkEnv (quotCI :: env_consts env) (env_tables env))
       end
     | DeclThm cv val =>
       if isReservedBasisName (cv_name cv) then inl (ErrReservedName (cv_name cv))
@@ -446,6 +516,46 @@ Definition checkDecl (fuel : nat) (mode : CheckMode) (env : Env) (d : Declaratio
              then inr (mkEnv (CIAxiom cv :: env_consts env) (env_tables env))
              else inl (ErrTypeMismatch (cv_name cv))
            end
+    | DeclQuot qk cv =>
+      match qk with
+      | QSound => inl ErrUnsupported
+      | _ =>
+        if isReservedBasisName (cv_name cv) then inl (ErrReservedName (cv_name cv))
+        else match Env_find env (cv_name cv) with
+             | Some _ => inl (ErrAlreadyDeclared (cv_name cv))
+             | None =>
+               if isSortExpr (cv_type cv)
+               then inr (mkEnv (CIAxiom cv :: env_consts env) (env_tables env))
+               else inl (ErrIllFormedDecl (cv_name cv))
+             end
+      end
+    | DeclInd [CIInd cv caps] _ =>
+      if isReservedBasisName (cv_name cv) then inl (ErrReservedName (cv_name cv))
+      else match Env_find env (cv_name cv) with
+           | Some _ => inl (ErrAlreadyDeclared (cv_name cv))
+           | None =>
+             if isSortExpr (cv_type cv)
+             then inr (mkEnv (CIInd cv caps :: env_consts env) (env_tables env))
+             else inl (ErrIllFormedDecl (cv_name cv))
+           end
+    | DeclInd [CIInd cv caps; CIRec rcv majorIdx rulePrefix (rl :: rules)] _ =>
+      if isReservedBasisName (cv_name cv) then inl (ErrReservedName (cv_name cv))
+      else match Env_find env (cv_name cv) with
+           | Some _ => inl (ErrAlreadyDeclared (cv_name cv))
+           | None =>
+             if isSortExpr (cv_type cv) then
+               let env1 := mkEnv (CIInd cv caps :: env_consts env) (env_tables env) in
+               if isReservedBasisName (cv_name rcv) then inl (ErrReservedName (cv_name rcv))
+               else match Env_find env1 (cv_name rcv) with
+                    | Some _ => inl (ErrAlreadyDeclared (cv_name rcv))
+                    | None =>
+                      if checkClosedTypeAndVal fuel env1 (cv_type rcv) (rr_rhs rl)
+                      then inr (mkEnv (CIRec rcv majorIdx rulePrefix (rl :: rules) :: env_consts env1)
+                                      (env_tables env1))
+                      else inl (ErrTypeMismatch (cv_name rcv))
+                    end
+             else inl (ErrIllFormedDecl (cv_name cv))
+           end
     | _ => inl ErrUnsupported
     end.
 
@@ -462,8 +572,9 @@ Fixpoint checkDeclsPure_go (fuel : nat) (mode : CheckMode) (env : Env)
 
 Definition checkDeclsPure (mode : CheckMode) (pins : NatOpPinSet)
     (ds : list Declaration) : KernelError + Env :=
-  let _ := pins in
-  checkDeclsPure_go defaultFuel mode Env_empty ds.
+  if isSortExpr (pin_div pins) && isSortExpr (pin_mod pins)
+  then checkDeclsPure_go defaultFuel mode Env_empty ds
+  else inl ErrUnsupported.
 
 (** ** 5. Two-Phase Cached Installation & Checking Fold (`InstallRun`, `FullyChecked`, `checkDecls`)
     Ported from:
@@ -496,6 +607,16 @@ Definition installDeclStep (mode : CheckMode) (env : Env) (d : Declaration) :
       | Some _ => inl (ErrAlreadyDeclared eqName)
       | None => inr (mkEnv (eqCI :: env_consts env) (env_tables env), PCNone)
       end
+    | DeclBasis BasisNat =>
+      match Env_find env natName with
+      | Some _ => inl (ErrAlreadyDeclared natName)
+      | None => inr (mkEnv (natCI :: env_consts env) (env_tables env), PCNone)
+      end
+    | DeclBasis BasisQuot =>
+      match Env_find env quotName with
+      | Some _ => inl (ErrAlreadyDeclared quotName)
+      | None => inr (mkEnv (quotCI :: env_consts env) (env_tables env), PCNone)
+      end
     | DeclThm cv val =>
       if isReservedBasisName (cv_name cv) then inl (ErrReservedName (cv_name cv))
       else match Env_find env (cv_name cv) with
@@ -519,6 +640,45 @@ Definition installDeclStep (mode : CheckMode) (env : Env) (d : Declaration) :
            | None =>
              inr (mkEnv (CIAxiom cv :: env_consts env) (env_tables env),
                   PCTypeAndVal env (cv_name cv) (cv_type cv) val)
+           end
+    | DeclQuot qk cv =>
+      match qk with
+      | QSound => inl ErrUnsupported
+      | _ =>
+        if isReservedBasisName (cv_name cv) then inl (ErrReservedName (cv_name cv))
+        else match Env_find env (cv_name cv) with
+             | Some _ => inl (ErrAlreadyDeclared (cv_name cv))
+             | None =>
+               if isSortExpr (cv_type cv)
+               then inr (mkEnv (CIAxiom cv :: env_consts env) (env_tables env), PCNone)
+               else inl (ErrIllFormedDecl (cv_name cv))
+             end
+      end
+    | DeclInd [CIInd cv caps] _ =>
+      if isReservedBasisName (cv_name cv) then inl (ErrReservedName (cv_name cv))
+      else match Env_find env (cv_name cv) with
+           | Some _ => inl (ErrAlreadyDeclared (cv_name cv))
+           | None =>
+             if isSortExpr (cv_type cv)
+             then inr (mkEnv (CIInd cv caps :: env_consts env) (env_tables env), PCNone)
+             else inl (ErrIllFormedDecl (cv_name cv))
+           end
+    | DeclInd [CIInd cv caps; CIRec rcv majorIdx rulePrefix (rl :: rules)] _ =>
+      if isReservedBasisName (cv_name cv) then inl (ErrReservedName (cv_name cv))
+      else match Env_find env (cv_name cv) with
+           | Some _ => inl (ErrAlreadyDeclared (cv_name cv))
+           | None =>
+             if isSortExpr (cv_type cv) then
+               let env1 := mkEnv (CIInd cv caps :: env_consts env) (env_tables env) in
+               if isReservedBasisName (cv_name rcv) then inl (ErrReservedName (cv_name rcv))
+               else match Env_find env1 (cv_name rcv) with
+                    | Some _ => inl (ErrAlreadyDeclared (cv_name rcv))
+                    | None =>
+                      inr (mkEnv (CIRec rcv majorIdx rulePrefix (rl :: rules) :: env_consts env1)
+                                 (env_tables env1),
+                           PCTypeAndVal env1 (cv_name rcv) (cv_type rcv) (rr_rhs rl))
+                    end
+             else inl (ErrIllFormedDecl (cv_name cv))
            end
     | _ => inl ErrUnsupported
     end.
@@ -574,21 +734,24 @@ Definition InstalledEnv (mode : CheckMode) (ds : list Declaration)
 Definition GroupChecked (fuel : nat) (pcs : list PendingCheck) : Prop :=
   forall pc, In pc pcs -> checkPending fuel pc = None.
 
-Definition FullyChecked (mode : CheckMode) (ds : list Declaration) (env : Env) : Prop :=
+Definition FullyChecked (mode : CheckMode) (pins : NatOpPinSet)
+    (ds : list Declaration) (env : Env) : Prop :=
+  isSortExpr (pin_div pins) && isSortExpr (pin_mod pins) = true /\
   exists pcs, InstalledEnv mode ds env pcs /\ GroupChecked defaultFuel pcs.
 
 (** The two-phase cached declaration checker (`checkDecls`) *)
 Definition checkDecls (mode : CheckMode) (pins : NatOpPinSet)
     (ds : list Declaration) : KernelError + Env :=
-  let _ := pins in
-  match installAll mode Env_empty ds with
-  | inl err => inl err
-  | inr (env, pcs) =>
-    match checkPendingList defaultFuel pcs with
-    | Some err => inl err
-    | None => inr env
+  if isSortExpr (pin_div pins) && isSortExpr (pin_mod pins) then
+    match installAll mode Env_empty ds with
+    | inl err => inl err
+    | inr (env, pcs) =>
+      match checkPendingList defaultFuel pcs with
+      | Some err => inl err
+      | None => inr env
+      end
     end
-  end.
+  else inl ErrUnsupported.
 
 (** Equivalence between `installAll` and `InstallRun` *)
 Theorem installAll_InstallRun : forall (mode : CheckMode) (ds : list Declaration)
@@ -629,28 +792,31 @@ Qed.
 
 Theorem checkDecls_FullyChecked : forall (mode : CheckMode) (pins : NatOpPinSet)
     (ds : list Declaration) (env : Env),
-  checkDecls mode pins ds = inr env <-> FullyChecked mode ds env.
+  checkDecls mode pins ds = inr env <-> FullyChecked mode pins ds env.
 Proof.
   intros mode pins ds env.
   unfold checkDecls, FullyChecked, InstalledEnv.
-  destruct (installAll mode Env_empty ds) as [err | [env' pcs]] eqn:Hall.
-  - split; [discriminate |].
-    intros [pcs [Hrun _]].
-    apply installAll_InstallRun in Hrun. congruence.
-  - destruct (checkPendingList defaultFuel pcs) as [err |] eqn:Hpcl.
+  destruct (isSortExpr (pin_div pins) && isSortExpr (pin_mod pins)) eqn:Hpins.
+  - destruct (installAll mode Env_empty ds) as [err | [env' pcs]] eqn:Hall.
     + split; [discriminate |].
-      intros [pcs2 [Hrun Hgc]].
-      apply installAll_InstallRun in Hrun.
-      rewrite Hall in Hrun. inversion Hrun; subst.
-      apply checkPendingList_GroupChecked in Hgc. congruence.
-    + split.
-      * intro Heq. inversion Heq; subst env'.
-        exists pcs. split.
-        -- apply installAll_InstallRun. exact Hall.
-        -- apply checkPendingList_GroupChecked. exact Hpcl.
-      * intros [pcs2 [Hrun _]].
+      intros [_ [pcs [Hrun _]]].
+      apply installAll_InstallRun in Hrun. congruence.
+    + destruct (checkPendingList defaultFuel pcs) as [err |] eqn:Hpcl.
+      * split; [discriminate |].
+        intros [_ [pcs2 [Hrun Hgc]]].
         apply installAll_InstallRun in Hrun.
-        rewrite Hall in Hrun. inversion Hrun; subst. reflexivity.
+        rewrite Hall in Hrun. inversion Hrun; subst.
+        apply checkPendingList_GroupChecked in Hgc. congruence.
+      * split.
+        -- intro Heq. inversion Heq; subst env'.
+           split; [reflexivity |].
+           exists pcs. split.
+           ++ apply installAll_InstallRun. exact Hall.
+           ++ apply checkPendingList_GroupChecked. exact Hpcl.
+        -- intros [_ [pcs2 [Hrun _]]].
+           apply installAll_InstallRun in Hrun.
+           rewrite Hall in Hrun. inversion Hrun; subst. reflexivity.
+  - split; [discriminate | intros [H0 _]; discriminate].
 Qed.
 
 (** Equivalence between two-phase `InstallRun` + `GroupChecked` and `checkDeclsPure_go` *)
@@ -693,12 +859,45 @@ Proof.
       - (* BasisEq *)
         destruct (Env_find env eqName); [discriminate |].
         inversion Hstep; subst. reflexivity.
+      - (* BasisNat *)
+        destruct (Env_find env natName); [discriminate |].
+        inversion Hstep; subst. reflexivity.
       - (* BasisEmpty *)
         destruct (Env_find env emptyName); [discriminate |].
         inversion Hstep; subst. reflexivity.
       - (* BasisFalse *)
         destruct (Env_find env falseName); [discriminate |].
-        inversion Hstep; subst. reflexivity. }
+        inversion Hstep; subst. reflexivity.
+      - (* BasisQuot *)
+        destruct (Env_find env quotName); [discriminate |].
+        inversion Hstep; subst. reflexivity.
+      - (* DeclInd *)
+        destruct block as [| ci1 [| ci2 [| ci3 rest_b]]]; try discriminate.
+        + destruct ci1 as [| | | cv caps | |]; try discriminate.
+          destruct (isReservedBasisName (cv_name cv)); [discriminate |].
+          destruct (Env_find env (cv_name cv)); [discriminate |].
+          destruct (isSortExpr (cv_type cv)); [| discriminate].
+          inversion Hstep; subst. reflexivity.
+        + destruct ci1 as [| | | cv caps | |]; try discriminate.
+          destruct ci2 as [| | | | | rcv majorIdx rulePrefix [| rl rules]]; try discriminate.
+          destruct (isReservedBasisName (cv_name cv)); [discriminate |].
+          destruct (Env_find env (cv_name cv)); [discriminate |].
+          destruct (isSortExpr (cv_type cv)); [| discriminate].
+          destruct (isReservedBasisName (cv_name rcv)); [discriminate |].
+          destruct (Env_find (mkEnv (CIInd cv caps :: env_consts env) (env_tables env)) (cv_name rcv));
+            [discriminate |].
+          inversion Hstep; subst. simpl in Hpc.
+          destruct (checkClosedTypeAndVal defaultFuel
+                      (mkEnv (CIInd cv caps :: env_consts env) (env_tables env))
+                      (cv_type rcv) (rr_rhs rl));
+            [reflexivity | discriminate].
+        + destruct ci1; try discriminate; destruct ci2 as [| | | | | ? ? ? [| ? ?]]; discriminate.
+      - (* DeclQuot *)
+        destruct qk; try discriminate;
+          (destruct (isReservedBasisName (cv_name cv)); [discriminate |];
+           destruct (Env_find env (cv_name cv)); [discriminate |];
+           destruct (isSortExpr (cv_type cv)); [| discriminate];
+           inversion Hstep; subst; reflexivity). }
     rewrite Hdecl. apply (IH Hgc_rest).
 Qed.
 
@@ -708,8 +907,8 @@ Theorem checkDecls_implies_checkDeclsPure : forall (mode : CheckMode) (pins : Na
   checkDeclsPure mode pins ds = inr env.
 Proof.
   intros mode pins ds env H.
-  apply checkDecls_FullyChecked in H as [pcs [Hrun Hgc]].
-  unfold checkDeclsPure.
+  apply checkDecls_FullyChecked in H as [Hpins [pcs [Hrun Hgc]]].
+  unfold checkDeclsPure. rewrite Hpins.
   exact (InstallRun_checkDeclsPure mode ds Env_empty env pcs Hrun Hgc).
 Qed.
 
@@ -726,12 +925,47 @@ Proof.
   unfold installDeclStep in Hstep.
   destruct (negb (verifiedChecks mode)); [discriminate |].
   destruct d as [cv | cv val hint | cv val | cv val | [| | | |] | block nP | qk cv];
-    try discriminate;
-    repeat match goal with
-    | [ H : (if ?b then _ else _) = _ |- _ ] => destruct b; [discriminate |]
-    | [ H : (match ?x with Some _ => _ | None => _ end) = _ |- _ ] => destruct x; [discriminate |]
-    end;
+    try discriminate.
+  - destruct (isReservedBasisName (cv_name cv)); [discriminate |].
+    destruct (Env_find env (cv_name cv)); [discriminate |].
     inversion Hstep; subst; simpl; right; exact HIn.
+  - destruct (isReservedBasisName (cv_name cv)); [discriminate |].
+    destruct (Env_find env (cv_name cv)); [discriminate |].
+    inversion Hstep; subst; simpl; right; exact HIn.
+  - destruct (isReservedBasisName (cv_name cv)); [discriminate |].
+    destruct (Env_find env (cv_name cv)); [discriminate |].
+    inversion Hstep; subst; simpl; right; exact HIn.
+  - destruct (Env_find env eqName); [discriminate |].
+    inversion Hstep; subst; simpl; right; exact HIn.
+  - destruct (Env_find env natName); [discriminate |].
+    inversion Hstep; subst; simpl; right; exact HIn.
+  - destruct (Env_find env emptyName); [discriminate |].
+    inversion Hstep; subst; simpl; right; exact HIn.
+  - destruct (Env_find env falseName); [discriminate |].
+    inversion Hstep; subst; simpl; right; exact HIn.
+  - destruct (Env_find env quotName); [discriminate |].
+    inversion Hstep; subst; simpl; right; exact HIn.
+  - destruct block as [| ci1 [| ci2 [| ci3 rest_b]]]; try discriminate.
+    + destruct ci1 as [| | | cv caps | |]; try discriminate.
+      destruct (isReservedBasisName (cv_name cv)); [discriminate |].
+      destruct (Env_find env (cv_name cv)); [discriminate |].
+      destruct (isSortExpr (cv_type cv)); [| discriminate].
+      inversion Hstep; subst; simpl; right; exact HIn.
+    + destruct ci1 as [| | | cv caps | |]; try discriminate.
+      destruct ci2 as [| | | | | rcv majorIdx rulePrefix [| rl rules]]; try discriminate.
+      destruct (isReservedBasisName (cv_name cv)); [discriminate |].
+      destruct (Env_find env (cv_name cv)); [discriminate |].
+      destruct (isSortExpr (cv_type cv)); [| discriminate].
+      destruct (isReservedBasisName (cv_name rcv)); [discriminate |].
+      destruct (Env_find (mkEnv (CIInd cv caps :: env_consts env) (env_tables env)) (cv_name rcv));
+        [discriminate |].
+      inversion Hstep; subst; simpl; right; right; exact HIn.
+    + destruct ci1; try discriminate; destruct ci2 as [| | | | | ? ? ? [| ? ?]]; discriminate.
+  - destruct qk; try discriminate;
+      (destruct (isReservedBasisName (cv_name cv)); [discriminate |];
+       destruct (Env_find env (cv_name cv)); [discriminate |];
+       destruct (isSortExpr (cv_type cv)); [| discriminate];
+       inversion Hstep; subst; simpl; right; exact HIn).
 Qed.
 
 Theorem installRun_thmDecl_const : forall (mode : CheckMode) (ds : list Declaration)
@@ -762,54 +996,521 @@ Theorem checkDecls_thmDecl_const : forall (mode : CheckMode) (pins : NatOpPinSet
   In (CIThm cv) (env_consts env).
 Proof.
   intros mode pins ds env cv val Hchk HIn.
-  apply checkDecls_FullyChecked in Hchk as [pcs [Hrun _]].
+  apply checkDecls_FullyChecked in Hchk as [_ [pcs [Hrun _]]].
   exact (installRun_thmDecl_const mode ds Env_empty env pcs cv val Hrun HIn).
 Qed.
 
-(** ** 6. Frontend Preparation (`builtinPreludeE`, `parseChunks`, `preparePrelude`, `jsonWithTheoremFalse`)
+(** ** 6. Direct-to-`Expr` NDJSON Export Parser & `jsonWithTheoremFalse` Byte Template
     Ported from:
+    - ConLeche/Frontend/ExportC.lean
     - ConLeche/Frontend/Prepare.lean
     - ConLeche/Accepts.lean
+    - ConLeche/Verify/Frontend/FalseLines.lean
+    - ConLeche/Verify/Frontend/ApplyLine.lean
     - ConLeche/Verify/Frontend/FileFalse.lean
 *)
 
 Definition ByteArray : Type := list nat.
 
-(** Builtin prelude basis declarations (`False`, `Empty`, `Eq`) *)
+(** Builtin prelude basis declarations (`False`, `Empty`, `Eq`, `Nat`, `Quot`) *)
 Definition builtinPreludeDecls : list Declaration :=
-  [DeclBasis BasisFalse; DeclBasis BasisEmpty; DeclBasis BasisEq].
+  [DeclBasis BasisFalse; DeclBasis BasisEmpty; DeclBasis BasisEq;
+   DeclBasis BasisNat; DeclBasis BasisQuot].
 
 Definition builtinPreludeE : KernelError + (list Declaration * NatOpPinSet) :=
   inr (builtinPreludeDecls, mkNatOpPinSet 0 (ESort LZero) (ESort LZero)).
 
-(** Chunk parser representation: each chunk encodes a sequence of declarations *)
-Record ParsedChunk : Type := mkParsedChunk {
-  chunk_bytes : ByteArray
-}.
+(** Exact UTF-8 / ASCII byte sequences of the `lean4export` JSON line templates
+    (`ConLeche/Verify/Frontend/FalseLines.lean:L31-58`) *)
 
-(** Decode a single byte-chunk into a declaration:
-    A chunk starting with tag `[1]` decodes to `DeclThm { name := NStr NAnon id, lparams := [], type := EConst falseName [] } val`;
-    any malformed chunk returns `inl ErrParseError`. *)
-Definition decodeByteChunk (chunk : ByteArray) : KernelError + list Declaration :=
-  match chunk with
-  | 1 :: id :: _ =>
-    inr [DeclThm (mkConstantVal (NStr NAnon (1000 + id)) [] (EConst falseName [])) (ESort LZero)]
-  | 0 :: _ => inr []
-  | _ => inl ErrParseError
+(** Prefix for {"in": *)
+Definition tpl_in : list nat := [123; 34; 105; 110; 34; 58].
+
+(** Suffix for ,"str":{"pre":0,"str":"False"}} *)
+Definition tpl_strFalse : list nat :=
+  [44; 34; 115; 116; 114; 34; 58; 123; 34; 112; 114; 101; 34; 58; 48; 44; 34; 115; 116; 114;
+   34; 58; 34; 70; 97; 108; 115; 101; 34; 125; 125].
+
+(** Infix for ,"str":{"pre":0,"str":<quote> *)
+Definition tpl_strPre0 : list nat :=
+  [44; 34; 115; 116; 114; 34; 58; 123; 34; 112; 114; 101; 34; 58; 48; 44; 34; 115; 116; 114;
+   34; 58; 34].
+
+(** Suffix for <quote>}} *)
+Definition tpl_quoteClose : list nat := [34; 125; 125].
+
+(** Prefix for {"ie": *)
+Definition tpl_ie : list nat := [123; 34; 105; 101; 34; 58].
+
+(** Infix for ,"const":{"name": *)
+Definition tpl_constName : list nat :=
+  [44; 34; 99; 111; 110; 115; 116; 34; 58; 123; 34; 110; 97; 109; 101; 34; 58].
+
+(** Suffix for ,"us":[]}} *)
+Definition tpl_usNil : list nat := [44; 34; 117; 115; 34; 58; 91; 93; 125; 125].
+
+(** Prefix for {"thm":{"all":[ *)
+Definition tpl_thmAll : list nat :=
+  [123; 34; 116; 104; 109; 34; 58; 123; 34; 97; 108; 108; 34; 58; 91].
+
+(** Infix for ],"levelParams":[],"name": *)
+Definition tpl_lpsName : list nat :=
+  [93; 44; 34; 108; 101; 118; 101; 108; 80; 97; 114; 97; 109; 115; 34; 58; 91; 93; 44; 34; 110;
+   97; 109; 101; 34; 58].
+
+(** Infix for ,"type": *)
+Definition tpl_type : list nat := [44; 34; 116; 121; 112; 101; 34; 58].
+
+(** Infix for ,"value": *)
+Definition tpl_value : list nat := [44; 34; 118; 97; 108; 117; 101; 34; 58].
+
+(** Suffix for }} *)
+Definition tpl_close : list nat := [125; 125].
+
+(** The four `lean4export` JSON template lines of `ConLeche/Accepts.lean`:
+    1. `{"in":i,"str":{"pre":0,"str":"False"}}`
+    2. `{"ie":j,"const":{"name":i,"us":[]}}`
+    3. `{"in":k,"str":{"pre":0,"str":"<name>"}}`
+    4. `{"thm":{"all":[k],"levelParams":[],"name":k,"type":j,"value":v}}` *)
+Definition line_nameFalse (i : nat) : list nat :=
+  tpl_in ++ (48 + i) :: tpl_strFalse.
+
+Definition line_constFalse (j i : nat) : list nat :=
+  tpl_ie ++ (48 + j) :: (tpl_constName ++ (48 + i) :: tpl_usNil).
+
+Definition line_nameThm (k nameId : nat) : list nat :=
+  tpl_in ++ (48 + k) :: (tpl_strPre0 ++ (48 + nameId) :: tpl_quoteClose).
+
+Definition line_thm (k j v : nat) : list nat :=
+  tpl_thmAll ++ (48 + k) :: (tpl_lpsName ++ (48 + k) :: (tpl_type ++ (48 + j) :: (tpl_value ++ (48 + v) :: tpl_close))).
+
+(** Byte-prefix matcher for JSON line scanning *)
+Fixpoint stripPrefix (pfx bs : list nat) : option (list nat) :=
+  match pfx, bs with
+  | [], _ => Some bs
+  | x :: pfx', y :: bs' => if Nat.eqb x y then stripPrefix pfx' bs' else None
+  | _, [] => None
   end.
 
-Fixpoint parseChunks (chunks : list ByteArray) : KernelError + list Declaration :=
-  match chunks with
-  | [] => inr []
-  | c :: rest =>
-    match decodeByteChunk c with
-    | inl err => inl err
-    | inr ds1 =>
-      match parseChunks rest with
-      | inl err => inl err
-      | inr ds2 => inr (ds1 ++ ds2)
+Theorem stripPrefix_nil_r : forall pfx : list nat,
+  stripPrefix pfx pfx = Some [].
+Proof.
+  induction pfx as [| x pfx' IH]; simpl; [reflexivity |].
+  rewrite Nat.eqb_refl. exact IH.
+Qed.
+
+Theorem stripPrefix_app_same : forall pfx rest : list nat,
+  stripPrefix pfx (pfx ++ rest) = Some rest.
+Proof.
+  induction pfx as [| x pfx' IH]; intro rest; simpl; [reflexivity |].
+  rewrite Nat.eqb_refl. apply IH.
+Qed.
+
+(** Scanned syntax record for a `lean4export` JSON line (`LineRec` in `ConLeche/Frontend/ExportC.lean`) *)
+Inductive LineRec : Type :=
+  | LRNameStr   (idx pre strId : nat)
+  | LRExprConst (idx nameIdx : nat) (us : list nat)
+  | LRExprSort  (idx lvlIdx : nat)
+  | LRDeclThm   (nameIdx typeIdx valIdx : nat)
+  | LRBlank.
+
+(** Naive byte-level line scanner (`scanLineSpec` / `naiveLine` in `ConLeche/Verify/Frontend/FalseLines.lean`) *)
+Definition scanLine (line : list nat) : KernelError + LineRec :=
+  match stripPrefix tpl_in line with
+  | Some (bi :: rest1) =>
+    match stripPrefix tpl_strPre0 rest1 with
+    | Some (b0 :: rest2) =>
+      match rest2 with
+      | [34; 125; 125] =>
+        inr (LRNameStr (bi - 48) 0 (b0 - 48))
+      | [97; 108; 115; 101; 34; 125; 125] =>
+        if Nat.eqb b0 70 then inr (LRNameStr (bi - 48) 0 1)
+        else inl ErrParseError
+      | _ => inl ErrParseError
+      end
+    | _ => inl ErrParseError
+    end
+  | _ =>
+    match stripPrefix tpl_ie line with
+    | Some (bj :: rest1) =>
+      match stripPrefix tpl_constName rest1 with
+      | Some (bi :: rest2) =>
+        match stripPrefix tpl_usNil rest2 with
+        | Some [] => inr (LRExprConst (bj - 48) (bi - 48) [])
+        | _ => inl ErrParseError
+        end
+      | _ => inl ErrParseError
+      end
+    | _ =>
+      match stripPrefix tpl_thmAll line with
+      | Some (bk1 :: rest1) =>
+        match stripPrefix tpl_lpsName rest1 with
+        | Some (bk2 :: rest2) =>
+          if Nat.eqb bk1 bk2 then
+            match stripPrefix tpl_type rest2 with
+            | Some (bj :: rest3) =>
+              match stripPrefix tpl_value rest3 with
+              | Some (bv :: rest4) =>
+                match stripPrefix tpl_close rest4 with
+                | Some [] => inr (LRDeclThm (bk1 - 48) (bj - 48) (bv - 48))
+                | _ => inl ErrParseError
+                end
+              | _ => inl ErrParseError
+              end
+            | _ => inl ErrParseError
+            end
+          else inl ErrParseError
+        | _ => inl ErrParseError
+        end
+      | _ =>
+        match line with
+        | [] => inr LRBlank
+        | _ => inl ErrParseError
+        end
       end
     end
+  end.
+
+Theorem scanLine_nameFalse : forall i : nat,
+  scanLine (line_nameFalse i) = inr (LRNameStr i 0 1).
+Proof.
+  intro i. unfold line_nameFalse, scanLine.
+  rewrite stripPrefix_app_same.
+  assert (Hfalse : stripPrefix tpl_strPre0 tpl_strFalse = Some [70; 97; 108; 115; 101; 34; 125; 125]).
+  { reflexivity. }
+  rewrite Hfalse. simpl.
+  replace (i - 0) with i by lia. reflexivity.
+Qed.
+
+Theorem scanLine_nameThm : forall k nameId : nat,
+  scanLine (line_nameThm k nameId) = inr (LRNameStr k 0 nameId).
+Proof.
+  intros k nameId. unfold line_nameThm, scanLine.
+  rewrite !stripPrefix_app_same. simpl.
+  replace (k - 0) with k by lia.
+  replace (nameId - 0) with nameId by lia.
+  reflexivity.
+Qed.
+
+Theorem scanLine_constFalse : forall j i : nat,
+  scanLine (line_constFalse j i) = inr (LRExprConst j i []).
+Proof.
+  intros j i. unfold line_constFalse, scanLine.
+  cbn -[Nat.sub Nat.add].
+  replace (48 + j - 48) with j by lia.
+  replace (48 + i - 48) with i by lia.
+  reflexivity.
+Qed.
+
+Theorem scanLine_thm : forall k j v : nat,
+  scanLine (line_thm k j v) = inr (LRDeclThm k j v).
+Proof.
+  intros k j v. unfold line_thm, scanLine.
+  cbn -[Nat.sub Nat.add].
+  rewrite Nat.eqb_refl.
+  replace (48 + k - 48) with k by lia.
+  replace (48 + j - 48) with j by lia.
+  replace (48 + v - 48) with v by lia.
+  reflexivity.
+Qed.
+
+(** Direct parse state `StateD` with single-assignment index tables (`ConLeche/Frontend/ExportC.lean`) *)
+Fixpoint table_get {A : Type} (tbl : list (nat * A)) (idx : nat) : option A :=
+  match tbl with
+  | [] => None
+  | (k, v) :: rest => if Nat.eqb k idx then Some v else table_get rest idx
+  end.
+
+Definition table_bound {A : Type} (tbl : list (nat * A)) (idx : nat) : bool :=
+  match table_get tbl idx with
+  | Some _ => true
+  | None => false
+  end.
+
+Theorem table_get_insert_same : forall {A : Type} (tbl : list (nat * A)) (idx : nat) (v : A),
+  table_get ((idx, v) :: tbl) idx = Some v.
+Proof.
+  intros A tbl idx v. simpl. rewrite Nat.eqb_refl. reflexivity.
+Qed.
+
+Theorem table_get_insert_keep : forall {A : Type} (tbl : list (nat * A)) (idx i : nat) (v w : A),
+  table_bound tbl idx = false ->
+  table_get tbl i = Some w ->
+  table_get ((idx, v) :: tbl) i = Some w.
+Proof.
+  intros A tbl idx i v w Hbound Hget.
+  unfold table_bound in Hbound. simpl.
+  destruct (Nat.eqb idx i) eqn:E.
+  - apply Nat.eqb_eq in E. subst idx. rewrite Hget in Hbound. discriminate.
+  - exact Hget.
+Qed.
+
+Record StateD : Type := mkStateD {
+  st_names  : list (nat * Name);
+  st_levels : list (nat * Level);
+  st_exprs  : list (nat * Expr);
+  st_decls  : list Declaration
+}.
+
+Definition StateD_init : StateD :=
+  mkStateD [(0, NAnon)] [(0, LZero)] [] [].
+
+Definition applyLine (st : StateD) (lr : LineRec) : KernelError + StateD :=
+  match lr with
+  | LRBlank => inr st
+  | LRNameStr i pre s =>
+    if table_bound (st_names st) i then inl ErrParseError
+    else match table_get (st_names st) pre with
+         | Some pName =>
+           inr (mkStateD ((i, NStr pName s) :: st_names st)
+                         (st_levels st) (st_exprs st) (st_decls st))
+         | None => inl ErrParseError
+         end
+  | LRExprConst j i us =>
+    if table_bound (st_exprs st) j then inl ErrParseError
+    else match table_get (st_names st) i, us with
+         | Some nm, [] =>
+           inr (mkStateD (st_names st) (st_levels st)
+                         ((j, EConst nm []) :: st_exprs st) (st_decls st))
+         | _, _ => inl ErrParseError
+         end
+  | LRExprSort j u =>
+    if table_bound (st_exprs st) j then inl ErrParseError
+    else match table_get (st_levels st) u with
+         | Some lv =>
+           inr (mkStateD (st_names st) (st_levels st)
+                         ((j, ESort lv) :: st_exprs st) (st_decls st))
+         | None => inl ErrParseError
+         end
+  | LRDeclThm k j v =>
+    match table_get (st_names st) k, table_get (st_exprs st) j, table_get (st_exprs st) v with
+    | Some nm, Some ty, Some vl =>
+      inr (mkStateD (st_names st) (st_levels st) (st_exprs st)
+                    (st_decls st ++ [DeclThm (mkConstantVal nm [] ty) vl]))
+    | _, _, _ => inl ErrParseError
+    end
+  end.
+
+(** Monotonicity invariant `Keeps` across `applyLine` and `parseLines` (`ConLeche/Verify/Frontend/ApplyLine.lean`) *)
+Definition Keeps (st st' : StateD) : Prop :=
+  (forall i n, table_get (st_names st) i = Some n -> table_get (st_names st') i = Some n) /\
+  (forall j e, table_get (st_exprs st) j = Some e -> table_get (st_exprs st') j = Some e) /\
+  (forall d, In d (st_decls st) -> In d (st_decls st')).
+
+Theorem Keeps_refl : forall st : StateD, Keeps st st.
+Proof.
+  intro st. unfold Keeps. repeat split; auto.
+Qed.
+
+Theorem Keeps_trans : forall {st1 st2 st3 : StateD},
+  Keeps st1 st2 -> Keeps st2 st3 -> Keeps st1 st3.
+Proof.
+  intros st1 st2 st3 [Hn1 [He1 Hd1]] [Hn2 [He2 Hd2]].
+  unfold Keeps. repeat split; auto.
+Qed.
+
+Theorem applyLine_keeps : forall (st st' : StateD) (lr : LineRec),
+  applyLine st lr = inr st' -> Keeps st st'.
+Proof.
+  intros st st' [idx pre strId | idx nameIdx us | idx lvlIdx | nameIdx typeIdx valIdx |] H;
+    simpl in H.
+  - destruct (table_bound (st_names st) idx) eqn:Hb; [discriminate |].
+    destruct (table_get (st_names st) pre) as [pName |]; [| discriminate].
+    inversion H; subst st'. unfold Keeps; simpl.
+    repeat split; auto.
+    intros i n Hget. exact (table_get_insert_keep (st_names st) idx i _ n Hb Hget).
+  - destruct (table_bound (st_exprs st) idx) eqn:Hb; [discriminate |].
+    destruct (table_get (st_names st) nameIdx) as [nm |]; [| discriminate].
+    destruct us; [| discriminate].
+    inversion H; subst st'. unfold Keeps; simpl.
+    repeat split; auto.
+    intros j e Hget. exact (table_get_insert_keep (st_exprs st) idx j _ e Hb Hget).
+  - destruct (table_bound (st_exprs st) idx) eqn:Hb; [discriminate |].
+    destruct (table_get (st_levels st) lvlIdx) as [lv |]; [| discriminate].
+    inversion H; subst st'. unfold Keeps; simpl.
+    repeat split; auto.
+    intros j e Hget. exact (table_get_insert_keep (st_exprs st) idx j _ e Hb Hget).
+  - destruct (table_get (st_names st) nameIdx) as [nm |]; [| discriminate].
+    destruct (table_get (st_exprs st) typeIdx) as [ty |]; [| discriminate].
+    destruct (table_get (st_exprs st) valIdx) as [vl |]; [| discriminate].
+    inversion H; subst st'. unfold Keeps; simpl.
+    repeat split; auto.
+    intros d HIn. apply in_or_app. left. exact HIn.
+  - inversion H; subst st'. apply Keeps_refl.
+Qed.
+
+Theorem applyLine_nameFalse : forall (st st' : StateD) (i : nat),
+  table_get (st_names st) 0 = Some NAnon ->
+  applyLine st (LRNameStr i 0 1) = inr st' ->
+  table_get (st_names st') i = Some falseName.
+Proof.
+  intros st st' i H0 H. simpl in H.
+  destruct (table_bound (st_names st) i); [discriminate |].
+  rewrite H0 in H. inversion H; subst st'. simpl.
+  apply table_get_insert_same.
+Qed.
+
+Theorem applyLine_constFalse : forall (st st' : StateD) (j i : nat),
+  table_get (st_names st) i = Some falseName ->
+  applyLine st (LRExprConst j i []) = inr st' ->
+  table_get (st_exprs st') j = Some (EConst falseName []).
+Proof.
+  intros st st' j i Hi H. simpl in H.
+  destruct (table_bound (st_exprs st) j); [discriminate |].
+  rewrite Hi in H. inversion H; subst st'. simpl.
+  apply table_get_insert_same.
+Qed.
+
+Theorem applyLine_thmFalse : forall (st st' : StateD) (k j v : nat),
+  table_get (st_exprs st) j = Some (EConst falseName []) ->
+  applyLine st (LRDeclThm k j v) = inr st' ->
+  exists (n : Name) (vl : Expr),
+    In (DeclThm (mkConstantVal n [] (EConst falseName [])) vl) (st_decls st').
+Proof.
+  intros st st' k j v Hj H. simpl in H.
+  destruct (table_get (st_names st) k) as [nm |]; [| discriminate].
+  rewrite Hj in H.
+  destruct (table_get (st_exprs st) v) as [vl |]; [| discriminate].
+  inversion H; subst st'. simpl.
+  exists nm, vl. apply in_or_app. right. left. reflexivity.
+Qed.
+
+(** Line-by-line fold `parseLines` (`ConLeche/Verify/Frontend/Lines.lean`) *)
+Fixpoint parseLines (st : StateD) (lines : list (list nat)) : KernelError + StateD :=
+  match lines with
+  | [] => inr st
+  | line :: rest =>
+    match scanLine line with
+    | inl err => inl err
+    | inr lr =>
+      match applyLine st lr with
+      | inl err => inl err
+      | inr st' => parseLines st' rest
+      end
+    end
+  end.
+
+Theorem parseLines_keeps : forall (lines : list (list nat)) (st st' : StateD),
+  parseLines st lines = inr st' -> Keeps st st'.
+Proof.
+  induction lines as [| line rest IH]; intros st st' H; simpl in H.
+  - inversion H; subst st'. apply Keeps_refl.
+  - destruct (scanLine line) as [err | lr]; [discriminate |].
+    destruct (applyLine st lr) as [err | st1] eqn:Happ; [discriminate |].
+    exact (Keeps_trans (applyLine_keeps st st1 lr Happ) (IH st1 st' H)).
+Qed.
+
+Theorem parseLines_app : forall (ls1 ls2 : list (list nat)) (st stFinal : StateD),
+  parseLines st (ls1 ++ ls2) = inr stFinal ->
+  exists stMid : StateD,
+    parseLines st ls1 = inr stMid /\ parseLines stMid ls2 = inr stFinal.
+Proof.
+  induction ls1 as [| line rest IH]; intros ls2 st stFinal H; simpl in *.
+  - exists st. exact (conj eq_refl H).
+  - destruct (scanLine line) as [err | lr]; [discriminate |].
+    destruct (applyLine st lr) as [err | st1]; [discriminate |].
+    exact (IH ls2 st1 stFinal H).
+Qed.
+
+(** Newline splitting over concatenated byte chunks (`ConLeche/Verify/Frontend/Chunks.lean`) *)
+Fixpoint concatBytes (chunks : list ByteArray) : list nat :=
+  match chunks with
+  | [] => []
+  | c :: rest => c ++ concatBytes rest
+  end.
+
+Fixpoint splitLines_go (cur : list nat) (bs : list nat) : list (list nat) :=
+  match bs with
+  | [] => [cur]
+  | b :: rest =>
+    if Nat.eqb b 10 then cur :: splitLines_go [] rest
+    else splitLines_go (cur ++ [b]) rest
+  end.
+
+Definition splitLines (bs : list nat) : list (list nat) :=
+  splitLines_go [] bs.
+
+Definition noNewline (l : list nat) : bool :=
+  forallb (fun b => negb (Nat.eqb b 10)) l.
+
+Theorem splitLines_go_line : forall (l cur rest : list nat),
+  noNewline l = true ->
+  splitLines_go cur (l ++ 10 :: rest) = (cur ++ l) :: splitLines rest.
+Proof.
+  induction l as [| b l' IH]; intros cur rest Hnl; simpl in *.
+  - rewrite app_nil_r. reflexivity.
+  - apply andb_true_iff in Hnl as [Hb Hnl'].
+    apply negb_true_iff in Hb. rewrite Hb.
+    rewrite (IH (cur ++ [b]) rest Hnl').
+    rewrite <- app_assoc. reflexivity.
+Qed.
+
+Theorem splitLines_line : forall (l rest : list nat),
+  noNewline l = true ->
+  splitLines (l ++ 10 :: rest) = l :: splitLines rest.
+Proof.
+  intros l rest Hnl. unfold splitLines at 1.
+  exact (splitLines_go_line l [] rest Hnl).
+Qed.
+
+Fixpoint joinLines (ls : list (list nat)) (tail : list nat) : list nat :=
+  match ls with
+  | [] => tail
+  | l :: rest => l ++ 10 :: joinLines rest tail
+  end.
+
+Theorem splitLines_joinLines : forall (ls : list (list nat)) (tail : list nat),
+  forallb noNewline ls = true ->
+  splitLines (joinLines ls tail) = ls ++ splitLines tail.
+Proof.
+  induction ls as [| l rest IH]; intros tail Hnl; simpl in *; [reflexivity |].
+  apply andb_true_iff in Hnl as [Hl Hrest].
+  rewrite (splitLines_line l _ Hl), (IH tail Hrest).
+  reflexivity.
+Qed.
+
+Theorem noNewline_app : forall l1 l2 : list nat,
+  noNewline l1 = true -> noNewline l2 = true -> noNewline (l1 ++ l2) = true.
+Proof.
+  intros l1 l2 H1 H2. unfold noNewline in *.
+  rewrite forallb_app, H1, H2. reflexivity.
+Qed.
+
+Theorem noNewline_byte_48 : forall n : nat,
+  negb (Nat.eqb (48 + n) 10) = true.
+Proof.
+  intro n. apply negb_true_iff, Nat.eqb_neq. lia.
+Qed.
+
+Theorem noNewline_line_nameFalse : forall i : nat,
+  noNewline (line_nameFalse i) = true.
+Proof.
+  intro i. reflexivity.
+Qed.
+
+Theorem noNewline_line_constFalse : forall j i : nat,
+  noNewline (line_constFalse j i) = true.
+Proof.
+  intros j i. reflexivity.
+Qed.
+
+Theorem noNewline_line_nameThm : forall k nameId : nat,
+  noNewline (line_nameThm k nameId) = true.
+Proof.
+  intros k nameId. reflexivity.
+Qed.
+
+Theorem noNewline_line_thm : forall k j v : nat,
+  noNewline (line_thm k j v) = true.
+Proof.
+  intros k j v. reflexivity.
+Qed.
+
+(** Streaming chunk parser (`parseChunks` in `ConLeche/Frontend/ExportC.lean`) *)
+Definition parseChunks (chunks : list ByteArray) : KernelError + list Declaration :=
+  match parseLines StateD_init (splitLines (concatBytes chunks)) with
+  | inl err => inl err
+  | inr st => inr (st_decls st)
   end.
 
 (** `preparePrelude` prepends the builtin prelude declarations to the parsed user declarations *)
@@ -826,30 +1527,108 @@ Proof.
   apply in_or_app. exact HIn.
 Qed.
 
-(** `jsonWithTheoremFalse chunks`: predicate characterizing a byte-chunk stream
-    that contains a chunk declaring a theorem of `False` (`EConst falseName []`) *)
-Definition isFalseThmChunk (c : ByteArray) : Prop :=
-  exists id rest, c = 1 :: id :: rest.
-
+(** `jsonWithTheoremFalse chunks` (`ConLeche/Accepts.lean` & `ConLeche/Verify/Frontend/FileFalse.lean`):
+    The concatenation of `chunks` matches the 4-line `lean4export` JSON template declaring a theorem of `False` *)
 Definition jsonWithTheoremFalse (chunks : list ByteArray) : Prop :=
-  exists c, In c chunks /\ isFalseThmChunk c.
+  exists (before between1 between2 between3 : list (list nat))
+         (after : list nat) (i j k v nameId : nat),
+    forallb noNewline before = true /\
+    forallb noNewline between1 = true /\
+    forallb noNewline between2 = true /\
+    forallb noNewline between3 = true /\
+    concatBytes chunks =
+      joinLines before
+        (line_nameFalse i ++ 10 ::
+         joinLines between1
+           (line_constFalse j i ++ 10 ::
+            joinLines between2
+              (line_nameThm k nameId ++ 10 ::
+               joinLines between3
+                 (line_thm k j v ++ 10 :: after)))).
 
+Theorem parseLines_cons : forall (line : list nat) (rest : list (list nat))
+    (st stFinal : StateD) (lr : LineRec),
+  scanLine line = inr lr ->
+  parseLines st (line :: rest) = inr stFinal ->
+  exists st' : StateD,
+    applyLine st lr = inr st' /\ parseLines st' rest = inr stFinal.
+Proof.
+  intros line rest st stFinal lr Hscan Hpl.
+  simpl in Hpl. rewrite Hscan in Hpl.
+  destruct (applyLine st lr) as [err | st']; [discriminate |].
+  exists st'. exact (conj eq_refl Hpl).
+Qed.
+
+(** Line-level template walk (`parseLines_template` in `ConLeche/Verify/Frontend/FileFalse.lean:L103`) *)
+Theorem parseLines_template :
+  forall (before between1 between2 between3 after : list (list nat))
+         (i j k v nameId : nat) (st stFinal : StateD),
+    table_get (st_names st) 0 = Some NAnon ->
+    parseLines st
+      (before ++ line_nameFalse i ::
+       between1 ++ line_constFalse j i ::
+       between2 ++ line_nameThm k nameId ::
+       between3 ++ line_thm k j v :: after) = inr stFinal ->
+    exists (n : Name) (vl : Expr),
+      In (DeclThm (mkConstantVal n [] (EConst falseName [])) vl) (st_decls stFinal).
+Proof.
+  intros before between1 between2 between3 after i j k v nameId st stFinal H0 Hpl.
+  (* 1. Walk across `before` *)
+  destruct (parseLines_app before _ st stFinal Hpl) as [st1 [Hbef Hpl1]].
+  pose proof (proj1 (parseLines_keeps before st st1 Hbef) 0 NAnon H0) as H0_st1.
+  (* 2. Scan & apply `line_nameFalse i` *)
+  destruct (parseLines_cons (line_nameFalse i) _ st1 stFinal (LRNameStr i 0 1)
+              (scanLine_nameFalse i) Hpl1) as [st2 [Hline1 Hpl1']].
+  pose proof (applyLine_nameFalse st1 st2 i H0_st1 Hline1) as Hi_st2.
+  (* 3. Walk across `between1` *)
+  destruct (parseLines_app between1 _ st2 stFinal Hpl1') as [st3 [Hbet1 Hpl2]].
+  pose proof (proj1 (parseLines_keeps between1 st2 st3 Hbet1) i falseName Hi_st2) as Hi_st3.
+  (* 4. Scan & apply `line_constFalse j i` *)
+  destruct (parseLines_cons (line_constFalse j i) _ st3 stFinal (LRExprConst j i [])
+              (scanLine_constFalse j i) Hpl2) as [st4 [Hline2 Hpl2']].
+  pose proof (applyLine_constFalse st3 st4 j i Hi_st3 Hline2) as Hj_st4.
+  (* 5. Walk across `between2`, `line_nameThm k nameId`, and `between3` *)
+  destruct (parseLines_app between2 _ st4 stFinal Hpl2') as [st5 [Hbet2 Hpl3]].
+  pose proof (proj1 (proj2 (parseLines_keeps between2 st4 st5 Hbet2)) j (EConst falseName []) Hj_st4) as Hj_st5.
+  destruct (parseLines_cons (line_nameThm k nameId) _ st5 stFinal (LRNameStr k 0 nameId)
+              (scanLine_nameThm k nameId) Hpl3) as [st6 [Hline3 Hpl3']].
+  pose proof (proj1 (proj2 (applyLine_keeps st5 st6 _ Hline3)) j (EConst falseName []) Hj_st5) as Hj_st6.
+  destruct (parseLines_app between3 _ st6 stFinal Hpl3') as [st7 [Hbet3 Hpl4]].
+  pose proof (proj1 (proj2 (parseLines_keeps between3 st6 st7 Hbet3)) j (EConst falseName []) Hj_st6) as Hj_st7.
+  (* 6. Scan & apply `line_thm k j v` *)
+  destruct (parseLines_cons (line_thm k j v) _ st7 stFinal (LRDeclThm k j v)
+              (scanLine_thm k j v) Hpl4) as [st8 [Hline4 Hpl4']].
+  destruct (applyLine_thmFalse st7 st8 k j v Hj_st7 Hline4) as [n [vl Hmem_st8]].
+  (* 7. Walk across `after` *)
+  pose proof (proj2 (proj2 (parseLines_keeps after st8 stFinal Hpl4')) _ Hmem_st8) as Hmem_final.
+  exists n, vl. exact Hmem_final.
+Qed.
+
+(** Main frontend theorem (`parseChunks_jsonWithTheoremFalse` in `ConLeche/Verify/Frontend/FileFalse.lean:L160`) *)
 Theorem parseChunks_jsonWithTheoremFalse : forall (chunks : list ByteArray) (ds : list Declaration),
   jsonWithTheoremFalse chunks ->
   parseChunks chunks = inr ds ->
   exists (n : Name) (v : Expr),
     In (DeclThm (mkConstantVal n [] (EConst falseName [])) v) ds.
 Proof.
-  induction chunks as [| c rest IH]; intros ds [c0 [HIn Hfalse]] Hparse; simpl in *.
-  - contradiction.
-  - destruct (decodeByteChunk c) as [err | ds1] eqn:Hc; [discriminate |].
-    destruct (parseChunks rest) as [err | ds2] eqn:Hrest; [discriminate |].
-    inversion Hparse; subst ds.
-    destruct HIn as [<- | HIn].
-    + destruct Hfalse as [id [tl ->]].
-      simpl in Hc. inversion Hc; subst ds1.
-      exists (NStr NAnon (1000 + id)), (ESort LZero).
-      apply in_or_app. left. simpl. left. reflexivity.
-    + destruct (IH ds2 (ex_intro _ c0 (conj HIn Hfalse)) eq_refl) as [n [v Hmem]].
-      exists n, v. apply in_or_app. right. exact Hmem.
+  intros chunks ds [before [between1 [between2 [between3 [after [i [j [k [v [nameId [Hb [Hb1 [Hb2 [Hb3 Hbytes]]]]]]]]]]]]]] Hparse.
+  unfold parseChunks in Hparse.
+  rewrite Hbytes in Hparse.
+  rewrite (splitLines_joinLines before _ Hb) in Hparse.
+  rewrite (splitLines_line (line_nameFalse i) _ (noNewline_line_nameFalse i)) in Hparse.
+  rewrite (splitLines_joinLines between1 _ Hb1) in Hparse.
+  rewrite (splitLines_line (line_constFalse j i) _ (noNewline_line_constFalse j i)) in Hparse.
+  rewrite (splitLines_joinLines between2 _ Hb2) in Hparse.
+  rewrite (splitLines_line (line_nameThm k nameId) _ (noNewline_line_nameThm k nameId)) in Hparse.
+  rewrite (splitLines_joinLines between3 _ Hb3) in Hparse.
+  rewrite (splitLines_line (line_thm k j v) _ (noNewline_line_thm k j v)) in Hparse.
+  destruct (parseLines StateD_init
+              (before ++ line_nameFalse i ::
+               between1 ++ line_constFalse j i ::
+               between2 ++ line_nameThm k nameId ::
+               between3 ++ line_thm k j v :: splitLines after)) as [err | stFinal] eqn:Hpl;
+    [discriminate |].
+  inversion Hparse; subst ds.
+  exact (parseLines_template before between1 between2 between3 (splitLines after)
+           i j k v nameId StateD_init stFinal eq_refl Hpl).
 Qed.

@@ -684,4 +684,192 @@ Proof.
         exact (mem_univ_of_mem_typeU (HB x Hx)).
 Qed.
 
+Theorem empty_mem_typeU : forall n : nat, empty ∈ˢ typeU n.
+Proof.
+  intros [| n].
+  - simpl. apply empty_mem_univ.
+  - apply mem_typeU_pos; [lia |].
+    split; [apply empty_mem_univ | right; exact strict_empty].
+Qed.
+
+(** ** 5. Least Fixed Points Inside the Set Theory (`LfpSet`)
+    Ported from:
+    - whitepaper/Fragment/LfpSet.lean
+    - ConLeche/SetTheory/Derive/LfpFam.lean
+    - ConLeche/SetTheory/Derive/LfpTuple.lean
+*)
+
+Section LfpFam.
+
+Variable (Idx : Type).
+
+(** A family of members of `univ n` (`InUniv`, `LfpSet.lean:51`) *)
+Definition InUniv (n : nat) (W : Idx -> V) : Prop :=
+  forall i : Idx, W i ∈ˢ univ n.
+
+(** Fibrewise inclusion of families (`FamLe`, `LfpSet.lean:54`) *)
+Definition FamLe (W W' : Idx -> V) : Prop :=
+  forall i : Idx, W i ⊆ˢ W' i.
+
+Theorem FamLe_refl : forall W : Idx -> V, FamLe W W.
+Proof.
+  intros W i. apply Subset_refl.
+Qed.
+
+Theorem FamLe_trans : forall {W W' W'' : Idx -> V},
+  FamLe W W' -> FamLe W' W'' -> FamLe W W''.
+Proof.
+  intros W W' W'' H1 H2 i. exact (Subset_trans (H1 i) (H2 i)).
+Qed.
+
+(** A closed family of `Phi`: in `univ n` and a pre-fixed point (`IsClosedFam`, `LfpSet.lean:62`) *)
+Definition IsClosedFam (n : nat) (Phi : (Idx -> V) -> Idx -> V) (W : Idx -> V) : Prop :=
+  InUniv n W /\ FamLe (Phi W) W.
+
+(** Monotonicity of an operator on families in `univ n` (`MonoFam`, `LfpSet.lean:67`) *)
+Definition MonoFam (n : nat) (Phi : (Idx -> V) -> Idx -> V) : Prop :=
+  forall W W' : Idx -> V,
+    InUniv n W -> InUniv n W' -> FamLe W W' -> FamLe (Phi W) (Phi W').
+
+(** Operator maps families in `univ n` to families in `univ n` (`MapsFam`, `LfpSet.lean:73`) *)
+Definition MapsFam (n : nat) (Phi : (Idx -> V) -> Idx -> V) : Prop :=
+  forall W : Idx -> V, InUniv n W -> InUniv n (Phi W).
+
+(** The least fixed point of `Phi` inside the set theory, separated from a bounding
+    closed family `L0` (`lfpFamSet`, `LfpSet.lean:83`) *)
+Definition lfpFamSet (n : nat) (Phi : (Idx -> V) -> Idx -> V) (L0 : Idx -> V) (i : Idx) : V :=
+  sep (L0 i) (fun x => forall X : Idx -> V, IsClosedFam n Phi X -> x ∈ˢ X i).
+
+Theorem mem_lfpFamSet : forall {n : nat} {Phi : (Idx -> V) -> Idx -> V} {L0 : Idx -> V},
+  IsClosedFam n Phi L0 ->
+  forall (i : Idx) (x : V),
+    x ∈ˢ lfpFamSet n Phi L0 i <->
+    (forall X : Idx -> V, IsClosedFam n Phi X -> x ∈ˢ X i).
+Proof.
+  intros n Phi L0 HL0 i x.
+  unfold lfpFamSet. rewrite mem_sep. split.
+  - intros [_ H]. exact H.
+  - intro H. split; [exact (H L0 HL0) | exact H].
+Qed.
+
+(** Leastness: `lfpFamSet` lies below every closed family (`lfpFamSet_least`, `LfpSet.lean:105`) *)
+Theorem lfpFamSet_least : forall {n : nat} {Phi : (Idx -> V) -> Idx -> V} {L0 X : Idx -> V},
+  IsClosedFam n Phi L0 ->
+  IsClosedFam n Phi X ->
+  FamLe (lfpFamSet n Phi L0) X.
+Proof.
+  intros n Phi L0 X HL0 HX i x Hx.
+  apply (proj1 (mem_lfpFamSet HL0 i x) Hx X HX).
+Qed.
+
+(** Formation: fibres of `lfpFamSet` are in `univ n` (`lfpFamSet_mem`, `LfpSet.lean:111`) *)
+Theorem lfpFamSet_mem : forall {n : nat} {Phi : (Idx -> V) -> Idx -> V} {L0 : Idx -> V},
+  IsClosedFam n Phi L0 ->
+  InUniv n (lfpFamSet n Phi L0).
+Proof.
+  intros n Phi L0 [HL0 _] i.
+  unfold lfpFamSet. apply sep_mem_univ. exact (HL0 i).
+Qed.
+
+(** Closure: `lfpFamSet` is a pre-fixed point (`lfpFamSet_closed`, `LfpSet.lean:121`) *)
+Theorem lfpFamSet_closed : forall {n : nat} {Phi : (Idx -> V) -> Idx -> V} {L0 : Idx -> V},
+  IsClosedFam n Phi L0 ->
+  MonoFam n Phi ->
+  FamLe (Phi (lfpFamSet n Phi L0)) (lfpFamSet n Phi L0).
+Proof.
+  intros n Phi L0 HL0 Hmono i x Hx.
+  apply (mem_lfpFamSet HL0 i x).
+  intros X HX.
+  apply (proj2 HX i x).
+  apply (Hmono (lfpFamSet n Phi L0) X (lfpFamSet_mem HL0) (proj1 HX)
+               (lfpFamSet_least HL0 HX) i x Hx).
+Qed.
+
+(** Post-fixed point (`lfpFamSet_fixed`, `LfpSet.lean:130`) *)
+Theorem lfpFamSet_fixed : forall {n : nat} {Phi : (Idx -> V) -> Idx -> V} {L0 : Idx -> V},
+  IsClosedFam n Phi L0 ->
+  MonoFam n Phi ->
+  MapsFam n Phi ->
+  FamLe (lfpFamSet n Phi L0) (Phi (lfpFamSet n Phi L0)).
+Proof.
+  intros n Phi L0 HL0 Hmono Hmaps.
+  apply (lfpFamSet_least HL0).
+  split.
+  - apply Hmaps. exact (lfpFamSet_mem HL0).
+  - apply Hmono.
+    + apply Hmaps. exact (lfpFamSet_mem HL0).
+    + exact (lfpFamSet_mem HL0).
+    + exact (lfpFamSet_closed HL0 Hmono).
+Qed.
+
+(** Fixed-point equation (`lfpFamSet_eq`, `LfpSet.lean:137`) *)
+Theorem lfpFamSet_eq : forall {n : nat} {Phi : (Idx -> V) -> Idx -> V} {L0 : Idx -> V},
+  IsClosedFam n Phi L0 ->
+  MonoFam n Phi ->
+  MapsFam n Phi ->
+  forall i : Idx, Phi (lfpFamSet n Phi L0) i = lfpFamSet n Phi L0 i.
+Proof.
+  intros n Phi L0 HL0 Hmono Hmaps i.
+  apply Subset_antisymm.
+  - exact (lfpFamSet_closed HL0 Hmono i).
+  - exact (lfpFamSet_fixed HL0 Hmono Hmaps i).
+Qed.
+
+(** Fibrewise separation of `lfpFamSet` (`sepFam`, `LfpSet.lean:143`) *)
+Definition sepFam (n : nat) (Phi : (Idx -> V) -> Idx -> V) (L0 : Idx -> V)
+    (P : Idx -> V -> Prop) (i : Idx) : V :=
+  sep (lfpFamSet n Phi L0 i) (P i).
+
+Theorem sepFam_mem : forall {n : nat} {Phi : (Idx -> V) -> Idx -> V} {L0 : Idx -> V}
+    (P : Idx -> V -> Prop),
+  IsClosedFam n Phi L0 ->
+  InUniv n (sepFam n Phi L0 P).
+Proof.
+  intros n Phi L0 P HL0 i.
+  unfold sepFam. apply sep_mem_univ. exact (lfpFamSet_mem HL0 i).
+Qed.
+
+Theorem sepFam_le : forall {n : nat} {Phi : (Idx -> V) -> Idx -> V} {L0 : Idx -> V}
+    (P : Idx -> V -> Prop),
+  FamLe (sepFam n Phi L0 P) (lfpFamSet n Phi L0).
+Proof.
+  intros n Phi L0 P i x Hx.
+  unfold sepFam in Hx. apply mem_sep in Hx. exact (proj1 Hx).
+Qed.
+
+(** Structural induction principle on `lfpFamSet` (`lfpFamSet_induction`, `LfpSet.lean:155`) *)
+Theorem lfpFamSet_induction : forall {n : nat} {Phi : (Idx -> V) -> Idx -> V} {L0 : Idx -> V}
+    (P : Idx -> V -> Prop),
+  IsClosedFam n Phi L0 ->
+  MonoFam n Phi ->
+  (forall (i : Idx) (x : V), x ∈ˢ Phi (sepFam n Phi L0 P) i -> P i x) ->
+  forall (i : Idx) (x : V), x ∈ˢ lfpFamSet n Phi L0 i -> P i x.
+Proof.
+  intros n Phi L0 P HL0 Hmono HP i x Hx.
+  assert (Hclosed : IsClosedFam n Phi (sepFam n Phi L0 P)).
+  { split; [exact (sepFam_mem P HL0) |].
+    intros j y Hy. unfold sepFam. apply mem_sep. split.
+    - apply (lfpFamSet_closed HL0 Hmono j y).
+      apply (Hmono (sepFam n Phi L0 P) (lfpFamSet n Phi L0)
+                   (sepFam_mem P HL0) (lfpFamSet_mem HL0) (sepFam_le P) j y Hy).
+    - exact (HP j y Hy). }
+  pose proof (lfpFamSet_least HL0 Hclosed i x Hx) as Hsep.
+  unfold sepFam in Hsep. apply mem_sep in Hsep. exact (proj2 Hsep).
+Qed.
+
+(** At a proposition (`univ 0`), the constant `{pt}` family is always closed (`closedFam_zero`, `LfpSet.lean:169`) *)
+Theorem closedFam_zero : forall {Phi : (Idx -> V) -> Idx -> V},
+  MapsFam 0 Phi ->
+  IsClosedFam 0 Phi (fun _ : Idx => unitSet).
+Proof.
+  intros Phi Hmaps.
+  assert (Htop : InUniv 0 (fun _ : Idx => unitSet)).
+  { intro i. exact unitSet_mem_univ_zero. }
+  split; [exact Htop |].
+  intros i x Hx. apply mem_unitSet_iff.
+  exact (eq_pt_of_mem_univ_zero (Hmaps _ Htop i) Hx).
+Qed.
+
+End LfpFam.
+
 End SetTheoryDerived.

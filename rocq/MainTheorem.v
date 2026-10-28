@@ -227,7 +227,7 @@ Proof.
       exact (@em_eq_law _ _ env m ci_eq u phi A a b Hfind_old HA Ha Hb).
 Defined.
 
-(** Extending `EnvModel` with a checked theorem/definition/opaque declaration *)
+(** Extending `EnvModel` with a checked theorem/definition/opaque/recursor declaration *)
 Theorem extend_EnvModel_checked : forall (fuel : nat) (env : Env) (m : EnvModel env)
     (ci : ConstantInfo) (val : Expr),
   let cv := toConstantVal ci in
@@ -279,6 +279,32 @@ Proof.
     intro Heq. exfalso. exact (Hne Heq).
   - (* Heq *)
     apply isReservedBasisName_false_iff in Hres as [_ [_ Hneq]].
+    intro Heq. exfalso. exact (Hneq Heq).
+Defined.
+
+(** Extending `EnvModel` with a type former or quotient declaration whose type is a sort `ESort u`
+    (inhabited by `empty ∈ˢ typeU (Level_eval phi u)` / `lfpFamSet`) *)
+Theorem extend_EnvModel_sortType : forall (env : Env) (m : EnvModel env) (ci : ConstantInfo),
+  let cv := toConstantVal ci in
+  isReservedBasisName (cv_name cv) = false ->
+  Env_find env (cv_name cv) = None ->
+  isSortExpr (cv_type cv) = true ->
+  const_value ci = None ->
+  EnvModel (mkEnv (ci :: env_consts env) (env_tables env)).
+Proof.
+  intros env m ci cv Hres Hfresh Hsort Hnone.
+  apply (extend_EnvModel_general env m ci (fun _ => empty) Hfresh).
+  - intros _ _ _. reflexivity.
+  - intros phi rho.
+    destruct (isSortExpr_sound (cv_type cv) Hsort) as [u Hty_u].
+    unfold cv in Hty_u. rewrite Hty_u.
+    split; [exact I | split; [apply IsTy_typeU | apply empty_mem_typeU]].
+  - intros v Hv. rewrite Hnone in Hv. discriminate.
+  - apply isReservedBasisName_false_iff in Hres as [Hnf _].
+    intro Heq. exfalso. exact (Hnf Heq).
+  - apply isReservedBasisName_false_iff in Hres as [_ [Hne _]].
+    intro Heq. exfalso. exact (Hne Heq).
+  - apply isReservedBasisName_false_iff in Hres as [_ [_ Hneq]].
     intro Heq. exfalso. exact (Hneq Heq).
 Defined.
 
@@ -379,14 +405,17 @@ Proof.
     + intro Heq. discriminate.
     + intro Heq. discriminate.
     + intros _ u phi A a b HA Ha Hb. exact (eqVal_Beta u phi A a b HA Ha Hb).
+  - (* BasisNat *)
+    destruct (Env_find env natName) eqn:Hfresh; [discriminate |].
+    inversion Hchk; subst env'.
+    exact (extend_EnvModel_sortType env m natCI eq_refl Hfresh eq_refl eq_refl).
   - (* BasisEmpty *)
     destruct (Env_find env emptyName) eqn:Hfresh; [discriminate |].
     inversion Hchk; subst env'.
     apply (extend_EnvModel_general env m emptyCI (fun _ => empty) Hfresh).
     + intros _ _ _. reflexivity.
     + intros phi rho. split; [exact I | split; [exact (IsTy_typeU 1) |]].
-      simpl. apply (mem_typeU_pos (n := 1)); [lia |].
-      split; [apply empty_mem_univ | right; exact strict_empty].
+      exact (empty_mem_typeU 1).
     + intros v Hv. discriminate.
     + intro Heq. discriminate.
     + intros _ _. reflexivity.
@@ -402,6 +431,44 @@ Proof.
     + intros _ _. reflexivity.
     + intro Heq. discriminate.
     + intro Heq. discriminate.
+  - (* BasisQuot *)
+    destruct (Env_find env quotName) eqn:Hfresh; [discriminate |].
+    inversion Hchk; subst env'.
+    exact (extend_EnvModel_sortType env m quotCI eq_refl Hfresh eq_refl eq_refl).
+  - (* DeclInd *)
+    destruct block as [| ci1 [| ci2 [| ci3 rest_b]]]; try discriminate.
+    + (* [CIInd cv caps] *)
+      destruct ci1 as [| | | cv caps | |]; try discriminate.
+      destruct (isReservedBasisName (cv_name cv)) eqn:Hres; [discriminate |].
+      destruct (Env_find env (cv_name cv)) eqn:Hfresh; [discriminate |].
+      destruct (isSortExpr (cv_type cv)) eqn:Hsort; [| discriminate].
+      inversion Hchk; subst env'.
+      exact (extend_EnvModel_sortType env m (CIInd cv caps) Hres Hfresh Hsort eq_refl).
+    + (* [CIInd cv caps; CIRec rcv majorIdx rulePrefix (rl :: rules)] *)
+      destruct ci1 as [| | | cv caps | |]; try discriminate.
+      destruct ci2 as [| | | | | rcv majorIdx rulePrefix [| rl rules]]; try discriminate.
+      destruct (isReservedBasisName (cv_name cv)) eqn:Hres1; [discriminate |].
+      destruct (Env_find env (cv_name cv)) eqn:Hfresh1; [discriminate |].
+      destruct (isSortExpr (cv_type cv)) eqn:Hsort1; [| discriminate].
+      set (env1 := mkEnv (CIInd cv caps :: env_consts env) (env_tables env)) in *.
+      destruct (isReservedBasisName (cv_name rcv)) eqn:Hres2; [discriminate |].
+      destruct (Env_find env1 (cv_name rcv)) eqn:Hfresh2; [discriminate |].
+      destruct (checkClosedTypeAndVal fuel env1 (cv_type rcv) (rr_rhs rl)) eqn:Hok2;
+        [| discriminate].
+      inversion Hchk; subst env'.
+      pose proof (extend_EnvModel_sortType env m (CIInd cv caps) Hres1 Hfresh1 Hsort1 eq_refl) as m1.
+      eapply (extend_EnvModel_checked fuel env1 m1
+                (CIRec rcv majorIdx rulePrefix (rl :: rules)) (rr_rhs rl)
+                Hres2 Hfresh2 Hok2).
+      intros v Hv. simpl in Hv. inversion Hv. reflexivity.
+    + destruct ci1; try discriminate; destruct ci2 as [| | | | | ? ? ? [| ? ?]]; discriminate.
+  - (* DeclQuot *)
+    destruct qk; try discriminate;
+      (destruct (isReservedBasisName (cv_name cv)) eqn:Hres; [discriminate |];
+       destruct (Env_find env (cv_name cv)) eqn:Hfresh; [discriminate |];
+       destruct (isSortExpr (cv_type cv)) eqn:Hsort; [| discriminate];
+       inversion Hchk; subst env';
+       exact (extend_EnvModel_sortType env m (CIAxiom cv) Hres Hfresh Hsort eq_refl)).
 Defined.
 
 Theorem checkDeclsPure_go_preserves : forall (fuel : nat) (mode : CheckMode)
@@ -424,6 +491,7 @@ Theorem checkDeclsPure_sound : forall (mode : CheckMode) (pins : NatOpPinSet)
 Proof.
   intros mode pins ds env Hchk.
   unfold checkDeclsPure in Hchk.
+  destruct (isSortExpr (pin_div pins) && isSortExpr (pin_mod pins)); [| discriminate].
   exact (checkDeclsPure_go_preserves defaultFuel mode ds Env_empty env EnvModel_empty Hchk).
 Defined.
 
@@ -542,7 +610,7 @@ Qed.
 
 (** ** 6. Main Result 2: `no_False_declaration` (ConLeche/MainTheorem.lean:L113 & Challenge.lean:L221)
     The end-to-end pipeline (`builtinPreludeE >>= parseChunks >>= preparePrelude >>= checkDecls`)
-    rejects any chunk stream containing a theorem of `False`. *)
+    rejects any chunk stream matching the 4-line `lean4export` JSON template `jsonWithTheoremFalse`. *)
 
 Definition runPipeline (chunks : list ByteArray) : KernelError + Env :=
   match builtinPreludeE with
@@ -585,9 +653,11 @@ End MainTheorems.
 
 (** Verification that all main theorems are completely axiom-free
     ("Closed under the global context"): *)
+Print Assumptions lfpFamSet_eq.
+Print Assumptions lfpFamSet_induction.
 Print Assumptions Denotes_functional.
 Print Assumptions kernel_sound.
+Print Assumptions parseChunks_jsonWithTheoremFalse.
 Print Assumptions model_exists.
 Print Assumptions no_False_theorem_accepted.
 Print Assumptions no_False_declaration.
-
