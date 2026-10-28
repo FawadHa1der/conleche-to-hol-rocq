@@ -3,26 +3,32 @@
 (*               Proof to HOL Light                                          *)
 (*                                                                           *)
 (* Ported from: https://github.com/leanprover/con-leche                      *)
-(*   - ConLeche/Model/SetTheory.lean & TwoRegime.lean                        *)
+(*   - ConLeche/Model/SetTheory.lean, TwoRegime.lean, & LfpSet.lean          *)
 (*   - ConLeche/Kernel/Name.lean, Level.lean, Expr.lean, ExprOps.lean,       *)
 (*     Env.lean, Judge.lean, Checker.lean, CheckDecl.lean                    *)
 (*   - ConLeche/Model/Denotes.lean, Interp.lean, Soundness.lean,             *)
 (*     Fold.lean, Capstone.lean                                              *)
 (*   - ConLeche/Cached/Installed.lean & Verify/Cached/MainC.lean             *)
-(*   - ConLeche/Frontend/Prepare.lean & Accepts.lean                         *)
+(*   - ConLeche/Frontend/ExportC.lean, Prepare.lean, & Accepts.lean          *)
+(*   - ConLeche/Verify/Frontend/FalseLines.lean, ApplyLine.lean,             *)
+(*     & FileFalse.lean                                                      *)
 (*   - ConLeche/MainTheorem.lean & Challenge.lean                            *)
 (* ========================================================================= *)
 
-(* Helper tacticals for case splitting on sum and prod while retaining equations *)
+(* Helper tacticals for case splitting on sum, prod, and option *)
 let SUM_CASES_TAC tm =
   MP_TAC (ISPEC tm (cases "sum")) THEN STRIP_TAC THEN ASM_REWRITE_TAC[];;
 
 let PROD_CASES_TAC tm =
   MP_TAC (ISPEC tm (cases "prod")) THEN STRIP_TAC THEN ASM_REWRITE_TAC[];;
 
+let OPTION_CASES_TAC tm =
+  MP_TAC (ISPEC tm (cases "option")) THEN STRIP_TAC THEN ASM_REWRITE_TAC[];;
+
 (* ------------------------------------------------------------------------- *)
-(* 1. Set Theory Interface (`SetTheory`) and Two-Regime Function Spaces      *)
-(*    Ported from ConLeche/Model/SetTheory.lean & TwoRegime.lean             *)
+(* 1. Set Theory Interface (`SetTheory`), Two-Regime Function Spaces,        *)
+(*    and Least Fixed Points (`LfpSet`)                                      *)
+(*    Ported from ConLeche/Model/SetTheory.lean, TwoRegime.lean, LfpSet.lean *)
 (* ------------------------------------------------------------------------- *)
 
 new_type ("V", 0);;
@@ -67,6 +73,9 @@ let st_field = new_recursive_definition st_ops_RECURSION
   `st_field (ST_ops m pt u s up su p fl) = fl`;;
 
 (* Derived set operations over st_ops *)
+let st_Sub = new_definition
+  `st_Sub S A B <=> (!z. st_mem S z A ==> st_mem S z B)`;;
+
 let st_bUnion = new_definition
   `st_bUnion S A B = st_sUnion S (st_upair S A B)`;;
 
@@ -143,7 +152,8 @@ let SET_THEORY = new_definition
      (!A B. ~(st_mem S (st_pt S) (st_piSet S A B))) /\
      (!m n A B. st_mem S A (st_univ S m) /\
                 (!x. st_mem S x A ==> st_mem S (B x) (st_univ S n))
-                ==> st_mem S (st_piSet S A B) (st_univ S (MAX m n)))`;;
+                ==> st_mem S (st_piSet S A B) (st_univ S (MAX m n))) /\
+     (!x. st_app S (st_pt S) x = st_pt S)`;;
 
 (* Two-regime dependent product and lambda abstraction *)
 let st_piR = new_definition
@@ -175,6 +185,18 @@ let ST_EXT = prove
   DISCH_THEN (CONJUNCTS_THEN2 (MP_TAC o CONJUNCT1) ASSUME_TAC) THEN
   DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[]);;
 
+let ST_SUB_REFL = prove
+ (`!S A. st_Sub S A A`,
+  REWRITE_TAC[st_Sub]);;
+
+let ST_SUB_TRANS = prove
+ (`!S A B C. st_Sub S A B /\ st_Sub S B C ==> st_Sub S A C`,
+  REWRITE_TAC[st_Sub] THEN MESON_TAC[]);;
+
+let ST_SUB_ANTISYMM = prove
+ (`!S A B. SetTheory S /\ st_Sub S A B /\ st_Sub S B A ==> A = B`,
+  REWRITE_TAC[st_Sub] THEN MESON_TAC[ST_EXT]);;
+
 let ST_MEM_SEP = prove
  (`!S x A P. SetTheory S ==> (st_mem S x (st_sep S A P) <=> st_mem S x A /\ P x)`,
   REPEAT GEN_TAC THEN REWRITE_TAC[SET_THEORY] THEN
@@ -189,6 +211,102 @@ let ST_MEM_SUNION = prove
  (`!S z A. SetTheory S ==> (st_mem S z (st_sUnion S A) <=> ?y. st_mem S y A /\ st_mem S z y)`,
   REPEAT GEN_TAC THEN REWRITE_TAC[SET_THEORY] THEN
   DISCH_THEN (ACCEPT_TAC o SPEC_ALL o CONJUNCT1 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2));;
+
+let ST_UNIV_MEM_SUCC = prove
+ (`!S n. SetTheory S ==> st_mem S (st_univ S n) (st_univ S (SUC n))`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[SET_THEORY] THEN
+  DISCH_THEN (ACCEPT_TAC o SPEC_ALL o CONJUNCT1 o
+    CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2));;
+
+let ST_UNIV_TRANS = prove
+ (`!S n x y. SetTheory S /\ st_mem S x y /\ st_mem S y (st_univ S n)
+             ==> st_mem S x (st_univ S n)`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[SET_THEORY] THEN
+  DISCH_THEN (CONJUNCTS_THEN2
+    (MP_TAC o SPECL [`n:num`; `x:V`; `y:V`] o CONJUNCT1 o
+     CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2)
+    ASSUME_TAC) THEN
+  ASM_REWRITE_TAC[]);;
+
+let ST_SEP_MEM_UNIV = prove
+ (`!S n A P. SetTheory S /\ st_mem S A (st_univ S n)
+             ==> st_mem S (st_sep S A P) (st_univ S n)`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[SET_THEORY] THEN
+  DISCH_THEN (CONJUNCTS_THEN2
+    (MP_TAC o SPECL [`n:num`; `A:V`; `P:V->bool`] o CONJUNCT1 o
+     CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2)
+    ASSUME_TAC) THEN
+  ASM_REWRITE_TAC[]);;
+
+let ST_MEM_UNIV_ZERO = prove
+ (`!S x. SetTheory S ==> (st_mem S x (st_univ S 0) <=> (!z. st_mem S z x ==> z = st_pt S))`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[SET_THEORY] THEN
+  DISCH_THEN (ACCEPT_TAC o SPEC_ALL o CONJUNCT1 o
+    CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2));;
+
+let ST_NOT_MEM_PT = prove
+ (`!S x. SetTheory S ==> ~(st_mem S x (st_pt S))`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[SET_THEORY] THEN
+  DISCH_THEN (MP_TAC o CONJUNCT1 o
+    CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o
+    CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2) THEN
+  MESON_TAC[]);;
+
+let ST_PT_NOT_MEM_UNIV = prove
+ (`!S n. SetTheory S ==> ~(st_mem S (st_pt S) (st_univ S n))`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[SET_THEORY] THEN
+  DISCH_THEN (ACCEPT_TAC o SPEC_ALL o CONJUNCT1 o
+    CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o
+    CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2));;
+
+let ST_GRAPH_MEM_PISET = prove
+ (`!S A B f. SetTheory S /\ (!x. st_mem S x A ==> st_mem S (f x) (B x))
+             ==> st_mem S (st_graph S A f) (st_piSet S A B)`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[SET_THEORY] THEN
+  DISCH_THEN (CONJUNCTS_THEN2
+    (MP_TAC o SPECL [`A:V`; `B:V->V`; `f:V->V`] o CONJUNCT1 o
+     CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o
+     CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2)
+    ASSUME_TAC) THEN
+  ASM_REWRITE_TAC[]);;
+
+let ST_APP_GRAPH = prove
+ (`!S A f x. SetTheory S /\ st_mem S x A ==> st_app S (st_graph S A f) x = f x`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[SET_THEORY] THEN
+  DISCH_THEN (CONJUNCTS_THEN2
+    (MP_TAC o SPECL [`A:V`; `f:V->V`; `x:V`] o CONJUNCT1 o
+     CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o
+     CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2)
+    ASSUME_TAC) THEN
+  ASM_REWRITE_TAC[]);;
+
+let ST_APP_MEM_PISET = prove
+ (`!S A B f x. SetTheory S /\ st_mem S f (st_piSet S A B) /\ st_mem S x A
+               ==> st_mem S (st_app S f x) (B x)`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[SET_THEORY] THEN
+  DISCH_THEN (CONJUNCTS_THEN2
+    (MP_TAC o SPECL [`A:V`; `B:V->V`; `f:V`; `x:V`] o CONJUNCT1 o
+     CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o
+     CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o
+     CONJUNCT2 o CONJUNCT2 o CONJUNCT2)
+    ASSUME_TAC) THEN
+  ASM_REWRITE_TAC[]);;
+
+let ST_PISET_NE_PT = prove
+ (`!S A B. SetTheory S ==> ~(st_piSet S A B = st_pt S)`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[SET_THEORY] THEN
+  DISCH_THEN (ACCEPT_TAC o SPEC_ALL o CONJUNCT1 o
+    CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o
+    CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o
+    CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2));;
+
+let ST_PT_NOT_MEM_PISET = prove
+ (`!S A B. SetTheory S ==> ~(st_mem S (st_pt S) (st_piSet S A B))`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[SET_THEORY] THEN
+  DISCH_THEN (ACCEPT_TAC o SPEC_ALL o CONJUNCT1 o
+    CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o
+    CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o
+    CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2));;
 
 let ST_MEM_BUNION = prove
  (`!S z A B. SetTheory S ==> (st_mem S z (st_bUnion S A B) <=> st_mem S z A \/ st_mem S z B)`,
@@ -227,11 +345,421 @@ let ST_ITEV_FALSE = prove
   EXISTS_TAC `S:st_ops` THEN ASM_REWRITE_TAC[st_iteV] THEN
   ASM_SIMP_TAC[ST_MEM_BUNION; ST_MEM_SEP]);;
 
-(* ------------------------------------------------------------------------- *)
-(* 2. Syntax: Names, Universe Levels, Expressions, Declarations, Env         *)
-(*    Ported from ConLeche/Kernel/Name.lean, Level.lean, Expr.lean, Env.lean *)
-(* ------------------------------------------------------------------------- *)
+let ST_TRUTHVAL_MEM_UNIV_ZERO = prove
+ (`!S P. SetTheory S ==> st_mem S (st_truthVal S P) (st_univ S 0)`,
+  REPEAT STRIP_TAC THEN ASM_SIMP_TAC[ST_MEM_UNIV_ZERO; ST_MEM_TRUTHVAL]);;
 
+let ST_EQV_MEM_UNIV_ZERO = prove
+ (`!S a b. SetTheory S ==> st_mem S (st_eqv S a b) (st_univ S 0)`,
+  REWRITE_TAC[st_eqv; ST_TRUTHVAL_MEM_UNIV_ZERO]);;
+
+let ST_UNIV_CUMUL = prove
+ (`!n S x. SetTheory S /\ st_mem S x (st_univ S 0) ==> st_mem S x (st_univ S n)`,
+  INDUCT_TAC THEN SIMP_TAC[] THEN REPEAT STRIP_TAC THEN
+  MATCH_MP_TAC ST_UNIV_TRANS THEN EXISTS_TAC `st_univ S n` THEN
+  ASM_SIMP_TAC[ST_UNIV_MEM_SUCC]);;
+
+let ST_EMPTY_MEM_UNIV = prove
+ (`!S n. SetTheory S ==> st_mem S (st_empty S) (st_univ S n)`,
+  REPEAT STRIP_TAC THEN MATCH_MP_TAC ST_UNIV_CUMUL THEN
+  ASM_REWRITE_TAC[st_empty] THEN ASM_SIMP_TAC[ST_TRUTHVAL_MEM_UNIV_ZERO]);;
+
+let ST_EMPTY_NE_PT = prove
+ (`!S. SetTheory S ==> ~(st_empty S = st_pt S)`,
+  REPEAT STRIP_TAC THEN
+  MP_TAC (ISPECL [`S:st_ops`; `0`] ST_EMPTY_MEM_UNIV) THEN
+  ASM_REWRITE_TAC[] THEN ASM_SIMP_TAC[ST_PT_NOT_MEM_UNIV]);;
+
+let ST_EMPTY_MEM_TYPEU = prove
+ (`!S n. SetTheory S ==> st_mem S (st_empty S) (st_typeU S n)`,
+  REPEAT STRIP_TAC THEN REWRITE_TAC[st_typeU] THEN
+  COND_CASES_TAC THEN ASM_SIMP_TAC[ST_EMPTY_MEM_UNIV; ST_MEM_SEP]);;
+
+let ST_TYPEU_NE_PT = prove
+ (`!S n. SetTheory S ==> ~(st_typeU S n = st_pt S)`,
+  REPEAT STRIP_TAC THEN
+  MP_TAC (ISPECL [`S:st_ops`; `n:num`] ST_EMPTY_MEM_TYPEU) THEN
+  ASM_REWRITE_TAC[] THEN ASM_SIMP_TAC[ST_NOT_MEM_PT]);;
+
+let ST_ISTY_TYPEU = prove
+ (`!S n. SetTheory S ==> st_IsTy S (st_typeU S n)`,
+  REPEAT STRIP_TAC THEN REWRITE_TAC[st_IsTy; st_Strict1] THEN
+  ASM_SIMP_TAC[ST_TYPEU_NE_PT] THEN DISJ2_TAC THEN
+  REWRITE_TAC[st_typeU] THEN COND_CASES_TAC THEN
+  ASM_SIMP_TAC[ST_MEM_SEP; ST_PT_NOT_MEM_UNIV]);;
+
+let ST_ISTY_OF_MEM_TYPEU = prove
+ (`!S n A. SetTheory S /\ st_mem S A (st_typeU S n) ==> st_IsTy S A`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[st_typeU; st_IsTy] THEN
+  COND_CASES_TAC THENL
+  [STRIP_TAC THEN CONJ_TAC THENL
+   [ASM_MESON_TAC[ST_PT_NOT_MEM_UNIV];
+    DISJ1_TAC THEN ASM_MESON_TAC[ST_MEM_UNIV_ZERO]];
+   DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
+   ASM_SIMP_TAC[ST_MEM_SEP] THEN STRIP_TAC THENL
+   [CONJ_TAC THENL
+    [ASM_MESON_TAC[ST_PT_NOT_MEM_UNIV];
+     DISJ1_TAC THEN ASM_MESON_TAC[ST_MEM_UNIV_ZERO]];
+    UNDISCH_TAC `st_Strict1 S A` THEN REWRITE_TAC[st_Strict1] THEN MESON_TAC[]]]);;
+
+let ST_ISTY_PIV = prove
+ (`!S A B. SetTheory S ==> st_IsTy S (st_piV S A B)`,
+  REPEAT STRIP_TAC THEN REWRITE_TAC[st_piV; st_piR] THEN
+  ASM_CASES_TAC `!x. st_mem S x A ==> st_mem S (B x) (st_univ S 0)` THENL
+  [ASM_SIMP_TAC[ST_ITEV_TRUE] THEN REWRITE_TAC[st_IsTy] THEN CONJ_TAC THENL
+   [MP_TAC (ISPECL [`S:st_ops`; `!x. st_mem S x A ==> st_mem S (st_pt S) (B x)`]
+              ST_TRUTHVAL_MEM_UNIV_ZERO) THEN
+    ASM_MESON_TAC[ST_PT_NOT_MEM_UNIV];
+    DISJ1_TAC THEN
+    MP_TAC (ISPECL [`S:st_ops`; `!x. st_mem S x A ==> st_mem S (st_pt S) (B x)`]
+              ST_TRUTHVAL_MEM_UNIV_ZERO) THEN
+    ASM_SIMP_TAC[ST_MEM_TRUTHVAL]];
+   ASM_SIMP_TAC[ST_ITEV_FALSE] THEN REWRITE_TAC[st_IsTy; st_Strict1] THEN
+   ASM_SIMP_TAC[ST_PISET_NE_PT; ST_PT_NOT_MEM_PISET]]);;
+
+let ST_NE_PT_OF_ISTY = prove
+ (`!S B y.
+     st_IsTy S B /\ ~(st_mem S B (st_univ S 0)) /\ st_mem S y B
+     ==> ~(y = st_pt S)`,
+  REWRITE_TAC[st_IsTy; st_Strict1] THEN MESON_TAC[]);;
+
+let ST_LAMV_TRUE = prove
+ (`!S A f. SetTheory S /\ (!x. st_mem S x A ==> f x = st_pt S)
+           ==> st_lamV S A f = st_pt S`,
+  REPEAT STRIP_TAC THEN REWRITE_TAC[st_lamV; st_lamR] THEN
+  ASM_SIMP_TAC[ST_ITEV_TRUE]);;
+
+let ST_LAMV_FALSE = prove
+ (`!S A f. SetTheory S /\ ~(!x. st_mem S x A ==> f x = st_pt S)
+           ==> st_lamV S A f = st_graph S A f`,
+  REPEAT STRIP_TAC THEN REWRITE_TAC[st_lamV; st_lamR] THEN
+  ASM_SIMP_TAC[ST_ITEV_FALSE]);;
+
+let ST_PIV_TRUE = prove
+ (`!S A B. SetTheory S /\ (!x. st_mem S x A ==> st_mem S (B x) (st_univ S 0))
+           ==> st_piV S A B = st_truthVal S (!x. st_mem S x A ==> st_mem S (st_pt S) (B x))`,
+  REPEAT STRIP_TAC THEN REWRITE_TAC[st_piV; st_piR] THEN
+  ASM_SIMP_TAC[ST_ITEV_TRUE]);;
+
+let ST_PIV_FALSE = prove
+ (`!S A B. SetTheory S /\ ~(!x. st_mem S x A ==> st_mem S (B x) (st_univ S 0))
+           ==> st_piV S A B = st_piSet S A B`,
+  REPEAT STRIP_TAC THEN REWRITE_TAC[st_piV; st_piR] THEN
+  ASM_SIMP_TAC[ST_ITEV_FALSE]);;
+
+let ST_NOT_PTBODY_OF_NOT_PROPFIBRES = prove
+ (`!S A B f.
+     (!x. st_mem S x A ==> st_mem S (f x) (B x)) /\
+     (!x. st_mem S x A ==> st_IsTy S (B x)) /\
+     ~(!x. st_mem S x A ==> st_mem S (B x) (st_univ S 0))
+     ==> ~(!x. st_mem S x A ==> f x = st_pt S)`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[st_IsTy; st_Strict1] THEN MESON_TAC[]);;
+
+let ST_PTBODY_OF_PROPFIBRES = prove
+ (`!S A B f.
+     SetTheory S /\
+     (!x. st_mem S x A ==> st_mem S (f x) (B x)) /\
+     (!x. st_mem S x A ==> st_mem S (B x) (st_univ S 0))
+     ==> (!x. st_mem S x A ==> f x = st_pt S) /\
+         (!x. st_mem S x A ==> st_mem S (st_pt S) (B x))`,
+  REPEAT GEN_TAC THEN DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
+  ASM_SIMP_TAC[ST_MEM_UNIV_ZERO] THEN MESON_TAC[]);;
+
+let ST_LAMV_MEM = prove
+ (`!S A B f.
+     SetTheory S /\
+     (!x. st_mem S x A ==> st_mem S (f x) (B x)) /\
+     (!x. st_mem S x A ==> st_IsTy S (B x))
+     ==> st_mem S (st_lamV S A f) (st_piV S A B)`,
+  REPEAT STRIP_TAC THEN
+  ASM_CASES_TAC `!x. st_mem S x A ==> st_mem S (B x) (st_univ S 0)` THENL
+  [MP_TAC (ISPECL [`S:st_ops`; `A:V`; `B:V->V`; `f:V->V`] ST_PTBODY_OF_PROPFIBRES) THEN
+   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
+   ASM_SIMP_TAC[ST_LAMV_TRUE; ST_PIV_TRUE; ST_MEM_TRUTHVAL];
+   MP_TAC (ISPECL [`S:st_ops`; `A:V`; `B:V->V`; `f:V->V`] ST_NOT_PTBODY_OF_NOT_PROPFIBRES) THEN
+   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
+   ASM_SIMP_TAC[ST_LAMV_FALSE; ST_PIV_FALSE; ST_GRAPH_MEM_PISET]]);;
+
+let ST_APP_MEM_PIV = prove
+ (`!S A B f a.
+     SetTheory S /\
+     st_mem S f (st_piV S A B) /\
+     st_mem S a A /\
+     ~(f = st_pt S)
+     ==> st_mem S (st_app S f a) (B a)`,
+  REPEAT GEN_TAC THEN
+  ASM_CASES_TAC `!x. st_mem S x A ==> st_mem S (B x) (st_univ S 0)` THENL
+  [STRIP_TAC THEN
+   MP_TAC (ISPECL [`S:st_ops`; `A:V`; `B:V->V`] ST_PIV_TRUE) THEN
+   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
+   UNDISCH_TAC `st_mem S f (st_piV S A B)` THEN
+   ASM_SIMP_TAC[ST_MEM_TRUTHVAL];
+   STRIP_TAC THEN
+   MP_TAC (ISPECL [`S:st_ops`; `A:V`; `B:V->V`] ST_PIV_FALSE) THEN
+   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
+   MATCH_MP_TAC ST_APP_MEM_PISET THEN EXISTS_TAC `A:V` THEN
+   UNDISCH_TAC `st_mem S f (st_piV S A B)` THEN
+   ASM_SIMP_TAC[]]);;
+
+let ST_APP_LAMV = prove
+ (`!S A f a.
+     SetTheory S /\ st_mem S a A /\
+     ~(!x. st_mem S x A ==> f x = st_pt S)
+     ==> st_app S (st_lamV S A f) a = f a`,
+  SIMP_TAC[ST_LAMV_FALSE; ST_APP_GRAPH]);;
+
+let ST_PISET_MEM_UNIV = prove
+ (`!S m n A B.
+     SetTheory S /\
+     st_mem S A (st_univ S m) /\
+     (!x. st_mem S x A ==> st_mem S (B x) (st_univ S n))
+     ==> st_mem S (st_piSet S A B) (st_univ S (MAX m n))`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[SET_THEORY] THEN
+  STRIP_TAC THEN FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]);;
+
+let ST_APP_PT = prove
+ (`!S x. SetTheory S ==> st_app S (st_pt S) x = st_pt S`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[SET_THEORY] THEN
+  STRIP_TAC THEN ASM_REWRITE_TAC[]);;
+
+let ST_APP_LAMV_ALL = prove
+ (`!S A f a.
+     SetTheory S /\ st_mem S a A
+     ==> st_app S (st_lamV S A f) a = f a`,
+  REPEAT STRIP_TAC THEN
+  ASM_CASES_TAC `!x. st_mem S x A ==> f x = st_pt S` THENL
+  [ASM_SIMP_TAC[ST_LAMV_TRUE; ST_APP_PT] THEN ASM_MESON_TAC[];
+   ASM_SIMP_TAC[ST_LAMV_FALSE; ST_APP_GRAPH]]);;
+
+let ST_APP_MEM_PIV_ALL = prove
+ (`!S A B f a.
+     SetTheory S /\
+     st_mem S f (st_piV S A B) /\
+     st_mem S a A
+     ==> st_mem S (st_app S f a) (B a)`,
+  REPEAT GEN_TAC THEN
+  ASM_CASES_TAC `!x. st_mem S x A ==> st_mem S (B x) (st_univ S 0)` THENL
+  [STRIP_TAC THEN
+   MP_TAC (ISPECL [`S:st_ops`; `A:V`; `B:V->V`] ST_PIV_TRUE) THEN
+   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
+   UNDISCH_TAC `st_mem S f (st_piV S A B)` THEN
+   ASM_SIMP_TAC[ST_MEM_TRUTHVAL; ST_APP_PT];
+   STRIP_TAC THEN
+   MP_TAC (ISPECL [`S:st_ops`; `A:V`; `B:V->V`] ST_PIV_FALSE) THEN
+   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
+   MATCH_MP_TAC ST_APP_MEM_PISET THEN EXISTS_TAC `A:V` THEN
+   UNDISCH_TAC `st_mem S f (st_piV S A B)` THEN
+   ASM_SIMP_TAC[]]);;
+
+let ST_MEM_UNIV_OF_MEM_TYPEU = prove
+ (`!S n A. SetTheory S /\ st_mem S A (st_typeU S n) ==> st_mem S A (st_univ S n)`,
+  GEN_TAC THEN INDUCT_TAC THEN GEN_TAC THEN
+  REWRITE_TAC[st_typeU; NOT_SUC; IMP_CONJ] THEN SIMP_TAC[ST_MEM_SEP]);;
+
+let ST_TYPEU_MEM_TYPEU_SUCC = prove
+ (`!S n. SetTheory S ==> st_mem S (st_typeU S n) (st_typeU S (SUC n))`,
+  REPEAT STRIP_TAC THEN
+  GEN_REWRITE_TAC RAND_CONV [st_typeU] THEN REWRITE_TAC[NOT_SUC] THEN
+  ASM_SIMP_TAC[ST_MEM_SEP] THEN CONJ_TAC THENL
+  [REWRITE_TAC[st_typeU] THEN COND_CASES_TAC THEN
+   ASM_SIMP_TAC[ST_UNIV_MEM_SUCC; ST_SEP_MEM_UNIV];
+   DISJ2_TAC THEN REWRITE_TAC[st_Strict1] THEN
+   ASM_SIMP_TAC[ST_TYPEU_NE_PT] THEN
+   REWRITE_TAC[st_typeU] THEN COND_CASES_TAC THEN
+   ASM_SIMP_TAC[ST_PT_NOT_MEM_UNIV; ST_MEM_SEP]]);;
+
+let ST_PIV_MEM_TYPEU = prove
+ (`!S u v A B.
+     SetTheory S /\
+     st_mem S A (st_typeU S u) /\
+     (!x. st_mem S x A ==> st_mem S (B x) (st_typeU S v))
+     ==> st_mem S (st_piV S A B) (st_typeU S (imax_nat u v))`,
+  GEN_TAC THEN GEN_TAC THEN INDUCT_TAC THEN REPEAT GEN_TAC THEN STRIP_TAC THENL
+  [REWRITE_TAC[IMAX_NAT_ZERO_RIGHT] THEN
+   SUBGOAL_THEN `!x. st_mem S x A ==> st_mem S (B x) (st_univ S 0)` ASSUME_TAC THENL
+   [REPEAT STRIP_TAC THEN
+    MP_TAC (ISPECL [`S:st_ops`; `0`; `B (x:V):V`] ST_MEM_UNIV_OF_MEM_TYPEU) THEN
+    ASM_SIMP_TAC[];
+    ASM_SIMP_TAC[ST_PIV_TRUE] THEN REWRITE_TAC[st_typeU] THEN
+    ASM_SIMP_TAC[ST_TRUTHVAL_MEM_UNIV_ZERO]];
+   REWRITE_TAC[IMAX_NAT_SUCC_RIGHT] THEN
+   SUBGOAL_THEN `~(MAX u (SUC v) = 0)` ASSUME_TAC THENL
+   [REWRITE_TAC[MAX] THEN COND_CASES_TAC THEN REWRITE_TAC[NOT_SUC] THEN DISCH_THEN SUBST_ALL_TAC THEN POP_ASSUM MP_TAC THEN REWRITE_TAC[LE_0];
+    REWRITE_TAC[st_typeU] THEN ASM_SIMP_TAC[ST_MEM_SEP] THEN
+    ASM_CASES_TAC `!x. st_mem S x A ==> st_mem S (B x) (st_univ S 0)` THENL
+    [ASM_SIMP_TAC[ST_PIV_TRUE] THEN CONJ_TAC THENL
+     [MATCH_MP_TAC ST_UNIV_CUMUL THEN ASM_SIMP_TAC[ST_TRUTHVAL_MEM_UNIV_ZERO];
+      DISJ1_TAC THEN ASM_SIMP_TAC[ST_TRUTHVAL_MEM_UNIV_ZERO]];
+     ASM_SIMP_TAC[ST_PIV_FALSE] THEN CONJ_TAC THENL
+     [MATCH_MP_TAC ST_PISET_MEM_UNIV THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
+      [ASM_MESON_TAC[ST_MEM_UNIV_OF_MEM_TYPEU];
+       ASM_MESON_TAC[ST_MEM_UNIV_OF_MEM_TYPEU]];
+      DISJ2_TAC THEN REWRITE_TAC[st_Strict1] THEN
+      ASM_SIMP_TAC[ST_PISET_NE_PT; ST_PT_NOT_MEM_PISET]]]]]);;
+
+(* Section 1B: Least Fixed Points Inside the Set Theory (`LfpSet`) *)
+let InUniv = new_definition
+  `InUniv S n (W : 'i -> V) <=> (!i:'i. st_mem S (W i) (st_univ S n))`;;
+
+let FamLe = new_definition
+  `FamLe S (W : 'i -> V) (W' : 'i -> V) <=> (!i:'i. st_Sub S (W i) (W' i))`;;
+
+let FAMLE_REFL = prove
+ (`!S (W : 'i -> V). FamLe S W W`,
+  REWRITE_TAC[FamLe; ST_SUB_REFL]);;
+
+let FAMLE_TRANS = prove
+ (`!S (W : 'i -> V) W' W''.
+     FamLe S W W' /\ FamLe S W' W'' ==> FamLe S W W''`,
+  REWRITE_TAC[FamLe] THEN MESON_TAC[ST_SUB_TRANS]);;
+
+let IsClosedFam = new_definition
+  `IsClosedFam S n (Phi : ('i -> V) -> 'i -> V) (W : 'i -> V) <=>
+     InUniv S n W /\ FamLe S (Phi W) W`;;
+
+let MonoFam = new_definition
+  `MonoFam S n (Phi : ('i -> V) -> 'i -> V) <=>
+     (!W W'. InUniv S n W /\ InUniv S n W' /\ FamLe S W W'
+             ==> FamLe S (Phi W) (Phi W'))`;;
+
+let MapsFam = new_definition
+  `MapsFam S n (Phi : ('i -> V) -> 'i -> V) <=>
+     (!W. InUniv S n W ==> InUniv S n (Phi W))`;;
+
+let lfpFamSet = new_definition
+  `lfpFamSet S n (Phi : ('i -> V) -> 'i -> V) (L0 : 'i -> V) (i : 'i) =
+     st_sep S (L0 i) (\x. !X. IsClosedFam S n Phi X ==> st_mem S x (X i))`;;
+
+let MEM_LFPFAMSET = prove
+ (`!S n (Phi : ('i -> V) -> 'i -> V) L0 i x.
+     SetTheory S /\ IsClosedFam S n Phi L0
+     ==> (st_mem S x (lfpFamSet S n Phi L0 i) <=>
+          (!X. IsClosedFam S n Phi X ==> st_mem S x (X i)))`,
+  REPEAT STRIP_TAC THEN REWRITE_TAC[lfpFamSet] THEN
+  ASM_SIMP_TAC[ST_MEM_SEP] THEN ASM_MESON_TAC[]);;
+
+let LFPFAMSET_LEAST = prove
+ (`!S n (Phi : ('i -> V) -> 'i -> V) L0 X.
+     SetTheory S /\ IsClosedFam S n Phi L0 /\ IsClosedFam S n Phi X
+     ==> FamLe S (lfpFamSet S n Phi L0) X`,
+  REWRITE_TAC[FamLe; st_Sub] THEN MESON_TAC[MEM_LFPFAMSET]);;
+
+let LFPFAMSET_MEM = prove
+ (`!S n (Phi : ('i -> V) -> 'i -> V) L0.
+     SetTheory S /\ IsClosedFam S n Phi L0
+     ==> InUniv S n (lfpFamSet S n Phi L0)`,
+  REWRITE_TAC[IsClosedFam; InUniv; lfpFamSet] THEN
+  MESON_TAC[ST_SEP_MEM_UNIV]);;
+
+let LFPFAMSET_CLOSED = prove
+ (`!S n (Phi : ('i -> V) -> 'i -> V) L0.
+     SetTheory S /\ IsClosedFam S n Phi L0 /\ MonoFam S n Phi
+     ==> FamLe S (Phi (lfpFamSet S n Phi L0)) (lfpFamSet S n Phi L0)`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN REWRITE_TAC[FamLe; st_Sub] THEN
+  REPEAT GEN_TAC THEN DISCH_TAC THEN
+  MP_TAC (ISPECL [`S:st_ops`; `n:num`; `Phi:('i->V)->'i->V`; `L0:'i->V`; `i:'i`; `z:V`]
+            MEM_LFPFAMSET) THEN
+  ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
+  GEN_TAC THEN DISCH_TAC THEN
+  MP_TAC (ISPECL [`S:st_ops`; `n:num`; `Phi:('i->V)->'i->V`; `L0:'i->V`; `X:'i->V`]
+            LFPFAMSET_LEAST) THEN
+  MP_TAC (ISPECL [`S:st_ops`; `n:num`; `Phi:('i->V)->'i->V`; `L0:'i->V`]
+            LFPFAMSET_MEM) THEN
+  ASM_REWRITE_TAC[] THEN REPEAT STRIP_TAC THEN
+  UNDISCH_TAC `MonoFam S n (Phi:('i->V)->'i->V)` THEN
+  REWRITE_TAC[MonoFam] THEN
+  DISCH_THEN (MP_TAC o SPECL [`lfpFamSet S n (Phi:('i->V)->'i->V) L0`; `X:'i->V`]) THEN
+  UNDISCH_TAC `IsClosedFam S n (Phi:('i->V)->'i->V) X` THEN
+  REWRITE_TAC[IsClosedFam] THEN STRIP_TAC THEN
+  ASM_REWRITE_TAC[] THEN
+  UNDISCH_TAC `FamLe S (Phi X) (X:'i->V)` THEN
+  REWRITE_TAC[FamLe; st_Sub] THEN ASM_SIMP_TAC[]);;
+
+let LFPFAMSET_FIXED = prove
+ (`!S n (Phi : ('i -> V) -> 'i -> V) L0.
+     SetTheory S /\ IsClosedFam S n Phi L0 /\ MonoFam S n Phi /\ MapsFam S n Phi
+     ==> FamLe S (lfpFamSet S n Phi L0) (Phi (lfpFamSet S n Phi L0))`,
+  REPEAT STRIP_TAC THEN MATCH_MP_TAC LFPFAMSET_LEAST THEN
+  ASM_REWRITE_TAC[IsClosedFam] THEN CONJ_TAC THENL
+  [MP_TAC (ISPECL [`S:st_ops`; `n:num`; `Phi:('i->V)->'i->V`; `L0:'i->V`] LFPFAMSET_MEM) THEN
+   UNDISCH_TAC `MapsFam S n (Phi:('i->V)->'i->V)` THEN
+   REWRITE_TAC[MapsFam] THEN ASM_SIMP_TAC[];
+   MP_TAC (ISPECL [`S:st_ops`; `n:num`; `Phi:('i->V)->'i->V`; `L0:'i->V`] LFPFAMSET_MEM) THEN
+   MP_TAC (ISPECL [`S:st_ops`; `n:num`; `Phi:('i->V)->'i->V`; `L0:'i->V`] LFPFAMSET_CLOSED) THEN
+   UNDISCH_TAC `MapsFam S n (Phi:('i->V)->'i->V)` THEN
+   UNDISCH_TAC `MonoFam S n (Phi:('i->V)->'i->V)` THEN
+   REWRITE_TAC[MapsFam; MonoFam] THEN ASM_SIMP_TAC[]]);;
+
+let LFPFAMSET_EQ = prove
+ (`!S n (Phi : ('i -> V) -> 'i -> V) L0 i.
+     SetTheory S /\ IsClosedFam S n Phi L0 /\ MonoFam S n Phi /\ MapsFam S n Phi
+     ==> Phi (lfpFamSet S n Phi L0) i = lfpFamSet S n Phi L0 i`,
+  REPEAT STRIP_TAC THEN MATCH_MP_TAC ST_SUB_ANTISYMM THEN
+  EXISTS_TAC `S:st_ops` THEN ASM_REWRITE_TAC[] THEN
+  MP_TAC (ISPECL [`S:st_ops`; `n:num`; `Phi:('i->V)->'i->V`; `L0:'i->V`] LFPFAMSET_CLOSED) THEN
+  MP_TAC (ISPECL [`S:st_ops`; `n:num`; `Phi:('i->V)->'i->V`; `L0:'i->V`] LFPFAMSET_FIXED) THEN
+  ASM_REWRITE_TAC[FamLe] THEN SIMP_TAC[]);;
+
+let sepFam = new_definition
+  `sepFam S n (Phi : ('i -> V) -> 'i -> V) L0 (P : 'i -> V -> bool) (i : 'i) =
+     st_sep S (lfpFamSet S n Phi L0 i) (P i)`;;
+
+let SEPFAM_MEM = prove
+ (`!S n (Phi : ('i -> V) -> 'i -> V) L0 P.
+     SetTheory S /\ IsClosedFam S n Phi L0
+     ==> InUniv S n (sepFam S n Phi L0 P)`,
+  REPEAT GEN_TAC THEN DISCH_TAC THEN
+  MP_TAC (ISPECL [`S:st_ops`; `n:num`; `Phi:('i->V)->'i->V`; `L0:'i->V`] LFPFAMSET_MEM) THEN
+  ASM_REWRITE_TAC[InUniv; sepFam] THEN ASM_SIMP_TAC[ST_SEP_MEM_UNIV]);;
+
+let SEPFAM_LE = prove
+ (`!S n (Phi : ('i -> V) -> 'i -> V) L0 P.
+     SetTheory S ==> FamLe S (sepFam S n Phi L0 P) (lfpFamSet S n Phi L0)`,
+  REWRITE_TAC[FamLe; st_Sub; sepFam] THEN SIMP_TAC[ST_MEM_SEP]);;
+
+let LFPFAMSET_INDUCTION = prove
+ (`!S n (Phi : ('i -> V) -> 'i -> V) L0 P i x.
+     SetTheory S /\ IsClosedFam S n Phi L0 /\ MonoFam S n Phi /\
+     (!j y. st_mem S y (Phi (sepFam S n Phi L0 P) j) ==> P j y) /\
+     st_mem S x (lfpFamSet S n Phi L0 i)
+     ==> P i x`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  SUBGOAL_THEN `IsClosedFam S n (Phi:('i->V)->'i->V) (sepFam S n Phi L0 P)` ASSUME_TAC THENL
+  [REWRITE_TAC[IsClosedFam] THEN CONJ_TAC THENL
+   [MP_TAC (ISPECL [`S:st_ops`; `n:num`; `Phi:('i->V)->'i->V`; `L0:'i->V`; `P:'i->V->bool`] SEPFAM_MEM) THEN
+    ASM_SIMP_TAC[];
+    REWRITE_TAC[FamLe; st_Sub; sepFam] THEN REPEAT GEN_TAC THEN DISCH_TAC THEN
+    ASM_SIMP_TAC[ST_MEM_SEP] THEN
+    MP_TAC (ISPECL [`S:st_ops`; `n:num`; `Phi:('i->V)->'i->V`; `L0:'i->V`; `P:'i->V->bool`] SEPFAM_MEM) THEN
+    MP_TAC (ISPECL [`S:st_ops`; `n:num`; `Phi:('i->V)->'i->V`; `L0:'i->V`] LFPFAMSET_MEM) THEN
+    MP_TAC (ISPECL [`S:st_ops`; `n:num`; `Phi:('i->V)->'i->V`; `L0:'i->V`; `P:'i->V->bool`] SEPFAM_LE) THEN
+    MP_TAC (ISPECL [`S:st_ops`; `n:num`; `Phi:('i->V)->'i->V`; `L0:'i->V`] LFPFAMSET_CLOSED) THEN
+    ASM_REWRITE_TAC[] THEN REPEAT STRIP_TAC THEN
+    UNDISCH_TAC `MonoFam S n (Phi:('i->V)->'i->V)` THEN
+    REWRITE_TAC[MonoFam] THEN
+    DISCH_THEN (MP_TAC o SPECL [`sepFam S n (Phi:('i->V)->'i->V) L0 P`;
+                                `lfpFamSet S n (Phi:('i->V)->'i->V) L0`]) THEN
+    ASM_REWRITE_TAC[] THEN
+    UNDISCH_TAC `FamLe S (Phi (lfpFamSet S n (Phi:('i->V)->'i->V) L0)) (lfpFamSet S n Phi L0)` THEN
+    REWRITE_TAC[FamLe; st_Sub] THEN ASM_SIMP_TAC[]];
+   MP_TAC (ISPECL [`S:st_ops`; `n:num`; `Phi:('i->V)->'i->V`; `L0:'i->V`;
+                   `sepFam S n (Phi:('i->V)->'i->V) L0 P`] LFPFAMSET_LEAST) THEN
+   ASM_REWRITE_TAC[FamLe; st_Sub; sepFam] THEN ASM_SIMP_TAC[ST_MEM_SEP]]);;
+
+let CLOSEDFAM_ZERO = prove
+ (`!S (Phi : ('i -> V) -> 'i -> V).
+     SetTheory S /\ MapsFam S 0 Phi
+     ==> IsClosedFam S 0 Phi (\i. st_unitSet S)`,
+  REPEAT STRIP_TAC THEN
+  SUBGOAL_THEN `InUniv S 0 (\i:'i. st_unitSet S)` ASSUME_TAC THENL
+  [REWRITE_TAC[InUniv; st_unitSet] THEN ASM_SIMP_TAC[ST_MEM_UNIV_ZERO; ST_MEM_UPAIR];
+   REWRITE_TAC[IsClosedFam] THEN ASM_REWRITE_TAC[FamLe; st_Sub] THEN
+   UNDISCH_TAC `MapsFam S 0 (Phi:('i->V)->'i->V)` THEN
+   REWRITE_TAC[MapsFam] THEN DISCH_THEN (MP_TAC o SPEC `(\i:'i. st_unitSet S)`) THEN
+   ASM_REWRITE_TAC[InUniv; st_unitSet] THEN
+   ASM_SIMP_TAC[ST_MEM_UNIV_ZERO; ST_MEM_UPAIR]]);;
+
+(* Section 2-4 test *)
 let name_INDUCT, name_RECURSION = define_type
   "kname = NAnon
          | NStr kname num
@@ -243,7 +771,12 @@ let eqName      = new_definition `eqName = NStr NAnon 3`;;
 let natName     = new_definition `natName = NStr NAnon 4`;;
 let natZeroName = new_definition `natZeroName = NStr natName 1`;;
 let natSuccName = new_definition `natSuccName = NStr natName 2`;;
-let quotName    = new_definition `quotName = NStr NAnon 5`;;
+let natDivName  = new_definition `natDivName = NStr natName 3`;;
+let natModName  = new_definition `natModName = NStr natName 4`;;
+let quotName     = new_definition `quotName = NStr NAnon 5`;;
+let quotMkName   = new_definition `quotMkName = NStr quotName 1`;;
+let quotLiftName = new_definition `quotLiftName = NStr quotName 2`;;
+let quotIndName  = new_definition `quotIndName = NStr quotName 3`;;
 let charName    = new_definition `charName = NStr NAnon 12`;;
 let charOfNatName = new_definition `charOfNatName = NStr charName 1`;;
 let listName    = new_definition `listName = NStr NAnon 13`;;
@@ -251,6 +784,7 @@ let listNilName = new_definition `listNilName = NStr listName 1`;;
 let listConsName = new_definition `listConsName = NStr listName 2`;;
 let stringOfListName = new_definition `stringOfListName = NStr NAnon 14`;;
 let uParamName  = new_definition `uParamName = NStr NAnon 100`;;
+let vParamName  = new_definition `vParamName = NStr NAnon 101`;;
 
 let level_INDUCT, level_RECURSION = define_type
   "klevel = LZero
@@ -312,6 +846,17 @@ let LEVEL_SUBSTFN_COMP = prove
      Level_substFn (Level_substFn phi params ls) ks vs n`,
   REPEAT GEN_TAC THEN REWRITE_TAC[LEVEL_SUBSTFN; LEVEL_SUBST_GO_MAP; LEVEL_EVAL_SUBST]);;
 
+let LEVEL_SUBSTFN_NIL = prove
+ (`!phi1 phi2 n. Level_substFn phi1 [] [] n = Level_substFn phi2 [] [] n`,
+  REWRITE_TAC[LEVEL_SUBSTFN; LEVEL_SUBST_GO; LEVEL_EVAL]);;
+
+let LEVEL_SUBSTFN_ZERO_ONE = prove
+ (`!phi1 phi2 n.
+     Level_substFn phi1 [uParamName] [LZero] n =
+     Level_substFn phi2 [uParamName] [LZero] n`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[LEVEL_SUBSTFN; LEVEL_SUBST_GO; LEVEL_SUBST_HEAD] THEN
+  COND_CASES_TAC THEN REWRITE_TAC[LEVEL_EVAL]);;
+
 let LEVEL_COMBINING = new_definition
   `Level_combining u v = LMax u v`;;
 
@@ -324,6 +869,7 @@ let LEVEL_ISEQUIV = new_definition
 
 let LEVEL_ISEQUIVLIST = new_definition
   `Level_isEquivList (us : klevel list) (vs : klevel list) <=>
+     LENGTH us = LENGTH vs /\
      (!ks phi n. Level_substFn phi ks us n = Level_substFn phi ks vs n)`;;
 
 let LEVEL_ISEQUIV_SOUND = prove
@@ -466,13 +1012,26 @@ let hint_INDUCT, hint_RECURSION = define_type
 let basis_kind_INDUCT, basis_kind_RECURSION = define_type
   "basis_kind = BasisEq | BasisNat | BasisEmpty | BasisFalse | BasisQuot";;
 
+let quot_kind_INDUCT, quot_kind_RECURSION = define_type
+  "quot_kind = QType | QCtor | QLift | QInd";;
+
+let rec_rule_INDUCT, rec_rule_RECURSION = define_type
+  "rec_rule = MK_rec_rule kname num kexpr";;
+
+let rr_ctor = new_recursive_definition rec_rule_RECURSION
+  `!c nf rhs. rr_ctor (MK_rec_rule c nf rhs) = c`;;
+let rr_nfields = new_recursive_definition rec_rule_RECURSION
+  `!c nf rhs. rr_nfields (MK_rec_rule c nf rhs) = nf`;;
+let rr_rhs = new_recursive_definition rec_rule_RECURSION
+  `!c nf rhs. rr_rhs (MK_rec_rule c nf rhs) = rhs`;;
+
 let constant_info_INDUCT, constant_info_RECURSION = define_type
   "constant_info = CIAxiom constant_val
                  | CIDefn constant_val kexpr reducibility_hint
                  | CIThm constant_val
                  | CIInd constant_val
                  | CICtor constant_val num num
-                 | CIRec constant_val";;
+                 | CIRec constant_val num num (rec_rule list)";;
 
 let toConstantVal = new_recursive_definition constant_info_RECURSION
   `(!cv. toConstantVal (CIAxiom cv) = cv) /\
@@ -480,9 +1039,13 @@ let toConstantVal = new_recursive_definition constant_info_RECURSION
    (!cv. toConstantVal (CIThm cv) = cv) /\
    (!cv. toConstantVal (CIInd cv) = cv) /\
    (!cv np nf. toConstantVal (CICtor cv np nf) = cv) /\
-   (!cv. toConstantVal (CIRec cv) = cv)`;;
+   (!cv mj rp rls. toConstantVal (CIRec cv mj rp rls) = cv)`;;
 
 let ci_name = new_definition `ci_name ci = cv_name (toConstantVal ci)`;;
+
+let rec_rules_value = new_recursive_definition list_RECURSION
+  `(rec_rules_value ([] : rec_rule list) = (NONE : kexpr option)) /\
+   (!rl rls. rec_rules_value (CONS rl rls) = SOME (rr_rhs rl))`;;
 
 let const_value = new_recursive_definition constant_info_RECURSION
   `(!cv v h. const_value (CIDefn cv v h) = SOME v) /\
@@ -490,7 +1053,7 @@ let const_value = new_recursive_definition constant_info_RECURSION
    (!cv. const_value (CIThm cv) = NONE) /\
    (!cv. const_value (CIInd cv) = NONE) /\
    (!cv np nf. const_value (CICtor cv np nf) = NONE) /\
-   (!cv. const_value (CIRec cv) = NONE)`;;
+   (!cv mj rp rls. const_value (CIRec cv mj rp rls) = rec_rules_value rls)`;;
 
 let declaration_INDUCT, declaration_RECURSION = define_type
   "kdeclaration = DeclAxiom constant_val
@@ -499,7 +1062,7 @@ let declaration_INDUCT, declaration_RECURSION = define_type
                 | DeclOpaque constant_val kexpr
                 | DeclBasis basis_kind
                 | DeclInd (constant_info list) num
-                | DeclQuot constant_val";;
+                | DeclQuot quot_kind constant_val";;
 
 let proj_entry_INDUCT, proj_entry_RECURSION = define_type
   "proj_entry = MK_proj_entry kname num (kname list) num kname num kexpr klevel klevel";;
@@ -541,10 +1104,12 @@ let ENV_FINDPROJ = new_definition
 let pin_set_INDUCT, pin_set_RECURSION = define_type
   "nat_op_pin_set = MK_pin_set num kexpr kexpr";;
 
-(* ------------------------------------------------------------------------- *)
-(* 3. Valuation Operations and Relational Denotation (`Denotes`, `Model`)    *)
-(*    Ported from ConLeche/Model/Denotes.lean                                *)
-(* ------------------------------------------------------------------------- *)
+let pin_div = new_recursive_definition pin_set_RECURSION
+  `!n d m. pin_div (MK_pin_set n d m) = d`;;
+let pin_mod = new_recursive_definition pin_set_RECURSION
+  `!n d m. pin_mod (MK_pin_set n d m) = m`;;
+
+(* Section 3 & 4: Denotes, Model, interp, WellDenoted, Sat, EnvModel, and Extension Lemmas *)
 
 let vpush = new_recursive_definition num_RECURSION
   `(!x:V. !rho:num->V. vpush x rho 0 = x) /\
@@ -557,6 +1122,44 @@ let shiftE = new_definition
 let instE = new_definition
   `instE (v:V) k (rho : num -> V) i =
      if i < k then rho i else if i = k then v else rho (i - 1)`;;
+
+let SHIFTE_ZERO = prove
+ (`!rho:num->V. !i. shiftE 0 0 rho i = rho i`,
+  REWRITE_TAC[shiftE; LT; ADD_CLAUSES]);;
+
+let SHIFTE_ZERO_PUSH = prove
+ (`!x:V. !rho:num->V. !i. shiftE 1 0 (vpush x rho) i = rho i`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[shiftE; LT; GSYM ADD1; vpush]);;
+
+let SHIFTE_SUCC_PUSH = prove
+ (`!n:num. !x:V. !rho:num->V. !i.
+     shiftE (SUC n) 0 (vpush x rho) i = shiftE n 0 rho i`,
+  REWRITE_TAC[shiftE; LT; ADD_CLAUSES; vpush]);;
+
+let VPUSH_SHIFTE = prove
+ (`!x:V. !n k. !rho:num->V. !i.
+     vpush x (shiftE n k rho) i = shiftE n (SUC k) (vpush x rho) i`,
+  GEN_TAC THEN GEN_TAC THEN GEN_TAC THEN GEN_TAC THEN
+  INDUCT_TAC THEN REWRITE_TAC[vpush; shiftE; LT_0; LT_SUC] THEN
+  COND_CASES_TAC THEN REWRITE_TAC[vpush; ADD_CLAUSES]);;
+
+let VPUSH_INSTE = prove
+ (`!x:V. !a:V. !k. !rho:num->V. !i.
+     vpush x (instE a k rho) i = instE a (SUC k) (vpush x rho) i`,
+  GEN_TAC THEN GEN_TAC THEN GEN_TAC THEN GEN_TAC THEN
+  INDUCT_TAC THEN REWRITE_TAC[vpush; instE; LT_0; NOT_SUC; LT_SUC; SUC_INJ] THEN
+  COND_CASES_TAC THEN REWRITE_TAC[] THEN
+  COND_CASES_TAC THEN REWRITE_TAC[] THEN
+  POP_ASSUM MP_TAC THEN POP_ASSUM MP_TAC THEN
+  SPEC_TAC (`i:num`, `j:num`) THEN
+  INDUCT_TAC THEN REWRITE_TAC[SUC_SUB1; vpush] THEN
+  SPEC_TAC (`k:num`, `m:num`) THEN
+  INDUCT_TAC THEN REWRITE_TAC[LT_0]);;
+
+let INSTE_ZERO = prove
+ (`!a:V. !rho:num->V. !i. instE a 0 rho i = vpush a rho i`,
+  GEN_TAC THEN GEN_TAC THEN
+  INDUCT_TAC THEN REWRITE_TAC[instE; vpush; LT; NOT_SUC; SUC_SUB1]);;
 
 (* Inductive Denotes relation *)
 let DENOTES_RULES, DENOTES_INDUCT, DENOTES_CASES = new_inductive_definition
@@ -599,6 +1202,12 @@ let DENOTES_RULES, DENOTES_INDUCT, DENOTES_CASES = new_inductive_definition
 let DENOTES_BVAR_INV = prove
  (`!S cval env phi rho i v.
      Denotes S cval env phi rho (EBVar i) v <=> (v = rho i)`,
+  REPEAT GEN_TAC THEN GEN_REWRITE_TAC LAND_CONV [DENOTES_CASES] THEN
+  REWRITE_TAC[distinctness "kexpr"; injectivity "kexpr"] THEN MESON_TAC[]);;
+
+let DENOTES_SORT_INV = prove
+ (`!S cval env phi rho u v.
+     Denotes S cval env phi rho (ESort u) v <=> (v = st_typeU S (Level_eval phi u))`,
   REPEAT GEN_TAC THEN GEN_REWRITE_TAC LAND_CONV [DENOTES_CASES] THEN
   REWRITE_TAC[distinctness "kexpr"; injectivity "kexpr"] THEN MESON_TAC[]);;
 
@@ -673,25 +1282,17 @@ let DENOTES_FUNCTIONAL = prove
   REWRITE_TAC[distinctness "kexpr"; injectivity "kexpr";
               distinctness "kliteral"; injectivity "kliteral"] THEN
   STRIP_TAC THEN ASM_REWRITE_TAC[] THENL
-  [(* EConst *)
-   ASM_MESON_TAC[option_INJ];
-   (* EApp *)
+  [ASM_MESON_TAC[option_INJ];
    ASM_MESON_TAC[];
-   (* ELam *)
    SUBGOAL_THEN `dA:V = dA'` SUBST_ALL_TAC THENL
    [ASM_MESON_TAC[];
     MATCH_MP_TAC ST_LAMV_CONGR THEN ASM_MESON_TAC[]];
-   (* EForall *)
    SUBGOAL_THEN `dA:V = dA'` SUBST_ALL_TAC THENL
    [ASM_MESON_TAC[];
     MATCH_MP_TAC ST_PIV_CONGR THEN ASM_MESON_TAC[]];
-   (* ELet *)
    ASM_MESON_TAC[];
-   (* ELit LitNat *)
    ASM_MESON_TAC[];
-   (* ELit LitStr *)
    ASM_MESON_TAC[];
-   (* EProj *)
    ASM_MESON_TAC[]]);;
 
 (* The Model predicate on (S, env, cval) *)
@@ -781,25 +1382,956 @@ let INTERP_ECONST_SOME = prove
    [ASM_MESON_TAC[option_INJ];
     REFL_TAC]]);;
 
-(* Structural domain predicate WellDenoted (agrees with Denotes on interp) *)
-let WELLDENOTED = new_definition
-  `WellDenoted S cval env phi rho e <=>
-     Denotes S cval env phi rho e (interp S cval env e phi rho)`;;
+(* Well-formedness of Nat and String literals in env *)
+let natLit_wf = new_definition
+  `natLit_wf (env : kenv) <=>
+     ?ci0 ci1.
+       Env_find env natZeroName = SOME ci0 /\
+       cv_lparams (toConstantVal ci0) = [] /\
+       Env_find env natSuccName = SOME ci1 /\
+       cv_lparams (toConstantVal ci1) = []`;;
+
+let strLit_wf = new_definition
+  `strLit_wf (env : kenv) <=>
+     natLit_wf env /\
+     ?ciNil ciCons ciChar ciOfNat ciStr.
+       Env_find env listNilName = SOME ciNil /\
+       cv_lparams (toConstantVal ciNil) = [uParamName] /\
+       Env_find env listConsName = SOME ciCons /\
+       cv_lparams (toConstantVal ciCons) = [uParamName] /\
+       Env_find env charName = SOME ciChar /\
+       cv_lparams (toConstantVal ciChar) = [] /\
+       Env_find env charOfNatName = SOME ciOfNat /\
+       cv_lparams (toConstantVal ciOfNat) = [] /\
+       Env_find env stringOfListName = SOME ciStr /\
+       cv_lparams (toConstantVal ciStr) = []`;;
+
+let WellDenoted_lit = new_recursive_definition literal_RECURSION
+  `(!env n. WellDenoted_lit env (LitNat n) <=> natLit_wf env) /\
+   (!env s. WellDenoted_lit env (LitStr s) <=> strLit_wf env)`;;
+
+(* Structural WellDenoted predicate *)
+let WellDenoted = new_recursive_definition expr_RECURSION
+  `(!S cval env i phi rho. WellDenoted S cval env (EBVar i) phi rho <=> T) /\
+   (!S cval env idx ty phi rho. WellDenoted S cval env (EFVar idx ty) phi rho <=> F) /\
+   (!S cval env u phi rho. WellDenoted S cval env (ESort u) phi rho <=> T) /\
+   (!S cval env c us phi rho. WellDenoted S cval env (EConst c us) phi rho <=>
+      ?ci. Env_find env c = SOME ci /\
+           LENGTH us = LENGTH (cv_lparams (toConstantVal ci))) /\
+   (!S cval env f a phi rho. WellDenoted S cval env (EApp f a) phi rho <=>
+      WellDenoted S cval env f phi rho /\
+      WellDenoted S cval env a phi rho) /\
+   (!S cval env A b phi rho. WellDenoted S cval env (ELam A b) phi rho <=>
+      WellDenoted S cval env A phi rho /\
+      (!x. st_mem S x (interp S cval env A phi rho)
+           ==> WellDenoted S cval env b phi (vpush x rho))) /\
+   (!S cval env A B phi rho. WellDenoted S cval env (EForall A B) phi rho <=>
+      WellDenoted S cval env A phi rho /\
+      (!x. st_mem S x (interp S cval env A phi rho)
+           ==> WellDenoted S cval env B phi (vpush x rho))) /\
+   (!S cval env ty v b phi rho. WellDenoted S cval env (ELet ty v b) phi rho <=>
+      WellDenoted S cval env v phi rho /\
+      WellDenoted S cval env b phi (vpush (interp S cval env v phi rho) rho)) /\
+   (!S cval env l phi rho. WellDenoted S cval env (ELit l) phi rho <=>
+      WellDenoted_lit env l) /\
+   (!S cval env tn i sub phi rho. WellDenoted S cval env (EProj tn i sub) phi rho <=>
+      (?entry. Env_findProj env tn i = SOME entry) /\
+      WellDenoted S cval env sub phi rho)`;;
+
+let DENOTES_NATLIT_OF_WF = prove
+ (`!n S cval env phi rho.
+     natLit_wf env
+     ==> Denotes S cval env phi rho (natLitToConstructor n) (interp_natLit S cval phi n)`,
+  INDUCT_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[natLit_wf; natLitToConstructor; interp_natLit] THEN
+  STRIP_TAC THENL
+  [MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
+                   `phi:kname->num`; `rho:num->V`; `natZeroName`; `[]:klevel list`; `ci0:constant_info`]
+             (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES)))) THEN
+   ASM_REWRITE_TAC[LENGTH];
+   MATCH_MP_TAC (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES)))) THEN
+   CONJ_TAC THENL
+   [MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
+                    `phi:kname->num`; `rho:num->V`; `natSuccName`; `[]:klevel list`; `ci1:constant_info`]
+              (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES)))) THEN
+    ASM_REWRITE_TAC[LENGTH];
+    MATCH_MP_TAC (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES)))))))) THEN
+    FIRST_X_ASSUM MATCH_MP_TAC THEN REWRITE_TAC[natLit_wf] THEN ASM_MESON_TAC[]]]);;
+
+let DENOTES_CHARLIST_OF_WF = prove
+ (`!cs S cval env phi rho.
+     strLit_wf env
+     ==> Denotes S cval env phi rho (charListToConstructor cs) (interp_charList S cval phi cs)`,
+  LIST_INDUCT_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[strLit_wf; charListToConstructor; interp_charList] THEN
+  STRIP_TAC THENL
+  [MATCH_MP_TAC (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES)))) THEN CONJ_TAC THENL
+   [MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
+                    `phi:kname->num`; `rho:num->V`; `listNilName`; `[LZero]`; `ciNil:constant_info`]
+              (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES)))) THEN
+    ASM_REWRITE_TAC[LENGTH];
+    MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
+                    `phi:kname->num`; `rho:num->V`; `charName`; `[]:klevel list`; `ciChar:constant_info`]
+              (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES)))) THEN
+    ASM_REWRITE_TAC[LENGTH]];
+   MATCH_MP_TAC (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES)))) THEN CONJ_TAC THENL
+   [MATCH_MP_TAC (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES)))) THEN CONJ_TAC THENL
+    [MATCH_MP_TAC (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES)))) THEN CONJ_TAC THENL
+     [MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
+                      `phi:kname->num`; `rho:num->V`; `listConsName`; `[LZero]`; `ciCons:constant_info`]
+                (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES)))) THEN
+      ASM_REWRITE_TAC[LENGTH];
+      MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
+                      `phi:kname->num`; `rho:num->V`; `charName`; `[]:klevel list`; `ciChar:constant_info`]
+                (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES)))) THEN
+      ASM_REWRITE_TAC[LENGTH]];
+     MATCH_MP_TAC (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES)))) THEN CONJ_TAC THENL
+     [MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
+                      `phi:kname->num`; `rho:num->V`; `charOfNatName`; `[]:klevel list`; `ciOfNat:constant_info`]
+                (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES)))) THEN
+      ASM_REWRITE_TAC[LENGTH];
+      MATCH_MP_TAC (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES)))))))) THEN
+      MATCH_MP_TAC DENOTES_NATLIT_OF_WF THEN ASM_REWRITE_TAC[]]];
+    FIRST_X_ASSUM MATCH_MP_TAC THEN REWRITE_TAC[strLit_wf] THEN ASM_MESON_TAC[]]]);;
+
+let DENOTES_STRLIT_OF_WF = prove
+ (`!s S cval env phi rho.
+     strLit_wf env
+     ==> Denotes S cval env phi rho (strLitToConstructor s) (interp_strLit S cval phi s)`,
+  REPEAT GEN_TAC THEN DISCH_TAC THEN
+  MP_TAC (ASSUME `strLit_wf env`) THEN REWRITE_TAC[strLit_wf; strLitToConstructor; interp_strLit] THEN
+  STRIP_TAC THEN
+  MATCH_MP_TAC (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES)))) THEN CONJ_TAC THENL
+  [MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
+                   `phi:kname->num`; `rho:num->V`; `stringOfListName`; `[]:klevel list`; `ciStr:constant_info`]
+             (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES)))) THEN
+   ASM_REWRITE_TAC[LENGTH];
+   MATCH_MP_TAC DENOTES_CHARLIST_OF_WF THEN ASM_REWRITE_TAC[]]);;
+
+let DENOTES_LIT_OF_WF = prove
+ (`!l S cval env phi rho.
+     WellDenoted_lit env l
+     ==> Denotes S cval env phi rho (ELit l) (interp_lit S cval phi l)`,
+  MATCH_MP_TAC literal_INDUCT THEN REPEAT CONJ_TAC THEN
+  REPEAT GEN_TAC THEN REWRITE_TAC[WellDenoted_lit; interp_lit] THENL
+  [DISCH_TAC THEN
+   MATCH_MP_TAC (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES)))))))) THEN
+   MATCH_MP_TAC DENOTES_NATLIT_OF_WF THEN ASM_REWRITE_TAC[];
+   DISCH_TAC THEN
+   MATCH_MP_TAC (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES))))))))) THEN
+   MATCH_MP_TAC DENOTES_STRLIT_OF_WF THEN ASM_REWRITE_TAC[]]);;
 
 let DENOTES_OF_WELLDENOTED = prove
- (`!S cval env phi rho e.
-     WellDenoted S cval env phi rho e
+ (`!e S cval env phi rho.
+     WellDenoted S cval env e phi rho
      ==> Denotes S cval env phi rho e (interp S cval env e phi rho)`,
-  REWRITE_TAC[WELLDENOTED]);;
+  MATCH_MP_TAC expr_INDUCT THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THENL
+  [REWRITE_TAC[WellDenoted; interp; DENOTES_RULES];
+   REWRITE_TAC[WellDenoted];
+   REWRITE_TAC[WellDenoted; interp; DENOTES_RULES];
+   REWRITE_TAC[WellDenoted] THEN STRIP_TAC THEN
+   MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
+                   `phi:kname->num`; `rho:num->V`; `a0:kname`; `a1:klevel list`; `ci:constant_info`]
+             INTERP_ECONST_SOME) THEN
+   ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
+   MATCH_MP_TAC (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES))) THEN ASM_REWRITE_TAC[];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[WellDenoted; interp] THEN STRIP_TAC THEN
+   MATCH_MP_TAC (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES)))) THEN
+   ASM_SIMP_TAC[];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[WellDenoted; interp] THEN STRIP_TAC THEN
+   MATCH_MP_TAC (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES))))) THEN
+   ASM_SIMP_TAC[];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[WellDenoted; interp] THEN STRIP_TAC THEN
+   MATCH_MP_TAC (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES)))))) THEN
+   ASM_SIMP_TAC[];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[WellDenoted; interp] THEN STRIP_TAC THEN
+   MATCH_MP_TAC (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES))))))) THEN
+   EXISTS_TAC `interp S cval env a1 phi rho` THEN ASM_SIMP_TAC[];
+   REWRITE_TAC[WellDenoted; interp; DENOTES_LIT_OF_WF];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[WellDenoted; interp] THEN STRIP_TAC THEN
+   MATCH_MP_TAC (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES))))))))) THEN
+   EXISTS_TAC `entry:proj_entry` THEN ASM_SIMP_TAC[]]);;
+
+(* Extensionality, de Bruijn lifting, substitution, and level instantiation for interp & WellDenoted *)
+let VPUSH_EXT = prove
+ (`!x:V rho1 rho2 i.
+     (!j. rho1 j = rho2 j)
+     ==> vpush x rho1 i = vpush x rho2 i`,
+  GEN_TAC THEN GEN_TAC THEN GEN_TAC THEN
+  INDUCT_TAC THEN SIMP_TAC[vpush]);;
+
+let VPUSH_EXT_LT = prove
+ (`!x:V k rho1 rho2 i.
+     (!j. j < k ==> rho1 j = rho2 j) /\ i < SUC k
+     ==> vpush x rho1 i = vpush x rho2 i`,
+  GEN_TAC THEN GEN_TAC THEN GEN_TAC THEN GEN_TAC THEN
+  INDUCT_TAC THEN SIMP_TAC[vpush; LT_SUC]);;
+
+
+
+
+let INTERP_EXT = prove
+ (`!e S cval env phi rho1 rho2.
+     (!i. rho1 i = rho2 i)
+     ==> interp S cval env e phi rho1 = interp S cval env e phi rho2`,
+  MATCH_MP_TAC expr_INDUCT THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THENL
+  [SIMP_TAC[interp];
+   SIMP_TAC[interp];
+   SIMP_TAC[interp];
+   SIMP_TAC[interp];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN DISCH_TAC THEN
+   REWRITE_TAC[interp] THEN BINOP_TAC THEN FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[interp] THEN
+   SUBGOAL_THEN `interp S cval env a0 phi rho1 = interp S cval env a0 phi rho2` SUBST1_TAC THENL
+   [FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
+    MATCH_MP_TAC ST_LAMV_CONGR THEN REPEAT STRIP_TAC THEN
+    REWRITE_TAC[] THEN FIRST_ASSUM MATCH_MP_TAC THEN GEN_TAC THEN
+    MATCH_MP_TAC VPUSH_EXT THEN ASM_REWRITE_TAC[]];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[interp] THEN
+   SUBGOAL_THEN `interp S cval env a0 phi rho1 = interp S cval env a0 phi rho2` SUBST1_TAC THENL
+   [FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
+    MATCH_MP_TAC ST_PIV_CONGR THEN REPEAT STRIP_TAC THEN
+    REWRITE_TAC[] THEN FIRST_ASSUM MATCH_MP_TAC THEN GEN_TAC THEN
+    MATCH_MP_TAC VPUSH_EXT THEN ASM_REWRITE_TAC[]];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[interp] THEN
+   SUBGOAL_THEN `interp S cval env a1 phi rho1 = interp S cval env a1 phi rho2` SUBST1_TAC THENL
+   [FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
+    FIRST_ASSUM MATCH_MP_TAC THEN GEN_TAC THEN
+    MATCH_MP_TAC VPUSH_EXT THEN ASM_REWRITE_TAC[]];
+   SIMP_TAC[interp];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN DISCH_TAC THEN
+   REWRITE_TAC[interp] THEN AP_TERM_TAC THEN FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]]);;
+
+let WELLDENOTED_EXT = prove
+ (`!e S cval env phi rho1 rho2.
+     (!i. rho1 i = rho2 i)
+     ==> (WellDenoted S cval env e phi rho1 <=> WellDenoted S cval env e phi rho2)`,
+  MATCH_MP_TAC expr_INDUCT THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THENL
+  [REWRITE_TAC[WellDenoted];
+   REWRITE_TAC[WellDenoted];
+   REWRITE_TAC[WellDenoted];
+   REWRITE_TAC[WellDenoted];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN DISCH_TAC THEN
+   REWRITE_TAC[WellDenoted] THEN BINOP_TAC THEN FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[WellDenoted] THEN
+   SUBGOAL_THEN `interp S cval env a0 phi rho1 = interp S cval env a0 phi rho2` SUBST1_TAC THENL
+   [MATCH_MP_TAC INTERP_EXT THEN ASM_REWRITE_TAC[];
+    BINOP_TAC THENL
+    [FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
+     AP_TERM_TAC THEN ABS_TAC THEN AP_TERM_TAC THEN
+     FIRST_ASSUM MATCH_MP_TAC THEN GEN_TAC THEN
+     MATCH_MP_TAC VPUSH_EXT THEN ASM_REWRITE_TAC[]]];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[WellDenoted] THEN
+   SUBGOAL_THEN `interp S cval env a0 phi rho1 = interp S cval env a0 phi rho2` SUBST1_TAC THENL
+   [MATCH_MP_TAC INTERP_EXT THEN ASM_REWRITE_TAC[];
+    BINOP_TAC THENL
+    [FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
+     AP_TERM_TAC THEN ABS_TAC THEN AP_TERM_TAC THEN
+     FIRST_ASSUM MATCH_MP_TAC THEN GEN_TAC THEN
+     MATCH_MP_TAC VPUSH_EXT THEN ASM_REWRITE_TAC[]]];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[WellDenoted] THEN
+   SUBGOAL_THEN `interp S cval env a1 phi rho1 = interp S cval env a1 phi rho2` SUBST1_TAC THENL
+   [MATCH_MP_TAC INTERP_EXT THEN ASM_REWRITE_TAC[];
+    BINOP_TAC THENL
+    [FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
+     FIRST_ASSUM MATCH_MP_TAC THEN GEN_TAC THEN
+     MATCH_MP_TAC VPUSH_EXT THEN ASM_REWRITE_TAC[]]];
+   REWRITE_TAC[WellDenoted];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[WellDenoted] THEN
+   AP_TERM_TAC THEN FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]]);;
+
+let INTERP_LIFTN = prove
+ (`!e S cval env phi n k rho.
+     interp S cval env (liftN n k e) phi rho =
+     interp S cval env e phi (shiftE n k rho)`,
+  MATCH_MP_TAC expr_INDUCT THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THENL
+  [REWRITE_TAC[liftN; interp; shiftE] THEN COND_CASES_TAC THEN REWRITE_TAC[interp];
+   REWRITE_TAC[liftN; interp];
+   REWRITE_TAC[liftN; interp];
+   REWRITE_TAC[liftN; interp];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[liftN; interp] THEN ASM_REWRITE_TAC[];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[liftN; interp] THEN ASM_REWRITE_TAC[] THEN
+   MATCH_MP_TAC ST_LAMV_CONGR THEN REPEAT STRIP_TAC THEN
+   ASM_REWRITE_TAC[] THEN MATCH_MP_TAC INTERP_EXT THEN
+   REWRITE_TAC[GSYM VPUSH_SHIFTE];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[liftN; interp] THEN ASM_REWRITE_TAC[] THEN
+   MATCH_MP_TAC ST_PIV_CONGR THEN REPEAT STRIP_TAC THEN
+   ASM_REWRITE_TAC[] THEN MATCH_MP_TAC INTERP_EXT THEN
+   REWRITE_TAC[GSYM VPUSH_SHIFTE];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[liftN; interp] THEN ASM_REWRITE_TAC[] THEN
+   MATCH_MP_TAC INTERP_EXT THEN REWRITE_TAC[GSYM VPUSH_SHIFTE];
+   REWRITE_TAC[liftN; interp];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[liftN; interp] THEN ASM_REWRITE_TAC[]]);;
+
+let WELLDENOTED_LIFTN = prove
+ (`!e S cval env phi n k rho.
+     WellDenoted S cval env (liftN n k e) phi rho <=>
+     WellDenoted S cval env e phi (shiftE n k rho)`,
+  MATCH_MP_TAC expr_INDUCT THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THENL
+  [REWRITE_TAC[liftN; WellDenoted] THEN COND_CASES_TAC THEN REWRITE_TAC[WellDenoted];
+   REWRITE_TAC[liftN; WellDenoted];
+   REWRITE_TAC[liftN; WellDenoted];
+   REWRITE_TAC[liftN; WellDenoted];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[liftN; WellDenoted] THEN ASM_REWRITE_TAC[];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[liftN; WellDenoted; INTERP_LIFTN] THEN
+   ASM_REWRITE_TAC[] THEN AP_TERM_TAC THEN AP_TERM_TAC THEN ABS_TAC THEN AP_TERM_TAC THEN
+   MATCH_MP_TAC WELLDENOTED_EXT THEN REWRITE_TAC[GSYM VPUSH_SHIFTE];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[liftN; WellDenoted; INTERP_LIFTN] THEN
+   ASM_REWRITE_TAC[] THEN AP_TERM_TAC THEN AP_TERM_TAC THEN ABS_TAC THEN AP_TERM_TAC THEN
+   MATCH_MP_TAC WELLDENOTED_EXT THEN REWRITE_TAC[GSYM VPUSH_SHIFTE];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[liftN; WellDenoted; INTERP_LIFTN] THEN
+   ASM_REWRITE_TAC[] THEN AP_TERM_TAC THEN
+   MATCH_MP_TAC WELLDENOTED_EXT THEN REWRITE_TAC[GSYM VPUSH_SHIFTE];
+   REWRITE_TAC[liftN; WellDenoted];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[liftN; WellDenoted] THEN ASM_REWRITE_TAC[]]);;
+
+let INTERP_INST = prove
+ (`!e S cval env phi a k rho.
+     interp S cval env (inst e a k) phi rho =
+     interp S cval env e phi (instE (interp S cval env a phi (shiftE k 0 rho)) k rho)`,
+  MATCH_MP_TAC expr_INDUCT THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THENL
+  [REWRITE_TAC[inst; interp; instE] THEN
+   COND_CASES_TAC THEN REWRITE_TAC[interp] THEN
+   COND_CASES_TAC THEN REWRITE_TAC[interp; INTERP_LIFTN];
+   REWRITE_TAC[inst; interp];
+   REWRITE_TAC[inst; interp];
+   REWRITE_TAC[inst; interp];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[inst; interp] THEN ASM_REWRITE_TAC[];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[inst; interp] THEN ASM_REWRITE_TAC[] THEN
+   MATCH_MP_TAC ST_LAMV_CONGR THEN REPEAT STRIP_TAC THEN
+   ASM_REWRITE_TAC[] THEN MATCH_MP_TAC INTERP_EXT THEN GEN_TAC THEN
+   SUBGOAL_THEN
+     `interp S cval env a phi (shiftE (SUC k) 0 (vpush x rho)) =
+      interp S cval env a phi (shiftE k 0 rho)`
+     SUBST1_TAC THENL
+   [MATCH_MP_TAC INTERP_EXT THEN REWRITE_TAC[SHIFTE_SUCC_PUSH];
+    REWRITE_TAC[GSYM VPUSH_INSTE]];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[inst; interp] THEN ASM_REWRITE_TAC[] THEN
+   MATCH_MP_TAC ST_PIV_CONGR THEN REPEAT STRIP_TAC THEN
+   ASM_REWRITE_TAC[] THEN MATCH_MP_TAC INTERP_EXT THEN GEN_TAC THEN
+   SUBGOAL_THEN
+     `interp S cval env a phi (shiftE (SUC k) 0 (vpush x rho)) =
+      interp S cval env a phi (shiftE k 0 rho)`
+     SUBST1_TAC THENL
+   [MATCH_MP_TAC INTERP_EXT THEN REWRITE_TAC[SHIFTE_SUCC_PUSH];
+    REWRITE_TAC[GSYM VPUSH_INSTE]];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[inst; interp] THEN ASM_REWRITE_TAC[] THEN
+   MATCH_MP_TAC INTERP_EXT THEN GEN_TAC THEN
+   SUBGOAL_THEN
+     `interp S cval env a phi (shiftE (SUC k) 0 (vpush (interp S cval env a1 phi (instE (interp S cval env a phi (shiftE k 0 rho)) k rho)) rho)) =
+      interp S cval env a phi (shiftE k 0 rho)`
+     SUBST1_TAC THENL
+   [MATCH_MP_TAC INTERP_EXT THEN REWRITE_TAC[SHIFTE_SUCC_PUSH];
+    REWRITE_TAC[GSYM VPUSH_INSTE]];
+   REWRITE_TAC[inst; interp];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[inst; interp] THEN ASM_REWRITE_TAC[]]);;
+
+let INTERP_INST0 = prove
+ (`!b a S cval env phi rho.
+     interp S cval env (inst0 b a) phi rho =
+     interp S cval env b phi (vpush (interp S cval env a phi rho) rho)`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[inst0; INTERP_INST] THEN
+  MATCH_MP_TAC INTERP_EXT THEN GEN_TAC THEN
+  SUBGOAL_THEN `interp S cval env a phi (shiftE 0 0 rho) = interp S cval env a phi rho` SUBST1_TAC THENL
+  [MATCH_MP_TAC INTERP_EXT THEN REWRITE_TAC[SHIFTE_ZERO];
+   REWRITE_TAC[INSTE_ZERO]]);;
+
+let WELLDENOTED_INST = prove
+ (`!e S cval env phi a k rho.
+     WellDenoted S cval env a phi (shiftE k 0 rho)
+     ==> (WellDenoted S cval env (inst e a k) phi rho <=>
+          WellDenoted S cval env e phi (instE (interp S cval env a phi (shiftE k 0 rho)) k rho))`,
+  MATCH_MP_TAC expr_INDUCT THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THENL
+  [DISCH_TAC THEN REWRITE_TAC[inst; WellDenoted] THEN
+   COND_CASES_TAC THEN REWRITE_TAC[WellDenoted] THEN
+   COND_CASES_TAC THEN ASM_REWRITE_TAC[WellDenoted; WELLDENOTED_LIFTN];
+   REWRITE_TAC[inst; WellDenoted];
+   REWRITE_TAC[inst; WellDenoted];
+   REWRITE_TAC[inst; WellDenoted];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN DISCH_TAC THEN
+   REWRITE_TAC[inst; WellDenoted] THEN BINOP_TAC THEN FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN DISCH_TAC THEN
+   REWRITE_TAC[inst; WellDenoted; INTERP_INST] THEN
+   BINOP_TAC THENL
+   [FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
+    AP_TERM_TAC THEN ABS_TAC THEN AP_TERM_TAC THEN
+    SUBGOAL_THEN
+      `WellDenoted S cval env (inst a1 a (SUC k)) phi (vpush x rho) <=>
+       WellDenoted S cval env a1 phi (instE (interp S cval env a phi (shiftE (SUC k) 0 (vpush x rho))) (SUC k) (vpush x rho))`
+      SUBST1_TAC THENL
+    [FIRST_ASSUM MATCH_MP_TAC THEN
+     SUBGOAL_THEN `WellDenoted S cval env a phi (shiftE (SUC k) 0 (vpush x rho)) <=>
+                   WellDenoted S cval env a phi (shiftE k 0 rho)`
+       SUBST1_TAC THENL
+     [MATCH_MP_TAC WELLDENOTED_EXT THEN REWRITE_TAC[SHIFTE_SUCC_PUSH];
+      ASM_REWRITE_TAC[]];
+     MATCH_MP_TAC WELLDENOTED_EXT THEN GEN_TAC THEN
+     SUBGOAL_THEN
+       `interp S cval env a phi (shiftE (SUC k) 0 (vpush x rho)) =
+        interp S cval env a phi (shiftE k 0 rho)`
+       SUBST1_TAC THENL
+     [MATCH_MP_TAC INTERP_EXT THEN REWRITE_TAC[SHIFTE_SUCC_PUSH];
+      REWRITE_TAC[GSYM VPUSH_INSTE]]]];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN DISCH_TAC THEN
+   REWRITE_TAC[inst; WellDenoted; INTERP_INST] THEN
+   BINOP_TAC THENL
+   [FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
+    AP_TERM_TAC THEN ABS_TAC THEN AP_TERM_TAC THEN
+    SUBGOAL_THEN
+      `WellDenoted S cval env (inst a1 a (SUC k)) phi (vpush x rho) <=>
+       WellDenoted S cval env a1 phi (instE (interp S cval env a phi (shiftE (SUC k) 0 (vpush x rho))) (SUC k) (vpush x rho))`
+      SUBST1_TAC THENL
+    [FIRST_ASSUM MATCH_MP_TAC THEN
+     SUBGOAL_THEN `WellDenoted S cval env a phi (shiftE (SUC k) 0 (vpush x rho)) <=>
+                   WellDenoted S cval env a phi (shiftE k 0 rho)`
+       SUBST1_TAC THENL
+     [MATCH_MP_TAC WELLDENOTED_EXT THEN REWRITE_TAC[SHIFTE_SUCC_PUSH];
+      ASM_REWRITE_TAC[]];
+     MATCH_MP_TAC WELLDENOTED_EXT THEN GEN_TAC THEN
+     SUBGOAL_THEN
+       `interp S cval env a phi (shiftE (SUC k) 0 (vpush x rho)) =
+        interp S cval env a phi (shiftE k 0 rho)`
+       SUBST1_TAC THENL
+     [MATCH_MP_TAC INTERP_EXT THEN REWRITE_TAC[SHIFTE_SUCC_PUSH];
+      REWRITE_TAC[GSYM VPUSH_INSTE]]]];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN DISCH_TAC THEN
+   REWRITE_TAC[inst; WellDenoted; INTERP_INST] THEN
+   BINOP_TAC THENL
+   [FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
+    SUBGOAL_THEN
+      `WellDenoted S cval env (inst a2 a (SUC k)) phi (vpush (interp S cval env a1 phi (instE (interp S cval env a phi (shiftE k 0 rho)) k rho)) rho) <=>
+       WellDenoted S cval env a2 phi (instE (interp S cval env a phi (shiftE (SUC k) 0 (vpush (interp S cval env a1 phi (instE (interp S cval env a phi (shiftE k 0 rho)) k rho)) rho))) (SUC k) (vpush (interp S cval env a1 phi (instE (interp S cval env a phi (shiftE k 0 rho)) k rho)) rho))`
+      SUBST1_TAC THENL
+    [FIRST_ASSUM MATCH_MP_TAC THEN
+     SUBGOAL_THEN
+       `WellDenoted S cval env a phi (shiftE (SUC k) 0 (vpush (interp S cval env a1 phi (instE (interp S cval env a phi (shiftE k 0 rho)) k rho)) rho)) <=>
+        WellDenoted S cval env a phi (shiftE k 0 rho)`
+       SUBST1_TAC THENL
+     [MATCH_MP_TAC WELLDENOTED_EXT THEN REWRITE_TAC[SHIFTE_SUCC_PUSH];
+      ASM_REWRITE_TAC[]];
+     MATCH_MP_TAC WELLDENOTED_EXT THEN GEN_TAC THEN
+     SUBGOAL_THEN
+       `interp S cval env a phi (shiftE (SUC k) 0 (vpush (interp S cval env a1 phi (instE (interp S cval env a phi (shiftE k 0 rho)) k rho)) rho)) =
+        interp S cval env a phi (shiftE k 0 rho)`
+       SUBST1_TAC THENL
+     [MATCH_MP_TAC INTERP_EXT THEN REWRITE_TAC[SHIFTE_SUCC_PUSH];
+      REWRITE_TAC[GSYM VPUSH_INSTE]]]];
+   REWRITE_TAC[inst; WellDenoted];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN DISCH_TAC THEN
+   REWRITE_TAC[inst; WellDenoted] THEN AP_TERM_TAC THEN FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]]);;
+
+let WELLDENOTED_INST0 = prove
+ (`!b a S cval env phi rho.
+     WellDenoted S cval env a phi rho
+     ==> (WellDenoted S cval env (inst0 b a) phi rho <=>
+          WellDenoted S cval env b phi (vpush (interp S cval env a phi rho) rho))`,
+  REPEAT STRIP_TAC THEN REWRITE_TAC[inst0] THEN
+  SUBGOAL_THEN
+    `WellDenoted S cval env (inst b a 0) phi rho <=>
+     WellDenoted S cval env b phi (instE (interp S cval env a phi (shiftE 0 0 rho)) 0 rho)`
+    SUBST1_TAC THENL
+  [MATCH_MP_TAC WELLDENOTED_INST THEN
+   SUBGOAL_THEN `WellDenoted S cval env a phi (shiftE 0 0 rho) <=>
+                 WellDenoted S cval env a phi rho`
+     SUBST1_TAC THENL
+   [MATCH_MP_TAC WELLDENOTED_EXT THEN REWRITE_TAC[SHIFTE_ZERO];
+    ASM_REWRITE_TAC[]];
+   MATCH_MP_TAC WELLDENOTED_EXT THEN GEN_TAC THEN
+   SUBGOAL_THEN `interp S cval env a phi (shiftE 0 0 rho) = interp S cval env a phi rho` SUBST1_TAC THENL
+   [MATCH_MP_TAC INTERP_EXT THEN REWRITE_TAC[SHIFTE_ZERO];
+    REWRITE_TAC[INSTE_ZERO]]]);;
+
+let INTERP_CLOSED = prove
+ (`!e k S cval env phi rho1 rho2.
+     looseBVarsBounded k e /\ (!i. i < k ==> rho1 i = rho2 i)
+     ==> interp S cval env e phi rho1 = interp S cval env e phi rho2`,
+  MATCH_MP_TAC expr_INDUCT THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THENL
+  [REWRITE_TAC[looseBVarsBounded; interp] THEN SIMP_TAC[];
+   REWRITE_TAC[looseBVarsBounded; interp];
+   REWRITE_TAC[looseBVarsBounded; interp];
+   REWRITE_TAC[looseBVarsBounded; interp];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[looseBVarsBounded; interp] THEN
+   STRIP_TAC THEN BINOP_TAC THEN FIRST_ASSUM MATCH_MP_TAC THEN
+   EXISTS_TAC `k:num` THEN ASM_REWRITE_TAC[];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[looseBVarsBounded; interp] THEN
+   STRIP_TAC THEN
+   SUBGOAL_THEN `interp S cval env a0 phi rho1 = interp S cval env a0 phi rho2` SUBST1_TAC THENL
+   [FIRST_ASSUM MATCH_MP_TAC THEN EXISTS_TAC `k:num` THEN ASM_REWRITE_TAC[];
+    MATCH_MP_TAC ST_LAMV_CONGR THEN REPEAT STRIP_TAC THEN REWRITE_TAC[] THEN
+    FIRST_ASSUM MATCH_MP_TAC THEN EXISTS_TAC `SUC k` THEN ASM_REWRITE_TAC[] THEN
+    REPEAT STRIP_TAC THEN MATCH_MP_TAC VPUSH_EXT_LT THEN
+    EXISTS_TAC `k:num` THEN ASM_REWRITE_TAC[]];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[looseBVarsBounded; interp] THEN
+   STRIP_TAC THEN
+   SUBGOAL_THEN `interp S cval env a0 phi rho1 = interp S cval env a0 phi rho2` SUBST1_TAC THENL
+   [FIRST_ASSUM MATCH_MP_TAC THEN EXISTS_TAC `k:num` THEN ASM_REWRITE_TAC[];
+    MATCH_MP_TAC ST_PIV_CONGR THEN REPEAT STRIP_TAC THEN REWRITE_TAC[] THEN
+    FIRST_ASSUM MATCH_MP_TAC THEN EXISTS_TAC `SUC k` THEN ASM_REWRITE_TAC[] THEN
+    REPEAT STRIP_TAC THEN MATCH_MP_TAC VPUSH_EXT_LT THEN
+    EXISTS_TAC `k:num` THEN ASM_REWRITE_TAC[]];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[looseBVarsBounded; interp] THEN
+   STRIP_TAC THEN
+   SUBGOAL_THEN `interp S cval env a1 phi rho1 = interp S cval env a1 phi rho2` SUBST1_TAC THENL
+   [FIRST_ASSUM MATCH_MP_TAC THEN EXISTS_TAC `k:num` THEN ASM_REWRITE_TAC[];
+    FIRST_ASSUM MATCH_MP_TAC THEN EXISTS_TAC `SUC k` THEN ASM_REWRITE_TAC[] THEN
+    REPEAT STRIP_TAC THEN MATCH_MP_TAC VPUSH_EXT_LT THEN
+    EXISTS_TAC `k:num` THEN ASM_REWRITE_TAC[]];
+   REWRITE_TAC[looseBVarsBounded; interp];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[looseBVarsBounded; interp] THEN
+   STRIP_TAC THEN AP_TERM_TAC THEN FIRST_ASSUM MATCH_MP_TAC THEN
+   EXISTS_TAC `k:num` THEN ASM_REWRITE_TAC[]]);;
+
+let INTERP_CLOSED_0 = prove
+ (`!e S cval env phi rho1 rho2.
+     looseBVarsBounded 0 e
+     ==> interp S cval env e phi rho1 = interp S cval env e phi rho2`,
+  REPEAT STRIP_TAC THEN MATCH_MP_TAC INTERP_CLOSED THEN
+  EXISTS_TAC `0` THEN ASM_REWRITE_TAC[LT]);;
+
+let LEVEL_SUBSTFN_NIL_EQ = prove
+ (`!phi. Level_substFn phi [] [] = (\n:kname. 0)`,
+  GEN_TAC THEN REWRITE_TAC[FUN_EQ_THM; LEVEL_SUBSTFN; LEVEL_SUBST_GO; LEVEL_EVAL]);;
+
+let LEVEL_SUBSTFN_ZERO_ONE_EQ = prove
+ (`!phi. Level_substFn phi [uParamName] [LZero] = (\n:kname. 0)`,
+  GEN_TAC THEN REWRITE_TAC[FUN_EQ_THM; LEVEL_SUBSTFN; LEVEL_SUBST_GO; LEVEL_SUBST_HEAD] THEN
+  GEN_TAC THEN COND_CASES_TAC THEN REWRITE_TAC[LEVEL_EVAL]);;
+
+let LEVEL_SUBSTFN_COMP_EQ = prove
+ (`!phi ks ls p us.
+     Level_substFn (Level_substFn phi ks ls) p us =
+     Level_substFn phi p (MAP (Level_subst ks ls) us)`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[FUN_EQ_THM; LEVEL_SUBSTFN_COMP]);;
+
+let INTERP_NATLIT_PHI_CONGR = prove
+ (`!S cval phi1 phi2 n.
+     interp_natLit S cval phi1 n = interp_natLit S cval phi2 n`,
+  GEN_TAC THEN GEN_TAC THEN GEN_TAC THEN GEN_TAC THEN
+  INDUCT_TAC THEN
+  ASM_REWRITE_TAC[interp_natLit; LEVEL_SUBSTFN_NIL_EQ]);;
+
+let INTERP_CHARLIST_PHI_CONGR = prove
+ (`!S cval phi1 phi2 cs.
+     interp_charList S cval phi1 cs = interp_charList S cval phi2 cs`,
+  GEN_TAC THEN GEN_TAC THEN GEN_TAC THEN GEN_TAC THEN
+  LIST_INDUCT_TAC THEN
+  ASM_REWRITE_TAC[interp_charList; LEVEL_SUBSTFN_NIL_EQ;
+                  LEVEL_SUBSTFN_ZERO_ONE_EQ] THEN
+  MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `phi1:kname->num`; `phi2:kname->num`; `h:num`] INTERP_NATLIT_PHI_CONGR) THEN
+  SIMP_TAC[]);;
+
+let INTERP_STRLIT_PHI_CONGR = prove
+ (`!S cval phi1 phi2 s.
+     interp_strLit S cval phi1 s = interp_strLit S cval phi2 s`,
+  REPEAT GEN_TAC THEN
+  REWRITE_TAC[interp_strLit; LEVEL_SUBSTFN_NIL_EQ] THEN
+  AP_TERM_TAC THEN MATCH_ACCEPT_TAC INTERP_CHARLIST_PHI_CONGR);;
+
+let INTERP_LIT_PHI_CONGR = prove
+ (`!l S cval phi1 phi2.
+     interp_lit S cval phi1 l = interp_lit S cval phi2 l`,
+  MATCH_MP_TAC literal_INDUCT THEN REPEAT CONJ_TAC THEN
+  REPEAT GEN_TAC THEN REWRITE_TAC[interp_lit] THENL
+  [MATCH_ACCEPT_TAC INTERP_NATLIT_PHI_CONGR;
+   MATCH_ACCEPT_TAC INTERP_STRLIT_PHI_CONGR]);;
+
+let INTERP_INSTL = prove
+ (`!e S cval env phi ks ls rho.
+     interp S cval env (instL ks ls e) phi rho =
+     interp S cval env e (Level_substFn phi ks ls) rho`,
+  MATCH_MP_TAC expr_INDUCT THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THENL
+  [REWRITE_TAC[instL; interp];
+   REWRITE_TAC[instL; interp];
+   REWRITE_TAC[instL; interp; LEVEL_EVAL_SUBST];
+   REWRITE_TAC[instL; interp; LEVEL_SUBSTFN_COMP_EQ];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[instL; interp] THEN ASM_REWRITE_TAC[];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[instL; interp] THEN ASM_REWRITE_TAC[] THEN
+   MATCH_MP_TAC ST_LAMV_CONGR THEN ASM_SIMP_TAC[];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[instL; interp] THEN ASM_REWRITE_TAC[] THEN
+   MATCH_MP_TAC ST_PIV_CONGR THEN ASM_SIMP_TAC[];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[instL; interp] THEN ASM_REWRITE_TAC[];
+   REWRITE_TAC[instL; interp] THEN MATCH_ACCEPT_TAC INTERP_LIT_PHI_CONGR;
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[instL; interp] THEN ASM_REWRITE_TAC[]]);;
+
+let WELLDENOTED_INSTL = prove
+ (`!e S cval env phi ks ls rho.
+     WellDenoted S cval env (instL ks ls e) phi rho <=>
+     WellDenoted S cval env e (Level_substFn phi ks ls) rho`,
+  MATCH_MP_TAC expr_INDUCT THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THENL
+  [REWRITE_TAC[instL; WellDenoted];
+   REWRITE_TAC[instL; WellDenoted];
+   REWRITE_TAC[instL; WellDenoted];
+   REWRITE_TAC[instL; WellDenoted; LENGTH_MAP];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[instL; WellDenoted] THEN ASM_REWRITE_TAC[];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[instL; WellDenoted; INTERP_INSTL] THEN
+   ASM_REWRITE_TAC[];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[instL; WellDenoted; INTERP_INSTL] THEN
+   ASM_REWRITE_TAC[];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[instL; WellDenoted; INTERP_INSTL] THEN
+   ASM_REWRITE_TAC[];
+   REWRITE_TAC[instL; WellDenoted];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[instL; WellDenoted] THEN ASM_REWRITE_TAC[]]);;
+
+(* Environment extension and frame preservation *)
+let extend_cval = new_definition
+  `extend_cval (nm : kname) (val_fn : (kname -> num) -> V)
+     (cval : kname -> (kname -> num) -> V) (c : kname) (phi : kname -> num) =
+     if c = nm then val_fn phi else cval c phi`;;
+
+let EXTEND_CVAL_SAME = prove
+ (`!nm val_fn cval phi. extend_cval nm val_fn cval nm phi = val_fn phi`,
+  REWRITE_TAC[extend_cval]);;
+
+let EXTEND_CVAL_OTHER = prove
+ (`!nm val_fn cval c phi.
+     ~(c = nm) ==> extend_cval nm val_fn cval c phi = cval c phi`,
+  SIMP_TAC[extend_cval]);;
+
+let ENV_FIND_PREPEND_SAME = prove
+ (`!ci cs. find_const (CONS ci cs) (ci_name ci) = SOME ci`,
+  REWRITE_TAC[find_const]);;
+
+let ENV_FIND_PREPEND_OTHER = prove
+ (`!ci cs c. ~(ci_name ci = c) ==> find_const (CONS ci cs) c = find_const cs c`,
+  SIMP_TAC[find_const]);;
+
+let ENV_FIND_NONE_NE = prove
+ (`!env nm c ci.
+     Env_find env nm = NONE /\ Env_find env c = SOME ci
+     ==> ~(c = nm)`,
+  REPEAT STRIP_TAC THEN POP_ASSUM SUBST_ALL_TAC THEN
+  ASM_MESON_TAC[distinctness "option"]);;
+
+let ENV_FIND_EXTEND_SOME = prove
+ (`!env ci projs c info.
+     Env_find env (ci_name ci) = NONE /\
+     Env_find env c = SOME info
+     ==> Env_find (MK_env (CONS ci (env_consts env)) projs) c = SOME info`,
+  REPEAT STRIP_TAC THEN REWRITE_TAC[ENV_FIND; env_consts; find_const] THEN
+  COND_CASES_TAC THENL
+  [ASM_MESON_TAC[ENV_FIND_NONE_NE];
+   ASM_REWRITE_TAC[GSYM ENV_FIND]]);;
+
+let INTERP_NATLIT_EXTEND = prove
+ (`!n S cval env ci val_fn phi.
+     Env_find env (ci_name ci) = NONE /\
+     natLit_wf env
+     ==> interp_natLit S (extend_cval (ci_name ci) val_fn cval) phi n =
+         interp_natLit S cval phi n`,
+  INDUCT_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[natLit_wf; interp_natLit] THEN
+  STRIP_TAC THENL
+  [SUBGOAL_THEN `~(natZeroName = ci_name ci)` ASSUME_TAC THENL
+   [ASM_MESON_TAC[ENV_FIND_NONE_NE];
+    ASM_SIMP_TAC[EXTEND_CVAL_OTHER]];
+   SUBGOAL_THEN `~(natSuccName = ci_name ci)` ASSUME_TAC THENL
+   [ASM_MESON_TAC[ENV_FIND_NONE_NE];
+    ASM_SIMP_TAC[EXTEND_CVAL_OTHER] THEN AP_TERM_TAC THEN
+    FIRST_X_ASSUM MATCH_MP_TAC THEN REWRITE_TAC[natLit_wf] THEN
+    ASM_MESON_TAC[]]]);;
+
+let INTERP_CHARLIST_EXTEND = prove
+ (`!cs S cval env ci val_fn phi.
+     Env_find env (ci_name ci) = NONE /\
+     strLit_wf env
+     ==> interp_charList S (extend_cval (ci_name ci) val_fn cval) phi cs =
+         interp_charList S cval phi cs`,
+  LIST_INDUCT_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[strLit_wf; interp_charList] THEN
+  STRIP_TAC THENL
+  [SUBGOAL_THEN `~(listNilName = ci_name ci) /\ ~(charName = ci_name ci)` STRIP_ASSUME_TAC THENL
+   [CONJ_TAC THEN ASM_MESON_TAC[ENV_FIND_NONE_NE];
+    ASM_SIMP_TAC[EXTEND_CVAL_OTHER]];
+   SUBGOAL_THEN
+     `~(listConsName = ci_name ci) /\ ~(charName = ci_name ci) /\ ~(charOfNatName = ci_name ci)`
+     STRIP_ASSUME_TAC THENL
+   [ REPEAT CONJ_TAC THEN ASM_MESON_TAC[ENV_FIND_NONE_NE];
+    ASM_SIMP_TAC[EXTEND_CVAL_OTHER] THEN
+    SUBGOAL_THEN `interp_natLit S (extend_cval (ci_name ci) val_fn cval) phi h = interp_natLit S cval phi h` SUBST1_TAC THENL
+    [MATCH_MP_TAC INTERP_NATLIT_EXTEND THEN ASM_MESON_TAC[];
+     AP_TERM_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
+     REWRITE_TAC[strLit_wf] THEN ASM_MESON_TAC[]]]]);;
+
+let INTERP_STRLIT_EXTEND = prove
+ (`!s S cval env ci val_fn phi.
+     Env_find env (ci_name ci) = NONE /\
+     strLit_wf env
+     ==> interp_strLit S (extend_cval (ci_name ci) val_fn cval) phi s =
+         interp_strLit S cval phi s`,
+  REPEAT GEN_TAC THEN DISCH_TAC THEN
+  MP_TAC (ASSUME `Env_find env (ci_name ci) = NONE /\ strLit_wf env`) THEN
+  REWRITE_TAC[strLit_wf; interp_strLit] THEN STRIP_TAC THEN
+  SUBGOAL_THEN `~(stringOfListName = ci_name ci)` ASSUME_TAC THENL
+  [ASM_MESON_TAC[ENV_FIND_NONE_NE];
+   ASM_SIMP_TAC[EXTEND_CVAL_OTHER] THEN AP_TERM_TAC THEN
+   MATCH_MP_TAC INTERP_CHARLIST_EXTEND THEN ASM_MESON_TAC[]]);;
+
+let INTERP_LIT_EXTEND = prove
+ (`!l S cval env ci val_fn phi.
+     Env_find env (ci_name ci) = NONE /\
+     WellDenoted_lit env l
+     ==> interp_lit S (extend_cval (ci_name ci) val_fn cval) phi l =
+         interp_lit S cval phi l`,
+  MATCH_MP_TAC literal_INDUCT THEN REPEAT CONJ_TAC THEN
+  REPEAT GEN_TAC THEN REWRITE_TAC[WellDenoted_lit; interp_lit] THENL
+  [REWRITE_TAC[INTERP_NATLIT_EXTEND];
+   REWRITE_TAC[INTERP_STRLIT_EXTEND]]);;
+
+let NATLIT_WF_EXTEND = prove
+ (`!env ci projs.
+     Env_find env (ci_name ci) = NONE /\
+     natLit_wf env
+     ==> natLit_wf (MK_env (CONS ci (env_consts env)) projs)`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[natLit_wf] THEN STRIP_TAC THEN
+  MAP_EVERY EXISTS_TAC [`ci0:constant_info`; `ci1:constant_info`] THEN
+  ASM_REWRITE_TAC[] THEN CONJ_TAC THEN
+  MATCH_MP_TAC ENV_FIND_EXTEND_SOME THEN ASM_REWRITE_TAC[]);;
+
+let STRLIT_WF_EXTEND = prove
+ (`!env ci projs.
+     Env_find env (ci_name ci) = NONE /\
+     strLit_wf env
+     ==> strLit_wf (MK_env (CONS ci (env_consts env)) projs)`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[strLit_wf] THEN STRIP_TAC THEN CONJ_TAC THENL
+  [MATCH_MP_TAC NATLIT_WF_EXTEND THEN ASM_REWRITE_TAC[];
+   MAP_EVERY EXISTS_TAC
+     [`ciNil:constant_info`; `ciCons:constant_info`; `ciChar:constant_info`;
+      `ciOfNat:constant_info`; `ciStr:constant_info`] THEN
+   ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THEN
+   MATCH_MP_TAC ENV_FIND_EXTEND_SOME THEN ASM_REWRITE_TAC[]]);;
+
+let WELLDENOTED_LIT_EXTEND = prove
+ (`!l env ci projs.
+     Env_find env (ci_name ci) = NONE /\
+     WellDenoted_lit env l
+     ==> WellDenoted_lit (MK_env (CONS ci (env_consts env)) projs) l`,
+  MATCH_MP_TAC literal_INDUCT THEN REPEAT CONJ_TAC THEN
+  REPEAT GEN_TAC THEN REWRITE_TAC[WellDenoted_lit; NATLIT_WF_EXTEND; STRLIT_WF_EXTEND]);;
+
+let FIND_PROJ_APPEND = prove
+ (`!ps1 ps2 tn i entry.
+     find_proj ps1 tn i = SOME entry
+     ==> find_proj (APPEND ps1 ps2) tn i = SOME entry`,
+  LIST_INDUCT_TAC THEN REWRITE_TAC[find_proj; APPEND; distinctness "option"] THEN
+  REPEAT GEN_TAC THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[]);;
+
+let INTERP_WELLDENOTED_EXTEND = prove
+ (`!e S cval env ci extra_projs val_fn phi rho.
+     Env_find env (ci_name ci) = NONE /\
+     WellDenoted S cval env e phi rho
+     ==> interp S (extend_cval (ci_name ci) val_fn cval)
+           (MK_env (CONS ci (env_consts env)) (APPEND (env_tables env) extra_projs)) e phi rho =
+         interp S cval env e phi rho /\
+         WellDenoted S (extend_cval (ci_name ci) val_fn cval)
+           (MK_env (CONS ci (env_consts env)) (APPEND (env_tables env) extra_projs)) e phi rho`,
+  MATCH_MP_TAC expr_INDUCT THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THENL
+  [REWRITE_TAC[WellDenoted; interp];
+   REWRITE_TAC[WellDenoted];
+   REWRITE_TAC[WellDenoted; interp];
+   REWRITE_TAC[WellDenoted] THEN REPEAT STRIP_TAC THENL
+   [SUBGOAL_THEN
+      `Env_find (MK_env (CONS ci (env_consts env)) (APPEND (env_tables env) extra_projs)) a0 = SOME ci'`
+      ASSUME_TAC THENL
+    [MATCH_MP_TAC ENV_FIND_EXTEND_SOME THEN ASM_REWRITE_TAC[];
+     SUBGOAL_THEN `~(a0 = ci_name ci)` ASSUME_TAC THENL
+     [ASM_MESON_TAC[ENV_FIND_NONE_NE];
+      MP_TAC (ISPECL [`S:st_ops`; `extend_cval (ci_name ci) val_fn cval`;
+                      `MK_env (CONS ci (env_consts env)) (APPEND (env_tables env) extra_projs)`;
+                      `phi:kname->num`; `rho:num->V`; `a0:kname`; `a1:klevel list`; `ci':constant_info`]
+                INTERP_ECONST_SOME) THEN
+      MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
+                      `phi:kname->num`; `rho:num->V`; `a0:kname`; `a1:klevel list`; `ci':constant_info`]
+                INTERP_ECONST_SOME) THEN
+      ASM_SIMP_TAC[EXTEND_CVAL_OTHER]]];
+    EXISTS_TAC `ci':constant_info` THEN ASM_REWRITE_TAC[] THEN
+    MATCH_MP_TAC ENV_FIND_EXTEND_SOME THEN ASM_REWRITE_TAC[]];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[WellDenoted; interp] THEN STRIP_TAC THEN
+   SUBGOAL_THEN
+     `interp S (extend_cval (ci_name ci) val_fn cval)
+        (MK_env (CONS ci (env_consts env)) (APPEND (env_tables env) extra_projs)) a0 phi rho =
+      interp S cval env a0 phi rho /\
+      WellDenoted S (extend_cval (ci_name ci) val_fn cval)
+        (MK_env (CONS ci (env_consts env)) (APPEND (env_tables env) extra_projs)) a0 phi rho`
+     STRIP_ASSUME_TAC THENL
+   [FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
+    SUBGOAL_THEN
+      `interp S (extend_cval (ci_name ci) val_fn cval)
+         (MK_env (CONS ci (env_consts env)) (APPEND (env_tables env) extra_projs)) a1 phi rho =
+       interp S cval env a1 phi rho /\
+       WellDenoted S (extend_cval (ci_name ci) val_fn cval)
+         (MK_env (CONS ci (env_consts env)) (APPEND (env_tables env) extra_projs)) a1 phi rho`
+      STRIP_ASSUME_TAC THENL
+    [FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
+     ASM_REWRITE_TAC[]]];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[WellDenoted; interp] THEN STRIP_TAC THEN
+   SUBGOAL_THEN
+     `interp S (extend_cval (ci_name ci) val_fn cval)
+        (MK_env (CONS ci (env_consts env)) (APPEND (env_tables env) extra_projs)) a0 phi rho =
+      interp S cval env a0 phi rho /\
+      WellDenoted S (extend_cval (ci_name ci) val_fn cval)
+        (MK_env (CONS ci (env_consts env)) (APPEND (env_tables env) extra_projs)) a0 phi rho`
+     STRIP_ASSUME_TAC THENL
+   [FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
+    ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
+    [MATCH_MP_TAC ST_LAMV_CONGR THEN REPEAT STRIP_TAC THEN REWRITE_TAC[] THEN
+     SUBGOAL_THEN
+       `interp S (extend_cval (ci_name ci) val_fn cval)
+          (MK_env (CONS ci (env_consts env)) (APPEND (env_tables env) extra_projs)) a1 phi (vpush x rho) =
+        interp S cval env a1 phi (vpush x rho) /\
+        WellDenoted S (extend_cval (ci_name ci) val_fn cval)
+          (MK_env (CONS ci (env_consts env)) (APPEND (env_tables env) extra_projs)) a1 phi (vpush x rho)`
+       (fun th -> REWRITE_TAC[CONJUNCT1 th]) THEN
+     FIRST_ASSUM MATCH_MP_TAC THEN ASM_SIMP_TAC[];
+     REPEAT STRIP_TAC THEN
+     SUBGOAL_THEN
+       `interp S (extend_cval (ci_name ci) val_fn cval)
+          (MK_env (CONS ci (env_consts env)) (APPEND (env_tables env) extra_projs)) a1 phi (vpush x rho) =
+        interp S cval env a1 phi (vpush x rho) /\
+        WellDenoted S (extend_cval (ci_name ci) val_fn cval)
+          (MK_env (CONS ci (env_consts env)) (APPEND (env_tables env) extra_projs)) a1 phi (vpush x rho)`
+       (fun th -> REWRITE_TAC[CONJUNCT2 th]) THEN
+     FIRST_ASSUM MATCH_MP_TAC THEN ASM_SIMP_TAC[]]];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[WellDenoted; interp] THEN STRIP_TAC THEN
+   SUBGOAL_THEN
+     `interp S (extend_cval (ci_name ci) val_fn cval)
+        (MK_env (CONS ci (env_consts env)) (APPEND (env_tables env) extra_projs)) a0 phi rho =
+      interp S cval env a0 phi rho /\
+      WellDenoted S (extend_cval (ci_name ci) val_fn cval)
+        (MK_env (CONS ci (env_consts env)) (APPEND (env_tables env) extra_projs)) a0 phi rho`
+     STRIP_ASSUME_TAC THENL
+   [FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
+    ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
+    [MATCH_MP_TAC ST_PIV_CONGR THEN REPEAT STRIP_TAC THEN REWRITE_TAC[] THEN
+     SUBGOAL_THEN
+       `interp S (extend_cval (ci_name ci) val_fn cval)
+          (MK_env (CONS ci (env_consts env)) (APPEND (env_tables env) extra_projs)) a1 phi (vpush x rho) =
+        interp S cval env a1 phi (vpush x rho) /\
+        WellDenoted S (extend_cval (ci_name ci) val_fn cval)
+          (MK_env (CONS ci (env_consts env)) (APPEND (env_tables env) extra_projs)) a1 phi (vpush x rho)`
+       (fun th -> REWRITE_TAC[CONJUNCT1 th]) THEN
+     FIRST_ASSUM MATCH_MP_TAC THEN ASM_SIMP_TAC[];
+     REPEAT STRIP_TAC THEN
+     SUBGOAL_THEN
+       `interp S (extend_cval (ci_name ci) val_fn cval)
+          (MK_env (CONS ci (env_consts env)) (APPEND (env_tables env) extra_projs)) a1 phi (vpush x rho) =
+        interp S cval env a1 phi (vpush x rho) /\
+        WellDenoted S (extend_cval (ci_name ci) val_fn cval)
+          (MK_env (CONS ci (env_consts env)) (APPEND (env_tables env) extra_projs)) a1 phi (vpush x rho)`
+       (fun th -> REWRITE_TAC[CONJUNCT2 th]) THEN
+     FIRST_ASSUM MATCH_MP_TAC THEN ASM_SIMP_TAC[]]];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[WellDenoted; interp] THEN STRIP_TAC THEN
+   SUBGOAL_THEN
+     `interp S (extend_cval (ci_name ci) val_fn cval)
+        (MK_env (CONS ci (env_consts env)) (APPEND (env_tables env) extra_projs)) a1 phi rho =
+      interp S cval env a1 phi rho /\
+      WellDenoted S (extend_cval (ci_name ci) val_fn cval)
+        (MK_env (CONS ci (env_consts env)) (APPEND (env_tables env) extra_projs)) a1 phi rho`
+     STRIP_ASSUME_TAC THENL
+   [FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
+    ASM_REWRITE_TAC[] THEN FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]];
+   REWRITE_TAC[WellDenoted; interp] THEN REPEAT STRIP_TAC THENL
+   [MATCH_MP_TAC INTERP_LIT_EXTEND THEN ASM_MESON_TAC[];
+    MATCH_MP_TAC WELLDENOTED_LIT_EXTEND THEN ASM_REWRITE_TAC[]];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[WellDenoted; interp; ENV_FINDPROJ; env_tables] THEN
+   STRIP_TAC THEN
+   SUBGOAL_THEN
+     `interp S (extend_cval (ci_name ci) val_fn cval)
+        (MK_env (CONS ci (env_consts env)) (APPEND (env_tables env) extra_projs)) a2 phi rho =
+      interp S cval env a2 phi rho /\
+      WellDenoted S (extend_cval (ci_name ci) val_fn cval)
+        (MK_env (CONS ci (env_consts env)) (APPEND (env_tables env) extra_projs)) a2 phi rho`
+     STRIP_ASSUME_TAC THENL
+   [FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
+    ASM_REWRITE_TAC[] THEN EXISTS_TAC `entry:proj_entry` THEN
+    MATCH_MP_TAC FIND_PROJ_APPEND THEN ASM_REWRITE_TAC[]]]);;
+
+
+(* ------------------------------------------------------------------------- *)
+(* 4B. Context Satisfaction (`Sat`) and Environment Models (`EnvModel`)      *)
+(* ------------------------------------------------------------------------- *)
 
 let SAT_DEF = new_recursive_definition list_RECURSION
-  `(!S cval env phi rho. Sat S cval env phi ([] : kexpr list) (rho : num -> V) <=> T) /\
-   (!S cval env phi A Gamma rho.
-      Sat S cval env phi (CONS A Gamma) rho <=>
-      Sat S cval env phi Gamma (shiftE 1 0 rho) /\
-      WellDenoted S cval env phi (shiftE 1 0 rho) A /\
+  `(!S cval env phi rho. Sat S cval env ([] : kexpr list) phi (rho : num -> V) <=> T) /\
+   (!S cval env A Gamma phi rho.
+      Sat S cval env (CONS A Gamma) phi rho <=>
+      Sat S cval env Gamma phi (shiftE 1 0 rho) /\
+      WellDenoted S cval env A phi (shiftE 1 0 rho) /\
       st_IsTy S (interp S cval env A phi (shiftE 1 0 rho)) /\
       st_mem S (rho 0) (interp S cval env A phi (shiftE 1 0 rho)))`;;
+
+let SAT_EXT = prove
+ (`!Gamma S cval env phi rho1 rho2.
+     (!i. rho1 i = rho2 i)
+     ==> (Sat S cval env Gamma phi rho1 <=> Sat S cval env Gamma phi rho2)`,
+  LIST_INDUCT_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[SAT_DEF] THEN
+  DISCH_TAC THEN
+  SUBGOAL_THEN `!i. shiftE 1 0 rho1 i = shiftE 1 0 rho2 i` ASSUME_TAC THENL
+  [GEN_TAC THEN REWRITE_TAC[shiftE; LT] THEN ASM_REWRITE_TAC[];
+   SUBGOAL_THEN `interp S cval env h phi (shiftE 1 0 rho1) = interp S cval env h phi (shiftE 1 0 rho2)` SUBST1_TAC THENL
+   [MATCH_MP_TAC INTERP_EXT THEN ASM_REWRITE_TAC[];
+    SUBGOAL_THEN `WellDenoted S cval env h phi (shiftE 1 0 rho1) <=> WellDenoted S cval env h phi (shiftE 1 0 rho2)` SUBST1_TAC THENL
+    [MATCH_MP_TAC WELLDENOTED_EXT THEN ASM_REWRITE_TAC[];
+     SUBGOAL_THEN `Sat S cval env t phi (shiftE 1 0 rho1) <=> Sat S cval env t phi (shiftE 1 0 rho2)` SUBST1_TAC THENL
+     [FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
+      ASM_REWRITE_TAC[]]]]]);;
+
+let SAT_CONS = prove
+ (`!S cval env A Gamma phi x rho.
+     Sat S cval env (CONS A Gamma) phi (vpush x rho) <=>
+     Sat S cval env Gamma phi rho /\
+     WellDenoted S cval env A phi rho /\
+     st_IsTy S (interp S cval env A phi rho) /\
+     st_mem S x (interp S cval env A phi rho)`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[SAT_DEF; vpush] THEN
+  SUBGOAL_THEN `interp S cval env A phi (shiftE 1 0 (vpush x rho)) = interp S cval env A phi rho` SUBST1_TAC THENL
+  [MATCH_MP_TAC INTERP_EXT THEN REWRITE_TAC[SHIFTE_ZERO_PUSH];
+   SUBGOAL_THEN `WellDenoted S cval env A phi (shiftE 1 0 (vpush x rho)) <=> WellDenoted S cval env A phi rho` SUBST1_TAC THENL
+   [MATCH_MP_TAC WELLDENOTED_EXT THEN REWRITE_TAC[SHIFTE_ZERO_PUSH];
+    SUBGOAL_THEN `Sat S cval env Gamma phi (shiftE 1 0 (vpush x rho)) <=> Sat S cval env Gamma phi rho` SUBST1_TAC THENL
+    [MATCH_MP_TAC SAT_EXT THEN REWRITE_TAC[SHIFTE_ZERO_PUSH];
+     REFL_TAC]]]);;
+
+let ctx_lookup = new_recursive_definition list_RECURSION
+  `(!i:num. ctx_lookup ([] : kexpr list) i = (NONE : kexpr option)) /\
+   (!A Gamma i. ctx_lookup (CONS A Gamma) i =
+      if i = 0 then SOME A else ctx_lookup Gamma (i - 1))`;;
+
+let SHIFTE_ADD_1 = prove
+ (`!n (rho : num -> V) j.
+     shiftE n 0 (shiftE 1 0 rho) j = shiftE (SUC n) 0 rho j`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[shiftE; LT; ADD_CLAUSES; GSYM ADD1]);;
+
+let SHIFTE_1_AT = prove
+ (`!(rho : num -> V) i. shiftE 1 0 rho i = rho (SUC i)`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[shiftE; LT; ADD_CLAUSES; GSYM ADD1]);;
+
+let SAT_LOOKUP = prove
+ (`!Gamma i A S cval env phi rho.
+     Sat S cval env Gamma phi rho /\
+     ctx_lookup Gamma i = SOME A
+     ==> WellDenoted S cval env A phi (shiftE (SUC i) 0 rho) /\
+         st_IsTy S (interp S cval env A phi (shiftE (SUC i) 0 rho)) /\
+         st_mem S (rho i) (interp S cval env A phi (shiftE (SUC i) 0 rho))`,
+  LIST_INDUCT_TAC THENL
+  [REWRITE_TAC[ctx_lookup; distinctness "option"];
+   REPEAT GEN_TAC THEN STRUCT_CASES_TAC (SPEC `i:num` num_CASES) THENL
+   [REWRITE_TAC[ctx_lookup; SAT_DEF; injectivity "option"; GSYM ONE] THEN
+    STRIP_TAC THEN FIRST_X_ASSUM SUBST_ALL_TAC THEN ASM_REWRITE_TAC[];
+    REWRITE_TAC[ctx_lookup; NOT_SUC; SUC_SUB1; SAT_DEF] THEN STRIP_TAC THEN
+    SUBGOAL_THEN
+      `WellDenoted S cval env A phi (shiftE (SUC n) 0 (shiftE 1 0 rho)) /\
+       st_IsTy S (interp S cval env A phi (shiftE (SUC n) 0 (shiftE 1 0 rho))) /\
+       st_mem S (shiftE 1 0 rho n) (interp S cval env A phi (shiftE (SUC n) 0 (shiftE 1 0 rho)))`
+       MP_TAC THENL
+    [FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
+     REWRITE_TAC[SHIFTE_1_AT] THEN
+     SUBGOAL_THEN
+       `interp S cval env A phi (shiftE (SUC n) 0 (shiftE 1 0 rho)) =
+        interp S cval env A phi (shiftE (SUC (SUC n)) 0 rho)`
+       SUBST1_TAC THENL
+     [MATCH_MP_TAC INTERP_EXT THEN REWRITE_TAC[SHIFTE_ADD_1];
+      SUBGOAL_THEN
+        `WellDenoted S cval env A phi (shiftE (SUC n) 0 (shiftE 1 0 rho)) <=>
+         WellDenoted S cval env A phi (shiftE (SUC (SUC n)) 0 rho)`
+        SUBST1_TAC THENL
+      [MATCH_MP_TAC WELLDENOTED_EXT THEN REWRITE_TAC[SHIFTE_ADD_1];
+       REWRITE_TAC[]]]]]]);;
 
 (* EnvModel: semantic invariant maintained across declarations *)
 let ENVMODEL_PRED = new_definition
@@ -808,8 +2340,8 @@ let ENVMODEL_PRED = new_definition
      (!c ci. Env_find env c = SOME ci
              ==> !phi rho ls.
                    LENGTH ls = LENGTH (cv_lparams (toConstantVal ci))
-                   ==> WellDenoted S cval env phi rho
-                         (instL (cv_lparams (toConstantVal ci)) ls (cv_type (toConstantVal ci))) /\
+                   ==> WellDenoted S cval env
+                         (instL (cv_lparams (toConstantVal ci)) ls (cv_type (toConstantVal ci))) phi rho /\
                        st_IsTy S (interp S cval env
                          (instL (cv_lparams (toConstantVal ci)) ls (cv_type (toConstantVal ci))) phi rho) /\
                        st_mem S (interp S cval env (EConst c ls) phi rho)
@@ -817,13 +2349,13 @@ let ENVMODEL_PRED = new_definition
                            (instL (cv_lparams (toConstantVal ci)) ls (cv_type (toConstantVal ci))) phi rho)) /\
      (!c. MEM c (env_consts env)
           ==> !phi rho.
-                WellDenoted S cval env phi rho (cv_type (toConstantVal c)) /\
+                WellDenoted S cval env (cv_type (toConstantVal c)) phi rho /\
                 st_mem S (cval (ci_name c) phi)
                   (interp S cval env (cv_type (toConstantVal c)) phi rho)) /\
      (!c ci v. Env_find env c = SOME ci /\ const_value ci = SOME v
                ==> !phi rho ls.
                      LENGTH ls = LENGTH (cv_lparams (toConstantVal ci))
-                     ==> WellDenoted S cval env phi rho (instL (cv_lparams (toConstantVal ci)) ls v) /\
+                     ==> WellDenoted S cval env (instL (cv_lparams (toConstantVal ci)) ls v) phi rho /\
                          cval c (Level_substFn phi (cv_lparams (toConstantVal ci)) ls) =
                            interp S cval env (instL (cv_lparams (toConstantVal ci)) ls v) phi rho) /\
      (!ci psi. Env_find env falseName = SOME ci ==> cval falseName psi = st_empty S) /\
@@ -840,22 +2372,20 @@ let ENVMODEL_PRED = new_definition
 let ENVMODEL_DEF = new_definition
   `EnvModel S (env : kenv) <=> ?cval. EnvModel_pred S env cval`;;
 
-(* Fast projection lemmas for EnvModel_pred *)
 let EM_CONGR = prove
  (`!S env cval c psi1 psi2.
      EnvModel_pred S env cval /\ (!n. psi1 n = psi2 n)
      ==> cval c psi1 = cval c psi2`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[ENVMODEL_PRED] THEN
-  DISCH_THEN (CONJUNCTS_THEN2 (MP_TAC o SPEC_ALL o CONJUNCT1) ASSUME_TAC) THEN
-  DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[]);;
+  REPEAT GEN_TAC THEN REWRITE_TAC[GSYM FUN_EQ_THM] THEN
+  STRIP_TAC THEN ASM_REWRITE_TAC[]);;
 
 let EM_TYPE_OK = prove
  (`!S env cval c ci phi rho ls.
      EnvModel_pred S env cval /\
      Env_find env c = SOME ci /\
      LENGTH ls = LENGTH (cv_lparams (toConstantVal ci))
-     ==> WellDenoted S cval env phi rho
-           (instL (cv_lparams (toConstantVal ci)) ls (cv_type (toConstantVal ci))) /\
+     ==> WellDenoted S cval env
+           (instL (cv_lparams (toConstantVal ci)) ls (cv_type (toConstantVal ci))) phi rho /\
          st_IsTy S (interp S cval env
            (instL (cv_lparams (toConstantVal ci)) ls (cv_type (toConstantVal ci))) phi rho) /\
          st_mem S (interp S cval env (EConst c ls) phi rho)
@@ -870,7 +2400,7 @@ let EM_TYPE_OK = prove
 let EM_MEM = prove
  (`!S env cval c phi rho.
      EnvModel_pred S env cval /\ MEM c (env_consts env)
-     ==> WellDenoted S cval env phi rho (cv_type (toConstantVal c)) /\
+     ==> WellDenoted S cval env (cv_type (toConstantVal c)) phi rho /\
          st_mem S (cval (ci_name c) phi)
            (interp S cval env (cv_type (toConstantVal c)) phi rho)`,
   REPEAT GEN_TAC THEN REWRITE_TAC[ENVMODEL_PRED] THEN
@@ -885,7 +2415,7 @@ let EM_UNFOLD = prove
      Env_find env c = SOME ci /\
      const_value ci = SOME v /\
      LENGTH ls = LENGTH (cv_lparams (toConstantVal ci))
-     ==> WellDenoted S cval env phi rho (instL (cv_lparams (toConstantVal ci)) ls v) /\
+     ==> WellDenoted S cval env (instL (cv_lparams (toConstantVal ci)) ls v) phi rho /\
          cval c (Level_substFn phi (cv_lparams (toConstantVal ci)) ls) =
            interp S cval env (instL (cv_lparams (toConstantVal ci)) ls v) phi rho`,
   REPEAT GEN_TAC THEN REWRITE_TAC[ENVMODEL_PRED] THEN
@@ -942,24 +2472,20 @@ let VPUSH_2_1_0 = prove
   REPEAT GEN_TAC THEN
   ONCE_REWRITE_TAC[num_CONV `2`] THEN ONCE_REWRITE_TAC[num_CONV `1`] THEN REWRITE_TAC[vpush]);;
 
-(* Bridge theorem: every EnvModel yields a Model *)
 let MODEL_PRED_OF_ENVMODEL_PRED = prove
  (`!S env cval.
      EnvModel_pred S env cval ==> Model_pred S env cval`,
   REPEAT STRIP_TAC THEN REWRITE_TAC[MODEL_PRED] THEN REPEAT CONJ_TAC THENL
-  [(* model_mem *)
-   REPEAT STRIP_TAC THEN
+  [REPEAT STRIP_TAC THEN
    EXISTS_TAC `interp S cval env (cv_type (toConstantVal c)) phi rho` THEN
    MP_TAC (ISPECL [`S:st_ops`; `env:kenv`; `cval:kname->(kname->num)->V`;
                    `c:constant_info`; `phi:kname->num`; `rho:num->V`] EM_MEM) THEN
    ASM_SIMP_TAC[DENOTES_OF_WELLDENOTED];
-   (* model_false_empty *)
    REPEAT GEN_TAC THEN REWRITE_TAC[DENOTES_CONST_INV] THEN
    STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
    MATCH_MP_TAC EM_FALSE_EMPTY THEN
    EXISTS_TAC `env:kenv` THEN EXISTS_TAC `ci:constant_info` THEN
    ASM_REWRITE_TAC[];
-   (* model_eq *)
    REPEAT GEN_TAC THEN
    REWRITE_TAC[DENOTES_APP_INV; DENOTES_CONST_INV; DENOTES_BVAR_INV; VPUSH_2_1_0] THEN
    ASM_MESON_TAC[EM_EQ_LAW]]);;
@@ -968,216 +2494,1392 @@ let MODEL_OF_ENVMODEL = prove
  (`!S env. EnvModel S env ==> Model S env`,
   REWRITE_TAC[ENVMODEL_DEF; MODEL_DEF] THEN MESON_TAC[MODEL_PRED_OF_ENVMODEL_PRED]);;
 
+
 (* ------------------------------------------------------------------------- *)
-(* 5. Kernel Judgments (`Red`, `DefEq`, `DefEqIn`, `Infer`) and Soundness    *)
-(*    Ported from ConLeche/Kernel/Judge.lean & ConLeche/Model/Soundness.lean *)
+(* 5. Pure Syntactic Kernel Judgments (`Red`, `DefEq`, `DefEqIn`, `Infer`)   *)
+(*    and Semantic Soundness (`KERNEL_SOUND`)                                *)
+(*    Ported from whitepaper/Fragment/Rules.lean & Sound.lean                *)
 (* ------------------------------------------------------------------------- *)
 
 let REDSEM = new_definition
   `RedSem S cval env (Gamma : kexpr list) (e : kexpr) (e' : kexpr) <=>
-     !phi rho. Sat S cval env phi Gamma rho /\
-               WellDenoted S cval env phi rho e
-               ==> WellDenoted S cval env phi rho e' /\
+     !phi rho. Sat S cval env Gamma phi rho /\
+               WellDenoted S cval env e phi rho
+               ==> WellDenoted S cval env e' phi rho /\
                    interp S cval env e phi rho = interp S cval env e' phi rho`;;
 
 let DEFEQSEM = new_definition
   `DefEqSem S cval env (Gamma : kexpr list) (e1 : kexpr) (e2 : kexpr) <=>
-     !phi rho. Sat S cval env phi Gamma rho /\
-               WellDenoted S cval env phi rho e1 /\
-               WellDenoted S cval env phi rho e2
+     !phi rho. Sat S cval env Gamma phi rho /\
+               WellDenoted S cval env e1 phi rho /\
+               WellDenoted S cval env e2 phi rho
                ==> interp S cval env e1 phi rho = interp S cval env e2 phi rho`;;
 
 let DEFEQINSEM = new_definition
-  `DefEqInSem S cval env (Gamma : kexpr list) (e1 : kexpr) (e2 : kexpr) (ty : kexpr) <=>
-     !phi rho. Sat S cval env phi Gamma rho /\
-               WellDenoted S cval env phi rho e1 /\
-               WellDenoted S cval env phi rho e2 /\
-               WellDenoted S cval env phi rho ty /\
+  `DefEqInSem S cval env (Gamma : kexpr list) (ty : kexpr) (e1 : kexpr) (e2 : kexpr) <=>
+     !phi rho. Sat S cval env Gamma phi rho /\
+               WellDenoted S cval env ty phi rho /\
                st_IsTy S (interp S cval env ty phi rho) /\
+               WellDenoted S cval env e1 phi rho /\
+               WellDenoted S cval env e2 phi rho /\
                st_mem S (interp S cval env e1 phi rho) (interp S cval env ty phi rho) /\
                st_mem S (interp S cval env e2 phi rho) (interp S cval env ty phi rho)
                ==> interp S cval env e1 phi rho = interp S cval env e2 phi rho`;;
 
 let INFERSEM = new_definition
   `InferSem S cval env (Gamma : kexpr list) (e : kexpr) (ty : kexpr) <=>
-     !phi rho. Sat S cval env phi Gamma rho
-               ==> WellDenoted S cval env phi rho e /\
-                   WellDenoted S cval env phi rho ty /\
+     !phi rho. Sat S cval env Gamma phi rho
+               ==> WellDenoted S cval env e phi rho /\
+                   WellDenoted S cval env ty phi rho /\
                    st_IsTy S (interp S cval env ty phi rho) /\
                    st_mem S (interp S cval env e phi rho) (interp S cval env ty phi rho)`;;
 
-(* Inductive kernel judgments parameterized by environment *)
-let RED_RULES, RED_INDUCT, RED_CASES = new_inductive_definition
+(* Per-rule semantic soundness lemmas *)
+let RED_REFL_SOUND = prove
+ (`!S cval env Gamma e. RedSem S cval env Gamma e e`,
+  REWRITE_TAC[REDSEM] THEN SIMP_TAC[]);;
+
+let RED_TRANS_SOUND = prove
+ (`!S cval env Gamma e1 e2 e3.
+     RedSem S cval env Gamma e1 e2 /\ RedSem S cval env Gamma e2 e3
+     ==> RedSem S cval env Gamma e1 e3`,
+  REWRITE_TAC[REDSEM] THEN MESON_TAC[]);;
+
+let RED_APPFN_SOUND = prove
+ (`!S cval env Gamma f f' a.
+     RedSem S cval env Gamma f f'
+     ==> RedSem S cval env Gamma (EApp f a) (EApp f' a)`,
+  REWRITE_TAC[REDSEM; WellDenoted; interp] THEN MESON_TAC[]);;
+
+let RED_BETA_SOUND = prove
+ (`!S cval env Gamma A b a ta.
+     SetTheory S /\
+     InferSem S cval env Gamma a ta /\
+     DefEqSem S cval env Gamma ta A
+     ==> RedSem S cval env Gamma (EApp (ELam A b) a) (inst0 b a)`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[INFERSEM; DEFEQSEM; REDSEM; WellDenoted; interp] THEN
+  STRIP_TAC THEN REPEAT GEN_TAC THEN STRIP_TAC THEN
+  SUBGOAL_THEN
+    `WellDenoted S cval env a phi rho /\
+     WellDenoted S cval env ta phi rho /\
+     st_IsTy S (interp S cval env ta phi rho) /\
+     st_mem S (interp S cval env a phi rho) (interp S cval env ta phi rho)`
+    STRIP_ASSUME_TAC THENL
+  [ASM_MESON_TAC[];
+   SUBGOAL_THEN `interp S cval env ta phi rho = interp S cval env A phi rho` SUBST_ALL_TAC THENL
+   [ASM_MESON_TAC[];
+    CONJ_TAC THENL
+    [MP_TAC (ISPECL [`b:kexpr`; `a:kexpr`; `S:st_ops`; `cval:kname->(kname->num)->V`;
+                     `env:kenv`; `phi:kname->num`; `rho:num->V`] WELLDENOTED_INST0) THEN
+     ASM_SIMP_TAC[];
+     REWRITE_TAC[INTERP_INST0] THEN
+     MATCH_MP_TAC ST_APP_LAMV_ALL THEN ASM_REWRITE_TAC[]]]]);;
+
+let RED_ZETA_SOUND = prove
+ (`!S cval env Gamma ty v b.
+     RedSem S cval env Gamma (ELet ty v b) (inst0 b v)`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[REDSEM; WellDenoted; interp; INTERP_INST0] THEN
+  REPEAT GEN_TAC THEN STRIP_TAC THEN ASM_SIMP_TAC[WELLDENOTED_INST0]);;
+
+let RED_DELTA_SOUND = prove
+ (`!S cval env Gamma c ls ci v.
+     EnvModel_pred S env cval /\
+     Env_find env c = SOME ci /\
+     const_value ci = SOME v /\
+     LENGTH ls = LENGTH (cv_lparams (toConstantVal ci))
+     ==> RedSem S cval env Gamma (EConst c ls)
+           (instL (cv_lparams (toConstantVal ci)) ls v)`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN REWRITE_TAC[REDSEM] THEN
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
+                  `phi:kname->num`; `rho:num->V`; `c:kname`; `ls:klevel list`; `ci:constant_info`]
+            INTERP_ECONST_SOME) THEN
+  ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
+  MP_TAC (ISPECL [`S:st_ops`; `env:kenv`; `cval:kname->(kname->num)->V`;
+                  `c:kname`; `ci:constant_info`; `v:kexpr`;
+                  `phi:kname->num`; `rho:num->V`; `ls:klevel list`] EM_UNFOLD) THEN
+  ASM_REWRITE_TAC[]);;
+
+let RED_IOTA_SOUND = prove
+ (`!S cval env Gamma c ls cv majorIdx rulePrefix rl rules arg reduct.
+     EnvModel_pred S env cval /\
+     Env_find env c = SOME (CIRec cv majorIdx rulePrefix (CONS rl rules)) /\
+     LENGTH ls = LENGTH (cv_lparams cv) /\
+     RedSem S cval env Gamma (EApp (instL (cv_lparams cv) ls (rr_rhs rl)) arg) reduct
+     ==> RedSem S cval env Gamma (EApp (EConst c ls) arg) reduct`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  MATCH_MP_TAC RED_TRANS_SOUND THEN
+  EXISTS_TAC `EApp (instL (cv_lparams cv) ls (rr_rhs rl)) arg` THEN
+  ASM_REWRITE_TAC[] THEN MATCH_MP_TAC RED_APPFN_SOUND THEN
+  MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`; `Gamma:kexpr list`;
+                  `c:kname`; `ls:klevel list`;
+                  `CIRec cv majorIdx rulePrefix (CONS rl rules)`; `rr_rhs rl`]
+            RED_DELTA_SOUND) THEN
+  ASM_REWRITE_TAC[toConstantVal; const_value; rec_rules_value]);;
+
+let RED_QUOTLIFT_SOUND = prove
+ (`!S cval env Gamma ls ci v arg reduct.
+     EnvModel_pred S env cval /\
+     Env_find env quotLiftName = SOME ci /\
+     const_value ci = SOME v /\
+     LENGTH ls = LENGTH (cv_lparams (toConstantVal ci)) /\
+     RedSem S cval env Gamma (EApp (instL (cv_lparams (toConstantVal ci)) ls v) arg) reduct
+     ==> RedSem S cval env Gamma (EApp (EConst quotLiftName ls) arg) reduct`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  MATCH_MP_TAC RED_TRANS_SOUND THEN
+  EXISTS_TAC `EApp (instL (cv_lparams (toConstantVal ci)) ls v) arg` THEN
+  ASM_REWRITE_TAC[] THEN MATCH_MP_TAC RED_APPFN_SOUND THEN
+  MATCH_MP_TAC RED_DELTA_SOUND THEN
+  ASM_REWRITE_TAC[]);;
+
+let RED_NATLIT_SOUND = prove
+ (`!S cval env Gamma n T.
+     InferSem S cval env Gamma (natLitToConstructor n) T
+     ==> RedSem S cval env Gamma (ELit (LitNat n)) (natLitToConstructor n)`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[INFERSEM; REDSEM; WellDenoted; WellDenoted_lit; interp; interp_lit] THEN
+  DISCH_TAC THEN REPEAT GEN_TAC THEN STRIP_TAC THEN
+  SUBGOAL_THEN `WellDenoted S cval env (natLitToConstructor n) phi rho` ASSUME_TAC THENL
+  [ASM_MESON_TAC[];
+   ASM_REWRITE_TAC[] THEN
+   MP_TAC (ISPECL [`n:num`; `S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
+                   `phi:kname->num`; `rho:num->V`] DENOTES_NATLIT_OF_WF) THEN
+   MP_TAC (ISPECL [`natLitToConstructor n`; `S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
+                   `phi:kname->num`; `rho:num->V`] DENOTES_OF_WELLDENOTED) THEN
+   ASM_REWRITE_TAC[] THEN MESON_TAC[DENOTES_FUNCTIONAL]]);;
+
+let RED_STRLIT_SOUND = prove
+ (`!S cval env Gamma s T.
+     InferSem S cval env Gamma (strLitToConstructor s) T
+     ==> RedSem S cval env Gamma (ELit (LitStr s)) (strLitToConstructor s)`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[INFERSEM; REDSEM; WellDenoted; WellDenoted_lit; interp; interp_lit] THEN
+  DISCH_TAC THEN REPEAT GEN_TAC THEN STRIP_TAC THEN
+  SUBGOAL_THEN `WellDenoted S cval env (strLitToConstructor s) phi rho` ASSUME_TAC THENL
+  [ASM_MESON_TAC[];
+   ASM_REWRITE_TAC[] THEN
+   MP_TAC (ISPECL [`s:num list`; `S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
+                   `phi:kname->num`; `rho:num->V`] DENOTES_STRLIT_OF_WF) THEN
+   MP_TAC (ISPECL [`strLitToConstructor s`; `S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
+                   `phi:kname->num`; `rho:num->V`] DENOTES_OF_WELLDENOTED) THEN
+   ASM_REWRITE_TAC[] THEN MESON_TAC[DENOTES_FUNCTIONAL]]);;
+
+let DEFEQ_REFL_SOUND = prove
+ (`!S cval env Gamma a. DefEqSem S cval env Gamma a a`,
+  REWRITE_TAC[DEFEQSEM] THEN SIMP_TAC[]);;
+
+let DEFEQ_SYMM_SOUND = prove
+ (`!S cval env Gamma a b.
+     DefEqSem S cval env Gamma a b ==> DefEqSem S cval env Gamma b a`,
+  REWRITE_TAC[DEFEQSEM] THEN MESON_TAC[]);;
+
+let DEFEQ_REDL_SOUND = prove
+ (`!S cval env Gamma a a' b.
+     RedSem S cval env Gamma a a' /\ DefEqSem S cval env Gamma a' b
+     ==> DefEqSem S cval env Gamma a b`,
+  REWRITE_TAC[REDSEM; DEFEQSEM] THEN MESON_TAC[]);;
+
+let DEFEQ_SORT_SOUND = prove
+ (`!S cval env Gamma u v.
+     Level_isEquiv u v ==> DefEqSem S cval env Gamma (ESort u) (ESort v)`,
+  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[DEFEQSEM; interp] THEN
+  REPEAT STRIP_TAC THEN AP_TERM_TAC THEN
+  MATCH_MP_TAC LEVEL_ISEQUIV_SOUND THEN ASM_REWRITE_TAC[]);;
+
+let DEFEQ_CONST_SOUND = prove
+ (`!S cval env Gamma c us vs.
+     Level_isEquivList us vs
+     ==> DefEqSem S cval env Gamma (EConst c us) (EConst c vs)`,
+  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[DEFEQSEM; interp] THEN
+  REPEAT STRIP_TAC THEN COND_CASES_TAC THEN REWRITE_TAC[] THEN
+  AP_TERM_TAC THEN REWRITE_TAC[FUN_EQ_THM] THEN GEN_TAC THEN
+  MATCH_MP_TAC LEVEL_SUBSTFN_CONGR THEN ASM_REWRITE_TAC[]);;
+
+let DEFEQ_APP_SOUND = prove
+ (`!S cval env Gamma f1 a1 f2 a2.
+     DefEqSem S cval env Gamma f1 f2 /\ DefEqSem S cval env Gamma a1 a2
+     ==> DefEqSem S cval env Gamma (EApp f1 a1) (EApp f2 a2)`,
+  REWRITE_TAC[DEFEQSEM; WellDenoted; interp] THEN MESON_TAC[]);;
+
+let MEM_TYPEU_OF = prove
+ (`!S cval env Gamma A s u phi rho.
+     InferSem S cval env Gamma A s /\
+     RedSem S cval env Gamma s (ESort u) /\
+     Sat S cval env Gamma phi rho
+     ==> WellDenoted S cval env A phi rho /\
+         st_mem S (interp S cval env A phi rho) (st_typeU S (Level_eval phi u))`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[INFERSEM; REDSEM; interp] THEN MESON_TAC[]);;
+
+let MEM_INTERP_OF = prove
+ (`!S cval env Gamma a ta S0 phi rho.
+     InferSem S cval env Gamma a ta /\
+     DefEqSem S cval env Gamma ta S0 /\
+     Sat S cval env Gamma phi rho /\
+     WellDenoted S cval env S0 phi rho
+     ==> WellDenoted S cval env a phi rho /\
+         st_mem S (interp S cval env a phi rho) (interp S cval env S0 phi rho)`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[INFERSEM; DEFEQSEM] THEN MESON_TAC[]);;
+
+let DEFEQ_APPIN_SOUND = prove
+ (`!S cval env Gamma f1 a1 f2 a2 tf S0 B s u ta1 ta2.
+     SetTheory S /\
+     DefEqSem S cval env Gamma f1 f2 /\
+     InferSem S cval env Gamma f1 tf /\
+     RedSem S cval env Gamma tf (EForall S0 B) /\
+     InferSem S cval env Gamma S0 s /\
+     RedSem S cval env Gamma s (ESort u) /\
+     InferSem S cval env Gamma a1 ta1 /\
+     DefEqSem S cval env Gamma ta1 S0 /\
+     InferSem S cval env Gamma a2 ta2 /\
+     DefEqSem S cval env Gamma ta2 S0 /\
+     DefEqInSem S cval env Gamma S0 a1 a2
+     ==> DefEqSem S cval env Gamma (EApp f1 a1) (EApp f2 a2)`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  REWRITE_TAC[DEFEQSEM; WellDenoted; interp] THEN REPEAT GEN_TAC THEN STRIP_TAC THEN
+  BINOP_TAC THENL
+  [UNDISCH_TAC `DefEqSem S cval env Gamma f1 f2` THEN
+   REWRITE_TAC[DEFEQSEM] THEN ASM_SIMP_TAC[];
+   MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`; `Gamma:kexpr list`;
+                   `S0:kexpr`; `s:kexpr`; `u:klevel`; `phi:kname->num`; `rho:num->V`]
+             MEM_TYPEU_OF) THEN
+   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
+   MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`; `Gamma:kexpr list`;
+                   `a1:kexpr`; `ta1:kexpr`; `S0:kexpr`; `phi:kname->num`; `rho:num->V`]
+             MEM_INTERP_OF) THEN
+   MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`; `Gamma:kexpr list`;
+                   `a2:kexpr`; `ta2:kexpr`; `S0:kexpr`; `phi:kname->num`; `rho:num->V`]
+             MEM_INTERP_OF) THEN
+   ASM_REWRITE_TAC[] THEN REPEAT STRIP_TAC THEN
+   UNDISCH_TAC `DefEqInSem S cval env Gamma S0 a1 a2` THEN
+   REWRITE_TAC[DEFEQINSEM] THEN DISCH_THEN MATCH_MP_TAC THEN
+   ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[ST_ISTY_OF_MEM_TYPEU]]);;
+
+let DEFEQ_PI_SOUND = prove
+ (`!S cval env Gamma A1 B1 A2 B2 s u.
+     SetTheory S /\
+     DefEqSem S cval env Gamma A1 A2 /\
+     InferSem S cval env Gamma A2 s /\
+     RedSem S cval env Gamma s (ESort u) /\
+     DefEqSem S cval env (CONS A2 Gamma) B1 B2
+     ==> DefEqSem S cval env Gamma (EForall A1 B1) (EForall A2 B2)`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  REWRITE_TAC[DEFEQSEM; WellDenoted; interp] THEN REPEAT GEN_TAC THEN STRIP_TAC THEN
+  MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`; `Gamma:kexpr list`;
+                  `A2:kexpr`; `s:kexpr`; `u:klevel`; `phi:kname->num`; `rho:num->V`]
+            MEM_TYPEU_OF) THEN
+  ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
+  SUBGOAL_THEN `st_IsTy S (interp S cval env A2 phi rho)` ASSUME_TAC THENL
+  [ASM_MESON_TAC[ST_ISTY_OF_MEM_TYPEU];
+   SUBGOAL_THEN `interp S cval env A1 phi rho = interp S cval env A2 phi rho` ASSUME_TAC THENL
+   [UNDISCH_TAC `DefEqSem S cval env Gamma A1 A2` THEN
+    REWRITE_TAC[DEFEQSEM] THEN ASM_MESON_TAC[];
+    ASM_REWRITE_TAC[] THEN MATCH_MP_TAC ST_PIV_CONGR THEN
+    REPEAT STRIP_TAC THEN REWRITE_TAC[] THEN
+    UNDISCH_TAC `DefEqSem S cval env (CONS A2 Gamma) B1 B2` THEN
+    REWRITE_TAC[DEFEQSEM] THEN DISCH_THEN MATCH_MP_TAC THEN
+    REWRITE_TAC[SAT_CONS] THEN ASM_MESON_TAC[]]]);;
+
+let DEFEQ_LAM_SOUND = prove
+ (`!S cval env Gamma A1 b1 A2 b2 s u.
+     SetTheory S /\
+     DefEqSem S cval env Gamma A1 A2 /\
+     InferSem S cval env Gamma A2 s /\
+     RedSem S cval env Gamma s (ESort u) /\
+     DefEqSem S cval env (CONS A2 Gamma) b1 b2
+     ==> DefEqSem S cval env Gamma (ELam A1 b1) (ELam A2 b2)`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  REWRITE_TAC[DEFEQSEM; WellDenoted; interp] THEN REPEAT GEN_TAC THEN STRIP_TAC THEN
+  MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`; `Gamma:kexpr list`;
+                  `A2:kexpr`; `s:kexpr`; `u:klevel`; `phi:kname->num`; `rho:num->V`]
+            MEM_TYPEU_OF) THEN
+  ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
+  SUBGOAL_THEN `st_IsTy S (interp S cval env A2 phi rho)` ASSUME_TAC THENL
+  [ASM_MESON_TAC[ST_ISTY_OF_MEM_TYPEU];
+   SUBGOAL_THEN `interp S cval env A1 phi rho = interp S cval env A2 phi rho` ASSUME_TAC THENL
+   [UNDISCH_TAC `DefEqSem S cval env Gamma A1 A2` THEN
+    REWRITE_TAC[DEFEQSEM] THEN ASM_MESON_TAC[];
+    ASM_REWRITE_TAC[] THEN MATCH_MP_TAC ST_LAMV_CONGR THEN
+    REPEAT STRIP_TAC THEN REWRITE_TAC[] THEN
+    UNDISCH_TAC `DefEqSem S cval env (CONS A2 Gamma) b1 b2` THEN
+    REWRITE_TAC[DEFEQSEM] THEN DISCH_THEN MATCH_MP_TAC THEN
+    REWRITE_TAC[SAT_CONS] THEN ASM_MESON_TAC[]]]);;
+
+let DEFEQ_PROOFIRREL_SOUND = prove
+ (`!S cval env Gamma a b ta tb tta u.
+     SetTheory S /\
+     InferSem S cval env Gamma a ta /\
+     InferSem S cval env Gamma b tb /\
+     DefEqSem S cval env Gamma ta tb /\
+     InferSem S cval env Gamma ta tta /\
+     RedSem S cval env Gamma tta (ESort u) /\
+     Level_isEquiv u LZero
+     ==> DefEqSem S cval env Gamma a b`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN REWRITE_TAC[DEFEQSEM] THEN
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`; `Gamma:kexpr list`;
+                  `ta:kexpr`; `tta:kexpr`; `u:klevel`; `phi:kname->num`; `rho:num->V`]
+            MEM_TYPEU_OF) THEN
+  ASM_REWRITE_TAC[] THEN
+  MP_TAC (ISPECL [`u:klevel`; `LZero`; `phi:kname->num`] LEVEL_ISEQUIV_SOUND) THEN
+  ASM_REWRITE_TAC[LEVEL_EVAL] THEN DISCH_THEN SUBST1_TAC THEN
+  REWRITE_TAC[st_typeU] THEN STRIP_TAC THEN
+  SUBGOAL_THEN
+    `WellDenoted S cval env ta phi rho /\
+     st_mem S (interp S cval env a phi rho) (interp S cval env ta phi rho) /\
+     WellDenoted S cval env tb phi rho /\
+     st_mem S (interp S cval env b phi rho) (interp S cval env tb phi rho)`
+    STRIP_ASSUME_TAC THENL
+  [UNDISCH_TAC `InferSem S cval env Gamma a ta` THEN
+   UNDISCH_TAC `InferSem S cval env Gamma b tb` THEN
+   REWRITE_TAC[INFERSEM] THEN ASM_MESON_TAC[];
+   SUBGOAL_THEN `interp S cval env ta phi rho = interp S cval env tb phi rho` ASSUME_TAC THENL
+   [UNDISCH_TAC `DefEqSem S cval env Gamma ta tb` THEN
+    REWRITE_TAC[DEFEQSEM] THEN ASM_MESON_TAC[];
+    UNDISCH_TAC `st_mem S (interp S cval env ta phi rho) (st_univ S 0)` THEN
+    ASM_SIMP_TAC[ST_MEM_UNIV_ZERO] THEN ASM_MESON_TAC[]]]);;
+
+let DEFEQIN_OF_SOUND = prove
+ (`!S cval env Gamma T a b.
+     DefEqSem S cval env Gamma a b ==> DefEqInSem S cval env Gamma T a b`,
+  REWRITE_TAC[DEFEQSEM; DEFEQINSEM] THEN MESON_TAC[]);;
+
+let DEFEQIN_SYMM_SOUND = prove
+ (`!S cval env Gamma T a b.
+     DefEqInSem S cval env Gamma T a b ==> DefEqInSem S cval env Gamma T b a`,
+  REWRITE_TAC[DEFEQINSEM] THEN MESON_TAC[]);;
+
+let INFER_BVAR_SOUND = prove
+ (`!S cval env Gamma i A.
+     ctx_lookup Gamma i = SOME A
+     ==> InferSem S cval env Gamma (EBVar i) (liftN (SUC i) 0 A)`,
+  REPEAT GEN_TAC THEN DISCH_TAC THEN
+  REWRITE_TAC[INFERSEM; WellDenoted; WELLDENOTED_LIFTN; interp; INTERP_LIFTN] THEN
+  REPEAT GEN_TAC THEN DISCH_TAC THEN
+  MATCH_MP_TAC SAT_LOOKUP THEN EXISTS_TAC `Gamma:kexpr list` THEN ASM_REWRITE_TAC[]);;
+
+let INFER_SORT_SOUND = prove
+ (`!S cval env Gamma u.
+     SetTheory S ==> InferSem S cval env Gamma (ESort u) (ESort (LSucc u))`,
+  REPEAT STRIP_TAC THEN REWRITE_TAC[INFERSEM; WellDenoted; interp; LEVEL_EVAL] THEN
+  ASM_SIMP_TAC[ST_ISTY_TYPEU; ST_TYPEU_MEM_TYPEU_SUCC]);;
+
+let INFER_CONST_SOUND = prove
+ (`!S cval env Gamma c ls ci.
+     EnvModel_pred S env cval /\
+     Env_find env c = SOME ci /\
+     LENGTH ls = LENGTH (cv_lparams (toConstantVal ci))
+     ==> InferSem S cval env Gamma (EConst c ls)
+           (instL (cv_lparams (toConstantVal ci)) ls (cv_type (toConstantVal ci)))`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN REWRITE_TAC[INFERSEM; WellDenoted] THEN
+  REPEAT GEN_TAC THEN DISCH_TAC THEN CONJ_TAC THENL
+  [EXISTS_TAC `ci:constant_info` THEN ASM_REWRITE_TAC[];
+   MATCH_MP_TAC EM_TYPE_OK THEN ASM_REWRITE_TAC[]]);;
+
+let INFER_APP_SOUND = prove
+ (`!S cval env Gamma f a tf A B t v ta.
+     SetTheory S /\
+     InferSem S cval env Gamma f tf /\
+     RedSem S cval env Gamma tf (EForall A B) /\
+     InferSem S cval env (CONS A Gamma) B t /\
+     RedSem S cval env (CONS A Gamma) t (ESort v) /\
+     InferSem S cval env Gamma a ta /\
+     DefEqSem S cval env Gamma ta A
+     ==> InferSem S cval env Gamma (EApp f a) (inst0 B a)`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN REWRITE_TAC[INFERSEM] THEN
+  REPEAT GEN_TAC THEN DISCH_TAC THEN
+  SUBGOAL_THEN
+    `WellDenoted S cval env f phi rho /\
+     WellDenoted S cval env tf phi rho /\
+     st_IsTy S (interp S cval env tf phi rho) /\
+     st_mem S (interp S cval env f phi rho) (interp S cval env tf phi rho)`
+    STRIP_ASSUME_TAC THENL
+  [UNDISCH_TAC `InferSem S cval env Gamma f tf` THEN REWRITE_TAC[INFERSEM] THEN ASM_MESON_TAC[];
+   SUBGOAL_THEN
+     `WellDenoted S cval env (EForall A B) phi rho /\
+      interp S cval env tf phi rho = interp S cval env (EForall A B) phi rho`
+     STRIP_ASSUME_TAC THENL
+   [UNDISCH_TAC `RedSem S cval env Gamma tf (EForall A B)` THEN REWRITE_TAC[REDSEM] THEN ASM_MESON_TAC[];
+    SUBGOAL_THEN
+      `WellDenoted S cval env a phi rho /\
+       WellDenoted S cval env ta phi rho /\
+       st_IsTy S (interp S cval env ta phi rho) /\
+       st_mem S (interp S cval env a phi rho) (interp S cval env ta phi rho)`
+      STRIP_ASSUME_TAC THENL
+    [UNDISCH_TAC `InferSem S cval env Gamma a ta` THEN REWRITE_TAC[INFERSEM] THEN ASM_MESON_TAC[];
+     UNDISCH_TAC `WellDenoted S cval env (EForall A B) phi rho` THEN
+     REWRITE_TAC[WellDenoted] THEN STRIP_TAC THEN
+     SUBGOAL_THEN `interp S cval env ta phi rho = interp S cval env A phi rho` SUBST_ALL_TAC THENL
+     [UNDISCH_TAC `DefEqSem S cval env Gamma ta A` THEN REWRITE_TAC[DEFEQSEM] THEN ASM_MESON_TAC[];
+      SUBGOAL_THEN `Sat S cval env (CONS A Gamma) phi (vpush (interp S cval env a phi rho) rho)` ASSUME_TAC THENL
+      [REWRITE_TAC[SAT_CONS] THEN ASM_REWRITE_TAC[];
+       MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
+                       `CONS (A:kexpr) Gamma`; `B:kexpr`; `t:kexpr`; `v:klevel`;
+                       `phi:kname->num`; `vpush (interp S cval env a phi rho) rho`]
+                 MEM_TYPEU_OF) THEN
+       ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
+       ASM_REWRITE_TAC[WellDenoted; INTERP_INST0; interp] THEN
+       CONJ_TAC THENL
+       [MP_TAC (ISPECL [`B:kexpr`; `a:kexpr`; `S:st_ops`; `cval:kname->(kname->num)->V`;
+                        `env:kenv`; `phi:kname->num`; `rho:num->V`] WELLDENOTED_INST0) THEN
+        ASM_SIMP_TAC[];
+        CONJ_TAC THENL
+        [ASM_MESON_TAC[ST_ISTY_OF_MEM_TYPEU];
+         MATCH_MP_TAC ST_APP_MEM_PIV_ALL THEN EXISTS_TAC `interp S cval env A phi rho` THEN
+         UNDISCH_TAC `st_mem S (interp S cval env f phi rho) (interp S cval env tf phi rho)` THEN
+         ASM_REWRITE_TAC[interp] THEN SIMP_TAC[]]]]]]]]);;
+
+let INFER_LAM_SOUND = prove
+ (`!S cval env Gamma A b s bt u.
+     SetTheory S /\
+     InferSem S cval env Gamma A s /\
+     RedSem S cval env Gamma s (ESort u) /\
+     InferSem S cval env (CONS A Gamma) b bt
+     ==> InferSem S cval env Gamma (ELam A b) (EForall A bt)`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN REWRITE_TAC[INFERSEM] THEN
+  REPEAT GEN_TAC THEN DISCH_TAC THEN
+  MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`; `Gamma:kexpr list`;
+                  `A:kexpr`; `s:kexpr`; `u:klevel`; `phi:kname->num`; `rho:num->V`]
+            MEM_TYPEU_OF) THEN
+  ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
+  SUBGOAL_THEN `st_IsTy S (interp S cval env A phi rho)` ASSUME_TAC THENL
+  [ASM_MESON_TAC[ST_ISTY_OF_MEM_TYPEU];
+   SUBGOAL_THEN
+     `!x. st_mem S x (interp S cval env A phi rho)
+          ==> WellDenoted S cval env b phi (vpush x rho) /\
+              WellDenoted S cval env bt phi (vpush x rho) /\
+              st_IsTy S (interp S cval env bt phi (vpush x rho)) /\
+              st_mem S (interp S cval env b phi (vpush x rho))
+                (interp S cval env bt phi (vpush x rho))`
+     ASSUME_TAC THENL
+   [GEN_TAC THEN DISCH_TAC THEN
+    UNDISCH_TAC `InferSem S cval env (CONS A Gamma) b bt` THEN
+    REWRITE_TAC[INFERSEM] THEN DISCH_THEN MATCH_MP_TAC THEN
+    REWRITE_TAC[SAT_CONS] THEN ASM_REWRITE_TAC[];
+    REWRITE_TAC[WellDenoted; interp] THEN REPEAT CONJ_TAC THENL
+    [ASM_REWRITE_TAC[];
+     ASM_SIMP_TAC[];
+     ASM_REWRITE_TAC[];
+     ASM_SIMP_TAC[];
+     ASM_SIMP_TAC[ST_ISTY_PIV];
+     MATCH_MP_TAC ST_LAMV_MEM THEN ASM_SIMP_TAC[]]]]);;
+
+let INFER_PI_SOUND = prove
+ (`!S cval env Gamma A B s t u v.
+     SetTheory S /\
+     InferSem S cval env Gamma A s /\
+     RedSem S cval env Gamma s (ESort u) /\
+     InferSem S cval env (CONS A Gamma) B t /\
+     RedSem S cval env (CONS A Gamma) t (ESort v)
+     ==> InferSem S cval env Gamma (EForall A B) (ESort (LIMax u v))`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN REWRITE_TAC[INFERSEM] THEN
+  REPEAT GEN_TAC THEN DISCH_TAC THEN
+  MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`; `Gamma:kexpr list`;
+                  `A:kexpr`; `s:kexpr`; `u:klevel`; `phi:kname->num`; `rho:num->V`]
+            MEM_TYPEU_OF) THEN
+  ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
+  SUBGOAL_THEN `st_IsTy S (interp S cval env A phi rho)` ASSUME_TAC THENL
+  [ASM_MESON_TAC[ST_ISTY_OF_MEM_TYPEU];
+   SUBGOAL_THEN
+     `!x. st_mem S x (interp S cval env A phi rho)
+          ==> WellDenoted S cval env B phi (vpush x rho) /\
+              st_mem S (interp S cval env B phi (vpush x rho)) (st_typeU S (Level_eval phi v))`
+     ASSUME_TAC THENL
+   [GEN_TAC THEN DISCH_TAC THEN
+    MATCH_MP_TAC MEM_TYPEU_OF THEN
+    MAP_EVERY EXISTS_TAC [`CONS (A:kexpr) Gamma`; `t:kexpr`] THEN
+    ASM_REWRITE_TAC[SAT_CONS];
+    REWRITE_TAC[WellDenoted; interp; LEVEL_EVAL] THEN REPEAT CONJ_TAC THENL
+    [ASM_REWRITE_TAC[];
+     ASM_SIMP_TAC[];
+     ASM_SIMP_TAC[ST_ISTY_TYPEU];
+     MATCH_MP_TAC ST_PIV_MEM_TYPEU THEN ASM_SIMP_TAC[]]]]);;
+
+let INFER_LETE_SOUND = prove
+ (`!S cval env Gamma T v b s tv B u.
+     InferSem S cval env Gamma T s /\
+     RedSem S cval env Gamma s (ESort u) /\
+     InferSem S cval env Gamma v tv /\
+     DefEqSem S cval env Gamma tv T /\
+     InferSem S cval env Gamma (inst0 b v) B
+     ==> InferSem S cval env Gamma (ELet T v b) B`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN REWRITE_TAC[INFERSEM] THEN
+  REPEAT GEN_TAC THEN DISCH_TAC THEN
+  SUBGOAL_THEN `WellDenoted S cval env v phi rho` ASSUME_TAC THENL
+  [UNDISCH_TAC `InferSem S cval env Gamma v tv` THEN REWRITE_TAC[INFERSEM] THEN ASM_MESON_TAC[];
+   SUBGOAL_THEN
+     `WellDenoted S cval env (inst0 b v) phi rho /\
+      WellDenoted S cval env B phi rho /\
+      st_IsTy S (interp S cval env B phi rho) /\
+      st_mem S (interp S cval env (inst0 b v) phi rho) (interp S cval env B phi rho)`
+     STRIP_ASSUME_TAC THENL
+   [UNDISCH_TAC `InferSem S cval env Gamma (inst0 b v) B` THEN REWRITE_TAC[INFERSEM] THEN ASM_MESON_TAC[];
+    UNDISCH_TAC `WellDenoted S cval env (inst0 b v) phi rho` THEN
+    UNDISCH_TAC `st_mem S (interp S cval env (inst0 b v) phi rho) (interp S cval env B phi rho)` THEN
+    ASM_SIMP_TAC[WELLDENOTED_INST0; INTERP_INST0; WellDenoted; interp]]]);;
+
+let INFER_LITNAT_SOUND = prove
+ (`!S cval env Gamma n ty.
+     natLit_wf env /\
+     InferSem S cval env Gamma (natLitToConstructor n) ty
+     ==> InferSem S cval env Gamma (ELit (LitNat n)) ty`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  REWRITE_TAC[INFERSEM; WellDenoted; WellDenoted_lit; interp; interp_lit] THEN
+  REPEAT GEN_TAC THEN DISCH_TAC THEN
+  SUBGOAL_THEN
+    `WellDenoted S cval env (natLitToConstructor n) phi rho /\
+     WellDenoted S cval env ty phi rho /\
+     st_IsTy S (interp S cval env ty phi rho) /\
+     st_mem S (interp S cval env (natLitToConstructor n) phi rho) (interp S cval env ty phi rho)`
+    STRIP_ASSUME_TAC THENL
+  [UNDISCH_TAC `InferSem S cval env Gamma (natLitToConstructor n) ty` THEN
+   REWRITE_TAC[INFERSEM] THEN ASM_MESON_TAC[];
+   SUBGOAL_THEN `interp_natLit S cval phi n = interp S cval env (natLitToConstructor n) phi rho` SUBST1_TAC THENL
+   [MP_TAC (ISPECL [`n:num`; `S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
+                    `phi:kname->num`; `rho:num->V`] DENOTES_NATLIT_OF_WF) THEN
+    MP_TAC (ISPECL [`natLitToConstructor n`; `S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
+                    `phi:kname->num`; `rho:num->V`] DENOTES_OF_WELLDENOTED) THEN
+    ASM_REWRITE_TAC[] THEN MESON_TAC[DENOTES_FUNCTIONAL];
+    ASM_REWRITE_TAC[]]]);;
+
+let INFER_LITSTR_SOUND = prove
+ (`!S cval env Gamma s ty.
+     strLit_wf env /\
+     InferSem S cval env Gamma (strLitToConstructor s) ty
+     ==> InferSem S cval env Gamma (ELit (LitStr s)) ty`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  REWRITE_TAC[INFERSEM; WellDenoted; WellDenoted_lit; interp; interp_lit] THEN
+  REPEAT GEN_TAC THEN DISCH_TAC THEN
+  SUBGOAL_THEN
+    `WellDenoted S cval env (strLitToConstructor s) phi rho /\
+     WellDenoted S cval env ty phi rho /\
+     st_IsTy S (interp S cval env ty phi rho) /\
+     st_mem S (interp S cval env (strLitToConstructor s) phi rho) (interp S cval env ty phi rho)`
+    STRIP_ASSUME_TAC THENL
+  [UNDISCH_TAC `InferSem S cval env Gamma (strLitToConstructor s) ty` THEN
+   REWRITE_TAC[INFERSEM] THEN ASM_MESON_TAC[];
+   SUBGOAL_THEN `interp_strLit S cval phi s = interp S cval env (strLitToConstructor s) phi rho` SUBST1_TAC THENL
+   [MP_TAC (ISPECL [`s:num list`; `S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
+                    `phi:kname->num`; `rho:num->V`] DENOTES_STRLIT_OF_WF) THEN
+    MP_TAC (ISPECL [`strLitToConstructor s`; `S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
+                    `phi:kname->num`; `rho:num->V`] DENOTES_OF_WELLDENOTED) THEN
+    ASM_REWRITE_TAC[] THEN MESON_TAC[DENOTES_FUNCTIONAL];
+    ASM_REWRITE_TAC[]]]);;
+
+(* Pure syntactic mutual inductive kernel judgments: Red, DefEq, DefEqIn, Infer *)
+let KERNEL_RULES, KERNEL_INDUCT, KERNEL_CASES = new_inductive_definition
   `(!env Gamma e. Red env Gamma e e) /\
    (!env Gamma e1 e2 e3.
-      Red env Gamma e1 e2 /\ Red env Gamma e2 e3 ==> Red env Gamma e1 e3) /\
+      Red env Gamma e1 e2 /\ Red env Gamma e2 e3
+      ==> Red env Gamma e1 e3) /\
    (!env Gamma f f' a.
-      Red env Gamma f f' /\
-      (!S cval. SetTheory S /\ EnvModel_pred S env cval
-                ==> RedSem S cval env Gamma (EApp f a) (EApp f' a))
+      Red env Gamma f f'
       ==> Red env Gamma (EApp f a) (EApp f' a)) /\
-   (!env Gamma A b a.
-      (!S cval. SetTheory S /\ EnvModel_pred S env cval
-                ==> RedSem S cval env Gamma (EApp (ELam A b) a) (inst0 b a))
+   (!env Gamma A b a ta.
+      Infer env Gamma a ta /\ DefEq env Gamma ta A
       ==> Red env Gamma (EApp (ELam A b) a) (inst0 b a)) /\
    (!env Gamma ty v b.
-      (!S cval. SetTheory S /\ EnvModel_pred S env cval
-                ==> RedSem S cval env Gamma (ELet ty v b) (inst0 b v))
-      ==> Red env Gamma (ELet ty v b) (inst0 b v)) /\
+      Red env Gamma (ELet ty v b) (inst0 b v)) /\
    (!env Gamma c ls ci v.
       Env_find env c = SOME ci /\
       const_value ci = SOME v /\
       LENGTH ls = LENGTH (cv_lparams (toConstantVal ci))
-      ==> Red env Gamma (EConst c ls) (instL (cv_lparams (toConstantVal ci)) ls v))`;;
-
-let DEFEQ_RULES, DEFEQ_INDUCT, DEFEQ_CASES = new_inductive_definition
-  `(!env Gamma e. DefEq env Gamma e e) /\
-   (!env Gamma e1 e2. DefEq env Gamma e1 e2 ==> DefEq env Gamma e2 e1) /\
-   (!env Gamma a1 a2 b1 b2.
-      Red env Gamma a1 a2 /\ Red env Gamma b1 b2 /\ DefEq env Gamma a2 b2 /\
-      (!S cval. SetTheory S /\ EnvModel_pred S env cval
-                ==> DefEqSem S cval env Gamma a1 b1)
-      ==> DefEq env Gamma a1 b1) /\
+      ==> Red env Gamma (EConst c ls) (instL (cv_lparams (toConstantVal ci)) ls v)) /\
+   (!env Gamma c ls cv majorIdx rulePrefix rl rules arg reduct.
+      Env_find env c = SOME (CIRec cv majorIdx rulePrefix (CONS rl rules)) /\
+      LENGTH ls = LENGTH (cv_lparams cv) /\
+      Red env Gamma (EApp (instL (cv_lparams cv) ls (rr_rhs rl)) arg) reduct
+      ==> Red env Gamma (EApp (EConst c ls) arg) reduct) /\
+   (!env Gamma ls ci v arg reduct.
+      Env_find env quotLiftName = SOME ci /\
+      const_value ci = SOME v /\
+      LENGTH ls = LENGTH (cv_lparams (toConstantVal ci)) /\
+      Red env Gamma (EApp (instL (cv_lparams (toConstantVal ci)) ls v) arg) reduct
+      ==> Red env Gamma (EApp (EConst quotLiftName ls) arg) reduct) /\
+   (!env Gamma n ty.
+      Infer env Gamma (natLitToConstructor n) ty
+      ==> Red env Gamma (ELit (LitNat n)) (natLitToConstructor n)) /\
+   (!env Gamma s ty.
+      Infer env Gamma (strLitToConstructor s) ty
+      ==> Red env Gamma (ELit (LitStr s)) (strLitToConstructor s)) /\
+   (!env Gamma a. DefEq env Gamma a a) /\
+   (!env Gamma a b.
+      DefEq env Gamma a b ==> DefEq env Gamma b a) /\
+   (!env Gamma a a' b.
+      Red env Gamma a a' /\ DefEq env Gamma a' b
+      ==> DefEq env Gamma a b) /\
    (!env Gamma u v.
       Level_isEquiv u v ==> DefEq env Gamma (ESort u) (ESort v)) /\
    (!env Gamma c us vs.
       Level_isEquivList us vs ==> DefEq env Gamma (EConst c us) (EConst c vs)) /\
-   (!env Gamma f1 f2 a1 a2.
-      DefEq env Gamma f1 f2 /\ DefEq env Gamma a1 a2 /\
-      (!S cval. SetTheory S /\ EnvModel_pred S env cval
-                ==> DefEqSem S cval env Gamma (EApp f1 a1) (EApp f2 a2))
-      ==> DefEq env Gamma (EApp f1 a1) (EApp f2 a2))`;;
-
-let DEFEQIN_RULES, DEFEQIN_INDUCT, DEFEQIN_CASES = new_inductive_definition
-  `(!env Gamma e ty. DefEqIn env Gamma e e ty) /\
-   (!env Gamma e1 e2 ty.
-      DefEq env Gamma e1 e2 /\
-      (!S cval. SetTheory S /\ EnvModel_pred S env cval
-                ==> DefEqInSem S cval env Gamma e1 e2 ty)
-      ==> DefEqIn env Gamma e1 e2 ty)`;;
-
-let INFER_RULES, INFER_INDUCT, INFER_CASES = new_inductive_definition
-  `(!env Gamma u.
-      (!S cval. SetTheory S /\ EnvModel_pred S env cval
-                ==> InferSem S cval env Gamma (ESort u) (ESort (LSucc u)))
-      ==> Infer env Gamma (ESort u) (ESort (LSucc u))) /\
+   (!env Gamma f1 a1 f2 a2.
+      DefEq env Gamma f1 f2 /\ DefEq env Gamma a1 a2
+      ==> DefEq env Gamma (EApp f1 a1) (EApp f2 a2)) /\
+   (!env Gamma f1 a1 f2 a2 tf S0 B s u ta1 ta2.
+      DefEq env Gamma f1 f2 /\
+      Infer env Gamma f1 tf /\
+      Red env Gamma tf (EForall S0 B) /\
+      Infer env Gamma S0 s /\
+      Red env Gamma s (ESort u) /\
+      Infer env Gamma a1 ta1 /\
+      DefEq env Gamma ta1 S0 /\
+      Infer env Gamma a2 ta2 /\
+      DefEq env Gamma ta2 S0 /\
+      DefEqIn env Gamma S0 a1 a2
+      ==> DefEq env Gamma (EApp f1 a1) (EApp f2 a2)) /\
+   (!env Gamma A1 B1 A2 B2 s u.
+      DefEq env Gamma A1 A2 /\
+      Infer env Gamma A2 s /\
+      Red env Gamma s (ESort u) /\
+      DefEq env (CONS A2 Gamma) B1 B2
+      ==> DefEq env Gamma (EForall A1 B1) (EForall A2 B2)) /\
+   (!env Gamma A1 b1 A2 b2 s u.
+      DefEq env Gamma A1 A2 /\
+      Infer env Gamma A2 s /\
+      Red env Gamma s (ESort u) /\
+      DefEq env (CONS A2 Gamma) b1 b2
+      ==> DefEq env Gamma (ELam A1 b1) (ELam A2 b2)) /\
+   (!env Gamma A1 b1 A2 b2 s u.
+      DefEq env Gamma A1 A2 /\
+      Infer env Gamma A2 s /\
+      Red env Gamma s (ESort u) /\
+      DefEq env (CONS A2 Gamma) b1 b2 /\
+      ~(usesVar 0 b1) /\ ~(usesVar 0 b2)
+      ==> DefEq env Gamma (ELam A1 b1) (ELam A2 b2)) /\
+   (!env Gamma a b ta tb tta u.
+      Infer env Gamma a ta /\
+      Infer env Gamma b tb /\
+      DefEq env Gamma ta tb /\
+      Infer env Gamma ta tta /\
+      Red env Gamma tta (ESort u) /\
+      Level_isEquiv u LZero
+      ==> DefEq env Gamma a b) /\
+   (!env Gamma ty a b.
+      DefEq env Gamma a b ==> DefEqIn env Gamma ty a b) /\
+   (!env Gamma ty a b.
+      DefEqIn env Gamma ty a b ==> DefEqIn env Gamma ty b a) /\
+   (!env Gamma i A.
+      ctx_lookup Gamma i = SOME A
+      ==> Infer env Gamma (EBVar i) (liftN (SUC i) 0 A)) /\
+   (!env Gamma u.
+      Infer env Gamma (ESort u) (ESort (LSucc u))) /\
    (!env Gamma c ls ci.
       Env_find env c = SOME ci /\
       LENGTH ls = LENGTH (cv_lparams (toConstantVal ci))
       ==> Infer env Gamma (EConst c ls)
             (instL (cv_lparams (toConstantVal ci)) ls (cv_type (toConstantVal ci)))) /\
-   (!env Gamma e ty.
-      (!S cval. SetTheory S /\ EnvModel_pred S env cval
-                ==> InferSem S cval env Gamma e ty)
-      ==> Infer env Gamma e ty)`;;
+   (!env Gamma f a tf A B t v ta.
+      Infer env Gamma f tf /\
+      Red env Gamma tf (EForall A B) /\
+      Infer env (CONS A Gamma) B t /\
+      Red env (CONS A Gamma) t (ESort v) /\
+      Infer env Gamma a ta /\
+      DefEq env Gamma ta A
+      ==> Infer env Gamma (EApp f a) (inst0 B a)) /\
+   (!env Gamma A b s bt u.
+      Infer env Gamma A s /\
+      Red env Gamma s (ESort u) /\
+      Infer env (CONS A Gamma) b bt
+      ==> Infer env Gamma (ELam A b) (EForall A bt)) /\
+   (!env Gamma A B s t u v.
+      Infer env Gamma A s /\
+      Red env Gamma s (ESort u) /\
+      Infer env (CONS A Gamma) B t /\
+      Red env (CONS A Gamma) t (ESort v)
+      ==> Infer env Gamma (EForall A B) (ESort (LIMax u v))) /\
+   (!env Gamma ty v b s tv B u.
+      Infer env Gamma ty s /\
+      Red env Gamma s (ESort u) /\
+      Infer env Gamma v tv /\
+      DefEq env Gamma tv ty /\
+      Infer env Gamma (inst0 b v) B
+      ==> Infer env Gamma (ELet ty v b) B) /\
+   (!env Gamma n ty.
+      natLit_wf env /\
+      Infer env Gamma (natLitToConstructor n) ty
+      ==> Infer env Gamma (ELit (LitNat n)) ty) /\
+   (!env Gamma s ty.
+      strLit_wf env /\
+      Infer env Gamma (strLitToConstructor s) ty
+      ==> Infer env Gamma (ELit (LitStr s)) ty)`;;
 
-(* Soundness of Red, DefEq, DefEqIn, and Infer *)
+let KERNEL_SOUND = prove
+ (`(!env Gamma e e'.
+      Red env Gamma e e'
+      ==> (!S cval. SetTheory S /\ EnvModel_pred S env cval ==> RedSem S cval env Gamma e e')) /\
+   (!env Gamma a b.
+      DefEq env Gamma a b
+      ==> (!S cval. SetTheory S /\ EnvModel_pred S env cval ==> DefEqSem S cval env Gamma a b)) /\
+   (!env Gamma ty a b.
+      DefEqIn env Gamma ty a b
+      ==> (!S cval. SetTheory S /\ EnvModel_pred S env cval ==> DefEqInSem S cval env Gamma ty a b)) /\
+   (!env Gamma e ty.
+      Infer env Gamma e ty
+      ==> (!S cval. SetTheory S /\ EnvModel_pred S env cval ==> InferSem S cval env Gamma e ty))`,
+  MATCH_MP_TAC KERNEL_INDUCT THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THENL
+  [(* Red_refl *)
+   REWRITE_TAC[RED_REFL_SOUND];
+   (* Red_trans *)
+   MESON_TAC[RED_TRANS_SOUND];
+   (* Red_appFn *)
+   MESON_TAC[RED_APPFN_SOUND];
+   (* Red_beta *)
+   MESON_TAC[RED_BETA_SOUND];
+   (* Red_zeta *)
+   REWRITE_TAC[RED_ZETA_SOUND];
+   (* Red_delta *)
+   MESON_TAC[RED_DELTA_SOUND];
+   (* Red_iota *)
+   MESON_TAC[RED_IOTA_SOUND];
+   (* Red_quotLift *)
+   MESON_TAC[RED_QUOTLIFT_SOUND];
+   (* Red_natLit *)
+   MESON_TAC[RED_NATLIT_SOUND];
+   (* Red_strLit *)
+   MESON_TAC[RED_STRLIT_SOUND];
+   (* DefEq_refl *)
+   REWRITE_TAC[DEFEQ_REFL_SOUND];
+   (* DefEq_symm *)
+   MESON_TAC[DEFEQ_SYMM_SOUND];
+   (* DefEq_redL *)
+   MESON_TAC[DEFEQ_REDL_SOUND];
+   (* DefEq_sort *)
+   MESON_TAC[DEFEQ_SORT_SOUND];
+   (* DefEq_const *)
+   MESON_TAC[DEFEQ_CONST_SOUND];
+   (* DefEq_app *)
+   MESON_TAC[DEFEQ_APP_SOUND];
+   (* DefEq_appIn *)
+   MESON_TAC[DEFEQ_APPIN_SOUND];
+   (* DefEq_pi *)
+   MESON_TAC[DEFEQ_PI_SOUND];
+   (* DefEq_lam *)
+   MESON_TAC[DEFEQ_LAM_SOUND];
+   (* DefEq_lamConst *)
+   MESON_TAC[DEFEQ_LAM_SOUND];
+   (* DefEq_proofIrrel *)
+   MESON_TAC[DEFEQ_PROOFIRREL_SOUND];
+   (* DefEqIn_of *)
+   MESON_TAC[DEFEQIN_OF_SOUND];
+   (* DefEqIn_symm *)
+   MESON_TAC[DEFEQIN_SYMM_SOUND];
+   (* Infer_bvar *)
+   MESON_TAC[INFER_BVAR_SOUND];
+   (* Infer_sort *)
+   MESON_TAC[INFER_SORT_SOUND];
+   (* Infer_const *)
+   MESON_TAC[INFER_CONST_SOUND];
+   (* Infer_app *)
+   MESON_TAC[INFER_APP_SOUND];
+   (* Infer_lam *)
+   MESON_TAC[INFER_LAM_SOUND];
+   (* Infer_pi *)
+   MESON_TAC[INFER_PI_SOUND];
+   (* Infer_letE *)
+   MESON_TAC[INFER_LETE_SOUND];
+   (* Infer_litNat *)
+   MESON_TAC[INFER_LITNAT_SOUND];
+   (* Infer_litStr *)
+   MESON_TAC[INFER_LITSTR_SOUND]]);;
+
 let RED_SOUND = prove
- (`!env Gamma e e'.
-     Red env Gamma e e'
-     ==> !S cval. SetTheory S /\ EnvModel_pred S env cval
-                  ==> RedSem S cval env Gamma e e'`,
-  MATCH_MP_TAC RED_INDUCT THEN REPEAT CONJ_TAC THENL
-  [(* refl *)
-   REPEAT STRIP_TAC THEN REWRITE_TAC[REDSEM] THEN MESON_TAC[];
-   (* trans *)
-   REPEAT STRIP_TAC THEN
-   UNDISCH_TAC `!S cval. SetTheory S /\ EnvModel_pred S env cval ==> RedSem S cval env Gamma e1 e2` THEN
-   UNDISCH_TAC `!S cval. SetTheory S /\ EnvModel_pred S env cval ==> RedSem S cval env Gamma e2 e3` THEN
-   REWRITE_TAC[REDSEM] THEN ASM_MESON_TAC[];
-   (* appFn *)
-   REPEAT STRIP_TAC THEN ASM_SIMP_TAC[];
-   (* beta *)
-   REPEAT STRIP_TAC THEN ASM_SIMP_TAC[];
-   (* zeta *)
-   REPEAT STRIP_TAC THEN ASM_SIMP_TAC[];
-   (* delta *)
-   REPEAT STRIP_TAC THEN REWRITE_TAC[REDSEM] THEN REPEAT STRIP_TAC THENL
-   [MP_TAC (ISPECL [`S:st_ops`; `env:kenv`; `cval:kname->(kname->num)->V`;
-                    `c:kname`; `ci:constant_info`; `v:kexpr`;
-                    `phi:kname->num`; `rho:num->V`; `ls:klevel list`] EM_UNFOLD) THEN
-    ASM_SIMP_TAC[];
-    MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
-                    `phi:kname->num`; `rho:num->V`; `c:kname`; `ls:klevel list`; `ci:constant_info`]
-              INTERP_ECONST_SOME) THEN
-    ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
-    MP_TAC (ISPECL [`S:st_ops`; `env:kenv`; `cval:kname->(kname->num)->V`;
-                    `c:kname`; `ci:constant_info`; `v:kexpr`;
-                    `phi:kname->num`; `rho:num->V`; `ls:klevel list`] EM_UNFOLD) THEN
-    ASM_SIMP_TAC[]]]);;
+ (`!env Gamma e e' S cval.
+     Red env Gamma e e' /\ SetTheory S /\ EnvModel_pred S env cval
+     ==> RedSem S cval env Gamma e e'`,
+  MESON_TAC[CONJUNCT1 KERNEL_SOUND]);;
 
 let DEFEQ_SOUND = prove
- (`!env Gamma e1 e2.
-     DefEq env Gamma e1 e2
-     ==> !S cval. SetTheory S /\ EnvModel_pred S env cval
-                  ==> DefEqSem S cval env Gamma e1 e2`,
-  MATCH_MP_TAC DEFEQ_INDUCT THEN REPEAT CONJ_TAC THENL
-  [(* refl *)
-   REPEAT STRIP_TAC THEN REWRITE_TAC[DEFEQSEM] THEN MESON_TAC[];
-   (* symm *)
-   REPEAT STRIP_TAC THEN
-   UNDISCH_TAC `!S cval. SetTheory S /\ EnvModel_pred S env cval ==> DefEqSem S cval env Gamma e1 e2` THEN
-   REWRITE_TAC[DEFEQSEM] THEN ASM_MESON_TAC[];
-   (* redLR *)
-   REPEAT STRIP_TAC THEN ASM_SIMP_TAC[];
-   (* sort *)
-   REPEAT STRIP_TAC THEN REWRITE_TAC[DEFEQSEM; interp] THEN REPEAT STRIP_TAC THEN
-   AP_TERM_TAC THEN ASM_MESON_TAC[LEVEL_ISEQUIV_SOUND];
-   (* const *)
-   REPEAT STRIP_TAC THEN REWRITE_TAC[DEFEQSEM; WELLDENOTED; DENOTES_CONST_INV] THEN REPEAT STRIP_TAC THEN
-   MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
-                   `phi:kname->num`; `rho:num->V`; `c:kname`; `us:klevel list`; `ci:constant_info`]
-             INTERP_ECONST_SOME) THEN
-   MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
-                   `phi:kname->num`; `rho:num->V`; `c:kname`; `vs:klevel list`; `ci:constant_info`]
-             INTERP_ECONST_SOME) THEN
-   ASM_REWRITE_TAC[] THEN REPEAT (DISCH_THEN SUBST1_TAC) THEN
-   MATCH_MP_TAC EM_CONGR THEN
-   EXISTS_TAC `S:st_ops` THEN EXISTS_TAC `env:kenv` THEN
-   ASM_REWRITE_TAC[] THEN GEN_TAC THEN
-   MATCH_MP_TAC LEVEL_SUBSTFN_CONGR THEN ASM_REWRITE_TAC[];
-   (* app *)
-   REPEAT STRIP_TAC THEN ASM_SIMP_TAC[]]);;
+ (`!env Gamma a b S cval.
+     DefEq env Gamma a b /\ SetTheory S /\ EnvModel_pred S env cval
+     ==> DefEqSem S cval env Gamma a b`,
+  MESON_TAC[CONJUNCT1 (CONJUNCT2 KERNEL_SOUND)]);;
 
 let DEFEQIN_SOUND = prove
- (`!env Gamma e1 e2 ty.
-     DefEqIn env Gamma e1 e2 ty
-     ==> !S cval. SetTheory S /\ EnvModel_pred S env cval
-                  ==> DefEqInSem S cval env Gamma e1 e2 ty`,
-  MATCH_MP_TAC DEFEQIN_INDUCT THEN CONJ_TAC THENL
-  [REPEAT STRIP_TAC THEN REWRITE_TAC[DEFEQINSEM] THEN MESON_TAC[];
-   REPEAT STRIP_TAC THEN ASM_SIMP_TAC[]]);;
+ (`!env Gamma ty a b S cval.
+     DefEqIn env Gamma ty a b /\ SetTheory S /\ EnvModel_pred S env cval
+     ==> DefEqInSem S cval env Gamma ty a b`,
+  MESON_TAC[CONJUNCT1 (CONJUNCT2 (CONJUNCT2 KERNEL_SOUND))]);;
 
 let INFER_SOUND = prove
- (`!env Gamma e ty.
-     Infer env Gamma e ty
-     ==> !S cval. SetTheory S /\ EnvModel_pred S env cval
-                  ==> InferSem S cval env Gamma e ty`,
-  MATCH_MP_TAC INFER_INDUCT THEN CONJ_TAC THENL
-  [REPEAT STRIP_TAC THEN ASM_SIMP_TAC[];
-   CONJ_TAC THENL
-   [REPEAT STRIP_TAC THEN REWRITE_TAC[INFERSEM] THEN REPEAT STRIP_TAC THENL
-    [REWRITE_TAC[WELLDENOTED; DENOTES_CONST_INV] THEN
-     MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
-                     `phi:kname->num`; `rho:num->V`; `c:kname`; `ls:klevel list`; `ci:constant_info`]
-               INTERP_ECONST_SOME) THEN
-     ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
-     EXISTS_TAC `ci:constant_info` THEN ASM_REWRITE_TAC[];
-     MP_TAC (ISPECL [`S:st_ops`; `env:kenv`; `cval:kname->(kname->num)->V`;
-                     `c:kname`; `ci:constant_info`; `phi:kname->num`; `rho:num->V`; `ls:klevel list`]
-               EM_TYPE_OK) THEN ASM_SIMP_TAC[];
-     MP_TAC (ISPECL [`S:st_ops`; `env:kenv`; `cval:kname->(kname->num)->V`;
-                     `c:kname`; `ci:constant_info`; `phi:kname->num`; `rho:num->V`; `ls:klevel list`]
-               EM_TYPE_OK) THEN ASM_SIMP_TAC[];
-     MP_TAC (ISPECL [`S:st_ops`; `env:kenv`; `cval:kname->(kname->num)->V`;
-                     `c:kname`; `ci:constant_info`; `phi:kname->num`; `rho:num->V`; `ls:klevel list`]
-               EM_TYPE_OK) THEN ASM_SIMP_TAC[]];
-    REPEAT STRIP_TAC THEN ASM_SIMP_TAC[]]]);;
+ (`!env Gamma e ty S cval.
+     Infer env Gamma e ty /\ SetTheory S /\ EnvModel_pred S env cval
+     ==> InferSem S cval env Gamma e ty`,
+  MESON_TAC[CONJUNCT2 (CONJUNCT2 (CONJUNCT2 KERNEL_SOUND))]);;
+
 
 (* ------------------------------------------------------------------------- *)
-(* 6. Executable Checker, Two-Phase Fold (`checkDecls`), and Frontend        *)
-(*    Ported from ConLeche/Kernel/Checker.lean, CheckDecl.lean,              *)
-(*    Cached/Installed.lean, Frontend/Prepare.lean, Accepts.lean             *)
+(* 5B. Executable Fuel-Bounded Checker (`whnf`, `inferType`, `isDefEq`,      *)
+(*     `checkClosedTypeAndVal`) and Soundness (`CHECKER_SOUND`)              *)
+(*     Ported from ConLeche/Kernel/Checker.lean & CheckDecl.lean             *)
+(* ------------------------------------------------------------------------- *)
+
+let is_some = new_recursive_definition option_RECURSION
+  `(is_some (NONE : 'a option) <=> F) /\
+   (!x:'a. is_some (SOME x) <=> T)`;;
+
+let dest_some = new_recursive_definition option_RECURSION
+  `(!x:'a. dest_some (SOME x) = x)`;;
+
+let IS_SOME_DEST = prove
+ (`!x:'a option. is_some x <=> (x = SOME (dest_some x))`,
+  GEN_TAC THEN OPTION_CASES_TAC `x:'a option` THEN
+  REWRITE_TAC[is_some; dest_some; distinctness "option"]);;
+
+let is_bvar_expr = new_recursive_definition expr_RECURSION
+  `(!i. is_bvar_expr (EBVar i) <=> T) /\
+   (!idx ty. is_bvar_expr (EFVar idx ty) <=> F) /\
+   (!u. is_bvar_expr (ESort u) <=> F) /\
+   (!c ls. is_bvar_expr (EConst c ls) <=> F) /\
+   (!f a. is_bvar_expr (EApp f a) <=> F) /\
+   (!A b. is_bvar_expr (ELam A b) <=> F) /\
+   (!A B. is_bvar_expr (EForall A B) <=> F) /\
+   (!ty v b. is_bvar_expr (ELet ty v b) <=> F) /\
+   (!l. is_bvar_expr (ELit l) <=> F) /\
+   (!s i sub. is_bvar_expr (EProj s i sub) <=> F)`;;
+
+let dest_bvar_idx = new_recursive_definition expr_RECURSION
+  `(!i. dest_bvar_idx (EBVar i) = i)`;;
+
+let IS_BVAR_EXPR_DEST = prove
+ (`!e. is_bvar_expr e <=> (e = EBVar (dest_bvar_idx e))`,
+  MATCH_MP_TAC expr_INDUCT THEN
+  REWRITE_TAC[is_bvar_expr; dest_bvar_idx; distinctness "kexpr"]);;
+
+let is_sort_expr = new_recursive_definition expr_RECURSION
+  `(!i. is_sort_expr (EBVar i) <=> F) /\
+   (!idx ty. is_sort_expr (EFVar idx ty) <=> F) /\
+   (!u. is_sort_expr (ESort u) <=> T) /\
+   (!c ls. is_sort_expr (EConst c ls) <=> F) /\
+   (!f a. is_sort_expr (EApp f a) <=> F) /\
+   (!A b. is_sort_expr (ELam A b) <=> F) /\
+   (!A B. is_sort_expr (EForall A B) <=> F) /\
+   (!ty v b. is_sort_expr (ELet ty v b) <=> F) /\
+   (!l. is_sort_expr (ELit l) <=> F) /\
+   (!s i sub. is_sort_expr (EProj s i sub) <=> F)`;;
+
+let dest_sort_level = new_recursive_definition expr_RECURSION
+  `(!u. dest_sort_level (ESort u) = u)`;;
+
+let IS_SORT_EXPR_DEST = prove
+ (`!e. is_sort_expr e <=> (e = ESort (dest_sort_level e))`,
+  MATCH_MP_TAC expr_INDUCT THEN
+  REWRITE_TAC[is_sort_expr; dest_sort_level; distinctness "kexpr"]);;
+
+let is_const_expr = new_recursive_definition expr_RECURSION
+  `(!i. is_const_expr (EBVar i) <=> F) /\
+   (!idx ty. is_const_expr (EFVar idx ty) <=> F) /\
+   (!u. is_const_expr (ESort u) <=> F) /\
+   (!c ls. is_const_expr (EConst c ls) <=> T) /\
+   (!f a. is_const_expr (EApp f a) <=> F) /\
+   (!A b. is_const_expr (ELam A b) <=> F) /\
+   (!A B. is_const_expr (EForall A B) <=> F) /\
+   (!ty v b. is_const_expr (ELet ty v b) <=> F) /\
+   (!l. is_const_expr (ELit l) <=> F) /\
+   (!s i sub. is_const_expr (EProj s i sub) <=> F)`;;
+
+let dest_const_name = new_recursive_definition expr_RECURSION
+  `(!c ls. dest_const_name (EConst c ls) = c)`;;
+
+let dest_const_levels = new_recursive_definition expr_RECURSION
+  `(!c ls. dest_const_levels (EConst c ls) = ls)`;;
+
+let IS_CONST_EXPR_DEST = prove
+ (`!e. is_const_expr e <=> (e = EConst (dest_const_name e) (dest_const_levels e))`,
+  MATCH_MP_TAC expr_INDUCT THEN
+  REWRITE_TAC[is_const_expr; dest_const_name; dest_const_levels; distinctness "kexpr"]);;
+
+let is_app_expr = new_recursive_definition expr_RECURSION
+  `(!i. is_app_expr (EBVar i) <=> F) /\
+   (!idx ty. is_app_expr (EFVar idx ty) <=> F) /\
+   (!u. is_app_expr (ESort u) <=> F) /\
+   (!c ls. is_app_expr (EConst c ls) <=> F) /\
+   (!f a. is_app_expr (EApp f a) <=> T) /\
+   (!A b. is_app_expr (ELam A b) <=> F) /\
+   (!A B. is_app_expr (EForall A B) <=> F) /\
+   (!ty v b. is_app_expr (ELet ty v b) <=> F) /\
+   (!l. is_app_expr (ELit l) <=> F) /\
+   (!s i sub. is_app_expr (EProj s i sub) <=> F)`;;
+
+let dest_app_fn = new_recursive_definition expr_RECURSION
+  `(!f a. dest_app_fn (EApp f a) = f)`;;
+
+let dest_app_arg = new_recursive_definition expr_RECURSION
+  `(!f a. dest_app_arg (EApp f a) = a)`;;
+
+let IS_APP_EXPR_DEST = prove
+ (`!e. is_app_expr e <=> (e = EApp (dest_app_fn e) (dest_app_arg e))`,
+  MATCH_MP_TAC expr_INDUCT THEN
+  REWRITE_TAC[is_app_expr; dest_app_fn; dest_app_arg; distinctness "kexpr"]);;
+
+let is_lam_expr = new_recursive_definition expr_RECURSION
+  `(!i. is_lam_expr (EBVar i) <=> F) /\
+   (!idx ty. is_lam_expr (EFVar idx ty) <=> F) /\
+   (!u. is_lam_expr (ESort u) <=> F) /\
+   (!c ls. is_lam_expr (EConst c ls) <=> F) /\
+   (!f a. is_lam_expr (EApp f a) <=> F) /\
+   (!A b. is_lam_expr (ELam A b) <=> T) /\
+   (!A B. is_lam_expr (EForall A B) <=> F) /\
+   (!ty v b. is_lam_expr (ELet ty v b) <=> F) /\
+   (!l. is_lam_expr (ELit l) <=> F) /\
+   (!s i sub. is_lam_expr (EProj s i sub) <=> F)`;;
+
+let dest_lam_dom = new_recursive_definition expr_RECURSION
+  `(!A b. dest_lam_dom (ELam A b) = A)`;;
+
+let dest_lam_body = new_recursive_definition expr_RECURSION
+  `(!A b. dest_lam_body (ELam A b) = b)`;;
+
+let IS_LAM_EXPR_DEST = prove
+ (`!e. is_lam_expr e <=> (e = ELam (dest_lam_dom e) (dest_lam_body e))`,
+  MATCH_MP_TAC expr_INDUCT THEN
+  REWRITE_TAC[is_lam_expr; dest_lam_dom; dest_lam_body; distinctness "kexpr"]);;
+
+let is_forall_expr = new_recursive_definition expr_RECURSION
+  `(!i. is_forall_expr (EBVar i) <=> F) /\
+   (!idx ty. is_forall_expr (EFVar idx ty) <=> F) /\
+   (!u. is_forall_expr (ESort u) <=> F) /\
+   (!c ls. is_forall_expr (EConst c ls) <=> F) /\
+   (!f a. is_forall_expr (EApp f a) <=> F) /\
+   (!A b. is_forall_expr (ELam A b) <=> F) /\
+   (!A B. is_forall_expr (EForall A B) <=> T) /\
+   (!ty v b. is_forall_expr (ELet ty v b) <=> F) /\
+   (!l. is_forall_expr (ELit l) <=> F) /\
+   (!s i sub. is_forall_expr (EProj s i sub) <=> F)`;;
+
+let dest_forall_dom = new_recursive_definition expr_RECURSION
+  `(!A B. dest_forall_dom (EForall A B) = A)`;;
+
+let dest_forall_body = new_recursive_definition expr_RECURSION
+  `(!A B. dest_forall_body (EForall A B) = B)`;;
+
+let IS_FORALL_EXPR_DEST = prove
+ (`!e. is_forall_expr e <=> (e = EForall (dest_forall_dom e) (dest_forall_body e))`,
+  MATCH_MP_TAC expr_INDUCT THEN
+  REWRITE_TAC[is_forall_expr; dest_forall_dom; dest_forall_body; distinctness "kexpr"]);;
+
+(* Named projection of the 32 KERNEL_RULES clauses *)
+let (RED_REFL, RED_TRANS, RED_APPFN, RED_BETA, RED_ZETA,
+     RED_DELTA, RED_IOTA, RED_QUOTLIFT, RED_NATLIT, RED_STRLIT,
+     DEFEQ_REFL, DEFEQ_SYMM, DEFEQ_REDL, DEFEQ_SORT, DEFEQ_CONST,
+     DEFEQ_APP, DEFEQ_APPIN, DEFEQ_PI, DEFEQ_LAM, DEFEQ_LAMCONST,
+     DEFEQ_PROOFIRREL, DEFEQIN_OF, DEFEQIN_SYMM,
+     INFER_BVAR, INFER_SORT, INFER_CONST, INFER_APP,
+     INFER_LAM, INFER_PI, INFER_LETE, INFER_LITNAT, INFER_LITSTR) =
+  match CONJUNCTS KERNEL_RULES with
+  | [c1; c2; c3; c4; c5; c6; c7; c8; c9; c10;
+     c11; c12; c13; c14; c15; c16; c17; c18; c19; c20;
+     c21; c22; c23; c24; c25; c26; c27; c28; c29; c30; c31; c32] ->
+      (c1, c2, c3, c4, c5, c6, c7, c8, c9, c10,
+       c11, c12, c13, c14, c15, c16, c17, c18, c19, c20,
+       c21, c22, c23, c24, c25, c26, c27, c28, c29, c30, c31, c32)
+  | _ -> assert false;;
+
+let DEFEQ_REDLR = prove
+ (`!env Gamma a a' b b'.
+     Red env Gamma a a' /\ Red env Gamma b b' /\ DefEq env Gamma a' b'
+     ==> DefEq env Gamma a b`,
+  MESON_TAC[DEFEQ_REDL; DEFEQ_SYMM]);;
+
+(* Executable step functions for whnf, inferType, and isDefEq *)
+let whnf_step = new_recursive_definition expr_RECURSION
+  `(!w inf def env Gamma i. whnf_step w inf def env Gamma (EBVar i) = EBVar i) /\
+   (!w inf def env Gamma idx ty. whnf_step w inf def env Gamma (EFVar idx ty) = EFVar idx ty) /\
+   (!w inf def env Gamma u. whnf_step w inf def env Gamma (ESort u) = ESort u) /\
+   (!w inf def env Gamma c ls.
+      whnf_step w inf def env Gamma (EConst c ls) =
+      if is_some (Env_find env c) /\
+         is_some (const_value (dest_some (Env_find env c))) /\
+         LENGTH ls = LENGTH (cv_lparams (toConstantVal (dest_some (Env_find env c))))
+      then w env Gamma
+             (instL (cv_lparams (toConstantVal (dest_some (Env_find env c)))) ls
+               (dest_some (const_value (dest_some (Env_find env c)))))
+      else EConst c ls) /\
+   (!w inf def env Gamma f a.
+      whnf_step w inf def env Gamma (EApp f a) =
+      if is_lam_expr (w env Gamma f) /\
+         is_some (inf env Gamma a) /\
+         def env Gamma (dest_some (inf env Gamma a)) (dest_lam_dom (w env Gamma f))
+      then w env Gamma (inst0 (dest_lam_body (w env Gamma f)) a)
+      else EApp (w env Gamma f) a) /\
+   (!w inf def env Gamma A b. whnf_step w inf def env Gamma (ELam A b) = ELam A b) /\
+   (!w inf def env Gamma A B. whnf_step w inf def env Gamma (EForall A B) = EForall A B) /\
+   (!w inf def env Gamma ty v b.
+      whnf_step w inf def env Gamma (ELet ty v b) = w env Gamma (inst0 b v)) /\
+   (!w inf def env Gamma l. whnf_step w inf def env Gamma (ELit l) = ELit l) /\
+   (!w inf def env Gamma s i sub. whnf_step w inf def env Gamma (EProj s i sub) = EProj s i sub)`;;
+
+let checkNatLitWf = new_definition
+  `checkNatLitWf (env : kenv) <=>
+     is_some (Env_find env natZeroName) /\
+     cv_lparams (toConstantVal (dest_some (Env_find env natZeroName))) = [] /\
+     is_some (Env_find env natSuccName) /\
+     cv_lparams (toConstantVal (dest_some (Env_find env natSuccName))) = []`;;
+
+let CHECKNATLITWF_SOUND = prove
+ (`!env. checkNatLitWf env ==> natLit_wf env`,
+  GEN_TAC THEN REWRITE_TAC[checkNatLitWf; natLit_wf] THEN STRIP_TAC THEN
+  MAP_EVERY EXISTS_TAC
+    [`dest_some (Env_find env natZeroName)`;
+     `dest_some (Env_find env natSuccName)`] THEN
+  ASM_MESON_TAC[IS_SOME_DEST]);;
+
+let infer_lit_step = new_recursive_definition literal_RECURSION
+  `(!inf env Gamma n.
+      infer_lit_step inf env Gamma (LitNat n) =
+      if checkNatLitWf env then inf env Gamma (natLitToConstructor n) else NONE) /\
+   (!inf env Gamma s.
+      infer_lit_step inf env Gamma (LitStr s) = (NONE : kexpr option))`;;
+
+let infer_step = new_recursive_definition expr_RECURSION
+  `(!w inf def env Gamma i.
+      infer_step w inf def env Gamma (EBVar i) =
+      if is_some (ctx_lookup Gamma i)
+      then SOME (liftN (SUC i) 0 (dest_some (ctx_lookup Gamma i)))
+      else NONE) /\
+   (!w inf def env Gamma idx ty.
+      infer_step w inf def env Gamma (EFVar idx ty) = NONE) /\
+   (!w inf def env Gamma u.
+      infer_step w inf def env Gamma (ESort u) = SOME (ESort (LSucc u))) /\
+   (!w inf def env Gamma c ls.
+      infer_step w inf def env Gamma (EConst c ls) =
+      if is_some (Env_find env c) /\
+         LENGTH ls = LENGTH (cv_lparams (toConstantVal (dest_some (Env_find env c))))
+      then SOME (instL (cv_lparams (toConstantVal (dest_some (Env_find env c)))) ls
+                   (cv_type (toConstantVal (dest_some (Env_find env c)))))
+      else NONE) /\
+   (!w inf def env Gamma f a.
+      infer_step w inf def env Gamma (EApp f a) =
+      if is_some (inf env Gamma f) /\
+         is_forall_expr (w env Gamma (dest_some (inf env Gamma f))) /\
+         is_some (inf env (CONS (dest_forall_dom (w env Gamma (dest_some (inf env Gamma f)))) Gamma)
+                          (dest_forall_body (w env Gamma (dest_some (inf env Gamma f))))) /\
+         is_sort_expr (w env (CONS (dest_forall_dom (w env Gamma (dest_some (inf env Gamma f)))) Gamma)
+                         (dest_some (inf env (CONS (dest_forall_dom (w env Gamma (dest_some (inf env Gamma f)))) Gamma)
+                                             (dest_forall_body (w env Gamma (dest_some (inf env Gamma f))))))) /\
+         is_some (inf env Gamma a) /\
+         def env Gamma (dest_some (inf env Gamma a))
+                       (dest_forall_dom (w env Gamma (dest_some (inf env Gamma f))))
+      then SOME (inst0 (dest_forall_body (w env Gamma (dest_some (inf env Gamma f)))) a)
+      else NONE) /\
+   (!w inf def env Gamma A b.
+      infer_step w inf def env Gamma (ELam A b) =
+      if is_some (inf env Gamma A) /\
+         is_sort_expr (w env Gamma (dest_some (inf env Gamma A))) /\
+         is_some (inf env (CONS A Gamma) b)
+      then SOME (EForall A (dest_some (inf env (CONS A Gamma) b)))
+      else NONE) /\
+   (!w inf def env Gamma A B.
+      infer_step w inf def env Gamma (EForall A B) =
+      if is_some (inf env Gamma A) /\
+         is_sort_expr (w env Gamma (dest_some (inf env Gamma A))) /\
+         is_some (inf env (CONS A Gamma) B) /\
+         is_sort_expr (w env (CONS A Gamma) (dest_some (inf env (CONS A Gamma) B)))
+      then SOME (ESort (LIMax (dest_sort_level (w env Gamma (dest_some (inf env Gamma A))))
+                              (dest_sort_level (w env (CONS A Gamma) (dest_some (inf env (CONS A Gamma) B))))))
+      else NONE) /\
+   (!w inf def env Gamma ty v b.
+      infer_step w inf def env Gamma (ELet ty v b) =
+      if is_some (inf env Gamma ty) /\
+         is_sort_expr (w env Gamma (dest_some (inf env Gamma ty))) /\
+         is_some (inf env Gamma v) /\
+         def env Gamma (dest_some (inf env Gamma v)) ty
+      then inf env Gamma (inst0 b v)
+      else NONE) /\
+   (!w inf def env Gamma l.
+      infer_step w inf def env Gamma (ELit l) = infer_lit_step inf env Gamma l) /\
+   (!w inf def env Gamma s i sub.
+      infer_step w inf def env Gamma (EProj s i sub) = NONE)`;;
+
+let defeq_whnf = new_recursive_definition expr_RECURSION
+  `(!w inf def env Gamma i wb.
+      defeq_whnf w inf def env Gamma (EBVar i) wb <=>
+      is_bvar_expr wb /\ i = dest_bvar_idx wb) /\
+   (!w inf def env Gamma idx ty wb.
+      defeq_whnf w inf def env Gamma (EFVar idx ty) wb <=> F) /\
+   (!w inf def env Gamma u wb.
+      defeq_whnf w inf def env Gamma (ESort u) wb <=>
+      is_sort_expr wb /\ Level_isEquiv u (dest_sort_level wb)) /\
+   (!w inf def env Gamma c ls wb.
+      defeq_whnf w inf def env Gamma (EConst c ls) wb <=>
+      is_const_expr wb /\ c = dest_const_name wb /\ Level_isEquivList ls (dest_const_levels wb)) /\
+   (!w inf def env Gamma f1 a1 wb.
+      defeq_whnf w inf def env Gamma (EApp f1 a1) wb <=>
+      is_app_expr wb /\
+      def env Gamma f1 (dest_app_fn wb) /\
+      def env Gamma a1 (dest_app_arg wb)) /\
+   (!w inf def env Gamma A1 b1 wb.
+      defeq_whnf w inf def env Gamma (ELam A1 b1) wb <=>
+      is_lam_expr wb /\
+      is_some (inf env Gamma (dest_lam_dom wb)) /\
+      is_sort_expr (w env Gamma (dest_some (inf env Gamma (dest_lam_dom wb)))) /\
+      def env Gamma A1 (dest_lam_dom wb) /\
+      def env (CONS (dest_lam_dom wb) Gamma) b1 (dest_lam_body wb)) /\
+   (!w inf def env Gamma A1 B1 wb.
+      defeq_whnf w inf def env Gamma (EForall A1 B1) wb <=>
+      is_forall_expr wb /\
+      is_some (inf env Gamma (dest_forall_dom wb)) /\
+      is_sort_expr (w env Gamma (dest_some (inf env Gamma (dest_forall_dom wb)))) /\
+      def env Gamma A1 (dest_forall_dom wb) /\
+      def env (CONS (dest_forall_dom wb) Gamma) B1 (dest_forall_body wb)) /\
+   (!w inf def env Gamma ty v b wb.
+      defeq_whnf w inf def env Gamma (ELet ty v b) wb <=> F) /\
+   (!w inf def env Gamma l wb.
+      defeq_whnf w inf def env Gamma (ELit l) wb <=> F) /\
+   (!w inf def env Gamma s i sub wb.
+      defeq_whnf w inf def env Gamma (EProj s i sub) wb <=> F)`;;
+
+let defeq_step = new_definition
+  `defeq_step w inf def (env : kenv) (Gamma : kexpr list) (a : kexpr) (b : kexpr) <=>
+     defeq_whnf w inf def env Gamma (w env Gamma a) (w env Gamma b)`;;
+
+let kernel_bundle = new_recursive_definition num_RECURSION
+  `(kernel_bundle 0 =
+      ((\(env:kenv) (Gamma:kexpr list) (e:kexpr). e),
+       (\(env:kenv) (Gamma:kexpr list) (e:kexpr). (NONE : kexpr option)),
+       (\(env:kenv) (Gamma:kexpr list) (a:kexpr) (b:kexpr). F))) /\
+   (!fuel.
+      kernel_bundle (SUC fuel) =
+      (whnf_step (FST (kernel_bundle fuel)) (FST (SND (kernel_bundle fuel))) (SND (SND (kernel_bundle fuel))),
+       infer_step (FST (kernel_bundle fuel)) (FST (SND (kernel_bundle fuel))) (SND (SND (kernel_bundle fuel))),
+       defeq_step (FST (kernel_bundle fuel)) (FST (SND (kernel_bundle fuel))) (SND (SND (kernel_bundle fuel)))))`;;
+
+let whnf = new_definition `whnf fuel = FST (kernel_bundle fuel)`;;
+let inferType = new_definition `inferType fuel = FST (SND (kernel_bundle fuel))`;;
+let isDefEq = new_definition `isDefEq fuel = SND (SND (kernel_bundle fuel))`;;
+
+let WHNF_STEP_SOUND = prove
+ (`!e w inf def env Gamma.
+     (!env' Gamma' e'. Red env' Gamma' e' (w env' Gamma' e')) /\
+     (!env' Gamma' e' ty'. inf env' Gamma' e' = SOME ty' ==> Infer env' Gamma' e' ty') /\
+     (!env' Gamma' a' b'. def env' Gamma' a' b' ==> DefEq env' Gamma' a' b')
+     ==> Red env Gamma e (whnf_step w inf def env Gamma e)`,
+  MATCH_MP_TAC expr_INDUCT THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THENL
+  [REWRITE_TAC[whnf_step; RED_REFL];
+   REWRITE_TAC[whnf_step; RED_REFL];
+   REWRITE_TAC[whnf_step; RED_REFL];
+   STRIP_TAC THEN REWRITE_TAC[whnf_step] THEN COND_CASES_TAC THEN
+   REWRITE_TAC[RED_REFL] THEN
+   MATCH_MP_TAC RED_TRANS THEN
+   EXISTS_TAC `instL (cv_lparams (toConstantVal (dest_some (Env_find env a0)))) a1
+                 (dest_some (const_value (dest_some (Env_find env a0))))` THEN
+   ASM_REWRITE_TAC[] THEN MATCH_MP_TAC RED_DELTA THEN
+   ASM_MESON_TAC[IS_SOME_DEST];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN STRIP_TAC THEN
+   REWRITE_TAC[whnf_step] THEN COND_CASES_TAC THENL
+   [MATCH_MP_TAC RED_TRANS THEN
+    EXISTS_TAC `EApp ((w:kenv->kexpr list->kexpr->kexpr) env Gamma a0) a1` THEN
+    CONJ_TAC THENL
+    [MATCH_MP_TAC RED_APPFN THEN ASM_REWRITE_TAC[];
+     MATCH_MP_TAC RED_TRANS THEN
+     EXISTS_TAC `inst0 (dest_lam_body ((w:kenv->kexpr list->kexpr->kexpr) env Gamma a0)) a1` THEN
+     ASM_REWRITE_TAC[] THEN
+     ASM_MESON_TAC[RED_BETA; IS_LAM_EXPR_DEST; IS_SOME_DEST]];
+    MATCH_MP_TAC RED_APPFN THEN ASM_REWRITE_TAC[]];
+   STRIP_TAC THEN REWRITE_TAC[whnf_step; RED_REFL];
+   STRIP_TAC THEN REWRITE_TAC[whnf_step; RED_REFL];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN STRIP_TAC THEN
+   REWRITE_TAC[whnf_step] THEN MATCH_MP_TAC RED_TRANS THEN
+   EXISTS_TAC `inst0 a2 a1` THEN ASM_REWRITE_TAC[RED_ZETA];
+   REWRITE_TAC[whnf_step; RED_REFL];
+   STRIP_TAC THEN REWRITE_TAC[whnf_step; RED_REFL]]);;
+
+let INFER_LIT_STEP_SOUND = prove
+ (`!l inf env Gamma ty.
+     (!env' Gamma' e' ty'. inf env' Gamma' e' = SOME ty' ==> Infer env' Gamma' e' ty') /\
+     infer_lit_step inf env Gamma l = SOME ty
+     ==> Infer env Gamma (ELit l) ty`,
+  MATCH_MP_TAC literal_INDUCT THEN CONJ_TAC THEN REPEAT GEN_TAC THENL
+  [REWRITE_TAC[infer_lit_step] THEN COND_CASES_TAC THEN
+   REWRITE_TAC[distinctness "option"] THEN STRIP_TAC THEN
+   MATCH_MP_TAC INFER_LITNAT THEN ASM_MESON_TAC[CHECKNATLITWF_SOUND];
+   REWRITE_TAC[infer_lit_step; distinctness "option"]]);;
+
+let INFER_STEP_SOUND = prove
+ (`!e w inf def env Gamma ty.
+     (!env' Gamma' e'. Red env' Gamma' e' (w env' Gamma' e')) /\
+     (!env' Gamma' e' ty'. inf env' Gamma' e' = SOME ty' ==> Infer env' Gamma' e' ty') /\
+     (!env' Gamma' a' b'. def env' Gamma' a' b' ==> DefEq env' Gamma' a' b') /\
+     infer_step w inf def env Gamma e = SOME ty
+     ==> Infer env Gamma e ty`,
+  MATCH_MP_TAC expr_INDUCT THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THENL
+  [REWRITE_TAC[infer_step] THEN COND_CASES_TAC THEN
+   REWRITE_TAC[distinctness "option"; injectivity "option"] THEN
+   STRIP_TAC THEN FIRST_X_ASSUM (SUBST1_TAC o SYM) THEN
+   MATCH_MP_TAC INFER_BVAR THEN ASM_MESON_TAC[IS_SOME_DEST];
+   REWRITE_TAC[infer_step; distinctness "option"];
+   REWRITE_TAC[infer_step; injectivity "option"] THEN
+   STRIP_TAC THEN FIRST_X_ASSUM (SUBST1_TAC o SYM) THEN
+   REWRITE_TAC[INFER_SORT];
+   REWRITE_TAC[infer_step] THEN COND_CASES_TAC THEN
+   REWRITE_TAC[distinctness "option"; injectivity "option"] THEN
+   STRIP_TAC THEN FIRST_X_ASSUM (SUBST1_TAC o SYM) THEN
+   MATCH_MP_TAC INFER_CONST THEN ASM_MESON_TAC[IS_SOME_DEST];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[infer_step] THEN
+   COND_CASES_TAC THEN REWRITE_TAC[distinctness "option"; injectivity "option"] THEN
+   STRIP_TAC THEN FIRST_X_ASSUM (SUBST1_TAC o SYM) THEN
+   MATCH_MP_TAC INFER_APP THEN
+   MAP_EVERY EXISTS_TAC
+     [`dest_some ((inf:kenv->kexpr list->kexpr->kexpr option) env Gamma a0)`;
+      `dest_forall_dom ((w:kenv->kexpr list->kexpr->kexpr) env Gamma (dest_some ((inf:kenv->kexpr list->kexpr->kexpr option) env Gamma a0)))`;
+      `dest_some ((inf:kenv->kexpr list->kexpr->kexpr option) env
+                    (CONS (dest_forall_dom ((w:kenv->kexpr list->kexpr->kexpr) env Gamma (dest_some ((inf:kenv->kexpr list->kexpr->kexpr option) env Gamma a0)))) Gamma)
+                    (dest_forall_body ((w:kenv->kexpr list->kexpr->kexpr) env Gamma (dest_some ((inf:kenv->kexpr list->kexpr->kexpr option) env Gamma a0)))))`;
+      `dest_sort_level ((w:kenv->kexpr list->kexpr->kexpr) env
+                         (CONS (dest_forall_dom ((w:kenv->kexpr list->kexpr->kexpr) env Gamma (dest_some ((inf:kenv->kexpr list->kexpr->kexpr option) env Gamma a0)))) Gamma)
+                         (dest_some ((inf:kenv->kexpr list->kexpr->kexpr option) env
+                                       (CONS (dest_forall_dom ((w:kenv->kexpr list->kexpr->kexpr) env Gamma (dest_some ((inf:kenv->kexpr list->kexpr->kexpr option) env Gamma a0)))) Gamma)
+                                       (dest_forall_body ((w:kenv->kexpr list->kexpr->kexpr) env Gamma (dest_some ((inf:kenv->kexpr list->kexpr->kexpr option) env Gamma a0)))))))`;
+      `dest_some ((inf:kenv->kexpr list->kexpr->kexpr option) env Gamma a1)`] THEN
+   ASM_MESON_TAC[IS_SOME_DEST; IS_FORALL_EXPR_DEST; IS_SORT_EXPR_DEST];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[infer_step] THEN
+   COND_CASES_TAC THEN REWRITE_TAC[distinctness "option"; injectivity "option"] THEN
+   STRIP_TAC THEN FIRST_X_ASSUM (SUBST1_TAC o SYM) THEN
+   MATCH_MP_TAC INFER_LAM THEN
+   MAP_EVERY EXISTS_TAC
+     [`dest_some ((inf:kenv->kexpr list->kexpr->kexpr option) env Gamma a0)`;
+      `dest_sort_level ((w:kenv->kexpr list->kexpr->kexpr) env Gamma (dest_some ((inf:kenv->kexpr list->kexpr->kexpr option) env Gamma a0)))`] THEN
+   ASM_MESON_TAC[IS_SOME_DEST; IS_SORT_EXPR_DEST];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[infer_step] THEN
+   COND_CASES_TAC THEN REWRITE_TAC[distinctness "option"; injectivity "option"] THEN
+   STRIP_TAC THEN FIRST_X_ASSUM (SUBST1_TAC o SYM) THEN
+   MATCH_MP_TAC INFER_PI THEN
+   MAP_EVERY EXISTS_TAC
+     [`dest_some ((inf:kenv->kexpr list->kexpr->kexpr option) env Gamma a0)`;
+      `dest_some ((inf:kenv->kexpr list->kexpr->kexpr option) env (CONS a0 Gamma) a1)`] THEN
+   ASM_MESON_TAC[IS_SOME_DEST; IS_SORT_EXPR_DEST];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[infer_step] THEN
+   COND_CASES_TAC THEN REWRITE_TAC[distinctness "option"] THEN
+   STRIP_TAC THEN MATCH_MP_TAC INFER_LETE THEN
+   MAP_EVERY EXISTS_TAC
+     [`dest_some ((inf:kenv->kexpr list->kexpr->kexpr option) env Gamma a0)`;
+      `dest_some ((inf:kenv->kexpr list->kexpr->kexpr option) env Gamma a1)`;
+      `dest_sort_level ((w:kenv->kexpr list->kexpr->kexpr) env Gamma (dest_some ((inf:kenv->kexpr list->kexpr->kexpr option) env Gamma a0)))`] THEN
+   ASM_MESON_TAC[IS_SOME_DEST; IS_SORT_EXPR_DEST];
+   REWRITE_TAC[infer_step] THEN MESON_TAC[INFER_LIT_STEP_SOUND];
+   STRIP_TAC THEN REWRITE_TAC[infer_step; distinctness "option"]]);;
+
+let DEFEQ_WHNF_SOUND = prove
+ (`!wa w inf def env Gamma wb.
+     (!env' Gamma' e'. Red env' Gamma' e' (w env' Gamma' e')) /\
+     (!env' Gamma' e' ty'. inf env' Gamma' e' = SOME ty' ==> Infer env' Gamma' e' ty') /\
+     (!env' Gamma' a' b'. def env' Gamma' a' b' ==> DefEq env' Gamma' a' b') /\
+     defeq_whnf w inf def env Gamma wa wb
+     ==> DefEq env Gamma wa wb`,
+  MATCH_MP_TAC expr_INDUCT THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THENL
+  [REWRITE_TAC[defeq_whnf] THEN MESON_TAC[IS_BVAR_EXPR_DEST; DEFEQ_REFL];
+   REWRITE_TAC[defeq_whnf];
+   REWRITE_TAC[defeq_whnf] THEN MESON_TAC[IS_SORT_EXPR_DEST; DEFEQ_SORT];
+   REWRITE_TAC[defeq_whnf] THEN MESON_TAC[IS_CONST_EXPR_DEST; DEFEQ_CONST];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[defeq_whnf] THEN
+   MESON_TAC[IS_APP_EXPR_DEST; DEFEQ_APP];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[defeq_whnf] THEN
+   STRIP_TAC THEN
+   SUBGOAL_THEN `wb = ELam (dest_lam_dom wb) (dest_lam_body wb)` SUBST1_TAC THENL
+   [ASM_MESON_TAC[IS_LAM_EXPR_DEST];
+    MATCH_MP_TAC DEFEQ_LAM THEN
+    MAP_EVERY EXISTS_TAC
+      [`dest_some ((inf:kenv->kexpr list->kexpr->kexpr option) env Gamma (dest_lam_dom wb))`;
+       `dest_sort_level ((w:kenv->kexpr list->kexpr->kexpr) env Gamma (dest_some ((inf:kenv->kexpr list->kexpr->kexpr option) env Gamma (dest_lam_dom wb))))`] THEN
+    ASM_MESON_TAC[IS_SOME_DEST; IS_SORT_EXPR_DEST]];
+   STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[defeq_whnf] THEN
+   STRIP_TAC THEN
+   SUBGOAL_THEN `wb = EForall (dest_forall_dom wb) (dest_forall_body wb)` SUBST1_TAC THENL
+   [ASM_MESON_TAC[IS_FORALL_EXPR_DEST];
+    MATCH_MP_TAC DEFEQ_PI THEN
+    MAP_EVERY EXISTS_TAC
+      [`dest_some ((inf:kenv->kexpr list->kexpr->kexpr option) env Gamma (dest_forall_dom wb))`;
+       `dest_sort_level ((w:kenv->kexpr list->kexpr->kexpr) env Gamma (dest_some ((inf:kenv->kexpr list->kexpr->kexpr option) env Gamma (dest_forall_dom wb))))`] THEN
+    ASM_MESON_TAC[IS_SOME_DEST; IS_SORT_EXPR_DEST]];
+   STRIP_TAC THEN REWRITE_TAC[defeq_whnf];
+   REWRITE_TAC[defeq_whnf];
+   STRIP_TAC THEN REWRITE_TAC[defeq_whnf]]);;
+
+let DEFEQ_STEP_SOUND = prove
+ (`!w inf def env Gamma a b.
+     (!env' Gamma' e'. Red env' Gamma' e' (w env' Gamma' e')) /\
+     (!env' Gamma' e' ty'. inf env' Gamma' e' = SOME ty' ==> Infer env' Gamma' e' ty') /\
+     (!env' Gamma' a' b'. def env' Gamma' a' b' ==> DefEq env' Gamma' a' b') /\
+     defeq_step w inf def env Gamma a b
+     ==> DefEq env Gamma a b`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[defeq_step] THEN STRIP_TAC THEN
+  MATCH_MP_TAC DEFEQ_REDLR THEN
+  MAP_EVERY EXISTS_TAC [`(w:kenv->kexpr list->kexpr->kexpr) env Gamma a`;
+                        `(w:kenv->kexpr list->kexpr->kexpr) env Gamma b`] THEN
+  ASM_REWRITE_TAC[] THEN MATCH_MP_TAC DEFEQ_WHNF_SOUND THEN
+  MAP_EVERY EXISTS_TAC [`w:kenv->kexpr list->kexpr->kexpr`;
+                        `inf:kenv->kexpr list->kexpr->kexpr option`;
+                        `def:kenv->kexpr list->kexpr->kexpr->bool`] THEN
+  ASM_REWRITE_TAC[]);;
+
+let CHECKER_SOUND = prove
+ (`!fuel.
+     (!env Gamma e. Red env Gamma e (whnf fuel env Gamma e)) /\
+     (!env Gamma e ty. inferType fuel env Gamma e = SOME ty ==> Infer env Gamma e ty) /\
+     (!env Gamma a b. isDefEq fuel env Gamma a b ==> DefEq env Gamma a b)`,
+  INDUCT_TAC THEN REWRITE_TAC[whnf; inferType; isDefEq; kernel_bundle; FST; SND] THENL
+  [REWRITE_TAC[RED_REFL; distinctness "option"];
+   POP_ASSUM MP_TAC THEN REWRITE_TAC[whnf; inferType; isDefEq] THEN
+   STRIP_TAC THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THENL
+   [MATCH_MP_TAC WHNF_STEP_SOUND THEN ASM_REWRITE_TAC[];
+    DISCH_TAC THEN MATCH_MP_TAC INFER_STEP_SOUND THEN
+    MAP_EVERY EXISTS_TAC
+      [`FST (kernel_bundle fuel)`;
+       `FST (SND (kernel_bundle fuel))`;
+       `SND (SND (kernel_bundle fuel))`] THEN
+    ASM_REWRITE_TAC[];
+    DISCH_TAC THEN MATCH_MP_TAC DEFEQ_STEP_SOUND THEN
+    MAP_EVERY EXISTS_TAC
+      [`FST (kernel_bundle fuel)`;
+       `FST (SND (kernel_bundle fuel))`;
+       `SND (SND (kernel_bundle fuel))`] THEN
+    ASM_REWRITE_TAC[]]]);;
+
+let WHNF_SOUND = prove
+ (`!fuel env Gamma e. Red env Gamma e (whnf fuel env Gamma e)`,
+  MESON_TAC[CHECKER_SOUND]);;
+
+let INFERTYPE_SOUND = prove
+ (`!fuel env Gamma e ty.
+     inferType fuel env Gamma e = SOME ty ==> Infer env Gamma e ty`,
+  MESON_TAC[CHECKER_SOUND]);;
+
+let ISDEFEQ_SOUND = prove
+ (`!fuel env Gamma a b.
+     isDefEq fuel env Gamma a b ==> DefEq env Gamma a b`,
+  MESON_TAC[CHECKER_SOUND]);;
+
+let defaultFuel = new_definition `defaultFuel = 1000`;;
+
+let checkClosedTypeAndVal = new_definition
+  `checkClosedTypeAndVal fuel (env : kenv) (ty : kexpr) (v : kexpr) <=>
+     looseBVarsBounded 0 ty /\
+     looseBVarsBounded 0 v /\
+     is_some (inferType fuel env [] ty) /\
+     is_sort_expr (whnf fuel env [] (dest_some (inferType fuel env [] ty))) /\
+     is_some (inferType fuel env [] v) /\
+     isDefEq fuel env [] (dest_some (inferType fuel env [] v)) ty`;;
+
+let CHECKCLOSEDTYPEANDVAL_SOUND = prove
+ (`!fuel env ty v.
+     checkClosedTypeAndVal fuel env ty v
+     ==> looseBVarsBounded 0 ty /\
+         looseBVarsBounded 0 v /\
+         (?s tv u.
+            Infer env [] ty s /\
+            Red env [] s (ESort u) /\
+            Infer env [] v tv /\
+            DefEq env [] tv ty)`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[checkClosedTypeAndVal] THEN STRIP_TAC THEN
+  ASM_REWRITE_TAC[] THEN
+  MAP_EVERY EXISTS_TAC
+    [`dest_some (inferType fuel env [] ty)`;
+     `dest_some (inferType fuel env [] v)`;
+     `dest_sort_level (whnf fuel env [] (dest_some (inferType fuel env [] ty)))`] THEN
+  ASM_MESON_TAC[IS_SOME_DEST; IS_SORT_EXPR_DEST; WHNF_SOUND; INFERTYPE_SOUND; ISDEFEQ_SOUND]);;
+
+
+(* ------------------------------------------------------------------------- *)
+(* 6. Pinned Basis Constants, Constructive EnvModel Extensions, Pure         *)
+(*    Syntactic `checkDecl`, and Two-Phase Cached `checkDecls`               *)
+(*    Ported from ConLeche/Kernel/CheckDecl.lean, Model/Fold.lean,           *)
+(*    Model/Capstone.lean, Cached/Installed.lean                             *)
 (* ------------------------------------------------------------------------- *)
 
 let kernel_error_INDUCT, kernel_error_RECURSION = define_type
@@ -1203,94 +3905,659 @@ let eqType = new_definition
 let eqCI = new_definition
   `eqCI = CIInd (MK_constant_val eqName [uParamName] eqType)`;;
 
+let natCI = new_definition
+  `natCI = CIInd (MK_constant_val natName [] (ESort (LSucc LZero)))`;;
+
+let quotCI = new_definition
+  `quotCI = CIInd (MK_constant_val quotName [uParamName] (ESort (LParam uParamName)))`;;
+
 let isReservedBasisName = new_definition
   `isReservedBasisName n <=> (n = falseName \/ n = emptyName \/ n = eqName)`;;
 
-(* Verified closed declaration type-and-value check *)
-let checkClosedTypeAndVal = new_definition
-  `checkClosedTypeAndVal (env : kenv) (ty : kexpr) (v : kexpr) <=>
-     (!S cval. SetTheory S /\ EnvModel_pred S env cval
-               ==> (!phi rho.
-                      WellDenoted S cval env phi rho ty /\
-                      st_IsTy S (interp S cval env ty phi rho) /\
-                      WellDenoted S cval env phi rho v /\
-                      st_mem S (interp S cval env v phi rho)
-                        (interp S cval env ty phi rho)) /\
-                   (!phi1 phi2 rho1 rho2.
-                      (!n. phi1 n = phi2 n)
-                      ==> interp S cval env v phi1 rho1 = interp S cval env v phi2 rho2))`;;
+let ISRESERVEDBASISNAME_FALSE = prove
+ (`!n. ~(isReservedBasisName n) <=>
+       ~(n = falseName) /\ ~(n = emptyName) /\ ~(n = eqName)`,
+  REWRITE_TAC[isReservedBasisName; DE_MORGAN_THM]);;
 
-(* Single-step declaration checker checkDecl (without _MATCH) *)
+let FALSE_EMPTY_EQ_DISTINCT = prove
+ (`~(falseName = emptyName) /\
+   ~(emptyName = falseName) /\
+   ~(falseName = eqName) /\
+   ~(eqName = falseName) /\
+   ~(emptyName = eqName) /\
+   ~(eqName = emptyName) /\
+   ~(natName = falseName) /\
+   ~(natName = emptyName) /\
+   ~(natName = eqName) /\
+   ~(quotName = falseName) /\
+   ~(quotName = emptyName) /\
+   ~(quotName = eqName)`,
+  REWRITE_TAC[falseName; emptyName; eqName; natName; quotName;
+              injectivity "kname"; ARITH_EQ]);;
+
+let NOT_ISRESERVED_NAT_QUOT = prove
+ (`~(isReservedBasisName natName) /\ ~(isReservedBasisName quotName)`,
+  REWRITE_TAC[ISRESERVEDBASISNAME_FALSE; FALSE_EMPTY_EQ_DISTINCT]);;
+
+(* Empty environment model *)
+let ENVMODEL_EMPTY = prove
+ (`!S. SetTheory S ==> EnvModel S Env_empty`,
+  REPEAT STRIP_TAC THEN REWRITE_TAC[ENVMODEL_DEF] THEN
+  EXISTS_TAC `(\(c:kname) (psi:kname->num). st_empty S)` THEN
+  REWRITE_TAC[ENVMODEL_PRED; ENV_EMPTY; env_consts; ENV_FIND; find_const;
+              MEM; distinctness "option"]);;
+
+(* Helper lemmas for extending EnvModel with a fresh constant *)
+let INTERP_WELLDENOTED_EXTEND_CONST = prove
+ (`!S cval env ci val_fn phi e rho.
+     Env_find env (ci_name ci) = NONE /\
+     WellDenoted S cval env e phi rho
+     ==> interp S (extend_cval (ci_name ci) val_fn cval)
+           (MK_env (CONS ci (env_consts env)) (env_tables env)) e phi rho =
+         interp S cval env e phi rho /\
+         WellDenoted S (extend_cval (ci_name ci) val_fn cval)
+           (MK_env (CONS ci (env_consts env)) (env_tables env)) e phi rho`,
+  REPEAT GEN_TAC THEN
+  MP_TAC (ISPECL [`e:kexpr`; `S:st_ops`; `cval:kname->(kname->num)->V`;
+                  `env:kenv`; `ci:constant_info`; `[]:proj_entry list`;
+                  `val_fn:(kname->num)->V`; `phi:kname->num`; `rho:num->V`]
+            INTERP_WELLDENOTED_EXTEND) THEN
+  REWRITE_TAC[APPEND_NIL]);;
+
+let ENV_FIND_PREPEND_INV = prove
+ (`!env ci ci_c c.
+     Env_find (MK_env (CONS ci (env_consts env)) (env_tables env)) c = SOME ci_c
+     ==> (c = ci_name ci /\ ci_c = ci) \/
+         (~(c = ci_name ci) /\ Env_find env c = SOME ci_c)`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[ENV_FIND; env_consts; find_const] THEN
+  COND_CASES_TAC THEN REWRITE_TAC[injectivity "option"] THEN ASM_MESON_TAC[]);;
+
+let FIND_CONST_NONE_MEM_NE = prove
+ (`!cs nm c.
+     find_const cs nm = NONE /\ MEM c cs
+     ==> ~(ci_name c = nm)`,
+  LIST_INDUCT_TAC THEN REWRITE_TAC[find_const; MEM] THEN
+  REPEAT GEN_TAC THEN COND_CASES_TAC THEN REWRITE_TAC[distinctness "option"] THEN
+  ASM_MESON_TAC[]);;
+
+let ENV_FIND_NONE_MEM_NE = prove
+ (`!env nm c.
+     Env_find env nm = NONE /\ MEM c (env_consts env)
+     ==> ~(ci_name c = nm)`,
+  REWRITE_TAC[ENV_FIND; FIND_CONST_NONE_MEM_NE]);;
+
+let EXTEND_ENVMODEL_GENERAL = prove
+ (`!S env ci val0.
+     SetTheory S /\
+     EnvModel S env /\
+     Env_find env (ci_name ci) = NONE /\
+     (!cval. EnvModel_pred S env cval
+             ==> (!phi rho.
+                    WellDenoted S cval env (cv_type (toConstantVal ci)) phi rho /\
+                    st_IsTy S (interp S cval env (cv_type (toConstantVal ci)) phi rho) /\
+                    st_mem S (val0 cval phi) (interp S cval env (cv_type (toConstantVal ci)) phi rho)) /\
+                 (!v phi rho.
+                    const_value ci = SOME v
+                    ==> WellDenoted S cval env v phi rho /\
+                        val0 cval phi = interp S cval env v phi rho) /\
+                 (ci_name ci = falseName ==> !psi. val0 cval psi = st_empty S) /\
+                 (ci_name ci = emptyName ==> !psi. val0 cval psi = st_empty S) /\
+                 (ci_name ci = eqName
+                  ==> !u phi A a b.
+                        st_mem S A (st_typeU S (Level_eval phi u)) /\
+                        st_mem S a A /\
+                        st_mem S b A
+                        ==> st_app S (st_app S (st_app S
+                              (val0 cval (Level_substFn phi (cv_lparams (toConstantVal ci)) [u])) A) a) b =
+                            st_eqv S a b))
+     ==> EnvModel S (MK_env (CONS ci (env_consts env)) (env_tables env))`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[ENVMODEL_DEF] THEN
+  DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC
+    (CONJUNCTS_THEN2 (X_CHOOSE_TAC `cval:kname->(kname->num)->V`)
+      (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC))) THEN
+  DISCH_THEN (MP_TAC o SPEC `cval:kname->(kname->num)->V`) THEN
+  ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
+  EXISTS_TAC `extend_cval (ci_name ci) ((val0:(kname->(kname->num)->V)->(kname->num)->V) cval) cval` THEN
+  REWRITE_TAC[ENVMODEL_PRED] THEN REPEAT CONJ_TAC THENL
+  [(* 1. cval congruence *)
+   REWRITE_TAC[GSYM FUN_EQ_THM] THEN SIMP_TAC[];
+   (* 2. em_type_ok *)
+   REPEAT GEN_TAC THEN DISCH_TAC THEN REPEAT GEN_TAC THEN DISCH_TAC THEN
+   MP_TAC (ISPECL [`S:st_ops`;
+                   `extend_cval (ci_name ci) ((val0:(kname->(kname->num)->V)->(kname->num)->V) cval) cval`;
+                   `MK_env (CONS ci (env_consts env)) (env_tables env)`;
+                   `phi:kname->num`; `rho:num->V`; `c:kname`; `ls:klevel list`; `ci':constant_info`]
+             INTERP_ECONST_SOME) THEN
+   ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
+   MP_TAC (ISPECL [`env:kenv`; `ci:constant_info`; `ci':constant_info`; `c:kname`]
+             ENV_FIND_PREPEND_INV) THEN
+   ASM_REWRITE_TAC[] THEN STRIP_TAC THENL
+   [(* New constant ci *)
+    ASM_REWRITE_TAC[EXTEND_CVAL_SAME; WELLDENOTED_INSTL; INTERP_INSTL] THEN
+    SUBGOAL_THEN
+      `WellDenoted S cval env (cv_type (toConstantVal ci))
+         (Level_substFn phi (cv_lparams (toConstantVal ci)) ls) rho /\
+       st_IsTy S (interp S cval env (cv_type (toConstantVal ci))
+         (Level_substFn phi (cv_lparams (toConstantVal ci)) ls) rho) /\
+       st_mem S (val0 cval (Level_substFn phi (cv_lparams (toConstantVal ci)) ls))
+         (interp S cval env (cv_type (toConstantVal ci))
+           (Level_substFn phi (cv_lparams (toConstantVal ci)) ls) rho)`
+      STRIP_ASSUME_TAC THENL
+    [ASM_SIMP_TAC[];
+     MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
+                     `ci:constant_info`; `(val0:(kname->(kname->num)->V)->(kname->num)->V) cval`;
+                     `Level_substFn phi (cv_lparams (toConstantVal ci)) ls`;
+                     `cv_type (toConstantVal ci)`; `rho:num->V`]
+               INTERP_WELLDENOTED_EXTEND_CONST) THEN
+     ASM_SIMP_TAC[]];
+    (* Old constant in env *)
+    ASM_SIMP_TAC[EXTEND_CVAL_OTHER] THEN
+    MP_TAC (ISPECL [`S:st_ops`; `env:kenv`; `cval:kname->(kname->num)->V`;
+                    `c:kname`; `ci':constant_info`; `phi:kname->num`; `rho:num->V`; `ls:klevel list`]
+              EM_TYPE_OK) THEN
+    MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
+                    `phi:kname->num`; `rho:num->V`; `c:kname`; `ls:klevel list`; `ci':constant_info`]
+              INTERP_ECONST_SOME) THEN
+    ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN STRIP_TAC THEN
+    MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
+                    `ci:constant_info`; `(val0:(kname->(kname->num)->V)->(kname->num)->V) cval`;
+                    `phi:kname->num`;
+                    `instL (cv_lparams (toConstantVal ci')) ls (cv_type (toConstantVal ci'))`;
+                    `rho:num->V`]
+              INTERP_WELLDENOTED_EXTEND_CONST) THEN
+    ASM_SIMP_TAC[]];
+   (* 3. em_mem *)
+   GEN_TAC THEN REWRITE_TAC[env_consts; MEM] THEN STRIP_TAC THEN REPEAT GEN_TAC THENL
+   [(* New constant ci *)
+    ASM_REWRITE_TAC[EXTEND_CVAL_SAME] THEN
+    SUBGOAL_THEN
+      `WellDenoted S cval env (cv_type (toConstantVal ci)) phi rho /\
+       st_IsTy S (interp S cval env (cv_type (toConstantVal ci)) phi rho) /\
+       st_mem S (val0 cval phi) (interp S cval env (cv_type (toConstantVal ci)) phi rho)`
+      STRIP_ASSUME_TAC THENL
+    [ASM_SIMP_TAC[];
+     MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
+                     `ci:constant_info`; `(val0:(kname->(kname->num)->V)->(kname->num)->V) cval`;
+                     `phi:kname->num`; `cv_type (toConstantVal ci)`; `rho:num->V`]
+               INTERP_WELLDENOTED_EXTEND_CONST) THEN
+     ASM_SIMP_TAC[]];
+    (* Old constant in env *)
+    SUBGOAL_THEN `~(ci_name c = ci_name ci)` ASSUME_TAC THENL
+    [ASM_MESON_TAC[ENV_FIND_NONE_MEM_NE];
+     ASM_SIMP_TAC[EXTEND_CVAL_OTHER] THEN
+     MP_TAC (ISPECL [`S:st_ops`; `env:kenv`; `cval:kname->(kname->num)->V`;
+                     `c:constant_info`; `phi:kname->num`; `rho:num->V`] EM_MEM) THEN
+     ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
+     MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
+                     `ci:constant_info`; `(val0:(kname->(kname->num)->V)->(kname->num)->V) cval`;
+                     `phi:kname->num`; `cv_type (toConstantVal c)`; `rho:num->V`]
+               INTERP_WELLDENOTED_EXTEND_CONST) THEN
+     ASM_SIMP_TAC[]]];
+   (* 4. em_unfold *)
+   REPEAT GEN_TAC THEN STRIP_TAC THEN REPEAT GEN_TAC THEN DISCH_TAC THEN
+   MP_TAC (ISPECL [`env:kenv`; `ci:constant_info`; `ci':constant_info`; `c:kname`]
+             ENV_FIND_PREPEND_INV) THEN
+   ASM_REWRITE_TAC[] THEN STRIP_TAC THENL
+   [(* New constant ci *)
+    UNDISCH_TAC `const_value ci' = SOME v` THEN
+    ASM_REWRITE_TAC[EXTEND_CVAL_SAME; WELLDENOTED_INSTL; INTERP_INSTL] THEN DISCH_TAC THEN
+    SUBGOAL_THEN
+      `WellDenoted S cval env v (Level_substFn phi (cv_lparams (toConstantVal ci)) ls) rho /\
+       val0 cval (Level_substFn phi (cv_lparams (toConstantVal ci)) ls) =
+         interp S cval env v (Level_substFn phi (cv_lparams (toConstantVal ci)) ls) rho`
+      STRIP_ASSUME_TAC THENL
+    [ASM_SIMP_TAC[];
+     MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
+                     `ci:constant_info`; `(val0:(kname->(kname->num)->V)->(kname->num)->V) cval`;
+                     `Level_substFn phi (cv_lparams (toConstantVal ci)) ls`;
+                     `v:kexpr`; `rho:num->V`]
+               INTERP_WELLDENOTED_EXTEND_CONST) THEN
+     ASM_SIMP_TAC[]];
+    (* Old constant in env *)
+    ASM_SIMP_TAC[EXTEND_CVAL_OTHER] THEN
+    MP_TAC (ISPECL [`S:st_ops`; `env:kenv`; `cval:kname->(kname->num)->V`;
+                    `c:kname`; `ci':constant_info`; `v:kexpr`;
+                    `phi:kname->num`; `rho:num->V`; `ls:klevel list`] EM_UNFOLD) THEN
+    ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
+    MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
+                    `ci:constant_info`; `(val0:(kname->(kname->num)->V)->(kname->num)->V) cval`;
+                    `phi:kname->num`;
+                    `instL (cv_lparams (toConstantVal ci')) ls v`;
+                    `rho:num->V`]
+              INTERP_WELLDENOTED_EXTEND_CONST) THEN
+    ASM_SIMP_TAC[]];
+   (* 5. em_false_empty *)
+   REPEAT GEN_TAC THEN DISCH_TAC THEN
+   MP_TAC (ISPECL [`env:kenv`; `ci:constant_info`; `ci':constant_info`; `falseName`]
+             ENV_FIND_PREPEND_INV) THEN
+   ASM_REWRITE_TAC[] THEN STRIP_TAC THENL
+   [FIRST_X_ASSUM SUBST_ALL_TAC THEN FIRST_X_ASSUM (SUBST_ALL_TAC o SYM) THEN
+    ASM_SIMP_TAC[EXTEND_CVAL_SAME];
+    ASM_SIMP_TAC[EXTEND_CVAL_OTHER] THEN MATCH_MP_TAC EM_FALSE_EMPTY THEN
+    MAP_EVERY EXISTS_TAC [`env:kenv`; `ci':constant_info`] THEN ASM_REWRITE_TAC[]];
+   (* 6. em_empty_empty *)
+   REPEAT GEN_TAC THEN DISCH_TAC THEN
+   MP_TAC (ISPECL [`env:kenv`; `ci:constant_info`; `ci':constant_info`; `emptyName`]
+             ENV_FIND_PREPEND_INV) THEN
+   ASM_REWRITE_TAC[] THEN STRIP_TAC THENL
+   [FIRST_X_ASSUM SUBST_ALL_TAC THEN FIRST_X_ASSUM (SUBST_ALL_TAC o SYM) THEN
+    ASM_SIMP_TAC[EXTEND_CVAL_SAME];
+    ASM_SIMP_TAC[EXTEND_CVAL_OTHER] THEN MATCH_MP_TAC EM_EMPTY_EMPTY THEN
+    MAP_EVERY EXISTS_TAC [`env:kenv`; `ci':constant_info`] THEN ASM_REWRITE_TAC[]];
+   (* 7. em_eq_law *)
+   REPEAT GEN_TAC THEN STRIP_TAC THEN
+   MP_TAC (ISPECL [`env:kenv`; `ci:constant_info`; `ci':constant_info`; `eqName`]
+             ENV_FIND_PREPEND_INV) THEN
+   ASM_REWRITE_TAC[] THEN STRIP_TAC THENL
+   [FIRST_X_ASSUM SUBST_ALL_TAC THEN FIRST_X_ASSUM (SUBST_ALL_TAC o SYM) THEN
+    ASM_SIMP_TAC[EXTEND_CVAL_SAME];
+    ASM_SIMP_TAC[EXTEND_CVAL_OTHER] THEN MATCH_MP_TAC EM_EQ_LAW THEN
+    EXISTS_TAC `env:kenv` THEN ASM_REWRITE_TAC[]]]);;
+
+
+(* Extending EnvModel with a syntactically checked theorem/definition/opaque/recursor *)
+let EXTEND_ENVMODEL_CHECKED = prove
+ (`!S fuel env ci val.
+     SetTheory S /\
+     EnvModel S env /\
+     ~(isReservedBasisName (ci_name ci)) /\
+     Env_find env (ci_name ci) = NONE /\
+     checkClosedTypeAndVal fuel env (cv_type (toConstantVal ci)) val /\
+     (const_value ci = NONE \/ const_value ci = SOME val)
+     ==> EnvModel S (MK_env (CONS ci (env_consts env)) (env_tables env))`,
+  REPEAT GEN_TAC THEN
+  REWRITE_TAC[ISRESERVEDBASISNAME_FALSE] THEN
+  DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC
+    (CONJUNCTS_THEN2 ASSUME_TAC
+      (CONJUNCTS_THEN2 STRIP_ASSUME_TAC
+        (CONJUNCTS_THEN2 ASSUME_TAC
+          (CONJUNCTS_THEN2 ASSUME_TAC ASSUME_TAC))))) THEN
+  MP_TAC (ISPECL [`fuel:num`; `env:kenv`; `cv_type (toConstantVal ci)`; `val:kexpr`]
+            CHECKCLOSEDTYPEANDVAL_SOUND) THEN
+  ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
+  MATCH_MP_TAC EXTEND_ENVMODEL_GENERAL THEN
+  EXISTS_TAC `\cval (psi:kname->num). interp S cval env val psi (\i:num. st_empty S)` THEN
+  ASM_REWRITE_TAC[] THEN GEN_TAC THEN DISCH_TAC THEN
+  SUBGOAL_THEN
+    `!phi rho.
+       WellDenoted S cval env (cv_type (toConstantVal ci)) phi rho /\
+       WellDenoted S cval env s phi rho /\
+       st_IsTy S (interp S cval env s phi rho) /\
+       st_mem S (interp S cval env (cv_type (toConstantVal ci)) phi rho)
+         (interp S cval env s phi rho)`
+    ASSUME_TAC THENL
+  [MP_TAC (ISPECL [`env:kenv`; `[]:kexpr list`; `cv_type (toConstantVal ci)`;
+                   `s:kexpr`; `S:st_ops`; `cval:kname->(kname->num)->V`]
+             INFER_SOUND) THEN
+   ASM_REWRITE_TAC[INFERSEM; SAT_DEF];
+   SUBGOAL_THEN
+     `!phi rho.
+        interp S cval env s phi rho = st_typeU S (Level_eval phi u)`
+     ASSUME_TAC THENL
+   [MP_TAC (ISPECL [`env:kenv`; `[]:kexpr list`; `s:kexpr`; `ESort u`;
+                    `S:st_ops`; `cval:kname->(kname->num)->V`]
+              RED_SOUND) THEN
+    ASM_SIMP_TAC[REDSEM; SAT_DEF; interp];
+    SUBGOAL_THEN
+      `!phi rho.
+         WellDenoted S cval env val phi rho /\
+         WellDenoted S cval env tv phi rho /\
+         st_IsTy S (interp S cval env tv phi rho) /\
+         st_mem S (interp S cval env val phi rho) (interp S cval env tv phi rho)`
+      ASSUME_TAC THENL
+    [MP_TAC (ISPECL [`env:kenv`; `[]:kexpr list`; `val:kexpr`; `tv:kexpr`;
+                     `S:st_ops`; `cval:kname->(kname->num)->V`]
+               INFER_SOUND) THEN
+     ASM_REWRITE_TAC[INFERSEM; SAT_DEF];
+     SUBGOAL_THEN
+       `!phi rho.
+          interp S cval env tv phi rho =
+          interp S cval env (cv_type (toConstantVal ci)) phi rho`
+       ASSUME_TAC THENL
+     [MP_TAC (ISPECL [`env:kenv`; `[]:kexpr list`; `tv:kexpr`; `cv_type (toConstantVal ci)`;
+                      `S:st_ops`; `cval:kname->(kname->num)->V`]
+                DEFEQ_SOUND) THEN
+      ASM_SIMP_TAC[DEFEQSEM; SAT_DEF];
+      CONJ_TAC THENL
+      [REPEAT GEN_TAC THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
+       [MATCH_MP_TAC ST_ISTY_OF_MEM_TYPEU THEN EXISTS_TAC `Level_eval phi u` THEN
+        ASM_MESON_TAC[];
+        SUBGOAL_THEN
+          `interp S cval env val phi (\i:num. st_empty S) = interp S cval env val phi rho`
+          SUBST1_TAC THENL
+        [MATCH_MP_TAC INTERP_CLOSED_0 THEN ASM_REWRITE_TAC[];
+         ASM_MESON_TAC[]]];
+       REPEAT GEN_TAC THEN
+       UNDISCH_TAC `const_value ci = NONE \/ const_value ci = SOME val` THEN
+       STRIP_TAC THEN ASM_REWRITE_TAC[distinctness "option"; injectivity "option"] THEN
+       DISCH_THEN (SUBST1_TAC o SYM) THEN ASM_REWRITE_TAC[] THEN
+       MATCH_MP_TAC INTERP_CLOSED_0 THEN ASM_REWRITE_TAC[]]]]]]);;
+
+
+(* Extending EnvModel with a sort-typed inductive type former or quotient axiom *)
+let EXTEND_ENVMODEL_SORTTYPE = prove
+ (`!S env ci.
+     SetTheory S /\
+     EnvModel S env /\
+     ~(isReservedBasisName (ci_name ci)) /\
+     Env_find env (ci_name ci) = NONE /\
+     is_sort_expr (cv_type (toConstantVal ci)) /\
+     const_value ci = NONE
+     ==> EnvModel S (MK_env (CONS ci (env_consts env)) (env_tables env))`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[ISRESERVEDBASISNAME_FALSE] THEN
+  DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC
+    (CONJUNCTS_THEN2 ASSUME_TAC
+      (CONJUNCTS_THEN2 STRIP_ASSUME_TAC
+        (CONJUNCTS_THEN2 ASSUME_TAC
+          (CONJUNCTS_THEN2 ASSUME_TAC ASSUME_TAC))))) THEN
+  MATCH_MP_TAC EXTEND_ENVMODEL_GENERAL THEN
+  EXISTS_TAC `\(cval:kname->(kname->num)->V) (psi:kname->num). st_empty S` THEN
+  ASM_REWRITE_TAC[distinctness "option"] THEN GEN_TAC THEN DISCH_TAC THEN
+  SUBGOAL_THEN
+    `cv_type (toConstantVal ci) = ESort (dest_sort_level (cv_type (toConstantVal ci)))`
+    SUBST1_TAC THENL
+  [ASM_MESON_TAC[IS_SORT_EXPR_DEST];
+   ASM_SIMP_TAC[WellDenoted; interp; ST_ISTY_TYPEU; ST_EMPTY_MEM_TYPEU]]);;
+
+(* Set-theoretic interpretation of Eq (`eqVal`) and its model properties *)
+let eqVal = new_definition
+  `eqVal S (psi : kname -> num) =
+     st_lamV S (st_typeU S (psi uParamName))
+       (\A. st_lamV S A (\a. st_lamV S A (\b. st_eqv S a b)))`;;
+
+let EQCI_MODEL_PROPS = prove
+ (`!S cval env phi rho.
+     SetTheory S
+     ==> WellDenoted S cval env eqType phi rho /\
+         st_IsTy S (interp S cval env eqType phi rho) /\
+         st_mem S (eqVal S phi) (interp S cval env eqType phi rho)`,
+  REPEAT GEN_TAC THEN DISCH_TAC THEN
+  REWRITE_TAC[eqType; WellDenoted; interp; LEVEL_EVAL; ONE; vpush; eqVal] THEN
+  CONJ_TAC THENL
+  [ASM_SIMP_TAC[ST_ISTY_PIV];
+   MATCH_MP_TAC ST_LAMV_MEM THEN ASM_SIMP_TAC[ST_ISTY_PIV] THEN
+   REPEAT STRIP_TAC THEN MATCH_MP_TAC ST_LAMV_MEM THEN ASM_SIMP_TAC[ST_ISTY_PIV] THEN
+   REPEAT STRIP_TAC THEN MATCH_MP_TAC ST_LAMV_MEM THEN ASM_SIMP_TAC[ST_ISTY_TYPEU] THEN
+   REPEAT STRIP_TAC THEN REWRITE_TAC[st_typeU] THEN
+   ASM_SIMP_TAC[ST_EQV_MEM_UNIV_ZERO]]);;
+
+let LEVEL_SUBSTFN_UPARAM_SINGLE = prove
+ (`!phi u. Level_substFn phi [uParamName] [u] uParamName = Level_eval phi u`,
+  REPEAT GEN_TAC THEN
+  REWRITE_TAC[LEVEL_SUBSTFN; LEVEL_SUBST_GO; LEVEL_SUBST_HEAD]);;
+
+let EQVAL_BETA = prove
+ (`!S u phi A a b.
+     SetTheory S /\
+     st_mem S A (st_typeU S (Level_eval phi u)) /\
+     st_mem S a A /\
+     st_mem S b A
+     ==> st_app S (st_app S (st_app S
+           (eqVal S (Level_substFn phi [uParamName] [u])) A) a) b =
+         st_eqv S a b`,
+  REPEAT STRIP_TAC THEN REWRITE_TAC[eqVal; LEVEL_SUBSTFN_UPARAM_SINGLE] THEN
+  ASM_SIMP_TAC[ST_APP_LAMV_ALL]);;
+
+(* Pure syntactic single-step declaration checker (`checkDecl`, `checkDeclsPure`) *)
+let is_ci_ind = new_recursive_definition constant_info_RECURSION
+  `(!cv. is_ci_ind (CIAxiom cv) <=> F) /\
+   (!cv v h. is_ci_ind (CIDefn cv v h) <=> F) /\
+   (!cv. is_ci_ind (CIThm cv) <=> F) /\
+   (!cv. is_ci_ind (CIInd cv) <=> T) /\
+   (!cv np nf. is_ci_ind (CICtor cv np nf) <=> F) /\
+   (!cv mj rp rls. is_ci_ind (CIRec cv mj rp rls) <=> F)`;;
+
+let is_ci_rec = new_recursive_definition constant_info_RECURSION
+  `(!cv. is_ci_rec (CIAxiom cv) <=> F) /\
+   (!cv v h. is_ci_rec (CIDefn cv v h) <=> F) /\
+   (!cv. is_ci_rec (CIThm cv) <=> F) /\
+   (!cv. is_ci_rec (CIInd cv) <=> F) /\
+   (!cv np nf. is_ci_rec (CICtor cv np nf) <=> F) /\
+   (!cv mj rp rls. is_ci_rec (CIRec cv mj rp rls) <=> is_some (rec_rules_value rls))`;;
+
+let IS_CI_IND_CONST_VALUE = prove
+ (`!ci. is_ci_ind ci ==> const_value ci = NONE`,
+  MATCH_MP_TAC constant_info_INDUCT THEN
+  REWRITE_TAC[is_ci_ind; const_value]);;
+
+let IS_CI_REC_CONST_VALUE = prove
+ (`!ci. is_ci_rec ci ==> const_value ci = SOME (dest_some (const_value ci))`,
+  MATCH_MP_TAC constant_info_INDUCT THEN
+  REWRITE_TAC[is_ci_rec; const_value] THEN REPEAT GEN_TAC THEN
+  REWRITE_TAC[IS_SOME_DEST]);;
+
 let checkBasisKind = new_recursive_definition basis_kind_RECURSION
   `(!env. checkBasisKind BasisFalse env =
       if ~(Env_find env falseName = NONE) then INL (ErrAlreadyDeclared falseName)
-      else if !S. SetTheory S /\ EnvModel S env
-                  ==> EnvModel S (MK_env (CONS falseCI (env_consts env)) (env_tables env))
-      then INR (MK_env (CONS falseCI (env_consts env)) (env_tables env))
-      else INL (ErrIllFormedDecl falseName)) /\
+      else INR (MK_env (CONS falseCI (env_consts env)) (env_tables env))) /\
    (!env. checkBasisKind BasisEmpty env =
       if ~(Env_find env emptyName = NONE) then INL (ErrAlreadyDeclared emptyName)
-      else if !S. SetTheory S /\ EnvModel S env
-                  ==> EnvModel S (MK_env (CONS emptyCI (env_consts env)) (env_tables env))
-      then INR (MK_env (CONS emptyCI (env_consts env)) (env_tables env))
-      else INL (ErrIllFormedDecl emptyName)) /\
+      else INR (MK_env (CONS emptyCI (env_consts env)) (env_tables env))) /\
    (!env. checkBasisKind BasisEq env =
       if ~(Env_find env eqName = NONE) then INL (ErrAlreadyDeclared eqName)
-      else if !S. SetTheory S /\ EnvModel S env
-                  ==> EnvModel S (MK_env (CONS eqCI (env_consts env)) (env_tables env))
-      then INR (MK_env (CONS eqCI (env_consts env)) (env_tables env))
-      else INL (ErrIllFormedDecl eqName)) /\
-   (!env. checkBasisKind BasisNat env = INL ErrUnsupported) /\
-   (!env. checkBasisKind BasisQuot env = INL ErrUnsupported)`;;
+      else INR (MK_env (CONS eqCI (env_consts env)) (env_tables env))) /\
+   (!env. checkBasisKind BasisNat env =
+      if ~(Env_find env natName = NONE) then INL (ErrAlreadyDeclared natName)
+      else INR (MK_env (CONS natCI (env_consts env)) (env_tables env))) /\
+   (!env. checkBasisKind BasisQuot env =
+      if ~(Env_find env quotName = NONE) then INL (ErrAlreadyDeclared quotName)
+      else INR (MK_env (CONS quotCI (env_consts env)) (env_tables env)))`;;
+
+let checkIndRest = new_recursive_definition list_RECURSION
+  `(!fuel env1. checkIndRest fuel ([] : constant_info list) (env1 : kenv) = INR env1) /\
+   (!fuel ci2 rest env1.
+      checkIndRest fuel (CONS ci2 rest) env1 =
+      if ~(rest = []) \/ ~(is_ci_rec ci2) then INL ErrUnsupported
+      else if isReservedBasisName (ci_name ci2) then INL (ErrReservedName (ci_name ci2))
+      else if ~(Env_find env1 (ci_name ci2) = NONE) then INL (ErrAlreadyDeclared (ci_name ci2))
+      else if checkClosedTypeAndVal fuel env1 (cv_type (toConstantVal ci2)) (dest_some (const_value ci2))
+      then INR (MK_env (CONS ci2 (env_consts env1)) (env_tables env1))
+      else INL (ErrTypeMismatch (ci_name ci2)))`;;
+
+let checkIndBlock = new_recursive_definition list_RECURSION
+  `(!fuel env. checkIndBlock fuel ([] : constant_info list) (env : kenv) = INL ErrUnsupported) /\
+   (!fuel ci1 rest env.
+      checkIndBlock fuel (CONS ci1 rest) env =
+      if ~(is_ci_ind ci1) then INL ErrUnsupported
+      else if isReservedBasisName (ci_name ci1) then INL (ErrReservedName (ci_name ci1))
+      else if ~(Env_find env (ci_name ci1) = NONE) then INL (ErrAlreadyDeclared (ci_name ci1))
+      else if is_sort_expr (cv_type (toConstantVal ci1))
+      then checkIndRest fuel rest (MK_env (CONS ci1 (env_consts env)) (env_tables env))
+      else INL (ErrIllFormedDecl (ci_name ci1)))`;;
 
 let checkDeclBody = new_recursive_definition declaration_RECURSION
-  `(!cv env. checkDeclBody (DeclAxiom cv) env = INL ErrUnsupported) /\
-   (!cv val hint env. checkDeclBody (DeclDefn cv val hint) env =
+  `(!fuel cv env. checkDeclBody fuel (DeclAxiom cv) env = INL ErrUnsupported) /\
+   (!fuel cv val hint env. checkDeclBody fuel (DeclDefn cv val hint) env =
       if isReservedBasisName (cv_name cv) then INL (ErrReservedName (cv_name cv))
       else if ~(Env_find env (cv_name cv) = NONE) then INL (ErrAlreadyDeclared (cv_name cv))
-      else if checkClosedTypeAndVal env (cv_type cv) val /\
-              (!S. SetTheory S /\ EnvModel S env
-                   ==> EnvModel S (MK_env (CONS (CIDefn cv val hint) (env_consts env)) (env_tables env)))
+      else if checkClosedTypeAndVal fuel env (cv_type cv) val
       then INR (MK_env (CONS (CIDefn cv val hint) (env_consts env)) (env_tables env))
       else INL (ErrTypeMismatch (cv_name cv))) /\
-   (!cv val env. checkDeclBody (DeclThm cv val) env =
+   (!fuel cv val env. checkDeclBody fuel (DeclThm cv val) env =
       if isReservedBasisName (cv_name cv) then INL (ErrReservedName (cv_name cv))
       else if ~(Env_find env (cv_name cv) = NONE) then INL (ErrAlreadyDeclared (cv_name cv))
-      else if checkClosedTypeAndVal env (cv_type cv) val /\
-              (!S. SetTheory S /\ EnvModel S env
-                   ==> EnvModel S (MK_env (CONS (CIThm cv) (env_consts env)) (env_tables env)))
+      else if checkClosedTypeAndVal fuel env (cv_type cv) val
       then INR (MK_env (CONS (CIThm cv) (env_consts env)) (env_tables env))
       else INL (ErrTypeMismatch (cv_name cv))) /\
-   (!cv val env. checkDeclBody (DeclOpaque cv val) env =
+   (!fuel cv val env. checkDeclBody fuel (DeclOpaque cv val) env =
       if isReservedBasisName (cv_name cv) then INL (ErrReservedName (cv_name cv))
       else if ~(Env_find env (cv_name cv) = NONE) then INL (ErrAlreadyDeclared (cv_name cv))
-      else if checkClosedTypeAndVal env (cv_type cv) val /\
-              (!S. SetTheory S /\ EnvModel S env
-                   ==> EnvModel S (MK_env (CONS (CIAxiom cv) (env_consts env)) (env_tables env)))
+      else if checkClosedTypeAndVal fuel env (cv_type cv) val
       then INR (MK_env (CONS (CIAxiom cv) (env_consts env)) (env_tables env))
       else INL (ErrTypeMismatch (cv_name cv))) /\
-   (!bk env. checkDeclBody (DeclBasis bk) env = checkBasisKind bk env) /\
-   (!blk np env. checkDeclBody (DeclInd blk np) env = INL ErrUnsupported) /\
-   (!cv env. checkDeclBody (DeclQuot cv) env = INL ErrUnsupported)`;;
+   (!fuel bk env. checkDeclBody fuel (DeclBasis bk) env = checkBasisKind bk env) /\
+   (!fuel blk np env. checkDeclBody fuel (DeclInd blk np) env = checkIndBlock fuel blk env) /\
+   (!fuel qk cv env. checkDeclBody fuel (DeclQuot qk cv) env =
+      if isReservedBasisName (cv_name cv) then INL (ErrReservedName (cv_name cv))
+      else if ~(Env_find env (cv_name cv) = NONE) then INL (ErrAlreadyDeclared (cv_name cv))
+      else if is_sort_expr (cv_type cv)
+      then INR (MK_env (CONS (CIAxiom cv) (env_consts env)) (env_tables env))
+      else INL (ErrIllFormedDecl (cv_name cv)))`;;
 
 let checkDecl = new_definition
-  `checkDecl (mode : check_mode) (env : kenv) (d : kdeclaration) =
+  `checkDecl fuel (mode : check_mode) (env : kenv) (d : kdeclaration) =
      if ~(verifiedChecks mode) then INL ErrUnsupported
-     else checkDeclBody d env`;;
+     else checkDeclBody fuel d env`;;
 
 let sum_bind = new_recursive_definition sum_RECURSION
   `(!e:kernel_error. !k. sum_bind (INL e) k = INL e) /\
    (!x:'a. !k:'a -> kernel_error + 'b. sum_bind (INR x) k = k x)`;;
 
 let checkDeclsPure_go = new_recursive_definition list_RECURSION
-  `(!mode env. checkDeclsPure_go mode ([] : kdeclaration list) (env : kenv) = INR env) /\
-   (!mode d rest env.
-      checkDeclsPure_go mode (CONS d rest) env =
-      sum_bind (checkDecl mode env d) (checkDeclsPure_go mode rest))`;;
+  `(!fuel mode env. checkDeclsPure_go fuel mode ([] : kdeclaration list) (env : kenv) = INR env) /\
+   (!fuel mode d rest env.
+      checkDeclsPure_go fuel mode (CONS d rest) env =
+      sum_bind (checkDecl fuel mode env d) (checkDeclsPure_go fuel mode rest))`;;
 
 let checkDeclsPure = new_definition
   `checkDeclsPure mode (pins : nat_op_pin_set) ds =
-     checkDeclsPure_go mode ds Env_empty`;;
+     if is_sort_expr (pin_div pins) /\ is_sort_expr (pin_mod pins)
+     then checkDeclsPure_go defaultFuel mode ds Env_empty
+     else INL ErrUnsupported`;;
+
+(* ------------------------------------------------------------------------- *)
+(* 7. Soundness of `checkDecl`, `checkDeclsPure`, and Two-Phase `checkDecls` *)
+(*    Ported from ConLeche/Model/Fold.lean, Capstone.lean, MainTheorem.lean  *)
+(* ------------------------------------------------------------------------- *)
+
+let CHECKBASISKIND_PRESERVES = prove
+ (`!bk S env env'.
+     SetTheory S /\ EnvModel S env /\ checkBasisKind bk env = INR env'
+     ==> EnvModel S env'`,
+  MATCH_MP_TAC basis_kind_INDUCT THEN REPEAT CONJ_TAC THEN
+  REPEAT GEN_TAC THEN REWRITE_TAC[checkBasisKind; distinctness "sum"] THEN
+  COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"] THEN
+  RULE_ASSUM_TAC (REWRITE_RULE[NOT_CLAUSES]) THEN
+  DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC
+    (CONJUNCTS_THEN2 ASSUME_TAC (SUBST1_TAC o SYM))) THENL
+  [(* BasisEq *)
+   MATCH_MP_TAC EXTEND_ENVMODEL_GENERAL THEN
+   EXISTS_TAC `\(cval:kname->(kname->num)->V). eqVal S` THEN
+   ASM_REWRITE_TAC[eqCI; ci_name; toConstantVal; cv_name; cv_lparams; cv_type;
+                   const_value; distinctness "option"; FALSE_EMPTY_EQ_DISTINCT] THEN
+   GEN_TAC THEN DISCH_TAC THEN CONJ_TAC THENL
+   [REPEAT GEN_TAC THEN MATCH_MP_TAC EQCI_MODEL_PROPS THEN ASM_REWRITE_TAC[];
+    REPEAT GEN_TAC THEN STRIP_TAC THEN MATCH_MP_TAC EQVAL_BETA THEN ASM_REWRITE_TAC[]];
+   (* BasisNat *)
+   MATCH_MP_TAC EXTEND_ENVMODEL_SORTTYPE THEN
+   ASM_REWRITE_TAC[natCI; ci_name; toConstantVal; cv_name; cv_type;
+                   const_value; is_sort_expr; NOT_ISRESERVED_NAT_QUOT];
+   (* BasisEmpty *)
+   MATCH_MP_TAC EXTEND_ENVMODEL_GENERAL THEN
+   EXISTS_TAC `\(cval:kname->(kname->num)->V) (psi:kname->num). st_empty S` THEN
+   ASM_REWRITE_TAC[emptyCI; ci_name; toConstantVal; cv_name; cv_type;
+                   const_value; distinctness "option"; FALSE_EMPTY_EQ_DISTINCT;
+                   WellDenoted; interp] THEN
+   ASM_SIMP_TAC[ST_ISTY_TYPEU; ST_EMPTY_MEM_TYPEU];
+   (* BasisFalse *)
+   MATCH_MP_TAC EXTEND_ENVMODEL_GENERAL THEN
+   EXISTS_TAC `\(cval:kname->(kname->num)->V) (psi:kname->num). st_empty S` THEN
+   ASM_REWRITE_TAC[falseCI; ci_name; toConstantVal; cv_name; cv_type;
+                   const_value; distinctness "option"; FALSE_EMPTY_EQ_DISTINCT;
+                   WellDenoted; interp] THEN
+   ASM_SIMP_TAC[ST_ISTY_TYPEU; ST_EMPTY_MEM_TYPEU];
+   (* BasisQuot *)
+   MATCH_MP_TAC EXTEND_ENVMODEL_SORTTYPE THEN
+   ASM_REWRITE_TAC[quotCI; ci_name; toConstantVal; cv_name; cv_type;
+                   const_value; is_sort_expr; NOT_ISRESERVED_NAT_QUOT]]);;
+
+let CHECKINDREST_PRESERVES = prove
+ (`!rest S fuel env1 env'.
+     SetTheory S /\ EnvModel S env1 /\ checkIndRest fuel rest env1 = INR env'
+     ==> EnvModel S env'`,
+  LIST_INDUCT_TAC THENL
+  [REPEAT GEN_TAC THEN REWRITE_TAC[checkIndRest; injectivity "sum"] THEN MESON_TAC[];
+   REPEAT GEN_TAC THEN REWRITE_TAC[checkIndRest] THEN
+   REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"]) THEN
+   RULE_ASSUM_TAC (REWRITE_RULE[NOT_CLAUSES; DE_MORGAN_THM]) THEN
+   REPEAT STRIP_TAC THEN
+   FIRST_X_ASSUM (SUBST1_TAC o SYM) THEN
+   MATCH_MP_TAC EXTEND_ENVMODEL_CHECKED THEN
+   MAP_EVERY EXISTS_TAC [`fuel:num`; `dest_some (const_value h)`] THEN
+   ASM_REWRITE_TAC[] THEN
+   DISJ2_TAC THEN MATCH_MP_TAC IS_CI_REC_CONST_VALUE THEN ASM_REWRITE_TAC[]]);;
+
+let CHECKINDBLOCK_PRESERVES = prove
+ (`!blk S fuel env env'.
+     SetTheory S /\ EnvModel S env /\ checkIndBlock fuel blk env = INR env'
+     ==> EnvModel S env'`,
+  LIST_INDUCT_TAC THENL
+  [REWRITE_TAC[checkIndBlock; distinctness "sum"];
+   REPEAT GEN_TAC THEN REWRITE_TAC[checkIndBlock] THEN
+   REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"]) THEN
+   RULE_ASSUM_TAC (REWRITE_RULE[NOT_CLAUSES; DE_MORGAN_THM]) THEN
+   STRIP_TAC THEN MATCH_MP_TAC CHECKINDREST_PRESERVES THEN
+   MAP_EVERY EXISTS_TAC [`t:constant_info list`; `fuel:num`;
+                         `MK_env (CONS h (env_consts env)) (env_tables env)`] THEN
+   ASM_REWRITE_TAC[] THEN MATCH_MP_TAC EXTEND_ENVMODEL_SORTTYPE THEN
+   ASM_SIMP_TAC[IS_CI_IND_CONST_VALUE]]);;
+
+let CHECKDECLBODY_PRESERVES = prove
+ (`!d S fuel env env'.
+     SetTheory S /\ EnvModel S env /\ checkDeclBody fuel d env = INR env'
+     ==> EnvModel S env'`,
+  MATCH_MP_TAC declaration_INDUCT THEN REPEAT CONJ_TAC THEN
+  REPEAT GEN_TAC THEN REWRITE_TAC[checkDeclBody; distinctness "sum"] THENL
+  [(* DeclDefn *)
+   REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"]) THEN
+   RULE_ASSUM_TAC (REWRITE_RULE[NOT_CLAUSES; DE_MORGAN_THM]) THEN
+   STRIP_TAC THEN FIRST_X_ASSUM (SUBST1_TAC o SYM) THEN
+   MATCH_MP_TAC EXTEND_ENVMODEL_CHECKED THEN
+   MAP_EVERY EXISTS_TAC [`fuel:num`; `a1:kexpr`] THEN
+   ASM_REWRITE_TAC[ci_name; toConstantVal; const_value];
+   (* DeclThm *)
+   REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"]) THEN
+   RULE_ASSUM_TAC (REWRITE_RULE[NOT_CLAUSES; DE_MORGAN_THM]) THEN
+   STRIP_TAC THEN FIRST_X_ASSUM (SUBST1_TAC o SYM) THEN
+   MATCH_MP_TAC EXTEND_ENVMODEL_CHECKED THEN
+   MAP_EVERY EXISTS_TAC [`fuel:num`; `a1:kexpr`] THEN
+   ASM_REWRITE_TAC[ci_name; toConstantVal; const_value];
+   (* DeclOpaque *)
+   REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"]) THEN
+   RULE_ASSUM_TAC (REWRITE_RULE[NOT_CLAUSES; DE_MORGAN_THM]) THEN
+   STRIP_TAC THEN FIRST_X_ASSUM (SUBST1_TAC o SYM) THEN
+   MATCH_MP_TAC EXTEND_ENVMODEL_CHECKED THEN
+   MAP_EVERY EXISTS_TAC [`fuel:num`; `a1:kexpr`] THEN
+   ASM_REWRITE_TAC[ci_name; toConstantVal; const_value];
+   (* DeclBasis *)
+   MESON_TAC[CHECKBASISKIND_PRESERVES];
+   (* DeclInd *)
+   MESON_TAC[CHECKINDBLOCK_PRESERVES];
+   (* DeclQuot *)
+   REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"]) THEN
+   RULE_ASSUM_TAC (REWRITE_RULE[NOT_CLAUSES; DE_MORGAN_THM]) THEN
+   STRIP_TAC THEN FIRST_X_ASSUM (SUBST1_TAC o SYM) THEN
+   MATCH_MP_TAC EXTEND_ENVMODEL_SORTTYPE THEN
+   ASM_REWRITE_TAC[ci_name; toConstantVal; const_value]]);;
+
+let CHECKDECL_PRESERVES = prove
+ (`!S fuel mode env env' d.
+     SetTheory S /\ EnvModel S env /\ checkDecl fuel mode env d = INR env'
+     ==> EnvModel S env'`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[checkDecl] THEN
+  COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"] THEN
+  MESON_TAC[CHECKDECLBODY_PRESERVES]);;
+
+let CHECKDECLSPURE_GO_PRESERVES = prove
+ (`!ds S fuel mode env envFinal.
+     SetTheory S /\ EnvModel S env /\
+     checkDeclsPure_go fuel mode ds env = INR envFinal
+     ==> EnvModel S envFinal`,
+  LIST_INDUCT_TAC THENL
+  [REPEAT GEN_TAC THEN REWRITE_TAC[checkDeclsPure_go; injectivity "sum"] THEN
+   MESON_TAC[];
+   REPEAT GEN_TAC THEN REWRITE_TAC[checkDeclsPure_go] THEN
+   SUM_CASES_TAC `checkDecl fuel mode env h` THEN
+   REWRITE_TAC[sum_bind; distinctness "sum"] THEN
+   ASM_MESON_TAC[CHECKDECL_PRESERVES]]);;
+
+let CHECKDECLSPURE_SOUND = prove
+ (`!S mode pins ds env.
+     SetTheory S /\ checkDeclsPure mode pins ds = INR env
+     ==> EnvModel S env`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[checkDeclsPure] THEN
+  COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"] THEN
+  MESON_TAC[ENVMODEL_EMPTY; CHECKDECLSPURE_GO_PRESERVES]);;
 
 (* Two-phase cached declaration checker (`InstallRun`, `InstalledEnv`, `GroupChecked`, `FullyChecked`, `checkDecls`) *)
 let pending_check_INDUCT, pending_check_RECURSION = define_type
@@ -1313,8 +4580,39 @@ let installBasisKind = new_recursive_definition basis_kind_RECURSION
       else INR (MK_env (CONS eqCI (env_consts env)) (env_tables env),
                 PCTypeAndVal env eqName (DeclBasis BasisEq)
                   (MK_env (CONS eqCI (env_consts env)) (env_tables env)))) /\
-   (!env. installBasisKind BasisNat env = INL ErrUnsupported) /\
-   (!env. installBasisKind BasisQuot env = INL ErrUnsupported)`;;
+   (!env. installBasisKind BasisNat env =
+      if ~(Env_find env natName = NONE) then INL (ErrAlreadyDeclared natName)
+      else INR (MK_env (CONS natCI (env_consts env)) (env_tables env),
+                PCTypeAndVal env natName (DeclBasis BasisNat)
+                  (MK_env (CONS natCI (env_consts env)) (env_tables env)))) /\
+   (!env. installBasisKind BasisQuot env =
+      if ~(Env_find env quotName = NONE) then INL (ErrAlreadyDeclared quotName)
+      else INR (MK_env (CONS quotCI (env_consts env)) (env_tables env),
+                PCTypeAndVal env quotName (DeclBasis BasisQuot)
+                  (MK_env (CONS quotCI (env_consts env)) (env_tables env))))`;;
+
+let installIndRest = new_recursive_definition list_RECURSION
+  `(!d env env1. installIndRest d env ([] : constant_info list) (env1 : kenv) =
+      INR (env1, PCTypeAndVal env NAnon d env1)) /\
+   (!d env ci2 rest env1.
+      installIndRest d env (CONS ci2 rest) env1 =
+      if ~(rest = []) \/ ~(is_ci_rec ci2) then INL ErrUnsupported
+      else if isReservedBasisName (ci_name ci2) then INL (ErrReservedName (ci_name ci2))
+      else if ~(Env_find env1 (ci_name ci2) = NONE) then INL (ErrAlreadyDeclared (ci_name ci2))
+      else INR (MK_env (CONS ci2 (env_consts env1)) (env_tables env1),
+                PCTypeAndVal env (ci_name ci2) d
+                  (MK_env (CONS ci2 (env_consts env1)) (env_tables env1))))`;;
+
+let installIndBlock = new_recursive_definition list_RECURSION
+  `(!d env. installIndBlock d ([] : constant_info list) (env : kenv) = INL ErrUnsupported) /\
+   (!d ci1 rest env.
+      installIndBlock d (CONS ci1 rest) env =
+      if ~(is_ci_ind ci1) then INL ErrUnsupported
+      else if isReservedBasisName (ci_name ci1) then INL (ErrReservedName (ci_name ci1))
+      else if ~(Env_find env (ci_name ci1) = NONE) then INL (ErrAlreadyDeclared (ci_name ci1))
+      else if is_sort_expr (cv_type (toConstantVal ci1))
+      then installIndRest d env rest (MK_env (CONS ci1 (env_consts env)) (env_tables env))
+      else INL (ErrIllFormedDecl (ci_name ci1)))`;;
 
 let installDeclBody = new_recursive_definition declaration_RECURSION
   `(!cv env. installDeclBody (DeclAxiom cv) env = INL ErrUnsupported) /\
@@ -1337,8 +4635,15 @@ let installDeclBody = new_recursive_definition declaration_RECURSION
                 PCTypeAndVal env (cv_name cv) (DeclOpaque cv val)
                   (MK_env (CONS (CIAxiom cv) (env_consts env)) (env_tables env)))) /\
    (!bk env. installDeclBody (DeclBasis bk) env = installBasisKind bk env) /\
-   (!blk np env. installDeclBody (DeclInd blk np) env = INL ErrUnsupported) /\
-   (!cv env. installDeclBody (DeclQuot cv) env = INL ErrUnsupported)`;;
+   (!blk np env. installDeclBody (DeclInd blk np) env = installIndBlock (DeclInd blk np) blk env) /\
+   (!qk cv env. installDeclBody (DeclQuot qk cv) env =
+      if isReservedBasisName (cv_name cv) then INL (ErrReservedName (cv_name cv))
+      else if ~(Env_find env (cv_name cv) = NONE) then INL (ErrAlreadyDeclared (cv_name cv))
+      else if is_sort_expr (cv_type cv)
+      then INR (MK_env (CONS (CIAxiom cv) (env_consts env)) (env_tables env),
+                PCTypeAndVal env (cv_name cv) (DeclQuot qk cv)
+                  (MK_env (CONS (CIAxiom cv) (env_consts env)) (env_tables env)))
+      else INL (ErrIllFormedDecl (cv_name cv)))`;;
 
 let installDeclStep = new_definition
   `installDeclStep (mode : check_mode) (env : kenv) (d : kdeclaration) =
@@ -1355,18 +4660,18 @@ let installAll = new_recursive_definition list_RECURSION
                (\q. INR (FST q, CONS (SND p) (SND q)))))`;;
 
 let checkPending = new_recursive_definition pending_check_RECURSION
-  `(!mode. checkPending mode PCNone = NONE) /\
-   (!mode env c d env'.
-      checkPending mode (PCTypeAndVal env c d env') =
-      if checkDecl mode env d = INR env' then NONE
+  `(!fuel mode. checkPending fuel mode PCNone = NONE) /\
+   (!fuel mode env c d env'.
+      checkPending fuel mode (PCTypeAndVal env c d env') =
+      if checkDecl fuel mode env d = INR env' then NONE
       else SOME (ErrTypeMismatch c))`;;
 
 let checkPendingList = new_recursive_definition list_RECURSION
-  `(!mode. checkPendingList mode ([] : pending_check list) = NONE) /\
-   (!mode pc rest.
-      checkPendingList mode (CONS pc rest) =
-      if checkPending mode pc = NONE then checkPendingList mode rest
-      else checkPending mode pc)`;;
+  `(!fuel mode. checkPendingList fuel mode ([] : pending_check list) = NONE) /\
+   (!fuel mode pc rest.
+      checkPendingList fuel mode (CONS pc rest) =
+      if checkPending fuel mode pc = NONE then checkPendingList fuel mode rest
+      else checkPending fuel mode pc)`;;
 
 let INSTALLRUN_RULES, INSTALLRUN_INDUCT, INSTALLRUN_CASES = new_inductive_definition
   `(!mode env. InstallRun mode env [] env []) /\
@@ -1379,142 +4684,85 @@ let INSTALLEDENV = new_definition
   `InstalledEnv mode ds env pcs <=> InstallRun mode Env_empty ds env pcs`;;
 
 let GROUPCHECKED = new_definition
-  `GroupChecked mode pcs <=> (!pc. MEM pc pcs ==> checkPending mode pc = NONE)`;;
+  `GroupChecked fuel mode pcs <=> (!pc. MEM pc pcs ==> checkPending fuel mode pc = NONE)`;;
 
 let FULLYCHECKED = new_definition
-  `FullyChecked mode ds env <=> ?pcs. InstalledEnv mode ds env pcs /\ GroupChecked mode pcs`;;
+  `FullyChecked mode pins ds env <=>
+     (is_sort_expr (pin_div pins) /\ is_sort_expr (pin_mod pins)) /\
+     (?pcs. InstalledEnv mode ds env pcs /\ GroupChecked defaultFuel mode pcs)`;;
 
 let checkDecls = new_definition
   `checkDecls mode (pins : nat_op_pin_set) ds =
-     sum_bind (installAll mode ds Env_empty)
-       (\p. if checkPendingList mode (SND p) = NONE then INR (FST p)
-            else INL (ErrUnsupported))`;;
-
-(* ------------------------------------------------------------------------- *)
-(* 7. Soundness of `checkDecl`, `checkDeclsPure`, and `checkDecls`           *)
-(*    Ported from ConLeche/Model/Fold.lean, Capstone.lean, MainTheorem.lean  *)
-(* ------------------------------------------------------------------------- *)
-
-let ENVMODEL_EMPTY = prove
- (`!S. SetTheory S ==> EnvModel S Env_empty`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[ENVMODEL_DEF] THEN
-  EXISTS_TAC `(\(c:kname) (psi:kname->num). st_empty S)` THEN
-  REWRITE_TAC[ENVMODEL_PRED; ENV_EMPTY; env_consts; ENV_FIND; find_const;
-              MEM; distinctness "option"]);;
-
-let CHECKBASISKIND_PRESERVES = prove
- (`!bk S env env'.
-     SetTheory S /\ EnvModel S env /\ checkBasisKind bk env = INR env'
-     ==> EnvModel S env'`,
-  MATCH_MP_TAC basis_kind_INDUCT THEN REPEAT CONJ_TAC THEN
-  REPEAT GEN_TAC THEN REWRITE_TAC[checkBasisKind; distinctness "sum"] THEN
-  REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"]) THEN
-  DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC
-    (CONJUNCTS_THEN2 ASSUME_TAC (SUBST1_TAC o SYM))) THEN
-  ASM_SIMP_TAC[]);;
-
-let CHECKDECLBODY_PRESERVES = prove
- (`!d S env env'.
-     SetTheory S /\ EnvModel S env /\ checkDeclBody d env = INR env'
-     ==> EnvModel S env'`,
-  MATCH_MP_TAC declaration_INDUCT THEN REPEAT CONJ_TAC THEN
-  REPEAT GEN_TAC THEN REWRITE_TAC[checkDeclBody; distinctness "sum"] THENL
-  [(* DeclDefn *)
-   REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"]) THEN
-   DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC
-     (CONJUNCTS_THEN2 ASSUME_TAC (SUBST1_TAC o SYM))) THEN
-   ASM_SIMP_TAC[];
-   (* DeclThm *)
-   REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"]) THEN
-   DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC
-     (CONJUNCTS_THEN2 ASSUME_TAC (SUBST1_TAC o SYM))) THEN
-   ASM_SIMP_TAC[];
-   (* DeclOpaque *)
-   REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"]) THEN
-   DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC
-     (CONJUNCTS_THEN2 ASSUME_TAC (SUBST1_TAC o SYM))) THEN
-   ASM_SIMP_TAC[];
-   (* DeclBasis *)
-   MESON_TAC[CHECKBASISKIND_PRESERVES]]);;
-
-let CHECKDECL_PRESERVES = prove
- (`!S mode env env' d.
-     SetTheory S /\ EnvModel S env /\ checkDecl mode env d = INR env'
-     ==> EnvModel S env'`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[checkDecl] THEN
-  COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"] THEN
-  MESON_TAC[CHECKDECLBODY_PRESERVES]);;
-
-let CHECKDECLSPURE_GO_PRESERVES = prove
- (`!ds S mode env envFinal.
-     SetTheory S /\ EnvModel S env /\
-     checkDeclsPure_go mode ds env = INR envFinal
-     ==> EnvModel S envFinal`,
-  LIST_INDUCT_TAC THENL
-  [REPEAT GEN_TAC THEN REWRITE_TAC[checkDeclsPure_go; injectivity "sum"] THEN
-   MESON_TAC[];
-   REPEAT GEN_TAC THEN REWRITE_TAC[checkDeclsPure_go] THEN
-   SUM_CASES_TAC `checkDecl mode env h` THEN
-   REWRITE_TAC[sum_bind; distinctness "sum"] THEN
-   ASM_MESON_TAC[CHECKDECL_PRESERVES]]);;
-
-let CHECKDECLSPURE_SOUND = prove
- (`!S mode pins ds env.
-     SetTheory S /\ checkDeclsPure mode pins ds = INR env
-     ==> EnvModel S env`,
-  REWRITE_TAC[checkDeclsPure] THEN
-  MESON_TAC[ENVMODEL_EMPTY; CHECKDECLSPURE_GO_PRESERVES]);;
+     if is_sort_expr (pin_div pins) /\ is_sort_expr (pin_mod pins)
+     then sum_bind (installAll mode ds Env_empty)
+            (\p. if checkPendingList defaultFuel mode (SND p) = NONE then INR (FST p)
+                 else INL ErrUnsupported)
+     else INL ErrUnsupported`;;
 
 (* Equivalence between installAll and InstallRun *)
+let INSTALLALL_IMP_INSTALLRUN = prove
+ (`!ds mode env envFinal pcs.
+     installAll mode ds env = INR (envFinal, pcs)
+     ==> InstallRun mode env ds envFinal pcs`,
+  LIST_INDUCT_TAC THENL
+  [REPEAT GEN_TAC THEN REWRITE_TAC[installAll; injectivity "sum"; PAIR_EQ] THEN
+   STRIP_TAC THEN FIRST_X_ASSUM (SUBST_ALL_TAC o SYM) THEN
+   FIRST_X_ASSUM (SUBST_ALL_TAC o SYM) THEN REWRITE_TAC[INSTALLRUN_RULES];
+   REPEAT GEN_TAC THEN REWRITE_TAC[installAll] THEN
+   SUM_CASES_TAC `installDeclStep mode env h` THEN
+   REWRITE_TAC[sum_bind; distinctness "sum"] THEN
+   X_CHOOSE_THEN `env1:kenv` (X_CHOOSE_THEN `pc1:pending_check` SUBST_ALL_TAC)
+     (ISPEC `a:kenv#pending_check` PAIR_SURJECTIVE) THEN
+   REWRITE_TAC[FST; SND] THEN
+   SUM_CASES_TAC `installAll mode t env1` THEN
+   REWRITE_TAC[sum_bind; distinctness "sum"] THEN
+   X_CHOOSE_THEN `env2:kenv` (X_CHOOSE_THEN `pcs2:pending_check list` SUBST_ALL_TAC)
+     (ISPEC `a':kenv#(pending_check list)` PAIR_SURJECTIVE) THEN
+   REWRITE_TAC[FST; SND; injectivity "sum"; PAIR_EQ] THEN
+   STRIP_TAC THEN FIRST_X_ASSUM (SUBST_ALL_TAC o SYM) THEN
+   FIRST_X_ASSUM (SUBST_ALL_TAC o SYM) THEN
+   MATCH_MP_TAC (CONJUNCT2 INSTALLRUN_RULES) THEN
+   EXISTS_TAC `env1:kenv` THEN ASM_REWRITE_TAC[] THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]]);;
+
+let INSTALLRUN_IMP_INSTALLALL = prove
+ (`!mode env ds envFinal pcs.
+     InstallRun mode env ds envFinal pcs
+     ==> installAll mode ds env = INR (envFinal, pcs)`,
+  MATCH_MP_TAC INSTALLRUN_INDUCT THEN CONJ_TAC THENL
+  [REWRITE_TAC[installAll];
+   REPEAT GEN_TAC THEN STRIP_TAC THEN
+   ASM_REWRITE_TAC[installAll; sum_bind; FST; SND]]);;
+
 let INSTALLALL_INSTALLRUN = prove
  (`!ds mode env envFinal pcs.
      installAll mode ds env = INR (envFinal, pcs) <=>
      InstallRun mode env ds envFinal pcs`,
-  LIST_INDUCT_TAC THENL
-  [REPEAT GEN_TAC THEN REWRITE_TAC[installAll] THEN
-   ONCE_REWRITE_TAC[INSTALLRUN_CASES] THEN
-   REWRITE_TAC[distinctness "list"; injectivity "sum"; PAIR_EQ] THEN
-   MESON_TAC[];
-   REPEAT GEN_TAC THEN REWRITE_TAC[installAll] THEN
-   ONCE_REWRITE_TAC[INSTALLRUN_CASES] THEN
-   REWRITE_TAC[distinctness "list"; injectivity "list"] THEN
-   SUM_CASES_TAC `installDeclStep mode env h` THEN
-   REWRITE_TAC[sum_bind; distinctness "sum"] THENL
-   [ASM_MESON_TAC[distinctness "sum"];
-    X_CHOOSE_THEN `env1:kenv` (X_CHOOSE_THEN `pc1:pending_check` SUBST_ALL_TAC)
-      (ISPEC `a:kenv#pending_check` PAIR_SURJECTIVE) THEN
-    REWRITE_TAC[FST; SND] THEN
-    SUM_CASES_TAC `installAll mode t env1` THEN
-    REWRITE_TAC[sum_bind; distinctness "sum"] THENL
-    [ASM_MESON_TAC[distinctness "sum"; injectivity "sum"; PAIR_EQ];
-     X_CHOOSE_THEN `env2:kenv` (X_CHOOSE_THEN `pcs2:pending_check list` SUBST_ALL_TAC)
-       (ISPEC `a':kenv#(pending_check list)` PAIR_SURJECTIVE) THEN
-     REWRITE_TAC[FST; SND; injectivity "sum"; PAIR_EQ; injectivity "list"] THEN
-     ASM_MESON_TAC[injectivity "sum"; PAIR_EQ]]]]);;
+  MESON_TAC[INSTALLALL_IMP_INSTALLRUN; INSTALLRUN_IMP_INSTALLALL]);;
 
 let CHECKPENDINGLIST_GROUPCHECKED = prove
- (`!pcs mode.
-     checkPendingList mode pcs = NONE <=> GroupChecked mode pcs`,
+ (`!pcs fuel mode.
+     checkPendingList fuel mode pcs = NONE <=> GroupChecked fuel mode pcs`,
   REWRITE_TAC[GROUPCHECKED] THEN
   LIST_INDUCT_TAC THENL
-  [GEN_TAC THEN REWRITE_TAC[checkPendingList; MEM];
-   GEN_TAC THEN REWRITE_TAC[checkPendingList; MEM] THEN
+  [REPEAT GEN_TAC THEN REWRITE_TAC[checkPendingList; MEM];
+   REPEAT GEN_TAC THEN REWRITE_TAC[checkPendingList; MEM] THEN
    COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
    ASM_MESON_TAC[]]);;
 
 let CHECKDECLS_FULLYCHECKED = prove
  (`!mode pins ds env.
-     checkDecls mode pins ds = INR env <=> FullyChecked mode ds env`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[checkDecls; FULLYCHECKED; INSTALLEDENV] THEN
+     checkDecls mode pins ds = INR env <=> FullyChecked mode pins ds env`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[checkDecls; FULLYCHECKED; INSTALLEDENV;
+                                  GSYM INSTALLALL_INSTALLRUN;
+                                  GSYM CHECKPENDINGLIST_GROUPCHECKED] THEN
+  COND_CASES_TAC THEN ASM_REWRITE_TAC[distinctness "sum"] THEN
   SUM_CASES_TAC `installAll mode ds Env_empty` THEN
-  REWRITE_TAC[sum_bind; distinctness "sum"] THENL
-  [ASM_MESON_TAC[INSTALLALL_INSTALLRUN; distinctness "sum"];
-   X_CHOOSE_THEN `env1:kenv` (X_CHOOSE_THEN `pcs1:pending_check list` SUBST_ALL_TAC)
-     (ISPEC `a:kenv#(pending_check list)` PAIR_SURJECTIVE) THEN
-   REWRITE_TAC[FST; SND] THEN
-   COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"] THEN
-   ASM_MESON_TAC[INSTALLALL_INSTALLRUN; CHECKPENDINGLIST_GROUPCHECKED;
-                 injectivity "sum"; PAIR_EQ]]);;
+  REWRITE_TAC[sum_bind; distinctness "sum"; injectivity "sum"] THEN
+  X_CHOOSE_THEN `env1:kenv` (X_CHOOSE_THEN `pcs1:pending_check list` SUBST_ALL_TAC)
+    (ISPEC `a:kenv#(pending_check list)` PAIR_SURJECTIVE) THEN
+  REWRITE_TAC[FST; SND; PAIR_EQ] THEN
+  COND_CASES_TAC THEN ASM_REWRITE_TAC[distinctness "sum"; injectivity "sum"] THEN
+  ASM_MESON_TAC[]);;
 
 let INSTALLBASISKIND_PC = prove
  (`!bk env env' pc.
@@ -1524,6 +4772,27 @@ let INSTALLBASISKIND_PC = prove
   REPEAT GEN_TAC THEN REWRITE_TAC[installBasisKind; distinctness "sum"] THEN
   REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"; PAIR_EQ]) THEN
   MESON_TAC[]);;
+
+let INSTALLINDREST_PC = prove
+ (`!rest d env env1 env' pc.
+     installIndRest d env rest env1 = INR (env', pc)
+     ==> ?c. pc = PCTypeAndVal env c d env'`,
+  LIST_INDUCT_TAC THENL
+  [REPEAT GEN_TAC THEN REWRITE_TAC[installIndRest; injectivity "sum"; PAIR_EQ] THEN
+   MESON_TAC[];
+   REPEAT GEN_TAC THEN REWRITE_TAC[installIndRest] THEN
+   REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"; PAIR_EQ]) THEN
+   MESON_TAC[]]);;
+
+let INSTALLINDBLOCK_PC = prove
+ (`!blk d env env' pc.
+     installIndBlock d blk env = INR (env', pc)
+     ==> ?c. pc = PCTypeAndVal env c d env'`,
+  LIST_INDUCT_TAC THENL
+  [REWRITE_TAC[installIndBlock; distinctness "sum"];
+   REPEAT GEN_TAC THEN REWRITE_TAC[installIndBlock] THEN
+   REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"]) THEN
+   MESON_TAC[INSTALLINDREST_PC]]);;
 
 let INSTALLDECLBODY_PC = prove
  (`!d env env' pc.
@@ -1537,7 +4806,10 @@ let INSTALLDECLBODY_PC = prove
    MESON_TAC[];
    REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"; PAIR_EQ]) THEN
    MESON_TAC[];
-   MESON_TAC[INSTALLBASISKIND_PC]]);;
+   MESON_TAC[INSTALLBASISKIND_PC];
+   MESON_TAC[INSTALLINDBLOCK_PC];
+   REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"; PAIR_EQ]) THEN
+   MESON_TAC[]]);;
 
 let INSTALLSTEP_PC = prove
  (`!mode env d env' pc.
@@ -1550,16 +4822,17 @@ let INSTALLSTEP_PC = prove
 let INSTALLRUN_CHECKDECLSPURE = prove
  (`!mode env ds envFinal pcs.
      InstallRun mode env ds envFinal pcs
-     ==> GroupChecked mode pcs
-     ==> checkDeclsPure_go mode ds env = INR envFinal`,
+     ==> !fuel. GroupChecked fuel mode pcs
+         ==> checkDeclsPure_go fuel mode ds env = INR envFinal`,
   MATCH_MP_TAC INSTALLRUN_INDUCT THEN CONJ_TAC THENL
   [REWRITE_TAC[checkDeclsPure_go];
-   REPEAT GEN_TAC THEN STRIP_TAC THEN REWRITE_TAC[GROUPCHECKED; MEM] THEN
+   REPEAT GEN_TAC THEN STRIP_TAC THEN GEN_TAC THEN
+   REWRITE_TAC[GROUPCHECKED; MEM] THEN
    DISCH_TAC THEN REWRITE_TAC[checkDeclsPure_go] THEN
    MP_TAC (ISPECL [`mode:check_mode`; `env:kenv`; `d:kdeclaration`; `env':kenv`; `pc:pending_check`]
              INSTALLSTEP_PC) THEN
    ASM_REWRITE_TAC[] THEN DISCH_THEN (X_CHOOSE_TAC `c:kname`) THEN
-   SUBGOAL_THEN `checkPending mode pc = NONE` MP_TAC THENL
+   SUBGOAL_THEN `checkPending fuel mode pc = NONE` MP_TAC THENL
    [ASM_MESON_TAC[];
     ASM_REWRITE_TAC[checkPending] THEN
     COND_CASES_TAC THEN REWRITE_TAC[distinctness "option"] THEN
@@ -1572,7 +4845,8 @@ let CHECKDECLS_IMPLIES_CHECKDECLSPURE = prove
      checkDecls mode pins ds = INR env
      ==> checkDeclsPure mode pins ds = INR env`,
   REPEAT GEN_TAC THEN REWRITE_TAC[CHECKDECLS_FULLYCHECKED; FULLYCHECKED; INSTALLEDENV; checkDeclsPure] THEN
-  MESON_TAC[INSTALLRUN_CHECKDECLSPURE]);;
+  STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
+  ASM_MESON_TAC[INSTALLRUN_CHECKDECLSPURE]);;
 
 let CHECKDECLS_SOUND = prove
  (`!S mode pins ds env.
@@ -1624,9 +4898,12 @@ let NO_CONSTANT_OF_EMPTY = prove
     (CONJUNCTS_THEN2 (X_CHOOSE_TAC `cval:kname->(kname->num)->V`) STRIP_ASSUME_TAC)) THEN
   MP_TAC (ISPECL [`S:st_ops`; `env:kenv`; `cval:kname->(kname->num)->V`;
                   `c:constant_info`; `(\(n:kname). 0)`; `(\(i:num). st_empty S)`] EM_MEM) THEN
-  ASM_REWRITE_TAC[WELLDENOTED; DENOTES_CONST_INV] THEN
+  ASM_REWRITE_TAC[WellDenoted] THEN
   DISCH_THEN (CONJUNCTS_THEN2 (X_CHOOSE_THEN `ci:constant_info` STRIP_ASSUME_TAC) MP_TAC) THEN
-  ASM_REWRITE_TAC[] THEN
+  MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
+                  `(\(n:kname). 0)`; `(\(i:num). st_empty S)`; `emptyName`; `[]:klevel list`; `ci:constant_info`]
+            INTERP_ECONST_SOME) THEN
+  ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
   MP_TAC (ISPECL [`S:st_ops`; `env:kenv`; `cval:kname->(kname->num)->V`;
                   `ci:constant_info`; `Level_substFn (\n. 0) (cv_lparams (toConstantVal ci)) []`]
             EM_EMPTY_EMPTY) THEN
@@ -1681,6 +4958,34 @@ let INSTALLBASISKIND_PRESERVES_MEM = prove
   DISCH_THEN (CONJUNCTS_THEN2 (SUBST1_TAC o SYM o CONJUNCT1) ASSUME_TAC) THEN
   ASM_REWRITE_TAC[env_consts; MEM]);;
 
+let INSTALLINDREST_PRESERVES_MEM = prove
+ (`!rest d env env1 env' pc ci.
+     installIndRest d env rest env1 = INR (env', pc) /\
+     MEM ci (env_consts env1)
+     ==> MEM ci (env_consts env')`,
+  LIST_INDUCT_TAC THENL
+  [REPEAT GEN_TAC THEN REWRITE_TAC[installIndRest; injectivity "sum"; PAIR_EQ] THEN
+   MESON_TAC[];
+   REPEAT GEN_TAC THEN REWRITE_TAC[installIndRest] THEN
+   REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"; PAIR_EQ]) THEN
+   DISCH_THEN (CONJUNCTS_THEN2 (SUBST1_TAC o SYM o CONJUNCT1) ASSUME_TAC) THEN
+   ASM_REWRITE_TAC[env_consts; MEM]]);;
+
+let INSTALLINDBLOCK_PRESERVES_MEM = prove
+ (`!blk d env env' pc ci.
+     installIndBlock d blk env = INR (env', pc) /\
+     MEM ci (env_consts env)
+     ==> MEM ci (env_consts env')`,
+  LIST_INDUCT_TAC THENL
+  [REWRITE_TAC[installIndBlock; distinctness "sum"];
+   REPEAT GEN_TAC THEN REWRITE_TAC[installIndBlock] THEN
+   REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"]) THEN
+   STRIP_TAC THEN MATCH_MP_TAC INSTALLINDREST_PRESERVES_MEM THEN
+   MAP_EVERY EXISTS_TAC
+     [`t:constant_info list`; `d:kdeclaration`; `env:kenv`;
+      `MK_env (CONS h (env_consts env)) (env_tables env)`; `pc:pending_check`] THEN
+   ASM_REWRITE_TAC[env_consts; MEM]]);;
+
 let INSTALLDECLBODY_PRESERVES_MEM = prove
  (`!d env env' pc ci.
      installDeclBody d env = INR (env', pc) /\
@@ -1697,7 +5002,11 @@ let INSTALLDECLBODY_PRESERVES_MEM = prove
    REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"; PAIR_EQ]) THEN
    DISCH_THEN (CONJUNCTS_THEN2 (SUBST1_TAC o SYM o CONJUNCT1) ASSUME_TAC) THEN
    ASM_REWRITE_TAC[env_consts; MEM];
-   MESON_TAC[INSTALLBASISKIND_PRESERVES_MEM]]);;
+   MESON_TAC[INSTALLBASISKIND_PRESERVES_MEM];
+   MESON_TAC[INSTALLINDBLOCK_PRESERVES_MEM];
+   REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"; PAIR_EQ]) THEN
+   DISCH_THEN (CONJUNCTS_THEN2 (SUBST1_TAC o SYM o CONJUNCT1) ASSUME_TAC) THEN
+   ASM_REWRITE_TAC[env_consts; MEM]]);;
 
 let INSTALLSTEP_PRESERVES_MEM = prove
  (`!mode env d env' pc ci.
@@ -1763,39 +5072,490 @@ let NO_FALSE_THEOREM_ACCEPTED = prove
             NO_PROOF_OF_FALSE_CACHED) THEN
   ASM_REWRITE_TAC[toConstantVal; cv_type]);;
 
+
 (* ------------------------------------------------------------------------- *)
-(* 10. Frontend Pipeline (`builtinPreludeE`, `parseChunks`, `preparePrelude`) *)
+(* 10. Direct-to-Expr NDJSON Export Parser & `jsonWithTheoremFalse` Template *)
 (*     and Main Result 2: `NO_FALSE_DECLARATION`                             *)
-(*     Ported from ConLeche/MainTheorem.lean:L113 & Challenge.lean:L221      *)
+(*     Ported from ConLeche/Frontend/ExportC.lean, Prepare.lean,             *)
+(*     Accepts.lean, Verify/Frontend/FalseLines.lean, ApplyLine.lean,        *)
+(*     FileFalse.lean, MainTheorem.lean:L113 & Challenge.lean:L221           *)
 (* ------------------------------------------------------------------------- *)
 
 let builtinPreludeDecls = new_definition
   `builtinPreludeDecls =
-     [DeclBasis BasisFalse; DeclBasis BasisEmpty; DeclBasis BasisEq]`;;
+     [DeclBasis BasisFalse; DeclBasis BasisEmpty; DeclBasis BasisEq;
+      DeclBasis BasisNat; DeclBasis BasisQuot]`;;
 
 let builtinPreludeE = new_definition
   `builtinPreludeE : kernel_error + (kdeclaration list # nat_op_pin_set) =
      INR (builtinPreludeDecls, MK_pin_set 0 (ESort LZero) (ESort LZero))`;;
 
-let decodeChunkTail = new_recursive_definition list_RECURSION
-  `(decodeChunkTail ([] : num list) = INL ErrParseError) /\
-   (!id tl. decodeChunkTail (CONS id tl) =
-      INR [DeclThm (MK_constant_val (NStr NAnon (1000 + id)) [] (EConst falseName []))
-             (ESort LZero)])`;;
+(* Exact UTF-8 / ASCII byte sequences of the lean4export JSON line templates *)
+let tpl_in = new_definition
+  `tpl_in = [123; 34; 105; 110; 34; 58]`;;
 
-let decodeByteChunk = new_recursive_definition list_RECURSION
-  `(decodeByteChunk ([] : num list) = INL ErrParseError) /\
-   (!tag rest. decodeByteChunk (CONS tag rest) =
-      if tag = 1 then decodeChunkTail rest
-      else if tag = 0 then INR []
-      else INL ErrParseError)`;;
+let tpl_strPre0 = new_definition
+  `tpl_strPre0 =
+     [44; 34; 115; 116; 114; 34; 58; 123; 34; 112; 114; 101; 34; 58; 48; 44;
+      34; 115; 116; 114; 34; 58; 34]`;;
 
-let parseChunks = new_recursive_definition list_RECURSION
-  `(parseChunks ([] : (num list) list) = INR ([] : kdeclaration list)) /\
-   (!c rest. parseChunks (CONS c rest) =
-      sum_bind (decodeByteChunk c)
-        (\ds1. sum_bind (parseChunks rest)
-                 (\ds2. INR (APPEND ds1 ds2))))`;;
+let tpl_quoteClose = new_definition
+  `tpl_quoteClose = [34; 125; 125]`;;
+
+let tpl_FalseClose = new_definition
+  `tpl_FalseClose = [97; 108; 115; 101; 34; 125; 125]`;;
+
+let tpl_strFalse = new_definition
+  `tpl_strFalse = APPEND tpl_strPre0 (CONS 70 tpl_FalseClose)`;;
+
+let tpl_ie = new_definition
+  `tpl_ie = [123; 34; 105; 101; 34; 58]`;;
+
+let tpl_constName = new_definition
+  `tpl_constName =
+     [44; 34; 99; 111; 110; 115; 116; 34; 58; 123; 34; 110; 97; 109; 101; 34; 58]`;;
+
+let tpl_usNil = new_definition
+  `tpl_usNil = [44; 34; 117; 115; 34; 58; 91; 93; 125; 125]`;;
+
+let tpl_thmAll = new_definition
+  `tpl_thmAll =
+     [123; 34; 116; 104; 109; 34; 58; 123; 34; 97; 108; 108; 34; 58; 91]`;;
+
+let tpl_lpsName = new_definition
+  `tpl_lpsName =
+     [93; 44; 34; 108; 101; 118; 101; 108; 80; 97; 114; 97; 109; 115; 34; 58;
+      91; 93; 44; 34; 110; 97; 109; 101; 34; 58]`;;
+
+let tpl_type = new_definition
+  `tpl_type = [44; 34; 116; 121; 112; 101; 34; 58]`;;
+
+let tpl_value = new_definition
+  `tpl_value = [44; 34; 118; 97; 108; 117; 101; 34; 58]`;;
+
+let tpl_close = new_definition
+  `tpl_close = [125; 125]`;;
+
+(* The four lean4export JSON template lines of ConLeche/Accepts.lean *)
+let line_nameFalse = new_definition
+  `line_nameFalse (i : num) =
+     APPEND tpl_in (CONS (48 + i) tpl_strFalse)`;;
+
+let line_constFalse = new_definition
+  `line_constFalse (j : num) (i : num) =
+     APPEND tpl_ie (CONS (48 + j) (APPEND tpl_constName (CONS (48 + i) tpl_usNil)))`;;
+
+let line_nameThm = new_definition
+  `line_nameThm (k : num) (nameId : num) =
+     APPEND tpl_in (CONS (48 + k) (APPEND tpl_strPre0 (CONS (48 + nameId) tpl_quoteClose)))`;;
+
+let line_thm = new_definition
+  `line_thm (k : num) (j : num) (v : num) =
+     APPEND tpl_thmAll
+       (CONS (48 + k)
+         (APPEND tpl_lpsName
+           (CONS (48 + k)
+             (APPEND tpl_type
+               (CONS (48 + j)
+                 (APPEND tpl_value
+                   (CONS (48 + v) tpl_close)))))))`;;
+
+(* Byte-prefix matcher for JSON line scanning *)
+let stripPrefix_head = new_recursive_definition list_RECURSION
+  `(!x:num. !rest. stripPrefix_head ([] : num list) x rest = (NONE : (num list) option)) /\
+   (!y bs' x rest.
+      stripPrefix_head (CONS y bs') x rest =
+      if x = y then rest bs' else NONE)`;;
+
+let stripPrefix = new_recursive_definition list_RECURSION
+  `(!bs:num list. stripPrefix ([] : num list) bs = SOME bs) /\
+   (!x pfx' bs. stripPrefix (CONS x pfx') bs = stripPrefix_head bs x (stripPrefix pfx'))`;;
+
+let STRIPPREFIX_APPEND = prove
+ (`!pfx rest. stripPrefix pfx (APPEND pfx rest) = SOME rest`,
+  LIST_INDUCT_TAC THEN ASM_REWRITE_TAC[stripPrefix; stripPrefix_head; APPEND]);;
+
+let opt_head_tl = new_recursive_definition list_RECURSION
+  `(opt_head_tl ([] : num list) = (NONE : (num # (num list)) option)) /\
+   (!b rest. opt_head_tl (CONS b rest) = SOME (b, rest))`;;
+
+let stripPrefixByte = new_definition
+  `stripPrefixByte pfx bs =
+     if is_some (stripPrefix pfx bs)
+     then opt_head_tl (dest_some (stripPrefix pfx bs))
+     else NONE`;;
+
+let STRIPPREFIXBYTE_APPEND = prove
+ (`!pfx b rest.
+     stripPrefixByte pfx (APPEND pfx (CONS b rest)) = SOME (b, rest)`,
+  REWRITE_TAC[stripPrefixByte; STRIPPREFIX_APPEND; is_some; dest_some; opt_head_tl]);;
+
+let ADD_SUB_SAME_LEFT = prove
+ (`!m n. (m + n) - m = n`,
+  INDUCT_TAC THEN ASM_REWRITE_TAC[ADD_CLAUSES; SUB_0; SUB_SUC]);;
+
+(* Scanned syntax record for a lean4export JSON line (LineRec in ExportC.lean) *)
+let line_rec_INDUCT, line_rec_RECURSION = define_type
+  "line_rec = LRNameStr num num num
+            | LRExprConst num num (num list)
+            | LRExprSort num num
+            | LRDeclThm num num num
+            | LRBlank";;
+
+let scanLine = new_definition
+  `scanLine (line : num list) : kernel_error + line_rec =
+     if is_some (stripPrefixByte tpl_in line) then
+       let bi = FST (dest_some (stripPrefixByte tpl_in line)) in
+       let rest1 = SND (dest_some (stripPrefixByte tpl_in line)) in
+       if is_some (stripPrefixByte tpl_strPre0 rest1) then
+         let b0 = FST (dest_some (stripPrefixByte tpl_strPre0 rest1)) in
+         let rest2 = SND (dest_some (stripPrefixByte tpl_strPre0 rest1)) in
+         if rest2 = tpl_quoteClose then
+           INR (LRNameStr (bi - 48) 0 (b0 - 48))
+         else if rest2 = tpl_FalseClose /\ b0 = 70 then
+           INR (LRNameStr (bi - 48) 0 1)
+         else INL ErrParseError
+       else INL ErrParseError
+     else if is_some (stripPrefixByte tpl_ie line) then
+       let bj = FST (dest_some (stripPrefixByte tpl_ie line)) in
+       let rest1 = SND (dest_some (stripPrefixByte tpl_ie line)) in
+       if is_some (stripPrefixByte tpl_constName rest1) then
+         let bi = FST (dest_some (stripPrefixByte tpl_constName rest1)) in
+         let rest2 = SND (dest_some (stripPrefixByte tpl_constName rest1)) in
+         if rest2 = tpl_usNil then
+           INR (LRExprConst (bj - 48) (bi - 48) [])
+         else INL ErrParseError
+       else INL ErrParseError
+     else if is_some (stripPrefixByte tpl_thmAll line) then
+       let bk1 = FST (dest_some (stripPrefixByte tpl_thmAll line)) in
+       let rest1 = SND (dest_some (stripPrefixByte tpl_thmAll line)) in
+       if is_some (stripPrefixByte tpl_lpsName rest1) then
+         let bk2 = FST (dest_some (stripPrefixByte tpl_lpsName rest1)) in
+         let rest2 = SND (dest_some (stripPrefixByte tpl_lpsName rest1)) in
+         if bk1 = bk2 /\ is_some (stripPrefixByte tpl_type rest2) then
+           let bj = FST (dest_some (stripPrefixByte tpl_type rest2)) in
+           let rest3 = SND (dest_some (stripPrefixByte tpl_type rest2)) in
+           if is_some (stripPrefixByte tpl_value rest3) then
+             let bv = FST (dest_some (stripPrefixByte tpl_value rest3)) in
+             let rest4 = SND (dest_some (stripPrefixByte tpl_value rest3)) in
+             if rest4 = tpl_close then
+               INR (LRDeclThm (bk1 - 48) (bj - 48) (bv - 48))
+             else INL ErrParseError
+           else INL ErrParseError
+         else INL ErrParseError
+       else INL ErrParseError
+     else if line = [] then INR LRBlank
+     else INL ErrParseError`;;
+
+let TPL_FALSECLOSE_NE_QUOTECLOSE = prove
+ (`~(tpl_FalseClose = tpl_quoteClose)`,
+  REWRITE_TAC[tpl_FalseClose; tpl_quoteClose; injectivity "list"; ARITH_EQ]);;
+
+let STRIPPREFIXBYTE_IN_IE_NONE = prove
+ (`!rest. stripPrefixByte tpl_in (APPEND tpl_ie rest) = NONE`,
+  REWRITE_TAC[stripPrefixByte; tpl_in; tpl_ie; APPEND;
+              stripPrefix; stripPrefix_head; ARITH_EQ; is_some]);;
+
+let STRIPPREFIXBYTE_IN_THMALL_NONE = prove
+ (`!rest. stripPrefixByte tpl_in (APPEND tpl_thmAll rest) = NONE`,
+  REWRITE_TAC[stripPrefixByte; tpl_in; tpl_thmAll; APPEND;
+              stripPrefix; stripPrefix_head; ARITH_EQ; is_some]);;
+
+let STRIPPREFIXBYTE_IE_THMALL_NONE = prove
+ (`!rest. stripPrefixByte tpl_ie (APPEND tpl_thmAll rest) = NONE`,
+  REWRITE_TAC[stripPrefixByte; tpl_ie; tpl_thmAll; APPEND;
+              stripPrefix; stripPrefix_head; ARITH_EQ; is_some]);;
+
+let SCANLINE_NAMEFALSE = prove
+ (`!i. scanLine (line_nameFalse i) = INR (LRNameStr i 0 1)`,
+  GEN_TAC THEN
+  REWRITE_TAC[line_nameFalse; tpl_strFalse; scanLine; STRIPPREFIXBYTE_APPEND;
+              is_some; dest_some; FST; SND; LET_DEF; LET_END_DEF;
+              TPL_FALSECLOSE_NE_QUOTECLOSE; ADD_SUB_SAME_LEFT]);;
+
+let SCANLINE_NAMETHM = prove
+ (`!k nameId. scanLine (line_nameThm k nameId) = INR (LRNameStr k 0 nameId)`,
+  REPEAT GEN_TAC THEN
+  REWRITE_TAC[line_nameThm; scanLine; STRIPPREFIXBYTE_APPEND;
+              is_some; dest_some; FST; SND; LET_DEF; LET_END_DEF;
+              ADD_SUB_SAME_LEFT]);;
+
+let SCANLINE_CONSTFALSE = prove
+ (`!j i. scanLine (line_constFalse j i) = INR (LRExprConst j i [])`,
+  REPEAT GEN_TAC THEN
+  REWRITE_TAC[line_constFalse; scanLine; STRIPPREFIXBYTE_IN_IE_NONE;
+              STRIPPREFIXBYTE_APPEND; is_some; dest_some; FST; SND;
+              LET_DEF; LET_END_DEF; ADD_SUB_SAME_LEFT]);;
+
+let SCANLINE_THM = prove
+ (`!k j v. scanLine (line_thm k j v) = INR (LRDeclThm k j v)`,
+  REPEAT GEN_TAC THEN
+  REWRITE_TAC[line_thm; scanLine; STRIPPREFIXBYTE_IN_THMALL_NONE;
+              STRIPPREFIXBYTE_IE_THMALL_NONE; STRIPPREFIXBYTE_APPEND;
+              is_some; dest_some; FST; SND; LET_DEF; LET_END_DEF;
+              ADD_SUB_SAME_LEFT]);;
+
+(* Direct parse state StateD with single-assignment index tables *)
+let table_get = new_recursive_definition list_RECURSION
+  `(!idx:num. table_get ([] : (num # 'a) list) idx = (NONE : 'a option)) /\
+   (!p rest idx.
+      table_get (CONS p rest) idx =
+      if FST p = idx then SOME (SND p) else table_get rest idx)`;;
+
+let table_bound = new_definition
+  `table_bound (tbl : (num # 'a) list) (idx : num) <=> is_some (table_get tbl idx)`;;
+
+let TABLE_GET_INSERT_SAME = prove
+ (`!tbl idx (v:'a). table_get (CONS (idx, v) tbl) idx = SOME v`,
+  REWRITE_TAC[table_get; FST; SND]);;
+
+let TABLE_GET_INSERT_KEEP = prove
+ (`!tbl idx i (v:'a) (w:'a).
+     ~(table_bound tbl idx) /\ table_get tbl i = SOME w
+     ==> table_get (CONS (idx, v) tbl) i = SOME w`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[table_bound; table_get; FST; SND] THEN
+  STRIP_TAC THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
+  FIRST_X_ASSUM SUBST_ALL_TAC THEN
+  UNDISCH_TAC `~(is_some (table_get tbl (i:num) : 'a option))` THEN
+  ASM_REWRITE_TAC[is_some]);;
+
+let state_d_INDUCT, state_d_RECURSION = define_type
+  "state_d = MK_state_d ((num # kname) list)
+                        ((num # klevel) list)
+                        ((num # kexpr) list)
+                        (kdeclaration list)";;
+
+let st_names = new_recursive_definition state_d_RECURSION
+  `!ns ls es ds. st_names (MK_state_d ns ls es ds) = ns`;;
+let st_levels = new_recursive_definition state_d_RECURSION
+  `!ns ls es ds. st_levels (MK_state_d ns ls es ds) = ls`;;
+let st_exprs = new_recursive_definition state_d_RECURSION
+  `!ns ls es ds. st_exprs (MK_state_d ns ls es ds) = es`;;
+let st_decls = new_recursive_definition state_d_RECURSION
+  `!ns ls es ds. st_decls (MK_state_d ns ls es ds) = ds`;;
+
+let STATED_INIT = new_definition
+  `StateD_init = MK_state_d [(0, NAnon)] [(0, LZero)] [] []`;;
+
+let applyLine = new_recursive_definition line_rec_RECURSION
+  `(!st i pre s.
+      applyLine (LRNameStr i pre s) (st : state_d) : kernel_error + state_d =
+      if table_bound (st_names st) i then INL ErrParseError
+      else if is_some (table_get (st_names st) pre) then
+        INR (MK_state_d
+              (CONS (i, NStr (dest_some (table_get (st_names st) pre)) s) (st_names st))
+              (st_levels st) (st_exprs st) (st_decls st))
+      else INL ErrParseError) /\
+   (!st j i us.
+      applyLine (LRExprConst j i us) st =
+      if table_bound (st_exprs st) j then INL ErrParseError
+      else if is_some (table_get (st_names st) i) /\ us = [] then
+        INR (MK_state_d (st_names st) (st_levels st)
+              (CONS (j, EConst (dest_some (table_get (st_names st) i)) []) (st_exprs st))
+              (st_decls st))
+      else INL ErrParseError) /\
+   (!st j u.
+      applyLine (LRExprSort j u) st =
+      if table_bound (st_exprs st) j then INL ErrParseError
+      else if is_some (table_get (st_levels st) u) then
+        INR (MK_state_d (st_names st) (st_levels st)
+              (CONS (j, ESort (dest_some (table_get (st_levels st) u))) (st_exprs st))
+              (st_decls st))
+      else INL ErrParseError) /\
+   (!st k j v.
+      applyLine (LRDeclThm k j v) st =
+      if is_some (table_get (st_names st) k) /\
+         is_some (table_get (st_exprs st) j) /\
+         is_some (table_get (st_exprs st) v) then
+        INR (MK_state_d (st_names st) (st_levels st) (st_exprs st)
+              (APPEND (st_decls st)
+                [DeclThm (MK_constant_val (dest_some (table_get (st_names st) k)) []
+                           (dest_some (table_get (st_exprs st) j)))
+                         (dest_some (table_get (st_exprs st) v))]))
+      else INL ErrParseError) /\
+   (!st. applyLine LRBlank st = INR st)`;;
+
+(* Monotonicity invariant Keeps across applyLine and parseLines *)
+let KEEPS_DEF = new_definition
+  `Keeps (st : state_d) (st' : state_d) <=>
+     (!i n. table_get (st_names st) i = SOME n ==> table_get (st_names st') i = SOME n) /\
+     (!j e. table_get (st_exprs st) j = SOME e ==> table_get (st_exprs st') j = SOME e) /\
+     (!d. MEM d (st_decls st) ==> MEM d (st_decls st'))`;;
+
+let KEEPS_REFL = prove
+ (`!st. Keeps st st`,
+  REWRITE_TAC[KEEPS_DEF]);;
+
+let KEEPS_TRANS = prove
+ (`!st1 st2 st3. Keeps st1 st2 /\ Keeps st2 st3 ==> Keeps st1 st3`,
+  REWRITE_TAC[KEEPS_DEF] THEN MESON_TAC[]);;
+
+let APPLYLINE_KEEPS = prove
+ (`!lr st st'.
+     applyLine lr st = INR st' ==> Keeps st st'`,
+  MATCH_MP_TAC line_rec_INDUCT THEN REPEAT CONJ_TAC THEN
+  REWRITE_TAC[applyLine] THEN REPEAT GEN_TAC THEN
+  REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"]) THEN
+  REWRITE_TAC[distinctness "sum"; injectivity "sum"] THEN
+  DISCH_THEN (SUBST1_TAC o SYM) THEN
+  REWRITE_TAC[KEEPS_DEF; st_names; st_exprs; st_decls; MEM_APPEND] THEN
+  REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
+  MATCH_MP_TAC TABLE_GET_INSERT_KEEP THEN ASM_REWRITE_TAC[]);;
+
+let APPLYLINE_NAMEFALSE = prove
+ (`!st st' i.
+     table_get (st_names st) 0 = SOME NAnon /\
+     applyLine (LRNameStr i 0 1) st = INR st'
+     ==> table_get (st_names st') i = SOME falseName`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[applyLine] THEN
+  REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"]) THEN
+  STRIP_TAC THEN FIRST_X_ASSUM (SUBST1_TAC o SYM) THEN
+  ASM_REWRITE_TAC[st_names; dest_some; GSYM falseName; TABLE_GET_INSERT_SAME]);;
+
+let APPLYLINE_CONSTFALSE = prove
+ (`!st st' j i.
+     table_get (st_names st) i = SOME falseName /\
+     applyLine (LRExprConst j i []) st = INR st'
+     ==> table_get (st_exprs st') j = SOME (EConst falseName [])`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[applyLine] THEN
+  REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"]) THEN
+  STRIP_TAC THEN FIRST_X_ASSUM (SUBST1_TAC o SYM) THEN
+  ASM_REWRITE_TAC[st_exprs; dest_some; TABLE_GET_INSERT_SAME]);;
+
+let APPLYLINE_THMFALSE = prove
+ (`!st st' k j v.
+     table_get (st_exprs st) j = SOME (EConst falseName []) /\
+     applyLine (LRDeclThm k j v) st = INR st'
+     ==> ?n vl. MEM (DeclThm (MK_constant_val n [] (EConst falseName [])) vl) (st_decls st')`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[applyLine] THEN
+  REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"]) THEN
+  STRIP_TAC THEN FIRST_X_ASSUM (SUBST1_TAC o SYM) THEN
+  ASM_REWRITE_TAC[st_decls; dest_some; MEM_APPEND; MEM] THEN
+  MESON_TAC[]);;
+
+let parseLines = new_recursive_definition list_RECURSION
+  `(!st. parseLines ([] : (num list) list) (st : state_d) : kernel_error + state_d = INR st) /\
+   (!line rest st.
+      parseLines (CONS line rest) st =
+      sum_bind (scanLine line)
+        (\lr. sum_bind (applyLine lr st) (parseLines rest)))`;;
+
+let PARSELINES_KEEPS = prove
+ (`!lines st st'.
+     parseLines lines st = INR st' ==> Keeps st st'`,
+  LIST_INDUCT_TAC THENL
+  [REPEAT GEN_TAC THEN REWRITE_TAC[parseLines; injectivity "sum"] THEN
+   DISCH_THEN (SUBST1_TAC o SYM) THEN REWRITE_TAC[KEEPS_REFL];
+   REPEAT GEN_TAC THEN REWRITE_TAC[parseLines] THEN
+   SUM_CASES_TAC `scanLine h` THEN REWRITE_TAC[sum_bind; distinctness "sum"] THEN
+   SUM_CASES_TAC `applyLine a st` THEN REWRITE_TAC[sum_bind; distinctness "sum"] THEN
+   ASM_MESON_TAC[APPLYLINE_KEEPS; KEEPS_TRANS]]);;
+
+let PARSELINES_APPEND = prove
+ (`!ls1 ls2 st stFinal.
+     parseLines (APPEND ls1 ls2) st = INR stFinal
+     ==> ?stMid. parseLines ls1 st = INR stMid /\ parseLines ls2 stMid = INR stFinal`,
+  LIST_INDUCT_TAC THENL
+  [REPEAT GEN_TAC THEN REWRITE_TAC[APPEND; parseLines] THEN MESON_TAC[];
+   REPEAT GEN_TAC THEN REWRITE_TAC[APPEND; parseLines] THEN
+   SUM_CASES_TAC `scanLine h` THEN REWRITE_TAC[sum_bind; distinctness "sum"] THEN
+   SUM_CASES_TAC `applyLine a st` THEN REWRITE_TAC[sum_bind; distinctness "sum"] THEN
+   ASM_MESON_TAC[]]);;
+
+let PARSELINES_CONS_STEP = prove
+ (`!line rest st stFinal lr.
+     scanLine line = INR lr /\
+     parseLines (CONS line rest) st = INR stFinal
+     ==> ?st'. applyLine lr st = INR st' /\ parseLines rest st' = INR stFinal`,
+  REPEAT GEN_TAC THEN DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
+  ASM_REWRITE_TAC[parseLines; sum_bind] THEN
+  SUM_CASES_TAC `applyLine lr st` THEN REWRITE_TAC[sum_bind; distinctness "sum"] THEN
+  MESON_TAC[]);;
+
+(* Newline splitting over concatenated byte chunks *)
+let concatBytes = new_recursive_definition list_RECURSION
+  `(concatBytes ([] : (num list) list) = ([] : num list)) /\
+   (!c rest. concatBytes (CONS c rest) = APPEND c (concatBytes rest))`;;
+
+let splitLines_go = new_recursive_definition list_RECURSION
+  `(!cur. splitLines_go ([] : num list) (cur : num list) = [cur]) /\
+   (!b rest cur.
+      splitLines_go (CONS b rest) cur =
+      if b = 10 then CONS cur (splitLines_go rest [])
+      else splitLines_go rest (APPEND cur [b]))`;;
+
+let splitLines = new_definition
+  `splitLines bs = splitLines_go bs []`;;
+
+let noNewline = new_recursive_definition list_RECURSION
+  `(noNewline ([] : num list) <=> T) /\
+   (!b rest. noNewline (CONS b rest) <=> ~(b = 10) /\ noNewline rest)`;;
+
+let allNoNewline = new_recursive_definition list_RECURSION
+  `(allNoNewline ([] : (num list) list) <=> T) /\
+   (!l rest. allNoNewline (CONS l rest) <=> noNewline l /\ allNoNewline rest)`;;
+
+let SPLITLINES_GO_LINE = prove
+ (`!l cur rest.
+     noNewline l
+     ==> splitLines_go (APPEND l (CONS 10 rest)) cur =
+         CONS (APPEND cur l) (splitLines rest)`,
+  LIST_INDUCT_TAC THENL
+  [REPEAT GEN_TAC THEN REWRITE_TAC[noNewline; APPEND; APPEND_NIL; splitLines_go; splitLines];
+   REPEAT GEN_TAC THEN REWRITE_TAC[noNewline; APPEND; splitLines_go] THEN
+   STRIP_TAC THEN ASM_SIMP_TAC[GSYM APPEND_ASSOC; APPEND]]);;
+
+let SPLITLINES_LINE = prove
+ (`!l rest.
+     noNewline l
+     ==> splitLines (APPEND l (CONS 10 rest)) = CONS l (splitLines rest)`,
+  REPEAT STRIP_TAC THEN REWRITE_TAC[splitLines] THEN
+  MP_TAC (ISPECL [`l:num list`; `[]:num list`; `rest:num list`] SPLITLINES_GO_LINE) THEN
+  ASM_REWRITE_TAC[APPEND; splitLines]);;
+
+let joinLines = new_recursive_definition list_RECURSION
+  `(!tail. joinLines ([] : (num list) list) (tail : num list) = tail) /\
+   (!l rest tail.
+      joinLines (CONS l rest) tail =
+      APPEND l (CONS 10 (joinLines rest tail)))`;;
+
+let SPLITLINES_JOINLINES = prove
+ (`!ls tail.
+     allNoNewline ls
+     ==> splitLines (joinLines ls tail) = APPEND ls (splitLines tail)`,
+  LIST_INDUCT_TAC THENL
+  [REWRITE_TAC[joinLines; APPEND];
+   REPEAT GEN_TAC THEN REWRITE_TAC[allNoNewline; joinLines; APPEND] THEN
+   STRIP_TAC THEN ASM_SIMP_TAC[SPLITLINES_LINE]]);;
+
+let NONEWLINE_APPEND = prove
+ (`!l1 l2. noNewline (APPEND l1 l2) <=> noNewline l1 /\ noNewline l2`,
+  LIST_INDUCT_TAC THEN ASM_REWRITE_TAC[APPEND; noNewline; CONJ_ACI]);;
+
+let NOT_48_ADD_EQ_10 = prove
+ (`!n. ~(48 + n = 10)`,
+  GEN_TAC THEN DISCH_TAC THEN
+  SUBGOAL_THEN `(48 + n) - 48 = 10 - 48` MP_TAC THENL
+  [ASM_REWRITE_TAC[];
+   REWRITE_TAC[ADD_SUB_SAME_LEFT; ARITH] THEN
+   DISCH_THEN SUBST_ALL_TAC THEN
+   UNDISCH_TAC `48 + 0 = 10` THEN REWRITE_TAC[ARITH]]);;
+
+let NONEWLINE_TEMPLATES = prove
+ (`(!i. noNewline (line_nameFalse i)) /\
+   (!j i. noNewline (line_constFalse j i)) /\
+   (!k nameId. noNewline (line_nameThm k nameId)) /\
+   (!k j v. noNewline (line_thm k j v))`,
+  REWRITE_TAC[line_nameFalse; line_constFalse; line_nameThm; line_thm;
+              tpl_in; tpl_strFalse; tpl_strPre0; tpl_FalseClose; tpl_quoteClose;
+              tpl_ie; tpl_constName; tpl_usNil; tpl_thmAll; tpl_lpsName;
+              tpl_type; tpl_value; tpl_close;
+              NONEWLINE_APPEND; noNewline; NOT_48_ADD_EQ_10; ARITH_EQ]);;
+
+let parseChunks = new_definition
+  `parseChunks (chunks : (num list) list) : kernel_error + (kdeclaration list) =
+     sum_bind (parseLines (splitLines (concatBytes chunks)) StateD_init)
+       (\st. INR (st_decls st))`;;
 
 let preparePrelude = new_definition
   `preparePrelude (prelude : kdeclaration list) (ds : kdeclaration list) :
@@ -1810,39 +5570,125 @@ let MEM_PREPAREPRELUDE = prove
   DISCH_THEN (CONJUNCTS_THEN2 (SUBST1_TAC o SYM) MP_TAC) THEN
   REWRITE_TAC[MEM_APPEND]);;
 
-let isFalseThmChunk = new_definition
-  `isFalseThmChunk (c : num list) <=> ?id tl. c = CONS 1 (CONS id tl)`;;
-
 let jsonWithTheoremFalse = new_definition
   `jsonWithTheoremFalse (chunks : (num list) list) <=>
-     ?c. MEM c chunks /\ isFalseThmChunk c`;;
+     ?before between1 between2 between3 after i j k v nameId.
+       allNoNewline before /\
+       allNoNewline between1 /\
+       allNoNewline between2 /\
+       allNoNewline between3 /\
+       concatBytes chunks =
+         joinLines before
+           (APPEND (line_nameFalse i)
+             (CONS 10
+               (joinLines between1
+                 (APPEND (line_constFalse j i)
+                   (CONS 10
+                     (joinLines between2
+                       (APPEND (line_nameThm k nameId)
+                         (CONS 10
+                           (joinLines between3
+                             (APPEND (line_thm k j v)
+                               (CONS 10 after)))))))))))`;;
+
+let PARSELINES_TEMPLATE = prove
+ (`!before between1 between2 between3 after i j k v nameId st stFinal.
+     table_get (st_names st) 0 = SOME NAnon /\
+     parseLines
+       (APPEND before
+         (CONS (line_nameFalse i)
+           (APPEND between1
+             (CONS (line_constFalse j i)
+               (APPEND between2
+                 (CONS (line_nameThm k nameId)
+                   (APPEND between3
+                     (CONS (line_thm k j v) after))))))))
+       st = INR stFinal
+     ==> ?n vl. MEM (DeclThm (MK_constant_val n [] (EConst falseName [])) vl)
+                  (st_decls stFinal)`,
+  REPEAT GEN_TAC THEN DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
+  DISCH_THEN (MP_TAC o MATCH_MP PARSELINES_APPEND) THEN
+  DISCH_THEN (X_CHOOSE_THEN `st1:state_d` (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)) THEN
+  MP_TAC (ISPECL [`line_nameFalse i`;
+                  `APPEND between1 (CONS (line_constFalse j i) (APPEND between2 (CONS (line_nameThm k nameId) (APPEND between3 (CONS (line_thm k j v) after)))))`;
+                  `st1:state_d`; `stFinal:state_d`; `LRNameStr i 0 1`]
+            PARSELINES_CONS_STEP) THEN
+  REWRITE_TAC[SCANLINE_NAMEFALSE] THEN
+  DISCH_THEN (fun th -> DISCH_TAC THEN MP_TAC th) THEN ASM_REWRITE_TAC[] THEN
+  DISCH_THEN (X_CHOOSE_THEN `st2:state_d` (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)) THEN
+  DISCH_THEN (MP_TAC o MATCH_MP PARSELINES_APPEND) THEN
+  DISCH_THEN (X_CHOOSE_THEN `st3:state_d` (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)) THEN
+  MP_TAC (ISPECL [`line_constFalse j i`;
+                  `APPEND between2 (CONS (line_nameThm k nameId) (APPEND between3 (CONS (line_thm k j v) after)))`;
+                  `st3:state_d`; `stFinal:state_d`; `LRExprConst j i []`]
+            PARSELINES_CONS_STEP) THEN
+  REWRITE_TAC[SCANLINE_CONSTFALSE] THEN
+  DISCH_THEN (fun th -> DISCH_TAC THEN MP_TAC th) THEN ASM_REWRITE_TAC[] THEN
+  DISCH_THEN (X_CHOOSE_THEN `st4:state_d` (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)) THEN
+  DISCH_THEN (MP_TAC o MATCH_MP PARSELINES_APPEND) THEN
+  DISCH_THEN (X_CHOOSE_THEN `st5:state_d` (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)) THEN
+  MP_TAC (ISPECL [`line_nameThm k nameId`;
+                  `APPEND between3 (CONS (line_thm k j v) after)`;
+                  `st5:state_d`; `stFinal:state_d`; `LRNameStr k 0 nameId`]
+            PARSELINES_CONS_STEP) THEN
+  REWRITE_TAC[SCANLINE_NAMETHM] THEN
+  DISCH_THEN (fun th -> DISCH_TAC THEN MP_TAC th) THEN ASM_REWRITE_TAC[] THEN
+  DISCH_THEN (X_CHOOSE_THEN `st6:state_d` (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)) THEN
+  DISCH_THEN (MP_TAC o MATCH_MP PARSELINES_APPEND) THEN
+  DISCH_THEN (X_CHOOSE_THEN `st7:state_d` (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)) THEN
+  MP_TAC (ISPECL [`line_thm k j v`; `after:(num list) list`;
+                  `st7:state_d`; `stFinal:state_d`; `LRDeclThm k j v`]
+            PARSELINES_CONS_STEP) THEN
+  REWRITE_TAC[SCANLINE_THM] THEN
+  DISCH_THEN (fun th -> DISCH_TAC THEN MP_TAC th) THEN ASM_REWRITE_TAC[] THEN
+  DISCH_THEN (X_CHOOSE_THEN `st8:state_d` (CONJUNCTS_THEN2 ASSUME_TAC ASSUME_TAC)) THEN
+  SUBGOAL_THEN `table_get (st_names st1) 0 = SOME NAnon` ASSUME_TAC THENL
+  [ASM_MESON_TAC[PARSELINES_KEEPS; KEEPS_DEF];
+   SUBGOAL_THEN `table_get (st_names st2) i = SOME falseName` ASSUME_TAC THENL
+   [ASM_MESON_TAC[APPLYLINE_NAMEFALSE];
+    SUBGOAL_THEN `table_get (st_names st3) i = SOME falseName` ASSUME_TAC THENL
+    [ASM_MESON_TAC[PARSELINES_KEEPS; KEEPS_DEF];
+     SUBGOAL_THEN `table_get (st_exprs st4) j = SOME (EConst falseName [])` ASSUME_TAC THENL
+     [ASM_MESON_TAC[APPLYLINE_CONSTFALSE];
+      SUBGOAL_THEN `table_get (st_exprs st5) j = SOME (EConst falseName [])` ASSUME_TAC THENL
+      [ASM_MESON_TAC[PARSELINES_KEEPS; KEEPS_DEF];
+       SUBGOAL_THEN `table_get (st_exprs st6) j = SOME (EConst falseName [])` ASSUME_TAC THENL
+       [ASM_MESON_TAC[APPLYLINE_KEEPS; KEEPS_DEF];
+        SUBGOAL_THEN `table_get (st_exprs st7) j = SOME (EConst falseName [])` ASSUME_TAC THENL
+        [ASM_MESON_TAC[PARSELINES_KEEPS; KEEPS_DEF];
+         MP_TAC (ISPECL [`st7:state_d`; `st8:state_d`; `k:num`; `j:num`; `v:num`]
+                   APPLYLINE_THMFALSE) THEN
+         ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
+         MAP_EVERY EXISTS_TAC [`n:kname`; `vl:kexpr`] THEN
+         ASM_MESON_TAC[PARSELINES_KEEPS; KEEPS_DEF]]]]]]]]);;
 
 let PARSECHUNKS_JSONWITHTHEOREMFALSE = prove
  (`!chunks ds.
      jsonWithTheoremFalse chunks /\ parseChunks chunks = INR ds
      ==> ?n v. MEM (DeclThm (MK_constant_val n [] (EConst falseName [])) v) ds`,
-  LIST_INDUCT_TAC THENL
-  [REWRITE_TAC[jsonWithTheoremFalse; MEM];
-   GEN_TAC THEN REWRITE_TAC[jsonWithTheoremFalse; MEM; parseChunks] THEN
-   SUM_CASES_TAC `decodeByteChunk h` THEN
-   REWRITE_TAC[sum_bind; distinctness "sum"] THEN
-   SUM_CASES_TAC `parseChunks t` THEN
-   REWRITE_TAC[sum_bind; distinctness "sum"; injectivity "sum"] THEN
-   DISCH_THEN (CONJUNCTS_THEN2 (X_CHOOSE_THEN `c0:num list` STRIP_ASSUME_TAC)
-     (SUBST1_TAC o SYM)) THENL
-   [UNDISCH_TAC `isFalseThmChunk c0` THEN ASM_REWRITE_TAC[isFalseThmChunk] THEN
-    DISCH_THEN (X_CHOOSE_THEN `id:num` (X_CHOOSE_THEN `tl:num list` SUBST_ALL_TAC)) THEN
-    UNDISCH_TAC `decodeByteChunk (CONS 1 (CONS id tl)) = INR a` THEN
-    REWRITE_TAC[decodeByteChunk; ARITH_EQ; decodeChunkTail; injectivity "sum"] THEN
-    DISCH_THEN (SUBST1_TAC o SYM) THEN
-    EXISTS_TAC `NStr NAnon (1000 + id)` THEN EXISTS_TAC `ESort LZero` THEN
-    REWRITE_TAC[MEM_APPEND; MEM];
-    SUBGOAL_THEN `?n v. MEM (DeclThm (MK_constant_val n [] (EConst falseName [])) v) a'`
-      STRIP_ASSUME_TAC THENL
-    [FIRST_X_ASSUM MATCH_MP_TAC THEN REWRITE_TAC[jsonWithTheoremFalse] THEN
-     ASM_MESON_TAC[];
-     EXISTS_TAC `n:kname` THEN EXISTS_TAC `v:kexpr` THEN
-     ASM_REWRITE_TAC[MEM_APPEND]]]]);;
+  REPEAT GEN_TAC THEN REWRITE_TAC[jsonWithTheoremFalse; parseChunks] THEN
+  DISCH_THEN (CONJUNCTS_THEN2 STRIP_ASSUME_TAC MP_TAC) THEN
+  ASM_SIMP_TAC[SPLITLINES_JOINLINES; SPLITLINES_LINE; NONEWLINE_TEMPLATES] THEN
+  SUM_CASES_TAC
+    `parseLines
+       (APPEND before
+         (CONS (line_nameFalse i)
+           (APPEND between1
+             (CONS (line_constFalse j i)
+               (APPEND between2
+                 (CONS (line_nameThm k nameId)
+                   (APPEND between3
+                     (CONS (line_thm k j v) (splitLines after)))))))))
+       StateD_init` THEN
+  REWRITE_TAC[sum_bind; distinctness "sum"; injectivity "sum"] THEN
+  DISCH_THEN (SUBST1_TAC o SYM) THEN
+  MATCH_MP_TAC PARSELINES_TEMPLATE THEN
+  MAP_EVERY EXISTS_TAC
+    [`before:(num list) list`; `between1:(num list) list`;
+     `between2:(num list) list`; `between3:(num list) list`;
+     `splitLines after`; `i:num`; `j:num`; `k:num`; `v:num`; `nameId:num`;
+     `StateD_init`] THEN
+  ASM_REWRITE_TAC[STATED_INIT; st_names; table_get; FST; SND]);;
 
 let runPipeline = new_definition
   `runPipeline (chunks : (num list) list) =
@@ -1888,16 +5734,22 @@ let () =
   assert (List.length ax = 3);
   List.iter (fun (name, th) ->
     Printf.printf "\n[VERIFIED] %s:\n  %s\n" name (string_of_thm th))
-    [("DENOTES_FUNCTIONAL", DENOTES_FUNCTIONAL);
+    [("LFPFAMSET_EQ", LFPFAMSET_EQ);
+     ("LFPFAMSET_INDUCTION", LFPFAMSET_INDUCTION);
+     ("DENOTES_FUNCTIONAL", DENOTES_FUNCTIONAL);
      ("RED_SOUND", RED_SOUND);
      ("DEFEQ_SOUND", DEFEQ_SOUND);
      ("DEFEQIN_SOUND", DEFEQIN_SOUND);
      ("INFER_SOUND", INFER_SOUND);
+     ("WHNF_SOUND", WHNF_SOUND);
+     ("INFERTYPE_SOUND", INFERTYPE_SOUND);
+     ("ISDEFEQ_SOUND", ISDEFEQ_SOUND);
      ("CHECKDECLSPURE_SOUND", CHECKDECLSPURE_SOUND);
      ("CHECKDECLS_SOUND", CHECKDECLS_SOUND);
+     ("PARSECHUNKS_JSONWITHTHEOREMFALSE", PARSECHUNKS_JSONWITHTHEOREMFALSE);
      ("MODEL_EXISTS", MODEL_EXISTS);
      ("NO_PROOF_OF_FALSE_CACHED", NO_PROOF_OF_FALSE_CACHED);
      ("NO_PROOF_OF_EMPTY_CACHED", NO_PROOF_OF_EMPTY_CACHED);
      ("NO_FALSE_THEOREM_ACCEPTED", NO_FALSE_THEOREM_ACCEPTED);
      ("NO_FALSE_DECLARATION", NO_FALSE_DECLARATION)];
-  Printf.printf "==================================================================\n%! ";;
+  Printf.printf "==================================================================\n%!";;
