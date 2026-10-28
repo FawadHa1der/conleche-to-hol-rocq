@@ -50,6 +50,13 @@ Inductive Red (env : Env) : list Expr -> Expr -> Expr -> Prop :=
       length ls = length (cv_lparams cv) ->
       Red env Gamma (EApp (instL (cv_lparams cv) ls (rr_rhs rl)) arg) reduct ->
       Red env Gamma (EApp (EConst c ls) arg) reduct
+  | Red_iotaSpine : forall (Gamma : list Expr) (c : Name) (ls : list Level)
+      (cv : ConstantVal) (majorIdx rulePrefix : nat) (rl : RecRule) (rules : list RecRule)
+      (args : list Expr) (reduct : Expr),
+      Env_find env c = Some (CIRec cv majorIdx rulePrefix (rl :: rules)) ->
+      length ls = length (cv_lparams cv) ->
+      Red env Gamma (mkAppN (instL (cv_lparams cv) ls (rr_rhs rl)) args) reduct ->
+      Red env Gamma (mkAppN (EConst c ls) args) reduct
   | Red_quotLift : forall (Gamma : list Expr) (ls : list Level)
       (ci : ConstantInfo) (v arg reduct : Expr),
       Env_find env quotLiftName = Some ci ->
@@ -57,6 +64,13 @@ Inductive Red (env : Env) : list Expr -> Expr -> Expr -> Prop :=
       length ls = length (cv_lparams (toConstantVal ci)) ->
       Red env Gamma (EApp (instL (cv_lparams (toConstantVal ci)) ls v) arg) reduct ->
       Red env Gamma (EApp (EConst quotLiftName ls) arg) reduct
+  | Red_quotLiftSpine : forall (Gamma : list Expr) (ls : list Level)
+      (ci : ConstantInfo) (v : Expr) (args : list Expr) (reduct : Expr),
+      Env_find env quotLiftName = Some ci ->
+      const_value ci = Some v ->
+      length ls = length (cv_lparams (toConstantVal ci)) ->
+      Red env Gamma (mkAppN (instL (cv_lparams (toConstantVal ci)) ls v) args) reduct ->
+      Red env Gamma (mkAppN (EConst quotLiftName ls) args) reduct
   | Red_natLit : forall (Gamma : list Expr) (n : nat) (T : Expr),
       Infer env Gamma (natLitToConstructor n) T ->
       Red env Gamma (ELit (LitNat n)) (natLitToConstructor n)
@@ -902,6 +916,29 @@ Proof.
   exact (Red_delta_sound Gamma Hfind eq_refl Hlen).
 Qed.
 
+Theorem Red_appSpine_sound : forall (args : list Expr) {Gamma : list Expr} {f f' : Expr},
+  RedSem m phi Gamma f f' ->
+  RedSem m phi Gamma (mkAppN f args) (mkAppN f' args).
+Proof.
+  induction args as [| a rest IH]; intros Gamma f f' Hf; simpl.
+  - exact Hf.
+  - apply IH. apply Red_appFn_sound. exact Hf.
+Qed.
+
+Theorem Red_iotaSpine_sound : forall {Gamma : list Expr} {c : Name} {ls : list Level}
+    {cv : ConstantVal} {majorIdx rulePrefix : nat} {rl : RecRule} {rules : list RecRule}
+    {args : list Expr} {reduct : Expr},
+  Env_find env c = Some (CIRec cv majorIdx rulePrefix (rl :: rules)) ->
+  length ls = length (cv_lparams cv) ->
+  RedSem m phi Gamma (mkAppN (instL (cv_lparams cv) ls (rr_rhs rl)) args) reduct ->
+  RedSem m phi Gamma (mkAppN (EConst c ls) args) reduct.
+Proof.
+  intros Gamma c ls cv majorIdx rulePrefix rl rules args reduct Hfind Hlen Hred.
+  eapply Red_trans_sound; [| exact Hred].
+  apply Red_appSpine_sound.
+  exact (Red_delta_sound Gamma Hfind eq_refl Hlen).
+Qed.
+
 Theorem Red_quotLift_sound : forall {Gamma : list Expr} {ls : list Level}
     {ci : ConstantInfo} {v arg reduct : Expr},
   Env_find env quotLiftName = Some ci ->
@@ -913,6 +950,20 @@ Proof.
   intros Gamma ls ci v arg reduct Hfind Hval Hlen Hred.
   eapply Red_trans_sound; [| exact Hred].
   apply Red_appFn_sound.
+  exact (Red_delta_sound Gamma Hfind Hval Hlen).
+Qed.
+
+Theorem Red_quotLiftSpine_sound : forall {Gamma : list Expr} {ls : list Level}
+    {ci : ConstantInfo} {v : Expr} {args : list Expr} {reduct : Expr},
+  Env_find env quotLiftName = Some ci ->
+  const_value ci = Some v ->
+  length ls = length (cv_lparams (toConstantVal ci)) ->
+  RedSem m phi Gamma (mkAppN (instL (cv_lparams (toConstantVal ci)) ls v) args) reduct ->
+  RedSem m phi Gamma (mkAppN (EConst quotLiftName ls) args) reduct.
+Proof.
+  intros Gamma ls ci v args reduct Hfind Hval Hlen Hred.
+  eapply Red_trans_sound; [| exact Hred].
+  apply Red_appSpine_sound.
   exact (Red_delta_sound Gamma Hfind Hval Hlen).
 Qed.
 
@@ -993,8 +1044,12 @@ Proof.
   - (* Red_delta *) intros Gamma c ls ci v Hfind Hval Hlen. exact (Red_delta_sound Gamma Hfind Hval Hlen).
   - (* Red_iota *) intros Gamma c ls cv majorIdx rulePrefix rl rules arg reduct Hfind Hlen _ IH.
     exact (Red_iota_sound Hfind Hlen IH).
+  - (* Red_iotaSpine *) intros Gamma c ls cv majorIdx rulePrefix rl rules args reduct Hfind Hlen _ IH.
+    exact (Red_iotaSpine_sound Hfind Hlen IH).
   - (* Red_quotLift *) intros Gamma ls ci v arg reduct Hfind Hval Hlen _ IH.
     exact (Red_quotLift_sound Hfind Hval Hlen IH).
+  - (* Red_quotLiftSpine *) intros Gamma ls ci v args reduct Hfind Hval Hlen _ IH.
+    exact (Red_quotLiftSpine_sound Hfind Hval Hlen IH).
   - (* Red_natLit *) intros Gamma n T _ IH. exact (Red_natLit_sound IH).
   - (* Red_strLit *) intros Gamma s T _ IH. exact (Red_strLit_sound IH).
   - (* DefEq_refl *) exact DefEq_refl_sound.

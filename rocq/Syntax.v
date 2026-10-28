@@ -499,6 +499,112 @@ Fixpoint mkAppN (f : Expr) (args : list Expr) : Expr :=
   | a :: rest => mkAppN (EApp f a) rest
   end.
 
+Fixpoint getAppFn (e : Expr) : Expr :=
+  match e with
+  | EApp f _ => getAppFn f
+  | _ => e
+  end.
+
+Fixpoint getAppArgs (e : Expr) : list Expr :=
+  match e with
+  | EApp f a => getAppArgs f ++ [a]
+  | _ => []
+  end.
+
+Theorem mkAppN_app : forall (xs ys : list Expr) (f : Expr),
+  mkAppN f (xs ++ ys) = mkAppN (mkAppN f xs) ys.
+Proof.
+  induction xs as [| x xs' IH]; intros ys f; simpl; [reflexivity |].
+  apply IH.
+Qed.
+
+Theorem mkAppN_getApp : forall e : Expr,
+  mkAppN (getAppFn e) (getAppArgs e) = e.
+Proof.
+  induction e; simpl; auto.
+  rewrite mkAppN_app. simpl. rewrite IHe1. reflexivity.
+Qed.
+
+Fixpoint hasPis (n : nat) (e : Expr) : bool :=
+  match n, e with
+  | 0, _ => true
+  | S k, EForall _ B => hasPis k B
+  | S _, _ => false
+  end.
+
+Fixpoint piResidual (e : Expr) (args : list Expr) : option Expr :=
+  match args, e with
+  | [], _ => Some e
+  | a :: rest, EForall _ B => piResidual (inst0 B a) rest
+  | _ :: _, _ => None
+  end.
+
+Fixpoint piDomains (e : Expr) (args : list Expr) : option (list Expr) :=
+  match args, e with
+  | [], _ => Some []
+  | a :: rest, EForall A B =>
+    match piDomains (inst0 B a) rest with
+    | Some doms => Some (A :: doms)
+    | None => None
+    end
+  | _ :: _, _ => None
+  end.
+
+Fixpoint isSortTele (e : Expr) : bool :=
+  match e with
+  | ESort _ => true
+  | EForall _ B => isSortTele B
+  | _ => false
+  end.
+
+Theorem isSortTele_instL : forall (ks : list Name) (us : list Level) (e : Expr),
+  isSortTele (instL ks us e) = isSortTele e.
+Proof.
+  intros ks us e. induction e; simpl; auto.
+Qed.
+
+Fixpoint list_nat_eqb (xs ys : list nat) : bool :=
+  match xs, ys with
+  | [], [] => true
+  | x :: xs', y :: ys' => Nat.eqb x y && list_nat_eqb xs' ys'
+  | _, _ => false
+  end.
+
+Theorem list_nat_eqb_refl : forall xs : list nat, list_nat_eqb xs xs = true.
+Proof.
+  induction xs as [| x xs' IH]; simpl; [reflexivity |].
+  rewrite Nat.eqb_refl, IH. reflexivity.
+Qed.
+
+Theorem list_nat_eqb_eq : forall xs ys : list nat, list_nat_eqb xs ys = true <-> xs = ys.
+Proof.
+  induction xs as [| x xs' IH]; intros [| y ys']; simpl; split; intro H; try discriminate; auto.
+  - apply andb_true_iff in H as [H1 H2].
+    apply Nat.eqb_eq in H1. apply IH in H2. subst. reflexivity.
+  - inversion H; subst. rewrite Nat.eqb_refl, list_nat_eqb_refl. reflexivity.
+Qed.
+
+Fixpoint list_Name_eqb (xs ys : list Name) : bool :=
+  match xs, ys with
+  | [], [] => true
+  | x :: xs', y :: ys' => Name_eqb x y && list_Name_eqb xs' ys'
+  | _, _ => false
+  end.
+
+Theorem list_Name_eqb_refl : forall xs : list Name, list_Name_eqb xs xs = true.
+Proof.
+  induction xs as [| x xs' IH]; simpl; [reflexivity |].
+  rewrite Name_eqb_refl, IH. reflexivity.
+Qed.
+
+Theorem list_Name_eqb_eq : forall xs ys : list Name, list_Name_eqb xs ys = true <-> xs = ys.
+Proof.
+  induction xs as [| x xs' IH]; intros [| y ys']; simpl; split; intro H; try discriminate; auto.
+  - apply andb_true_iff in H as [H1 H2].
+    apply Name_eqb_eq in H1. apply IH in H2. subst. reflexivity.
+  - inversion H; subst. rewrite Name_eqb_refl, list_Name_eqb_refl. reflexivity.
+Qed.
+
 Fixpoint mkPis (ctx : list Expr) (b : Expr) : Expr :=
   match ctx with
   | [] => b

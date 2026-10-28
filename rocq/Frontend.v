@@ -103,6 +103,44 @@ Proof.
   exists ci0, ci1. repeat split; assumption.
 Qed.
 
+Definition checkStrLitWf (env : Env) : bool :=
+  checkNatLitWf env &&
+  match Env_find env listNilName, Env_find env listConsName,
+        Env_find env charName, Env_find env charOfNatName,
+        Env_find env stringOfListName with
+  | Some ciNil, Some ciCons, Some ciChar, Some ciOfNat, Some ciStr =>
+    list_Name_eqb (cv_lparams (toConstantVal ciNil)) [uParamName] &&
+    list_Name_eqb (cv_lparams (toConstantVal ciCons)) [uParamName] &&
+    list_Name_eqb (cv_lparams (toConstantVal ciChar)) [] &&
+    list_Name_eqb (cv_lparams (toConstantVal ciOfNat)) [] &&
+    list_Name_eqb (cv_lparams (toConstantVal ciStr)) []
+  | _, _, _, _, _ => false
+  end.
+
+Theorem checkStrLitWf_sound : forall env : Env,
+  checkStrLitWf env = true -> strLit_wf env.
+Proof.
+  intros env H. unfold checkStrLitWf in H.
+  apply andb_true_iff in H as [Hnat Hrest].
+  destruct (Env_find env listNilName) as [ciNil |] eqn:HNil; [| discriminate].
+  destruct (Env_find env listConsName) as [ciCons |] eqn:HCons; [| discriminate].
+  destruct (Env_find env charName) as [ciChar |] eqn:HChar; [| discriminate].
+  destruct (Env_find env charOfNatName) as [ciOfNat |] eqn:HOfNat; [| discriminate].
+  destruct (Env_find env stringOfListName) as [ciStr |] eqn:HStr; [| discriminate].
+  apply andb_true_iff in Hrest as [H1234 H5].
+  apply andb_true_iff in H1234 as [H123 H4].
+  apply andb_true_iff in H123 as [H12 H3].
+  apply andb_true_iff in H12 as [H1 H2].
+  apply list_Name_eqb_eq in H1.
+  apply list_Name_eqb_eq in H2.
+  apply list_Name_eqb_eq in H3.
+  apply list_Name_eqb_eq in H4.
+  apply list_Name_eqb_eq in H5.
+  split; [exact (checkNatLitWf_sound env Hnat) |].
+  exists ciNil, ciCons, ciChar, ciOfNat, ciStr.
+  repeat split; assumption.
+Qed.
+
 Fixpoint inferType (fuel : nat) (env : Env) (Gamma : list Expr) (e : Expr) : option Expr :=
   match fuel with
   | 0 => None
@@ -186,6 +224,10 @@ Fixpoint inferType (fuel : nat) (env : Env) (Gamma : list Expr) (e : Expr) : opt
       if checkNatLitWf env
       then inferType fuel' env Gamma (natLitToConstructor n)
       else None
+    | ELit (LitStr s) =>
+      if checkStrLitWf env
+      then inferType fuel' env Gamma (strLitToConstructor s)
+      else None
     | _ => None
     end
   end
@@ -194,24 +236,88 @@ with isDefEq (fuel : nat) (env : Env) (Gamma : list Expr) (a b : Expr) : bool :=
   match fuel with
   | 0 => false
   | S fuel' =>
-    match whnf fuel' env a, whnf fuel' env b with
-    | EBVar i, EBVar j => Nat.eqb i j
-    | ESort u, ESort v => Level_isEquiv u v
-    | EConst c1 ls1, EConst c2 ls2 => Name_eqb c1 c2 && Level_isEquivList ls1 ls2
-    | EApp f1 a1, EApp f2 a2 =>
-      isDefEq fuel' env Gamma f1 f2 && isDefEq fuel' env Gamma a1 a2
-    | EForall A1 B1, EForall A2 B2 =>
-      isDefEq fuel' env Gamma A1 A2 && isDefEq fuel' env (A2 :: Gamma) B1 B2
-    | ELam A1 b1, ELam A2 b2 =>
-      if isDefEq fuel' env Gamma A1 A2 && isDefEq fuel' env (A2 :: Gamma) b1 b2 then
-        if negb (usesVar 0 b1) && negb (usesVar 0 b2) then true
-        else match inferType fuel' env (A2 :: Gamma) b1, inferType fuel' env (A2 :: Gamma) b2 with
-             | Some t1, Some t2 => isDefEq fuel' env (A2 :: Gamma) t1 t2
-             | _, _ => false
-             end
-      else false
-    | _, _ => false
-    end
+    let isProofIrrel :=
+      match inferType fuel' env Gamma a with
+      | Some ta =>
+        match inferType fuel' env Gamma ta with
+        | Some tta =>
+          match whnf fuel' env tta with
+          | ESort u => Level_isEquiv u LZero
+          | _ => false
+          end
+        | None => false
+        end
+      | None => false
+      end in
+    if isProofIrrel then true
+    else
+      let wa := whnf fuel' env a in
+      let wb := whnf fuel' env b in
+      let isEtaL :=
+        match wa with
+        | ELam A1 b1 =>
+          match inferType fuel' env Gamma wb with
+          | Some tb =>
+            match whnf fuel' env tb with
+            | EForall A2 B =>
+              if isDefEq fuel' env Gamma A2 A1 &&
+                 isDefEq fuel' env (A1 :: Gamma) b1 (EApp (liftN 1 0 wb) (EBVar 0)) then
+                let isPropDom :=
+                  match inferType fuel' env Gamma A1 with
+                  | Some s =>
+                    match whnf fuel' env s with
+                    | ESort u => Level_isEquiv u LZero
+                    | _ => false
+                    end
+                  | None => false
+                  end in
+                if isPropDom then true
+                else
+                  match inferType fuel' env (A1 :: Gamma) b1 with
+                  | Some t1 => isDefEq fuel' env (A1 :: Gamma) t1 B
+                  | None => false
+                  end
+              else false
+            | _ => false
+            end
+          | None => false
+          end
+        | _ => false
+        end in
+      if isEtaL then true
+      else
+        match wa, wb with
+        | EBVar i, EBVar j => Nat.eqb i j
+        | ESort u, ESort v => Level_isEquiv u v
+        | EConst c1 ls1, EConst c2 ls2 => Name_eqb c1 c2 && Level_isEquivList ls1 ls2
+        | EApp f1 a1, EApp f2 a2 =>
+          isDefEq fuel' env Gamma f1 f2 && isDefEq fuel' env Gamma a1 a2
+        | EForall A1 B1, EForall A2 B2 =>
+          isDefEq fuel' env Gamma A1 A2 && isDefEq fuel' env (A2 :: Gamma) B1 B2
+        | ELam A1 b1, ELam A2 b2 =>
+          if isDefEq fuel' env Gamma A1 A2 && isDefEq fuel' env (A2 :: Gamma) b1 b2 then
+            if negb (usesVar 0 b1) && negb (usesVar 0 b2) then true
+            else
+              let isPropDom :=
+                match inferType fuel' env Gamma A2 with
+                | Some s =>
+                  match whnf fuel' env s with
+                  | ESort u => Level_isEquiv u LZero
+                  | _ => false
+                  end
+                | None => false
+                end in
+              if isPropDom then true
+              else
+                match inferType fuel' env (A2 :: Gamma) b1, inferType fuel' env (A2 :: Gamma) b2 with
+                | Some t1, Some t2 => isDefEq fuel' env (A2 :: Gamma) t1 t2
+                | _, _ => false
+                end
+          else false
+        | ELit (LitNat n1), ELit (LitNat n2) => Nat.eqb n1 n2
+        | ELit (LitStr s1), ELit (LitStr s2) => list_nat_eqb s1 s2
+        | _, _ => false
+        end
   end.
 
 Theorem inferType_isDefEq_sound : forall (fuel : nat) (env : Env),
@@ -298,39 +404,160 @@ Proof.
         apply Infer_litNat.
         -- exact (checkNatLitWf_sound env Hwf).
         -- apply IHinf. exact H.
+      * (* ELit LitStr *)
+        destruct (checkStrLitWf env) eqn:Hwf; [| discriminate].
+        apply Infer_litStr.
+        -- exact (checkStrLitWf_sound env Hwf).
+        -- apply IHinf. exact H.
     + intros Gamma a b H. simpl in H.
-      eapply DefEq_redLR; [apply (whnf_sound fuel' env Gamma a) | apply (whnf_sound fuel' env Gamma b) |].
-      destruct (whnf fuel' env a), (whnf fuel' env b); try discriminate.
-      * (* EBVar *)
-        apply Nat.eqb_eq in H. subst. apply DefEq_refl.
-      * (* ESort *)
-        apply DefEq_sort. exact H.
-      * (* EConst *)
-        apply andb_true_iff in H as [Hc Hls].
-        apply Name_eqb_eq in Hc. subst.
-        apply DefEq_const. exact Hls.
-      * (* EApp *)
-        apply andb_true_iff in H as [Hf Ha].
-        apply DefEq_app; [apply IHdef; exact Hf | apply IHdef; exact Ha].
-      * (* ELam *)
-        destruct (isDefEq fuel' env Gamma e1 e3 && isDefEq fuel' env (e3 :: Gamma) e2 e4) eqn:HAB;
-          [| discriminate].
-        apply andb_true_iff in HAB as [HA Hb].
-        destruct (negb (usesVar 0 e2) && negb (usesVar 0 e4)) eqn:Hconst.
-        -- apply andb_true_iff in Hconst as [Hc1 Hc2].
-           apply negb_true_iff in Hc1. apply negb_true_iff in Hc2.
-           apply DefEq_lamConst; [apply IHdef; exact HA | apply IHdef; exact Hb | exact Hc1 | exact Hc2].
-        -- destruct (inferType fuel' env (e3 :: Gamma) e2) as [t1 |] eqn:Ht1; [| discriminate].
-           destruct (inferType fuel' env (e3 :: Gamma) e4) as [t2 |] eqn:Ht2; [| discriminate].
-           eapply DefEq_lam.
-           ++ apply IHdef. exact HA.
-           ++ apply IHdef. exact Hb.
-           ++ apply IHinf. exact Ht1.
-           ++ apply IHinf. exact Ht2.
-           ++ apply IHdef. exact H.
-      * (* EForall *)
-        apply andb_true_iff in H as [HA HB].
-        apply DefEq_pi; [apply IHdef; exact HA | apply IHdef; exact HB].
+      destruct (match inferType fuel' env Gamma a with
+                | Some ta =>
+                  match inferType fuel' env Gamma ta with
+                  | Some tta =>
+                    match whnf fuel' env tta with
+                    | ESort u => Level_isEquiv u LZero
+                    | _ => false
+                    end
+                  | None => false
+                  end
+                | None => false
+                end) eqn:Hpi.
+      * (* Proof irrelevance (DefEq_proofIrrel) *)
+        destruct (inferType fuel' env Gamma a) as [ta |] eqn:Hta; [| discriminate].
+        destruct (inferType fuel' env Gamma ta) as [tta |] eqn:Htta; [| discriminate].
+        destruct (whnf fuel' env tta) eqn:Hwtta; try discriminate.
+        pose proof (whnf_sound fuel' env Gamma tta) as Hredtta.
+        rewrite Hwtta in Hredtta.
+        eapply DefEq_proofIrrel.
+        -- apply IHinf. exact Hta.
+        -- apply IHinf. exact Htta.
+        -- exact Hredtta.
+        -- exact Hpi.
+      * eapply DefEq_redLR; [apply (whnf_sound fuel' env Gamma a) | apply (whnf_sound fuel' env Gamma b) |].
+        set (wa := whnf fuel' env a) in *.
+        set (wb := whnf fuel' env b) in *.
+        destruct (match wa with
+                  | ELam A1 b1 =>
+                    match inferType fuel' env Gamma wb with
+                    | Some tb =>
+                      match whnf fuel' env tb with
+                      | EForall A2 B =>
+                        if isDefEq fuel' env Gamma A2 A1 &&
+                           isDefEq fuel' env (A1 :: Gamma) b1 (EApp (liftN 1 0 wb) (EBVar 0)) then
+                          if match inferType fuel' env Gamma A1 with
+                             | Some s =>
+                               match whnf fuel' env s with
+                               | ESort u => Level_isEquiv u LZero
+                               | _ => false
+                               end
+                             | None => false
+                             end then true
+                          else
+                            match inferType fuel' env (A1 :: Gamma) b1 with
+                            | Some t1 => isDefEq fuel' env (A1 :: Gamma) t1 B
+                            | None => false
+                            end
+                        else false
+                      | _ => false
+                      end
+                    | None => false
+                    end
+                  | _ => false
+                  end) eqn:Heta.
+        -- (* Eta-expansion (DefEq_etaProp / DefEq_eta) *)
+           destruct wa as [| | | | | A1 b1 | | | |]; try discriminate.
+           destruct (inferType fuel' env Gamma wb) as [tb |] eqn:Htb; [| discriminate].
+           destruct (whnf fuel' env tb) as [| | | | | | A2 B | | |] eqn:Hwtb; try discriminate.
+           destruct (isDefEq fuel' env Gamma A2 A1 &&
+                     isDefEq fuel' env (A1 :: Gamma) b1 (EApp (liftN 1 0 wb) (EBVar 0))) eqn:HetaAB;
+             [| discriminate].
+           apply andb_true_iff in HetaAB as [HA21 Hb1].
+           pose proof (whnf_sound fuel' env Gamma tb) as Hredtb.
+           rewrite Hwtb in Hredtb.
+           destruct (match inferType fuel' env Gamma A1 with
+                     | Some s =>
+                       match whnf fuel' env s with
+                       | ESort u => Level_isEquiv u LZero
+                       | _ => false
+                       end
+                     | None => false
+                     end) eqn:HpropA1.
+           ++ destruct (inferType fuel' env Gamma A1) as [s |] eqn:Hs; [| discriminate].
+              destruct (whnf fuel' env s) eqn:Hws; try discriminate.
+              pose proof (whnf_sound fuel' env Gamma s) as Hreds.
+              rewrite Hws in Hreds.
+              eapply DefEq_etaProp.
+              ** apply IHinf. exact Htb.
+              ** exact Hredtb.
+              ** apply IHdef. exact HA21.
+              ** apply IHdef. exact Hb1.
+              ** apply IHinf. exact Hs.
+              ** exact Hreds.
+              ** exact HpropA1.
+           ++ destruct (inferType fuel' env (A1 :: Gamma) b1) as [t1 |] eqn:Ht1; [| discriminate].
+              eapply DefEq_eta.
+              ** apply IHinf. exact Htb.
+              ** exact Hredtb.
+              ** apply IHdef. exact HA21.
+              ** apply IHdef. exact Hb1.
+              ** apply IHinf. exact Ht1.
+              ** apply IHdef. exact Heta.
+        -- (* Structural comparison on whnf *)
+           destruct wa as [i1 | idx1 ty1 | u1 | c1 ls1 | f1 a1 | e1 e2 | A1 B1 | T1 v1 b1 | [n1 | s1] | sn1 idx1 sub1],
+                    wb as [i2 | idx2 ty2 | u2 | c2 ls2 | f2 a2 | e3 e4 | A2 B2 | T2 v2 b2 | [n2 | s2] | sn2 idx2 sub2];
+             try discriminate.
+           ++ (* EBVar *)
+              apply Nat.eqb_eq in H. subst. apply DefEq_refl.
+           ++ (* ESort *)
+              apply DefEq_sort. exact H.
+           ++ (* EConst *)
+              apply andb_true_iff in H as [Hc Hls].
+              apply Name_eqb_eq in Hc. subst.
+              apply DefEq_const. exact Hls.
+           ++ (* EApp *)
+              apply andb_true_iff in H as [Hf Ha].
+              apply DefEq_app; [apply IHdef; exact Hf | apply IHdef; exact Ha].
+           ++ (* ELam *)
+              destruct (isDefEq fuel' env Gamma e1 e3 && isDefEq fuel' env (e3 :: Gamma) e2 e4) eqn:HAB;
+                [| discriminate].
+              apply andb_true_iff in HAB as [HA Hb].
+              destruct (negb (usesVar 0 e2) && negb (usesVar 0 e4)) eqn:Hconst.
+              ** apply andb_true_iff in Hconst as [Hc1 Hc2].
+                 apply negb_true_iff in Hc1. apply negb_true_iff in Hc2.
+                 apply DefEq_lamConst; [apply IHdef; exact HA | apply IHdef; exact Hb | exact Hc1 | exact Hc2].
+              ** destruct (match inferType fuel' env Gamma e3 with
+                           | Some s =>
+                             match whnf fuel' env s with
+                             | ESort u => Level_isEquiv u LZero
+                             | _ => false
+                             end
+                           | None => false
+                           end) eqn:Hprop.
+                 --- destruct (inferType fuel' env Gamma e3) as [s |] eqn:Hs; [| discriminate].
+                     destruct (whnf fuel' env s) eqn:Hws; try discriminate.
+                     pose proof (whnf_sound fuel' env Gamma s) as Hreds.
+                     rewrite Hws in Hreds.
+                     eapply DefEq_lamProp.
+                     +++ apply IHdef. exact HA.
+                     +++ apply IHdef. exact Hb.
+                     +++ apply IHinf. exact Hs.
+                     +++ exact Hreds.
+                     +++ exact Hprop.
+                 --- destruct (inferType fuel' env (e3 :: Gamma) e2) as [t1 |] eqn:Ht1; [| discriminate].
+                     destruct (inferType fuel' env (e3 :: Gamma) e4) as [t2 |] eqn:Ht2; [| discriminate].
+                     eapply DefEq_lam.
+                     +++ apply IHdef. exact HA.
+                     +++ apply IHdef. exact Hb.
+                     +++ apply IHinf. exact Ht1.
+                     +++ apply IHinf. exact Ht2.
+                     +++ apply IHdef. exact H.
+           ++ (* EForall *)
+              apply andb_true_iff in H as [HA HB].
+              apply DefEq_pi; [apply IHdef; exact HA | apply IHdef; exact HB].
+           ++ (* ELit LitNat *)
+              apply Nat.eqb_eq in H. subst. apply DefEq_refl.
+           ++ (* ELit LitStr *)
+              apply list_nat_eqb_eq in H. subst. apply DefEq_refl.
 Qed.
 
 Theorem inferType_sound : forall (fuel : nat) (env : Env) (Gamma : list Expr) (e T : Expr),
@@ -407,6 +634,41 @@ Qed.
 (** Default fuel for kernel typechecking *)
 Definition defaultFuel : nat := 1000.
 
+(** Check that `T` is a closed type (infers a sort) *)
+Definition checkClosedType (fuel : nat) (env : Env) (T : Expr) : bool :=
+  looseBVarsBounded 0 T &&
+  match inferType fuel env [] T with
+  | Some s =>
+    match whnf fuel env s with
+    | ESort _ => true
+    | _ => false
+    end
+  | None => false
+  end.
+
+Theorem checkClosedType_sound : forall (fuel : nat) (env : Env) (T : Expr),
+  checkClosedType fuel env T = true ->
+  looseBVarsBounded 0 T = true /\
+  exists (s : Expr) (u : Level),
+    Infer env [] T s /\
+    Red env [] s (ESort u).
+Proof.
+  intros fuel env T H.
+  unfold checkClosedType in H.
+  apply andb_true_iff in H as [HT0 Hs0].
+  destruct (inferType fuel env [] T) as [s |] eqn:Hs; [| discriminate].
+  destruct (whnf fuel env s) eqn:Hws; try discriminate.
+  split; [exact HT0 |].
+  exists s, l.
+  pose proof (whnf_sound fuel env [] s) as Hreds.
+  rewrite Hws in Hreds.
+  exact (conj (inferType_sound fuel env [] T s Hs) Hreds).
+Qed.
+
+(** Check that `T` is a sort expression or a well-typed closed sort-ending Π-telescope *)
+Definition checkSortTele (fuel : nat) (env : Env) (T : Expr) : bool :=
+  isSortExpr T || (isSortTele T && checkClosedType fuel env T).
+
 (** Check that `T` is a closed type (infers a sort) and `v` is a closed term of type `T` *)
 Definition checkClosedTypeAndVal (fuel : nat) (env : Env) (T v : Expr) : bool :=
   looseBVarsBounded 0 T &&
@@ -455,8 +717,8 @@ Qed.
     Supports:
     - `DeclBasis` (`BasisFalse`, `BasisEmpty`, `BasisEq`, `BasisNat`, `BasisQuot`)
     - `DeclDefn`, `DeclThm`, `DeclOpaque`
-    - `DeclQuot` (`QType`, `QCtor`, `QLift`, `QInd`)
-    - `DeclInd` (inductive type formers `CIInd` and recursor blocks `[CIInd; CIRec]`)
+    - `DeclQuot` (`QType`, `QCtor`, `QLift`, `QInd`) with sort-telescope checking
+    - `DeclInd` (inductive type formers `CIInd`, constructors `CICtor`, and recursors `CIRec`)
 *)
 
 Definition checkDecl (fuel : nat) (mode : CheckMode) (env : Env) (d : Declaration) :
@@ -524,7 +786,7 @@ Definition checkDecl (fuel : nat) (mode : CheckMode) (env : Env) (d : Declaratio
         else match Env_find env (cv_name cv) with
              | Some _ => inl (ErrAlreadyDeclared (cv_name cv))
              | None =>
-               if isSortExpr (cv_type cv)
+               if checkSortTele defaultFuel env (cv_type cv)
                then inr (mkEnv (CIAxiom cv :: env_consts env) (env_tables env))
                else inl (ErrIllFormedDecl (cv_name cv))
              end
@@ -534,7 +796,7 @@ Definition checkDecl (fuel : nat) (mode : CheckMode) (env : Env) (d : Declaratio
       else match Env_find env (cv_name cv) with
            | Some _ => inl (ErrAlreadyDeclared (cv_name cv))
            | None =>
-             if isSortExpr (cv_type cv)
+             if checkSortTele defaultFuel env (cv_type cv)
              then inr (mkEnv (CIInd cv caps :: env_consts env) (env_tables env))
              else inl (ErrIllFormedDecl (cv_name cv))
            end
@@ -543,7 +805,7 @@ Definition checkDecl (fuel : nat) (mode : CheckMode) (env : Env) (d : Declaratio
       else match Env_find env (cv_name cv) with
            | Some _ => inl (ErrAlreadyDeclared (cv_name cv))
            | None =>
-             if isSortExpr (cv_type cv) then
+             if checkSortTele defaultFuel env (cv_type cv) then
                let env1 := mkEnv (CIInd cv caps :: env_consts env) (env_tables env) in
                if isReservedBasisName (cv_name rcv) then inl (ErrReservedName (cv_name rcv))
                else match Env_find env1 (cv_name rcv) with
@@ -553,6 +815,32 @@ Definition checkDecl (fuel : nat) (mode : CheckMode) (env : Env) (d : Declaratio
                       then inr (mkEnv (CIRec rcv majorIdx rulePrefix (rl :: rules) :: env_consts env1)
                                       (env_tables env1))
                       else inl (ErrTypeMismatch (cv_name rcv))
+                    end
+             else inl (ErrIllFormedDecl (cv_name cv))
+           end
+    | DeclInd [CIInd cv caps; CICtor ccv numParams numFields; CIRec rcv majorIdx rulePrefix (rl :: rules)] _ =>
+      if isReservedBasisName (cv_name cv) then inl (ErrReservedName (cv_name cv))
+      else match Env_find env (cv_name cv) with
+           | Some _ => inl (ErrAlreadyDeclared (cv_name cv))
+           | None =>
+             if checkSortTele defaultFuel env (cv_type cv) then
+               let env1 := mkEnv (CIInd cv caps :: env_consts env) (env_tables env) in
+               if isReservedBasisName (cv_name ccv) then inl (ErrReservedName (cv_name ccv))
+               else match Env_find env1 (cv_name ccv) with
+                    | Some _ => inl (ErrAlreadyDeclared (cv_name ccv))
+                    | None =>
+                      if checkSortTele defaultFuel env1 (cv_type ccv) then
+                        let env2 := mkEnv (CICtor ccv numParams numFields :: env_consts env1) (env_tables env1) in
+                        if isReservedBasisName (cv_name rcv) then inl (ErrReservedName (cv_name rcv))
+                        else match Env_find env2 (cv_name rcv) with
+                             | Some _ => inl (ErrAlreadyDeclared (cv_name rcv))
+                             | None =>
+                               if checkClosedTypeAndVal fuel env2 (cv_type rcv) (rr_rhs rl)
+                               then inr (mkEnv (CIRec rcv majorIdx rulePrefix (rl :: rules) :: env_consts env2)
+                                               (env_tables env2))
+                               else inl (ErrTypeMismatch (cv_name rcv))
+                             end
+                      else inl (ErrIllFormedDecl (cv_name ccv))
                     end
              else inl (ErrIllFormedDecl (cv_name cv))
            end
@@ -649,7 +937,7 @@ Definition installDeclStep (mode : CheckMode) (env : Env) (d : Declaration) :
         else match Env_find env (cv_name cv) with
              | Some _ => inl (ErrAlreadyDeclared (cv_name cv))
              | None =>
-               if isSortExpr (cv_type cv)
+               if checkSortTele defaultFuel env (cv_type cv)
                then inr (mkEnv (CIAxiom cv :: env_consts env) (env_tables env), PCNone)
                else inl (ErrIllFormedDecl (cv_name cv))
              end
@@ -659,7 +947,7 @@ Definition installDeclStep (mode : CheckMode) (env : Env) (d : Declaration) :
       else match Env_find env (cv_name cv) with
            | Some _ => inl (ErrAlreadyDeclared (cv_name cv))
            | None =>
-             if isSortExpr (cv_type cv)
+             if checkSortTele defaultFuel env (cv_type cv)
              then inr (mkEnv (CIInd cv caps :: env_consts env) (env_tables env), PCNone)
              else inl (ErrIllFormedDecl (cv_name cv))
            end
@@ -668,7 +956,7 @@ Definition installDeclStep (mode : CheckMode) (env : Env) (d : Declaration) :
       else match Env_find env (cv_name cv) with
            | Some _ => inl (ErrAlreadyDeclared (cv_name cv))
            | None =>
-             if isSortExpr (cv_type cv) then
+             if checkSortTele defaultFuel env (cv_type cv) then
                let env1 := mkEnv (CIInd cv caps :: env_consts env) (env_tables env) in
                if isReservedBasisName (cv_name rcv) then inl (ErrReservedName (cv_name rcv))
                else match Env_find env1 (cv_name rcv) with
@@ -677,6 +965,31 @@ Definition installDeclStep (mode : CheckMode) (env : Env) (d : Declaration) :
                       inr (mkEnv (CIRec rcv majorIdx rulePrefix (rl :: rules) :: env_consts env1)
                                  (env_tables env1),
                            PCTypeAndVal env1 (cv_name rcv) (cv_type rcv) (rr_rhs rl))
+                    end
+             else inl (ErrIllFormedDecl (cv_name cv))
+           end
+    | DeclInd [CIInd cv caps; CICtor ccv numParams numFields; CIRec rcv majorIdx rulePrefix (rl :: rules)] _ =>
+      if isReservedBasisName (cv_name cv) then inl (ErrReservedName (cv_name cv))
+      else match Env_find env (cv_name cv) with
+           | Some _ => inl (ErrAlreadyDeclared (cv_name cv))
+           | None =>
+             if checkSortTele defaultFuel env (cv_type cv) then
+               let env1 := mkEnv (CIInd cv caps :: env_consts env) (env_tables env) in
+               if isReservedBasisName (cv_name ccv) then inl (ErrReservedName (cv_name ccv))
+               else match Env_find env1 (cv_name ccv) with
+                    | Some _ => inl (ErrAlreadyDeclared (cv_name ccv))
+                    | None =>
+                      if checkSortTele defaultFuel env1 (cv_type ccv) then
+                        let env2 := mkEnv (CICtor ccv numParams numFields :: env_consts env1) (env_tables env1) in
+                        if isReservedBasisName (cv_name rcv) then inl (ErrReservedName (cv_name rcv))
+                        else match Env_find env2 (cv_name rcv) with
+                             | Some _ => inl (ErrAlreadyDeclared (cv_name rcv))
+                             | None =>
+                               inr (mkEnv (CIRec rcv majorIdx rulePrefix (rl :: rules) :: env_consts env2)
+                                          (env_tables env2),
+                                    PCTypeAndVal env2 (cv_name rcv) (cv_type rcv) (rr_rhs rl))
+                             end
+                      else inl (ErrIllFormedDecl (cv_name ccv))
                     end
              else inl (ErrIllFormedDecl (cv_name cv))
            end
@@ -872,17 +1185,17 @@ Proof.
         destruct (Env_find env quotName); [discriminate |].
         inversion Hstep; subst. reflexivity.
       - (* DeclInd *)
-        destruct block as [| ci1 [| ci2 [| ci3 rest_b]]]; try discriminate.
+        destruct block as [| ci1 [| ci2 [| ci3 [| ci4 rest_b]]]]; try discriminate.
         + destruct ci1 as [| | | cv caps | |]; try discriminate.
           destruct (isReservedBasisName (cv_name cv)); [discriminate |].
           destruct (Env_find env (cv_name cv)); [discriminate |].
-          destruct (isSortExpr (cv_type cv)); [| discriminate].
+          destruct (checkSortTele defaultFuel env (cv_type cv)); [| discriminate].
           inversion Hstep; subst. reflexivity.
         + destruct ci1 as [| | | cv caps | |]; try discriminate.
           destruct ci2 as [| | | | | rcv majorIdx rulePrefix [| rl rules]]; try discriminate.
           destruct (isReservedBasisName (cv_name cv)); [discriminate |].
           destruct (Env_find env (cv_name cv)); [discriminate |].
-          destruct (isSortExpr (cv_type cv)); [| discriminate].
+          destruct (checkSortTele defaultFuel env (cv_type cv)); [| discriminate].
           destruct (isReservedBasisName (cv_name rcv)); [discriminate |].
           destruct (Env_find (mkEnv (CIInd cv caps :: env_consts env) (env_tables env)) (cv_name rcv));
             [discriminate |].
@@ -891,12 +1204,30 @@ Proof.
                       (mkEnv (CIInd cv caps :: env_consts env) (env_tables env))
                       (cv_type rcv) (rr_rhs rl));
             [reflexivity | discriminate].
-        + destruct ci1; try discriminate; destruct ci2 as [| | | | | ? ? ? [| ? ?]]; discriminate.
+        + destruct ci1 as [| | | cv caps | |]; try discriminate.
+          destruct ci2 as [| | | | ccv numParams numFields | ? ? ? [| ? ?]]; try discriminate.
+          destruct ci3 as [| | | | | rcv majorIdx rulePrefix [| rl rules]]; try discriminate.
+          destruct (isReservedBasisName (cv_name cv)); [discriminate |].
+          destruct (Env_find env (cv_name cv)); [discriminate |].
+          destruct (checkSortTele defaultFuel env (cv_type cv)); [| discriminate].
+          set (env1 := mkEnv (CIInd cv caps :: env_consts env) (env_tables env)) in *.
+          destruct (isReservedBasisName (cv_name ccv)); [discriminate |].
+          destruct (Env_find env1 (cv_name ccv)); [discriminate |].
+          destruct (checkSortTele defaultFuel env1 (cv_type ccv)); [| discriminate].
+          set (env2 := mkEnv (CICtor ccv numParams numFields :: env_consts env1) (env_tables env1)) in *.
+          destruct (isReservedBasisName (cv_name rcv)); [discriminate |].
+          destruct (Env_find env2 (cv_name rcv)); [discriminate |].
+          inversion Hstep; subst. simpl in Hpc.
+          destruct (checkClosedTypeAndVal defaultFuel env2 (cv_type rcv) (rr_rhs rl));
+            [reflexivity | discriminate].
+        + destruct ci1; try discriminate;
+          destruct ci2 as [| | | | | ? ? ? [| ? ?]]; try discriminate;
+          destruct ci3 as [| | | | | ? ? ? [| ? ?]]; discriminate.
       - (* DeclQuot *)
         destruct qk; try discriminate;
           (destruct (isReservedBasisName (cv_name cv)); [discriminate |];
            destruct (Env_find env (cv_name cv)); [discriminate |];
-           destruct (isSortExpr (cv_type cv)); [| discriminate];
+           destruct (checkSortTele defaultFuel env (cv_type cv)); [| discriminate];
            inversion Hstep; subst; reflexivity). }
     rewrite Hdecl. apply (IH Hgc_rest).
 Qed.
@@ -945,26 +1276,42 @@ Proof.
     inversion Hstep; subst; simpl; right; exact HIn.
   - destruct (Env_find env quotName); [discriminate |].
     inversion Hstep; subst; simpl; right; exact HIn.
-  - destruct block as [| ci1 [| ci2 [| ci3 rest_b]]]; try discriminate.
+  - destruct block as [| ci1 [| ci2 [| ci3 [| ci4 rest_b]]]]; try discriminate.
     + destruct ci1 as [| | | cv caps | |]; try discriminate.
       destruct (isReservedBasisName (cv_name cv)); [discriminate |].
       destruct (Env_find env (cv_name cv)); [discriminate |].
-      destruct (isSortExpr (cv_type cv)); [| discriminate].
+      destruct (checkSortTele defaultFuel env (cv_type cv)); [| discriminate].
       inversion Hstep; subst; simpl; right; exact HIn.
     + destruct ci1 as [| | | cv caps | |]; try discriminate.
       destruct ci2 as [| | | | | rcv majorIdx rulePrefix [| rl rules]]; try discriminate.
       destruct (isReservedBasisName (cv_name cv)); [discriminate |].
       destruct (Env_find env (cv_name cv)); [discriminate |].
-      destruct (isSortExpr (cv_type cv)); [| discriminate].
+      destruct (checkSortTele defaultFuel env (cv_type cv)); [| discriminate].
       destruct (isReservedBasisName (cv_name rcv)); [discriminate |].
       destruct (Env_find (mkEnv (CIInd cv caps :: env_consts env) (env_tables env)) (cv_name rcv));
         [discriminate |].
       inversion Hstep; subst; simpl; right; right; exact HIn.
-    + destruct ci1; try discriminate; destruct ci2 as [| | | | | ? ? ? [| ? ?]]; discriminate.
+    + destruct ci1 as [| | | cv caps | |]; try discriminate.
+      destruct ci2 as [| | | | ccv numParams numFields | ? ? ? [| ? ?]]; try discriminate.
+      destruct ci3 as [| | | | | rcv majorIdx rulePrefix [| rl rules]]; try discriminate.
+      destruct (isReservedBasisName (cv_name cv)); [discriminate |].
+      destruct (Env_find env (cv_name cv)); [discriminate |].
+      destruct (checkSortTele defaultFuel env (cv_type cv)); [| discriminate].
+      set (env1 := mkEnv (CIInd cv caps :: env_consts env) (env_tables env)) in *.
+      destruct (isReservedBasisName (cv_name ccv)); [discriminate |].
+      destruct (Env_find env1 (cv_name ccv)); [discriminate |].
+      destruct (checkSortTele defaultFuel env1 (cv_type ccv)); [| discriminate].
+      set (env2 := mkEnv (CICtor ccv numParams numFields :: env_consts env1) (env_tables env1)) in *.
+      destruct (isReservedBasisName (cv_name rcv)); [discriminate |].
+      destruct (Env_find env2 (cv_name rcv)); [discriminate |].
+      inversion Hstep; subst; simpl; right; right; right; exact HIn.
+    + destruct ci1; try discriminate;
+      destruct ci2 as [| | | | | ? ? ? [| ? ?]]; try discriminate;
+      destruct ci3 as [| | | | | ? ? ? [| ? ?]]; discriminate.
   - destruct qk; try discriminate;
       (destruct (isReservedBasisName (cv_name cv)); [discriminate |];
        destruct (Env_find env (cv_name cv)); [discriminate |];
-       destruct (isSortExpr (cv_type cv)); [| discriminate];
+       destruct (checkSortTele defaultFuel env (cv_type cv)); [| discriminate];
        inversion Hstep; subst; simpl; right; exact HIn).
 Qed.
 
@@ -1002,6 +1349,7 @@ Qed.
 
 (** ** 6. Direct-to-`Expr` NDJSON Export Parser & `jsonWithTheoremFalse` Byte Template
     Ported from:
+    - ConLeche/Verify/Frontend/Digits.lean
     - ConLeche/Frontend/ExportC.lean
     - ConLeche/Frontend/Prepare.lean
     - ConLeche/Accepts.lean
@@ -1020,8 +1368,124 @@ Definition builtinPreludeDecls : list Declaration :=
 Definition builtinPreludeE : KernelError + (list Declaration * NatOpPinSet) :=
   inr (builtinPreludeDecls, mkNatOpPinSet 0 (ESort LZero) (ESort LZero)).
 
-(** Exact UTF-8 / ASCII byte sequences of the `lean4export` JSON line templates
-    (`ConLeche/Verify/Frontend/FalseLines.lean:L31-58`) *)
+(** ** 6a. Multi-Digit Decimal ASCII Rendering (`natToAscii`) and Parsing (`parseNat`)
+    (`ConLeche/Verify/Frontend/Digits.lean`) *)
+
+Definition isDigit (b : nat) : bool :=
+  Nat.leb 48 b && Nat.leb b 57.
+
+Fixpoint toDigits (fuel n : nat) : list nat :=
+  match fuel with
+  | 0 => []
+  | S fuel' =>
+    if Nat.ltb n 10 then [48 + n]
+    else toDigits fuel' (n / 10) ++ [48 + (n mod 10)]
+  end.
+
+Definition natToAscii (n : nat) : list nat :=
+  toDigits (S n) n.
+
+Fixpoint digitsVal_go (acc : nat) (ds : list nat) : nat :=
+  match ds with
+  | [] => acc
+  | d :: rest => digitsVal_go (acc * 10 + (d - 48)) rest
+  end.
+
+Definition digitsVal (ds : list nat) : nat :=
+  digitsVal_go 0 ds.
+
+Fixpoint takeDigits (bs : list nat) : list nat * list nat :=
+  match bs with
+  | [] => ([], [])
+  | b :: rest =>
+    if isDigit b then
+      let (ds, rem) := takeDigits rest in (b :: ds, rem)
+    else ([], b :: rest)
+  end.
+
+Definition parseNat (bs : list nat) : option (nat * list nat) :=
+  let (ds, rem) := takeDigits bs in
+  match ds with
+  | [] => None
+  | _ => Some (digitsVal ds, rem)
+  end.
+
+Theorem digitsVal_go_app : forall (ds1 ds2 : list nat) (acc : nat),
+  digitsVal_go acc (ds1 ++ ds2) = digitsVal_go (digitsVal_go acc ds1) ds2.
+Proof.
+  induction ds1 as [| d ds1' IH]; intros ds2 acc; simpl; [reflexivity |].
+  apply IH.
+Qed.
+
+Theorem toDigits_nonempty : forall (fuel n : nat),
+  0 < fuel -> toDigits fuel n <> [].
+Proof.
+  intros [| fuel'] n Hlt; [lia |].
+  simpl. destruct (Nat.ltb n 10).
+  - discriminate.
+  - intro Hnil. apply app_eq_nil in Hnil as [_ Hnil]. discriminate.
+Qed.
+
+Theorem isDigit_48_add : forall d : nat,
+  d < 10 -> isDigit (48 + d) = true.
+Proof.
+  intros d Hd. unfold isDigit.
+  apply andb_true_iff. split; apply Nat.leb_le; lia.
+Qed.
+
+Theorem toDigits_allDigits : forall (fuel n : nat),
+  n < fuel -> forallb isDigit (toDigits fuel n) = true.
+Proof.
+  induction fuel as [| fuel' IH]; intros n Hlt; [lia |].
+  cbn [toDigits]. destruct (Nat.ltb n 10) eqn:E.
+  - apply Nat.ltb_lt in E. cbn [forallb].
+    rewrite (isDigit_48_add n E). reflexivity.
+  - apply Nat.ltb_ge in E.
+    pose proof (Nat.div_mod n 10 ltac:(lia)) as Hdm.
+    pose proof (Nat.mod_upper_bound n 10 ltac:(lia)) as Hmod.
+    rewrite forallb_app, (IH (n / 10) ltac:(lia)).
+    cbn [forallb andb].
+    rewrite (isDigit_48_add (n mod 10) Hmod). reflexivity.
+Qed.
+
+Theorem toDigits_val : forall (fuel n : nat),
+  n < fuel -> digitsVal (toDigits fuel n) = n.
+Proof.
+  induction fuel as [| fuel' IH]; intros n Hlt; [lia |].
+  unfold digitsVal in *. cbn [toDigits].
+  destruct (Nat.ltb n 10) eqn:E.
+  - apply Nat.ltb_lt in E. cbn [digitsVal_go]. lia.
+  - apply Nat.ltb_ge in E.
+    pose proof (Nat.div_mod n 10 ltac:(lia)) as Hdm.
+    pose proof (Nat.mod_upper_bound n 10 ltac:(lia)) as Hmod.
+    rewrite digitsVal_go_app, (IH (n / 10) ltac:(lia)).
+    cbn [digitsVal_go]. lia.
+Qed.
+
+Theorem takeDigits_app : forall (ds : list nat) (c : nat) (rem : list nat),
+  forallb isDigit ds = true ->
+  isDigit c = false ->
+  takeDigits (ds ++ c :: rem) = (ds, c :: rem).
+Proof.
+  induction ds as [| d ds' IH]; intros c rem Hds Hc; simpl in *.
+  - rewrite Hc. reflexivity.
+  - apply andb_true_iff in Hds as [Hd Hds'].
+    rewrite Hd, (IH c rem Hds' Hc). reflexivity.
+Qed.
+
+Theorem parseNat_natToAscii : forall (n c : nat) (rem : list nat),
+  isDigit c = false ->
+  parseNat (natToAscii n ++ c :: rem) = Some (n, c :: rem).
+Proof.
+  intros n c rem Hc.
+  unfold parseNat, natToAscii.
+  rewrite (takeDigits_app (toDigits (S n) n) c rem (toDigits_allDigits (S n) n ltac:(lia)) Hc).
+  destruct (toDigits (S n) n) eqn:E.
+  - exfalso. exact (toDigits_nonempty (S n) n ltac:(lia) E).
+  - rewrite <- E, (toDigits_val (S n) n ltac:(lia)). reflexivity.
+Qed.
+
+(** ** 6b. Exact UTF-8 / ASCII Byte Templates (`ConLeche/Verify/Frontend/FalseLines.lean`) *)
 
 (** Prefix for {"in": *)
 Definition tpl_in : list nat := [123; 34; 105; 110; 34; 58].
@@ -1035,6 +1499,10 @@ Definition tpl_strFalse : list nat :=
 Definition tpl_strPre0 : list nat :=
   [44; 34; 115; 116; 114; 34; 58; 123; 34; 112; 114; 101; 34; 58; 48; 44; 34; 115; 116; 114;
    34; 58; 34].
+
+(** Suffix for "False"}} after tpl_strPre0 *)
+Definition tpl_falseClose : list nat :=
+  [70; 97; 108; 115; 101; 34; 125; 125].
 
 (** Suffix for <quote>}} *)
 Definition tpl_quoteClose : list nat := [34; 125; 125].
@@ -1067,22 +1535,23 @@ Definition tpl_value : list nat := [44; 34; 118; 97; 108; 117; 101; 34; 58].
 (** Suffix for }} *)
 Definition tpl_close : list nat := [125; 125].
 
-(** The four `lean4export` JSON template lines of `ConLeche/Accepts.lean`:
+(** The four `lean4export` JSON template lines of `ConLeche/Accepts.lean` with multi-digit decimal ASCII indices:
     1. `{"in":i,"str":{"pre":0,"str":"False"}}`
     2. `{"ie":j,"const":{"name":i,"us":[]}}`
     3. `{"in":k,"str":{"pre":0,"str":"<name>"}}`
     4. `{"thm":{"all":[k],"levelParams":[],"name":k,"type":j,"value":v}}` *)
 Definition line_nameFalse (i : nat) : list nat :=
-  tpl_in ++ (48 + i) :: tpl_strFalse.
+  tpl_in ++ natToAscii i ++ tpl_strFalse.
 
 Definition line_constFalse (j i : nat) : list nat :=
-  tpl_ie ++ (48 + j) :: (tpl_constName ++ (48 + i) :: tpl_usNil).
+  tpl_ie ++ natToAscii j ++ tpl_constName ++ natToAscii i ++ tpl_usNil.
 
 Definition line_nameThm (k nameId : nat) : list nat :=
-  tpl_in ++ (48 + k) :: (tpl_strPre0 ++ (48 + nameId) :: tpl_quoteClose).
+  tpl_in ++ natToAscii k ++ tpl_strPre0 ++ natToAscii nameId ++ tpl_quoteClose.
 
 Definition line_thm (k j v : nat) : list nat :=
-  tpl_thmAll ++ (48 + k) :: (tpl_lpsName ++ (48 + k) :: (tpl_type ++ (48 + j) :: (tpl_value ++ (48 + v) :: tpl_close))).
+  tpl_thmAll ++ natToAscii k ++ tpl_lpsName ++ natToAscii k ++
+  tpl_type ++ natToAscii j ++ tpl_value ++ natToAscii v ++ tpl_close.
 
 (** Byte-prefix matcher for JSON line scanning *)
 Fixpoint stripPrefix (pfx bs : list nat) : option (list nat) :=
@@ -1108,61 +1577,112 @@ Qed.
 
 (** Scanned syntax record for a `lean4export` JSON line (`LineRec` in `ConLeche/Frontend/ExportC.lean`) *)
 Inductive LineRec : Type :=
-  | LRNameStr   (idx pre strId : nat)
-  | LRExprConst (idx nameIdx : nat) (us : list nat)
-  | LRExprSort  (idx lvlIdx : nat)
-  | LRDeclThm   (nameIdx typeIdx valIdx : nat)
-  | LRBlank.
+  | LRHeader
+  | LRBlank
+  | LRNameStr    (idx pre strId : nat)
+  | LRNameNum    (idx pre numVal : nat)
+  | LRLevelSucc  (idx u : nat)
+  | LRLevelMax   (idx a b : nat)
+  | LRLevelIMax  (idx a b : nat)
+  | LRLevelParam (idx n : nat)
+  | LRExprBVar   (idx k : nat)
+  | LRExprSort   (idx lvlIdx : nat)
+  | LRExprConst  (idx nameIdx : nat) (us : list nat)
+  | LRExprApp    (idx f a : nat)
+  | LRExprLam    (idx ty bd : nat)
+  | LRExprForall (idx ty bd : nat)
+  | LRExprLet    (idx ty vl bd : nat)
+  | LRExprProj   (idx tn ix s : nat)
+  | LRExprNatVal (idx n : nat)
+  | LRExprStrVal (idx : nat) (s : list nat)
+  | LRDeclAxiom  (nameIdx typeIdx : nat)
+  | LRDeclDefn   (nameIdx typeIdx valIdx : nat)
+  | LRDeclThm    (nameIdx typeIdx valIdx : nat)
+  | LRDeclOpaque (nameIdx typeIdx valIdx : nat)
+  | LRDeclQuot   (qk : QuotKind) (nameIdx typeIdx : nat)
+  | LRDeclInd    (numParams nameIdx typeIdx : nat).
 
-(** Naive byte-level line scanner (`scanLineSpec` / `naiveLine` in `ConLeche/Verify/Frontend/FalseLines.lean`) *)
+(** Byte-level line scanner using multi-digit `parseNat` (`ConLeche/Verify/Frontend/FalseLines.lean`) *)
 Definition scanLine (line : list nat) : KernelError + LineRec :=
   match stripPrefix tpl_in line with
-  | Some (bi :: rest1) =>
-    match stripPrefix tpl_strPre0 rest1 with
-    | Some (b0 :: rest2) =>
-      match rest2 with
-      | [34; 125; 125] =>
-        inr (LRNameStr (bi - 48) 0 (b0 - 48))
-      | [97; 108; 115; 101; 34; 125; 125] =>
-        if Nat.eqb b0 70 then inr (LRNameStr (bi - 48) 0 1)
-        else inl ErrParseError
-      | _ => inl ErrParseError
-      end
-    | _ => inl ErrParseError
-    end
-  | _ =>
-    match stripPrefix tpl_ie line with
-    | Some (bj :: rest1) =>
-      match stripPrefix tpl_constName rest1 with
-      | Some (bi :: rest2) =>
-        match stripPrefix tpl_usNil rest2 with
-        | Some [] => inr (LRExprConst (bj - 48) (bi - 48) [])
-        | _ => inl ErrParseError
+  | Some rest0 =>
+    match parseNat rest0 with
+    | Some (i, rest1) =>
+      match stripPrefix tpl_strPre0 rest1 with
+      | Some rest2 =>
+        match parseNat rest2 with
+        | Some (nameId, rest3) =>
+          match stripPrefix tpl_quoteClose rest3 with
+          | Some [] => inr (LRNameStr i 0 nameId)
+          | _ => inl ErrParseError
+          end
+        | None =>
+          match stripPrefix tpl_falseClose rest2 with
+          | Some [] => inr (LRNameStr i 0 1)
+          | _ => inl ErrParseError
+          end
         end
-      | _ => inl ErrParseError
+      | None => inl ErrParseError
       end
-    | _ =>
-      match stripPrefix tpl_thmAll line with
-      | Some (bk1 :: rest1) =>
-        match stripPrefix tpl_lpsName rest1 with
-        | Some (bk2 :: rest2) =>
-          if Nat.eqb bk1 bk2 then
-            match stripPrefix tpl_type rest2 with
-            | Some (bj :: rest3) =>
-              match stripPrefix tpl_value rest3 with
-              | Some (bv :: rest4) =>
-                match stripPrefix tpl_close rest4 with
-                | Some [] => inr (LRDeclThm (bk1 - 48) (bj - 48) (bv - 48))
-                | _ => inl ErrParseError
-                end
-              | _ => inl ErrParseError
-              end
+    | None => inl ErrParseError
+    end
+  | None =>
+    match stripPrefix tpl_ie line with
+    | Some rest0 =>
+      match parseNat rest0 with
+      | Some (j, rest1) =>
+        match stripPrefix tpl_constName rest1 with
+        | Some rest2 =>
+          match parseNat rest2 with
+          | Some (i, rest3) =>
+            match stripPrefix tpl_usNil rest3 with
+            | Some [] => inr (LRExprConst j i [])
             | _ => inl ErrParseError
             end
-          else inl ErrParseError
-        | _ => inl ErrParseError
+          | None => inl ErrParseError
+          end
+        | None => inl ErrParseError
         end
-      | _ =>
+      | None => inl ErrParseError
+      end
+    | None =>
+      match stripPrefix tpl_thmAll line with
+      | Some rest0 =>
+        match parseNat rest0 with
+        | Some (k1, rest1) =>
+          match stripPrefix tpl_lpsName rest1 with
+          | Some rest2 =>
+            match parseNat rest2 with
+            | Some (k2, rest3) =>
+              if Nat.eqb k1 k2 then
+                match stripPrefix tpl_type rest3 with
+                | Some rest4 =>
+                  match parseNat rest4 with
+                  | Some (j, rest5) =>
+                    match stripPrefix tpl_value rest5 with
+                    | Some rest6 =>
+                      match parseNat rest6 with
+                      | Some (v, rest7) =>
+                        match stripPrefix tpl_close rest7 with
+                        | Some [] => inr (LRDeclThm k1 j v)
+                        | _ => inl ErrParseError
+                        end
+                      | None => inl ErrParseError
+                      end
+                    | None => inl ErrParseError
+                    end
+                  | None => inl ErrParseError
+                  end
+                | None => inl ErrParseError
+                end
+              else inl ErrParseError
+            | None => inl ErrParseError
+            end
+          | None => inl ErrParseError
+          end
+        | None => inl ErrParseError
+        end
+      | None =>
         match line with
         | [] => inr LRBlank
         | _ => inl ErrParseError
@@ -1171,47 +1691,65 @@ Definition scanLine (line : list nat) : KernelError + LineRec :=
     end
   end.
 
+Theorem parseNat_natToAscii_head : forall (n : nat) (rem : list nat),
+  match rem with
+  | [] => False
+  | c :: _ => isDigit c = false
+  end ->
+  parseNat (natToAscii n ++ rem) = Some (n, rem).
+Proof.
+  intros n [| c rem'] H; [contradiction |].
+  exact (parseNat_natToAscii n c rem' H).
+Qed.
+
 Theorem scanLine_nameFalse : forall i : nat,
   scanLine (line_nameFalse i) = inr (LRNameStr i 0 1).
 Proof.
   intro i. unfold line_nameFalse, scanLine.
   rewrite stripPrefix_app_same.
-  assert (Hfalse : stripPrefix tpl_strPre0 tpl_strFalse = Some [70; 97; 108; 115; 101; 34; 125; 125]).
-  { reflexivity. }
-  rewrite Hfalse. simpl.
-  replace (i - 0) with i by lia. reflexivity.
+  erewrite parseNat_natToAscii_head; [| reflexivity].
+  assert (Hfalse : stripPrefix tpl_strPre0 tpl_strFalse = Some tpl_falseClose) by reflexivity.
+  rewrite Hfalse. simpl. reflexivity.
 Qed.
 
 Theorem scanLine_nameThm : forall k nameId : nat,
   scanLine (line_nameThm k nameId) = inr (LRNameStr k 0 nameId).
 Proof.
   intros k nameId. unfold line_nameThm, scanLine.
-  rewrite !stripPrefix_app_same. simpl.
-  replace (k - 0) with k by lia.
-  replace (nameId - 0) with nameId by lia.
-  reflexivity.
+  rewrite stripPrefix_app_same.
+  erewrite parseNat_natToAscii_head; [| reflexivity].
+  rewrite stripPrefix_app_same.
+  erewrite parseNat_natToAscii_head; [| reflexivity].
+  simpl. reflexivity.
 Qed.
 
 Theorem scanLine_constFalse : forall j i : nat,
   scanLine (line_constFalse j i) = inr (LRExprConst j i []).
 Proof.
   intros j i. unfold line_constFalse, scanLine.
-  cbn -[Nat.sub Nat.add].
-  replace (48 + j - 48) with j by lia.
-  replace (48 + i - 48) with i by lia.
-  reflexivity.
+  cbn [stripPrefix Nat.eqb].
+  rewrite stripPrefix_app_same.
+  erewrite parseNat_natToAscii_head; [| reflexivity].
+  rewrite stripPrefix_app_same.
+  erewrite parseNat_natToAscii_head; [| reflexivity].
+  simpl. reflexivity.
 Qed.
 
 Theorem scanLine_thm : forall k j v : nat,
   scanLine (line_thm k j v) = inr (LRDeclThm k j v).
 Proof.
   intros k j v. unfold line_thm, scanLine.
-  cbn -[Nat.sub Nat.add].
+  cbn [stripPrefix Nat.eqb].
+  rewrite stripPrefix_app_same.
+  erewrite parseNat_natToAscii_head; [| reflexivity].
+  rewrite stripPrefix_app_same.
+  erewrite parseNat_natToAscii_head; [| reflexivity].
   rewrite Nat.eqb_refl.
-  replace (48 + k - 48) with k by lia.
-  replace (48 + j - 48) with j by lia.
-  replace (48 + v - 48) with v by lia.
-  reflexivity.
+  rewrite stripPrefix_app_same.
+  erewrite parseNat_natToAscii_head; [| reflexivity].
+  rewrite stripPrefix_app_same.
+  erewrite parseNat_natToAscii_head; [| reflexivity].
+  simpl. reflexivity.
 Qed.
 
 (** Direct parse state `StateD` with single-assignment index tables (`ConLeche/Frontend/ExportC.lean`) *)
@@ -1257,13 +1795,65 @@ Definition StateD_init : StateD :=
 
 Definition applyLine (st : StateD) (lr : LineRec) : KernelError + StateD :=
   match lr with
-  | LRBlank => inr st
+  | LRHeader | LRBlank => inr st
   | LRNameStr i pre s =>
     if table_bound (st_names st) i then inl ErrParseError
     else match table_get (st_names st) pre with
          | Some pName =>
            inr (mkStateD ((i, NStr pName s) :: st_names st)
                          (st_levels st) (st_exprs st) (st_decls st))
+         | None => inl ErrParseError
+         end
+  | LRNameNum i pre n =>
+    if table_bound (st_names st) i then inl ErrParseError
+    else match table_get (st_names st) pre with
+         | Some pName =>
+           inr (mkStateD ((i, NNum pName n) :: st_names st)
+                         (st_levels st) (st_exprs st) (st_decls st))
+         | None => inl ErrParseError
+         end
+  | LRLevelSucc i u =>
+    if table_bound (st_levels st) i then inl ErrParseError
+    else match table_get (st_levels st) u with
+         | Some lv =>
+           inr (mkStateD (st_names st) ((i, LSucc lv) :: st_levels st)
+                         (st_exprs st) (st_decls st))
+         | None => inl ErrParseError
+         end
+  | LRLevelMax i a b =>
+    if table_bound (st_levels st) i then inl ErrParseError
+    else match table_get (st_levels st) a, table_get (st_levels st) b with
+         | Some la, Some lb =>
+           inr (mkStateD (st_names st) ((i, LMax la lb) :: st_levels st)
+                         (st_exprs st) (st_decls st))
+         | _, _ => inl ErrParseError
+         end
+  | LRLevelIMax i a b =>
+    if table_bound (st_levels st) i then inl ErrParseError
+    else match table_get (st_levels st) a, table_get (st_levels st) b with
+         | Some la, Some lb =>
+           inr (mkStateD (st_names st) ((i, LIMax la lb) :: st_levels st)
+                         (st_exprs st) (st_decls st))
+         | _, _ => inl ErrParseError
+         end
+  | LRLevelParam i n =>
+    if table_bound (st_levels st) i then inl ErrParseError
+    else match table_get (st_names st) n with
+         | Some nm =>
+           inr (mkStateD (st_names st) ((i, LParam nm) :: st_levels st)
+                         (st_exprs st) (st_decls st))
+         | None => inl ErrParseError
+         end
+  | LRExprBVar j k =>
+    if table_bound (st_exprs st) j then inl ErrParseError
+    else inr (mkStateD (st_names st) (st_levels st)
+                       ((j, EBVar k) :: st_exprs st) (st_decls st))
+  | LRExprSort j u =>
+    if table_bound (st_exprs st) j then inl ErrParseError
+    else match table_get (st_levels st) u with
+         | Some lv =>
+           inr (mkStateD (st_names st) (st_levels st)
+                         ((j, ESort lv) :: st_exprs st) (st_decls st))
          | None => inl ErrParseError
          end
   | LRExprConst j i us =>
@@ -1274,20 +1864,95 @@ Definition applyLine (st : StateD) (lr : LineRec) : KernelError + StateD :=
                          ((j, EConst nm []) :: st_exprs st) (st_decls st))
          | _, _ => inl ErrParseError
          end
-  | LRExprSort j u =>
+  | LRExprApp j f a =>
     if table_bound (st_exprs st) j then inl ErrParseError
-    else match table_get (st_levels st) u with
-         | Some lv =>
+    else match table_get (st_exprs st) f, table_get (st_exprs st) a with
+         | Some ef, Some ea =>
            inr (mkStateD (st_names st) (st_levels st)
-                         ((j, ESort lv) :: st_exprs st) (st_decls st))
-         | None => inl ErrParseError
+                         ((j, EApp ef ea) :: st_exprs st) (st_decls st))
+         | _, _ => inl ErrParseError
          end
+  | LRExprLam j ty bd =>
+    if table_bound (st_exprs st) j then inl ErrParseError
+    else match table_get (st_exprs st) ty, table_get (st_exprs st) bd with
+         | Some ety, Some ebd =>
+           inr (mkStateD (st_names st) (st_levels st)
+                         ((j, ELam ety ebd) :: st_exprs st) (st_decls st))
+         | _, _ => inl ErrParseError
+         end
+  | LRExprForall j ty bd =>
+    if table_bound (st_exprs st) j then inl ErrParseError
+    else match table_get (st_exprs st) ty, table_get (st_exprs st) bd with
+         | Some ety, Some ebd =>
+           inr (mkStateD (st_names st) (st_levels st)
+                         ((j, EForall ety ebd) :: st_exprs st) (st_decls st))
+         | _, _ => inl ErrParseError
+         end
+  | LRExprLet j ty vl bd =>
+    if table_bound (st_exprs st) j then inl ErrParseError
+    else match table_get (st_exprs st) ty, table_get (st_exprs st) vl, table_get (st_exprs st) bd with
+         | Some ety, Some evl, Some ebd =>
+           inr (mkStateD (st_names st) (st_levels st)
+                         ((j, ELet ety evl ebd) :: st_exprs st) (st_decls st))
+         | _, _, _ => inl ErrParseError
+         end
+  | LRExprProj j tn ix s =>
+    if table_bound (st_exprs st) j then inl ErrParseError
+    else match table_get (st_names st) tn, table_get (st_exprs st) s with
+         | Some nm, Some es =>
+           inr (mkStateD (st_names st) (st_levels st)
+                         ((j, EProj nm ix es) :: st_exprs st) (st_decls st))
+         | _, _ => inl ErrParseError
+         end
+  | LRExprNatVal j n =>
+    if table_bound (st_exprs st) j then inl ErrParseError
+    else inr (mkStateD (st_names st) (st_levels st)
+                       ((j, ELit (LitNat n)) :: st_exprs st) (st_decls st))
+  | LRExprStrVal j s =>
+    if table_bound (st_exprs st) j then inl ErrParseError
+    else inr (mkStateD (st_names st) (st_levels st)
+                       ((j, ELit (LitStr s)) :: st_exprs st) (st_decls st))
+  | LRDeclAxiom k j =>
+    match table_get (st_names st) k, table_get (st_exprs st) j with
+    | Some nm, Some ty =>
+      inr (mkStateD (st_names st) (st_levels st) (st_exprs st)
+                    (st_decls st ++ [DeclAxiom (mkConstantVal nm [] ty)]))
+    | _, _ => inl ErrParseError
+    end
+  | LRDeclDefn k j v =>
+    match table_get (st_names st) k, table_get (st_exprs st) j, table_get (st_exprs st) v with
+    | Some nm, Some ty, Some vl =>
+      inr (mkStateD (st_names st) (st_levels st) (st_exprs st)
+                    (st_decls st ++ [DeclDefn (mkConstantVal nm [] ty) vl HintOpaque]))
+    | _, _, _ => inl ErrParseError
+    end
   | LRDeclThm k j v =>
     match table_get (st_names st) k, table_get (st_exprs st) j, table_get (st_exprs st) v with
     | Some nm, Some ty, Some vl =>
       inr (mkStateD (st_names st) (st_levels st) (st_exprs st)
                     (st_decls st ++ [DeclThm (mkConstantVal nm [] ty) vl]))
     | _, _, _ => inl ErrParseError
+    end
+  | LRDeclOpaque k j v =>
+    match table_get (st_names st) k, table_get (st_exprs st) j, table_get (st_exprs st) v with
+    | Some nm, Some ty, Some vl =>
+      inr (mkStateD (st_names st) (st_levels st) (st_exprs st)
+                    (st_decls st ++ [DeclOpaque (mkConstantVal nm [] ty) vl]))
+    | _, _, _ => inl ErrParseError
+    end
+  | LRDeclQuot qk k j =>
+    match table_get (st_names st) k, table_get (st_exprs st) j with
+    | Some nm, Some ty =>
+      inr (mkStateD (st_names st) (st_levels st) (st_exprs st)
+                    (st_decls st ++ [DeclQuot qk (mkConstantVal nm [] ty)]))
+    | _, _ => inl ErrParseError
+    end
+  | LRDeclInd nP k j =>
+    match table_get (st_names st) k, table_get (st_exprs st) j with
+    | Some nm, Some ty =>
+      inr (mkStateD (st_names st) (st_levels st) (st_exprs st)
+                    (st_decls st ++ [DeclInd [CIInd (mkConstantVal nm [] ty) defaultCaps] nP]))
+    | _, _ => inl ErrParseError
     end
   end.
 
@@ -1312,31 +1977,16 @@ Qed.
 Theorem applyLine_keeps : forall (st st' : StateD) (lr : LineRec),
   applyLine st lr = inr st' -> Keeps st st'.
 Proof.
-  intros st st' [idx pre strId | idx nameIdx us | idx lvlIdx | nameIdx typeIdx valIdx |] H;
-    simpl in H.
-  - destruct (table_bound (st_names st) idx) eqn:Hb; [discriminate |].
-    destruct (table_get (st_names st) pre) as [pName |]; [| discriminate].
-    inversion H; subst st'. unfold Keeps; simpl.
-    repeat split; auto.
-    intros i n Hget. exact (table_get_insert_keep (st_names st) idx i _ n Hb Hget).
-  - destruct (table_bound (st_exprs st) idx) eqn:Hb; [discriminate |].
-    destruct (table_get (st_names st) nameIdx) as [nm |]; [| discriminate].
-    destruct us; [| discriminate].
-    inversion H; subst st'. unfold Keeps; simpl.
-    repeat split; auto.
-    intros j e Hget. exact (table_get_insert_keep (st_exprs st) idx j _ e Hb Hget).
-  - destruct (table_bound (st_exprs st) idx) eqn:Hb; [discriminate |].
-    destruct (table_get (st_levels st) lvlIdx) as [lv |]; [| discriminate].
-    inversion H; subst st'. unfold Keeps; simpl.
-    repeat split; auto.
-    intros j e Hget. exact (table_get_insert_keep (st_exprs st) idx j _ e Hb Hget).
-  - destruct (table_get (st_names st) nameIdx) as [nm |]; [| discriminate].
-    destruct (table_get (st_exprs st) typeIdx) as [ty |]; [| discriminate].
-    destruct (table_get (st_exprs st) valIdx) as [vl |]; [| discriminate].
-    inversion H; subst st'. unfold Keeps; simpl.
-    repeat split; auto.
-    intros d HIn. apply in_or_app. left. exact HIn.
-  - inversion H; subst st'. apply Keeps_refl.
+  intros st st' lr H; destruct lr; simpl in H;
+    repeat match goal with
+    | [ H : (if ?b then _ else _) = inr _ |- _ ] =>
+      destruct b eqn:?; [discriminate |]
+    | [ H : match ?x with | _ => _ end = inr _ |- _ ] =>
+      destruct x eqn:?; try discriminate
+    end;
+    inversion H; subst st'; unfold Keeps; simpl; repeat split; auto;
+    try (intros ? ? Hget; eapply table_get_insert_keep; eassumption);
+    try (intros d HIn; apply in_or_app; left; exact HIn).
 Qed.
 
 Theorem applyLine_nameFalse : forall (st st' : StateD) (i : nat),
@@ -1476,34 +2126,55 @@ Proof.
   rewrite forallb_app, H1, H2. reflexivity.
 Qed.
 
-Theorem noNewline_byte_48 : forall n : nat,
-  negb (Nat.eqb (48 + n) 10) = true.
+Theorem isDigit_noNewline : forall b : nat,
+  isDigit b = true -> negb (Nat.eqb b 10) = true.
 Proof.
-  intro n. apply negb_true_iff, Nat.eqb_neq. lia.
+  intros b H. unfold isDigit in H.
+  apply andb_true_iff in H as [H1 H2].
+  apply Nat.leb_le in H1. apply Nat.leb_le in H2.
+  apply negb_true_iff, Nat.eqb_neq. lia.
+Qed.
+
+Theorem forallb_isDigit_noNewline : forall ds : list nat,
+  forallb isDigit ds = true -> noNewline ds = true.
+Proof.
+  induction ds as [| d ds' IH]; intro H; simpl in *; [reflexivity |].
+  apply andb_true_iff in H as [Hd Hds'].
+  rewrite (isDigit_noNewline d Hd), (IH Hds'). reflexivity.
+Qed.
+
+Theorem noNewline_natToAscii : forall n : nat,
+  noNewline (natToAscii n) = true.
+Proof.
+  intro n. apply forallb_isDigit_noNewline, toDigits_allDigits. lia.
 Qed.
 
 Theorem noNewline_line_nameFalse : forall i : nat,
   noNewline (line_nameFalse i) = true.
 Proof.
-  intro i. reflexivity.
+  intro i. unfold line_nameFalse.
+  repeat apply noNewline_app; try reflexivity; apply noNewline_natToAscii.
 Qed.
 
 Theorem noNewline_line_constFalse : forall j i : nat,
   noNewline (line_constFalse j i) = true.
 Proof.
-  intros j i. reflexivity.
+  intros j i. unfold line_constFalse.
+  repeat apply noNewline_app; try reflexivity; apply noNewline_natToAscii.
 Qed.
 
 Theorem noNewline_line_nameThm : forall k nameId : nat,
   noNewline (line_nameThm k nameId) = true.
 Proof.
-  intros k nameId. reflexivity.
+  intros k nameId. unfold line_nameThm.
+  repeat apply noNewline_app; try reflexivity; apply noNewline_natToAscii.
 Qed.
 
 Theorem noNewline_line_thm : forall k j v : nat,
   noNewline (line_thm k j v) = true.
 Proof.
-  intros k j v. reflexivity.
+  intros k j v. unfold line_thm.
+  repeat apply noNewline_app; try reflexivity; apply noNewline_natToAscii.
 Qed.
 
 (** Streaming chunk parser (`parseChunks` in `ConLeche/Frontend/ExportC.lean`) *)

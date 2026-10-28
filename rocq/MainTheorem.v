@@ -308,6 +308,47 @@ Proof.
     intro Heq. exfalso. exact (Hneq Heq).
 Defined.
 
+(** Extending `EnvModel` with a type former, constructor, or quotient declaration whose type is a sort
+    or a well-typed closed sort-ending Π-telescope (`checkSortTele`) *)
+Theorem extend_EnvModel_sortTele : forall (fuel : nat) (env : Env) (m : EnvModel env) (ci : ConstantInfo),
+  let cv := toConstantVal ci in
+  isReservedBasisName (cv_name cv) = false ->
+  Env_find env (cv_name cv) = None ->
+  checkSortTele fuel env (cv_type cv) = true ->
+  const_value ci = None ->
+  EnvModel (mkEnv (ci :: env_consts env) (env_tables env)).
+Proof.
+  intros fuel env m ci cv Hres Hfresh Hsort Hnone.
+  unfold checkSortTele in Hsort.
+  destruct (isSortExpr (cv_type cv)) eqn:HisSort.
+  - exact (extend_EnvModel_sortType env m ci Hres Hfresh HisSort Hnone).
+  - simpl in Hsort.
+    set (rho0 := fun _ : nat => empty).
+    set (val0 := fun psi : Name -> nat => sortTeleVal (em_cval m) env psi rho0 (cv_type cv)).
+    apply (extend_EnvModel_general env m ci val0 Hfresh).
+    + intros psi1 psi2 Hpsi. unfold val0.
+      exact (sortTeleVal_phi_congr (em_cval m) (@em_cval_congr _ _ env m) env psi1 psi2 (cv_type cv) rho0 Hpsi).
+    + intros phi rho.
+      apply andb_true_iff in Hsort as [Htele Hchk].
+      destruct (checkClosedType_sound fuel env (cv_type cv) Hchk) as [HT0 [s [u [HinfT Hreds]]]].
+      assert (Hsat0 : Sat (em_cval m) env phi [] rho) by exact I.
+      pose proof (infer_sound env m phi [] (cv_type cv) s HinfT) as HsemT.
+      pose proof (red_sound env m phi [] s (ESort u) Hreds) as Hsems.
+      destruct (mem_typeU_of env m phi HsemT Hsems Hsat0) as [HwT HmemT].
+      pose proof (IsTy_of_mem_typeU HmemT) as HTT.
+      split; [exact HwT | split; [exact HTT |]].
+      unfold val0.
+      rewrite (sortTeleVal_closed (em_cval m) env phi (cv_type cv) rho0 rho HT0).
+      exact (sortTeleVal_mem (em_cval m) env phi (cv_type cv) rho Htele HwT).
+    + intros v Hv. rewrite Hnone in Hv. discriminate.
+    + apply isReservedBasisName_false_iff in Hres as [Hnf _].
+      intro Heq. exfalso. exact (Hnf Heq).
+    + apply isReservedBasisName_false_iff in Hres as [_ [Hne _]].
+      intro Heq. exfalso. exact (Hne Heq).
+    + apply isReservedBasisName_false_iff in Hres as [_ [_ Hneq]].
+      intro Heq. exfalso. exact (Hneq Heq).
+Defined.
+
 (** Set-theoretic value of `Eq` (`eqVal`) and its model properties *)
 Definition eqVal (psi : Name -> nat) : V :=
   lamV (typeU (psi uParamName))
@@ -436,39 +477,64 @@ Proof.
     inversion Hchk; subst env'.
     exact (extend_EnvModel_sortType env m quotCI eq_refl Hfresh eq_refl eq_refl).
   - (* DeclInd *)
-    destruct block as [| ci1 [| ci2 [| ci3 rest_b]]]; try discriminate.
+    destruct block as [| ci1 [| ci2 [| ci3 [| ci4 rest_b]]]]; try discriminate.
     + (* [CIInd cv caps] *)
       destruct ci1 as [| | | cv caps | |]; try discriminate.
       destruct (isReservedBasisName (cv_name cv)) eqn:Hres; [discriminate |].
       destruct (Env_find env (cv_name cv)) eqn:Hfresh; [discriminate |].
-      destruct (isSortExpr (cv_type cv)) eqn:Hsort; [| discriminate].
+      destruct (checkSortTele defaultFuel env (cv_type cv)) eqn:Hsort; [| discriminate].
       inversion Hchk; subst env'.
-      exact (extend_EnvModel_sortType env m (CIInd cv caps) Hres Hfresh Hsort eq_refl).
+      exact (extend_EnvModel_sortTele defaultFuel env m (CIInd cv caps) Hres Hfresh Hsort eq_refl).
     + (* [CIInd cv caps; CIRec rcv majorIdx rulePrefix (rl :: rules)] *)
       destruct ci1 as [| | | cv caps | |]; try discriminate.
       destruct ci2 as [| | | | | rcv majorIdx rulePrefix [| rl rules]]; try discriminate.
       destruct (isReservedBasisName (cv_name cv)) eqn:Hres1; [discriminate |].
       destruct (Env_find env (cv_name cv)) eqn:Hfresh1; [discriminate |].
-      destruct (isSortExpr (cv_type cv)) eqn:Hsort1; [| discriminate].
+      destruct (checkSortTele defaultFuel env (cv_type cv)) eqn:Hsort1; [| discriminate].
       set (env1 := mkEnv (CIInd cv caps :: env_consts env) (env_tables env)) in *.
       destruct (isReservedBasisName (cv_name rcv)) eqn:Hres2; [discriminate |].
       destruct (Env_find env1 (cv_name rcv)) eqn:Hfresh2; [discriminate |].
       destruct (checkClosedTypeAndVal fuel env1 (cv_type rcv) (rr_rhs rl)) eqn:Hok2;
         [| discriminate].
       inversion Hchk; subst env'.
-      pose proof (extend_EnvModel_sortType env m (CIInd cv caps) Hres1 Hfresh1 Hsort1 eq_refl) as m1.
+      pose proof (extend_EnvModel_sortTele defaultFuel env m (CIInd cv caps) Hres1 Hfresh1 Hsort1 eq_refl) as m1.
       eapply (extend_EnvModel_checked fuel env1 m1
                 (CIRec rcv majorIdx rulePrefix (rl :: rules)) (rr_rhs rl)
                 Hres2 Hfresh2 Hok2).
       intros v Hv. simpl in Hv. inversion Hv. reflexivity.
-    + destruct ci1; try discriminate; destruct ci2 as [| | | | | ? ? ? [| ? ?]]; discriminate.
+    + (* [CIInd cv caps; CICtor ccv numParams numFields; CIRec rcv majorIdx rulePrefix (rl :: rules)] *)
+      destruct ci1 as [| | | cv caps | |]; try discriminate.
+      destruct ci2 as [| | | | ccv numParams numFields | ? ? ? [| ? ?]]; try discriminate.
+      destruct ci3 as [| | | | | rcv majorIdx rulePrefix [| rl rules]]; try discriminate.
+      destruct (isReservedBasisName (cv_name cv)) eqn:Hres1; [discriminate |].
+      destruct (Env_find env (cv_name cv)) eqn:Hfresh1; [discriminate |].
+      destruct (checkSortTele defaultFuel env (cv_type cv)) eqn:Hsort1; [| discriminate].
+      set (env1 := mkEnv (CIInd cv caps :: env_consts env) (env_tables env)) in *.
+      destruct (isReservedBasisName (cv_name ccv)) eqn:Hres2; [discriminate |].
+      destruct (Env_find env1 (cv_name ccv)) eqn:Hfresh2; [discriminate |].
+      destruct (checkSortTele defaultFuel env1 (cv_type ccv)) eqn:Hsort2; [| discriminate].
+      set (env2 := mkEnv (CICtor ccv numParams numFields :: env_consts env1) (env_tables env1)) in *.
+      destruct (isReservedBasisName (cv_name rcv)) eqn:Hres3; [discriminate |].
+      destruct (Env_find env2 (cv_name rcv)) eqn:Hfresh3; [discriminate |].
+      destruct (checkClosedTypeAndVal fuel env2 (cv_type rcv) (rr_rhs rl)) eqn:Hok3;
+        [| discriminate].
+      inversion Hchk; subst env'.
+      pose proof (extend_EnvModel_sortTele defaultFuel env m (CIInd cv caps) Hres1 Hfresh1 Hsort1 eq_refl) as m1.
+      pose proof (extend_EnvModel_sortTele defaultFuel env1 m1 (CICtor ccv numParams numFields) Hres2 Hfresh2 Hsort2 eq_refl) as m2.
+      eapply (extend_EnvModel_checked fuel env2 m2
+                (CIRec rcv majorIdx rulePrefix (rl :: rules)) (rr_rhs rl)
+                Hres3 Hfresh3 Hok3).
+      intros v Hv. simpl in Hv. inversion Hv. reflexivity.
+    + destruct ci1; try discriminate;
+      destruct ci2 as [| | | | | ? ? ? [| ? ?]]; try discriminate;
+      destruct ci3 as [| | | | | ? ? ? [| ? ?]]; discriminate.
   - (* DeclQuot *)
     destruct qk; try discriminate;
       (destruct (isReservedBasisName (cv_name cv)) eqn:Hres; [discriminate |];
        destruct (Env_find env (cv_name cv)) eqn:Hfresh; [discriminate |];
-       destruct (isSortExpr (cv_type cv)) eqn:Hsort; [| discriminate];
+       destruct (checkSortTele defaultFuel env (cv_type cv)) eqn:Hsort; [| discriminate];
        inversion Hchk; subst env';
-       exact (extend_EnvModel_sortType env m (CIAxiom cv) Hres Hfresh Hsort eq_refl)).
+       exact (extend_EnvModel_sortTele defaultFuel env m (CIAxiom cv) Hres Hfresh Hsort eq_refl)).
 Defined.
 
 Theorem checkDeclsPure_go_preserves : forall (fuel : nat) (mode : CheckMode)

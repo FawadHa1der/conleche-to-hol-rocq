@@ -1243,5 +1243,71 @@ Proof.
   intros i Hi; lia.
 Qed.
 
+(** ** 10. Canonical Set Witness for Sort-Ending Π-Telescopes (`sortTeleVal`) *)
+
+Fixpoint sortTeleVal (cval : Name -> (Name -> nat) -> V) (env : Env)
+    (phi : Name -> nat) (rho : nat -> V) (T : Expr) : V :=
+  match T with
+  | ESort _ => empty
+  | EForall A B =>
+    lamV (interp cval env phi rho A)
+         (fun x => sortTeleVal cval env phi (push x rho) B)
+  | _ => empty
+  end.
+
+Theorem sortTeleVal_phi_congr : forall (cval : Name -> (Name -> nat) -> V)
+    (Hcongr : forall c psi1 psi2, (forall n, psi1 n = psi2 n) -> cval c psi1 = cval c psi2)
+    (env : Env) (phi1 phi2 : Name -> nat) (T : Expr) (rho : nat -> V),
+  (forall n, phi1 n = phi2 n) ->
+  sortTeleVal cval env phi1 rho T = sortTeleVal cval env phi2 rho T.
+Proof.
+  intros cval Hcongr env phi1 phi2 T.
+  induction T as [i | idx ty IHty | u | c vs | f IHf a IHa | A IHA b IHb | A IHA B IHB | T0 IHT v IHv b IHb | l | s i sub IHsub];
+    intros rho Hphi; simpl; auto.
+  rewrite (interp_phi_congr cval Hcongr env phi1 phi2 A rho Hphi).
+  apply lamV_congr. intros x _. apply (IHB (push x rho) Hphi).
+Qed.
+
+Theorem sortTeleVal_bounded_ext : forall cval env phi (T : Expr) (k : nat) (rho1 rho2 : nat -> V),
+  looseBVarsBounded k T = true ->
+  (forall i, i < k -> rho1 i = rho2 i) ->
+  sortTeleVal cval env phi rho1 T = sortTeleVal cval env phi rho2 T.
+Proof.
+  intros cval env phi T.
+  induction T as [i | idx ty IHty | u | c vs | f IHf a IHa | A IHA b IHb | A IHA B IHB | T0 IHT v IHv b IHb | l | s i sub IHsub];
+    intros k rho1 rho2 Hk Hrho; simpl in *; auto.
+  apply andb_true_iff in Hk as [H1 H2].
+  rewrite (interp_bounded_ext cval env phi A k rho1 rho2 H1 Hrho).
+  apply lamV_congr. intros x _.
+  apply (IHB (S k) (push x rho1) (push x rho2) H2).
+  intros [| j] Hj; simpl; [reflexivity | apply Hrho; lia].
+Qed.
+
+Theorem sortTeleVal_closed : forall cval env phi (T : Expr) (rho1 rho2 : nat -> V),
+  looseBVarsBounded 0 T = true ->
+  sortTeleVal cval env phi rho1 T = sortTeleVal cval env phi rho2 T.
+Proof.
+  intros cval env phi T rho1 rho2 H0.
+  apply (sortTeleVal_bounded_ext cval env phi T 0 rho1 rho2 H0).
+  intros i Hi; lia.
+Qed.
+
+Theorem sortTeleVal_mem : forall cval env phi (T : Expr) (rho : nat -> V),
+  isSortTele T = true ->
+  WellDenoted cval env phi rho T ->
+  sortTeleVal cval env phi rho T ∈ˢ interp cval env phi rho T.
+Proof.
+  intros cval env phi T.
+  induction T as [i | idx ty IHty | u | c vs | f IHf a IHa | A IHA b IHb | A IHA B IHB | T0 IHT v IHv b IHb | l | s i sub IHsub];
+    intros rho Htele Hw; simpl in *; try discriminate.
+  - (* ESort *)
+    apply empty_mem_typeU.
+  - (* EForall *)
+    destruct Hw as [HwA [HTA [HwB HTB]]].
+    apply lamV_mem.
+    + intros x Hx. exact (IHB (push x rho) Htele (HwB x Hx)).
+    + exact HTB.
+Qed.
+
 End SemanticsSection.
 

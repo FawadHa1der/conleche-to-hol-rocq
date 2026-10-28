@@ -858,29 +858,90 @@ let LEVEL_SUBSTFN_ZERO_ONE = prove
   COND_CASES_TAC THEN REWRITE_TAC[LEVEL_EVAL]);;
 
 let LEVEL_COMBINING = new_definition
-  `Level_combining u v = LMax u v`;;
+  `Level_combining u v =
+     if u = LZero then v
+     else if v = LZero then u
+     else LMax u v`;;
 
-let LEVEL_SIMPLIFY = new_definition
-  `Level_simplify (u : klevel) = u`;;
+let LEVEL_EVAL_COMBINING = prove
+ (`!phi u v.
+     Level_eval phi (Level_combining u v) =
+     MAX (Level_eval phi u) (Level_eval phi v)`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[LEVEL_COMBINING] THEN
+  REPEAT COND_CASES_TAC THEN
+  ASM_REWRITE_TAC[LEVEL_EVAL; MAX; LE_0; LE] THEN
+  COND_CASES_TAC THEN ASM_REWRITE_TAC[]);;
+
+let LEVEL_SIMPLIFY = new_recursive_definition level_RECURSION
+  `(Level_simplify LZero = LZero) /\
+   (!u. Level_simplify (LSucc u) = LSucc (Level_simplify u)) /\
+   (!u v. Level_simplify (LMax u v) =
+          Level_combining (Level_simplify u) (Level_simplify v)) /\
+   (!u v. Level_simplify (LIMax u v) =
+          if Level_simplify v = LZero then LZero
+          else LIMax (Level_simplify u) (Level_simplify v)) /\
+   (!n. Level_simplify (LParam n) = LParam n)`;;
+
+let LEVEL_EVAL_SIMPLIFY = prove
+ (`!phi u. Level_eval phi (Level_simplify u) = Level_eval phi u`,
+  GEN_TAC THEN MATCH_MP_TAC level_INDUCT THEN
+  REWRITE_TAC[LEVEL_SIMPLIFY; LEVEL_EVAL] THEN REPEAT CONJ_TAC THENL
+  [SIMP_TAC[];
+   SIMP_TAC[LEVEL_EVAL_COMBINING];
+   REPEAT GEN_TAC THEN STRIP_TAC THEN COND_CASES_TAC THEN
+   ASM_REWRITE_TAC[LEVEL_EVAL; imax_nat] THEN
+   FIRST_X_ASSUM (MP_TAC o AP_TERM `Level_eval phi`) THEN
+   ASM_REWRITE_TAC[LEVEL_EVAL] THEN SIMP_TAC[]]);;
 
 let LEVEL_ISEQUIV = new_definition
   `Level_isEquiv (u : klevel) (v : klevel) <=>
-     (!phi. Level_eval phi u = Level_eval phi v)`;;
-
-let LEVEL_ISEQUIVLIST = new_definition
-  `Level_isEquivList (us : klevel list) (vs : klevel list) <=>
-     LENGTH us = LENGTH vs /\
-     (!ks phi n. Level_substFn phi ks us n = Level_substFn phi ks vs n)`;;
+     (u = v \/ Level_simplify u = Level_simplify v)`;;
 
 let LEVEL_ISEQUIV_SOUND = prove
  (`!u v phi. Level_isEquiv u v ==> Level_eval phi u = Level_eval phi v`,
-  REWRITE_TAC[LEVEL_ISEQUIV] THEN SIMP_TAC[]);;
+  REPEAT GEN_TAC THEN REWRITE_TAC[LEVEL_ISEQUIV] THEN
+  STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
+  MP_TAC (ISPECL [`phi:kname->num`; `u:klevel`] LEVEL_EVAL_SIMPLIFY) THEN
+  MP_TAC (ISPECL [`phi:kname->num`; `v:klevel`] LEVEL_EVAL_SIMPLIFY) THEN
+  ASM_SIMP_TAC[]);;
+
+let LEVEL_ISEQUIVLIST_HEAD = new_recursive_definition list_RECURSION
+  `(!u:klevel. !r. Level_isEquivList_head ([] : klevel list) u r <=> F) /\
+   (!v vs u r.
+      Level_isEquivList_head (CONS v vs) u r <=>
+      Level_isEquiv u v /\ r vs)`;;
+
+let LEVEL_ISEQUIVLIST = new_recursive_definition list_RECURSION
+  `(!vs:klevel list. Level_isEquivList ([] : klevel list) vs <=> (vs = [])) /\
+   (!u us vs.
+      Level_isEquivList (CONS u us) vs <=>
+      Level_isEquivList_head vs u (Level_isEquivList us))`;;
+
+let LEVEL_SUBST_GO_CONGR = prove
+ (`!ks us vs phi n.
+     Level_isEquivList us vs
+     ==> Level_eval phi (Level_subst_go ks us n) =
+         Level_eval phi (Level_subst_go ks vs n)`,
+  LIST_INDUCT_TAC THENL
+  [REWRITE_TAC[LEVEL_SUBST_GO];
+   REPEAT GEN_TAC THEN
+   DISJ_CASES_THEN2 SUBST1_TAC
+     (X_CHOOSE_THEN `u1:klevel` (X_CHOOSE_THEN `us1:klevel list` SUBST1_TAC))
+     (ISPEC `us:klevel list` list_CASES) THEN
+   DISJ_CASES_THEN2 SUBST1_TAC
+     (X_CHOOSE_THEN `v1:klevel` (X_CHOOSE_THEN `vs1:klevel list` SUBST1_TAC))
+     (ISPEC `vs:klevel list` list_CASES) THEN
+   REWRITE_TAC[LEVEL_ISEQUIVLIST; LEVEL_ISEQUIVLIST_HEAD;
+               NOT_CONS_NIL; LEVEL_SUBST_GO; LEVEL_SUBST_HEAD] THEN
+   STRIP_TAC THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[] THENL
+   [MATCH_MP_TAC LEVEL_ISEQUIV_SOUND THEN ASM_REWRITE_TAC[];
+    FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]]]);;
 
 let LEVEL_SUBSTFN_CONGR = prove
  (`!ks us vs phi n.
      Level_isEquivList us vs
      ==> Level_substFn phi ks us n = Level_substFn phi ks vs n`,
-  REWRITE_TAC[LEVEL_ISEQUIVLIST] THEN SIMP_TAC[]);;
+  REWRITE_TAC[LEVEL_SUBSTFN; LEVEL_SUBST_GO_CONGR]);;
 
 (* Literals and Kernel Expressions *)
 let literal_INDUCT, literal_RECURSION = define_type
@@ -1108,6 +1169,62 @@ let pin_div = new_recursive_definition pin_set_RECURSION
   `!n d m. pin_div (MK_pin_set n d m) = d`;;
 let pin_mod = new_recursive_definition pin_set_RECURSION
   `!n d m. pin_mod (MK_pin_set n d m) = m`;;
+
+(* Spine decomposition and sort-ending telescope helpers *)
+let mkAppN = new_recursive_definition list_RECURSION
+  `(!f:kexpr. mkAppN f ([] : kexpr list) = f) /\
+   (!f a rest. mkAppN f (CONS a rest) = mkAppN (EApp f a) rest)`;;
+
+let MKAPPN_APPEND = prove
+ (`!l1 l2 f. mkAppN f (APPEND l1 l2) = mkAppN (mkAppN f l1) l2`,
+  LIST_INDUCT_TAC THEN ASM_REWRITE_TAC[APPEND; mkAppN]);;
+
+let getAppFn = new_recursive_definition expr_RECURSION
+  `(!i. getAppFn (EBVar i) = EBVar i) /\
+   (!idx ty. getAppFn (EFVar idx ty) = EFVar idx ty) /\
+   (!u. getAppFn (ESort u) = ESort u) /\
+   (!c us. getAppFn (EConst c us) = EConst c us) /\
+   (!f a. getAppFn (EApp f a) = getAppFn f) /\
+   (!ty b. getAppFn (ELam ty b) = ELam ty b) /\
+   (!ty b. getAppFn (EForall ty b) = EForall ty b) /\
+   (!ty v b. getAppFn (ELet ty v b) = ELet ty v b) /\
+   (!l. getAppFn (ELit l) = ELit l) /\
+   (!s i sub. getAppFn (EProj s i sub) = EProj s i sub)`;;
+
+let getAppArgs = new_recursive_definition expr_RECURSION
+  `(!i. getAppArgs (EBVar i) = ([] : kexpr list)) /\
+   (!idx ty. getAppArgs (EFVar idx ty) = ([] : kexpr list)) /\
+   (!u. getAppArgs (ESort u) = ([] : kexpr list)) /\
+   (!c us. getAppArgs (EConst c us) = ([] : kexpr list)) /\
+   (!f a. getAppArgs (EApp f a) = APPEND (getAppArgs f) [a]) /\
+   (!ty b. getAppArgs (ELam ty b) = ([] : kexpr list)) /\
+   (!ty b. getAppArgs (EForall ty b) = ([] : kexpr list)) /\
+   (!ty v b. getAppArgs (ELet ty v b) = ([] : kexpr list)) /\
+   (!l. getAppArgs (ELit l) = ([] : kexpr list)) /\
+   (!s i sub. getAppArgs (EProj s i sub) = ([] : kexpr list))`;;
+
+let MKAPPN_GETAPP = prove
+ (`!e. mkAppN (getAppFn e) (getAppArgs e) = e`,
+  MATCH_MP_TAC expr_INDUCT THEN
+  REWRITE_TAC[getAppFn; getAppArgs; mkAppN; MKAPPN_APPEND] THEN
+  REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[mkAppN]);;
+
+let isSortTele = new_recursive_definition expr_RECURSION
+  `(!i. isSortTele (EBVar i) <=> F) /\
+   (!idx ty. isSortTele (EFVar idx ty) <=> F) /\
+   (!u. isSortTele (ESort u) <=> T) /\
+   (!c us. isSortTele (EConst c us) <=> F) /\
+   (!f a. isSortTele (EApp f a) <=> F) /\
+   (!ty b. isSortTele (ELam ty b) <=> F) /\
+   (!A B. isSortTele (EForall A B) <=> isSortTele B) /\
+   (!ty v b. isSortTele (ELet ty v b) <=> F) /\
+   (!l. isSortTele (ELit l) <=> F) /\
+   (!s i sub. isSortTele (EProj s i sub) <=> F)`;;
+
+let ISSORTTELE_INSTL = prove
+ (`!e ks ls. isSortTele e ==> isSortTele (instL ks ls e)`,
+  MATCH_MP_TAC expr_INDUCT THEN REWRITE_TAC[isSortTele; instL] THEN
+  SIMP_TAC[]);;
 
 (* Section 3 & 4: Denotes, Model, interp, WellDenoted, Sat, EnvModel, and Extension Lemmas *)
 
@@ -1550,6 +1667,50 @@ let DENOTES_OF_WELLDENOTED = prove
    MATCH_MP_TAC (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES))))))))) THEN
    EXISTS_TAC `entry:proj_entry` THEN ASM_SIMP_TAC[]]);;
 
+(* Full two-regime WellDenoted_full predicate matching Rocq Semantics.v *)
+let WellDenoted_full = new_recursive_definition expr_RECURSION
+  `(!S cval env i phi rho. WellDenoted_full S cval env (EBVar i) phi rho <=> T) /\
+   (!S cval env idx ty phi rho. WellDenoted_full S cval env (EFVar idx ty) phi rho <=> F) /\
+   (!S cval env u phi rho. WellDenoted_full S cval env (ESort u) phi rho <=> T) /\
+   (!S cval env c us phi rho. WellDenoted_full S cval env (EConst c us) phi rho <=>
+      ?ci. Env_find env c = SOME ci /\ LENGTH us = LENGTH (cv_lparams (toConstantVal ci))) /\
+   (!S cval env f a phi rho. WellDenoted_full S cval env (EApp f a) phi rho <=>
+      WellDenoted_full S cval env f phi rho /\
+      WellDenoted_full S cval env a phi rho /\
+      ~(interp S cval env f phi rho = st_pt S /\
+        ?x. st_mem S x (st_app S (interp S cval env f phi rho) (interp S cval env a phi rho)))) /\
+   (!S cval env A b phi rho. WellDenoted_full S cval env (ELam A b) phi rho <=>
+      WellDenoted_full S cval env A phi rho /\
+      st_IsTy S (interp S cval env A phi rho) /\
+      (!x. st_mem S x (interp S cval env A phi rho)
+           ==> WellDenoted_full S cval env b phi (vpush x rho))) /\
+   (!S cval env A B phi rho. WellDenoted_full S cval env (EForall A B) phi rho <=>
+      WellDenoted_full S cval env A phi rho /\
+      st_IsTy S (interp S cval env A phi rho) /\
+      (!x. st_mem S x (interp S cval env A phi rho)
+           ==> WellDenoted_full S cval env B phi (vpush x rho) /\
+               st_IsTy S (interp S cval env B phi (vpush x rho)))) /\
+   (!S cval env ty v b phi rho. WellDenoted_full S cval env (ELet ty v b) phi rho <=>
+      WellDenoted_full S cval env v phi rho /\
+      WellDenoted_full S cval env b phi (vpush (interp S cval env v phi rho) rho)) /\
+   (!S cval env l phi rho. WellDenoted_full S cval env (ELit l) phi rho <=>
+      WellDenoted_lit env l) /\
+   (!S cval env tn i sub phi rho. WellDenoted_full S cval env (EProj tn i sub) phi rho <=>
+      (?entry. Env_findProj env tn i = SOME entry) /\
+      WellDenoted_full S cval env sub phi rho)`;;
+
+let WELLDENOTED_FULL_IMP_WELLDENOTED = prove
+ (`!e S cval env phi rho.
+     WellDenoted_full S cval env e phi rho ==> WellDenoted S cval env e phi rho`,
+  MATCH_MP_TAC expr_INDUCT THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THEN
+  REWRITE_TAC[WellDenoted_full; WellDenoted] THEN SIMP_TAC[]);;
+
+let DENOTES_OF_WELLDENOTED_FULL = prove
+ (`!e S cval env phi rho.
+     WellDenoted_full S cval env e phi rho
+     ==> Denotes S cval env phi rho e (interp S cval env e phi rho)`,
+  MESON_TAC[WELLDENOTED_FULL_IMP_WELLDENOTED; DENOTES_OF_WELLDENOTED]);;
+
 (* Extensionality, de Bruijn lifting, substitution, and level instantiation for interp & WellDenoted *)
 let VPUSH_EXT = prove
  (`!x:V rho1 rho2 i.
@@ -1884,6 +2045,76 @@ let INTERP_CLOSED_0 = prove
      looseBVarsBounded 0 e
      ==> interp S cval env e phi rho1 = interp S cval env e phi rho2`,
   REPEAT STRIP_TAC THEN MATCH_MP_TAC INTERP_CLOSED THEN
+  EXISTS_TAC `0` THEN ASM_REWRITE_TAC[LT]);;
+
+let sortTeleVal = new_recursive_definition expr_RECURSION
+  `(!S cval env i phi rho. sortTeleVal S cval env (EBVar i) phi rho = st_empty S) /\
+   (!S cval env idx ty phi rho. sortTeleVal S cval env (EFVar idx ty) phi rho = st_empty S) /\
+   (!S cval env u phi rho. sortTeleVal S cval env (ESort u) phi rho = st_empty S) /\
+   (!S cval env c us phi rho. sortTeleVal S cval env (EConst c us) phi rho = st_empty S) /\
+   (!S cval env f a phi rho. sortTeleVal S cval env (EApp f a) phi rho = st_empty S) /\
+   (!S cval env A b phi rho. sortTeleVal S cval env (ELam A b) phi rho = st_empty S) /\
+   (!S cval env A B phi rho.
+      sortTeleVal S cval env (EForall A B) phi rho =
+      st_lamV S (interp S cval env A phi rho)
+        (\x. sortTeleVal S cval env B phi (vpush x rho))) /\
+   (!S cval env ty v b phi rho. sortTeleVal S cval env (ELet ty v b) phi rho = st_empty S) /\
+   (!S cval env l phi rho. sortTeleVal S cval env (ELit l) phi rho = st_empty S) /\
+   (!S cval env tn i sub phi rho. sortTeleVal S cval env (EProj tn i sub) phi rho = st_empty S)`;;
+
+let IsSortTeleTy = new_recursive_definition expr_RECURSION
+  `(!S cval env i phi rho. IsSortTeleTy S cval env (EBVar i) phi rho <=> F) /\
+   (!S cval env idx ty phi rho. IsSortTeleTy S cval env (EFVar idx ty) phi rho <=> F) /\
+   (!S cval env u phi rho. IsSortTeleTy S cval env (ESort u) phi rho <=> T) /\
+   (!S cval env c us phi rho. IsSortTeleTy S cval env (EConst c us) phi rho <=> F) /\
+   (!S cval env f a phi rho. IsSortTeleTy S cval env (EApp f a) phi rho <=> F) /\
+   (!S cval env A b phi rho. IsSortTeleTy S cval env (ELam A b) phi rho <=> F) /\
+   (!S cval env A B phi rho.
+      IsSortTeleTy S cval env (EForall A B) phi rho <=>
+      (!x. st_mem S x (interp S cval env A phi rho)
+           ==> IsSortTeleTy S cval env B phi (vpush x rho))) /\
+   (!S cval env ty v b phi rho. IsSortTeleTy S cval env (ELet ty v b) phi rho <=> F) /\
+   (!S cval env l phi rho. IsSortTeleTy S cval env (ELit l) phi rho <=> F) /\
+   (!S cval env tn i sub phi rho. IsSortTeleTy S cval env (EProj tn i sub) phi rho <=> F)`;;
+
+let ISSORTTELE_IMP_ISSORTTELETY = prove
+ (`!T S cval env phi rho.
+     isSortTele T ==> IsSortTeleTy S cval env T phi rho`,
+  MATCH_MP_TAC expr_INDUCT THEN
+  REWRITE_TAC[isSortTele; IsSortTeleTy] THEN SIMP_TAC[]);;
+
+let ISSORTTELETY_MEM = prove
+ (`!T S cval env phi rho.
+     SetTheory S /\ IsSortTeleTy S cval env T phi rho
+     ==> st_IsTy S (interp S cval env T phi rho) /\
+         st_mem S (sortTeleVal S cval env T phi rho) (interp S cval env T phi rho)`,
+  MATCH_MP_TAC expr_INDUCT THEN
+  REWRITE_TAC[IsSortTeleTy; sortTeleVal; interp] THEN REPEAT CONJ_TAC THENL
+  [SIMP_TAC[ST_ISTY_TYPEU; ST_EMPTY_MEM_TYPEU];
+   REPEAT GEN_TAC THEN STRIP_TAC THEN REPEAT GEN_TAC THEN STRIP_TAC THEN
+   ASM_SIMP_TAC[ST_ISTY_PIV] THEN
+   MATCH_MP_TAC ST_LAMV_MEM THEN ASM_SIMP_TAC[]]);;
+
+let SORTTELEVAL_BOUNDED_EXT = prove
+ (`!T k S cval env phi rho1 rho2.
+     looseBVarsBounded k T /\
+     (!i. i < k ==> rho1 i = rho2 i)
+     ==> sortTeleVal S cval env T phi rho1 = sortTeleVal S cval env T phi rho2`,
+  MATCH_MP_TAC expr_INDUCT THEN
+  REWRITE_TAC[sortTeleVal; looseBVarsBounded] THEN
+  REPEAT GEN_TAC THEN STRIP_TAC THEN REPEAT GEN_TAC THEN STRIP_TAC THEN
+  SUBGOAL_THEN `interp S cval env a0 phi rho1 = interp S cval env a0 phi rho2` SUBST1_TAC THENL
+  [MATCH_MP_TAC INTERP_CLOSED THEN EXISTS_TAC `k:num` THEN ASM_REWRITE_TAC[];
+   MATCH_MP_TAC ST_LAMV_CONGR THEN REPEAT STRIP_TAC THEN REWRITE_TAC[] THEN
+   FIRST_X_ASSUM MATCH_MP_TAC THEN EXISTS_TAC `SUC k` THEN ASM_REWRITE_TAC[] THEN
+   REPEAT STRIP_TAC THEN MATCH_MP_TAC VPUSH_EXT_LT THEN
+   EXISTS_TAC `k:num` THEN ASM_REWRITE_TAC[]]);;
+
+let SORTTELEVAL_CLOSED_0 = prove
+ (`!T S cval env phi rho1 rho2.
+     looseBVarsBounded 0 T
+     ==> sortTeleVal S cval env T phi rho1 = sortTeleVal S cval env T phi rho2`,
+  REPEAT STRIP_TAC THEN MATCH_MP_TAC SORTTELEVAL_BOUNDED_EXT THEN
   EXISTS_TAC `0` THEN ASM_REWRITE_TAC[LT]);;
 
 let LEVEL_SUBSTFN_NIL_EQ = prove
@@ -2631,6 +2862,45 @@ let RED_QUOTLIFT_SOUND = prove
   ASM_REWRITE_TAC[] THEN MATCH_MP_TAC RED_APPFN_SOUND THEN
   MATCH_MP_TAC RED_DELTA_SOUND THEN
   ASM_REWRITE_TAC[]);;
+
+let RED_APPSPINE_SOUND = prove
+ (`!args S cval env Gamma f f'.
+     RedSem S cval env Gamma f f'
+     ==> RedSem S cval env Gamma (mkAppN f args) (mkAppN f' args)`,
+  LIST_INDUCT_TAC THEN REWRITE_TAC[mkAppN] THEN
+  REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
+  MATCH_MP_TAC RED_APPFN_SOUND THEN ASM_REWRITE_TAC[]);;
+
+let RED_IOTASPINE_SOUND = prove
+ (`!S cval env Gamma c ls cv majorIdx rulePrefix rl rules args reduct.
+     EnvModel_pred S env cval /\
+     Env_find env c = SOME (CIRec cv majorIdx rulePrefix (CONS rl rules)) /\
+     LENGTH ls = LENGTH (cv_lparams cv) /\
+     RedSem S cval env Gamma (mkAppN (instL (cv_lparams cv) ls (rr_rhs rl)) args) reduct
+     ==> RedSem S cval env Gamma (mkAppN (EConst c ls) args) reduct`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  MATCH_MP_TAC RED_TRANS_SOUND THEN
+  EXISTS_TAC `mkAppN (instL (cv_lparams cv) ls (rr_rhs rl)) args` THEN
+  ASM_REWRITE_TAC[] THEN MATCH_MP_TAC RED_APPSPINE_SOUND THEN
+  MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`; `Gamma:kexpr list`;
+                  `c:kname`; `ls:klevel list`;
+                  `CIRec cv majorIdx rulePrefix (CONS rl rules)`; `rr_rhs rl`]
+            RED_DELTA_SOUND) THEN
+  ASM_REWRITE_TAC[toConstantVal; const_value; rec_rules_value]);;
+
+let RED_QUOTLIFTSPINE_SOUND = prove
+ (`!S cval env Gamma ls ci v args reduct.
+     EnvModel_pred S env cval /\
+     Env_find env quotLiftName = SOME ci /\
+     const_value ci = SOME v /\
+     LENGTH ls = LENGTH (cv_lparams (toConstantVal ci)) /\
+     RedSem S cval env Gamma (mkAppN (instL (cv_lparams (toConstantVal ci)) ls v) args) reduct
+     ==> RedSem S cval env Gamma (mkAppN (EConst quotLiftName ls) args) reduct`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  MATCH_MP_TAC RED_TRANS_SOUND THEN
+  EXISTS_TAC `mkAppN (instL (cv_lparams (toConstantVal ci)) ls v) args` THEN
+  ASM_REWRITE_TAC[] THEN MATCH_MP_TAC RED_APPSPINE_SOUND THEN
+  MATCH_MP_TAC RED_DELTA_SOUND THEN ASM_REWRITE_TAC[]);;
 
 let RED_NATLIT_SOUND = prove
  (`!S cval env Gamma n T.
@@ -3454,6 +3724,23 @@ let IS_FORALL_EXPR_DEST = prove
   MATCH_MP_TAC expr_INDUCT THEN
   REWRITE_TAC[is_forall_expr; dest_forall_dom; dest_forall_body; distinctness "kexpr"]);;
 
+let hasPis = new_recursive_definition num_RECURSION
+  `(!e:kexpr. hasPis 0 e <=> T) /\
+   (!k e. hasPis (SUC k) e <=>
+      is_forall_expr e /\ hasPis k (dest_forall_body e))`;;
+
+let piResidual = new_recursive_definition num_RECURSION
+  `(!e:kexpr. piResidual 0 e = e) /\
+   (!k e. piResidual (SUC k) e =
+      if is_forall_expr e then piResidual k (dest_forall_body e) else e)`;;
+
+let piDomains = new_recursive_definition num_RECURSION
+  `(!e:kexpr. piDomains 0 e = ([] : kexpr list)) /\
+   (!k e. piDomains (SUC k) e =
+      if is_forall_expr e
+      then CONS (dest_forall_dom e) (piDomains k (dest_forall_body e))
+      else [])`;;
+
 (* Named projection of the 32 KERNEL_RULES clauses *)
 let (RED_REFL, RED_TRANS, RED_APPFN, RED_BETA, RED_ZETA,
      RED_DELTA, RED_IOTA, RED_QUOTLIFT, RED_NATLIT, RED_STRLIT,
@@ -3470,6 +3757,41 @@ let (RED_REFL, RED_TRANS, RED_APPFN, RED_BETA, RED_ZETA,
        c11, c12, c13, c14, c15, c16, c17, c18, c19, c20,
        c21, c22, c23, c24, c25, c26, c27, c28, c29, c30, c31, c32)
   | _ -> assert false;;
+
+let RED_APPSPINE = prove
+ (`!args env Gamma f f'.
+     Red env Gamma f f' ==> Red env Gamma (mkAppN f args) (mkAppN f' args)`,
+  LIST_INDUCT_TAC THEN REWRITE_TAC[mkAppN] THEN
+  REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
+  MATCH_MP_TAC RED_APPFN THEN ASM_REWRITE_TAC[]);;
+
+let RED_IOTASPINE = prove
+ (`!env Gamma c ls cv majorIdx rulePrefix rl rules args reduct.
+     Env_find env c = SOME (CIRec cv majorIdx rulePrefix (CONS rl rules)) /\
+     LENGTH ls = LENGTH (cv_lparams cv) /\
+     Red env Gamma (mkAppN (instL (cv_lparams cv) ls (rr_rhs rl)) args) reduct
+     ==> Red env Gamma (mkAppN (EConst c ls) args) reduct`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  MATCH_MP_TAC RED_TRANS THEN
+  EXISTS_TAC `mkAppN (instL (cv_lparams cv) ls (rr_rhs rl)) args` THEN
+  ASM_REWRITE_TAC[] THEN MATCH_MP_TAC RED_APPSPINE THEN
+  MP_TAC (ISPECL [`env:kenv`; `Gamma:kexpr list`; `c:kname`; `ls:klevel list`;
+                  `CIRec cv majorIdx rulePrefix (CONS rl rules)`; `rr_rhs rl`]
+            RED_DELTA) THEN
+  ASM_REWRITE_TAC[toConstantVal; const_value; rec_rules_value]);;
+
+let RED_QUOTLIFTSPINE = prove
+ (`!env Gamma ls ci v args reduct.
+     Env_find env quotLiftName = SOME ci /\
+     const_value ci = SOME v /\
+     LENGTH ls = LENGTH (cv_lparams (toConstantVal ci)) /\
+     Red env Gamma (mkAppN (instL (cv_lparams (toConstantVal ci)) ls v) args) reduct
+     ==> Red env Gamma (mkAppN (EConst quotLiftName ls) args) reduct`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  MATCH_MP_TAC RED_TRANS THEN
+  EXISTS_TAC `mkAppN (instL (cv_lparams (toConstantVal ci)) ls v) args` THEN
+  ASM_REWRITE_TAC[] THEN MATCH_MP_TAC RED_APPSPINE THEN
+  MATCH_MP_TAC RED_DELTA THEN ASM_REWRITE_TAC[]);;
 
 let DEFEQ_REDLR = prove
  (`!env Gamma a a' b b'.
@@ -3520,12 +3842,40 @@ let CHECKNATLITWF_SOUND = prove
      `dest_some (Env_find env natSuccName)`] THEN
   ASM_MESON_TAC[IS_SOME_DEST]);;
 
+let checkStrLitWf = new_definition
+  `checkStrLitWf (env : kenv) <=>
+     checkNatLitWf env /\
+     is_some (Env_find env charName) /\
+     cv_lparams (toConstantVal (dest_some (Env_find env charName))) = [] /\
+     is_some (Env_find env charOfNatName) /\
+     cv_lparams (toConstantVal (dest_some (Env_find env charOfNatName))) = [] /\
+     is_some (Env_find env listNilName) /\
+     cv_lparams (toConstantVal (dest_some (Env_find env listNilName))) = [uParamName] /\
+     is_some (Env_find env listConsName) /\
+     cv_lparams (toConstantVal (dest_some (Env_find env listConsName))) = [uParamName] /\
+     is_some (Env_find env stringOfListName) /\
+     cv_lparams (toConstantVal (dest_some (Env_find env stringOfListName))) = []`;;
+
+let CHECKSTRLITWF_SOUND = prove
+ (`!env. checkStrLitWf env ==> strLit_wf env`,
+  GEN_TAC THEN REWRITE_TAC[checkStrLitWf; strLit_wf] THEN STRIP_TAC THEN
+  CONJ_TAC THENL
+  [MATCH_MP_TAC CHECKNATLITWF_SOUND THEN ASM_REWRITE_TAC[];
+   MAP_EVERY EXISTS_TAC
+     [`dest_some (Env_find env listNilName)`;
+      `dest_some (Env_find env listConsName)`;
+      `dest_some (Env_find env charName)`;
+      `dest_some (Env_find env charOfNatName)`;
+      `dest_some (Env_find env stringOfListName)`] THEN
+   ASM_MESON_TAC[IS_SOME_DEST]]);;
+
 let infer_lit_step = new_recursive_definition literal_RECURSION
   `(!inf env Gamma n.
       infer_lit_step inf env Gamma (LitNat n) =
       if checkNatLitWf env then inf env Gamma (natLitToConstructor n) else NONE) /\
    (!inf env Gamma s.
-      infer_lit_step inf env Gamma (LitStr s) = (NONE : kexpr option))`;;
+      infer_lit_step inf env Gamma (LitStr s) =
+      if checkStrLitWf env then inf env Gamma (strLitToConstructor s) else NONE)`;;
 
 let infer_step = new_recursive_definition expr_RECURSION
   `(!w inf def env Gamma i.
@@ -3610,7 +3960,9 @@ let defeq_whnf = new_recursive_definition expr_RECURSION
       is_some (inf env Gamma (dest_lam_dom wb)) /\
       is_sort_expr (w env Gamma (dest_some (inf env Gamma (dest_lam_dom wb)))) /\
       def env Gamma A1 (dest_lam_dom wb) /\
-      def env (CONS (dest_lam_dom wb) Gamma) b1 (dest_lam_body wb)) /\
+      (def env (CONS (dest_lam_dom wb) Gamma) b1 (dest_lam_body wb) \/
+       (~(usesVar 0 b1) /\ ~(usesVar 0 (dest_lam_body wb)) /\
+        def env (CONS (dest_lam_dom wb) Gamma) b1 (dest_lam_body wb)))) /\
    (!w inf def env Gamma A1 B1 wb.
       defeq_whnf w inf def env Gamma (EForall A1 B1) wb <=>
       is_forall_expr wb /\
@@ -3621,13 +3973,23 @@ let defeq_whnf = new_recursive_definition expr_RECURSION
    (!w inf def env Gamma ty v b wb.
       defeq_whnf w inf def env Gamma (ELet ty v b) wb <=> F) /\
    (!w inf def env Gamma l wb.
-      defeq_whnf w inf def env Gamma (ELit l) wb <=> F) /\
+      defeq_whnf w inf def env Gamma (ELit l) wb <=> (wb = ELit l)) /\
    (!w inf def env Gamma s i sub wb.
       defeq_whnf w inf def env Gamma (EProj s i sub) wb <=> F)`;;
 
+let defeq_proof_irrel = new_definition
+  `defeq_proof_irrel w inf def (env : kenv) (Gamma : kexpr list) (a : kexpr) (b : kexpr) <=>
+     is_some (inf env Gamma a) /\
+     is_some (inf env Gamma b) /\
+     def env Gamma (dest_some (inf env Gamma a)) (dest_some (inf env Gamma b)) /\
+     is_some (inf env Gamma (dest_some (inf env Gamma a))) /\
+     is_sort_expr (w env Gamma (dest_some (inf env Gamma (dest_some (inf env Gamma a))))) /\
+     Level_isEquiv (dest_sort_level (w env Gamma (dest_some (inf env Gamma (dest_some (inf env Gamma a)))))) LZero`;;
+
 let defeq_step = new_definition
   `defeq_step w inf def (env : kenv) (Gamma : kexpr list) (a : kexpr) (b : kexpr) <=>
-     defeq_whnf w inf def env Gamma (w env Gamma a) (w env Gamma b)`;;
+     defeq_whnf w inf def env Gamma (w env Gamma a) (w env Gamma b) \/
+     defeq_proof_irrel w inf def env Gamma a b`;;
 
 let kernel_bundle = new_recursive_definition num_RECURSION
   `(kernel_bundle 0 =
@@ -3689,7 +4051,9 @@ let INFER_LIT_STEP_SOUND = prove
   [REWRITE_TAC[infer_lit_step] THEN COND_CASES_TAC THEN
    REWRITE_TAC[distinctness "option"] THEN STRIP_TAC THEN
    MATCH_MP_TAC INFER_LITNAT THEN ASM_MESON_TAC[CHECKNATLITWF_SOUND];
-   REWRITE_TAC[infer_lit_step; distinctness "option"]]);;
+   REWRITE_TAC[infer_lit_step] THEN COND_CASES_TAC THEN
+   REWRITE_TAC[distinctness "option"] THEN STRIP_TAC THEN
+   MATCH_MP_TAC INFER_LITSTR THEN ASM_MESON_TAC[CHECKSTRLITWF_SOUND]]);;
 
 let INFER_STEP_SOUND = prove
  (`!e w inf def env Gamma ty.
@@ -3770,14 +4134,21 @@ let DEFEQ_WHNF_SOUND = prove
    STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[defeq_whnf] THEN
    MESON_TAC[IS_APP_EXPR_DEST; DEFEQ_APP];
    STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[defeq_whnf] THEN
-   STRIP_TAC THEN
-   SUBGOAL_THEN `wb = ELam (dest_lam_dom wb) (dest_lam_body wb)` SUBST1_TAC THENL
-   [ASM_MESON_TAC[IS_LAM_EXPR_DEST];
-    MATCH_MP_TAC DEFEQ_LAM THEN
-    MAP_EVERY EXISTS_TAC
-      [`dest_some ((inf:kenv->kexpr list->kexpr->kexpr option) env Gamma (dest_lam_dom wb))`;
-       `dest_sort_level ((w:kenv->kexpr list->kexpr->kexpr) env Gamma (dest_some ((inf:kenv->kexpr list->kexpr->kexpr option) env Gamma (dest_lam_dom wb))))`] THEN
-    ASM_MESON_TAC[IS_SOME_DEST; IS_SORT_EXPR_DEST]];
+   STRIP_TAC THENL
+   [SUBGOAL_THEN `wb = ELam (dest_lam_dom wb) (dest_lam_body wb)` SUBST1_TAC THENL
+    [ASM_MESON_TAC[IS_LAM_EXPR_DEST];
+     MATCH_MP_TAC DEFEQ_LAM THEN
+     MAP_EVERY EXISTS_TAC
+       [`dest_some ((inf:kenv->kexpr list->kexpr->kexpr option) env Gamma (dest_lam_dom wb))`;
+        `dest_sort_level ((w:kenv->kexpr list->kexpr->kexpr) env Gamma (dest_some ((inf:kenv->kexpr list->kexpr->kexpr option) env Gamma (dest_lam_dom wb))))`] THEN
+     ASM_MESON_TAC[IS_SOME_DEST; IS_SORT_EXPR_DEST]];
+    SUBGOAL_THEN `wb = ELam (dest_lam_dom wb) (dest_lam_body wb)` SUBST1_TAC THENL
+    [ASM_MESON_TAC[IS_LAM_EXPR_DEST];
+     MATCH_MP_TAC DEFEQ_LAMCONST THEN
+     MAP_EVERY EXISTS_TAC
+       [`dest_some ((inf:kenv->kexpr list->kexpr->kexpr option) env Gamma (dest_lam_dom wb))`;
+        `dest_sort_level ((w:kenv->kexpr list->kexpr->kexpr) env Gamma (dest_some ((inf:kenv->kexpr list->kexpr->kexpr option) env Gamma (dest_lam_dom wb))))`] THEN
+     ASM_MESON_TAC[IS_SOME_DEST; IS_SORT_EXPR_DEST]]];
    STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[defeq_whnf] THEN
    STRIP_TAC THEN
    SUBGOAL_THEN `wb = EForall (dest_forall_dom wb) (dest_forall_body wb)` SUBST1_TAC THENL
@@ -3788,8 +4159,27 @@ let DEFEQ_WHNF_SOUND = prove
        `dest_sort_level ((w:kenv->kexpr list->kexpr->kexpr) env Gamma (dest_some ((inf:kenv->kexpr list->kexpr->kexpr option) env Gamma (dest_forall_dom wb))))`] THEN
     ASM_MESON_TAC[IS_SOME_DEST; IS_SORT_EXPR_DEST]];
    STRIP_TAC THEN REWRITE_TAC[defeq_whnf];
-   REWRITE_TAC[defeq_whnf];
+   REWRITE_TAC[defeq_whnf] THEN MESON_TAC[DEFEQ_REFL];
    STRIP_TAC THEN REWRITE_TAC[defeq_whnf]]);;
+
+let DEFEQ_PROOF_IRREL_SOUND = prove
+ (`!w inf def env Gamma a b.
+     (!env' Gamma' e'. Red env' Gamma' e' (w env' Gamma' e')) /\
+     (!env' Gamma' e' ty'. inf env' Gamma' e' = SOME ty' ==> Infer env' Gamma' e' ty') /\
+     (!env' Gamma' a' b'. def env' Gamma' a' b' ==> DefEq env' Gamma' a' b') /\
+     defeq_proof_irrel w inf def env Gamma a b
+     ==> DefEq env Gamma a b`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[defeq_proof_irrel] THEN STRIP_TAC THEN
+  MATCH_MP_TAC DEFEQ_PROOFIRREL THEN
+  MAP_EVERY EXISTS_TAC
+    [`dest_some ((inf:kenv->kexpr list->kexpr->kexpr option) env Gamma a)`;
+     `dest_some ((inf:kenv->kexpr list->kexpr->kexpr option) env Gamma b)`;
+     `dest_some ((inf:kenv->kexpr list->kexpr->kexpr option) env Gamma
+                   (dest_some ((inf:kenv->kexpr list->kexpr->kexpr option) env Gamma a)))`;
+     `dest_sort_level ((w:kenv->kexpr list->kexpr->kexpr) env Gamma
+                        (dest_some ((inf:kenv->kexpr list->kexpr->kexpr option) env Gamma
+                                     (dest_some ((inf:kenv->kexpr list->kexpr->kexpr option) env Gamma a)))))`] THEN
+  ASM_MESON_TAC[IS_SOME_DEST; IS_SORT_EXPR_DEST]);;
 
 let DEFEQ_STEP_SOUND = prove
  (`!w inf def env Gamma a b.
@@ -3798,15 +4188,20 @@ let DEFEQ_STEP_SOUND = prove
      (!env' Gamma' a' b'. def env' Gamma' a' b' ==> DefEq env' Gamma' a' b') /\
      defeq_step w inf def env Gamma a b
      ==> DefEq env Gamma a b`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[defeq_step] THEN STRIP_TAC THEN
-  MATCH_MP_TAC DEFEQ_REDLR THEN
-  MAP_EVERY EXISTS_TAC [`(w:kenv->kexpr list->kexpr->kexpr) env Gamma a`;
-                        `(w:kenv->kexpr list->kexpr->kexpr) env Gamma b`] THEN
-  ASM_REWRITE_TAC[] THEN MATCH_MP_TAC DEFEQ_WHNF_SOUND THEN
-  MAP_EVERY EXISTS_TAC [`w:kenv->kexpr list->kexpr->kexpr`;
-                        `inf:kenv->kexpr list->kexpr->kexpr option`;
-                        `def:kenv->kexpr list->kexpr->kexpr->bool`] THEN
-  ASM_REWRITE_TAC[]);;
+  REPEAT GEN_TAC THEN REWRITE_TAC[defeq_step] THEN STRIP_TAC THENL
+  [MATCH_MP_TAC DEFEQ_REDLR THEN
+   MAP_EVERY EXISTS_TAC [`(w:kenv->kexpr list->kexpr->kexpr) env Gamma a`;
+                         `(w:kenv->kexpr list->kexpr->kexpr) env Gamma b`] THEN
+   ASM_REWRITE_TAC[] THEN MATCH_MP_TAC DEFEQ_WHNF_SOUND THEN
+   MAP_EVERY EXISTS_TAC [`w:kenv->kexpr list->kexpr->kexpr`;
+                         `inf:kenv->kexpr list->kexpr->kexpr option`;
+                         `def:kenv->kexpr list->kexpr->kexpr->bool`] THEN
+   ASM_REWRITE_TAC[];
+   MATCH_MP_TAC DEFEQ_PROOF_IRREL_SOUND THEN
+   MAP_EVERY EXISTS_TAC [`w:kenv->kexpr list->kexpr->kexpr`;
+                         `inf:kenv->kexpr list->kexpr->kexpr option`;
+                         `def:kenv->kexpr list->kexpr->kexpr->bool`] THEN
+   ASM_REWRITE_TAC[]]);;
 
 let CHECKER_SOUND = prove
  (`!fuel.
@@ -3846,6 +4241,28 @@ let ISDEFEQ_SOUND = prove
   MESON_TAC[CHECKER_SOUND]);;
 
 let defaultFuel = new_definition `defaultFuel = 1000`;;
+
+let checkClosedType = new_definition
+  `checkClosedType fuel (env : kenv) (ty : kexpr) <=>
+     looseBVarsBounded 0 ty /\
+     is_some (inferType fuel env [] ty) /\
+     is_sort_expr (whnf fuel env [] (dest_some (inferType fuel env [] ty)))`;;
+
+let CHECKCLOSEDTYPE_SOUND = prove
+ (`!fuel env ty.
+     checkClosedType fuel env ty
+     ==> looseBVarsBounded 0 ty /\
+         (?s u. Infer env [] ty s /\ Red env [] s (ESort u))`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[checkClosedType] THEN STRIP_TAC THEN
+  ASM_REWRITE_TAC[] THEN
+  MAP_EVERY EXISTS_TAC
+    [`dest_some (inferType fuel env [] ty)`;
+     `dest_sort_level (whnf fuel env [] (dest_some (inferType fuel env [] ty)))`] THEN
+  ASM_MESON_TAC[IS_SOME_DEST; IS_SORT_EXPR_DEST; WHNF_SOUND; INFERTYPE_SOUND]);;
+
+let checkSortTele = new_definition
+  `checkSortTele fuel (env : kenv) (ty : kexpr) <=>
+     checkClosedType fuel env ty /\ isSortTele ty`;;
 
 let checkClosedTypeAndVal = new_definition
   `checkClosedTypeAndVal fuel (env : kenv) (ty : kexpr) (v : kexpr) <=>
@@ -4234,7 +4651,7 @@ let EXTEND_ENVMODEL_CHECKED = prove
        MATCH_MP_TAC INTERP_CLOSED_0 THEN ASM_REWRITE_TAC[]]]]]]);;
 
 
-(* Extending EnvModel with a sort-typed inductive type former or quotient axiom *)
+(* Extending EnvModel with a sort-typed or sort-telescope inductive/constructor/quotient constant *)
 let EXTEND_ENVMODEL_SORTTYPE = prove
  (`!S env ci.
      SetTheory S /\
@@ -4258,6 +4675,57 @@ let EXTEND_ENVMODEL_SORTTYPE = prove
     SUBST1_TAC THENL
   [ASM_MESON_TAC[IS_SORT_EXPR_DEST];
    ASM_SIMP_TAC[WellDenoted; interp; ST_ISTY_TYPEU; ST_EMPTY_MEM_TYPEU]]);;
+
+let EXTEND_ENVMODEL_SORTTELE = prove
+ (`!S fuel env ci.
+     SetTheory S /\
+     EnvModel S env /\
+     ~(isReservedBasisName (ci_name ci)) /\
+     Env_find env (ci_name ci) = NONE /\
+     checkSortTele fuel env (cv_type (toConstantVal ci)) /\
+     const_value ci = NONE
+     ==> EnvModel S (MK_env (CONS ci (env_consts env)) (env_tables env))`,
+  REPEAT GEN_TAC THEN
+  REWRITE_TAC[ISRESERVEDBASISNAME_FALSE; checkSortTele] THEN
+  DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC
+    (CONJUNCTS_THEN2 ASSUME_TAC
+      (CONJUNCTS_THEN2 STRIP_ASSUME_TAC
+        (CONJUNCTS_THEN2 ASSUME_TAC
+          (CONJUNCTS_THEN2 (CONJUNCTS_THEN2 ASSUME_TAC ASSUME_TAC) ASSUME_TAC))))) THEN
+  MP_TAC (ISPECL [`fuel:num`; `env:kenv`; `cv_type (toConstantVal ci)`]
+            CHECKCLOSEDTYPE_SOUND) THEN
+  ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
+  MATCH_MP_TAC EXTEND_ENVMODEL_GENERAL THEN
+  EXISTS_TAC `\cval (psi:kname->num). sortTeleVal S cval env (cv_type (toConstantVal ci)) psi (\i:num. st_empty S)` THEN
+  ASM_REWRITE_TAC[distinctness "option"] THEN GEN_TAC THEN DISCH_TAC THEN
+  REPEAT GEN_TAC THEN
+  SUBGOAL_THEN `WellDenoted S cval env (cv_type (toConstantVal ci)) phi rho` ASSUME_TAC THENL
+  [MP_TAC (ISPECL [`env:kenv`; `[]:kexpr list`; `cv_type (toConstantVal ci)`;
+                   `s:kexpr`; `S:st_ops`; `cval:kname->(kname->num)->V`]
+             INFER_SOUND) THEN
+   ASM_SIMP_TAC[INFERSEM; SAT_DEF];
+   ASM_REWRITE_TAC[] THEN
+   SUBGOAL_THEN
+     `sortTeleVal S cval env (cv_type (toConstantVal ci)) phi (\i:num. st_empty S) =
+      sortTeleVal S cval env (cv_type (toConstantVal ci)) phi rho`
+     SUBST1_TAC THENL
+   [MATCH_MP_TAC SORTTELEVAL_CLOSED_0 THEN ASM_REWRITE_TAC[];
+    MATCH_MP_TAC ISSORTTELETY_MEM THEN ASM_REWRITE_TAC[] THEN
+    MATCH_MP_TAC ISSORTTELE_IMP_ISSORTTELETY THEN ASM_REWRITE_TAC[]]]);;
+
+let EXTEND_ENVMODEL_SORT_OR_TELE = prove
+ (`!S fuel env ci.
+     SetTheory S /\
+     EnvModel S env /\
+     ~(isReservedBasisName (ci_name ci)) /\
+     Env_find env (ci_name ci) = NONE /\
+     (is_sort_expr (cv_type (toConstantVal ci)) \/
+      checkSortTele fuel env (cv_type (toConstantVal ci))) /\
+     const_value ci = NONE
+     ==> EnvModel S (MK_env (CONS ci (env_consts env)) (env_tables env))`,
+  REPEAT GEN_TAC THEN STRIP_TAC THENL
+  [MATCH_MP_TAC EXTEND_ENVMODEL_SORTTYPE THEN ASM_REWRITE_TAC[];
+   MATCH_MP_TAC EXTEND_ENVMODEL_SORTTELE THEN EXISTS_TAC `fuel:num` THEN ASM_REWRITE_TAC[]]);;
 
 (* Set-theoretic interpretation of Eq (`eqVal`) and its model properties *)
 let eqVal = new_definition
@@ -4307,6 +4775,14 @@ let is_ci_ind = new_recursive_definition constant_info_RECURSION
    (!cv np nf. is_ci_ind (CICtor cv np nf) <=> F) /\
    (!cv mj rp rls. is_ci_ind (CIRec cv mj rp rls) <=> F)`;;
 
+let is_ci_ctor = new_recursive_definition constant_info_RECURSION
+  `(!cv. is_ci_ctor (CIAxiom cv) <=> F) /\
+   (!cv v h. is_ci_ctor (CIDefn cv v h) <=> F) /\
+   (!cv. is_ci_ctor (CIThm cv) <=> F) /\
+   (!cv. is_ci_ctor (CIInd cv) <=> F) /\
+   (!cv np nf. is_ci_ctor (CICtor cv np nf) <=> T) /\
+   (!cv mj rp rls. is_ci_ctor (CIRec cv mj rp rls) <=> F)`;;
+
 let is_ci_rec = new_recursive_definition constant_info_RECURSION
   `(!cv. is_ci_rec (CIAxiom cv) <=> F) /\
    (!cv v h. is_ci_rec (CIDefn cv v h) <=> F) /\
@@ -4319,6 +4795,11 @@ let IS_CI_IND_CONST_VALUE = prove
  (`!ci. is_ci_ind ci ==> const_value ci = NONE`,
   MATCH_MP_TAC constant_info_INDUCT THEN
   REWRITE_TAC[is_ci_ind; const_value]);;
+
+let IS_CI_CTOR_CONST_VALUE = prove
+ (`!ci. is_ci_ctor ci ==> const_value ci = NONE`,
+  MATCH_MP_TAC constant_info_INDUCT THEN
+  REWRITE_TAC[is_ci_ctor; const_value]);;
 
 let IS_CI_REC_CONST_VALUE = prove
  (`!ci. is_ci_rec ci ==> const_value ci = SOME (dest_some (const_value ci))`,
@@ -4343,16 +4824,29 @@ let checkBasisKind = new_recursive_definition basis_kind_RECURSION
       if ~(Env_find env quotName = NONE) then INL (ErrAlreadyDeclared quotName)
       else INR (MK_env (CONS quotCI (env_consts env)) (env_tables env)))`;;
 
+let checkIndRec = new_recursive_definition list_RECURSION
+  `(!fuel env1. checkIndRec fuel ([] : constant_info list) (env1 : kenv) = INL ErrUnsupported) /\
+   (!fuel ciRec rest env1.
+      checkIndRec fuel (CONS ciRec rest) env1 =
+      if ~(rest = []) \/ ~(is_ci_rec ciRec) then INL ErrUnsupported
+      else if isReservedBasisName (ci_name ciRec) then INL (ErrReservedName (ci_name ciRec))
+      else if ~(Env_find env1 (ci_name ciRec) = NONE) then INL (ErrAlreadyDeclared (ci_name ciRec))
+      else if checkClosedTypeAndVal fuel env1 (cv_type (toConstantVal ciRec)) (dest_some (const_value ciRec))
+      then INR (MK_env (CONS ciRec (env_consts env1)) (env_tables env1))
+      else INL (ErrTypeMismatch (ci_name ciRec)))`;;
+
 let checkIndRest = new_recursive_definition list_RECURSION
   `(!fuel env1. checkIndRest fuel ([] : constant_info list) (env1 : kenv) = INR env1) /\
    (!fuel ci2 rest env1.
       checkIndRest fuel (CONS ci2 rest) env1 =
-      if ~(rest = []) \/ ~(is_ci_rec ci2) then INL ErrUnsupported
+      if rest = [] then checkIndRec fuel [ci2] env1
+      else if ~(is_ci_ctor ci2) then INL ErrUnsupported
       else if isReservedBasisName (ci_name ci2) then INL (ErrReservedName (ci_name ci2))
       else if ~(Env_find env1 (ci_name ci2) = NONE) then INL (ErrAlreadyDeclared (ci_name ci2))
-      else if checkClosedTypeAndVal fuel env1 (cv_type (toConstantVal ci2)) (dest_some (const_value ci2))
-      then INR (MK_env (CONS ci2 (env_consts env1)) (env_tables env1))
-      else INL (ErrTypeMismatch (ci_name ci2)))`;;
+      else if is_sort_expr (cv_type (toConstantVal ci2)) \/
+              checkSortTele fuel env1 (cv_type (toConstantVal ci2))
+      then checkIndRec fuel rest (MK_env (CONS ci2 (env_consts env1)) (env_tables env1))
+      else INL (ErrIllFormedDecl (ci_name ci2)))`;;
 
 let checkIndBlock = new_recursive_definition list_RECURSION
   `(!fuel env. checkIndBlock fuel ([] : constant_info list) (env : kenv) = INL ErrUnsupported) /\
@@ -4361,7 +4855,8 @@ let checkIndBlock = new_recursive_definition list_RECURSION
       if ~(is_ci_ind ci1) then INL ErrUnsupported
       else if isReservedBasisName (ci_name ci1) then INL (ErrReservedName (ci_name ci1))
       else if ~(Env_find env (ci_name ci1) = NONE) then INL (ErrAlreadyDeclared (ci_name ci1))
-      else if is_sort_expr (cv_type (toConstantVal ci1))
+      else if is_sort_expr (cv_type (toConstantVal ci1)) \/
+              checkSortTele fuel env (cv_type (toConstantVal ci1))
       then checkIndRest fuel rest (MK_env (CONS ci1 (env_consts env)) (env_tables env))
       else INL (ErrIllFormedDecl (ci_name ci1)))`;;
 
@@ -4390,7 +4885,7 @@ let checkDeclBody = new_recursive_definition declaration_RECURSION
    (!fuel qk cv env. checkDeclBody fuel (DeclQuot qk cv) env =
       if isReservedBasisName (cv_name cv) then INL (ErrReservedName (cv_name cv))
       else if ~(Env_find env (cv_name cv) = NONE) then INL (ErrAlreadyDeclared (cv_name cv))
-      else if is_sort_expr (cv_type cv)
+      else if is_sort_expr (cv_type cv) \/ checkSortTele fuel env (cv_type cv)
       then INR (MK_env (CONS (CIAxiom cv) (env_consts env)) (env_tables env))
       else INL (ErrIllFormedDecl (cv_name cv)))`;;
 
@@ -4461,13 +4956,13 @@ let CHECKBASISKIND_PRESERVES = prove
    ASM_REWRITE_TAC[quotCI; ci_name; toConstantVal; cv_name; cv_type;
                    const_value; is_sort_expr; NOT_ISRESERVED_NAT_QUOT]]);;
 
-let CHECKINDREST_PRESERVES = prove
+let CHECKINDREC_PRESERVES = prove
  (`!rest S fuel env1 env'.
-     SetTheory S /\ EnvModel S env1 /\ checkIndRest fuel rest env1 = INR env'
+     SetTheory S /\ EnvModel S env1 /\ checkIndRec fuel rest env1 = INR env'
      ==> EnvModel S env'`,
   LIST_INDUCT_TAC THENL
-  [REPEAT GEN_TAC THEN REWRITE_TAC[checkIndRest; injectivity "sum"] THEN MESON_TAC[];
-   REPEAT GEN_TAC THEN REWRITE_TAC[checkIndRest] THEN
+  [REWRITE_TAC[checkIndRec; distinctness "sum"];
+   REPEAT GEN_TAC THEN REWRITE_TAC[checkIndRec] THEN
    REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"]) THEN
    RULE_ASSUM_TAC (REWRITE_RULE[NOT_CLAUSES; DE_MORGAN_THM]) THEN
    REPEAT STRIP_TAC THEN
@@ -4476,6 +4971,23 @@ let CHECKINDREST_PRESERVES = prove
    MAP_EVERY EXISTS_TAC [`fuel:num`; `dest_some (const_value h)`] THEN
    ASM_REWRITE_TAC[] THEN
    DISJ2_TAC THEN MATCH_MP_TAC IS_CI_REC_CONST_VALUE THEN ASM_REWRITE_TAC[]]);;
+
+let CHECKINDREST_PRESERVES = prove
+ (`!rest S fuel env1 env'.
+     SetTheory S /\ EnvModel S env1 /\ checkIndRest fuel rest env1 = INR env'
+     ==> EnvModel S env'`,
+  LIST_INDUCT_TAC THENL
+  [REPEAT GEN_TAC THEN REWRITE_TAC[checkIndRest; injectivity "sum"] THEN MESON_TAC[];
+   REPEAT GEN_TAC THEN REWRITE_TAC[checkIndRest] THEN
+   COND_CASES_TAC THENL
+   [MESON_TAC[CHECKINDREC_PRESERVES];
+    REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"]) THEN
+    RULE_ASSUM_TAC (REWRITE_RULE[NOT_CLAUSES; DE_MORGAN_THM]) THEN
+    STRIP_TAC THEN MATCH_MP_TAC CHECKINDREC_PRESERVES THEN
+    MAP_EVERY EXISTS_TAC [`t:constant_info list`; `fuel:num`;
+                          `MK_env (CONS h (env_consts env1)) (env_tables env1)`] THEN
+    ASM_REWRITE_TAC[] THEN MATCH_MP_TAC EXTEND_ENVMODEL_SORT_OR_TELE THEN
+    EXISTS_TAC `fuel:num` THEN ASM_SIMP_TAC[IS_CI_CTOR_CONST_VALUE]]]);;
 
 let CHECKINDBLOCK_PRESERVES = prove
  (`!blk S fuel env env'.
@@ -4489,8 +5001,8 @@ let CHECKINDBLOCK_PRESERVES = prove
    STRIP_TAC THEN MATCH_MP_TAC CHECKINDREST_PRESERVES THEN
    MAP_EVERY EXISTS_TAC [`t:constant_info list`; `fuel:num`;
                          `MK_env (CONS h (env_consts env)) (env_tables env)`] THEN
-   ASM_REWRITE_TAC[] THEN MATCH_MP_TAC EXTEND_ENVMODEL_SORTTYPE THEN
-   ASM_SIMP_TAC[IS_CI_IND_CONST_VALUE]]);;
+   ASM_REWRITE_TAC[] THEN MATCH_MP_TAC EXTEND_ENVMODEL_SORT_OR_TELE THEN
+   EXISTS_TAC `fuel:num` THEN ASM_SIMP_TAC[IS_CI_IND_CONST_VALUE]]);;
 
 let CHECKDECLBODY_PRESERVES = prove
  (`!d S fuel env env'.
@@ -4527,7 +5039,8 @@ let CHECKDECLBODY_PRESERVES = prove
    REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"]) THEN
    RULE_ASSUM_TAC (REWRITE_RULE[NOT_CLAUSES; DE_MORGAN_THM]) THEN
    STRIP_TAC THEN FIRST_X_ASSUM (SUBST1_TAC o SYM) THEN
-   MATCH_MP_TAC EXTEND_ENVMODEL_SORTTYPE THEN
+   MATCH_MP_TAC EXTEND_ENVMODEL_SORT_OR_TELE THEN
+   EXISTS_TAC `fuel:num` THEN
    ASM_REWRITE_TAC[ci_name; toConstantVal; const_value]]);;
 
 let CHECKDECL_PRESERVES = prove
@@ -4591,17 +5104,30 @@ let installBasisKind = new_recursive_definition basis_kind_RECURSION
                 PCTypeAndVal env quotName (DeclBasis BasisQuot)
                   (MK_env (CONS quotCI (env_consts env)) (env_tables env))))`;;
 
+let installIndRec = new_recursive_definition list_RECURSION
+  `(!d env env1. installIndRec d env ([] : constant_info list) (env1 : kenv) =
+      INL ErrUnsupported) /\
+   (!d env ciRec rest env1.
+      installIndRec d env (CONS ciRec rest) env1 =
+      if ~(rest = []) \/ ~(is_ci_rec ciRec) then INL ErrUnsupported
+      else if isReservedBasisName (ci_name ciRec) then INL (ErrReservedName (ci_name ciRec))
+      else if ~(Env_find env1 (ci_name ciRec) = NONE) then INL (ErrAlreadyDeclared (ci_name ciRec))
+      else INR (MK_env (CONS ciRec (env_consts env1)) (env_tables env1),
+                PCTypeAndVal env (ci_name ciRec) d
+                  (MK_env (CONS ciRec (env_consts env1)) (env_tables env1))))`;;
+
 let installIndRest = new_recursive_definition list_RECURSION
   `(!d env env1. installIndRest d env ([] : constant_info list) (env1 : kenv) =
       INR (env1, PCTypeAndVal env NAnon d env1)) /\
    (!d env ci2 rest env1.
       installIndRest d env (CONS ci2 rest) env1 =
-      if ~(rest = []) \/ ~(is_ci_rec ci2) then INL ErrUnsupported
+      if rest = [] then installIndRec d env [ci2] env1
+      else if ~(is_ci_ctor ci2) then INL ErrUnsupported
       else if isReservedBasisName (ci_name ci2) then INL (ErrReservedName (ci_name ci2))
       else if ~(Env_find env1 (ci_name ci2) = NONE) then INL (ErrAlreadyDeclared (ci_name ci2))
-      else INR (MK_env (CONS ci2 (env_consts env1)) (env_tables env1),
-                PCTypeAndVal env (ci_name ci2) d
-                  (MK_env (CONS ci2 (env_consts env1)) (env_tables env1))))`;;
+      else if isSortTele (cv_type (toConstantVal ci2))
+      then installIndRec d env rest (MK_env (CONS ci2 (env_consts env1)) (env_tables env1))
+      else INL (ErrIllFormedDecl (ci_name ci2)))`;;
 
 let installIndBlock = new_recursive_definition list_RECURSION
   `(!d env. installIndBlock d ([] : constant_info list) (env : kenv) = INL ErrUnsupported) /\
@@ -4610,7 +5136,7 @@ let installIndBlock = new_recursive_definition list_RECURSION
       if ~(is_ci_ind ci1) then INL ErrUnsupported
       else if isReservedBasisName (ci_name ci1) then INL (ErrReservedName (ci_name ci1))
       else if ~(Env_find env (ci_name ci1) = NONE) then INL (ErrAlreadyDeclared (ci_name ci1))
-      else if is_sort_expr (cv_type (toConstantVal ci1))
+      else if isSortTele (cv_type (toConstantVal ci1))
       then installIndRest d env rest (MK_env (CONS ci1 (env_consts env)) (env_tables env))
       else INL (ErrIllFormedDecl (ci_name ci1)))`;;
 
@@ -4639,7 +5165,7 @@ let installDeclBody = new_recursive_definition declaration_RECURSION
    (!qk cv env. installDeclBody (DeclQuot qk cv) env =
       if isReservedBasisName (cv_name cv) then INL (ErrReservedName (cv_name cv))
       else if ~(Env_find env (cv_name cv) = NONE) then INL (ErrAlreadyDeclared (cv_name cv))
-      else if is_sort_expr (cv_type cv)
+      else if isSortTele (cv_type cv)
       then INR (MK_env (CONS (CIAxiom cv) (env_consts env)) (env_tables env),
                 PCTypeAndVal env (cv_name cv) (DeclQuot qk cv)
                   (MK_env (CONS (CIAxiom cv) (env_consts env)) (env_tables env)))
@@ -4773,6 +5299,16 @@ let INSTALLBASISKIND_PC = prove
   REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"; PAIR_EQ]) THEN
   MESON_TAC[]);;
 
+let INSTALLINDREC_PC = prove
+ (`!rest d env env1 env' pc.
+     installIndRec d env rest env1 = INR (env', pc)
+     ==> ?c. pc = PCTypeAndVal env c d env'`,
+  LIST_INDUCT_TAC THENL
+  [REWRITE_TAC[installIndRec; distinctness "sum"];
+   REPEAT GEN_TAC THEN REWRITE_TAC[installIndRec] THEN
+   REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"; PAIR_EQ]) THEN
+   MESON_TAC[]]);;
+
 let INSTALLINDREST_PC = prove
  (`!rest d env env1 env' pc.
      installIndRest d env rest env1 = INR (env', pc)
@@ -4781,8 +5317,8 @@ let INSTALLINDREST_PC = prove
   [REPEAT GEN_TAC THEN REWRITE_TAC[installIndRest; injectivity "sum"; PAIR_EQ] THEN
    MESON_TAC[];
    REPEAT GEN_TAC THEN REWRITE_TAC[installIndRest] THEN
-   REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"; PAIR_EQ]) THEN
-   MESON_TAC[]]);;
+   REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"]) THEN
+   MESON_TAC[INSTALLINDREC_PC]]);;
 
 let INSTALLINDBLOCK_PC = prove
  (`!blk d env env' pc.
@@ -4958,6 +5494,18 @@ let INSTALLBASISKIND_PRESERVES_MEM = prove
   DISCH_THEN (CONJUNCTS_THEN2 (SUBST1_TAC o SYM o CONJUNCT1) ASSUME_TAC) THEN
   ASM_REWRITE_TAC[env_consts; MEM]);;
 
+let INSTALLINDREC_PRESERVES_MEM = prove
+ (`!rest d env env1 env' pc ci.
+     installIndRec d env rest env1 = INR (env', pc) /\
+     MEM ci (env_consts env1)
+     ==> MEM ci (env_consts env')`,
+  LIST_INDUCT_TAC THENL
+  [REWRITE_TAC[installIndRec; distinctness "sum"];
+   REPEAT GEN_TAC THEN REWRITE_TAC[installIndRec] THEN
+   REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"; PAIR_EQ]) THEN
+   DISCH_THEN (CONJUNCTS_THEN2 (SUBST1_TAC o SYM o CONJUNCT1) ASSUME_TAC) THEN
+   ASM_REWRITE_TAC[env_consts; MEM]]);;
+
 let INSTALLINDREST_PRESERVES_MEM = prove
  (`!rest d env env1 env' pc ci.
      installIndRest d env rest env1 = INR (env', pc) /\
@@ -4967,9 +5515,14 @@ let INSTALLINDREST_PRESERVES_MEM = prove
   [REPEAT GEN_TAC THEN REWRITE_TAC[installIndRest; injectivity "sum"; PAIR_EQ] THEN
    MESON_TAC[];
    REPEAT GEN_TAC THEN REWRITE_TAC[installIndRest] THEN
-   REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"; PAIR_EQ]) THEN
-   DISCH_THEN (CONJUNCTS_THEN2 (SUBST1_TAC o SYM o CONJUNCT1) ASSUME_TAC) THEN
-   ASM_REWRITE_TAC[env_consts; MEM]]);;
+   COND_CASES_TAC THENL
+   [MESON_TAC[INSTALLINDREC_PRESERVES_MEM];
+    REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"]) THEN
+    STRIP_TAC THEN MATCH_MP_TAC INSTALLINDREC_PRESERVES_MEM THEN
+    MAP_EVERY EXISTS_TAC
+      [`t:constant_info list`; `d:kdeclaration`; `env:kenv`;
+       `MK_env (CONS h (env_consts env1)) (env_tables env1)`; `pc:pending_check`] THEN
+    ASM_REWRITE_TAC[env_consts; MEM]]]);;
 
 let INSTALLINDBLOCK_PRESERVES_MEM = prove
  (`!blk d env env' pc ci.
@@ -5136,29 +5689,224 @@ let tpl_value = new_definition
 let tpl_close = new_definition
   `tpl_close = [125; 125]`;;
 
+(* Multi-digit decimal ASCII rendering (natToAscii) and parsing (parseNat) *)
+let ADD_SUB_SAME_LEFT = prove
+ (`!m n. (m + n) - m = n`,
+  INDUCT_TAC THEN ASM_REWRITE_TAC[ADD_CLAUSES; SUB_0; SUB_SUC]);;
+
+let isDigit = new_definition
+  `isDigit (b : num) <=> 48 <= b /\ b <= 57`;;
+
+let ISDIGIT_48_ADD = prove
+ (`!d. d <= 9 ==> isDigit (48 + d)`,
+  GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[isDigit; LE_ADD] THEN
+  SUBGOAL_THEN `57 = 48 + 9` SUBST1_TAC THENL
+  [REWRITE_TAC[ARITH];
+   ASM_REWRITE_TAC[LE_ADD_LCANCEL]]);;
+
+let ISDIGIT_NE_10 = prove
+ (`!b. isDigit b ==> ~(b = 10)`,
+  GEN_TAC THEN REWRITE_TAC[isDigit] THEN STRIP_TAC THEN
+  DISCH_THEN SUBST_ALL_TAC THEN
+  UNDISCH_TAC `48 <= 10` THEN REWRITE_TAC[ARITH]);;
+
+let incRevDigits = new_recursive_definition list_RECURSION
+  `(incRevDigits ([] : num list) = [1]) /\
+   (!d rest. incRevDigits (CONS d rest) =
+      if d = 9 then CONS 0 (incRevDigits rest)
+      else CONS (SUC d) rest)`;;
+
+let toRevDigits = new_recursive_definition num_RECURSION
+  `(toRevDigits 0 = [0]) /\
+   (!n. toRevDigits (SUC n) = incRevDigits (toRevDigits n))`;;
+
+let natToAscii = new_definition
+  `natToAscii n = MAP (\d. 48 + d) (REVERSE (toRevDigits n))`;;
+
+let digitsVal_go = new_recursive_definition list_RECURSION
+  `(!acc. digitsVal_go acc ([] : num list) = acc) /\
+   (!acc d rest. digitsVal_go acc (CONS d rest) =
+      digitsVal_go (acc * 10 + (d - 48)) rest)`;;
+
+let digitsVal = new_definition
+  `digitsVal ds = digitsVal_go 0 ds`;;
+
+let takeDigits = new_recursive_definition list_RECURSION
+  `(takeDigits ([] : num list) = (([] : num list), ([] : num list))) /\
+   (!b rest. takeDigits (CONS b rest) =
+      if isDigit b then
+        CONS b (FST (takeDigits rest)), SND (takeDigits rest)
+      else ([], CONS b rest))`;;
+
+let parseNat = new_definition
+  `parseNat bs =
+     if FST (takeDigits bs) = [] then NONE
+     else SOME (digitsVal (FST (takeDigits bs)), SND (takeDigits bs))`;;
+
+let DIGITSVAL_GO_APPEND = prove
+ (`!ds1 ds2 acc.
+     digitsVal_go acc (APPEND ds1 ds2) =
+     digitsVal_go (digitsVal_go acc ds1) ds2`,
+  LIST_INDUCT_TAC THEN ASM_REWRITE_TAC[APPEND; digitsVal_go]);;
+
+let revDigitsVal = new_recursive_definition list_RECURSION
+  `(revDigitsVal ([] : num list) = 0) /\
+   (!d rest. revDigitsVal (CONS d rest) = revDigitsVal rest * 10 + d)`;;
+
+let SUC_MULT_10 = prove
+ (`!m. SUC m * 10 = SUC (m * 10 + 9)`,
+  GEN_TAC THEN
+  SUBGOAL_THEN `10 = SUC 9` (fun th -> GEN_REWRITE_TAC LAND_CONV [MULT_CLAUSES] THEN
+    GEN_REWRITE_TAC (LAND_CONV o RAND_CONV) [th]) THENL
+  [REWRITE_TAC[ARITH];
+   REWRITE_TAC[ADD_CLAUSES; ADD_ASSOC]]);;
+
+let REVDIGITSVAL_INC = prove
+ (`!ds. revDigitsVal (incRevDigits ds) = SUC (revDigitsVal ds)`,
+  LIST_INDUCT_TAC THENL
+  [REWRITE_TAC[incRevDigits; revDigitsVal; MULT_CLAUSES; ADD_CLAUSES; ARITH];
+   REWRITE_TAC[incRevDigits] THEN COND_CASES_TAC THEN
+   ASM_REWRITE_TAC[revDigitsVal; ADD_CLAUSES; SUC_MULT_10]]);;
+
+let REVDIGITSVAL_TOREVDIGITS = prove
+ (`!n. revDigitsVal (toRevDigits n) = n`,
+  INDUCT_TAC THEN ASM_REWRITE_TAC[toRevDigits; revDigitsVal; MULT_CLAUSES; ADD_CLAUSES; REVDIGITSVAL_INC]);;
+
+let DIGITSVAL_MAP_REVERSE = prove
+ (`!ds. digitsVal (MAP (\d. 48 + d) (REVERSE ds)) = revDigitsVal ds`,
+  REWRITE_TAC[digitsVal] THEN LIST_INDUCT_TAC THENL
+  [REWRITE_TAC[REVERSE; MAP; digitsVal_go; revDigitsVal];
+   REWRITE_TAC[REVERSE; MAP_APPEND; MAP; DIGITSVAL_GO_APPEND] THEN
+   ASM_REWRITE_TAC[digitsVal_go; ADD_SUB_SAME_LEFT; revDigitsVal]]);;
+
+let DIGITSVAL_NATTOASCII = prove
+ (`!n. digitsVal (natToAscii n) = n`,
+  REWRITE_TAC[natToAscii; DIGITSVAL_MAP_REVERSE; REVDIGITSVAL_TOREVDIGITS]);;
+
+let INCREVDIGITS_NONEMPTY = prove
+ (`!ds. ~(incRevDigits ds = [])`,
+  LIST_INDUCT_TAC THEN REWRITE_TAC[incRevDigits; NOT_CONS_NIL] THEN
+  COND_CASES_TAC THEN REWRITE_TAC[NOT_CONS_NIL]);;
+
+let TOREVDIGITS_NONEMPTY = prove
+ (`!n. ~(toRevDigits n = [])`,
+  INDUCT_TAC THEN REWRITE_TAC[toRevDigits; NOT_CONS_NIL; INCREVDIGITS_NONEMPTY]);;
+
+let REVERSE_EQ_NIL = prove
+ (`!l:('a)list. REVERSE l = [] <=> l = []`,
+  LIST_INDUCT_TAC THEN REWRITE_TAC[REVERSE; APPEND_EQ_NIL; NOT_CONS_NIL]);;
+
+let NATTOASCII_NONEMPTY = prove
+ (`!n. ~(natToAscii n = [])`,
+  REWRITE_TAC[natToAscii; MAP_EQ_NIL; REVERSE_EQ_NIL; TOREVDIGITS_NONEMPTY]);;
+
+let allLe9 = new_recursive_definition list_RECURSION
+  `(allLe9 ([] : num list) <=> T) /\
+   (!d rest. allLe9 (CONS d rest) <=> d <= 9 /\ allLe9 rest)`;;
+
+let LE_9_SUC = prove
+ (`!d. d <= 9 /\ ~(d = 9) ==> SUC d <= 9`,
+  GEN_TAC THEN REWRITE_TAC[LE_LT; LE_SUC_LT] THEN MESON_TAC[]);;
+
+let ALLLE9_INC = prove
+ (`!ds. allLe9 ds ==> allLe9 (incRevDigits ds)`,
+  LIST_INDUCT_TAC THENL
+  [REWRITE_TAC[incRevDigits; allLe9; ARITH];
+   REWRITE_TAC[incRevDigits; allLe9] THEN STRIP_TAC THEN
+   COND_CASES_TAC THEN ASM_SIMP_TAC[allLe9; LE_0; LE_9_SUC]]);;
+
+let ALLLE9_TOREVDIGITS = prove
+ (`!n. allLe9 (toRevDigits n)`,
+  INDUCT_TAC THEN REWRITE_TAC[toRevDigits; allLe9; LE_0] THEN
+  ASM_SIMP_TAC[ALLLE9_INC]);;
+
+let allDigits = new_recursive_definition list_RECURSION
+  `(allDigits ([] : num list) <=> T) /\
+   (!b rest. allDigits (CONS b rest) <=> isDigit b /\ allDigits rest)`;;
+
+let ALLDIGITS_APPEND = prove
+ (`!l1 l2. allDigits (APPEND l1 l2) <=> allDigits l1 /\ allDigits l2`,
+  LIST_INDUCT_TAC THEN ASM_REWRITE_TAC[APPEND; allDigits; CONJ_ACI]);;
+
+let ALLDIGITS_MAP_REVERSE = prove
+ (`!ds. allLe9 ds ==> allDigits (MAP (\d. 48 + d) (REVERSE ds))`,
+  LIST_INDUCT_TAC THEN REWRITE_TAC[allLe9; REVERSE; MAP; allDigits] THEN
+  STRIP_TAC THEN REWRITE_TAC[MAP_APPEND; ALLDIGITS_APPEND; MAP; allDigits] THEN
+  ASM_SIMP_TAC[ISDIGIT_48_ADD]);;
+
+let ALLDIGITS_NATTOASCII = prove
+ (`!n. allDigits (natToAscii n)`,
+  GEN_TAC THEN REWRITE_TAC[natToAscii] THEN
+  MATCH_MP_TAC ALLDIGITS_MAP_REVERSE THEN REWRITE_TAC[ALLLE9_TOREVDIGITS]);;
+
+let startsWithNonDigit = new_recursive_definition list_RECURSION
+  `(startsWithNonDigit ([] : num list) <=> F) /\
+   (!c rem. startsWithNonDigit (CONS c rem) <=> ~(isDigit c))`;;
+
+let STARTSWITHNONDIGIT_APPEND = prove
+ (`!l1 l2. startsWithNonDigit l1 ==> startsWithNonDigit (APPEND l1 l2)`,
+  LIST_INDUCT_TAC THEN REWRITE_TAC[startsWithNonDigit; APPEND]);;
+
+let TAKEDIGITS_STARTSWITHNONDIGIT = prove
+ (`!ds tail.
+     allDigits ds /\ startsWithNonDigit tail
+     ==> takeDigits (APPEND ds tail) = (ds, tail)`,
+  LIST_INDUCT_TAC THENL
+  [LIST_INDUCT_TAC THEN REWRITE_TAC[startsWithNonDigit; APPEND; takeDigits] THEN SIMP_TAC[];
+   GEN_TAC THEN REWRITE_TAC[allDigits; APPEND; takeDigits] THEN
+   REPEAT STRIP_TAC THEN ASM_SIMP_TAC[FST; SND]]);;
+
+let PARSENAT_NON_DIGIT = prove
+ (`!c rem. ~(isDigit c) ==> parseNat (CONS c rem) = NONE`,
+  SIMP_TAC[parseNat; takeDigits; FST]);;
+
+let NOT_ISDIGIT_DELIMS = prove
+ (`~(isDigit 34) /\ ~(isDigit 44) /\ ~(isDigit 70) /\ ~(isDigit 93) /\ ~(isDigit 125)`,
+  REWRITE_TAC[isDigit; ARITH]);;
+
+let STARTSWITHNONDIGIT_TPLS = prove
+ (`startsWithNonDigit tpl_strPre0 /\
+   startsWithNonDigit tpl_strFalse /\
+   startsWithNonDigit tpl_quoteClose /\
+   startsWithNonDigit tpl_constName /\
+   startsWithNonDigit tpl_usNil /\
+   startsWithNonDigit tpl_lpsName /\
+   startsWithNonDigit tpl_type /\
+   startsWithNonDigit tpl_value /\
+   startsWithNonDigit tpl_close`,
+  REWRITE_TAC[tpl_strFalse; tpl_strPre0; tpl_quoteClose; tpl_constName;
+              tpl_usNil; tpl_lpsName; tpl_type; tpl_value; tpl_close;
+              APPEND; startsWithNonDigit; NOT_ISDIGIT_DELIMS]);;
+
 (* The four lean4export JSON template lines of ConLeche/Accepts.lean *)
 let line_nameFalse = new_definition
   `line_nameFalse (i : num) =
-     APPEND tpl_in (CONS (48 + i) tpl_strFalse)`;;
+     APPEND tpl_in (APPEND (natToAscii i) tpl_strFalse)`;;
 
 let line_constFalse = new_definition
   `line_constFalse (j : num) (i : num) =
-     APPEND tpl_ie (CONS (48 + j) (APPEND tpl_constName (CONS (48 + i) tpl_usNil)))`;;
+     APPEND tpl_ie
+       (APPEND (natToAscii j)
+         (APPEND tpl_constName
+           (APPEND (natToAscii i) tpl_usNil)))`;;
 
 let line_nameThm = new_definition
   `line_nameThm (k : num) (nameId : num) =
-     APPEND tpl_in (CONS (48 + k) (APPEND tpl_strPre0 (CONS (48 + nameId) tpl_quoteClose)))`;;
+     APPEND tpl_in
+       (APPEND (natToAscii k)
+         (APPEND tpl_strPre0
+           (APPEND (natToAscii nameId) tpl_quoteClose)))`;;
 
 let line_thm = new_definition
   `line_thm (k : num) (j : num) (v : num) =
      APPEND tpl_thmAll
-       (CONS (48 + k)
+       (APPEND (natToAscii k)
          (APPEND tpl_lpsName
-           (CONS (48 + k)
+           (APPEND (natToAscii k)
              (APPEND tpl_type
-               (CONS (48 + j)
+               (APPEND (natToAscii j)
                  (APPEND tpl_value
-                   (CONS (48 + v) tpl_close)))))))`;;
+                   (APPEND (natToAscii v) tpl_close)))))))`;;
 
 (* Byte-prefix matcher for JSON line scanning *)
 let stripPrefix_head = new_recursive_definition list_RECURSION
@@ -5175,71 +5923,114 @@ let STRIPPREFIX_APPEND = prove
  (`!pfx rest. stripPrefix pfx (APPEND pfx rest) = SOME rest`,
   LIST_INDUCT_TAC THEN ASM_REWRITE_TAC[stripPrefix; stripPrefix_head; APPEND]);;
 
-let opt_head_tl = new_recursive_definition list_RECURSION
-  `(opt_head_tl ([] : num list) = (NONE : (num # (num list)) option)) /\
-   (!b rest. opt_head_tl (CONS b rest) = SOME (b, rest))`;;
-
-let stripPrefixByte = new_definition
-  `stripPrefixByte pfx bs =
+let stripPrefixNat = new_definition
+  `stripPrefixNat pfx bs =
      if is_some (stripPrefix pfx bs)
-     then opt_head_tl (dest_some (stripPrefix pfx bs))
+     then parseNat (dest_some (stripPrefix pfx bs))
      else NONE`;;
 
-let STRIPPREFIXBYTE_APPEND = prove
- (`!pfx b rest.
-     stripPrefixByte pfx (APPEND pfx (CONS b rest)) = SOME (b, rest)`,
-  REWRITE_TAC[stripPrefixByte; STRIPPREFIX_APPEND; is_some; dest_some; opt_head_tl]);;
+let STRIPPREFIXNAT_APPEND = prove
+ (`!pfx n tail.
+     startsWithNonDigit tail
+     ==> stripPrefixNat pfx (APPEND pfx (APPEND (natToAscii n) tail)) =
+         SOME (n, tail)`,
+  REPEAT STRIP_TAC THEN
+  REWRITE_TAC[stripPrefixNat; STRIPPREFIX_APPEND; is_some; dest_some; parseNat] THEN
+  MP_TAC (SPECL [`natToAscii n`; `tail:num list`] TAKEDIGITS_STARTSWITHNONDIGIT) THEN
+  ASM_REWRITE_TAC[ALLDIGITS_NATTOASCII] THEN DISCH_THEN SUBST1_TAC THEN
+  REWRITE_TAC[FST; SND; NATTOASCII_NONEMPTY; DIGITSVAL_NATTOASCII]);;
 
-let ADD_SUB_SAME_LEFT = prove
- (`!m n. (m + n) - m = n`,
-  INDUCT_TAC THEN ASM_REWRITE_TAC[ADD_CLAUSES; SUB_0; SUB_SUC]);;
+let STRIPPREFIXNAT_STRPRE0_STRFALSE = prove
+ (`stripPrefixNat tpl_strPre0 tpl_strFalse = NONE`,
+  REWRITE_TAC[tpl_strFalse; stripPrefixNat; STRIPPREFIX_APPEND; is_some; dest_some] THEN
+  SIMP_TAC[PARSENAT_NON_DIGIT; NOT_ISDIGIT_DELIMS]);;
 
-(* Scanned syntax record for a lean4export JSON line (LineRec in ExportC.lean) *)
+let STRIPPREFIXNAT_IN_IE_NONE = prove
+ (`!rest. stripPrefixNat tpl_in (APPEND tpl_ie rest) = NONE`,
+  REWRITE_TAC[stripPrefixNat; tpl_in; tpl_ie; APPEND;
+              stripPrefix; stripPrefix_head; ARITH_EQ; is_some]);;
+
+let STRIPPREFIXNAT_IN_THMALL_NONE = prove
+ (`!rest. stripPrefixNat tpl_in (APPEND tpl_thmAll rest) = NONE`,
+  REWRITE_TAC[stripPrefixNat; tpl_in; tpl_thmAll; APPEND;
+              stripPrefix; stripPrefix_head; ARITH_EQ; is_some]);;
+
+let STRIPPREFIXNAT_IE_THMALL_NONE = prove
+ (`!rest. stripPrefixNat tpl_ie (APPEND tpl_thmAll rest) = NONE`,
+  REWRITE_TAC[stripPrefixNat; tpl_ie; tpl_thmAll; APPEND;
+              stripPrefix; stripPrefix_head; ARITH_EQ; is_some]);;
+
+(* Scanned syntax records for a lean4export JSON line (LineRec in ExportC.lean) *)
+let expr_rec_INDUCT, expr_rec_RECURSION = define_type
+  "expr_rec = ERBVar num
+            | ERSort num
+            | ERConst num (num list)
+            | ERApp num num
+            | ERLam num num
+            | ERForall num num
+            | ERLet num num num
+            | ERProj num num num
+            | ERNatVal num
+            | ERStrVal (num list)";;
+
+let decl_rec_INDUCT, decl_rec_RECURSION = define_type
+  "decl_rec = DRAxiom num (num list) num
+            | DRDefn num (num list) num num reducibility_hint
+            | DRThm num num num
+            | DROpaque num (num list) num num
+            | DRQuot num
+            | DRInd num";;
+
 let line_rec_INDUCT, line_rec_RECURSION = define_type
-  "line_rec = LRNameStr num num num
-            | LRExprConst num num (num list)
-            | LRExprSort num num
-            | LRDeclThm num num num
-            | LRBlank";;
+  "line_rec = LRHeader
+            | LRBlank
+            | LRNameStr num num num
+            | LRNameNum num num num
+            | LRLevelSucc num num
+            | LRLevelMax num num num
+            | LRLevelIMax num num num
+            | LRLevelParam num num
+            | LRExpr num expr_rec
+            | LRDecl decl_rec";;
 
 let scanLine = new_definition
   `scanLine (line : num list) : kernel_error + line_rec =
-     if is_some (stripPrefixByte tpl_in line) then
-       let bi = FST (dest_some (stripPrefixByte tpl_in line)) in
-       let rest1 = SND (dest_some (stripPrefixByte tpl_in line)) in
-       if is_some (stripPrefixByte tpl_strPre0 rest1) then
-         let b0 = FST (dest_some (stripPrefixByte tpl_strPre0 rest1)) in
-         let rest2 = SND (dest_some (stripPrefixByte tpl_strPre0 rest1)) in
+     if is_some (stripPrefixNat tpl_in line) then
+       let i = FST (dest_some (stripPrefixNat tpl_in line)) in
+       let rest1 = SND (dest_some (stripPrefixNat tpl_in line)) in
+       if is_some (stripPrefixNat tpl_strPre0 rest1) then
+         let nameId = FST (dest_some (stripPrefixNat tpl_strPre0 rest1)) in
+         let rest2 = SND (dest_some (stripPrefixNat tpl_strPre0 rest1)) in
          if rest2 = tpl_quoteClose then
-           INR (LRNameStr (bi - 48) 0 (b0 - 48))
-         else if rest2 = tpl_FalseClose /\ b0 = 70 then
-           INR (LRNameStr (bi - 48) 0 1)
+           INR (LRNameStr i 0 nameId)
          else INL ErrParseError
+       else if rest1 = tpl_strFalse then
+         INR (LRNameStr i 0 1)
        else INL ErrParseError
-     else if is_some (stripPrefixByte tpl_ie line) then
-       let bj = FST (dest_some (stripPrefixByte tpl_ie line)) in
-       let rest1 = SND (dest_some (stripPrefixByte tpl_ie line)) in
-       if is_some (stripPrefixByte tpl_constName rest1) then
-         let bi = FST (dest_some (stripPrefixByte tpl_constName rest1)) in
-         let rest2 = SND (dest_some (stripPrefixByte tpl_constName rest1)) in
+     else if is_some (stripPrefixNat tpl_ie line) then
+       let j = FST (dest_some (stripPrefixNat tpl_ie line)) in
+       let rest1 = SND (dest_some (stripPrefixNat tpl_ie line)) in
+       if is_some (stripPrefixNat tpl_constName rest1) then
+         let i = FST (dest_some (stripPrefixNat tpl_constName rest1)) in
+         let rest2 = SND (dest_some (stripPrefixNat tpl_constName rest1)) in
          if rest2 = tpl_usNil then
-           INR (LRExprConst (bj - 48) (bi - 48) [])
+           INR (LRExpr j (ERConst i []))
          else INL ErrParseError
        else INL ErrParseError
-     else if is_some (stripPrefixByte tpl_thmAll line) then
-       let bk1 = FST (dest_some (stripPrefixByte tpl_thmAll line)) in
-       let rest1 = SND (dest_some (stripPrefixByte tpl_thmAll line)) in
-       if is_some (stripPrefixByte tpl_lpsName rest1) then
-         let bk2 = FST (dest_some (stripPrefixByte tpl_lpsName rest1)) in
-         let rest2 = SND (dest_some (stripPrefixByte tpl_lpsName rest1)) in
-         if bk1 = bk2 /\ is_some (stripPrefixByte tpl_type rest2) then
-           let bj = FST (dest_some (stripPrefixByte tpl_type rest2)) in
-           let rest3 = SND (dest_some (stripPrefixByte tpl_type rest2)) in
-           if is_some (stripPrefixByte tpl_value rest3) then
-             let bv = FST (dest_some (stripPrefixByte tpl_value rest3)) in
-             let rest4 = SND (dest_some (stripPrefixByte tpl_value rest3)) in
+     else if is_some (stripPrefixNat tpl_thmAll line) then
+       let k1 = FST (dest_some (stripPrefixNat tpl_thmAll line)) in
+       let rest1 = SND (dest_some (stripPrefixNat tpl_thmAll line)) in
+       if is_some (stripPrefixNat tpl_lpsName rest1) then
+         let k2 = FST (dest_some (stripPrefixNat tpl_lpsName rest1)) in
+         let rest2 = SND (dest_some (stripPrefixNat tpl_lpsName rest1)) in
+         if k1 = k2 /\ is_some (stripPrefixNat tpl_type rest2) then
+           let j = FST (dest_some (stripPrefixNat tpl_type rest2)) in
+           let rest3 = SND (dest_some (stripPrefixNat tpl_type rest2)) in
+           if is_some (stripPrefixNat tpl_value rest3) then
+             let v = FST (dest_some (stripPrefixNat tpl_value rest3)) in
+             let rest4 = SND (dest_some (stripPrefixNat tpl_value rest3)) in
              if rest4 = tpl_close then
-               INR (LRDeclThm (bk1 - 48) (bj - 48) (bv - 48))
+               INR (LRDecl (DRThm k1 j v))
              else INL ErrParseError
            else INL ErrParseError
          else INL ErrParseError
@@ -5247,53 +6038,35 @@ let scanLine = new_definition
      else if line = [] then INR LRBlank
      else INL ErrParseError`;;
 
-let TPL_FALSECLOSE_NE_QUOTECLOSE = prove
- (`~(tpl_FalseClose = tpl_quoteClose)`,
-  REWRITE_TAC[tpl_FalseClose; tpl_quoteClose; injectivity "list"; ARITH_EQ]);;
-
-let STRIPPREFIXBYTE_IN_IE_NONE = prove
- (`!rest. stripPrefixByte tpl_in (APPEND tpl_ie rest) = NONE`,
-  REWRITE_TAC[stripPrefixByte; tpl_in; tpl_ie; APPEND;
-              stripPrefix; stripPrefix_head; ARITH_EQ; is_some]);;
-
-let STRIPPREFIXBYTE_IN_THMALL_NONE = prove
- (`!rest. stripPrefixByte tpl_in (APPEND tpl_thmAll rest) = NONE`,
-  REWRITE_TAC[stripPrefixByte; tpl_in; tpl_thmAll; APPEND;
-              stripPrefix; stripPrefix_head; ARITH_EQ; is_some]);;
-
-let STRIPPREFIXBYTE_IE_THMALL_NONE = prove
- (`!rest. stripPrefixByte tpl_ie (APPEND tpl_thmAll rest) = NONE`,
-  REWRITE_TAC[stripPrefixByte; tpl_ie; tpl_thmAll; APPEND;
-              stripPrefix; stripPrefix_head; ARITH_EQ; is_some]);;
-
 let SCANLINE_NAMEFALSE = prove
  (`!i. scanLine (line_nameFalse i) = INR (LRNameStr i 0 1)`,
-  GEN_TAC THEN
-  REWRITE_TAC[line_nameFalse; tpl_strFalse; scanLine; STRIPPREFIXBYTE_APPEND;
-              is_some; dest_some; FST; SND; LET_DEF; LET_END_DEF;
-              TPL_FALSECLOSE_NE_QUOTECLOSE; ADD_SUB_SAME_LEFT]);;
+  GEN_TAC THEN REWRITE_TAC[line_nameFalse; scanLine] THEN
+  SIMP_TAC[STRIPPREFIXNAT_APPEND; STARTSWITHNONDIGIT_TPLS;
+           STRIPPREFIXNAT_STRPRE0_STRFALSE; is_some; dest_some;
+           FST; SND; LET_DEF; LET_END_DEF]);;
 
 let SCANLINE_NAMETHM = prove
  (`!k nameId. scanLine (line_nameThm k nameId) = INR (LRNameStr k 0 nameId)`,
-  REPEAT GEN_TAC THEN
-  REWRITE_TAC[line_nameThm; scanLine; STRIPPREFIXBYTE_APPEND;
-              is_some; dest_some; FST; SND; LET_DEF; LET_END_DEF;
-              ADD_SUB_SAME_LEFT]);;
+  REPEAT GEN_TAC THEN REWRITE_TAC[line_nameThm; scanLine] THEN
+  SIMP_TAC[STRIPPREFIXNAT_APPEND; STARTSWITHNONDIGIT_APPEND;
+           STARTSWITHNONDIGIT_TPLS; is_some; dest_some;
+           FST; SND; LET_DEF; LET_END_DEF]);;
 
 let SCANLINE_CONSTFALSE = prove
- (`!j i. scanLine (line_constFalse j i) = INR (LRExprConst j i [])`,
-  REPEAT GEN_TAC THEN
-  REWRITE_TAC[line_constFalse; scanLine; STRIPPREFIXBYTE_IN_IE_NONE;
-              STRIPPREFIXBYTE_APPEND; is_some; dest_some; FST; SND;
-              LET_DEF; LET_END_DEF; ADD_SUB_SAME_LEFT]);;
+ (`!j i. scanLine (line_constFalse j i) = INR (LRExpr j (ERConst i []))`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[line_constFalse; scanLine; STRIPPREFIXNAT_IN_IE_NONE] THEN
+  SIMP_TAC[STRIPPREFIXNAT_APPEND; STARTSWITHNONDIGIT_APPEND;
+           STARTSWITHNONDIGIT_TPLS; is_some; dest_some;
+           FST; SND; LET_DEF; LET_END_DEF]);;
 
 let SCANLINE_THM = prove
- (`!k j v. scanLine (line_thm k j v) = INR (LRDeclThm k j v)`,
+ (`!k j v. scanLine (line_thm k j v) = INR (LRDecl (DRThm k j v))`,
   REPEAT GEN_TAC THEN
-  REWRITE_TAC[line_thm; scanLine; STRIPPREFIXBYTE_IN_THMALL_NONE;
-              STRIPPREFIXBYTE_IE_THMALL_NONE; STRIPPREFIXBYTE_APPEND;
-              is_some; dest_some; FST; SND; LET_DEF; LET_END_DEF;
-              ADD_SUB_SAME_LEFT]);;
+  REWRITE_TAC[line_thm; scanLine; STRIPPREFIXNAT_IN_THMALL_NONE;
+              STRIPPREFIXNAT_IE_THMALL_NONE] THEN
+  SIMP_TAC[STRIPPREFIXNAT_APPEND; STARTSWITHNONDIGIT_APPEND;
+           STARTSWITHNONDIGIT_TPLS; is_some; dest_some;
+           FST; SND; LET_DEF; LET_END_DEF]);;
 
 (* Direct parse state StateD with single-assignment index tables *)
 let table_get = new_recursive_definition list_RECURSION
@@ -5319,6 +6092,14 @@ let TABLE_GET_INSERT_KEEP = prove
   UNDISCH_TAC `~(is_some (table_get tbl (i:num) : 'a option))` THEN
   ASM_REWRITE_TAC[is_some]);;
 
+let table_get_list = new_recursive_definition list_RECURSION
+  `(!tbl:(num # 'a) list. table_get_list tbl ([] : num list) = SOME ([] : 'a list)) /\
+   (!tbl idx rest.
+      table_get_list tbl (CONS idx rest) =
+      if is_some (table_get tbl idx) /\ is_some (table_get_list tbl rest)
+      then SOME (CONS (dest_some (table_get tbl idx)) (dest_some (table_get_list tbl rest)))
+      else NONE)`;;
+
 let state_d_INDUCT, state_d_RECURSION = define_type
   "state_d = MK_state_d ((num # kname) list)
                         ((num # klevel) list)
@@ -5337,33 +6118,126 @@ let st_decls = new_recursive_definition state_d_RECURSION
 let STATED_INIT = new_definition
   `StateD_init = MK_state_d [(0, NAnon)] [(0, LZero)] [] []`;;
 
-let applyLine = new_recursive_definition line_rec_RECURSION
-  `(!st i pre s.
-      applyLine (LRNameStr i pre s) (st : state_d) : kernel_error + state_d =
-      if table_bound (st_names st) i then INL ErrParseError
-      else if is_some (table_get (st_names st) pre) then
-        INR (MK_state_d
-              (CONS (i, NStr (dest_some (table_get (st_names st) pre)) s) (st_names st))
-              (st_levels st) (st_exprs st) (st_decls st))
-      else INL ErrParseError) /\
-   (!st j i us.
-      applyLine (LRExprConst j i us) st =
+let applyExprRec = new_recursive_definition expr_rec_RECURSION
+  `(!st j i.
+      applyExprRec (ERBVar i) j (st : state_d) : kernel_error + state_d =
       if table_bound (st_exprs st) j then INL ErrParseError
-      else if is_some (table_get (st_names st) i) /\ us = [] then
-        INR (MK_state_d (st_names st) (st_levels st)
-              (CONS (j, EConst (dest_some (table_get (st_names st) i)) []) (st_exprs st))
-              (st_decls st))
-      else INL ErrParseError) /\
+      else INR (MK_state_d (st_names st) (st_levels st)
+                  (CONS (j, EBVar i) (st_exprs st)) (st_decls st))) /\
    (!st j u.
-      applyLine (LRExprSort j u) st =
+      applyExprRec (ERSort u) j st =
       if table_bound (st_exprs st) j then INL ErrParseError
       else if is_some (table_get (st_levels st) u) then
         INR (MK_state_d (st_names st) (st_levels st)
               (CONS (j, ESort (dest_some (table_get (st_levels st) u))) (st_exprs st))
               (st_decls st))
       else INL ErrParseError) /\
+   (!st j i us.
+      applyExprRec (ERConst i us) j st =
+      if table_bound (st_exprs st) j then INL ErrParseError
+      else if is_some (table_get (st_names st) i) /\
+              is_some (table_get_list (st_levels st) us) then
+        INR (MK_state_d (st_names st) (st_levels st)
+              (CONS (j, EConst (dest_some (table_get (st_names st) i))
+                          (dest_some (table_get_list (st_levels st) us)))
+                    (st_exprs st))
+              (st_decls st))
+      else INL ErrParseError) /\
+   (!st j fn arg.
+      applyExprRec (ERApp fn arg) j st =
+      if table_bound (st_exprs st) j then INL ErrParseError
+      else if is_some (table_get (st_exprs st) fn) /\
+              is_some (table_get (st_exprs st) arg) then
+        INR (MK_state_d (st_names st) (st_levels st)
+              (CONS (j, EApp (dest_some (table_get (st_exprs st) fn))
+                             (dest_some (table_get (st_exprs st) arg)))
+                    (st_exprs st))
+              (st_decls st))
+      else INL ErrParseError) /\
+   (!st j dom body.
+      applyExprRec (ERLam dom body) j st =
+      if table_bound (st_exprs st) j then INL ErrParseError
+      else if is_some (table_get (st_exprs st) dom) /\
+              is_some (table_get (st_exprs st) body) then
+        INR (MK_state_d (st_names st) (st_levels st)
+              (CONS (j, ELam (dest_some (table_get (st_exprs st) dom))
+                             (dest_some (table_get (st_exprs st) body)))
+                    (st_exprs st))
+              (st_decls st))
+      else INL ErrParseError) /\
+   (!st j dom body.
+      applyExprRec (ERForall dom body) j st =
+      if table_bound (st_exprs st) j then INL ErrParseError
+      else if is_some (table_get (st_exprs st) dom) /\
+              is_some (table_get (st_exprs st) body) then
+        INR (MK_state_d (st_names st) (st_levels st)
+              (CONS (j, EForall (dest_some (table_get (st_exprs st) dom))
+                                (dest_some (table_get (st_exprs st) body)))
+                    (st_exprs st))
+              (st_decls st))
+      else INL ErrParseError) /\
+   (!st j ty val body.
+      applyExprRec (ERLet ty val body) j st =
+      if table_bound (st_exprs st) j then INL ErrParseError
+      else if is_some (table_get (st_exprs st) ty) /\
+              is_some (table_get (st_exprs st) val) /\
+              is_some (table_get (st_exprs st) body) then
+        INR (MK_state_d (st_names st) (st_levels st)
+              (CONS (j, ELet (dest_some (table_get (st_exprs st) ty))
+                             (dest_some (table_get (st_exprs st) val))
+                             (dest_some (table_get (st_exprs st) body)))
+                    (st_exprs st))
+              (st_decls st))
+      else INL ErrParseError) /\
+   (!st j tn idx sub.
+      applyExprRec (ERProj tn idx sub) j st =
+      if table_bound (st_exprs st) j then INL ErrParseError
+      else if is_some (table_get (st_names st) tn) /\
+              is_some (table_get (st_exprs st) sub) then
+        INR (MK_state_d (st_names st) (st_levels st)
+              (CONS (j, EProj (dest_some (table_get (st_names st) tn)) idx
+                              (dest_some (table_get (st_exprs st) sub)))
+                    (st_exprs st))
+              (st_decls st))
+      else INL ErrParseError) /\
+   (!st j n.
+      applyExprRec (ERNatVal n) j st =
+      if table_bound (st_exprs st) j then INL ErrParseError
+      else INR (MK_state_d (st_names st) (st_levels st)
+                  (CONS (j, ELit (LitNat n)) (st_exprs st)) (st_decls st))) /\
+   (!st j s.
+      applyExprRec (ERStrVal s) j st =
+      if table_bound (st_exprs st) j then INL ErrParseError
+      else INR (MK_state_d (st_names st) (st_levels st)
+                  (CONS (j, ELit (LitStr s)) (st_exprs st)) (st_decls st)))`;;
+
+let applyDeclRec = new_recursive_definition decl_rec_RECURSION
+  `(!st k lps j.
+      applyDeclRec (DRAxiom k lps j) (st : state_d) : kernel_error + state_d =
+      if is_some (table_get (st_names st) k) /\
+         is_some (table_get_list (st_names st) lps) /\
+         is_some (table_get (st_exprs st) j) then
+        INR (MK_state_d (st_names st) (st_levels st) (st_exprs st)
+              (APPEND (st_decls st)
+                [DeclAxiom (MK_constant_val (dest_some (table_get (st_names st) k))
+                              (dest_some (table_get_list (st_names st) lps))
+                              (dest_some (table_get (st_exprs st) j)))]))
+      else INL ErrParseError) /\
+   (!st k lps j v h.
+      applyDeclRec (DRDefn k lps j v h) st =
+      if is_some (table_get (st_names st) k) /\
+         is_some (table_get_list (st_names st) lps) /\
+         is_some (table_get (st_exprs st) j) /\
+         is_some (table_get (st_exprs st) v) then
+        INR (MK_state_d (st_names st) (st_levels st) (st_exprs st)
+              (APPEND (st_decls st)
+                [DeclDefn (MK_constant_val (dest_some (table_get (st_names st) k))
+                             (dest_some (table_get_list (st_names st) lps))
+                             (dest_some (table_get (st_exprs st) j)))
+                          (dest_some (table_get (st_exprs st) v)) h]))
+      else INL ErrParseError) /\
    (!st k j v.
-      applyLine (LRDeclThm k j v) st =
+      applyDeclRec (DRThm k j v) st =
       if is_some (table_get (st_names st) k) /\
          is_some (table_get (st_exprs st) j) /\
          is_some (table_get (st_exprs st) v) then
@@ -5373,7 +6247,91 @@ let applyLine = new_recursive_definition line_rec_RECURSION
                            (dest_some (table_get (st_exprs st) j)))
                          (dest_some (table_get (st_exprs st) v))]))
       else INL ErrParseError) /\
-   (!st. applyLine LRBlank st = INR st)`;;
+   (!st k lps j v.
+      applyDeclRec (DROpaque k lps j v) st =
+      if is_some (table_get (st_names st) k) /\
+         is_some (table_get_list (st_names st) lps) /\
+         is_some (table_get (st_exprs st) j) /\
+         is_some (table_get (st_exprs st) v) then
+        INR (MK_state_d (st_names st) (st_levels st) (st_exprs st)
+              (APPEND (st_decls st)
+                [DeclOpaque (MK_constant_val (dest_some (table_get (st_names st) k))
+                               (dest_some (table_get_list (st_names st) lps))
+                               (dest_some (table_get (st_exprs st) j)))
+                            (dest_some (table_get (st_exprs st) v))]))
+      else INL ErrParseError) /\
+   (!st q.
+      applyDeclRec (DRQuot q) st =
+      INR (MK_state_d (st_names st) (st_levels st) (st_exprs st)
+            (APPEND (st_decls st) [DeclBasis BasisQuot]))) /\
+   (!st k.
+      applyDeclRec (DRInd k) st =
+      if is_some (table_get (st_names st) k) then
+        INR (MK_state_d (st_names st) (st_levels st) (st_exprs st)
+              (APPEND (st_decls st)
+                [DeclInd [CIInd (MK_constant_val (dest_some (table_get (st_names st) k)) []
+                                   (ESort LZero))] 0]))
+      else INL ErrParseError)`;;
+
+let applyLine = new_recursive_definition line_rec_RECURSION
+  `(!st. applyLine LRHeader (st : state_d) : kernel_error + state_d = INR st) /\
+   (!st. applyLine LRBlank st = INR st) /\
+   (!st i pre s.
+      applyLine (LRNameStr i pre s) st =
+      if table_bound (st_names st) i then INL ErrParseError
+      else if is_some (table_get (st_names st) pre) then
+        INR (MK_state_d
+              (CONS (i, NStr (dest_some (table_get (st_names st) pre)) s) (st_names st))
+              (st_levels st) (st_exprs st) (st_decls st))
+      else INL ErrParseError) /\
+   (!st i pre k.
+      applyLine (LRNameNum i pre k) st =
+      if table_bound (st_names st) i then INL ErrParseError
+      else if is_some (table_get (st_names st) pre) then
+        INR (MK_state_d
+              (CONS (i, NNum (dest_some (table_get (st_names st) pre)) k) (st_names st))
+              (st_levels st) (st_exprs st) (st_decls st))
+      else INL ErrParseError) /\
+   (!st u l.
+      applyLine (LRLevelSucc u l) st =
+      if table_bound (st_levels st) u then INL ErrParseError
+      else if is_some (table_get (st_levels st) l) then
+        INR (MK_state_d (st_names st)
+              (CONS (u, LSucc (dest_some (table_get (st_levels st) l))) (st_levels st))
+              (st_exprs st) (st_decls st))
+      else INL ErrParseError) /\
+   (!st u l1 l2.
+      applyLine (LRLevelMax u l1 l2) st =
+      if table_bound (st_levels st) u then INL ErrParseError
+      else if is_some (table_get (st_levels st) l1) /\
+              is_some (table_get (st_levels st) l2) then
+        INR (MK_state_d (st_names st)
+              (CONS (u, LMax (dest_some (table_get (st_levels st) l1))
+                             (dest_some (table_get (st_levels st) l2)))
+                    (st_levels st))
+              (st_exprs st) (st_decls st))
+      else INL ErrParseError) /\
+   (!st u l1 l2.
+      applyLine (LRLevelIMax u l1 l2) st =
+      if table_bound (st_levels st) u then INL ErrParseError
+      else if is_some (table_get (st_levels st) l1) /\
+              is_some (table_get (st_levels st) l2) then
+        INR (MK_state_d (st_names st)
+              (CONS (u, LIMax (dest_some (table_get (st_levels st) l1))
+                              (dest_some (table_get (st_levels st) l2)))
+                    (st_levels st))
+              (st_exprs st) (st_decls st))
+      else INL ErrParseError) /\
+   (!st u n.
+      applyLine (LRLevelParam u n) st =
+      if table_bound (st_levels st) u then INL ErrParseError
+      else if is_some (table_get (st_names st) n) then
+        INR (MK_state_d (st_names st)
+              (CONS (u, LParam (dest_some (table_get (st_names st) n))) (st_levels st))
+              (st_exprs st) (st_decls st))
+      else INL ErrParseError) /\
+   (!st j er. applyLine (LRExpr j er) st = applyExprRec er j st) /\
+   (!st dr. applyLine (LRDecl dr) st = applyDeclRec dr st)`;;
 
 (* Monotonicity invariant Keeps across applyLine and parseLines *)
 let KEEPS_DEF = new_definition
@@ -5390,17 +6348,59 @@ let KEEPS_TRANS = prove
  (`!st1 st2 st3. Keeps st1 st2 /\ Keeps st2 st3 ==> Keeps st1 st3`,
   REWRITE_TAC[KEEPS_DEF] THEN MESON_TAC[]);;
 
-let APPLYLINE_KEEPS = prove
- (`!lr st st'.
-     applyLine lr st = INR st' ==> Keeps st st'`,
-  MATCH_MP_TAC line_rec_INDUCT THEN REPEAT CONJ_TAC THEN
-  REWRITE_TAC[applyLine] THEN REPEAT GEN_TAC THEN
+let APPLYEXPRREC_KEEPS = prove
+ (`!er j st st'.
+     applyExprRec er j st = INR st' ==> Keeps st st'`,
+  MATCH_MP_TAC expr_rec_INDUCT THEN REPEAT CONJ_TAC THEN
+  REWRITE_TAC[applyExprRec] THEN REPEAT GEN_TAC THEN
   REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"]) THEN
-  REWRITE_TAC[distinctness "sum"; injectivity "sum"] THEN
   DISCH_THEN (SUBST1_TAC o SYM) THEN
   REWRITE_TAC[KEEPS_DEF; st_names; st_exprs; st_decls; MEM_APPEND] THEN
   REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
   MATCH_MP_TAC TABLE_GET_INSERT_KEEP THEN ASM_REWRITE_TAC[]);;
+
+let APPLYDECLREC_KEEPS = prove
+ (`!dr st st'.
+     applyDeclRec dr st = INR st' ==> Keeps st st'`,
+  MATCH_MP_TAC decl_rec_INDUCT THEN REPEAT CONJ_TAC THEN
+  REWRITE_TAC[applyDeclRec] THEN REPEAT GEN_TAC THEN
+  REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"]) THEN
+  REWRITE_TAC[distinctness "sum"; injectivity "sum"] THEN
+  DISCH_THEN (SUBST1_TAC o SYM) THEN
+  REWRITE_TAC[KEEPS_DEF; st_names; st_exprs; st_decls; MEM_APPEND] THEN
+  REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[]);;
+
+let APPLYLINE_KEEPS = prove
+ (`!lr st st'.
+     applyLine lr st = INR st' ==> Keeps st st'`,
+  MATCH_MP_TAC line_rec_INDUCT THEN REPEAT CONJ_TAC THEN
+  REWRITE_TAC[applyLine] THEN REPEAT GEN_TAC THENL
+  [REWRITE_TAC[injectivity "sum"] THEN DISCH_THEN (SUBST1_TAC o SYM) THEN REWRITE_TAC[KEEPS_REFL];
+   REWRITE_TAC[injectivity "sum"] THEN DISCH_THEN (SUBST1_TAC o SYM) THEN REWRITE_TAC[KEEPS_REFL];
+   REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"]) THEN
+   DISCH_THEN (SUBST1_TAC o SYM) THEN
+   REWRITE_TAC[KEEPS_DEF; st_names; st_exprs; st_decls] THEN
+   REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
+   MATCH_MP_TAC TABLE_GET_INSERT_KEEP THEN ASM_REWRITE_TAC[];
+   REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"]) THEN
+   DISCH_THEN (SUBST1_TAC o SYM) THEN
+   REWRITE_TAC[KEEPS_DEF; st_names; st_exprs; st_decls] THEN
+   REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
+   MATCH_MP_TAC TABLE_GET_INSERT_KEEP THEN ASM_REWRITE_TAC[];
+   REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"]) THEN
+   DISCH_THEN (SUBST1_TAC o SYM) THEN
+   REWRITE_TAC[KEEPS_DEF; st_names; st_exprs; st_decls] THEN SIMP_TAC[];
+   REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"]) THEN
+   DISCH_THEN (SUBST1_TAC o SYM) THEN
+   REWRITE_TAC[KEEPS_DEF; st_names; st_exprs; st_decls] THEN SIMP_TAC[];
+   REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"]) THEN
+   DISCH_THEN (SUBST1_TAC o SYM) THEN
+   REWRITE_TAC[KEEPS_DEF; st_names; st_exprs; st_decls] THEN SIMP_TAC[];
+   REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"]) THEN
+   DISCH_THEN (SUBST1_TAC o SYM) THEN
+   REWRITE_TAC[KEEPS_DEF; st_names; st_exprs; st_decls] THEN SIMP_TAC[];
+   MESON_TAC[APPLYEXPRREC_KEEPS];
+   MESON_TAC[APPLYDECLREC_KEEPS]]);;
 
 let APPLYLINE_NAMEFALSE = prove
  (`!st st' i.
@@ -5415,9 +6415,9 @@ let APPLYLINE_NAMEFALSE = prove
 let APPLYLINE_CONSTFALSE = prove
  (`!st st' j i.
      table_get (st_names st) i = SOME falseName /\
-     applyLine (LRExprConst j i []) st = INR st'
+     applyLine (LRExpr j (ERConst i [])) st = INR st'
      ==> table_get (st_exprs st') j = SOME (EConst falseName [])`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[applyLine] THEN
+  REPEAT GEN_TAC THEN REWRITE_TAC[applyLine; applyExprRec; table_get_list; is_some] THEN
   REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"]) THEN
   STRIP_TAC THEN FIRST_X_ASSUM (SUBST1_TAC o SYM) THEN
   ASM_REWRITE_TAC[st_exprs; dest_some; TABLE_GET_INSERT_SAME]);;
@@ -5425,9 +6425,9 @@ let APPLYLINE_CONSTFALSE = prove
 let APPLYLINE_THMFALSE = prove
  (`!st st' k j v.
      table_get (st_exprs st) j = SOME (EConst falseName []) /\
-     applyLine (LRDeclThm k j v) st = INR st'
+     applyLine (LRDecl (DRThm k j v)) st = INR st'
      ==> ?n vl. MEM (DeclThm (MK_constant_val n [] (EConst falseName [])) vl) (st_decls st')`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[applyLine] THEN
+  REPEAT GEN_TAC THEN REWRITE_TAC[applyLine; applyDeclRec] THEN
   REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"]) THEN
   STRIP_TAC THEN FIRST_X_ASSUM (SUBST1_TAC o SYM) THEN
   ASM_REWRITE_TAC[st_decls; dest_some; MEM_APPEND; MEM] THEN
@@ -5532,14 +6532,15 @@ let NONEWLINE_APPEND = prove
  (`!l1 l2. noNewline (APPEND l1 l2) <=> noNewline l1 /\ noNewline l2`,
   LIST_INDUCT_TAC THEN ASM_REWRITE_TAC[APPEND; noNewline; CONJ_ACI]);;
 
-let NOT_48_ADD_EQ_10 = prove
- (`!n. ~(48 + n = 10)`,
-  GEN_TAC THEN DISCH_TAC THEN
-  SUBGOAL_THEN `(48 + n) - 48 = 10 - 48` MP_TAC THENL
-  [ASM_REWRITE_TAC[];
-   REWRITE_TAC[ADD_SUB_SAME_LEFT; ARITH] THEN
-   DISCH_THEN SUBST_ALL_TAC THEN
-   UNDISCH_TAC `48 + 0 = 10` THEN REWRITE_TAC[ARITH]]);;
+let ALLDIGITS_IMP_NONEWLINE = prove
+ (`!ds. allDigits ds ==> noNewline ds`,
+  LIST_INDUCT_TAC THEN REWRITE_TAC[allDigits; noNewline] THEN
+  ASM_SIMP_TAC[ISDIGIT_NE_10]);;
+
+let NONEWLINE_NATTOASCII = prove
+ (`!n. noNewline (natToAscii n)`,
+  GEN_TAC THEN MATCH_MP_TAC ALLDIGITS_IMP_NONEWLINE THEN
+  REWRITE_TAC[ALLDIGITS_NATTOASCII]);;
 
 let NONEWLINE_TEMPLATES = prove
  (`(!i. noNewline (line_nameFalse i)) /\
@@ -5550,7 +6551,7 @@ let NONEWLINE_TEMPLATES = prove
               tpl_in; tpl_strFalse; tpl_strPre0; tpl_FalseClose; tpl_quoteClose;
               tpl_ie; tpl_constName; tpl_usNil; tpl_thmAll; tpl_lpsName;
               tpl_type; tpl_value; tpl_close;
-              NONEWLINE_APPEND; noNewline; NOT_48_ADD_EQ_10; ARITH_EQ]);;
+              NONEWLINE_APPEND; NONEWLINE_NATTOASCII; noNewline; ARITH_EQ]);;
 
 let parseChunks = new_definition
   `parseChunks (chunks : (num list) list) : kernel_error + (kdeclaration list) =
@@ -5620,7 +6621,7 @@ let PARSELINES_TEMPLATE = prove
   DISCH_THEN (X_CHOOSE_THEN `st3:state_d` (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)) THEN
   MP_TAC (ISPECL [`line_constFalse j i`;
                   `APPEND between2 (CONS (line_nameThm k nameId) (APPEND between3 (CONS (line_thm k j v) after)))`;
-                  `st3:state_d`; `stFinal:state_d`; `LRExprConst j i []`]
+                  `st3:state_d`; `stFinal:state_d`; `LRExpr j (ERConst i [])`]
             PARSELINES_CONS_STEP) THEN
   REWRITE_TAC[SCANLINE_CONSTFALSE] THEN
   DISCH_THEN (fun th -> DISCH_TAC THEN MP_TAC th) THEN ASM_REWRITE_TAC[] THEN
@@ -5637,7 +6638,7 @@ let PARSELINES_TEMPLATE = prove
   DISCH_THEN (MP_TAC o MATCH_MP PARSELINES_APPEND) THEN
   DISCH_THEN (X_CHOOSE_THEN `st7:state_d` (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)) THEN
   MP_TAC (ISPECL [`line_thm k j v`; `after:(num list) list`;
-                  `st7:state_d`; `stFinal:state_d`; `LRDeclThm k j v`]
+                  `st7:state_d`; `stFinal:state_d`; `LRDecl (DRThm k j v)`]
             PARSELINES_CONS_STEP) THEN
   REWRITE_TAC[SCANLINE_THM] THEN
   DISCH_THEN (fun th -> DISCH_TAC THEN MP_TAC th) THEN ASM_REWRITE_TAC[] THEN
