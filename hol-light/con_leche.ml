@@ -3834,25 +3834,29 @@ let checkNatLitWf = new_definition
      is_some (Env_find env natSuccName) /\
      cv_lparams (toConstantVal (dest_some (Env_find env natSuccName))) = []`;;
 
+let SOME_DEST_SOME = prove
+ (`!x:'a option. is_some x ==> x = SOME (dest_some x)`,
+  SIMP_TAC[IS_SOME_DEST]);;
+
 let CHECKNATLITWF_SOUND = prove
  (`!env. checkNatLitWf env ==> natLit_wf env`,
   GEN_TAC THEN REWRITE_TAC[checkNatLitWf; natLit_wf] THEN STRIP_TAC THEN
   MAP_EVERY EXISTS_TAC
     [`dest_some (Env_find env natZeroName)`;
      `dest_some (Env_find env natSuccName)`] THEN
-  ASM_MESON_TAC[IS_SOME_DEST]);;
+  ASM_SIMP_TAC[SOME_DEST_SOME]);;
 
 let checkStrLitWf = new_definition
   `checkStrLitWf (env : kenv) <=>
      checkNatLitWf env /\
-     is_some (Env_find env charName) /\
-     cv_lparams (toConstantVal (dest_some (Env_find env charName))) = [] /\
-     is_some (Env_find env charOfNatName) /\
-     cv_lparams (toConstantVal (dest_some (Env_find env charOfNatName))) = [] /\
      is_some (Env_find env listNilName) /\
      cv_lparams (toConstantVal (dest_some (Env_find env listNilName))) = [uParamName] /\
      is_some (Env_find env listConsName) /\
      cv_lparams (toConstantVal (dest_some (Env_find env listConsName))) = [uParamName] /\
+     is_some (Env_find env charName) /\
+     cv_lparams (toConstantVal (dest_some (Env_find env charName))) = [] /\
+     is_some (Env_find env charOfNatName) /\
+     cv_lparams (toConstantVal (dest_some (Env_find env charOfNatName))) = [] /\
      is_some (Env_find env stringOfListName) /\
      cv_lparams (toConstantVal (dest_some (Env_find env stringOfListName))) = []`;;
 
@@ -3867,7 +3871,7 @@ let CHECKSTRLITWF_SOUND = prove
       `dest_some (Env_find env charName)`;
       `dest_some (Env_find env charOfNatName)`;
       `dest_some (Env_find env stringOfListName)`] THEN
-   ASM_MESON_TAC[IS_SOME_DEST]]);;
+   ASM_SIMP_TAC[SOME_DEST_SOME]]);;
 
 let infer_lit_step = new_recursive_definition literal_RECURSION
   `(!inf env Gamma n.
