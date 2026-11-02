@@ -6,33 +6,40 @@ Both ports formalize the full `con-leche` verification pipeline with **zero `Adm
 
 ## Prerequisites & Installation (macOS / Linux)
 
-To run `./verify_all.sh` on a fresh machine, install **OCaml**, **Camlp5**, **Zarith**, **Camlp-streams**, and **Rocq / Coq** via `opam` (recommended) or Homebrew:
+| Component | Required Packages | Purpose |
+| :--- | :--- | :--- |
+| **OCaml Toolchain** | `ocaml` (`>= 4.14` or `5.x`), `ocamlfind` | Compiles the HOL Light kernel and [`hol-light/con_leche.ml`](./hol-light/con_leche.ml) |
+| **HOL Light Quotation Preprocessor & Bignums** | `camlp5`, `camlp-streams`, `zarith`, `gmp` | Parses HOL Light backtick quotations (`` `...` ``) via `pa_j.cmo` and arbitrary-precision arithmetic (`bignum.cmo`) |
+| **Rocq / Coq** | `coq` (`>= 8.18` or `9.x`, providing `coqc` and `coqchk`) | Compiles [`rocq/*.v`](./rocq) and runs the standalone proof checker `coqchk -o` |
+| **HOL Light Sources** | *Auto-cloned by [`hol-light/verify.sh`](./hol-light/verify.sh)* | Automatically clones [`jrh13/hol-light`](https://github.com/jrh13/hol-light) into `hol-light/.hol-light-cache` and self-bootstraps `pa_j.cmo`, `bignum.cmo`, `hol_loader.cmo`, and `hol_fast.cmo` if `HOLLIGHT_DIR` is not set |
 
 ### Option A: Via `opam` (macOS & Linux — Recommended)
 
 ```bash
-# 1. Install opam (if not already installed)
-# macOS: brew install opam gmp
-# Ubuntu/Debian: sudo apt-get update && sudo apt-get install -y opam libgmp-dev git build-essential
+# 1. Install system prerequisites (opam + GMP + git)
+# On macOS (Homebrew):
+brew install opam gmp git
+# On Ubuntu / Debian:
+# sudo apt-get update && sudo apt-get install -y opam libgmp-dev git build-essential
 
-# 2. Initialize opam and create a switch with OCaml 5.x (or 4.14.x)
+# 2. Initialize opam and create a clean OCaml switch
 opam init -y --bare
 opam switch create con-leche ocaml-base-compiler.5.2.1
 eval "$(opam env --switch=con-leche)"
 
-# 3. Install HOL Light & Rocq dependencies
+# 3. Install OCaml, HOL Light, and Rocq/Coq dependencies
 opam install -y ocamlfind camlp5 zarith camlp-streams coq
 ```
 
-### Option B: Via Homebrew (macOS)
+### Option B: Via Homebrew (macOS Shortcut)
 
 ```bash
-brew install ocaml ocaml-findlib camlp5 coq gmp
+brew install ocaml ocaml-findlib camlp5 coq gmp opam
 opam init -y && eval "$(opam env)"
 opam install -y zarith camlp-streams
 ```
 
-> **Note on HOL Light**: You do **not** need to manually install or pre-build HOL Light. On first run, [`hol-light/verify.sh`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/hol-light/verify.sh) automatically locates `$HOLLIGHT_DIR` (or clones [`jrh13/hol-light`](https://github.com/jrh13/hol-light) into `hol-light/.hol-light-cache`) and bootstraps `pa_j.cmo`, `bignum.cmo`, `hol_loader.cmo`, and `hol_fast.cmo` from source.
+> **Note on HOL Light**: You do **not** need to manually install or pre-build HOL Light. On first run, [`hol-light/verify.sh`](./hol-light/verify.sh) automatically locates `$HOLLIGHT_DIR` (or clones [`jrh13/hol-light`](https://github.com/jrh13/hol-light) into `hol-light/.hol-light-cache`) and bootstraps `pa_j.cmo`, `bignum.cmo`, `hol_loader.cmo`, and `hol_fast.cmo` from source.
 
 ## Quick Start: One-Command End-to-End Verification & Testing
 
@@ -52,6 +59,49 @@ Or run each proof assistant's verification and test suite individually:
 # 2. HOL Light: bootstraps HOL Light (if needed), compiles con_leche.ml + tests.ml, and audits active axioms
 ./hol-light/verify.sh
 ```
+
+## Skeptic's Guide: What `verify_all.sh` Checks & Proves
+
+### 1. Three-Stage Anti-Cheat Verification
+
+1. **Stage 1 — Source Audit for Escape Hatches**:
+   - Scans every `.v` file in [`rocq/`](./rocq) and fails immediately if `Admitted`, `Axiom`, or `Parameter` appears anywhere.
+   - Scans every `.ml` file in [`hol-light/`](./hol-light) and fails immediately if `new_axiom`, `mk_thm`, or `CHEAT_TAC` appears anywhere.
+2. **Stage 2 — Independent Rocq Kernel Verification (`coqchk -o`)**:
+   - Compiles all 8 Rocq modules ([`SetTheory.v`](./rocq/SetTheory.v) through [`MainTheorem.v`](./rocq/MainTheorem.v) and [`Tests.v`](./rocq/Tests.v)) with `coqc`, and then runs **`coqchk -o`**, Rocq's standalone external proof-term checker.
+   - Even if a tactic had a bug, `coqchk` re-typechecks the compiled proof objects from scratch and prints `Axioms: <none>`, confirming that zero extra axioms were used.
+3. **Stage 3 — HOL Light LCF Kernel Verification & Axiom Count Assertion**:
+   - In HOL Light's LCF architecture, `thm` is an abstract OCaml type whose values can only be constructed by the small trusted kernel (`fusion.ml`) from primitive inference rules (`REFL`, `TRANS`, `MK_COMB`, `ABS`, `BETA`, `ASSUME`, `EQ_MP`, `DEDUCT_ANTISYM_RULE`, `INST`, `INST_TYPE`).
+   - [`hol-light/verify.sh`](./hol-light/verify.sh) compiles and executes [`hol-light/con_leche.ml`](./hol-light/con_leche.ml) and [`hol-light/tests.ml`](./hol-light/tests.ml), prints the machine-checked theorem statements (`|- ...`), and executes `assert (List.length (axioms ()) = 3)` to guarantee that the only axioms in the entire session are HOL Light's three standard foundational axioms (`INFINITY_AX`, `SELECT_AX`, `ETA_AX`).
+
+### 2. How to Read the Final Theorems Printed by the Script
+
+When [`hol-light/verify.sh`](./hol-light/verify.sh) finishes, it prints the three capstone theorems verified by the HOL Light kernel (mirroring `model_exists`, `no_False_theorem_accepted`, and `no_False_declaration` in [`rocq/MainTheorem.v`](./rocq/MainTheorem.v)):
+
+1. **`MODEL_EXISTS`**:
+   ```text
+   |- forall S pins ds env.
+        SetTheory S /\ checkDecls ModeVerified pins ds = INR env
+        ==> Model S env
+   ```
+   *Meaning*: Assuming a set-theoretic universe `SetTheory S` exists, whenever the declaration checker `checkDecls` succeeds (`INR env`) on a list of declarations `ds`, the resulting environment `env` has a valid set-theoretic `Model S env` in which every accepted theorem's proof inhabits the set denoting its proposition.
+
+2. **`NO_FALSE_THEOREM_ACCEPTED`**:
+   ```text
+   |- forall S pins ds env n ls v.
+        SetTheory S /\
+        MEM (DeclThm (MK_constant_val n ls (EConst falseName [])) v) ds
+        ==> ~(checkDecls ModeVerified pins ds = INR env)
+   ```
+   *Meaning*: Because `False` denotes the empty set `st_empty S` and the empty set has no elements (`~(st_mem S x (st_empty S))`), no declaration stream `ds` containing a theorem `DeclThm` claiming to prove `False` (`EConst falseName []`) can ever be accepted (`INR env`) by `checkDecls ModeVerified`.
+
+3. **`NO_FALSE_DECLARATION`**:
+   ```text
+   |- forall S chunks.
+        SetTheory S /\ jsonWithTheoremFalse chunks
+        ==> (exists e. runPipeline chunks = INL e)
+   ```
+   *Meaning*: For any byte-chunk stream `chunks` matching the `lean4export` NDJSON format that declares `False` and claims a theorem of `False` (`jsonWithTheoremFalse chunks`), running the full parser + checker pipeline (`runPipeline chunks`) is mathematically guaranteed to reject the input with an error `INL e`.
 
 ## Architecture of the Port
 
@@ -82,20 +132,20 @@ The consistency proof connects a concrete executable checker operating on `lean4
 
 | Path | Description |
 | :--- | :--- |
-| [`verify_all.sh`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/verify_all.sh) | Top-level audit, verification, and executable test runner for both Rocq and HOL Light |
-| [`rocq/_CoqProject`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/rocq/_CoqProject) | Rocq/Coq project configuration (`-R . ConLeche`) |
-| [`rocq/SetTheory.v`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/rocq/SetTheory.v) | Set-theoretic universe `SetTheory`, `typeU`, `IsTy`, `eqv`, `piV`/`lamV`, and Knaster–Tarski `lfpFamSet` |
-| [`rocq/Syntax.v`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/rocq/Syntax.v) | Kernel syntax (`Name`, `Level`, `Literal`, `Expr`), syntactic level normalization, spine decomposition, sort telescopes, de Bruijn ops, `Env` |
-| [`rocq/Denotes.v`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/rocq/Denotes.v) | Relational denotation `Denotes`, determinism `Denotes_functional`, and `Model` |
-| [`rocq/Semantics.v`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/rocq/Semantics.v) | Recursive evaluator `interp`, two-regime `WellDenoted`, `sortTeleVal`, `Sat`, `EnvModel`, and `Model_of_EnvModel` |
-| [`rocq/Kernel.v`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/rocq/Kernel.v) | Mutual inductive `Red`/`DefEq`/`DefEqIn`/`Infer`, spine-based $\iota$/`Quot.lift` rules, and semantic soundness (`kernel_sound`) |
-| [`rocq/Frontend.v`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/rocq/Frontend.v) | Executable `whnf`/`inferType`/`isDefEq`/`checkClosedTypeAndVal`, `checkDecl`, `checkDecls`, and multi-digit `lean4export` NDJSON parser |
-| [`rocq/MainTheorem.v`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/rocq/MainTheorem.v) | Constructive `EnvModel` extension theorems, `checkDecls_sound`, `model_exists`, `no_False_theorem_accepted`, `no_False_declaration` |
-| [`rocq/Tests.v`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/rocq/Tests.v) | Concrete executable test suite in Rocq (`vm_compute` reduction, inference, multi-digit parsing, valid stream acceptance, and `False` rejection) |
-| [`rocq/verify.sh`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/rocq/verify.sh) | One-command build and standalone `coqchk -o` verifier for the Rocq port and test suite |
-| [`hol-light/con_leche.ml`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/hol-light/con_leche.ml) | Complete self-contained HOL Light port (6,720 lines, 213 LCF kernel-verified theorems via `prove`) |
-| [`hol-light/tests.ml`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/hol-light/tests.ml) | Executable HOL Light test suite verifying concrete level, spine, multi-digit parser, valid stream, and `False`-rejection test theorems |
-| [`hol-light/verify.sh`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/hol-light/verify.sh) | One-command compiler and runner for the HOL Light port and test suite with axiom audit (`List.length (axioms ()) = 3`) |
+| [`verify_all.sh`](./verify_all.sh) | Top-level audit, verification, and executable test runner for both Rocq and HOL Light |
+| [`rocq/_CoqProject`](./rocq/_CoqProject) | Rocq/Coq project configuration (`-R . ConLeche`) |
+| [`rocq/SetTheory.v`](./rocq/SetTheory.v) | Set-theoretic universe `SetTheory`, `typeU`, `IsTy`, `eqv`, `piV`/`lamV`, and Knaster–Tarski `lfpFamSet` |
+| [`rocq/Syntax.v`](./rocq/Syntax.v) | Kernel syntax (`Name`, `Level`, `Literal`, `Expr`), syntactic level normalization, spine decomposition, sort telescopes, de Bruijn ops, `Env` |
+| [`rocq/Denotes.v`](./rocq/Denotes.v) | Relational denotation `Denotes`, determinism `Denotes_functional`, and `Model` |
+| [`rocq/Semantics.v`](./rocq/Semantics.v) | Recursive evaluator `interp`, two-regime `WellDenoted`, `sortTeleVal`, `Sat`, `EnvModel`, and `Model_of_EnvModel` |
+| [`rocq/Kernel.v`](./rocq/Kernel.v) | Mutual inductive `Red`/`DefEq`/`DefEqIn`/`Infer`, spine-based $\iota$/`Quot.lift` rules, and semantic soundness (`kernel_sound`) |
+| [`rocq/Frontend.v`](./rocq/Frontend.v) | Executable `whnf`/`inferType`/`isDefEq`/`checkClosedTypeAndVal`, `checkDecl`, `checkDecls`, and multi-digit `lean4export` NDJSON parser |
+| [`rocq/MainTheorem.v`](./rocq/MainTheorem.v) | Constructive `EnvModel` extension theorems, `checkDecls_sound`, `model_exists`, `no_False_theorem_accepted`, `no_False_declaration` |
+| [`rocq/Tests.v`](./rocq/Tests.v) | Concrete executable test suite in Rocq (`vm_compute` reduction, inference, multi-digit parsing, valid stream acceptance, and `False` rejection) |
+| [`rocq/verify.sh`](./rocq/verify.sh) | One-command build and standalone `coqchk -o` verifier for the Rocq port and test suite |
+| [`hol-light/con_leche.ml`](./hol-light/con_leche.ml) | Complete self-contained HOL Light port (6,720 lines, 214 LCF kernel-verified theorems via `prove`) |
+| [`hol-light/tests.ml`](./hol-light/tests.ml) | Executable HOL Light test suite verifying concrete level, spine, multi-digit parser, valid stream, and `False`-rejection test theorems |
+| [`hol-light/verify.sh`](./hol-light/verify.sh) | Self-bootstrapping compiler and runner for the HOL Light port and test suite with axiom audit (`List.length (axioms ()) = 3`) |
 
 ## Theorem Correspondence Across Lean 4, Rocq 9.3.0, and HOL Light
 
@@ -130,7 +180,7 @@ To help auditors evaluate these ports transparently, the table and notes below d
 
 1. **Zero Unproved Obligations or Extra Axioms**:
    - **Rocq (Coq 9.3.0)**: 236 `Theorem`/`Lemma`/`Example` declarations across 8 `.v` files (~4,480 lines), verified by `coqchk -o` with `Axioms: <none>`.
-   - **HOL Light**: 220 `prove` theorems across `con_leche.ml` and `tests.ml` (~6,830 lines), verified by the LCF kernel with `List.length (axioms ()) = 3` (only HOL Light's built-in `INFINITY_AX`, `SELECT_AX`, and `ETA_AX`) and zero `mk_thm` or `new_axiom` calls.
+   - **HOL Light**: 221 `prove` theorems across `con_leche.ml` and `tests.ml` (~6,830 lines), verified by the LCF kernel with `List.length (axioms ()) = 3` (only HOL Light's built-in `INFINITY_AX`, `SELECT_AX`, and `ETA_AX`) and zero `mk_thm` or `new_axiom` calls.
 2. **Relative Consistency (`SetTheory` Hypothesis)**:
    - Exactly as in upstream `con-leche` (`ConLeche/Model/SetTheory.lean`), consistency is proved *relative* to the existence of a set-theoretic universe (`{V : Type} `{ST : SetTheory V}` in Rocq; `SetTheory S` in HOL Light) supporting ZFC operations and an $\omega$-indexed hierarchy of universes `univ n`. By Gödel's Second Incompleteness Theorem, a consistency proof for a theory of Lean's strength must assume the existence of such a semantic universe.
 3. **Inductive & Quotient Model Extension (`DeclInd`, `DeclQuot`, `BasisNat`, `BasisQuot`)**:
