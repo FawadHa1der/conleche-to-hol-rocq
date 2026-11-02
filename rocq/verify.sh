@@ -2,6 +2,16 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# ---------------------------------------------------------------------------
+# 1. Toolchain Discovery (Standard PATH / opam first, local brew_env fallback)
+# ---------------------------------------------------------------------------
+if ! command -v coqc >/dev/null 2>&1 || ! command -v coqchk >/dev/null 2>&1; then
+  if command -v opam >/dev/null 2>&1 && opam env >/dev/null 2>&1; then
+    eval "$(opam env)"
+  fi
+fi
+
 LOCAL_PREFIX="$HOME/local"
 if [ ! -d "$LOCAL_PREFIX/brew_prefix" ] && [ -d "$HOME/.gemini/users/user1/local/brew_prefix" ]; then
   LOCAL_PREFIX="$HOME/.gemini/users/user1/local"
@@ -10,7 +20,11 @@ BREW_ENV="/tmp/brew_env"
 if [ ! -d "$BREW_ENV" ] && [ -d "$LOCAL_PREFIX/brew_prefix" ]; then
   BREW_ENV="$LOCAL_PREFIX/brew_prefix"
 fi
-export PATH="$BREW_ENV/bin:/opt/homebrew/bin:$PATH"
+
+if [ -d "$BREW_ENV/bin" ]; then
+  export PATH="$BREW_ENV/bin:/opt/homebrew/bin:$PATH"
+fi
+
 if [ -d "$BREW_ENV/lib/ocaml/coq" ]; then
   export ROCQLIB="${ROCQLIB:-$BREW_ENV/lib/ocaml/coq}"
   export COQLIB="${COQLIB:-$BREW_ENV/lib/ocaml/coq}"
@@ -23,6 +37,13 @@ destdir="$BREW_ENV/lib/ocaml"
 EOF
   fi
   export OCAMLFIND_CONF="${OCAMLFIND_CONF:-/tmp/findlib.conf}"
+fi
+
+if ! command -v coqc >/dev/null 2>&1 || ! command -v coqchk >/dev/null 2>&1; then
+  echo "ERROR: 'coqc' and/or 'coqchk' not found on PATH." >&2
+  echo "Install Rocq / Coq (>= 8.18 / 9.x) via opam or Homebrew:" >&2
+  echo "  opam install coq" >&2
+  exit 1
 fi
 
 cd "$SCRIPT_DIR"
