@@ -2,9 +2,13 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+LOCAL_PREFIX="$HOME/local"
+if [ ! -d "$LOCAL_PREFIX/brew_prefix" ] && [ -d "$HOME/.gemini/users/user1/local/brew_prefix" ]; then
+  LOCAL_PREFIX="$HOME/.gemini/users/user1/local"
+fi
 BREW_ENV="/tmp/brew_env"
-if [ ! -d "$BREW_ENV" ] && [ -d "$HOME/local/brew_prefix" ]; then
-  BREW_ENV="$HOME/local/brew_prefix"
+if [ ! -d "$BREW_ENV" ] && [ -d "$LOCAL_PREFIX/brew_prefix" ]; then
+  BREW_ENV="$LOCAL_PREFIX/brew_prefix"
 fi
 export PATH="$BREW_ENV/bin:/opt/homebrew/bin:$PATH"
 if [ -d "$BREW_ENV/lib/ocaml/coq" ]; then

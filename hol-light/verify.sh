@@ -2,9 +2,13 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+LOCAL_PREFIX="$HOME/local"
+if [ ! -d "$LOCAL_PREFIX/hol-light-master" ] && [ -d "$HOME/.gemini/users/user1/local/hol-light-master" ]; then
+  LOCAL_PREFIX="$HOME/.gemini/users/user1/local"
+fi
 BREW_ENV="/tmp/brew_env"
-if [ ! -d "$BREW_ENV" ] && [ -d "$HOME/local/brew_prefix" ]; then
-  BREW_ENV="$HOME/local/brew_prefix"
+if [ ! -d "$BREW_ENV" ] && [ -d "$LOCAL_PREFIX/brew_prefix" ]; then
+  BREW_ENV="$LOCAL_PREFIX/brew_prefix"
 fi
 export PATH="$BREW_ENV/bin:/opt/homebrew/bin:$PATH"
 if [ -d "$BREW_ENV/opt/ocaml/lib/ocaml" ]; then
@@ -17,8 +21,8 @@ if [ -d "$BREW_ENV/opt/camlp5/lib/ocaml/camlp5" ]; then
 else
   export CAMLP5LIB="${CAMLP5LIB:-$BREW_ENV/lib/ocaml/camlp5}"
 fi
-export CAML_LD_LIBRARY_PATH="${CAML_LD_LIBRARY_PATH:-$BREW_ENV/opt/ocaml/lib/ocaml/stublibs:$BREW_ENV/lib/ocaml/stublibs:$HOME/local/cellar/ocaml/5.5.2/lib/ocaml/stublibs:$BREW_ENV/lib/ocaml/zarith}"
-export HOLLIGHT_DIR="${HOLLIGHT_DIR:-$HOME/local/hol-light-master}"
+export CAML_LD_LIBRARY_PATH="${CAML_LD_LIBRARY_PATH:-$BREW_ENV/opt/ocaml/lib/ocaml/stublibs:$BREW_ENV/lib/ocaml/stublibs:$LOCAL_PREFIX/cellar/ocaml/5.5.2/lib/ocaml/stublibs:$BREW_ENV/lib/ocaml/zarith}"
+export HOLLIGHT_DIR="${HOLLIGHT_DIR:-$LOCAL_PREFIX/hol-light-master}"
 ZARITH_DIR="$BREW_ENV/lib/ocaml/zarith"
 
 BIN_OUT="$(mktemp /tmp/verify_con_leche.XXXXXX)"
