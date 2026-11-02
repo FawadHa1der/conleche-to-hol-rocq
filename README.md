@@ -4,6 +4,36 @@ End-to-end mechanized ports of [`leanprover/con-leche`](https://github.com/leanp
 
 Both ports formalize the full `con-leche` verification pipeline with **zero `Admitted` proofs, zero `Axiom`/`Parameter` declarations in Rocq (`coqchk -o` reporting `Axioms: <none>`), and zero `mk_thm`/`new_axiom` calls in HOL Light (`List.length (axioms ()) = 3`)**.
 
+## Prerequisites & Installation (macOS / Linux)
+
+To run `./verify_all.sh` on a fresh machine, install **OCaml**, **Camlp5**, **Zarith**, **Camlp-streams**, and **Rocq / Coq** via `opam` (recommended) or Homebrew:
+
+### Option A: Via `opam` (macOS & Linux — Recommended)
+
+```bash
+# 1. Install opam (if not already installed)
+# macOS: brew install opam gmp
+# Ubuntu/Debian: sudo apt-get update && sudo apt-get install -y opam libgmp-dev git build-essential
+
+# 2. Initialize opam and create a switch with OCaml 5.x (or 4.14.x)
+opam init -y --bare
+opam switch create con-leche ocaml-base-compiler.5.2.1
+eval "$(opam env --switch=con-leche)"
+
+# 3. Install HOL Light & Rocq dependencies
+opam install -y ocamlfind camlp5 zarith camlp-streams coq
+```
+
+### Option B: Via Homebrew (macOS)
+
+```bash
+brew install ocaml ocaml-findlib camlp5 coq gmp
+opam init -y && eval "$(opam env)"
+opam install -y zarith camlp-streams
+```
+
+> **Note on HOL Light**: You do **not** need to manually install or pre-build HOL Light. On first run, [`hol-light/verify.sh`](file:///Users/fawadhaider/code/con-leche-to-rocq-hol/hol-light/verify.sh) automatically locates `$HOLLIGHT_DIR` (or clones [`jrh13/hol-light`](https://github.com/jrh13/hol-light) into `hol-light/.hol-light-cache`) and bootstraps `pa_j.cmo`, `bignum.cmo`, `hol_loader.cmo`, and `hol_fast.cmo` from source.
+
 ## Quick Start: One-Command End-to-End Verification & Testing
 
 Run the top-level verification and test runner to audit the source files, compile and check all Rocq and HOL Light proofs, and execute the concrete test suites:
@@ -19,7 +49,7 @@ Or run each proof assistant's verification and test suite individually:
 # 1. Rocq (Coq 9.3.0): compiles all 8 .v files and runs standalone kernel verifier coqchk -o
 ./rocq/verify.sh
 
-# 2. HOL Light: compiles con_leche.ml + tests.ml against the LCF kernel and audits active axioms
+# 2. HOL Light: bootstraps HOL Light (if needed), compiles con_leche.ml + tests.ml, and audits active axioms
 ./hol-light/verify.sh
 ```
 
