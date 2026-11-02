@@ -187,6 +187,8 @@ fi
 # ---------------------------------------------------------------------------
 # 4. Compile & Execute con_leche.ml and tests.ml Against HOL Light Kernel
 # ---------------------------------------------------------------------------
+CACHE_DIR="/tmp/con_agua_build_cache"
+mkdir -p "$CACHE_DIR"
 BIN_OUT="$(mktemp /tmp/verify_con_leche.XXXXXX)"
 trap 'rm -f "$BIN_OUT" "$SCRIPT_DIR/con_leche.cmi" "$SCRIPT_DIR/con_leche.cmo" "$SCRIPT_DIR/tests.cmi" "$SCRIPT_DIR/tests.cmo"' EXIT
 
@@ -195,6 +197,8 @@ ocamlc -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$ZAR
   -open Hol_loader -open Hol_fast \
   -pp "camlp5r -I $CAMLP5LIB pa_lexer.cmo pa_extend.cmo q_MLast.cmo -I $HOLLIGHT_DIR pa_j.cmo" \
   -c "$SCRIPT_DIR/con_leche.ml"
+
+cp -f "$SCRIPT_DIR/con_leche.ml" "$SCRIPT_DIR/con_leche.cmi" "$SCRIPT_DIR/con_leche.cmo" "$CACHE_DIR/"
 
 ocamlc -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$ZARITH_DIR" -I "$HOLLIGHT_DIR" -I "$SCRIPT_DIR" \
   -open Hol_loader -open Hol_fast -open Con_leche \
