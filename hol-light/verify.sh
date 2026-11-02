@@ -64,7 +64,9 @@ else
 fi
 
 STREAMS_DIR=""
-if [ -d "$BREW_ENV/lib/ocaml/site-lib/camlp-streams" ]; then
+if [ -d "$BREW_ENV/lib/ocaml/camlp-streams" ]; then
+  STREAMS_DIR="$BREW_ENV/lib/ocaml/camlp-streams"
+elif [ -d "$BREW_ENV/lib/ocaml/site-lib/camlp-streams" ]; then
   STREAMS_DIR="$BREW_ENV/lib/ocaml/site-lib/camlp-streams"
 elif command -v ocamlfind >/dev/null 2>&1 && ocamlfind query camlp-streams >/dev/null 2>&1; then
   STREAMS_DIR="$(ocamlfind query camlp-streams)"
@@ -111,14 +113,12 @@ bootstrap_hol_light() {
     cd "$HOLLIGHT_DIR"
     if [ ! -f "pa_j.cmo" ]; then
       echo "  [1/4] Building Camlp5 quotation syntax extension (pa_j.cmo)..."
-      cp "pa_j/$(pa_j/chooser.sh)" pa_j.ml
-      STREAMS_FLAG=()
-      if [ -n "$STREAMS_DIR" ]; then
-        STREAMS_FLAG=(-I "$STREAMS_DIR")
+      if [ ! -f "pa_j.ml" ]; then
+        cp "pa_j/$(pa_j/chooser.sh)" pa_j.ml
       fi
       ocamlc -w -a -safe-string -c \
         -pp "camlp5r -I $CAMLP5LIB pa_lexer.cmo pa_extend.cmo q_MLast.cmo" \
-        -I "$OCAMLLIB" -I "$CAMLP5LIB" "${STREAMS_FLAG[@]}" pa_j.ml
+        -I "$OCAMLLIB" -I "$CAMLP5LIB" -I "${STREAMS_DIR:-$OCAMLLIB}" pa_j.ml
     fi
 
     if [ ! -f "bignum.cmo" ]; then
