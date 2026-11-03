@@ -3,7 +3,7 @@
     The remaining non-native environment capabilities are explicit. *)
 From ConLeche Require Import SetTheory ProjectionPoint Syntax Denotes Semantics
   BlockInstall MajorPreparation CoreLiterals CoreNative CoreReduction CoreInference
-  CoreCertificates CoreKnot PropRead SourceClaims SourceKnot SourceCertificates
+  CoreCertificates CoreKnot PropRead SourceClaims SourceKnot SourceCertificates SourceFastPoint
   SourceScopes NatOperationChecks NatEquationInvariant SourceCertifiedNat NatWfInvariant NatWfGround.
 Unset Implicit Arguments.
 Module SourceNativeCertifiedKnot.
@@ -26,7 +26,6 @@ Hypothesis iota_steps : forall mode r, verifiedChecks mode=true -> Sound r -> fo
   MajorPreparation.runIota mode (majorCalls r) env d e=ret (Some e') -> SourceClaims.Red env m phi d e e'.
 Hypothesis projection_steps : forall mode r, verifiedChecks mode=true -> Sound r -> forall d sn i e e',
   reduceProjCore mode r env d sn i e=ret (Some e') -> SourceClaims.Red env m phi d (EProj sn i e) e'.
-Hypothesis fast_point : forall d e, PropRead.isProofFast env e=true -> SourceCertificates.Point env m phi d e.
 Hypothesis struct_eta : forall r, Sound r -> forall d a b,
   CoreCertificates.structEtaCert r env d a b=ret true -> SourceClaims.DefEq env m phi d a b.
 Hypothesis struct_unit : forall r, Sound r -> forall d a b,
@@ -38,6 +37,7 @@ Proof.
   - exact (SourceScopes.definition_scope env scoped).
   - exact (SourceCertifiedNat.pins env m phi structural_nat (NatWfInvariant.pins env (em_cval m) wf_nat phi)).
   - exact (SourceCertifiedNat.values env m phi structural_nat (NatWfGround.values env m phi structural_nat wf_nat)).
+  - exact (SourceFastPoint.positive env m phi (SourceScopes.declaration_scope env scoped) (SourceScopes.definition_scope env scoped)).
 Qed.
 End Knot.
 End SourceNativeCertifiedKnot.

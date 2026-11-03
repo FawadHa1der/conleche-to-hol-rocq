@@ -85,3 +85,5 @@ The259-module x64 checkpoint `x64/full-function-entry-checkpoint.json` connects 
 HOL `quot_spine_values.ml` proves11 checked lift/constructor domain, class-alignment, value-computation and RHS-slot lemmas, including both quotient universes. Full replay is `logs/quot-spine-values-hol.log`; actual source firing composition remains open.
 
 HOL `quot_rule_graded.ml` and `quot_lift_reduction.ml` prove17 checked stored-RHS grading/typing and all-universe expression reduction lemmas. Full replay is `logs/quot-lift-reduction-hol.log`; actual source certificate/firing and whole-knot composition remain open.
+
+The312-module main Rocq checkpoint proves actual `isProofFast` soundness and removes the fast-point premise from both certified source-knot wrappers. It also derives exact stored recursor signatures, generated motive typing and accepted member parameter agreement. Full independent audit: `logs/rocq-fast-proof-and-stored-recursors.log`. General major/structure/iota integration, generated minor/block installation and frontend closure remain open.
