@@ -18,6 +18,10 @@ Definition sortDatum l := match UniverseCompare.zeronessOf l with
   | UniverseCompare.Never => None | UniverseCompare.IfAllZero ns => Some ns end.
 Definition defaultCaps := mkIndCaps false NAnon 0 0 false 0 false.
 
+Definition eqRaw := CIInd (mkConstantVal eqName [uParamName]
+  (EForall (ESort u) (EForall (EBVar 0) (EForall (EBVar 1) prop))))
+  (mkIndCapsAll false NAnon 0 0 false 0 true (Some []) [eqName] 2 [eqReflName]).
+
 Definition natRaw := CIInd (mkConstantVal natName [] type1)
   (mkIndCapsAll false NAnon 0 0 false 0 false (sortDatum (LSucc LZero))
     [natName] 0 [natZeroName;natSuccName]).
@@ -40,6 +44,11 @@ Definition natRecRaw := CIRec
         (ap2 (EBVar 1) (EBVar 0)
           (ap4 (EConst natRecName [u]) (EBVar 3) (EBVar 2) (EBVar 1) (EBVar 0)))))))].
 Definition natBasis := [natRaw;natZeroRaw;natSuccRaw;natRecRaw].
+Definition addConstant ci env := mkEnv (ci :: env_consts env) (env_tables env).
+Definition natFormerEnv env := addConstant natRaw env.
+Definition natZeroEnv env := addConstant natZeroRaw (natFormerEnv env).
+Definition natSuccEnv env := addConstant natSuccRaw (natZeroEnv env).
+Definition natInstalledEnv env := addConstant natRecRaw (natSuccEnv env).
 
 Definition quotRel := EForall (EBVar 0) (EForall (EBVar 1) prop).
 Definition quotRaw := CIInd
@@ -77,6 +86,19 @@ Definition quotSoundRaw := CIAxiom (mkConstantVal quotSoundName [uParamName]
         (ap3 (EConst quotMkName [u]) (EBVar 4) (EBVar 3) (EBVar 2))
         (ap3 (EConst quotMkName [u]) (EBVar 4) (EBVar 3) (EBVar 1))))))))).
 Definition quotBasis := [quotRaw;quotMkRaw;quotLiftRaw;quotIndRaw;quotSoundRaw].
+
+Definition pinRuleParams n r := mkRecRule (rr_ctor r) (rr_nfields r) n
+  (rr_fire r) (rr_rhs r) (rr_k r) (rr_eta r).
+Definition pinRecParams n ci := match ci with
+  | CIRec cv mi rp rules => CIRec cv mi rp (map (pinRuleParams n) rules)
+  | _ => ci end.
+Definition quotLiftStored := pinRecParams 2 quotLiftRaw.
+Definition quotIndStored := pinRecParams 2 quotIndRaw.
+Definition quotFormerEnv env := addConstant quotRaw env.
+Definition quotMkEnv env := addConstant quotMkRaw (quotFormerEnv env).
+Definition quotLiftEnv env := addConstant quotLiftStored (quotMkEnv env).
+Definition quotIndEnv env := addConstant quotIndStored (quotLiftEnv env).
+Definition quotInstalledEnv env := addConstant quotSoundRaw (quotIndEnv env).
 
 Lemma natBasis_names : map ci_name natBasis = [natName;natZeroName;natSuccName;natRecName].
 Proof. reflexivity. Qed.

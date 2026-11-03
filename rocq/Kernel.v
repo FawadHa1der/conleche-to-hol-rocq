@@ -15,7 +15,7 @@ From Stdlib Require Import Bool.Bool.
 From Stdlib Require Import Lists.List.
 From Stdlib Require Import micromega.Lia.
 From ConLeche Require Import SetTheory.
-From ConLeche Require Import Syntax.
+From ConLeche Require Import Syntax LevelCompare.
 From ConLeche Require Import Denotes.
 From ConLeche Require Import Semantics.
 
@@ -43,34 +43,6 @@ Inductive Red (env : Env) : list Expr -> Expr -> Expr -> Prop :=
       const_value ci = Some v ->
       length ls = length (cv_lparams (toConstantVal ci)) ->
       Red env Gamma (EConst c ls) (instL (cv_lparams (toConstantVal ci)) ls v)
-  | Red_iota : forall (Gamma : list Expr) (c : Name) (ls : list Level)
-      (cv : ConstantVal) (majorIdx rulePrefix : nat) (rl : RecRule) (rules : list RecRule)
-      (arg reduct : Expr),
-      Env_find env c = Some (CIRec cv majorIdx rulePrefix (rl :: rules)) ->
-      length ls = length (cv_lparams cv) ->
-      Red env Gamma (EApp (instL (cv_lparams cv) ls (rr_rhs rl)) arg) reduct ->
-      Red env Gamma (EApp (EConst c ls) arg) reduct
-  | Red_iotaSpine : forall (Gamma : list Expr) (c : Name) (ls : list Level)
-      (cv : ConstantVal) (majorIdx rulePrefix : nat) (rl : RecRule) (rules : list RecRule)
-      (args : list Expr) (reduct : Expr),
-      Env_find env c = Some (CIRec cv majorIdx rulePrefix (rl :: rules)) ->
-      length ls = length (cv_lparams cv) ->
-      Red env Gamma (mkAppN (instL (cv_lparams cv) ls (rr_rhs rl)) args) reduct ->
-      Red env Gamma (mkAppN (EConst c ls) args) reduct
-  | Red_quotLift : forall (Gamma : list Expr) (ls : list Level)
-      (ci : ConstantInfo) (v arg reduct : Expr),
-      Env_find env quotLiftName = Some ci ->
-      const_value ci = Some v ->
-      length ls = length (cv_lparams (toConstantVal ci)) ->
-      Red env Gamma (EApp (instL (cv_lparams (toConstantVal ci)) ls v) arg) reduct ->
-      Red env Gamma (EApp (EConst quotLiftName ls) arg) reduct
-  | Red_quotLiftSpine : forall (Gamma : list Expr) (ls : list Level)
-      (ci : ConstantInfo) (v : Expr) (args : list Expr) (reduct : Expr),
-      Env_find env quotLiftName = Some ci ->
-      const_value ci = Some v ->
-      length ls = length (cv_lparams (toConstantVal ci)) ->
-      Red env Gamma (mkAppN (instL (cv_lparams (toConstantVal ci)) ls v) args) reduct ->
-      Red env Gamma (mkAppN (EConst quotLiftName ls) args) reduct
   | Red_natLit : forall (Gamma : list Expr) (n : nat) (T : Expr),
       Infer env Gamma (natLitToConstructor n) T ->
       Red env Gamma (ELit (LitNat n)) (natLitToConstructor n)
@@ -89,10 +61,10 @@ with DefEq (env : Env) : list Expr -> Expr -> Expr -> Prop :=
       DefEq env Gamma a' b ->
       DefEq env Gamma a b
   | DefEq_sort : forall (Gamma : list Expr) (u v : Level),
-      Level_isEquiv u v = true ->
+      UniverseCompare.acceptEquiv u v = true ->
       DefEq env Gamma (ESort u) (ESort v)
   | DefEq_const : forall (Gamma : list Expr) (c : Name) (ls ls' : list Level),
-      Level_isEquivList ls ls' = true ->
+      UniverseCompare.acceptEquivList ls ls' = true ->
       DefEq env Gamma (EConst c ls) (EConst c ls')
   | DefEq_app : forall (Gamma : list Expr) (f1 a1 f2 a2 : Expr),
       DefEq env Gamma f1 f2 ->
@@ -120,7 +92,7 @@ with DefEq (env : Env) : list Expr -> Expr -> Expr -> Prop :=
       DefEq env (A2 :: Gamma) b1 b2 ->
       Infer env Gamma A2 s ->
       Red env Gamma s (ESort u) ->
-      Level_isEquiv u LZero = true ->
+      UniverseCompare.acceptEquiv u LZero = true ->
       DefEq env Gamma (ELam A1 b1) (ELam A2 b2)
   | DefEq_lamConst : forall (Gamma : list Expr) (A1 b1 A2 b2 : Expr),
       DefEq env Gamma A1 A2 ->
@@ -143,13 +115,13 @@ with DefEq (env : Env) : list Expr -> Expr -> Expr -> Prop :=
       DefEq env (A1 :: Gamma) b1 (EApp (liftN 1 0 b) (EBVar 0)) ->
       Infer env Gamma A1 s ->
       Red env Gamma s (ESort u) ->
-      Level_isEquiv u LZero = true ->
+      UniverseCompare.acceptEquiv u LZero = true ->
       DefEq env Gamma (ELam A1 b1) b
   | DefEq_proofIrrel : forall (Gamma : list Expr) (a ta tta b : Expr) (u : Level),
       Infer env Gamma a ta ->
       Infer env Gamma ta tta ->
       Red env Gamma tta (ESort u) ->
-      Level_isEquiv u LZero = true ->
+      UniverseCompare.acceptEquiv u LZero = true ->
       DefEq env Gamma a b
 
 with DefEqIn (env : Env) : list Expr -> Expr -> Expr -> Expr -> Prop :=
@@ -354,21 +326,21 @@ Proof.
 Qed.
 
 Theorem DefEq_sort_sound : forall (Gamma : list Expr) {u v : Level},
-  Level_isEquiv u v = true ->
+  UniverseCompare.acceptEquiv u v = true ->
   DefEqSem m phi Gamma (ESort u) (ESort v).
 Proof.
   intros Gamma u v Heq rho _ _ _ _ _.
-  simpl. f_equal. apply Level_isEquiv_sound. exact Heq.
+  simpl. f_equal. apply UniverseCompare.acceptEquiv_sound. exact Heq.
 Qed.
 
 Theorem DefEq_const_sound : forall (Gamma : list Expr) (c : Name) {ls ls' : list Level},
-  Level_isEquivList ls ls' = true ->
+  UniverseCompare.acceptEquivList ls ls' = true ->
   DefEqSem m phi Gamma (EConst c ls) (EConst c ls').
 Proof.
   intros Gamma c ls ls' Heq rho _ _ _ _ _.
   simpl. destruct (Env_find env c) as [ci |]; [| reflexivity].
   apply (@em_cval_congr _ _ env m).
-  intro n. apply Level_substFn_congr. exact Heq.
+  intro n. apply UniverseCompare.substFn_acceptEquiv_congr. exact Heq.
 Qed.
 
 Theorem DefEq_pi_sound : forall {Gamma : list Expr} {A1 B1 A2 B2 : Expr},
@@ -651,13 +623,13 @@ Theorem DefEq_lamProp_sound : forall {Gamma : list Expr} {A1 b1 A2 b2 s : Expr} 
   DefEqSem m phi (A2 :: Gamma) b1 b2 ->
   InferSem m phi Gamma A2 s ->
   RedSem m phi Gamma s (ESort u) ->
-  Level_isEquiv u LZero = true ->
+  UniverseCompare.acceptEquiv u LZero = true ->
   DefEqSem m phi Gamma (ELam A1 b1) (ELam A2 b2).
 Proof.
   intros Gamma A1 b1 A2 b2 s u HA Hb Hs Hu Hu0 rho Hsat
     [HwA1 [HTA1 [Hwb1 _]]] [HwA2 [HTA2 [Hwb2 _]]] Hn1 Hn2.
   destruct (mem_typeU_of Hs Hu Hsat) as [_ HmemT].
-  pose proof (Level_isEquiv_sound u LZero phi Hu0) as Hequ0.
+  pose proof (UniverseCompare.acceptEquiv_sound u LZero phi Hu0) as Hequ0.
   rewrite Hequ0 in HmemT. simpl in HmemT.
   pose proof (HA rho Hsat HwA1 HwA2 (IsTy_ne_pt HTA1) (IsTy_ne_pt HTA2)) as HeqA.
   simpl in Hn1, Hn2 |- *.
@@ -708,13 +680,13 @@ Theorem DefEq_etaProp_sound : forall {Gamma : list Expr} {A1 b1 b tb A2 B s : Ex
   DefEqSem m phi (A1 :: Gamma) b1 (EApp (liftN 1 0 b) (EBVar 0)) ->
   InferSem m phi Gamma A1 s ->
   RedSem m phi Gamma s (ESort u) ->
-  Level_isEquiv u LZero = true ->
+  UniverseCompare.acceptEquiv u LZero = true ->
   DefEqSem m phi Gamma (ELam A1 b1) b.
 Proof.
   intros Gamma A1 b1 b tb A2 B s u Htb Hr HA Hbody Hs Hu Hu0 rho Hsat
     [HwA1 [HTA1 [Hwb1 _]]] Hwb Hn1 Hn2.
   destruct (mem_typeU_of Hs Hu Hsat) as [_ HmemT].
-  pose proof (Level_isEquiv_sound u LZero phi Hu0) as Hequ0.
+  pose proof (UniverseCompare.acceptEquiv_sound u LZero phi Hu0) as Hequ0.
   rewrite Hequ0 in HmemT. simpl in HmemT.
   destruct (Htb rho Hsat) as [_ [Hwtb [HTtb Hmemb]]].
   destruct (Hr rho Hsat Hwtb (IsTy_ne_pt HTtb)) as [Hwpi Heqpi].
@@ -788,13 +760,13 @@ Theorem DefEq_proofIrrel_sound : forall {Gamma : list Expr} {a ta tta : Expr} (b
   InferSem m phi Gamma a ta ->
   InferSem m phi Gamma ta tta ->
   RedSem m phi Gamma tta (ESort u) ->
-  Level_isEquiv u LZero = true ->
+  UniverseCompare.acceptEquiv u LZero = true ->
   DefEqSem m phi Gamma a b.
 Proof.
   intros Gamma a ta tta b u Hta Htta Hu Hu0 rho Hsat _ _ Hna _.
   destruct (mem_typeU_of Htta Hu Hsat) as [_ HmemT].
   destruct (Hta rho Hsat) as [_ [_ [_ Hmem]]].
-  pose proof (Level_isEquiv_sound u LZero phi Hu0) as Hequ0.
+  pose proof (UniverseCompare.acceptEquiv_sound u LZero phi Hu0) as Hequ0.
   rewrite Hequ0 in HmemT. simpl in HmemT.
   exfalso. apply Hna. exact (eq_pt_of_mem_univ_zero HmemT Hmem).
 Qed.
@@ -902,20 +874,6 @@ Proof.
   - exact (app_mem_piV Hmb Hx).
 Qed.
 
-Theorem Red_iota_sound : forall {Gamma : list Expr} {c : Name} {ls : list Level}
-    {cv : ConstantVal} {majorIdx rulePrefix : nat} {rl : RecRule} {rules : list RecRule}
-    {arg reduct : Expr},
-  Env_find env c = Some (CIRec cv majorIdx rulePrefix (rl :: rules)) ->
-  length ls = length (cv_lparams cv) ->
-  RedSem m phi Gamma (EApp (instL (cv_lparams cv) ls (rr_rhs rl)) arg) reduct ->
-  RedSem m phi Gamma (EApp (EConst c ls) arg) reduct.
-Proof.
-  intros Gamma c ls cv majorIdx rulePrefix rl rules arg reduct Hfind Hlen Hred.
-  eapply Red_trans_sound; [| exact Hred].
-  apply Red_appFn_sound.
-  exact (Red_delta_sound Gamma Hfind eq_refl Hlen).
-Qed.
-
 Theorem Red_appSpine_sound : forall (args : list Expr) {Gamma : list Expr} {f f' : Expr},
   RedSem m phi Gamma f f' ->
   RedSem m phi Gamma (mkAppN f args) (mkAppN f' args).
@@ -923,48 +881,6 @@ Proof.
   induction args as [| a rest IH]; intros Gamma f f' Hf; simpl.
   - exact Hf.
   - apply IH. apply Red_appFn_sound. exact Hf.
-Qed.
-
-Theorem Red_iotaSpine_sound : forall {Gamma : list Expr} {c : Name} {ls : list Level}
-    {cv : ConstantVal} {majorIdx rulePrefix : nat} {rl : RecRule} {rules : list RecRule}
-    {args : list Expr} {reduct : Expr},
-  Env_find env c = Some (CIRec cv majorIdx rulePrefix (rl :: rules)) ->
-  length ls = length (cv_lparams cv) ->
-  RedSem m phi Gamma (mkAppN (instL (cv_lparams cv) ls (rr_rhs rl)) args) reduct ->
-  RedSem m phi Gamma (mkAppN (EConst c ls) args) reduct.
-Proof.
-  intros Gamma c ls cv majorIdx rulePrefix rl rules args reduct Hfind Hlen Hred.
-  eapply Red_trans_sound; [| exact Hred].
-  apply Red_appSpine_sound.
-  exact (Red_delta_sound Gamma Hfind eq_refl Hlen).
-Qed.
-
-Theorem Red_quotLift_sound : forall {Gamma : list Expr} {ls : list Level}
-    {ci : ConstantInfo} {v arg reduct : Expr},
-  Env_find env quotLiftName = Some ci ->
-  const_value ci = Some v ->
-  length ls = length (cv_lparams (toConstantVal ci)) ->
-  RedSem m phi Gamma (EApp (instL (cv_lparams (toConstantVal ci)) ls v) arg) reduct ->
-  RedSem m phi Gamma (EApp (EConst quotLiftName ls) arg) reduct.
-Proof.
-  intros Gamma ls ci v arg reduct Hfind Hval Hlen Hred.
-  eapply Red_trans_sound; [| exact Hred].
-  apply Red_appFn_sound.
-  exact (Red_delta_sound Gamma Hfind Hval Hlen).
-Qed.
-
-Theorem Red_quotLiftSpine_sound : forall {Gamma : list Expr} {ls : list Level}
-    {ci : ConstantInfo} {v : Expr} {args : list Expr} {reduct : Expr},
-  Env_find env quotLiftName = Some ci ->
-  const_value ci = Some v ->
-  length ls = length (cv_lparams (toConstantVal ci)) ->
-  RedSem m phi Gamma (mkAppN (instL (cv_lparams (toConstantVal ci)) ls v) args) reduct ->
-  RedSem m phi Gamma (mkAppN (EConst quotLiftName ls) args) reduct.
-Proof.
-  intros Gamma ls ci v args reduct Hfind Hval Hlen Hred.
-  eapply Red_trans_sound; [| exact Hred].
-  apply Red_appSpine_sound.
-  exact (Red_delta_sound Gamma Hfind Hval Hlen).
 Qed.
 
 Theorem Red_natLit_sound : forall {Gamma : list Expr} {n : nat} {T : Expr},
@@ -1042,14 +958,6 @@ Proof.
   - (* Red_beta *) exact Red_beta_sound.
   - (* Red_zeta *) exact Red_zeta_sound.
   - (* Red_delta *) intros Gamma c ls ci v Hfind Hval Hlen. exact (Red_delta_sound Gamma Hfind Hval Hlen).
-  - (* Red_iota *) intros Gamma c ls cv majorIdx rulePrefix rl rules arg reduct Hfind Hlen _ IH.
-    exact (Red_iota_sound Hfind Hlen IH).
-  - (* Red_iotaSpine *) intros Gamma c ls cv majorIdx rulePrefix rl rules args reduct Hfind Hlen _ IH.
-    exact (Red_iotaSpine_sound Hfind Hlen IH).
-  - (* Red_quotLift *) intros Gamma ls ci v arg reduct Hfind Hval Hlen _ IH.
-    exact (Red_quotLift_sound Hfind Hval Hlen IH).
-  - (* Red_quotLiftSpine *) intros Gamma ls ci v args reduct Hfind Hval Hlen _ IH.
-    exact (Red_quotLiftSpine_sound Hfind Hval Hlen IH).
   - (* Red_natLit *) intros Gamma n T _ IH. exact (Red_natLit_sound IH).
   - (* Red_strLit *) intros Gamma s T _ IH. exact (Red_strLit_sound IH).
   - (* DefEq_refl *) exact DefEq_refl_sound.

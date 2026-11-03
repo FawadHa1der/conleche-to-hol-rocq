@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-03T17:00:50.681675+00:00",
+  "recorded_utc": "2026-11-03T17:31:13.318883+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -18,10 +18,11 @@
     "explicit_parameters": [
       "primitive operations",
       "primitive set laws",
-      "classical decision and selection on V"
+      "classical decision and selection on V",
+      "accessibility modules additionally quantify tuple function extensionality, tree/support choice, and generic-object choice when used"
     ],
     "kernel_check": "coqchk -o",
-    "omega_and_quotient_modules": "Nat type former connected; complete Nat/Quot value towers checked; full block installation incomplete"
+    "omega_and_quotient_modules": "Complete Nat/Quot value towers and actual signature correspondence; all four Nat and five Quot constants connected to ordinary/cached installation; constructor-directed iota remains open"
   },
   "full_replay": {
     "command": "HOLLIGHT_DIR=/usr/share/hol-light ./verify_all.sh",
@@ -86,8 +87,8 @@
     "rocq": {
       "command": "./rocq/verify.sh",
       "exit_code": 0,
-      "log": "logs/rocq-values-frontend.log",
-      "scope": "full configured Rocq frontend, foundations, current checker, raw Nat/Quot syntax, Nat signature interpretation; coqchk no global axioms/unsafe features"
+      "log": "logs/rocq-full-basis.log",
+      "scope": "All configured modules, complete Nat/Quot installation, exact pinned signature interpretations, full positive universe comparisons, accessibility layers, complete record frontend; coqchk no global axioms or unsafe proof features"
     },
     "hol": {
       "command": "HOLLIGHT_DIR=/usr/share/hol-light ./hol-light/verify.sh",
@@ -96,8 +97,10 @@
       "scope": "283 closed foundation/value/family/sigma/tuple/graph-recursion lemmas, 73 interface lemmas, connected Nat model, exact zero-sort test, current checker and regressions"
     },
     "aggregate": {
-      "status": "new five-phase aggregate not yet replayed",
-      "scope": "concrete x64 parsing/ABI/compiler components added; full machine refinement remains incomplete"
+      "status": "interrupted in x64 phase by concurrent in-place runner edit after first four phases passed; requires fixed-snapshot rerun",
+      "exit_code": 2,
+      "log": "logs/verify-five-phase.log",
+      "scope": "Not a successful artifact replay or fidelity-gate run"
     }
   },
   "latest_source_sha256": {
@@ -150,5 +153,52 @@
     "hol-light/set_theory_sigma.ml": "a7b9698302e8ec80b348066e942bc358543317c57117344c2d4540ec1cd7ada0",
     "hol-light/set_theory_tuple.ml": "c94bda5388ab5407b59b880bde17a099710d27f97e3996ff7f628ac5e5c31fd0",
     "hol-light/set_model_graphrec.ml": "66d4765bbbeeceb6b367cae0766fa519ca14248906b5ac5c5ea1d3565a9a343d"
+  },
+  "latest_rocq_source_sha256": {
+    "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
+    "rocq/SetTheory.v": "d05631b783be53c3912874b2b6ddd7b2610e7a8474688f4d92d15ecde58c4723",
+    "rocq/CoreBridge.v": "883292978de8c17a3e94912cd466fdca549d7c3fdaa2426bce25af670d59bf2a",
+    "rocq/Family.v": "1f266dab2eb3279322a5a23fbc2d705cb45802b472cf645d0b54202520d26bbf",
+    "rocq/Tuple.v": "7720cf858ac2cc0e53b6ed7568f607bf55e185fa4c3014e9dc9c3fcefb21a29c",
+    "rocq/Sigma.v": "dbae31680f261cb66b71d05726553c7c5e8e19338b1b4a7fbcaa084c56e89aed",
+    "rocq/GraphRec.v": "02f00bed44375ed0e72f206b5603a2984b6187e3273c3675fc5f53f58b7f65c7",
+    "rocq/Omega.v": "4a26b29b3d7f194b1a8a61dd0f235871b7bf439c53f543d7e1fa8e1051072687",
+    "rocq/NatModel.v": "51e7ace66cd0a8692a443264b309c8153c9749a8a4309d1b56aff1f92cf70812",
+    "rocq/TaggedSum.v": "b973796a9d704927ee3c0ae74830e77a34eb354f3bf8522365894601ca4fc361",
+    "rocq/Access.v": "9369ba8ffefdd7c497bcd07071e33f5fbc4b998ddc8a3d9337beb40a38595265",
+    "rocq/AccessReadings.v": "e4c8bca7e349b78d93a7e9c9b59e3d297946e420ae6ae5948ae0d14a465aa4c6",
+    "rocq/AccessNested.v": "bd7dd243cde5d4a3e84659ee46146c5cf8c27d4452ad8be957990b8e612290a0",
+    "rocq/AccessGroups.v": "fa9c34a7167e91506fa756cf5d76c8bb5dd3ba2c66e592b96aab08ab581c8bee",
+    "rocq/AccessParamGroup.v": "81002b1e175299f7bfc096c2d673b13747524d652c3d33bc9e9d0884329e9259",
+    "rocq/Quotient.v": "f2193c417f62d9e6e386ac8a0735842c74702975c975f048b1841ffc6d416ec2",
+    "rocq/Syntax.v": "d2957b4c489f85f3ce5edbe5933c5519c95244df0cc3dccf31609f3afef36e7f",
+    "rocq/SyntaxEquality.v": "b99f4f246daed69324d1a94a3527a59b7d49f65561652d7be30f9a1cca0ee358",
+    "rocq/LevelCompare.v": "a00c4b2145b1cb15600c5dae2b8cf30c792b64f8187ab1ae499c6b0d9e260a5f",
+    "rocq/LevelCompareTests.v": "674d25b1a18086627ffe23adcbbea7e12c8c315c002e238dd695ea338f0ca788",
+    "rocq/BlockParts.v": "a455521d57be3890ec74c40d6e1d706f75d9d4f3d9145a434076ba50da63f56e",
+    "rocq/BlockInstall.v": "1e1bfbacf86577c3e7d7c9e348b0dbb5649e993d47b6b1dd0193c0f78b76150b",
+    "rocq/BlockPositivity.v": "620907afe9fa2ebb8a967c5ca13f3baf34213e3c36a54fea2dd7eddf87a18d4c",
+    "rocq/BasisSyntax.v": "6072ef6d7fe4d5ecbbe10a1d548d6b56a0622c31b65d93fc5eeddbb426363cb9",
+    "rocq/Denotes.v": "acfa1da90d9fbf5efd46768a7db553d1a21d01ec607cce7622708c239b08d4c1",
+    "rocq/Semantics.v": "7114fc7b3549d1bf61b674d954fc54013ac3359c5b7eafd4f4ae4a95c418cd5a",
+    "rocq/BuiltinInterpretation.v": "a76794f88c205b34f848fd327860c06d2d95301bec91f287e47bb887d92c957c",
+    "rocq/Kernel.v": "c8f57c3a17c81a071bc206f3abee6a4c03f93ce4ba6f4ff47832ebfe140922af",
+    "rocq/Frontend.v": "7f4d3a05ecf20d432f4b73b85bb580d4c27c436fba85a296d1f7a3cfa63b5ce9",
+    "rocq/ScanTypes.v": "3e0780b029b04c303c96d4fe2c39ef576a32e22d8cd8227451f50ab06b530874",
+    "rocq/Scan.v": "fa47203ea0e14829b7d15e473b0ebf40523d6149065b1fc4bdc2e10c75c803ff",
+    "rocq/ExportC.v": "394d1d0898a27f07bfcc89627e5c85b7f0833c01e962ddf69dce208c80d2ea0a",
+    "rocq/ScanTests.v": "a7ac1594f7b22287c576ab27a3910ef69b2667e7ef1bc27e41c2a33d5b27c300",
+    "rocq/EnvExtend.v": "e40c056c7bce15ddb0d894cd37b2f93698d3b57396e590a603a77e8f73acc4f6",
+    "rocq/NatInstall.v": "0b1cb36335d20098b9f13503b4ae1cd67b3c0030a8e6915198f29ae3a6f481e4",
+    "rocq/KernelMonotone.v": "e1167f2bc3502871f0c7dbaa5a11924af4db60acd43644fcb346e45f78d82894",
+    "rocq/QuotSignatures.v": "b4c14b2ce28a1113eed91ca10f3176e2763004b7db36fdb3e873a7671c8ebb96",
+    "rocq/QuotInterpretation.v": "3a4699b45a5ce96161aaa62a3b49e1e8751954ef9c4eee1c0ce9ee7d350ef43d",
+    "rocq/QuotInstall.v": "e134ae30e4f8f8719b3efcfc1d1773ac3a5b36fde93eb1e6236102575abc6570",
+    "rocq/BasisTests.v": "b83b48d76ecf16cd58b30f95e41f31a7522dd8afd4e3d47e8c1934444abaf2b9",
+    "rocq/MainTheorem.v": "2ee5d668fd39ab46746100b14988883a137a879566f16ae2a13ceac279cc517d",
+    "rocq/CoreMainTheorem.v": "721fdbc20154d4d62134cf132a6fabdf267aecc634f65b9ceee87b39405ccd83",
+    "rocq/ExportCapstone.v": "74f5e046c088aa1682dafbfcda949b8f1a074f1077795b7ea25785dcdcf2831d",
+    "rocq/Tests.v": "59e49f4583513eea9ab5d396db7366f3104e5c1380168229dbec26cf493e883a",
+    "rocq/verify.sh": "083f1cde06a0a789073184408626ab6a08635d305b7fc9394374a343f7a89576"
   }
 }

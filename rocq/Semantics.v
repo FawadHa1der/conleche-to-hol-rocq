@@ -721,10 +721,11 @@ Qed.
 
 (** ** 7. Environment Models and Bridge to `Model` *)
 
+(** Only definitions delta-unfold. Recursors must select an installed
+    constructor rule; their first rule is not a definition body. *)
 Definition const_value (ci : ConstantInfo) : option Expr :=
   match ci with
   | CIDefn _ v _ => Some v
-  | CIRec _ _ _ (rl :: _) => Some (rr_rhs rl)
   | _ => None
   end.
 

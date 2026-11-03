@@ -19,7 +19,7 @@ From ConLeche Require Import SetTheory.
 From ConLeche Require Import Syntax.
 From ConLeche Require Import Denotes.
 From ConLeche Require Import Semantics.
-From ConLeche Require Import Kernel.
+From ConLeche Require Import Kernel BasisSyntax SyntaxEquality LevelCompare.
 
 Import ListNotations.
 
@@ -242,7 +242,7 @@ with isDefEq (fuel : nat) (env : Env) (Gamma : list Expr) (a b : Expr) : bool :=
         match inferType fuel' env Gamma ta with
         | Some tta =>
           match whnf fuel' env tta with
-          | ESort u => Level_isEquiv u LZero
+          | ESort u => UniverseCompare.acceptEquiv u LZero
           | _ => false
           end
         | None => false
@@ -266,7 +266,7 @@ with isDefEq (fuel : nat) (env : Env) (Gamma : list Expr) (a b : Expr) : bool :=
                   match inferType fuel' env Gamma A1 with
                   | Some s =>
                     match whnf fuel' env s with
-                    | ESort u => Level_isEquiv u LZero
+                    | ESort u => UniverseCompare.acceptEquiv u LZero
                     | _ => false
                     end
                   | None => false
@@ -288,8 +288,8 @@ with isDefEq (fuel : nat) (env : Env) (Gamma : list Expr) (a b : Expr) : bool :=
       else
         match wa, wb with
         | EBVar i, EBVar j => Nat.eqb i j
-        | ESort u, ESort v => Level_isEquiv u v
-        | EConst c1 ls1, EConst c2 ls2 => Name_eqb c1 c2 && Level_isEquivList ls1 ls2
+        | ESort u, ESort v => UniverseCompare.acceptEquiv u v
+        | EConst c1 ls1, EConst c2 ls2 => Name_eqb c1 c2 && UniverseCompare.acceptEquivList ls1 ls2
         | EApp f1 a1, EApp f2 a2 =>
           isDefEq fuel' env Gamma f1 f2 && isDefEq fuel' env Gamma a1 a2
         | EForall A1 B1, EForall A2 B2 =>
@@ -302,7 +302,7 @@ with isDefEq (fuel : nat) (env : Env) (Gamma : list Expr) (a b : Expr) : bool :=
                 match inferType fuel' env Gamma A2 with
                 | Some s =>
                   match whnf fuel' env s with
-                  | ESort u => Level_isEquiv u LZero
+                  | ESort u => UniverseCompare.acceptEquiv u LZero
                   | _ => false
                   end
                 | None => false
@@ -415,7 +415,7 @@ Proof.
                   match inferType fuel' env Gamma ta with
                   | Some tta =>
                     match whnf fuel' env tta with
-                    | ESort u => Level_isEquiv u LZero
+                    | ESort u => UniverseCompare.acceptEquiv u LZero
                     | _ => false
                     end
                   | None => false
@@ -447,7 +447,7 @@ Proof.
                           if match inferType fuel' env Gamma A1 with
                              | Some s =>
                                match whnf fuel' env s with
-                               | ESort u => Level_isEquiv u LZero
+                               | ESort u => UniverseCompare.acceptEquiv u LZero
                                | _ => false
                                end
                              | None => false
@@ -477,7 +477,7 @@ Proof.
            destruct (match inferType fuel' env Gamma A1 with
                      | Some s =>
                        match whnf fuel' env s with
-                       | ESort u => Level_isEquiv u LZero
+                       | ESort u => UniverseCompare.acceptEquiv u LZero
                        | _ => false
                        end
                      | None => false
@@ -528,7 +528,7 @@ Proof.
               ** destruct (match inferType fuel' env Gamma e3 with
                            | Some s =>
                              match whnf fuel' env s with
-                             | ESort u => Level_isEquiv u LZero
+                             | ESort u => UniverseCompare.acceptEquiv u LZero
                              | _ => false
                              end
                            | None => false
@@ -597,11 +597,9 @@ Definition eqType : Expr :=
     (EForall (EBVar 0)
       (EForall (EBVar 1) (ESort LZero))).
 
-Definition eqCI : ConstantInfo :=
-  CIInd (mkConstantVal eqName [uParamName] eqType) defaultCaps.
+Definition eqCI : ConstantInfo := BasisSyntax.eqRaw.
 
-Definition natCI : ConstantInfo :=
-  CIInd (mkConstantVal natName [] (ESort (LSucc LZero))) defaultCaps.
+Definition natCI : ConstantInfo := BasisSyntax.natRaw.
 
 Definition quotCI : ConstantInfo :=
   CIInd (mkConstantVal quotName [uParamName] (ESort (LParam uParamName))) defaultCaps.
@@ -744,12 +742,45 @@ Definition checkDecl (fuel : nat) (mode : CheckMode) (env : Env) (d : Declaratio
     | DeclBasis BasisNat =>
       match Env_find env natName with
       | Some _ => inl (ErrAlreadyDeclared natName)
-      | None => inr (mkEnv (natCI :: env_consts env) (env_tables env))
+      | None =>
+        match Env_find env natZeroName with
+        | Some _ => inl (ErrAlreadyDeclared natZeroName)
+        | None =>
+          match Env_find env natSuccName with
+          | Some _ => inl (ErrAlreadyDeclared natSuccName)
+          | None =>
+            match Env_find env natRecName with
+            | Some _ => inl (ErrAlreadyDeclared natRecName)
+            | None => inr (BasisSyntax.natInstalledEnv env)
+            end
+          end
+        end
       end
     | DeclBasis BasisQuot =>
-      match Env_find env quotName with
-      | Some _ => inl (ErrAlreadyDeclared quotName)
-      | None => inr (mkEnv (quotCI :: env_consts env) (env_tables env))
+      match Env_find env eqName with
+      | None => inl ErrUnsupported
+      | Some eqPin => if ci_eq_dec eqPin eqCI then
+        match Env_find env quotName with
+        | Some _ => inl (ErrAlreadyDeclared quotName)
+        | None =>
+          match Env_find env quotMkName with
+          | Some _ => inl (ErrAlreadyDeclared quotMkName)
+          | None =>
+            match Env_find env quotLiftName with
+            | Some _ => inl (ErrAlreadyDeclared quotLiftName)
+            | None =>
+              match Env_find env quotIndName with
+              | Some _ => inl (ErrAlreadyDeclared quotIndName)
+              | None =>
+                match Env_find env quotSoundName with
+                | Some _ => inl (ErrAlreadyDeclared quotSoundName)
+                | None => inr (BasisSyntax.quotInstalledEnv env)
+                end
+              end
+            end
+          end
+        end
+        else inl ErrUnsupported
       end
     | DeclThm cv val =>
       if isReservedBasisName (cv_name cv) then inl (ErrReservedName (cv_name cv))
@@ -898,12 +929,45 @@ Definition installDeclStep (mode : CheckMode) (env : Env) (d : Declaration) :
     | DeclBasis BasisNat =>
       match Env_find env natName with
       | Some _ => inl (ErrAlreadyDeclared natName)
-      | None => inr (mkEnv (natCI :: env_consts env) (env_tables env), PCNone)
+      | None =>
+        match Env_find env natZeroName with
+        | Some _ => inl (ErrAlreadyDeclared natZeroName)
+        | None =>
+          match Env_find env natSuccName with
+          | Some _ => inl (ErrAlreadyDeclared natSuccName)
+          | None =>
+            match Env_find env natRecName with
+            | Some _ => inl (ErrAlreadyDeclared natRecName)
+            | None => inr (BasisSyntax.natInstalledEnv env, PCNone)
+            end
+          end
+        end
       end
     | DeclBasis BasisQuot =>
-      match Env_find env quotName with
-      | Some _ => inl (ErrAlreadyDeclared quotName)
-      | None => inr (mkEnv (quotCI :: env_consts env) (env_tables env), PCNone)
+      match Env_find env eqName with
+      | None => inl ErrUnsupported
+      | Some eqPin => if ci_eq_dec eqPin eqCI then
+        match Env_find env quotName with
+        | Some _ => inl (ErrAlreadyDeclared quotName)
+        | None =>
+          match Env_find env quotMkName with
+          | Some _ => inl (ErrAlreadyDeclared quotMkName)
+          | None =>
+            match Env_find env quotLiftName with
+            | Some _ => inl (ErrAlreadyDeclared quotLiftName)
+            | None =>
+              match Env_find env quotIndName with
+              | Some _ => inl (ErrAlreadyDeclared quotIndName)
+              | None =>
+                match Env_find env quotSoundName with
+                | Some _ => inl (ErrAlreadyDeclared quotSoundName)
+                | None => inr (BasisSyntax.quotInstalledEnv env, PCNone)
+                end
+              end
+            end
+          end
+        end
+        else inl ErrUnsupported
       end
     | DeclThm cv val =>
       if isReservedBasisName (cv_name cv) then inl (ErrReservedName (cv_name cv))
@@ -1174,6 +1238,9 @@ Proof.
         inversion Hstep; subst. reflexivity.
       - (* BasisNat *)
         destruct (Env_find env natName); [discriminate |].
+        destruct (Env_find env natZeroName); [discriminate |].
+        destruct (Env_find env natSuccName); [discriminate |].
+        destruct (Env_find env natRecName); [discriminate |].
         inversion Hstep; subst. reflexivity.
       - (* BasisEmpty *)
         destruct (Env_find env emptyName); [discriminate |].
@@ -1182,7 +1249,13 @@ Proof.
         destruct (Env_find env falseName); [discriminate |].
         inversion Hstep; subst. reflexivity.
       - (* BasisQuot *)
+        destruct (Env_find env eqName) as [eqPin|]; [|discriminate].
+        destruct (ci_eq_dec eqPin eqCI); [|discriminate].
         destruct (Env_find env quotName); [discriminate |].
+        destruct (Env_find env quotMkName); [discriminate |].
+        destruct (Env_find env quotLiftName); [discriminate |].
+        destruct (Env_find env quotIndName); [discriminate |].
+        destruct (Env_find env quotSoundName); [discriminate |].
         inversion Hstep; subst. reflexivity.
       - (* DeclInd *)
         destruct block as [| ci1 [| ci2 [| ci3 [| ci4 rest_b]]]]; try discriminate.
@@ -1269,13 +1342,22 @@ Proof.
   - destruct (Env_find env eqName); [discriminate |].
     inversion Hstep; subst; simpl; right; exact HIn.
   - destruct (Env_find env natName); [discriminate |].
-    inversion Hstep; subst; simpl; right; exact HIn.
+    destruct (Env_find env natZeroName); [discriminate |].
+    destruct (Env_find env natSuccName); [discriminate |].
+    destruct (Env_find env natRecName); [discriminate |].
+    inversion Hstep; subst; simpl; right; right; right; right; exact HIn.
   - destruct (Env_find env emptyName); [discriminate |].
     inversion Hstep; subst; simpl; right; exact HIn.
   - destruct (Env_find env falseName); [discriminate |].
     inversion Hstep; subst; simpl; right; exact HIn.
-  - destruct (Env_find env quotName); [discriminate |].
-    inversion Hstep; subst; simpl; right; exact HIn.
+  - destruct (Env_find env eqName) as [eqPin|]; [|discriminate].
+    destruct (ci_eq_dec eqPin eqCI); [|discriminate].
+    destruct (Env_find env quotName); [discriminate |].
+    destruct (Env_find env quotMkName); [discriminate |].
+    destruct (Env_find env quotLiftName); [discriminate |].
+    destruct (Env_find env quotIndName); [discriminate |].
+    destruct (Env_find env quotSoundName); [discriminate |].
+    inversion Hstep; subst; simpl; right; right; right; right; right; exact HIn.
   - destruct block as [| ci1 [| ci2 [| ci3 [| ci4 rest_b]]]]; try discriminate.
     + destruct ci1 as [| | | cv caps | |]; try discriminate.
       destruct (isReservedBasisName (cv_name cv)); [discriminate |].

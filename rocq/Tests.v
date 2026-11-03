@@ -118,9 +118,7 @@ Definition idPropProof : Expr :=
 
 Definition validDeclStream : list Declaration :=
   builtinPreludeDecls ++
-  [ DeclQuot QType (mkConstantVal (quotMkName) [uParamName]
-      (EForall (ESort (LParam uParamName)) (ESort (LParam uParamName))));
-    DeclInd
+  [ DeclInd
       [ CIInd (mkConstantVal unitIndName [] (ESort (LSucc LZero)))
           (mkIndCaps false NAnon 0 0 false 0 false);
         CIRec (mkConstantVal unitRecName [] (EForall (EConst unitIndName []) (EConst unitIndName [])))
@@ -202,4 +200,17 @@ Example test_const_universe_indices :
 Proof. vm_compute; reflexivity. Qed.
 Example test_const_missing_universe_index :
   applyLine StateD_init (LRExprConst 1 0 [7]) = inl ErrParseError.
+Proof. vm_compute; reflexivity. Qed.
+
+(** The checker uses the full option-valued comparator's positive verdict. *)
+Example checker_compares_commuted_universe_maxima :
+  isDefEq 20 Env_empty []
+    (ESort (LMax (LParam uParamName) (LParam vParamName)))
+    (ESort (LMax (LParam vParamName) (LParam uParamName))) = true.
+Proof. vm_compute; reflexivity. Qed.
+Example checker_compares_distributed_imax :
+  isDefEq 20 Env_empty []
+    (ESort (LIMax (LParam uParamName) (LMax (LParam vParamName) (LParam natName))))
+    (ESort (LMax (LIMax (LParam uParamName) (LParam vParamName))
+      (LIMax (LParam uParamName) (LParam natName)))) = true.
 Proof. vm_compute; reflexivity. Qed.

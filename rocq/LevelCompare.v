@@ -285,6 +285,33 @@ Proof.
   split; intros h; [destruct h as [->|h]; auto|auto].
 Qed.
 
+(** Acceptance projection for the legacy bool-returning checker. The full
+    comparator retains [None] separately; this projection only certifies
+    successful comparisons, pending a typed error result for that checker. *)
+Definition acceptEquiv l r := match isEquiv l r with Some true => true | _ => false end.
+Definition acceptEquivList ls rs := match isEquivList ls rs with Some true => true | _ => false end.
+Lemma acceptEquiv_true : forall l r, acceptEquiv l r = true <-> isEquiv l r = Some true.
+Proof. intros; unfold acceptEquiv; destruct (isEquiv l r) as [[|]|]; split; intro h; try discriminate; reflexivity. Qed.
+Lemma acceptEquivList_true : forall ls rs, acceptEquivList ls rs = true <-> isEquivList ls rs = Some true.
+Proof. intros; unfold acceptEquivList; destruct (isEquivList ls rs) as [[|]|]; split; intro h; try discriminate; reflexivity. Qed.
+Lemma acceptEquiv_sound : forall l r phi, acceptEquiv l r = true -> Level_eval phi l = Level_eval phi r.
+Proof. intros; apply isEquiv_sound; now apply acceptEquiv_true. Qed.
+Lemma acceptEquivList_sound : forall ls rs phi, acceptEquivList ls rs = true ->
+  map (Level_eval phi) ls = map (Level_eval phi) rs.
+Proof. intros; apply isEquivList_sound; now apply acceptEquivList_true. Qed.
+Lemma substFn_eval_congr : forall phi ks us vs,
+  map (Level_eval phi) us = map (Level_eval phi) vs ->
+  forall n, Level_substFn phi ks us n = Level_substFn phi ks vs n.
+Proof.
+  intros phi ks; induction ks as [|k ks ih]; intros [|u us] [|v vs] he n;
+    unfold Level_substFn in *; simpl in *; try discriminate; auto.
+  inversion he; destruct (Name_eqb k n); [assumption|apply ih; assumption].
+Qed.
+Lemma substFn_acceptEquiv_congr : forall phi ks us vs,
+  acceptEquivList us vs = true ->
+  forall n, Level_substFn phi ks us n = Level_substFn phi ks vs n.
+Proof. intros phi ks us vs h; apply substFn_eval_congr; now apply acceptEquivList_sound. Qed.
+
 End UniverseCompare.
 Print Assumptions UniverseCompare.leqCore_sound.
 Print Assumptions UniverseCompare.isEquiv_sound.
