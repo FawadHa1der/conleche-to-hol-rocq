@@ -75,3 +75,5 @@ The241-module x64 checkpoint `x64/definite-assignment-checkpoint.json` proves se
 HOL `source_iota_fit.ml` derives raw telescope membership from actual full certificate execution without an added runtime guard. `source_quot_reduction.ml` proves actual Quot.ind framed reduction at every universe. Their17 lemmas pass full replay in `logs/source-iota-fit-hol.log`; full Quot.lift and operational-knot composition remain open.
 
 The293-module main Rocq checkpoint also proves recursive-path support, curried recursor value transport under conservative extensions and declared levels, actual assigned recursor-prefix readings, exact generated signature reading, and specialized stored index telescope domains. Full generated minor/signature alignment and block installation remain open. The full audit is `logs/rocq-prop-quotient-and-recursors.log`.
+
+HOL `quot_rule_values.ml` proves the actual stored Quot.lift RHS interpretation and its typed function tower, using the installed Eq law for the invariant-proof binder, plus Quot.mk raw telescope domain extraction. Full replay is `logs/quot-rule-values-hol.log`; complete lift execution composition remains open.
