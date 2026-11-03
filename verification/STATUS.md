@@ -91,3 +91,5 @@ The312-module main Rocq checkpoint proves actual `isProofFast` soundness and rem
 The270-module x64 function-frame checkpoint proves exact function layout, all three prologue variants including exhaustion, frame allocation/release and actual RET saved-address behavior. Concrete stack interval ownership yields local/temporary ownership and initial source-local environments. Full body/callee/caller and artifact semantic linkage remain open; see `x64/function-frame-checkpoint.json` and `logs/x64-270-function-frame-kernel.log`.
 
 HOL `source_quot_certificates.ml` and `source_quot_fire.ml` prove15 checked constructor-certificate, case3 guard and exact firing lemmas. Full replay: `logs/source-quot-fire-hol.log`. Framed Quot.lift run and whole operational-knot composition remain open.
+
+The276-module x64 checkpoint proves actual CALL/RET continuation storage and restoration, source While control composition, argument/frame byte separation and full callee prologue/initialization to canonical source entry with owned temporary reserve. Loop body induction, bulk commands and full body/artifact linkage remain open; see `x64/call-while-callee-prefix-checkpoint.json`.
