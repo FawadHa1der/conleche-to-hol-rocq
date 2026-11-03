@@ -68,7 +68,7 @@ Hypothesis results_agree : forall m, m<k -> forall j, j<length(fields m) -> fora
   HM.SpineFit cval env phi (frame y) (nth j (fields m) []) xs ->
   forall e, In e (nth j (results m) []) ->
     interp cval env phi (HM.consList xs (frame x)) e=interp cval env phi (HM.consList xs (frame y)) e.
-Theorem fields_fitAcc : IA.FitAcc C M H cval env phi w k indices frame fields results blockBound.
+Theorem fields_fitAcc : IA.FitAcc C M H cval env phi w k u indices frame fields results blockBound.
 Proof.
   intros x hx m idx j fs xs hm hi [hfs [hsp hidx]].
   assert (hj : j<length(fields m)) by (apply nth_error_Some; rewrite hfs; discriminate).
@@ -110,16 +110,16 @@ Context (TupleExt : forall f g : nat -> V, (forall n,f n=g n)->f=g)
 Hypothesis fields_bound : forall x, T.InTupleSpace C M w k indices x -> forall m, m<k -> forall fs, In fs (fields m) ->
   w<>0 -> TT.BoundS C M w (TT.teleOfFields C M H cval env phi (frame x) fs).
 Theorem fields_closed : exists l, T.IsClosedTuple C M w k indices
-  (IC.operator C M H cval env phi w indices frame fields results) l.
+  (IC.operator C M H cval env phi w u indices frame fields results) l.
 Proof.
-  apply (IA.fitAcc_closed C M H cval env phi w k indices frame fields results TupleExt TreeMeta blockBound);
+  apply (IA.fitAcc_closed C M H cval env phi w k u indices frame fields results TupleExt TreeMeta blockBound);
     [exact blockBound_small|exact fields_fitAcc|exact fields_bound].
 Qed.
 Theorem fields_constructor_mem : forall m idx j fs xs, m<k -> idx ∈ indices m ->
-  IA.FitsAt C M H cval env phi w frame fields results (IC.carrier C M H cval env phi w k indices frame fields results) m idx j fs xs ->
-  IC.injection C M w j xs ∈ P.app C M (IC.carrier C M H cval env phi w k indices frame fields results m) idx.
+  IA.FitsAt C M H cval env phi u frame fields results (IC.carrier C M H cval env phi w k u indices frame fields results) m idx j fs xs ->
+  IC.injection C M w j xs ∈ P.app C M (IC.carrier C M H cval env phi w k u indices frame fields results m) idx.
 Proof.
-  apply (IA.constructor_mem_accessible_carrier C M H cval env phi w k indices frame fields results TupleExt TreeMeta blockBound);
+  apply (IA.constructor_mem_accessible_carrier C M H cval env phi w k u indices frame fields results TupleExt TreeMeta blockBound);
     [exact blockBound_small|exact fields_fitAcc|exact fields_bound].
 Qed.
 End Derived.

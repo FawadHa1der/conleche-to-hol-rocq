@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-03T18:27:41.935447+00:00",
+  "recorded_utc": "2026-11-03T19:14:21.033945+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -87,15 +87,15 @@
     "rocq": {
       "command": "./rocq/verify.sh",
       "exit_code": 0,
-      "log": "logs/rocq-quotient-rules-and-fields.log",
-      "scope": "Fresh full replay including source core knot, quotient RHS/contracts/strict firing, actual field/U4/constructor/return witnesses and earlier basis/frontend proofs. Final quotient execution/case3 and post-declaration additions audited separately. coqchk reports no axioms or unsafe features. Full source-core semantics and integration remain open."
+      "log": "logs/rocq-typed-flat-values-and-io.log",
+      "scope": "Fresh full replay including corrected per-member index universes, accepted flat data extraction/accessibility, typed former/constructor values, actual core rigidity, and infer-only hereditary substitution/lambda/application. coqchk reports no axioms or unsafe features. Stored inductive type correspondence and full source checker integration remain open."
     },
     "hol": {
       "command": "HOLLIGHT_DIR=/usr/share/hol-light ./hol-light/verify.sh",
       "exit_code": 0,
-      "checkpoint": "ee291d7",
-      "log": "logs/graded-kernel-hol.log",
-      "scope": "Full HOL replay with graded contexts and41 closed source inference/reduction semantic lemmas plus prior basis, Nat contracts, and frontend. Full source mutual judgment/checker connection remains open."
+      "checkpoint": "84a8857",
+      "log": "logs/source-judgments-hol.log",
+      "scope": "Full HOL replay with 35-rule mutual graded source-shaped soundness and lambda/eta semantic rules. SourceUniverseSound remains an explicit parameter; complete executable checker and infer-only correspondence remain open."
     },
     "aggregate": {
       "status": "interrupted in x64 phase by concurrent in-place runner edit after first four phases passed; requires fixed-snapshot rerun",
@@ -136,6 +136,13 @@
       "log": "logs/x64-52-expression-kernel.log",
       "manifest": "x64/expression-checkpoint.json",
       "scope": "All15 actual compileE constructors and optimized paths, successful-expression compilation under explicit memory/register/layout premises, coqchk no axioms/unsafe features. Source errors and command/full-checker refinement remain open."
+    },
+    "x64_generator_scalar": {
+      "command": "./verification/x64/verify_components.sh",
+      "exit_code": 0,
+      "log": "logs/x64-64-generator-scalar-kernel.log",
+      "manifest": "x64/generator-scalar-checkpoint.json",
+      "scope": "64-module fresh kernel audit, including actual optimized gen/compileC definitions and nested scalar gen/genCmp correctness. Reads, conditional control, errors, commands and whole-checker result correspondence remain open."
     }
   },
   "latest_source_sha256": {
@@ -242,12 +249,12 @@
     "rocq/OpenTyping.v": "5d4fd752b2a5ca212ac832a8c7fddf54cce9fdc918cc5c5ae28f40c8c92c6064",
     "rocq/HoleMono.v": "186f63f155a3cbf2e12c434a62514284edc8f4430b88be2a045c2ab0051ecac4",
     "rocq/TupleTower.v": "95a63ce4f07c8b264f875cb5d98f009bb1db0dffd3b9623bf4a4f6241747eed2",
-    "rocq/IndexedCtor.v": "0ee9ec899a4e6bc8f474ecfe95257a3875063be2e5456aec31e1c05a11570dba",
-    "rocq/IndexedCtorAccess.v": "1c7a2493dc7f97edc58e0246a2755d396d8c531d77cac19fd01ca506d9e9eb88",
+    "rocq/IndexedCtor.v": "937a030f4ff108d56b5a3fb6bf5657ced3ecda5c087188067317492a62a9ff7e",
+    "rocq/IndexedCtorAccess.v": "9ab5e4e34b0e8272d87d547866957ecaabf226f75b2a2878317c2b5483224ccf",
     "rocq/HoleAcc.v": "2bbb7b0d47bc4bd03af58eb3897b7d12a779489e320905e271fb677f91643100",
     "rocq/TeleAcc.v": "528bc166b67dd17c0fa6758a911a7b16ecdb74fc4cdfc1ccfcf531ad9c27d22b",
     "rocq/HoleFrame.v": "211b951e2d7a1f78bf10b68d66967151f39480cc5e32489ce14be0ce3908a531",
-    "rocq/HoleFitAcc.v": "3ffd0a85499e9179816f11e02ab40bda5ae531a90c5d87bad30066451a67b6d2",
+    "rocq/HoleFitAcc.v": "ebaa5646615bdef251098d8fd0e8ed81e9872f9ccf9dcadcb4193c78bc897475",
     "rocq/FlatPosDeriv.v": "43da249abb503055ef5d25e39f9bd6dee0882aef72409fdbd25ef4b24e3fccdc",
     "rocq/FlatPosMono.v": "40778d46b38141bab7672b6f30032fa16bf6fe64dbe0cf3f7e43e6c1f991ff4d",
     "rocq/FlatPosAcc.v": "120d36070fbe6d0f8d389d27ff0e89c460854923958e93cea73ed1c352030efc",
@@ -288,20 +295,58 @@
     "rocq/CoreMainTheorem.v": "721fdbc20154d4d62134cf132a6fabdf267aecc634f65b9ceee87b39405ccd83",
     "rocq/ExportCapstone.v": "74f5e046c088aa1682dafbfcda949b8f1a074f1077795b7ea25785dcdcf2831d",
     "rocq/Tests.v": "59e49f4583513eea9ab5d396db7366f3104e5c1380168229dbec26cf493e883a",
-    "rocq/verify.sh": "c8d799e6083491610d01becf96aa29aeb1e158def66e4025755e9389eaf5413e",
-    "rocq/_CoqProject": "b2ebae315ad4b9507ce44fa7c26dc3cc1602a0e35f257bd375ff931a6a8f0d92"
+    "rocq/verify.sh": "da7992b6317bc313981bf6ad7d9a1e724a14bc7b3dd498733622fb9807f3c597",
+    "rocq/_CoqProject": "fdfb66d61d64b3f49fa53c24e1043828402e9e16878ffc5a54602f0597b581ab",
+    "rocq/CoreRigid.v": "3306054a184136c1e3cbf2a34e846d8bfa34300158eed15a2607404ce2f863ca",
+    "rocq/IOGrade.v": "4552b6ffcc15b45701a4614ec4f342f94c6c4ff7d9d25d0c6145b21795d9acc3",
+    "rocq/IOSubstitution.v": "6bbfd72f96670da5eb9ee5c1c4b62f25fca11212830a364e4c5d993254fd130b",
+    "rocq/FlatBlockAccess.v": "755a602f407165ad4a9f734174163ff9481cbdf99e7e201fd3977893773b5080",
+    "rocq/CtorDataExtraction.v": "7911ea4230167ca904ee6f12aa1f7ea42a2b7ee472df335bb1bb6a1cbd682a45",
+    "rocq/InductiveValues.v": "4b74b08a871babad7bf34785c03a0f8664ddbd825f97e962de107c5078292e76",
+    "rocq/FlatBlockValues.v": "55b21fd380f555209bb7f7bffb9583795de233464d26860bc922061eccd13687"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",
     "hol-light/con_leche.ml": "338ebc7e4db0cce248b0eef0e5f4089f981f0b5df32a17f4fded359530a43faf",
     "hol-light/core_audit.ml": "25069ad87dfd4602766ef56c6c6650bf6b86fdaffa83d688462678909faf47fc",
     "hol-light/tests.ml": "49ecc89b0604488412c839afb91197baeeb16593c3ee9ea312efc5e266848ee6",
-    "hol-light/verify.sh": "b56dde1affba5123c93fbf006b432bf00897b83ee170a59db0d73925582d0ddd",
+    "hol-light/verify.sh": "6182098832f29cc75bac696855f6768e147b6c11ca7b95fcc4f663cb0235fea3",
     "hol-light/verify_full_frontend.sh": "7417d3f55807719892f921372ff3dfcfe3a2360dccada25b3d4310a87cb29e29",
     "hol-light/zero_install.ml": "e48d4dfc575e7cefcc7f251159dfefc44dda236968fa7333767970c307ad136b",
     "hol-light/set_model_eq.ml": "844bcb26235b4a8d196ac4e8cabf0c8b1028de0ef4f712f7ccdb8b48276d9733",
     "hol-light/eq_install.ml": "385465b3e863df243f9ea3840fc480dd3cabbdd3010befb8e55dde098d015b3e",
     "hol-light/quot_install.ml": "0195d5af69a6c598df9066862e2ba22d1b98cd7bcf38b54dcfe51ad18ae23460",
-    "hol-light/full_false.ml": "e4c7070707499fe1d1a318eaacd24b9d02d9a36046d8896adda4a620ecfbb452"
+    "hol-light/full_false.ml": "e4c7070707499fe1d1a318eaacd24b9d02d9a36046d8896adda4a620ecfbb452",
+    "hol-light/checker_foundation.ml": "c0cfb698dc1013cede9436c7c0952bb537fbf3e0408b31b572d2740deb36e760",
+    "hol-light/export_c.ml": "b9893f0215fd9c1791627def0ca5d192cdafb4e1f49719628a2d66444ae2fe74",
+    "hol-light/graded_context.ml": "3efe96e84505f99373b4236da66a0fe1a5ce7d5d5232340159bfdddab1e15250",
+    "hol-light/graded_eta.ml": "69863b1c4f6743c76225d17350dc6bdab706657abceb0058dd2cd2de17fecc64",
+    "hol-light/graded_kernel.ml": "4f037d7be1a16a90111aa657548c979a6658a4b89a91586c8cbcb92164e2f5a7",
+    "hol-light/nat_install.ml": "04fd27f167744e20487681bcd5b808165e6d6d5608299b62121f75bcccf87ef2",
+    "hol-light/nat_iota.ml": "9d367918b400bc7568277785ee53d7d6347b9b4017312c3900e4f0f3082fae7e",
+    "hol-light/nat_plain_rules.ml": "4c05291e579d6729eb260f2ae7ebee6b3ac3ef887513060e79d8fc4d506e2837",
+    "hol-light/plain_rule.ml": "b263828057bd623fcde656a34c342dcc9e3d34e9582891a3c45fc883cad68b76",
+    "hol-light/recursor_transfer.ml": "a797d27e05b393458e86f3b9774cf0b761749ea0c64bb9d185747b34ee60061a",
+    "hol-light/scan.ml": "c3b288bb5482a921627eac5c355f214b4ec1fea144a3c595d2c9c8810253df78",
+    "hol-light/scan_tests.ml": "79d25346656cd7f008a9dd52438dcd0d43e208681833595b94a438769dbb20c4",
+    "hol-light/set_model_access.ml": "634c138baafccc7f19dc535613d5c27965b324e02f7fe0e2275ba2d4111c27bd",
+    "hol-light/set_model_graphrec.ml": "66d4765bbbeeceb6b367cae0766fa519ca14248906b5ac5c5ea1d3565a9a343d",
+    "hol-light/set_model_nat.ml": "8df08191a79b4c9dad3ba9f3da7a1cfde064afdb83f33fbab232d917830ab6c7",
+    "hol-light/set_model_ops.ml": "821139cb8912e337d60184ae6e9a45dc20afa6effdc4c2b520914c7bdf1afa49",
+    "hol-light/set_model_quot.ml": "702c66b1b823e49419623d20abc225bb82142be45fb3a129bfdbf8626bf27768",
+    "hol-light/set_model_taggedsum.ml": "fc36708660c14cd139494525066b6f64c8be2928b983cff0cbfd85dd85a6e098",
+    "hol-light/set_theory_core.ml": "1aa9f73719c3667ad49aa0f54cf2169c6245849519dd91ef532e1e1313808dd2",
+    "hol-light/set_theory_family.ml": "9f0849b0dd2a9c0291e864863beafe64dbe8a33bcf472f7703cf470bcd74958a",
+    "hol-light/set_theory_omega.ml": "1f5079b6093c9059a299d3dd501717923c214a2a006f371582d3d8f1930dd97a",
+    "hol-light/set_theory_quotient.ml": "1a0815e501c4ece30e379f8b47c850f4bc07b2fb82174d7dda5631caca6ec2c9",
+    "hol-light/set_theory_sigma.ml": "a7b9698302e8ec80b348066e942bc358543317c57117344c2d4540ec1cd7ada0",
+    "hol-light/set_theory_tuple.ml": "c94bda5388ab5407b59b880bde17a099710d27f97e3996ff7f628ac5e5c31fd0",
+    "hol-light/set_theory_types.ml": "6b2fd724b149a0ce4f798b0084bcb80dfed52ac89512ab7a49732d1469e5b3da",
+    "hol-light/set_theory_universe.ml": "f01ad7129e769d567444bf77429865d7509f198fe694339f9ba770741c33ae44",
+    "hol-light/source_judgments.ml": "644962804cb9a32c735ffaf212ed7b6843f03f00c895c9dad6acd3c322064170",
+    "hol-light/spine_model.ml": "913154ad2ffb6d4155d7572a601cf4d247ef82f283ece545f16fff73ec21b6de",
+    "hol-light/verify_core.sh": "60aed2a06dab190b98ce116e8a4cb9f567a97ea0b228c92bb43a23ba6b25e82b",
+    "hol-light/verify_inductive_models.sh": "2829f79dfb9cca9662583784cbe17a9786e6b5b6f15ea3e3746467f071824fe8",
+    "hol-light/verify_scan.sh": "a7ae7456b7cf89b0c802502ffeabc6c4885386bdce45608707816e6215f6bcfb"
   }
 }

@@ -81,34 +81,53 @@ Proof.
   - split; [eapply hq; [eapply HM.underTele_consList; eauto|exact hq0]|exact he].
 Qed.
 Definition indexValue w rho es := TT.tupW C M w (map (interp cval env phi rho) es).
-Definition ctorFibre w rho fs es idx := fieldTower w rho fs (fun sigma => indexValue w sigma es = idx).
-Lemma ctorFibre_members : forall w rho fs es idx z,
-  z ∈ ctorFibre w rho fs es idx <-> exists xs,
-    HM.SpineFit cval env phi rho fs xs /\ indexValue w (HM.consList xs rho) es = idx /\
+(** The payload level [w] and index-tower level [iw] are independent.
+    In particular, a Prop-valued family still distinguishes Type indices. *)
+Definition ctorFibre w iw rho fs es idx := fieldTower w rho fs (fun sigma => indexValue iw sigma es = idx).
+Lemma ctorFibre_members : forall w iw rho fs es idx z,
+  z ∈ ctorFibre w iw rho fs es idx <-> exists xs,
+    HM.SpineFit cval env phi rho fs xs /\ indexValue iw (HM.consList xs rho) es = idx /\
     z = TT.tupW C M w (xs++[Pt]).
 Proof. intros; apply fieldTower_members. Qed.
-Theorem ctorFibre_mono : forall fs es w r,
+Lemma ctorFibre_prop_nil : forall iw rho es idx z,
+  z ∈ ctorFibre 0 iw rho [] es idx <-> z=Pt /\ indexValue iw rho es=idx.
+Proof.
+  intros iw rho es idx z;rewrite ctorFibre_members;split.
+  - intros[xs[hf[hi hz]]];destruct xs;[auto|contradiction].
+  - intros[hz hi];exists[];split;[exact I|split;[exact hi|exact hz]].
+Qed.
+(** Regression property for genuinely indexed propositions: the proof
+    value is squashed, but its singleton Type index remains injective. *)
+Theorem prop_single_index : forall iw rho a,iw<>0 ->
+  (Pt ∈ ctorFibre 0 iw rho [] [EBVar 0] (TT.mkTower C M [a]) <-> rho 0=a).
+Proof.
+  intros[|iw]rho a hi;[contradiction|rewrite ctorFibre_prop_nil;unfold indexValue;cbn[map interp TT.tupW]].
+  split.
+  - intros[_ he];apply(TT.mkTower_inj C M H)in he;inversion he;reflexivity.
+  - intro he;split;[reflexivity|rewrite he;reflexivity].
+Qed.
+Theorem ctorFibre_mono : forall fs es w iw r,
   HM.TeleMonoOn cval env phi r fs -> Forall (HM.ConstOn cval env phi (HM.underTele cval env phi r fs)) es ->
   forall rho rho', r rho rho' -> forall idx,
-    F.Subset C (ctorFibre w rho fs es idx) (ctorFibre w rho' fs es idx).
+    F.Subset C (ctorFibre w iw rho fs es idx) (ctorFibre w iw rho' fs es idx).
 Proof.
-  intros fs es w r hm he rho rho' hr idx; apply fieldTower_mono with (r:=r); [exact hm| |exact hr].
+  intros fs es w iw r hm he rho rho' hr idx; apply fieldTower_mono with (r:=r); [exact hm| |exact hr].
   intros s s' hs hq; unfold indexValue in *.
   assert (heq : map (interp cval env phi s) es = map (interp cval env phi s') es).
   { apply map_ext_in; intros e hin; rewrite Forall_forall in he; exact (he e hin s s' hs). }
   rewrite <- heq; exact hq.
 Qed.
-Definition sumFibre w rho fss ess idx j := match nth_error fss j with
-  | Some fs => ctorFibre w rho fs (nth j ess []) idx | None => E end.
-Definition blockFibre w rho fss ess idx := TS.sumSet C M w (sumFibre w rho fss ess idx).
+Definition sumFibre w iw rho fss ess idx j := match nth_error fss j with
+  | Some fs => ctorFibre w iw rho fs (nth j ess []) idx | None => E end.
+Definition blockFibre w iw rho fss ess idx := TS.sumSet C M w (sumFibre w iw rho fss ess idx).
 Definition injection w j xs := match w with
   | 0 => Pt | S _ => TS.inj C M j (TT.mkTower C M (xs++[Pt])) end.
-Theorem blockFibre_members : forall w rho fss ess idx z,
-  z ∈ blockFibre w rho fss ess idx <-> exists j fs xs,
+Theorem blockFibre_members : forall w iw rho fss ess idx z,
+  z ∈ blockFibre w iw rho fss ess idx <-> exists j fs xs,
     nth_error fss j = Some fs /\ HM.SpineFit cval env phi rho fs xs /\
-    indexValue w (HM.consList xs rho) (nth j ess []) = idx /\ z = injection w j xs.
+    indexValue iw (HM.consList xs rho) (nth j ess []) = idx /\ z = injection w j xs.
 Proof.
-  intros [|w] rho fss ess idx z; split.
+  intros [|w] iw rho fss ess idx z; split.
   - intro hz; apply (TS.sumSet_zero_elim C M H) in hz as [hz [j [a ha]]].
     unfold sumFibre in ha; destruct (nth_error fss j) as [fs|] eqn:hfs; [|exfalso; exact (P.not_mem_empty M H a ha)].
     apply ctorFibre_members in ha as [xs [hf [hi he]]]; exists j,fs,xs; auto.
@@ -123,24 +142,24 @@ Proof.
     apply (TS.inj_mem C M H); [discriminate|]. unfold sumFibre; rewrite hfs.
     apply ctorFibre_members; exists xs; auto.
 Qed.
-Lemma blockFibre_strictU : forall w rho fss ess idx,
+Lemma blockFibre_strictU : forall w iw rho fss ess idx,
   (forall fs, In fs fss -> w <> 0 -> TT.BoundS C M w (TT.teleOfFields C M H cval env phi rho fs)) ->
-  blockFibre w rho fss ess idx ∈ F.strictU C M w.
+  blockFibre w iw rho fss ess idx ∈ F.strictU C M w.
 Proof.
-  intros [|w] rho fss ess idx hb; [apply (TS.sumSet_zero_mem_prop C M H)|].
+  intros [|w] iw rho fss ess idx hb; [apply (TS.sumSet_zero_mem_prop C M H)|].
   apply (F.mem_strictU_pos C M H); [discriminate|split; [|apply (TS.strict_sumSet C M H); discriminate]].
   apply (@mem_univ_of_mem_typeU V ST (S w)); apply (TS.sumSet_mem_typeU C M H); [discriminate|].
   intros j; unfold sumFibre; destruct (nth_error fss j) as [fs|] eqn:hfs.
   - apply fieldTower_type; apply hb; eapply nth_error_In; exact hfs.
   - apply (F.strictU_subset_typeU C M H); apply (F.empty_mem_strictU C M H).
 Qed.
-Theorem blockFibre_mono : forall w r fss ess,
+Theorem blockFibre_mono : forall w iw r fss ess,
   (forall j fs, nth_error fss j = Some fs -> HM.TeleMonoOn cval env phi r fs /\
     Forall (HM.ConstOn cval env phi (HM.underTele cval env phi r fs)) (nth j ess [])) ->
   forall rho rho', r rho rho' -> forall idx,
-    F.Subset C (blockFibre w rho fss ess idx) (blockFibre w rho' fss ess idx).
+    F.Subset C (blockFibre w iw rho fss ess idx) (blockFibre w iw rho' fss ess idx).
 Proof.
-  intros w r fss ess hfields rho rho' hr idx z hz.
+  intros w iw r fss ess hfields rho rho' hr idx z hz.
   apply blockFibre_members in hz as [j [fs [xs [hfs [hf [hi hz]]]]]].
   apply blockFibre_members; exists j,fs,xs; split; [exact hfs|].
   destruct (hfields j fs hfs) as [hm he]. split; [eapply HM.spineFit_mono; eauto|split; [|exact hz]].
@@ -152,13 +171,13 @@ Proof.
 Qed.
 
 Section Block.
-Variables (w k : nat) (indices : nat -> V) (frame : (nat -> V) -> nat -> V)
+Variables (w k : nat) (indexLevel : nat -> nat) (indices : nat -> V) (frame : (nat -> V) -> nat -> V)
   (fields results : nat -> list (list Expr)).
 Definition operator (x : nat -> V) m := F.famOf C M
-  (fun idx => blockFibre w (frame x) (fields m) (results m) idx) (indices m).
+  (fun idx => blockFibre w (indexLevel m) (frame x) (fields m) (results m) idx) (indices m).
 Definition carrier := T.lfpTuple C M w k indices operator.
 Lemma operator_fibre : forall x m idx, idx ∈ indices m ->
-  P.app C M (operator x m) idx = blockFibre w (frame x) (fields m) (results m) idx.
+  P.app C M (operator x m) idx = blockFibre w (indexLevel m) (frame x) (fields m) (results m) idx.
 Proof. intros; apply (F.app_famOf C M H); assumption. Qed.
 Lemma operator_maps :
   (forall x, T.InTupleSpace C M w k indices x -> forall m, m < k -> forall fs, In fs (fields m) ->
@@ -186,7 +205,7 @@ Theorem constructor_mem_carrier :
   T.MonoTuple C M w k indices operator -> T.MapsTuple C M w k indices operator ->
   forall m idx j fs xs, m < k -> idx ∈ indices m -> nth_error (fields m) j = Some fs ->
   HM.SpineFit cval env phi (frame carrier) fs xs ->
-  indexValue w (HM.consList xs (frame carrier)) (nth j (results m) []) = idx ->
+  indexValue (indexLevel m) (HM.consList xs (frame carrier)) (nth j (results m) []) = idx ->
   injection w j xs ∈ P.app C M (carrier m) idx.
 Proof.
   intros hc hm hp m idx j fs xs hmk hi hfs hfit hidx.

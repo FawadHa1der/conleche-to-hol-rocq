@@ -21,13 +21,13 @@ Local Notation "x ∈ y" := (P.mem C x y) (at level 50).
 Let ST : SetTheory V := fromCore C M H.
 Local Existing Instance ST.
 Variables (cval : Name -> (Name -> nat) -> V) (env : Env) (phi : Name -> nat)
-  (w k : nat) (indices : nat -> V) (frame : (nat -> V) -> nat -> V)
+  (w k : nat) (indexLevel : nat -> nat) (indices : nat -> V) (frame : (nat -> V) -> nat -> V)
   (fields results : nat -> list (list Expr)).
-Local Abbreviation op := (I.operator C M H cval env phi w indices frame fields results).
-Local Abbreviation carrier := (I.carrier C M H cval env phi w k indices frame fields results).
+Local Abbreviation op := (I.operator C M H cval env phi w indexLevel indices frame fields results).
+Local Abbreviation carrier := (I.carrier C M H cval env phi w k indexLevel indices frame fields results).
 Definition FitsAt x m idx j fs xs := nth_error (fields m) j = Some fs /\
   HM.SpineFit cval env phi (frame x) fs xs /\
-  I.indexValue C M H cval env phi w (HM.consList xs (frame x)) (nth j (results m) []) = idx.
+  I.indexValue C M H cval env phi (indexLevel m) (HM.consList xs (frame x)) (nth j (results m) []) = idx.
 Definition FitAcc bound := forall x, T.InTupleSpace C M w k indices x ->
   forall m idx j fs xs, m < k -> idx ∈ indices m -> FitsAt x m idx j fs xs ->
   exists b (g : V -> nat*(V*V)), F.Subset C b bound /\
@@ -37,11 +37,11 @@ Definition FitAcc bound := forall x, T.InTupleSpace C M w k indices x ->
 Theorem fitAcc_operator : forall bound, FitAcc bound -> A.AccTuple C M w k indices k indices op bound.
 Proof.
   intros bound hfit x hx m hm idx hi z hz.
-  rewrite (I.operator_fibre C M H cval env phi w indices frame fields results x m idx hi) in hz.
+  rewrite (I.operator_fibre C M H cval env phi w indexLevel indices frame fields results x m idx hi) in hz.
   apply (I.blockFibre_members C M H) in hz as [j [fs [xs [hfs [hsp [hidx he]]]]]].
   destruct (hfit x hx m idx j fs xs hm hi (conj hfs (conj hsp hidx))) as [b [g [hb [hg ht]]]].
   exists b,g; split; [exact hb|split; [exact hg|]].
-  intros y hy hs; rewrite (I.operator_fibre C M H cval env phi w indices frame fields results y m idx hi).
+  intros y hy hs; rewrite (I.operator_fibre C M H cval env phi w indexLevel indices frame fields results y m idx hi).
   apply (I.blockFibre_members C M H); exists j,fs,xs.
   destruct (ht y hy hs) as [hc [hf hr]]; auto.
 Qed.
@@ -67,7 +67,7 @@ Theorem constructor_mem_accessible_carrier : forall bound,
   I.injection C M w j xs ∈ P.app C M (carrier m) idx.
 Proof.
   intros bound hb ha hfields m idx j fs xs hm hi [hfs [hsp hidx]].
-  eapply (I.constructor_mem_carrier C M H cval env phi w k indices frame fields results).
+  eapply (I.constructor_mem_carrier C M H cval env phi w k indexLevel indices frame fields results).
   - apply (fitAcc_closed bound hb ha hfields).
   - apply (fitAcc_mono bound ha).
   - apply (I.operator_maps C M H); exact hfields.

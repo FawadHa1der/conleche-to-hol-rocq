@@ -93,6 +93,7 @@ coqc -R . ConLeche PropRead.v
 coqc -R . ConLeche CoreCertificates.v
 coqc -R . ConLeche CoreDefEq.v
 coqc -R . ConLeche CoreKnot.v
+coqc -R . ConLeche CoreRigid.v
 coqc -R . ConLeche Denotes.v
 coqc -R . ConLeche Semantics.v
 coqc -R . ConLeche SpineModel.v
@@ -101,6 +102,8 @@ coqc -R . ConLeche PlainRule.v
 coqc -R . ConLeche BuiltinInterpretation.v
 coqc -R . ConLeche Kernel.v
 coqc -R . ConLeche OpenTyping.v
+coqc -R . ConLeche IOGrade.v
+coqc -R . ConLeche IOSubstitution.v
 coqc -R . ConLeche HoleMono.v
 coqc -R . ConLeche TupleTower.v
 coqc -R . ConLeche IndexedCtor.v
@@ -121,6 +124,10 @@ coqc -R . ConLeche U4Slots.v
 coqc -R . ConLeche FieldInvariants.v
 coqc -R . ConLeche CtorWalkFacts.v
 coqc -R . ConLeche CtorReturn.v
+coqc -R . ConLeche FlatBlockAccess.v
+coqc -R . ConLeche CtorDataExtraction.v
+coqc -R . ConLeche InductiveValues.v
+coqc -R . ConLeche FlatBlockValues.v
 coqc -R . ConLeche Frontend.v
 coqc -R . ConLeche ScanTypes.v
 coqc -R . ConLeche Scan.v
@@ -155,6 +162,8 @@ coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotie
   ConLeche.Tuple ConLeche.Sigma ConLeche.TaggedSum ConLeche.GraphRec ConLeche.LevelCompareTests ConLeche.BlockPositivity ConLeche.BlockTail \
   ConLeche.AccessNested ConLeche.AccessGroups ConLeche.AccessParamGroup \
   ConLeche.BlockRecursorFacts ConLeche.FlatPosMono ConLeche.PlainRule ConLeche.IndexedCtorAccess ConLeche.HoleAcc \
+  ConLeche.IOSubstitution ConLeche.FlatBlockValues \
+  ConLeche.CoreRigid ConLeche.IOGrade ConLeche.CtorDataExtraction \
   ConLeche.CoreKnot ConLeche.HoleFitAcc ConLeche.BoundInvariant ConLeche.FlatTeleAcc ConLeche.FlatReading \
   ConLeche.QuotAfterDeclarations ConLeche.QuotIotaExecution ConLeche.FieldInvariants ConLeche.CtorWalkFacts ConLeche.CtorReturn ConLeche.NormalTeleAcc \
   ConLeche.NatAfterDeclarations ConLeche.NatIotaExecution ConLeche.IotaRunFacts ConLeche.FlatPosAcc \
