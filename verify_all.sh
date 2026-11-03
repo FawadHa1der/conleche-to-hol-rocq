@@ -17,7 +17,7 @@ echo "Module proof replay does not establish upstream fidelity."
 echo "Known open obligations are recorded in verification/STATUS.md."
 
 echo "=================================================================="
-echo "1/4: Auditing Repository for Unproved Obligations or Extra Axioms"
+echo "1/5: Auditing Repository for Unproved Obligations or Extra Axioms"
 echo "=================================================================="
 
 if grep -rnE '\b(Admitted|Axiom|Parameter)\b' "$ROOT_DIR/rocq/"*.v; then
@@ -36,21 +36,27 @@ fi
 
 echo ""
 echo "=================================================================="
-echo "2/4: Checking Existing Rocq Modules & Executable Test Suite"
+echo "2/5: Checking Rocq Foundations, Complete Frontend & Test Suite"
 echo "=================================================================="
 "$ROOT_DIR/rocq/verify.sh"
 
 echo ""
 echo "=================================================================="
-echo "3/4: Checking HOL Light Modules, Replacement Foundations & Tests"
+echo "3/5: Checking HOL Light Modules, Replacement Foundations & Tests"
 echo "=================================================================="
 "$ROOT_DIR/hol-light/verify.sh"
 
 echo ""
 echo "=================================================================="
-echo "4/4: Checking Existing ConAgua Abstract Machine & Tests"
+echo "4/5: Checking Existing ConAgua Abstract Machine & Tests"
 echo "=================================================================="
 "$ROOT_DIR/con-agua-hol-light/verify.sh"
+
+echo ""
+echo "=================================================================="
+echo "5/5: Checking Concrete x64 Components and Complete Upstream Artifact"
+echo "=================================================================="
+"$ROOT_DIR/verification/x64/verify.sh"
 
 echo ""
 echo "=================================================================="

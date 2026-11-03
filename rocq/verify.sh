@@ -54,16 +54,34 @@ echo "Compiling Rocq (Coq) port of ConLeche and executable test suite..."
 coqc -R . ConLeche Primitive.v
 coqc -R . ConLeche SetTheory.v
 coqc -R . ConLeche CoreBridge.v
+coqc -R . ConLeche Family.v
+coqc -R . ConLeche Tuple.v
+coqc -R . ConLeche Sigma.v
+coqc -R . ConLeche GraphRec.v
 coqc -R . ConLeche Omega.v
+coqc -R . ConLeche NatModel.v
+coqc -R . ConLeche TaggedSum.v
 coqc -R . ConLeche Quotient.v
 coqc -R . ConLeche Syntax.v
+coqc -R . ConLeche LevelCompare.v
+coqc -R . ConLeche LevelCompareTests.v
+coqc -R . ConLeche BasisSyntax.v
 coqc -R . ConLeche Denotes.v
 coqc -R . ConLeche Semantics.v
+coqc -R . ConLeche BuiltinInterpretation.v
 coqc -R . ConLeche Kernel.v
 coqc -R . ConLeche Frontend.v
+coqc -R . ConLeche ScanTypes.v
+coqc -R . ConLeche Scan.v
+coqc -R . ConLeche ExportC.v
+coqc -R . ConLeche ScanTests.v
 coqc -R . ConLeche MainTheorem.v
 coqc -R . ConLeche CoreMainTheorem.v
+coqc -R . ConLeche ExportCapstone.v
 coqc -R . ConLeche Tests.v
 
 echo "Running standalone kernel verifier coqchk..."
-coqchk -o -R . ConLeche ConLeche.Omega ConLeche.Quotient ConLeche.CoreMainTheorem ConLeche.Tests
+coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotient ConLeche.BasisSyntax \
+  ConLeche.Tuple ConLeche.Sigma ConLeche.TaggedSum ConLeche.GraphRec ConLeche.LevelCompareTests \
+  ConLeche.BuiltinInterpretation ConLeche.ScanTests ConLeche.ExportCapstone ConLeche.CoreMainTheorem ConLeche.Tests
+echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

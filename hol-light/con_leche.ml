@@ -361,6 +361,35 @@ let LEVEL_ISEQUIV_SOUND = prove
   MP_TAC (ISPECL [`phi:kname->num`; `v:klevel`] LEVEL_EVAL_SIMPLIFY) THEN
   ASM_SIMP_TAC[]);;
 
+(* Exact always-zero test used by the complete record reconstruction.
+   General semantic level comparison is a separate, option-valued algorithm. *)
+let LEVEL_MAX_ZERO = prove
+ (`!m n. MAX m n = 0 <=> m = 0 /\ n = 0`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[MAX] THEN COND_CASES_TAC THEN
+  ASM_MESON_TAC[LE_0; LE_ANTISYM]);;
+let LEVEL_IMAX_ZERO = prove
+ (`!m n. imax_nat m n = 0 <=> n = 0`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[imax_nat] THEN COND_CASES_TAC THEN
+  ASM_REWRITE_TAC[LEVEL_MAX_ZERO]);;
+let LEVEL_COMBINING_ZERO = prove
+ (`!u v. Level_combining u v = LZero <=> u = LZero /\ v = LZero`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[LEVEL_COMBINING] THEN REPEAT COND_CASES_TAC THEN
+  ASM_REWRITE_TAC[distinctness "klevel"]);;
+let LEVEL_SIMPLIFY_ZERO_IFF = prove
+ (`!u. Level_simplify u = LZero <=> Level_eval (\n:kname. 1) u = 0`,
+  MATCH_MP_TAC level_INDUCT THEN
+  REWRITE_TAC[LEVEL_SIMPLIFY; LEVEL_EVAL; distinctness "klevel"; NOT_SUC; ARITH_EQ] THEN
+  CONJ_TAC THENL
+  [SIMP_TAC[LEVEL_COMBINING_ZERO; LEVEL_MAX_ZERO];
+   REPEAT GEN_TAC THEN STRIP_TAC THEN COND_CASES_TAC THEN
+   ASM_REWRITE_TAC[distinctness "klevel"; LEVEL_IMAX_ZERO] THEN ASM_MESON_TAC[]]);;
+let LEVEL_ZERO_TEST_EXACT = prove
+ (`!u. Level_isEquiv u LZero <=> !phi. Level_eval phi u = 0`,
+  GEN_TAC THEN EQ_TAC THENL
+  [MESON_TAC[LEVEL_ISEQUIV_SOUND; LEVEL_EVAL];
+   DISCH_TAC THEN REWRITE_TAC[LEVEL_ISEQUIV; LEVEL_SIMPLIFY] THEN DISJ2_TAC THEN
+   REWRITE_TAC[LEVEL_SIMPLIFY_ZERO_IFF] THEN ASM_REWRITE_TAC[]]);;
+
 let LEVEL_ISEQUIVLIST_HEAD = new_recursive_definition list_RECURSION
   `(!u:klevel. !r. Level_isEquivList_head ([] : klevel list) u r <=> F) /\
    (!v vs u r.
@@ -4568,9 +4597,12 @@ let CHECKBASISKIND_PRESERVES = prove
    [REPEAT GEN_TAC THEN MATCH_MP_TAC EQCI_MODEL_PROPS THEN ASM_REWRITE_TAC[];
     REPEAT GEN_TAC THEN STRIP_TAC THEN MATCH_MP_TAC EQVAL_BETA THEN ASM_REWRITE_TAC[]];
    (* BasisNat *)
-   MATCH_MP_TAC EXTEND_ENVMODEL_SORTTYPE THEN
+   MATCH_MP_TAC EXTEND_ENVMODEL_GENERAL THEN
+   EXISTS_TAC `\(cval:kname->(kname->num)->V) (psi:kname->num). st_omega S` THEN
    ASM_REWRITE_TAC[natCI; ci_name; toConstantVal; cv_name; cv_type;
-                   const_value; is_sort_expr; NOT_ISRESERVED_NAT_QUOT];
+                   const_value; distinctness "option"; FALSE_EMPTY_EQ_DISTINCT;
+                   WellDenoted; interp] THEN
+   ASM_SIMP_TAC[ST_ISTY_TYPEU; ST_OMEGA_MEM_TYPEU; LEVEL_EVAL; NOT_SUC];
    (* BasisEmpty *)
    MATCH_MP_TAC EXTEND_ENVMODEL_GENERAL THEN
    EXISTS_TAC `\(cval:kname->(kname->num)->V) (psi:kname->num). st_empty S` THEN

@@ -18,6 +18,7 @@ From ConLeche Require Import Denotes.
 From ConLeche Require Import Semantics.
 From ConLeche Require Import Kernel.
 From ConLeche Require Import Frontend.
+From ConLeche Require Import CoreBridge Omega NatModel.
 
 Import ListNotations.
 
@@ -403,6 +404,13 @@ Proof.
   reflexivity.
 Qed.
 
+End MainTheorems.
+
+Section CoreMainTheorems.
+Context {V : Type} (C : P.Ops V) (M : P.Meta V) (H : P.Laws C).
+Let ST : SetTheory V := fromCore C M H.
+Local Existing Instance ST.
+
 (** ** 3. Single-Step and Multi-Step Declaration Model Preservation *)
 
 Theorem checkDecl_preserves : forall (fuel : nat) (mode : CheckMode)
@@ -449,7 +457,14 @@ Proof.
   - (* BasisNat *)
     destruct (Env_find env natName) eqn:Hfresh; [discriminate |].
     inversion Hchk; subst env'.
-    exact (extend_EnvModel_sortType env m natCI eq_refl Hfresh eq_refl eq_refl).
+    apply (extend_EnvModel_general env m natCI (fun _ => Ordinals.omega C M) Hfresh).
+    + intros _ _ _. reflexivity.
+    + intros phi rho. split; [exact I | split; [exact (IsTy_typeU 1) |]].
+      apply (@NatValues.omega_mem_typeU V C M H); discriminate.
+    + intros v Hv. discriminate.
+    + intro Heq. discriminate.
+    + intro Heq. discriminate.
+    + intro Heq. discriminate.
   - (* BasisEmpty *)
     destruct (Env_find env emptyName) eqn:Hfresh; [discriminate |].
     inversion Hchk; subst env'.
@@ -467,7 +482,7 @@ Proof.
     apply (extend_EnvModel_general env m falseCI (fun _ => empty) Hfresh).
     + intros _ _ _. reflexivity.
     + intros phi rho. split; [exact I | split; [exact (IsTy_typeU 0) |]].
-      simpl. apply empty_mem_univ.
+      exact (@empty_mem_univ V ST 0).
     + intros v Hv. discriminate.
     + intros _ _. reflexivity.
     + intro Heq. discriminate.
@@ -715,7 +730,7 @@ Proof.
                  all env n [] v HIn_all Hchk).
 Qed.
 
-End MainTheorems.
+End CoreMainTheorems.
 
 (** Verification that all main theorems are completely axiom-free
     ("Closed under the global context"): *)

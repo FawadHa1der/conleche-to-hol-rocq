@@ -149,7 +149,13 @@ let foundation_theorems = [
     "C_REGIME_AGREEMENT", Set_model_ops.C_REGIME_AGREEMENT;
     "C_LAMV_MEM", Set_model_ops.C_LAMV_MEM;
     "C_LAMV_ETA", Set_model_ops.C_LAMV_ETA
-];;
+]
+  @ Set_model_nat.nat_value_theorems
+  @ Set_model_quot.quot_value_theorems
+  @ Set_theory_family.family_theorems
+  @ Set_theory_sigma.sigma_theorems
+  @ Set_theory_tuple.tuple_theorems
+  @ Set_model_graphrec.graphrec_theorems;;
 let () =
   List.iter (fun (name,th) ->
     if hyp th <> [] then failwith ("Open hypotheses in " ^ name)) foundation_theorems;

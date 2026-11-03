@@ -10,16 +10,16 @@ Context {V : Type} (C : P.Ops V) (M : P.Meta V) (H : P.Laws C).
 
 Theorem model_exists_from_core : forall pins ds env,
   checkDecls ModeVerified pins ds = inr env -> inhabited (@Model V (fromCore C M H) env).
-Proof. exact (@model_exists V (fromCore C M H)). Qed.
+Proof. exact (@model_exists V C M H). Qed.
 
 Theorem no_proof_of_False_from_core : forall pins ds env c,
   checkDecls ModeVerified pins ds = inr env ->
   In c (env_consts env) -> cv_type (toConstantVal c) = EConst falseName [] -> False.
-Proof. exact (@no_proof_of_False_cached V (fromCore C M H)). Qed.
+Proof. exact (@no_proof_of_False_cached V C M H). Qed.
 
 Theorem no_False_declaration_from_core : forall chunks,
   jsonWithTheoremFalse chunks -> exists e, runPipeline chunks = inl e.
-Proof. exact (@no_False_declaration V (fromCore C M H)). Qed.
+Proof. exact (@no_False_declaration V C M H). Qed.
 
 End CoreCapstones.
 

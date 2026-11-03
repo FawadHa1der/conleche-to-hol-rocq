@@ -138,14 +138,15 @@ Proof.
 Qed.
 
 (** Combine computational acceptance with `model_exists` to prove `validDeclStream` has a set-theoretic `Model` *)
-Theorem test_validDeclStream_has_model {V : Type} `{ST : SetTheory V} :
+Theorem test_validDeclStream_has_model {V : Type}
+    (C : CoreBridge.P.Ops V) (M : CoreBridge.P.Meta V) (H : CoreBridge.P.Laws C) :
   exists env,
     checkDecls ModeVerified defaultPins validDeclStream = inr env /\
-    inhabited (Model env).
+    inhabited (@Model V (CoreBridge.fromCore C M H) env).
 Proof.
   destruct test_validDeclStream_accepted as [env Hchk].
   exists env. split; [exact Hchk |].
-  exact (model_exists defaultPins validDeclStream env Hchk).
+  exact (model_exists C M H defaultPins validDeclStream env Hchk).
 Qed.
 
 (** ** 6. End-to-End `False` Theorem Rejection Tests (Concrete & Universal) *)
@@ -167,10 +168,11 @@ Proof. vm_compute. reflexivity. Qed.
 (** Proof 2 (Universal Consistency Guarantee): For ANY proof index `v : nat`,
     `sampleFalseExportChunks v` matches `jsonWithTheoremFalse`, so under `SetTheory`
     it is guaranteed to be rejected with `inl e` by `no_False_declaration`. *)
-Theorem test_sampleFalseExport_rejected_for_all_proofs {V : Type} `{ST : SetTheory V} (v : nat) :
+Theorem test_sampleFalseExport_rejected_for_all_proofs {V : Type}
+    (C : CoreBridge.P.Ops V) (M : CoreBridge.P.Meta V) (H : CoreBridge.P.Laws C) (v : nat) :
   exists e, runPipeline (sampleFalseExportChunks v) = inl e.
 Proof.
-  apply (@no_False_declaration V ST).
+  apply (@no_False_declaration V C M H).
   unfold jsonWithTheoremFalse, sampleFalseExportChunks.
   exists [], [], [], [], [], 12, 34, 56, v, 90.
   repeat split; try exact I.

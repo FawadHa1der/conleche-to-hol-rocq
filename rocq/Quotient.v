@@ -162,7 +162,152 @@ Proof.
   eapply app_eq_of_quotClass_eq; eauto; symmetry; exact heq.
 Qed.
 
+(** The complete built-in value towers. The proof-valued operations
+    [Quot.ind] and [Quot.sound] are the point, as in upstream bval. *)
+Definition relSpace A := piV A (fun _ => piV A (fun _ => typeU 0)).
+Definition quotV u := lamV (typeU u) (fun A =>
+  lamV (relSpace A) (fun R => quotSet u A R)).
+Definition quotMkV u := lamV (typeU u) (fun A =>
+  lamV (relSpace A) (fun R => lamV A (fun a => quotClass u A R a))).
+Definition quotInvSpace A R f := piV A (fun a => piV A (fun b =>
+  piV (app (app R a) b) (fun _ => eqv (app f a) (app f b)))).
+Definition quotLiftV u v := lamV (typeU u) (fun A =>
+  lamV (relSpace A) (fun R => lamV (typeU v) (fun B =>
+    lamV (piV A (fun _ => B)) (fun f =>
+      lamV (quotInvSpace A R f) (fun _ => quotLiftR u A R f))))).
+Definition quotIndMotive u A R := piV (quotSet u A R) (fun _ => typeU 0).
+Definition quotIndMinor u A R motive := piV A (fun a => app motive (quotClass u A R a)).
+Definition quotIndV := P.pt C M.
+Definition quotSoundV := P.pt C M.
+
+Lemma quotV_app : forall u A R, A ∈ typeU u -> R ∈ relSpace A ->
+  app (app (quotV u) A) R = quotSet u A R.
+Proof.
+  intros u A R ha hr; unfold quotV.
+  rewrite (@app_lamV V ST _ _ _ ha), (@app_lamV V ST _ _ _ hr); reflexivity.
+Qed.
+Lemma quotMkV_app : forall u A R a, A ∈ typeU u -> R ∈ relSpace A -> a ∈ A ->
+  app (app (app (quotMkV u) A) R) a = quotClass u A R a.
+Proof.
+  intros u A R a hA hR ha; unfold quotMkV.
+  rewrite (@app_lamV V ST _ _ _ hA), (@app_lamV V ST _ _ _ hR),
+    (@app_lamV V ST _ _ _ ha); reflexivity.
+Qed.
+Lemma quotV_mem : forall u, quotV u ∈
+  piV (typeU u) (fun A => piV (relSpace A) (fun _ => typeU u)).
+Proof.
+  intro u; unfold quotV.
+  apply (@lamV_mem V ST); [intros A ha|intros; apply IsTy_piV].
+  apply (@lamV_mem V ST); [intros R hr|intros; apply IsTy_typeU].
+  apply quotSet_mem_typeU; exact ha.
+Qed.
+Lemma quotMkV_mem : forall u, quotMkV u ∈
+  piV (typeU u) (fun A => piV (relSpace A) (fun R => piV A (fun _ => quotSet u A R))).
+Proof.
+  intro u; unfold quotMkV.
+  apply (@lamV_mem V ST); [intros A ha|intros; apply IsTy_piV].
+  apply (@lamV_mem V ST); [intros R hr|intros; apply IsTy_piV].
+  apply (@lamV_mem V ST).
+  - intros a h; apply quotClass_mem; exact h.
+  - intros; apply (@IsTy_of_mem_typeU V ST u); apply quotSet_mem_typeU; exact ha.
+Qed.
+Lemma quotInv_of_mem : forall A R f h, h ∈ quotInvSpace A R f -> Invariant A R f.
+Proof.
+  intros A R f h hh a b ha hb [w hw].
+  pose proof (@app_mem_piV V ST A h a
+    (fun a => piV A (fun b => piV (app (app R a) b)
+      (fun _ => eqv (app f a) (app f b)))) hh ha) as h1.
+  pose proof (@app_mem_piV V ST A (app h a) b
+    (fun b => piV (app (app R a) b) (fun _ => eqv (app f a) (app f b))) h1 hb) as h2.
+  pose proof (@app_mem_piV V ST (app (app R a) b) (app (app h a) b) w
+    (fun _ => eqv (app f a) (app f b)) h2 hw) as h3.
+  exact (@eq_of_mem_eqv V ST _ _ _ h3).
+Qed.
+Lemma quotLiftV_app : forall u v A R B f h,
+  A ∈ typeU u -> R ∈ relSpace A -> B ∈ typeU v ->
+  f ∈ piV A (fun _ => B) -> h ∈ quotInvSpace A R f ->
+  app (app (app (app (app (quotLiftV u v) A) R) B) f) h = quotLiftR u A R f.
+Proof.
+  intros u v A R B f h hA hR hB hf hh; unfold quotLiftV.
+  rewrite (@app_lamV V ST _ _ _ hA), (@app_lamV V ST _ _ _ hR),
+    (@app_lamV V ST _ _ _ hB), (@app_lamV V ST _ _ _ hf),
+    (@app_lamV V ST _ _ _ hh); reflexivity.
+Qed.
+Lemma quotLiftV_mem : forall u v, quotLiftV u v ∈
+  piV (typeU u) (fun A => piV (relSpace A) (fun R =>
+    piV (typeU v) (fun B => piV (piV A (fun _ => B)) (fun f =>
+      piV (quotInvSpace A R f) (fun _ => piV (quotSet u A R) (fun _ => B)))))).
+Proof.
+  intros u v; unfold quotLiftV.
+  apply (@lamV_mem V ST); [intros A hA|intros; apply IsTy_piV].
+  apply (@lamV_mem V ST); [intros R hR|intros; apply IsTy_piV].
+  apply (@lamV_mem V ST); [intros B hB|intros; apply IsTy_piV].
+  apply (@lamV_mem V ST); [intros f hf|intros; apply IsTy_piV].
+  apply (@lamV_mem V ST); [intros h hh|intros; apply IsTy_piV].
+  apply quotLiftR_mem; [exact hf|exact (@IsTy_of_mem_typeU V ST v B hB)].
+Qed.
+Lemma quotLiftV_beta : forall u v A R B f h a,
+  A ∈ typeU u -> R ∈ relSpace A -> B ∈ typeU v ->
+  f ∈ piV A (fun _ => B) -> h ∈ quotInvSpace A R f -> a ∈ A ->
+  app (app (app (app (app (app (quotLiftV u v) A) R) B) f) h)
+    (app (app (app (quotMkV u) A) R) a) = app f a.
+Proof.
+  intros u v A R B f h a hA hR hB hf hh ha.
+  rewrite (@quotLiftV_app u v A R B f h hA hR hB hf hh),
+    (@quotMkV_app u A R a hA hR ha).
+  apply quotLiftR_beta; auto. exact (@quotInv_of_mem A R f h hh).
+Qed.
+
+Lemma pt_mem_piV : forall A B,
+  (forall a, a ∈ A -> P.pt C M ∈ B a) ->
+  (forall a, a ∈ A -> IsTy (B a)) -> P.pt C M ∈ piV A B.
+Proof.
+  intros A B hp ht.
+  pose proof (@lamV_mem V ST A (fun _ => P.pt C M) B hp ht) as hm.
+  rewrite (@lamV_eq_pt V ST A (fun _ => P.pt C M) ltac:(intros; reflexivity)) in hm.
+  exact hm.
+Qed.
+Lemma quotIndV_mem : forall u, quotIndV ∈
+  piV (typeU u) (fun A => piV (relSpace A) (fun R =>
+    piV (quotIndMotive u A R) (fun motive =>
+      piV (quotIndMinor u A R motive) (fun _ =>
+        piV (quotSet u A R) (fun q => app motive q))))).
+Proof.
+  intro u; unfold quotIndV.
+  apply pt_mem_piV; [intros A hA|intros; apply IsTy_piV].
+  apply pt_mem_piV; [intros R hR|intros; apply IsTy_piV].
+  apply pt_mem_piV; [intros motive hm|intros; apply IsTy_piV].
+  apply pt_mem_piV; [intros mk hmk|intros; apply IsTy_piV].
+  apply pt_mem_piV.
+  - intros q hq.
+    pose proof (@app_mem_piV V ST (quotSet u A R) motive q (fun _ => typeU 0) hm hq) as hprop.
+    destruct (@quotClass_surj u A R q hq) as [a [ha ->]].
+    pose proof (@app_mem_piV V ST A mk a (fun a => app motive (quotClass u A R a)) hmk ha) as hv.
+    pose proof (@eq_pt_of_mem_univ_zero V ST _ _ hprop hv) as heq.
+    rewrite heq in hv; exact hv.
+  - intros q hq. apply (@IsTy_of_mem_typeU V ST 0).
+    exact (@app_mem_piV V ST (quotSet u A R) motive q (fun _ => typeU 0) hm hq).
+Qed.
+Lemma quotSoundV_mem : forall u, quotSoundV ∈
+  piV (typeU u) (fun A => piV (relSpace A) (fun R =>
+    piV A (fun a => piV A (fun b => piV (app (app R a) b)
+      (fun _ => eqv (quotClass u A R a) (quotClass u A R b)))))).
+Proof.
+  intro u; unfold quotSoundV.
+  apply pt_mem_piV; [intros A hA|intros; apply IsTy_piV].
+  apply pt_mem_piV; [intros R hR|intros; apply IsTy_piV].
+  apply pt_mem_piV; [intros a ha|intros; apply IsTy_piV].
+  apply pt_mem_piV; [intros b hb|intros; apply IsTy_piV].
+  apply pt_mem_piV.
+  - intros w hw. rewrite (@quotSound u A R a b w ha hb hw).
+    exact (@pt_mem_eqv_refl V ST _).
+  - intros; left; apply (@eqv_mem_univ_zero V ST).
+Qed.
+
 End Derived.
 End Quotients.
 Print Assumptions Quotients.quotSet_mem_typeU.
 Print Assumptions Quotients.quotLiftR_beta.
+Print Assumptions Quotients.quotLiftV_beta.
+Print Assumptions Quotients.quotIndV_mem.
+Print Assumptions Quotients.quotSoundV_mem.

@@ -673,15 +673,24 @@ Inductive BasisKind : Type :=
   | BasisFalse
   | BasisQuot.
 
-Record IndCaps : Type := mkIndCaps {
+Record IndCaps : Type := mkIndCapsAll {
   caps_eta : bool;
   caps_etaCtor : Name;
   caps_etaParams : nat;
   caps_etaFields : nat;
   caps_unitlike : bool;
   caps_unitParams : nat;
-  caps_ruleK : bool
+  caps_ruleK : bool;
+  (** [None] is upstream PropWhen.never; [Some ps] is ifAllZero ps. *)
+  caps_sortZ : option (list Name);
+  caps_all : list Name;
+  caps_nparams : nat;
+  caps_ctors : list Name
 }.
+
+(** Compatibility constructor for existing records with upstream defaults. *)
+Definition mkIndCaps eta etaCtor etaParams etaFields unitlike unitParams ruleK :=
+  mkIndCapsAll eta etaCtor etaParams etaFields unitlike unitParams ruleK (Some []) [] 0 [].
 
 Record ProjEntry : Type := mkProjEntry {
   pe_structName : Name;

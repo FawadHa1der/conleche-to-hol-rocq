@@ -1,10 +1,10 @@
 {
-  "recorded_utc": "2026-11-03T16:10:53.997926+00:00",
+  "recorded_utc": "2026-11-03T17:00:50.681675+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
-    "closed_foundation_theorems": 146,
-    "closed_interface_theorems": 72,
+    "closed_foundation_theorems": 283,
+    "closed_interface_theorems": 73,
     "global_axioms": [
       "ETA_AX",
       "SELECT_AX",
@@ -21,7 +21,7 @@
       "classical decision and selection on V"
     ],
     "kernel_check": "coqchk -o",
-    "omega_and_quotient_modules": "checked; declaration installation incomplete"
+    "omega_and_quotient_modules": "Nat type former connected; complete Nat/Quot value towers checked; full block installation incomplete"
   },
   "full_replay": {
     "command": "HOLLIGHT_DIR=/usr/share/hol-light ./verify_all.sh",
@@ -29,7 +29,8 @@
     "module_replay": "passed",
     "fidelity_gate": "failed as intended: unresolved obligations",
     "log": "logs/verify-connected-all.log",
-    "note": "This full replay precedes the reporting and closed-hypothesis audit changes in con_agua.ml. The final ConAgua replay below includes those changes."
+    "note": "This full replay precedes the reporting and closed-hypothesis audit changes in con_agua.ml. The final ConAgua replay below includes those changes.",
+    "checkpoint": "4b73390; does not include subsequent frontend/value/x64 work"
   },
   "final_conagua_replay": {
     "command": "HOLLIGHT_DIR=/usr/share/hol-light ./con-agua-hol-light/verify.sh",
@@ -45,7 +46,8 @@
     "scope": "original immutable sources, not the repaired working tree"
   },
   "remaining_work": "STATUS.md",
-  "source_sha256": {
+  "previous_checkpoint": "4b73390",
+  "previous_source_sha256": {
     "UPSTREAM.lock.json": "318c0291965398ab20f27dbb1886cd74955d95f683640cdda3c1badcf2922b0c",
     "audit/run-findings.sh": "1e568a24a50bc4af29a05231f285a4877329576eaac83f4380dbac5fa20ae1d2",
     "con-agua-hol-light/con_agua.ml": "7d163b038dfcfe777e50243c4f190ce97c603482262181f74ea93060edafc72f",
@@ -79,5 +81,74 @@
     "rocq/Tests.v": "32ae4c1c4130bd31c1ed2cde4addc5bebbbf78d6d040129254435b14b13e00ae",
     "rocq/verify.sh": "460119fe89abe009ae8bc6926217df04609b38c8227753f4c0424c10a964a4e2",
     "verify_all.sh": "39c0fbee56e804c5d28afbda9991fb8a5d29d4f5de7b59b4b1cf54a75e47f28a"
+  },
+  "latest_checks": {
+    "rocq": {
+      "command": "./rocq/verify.sh",
+      "exit_code": 0,
+      "log": "logs/rocq-values-frontend.log",
+      "scope": "full configured Rocq frontend, foundations, current checker, raw Nat/Quot syntax, Nat signature interpretation; coqchk no global axioms/unsafe features"
+    },
+    "hol": {
+      "command": "HOLLIGHT_DIR=/usr/share/hol-light ./hol-light/verify.sh",
+      "exit_code": 0,
+      "log": "logs/hol-zero-test.log",
+      "scope": "283 closed foundation/value/family/sigma/tuple/graph-recursion lemmas, 73 interface lemmas, connected Nat model, exact zero-sort test, current checker and regressions"
+    },
+    "aggregate": {
+      "status": "new five-phase aggregate not yet replayed",
+      "scope": "concrete x64 parsing/ABI/compiler components added; full machine refinement remains incomplete"
+    }
+  },
+  "latest_source_sha256": {
+    ".gitignore": "3825cfb3882e456a024b27ef8b7ae3db89a92ee9a13c1acaa6f24dbb42c3b810",
+    "rocq/verify.sh": "3a9152434666ebb7d4fe07a61af802879a142433b660eddb44c6f108bb22ccf5",
+    "rocq/_CoqProject": "26ff2366557a7e3cc071802a16a5aa6e68eb206f1adf64042bc1d931baed736b",
+    "hol-light/build_foundation.sh": "e5243ecd343c6bfec2736918a9c5a7112302cc3e21e96c2b4a2dd22ef595acdd",
+    "hol-light/verify.sh": "864b374383feb1d759fb7f9bb281b165e2473221abc7751e864a5c64a03d7269",
+    "hol-light/core_audit.ml": "ff48110179e5731ae4a56aaac6aca230e27392e08b39463342a40e8dca1ea925",
+    "hol-light/checker_foundation.ml": "c0cfb698dc1013cede9436c7c0952bb537fbf3e0408b31b572d2740deb36e760",
+    "hol-light/con_leche.ml": "0b1b8fc02d3390aa91ff1d849a2b2632bd7f8a66ed93ed8d503ee136e882f272",
+    "hol-light/tests.ml": "052fd194a2d2038504d87b21a1c520b4c3e85de76b72416b32431b7859ab8801",
+    "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
+    "rocq/SetTheory.v": "d05631b783be53c3912874b2b6ddd7b2610e7a8474688f4d92d15ecde58c4723",
+    "rocq/CoreBridge.v": "883292978de8c17a3e94912cd466fdca549d7c3fdaa2426bce25af670d59bf2a",
+    "rocq/Family.v": "1f266dab2eb3279322a5a23fbc2d705cb45802b472cf645d0b54202520d26bbf",
+    "rocq/Tuple.v": "7720cf858ac2cc0e53b6ed7568f607bf55e185fa4c3014e9dc9c3fcefb21a29c",
+    "rocq/Sigma.v": "dbae31680f261cb66b71d05726553c7c5e8e19338b1b4a7fbcaa084c56e89aed",
+    "rocq/GraphRec.v": "02f00bed44375ed0e72f206b5603a2984b6187e3273c3675fc5f53f58b7f65c7",
+    "rocq/Omega.v": "4a26b29b3d7f194b1a8a61dd0f235871b7bf439c53f543d7e1fa8e1051072687",
+    "rocq/NatModel.v": "51e7ace66cd0a8692a443264b309c8153c9749a8a4309d1b56aff1f92cf70812",
+    "rocq/TaggedSum.v": "b973796a9d704927ee3c0ae74830e77a34eb354f3bf8522365894601ca4fc361",
+    "rocq/Quotient.v": "f2193c417f62d9e6e386ac8a0735842c74702975c975f048b1841ffc6d416ec2",
+    "rocq/Syntax.v": "d2957b4c489f85f3ce5edbe5933c5519c95244df0cc3dccf31609f3afef36e7f",
+    "rocq/LevelCompare.v": "1559e3dba472f62f8e2ac53c66ddf3d086bec41fc7995527457fd339e9f99b2c",
+    "rocq/LevelCompareTests.v": "674d25b1a18086627ffe23adcbbea7e12c8c315c002e238dd695ea338f0ca788",
+    "rocq/BasisSyntax.v": "0dbcb6ced9996111af373b982c53d634faf312da8c11a749208f6830b4490344",
+    "rocq/Denotes.v": "acfa1da90d9fbf5efd46768a7db553d1a21d01ec607cce7622708c239b08d4c1",
+    "rocq/Semantics.v": "c8f826702f6a3820d64a1acdc886ce5292bd477a6d3c900ddb8d5bcd78e76cb8",
+    "rocq/BuiltinInterpretation.v": "1b0a4ed33a7276fb18da1679081f251e052ec8ff218ce6f77ac385bc3c671bd3",
+    "rocq/Kernel.v": "02c04b42fe64665c2ff51b8f4693ec915ba9c60b54d4ebe69d23579302d2eb65",
+    "rocq/Frontend.v": "1a7ef3cea47570215ac96cb8477cd8577e3ab928b1d7cb64592344bffae9b52f",
+    "rocq/ScanTypes.v": "3e0780b029b04c303c96d4fe2c39ef576a32e22d8cd8227451f50ab06b530874",
+    "rocq/Scan.v": "fa47203ea0e14829b7d15e473b0ebf40523d6149065b1fc4bdc2e10c75c803ff",
+    "rocq/ExportC.v": "394d1d0898a27f07bfcc89627e5c85b7f0833c01e962ddf69dce208c80d2ea0a",
+    "rocq/ScanTests.v": "a7ac1594f7b22287c576ab27a3910ef69b2667e7ef1bc27e41c2a33d5b27c300",
+    "rocq/MainTheorem.v": "f00b452ea68b33ad102b28a95d73d1929222a29e6d8adb48082d152fd95f962d",
+    "rocq/CoreMainTheorem.v": "721fdbc20154d4d62134cf132a6fabdf267aecc634f65b9ceee87b39405ccd83",
+    "rocq/ExportCapstone.v": "74f5e046c088aa1682dafbfcda949b8f1a074f1077795b7ea25785dcdcf2831d",
+    "rocq/Tests.v": "ffff341e5d24c7b727833a5a40fef81646218c4b5b4cf79fd75c50c56e56fd71",
+    "hol-light/set_theory_core.ml": "1aa9f73719c3667ad49aa0f54cf2169c6245849519dd91ef532e1e1313808dd2",
+    "hol-light/set_theory_universe.ml": "f01ad7129e769d567444bf77429865d7509f198fe694339f9ba770741c33ae44",
+    "hol-light/set_theory_types.ml": "6b2fd724b149a0ce4f798b0084bcb80dfed52ac89512ab7a49732d1469e5b3da",
+    "hol-light/set_theory_omega.ml": "1f5079b6093c9059a299d3dd501717923c214a2a006f371582d3d8f1930dd97a",
+    "hol-light/set_model_ops.ml": "821139cb8912e337d60184ae6e9a45dc20afa6effdc4c2b520914c7bdf1afa49",
+    "hol-light/set_theory_quotient.ml": "1a0815e501c4ece30e379f8b47c850f4bc07b2fb82174d7dda5631caca6ec2c9",
+    "hol-light/set_model_nat.ml": "8df08191a79b4c9dad3ba9f3da7a1cfde064afdb83f33fbab232d917830ab6c7",
+    "hol-light/set_model_quot.ml": "702c66b1b823e49419623d20abc225bb82142be45fb3a129bfdbf8626bf27768",
+    "hol-light/set_theory_family.ml": "9f0849b0dd2a9c0291e864863beafe64dbe8a33bcf472f7703cf470bcd74958a",
+    "hol-light/set_theory_sigma.ml": "a7b9698302e8ec80b348066e942bc358543317c57117344c2d4540ec1cd7ada0",
+    "hol-light/set_theory_tuple.ml": "c94bda5388ab5407b59b880bde17a099710d27f97e3996ff7f628ac5e5c31fd0",
+    "hol-light/set_model_graphrec.ml": "66d4765bbbeeceb6b367cae0766fa519ca14248906b5ac5c5ea1d3565a9a343d"
   }
 }

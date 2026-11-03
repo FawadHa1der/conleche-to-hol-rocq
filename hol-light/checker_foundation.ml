@@ -107,6 +107,12 @@ let ST_FROM_CORE = prove
  (`!C:V set_core. SetTheoryCore C ==> SetTheory (ST_ops C)`,
   REWRITE_TAC[SET_THEORY; st_core]);;
 
+let st_omega = new_definition `st_omega S = c_omega (st_core S)`;;
+let ST_OMEGA_MEM_TYPEU = prove
+ (`!S n. SetTheory S /\ ~(n = 0) ==> st_mem S (st_omega S) (st_typeU S n)`,
+  REWRITE_TAC[SET_THEORY; st_mem; st_omega; st_typeU; st_univ] THEN
+  MESON_TAC[Set_model_nat.C_OMEGA_MEM_TYU]);;
+
 let () = Printf.printf "[CHECKER FOUNDATION] ST_OPAIR_CORE\n%!";;
 let ST_OPAIR_CORE = prove
  (`!S a b. st_opair S a b = c_kpair (st_core S) a b`,
@@ -717,6 +723,7 @@ let checker_foundation_theorems = [
   "SET_THEORY_EXISTS_IFF_CORE", SET_THEORY_EXISTS_IFF_CORE;
   "ST_PT_INHABITED", ST_PT_INHABITED;
   "ST_TYPEU_NOT_TRANSITIVE", ST_TYPEU_NOT_TRANSITIVE
+  ;"ST_OMEGA_MEM_TYPEU", ST_OMEGA_MEM_TYPEU
 ];;
 let () =
   List.iter (fun (name,th) -> if hyp th <> [] then failwith ("Open hypotheses in " ^ name))
