@@ -59,3 +59,38 @@ Example quot_existing_lift_rejected :
   checkDecl 100 ModeVerified (B.addConstant B.quotLiftStored eqPinnedEnv) (DeclBasis BasisQuot) =
     inl (ErrAlreadyDeclared quotLiftName).
 Proof. vm_compute; reflexivity. Qed.
+
+Example eq_installs_complete_block :
+  checkDecl 100 ModeVerified Env_empty (DeclBasis BasisEq) = inr (B.eqInstalledEnv Env_empty).
+Proof. reflexivity. Qed.
+Example eq_cached_installs_same_block :
+  installDeclStep ModeVerified Env_empty (DeclBasis BasisEq) = inr (B.eqInstalledEnv Env_empty, PCNone).
+Proof. reflexivity. Qed.
+Example eq_stored_rule_bits :
+  match Env_find (B.eqInstalledEnv Env_empty) eqRecName with
+  | Some (CIRec _ mi rp [rl]) => mi = 5 /\ rp = 4 /\ rr_ctorParams rl = 2 /\ rr_k rl = true
+  | _ => False end.
+Proof. repeat split; reflexivity. Qed.
+Example eq_existing_refl_rejected :
+  checkDecl 100 ModeVerified (B.addConstant B.eqReflRaw Env_empty) (DeclBasis BasisEq) =
+    inl (ErrAlreadyDeclared eqReflName).
+Proof. reflexivity. Qed.
+Example eq_recursor_signature_typechecks :
+  checkClosedType 150 (B.eqInstalledEnv Env_empty) (cv_type (toConstantVal B.eqRecStored)) = true.
+Proof. vm_compute; reflexivity. Qed.
+
+Example false_installs_eliminator :
+  checkDecl 100 ModeVerified Env_empty (DeclBasis BasisFalse) = inr (B.falseInstalledEnv Env_empty).
+Proof. reflexivity. Qed.
+Example empty_installs_eliminator :
+  installDeclStep ModeVerified Env_empty (DeclBasis BasisEmpty) = inr (B.emptyInstalledEnv Env_empty, PCNone).
+Proof. reflexivity. Qed.
+Example false_existing_recursor_rejected :
+  checkDecl 100 ModeVerified (B.addConstant B.falseRecRaw Env_empty) (DeclBasis BasisFalse) =
+    inl (ErrAlreadyDeclared falseRecName).
+Proof. reflexivity. Qed.
+Example full_prelude_installs_all_sixteen_constants :
+  match checkDecls ModeVerified (mkNatOpPinSet 0 (ESort LZero) (ESort LZero)) builtinPreludeDecls with
+  | inr env => length (env_consts env) = 16
+  | inl _ => False end.
+Proof. vm_compute; reflexivity. Qed.

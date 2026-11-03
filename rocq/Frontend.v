@@ -586,11 +586,9 @@ Inductive KernelError : Type :=
 Definition defaultCaps : IndCaps :=
   mkIndCaps false NAnon 0 0 false 0 false.
 
-Definition falseCI : ConstantInfo :=
-  CIInd (mkConstantVal falseName [] (ESort LZero)) defaultCaps.
+Definition falseCI : ConstantInfo := BasisSyntax.falseRaw.
 
-Definition emptyCI : ConstantInfo :=
-  CIInd (mkConstantVal emptyName [] (ESort (LSucc LZero))) defaultCaps.
+Definition emptyCI : ConstantInfo := BasisSyntax.emptyRaw.
 
 Definition eqType : Expr :=
   EForall (ESort (LParam uParamName))
@@ -727,17 +725,33 @@ Definition checkDecl (fuel : nat) (mode : CheckMode) (env : Env) (d : Declaratio
     | DeclBasis BasisFalse =>
       match Env_find env falseName with
       | Some _ => inl (ErrAlreadyDeclared falseName)
-      | None => inr (mkEnv (falseCI :: env_consts env) (env_tables env))
+      | None =>
+        match Env_find env falseRecName with
+        | Some _ => inl (ErrAlreadyDeclared falseRecName)
+        | None => inr (BasisSyntax.falseInstalledEnv env)
+        end
       end
     | DeclBasis BasisEmpty =>
       match Env_find env emptyName with
       | Some _ => inl (ErrAlreadyDeclared emptyName)
-      | None => inr (mkEnv (emptyCI :: env_consts env) (env_tables env))
+      | None =>
+        match Env_find env emptyRecName with
+        | Some _ => inl (ErrAlreadyDeclared emptyRecName)
+        | None => inr (BasisSyntax.emptyInstalledEnv env)
+        end
       end
     | DeclBasis BasisEq =>
       match Env_find env eqName with
       | Some _ => inl (ErrAlreadyDeclared eqName)
-      | None => inr (mkEnv (eqCI :: env_consts env) (env_tables env))
+      | None =>
+        match Env_find env eqReflName with
+        | Some _ => inl (ErrAlreadyDeclared eqReflName)
+        | None =>
+          match Env_find env eqRecName with
+          | Some _ => inl (ErrAlreadyDeclared eqRecName)
+          | None => inr (BasisSyntax.eqInstalledEnv env)
+          end
+        end
       end
     | DeclBasis BasisNat =>
       match Env_find env natName with
@@ -914,17 +928,33 @@ Definition installDeclStep (mode : CheckMode) (env : Env) (d : Declaration) :
     | DeclBasis BasisFalse =>
       match Env_find env falseName with
       | Some _ => inl (ErrAlreadyDeclared falseName)
-      | None => inr (mkEnv (falseCI :: env_consts env) (env_tables env), PCNone)
+      | None =>
+        match Env_find env falseRecName with
+        | Some _ => inl (ErrAlreadyDeclared falseRecName)
+        | None => inr (BasisSyntax.falseInstalledEnv env, PCNone)
+        end
       end
     | DeclBasis BasisEmpty =>
       match Env_find env emptyName with
       | Some _ => inl (ErrAlreadyDeclared emptyName)
-      | None => inr (mkEnv (emptyCI :: env_consts env) (env_tables env), PCNone)
+      | None =>
+        match Env_find env emptyRecName with
+        | Some _ => inl (ErrAlreadyDeclared emptyRecName)
+        | None => inr (BasisSyntax.emptyInstalledEnv env, PCNone)
+        end
       end
     | DeclBasis BasisEq =>
       match Env_find env eqName with
       | Some _ => inl (ErrAlreadyDeclared eqName)
-      | None => inr (mkEnv (eqCI :: env_consts env) (env_tables env), PCNone)
+      | None =>
+        match Env_find env eqReflName with
+        | Some _ => inl (ErrAlreadyDeclared eqReflName)
+        | None =>
+          match Env_find env eqRecName with
+          | Some _ => inl (ErrAlreadyDeclared eqRecName)
+          | None => inr (BasisSyntax.eqInstalledEnv env, PCNone)
+          end
+        end
       end
     | DeclBasis BasisNat =>
       match Env_find env natName with
@@ -1235,6 +1265,8 @@ Proof.
           [reflexivity | discriminate].
       - (* BasisEq *)
         destruct (Env_find env eqName); [discriminate |].
+        destruct (Env_find env eqReflName); [discriminate |].
+        destruct (Env_find env eqRecName); [discriminate |].
         inversion Hstep; subst. reflexivity.
       - (* BasisNat *)
         destruct (Env_find env natName); [discriminate |].
@@ -1244,9 +1276,11 @@ Proof.
         inversion Hstep; subst. reflexivity.
       - (* BasisEmpty *)
         destruct (Env_find env emptyName); [discriminate |].
+        destruct (Env_find env emptyRecName); [discriminate |].
         inversion Hstep; subst. reflexivity.
       - (* BasisFalse *)
         destruct (Env_find env falseName); [discriminate |].
+        destruct (Env_find env falseRecName); [discriminate |].
         inversion Hstep; subst. reflexivity.
       - (* BasisQuot *)
         destruct (Env_find env eqName) as [eqPin|]; [|discriminate].
@@ -1340,16 +1374,20 @@ Proof.
     destruct (Env_find env (cv_name cv)); [discriminate |].
     inversion Hstep; subst; simpl; right; exact HIn.
   - destruct (Env_find env eqName); [discriminate |].
-    inversion Hstep; subst; simpl; right; exact HIn.
+    destruct (Env_find env eqReflName); [discriminate |].
+    destruct (Env_find env eqRecName); [discriminate |].
+    inversion Hstep; subst; simpl; right; right; right; exact HIn.
   - destruct (Env_find env natName); [discriminate |].
     destruct (Env_find env natZeroName); [discriminate |].
     destruct (Env_find env natSuccName); [discriminate |].
     destruct (Env_find env natRecName); [discriminate |].
     inversion Hstep; subst; simpl; right; right; right; right; exact HIn.
   - destruct (Env_find env emptyName); [discriminate |].
-    inversion Hstep; subst; simpl; right; exact HIn.
+    destruct (Env_find env emptyRecName); [discriminate |].
+    inversion Hstep; subst; simpl; right; right; exact HIn.
   - destruct (Env_find env falseName); [discriminate |].
-    inversion Hstep; subst; simpl; right; exact HIn.
+    destruct (Env_find env falseRecName); [discriminate |].
+    inversion Hstep; subst; simpl; right; right; exact HIn.
   - destruct (Env_find env eqName) as [eqPin|]; [|discriminate].
     destruct (ci_eq_dec eqPin eqCI); [|discriminate].
     destruct (Env_find env quotName); [discriminate |].

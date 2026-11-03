@@ -21,7 +21,7 @@ Record BlockShape := mkBlockShape {
   bs_large : bool; bs_isProp : bool
 }.
 Record BlockParts := mkBlockParts { toBlockShape : BlockShape }.
-Definition defaultCV := mkConstantVal NAnon [] (ESort LZero).
+Definition defaultCV := mkConstantVal NAnon [] (EBVar 0).
 Definition defaultMember := mkMemberShape defaultCV 0 [].
 Definition defaultRec := mkRecShape defaultCV 0 0 0 [].
 Fixpoint numCtorsOf (ms : list MemberShape) :=

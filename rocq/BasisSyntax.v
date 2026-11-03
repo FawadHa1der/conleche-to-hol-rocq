@@ -18,9 +18,41 @@ Definition sortDatum l := match UniverseCompare.zeronessOf l with
   | UniverseCompare.Never => None | UniverseCompare.IfAllZero ns => Some ns end.
 Definition defaultCaps := mkIndCaps false NAnon 0 0 false 0 false.
 
+Definition falseRaw := CIInd (mkConstantVal falseName [] prop)
+  (mkIndCapsAll false NAnon 0 0 false 0 false (Some []) [falseName] 0 []).
+Definition emptyRaw := CIInd (mkConstantVal emptyName [] type1)
+  (mkIndCapsAll false NAnon 0 0 false 0 false (sortDatum (LSucc LZero)) [emptyName] 0 []).
+Definition zeroRecRaw carrier recursor := CIRec (mkConstantVal recursor [uParamName]
+  (EForall (EForall (EConst carrier []) (ESort u))
+    (EForall (EConst carrier []) (EApp (EBVar 1) (EBVar 0))))) 1 1 [].
+Definition falseRecRaw := zeroRecRaw falseName falseRecName.
+Definition emptyRecRaw := zeroRecRaw emptyName emptyRecName.
+Definition falseBasis := [falseRaw;falseRecRaw].
+Definition emptyBasis := [emptyRaw;emptyRecRaw].
+
 Definition eqRaw := CIInd (mkConstantVal eqName [uParamName]
   (EForall (ESort u) (EForall (EBVar 0) (EForall (EBVar 1) prop))))
   (mkIndCapsAll false NAnon 0 0 false 0 true (Some []) [eqName] 2 [eqReflName]).
+
+Definition u1Name := NStr NAnon [117;95;49].
+Definition u1 := LParam u1Name.
+Definition eqReflRaw := CICtor (mkConstantVal eqReflName [uParamName]
+  (EForall (ESort u) (EForall (EBVar 0)
+    (ap3 (EConst eqName [u]) (EBVar 1) (EBVar 0) (EBVar 0))))) 2 0.
+Definition eqRecMotive := EForall (EBVar 1)
+  (EForall (ap3 (EConst eqName [u]) (EBVar 2) (EBVar 1) (EBVar 0)) (ESort u1)).
+Definition eqRecMinor := ap2 (EBVar 0) (EBVar 1)
+  (ap2 (EConst eqReflName [u]) (EBVar 2) (EBVar 1)).
+Definition eqRecRaw := CIRec (mkConstantVal eqRecName [u1Name;uParamName]
+  (EForall (ESort u) (EForall (EBVar 0) (EForall eqRecMotive (EForall eqRecMinor
+    (EForall (EBVar 3) (EForall (ap3 (EConst eqName [u]) (EBVar 4) (EBVar 3) (EBVar 0))
+      (ap2 (EBVar 3) (EBVar 1) (EBVar 0))))))))) 5 4
+  [rule eqReflName 0 (ELam (ESort u) (ELam (EBVar 0) (ELam eqRecMotive (ELam eqRecMinor (EBVar 0)))))].
+Definition eqRecStored := match eqRecRaw with
+  | CIRec cv mi rp [r] => CIRec cv mi rp
+      [mkRecRule (rr_ctor r) (rr_nfields r) 2 FirePlain (rr_rhs r) true false]
+  | other => other end.
+Definition eqBasis := [eqRaw;eqReflRaw;eqRecRaw].
 
 Definition natRaw := CIInd (mkConstantVal natName [] type1)
   (mkIndCapsAll false NAnon 0 0 false 0 false (sortDatum (LSucc LZero))
@@ -45,6 +77,13 @@ Definition natRecRaw := CIRec
           (ap4 (EConst natRecName [u]) (EBVar 3) (EBVar 2) (EBVar 1) (EBVar 0)))))))].
 Definition natBasis := [natRaw;natZeroRaw;natSuccRaw;natRecRaw].
 Definition addConstant ci env := mkEnv (ci :: env_consts env) (env_tables env).
+Definition falseFormerEnv env := addConstant falseRaw env.
+Definition falseInstalledEnv env := addConstant falseRecRaw (falseFormerEnv env).
+Definition emptyFormerEnv env := addConstant emptyRaw env.
+Definition emptyInstalledEnv env := addConstant emptyRecRaw (emptyFormerEnv env).
+Definition eqFormerEnv env := addConstant eqRaw env.
+Definition eqReflEnv env := addConstant eqReflRaw (eqFormerEnv env).
+Definition eqInstalledEnv env := addConstant eqRecStored (eqReflEnv env).
 Definition natFormerEnv env := addConstant natRaw env.
 Definition natZeroEnv env := addConstant natZeroRaw (natFormerEnv env).
 Definition natSuccEnv env := addConstant natSuccRaw (natZeroEnv env).

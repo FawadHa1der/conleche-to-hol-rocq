@@ -20,7 +20,7 @@ From ConLeche Require Import Kernel.
 From ConLeche Require Import Frontend.
 From ConLeche Require Import CoreBridge Omega NatModel.
 
-From ConLeche Require Import EnvExtend NatInstall QuotInstall SyntaxEquality.
+From ConLeche Require Import EnvExtend NatInstall QuotInstall EqInstall ZeroInstall SyntaxEquality.
 
 Import ListNotations.
 
@@ -65,13 +65,10 @@ Proof.
     intros v Hv. discriminate.
   - (* BasisEq *)
     destruct (Env_find env eqName) eqn:Hfresh; [discriminate |].
+    destruct (Env_find env eqReflName) eqn:Hrefl; [discriminate |].
+    destruct (Env_find env eqRecName) eqn:Hrec; [discriminate |].
     inversion Hchk; subst env'.
-    apply (extend_EnvModel_general env m eqCI eqVal Hfresh eqVal_congr).
-    + intros phi rho. exact (eqCI_model_props env m phi rho).
-    + intros v Hv. discriminate.
-    + intro Heq. discriminate.
-    + intro Heq. discriminate.
-    + intros _ u phi A a b HA Ha Hb. exact (eqVal_Beta u phi A a b HA Ha Hb).
+    exact (@EqInstall.recModel V C M H env m Hfresh Hrefl Hrec).
   - (* BasisNat *)
     destruct (Env_find env natName) eqn:Hfresh; [discriminate |].
     destruct (Env_find env natZeroName) eqn:HfreshZero; [discriminate |].
@@ -81,26 +78,14 @@ Proof.
     exact (@NatInstall.recModel V C M H env m Hfresh HfreshZero HfreshSucc HfreshRec).
   - (* BasisEmpty *)
     destruct (Env_find env emptyName) eqn:Hfresh; [discriminate |].
+    destruct (Env_find env emptyRecName) eqn:Hrec; [discriminate |].
     inversion Hchk; subst env'.
-    apply (extend_EnvModel_general env m emptyCI (fun _ => empty) Hfresh).
-    + intros _ _ _. reflexivity.
-    + intros phi rho. split; [exact I | split; [exact (IsTy_typeU 1) |]].
-      exact (empty_mem_typeU 1).
-    + intros v Hv. discriminate.
-    + intro Heq. discriminate.
-    + intros _ _. reflexivity.
-    + intro Heq. discriminate.
+    exact (@ZeroInstall.emptyModel V C M H env m Hfresh Hrec).
   - (* BasisFalse *)
     destruct (Env_find env falseName) eqn:Hfresh; [discriminate |].
+    destruct (Env_find env falseRecName) eqn:Hrec; [discriminate |].
     inversion Hchk; subst env'.
-    apply (extend_EnvModel_general env m falseCI (fun _ => empty) Hfresh).
-    + intros _ _ _. reflexivity.
-    + intros phi rho. split; [exact I | split; [exact (IsTy_typeU 0) |]].
-      exact (@empty_mem_univ V ST 0).
-    + intros v Hv. discriminate.
-    + intros _ _. reflexivity.
-    + intro Heq. discriminate.
-    + intro Heq. discriminate.
+    exact (@ZeroInstall.falseModel V C M H env m Hfresh Hrec).
   - (* BasisQuot *)
     destruct (Env_find env eqName) as [eqPin|] eqn:Hpin; [|discriminate].
     destruct (ci_eq_dec eqPin eqCI) as [->|]; [|discriminate].
