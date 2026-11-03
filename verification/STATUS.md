@@ -93,3 +93,5 @@ The270-module x64 function-frame checkpoint proves exact function layout, all th
 HOL `source_quot_certificates.ml` and `source_quot_fire.ml` prove15 checked constructor-certificate, case3 guard and exact firing lemmas. Full replay: `logs/source-quot-fire-hol.log`. Framed Quot.lift run and whole operational-knot composition remain open.
 
 The276-module x64 checkpoint proves actual CALL/RET continuation storage and restoration, source While control composition, argument/frame byte separation and full callee prologue/initialization to canonical source entry with owned temporary reserve. Loop body induction, bulk commands and full body/artifact linkage remain open; see `x64/call-while-callee-prefix-checkpoint.json`.
+
+HOL `source_quot_lift.ml` and `source_whnf_core.ml` prove13 checked direct-constructor Quot.lift run and exact dispatch/verdict lemmas; full replay `logs/source-quot-lift-hol.log`. Arbitrary major preparation, native and mutual-knot integration remain open.
