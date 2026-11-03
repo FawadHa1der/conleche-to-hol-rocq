@@ -339,6 +339,13 @@
       "log": "logs/x64-249-function-entry-kernel.log",
       "manifest": "x64/function-entry-checkpoint.json",
       "scope": "Exact function body/entry code; actual selective local zeroing and its definite-assignment initialization link; complete register parameter store/skip loop with allocated ABI placements derived from functionAllocation. Stack-passed parameter copy, tier cache entry, prologue/epilogue and callee linkage remain separate."
+    },
+    "x64_full_function_entry": {
+      "command": "./verification/x64/verify_components.sh",
+      "exit_code": 0,
+      "log": "logs/x64-259-full-function-entry-kernel.log",
+      "manifest": "x64/full-function-entry-checkpoint.json",
+      "scope": "Complete emitted function initialization in actual order: tier cache, register/stack ABI selector, selective zeroing; precise memory/register effects, represented locals and cached tier, and canonical source-entry success/error correspondence via definite assignment. Byte ownership/separation, source bounds, prologue/epilogue, recursive body/callee and whole-artifact linkage remain explicit obligations."
     }
   },
   "latest_source_sha256": {

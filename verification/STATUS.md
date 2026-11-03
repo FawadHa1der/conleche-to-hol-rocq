@@ -79,3 +79,5 @@ The293-module main Rocq checkpoint also proves recursive-path support, curried r
 HOL `quot_rule_values.ml` proves the actual stored Quot.lift RHS interpretation and its typed function tower, using the installed Eq law for the invariant-proof binder, plus Quot.mk raw telescope domain extraction. Full replay is `logs/quot-rule-values-hol.log`; complete lift execution composition remains open.
 
 The249-module x64 checkpoint `x64/function-entry-checkpoint.json` checks exact entry code, selective local zeroing and its definite-assignment initialization link, plus register-parameter transfers and placement derived from computed allocation. Full stack parameters, prologue/callee linkage and program refinement remain open at this checkpoint.
+
+The259-module x64 checkpoint `x64/full-function-entry-checkpoint.json` connects actual register/stack parameter selection, bytewise stack-argument copy, tier-cache initialization and selective zeroing to the canonical source entry state, including source success/error agreement. Its memory ownership and frame bounds remain explicit; prologue, callee/body and whole-program refinement remain open.
