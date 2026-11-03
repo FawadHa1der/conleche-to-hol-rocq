@@ -105,3 +105,5 @@ The 288-module x64 checkpoint proves finite actual copy64/copy8w loops, zero-cou
 The 344-module main Rocq checkpoint closes actual arbitrary-major Nat/Quot dispatcher cases and provides the hereditary iota interface for the six-slot mutual checker, with accepted native certificates and proved fast-point reading. Generated constructor-result/index/named-constructor and minor conclusion bridges also pass. Full audit: `logs/rocq-basis-dispatch-and-minor-conclusions.log`. General inductive/projection/structure and frontend closure remain open.
 
 The 292-module x64 checkpoint connects actual guarded copy loops to source heap array updates, including same-array forward overlap for copy64 and separated immutable-byte copying for copy8w. Full command setup/body and artifact linkage remain open; see `x64/source-array-copy-checkpoint.json`.
+
+HOL actual whnfCore body composition, native dispatcher, arithmetic bounds/uniqueness and outer whnf loop pass full replay with 31 new lemmas in `logs/source-whnf-composition-hol.log`. Native/outer-loop semantics and full mutual-knot closure remain open.
