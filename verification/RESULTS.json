@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-03T23:54:57.992049+00:00",
+  "recorded_utc": "2026-11-03T23:58:42.092491+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -438,6 +438,14 @@
       "exit_code": 0,
       "log": "logs/source-operational-knot-hol.log",
       "scope": "Concrete six-slot source_pureKnot, exact lazy defeq/fast proof readers/structure certificates, hereditary recursion and shape equations, outer whnf semantic composition. Full mutual semantic closure and equivalence of flattened HOL projection entries with source projection tables remain open."
+    },
+    "x64_copy64_command": {
+      "command": "./verification/x64/verify_components.sh",
+      "exit_code": 0,
+      "modules": 301,
+      "log": "logs/x64-301-copy64-command-kernel.log",
+      "manifest": "x64/copy64-command-checkpoint.json",
+      "scope": "Full actual Copy64 compiler instruction sequence and source-step success/error correspondence under explicit Compiler/WF operands, array representations, layout, owned separated temporary and nonwrapping end pointer. All word arrays and exact concrete frame are proved. Full command invariant and whole-program refinement remain open."
     }
   },
   "latest_source_sha256": {
@@ -760,7 +768,7 @@
     "rocq/AguaLFrameLocals.v": "a0881f34f29803f992322d70caa45104ea2f91e4497688ea548cae1fe201999e",
     "rocq/AguaLStackCheckOwnership.v": "89d1610d882947d214c2e6fc02471fe9c7bff7878a6ba25da463466d4323ba8c",
     "rocq/AguaLTests.v": "4bfd0efdeed6459705c34aaa2e0d84315b35ec14788ed4132913927538a37489",
-    "verification/x64/verify_components.sh": "337ae1abace1f664762197f91434073a9de169fc4e6644343245c64f1df5c507",
+    "verification/x64/verify_components.sh": "684b408d31b7cff81816c133c5ccbab5cfa025e082ecbe109e175fab57ceb300",
     "rocq/X64CallHoare.v": "abcb8df9371ab1737666fe6a5fb25e745117fd89fd71c1fd3401cb47379ed70e",
     "rocq/X64WhileHoare.v": "52a8f4369d8f8edbed822257c1d9dcf8f92626dec9793cb4a39d5f0d8e13bc2b",
     "rocq/AguaLWhileCommand.v": "b140c60397634ec4b26c32e16ca6fb303cb435ec9f4a41082ec74b0f62a46b39",
@@ -774,7 +782,7 @@
     "rocq/AguaLWordPointer.v": "e6776bec57de155e46294db1d9c614da9ab3c843649972a0b5e9c071e645e38b",
     "rocq/AguaLBulkCopyStep.v": "f664c6fb021d50ffef70fcb7c96ae855f60a3712f641452d00dd82abd8263d19",
     "rocq/AguaLBulkCopyBranch.v": "2073d6aa7457a880dae2965871c2e62feca5e31fc73faacaba9e6f1258b48a83",
-    "rocq/AguaLBulkCopyMemory.v": "ed4633696b5431948c413abdd5759e63ec836e917b476758aaa1985b9d6d528b",
+    "rocq/AguaLBulkCopyMemory.v": "985e337864bd8836d4719a4c919d4fd631e8d2551330ae4e68509066f0deb352",
     "rocq/AguaLBulkCopyInvariant.v": "755ceed9b24c98403663df843b4d0a9d32dd181d6dc3136dcbe8712ec11a21cb",
     "rocq/AguaLBulkCopyLoop.v": "43ba245254782fd179bc46312ef4d36b4e2567731014263147bf37ab7d7d35c5",
     "rocq/AguaLBulkCopyFrames.v": "1e41960773ea3c5cb3895b4e899d0b77e35b1711136394376aec937d7aea2838",
@@ -782,7 +790,16 @@
     "rocq/AguaLWordArrays.v": "abe403fb0eb7a24c59c78a992d0bcd98cda458f48536439b4615753afd31f475",
     "rocq/AguaLCopyWordArrays.v": "bcbf00b6e82108322a2afd17b00d0f313e1d0e901e9017ddf31d469e5f741b71",
     "rocq/AguaLCopyByteArrays.v": "546b3400b6d66370116e4285ee42392bcbe75f76c66d8b0299cccdd47610d3eb",
-    "rocq/AguaLCopyLoopRefinement.v": "690e5d025497694ecb37b0d5b997f35c20f592c2eb19935d630080046409be2b"
+    "rocq/AguaLCopyLoopRefinement.v": "690e5d025497694ecb37b0d5b997f35c20f592c2eb19935d630080046409be2b",
+    "rocq/AguaLBulkDescriptor.v": "0ed56c32e852bb8afae274fee67673865410d8c9749f0d970576c42f6e876383",
+    "rocq/AguaLBulkWordSetup.v": "21d95a94112096bcd86b808792bfcc22ff579f2d320d41ae899a1c05d2e2ee96",
+    "rocq/AguaLBulkWordErrors.v": "5ed9dd1b3f7315cb2654f019ebb4e7f8efc3d01a7e5289b8580c3f3b789edf84",
+    "rocq/AguaLCopyWordPointers.v": "0b759c441671f8701e370fbdb54bf8e2c418c55e235d7b59fad1f7ea9f02fcb5",
+    "rocq/AguaLCopyEnd.v": "bd72e64f3225407eef0f5e50002d990058cc257adeefc0659f067e2b8c7b94e9",
+    "rocq/AguaLCopySavedInvariant.v": "c5f1cdfadd0046cb28768621981a3605a3c226defa4f3ef7f8cc381380653bb3",
+    "rocq/AguaLCopy64Command.v": "df08df0f46c2a6b419f4f090dbd04f5b551e4432962c61cb58cb1134b9ce97af",
+    "rocq/AguaLCopy64Errors.v": "adec222f26bf678c818159ccd3156dda6e67358cea0f14d2f873de805f71f6a2",
+    "rocq/AguaLCopy64Refinement.v": "095a01a51449e7164681a6f56fdb153d1a3a4f5ca6b527e6dff4b4571b865211"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",

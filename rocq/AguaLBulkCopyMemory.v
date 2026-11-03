@@ -1,6 +1,7 @@
 (** Finite sequential memory-copy specification. Each next read observes
-    the memory after the preceding store, exactly as source L.copy64 and
-    L.copy8w do for overlapping arrays. This is a data specification, not
+    memory after the preceding store. This models overlapping L.copy64;
+    separated byte-source storage is proved to retain L.copy8w's fixed
+    source bytes. This is a data specification, not
     an assumed machine execution/refinement certificate. *)
 From Stdlib Require Import Lists.List ZArith.ZArith micromega.Lia.
 From ConLeche Require Import X64Words X64 X64Memory X64MemoryFrames X64Frames X64RegFrame X64FullFrame

@@ -109,3 +109,5 @@ The 292-module x64 checkpoint connects actual guarded copy loops to source heap 
 HOL actual whnfCore body composition, native dispatcher, arithmetic bounds/uniqueness and outer whnf loop pass full replay with 31 new lemmas in `logs/source-whnf-composition-hol.log`. Native/outer-loop semantics and full mutual-knot closure remain open.
 
 HOL concrete six-slot source recursion, lazy defeq, fast proof readers, structure certificates, hereditary recursion and outer whnf semantic composition pass full replay with 34 lemmas in `logs/source-operational-knot-hol.log`. Full mutual semantic closure and flattened projection-table representation refinement remain open.
+
+The 301-module x64 checkpoint proves the complete actual Copy64 compiler command against source success/error behavior, including both failure jumps, pointer setup, finite copying, same-array overlap, all word arrays and exact byte-memory frames. Operand/layout/temporary ownership and nonwrapping endpoint premises remain explicit; full command invariants and whole-program refinement remain open. See `x64/copy64-command-checkpoint.json`.
