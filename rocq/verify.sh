@@ -116,6 +116,11 @@ coqc -R . ConLeche BoundInvariant.v
 coqc -R . ConLeche FieldWalkFacts.v
 coqc -R . ConLeche FlatTeleAcc.v
 coqc -R . ConLeche FlatReading.v
+coqc -R . ConLeche NormalTeleAcc.v
+coqc -R . ConLeche U4Slots.v
+coqc -R . ConLeche FieldInvariants.v
+coqc -R . ConLeche CtorWalkFacts.v
+coqc -R . ConLeche CtorReturn.v
 coqc -R . ConLeche Frontend.v
 coqc -R . ConLeche ScanTypes.v
 coqc -R . ConLeche Scan.v
@@ -130,6 +135,9 @@ coqc -R . ConLeche NatIotaExecution.v
 coqc -R . ConLeche QuotSignatures.v
 coqc -R . ConLeche QuotInterpretation.v
 coqc -R . ConLeche QuotInstall.v
+coqc -R . ConLeche QuotIota.v
+coqc -R . ConLeche QuotIotaSound.v
+coqc -R . ConLeche QuotIotaExecution.v
 coqc -R . ConLeche EqInterpretation.v
 coqc -R . ConLeche EqInstall.v
 coqc -R . ConLeche ZeroInstall.v
@@ -137,6 +145,7 @@ coqc -R . ConLeche BasisTests.v
 coqc -R . ConLeche GrowingModels.v
 coqc -R . ConLeche MainTheorem.v
 coqc -R . ConLeche NatAfterDeclarations.v
+coqc -R . ConLeche QuotAfterDeclarations.v
 coqc -R . ConLeche CoreMainTheorem.v
 coqc -R . ConLeche ExportCapstone.v
 coqc -R . ConLeche Tests.v
@@ -147,6 +156,7 @@ coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotie
   ConLeche.AccessNested ConLeche.AccessGroups ConLeche.AccessParamGroup \
   ConLeche.BlockRecursorFacts ConLeche.FlatPosMono ConLeche.PlainRule ConLeche.IndexedCtorAccess ConLeche.HoleAcc \
   ConLeche.CoreKnot ConLeche.HoleFitAcc ConLeche.BoundInvariant ConLeche.FlatTeleAcc ConLeche.FlatReading \
+  ConLeche.QuotAfterDeclarations ConLeche.QuotIotaExecution ConLeche.FieldInvariants ConLeche.CtorWalkFacts ConLeche.CtorReturn ConLeche.NormalTeleAcc \
   ConLeche.NatAfterDeclarations ConLeche.NatIotaExecution ConLeche.IotaRunFacts ConLeche.FlatPosAcc \
   ConLeche.BuiltinInterpretation ConLeche.OpenTyping ConLeche.NatIota ConLeche.NatInstall ConLeche.QuotInstall ConLeche.EqInstall ConLeche.ZeroInstall ConLeche.BasisTests ConLeche.ScanTests ConLeche.ExportCapstone ConLeche.CoreMainTheorem ConLeche.Tests
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
