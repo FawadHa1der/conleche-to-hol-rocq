@@ -1,8 +1,48 @@
 (* Audit every theorem of the replacement foundation, including lemmas
    not exported in the progress summaries. Every theorem must be closed;
    its set-theory premise must be in its statement, not a hidden hypothesis.
-   This is a proof audit, not a claim that the legacy checker uses this model. *)
+   The checker imports the constructed bridge after this audit. This audit alone does not establish upstream coverage. *)
 let foundation_theorems = [
+    "C_QUOTCLASS_OF_MEM_POS", Set_theory_quotient.C_QUOTCLASS_OF_MEM_POS;
+    "C_QUOTCLASS_OF_MEM", Set_theory_quotient.C_QUOTCLASS_OF_MEM;
+    "C_QUOTREL_RULES", Set_theory_quotient.C_QUOTREL_RULES;
+    "C_QUOTREL_INDUCT", Set_theory_quotient.C_QUOTREL_INDUCT;
+    "C_QUOTREL_CASES", Set_theory_quotient.C_QUOTREL_CASES;
+    "C_MEM_QCLASS", Set_theory_quotient.C_MEM_QCLASS;
+    "C_SELF_MEM_QCLASS", Set_theory_quotient.C_SELF_MEM_QCLASS;
+    "C_QCLASS_EQ_OF_REL", Set_theory_quotient.C_QCLASS_EQ_OF_REL;
+    "C_REL_OF_QCLASS_EQ", Set_theory_quotient.C_REL_OF_QCLASS_EQ;
+    "C_QUOTCLASS_MEM", Set_theory_quotient.C_QUOTCLASS_MEM;
+    "C_QUOTCLASS_SURJ", Set_theory_quotient.C_QUOTCLASS_SURJ;
+    "C_QUOT_SOUND", Set_theory_quotient.C_QUOT_SOUND;
+    "C_QREP_SPEC", Set_theory_quotient.C_QREP_SPEC;
+    "C_QUOTREL_APP_EQ", Set_theory_quotient.C_QUOTREL_APP_EQ;
+    "C_QUOTCLASS_APP_EQ", Set_theory_quotient.C_QUOTCLASS_APP_EQ;
+    "C_STRICT_QUOTSET", Set_theory_quotient.C_STRICT_QUOTSET;
+    "C_QUOTSET_MEM_TYU", Set_theory_quotient.C_QUOTSET_MEM_TYU;
+    "C_QUOTLIFT_APP", Set_theory_quotient.C_QUOTLIFT_APP;
+    "C_QUOTLIFT_MEM", Set_theory_quotient.C_QUOTLIFT_MEM;
+    "C_QUOTLIFT_BETA", Set_theory_quotient.C_QUOTLIFT_BETA;
+    "C_MEM_VSUCC", Set_theory_omega.C_MEM_VSUCC;
+    "C_SELF_MEM_VSUCC", Set_theory_omega.C_SELF_MEM_VSUCC;
+    "C_VSUCC_NE_EMPTY", Set_theory_omega.C_VSUCC_NE_EMPTY;
+    "C_TG_INDUCTIVE", Set_theory_omega.C_TG_INDUCTIVE;
+    "C_CHAIN_ONE_INDUCTIVE", Set_theory_omega.C_CHAIN_ONE_INDUCTIVE;
+    "C_MEM_OMEGA", Set_theory_omega.C_MEM_OMEGA;
+    "C_OMEGA_INDUCTIVE", Set_theory_omega.C_OMEGA_INDUCTIVE;
+    "C_EMPTY_MEM_OMEGA", Set_theory_omega.C_EMPTY_MEM_OMEGA;
+    "C_VSUCC_MEM_OMEGA", Set_theory_omega.C_VSUCC_MEM_OMEGA;
+    "C_VNAT_MEM_OMEGA", Set_theory_omega.C_VNAT_MEM_OMEGA;
+    "C_MEM_OMEGA_IFF", Set_theory_omega.C_MEM_OMEGA_IFF;
+    "C_VNAT_MEM_LT", Set_theory_omega.C_VNAT_MEM_LT;
+    "C_VNAT_INJ", Set_theory_omega.C_VNAT_INJ;
+    "C_OMEGA_INDUCTION", Set_theory_omega.C_OMEGA_INDUCTION;
+    "C_OMEGA_MEM_UNIVERSE", Set_theory_omega.C_OMEGA_MEM_UNIVERSE;
+    "C_NATREC_VNAT", Set_theory_omega.C_NATREC_VNAT;
+    "C_NATREC_EMPTY", Set_theory_omega.C_NATREC_EMPTY;
+    "C_NATREC_VSUCC", Set_theory_omega.C_NATREC_VSUCC;
+    "C_NATREC_TYPED", Set_theory_omega.C_NATREC_TYPED;
+    "C_NATREC_UNIQUE", Set_theory_omega.C_NATREC_UNIQUE;
     "C_EXT", Set_theory_core.C_EXT;
     "C_MEM_PAIR", Set_theory_core.C_MEM_PAIR;
     "C_MEM_UNION", Set_theory_core.C_MEM_UNION;

@@ -46,16 +46,24 @@ if ! command -v coqc >/dev/null 2>&1 || ! command -v coqchk >/dev/null 2>&1; the
   exit 1
 fi
 
-cd "$SCRIPT_DIR"
+BUILD_DIR="$(mktemp -d)"
+trap 'rm -rf "$BUILD_DIR"' EXIT
+cp "$SCRIPT_DIR/"*.v "$BUILD_DIR/"
+cd "$BUILD_DIR"
 echo "Compiling Rocq (Coq) port of ConLeche and executable test suite..."
+coqc -R . ConLeche Primitive.v
 coqc -R . ConLeche SetTheory.v
+coqc -R . ConLeche CoreBridge.v
+coqc -R . ConLeche Omega.v
+coqc -R . ConLeche Quotient.v
 coqc -R . ConLeche Syntax.v
 coqc -R . ConLeche Denotes.v
 coqc -R . ConLeche Semantics.v
 coqc -R . ConLeche Kernel.v
 coqc -R . ConLeche Frontend.v
 coqc -R . ConLeche MainTheorem.v
+coqc -R . ConLeche CoreMainTheorem.v
 coqc -R . ConLeche Tests.v
 
 echo "Running standalone kernel verifier coqchk..."
-coqchk -o -R . ConLeche ConLeche.MainTheorem ConLeche.Tests
+coqchk -o -R . ConLeche ConLeche.Omega ConLeche.Quotient ConLeche.CoreMainTheorem ConLeche.Tests

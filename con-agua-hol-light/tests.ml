@@ -1,11 +1,11 @@
 (* ========================================================================= *)
 (* tests.ml: Executable Test Suite for the HOL Light Port of ConAgua         *)
 (*                                                                           *)
-(* Proves and prints concrete test cases across every layer of con-agua:     *)
+(* Proves concrete examples of the existing abstract model:                 *)
 (*   1. Arena Handle packing/unpacking (`pack_handle`, `idxE`, `tierE`)      *)
 (*   2. Tiered array addressing (`tierA`, `tier1`, `tiers`)                  *)
 (*   3. Short-circuit condition evaluation (`LAnd` OOB guard safety)         *)
-(*   4. Multi-step x64 execution (`Ev (checkerFile_code 1000)`) on a valid   *)
+(*   4. Abstract instruction execution (`Ev (checkerFile_code 1000)`)       *)
 (*      input buffer reaching `pc = 2000` with `rdx = 0 /\ rax = ACCEPT_WORD`*)
 (*   5. End-to-end `False` rejection on multi-step x64 `checkerFile`         *)
 (*   6. Single-expression runtime LCF kernel assertion (`axioms () = 3`)     *)
@@ -84,7 +84,7 @@ let TEST_VALID_DRIVER_ACCEPTS = prove
               ENV_EMPTY; ENV_FIND; find_const; env_consts; env_tables; is_some;
               ci_name; toConstantVal; cv_name; falseCI; emptyCI; natCI; quotCI; eqCI;
               falseName; emptyName; natName; quotName; eqName;
-              injectivity "kname"; distinctness "kname";
+              injectivity "kname"; injectivity "list"; distinctness "list"; distinctness "kname";
               injectivity "sum"; distinctness "sum";
               injectivity "option"; distinctness "option";
               ARITH_EQ; sum_bind; FST; SND;

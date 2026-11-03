@@ -1,8 +1,10 @@
 (* ========================================================================= *)
-(* con_agua.ml: End-to-End Port of leanprover/con-agua and its x64           *)
-(*              Assembly-Level Consistency Proof to HOL Light                *)
+(* con_agua.ml: Existing abstract model inspired by leanprover/con-agua.     *)
+(* This model calls checker phases as primitive operations. Its unbounded  *)
+(* registers and small instruction language do not implement checker.s.    *)
+(* No concrete upstream assembly refinement is established here.           *)
 (*                                                                           *)
-(* Ported from: https://github.com/leanprover/con-agua                       *)
+(* Reference areas (coverage incomplete): leanprover/con-agua               *)
 (*   - vendor/con-ron/ConRon/Arena/ & ConRonBridge (The Arena Twin:          *)
 (*     handles, two-tier stores, limb pool, hash-consing, TwinAccepts,       *)
 (*     TwinVerdict, TwinAcceptsPooled, TwinVerdictPooled, twinAccepts_pure)  *)
@@ -1849,7 +1851,7 @@ let X64_BRANCH_OUTCOME_SAME = prove
   STRIP_TAC THEN ASM_REWRITE_TAC[x64_branch_outcome]);;
 
 (* Proof that `abiEntry1L k0` (`k0 + 8`) reaches `x64_run_entry1_seq dm`     *)
-(* via 5 concrete x64 instruction steps (`Ev code`)                          *)
+(* via 5 steps of this abstract instruction model (`Ev code`)               *)
 let EV_ENTRY1_SEQ = prove
  (`!code k0 dm.
      Code_checkerFile code k0 /\
@@ -1910,7 +1912,7 @@ let EV_ENTRY1_SEQ = prove
    REWRITE_TAC[rax_of_loutcome; rdx_of_loutcome; mem_of_loutcome]]);;
 
 (* Proof that `abiEntry2L k0` (`k0 + 11`) reaches `x64_run_entry2_seq dm`    *)
-(* via 4 concrete x64 instruction steps (`Ev code`)                          *)
+(* via 4 steps of this abstract instruction model (`Ev code`)               *)
 let EV_ENTRY2_SEQ = prove
  (`!code k0 dm.
      Code_checkerFile code k0 /\
@@ -2214,10 +2216,12 @@ let CHECKERFILE_THREADS_NO_FALSE = prove
 let () =
   let ax_count = List.length (axioms ()) in
   Printf.printf "\n==================================================================\n";
-  Printf.printf "ConAgua HOL Light End-to-End Verification Complete!\n";
+  Printf.printf "ConAgua abstract-model proofs replayed\n";
+  Printf.printf "Concrete upstream x64 refinement remains UNPROVED.\n";
   Printf.printf "Active HOL Light Axioms: %d (standard: ETA_AX, SELECT_AX, INFINITY_AX)\n" ax_count;
   assert (ax_count = 3);
   List.iter (fun (name, th) ->
+    if hyp th <> [] then failwith ("Open hypotheses in " ^ name);
     Printf.printf "\n[VERIFIED] %s:\n  %s\n" name (string_of_thm th))
     [("IDXE_PACK_HANDLE", IDXE_PACK_HANDLE);
      ("CONSR_EQ_OF_LOOKUP", CONSR_EQ_OF_LOOKUP);

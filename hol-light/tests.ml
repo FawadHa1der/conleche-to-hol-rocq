@@ -39,9 +39,9 @@ let TEST_NATTOASCII_MULTIDIGIT = prove
 
 (* 4. Multi-Digit `lean4export` NDJSON `scanLine` Tests *)
 let TEST_SCANLINE_MULTIDIGIT = prove
- (`scanLine (line_nameFalse 123) = INR (LRNameStr 123 0 1) /\
+ (`scanLine (line_nameFalse 123) = INR (LRNameStr 123 0 [70; 97; 108; 115; 101]) /\
    scanLine (line_constFalse 456 123) = INR (LRExpr 456 (ERConst 123 [])) /\
-   scanLine (line_nameThm 789 999) = INR (LRNameStr 789 0 999) /\
+   scanLine (line_nameThm 789 999) = INR (LRNameStr 789 0 (natToAscii 999)) /\
    scanLine (line_thm 789 456 321) = INR (LRDecl (DRThm 789 456 321))`,
   REWRITE_TAC[SCANLINE_NAMEFALSE; SCANLINE_CONSTFALSE;
               SCANLINE_NAMETHM; SCANLINE_THM]);;
@@ -57,7 +57,7 @@ let TEST_VALID_DECL_ACCEPTED = prove
               ENV_EMPTY; ENV_FIND; find_const;
               ci_name; toConstantVal; cv_name; falseCI; emptyCI; natCI; quotCI;
               falseName; emptyName; natName; quotName;
-              injectivity "kname"; distinctness "kname";
+              injectivity "kname"; injectivity "list"; distinctness "list"; distinctness "kname";
               injectivity "sum"; distinctness "sum";
               injectivity "option"; distinctness "option";
               ARITH_EQ; env_consts; env_tables; sum_bind; FST; SND; is_some]);;
@@ -93,12 +93,46 @@ let TEST_FALSE_EXPORT_REJECTED = prove
      `[]:num list`; `12`; `34`; `56`; `v:num`; `90`] THEN
   REWRITE_TAC[allNoNewline; concatBytes; joinLines; APPEND_NIL; GSYM APPEND_ASSOC; APPEND]);;
 
+(* Regression: strings retain their bytes, including leading zeros. *)
+let TEST_NAME_COMPONENTS_DISTINCT = prove
+ (`~(falseName = NStr NAnon [49]) /\
+   ~(NStr NAnon [48;49] = NStr NAnon [49]) /\
+   ~(NNum NAnon 1 = NStr NAnon [49])`,
+  REWRITE_TAC[falseName; injectivity "kname"; distinctness "kname";
+              injectivity "list"; distinctness "list"; ARITH_EQ]);;
+
+let TEST_NAME_DIGIT_FACTS = prove
+ (`isDigit 48 /\ isDigit 49 /\ ~(isDigit 34) /\ ~(isDigit 44)`,
+  REWRITE_TAC[isDigit] THEN CONV_TAC NUM_REDUCE_CONV);;
+
+let TEST_NAME_ZERO_DIGITS = prove
+ (`takeDigits (APPEND [48;49] tpl_quoteClose) = ([48;49],tpl_quoteClose)`,
+  MATCH_MP_TAC TAKEDIGITS_STARTSWITHNONDIGIT THEN
+  REWRITE_TAC[allDigits; TEST_NAME_DIGIT_FACTS; STARTSWITHNONDIGIT_TPLS]);;
+
+let TEST_NAME_ZERO_PREFIX = prove
+ (`stripPrefixNat tpl_strPre0 (APPEND tpl_strPre0 (APPEND [48;49] tpl_quoteClose)) =
+   SOME (1,tpl_quoteClose)`,
+  REWRITE_TAC[stripPrefixNat; STRIPPREFIX_APPEND; is_some; dest_some; parseNat;
+    TEST_NAME_ZERO_DIGITS; FST; SND; distinctness "list"; digitsVal; digitsVal_go] THEN
+  CONV_TAC NUM_REDUCE_CONV);;
+
+let TEST_NAME_LEADING_ZERO_PRESERVED = prove
+ (`scanLine (APPEND tpl_in (APPEND (natToAscii 1)
+     (APPEND tpl_strPre0 (APPEND [48;49] tpl_quoteClose)))) =
+   INR (LRNameStr 1 0 [48;49])`,
+  SIMP_TAC[scanLine; STRIPPREFIXNAT_APPEND; STARTSWITHNONDIGIT_APPEND;
+    STARTSWITHNONDIGIT_TPLS; TEST_NAME_ZERO_PREFIX; STRIPPREFIX_APPEND;
+    TEST_NAME_ZERO_DIGITS; FST; SND; is_some; dest_some; LET_DEF; LET_END_DEF]);;
+
 let () =
   Printf.printf "\n==================================================================\n";
   Printf.printf "ConLeche HOL Light Executable Test Suite Complete\n";
   List.iter (fun (name, th) ->
     Printf.printf "\n[TEST PASSED] %s:\n  %s\n" name (string_of_thm th))
-    [("TEST_LEVEL_ISEQUIV", TEST_LEVEL_ISEQUIV);
+    [("TEST_NAME_COMPONENTS_DISTINCT", TEST_NAME_COMPONENTS_DISTINCT);
+     ("TEST_NAME_LEADING_ZERO_PRESERVED", TEST_NAME_LEADING_ZERO_PRESERVED);
+     ("TEST_LEVEL_ISEQUIV", TEST_LEVEL_ISEQUIV);
      ("TEST_SPINE_ROUNDTRIP", TEST_SPINE_ROUNDTRIP);
      ("TEST_NATTOASCII_MULTIDIGIT", TEST_NATTOASCII_MULTIDIGIT);
      ("TEST_SCANLINE_MULTIDIGIT", TEST_SCANLINE_MULTIDIGIT);

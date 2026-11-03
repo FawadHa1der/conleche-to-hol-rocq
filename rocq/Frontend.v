@@ -1579,7 +1579,7 @@ Qed.
 Inductive LineRec : Type :=
   | LRHeader
   | LRBlank
-  | LRNameStr    (idx pre strId : nat)
+  | LRNameStr    (idx pre : nat) (component : list nat)
   | LRNameNum    (idx pre numVal : nat)
   | LRLevelSucc  (idx u : nat)
   | LRLevelMax   (idx a b : nat)
@@ -1613,12 +1613,12 @@ Definition scanLine (line : list nat) : KernelError + LineRec :=
         match parseNat rest2 with
         | Some (nameId, rest3) =>
           match stripPrefix tpl_quoteClose rest3 with
-          | Some [] => inr (LRNameStr i 0 nameId)
+          | Some [] => inr (LRNameStr i 0 (fst (takeDigits rest2)))
           | _ => inl ErrParseError
           end
         | None =>
           match stripPrefix tpl_falseClose rest2 with
-          | Some [] => inr (LRNameStr i 0 1)
+          | Some [] => inr (LRNameStr i 0 [70; 97; 108; 115; 101])
           | _ => inl ErrParseError
           end
         end
@@ -1703,7 +1703,7 @@ Proof.
 Qed.
 
 Theorem scanLine_nameFalse : forall i : nat,
-  scanLine (line_nameFalse i) = inr (LRNameStr i 0 1).
+  scanLine (line_nameFalse i) = inr (LRNameStr i 0 [70; 97; 108; 115; 101]).
 Proof.
   intro i. unfold line_nameFalse, scanLine.
   rewrite stripPrefix_app_same.
@@ -1713,14 +1713,18 @@ Proof.
 Qed.
 
 Theorem scanLine_nameThm : forall k nameId : nat,
-  scanLine (line_nameThm k nameId) = inr (LRNameStr k 0 nameId).
+  scanLine (line_nameThm k nameId) = inr (LRNameStr k 0 (natToAscii nameId)).
 Proof.
   intros k nameId. unfold line_nameThm, scanLine.
   rewrite stripPrefix_app_same.
   erewrite parseNat_natToAscii_head; [| reflexivity].
   rewrite stripPrefix_app_same.
   erewrite parseNat_natToAscii_head; [| reflexivity].
-  simpl. reflexivity.
+  change (@inr KernelError LineRec (LRNameStr k 0 (fst (takeDigits (natToAscii nameId ++ tpl_quoteClose)))) = inr (LRNameStr k 0 (natToAscii nameId))).
+  unfold tpl_quoteClose. rewrite takeDigits_app.
+  - reflexivity.
+  - unfold natToAscii; apply toDigits_allDigits; lia.
+  - reflexivity.
 Qed.
 
 Theorem scanLine_constFalse : forall j i : nat,
@@ -1793,6 +1797,30 @@ Record StateD : Type := mkStateD {
 Definition StateD_init : StateD :=
   mkStateD [(0, NAnon)] [(0, LZero)] [] [].
 
+Fixpoint table_get_list {A : Type} (t : list (nat * A)) (indices : list nat) : option (list A) :=
+  match indices with
+  | [] => Some []
+  | i :: rest =>
+    match table_get t i, table_get_list t rest with
+    | Some a, Some xs => Some (a :: xs)
+    | _, _ => None
+    end
+  end.
+
+Lemma table_get_list_spec : forall {A} (t : list (nat * A)) indices values,
+  table_get_list t indices = Some values <->
+  Forall2 (fun i x => table_get t i = Some x) indices values.
+Proof.
+  intros A t indices; induction indices as [|i rest IH]; intro values; simpl.
+  - split; intro H; inversion H; subst; [constructor|reflexivity].
+  - split.
+    + destruct (table_get t i) as [x|] eqn:Hi;
+        destruct (table_get_list t rest) as [xs|] eqn:Hr; intro E; try discriminate.
+      inversion E; subst values. constructor; [exact Hi|apply IH; reflexivity].
+    + intro H; inversion H as [|i' x rest' xs hhead htail]; subst.
+      rewrite hhead, (proj2 (IH xs) htail); reflexivity.
+Qed.
+
 Definition applyLine (st : StateD) (lr : LineRec) : KernelError + StateD :=
   match lr with
   | LRHeader | LRBlank => inr st
@@ -1858,10 +1886,10 @@ Definition applyLine (st : StateD) (lr : LineRec) : KernelError + StateD :=
          end
   | LRExprConst j i us =>
     if table_bound (st_exprs st) j then inl ErrParseError
-    else match table_get (st_names st) i, us with
-         | Some nm, [] =>
+    else match table_get (st_names st) i, table_get_list (st_levels st) us with
+         | Some nm, Some levels =>
            inr (mkStateD (st_names st) (st_levels st)
-                         ((j, EConst nm []) :: st_exprs st) (st_decls st))
+                         ((j, EConst nm levels) :: st_exprs st) (st_decls st))
          | _, _ => inl ErrParseError
          end
   | LRExprApp j f a =>
@@ -1991,7 +2019,7 @@ Qed.
 
 Theorem applyLine_nameFalse : forall (st st' : StateD) (i : nat),
   table_get (st_names st) 0 = Some NAnon ->
-  applyLine st (LRNameStr i 0 1) = inr st' ->
+  applyLine st (LRNameStr i 0 [70; 97; 108; 115; 101]) = inr st' ->
   table_get (st_names st') i = Some falseName.
 Proof.
   intros st st' i H0 H. simpl in H.
@@ -2248,7 +2276,7 @@ Proof.
   destruct (parseLines_app before _ st stFinal Hpl) as [st1 [Hbef Hpl1]].
   pose proof (proj1 (parseLines_keeps before st st1 Hbef) 0 NAnon H0) as H0_st1.
   (* 2. Scan & apply `line_nameFalse i` *)
-  destruct (parseLines_cons (line_nameFalse i) _ st1 stFinal (LRNameStr i 0 1)
+  destruct (parseLines_cons (line_nameFalse i) _ st1 stFinal (LRNameStr i 0 [70; 97; 108; 115; 101])
               (scanLine_nameFalse i) Hpl1) as [st2 [Hline1 Hpl1']].
   pose proof (applyLine_nameFalse st1 st2 i H0_st1 Hline1) as Hi_st2.
   (* 3. Walk across `between1` *)
@@ -2261,7 +2289,7 @@ Proof.
   (* 5. Walk across `between2`, `line_nameThm k nameId`, and `between3` *)
   destruct (parseLines_app between2 _ st4 stFinal Hpl2') as [st5 [Hbet2 Hpl3]].
   pose proof (proj1 (proj2 (parseLines_keeps between2 st4 st5 Hbet2)) j (EConst falseName []) Hj_st4) as Hj_st5.
-  destruct (parseLines_cons (line_nameThm k nameId) _ st5 stFinal (LRNameStr k 0 nameId)
+  destruct (parseLines_cons (line_nameThm k nameId) _ st5 stFinal (LRNameStr k 0 (natToAscii nameId))
               (scanLine_nameThm k nameId) Hpl3) as [st6 [Hline3 Hpl3']].
   pose proof (proj1 (proj2 (applyLine_keeps st5 st6 _ Hline3)) j (EConst falseName []) Hj_st5) as Hj_st6.
   destruct (parseLines_app between3 _ st6 stFinal Hpl3') as [st7 [Hbet3 Hpl4]].

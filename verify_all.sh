@@ -58,8 +58,8 @@ echo "ALL CURRENT MODULE PROOFS AND TESTS REPLAYED"
 echo "=================================================================="
 echo "Full upstream fidelity and end-to-end verification remain UNPROVED."
 if [ "$PROOFS_ONLY" = false ]; then
-  echo "FAIL: legacy HOL SetTheory is inconsistent; replacement is not connected."
-  echo "FAIL: parser/checker, Rocq foundation, and actual x64 refinement gaps remain."
+  echo "FAIL: parser/checker, inductive/quotient semantics, and actual x64 refinement gaps remain."
+  echo "The replacement foundation is connected in both HOL Light and Rocq."
   echo "See verification/STATUS.md. Use --proofs-only for module replay only."
   exit 2
 fi

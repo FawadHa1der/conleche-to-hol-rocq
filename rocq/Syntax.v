@@ -21,13 +21,31 @@ Set Implicit Arguments.
 
 Inductive Name : Type :=
   | NAnon : Name
-  | NStr  : Name -> nat -> Name
+  | NStr  : Name -> list nat -> Name
   | NNum  : Name -> nat -> Name.
+
+(** Byte equality preserves the entire component, including empty strings. *)
+Fixpoint NameComponent_eqb (a b : list nat) : bool :=
+  match a, b with
+  | [], [] => true
+  | x :: xs, y :: ys => Nat.eqb x y && NameComponent_eqb xs ys
+  | _, _ => false
+  end.
+
+Lemma NameComponent_eqb_eq : forall a b, NameComponent_eqb a b = true <-> a = b.
+Proof.
+  induction a as [|x xs IH]; intros [|y ys]; simpl; try tauto; try (split; discriminate).
+  rewrite andb_true_iff, Nat.eqb_eq, IH. split; [intros [-> ->]; reflexivity|].
+  intro H; inversion H; auto.
+Qed.
+
+Lemma NameComponent_eqb_refl : forall a, NameComponent_eqb a a = true.
+Proof. intro a; apply NameComponent_eqb_eq; reflexivity. Qed.
 
 Fixpoint Name_eqb (a b : Name) : bool :=
   match a, b with
   | NAnon, NAnon => true
-  | NStr p1 s1, NStr p2 s2 => Name_eqb p1 p2 && Nat.eqb s1 s2
+  | NStr p1 s1, NStr p2 s2 => Name_eqb p1 p2 && NameComponent_eqb s1 s2
   | NNum p1 n1, NNum p2 n2 => Name_eqb p1 p2 && Nat.eqb n1 n2
   | _, _ => false
   end.
@@ -35,7 +53,7 @@ Fixpoint Name_eqb (a b : Name) : bool :=
 Theorem Name_eqb_refl : forall a : Name, Name_eqb a a = true.
 Proof.
   induction a as [| p IHp s | p IHp n]; simpl; auto.
-  - rewrite IHp, Nat.eqb_refl. reflexivity.
+  - rewrite IHp, NameComponent_eqb_refl. reflexivity.
   - rewrite IHp, Nat.eqb_refl. reflexivity.
 Qed.
 
@@ -43,8 +61,8 @@ Theorem Name_eqb_eq : forall a b : Name, Name_eqb a b = true <-> a = b.
 Proof.
   induction a as [| p1 IHp1 s1 | p1 IHp1 n1]; intros [| p2 s2 | p2 n2]; simpl; split; intro H; try discriminate; auto.
   - apply andb_true_iff in H as [H1 H2].
-    apply IHp1 in H1. apply Nat.eqb_eq in H2. subst. reflexivity.
-  - inversion H; subst. rewrite Name_eqb_refl, Nat.eqb_refl. reflexivity.
+    apply IHp1 in H1. apply NameComponent_eqb_eq in H2. subst. reflexivity.
+  - inversion H; subst. rewrite Name_eqb_refl, NameComponent_eqb_refl. reflexivity.
   - apply andb_true_iff in H as [H1 H2].
     apply IHp1 in H1. apply Nat.eqb_eq in H2. subst. reflexivity.
   - inversion H; subst. rewrite Name_eqb_refl, Nat.eqb_refl. reflexivity.
@@ -77,39 +95,39 @@ Fixpoint Name_nodup (ns : list Name) : bool :=
   | n :: rest => negb (Name_mem n rest) && Name_nodup rest
   end.
 
-(** Pinned basis constant names *)
-Definition falseName         : Name := NStr NAnon 1.
-Definition falseRecName      : Name := NStr falseName 1.
-Definition emptyName         : Name := NStr NAnon 2.
-Definition emptyRecName      : Name := NStr emptyName 1.
-Definition eqName            : Name := NStr NAnon 3.
-Definition eqReflName        : Name := NStr eqName 1.
-Definition eqRecName         : Name := NStr eqName 2.
-Definition natName           : Name := NStr NAnon 4.
-Definition natZeroName       : Name := NStr natName 1.
-Definition natSuccName       : Name := NStr natName 2.
-Definition natRecName        : Name := NStr natName 3.
-Definition natDivName        : Name := NStr natName 4.
-Definition natModName        : Name := NStr natName 5.
-Definition quotName          : Name := NStr NAnon 5.
-Definition quotMkName        : Name := NStr quotName 1.
-Definition quotLiftName      : Name := NStr quotName 2.
-Definition quotIndName       : Name := NStr quotName 3.
-Definition quotSoundName     : Name := NStr quotName 4.
-Definition sorryAxName       : Name := NStr NAnon 6.
-Definition propextName       : Name := NStr NAnon 7.
-Definition choiceName        : Name := NStr NAnon 8.
-Definition trustCompilerName : Name := NStr NAnon 9.
-Definition ofReduceNatName   : Name := NStr NAnon 10.
-Definition ofReduceBoolName  : Name := NStr NAnon 11.
-Definition charName          : Name := NStr NAnon 12.
-Definition charOfNatName     : Name := NStr charName 1.
-Definition listName          : Name := NStr NAnon 13.
-Definition listNilName       : Name := NStr listName 1.
-Definition listConsName      : Name := NStr listName 2.
-Definition stringOfListName  : Name := NStr NAnon 14.
-Definition uParamName        : Name := NStr NAnon 100.
-Definition vParamName        : Name := NStr NAnon 101.
+(** Pinned names use their actual UTF-8 components, never numeric aliases. *)
+Definition falseName : Name := NStr NAnon [70; 97; 108; 115; 101].
+Definition falseRecName : Name := NStr falseName [114; 101; 99].
+Definition emptyName : Name := NStr NAnon [69; 109; 112; 116; 121].
+Definition emptyRecName : Name := NStr emptyName [114; 101; 99].
+Definition eqName : Name := NStr NAnon [69; 113].
+Definition eqReflName : Name := NStr eqName [114; 101; 102; 108].
+Definition eqRecName : Name := NStr eqName [114; 101; 99].
+Definition natName : Name := NStr NAnon [78; 97; 116].
+Definition natZeroName : Name := NStr natName [122; 101; 114; 111].
+Definition natSuccName : Name := NStr natName [115; 117; 99; 99].
+Definition natRecName : Name := NStr natName [114; 101; 99].
+Definition natDivName : Name := NStr natName [100; 105; 118].
+Definition natModName : Name := NStr natName [109; 111; 100].
+Definition quotName : Name := NStr NAnon [81; 117; 111; 116].
+Definition quotMkName : Name := NStr quotName [109; 107].
+Definition quotLiftName : Name := NStr quotName [108; 105; 102; 116].
+Definition quotIndName : Name := NStr quotName [105; 110; 100].
+Definition quotSoundName : Name := NStr quotName [115; 111; 117; 110; 100].
+Definition sorryAxName : Name := NStr NAnon [115; 111; 114; 114; 121; 65; 120].
+Definition propextName : Name := NStr NAnon [112; 114; 111; 112; 101; 120; 116].
+Definition choiceName : Name := NStr (NStr NAnon [67; 108; 97; 115; 115; 105; 99; 97; 108]) [99; 104; 111; 105; 99; 101].
+Definition trustCompilerName : Name := NStr (NStr NAnon [76; 101; 97; 110]) [116; 114; 117; 115; 116; 67; 111; 109; 112; 105; 108; 101; 114].
+Definition ofReduceNatName : Name := NStr (NStr NAnon [76; 101; 97; 110]) [111; 102; 82; 101; 100; 117; 99; 101; 78; 97; 116].
+Definition ofReduceBoolName : Name := NStr (NStr NAnon [76; 101; 97; 110]) [111; 102; 82; 101; 100; 117; 99; 101; 66; 111; 111; 108].
+Definition charName : Name := NStr NAnon [67; 104; 97; 114].
+Definition charOfNatName : Name := NStr charName [111; 102; 78; 97; 116].
+Definition listName : Name := NStr NAnon [76; 105; 115; 116].
+Definition listNilName : Name := NStr listName [110; 105; 108].
+Definition listConsName : Name := NStr listName [99; 111; 110; 115].
+Definition stringOfListName : Name := NStr (NStr NAnon [83; 116; 114; 105; 110; 103]) [111; 102; 76; 105; 115; 116].
+Definition uParamName : Name := NStr NAnon [117].
+Definition vParamName : Name := NStr NAnon [118].
 
 Definition reservedBasisNames : list Name :=
   [falseName; falseRecName; emptyName; emptyRecName;

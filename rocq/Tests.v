@@ -95,19 +95,19 @@ Example test_parseNat_multiDigit :
 Proof. vm_compute. split; reflexivity. Qed.
 
 Example test_scanLine_multiDigit :
-  scanLine (line_nameFalse 123) = inr (LRNameStr 123 0 1) /\
+  scanLine (line_nameFalse 123) = inr (LRNameStr 123 0 [70; 97; 108; 115; 101]) /\
   scanLine (line_constFalse 234 123) = inr (LRExprConst 234 123 []) /\
-  scanLine (line_nameThm 345 456) = inr (LRNameStr 345 0 456) /\
+  scanLine (line_nameThm 345 456) = inr (LRNameStr 345 0 [52; 53; 54]) /\
   scanLine (line_thm 345 234 111) = inr (LRDeclThm 345 234 111).
 Proof. vm_compute. repeat split; reflexivity. Qed.
 
 (** ** 5. Valid Declaration Stream Acceptance & Model Existence Test *)
 
 (** Custom names for a valid user declaration stream *)
-Definition idPropName : Name := NStr NAnon 200.
-Definition unitIndName : Name := NStr NAnon 201.
-Definition unitCtorName : Name := NStr NAnon 202.
-Definition unitRecName : Name := NStr NAnon 203.
+Definition idPropName : Name := NStr NAnon [50; 48; 48].
+Definition unitIndName : Name := NStr NAnon [50; 48; 49].
+Definition unitCtorName : Name := NStr NAnon [50; 48; 50].
+Definition unitRecName : Name := NStr NAnon [50; 48; 51].
 
 (** Theorem `id_prop : forall (P : Prop), P -> P := fun (P : Prop) (h : P) => h` *)
 Definition idPropType : Expr :=
@@ -118,7 +118,7 @@ Definition idPropProof : Expr :=
 
 Definition validDeclStream : list Declaration :=
   builtinPreludeDecls ++
-  [ DeclQuot QType (mkConstantVal (NStr quotName 1) [uParamName]
+  [ DeclQuot QType (mkConstantVal (quotMkName) [uParamName]
       (EForall (ESort (LParam uParamName)) (ESort (LParam uParamName))));
     DeclInd
       [ CIInd (mkConstantVal unitIndName [] (ESort (LSucc LZero)))
@@ -159,9 +159,9 @@ Definition sampleFalseExportChunks (v : nat) : list (list nat) :=
           line_thm 56 34 v ++ [10] ].
 
 (** Proof 1 (Direct Execution): For a concrete bogus proof index (`v = 34`), `runPipeline`
-    computes `inl (ErrTypeMismatch (NStr NAnon 90))` *)
+    computes `inl (ErrTypeMismatch (NStr NAnon [57; 48]))` *)
 Example test_sampleFalseExport_rejected_compute :
-  runPipeline (sampleFalseExportChunks 34) = inl (ErrTypeMismatch (NStr NAnon 90)).
+  runPipeline (sampleFalseExportChunks 34) = inl (ErrTypeMismatch (NStr NAnon [57; 48])).
 Proof. vm_compute. reflexivity. Qed.
 
 (** Proof 2 (Universal Consistency Guarantee): For ANY proof index `v : nat`,
@@ -179,3 +179,25 @@ Qed.
 
 Print Assumptions test_validDeclStream_has_model.
 Print Assumptions test_sampleFalseExport_rejected_for_all_proofs.
+
+(** Names are byte components: the former False/1 alias and leading-zero
+    collapse are rejected by concrete computations in the live scanner. *)
+Example test_name_false_not_decimal : falseName <> NStr NAnon [49].
+Proof. discriminate. Qed.
+Example test_name_zero_prefix_distinct : NStr NAnon [48;49] <> NStr NAnon [49].
+Proof. discriminate. Qed.
+Example test_scanner_preserves_zero_prefix :
+  scanLine (tpl_in ++ [49] ++ tpl_strPre0 ++ [48;49] ++ tpl_quoteClose) =
+  inr (LRNameStr 1 0 [48;49]).
+Proof. vm_compute; reflexivity. Qed.
+Example test_numeric_component_distinct : NNum NAnon 1 <> NStr NAnon [49].
+Proof. discriminate. Qed.
+Example test_const_universe_indices :
+  let st := mkStateD [(1,natName)] [(0,LZero);(2,LSucc LZero)] [] [] in
+  applyLine st (LRExprConst 3 1 [2;0]) =
+  inr (mkStateD [(1,natName)] [(0,LZero);(2,LSucc LZero)]
+    [(3,EConst natName [LSucc LZero;LZero])] []).
+Proof. vm_compute; reflexivity. Qed.
+Example test_const_missing_universe_index :
+  applyLine StateD_init (LRExprConst 1 0 [7]) = inl ErrParseError.
+Proof. vm_compute; reflexivity. Qed.

@@ -116,19 +116,19 @@ bootstrap_hol_light() {
       if [ ! -f "pa_j.ml" ]; then
         cp "pa_j/$(pa_j/chooser.sh)" pa_j.ml
       fi
-      ocamlc -w -a -safe-string -c \
+      ocamlc -g -w -a -safe-string -c \
         -pp "camlp5r -I $CAMLP5LIB pa_lexer.cmo pa_extend.cmo q_MLast.cmo" \
         -I "$OCAMLLIB" -I "$CAMLP5LIB" -I "${STREAMS_DIR:-$OCAMLLIB}" pa_j.ml
     fi
 
     if [ ! -f "bignum.cmo" ]; then
       echo "  [2/4] Building arbitrary-precision arithmetic wrapper (bignum.cmo)..."
-      ocamlc -w -a -I "$OCAMLLIB" -I "$ZARITH_DIR" -c -o bignum.cmo bignum_zarith.ml
+      ocamlc -g -w -a -I "$OCAMLLIB" -I "$ZARITH_DIR" -c -o bignum.cmo bignum_zarith.ml
     fi
 
     if [ ! -f "hol_loader.cmo" ]; then
       echo "  [3/4] Building HOL Light file loader (hol_loader.cmo)..."
-      ocamlc -w -a -I "$OCAMLLIB" -c hol_loader.ml -o hol_loader.cmo
+      ocamlc -g -w -a -I "$OCAMLLIB" -c hol_loader.ml -o hol_loader.cmo
     fi
 
     if [ ! -f "hol_fast.cmo" ]; then
@@ -170,7 +170,7 @@ loads "ind_types.ml";;
 loads "lists.ml";;
 EOF
       HOLLIGHT_DIR="$HOLLIGHT_DIR" ocaml -I "$OCAMLLIB" inline_load.ml hol_fast_src.ml hol_fast_inlined.ml -omit-prelude
-      ocamlc -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/unix" -I "$ZARITH_DIR" -I "$HOLLIGHT_DIR" \
+      ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/unix" -I "$ZARITH_DIR" -I "$HOLLIGHT_DIR" \
         -pp "camlp5r -I $CAMLP5LIB pa_lexer.cmo pa_extend.cmo q_MLast.cmo -I $HOLLIGHT_DIR pa_j.cmo" \
         -c hol_loader.cmo bignum.cmo hol_fast_inlined.ml -o hol_fast.cmo
     fi
@@ -191,25 +191,24 @@ BUILD_DIR="$(mktemp -d "${TMPDIR:-/tmp}/verify-con-leche.XXXXXX")"
 BIN_OUT="$BUILD_DIR/verify"
 trap 'rm -rf "$BUILD_DIR"' EXIT
 cp "$SCRIPT_DIR/con_leche.ml" "$SCRIPT_DIR/tests.ml" "$BUILD_DIR/"
+source "$SCRIPT_DIR/build_foundation.sh"
+compile_foundation "$BUILD_DIR"
 
 echo "Compiling con_leche.ml and tests.ml against HOL Light kernel..."
-ocamlc -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$ZARITH_DIR" -I "$HOLLIGHT_DIR" \
+ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$ZARITH_DIR" -I "$HOLLIGHT_DIR" -I "$BUILD_DIR" \
   -open Hol_loader -open Hol_fast \
   -pp "camlp5r -I $CAMLP5LIB pa_lexer.cmo pa_extend.cmo q_MLast.cmo -I $HOLLIGHT_DIR pa_j.cmo" \
   -c "$BUILD_DIR/con_leche.ml"
 
-ocamlc -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$ZARITH_DIR" -I "$HOLLIGHT_DIR" -I "$BUILD_DIR" \
+ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$ZARITH_DIR" -I "$HOLLIGHT_DIR" -I "$BUILD_DIR" \
   -open Hol_loader -open Hol_fast -open Con_leche \
   -pp "camlp5r -I $CAMLP5LIB pa_lexer.cmo pa_extend.cmo q_MLast.cmo -I $HOLLIGHT_DIR pa_j.cmo" \
   -c "$BUILD_DIR/tests.ml"
 
-ocamlc -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$ZARITH_DIR" -I "$HOLLIGHT_DIR" -I "$BUILD_DIR" \
+ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$ZARITH_DIR" -I "$HOLLIGHT_DIR" -I "$BUILD_DIR" \
   unix.cma zarith.cma "$HOLLIGHT_DIR/bignum.cmo" "$HOLLIGHT_DIR/hol_loader.cmo" "$HOLLIGHT_DIR/hol_fast.cmo" \
-  "$BUILD_DIR/con_leche.cmo" "$BUILD_DIR/tests.cmo" \
+  "${FOUNDATION_OBJECTS[@]}" "$BUILD_DIR/con_leche.cmo" "$BUILD_DIR/tests.cmo" \
   -o "$BIN_OUT"
 
 echo "Executing HOL Light proof verification and executable test suite..."
 ocamlrun -I "$OCAMLLIB/stublibs" -I "$ZARITH_DIR" "$BIN_OUT"
-
-echo "Checking replacement foundations and model operations (not yet connected to the legacy checker)..."
-"$SCRIPT_DIR/verify_core.sh"

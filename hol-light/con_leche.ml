@@ -1,5 +1,5 @@
 (* ========================================================================= *)
-(* con_leche.ml: End-to-End Port of leanprover/con-leche and its Consistency *)
+(* con_leche.ml: Checker development with constructed set foundations *)
 (*               Proof to HOL Light                                          *)
 (*                                                                           *)
 (* Ported from: https://github.com/leanprover/con-leche                      *)
@@ -31,583 +31,21 @@ let OPTION_CASES_TAC tm =
 (*    Ported from ConLeche/Model/SetTheory.lean, TwoRegime.lean, LfpSet.lean *)
 (* ------------------------------------------------------------------------- *)
 
-new_type ("V", 0);;
-
-let imax_nat = new_definition
-  `imax_nat m n = if n = 0 then 0 else MAX m n`;;
-
-let IMAX_NAT_ZERO_RIGHT = prove
- (`!m. imax_nat m 0 = 0`,
-  GEN_TAC THEN REWRITE_TAC[imax_nat]);;
-
-let IMAX_NAT_SUCC_RIGHT = prove
- (`!m k. imax_nat m (SUC k) = MAX m (SUC k)`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[imax_nat; NOT_SUC]);;
-
-(* Record of primitive operations for a set-theoretic universe over :V *)
-let st_ops_INDUCT, st_ops_RECURSION = define_type
-  "st_ops = ST_ops (V -> V -> bool)
-                   V
-                   (num -> V)
-                   (V -> (V -> bool) -> V)
-                   (V -> V -> V)
-                   (V -> V)
-                   (V -> V)
-                   (num -> V -> V)";;
-
-let st_mem = new_recursive_definition st_ops_RECURSION
-  `st_mem (ST_ops m pt u s up su p fl) = m`;;
-let st_pt = new_recursive_definition st_ops_RECURSION
-  `st_pt (ST_ops m pt u s up su p fl) = pt`;;
-let st_univ = new_recursive_definition st_ops_RECURSION
-  `st_univ (ST_ops m pt u s up su p fl) = u`;;
-let st_sep = new_recursive_definition st_ops_RECURSION
-  `st_sep (ST_ops m pt u s up su p fl) = s`;;
-let st_upair = new_recursive_definition st_ops_RECURSION
-  `st_upair (ST_ops m pt u s up su p fl) = up`;;
-let st_sUnion = new_recursive_definition st_ops_RECURSION
-  `st_sUnion (ST_ops m pt u s up su p fl) = su`;;
-let st_pow = new_recursive_definition st_ops_RECURSION
-  `st_pow (ST_ops m pt u s up su p fl) = p`;;
-let st_field = new_recursive_definition st_ops_RECURSION
-  `st_field (ST_ops m pt u s up su p fl) = fl`;;
-
-(* Derived set operations over st_ops *)
-let st_Sub = new_definition
-  `st_Sub S A B <=> (!z. st_mem S z A ==> st_mem S z B)`;;
-
-let st_bUnion = new_definition
-  `st_bUnion S A B = st_sUnion S (st_upair S A B)`;;
-
-let st_iteV = new_definition
-  `st_iteV S (P:bool) X Y =
-     st_bUnion S (st_sep S X (\z. P)) (st_sep S Y (\z. ~P))`;;
-
-let st_unitSet = new_definition
-  `st_unitSet S = st_upair S (st_pt S) (st_pt S)`;;
-
-let st_truthVal = new_definition
-  `st_truthVal S (P:bool) = st_sep S (st_unitSet S) (\x. P)`;;
-
-let st_empty = new_definition
-  `st_empty S = st_truthVal S F`;;
-
-let st_eqv = new_definition
-  `st_eqv S (a:V) (b:V) = st_truthVal S (a = b)`;;
-
-let st_Strict = new_definition
-  `st_Strict S A <=> ~(st_pt S = A) /\ ~(?x. st_mem S x (st_pt S)) /\ ~(st_mem S (st_pt S) A)`;;
-
-let st_Strict1 = new_definition
-  `st_Strict1 S A <=> ~(A = st_pt S) /\ ~(st_mem S (st_pt S) A)`;;
-
-let st_IsTy = new_definition
-  `st_IsTy S A <=> ~(A = st_pt S) /\
-     ((st_mem S A (st_univ S 0) /\ (!x. st_mem S x A ==> x = st_pt S)) \/
-      st_Strict1 S A)`;;
-
-let st_typeU = new_definition
-  `st_typeU S n =
-     if n = 0 then st_univ S 0
-     else st_sep S (st_univ S n) (\A. st_mem S A (st_univ S 0) \/ st_Strict1 S A)`;;
-
-(* Ordered pairs, dependent products, function graphs, and application *)
-let st_opair = new_definition
-  `st_opair S a b = st_upair S (st_upair S a a) (st_upair S a b)`;;
-
-let st_piSet = new_definition
-  `st_piSet S A B =
-     st_sep S (st_pow S (st_bUnion S A (st_sUnion S (st_sep S (st_univ S 0) (\z. F)))))
-       (\f. !x. st_mem S x A ==> ?y. st_mem S y (B x) /\ st_mem S (st_opair S x y) f)`;;
-
-let st_graph = new_definition
-  `st_graph S A (f : V -> V) = (@g:V. !x. st_mem S x A ==> st_mem S (st_opair S x (f x)) g)`;;
-
-let st_app = new_definition
-  `st_app S (f : V) (x : V) = (@y:V. st_mem S (st_opair S x y) f)`;;
-
-(* The SetTheory axiom bundle predicate on st_ops *)
-let SET_THEORY = new_definition
-  `SetTheory S <=>
-     (!x y. (!z. st_mem S z x <=> st_mem S z y) ==> x = y) /\
-     (!x A P. st_mem S x (st_sep S A P) <=> st_mem S x A /\ P x) /\
-     (!z a b. st_mem S z (st_upair S a b) <=> z = a \/ z = b) /\
-     (!z A. st_mem S z (st_sUnion S A) <=> ?y. st_mem S y A /\ st_mem S z y) /\
-     (!x A. st_mem S x (st_pow S A) <=> !z. st_mem S z x ==> st_mem S z A) /\
-     (!n. st_mem S (st_univ S n) (st_univ S (SUC n))) /\
-     (!n x y. st_mem S x y /\ st_mem S y (st_univ S n) ==> st_mem S x (st_univ S n)) /\
-     (!n A P. st_mem S A (st_univ S n) ==> st_mem S (st_sep S A P) (st_univ S n)) /\
-     (!x. st_mem S x (st_univ S 0) <=> (!z. st_mem S z x ==> z = st_pt S)) /\
-     (~(?x. st_mem S x (st_pt S))) /\
-     (!n. ~(st_mem S (st_pt S) (st_univ S n))) /\
-     (!A B f. (!x. st_mem S x A ==> st_mem S (f x) (B x))
-              ==> st_mem S (st_graph S A f) (st_piSet S A B)) /\
-     (!A f x. st_mem S x A ==> st_app S (st_graph S A f) x = f x) /\
-     (!A B f x. st_mem S f (st_piSet S A B) /\ st_mem S x A
-                ==> st_mem S (st_app S f x) (B x)) /\
-     (!A B f g. st_mem S f (st_piSet S A B) /\ st_mem S g (st_piSet S A B) /\
-                (!x. st_mem S x A ==> st_app S f x = st_app S g x)
-                ==> f = g) /\
-     (!A B. ~(st_piSet S A B = st_pt S)) /\
-     (!A B. ~(st_mem S (st_pt S) (st_piSet S A B))) /\
-     (!m n A B. st_mem S A (st_univ S m) /\
-                (!x. st_mem S x A ==> st_mem S (B x) (st_univ S n))
-                ==> st_mem S (st_piSet S A B) (st_univ S (MAX m n))) /\
-     (!x. st_app S (st_pt S) x = st_pt S)`;;
-
-(* Two-regime dependent product and lambda abstraction *)
-let st_piR = new_definition
-  `st_piR S (p:bool) A B =
-     st_iteV S p
-       (st_truthVal S (!x. st_mem S x A ==> st_mem S (st_pt S) (B x)))
-       (st_piSet S A B)`;;
-
-let st_lamR = new_definition
-  `st_lamR S (p:bool) A f =
-     st_iteV S p (st_pt S) (st_graph S A f)`;;
-
-let st_piV = new_definition
-  `st_piV S A B =
-     st_piR S (!x. st_mem S x A ==> st_mem S (B x) (st_univ S 0)) A B`;;
-
-let st_lamV = new_definition
-  `st_lamV S A f =
-     st_lamR S (!x. st_mem S x A ==> f x = st_pt S) A f`;;
-
-let st_appV = new_definition
-  `st_appV S B f x =
-     st_iteV S (st_mem S (B x) (st_univ S 0)) (st_pt S) (st_app S f x)`;;
-
-(* Fundamental SetTheory lemmas *)
-let ST_EXT = prove
- (`!S x y. SetTheory S /\ (!z. st_mem S z x <=> st_mem S z y) ==> x = y`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[SET_THEORY] THEN
-  DISCH_THEN (CONJUNCTS_THEN2 (MP_TAC o CONJUNCT1) ASSUME_TAC) THEN
-  DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[]);;
-
-let ST_SUB_REFL = prove
- (`!S A. st_Sub S A A`,
-  REWRITE_TAC[st_Sub]);;
-
-let ST_SUB_TRANS = prove
- (`!S A B C. st_Sub S A B /\ st_Sub S B C ==> st_Sub S A C`,
-  REWRITE_TAC[st_Sub] THEN MESON_TAC[]);;
-
-let ST_SUB_ANTISYMM = prove
- (`!S A B. SetTheory S /\ st_Sub S A B /\ st_Sub S B A ==> A = B`,
-  REWRITE_TAC[st_Sub] THEN MESON_TAC[ST_EXT]);;
-
-let ST_MEM_SEP = prove
- (`!S x A P. SetTheory S ==> (st_mem S x (st_sep S A P) <=> st_mem S x A /\ P x)`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[SET_THEORY] THEN
-  DISCH_THEN (ACCEPT_TAC o SPEC_ALL o CONJUNCT1 o CONJUNCT2));;
-
-let ST_MEM_UPAIR = prove
- (`!S z a b. SetTheory S ==> (st_mem S z (st_upair S a b) <=> z = a \/ z = b)`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[SET_THEORY] THEN
-  DISCH_THEN (ACCEPT_TAC o SPEC_ALL o CONJUNCT1 o CONJUNCT2 o CONJUNCT2));;
-
-let ST_MEM_SUNION = prove
- (`!S z A. SetTheory S ==> (st_mem S z (st_sUnion S A) <=> ?y. st_mem S y A /\ st_mem S z y)`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[SET_THEORY] THEN
-  DISCH_THEN (ACCEPT_TAC o SPEC_ALL o CONJUNCT1 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2));;
-
-let ST_UNIV_MEM_SUCC = prove
- (`!S n. SetTheory S ==> st_mem S (st_univ S n) (st_univ S (SUC n))`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[SET_THEORY] THEN
-  DISCH_THEN (ACCEPT_TAC o SPEC_ALL o CONJUNCT1 o
-    CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2));;
-
-let ST_UNIV_TRANS = prove
- (`!S n x y. SetTheory S /\ st_mem S x y /\ st_mem S y (st_univ S n)
-             ==> st_mem S x (st_univ S n)`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[SET_THEORY] THEN
-  DISCH_THEN (CONJUNCTS_THEN2
-    (MP_TAC o SPECL [`n:num`; `x:V`; `y:V`] o CONJUNCT1 o
-     CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2)
-    ASSUME_TAC) THEN
-  ASM_REWRITE_TAC[]);;
-
-let ST_SEP_MEM_UNIV = prove
- (`!S n A P. SetTheory S /\ st_mem S A (st_univ S n)
-             ==> st_mem S (st_sep S A P) (st_univ S n)`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[SET_THEORY] THEN
-  DISCH_THEN (CONJUNCTS_THEN2
-    (MP_TAC o SPECL [`n:num`; `A:V`; `P:V->bool`] o CONJUNCT1 o
-     CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2)
-    ASSUME_TAC) THEN
-  ASM_REWRITE_TAC[]);;
-
-let ST_MEM_UNIV_ZERO = prove
- (`!S x. SetTheory S ==> (st_mem S x (st_univ S 0) <=> (!z. st_mem S z x ==> z = st_pt S))`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[SET_THEORY] THEN
-  DISCH_THEN (ACCEPT_TAC o SPEC_ALL o CONJUNCT1 o
-    CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2));;
-
-let ST_NOT_MEM_PT = prove
- (`!S x. SetTheory S ==> ~(st_mem S x (st_pt S))`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[SET_THEORY] THEN
-  DISCH_THEN (MP_TAC o CONJUNCT1 o
-    CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o
-    CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2) THEN
-  MESON_TAC[]);;
-
-let ST_PT_NOT_MEM_UNIV = prove
- (`!S n. SetTheory S ==> ~(st_mem S (st_pt S) (st_univ S n))`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[SET_THEORY] THEN
-  DISCH_THEN (ACCEPT_TAC o SPEC_ALL o CONJUNCT1 o
-    CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o
-    CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2));;
-
-let ST_GRAPH_MEM_PISET = prove
- (`!S A B f. SetTheory S /\ (!x. st_mem S x A ==> st_mem S (f x) (B x))
-             ==> st_mem S (st_graph S A f) (st_piSet S A B)`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[SET_THEORY] THEN
-  DISCH_THEN (CONJUNCTS_THEN2
-    (MP_TAC o SPECL [`A:V`; `B:V->V`; `f:V->V`] o CONJUNCT1 o
-     CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o
-     CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2)
-    ASSUME_TAC) THEN
-  ASM_REWRITE_TAC[]);;
-
-let ST_APP_GRAPH = prove
- (`!S A f x. SetTheory S /\ st_mem S x A ==> st_app S (st_graph S A f) x = f x`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[SET_THEORY] THEN
-  DISCH_THEN (CONJUNCTS_THEN2
-    (MP_TAC o SPECL [`A:V`; `f:V->V`; `x:V`] o CONJUNCT1 o
-     CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o
-     CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2)
-    ASSUME_TAC) THEN
-  ASM_REWRITE_TAC[]);;
-
-let ST_APP_MEM_PISET = prove
- (`!S A B f x. SetTheory S /\ st_mem S f (st_piSet S A B) /\ st_mem S x A
-               ==> st_mem S (st_app S f x) (B x)`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[SET_THEORY] THEN
-  DISCH_THEN (CONJUNCTS_THEN2
-    (MP_TAC o SPECL [`A:V`; `B:V->V`; `f:V`; `x:V`] o CONJUNCT1 o
-     CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o
-     CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o
-     CONJUNCT2 o CONJUNCT2 o CONJUNCT2)
-    ASSUME_TAC) THEN
-  ASM_REWRITE_TAC[]);;
-
-let ST_PISET_NE_PT = prove
- (`!S A B. SetTheory S ==> ~(st_piSet S A B = st_pt S)`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[SET_THEORY] THEN
-  DISCH_THEN (ACCEPT_TAC o SPEC_ALL o CONJUNCT1 o
-    CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o
-    CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o
-    CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2));;
-
-let ST_PT_NOT_MEM_PISET = prove
- (`!S A B. SetTheory S ==> ~(st_mem S (st_pt S) (st_piSet S A B))`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[SET_THEORY] THEN
-  DISCH_THEN (ACCEPT_TAC o SPEC_ALL o CONJUNCT1 o
-    CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o
-    CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o
-    CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2 o CONJUNCT2));;
-
-let ST_MEM_BUNION = prove
- (`!S z A B. SetTheory S ==> (st_mem S z (st_bUnion S A B) <=> st_mem S z A \/ st_mem S z B)`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[st_bUnion] THEN
-  ASM_SIMP_TAC[ST_MEM_SUNION; ST_MEM_UPAIR] THEN MESON_TAC[]);;
-
-let ST_MEM_TRUTHVAL = prove
- (`!S x P. SetTheory S
-           ==> (st_mem S x (st_truthVal S P) <=> x = st_pt S /\ P)`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[st_truthVal; st_unitSet] THEN
-  ASM_SIMP_TAC[ST_MEM_SEP; ST_MEM_UPAIR]);;
-
-let ST_NOT_MEM_EMPTY = prove
- (`!S x. SetTheory S ==> ~(st_mem S x (st_empty S))`,
-  SIMP_TAC[st_empty; ST_MEM_TRUTHVAL]);;
-
-let ST_EQ_OF_MEM_EQV = prove
- (`!S x a b. SetTheory S /\ st_mem S x (st_eqv S a b) ==> a = b`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[st_eqv] THEN
-  DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
-  ASM_SIMP_TAC[ST_MEM_TRUTHVAL]);;
-
-let ST_MEM_EQV_REFL = prove
- (`!S a. SetTheory S ==> st_mem S (st_pt S) (st_eqv S a a)`,
-  SIMP_TAC[st_eqv; ST_MEM_TRUTHVAL]);;
-
-let ST_ITEV_TRUE = prove
- (`!S (P:bool) X Y. SetTheory S /\ P ==> st_iteV S P X Y = X`,
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC ST_EXT THEN
-  EXISTS_TAC `S:st_ops` THEN ASM_REWRITE_TAC[st_iteV] THEN
-  ASM_SIMP_TAC[ST_MEM_BUNION; ST_MEM_SEP]);;
-
-let ST_ITEV_FALSE = prove
- (`!S (P:bool) X Y. SetTheory S /\ ~P ==> st_iteV S P X Y = Y`,
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC ST_EXT THEN
-  EXISTS_TAC `S:st_ops` THEN ASM_REWRITE_TAC[st_iteV] THEN
-  ASM_SIMP_TAC[ST_MEM_BUNION; ST_MEM_SEP]);;
-
-let ST_TRUTHVAL_MEM_UNIV_ZERO = prove
- (`!S P. SetTheory S ==> st_mem S (st_truthVal S P) (st_univ S 0)`,
-  REPEAT STRIP_TAC THEN ASM_SIMP_TAC[ST_MEM_UNIV_ZERO; ST_MEM_TRUTHVAL]);;
-
-let ST_EQV_MEM_UNIV_ZERO = prove
- (`!S a b. SetTheory S ==> st_mem S (st_eqv S a b) (st_univ S 0)`,
-  REWRITE_TAC[st_eqv; ST_TRUTHVAL_MEM_UNIV_ZERO]);;
-
-let ST_UNIV_CUMUL = prove
- (`!n S x. SetTheory S /\ st_mem S x (st_univ S 0) ==> st_mem S x (st_univ S n)`,
-  INDUCT_TAC THEN SIMP_TAC[] THEN REPEAT STRIP_TAC THEN
-  MATCH_MP_TAC ST_UNIV_TRANS THEN EXISTS_TAC `st_univ S n` THEN
-  ASM_SIMP_TAC[ST_UNIV_MEM_SUCC]);;
-
-let ST_EMPTY_MEM_UNIV = prove
- (`!S n. SetTheory S ==> st_mem S (st_empty S) (st_univ S n)`,
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC ST_UNIV_CUMUL THEN
-  ASM_REWRITE_TAC[st_empty] THEN ASM_SIMP_TAC[ST_TRUTHVAL_MEM_UNIV_ZERO]);;
-
-let ST_EMPTY_NE_PT = prove
- (`!S. SetTheory S ==> ~(st_empty S = st_pt S)`,
-  REPEAT STRIP_TAC THEN
-  MP_TAC (ISPECL [`S:st_ops`; `0`] ST_EMPTY_MEM_UNIV) THEN
-  ASM_REWRITE_TAC[] THEN ASM_SIMP_TAC[ST_PT_NOT_MEM_UNIV]);;
-
-let ST_EMPTY_MEM_TYPEU = prove
- (`!S n. SetTheory S ==> st_mem S (st_empty S) (st_typeU S n)`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[st_typeU] THEN
-  COND_CASES_TAC THEN ASM_SIMP_TAC[ST_EMPTY_MEM_UNIV; ST_MEM_SEP]);;
-
-let ST_TYPEU_NE_PT = prove
- (`!S n. SetTheory S ==> ~(st_typeU S n = st_pt S)`,
-  REPEAT STRIP_TAC THEN
-  MP_TAC (ISPECL [`S:st_ops`; `n:num`] ST_EMPTY_MEM_TYPEU) THEN
-  ASM_REWRITE_TAC[] THEN ASM_SIMP_TAC[ST_NOT_MEM_PT]);;
-
-let ST_ISTY_TYPEU = prove
- (`!S n. SetTheory S ==> st_IsTy S (st_typeU S n)`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[st_IsTy; st_Strict1] THEN
-  ASM_SIMP_TAC[ST_TYPEU_NE_PT] THEN DISJ2_TAC THEN
-  REWRITE_TAC[st_typeU] THEN COND_CASES_TAC THEN
-  ASM_SIMP_TAC[ST_MEM_SEP; ST_PT_NOT_MEM_UNIV]);;
-
-let ST_ISTY_OF_MEM_TYPEU = prove
- (`!S n A. SetTheory S /\ st_mem S A (st_typeU S n) ==> st_IsTy S A`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[st_typeU; st_IsTy] THEN
-  COND_CASES_TAC THENL
-  [STRIP_TAC THEN CONJ_TAC THENL
-   [ASM_MESON_TAC[ST_PT_NOT_MEM_UNIV];
-    DISJ1_TAC THEN ASM_MESON_TAC[ST_MEM_UNIV_ZERO]];
-   DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
-   ASM_SIMP_TAC[ST_MEM_SEP] THEN STRIP_TAC THENL
-   [CONJ_TAC THENL
-    [ASM_MESON_TAC[ST_PT_NOT_MEM_UNIV];
-     DISJ1_TAC THEN ASM_MESON_TAC[ST_MEM_UNIV_ZERO]];
-    UNDISCH_TAC `st_Strict1 S A` THEN REWRITE_TAC[st_Strict1] THEN MESON_TAC[]]]);;
-
-let ST_ISTY_PIV = prove
- (`!S A B. SetTheory S ==> st_IsTy S (st_piV S A B)`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[st_piV; st_piR] THEN
-  ASM_CASES_TAC `!x. st_mem S x A ==> st_mem S (B x) (st_univ S 0)` THENL
-  [ASM_SIMP_TAC[ST_ITEV_TRUE] THEN REWRITE_TAC[st_IsTy] THEN CONJ_TAC THENL
-   [MP_TAC (ISPECL [`S:st_ops`; `!x. st_mem S x A ==> st_mem S (st_pt S) (B x)`]
-              ST_TRUTHVAL_MEM_UNIV_ZERO) THEN
-    ASM_MESON_TAC[ST_PT_NOT_MEM_UNIV];
-    DISJ1_TAC THEN
-    MP_TAC (ISPECL [`S:st_ops`; `!x. st_mem S x A ==> st_mem S (st_pt S) (B x)`]
-              ST_TRUTHVAL_MEM_UNIV_ZERO) THEN
-    ASM_SIMP_TAC[ST_MEM_TRUTHVAL]];
-   ASM_SIMP_TAC[ST_ITEV_FALSE] THEN REWRITE_TAC[st_IsTy; st_Strict1] THEN
-   ASM_SIMP_TAC[ST_PISET_NE_PT; ST_PT_NOT_MEM_PISET]]);;
-
-let ST_NE_PT_OF_ISTY = prove
- (`!S B y.
-     st_IsTy S B /\ ~(st_mem S B (st_univ S 0)) /\ st_mem S y B
-     ==> ~(y = st_pt S)`,
-  REWRITE_TAC[st_IsTy; st_Strict1] THEN MESON_TAC[]);;
-
-let ST_LAMV_TRUE = prove
- (`!S A f. SetTheory S /\ (!x. st_mem S x A ==> f x = st_pt S)
-           ==> st_lamV S A f = st_pt S`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[st_lamV; st_lamR] THEN
-  ASM_SIMP_TAC[ST_ITEV_TRUE]);;
-
-let ST_LAMV_FALSE = prove
- (`!S A f. SetTheory S /\ ~(!x. st_mem S x A ==> f x = st_pt S)
-           ==> st_lamV S A f = st_graph S A f`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[st_lamV; st_lamR] THEN
-  ASM_SIMP_TAC[ST_ITEV_FALSE]);;
-
-let ST_PIV_TRUE = prove
- (`!S A B. SetTheory S /\ (!x. st_mem S x A ==> st_mem S (B x) (st_univ S 0))
-           ==> st_piV S A B = st_truthVal S (!x. st_mem S x A ==> st_mem S (st_pt S) (B x))`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[st_piV; st_piR] THEN
-  ASM_SIMP_TAC[ST_ITEV_TRUE]);;
-
-let ST_PIV_FALSE = prove
- (`!S A B. SetTheory S /\ ~(!x. st_mem S x A ==> st_mem S (B x) (st_univ S 0))
-           ==> st_piV S A B = st_piSet S A B`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[st_piV; st_piR] THEN
-  ASM_SIMP_TAC[ST_ITEV_FALSE]);;
-
-let ST_NOT_PTBODY_OF_NOT_PROPFIBRES = prove
- (`!S A B f.
-     (!x. st_mem S x A ==> st_mem S (f x) (B x)) /\
-     (!x. st_mem S x A ==> st_IsTy S (B x)) /\
-     ~(!x. st_mem S x A ==> st_mem S (B x) (st_univ S 0))
-     ==> ~(!x. st_mem S x A ==> f x = st_pt S)`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[st_IsTy; st_Strict1] THEN MESON_TAC[]);;
-
-let ST_PTBODY_OF_PROPFIBRES = prove
- (`!S A B f.
-     SetTheory S /\
-     (!x. st_mem S x A ==> st_mem S (f x) (B x)) /\
-     (!x. st_mem S x A ==> st_mem S (B x) (st_univ S 0))
-     ==> (!x. st_mem S x A ==> f x = st_pt S) /\
-         (!x. st_mem S x A ==> st_mem S (st_pt S) (B x))`,
-  REPEAT GEN_TAC THEN DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
-  ASM_SIMP_TAC[ST_MEM_UNIV_ZERO] THEN MESON_TAC[]);;
-
-let ST_LAMV_MEM = prove
- (`!S A B f.
-     SetTheory S /\
-     (!x. st_mem S x A ==> st_mem S (f x) (B x)) /\
-     (!x. st_mem S x A ==> st_IsTy S (B x))
-     ==> st_mem S (st_lamV S A f) (st_piV S A B)`,
-  REPEAT STRIP_TAC THEN
-  ASM_CASES_TAC `!x. st_mem S x A ==> st_mem S (B x) (st_univ S 0)` THENL
-  [MP_TAC (ISPECL [`S:st_ops`; `A:V`; `B:V->V`; `f:V->V`] ST_PTBODY_OF_PROPFIBRES) THEN
-   ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
-   ASM_SIMP_TAC[ST_LAMV_TRUE; ST_PIV_TRUE; ST_MEM_TRUTHVAL];
-   MP_TAC (ISPECL [`S:st_ops`; `A:V`; `B:V->V`; `f:V->V`] ST_NOT_PTBODY_OF_NOT_PROPFIBRES) THEN
-   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
-   ASM_SIMP_TAC[ST_LAMV_FALSE; ST_PIV_FALSE; ST_GRAPH_MEM_PISET]]);;
-
-let ST_APP_MEM_PIV = prove
- (`!S A B f a.
-     SetTheory S /\
-     st_mem S f (st_piV S A B) /\
-     st_mem S a A /\
-     ~(f = st_pt S)
-     ==> st_mem S (st_app S f a) (B a)`,
-  REPEAT GEN_TAC THEN
-  ASM_CASES_TAC `!x. st_mem S x A ==> st_mem S (B x) (st_univ S 0)` THENL
-  [STRIP_TAC THEN
-   MP_TAC (ISPECL [`S:st_ops`; `A:V`; `B:V->V`] ST_PIV_TRUE) THEN
-   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
-   UNDISCH_TAC `st_mem S f (st_piV S A B)` THEN
-   ASM_SIMP_TAC[ST_MEM_TRUTHVAL];
-   STRIP_TAC THEN
-   MP_TAC (ISPECL [`S:st_ops`; `A:V`; `B:V->V`] ST_PIV_FALSE) THEN
-   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
-   MATCH_MP_TAC ST_APP_MEM_PISET THEN EXISTS_TAC `A:V` THEN
-   UNDISCH_TAC `st_mem S f (st_piV S A B)` THEN
-   ASM_SIMP_TAC[]]);;
-
-let ST_APP_LAMV = prove
- (`!S A f a.
-     SetTheory S /\ st_mem S a A /\
-     ~(!x. st_mem S x A ==> f x = st_pt S)
-     ==> st_app S (st_lamV S A f) a = f a`,
-  SIMP_TAC[ST_LAMV_FALSE; ST_APP_GRAPH]);;
-
-let ST_PISET_MEM_UNIV = prove
- (`!S m n A B.
-     SetTheory S /\
-     st_mem S A (st_univ S m) /\
-     (!x. st_mem S x A ==> st_mem S (B x) (st_univ S n))
-     ==> st_mem S (st_piSet S A B) (st_univ S (MAX m n))`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[SET_THEORY] THEN
-  STRIP_TAC THEN FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]);;
-
-let ST_APP_PT = prove
- (`!S x. SetTheory S ==> st_app S (st_pt S) x = st_pt S`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[SET_THEORY] THEN
-  STRIP_TAC THEN ASM_REWRITE_TAC[]);;
-
-let ST_APP_LAMV_ALL = prove
- (`!S A f a.
-     SetTheory S /\ st_mem S a A
-     ==> st_app S (st_lamV S A f) a = f a`,
-  REPEAT STRIP_TAC THEN
-  ASM_CASES_TAC `!x. st_mem S x A ==> f x = st_pt S` THENL
-  [ASM_SIMP_TAC[ST_LAMV_TRUE; ST_APP_PT] THEN ASM_MESON_TAC[];
-   ASM_SIMP_TAC[ST_LAMV_FALSE; ST_APP_GRAPH]]);;
-
-let ST_APP_MEM_PIV_ALL = prove
- (`!S A B f a.
-     SetTheory S /\
-     st_mem S f (st_piV S A B) /\
-     st_mem S a A
-     ==> st_mem S (st_app S f a) (B a)`,
-  REPEAT GEN_TAC THEN
-  ASM_CASES_TAC `!x. st_mem S x A ==> st_mem S (B x) (st_univ S 0)` THENL
-  [STRIP_TAC THEN
-   MP_TAC (ISPECL [`S:st_ops`; `A:V`; `B:V->V`] ST_PIV_TRUE) THEN
-   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
-   UNDISCH_TAC `st_mem S f (st_piV S A B)` THEN
-   ASM_SIMP_TAC[ST_MEM_TRUTHVAL; ST_APP_PT];
-   STRIP_TAC THEN
-   MP_TAC (ISPECL [`S:st_ops`; `A:V`; `B:V->V`] ST_PIV_FALSE) THEN
-   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
-   MATCH_MP_TAC ST_APP_MEM_PISET THEN EXISTS_TAC `A:V` THEN
-   UNDISCH_TAC `st_mem S f (st_piV S A B)` THEN
-   ASM_SIMP_TAC[]]);;
-
-let ST_MEM_UNIV_OF_MEM_TYPEU = prove
- (`!S n A. SetTheory S /\ st_mem S A (st_typeU S n) ==> st_mem S A (st_univ S n)`,
-  GEN_TAC THEN INDUCT_TAC THEN GEN_TAC THEN
-  REWRITE_TAC[st_typeU; NOT_SUC; IMP_CONJ] THEN SIMP_TAC[ST_MEM_SEP]);;
-
-let ST_TYPEU_MEM_TYPEU_SUCC = prove
- (`!S n. SetTheory S ==> st_mem S (st_typeU S n) (st_typeU S (SUC n))`,
-  REPEAT STRIP_TAC THEN
-  GEN_REWRITE_TAC RAND_CONV [st_typeU] THEN REWRITE_TAC[NOT_SUC] THEN
-  ASM_SIMP_TAC[ST_MEM_SEP] THEN CONJ_TAC THENL
-  [REWRITE_TAC[st_typeU] THEN COND_CASES_TAC THEN
-   ASM_SIMP_TAC[ST_UNIV_MEM_SUCC; ST_SEP_MEM_UNIV];
-   DISJ2_TAC THEN REWRITE_TAC[st_Strict1] THEN
-   ASM_SIMP_TAC[ST_TYPEU_NE_PT] THEN
-   REWRITE_TAC[st_typeU] THEN COND_CASES_TAC THEN
-   ASM_SIMP_TAC[ST_PT_NOT_MEM_UNIV; ST_MEM_SEP]]);;
-
-let ST_PIV_MEM_TYPEU = prove
- (`!S u v A B.
-     SetTheory S /\
-     st_mem S A (st_typeU S u) /\
-     (!x. st_mem S x A ==> st_mem S (B x) (st_typeU S v))
-     ==> st_mem S (st_piV S A B) (st_typeU S (imax_nat u v))`,
-  GEN_TAC THEN GEN_TAC THEN INDUCT_TAC THEN REPEAT GEN_TAC THEN STRIP_TAC THENL
-  [REWRITE_TAC[IMAX_NAT_ZERO_RIGHT] THEN
-   SUBGOAL_THEN `!x. st_mem S x A ==> st_mem S (B x) (st_univ S 0)` ASSUME_TAC THENL
-   [REPEAT STRIP_TAC THEN
-    MP_TAC (ISPECL [`S:st_ops`; `0`; `B (x:V):V`] ST_MEM_UNIV_OF_MEM_TYPEU) THEN
-    ASM_SIMP_TAC[];
-    ASM_SIMP_TAC[ST_PIV_TRUE] THEN REWRITE_TAC[st_typeU] THEN
-    ASM_SIMP_TAC[ST_TRUTHVAL_MEM_UNIV_ZERO]];
-   REWRITE_TAC[IMAX_NAT_SUCC_RIGHT] THEN
-   SUBGOAL_THEN `~(MAX u (SUC v) = 0)` ASSUME_TAC THENL
-   [REWRITE_TAC[MAX] THEN COND_CASES_TAC THEN REWRITE_TAC[NOT_SUC] THEN DISCH_THEN SUBST_ALL_TAC THEN POP_ASSUM MP_TAC THEN REWRITE_TAC[LE_0];
-    REWRITE_TAC[st_typeU] THEN ASM_SIMP_TAC[ST_MEM_SEP] THEN
-    ASM_CASES_TAC `!x. st_mem S x A ==> st_mem S (B x) (st_univ S 0)` THENL
-    [ASM_SIMP_TAC[ST_PIV_TRUE] THEN CONJ_TAC THENL
-     [MATCH_MP_TAC ST_UNIV_CUMUL THEN ASM_SIMP_TAC[ST_TRUTHVAL_MEM_UNIV_ZERO];
-      DISJ1_TAC THEN ASM_SIMP_TAC[ST_TRUTHVAL_MEM_UNIV_ZERO]];
-     ASM_SIMP_TAC[ST_PIV_FALSE] THEN CONJ_TAC THENL
-     [MATCH_MP_TAC ST_PISET_MEM_UNIV THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-      [ASM_MESON_TAC[ST_MEM_UNIV_OF_MEM_TYPEU];
-       ASM_MESON_TAC[ST_MEM_UNIV_OF_MEM_TYPEU]];
-      DISJ2_TAC THEN REWRITE_TAC[st_Strict1] THEN
-      ASM_SIMP_TAC[ST_PISET_NE_PT; ST_PT_NOT_MEM_PISET]]]]]);;
+include Checker_foundation;;
 
 (* Section 1B: Least Fixed Points Inside the Set Theory (`LfpSet`) *)
 let InUniv = new_definition
-  `InUniv S n (W : 'i -> V) <=> (!i:'i. st_mem S (W i) (st_univ S n))`;;
+  `InUniv S n (W : 'i -> V) <=> (!i:'i. st_mem S (W i) (st_tg S n))`;;
 
 let FamLe = new_definition
   `FamLe S (W : 'i -> V) (W' : 'i -> V) <=> (!i:'i. st_Sub S (W i) (W' i))`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] FAMLE_REFL\n%!";;
 let FAMLE_REFL = prove
  (`!S (W : 'i -> V). FamLe S W W`,
   REWRITE_TAC[FamLe; ST_SUB_REFL]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] FAMLE_TRANS\n%!";;
 let FAMLE_TRANS = prove
  (`!S (W : 'i -> V) W' W''.
      FamLe S W W' /\ FamLe S W' W'' ==> FamLe S W W''`,
@@ -630,6 +68,7 @@ let lfpFamSet = new_definition
   `lfpFamSet S n (Phi : ('i -> V) -> 'i -> V) (L0 : 'i -> V) (i : 'i) =
      st_sep S (L0 i) (\x. !X. IsClosedFam S n Phi X ==> st_mem S x (X i))`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] MEM_LFPFAMSET\n%!";;
 let MEM_LFPFAMSET = prove
  (`!S n (Phi : ('i -> V) -> 'i -> V) L0 i x.
      SetTheory S /\ IsClosedFam S n Phi L0
@@ -638,19 +77,22 @@ let MEM_LFPFAMSET = prove
   REPEAT STRIP_TAC THEN REWRITE_TAC[lfpFamSet] THEN
   ASM_SIMP_TAC[ST_MEM_SEP] THEN ASM_MESON_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] LFPFAMSET_LEAST\n%!";;
 let LFPFAMSET_LEAST = prove
  (`!S n (Phi : ('i -> V) -> 'i -> V) L0 X.
      SetTheory S /\ IsClosedFam S n Phi L0 /\ IsClosedFam S n Phi X
      ==> FamLe S (lfpFamSet S n Phi L0) X`,
   REWRITE_TAC[FamLe; st_Sub] THEN MESON_TAC[MEM_LFPFAMSET]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] LFPFAMSET_MEM\n%!";;
 let LFPFAMSET_MEM = prove
  (`!S n (Phi : ('i -> V) -> 'i -> V) L0.
      SetTheory S /\ IsClosedFam S n Phi L0
      ==> InUniv S n (lfpFamSet S n Phi L0)`,
   REWRITE_TAC[IsClosedFam; InUniv; lfpFamSet] THEN
-  MESON_TAC[ST_SEP_MEM_UNIV]);;
+  MESON_TAC[ST_SEP_MEM_TG]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] LFPFAMSET_CLOSED\n%!";;
 let LFPFAMSET_CLOSED = prove
  (`!S n (Phi : ('i -> V) -> 'i -> V) L0.
      SetTheory S /\ IsClosedFam S n Phi L0 /\ MonoFam S n Phi
@@ -675,6 +117,7 @@ let LFPFAMSET_CLOSED = prove
   UNDISCH_TAC `FamLe S (Phi X) (X:'i->V)` THEN
   REWRITE_TAC[FamLe; st_Sub] THEN ASM_SIMP_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] LFPFAMSET_FIXED\n%!";;
 let LFPFAMSET_FIXED = prove
  (`!S n (Phi : ('i -> V) -> 'i -> V) L0.
      SetTheory S /\ IsClosedFam S n Phi L0 /\ MonoFam S n Phi /\ MapsFam S n Phi
@@ -690,6 +133,7 @@ let LFPFAMSET_FIXED = prove
    UNDISCH_TAC `MonoFam S n (Phi:('i->V)->'i->V)` THEN
    REWRITE_TAC[MapsFam; MonoFam] THEN ASM_SIMP_TAC[]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] LFPFAMSET_EQ\n%!";;
 let LFPFAMSET_EQ = prove
  (`!S n (Phi : ('i -> V) -> 'i -> V) L0 i.
      SetTheory S /\ IsClosedFam S n Phi L0 /\ MonoFam S n Phi /\ MapsFam S n Phi
@@ -704,19 +148,22 @@ let sepFam = new_definition
   `sepFam S n (Phi : ('i -> V) -> 'i -> V) L0 (P : 'i -> V -> bool) (i : 'i) =
      st_sep S (lfpFamSet S n Phi L0 i) (P i)`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] SEPFAM_MEM\n%!";;
 let SEPFAM_MEM = prove
  (`!S n (Phi : ('i -> V) -> 'i -> V) L0 P.
      SetTheory S /\ IsClosedFam S n Phi L0
      ==> InUniv S n (sepFam S n Phi L0 P)`,
   REPEAT GEN_TAC THEN DISCH_TAC THEN
   MP_TAC (ISPECL [`S:st_ops`; `n:num`; `Phi:('i->V)->'i->V`; `L0:'i->V`] LFPFAMSET_MEM) THEN
-  ASM_REWRITE_TAC[InUniv; sepFam] THEN ASM_SIMP_TAC[ST_SEP_MEM_UNIV]);;
+  ASM_REWRITE_TAC[InUniv; sepFam] THEN ASM_SIMP_TAC[ST_SEP_MEM_TG]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] SEPFAM_LE\n%!";;
 let SEPFAM_LE = prove
  (`!S n (Phi : ('i -> V) -> 'i -> V) L0 P.
      SetTheory S ==> FamLe S (sepFam S n Phi L0 P) (lfpFamSet S n Phi L0)`,
   REWRITE_TAC[FamLe; st_Sub; sepFam] THEN SIMP_TAC[ST_MEM_SEP]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] LFPFAMSET_INDUCTION\n%!";;
 let LFPFAMSET_INDUCTION = prove
  (`!S n (Phi : ('i -> V) -> 'i -> V) L0 P i x.
      SetTheory S /\ IsClosedFam S n Phi L0 /\ MonoFam S n Phi /\
@@ -746,45 +193,46 @@ let LFPFAMSET_INDUCTION = prove
                    `sepFam S n (Phi:('i->V)->'i->V) L0 P`] LFPFAMSET_LEAST) THEN
    ASM_REWRITE_TAC[FamLe; st_Sub; sepFam] THEN ASM_SIMP_TAC[ST_MEM_SEP]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] CLOSEDFAM_ZERO\n%!";;
 let CLOSEDFAM_ZERO = prove
  (`!S (Phi : ('i -> V) -> 'i -> V).
      SetTheory S /\ MapsFam S 0 Phi
      ==> IsClosedFam S 0 Phi (\i. st_unitSet S)`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `InUniv S 0 (\i:'i. st_unitSet S)` ASSUME_TAC THENL
-  [REWRITE_TAC[InUniv; st_unitSet] THEN ASM_SIMP_TAC[ST_MEM_UNIV_ZERO; ST_MEM_UPAIR];
+  [REWRITE_TAC[InUniv; st_unitSet] THEN ASM_SIMP_TAC[ST_MEM_TG_ZERO; ST_MEM_UPAIR];
    REWRITE_TAC[IsClosedFam] THEN ASM_REWRITE_TAC[FamLe; st_Sub] THEN
    UNDISCH_TAC `MapsFam S 0 (Phi:('i->V)->'i->V)` THEN
    REWRITE_TAC[MapsFam] THEN DISCH_THEN (MP_TAC o SPEC `(\i:'i. st_unitSet S)`) THEN
    ASM_REWRITE_TAC[InUniv; st_unitSet] THEN
-   ASM_SIMP_TAC[ST_MEM_UNIV_ZERO; ST_MEM_UPAIR]]);;
+   ASM_SIMP_TAC[ST_MEM_TG_ZERO; ST_MEM_UPAIR]]);;
 
 (* Section 2-4 test *)
 let name_INDUCT, name_RECURSION = define_type
   "kname = NAnon
-         | NStr kname num
+         | NStr kname (num list)
          | NNum kname num";;
 
-let falseName   = new_definition `falseName = NStr NAnon 1`;;
-let emptyName   = new_definition `emptyName = NStr NAnon 2`;;
-let eqName      = new_definition `eqName = NStr NAnon 3`;;
-let natName     = new_definition `natName = NStr NAnon 4`;;
-let natZeroName = new_definition `natZeroName = NStr natName 1`;;
-let natSuccName = new_definition `natSuccName = NStr natName 2`;;
-let natDivName  = new_definition `natDivName = NStr natName 3`;;
-let natModName  = new_definition `natModName = NStr natName 4`;;
-let quotName     = new_definition `quotName = NStr NAnon 5`;;
-let quotMkName   = new_definition `quotMkName = NStr quotName 1`;;
-let quotLiftName = new_definition `quotLiftName = NStr quotName 2`;;
-let quotIndName  = new_definition `quotIndName = NStr quotName 3`;;
-let charName    = new_definition `charName = NStr NAnon 12`;;
-let charOfNatName = new_definition `charOfNatName = NStr charName 1`;;
-let listName    = new_definition `listName = NStr NAnon 13`;;
-let listNilName = new_definition `listNilName = NStr listName 1`;;
-let listConsName = new_definition `listConsName = NStr listName 2`;;
-let stringOfListName = new_definition `stringOfListName = NStr NAnon 14`;;
-let uParamName  = new_definition `uParamName = NStr NAnon 100`;;
-let vParamName  = new_definition `vParamName = NStr NAnon 101`;;
+let falseName   = new_definition `falseName = NStr NAnon [70; 97; 108; 115; 101]`;;
+let emptyName   = new_definition `emptyName = NStr NAnon [69; 109; 112; 116; 121]`;;
+let eqName      = new_definition `eqName = NStr NAnon [69; 113]`;;
+let natName     = new_definition `natName = NStr NAnon [78; 97; 116]`;;
+let natZeroName = new_definition `natZeroName = NStr natName [122; 101; 114; 111]`;;
+let natSuccName = new_definition `natSuccName = NStr natName [115; 117; 99; 99]`;;
+let natDivName  = new_definition `natDivName = NStr natName [100; 105; 118]`;;
+let natModName  = new_definition `natModName = NStr natName [109; 111; 100]`;;
+let quotName     = new_definition `quotName = NStr NAnon [81; 117; 111; 116]`;;
+let quotMkName   = new_definition `quotMkName = NStr quotName [109; 107]`;;
+let quotLiftName = new_definition `quotLiftName = NStr quotName [108; 105; 102; 116]`;;
+let quotIndName  = new_definition `quotIndName = NStr quotName [105; 110; 100]`;;
+let charName    = new_definition `charName = NStr NAnon [67; 104; 97; 114]`;;
+let charOfNatName = new_definition `charOfNatName = NStr charName [111; 102; 78; 97; 116]`;;
+let listName    = new_definition `listName = NStr NAnon [76; 105; 115; 116]`;;
+let listNilName = new_definition `listNilName = NStr listName [110; 105; 108]`;;
+let listConsName = new_definition `listConsName = NStr listName [99; 111; 110; 115]`;;
+let stringOfListName = new_definition `stringOfListName = NStr (NStr NAnon [83; 116; 114; 105; 110; 103]) [111; 102; 76; 105; 115; 116]`;;
+let uParamName  = new_definition `uParamName = NStr NAnon [117]`;;
+let vParamName  = new_definition `vParamName = NStr NAnon [118]`;;
 
 let level_INDUCT, level_RECURSION = define_type
   "klevel = LZero
@@ -822,6 +270,7 @@ let LEVEL_SUBST = new_recursive_definition level_RECURSION
 let LEVEL_SUBSTFN = new_definition
   `Level_substFn phi ks vs n = Level_eval phi (Level_subst_go ks vs n)`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] LEVEL_EVAL_SUBST\n%!";;
 let LEVEL_EVAL_SUBST = prove
  (`!phi ks vs u.
      Level_eval phi (Level_subst ks vs u) = Level_eval (Level_substFn phi ks vs) u`,
@@ -829,6 +278,7 @@ let LEVEL_EVAL_SUBST = prove
   MATCH_MP_TAC level_INDUCT THEN
   ASM_SIMP_TAC[LEVEL_EVAL; LEVEL_SUBST; LEVEL_SUBSTFN]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] LEVEL_SUBST_GO_MAP\n%!";;
 let LEVEL_SUBST_GO_MAP = prove
  (`!ks vs params ls n.
      Level_subst_go ks (MAP (Level_subst params ls) vs) n =
@@ -840,16 +290,19 @@ let LEVEL_SUBST_GO_MAP = prove
     REPEAT GEN_TAC THEN REWRITE_TAC[MAP; LEVEL_SUBST_GO; LEVEL_SUBST_HEAD] THEN
     COND_CASES_TAC THEN ASM_REWRITE_TAC[]]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] LEVEL_SUBSTFN_COMP\n%!";;
 let LEVEL_SUBSTFN_COMP = prove
  (`!phi params ls ks vs n.
      Level_substFn phi ks (MAP (Level_subst params ls) vs) n =
      Level_substFn (Level_substFn phi params ls) ks vs n`,
   REPEAT GEN_TAC THEN REWRITE_TAC[LEVEL_SUBSTFN; LEVEL_SUBST_GO_MAP; LEVEL_EVAL_SUBST]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] LEVEL_SUBSTFN_NIL\n%!";;
 let LEVEL_SUBSTFN_NIL = prove
  (`!phi1 phi2 n. Level_substFn phi1 [] [] n = Level_substFn phi2 [] [] n`,
   REWRITE_TAC[LEVEL_SUBSTFN; LEVEL_SUBST_GO; LEVEL_EVAL]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] LEVEL_SUBSTFN_ZERO_ONE\n%!";;
 let LEVEL_SUBSTFN_ZERO_ONE = prove
  (`!phi1 phi2 n.
      Level_substFn phi1 [uParamName] [LZero] n =
@@ -863,6 +316,7 @@ let LEVEL_COMBINING = new_definition
      else if v = LZero then u
      else LMax u v`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] LEVEL_EVAL_COMBINING\n%!";;
 let LEVEL_EVAL_COMBINING = prove
  (`!phi u v.
      Level_eval phi (Level_combining u v) =
@@ -882,6 +336,7 @@ let LEVEL_SIMPLIFY = new_recursive_definition level_RECURSION
           else LIMax (Level_simplify u) (Level_simplify v)) /\
    (!n. Level_simplify (LParam n) = LParam n)`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] LEVEL_EVAL_SIMPLIFY\n%!";;
 let LEVEL_EVAL_SIMPLIFY = prove
  (`!phi u. Level_eval phi (Level_simplify u) = Level_eval phi u`,
   GEN_TAC THEN MATCH_MP_TAC level_INDUCT THEN
@@ -897,6 +352,7 @@ let LEVEL_ISEQUIV = new_definition
   `Level_isEquiv (u : klevel) (v : klevel) <=>
      (u = v \/ Level_simplify u = Level_simplify v)`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] LEVEL_ISEQUIV_SOUND\n%!";;
 let LEVEL_ISEQUIV_SOUND = prove
  (`!u v phi. Level_isEquiv u v ==> Level_eval phi u = Level_eval phi v`,
   REPEAT GEN_TAC THEN REWRITE_TAC[LEVEL_ISEQUIV] THEN
@@ -917,6 +373,7 @@ let LEVEL_ISEQUIVLIST = new_recursive_definition list_RECURSION
       Level_isEquivList (CONS u us) vs <=>
       Level_isEquivList_head vs u (Level_isEquivList us))`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] LEVEL_SUBST_GO_CONGR\n%!";;
 let LEVEL_SUBST_GO_CONGR = prove
  (`!ks us vs phi n.
      Level_isEquivList us vs
@@ -937,6 +394,7 @@ let LEVEL_SUBST_GO_CONGR = prove
    [MATCH_MP_TAC LEVEL_ISEQUIV_SOUND THEN ASM_REWRITE_TAC[];
     FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] LEVEL_SUBSTFN_CONGR\n%!";;
 let LEVEL_SUBSTFN_CONGR = prove
  (`!ks us vs phi n.
      Level_isEquivList us vs
@@ -1175,6 +633,7 @@ let mkAppN = new_recursive_definition list_RECURSION
   `(!f:kexpr. mkAppN f ([] : kexpr list) = f) /\
    (!f a rest. mkAppN f (CONS a rest) = mkAppN (EApp f a) rest)`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] MKAPPN_APPEND\n%!";;
 let MKAPPN_APPEND = prove
  (`!l1 l2 f. mkAppN f (APPEND l1 l2) = mkAppN (mkAppN f l1) l2`,
   LIST_INDUCT_TAC THEN ASM_REWRITE_TAC[APPEND; mkAppN]);;
@@ -1203,6 +662,7 @@ let getAppArgs = new_recursive_definition expr_RECURSION
    (!l. getAppArgs (ELit l) = ([] : kexpr list)) /\
    (!s i sub. getAppArgs (EProj s i sub) = ([] : kexpr list))`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] MKAPPN_GETAPP\n%!";;
 let MKAPPN_GETAPP = prove
  (`!e. mkAppN (getAppFn e) (getAppArgs e) = e`,
   MATCH_MP_TAC expr_INDUCT THEN
@@ -1221,6 +681,7 @@ let isSortTele = new_recursive_definition expr_RECURSION
    (!l. isSortTele (ELit l) <=> F) /\
    (!s i sub. isSortTele (EProj s i sub) <=> F)`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] ISSORTTELE_INSTL\n%!";;
 let ISSORTTELE_INSTL = prove
  (`!e ks ls. isSortTele e ==> isSortTele (instL ks ls e)`,
   MATCH_MP_TAC expr_INDUCT THEN REWRITE_TAC[isSortTele; instL] THEN
@@ -1240,19 +701,23 @@ let instE = new_definition
   `instE (v:V) k (rho : num -> V) i =
      if i < k then rho i else if i = k then v else rho (i - 1)`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] SHIFTE_ZERO\n%!";;
 let SHIFTE_ZERO = prove
  (`!rho:num->V. !i. shiftE 0 0 rho i = rho i`,
   REWRITE_TAC[shiftE; LT; ADD_CLAUSES]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] SHIFTE_ZERO_PUSH\n%!";;
 let SHIFTE_ZERO_PUSH = prove
  (`!x:V. !rho:num->V. !i. shiftE 1 0 (vpush x rho) i = rho i`,
   REPEAT GEN_TAC THEN REWRITE_TAC[shiftE; LT; GSYM ADD1; vpush]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] SHIFTE_SUCC_PUSH\n%!";;
 let SHIFTE_SUCC_PUSH = prove
  (`!n:num. !x:V. !rho:num->V. !i.
      shiftE (SUC n) 0 (vpush x rho) i = shiftE n 0 rho i`,
   REWRITE_TAC[shiftE; LT; ADD_CLAUSES; vpush]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] VPUSH_SHIFTE\n%!";;
 let VPUSH_SHIFTE = prove
  (`!x:V. !n k. !rho:num->V. !i.
      vpush x (shiftE n k rho) i = shiftE n (SUC k) (vpush x rho) i`,
@@ -1260,6 +725,7 @@ let VPUSH_SHIFTE = prove
   INDUCT_TAC THEN REWRITE_TAC[vpush; shiftE; LT_0; LT_SUC] THEN
   COND_CASES_TAC THEN REWRITE_TAC[vpush; ADD_CLAUSES]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] VPUSH_INSTE\n%!";;
 let VPUSH_INSTE = prove
  (`!x:V. !a:V. !k. !rho:num->V. !i.
      vpush x (instE a k rho) i = instE a (SUC k) (vpush x rho) i`,
@@ -1273,6 +739,7 @@ let VPUSH_INSTE = prove
   SPEC_TAC (`k:num`, `m:num`) THEN
   INDUCT_TAC THEN REWRITE_TAC[LT_0]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INSTE_ZERO\n%!";;
 let INSTE_ZERO = prove
  (`!a:V. !rho:num->V. !i. instE a 0 rho i = vpush a rho i`,
   GEN_TAC THEN GEN_TAC THEN
@@ -1316,18 +783,21 @@ let DENOTES_RULES, DENOTES_INDUCT, DENOTES_CASES = new_inductive_definition
       Denotes S cval env phi rho sub v
       ==> Denotes S cval env phi rho (EProj tn i sub) (st_field S (SUC i) v))`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] DENOTES_BVAR_INV\n%!";;
 let DENOTES_BVAR_INV = prove
  (`!S cval env phi rho i v.
      Denotes S cval env phi rho (EBVar i) v <=> (v = rho i)`,
   REPEAT GEN_TAC THEN GEN_REWRITE_TAC LAND_CONV [DENOTES_CASES] THEN
   REWRITE_TAC[distinctness "kexpr"; injectivity "kexpr"] THEN MESON_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] DENOTES_SORT_INV\n%!";;
 let DENOTES_SORT_INV = prove
  (`!S cval env phi rho u v.
      Denotes S cval env phi rho (ESort u) v <=> (v = st_typeU S (Level_eval phi u))`,
   REPEAT GEN_TAC THEN GEN_REWRITE_TAC LAND_CONV [DENOTES_CASES] THEN
   REWRITE_TAC[distinctness "kexpr"; injectivity "kexpr"] THEN MESON_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] DENOTES_CONST_INV\n%!";;
 let DENOTES_CONST_INV = prove
  (`!S cval env phi rho c ls v.
      Denotes S cval env phi rho (EConst c ls) v <=>
@@ -1337,6 +807,7 @@ let DENOTES_CONST_INV = prove
   REPEAT GEN_TAC THEN GEN_REWRITE_TAC LAND_CONV [DENOTES_CASES] THEN
   REWRITE_TAC[distinctness "kexpr"; injectivity "kexpr"] THEN MESON_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] DENOTES_APP_INV\n%!";;
 let DENOTES_APP_INV = prove
  (`!S cval env phi rho f a v.
      Denotes S cval env phi rho (EApp f a) v <=>
@@ -1347,12 +818,14 @@ let DENOTES_APP_INV = prove
   REWRITE_TAC[distinctness "kexpr"; injectivity "kexpr"] THEN MESON_TAC[]);;
 
 (* Congruence of st_lamV and st_piV on domain elements *)
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] ST_GRAPH_CONGR\n%!";;
 let ST_GRAPH_CONGR = prove
  (`!S A f g. (!x. st_mem S x A ==> f x = g x)
              ==> st_graph S A f = st_graph S A g`,
   REPEAT STRIP_TAC THEN REWRITE_TAC[st_graph] THEN
   AP_TERM_TAC THEN ABS_TAC THEN ASM_MESON_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] ST_LAMV_CONGR\n%!";;
 let ST_LAMV_CONGR = prove
  (`!S dA fb1 fb2.
      (!x. st_mem S x dA ==> fb1 x = fb2 x)
@@ -1365,13 +838,19 @@ let ST_LAMV_CONGR = prove
   [ASM_MESON_TAC[];
    AP_TERM_TAC THEN MATCH_MP_TAC ST_GRAPH_CONGR THEN ASM_REWRITE_TAC[]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] ST_PISET_CONGR\n%!";;
 let ST_PISET_CONGR = prove
  (`!S dA fB1 fB2.
      (!x. st_mem S x dA ==> fB1 x = fB2 x)
      ==> st_piSet S dA fB1 = st_piSet S dA fB2`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[st_piSet] THEN
-  AP_TERM_TAC THEN ABS_TAC THEN ASM_MESON_TAC[]);;
+  REPEAT STRIP_TAC THEN
+  SUBGOAL_THEN
+   `!f:V->V. (!x. st_mem S x dA ==> st_mem S (f x) (fB1 x)) <=>
+              (!x. st_mem S x dA ==> st_mem S (f x) (fB2 x))`
+   ASSUME_TAC THENL
+  [ASM_MESON_TAC[]; ASM_REWRITE_TAC[st_piSet]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] ST_PIV_CONGR\n%!";;
 let ST_PIV_CONGR = prove
  (`!S dA fB1 fB2.
      (!x. st_mem S x dA ==> fB1 x = fB2 x)
@@ -1390,6 +869,7 @@ let ST_PIV_CONGR = prove
     AP_TERM_TAC THEN MATCH_MP_TAC ST_PISET_CONGR THEN ASM_REWRITE_TAC[]]]);;
 
 (* Functionality (determinism) of Denotes *)
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] DENOTES_FUNCTIONAL\n%!";;
 let DENOTES_FUNCTIONAL = prove
  (`!S cval env phi rho e v1.
      Denotes S cval env phi rho e v1
@@ -1487,6 +967,7 @@ let interp = new_recursive_definition expr_RECURSION
    (!S cval env s i sub phi rho. interp S cval env (EProj s i sub) phi rho =
       st_field S (SUC i) (interp S cval env sub phi rho))`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INTERP_ECONST_SOME\n%!";;
 let INTERP_ECONST_SOME = prove
  (`!S cval env phi rho c us ci.
      Env_find env c = SOME ci
@@ -1555,6 +1036,7 @@ let WellDenoted = new_recursive_definition expr_RECURSION
       (?entry. Env_findProj env tn i = SOME entry) /\
       WellDenoted S cval env sub phi rho)`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] DENOTES_NATLIT_OF_WF\n%!";;
 let DENOTES_NATLIT_OF_WF = prove
  (`!n S cval env phi rho.
      natLit_wf env
@@ -1574,6 +1056,7 @@ let DENOTES_NATLIT_OF_WF = prove
     MATCH_MP_TAC (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES)))))))) THEN
     FIRST_X_ASSUM MATCH_MP_TAC THEN REWRITE_TAC[natLit_wf] THEN ASM_MESON_TAC[]]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] DENOTES_CHARLIST_OF_WF\n%!";;
 let DENOTES_CHARLIST_OF_WF = prove
  (`!cs S cval env phi rho.
      strLit_wf env
@@ -1609,6 +1092,7 @@ let DENOTES_CHARLIST_OF_WF = prove
       MATCH_MP_TAC DENOTES_NATLIT_OF_WF THEN ASM_REWRITE_TAC[]]];
     FIRST_X_ASSUM MATCH_MP_TAC THEN REWRITE_TAC[strLit_wf] THEN ASM_MESON_TAC[]]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] DENOTES_STRLIT_OF_WF\n%!";;
 let DENOTES_STRLIT_OF_WF = prove
  (`!s S cval env phi rho.
      strLit_wf env
@@ -1623,6 +1107,7 @@ let DENOTES_STRLIT_OF_WF = prove
    ASM_REWRITE_TAC[LENGTH];
    MATCH_MP_TAC DENOTES_CHARLIST_OF_WF THEN ASM_REWRITE_TAC[]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] DENOTES_LIT_OF_WF\n%!";;
 let DENOTES_LIT_OF_WF = prove
  (`!l S cval env phi rho.
      WellDenoted_lit env l
@@ -1636,6 +1121,7 @@ let DENOTES_LIT_OF_WF = prove
    MATCH_MP_TAC (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES))))))))) THEN
    MATCH_MP_TAC DENOTES_STRLIT_OF_WF THEN ASM_REWRITE_TAC[]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] DENOTES_OF_WELLDENOTED\n%!";;
 let DENOTES_OF_WELLDENOTED = prove
  (`!e S cval env phi rho.
      WellDenoted S cval env e phi rho
@@ -1699,12 +1185,14 @@ let WellDenoted_full = new_recursive_definition expr_RECURSION
       (?entry. Env_findProj env tn i = SOME entry) /\
       WellDenoted_full S cval env sub phi rho)`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] WELLDENOTED_FULL_IMP_WELLDENOTED\n%!";;
 let WELLDENOTED_FULL_IMP_WELLDENOTED = prove
  (`!e S cval env phi rho.
      WellDenoted_full S cval env e phi rho ==> WellDenoted S cval env e phi rho`,
   MATCH_MP_TAC expr_INDUCT THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THEN
   REWRITE_TAC[WellDenoted_full; WellDenoted] THEN SIMP_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] DENOTES_OF_WELLDENOTED_FULL\n%!";;
 let DENOTES_OF_WELLDENOTED_FULL = prove
  (`!e S cval env phi rho.
      WellDenoted_full S cval env e phi rho
@@ -1712,6 +1200,7 @@ let DENOTES_OF_WELLDENOTED_FULL = prove
   MESON_TAC[WELLDENOTED_FULL_IMP_WELLDENOTED; DENOTES_OF_WELLDENOTED]);;
 
 (* Extensionality, de Bruijn lifting, substitution, and level instantiation for interp & WellDenoted *)
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] VPUSH_EXT\n%!";;
 let VPUSH_EXT = prove
  (`!x:V rho1 rho2 i.
      (!j. rho1 j = rho2 j)
@@ -1719,6 +1208,7 @@ let VPUSH_EXT = prove
   GEN_TAC THEN GEN_TAC THEN GEN_TAC THEN
   INDUCT_TAC THEN SIMP_TAC[vpush]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] VPUSH_EXT_LT\n%!";;
 let VPUSH_EXT_LT = prove
  (`!x:V k rho1 rho2 i.
      (!j. j < k ==> rho1 j = rho2 j) /\ i < SUC k
@@ -1729,6 +1219,7 @@ let VPUSH_EXT_LT = prove
 
 
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INTERP_EXT\n%!";;
 let INTERP_EXT = prove
  (`!e S cval env phi rho1 rho2.
      (!i. rho1 i = rho2 i)
@@ -1761,6 +1252,7 @@ let INTERP_EXT = prove
    STRIP_TAC THEN REPEAT GEN_TAC THEN DISCH_TAC THEN
    REWRITE_TAC[interp] THEN AP_TERM_TAC THEN FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] WELLDENOTED_EXT\n%!";;
 let WELLDENOTED_EXT = prove
  (`!e S cval env phi rho1 rho2.
      (!i. rho1 i = rho2 i)
@@ -1799,6 +1291,7 @@ let WELLDENOTED_EXT = prove
    STRIP_TAC THEN REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[WellDenoted] THEN
    AP_TERM_TAC THEN FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INTERP_LIFTN\n%!";;
 let INTERP_LIFTN = prove
  (`!e S cval env phi n k rho.
      interp S cval env (liftN n k e) phi rho =
@@ -1822,6 +1315,7 @@ let INTERP_LIFTN = prove
    REWRITE_TAC[liftN; interp];
    STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[liftN; interp] THEN ASM_REWRITE_TAC[]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] WELLDENOTED_LIFTN\n%!";;
 let WELLDENOTED_LIFTN = prove
  (`!e S cval env phi n k rho.
      WellDenoted S cval env (liftN n k e) phi rho <=>
@@ -1844,6 +1338,7 @@ let WELLDENOTED_LIFTN = prove
    REWRITE_TAC[liftN; WellDenoted];
    STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[liftN; WellDenoted] THEN ASM_REWRITE_TAC[]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INTERP_INST\n%!";;
 let INTERP_INST = prove
  (`!e S cval env phi a k rho.
      interp S cval env (inst e a k) phi rho =
@@ -1885,6 +1380,7 @@ let INTERP_INST = prove
    REWRITE_TAC[inst; interp];
    STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[inst; interp] THEN ASM_REWRITE_TAC[]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INTERP_INST0\n%!";;
 let INTERP_INST0 = prove
  (`!b a S cval env phi rho.
      interp S cval env (inst0 b a) phi rho =
@@ -1895,6 +1391,7 @@ let INTERP_INST0 = prove
   [MATCH_MP_TAC INTERP_EXT THEN REWRITE_TAC[SHIFTE_ZERO];
    REWRITE_TAC[INSTE_ZERO]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] WELLDENOTED_INST\n%!";;
 let WELLDENOTED_INST = prove
  (`!e S cval env phi a k rho.
      WellDenoted S cval env a phi (shiftE k 0 rho)
@@ -1979,6 +1476,7 @@ let WELLDENOTED_INST = prove
    STRIP_TAC THEN REPEAT GEN_TAC THEN DISCH_TAC THEN
    REWRITE_TAC[inst; WellDenoted] THEN AP_TERM_TAC THEN FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] WELLDENOTED_INST0\n%!";;
 let WELLDENOTED_INST0 = prove
  (`!b a S cval env phi rho.
      WellDenoted S cval env a phi rho
@@ -2000,6 +1498,7 @@ let WELLDENOTED_INST0 = prove
    [MATCH_MP_TAC INTERP_EXT THEN REWRITE_TAC[SHIFTE_ZERO];
     REWRITE_TAC[INSTE_ZERO]]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INTERP_CLOSED\n%!";;
 let INTERP_CLOSED = prove
  (`!e k S cval env phi rho1 rho2.
      looseBVarsBounded k e /\ (!i. i < k ==> rho1 i = rho2 i)
@@ -2040,6 +1539,7 @@ let INTERP_CLOSED = prove
    STRIP_TAC THEN AP_TERM_TAC THEN FIRST_ASSUM MATCH_MP_TAC THEN
    EXISTS_TAC `k:num` THEN ASM_REWRITE_TAC[]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INTERP_CLOSED_0\n%!";;
 let INTERP_CLOSED_0 = prove
  (`!e S cval env phi rho1 rho2.
      looseBVarsBounded 0 e
@@ -2077,12 +1577,14 @@ let IsSortTeleTy = new_recursive_definition expr_RECURSION
    (!S cval env l phi rho. IsSortTeleTy S cval env (ELit l) phi rho <=> F) /\
    (!S cval env tn i sub phi rho. IsSortTeleTy S cval env (EProj tn i sub) phi rho <=> F)`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] ISSORTTELE_IMP_ISSORTTELETY\n%!";;
 let ISSORTTELE_IMP_ISSORTTELETY = prove
  (`!T S cval env phi rho.
      isSortTele T ==> IsSortTeleTy S cval env T phi rho`,
   MATCH_MP_TAC expr_INDUCT THEN
   REWRITE_TAC[isSortTele; IsSortTeleTy] THEN SIMP_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] ISSORTTELETY_MEM\n%!";;
 let ISSORTTELETY_MEM = prove
  (`!T S cval env phi rho.
      SetTheory S /\ IsSortTeleTy S cval env T phi rho
@@ -2095,6 +1597,7 @@ let ISSORTTELETY_MEM = prove
    ASM_SIMP_TAC[ST_ISTY_PIV] THEN
    MATCH_MP_TAC ST_LAMV_MEM THEN ASM_SIMP_TAC[]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] SORTTELEVAL_BOUNDED_EXT\n%!";;
 let SORTTELEVAL_BOUNDED_EXT = prove
  (`!T k S cval env phi rho1 rho2.
      looseBVarsBounded k T /\
@@ -2110,6 +1613,7 @@ let SORTTELEVAL_BOUNDED_EXT = prove
    REPEAT STRIP_TAC THEN MATCH_MP_TAC VPUSH_EXT_LT THEN
    EXISTS_TAC `k:num` THEN ASM_REWRITE_TAC[]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] SORTTELEVAL_CLOSED_0\n%!";;
 let SORTTELEVAL_CLOSED_0 = prove
  (`!T S cval env phi rho1 rho2.
      looseBVarsBounded 0 T
@@ -2117,21 +1621,25 @@ let SORTTELEVAL_CLOSED_0 = prove
   REPEAT STRIP_TAC THEN MATCH_MP_TAC SORTTELEVAL_BOUNDED_EXT THEN
   EXISTS_TAC `0` THEN ASM_REWRITE_TAC[LT]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] LEVEL_SUBSTFN_NIL_EQ\n%!";;
 let LEVEL_SUBSTFN_NIL_EQ = prove
  (`!phi. Level_substFn phi [] [] = (\n:kname. 0)`,
   GEN_TAC THEN REWRITE_TAC[FUN_EQ_THM; LEVEL_SUBSTFN; LEVEL_SUBST_GO; LEVEL_EVAL]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] LEVEL_SUBSTFN_ZERO_ONE_EQ\n%!";;
 let LEVEL_SUBSTFN_ZERO_ONE_EQ = prove
  (`!phi. Level_substFn phi [uParamName] [LZero] = (\n:kname. 0)`,
   GEN_TAC THEN REWRITE_TAC[FUN_EQ_THM; LEVEL_SUBSTFN; LEVEL_SUBST_GO; LEVEL_SUBST_HEAD] THEN
   GEN_TAC THEN COND_CASES_TAC THEN REWRITE_TAC[LEVEL_EVAL]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] LEVEL_SUBSTFN_COMP_EQ\n%!";;
 let LEVEL_SUBSTFN_COMP_EQ = prove
  (`!phi ks ls p us.
      Level_substFn (Level_substFn phi ks ls) p us =
      Level_substFn phi p (MAP (Level_subst ks ls) us)`,
   REPEAT GEN_TAC THEN REWRITE_TAC[FUN_EQ_THM; LEVEL_SUBSTFN_COMP]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INTERP_NATLIT_PHI_CONGR\n%!";;
 let INTERP_NATLIT_PHI_CONGR = prove
  (`!S cval phi1 phi2 n.
      interp_natLit S cval phi1 n = interp_natLit S cval phi2 n`,
@@ -2139,6 +1647,7 @@ let INTERP_NATLIT_PHI_CONGR = prove
   INDUCT_TAC THEN
   ASM_REWRITE_TAC[interp_natLit; LEVEL_SUBSTFN_NIL_EQ]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INTERP_CHARLIST_PHI_CONGR\n%!";;
 let INTERP_CHARLIST_PHI_CONGR = prove
  (`!S cval phi1 phi2 cs.
      interp_charList S cval phi1 cs = interp_charList S cval phi2 cs`,
@@ -2149,6 +1658,7 @@ let INTERP_CHARLIST_PHI_CONGR = prove
   MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `phi1:kname->num`; `phi2:kname->num`; `h:num`] INTERP_NATLIT_PHI_CONGR) THEN
   SIMP_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INTERP_STRLIT_PHI_CONGR\n%!";;
 let INTERP_STRLIT_PHI_CONGR = prove
  (`!S cval phi1 phi2 s.
      interp_strLit S cval phi1 s = interp_strLit S cval phi2 s`,
@@ -2156,6 +1666,7 @@ let INTERP_STRLIT_PHI_CONGR = prove
   REWRITE_TAC[interp_strLit; LEVEL_SUBSTFN_NIL_EQ] THEN
   AP_TERM_TAC THEN MATCH_ACCEPT_TAC INTERP_CHARLIST_PHI_CONGR);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INTERP_LIT_PHI_CONGR\n%!";;
 let INTERP_LIT_PHI_CONGR = prove
  (`!l S cval phi1 phi2.
      interp_lit S cval phi1 l = interp_lit S cval phi2 l`,
@@ -2164,6 +1675,7 @@ let INTERP_LIT_PHI_CONGR = prove
   [MATCH_ACCEPT_TAC INTERP_NATLIT_PHI_CONGR;
    MATCH_ACCEPT_TAC INTERP_STRLIT_PHI_CONGR]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INTERP_INSTL\n%!";;
 let INTERP_INSTL = prove
  (`!e S cval env phi ks ls rho.
      interp S cval env (instL ks ls e) phi rho =
@@ -2182,6 +1694,7 @@ let INTERP_INSTL = prove
    REWRITE_TAC[instL; interp] THEN MATCH_ACCEPT_TAC INTERP_LIT_PHI_CONGR;
    STRIP_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[instL; interp] THEN ASM_REWRITE_TAC[]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] WELLDENOTED_INSTL\n%!";;
 let WELLDENOTED_INSTL = prove
  (`!e S cval env phi ks ls rho.
      WellDenoted S cval env (instL ks ls e) phi rho <=>
@@ -2207,23 +1720,28 @@ let extend_cval = new_definition
      (cval : kname -> (kname -> num) -> V) (c : kname) (phi : kname -> num) =
      if c = nm then val_fn phi else cval c phi`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] EXTEND_CVAL_SAME\n%!";;
 let EXTEND_CVAL_SAME = prove
  (`!nm val_fn cval phi. extend_cval nm val_fn cval nm phi = val_fn phi`,
   REWRITE_TAC[extend_cval]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] EXTEND_CVAL_OTHER\n%!";;
 let EXTEND_CVAL_OTHER = prove
  (`!nm val_fn cval c phi.
      ~(c = nm) ==> extend_cval nm val_fn cval c phi = cval c phi`,
   SIMP_TAC[extend_cval]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] ENV_FIND_PREPEND_SAME\n%!";;
 let ENV_FIND_PREPEND_SAME = prove
  (`!ci cs. find_const (CONS ci cs) (ci_name ci) = SOME ci`,
   REWRITE_TAC[find_const]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] ENV_FIND_PREPEND_OTHER\n%!";;
 let ENV_FIND_PREPEND_OTHER = prove
  (`!ci cs c. ~(ci_name ci = c) ==> find_const (CONS ci cs) c = find_const cs c`,
   SIMP_TAC[find_const]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] ENV_FIND_NONE_NE\n%!";;
 let ENV_FIND_NONE_NE = prove
  (`!env nm c ci.
      Env_find env nm = NONE /\ Env_find env c = SOME ci
@@ -2231,6 +1749,7 @@ let ENV_FIND_NONE_NE = prove
   REPEAT STRIP_TAC THEN POP_ASSUM SUBST_ALL_TAC THEN
   ASM_MESON_TAC[distinctness "option"]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] ENV_FIND_EXTEND_SOME\n%!";;
 let ENV_FIND_EXTEND_SOME = prove
  (`!env ci projs c info.
      Env_find env (ci_name ci) = NONE /\
@@ -2241,6 +1760,7 @@ let ENV_FIND_EXTEND_SOME = prove
   [ASM_MESON_TAC[ENV_FIND_NONE_NE];
    ASM_REWRITE_TAC[GSYM ENV_FIND]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INTERP_NATLIT_EXTEND\n%!";;
 let INTERP_NATLIT_EXTEND = prove
  (`!n S cval env ci val_fn phi.
      Env_find env (ci_name ci) = NONE /\
@@ -2258,6 +1778,7 @@ let INTERP_NATLIT_EXTEND = prove
     FIRST_X_ASSUM MATCH_MP_TAC THEN REWRITE_TAC[natLit_wf] THEN
     ASM_MESON_TAC[]]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INTERP_CHARLIST_EXTEND\n%!";;
 let INTERP_CHARLIST_EXTEND = prove
  (`!cs S cval env ci val_fn phi.
      Env_find env (ci_name ci) = NONE /\
@@ -2279,6 +1800,7 @@ let INTERP_CHARLIST_EXTEND = prove
      AP_TERM_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
      REWRITE_TAC[strLit_wf] THEN ASM_MESON_TAC[]]]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INTERP_STRLIT_EXTEND\n%!";;
 let INTERP_STRLIT_EXTEND = prove
  (`!s S cval env ci val_fn phi.
      Env_find env (ci_name ci) = NONE /\
@@ -2293,6 +1815,7 @@ let INTERP_STRLIT_EXTEND = prove
    ASM_SIMP_TAC[EXTEND_CVAL_OTHER] THEN AP_TERM_TAC THEN
    MATCH_MP_TAC INTERP_CHARLIST_EXTEND THEN ASM_MESON_TAC[]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INTERP_LIT_EXTEND\n%!";;
 let INTERP_LIT_EXTEND = prove
  (`!l S cval env ci val_fn phi.
      Env_find env (ci_name ci) = NONE /\
@@ -2304,6 +1827,7 @@ let INTERP_LIT_EXTEND = prove
   [REWRITE_TAC[INTERP_NATLIT_EXTEND];
    REWRITE_TAC[INTERP_STRLIT_EXTEND]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] NATLIT_WF_EXTEND\n%!";;
 let NATLIT_WF_EXTEND = prove
  (`!env ci projs.
      Env_find env (ci_name ci) = NONE /\
@@ -2314,6 +1838,7 @@ let NATLIT_WF_EXTEND = prove
   ASM_REWRITE_TAC[] THEN CONJ_TAC THEN
   MATCH_MP_TAC ENV_FIND_EXTEND_SOME THEN ASM_REWRITE_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] STRLIT_WF_EXTEND\n%!";;
 let STRLIT_WF_EXTEND = prove
  (`!env ci projs.
      Env_find env (ci_name ci) = NONE /\
@@ -2327,6 +1852,7 @@ let STRLIT_WF_EXTEND = prove
    ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THEN
    MATCH_MP_TAC ENV_FIND_EXTEND_SOME THEN ASM_REWRITE_TAC[]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] WELLDENOTED_LIT_EXTEND\n%!";;
 let WELLDENOTED_LIT_EXTEND = prove
  (`!l env ci projs.
      Env_find env (ci_name ci) = NONE /\
@@ -2335,6 +1861,7 @@ let WELLDENOTED_LIT_EXTEND = prove
   MATCH_MP_TAC literal_INDUCT THEN REPEAT CONJ_TAC THEN
   REPEAT GEN_TAC THEN REWRITE_TAC[WellDenoted_lit; NATLIT_WF_EXTEND; STRLIT_WF_EXTEND]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] FIND_PROJ_APPEND\n%!";;
 let FIND_PROJ_APPEND = prove
  (`!ps1 ps2 tn i entry.
      find_proj ps1 tn i = SOME entry
@@ -2342,6 +1869,7 @@ let FIND_PROJ_APPEND = prove
   LIST_INDUCT_TAC THEN REWRITE_TAC[find_proj; APPEND; distinctness "option"] THEN
   REPEAT GEN_TAC THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INTERP_WELLDENOTED_EXTEND\n%!";;
 let INTERP_WELLDENOTED_EXTEND = prove
  (`!e S cval env ci extra_projs val_fn phi rho.
      Env_find env (ci_name ci) = NONE /\
@@ -2486,6 +2014,7 @@ let SAT_DEF = new_recursive_definition list_RECURSION
       st_IsTy S (interp S cval env A phi (shiftE 1 0 rho)) /\
       st_mem S (rho 0) (interp S cval env A phi (shiftE 1 0 rho)))`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] SAT_EXT\n%!";;
 let SAT_EXT = prove
  (`!Gamma S cval env phi rho1 rho2.
      (!i. rho1 i = rho2 i)
@@ -2502,6 +2031,7 @@ let SAT_EXT = prove
      [FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
       ASM_REWRITE_TAC[]]]]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] SAT_CONS\n%!";;
 let SAT_CONS = prove
  (`!S cval env A Gamma phi x rho.
      Sat S cval env (CONS A Gamma) phi (vpush x rho) <=>
@@ -2523,15 +2053,18 @@ let ctx_lookup = new_recursive_definition list_RECURSION
    (!A Gamma i. ctx_lookup (CONS A Gamma) i =
       if i = 0 then SOME A else ctx_lookup Gamma (i - 1))`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] SHIFTE_ADD_1\n%!";;
 let SHIFTE_ADD_1 = prove
  (`!n (rho : num -> V) j.
      shiftE n 0 (shiftE 1 0 rho) j = shiftE (SUC n) 0 rho j`,
   REPEAT GEN_TAC THEN REWRITE_TAC[shiftE; LT; ADD_CLAUSES; GSYM ADD1]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] SHIFTE_1_AT\n%!";;
 let SHIFTE_1_AT = prove
  (`!(rho : num -> V) i. shiftE 1 0 rho i = rho (SUC i)`,
   REPEAT GEN_TAC THEN REWRITE_TAC[shiftE; LT; ADD_CLAUSES; GSYM ADD1]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] SAT_LOOKUP\n%!";;
 let SAT_LOOKUP = prove
  (`!Gamma i A S cval env phi rho.
      Sat S cval env Gamma phi rho /\
@@ -2603,6 +2136,7 @@ let ENVMODEL_PRED = new_definition
 let ENVMODEL_DEF = new_definition
   `EnvModel S (env : kenv) <=> ?cval. EnvModel_pred S env cval`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] EM_CONGR\n%!";;
 let EM_CONGR = prove
  (`!S env cval c psi1 psi2.
      EnvModel_pred S env cval /\ (!n. psi1 n = psi2 n)
@@ -2610,6 +2144,7 @@ let EM_CONGR = prove
   REPEAT GEN_TAC THEN REWRITE_TAC[GSYM FUN_EQ_THM] THEN
   STRIP_TAC THEN ASM_REWRITE_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] EM_TYPE_OK\n%!";;
 let EM_TYPE_OK = prove
  (`!S env cval c ci phi rho ls.
      EnvModel_pred S env cval /\
@@ -2628,6 +2163,7 @@ let EM_TYPE_OK = prove
     STRIP_ASSUME_TAC) THEN
   ASM_SIMP_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] EM_MEM\n%!";;
 let EM_MEM = prove
  (`!S env cval c phi rho.
      EnvModel_pred S env cval /\ MEM c (env_consts env)
@@ -2640,6 +2176,7 @@ let EM_MEM = prove
     ASSUME_TAC) THEN
   ASM_SIMP_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] EM_UNFOLD\n%!";;
 let EM_UNFOLD = prove
  (`!S env cval c ci v phi rho ls.
      EnvModel_pred S env cval /\
@@ -2656,6 +2193,7 @@ let EM_UNFOLD = prove
     STRIP_ASSUME_TAC) THEN
   ASM_SIMP_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] EM_FALSE_EMPTY\n%!";;
 let EM_FALSE_EMPTY = prove
  (`!S env cval ci psi.
      EnvModel_pred S env cval /\ Env_find env falseName = SOME ci
@@ -2667,6 +2205,7 @@ let EM_FALSE_EMPTY = prove
     ASSUME_TAC) THEN
   ASM_SIMP_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] EM_EMPTY_EMPTY\n%!";;
 let EM_EMPTY_EMPTY = prove
  (`!S env cval ci psi.
      EnvModel_pred S env cval /\ Env_find env emptyName = SOME ci
@@ -2678,6 +2217,7 @@ let EM_EMPTY_EMPTY = prove
     ASSUME_TAC) THEN
   ASM_SIMP_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] EM_EQ_LAW\n%!";;
 let EM_EQ_LAW = prove
  (`!S env cval ci u phi A a b.
      EnvModel_pred S env cval /\
@@ -2695,6 +2235,7 @@ let EM_EQ_LAW = prove
     STRIP_ASSUME_TAC) THEN
   ASM_SIMP_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] VPUSH_2_1_0\n%!";;
 let VPUSH_2_1_0 = prove
  (`!b:V a:V A:V rho:num->V.
      vpush b (vpush a (vpush A rho)) 2 = A /\
@@ -2703,6 +2244,7 @@ let VPUSH_2_1_0 = prove
   REPEAT GEN_TAC THEN
   ONCE_REWRITE_TAC[num_CONV `2`] THEN ONCE_REWRITE_TAC[num_CONV `1`] THEN REWRITE_TAC[vpush]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] MODEL_PRED_OF_ENVMODEL_PRED\n%!";;
 let MODEL_PRED_OF_ENVMODEL_PRED = prove
  (`!S env cval.
      EnvModel_pred S env cval ==> Model_pred S env cval`,
@@ -2721,6 +2263,7 @@ let MODEL_PRED_OF_ENVMODEL_PRED = prove
    REWRITE_TAC[DENOTES_APP_INV; DENOTES_CONST_INV; DENOTES_BVAR_INV; VPUSH_2_1_0] THEN
    ASM_MESON_TAC[EM_EQ_LAW]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] MODEL_OF_ENVMODEL\n%!";;
 let MODEL_OF_ENVMODEL = prove
  (`!S env. EnvModel S env ==> Model S env`,
   REWRITE_TAC[ENVMODEL_DEF; MODEL_DEF] THEN MESON_TAC[MODEL_PRED_OF_ENVMODEL_PRED]);;
@@ -2766,22 +2309,26 @@ let INFERSEM = new_definition
                    st_mem S (interp S cval env e phi rho) (interp S cval env ty phi rho)`;;
 
 (* Per-rule semantic soundness lemmas *)
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] RED_REFL_SOUND\n%!";;
 let RED_REFL_SOUND = prove
  (`!S cval env Gamma e. RedSem S cval env Gamma e e`,
   REWRITE_TAC[REDSEM] THEN SIMP_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] RED_TRANS_SOUND\n%!";;
 let RED_TRANS_SOUND = prove
  (`!S cval env Gamma e1 e2 e3.
      RedSem S cval env Gamma e1 e2 /\ RedSem S cval env Gamma e2 e3
      ==> RedSem S cval env Gamma e1 e3`,
   REWRITE_TAC[REDSEM] THEN MESON_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] RED_APPFN_SOUND\n%!";;
 let RED_APPFN_SOUND = prove
  (`!S cval env Gamma f f' a.
      RedSem S cval env Gamma f f'
      ==> RedSem S cval env Gamma (EApp f a) (EApp f' a)`,
   REWRITE_TAC[REDSEM; WellDenoted; interp] THEN MESON_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] RED_BETA_SOUND\n%!";;
 let RED_BETA_SOUND = prove
  (`!S cval env Gamma A b a ta.
      SetTheory S /\
@@ -2806,12 +2353,14 @@ let RED_BETA_SOUND = prove
      REWRITE_TAC[INTERP_INST0] THEN
      MATCH_MP_TAC ST_APP_LAMV_ALL THEN ASM_REWRITE_TAC[]]]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] RED_ZETA_SOUND\n%!";;
 let RED_ZETA_SOUND = prove
  (`!S cval env Gamma ty v b.
      RedSem S cval env Gamma (ELet ty v b) (inst0 b v)`,
   REPEAT GEN_TAC THEN REWRITE_TAC[REDSEM; WellDenoted; interp; INTERP_INST0] THEN
   REPEAT GEN_TAC THEN STRIP_TAC THEN ASM_SIMP_TAC[WELLDENOTED_INST0]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] RED_DELTA_SOUND\n%!";;
 let RED_DELTA_SOUND = prove
  (`!S cval env Gamma c ls ci v.
      EnvModel_pred S env cval /\
@@ -2831,6 +2380,7 @@ let RED_DELTA_SOUND = prove
                   `phi:kname->num`; `rho:num->V`; `ls:klevel list`] EM_UNFOLD) THEN
   ASM_REWRITE_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] RED_IOTA_SOUND\n%!";;
 let RED_IOTA_SOUND = prove
  (`!S cval env Gamma c ls cv majorIdx rulePrefix rl rules arg reduct.
      EnvModel_pred S env cval /\
@@ -2848,6 +2398,7 @@ let RED_IOTA_SOUND = prove
             RED_DELTA_SOUND) THEN
   ASM_REWRITE_TAC[toConstantVal; const_value; rec_rules_value]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] RED_QUOTLIFT_SOUND\n%!";;
 let RED_QUOTLIFT_SOUND = prove
  (`!S cval env Gamma ls ci v arg reduct.
      EnvModel_pred S env cval /\
@@ -2863,6 +2414,7 @@ let RED_QUOTLIFT_SOUND = prove
   MATCH_MP_TAC RED_DELTA_SOUND THEN
   ASM_REWRITE_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] RED_APPSPINE_SOUND\n%!";;
 let RED_APPSPINE_SOUND = prove
  (`!args S cval env Gamma f f'.
      RedSem S cval env Gamma f f'
@@ -2871,6 +2423,7 @@ let RED_APPSPINE_SOUND = prove
   REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
   MATCH_MP_TAC RED_APPFN_SOUND THEN ASM_REWRITE_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] RED_IOTASPINE_SOUND\n%!";;
 let RED_IOTASPINE_SOUND = prove
  (`!S cval env Gamma c ls cv majorIdx rulePrefix rl rules args reduct.
      EnvModel_pred S env cval /\
@@ -2888,6 +2441,7 @@ let RED_IOTASPINE_SOUND = prove
             RED_DELTA_SOUND) THEN
   ASM_REWRITE_TAC[toConstantVal; const_value; rec_rules_value]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] RED_QUOTLIFTSPINE_SOUND\n%!";;
 let RED_QUOTLIFTSPINE_SOUND = prove
  (`!S cval env Gamma ls ci v args reduct.
      EnvModel_pred S env cval /\
@@ -2902,6 +2456,7 @@ let RED_QUOTLIFTSPINE_SOUND = prove
   ASM_REWRITE_TAC[] THEN MATCH_MP_TAC RED_APPSPINE_SOUND THEN
   MATCH_MP_TAC RED_DELTA_SOUND THEN ASM_REWRITE_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] RED_NATLIT_SOUND\n%!";;
 let RED_NATLIT_SOUND = prove
  (`!S cval env Gamma n T.
      InferSem S cval env Gamma (natLitToConstructor n) T
@@ -2917,6 +2472,7 @@ let RED_NATLIT_SOUND = prove
                    `phi:kname->num`; `rho:num->V`] DENOTES_OF_WELLDENOTED) THEN
    ASM_REWRITE_TAC[] THEN MESON_TAC[DENOTES_FUNCTIONAL]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] RED_STRLIT_SOUND\n%!";;
 let RED_STRLIT_SOUND = prove
  (`!S cval env Gamma s T.
      InferSem S cval env Gamma (strLitToConstructor s) T
@@ -2932,21 +2488,25 @@ let RED_STRLIT_SOUND = prove
                    `phi:kname->num`; `rho:num->V`] DENOTES_OF_WELLDENOTED) THEN
    ASM_REWRITE_TAC[] THEN MESON_TAC[DENOTES_FUNCTIONAL]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] DEFEQ_REFL_SOUND\n%!";;
 let DEFEQ_REFL_SOUND = prove
  (`!S cval env Gamma a. DefEqSem S cval env Gamma a a`,
   REWRITE_TAC[DEFEQSEM] THEN SIMP_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] DEFEQ_SYMM_SOUND\n%!";;
 let DEFEQ_SYMM_SOUND = prove
  (`!S cval env Gamma a b.
      DefEqSem S cval env Gamma a b ==> DefEqSem S cval env Gamma b a`,
   REWRITE_TAC[DEFEQSEM] THEN MESON_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] DEFEQ_REDL_SOUND\n%!";;
 let DEFEQ_REDL_SOUND = prove
  (`!S cval env Gamma a a' b.
      RedSem S cval env Gamma a a' /\ DefEqSem S cval env Gamma a' b
      ==> DefEqSem S cval env Gamma a b`,
   REWRITE_TAC[REDSEM; DEFEQSEM] THEN MESON_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] DEFEQ_SORT_SOUND\n%!";;
 let DEFEQ_SORT_SOUND = prove
  (`!S cval env Gamma u v.
      Level_isEquiv u v ==> DefEqSem S cval env Gamma (ESort u) (ESort v)`,
@@ -2954,6 +2514,7 @@ let DEFEQ_SORT_SOUND = prove
   REPEAT STRIP_TAC THEN AP_TERM_TAC THEN
   MATCH_MP_TAC LEVEL_ISEQUIV_SOUND THEN ASM_REWRITE_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] DEFEQ_CONST_SOUND\n%!";;
 let DEFEQ_CONST_SOUND = prove
  (`!S cval env Gamma c us vs.
      Level_isEquivList us vs
@@ -2963,12 +2524,14 @@ let DEFEQ_CONST_SOUND = prove
   AP_TERM_TAC THEN REWRITE_TAC[FUN_EQ_THM] THEN GEN_TAC THEN
   MATCH_MP_TAC LEVEL_SUBSTFN_CONGR THEN ASM_REWRITE_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] DEFEQ_APP_SOUND\n%!";;
 let DEFEQ_APP_SOUND = prove
  (`!S cval env Gamma f1 a1 f2 a2.
      DefEqSem S cval env Gamma f1 f2 /\ DefEqSem S cval env Gamma a1 a2
      ==> DefEqSem S cval env Gamma (EApp f1 a1) (EApp f2 a2)`,
   REWRITE_TAC[DEFEQSEM; WellDenoted; interp] THEN MESON_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] MEM_TYPEU_OF\n%!";;
 let MEM_TYPEU_OF = prove
  (`!S cval env Gamma A s u phi rho.
      InferSem S cval env Gamma A s /\
@@ -2978,6 +2541,7 @@ let MEM_TYPEU_OF = prove
          st_mem S (interp S cval env A phi rho) (st_typeU S (Level_eval phi u))`,
   REPEAT GEN_TAC THEN REWRITE_TAC[INFERSEM; REDSEM; interp] THEN MESON_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] MEM_INTERP_OF\n%!";;
 let MEM_INTERP_OF = prove
  (`!S cval env Gamma a ta S0 phi rho.
      InferSem S cval env Gamma a ta /\
@@ -2988,6 +2552,7 @@ let MEM_INTERP_OF = prove
          st_mem S (interp S cval env a phi rho) (interp S cval env S0 phi rho)`,
   REPEAT GEN_TAC THEN REWRITE_TAC[INFERSEM; DEFEQSEM] THEN MESON_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] DEFEQ_APPIN_SOUND\n%!";;
 let DEFEQ_APPIN_SOUND = prove
  (`!S cval env Gamma f1 a1 f2 a2 tf S0 B s u ta1 ta2.
      SetTheory S /\
@@ -3022,6 +2587,7 @@ let DEFEQ_APPIN_SOUND = prove
    REWRITE_TAC[DEFEQINSEM] THEN DISCH_THEN MATCH_MP_TAC THEN
    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[ST_ISTY_OF_MEM_TYPEU]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] DEFEQ_PI_SOUND\n%!";;
 let DEFEQ_PI_SOUND = prove
  (`!S cval env Gamma A1 B1 A2 B2 s u.
      SetTheory S /\
@@ -3047,6 +2613,7 @@ let DEFEQ_PI_SOUND = prove
     REWRITE_TAC[DEFEQSEM] THEN DISCH_THEN MATCH_MP_TAC THEN
     REWRITE_TAC[SAT_CONS] THEN ASM_MESON_TAC[]]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] DEFEQ_LAM_SOUND\n%!";;
 let DEFEQ_LAM_SOUND = prove
  (`!S cval env Gamma A1 b1 A2 b2 s u.
      SetTheory S /\
@@ -3072,6 +2639,7 @@ let DEFEQ_LAM_SOUND = prove
     REWRITE_TAC[DEFEQSEM] THEN DISCH_THEN MATCH_MP_TAC THEN
     REWRITE_TAC[SAT_CONS] THEN ASM_MESON_TAC[]]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] DEFEQ_PROOFIRREL_SOUND\n%!";;
 let DEFEQ_PROOFIRREL_SOUND = prove
  (`!S cval env Gamma a b ta tb tta u.
      SetTheory S /\
@@ -3106,16 +2674,19 @@ let DEFEQ_PROOFIRREL_SOUND = prove
     UNDISCH_TAC `st_mem S (interp S cval env ta phi rho) (st_univ S 0)` THEN
     ASM_SIMP_TAC[ST_MEM_UNIV_ZERO] THEN ASM_MESON_TAC[]]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] DEFEQIN_OF_SOUND\n%!";;
 let DEFEQIN_OF_SOUND = prove
  (`!S cval env Gamma T a b.
      DefEqSem S cval env Gamma a b ==> DefEqInSem S cval env Gamma T a b`,
   REWRITE_TAC[DEFEQSEM; DEFEQINSEM] THEN MESON_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] DEFEQIN_SYMM_SOUND\n%!";;
 let DEFEQIN_SYMM_SOUND = prove
  (`!S cval env Gamma T a b.
      DefEqInSem S cval env Gamma T a b ==> DefEqInSem S cval env Gamma T b a`,
   REWRITE_TAC[DEFEQINSEM] THEN MESON_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INFER_BVAR_SOUND\n%!";;
 let INFER_BVAR_SOUND = prove
  (`!S cval env Gamma i A.
      ctx_lookup Gamma i = SOME A
@@ -3125,12 +2696,14 @@ let INFER_BVAR_SOUND = prove
   REPEAT GEN_TAC THEN DISCH_TAC THEN
   MATCH_MP_TAC SAT_LOOKUP THEN EXISTS_TAC `Gamma:kexpr list` THEN ASM_REWRITE_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INFER_SORT_SOUND\n%!";;
 let INFER_SORT_SOUND = prove
  (`!S cval env Gamma u.
      SetTheory S ==> InferSem S cval env Gamma (ESort u) (ESort (LSucc u))`,
   REPEAT STRIP_TAC THEN REWRITE_TAC[INFERSEM; WellDenoted; interp; LEVEL_EVAL] THEN
   ASM_SIMP_TAC[ST_ISTY_TYPEU; ST_TYPEU_MEM_TYPEU_SUCC]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INFER_CONST_SOUND\n%!";;
 let INFER_CONST_SOUND = prove
  (`!S cval env Gamma c ls ci.
      EnvModel_pred S env cval /\
@@ -3143,6 +2716,7 @@ let INFER_CONST_SOUND = prove
   [EXISTS_TAC `ci:constant_info` THEN ASM_REWRITE_TAC[];
    MATCH_MP_TAC EM_TYPE_OK THEN ASM_REWRITE_TAC[]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INFER_APP_SOUND\n%!";;
 let INFER_APP_SOUND = prove
  (`!S cval env Gamma f a tf A B t v ta.
      SetTheory S /\
@@ -3196,6 +2770,7 @@ let INFER_APP_SOUND = prove
          UNDISCH_TAC `st_mem S (interp S cval env f phi rho) (interp S cval env tf phi rho)` THEN
          ASM_REWRITE_TAC[interp] THEN SIMP_TAC[]]]]]]]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INFER_LAM_SOUND\n%!";;
 let INFER_LAM_SOUND = prove
  (`!S cval env Gamma A b s bt u.
      SetTheory S /\
@@ -3231,6 +2806,7 @@ let INFER_LAM_SOUND = prove
      ASM_SIMP_TAC[ST_ISTY_PIV];
      MATCH_MP_TAC ST_LAMV_MEM THEN ASM_SIMP_TAC[]]]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INFER_PI_SOUND\n%!";;
 let INFER_PI_SOUND = prove
  (`!S cval env Gamma A B s t u v.
      SetTheory S /\
@@ -3262,6 +2838,7 @@ let INFER_PI_SOUND = prove
      ASM_SIMP_TAC[ST_ISTY_TYPEU];
      MATCH_MP_TAC ST_PIV_MEM_TYPEU THEN ASM_SIMP_TAC[]]]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INFER_LETE_SOUND\n%!";;
 let INFER_LETE_SOUND = prove
  (`!S cval env Gamma T v b s tv B u.
      InferSem S cval env Gamma T s /\
@@ -3285,6 +2862,7 @@ let INFER_LETE_SOUND = prove
     UNDISCH_TAC `st_mem S (interp S cval env (inst0 b v) phi rho) (interp S cval env B phi rho)` THEN
     ASM_SIMP_TAC[WELLDENOTED_INST0; INTERP_INST0; WellDenoted; interp]]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INFER_LITNAT_SOUND\n%!";;
 let INFER_LITNAT_SOUND = prove
  (`!S cval env Gamma n ty.
      natLit_wf env /\
@@ -3309,6 +2887,7 @@ let INFER_LITNAT_SOUND = prove
     ASM_REWRITE_TAC[] THEN MESON_TAC[DENOTES_FUNCTIONAL];
     ASM_REWRITE_TAC[]]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INFER_LITSTR_SOUND\n%!";;
 let INFER_LITSTR_SOUND = prove
  (`!S cval env Gamma s ty.
      strLit_wf env /\
@@ -3470,6 +3049,7 @@ let KERNEL_RULES, KERNEL_INDUCT, KERNEL_CASES = new_inductive_definition
       Infer env Gamma (strLitToConstructor s) ty
       ==> Infer env Gamma (ELit (LitStr s)) ty)`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] KERNEL_SOUND\n%!";;
 let KERNEL_SOUND = prove
  (`(!env Gamma e e'.
       Red env Gamma e e'
@@ -3549,24 +3129,28 @@ let KERNEL_SOUND = prove
    (* Infer_litStr *)
    MESON_TAC[INFER_LITSTR_SOUND]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] RED_SOUND\n%!";;
 let RED_SOUND = prove
  (`!env Gamma e e' S cval.
      Red env Gamma e e' /\ SetTheory S /\ EnvModel_pred S env cval
      ==> RedSem S cval env Gamma e e'`,
   MESON_TAC[CONJUNCT1 KERNEL_SOUND]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] DEFEQ_SOUND\n%!";;
 let DEFEQ_SOUND = prove
  (`!env Gamma a b S cval.
      DefEq env Gamma a b /\ SetTheory S /\ EnvModel_pred S env cval
      ==> DefEqSem S cval env Gamma a b`,
   MESON_TAC[CONJUNCT1 (CONJUNCT2 KERNEL_SOUND)]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] DEFEQIN_SOUND\n%!";;
 let DEFEQIN_SOUND = prove
  (`!env Gamma ty a b S cval.
      DefEqIn env Gamma ty a b /\ SetTheory S /\ EnvModel_pred S env cval
      ==> DefEqInSem S cval env Gamma ty a b`,
   MESON_TAC[CONJUNCT1 (CONJUNCT2 (CONJUNCT2 KERNEL_SOUND))]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INFER_SOUND\n%!";;
 let INFER_SOUND = prove
  (`!env Gamma e ty S cval.
      Infer env Gamma e ty /\ SetTheory S /\ EnvModel_pred S env cval
@@ -3587,6 +3171,7 @@ let is_some = new_recursive_definition option_RECURSION
 let dest_some = new_recursive_definition option_RECURSION
   `(!x:'a. dest_some (SOME x) = x)`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] IS_SOME_DEST\n%!";;
 let IS_SOME_DEST = prove
  (`!x:'a option. is_some x <=> (x = SOME (dest_some x))`,
   GEN_TAC THEN OPTION_CASES_TAC `x:'a option` THEN
@@ -3607,6 +3192,7 @@ let is_bvar_expr = new_recursive_definition expr_RECURSION
 let dest_bvar_idx = new_recursive_definition expr_RECURSION
   `(!i. dest_bvar_idx (EBVar i) = i)`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] IS_BVAR_EXPR_DEST\n%!";;
 let IS_BVAR_EXPR_DEST = prove
  (`!e. is_bvar_expr e <=> (e = EBVar (dest_bvar_idx e))`,
   MATCH_MP_TAC expr_INDUCT THEN
@@ -3627,6 +3213,7 @@ let is_sort_expr = new_recursive_definition expr_RECURSION
 let dest_sort_level = new_recursive_definition expr_RECURSION
   `(!u. dest_sort_level (ESort u) = u)`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] IS_SORT_EXPR_DEST\n%!";;
 let IS_SORT_EXPR_DEST = prove
  (`!e. is_sort_expr e <=> (e = ESort (dest_sort_level e))`,
   MATCH_MP_TAC expr_INDUCT THEN
@@ -3650,6 +3237,7 @@ let dest_const_name = new_recursive_definition expr_RECURSION
 let dest_const_levels = new_recursive_definition expr_RECURSION
   `(!c ls. dest_const_levels (EConst c ls) = ls)`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] IS_CONST_EXPR_DEST\n%!";;
 let IS_CONST_EXPR_DEST = prove
  (`!e. is_const_expr e <=> (e = EConst (dest_const_name e) (dest_const_levels e))`,
   MATCH_MP_TAC expr_INDUCT THEN
@@ -3673,6 +3261,7 @@ let dest_app_fn = new_recursive_definition expr_RECURSION
 let dest_app_arg = new_recursive_definition expr_RECURSION
   `(!f a. dest_app_arg (EApp f a) = a)`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] IS_APP_EXPR_DEST\n%!";;
 let IS_APP_EXPR_DEST = prove
  (`!e. is_app_expr e <=> (e = EApp (dest_app_fn e) (dest_app_arg e))`,
   MATCH_MP_TAC expr_INDUCT THEN
@@ -3696,6 +3285,7 @@ let dest_lam_dom = new_recursive_definition expr_RECURSION
 let dest_lam_body = new_recursive_definition expr_RECURSION
   `(!A b. dest_lam_body (ELam A b) = b)`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] IS_LAM_EXPR_DEST\n%!";;
 let IS_LAM_EXPR_DEST = prove
  (`!e. is_lam_expr e <=> (e = ELam (dest_lam_dom e) (dest_lam_body e))`,
   MATCH_MP_TAC expr_INDUCT THEN
@@ -3719,6 +3309,7 @@ let dest_forall_dom = new_recursive_definition expr_RECURSION
 let dest_forall_body = new_recursive_definition expr_RECURSION
   `(!A B. dest_forall_body (EForall A B) = B)`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] IS_FORALL_EXPR_DEST\n%!";;
 let IS_FORALL_EXPR_DEST = prove
  (`!e. is_forall_expr e <=> (e = EForall (dest_forall_dom e) (dest_forall_body e))`,
   MATCH_MP_TAC expr_INDUCT THEN
@@ -3758,6 +3349,7 @@ let (RED_REFL, RED_TRANS, RED_APPFN, RED_BETA, RED_ZETA,
        c21, c22, c23, c24, c25, c26, c27, c28, c29, c30, c31, c32)
   | _ -> assert false;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] RED_APPSPINE\n%!";;
 let RED_APPSPINE = prove
  (`!args env Gamma f f'.
      Red env Gamma f f' ==> Red env Gamma (mkAppN f args) (mkAppN f' args)`,
@@ -3765,6 +3357,7 @@ let RED_APPSPINE = prove
   REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
   MATCH_MP_TAC RED_APPFN THEN ASM_REWRITE_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] RED_IOTASPINE\n%!";;
 let RED_IOTASPINE = prove
  (`!env Gamma c ls cv majorIdx rulePrefix rl rules args reduct.
      Env_find env c = SOME (CIRec cv majorIdx rulePrefix (CONS rl rules)) /\
@@ -3780,6 +3373,7 @@ let RED_IOTASPINE = prove
             RED_DELTA) THEN
   ASM_REWRITE_TAC[toConstantVal; const_value; rec_rules_value]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] RED_QUOTLIFTSPINE\n%!";;
 let RED_QUOTLIFTSPINE = prove
  (`!env Gamma ls ci v args reduct.
      Env_find env quotLiftName = SOME ci /\
@@ -3793,6 +3387,7 @@ let RED_QUOTLIFTSPINE = prove
   ASM_REWRITE_TAC[] THEN MATCH_MP_TAC RED_APPSPINE THEN
   MATCH_MP_TAC RED_DELTA THEN ASM_REWRITE_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] DEFEQ_REDLR\n%!";;
 let DEFEQ_REDLR = prove
  (`!env Gamma a a' b b'.
      Red env Gamma a a' /\ Red env Gamma b b' /\ DefEq env Gamma a' b'
@@ -3834,10 +3429,12 @@ let checkNatLitWf = new_definition
      is_some (Env_find env natSuccName) /\
      cv_lparams (toConstantVal (dest_some (Env_find env natSuccName))) = []`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] SOME_DEST_SOME\n%!";;
 let SOME_DEST_SOME = prove
  (`!x:'a option. is_some x ==> x = SOME (dest_some x)`,
   SIMP_TAC[IS_SOME_DEST]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] CHECKNATLITWF_SOUND\n%!";;
 let CHECKNATLITWF_SOUND = prove
  (`!env. checkNatLitWf env ==> natLit_wf env`,
   GEN_TAC THEN REWRITE_TAC[checkNatLitWf; natLit_wf] THEN STRIP_TAC THEN
@@ -3860,6 +3457,7 @@ let checkStrLitWf = new_definition
      is_some (Env_find env stringOfListName) /\
      cv_lparams (toConstantVal (dest_some (Env_find env stringOfListName))) = []`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] CHECKSTRLITWF_SOUND\n%!";;
 let CHECKSTRLITWF_SOUND = prove
  (`!env. checkStrLitWf env ==> strLit_wf env`,
   GEN_TAC THEN REWRITE_TAC[checkStrLitWf; strLit_wf] THEN STRIP_TAC THEN
@@ -4010,6 +3608,7 @@ let whnf = new_definition `whnf fuel = FST (kernel_bundle fuel)`;;
 let inferType = new_definition `inferType fuel = FST (SND (kernel_bundle fuel))`;;
 let isDefEq = new_definition `isDefEq fuel = SND (SND (kernel_bundle fuel))`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] WHNF_STEP_SOUND\n%!";;
 let WHNF_STEP_SOUND = prove
  (`!e w inf def env Gamma.
      (!env' Gamma' e'. Red env' Gamma' e' (w env' Gamma' e')) /\
@@ -4046,6 +3645,7 @@ let WHNF_STEP_SOUND = prove
    REWRITE_TAC[whnf_step; RED_REFL];
    STRIP_TAC THEN REWRITE_TAC[whnf_step; RED_REFL]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INFER_LIT_STEP_SOUND\n%!";;
 let INFER_LIT_STEP_SOUND = prove
  (`!l inf env Gamma ty.
      (!env' Gamma' e' ty'. inf env' Gamma' e' = SOME ty' ==> Infer env' Gamma' e' ty') /\
@@ -4059,6 +3659,7 @@ let INFER_LIT_STEP_SOUND = prove
    REWRITE_TAC[distinctness "option"] THEN STRIP_TAC THEN
    MATCH_MP_TAC INFER_LITSTR THEN ASM_MESON_TAC[CHECKSTRLITWF_SOUND]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INFER_STEP_SOUND\n%!";;
 let INFER_STEP_SOUND = prove
  (`!e w inf def env Gamma ty.
      (!env' Gamma' e'. Red env' Gamma' e' (w env' Gamma' e')) /\
@@ -4123,6 +3724,7 @@ let INFER_STEP_SOUND = prove
    REWRITE_TAC[infer_step] THEN MESON_TAC[INFER_LIT_STEP_SOUND];
    STRIP_TAC THEN REWRITE_TAC[infer_step; distinctness "option"]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] DEFEQ_WHNF_SOUND\n%!";;
 let DEFEQ_WHNF_SOUND = prove
  (`!wa w inf def env Gamma wb.
      (!env' Gamma' e'. Red env' Gamma' e' (w env' Gamma' e')) /\
@@ -4166,6 +3768,7 @@ let DEFEQ_WHNF_SOUND = prove
    REWRITE_TAC[defeq_whnf] THEN MESON_TAC[DEFEQ_REFL];
    STRIP_TAC THEN REWRITE_TAC[defeq_whnf]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] DEFEQ_PROOF_IRREL_SOUND\n%!";;
 let DEFEQ_PROOF_IRREL_SOUND = prove
  (`!w inf def env Gamma a b.
      (!env' Gamma' e'. Red env' Gamma' e' (w env' Gamma' e')) /\
@@ -4185,6 +3788,7 @@ let DEFEQ_PROOF_IRREL_SOUND = prove
                                      (dest_some ((inf:kenv->kexpr list->kexpr->kexpr option) env Gamma a)))))`] THEN
   ASM_MESON_TAC[IS_SOME_DEST; IS_SORT_EXPR_DEST]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] DEFEQ_STEP_SOUND\n%!";;
 let DEFEQ_STEP_SOUND = prove
  (`!w inf def env Gamma a b.
      (!env' Gamma' e'. Red env' Gamma' e' (w env' Gamma' e')) /\
@@ -4207,6 +3811,7 @@ let DEFEQ_STEP_SOUND = prove
                          `def:kenv->kexpr list->kexpr->kexpr->bool`] THEN
    ASM_REWRITE_TAC[]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] CHECKER_SOUND\n%!";;
 let CHECKER_SOUND = prove
  (`!fuel.
      (!env Gamma e. Red env Gamma e (whnf fuel env Gamma e)) /\
@@ -4230,15 +3835,18 @@ let CHECKER_SOUND = prove
        `SND (SND (kernel_bundle fuel))`] THEN
     ASM_REWRITE_TAC[]]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] WHNF_SOUND\n%!";;
 let WHNF_SOUND = prove
  (`!fuel env Gamma e. Red env Gamma e (whnf fuel env Gamma e)`,
   MESON_TAC[CHECKER_SOUND]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INFERTYPE_SOUND\n%!";;
 let INFERTYPE_SOUND = prove
  (`!fuel env Gamma e ty.
      inferType fuel env Gamma e = SOME ty ==> Infer env Gamma e ty`,
   MESON_TAC[CHECKER_SOUND]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] ISDEFEQ_SOUND\n%!";;
 let ISDEFEQ_SOUND = prove
  (`!fuel env Gamma a b.
      isDefEq fuel env Gamma a b ==> DefEq env Gamma a b`,
@@ -4252,6 +3860,7 @@ let checkClosedType = new_definition
      is_some (inferType fuel env [] ty) /\
      is_sort_expr (whnf fuel env [] (dest_some (inferType fuel env [] ty)))`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] CHECKCLOSEDTYPE_SOUND\n%!";;
 let CHECKCLOSEDTYPE_SOUND = prove
  (`!fuel env ty.
      checkClosedType fuel env ty
@@ -4277,6 +3886,7 @@ let checkClosedTypeAndVal = new_definition
      is_some (inferType fuel env [] v) /\
      isDefEq fuel env [] (dest_some (inferType fuel env [] v)) ty`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] CHECKCLOSEDTYPEANDVAL_SOUND\n%!";;
 let CHECKCLOSEDTYPEANDVAL_SOUND = prove
  (`!fuel env ty v.
      checkClosedTypeAndVal fuel env ty v
@@ -4335,11 +3945,13 @@ let quotCI = new_definition
 let isReservedBasisName = new_definition
   `isReservedBasisName n <=> (n = falseName \/ n = emptyName \/ n = eqName)`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] ISRESERVEDBASISNAME_FALSE\n%!";;
 let ISRESERVEDBASISNAME_FALSE = prove
  (`!n. ~(isReservedBasisName n) <=>
        ~(n = falseName) /\ ~(n = emptyName) /\ ~(n = eqName)`,
   REWRITE_TAC[isReservedBasisName; DE_MORGAN_THM]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] FALSE_EMPTY_EQ_DISTINCT\n%!";;
 let FALSE_EMPTY_EQ_DISTINCT = prove
  (`~(falseName = emptyName) /\
    ~(emptyName = falseName) /\
@@ -4354,13 +3966,15 @@ let FALSE_EMPTY_EQ_DISTINCT = prove
    ~(quotName = emptyName) /\
    ~(quotName = eqName)`,
   REWRITE_TAC[falseName; emptyName; eqName; natName; quotName;
-              injectivity "kname"; ARITH_EQ]);;
+              injectivity "kname"; injectivity "list"; distinctness "list"; ARITH_EQ]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] NOT_ISRESERVED_NAT_QUOT\n%!";;
 let NOT_ISRESERVED_NAT_QUOT = prove
  (`~(isReservedBasisName natName) /\ ~(isReservedBasisName quotName)`,
   REWRITE_TAC[ISRESERVEDBASISNAME_FALSE; FALSE_EMPTY_EQ_DISTINCT]);;
 
 (* Empty environment model *)
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] ENVMODEL_EMPTY\n%!";;
 let ENVMODEL_EMPTY = prove
  (`!S. SetTheory S ==> EnvModel S Env_empty`,
   REPEAT STRIP_TAC THEN REWRITE_TAC[ENVMODEL_DEF] THEN
@@ -4369,6 +3983,7 @@ let ENVMODEL_EMPTY = prove
               MEM; distinctness "option"]);;
 
 (* Helper lemmas for extending EnvModel with a fresh constant *)
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INTERP_WELLDENOTED_EXTEND_CONST\n%!";;
 let INTERP_WELLDENOTED_EXTEND_CONST = prove
  (`!S cval env ci val_fn phi e rho.
      Env_find env (ci_name ci) = NONE /\
@@ -4385,6 +4000,7 @@ let INTERP_WELLDENOTED_EXTEND_CONST = prove
             INTERP_WELLDENOTED_EXTEND) THEN
   REWRITE_TAC[APPEND_NIL]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] ENV_FIND_PREPEND_INV\n%!";;
 let ENV_FIND_PREPEND_INV = prove
  (`!env ci ci_c c.
      Env_find (MK_env (CONS ci (env_consts env)) (env_tables env)) c = SOME ci_c
@@ -4393,6 +4009,7 @@ let ENV_FIND_PREPEND_INV = prove
   REPEAT GEN_TAC THEN REWRITE_TAC[ENV_FIND; env_consts; find_const] THEN
   COND_CASES_TAC THEN REWRITE_TAC[injectivity "option"] THEN ASM_MESON_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] FIND_CONST_NONE_MEM_NE\n%!";;
 let FIND_CONST_NONE_MEM_NE = prove
  (`!cs nm c.
      find_const cs nm = NONE /\ MEM c cs
@@ -4401,12 +4018,14 @@ let FIND_CONST_NONE_MEM_NE = prove
   REPEAT GEN_TAC THEN COND_CASES_TAC THEN REWRITE_TAC[distinctness "option"] THEN
   ASM_MESON_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] ENV_FIND_NONE_MEM_NE\n%!";;
 let ENV_FIND_NONE_MEM_NE = prove
  (`!env nm c.
      Env_find env nm = NONE /\ MEM c (env_consts env)
      ==> ~(ci_name c = nm)`,
   REWRITE_TAC[ENV_FIND; FIND_CONST_NONE_MEM_NE]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] EXTEND_ENVMODEL_GENERAL\n%!";;
 let EXTEND_ENVMODEL_GENERAL = prove
  (`!S env ci val0.
      SetTheory S /\
@@ -4577,6 +4196,7 @@ let EXTEND_ENVMODEL_GENERAL = prove
 
 
 (* Extending EnvModel with a syntactically checked theorem/definition/opaque/recursor *)
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] EXTEND_ENVMODEL_CHECKED\n%!";;
 let EXTEND_ENVMODEL_CHECKED = prove
  (`!S fuel env ci val.
      SetTheory S /\
@@ -4656,6 +4276,7 @@ let EXTEND_ENVMODEL_CHECKED = prove
 
 
 (* Extending EnvModel with a sort-typed or sort-telescope inductive/constructor/quotient constant *)
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] EXTEND_ENVMODEL_SORTTYPE\n%!";;
 let EXTEND_ENVMODEL_SORTTYPE = prove
  (`!S env ci.
      SetTheory S /\
@@ -4680,6 +4301,7 @@ let EXTEND_ENVMODEL_SORTTYPE = prove
   [ASM_MESON_TAC[IS_SORT_EXPR_DEST];
    ASM_SIMP_TAC[WellDenoted; interp; ST_ISTY_TYPEU; ST_EMPTY_MEM_TYPEU]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] EXTEND_ENVMODEL_SORTTELE\n%!";;
 let EXTEND_ENVMODEL_SORTTELE = prove
  (`!S fuel env ci.
      SetTheory S /\
@@ -4717,6 +4339,7 @@ let EXTEND_ENVMODEL_SORTTELE = prove
     MATCH_MP_TAC ISSORTTELETY_MEM THEN ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC ISSORTTELE_IMP_ISSORTTELETY THEN ASM_REWRITE_TAC[]]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] EXTEND_ENVMODEL_SORT_OR_TELE\n%!";;
 let EXTEND_ENVMODEL_SORT_OR_TELE = prove
  (`!S fuel env ci.
      SetTheory S /\
@@ -4737,6 +4360,7 @@ let eqVal = new_definition
      st_lamV S (st_typeU S (psi uParamName))
        (\A. st_lamV S A (\a. st_lamV S A (\b. st_eqv S a b)))`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] EQCI_MODEL_PROPS\n%!";;
 let EQCI_MODEL_PROPS = prove
  (`!S cval env phi rho.
      SetTheory S
@@ -4753,11 +4377,13 @@ let EQCI_MODEL_PROPS = prove
    REPEAT STRIP_TAC THEN REWRITE_TAC[st_typeU] THEN
    ASM_SIMP_TAC[ST_EQV_MEM_UNIV_ZERO]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] LEVEL_SUBSTFN_UPARAM_SINGLE\n%!";;
 let LEVEL_SUBSTFN_UPARAM_SINGLE = prove
  (`!phi u. Level_substFn phi [uParamName] [u] uParamName = Level_eval phi u`,
   REPEAT GEN_TAC THEN
   REWRITE_TAC[LEVEL_SUBSTFN; LEVEL_SUBST_GO; LEVEL_SUBST_HEAD]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] EQVAL_BETA\n%!";;
 let EQVAL_BETA = prove
  (`!S u phi A a b.
      SetTheory S /\
@@ -4795,16 +4421,19 @@ let is_ci_rec = new_recursive_definition constant_info_RECURSION
    (!cv np nf. is_ci_rec (CICtor cv np nf) <=> F) /\
    (!cv mj rp rls. is_ci_rec (CIRec cv mj rp rls) <=> is_some (rec_rules_value rls))`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] IS_CI_IND_CONST_VALUE\n%!";;
 let IS_CI_IND_CONST_VALUE = prove
  (`!ci. is_ci_ind ci ==> const_value ci = NONE`,
   MATCH_MP_TAC constant_info_INDUCT THEN
   REWRITE_TAC[is_ci_ind; const_value]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] IS_CI_CTOR_CONST_VALUE\n%!";;
 let IS_CI_CTOR_CONST_VALUE = prove
  (`!ci. is_ci_ctor ci ==> const_value ci = NONE`,
   MATCH_MP_TAC constant_info_INDUCT THEN
   REWRITE_TAC[is_ci_ctor; const_value]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] IS_CI_REC_CONST_VALUE\n%!";;
 let IS_CI_REC_CONST_VALUE = prove
  (`!ci. is_ci_rec ci ==> const_value ci = SOME (dest_some (const_value ci))`,
   MATCH_MP_TAC constant_info_INDUCT THEN
@@ -4919,6 +4548,7 @@ let checkDeclsPure = new_definition
 (*    Ported from ConLeche/Model/Fold.lean, Capstone.lean, MainTheorem.lean  *)
 (* ------------------------------------------------------------------------- *)
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] CHECKBASISKIND_PRESERVES\n%!";;
 let CHECKBASISKIND_PRESERVES = prove
  (`!bk S env env'.
      SetTheory S /\ EnvModel S env /\ checkBasisKind bk env = INR env'
@@ -4960,6 +4590,7 @@ let CHECKBASISKIND_PRESERVES = prove
    ASM_REWRITE_TAC[quotCI; ci_name; toConstantVal; cv_name; cv_type;
                    const_value; is_sort_expr; NOT_ISRESERVED_NAT_QUOT]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] CHECKINDREC_PRESERVES\n%!";;
 let CHECKINDREC_PRESERVES = prove
  (`!rest S fuel env1 env'.
      SetTheory S /\ EnvModel S env1 /\ checkIndRec fuel rest env1 = INR env'
@@ -4976,6 +4607,7 @@ let CHECKINDREC_PRESERVES = prove
    ASM_REWRITE_TAC[] THEN
    DISJ2_TAC THEN MATCH_MP_TAC IS_CI_REC_CONST_VALUE THEN ASM_REWRITE_TAC[]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] CHECKINDREST_PRESERVES\n%!";;
 let CHECKINDREST_PRESERVES = prove
  (`!rest S fuel env1 env'.
      SetTheory S /\ EnvModel S env1 /\ checkIndRest fuel rest env1 = INR env'
@@ -4993,6 +4625,7 @@ let CHECKINDREST_PRESERVES = prove
     ASM_REWRITE_TAC[] THEN MATCH_MP_TAC EXTEND_ENVMODEL_SORT_OR_TELE THEN
     EXISTS_TAC `fuel:num` THEN ASM_SIMP_TAC[IS_CI_CTOR_CONST_VALUE]]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] CHECKINDBLOCK_PRESERVES\n%!";;
 let CHECKINDBLOCK_PRESERVES = prove
  (`!blk S fuel env env'.
      SetTheory S /\ EnvModel S env /\ checkIndBlock fuel blk env = INR env'
@@ -5008,6 +4641,7 @@ let CHECKINDBLOCK_PRESERVES = prove
    ASM_REWRITE_TAC[] THEN MATCH_MP_TAC EXTEND_ENVMODEL_SORT_OR_TELE THEN
    EXISTS_TAC `fuel:num` THEN ASM_SIMP_TAC[IS_CI_IND_CONST_VALUE]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] CHECKDECLBODY_PRESERVES\n%!";;
 let CHECKDECLBODY_PRESERVES = prove
  (`!d S fuel env env'.
      SetTheory S /\ EnvModel S env /\ checkDeclBody fuel d env = INR env'
@@ -5047,6 +4681,7 @@ let CHECKDECLBODY_PRESERVES = prove
    EXISTS_TAC `fuel:num` THEN
    ASM_REWRITE_TAC[ci_name; toConstantVal; const_value]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] CHECKDECL_PRESERVES\n%!";;
 let CHECKDECL_PRESERVES = prove
  (`!S fuel mode env env' d.
      SetTheory S /\ EnvModel S env /\ checkDecl fuel mode env d = INR env'
@@ -5055,6 +4690,7 @@ let CHECKDECL_PRESERVES = prove
   COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"] THEN
   MESON_TAC[CHECKDECLBODY_PRESERVES]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] CHECKDECLSPURE_GO_PRESERVES\n%!";;
 let CHECKDECLSPURE_GO_PRESERVES = prove
  (`!ds S fuel mode env envFinal.
      SetTheory S /\ EnvModel S env /\
@@ -5068,6 +4704,7 @@ let CHECKDECLSPURE_GO_PRESERVES = prove
    REWRITE_TAC[sum_bind; distinctness "sum"] THEN
    ASM_MESON_TAC[CHECKDECL_PRESERVES]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] CHECKDECLSPURE_SOUND\n%!";;
 let CHECKDECLSPURE_SOUND = prove
  (`!S mode pins ds env.
      SetTheory S /\ checkDeclsPure mode pins ds = INR env
@@ -5230,6 +4867,7 @@ let checkDecls = new_definition
      else INL ErrUnsupported`;;
 
 (* Equivalence between installAll and InstallRun *)
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INSTALLALL_IMP_INSTALLRUN\n%!";;
 let INSTALLALL_IMP_INSTALLRUN = prove
  (`!ds mode env envFinal pcs.
      installAll mode ds env = INR (envFinal, pcs)
@@ -5254,6 +4892,7 @@ let INSTALLALL_IMP_INSTALLRUN = prove
    MATCH_MP_TAC (CONJUNCT2 INSTALLRUN_RULES) THEN
    EXISTS_TAC `env1:kenv` THEN ASM_REWRITE_TAC[] THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INSTALLRUN_IMP_INSTALLALL\n%!";;
 let INSTALLRUN_IMP_INSTALLALL = prove
  (`!mode env ds envFinal pcs.
      InstallRun mode env ds envFinal pcs
@@ -5263,12 +4902,14 @@ let INSTALLRUN_IMP_INSTALLALL = prove
    REPEAT GEN_TAC THEN STRIP_TAC THEN
    ASM_REWRITE_TAC[installAll; sum_bind; FST; SND]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INSTALLALL_INSTALLRUN\n%!";;
 let INSTALLALL_INSTALLRUN = prove
  (`!ds mode env envFinal pcs.
      installAll mode ds env = INR (envFinal, pcs) <=>
      InstallRun mode env ds envFinal pcs`,
   MESON_TAC[INSTALLALL_IMP_INSTALLRUN; INSTALLRUN_IMP_INSTALLALL]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] CHECKPENDINGLIST_GROUPCHECKED\n%!";;
 let CHECKPENDINGLIST_GROUPCHECKED = prove
  (`!pcs fuel mode.
      checkPendingList fuel mode pcs = NONE <=> GroupChecked fuel mode pcs`,
@@ -5279,6 +4920,7 @@ let CHECKPENDINGLIST_GROUPCHECKED = prove
    COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
    ASM_MESON_TAC[]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] CHECKDECLS_FULLYCHECKED\n%!";;
 let CHECKDECLS_FULLYCHECKED = prove
  (`!mode pins ds env.
      checkDecls mode pins ds = INR env <=> FullyChecked mode pins ds env`,
@@ -5294,6 +4936,7 @@ let CHECKDECLS_FULLYCHECKED = prove
   COND_CASES_TAC THEN ASM_REWRITE_TAC[distinctness "sum"; injectivity "sum"] THEN
   ASM_MESON_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INSTALLBASISKIND_PC\n%!";;
 let INSTALLBASISKIND_PC = prove
  (`!bk env env' pc.
      installBasisKind bk env = INR (env', pc)
@@ -5303,6 +4946,7 @@ let INSTALLBASISKIND_PC = prove
   REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"; PAIR_EQ]) THEN
   MESON_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INSTALLINDREC_PC\n%!";;
 let INSTALLINDREC_PC = prove
  (`!rest d env env1 env' pc.
      installIndRec d env rest env1 = INR (env', pc)
@@ -5313,6 +4957,7 @@ let INSTALLINDREC_PC = prove
    REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"; PAIR_EQ]) THEN
    MESON_TAC[]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INSTALLINDREST_PC\n%!";;
 let INSTALLINDREST_PC = prove
  (`!rest d env env1 env' pc.
      installIndRest d env rest env1 = INR (env', pc)
@@ -5324,6 +4969,7 @@ let INSTALLINDREST_PC = prove
    REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"]) THEN
    MESON_TAC[INSTALLINDREC_PC]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INSTALLINDBLOCK_PC\n%!";;
 let INSTALLINDBLOCK_PC = prove
  (`!blk d env env' pc.
      installIndBlock d blk env = INR (env', pc)
@@ -5334,6 +4980,7 @@ let INSTALLINDBLOCK_PC = prove
    REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"]) THEN
    MESON_TAC[INSTALLINDREST_PC]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INSTALLDECLBODY_PC\n%!";;
 let INSTALLDECLBODY_PC = prove
  (`!d env env' pc.
      installDeclBody d env = INR (env', pc)
@@ -5351,6 +4998,7 @@ let INSTALLDECLBODY_PC = prove
    REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"; PAIR_EQ]) THEN
    MESON_TAC[]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INSTALLSTEP_PC\n%!";;
 let INSTALLSTEP_PC = prove
  (`!mode env d env' pc.
      installDeclStep mode env d = INR (env', pc)
@@ -5359,6 +5007,7 @@ let INSTALLSTEP_PC = prove
   COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"] THEN
   MESON_TAC[INSTALLDECLBODY_PC]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INSTALLRUN_CHECKDECLSPURE\n%!";;
 let INSTALLRUN_CHECKDECLSPURE = prove
  (`!mode env ds envFinal pcs.
      InstallRun mode env ds envFinal pcs
@@ -5380,6 +5029,7 @@ let INSTALLRUN_CHECKDECLSPURE = prove
     FIRST_X_ASSUM MATCH_MP_TAC THEN
     REWRITE_TAC[GROUPCHECKED] THEN ASM_MESON_TAC[]]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] CHECKDECLS_IMPLIES_CHECKDECLSPURE\n%!";;
 let CHECKDECLS_IMPLIES_CHECKDECLSPURE = prove
  (`!mode pins ds env.
      checkDecls mode pins ds = INR env
@@ -5388,6 +5038,7 @@ let CHECKDECLS_IMPLIES_CHECKDECLSPURE = prove
   STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
   ASM_MESON_TAC[INSTALLRUN_CHECKDECLSPURE]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] CHECKDECLS_SOUND\n%!";;
 let CHECKDECLS_SOUND = prove
  (`!S mode pins ds env.
      SetTheory S /\ checkDecls mode pins ds = INR env
@@ -5399,6 +5050,7 @@ let CHECKDECLS_SOUND = prove
 (*    Ported from ConLeche/MainTheorem.lean:L49 & Challenge.lean:L199        *)
 (* ------------------------------------------------------------------------- *)
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] MODEL_EXISTS\n%!";;
 let MODEL_EXISTS = prove
  (`!S pins ds env.
      SetTheory S /\ checkDecls ModeVerified pins ds = INR env
@@ -5410,6 +5062,7 @@ let MODEL_EXISTS = prove
 (*    Ported from ConLeche/MainTheorem.lean & Verify/Cached/StreamThm.lean   *)
 (* ------------------------------------------------------------------------- *)
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] NO_CONSTANT_OF_FALSE\n%!";;
 let NO_CONSTANT_OF_FALSE = prove
  (`!S env c.
      SetTheory S /\ Model S env /\
@@ -5427,6 +5080,7 @@ let NO_CONSTANT_OF_FALSE = prove
   [ASM_MESON_TAC[];
    ASM_MESON_TAC[ST_NOT_MEM_EMPTY]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] NO_CONSTANT_OF_EMPTY\n%!";;
 let NO_CONSTANT_OF_EMPTY = prove
  (`!S env c.
      SetTheory S /\ EnvModel S env /\
@@ -5450,6 +5104,7 @@ let NO_CONSTANT_OF_EMPTY = prove
   ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
   ASM_MESON_TAC[ST_NOT_MEM_EMPTY]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] NO_PROOF_OF_FALSE_PURE\n%!";;
 let NO_PROOF_OF_FALSE_PURE = prove
  (`!S pins ds env c.
      SetTheory S /\
@@ -5459,6 +5114,7 @@ let NO_PROOF_OF_FALSE_PURE = prove
      ==> F`,
   MESON_TAC[CHECKDECLSPURE_SOUND; MODEL_OF_ENVMODEL; NO_CONSTANT_OF_FALSE]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] NO_PROOF_OF_EMPTY_PURE\n%!";;
 let NO_PROOF_OF_EMPTY_PURE = prove
  (`!S pins ds env c.
      SetTheory S /\
@@ -5468,6 +5124,7 @@ let NO_PROOF_OF_EMPTY_PURE = prove
      ==> F`,
   MESON_TAC[CHECKDECLSPURE_SOUND; NO_CONSTANT_OF_EMPTY]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] NO_PROOF_OF_FALSE_CACHED\n%!";;
 let NO_PROOF_OF_FALSE_CACHED = prove
  (`!S pins ds env c.
      SetTheory S /\
@@ -5477,6 +5134,7 @@ let NO_PROOF_OF_FALSE_CACHED = prove
      ==> F`,
   MESON_TAC[MODEL_EXISTS; NO_CONSTANT_OF_FALSE]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] NO_PROOF_OF_EMPTY_CACHED\n%!";;
 let NO_PROOF_OF_EMPTY_CACHED = prove
  (`!S pins ds env c.
      SetTheory S /\
@@ -5487,6 +5145,7 @@ let NO_PROOF_OF_EMPTY_CACHED = prove
   MESON_TAC[CHECKDECLS_SOUND; NO_CONSTANT_OF_EMPTY]);;
 
 (* Preservation of installed constants across InstallRun *)
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INSTALLBASISKIND_PRESERVES_MEM\n%!";;
 let INSTALLBASISKIND_PRESERVES_MEM = prove
  (`!bk env env' pc ci.
      installBasisKind bk env = INR (env', pc) /\
@@ -5498,6 +5157,7 @@ let INSTALLBASISKIND_PRESERVES_MEM = prove
   DISCH_THEN (CONJUNCTS_THEN2 (SUBST1_TAC o SYM o CONJUNCT1) ASSUME_TAC) THEN
   ASM_REWRITE_TAC[env_consts; MEM]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INSTALLINDREC_PRESERVES_MEM\n%!";;
 let INSTALLINDREC_PRESERVES_MEM = prove
  (`!rest d env env1 env' pc ci.
      installIndRec d env rest env1 = INR (env', pc) /\
@@ -5510,6 +5170,7 @@ let INSTALLINDREC_PRESERVES_MEM = prove
    DISCH_THEN (CONJUNCTS_THEN2 (SUBST1_TAC o SYM o CONJUNCT1) ASSUME_TAC) THEN
    ASM_REWRITE_TAC[env_consts; MEM]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INSTALLINDREST_PRESERVES_MEM\n%!";;
 let INSTALLINDREST_PRESERVES_MEM = prove
  (`!rest d env env1 env' pc ci.
      installIndRest d env rest env1 = INR (env', pc) /\
@@ -5528,6 +5189,7 @@ let INSTALLINDREST_PRESERVES_MEM = prove
        `MK_env (CONS h (env_consts env1)) (env_tables env1)`; `pc:pending_check`] THEN
     ASM_REWRITE_TAC[env_consts; MEM]]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INSTALLINDBLOCK_PRESERVES_MEM\n%!";;
 let INSTALLINDBLOCK_PRESERVES_MEM = prove
  (`!blk d env env' pc ci.
      installIndBlock d blk env = INR (env', pc) /\
@@ -5543,6 +5205,7 @@ let INSTALLINDBLOCK_PRESERVES_MEM = prove
       `MK_env (CONS h (env_consts env)) (env_tables env)`; `pc:pending_check`] THEN
    ASM_REWRITE_TAC[env_consts; MEM]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INSTALLDECLBODY_PRESERVES_MEM\n%!";;
 let INSTALLDECLBODY_PRESERVES_MEM = prove
  (`!d env env' pc ci.
      installDeclBody d env = INR (env', pc) /\
@@ -5565,6 +5228,7 @@ let INSTALLDECLBODY_PRESERVES_MEM = prove
    DISCH_THEN (CONJUNCTS_THEN2 (SUBST1_TAC o SYM o CONJUNCT1) ASSUME_TAC) THEN
    ASM_REWRITE_TAC[env_consts; MEM]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INSTALLSTEP_PRESERVES_MEM\n%!";;
 let INSTALLSTEP_PRESERVES_MEM = prove
  (`!mode env d env' pc ci.
      installDeclStep mode env d = INR (env', pc) /\
@@ -5574,6 +5238,7 @@ let INSTALLSTEP_PRESERVES_MEM = prove
   COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"] THEN
   MESON_TAC[INSTALLDECLBODY_PRESERVES_MEM]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INSTALLSTEP_THM_MEM\n%!";;
 let INSTALLSTEP_THM_MEM = prove
  (`!mode env cv val env' pc.
      installDeclStep mode env (DeclThm cv val) = INR (env', pc)
@@ -5583,6 +5248,7 @@ let INSTALLSTEP_THM_MEM = prove
   DISCH_THEN (SUBST1_TAC o SYM o CONJUNCT1) THEN
   REWRITE_TAC[env_consts; MEM]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INSTALLRUN_MEM_AND_THM\n%!";;
 let INSTALLRUN_MEM_AND_THM = prove
  (`!mode env ds envFinal pcs.
      InstallRun mode env ds envFinal pcs
@@ -5594,18 +5260,21 @@ let INSTALLRUN_MEM_AND_THM = prove
    [ASM_MESON_TAC[INSTALLSTEP_PRESERVES_MEM];
     ASM_MESON_TAC[MEM; INSTALLSTEP_THM_MEM]]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INSTALLRUN_PRESERVES_MEM\n%!";;
 let INSTALLRUN_PRESERVES_MEM = prove
  (`!mode env ds envFinal pcs ci.
      InstallRun mode env ds envFinal pcs /\ MEM ci (env_consts env)
      ==> MEM ci (env_consts envFinal)`,
   MESON_TAC[INSTALLRUN_MEM_AND_THM]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INSTALLRUN_THMDECL_CONST\n%!";;
 let INSTALLRUN_THMDECL_CONST = prove
  (`!mode env ds envFinal pcs cv val.
      InstallRun mode env ds envFinal pcs /\ MEM (DeclThm cv val) ds
      ==> MEM (CIThm cv) (env_consts envFinal)`,
   MESON_TAC[INSTALLRUN_MEM_AND_THM]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] CHECKDECLS_THMDECL_CONST\n%!";;
 let CHECKDECLS_THMDECL_CONST = prove
  (`!mode pins ds env cv val.
      checkDecls mode pins ds = INR env /\
@@ -5614,6 +5283,7 @@ let CHECKDECLS_THMDECL_CONST = prove
   REWRITE_TAC[CHECKDECLS_FULLYCHECKED; FULLYCHECKED; INSTALLEDENV] THEN
   MESON_TAC[INSTALLRUN_THMDECL_CONST]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] NO_FALSE_THEOREM_ACCEPTED\n%!";;
 let NO_FALSE_THEOREM_ACCEPTED = prove
  (`!S pins ds env n ls v.
      SetTheory S /\
@@ -5694,6 +5364,7 @@ let tpl_close = new_definition
   `tpl_close = [125; 125]`;;
 
 (* Multi-digit decimal ASCII rendering (natToAscii) and parsing (parseNat) *)
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] ADD_SUB_SAME_LEFT\n%!";;
 let ADD_SUB_SAME_LEFT = prove
  (`!m n. (m + n) - m = n`,
   INDUCT_TAC THEN ASM_REWRITE_TAC[ADD_CLAUSES; SUB_0; SUB_SUC]);;
@@ -5701,6 +5372,7 @@ let ADD_SUB_SAME_LEFT = prove
 let isDigit = new_definition
   `isDigit (b : num) <=> 48 <= b /\ b <= 57`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] ISDIGIT_48_ADD\n%!";;
 let ISDIGIT_48_ADD = prove
  (`!d. d <= 9 ==> isDigit (48 + d)`,
   GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[isDigit; LE_ADD] THEN
@@ -5708,6 +5380,7 @@ let ISDIGIT_48_ADD = prove
   [REWRITE_TAC[ARITH];
    ASM_REWRITE_TAC[LE_ADD_LCANCEL]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] ISDIGIT_NE_10\n%!";;
 let ISDIGIT_NE_10 = prove
  (`!b. isDigit b ==> ~(b = 10)`,
   GEN_TAC THEN REWRITE_TAC[isDigit] THEN STRIP_TAC THEN
@@ -5747,6 +5420,7 @@ let parseNat = new_definition
      if FST (takeDigits bs) = [] then NONE
      else SOME (digitsVal (FST (takeDigits bs)), SND (takeDigits bs))`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] DIGITSVAL_GO_APPEND\n%!";;
 let DIGITSVAL_GO_APPEND = prove
  (`!ds1 ds2 acc.
      digitsVal_go acc (APPEND ds1 ds2) =
@@ -5757,6 +5431,7 @@ let revDigitsVal = new_recursive_definition list_RECURSION
   `(revDigitsVal ([] : num list) = 0) /\
    (!d rest. revDigitsVal (CONS d rest) = revDigitsVal rest * 10 + d)`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] SUC_MULT_10\n%!";;
 let SUC_MULT_10 = prove
  (`!m. SUC m * 10 = SUC (m * 10 + 9)`,
   GEN_TAC THEN
@@ -5765,6 +5440,7 @@ let SUC_MULT_10 = prove
   [REWRITE_TAC[ARITH];
    REWRITE_TAC[ADD_CLAUSES; ADD_ASSOC]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] REVDIGITSVAL_INC\n%!";;
 let REVDIGITSVAL_INC = prove
  (`!ds. revDigitsVal (incRevDigits ds) = SUC (revDigitsVal ds)`,
   LIST_INDUCT_TAC THENL
@@ -5772,10 +5448,12 @@ let REVDIGITSVAL_INC = prove
    REWRITE_TAC[incRevDigits] THEN COND_CASES_TAC THEN
    ASM_REWRITE_TAC[revDigitsVal; ADD_CLAUSES; SUC_MULT_10]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] REVDIGITSVAL_TOREVDIGITS\n%!";;
 let REVDIGITSVAL_TOREVDIGITS = prove
  (`!n. revDigitsVal (toRevDigits n) = n`,
   INDUCT_TAC THEN ASM_REWRITE_TAC[toRevDigits; revDigitsVal; MULT_CLAUSES; ADD_CLAUSES; REVDIGITSVAL_INC]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] DIGITSVAL_MAP_REVERSE\n%!";;
 let DIGITSVAL_MAP_REVERSE = prove
  (`!ds. digitsVal (MAP (\d. 48 + d) (REVERSE ds)) = revDigitsVal ds`,
   REWRITE_TAC[digitsVal] THEN LIST_INDUCT_TAC THENL
@@ -5783,23 +5461,28 @@ let DIGITSVAL_MAP_REVERSE = prove
    REWRITE_TAC[REVERSE; MAP_APPEND; MAP; DIGITSVAL_GO_APPEND] THEN
    ASM_REWRITE_TAC[digitsVal_go; ADD_SUB_SAME_LEFT; revDigitsVal]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] DIGITSVAL_NATTOASCII\n%!";;
 let DIGITSVAL_NATTOASCII = prove
  (`!n. digitsVal (natToAscii n) = n`,
   REWRITE_TAC[natToAscii; DIGITSVAL_MAP_REVERSE; REVDIGITSVAL_TOREVDIGITS]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INCREVDIGITS_NONEMPTY\n%!";;
 let INCREVDIGITS_NONEMPTY = prove
  (`!ds. ~(incRevDigits ds = [])`,
   LIST_INDUCT_TAC THEN REWRITE_TAC[incRevDigits; NOT_CONS_NIL] THEN
   COND_CASES_TAC THEN REWRITE_TAC[NOT_CONS_NIL]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] TOREVDIGITS_NONEMPTY\n%!";;
 let TOREVDIGITS_NONEMPTY = prove
  (`!n. ~(toRevDigits n = [])`,
   INDUCT_TAC THEN REWRITE_TAC[toRevDigits; NOT_CONS_NIL; INCREVDIGITS_NONEMPTY]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] REVERSE_EQ_NIL\n%!";;
 let REVERSE_EQ_NIL = prove
  (`!l:('a)list. REVERSE l = [] <=> l = []`,
   LIST_INDUCT_TAC THEN REWRITE_TAC[REVERSE; APPEND_EQ_NIL; NOT_CONS_NIL]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] NATTOASCII_NONEMPTY\n%!";;
 let NATTOASCII_NONEMPTY = prove
  (`!n. ~(natToAscii n = [])`,
   REWRITE_TAC[natToAscii; MAP_EQ_NIL; REVERSE_EQ_NIL; TOREVDIGITS_NONEMPTY]);;
@@ -5808,10 +5491,12 @@ let allLe9 = new_recursive_definition list_RECURSION
   `(allLe9 ([] : num list) <=> T) /\
    (!d rest. allLe9 (CONS d rest) <=> d <= 9 /\ allLe9 rest)`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] LE_9_SUC\n%!";;
 let LE_9_SUC = prove
  (`!d. d <= 9 /\ ~(d = 9) ==> SUC d <= 9`,
   GEN_TAC THEN REWRITE_TAC[LE_LT; LE_SUC_LT] THEN MESON_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] ALLLE9_INC\n%!";;
 let ALLLE9_INC = prove
  (`!ds. allLe9 ds ==> allLe9 (incRevDigits ds)`,
   LIST_INDUCT_TAC THENL
@@ -5819,6 +5504,7 @@ let ALLLE9_INC = prove
    REWRITE_TAC[incRevDigits; allLe9] THEN STRIP_TAC THEN
    COND_CASES_TAC THEN ASM_SIMP_TAC[allLe9; LE_0; LE_9_SUC]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] ALLLE9_TOREVDIGITS\n%!";;
 let ALLLE9_TOREVDIGITS = prove
  (`!n. allLe9 (toRevDigits n)`,
   INDUCT_TAC THEN REWRITE_TAC[toRevDigits; allLe9; LE_0] THEN
@@ -5828,16 +5514,19 @@ let allDigits = new_recursive_definition list_RECURSION
   `(allDigits ([] : num list) <=> T) /\
    (!b rest. allDigits (CONS b rest) <=> isDigit b /\ allDigits rest)`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] ALLDIGITS_APPEND\n%!";;
 let ALLDIGITS_APPEND = prove
  (`!l1 l2. allDigits (APPEND l1 l2) <=> allDigits l1 /\ allDigits l2`,
   LIST_INDUCT_TAC THEN ASM_REWRITE_TAC[APPEND; allDigits; CONJ_ACI]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] ALLDIGITS_MAP_REVERSE\n%!";;
 let ALLDIGITS_MAP_REVERSE = prove
  (`!ds. allLe9 ds ==> allDigits (MAP (\d. 48 + d) (REVERSE ds))`,
   LIST_INDUCT_TAC THEN REWRITE_TAC[allLe9; REVERSE; MAP; allDigits] THEN
   STRIP_TAC THEN REWRITE_TAC[MAP_APPEND; ALLDIGITS_APPEND; MAP; allDigits] THEN
   ASM_SIMP_TAC[ISDIGIT_48_ADD]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] ALLDIGITS_NATTOASCII\n%!";;
 let ALLDIGITS_NATTOASCII = prove
  (`!n. allDigits (natToAscii n)`,
   GEN_TAC THEN REWRITE_TAC[natToAscii] THEN
@@ -5847,10 +5536,12 @@ let startsWithNonDigit = new_recursive_definition list_RECURSION
   `(startsWithNonDigit ([] : num list) <=> F) /\
    (!c rem. startsWithNonDigit (CONS c rem) <=> ~(isDigit c))`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] STARTSWITHNONDIGIT_APPEND\n%!";;
 let STARTSWITHNONDIGIT_APPEND = prove
  (`!l1 l2. startsWithNonDigit l1 ==> startsWithNonDigit (APPEND l1 l2)`,
   LIST_INDUCT_TAC THEN REWRITE_TAC[startsWithNonDigit; APPEND]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] TAKEDIGITS_STARTSWITHNONDIGIT\n%!";;
 let TAKEDIGITS_STARTSWITHNONDIGIT = prove
  (`!ds tail.
      allDigits ds /\ startsWithNonDigit tail
@@ -5860,14 +5551,17 @@ let TAKEDIGITS_STARTSWITHNONDIGIT = prove
    GEN_TAC THEN REWRITE_TAC[allDigits; APPEND; takeDigits] THEN
    REPEAT STRIP_TAC THEN ASM_SIMP_TAC[FST; SND]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] PARSENAT_NON_DIGIT\n%!";;
 let PARSENAT_NON_DIGIT = prove
  (`!c rem. ~(isDigit c) ==> parseNat (CONS c rem) = NONE`,
   SIMP_TAC[parseNat; takeDigits; FST]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] NOT_ISDIGIT_DELIMS\n%!";;
 let NOT_ISDIGIT_DELIMS = prove
  (`~(isDigit 34) /\ ~(isDigit 44) /\ ~(isDigit 70) /\ ~(isDigit 93) /\ ~(isDigit 125)`,
   REWRITE_TAC[isDigit; ARITH]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] STARTSWITHNONDIGIT_TPLS\n%!";;
 let STARTSWITHNONDIGIT_TPLS = prove
  (`startsWithNonDigit tpl_strPre0 /\
    startsWithNonDigit tpl_strFalse /\
@@ -5923,6 +5617,7 @@ let stripPrefix = new_recursive_definition list_RECURSION
   `(!bs:num list. stripPrefix ([] : num list) bs = SOME bs) /\
    (!x pfx' bs. stripPrefix (CONS x pfx') bs = stripPrefix_head bs x (stripPrefix pfx'))`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] STRIPPREFIX_APPEND\n%!";;
 let STRIPPREFIX_APPEND = prove
  (`!pfx rest. stripPrefix pfx (APPEND pfx rest) = SOME rest`,
   LIST_INDUCT_TAC THEN ASM_REWRITE_TAC[stripPrefix; stripPrefix_head; APPEND]);;
@@ -5933,6 +5628,7 @@ let stripPrefixNat = new_definition
      then parseNat (dest_some (stripPrefix pfx bs))
      else NONE`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] STRIPPREFIXNAT_APPEND\n%!";;
 let STRIPPREFIXNAT_APPEND = prove
  (`!pfx n tail.
      startsWithNonDigit tail
@@ -5944,21 +5640,25 @@ let STRIPPREFIXNAT_APPEND = prove
   ASM_REWRITE_TAC[ALLDIGITS_NATTOASCII] THEN DISCH_THEN SUBST1_TAC THEN
   REWRITE_TAC[FST; SND; NATTOASCII_NONEMPTY; DIGITSVAL_NATTOASCII]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] STRIPPREFIXNAT_STRPRE0_STRFALSE\n%!";;
 let STRIPPREFIXNAT_STRPRE0_STRFALSE = prove
  (`stripPrefixNat tpl_strPre0 tpl_strFalse = NONE`,
   REWRITE_TAC[tpl_strFalse; stripPrefixNat; STRIPPREFIX_APPEND; is_some; dest_some] THEN
   SIMP_TAC[PARSENAT_NON_DIGIT; NOT_ISDIGIT_DELIMS]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] STRIPPREFIXNAT_IN_IE_NONE\n%!";;
 let STRIPPREFIXNAT_IN_IE_NONE = prove
  (`!rest. stripPrefixNat tpl_in (APPEND tpl_ie rest) = NONE`,
   REWRITE_TAC[stripPrefixNat; tpl_in; tpl_ie; APPEND;
               stripPrefix; stripPrefix_head; ARITH_EQ; is_some]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] STRIPPREFIXNAT_IN_THMALL_NONE\n%!";;
 let STRIPPREFIXNAT_IN_THMALL_NONE = prove
  (`!rest. stripPrefixNat tpl_in (APPEND tpl_thmAll rest) = NONE`,
   REWRITE_TAC[stripPrefixNat; tpl_in; tpl_thmAll; APPEND;
               stripPrefix; stripPrefix_head; ARITH_EQ; is_some]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] STRIPPREFIXNAT_IE_THMALL_NONE\n%!";;
 let STRIPPREFIXNAT_IE_THMALL_NONE = prove
  (`!rest. stripPrefixNat tpl_ie (APPEND tpl_thmAll rest) = NONE`,
   REWRITE_TAC[stripPrefixNat; tpl_ie; tpl_thmAll; APPEND;
@@ -5988,7 +5688,7 @@ let decl_rec_INDUCT, decl_rec_RECURSION = define_type
 let line_rec_INDUCT, line_rec_RECURSION = define_type
   "line_rec = LRHeader
             | LRBlank
-            | LRNameStr num num num
+            | LRNameStr num num (num list)
             | LRNameNum num num num
             | LRLevelSucc num num
             | LRLevelMax num num num
@@ -6006,10 +5706,10 @@ let scanLine = new_definition
          let nameId = FST (dest_some (stripPrefixNat tpl_strPre0 rest1)) in
          let rest2 = SND (dest_some (stripPrefixNat tpl_strPre0 rest1)) in
          if rest2 = tpl_quoteClose then
-           INR (LRNameStr i 0 nameId)
+           INR (LRNameStr i 0 (FST (takeDigits (dest_some (stripPrefix tpl_strPre0 rest1)))))
          else INL ErrParseError
        else if rest1 = tpl_strFalse then
-         INR (LRNameStr i 0 1)
+         INR (LRNameStr i 0 [70; 97; 108; 115; 101])
        else INL ErrParseError
      else if is_some (stripPrefixNat tpl_ie line) then
        let j = FST (dest_some (stripPrefixNat tpl_ie line)) in
@@ -6042,20 +5742,24 @@ let scanLine = new_definition
      else if line = [] then INR LRBlank
      else INL ErrParseError`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] SCANLINE_NAMEFALSE\n%!";;
 let SCANLINE_NAMEFALSE = prove
- (`!i. scanLine (line_nameFalse i) = INR (LRNameStr i 0 1)`,
+ (`!i. scanLine (line_nameFalse i) = INR (LRNameStr i 0 [70; 97; 108; 115; 101])`,
   GEN_TAC THEN REWRITE_TAC[line_nameFalse; scanLine] THEN
   SIMP_TAC[STRIPPREFIXNAT_APPEND; STARTSWITHNONDIGIT_TPLS;
            STRIPPREFIXNAT_STRPRE0_STRFALSE; is_some; dest_some;
            FST; SND; LET_DEF; LET_END_DEF]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] SCANLINE_NAMETHM\n%!";;
 let SCANLINE_NAMETHM = prove
- (`!k nameId. scanLine (line_nameThm k nameId) = INR (LRNameStr k 0 nameId)`,
+ (`!k nameId. scanLine (line_nameThm k nameId) = INR (LRNameStr k 0 (natToAscii nameId))`,
   REPEAT GEN_TAC THEN REWRITE_TAC[line_nameThm; scanLine] THEN
   SIMP_TAC[STRIPPREFIXNAT_APPEND; STARTSWITHNONDIGIT_APPEND;
-           STARTSWITHNONDIGIT_TPLS; is_some; dest_some;
+           STARTSWITHNONDIGIT_TPLS; STRIPPREFIX_APPEND;
+           TAKEDIGITS_STARTSWITHNONDIGIT; ALLDIGITS_NATTOASCII; is_some; dest_some;
            FST; SND; LET_DEF; LET_END_DEF]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] SCANLINE_CONSTFALSE\n%!";;
 let SCANLINE_CONSTFALSE = prove
  (`!j i. scanLine (line_constFalse j i) = INR (LRExpr j (ERConst i []))`,
   REPEAT GEN_TAC THEN REWRITE_TAC[line_constFalse; scanLine; STRIPPREFIXNAT_IN_IE_NONE] THEN
@@ -6063,6 +5767,7 @@ let SCANLINE_CONSTFALSE = prove
            STARTSWITHNONDIGIT_TPLS; is_some; dest_some;
            FST; SND; LET_DEF; LET_END_DEF]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] SCANLINE_THM\n%!";;
 let SCANLINE_THM = prove
  (`!k j v. scanLine (line_thm k j v) = INR (LRDecl (DRThm k j v))`,
   REPEAT GEN_TAC THEN
@@ -6082,10 +5787,12 @@ let table_get = new_recursive_definition list_RECURSION
 let table_bound = new_definition
   `table_bound (tbl : (num # 'a) list) (idx : num) <=> is_some (table_get tbl idx)`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] TABLE_GET_INSERT_SAME\n%!";;
 let TABLE_GET_INSERT_SAME = prove
  (`!tbl idx (v:'a). table_get (CONS (idx, v) tbl) idx = SOME v`,
   REWRITE_TAC[table_get; FST; SND]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] TABLE_GET_INSERT_KEEP\n%!";;
 let TABLE_GET_INSERT_KEEP = prove
  (`!tbl idx i (v:'a) (w:'a).
      ~(table_bound tbl idx) /\ table_get tbl i = SOME w
@@ -6344,14 +6051,17 @@ let KEEPS_DEF = new_definition
      (!j e. table_get (st_exprs st) j = SOME e ==> table_get (st_exprs st') j = SOME e) /\
      (!d. MEM d (st_decls st) ==> MEM d (st_decls st'))`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] KEEPS_REFL\n%!";;
 let KEEPS_REFL = prove
  (`!st. Keeps st st`,
   REWRITE_TAC[KEEPS_DEF]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] KEEPS_TRANS\n%!";;
 let KEEPS_TRANS = prove
  (`!st1 st2 st3. Keeps st1 st2 /\ Keeps st2 st3 ==> Keeps st1 st3`,
   REWRITE_TAC[KEEPS_DEF] THEN MESON_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] APPLYEXPRREC_KEEPS\n%!";;
 let APPLYEXPRREC_KEEPS = prove
  (`!er j st st'.
      applyExprRec er j st = INR st' ==> Keeps st st'`,
@@ -6363,6 +6073,7 @@ let APPLYEXPRREC_KEEPS = prove
   REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
   MATCH_MP_TAC TABLE_GET_INSERT_KEEP THEN ASM_REWRITE_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] APPLYDECLREC_KEEPS\n%!";;
 let APPLYDECLREC_KEEPS = prove
  (`!dr st st'.
      applyDeclRec dr st = INR st' ==> Keeps st st'`,
@@ -6374,6 +6085,7 @@ let APPLYDECLREC_KEEPS = prove
   REWRITE_TAC[KEEPS_DEF; st_names; st_exprs; st_decls; MEM_APPEND] THEN
   REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] APPLYLINE_KEEPS\n%!";;
 let APPLYLINE_KEEPS = prove
  (`!lr st st'.
      applyLine lr st = INR st' ==> Keeps st st'`,
@@ -6406,16 +6118,18 @@ let APPLYLINE_KEEPS = prove
    MESON_TAC[APPLYEXPRREC_KEEPS];
    MESON_TAC[APPLYDECLREC_KEEPS]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] APPLYLINE_NAMEFALSE\n%!";;
 let APPLYLINE_NAMEFALSE = prove
  (`!st st' i.
      table_get (st_names st) 0 = SOME NAnon /\
-     applyLine (LRNameStr i 0 1) st = INR st'
+     applyLine (LRNameStr i 0 [70; 97; 108; 115; 101]) st = INR st'
      ==> table_get (st_names st') i = SOME falseName`,
   REPEAT GEN_TAC THEN REWRITE_TAC[applyLine] THEN
   REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"]) THEN
   STRIP_TAC THEN FIRST_X_ASSUM (SUBST1_TAC o SYM) THEN
   ASM_REWRITE_TAC[st_names; dest_some; GSYM falseName; TABLE_GET_INSERT_SAME]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] APPLYLINE_CONSTFALSE\n%!";;
 let APPLYLINE_CONSTFALSE = prove
  (`!st st' j i.
      table_get (st_names st) i = SOME falseName /\
@@ -6426,6 +6140,7 @@ let APPLYLINE_CONSTFALSE = prove
   STRIP_TAC THEN FIRST_X_ASSUM (SUBST1_TAC o SYM) THEN
   ASM_REWRITE_TAC[st_exprs; dest_some; TABLE_GET_INSERT_SAME]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] APPLYLINE_THMFALSE\n%!";;
 let APPLYLINE_THMFALSE = prove
  (`!st st' k j v.
      table_get (st_exprs st) j = SOME (EConst falseName []) /\
@@ -6444,6 +6159,7 @@ let parseLines = new_recursive_definition list_RECURSION
       sum_bind (scanLine line)
         (\lr. sum_bind (applyLine lr st) (parseLines rest)))`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] PARSELINES_KEEPS\n%!";;
 let PARSELINES_KEEPS = prove
  (`!lines st st'.
      parseLines lines st = INR st' ==> Keeps st st'`,
@@ -6455,6 +6171,7 @@ let PARSELINES_KEEPS = prove
    SUM_CASES_TAC `applyLine a st` THEN REWRITE_TAC[sum_bind; distinctness "sum"] THEN
    ASM_MESON_TAC[APPLYLINE_KEEPS; KEEPS_TRANS]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] PARSELINES_APPEND\n%!";;
 let PARSELINES_APPEND = prove
  (`!ls1 ls2 st stFinal.
      parseLines (APPEND ls1 ls2) st = INR stFinal
@@ -6466,6 +6183,7 @@ let PARSELINES_APPEND = prove
    SUM_CASES_TAC `applyLine a st` THEN REWRITE_TAC[sum_bind; distinctness "sum"] THEN
    ASM_MESON_TAC[]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] PARSELINES_CONS_STEP\n%!";;
 let PARSELINES_CONS_STEP = prove
  (`!line rest st stFinal lr.
      scanLine line = INR lr /\
@@ -6499,6 +6217,7 @@ let allNoNewline = new_recursive_definition list_RECURSION
   `(allNoNewline ([] : (num list) list) <=> T) /\
    (!l rest. allNoNewline (CONS l rest) <=> noNewline l /\ allNoNewline rest)`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] SPLITLINES_GO_LINE\n%!";;
 let SPLITLINES_GO_LINE = prove
  (`!l cur rest.
      noNewline l
@@ -6509,6 +6228,7 @@ let SPLITLINES_GO_LINE = prove
    REPEAT GEN_TAC THEN REWRITE_TAC[noNewline; APPEND; splitLines_go] THEN
    STRIP_TAC THEN ASM_SIMP_TAC[GSYM APPEND_ASSOC; APPEND]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] SPLITLINES_LINE\n%!";;
 let SPLITLINES_LINE = prove
  (`!l rest.
      noNewline l
@@ -6523,6 +6243,7 @@ let joinLines = new_recursive_definition list_RECURSION
       joinLines (CONS l rest) tail =
       APPEND l (CONS 10 (joinLines rest tail)))`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] SPLITLINES_JOINLINES\n%!";;
 let SPLITLINES_JOINLINES = prove
  (`!ls tail.
      allNoNewline ls
@@ -6532,20 +6253,24 @@ let SPLITLINES_JOINLINES = prove
    REPEAT GEN_TAC THEN REWRITE_TAC[allNoNewline; joinLines; APPEND] THEN
    STRIP_TAC THEN ASM_SIMP_TAC[SPLITLINES_LINE]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] NONEWLINE_APPEND\n%!";;
 let NONEWLINE_APPEND = prove
  (`!l1 l2. noNewline (APPEND l1 l2) <=> noNewline l1 /\ noNewline l2`,
   LIST_INDUCT_TAC THEN ASM_REWRITE_TAC[APPEND; noNewline; CONJ_ACI]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] ALLDIGITS_IMP_NONEWLINE\n%!";;
 let ALLDIGITS_IMP_NONEWLINE = prove
  (`!ds. allDigits ds ==> noNewline ds`,
   LIST_INDUCT_TAC THEN REWRITE_TAC[allDigits; noNewline] THEN
   ASM_SIMP_TAC[ISDIGIT_NE_10]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] NONEWLINE_NATTOASCII\n%!";;
 let NONEWLINE_NATTOASCII = prove
  (`!n. noNewline (natToAscii n)`,
   GEN_TAC THEN MATCH_MP_TAC ALLDIGITS_IMP_NONEWLINE THEN
   REWRITE_TAC[ALLDIGITS_NATTOASCII]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] NONEWLINE_TEMPLATES\n%!";;
 let NONEWLINE_TEMPLATES = prove
  (`(!i. noNewline (line_nameFalse i)) /\
    (!j i. noNewline (line_constFalse j i)) /\
@@ -6567,6 +6292,7 @@ let preparePrelude = new_definition
      kernel_error + (kdeclaration list) =
      INR (APPEND prelude ds)`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] MEM_PREPAREPRELUDE\n%!";;
 let MEM_PREPAREPRELUDE = prove
  (`!prelude ds out d.
      preparePrelude prelude ds = INR out /\ (MEM d prelude \/ MEM d ds)
@@ -6596,6 +6322,7 @@ let jsonWithTheoremFalse = new_definition
                              (APPEND (line_thm k j v)
                                (CONS 10 after)))))))))))`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] PARSELINES_TEMPLATE\n%!";;
 let PARSELINES_TEMPLATE = prove
  (`!before between1 between2 between3 after i j k v nameId st stFinal.
      table_get (st_names st) 0 = SOME NAnon /\
@@ -6616,7 +6343,7 @@ let PARSELINES_TEMPLATE = prove
   DISCH_THEN (X_CHOOSE_THEN `st1:state_d` (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)) THEN
   MP_TAC (ISPECL [`line_nameFalse i`;
                   `APPEND between1 (CONS (line_constFalse j i) (APPEND between2 (CONS (line_nameThm k nameId) (APPEND between3 (CONS (line_thm k j v) after)))))`;
-                  `st1:state_d`; `stFinal:state_d`; `LRNameStr i 0 1`]
+                  `st1:state_d`; `stFinal:state_d`; `LRNameStr i 0 [70; 97; 108; 115; 101]`]
             PARSELINES_CONS_STEP) THEN
   REWRITE_TAC[SCANLINE_NAMEFALSE] THEN
   DISCH_THEN (fun th -> DISCH_TAC THEN MP_TAC th) THEN ASM_REWRITE_TAC[] THEN
@@ -6634,7 +6361,7 @@ let PARSELINES_TEMPLATE = prove
   DISCH_THEN (X_CHOOSE_THEN `st5:state_d` (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)) THEN
   MP_TAC (ISPECL [`line_nameThm k nameId`;
                   `APPEND between3 (CONS (line_thm k j v) after)`;
-                  `st5:state_d`; `stFinal:state_d`; `LRNameStr k 0 nameId`]
+                  `st5:state_d`; `stFinal:state_d`; `LRNameStr k 0 (natToAscii nameId)`]
             PARSELINES_CONS_STEP) THEN
   REWRITE_TAC[SCANLINE_NAMETHM] THEN
   DISCH_THEN (fun th -> DISCH_TAC THEN MP_TAC th) THEN ASM_REWRITE_TAC[] THEN
@@ -6667,6 +6394,7 @@ let PARSELINES_TEMPLATE = prove
          MAP_EVERY EXISTS_TAC [`n:kname`; `vl:kexpr`] THEN
          ASM_MESON_TAC[PARSELINES_KEEPS; KEEPS_DEF]]]]]]]]);;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] PARSECHUNKS_JSONWITHTHEOREMFALSE\n%!";;
 let PARSECHUNKS_JSONWITHTHEOREMFALSE = prove
  (`!chunks ds.
      jsonWithTheoremFalse chunks /\ parseChunks chunks = INR ds
@@ -6702,6 +6430,7 @@ let runPipeline = new_definition
                (\ds. sum_bind (preparePrelude (FST pp) ds)
                        (\all. checkDecls ModeVerified (SND pp) all)))`;;
 
+let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] NO_FALSE_DECLARATION\n%!";;
 let NO_FALSE_DECLARATION = prove
  (`!S chunks.
      SetTheory S /\ jsonWithTheoremFalse chunks
@@ -6727,17 +6456,37 @@ let NO_FALSE_DECLARATION = prove
     ASM_REWRITE_TAC[MEM_APPEND]]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* 11. Kernel Verification Summary & Axiom Audit                             *)
+(* 11. Capstones under the primitive upstream foundation                    *)
 (* ------------------------------------------------------------------------- *)
+
+let MODEL_EXISTS_FROM_CORE = prove
+ (`!C pins ds env. SetTheoryCore (C:V set_core) /\
+     checkDecls ModeVerified pins ds = INR env ==> Model (ST_ops C) env`,
+  MESON_TAC[ST_FROM_CORE; MODEL_EXISTS]);;
+
+let NO_PROOF_OF_FALSE_FROM_CORE = prove
+ (`!C pins ds env c. SetTheoryCore (C:V set_core) /\
+     checkDecls ModeVerified pins ds = INR env /\ MEM c (env_consts env) /\
+     cv_type (toConstantVal c) = EConst falseName [] ==> F`,
+  MESON_TAC[ST_FROM_CORE; NO_PROOF_OF_FALSE_CACHED]);;
+
+let NO_FALSE_DECLARATION_FROM_CORE = prove
+ (`!C chunks. SetTheoryCore (C:V set_core) /\ jsonWithTheoremFalse chunks
+     ==> ?e. runPipeline chunks = INL e`,
+  MESON_TAC[ST_FROM_CORE; NO_FALSE_DECLARATION]);;
+
+(* These remain statements about this repository's current reduced checker
+   and parser. Connecting the core does not assert upstream completeness. *)
 
 let () =
   let ax = axioms () in
   Printf.printf "\n==================================================================\n";
-  Printf.printf "ConLeche HOL Light Verification Complete\n";
+  Printf.printf "Current ConLeche HOL checker proofs replayed from the primitive core\n";
   Printf.printf "Active HOL Light Axioms: %d (expected 3: INFINITY_AX, SELECT_AX, ETA_AX)\n"
     (List.length ax);
   assert (List.length ax = 3);
   List.iter (fun (name, th) ->
+    assert (hyp th = []);
     Printf.printf "\n[VERIFIED] %s:\n  %s\n" name (string_of_thm th))
     [("LFPFAMSET_EQ", LFPFAMSET_EQ);
      ("LFPFAMSET_INDUCTION", LFPFAMSET_INDUCTION);
@@ -6756,5 +6505,8 @@ let () =
      ("NO_PROOF_OF_FALSE_CACHED", NO_PROOF_OF_FALSE_CACHED);
      ("NO_PROOF_OF_EMPTY_CACHED", NO_PROOF_OF_EMPTY_CACHED);
      ("NO_FALSE_THEOREM_ACCEPTED", NO_FALSE_THEOREM_ACCEPTED);
-     ("NO_FALSE_DECLARATION", NO_FALSE_DECLARATION)];
+     ("NO_FALSE_DECLARATION", NO_FALSE_DECLARATION);
+     ("MODEL_EXISTS_FROM_CORE", MODEL_EXISTS_FROM_CORE);
+     ("NO_PROOF_OF_FALSE_FROM_CORE", NO_PROOF_OF_FALSE_FROM_CORE);
+     ("NO_FALSE_DECLARATION_FROM_CORE", NO_FALSE_DECLARATION_FROM_CORE)];
   Printf.printf "==================================================================\n%!";;
