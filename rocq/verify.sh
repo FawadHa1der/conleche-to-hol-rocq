@@ -338,6 +338,24 @@ coqc -R . ConLeche FlatRecursorValue.v
 coqc -R . ConLeche CurriedBlockRecursor.v
 coqc -R . ConLeche GraphRecTransfer.v
 
+coqc -R . ConLeche SourceIotaCertificates.v
+coqc -R . ConLeche TelescopeSubstitution.v
+coqc -R . ConLeche SourceIotaTeleFit.v
+coqc -R . ConLeche SourceQuotCertificates.v
+coqc -R . ConLeche SourceSpines.v
+coqc -R . ConLeche SourceQuotExecution.v
+coqc -R . ConLeche SourceQuotSpines.v
+coqc -R . ConLeche SourceQuotReduction.v
+coqc -R . ConLeche SourceQuotIndReduction.v
+coqc -R . ConLeche RecursivePathSupport.v
+coqc -R . ConLeche RecursorValueTransfer.v
+coqc -R . ConLeche CurriedRecursorTransfer.v
+coqc -R . ConLeche RecursorReadingInvariance.v
+coqc -R . ConLeche AssignedRecursorReading.v
+coqc -R . ConLeche RecursorValueLevels.v
+coqc -R . ConLeche GeneratedRecursorTypeReading.v
+coqc -R . ConLeche SpecializedTelescopeDomains.v
+
 echo "Running standalone kernel verifier coqchk..."
 coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotient ConLeche.BasisSyntax \
   ConLeche.Tuple ConLeche.Sigma ConLeche.TaggedSum ConLeche.GraphRec ConLeche.LevelCompareTests ConLeche.BlockPositivity ConLeche.BlockTail \
@@ -356,6 +374,7 @@ coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotie
   ConLeche.NatWfTyping ConLeche.NatWfStatements ConLeche.NatWfEquality ConLeche.NatWfFrames ConLeche.NatWfContext ConLeche.NatWfApplied ConLeche.NatWfInstallation ConLeche.OrdinaryRestoration ConLeche.GeneratedSlotKinds ConLeche.GeneratedSlotList ConLeche.GeneratedSlotTargets ConLeche.GeneratedSlotModel ConLeche.ClassOwnMetadata ConLeche.RecursiveIndexReading ConLeche.MotiveSlotFacts ConLeche.GeneratedMotiveReading ConLeche.GeneratedPrefixValues ConLeche.MinorSlotFacts ConLeche.GeneratedMinorReading ConLeche.GeneratedPrefixReading \
   ConLeche.NatWfClauses ConLeche.NatWfAccepted ConLeche.NatWfValueClauses ConLeche.NatWfInvariant ConLeche.NatCertifiedDefinition ConLeche.NatWfGroundContext ConLeche.TelescopeFunctionReading ConLeche.RestoredPathDomains ConLeche.GeneratedIHTypeReading ConLeche.GeneratedIHValueReading \
   ConLeche.NatWfDivMod ConLeche.NatWfGcdShift ConLeche.NatBitRecurrences ConLeche.NatWfBits ConLeche.NatWfGround ConLeche.SourceNativeCertifiedKnot ConLeche.RecursiveIndexFit ConLeche.RecursiveSlotModel ConLeche.GeneratedSlotReading ConLeche.FlatRecursorValue ConLeche.CurriedBlockRecursor ConLeche.GraphRecTransfer \
+  ConLeche.SourceIotaCertificates ConLeche.TelescopeSubstitution ConLeche.SourceIotaTeleFit ConLeche.SourceQuotCertificates ConLeche.SourceSpines ConLeche.SourceQuotExecution ConLeche.SourceQuotSpines ConLeche.SourceQuotReduction ConLeche.SourceQuotIndReduction ConLeche.RecursivePathSupport ConLeche.RecursorValueTransfer ConLeche.CurriedRecursorTransfer ConLeche.RecursorReadingInvariance ConLeche.AssignedRecursorReading ConLeche.RecursorValueLevels ConLeche.GeneratedRecursorTypeReading ConLeche.SpecializedTelescopeDomains \
   ConLeche.AssignedFormerApplications ConLeche.ConstructorGroupFacts ConLeche.SourceLiteral ConLeche.SourceStuck ConLeche.AcceptedFormerInstall ConLeche.SourceWhnf ConLeche.SourceDelta ConLeche.SourceProjection ConLeche.ProjectionPoint ConLeche.SourceEta ConLeche.FormerEnvInstall ConLeche.ConstructorEnvInstall ConLeche.ResolvedBlockValues ConLeche.SourceDefEq ConLeche.SourceLambda ConLeche.SourceQuick ConLeche.SourcePropExecution ConLeche.SourceConstants ConLeche.SourcePropPoint ConLeche.CurriedConstructorInstall ConLeche.CurriedFormerInstall ConLeche.SourceFull ConLeche.SourceIOPi ConLeche.FlatConstructorInstall ConLeche.SourceIO ConLeche.FlatBlockTyping ConLeche.SourceFrame ConLeche.SourceContext ConLeche.DeclaredCrestReading ConLeche.ConstructorTypeReading ConLeche.CoreKnot ConLeche.HoleFitAcc ConLeche.BoundInvariant ConLeche.FlatTeleAcc ConLeche.FlatReading \
   ConLeche.QuotAfterDeclarations ConLeche.QuotIotaExecution ConLeche.FieldInvariants ConLeche.CtorWalkFacts ConLeche.CtorReturn ConLeche.NormalTeleAcc \
   ConLeche.NatAfterDeclarations ConLeche.NatIotaExecution ConLeche.IotaRunFacts ConLeche.FlatPosAcc \
