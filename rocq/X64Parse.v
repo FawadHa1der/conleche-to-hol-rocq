@@ -88,6 +88,14 @@ Definition reg32 (s : string) : option reg :=
   | "%r8d"=>Some R8 | "%r9d"=>Some R9 | "%r10d"=>Some R10 | "%r11d"=>Some R11
   | "%r12d"=>Some R12 | "%r13d"=>Some R13 | "%r14d"=>Some R14 | "%r15d"=>Some R15
   | _=>None end.
+(** Low-register byte names for compileS.St8, an extension beyond the
+    instruction forms occurring in the pinned committed checker artifact. *)
+Definition reg8low (s : string) : option reg := match s with
+  | "%al"=>Some RAX | "%bl"=>Some RBX | "%cl"=>Some RCX | "%dl"=>Some RDX
+  | "%sil"=>Some RSI | "%dil"=>Some RDI | "%spl"=>Some RSP | "%bpl"=>Some RBP
+  | "%r8b"=>Some R8 | "%r9b"=>Some R9 | "%r10b"=>Some R10 | "%r11b"=>Some R11
+  | "%r12b"=>Some R12 | "%r13b"=>Some R13 | "%r14b"=>Some R14 | "%r15b"=>Some R15
+  | _=>None end.
 Definition parseScale s := match s with "1"=>Some Sc1 | "2"=>Some Sc2 | "4"=>Some Sc4 | "8"=>Some Sc8 | _=>None end.
 Definition mem (s : string) : option address :=
   let '(pre,rest) := breakAt "("%char s in
@@ -134,6 +142,7 @@ Definition instr (line : string) : option instruction :=
           src <- reg32 a ;; dst <- mem b ;; Some (Mov32 (Mem dst) (Reg src)) else
           src <- mem a ;; dst <- reg32 b ;; Some (Mov32 (Reg dst) (Mem src))
       | _=>None end
+  | "movb" => p <- two args ;; let '(a,b) := p in src <- reg8low a ;; dst <- mem b ;; Some (Mov8 dst src)
   | "movzbq" => p <- two args ;; let '(a,b) := p in src <- mem a ;; dst <- reg64 b ;; Some (MovZX8 dst src)
   | "pushq" => a <- one args ;; option_map Push (opnd a)
   | "popq" => a <- one args ;; option_map Pop (parseRM a)
@@ -258,5 +267,9 @@ Example parse_indexed_byte : instr "movzbq 5807(%r15,%rax,1), %rax" =
   Some (MovZX8 RAX (Addr R15 (Some (RAX,Sc1)) 5807)).
 Proof. vm_compute; reflexivity. Qed.
 Example reject_ignored_directive : parseLine Text ".align 16" = None.
+Proof. vm_compute; reflexivity. Qed.
+Example parse_emitted_byte_store : instr "movb %dl, (%rcx,%rax,1)" = Some (Mov8 (Addr RCX (Some (RAX,Sc1)) 0) RDX).
+Proof. vm_compute; reflexivity. Qed.
+Example reject_high_byte_store : instr "movb %ah, (%rcx)" = None.
 Proof. vm_compute; reflexivity. Qed.
 End X64Parse.

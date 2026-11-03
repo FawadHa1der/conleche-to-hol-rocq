@@ -171,7 +171,10 @@ Inductive instruction :=
 | Jump : string -> instruction
 | JumpIf : condition -> string -> instruction
 | Call : string -> instruction
-| Ret : instruction.
+| Ret : instruction
+(** Low-byte register store emitted by general compileS.St8. The committed
+    checker artifact does not use this additional instruction. *)
+| Mov8 : address -> reg -> instruction.
 
 Definition undefinedProduct {A} (s : data) (overflow : bool)
     (k : data -> effect A) :=
@@ -184,6 +187,7 @@ Definition interp {A} (labels : string -> word) (nextPC : word)
   match i with
   | Mov64 dst src => readOp s src (fun v s => writeRM 8 s dst v next)
   | Mov32 dst src => readRM 4 s src (fun v s => writeRM 4 s dst v next)
+  | Mov8 dst src => readRM 1 s (Reg src) (fun v s => writeMem 1 s (addr s dst) v next)
   | MovZX8 dst src => readMem 1 s (addr s src) (fun v s => next (setReg s dst v))
   | Lea dst src => next (setReg s dst (addr s src))
   | Bin op dst src =>

@@ -71,6 +71,7 @@ Proof.
   - destruct (test c (status d)); [apply J|apply N]; apply ownership_refl.
   - apply weak_writeMem; intros t T; apply J,T.
   - apply weak_readMem; intro v; apply J; apply ownership_refl.
+  - apply weak_readRM; intro v; apply weak_writeMem; intros t T; apply N,T.
 Qed.
 Theorem step_keeps e s P : step e s P ->
   step e s (fun t=>P t /\ Keeps (machine s) (machine t)).
