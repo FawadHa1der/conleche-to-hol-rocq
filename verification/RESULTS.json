@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-03T19:37:58.410613+00:00",
+  "recorded_utc": "2026-11-03T19:45:57.046316+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -87,8 +87,8 @@
     "rocq": {
       "command": "./rocq/verify.sh",
       "exit_code": 0,
-      "log": "logs/rocq-source-io-and-declared-membership.log",
-      "scope": "Fresh full replay including source-framed IO lambda/application/let and actual recursive calls, constructed constructor membership in original declared bodies, and prior source contexts/literals/flat values/core/basis/frontend. coqchk no axioms/unsafe features. Complete source mutual core and accepted inductive installation remain open."
+      "log": "logs/rocq-source-inference-and-accepted-constructors.log",
+      "scope": "Fresh full replay of framed full-grade lambda/application/Pi/let, infer-only Pi with actual IO callbacks, beta/zeta/congruence, and accepted constructor guard-to-declared-body membership. coqchk no axioms/unsafe features. Source full mutual core, named inductive installation/recursors, and full fidelity remain open."
     },
     "hol": {
       "command": "HOLLIGHT_DIR=/usr/share/hol-light ./hol-light/verify.sh",
@@ -151,6 +151,14 @@
       "log": "logs/x64-77-full-generator-kernel.log",
       "manifest": "x64/full-generator-checkpoint.json",
       "scope": "77-module kernel audit, full optimized gen successful-expression refinement including recursive reads and all source register allocation paths. Actual declined block-read falls back to prior compileE proof. Errors, commands and whole-checker execution remain open."
+    },
+    "x64_conditions": {
+      "command": "./verification/x64/verify_components.sh",
+      "exit_code": 0,
+      "checkpoint": "b7ec907",
+      "log": "logs/x64-87-conditions-kernel.log",
+      "manifest": "x64/condition-checkpoint.json",
+      "scope": "All four successful compileC constructors, exact optimized/fallback comparison paths and short-circuit control over prior full expression proof. Errors, commands and full-checker result correspondence remain open."
     }
   },
   "latest_source_sha256": {
@@ -303,8 +311,8 @@
     "rocq/CoreMainTheorem.v": "721fdbc20154d4d62134cf132a6fabdf267aecc634f65b9ceee87b39405ccd83",
     "rocq/ExportCapstone.v": "74f5e046c088aa1682dafbfcda949b8f1a074f1077795b7ea25785dcdcf2831d",
     "rocq/Tests.v": "70a84eaade707b5baba3882fee0f41e512061730ff92881737518ebd678d9e80",
-    "rocq/verify.sh": "7fc113b2c7baf50a3caa24c254ff88ff4327115a208f39a1273877624d583a01",
-    "rocq/_CoqProject": "f0df4b145dbdb2c8365bd8a973703e7bdd2a9b078715caa7b98e6ed67eba3322",
+    "rocq/verify.sh": "232b46632a8bebb4e4a412d730a5085fa1ae6dfaba9b4f7d2540b61eaec30f58",
+    "rocq/_CoqProject": "9159afb07405025ac5bc8cebdc503be74c11e23152143f1c86862416d86c987a",
     "rocq/CoreRigid.v": "3306054a184136c1e3cbf2a34e846d8bfa34300158eed15a2607404ce2f863ca",
     "rocq/IOGrade.v": "4552b6ffcc15b45701a4614ec4f342f94c6c4ff7d9d25d0c6145b21795d9acc3",
     "rocq/IOSubstitution.v": "6bbfd72f96670da5eb9ee5c1c4b62f25fca11212830a364e4c5d993254fd130b",
@@ -326,7 +334,17 @@
     "rocq/SourceClaims.v": "cc7f586ca92a4bd8174fabccdc727bb330096700cee138d95db4744cba57b454",
     "rocq/SourceIO.v": "bca323f405574c8c0db7b8adfcc6352c37d5864c13f510436808363996f392bb",
     "rocq/ConstructorReturnTyping.v": "b7cb647d47ab02ba325e621c0b2e51a8f8f95f2467249f274810c5d115ed7a02",
-    "rocq/FlatBlockTyping.v": "8d2bc99e19e42acc1f1b8f84473e0fe0d401ff151b6d06e85ca979de95b88348"
+    "rocq/FlatBlockTyping.v": "8d2bc99e19e42acc1f1b8f84473e0fe0d401ff151b6d06e85ca979de95b88348",
+    "rocq/SourceReduction.v": "4a638cc1cdb51edef81c700d85d2fc76379be566cf83b01f1db7d8964376d0d1",
+    "rocq/SourceFull.v": "386fc70c227b8204787e29f5bb4924dc214cfb51d6f2736600d5a042b9a049a2",
+    "rocq/SourceIOPi.v": "c133f32432a6507d022cfeaac84f8e8caa55ddff4211366dfbcffba6d6a51921",
+    "rocq/CtorCheckFacts.v": "8e59b879e17fb036a736b609b82757b7ec10225f44b4faaccb0992ee30cc539c",
+    "rocq/ReplacementSpines.v": "3e2cebe7206eaf816c42867094a85ec27df2f953cb0bebb65e0f4d250840adea",
+    "rocq/ParameterSpines.v": "1d70fb09be48082938bd59cf05b30e088a09b6509344a3700ae5e4f293c77984",
+    "rocq/CrestReturnFacts.v": "5a5d23eb3e79ec01c23cc8ca379a96afbbb0d89ec6ccfa3b2858b3def4fa9706",
+    "rocq/BlockHoleFacts.v": "5d8190b2707834d8fd5b2da148275d1ccb5c6ebff898019e1b9a352c7c6fc078",
+    "rocq/AcceptedCtorReturn.v": "46d3f8c15a4d295c02f3208937620b0a8334088cbc3dd16cb73e2dea7098fa3b",
+    "rocq/FlatConstructorInstall.v": "ad0e93c1b32d0e95e60652abe023baef1c4a14ce57485bab5088039ace344c6f"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",

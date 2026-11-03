@@ -109,6 +109,9 @@ coqc -R . ConLeche IOGrade.v
 coqc -R . ConLeche IOSubstitution.v
 coqc -R . ConLeche SourceClaims.v
 coqc -R . ConLeche SourceIO.v
+coqc -R . ConLeche SourceReduction.v
+coqc -R . ConLeche SourceFull.v
+coqc -R . ConLeche SourceIOPi.v
 coqc -R . ConLeche HoleMono.v
 coqc -R . ConLeche TupleTower.v
 coqc -R . ConLeche IndexedCtor.v
@@ -143,6 +146,13 @@ coqc -R . ConLeche DeclaredCrestReading.v
 coqc -R . ConLeche ConstructorTypeReading.v
 coqc -R . ConLeche ConstructorReturnTyping.v
 coqc -R . ConLeche FlatBlockTyping.v
+coqc -R . ConLeche CtorCheckFacts.v
+coqc -R . ConLeche ReplacementSpines.v
+coqc -R . ConLeche ParameterSpines.v
+coqc -R . ConLeche CrestReturnFacts.v
+coqc -R . ConLeche BlockHoleFacts.v
+coqc -R . ConLeche AcceptedCtorReturn.v
+coqc -R . ConLeche FlatConstructorInstall.v
 coqc -R . ConLeche Frontend.v
 coqc -R . ConLeche ScanTypes.v
 coqc -R . ConLeche Scan.v
@@ -179,7 +189,7 @@ coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotie
   ConLeche.BlockRecursorFacts ConLeche.FlatPosMono ConLeche.PlainRule ConLeche.IndexedCtorAccess ConLeche.HoleAcc \
   ConLeche.IOSubstitution ConLeche.FlatBlockValues \
   ConLeche.LiteralSound ConLeche.CoreRigid ConLeche.IOGrade ConLeche.CtorDataExtraction \
-  ConLeche.SourceIO ConLeche.FlatBlockTyping ConLeche.SourceFrame ConLeche.SourceContext ConLeche.DeclaredCrestReading ConLeche.ConstructorTypeReading ConLeche.CoreKnot ConLeche.HoleFitAcc ConLeche.BoundInvariant ConLeche.FlatTeleAcc ConLeche.FlatReading \
+  ConLeche.SourceFull ConLeche.SourceIOPi ConLeche.FlatConstructorInstall ConLeche.SourceIO ConLeche.FlatBlockTyping ConLeche.SourceFrame ConLeche.SourceContext ConLeche.DeclaredCrestReading ConLeche.ConstructorTypeReading ConLeche.CoreKnot ConLeche.HoleFitAcc ConLeche.BoundInvariant ConLeche.FlatTeleAcc ConLeche.FlatReading \
   ConLeche.QuotAfterDeclarations ConLeche.QuotIotaExecution ConLeche.FieldInvariants ConLeche.CtorWalkFacts ConLeche.CtorReturn ConLeche.NormalTeleAcc \
   ConLeche.NatAfterDeclarations ConLeche.NatIotaExecution ConLeche.IotaRunFacts ConLeche.FlatPosAcc \
   ConLeche.BuiltinInterpretation ConLeche.OpenTyping ConLeche.NatIota ConLeche.NatInstall ConLeche.QuotInstall ConLeche.EqInstall ConLeche.ZeroInstall ConLeche.BasisTests ConLeche.ScanTests ConLeche.ExportCapstone ConLeche.CoreMainTheorem ConLeche.Tests
