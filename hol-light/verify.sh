@@ -196,7 +196,7 @@ cp "$SCRIPT_DIR/con_leche.ml" "$SCRIPT_DIR/tests.ml" "$SCRIPT_DIR/scan.ml" \
    "$SCRIPT_DIR/plain_rule.ml" "$SCRIPT_DIR/nat_plain_rules.ml" "$SCRIPT_DIR/graded_context.ml" "$SCRIPT_DIR/graded_kernel.ml" \
    "$SCRIPT_DIR/graded_eta.ml" "$SCRIPT_DIR/source_judgments.ml" \
    "$SCRIPT_DIR/level_compare.ml" "$SCRIPT_DIR/source_universes.ml" "$SCRIPT_DIR/level_compare_tests.ml" \
-   "$SCRIPT_DIR/io_grade.ml" "$SCRIPT_DIR/source_syntax.ml" "$SCRIPT_DIR/source_context.ml" "$SCRIPT_DIR/source_claims.ml" "$SCRIPT_DIR/source_frame.ml" "$SCRIPT_DIR/source_io.ml" "$SCRIPT_DIR/source_io_app.ml" "$SCRIPT_DIR/source_io_let.ml" "$SCRIPT_DIR/source_parameters.ml" "$SCRIPT_DIR/source_constants.ml" "$SCRIPT_DIR/source_literals.ml" "$SCRIPT_DIR/source_list_inst.ml" "$SCRIPT_DIR/source_inference.ml" "$SCRIPT_DIR/source_literal_sound.ml" "$BUILD_DIR/"
+   "$SCRIPT_DIR/io_grade.ml" "$SCRIPT_DIR/source_syntax.ml" "$SCRIPT_DIR/source_context.ml" "$SCRIPT_DIR/source_claims.ml" "$SCRIPT_DIR/source_frame.ml" "$SCRIPT_DIR/source_io.ml" "$SCRIPT_DIR/source_io_app.ml" "$SCRIPT_DIR/source_io_let.ml" "$SCRIPT_DIR/source_parameters.ml" "$SCRIPT_DIR/source_constants.ml" "$SCRIPT_DIR/source_literals.ml" "$SCRIPT_DIR/source_list_inst.ml" "$SCRIPT_DIR/source_inference.ml" "$SCRIPT_DIR/source_literal_sound.ml" "$SCRIPT_DIR/source_full.ml" "$SCRIPT_DIR/source_reduction.ml" "$BUILD_DIR/"
 sed '/^needs "pair.ml";;/d' "$HOLLIGHT_DIR/compute.ml" > "$BUILD_DIR/compute_runtime.ml"
 source "$SCRIPT_DIR/build_foundation.sh"
 compile_foundation "$BUILD_DIR"
@@ -210,7 +210,7 @@ ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$
 # Graded Nat iota laws, complete frontend, and proof-producing scanner tests.
 frontend_opens=(-open Hol_loader -open Hol_fast -open Con_leche)
 FRONTEND_OBJECTS=()
-for frontend_module in Level_compare Source_literals Source_syntax Source_list_inst Source_frame Spine_model Source_parameters Graded_context Source_context Graded_kernel Graded_eta Io_grade Source_claims Source_constants Source_io Source_io_app Source_io_let Source_inference Source_literal_sound Source_judgments Source_universes Recursor_transfer Plain_rule Nat_iota Nat_plain_rules Scan Export_c Full_false Compute_runtime Level_compare_tests Scan_tests; do
+for frontend_module in Level_compare Source_literals Source_syntax Source_list_inst Source_frame Spine_model Source_parameters Graded_context Source_context Graded_kernel Graded_eta Io_grade Source_claims Source_constants Source_io Source_io_app Source_io_let Source_inference Source_literal_sound Source_full Source_reduction Source_judgments Source_universes Recursor_transfer Plain_rule Nat_iota Nat_plain_rules Scan Export_c Full_false Compute_runtime Level_compare_tests Scan_tests; do
   frontend_source="$(printf '%s' "$frontend_module" | tr '[:upper:]' '[:lower:]')"
   current_frontend_opens=("${frontend_opens[@]}")
   if [ "$frontend_module" = Compute_runtime ]; then
