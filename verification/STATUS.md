@@ -55,3 +55,5 @@ The list describes known obligations, not an exhaustive mathematical assurance t
 Local execution logs are in `logs/`. The original audited revisions and original evidence are retained separately under `../audit/`.
 
 HOL `source_prop_execution.ml` now derives the actual infer-only proof-point fallback by fuel induction, including hereditary Pi readings and weak-head sort rigidity. `source_projection.ml` derives source projection congruence from the primitive proof-point projection law; `level_zeroness.ml` supplies exact PropWhen universe-zero metadata. Their combined full replay is in `logs/source-prop-execution-hol.log`; the full operational/declaration closure is still open.
+
+HOL `source_iota.ml`, `source_iota_certificates.ml` and `source_iota_nat.ml` now check exact iota firing/control and case3 runtime conditions, derive actual full-certificate argument grading/domain membership, and execute both stored Nat RHS rules. Full replay is recorded in `logs/source-iota-hol.log`; major preparation and general semantic composition remain open.
