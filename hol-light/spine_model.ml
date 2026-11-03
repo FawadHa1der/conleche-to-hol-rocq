@@ -104,18 +104,28 @@ let GRADED_STRUCTURAL = prove
  (`!e S cval env phi rho. GradedDenoted S cval env e phi rho ==> WellDenoted S cval env e phi rho`,
   MATCH_MP_TAC expr_INDUCT THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THEN
   REWRITE_TAC[GradedDenoted; WellDenoted] THEN SIMP_TAC[]);;
+let GSat = new_recursive_definition list_RECURSION
+ `(!S cval env phi rho. GSat S cval env [] phi rho <=> T) /\
+  (!S cval env A Gamma phi rho. GSat S cval env (CONS A Gamma) phi rho <=>
+    GSat S cval env Gamma phi (shiftE 1 0 rho) /\
+    GradedDenoted S cval env A phi (shiftE 1 0 rho) /\
+    st_IsTy S (interp S cval env A phi (shiftE 1 0 rho)) /\
+    st_mem S (rho 0) (interp S cval env A phi (shiftE 1 0 rho)))`;;
+let GSAT_STRUCTURAL = prove
+ (`!Gamma S cval env phi rho. GSat S cval env Gamma phi rho ==> Sat S cval env Gamma phi rho`,
+  LIST_INDUCT_TAC THEN ASM_SIMP_TAC[GSat; SAT_DEF; GRADED_STRUCTURAL]);;
 let GRedSem = new_definition
  `GRedSem S cval env Gamma e e' <=> !phi rho.
-    Sat S cval env Gamma phi rho /\ GradedDenoted S cval env e phi rho /\
+    GSat S cval env Gamma phi rho /\ GradedDenoted S cval env e phi rho /\
     ~(interp S cval env e phi rho = st_pt S)
     ==> GradedDenoted S cval env e' phi rho /\ interp S cval env e phi rho = interp S cval env e' phi rho`;;
 let GDefEqSem = new_definition
  `GDefEqSem S cval env Gamma a b <=> !phi rho.
-    Sat S cval env Gamma phi rho /\ GradedDenoted S cval env a phi rho /\ GradedDenoted S cval env b phi rho /\
+    GSat S cval env Gamma phi rho /\ GradedDenoted S cval env a phi rho /\ GradedDenoted S cval env b phi rho /\
     ~(interp S cval env a phi rho = st_pt S) /\ ~(interp S cval env b phi rho = st_pt S)
     ==> interp S cval env a phi rho = interp S cval env b phi rho`;;
 let GInferSem = new_definition
- `GInferSem S cval env Gamma e ty <=> !phi rho. Sat S cval env Gamma phi rho
+ `GInferSem S cval env Gamma e ty <=> !phi rho. GSat S cval env Gamma phi rho
     ==> GradedDenoted S cval env e phi rho /\ GradedDenoted S cval env ty phi rho /\
       st_IsTy S (interp S cval env ty phi rho) /\ st_mem S (interp S cval env e phi rho) (interp S cval env ty phi rho)`;;
 let GRADED_APP_TYPED = prove
@@ -319,7 +329,7 @@ let SPINE_SLOTS_FOUR_TYPED = prove
 let spine_model_theorems = [
   "SPINE_SLOT_DOMAIN",SPINE_SLOT_DOMAIN; "SPINE_SLOTS_TYPED_CONS",SPINE_SLOTS_TYPED_CONS;
   "SPINE_INTERP_APPS",SPINE_INTERP_APPS; "SPINE_SLOTS_APPEND",SPINE_SLOTS_APPEND;
-  "GRADED_STRUCTURAL",GRADED_STRUCTURAL; "GRADED_INSTL",GRADED_INSTL;
+  "GRADED_STRUCTURAL",GRADED_STRUCTURAL; "GSAT_STRUCTURAL",GSAT_STRUCTURAL; "GRADED_INSTL",GRADED_INSTL;
   "GRADED_SPINE_INV",GRADED_SPINE_INV; "GRADED_SPINE_OF_SLOTS",GRADED_SPINE_OF_SLOTS;
   "SPINE_SLOTS_OF_FIT",SPINE_SLOTS_OF_FIT; "GRADED_OF_FIT",GRADED_OF_FIT;
   "SPINE_SLOTS_FOUR",SPINE_SLOTS_FOUR; "SPINE_SLOTS_THREE_TYPED",SPINE_SLOTS_THREE_TYPED;
