@@ -83,3 +83,5 @@ The249-module x64 checkpoint `x64/function-entry-checkpoint.json` checks exact e
 The259-module x64 checkpoint `x64/full-function-entry-checkpoint.json` connects actual register/stack parameter selection, bytewise stack-argument copy, tier-cache initialization and selective zeroing to the canonical source entry state, including source success/error agreement. Its memory ownership and frame bounds remain explicit; prologue, callee/body and whole-program refinement remain open.
 
 HOL `quot_spine_values.ml` proves11 checked lift/constructor domain, class-alignment, value-computation and RHS-slot lemmas, including both quotient universes. Full replay is `logs/quot-spine-values-hol.log`; actual source firing composition remains open.
+
+HOL `quot_rule_graded.ml` and `quot_lift_reduction.ml` prove17 checked stored-RHS grading/typing and all-universe expression reduction lemmas. Full replay is `logs/quot-lift-reduction-hol.log`; actual source certificate/firing and whole-knot composition remain open.
