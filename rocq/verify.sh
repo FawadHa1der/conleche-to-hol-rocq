@@ -101,6 +101,7 @@ coqc -R . ConLeche RecursorTransfer.v
 coqc -R . ConLeche PlainRule.v
 coqc -R . ConLeche BuiltinInterpretation.v
 coqc -R . ConLeche Kernel.v
+coqc -R . ConLeche LiteralSound.v
 coqc -R . ConLeche OpenTyping.v
 coqc -R . ConLeche IOGrade.v
 coqc -R . ConLeche IOSubstitution.v
@@ -163,7 +164,7 @@ coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotie
   ConLeche.AccessNested ConLeche.AccessGroups ConLeche.AccessParamGroup \
   ConLeche.BlockRecursorFacts ConLeche.FlatPosMono ConLeche.PlainRule ConLeche.IndexedCtorAccess ConLeche.HoleAcc \
   ConLeche.IOSubstitution ConLeche.FlatBlockValues \
-  ConLeche.CoreRigid ConLeche.IOGrade ConLeche.CtorDataExtraction \
+  ConLeche.LiteralSound ConLeche.CoreRigid ConLeche.IOGrade ConLeche.CtorDataExtraction \
   ConLeche.CoreKnot ConLeche.HoleFitAcc ConLeche.BoundInvariant ConLeche.FlatTeleAcc ConLeche.FlatReading \
   ConLeche.QuotAfterDeclarations ConLeche.QuotIotaExecution ConLeche.FieldInvariants ConLeche.CtorWalkFacts ConLeche.CtorReturn ConLeche.NormalTeleAcc \
   ConLeche.NatAfterDeclarations ConLeche.NatIotaExecution ConLeche.IotaRunFacts ConLeche.FlatPosAcc \

@@ -109,8 +109,8 @@ Definition checkStrLitWf (env : Env) : bool :=
         Env_find env charName, Env_find env charOfNatName,
         Env_find env stringOfListName with
   | Some ciNil, Some ciCons, Some ciChar, Some ciOfNat, Some ciStr =>
-    list_Name_eqb (cv_lparams (toConstantVal ciNil)) [uParamName] &&
-    list_Name_eqb (cv_lparams (toConstantVal ciCons)) [uParamName] &&
+    Nat.eqb (length (cv_lparams (toConstantVal ciNil))) 1 &&
+    Nat.eqb (length (cv_lparams (toConstantVal ciCons))) 1 &&
     list_Name_eqb (cv_lparams (toConstantVal ciChar)) [] &&
     list_Name_eqb (cv_lparams (toConstantVal ciOfNat)) [] &&
     list_Name_eqb (cv_lparams (toConstantVal ciStr)) []
@@ -131,8 +131,8 @@ Proof.
   apply andb_true_iff in H1234 as [H123 H4].
   apply andb_true_iff in H123 as [H12 H3].
   apply andb_true_iff in H12 as [H1 H2].
-  apply list_Name_eqb_eq in H1.
-  apply list_Name_eqb_eq in H2.
+  apply Nat.eqb_eq in H1.
+  apply Nat.eqb_eq in H2.
   apply list_Name_eqb_eq in H3.
   apply list_Name_eqb_eq in H4.
   apply list_Name_eqb_eq in H5.

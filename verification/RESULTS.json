@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-03T19:14:21.033945+00:00",
+  "recorded_utc": "2026-11-03T19:20:58.623288+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -87,8 +87,8 @@
     "rocq": {
       "command": "./rocq/verify.sh",
       "exit_code": 0,
-      "log": "logs/rocq-typed-flat-values-and-io.log",
-      "scope": "Fresh full replay including corrected per-member index universes, accepted flat data extraction/accessibility, typed former/constructor values, actual core rigidity, and infer-only hereditary substitution/lambda/application. coqchk reports no axioms or unsafe features. Stored inductive type correspondence and full source checker integration remain open."
+      "log": "logs/rocq-source-literals-kernel.log",
+      "scope": "Fresh full replay through source literal guards, Nat/String typing and expansion, environment-aware list parameter interpretation, alternate-name regression, and prior typed flat carriers/IO/core/basis/frontend. coqchk no axioms or unsafe features. Full source checker and inductive installation remain open."
     },
     "hol": {
       "command": "HOLLIGHT_DIR=/usr/share/hol-light ./hol-light/verify.sh",
@@ -240,7 +240,7 @@
     "rocq/CoreDefEq.v": "72abe9921a2f94de353a7c98fa11418870629dcce01bf9e2cff980a45a4ad71f",
     "rocq/CoreKnot.v": "c5fb13319e28110215e5fd0489d4927f0c449f5285871f41762e96ed077adf1f",
     "rocq/Denotes.v": "acfa1da90d9fbf5efd46768a7db553d1a21d01ec607cce7622708c239b08d4c1",
-    "rocq/Semantics.v": "7114fc7b3549d1bf61b674d954fc54013ac3359c5b7eafd4f4ae4a95c418cd5a",
+    "rocq/Semantics.v": "129187c0713920579e746c9813bc37a3b75b86081e8589a8ebe94709df8bb962",
     "rocq/SpineModel.v": "f2e5658cfa40d5cc77e4b7fc379ec63b07f92355b9d29c44b5487aa879e8e81b",
     "rocq/RecursorTransfer.v": "55199ddae239581e2d2f8e95b54f6bd447f52e02327da8a18c2b5720dcdfbbc3",
     "rocq/PlainRule.v": "99457d08a9aef1e269a8bdbd66e70d951c0aa45cc2c0662b33d45e3bf7fbaf32",
@@ -267,7 +267,7 @@
     "rocq/FieldInvariants.v": "80f8c5e7aeed01ad27b9ccc2c505237d1af354c2a7c847f4e042c3f6041071eb",
     "rocq/CtorWalkFacts.v": "bbfdba6cc9332abe7c9bf6a98404a6800c530e538a33a2e3e03bd7e4b0f5bfc7",
     "rocq/CtorReturn.v": "34ca7e6d63180563e4d44096a7abca22cac3af4d85eda92e3faf7c3d95e5c990",
-    "rocq/Frontend.v": "c2bb1ac07d9ee78b0568aafe826892fa1c4ed9c045828b9b0c58f96c22c4d06d",
+    "rocq/Frontend.v": "2fb2c5af4e5d95113dd977196ddff58e1eca089a6fe52dd5d411bde5c431cb59",
     "rocq/ScanTypes.v": "3e0780b029b04c303c96d4fe2c39ef576a32e22d8cd8227451f50ab06b530874",
     "rocq/Scan.v": "fa47203ea0e14829b7d15e473b0ebf40523d6149065b1fc4bdc2e10c75c803ff",
     "rocq/ExportC.v": "394d1d0898a27f07bfcc89627e5c85b7f0833c01e962ddf69dce208c80d2ea0a",
@@ -294,16 +294,17 @@
     "rocq/QuotAfterDeclarations.v": "276d98b586a9cd93dca084af981fdb42459671ae2b4d87343560fa0f46bcfa0c",
     "rocq/CoreMainTheorem.v": "721fdbc20154d4d62134cf132a6fabdf267aecc634f65b9ceee87b39405ccd83",
     "rocq/ExportCapstone.v": "74f5e046c088aa1682dafbfcda949b8f1a074f1077795b7ea25785dcdcf2831d",
-    "rocq/Tests.v": "59e49f4583513eea9ab5d396db7366f3104e5c1380168229dbec26cf493e883a",
-    "rocq/verify.sh": "da7992b6317bc313981bf6ad7d9a1e724a14bc7b3dd498733622fb9807f3c597",
-    "rocq/_CoqProject": "fdfb66d61d64b3f49fa53c24e1043828402e9e16878ffc5a54602f0597b581ab",
+    "rocq/Tests.v": "70a84eaade707b5baba3882fee0f41e512061730ff92881737518ebd678d9e80",
+    "rocq/verify.sh": "73f8ea1f5169dc8a681e306ab4e4445f0c57b3a74f98d4344d7b9b72a589db42",
+    "rocq/_CoqProject": "7767a89e9fa693e31affeb697ba3d99d7bddbd2e1e8b9c2f6a0d84710ba22de6",
     "rocq/CoreRigid.v": "3306054a184136c1e3cbf2a34e846d8bfa34300158eed15a2607404ce2f863ca",
     "rocq/IOGrade.v": "4552b6ffcc15b45701a4614ec4f342f94c6c4ff7d9d25d0c6145b21795d9acc3",
     "rocq/IOSubstitution.v": "6bbfd72f96670da5eb9ee5c1c4b62f25fca11212830a364e4c5d993254fd130b",
     "rocq/FlatBlockAccess.v": "755a602f407165ad4a9f734174163ff9481cbdf99e7e201fd3977893773b5080",
     "rocq/CtorDataExtraction.v": "7911ea4230167ca904ee6f12aa1f7ea42a2b7ee472df335bb1bb6a1cbd682a45",
     "rocq/InductiveValues.v": "4b74b08a871babad7bf34785c03a0f8664ddbd825f97e962de107c5078292e76",
-    "rocq/FlatBlockValues.v": "55b21fd380f555209bb7f7bffb9583795de233464d26860bc922061eccd13687"
+    "rocq/FlatBlockValues.v": "55b21fd380f555209bb7f7bffb9583795de233464d26860bc922061eccd13687",
+    "rocq/LiteralSound.v": "657099dd227276e49c8f25af64d6107e051fe25196d1ed3afcdeb2a64267d4c7"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",

@@ -19,6 +19,7 @@ From ConLeche Require Import Semantics.
 From ConLeche Require Import Kernel.
 From ConLeche Require Import Frontend.
 From ConLeche Require Import MainTheorem.
+From ConLeche Require Import CoreLiterals LiteralSound BasisSyntax.
 
 Import ListNotations.
 
@@ -214,3 +215,26 @@ Example checker_compares_distributed_imax :
     (ESort (LMax (LIMax (LParam uParamName) (LParam vParamName))
       (LIMax (LParam uParamName) (LParam natName)))) = true.
 Proof. vm_compute; reflexivity. Qed.
+
+(** List parameter names belong to each declaration; they need not be u or
+    even agree between List, List.nil and List.cons. *)
+Definition alternate_string_env : Env :=
+  mkEnv
+    ([CIAxiom (mkConstantVal CoreLiterals.stringName [] (ESort (LSucc LZero)));
+      CIAxiom (mkConstantVal stringOfListName []
+        (EForall LiteralSound.charListTy (EConst CoreLiterals.stringName [])));
+      CIAxiom (mkConstantVal listName [uParamName] (CoreLiterals.listTy uParamName));
+      CIAxiom (mkConstantVal listNilName [vParamName] (CoreLiterals.listNilTy vParamName));
+      CIAxiom (mkConstantVal listConsName [NAnon] (CoreLiterals.listConsTy NAnon));
+      CIAxiom (mkConstantVal charName [] (ESort (LSucc LZero)));
+      CIAxiom (mkConstantVal charOfNatName [] (EForall (EConst natName []) (EConst charName [])))]
+      ++ env_consts (BasisSyntax.natInstalledEnv Env_empty))
+    (env_tables Env_empty).
+Example alternate_string_source_guard :
+  CoreLiterals.strLitSupported alternate_string_env = true.
+Proof. vm_compute; reflexivity. Qed.
+Example alternate_string_legacy_guard : checkStrLitWf alternate_string_env = true.
+Proof. vm_compute; reflexivity. Qed.
+Example alternate_string_inference : forall s,
+  Infer alternate_string_env [] (ELit (LitStr s)) (EConst CoreLiterals.stringName []).
+Proof. intro s; apply LiteralSound.str_infer; exact alternate_string_source_guard. Qed.

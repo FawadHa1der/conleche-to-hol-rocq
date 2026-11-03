@@ -102,24 +102,33 @@ Fixpoint interp_natLit (cval : Name -> (Name -> nat) -> V) (phi : Name -> nat) (
   | S k => app (cval natSuccName (Level_substFn phi [] [])) (interp_natLit cval phi k)
   end.
 
-Fixpoint interp_charList (cval : Name -> (Name -> nat) -> V) (phi : Name -> nat) (cs : list nat) : V :=
+(** List constructor parameters are declaration-local names.  Reading the
+    installed list avoids identifying extensionally equal level valuations
+    by an extra function-extensionality axiom. *)
+Definition literalLevelParams (env : Env) (c : Name) : list Name :=
+  match Env_find env c with
+  | Some ci => cv_lparams (toConstantVal ci)
+  | None => []
+  end.
+
+Fixpoint interp_charList (cval : Name -> (Name -> nat) -> V) (env : Env) (phi : Name -> nat) (cs : list nat) : V :=
   match cs with
   | [] =>
-    app (cval listNilName (Level_substFn phi [uParamName] [LZero]))
+    app (cval listNilName (Level_substFn phi (literalLevelParams env listNilName) [LZero]))
         (cval charName (Level_substFn phi [] []))
   | c :: rest =>
     app
       (app
-        (app (cval listConsName (Level_substFn phi [uParamName] [LZero]))
+        (app (cval listConsName (Level_substFn phi (literalLevelParams env listConsName) [LZero]))
              (cval charName (Level_substFn phi [] [])))
         (app (cval charOfNatName (Level_substFn phi [] []))
              (interp_natLit cval phi c)))
-      (interp_charList cval phi rest)
+      (interp_charList cval env phi rest)
   end.
 
-Definition interp_strLit (cval : Name -> (Name -> nat) -> V) (phi : Name -> nat) (s : list nat) : V :=
+Definition interp_strLit (cval : Name -> (Name -> nat) -> V) (env : Env) (phi : Name -> nat) (s : list nat) : V :=
   app (cval stringOfListName (Level_substFn phi [] []))
-      (interp_charList cval phi s).
+      (interp_charList cval env phi s).
 
 Fixpoint interp (cval : Name -> (Name -> nat) -> V) (env : Env) (phi : Name -> nat)
     (rho : nat -> V) (e : Expr) : V :=
@@ -142,7 +151,7 @@ Fixpoint interp (cval : Name -> (Name -> nat) -> V) (env : Env) (phi : Name -> n
   | ELet _ v b =>
     interp cval env phi (push (interp cval env phi rho v) rho) b
   | ELit (LitNat n) => interp_natLit cval phi n
-  | ELit (LitStr s) => interp_strLit cval phi s
+  | ELit (LitStr s) => interp_strLit cval env phi s
   | EProj _ i sub => field (S i) (interp cval env phi rho sub)
   end.
 
@@ -297,9 +306,9 @@ Definition strLit_wf (env : Env) : Prop :=
   natLit_wf env /\
   exists ciNil ciCons ciChar ciOfNat ciStr,
     Env_find env listNilName = Some ciNil /\
-    cv_lparams (toConstantVal ciNil) = [uParamName] /\
+    length (cv_lparams (toConstantVal ciNil)) = 1 /\
     Env_find env listConsName = Some ciCons /\
-    cv_lparams (toConstantVal ciCons) = [uParamName] /\
+    length (cv_lparams (toConstantVal ciCons)) = 1 /\
     Env_find env charName = Some ciChar /\
     cv_lparams (toConstantVal ciChar) = [] /\
     Env_find env charOfNatName = Some ciOfNat /\
@@ -655,20 +664,20 @@ Qed.
 
 Theorem Denotes_charList_of_wf : forall cval env phi (rho : nat -> V) (cs : list nat),
   strLit_wf env ->
-  Denotes cval env phi rho (charListToConstructor cs) (interp_charList cval phi cs).
+  Denotes cval env phi rho (charListToConstructor cs) (interp_charList cval env phi cs).
 Proof.
   intros cval env phi rho cs [Hnat [ciNil [ciCons [ciChar [ciOfNat [ciStr [HNil [HlNil [HCons [HlCons [HChar [HlChar [HOfNat [HlOfNat [HStr HlStr]]]]]]]]]]]]]]].
   induction cs as [| c rest IH]; simpl.
   - apply Denotes_app.
     + pose proof (@Denotes_const _ _ cval env phi rho listNilName [LZero] ciNil HNil) as Hc.
-      rewrite HlNil in Hc. apply Hc. reflexivity.
+      unfold literalLevelParams; rewrite HNil. apply Hc. symmetry; exact HlNil.
     + pose proof (@Denotes_const _ _ cval env phi rho charName [] ciChar HChar) as Hc.
       rewrite HlChar in Hc. apply Hc. reflexivity.
   - apply Denotes_app; [| exact IH].
     apply Denotes_app.
     + apply Denotes_app.
       * pose proof (@Denotes_const _ _ cval env phi rho listConsName [LZero] ciCons HCons) as Hc.
-        rewrite HlCons in Hc. apply Hc. reflexivity.
+        unfold literalLevelParams; rewrite HCons. apply Hc. symmetry; exact HlCons.
       * pose proof (@Denotes_const _ _ cval env phi rho charName [] ciChar HChar) as Hc.
         rewrite HlChar in Hc. apply Hc. reflexivity.
     + apply Denotes_app.
@@ -679,7 +688,7 @@ Qed.
 
 Theorem Denotes_strLit_of_wf : forall cval env phi (rho : nat -> V) (s : list nat),
   strLit_wf env ->
-  Denotes cval env phi rho (strLitToConstructor s) (interp_strLit cval phi s).
+  Denotes cval env phi rho (strLitToConstructor s) (interp_strLit cval env phi s).
 Proof.
   intros cval env phi rho s Hstr.
   pose proof Hstr as [_ [_ [_ [_ [_ [ciStr [_ [_ [_ [_ [_ [_ [_ [_ [HStr HlStr]]]]]]]]]]]]]]].
@@ -854,16 +863,23 @@ Proof.
   induction n as [| k IH]; simpl; [reflexivity | rewrite IH; reflexivity].
 Qed.
 
+Lemma literal_levels_zero : forall phi ps n,
+  Level_substFn phi ps [LZero] n = 0.
+Proof.
+  intros phi [|p ps] n; unfold Level_substFn; simpl; [reflexivity|].
+  destruct (Name_eqb p n); [reflexivity|destruct ps; reflexivity].
+Qed.
+
 Theorem interp_charList_phi_congr : forall (cval : Name -> (Name -> nat) -> V)
     (Hcongr : forall c psi1 psi2, (forall n, psi1 n = psi2 n) -> cval c psi1 = cval c psi2)
-    (phi1 phi2 : Name -> nat) (cs : list nat),
-  interp_charList cval phi1 cs = interp_charList cval phi2 cs.
+    (env : Env) (phi1 phi2 : Name -> nat) (cs : list nat),
+  interp_charList cval env phi1 cs = interp_charList cval env phi2 cs.
 Proof.
-  intros cval Hcongr phi1 phi2 cs.
-  assert (H1 : forall c,
-    cval c (Level_substFn phi1 [uParamName] [LZero]) =
-    cval c (Level_substFn phi2 [uParamName] [LZero])).
-  { intro c. apply Hcongr. apply Level_substFn_zero_one. }
+  intros cval Hcongr env phi1 phi2 cs.
+  assert (H1 : forall c ps,
+    cval c (Level_substFn phi1 ps [LZero]) =
+    cval c (Level_substFn phi2 ps [LZero])).
+  { intros c ps. apply Hcongr. intro n; rewrite !literal_levels_zero; reflexivity. }
   induction cs as [| c rest IH]; simpl.
   - rewrite !H1. reflexivity.
   - rewrite !H1, (interp_natLit_phi_congr cval phi1 phi2 c), IH. reflexivity.
@@ -871,11 +887,11 @@ Qed.
 
 Theorem interp_strLit_phi_congr : forall (cval : Name -> (Name -> nat) -> V)
     (Hcongr : forall c psi1 psi2, (forall n, psi1 n = psi2 n) -> cval c psi1 = cval c psi2)
-    (phi1 phi2 : Name -> nat) (s : list nat),
-  interp_strLit cval phi1 s = interp_strLit cval phi2 s.
+    (env : Env) (phi1 phi2 : Name -> nat) (s : list nat),
+  interp_strLit cval env phi1 s = interp_strLit cval env phi2 s.
 Proof.
-  intros cval Hcongr phi1 phi2 s. unfold interp_strLit.
-  rewrite (interp_charList_phi_congr cval Hcongr phi1 phi2 s).
+  intros cval Hcongr env phi1 phi2 s. unfold interp_strLit.
+  rewrite (interp_charList_phi_congr cval Hcongr env phi1 phi2 s).
   reflexivity.
 Qed.
 
@@ -1027,11 +1043,16 @@ Qed.
 Theorem interp_charList_extend : forall cval {env : Env} {ci : ConstantInfo} val0 phi (cs : list nat),
   Env_find env (ci_name ci) = None ->
   strLit_wf env ->
-  interp_charList (extend_cval cval (ci_name ci) val0) phi cs = interp_charList cval phi cs.
+  interp_charList (extend_cval cval (ci_name ci) val0) (mkEnv (ci :: env_consts env) (env_tables env)) phi cs = interp_charList cval env phi cs.
 Proof.
   intros cval env ci val0 phi cs Hfresh Hstr.
   pose proof Hstr as [Hnat [ciNil [ciCons [ciChar [ciOfNat [ciStr [HNil [_ [HCons [_ [HChar [_ [HOfNat [_ [HStr _]]]]]]]]]]]]]]].
+  assert (hp : forall c0 ci0, Env_find env c0 = Some ci0 ->
+    literalLevelParams (mkEnv (ci :: env_consts env) (env_tables env)) c0 = literalLevelParams env c0).
+  { intros c0 ci0 hf; unfold literalLevelParams;
+    rewrite (proj2 (Env_find_prepend_other Hfresh hf)), hf; reflexivity. }
   induction cs as [| c rest IH]; simpl.
+  all: rewrite ?(hp _ _ HNil), ?(hp _ _ HCons).
   - rewrite (extend_cval_other cval val0 _ Hfresh HNil),
             (extend_cval_other cval val0 _ Hfresh HChar).
     reflexivity.
@@ -1045,7 +1066,7 @@ Qed.
 Theorem interp_strLit_extend : forall cval {env : Env} {ci : ConstantInfo} val0 phi (s : list nat),
   Env_find env (ci_name ci) = None ->
   strLit_wf env ->
-  interp_strLit (extend_cval cval (ci_name ci) val0) phi s = interp_strLit cval phi s.
+  interp_strLit (extend_cval cval (ci_name ci) val0) (mkEnv (ci :: env_consts env) (env_tables env)) phi s = interp_strLit cval env phi s.
 Proof.
   intros cval env ci val0 phi s Hfresh Hstr.
   pose proof Hstr as [_ [_ [_ [_ [_ [ciStr [_ [_ [_ [_ [_ [_ [_ [_ [HStr _]]]]]]]]]]]]]]].
