@@ -152,6 +152,7 @@ let foundation_theorems = [
 ]
   @ Set_model_nat.nat_value_theorems
   @ Set_model_quot.quot_value_theorems
+  @ Set_model_eq.eq_model_theorems
   @ Set_theory_family.family_theorems
   @ Set_theory_sigma.sigma_theorems
   @ Set_theory_tuple.tuple_theorems

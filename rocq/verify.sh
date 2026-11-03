@@ -78,11 +78,20 @@ coqc -R . ConLeche BlockPositivity.v
 coqc -R . ConLeche BlockRecursor.v
 coqc -R . ConLeche BlockRecCheck.v
 coqc -R . ConLeche BlockTail.v
+coqc -R . ConLeche BlockRecursorFacts.v
+coqc -R . ConLeche OpenSyntaxFacts.v
 coqc -R . ConLeche BasisSyntax.v
 coqc -R . ConLeche Denotes.v
 coqc -R . ConLeche Semantics.v
+coqc -R . ConLeche SpineModel.v
+coqc -R . ConLeche RecursorTransfer.v
+coqc -R . ConLeche PlainRule.v
 coqc -R . ConLeche BuiltinInterpretation.v
 coqc -R . ConLeche Kernel.v
+coqc -R . ConLeche OpenTyping.v
+coqc -R . ConLeche HoleMono.v
+coqc -R . ConLeche FlatPosDeriv.v
+coqc -R . ConLeche FlatPosMono.v
 coqc -R . ConLeche Frontend.v
 coqc -R . ConLeche ScanTypes.v
 coqc -R . ConLeche Scan.v
@@ -91,6 +100,7 @@ coqc -R . ConLeche ScanTests.v
 coqc -R . ConLeche EnvExtend.v
 coqc -R . ConLeche NatInstall.v
 coqc -R . ConLeche KernelMonotone.v
+coqc -R . ConLeche NatIota.v
 coqc -R . ConLeche QuotSignatures.v
 coqc -R . ConLeche QuotInterpretation.v
 coqc -R . ConLeche QuotInstall.v
@@ -107,5 +117,6 @@ echo "Running standalone kernel verifier coqchk..."
 coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotient ConLeche.BasisSyntax \
   ConLeche.Tuple ConLeche.Sigma ConLeche.TaggedSum ConLeche.GraphRec ConLeche.LevelCompareTests ConLeche.BlockPositivity ConLeche.BlockTail \
   ConLeche.AccessNested ConLeche.AccessGroups ConLeche.AccessParamGroup \
-  ConLeche.BuiltinInterpretation ConLeche.NatInstall ConLeche.QuotInstall ConLeche.EqInstall ConLeche.ZeroInstall ConLeche.BasisTests ConLeche.ScanTests ConLeche.ExportCapstone ConLeche.CoreMainTheorem ConLeche.Tests
+  ConLeche.BlockRecursorFacts ConLeche.FlatPosMono ConLeche.PlainRule \
+  ConLeche.BuiltinInterpretation ConLeche.OpenTyping ConLeche.NatIota ConLeche.NatInstall ConLeche.QuotInstall ConLeche.EqInstall ConLeche.ZeroInstall ConLeche.BasisTests ConLeche.ScanTests ConLeche.ExportCapstone ConLeche.CoreMainTheorem ConLeche.Tests
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

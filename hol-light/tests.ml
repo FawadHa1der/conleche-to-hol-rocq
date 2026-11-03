@@ -49,16 +49,20 @@ let TEST_SCANLINE_MULTIDIGIT = prove
 (* 5. Valid Declaration Stream Acceptance & Model Existence Tests *)
 let TEST_VALID_DECL_ACCEPTED = prove
  (`checkDecls ModeVerified (MK_pin_set 0 (ESort LZero) (ESort LZero))
-     [DeclBasis BasisFalse; DeclBasis BasisEmpty; DeclBasis BasisNat; DeclBasis BasisQuot] =
-   INR (MK_env [quotCI; n_recRaw; n_succRaw; n_zeroRaw; n_natRaw; emptyCI; falseCI] [])`,
+     [DeclBasis BasisFalse; DeclBasis BasisEmpty; DeclBasis BasisEq; DeclBasis BasisNat; DeclBasis BasisQuot] =
+   INR (MK_env [q_soundRaw; q_indRaw; q_liftRaw; q_mkRaw; q_raw; n_recRaw; n_succRaw; n_zeroRaw; n_natRaw; e_recRaw; e_reflRaw; eqCI; z_emptyRec; emptyCI; z_falseRec; falseCI] [])`,
   REWRITE_TAC[checkDecls; pin_div; pin_mod; is_sort_expr; installAll; installDeclStep;
               installDeclBody; installBasisKind; checkPendingList; checkPending;
               checkDecl; checkDeclBody; checkBasisKind; verifiedChecks;
               ENV_EMPTY; ENV_FIND; find_const;
               ci_name; toConstantVal; cv_name; falseCI; emptyCI; natCI; quotCI;
+              q_installedEnv; q_indEnv; q_liftEnv; q_mkEnv; q_formerEnv;
+              q_raw; q_mkRaw; q_liftRaw; q_indRaw; q_soundRaw;
+              e_installedEnv; e_reflEnv; e_eqEnv; e_recRaw; e_reflRaw; eqCI;
+              z_falseInstalled; z_emptyInstalled; z_falseEnv; z_emptyEnv; z_falseRec; z_emptyRec; z_recRaw;
               n_installedEnv; n_succEnv; n_zeroEnv; n_natEnv; n_add;
               n_natRaw; n_zeroRaw; n_succRaw; n_recRaw;
-              falseName; emptyName; natName; natZeroName; natSuccName; natRecName; quotName;
+              eqReflName; eqRecName; eqName; falseName; emptyName; falseRecName; emptyRecName; natName; natZeroName; natSuccName; natRecName; quotMkName; quotLiftName; quotIndName; quotSoundName; quotName;
               injectivity "kname"; injectivity "list"; distinctness "list"; distinctness "kname";
               injectivity "sum"; distinctness "sum";
               injectivity "option"; distinctness "option";
@@ -66,13 +70,23 @@ let TEST_VALID_DECL_ACCEPTED = prove
 
 let TEST_VALID_DECL_HAS_MODEL = prove
  (`!S. SetTheory S
-       ==> Model S (MK_env [quotCI; n_recRaw; n_succRaw; n_zeroRaw; n_natRaw; emptyCI; falseCI] [])`,
+       ==> Model S (MK_env [q_soundRaw; q_indRaw; q_liftRaw; q_mkRaw; q_raw; n_recRaw; n_succRaw; n_zeroRaw; n_natRaw; e_recRaw; e_reflRaw; eqCI; z_emptyRec; emptyCI; z_falseRec; falseCI] [])`,
   GEN_TAC THEN DISCH_TAC THEN
   MATCH_MP_TAC MODEL_EXISTS THEN
   MAP_EVERY EXISTS_TAC
     [`MK_pin_set 0 (ESort LZero) (ESort LZero)`;
-     `[DeclBasis BasisFalse; DeclBasis BasisEmpty; DeclBasis BasisNat; DeclBasis BasisQuot]`] THEN
+     `[DeclBasis BasisFalse; DeclBasis BasisEmpty; DeclBasis BasisEq; DeclBasis BasisNat; DeclBasis BasisQuot]`] THEN
   ASM_REWRITE_TAC[TEST_VALID_DECL_ACCEPTED]);;
+
+(* The exact Eq record is required before the quotient block. *)
+let TEST_QUOT_REQUIRES_EQ = prove
+ (`checkBasisKind BasisQuot Env_empty = INL ErrUnsupported`,
+  REWRITE_TAC[checkBasisKind; ENV_EMPTY; ENV_FIND; env_consts; find_const; distinctness "option"]);;
+let TEST_QUOT_REJECTS_UNPINNED_EQ = prove
+ (`checkBasisKind BasisQuot (MK_env [CIInd (MK_constant_val eqName [uParamName] eqType)] []) = INL ErrUnsupported`,
+  REWRITE_TAC[checkBasisKind; ENV_FIND; env_consts; find_const; ci_name; toConstantVal; cv_name;
+    CIInd; eqCI; defaultIndCaps; injectivity "option"; injectivity "constant_info";
+    injectivity "ind_caps"; injectivity "constant_val"]);;
 
 (* 6. End-to-End `False` Theorem Rejection Test on Multi-Digit Export Chunks *)
 let sampleFalseExportChunks = new_definition
@@ -140,5 +154,7 @@ let () =
      ("TEST_SCANLINE_MULTIDIGIT", TEST_SCANLINE_MULTIDIGIT);
      ("TEST_VALID_DECL_ACCEPTED", TEST_VALID_DECL_ACCEPTED);
      ("TEST_VALID_DECL_HAS_MODEL", TEST_VALID_DECL_HAS_MODEL);
+     ("TEST_QUOT_REQUIRES_EQ", TEST_QUOT_REQUIRES_EQ);
+     ("TEST_QUOT_REJECTS_UNPINNED_EQ", TEST_QUOT_REJECTS_UNPINNED_EQ);
      ("TEST_FALSE_EXPORT_REJECTED", TEST_FALSE_EXPORT_REJECTED)];
   Printf.printf "==================================================================\n%!";;

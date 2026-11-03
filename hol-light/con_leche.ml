@@ -217,6 +217,10 @@ let falseName   = new_definition `falseName = NStr NAnon [70; 97; 108; 115; 101]
 let emptyName   = new_definition `emptyName = NStr NAnon [69; 109; 112; 116; 121]`;;
 let eqName      = new_definition `eqName = NStr NAnon [69; 113]`;;
 let natName     = new_definition `natName = NStr NAnon [78; 97; 116]`;;
+let falseRecName = new_definition `falseRecName = NStr falseName [114; 101; 99]`;;
+let emptyRecName = new_definition `emptyRecName = NStr emptyName [114; 101; 99]`;;
+let eqReflName = new_definition `eqReflName = NStr eqName [114; 101; 102; 108]`;;
+let eqRecName = new_definition `eqRecName = NStr eqName [114; 101; 99]`;;
 let natZeroName = new_definition `natZeroName = NStr natName [122; 101; 114; 111]`;;
 let natSuccName = new_definition `natSuccName = NStr natName [115; 117; 99; 99]`;;
 let natRecName = new_definition `natRecName = NStr natName [114; 101; 99]`;;
@@ -226,6 +230,7 @@ let quotName     = new_definition `quotName = NStr NAnon [81; 117; 111; 116]`;;
 let quotMkName   = new_definition `quotMkName = NStr quotName [109; 107]`;;
 let quotLiftName = new_definition `quotLiftName = NStr quotName [108; 105; 102; 116]`;;
 let quotIndName  = new_definition `quotIndName = NStr quotName [105; 110; 100]`;;
+let quotSoundName = new_definition `quotSoundName = NStr quotName [115; 111; 117; 110; 100]`;;
 let charName    = new_definition `charName = NStr NAnon [67; 104; 97; 114]`;;
 let charOfNatName = new_definition `charOfNatName = NStr charName [111; 102; 78; 97; 116]`;;
 let listName    = new_definition `listName = NStr NAnon [76; 105; 115; 116]`;;
@@ -234,6 +239,7 @@ let listConsName = new_definition `listConsName = NStr listName [99; 111; 110; 1
 let stringOfListName = new_definition `stringOfListName = NStr (NStr NAnon [83; 116; 114; 105; 110; 103]) [111; 102; 76; 105; 115; 116]`;;
 let uParamName  = new_definition `uParamName = NStr NAnon [117]`;;
 let vParamName  = new_definition `vParamName = NStr NAnon [118]`;;
+let u1ParamName = new_definition `u1ParamName = NStr NAnon [117; 95; 49]`;;
 
 let level_INDUCT, level_RECURSION = define_type
   "klevel = LZero
@@ -3906,10 +3912,12 @@ let kernel_error_INDUCT, kernel_error_RECURSION = define_type
                 | ErrParseError";;
 
 let falseCI = new_definition
-  `falseCI = CIInd (MK_constant_val falseName [] (ESort LZero))`;;
+  `falseCI = CIIndAll (MK_constant_val falseName [] (ESort LZero))
+    (MK_ind_caps F NAnon 0 0 F 0 F (SOME []) [falseName] 0 [])`;;
 
 let emptyCI = new_definition
-  `emptyCI = CIInd (MK_constant_val emptyName [] (ESort (LSucc LZero)))`;;
+  `emptyCI = CIIndAll (MK_constant_val emptyName [] (ESort (LSucc LZero)))
+    (MK_ind_caps F NAnon 0 0 F 0 F NONE [emptyName] 0 [])`;;
 
 let eqType = new_definition
   `eqType = EForall (ESort (LParam uParamName))
@@ -3917,13 +3925,18 @@ let eqType = new_definition
                 (EForall (EBVar 1) (ESort LZero)))`;;
 
 let eqCI = new_definition
-  `eqCI = CIInd (MK_constant_val eqName [uParamName] eqType)`;;
+  `eqCI = CIIndAll (MK_constant_val eqName [uParamName] eqType)
+    (MK_ind_caps F NAnon 0 0 F 0 T (SOME []) [eqName] 2 [eqReflName])`;;
 
 let natCI = new_definition
-  `natCI = CIInd (MK_constant_val natName [] (ESort (LSucc LZero)))`;;
+  `natCI = CIIndAll (MK_constant_val natName [] (ESort (LSucc LZero)))
+    (MK_ind_caps F NAnon 0 0 F 0 F NONE [natName] 0 [natZeroName;natSuccName])`;;
 
 let quotCI = new_definition
-  `quotCI = CIInd (MK_constant_val quotName [uParamName] (ESort (LParam uParamName)))`;;
+  `quotCI = CIIndAll (MK_constant_val quotName [uParamName]
+    (EForall (ESort (LParam uParamName))
+      (EForall (EForall (EBVar 0) (EForall (EBVar 1) (ESort LZero))) (ESort (LParam uParamName)))))
+    (MK_ind_caps F NAnon 0 0 F 0 F (SOME [uParamName]) [] 0 [])`;;
 
 let isReservedBasisName = new_definition
   `isReservedBasisName n <=> (n = falseName \/ n = emptyName \/ n = eqName)`;;
@@ -4546,6 +4559,18 @@ module Complete_nat = Nat_install.Make(struct
   let facts = ["natName",natName;"natZeroName",natZeroName;"natSuccName",natSuccName;"natRecName",natRecName;"falseName",falseName;"emptyName",emptyName;"eqName",eqName;"uParamName",uParamName;"cv_name",cv_name;"cv_type",cv_type;"cv_lparams",cv_lparams;"ci_name",ci_name;"toConstantVal",toConstantVal;"const_value",const_value;"env_consts",env_consts;"env_tables",env_tables;"ENV_FIND",ENV_FIND;"find_const",find_const;"interp",interp;"WellDenoted",WellDenoted;"vpush",vpush;"LEVEL_EVAL",LEVEL_EVAL;"INTERP_ECONST_SOME",INTERP_ECONST_SOME;"extend_cval",extend_cval;"ENVMODEL_DEF",ENVMODEL_DEF;"EXTEND_ENVMODEL_PRED",EXTEND_ENVMODEL_PRED;"ST_PIV_CONGR",ST_PIV_CONGR]
 end);;
 include Complete_nat;;
+module Complete_zero = Zero_install.Make(struct
+  let facts = ["falseName",falseName;"emptyName",emptyName;"eqName",eqName;"falseRecName",falseRecName;"emptyRecName",emptyRecName;"uParamName",uParamName;"falseCI",falseCI;"emptyCI",emptyCI;"cv_name",cv_name;"cv_type",cv_type;"cv_lparams",cv_lparams;"ci_name",ci_name;"toConstantVal",toConstantVal;"const_value",const_value;"env_consts",env_consts;"env_tables",env_tables;"ENV_FIND",ENV_FIND;"find_const",find_const;"interp",interp;"WellDenoted",WellDenoted;"vpush",vpush;"LEVEL_EVAL",LEVEL_EVAL;"extend_cval",extend_cval;"ENVMODEL_DEF",ENVMODEL_DEF;"EXTEND_ENVMODEL_PRED",EXTEND_ENVMODEL_PRED;"FALSE_EMPTY_EQ_DISTINCT",FALSE_EMPTY_EQ_DISTINCT;"n_add",n_add]
+end);;
+include Complete_zero;;
+module Complete_eq = Eq_install.Make(struct
+  let facts = ["falseName",falseName;"emptyName",emptyName;"eqName",eqName;"eqReflName",eqReflName;"eqRecName",eqRecName;"uParamName",uParamName;"u1ParamName",u1ParamName;"eqCI",eqCI;"eqType",eqType;"eqVal",eqVal;"EQCI_MODEL_PROPS",EQCI_MODEL_PROPS;"EQVAL_BETA",EQVAL_BETA;"cv_name",cv_name;"cv_type",cv_type;"cv_lparams",cv_lparams;"ci_name",ci_name;"toConstantVal",toConstantVal;"const_value",const_value;"env_consts",env_consts;"env_tables",env_tables;"ENV_FIND",ENV_FIND;"find_const",find_const;"interp",interp;"WellDenoted",WellDenoted;"vpush",vpush;"LEVEL_EVAL",LEVEL_EVAL;"LEVEL_SUBSTFN_UPARAM_SINGLE",LEVEL_SUBSTFN_UPARAM_SINGLE;"INTERP_ECONST_SOME",INTERP_ECONST_SOME;"extend_cval",extend_cval;"ENVMODEL_DEF",ENVMODEL_DEF;"EXTEND_ENVMODEL_PRED",EXTEND_ENVMODEL_PRED;"FALSE_EMPTY_EQ_DISTINCT",FALSE_EMPTY_EQ_DISTINCT;"n_add",n_add;"ST_PIV_CONGR",ST_PIV_CONGR]
+end);;
+include Complete_eq;;
+module Complete_quot = Quot_install.Make(struct
+  let facts = ["falseName",falseName;"emptyName",emptyName;"eqName",eqName;"quotName",quotName;"quotMkName",quotMkName;"quotLiftName",quotLiftName;"quotIndName",quotIndName;"quotSoundName",quotSoundName;"uParamName",uParamName;"vParamName",vParamName;"eqCI",eqCI;"cv_name",cv_name;"cv_type",cv_type;"cv_lparams",cv_lparams;"ci_name",ci_name;"toConstantVal",toConstantVal;"const_value",const_value;"env_consts",env_consts;"env_tables",env_tables;"ENV_FIND",ENV_FIND;"find_const",find_const;"interp",interp;"WellDenoted",WellDenoted;"vpush",vpush;"LEVEL_EVAL",LEVEL_EVAL;"LEVEL_SUBSTFN_UPARAM_SINGLE",LEVEL_SUBSTFN_UPARAM_SINGLE;"INTERP_ECONST_SOME",INTERP_ECONST_SOME;"extend_cval",extend_cval;"ENVMODEL_DEF",ENVMODEL_DEF;"EXTEND_ENVMODEL_PRED",EXTEND_ENVMODEL_PRED;"n_add",n_add;"ST_PIV_CONGR",ST_PIV_CONGR;"EM_EQ_LAW",EM_EQ_LAW]
+end);;
+include Complete_quot;;
 
 (* Pure syntactic single-step declaration checker (`checkDecl`, `checkDeclsPure`) *)
 let is_ci_ind = new_recursive_definition constant_info_RECURSION
@@ -4595,13 +4620,17 @@ let IS_CI_REC_CONST_VALUE = prove
 let checkBasisKind = new_recursive_definition basis_kind_RECURSION
   `(!env. checkBasisKind BasisFalse env =
       if ~(Env_find env falseName = NONE) then INL (ErrAlreadyDeclared falseName)
-      else INR (MK_env (CONS falseCI (env_consts env)) (env_tables env))) /\
+      else if ~(Env_find (z_falseEnv env) falseRecName = NONE) then INL (ErrAlreadyDeclared falseRecName)
+      else INR (z_falseInstalled env)) /\
    (!env. checkBasisKind BasisEmpty env =
       if ~(Env_find env emptyName = NONE) then INL (ErrAlreadyDeclared emptyName)
-      else INR (MK_env (CONS emptyCI (env_consts env)) (env_tables env))) /\
+      else if ~(Env_find (z_emptyEnv env) emptyRecName = NONE) then INL (ErrAlreadyDeclared emptyRecName)
+      else INR (z_emptyInstalled env)) /\
    (!env. checkBasisKind BasisEq env =
       if ~(Env_find env eqName = NONE) then INL (ErrAlreadyDeclared eqName)
-      else INR (MK_env (CONS eqCI (env_consts env)) (env_tables env))) /\
+      else if ~(Env_find (e_eqEnv env) eqReflName = NONE) then INL (ErrAlreadyDeclared eqReflName)
+      else if ~(Env_find (e_reflEnv env) eqRecName = NONE) then INL (ErrAlreadyDeclared eqRecName)
+      else INR (e_installedEnv env)) /\
    (!env. checkBasisKind BasisNat env =
       if ~(Env_find env natName = NONE) then INL (ErrAlreadyDeclared natName)
       else if ~(Env_find (n_natEnv env) natZeroName = NONE) then INL (ErrAlreadyDeclared natZeroName)
@@ -4609,8 +4638,13 @@ let checkBasisKind = new_recursive_definition basis_kind_RECURSION
       else if ~(Env_find (n_succEnv env) natRecName = NONE) then INL (ErrAlreadyDeclared natRecName)
       else INR (n_installedEnv env)) /\
    (!env. checkBasisKind BasisQuot env =
-      if ~(Env_find env quotName = NONE) then INL (ErrAlreadyDeclared quotName)
-      else INR (MK_env (CONS quotCI (env_consts env)) (env_tables env)))`;;
+      if ~(Env_find env eqName = SOME eqCI) then INL ErrUnsupported
+      else if ~(Env_find env quotName = NONE) then INL (ErrAlreadyDeclared quotName)
+      else if ~(Env_find (q_formerEnv env) quotMkName = NONE) then INL (ErrAlreadyDeclared quotMkName)
+      else if ~(Env_find (q_mkEnv env) quotLiftName = NONE) then INL (ErrAlreadyDeclared quotLiftName)
+      else if ~(Env_find (q_liftEnv env) quotIndName = NONE) then INL (ErrAlreadyDeclared quotIndName)
+      else if ~(Env_find (q_indEnv env) quotSoundName = NONE) then INL (ErrAlreadyDeclared quotSoundName)
+      else INR (q_installedEnv env))`;;
 
 let checkIndRec = new_recursive_definition list_RECURSION
   `(!fuel env1. checkIndRec fuel ([] : constant_info list) (env1 : kenv) = INL ErrUnsupported) /\
@@ -4715,33 +4749,15 @@ let CHECKBASISKIND_PRESERVES = prove
   DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC
     (CONJUNCTS_THEN2 ASSUME_TAC (SUBST1_TAC o SYM))) THENL
   [(* BasisEq *)
-   MATCH_MP_TAC EXTEND_ENVMODEL_GENERAL THEN
-   EXISTS_TAC `\(cval:kname->(kname->num)->V). eqVal S` THEN
-   ASM_REWRITE_TAC[eqCI; ci_name; toConstantVal; cv_name; cv_lparams; cv_type;
-                   const_value; distinctness "option"; FALSE_EMPTY_EQ_DISTINCT] THEN
-   GEN_TAC THEN DISCH_TAC THEN CONJ_TAC THENL
-   [REPEAT GEN_TAC THEN MATCH_MP_TAC EQCI_MODEL_PROPS THEN ASM_REWRITE_TAC[];
-    REPEAT GEN_TAC THEN STRIP_TAC THEN MATCH_MP_TAC EQVAL_BETA THEN ASM_REWRITE_TAC[]];
+   MATCH_MP_TAC E_INSTALL_MODEL THEN ASM_REWRITE_TAC[];
    (* BasisNat: all four values are constructed from the primitive model. *)
    MATCH_MP_TAC N_INSTALL_MODEL THEN ASM_REWRITE_TAC[];
    (* BasisEmpty *)
-   MATCH_MP_TAC EXTEND_ENVMODEL_GENERAL THEN
-   EXISTS_TAC `\(cval:kname->(kname->num)->V) (psi:kname->num). st_empty S` THEN
-   ASM_REWRITE_TAC[emptyCI; ci_name; toConstantVal; cv_name; cv_type;
-                   const_value; distinctness "option"; FALSE_EMPTY_EQ_DISTINCT;
-                   WellDenoted; interp] THEN
-   ASM_SIMP_TAC[ST_ISTY_TYPEU; ST_EMPTY_MEM_TYPEU];
+   MATCH_MP_TAC Z_EMPTY_INSTALL THEN ASM_REWRITE_TAC[];
    (* BasisFalse *)
-   MATCH_MP_TAC EXTEND_ENVMODEL_GENERAL THEN
-   EXISTS_TAC `\(cval:kname->(kname->num)->V) (psi:kname->num). st_empty S` THEN
-   ASM_REWRITE_TAC[falseCI; ci_name; toConstantVal; cv_name; cv_type;
-                   const_value; distinctness "option"; FALSE_EMPTY_EQ_DISTINCT;
-                   WellDenoted; interp] THEN
-   ASM_SIMP_TAC[ST_ISTY_TYPEU; ST_EMPTY_MEM_TYPEU];
+   MATCH_MP_TAC Z_FALSE_INSTALL THEN ASM_REWRITE_TAC[];
    (* BasisQuot *)
-   MATCH_MP_TAC EXTEND_ENVMODEL_SORTTYPE THEN
-   ASM_REWRITE_TAC[quotCI; ci_name; toConstantVal; cv_name; cv_type;
-                   const_value; is_sort_expr; NOT_ISRESERVED_NAT_QUOT]]);;
+   MATCH_MP_TAC Q_INSTALL_MODEL THEN ASM_REWRITE_TAC[]]);;
 
 let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] CHECKINDREC_PRESERVES\n%!";;
 let CHECKINDREC_PRESERVES = prove
@@ -4874,19 +4890,20 @@ let pending_check_INDUCT, pending_check_RECURSION = define_type
 let installBasisKind = new_recursive_definition basis_kind_RECURSION
   `(!env. installBasisKind BasisFalse env =
       if ~(Env_find env falseName = NONE) then INL (ErrAlreadyDeclared falseName)
-      else INR (MK_env (CONS falseCI (env_consts env)) (env_tables env),
-                PCTypeAndVal env falseName (DeclBasis BasisFalse)
-                  (MK_env (CONS falseCI (env_consts env)) (env_tables env)))) /\
+      else if ~(Env_find (z_falseEnv env) falseRecName = NONE) then INL (ErrAlreadyDeclared falseRecName)
+      else INR (z_falseInstalled env,
+                PCTypeAndVal env falseName (DeclBasis BasisFalse) (z_falseInstalled env))) /\
    (!env. installBasisKind BasisEmpty env =
       if ~(Env_find env emptyName = NONE) then INL (ErrAlreadyDeclared emptyName)
-      else INR (MK_env (CONS emptyCI (env_consts env)) (env_tables env),
-                PCTypeAndVal env emptyName (DeclBasis BasisEmpty)
-                  (MK_env (CONS emptyCI (env_consts env)) (env_tables env)))) /\
+      else if ~(Env_find (z_emptyEnv env) emptyRecName = NONE) then INL (ErrAlreadyDeclared emptyRecName)
+      else INR (z_emptyInstalled env,
+                PCTypeAndVal env emptyName (DeclBasis BasisEmpty) (z_emptyInstalled env))) /\
    (!env. installBasisKind BasisEq env =
       if ~(Env_find env eqName = NONE) then INL (ErrAlreadyDeclared eqName)
-      else INR (MK_env (CONS eqCI (env_consts env)) (env_tables env),
-                PCTypeAndVal env eqName (DeclBasis BasisEq)
-                  (MK_env (CONS eqCI (env_consts env)) (env_tables env)))) /\
+      else if ~(Env_find (e_eqEnv env) eqReflName = NONE) then INL (ErrAlreadyDeclared eqReflName)
+      else if ~(Env_find (e_reflEnv env) eqRecName = NONE) then INL (ErrAlreadyDeclared eqRecName)
+      else INR (e_installedEnv env,
+                PCTypeAndVal env eqName (DeclBasis BasisEq) (e_installedEnv env))) /\
    (!env. installBasisKind BasisNat env =
       if ~(Env_find env natName = NONE) then INL (ErrAlreadyDeclared natName)
       else if ~(Env_find (n_natEnv env) natZeroName = NONE) then INL (ErrAlreadyDeclared natZeroName)
@@ -4895,10 +4912,14 @@ let installBasisKind = new_recursive_definition basis_kind_RECURSION
       else INR (n_installedEnv env,
                 PCTypeAndVal env natName (DeclBasis BasisNat) (n_installedEnv env))) /\
    (!env. installBasisKind BasisQuot env =
-      if ~(Env_find env quotName = NONE) then INL (ErrAlreadyDeclared quotName)
-      else INR (MK_env (CONS quotCI (env_consts env)) (env_tables env),
-                PCTypeAndVal env quotName (DeclBasis BasisQuot)
-                  (MK_env (CONS quotCI (env_consts env)) (env_tables env))))`;;
+      if ~(Env_find env eqName = SOME eqCI) then INL ErrUnsupported
+      else if ~(Env_find env quotName = NONE) then INL (ErrAlreadyDeclared quotName)
+      else if ~(Env_find (q_formerEnv env) quotMkName = NONE) then INL (ErrAlreadyDeclared quotMkName)
+      else if ~(Env_find (q_mkEnv env) quotLiftName = NONE) then INL (ErrAlreadyDeclared quotLiftName)
+      else if ~(Env_find (q_liftEnv env) quotIndName = NONE) then INL (ErrAlreadyDeclared quotIndName)
+      else if ~(Env_find (q_indEnv env) quotSoundName = NONE) then INL (ErrAlreadyDeclared quotSoundName)
+      else INR (q_installedEnv env,
+                PCTypeAndVal env quotName (DeclBasis BasisQuot) (q_installedEnv env)))`;;
 
 let installIndRec = new_recursive_definition list_RECURSION
   `(!d env env1. installIndRec d env ([] : constant_info list) (env1 : kenv) =
@@ -5310,7 +5331,7 @@ let INSTALLBASISKIND_PRESERVES_MEM = prove
   REPEAT GEN_TAC THEN REWRITE_TAC[installBasisKind; distinctness "sum"] THEN
   REPEAT (COND_CASES_TAC THEN REWRITE_TAC[distinctness "sum"; injectivity "sum"; PAIR_EQ]) THEN
   DISCH_THEN (CONJUNCTS_THEN2 (SUBST1_TAC o SYM o CONJUNCT1) ASSUME_TAC) THEN
-  ASM_REWRITE_TAC[n_installedEnv; n_succEnv; n_zeroEnv; n_natEnv; n_add; env_consts; MEM]);;
+  ASM_REWRITE_TAC[q_installedEnv; q_indEnv; q_liftEnv; q_mkEnv; q_formerEnv; e_installedEnv; e_reflEnv; e_eqEnv; z_falseInstalled; z_emptyInstalled; z_falseEnv; z_emptyEnv; n_installedEnv; n_succEnv; n_zeroEnv; n_natEnv; n_add; env_consts; MEM]);;
 
 let () = if Sys.getenv_opt "CONLECHE_TRACE" = Some "1" then Printf.printf "[CHECKER] INSTALLINDREC_PRESERVES_MEM\n%!";;
 let INSTALLINDREC_PRESERVES_MEM = prove

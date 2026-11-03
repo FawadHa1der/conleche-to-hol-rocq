@@ -12,7 +12,7 @@ source "$ROOT/hol-light/build_foundation.sh"
 compile_foundation "$BUILD"
 opens=(-open Hol_loader -open Hol_fast)
 objects=("${FOUNDATION_OBJECTS[@]}")
-for module in Con_leche Scan Export_c; do
+for module in Con_leche Scan Export_c Full_false; do
   source_base="$(printf '%s' "$module" | tr '[:upper:]' '[:lower:]')"
   cp "$ROOT/hol-light/$source_base.ml" "$BUILD/$source_base.ml"
   ocamlc -g -w -a -I "$OCAML_LIB/unix" -I "$ZARITH_LIB" -I "$HOLLIGHT_DIR" -I "$BUILD" "${opens[@]}" -pp "$PP" -c "$BUILD/$source_base.ml"
