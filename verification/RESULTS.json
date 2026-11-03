@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-03T22:04:15.974618+00:00",
+  "recorded_utc": "2026-11-03T22:12:11.534610+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -87,8 +87,8 @@
     "rocq": {
       "command": "ROCQ_KEEP_BUILD=1 ./rocq/verify.sh",
       "exit_code": 0,
-      "log": "logs/rocq-wf-gates-and-checked-recursive-paths.log",
-      "scope": "Fresh234-module coqc/coqchk replay: exact eight WF Nat certificate gates and complete definition-stage composition; accepted proof/DE semantic claims and self-substitution, with WF value laws still open. Actual generated field and recursive IH path correspondence from checked classes, including path counts and prefix substitution. All earlier structural Nat certificates and checker-slot connection retained; whole frontend, remaining inductive cases and artifact chain remain open."
+      "log": "logs/rocq-wf-contexts-and-generated-prefix.log",
+      "scope": "Fresh254-module coqc/coqchk replay: all actual WF statements typed, exact frames and hypothesis contexts constructed, checked certificate membership transported to installed equations. Actual generated SlotOk witness lists, class/member mapping, IH index readings and typed motive/minor extraction from generated prefixes also checked. Whole accepted WF gate-to-clause assembly and arithmetic inductions are subsequent work; complete frontend, remaining inductive cases and full artifact chain remain open."
     },
     "hol": {
       "command": "HOLLIGHT_DIR=/usr/share/hol-light ./hol-light/verify.sh",
@@ -411,8 +411,8 @@
     "rocq/CoreMainTheorem.v": "721fdbc20154d4d62134cf132a6fabdf267aecc634f65b9ceee87b39405ccd83",
     "rocq/ExportCapstone.v": "74f5e046c088aa1682dafbfcda949b8f1a074f1077795b7ea25785dcdcf2831d",
     "rocq/Tests.v": "70a84eaade707b5baba3882fee0f41e512061730ff92881737518ebd678d9e80",
-    "rocq/verify.sh": "2a497289a61b110097eebaf0203429988bd50bb6d0ff38e56a0634d833e484a7",
-    "rocq/_CoqProject": "e07720237a84a875c9bddb01ccf0223784fa66118ffec0ce4e7bc2657c8296ee",
+    "rocq/verify.sh": "cc3463f9152426fed366cace3b6ab65081579fd3f68f83fb6f0337144305bfdd",
+    "rocq/_CoqProject": "1752de9d36b66a2b0c5437b284c9d8bfa2f0b4bf8dd907b7cc1076b183fdfc6e",
     "rocq/CoreRigid.v": "3306054a184136c1e3cbf2a34e846d8bfa34300158eed15a2607404ce2f863ca",
     "rocq/IOGrade.v": "4552b6ffcc15b45701a4614ec4f342f94c6c4ff7d9d25d0c6145b21795d9acc3",
     "rocq/IOSubstitution.v": "6bbfd72f96670da5eb9ee5c1c4b62f25fca11212830a364e4c5d993254fd130b",
@@ -548,7 +548,27 @@
     "rocq/RecursivePathCount.v": "ce2be1f1589b4d768a6703339b3a6cbaed8277864bd95c2791631b8d9a6baed4",
     "rocq/RestoredFieldPaths.v": "83d8f3e0bc9f8f3b8170ea0528650e02170168e7fc41bc882153e46863265ab5",
     "rocq/CheckedRecursivePaths.v": "8106b73ee41c8f3958285e97974b13e8f6c411b52a898127ccc9720e2381edbf",
-    "rocq/RecursiveImageFrames.v": "132832fa920934dc0c82802a8bc69cd5f31875bd910fcc69d103df5004feead7"
+    "rocq/RecursiveImageFrames.v": "132832fa920934dc0c82802a8bc69cd5f31875bd910fcc69d103df5004feead7",
+    "rocq/NatWfTyping.v": "174123b73f295ea1b446f8ccceab7c1a72c0b4926e46f50e4e40de293940da61",
+    "rocq/NatWfStatements.v": "f4a6ff4601e006a59e4cb89b1306547208da9c4e5d752547b4b5a661dd2195a5",
+    "rocq/NatWfEquality.v": "50860dcc23c4f84d35b64354585712a7f3b603eb641d1ea88e7f74144f48484b",
+    "rocq/NatWfFrames.v": "4b56efa3e94db1798844cfeb483687808f8a912fe9f929541313cfcd07754fa3",
+    "rocq/NatWfContext.v": "0ed221d36bccfa8956cbd88868715ed85a8c4555db42caaf737a355d0c2f5e62",
+    "rocq/NatWfApplied.v": "21db1e1367799b841349b171c00a5c1f24de2c8a67ee433a5ac9aee5929fcf52",
+    "rocq/NatWfInstallation.v": "f42b3c0750e45c1cc2b921b077c2473fa8a002c2e6efb4c74b01f8be31fa8494",
+    "rocq/OrdinaryRestoration.v": "1989bcc87acde43363ad0f0162841d8211aa2d1f079d7e801fd7d16fd70aac98",
+    "rocq/GeneratedSlotKinds.v": "b23192f7a3971689c56d9d9157b9a35f43e9c57be67af39ef9f2c03993280149",
+    "rocq/GeneratedSlotList.v": "fbe29b47438cb9191485ec2ecb2cb77a6201001d2b9202f1145facc3ed56dc14",
+    "rocq/GeneratedSlotTargets.v": "ae1b7cc503981089635672b8e64389a59d0f56e26b68e7e814d1fcaccae0549a",
+    "rocq/GeneratedSlotModel.v": "4d5eb0661ba3546f7bc85cdb7a5daa1ff90ac816b20ed3e8495439f4a95872b8",
+    "rocq/ClassOwnMetadata.v": "33e92194f7f3cb53aae0461e7c792085d2c8d76f37b834b2cb80de33a66222bd",
+    "rocq/RecursiveIndexReading.v": "084bb43a66ab43ea54280480eae84131e5f543cd82af3a7304d06fc9006a9b4e",
+    "rocq/MotiveSlotFacts.v": "3183646216df62e6fbb23cdc2e0de3ef88e9ae818c74a2737c6d69a8bec05d1f",
+    "rocq/GeneratedMotiveReading.v": "dc0264b83029de0337ca6f54454ef293ea4bc34887bfe30bedc7699ebf1e490f",
+    "rocq/GeneratedPrefixValues.v": "6e18f7df767dd1d513d197d5daae2824af0d3d1d6b3e3a85d1efd2cca6bc62d5",
+    "rocq/MinorSlotFacts.v": "ccadcd736de5e93c4433e2d0b6087e3dc61142fffb33e9a8f1f9fb59e0960289",
+    "rocq/GeneratedMinorReading.v": "8546316152d3acf49e4dc8f5adf92b503015925bf264510ee377ff24222ad89a",
+    "rocq/GeneratedPrefixReading.v": "047445e49b30a27f4d939461118f1f1e8c93217128d4671e07a04044a6a9b38d"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",
