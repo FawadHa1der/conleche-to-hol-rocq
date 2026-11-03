@@ -81,3 +81,5 @@ HOL `quot_rule_values.ml` proves the actual stored Quot.lift RHS interpretation 
 The249-module x64 checkpoint `x64/function-entry-checkpoint.json` checks exact entry code, selective local zeroing and its definite-assignment initialization link, plus register-parameter transfers and placement derived from computed allocation. Full stack parameters, prologue/callee linkage and program refinement remain open at this checkpoint.
 
 The259-module x64 checkpoint `x64/full-function-entry-checkpoint.json` connects actual register/stack parameter selection, bytewise stack-argument copy, tier-cache initialization and selective zeroing to the canonical source entry state, including source success/error agreement. Its memory ownership and frame bounds remain explicit; prologue, callee/body and whole-program refinement remain open.
+
+HOL `quot_spine_values.ml` proves11 checked lift/constructor domain, class-alignment, value-computation and RHS-slot lemmas, including both quotient universes. Full replay is `logs/quot-spine-values-hol.log`; actual source firing composition remains open.
