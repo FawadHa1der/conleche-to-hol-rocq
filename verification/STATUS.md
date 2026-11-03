@@ -107,3 +107,5 @@ The 344-module main Rocq checkpoint closes actual arbitrary-major Nat/Quot dispa
 The 292-module x64 checkpoint connects actual guarded copy loops to source heap array updates, including same-array forward overlap for copy64 and separated immutable-byte copying for copy8w. Full command setup/body and artifact linkage remain open; see `x64/source-array-copy-checkpoint.json`.
 
 HOL actual whnfCore body composition, native dispatcher, arithmetic bounds/uniqueness and outer whnf loop pass full replay with 31 new lemmas in `logs/source-whnf-composition-hol.log`. Native/outer-loop semantics and full mutual-knot closure remain open.
+
+HOL concrete six-slot source recursion, lazy defeq, fast proof readers, structure certificates, hereditary recursion and outer whnf semantic composition pass full replay with 34 lemmas in `logs/source-operational-knot-hol.log`. Full mutual semantic closure and flattened projection-table representation refinement remain open.
