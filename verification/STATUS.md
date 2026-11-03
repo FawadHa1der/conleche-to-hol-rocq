@@ -97,3 +97,5 @@ The276-module x64 checkpoint proves actual CALL/RET continuation storage and res
 HOL `source_quot_lift.ml` and `source_whnf_core.ml` prove13 checked direct-constructor Quot.lift run and exact dispatch/verdict lemmas; full replay `logs/source-quot-lift-hol.log`. Arbitrary major preparation, native and mutual-knot integration remain open.
 
 The282-module x64 bulk-primitives checkpoint proves exact operand/length guards and errors, tier/word-pointer setup and concrete copy load/store/advance steps. Repeated loops, whole-command array/state and artifact refinement remain open; see `x64/bulk-primitives-checkpoint.json`.
+
+The329-module main Rocq checkpoint closes arbitrary-major Quot.lift through actual hereditary recursion, including checked K/And fabrication and certificate-derived Prop major grading/value equality. It also proves exact original/retained constructor field domains and generated IH/minor type readings. Full audit: `logs/rocq-prepared-quotient-and-minor-types.log`. General inductive/projection/structure and final frontend closure remain open.
