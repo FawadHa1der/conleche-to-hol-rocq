@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-03T19:20:58.623288+00:00",
+  "recorded_utc": "2026-11-03T19:31:02.868689+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -87,15 +87,15 @@
     "rocq": {
       "command": "./rocq/verify.sh",
       "exit_code": 0,
-      "log": "logs/rocq-source-literals-kernel.log",
-      "scope": "Fresh full replay through source literal guards, Nat/String typing and expansion, environment-aware list parameter interpretation, alternate-name regression, and prior typed flat carriers/IO/core/basis/frontend. coqchk no axioms or unsafe features. Full source checker and inductive installation remain open."
+      "log": "logs/rocq-source-context-and-constructors.log",
+      "scope": "Fresh full replay of exact direct-bound check, source frames/context links/leaf grading, eight stored-constructor reading modules and previous IO/literals/typed flat carriers/core/basis/frontend. coqchk reports no axioms/unsafe features. Full executable checker and accepted inductive model installation remain open."
     },
     "hol": {
       "command": "HOLLIGHT_DIR=/usr/share/hol-light ./hol-light/verify.sh",
       "exit_code": 0,
-      "checkpoint": "84a8857",
-      "log": "logs/source-judgments-hol.log",
-      "scope": "Full HOL replay with 35-rule mutual graded source-shaped soundness and lambda/eta semantic rules. SourceUniverseSound remains an explicit parameter; complete executable checker and infer-only correspondence remain open."
+      "checkpoint": "cc371b1",
+      "log": "logs/level-compare-hol.log",
+      "scope": "Full replay with exact source universe comparator,49 closed universal lemmas,10 computed regressions and concrete35-rule graded mutual soundness instance. Full executable core and infer-only integration remain open."
     },
     "aggregate": {
       "status": "interrupted in x64 phase by concurrent in-place runner edit after first four phases passed; requires fixed-snapshot rerun",
@@ -143,6 +143,14 @@
       "log": "logs/x64-64-generator-scalar-kernel.log",
       "manifest": "x64/generator-scalar-checkpoint.json",
       "scope": "64-module fresh kernel audit, including actual optimized gen/compileC definitions and nested scalar gen/genCmp correctness. Reads, conditional control, errors, commands and whole-checker result correspondence remain open."
+    },
+    "x64_generator": {
+      "command": "./verification/x64/verify_components.sh",
+      "exit_code": 0,
+      "checkpoint": "180741b",
+      "log": "logs/x64-77-full-generator-kernel.log",
+      "manifest": "x64/full-generator-checkpoint.json",
+      "scope": "77-module kernel audit, full optimized gen successful-expression refinement including recursive reads and all source register allocation paths. Actual declined block-read falls back to prior compileE proof. Errors, commands and whole-checker execution remain open."
     }
   },
   "latest_source_sha256": {
@@ -214,7 +222,7 @@
     "rocq/AccessParamGroup.v": "81002b1e175299f7bfc096c2d673b13747524d652c3d33bc9e9d0884329e9259",
     "rocq/Quotient.v": "f2193c417f62d9e6e386ac8a0735842c74702975c975f048b1841ffc6d416ec2",
     "rocq/EqModel.v": "407b1eb67d43d13f9e79764a8a71d2752138d1091aad81398398f02537860186",
-    "rocq/Syntax.v": "d2957b4c489f85f3ce5edbe5933c5519c95244df0cc3dccf31609f3afef36e7f",
+    "rocq/Syntax.v": "9b0ddc0b37bc98869f79ec11c29857c9896fd2150317491b5529e8d9dcc071e7",
     "rocq/SyntaxEquality.v": "b99f4f246daed69324d1a94a3527a59b7d49f65561652d7be30f9a1cca0ee358",
     "rocq/LevelCompare.v": "a00c4b2145b1cb15600c5dae2b8cf30c792b64f8187ab1ae499c6b0d9e260a5f",
     "rocq/LevelCompareTests.v": "674d25b1a18086627ffe23adcbbea7e12c8c315c002e238dd695ea338f0ca788",
@@ -295,8 +303,8 @@
     "rocq/CoreMainTheorem.v": "721fdbc20154d4d62134cf132a6fabdf267aecc634f65b9ceee87b39405ccd83",
     "rocq/ExportCapstone.v": "74f5e046c088aa1682dafbfcda949b8f1a074f1077795b7ea25785dcdcf2831d",
     "rocq/Tests.v": "70a84eaade707b5baba3882fee0f41e512061730ff92881737518ebd678d9e80",
-    "rocq/verify.sh": "73f8ea1f5169dc8a681e306ab4e4445f0c57b3a74f98d4344d7b9b72a589db42",
-    "rocq/_CoqProject": "7767a89e9fa693e31affeb697ba3d99d7bddbd2e1e8b9c2f6a0d84710ba22de6",
+    "rocq/verify.sh": "553e7bb7f8fbce1985418ffa338167548d1f86a9d7aa98249410516ebed98da2",
+    "rocq/_CoqProject": "996849016f4404c3308b66a7c6ecf6d3ab49859b70c03734b8b88ec86426eb94",
     "rocq/CoreRigid.v": "3306054a184136c1e3cbf2a34e846d8bfa34300158eed15a2607404ce2f863ca",
     "rocq/IOGrade.v": "4552b6ffcc15b45701a4614ec4f342f94c6c4ff7d9d25d0c6145b21795d9acc3",
     "rocq/IOSubstitution.v": "6bbfd72f96670da5eb9ee5c1c4b62f25fca11212830a364e4c5d993254fd130b",
@@ -304,14 +312,24 @@
     "rocq/CtorDataExtraction.v": "7911ea4230167ca904ee6f12aa1f7ea42a2b7ee472df335bb1bb6a1cbd682a45",
     "rocq/InductiveValues.v": "4b74b08a871babad7bf34785c03a0f8664ddbd825f97e962de107c5078292e76",
     "rocq/FlatBlockValues.v": "55b21fd380f555209bb7f7bffb9583795de233464d26860bc922061eccd13687",
-    "rocq/LiteralSound.v": "657099dd227276e49c8f25af64d6107e051fe25196d1ed3afcdeb2a64267d4c7"
+    "rocq/LiteralSound.v": "657099dd227276e49c8f25af64d6107e051fe25196d1ed3afcdeb2a64267d4c7",
+    "rocq/SourceFrame.v": "0a429cb584934b153a460e6869240f178101accd17b5dfca7dd69fca337b8879",
+    "rocq/SourceContext.v": "629bce4a03284e28182d73805d7cca4f50cf5ff4510a1664f5453a0f106a6ad3",
+    "rocq/ReplacementReading.v": "a860c62fea66a05ddadf41c757b73e843a12a3a16964bc0efe9c871133daa977",
+    "rocq/FreeReplacementReading.v": "38e5dc05cc58a4e8acc055d15410ef46b2d2155a996bb44aac073c4d6892e4b7",
+    "rocq/CrestReading.v": "d2f7c99f318632960a0113a64e8fb5edab2a5bf6443e838195db8400db673415",
+    "rocq/FormerReplacementReading.v": "0e16159a2e681319d42cf18804a767a9586402e196519ed8a9d0a1978e95a96a",
+    "rocq/NormalTelescopeReading.v": "80c9c98e7e0fdfcf075816124972cad08f02e725ad93434df056a64c288a4705",
+    "rocq/ParameterReading.v": "9c85e741abc219f96fb8ea47d939f6159a2ede1b53976cf3304fefb1382660d1",
+    "rocq/DeclaredCrestReading.v": "8bb4167647beeb17a19fcdcb25a625b1a1e67cd75621c8c69d4008d3a116a4dd",
+    "rocq/ConstructorTypeReading.v": "96c84373112d23bcd5805a98d2ce0db8a75dddd30f4c8d8f4d7dedc2c24f4ec8"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",
     "hol-light/con_leche.ml": "338ebc7e4db0cce248b0eef0e5f4089f981f0b5df32a17f4fded359530a43faf",
     "hol-light/core_audit.ml": "25069ad87dfd4602766ef56c6c6650bf6b86fdaffa83d688462678909faf47fc",
     "hol-light/tests.ml": "49ecc89b0604488412c839afb91197baeeb16593c3ee9ea312efc5e266848ee6",
-    "hol-light/verify.sh": "6182098832f29cc75bac696855f6768e147b6c11ca7b95fcc4f663cb0235fea3",
+    "hol-light/verify.sh": "4d29786675e42abdf35426bd47a24a97f5d3e88d71e849f0c2227dae88cd03d8",
     "hol-light/verify_full_frontend.sh": "7417d3f55807719892f921372ff3dfcfe3a2360dccada25b3d4310a87cb29e29",
     "hol-light/zero_install.ml": "e48d4dfc575e7cefcc7f251159dfefc44dda236968fa7333767970c307ad136b",
     "hol-light/set_model_eq.ml": "844bcb26235b4a8d196ac4e8cabf0c8b1028de0ef4f712f7ccdb8b48276d9733",
@@ -348,6 +366,9 @@
     "hol-light/spine_model.ml": "913154ad2ffb6d4155d7572a601cf4d247ef82f283ece545f16fff73ec21b6de",
     "hol-light/verify_core.sh": "60aed2a06dab190b98ce116e8a4cb9f567a97ea0b228c92bb43a23ba6b25e82b",
     "hol-light/verify_inductive_models.sh": "2829f79dfb9cca9662583784cbe17a9786e6b5b6f15ea3e3746467f071824fe8",
-    "hol-light/verify_scan.sh": "a7ae7456b7cf89b0c802502ffeabc6c4885386bdce45608707816e6215f6bcfb"
+    "hol-light/verify_scan.sh": "a7ae7456b7cf89b0c802502ffeabc6c4885386bdce45608707816e6215f6bcfb",
+    "hol-light/level_compare.ml": "b01254afe5690edc8facefee575a91c051a9cbb4de29bd7488cf1f8948e9ed57",
+    "hol-light/level_compare_tests.ml": "02c4fbe1dd25a5136d7382a9d775a8d91fe80cc451aca9d7231445973c868f5f",
+    "hol-light/source_universes.ml": "d7e57dcae3d304e84240341f35bdfb40eb0d5e9324a474965ee609cc9dd62447"
   }
 }

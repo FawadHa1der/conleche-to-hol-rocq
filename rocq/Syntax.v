@@ -455,7 +455,7 @@ Fixpoint closeN (d k : nat) (e : Expr) : Expr :=
 Fixpoint looseBVarsBounded (k : nat) (e : Expr) : bool :=
   match e with
   | EBVar i => Nat.ltb i k
-  | EFVar _ ty => looseBVarsBounded k ty
+  | EFVar _ _ => true
   | ESort _ => true
   | EConst _ _ => true
   | EApp f a => looseBVarsBounded k f && looseBVarsBounded k a
