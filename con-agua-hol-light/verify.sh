@@ -190,10 +190,10 @@ fi
 # ---------------------------------------------------------------------------
 # 4. Audit, Compile, and Execute ConAgua HOL Light Verification & Tests
 # ---------------------------------------------------------------------------
-CACHE_DIR="/tmp/con_agua_build_cache"
-mkdir -p "$CACHE_DIR"
-BIN_OUT="$(mktemp /tmp/verify_con_agua.XXXXXX)"
-trap 'rm -f "$BIN_OUT" "$SCRIPT_DIR/con_agua.cmi" "$SCRIPT_DIR/con_agua.cmo" "$SCRIPT_DIR/tests.cmi" "$SCRIPT_DIR/tests.cmo"' EXIT
+BUILD_DIR="$(mktemp -d "${TMPDIR:-/tmp}/verify-con-agua.XXXXXX")"
+BIN_OUT="$BUILD_DIR/verify"
+trap 'rm -rf "$BUILD_DIR"' EXIT
+cp "$CON_LECHE_DIR/con_leche.ml" "$SCRIPT_DIR/con_agua.ml" "$SCRIPT_DIR/tests.ml" "$BUILD_DIR/"
 
 echo "1. Checking for forbidden axiom/cheat primitives (mk_thm / new_axiom)..."
 if grep -nE '\b(mk_thm|new_axiom)\b' "$SCRIPT_DIR/con_agua.ml" "$SCRIPT_DIR/tests.ml"; then
@@ -202,28 +202,25 @@ if grep -nE '\b(mk_thm|new_axiom)\b' "$SCRIPT_DIR/con_agua.ml" "$SCRIPT_DIR/test
 fi
 echo "   PASS: Zero mk_thm or new_axiom calls in con-agua-hol-light."
 
-echo "2. Compiling con_leche.ml (if needed), con_agua.ml, and tests.ml against HOL Light kernel..."
-if [ ! -f "$CACHE_DIR/con_leche.cmo" ] || [ ! -f "$CACHE_DIR/con_leche.cmi" ] || [ "$CON_LECHE_DIR/con_leche.ml" -nt "$CACHE_DIR/con_leche.cmo" ]; then
-  cp -f "$CON_LECHE_DIR/con_leche.ml" "$CACHE_DIR/con_leche.ml"
+echo "2. Compiling fresh con_leche.ml, con_agua.ml, and tests.ml against HOL Light kernel..."
   ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$ZARITH_DIR" -I "$HOLLIGHT_DIR" \
     -open Hol_loader -open Hol_fast \
     -pp "camlp5r -I $CAMLP5LIB pa_lexer.cmo pa_extend.cmo q_MLast.cmo -I $HOLLIGHT_DIR pa_j.cmo" \
-    -c "$CACHE_DIR/con_leche.ml"
-fi
+    -c "$BUILD_DIR/con_leche.ml"
 
-ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$ZARITH_DIR" -I "$HOLLIGHT_DIR" -I "$CACHE_DIR" \
+ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$ZARITH_DIR" -I "$HOLLIGHT_DIR" -I "$BUILD_DIR" \
   -open Hol_loader -open Hol_fast -open Con_leche \
   -pp "camlp5r -I $CAMLP5LIB pa_lexer.cmo pa_extend.cmo q_MLast.cmo -I $HOLLIGHT_DIR pa_j.cmo" \
-  -c "$SCRIPT_DIR/con_agua.ml"
+  -c "$BUILD_DIR/con_agua.ml"
 
-ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$ZARITH_DIR" -I "$HOLLIGHT_DIR" -I "$CACHE_DIR" -I "$SCRIPT_DIR" \
+ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$ZARITH_DIR" -I "$HOLLIGHT_DIR" -I "$BUILD_DIR" \
   -open Hol_loader -open Hol_fast -open Con_leche -open Con_agua \
   -pp "camlp5r -I $CAMLP5LIB pa_lexer.cmo pa_extend.cmo q_MLast.cmo -I $HOLLIGHT_DIR pa_j.cmo" \
-  -c "$SCRIPT_DIR/tests.ml"
+  -c "$BUILD_DIR/tests.ml"
 
-ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$ZARITH_DIR" -I "$HOLLIGHT_DIR" -I "$CACHE_DIR" -I "$SCRIPT_DIR" \
+ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$ZARITH_DIR" -I "$HOLLIGHT_DIR" -I "$BUILD_DIR" \
   unix.cma zarith.cma "$HOLLIGHT_DIR/bignum.cmo" "$HOLLIGHT_DIR/hol_loader.cmo" "$HOLLIGHT_DIR/hol_fast.cmo" \
-  "$CACHE_DIR/con_leche.cmo" "$SCRIPT_DIR/con_agua.cmo" "$SCRIPT_DIR/tests.cmo" \
+  "$BUILD_DIR/con_leche.cmo" "$BUILD_DIR/con_agua.cmo" "$BUILD_DIR/tests.cmo" \
   -o "$BIN_OUT"
 
 echo "3. Executing ConAgua HOL Light proof verification and executable test suite..."

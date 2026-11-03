@@ -2,6 +2,19 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROOFS_ONLY=false
+case "${1:-}" in
+  --proofs-only) PROOFS_ONLY=true ;;
+  "") ;;
+  *) echo "Usage: $0 [--proofs-only]" >&2; exit 64 ;;
+esac
+if [ "$#" -gt 1 ]; then
+  echo "Usage: $0 [--proofs-only]" >&2
+  exit 64
+fi
+
+echo "Module proof replay does not establish upstream fidelity."
+echo "Known open obligations are recorded in verification/STATUS.md."
 
 echo "=================================================================="
 echo "1/4: Auditing Repository for Unproved Obligations or Extra Axioms"
@@ -23,23 +36,30 @@ fi
 
 echo ""
 echo "=================================================================="
-echo "2/4: Verifying Rocq (Coq 9.3.0) Port & Executable Test Suite"
+echo "2/4: Checking Existing Rocq Modules & Executable Test Suite"
 echo "=================================================================="
 "$ROOT_DIR/rocq/verify.sh"
 
 echo ""
 echo "=================================================================="
-echo "3/4: Verifying HOL Light ConLeche Port & Executable Test Suite"
+echo "3/4: Checking HOL Light Modules, Replacement Foundations & Tests"
 echo "=================================================================="
 "$ROOT_DIR/hol-light/verify.sh"
 
 echo ""
 echo "=================================================================="
-echo "4/4: Verifying HOL Light ConAgua (x64 Assembly) Port & Test Suite"
+echo "4/4: Checking Existing ConAgua Abstract Machine & Tests"
 echo "=================================================================="
 "$ROOT_DIR/con-agua-hol-light/verify.sh"
 
 echo ""
 echo "=================================================================="
-echo "ALL ROCQ, HOL LIGHT CONLECHE & CONAGUA PROOFS AND TESTS VERIFIED"
+echo "ALL CURRENT MODULE PROOFS AND TESTS REPLAYED"
 echo "=================================================================="
+echo "Full upstream fidelity and end-to-end verification remain UNPROVED."
+if [ "$PROOFS_ONLY" = false ]; then
+  echo "FAIL: legacy HOL SetTheory is inconsistent; replacement is not connected."
+  echo "FAIL: parser/checker, Rocq foundation, and actual x64 refinement gaps remain."
+  echo "See verification/STATUS.md. Use --proofs-only for module replay only."
+  exit 2
+fi
