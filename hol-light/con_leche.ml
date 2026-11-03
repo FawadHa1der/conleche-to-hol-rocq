@@ -317,6 +317,18 @@ let LEVEL_SUBSTFN_ZERO_ONE = prove
   REPEAT GEN_TAC THEN REWRITE_TAC[LEVEL_SUBSTFN; LEVEL_SUBST_GO; LEVEL_SUBST_HEAD] THEN
   COND_CASES_TAC THEN REWRITE_TAC[LEVEL_EVAL]);;
 
+(* Every literal list universe is zero. The declaration may name its
+   sole parameter freely; the reading does not depend on that name. *)
+let LEVEL_SUBST_GO_NIL_VALUES = prove
+ (`!ks n. Level_subst_go ks [] n = LZero`,
+  LIST_INDUCT_TAC THEN REWRITE_TAC[LEVEL_SUBST_GO; LEVEL_SUBST_HEAD]);;
+let LEVEL_SUBSTFN_ZERO_SINGLE = prove
+ (`!ks phi. Level_substFn phi ks [LZero] = (\n:kname. 0)`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[FUN_EQ_THM] THEN GEN_TAC THEN
+  STRUCT_CASES_TAC(ISPEC `ks:kname list` list_CASES) THEN
+  REWRITE_TAC[LEVEL_SUBSTFN; LEVEL_SUBST_GO; LEVEL_SUBST_HEAD; LEVEL_SUBST_GO_NIL_VALUES] THEN
+  REPEAT COND_CASES_TAC THEN REWRITE_TAC[LEVEL_EVAL]);;
+
 let LEVEL_COMBINING = new_definition
   `Level_combining u v =
      if u = LZero then v
@@ -1087,9 +1099,9 @@ let strLit_wf = new_definition
      natLit_wf env /\
      ?ciNil ciCons ciChar ciOfNat ciStr.
        Env_find env listNilName = SOME ciNil /\
-       cv_lparams (toConstantVal ciNil) = [uParamName] /\
+       LENGTH (cv_lparams (toConstantVal ciNil)) = 1 /\
        Env_find env listConsName = SOME ciCons /\
-       cv_lparams (toConstantVal ciCons) = [uParamName] /\
+       LENGTH (cv_lparams (toConstantVal ciCons)) = 1 /\
        Env_find env charName = SOME ciChar /\
        cv_lparams (toConstantVal ciChar) = [] /\
        Env_find env charOfNatName = SOME ciOfNat /\
@@ -1160,27 +1172,27 @@ let DENOTES_CHARLIST_OF_WF = prove
    [MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
                     `phi:kname->num`; `rho:num->V`; `listNilName`; `[LZero]`; `ciNil:constant_info`]
               (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES)))) THEN
-    ASM_REWRITE_TAC[LENGTH];
+    ASM_REWRITE_TAC[LENGTH; GSYM ONE; LEVEL_SUBSTFN_ZERO_SINGLE];
     MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
                     `phi:kname->num`; `rho:num->V`; `charName`; `[]:klevel list`; `ciChar:constant_info`]
               (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES)))) THEN
-    ASM_REWRITE_TAC[LENGTH]];
+    ASM_REWRITE_TAC[LENGTH; GSYM ONE; LEVEL_SUBSTFN_ZERO_SINGLE]];
    MATCH_MP_TAC (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES)))) THEN CONJ_TAC THENL
    [MATCH_MP_TAC (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES)))) THEN CONJ_TAC THENL
     [MATCH_MP_TAC (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES)))) THEN CONJ_TAC THENL
      [MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
                       `phi:kname->num`; `rho:num->V`; `listConsName`; `[LZero]`; `ciCons:constant_info`]
                 (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES)))) THEN
-      ASM_REWRITE_TAC[LENGTH];
+      ASM_REWRITE_TAC[LENGTH; GSYM ONE; LEVEL_SUBSTFN_ZERO_SINGLE];
       MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
                       `phi:kname->num`; `rho:num->V`; `charName`; `[]:klevel list`; `ciChar:constant_info`]
                 (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES)))) THEN
-      ASM_REWRITE_TAC[LENGTH]];
+      ASM_REWRITE_TAC[LENGTH; GSYM ONE; LEVEL_SUBSTFN_ZERO_SINGLE]];
      MATCH_MP_TAC (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES)))) THEN CONJ_TAC THENL
      [MP_TAC (ISPECL [`S:st_ops`; `cval:kname->(kname->num)->V`; `env:kenv`;
                       `phi:kname->num`; `rho:num->V`; `charOfNatName`; `[]:klevel list`; `ciOfNat:constant_info`]
                 (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES)))) THEN
-      ASM_REWRITE_TAC[LENGTH];
+      ASM_REWRITE_TAC[LENGTH; GSYM ONE; LEVEL_SUBSTFN_ZERO_SINGLE];
       MATCH_MP_TAC (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 DENOTES_RULES)))))))) THEN
       MATCH_MP_TAC DENOTES_NATLIT_OF_WF THEN ASM_REWRITE_TAC[]]];
     FIRST_X_ASSUM MATCH_MP_TAC THEN REWRITE_TAC[strLit_wf] THEN ASM_MESON_TAC[]]]);;
@@ -3436,9 +3448,9 @@ let checkStrLitWf = new_definition
   `checkStrLitWf (env : kenv) <=>
      checkNatLitWf env /\
      is_some (Env_find env listNilName) /\
-     cv_lparams (toConstantVal (dest_some (Env_find env listNilName))) = [uParamName] /\
+     LENGTH (cv_lparams (toConstantVal (dest_some (Env_find env listNilName)))) = 1 /\
      is_some (Env_find env listConsName) /\
-     cv_lparams (toConstantVal (dest_some (Env_find env listConsName))) = [uParamName] /\
+     LENGTH (cv_lparams (toConstantVal (dest_some (Env_find env listConsName)))) = 1 /\
      is_some (Env_find env charName) /\
      cv_lparams (toConstantVal (dest_some (Env_find env charName))) = [] /\
      is_some (Env_find env charOfNatName) /\
