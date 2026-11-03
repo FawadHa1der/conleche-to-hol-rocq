@@ -22,7 +22,8 @@ From ConLeche Require Import CoreBridge Omega NatModel.
 
 From ConLeche Require Import EnvExtend NatInstall QuotInstall EqInstall ZeroInstall SyntaxEquality.
 
-Import ListNotations.
+From ConLeche Require Import EnvironmentGrowth GrowingModels.
+Import ListNotations EnvironmentGrowth.
 
 Section CoreMainTheorems.
 Context {V : Type} (C : P.Ops V) (M : P.Meta V) (H : P.Laws C).
@@ -31,11 +32,10 @@ Local Existing Instance ST.
 
 (** ** 3. Single-Step and Multi-Step Declaration Model Preservation *)
 
-Theorem checkDecl_preserves : forall (fuel : nat) (mode : CheckMode)
-    (env env' : Env) (d : Declaration),
-  EnvModel env ->
+Theorem checkDecl_growing : forall (fuel : nat) (mode : CheckMode)
+    (env env' : Env) (d : Declaration) (m : EnvModel env),
   checkDecl fuel mode env d = inr env' ->
-  EnvModel env'.
+  GrowingModel m env'.
 Proof.
   intros fuel mode env env' d m Hchk.
   unfold checkDecl in Hchk.
@@ -47,45 +47,45 @@ Proof.
     destruct (Env_find env (cv_name cv)) eqn:Hfresh; [discriminate |].
     destruct (checkClosedTypeAndVal fuel env (cv_type cv) val) eqn:Hok; [| discriminate].
     inversion Hchk; subst env'.
-    eapply (extend_EnvModel_checked fuel env m (CIDefn cv val hint) val Hres Hfresh Hok).
+    eapply (@GrowingModels.checked_growing V ST fuel env m (CIDefn cv val hint) val Hres Hfresh Hok).
     intros v Hv. simpl in Hv. inversion Hv. reflexivity.
   - (* DeclThm *)
     destruct (isReservedBasisName (cv_name cv)) eqn:Hres; [discriminate |].
     destruct (Env_find env (cv_name cv)) eqn:Hfresh; [discriminate |].
     destruct (checkClosedTypeAndVal fuel env (cv_type cv) val) eqn:Hok; [| discriminate].
     inversion Hchk; subst env'.
-    eapply (extend_EnvModel_checked fuel env m (CIThm cv) val Hres Hfresh Hok).
+    eapply (@GrowingModels.checked_growing V ST fuel env m (CIThm cv) val Hres Hfresh Hok).
     intros v Hv. discriminate.
   - (* DeclOpaque *)
     destruct (isReservedBasisName (cv_name cv)) eqn:Hres; [discriminate |].
     destruct (Env_find env (cv_name cv)) eqn:Hfresh; [discriminate |].
     destruct (checkClosedTypeAndVal fuel env (cv_type cv) val) eqn:Hok; [| discriminate].
     inversion Hchk; subst env'.
-    eapply (extend_EnvModel_checked fuel env m (CIAxiom cv) val Hres Hfresh Hok).
+    eapply (@GrowingModels.checked_growing V ST fuel env m (CIAxiom cv) val Hres Hfresh Hok).
     intros v Hv. discriminate.
   - (* BasisEq *)
     destruct (Env_find env eqName) eqn:Hfresh; [discriminate |].
     destruct (Env_find env eqReflName) eqn:Hrefl; [discriminate |].
     destruct (Env_find env eqRecName) eqn:Hrec; [discriminate |].
     inversion Hchk; subst env'.
-    exact (@EqInstall.recModel V C M H env m Hfresh Hrefl Hrec).
+    exact (@GrowingModels.eq_growing V C M H env m Hfresh Hrefl Hrec).
   - (* BasisNat *)
     destruct (Env_find env natName) eqn:Hfresh; [discriminate |].
     destruct (Env_find env natZeroName) eqn:HfreshZero; [discriminate |].
     destruct (Env_find env natSuccName) eqn:HfreshSucc; [discriminate |].
     destruct (Env_find env natRecName) eqn:HfreshRec; [discriminate |].
     inversion Hchk; subst env'.
-    exact (@NatInstall.recModel V C M H env m Hfresh HfreshZero HfreshSucc HfreshRec).
+    exact (@GrowingModels.nat_growing V C M H env m Hfresh HfreshZero HfreshSucc HfreshRec).
   - (* BasisEmpty *)
     destruct (Env_find env emptyName) eqn:Hfresh; [discriminate |].
     destruct (Env_find env emptyRecName) eqn:Hrec; [discriminate |].
     inversion Hchk; subst env'.
-    exact (@ZeroInstall.emptyModel V C M H env m Hfresh Hrec).
+    exact (@GrowingModels.empty_growing V C M H env m Hfresh Hrec).
   - (* BasisFalse *)
     destruct (Env_find env falseName) eqn:Hfresh; [discriminate |].
     destruct (Env_find env falseRecName) eqn:Hrec; [discriminate |].
     inversion Hchk; subst env'.
-    exact (@ZeroInstall.falseModel V C M H env m Hfresh Hrec).
+    exact (@GrowingModels.false_growing V C M H env m Hfresh Hrec).
   - (* BasisQuot *)
     destruct (Env_find env eqName) as [eqPin|] eqn:Hpin; [|discriminate].
     destruct (ci_eq_dec eqPin eqCI) as [->|]; [|discriminate].
@@ -95,7 +95,7 @@ Proof.
     destruct (Env_find env quotIndName) eqn:Hind; [discriminate |].
     destruct (Env_find env quotSoundName) eqn:Hsound; [discriminate |].
     inversion Hchk; subst env'.
-    exact (@QuotInstall.soundModel V C M H env m Hpin Hfresh Hmk Hlift Hind Hsound).
+    exact (@GrowingModels.quot_growing V C M H env m Hpin Hfresh Hmk Hlift Hind Hsound).
   - (* DeclInd *)
     destruct block as [| ci1 [| ci2 [| ci3 [| ci4 rest_b]]]]; try discriminate.
     + (* [CIInd cv caps] *)
@@ -104,7 +104,7 @@ Proof.
       destruct (Env_find env (cv_name cv)) eqn:Hfresh; [discriminate |].
       destruct (checkSortTele defaultFuel env (cv_type cv)) eqn:Hsort; [| discriminate].
       inversion Hchk; subst env'.
-      exact (extend_EnvModel_sortTele defaultFuel env m (CIInd cv caps) Hres Hfresh Hsort eq_refl).
+      exact (@GrowingModels.sort_growing V ST defaultFuel env m (CIInd cv caps) Hres Hfresh Hsort eq_refl).
     + (* [CIInd cv caps; CIRec rcv majorIdx rulePrefix (rl :: rules)] *)
       destruct ci1 as [| | | cv caps | |]; try discriminate.
       destruct ci2 as [| | | | | rcv majorIdx rulePrefix [| rl rules]]; try discriminate.
@@ -117,8 +117,9 @@ Proof.
       destruct (checkClosedTypeAndVal fuel env1 (cv_type rcv) (rr_rhs rl)) eqn:Hok2;
         [| discriminate].
       inversion Hchk; subst env'.
-      pose proof (extend_EnvModel_sortTele defaultFuel env m (CIInd cv caps) Hres1 Hfresh1 Hsort1 eq_refl) as m1.
-      eapply (extend_EnvModel_checked fuel env1 m1
+      pose (m1 := extend_EnvModel_sortTele defaultFuel env m (CIInd cv caps) Hres1 Hfresh1 Hsort1 eq_refl).
+      eapply (@growing_chain V ST env m env1 m1 _); [apply GrowingModels.sort_growth|].
+      eapply (@GrowingModels.checked_growing V ST fuel env1 m1
                 (CIRec rcv majorIdx rulePrefix (rl :: rules)) (rr_rhs rl)
                 Hres2 Hfresh2 Hok2).
       intros v Hv. discriminate.
@@ -139,9 +140,11 @@ Proof.
       destruct (checkClosedTypeAndVal fuel env2 (cv_type rcv) (rr_rhs rl)) eqn:Hok3;
         [| discriminate].
       inversion Hchk; subst env'.
-      pose proof (extend_EnvModel_sortTele defaultFuel env m (CIInd cv caps) Hres1 Hfresh1 Hsort1 eq_refl) as m1.
-      pose proof (extend_EnvModel_sortTele defaultFuel env1 m1 (CICtor ccv numParams numFields) Hres2 Hfresh2 Hsort2 eq_refl) as m2.
-      eapply (extend_EnvModel_checked fuel env2 m2
+      pose (m1 := extend_EnvModel_sortTele defaultFuel env m (CIInd cv caps) Hres1 Hfresh1 Hsort1 eq_refl).
+      pose (m2 := extend_EnvModel_sortTele defaultFuel env1 m1 (CICtor ccv numParams numFields) Hres2 Hfresh2 Hsort2 eq_refl).
+      eapply (@growing_chain V ST env m env1 m1 _); [apply GrowingModels.sort_growth|].
+      eapply (@growing_chain V ST env1 m1 env2 m2 _); [apply GrowingModels.sort_growth|].
+      eapply (@GrowingModels.checked_growing V ST fuel env2 m2
                 (CIRec rcv majorIdx rulePrefix (rl :: rules)) (rr_rhs rl)
                 Hres3 Hfresh3 Hok3).
       intros v Hv. discriminate.
@@ -154,21 +157,38 @@ Proof.
        destruct (Env_find env (cv_name cv)) eqn:Hfresh; [discriminate |];
        destruct (checkSortTele defaultFuel env (cv_type cv)) eqn:Hsort; [| discriminate];
        inversion Hchk; subst env';
-       exact (extend_EnvModel_sortTele defaultFuel env m (CIAxiom cv) Hres Hfresh Hsort eq_refl)).
+       exact (@GrowingModels.sort_growing V ST defaultFuel env m (CIAxiom cv) Hres Hfresh Hsort eq_refl)).
 Defined.
 
-Theorem checkDeclsPure_go_preserves : forall (fuel : nat) (mode : CheckMode)
-    (ds : list Declaration) (env envFinal : Env),
-  EnvModel env ->
+Definition checkDecl_preserves (fuel : nat) (mode : CheckMode)
+    (env env' : Env) (d : Declaration) (m : EnvModel env)
+    (h : checkDecl fuel mode env d = inr env') : EnvModel env' :=
+  projT1 (checkDecl_growing fuel mode env env' d m h).
+Theorem checkDecl_preserves_growth : forall fuel mode env env' d m h,
+  Grows env (em_cval m) env' (em_cval (checkDecl_preserves fuel mode env env' d m h)).
+Proof. intros; exact (projT2 (checkDecl_growing fuel mode env env' d m h)). Qed.
+
+Theorem checkDeclsPure_go_growing : forall (fuel : nat) (mode : CheckMode)
+    (ds : list Declaration) (env envFinal : Env) (m : EnvModel env),
   checkDeclsPure_go fuel mode env ds = inr envFinal ->
-  EnvModel envFinal.
+  GrowingModel m envFinal.
 Proof.
   intros fuel mode ds.
-  induction ds as [| d rest IH]; intros env envFinal m Hgo; simpl in Hgo.
-  - inversion Hgo; subst. exact m.
-  - destruct (checkDecl fuel mode env d) as [err | env'] eqn:Hstep; [discriminate |].
-    exact (IH env' envFinal (checkDecl_preserves fuel mode env env' d m Hstep) Hgo).
+  induction ds as [|d rest IH]; intros env envFinal m Hgo; simpl in Hgo.
+  - inversion Hgo; subst; apply growing_refl.
+  - destruct (checkDecl fuel mode env d) as [err|env'] eqn:Hstep; [discriminate|].
+    destruct (checkDecl_growing fuel mode env env' d m Hstep) as [m' hg].
+    destruct (IH env' envFinal m' Hgo) as [mf hrest].
+    exists mf; exact (grows_trans hg hrest).
 Defined.
+Definition checkDeclsPure_go_preserves (fuel : nat) (mode : CheckMode)
+    (ds : list Declaration) (env envFinal : Env) (m : EnvModel env)
+    (h : checkDeclsPure_go fuel mode env ds = inr envFinal) : EnvModel envFinal :=
+  projT1 (checkDeclsPure_go_growing fuel mode ds env envFinal m h).
+Theorem checkDeclsPure_go_preserves_growth : forall fuel mode ds env envFinal m h,
+  Grows env (em_cval m) envFinal
+    (em_cval (checkDeclsPure_go_preserves fuel mode ds env envFinal m h)).
+Proof. intros; exact (projT2 (checkDeclsPure_go_growing fuel mode ds env envFinal m h)). Qed.
 
 Theorem checkDeclsPure_sound : forall (mode : CheckMode) (pins : NatOpPinSet)
     (ds : list Declaration) (env : Env),
