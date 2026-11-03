@@ -87,14 +87,15 @@
     "rocq": {
       "command": "./rocq/verify.sh",
       "exit_code": 0,
-      "log": "logs/rocq-iota-declaration-growth-final.log",
-      "scope": "Fresh full replay: all16 basis, source iota/preparation, conservative actual checker model growth, Nat execution, actual indexed constructor carriers, flat positivity accessibility, full record frontend; coqchk no axioms or unsafe features. Additional final-environment Nat execution bridge independently audited separately."
+      "log": "logs/rocq-source-core-knot.log",
+      "scope": "Fresh full replay including complete executable source core knot, native reduction, both inference grades, definitional equality, actual flat field accessibility/readings, prior basis/model/frontend modules; coqchk no axioms or unsafe features. Full source-core semantics and frontend replacement remain open."
     },
     "hol": {
       "command": "HOLLIGHT_DIR=/usr/share/hol-light ./hol-light/verify.sh",
       "exit_code": 0,
-      "log": "logs/complete-basis-hol.log",
-      "scope": "342 closed foundation and73 interface lemmas, all16 built-in constants installed and modeled in both declaration paths, exact Eq pin prerequisites, complete byte-record False bridge,26 scanner regressions; actual iota connection remains open"
+      "checkpoint": "3fbe372",
+      "log": "logs/nat-plain-rule-hol.log",
+      "scope": "Full replay with graded contexts, exact Nat iota, persistent PlainRule contracts and fresh-declaration transfer; all16 basis and full byte frontend still pass. The source-style graded checker connection remains open."
     },
     "aggregate": {
       "status": "interrupted in x64 phase by concurrent in-place runner edit after first four phases passed; requires fixed-snapshot rerun",
@@ -118,9 +119,9 @@
     "x64_scalar": {
       "command": "./verification/x64/verify_components.sh",
       "exit_code": 0,
-      "checkpoint": "0978ce7",
+      "checkpoint": "0a438a8",
       "log": "logs/x64-isolated-components.log",
-      "scope": "36-module checkpoint, structural compileE proof for nested arithmetic/comparisons, ownership and frames; later work may extend log. Full compiler/checker verdict refinement remains open."
+      "scope": "40-module checkpoint: nested scalar compileE, owned-memory preservation, source heap and byte/word/packed read refinement. Full compiler/checker verdict refinement remains open; later work may extend log."
     }
   },
   "latest_source_sha256": {
@@ -197,7 +198,7 @@
     "rocq/LevelCompare.v": "a00c4b2145b1cb15600c5dae2b8cf30c792b64f8187ab1ae499c6b0d9e260a5f",
     "rocq/LevelCompareTests.v": "674d25b1a18086627ffe23adcbbea7e12c8c315c002e238dd695ea338f0ca788",
     "rocq/BlockParts.v": "4e4896a8375e8010e32aed88855a9b0b130470b0b00ec8431efc6df31e943bae",
-    "rocq/BlockInstall.v": "1e1bfbacf86577c3e7d7c9e348b0dbb5649e993d47b6b1dd0193c0f78b76150b",
+    "rocq/BlockInstall.v": "3b656314c908d5492b8109e8782c63b3e02b63dff80daf8543539d896cf2b021",
     "rocq/BlockPositivity.v": "620907afe9fa2ebb8a967c5ca13f3baf34213e3c36a54fea2dd7eddf87a18d4c",
     "rocq/BlockRecursor.v": "960570e6a9881f3cff580514e3523be6c1ff1ad3a9fe4e0d3cea649839a32e89",
     "rocq/BlockRecCheck.v": "160449013980d15c6a46f7dee2145ffd34da72e52b5308ff4c1f4b7827dd72dc",
@@ -209,6 +210,14 @@
     "rocq/IotaExecution.v": "4d7dc3e54d7ddc61c0ed57aa50734ab372b8d493624663cd9aa369cd69ec2c6c",
     "rocq/IotaRunFacts.v": "e987c2f4133a004d438c4b343e6d4c2d1da23a54e8aecb5b815527fadf925f59",
     "rocq/MajorPreparation.v": "fb82cb68b85c21fe3a4ec9b43542bcef8217cdf0758e73a8d8765c8443dca86a",
+    "rocq/CoreNative.v": "8e4ba5d570a25da2f6728da6543baac7a23be30a2a726c3e744a76ebbcdcbc6f",
+    "rocq/CoreReduction.v": "c872809678266c9b452afe47cc942e13f5fa897f4a6399455d044086dc26c542",
+    "rocq/ListInstantiation.v": "1b226085c9b9c2e5c94fdbf0d1acc65b1efe25141322fa292e7e9007fa91a18d",
+    "rocq/CoreInference.v": "f17469eca9ed1f468d489c3c2e86896403d2df298bc055d20b9eb264628ae075",
+    "rocq/PropRead.v": "e4d1008ceada6b4d3bb998d3983e2315ddad3824a3251154cb93f25ab97373b5",
+    "rocq/CoreCertificates.v": "d676a00f9db3b21784d72ae27ab1dea244842a6e15bd7c69eede4814bea6063e",
+    "rocq/CoreDefEq.v": "72abe9921a2f94de353a7c98fa11418870629dcce01bf9e2cff980a45a4ad71f",
+    "rocq/CoreKnot.v": "c5fb13319e28110215e5fd0489d4927f0c449f5285871f41762e96ed077adf1f",
     "rocq/Denotes.v": "acfa1da90d9fbf5efd46768a7db553d1a21d01ec607cce7622708c239b08d4c1",
     "rocq/Semantics.v": "7114fc7b3549d1bf61b674d954fc54013ac3359c5b7eafd4f4ae4a95c418cd5a",
     "rocq/SpineModel.v": "f2e5658cfa40d5cc77e4b7fc379ec63b07f92355b9d29c44b5487aa879e8e81b",
@@ -222,9 +231,16 @@
     "rocq/IndexedCtor.v": "0ee9ec899a4e6bc8f474ecfe95257a3875063be2e5456aec31e1c05a11570dba",
     "rocq/IndexedCtorAccess.v": "1c7a2493dc7f97edc58e0246a2755d396d8c531d77cac19fd01ca506d9e9eb88",
     "rocq/HoleAcc.v": "2bbb7b0d47bc4bd03af58eb3897b7d12a779489e320905e271fb677f91643100",
+    "rocq/TeleAcc.v": "528bc166b67dd17c0fa6758a911a7b16ecdb74fc4cdfc1ccfcf531ad9c27d22b",
+    "rocq/HoleFrame.v": "211b951e2d7a1f78bf10b68d66967151f39480cc5e32489ce14be0ce3908a531",
+    "rocq/HoleFitAcc.v": "3ffd0a85499e9179816f11e02ab40bda5ae531a90c5d87bad30066451a67b6d2",
     "rocq/FlatPosDeriv.v": "43da249abb503055ef5d25e39f9bd6dee0882aef72409fdbd25ef4b24e3fccdc",
     "rocq/FlatPosMono.v": "40778d46b38141bab7672b6f30032fa16bf6fe64dbe0cf3f7e43e6c1f991ff4d",
     "rocq/FlatPosAcc.v": "120d36070fbe6d0f8d389d27ff0e89c460854923958e93cea73ed1c352030efc",
+    "rocq/BoundInvariant.v": "fe71e56b94fceff413894b2b72b9d531747bf9bccca5cea08d637a422cdfcbb9",
+    "rocq/FieldWalkFacts.v": "a459c658dedc6641c62d199b2ffa985d46c70f1f763f1c2422f9bfcc3c4843ea",
+    "rocq/FlatTeleAcc.v": "17175191fdc1b47d74bc29f142704373372c890cedd537750d3bbcdf49a2ac8f",
+    "rocq/FlatReading.v": "b2789d4d8025cb1f810d6501a319be9c16d85d76ab1455723d696445f2027e94",
     "rocq/Frontend.v": "c2bb1ac07d9ee78b0568aafe826892fa1c4ed9c045828b9b0c58f96c22c4d06d",
     "rocq/ScanTypes.v": "3e0780b029b04c303c96d4fe2c39ef576a32e22d8cd8227451f50ab06b530874",
     "rocq/Scan.v": "fa47203ea0e14829b7d15e473b0ebf40523d6149065b1fc4bdc2e10c75c803ff",
@@ -249,8 +265,8 @@
     "rocq/CoreMainTheorem.v": "721fdbc20154d4d62134cf132a6fabdf267aecc634f65b9ceee87b39405ccd83",
     "rocq/ExportCapstone.v": "74f5e046c088aa1682dafbfcda949b8f1a074f1077795b7ea25785dcdcf2831d",
     "rocq/Tests.v": "59e49f4583513eea9ab5d396db7366f3104e5c1380168229dbec26cf493e883a",
-    "rocq/verify.sh": "d91c1b41910fcc77405ec26a446277a581c4701614c3c758693ecfec6b998aec",
-    "rocq/_CoqProject": "b0d249b32582d15eed9599054a6227262f4c1840179684e366bd26d7100c290a"
+    "rocq/verify.sh": "d1987d2ad4aa25491b0b03790b706ba9f76782e28349d68479784df5c8c16834",
+    "rocq/_CoqProject": "e46a75e5c50955f045a5a8878e2d2901cc550cad93e5aec8841a1d3c1bc3cfd8"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",

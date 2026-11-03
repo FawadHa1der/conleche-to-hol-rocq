@@ -18,7 +18,8 @@ Inductive ErrorSite := DuplicateName | ReservedName | DuplicateLevels | LooseVar
   | NonValidOccurrence | NegativeOccurrence | PositivityFuel | MissingContainer
   | ContainerLevels | ContainerParameters | ContainerSort | ContainerIndex
   | DependentRecursiveField | ActiveContainer | ContainerLocalVariable | ContainerArity
-  | MissingHole | UniformOccurrence.
+  | MissingHole | UniformOccurrence
+  | CoreReductionUnsupported | NativeNatUnsupported | CoreWhnfLoopFuel.
 Record BlockError := mkBlockError { errorKind : ErrorKind; errorSite : ErrorSite }.
 Definition Result A := (BlockError + A)%type.
 Definition ret {A} (a : A) : Result A := inr a.

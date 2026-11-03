@@ -85,6 +85,14 @@ coqc -R . ConLeche CoreLiterals.v
 coqc -R . ConLeche IotaExecution.v
 coqc -R . ConLeche IotaRunFacts.v
 coqc -R . ConLeche MajorPreparation.v
+coqc -R . ConLeche CoreNative.v
+coqc -R . ConLeche CoreReduction.v
+coqc -R . ConLeche ListInstantiation.v
+coqc -R . ConLeche CoreInference.v
+coqc -R . ConLeche PropRead.v
+coqc -R . ConLeche CoreCertificates.v
+coqc -R . ConLeche CoreDefEq.v
+coqc -R . ConLeche CoreKnot.v
 coqc -R . ConLeche Denotes.v
 coqc -R . ConLeche Semantics.v
 coqc -R . ConLeche SpineModel.v
@@ -98,9 +106,16 @@ coqc -R . ConLeche TupleTower.v
 coqc -R . ConLeche IndexedCtor.v
 coqc -R . ConLeche IndexedCtorAccess.v
 coqc -R . ConLeche HoleAcc.v
+coqc -R . ConLeche TeleAcc.v
+coqc -R . ConLeche HoleFrame.v
+coqc -R . ConLeche HoleFitAcc.v
 coqc -R . ConLeche FlatPosDeriv.v
 coqc -R . ConLeche FlatPosMono.v
 coqc -R . ConLeche FlatPosAcc.v
+coqc -R . ConLeche BoundInvariant.v
+coqc -R . ConLeche FieldWalkFacts.v
+coqc -R . ConLeche FlatTeleAcc.v
+coqc -R . ConLeche FlatReading.v
 coqc -R . ConLeche Frontend.v
 coqc -R . ConLeche ScanTypes.v
 coqc -R . ConLeche Scan.v
@@ -131,6 +146,7 @@ coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotie
   ConLeche.Tuple ConLeche.Sigma ConLeche.TaggedSum ConLeche.GraphRec ConLeche.LevelCompareTests ConLeche.BlockPositivity ConLeche.BlockTail \
   ConLeche.AccessNested ConLeche.AccessGroups ConLeche.AccessParamGroup \
   ConLeche.BlockRecursorFacts ConLeche.FlatPosMono ConLeche.PlainRule ConLeche.IndexedCtorAccess ConLeche.HoleAcc \
+  ConLeche.CoreKnot ConLeche.HoleFitAcc ConLeche.BoundInvariant ConLeche.FlatTeleAcc ConLeche.FlatReading \
   ConLeche.NatAfterDeclarations ConLeche.NatIotaExecution ConLeche.IotaRunFacts ConLeche.FlatPosAcc \
   ConLeche.BuiltinInterpretation ConLeche.OpenTyping ConLeche.NatIota ConLeche.NatInstall ConLeche.QuotInstall ConLeche.EqInstall ConLeche.ZeroInstall ConLeche.BasisTests ConLeche.ScanTests ConLeche.ExportCapstone ConLeche.CoreMainTheorem ConLeche.Tests
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
