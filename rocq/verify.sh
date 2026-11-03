@@ -54,6 +54,7 @@ echo "Compiling Rocq (Coq) port of ConLeche and executable test suite..."
 coqc -R . ConLeche Primitive.v
 coqc -R . ConLeche SetTheory.v
 coqc -R . ConLeche CoreBridge.v
+coqc -R . ConLeche ProjectionPoint.v
 coqc -R . ConLeche Family.v
 coqc -R . ConLeche Tuple.v
 coqc -R . ConLeche Sigma.v
@@ -118,6 +119,9 @@ coqc -R . ConLeche SourceDefEq.v
 coqc -R . ConLeche SourceLambda.v
 coqc -R . ConLeche SourceQuick.v
 coqc -R . ConLeche SourcePropExecution.v
+coqc -R . ConLeche SourceBinder.v
+coqc -R . ConLeche SourceEta.v
+coqc -R . ConLeche SourceProjection.v
 coqc -R . ConLeche HoleMono.v
 coqc -R . ConLeche TupleTower.v
 coqc -R . ConLeche IndexedCtor.v
@@ -168,6 +172,12 @@ coqc -R . ConLeche Scan.v
 coqc -R . ConLeche ExportC.v
 coqc -R . ConLeche ScanTests.v
 coqc -R . ConLeche EnvExtend.v
+coqc -R . ConLeche InductiveValueTransfer.v
+coqc -R . ConLeche ResolvedReading.v
+coqc -R . ConLeche CurriedValueTransfer.v
+coqc -R . ConLeche ResolvedBlockValues.v
+coqc -R . ConLeche FormerEnvInstall.v
+coqc -R . ConLeche ConstructorEnvInstall.v
 coqc -R . ConLeche EnvironmentGrowth.v
 coqc -R . ConLeche NatInstall.v
 coqc -R . ConLeche KernelMonotone.v
@@ -198,7 +208,7 @@ coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotie
   ConLeche.BlockRecursorFacts ConLeche.FlatPosMono ConLeche.PlainRule ConLeche.IndexedCtorAccess ConLeche.HoleAcc \
   ConLeche.IOSubstitution ConLeche.FlatBlockValues \
   ConLeche.LiteralSound ConLeche.CoreRigid ConLeche.IOGrade ConLeche.CtorDataExtraction \
-  ConLeche.SourceDefEq ConLeche.SourceLambda ConLeche.SourceQuick ConLeche.SourcePropExecution ConLeche.SourceConstants ConLeche.SourcePropPoint ConLeche.CurriedConstructorInstall ConLeche.CurriedFormerInstall ConLeche.SourceFull ConLeche.SourceIOPi ConLeche.FlatConstructorInstall ConLeche.SourceIO ConLeche.FlatBlockTyping ConLeche.SourceFrame ConLeche.SourceContext ConLeche.DeclaredCrestReading ConLeche.ConstructorTypeReading ConLeche.CoreKnot ConLeche.HoleFitAcc ConLeche.BoundInvariant ConLeche.FlatTeleAcc ConLeche.FlatReading \
+  ConLeche.SourceProjection ConLeche.ProjectionPoint ConLeche.SourceEta ConLeche.FormerEnvInstall ConLeche.ConstructorEnvInstall ConLeche.ResolvedBlockValues ConLeche.SourceDefEq ConLeche.SourceLambda ConLeche.SourceQuick ConLeche.SourcePropExecution ConLeche.SourceConstants ConLeche.SourcePropPoint ConLeche.CurriedConstructorInstall ConLeche.CurriedFormerInstall ConLeche.SourceFull ConLeche.SourceIOPi ConLeche.FlatConstructorInstall ConLeche.SourceIO ConLeche.FlatBlockTyping ConLeche.SourceFrame ConLeche.SourceContext ConLeche.DeclaredCrestReading ConLeche.ConstructorTypeReading ConLeche.CoreKnot ConLeche.HoleFitAcc ConLeche.BoundInvariant ConLeche.FlatTeleAcc ConLeche.FlatReading \
   ConLeche.QuotAfterDeclarations ConLeche.QuotIotaExecution ConLeche.FieldInvariants ConLeche.CtorWalkFacts ConLeche.CtorReturn ConLeche.NormalTeleAcc \
   ConLeche.NatAfterDeclarations ConLeche.NatIotaExecution ConLeche.IotaRunFacts ConLeche.FlatPosAcc \
   ConLeche.BuiltinInterpretation ConLeche.OpenTyping ConLeche.NatIota ConLeche.NatInstall ConLeche.QuotInstall ConLeche.EqInstall ConLeche.ZeroInstall ConLeche.BasisTests ConLeche.ScanTests ConLeche.ExportCapstone ConLeche.CoreMainTheorem ConLeche.Tests
