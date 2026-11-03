@@ -4,7 +4,7 @@
     Error payloads identify the failed source guard; display strings are left
     to the frontend. Positivity and generated recursors are separate stages. *)
 From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat.
-From ConLeche Require Import Syntax LevelCompare BlockParts.
+From ConLeche Require Import Syntax LevelCompare BlockParts CoreLiteralGuards.
 Import ListNotations.
 Unset Implicit Arguments.
 Module BlockInstallation.
@@ -91,6 +91,11 @@ Fixpoint openPisAtFvars n e i : option (list Expr * Expr) :=
   | S n,EForall dom body => option_map (fun q => (EFVar i dom :: fst q,snd q))
       (openPisAtFvars n (instantiate1 body (EFVar i dom) 0) (S i))
   | _,_ => None end.
+(** Source unresolvedConstsErrorL: an unsupported string literal declines
+    before the sorryAx/unknown-constant distinction. *)
+Definition unresolvedConstsKind env e :=
+  if (negb (CoreLiteralGuards.strLitSupported env) && CoreLiteralGuards.hasStrLit e) ||
+    B.mentionsAnyConst [sorryAxName] e then Unsupported else Invalid.
 Definition checkConstantVal ops env cv : Result unit :=
   guard (negb (isSome (Env_find env (cv_name cv)))) Invalid DuplicateName ;;
   guard (negb (Name_mem (cv_name cv) reservedBasisNames)) Invalid ReservedName ;;
@@ -99,7 +104,7 @@ Definition checkConstantVal ops env cv : Result unit :=
   guard (negb (hasFvar (cv_type cv))) Invalid FreeVariable ;;
   guard (allLevelParamsDefined (cv_lparams cv) (cv_type cv)) Invalid UndeclaredLevel ;;
   guard (constsResolve env (cv_type cv))
-    (if B.mentionsAnyConst [sorryAxName] (cv_type cv) then Unsupported else Invalid) UnresolvedConstant ;;
+    (unresolvedConstsKind env (cv_type cv)) UnresolvedConstant ;;
   st <- opInfer ops env 0 (cv_type cv) ;;
   opEnsureSort ops env 0 st ;; ret tt.
 Fixpoint whnfTelescope ops env i n e : Result (list Expr * Level) :=
@@ -309,6 +314,16 @@ Proof.
 Qed.
 End BlockInstallation.
 Print Assumptions BlockInstallation.checkConstantVal_inv.
+Example string_before_support_declines : forall ops,
+  BlockInstallation.checkConstantVal ops Env_empty
+    (mkConstantVal (NStr NAnon [120]) [] (ELit (LitStr [65]))) =
+  BlockInstallation.fail BlockInstallation.Unsupported BlockInstallation.UnresolvedConstant.
+Proof. reflexivity. Qed.
+Example ordinary_unknown_constant_rejects : forall ops,
+  BlockInstallation.checkConstantVal ops Env_empty
+    (mkConstantVal (NStr NAnon [120]) [] (EConst (NStr NAnon [121]) [])) =
+  BlockInstallation.fail BlockInstallation.Invalid BlockInstallation.UnresolvedConstant.
+Proof. reflexivity. Qed.
 Print Assumptions BlockInstallation.checkBlockTele_shape.
 Print Assumptions BlockInstallation.checkSumCtors_stored.
 

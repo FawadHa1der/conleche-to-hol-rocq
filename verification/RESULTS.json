@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-03T20:42:33.729269+00:00",
+  "recorded_utc": "2026-11-03T20:49:38.189607+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -85,10 +85,10 @@
   },
   "latest_checks": {
     "rocq": {
-      "command": "./rocq/verify.sh",
+      "command": "ROCQ_KEEP_BUILD=1 ./rocq/verify.sh",
       "exit_code": 0,
-      "log": "logs/rocq-source-knot-and-indexed-recursion.log",
-      "scope": "Fresh177-module coqc/coqchk replay: mutual actual source knot soundness for all6 slots, eager/IO lanes and actual CheckerOps declaration bridge, conditional on explicit installed primitive/fast-proof/structure/table laws. Indexed union decoding, Fit monotonicity and graph recursor internally constructed for positive payloads or Prop results; source call/RHS/motive obligations and Prop-to-Type case remain."
+      "log": "logs/rocq-source-values-and-string-decline.log",
+      "scope": "Fresh182-module coqc/coqchk replay: exact source definition/theorem/opaque value stages construct EnvModels, growth and stored readings from actual source services. Shared literal signature guards fix positive decline for unresolved strings before support declarations. Direct recursive-call membership now derived from retained fields and source typing. Full environment primitive laws, nested recursors and verdict chain remain open."
     },
     "hol": {
       "command": "HOLLIGHT_DIR=/usr/share/hol-light ./hol-light/verify.sh",
@@ -286,7 +286,7 @@
     "rocq/LevelCompare.v": "a00c4b2145b1cb15600c5dae2b8cf30c792b64f8187ab1ae499c6b0d9e260a5f",
     "rocq/LevelCompareTests.v": "674d25b1a18086627ffe23adcbbea7e12c8c315c002e238dd695ea338f0ca788",
     "rocq/BlockParts.v": "4e4896a8375e8010e32aed88855a9b0b130470b0b00ec8431efc6df31e943bae",
-    "rocq/BlockInstall.v": "3b656314c908d5492b8109e8782c63b3e02b63dff80daf8543539d896cf2b021",
+    "rocq/BlockInstall.v": "bc116c60d0d60ca79248da81c526d079592dc7b93b771ba5a984be9e6d720ecc",
     "rocq/BlockPositivity.v": "620907afe9fa2ebb8a967c5ca13f3baf34213e3c36a54fea2dd7eddf87a18d4c",
     "rocq/BlockRecursor.v": "960570e6a9881f3cff580514e3523be6c1ff1ad3a9fe4e0d3cea649839a32e89",
     "rocq/BlockRecCheck.v": "160449013980d15c6a46f7dee2145ffd34da72e52b5308ff4c1f4b7827dd72dc",
@@ -294,7 +294,7 @@
     "rocq/BlockRecursorFacts.v": "8ee5de113644cf390a6b3f67c2329167a407df130b523f311bc499397e83f4b9",
     "rocq/OpenSyntaxFacts.v": "35606df94ba423d56f6d59e07b50f51ce18e97b40b7f4eb4a475efa051ce9af3",
     "rocq/BasisSyntax.v": "f64cabd5361e852f89110fe4b4da0eaaf5859d7d2d560e54866ed8ccb966de29",
-    "rocq/CoreLiterals.v": "bcb0df5ff80986b664e4703222c178d34cabdf7ca52b018c5be2647d8e537351",
+    "rocq/CoreLiterals.v": "cc13da791207848bcea86eba9edf9a900424a35ae60dfb3efbe347ec56db0508",
     "rocq/IotaExecution.v": "4d7dc3e54d7ddc61c0ed57aa50734ab372b8d493624663cd9aa369cd69ec2c6c",
     "rocq/IotaRunFacts.v": "e987c2f4133a004d438c4b343e6d4c2d1da23a54e8aecb5b815527fadf925f59",
     "rocq/MajorPreparation.v": "fb82cb68b85c21fe3a4ec9b43542bcef8217cdf0758e73a8d8765c8443dca86a",
@@ -362,8 +362,8 @@
     "rocq/CoreMainTheorem.v": "721fdbc20154d4d62134cf132a6fabdf267aecc634f65b9ceee87b39405ccd83",
     "rocq/ExportCapstone.v": "74f5e046c088aa1682dafbfcda949b8f1a074f1077795b7ea25785dcdcf2831d",
     "rocq/Tests.v": "70a84eaade707b5baba3882fee0f41e512061730ff92881737518ebd678d9e80",
-    "rocq/verify.sh": "f60c8763a9ecad4eb2342fda5adda09aae5c69c9c1e506e3ca07a7538a9736a6",
-    "rocq/_CoqProject": "9ea64a9da4bcab24800b38a0fba0818a300af33f5c0862ec612d53f7bf3a2576",
+    "rocq/verify.sh": "7827fea18a379265028866fc05107d77e6e304afdc922c2597ffd96c741cdfdd",
+    "rocq/_CoqProject": "29dfd23488edce8e0512c1391a0e128b462c6bde4be24ad7fe3cb5f1f7dc190c",
     "rocq/CoreRigid.v": "3306054a184136c1e3cbf2a34e846d8bfa34300158eed15a2607404ce2f863ca",
     "rocq/IOGrade.v": "4552b6ffcc15b45701a4614ec4f342f94c6c4ff7d9d25d0c6145b21795d9acc3",
     "rocq/IOSubstitution.v": "6bbfd72f96670da5eb9ee5c1c4b62f25fca11212830a364e4c5d993254fd130b",
@@ -442,7 +442,12 @@
     "rocq/UnionRec.v": "862fb2bfb6a33c272adad4295e21403833c00698d62484fa8f8025bc09b6dbc0",
     "rocq/ConstructorDecoding.v": "d4ecb623c1027ee7e9a5d7eb9fc9b61af41206a3dcbce24d71b89f7e68078d15",
     "rocq/IndexedFitMono.v": "8dce23cc43a1512a4aea846982807590037457d5b3dfc87a3bff496131931aeb",
-    "rocq/IndexedGraphRec.v": "f806acc25f70c0e790b0c4e3e8b6c8dc52999952ccc1da80066713dece9c01aa"
+    "rocq/IndexedGraphRec.v": "f806acc25f70c0e790b0c4e3e8b6c8dc52999952ccc1da80066713dece9c01aa",
+    "rocq/CoreLiteralGuards.v": "a8af2c6993ca4646169ca3c4820bd80f404b1d10a42fcbe2d42cfee0de173624",
+    "rocq/SourceValues.v": "49d297e3810a810a0cb741445c6a8646e7003985ee0f5dca43251fe88bbf9613",
+    "rocq/FieldPrefixTyping.v": "4ee509df528022b80a91faac9cd1b79191641f5f9dadfabb9b265ef0213e8055",
+    "rocq/RecursiveLeaf.v": "36a581430c4723c52d612e7a923112ccf7ada74a138bb200d007442e1c383e3d",
+    "rocq/DirectRecursiveCalls.v": "9a3932450ff0b1778729064b7ca359bacb563de9007b77f77c53202f823e1962"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",
