@@ -7,7 +7,7 @@ From ConLeche Require Import SetTheory ProjectionPoint Syntax Denotes Semantics
   BlockInstall MajorPreparation CoreLiterals CoreNative CoreReduction CoreInference
   CoreCertificates CoreDefEq CoreKnot CoreRigid PropRead SourceClaims SourceConstants
   SourceWhnf SourceCompare SourceInfer SourceInferIO SourceOffset SourcePropExecution
-  SourceCertificates SourceDeclaration.
+  SourceCertificates SourceDeclaration SourceNative NatOperationChecks NatOperationTyping.
 Unset Implicit Arguments.
 Module SourceKnot.
 Import BlockInstallation CoreReduction CoreKnot.
@@ -34,8 +34,21 @@ Hypothesis projection_full : forall d sn i e te te' T,
 Hypothesis projection_io : forall d sn i e te te' T,
   CoreInference.inferProjection env sn i e te'=ret T -> SourceClaims.IO env m phi d e te ->
   SourceClaims.Red env m phi d te te' -> SourceClaims.IO env m phi d (EProj sn i e) T.
-Hypothesis native_steps : forall r, Sound r -> forall d e e',
+Hypothesis native_pins : forall c, Name_mem c CoreNative.binaryNames=true -> CoreNative.natOpStored env c=true ->
+  NatOperationChecks.natOpGuard env c=true /\ NatOperationChecks.natOpStoredOk env c=true.
+Hypothesis native_values : forall c, Name_mem c CoreNative.binaryNames=true -> CoreNative.natOpStored env c=true ->
+  forall a b out, CoreNative.natOpResult c a b=Some out -> forall rho,
+    WellDenoted (em_cval m) env phi rho out /\
+    interp (em_cval m) env phi rho (EApp (EApp (EConst c nil) (ELit (LitNat a))) (ELit (LitNat b))) =
+    interp (em_cval m) env phi rho out.
+Lemma native_steps : forall r, Sound r -> forall d e e',
   CoreNative.reduceNat (checkerOps r) env d e=ret (Some e') -> SourceClaims.Red env m phi d e e'.
+Proof.
+  intros r hs; apply SourceNative.body.
+  - exact (whnf_sound r hs).
+  - intros c hc hd; destruct (native_pins c hc hd) as [hg hp]; exact (NatOperationTyping.signature env m phi c hc hg hp).
+  - exact native_values.
+Qed.
 Hypothesis iota_steps : forall mode r, verifiedChecks mode=true -> Sound r -> forall d e e',
   MajorPreparation.runIota mode (majorCalls r) env d e=ret (Some e') -> SourceClaims.Red env m phi d e e'.
 Hypothesis projection_steps : forall mode r, verifiedChecks mode=true -> Sound r -> forall d sn i e e',
