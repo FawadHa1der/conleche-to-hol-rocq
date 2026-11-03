@@ -191,7 +191,8 @@ BUILD_DIR="$(mktemp -d "${TMPDIR:-/tmp}/verify-con-leche.XXXXXX")"
 BIN_OUT="$BUILD_DIR/verify"
 trap 'rm -rf "$BUILD_DIR"' EXIT
 cp "$SCRIPT_DIR/con_leche.ml" "$SCRIPT_DIR/tests.ml" "$SCRIPT_DIR/scan.ml" \
-   "$SCRIPT_DIR/export_c.ml" "$SCRIPT_DIR/full_false.ml" "$SCRIPT_DIR/scan_tests.ml" "$BUILD_DIR/"
+   "$SCRIPT_DIR/export_c.ml" "$SCRIPT_DIR/full_false.ml" "$SCRIPT_DIR/scan_tests.ml" \
+   "$SCRIPT_DIR/spine_model.ml" "$SCRIPT_DIR/nat_iota.ml" "$BUILD_DIR/"
 sed '/^needs "pair.ml";;/d' "$HOLLIGHT_DIR/compute.ml" > "$BUILD_DIR/compute_runtime.ml"
 source "$SCRIPT_DIR/build_foundation.sh"
 compile_foundation "$BUILD_DIR"
@@ -202,10 +203,10 @@ ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$
   -pp "camlp5r -I $CAMLP5LIB pa_lexer.cmo pa_extend.cmo q_MLast.cmo -I $HOLLIGHT_DIR pa_j.cmo" \
   -c "$BUILD_DIR/con_leche.ml"
 
-# Complete record grammar, reconstruction, and proof-producing scanner tests.
+# Graded Nat iota laws, complete frontend, and proof-producing scanner tests.
 frontend_opens=(-open Hol_loader -open Hol_fast -open Con_leche)
 FRONTEND_OBJECTS=()
-for frontend_module in Scan Export_c Full_false Compute_runtime Scan_tests; do
+for frontend_module in Spine_model Nat_iota Scan Export_c Full_false Compute_runtime Scan_tests; do
   frontend_source="$(printf '%s' "$frontend_module" | tr '[:upper:]' '[:lower:]')"
   current_frontend_opens=("${frontend_opens[@]}")
   if [ "$frontend_module" = Compute_runtime ]; then
