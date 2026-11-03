@@ -50,13 +50,15 @@ let TEST_SCANLINE_MULTIDIGIT = prove
 let TEST_VALID_DECL_ACCEPTED = prove
  (`checkDecls ModeVerified (MK_pin_set 0 (ESort LZero) (ESort LZero))
      [DeclBasis BasisFalse; DeclBasis BasisEmpty; DeclBasis BasisNat; DeclBasis BasisQuot] =
-   INR (MK_env [quotCI; natCI; emptyCI; falseCI] [])`,
+   INR (MK_env [quotCI; n_recRaw; n_succRaw; n_zeroRaw; n_natRaw; emptyCI; falseCI] [])`,
   REWRITE_TAC[checkDecls; pin_div; pin_mod; is_sort_expr; installAll; installDeclStep;
               installDeclBody; installBasisKind; checkPendingList; checkPending;
               checkDecl; checkDeclBody; checkBasisKind; verifiedChecks;
               ENV_EMPTY; ENV_FIND; find_const;
               ci_name; toConstantVal; cv_name; falseCI; emptyCI; natCI; quotCI;
-              falseName; emptyName; natName; quotName;
+              n_installedEnv; n_succEnv; n_zeroEnv; n_natEnv; n_add;
+              n_natRaw; n_zeroRaw; n_succRaw; n_recRaw;
+              falseName; emptyName; natName; natZeroName; natSuccName; natRecName; quotName;
               injectivity "kname"; injectivity "list"; distinctness "list"; distinctness "kname";
               injectivity "sum"; distinctness "sum";
               injectivity "option"; distinctness "option";
@@ -64,7 +66,7 @@ let TEST_VALID_DECL_ACCEPTED = prove
 
 let TEST_VALID_DECL_HAS_MODEL = prove
  (`!S. SetTheory S
-       ==> Model S (MK_env [quotCI; natCI; emptyCI; falseCI] [])`,
+       ==> Model S (MK_env [quotCI; n_recRaw; n_succRaw; n_zeroRaw; n_natRaw; emptyCI; falseCI] [])`,
   GEN_TAC THEN DISCH_TAC THEN
   MATCH_MP_TAC MODEL_EXISTS THEN
   MAP_EVERY EXISTS_TAC

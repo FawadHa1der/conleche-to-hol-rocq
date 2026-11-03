@@ -190,7 +190,9 @@ fi
 BUILD_DIR="$(mktemp -d "${TMPDIR:-/tmp}/verify-con-leche.XXXXXX")"
 BIN_OUT="$BUILD_DIR/verify"
 trap 'rm -rf "$BUILD_DIR"' EXIT
-cp "$SCRIPT_DIR/con_leche.ml" "$SCRIPT_DIR/tests.ml" "$BUILD_DIR/"
+cp "$SCRIPT_DIR/con_leche.ml" "$SCRIPT_DIR/tests.ml" "$SCRIPT_DIR/scan.ml" \
+   "$SCRIPT_DIR/export_c.ml" "$SCRIPT_DIR/scan_tests.ml" "$BUILD_DIR/"
+sed '/^needs "pair.ml";;/d' "$HOLLIGHT_DIR/compute.ml" > "$BUILD_DIR/compute_runtime.ml"
 source "$SCRIPT_DIR/build_foundation.sh"
 compile_foundation "$BUILD_DIR"
 
@@ -200,6 +202,23 @@ ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$
   -pp "camlp5r -I $CAMLP5LIB pa_lexer.cmo pa_extend.cmo q_MLast.cmo -I $HOLLIGHT_DIR pa_j.cmo" \
   -c "$BUILD_DIR/con_leche.ml"
 
+# Complete record grammar, reconstruction, and proof-producing scanner tests.
+frontend_opens=(-open Hol_loader -open Hol_fast -open Con_leche)
+FRONTEND_OBJECTS=()
+for frontend_module in Scan Export_c Compute_runtime Scan_tests; do
+  frontend_source="$(printf '%s' "$frontend_module" | tr '[:upper:]' '[:lower:]')"
+  current_frontend_opens=("${frontend_opens[@]}")
+  if [ "$frontend_module" = Compute_runtime ]; then
+    current_frontend_opens=(-open Hol_loader -open Hol_fast)
+  fi
+  ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/unix" -I "$ZARITH_DIR" -I "$HOLLIGHT_DIR" -I "$BUILD_DIR" \
+    "${current_frontend_opens[@]}" \
+    -pp "camlp5r -I $CAMLP5LIB pa_lexer.cmo pa_extend.cmo q_MLast.cmo -I $HOLLIGHT_DIR pa_j.cmo" \
+    -c "$BUILD_DIR/$frontend_source.ml"
+  FRONTEND_OBJECTS+=("$BUILD_DIR/$frontend_source.cmo")
+  frontend_opens+=(-open "$frontend_module")
+done
+
 ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$ZARITH_DIR" -I "$HOLLIGHT_DIR" -I "$BUILD_DIR" \
   -open Hol_loader -open Hol_fast -open Con_leche \
   -pp "camlp5r -I $CAMLP5LIB pa_lexer.cmo pa_extend.cmo q_MLast.cmo -I $HOLLIGHT_DIR pa_j.cmo" \
@@ -207,7 +226,7 @@ ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$
 
 ocamlc -g -w -a -I "$OCAMLLIB" -I "$OCAMLLIB/stublibs" -I "$OCAMLLIB/unix" -I "$ZARITH_DIR" -I "$HOLLIGHT_DIR" -I "$BUILD_DIR" \
   unix.cma zarith.cma "$HOLLIGHT_DIR/bignum.cmo" "$HOLLIGHT_DIR/hol_loader.cmo" "$HOLLIGHT_DIR/hol_fast.cmo" \
-  "${FOUNDATION_OBJECTS[@]}" "$BUILD_DIR/con_leche.cmo" "$BUILD_DIR/tests.cmo" \
+  "${FOUNDATION_OBJECTS[@]}" "$BUILD_DIR/con_leche.cmo" "${FRONTEND_OBJECTS[@]}" "$BUILD_DIR/tests.cmo" \
   -o "$BIN_OUT"
 
 echo "Executing HOL Light proof verification and executable test suite..."

@@ -10,7 +10,7 @@ ZARITH_LIB="$(ocamlfind query zarith)"
 PP="camlp5r -I $CAMLP5_LIB pa_lexer.cmo pa_extend.cmo q_MLast.cmo -I $HOLLIGHT_DIR pa_j.cmo"
 FOUNDATION_OBJECTS=()
 opens=(-open Hol_loader -open Hol_fast)
-for module in Set_theory_core Set_theory_universe Set_theory_types Set_theory_omega Set_model_ops Set_theory_quotient Set_theory_family ${INDUCTIVE_EXTRA_MODULES:-}; do
+for module in Set_theory_core Set_theory_universe Set_theory_types Set_theory_omega Set_model_ops Set_theory_quotient Set_model_nat Set_theory_family ${INDUCTIVE_EXTRA_MODULES:-}; do
   source_base="$(printf '%s' "$module" | tr '[:upper:]' '[:lower:]')"
   cp "$ROOT/hol-light/$source_base.ml" "$BUILD/$source_base.ml"
   ocamlc -g -w -a -I "$OCAML_LIB/unix" -I "$ZARITH_LIB" -I "$HOLLIGHT_DIR" -I "$BUILD" "${opens[@]}" -pp "$PP" -c "$BUILD/$source_base.ml"

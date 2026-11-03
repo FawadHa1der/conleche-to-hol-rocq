@@ -155,7 +155,9 @@ let foundation_theorems = [
   @ Set_theory_family.family_theorems
   @ Set_theory_sigma.sigma_theorems
   @ Set_theory_tuple.tuple_theorems
-  @ Set_model_graphrec.graphrec_theorems;;
+  @ Set_model_graphrec.graphrec_theorems
+  @ Set_model_taggedsum.taggedsum_theorems
+  @ Set_model_access.access_theorems;;
 let () =
   List.iter (fun (name,th) ->
     if hyp th <> [] then failwith ("Open hypotheses in " ^ name)) foundation_theorems;
