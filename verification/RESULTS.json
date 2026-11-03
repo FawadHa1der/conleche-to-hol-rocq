@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-03T21:23:26.407822+00:00",
+  "recorded_utc": "2026-11-03T21:24:53.454297+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -224,6 +224,13 @@
       "log": "logs/x64-171-tier-packed-commands-kernel.log",
       "manifest": "x64/tier-packed-commands-checkpoint.json",
       "scope": "Full actual St8, St64, St64T, and St32T command success/error lowering, all optimized and fallback stores, source heap updates and frames. Tier commands carry upstream simple-tier syntactic restriction and exact descriptor layout requirements. Other command forms and full checker-to-artifact chain remain open."
+    },
+    "x64_global_control": {
+      "command": "./verification/x64/verify_components.sh",
+      "exit_code": 0,
+      "log": "logs/x64-179-global-control-kernel.log",
+      "manifest": "x64/global-control-checkpoint.json",
+      "scope": "Adds concrete global assignment, skip/break/abort, generic if/else composition with outer exits, full-context condition interface, and both conditional-abort optimizations with allocation-derived RBX safety. Contains earlier full store/expression/condition closure. General if composition uses branch induction hypotheses; loops/calls/returns/locals/bulk commands and complete checker-to-artifact chain remain open."
     }
   },
   "latest_source_sha256": {
