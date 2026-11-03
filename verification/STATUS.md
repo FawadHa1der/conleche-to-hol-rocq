@@ -95,3 +95,5 @@ HOL `source_quot_certificates.ml` and `source_quot_fire.ml` prove15 checked cons
 The276-module x64 checkpoint proves actual CALL/RET continuation storage and restoration, source While control composition, argument/frame byte separation and full callee prologue/initialization to canonical source entry with owned temporary reserve. Loop body induction, bulk commands and full body/artifact linkage remain open; see `x64/call-while-callee-prefix-checkpoint.json`.
 
 HOL `source_quot_lift.ml` and `source_whnf_core.ml` prove13 checked direct-constructor Quot.lift run and exact dispatch/verdict lemmas; full replay `logs/source-quot-lift-hol.log`. Arbitrary major preparation, native and mutual-knot integration remain open.
+
+The282-module x64 bulk-primitives checkpoint proves exact operand/length guards and errors, tier/word-pointer setup and concrete copy load/store/advance steps. Repeated loops, whole-command array/state and artifact refinement remain open; see `x64/bulk-primitives-checkpoint.json`.
