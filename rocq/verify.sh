@@ -314,6 +314,17 @@ coqc -R . ConLeche MinorSlotFacts.v
 coqc -R . ConLeche GeneratedMinorReading.v
 coqc -R . ConLeche GeneratedPrefixReading.v
 
+coqc -R . ConLeche NatWfClauses.v
+coqc -R . ConLeche NatWfAccepted.v
+coqc -R . ConLeche NatWfValueClauses.v
+coqc -R . ConLeche NatWfInvariant.v
+coqc -R . ConLeche NatCertifiedDefinition.v
+coqc -R . ConLeche NatWfGroundContext.v
+coqc -R . ConLeche TelescopeFunctionReading.v
+coqc -R . ConLeche RestoredPathDomains.v
+coqc -R . ConLeche GeneratedIHTypeReading.v
+coqc -R . ConLeche GeneratedIHValueReading.v
+
 echo "Running standalone kernel verifier coqchk..."
 coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotient ConLeche.BasisSyntax \
   ConLeche.Tuple ConLeche.Sigma ConLeche.TaggedSum ConLeche.GraphRec ConLeche.LevelCompareTests ConLeche.BlockPositivity ConLeche.BlockTail \
@@ -330,6 +341,7 @@ coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotie
   ConLeche.NatEquationContext ConLeche.NatEquationTyping ConLeche.NatEquationFragment ConLeche.NatEquationInstall ConLeche.NatEquationLaws ConLeche.NatOperationGrowth ConLeche.NatEquationInvariant ConLeche.SourceCertifiedNat ConLeche.SourceCertifiedKnot ConLeche.ClassFieldFacts ConLeche.ClassReadBounds ConLeche.ClassFieldBounds ConLeche.ClassMemberTargets ConLeche.RestoredTelescopeSyntax \
   ConLeche.NatWfChecks ConLeche.NatWfRunFacts ConLeche.SourceCheckedTerm ConLeche.NatDefinitionStage ConLeche.NatWfSubstitution ConLeche.NatWfCertificate ConLeche.RestoredTelescopeReading ConLeche.RecordedFieldReading ConLeche.RestoredRecursivePath ConLeche.RecursivePathCount ConLeche.RestoredFieldPaths ConLeche.CheckedRecursivePaths ConLeche.RecursiveImageFrames \
   ConLeche.NatWfTyping ConLeche.NatWfStatements ConLeche.NatWfEquality ConLeche.NatWfFrames ConLeche.NatWfContext ConLeche.NatWfApplied ConLeche.NatWfInstallation ConLeche.OrdinaryRestoration ConLeche.GeneratedSlotKinds ConLeche.GeneratedSlotList ConLeche.GeneratedSlotTargets ConLeche.GeneratedSlotModel ConLeche.ClassOwnMetadata ConLeche.RecursiveIndexReading ConLeche.MotiveSlotFacts ConLeche.GeneratedMotiveReading ConLeche.GeneratedPrefixValues ConLeche.MinorSlotFacts ConLeche.GeneratedMinorReading ConLeche.GeneratedPrefixReading \
+  ConLeche.NatWfClauses ConLeche.NatWfAccepted ConLeche.NatWfValueClauses ConLeche.NatWfInvariant ConLeche.NatCertifiedDefinition ConLeche.NatWfGroundContext ConLeche.TelescopeFunctionReading ConLeche.RestoredPathDomains ConLeche.GeneratedIHTypeReading ConLeche.GeneratedIHValueReading \
   ConLeche.AssignedFormerApplications ConLeche.ConstructorGroupFacts ConLeche.SourceLiteral ConLeche.SourceStuck ConLeche.AcceptedFormerInstall ConLeche.SourceWhnf ConLeche.SourceDelta ConLeche.SourceProjection ConLeche.ProjectionPoint ConLeche.SourceEta ConLeche.FormerEnvInstall ConLeche.ConstructorEnvInstall ConLeche.ResolvedBlockValues ConLeche.SourceDefEq ConLeche.SourceLambda ConLeche.SourceQuick ConLeche.SourcePropExecution ConLeche.SourceConstants ConLeche.SourcePropPoint ConLeche.CurriedConstructorInstall ConLeche.CurriedFormerInstall ConLeche.SourceFull ConLeche.SourceIOPi ConLeche.FlatConstructorInstall ConLeche.SourceIO ConLeche.FlatBlockTyping ConLeche.SourceFrame ConLeche.SourceContext ConLeche.DeclaredCrestReading ConLeche.ConstructorTypeReading ConLeche.CoreKnot ConLeche.HoleFitAcc ConLeche.BoundInvariant ConLeche.FlatTeleAcc ConLeche.FlatReading \
   ConLeche.QuotAfterDeclarations ConLeche.QuotIotaExecution ConLeche.FieldInvariants ConLeche.CtorWalkFacts ConLeche.CtorReturn ConLeche.NormalTeleAcc \
   ConLeche.NatAfterDeclarations ConLeche.NatIotaExecution ConLeche.IotaRunFacts ConLeche.FlatPosAcc \
