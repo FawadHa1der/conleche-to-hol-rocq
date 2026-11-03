@@ -50,8 +50,9 @@ Proof.
            ++ unfold valueMem,AguaLExprContract.AguaLExprContract.footprint,directMemory in *;
                 cbn [AguaLCompileExpr.AguaLCompileExpr.localCount exprContext] in *.
               eapply AguaLTemps.AguaLTemps.temp_mono; [| |exact Q]; [lia|].
-              pose proof (direct_temps P); cbn [AguaLTemps.AguaLTemps.tempsEs] in H; lia.
-           ++ unfold directMemory in *; rewrite SP in Q; exact Q.
+              cbn [AguaLTemps.AguaLTemps.tempsEs]; lia.
+           ++ unfold directMemory in *; rewrite SP in Q.
+              eapply AguaLTemps.AguaLTemps.temp_mono; [| |exact Q]; [lia|cbn [AguaLTemps.AguaLTemps.tempsEs]; lia].
       * cbn [retFree List.length]; replace (i+Datatypes.S (List.length es))%nat with (i+1+List.length es)%nat by lia.
         exact (direct_finished Rest).
       * intros j u J; destruct j as [|j].

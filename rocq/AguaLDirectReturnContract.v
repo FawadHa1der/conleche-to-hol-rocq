@@ -26,7 +26,7 @@ Record DirectPre c w l d first es fr i budget : Prop := {
 }.
 Definition directRegisters i (es : list AguaL.expr) fr := regUnion (resultRegs i (List.length es)) (regUnion (fun r=>In r fr) scratch).
 Record DirectResult c w l d first es fr i budget vs t : Prop := {
-  direct_frame : FullFrame (directRegisters i es fr) (directMemory c d budget) d t;
+  direct_frame : FullFrame (directRegisters i es fr) (directMemory c d (tempsEs es)) d t;
   direct_finished : DirectPre c w l t first [] (retFree fr i es) (i+List.length es) budget;
   direct_values : forall j v,nth_error vs j=Some v -> regs t (resReg (i+j))=v
 }.
