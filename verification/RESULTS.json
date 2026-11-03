@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-03T21:25:52.748598+00:00",
+  "recorded_utc": "2026-11-03T21:34:44.618609+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -231,6 +231,13 @@
       "log": "logs/x64-179-global-control-kernel.log",
       "manifest": "x64/global-control-checkpoint.json",
       "scope": "Adds concrete global assignment, skip/break/abort, generic if/else composition with outer exits, full-context condition interface, and both conditional-abort optimizations with allocation-derived RBX safety. Contains earlier full store/expression/condition closure. General if composition uses branch induction hypotheses; loops/calls/returns/locals/bulk commands and complete checker-to-artifact chain remain open."
+    },
+    "x64_inplace_locals": {
+      "command": "./verification/x64/verify_components.sh",
+      "exit_code": 0,
+      "log": "logs/x64-188-inplace-locals-kernel.log",
+      "manifest": "x64/inplace-locals-checkpoint.json",
+      "scope": "Adds complete actual genInPlace success/error refinement for register and stack local destinations, direct/generated operands, and constant shifts. Memory ALU instructions are proved at byte-memory semantics. Includes earlier stores and control closure. Full compileSet, loops/calls/returns/bulk commands and complete checker-to-artifact chain remain open."
     }
   },
   "latest_source_sha256": {
