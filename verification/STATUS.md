@@ -293,3 +293,5 @@ HOL accepted WF clauses now prove actual Nat.div/Nat.mod literal-value laws, inc
 
 HOL accepted WF clauses now derive actual GCD and both shift numeral readings for all operands, with9 lemmas in full replay. Bitwise/native service closure is tested separately after this snapshot; general inductives and cached/artifact closure remain open. Audit: `logs/source-nat-wf-gcd-shift-hol.log`.
 
+HOL all native arithmetic/signature services now follow from accepted structural/WF invariants, with21 lemmas in full replay. Exact bitwise recurrences complete all WF ground values; native execution no longer takes arbitrary arithmetic or signature service premises. Remaining structural/projection/literal services, general inductives and full cached/frontend/artifact closure remain open. Audit: `logs/source-nat-native-services-hol.log`.
+
