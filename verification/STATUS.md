@@ -285,3 +285,5 @@ The646-module x64 checkpoint proves complete actual calling functions whose call
 
 The751-module main Rocq audit closes actual six-slot memoized-knot simulation, eager cache transactions and basis-backed primitive-foundation checker soundness. Complete pure-knot name preservation and actual native capability guards, recognized constructor metadata and read support also pass. All sources byte-match the retained fresh build; no global axioms or unsafe kernel flags are reported. General inductive assembly, full two-phase cached frontend and checker-to-artifact linkage remain open. Audit: `logs/rocq-cached-knot-foundation-resolution-and-read-support.log`.
 
+HOL actual WF definition installation now creates and preserves its characteristic clauses through subsequent declarations, with25 lemmas in full replay. Concrete Eq operand typing, value clauses, numeral contexts and GCD/DIV/MOD arithmetic orientation bridges are checked. Final native WF arithmetic result laws, general inductives and cached/artifact closure remain open. Audit: `logs/source-nat-wf-invariant-hol.log`.
+
