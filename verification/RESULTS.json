@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-04T03:56:25.936797+00:00",
+  "recorded_utc": "2026-11-04T03:56:45.266941+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -858,6 +858,12 @@
       "log": "logs/x64-546-physical-return-kernel.log",
       "manifest": "x64/physical-return-checkpoint.json",
       "scope": "Complete physical Return and abort leaf refinement. Return derives exact selector-specific temporary preconditions and concrete register/table result ABI from shared FramedState, WF, and explicit actual result-count bounds; all success paths preserve MemRel/SPost and all partial-evaluation failures preserve MemRel/GPost. Abort retains GPost with actual literal-zero ca_error or computed-value RBX/ca_abort routing. General CPS Return/abort/call composition, whole-function and initial/staged/artifact linkage remain open."
+    },
+    "hol_complete_axiom_stage": {
+      "command": "HOLLIGHT_DIR=/usr/share/hol-light ./hol-light/verify.sh",
+      "exit_code": 0,
+      "log": "logs/source-axiom-stage-hol.log",
+      "scope": "Fresh full HOL replay with16 ofReduce, exact axiom stage and constructed model lemmas. Every actual axiom branch preserves a graded/scoped model given source callsSound and retained reduce identity invariant; unsupported/Quot.sound/sorry error order is preserved. Retained identity composition, general inductives, remaining semantic services, cached dispatcher and artifact linkage remain open."
     }
   },
   "latest_source_sha256": {
@@ -2066,7 +2072,7 @@
     "hol-light/con_leche.ml": "b9cd76866cb87125cc2963cae26b5365e8829ddc354e8705e63b73fb490e6258",
     "hol-light/core_audit.ml": "25069ad87dfd4602766ef56c6c6650bf6b86fdaffa83d688462678909faf47fc",
     "hol-light/tests.ml": "49ecc89b0604488412c839afb91197baeeb16593c3ee9ea312efc5e266848ee6",
-    "hol-light/verify.sh": "e79a14a8d6fc1855fc759111a122b21c12d40beaa870a9291e2259f0266f4ba1",
+    "hol-light/verify.sh": "701ce428b00b067478d528a22111ff885818eb81bae6e2c8ba4c86e29df6c564",
     "hol-light/verify_full_frontend.sh": "7417d3f55807719892f921372ff3dfcfe3a2360dccada25b3d4310a87cb29e29",
     "hol-light/zero_install.ml": "e48d4dfc575e7cefcc7f251159dfefc44dda236968fa7333767970c307ad136b",
     "hol-light/set_model_eq.ml": "844bcb26235b4a8d196ac4e8cabf0c8b1028de0ef4f712f7ccdb8b48276d9733",
@@ -2237,6 +2243,9 @@
     "hol-light/source_axiom_members.ml": "13e9f295cada8d95c099666684f5024b8213c4e4e68617d21c50a4f238d75c54",
     "hol-light/source_standard_axiom_model.ml": "08a1d88ad636a88487ed1579f6c5f5619ac9facf4a8e313ea3b8657813b74ba2",
     "hol-light/source_identity_certificate.ml": "899f0d6d7f09302dd0ca5bf3aeede2b2a0b1abb1818c734debdfe4dd0e37d3e3",
-    "hol-light/source_reduce_certificate.ml": "024c76f0a64fb659bfb4de1dedb48c4528b8ae19bb553d3729c89754630568ca"
+    "hol-light/source_reduce_certificate.ml": "024c76f0a64fb659bfb4de1dedb48c4528b8ae19bb553d3729c89754630568ca",
+    "hol-light/source_of_reduce_model.ml": "37889fc4e9cf58d00e014379ae35380d11b9a0095cbe6e594e58690fdd3f5d1d",
+    "hol-light/source_axiom_stage.ml": "4f8b323691c03a1d7f00bd6ecb2803d752eb4c1145ecf698efd8fd7b94a59258",
+    "hol-light/source_axiom_model.ml": "886cbda1bcba42d91e001eb8ce05a6bdbae030391df00825ec71ee7f314d70a1"
   }
 }
