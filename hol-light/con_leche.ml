@@ -580,7 +580,7 @@ let basis_kind_INDUCT, basis_kind_RECURSION = define_type
   "basis_kind = BasisEq | BasisNat | BasisEmpty | BasisFalse | BasisQuot";;
 
 let quot_kind_INDUCT, quot_kind_RECURSION = define_type
-  "quot_kind = QType | QCtor | QLift | QInd";;
+  "quot_kind = QType | QCtor | QLift | QInd | QSound";;
 
 let rec_fire_INDUCT, rec_fire_RECURSION = define_type
   "rec_fire = FirePlain | FireNested (klevel list) (kexpr list)";;

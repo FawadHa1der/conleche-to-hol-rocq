@@ -5,12 +5,7 @@ open Con_leche;;
 open Source_inference;;
 open Source_lambda;;
 open Source_declaration_checks;;
-let SOURCE_BASIS_DECLARATIONS = new_recursive_definition basis_kind_RECURSION
- `(source_basisDeclarations BasisEq=[eqCI;e_reflRaw;e_recRaw]) /\
-  (source_basisDeclarations BasisNat=[n_natRaw;n_zeroRaw;n_succRaw;n_recRaw]) /\
-  (source_basisDeclarations BasisEmpty=[emptyCI;z_emptyRec]) /\
-  (source_basisDeclarations BasisFalse=[falseCI;z_falseRec]) /\
-  (source_basisDeclarations BasisQuot=[q_raw;q_mkRaw;q_liftRaw;q_indRaw;q_soundRaw])`;;
+open Source_basis_syntax;;
 let SOURCE_INSTALL_BASIS_ONE = new_definition
  `source_installBasisOne env ci = source_bind (source_guard (Env_find env (ci_name ci)=NONE) SourceInvalid SourceDuplicateName)
     (\unused. INR (n_add ci env))`;;
@@ -43,13 +38,6 @@ let SOURCE_CHECK_BASIS_RUN = prove
  (`!env kind out. source_checkBasis env kind=INR out <=> source_basisPrerequisite env kind /\
     source_basisFresh (source_basisDeclarations kind) env /\ out=source_basisInstalled (source_basisDeclarations kind) env`,
   REWRITE_TAC[SOURCE_CHECK_BASIS; SOURCE_BIND_SUCCESS; SOURCE_GUARD_RUN; SOURCE_INSTALL_BASIS_MANY_RUN] THEN MESON_TAC[]);;
-let SOURCE_BASIS_NAMES = prove
- (`ci_name eqCI=eqName /\ ci_name e_reflRaw=eqReflName /\ ci_name e_recRaw=eqRecName /\
-   ci_name n_natRaw=natName /\ ci_name n_zeroRaw=natZeroName /\ ci_name n_succRaw=natSuccName /\ ci_name n_recRaw=natRecName /\
-   ci_name emptyCI=emptyName /\ ci_name z_emptyRec=emptyRecName /\ ci_name falseCI=falseName /\ ci_name z_falseRec=falseRecName /\
-   ci_name q_raw=quotName /\ ci_name q_mkRaw=quotMkName /\ ci_name q_liftRaw=quotLiftName /\ ci_name q_indRaw=quotIndName /\ ci_name q_soundRaw=quotSoundName`,
-  REWRITE_TAC[ci_name; eqCI; e_reflRaw; e_recRaw; n_natRaw; n_zeroRaw; n_succRaw; n_recRaw; emptyCI; z_emptyRec; falseCI; z_falseRec;
-    z_recRaw; q_raw; q_mkRaw; q_liftRaw; q_indRaw; q_soundRaw; toConstantVal; cv_name]);;
 let SOURCE_BASIS_INSTALLED_EXACT = prove
  (`(!env. source_basisInstalled (source_basisDeclarations BasisEq) env=e_installedEnv env) /\
   (!env. source_basisInstalled (source_basisDeclarations BasisNat) env=n_installedEnv env) /\
