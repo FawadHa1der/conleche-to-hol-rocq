@@ -157,3 +157,5 @@ The373-module x64 checkpoint unifies declared-array domains and persistent byte/
 HOL fast-reader substitution and wrapper/Pi-peeling syntax passes full replay with13 new lemmas. Semantic wrapper reduction and positive-reader discharge remain open. Audit: `logs/source-prop-wrappers-hol.log`.
 
 The380-module x64 checkpoint extends shared MemoryState preservation to actual tiered, packed and global stores and condition branches, with exact WF/temporary budgets and persistent physical separation. Whole recursive commands, initial table layout, staged checker and binary refinement remain open. See `x64/all-stores-checkpoint.json`.
+
+HOL identity-telescope recognition, level/term substitution and repeated source beta/spine reduction pass full replay with11 lemmas. Stored definition lookup and bounded unwrap correspondence remain open. Audit: `logs/source-identity-reduction-hol.log`.
