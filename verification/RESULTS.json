@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-04T05:22:29.163008+00:00",
+  "recorded_utc": "2026-11-04T05:28:01.407453+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -984,6 +984,13 @@
       "exit_code": 0,
       "log": "logs/rocq-source-depth-knot-and-derived-inductive-batches.log",
       "scope": "Fresh722-module coqc/coqchk replay, every module byte-matched to retained build. Full pure six-slot depth renaming and structural frames, depth-independent unary/bool cache backing, actual constructor/recursor graph and index-universe derivation, projection-table scope preservation, and constructed constructor batches. Memoized operational/semantic closure is separately audited after this snapshot; general inductive assembly, cached frontend and whole artifact closure remain open."
+    },
+    "x64_complete_program_tail_call": {
+      "command": "./verification/x64/verify_components.sh",
+      "exit_code": 0,
+      "log": "logs/x64-633-complete-tail-call-kernel.log",
+      "manifest": "x64/complete-tail-call-checkpoint.json",
+      "scope": "Full optimized tail statement to independently proved call-free callees: actual arguments/fuel/ADD/JMP/RET, preserved real return word, padded/truncated source results, errors, actual selector and program metadata. Fixed-program sequence/if/while composition. General recursive function/callee closure and whole-program execution remain open."
     }
   },
   "latest_source_sha256": {
@@ -1306,7 +1313,7 @@
     "rocq/AguaLFrameLocals.v": "a0881f34f29803f992322d70caa45104ea2f91e4497688ea548cae1fe201999e",
     "rocq/AguaLStackCheckOwnership.v": "89d1610d882947d214c2e6fc02471fe9c7bff7878a6ba25da463466d4323ba8c",
     "rocq/AguaLTests.v": "4bfd0efdeed6459705c34aaa2e0d84315b35ec14788ed4132913927538a37489",
-    "verification/x64/verify_components.sh": "1015c39f7a60588eb7c2bcdd03dbab500aef4d64f8da1944c86ce9849ca018de",
+    "verification/x64/verify_components.sh": "7d11bf69bb2001d0efe5afdcc0eb29ff8e0d8e74a5fc1fc491c76dccd0b3807a",
     "rocq/X64CallHoare.v": "abcb8df9371ab1737666fe6a5fb25e745117fd89fd71c1fd3401cb47379ed70e",
     "rocq/X64WhileHoare.v": "52a8f4369d8f8edbed822257c1d9dcf8f92626dec9793cb4a39d5f0d8e13bc2b",
     "rocq/AguaLWhileCommand.v": "b140c60397634ec4b26c32e16ca6fb303cb435ec9f4a41082ec74b0f62a46b39",
@@ -1651,7 +1658,25 @@
     "rocq/AguaLCallAllowance.v": "0d9c28e71ae0e2c65a3157bc168904b8e99872a005d697c7bfcedb66019ca53d",
     "rocq/AguaLPrologueCallAllowance.v": "5309c81362d379a62b03639afb6718319b4aaf0cb4652ecfc4ad9ec8af58a621",
     "rocq/AguaLCompiledFunctions.v": "272b4dfeeb233fe0789eb7f3c3bcf7aead4da0031bbd8ef55c5b45e25982c321",
-    "rocq/AguaLPhysicalProgramLeafCall.v": "b78f56af4f7a1e65a77285279daf56e11a46a4fc2ca9a77d4a12ba153a9d44f7"
+    "rocq/AguaLPhysicalProgramLeafCall.v": "b78f56af4f7a1e65a77285279daf56e11a46a4fc2ca9a77d4a12ba153a9d44f7",
+    "rocq/AguaLStatementAt.v": "492ef08e88628e98a3368554eb9bc54d8fc127137a2a3c2a0c8b831c8848cafc",
+    "rocq/AguaLStatementSequenceAt.v": "961f1c9f754474fbc52b210e32d79ba2a9f253d6b51870214e4ae97f94f445de",
+    "rocq/AguaLStatementIfAt.v": "d4b8f35123258825080e050741750c9f1aed3a12213ce2127b58f288689810f6",
+    "rocq/AguaLStatementWhileAt.v": "01fd134d7b84622d6a24c85420fa649d1d06720d2feb2c3b599efb6d16927f4c",
+    "rocq/AguaLTailSource.v": "2558ff03386118c9b1594591f02a8885100e8de5ef7000072ad34608fbd6e777",
+    "rocq/AguaLTailResults.v": "8df914be974e40fb26b7dcea6619684af60fb24a8e6bc4e23eb8a6fb843ad0ae",
+    "rocq/AguaLProtectedReturnWord.v": "9152d957a7caf776ec651c6b79fb43aea6ea9c173aee7657c1111bcfb9d3a8e2",
+    "rocq/AguaLPhysicalTailRelease.v": "3e25f4a4c57eeb6532771ed44974f9dd6c9e3ff582a3020c4e22685a654488fe",
+    "rocq/AguaLTailIncomingABI.v": "f573ecfecddc9d2a1ebfdf54be84d115e4e21de23a650dc12735fc09dda0e3bc",
+    "rocq/AguaLTailCodeFacts.v": "fb619b84ae309d61082a4de9e30b1e14c444e42f64a349de7a9389a4ce70d50d",
+    "rocq/X64LoadRange.v": "06f88dd48743a2beccddb0671cc33e7296c51344bb9c8ac42cd1e687cbdd4c7d",
+    "rocq/AguaLPhysicalTailEntry.v": "b32305034777dbe66ec47ea4d1be999c33dc38205939ca849b9d492bc02e8f57",
+    "rocq/AguaLTailCallContract.v": "478f86f83bca422c4d7765e6d2794c79b531aacbc36ed0b2d78b2ed9743c1ddf",
+    "rocq/AguaLPhysicalTailLeaf.v": "a3a69034b057d2083459aa56e979ad9b5266b6917f0042d895f6843b44c5dfba",
+    "rocq/AguaLTailSourceErrors.v": "4736eb1b2656b46577e56d7efddccf7bc2a6fb54bba88a8b9341156169b3651d",
+    "rocq/AguaLPhysicalTailStatement.v": "32291b68f89e14325a12eebb7f554abf1aa8eb4fead09a682cc1267c626a6cac",
+    "rocq/AguaLPhysicalTailComplete.v": "968f14ba7a3ac31f793fa3f7247d2dfd025c4dbbaaf2bcc6b1d99ed178a57d6d",
+    "rocq/AguaLPhysicalProgramTail.v": "9e5cb97887579c0823eca432dec9adfc65fac0bfca4f43c8351c611ba0f26467"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
