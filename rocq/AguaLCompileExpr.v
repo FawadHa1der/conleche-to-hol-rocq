@@ -45,9 +45,11 @@ Definition ld32Code x t d ln bs := chkR x ln ++
   [movRM t bs;Instruction (Mov32 (Reg d) (Mem (Addr t (Some (x,Sc4)) 0)))].
 Definition ld32hCode x t d ln bs (high : bool) := chkR x ln ++
   [movRM t bs;Instruction (Mov32 (Reg d) (Mem (Addr t (Some (x,Sc8)) (if high then 4 else 0))))].
+(** Explicit conditional preserves the original Bool.andb equation while
+    avoiding eager evaluation of a long ROM suffix after a byte mismatch. *)
 Fixpoint bytePrefix (a b : list byte) := match a,b with
   | [],_=>true | _::_,[]=>false
-  | x::xs,y::ys=>Z.eqb (UB x) (UB y) && bytePrefix xs ys end.
+  | x::xs,y::ys=>if Z.eqb (UB x) (UB y) then bytePrefix xs ys else false end.
 Fixpoint romIdx d bytes : nat := match bytes with
   | []=>0 | b::bs=>if bytePrefix d (b::bs) then 0 else Datatypes.S (romIdx d bs) end.
 Definition romOffset ctx d := romBase ctx+Z.of_nat (romIdx d (rom ctx)).
