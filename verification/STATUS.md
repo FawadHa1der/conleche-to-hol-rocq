@@ -181,3 +181,5 @@ The480-module main Rocq audit connects ExportC decoded bytes to the exact prepar
 The403-module x64 checkpoint proves finite While execution for verified DataStatement bodies, including nested data branches/copies, full state preservation, source bounds errors and actual ca_exhausted. Its exact fuel relation is restricted to data bodies; general nested loops/calls need the upstream continuation interface permitting independent native exhaustion. Initial protected layout and whole checker-to-binary refinement remain open. See `x64/data-while-checkpoint.json`.
 
 HOL bounded positive type-sort and universe-support proofs pass full replay with13 lemmas, covering every dependent Pi fibre and actual raw syntax substitution support. Fast-head/complete reader assembly and actual declaration/cache frontend remain open. Audit: `logs/source-type-sort-hol.log`.
+
+HOL complete fast-point reader passes full replay with9 lemmas, and its former semantic-services premise is now derived inside existing SOURCE_CORE_SOUND. Native/signature/projection/iota/structure services and actual declaration/cache frontend remain open. Audit: `logs/source-fast-point-hol.log`.
