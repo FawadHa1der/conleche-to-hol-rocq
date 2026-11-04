@@ -5,11 +5,11 @@
 From Stdlib Require Import Lists.List.
 From ConLeche Require Import Primitive SetTheory CoreBridge Syntax Denotes Semantics BlockInstall
   BlockPositivity FlatBlockAccess CurriedFormerInstall CurriedConstructorInstall
-  InductiveValueTransfer CurriedValueTransfer ResolvedReading.
+  InductiveValueTransfer CurriedValueTransfer ResolvedReading ReadNameSupport.
 Import ListNotations.
 Unset Implicit Arguments.
 Module ResolvedBlockValues.
-Definition FieldsResolve env fs:=forall e,In e fs->BlockInstallation.constsResolve env e=true.
+Definition FieldsResolve env fs:=forall e,In e fs->ReadNameSupport.resolves env e=true.
 Record Support(env:Env)(ctx:BlockPositivity.NestCtx)(ids:nat->list Expr)
     (data:nat->list FlatBlockAccessibility.CtorDatum)(pds:list Expr):Prop:={
   support_parameters:FieldsResolve env pds;
@@ -21,7 +21,7 @@ Record Support(env:Env)(ctx:BlockPositivity.NestCtx)(ids:nat->list Expr)
 }.
 Lemma fieldsResolve_extend:forall env env',ResolvedReading.LookupExt env env'->forall fs,
   FieldsResolve env fs->FieldsResolve env' fs.
-Proof. intros env env' hl fs hr e hi;exact(ResolvedReading.constsResolve_extend env env' hl e(hr e hi)). Qed.
+Proof. intros env env' hl fs hr e hi;exact(ReadNameSupport.extends env env' hl e(hr e hi)). Qed.
 Theorem support_extend:forall env env',ResolvedReading.LookupExt env env'->forall ctx ids data pds,
   Support env ctx ids data pds->Support env' ctx ids data pds.
 Proof.
@@ -42,7 +42,7 @@ Lemma fields_read:forall phi fs,FieldsResolve env fs->
   InductiveValueTransfer.FieldsEq C M H cval cval' env env' phi phi fs.
 Proof.
   intros phi fs hr e hi rho;symmetry;
-    exact(ResolvedReading.interp_resolved cval cval' env env' lookup values e(hr e hi)phi rho).
+    exact(ReadNameSupport.reading cval cval' env env' lookup values e(hr e hi)phi rho).
 Qed.
 Variables(ctx:BlockPositivity.NestCtx)(w:nat)(u:nat->nat)(ids:nat->list Expr)
   (data:nat->list FlatBlockAccessibility.CtorDatum)(base:nat->V)(pds:list Expr).

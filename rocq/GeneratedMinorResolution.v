@@ -4,58 +4,26 @@
     operation, so no inverse annotation-resolution premise is introduced. *)
 From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat micromega.Lia.
 From ConLeche Require Import Syntax BlockInstall BlockPositivity BlockRecursor OpenTyping
-  GeneratedSlotList GeneratedMinorReading RestoredTelescopeReading.
+  ReadNameSupport GeneratedSlotList GeneratedMinorReading RestoredTelescopeReading.
 Import ListNotations.
 Unset Implicit Arguments.
 Module GeneratedMinorResolution.
 Import BlockInstallation BlockPositivity BlockRecursors OpenTyping RestoredTelescopeReading.
-Definition Resolves env e:=constsResolve env(readAt 0 e)=true.
-Lemma close_same:forall e env d k, constsResolve env(closeN d k e)=constsResolve env(readAt 0 e).
-Proof.
-  induction e;intros env d k;cbn[closeN readAt constsResolve];try reflexivity;
-    try(rewrite IHe with(d:=d)(k:=k),IHe with(d:=0)(k:=0);reflexivity).
-  - rewrite(IHe1 env d k),(IHe2 env d k),(IHe1 env 0 0),(IHe2 env 0 0);reflexivity.
-  - rewrite(IHe1 env d k),(IHe2 env d(S k)),(IHe1 env 0 0),(IHe2 env 0 1);reflexivity.
-  - rewrite(IHe1 env d k),(IHe2 env d(S k)),(IHe1 env 0 0),(IHe2 env 0 1);reflexivity.
-  - rewrite(IHe1 env d k),(IHe2 env d k),(IHe3 env d(S k)),(IHe1 env 0 0),(IHe2 env 0 0),(IHe3 env 0 1);reflexivity.
-  - rewrite(IHe env d k),(IHe env 0 0);reflexivity.
-Qed.
-Lemma read_resolves:forall env e d,Resolves env e->constsResolve env(readAt d e)=true.
-Proof. intros env e d h;unfold readAt;rewrite close_same;exact h. Qed.
-Lemma at_resolves:forall env e d,constsResolve env(readAt d e)=true->Resolves env e.
-Proof. intros env e d h;unfold readAt in h;rewrite close_same in h;exact h. Qed.
+Definition Resolves env e:=ReadNameSupport.resolves env e=true.
+Lemma close_same:forall e env d k, ReadNameSupport.resolves env(closeN d k e)=ReadNameSupport.resolves env(readAt 0 e).
+Proof. intros;unfold readAt;rewrite !ReadNameSupport.close;reflexivity. Qed.
+Lemma read_resolves:forall env e d,Resolves env e->ReadNameSupport.resolves env(readAt d e)=true.
+Proof. intros env e d h;unfold readAt;rewrite ReadNameSupport.close;exact h. Qed.
+Lemma at_resolves:forall env e d,ReadNameSupport.resolves env(readAt d e)=true->Resolves env e.
+Proof. intros env e d h;unfold readAt in h;rewrite ReadNameSupport.close in h;exact h. Qed.
 Lemma resolves_pi:forall env a b,Resolves env(EForall a b)<->Resolves env a /\ Resolves env b.
-Proof.
-  intros env a b;unfold Resolves,readAt;cbn[closeN constsResolve];rewrite andb_true_iff,(close_same b env 0 1),(close_same b env 0 0);reflexivity.
-Qed.
+Proof. intros;apply andb_true_iff. Qed.
 Lemma resolves_app:forall env a b,Resolves env(EApp a b)<->Resolves env a /\ Resolves env b.
-Proof. intros;unfold Resolves,readAt;cbn[closeN constsResolve];rewrite andb_true_iff;reflexivity. Qed.
+Proof. intros;apply andb_true_iff. Qed.
 Lemma instantiate_resolves:forall e env a k,Resolves env e->Resolves env a->Resolves env(instantiate1 e a k).
-Proof.
-  induction e;intros env a k he ha;unfold Resolves,readAt in *;cbn[instantiate1 closeN constsResolve]in *;try exact he;try reflexivity.
-  - destruct(n=?k);[exact ha|destruct(k <? n);reflexivity].
-  - apply andb_true_iff in he as[h1 h2];rewrite IHe1,IHe2 by assumption;reflexivity.
-  - apply andb_true_iff in he as[h1 h2];rewrite(close_same (instantiate1 e2 a(S k))env 0 1);rewrite(close_same e2 env 0 1)in h2;unfold readAt in *.
-    rewrite IHe1,IHe2 by assumption;reflexivity.
-  - apply andb_true_iff in he as[h1 h2];rewrite(close_same (instantiate1 e2 a(S k))env 0 1);rewrite(close_same e2 env 0 1)in h2;unfold readAt in *.
-    rewrite IHe1,IHe2 by assumption;reflexivity.
-  - apply andb_true_iff in he as[h12 h3];apply andb_true_iff in h12 as[h1 h2];rewrite(close_same (instantiate1 e3 a(S k))env 0 1);rewrite(close_same e3 env 0 1)in h3;unfold readAt in *.
-    rewrite IHe1,IHe2,IHe3 by assumption;reflexivity.
-  - apply andb_true_iff in he as[hn he];rewrite hn,IHe by assumption;reflexivity.
-Qed.
+Proof. intros e env a k he ha;apply ReadNameSupport.instantiate;assumption. Qed.
 Lemma abstract_resolves:forall e env i k,Resolves env e->Resolves env(abstract1 e i k).
-Proof.
-  induction e;intros env i k he;unfold Resolves,readAt in *;cbn[abstract1 closeN constsResolve]in *;try exact he;try reflexivity.
-  - destruct(n=?i);reflexivity.
-  - apply andb_true_iff in he as[h1 h2];rewrite IHe1,IHe2 by assumption;reflexivity.
-  - apply andb_true_iff in he as[h1 h2];rewrite(close_same (abstract1 e2 i(S k))env 0 1);rewrite(close_same e2 env 0 1)in h2;unfold readAt in *.
-    rewrite IHe1,IHe2 by assumption;reflexivity.
-  - apply andb_true_iff in he as[h1 h2];rewrite(close_same (abstract1 e2 i(S k))env 0 1);rewrite(close_same e2 env 0 1)in h2;unfold readAt in *.
-    rewrite IHe1,IHe2 by assumption;reflexivity.
-  - apply andb_true_iff in he as[h12 h3];apply andb_true_iff in h12 as[h1 h2];rewrite(close_same (abstract1 e3 i(S k))env 0 1);rewrite(close_same e3 env 0 1)in h3;unfold readAt in *.
-    rewrite IHe1,IHe2,IHe3 by assumption;reflexivity.
-  - apply andb_true_iff in he as[hn he];rewrite hn,IHe by assumption;reflexivity.
-Qed.
+Proof. intros e env i k he;unfold Resolves;rewrite ReadNameSupport.abstract;exact he. Qed.
 Lemma telescope_resolves:forall fs env dep body,Forall(Resolves env)fs->Resolves env body->Resolves env(closeTelescope fs dep body).
 Proof.
   induction fs;intros env dep body hfs hb;[exact hb|].
@@ -106,7 +74,7 @@ Qed.
 Theorem generated_ih:forall env g x dep fvs res ws l ty,
   openPisAtFvars(ctorNumFields x)(ctorDeclared x)dep=Some(fvs,res)->
   targetPiDomsWith fvs(ctorWalked x)=Some ws->Resolves env(ctorWalked x)->
-  GeneratedMinorReading.ihType g x dep fvs ws l=Some ty->constsResolve env(readAt(dep+ctorNumFields x+l)ty)=true.
+  GeneratedMinorReading.ihType g x dep fvs ws l=Some ty->ReadNameSupport.resolves env(readAt(dep+ctorNumFields x+l)ty)=true.
 Proof.
   intros env g x dep fvs res ws l ty ho hw hr ht;apply read_resolves.
   assert(hfv:Forall(Resolves env)fvs)by(apply openers_resolve with dep;eapply openPisAtFvars_openers;exact ho).

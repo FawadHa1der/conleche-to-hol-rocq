@@ -3,7 +3,7 @@
     values retain the original checked model. The bridge uses exact name
     resolution and actual environment growth, not operational monotonicity. *)
 From Stdlib Require Import Lists.List Arith.PeanoNat micromega.Lia.
-From ConLeche Require Import Primitive SetTheory CoreBridge Syntax Denotes Semantics SpineModel
+From ConLeche Require Import ReadNameSupport Primitive SetTheory CoreBridge Syntax Denotes Semantics SpineModel
   BlockInstall BlockPositivity BlockRecursor OpenSyntaxFacts OpenTyping FlatPosMono HoleMono HoleFrame FlatTeleAcc FieldInvariants CtorReturn
   TelescopeRecursiveCalls FreeReplacementReading RestoredTelescopeSyntax RestoredTelescopeReading
   RestoredRecursivePath RestoredPathDomains RecursiveIndexReading TelescopeFunctionReading GeneratedIHReading GeneratedIHTypeReading GrowingTelescopeFunction GeneratedMinorResolution EnvironmentGrowth GrowingReading.
@@ -58,7 +58,7 @@ Proof.
         (skipn(length params)(getAppArgs(replaceFVars(imagesAfter f ds(restoredVars f ds dt fields))leaf)))=
       map(fun a=>interp cval env phi(HoleMonotonicity.consList ys target)(closeN(dt+length fields)0 a))
         (skipn(length params)(getAppArgs(replaceFVars(imagesAfter f ds(restoredVars f ds dt fields))leaf)))).
-    { apply map_ext_in;intros a ha;apply GrowingReading.resolved;[exact growth|].
+    { apply map_ext_in;intros a ha;apply(ReadNameSupport.reading cval cval' env env'(GrowingReading.lookup _ _ _ _ growth)(GrowingReading.values _ _ _ _ growth)).
       apply GeneratedMinorResolution.read_resolves.
       pose proof(GeneratedMinorResolution.args_resolve _ env hleaf)as hargs;rewrite Forall_forall in hargs;apply hargs.
       rewrite <-(firstn_skipn(length params)(getAppArgs(replaceFVars(imagesAfter f ds(restoredVars f ds dt fields))leaf)));

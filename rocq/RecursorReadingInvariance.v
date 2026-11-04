@@ -6,7 +6,7 @@ From Stdlib Require Import Lists.List.
 From ConLeche Require Import Primitive SetTheory CoreBridge Syntax Denotes Semantics BlockInstall BlockPositivity
   OpenTyping FlatPosMono FlatTeleAcc FlatBlockAccess HoleMono HoleFrame InductiveValueTransfer
   FlatFieldTelescope TelescopeRecursiveCalls RecursiveMinor CurriedBlockRecursor CurriedRecursorTransfer
-  RecursivePathSupport ResolvedReading ResolvedBlockValues DeclaredValueLevels.
+  ReadNameSupport RecursivePathSupport ResolvedReading ResolvedBlockValues DeclaredValueLevels.
 Import ListNotations.
 Unset Implicit Arguments.
 Module RecursorReadingInvariance.
@@ -58,7 +58,7 @@ Proof.
   - intros q hq fs hfs;apply(ResolvedBlockValues.fields_read C M H cval cval' env env' lookup values);exact(hf q hq fs hfs).
   - intros q hq j;apply(ResolvedBlockValues.fields_read C M H cval cval' env env' lookup values);exact(hr q hq j).
   - intros q d l nf ds leaf t hq hd hn hpath.
-    assert(hnorm:constsResolve env(readAt(hiAt ctx 0+l)nf)=true).
+    assert(hnorm:ReadNameSupport.resolves env(readAt(hiAt ctx 0+l)nf)=true).
     { apply(hf q hq(FlatBlockAccessibility.normalFields ctx d));[unfold FlatBlockAccessibility.fields;apply in_map;exact hd|exact(RecursivePathSupport.normal_field ctx d l nf hn)]. }
     destruct(RecursivePathSupport.resolved_path env ctx _ _ _ _ (proj1 hpath)hnorm)as[hds hleaf].
     split;apply(ResolvedBlockValues.fields_read C M H cval cval' env env' lookup values);assumption.

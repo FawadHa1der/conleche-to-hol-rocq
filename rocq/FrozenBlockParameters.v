@@ -8,7 +8,7 @@ From ConLeche Require Import Primitive SetTheory CoreBridge Syntax Denotes Seman
   BlockParts BlockInstall BlockPositivity BlockRecursor OpenTyping FlatPosMono HoleMono FlatTeleAcc
   FormerCheckFacts AcceptedParameterFit ConstructorGroupFacts ConstructorParameterFit
   PrefixParameterValues FlatConstructorInstall SourceClaims SourceDeclaration
-  ResolvedBlockValues InductiveValueTransfer EnvironmentGrowth GrowingReading.
+  ReadNameSupport ResolvedBlockValues InductiveValueTransfer EnvironmentGrowth GrowingReading.
 Import ListNotations.
 Unset Implicit Arguments.
 Module FrozenBlockParameters.
@@ -32,7 +32,7 @@ Proof.
   - inversion hs;subst;split;[intros x hx;contradiction|exact he].
   - destruct e;try discriminate;destruct(InductiveBlocks.stripPis n e2)as[[bs tail]|]eqn:ht;try discriminate;inversion hs;subst fs tail.
     apply andb_true_iff in he as[ha hb];destruct(IHn _ _ _ ht env hb)as[hbs htail].
-    split;[intros x[<-|hx];[exact ha|exact(hbs x hx)]|exact htail].
+    split;[intros x[<-|hx];[apply ReadNameSupport.raw;exact ha|exact(hbs x hx)]|exact htail].
 Qed.
 Lemma parameter_resolves:forall ops env np ms cv sort,checkBlockTele ops env np ms=ret(cv,sort)->
   ResolvedBlockValues.FieldsResolve env(FormerCheckFacts.parameters np cv).

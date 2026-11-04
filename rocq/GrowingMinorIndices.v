@@ -2,7 +2,7 @@
     after constructors are installed. Their actual opener is taken from
     the old resolved declaration; no checker operation is replayed. *)
 From Stdlib Require Import Lists.List.
-From ConLeche Require Import Primitive SetTheory CoreBridge Syntax Denotes Semantics
+From ConLeche Require Import ReadNameSupport Primitive SetTheory CoreBridge Syntax Denotes Semantics
   BlockInstall BlockPositivity BlockRecursor OpenTyping GeneratedMinorConclusion GeneratedMinorResolution ResolvedReading.
 Import ListNotations.
 Unset Implicit Arguments.
@@ -20,7 +20,7 @@ Theorem indices:forall g c dep n res,Resolves env res->forall rho,
   GeneratedMinorConclusion.indices C M H cval env phi g c dep n res rho.
 Proof.
   intros g c dep n res hr rho;unfold GeneratedMinorConclusion.indices;apply map_ext_in;intros a ha.
-  apply(ResolvedReading.interp_resolved cval cval' env env' lookup values);apply read_resolves.
+  apply(ReadNameSupport.reading cval cval' env env' lookup values);apply read_resolves.
   pose proof(args_resolve res env hr)as hargs;rewrite Forall_forall in hargs;apply hargs.
   rewrite <-(firstn_skipn(majorNumParams(nth c(genClasses g)defaultMajor))(getAppArgs res));apply in_or_app;right;exact ha.
 Qed.

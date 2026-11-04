@@ -6,7 +6,7 @@ From ConLeche Require Import Primitive SetTheory CoreBridge Syntax Denotes Seman
   BlockParts BlockInstall BlockPositivity BlockRecursor OpenTyping FlatPosMono HoleMono FlatTeleAcc
   FormerCheckFacts AcceptedParameterFit FlatConstructorInstall PrefixParameterValues
   FrozenBlockParameters InstalledMinorConstructor BlockHoleFacts ResolvedBlockValues
-  ResolvedReading InductiveValueTransfer EnvironmentGrowth GrowingReading SourceClaims.
+  ReadNameSupport ResolvedReading InductiveValueTransfer EnvironmentGrowth GrowingReading SourceClaims.
 Import ListNotations.
 Unset Implicit Arguments.
 Module AcceptedPrefixParameters.
@@ -42,7 +42,7 @@ Proof.
 Qed.
 Lemma resolved_grow:forall fs,ResolvedBlockValues.FieldsResolve env0 fs->ResolvedBlockValues.FieldsResolve env1 fs.
 Proof.
-  intros fs hf e he;apply(ResolvedReading.constsResolve_extend env0 env1(GrowingReading.lookup _ _ _ _ growth01));exact(hf e he).
+  intros fs hf e he;apply(ReadNameSupport.extends env0 env1(GrowingReading.lookup _ _ _ _ growth01));exact(hf e he).
 Qed.
 Theorem domains:forall m cv,nth_error cvs m=Some cv->
   InductiveValueTransfer.FieldsEq C M H cval1 cval2 env1 env2 phi phi(FormerCheckFacts.parameters(ctxNumParams ctx)cv) /\

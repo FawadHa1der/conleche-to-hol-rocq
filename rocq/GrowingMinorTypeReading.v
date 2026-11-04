@@ -3,7 +3,7 @@
     Conservative semantic growth and finite name support suffice: no
     source checker callback is replayed in the later environment. *)
 From Stdlib Require Import Lists.List Arith.PeanoNat micromega.Lia.
-From ConLeche Require Import Primitive SetTheory CoreBridge Syntax Denotes Semantics BlockInstall BlockPositivity BlockRecursor
+From ConLeche Require Import ReadNameSupport Primitive SetTheory CoreBridge Syntax Denotes Semantics BlockInstall BlockPositivity BlockRecursor
   OpenTyping HoleMono FlatTeleAcc U4Slots RecursiveHypothesis RecursiveMinor NormalTelescopeDomains
   GeneratedSlotList GeneratedMinorReading GeneratedMinorTypeReading GeneratedMinorResolution MinorTypeTransfer
   ResolvedReading ResolvedBlockValues InductiveValueTransfer.
@@ -57,7 +57,7 @@ Proof.
     apply(InductiveValueTransfer.spineFit_transfer C M H cval cval' env env' phi phi fs hfs xs source source(fun _=>eq_refl))in hx.
     destruct(hrows xs hx l s hs prior hp)as[ih[hih hr]].
     exists ih;split;[exact hih|].
-    rewrite(ResolvedReading.interp_resolved cval cval' env env' lookup values _
+    rewrite(ReadNameSupport.reading cval cval' env env' lookup values _
       (GeneratedMinorResolution.generated_ih env g x dep fvs res ws l ih ho hw hwalk hih)phi _);exact hr.
   - intros xs hx prior hp;apply hleaf;[|exact hp].
     apply(InductiveValueTransfer.spineFit_transfer C M H cval cval' env env' phi phi fs hfs xs source source(fun _=>eq_refl));exact hx.

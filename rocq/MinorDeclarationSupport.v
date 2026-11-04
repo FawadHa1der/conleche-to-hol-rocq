@@ -2,7 +2,7 @@
     installation. Its original declaration was checked there and its
     canonical parameter arguments are the actual block openers. *)
 From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat micromega.Lia.
-From ConLeche Require Import Syntax BlockParts BlockInstall BlockPositivity BlockRecursor BlockRecCheck OpenTyping
+From ConLeche Require Import ReadNameSupport Syntax BlockParts BlockInstall BlockPositivity BlockRecursor BlockRecCheck OpenTyping
   BlockHoleFacts ConstructorParameterFit ConstructorFieldDomains ClassOwnMetadata
   RestoredTelescopeReading GeneratedMinorResolution.
 Import ListNotations.
@@ -10,14 +10,7 @@ Unset Implicit Arguments.
 Module MinorDeclarationSupport.
 Import BlockInstallation BlockPositivity BlockRecursors GeneratedRecursorCheck OpenTyping GeneratedMinorResolution.
 Lemma original_resolves:forall e env,constsResolve env e=true->Resolves env e.
-Proof.
-  induction e;intros env he;unfold Resolves,readAt in *;cbn[closeN constsResolve]in *;try exact he;try reflexivity.
-  - apply andb_true_iff in he as[h1 h2];rewrite IHe1,IHe2 by assumption;reflexivity.
-  - apply andb_true_iff in he as[h1 h2];rewrite(close_same e2 env 0 1);unfold readAt;rewrite IHe1,IHe2 by assumption;reflexivity.
-  - apply andb_true_iff in he as[h1 h2];rewrite(close_same e2 env 0 1);unfold readAt;rewrite IHe1,IHe2 by assumption;reflexivity.
-  - apply andb_true_iff in he as[h12 h3];apply andb_true_iff in h12 as[h1 h2];rewrite(close_same e3 env 0 1);unfold readAt;rewrite IHe1,IHe2,IHe3 by assumption;reflexivity.
-  - apply andb_true_iff in he as[hn he];rewrite hn,IHe by assumption;reflexivity.
-Qed.
+Proof. intros e env he;unfold Resolves;apply ReadNameSupport.raw;exact he. Qed.
 Lemma specialized_resolves:forall args e declared,instPisWith args e=Some declared->forall env,
   Forall(Resolves env)args->Resolves env e->Resolves env declared.
 Proof.

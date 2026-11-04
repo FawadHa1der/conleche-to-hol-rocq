@@ -3,7 +3,7 @@
     move through genuine environment growth; endpoint expressions may use
     newly installed recursor names. Checker callbacks are never replayed. *)
 From Stdlib Require Import Lists.List.
-From ConLeche Require Import Primitive SetTheory CoreBridge Syntax Denotes Semantics
+From ConLeche Require Import ReadNameSupport Primitive SetTheory CoreBridge Syntax Denotes Semantics
   BlockInstall BlockPositivity BlockRecursor OpenTyping HoleMono HoleFrame FlatTeleAcc U4Slots
   GeneratedLambdaReading RestoredTelescopeReading GeneratedMinorResolution EnvironmentGrowth GrowingReading.
 Import ListNotations.
@@ -25,7 +25,7 @@ Proof.
   induction fs as[|a fs ih];intros[|b ws]ds dt source target hr hs g h he;try contradiction.
   - exact(he[]I).
   - destruct hr as[hd hr];inversion hs as[|? ? hb hws];subst;cbn[FlatTelescopeAccessibility.readFields MemberHoleFrames.holeFam].
-    rewrite(GrowingReading.resolved env cval env' cval' growth(readAt dt b)
+    rewrite(ReadNameSupport.reading cval cval' env env'(GrowingReading.lookup _ _ _ _ growth)(GrowingReading.values _ _ _ _ growth)(readAt dt b)
       (GeneratedMinorResolution.read_resolves env b dt hb)phi target).
     unfold ST in hd;rewrite hd;apply lamV_congr;intros x hx;
       apply(ih ws(S ds)(S dt)(push x source)(push x target)(hr x)hws).

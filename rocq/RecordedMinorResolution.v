@@ -4,23 +4,20 @@
     and result indices use their existing finite support guards. *)
 From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat micromega.Lia.
 From ConLeche Require Import Syntax BlockInstall BlockPositivity BlockRecursor BlockRecCheck OpenTyping
-  FlatTeleAcc FlatBlockAccess FlatRecordedData ClassCtorFacts ResolvedBlockValues GeneratedMinorResolution.
+  FlatTeleAcc FlatBlockAccess FlatRecordedData ClassCtorFacts ReadNameSupport ResolvedBlockValues GeneratedMinorResolution.
 Import ListNotations.
 Unset Implicit Arguments.
 Module RecordedMinorResolution.
 Import BlockInstallation BlockPositivity BlockRecursors GeneratedRecursorCheck OpenTyping GeneratedMinorResolution.
 Lemma replace_resolves:forall e env f,Resolves env e->(forall i h,f i=Some h->Resolves env h)->Resolves env(replaceFVars f e).
 Proof.
-  induction e;intros env f he hf;unfold Resolves,readAt in *;cbn[replaceFVars closeN constsResolve]in *;try exact he;try reflexivity.
+  induction e;intros env f he hf;unfold Resolves in *;cbn[replaceFVars ReadNameSupport.resolves]in *;try exact he;try reflexivity.
   - destruct(f n)as[h|]eqn:hh;[exact(hf n h hh)|reflexivity].
   - apply andb_true_iff in he as[h1 h2];rewrite IHe1,IHe2 by assumption;reflexivity.
-  - apply andb_true_iff in he as[h1 h2];rewrite(close_same(replaceFVars f e2)env 0 1),(close_same e2 env 0 1)in *;unfold readAt in *.
-    rewrite IHe1,IHe2 by assumption;reflexivity.
-  - apply andb_true_iff in he as[h1 h2];rewrite(close_same(replaceFVars f e2)env 0 1),(close_same e2 env 0 1)in *;unfold readAt in *.
-    rewrite IHe1,IHe2 by assumption;reflexivity.
-  - apply andb_true_iff in he as[h12 h3];apply andb_true_iff in h12 as[h1 h2];rewrite(close_same(replaceFVars f e3)env 0 1),(close_same e3 env 0 1)in *;unfold readAt in *.
-    rewrite IHe1,IHe2,IHe3 by assumption;reflexivity.
-  - apply andb_true_iff in he as[hn he];rewrite hn,IHe by assumption;reflexivity.
+  - apply andb_true_iff in he as[h1 h2];rewrite IHe1,IHe2 by assumption;reflexivity.
+  - apply andb_true_iff in he as[h1 h2];rewrite IHe1,IHe2 by assumption;reflexivity.
+  - apply andb_true_iff in he as[h1 h2];rewrite IHe2,IHe3 by assumption;reflexivity.
+  - apply IHe;assumption.
 Qed.
 Lemma fields_resolve:forall fs env dep,ResolvedBlockValues.FieldsResolve env(FlatTelescopeAccessibility.readFields dep fs)->Forall(Resolves env)fs.
 Proof.

@@ -3,7 +3,7 @@
     type check; field domains resolve in the former model. Their already
     established readings are transported through genuine model growth. *)
 From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat.
-From ConLeche Require Import Primitive SetTheory CoreBridge Syntax Denotes Semantics
+From ConLeche Require Import ReadNameSupport Primitive SetTheory CoreBridge Syntax Denotes Semantics
   BlockInstall BlockPositivity BlockRecursor BlockRecCheck BlockRecursorFacts OpenTyping HoleMono FlatTeleAcc
   GeneratedMinorResolution MinorDeclarationSupport GeneratedRecursorLevels ResolvedBlockValues GrowingReading EnvironmentGrowth
   NormalTelescopeDomains GrowingMinorTypeReading.
@@ -12,25 +12,15 @@ Unset Implicit Arguments.
 Module GeneratedRuleDomains.
 Import BlockInstallation BlockPositivity BlockRecursors GeneratedRecursorCheck OpenTyping.
 Lemma abstract_same:forall e env i c d k,
-  constsResolve env(closeN d k(abstract1 e i c))=constsResolve env(readAt 0 e).
-Proof.
-  induction e;intros env i c d k;cbn[abstract1 closeN readAt constsResolve];try reflexivity.
-  - destruct(n=?i);reflexivity.
-  - rewrite IHe1,IHe2;reflexivity.
-  - rewrite IHe1,IHe2,(GeneratedMinorResolution.close_same e2 env 0 1);reflexivity.
-  - rewrite IHe1,IHe2,(GeneratedMinorResolution.close_same e2 env 0 1);reflexivity.
-  - rewrite IHe1,IHe2,IHe3,(GeneratedMinorResolution.close_same e3 env 0 1);reflexivity.
-  - rewrite IHe;reflexivity.
-Qed.
+  ReadNameSupport.resolves env(closeN d k(abstract1 e i c))=ReadNameSupport.resolves env(readAt 0 e).
+Proof. intros;unfold readAt;rewrite !ReadNameSupport.close,ReadNameSupport.abstract;reflexivity. Qed.
 Lemma telescope_fields:forall fs body env dep,
-  constsResolve env(readAt 0(closeTelescope fs dep body))=true->
+  ReadNameSupport.resolves env(closeTelescope fs dep body)=true->
   forall d,ResolvedBlockValues.FieldsResolve env(FlatTelescopeAccessibility.readFields d fs).
 Proof.
   induction fs as[|a fs ih];intros body env dep hl d e he;[contradiction|].
-  change(constsResolve env(closeN 0 0 a)&&
-    constsResolve env(closeN 0 1(abstract1(closeTelescope fs(S dep)body)dep 0))=true)in hl.
-  rewrite abstract_same in hl;apply andb_true_iff in hl as[ha ht].
-  destruct he as[<-|he];[unfold readAt;rewrite GeneratedMinorResolution.close_same;exact ha|exact(ih body env(S dep)ht(S d)e he)].
+  cbn[closeTelescope ReadNameSupport.resolves]in hl;rewrite ReadNameSupport.abstract in hl;apply andb_true_iff in hl as[ha ht].
+  destruct he as[<-|he];[unfold readAt;rewrite ReadNameSupport.close;exact ha|exact(ih body env(S dep)ht(S d)e he)].
 Qed.
 Theorem generated_prefix:forall g c ty env,classGenRecTy g c=Some ty->constsResolve env ty=true->
   ResolvedBlockValues.FieldsResolve env(FlatTelescopeAccessibility.readFields 0(genPrefix g)).
@@ -57,7 +47,7 @@ Theorem resolved_fit:forall cval cval' env env',EnvironmentGrowth.Grows env cval
 Proof.
   intros cval cval' env env' hg phi fs;induction fs as[|a fs ih];intros hr rho[|x xs]hf;try contradiction;[exact I|].
   destruct hf as[hx hf];split.
-  - rewrite(GrowingReading.resolved env cval env' cval' hg a(hr a(or_introl eq_refl))phi rho);exact hx.
+  - rewrite(ReadNameSupport.reading cval cval' env env'(GrowingReading.lookup _ _ _ _ hg)(GrowingReading.values _ _ _ _ hg)a(hr a(or_introl eq_refl))phi rho);exact hx.
   - apply ih;[intros e he;exact(hr e(or_intror he))|exact hf].
 Qed.
 Lemma append_fit:forall cval env phi fs gs rho xs ys,

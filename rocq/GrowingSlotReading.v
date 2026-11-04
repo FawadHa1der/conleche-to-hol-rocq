@@ -3,7 +3,7 @@
     old source checker and the later expression environment are separate;
     resolved restored domains are transported through actual growth. *)
 From Stdlib Require Import Lists.List Arith.PeanoNat micromega.Lia.
-From ConLeche Require Import Primitive SetTheory CoreBridge Family Tuple Syntax Denotes Semantics SpineModel
+From ConLeche Require Import ReadNameSupport Primitive SetTheory CoreBridge Family Tuple Syntax Denotes Semantics SpineModel
   BlockInstall BlockPositivity BlockRecursor OpenTyping FlatPosMono HoleMono HoleFrame FlatTeleAcc FlatBlockAccess
   IndexedCtor FlatFieldTelescope TelescopeRecursiveCalls RecursiveHypothesis RecursiveMinor FlatRecursor
   TupleTower CurriedIndexRecursor FreeReplacementReading RestoredTelescopeSyntax RestoredTelescopeReading RestoredRecursivePath

@@ -5,7 +5,7 @@
 From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat micromega.Lia.
 From ConLeche Require Import Syntax BlockInstall BlockPositivity OpenSyntaxFacts OpenTyping FlatPosMono
   FlatTeleAcc FlatBlockAccess FieldInvariants FlatFieldTelescope TelescopeRecursiveCalls
-  ResolvedBlockValues DeclaredValueLevels DatumDeclaredLevels.
+  ReadNameSupport ResolvedBlockValues DeclaredValueLevels DatumDeclaredLevels.
 Import ListNotations.
 Unset Implicit Arguments.
 Module RecursivePathSupport.
@@ -42,12 +42,12 @@ Proof.
 Qed.
 End Guard.
 Theorem resolved_path:forall env ctx dep nf ds leaf,FlatFieldTelescope.Path ctx dep nf ds leaf->
-  constsResolve env(readAt dep nf)=true->
+  ReadNameSupport.resolves env(readAt dep nf)=true->
   ResolvedBlockValues.FieldsResolve env(FlatTelescopeAccessibility.readFields dep ds) /\
   ResolvedBlockValues.FieldsResolve env(map(readAt(dep+length ds))(getAppArgs leaf)).
 Proof.
   intros env ctx dep nf ds leaf hp hg.
-  destruct(path_arguments(constsResolve env)ltac:(reflexivity)ltac:(reflexivity)ctx dep nf ds leaf hp hg)as[hd hl].
+  destruct(path_arguments(ReadNameSupport.resolves env)ltac:(reflexivity)ltac:(reflexivity)ctx dep nf ds leaf hp hg)as[hd hl].
   split;intros e he;[eapply Forall_forall in hd|eapply Forall_forall in hl];eauto.
 Qed.
 Theorem defined_path:forall ks ctx dep nf ds leaf,FlatFieldTelescope.Path ctx dep nf ds leaf->
