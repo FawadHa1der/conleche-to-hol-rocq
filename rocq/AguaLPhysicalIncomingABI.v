@@ -49,7 +49,7 @@ Proof.
         assert (J:(j<List.length vs)%nat) by (apply nth_error_Some; rewrite Value; discriminate); lia.
     + intros Many; pose proof (@argument_block_bounds G c d F budget (List.length vs) L Bounds Fit ltac:(lia)) as [Above End].
       rewrite (@call_register d next RSI ltac:(discriminate)),Pointer; split.
-      * rewrite call_stack,(@call_sp_unsigned G d Room); lia.
+      * left; rewrite call_stack,(@call_sp_unsigned G d Room); lia.
       * rewrite <-Count; lia.
 Qed.
 Print Assumptions physical_incoming_abi.

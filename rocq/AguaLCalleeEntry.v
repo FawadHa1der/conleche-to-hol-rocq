@@ -4,9 +4,9 @@
 From Stdlib Require Import Lists.List Bool.Bool ZArith.ZArith micromega.Lia.
 From ConLeche Require Import X64Words X64 X64RegFrame AguaL AguaLGenObserve AguaLCompileContext AguaLLocalState
   AguaLFunctionAllocation AguaLFunctionPrologue AguaLMachineLocals AguaLParameterEntry AguaLAllocatedParameters
-  AguaLCopyParameterStep AguaLParameterSeparation.
+  AguaLCopyParameterStep AguaLParameterSeparation AguaLParameterBelow.
 Import ListNotations X64Words X64 X64RegFrame AguaLGenObserve AguaLCompileContext AguaLLocalState AguaLFunctionAllocation
-  AguaLFunctionPrologue AguaLMachineLocals AguaLParameterEntry AguaLAllocatedParameters AguaLCopyParameterStep AguaLParameterSeparation.
+  AguaLFunctionPrologue AguaLMachineLocals AguaLParameterEntry AguaLAllocatedParameters AguaLCopyParameterStep AguaLParameterSeparation AguaLParameterBelow.
 Set Implicit Arguments.
 Module AguaLCalleeEntry.
 Record CalleeEntry c fd vs d : Prop := {
@@ -21,7 +21,9 @@ Record CalleeEntry c fd vs d : Prop := {
     forall j r,nth_error (firstn (AguaL.nparams fd) argRegs) j=Some r -> regs d r=nth j vs (W 0)
     else forall j v,nth_error vs j=Some v -> load 8 (dmem d) (paramAddr d j)=Some (U v);
   ce_stack_arguments : (length argRegs<AguaL.nparams fd)%nat ->
-    (U (regs d RSP)<=U (regs d RSI))%Z /\ (U (regs d RSI)+8*Z.of_nat (AguaL.nparams fd)<=wordModulus)%Z
+    ((U (regs d RSP)<=U (regs d RSI))%Z \/
+      (U (regs d RSI)+8*Z.of_nat (AguaL.nparams fd)<=U (regs d RSP)-8*Z.of_nat (functionFrame fd))%Z) /\
+    (U (regs d RSI)+8*Z.of_nat (AguaL.nparams fd)<=wordModulus)%Z
 }.
 Lemma argument_prologue_free r : In r argRegs -> ~prologueRegisters r.
 Proof. cbn [argRegs In]; unfold prologueRegisters,regUnion,oneReg; intuition congruence. Qed.
@@ -49,10 +51,10 @@ Proof.
         ltac:(unfold prologueRegisters,regUnion,oneReg; intuition discriminate)); apply Input; exact E.
   - intros Many x X j J b B; destruct (ce_stack_arguments P Many) as [Above Fit].
     assert (NoFrame: AguaLFunctionTrees.AguaLFunctionTrees.frameless fd=false) by (apply stack_parameters_framed; [exact (ce_size P)|exact Many]).
-    apply parameter_frame_separation with (entrySP:=regs d RSP) (words:=functionFrame fd) (count:=length vs).
+    apply parameter_separated_frame with (entrySP:=regs d RSP) (words:=functionFrame fd) (count:=length vs).
     + rewrite (rv_value V); unfold frameBase; rewrite NoFrame; reflexivity.
     + apply Room,NoFrame.
-    + rewrite (rf_regs (rv_frame V) RSI ltac:(unfold prologueRegisters,regUnion,oneReg; intuition discriminate)); exact Above.
+    + rewrite (rf_regs (rv_frame V) RSI ltac:(unfold prologueRegisters,regUnion,oneReg; intuition discriminate)),(ce_count P); exact Above.
     + rewrite (rf_regs (rv_frame V) RSI ltac:(unfold prologueRegisters,regUnion,oneReg; intuition discriminate)),(ce_count P); exact Fit.
     + apply in_seq in X; unfold functionFrame; pose proof (ce_count P); pose proof (ce_size P); lia.
     + exact J.

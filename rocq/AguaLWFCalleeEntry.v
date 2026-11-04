@@ -13,7 +13,9 @@ Record IncomingABI fd vs d : Prop := {
     forall j r,nth_error (firstn (AguaL.nparams fd) argRegs) j=Some r -> regs d r=nth j vs (W 0)
     else forall j v,nth_error vs j=Some v -> load 8 (dmem d) (paramAddr d j)=Some (U v);
   incoming_stack : (List.length argRegs<AguaL.nparams fd)%nat ->
-    (U (regs d RSP)<=U (regs d RSI))%Z /\ (U (regs d RSI)+8*Z.of_nat (AguaL.nparams fd)<=wordModulus)%Z
+    ((U (regs d RSP)<=U (regs d RSI))%Z \/
+      (U (regs d RSI)+8*Z.of_nat (AguaL.nparams fd)<=U (regs d RSP)-8*Z.of_nat (functionFrame fd))%Z) /\
+    (U (regs d RSI)+8*Z.of_nat (AguaL.nparams fd)<=wordModulus)%Z
 }.
 Theorem functionWF_callee_entry t p results stacks f fd d vs : functionWF p t fd=true ->
   List.length vs=AguaL.nparams fd -> IncomingABI fd vs d ->
