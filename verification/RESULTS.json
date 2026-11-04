@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-04T01:30:50.540930+00:00",
+  "recorded_utc": "2026-11-04T01:35:37.379798+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -622,6 +622,12 @@
       "log": "logs/x64-385-data-compiler-kernel.log",
       "manifest": "x64/data-compiler-checkpoint.json",
       "scope": "Structural exact compiler refinement for arbitrarily nested DataStatement programs: Skip, Assign, St8, St64, St64T, St32T, GSet, Scan8, Seq and Ite, under actual WF/optimized temporary demand and shared MemoryState. No compiled-body hypotheses. Copy, While, Call, Return, Break, Stop and whole checker/binary chain remain incomplete."
+    },
+    "rocq_all_axioms_preparation_recursors": {
+      "command": "ROCQ_KEEP_BUILD=1 ./rocq/verify.sh",
+      "exit_code": 0,
+      "log": "logs/rocq-all-axioms-preparation-and-recursor-batch.log",
+      "scope": "Fresh458-module coqc/coqchk audit. Every successful actual axiom branch constructs a model, including propext and choice; actual source fold and exact frontSpec/seen-DAG dependency hoisting preparation connected from empty, with only general inductive blocks restricted. Actual named recursor finite slot construction and whole batch assignment checked. General inductive iota/structure/payload regimes, cached/indexed two-phase driver and whole artifact remain open; explicit foundation metatheory parameters remain visible."
     }
   },
   "latest_source_sha256": {
@@ -1160,8 +1166,8 @@
     "rocq/CoreMainTheorem.v": "721fdbc20154d4d62134cf132a6fabdf267aecc634f65b9ceee87b39405ccd83",
     "rocq/ExportCapstone.v": "74f5e046c088aa1682dafbfcda949b8f1a074f1077795b7ea25785dcdcf2831d",
     "rocq/Tests.v": "70a84eaade707b5baba3882fee0f41e512061730ff92881737518ebd678d9e80",
-    "rocq/verify.sh": "5ec62d603fc9b153343986fe254c3d224f59c308092f71969f832e1360e1b61a",
-    "rocq/_CoqProject": "57c4385fb746dfe28379b2b9ff94436116ddf838444abc7d74336ae99d09b859",
+    "rocq/verify.sh": "4a58a6bc000fc9e926e6d6f2dce8b1436be7bf0565c2311b306eb8e5132b9bc0",
+    "rocq/_CoqProject": "35b4be4c227a26e538b829399cb490a4070c2823e36e2da5f028f58185736e6e",
     "rocq/CoreRigid.v": "3306054a184136c1e3cbf2a34e846d8bfa34300158eed15a2607404ce2f863ca",
     "rocq/IOGrade.v": "4552b6ffcc15b45701a4614ec4f342f94c6c4ff7d9d25d0c6145b21795d9acc3",
     "rocq/IOSubstitution.v": "6bbfd72f96670da5eb9ee5c1c4b62f25fca11212830a364e4c5d993254fd130b",
@@ -1498,7 +1504,30 @@
     "rocq/AcceptedMinorModel.v": "d39f1a70042a093a5593596990f9e5ca726a70290b6d802b1bb31a40161232ee",
     "rocq/FiniteSlotConstruction.v": "1200f80da89f0caf60f8a3b0012284d6d503d583b2bb1999cf4b157a85f67486",
     "rocq/ConstructedBlockRecursor.v": "e8670e63fb2b9d8e7c4021698f096fcfee9832cf48f15c336be6ce2aa972deca",
-    "rocq/GeneratedDeclarationTyping.v": "4ff1da071974c9c37b360572ed5be9ade906ea3f6135b3588a505b37a27183ba"
+    "rocq/GeneratedDeclarationTyping.v": "4ff1da071974c9c37b360572ed5be9ade906ea3f6135b3588a505b37a27183ba",
+    "rocq/SourcePropextValues.v": "4b6cc6420460b1f46ea74b1f93daaa208c60c6aa09ec42c6c2601ca65138f98d",
+    "rocq/SourcePropextModel.v": "b0ed7dd21efcc4aa7f5c76c22ade40f04fb05d3a98dd7b7213d407ee26436cf9",
+    "rocq/SourceChoiceValues.v": "706fd4da25aff857d3609c95ae331ad0bd0414c69032af466ec40e08f367cef8",
+    "rocq/SourceChoiceModel.v": "f92b10c1eb846a3385c950f19df0c73ff43525bcb403a4037f1a86ee83b25e09",
+    "rocq/SourceAxiomSemantic.v": "34016b78a1fa7f879ca83eaf5e2f15f1760b6a8e6e8b8fb2a3ed24c4b666857f",
+    "rocq/SourcePinnedAxioms.v": "ff762c41ca93d67d0ab256d9a1f22eda67927d0fcaa307df9dc4a557ed75a340",
+    "rocq/SourceAllAxioms.v": "a22de9f928a1f4138a22a61201337b04cf19dee0e250253fb94a82871096c808",
+    "rocq/SourceDeclarationAcceptance.v": "2ac830684154209520d31912778789b94c1e2e27ad419af64f7c09861c121411",
+    "rocq/SourceUsedConstants.v": "5babc821391dcc2f20aa30166ca5403961e83ebed757ea81a0f75c0210f1da41",
+    "rocq/SourceHoistWalk.v": "f189ffeac5068f114bbf5dcc7e3db5632bd6406ccf0c98f65f402a1d7633266e",
+    "rocq/SourceHoistIndex.v": "72c2417ca350b15fbb5d024db133a9473c5cbc995dbb0087763b42e21359d1f5",
+    "rocq/SourceHoistTargets.v": "365ead82b228c90201ba34a944a6d8f5d4d6ad9665f7766d10c79daadb913d44",
+    "rocq/SourceHoistSort.v": "042bab6b8e69f05693bf8392e866d6668852768a28873270a23dc98ecc55893c",
+    "rocq/SourcePreparation.v": "02e71c67350d51decd21eaf3ec4ce2206e382bba1873497ce6bf3609c44aa6a1",
+    "rocq/SourcePreparedFold.v": "c3448801facfc714929d3c1bf5738d1cba5827364d6d9978d3670177f6b6c841",
+    "rocq/CheckedSlotCounts.v": "bf1334d85b88332b14a96b636093a5df99f199ae9d30881735ed7d0f295ae680",
+    "rocq/AcceptedSlotConstruction.v": "15117430ffc3143075a55d2ed42fa72ce9ef3e9e8eb5aeb192067a47ee8e4395",
+    "rocq/FiniteAcceptedSlots.v": "56b805d52419bc5e86cf71f398abbe82bea551bbd8a83ac55638fc133aa6471d",
+    "rocq/NamedBlockRecursor.v": "54afe13629ab30b59f871f33a5a2b9806b1a4947c3530f4353d43c590e38a762",
+    "rocq/ConstructedNamedRecursor.v": "f899a107b0e9ed7a0b2a39fab5ec193a752dd35197064db69ffb3c6397fb0e27",
+    "rocq/RecursorBatchFacts.v": "761037227f7fd24f9938cee1271691457c381e271a90974f1daf6aa2430ababd",
+    "rocq/RecursorBatchInstall.v": "30bd50d8518e3f855a042b7350bb04ae79508bfcabe67244c5f3518a5856a0ff",
+    "rocq/ConstructedRecursorBatch.v": "9c61e09398f8324b8f6650f346abccf3b32b6d98a62b51625a6889b54877b951"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",
