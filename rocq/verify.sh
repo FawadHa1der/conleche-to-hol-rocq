@@ -488,6 +488,25 @@ coqc -R . ConLeche AcceptedFormerDomains.v
 coqc -R . ConLeche InstalledFormerReading.v
 coqc -R . ConLeche AcceptedMotiveRange.v
 
+coqc -R . ConLeche SourceIdentityCertificate.v
+coqc -R . ConLeche SourceReduceCertificate.v
+coqc -R . ConLeche SourceOfReduceModel.v
+coqc -R . ConLeche SourceReduceInvariant.v
+coqc -R . ConLeche SourceAxiomInvariant.v
+coqc -R . ConLeche SourceTrustedAxiom.v
+coqc -R . ConLeche SourceTrackedBasis.v
+coqc -R . ConLeche SourceTrackedValues.v
+coqc -R . ConLeche SourceTrustedAcceptance.v
+coqc -R . ConLeche AcceptedRecursorStages.v
+coqc -R . ConLeche AcceptedMotiveModel.v
+coqc -R . ConLeche RecordedMinorSelection.v
+coqc -R . ConLeche AcceptedPrefixApplications.v
+coqc -R . ConLeche StagedSlotModel.v
+coqc -R . ConLeche AcceptedMinorModel.v
+coqc -R . ConLeche FiniteSlotConstruction.v
+coqc -R . ConLeche ConstructedBlockRecursor.v
+coqc -R . ConLeche GeneratedDeclarationTyping.v
+
 echo "Running standalone kernel verifier coqchk..."
 coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotient ConLeche.BasisSyntax \
   ConLeche.Tuple ConLeche.Sigma ConLeche.TaggedSum ConLeche.GraphRec ConLeche.LevelCompareTests ConLeche.BlockPositivity ConLeche.BlockTail \
@@ -515,6 +534,7 @@ coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotie
   ConLeche.SourceBasisStage ConLeche.SourceBasisFacts ConLeche.SourceBasisPreservation ConLeche.SourcePartialIota ConLeche.SourcePartialKnot ConLeche.SourcePartialInvariant ConLeche.SourcePartialTrace ConLeche.FrozenConstructorApplications ConLeche.FrozenBlockParameters ConLeche.InstalledMinorConstructor ConLeche.FrozenBlockRecursor ConLeche.FrozenFormerReading ConLeche.GrowingMotiveTyping ConLeche.GrowingStoredRecursorType ConLeche.AcceptedPrefixParameters \
   ConLeche.SourceCanon ConLeche.SourcePins ConLeche.SourceInductiveStage ConLeche.SourceAxiomPins ConLeche.SourceTrustStage ConLeche.SourceCheckDecl ConLeche.SourceBasicAcceptance ConLeche.FrozenRecursorTransfer ConLeche.FrozenRecursorInvariance ConLeche.AssignedFrozenRecursorReading ConLeche.PrefixRestoration ConLeche.AcceptedMinorFrames ConLeche.GrowingSlotKinds ConLeche.GrowingSlotList ConLeche.GrowingSlotModel ConLeche.BlockPrefixPositions ConLeche.BlockPrefixBindings \
   ConLeche.SourceFoldFalse ConLeche.SourceCheckerSplit ConLeche.SourceIndex ConLeche.SourceIndexPrefix ConLeche.SourcePrepareFront ConLeche.SourceFresh ConLeche.SourceTrustCompilerModel ConLeche.AcceptedSelectedMinor ConLeche.AcceptedFormerDomains ConLeche.InstalledFormerReading ConLeche.AcceptedMotiveRange \
+  ConLeche.SourceIdentityCertificate ConLeche.SourceReduceCertificate ConLeche.SourceOfReduceModel ConLeche.SourceReduceInvariant ConLeche.SourceAxiomInvariant ConLeche.SourceTrustedAxiom ConLeche.SourceTrackedBasis ConLeche.SourceTrackedValues ConLeche.SourceTrustedAcceptance ConLeche.AcceptedRecursorStages ConLeche.AcceptedMotiveModel ConLeche.RecordedMinorSelection ConLeche.AcceptedPrefixApplications ConLeche.StagedSlotModel ConLeche.AcceptedMinorModel ConLeche.FiniteSlotConstruction ConLeche.ConstructedBlockRecursor ConLeche.GeneratedDeclarationTyping \
   ConLeche.AssignedFormerApplications ConLeche.ConstructorGroupFacts ConLeche.SourceLiteral ConLeche.SourceStuck ConLeche.AcceptedFormerInstall ConLeche.SourceWhnf ConLeche.SourceDelta ConLeche.SourceProjection ConLeche.ProjectionPoint ConLeche.SourceEta ConLeche.FormerEnvInstall ConLeche.ConstructorEnvInstall ConLeche.ResolvedBlockValues ConLeche.SourceDefEq ConLeche.SourceLambda ConLeche.SourceQuick ConLeche.SourcePropExecution ConLeche.SourceConstants ConLeche.SourcePropPoint ConLeche.CurriedConstructorInstall ConLeche.CurriedFormerInstall ConLeche.SourceFull ConLeche.SourceIOPi ConLeche.FlatConstructorInstall ConLeche.SourceIO ConLeche.FlatBlockTyping ConLeche.SourceFrame ConLeche.SourceContext ConLeche.DeclaredCrestReading ConLeche.ConstructorTypeReading ConLeche.CoreKnot ConLeche.HoleFitAcc ConLeche.BoundInvariant ConLeche.FlatTeleAcc ConLeche.FlatReading \
   ConLeche.QuotAfterDeclarations ConLeche.QuotIotaExecution ConLeche.FieldInvariants ConLeche.CtorWalkFacts ConLeche.CtorReturn ConLeche.NormalTeleAcc \
   ConLeche.NatAfterDeclarations ConLeche.NatIotaExecution ConLeche.IotaRunFacts ConLeche.FlatPosAcc \
