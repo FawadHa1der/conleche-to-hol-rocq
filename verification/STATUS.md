@@ -289,3 +289,5 @@ HOL actual WF definition installation now creates and preserves its characterist
 
 The663-module x64 checkpoint closes source-fuel mutual compiler refinement for arbitrary recursive call graphs, nested loops, ordinary calls and optimized tail calls. The final theorem supplies its own callee/body simulations. programWF, physical layout/segment, incoming ABI, memory and unchecked-leaf-space conditions remain explicit. Exact entry/trampoline layout construction, staged checker lowering and checker.s correspondence remain open. All664 manifest hashes verified. See `x64/recursive-compiler-checkpoint.json`.
 
+HOL accepted WF clauses now prove actual Nat.div/Nat.mod literal-value laws, including divisor zero, with11 lemmas in full replay. Stored structural dependencies supply the arithmetic used in strong induction. GCD, shift and bitwise native laws, general inductives and cached/artifact closure remain open. Audit: `logs/source-nat-wf-divmod-hol.log`.
+
