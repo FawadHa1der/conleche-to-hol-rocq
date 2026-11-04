@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-04T03:56:45.266941+00:00",
+  "recorded_utc": "2026-11-04T04:05:12.723345+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -864,6 +864,13 @@
       "exit_code": 0,
       "log": "logs/source-axiom-stage-hol.log",
       "scope": "Fresh full HOL replay with16 ofReduce, exact axiom stage and constructed model lemmas. Every actual axiom branch preserves a graded/scoped model given source callsSound and retained reduce identity invariant; unsupported/Quot.sound/sorry error order is preserved. Retained identity composition, general inductives, remaining semantic services, cached dispatcher and artifact linkage remain open."
+    },
+    "x64_no_call_structural_compiler": {
+      "command": "./verification/x64/verify_components.sh",
+      "exit_code": 0,
+      "log": "logs/x64-557-no-call-compiler-kernel.log",
+      "manifest": "x64/no-call-compiler-checkpoint.json",
+      "scope": "Full structural call-free compiler theorem for actual stmtCalls=false, covering data, Return, Stop, all specialized if-abort selectors, arbitrary nested Seq/Ite/While/Break and all seven upstream-style continuations, including tail-continuation forwarding. Actual source-fuel induction discharges all body/backedge contracts. Explicit checked result-count and finite source-heap domain invariants retained; caller/callee, whole-function entry/exit, initial/staged/artifact and revision-semantic links remain open."
     }
   },
   "latest_source_sha256": {
@@ -1186,7 +1193,7 @@
     "rocq/AguaLFrameLocals.v": "a0881f34f29803f992322d70caa45104ea2f91e4497688ea548cae1fe201999e",
     "rocq/AguaLStackCheckOwnership.v": "89d1610d882947d214c2e6fc02471fe9c7bff7878a6ba25da463466d4323ba8c",
     "rocq/AguaLTests.v": "4bfd0efdeed6459705c34aaa2e0d84315b35ec14788ed4132913927538a37489",
-    "verification/x64/verify_components.sh": "0844d3f703d21cfe3ec6b2a4918e45a27e5f307ac02a26dded22320c2d4b9759",
+    "verification/x64/verify_components.sh": "54082652490cc1f09256dd9d2e327ac72c7a92111e59aae39bda96dc71f5b477",
     "rocq/X64CallHoare.v": "abcb8df9371ab1737666fe6a5fb25e745117fd89fd71c1fd3401cb47379ed70e",
     "rocq/X64WhileHoare.v": "52a8f4369d8f8edbed822257c1d9dcf8f92626dec9793cb4a39d5f0d8e13bc2b",
     "rocq/AguaLWhileCommand.v": "b140c60397634ec4b26c32e16ca6fb303cb435ec9f4a41082ec74b0f62a46b39",
@@ -1462,7 +1469,18 @@
     "rocq/AguaLReturnWorkFrames.v": "0b9b0d195e1504cab1413084f0a01d323dd05cb7bef5904ee793a9a4a7f9e9ca",
     "rocq/AguaLDirectReturnErrorFrames.v": "ced69002f11a5d7aeb69980571e0b2a171fa67025e778b647a7e99249a99bb6a",
     "rocq/AguaLActualReturnErrorFrames.v": "eff77d8f5a0f22a1a7a8edd2c3d39a6e019fcd4e09395af5d45fb2a931316bb1",
-    "rocq/AguaLPhysicalReturn.v": "00500e49fceb663ffeda6d15a50854aab64d9da7907fffbad09e19c68d6e062f"
+    "rocq/AguaLPhysicalReturn.v": "00500e49fceb663ffeda6d15a50854aab64d9da7907fffbad09e19c68d6e062f",
+    "rocq/AguaLStatementContract.v": "289ce9d6a3aaf91459df432b9f67a12abca9132476c4fb0036416d139007558d",
+    "rocq/AguaLStatementLeaves.v": "985e06bb0bf74f3062b7158461a1d56cc4a6065e687acf0c5973dc7ae209f4e4",
+    "rocq/AguaLStatementTail.v": "bbbb29a66fd1ae322eaf6ac0ec26ec71022e46768d5b0a245e4202c399d6caeb",
+    "rocq/AguaLStatementSequence.v": "0f74b0ea6efb3351a500c0d8ab38ed18490e6e2e1e4858eacf8933aa5af812f4",
+    "rocq/AguaLStatementIf.v": "2243c137b2b7065033d49929e848143bce2e5c38425751c257a63f2dc03d1b6c",
+    "rocq/AguaLStatementWhile.v": "2364d0aa5c08953f10e1bd9d3fb0c08315c96e4bee4003fe2a5bbf53a0f6b153",
+    "rocq/AguaLFramedAbortRegister.v": "4715be10f343e1aded462d01ab82f05f339867256dc3dfcd81ea631f93a46acb",
+    "rocq/AguaLFramedConditionRegisters.v": "bfdc3197d4de51bd9a5595f7393d38e908a8fb2071184e756326d866d4f1a2c2",
+    "rocq/AguaLStatementIfAbort.v": "9d794f8410545f00f5b7569950397d7ee1f55f3a60580ad58e444e117b32b85c",
+    "rocq/AguaLNoCallStatements.v": "b8792c623e073f04270c407386326067de69b95d365f0d59828ccfc3d9becd06",
+    "rocq/AguaLNoCallCompiler.v": "0b7bb38f6e1eaa6d8e6556f3f8b60f3a7a782a42bdc0084907da38183ef0b625"
   },
   "latest_rocq_source_sha256": {
     "rocq/verify.sh": "d82609103ba3393eea646183d533470b0ea67111355ecfc6687ef941b1fc30d8",
