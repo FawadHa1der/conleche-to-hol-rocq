@@ -283,3 +283,5 @@ HOL actual accepted WF definitions now establish all installed characteristic cl
 
 The646-module x64 checkpoint proves complete actual calling functions whose callees are call-free, including ordinary/optimized tail calls, structural bodies and loops, prologue, ABI and selective initialization, default/explicit results, RET and stack exhaustion. Actual stack-table bounds follow from programWF. General recursive callee closure and whole checker-to-artifact execution remain open. All647 manifest hashes verified. See `x64/complete-calling-function-checkpoint.json`.
 
+The751-module main Rocq audit closes actual six-slot memoized-knot simulation, eager cache transactions and basis-backed primitive-foundation checker soundness. Complete pure-knot name preservation and actual native capability guards, recognized constructor metadata and read support also pass. All sources byte-match the retained fresh build; no global axioms or unsafe kernel flags are reported. General inductive assembly, full two-phase cached frontend and checker-to-artifact linkage remain open. Audit: `logs/rocq-cached-knot-foundation-resolution-and-read-support.log`.
+
