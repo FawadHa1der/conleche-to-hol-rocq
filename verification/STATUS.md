@@ -203,3 +203,5 @@ The516-module main Rocq audit proves whole-cache effects, exact reverse-array an
 HOL actual Nat/False/Empty basis acceptance now constructs graded models for all8 entries; batch lookup/graded transport preserves old declarations. Full replay includes18 new lemmas. Eq/Quot grading, full dispatcher/services and cached/artifact closure remain open. Audit: `logs/source-basis-grading-hol.log`.
 
 The462-module x64 checkpoint derives physical expression/condition state from exact upstream zero-or-range TmpFit and unallocated-local SlotFit, including frameless allocated leaves. FunctionWF supplies arithmetic locals fit. Actual GSet source-step/MOV preserves updated MemRel/SPost or original MemRel/GPost on ca_error. Remaining command writes/control/calls, allocation and whole checker-to-binary closure stay open. See `x64/exact-frame-global-checkpoint.json`.
+
+HOL actual Eq basis acceptance now constructs all3 graded entries, including its dependent recursor motive, Eq.refl minor and proof argument. Full replay checks17 new lemmas. Quot grading, complete dispatcher/services and cached/artifact closure remain open. Audit: `logs/source-eq-grading-hol.log`.
