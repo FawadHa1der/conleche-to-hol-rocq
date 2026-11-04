@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-04T04:37:06.070888+00:00",
+  "recorded_utc": "2026-11-04T04:46:07.687944+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -927,6 +927,13 @@
       "exit_code": 0,
       "log": "logs/source-nat-certificate-install-hol.log",
       "scope": "Full HOL replay with11 new lemmas. Actual accepted structural-definition checks and sound calls derive all installed Nat recurrence equations under the exact two-Nat context, including typing, frames and substitution, without a semantic equation premise. Recurrence persistence, literal arithmetic consequences, other native services, broader inductives and cached/artifact closure remain open."
+    },
+    "x64_physical_call_to_leaf": {
+      "command": "./verification/x64/verify_components.sh",
+      "exit_code": 0,
+      "log": "logs/x64-588-physical-leaf-call-kernel.log",
+      "manifest": "x64/physical-leaf-call-checkpoint.json",
+      "scope": "Actual CALL push, physical heap/frame preservation, disjointness of stack arguments, both incoming ABI modes, caller return/error post transfer, and concrete CALL to fully compiled call-free callee without a callee-refinement premise. Argument evaluation/result copying and recursive/tail calls plus staging/artifact chain remain open."
     }
   },
   "latest_source_sha256": {
@@ -1249,7 +1256,7 @@
     "rocq/AguaLFrameLocals.v": "a0881f34f29803f992322d70caa45104ea2f91e4497688ea548cae1fe201999e",
     "rocq/AguaLStackCheckOwnership.v": "89d1610d882947d214c2e6fc02471fe9c7bff7878a6ba25da463466d4323ba8c",
     "rocq/AguaLTests.v": "4bfd0efdeed6459705c34aaa2e0d84315b35ec14788ed4132913927538a37489",
-    "verification/x64/verify_components.sh": "d4fc9304fa09c99192ba811bb91a8cb8d86609b06fdaf4a56c701b9925ef2215",
+    "verification/x64/verify_components.sh": "6aab317c1cc2793ff4d72e5e1407187ddcf67c65b15a618d81ab1df45805e3f3",
     "rocq/X64CallHoare.v": "abcb8df9371ab1737666fe6a5fb25e745117fd89fd71c1fd3401cb47379ed70e",
     "rocq/X64WhileHoare.v": "52a8f4369d8f8edbed822257c1d9dcf8f92626dec9793cb4a39d5f0d8e13bc2b",
     "rocq/AguaLWhileCommand.v": "b140c60397634ec4b26c32e16ca6fb303cb435ec9f4a41082ec74b0f62a46b39",
@@ -1561,7 +1568,13 @@
     "rocq/AguaLNoCallFunction.v": "d8c838121245b3d9ca3582e5adcd2ea5bc38dd7ee9c803300bb13bb33b6a3951",
     "rocq/AguaLNoCallStackFacts.v": "19d95a3c44fd03a5a1305090f326642950646e189936443c4e00035ff63a6cc4",
     "rocq/AguaLPrologueErrorFrames.v": "ca9b84f18512d4fec7aaad1d4b79072e6e152bcff9068e5283ca6412527ea54d",
-    "rocq/AguaLNoCallFunctionComplete.v": "10078fbcc3a681c8acc8ea381b5daa450ab76588fde72c92a0870a6844f6cdf4"
+    "rocq/AguaLNoCallFunctionComplete.v": "10078fbcc3a681c8acc8ea381b5daa450ab76588fde72c92a0870a6844f6cdf4",
+    "rocq/AguaLPhysicalCallPush.v": "24f201ea52d5c0d48018337eecf8832e39ac7be01911c8658795533de3a97b39",
+    "rocq/AguaLPhysicalArgumentGeometry.v": "c0a06689ded6ffaa32b579074ee78f43390ebef605fce1a0004334571992a53a",
+    "rocq/AguaLPhysicalIncomingABI.v": "6671a5063923dc9d6bfacc0b441e528ec0c047f5727b89411f549d6ad6bab6b5",
+    "rocq/AguaLPhysicalCallPost.v": "74d9a31d4c1abf6739967e7c163466e6e1f9c68f9e89e55c9e1418e3fc5598af",
+    "rocq/X64CallContinuation.v": "a68e8062b9a88b5c72ada0340639d89962590de46a4d90ec7bdbdd5f3d0617b0",
+    "rocq/AguaLPhysicalLeafCall.v": "0b26108cea92b79273ff45284e55c39d1517d9ce8e07c888c8d566b8b9c65f47"
   },
   "latest_rocq_source_sha256": {
     "rocq/verify.sh": "d4a5ffa6b7277a7978532154364ba9b3189ef6982e35db866f959d8cde1006d6",
