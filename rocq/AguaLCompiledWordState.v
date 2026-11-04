@@ -1,0 +1,55 @@
+(** Complete St64 source-step correspondence, including every optimized
+    generator selector and fallback, restores the shared CompilerState.
+    Writable-cell separation remains an explicit physical heap invariant. *)
+From Stdlib Require Import Lists.List Strings.String ZArith.ZArith micromega.Lia.
+From ConLeche Require Import X64Words X64 X64Hoare X64Frames X64FullFrame X64Ownership X64ExitHoare AguaL AguaLBce AguaLBceState
+  AguaLTemps AguaLCompileContext AguaLCompileStmt AguaLExprContract AguaLEvalStore AguaLWordCommand AguaLCompilerWF AguaLWFStoreInputs
+  AguaLTableState AguaLTableWordUpdate AguaLHeapUpdateDomains AguaLEvaluationState AguaLStackState AguaLCompilerState
+  AguaLWFLeafSafe AguaLHeapStackFrame AguaLHeapWriteRegions AguaLDirectReturnFacts AguaLCommandRegisters AguaLStableBases.
+Import ListNotations X64Words X64 X64Hoare X64Frames X64FullFrame X64Ownership X64ExitHoare AguaLBce AguaLBceState
+  AguaLTemps AguaLCompileContext AguaLCompileStmt AguaLExprContract AguaLEvalStore AguaLWordCommand AguaLCompilerWF AguaLWFStoreInputs
+  AguaLTableState AguaLTableWordUpdate AguaLHeapUpdateDomains AguaLEvaluationState AguaLStackState AguaLCompilerState
+  AguaLWFLeafSafe AguaLHeapStackFrame AguaLHeapWriteRegions AguaLDirectReturnFacts AguaLCommandRegisters AguaLStableBases.
+Open Scope Z_scope.
+Set Implicit Arguments.
+Module AguaLCompiledWordState.
+Definition WordWriteSafe c t w l d a j := WordSeparated c w d a j /\
+  WordRestSafe c t w l d (AguaL.tier0 a) (wordRegion w a j) /\ LocalsSafe c d (wordRegion w a j).
+Theorem compiled_word_store c t path p fuel w l d budget a i e : CompilerState c t w l d budget ->
+  stmtWF p (localsCount c) t (AguaL.St64 a i e)=true -> (tempsE (pairExpr i e)<=budget)%nat ->
+  (forall j,U j<Z.of_nat (List.length (AguaL.words (AguaL.heap l) (AguaL.tier0 a))) -> WordWriteSafe c t w l d a j) ->
+  match AguaL.step p (AguaL.exec p fuel) (AguaL.St64 a i e) l with
+  | AguaL.Ok (signal,l')=>signal=AguaL.Normal /\ Triple (compileS c path (AguaL.St64 a i e)) (fun u=>u=d)
+      (fun u=>CompilerState (withFacts c (postF (boundsFacts c) (AguaL.St64 a i e))) t w l' u budget /\ StableBases d u)
+  | AguaL.Error err=>err=AguaL.OutOfBounds /\ Exits (compileS c path (AguaL.St64 a i e)) "ca_error"%string (fun u=>u=d)
+  end.
+Proof.
+  intros State WF Bound WriteSafe; pose proof (compiler_stack State) as Stack; pose proof (stack_evaluation Stack) as Eval.
+  pose proof (@evaluation_word_pre c t p w l d budget a i e Eval (compiler_relative State) WF Bound) as Pre.
+  destruct (AguaL.step p (AguaL.exec p fuel) (AguaL.St64 a i e) l) as [[signal l']|err] eqn:Step.
+  - pose proof Step as SourceStep; cbn [AguaL.step] in Step.
+    destruct (AguaL.evalE i l) as [j|ei] eqn:I; [|discriminate].
+    destruct (AguaL.evalE e l) as [v|ee] eqn:E; cbn [AguaL.bind] in Step; [|discriminate].
+    unfold AguaL.bound in Step; destruct (U j <? Z.of_nat (List.length (AguaL.words (AguaL.heap l) (AguaL.tier0 a)))) eqn:InBounds; [|discriminate].
+    apply Z.ltb_lt in InBounds; inversion Step; subst signal l'; split; [reflexivity|].
+    destruct (WriteSafe j InBounds) as [Own [Rest LocalSafe]].
+    pose proof (@compile_st64_correct c w l d path a i e j v budget I E InBounds Pre Own) as Correct.
+    eapply triple_weaken; [intros u Eq; exact Eq| |exact (@triple_keeps _ _ _ d eq_refl Correct)].
+    intros u [Result Keep]; pose proof (word_result_frame Result) as Frame.
+    assert (PoolFrame:FullFrame (fun r=>In r (pool c)) (union (pairRegion c d i e) (wordRegion w a j)) d u).
+    { eapply full_weaken with (A:=wordRegisters c); [intros r [R|R]; [exact R|apply scratch_in_pool,R]|intros q Q; exact Q|exact Frame]. }
+    assert (TableFree:~In R15 (pool c)) by (intro Member; exact (proj2 (proj2 (proj2 (@pool_no_reserved c R15 Member))) eq_refl)).
+    assert (TempSafe:TableSafe c t w l d (pairRegion c d i e)).
+    { eapply table_safe_mono; [|exact (evaluation_separate Eval)]; unfold pairRegion,footprint; apply temp_mono; lia. }
+    split; [|exact (@pool_stable_bases c d u _ PoolFrame)].
+    eapply compiler_post_state with (p:=p) (fuel:=fuel);
+      [exact State| |exact PoolFrame|exact TableFree|exact SourceStep].
+    eapply stack_after_heap_frame; [exact Stack| |apply sizes_set64|reflexivity|exact PoolFrame| |exact Keep].
+    + eapply table_word_update; [exact (evaluation_table Eval)|apply word_rest_union; [exact TempSafe|exact Rest]|
+        exact PoolFrame|exact TableFree|apply set64_heap_update|exact (word_result_array Result)].
+    + apply local_safe_union; [|exact LocalSafe]. unfold pairRegion,footprint; apply locals_temp_safe.
+      pose proof (evaluation_fit Eval); change (8*Z.of_nat (localsCount c+0+tempsE (pairExpr i e))<=wordModulus); lia.
+  - exact (@compile_st64_error c w l d path a i e budget p (AguaL.exec p fuel) err Step Pre (@compiler_analysis c t w l d budget State)).
+Qed.
+Print Assumptions compiled_word_store.
+End AguaLCompiledWordState.

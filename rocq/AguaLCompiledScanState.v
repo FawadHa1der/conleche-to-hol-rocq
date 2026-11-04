@@ -2,17 +2,17 @@
 From Stdlib Require Import Lists.List Strings.String ZArith.ZArith micromega.Lia.
 From ConLeche Require Import X64Words X64Hoare X64Ownership X64ExitHoare AguaL AguaLCompileContext AguaLCompileStmt
   AguaLHeapView AguaLLocalState AguaLTableState AguaLCompilerWF AguaLEvaluationState AguaLStackState AguaLWFBulkInputs
-  AguaLScanCode AguaLScanCommand AguaLScanRefinement AguaLWFScan AguaLBce AguaLLocalUpdate AguaLCompilerState.
+  AguaLScanCode AguaLScanCommand AguaLScanRefinement AguaLWFScan AguaLBce AguaLLocalUpdate AguaLCompilerState AguaLStableBases.
 Import ListNotations X64Words X64Hoare X64Ownership X64ExitHoare AguaLCompileContext AguaLCompileStmt
   AguaLHeapView AguaLLocalState AguaLTableState AguaLCompilerWF AguaLEvaluationState AguaLStackState AguaLWFBulkInputs
-  AguaLScanCode AguaLScanCommand AguaLScanRefinement AguaLWFScan AguaLBce AguaLLocalUpdate AguaLCompilerState.
+  AguaLScanCode AguaLScanCommand AguaLScanRefinement AguaLWFScan AguaLBce AguaLLocalUpdate AguaLCompilerState AguaLStableBases.
 Set Implicit Arguments.
 Module AguaLCompiledScanState.
 Theorem compiled_scan c t path p fuel w l d budget x s i e classes : CompilerState c t w l d budget ->
   stmtWF p (localsCount c) t (AguaL.Scan8 x s i e classes)=true ->
   match AguaL.step p (AguaL.exec p fuel) (AguaL.Scan8 x s i e classes) l with
   | AguaL.Ok (signal,l')=>signal=AguaL.Normal /\
-      Triple (compileS c path (AguaL.Scan8 x s i e classes)) (fun u=>u=d) (fun u=>CompilerState (withFacts c (postF (boundsFacts c) (AguaL.Scan8 x s i e classes))) t w l' u budget)
+      Triple (compileS c path (AguaL.Scan8 x s i e classes)) (fun u=>u=d) (fun u=>CompilerState (withFacts c (postF (boundsFacts c) (AguaL.Scan8 x s i e classes))) t w l' u budget /\ StableBases d u)
   | AguaL.Error err=>err=AguaL.OutOfBounds /\ Exits (compileS c path (AguaL.Scan8 x s i e classes)) "ca_error"%string (fun u=>u=d)
   end.
 Proof.
@@ -27,7 +27,8 @@ Proof.
   destruct (AguaL.step p (AguaL.exec p fuel) (AguaL.Scan8 x s i e classes) l) as [[signal l']|err] eqn:Step; [|exact Correct].
   destruct Correct as [Signal Correct]; rewrite Signal in Step; split; [exact Signal|].
   eapply triple_weaken; [intros u Eq; exact Eq| |exact (@triple_keeps _ _ _ d eq_refl Correct)].
-  intros u [[Update [Locals Cache]] Keep]; eapply compiler_post_state with (p:=p) (fuel:=fuel);
+  intros u [[Update [Locals Cache]] Keep]; split; [|eapply assignment_stable_bases; [exact (evaluation_allocation Eval)|exact Update]].
+  eapply compiler_post_state with (p:=p) (fuel:=fuel);
     [exact State| |exact (local_update_frame Update)| |exact Step].
   - eapply stack_after_local_update with (e:=AguaL.Const (W 0));
       [exact Stack|exact X|cbn [AguaLTemps.AguaLTemps.tempsE]; lia| |exact Update|exact Locals|exact Cache|exact Keep].
