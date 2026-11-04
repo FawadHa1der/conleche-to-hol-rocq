@@ -291,3 +291,5 @@ The663-module x64 checkpoint closes source-fuel mutual compiler refinement for a
 
 HOL accepted WF clauses now prove actual Nat.div/Nat.mod literal-value laws, including divisor zero, with11 lemmas in full replay. Stored structural dependencies supply the arithmetic used in strong induction. GCD, shift and bitwise native laws, general inductives and cached/artifact closure remain open. Audit: `logs/source-nat-wf-divmod-hol.log`.
 
+HOL accepted WF clauses now derive actual GCD and both shift numeral readings for all operands, with9 lemmas in full replay. Bitwise/native service closure is tested separately after this snapshot; general inductives and cached/artifact closure remain open. Audit: `logs/source-nat-wf-gcd-shift-hol.log`.
+
