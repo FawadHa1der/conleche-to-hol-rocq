@@ -759,6 +759,45 @@ coqc -R . ConLeche RetainedFieldBounds.v
 coqc -R . ConLeche AbsoluteFieldChecks.v
 coqc -R . ConLeche AcceptedCrestContext.v
 coqc -R . ConLeche AcceptedFieldBounds.v
+coqc -R . ConLeche SourceShiftDelta.v
+coqc -R . ConLeche SourceShiftNative.v
+coqc -R . ConLeche SourceShiftLazy.v
+coqc -R . ConLeche SourceShiftProjection.v
+coqc -R . ConLeche SourceShiftLazyProjection.v
+coqc -R . ConLeche SourceShiftStuck.v
+coqc -R . ConLeche SourceShiftEqualityBody.v
+coqc -R . ConLeche SourceShiftNormal.v
+coqc -R . ConLeche SourceShiftFabrication.v
+coqc -R . ConLeche SourceShiftMajorBranches.v
+coqc -R . ConLeche SourceShiftMajorConversion.v
+coqc -R . ConLeche SourceShiftMajorPreparation.v
+coqc -R . ConLeche SourceShiftIotaLists.v
+coqc -R . ConLeche SourceShiftFireCheck.v
+coqc -R . ConLeche SourceShiftIota.v
+coqc -R . ConLeche SourceShiftCoreBody.v
+coqc -R . ConLeche SourceBulkFrames.v
+coqc -R . ConLeche SourceProjectionFrames.v
+coqc -R . ConLeche SourceInferenceFrames.v
+coqc -R . ConLeche SourceKnotShift.v
+coqc -R . ConLeche SourceKnotDepth.v
+coqc -R . ConLeche RecordedConstructorChecks.v
+coqc -R . ConLeche CheckedConstructorConditions.v
+coqc -R . ConLeche CheckedLargeGraph.v
+coqc -R . ConLeche ConstructedCheckedBatch.v
+coqc -R . ConLeche CheckedIndexSorts.v
+coqc -R . ConLeche IndexOpening.v
+coqc -R . ConLeche CheckedIndexBounds.v
+coqc -R . ConLeche RestrictedIndexBounds.v
+coqc -R . ConLeche AcceptedIndexBounds.v
+coqc -R . ConLeche SourceIndexedGraph.v
+coqc -R . ConLeche ConstructedIndexedBatch.v
+coqc -R . ConLeche BlockProjectionScopes.v
+coqc -R . ConLeche AcceptedParameterCoherence.v
+coqc -R . ConLeche ParameterHoleContext.v
+coqc -R . ConLeche ConstructorHoleContext.v
+coqc -R . ConLeche ParameterCrestConditions.v
+coqc -R . ConLeche ConstructorStageConditions.v
+coqc -R . ConLeche ConstructedConstructorBatch.v
 coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotient ConLeche.BasisSyntax \
   ConLeche.Tuple ConLeche.Sigma ConLeche.TaggedSum ConLeche.GraphRec ConLeche.LevelCompareTests ConLeche.BlockPositivity ConLeche.BlockTail \
   ConLeche.AccessNested ConLeche.AccessGroups ConLeche.AccessParamGroup \
@@ -798,5 +837,5 @@ coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotie
   ConLeche.CachedProofIrrelevance ConLeche.CachedFabrication ConLeche.CachedMajorGuards ConLeche.CachedMajorTypes ConLeche.CachedMajorBranches ConLeche.CachedMajorConversion ConLeche.CachedMajorPreparation ConLeche.CachedFireCheck ConLeche.CachedStoredFrames ConLeche.CachedIotaPrepared ConLeche.CachedIotaReduction ConLeche.CachedIotaFrames ConLeche.CachedSpinalReduction ConLeche.CachedProjectionFrames ConLeche.CachedCoreStep ConLeche.CachedCoreLoop ConLeche.NonpointMajor ConLeche.AcceptedMajorLaw ConLeche.AcceptedSourceIota ConLeche.OrdinaryIotaInstance ConLeche.OrdinaryIotaExecution ConLeche.AcceptedIotaInstance ConLeche.StoredNestedPins ConLeche.StoredRecursorLayout ConLeche.StoredRulesScopeInstall ConLeche.SingletonConstructorDecode ConLeche.SingletonFlatRecursor ConLeche.SingletonRecursorValue \
   ConLeche.CachedNormalFrames ConLeche.CachedNormalLoop ConLeche.CachedEqualityBasics ConLeche.CachedLambdaInner ConLeche.CachedOpenedComparison ConLeche.CachedLambdaEquality ConLeche.CachedQuickEquality ConLeche.CachedStructureBody ConLeche.CachedStructureCertificates ConLeche.CachedEtaCertificate ConLeche.CachedAlternatives ConLeche.CachedStuckCertificates ConLeche.CachedPropRead ConLeche.CachedPropositionCertificate ConLeche.StoredRhsScopeInstall ConLeche.IndexedSingletonFields ConLeche.SingletonFieldChecks ConLeche.IndexedSingletonDecode ConLeche.IndexedSingletonFlatRecursor ConLeche.IndexedSingletonRecursorValue ConLeche.OpenFieldContext ConLeche.CheckedSingletonDomains ConLeche.SingletonIndexTransport ConLeche.SingletonDomainTransport ConLeche.OpenTelescopeContext ConLeche.LargeEliminationGuard ConLeche.RetainedIndexFit ConLeche.CheckedZeroDomains ConLeche.AcceptedSingletonFields \
   ConLeche.CachedDeltaBranches ConLeche.CachedDeltaStep ConLeche.CachedLazyNative ConLeche.CachedLazyLoop ConLeche.CachedLazyProjection ConLeche.CachedCongruence ConLeche.CachedStuckEquality ConLeche.CachedPairNormalization ConLeche.CachedEqualityTail ConLeche.CachedQuickFallback ConLeche.CachedEqualityBody ConLeche.CachedExecutable ConLeche.SourceShift ConLeche.SourceShiftFrames ConLeche.LargeConstructorGroups ConLeche.AcceptedSingletonConditions ConLeche.SingletonFrozenRecursor ConLeche.AcceptedSingletonPrefix ConLeche.AcceptedLargeGraph ConLeche.NamedLargeRecursor ConLeche.LargeRecursorBatch ConLeche.ConstructedLargeBatch \
-  ConLeche.SourceShiftGuards ConLeche.SourceShiftProp ConLeche.SourceShiftReduction ConLeche.SourceShiftCalls ConLeche.SourceShiftProofIrrelevance ConLeche.SourceShiftBulk ConLeche.SourceShiftInferenceGuards ConLeche.SourceShiftInference ConLeche.SourceShiftLists ConLeche.SourceShiftStructure ConLeche.SourceShiftEta ConLeche.SourceShiftLambda ConLeche.SourceShiftQuick ConLeche.SourceBindingContext ConLeche.SourceVariableBindings ConLeche.SourceOpenBindings ConLeche.CrestBindingSyntax ConLeche.HoleBindingSyntax ConLeche.OpenCanonicalContext ConLeche.ParameterSubstitutionTyping ConLeche.SourceHoleSatisfaction ConLeche.MemberHoleAnnotations ConLeche.MemberHoleContext ConLeche.FormerLookupFacts ConLeche.AcceptedHoleContext ConLeche.AcceptedCrestGrading ConLeche.NormalSourceFrames ConLeche.NormalSourceTyping ConLeche.CheckedUniverseDomains ConLeche.RetainedFieldBounds ConLeche.AbsoluteFieldChecks ConLeche.AcceptedCrestContext ConLeche.AcceptedFieldBounds ConLeche.BuiltinInterpretation ConLeche.OpenTyping ConLeche.NatIota ConLeche.NatInstall ConLeche.QuotInstall ConLeche.EqInstall ConLeche.ZeroInstall ConLeche.BasisTests ConLeche.ScanTests ConLeche.ExportCapstone ConLeche.CoreMainTheorem ConLeche.Tests
+  ConLeche.SourceShiftGuards ConLeche.SourceShiftProp ConLeche.SourceShiftReduction ConLeche.SourceShiftCalls ConLeche.SourceShiftProofIrrelevance ConLeche.SourceShiftBulk ConLeche.SourceShiftInferenceGuards ConLeche.SourceShiftInference ConLeche.SourceShiftLists ConLeche.SourceShiftStructure ConLeche.SourceShiftEta ConLeche.SourceShiftLambda ConLeche.SourceShiftQuick ConLeche.SourceBindingContext ConLeche.SourceVariableBindings ConLeche.SourceOpenBindings ConLeche.CrestBindingSyntax ConLeche.HoleBindingSyntax ConLeche.OpenCanonicalContext ConLeche.ParameterSubstitutionTyping ConLeche.SourceHoleSatisfaction ConLeche.MemberHoleAnnotations ConLeche.MemberHoleContext ConLeche.FormerLookupFacts ConLeche.AcceptedHoleContext ConLeche.AcceptedCrestGrading ConLeche.NormalSourceFrames ConLeche.NormalSourceTyping ConLeche.CheckedUniverseDomains ConLeche.RetainedFieldBounds ConLeche.AbsoluteFieldChecks ConLeche.AcceptedCrestContext ConLeche.AcceptedFieldBounds ConLeche.SourceShiftDelta ConLeche.SourceShiftNative ConLeche.SourceShiftLazy ConLeche.SourceShiftProjection ConLeche.SourceShiftLazyProjection ConLeche.SourceShiftStuck ConLeche.SourceShiftEqualityBody ConLeche.SourceShiftNormal ConLeche.SourceShiftFabrication ConLeche.SourceShiftMajorBranches ConLeche.SourceShiftMajorConversion ConLeche.SourceShiftMajorPreparation ConLeche.SourceShiftIotaLists ConLeche.SourceShiftFireCheck ConLeche.SourceShiftIota ConLeche.SourceShiftCoreBody ConLeche.SourceBulkFrames ConLeche.SourceProjectionFrames ConLeche.SourceInferenceFrames ConLeche.SourceKnotShift ConLeche.SourceKnotDepth ConLeche.RecordedConstructorChecks ConLeche.CheckedConstructorConditions ConLeche.CheckedLargeGraph ConLeche.ConstructedCheckedBatch ConLeche.CheckedIndexSorts ConLeche.IndexOpening ConLeche.CheckedIndexBounds ConLeche.RestrictedIndexBounds ConLeche.AcceptedIndexBounds ConLeche.SourceIndexedGraph ConLeche.ConstructedIndexedBatch ConLeche.BlockProjectionScopes ConLeche.AcceptedParameterCoherence ConLeche.ParameterHoleContext ConLeche.ConstructorHoleContext ConLeche.ParameterCrestConditions ConLeche.ConstructorStageConditions ConLeche.ConstructedConstructorBatch ConLeche.BuiltinInterpretation ConLeche.OpenTyping ConLeche.NatIota ConLeche.NatInstall ConLeche.QuotInstall ConLeche.EqInstall ConLeche.ZeroInstall ConLeche.BasisTests ConLeche.ScanTests ConLeche.ExportCapstone ConLeche.CoreMainTheorem ConLeche.Tests
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

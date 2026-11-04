@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-04T05:18:06.016170+00:00",
+  "recorded_utc": "2026-11-04T05:22:29.163008+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -978,6 +978,12 @@
       "exit_code": 0,
       "log": "logs/source-nat-wf-claims-hol.log",
       "scope": "Full17-lemma replay: actual selected WF certificate calls imply semantic checked-term claims; concrete statements have required scope/Nat leaves/monomorphic self, and exact depth4 hypothesis context supplies lookup, grading, satisfaction and weakening. Concrete certificate equality typing/realization and native WF laws remain open, as do general inductives and cached/artifact closure."
+    },
+    "rocq_full_depth_knot_derived_batches": {
+      "command": "ROCQ_KEEP_BUILD=1 ./rocq/verify.sh",
+      "exit_code": 0,
+      "log": "logs/rocq-source-depth-knot-and-derived-inductive-batches.log",
+      "scope": "Fresh722-module coqc/coqchk replay, every module byte-matched to retained build. Full pure six-slot depth renaming and structural frames, depth-independent unary/bool cache backing, actual constructor/recursor graph and index-universe derivation, projection-table scope preservation, and constructed constructor batches. Memoized operational/semantic closure is separately audited after this snapshot; general inductive assembly, cached frontend and whole artifact closure remain open."
     }
   },
   "latest_source_sha256": {
@@ -1648,8 +1654,6 @@
     "rocq/AguaLPhysicalProgramLeafCall.v": "b78f56af4f7a1e65a77285279daf56e11a46a4fc2ca9a77d4a12ba153a9d44f7"
   },
   "latest_rocq_source_sha256": {
-    "rocq/verify.sh": "86b8c0448f56f471b5f352871a38444c1197e3cc0ac4e29d64510b341602a1bd",
-    "rocq/_CoqProject": "6dabd9ab4c394e4d681a08b552885f72cc56ee67f72911ee148d29488580b074",
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
     "rocq/SetTheory.v": "d05631b783be53c3912874b2b6ddd7b2610e7a8474688f4d92d15ecde58c4723",
     "rocq/CoreBridge.v": "883292978de8c17a3e94912cd466fdca549d7c3fdaa2426bce25af670d59bf2a",
@@ -2332,7 +2336,48 @@
     "rocq/RetainedFieldBounds.v": "1f6aa6d3e958ce66488c09baaf3755291a842ce97e8ac7bde012fc126e8b0054",
     "rocq/AbsoluteFieldChecks.v": "e70a9451a30dff59a4dd839ca5ea8d8abcd6141bb55787724f58e749357f1225",
     "rocq/AcceptedCrestContext.v": "788d714f8f4acefab3c807272ace90bc54d0942bb486dd08c875b306606047a5",
-    "rocq/AcceptedFieldBounds.v": "8e415083c7311ae4435c8abb59829e558ac3f4bae2ebd6ba6b6014bf79dd9051"
+    "rocq/AcceptedFieldBounds.v": "8e415083c7311ae4435c8abb59829e558ac3f4bae2ebd6ba6b6014bf79dd9051",
+    "rocq/SourceShiftDelta.v": "a8a2e3a25d37041276d57b7abb7c5df51bda46e337fcef7abff71627bb13a917",
+    "rocq/SourceShiftNative.v": "18179ae50399c9ee1b55ba0e444d5ba18d74bac107e69156015f4e068160276b",
+    "rocq/SourceShiftLazy.v": "ed786ddd3b7b4ed1d4d1c3b191df403ba391bd9554d9058366a57ad9abddab20",
+    "rocq/SourceShiftProjection.v": "ffc801d8b90e7b851d6b781256595b0d73f40e41d33c620b49a6feb033388cb5",
+    "rocq/SourceShiftLazyProjection.v": "ee9ec4d20b5e248af383dcc0b95925066a17a6b44ef6cb366421c6f44dab2f25",
+    "rocq/SourceShiftStuck.v": "cc0be1489cff91a55a22796230b2559b8921770fb47a4ced767e0a2114bee19c",
+    "rocq/SourceShiftEqualityBody.v": "610e2ab4734a3fdff032a3b4e7b26d54b82e6e2e5306ac2e299b71fa7447c953",
+    "rocq/SourceShiftNormal.v": "789b8640fea0400e63ea388a96b94ea81d8f0e3f70cce128b0405731659556df",
+    "rocq/SourceShiftFabrication.v": "04d9a9bbed373c1e44cc4b7d940931e578cbdf5b1c80ae55d73a7acc0a9ede4d",
+    "rocq/SourceShiftMajorBranches.v": "46f5888790ab6ff5db6a95d7d0e0cece5cafc5a494d2b5e184b6635d4c6c29b5",
+    "rocq/SourceShiftMajorConversion.v": "f4399e9d4aaf4a339d9c6f8773ff59c6e53efe2c7359a5354795d2add6f3ca10",
+    "rocq/SourceShiftMajorPreparation.v": "25ea3861f75f357e79bc0ff7214014b70e290b0026b2579909569cfb4d8e7661",
+    "rocq/SourceShiftIotaLists.v": "269d3332ec02755927dde158ddbd8e4117f3b3e8838c85fc9576b6972fcd6b74",
+    "rocq/SourceShiftFireCheck.v": "d7b409cc19770fe17a4e47d4d14b8ad59c9ec536ba2e3716d9264761842fc0b9",
+    "rocq/SourceShiftIota.v": "e84ff37a038dcd8b2663a4ebb33bc9cd78676ed7b8bd6fa157bb03709a2c509a",
+    "rocq/SourceShiftCoreBody.v": "72c0334d50ccd8db0e523f1e75823c4b396ee1220cdcec6150bd59d4591426d8",
+    "rocq/SourceBulkFrames.v": "13cda7a7ec2e0f470e59be5964631c09a197fee0a1dfee5dfce9fa41f5a8b323",
+    "rocq/SourceProjectionFrames.v": "178964dde9befea3952763a9f2c46e8201e1c2629df929eaa49f4a5dbfd17655",
+    "rocq/SourceInferenceFrames.v": "4344d7400dbc937cee82f3594f93c2be9f8260aef814b6f9bb1a15a5986d4432",
+    "rocq/SourceKnotShift.v": "8280a5c0b3208148b79148d3da80efb0456a9087e39bb09e98d80e7cead89b5f",
+    "rocq/SourceKnotDepth.v": "4a823bd3908c32ba2813935a103d7a14f0a5f2ee7b6278110ef959377c362ee5",
+    "rocq/RecordedConstructorChecks.v": "bf28c49d2450795c7c503fec55af823ae4ad8d81cbaaf953c8aff9b9c4096b82",
+    "rocq/CheckedConstructorConditions.v": "ad31ddb778b213d36c9d94b3f7bcff583db80f2e34e5a413ff0361f27e1d860c",
+    "rocq/CheckedLargeGraph.v": "c4abea6bce53314a5a6333b49b5cf87ca555649b22e1a4f68be69deb4f0793cf",
+    "rocq/ConstructedCheckedBatch.v": "3fd8bea694981a845ad6b824de06515336d300ec5d33607b5abb313859140333",
+    "rocq/CheckedIndexSorts.v": "1175f817166d6acaca25e78d30f1acc6a98607d1e948a7f45d9e965be5ede1c4",
+    "rocq/IndexOpening.v": "2fd86e9ca62159769e3630abb7729bcd924bec166d81b9dbc8eb0af949c4d993",
+    "rocq/CheckedIndexBounds.v": "48ebe4d068613a9efe7bde09e66795b016a1f6d953ec64a5d8b1e4ad29cd17db",
+    "rocq/RestrictedIndexBounds.v": "ef412ebdc6e38e4b59de41810093fd1176828b1e66c873c4d605e0226b5e3bbe",
+    "rocq/AcceptedIndexBounds.v": "cab82e5bddff28f127405ac3143338475fd914bc33da12cccaa09524c428c029",
+    "rocq/SourceIndexedGraph.v": "5081de625dae1b1edff2b14e2f615be82ea0106dd3be63760b19c9adc4a2a86d",
+    "rocq/ConstructedIndexedBatch.v": "3731fba814f84ec9c399e783253fab6eaa66b1c35c021f40dbe0596d8727a239",
+    "rocq/BlockProjectionScopes.v": "debba5e257d28c7ba73fdd44a83eb28bacc0cb68eb34f88f5a0e427934d4ac93",
+    "rocq/AcceptedParameterCoherence.v": "88e8fafb5f220f300d058c7414ba2c1a964605d590a02c846d45b38acaa64ad5",
+    "rocq/ParameterHoleContext.v": "f755953f3542ac7a8f28ed48aa462188f0b02df5bab8e12c3fcb40eb03326b2f",
+    "rocq/ConstructorHoleContext.v": "5a95c6789f55a1fb082af1b7d8d6b0be958849049657bac108af755f28ca4700",
+    "rocq/ParameterCrestConditions.v": "17336ac30fc2e5bb8371358b4bc9e36868992f882e1102120ce03a2f405effa8",
+    "rocq/ConstructorStageConditions.v": "959f5cf492ee3bf97bc7da431a7b900584ef1dd4a8671c4bc505cf1b1d50a6d3",
+    "rocq/ConstructedConstructorBatch.v": "d5e01aa8defd48551c841f2ff5db61a9ebf6c5d90cbc69976eedbbbf4f44baf6",
+    "rocq/verify.sh": "8bb21218fdb3d493c038e9d636024f6021763b503e3de9437bddf21a6cec2e80",
+    "rocq/_CoqProject": "27a9fadd2c032dcf6098cc993d45e84001d1f462aed52d473aa0cb75dddab814"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",
