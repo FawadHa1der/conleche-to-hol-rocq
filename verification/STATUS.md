@@ -173,3 +173,5 @@ The393-module x64 checkpoint folds preserved AddressLayout into MemoryState and 
 HOL wrapper-backed type-former application and proof-reader opening pass full replay with11 lemmas; graded non-point spines derive actual domain membership through Pi substitutions. Binder/type-sort reader closure remains open. Audit: `logs/source-type-former-hol.log`.
 
 The397-module x64 checkpoint derives actual allocator reservation of R14/RBP and strengthens recursive data-command proofs to preserve fuel/caller registers and stable bases. Concrete fuel burn preserves full MemoryState, and data-body source behavior is independent of recursive continuation. Finite loops, calls, allocation and checker-to-binary closure remain open. See `x64/steady-fuel-checkpoint.json`.
+
+HOL actual binder opening and non-Pi/non-sort type-head reader pass full replay with14 lemmas, including typed free-variable/constant spines and exact level substitution. Full bounded Pi/type-sort reader closure remains open. Audit: `logs/source-type-head-hol.log`.
