@@ -13,7 +13,7 @@ Set Implicit Arguments.
 Module AguaLCopyWordPointers.
 Record WordSetupPre c w l d a i n selected index count : Prop := {
   wsp_warr : WarrInput c a d selected;
-  wsp_layout : TierLayout (exprContext c) (warrArray a);
+  wsp_layout : WarrLayout c a;
   wsp_array : WordFacts (exprContext c) w l d selected;
   wsp_index_wf : isBlockOperand i=true;
   wsp_index : Ready (leafContext (exprContext c)) i d index;

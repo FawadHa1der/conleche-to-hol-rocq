@@ -32,7 +32,7 @@ Proof.
   pose proof (wordLengthFits Facts); unfold wordModulus in *; lia.
 Qed.
 Theorem wordSetup_correct c w l r a i n d selected index count : AllocationGood c -> scratch r -> r<>RAX ->
-  WarrInput c a d selected -> TierLayout (exprContext c) (warrArray a) ->
+  WarrInput c a d selected -> WarrLayout c a ->
   WordFacts (exprContext c) w l d selected ->
   isBlockOperand i=true -> Ready (leafContext (exprContext c)) i d index ->
   isBlockOperand n=true -> Ready (leafContext (exprContext c)) n d count ->
@@ -45,7 +45,7 @@ Proof.
   intros desc [Desc Address]; eapply triple_bind; [eapply move_operand_reg with (v:=AguaL.len64 (AguaL.heap l) selected)|].
   - change (option_map W (load 8 (dmem desc) (addr desc (slot (snd (warrDesc c r a))
       (wordsLength (exprContext c) (AguaL.tier0 (warrArray a))))))=Some (AguaL.len64 (AguaL.heap l) selected)).
-    rewrite (rf_memory Desc),(Address (wordsLength (exprContext c)) (tierLengthAdjacent Layout)),
+    rewrite (rf_memory Desc),(Address (wordsLength (exprContext c)) (@warr_length_adjacent c a Layout)),
       (wordLengthReads Facts); cbn [option_map]; reflexivity.
   - intros loaded Load.
     assert (Loaded : RegFrame (pointerRegs r) d loaded).
@@ -78,7 +78,7 @@ Proof.
         rewrite (rf_memory Checked),
           (@addr_regFrame (oneReg RAX) loaded checked _ (rv_frame Check) (warr_desc_free_rax c a _ Different)),
           (@addr_regFrame (oneReg RAX) desc loaded _ (rv_frame Load) (warr_desc_free_rax c a _ Different)),
-          (Address (wordsBase (exprContext c)) (tierBaseAdjacent Layout)); exact (wordBaseReads Facts).
+          (Address (wordsBase (exprContext c)) (@warr_base_adjacent c a Layout)); exact (wordBaseReads Facts).
 Qed.
 Print Assumptions wordSetup_correct.
 End AguaLBulkWordSetup.

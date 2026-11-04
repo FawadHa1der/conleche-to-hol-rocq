@@ -30,9 +30,15 @@ Proof.
   intros [v [Eq [WF Value]]]; exists v; split; [exact Eq|split; [exact WF|]].
   eapply block_ready_frame; eauto.
 Qed.
+Definition WarrAdjacent a (f:AguaL.tiered->Z) := match a with
+  | AguaL.Plain _=>True | AguaL.Tier a _=>f (AguaL.Tiered a true)=f (AguaL.tier0 a)+8 end.
+Definition WarrLayout c a := match a with AguaL.Plain _=>True | AguaL.Tier a _=>TierLayout (exprContext c) a end.
+Lemma warr_length_adjacent c a : WarrLayout c a -> WarrAdjacent a (wordsLength (exprContext c)).
+Proof. destruct a; [auto|intro L; exact (tierLengthAdjacent L)]. Qed.
+Lemma warr_base_adjacent c a : WarrLayout c a -> WarrAdjacent a (wordsBase (exprContext c)).
+Proof. destruct a; [auto|intro L; exact (tierBaseAdjacent L)]. Qed.
 Definition WarrDescriptor c r a d selected t := RegFrame (oneReg r) d t /\
-  forall f:AguaL.tiered->Z,
-    f (AguaL.Tiered (warrArray a) true)=f (AguaL.tier0 (warrArray a))+8 ->
+  forall f:AguaL.tiered->Z, WarrAdjacent a f ->
     addr t (slot (snd (warrDesc c r a)) (f (AguaL.tier0 (warrArray a))))=descriptor d (f selected).
 Lemma shifted_descriptor_address d t r a v f :
   f (AguaL.Tiered a true)=f (AguaL.tier0 a)+8 -> regs t r=tierDescriptor d v ->

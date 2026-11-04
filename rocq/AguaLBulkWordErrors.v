@@ -13,7 +13,7 @@ Open Scope Z_scope.
 Set Implicit Arguments.
 Module AguaLBulkWordErrors.
 Theorem wordSetup_error c w l r a i n d selected index count : AllocationGood c -> scratch r ->
-  WarrInput c a d selected -> TierLayout (exprContext c) (warrArray a) ->
+  WarrInput c a d selected -> WarrLayout c a ->
   WordFacts (exprContext c) w l d selected ->
   isBlockOperand i=true -> Ready (leafContext (exprContext c)) i d index ->
   isBlockOperand n=true -> Ready (leafContext (exprContext c)) n d count ->
@@ -26,7 +26,7 @@ Proof.
   intros desc [Desc Address]; eapply exits_prefix; [eapply move_operand_reg with (v:=AguaL.len64 (AguaL.heap l) selected)|].
   - change (option_map W (load 8 (dmem desc) (addr desc (slot (snd (warrDesc c r a))
       (wordsLength (exprContext c) (AguaL.tier0 (warrArray a))))))=Some (AguaL.len64 (AguaL.heap l) selected)).
-    rewrite (rf_memory Desc),(Address (wordsLength (exprContext c)) (tierLengthAdjacent Layout)),
+    rewrite (rf_memory Desc),(Address (wordsLength (exprContext c)) (@warr_length_adjacent c a Layout)),
       (wordLengthReads Facts); cbn [option_map]; reflexivity.
   - intros loaded Load; apply exits_suffix.
     assert (Loaded : RegFrame (pointerRegs r) d loaded).

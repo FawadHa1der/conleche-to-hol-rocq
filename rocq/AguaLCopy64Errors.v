@@ -16,7 +16,7 @@ Set Implicit Arguments.
 Module AguaLCopy64Errors.
 Record WordSetupInputs c w l d a i n selected index count : Prop := {
   wsi_warr : WarrInput c a d selected;
-  wsi_layout : TierLayout (exprContext c) (warrArray a);
+  wsi_layout : WarrLayout c a;
   wsi_array : WordFacts (exprContext c) w l d selected;
   wsi_index_wf : isBlockOperand i=true;
   wsi_index : Ready (leafContext (exprContext c)) i d index;
