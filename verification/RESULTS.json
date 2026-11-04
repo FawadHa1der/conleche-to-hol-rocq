@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-04T02:59:22.789160+00:00",
+  "recorded_utc": "2026-11-04T03:08:33.535048+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -781,6 +781,13 @@
       "log": "logs/x64-474-physical-memory-state-kernel.log",
       "manifest": "x64/physical-memory-state-checkpoint.json",
       "scope": "Physical LayoutOk and MemRel imply complete shared array/global write separation and MemoryState under exact TmpFit/SlotFit. Full GSet restores CompilerState, physical MemRel and protected posts. General protected command/call/control correspondence remains open; no whole-program theorem or new artifact replay."
+    },
+    "x64_physical_byte_word_commands": {
+      "command": "./verification/x64/verify_components.sh",
+      "exit_code": 0,
+      "log": "logs/x64-487-physical-byte-word-kernel.log",
+      "manifest": "x64/physical-byte-word-checkpoint.json",
+      "scope": "Complete physical St8 and St64 source-step refinement: success restores CompilerState, full physical MemRel and protected SPost; every evaluation/bounds failure reaches actual ca_error with MemRel/GPost. Includes all optimized genSt64 selectors and fallback; generic protected descriptors and physical table-post restoration. Other commands/general control/calls remain open; no whole-program claim or artifact replay."
     }
   },
   "latest_source_sha256": {
@@ -1103,7 +1110,7 @@
     "rocq/AguaLFrameLocals.v": "a0881f34f29803f992322d70caa45104ea2f91e4497688ea548cae1fe201999e",
     "rocq/AguaLStackCheckOwnership.v": "89d1610d882947d214c2e6fc02471fe9c7bff7878a6ba25da463466d4323ba8c",
     "rocq/AguaLTests.v": "4bfd0efdeed6459705c34aaa2e0d84315b35ec14788ed4132913927538a37489",
-    "verification/x64/verify_components.sh": "c7aa12fe4127e22a401de993b4e133a3342a4eda4bba679da003f612d9bb98ab",
+    "verification/x64/verify_components.sh": "6a221a1d1c3a295c5d4b8d99d234dddd9962d54f145d8c9021d14f5685a5c747",
     "rocq/X64CallHoare.v": "abcb8df9371ab1737666fe6a5fb25e745117fd89fd71c1fd3401cb47379ed70e",
     "rocq/X64WhileHoare.v": "52a8f4369d8f8edbed822257c1d9dcf8f92626dec9793cb4a39d5f0d8e13bc2b",
     "rocq/AguaLWhileCommand.v": "b140c60397634ec4b26c32e16ca6fb303cb435ec9f4a41082ec74b0f62a46b39",
@@ -1307,7 +1314,20 @@
     "rocq/AguaLPhysicalArrayWrites.v": "ad0e5b44ab0c4966b00800b4607a62fad07f6d07c67b5fa113b9373346404508",
     "rocq/AguaLPhysicalGlobalSafety.v": "75acfc21d4af1154b7600c966866db8c681445dc01fbe5b99139bed6f06de0a0",
     "rocq/AguaLPhysicalWriteSeparation.v": "17ef7d6f4368ba492c8c65e8ea5ff93d3f0b11acf17f9aec3c5f19ecc26840a4",
-    "rocq/AguaLPhysicalMemoryState.v": "a83e847dfd53ee00179d0d725e56429693013211f0088c4bb9e9ae1430c33c29"
+    "rocq/AguaLPhysicalMemoryState.v": "a83e847dfd53ee00179d0d725e56429693013211f0088c4bb9e9ae1430c33c29",
+    "rocq/AguaLPhysicalDescriptorPost.v": "c93c0cb2216391dc24bf760d8e06cfd836615b51c5621cd432f0c5e539b20fae",
+    "rocq/AguaLPhysicalMemoryPost.v": "7cf84b7c8da1a3e16c5985aefb7a17a159243b4cf79fe64db47c915bc9e06af9",
+    "rocq/AguaLEvalStoreFrames.v": "67231f53a72c213096a1c39454051873402fb1ce4ce61fcf5e0a0b6cc75ed659",
+    "rocq/AguaLStoreErrorFrames.v": "90f15e89dded69b355b6887b21d3ca32ac9de0b4e20801ee56ded1ec146fa70b",
+    "rocq/AguaLByteErrorFrames.v": "9b5136bd9fee9df2bcee68f9c2524245c374e7c4c71e3ab3c5df699855016f06",
+    "rocq/AguaLPhysicalCommandPost.v": "0cb8539f630ad0761d927a738f60b6491c299a43537b84d112224985fde3a659",
+    "rocq/AguaLPhysicalByteState.v": "ed1599f46850f5fc6902aea0db5acd4585a806f45ec6ca4ecb318d57f1ff260d",
+    "rocq/AguaLGenStoreValueFrames.v": "53be00188eab090ce7ff9f8d240aa9c5854faead8cf7a2be43e01e510a9b9e49",
+    "rocq/AguaLGenStoreErrorFrames.v": "35bb21492672c2cc4c6beb1311289b0cce8b871ac5c07ad30fa325bd76b8303a",
+    "rocq/AguaLGenTableStoreErrorFrames.v": "fc1ca5066de0d0acdec646b1fef2c199d01c31fef3c285d317781de317a7423a",
+    "rocq/AguaLGenWordStoreFrames.v": "b8ba2fa32783800a42403325f0077d471cd6bbf0b28c8c223047aa59e58eb5c2",
+    "rocq/AguaLWordErrorFrames.v": "1ef5075106e29f2748d75225ee37580055bf09954217928e4cb0b508343a8b56",
+    "rocq/AguaLPhysicalWordState.v": "4f7947885aae8660d4101956ac78fbd3af84b8f9df16b321258e2baff99f67f0"
   },
   "latest_rocq_source_sha256": {
     "rocq/verify.sh": "b3111a25df9704b39fd5f75d95fb96807cfd0caf14bf32660516f82874a73796",
