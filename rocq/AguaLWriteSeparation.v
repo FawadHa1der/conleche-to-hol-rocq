@@ -3,10 +3,10 @@
 From Stdlib Require Import Lists.List ZArith.ZArith.
 From ConLeche Require Import AguaL AguaLBceFacts AguaLCompileContext AguaLHeapView AguaLLocalTarget AguaLTable AguaLTableByteUpdate
   AguaLTableWordUpdate AguaLTableSeparationSizes AguaLWFLeafSafe AguaLStableBases AguaLByteCommand AguaLWordCommand
-  AguaLCompiledByteState AguaLCompiledWordState.
+  AguaLCompiledByteState AguaLCompiledWordState AguaLTierWordCommand AguaLPackedCommand AguaLCompiledTierState AguaLCompiledPackedState AguaLCompiledGlobalState AguaLTableGlobalUpdate.
 Import ListNotations AguaLBceFacts AguaLCompileContext AguaLHeapView AguaLLocalTarget AguaLTable AguaLTableByteUpdate
   AguaLTableWordUpdate AguaLTableSeparationSizes AguaLWFLeafSafe AguaLStableBases AguaLByteCommand AguaLWordCommand
-  AguaLCompiledByteState AguaLCompiledWordState.
+  AguaLCompiledByteState AguaLCompiledWordState AguaLTierWordCommand AguaLPackedCommand AguaLCompiledTierState AguaLCompiledPackedState AguaLCompiledGlobalState AguaLTableGlobalUpdate.
 Set Implicit Arguments.
 Module AguaLWriteSeparation.
 Lemma byte_safe_stable ctx w l d u a A : StableBases d u -> ByteSafe ctx w l d a A -> ByteSafe ctx w l u a A.
@@ -45,20 +45,60 @@ Proof.
   - eapply word_rest_safe_sizes; [exact Sizes|eapply word_rest_stable; eauto].
   - eapply locals_safe_stable; eauto.
 Qed.
-Definition WriteSeparation c t w l d :=
-  (forall a,dom8 t a=true -> forall j,(X64Words.X64Words.U j<BinInt.Z.of_nat (List.length (AguaL.bytes (AguaL.heap l) a)))%Z -> ByteWriteSafe c t w l d a j) /\
-  (forall a,dom64 t (AguaL.tier0 a)=true -> forall j,(X64Words.X64Words.U j<BinInt.Z.of_nat (List.length (AguaL.words (AguaL.heap l) (AguaL.tier0 a))))%Z -> WordWriteSafe c t w l d a j).
+Theorem tier_write_safe_preserved c t w l l' d u a value j : SameSizes l l' -> StableBases d u ->
+  TierWriteSafe c t w l d a value j -> TierWriteSafe c t w l' u a value j.
+Proof.
+  intros Sizes Bases [Own [Rest Local]]; split; [unfold TierSeparated; rewrite !(stable_descriptor _ Bases); exact Own|split].
+  - eapply word_rest_safe_sizes; [exact Sizes|eapply word_rest_stable; eauto].
+  - eapply locals_safe_stable; eauto.
+Qed.
+Theorem packed_write_safe_preserved c t w l l' d u a value j : SameSizes l l' -> StableBases d u ->
+  PackedWriteSafe c t w l d a value j -> PackedWriteSafe c t w l' u a value j.
+Proof.
+  intros Sizes Bases [Own [Rest Local]]; split; [unfold PackedSeparated; rewrite !(stable_descriptor _ Bases); exact Own|split].
+  - eapply word_rest_safe_sizes; [exact Sizes|eapply word_rest_stable; eauto].
+  - eapply locals_safe_stable; eauto.
+Qed.
+Theorem global_rest_preserved c t w l l' d u g A : SameSizes l l' -> StableBases d u ->
+  GlobalRestSafe c t w l d g A -> GlobalRestSafe c t w l' u g A.
+Proof.
+  intros Sizes Bases Safe; constructor.
+  - intros a Dom; eapply byte_safe_sizes; [exact Sizes|eapply byte_safe_stable; [exact Bases|exact (global_rest_bytes Safe a Dom)]].
+  - intros a Dom; eapply word_safe_sizes; [exact Sizes|eapply word_safe_stable; [exact Bases|exact (global_rest_words Safe a Dom)]].
+  - intros h H Other; rewrite (stable_descriptor _ Bases); exact (global_rest_globals Safe H Other).
+  - rewrite (stable_descriptor _ Bases); exact (global_rest_rom Safe).
+Qed.
+Theorem global_write_safe_preserved c t w l l' d u g : SameSizes l l' -> StableBases d u ->
+  GlobalWriteSafe c t w l d g -> GlobalWriteSafe c t w l' u g.
+Proof.
+  intros Sizes Bases [Rest Local]; unfold GlobalWriteSafe,globalRegion in *; rewrite (stable_descriptor _ Bases); split.
+  - eapply global_rest_preserved; eauto.
+  - eapply locals_safe_stable; eauto.
+Qed.
+Record WriteSeparation c t w l d : Prop := {
+  separated_bytes : forall a,dom8 t a=true -> forall j,(X64Words.X64Words.U j<BinInt.Z.of_nat (List.length (AguaL.bytes (AguaL.heap l) a)))%Z -> ByteWriteSafe c t w l d a j;
+  separated_words : forall a,dom64 t (AguaL.tier0 a)=true -> forall j,(X64Words.X64Words.U j<BinInt.Z.of_nat (List.length (AguaL.words (AguaL.heap l) (AguaL.tier0 a))))%Z -> WordWriteSafe c t w l d a j;
+  separated_tiers : forall a value,dom64 t (AguaL.tierA a value)=true -> forall j,(X64Words.X64Words.U j<BinInt.Z.of_nat (List.length (AguaL.words (AguaL.heap l) (AguaL.tierA a value))))%Z -> TierWriteSafe c t w l d a value j;
+  separated_packed : forall a value,dom64 t (AguaL.tierA a value)=true -> forall j,(X64Words.X64Words.U j<2*BinInt.Z.of_nat (List.length (AguaL.words (AguaL.heap l) (AguaL.tierA a value))))%Z -> PackedWriteSafe c t w l d a value j;
+  separated_globals : forall g,(g<ng t)%nat -> GlobalWriteSafe c t w l d g
+}.
 Theorem write_separation_preserved c t w l l' d u : WriteSeparation c t w l d -> SameSizes l l' -> StableBases d u -> WriteSeparation c t w l' u.
 Proof.
-  intros [Bytes Words] Sizes Bases; split; intros a Dom j Bound.
-  - eapply byte_write_safe_preserved; [exact Sizes|exact Bases|apply Bytes; [exact Dom|rewrite <- (proj1 Sizes a); exact Bound]].
-  - eapply word_write_safe_preserved; [exact Sizes|exact Bases|apply Words; [exact Dom|rewrite <- (proj2 Sizes (AguaL.tier0 a)); exact Bound]].
+  intros Safe Sizes Bases; constructor.
+  - intros a Dom j Bound; eapply byte_write_safe_preserved; [exact Sizes|exact Bases|apply (separated_bytes Safe); [exact Dom|rewrite <- (proj1 Sizes a); exact Bound]].
+  - intros a Dom j Bound; eapply word_write_safe_preserved; [exact Sizes|exact Bases|apply (separated_words Safe); [exact Dom|rewrite <- (proj2 Sizes (AguaL.tier0 a)); exact Bound]].
+  - intros a value Dom j Bound; eapply tier_write_safe_preserved; [exact Sizes|exact Bases|apply (separated_tiers Safe); [exact Dom|rewrite <- (proj2 Sizes (AguaL.tierA a value)); exact Bound]].
+  - intros a value Dom j Bound; eapply packed_write_safe_preserved; [exact Sizes|exact Bases|apply (separated_packed Safe); [exact Dom|rewrite <- (proj2 Sizes (AguaL.tierA a value)); exact Bound]].
+  - intros g G; eapply global_write_safe_preserved; [exact Sizes|exact Bases|apply (separated_globals Safe),G].
 Qed.
 Theorem write_separation_context c t w l d fa : WriteSeparation c t w l d -> WriteSeparation (withFacts c fa) t w l d.
 Proof.
-  intros [Bytes Words]; split; intros a Dom j Bound.
-  - destruct (Bytes a Dom j Bound) as [Own [Rest Local]]; split; [exact Own|split; [destruct Rest; constructor; assumption|exact Local]].
-  - destruct (Words a Dom j Bound) as [Own [Rest Local]]; split; [exact Own|split; [destruct Rest; constructor; assumption|exact Local]].
+  intro Safe; constructor.
+  - intros a Dom j Bound; destruct (separated_bytes Safe a Dom j Bound) as [Own [Rest Local]]; split; [exact Own|split; [destruct Rest; constructor; assumption|exact Local]].
+  - intros a Dom j Bound; destruct (separated_words Safe a Dom j Bound) as [Own [Rest Local]]; split; [exact Own|split; [destruct Rest; constructor; assumption|exact Local]].
+  - intros a value Dom j Bound; destruct (separated_tiers Safe a value Dom j Bound) as [Own [Rest Local]]; split; [exact Own|split; [destruct Rest; constructor; assumption|exact Local]].
+  - intros a value Dom j Bound; destruct (separated_packed Safe a value Dom j Bound) as [Own [Rest Local]]; split; [exact Own|split; [destruct Rest; constructor; assumption|exact Local]].
+  - intros g G; destruct (separated_globals Safe G) as [Rest Local]; split; [destruct Rest; constructor; assumption|exact Local].
 Qed.
 Print Assumptions write_separation_preserved.
 End AguaLWriteSeparation.

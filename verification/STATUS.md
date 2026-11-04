@@ -155,3 +155,5 @@ The435-module main Rocq audit connects actual opaque identity certificates, thei
 The373-module x64 checkpoint unifies declared-array domains and persistent byte/plain-word write separation through actual Assign/Scan8/St8/St64 success/error paths, including optimized word stores, shared compiler-state preservation and stable RSP/R15. Tiered/packed/global/call and full artifact integration remain open. See `x64/memory-stores-checkpoint.json`.
 
 HOL fast-reader substitution and wrapper/Pi-peeling syntax passes full replay with13 new lemmas. Semantic wrapper reduction and positive-reader discharge remain open. Audit: `logs/source-prop-wrappers-hol.log`.
+
+The380-module x64 checkpoint extends shared MemoryState preservation to actual tiered, packed and global stores and condition branches, with exact WF/temporary budgets and persistent physical separation. Whole recursive commands, initial table layout, staged checker and binary refinement remain open. See `x64/all-stores-checkpoint.json`.

@@ -3,9 +3,9 @@
     the real ca_error branch. No per-store observation/separation premise. *)
 From Stdlib Require Import Lists.List Strings.String Bool.Bool.
 From ConLeche Require Import X64Hoare X64ExitHoare AguaL AguaLBce AguaLTemps AguaLCompileContext AguaLCompileStmt AguaLEvalStore
-  AguaLCompilerWF AguaLStableBases AguaLCompiledByteState AguaLCompiledWordState AguaLMemoryState.
+  AguaLCompilerWF AguaLStableBases AguaLCompiledByteState AguaLCompiledWordState AguaLMemoryState AguaLWriteSeparation.
 Import ListNotations X64Hoare X64ExitHoare AguaLBce AguaLTemps AguaLCompileContext AguaLCompileStmt AguaLEvalStore
-  AguaLCompilerWF AguaLStableBases AguaLCompiledByteState AguaLCompiledWordState AguaLMemoryState.
+  AguaLCompilerWF AguaLStableBases AguaLCompiledByteState AguaLCompiledWordState AguaLMemoryState AguaLWriteSeparation.
 Set Implicit Arguments.
 Module AguaLMemoryStores.
 Theorem memory_byte_store c t path p fuel w l d budget a i e : MemoryState c t w l d budget ->
@@ -18,7 +18,7 @@ Theorem memory_byte_store c t path p fuel w l d budget a i e : MemoryState c t w
 Proof.
   intros State WF Bound; pose proof WF as Parts; cbn [stmtWF] in Parts; rewrite !andb_true_iff in Parts.
   pose proof (@compiled_byte_store c t path p fuel w l d budget a i e (memory_compiler State) WF Bound
-    (fun j J=>proj1 (memory_separate State) a (proj1 (proj1 Parts)) j J)) as Correct.
+    (fun j J=>separated_bytes (memory_separate State) a (proj1 (proj1 Parts)) j J)) as Correct.
   destruct (AguaL.step p (AguaL.exec p fuel) (AguaL.St8 a i e) l) as [[signal l']|err] eqn:Step; [|exact Correct].
   destruct Correct as [Signal Correct]; split; [exact Signal|].
   eapply triple_weaken; [intros u Eq; exact Eq| |exact Correct].
@@ -35,7 +35,7 @@ Theorem memory_word_store c t path p fuel w l d budget a i e : MemoryState c t w
 Proof.
   intros State WF Bound; pose proof WF as Parts; cbn [stmtWF] in Parts; rewrite !andb_true_iff in Parts.
   pose proof (@compiled_word_store c t path p fuel w l d budget a i e (memory_compiler State) WF Bound
-    (fun j J=>proj2 (memory_separate State) a (proj1 (proj1 Parts)) j J)) as Correct.
+    (fun j J=>separated_words (memory_separate State) a (proj1 (proj1 Parts)) j J)) as Correct.
   destruct (AguaL.step p (AguaL.exec p fuel) (AguaL.St64 a i e) l) as [[signal l']|err] eqn:Step; [|exact Correct].
   destruct Correct as [Signal Correct]; split; [exact Signal|].
   eapply triple_weaken; [intros u Eq; exact Eq| |exact Correct].
