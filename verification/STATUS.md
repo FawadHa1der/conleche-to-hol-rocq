@@ -135,3 +135,5 @@ The 406-module main Rocq audit includes the complete pure source declaration dis
 HOL full equality assembly passes replay with21 new lemmas for actual quick/spine/unfolding composition and exhaustive stuck-shape cases. Offset/native/projection/prop-irrelevance/stuck semantic services remain explicit until mutual closure; actual source frontend/cache integration remains open. Audit: `logs/source-equality-assembly-hol.log`.
 
 The342-module x64 checkpoint derives complete Scan8 success/error correspondence and shared StackState preservation from actual Compiler/WF checks. Plain word arrays no longer require unused tier adjacency; bulk operands and setup follow from WF. Full recursive commands/calls and staged checker-to-binary refinement remain open. See `x64/wf-scan-checkpoint.json`.
+
+HOL actual stuck dispatch/eta, mixed literal-constructor offsets and graded argument transport pass full replay with12 new lemmas, including Prop operands and weak partial-environment Nat guards. Native/projection/fast-reader/structure services remain explicit in equality execution; mutual and source frontend closure remain open. Audit: `logs/source-stuck-offset-hol.log`.
