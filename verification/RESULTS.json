@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-04T03:41:13.969688+00:00",
+  "recorded_utc": "2026-11-04T03:42:12.886935+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -839,6 +839,12 @@
       "log": "logs/x64-533-general-loop-kernel.log",
       "manifest": "x64/general-loop-checkpoint.json",
       "scope": "Protected general nested-loop control refinement, including all DataStatement commands, arbitrary Seq/Ite/While nesting and Break. Concrete source-fuel/structural induction discharges every body/backedge contract; step uses machine R14 <= source fuel, exec uses R14 < source fuel. Actual ca_exhausted is always allowed as upstream Conts requires. Normal/break preserve complete concrete representation with reachable empty facts and SPost; errors/exhaustion preserve GPost. Return, abort, calls, whole-function invariants and initial/staged/artifact linkage remain open."
+    },
+    "rocq_cached_core_persistent_iota": {
+      "command": "ROCQ_KEEP_BUILD=1 ./rocq/verify.sh",
+      "exit_code": 0,
+      "log": "logs/rocq-cached-core-loop-and-persistent-source-iota.log",
+      "scope": "Fresh599-module coqc/coqchk audit with all sources byte-matched to retained build. Actual cached major preparation, nested iota guards/certificates, whole-spine core reduction and self-tail core loop simulate the original pure checker at finite fuel while preserving cache invariants and expression frames. Persistent accepted source iota, generated scope/layout installation and singleton Prop-to-Type recursor graphs are checked. Recursive cached calls remain an explicit interface; outer normalization/equality/memo knot, broader inductive installation and final checker/artifact linkage remain open."
     }
   },
   "latest_source_sha256": {
@@ -1427,8 +1433,8 @@
     "rocq/AguaLLoopCompiler.v": "81018e8372c8da7f5c8884fc5c1c1fdaf29f0af7052ab86e6c03003d9730f01d"
   },
   "latest_rocq_source_sha256": {
-    "rocq/verify.sh": "e564de1afee68cd855ba871bb9b72d7b98e3229d3776e325730de6527b3303d2",
-    "rocq/_CoqProject": "b8049fd539a0de57174ccada28997fd471f8fce70e986f0189678e76b523217d",
+    "rocq/verify.sh": "d82609103ba3393eea646183d533470b0ea67111355ecfc6687ef941b1fc30d8",
+    "rocq/_CoqProject": "45e0610d9818f73b4d6cce753bf89e780dffde43b88190a793517481c0fc1664",
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
     "rocq/SetTheory.v": "d05631b783be53c3912874b2b6ddd7b2610e7a8474688f4d92d15ecde58c4723",
     "rocq/CoreBridge.v": "883292978de8c17a3e94912cd466fdca549d7c3fdaa2426bce25af670d59bf2a",
@@ -1999,7 +2005,35 @@
     "rocq/AcceptedPersistentRule.v": "bc0a0510ccaeed8e2b9e770bd81920e30142c0bd17b66b2995eb0affb7d157de",
     "rocq/NonpointRuleSource.v": "e31b153013ab6a8fd2438980ebe475cf6065bf7f24213313e48175064f3e182d",
     "rocq/AcceptedSourceRule.v": "654763371092055577949a8b6f42e20bcbeca839a5699bb52ce91a0735e2b6f2",
-    "rocq/AcceptedSourcePrepared.v": "be28c4df1536005adb65de5ff5733cdd0396e02de27697598ade60e4b52de161"
+    "rocq/AcceptedSourcePrepared.v": "be28c4df1536005adb65de5ff5733cdd0396e02de27697598ade60e4b52de161",
+    "rocq/CachedProofIrrelevance.v": "062ffa21a9a6874ccb280815ee432b9ba9110b3dd859679a5e8d61c4d57963df",
+    "rocq/CachedFabrication.v": "10251b436ba88b312dfb1fe5037b019de72f3c09539795e4d9af9f0b6f55bc25",
+    "rocq/CachedMajorGuards.v": "c80a66b819e0169b533b0253a703a3cb93407e636c9897306c7dd5b1d4abd186",
+    "rocq/CachedMajorTypes.v": "7900de2da87e75e281ac51ee3201aa4d62b8113968645a6cad736dac00c57e33",
+    "rocq/CachedMajorBranches.v": "34d6507d8bfa421b2cd4788aa9e7c6de6097156b6d4252d7ef49b13b42c0d0c2",
+    "rocq/CachedMajorConversion.v": "6ba6eb345d180423c52aac1fe3179558b3186b612bf8d57b3256042ba688f267",
+    "rocq/CachedMajorPreparation.v": "f5b975eb6cf024306e9288cf0153fefa934757025606c06d2115a0c958827044",
+    "rocq/CachedFireCheck.v": "37caae68272a9a19ecddd7cd2e2dc67366a726816289b034e143a5b093713d48",
+    "rocq/CachedStoredFrames.v": "108933ff05dc03725f7b2edcd5526e915c62de5b6a31bdcecf87877cabd4c34d",
+    "rocq/CachedIotaPrepared.v": "7abc8dc550583744d9694656f8bd8a15c0a7af03819fc904925b2abe20607c29",
+    "rocq/CachedIotaReduction.v": "920091f7962f5492b24ad60c72121f2d6473123b866816a6cd66ba20f921ba55",
+    "rocq/CachedIotaFrames.v": "f5d45d7e55b2d76ff8e6c24d8792e15d39c1425f19c9a29c4138b1bf183f0bf6",
+    "rocq/CachedSpinalReduction.v": "88d170841dfcb1d0d7e15461c581583647b1e66e32616014977520dcd27b10e8",
+    "rocq/CachedProjectionFrames.v": "a0f0b01bb6aaf4861c8c8246e291e3b47ee792166a5e0b761a69995fd24b4b7d",
+    "rocq/CachedCoreStep.v": "c6856f7fc5a4991151deec18c61d570fcc9762c178ff8c317447c4e675012ff1",
+    "rocq/CachedCoreLoop.v": "71a8f74da419b5ff9dbf4c37b1a1705a34ccd3eba7e86155704fd001492257dc",
+    "rocq/NonpointMajor.v": "359f95da2d59cc6bc6ec20f4cca58c6e65410a53b4d461972c84b5d1dea6c4d2",
+    "rocq/AcceptedMajorLaw.v": "9fe94d7e81bc5a12241dc64a0b2549181ed0755137b7393a77d403bf5315dc23",
+    "rocq/AcceptedSourceIota.v": "83dc23c386c097fc0b387472980be2cba89adba630f99c02e892d059f3a3a4c1",
+    "rocq/OrdinaryIotaInstance.v": "34ba3703c6a116629689825190fb881eab31fb31451fc7dd2b5be252ed721252",
+    "rocq/OrdinaryIotaExecution.v": "c6a135a34805210712e814d34f6ae885f273a0b3203b4960f854c8827c22182f",
+    "rocq/AcceptedIotaInstance.v": "40c5ec65d723e34ea46c61b97d98224f4378938876c1595ab333d53e2ffe21d4",
+    "rocq/StoredNestedPins.v": "d854cf3c8d040ea1b4552aa12684bc65f8b75ec21dab6f89668a6ac5c37de078",
+    "rocq/StoredRecursorLayout.v": "9b777f3f0c552888e6f1b6f5a64b8520313a36327f1a81d06bd5ac396f4f142f",
+    "rocq/StoredRulesScopeInstall.v": "9472f9e33936a586db871715ba0e9dd7b36eb32c16ed9eed31cae5d6911d7c47",
+    "rocq/SingletonConstructorDecode.v": "f850d00c092bd176a9fc67b82bc74e07ac6971061c89052346e72f2aee8ebc5f",
+    "rocq/SingletonFlatRecursor.v": "8d3f67471cf761e72b26f2ab71862c9ffdcc2c7fc554c75629b5f9e042465e4b",
+    "rocq/SingletonRecursorValue.v": "31ddbea77366fdee55eac23657d296975db42c71c030c39cc8f8ee93780356e5"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",

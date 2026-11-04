@@ -647,6 +647,34 @@ coqc -R . ConLeche AcceptedPersistentRule.v
 coqc -R . ConLeche NonpointRuleSource.v
 coqc -R . ConLeche AcceptedSourceRule.v
 coqc -R . ConLeche AcceptedSourcePrepared.v
+coqc -R . ConLeche CachedProofIrrelevance.v
+coqc -R . ConLeche CachedFabrication.v
+coqc -R . ConLeche CachedMajorGuards.v
+coqc -R . ConLeche CachedMajorTypes.v
+coqc -R . ConLeche CachedMajorBranches.v
+coqc -R . ConLeche CachedMajorConversion.v
+coqc -R . ConLeche CachedMajorPreparation.v
+coqc -R . ConLeche CachedFireCheck.v
+coqc -R . ConLeche CachedStoredFrames.v
+coqc -R . ConLeche CachedIotaPrepared.v
+coqc -R . ConLeche CachedIotaReduction.v
+coqc -R . ConLeche CachedIotaFrames.v
+coqc -R . ConLeche CachedSpinalReduction.v
+coqc -R . ConLeche CachedProjectionFrames.v
+coqc -R . ConLeche CachedCoreStep.v
+coqc -R . ConLeche CachedCoreLoop.v
+coqc -R . ConLeche NonpointMajor.v
+coqc -R . ConLeche AcceptedMajorLaw.v
+coqc -R . ConLeche AcceptedSourceIota.v
+coqc -R . ConLeche OrdinaryIotaInstance.v
+coqc -R . ConLeche OrdinaryIotaExecution.v
+coqc -R . ConLeche AcceptedIotaInstance.v
+coqc -R . ConLeche StoredNestedPins.v
+coqc -R . ConLeche StoredRecursorLayout.v
+coqc -R . ConLeche StoredRulesScopeInstall.v
+coqc -R . ConLeche SingletonConstructorDecode.v
+coqc -R . ConLeche SingletonFlatRecursor.v
+coqc -R . ConLeche SingletonRecursorValue.v
 coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotient ConLeche.BasisSyntax \
   ConLeche.Tuple ConLeche.Sigma ConLeche.TaggedSum ConLeche.GraphRec ConLeche.LevelCompareTests ConLeche.BlockPositivity ConLeche.BlockTail \
   ConLeche.AccessNested ConLeche.AccessGroups ConLeche.AccessParamGroup \
@@ -683,5 +711,6 @@ coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotie
   ConLeche.QuotAfterDeclarations ConLeche.QuotIotaExecution ConLeche.FieldInvariants ConLeche.CtorWalkFacts ConLeche.CtorReturn ConLeche.NormalTeleAcc \
   ConLeche.NatAfterDeclarations ConLeche.NatIotaExecution ConLeche.IotaRunFacts ConLeche.FlatPosAcc \
   ConLeche.CachedInferenceAdapters ConLeche.CachedInferenceSimulation ConLeche.SpinalReduction ConLeche.SpinalReductionSplit ConLeche.SpinalReductionSound ConLeche.SpinalCoreLoop ConLeche.CachedReductionSyntax ConLeche.CachedIotaLists ConLeche.CachedIotaCertificates ConLeche.CachedNative ConLeche.CachedLiteralReduction ConLeche.CachedProjectionReduction ConLeche.ConstructorInstanceShape ConLeche.AcceptedInstanceRule ConLeche.AcceptedRuleLayout ConLeche.UniverseRuleReading ConLeche.StoredRuleScopes ConLeche.AcceptedUniverseRule ConLeche.AcceptedUniverseReduction ConLeche.FrozenTypeResult ConLeche.AcceptedPropRecursor ConLeche.AcceptedRegimeReduction ConLeche.StoredRuleMetadata ConLeche.AcceptedMetadataReduction ConLeche.StoredRuleSelection ConLeche.AcceptedSelectedReduction ConLeche.AcceptedPreparedReduction ConLeche.NonpointRule ConLeche.AcceptedPersistentRule ConLeche.NonpointRuleSource ConLeche.AcceptedSourceRule ConLeche.AcceptedSourcePrepared \
+  ConLeche.CachedProofIrrelevance ConLeche.CachedFabrication ConLeche.CachedMajorGuards ConLeche.CachedMajorTypes ConLeche.CachedMajorBranches ConLeche.CachedMajorConversion ConLeche.CachedMajorPreparation ConLeche.CachedFireCheck ConLeche.CachedStoredFrames ConLeche.CachedIotaPrepared ConLeche.CachedIotaReduction ConLeche.CachedIotaFrames ConLeche.CachedSpinalReduction ConLeche.CachedProjectionFrames ConLeche.CachedCoreStep ConLeche.CachedCoreLoop ConLeche.NonpointMajor ConLeche.AcceptedMajorLaw ConLeche.AcceptedSourceIota ConLeche.OrdinaryIotaInstance ConLeche.OrdinaryIotaExecution ConLeche.AcceptedIotaInstance ConLeche.StoredNestedPins ConLeche.StoredRecursorLayout ConLeche.StoredRulesScopeInstall ConLeche.SingletonConstructorDecode ConLeche.SingletonFlatRecursor ConLeche.SingletonRecursorValue \
   ConLeche.BuiltinInterpretation ConLeche.OpenTyping ConLeche.NatIota ConLeche.NatInstall ConLeche.QuotInstall ConLeche.EqInstall ConLeche.ZeroInstall ConLeche.BasisTests ConLeche.ScanTests ConLeche.ExportCapstone ConLeche.CoreMainTheorem ConLeche.Tests
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
