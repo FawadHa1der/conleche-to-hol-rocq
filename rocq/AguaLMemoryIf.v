@@ -3,10 +3,10 @@
 From Stdlib Require Import Lists.List Strings.String Bool.Bool.
 From ConLeche Require Import X64Hoare X64BranchHoare X64ExitHoare X64IfHoare AguaL AguaLBce AguaLTemps AguaLCompileCond
   AguaLCompileContext AguaLCompileStmt AguaLConditionCommand AguaLIfCommand AguaLCompilerWF AguaLFlowState AguaLCompilerState
-  AguaLStableBases AguaLMemoryState AguaLMemoryContext AguaLMemoryCondition AguaLNormalStatement.
+  AguaLStableBases AguaLSteadyRegisters AguaLMemoryState AguaLMemoryContext AguaLMemoryCondition AguaLNormalStatement.
 Import ListNotations X64Hoare X64BranchHoare X64ExitHoare X64IfHoare AguaLBce AguaLTemps AguaLCompileCond
   AguaLCompileContext AguaLCompileStmt AguaLConditionCommand AguaLIfCommand AguaLCompilerWF AguaLFlowState AguaLCompilerState
-  AguaLStableBases AguaLMemoryState AguaLMemoryContext AguaLMemoryCondition AguaLNormalStatement.
+  AguaLStableBases AguaLSteadyRegisters AguaLMemoryState AguaLMemoryContext AguaLMemoryCondition AguaLNormalStatement.
 Set Implicit Arguments.
 Module AguaLMemoryIf.
 Lemma step_ite_value p fuel condition a b l value : AguaL.evalC condition l=AguaL.Ok value ->
@@ -38,7 +38,7 @@ Proof.
       * eapply memory_recontext; [|exact Result|].
         -- unfold branchContext; repeat split; reflexivity.
         -- eapply flow_post; [exact (compiler_flow (memory_compiler State))|rewrite (@step_ite_value p fuel condition a b l value E); exact B].
-      * eapply stable_bases_trans; eauto.
+      * eapply steady_trans with (c':=branchContext c condition value); [reflexivity|exact Bases|exact Bases'].
     + split; [pose proof (Signals value l) as Error; rewrite B in Error; exact Error|].
       rewrite (@compile_ite_general c path condition a b General); unfold generalIte,Exits.
       eapply if_branch with (choose:=value); [exact Cond|]; rewrite selected_code.

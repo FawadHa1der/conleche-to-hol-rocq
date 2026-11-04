@@ -2,10 +2,10 @@
     memory invariant as local assignments and byte/plain-word stores. *)
 From Stdlib Require Import Lists.List Strings.String Bool.Bool Arith.PeanoNat.
 From ConLeche Require Import X64Hoare X64ExitHoare AguaL AguaLBce AguaLTemps AguaLCompileContext AguaLCompileStmt AguaLEvalStore
-  AguaLTable AguaLTableFacts AguaLCompilerWF AguaLStableBases AguaLCompiledTierState AguaLCompiledPackedState AguaLCompiledGlobalState
+  AguaLTable AguaLTableFacts AguaLCompilerWF AguaLStableBases AguaLSteadyRegisters AguaLCompiledTierState AguaLCompiledPackedState AguaLCompiledGlobalState
   AguaLMemoryState AguaLWriteSeparation.
 Import ListNotations X64Hoare X64ExitHoare AguaLBce AguaLTemps AguaLCompileContext AguaLCompileStmt AguaLEvalStore
-  AguaLTable AguaLTableFacts AguaLCompilerWF AguaLStableBases AguaLCompiledTierState AguaLCompiledPackedState AguaLCompiledGlobalState
+  AguaLTable AguaLTableFacts AguaLCompilerWF AguaLStableBases AguaLSteadyRegisters AguaLCompiledTierState AguaLCompiledPackedState AguaLCompiledGlobalState
   AguaLMemoryState AguaLWriteSeparation.
 Set Implicit Arguments.
 Module AguaLMemoryTierStores.
@@ -18,7 +18,7 @@ Theorem memory_tier_store c t path p fuel w l d budget a tier i e : MemoryState 
   stmtWF p (localsCount c) t (AguaL.St64T a tier i e)=true -> (tempsE (pairExpr i e)<=budget)%nat ->
   match AguaL.step p (AguaL.exec p fuel) (AguaL.St64T a tier i e) l with
   | AguaL.Ok (signal,l')=>signal=AguaL.Normal /\ Triple (compileS c path (AguaL.St64T a tier i e)) (fun u=>u=d)
-      (fun u=>MemoryState (withFacts c (postF (boundsFacts c) (AguaL.St64T a tier i e))) t w l' u budget /\ StableBases d u)
+      (fun u=>MemoryState (withFacts c (postF (boundsFacts c) (AguaL.St64T a tier i e))) t w l' u budget /\ Steady c d u)
   | AguaL.Error err=>err=AguaL.OutOfBounds /\ Exits (compileS c path (AguaL.St64T a tier i e)) "ca_error"%string (fun u=>u=d)
   end.
 Proof.
@@ -30,13 +30,13 @@ Proof.
   destruct Correct as [Signal Correct]; split; [exact Signal|].
   eapply triple_weaken; [intros u Eq; exact Eq| |exact Correct].
   intros u [Compiler Bases]; split; [|exact Bases].
-  eapply memory_post_state; [exact State|exact Compiler|exact Bases|exact Step].
+  eapply memory_post_state; [exact State|exact Compiler|exact (steady_bases Bases)|exact Step].
 Qed.
 Theorem memory_packed_store c t path p fuel w l d budget a tier i e : MemoryState c t w l d budget ->
   stmtWF p (localsCount c) t (AguaL.St32T a tier i e)=true -> (tempsE (pairExpr i e)<=budget)%nat ->
   match AguaL.step p (AguaL.exec p fuel) (AguaL.St32T a tier i e) l with
   | AguaL.Ok (signal,l')=>signal=AguaL.Normal /\ Triple (compileS c path (AguaL.St32T a tier i e)) (fun u=>u=d)
-      (fun u=>MemoryState (withFacts c (postF (boundsFacts c) (AguaL.St32T a tier i e))) t w l' u budget /\ StableBases d u)
+      (fun u=>MemoryState (withFacts c (postF (boundsFacts c) (AguaL.St32T a tier i e))) t w l' u budget /\ Steady c d u)
   | AguaL.Error err=>err=AguaL.OutOfBounds /\ Exits (compileS c path (AguaL.St32T a tier i e)) "ca_error"%string (fun u=>u=d)
   end.
 Proof.
@@ -48,13 +48,13 @@ Proof.
   destruct Correct as [Signal Correct]; split; [exact Signal|].
   eapply triple_weaken; [intros u Eq; exact Eq| |exact Correct].
   intros u [Compiler Bases]; split; [|exact Bases].
-  eapply memory_post_state; [exact State|exact Compiler|exact Bases|exact Step].
+  eapply memory_post_state; [exact State|exact Compiler|exact (steady_bases Bases)|exact Step].
 Qed.
 Theorem memory_global_store c t path p fuel w l d budget g e : MemoryState c t w l d budget ->
   stmtWF p (localsCount c) t (AguaL.GSet g e)=true -> (tempsE e<=budget)%nat ->
   match AguaL.step p (AguaL.exec p fuel) (AguaL.GSet g e) l with
   | AguaL.Ok (signal,l')=>signal=AguaL.Normal /\ Triple (compileS c path (AguaL.GSet g e)) (fun u=>u=d)
-      (fun u=>MemoryState (withFacts c (postF (boundsFacts c) (AguaL.GSet g e))) t w l' u budget /\ StableBases d u)
+      (fun u=>MemoryState (withFacts c (postF (boundsFacts c) (AguaL.GSet g e))) t w l' u budget /\ Steady c d u)
   | AguaL.Error err=>err=AguaL.OutOfBounds /\ Exits (compileS c path (AguaL.GSet g e)) "ca_error"%string (fun u=>u=d)
   end.
 Proof.
@@ -64,7 +64,7 @@ Proof.
   destruct Correct as [Signal Correct]; split; [exact Signal|].
   eapply triple_weaken; [intros u Eq; exact Eq| |exact Correct].
   intros u [Compiler Bases]; split; [|exact Bases].
-  eapply memory_post_state; [exact State|exact Compiler|exact Bases|exact Step].
+  eapply memory_post_state; [exact State|exact Compiler|exact (steady_bases Bases)|exact Step].
 Qed.
 Print Assumptions memory_tier_store.
 Print Assumptions memory_packed_store.

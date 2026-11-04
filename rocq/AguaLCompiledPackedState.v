@@ -5,11 +5,11 @@ From Stdlib Require Import Lists.List Strings.String ZArith.ZArith micromega.Lia
 From ConLeche Require Import X64Words X64 X64Hoare X64Frames X64FullFrame X64Ownership X64ExitHoare AguaL AguaLBce AguaLBceState
   AguaLTemps AguaLCompileContext AguaLCompileStmt AguaLExprContract AguaLEvalStore AguaLWordCommand AguaLPackedCommand AguaLCompilerWF AguaLWFTierStoreInputs
   AguaLTableState AguaLTableWordUpdate AguaLHeapUpdateDomains AguaLEvaluationState AguaLStackState AguaLCompilerState
-  AguaLWFLeafSafe AguaLHeapStackFrame AguaLHeapWriteRegions AguaLDirectReturnFacts AguaLCommandRegisters AguaLStableBases.
+  AguaLWFLeafSafe AguaLHeapStackFrame AguaLHeapWriteRegions AguaLDirectReturnFacts AguaLCommandRegisters AguaLStableBases AguaLSteadyRegisters.
 Import ListNotations X64Words X64 X64Hoare X64Frames X64FullFrame X64Ownership X64ExitHoare AguaLBce AguaLBceState
   AguaLTemps AguaLCompileContext AguaLCompileStmt AguaLExprContract AguaLEvalStore AguaLWordCommand AguaLPackedCommand AguaLCompilerWF AguaLWFTierStoreInputs
   AguaLTableState AguaLTableWordUpdate AguaLHeapUpdateDomains AguaLEvaluationState AguaLStackState AguaLCompilerState
-  AguaLWFLeafSafe AguaLHeapStackFrame AguaLHeapWriteRegions AguaLDirectReturnFacts AguaLCommandRegisters AguaLStableBases.
+  AguaLWFLeafSafe AguaLHeapStackFrame AguaLHeapWriteRegions AguaLDirectReturnFacts AguaLCommandRegisters AguaLStableBases AguaLSteadyRegisters.
 Open Scope Z_scope.
 Set Implicit Arguments.
 Module AguaLCompiledPackedState.
@@ -20,7 +20,7 @@ Theorem compiled_packed_store c t path p fuel w l d budget a tier i e : Compiler
   (forall value,AguaL.evalE tier l=AguaL.Ok value -> forall j,U j<2*Z.of_nat (List.length (AguaL.words (AguaL.heap l) (AguaL.tierA a value))) -> PackedWriteSafe c t w l d a value j) ->
   match AguaL.step p (AguaL.exec p fuel) (AguaL.St32T a tier i e) l with
   | AguaL.Ok (signal,l')=>signal=AguaL.Normal /\ Triple (compileS c path (AguaL.St32T a tier i e)) (fun u=>u=d)
-      (fun u=>CompilerState (withFacts c (postF (boundsFacts c) (AguaL.St32T a tier i e))) t w l' u budget /\ StableBases d u)
+      (fun u=>CompilerState (withFacts c (postF (boundsFacts c) (AguaL.St32T a tier i e))) t w l' u budget /\ Steady c d u)
   | AguaL.Error err=>err=AguaL.OutOfBounds /\ Exits (compileS c path (AguaL.St32T a tier i e)) "ca_error"%string (fun u=>u=d)
   end.
 Proof.
@@ -42,7 +42,7 @@ Proof.
     assert (TableFree:~In R15 (pool c)) by (intro Member; exact (proj2 (proj2 (proj2 (@pool_no_reserved c R15 Member))) eq_refl)).
     assert (TempSafe:TableSafe c t w l d (pairRegion c d i e)).
     { eapply table_safe_mono; [|exact (evaluation_separate Eval)]; unfold pairRegion,footprint; apply temp_mono; lia. }
-    split; [|exact (@pool_stable_bases c d u _ PoolFrame)].
+    split; [|exact (@pool_steady c d u _ PoolFrame)].
     eapply compiler_post_state with (p:=p) (fuel:=fuel);
       [exact State| |exact PoolFrame|exact TableFree|exact SourceStep].
     eapply stack_after_heap_frame; [exact Stack| |apply sizes_set32|reflexivity|exact PoolFrame| |exact Keep].

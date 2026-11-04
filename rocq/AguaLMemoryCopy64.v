@@ -6,13 +6,13 @@ From ConLeche Require Import X64Words X64 X64Hoare X64Frames X64FullFrame X64Own
   AguaLTemps AguaLCompileExpr AguaLCompileContext AguaLCompileStmt AguaLCompilerWF AguaLHeapView AguaLWordArrays AguaLCopyWordPointers
   AguaLCopy64Command AguaLCopy64Errors AguaLCopy64Refinement AguaLTable AguaLTableState AguaLEvaluationState AguaLStackState AguaLCompilerState
   AguaLWFBulkInputs AguaLWFWordSetup AguaLWFLeafSafe AguaLHeapStackFrame AguaLHeapWriteRegions AguaLDeclaredHeap AguaLHeapUpdateDomains
-  AguaLDirectReturnFacts AguaLCommandRegisters AguaLStableBases AguaLMemoryState AguaLNormalStatement
+  AguaLDirectReturnFacts AguaLCommandRegisters AguaLStableBases AguaLSteadyRegisters AguaLMemoryState AguaLNormalStatement
   AguaLCopySharedGeometry AguaLCopyRegions AguaLTableCopyUpdate AguaLAddressLayout.
 Import ListNotations X64Words X64 X64Hoare X64Frames X64FullFrame X64Ownership X64ExitHoare AguaLBce AguaLBceFacts AguaLBceState
   AguaLTemps AguaLCompileExpr AguaLCompileContext AguaLCompileStmt AguaLCompilerWF AguaLHeapView AguaLWordArrays AguaLCopyWordPointers
   AguaLCopy64Command AguaLCopy64Errors AguaLCopy64Refinement AguaLTable AguaLTableState AguaLEvaluationState AguaLStackState AguaLCompilerState
   AguaLWFBulkInputs AguaLWFWordSetup AguaLWFLeafSafe AguaLHeapStackFrame AguaLHeapWriteRegions AguaLDeclaredHeap AguaLHeapUpdateDomains
-  AguaLDirectReturnFacts AguaLCommandRegisters AguaLStableBases AguaLMemoryState AguaLNormalStatement
+  AguaLDirectReturnFacts AguaLCommandRegisters AguaLStableBases AguaLSteadyRegisters AguaLMemoryState AguaLNormalStatement
   AguaLCopySharedGeometry AguaLCopyRegions AguaLTableCopyUpdate AguaLAddressLayout.
 Open Scope Z_scope.
 Set Implicit Arguments.
@@ -65,7 +65,7 @@ Proof.
     assert (Run:AguaL.step p (AguaL.exec p fuel) (AguaL.Copy64 da di sa si n) l=
       AguaL.Ok (AguaL.Normal,AguaL.setHeap l (AguaL.copy64 (AguaL.heap l) ad ai asrc aj (Z.to_nat (U count))))).
     { exact Step. }
-    split; [|exact Bases]; eapply memory_post_state; [exact State| |exact Bases|exact Run].
+    split; [|eapply pool_steady; exact PoolFrame]; eapply memory_post_state; [exact State| |exact Bases|exact Run].
     eapply compiler_post_state with (p:=p) (fuel:=fuel); [exact Compiler| |exact PoolFrame|exact Free|exact Run].
     eapply stack_after_heap_frame; [exact Stack| |exact Sizes|reflexivity|exact PoolFrame| |exact Keep].
     + eapply table_copy_update; [exact Table|exact DAD|exact Temp|exact Write|exact Sizes|apply copy64_heap_update|

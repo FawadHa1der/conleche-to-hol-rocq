@@ -171,3 +171,5 @@ The390-module x64 checkpoint derives full Copy64 success/error execution and sha
 The393-module x64 checkpoint folds preserved AddressLayout into MemoryState and extends actual structural data_statement_refines to nested Copy64/Copy8W alongside all prior data commands, sequences and branches, under actual WF/tempsS. Full loops/calls/control, initial allocation and checker-to-binary refinement remain open. See `x64/recursive-copies-checkpoint.json`.
 
 HOL wrapper-backed type-former application and proof-reader opening pass full replay with11 lemmas; graded non-point spines derive actual domain membership through Pi substitutions. Binder/type-sort reader closure remains open. Audit: `logs/source-type-former-hol.log`.
+
+The397-module x64 checkpoint derives actual allocator reservation of R14/RBP and strengthens recursive data-command proofs to preserve fuel/caller registers and stable bases. Concrete fuel burn preserves full MemoryState, and data-body source behavior is independent of recursive continuation. Finite loops, calls, allocation and checker-to-binary closure remain open. See `x64/steady-fuel-checkpoint.json`.
