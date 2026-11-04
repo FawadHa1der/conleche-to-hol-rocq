@@ -675,6 +675,35 @@ coqc -R . ConLeche StoredRulesScopeInstall.v
 coqc -R . ConLeche SingletonConstructorDecode.v
 coqc -R . ConLeche SingletonFlatRecursor.v
 coqc -R . ConLeche SingletonRecursorValue.v
+coqc -R . ConLeche CachedNormalFrames.v
+coqc -R . ConLeche CachedNormalLoop.v
+coqc -R . ConLeche CachedEqualityBasics.v
+coqc -R . ConLeche CachedLambdaInner.v
+coqc -R . ConLeche CachedOpenedComparison.v
+coqc -R . ConLeche CachedLambdaEquality.v
+coqc -R . ConLeche CachedQuickEquality.v
+coqc -R . ConLeche CachedStructureBody.v
+coqc -R . ConLeche CachedStructureCertificates.v
+coqc -R . ConLeche CachedEtaCertificate.v
+coqc -R . ConLeche CachedAlternatives.v
+coqc -R . ConLeche CachedStuckCertificates.v
+coqc -R . ConLeche CachedPropRead.v
+coqc -R . ConLeche CachedPropositionCertificate.v
+coqc -R . ConLeche StoredRhsScopeInstall.v
+coqc -R . ConLeche IndexedSingletonFields.v
+coqc -R . ConLeche SingletonFieldChecks.v
+coqc -R . ConLeche IndexedSingletonDecode.v
+coqc -R . ConLeche IndexedSingletonFlatRecursor.v
+coqc -R . ConLeche IndexedSingletonRecursorValue.v
+coqc -R . ConLeche OpenFieldContext.v
+coqc -R . ConLeche CheckedSingletonDomains.v
+coqc -R . ConLeche SingletonIndexTransport.v
+coqc -R . ConLeche SingletonDomainTransport.v
+coqc -R . ConLeche OpenTelescopeContext.v
+coqc -R . ConLeche LargeEliminationGuard.v
+coqc -R . ConLeche RetainedIndexFit.v
+coqc -R . ConLeche CheckedZeroDomains.v
+coqc -R . ConLeche AcceptedSingletonFields.v
 coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotient ConLeche.BasisSyntax \
   ConLeche.Tuple ConLeche.Sigma ConLeche.TaggedSum ConLeche.GraphRec ConLeche.LevelCompareTests ConLeche.BlockPositivity ConLeche.BlockTail \
   ConLeche.AccessNested ConLeche.AccessGroups ConLeche.AccessParamGroup \
@@ -712,5 +741,6 @@ coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotie
   ConLeche.NatAfterDeclarations ConLeche.NatIotaExecution ConLeche.IotaRunFacts ConLeche.FlatPosAcc \
   ConLeche.CachedInferenceAdapters ConLeche.CachedInferenceSimulation ConLeche.SpinalReduction ConLeche.SpinalReductionSplit ConLeche.SpinalReductionSound ConLeche.SpinalCoreLoop ConLeche.CachedReductionSyntax ConLeche.CachedIotaLists ConLeche.CachedIotaCertificates ConLeche.CachedNative ConLeche.CachedLiteralReduction ConLeche.CachedProjectionReduction ConLeche.ConstructorInstanceShape ConLeche.AcceptedInstanceRule ConLeche.AcceptedRuleLayout ConLeche.UniverseRuleReading ConLeche.StoredRuleScopes ConLeche.AcceptedUniverseRule ConLeche.AcceptedUniverseReduction ConLeche.FrozenTypeResult ConLeche.AcceptedPropRecursor ConLeche.AcceptedRegimeReduction ConLeche.StoredRuleMetadata ConLeche.AcceptedMetadataReduction ConLeche.StoredRuleSelection ConLeche.AcceptedSelectedReduction ConLeche.AcceptedPreparedReduction ConLeche.NonpointRule ConLeche.AcceptedPersistentRule ConLeche.NonpointRuleSource ConLeche.AcceptedSourceRule ConLeche.AcceptedSourcePrepared \
   ConLeche.CachedProofIrrelevance ConLeche.CachedFabrication ConLeche.CachedMajorGuards ConLeche.CachedMajorTypes ConLeche.CachedMajorBranches ConLeche.CachedMajorConversion ConLeche.CachedMajorPreparation ConLeche.CachedFireCheck ConLeche.CachedStoredFrames ConLeche.CachedIotaPrepared ConLeche.CachedIotaReduction ConLeche.CachedIotaFrames ConLeche.CachedSpinalReduction ConLeche.CachedProjectionFrames ConLeche.CachedCoreStep ConLeche.CachedCoreLoop ConLeche.NonpointMajor ConLeche.AcceptedMajorLaw ConLeche.AcceptedSourceIota ConLeche.OrdinaryIotaInstance ConLeche.OrdinaryIotaExecution ConLeche.AcceptedIotaInstance ConLeche.StoredNestedPins ConLeche.StoredRecursorLayout ConLeche.StoredRulesScopeInstall ConLeche.SingletonConstructorDecode ConLeche.SingletonFlatRecursor ConLeche.SingletonRecursorValue \
+  ConLeche.CachedNormalFrames ConLeche.CachedNormalLoop ConLeche.CachedEqualityBasics ConLeche.CachedLambdaInner ConLeche.CachedOpenedComparison ConLeche.CachedLambdaEquality ConLeche.CachedQuickEquality ConLeche.CachedStructureBody ConLeche.CachedStructureCertificates ConLeche.CachedEtaCertificate ConLeche.CachedAlternatives ConLeche.CachedStuckCertificates ConLeche.CachedPropRead ConLeche.CachedPropositionCertificate ConLeche.StoredRhsScopeInstall ConLeche.IndexedSingletonFields ConLeche.SingletonFieldChecks ConLeche.IndexedSingletonDecode ConLeche.IndexedSingletonFlatRecursor ConLeche.IndexedSingletonRecursorValue ConLeche.OpenFieldContext ConLeche.CheckedSingletonDomains ConLeche.SingletonIndexTransport ConLeche.SingletonDomainTransport ConLeche.OpenTelescopeContext ConLeche.LargeEliminationGuard ConLeche.RetainedIndexFit ConLeche.CheckedZeroDomains ConLeche.AcceptedSingletonFields \
   ConLeche.BuiltinInterpretation ConLeche.OpenTyping ConLeche.NatIota ConLeche.NatInstall ConLeche.QuotInstall ConLeche.EqInstall ConLeche.ZeroInstall ConLeche.BasisTests ConLeche.ScanTests ConLeche.ExportCapstone ConLeche.CoreMainTheorem ConLeche.Tests
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

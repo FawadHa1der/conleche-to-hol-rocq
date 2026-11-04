@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-04T04:05:12.723345+00:00",
+  "recorded_utc": "2026-11-04T04:06:48.139178+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -871,6 +871,12 @@
       "log": "logs/x64-557-no-call-compiler-kernel.log",
       "manifest": "x64/no-call-compiler-checkpoint.json",
       "scope": "Full structural call-free compiler theorem for actual stmtCalls=false, covering data, Return, Stop, all specialized if-abort selectors, arbitrary nested Seq/Ite/While/Break and all seven upstream-style continuations, including tail-continuation forwarding. Actual source-fuel induction discharges all body/backedge contracts. Explicit checked result-count and finite source-heap domain invariants retained; caller/callee, whole-function entry/exit, initial/staged/artifact and revision-semantic links remain open."
+    },
+    "rocq_cached_normalization_singleton_fields": {
+      "command": "ROCQ_KEEP_BUILD=1 ./rocq/verify.sh",
+      "exit_code": 0,
+      "log": "logs/rocq-cached-normalization-certificates-and-singleton-fields.log",
+      "scope": "Fresh628-module coqc/coqchk audit, all sources byte-matched to retained build. Complete cached outer normalization and quick/lambda/structure/eta/proposition certificate simulation; exact indexed proposition readers. Accepted zero-payload singleton field contracts derive from actual guards for either Prop flag, including direct index recovery and stored RHS scope. Full cached equality/knot, depth-independent memo insertion, broader inductive installation and checker/artifact linkage remain open."
     }
   },
   "latest_source_sha256": {
@@ -1483,8 +1489,8 @@
     "rocq/AguaLNoCallCompiler.v": "0b7bb38f6e1eaa6d8e6556f3f8b60f3a7a782a42bdc0084907da38183ef0b625"
   },
   "latest_rocq_source_sha256": {
-    "rocq/verify.sh": "d82609103ba3393eea646183d533470b0ea67111355ecfc6687ef941b1fc30d8",
-    "rocq/_CoqProject": "45e0610d9818f73b4d6cce753bf89e780dffde43b88190a793517481c0fc1664",
+    "rocq/verify.sh": "d27e2f07777dbadcc4497841bfa06df780890407c4a5ab7386d0b4a29d55eadb",
+    "rocq/_CoqProject": "b38366ff7ecd1998c4c18b25b283e82ee307c68e8bd9a5ee76c4589a29d8f3d9",
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
     "rocq/SetTheory.v": "d05631b783be53c3912874b2b6ddd7b2610e7a8474688f4d92d15ecde58c4723",
     "rocq/CoreBridge.v": "883292978de8c17a3e94912cd466fdca549d7c3fdaa2426bce25af670d59bf2a",
@@ -2083,7 +2089,36 @@
     "rocq/StoredRulesScopeInstall.v": "9472f9e33936a586db871715ba0e9dd7b36eb32c16ed9eed31cae5d6911d7c47",
     "rocq/SingletonConstructorDecode.v": "f850d00c092bd176a9fc67b82bc74e07ac6971061c89052346e72f2aee8ebc5f",
     "rocq/SingletonFlatRecursor.v": "8d3f67471cf761e72b26f2ab71862c9ffdcc2c7fc554c75629b5f9e042465e4b",
-    "rocq/SingletonRecursorValue.v": "31ddbea77366fdee55eac23657d296975db42c71c030c39cc8f8ee93780356e5"
+    "rocq/SingletonRecursorValue.v": "31ddbea77366fdee55eac23657d296975db42c71c030c39cc8f8ee93780356e5",
+    "rocq/CachedNormalFrames.v": "504f0d334574d1a2c056399b9f9e724887a3faee4983ebef164258c2d9258d40",
+    "rocq/CachedNormalLoop.v": "df09358c72cfe08091ab65564a032ff8e41132d6d1ede1c4c82a74fdbc76d7b4",
+    "rocq/CachedEqualityBasics.v": "0d0017a1e431dada0a9b9b12deb6237788557ae0129e76c2fa817a65605518f1",
+    "rocq/CachedLambdaInner.v": "cc5ce1acf0b96dde3fcbcb84bcf326b1c8e17b211c7afa18ef822aa78f69eb2b",
+    "rocq/CachedOpenedComparison.v": "1adcbfa85f7137a7ff00f4b495248d0e57b0361d1c24e4fd89e97a9400642332",
+    "rocq/CachedLambdaEquality.v": "c9d38586a05ebae5ddcefe1b866060cbdfae66e3261c944068ce0e1eb6ad7cf5",
+    "rocq/CachedQuickEquality.v": "ca44d14b13317cb10879183b6fd30b95cfb0e81b5b998a3e54258290d17e15df",
+    "rocq/CachedStructureBody.v": "30ea63c3f197d8c3a5c391d7c0971aaf2ad56dbccd33916e7a655590f048514b",
+    "rocq/CachedStructureCertificates.v": "d5d54a6e60494d5f51d2409097e8d626550526b384988ecd8c9481185ecda9c9",
+    "rocq/CachedEtaCertificate.v": "266c0eff00284126a6af78e6607c607b9fdab0a0fbdbce6ec8bd0575973ab3a3",
+    "rocq/CachedAlternatives.v": "8ee1b411e2524745add9d9fa5d162180f7a076afcf0fad134848528b7d707036",
+    "rocq/CachedStuckCertificates.v": "20dd9a226d288a0eeb71edd499b57f30d60307a0098b7990a6aa87123dd97ec6",
+    "rocq/CachedPropRead.v": "c5541974d3abe25fbd4e866fa9f1ea084fbc38181a008064783396c63024b7a6",
+    "rocq/CachedPropositionCertificate.v": "a9badba912232c256d158a64f6bceef2c8356e10909dd141a45779bac602994f",
+    "rocq/StoredRhsScopeInstall.v": "8935b97430e9468c6a121de9fc4417317fdc1a472f1b6809e6f18aeae62516f5",
+    "rocq/IndexedSingletonFields.v": "78faaf8d7f255edab403007e3c4c27b809c42f364e39ef96184a66e4bee02552",
+    "rocq/SingletonFieldChecks.v": "e37b24ae4baed3dbf6ca6eeecb6d04749c1a6783ab8607607593b69606ae1ae5",
+    "rocq/IndexedSingletonDecode.v": "5e3644d8a79730e488209775d26e3f55131c353feffffb6bb5c2e4119d66af53",
+    "rocq/IndexedSingletonFlatRecursor.v": "5ee578b132b478fde86143f30dc9de0b0f02167e256da428f5d04eb54ad70880",
+    "rocq/IndexedSingletonRecursorValue.v": "596e4dc6b33e253a539af365d9c1d7aff891adf4dfc2e4bb314dbfe774ff5155",
+    "rocq/OpenFieldContext.v": "c9e23de1663515ca77461234ad9aaf27e0f3ad7c02711ad32ebbba5f9dc8393d",
+    "rocq/CheckedSingletonDomains.v": "c783b8aa100437ddda27fa6612f8a9e7b7d958e6be2486e0484ddf5e3ddb1989",
+    "rocq/SingletonIndexTransport.v": "089e2acba4f1836ef20816c784b99d70de613925399365e3c0afd038c1470e1a",
+    "rocq/SingletonDomainTransport.v": "abb12a51760f5460e6e9320e4d88811b1aa3c8821e707df6fbdb4d42a96d5778",
+    "rocq/OpenTelescopeContext.v": "5f2728dcf1ad1f0cd25a97331b8e46573e18c91769d0a493a96a004ddf2a9ddf",
+    "rocq/LargeEliminationGuard.v": "ea5bb2c2c9d3fd5b39b8886ca4b1ada01f27b882bc551c976ae11aaa20b1c84f",
+    "rocq/RetainedIndexFit.v": "86ed8fbde22f5d8537b247eca10451a885694d5f73265673261cea38a985c48f",
+    "rocq/CheckedZeroDomains.v": "15ab459efaa04a5b03db621a936b455e6dcfe3d7798ac0813d34aa267e1acad3",
+    "rocq/AcceptedSingletonFields.v": "017daa8aff888d2fc311c5c99a0a16d3daf94d12b81a4296d6745242f6fb7436"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",
