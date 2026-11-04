@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-04T01:28:49.442228+00:00",
+  "recorded_utc": "2026-11-04T01:30:50.540930+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -615,6 +615,13 @@
       "exit_code": 0,
       "log": "logs/source-identity-reduction-hol.log",
       "scope": "Full replay with11 actual identity-telescope syntax and beta/spine reduction lemmas. Stored-definition lookup and bounded identity unwrap semantics remain open; complete source frontend and artifact refinement remain open."
+    },
+    "x64_recursive_data_commands": {
+      "command": "./verification/x64/verify_components.sh",
+      "exit_code": 0,
+      "log": "logs/x64-385-data-compiler-kernel.log",
+      "manifest": "x64/data-compiler-checkpoint.json",
+      "scope": "Structural exact compiler refinement for arbitrarily nested DataStatement programs: Skip, Assign, St8, St64, St64T, St32T, GSet, Scan8, Seq and Ite, under actual WF/optimized temporary demand and shared MemoryState. No compiled-body hypotheses. Copy, While, Call, Return, Break, Stop and whole checker/binary chain remain incomplete."
     }
   },
   "latest_source_sha256": {
@@ -937,7 +944,7 @@
     "rocq/AguaLFrameLocals.v": "a0881f34f29803f992322d70caa45104ea2f91e4497688ea548cae1fe201999e",
     "rocq/AguaLStackCheckOwnership.v": "89d1610d882947d214c2e6fc02471fe9c7bff7878a6ba25da463466d4323ba8c",
     "rocq/AguaLTests.v": "4bfd0efdeed6459705c34aaa2e0d84315b35ec14788ed4132913927538a37489",
-    "verification/x64/verify_components.sh": "0abb6c98ba2253d0bdf3a7faf211686d901bf69bd87571983e4ed99c8810fb09",
+    "verification/x64/verify_components.sh": "2d89b3aeef03fac26184c653ca567836ea25069d7dbcd5c155af13b99fc6e247",
     "rocq/X64CallHoare.v": "abcb8df9371ab1737666fe6a5fb25e745117fd89fd71c1fd3401cb47379ed70e",
     "rocq/X64WhileHoare.v": "52a8f4369d8f8edbed822257c1d9dcf8f92626dec9793cb4a39d5f0d8e13bc2b",
     "rocq/AguaLWhileCommand.v": "b140c60397634ec4b26c32e16ca6fb303cb435ec9f4a41082ec74b0f62a46b39",
@@ -1047,7 +1054,12 @@
     "rocq/AguaLTableGlobalUpdate.v": "7316bab2d9f35e0d5d17c76f8892ba9d8c388f0967f4665fa98a422d81c5feac",
     "rocq/AguaLCompiledGlobalState.v": "b0a5688ebcddfe8c0a7748a2a360e5314035a7382b9ed2beaadb9e986c90d3a3",
     "rocq/AguaLMemoryCondition.v": "265ae3c437ab805255dc322fe87ef34dabcc0f0199b80408a3bf7a8df94a46ee",
-    "rocq/AguaLMemoryTierStores.v": "9bbc4e96d07fad2bd5a9386145c9ad751577dbd67e4bfa33f6e5eb015c17e321"
+    "rocq/AguaLMemoryTierStores.v": "9bbc4e96d07fad2bd5a9386145c9ad751577dbd67e4bfa33f6e5eb015c17e321",
+    "rocq/AguaLMemoryContext.v": "665b9507a34404ce6e3eb1ee0c83cf91f93eec43ea978133ae58cd49c84f14a3",
+    "rocq/AguaLNormalStatement.v": "fa7bb4b405f3205cf9aaea4b63c825002a7b25332fbb0a8cb2898e11de3af380",
+    "rocq/AguaLDataStatements.v": "49fa74dd070bfdfc6e0c0524d9671bd6797ce23f78e4687ce9c75b54e7f90091",
+    "rocq/AguaLMemoryIf.v": "dcad6e5496debe449347f7d3f5fb9270ba2a1e9f925529b49e690b4abe4be67d",
+    "rocq/AguaLDataCompiler.v": "57683069f6286c3e130d45c5be04156b0fd7bf13bb10a70cbf4b747377e34984"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",

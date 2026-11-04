@@ -159,3 +159,5 @@ HOL fast-reader substitution and wrapper/Pi-peeling syntax passes full replay wi
 The380-module x64 checkpoint extends shared MemoryState preservation to actual tiered, packed and global stores and condition branches, with exact WF/temporary budgets and persistent physical separation. Whole recursive commands, initial table layout, staged checker and binary refinement remain open. See `x64/all-stores-checkpoint.json`.
 
 HOL identity-telescope recognition, level/term substitution and repeated source beta/spine reduction pass full replay with11 lemmas. Stored definition lookup and bounded unwrap correspondence remain open. Audit: `logs/source-identity-reduction-hol.log`.
+
+The385-module x64 checkpoint proves actual data_statement_refines for arbitrary nesting of Skip/Assign/St8/St64/St64T/St32T/GSet/Scan8/Seq/Ite, deriving branch/body contracts from WF and shared MemoryState. Exact source success/error behavior and emitted control flow are covered. Copy/While/Call/Return/Break/Stop and whole-artifact closure remain open. See `x64/data-compiler-checkpoint.json`.
