@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-04T02:31:28.713266+00:00",
+  "recorded_utc": "2026-11-04T02:34:36.099083+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -730,6 +730,13 @@
       "exit_code": 0,
       "log": "logs/source-basis-stage-hol.log",
       "scope": "Full replay with12 exact basis-stage and raw scope lemmas for all16 records, ordered installs, duplicate outcomes and Quot exact Eq prerequisite before collision checks. Ordinary EnvModel and stored scopes preserved. Graded basis installation, complete dispatcher/services, caches and artifact remain open."
+    },
+    "x64_physical_condition_posts": {
+      "command": "./verification/x64/verify_components.sh",
+      "exit_code": 0,
+      "log": "logs/x64-452-condition-post-kernel.log",
+      "manifest": "x64/condition-post-checkpoint.json",
+      "scope": "Complete optimized gen errors now retain exact register frames and unchanged memory; all cached/computed/plain/packed selectors are covered. Full compileC errors retain concrete mixed register/temporary frames. physical_condition_refines derives total true/false/error execution from WF plus physical Layout/Ok, MemRel and frame bounds, preserving MemRel and SPost/GPost on actual exits. Full command write-layout preservation, nested control/calls, initial allocation and checker-to-binary chain remain open."
     }
   },
   "latest_source_sha256": {
@@ -1052,7 +1059,7 @@
     "rocq/AguaLFrameLocals.v": "a0881f34f29803f992322d70caa45104ea2f91e4497688ea548cae1fe201999e",
     "rocq/AguaLStackCheckOwnership.v": "89d1610d882947d214c2e6fc02471fe9c7bff7878a6ba25da463466d4323ba8c",
     "rocq/AguaLTests.v": "4bfd0efdeed6459705c34aaa2e0d84315b35ec14788ed4132913927538a37489",
-    "verification/x64/verify_components.sh": "467d15216ecdb2ad6edfaa06e5e4d31f00eb647b45787f1bc40fea60d813a4a2",
+    "verification/x64/verify_components.sh": "c7784af2babe346420bffab1dcd1de7988793a75fe10d493bc3b595a6e144263",
     "rocq/X64CallHoare.v": "abcb8df9371ab1737666fe6a5fb25e745117fd89fd71c1fd3401cb47379ed70e",
     "rocq/X64WhileHoare.v": "52a8f4369d8f8edbed822257c1d9dcf8f92626dec9793cb4a39d5f0d8e13bc2b",
     "rocq/AguaLWhileCommand.v": "b140c60397634ec4b26c32e16ca6fb303cb435ec9f4a41082ec74b0f62a46b39",
@@ -1209,7 +1216,32 @@
     "rocq/AguaLExprTierFrames.v": "c8c1a62cf153304ffdc15fdba36a722c7fd236dbfb546948bc38968034034ea8",
     "rocq/AguaLExprErrorFrames.v": "37a48684ebbf43cfd60a602f64cfe711ae1a20bcb1f15a70825496b5877e6660",
     "rocq/AguaLPhysicalErrorPost.v": "ca70fcdbfeb80c10213e6569dc604f6c493bd700906ea9e6f85f64be660fa539",
-    "rocq/AguaLPhysicalExpression.v": "abedc61cc78acdf080a6bd4173b4b9412783eea4b3b17f8a0323e204cfc2c182"
+    "rocq/AguaLPhysicalExpression.v": "abedc61cc78acdf080a6bd4173b4b9412783eea4b3b17f8a0323e204cfc2c182",
+    "rocq/X64RegisterExit.v": "b00d6674376584b3cfa93e8960326de0dcf6063e605719599a2b93b3250efa5f",
+    "rocq/AguaLGenGuardFrames.v": "8c5e55030b5169a16253f8ba74c46609105e2119e0997683845c8d1ecc6b8893",
+    "rocq/AguaLGenFramedErrorContract.v": "8e382e660cbe40fa138fdc81c3443babb900ef68db6fce5871354b8c248e0775",
+    "rocq/AguaLGenErrorFrameCompose.v": "6062867daff17ffd24e5dedf8eab7a5e496b41448e870c6296944b35cc23dbe8",
+    "rocq/AguaLGenAluErrorFrames.v": "596fa354cb0fc3db8fc13829dcd3581b0f1632cee8199401a9f917408f557a20",
+    "rocq/AguaLGenMulhiErrorFrames.v": "b6da94639472baeafc50c9cc6992e1e78ec1a5bbf3a6ae8bb96f3512eeabdb12",
+    "rocq/AguaLGenBinErrorFrames.v": "41b9d0679d84bc591971413e7b6fe19cbb712a094bd1052967dfc478201e2e3d",
+    "rocq/AguaLGenCompareErrorFrames.v": "ef4a3f0196cef57f9606aa6feb6a76988e9a2907481ac7a0a9682616aa282414",
+    "rocq/AguaLGenScalarErrorFrames.v": "90dafb5c71555d9232a13175b5bc5234bd42f967dacb5dd16e06a297654f8be0",
+    "rocq/AguaLGenLoadErrorFrames.v": "297861df856695620a8065af3d6249727943d3edc94b6bd83e0bb45bf05e36b6",
+    "rocq/AguaLGenIndexErrorFrames.v": "02317fd7ed0d7b688942c1b49785a0ce7bf18e14597e01330dc006cf2efa4c40",
+    "rocq/AguaLGenNarrowErrorFrames.v": "eaa4b40df19b5cbda7a881b795a267925253228926e2996f1bfd26b78b9499b4",
+    "rocq/AguaLGenTableErrorFrames.v": "066b5260ea86abbd26027e8997c1ed5c33a00620c0c28edaf197a0a257cd4ad7",
+    "rocq/AguaLGenArrayErrorFrames.v": "ec0a267afd3a643a1aa78ac1ee7c01b09b2ff47d3a24d062f4ca87091d1c1ab4",
+    "rocq/AguaLGenRomErrorFrames.v": "b57d0940b633ec8177f6ac22a51e33efcb91e0931b2a8a0322983d49742a162f",
+    "rocq/AguaLGenTierErrorFramePrefix.v": "6696fea6926867b38f9cb67b0d2bc7a4ef75d2f815683643caad9b6f8f43f2a3",
+    "rocq/AguaLGenTierWordErrorFrames.v": "5a75e9655cbfbedabc3ec489e65466f14de6a2d038a9a06f07697152facfdce6",
+    "rocq/AguaLGenTierHalfErrorFrames.v": "aae5c2d2a36900b34e624919c6583823b71e76d808597c6e921b90f5eec7422c",
+    "rocq/AguaLGenTierPackedErrorFrames.v": "d217436324d7b673f9418c655499b69ff99ddffce7a8b04bd2aef589f7bc661c",
+    "rocq/AguaLGenErrorFrames.v": "f19425cf14cff97191ba311f48402dcc2c133324df8f1b1be103ac206c4e428c",
+    "rocq/X64FullExit.v": "efe79740aadcee437d8350b2f1c1d7ee5cfb423a424fcc1d71f4c1c53b1ec1ae",
+    "rocq/AguaLCondCompareErrorFrames.v": "4e6835c8b4a984955860e4f479532a125698abc7722ee71b4d9057683b917836",
+    "rocq/AguaLCondErrorFrames.v": "6fd7022608e86909374b822420c6dda0769ee429a306f17972b49f938198c500",
+    "rocq/AguaLPhysicalPoolPost.v": "c8a8dc50302c7890ef03bae33ce688a075e8d8bd5dbb204a24191a750a7a04dc",
+    "rocq/AguaLPhysicalCondition.v": "a74780806d7b7b27f41a837876f691f69a417d3c7b62ce894869450296d77668"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
