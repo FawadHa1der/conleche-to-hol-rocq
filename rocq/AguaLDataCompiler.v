@@ -1,14 +1,14 @@
 (** Structural refinement of every recursively nested DataStatement. This
     theorem has no compiled-body hypotheses: the real sequence/conditional
-    instructions, all scalar store selectors, scans and bounds exits are
+    instructions, all scalar store selectors, scans, copies and bounds exits are
     proved from WF, the actual optimized temporary demand and MemoryState. *)
 From Stdlib Require Import Lists.List Bool.Bool micromega.Lia.
 From ConLeche Require Import AguaL AguaLTemps AguaLActualTemps AguaLCompileContext AguaLCompilerWF
   AguaLMemoryState AguaLMemoryLocals AguaLMemoryStores AguaLMemoryTierStores AguaLMemoryContext AguaLNormalStatement
-  AguaLIfCommand AguaLMemoryIf AguaLDataStatements.
+  AguaLIfCommand AguaLMemoryIf AguaLDataStatements AguaLMemoryCopy64 AguaLMemoryCopy8w.
 Import ListNotations AguaLTemps AguaLActualTemps AguaLCompileContext AguaLCompilerWF
   AguaLMemoryState AguaLMemoryLocals AguaLMemoryStores AguaLMemoryTierStores AguaLMemoryContext AguaLNormalStatement
-  AguaLIfCommand AguaLMemoryIf AguaLDataStatements.
+  AguaLIfCommand AguaLMemoryIf AguaLDataStatements AguaLMemoryCopy64 AguaLMemoryCopy8w.
 Set Implicit Arguments.
 Module AguaLDataCompiler.
 Theorem data_statement_refines s : DataStatement s -> forall c t path p fuel w l d budget,
@@ -24,6 +24,8 @@ Proof.
   - eapply memory_packed_store; eauto.
   - eapply memory_global_store; eauto.
   - eapply memory_scan; eauto.
+  - eapply memory_copy64; [exact State|exact (memory_layout State)|exact WF|exact Bound].
+  - eapply memory_copy8w; [exact State|exact (memory_layout State)|exact WF|exact Bound].
   - cbn [stmtWF] in WF; apply andb_true_iff in WF; destruct WF as [WA WB]; cbn [tempsS] in Bound.
     eapply memory_sequence.
     + apply data_statement_no_tail,Data1.

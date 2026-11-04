@@ -3,15 +3,16 @@
     base registers restore these invariants at successor contexts. *)
 From Stdlib Require Import Lists.List.
 From ConLeche Require Import AguaL AguaLBce AguaLBceFacts AguaLBcePostContract AguaLBcePost AguaLCompileContext
-  AguaLDeclaredHeap AguaLCompilerState AguaLStableBases AguaLWriteSeparation.
+  AguaLDeclaredHeap AguaLCompilerState AguaLStableBases AguaLWriteSeparation AguaLAddressLayout.
 Import ListNotations AguaLBce AguaLBceFacts AguaLBcePostContract AguaLBcePost AguaLCompileContext
-  AguaLDeclaredHeap AguaLCompilerState AguaLStableBases AguaLWriteSeparation.
+  AguaLDeclaredHeap AguaLCompilerState AguaLStableBases AguaLWriteSeparation AguaLAddressLayout.
 Set Implicit Arguments.
 Module AguaLMemoryState.
 Record MemoryState c t w l d budget : Prop := {
   memory_compiler : CompilerState c t w l d budget;
   memory_domain : DeclaredHeap t (AguaL.heap l);
-  memory_separate : WriteSeparation c t w l d
+  memory_separate : WriteSeparation c t w l d;
+  memory_layout : AddressLayout t w l d
 }.
 Theorem step_same_sizes p fuel s l signal l' : AguaL.step p (AguaL.exec p fuel) s l=AguaL.Ok (signal,l') -> SameSizes l l'.
 Proof. intro Run; exact (post_sizes (@fsound_stepExec p fuel s l empty signal l' Run (holds_empty l))). Qed.
@@ -30,6 +31,7 @@ Proof.
   - exact Compiler.
   - eapply declared_heap_sizes; [exact (memory_domain State)|exact Sizes].
   - apply write_separation_context; eapply write_separation_preserved; [exact (memory_separate State)|exact Sizes|exact Bases].
+  - eapply address_layout_preserved; [exact (memory_layout State)|exact Sizes|exact Bases].
 Qed.
 Print Assumptions memory_post_state.
 End AguaLMemoryState.

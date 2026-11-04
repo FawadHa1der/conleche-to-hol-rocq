@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-04T01:38:13.716381+00:00",
+  "recorded_utc": "2026-11-04T01:45:22.958839+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -641,6 +641,13 @@
       "log": "logs/x64-390-memory-copy64-kernel.log",
       "manifest": "x64/memory-copy64-checkpoint.json",
       "scope": "Complete Copy64 success/error compilation now restores shared MemoryState under actual WF, one reserved temporary and explicit shared nonwrapping AddressLayout. Per-copy separation/array observations/ownership derived. Source/destination aliasing supported. Initial physical allocation proof, Copy8W integration, While/Call/Return/Break/Stop and full checker/binary chain remain incomplete."
+    },
+    "x64_recursive_copies": {
+      "command": "./verification/x64/verify_components.sh",
+      "exit_code": 0,
+      "log": "logs/x64-393-recursive-copies-kernel.log",
+      "manifest": "x64/recursive-copies-checkpoint.json",
+      "scope": "Structural actual compiler refinement for arbitrary nested Skip/Assign/all five scalar store forms/Scan8/Copy64/Copy8W/Seq/Ite. Shared MemoryState now includes preserved physical AddressLayout; WF and actual optimized tempsS discharge command premises. Copy8W covers byte arrays and ROM. Derived actual allocator R14/RBP reservation for subsequent control work. Whole While/Call/Return/Break/Stop composition, initial physical layout and checker-to-binary chain remain incomplete."
     }
   },
   "latest_source_sha256": {
@@ -963,7 +970,7 @@
     "rocq/AguaLFrameLocals.v": "a0881f34f29803f992322d70caa45104ea2f91e4497688ea548cae1fe201999e",
     "rocq/AguaLStackCheckOwnership.v": "89d1610d882947d214c2e6fc02471fe9c7bff7878a6ba25da463466d4323ba8c",
     "rocq/AguaLTests.v": "4bfd0efdeed6459705c34aaa2e0d84315b35ec14788ed4132913927538a37489",
-    "verification/x64/verify_components.sh": "9db9097ca191bb4aa59efb8c51e510baf3e0d442eceb4a0cb6aac06669f44f85",
+    "verification/x64/verify_components.sh": "4b88cebb4fc2e4552653cb9fc86f443acb3d2465acc0e18b01dbc0971491a38d",
     "rocq/X64CallHoare.v": "abcb8df9371ab1737666fe6a5fb25e745117fd89fd71c1fd3401cb47379ed70e",
     "rocq/X64WhileHoare.v": "52a8f4369d8f8edbed822257c1d9dcf8f92626dec9793cb4a39d5f0d8e13bc2b",
     "rocq/AguaLWhileCommand.v": "b140c60397634ec4b26c32e16ca6fb303cb435ec9f4a41082ec74b0f62a46b39",
@@ -1064,7 +1071,7 @@
     "rocq/AguaLCompiledByteState.v": "fbf2fb01dc491425349f7bd5dfd98f61adef5584e49256a8f54427d0f9afddad",
     "rocq/AguaLCompiledWordState.v": "0d34160152f2db2c12dde988b5454003e6ca24dbf14acddff2ab019915695610",
     "rocq/AguaLWriteSeparation.v": "e9954733fa4305f30537e1d97b5c8fb30bfc36722d761393e31b4b2f02db454d",
-    "rocq/AguaLMemoryState.v": "1a7426e906117fdb4baed2acaeaf46011d26808a1fac9415dcb44a1d5084a01e",
+    "rocq/AguaLMemoryState.v": "e9e7b1890862e7fc3de9fb80e4651f3fb7495f9a47dffee6523b8ecc33d0f0c2",
     "rocq/AguaLMemoryStores.v": "c71a9b2465f1d2c847c255f0e1d32cb0a2382290befac7c4c937aada7bc3bc01",
     "rocq/AguaLMemoryLocals.v": "cbbf37aa004af558ca820896735b97da962c63e076fe61fdcb98964fd56f91e8",
     "rocq/AguaLWFTierStoreInputs.v": "d616abe320310b32295ea64c890426beb0a093b1e5d36fa07ced31f0431a70bb",
@@ -1072,18 +1079,21 @@
     "rocq/AguaLCompiledPackedState.v": "c16ac1981f3cc3a529550509fc6b1c853148c1257c528c0f75c55425779bfafa",
     "rocq/AguaLTableGlobalUpdate.v": "7316bab2d9f35e0d5d17c76f8892ba9d8c388f0967f4665fa98a422d81c5feac",
     "rocq/AguaLCompiledGlobalState.v": "b0a5688ebcddfe8c0a7748a2a360e5314035a7382b9ed2beaadb9e986c90d3a3",
-    "rocq/AguaLMemoryCondition.v": "265ae3c437ab805255dc322fe87ef34dabcc0f0199b80408a3bf7a8df94a46ee",
+    "rocq/AguaLMemoryCondition.v": "c9d9fc11a126b8f0a27ae0d0bd09d1181ac046248574da893e760eda511a6e30",
     "rocq/AguaLMemoryTierStores.v": "9bbc4e96d07fad2bd5a9386145c9ad751577dbd67e4bfa33f6e5eb015c17e321",
-    "rocq/AguaLMemoryContext.v": "665b9507a34404ce6e3eb1ee0c83cf91f93eec43ea978133ae58cd49c84f14a3",
+    "rocq/AguaLMemoryContext.v": "8bd5dfaf4406e228575cc8a9d5ccd71eccbf962516715e4c74c4cb6eb6ab53fe",
     "rocq/AguaLNormalStatement.v": "fa7bb4b405f3205cf9aaea4b63c825002a7b25332fbb0a8cb2898e11de3af380",
-    "rocq/AguaLDataStatements.v": "49fa74dd070bfdfc6e0c0524d9671bd6797ce23f78e4687ce9c75b54e7f90091",
+    "rocq/AguaLDataStatements.v": "51aff5f79f07895a95ddd2d0f1b6bb5400b30112e585fb7da5d7d7773e1b14f6",
     "rocq/AguaLMemoryIf.v": "dcad6e5496debe449347f7d3f5fb9270ba2a1e9f925529b49e690b4abe4be67d",
-    "rocq/AguaLDataCompiler.v": "57683069f6286c3e130d45c5be04156b0fd7bf13bb10a70cbf4b747377e34984",
+    "rocq/AguaLDataCompiler.v": "489964216d6b1d0d2dadb2755024110c9af11ae7f56c6c5a947c892b35456975",
     "rocq/AguaLCopySharedGeometry.v": "03398d16b71da4b8a755ca37efdfd7afe6bf51849d90621400d4ba8952f01944",
     "rocq/AguaLCopyRegions.v": "800f6358bfa746927e598b4cc1b062dde328a8ed6238612484a8b2175969565e",
     "rocq/AguaLAddressLayout.v": "deb0ee3ab1e0956db33d41bdad3e9ec96ba0674bf69a344a0fa3959a1fbf4141",
     "rocq/AguaLTableCopyUpdate.v": "025b6ea0b71b00d9e5ce8a22e658186f257383de0c99856f4139f001ac25c2df",
-    "rocq/AguaLMemoryCopy64.v": "452125367dbd759ebc07900553d40231f47c6e3e8e3ab688b1b672d39a34ae8d"
+    "rocq/AguaLMemoryCopy64.v": "452125367dbd759ebc07900553d40231f47c6e3e8e3ab688b1b672d39a34ae8d",
+    "rocq/AguaLCopyByteGeometry.v": "b3928d388c99749aaae7147212a061f9aa8c1d3c0428fa748436bd0b28c689d9",
+    "rocq/AguaLMemoryCopy8w.v": "b785ca1412bed96703ba7d1543f48f793022bba36fb755d81fba59e8cefcb32a",
+    "rocq/AguaLReservedFrameRegisters.v": "4986861873904ad1414e2e21bdb3199f1250cde82b85abe7aa54a0ecddad49bc"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",

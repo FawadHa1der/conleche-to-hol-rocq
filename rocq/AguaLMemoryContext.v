@@ -31,6 +31,7 @@ Proof.
       exact (compiler_relative (memory_compiler State))|exact Flow].
   - exact (memory_domain State).
   - eapply physical_write_separation; [exact Same|exact (memory_separate State)].
+  - exact (memory_layout State).
 Qed.
 Theorem memory_head c t w l d budget body : MemoryState c t w l d budget ->
   MemoryState (withFacts c (headF (boundsFacts c) body)) t w l d budget.

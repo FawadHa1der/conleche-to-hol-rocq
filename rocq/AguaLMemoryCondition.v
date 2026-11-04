@@ -2,9 +2,9 @@
     the exact fact-map context for the selected successor. *)
 From Stdlib Require Import Lists.List Strings.String Bool.Bool.
 From ConLeche Require Import X64BranchHoare X64ExitHoare AguaL AguaLTemps AguaLBce AguaLCompileContext AguaLCompileStmt
-  AguaLConditionCommand AguaLCompilerWF AguaLStableBases AguaLWriteSeparation AguaLCompiledConditionState AguaLMemoryState.
+  AguaLConditionCommand AguaLCompilerWF AguaLStableBases AguaLWriteSeparation AguaLCompiledConditionState AguaLMemoryState AguaLAddressLayout.
 Import ListNotations X64BranchHoare X64ExitHoare AguaLTemps AguaLBce AguaLCompileContext AguaLCompileStmt
-  AguaLConditionCommand AguaLCompilerWF AguaLStableBases AguaLWriteSeparation AguaLCompiledConditionState AguaLMemoryState.
+  AguaLConditionCommand AguaLCompilerWF AguaLStableBases AguaLWriteSeparation AguaLCompiledConditionState AguaLMemoryState AguaLAddressLayout.
 Set Implicit Arguments.
 Module AguaLMemoryCondition.
 Theorem memory_condition c t path w l d budget condition pol target : MemoryState c t w l d budget ->
@@ -25,6 +25,7 @@ Proof.
   - exact (memory_domain State).
   - apply write_separation_context; eapply write_separation_preserved;
       [exact (memory_separate State)|split; reflexivity|exact Bases].
+  - eapply address_layout_preserved; [exact (memory_layout State)|split; reflexivity|exact Bases].
 Qed.
 Print Assumptions memory_condition.
 End AguaLMemoryCondition.

@@ -1,5 +1,5 @@
 (** A recursively closed subset of the actual source language, containing
-    all scalar stores, assignments, scans, sequence and conditionals. Its
+    all scalar stores, assignments, scans, copies, sequence and conditionals. Its
     source classification is proved independently of machine execution. *)
 From ConLeche Require Import AguaL AguaLBoundsOnly AguaLCompileContext AguaLCompileValues AguaLIfCommand AguaLNormalStatement.
 Import AguaLBoundsOnly AguaLCompileContext AguaLCompileValues AguaLIfCommand AguaLNormalStatement.
@@ -14,6 +14,8 @@ Inductive DataStatement : AguaL.stmt -> Prop :=
 | DPacked a tier i e : DataStatement (AguaL.St32T a tier i e)
 | DGlobal g e : DataStatement (AguaL.GSet g e)
 | DScan x a i e classes : DataStatement (AguaL.Scan8 x a i e classes)
+| DCopy64 da di sa si n : DataStatement (AguaL.Copy64 da di sa si n)
+| DCopy8W da di sa si n : DataStatement (AguaL.Copy8W da di sa si n)
 | DSeq a b : DataStatement a -> DataStatement b -> DataStatement (AguaL.Seq a b)
 | DIf condition a b : DataStatement a -> DataStatement b -> DataStatement (AguaL.Ite condition a b).
 Definition NormalOutcome (r:AguaL.result (AguaL.signal*AguaL.state)) := match r with
@@ -26,10 +28,15 @@ Lemma normal_evalC condition l f : (forall value,NormalOutcome (f value)) -> Nor
 Proof.
   intro Next; destruct (AguaL.evalC condition l) as [value|err] eqn:Eval; [apply Next|eapply evalC_error_is_bounds; exact Eval].
 Qed.
+Lemma normal_evalWarr a l f : (forall value,NormalOutcome (f value)) -> NormalOutcome (AguaL.bind (AguaL.evalWarr a l) f).
+Proof.
+  intro Next; destruct a; cbn [AguaL.evalWarr AguaL.bind]; [apply Next|].
+  destruct (AguaL.evalE e l) as [value|err] eqn:Eval; [apply Next|eapply evalE_error_is_bounds; exact Eval].
+Qed.
 Theorem data_statement_signal p fuel s : DataStatement s -> NormalSignal p fuel s.
 Proof.
   intro Data; induction Data; unfold NormalSignal in *; intro l; fold NormalOutcome; cbn [AguaL.step].
-  all: try solve [repeat (apply normal_evalE; intro); try reflexivity;
+  all: try solve [repeat first [apply normal_evalE; intro|apply normal_evalWarr; intro]; try reflexivity;
     match goal with |-NormalOutcome (if ?test then _ else _) =>destruct test; reflexivity end].
   - destruct (AguaL.step p (AguaL.exec p fuel) a l) as [[signal mid]|err] eqn:Step.
     + pose proof (IHData1 l) as Signal; rewrite Step in Signal; subst signal; apply IHData2.
