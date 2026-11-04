@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-04T04:46:07.687944+00:00",
+  "recorded_utc": "2026-11-04T04:50:12.812411+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -934,6 +934,12 @@
       "log": "logs/x64-588-physical-leaf-call-kernel.log",
       "manifest": "x64/physical-leaf-call-checkpoint.json",
       "scope": "Actual CALL push, physical heap/frame preservation, disjointness of stack arguments, both incoming ABI modes, caller return/error post transfer, and concrete CALL to fully compiled call-free callee without a callee-refinement premise. Argument evaluation/result copying and recursive/tail calls plus staging/artifact chain remain open."
+    },
+    "hol_nat_recurrence_invariant": {
+      "command": "HOLLIGHT_DIR=/usr/share/hol-light ./hol-light/verify.sh",
+      "exit_code": 0,
+      "log": "logs/source-nat-invariant-hol.log",
+      "scope": "Full HOL replay with23 new lemmas. Actual accepted structural-definition installation creates and preserves the Nat recurrence invariant; arithmetic inductions use exact recurrence equations and successor readings. Certificate-to-literal native result linkage, remaining services, broader inductives and cached/artifact closure remain open."
     }
   },
   "latest_source_sha256": {
@@ -2235,7 +2241,7 @@
     "hol-light/con_leche.ml": "b9cd76866cb87125cc2963cae26b5365e8829ddc354e8705e63b73fb490e6258",
     "hol-light/core_audit.ml": "25069ad87dfd4602766ef56c6c6650bf6b86fdaffa83d688462678909faf47fc",
     "hol-light/tests.ml": "49ecc89b0604488412c839afb91197baeeb16593c3ee9ea312efc5e266848ee6",
-    "hol-light/verify.sh": "95b98c3d9499f1a76ee50847db5ad1c49f6389b7791b685cb4bffbdba102d1ce",
+    "hol-light/verify.sh": "ca3bb92637092df1eae6554ce7bb51afc4cc77d0eee075d835c930ecaa781738",
     "hol-light/verify_full_frontend.sh": "7417d3f55807719892f921372ff3dfcfe3a2360dccada25b3d4310a87cb29e29",
     "hol-light/zero_install.ml": "e48d4dfc575e7cefcc7f251159dfefc44dda236968fa7333767970c307ad136b",
     "hol-light/set_model_eq.ml": "844bcb26235b4a8d196ac4e8cabf0c8b1028de0ef4f712f7ccdb8b48276d9733",
@@ -2427,6 +2433,10 @@
     "hol-light/source_nat_install_facts.ml": "831c208bc7e3044e70bcb6db89ed8fab589963c5f6d3ebd87604d0473d2acb92",
     "hol-light/source_nat_install_context.ml": "7147caeadf8b3a88e5603932b772a0256aa373be1f888cf5bbac00b44ffcb299",
     "hol-light/source_nat_installed_equation.ml": "d5478e508af0dd7295cf92970744f617abce9632c7a402c058f5c50d48a72a0a",
-    "hol-light/source_nat_certificate_install.ml": "d30f954f0b656ee65be09e92214fe2587f056e95867d51d48c0433ce69814e06"
+    "hol-light/source_nat_certificate_install.ml": "d30f954f0b656ee65be09e92214fe2587f056e95867d51d48c0433ce69814e06",
+    "hol-light/source_nat_growth.ml": "c8fe4fb1286ddd390273a0183c71e6694c724f033fd4956427f11ff8a0129caa",
+    "hol-light/source_nat_invariant.ml": "6e7c67b64ad9ee3d6dfcf497ec913fac5d1f65856839fe4553c81312079d3118",
+    "hol-light/source_nat_certified_install.ml": "5c084690e41540a5cea2b6db7ae02d5220376bf1a88bad00cc0e754c44d4ba7b",
+    "hol-light/source_nat_recurrence.ml": "091b413cccaa97c2aae2e2019dc266d0ff55a336ddd14d822ce3cd6f012c7151"
   }
 }
