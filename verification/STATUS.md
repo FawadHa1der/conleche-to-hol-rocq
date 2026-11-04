@@ -193,3 +193,5 @@ The415-module x64 checkpoint derives TableState, AddressLayout, StackState owner
 HOL actual successful defn/opaque/theorem stages now construct graded environment models and preserve stored scope, checked by18 lemmas in full replay. Core soundness services remain explicit; basis/general-inductive/axiom dispatcher and cached/artifact closure remain open. Audit: `logs/source-value-install-hol.log`.
 
 The427-module x64 checkpoint derives actual framed errors for all15 compileE forms and therefore physical MemRel preservation and GPost at ca_error. Physical expression refinement covers both success and failure. Optimized condition posts, writes, nested control/calls, allocation and whole checker-to-binary closure remain open. See `x64/framed-errors-checkpoint.json`.
+
+HOL all16 exact basis records and their ordered installation guards pass full replay with12 lemmas. Quot checks its exact Eq prerequisite before collision checks; ordinary models and raw scopes are preserved. Graded basis installation, complete dispatcher/services and cached/artifact closure remain open. Audit: `logs/source-basis-stage-hol.log`.
