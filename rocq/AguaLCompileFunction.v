@@ -1,6 +1,7 @@
 (** Actual fnCtx/compileFn computations, including all three prologue forms
     and real RET. [defaultResults] is the Tab.nres projection, kept explicit
-    until the complete table constructor is connected. *)
+    until the complete table constructor is connected. The initial analysis
+    map is [some empty], the upstream Ctx.fa default, not unreachable None. *)
 From Stdlib Require Import Lists.List Strings.String Bool.Bool ZArith.ZArith.
 From ConLeche Require Import X64Words X64 X64Parse AguaL AguaLCompilerLeaf AguaLCompileExpr AguaLCompileCond AguaLCompileContext
   AguaLAllocationUses AguaLActualTemps AguaLAllocationFacts AguaLFunctionAllocation AguaLFunctionAllocationFacts AguaLFunctionTrees AguaLFunctionEntry.
@@ -12,7 +13,7 @@ Module AguaLCompileFunction.
 Definition functionContext table defaultResults results stacks f fd := Context table f (AguaL.nlocals fd) (localLabel f 0 "Z")
   (statementResults (AguaL.body fd)) (resultOf results defaultResults) (negb (stmtCalls (AguaL.body fd)))
   (functionAllocation fd) (if stmtCalls (AguaL.body fd) then Some (functionFrame fd) else None)
-  (tierOf fd) (statementNeed stacks (AguaL.body fd)) None.
+  (tierOf fd) (statementNeed stacks (AguaL.body fd)) (Some AguaLBce.AguaLBce.empty).
 Definition allocateFrame F := [Instruction (Bin Sub (Reg RSP) (Imm (8*Z.of_nat F)))].
 Definition releaseFrame F := [Instruction (Bin Add (Reg RSP) (Imm (8*Z.of_nat F)))].
 Definition stackThreshold c F := (8*Z.of_nat F+8+8*Z.of_nat (stackNeed c))%Z.
