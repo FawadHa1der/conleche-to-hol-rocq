@@ -567,6 +567,14 @@
       "exit_code": 0,
       "log": "logs/source-native-execution-hol.log",
       "scope": "18 lemmas check exact full native unary/binary dispatcher and ordered operand normalization including Unsupported fallback; successor law is derived from installed guards and Prop operands use graded argument transport. Accepted binary signatures and ground arithmetic values remain explicit pending declaration certification and full mutual closure."
+    },
+    "x64_heap_state": {
+      "command": "./verification/x64/verify_components.sh",
+      "exit_code": 0,
+      "modules": 364,
+      "log": "logs/x64-364-heap-state-kernel.log",
+      "manifest": "x64/heap-state-checkpoint.json",
+      "scope": "Finite shared table-state preservation through byte and word/copy update frames; exact source write domains, declared-array domain preservation and all-array copy observations, size-based separation preservation, WF-derived St8/St64 inputs. Physical store/copy separation and full recursive command/call/staged-checker chain remain open."
     }
   },
   "latest_source_sha256": {
@@ -889,7 +897,7 @@
     "rocq/AguaLFrameLocals.v": "a0881f34f29803f992322d70caa45104ea2f91e4497688ea548cae1fe201999e",
     "rocq/AguaLStackCheckOwnership.v": "89d1610d882947d214c2e6fc02471fe9c7bff7878a6ba25da463466d4323ba8c",
     "rocq/AguaLTests.v": "4bfd0efdeed6459705c34aaa2e0d84315b35ec14788ed4132913927538a37489",
-    "verification/x64/verify_components.sh": "89ca2889511e393f8d54b07160bed84e688d143eb0eeccb606168f09c9e4854c",
+    "verification/x64/verify_components.sh": "ae46fc1fd9075ab3b413ae5d77f0f955401fbcaf927d05040305b74658b1cb49",
     "rocq/X64CallHoare.v": "abcb8df9371ab1737666fe6a5fb25e745117fd89fd71c1fd3401cb47379ed70e",
     "rocq/X64WhileHoare.v": "52a8f4369d8f8edbed822257c1d9dcf8f92626dec9793cb4a39d5f0d8e13bc2b",
     "rocq/AguaLWhileCommand.v": "b140c60397634ec4b26c32e16ca6fb303cb435ec9f4a41082ec74b0f62a46b39",
@@ -977,7 +985,13 @@
     "rocq/AguaLCompiledConditionState.v": "858bad44cddeb024b599e415c494f2782bae671213380ee5e0a2719c939fa363",
     "rocq/AguaLWFProgram.v": "495343f2a4b5356475c88096a84f7e6ec1d3bfa42d2a0d52b5f1bb0f80881591",
     "rocq/AguaLWFCalleeEntry.v": "ea1de19ef87eecae19f0b4a2bc90403b89057b8d44cd21a6b5617ba222f2694d",
-    "rocq/AguaLInitialFlow.v": "c368c8f6faf22be29c875341be2b8ba7a98b334e29c234b4b8901c7eb34280ca"
+    "rocq/AguaLInitialFlow.v": "c368c8f6faf22be29c875341be2b8ba7a98b334e29c234b4b8901c7eb34280ca",
+    "rocq/AguaLTableByteUpdate.v": "cc2eb81d707f6693cb7515dc42328d36057759f7e377464ed1b598d6144c87d1",
+    "rocq/AguaLHeapUpdateDomains.v": "8f318bd8ac94b603c3771aa7a40d1cc87db04630775075da4c155699a622f7f9",
+    "rocq/AguaLTableWordUpdate.v": "6ff87e0030902fd57c312bd85dbc26c14c9d831ec306018d7450504c3f0b4c49",
+    "rocq/AguaLDeclaredHeap.v": "8c13f067914fb13d7e0aa5ea91a0ae3ae2d28d2c73de27e0d4c698a0fac5cefc",
+    "rocq/AguaLTableSeparationSizes.v": "f4c578a40b294fbdeb993961f17ccdc64a56a7dd6e1f39d67d6c174a4894c56c",
+    "rocq/AguaLWFStoreInputs.v": "46f872809b9c842266dc2ed450c9f0b9f5950d4c2776ad9715c45becfd3ad138"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",

@@ -145,3 +145,5 @@ The417-module main Rocq audit checks actual source fold False rejection at each 
 The358-module x64 checkpoint corrects functionContext boundsFacts to Some empty, matching upstream Ctx.fa, and rechecks the12 affected function dependencies listed in `x64/initial-flow-checkpoint.json`. Actual initial flow, checked callee context and unified compiler-state successors for Assign/Scan/conditions pass. Full recursive commands/callee/artifact refinement remain open.
 
 HOL actual full native dispatcher and ordered operand normalization pass full replay with18 lemmas. Successor derives its law from installed guards; binary signature and accepted ground-value capabilities remain explicit until source declaration certification. Audit: `logs/source-native-execution-hol.log`.
+
+The364-module x64 checkpoint proves full finite table preservation for byte/word/copy frames, exact source write domains, DeclaredHeap preservation and derived all-array copy observations, size-only separation preservation and WF store contracts. Shared physical write separation and full command/call/artifact composition remain open. See `x64/heap-state-checkpoint.json`.
