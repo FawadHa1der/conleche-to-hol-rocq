@@ -615,6 +615,38 @@ coqc -R . ConLeche AcceptedRuleSpine.v
 coqc -R . ConLeche AcceptedRuleContract.v
 coqc -R . ConLeche AcceptedRuleReduction.v
 
+coqc -R . ConLeche CachedInferenceAdapters.v
+coqc -R . ConLeche CachedInferenceSimulation.v
+coqc -R . ConLeche SpinalReduction.v
+coqc -R . ConLeche SpinalReductionSplit.v
+coqc -R . ConLeche SpinalReductionSound.v
+coqc -R . ConLeche SpinalCoreLoop.v
+coqc -R . ConLeche CachedReductionSyntax.v
+coqc -R . ConLeche CachedIotaLists.v
+coqc -R . ConLeche CachedIotaCertificates.v
+coqc -R . ConLeche CachedNative.v
+coqc -R . ConLeche CachedLiteralReduction.v
+coqc -R . ConLeche CachedProjectionReduction.v
+coqc -R . ConLeche ConstructorInstanceShape.v
+coqc -R . ConLeche AcceptedInstanceRule.v
+coqc -R . ConLeche AcceptedRuleLayout.v
+coqc -R . ConLeche UniverseRuleReading.v
+coqc -R . ConLeche StoredRuleScopes.v
+coqc -R . ConLeche AcceptedUniverseRule.v
+coqc -R . ConLeche AcceptedUniverseReduction.v
+coqc -R . ConLeche FrozenTypeResult.v
+coqc -R . ConLeche AcceptedPropRecursor.v
+coqc -R . ConLeche AcceptedRegimeReduction.v
+coqc -R . ConLeche StoredRuleMetadata.v
+coqc -R . ConLeche AcceptedMetadataReduction.v
+coqc -R . ConLeche StoredRuleSelection.v
+coqc -R . ConLeche AcceptedSelectedReduction.v
+coqc -R . ConLeche AcceptedPreparedReduction.v
+coqc -R . ConLeche NonpointRule.v
+coqc -R . ConLeche AcceptedPersistentRule.v
+coqc -R . ConLeche NonpointRuleSource.v
+coqc -R . ConLeche AcceptedSourceRule.v
+coqc -R . ConLeche AcceptedSourcePrepared.v
 coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotient ConLeche.BasisSyntax \
   ConLeche.Tuple ConLeche.Sigma ConLeche.TaggedSum ConLeche.GraphRec ConLeche.LevelCompareTests ConLeche.BlockPositivity ConLeche.BlockTail \
   ConLeche.AccessNested ConLeche.AccessGroups ConLeche.AccessParamGroup \
@@ -650,5 +682,6 @@ coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotie
   ConLeche.AssignedFormerApplications ConLeche.ConstructorGroupFacts ConLeche.SourceLiteral ConLeche.SourceStuck ConLeche.AcceptedFormerInstall ConLeche.SourceWhnf ConLeche.SourceDelta ConLeche.SourceProjection ConLeche.ProjectionPoint ConLeche.SourceEta ConLeche.FormerEnvInstall ConLeche.ConstructorEnvInstall ConLeche.ResolvedBlockValues ConLeche.SourceDefEq ConLeche.SourceLambda ConLeche.SourceQuick ConLeche.SourcePropExecution ConLeche.SourceConstants ConLeche.SourcePropPoint ConLeche.CurriedConstructorInstall ConLeche.CurriedFormerInstall ConLeche.SourceFull ConLeche.SourceIOPi ConLeche.FlatConstructorInstall ConLeche.SourceIO ConLeche.FlatBlockTyping ConLeche.SourceFrame ConLeche.SourceContext ConLeche.DeclaredCrestReading ConLeche.ConstructorTypeReading ConLeche.CoreKnot ConLeche.HoleFitAcc ConLeche.BoundInvariant ConLeche.FlatTeleAcc ConLeche.FlatReading \
   ConLeche.QuotAfterDeclarations ConLeche.QuotIotaExecution ConLeche.FieldInvariants ConLeche.CtorWalkFacts ConLeche.CtorReturn ConLeche.NormalTeleAcc \
   ConLeche.NatAfterDeclarations ConLeche.NatIotaExecution ConLeche.IotaRunFacts ConLeche.FlatPosAcc \
+  ConLeche.CachedInferenceAdapters ConLeche.CachedInferenceSimulation ConLeche.SpinalReduction ConLeche.SpinalReductionSplit ConLeche.SpinalReductionSound ConLeche.SpinalCoreLoop ConLeche.CachedReductionSyntax ConLeche.CachedIotaLists ConLeche.CachedIotaCertificates ConLeche.CachedNative ConLeche.CachedLiteralReduction ConLeche.CachedProjectionReduction ConLeche.ConstructorInstanceShape ConLeche.AcceptedInstanceRule ConLeche.AcceptedRuleLayout ConLeche.UniverseRuleReading ConLeche.StoredRuleScopes ConLeche.AcceptedUniverseRule ConLeche.AcceptedUniverseReduction ConLeche.FrozenTypeResult ConLeche.AcceptedPropRecursor ConLeche.AcceptedRegimeReduction ConLeche.StoredRuleMetadata ConLeche.AcceptedMetadataReduction ConLeche.StoredRuleSelection ConLeche.AcceptedSelectedReduction ConLeche.AcceptedPreparedReduction ConLeche.NonpointRule ConLeche.AcceptedPersistentRule ConLeche.NonpointRuleSource ConLeche.AcceptedSourceRule ConLeche.AcceptedSourcePrepared \
   ConLeche.BuiltinInterpretation ConLeche.OpenTyping ConLeche.NatIota ConLeche.NatInstall ConLeche.QuotInstall ConLeche.EqInstall ConLeche.ZeroInstall ConLeche.BasisTests ConLeche.ScanTests ConLeche.ExportCapstone ConLeche.CoreMainTheorem ConLeche.Tests
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
