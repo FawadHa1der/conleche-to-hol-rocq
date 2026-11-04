@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-04T00:14:18.387649+00:00",
+  "recorded_utc": "2026-11-04T00:20:57.138498+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -482,6 +482,14 @@
       "log": "logs/x64-317-scan-loop-kernel.log",
       "manifest": "x64/scan-loop-checkpoint.json",
       "scope": "Actual complete finite guarded Scan8 loop refines source scanN: both byte loads, exact 256-byte class table, early exit, increment, backedge, zero range, register/memory frame. Range-check primitives prove both success and ca_error. Full Scan8 setup/local output and whole-program invariant remain open."
+    },
+    "x64_scan_command": {
+      "command": "./verification/x64/verify_components.sh",
+      "exit_code": 0,
+      "modules": 323,
+      "log": "logs/x64-323-scan-command-kernel.log",
+      "manifest": "x64/scan-command-checkpoint.json",
+      "scope": "Full actual Scan8 source-step success/error correspondence: array/ROM setup, both range-error branches, finite concrete guarded class scan, optional tier-cache refresh, final selected local write, all other locals preserved, updated LocalsAt and CachedTier. Explicit Compiler/WF/representation/owned-local premises remain for whole-program invariant."
     }
   },
   "latest_source_sha256": {
@@ -804,7 +812,7 @@
     "rocq/AguaLFrameLocals.v": "a0881f34f29803f992322d70caa45104ea2f91e4497688ea548cae1fe201999e",
     "rocq/AguaLStackCheckOwnership.v": "89d1610d882947d214c2e6fc02471fe9c7bff7878a6ba25da463466d4323ba8c",
     "rocq/AguaLTests.v": "4bfd0efdeed6459705c34aaa2e0d84315b35ec14788ed4132913927538a37489",
-    "verification/x64/verify_components.sh": "533e535359d804cbc4f4f8da25db971737e1f52c0f82ad644b902a510f07715a",
+    "verification/x64/verify_components.sh": "eeee4659c800980fced2c58892401d1f23fea0842003624f48244977d2f4a128",
     "rocq/X64CallHoare.v": "abcb8df9371ab1737666fe6a5fb25e745117fd89fd71c1fd3401cb47379ed70e",
     "rocq/X64WhileHoare.v": "52a8f4369d8f8edbed822257c1d9dcf8f92626dec9793cb4a39d5f0d8e13bc2b",
     "rocq/AguaLWhileCommand.v": "b140c60397634ec4b26c32e16ca6fb303cb435ec9f4a41082ec74b0f62a46b39",
@@ -851,7 +859,13 @@
     "rocq/AguaLScanInvariant.v": "58584f5ac8866b108e562977f38c9d09d64c82b912bb1d28370c3a021e8c8bde",
     "rocq/AguaLScanLoop.v": "2dbf8ec614d988fa019c03fe57de56d20a09b1a591e03cc635db45744e6278e9",
     "rocq/AguaLScanGuard.v": "2e314853474cc62906a9d1d77c39d6ea6f45d99af7d18f2c562a356215bef178",
-    "rocq/AguaLScanRange.v": "870034c723fcd30f05ec0af9aebe1c92ce91e8ff2f5e67faf14b6d3a3c00e4d0"
+    "rocq/AguaLScanRange.v": "870034c723fcd30f05ec0af9aebe1c92ce91e8ff2f5e67faf14b6d3a3c00e4d0",
+    "rocq/AguaLScanSetup.v": "833df0fda4b36de0b09b29251471cc04d4c302ebd53dc7232130f7d023324851",
+    "rocq/AguaLScanSetupErrors.v": "79dc9841a8aa823c8a4769a63130ea1f23e42aa7b02f696b9fed4508414c92c9",
+    "rocq/AguaLScanCode.v": "ca6ad8e999fef7e3f3564c4b93963318a59a9a6cdb6f14343ac8b8ba61567acf",
+    "rocq/AguaLScanFinish.v": "b242c16bca1140835b260ac76075d21c0dfe7be38a99eaf857129349240ca9c6",
+    "rocq/AguaLScanCommand.v": "9b1d4751c2862296f602fe5094e993053e1781f098d5eb8fbff530d1cb22fbbd",
+    "rocq/AguaLScanRefinement.v": "3fcfd81f9f17a1f2da3fcfec71ff6406a13d1f4385895ba34de65e543fe6754c"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
