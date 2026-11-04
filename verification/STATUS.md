@@ -287,3 +287,5 @@ The751-module main Rocq audit closes actual six-slot memoized-knot simulation, e
 
 HOL actual WF definition installation now creates and preserves its characteristic clauses through subsequent declarations, with25 lemmas in full replay. Concrete Eq operand typing, value clauses, numeral contexts and GCD/DIV/MOD arithmetic orientation bridges are checked. Final native WF arithmetic result laws, general inductives and cached/artifact closure remain open. Audit: `logs/source-nat-wf-invariant-hol.log`.
 
+The663-module x64 checkpoint closes source-fuel mutual compiler refinement for arbitrary recursive call graphs, nested loops, ordinary calls and optimized tail calls. The final theorem supplies its own callee/body simulations. programWF, physical layout/segment, incoming ABI, memory and unchecked-leaf-space conditions remain explicit. Exact entry/trampoline layout construction, staged checker lowering and checker.s correspondence remain open. All664 manifest hashes verified. See `x64/recursive-compiler-checkpoint.json`.
+
