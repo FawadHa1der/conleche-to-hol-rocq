@@ -1,0 +1,260 @@
+(** The actual accepted positive rule has a frozen typed RHS and a graded
+    reduct spine. The inference premise names the original temporary
+    environment equipped with the constructed graph assignments. *)
+From Stdlib Require Import Lists.List Arith.PeanoNat micromega.Lia.
+From ConLeche Require Import Primitive SetTheory CoreBridge Syntax Denotes Semantics
+  BlockParts BlockInstall BlockPositivity BlockRecursor OpenTyping FlatPosMono HoleMono HoleFrame FlatTeleAcc FlatBlockAccess
+  FormerCheckFacts BlockHoleFacts CtorReturn FieldInvariants CurriedFormerInstall CurriedConstructorInstall
+  AssignedFormerApplications AcceptedPrefixParameters AcceptedMotiveRange FormerReplacementReading
+  AcceptedSelectedMinor AcceptedPrefixApplications RecordedMinorSelection AcceptedRecursorStages
+  BlockRecCheck FlatRecordedData ConstructorBatchFacts ConstructorGroupFacts CtorDataExtraction
+  ClassOwnMetadata ClassMajorFacts ClassMotiveOrder ClassCtorFacts ClassFieldBounds
+  BlockPrefixPositions BlockPrefixBindings GeneratedSlotList GeneratedSlotModel RecursiveMinor FlatRecursor TupleTower
+  ResolvedBlockValues DeclaredValueLevels EnvironmentGrowth SourceClaims
+  AcceptedMotiveModel FrozenBlockRecursor HoleAcc Access U4Slots AcceptedMinorModel SpineModel ConstructorDecoding IndexedCtor UnionRec RecursiveHypothesis
+  AcceptedGraphRule InstalledRuleRHS InstalledRecursorEntry InstalledRuleSelection PositiveConstructorDecode
+  GeneratedRecursorLevels GeneratedPrefixClosed ClassInputClosed FlatTableClosed AcceptedPrefixScope InductiveStageScopes
+  SourceScopes GeneratedMinorResolution RecordedMinorResolution ClassCtorFacts BlockParameterValues BlockRecursorFacts
+  GrowingReading RecursorBatchFacts AcceptedCtorReturn InstalledRuleSpine SignatureReading BareRecursorModel CheckedRuleTyping.
+Import ListNotations.
+Unset Implicit Arguments.
+Module AcceptedRuleSpine.
+Import BlockInstallation BlockPositivity BlockRecursors GeneratedRecursorCheck OpenTyping FlatPositivityMono.
+Section Minor.
+Context{V:Type}(C:P.Ops V)(M:P.Meta V)(H:P.Laws C).
+Let ST:SetTheory V:=fromCore C M H.
+Local Existing Instance ST.
+Variables(env0 env1 env2:Env)(model0:EnvModel env0)(model1:EnvModel env1)(model2:EnvModel env2)
+  (phi:Name->nat)(ops:CheckerOps)(rawp p:InductiveBlocks.BlockShape)(isRec:bool)(cvs:list ConstantVal)
+  (ctx:NestCtx)(holes:list Expr)(g:ClassGen)(pre:list Expr)(isorts:nat->Level)(ids:nat->list Expr)
+  (dss:list(list FlatBlockAccessibility.CtorDatum))(base:nat->V).
+Local Abbreviation data:=(fun m=>nth m dss []).
+Local Abbreviation cval0:=(em_cval model0).
+Local Abbreviation cval1:=(em_cval model1).
+Local Abbreviation cval2:=(em_cval model2).
+Local Abbreviation k:=(length(ctxNames ctx)).
+Local Abbreviation w psi:=(Level_eval psi(ctxSort ctx)).
+Local Abbreviation u psi:=(fun q=>Level_eval psi(isorts q)).
+Local Abbreviation pds:=(AcceptedMotiveRange.parameters cvs ctx).
+Hypothesis block_run:checkBlockInds ops env0 rawp isRec=ret(env1,(cvs,p)).
+Hypothesis context_run:blockNestCtx p cvs(Env_find env1)=ret(ctx,holes).
+Hypothesis growth01:EnvironmentGrowth.Grows env0 cval0 env1 cval1.
+Hypothesis growth12:EnvironmentGrowth.Grows env1 cval1 env2 cval2.
+Hypothesis defeq:forall dep a b,opDefEq ops env0 dep a b=ret true->SourceClaims.DefEq env0 model0 phi dep a b.
+Hypothesis types:forall cv,checkConstantVal ops env0 cv=ret tt->forall rho,
+  WellDenoted cval0 env0 phi rho(cv_type cv) /\ IsTy(interp cval0 env0 phi rho(cv_type cv)).
+Hypothesis gen_params:genParams g=ctxParams ctx.
+Hypothesis gen_np:genNumParams g=ctxNumParams ctx.
+Hypothesis prefix_run:prefixBinders g=Some pre.
+Hypothesis resolved:forall m,m<k->ResolvedBlockValues.Support env0 ctx ids data(pds m).
+Hypothesis declared:forall m,m<k->DeclaredValueLevels.Support(ctxLps ctx)ctx ids data(pds m).
+Hypothesis sort_declared:Level_allParamsDefined(ctxLps ctx)(ctxSort ctx)=true.
+Hypothesis indices_declared:forall q,q<k->Level_allParamsDefined(ctxLps ctx)(isorts q)=true.
+Hypothesis metadata:forall m name,nth_error(ctxNames ctx)m=Some name->exists ci,
+  Env_find env1 name=Some ci /\ cv_lparams(toConstantVal ci)=ctxLps ctx.
+Hypothesis assignments:forall m name,nth_error(ctxNames ctx)m=Some name->forall psi,
+  cval1 name psi=CurriedFormerInstallation.curried C M H cval0 env0 psi ctx(w psi)(u psi)ids data base(pds m)m.
+Variables(ctors:list(list(ConstantVal*nat)))(outs:list(list(list NestFieldKind*Expr)))
+  (sortss:nat->list(list Level))(rd:ClassRead)(initial ms:list TargetMajor)(prop large:bool)
+  (slots:nat->nat->list RecursiveMinor.Slot).
+Local Abbreviation table:=(FlatRecordedData.block ctx ctors dss).
+Local Abbreviation ctorParams cv:=(FormerCheckFacts.parameters(ctxNumParams ctx)cv).
+Hypothesis gen_classes:genClasses g=ms.
+Hypothesis gen_slots:genSlots g=readSlots rd.
+Hypothesis classes_run:checkBlockClasses ops env1 p(ctxParams ctx)ctors=ret(rd,initial).
+Hypothesis normals_run:classesNfs ops env2 p(map cv_type cvs)table initial=ret ms.
+Hypothesis classctors_run:classesCtors ops env2 p(map cv_type cvs)rd ms 0 ms=ret(genCtors g).
+Hypothesis alignment:ConstructorDataExtraction.ListTriple
+  (ConstructorDataExtraction.ListTriple(ConstructorDataExtraction.DatumMatches ops env1 ctx holes))ctors outs dss.
+Hypothesis unique:NoDup(map(fun ca=>cv_name(fst ca))(concat ctors)).
+Hypothesis names_unique:NoDup(ctxNames ctx).
+Hypothesis ctor_runs:forall m cs,nth_error ctors m=Some cs->
+  checkSumCtors ops env1 env1(nth m(ctxNames ctx)NAnon)(ctxLps ctx)(ctxNumParams ctx)(length(ids m))(ctxSort ctx)prop large
+    (nth m cvs InductiveBlocks.defaultCV)cs=ret(cs,sortss m).
+Hypothesis levels:forall cv nf,In(cv,nf)(concat ctors)->cv_lparams cv=ctxLps ctx.
+Hypothesis ctor_support:forall cv nf,In(cv,nf)(concat ctors)->ResolvedBlockValues.Support env1 ctx ids data(ctorParams cv).
+Hypothesis ctor_declared:forall cv nf,In(cv,nf)(concat ctors)->DeclaredValueLevels.Support(ctxLps ctx)ctx ids data(ctorParams cv).
+Hypothesis ctor_values:forall m cs,nth_error ctors m=Some cs->forall j cv nf,nth_error cs j=Some(cv,nf)->
+  Env_find env2(cv_name cv)=Some(CICtor cv(ctxNumParams ctx)nf) /\ forall psi,
+  cval2(cv_name cv)psi=CurriedConstructorInstallation.curried C M H cval1 env1 psi ctx(w psi)(u psi)ids data base(ctorParams cv)m j.
+Hypothesis defeq_current:forall dep a b,opDefEq ops env1 dep a b=ret true->SourceClaims.DefEq env1 model1 phi dep a b.
+Hypothesis types_current:forall cv,checkConstantVal ops env1 cv=ret tt->forall rho,
+  WellDenoted cval1 env1 phi rho(cv_type cv) /\ IsTy(interp cval1 env1 phi rho(cv_type cv)).
+Hypothesis whnf:forall psi,WhnfTypeReading cval1 env1 psi ops.
+Hypothesis scoped:forall m,m<k->forall d,In d(data m)->Scoped(hiAt ctx 0)(FlatBlockAccessibility.datumCrest d).
+Hypothesis arity:forall m name,nth_error(ctxNames ctx)m=Some name->nestArity ctx name-length(ctxParams ctx)=length(ids m).
+Hypothesis graded:forall values,HoleMonotonicity.SpineFit cval2 env2 phi base(FlatTelescopeAccessibility.readFields 0 pre)values->
+  forall m,m<k->forall d,In d(data m)->GradedOn cval1 env1 phi
+    (MemberHoleFrames.accRel C M H cval1 env1 phi(w phi)k(u phi)ids(HoleMonotonicity.consList(firstn(ctxNumParams ctx)values)base))
+    (hiAt ctx 0)(FlatBlockAccessibility.datumCrest d).
+Hypothesis index_props:forall values,HoleMonotonicity.SpineFit cval2 env2 phi base(FlatTelescopeAccessibility.readFields 0 pre)values->
+  forall m,m<k->u phi m=0->TupleTowers.PropS C M(TupleTowers.teleOfFields C M H cval1 env1 phi
+    (HoleMonotonicity.consList(firstn(ctxNumParams ctx)values)base)(ids m)).
+Hypothesis source_slots:forall m j d,m<k->nth_error(data m)j=Some d->forall c cs cv nf recorded x,
+  nth_error ctors m=Some cs->nth_error cs j=Some(cv,nf)->majorMember(nth c ms defaultMajor)=Some m->ConstructorDataExtraction.DatumMatches ops env1 ctx holes(cv,nf)recorded d->
+  classCtorOf ops env2 p(map cv_type cvs)rd ms c(cv,nf)=ret x->
+  Forall2(GeneratedSlotModel.Matches ctx ids d ms)(GeneratedSlotList.rows x)(slots m j).
+Variables(formerTys:list Expr).
+Hypothesis gen_types:genFormerTys g=formerTys.
+Hypothesis former_types:resultMapM(classFormerTy env2 cvs)ms=ret formerTys.
+Hypothesis index_fields:forall m cv,nth_error cvs m=Some cv->ids m=FormerCheckFacts.indices(ctxNumParams ctx)cv.
+Hypothesis sized:forall values,HoleMonotonicity.SpineFit cval2 env2 phi base(FlatTelescopeAccessibility.readFields 0 pre)values->
+  forall m,m<k->forall d,In d(data m)->FlatTelescopeAccessibility.FieldsBoundOn C M H cval1 env1 phi(w phi)
+    (MemberHoleFrames.accRel C M H cval1 env1 phi(w phi)k(u phi)ids(HoleMonotonicity.consList(firstn(ctxNumParams ctx)values)base))
+    (FlatTelescopeAccessibility.readFields(hiAt ctx 0)(FlatBlockAccessibility.datumInputs d)).
+Context(OccChoice:P.Meta(V->@HoleAccessibility.Occ V))
+  (TupleExt:forall f g:nat->V,(forall n,f n=g n)->f=g)(TreeMeta:P.Meta(Accessibility.BT V)).
+
+Variables(env3:Env)(model3:EnvModel env3)(block:list ConstantInfo)(gens:list ConstantVal)(envR:Env)
+  (out:list(ConstantVal*(TargetMajor*list Expr))).
+Local Abbreviation cval3:=(em_cval model3).
+Local Abbreviation ks:=(GeneratedRecursorLevels.params p).
+Local Abbreviation value psi m:=(FrozenBlockRecursor.value C M H cval1 cval2 env1 env2 psi ctx(w psi)(u psi)ids data base
+  (FlatTelescopeAccessibility.readFields 0 pre)(Level_eval psi(genElim g))(BlockPrefixPositions.motivePos g)(BlockPrefixPositions.minorPos g ctors)slots m).
+Local Abbreviation info i entry:=(CIRec(fst entry)(InductiveBlocks.majorIdxAt p i)(InductiveBlocks.rulePrefixAt p i)
+  (tgtStoredRules(Env_find env2)(fst entry)(InductiveBlocks.rulePrefixAt p i)(fst(snd entry))(snd(snd entry)))).
+Hypothesis installed:forall i entry,nth_error out i=Some entry->Env_find env3(cv_name(fst entry))=Some(info i entry) /\
+  forall psi,cval3(cv_name(fst entry))psi=value psi(InductiveBlocks.recTgtAt p i).
+Hypothesis pins:targetRecPins p block=ret tt.
+Hypothesis types_run:classRecTysOk ops env2 g(InductiveBlocks.blockK p)(InductiveBlocks.bs_recs p)
+  (map InductiveBlocks.rs_cvR(InductiveBlocks.bs_recs p))(readClasses rd)=ret gens.
+Hypothesis rules_run:classRecsRulesOk ops env2 envR g(classRecOf(readClasses rd)gens)gens(readClasses rd)=ret out.
+Hypothesis growth23:EnvironmentGrowth.Grows env2 cval2 env3 cval3.
+Hypothesis env2_exact:env2=InductiveBlocks.consBlockCtors(InductiveBlocks.bs_nP p)ctors env1.
+Hypothesis scopes0:SourceScopes.Scoped env0.
+Hypothesis ctor_count:length ctors=k.
+Hypothesis prefix_eq:genPrefix g=pre.
+Hypothesis elim_eq:genElim g=structElimLevel(InductiveBlocks.bs_elim p)(InductiveBlocks.bs_large p).
+Hypothesis envR_exact:envR=classFeR p(genClasses g)gens(readClasses rd)env2.
+Hypothesis env3_exact:env3=consBlockRecsT(Env_find env2)p 0 out env2.
+Lemma rhs_related:SignatureReading.Related envR env3.
+Proof. rewrite envR_exact,env3_exact;exact(BareRecursorModel.checked _ _ _ _ _ _ _ _ _ rules_run). Qed.
+Definition rhsModel:EnvModel envR:=SignatureReading.model env3 envR(SignatureReading.symmetric _ _ rhs_related)model3.
+Hypothesis rhs_infer:forall e ty,opInfer ops envR 0 e=ret ty->SourceClaims.Full envR rhsModel phi 0 e ty.
+Lemma checked:forall m,m<k->forall d,In d(data m)->FlatBlockAccessibility.DatumChecked ops env1 ctx d.
+Proof. intros m hm d hd;exact(ConstructorBatchFacts.data_checked _ _ _ _ _ _ _ alignment m d hd). Qed.
+Lemma own:Forall(ClassOwnMetadata.Own p ctors(ctxParams ctx))ms.
+Proof.
+  apply(ClassOwnMetadata.classesNfs_own ops env2 p(map cv_type cvs)table initial ms ctors(ctxParams ctx));
+    [exact(ClassOwnMetadata.checked_own _ _ _ _ _ _ _ classes_run)|exact normals_run].
+Qed.
+Lemma coverage:ClassMajorFacts.Coverage k ms.
+Proof.
+  assert(hk:k=InductiveBlocks.blockK p).
+  { rewrite(proj1(BlockHoleFacts.blockNestCtx_shapes _ _ _ _ _ context_run));unfold InductiveBlocks.memberNames;rewrite length_map;reflexivity. }
+  rewrite hk,(BlockPrefixPositions.coverage_member_map _ ms initial(ClassMajorFacts.classesNfs_memberMap _ _ _ _ _ _ _ normals_run));
+    exact(ClassMajorFacts.checked_coverage _ _ _ _ _ _ _ classes_run).
+Qed.
+Lemma slot_checks:forall m j d,m<k->nth_error(data m)j=Some d->Forall(RecursiveMinor.SlotOk ctx ids d)(slots m j).
+Proof. eapply AcceptedMinorModel.slots_checked with(ctors:=ctors)(outs:=outs)(g:=g)(initial:=initial)(cvs:=cvs);eassumption. Qed.
+Lemma context_levels:ctxLps ctx=InductiveBlocks.blockLps p.
+Proof. exact(proj1(proj2(BlockHoleFacts.blockNestCtx_shapes _ _ _ _ _ context_run))). Qed.
+Lemma source_closed:GeneratedPrefixClosed.SourceClosed g.
+Proof.
+  assert(h1:SourceScopes.Scoped env1)by(exact(InductiveStageScopes.formers _ _ _ _ _ _ _ scopes0 block_run)).
+  assert(h2:SourceScopes.Scoped env2).
+  { rewrite env2_exact;apply InductiveStageScopes.constructors_cons;[exact h1|].
+    apply Forall_forall;intros cs hc;apply In_nth_error in hc as[m hm];
+      exact(InductiveStageScopes.checked_sum _ _ _ _ _ _ _ _ _ _ _ _ _ _(ctor_runs m cs hm)). }
+  destruct(AcceptedPrefixScope.former_closed _ _ _ _ _ _ _ block_run)as[hlen hcv].
+  destruct(AcceptedPrefixScope.params_closed _ _ _ _ _ context_run hcv)as[hparams _].
+  assert(ht:Forall(fun e=>GeneratedPrefixClosed.Closed(nfType e))table).
+  { apply(FlatTableClosed.block_closed_bounded C M H cval1 env1 phi ops ctx holes(whnf phi)hparams ctors outs dss alignment);
+      [destruct(ConstructorDataExtraction.triple_lengths _ _ _ _ _ _ _ alignment);lia|exact scoped]. }
+  exact(AcceptedPrefixScope.source_closed ops env0 env1 env2 rawp p isRec cvs ctx holes ctors ids(ctxSort ctx)prop large sortss rd initial ms table g formerTys
+    block_run context_run ctor_runs h1 h2 classes_run normals_run classctors_run former_types ht gen_classes gen_params gen_slots gen_types).
+Qed.
+Theorem positive_slots:forall i rcv major rhss m j cv nf xs values is,
+  nth_error out i=Some(rcv,(major,rhss))->majorMember major=Some m->m<k->
+  nth_error(majorCtors major)j=Some(cv,nf)->w phi<>0->
+  HoleMonotonicity.SpineFit cval2 env2 phi base(FlatTelescopeAccessibility.readFields 0 pre)values->
+  HoleMonotonicity.SpineFit cval1 env1 phi(HoleMonotonicity.consList(firstn(ctxNumParams ctx)values)base)(ids m)is->
+  IndexedConstructors.injection C M(w phi)j xs ∈ˢ P.app C M
+    (FrozenBlockRecursor.carrier C M H cval1 env1 phi ctx(w phi)(u phi)ids data base values m)(TupleTowers.tupW C M(u phi m)is)->
+  exists rule,nth_error(tgtStoredRules(Env_find env2)rcv(InductiveBlocks.rulePrefixAt p i)major rhss)j=Some rule /\
+  rr_ctor rule=cv_name cv /\ rr_nfields rule=nf /\ rr_fire rule=FirePlain /\
+  (forall rho,WellDenoted cval3 env3 phi rho(rr_rhs rule) /\
+    interp cval3 env3 phi rho(rr_rhs rule)=interp cval3 env3 phi base(rr_rhs rule)) /\
+  SpineModel.Slots(interp cval3 env3 phi base(rr_rhs rule))(values++xs).
+Proof.
+  intros i rcv major rhss m j cv nf xs values is hout hmember hm hctor hw hv his hmem.
+  assert(hcc:classesCtors ops env2 p(map cv_type cvs)rd(genClasses g)0(genClasses g)=ret(genCtors g))by(rewrite gen_classes;exact classctors_run).
+  destruct(InstalledRuleSelection.own_rule ops env2 envR p block g rd(map cv_type cvs)(readClasses rd)gens out pins types_run rules_run hcc
+    i rcv major rhss m j cv nf hout hmember hctor)
+    as[c[rc[incoming[x[rhs[rule hselection]]]]]].
+  destruct hselection as[hrc[hcl[htype[hmajor[htarget[hlevels hselection]]]]]].
+  destruct hselection as[hxpos[hclass[hrhs[hgen[hchecked[hrule hselection]]]]]].
+  destruct hselection as[hrname[hrnf[hrnp[hrrhs hfire]]]].
+  assert(hown:majorMember(nth c ms defaultMajor)=Some m)by(rewrite <-gen_classes,<-hmajor;exact hmember).
+  assert(hcb:c<length ms).
+  { destruct(Nat.lt_ge_cases c(length ms));[assumption|rewrite nth_overflow in hown by assumption;discriminate]. }
+  pose proof(proj1(Forall_forall _ _)own _ (nth_In ms defaultMajor hcb)m hown)as[_[_[_[_[_[hcsrc _]]]]]].
+  assert(hcs:nth_error ctors m=Some(nth m ctors[]))by(apply nth_error_nth';rewrite ctor_count;exact hm).
+  assert(hcv:nth_error(nth m ctors[])j=Some(cv,nf))by(rewrite <-hcsrc,<-gen_classes,<-hmajor;exact hctor).
+  destruct(ConstructorDataExtraction.triple_nth _ _ _ _ _ _ _ alignment m _ hcs)as[os[ds[hos[hds htriple]]]].
+  destruct(ConstructorDataExtraction.triple_nth _ _ _ _ _ _ _ htriple j(cv,nf)hcv)as[recorded[d[hrecorded[hd hdatum]]]].
+  assert(hdatumpos:nth_error(data m)j=Some d)by(rewrite(nth_error_nth _ _ []hds);exact hd).
+  assert(hall:In(cv,nf)(concat ctors))by(apply in_concat;exists(nth m ctors[]);split;[exact(nth_error_In _ _ hcs)|exact(nth_error_In _ _ hcv)]).
+  destruct(proj2(ConstructorGroupFacts.checkSumCtors_items _ _ _ _ _ _ _ _ _ _ _ _ _ _(ctor_runs m _ hcs))j cv nf hcv)as[sorts[hsorts hctorcheck]].
+  assert(hfind:InductiveBlocks.findNameIdx(ctxNames ctx)(nth m(ctxNames ctx)NAnon)=Some m)by(exact(ConstructorBatchFacts.findNameIdx_nth _ names_unique m hm)).
+  pose proof(levels cv nf hall)as hlevelsCtor.
+  assert(hi:TupleTowers.tupW C M(u phi m)is ∈ˢ MemberHoleFrames.indices C M H cval1 env1 phi(u phi)ids
+    (HoleMonotonicity.consList(firstn(ctxNumParams ctx)values)base)m)by(exact(MemberHoleFrames.indices_fit C M H cval1 env1 phi(u phi)ids _ m is his)).
+  pose proof(PositiveConstructorDecode.decode C M H cval1 env1 phi ops ctx(w phi)(u phi)ids
+    (HoleMonotonicity.consList(firstn(ctxNumParams ctx)values)base)data(whnf phi)checked scoped(graded values hv)(sized values hv)arity
+    OccChoice TupleExt TreeMeta m _ j xs hw hm hi hmem)as hdec.
+  pose proof(PositiveConstructorDecode.fields_fit C M H cval1 env1 phi ops ctx(w phi)(u phi)ids
+    (HoleMonotonicity.consList(firstn(ctxNumParams ctx)values)base)data(whnf phi)checked scoped(graded values hv)(sized values hv)arity
+    OccChoice TupleExt TreeMeta m _ j xs hw hm hi hmem)as[hj[hfields hidx]].
+  assert(hfs:nth_error(FlatBlockAccessibility.fields ctx data m)j=Some(FlatBlockAccessibility.normalFields ctx d))
+    by(unfold FlatBlockAccessibility.fields;rewrite nth_error_map,hdatumpos;reflexivity).
+  rewrite(nth_error_nth _ _ []hfs)in hfields.
+  assert(hprefix:ConstructorU4Slots.FieldsScoped 0 pre)by(exact(GeneratedPrefixClosed.checked_prefix_scope ops env2 g _ rc incoming c rcv pre prefix_run prefix_eq source_closed htype)).
+  assert(happs:FormerReplacementReading.FormerApplications cval1 env1 phi(ctxNames ctx)(map LParam(ctxLps ctx))(ctxParams ctx)holes(hiAt ctx 0)
+    (MemberHoleFrames.frame C M H cval1 env1 phi k(u phi)ids(HoleMonotonicity.consList(firstn(ctxNumParams ctx)values)base)
+      (FrozenBlockRecursor.carrier C M H cval1 env1 phi ctx(w phi)(u phi)ids data base values))).
+  { exact(AcceptedPrefixApplications.applications C M H env0 env1 env2 model0 model1 cval2 phi ops rawp p isRec cvs ctx holes
+      g pre isorts ids data base block_run context_run growth01 growth12 defeq types gen_params gen_np prefix_run resolved declared
+      sort_declared indices_declared metadata assignments values hv). }
+  assert(hentry:In(FlatRecordedData.record ctx(cv,nf)d)table).
+  { exact(RecordedMinorSelection.block_entry ctx ctors dss m _ ds j(cv,nf)d hcs hds hcv hd). }
+  assert(hsubset:forall e,In e(majorNfs(nth c ms defaultMajor))->In e table).
+  { intros e he;exact(ClassCtorFacts.classesNfs_subset _ _ _ _ _ _ _ normals_run _ (nth_In ms defaultMajor hcb)e he). }
+  pose proof(RecordedMinorSelection.table_unique _ _ _ _ _ _ _ alignment unique)as htableunique.
+  rewrite gen_classes in hclass.
+  destruct(ClassCtorFacts.classCtorOf_walked _ _ _ _ _ _ _ _ _ table(FlatRecordedData.record ctx(cv,nf)d)hclass hsubset htableunique hentry eq_refl)as[hvx[hnx hwalk]].
+  assert(hresolved:GeneratedMinorResolution.Resolves env1(ctorWalked x)).
+  { destruct(AcceptedConstructorReturn.accepted_block_return p cvs(Env_find env1)ctx holes context_run ops env1 env1 cv nf _
+      _ m(length(ids m))(ctxSort ctx)prop large cv sorts recorded d hlevelsCtor hfind hctorcheck hdatum)as[ty[hhead har]].
+    destruct(ctor_support cv nf hall)as[hp hi' hfs' hrs].
+    eapply RecordedMinorResolution.walked_resolve with(table:=table)(ctx:=ctx)(d:=d)(i:=ctxNumParams ctx+m)(ty:=ty);try eassumption.
+    - intros name hin;apply In_nth_error in hin as[q hq];destruct(metadata q name hq)as[ci[hci hlevels']];unfold BlockInstallation.resolved;rewrite hci;reflexivity.
+    - apply Forall_forall;intros e he;apply In_nth_error in he as[q hq];destruct(BlockParameterValues.blockNestCtx_params _ _ _ _ _ context_run q e hq)as[ty' ->];reflexivity.
+    - apply(hfs' m hm);unfold FlatBlockAccessibility.fields;apply in_map;exact(nth_error_In _ _ hdatumpos).
+    - assert(hr:nth_error(FlatBlockAccessibility.results ctx data m)j=Some(FlatBlockAccessibility.resultIndices ctx d))
+        by(unfold FlatBlockAccessibility.results;rewrite nth_error_map,hdatumpos;reflexivity).
+      rewrite <-(nth_error_nth _ _ []hr);exact(hrs m hm j). }
+  assert(hmatches:Forall2(GeneratedSlotModel.Matches ctx ids d(genClasses g))(GeneratedSlotList.rows x)(slots m j)).
+  { rewrite gen_classes;exact(source_slots m j d hm hdatumpos c _ cv nf recorded x hcs hcv hown hdatum hclass). }
+  assert(hrec:exists recname,classRecOf(readClasses rd)gens c=Some recname).
+  { apply(InstalledRuleSelection.classRecOf_exists _ _ i c hcl);destruct(BlockRecursorFacts.classRecTysOk_checked _ _ _ _ _ _ _ _ types_run)as[hlen _];
+      rewrite hlen;apply nth_error_Some;rewrite hrc;discriminate. }
+  destruct hrec as[recname hrec].
+  assert(hgrowth:EnvironmentGrowth.Grows env1 cval1 env3 cval3)by(eapply EnvironmentGrowth.grows_trans;eassumption).
+  assert(hownG:Forall(ClassOwnMetadata.Own p ctors(ctxParams ctx))(genClasses g))by(rewrite gen_classes;exact own).
+  assert(hclassG:classCtorOf ops env2 p(map cv_type cvs)rd(genClasses g)c(cv,nf)=ret x)by(rewrite gen_classes;exact hclass).
+  assert(hmemberG:majorMember(nth c(genClasses g)defaultMajor)=Some m)by(rewrite gen_classes;exact hown).
+  assert(hcoverageG:ClassMajorFacts.Coverage k(genClasses g))by(rewrite gen_classes;exact coverage).
+  assert(hrhsreading:forall rho,WellDenoted cval3 env3 phi rho rhs /\
+    interp cval3 env3 phi rho rhs=interp cval3 env3 phi base rhs).
+  { exact(CheckedRuleTyping.frozen envR env3 rhsModel ops phi rhs_related rhs_infer env2 rcv _ rhs base hchecked). }
+  pose proof(InstalledRuleSpine.rhs_slots C M H env1 env2 env3 model1 model2 model3 ops p ctx g pre isorts ids dss base ctors slots
+    (readClasses rd)gens envR out types_run rules_run prefix_eq whnf checked scoped phi cvs(Env_find env1)holes values
+    context_run gen_params gen_np prefix_run hv hgrowth(graded values hv)happs hownG m j d xs c x cv nf _ recorded _ _ prop large cv sorts rd recname rhs
+    hm hdatumpos hcs hcv hfind hlevelsCtor hctorcheck hdatum hclassG hmemberG gen_slots hcoverageG hmatches hwalk hresolved hrec hgen
+    (proj1(proj2 hchecked))hprefix growth23 hfields(proj1(hrhsreading base)))as hrhsslots.
+  exists rule;split;[exact hrule|split;[exact hrname|split;[exact hrnf|split;[exact hfire|rewrite hrrhs;split;assumption]]]].
+Qed.
+End Minor.
+End AcceptedRuleSpine.
+Print Assumptions AcceptedRuleSpine.positive_slots.

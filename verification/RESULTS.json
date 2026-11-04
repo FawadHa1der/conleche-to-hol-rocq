@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-04T02:51:20.113251+00:00",
+  "recorded_utc": "2026-11-04T02:56:44.515966+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -762,6 +762,12 @@
       "exit_code": 0,
       "log": "logs/source-eq-grading-hol.log",
       "scope": "Full replay with17 Eq signature/recursor/grading lemmas. Actual BasisEq acceptance constructs a graded model for all3 entries, including e_recVal with its dependent motive, Eq.refl minor and proof domain. Quot grading, full dispatcher/source services, cache and artifact remain open."
+    },
+    "rocq_cached_inference_accepted_rule": {
+      "command": "ROCQ_KEEP_BUILD=1 ./rocq/verify.sh",
+      "exit_code": 0,
+      "log": "logs/rocq-cached-inference-and-accepted-rule-reduction.log",
+      "scope": "Fresh539-module coqc/coqchk audit, all source files byte-matched to retained build. Exact full/IO cached inference body definitions, binder/spine simulations, actual indexed projection guards and source rule reduction are checked. Actual accepted RuleChecked evidence yields stored RHS grading through the bare-signature model; source recursor computation follows for the positive graph regime. Recursive cached interfaces, whole cached knot, broader inductive installer and source services remain explicit; artifact closure stays open."
     }
   },
   "latest_source_sha256": {
@@ -1279,6 +1285,8 @@
     "rocq/AguaLPhysicalGlobalCommand.v": "8ecf5a56a0dd735898832dc426a1d947e3a9b4720e8d5a88436a86141c4f1357"
   },
   "latest_rocq_source_sha256": {
+    "rocq/verify.sh": "b3111a25df9704b39fd5f75d95fb96807cfd0caf14bf32660516f82874a73796",
+    "rocq/_CoqProject": "0e8d99a5460713cd488c50fbcbd22df02a09f4f449108e613f5df41c57db9da8",
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
     "rocq/SetTheory.v": "d05631b783be53c3912874b2b6ddd7b2610e7a8474688f4d92d15ecde58c4723",
     "rocq/CoreBridge.v": "883292978de8c17a3e94912cd466fdca549d7c3fdaa2426bce25af670d59bf2a",
@@ -1795,8 +1803,29 @@
     "rocq/InstalledRecursorEntry.v": "bc7d4a4de54b7e3c81b51d151746997dcaf8886f31236befeb4c3cc754ec6645",
     "rocq/AcceptedInstalledRule.v": "970d203d5b9b8522b88d31e33f8ef82f5501b6b5ca50ab1faec511a57ea2e6b0",
     "rocq/SemanticTelescopeSpine.v": "3592e0e1eb65b61450f74d1518a8efa23736fd20b0bcbb683f8c70e371e3d8d8",
-    "rocq/verify.sh": "88cbfad22e609a9fdd1809f1631e6d151a182cdfda873321e5de11c1038047c5",
-    "rocq/_CoqProject": "4bc445b4853f9602be0474765d5b89362b5bb2d1cf1af73ba93e9894a2c6508b"
+    "rocq/CachedInferenceSpine.v": "7b16d8ec15b18efb44d74f28dffc7019d60c07cbbcd497876d832cdf81175e11",
+    "rocq/CachedSpineSimulation.v": "d49b212144e99e27b8b1f151b3dcb889f550ad4a45f84727e4c1b80db83fc1a9",
+    "rocq/BinderAbstraction.v": "da9fc939f3b41f1137eabddcfd250efaacb970f6e2a3c3e3206a46367dbdb8eb",
+    "rocq/BinderInference.v": "8a3b92b460a12a4dd47070ad805a04ae8196066455faf1225846ffb0d100bd80",
+    "rocq/PiBinderInference.v": "d73657ec54f0d0a7471c32efc36266db7cca996456446b1ca0be7e8c93da2b14",
+    "rocq/CachedBinderInference.v": "7f5d4b65310ba35cdd77ae29483259957cf0b5113fa1cbf10e3fa802dde297a0",
+    "rocq/CachedBinderSimulation.v": "f1abe8839a704a64bc10da56948e95c1a92972ea6394d6ce58966846e23a25ee",
+    "rocq/CachedIndexedInference.v": "1ed89efc6caaf8853aecfb761d3d5930d06f28768dd8fd3bb422cd14715459ba",
+    "rocq/CachedBinderFront.v": "d166881c4e2dc46c73a1fee291117360b243e2abd757e74a9688e380a45a69ee",
+    "rocq/CachedInferenceBody.v": "7f71e52ecfbfe5ba513b8de71c81117a165319398e5c35244f828fe7894debfc",
+    "rocq/AcceptedSpinalRule.v": "634e1468369dd59a43c7ff94c217ab74428637a5240e00f0ffd581bed678956e",
+    "rocq/ConstructorApplicationShape.v": "0ecfa582e63d202b21e3407360c1f42923ec8f70eae78b6f150aa95bf5be67dd",
+    "rocq/PositiveCarrierShape.v": "43979c88a662a5bca270df9f2a43aa72fc9413df45e72bca57abe5f9509b1eda",
+    "rocq/AcceptedConstructorRule.v": "8bd0d329a6842a69a7aa501c699be9de93fa79f8a5236249c6c6ce8524989c9a",
+    "rocq/SignatureReading.v": "8f2d04f5fe9076a246cd788e3c10352524433378228af6e6cc8cd1165045d872",
+    "rocq/BareRecursorModel.v": "f4a46790ea6abdc150ff032f8af0b36912ff7b6b723efcd202cf0a6b54c74147",
+    "rocq/CheckedRuleTyping.v": "d37f12157c3d0ec6500d4a0f6382c9b52210f172765bb97cb4a033543ecc7e47",
+    "rocq/TypedLambdaSpine.v": "c7df50a380229d2df4d296dbc87bf5073d484b9ea8cbea08009ea967099a5e2d",
+    "rocq/GeneratedRuleSpine.v": "25d81cfb7761e184d7902d41100063d08df9a17536e4d1d75e6cf5d982ddf6e8",
+    "rocq/InstalledRuleSpine.v": "06a444c8f31de4064a41a8a804da343d3157320223a4d2be2f4a2cdcf7775909",
+    "rocq/AcceptedRuleSpine.v": "75cdd0978121c32e295bd85f209f9d5c4dbcf3a46e5ce1a5a4bfad1d60a0df31",
+    "rocq/AcceptedRuleContract.v": "c1a6421f49ab4ba1bff382a8d8b78ec8ab66ccc2ceeafae54f3721d291557526",
+    "rocq/AcceptedRuleReduction.v": "7a3f7310744af2bb25e4da3b05c583bc91638c4844cbb1b3b7a1b98deffcd8dc"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",
