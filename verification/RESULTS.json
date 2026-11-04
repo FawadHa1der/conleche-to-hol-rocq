@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-04T04:50:12.812411+00:00",
+  "recorded_utc": "2026-11-04T04:55:34.661675+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -940,6 +940,12 @@
       "exit_code": 0,
       "log": "logs/source-nat-invariant-hol.log",
       "scope": "Full HOL replay with23 new lemmas. Actual accepted structural-definition installation creates and preserves the Nat recurrence invariant; arithmetic inductions use exact recurrence equations and successor readings. Certificate-to-literal native result linkage, remaining services, broader inductives and cached/artifact closure remain open."
+    },
+    "rocq_depth_inference_constructor_fields": {
+      "command": "ROCQ_KEEP_BUILD=1 ./rocq/verify.sh",
+      "exit_code": 0,
+      "log": "logs/rocq-source-depth-inference-and-derived-constructor-fields.log",
+      "scope": "Fresh683-module coqc/coqchk replay, all sources byte-matched to retained build. Source full/IO inference, quick/lambda/structure/eta/proposition and bulk depth-renaming proofs; actual constructor checks derive canonical candidate contexts, crest grading and uniform field-universe bounds. Full depth-independent cached knot and wider installed inductive/artifact chain remain open."
     }
   },
   "latest_source_sha256": {
@@ -1583,8 +1589,8 @@
     "rocq/AguaLPhysicalLeafCall.v": "0b26108cea92b79273ff45284e55c39d1517d9ce8e07c888c8d566b8b9c65f47"
   },
   "latest_rocq_source_sha256": {
-    "rocq/verify.sh": "d4a5ffa6b7277a7978532154364ba9b3189ef6982e35db866f959d8cde1006d6",
-    "rocq/_CoqProject": "79de8924d04658b810476472cad3ce3a30e2b3cf0aff64593195063acf3c4b8a",
+    "rocq/verify.sh": "86b8c0448f56f471b5f352871a38444c1197e3cc0ac4e29d64510b341602a1bd",
+    "rocq/_CoqProject": "6dabd9ab4c394e4d681a08b552885f72cc56ee67f72911ee148d29488580b074",
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
     "rocq/SetTheory.v": "d05631b783be53c3912874b2b6ddd7b2610e7a8474688f4d92d15ecde58c4723",
     "rocq/CoreBridge.v": "883292978de8c17a3e94912cd466fdca549d7c3fdaa2426bce25af670d59bf2a",
@@ -2234,7 +2240,40 @@
     "rocq/AcceptedLargeGraph.v": "dbe0fa7396d1422f0d92fcba949e7c705223b6c59b2e742e7a8bf27b8d548550",
     "rocq/NamedLargeRecursor.v": "0df8b99b7b528935c85da1c0a3b7b30a3eb7900d8f3f3645d5ca7ac808ee7484",
     "rocq/LargeRecursorBatch.v": "057c55c7511b4d8e578d0f5e022c2080c60daa0d7efe9388b2bba9113a0327a8",
-    "rocq/ConstructedLargeBatch.v": "a6721a63645390379838a750dbc479beddf2348bda4f23f289248b463e47fd77"
+    "rocq/ConstructedLargeBatch.v": "a6721a63645390379838a750dbc479beddf2348bda4f23f289248b463e47fd77",
+    "rocq/SourceShiftGuards.v": "ae4a3bd98e3182f143d75583e795f4891314fdaa62d14ce7a5f796e46d5871ca",
+    "rocq/SourceShiftProp.v": "d538a4159fac460ca363fc9d47311b4855f03d5baac11c5ba53dfa40ed610c70",
+    "rocq/SourceShiftReduction.v": "92ed9e5576d41406e1342b477ec1f13251feccf57ce1b3d09fafb77e8d61191e",
+    "rocq/SourceShiftCalls.v": "08f35059d32e350d5146d8ac36d4e257aeadf1951d97251da58438c20eb03753",
+    "rocq/SourceShiftProofIrrelevance.v": "f2ef62bdbe44a88edaa6ec86858e3b9e495d8fcd599236af591079c5b2ba7357",
+    "rocq/SourceShiftBulk.v": "a843316bd8f15dafdc20464a3cbced15c2e99b935e24f1be9d42fc429ba7b4df",
+    "rocq/SourceShiftInferenceGuards.v": "5f90557748bad8fd4f6895b2efa95b168ead25b5164755d0a68d533231953fff",
+    "rocq/SourceShiftInference.v": "52fd0b2a61012d5cf4b52f5e0102d858ad6594d85e16113c4e5c85058150ba43",
+    "rocq/SourceShiftLists.v": "7777eacc655f49b3f78a0049f01ce10b73fddf8c916fd116152a45019ade1d9f",
+    "rocq/SourceShiftStructure.v": "d66439d2611e10367369519ac6fe254072a872cb9421a6521637fe20ed9e7a47",
+    "rocq/SourceShiftEta.v": "3ed939f6bfa88ece2549fbb77f685f40cc61b784eefbebe914bf4772a470efab",
+    "rocq/SourceShiftLambda.v": "16b52db8f3aafacc4cb808d13c35941cbfeb898861c279bf9b92205e31aa956c",
+    "rocq/SourceShiftQuick.v": "5ccf68c640df7ac29b0db340aaa2fa0354ffeb9a609d39856ccd6f312f18ec30",
+    "rocq/SourceBindingContext.v": "02f59c2c53b5756792c8fece66cf5cab35267db35ec96c7e6592326ad3411b81",
+    "rocq/SourceVariableBindings.v": "adc5f4561c6cfb9e4917414bcc05fb55e18cd6bbe18e24b8801c97cf984ea553",
+    "rocq/SourceOpenBindings.v": "9aa8c431dffc916c57ae6ccdda6b2c6d33b148a9f8a7bd1aa93f7fbcaf828d82",
+    "rocq/CrestBindingSyntax.v": "d0482d6654de50c0b33d1a3d91c8ee2edac9939ea0ec5a10967ce61330d67062",
+    "rocq/HoleBindingSyntax.v": "2b3fd4e81d7a3403ee05514e2f8cf3278ba34e504c98defd244fb07f11233889",
+    "rocq/OpenCanonicalContext.v": "730dfba1011fea950aa115ad807f1da801b7662a14f51853b932d1d796f0106c",
+    "rocq/ParameterSubstitutionTyping.v": "bc91927d20d005253defc95cba97286427839bb685c6adf4a6654f416339ace1",
+    "rocq/SourceHoleSatisfaction.v": "62217afad0ec0c7f659bbb949994c55c4e85fea9bd124b3d4b123e7b1d271681",
+    "rocq/MemberHoleAnnotations.v": "a6d2847999c1d8f990ffdb63105f6e8d3e1aec35c85bdf8268b991f1ea7baeac",
+    "rocq/MemberHoleContext.v": "e13aad164327b826404e3b8463720b2706790142fd0eecbf29e6f15001bf5d42",
+    "rocq/FormerLookupFacts.v": "3065d8aa588842e698dee8f4609464d76aac8734deaaf74bf46f4ecc0fe70994",
+    "rocq/AcceptedHoleContext.v": "4321cedd93acd369165e70b32121b5ba2e7f27613a28956901a33165bd11faf1",
+    "rocq/AcceptedCrestGrading.v": "9358ddcd93cef80a7e8916ceb09c4e74511d893e751ceebc24c7d0b3781d7954",
+    "rocq/NormalSourceFrames.v": "e1696602da3ae89cbc645b38994bb724bde6890c4b32804b86f05b154c5d4282",
+    "rocq/NormalSourceTyping.v": "f3c5c436eaa97ffb68f54fb33112094910afc3b6106b23b5ce3709f3c4294601",
+    "rocq/CheckedUniverseDomains.v": "665c30870c268921b6dbc4608018b5e93791a142e7ef3532311449312da1b246",
+    "rocq/RetainedFieldBounds.v": "1f6aa6d3e958ce66488c09baaf3755291a842ce97e8ac7bde012fc126e8b0054",
+    "rocq/AbsoluteFieldChecks.v": "e70a9451a30dff59a4dd839ca5ea8d8abcd6141bb55787724f58e749357f1225",
+    "rocq/AcceptedCrestContext.v": "788d714f8f4acefab3c807272ace90bc54d0942bb486dd08c875b306606047a5",
+    "rocq/AcceptedFieldBounds.v": "8e415083c7311ae4435c8abb59829e558ac3f4bae2ebd6ba6b6014bf79dd9051"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",
