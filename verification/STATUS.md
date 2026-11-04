@@ -147,3 +147,5 @@ The358-module x64 checkpoint corrects functionContext boundsFacts to Some empty,
 HOL actual full native dispatcher and ordered operand normalization pass full replay with18 lemmas. Successor derives its law from installed guards; binary signature and accepted ground-value capabilities remain explicit until source declaration certification. Audit: `logs/source-native-execution-hol.log`.
 
 The364-module x64 checkpoint proves full finite table preservation for byte/word/copy frames, exact source write domains, DeclaredHeap preservation and derived all-array copy observations, size-only separation preservation and WF store contracts. Shared physical write separation and full command/call/artifact composition remain open. See `x64/heap-state-checkpoint.json`.
+
+HOL actual six-slot source_core mutual semantics passes full replay with8 new lemmas; proof irrelevance follows from bounded actual IO/whnf recursion. Static accepted arithmetic/signature/fast-reader/projection and hereditary iota/structure services remain explicit. Source frontend/artifact closure remains open. Audit: `logs/source-knot-sound-hol.log`.
