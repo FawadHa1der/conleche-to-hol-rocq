@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-04T03:40:52.235519+00:00",
+  "recorded_utc": "2026-11-04T03:41:13.969688+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -832,6 +832,13 @@
       "exit_code": 0,
       "log": "logs/source-standard-axiom-model-hol.log",
       "scope": "Fresh full HOL replay with21 stored-signature reading, membership and standard axiom installation lemmas. Accepted propext and choice install concrete graded/scoped models from actual Iff/Nonempty intro/recursor pins and the existing model. General inductives, native identity certification, remaining semantic services, cached dispatcher and artifact closure remain open."
+    },
+    "x64_general_nested_loops": {
+      "command": "./verification/x64/verify_components.sh",
+      "exit_code": 0,
+      "log": "logs/x64-533-general-loop-kernel.log",
+      "manifest": "x64/general-loop-checkpoint.json",
+      "scope": "Protected general nested-loop control refinement, including all DataStatement commands, arbitrary Seq/Ite/While nesting and Break. Concrete source-fuel/structural induction discharges every body/backedge contract; step uses machine R14 <= source fuel, exec uses R14 < source fuel. Actual ca_exhausted is always allowed as upstream Conts requires. Normal/break preserve complete concrete representation with reachable empty facts and SPost; errors/exhaustion preserve GPost. Return, abort, calls, whole-function invariants and initial/staged/artifact linkage remain open."
     }
   },
   "latest_source_sha256": {
@@ -1154,7 +1161,7 @@
     "rocq/AguaLFrameLocals.v": "a0881f34f29803f992322d70caa45104ea2f91e4497688ea548cae1fe201999e",
     "rocq/AguaLStackCheckOwnership.v": "89d1610d882947d214c2e6fc02471fe9c7bff7878a6ba25da463466d4323ba8c",
     "rocq/AguaLTests.v": "4bfd0efdeed6459705c34aaa2e0d84315b35ec14788ed4132913927538a37489",
-    "verification/x64/verify_components.sh": "2ea585710035d6565214b53a2ed998658cd50c924e6f70debd642433155e7729",
+    "verification/x64/verify_components.sh": "534407dc6e06ec202a3f0d89e5ef7f381f7158bb1e453992c999fd13a0895b01",
     "rocq/X64CallHoare.v": "abcb8df9371ab1737666fe6a5fb25e745117fd89fd71c1fd3401cb47379ed70e",
     "rocq/X64WhileHoare.v": "52a8f4369d8f8edbed822257c1d9dcf8f92626dec9793cb4a39d5f0d8e13bc2b",
     "rocq/AguaLWhileCommand.v": "b140c60397634ec4b26c32e16ca6fb303cb435ec9f4a41082ec74b0f62a46b39",
@@ -1406,7 +1413,18 @@
     "rocq/AguaLPhysicalCopyRegions.v": "917270913b7e9f7abc597da7521d0a7610fb2076bb6e475c04a185c4ad7adcb9",
     "rocq/AguaLPhysicalCopy64.v": "7f8cf69db25cf8d2384f27a51dac00b18df1c94e1082d1b77c25d349e45f6a62",
     "rocq/AguaLPhysicalCopy8w.v": "67ca75d98a56898c6311089e083d79f64b315ad756af10c119821f2b6f5f3aae",
-    "rocq/AguaLPhysicalDataCompiler.v": "ca86b4c0fc28cf30faee1e3bc4a6df0786cac0ec0b83e6f3526ceb59405075a8"
+    "rocq/AguaLPhysicalDataCompiler.v": "ca86b4c0fc28cf30faee1e3bc4a6df0786cac0ec0b83e6f3526ceb59405075a8",
+    "rocq/AguaLControlFrame.v": "068004d66c78b878defebd3f8335647702862c7669362a5210f775a7674b317e",
+    "rocq/AguaLControlContract.v": "d7c5c768f8badf968d134f5ba60ca7001a4bebd9abdbc487a7542372244bf0d5",
+    "rocq/AguaLControlLeaves.v": "3133558b70b9cf6e150d9e33ca439bccadaead3e1ea386a0cfaf1bc36880abfe",
+    "rocq/AguaLControlSequence.v": "b572c2376c1274286fc4f21a149544a9ef3879768822ff53601e1598c3c5c350",
+    "rocq/X64IfContinuation.v": "98d924e344f033dcc248d2826450e6c8c8f310cb658318122141b866b6046d64",
+    "rocq/AguaLControlIf.v": "acd63cce06cf9c6dc8cc3599ad3c4063ad4bbd63ba736bd3547f40c437866c12",
+    "rocq/AguaLFramedFuel.v": "a51fa24a5d833dc42645b0635529ac55d3d5899433396f9f6cfa6eddd7cce945",
+    "rocq/AguaLControlLoopContext.v": "ba4106df9af858c5c37a19e65d0799a9ac2fe5d37458f64014f0a00d045b3568",
+    "rocq/AguaLControlWhile.v": "aa1a2ed23c9a7fa76979a42e6c9b208465445b307475d410980c8b8c10558f34",
+    "rocq/AguaLLoopStatements.v": "b6cfbd8d12423e78e41bf0108ef28dc98e6c9675ab217972d1970aa741d59b60",
+    "rocq/AguaLLoopCompiler.v": "81018e8372c8da7f5c8884fc5c1c1fdaf29f0af7052ab86e6c03003d9730f01d"
   },
   "latest_rocq_source_sha256": {
     "rocq/verify.sh": "e564de1afee68cd855ba871bb9b72d7b98e3229d3776e325730de6527b3303d2",
