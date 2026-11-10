@@ -1,0 +1,1338 @@
+BUILD NestedGraphRec
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=0.42 peakKiB=427472
+BUILD PropMajor
+File "./PropMajor.v", line 28, characters 45-47:
+Error:
+In environment
+V : Type
+ST : SetTheory V
+f : V
+xs : list V
+a, b, A : V
+B : V -> V
+hs : SpineModel.Slots f (xs ++ [a])
+hn : SpineModel.apps (SpineModel.apps f xs) [a] <> pt
+hf : SpineModel.apps f xs ∈ˢ piV A B
+hA : A ∈ˢ univ 0
+hb : b ∈ˢ A
+hlast : SpineModel.Slots (SpineModel.apps f xs) [a]
+The term "hn" has type "SpineModel.apps (SpineModel.apps f xs) [a] <> pt"
+while it is expected to have type
+ "SpineModel.Slots (SpineModel.apps f xs) [a] ->
+  SpineModel.Slots (SpineModel.apps f xs) [a]"
+(cannot unify "SpineModel.Slots (SpineModel.apps f xs) [a]" and
+"SpineModel.apps (SpineModel.apps f xs) [a] = pt").
+
+EXIT 1 seconds=0.15 peakKiB=222508
+BUILD PropMajor
+Closed under the global context
+EXIT 0 seconds=0.16 peakKiB=230752
+BUILD IotaPropWhen
+File "./IotaPropWhen.v", line 40, characters 11-19:
+Error: The reference piResult was not found in the current environment.
+
+EXIT 1 seconds=0.21 peakKiB=366612
+BUILD IotaPropWhen
+Closed under the global context
+EXIT 0 seconds=0.21 peakKiB=352212
+BUILD BareRecursorFacts
+File "./BareRecursorFacts.v", line 24, characters 48-61:
+Error: No such contradiction
+
+EXIT 1 seconds=0.21 peakKiB=281560
+BUILD BareRecursorFacts
+File "./BareRecursorFacts.v", line 24, characters 54-67:
+Error: No such contradiction
+
+EXIT 1 seconds=0.20 peakKiB=314460
+BUILD BareRecursorFacts
+File "./BareRecursorFacts.v", line 24, characters 71-82:
+Error:
+In environment
+env : Env
+cv : ConstantVal
+mi, rp : nat
+c : Name
+found : ConstantVal
+mi', rp' : nat
+rules : list RecRule
+hf :
+  (if Name_eqb (ci_name (CIRec cv mi rp [])) c
+   then Some (CIRec cv mi rp [])
+   else find_const (env_consts env) c) =
+  Some (CIRec found mi' rp' rules)
+hn : rules <> []
+H0 :
+  (if Name_eqb (ci_name (CIRec cv mi rp [])) c
+   then Some (CIRec cv mi rp [])
+   else find_const (env_consts env) c) =
+  Some (CIRec found mi' rp' rules)
+Unable to unify "[]" with "rules".
+
+EXIT 1 seconds=0.21 peakKiB=321936
+BUILD BareRecursorFacts
+Closed under the global context
+EXIT 0 seconds=0.26 peakKiB=421800
+BUILD NestedGraphRec
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=0.41 peakKiB=428260
+BUILD PropMajor
+Closed under the global context
+EXIT 0 seconds=0.16 peakKiB=236116
+BUILD IotaPropWhen
+Closed under the global context
+EXIT 0 seconds=0.21 peakKiB=377572
+BUILD BareRecursorFacts
+Closed under the global context
+EXIT 0 seconds=0.22 peakKiB=387200
+BUILD SourceCertifiedConstant
+Closed under the global context
+EXIT 0 seconds=0.37 peakKiB=442480
+BUILD SourceCertifiedResidual
+Closed under the global context
+EXIT 0 seconds=0.42 peakKiB=442756
+BUILD SourceIotaIndexReading
+File "./SourceIotaIndexReading.v", line 42, characters 6-74:
+Error:
+In environment
+V : Type
+ST : SetTheory V
+env : Env
+model : EnvModel env
+phi : Name -> nat
+ops : CheckerOps
+equal :
+  forall (d : nat) (a b : Expr),
+  opDefEq ops env d a b = ret true -> SourceClaims.DefEq env model phi d a b
+d, mi, rp, np : nat
+T : Expr
+args, idx : list Expr
+residual : Expr
+name : Name
+sourceUs, targetUs : list Level
+hr : IotaExecution.piResidual T args = Some residual
+hh : getAppFn residual = EConst name sourceUs
+hu : UniverseCompare.isEquivList sourceUs targetUs = Some true
+hp : IotaExecution.defEqList ops env d [] [] = ret true
+hi : length idx = mi - rp
+hj : length (skipn np (getAppArgs residual)) = mi - rp
+hc : IotaExecution.iotaIndexOk ops env d mi rp np T args idx = ret true
+hindices :
+  Forall2 (fun a b : Expr => opDefEq ops env d a b = ret true)
+    (skipn np (getAppArgs residual)) idx
+Unable to unify "Forall2 ?R (?x :: ?l) (?y :: ?l')" with
+ "Forall2 (SourceClaims.DefEq env model phi d) [] []".
+
+EXIT 1 seconds=0.26 peakKiB=319448
+BUILD SourceIotaIndexReading
+File "./SourceIotaIndexReading.v", line 42, characters 6-88:
+Error:
+In environment
+V : Type
+ST : SetTheory V
+env : Env
+model : EnvModel env
+phi : Name -> nat
+ops : CheckerOps
+equal :
+  forall (d : nat) (a b : Expr),
+  opDefEq ops env d a b = ret true -> SourceClaims.DefEq env model phi d a b
+d, mi, rp, np : nat
+T : Expr
+args, idx : list Expr
+residual : Expr
+name : Name
+sourceUs, targetUs : list Level
+hr : IotaExecution.piResidual T args = Some residual
+hh : getAppFn residual = EConst name sourceUs
+hu : UniverseCompare.isEquivList sourceUs targetUs = Some true
+hp : IotaExecution.defEqList ops env d [] [] = ret true
+hi : length idx = mi - rp
+hj : length (skipn np (getAppArgs residual)) = mi - rp
+hc : IotaExecution.iotaIndexOk ops env d mi rp np T args idx = ret true
+hindices :
+  Forall2 (fun a b : Expr => opDefEq ops env d a b = ret true)
+    (skipn np (getAppArgs residual)) idx
+Unable to unify "Forall2 ?R (?x :: ?l) (?y :: ?l')" with
+ "Forall2 (SourceClaims.DefEq env model phi d) [] []".
+
+EXIT 1 seconds=0.21 peakKiB=291144
+BUILD SourceIotaIndexReading
+File "./SourceIotaIndexReading.v", line 42, characters 80-89:
+Error:
+In environment
+V : Type
+ST : SetTheory V
+env : Env
+model : EnvModel env
+phi : Name -> nat
+ops : CheckerOps
+equal :
+  forall (d : nat) (a b : Expr),
+  opDefEq ops env d a b = ret true -> SourceClaims.DefEq env model phi d a b
+d, mi, rp, np : nat
+T : Expr
+args, idx : list Expr
+residual : Expr
+name : Name
+sourceUs, targetUs : list Level
+hr : IotaExecution.piResidual T args = Some residual
+hh : getAppFn residual = EConst name sourceUs
+hu : UniverseCompare.isEquivList sourceUs targetUs = Some true
+x, y : Expr
+l, l' : list Expr
+hp : IotaExecution.defEqList ops env d (x :: l) (y :: l') = ret true
+hi : length idx = mi - rp
+hj : length (skipn np (getAppArgs residual)) = mi - rp
+hc : IotaExecution.iotaIndexOk ops env d mi rp np T args idx = ret true
+H : opDefEq ops env d x y = ret true
+hparams : Forall2 (fun a b : Expr => opDefEq ops env d a b = ret true) l l'
+hindices :
+  Forall2 (fun a b : Expr => opDefEq ops env d a b = ret true)
+    (skipn np (getAppArgs residual)) idx
+IHhparams :
+  IotaExecution.defEqList ops env d l l' = ret true ->
+  Forall2 (SourceClaims.DefEq env model phi d) l l'
+The term "IHhparams" has type
+ "IotaExecution.defEqList ops env d l l' = ret true ->
+  Forall2 (SourceClaims.DefEq env model phi d) l l'"
+while it is expected to have type
+ "Forall2 (SourceClaims.DefEq env model phi d) l l'".
+
+EXIT 1 seconds=0.33 peakKiB=293668
+BUILD SourceIotaIndexReading
+EXIT -9 seconds=0.21 peakKiB=252248
+BUILD SourceIotaIndexReading
+Closed under the global context
+EXIT 0 seconds=0.41 peakKiB=437160
+BUILD ConstructorResidualSyntax
+Closed under the global context
+EXIT 0 seconds=0.47 peakKiB=467420
+BUILD SourceGrowingSlotReading
+Closed under the global context
+EXIT 0 seconds=5.12 peakKiB=2068208
+BUILD SourceInstalledRecursorReading
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=5.00 peakKiB=2000432
+BUILD SourceGeneratedRuleRuntime
+Closed under the global context
+EXIT 0 seconds=5.17 peakKiB=2081736
+BUILD SourceInstalledRuleHypotheses
+Closed under the global context
+EXIT 0 seconds=5.36 peakKiB=2083340
+BUILD SourceInstalledRuleRHS
+Closed under the global context
+EXIT 0 seconds=5.17 peakKiB=2090020
+BUILD SourceRecursorEvidence
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=0.32 peakKiB=421288
+BUILD SourcePositiveConstructorDecode
+Closed under the global context
+EXIT 0 seconds=1.23 peakKiB=735376
+BUILD SourceInstalledRecursorEntry
+Closed under the global context
+EXIT 0 seconds=5.09 peakKiB=1995056
+BUILD SourceAcceptedInstalledRule
+File "./SourceAcceptedInstalledRule.v", line 264, characters 12-21:
+Error:
+In environment
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+env0, env1, env2 : Env
+model0 : EnvModel env0
+model1 : EnvModel env1
+model2 : EnvModel env2
+phi : Name -> nat
+ops : CheckerOps
+rawp, p : InductiveBlocks.BlockShape
+isRec : bool
+cvs : list ConstantVal
+ctx : NestCtx
+holes : list Expr
+g : ClassGen
+pre : list Expr
+isorts : nat -> Level
+ids : nat -> list Expr
+dss : list (list FlatBlockAccessibility.CtorDatum)
+base : nat -> V
+block_run : checkBlockInds ops env0 rawp isRec = ret (env1, (cvs, p))
+context_run : blockNestCtx p cvs (Env_find env1) = ret (ctx, holes)
+growth01 : EnvironmentGrowth.Grows env0 cval0 env1 cval1
+growth12 : EnvironmentGrowth.Grows env1 cval1 env2 cval2
+defeq :
+  forall (dep : nat) (a b : Expr),
+  opDefEq ops env0 dep a b = ret true ->
+  SourceClaims.DefEq env0 model0 phi dep a b
+types :
+  forall cv : ConstantVal,
+  checkConstantVal ops env0 cv = ret tt ->
+  forall rho : nat -> V,
+  WellDenoted cval0 env0 phi rho (cv_type cv) /\
+  IsTy (interp cval0 env0 phi rho (cv_type cv))
+gen_params : genParams g = ctxParams ctx
+gen_np : genNumParams g = ctxNumParams ctx
+prefix_run : prefixBinders g = Some pre
+resolved :
+  forall m : nat,
+  m < k -> ResolvedBlockValues.Support env0 ctx ids data (pds m)
+declared :
+  forall m : nat,
+  m < k -> DeclaredValueLevels.Support (ctxLps ctx) ctx ids data (pds m)
+sort_declared : Level_allParamsDefined (ctxLps ctx) (ctxSort ctx) = true
+indices_declared :
+  forall q : nat,
+  q < k -> Level_allParamsDefined (ctxLps ctx) (isorts q) = true
+metadata :
+  forall (m : nat) (name : Name),
+  nth_error (ctxNames ctx) m = Some name ->
+  exists ci : ConstantInfo,
+    Env_find env1 name = Some ci /\
+    cv_lparams (toConstantVal ci) = ctxLps ctx
+assignments :
+  forall (m : nat) (name : Name),
+  nth_error (ctxNames ctx) m = Some name ->
+  forall psi : Name -> nat,
+  cval1 name psi =
+  CurriedFormerInstallation.curried C M H cval0 env0 psi ctx 
+    (w psi) (u psi) ids data base (pds m) m
+ctors : list (list (ConstantVal * nat))
+outs : list (list (list NestFieldKind * Expr))
+sortss : nat -> list (list Level)
+rd : ClassRead
+initial, ms : list TargetMajor
+prop, large : bool
+slots : nat -> nat -> list RecursiveMinor.Slot
+gen_classes : genClasses g = ms
+gen_slots : genSlots g = readSlots rd
+classes_run :
+  checkBlockClasses ops env1 p (ctxParams ctx) ctors = ret (rd, initial)
+normals_run : classesNfs ops env2 p (map cv_type cvs) table initial = ret ms
+classctors_run :
+  classesCtors ops env2 p (map cv_type cvs) rd ms 0 ms = ret (genCtors g)
+alignment :
+  ConstructorDataExtraction.ListTriple
+    (ConstructorDataExtraction.ListTriple
+       (ConstructorDataExtraction.DatumMatches ops env1 ctx holes))
+    ctors outs dss
+unique :
+  NoDup (map (fun ca : ConstantVal * nat => cv_name (fst ca)) (concat ctors))
+names_unique : NoDup (ctxNames ctx)
+ctor_runs :
+  forall (m : nat) (cs : list (ConstantVal * nat)),
+  nth_error ctors m = Some cs ->
+  checkSumCtors ops env1 env1 (nth m (ctxNames ctx) NAnon) 
+    (ctxLps ctx) (ctxNumParams ctx) (length (ids m)) 
+    (ctxSort ctx) prop large (nth m cvs InductiveBlocks.defaultCV) cs =
+  ret (cs, sortss m)
+levels :
+  forall (cv : ConstantVal) (nf : nat),
+  In (cv, nf) (concat ctors) -> cv_lparams cv = ctxLps ctx
+ctor_support :
+  forall (cv : ConstantVal) (nf : nat),
+  In (cv, nf) (concat ctors) ->
+  ResolvedBlockValues.Support env1 ctx ids data (ctorParams cv)
+ctor_declared :
+  forall (cv : ConstantVal) (nf : nat),
+  In (cv, nf) (concat ctors) ->
+  DeclaredValueLevels.Support (ctxLps ctx) ctx ids data (ctorParams cv)
+ctor_values :
+  forall (m : nat) (cs : list (ConstantVal * nat)),
+  nth_error ctors m = Some cs ->
+  forall (j : nat) (cv : ConstantVal) (nf : nat),
+  nth_error cs j = Some (cv, nf) ->
+  Env_find env2 (cv_name cv) = Some (CICtor cv (ctxNumParams ctx) nf) /\
+  (forall psi : Name -> nat,
+   cval2 (cv_name cv) psi =
+   CurriedConstructorInstallation.curried C M H cval1 env1 psi ctx 
+     (w psi) (u psi) ids data base (ctorParams cv) m j)
+defeq_current :
+  forall (dep : nat) (a b : Expr),
+  opDefEq ops env1 dep a b = ret true ->
+  SourceClaims.DefEq env1 model1 phi dep a b
+types_current :
+  forall cv : ConstantVal,
+  checkConstantVal ops env1 cv = ret tt ->
+  forall rho : nat -> V,
+  WellDenoted cval1 env1 phi rho (cv_type cv) /\
+  IsTy (interp cval1 env1 phi rho (cv_type cv))
+normal :
+  forall (psi : Name -> nat) (dep : nat) (e nf : Expr),
+  opWhnf ops env1 dep e = ret nf -> SourceClaims.Red env1 model1 psi dep e nf
+framed :
+  forall m : nat,
+  m < k ->
+  forall d : FlatBlockAccessibility.CtorDatum,
+  In d (data m) ->
+  SourceFrame.Frame (hiAt ctx 0) (FlatBlockAccessibility.datumCrest d)
+arity :
+  forall (m : nat) (name : Name),
+  nth_error (ctxNames ctx) m = Some name ->
+  nestArity ctx name - length (ctxParams ctx) = length (ids m)
+annotated :
+  forall values : list V,
+  HoleMonotonicity.SpineFit cval2 env2 phi base
+    (FlatTelescopeAccessibility.readFields 0 pre) values ->
+  forall m : nat,
+  m < k ->
+  forall d : FlatBlockAccessibility.CtorDatum,
+  In d (data m) ->
+  SourceFramedReading.On env1 model1 phi
+    (MemberHoleFrames.accRel C M H cval1 env1 phi 
+       (w phi) k (u phi) ids
+       (HoleMonotonicity.consList (firstn (ctxNumParams ctx) values) base))
+    (hiAt ctx 0) (FlatBlockAccessibility.datumCrest d)
+index_props :
+  forall values : list V,
+  HoleMonotonicity.SpineFit cval2 env2 phi base
+    (FlatTelescopeAccessibility.readFields 0 pre) values ->
+  forall m : nat,
+  m < k ->
+  u phi m = 0 ->
+  TupleTowers.PropS C M
+    (TupleTowers.teleOfFields C M H cval1 env1 phi
+       (HoleMonotonicity.consList (firstn (ctxNumParams ctx) values) base)
+       (ids m))
+source_slots :
+  forall (m j : nat) (d : FlatBlockAccessibility.CtorDatum),
+  m < k ->
+  nth_error (data m) j = Some d ->
+  forall (c : nat) (cs : list (ConstantVal * nat)) 
+    (cv : ConstantVal) (nf : nat) (recorded : list NestFieldKind * Expr)
+    (x : ClassCtor),
+  nth_error ctors m = Some cs ->
+  nth_error cs j = Some (cv, nf) ->
+  majorMember (nth c ms defaultMajor) = Some m ->
+  ConstructorDataExtraction.DatumMatches ops env1 ctx holes (
+    cv, nf) recorded d ->
+  classCtorOf ops env2 p (map cv_type cvs) rd ms c (cv, nf) = ret x ->
+  Forall2 (GeneratedSlotModel.Matches ctx ids d ms)
+    (GeneratedSlotList.rows x) (slots m j)
+formerTys : list Expr
+gen_types : genFormerTys g = formerTys
+former_types : resultMapM (classFormerTy env2 cvs) ms = ret formerTys
+index_fields :
+  forall (m : nat) (cv : ConstantVal),
+  nth_error cvs m = Some cv ->
+  ids m = FormerCheckFacts.indices (ctxNumParams ctx) cv
+sized :
+  forall values : list V,
+  HoleMonotonicity.SpineFit cval2 env2 phi base
+    (FlatTelescopeAccessibility.readFields 0 pre) values ->
+  forall m : nat,
+  m < k ->
+  forall d : FlatBlockAccessibility.CtorDatum,
+  In d (data m) ->
+  FlatTelescopeAccessibility.FieldsBoundOn C M H cval1 env1 phi 
+    (w phi)
+    (MemberHoleFrames.accRel C M H cval1 env1 phi 
+       (w phi) k (u phi) ids
+       (HoleMonotonicity.consList (firstn (ctxNumParams ctx) values) base))
+    (FlatTelescopeAccessibility.readFields (hiAt ctx 0)
+       (FlatBlockAccessibility.datumInputs d))
+OccChoice : P.Meta (V -> HoleAccessibility.Occ)
+TupleExt : forall f g : nat -> V, (forall n : nat, f n = g n) -> f = g
+TreeMeta : P.Meta (Accessibility.BT V)
+env3 : Env
+model3 : EnvModel env3
+block : list ConstantInfo
+gens : list ConstantVal
+envR : Env
+out : list (ConstantVal * (TargetMajor * list Expr))
+installed :
+  forall (i : nat) (entry : ConstantVal * (TargetMajor * list Expr)),
+  nth_error out i = Some entry ->
+  Env_find env3 (cv_name (fst entry)) = Some (info i entry) /\
+  (forall psi : Name -> nat,
+   cval3 (cv_name (fst entry)) psi = value psi (InductiveBlocks.recTgtAt p i))
+pins : targetRecPins p block = ret tt
+types_run :
+  classRecTysOk ops env2 g (InductiveBlocks.blockK p)
+    (InductiveBlocks.bs_recs p)
+    (map InductiveBlocks.rs_cvR (InductiveBlocks.bs_recs p)) 
+    (readClasses rd) =
+  ret gens
+rules_run :
+  classRecsRulesOk ops env2 envR g (classRecOf (readClasses rd) gens) gens
+    (readClasses rd) =
+  ret out
+growth23 : EnvironmentGrowth.Grows env2 cval2 env3 cval3
+env2_exact :
+  env2 = InductiveBlocks.consBlockCtors (InductiveBlocks.bs_nP p) ctors env1
+scopes0 : SourceScopes.Scoped env0
+ctor_count : length ctors = k
+prefix_eq : genPrefix g = pre
+elim_eq :
+  genElim g =
+  structElimLevel (InductiveBlocks.bs_elim p) (InductiveBlocks.bs_large p)
+i : nat
+rcv : ConstantVal
+major : TargetMajor
+rhss : list Expr
+m, j : nat
+cv : ConstantVal
+nf : nat
+xs, values, is : list V
+hout : nth_error out i = Some (rcv, (major, rhss))
+hmember : majorMember major = Some m
+hm : m < k
+hctor : nth_error (majorCtors major) j = Some (cv, nf)
+hw : w phi <> 0
+hv :
+  HoleMonotonicity.SpineFit cval2 env2 phi base
+    (FlatTelescopeAccessibility.readFields 0 pre) values
+his :
+  HoleMonotonicity.SpineFit cval1 env1 phi
+    (HoleMonotonicity.consList (firstn (ctxNumParams ctx) values) base)
+    (ids m) is
+hmem :
+  IndexedConstructors.injection C M (w phi) j xs
+  ∈ˢ P.app C M
+       (FrozenBlockRecursor.carrier C M H cval1 env1 phi ctx 
+          (w phi) (u phi) ids data base values m)
+       (TupleTowers.tupW C M (u phi m) is)
+hcc :
+  classesCtors ops env2 p (map cv_type cvs) rd (genClasses g) 0
+    (genClasses g) =
+  ret (genCtors g)
+c : nat
+rc : InductiveBlocks.RecShape
+incoming : ConstantVal
+x : ClassCtor
+rhs : Expr
+rule : RecRule
+hrc : nth_error (InductiveBlocks.bs_recs p) i = Some rc
+hcl : nth_error (readClasses rd) i = Some c
+htype :
+  classRecTyOk ops env2 g (InductiveBlocks.blockK p) rc incoming c = ret rcv
+hmajor : major = nth c (genClasses g) defaultMajor
+htarget : InductiveBlocks.recTgtAt p i = m
+hlevels : cv_lparams rcv = ks
+hxpos : nth_error (nth c (genCtors g) []) j = Some x
+hclass : classCtorOf ops env2 p (map cv_type cvs) rd ms c (cv, nf) = ret x
+hrhs : nth_error rhss j = Some rhs
+hgen :
+  classGenRule g (classRecOf (readClasses rd) gens) (map LParam ks) c x =
+  Some rhs
+hchecked :
+  BlockRecursorFacts.RuleChecked ops env2 envR rcv
+    (genNumParams g + length (genSlots g) + ctorNumFields x) rhs
+hrule :
+  nth_error
+    (tgtStoredRules (Env_find env2) rcv (InductiveBlocks.rulePrefixAt p i)
+       major rhss)
+    j =
+  Some rule
+hrname : rr_ctor rule = cv_name cv
+hrnf : rr_nfields rule = nf
+hrnp : rr_ctorParams rule = majorNumParams major
+hrrhs : rr_rhs rule = rhs
+hfire : rr_fire rule = FirePlain
+hown : majorMember (nth c ms defaultMajor) = Some m
+hcb : c < length ms
+hcsrc : majorCtors (nth c ms defaultMajor) = nth m ctors []
+hcs : nth_error ctors m = Some (nth m ctors [])
+hcv : nth_error (nth m ctors []) j = Some (cv, nf)
+os : list (list NestFieldKind * Expr)
+ds : list FlatBlockAccessibility.CtorDatum
+hos : nth_error outs m = Some os
+hds : nth_error dss m = Some ds
+htriple :
+  ConstructorDataExtraction.ListTriple
+    (ConstructorDataExtraction.DatumMatches ops env1 ctx holes)
+    (nth m ctors []) os ds
+recorded : list NestFieldKind * Expr
+d : FlatBlockAccessibility.CtorDatum
+hrecorded : nth_error os j = Some recorded
+hd : nth_error ds j = Some d
+hdatum :
+  ConstructorDataExtraction.DatumMatches ops env1 ctx holes (
+    cv, nf) recorded d
+hdatumpos : nth_error (data m) j = Some d
+hall : In (cv, nf) (concat ctors)
+sorts : list Level
+hsorts : nth_error (sortss m) j = Some sorts
+hctorcheck :
+  checkSumCtor ops env1 env1 (nth m (ctxNames ctx) NAnon) 
+    (ctxLps ctx) (ctxNumParams ctx) (length (ids m)) 
+    (ctxSort ctx) prop large cv nf (nth m cvs InductiveBlocks.defaultCV) =
+  ret (cv, sorts)
+hfind :
+  InductiveBlocks.findNameIdx (ctxNames ctx) (nth m (ctxNames ctx) NAnon) =
+  Some m
+hlevelsCtor : cv_lparams cv = ctxLps ctx
+hi :
+  TupleTowers.tupW C M (u phi m) is
+  ∈ˢ MemberHoleFrames.indices C M H cval1 env1 phi 
+       (u phi) ids
+       (HoleMonotonicity.consList (firstn (ctxNumParams ctx) values) base) m
+hdec :
+  ConstructorDecoding.Dec C M H cval1 env1 phi (w phi) k 
+    (u phi)
+    (MemberHoleFrames.indices C M H cval1 env1 phi 
+       (u phi) ids
+       (HoleMonotonicity.consList (firstn (ctxNumParams ctx) values) base))
+    (MemberHoleFrames.frame C M H cval1 env1 phi k 
+       (u phi) ids
+       (HoleMonotonicity.consList (firstn (ctxNumParams ctx) values) base))
+    (FlatBlockAccessibility.fields ctx data)
+    (FlatBlockAccessibility.results ctx data)
+    (UnionRecursion.tagged C M m (TupleTowers.tupW C M (u phi m) is)
+       (IndexedConstructors.injection C M (w phi) j xs))
+    (m, (j, xs))
+hj : j < length (FlatBlockAccessibility.fields ctx data m)
+hfields :
+  HoleMonotonicity.SpineFit cval1 env1 phi
+    (MemberHoleFrames.frame C M H cval1 env1 phi k 
+       (u phi) ids
+       (HoleMonotonicity.consList (firstn (ctxNumParams ctx) values) base)
+       (IndexedConstructors.carrier C M H cval1 env1 phi 
+          (w phi) k (u phi)
+          (MemberHoleFrames.indices C M H cval1 env1 phi 
+             (u phi) ids
+             (HoleMonotonicity.consList (firstn (ctxNumParams ctx) values)
+                base))
+          (MemberHoleFrames.frame C M H cval1 env1 phi k 
+             (u phi) ids
+             (HoleMonotonicity.consList (firstn (ctxNumParams ctx) values)
+                base))
+          (FlatBlockAccessibility.fields ctx data)
+          (FlatBlockAccessibility.results ctx data)))
+    (FlatBlockAccessibility.normalFields ctx d) xs
+hidx :
+  IndexedConstructors.indexValue C M H cval1 env1 phi
+    (Level_eval phi (isorts m))
+    (HoleMonotonicity.consList xs
+       (MemberHoleFrames.frame C M H cval1 env1 phi k 
+          (u phi) ids
+          (HoleMonotonicity.consList (firstn (ctxNumParams ctx) values) base)
+          (IndexedConstructors.carrier C M H cval1 env1 phi 
+             (w phi) k (u phi)
+             (MemberHoleFrames.indices C M H cval1 env1 phi 
+                (u phi) ids
+                (HoleMonotonicity.consList (firstn (ctxNumParams ctx) values)
+                   base))
+             (MemberHoleFrames.frame C M H cval1 env1 phi k 
+                (u phi) ids
+                (HoleMonotonicity.consList (firstn (ctxNumParams ctx) values)
+                   base))
+             (FlatBlockAccessibility.fields ctx data)
+             (FlatBlockAccessibility.results ctx data))))
+    (nth j (FlatBlockAccessibility.results ctx data m) []) =
+  TupleTowers.tupW C M (Level_eval phi (isorts m)) is
+hfs :
+  nth_error (FlatBlockAccessibility.fields ctx data m) j =
+  Some (FlatBlockAccessibility.normalFields ctx d)
+hprefix : ConstructorU4Slots.FieldsScoped 0 pre
+happs :
+  FormerReplacementReading.FormerApplications cval1 env1 phi 
+    (ctxNames ctx) (map LParam (ctxLps ctx)) (ctxParams ctx) holes
+    (hiAt ctx 0)
+    (MemberHoleFrames.frame C M H cval1 env1 phi k 
+       (u phi) ids
+       (HoleMonotonicity.consList (firstn (ctxNumParams ctx) values) base)
+       (FrozenBlockRecursor.carrier C M H cval1 env1 phi ctx 
+          (w phi) (u phi) ids data base values))
+hentry : In (FlatRecordedData.record ctx (cv, nf) d) table
+hsubset :
+  forall e : NestCtorNf,
+  In e (majorNfs (nth c ms defaultMajor)) -> In e table
+htableunique : NoDup (map nfCtor table)
+hvx : ctorVal x = fst (cv, nf)
+hnx : ctorNumFields x = snd (cv, nf)
+hwalk : ctorWalked x = nfType (FlatRecordedData.record ctx (cv, nf) d)
+hresolved : GeneratedMinorResolution.Resolves env1 (ctorWalked x)
+hmatches :
+  Forall2 (GeneratedSlotModel.Matches ctx ids d (genClasses g))
+    (GeneratedSlotList.rows x) (slots m j)
+recname : Name
+hrec : classRecOf (readClasses rd) gens c = Some recname
+hgrowth : EnvironmentGrowth.Grows env1 cval1 env3 cval3
+hownG : Forall (ClassOwnMetadata.Own p ctors (ctxParams ctx)) (genClasses g)
+hclassG :
+  classCtorOf ops env2 p (map cv_type cvs) rd (genClasses g) c (cv, nf) =
+  ret x
+hmemberG : majorMember (nth c (genClasses g) defaultMajor) = Some m
+hcoverageG : ClassMajorFacts.Coverage k (genClasses g)
+hrhsvalue :
+  SpineModel.apps (interp cval3 env3 phi base rhs) (values ++ xs) =
+  RecursiveMinor.step C M H cval1 env1 phi ctx (w phi) 
+    (u phi) ids
+    (HoleMonotonicity.consList (firstn (ctxNumParams ctx) values) base) data
+    slots
+    (FrozenBlockRecursor.minors C M (BlockPrefixPositions.minorPos g ctors)
+       values)
+    (m, (j, xs))
+    (P.graph C
+       (FrozenBlockRecursor.recursor C M H cval1 env1 phi ctx 
+          (w phi) (u phi) ids data base (Level_eval phi (genElim g))
+          (BlockPrefixPositions.motivePos g)
+          (BlockPrefixPositions.minorPos g ctors) slots values)
+       (RecursiveHypothesis.pred C M H cval1 env1 phi ctx 
+          (w phi) (u phi) ids
+          (HoleMonotonicity.consList (firstn (ctxNumParams ctx) values) base)
+          data (m, (j, xs))))
+hrecvalue :
+  interp cval3 env3 phi base (EConst (cv_name rcv) (map LParam ks)) =
+  SourceInstalledRecursorEntry.value C M H env1 env2 model1 model2 ctx g pre
+    isorts ids dss base ctors slots phi m
+The term "annotated" has type
+ "forall values : list V,
+  HoleMonotonicity.SpineFit cval2 env2 phi base
+    (FlatTelescopeAccessibility.readFields 0 pre) values ->
+  forall m : nat,
+  m < k ->
+  forall d : FlatBlockAccessibility.CtorDatum,
+  In d (nth m dss []) ->
+  SourceFramedReading.On env1 model1 phi
+    (MemberHoleFrames.accRel C M H cval1 env1 phi 
+       (w phi) k (u phi) ids
+       (HoleMonotonicity.consList (firstn (ctxNumParams ctx) values) base))
+    (hiAt ctx 0) (FlatBlockAccessibility.datumCrest d)"
+while it is expected to have type
+ "forall (m j : nat) (d : FlatBlockAccessibility.CtorDatum),
+  m < k ->
+  nth_error (nth m dss []) j = Some d ->
+  Forall (RecursiveMinor.SlotOk ctx ids d) (slots m j)"
+(cannot unify "nat" and "list V").
+
+EXIT 1 seconds=5.92 peakKiB=2214364
+BUILD SourceBasisRecursorEvidence
+Closed under the global context
+EXIT 0 seconds=0.62 peakKiB=485904
+BUILD SourceConstructorResidual
+File "./SourceConstructorResidual.v", line 35, characters 76-87:
+Error:
+In environment
+k : Name
+ks : list Name
+ih :
+  forall us : list Level,
+  NoDup ks ->
+  length us = length ks -> map (U.subst ks us) (map LParam ks) = us
+u : Level
+us : list Level
+hu : NoDup (k :: ks)
+hl : length (u :: us) = length (k :: ks)
+hk : ~ In k ks
+hks : NoDup ks
+n : Name
+hn : In n ks
+he : Name_eqb k n = false
+Unable to unify "U.substGo ks us n" with "U.substGo (k :: ks) (u :: us) n".
+
+EXIT 1 seconds=0.31 peakKiB=448628
+BUILD SourceConstructorResidual
+File "./SourceConstructorResidual.v", line 40, characters 57-66:
+Error: The reference bvarBound was not found in the current environment.
+
+EXIT 1 seconds=0.33 peakKiB=448728
+BUILD SourceConstructorResidual
+Closed under the global context
+EXIT 0 seconds=0.44 peakKiB=471204
+BUILD SourceTemporaryData
+EXIT -9 seconds=0.37 peakKiB=572232
+BUILD SourceAcceptedInstalledRule
+Closed under the global context
+EXIT 0 seconds=6.06 peakKiB=2274656
+BUILD SourceTemporaryData
+EXIT -9 seconds=1.34 peakKiB=1088632
+BUILD SourceTemporaryData
+File "./SourceTemporaryData.v", line 16, characters 44-67:
+Error: Cannot infer the implicit parameter V of EnvironmentGrowth.Grows whose
+type is "Type" in environment:
+V : Type
+ST : SetTheory V
+env : Env
+
+EXIT 1 seconds=4.79 peakKiB=1933472
+BUILD ValueSpineComparison
+File "./ValueSpineComparison.v", line 16, characters 40-42:
+Error:
+In environment
+V : Type
+ST : SetTheory V
+f, a : V
+xs : list V
+hs : SpineModel.Slots f (a :: xs)
+hn : SpineModel.apps f (a :: xs) <> pt
+A : V
+B : V -> V
+hf : f ∈ˢ piR true A B
+ha : a ∈ˢ A
+hp : true = true -> isPropFibres A B
+hA : true = false -> IsTy A
+hxs : SpineModel.Slots (app f a) xs
+The term "hn" has type "SpineModel.apps f (a :: xs) <> pt"
+while it is expected to have type "list ?V".
+
+EXIT 1 seconds=0.15 peakKiB=211280
+BUILD ValueSpineComparison
+Closed under the global context
+EXIT 0 seconds=0.20 peakKiB=354896
+BUILD SourceActiveEta
+Closed under the global context
+EXIT 0 seconds=0.54 peakKiB=483272
+BUILD NullaryConstructorValues
+Closed under the global context
+EXIT 0 seconds=0.44 peakKiB=472360
+BUILD NullaryValueEta
+Closed under the global context
+EXIT 0 seconds=0.42 peakKiB=473228
+BUILD StoredEtaLinks
+File "./StoredEtaLinks.v", line 35, characters 53-63:
+Error: No such assumption.
+
+EXIT 1 seconds=0.26 peakKiB=422184
+BUILD StoredEtaLinks
+File "./StoredEtaLinks.v", line 35, characters 68-79:
+Error:
+In environment
+find : Name -> option ConstantInfo
+cv : ConstantVal
+rp : nat
+major : TargetMajor
+rhss : list Expr
+rule : RecRule
+hr : In rule (tgtStoredRules find cv rp major rhss)
+ctor : ConstantVal
+np, nf : nat
+hc : find (rr_ctor rule) = Some (CICtor ctor np nf)
+name : Name
+us : list Level
+hh : getAppFn (piResult (cv_type ctor)) = EConst name us
+former : ConstantVal
+caps : IndCaps
+hf : find name = Some (CIInd former caps)
+he : caps_eta caps = true
+hn : caps_etaCtor caps = rr_ctor rule
+hl : list_Name_eqb (cv_lparams ctor) (cv_lparams former) = true
+Unable to unify "EConst name us" with
+ "getAppFn (IotaExecution.piResult (cv_type ctor))".
+
+EXIT 1 seconds=0.23 peakKiB=381156
+BUILD StoredEtaLinks
+File "./StoredEtaLinks.v", line 12, characters 70-95:
+Error: The reference InductiveBlocks.piBinders was not found in the current
+environment.
+
+EXIT 1 seconds=0.17 peakKiB=239252
+BUILD StoredEtaLinks
+Closed under the global context
+EXIT 0 seconds=0.29 peakKiB=417956
+BUILD SourceActiveKnot
+EXIT -9 seconds=0.24 peakKiB=268600
+BUILD SourceTemporaryData
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=4.88 peakKiB=1973676
+BUILD GeneralTemporaryResolution
+File "./GeneralTemporaryResolution.v", line 15, characters 10-36:
+Error: The reference InductiveBlocks.BlockShape was not found in the current
+environment.
+
+EXIT 1 seconds=4.75 peakKiB=1943032
+BUILD GeneralTemporaryResolution
+Closed under the global context
+EXIT 0 seconds=4.87 peakKiB=1998500
+BUILD GeneralTemporaryKnot
+Closed under the global context
+EXIT 0 seconds=7.45 peakKiB=2682648
+BUILD GeneralConstructorStage
+EXIT -9 seconds=12.42 peakKiB=4236272
+BUILD ConstructorFieldValue
+File "./ConstructorFieldValue.v", line 30, characters 77-85:
+Error:
+In environment
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+i : nat
+Unable to unify "field ?i pt = pt" with "field i (P.pt C M) = P.pt C M".
+
+EXIT 1 seconds=4.59 peakKiB=1873760
+BUILD ConstructorFieldValue
+File "./ConstructorFieldValue.v", line 42, characters 40-41:
+Error: Cannot infer this placeholder of type "V" in
+environment:
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+w, j : nat
+xs : list V
+i : nat
+hi : i < length xs
+hn : field (S i) (IndexedConstructors.injection C M (S w) j xs) <> pt
+
+EXIT 1 seconds=4.51 peakKiB=1879016
+BUILD ConstructorFieldValue
+File "./ConstructorFieldValue.v", line 55, characters 20-39:
+Error: Found no subterm matching
+"SpineModel.apps
+   (CurriedConstructorInstallation.curried C M H cval env phi ctx w u ids
+      data base pds m j)
+   (ps ++ xs)"
+in the current goal.
+
+EXIT 1 seconds=4.65 peakKiB=2507120
+BUILD ConstructorFieldValue
+File "./ConstructorFieldValue.v", line 81, characters 12-25:
+Warning: Notation firstn_length is deprecated since 8.20.
+Use length_firstn instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./ConstructorFieldValue.v", line 81, characters 12-25:
+Warning: Notation firstn_length is deprecated since 8.20.
+Use length_firstn instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./ConstructorFieldValue.v", line 81, characters 12-25:
+Warning: Notation firstn_length is deprecated since 8.20.
+Use length_firstn instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./ConstructorFieldValue.v", line 82, characters 12-24:
+Warning: Notation skipn_length is deprecated since 8.20.
+Use length_skipn instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./ConstructorFieldValue.v", line 82, characters 12-24:
+Warning: Notation skipn_length is deprecated since 8.20.
+Use length_skipn instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./ConstructorFieldValue.v", line 82, characters 12-24:
+Warning: Notation skipn_length is deprecated since 8.20.
+Use length_skipn instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./ConstructorFieldValue.v", line 83, characters 12-24:
+Warning: Notation skipn_length is deprecated since 8.20.
+Use length_skipn instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./ConstructorFieldValue.v", line 83, characters 12-24:
+Warning: Notation skipn_length is deprecated since 8.20.
+Use length_skipn instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./ConstructorFieldValue.v", line 83, characters 12-24:
+Warning: Notation skipn_length is deprecated since 8.20.
+Use length_skipn instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=5.09 peakKiB=2573428
+BUILD CertifiedTelescopeFields
+File "./CertifiedTelescopeFields.v", line 29, characters 38-42:
+Error: The variable push was not found in the current environment.
+
+EXIT 1 seconds=0.67 peakKiB=425860
+BUILD CertifiedTelescopeFields
+Closed under the global context
+EXIT 0 seconds=0.78 peakKiB=436732
+BUILD SourceActiveKnot
+Closed under the global context
+EXIT 0 seconds=5.26 peakKiB=2614620
+BUILD NewNullaryEtaMetadata
+Closed under the global context
+EXIT 0 seconds=4.11 peakKiB=1650820
+BUILD ConstructorActiveEta
+File "./ConstructorActiveEta.v", line 58, characters 12-23:
+Error: The reference Nat.add_0_r was not found in the current environment.
+
+EXIT 1 seconds=5.06 peakKiB=2623184
+BUILD ConstructorActiveEta
+Closed under the global context
+EXIT 0 seconds=5.06 peakKiB=2671320
+BUILD GeneralConstructorKnot
+File "./GeneralConstructorKnot.v", line 85, characters 11-26:
+Error: The reference SourceEtaValues was not found in the current
+environment.
+
+EXIT 1 seconds=7.51 peakKiB=3626488
+BUILD KFieldShape
+Closed under the global context
+EXIT 0 seconds=1.34 peakKiB=706672
+BUILD AcceptedKDecoder
+File "./AcceptedKDecoder.v", line 37, characters 27-53:
+Error: The reference InductiveBlocks.BlockShape was not found in the current
+environment.
+
+EXIT 1 seconds=1.19 peakKiB=774768
+BUILD AcceptedKDecoder
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=1.66 peakKiB=852864
+BUILD SourceResidualType
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=0.32 peakKiB=439072
+BUILD SourceCaseThreeCerts
+Closed under the global context
+EXIT 0 seconds=0.38 peakKiB=445668
+BUILD FittedParameterEquality
+File "./FittedParameterEquality.v", line 46, characters 33-42:
+Error: The reference bvarBound was not found in the current environment.
+
+EXIT 1 seconds=0.69 peakKiB=601684
+BUILD FittedParameterEquality
+File "./FittedParameterEquality.v", line 46, characters 33-42:
+Error: The reference bvarBound was not found in the current environment.
+
+EXIT 1 seconds=0.67 peakKiB=601464
+BUILD FittedParameterEquality
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=0.85 peakKiB=632904
+BUILD CheckedRuleK
+Closed under the global context
+EXIT 0 seconds=0.26 peakKiB=431568
+BUILD FrozenTelescopeFit
+Closed under the global context
+EXIT 0 seconds=0.37 peakKiB=444932
+BUILD FrozenCaseThreeCerts
+Closed under the global context
+EXIT 0 seconds=0.37 peakKiB=447976
+BUILD SourceCaseThreeIndex
+Closed under the global context
+EXIT 0 seconds=0.41 peakKiB=469572
+BUILD BareRecursorEvidence
+File "./BareRecursorEvidence.v", line 40, characters 20-25:
+Error: Unable to find an instance for the variable cval.
+
+EXIT 1 seconds=0.27 peakKiB=426596
+BUILD BareRecursorEvidence
+Closed under the global context
+EXIT 0 seconds=0.31 peakKiB=413036
+BUILD RetagPrefixGrowth
+File "./RetagPrefixGrowth.v", line 20, characters 2-25:
+Error: Cannot infer the implicit parameter V of EnvironmentGrowth.Grows whose
+type is "Type" in environment:
+V : Type
+ST : SetTheory V
+env : Env
+
+EXIT 1 seconds=0.21 peakKiB=224156
+BUILD RetagPrefixGrowth
+File "./RetagPrefixGrowth.v", line 35, characters 92-95:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds=0.21 peakKiB=290056
+BUILD RetagPrefixGrowth
+File "./RetagPrefixGrowth.v", line 35, characters 103-106:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds=0.21 peakKiB=362828
+BUILD RetagPrefixGrowth
+RETAGSIZE
+1 goal
+  
+  V : Type
+  ST : SetTheory V
+  env0 : Env
+  cval0 : Name -> (Name -> nat) -> V
+  env : Env
+  cval : Name -> (Name -> nat) -> V
+  ci : ConstantInfo
+  value : (Name -> nat) -> V
+  hg : EnvironmentGrowth.Grows env0 cval0 env cval
+  H : Env_find env (ci_name ci) = None
+  IHhg :
+    forall xs ys : list ConstantInfo,
+    env_consts env = xs ++ env_consts env0 ->
+    env_tables env = env_tables env0 ->
+    map ci_name xs = map ci_name ys ->
+    EnvironmentGrowth.Grows env0 cval0
+      {|
+        env_consts := ys ++ env_consts env0; env_tables := env_tables env0
+      |} cval
+  ys : list ConstantInfo
+  hc : ci :: env_consts env = [] ++ env_consts env0
+  ht :
+    env_tables
+      {| env_consts := ci :: env_consts env; env_tables := env_tables env |} =
+    env_tables env0
+  hn : map ci_name [] = map ci_name ys
+  hlen : length (env_consts env0) <= length (env_consts env)
+  hsize : S (length (env_consts env)) = length ([] ++ env_consts env0)
+  ============================
+  EnvironmentGrowth.Grows env0 cval0
+    {| env_consts := ys ++ env_consts env0; env_tables := env_tables env0 |}
+    (extend_cval cval (ci_name ci) value)
+File "./RetagPrefixGrowth.v", line 35, characters 138-139:
+Error: This proof is focused, but cannot be unfocused this way
+
+EXIT 1 seconds=0.21 peakKiB=310152
+BUILD RetagPrefixGrowth
+File "./RetagPrefixGrowth.v", line 41, characters 10-38:
+Error:
+In environment
+V : Type
+ST : SetTheory V
+env0 : Env
+cval0 : Name -> (Name -> nat) -> V
+env : Env
+cval : Name -> (Name -> nat) -> V
+ci : ConstantInfo
+value : (Name -> nat) -> V
+hg : EnvironmentGrowth.Grows env0 cval0 env cval
+H : Env_find env (ci_name ci) = None
+IHhg :
+  forall xs ys : list ConstantInfo,
+  env_consts env = xs ++ env_consts env0 ->
+  env_tables env = env_tables env0 ->
+  map ci_name xs = map ci_name ys ->
+  EnvironmentGrowth.Grows env0 cval0
+    {| env_consts := ys ++ env_consts env0; env_tables := env_tables env0 |}
+    cval
+xs : list ConstantInfo
+y : ConstantInfo
+ys : list ConstantInfo
+htail : env_consts env = xs ++ env_consts env0
+ht :
+  env_tables
+    {| env_consts := ci :: env_consts env; env_tables := env_tables env |} =
+  env_tables env0
+hname : ci_name ci = ci_name y
+hnames : map ci_name xs = map ci_name ys
+hlen : length (env_consts env0) <= length (env_consts env)
+hprev :
+  EnvironmentGrowth.Grows env0 cval0
+    {| env_consts := ys ++ env_consts env0; env_tables := env_tables env0 |}
+    cval
+Unable to unify
+ "EnvironmentGrowth.Grows ?env0 ?cval0
+    {| env_consts := ?ci :: env_consts ?env; env_tables := env_tables ?env |}
+    (extend_cval ?cval (ci_name ?ci) ?value)"
+with
+ "EnvironmentGrowth.Grows env0 cval0
+    {|
+      env_consts := y :: ys ++ env_consts env0; env_tables := env_tables env0
+    |} (extend_cval cval (ci_name y) value)".
+
+EXIT 1 seconds=0.21 peakKiB=314032
+BUILD RetagPrefixGrowth
+Closed under the global context
+EXIT 0 seconds=0.37 peakKiB=437308
+BUILD BareRecursorGrowth
+File "./BareRecursorGrowth.v", line 19, characters 47-48:
+Error: Cannot infer this placeholder of type "Env" in
+environment:
+cv : ConstantVal
+m : TargetMajor
+rhs : list Expr
+rest : list (ConstantVal * (TargetMajor * list Expr))
+ih :
+  forall (find : Name -> option ConstantInfo)
+    (p : BlockRecursors.B.BlockShape) (i : nat) (env : Env),
+  exists xs : list ConstantInfo,
+    env_consts (consBlockRecsT find p i rest env) = xs ++ env_consts env /\
+    env_tables (consBlockRecsT find p i rest env) = env_tables env
+find : Name -> option ConstantInfo
+p : BlockRecursors.B.BlockShape
+i : nat
+env : Env
+
+EXIT 1 seconds=0.21 peakKiB=299020
+BUILD BareRecursorGrowth
+File "./BareRecursorGrowth.v", line 45, characters 81-82:
+Error: Cannot infer this placeholder of type
+"GeneratedRecursorCheck.B.BlockShape" in
+environment:
+V : Type
+ST : SetTheory V
+ops : CheckerOps
+env, envR : Env
+g : ClassGen
+recOf : nat -> option Name
+cvs : list ConstantVal
+classes : list nat
+out : list (ConstantVal * (TargetMajor * list Expr))
+p : BlockRecursors.B.BlockShape
+hr : classRecsRulesOk ops env envR g recOf cvs classes = ret out
+cval, nextval : Name -> (Name -> nat) -> V
+hg :
+  EnvironmentGrowth.Grows env cval
+    (consBlockRecsT (Env_find env) p 0 out env) nextval
+xs : list ConstantInfo
+hc :
+  env_consts (consBlockRecsT (Env_find env) p 0 out env) =
+  xs ++ env_consts env
+ht : env_tables (consBlockRecsT (Env_find env) p 0 out env) = env_tables env
+ys : list ConstantInfo
+hy :
+  env_consts (classFeR p (genClasses g) cvs classes env) =
+  ys ++ env_consts env
+
+EXIT 1 seconds=0.26 peakKiB=406324
+BUILD BareRecursorGrowth
+Closed under the global context
+EXIT 0 seconds=0.47 peakKiB=446012
+BUILD BareRecursorCapabilities
+EXIT -9 seconds=0.52 peakKiB=697724
+BUILD StoredLfpDatum
+EXIT -9 seconds=0.26 peakKiB=366056
+BUILD StoredLfpDatum
+EXIT 0 seconds=0.36 peakKiB=424036
+BUILD StoredLfpAccess
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=0.52 peakKiB=439912
+BUILD StoredContainerCoverage
+File "./StoredContainerCoverage.v", line 48, characters 93-95:
+Error:
+In environment
+ctx : NestCtx
+c : Name
+np : nat
+entries : list (ConstantVal * nat)
+val : ConstantVal
+caps : IndCaps
+hf : ctxFind ctx c = Some (CIInd val caps)
+hr :
+  match
+    filterMap (fun n : Name => optionBind (ctxFind ctx n) (nestCtorEntry c))
+      (caps_ctors caps)
+  with
+  | [] => Some (caps_nparams caps, [])
+  | (_, (np, _)) :: _ =>
+      Some
+        (np,
+         map (fun c : ConstantVal * (nat * nat) => (fst c, snd (snd c)))
+           (filterMap
+              (fun n0 : Name => optionBind (ctxFind ctx n0) (nestCtorEntry c))
+              (caps_ctors caps)))
+  end = Some (np, entries)
+The term "hf" has type "ctxFind ctx c = Some (CIInd val caps)"
+while it is expected to have type
+ "Some (CIInd val caps) = Some (CIInd val caps)".
+
+EXIT 1 seconds=0.32 peakKiB=381244
+BUILD StoredContainerCoverage
+Closed under the global context
+EXIT 0 seconds=0.31 peakKiB=424612
+BUILD StoredLfpTransport
+Closed under the global context
+EXIT 0 seconds=0.42 peakKiB=439032
+BUILD BareRecursorCapabilities
+EXIT -9 seconds=0.73 peakKiB=726140
+BUILD BareRecursorCapabilities
+File "./BareRecursorCapabilities.v", line 79, characters 31-37:
+Error:
+In environment
+ops : CheckerOps
+env : Env
+p : GeneratedRecursorCheck.B.BlockShape
+g : ClassGen
+k : nat
+rcs : list GeneratedRecursorCheck.B.RecShape
+incoming : list ConstantVal
+classes : list nat
+gens : list ConstantVal
+ms : list TargetMajor
+hr : classRecTysOk ops env g k rcs incoming classes = ret gens
+hs : SourceScopes.Scoped env
+hl : length gens = length rcs
+hi : length rcs <= length incoming
+hc : length rcs <= length classes
+hgen : Forall (BlockRecursorFacts.ConstantChecked ops env) gens
+Unable to unify
+ "Forall (fun ca : ConstantVal * nat => ?P (fst ca))
+    (map
+       (fun q : ConstantVal * nat =>
+        (fst q, majorNumIndices (nth (snd q) ?ms defaultMajor)))
+       (combine ?cvs ?classes))"
+with
+ "Forall
+    (fun ca : ConstantVal * nat =>
+     Name_mem (cv_name (fst ca)) reservedBasisNames = false)
+    (map
+       (fun q : ConstantVal * nat =>
+        (fst q, majorNumIndices (nth (snd q) ms defaultMajor)))
+       (combine gens classes))".
+
+EXIT 1 seconds=0.31 peakKiB=183612
+BUILD BareRecursorCapabilities
+Closed under the global context
+EXIT 0 seconds=0.52 peakKiB=213836
+BUILD BareRecursorData
+File "./BareRecursorData.v", line 54, characters 58-78:
+Error: Found no subterm matching "Env_findProj next ?M1511 ?M1512" in hs.
+
+EXIT 1 seconds=0.31 peakKiB=220456
+BUILD BareRecursorData
+Closed under the global context
+EXIT 0 seconds=0.37 peakKiB=238956
+BUILD BareRecursorKnot
+EXIT -9 seconds=1.00 peakKiB=789580
+BUILD StoredContainerGrowth
+Closed under the global context
+EXIT 0 seconds=0.26 peakKiB=184592
+BUILD SourceIndexArgumentEquality
+File "./SourceIndexArgumentEquality.v", line 34, characters 4-86:
+Error:
+In environment
+V : Type
+ST : SetTheory V
+next : Env
+model : EnvModel next
+phi : Name -> nat
+ops : CheckerOps
+d : nat
+gamma : list Expr
+rho : nat -> V
+equal :
+  forall a b : Expr,
+  opDefEq ops next d a b = ret true ->
+  SourceClaims.DefEq next model phi d a b
+mi, rp, np : nat
+T : Expr
+args : list Expr
+residual : Expr
+hr : IotaExecution.piResidual T args = Some residual
+hi, hj : length nil = mi - rp
+hc : IotaExecution.iotaIndexOk ops next d mi rp np T args nil = ret true
+hs : Sat cval next phi gamma rho
+hres : Ready residual
+hidx : Forall Ready nil
+oldval : Name -> (Name -> nat) -> V
+old : Env
+psi : Name -> nat
+base : nat -> V
+telescope : Expr
+left, right : V
+hw : WellDenoted oldval old psi base telescope
+hl :
+  SpineModel.TeleFit oldval old psi base telescope
+    (map (fun e : Expr => interp cval next phi rho (readAt d e)) nil) left
+ht :
+  SpineModel.TeleFit oldval old psi base telescope
+    (map (fun e : Expr => interp cval next phi rho (readAt d e)) nil) right
+Unable to unify "Forall2 ?R (?x :: ?l) (?y :: ?l')" with
+ "Forall2 (SourceClaims.DefEq next model phi d) nil nil".
+
+EXIT 1 seconds=0.68 peakKiB=411452
+BUILD SourceIndexArgumentEquality
+Closed under the global context
+EXIT 0 seconds=0.84 peakKiB=464368
+BUILD HoleCoordinateSupport
+File "./HoleCoordinateSupport.v", line 42, characters 8-14:
+Error: fields already exists.
+
+EXIT 1 seconds=0.52 peakKiB=233600
+BUILD HoleCoordinateSupport
+Closed under the global context
+EXIT 0 seconds=0.88 peakKiB=258248
+BUILD SatisfiedSpine
+Closed under the global context
+EXIT 0 seconds=0.26 peakKiB=172992
+BUILD SourceCoordinateSupport
+Closed under the global context
+EXIT 0 seconds=2.10 peakKiB=484108
+BUILD FittedContext
+Closed under the global context
+EXIT 0 seconds=0.46 peakKiB=197800

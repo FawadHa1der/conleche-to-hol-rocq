@@ -1,0 +1,2901 @@
+BUILD SourceFoundation
+File "./SourceFoundation.v", line 22, characters 29-43:
+Error: The reference EnvModel_empty was not found in the current environment.
+
+EXIT 1 seconds 4.7 peakKiB 2001328
+BUILD SourceFoundation
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 6.05 peakKiB 2083124
+BUILD SourceInstalledBasisGrowth
+File "./SourceInstalledBasisGrowth.v", line 19, characters 2-13:
+Error: Abstracting over the terms "e" and "he" leads to a term
+fun (e0 : Env) (he0 : out = e0) =>
+EnvironmentGrowth.Grows env (em_cval model) out
+  (em_cval
+     (projT1
+        (eq_rect_r
+           (fun out0 : Env =>
+            SourceInstalledBasis.BS.check env kind = ret out0 ->
+            {outModel : EnvModel out0 &
+            SourceInstalledBasis.I.Holds C M H out0 outModel})
+           (fun _ : SourceInstalledBasis.BS.check env kind = ret e0 =>
+            existT
+              (fun outModel : EnvModel e0 =>
+               SourceInstalledBasis.I.Holds C M H e0 outModel)
+              (SourceInstalledBasis.BS.installedModel C M H env model kind hp
+                 hf)
+              {|
+                SourceInstalledBasis.I.whole :=
+                  SourceInstalledBasis.BP.whole env kind
+                    (SourceInstalledBasis.I.whole C M H env model old) hf;
+                SourceInstalledBasis.I.dependency :=
+                  SourceInstalledBasis.BP.basis_dependency env kind
+                    (SourceInstalledBasis.I.whole C M H env model old) hp hf
+                    (SourceInstalledBasis.I.dependency C M H env model old);
+                SourceInstalledBasis.I.agreement :=
+                  fun (c : Name) (ci : ConstantInfo)
+                    (hfind : Env_find e0 c = Some ci)
+                    (hbase : Env_find SourceInstalledBasis.P0.BE.env c =
+                             Some ci)
+                    (phi : Name -> nat) =>
+                  match
+                    SourceInstalledBasis.BP.installed_inv
+                      (SourceInstalledBasis.BS.declarations kind) env c ci
+                      hfind
+                  with
+                  | or_introl H0 =>
+                      match Env_find_In e0 c hfind with
+                      | conj _ H2 =>
+                          eq_ind (ci_name ci)
+                            (fun c0 : Name =>
+                             Env_find e0 c0 = Some ci ->
+                             Env_find SourceInstalledBasis.P0.BE.env c0 =
+                             Some ci ->
+                             em_cval
+                               (SourceInstalledBasis.BS.installedModel C M H
+                                  env model kind hp hf)
+                               c0 phi =
+                             em_cval (SourceInstalledBasis.P0.BE.model C M H)
+                               c0 phi)
+                            (fun (_ : Env_find e0 (ci_name ci) = Some ci)
+                               (_ : Env_find SourceInstalledBasis.P0.BE.env
+                                      (ci_name ci) =
+                                    Some ci) =>
+                             SourceInstalledBasis.BF.installed_value C M H
+                               env model kind hp hf ci H0 phi)
+                            c H2 hfind hbase
+                      end
+                  | or_intror H0 =>
+                      eq_trans
+                        (proj2
+                           (EnvironmentGrowth.grows_find_value
+                              (SourceInstalledBasis.BS.growth C M H env model
+                                 kind hp hf)
+                              c H0)
+                           phi)
+                        (SourceInstalledBasis.I.agreement C M H env model old
+                           c ci H0 hbase phi)
+                  end;
+                SourceInstalledBasis.I.scoped :=
+                  SourceInstalledBasis.BP.scoped env kind
+                    (SourceInstalledBasis.I.scoped C M H env model old);
+                SourceInstalledBasis.I.table_scope :=
+                  fun (table : ProjTable)
+                    (hin : List.In table (env_tables e0)) =>
+                  SourceInstalledBasis.I.table_scope C M H env model old
+                    table
+                    (eq_ind (env_tables e0)
+                       (fun l : list ProjTable => List.In table l) hin
+                       (env_tables env)
+                       (SourceInstalledBasis.BP.installed_tables
+                          (SourceInstalledBasis.BS.declarations kind) env));
+                SourceInstalledBasis.I.rules :=
+                  fun (c : Name) (cv : ConstantVal) 
+                    (mi rp : nat) (rules : list RecRule)
+                    (hfind : Env_find e0 c = Some (CIRec cv mi rp rules)) =>
+                  match
+                    SourceInstalledBasis.BP.installed_inv
+                      (SourceInstalledBasis.BS.declarations kind) env c
+                      (CIRec cv mi rp rules) hfind
+                  with
+                  | or_introl H0 =>
+                      match Env_find_In e0 c hfind with
+                      | conj _ H2 =>
+                          eq_ind (ci_name (CIRec cv mi rp rules))
+                            (fun c0 : Name =>
+                             Env_find e0 c0 = Some (CIRec cv mi rp rules) ->
+                             rp <= mi + 1 /\
+                             (forall (rl : RecRule) 
+                                (lvls : list Level) 
+                                (pins : list Expr),
+                              List.In rl rules ->
+                              rr_fire rl = FireNested lvls pins ->
+                              CachedStoredFrames.CachedStoredFrames.PinsScope
+                                rp pins))
+                            (fun
+                               _ : Env_find e0
+                                     (ci_name (CIRec cv mi rp rules)) =
+                                   Some (CIRec cv mi rp rules) =>
+                             CachedPartialScopes.CachedPartialScopes.basis_rules
+                               (ci_name (CIRec cv mi rp rules)) cv mi rp
+                               rules
+                               (SourceInstalledBasis.BF.declarations_basis
+                                  kind (CIRec cv mi rp rules) H0))
+                            c H2 hfind
+                      end
+                  | or_intror H0 =>
+                      SourceInstalledBasis.I.rules C M H env model old c cv
+                        mi rp rules H0
+                  end;
+                SourceInstalledBasis.I.rhs :=
+                  fun (c : Name) (cv : ConstantVal) 
+                    (mi rp : nat) (rules : list RecRule)
+                    (hfind : Env_find e0 c = Some (CIRec cv mi rp rules)) =>
+                  match
+                    SourceInstalledBasis.BP.installed_inv
+                      (SourceInstalledBasis.BS.declarations kind) env c
+                      (CIRec cv mi rp rules) hfind
+                  with
+                  | or_introl H0 =>
+                      match Env_find_In e0 c hfind with
+                      | conj _ H2 =>
+                          eq_ind (ci_name (CIRec cv mi rp rules))
+                            (fun c0 : Name =>
+                             Env_find e0 c0 = Some (CIRec cv mi rp rules) ->
+                             ListDef.Forall
+                               (fun rl : RecRule =>
+                                hasFvar (rr_rhs rl) = false /\
+                                BlockPositivity.BlockPositivity.bvarBound
+                                  (rr_rhs rl) =
+                                0)
+                               rules)
+                            (fun
+                               _ : Env_find e0
+                                     (ci_name (CIRec cv mi rp rules)) =
+                                   Some (CIRec cv mi rp rules) =>
+                             CachedPartialScopes.CachedPartialScopes.basis_rhs
+                               (ci_name (CIRec cv mi rp rules)) cv mi rp
+                               rules
+                               (SourceInstalledBasis.BF.declarations_basis
+                                  kind (CIRec cv mi rp rules) H0))
+                            c H2 hfind
+                      end
+                  | or_intror H0 =>
+                      SourceInstalledBasis.I.rhs C M H env model old c cv mi
+                        rp rules H0
+                  end;
+                SourceInstalledBasis.I.structural :=
+                  NatEquationInvariant.NatEquationInvariant.conservative env
+                    model e0
+                    (SourceInstalledBasis.BS.installedModel C M H env model
+                       kind hp hf)
+                    (SourceInstalledBasis.BS.growth C M H env model kind hp
+                       hf)
+                    (fun (c : Name)
+                       (_ : Name_mem c CoreNative.CoreNative.natOpNames =
+                            true)
+                       (hs : CoreNative.CoreNative.natOpStored e0 c = true) =>
+                     SourceInstalledBasis.P0.basis_stored_reflect env kind c
+                       hs)
+                    (SourceInstalledBasis.I.structural C M H env model old);
+                SourceInstalledBasis.I.wf :=
+                  NatWfInvariant.NatWfInvariant.conservative env model e0
+                    (SourceInstalledBasis.BS.installedModel C M H env model
+                       kind hp hf)
+                    (SourceInstalledBasis.BS.growth C M H env model kind hp
+                       hf)
+                    (fun (c : Name)
+                       (_ : Name_mem c CoreNative.CoreNative.natOpWfNames =
+                            true)
+                       (hs : CoreNative.CoreNative.natOpStored e0 c = true) =>
+                     SourceInstalledBasis.P0.basis_stored_reflect env kind c
+                       hs)
+                    (SourceInstalledBasis.I.wf C M H env model old);
+                SourceInstalledBasis.I.data :=
+                  SourceDataInvariant.SourceDataInvariant.grows_existing env
+                    (em_cval model) e0
+                    (em_cval
+                       (SourceInstalledBasis.BS.installedModel C M H env
+                          model kind hp hf))
+                    (SourceInstalledBasis.BS.growth C M H env model kind hp
+                       hf)
+                    (fun (n : Name) (ci : ConstantInfo)
+                       (hfind : Env_find e0 n = Some ci)
+                       (hnone : Env_find env n = None) =>
+                     match
+                       SourceInstalledBasis.BP.installed_inv
+                         (SourceInstalledBasis.BS.declarations kind) env n ci
+                         hfind
+                     with
+                     | or_introl H0 =>
+                         match
+                           ci as c
+                           return
+                             Env_find e0 n = Some c ->
+                             List.In c
+                               (SourceInstalledBasis.BS.declarations kind) ->
+                             Name_mem (ci_name c) reservedBasisNames = true ->
+                             SourceDataInvariant.SourceDataInvariant.NoNewFamily
+                               c
+                         with
+                         | CIAxiom val =>
+                             fun (_ : Env_find e0 n = Some (CIAxiom val))
+                               (_ : List.In (CIAxiom val)
+                                      (SourceInstalledBasis.BS.declarations
+                                         kind))
+                               (_ : Name_mem (ci_name (CIAxiom val))
+                                      reservedBasisNames =
+                                    true) =>
+                             I
+                         | CIDefn val value hint =>
+                             fun
+                               (_ : Env_find e0 n =
+                                    Some (CIDefn val value hint))
+                               (_ : List.In (CIDefn val value hint)
+                                      (SourceInstalledBasis.BS.declarations
+                                         kind))
+                               (_ : Name_mem
+                                      (ci_name (CIDefn val value hint))
+                                      reservedBasisNames =
+                                    true) =>
+                             I
+                         | CIThm val =>
+                             fun (_ : Env_find e0 n = Some (CIThm val))
+                               (_ : List.In (CIThm val)
+                                      (SourceInstalledBasis.BS.declarations
+                                         kind))
+                               (_ : Name_mem (ci_name (CIThm val))
+                                      reservedBasisNames =
+                                    true) =>
+                             I
+                         | CIInd val caps =>
+                             fun (_ : Env_find e0 n = Some (CIInd val caps))
+                               (_ : List.In (CIInd val caps)
+                                      (SourceInstalledBasis.BS.declarations
+                                         kind))
+                               (reserved : Name_mem
+                                             (ci_name (CIInd val caps))
+                                             reservedBasisNames =
+                                           true) =>
+                             reserved
+                         | CICtor val numParams numFields =>
+                             fun
+                               (_ : Env_find e0 n =
+                                    Some (CICtor val numParams numFields))
+                               (_ : List.In (CICtor val numParams numFields)
+                                      (SourceInstalledBasis.BS.declarations
+                                         kind))
+                               (_ : Name_mem
+                                      (ci_name
+                                         (CICtor val numParams numFields))
+                                      reservedBasisNames =
+                                    true) =>
+                             I
+                         | CIRec val majorIdx rulePrefix rules =>
+                             fun
+                               (_ : Env_find e0 n =
+                                    Some
+                                      (CIRec val majorIdx rulePrefix rules))
+                               (_ : List.In
+                                      (CIRec val majorIdx rulePrefix rules)
+                                      (SourceInstalledBasis.BS.declarations
+                                         kind))
+                               (_ : Name_mem
+                                      (ci_name
+                                         (CIRec val majorIdx rulePrefix rules))
+                                      reservedBasisNames =
+                                    true) =>
+                             I
+                         end hfind H0
+                           (SourceInstalledBasis.BF.declarations_reserved
+                              kind ci H0)
+                     | or_intror H0 =>
+                         False_ind
+                           (SourceDataInvariant.SourceDataInvariant.NoNewFamily
+                              ci)
+                           (eq_ind None
+                              (fun e1 : option ConstantInfo =>
+                               match e1 with
+                               | Some _ => False
+                               | None => True
+                               end)
+                              I (Some ci)
+                              (eq_ind (Env_find env n)
+                                 (fun o : option ConstantInfo => o = Some ci)
+                                 H0 None hnone))
+                     end)
+                    (SourceInstalledBasis.I.data C M H env model old);
+                SourceInstalledBasis.I.recursors :=
+                  SourceRecursorEvidence.SourceRecursorEvidence.extend env
+                    (em_cval model) e0
+                    (em_cval
+                       (SourceInstalledBasis.BS.installedModel C M H env
+                          model kind hp hf))
+                    (SourceModelExtension.SourceModelExtension.grows env
+                       (em_cval model) e0
+                       (em_cval
+                          (SourceInstalledBasis.BS.installedModel C M H env
+                             model kind hp hf))
+                       (SourceInstalledBasis.BS.growth C M H env model kind
+                          hp hf))
+                    (SourceInstalledBasis.I.recursors C M H env model old)
+                    (fun (n : Name) (cv : ConstantVal) 
+                       (mi rp : nat) (rules : list RecRule)
+                       (hnone : Env_find env n = None)
+                       (hfind : Env_find e0 n = Some (CIRec cv mi rp rules)) =>
+                     match
+                       SourceInstalledBasis.BP.installed_inv
+                         (SourceInstalledBasis.BS.declarations kind) env n
+                         (CIRec cv mi rp rules) hfind
+                     with
+                     | or_introl H0 =>
+                         SourceBasisRecursorEvidence.SourceBasisRecursorEvidence.entry
+                           C M H e0
+                           (em_cval
+                              (SourceInstalledBasis.BS.installedModel C M H
+                                 env model kind hp hf))
+                           (SourceInstalledBasis.BP.whole env kind
+                              (SourceInstalledBasis.I.whole C M H env model
+                                 old)
+                              hf)
+                           (SourceInstalledBasis.BP.basis_dependency env kind
+                              (SourceInstalledBasis.I.whole C M H env model
+                                 old)
+                              hp hf
+                              (SourceInstalledBasis.I.dependency C M H env
+                                 model old))
+                           (fun (c : Name) (ci : ConstantInfo)
+                              (hfind0 : Env_find e0 c = Some ci)
+                              (hbase : Env_find
+                                         SourceInstalledBasis.P0.BE.env c =
+                                       Some ci)
+                              (phi : Name -> nat) =>
+                            match
+                              SourceInstalledBasis.BP.installed_inv
+                                (SourceInstalledBasis.BS.declarations kind)
+                                env c ci hfind0
+                            with
+                            | or_introl H1 =>
+                                match Env_find_In e0 c hfind0 with
+                                | conj _ H3 =>
+                                    eq_ind (ci_name ci)
+                                      (fun c0 : Name =>
+                                       Env_find e0 c0 = Some ci ->
+                                       Env_find
+                                         SourceInstalledBasis.P0.BE.env c0 =
+                                       Some ci ->
+                                       em_cval
+                                         (SourceInstalledBasis.BS.installedModel
+                                            C M H env model kind hp hf)
+                                         c0 phi =
+                                       em_cval
+                                         (SourceInstalledBasis.P0.BE.model C
+                                            M H)
+                                         c0 phi)
+                                      (fun
+                                         (_ : Env_find e0 (ci_name ci) =
+                                              Some ci)
+                                         (_ : Env_find
+                                                SourceInstalledBasis.P0.BE.env
+                                                (ci_name ci) =
+                                              Some ci) =>
+                                       SourceInstalledBasis.BF.installed_value
+                                         C M H env model kind hp hf ci H1 phi)
+                                      c H3 hfind0 hbase
+                                end
+                            | or_intror H1 =>
+                                eq_trans
+                                  (proj2
+                                     (EnvironmentGrowth.grows_find_value
+                                        (SourceInstalledBasis.BS.growth C M H
+                                           env model kind hp hf)
+                                        c H1)
+                                     phi)
+                                  (SourceInstalledBasis.I.agreement C M H env
+                                     model old c ci H1 hbase phi)
+                            end)
+                           n cv mi rp rules hfind
+                           match Env_find_In e0 n hfind with
+                           | conj _ H2 =>
+                               eq_ind (ci_name (CIRec cv mi rp rules))
+                                 (fun n0 : Name =>
+                                  Env_find env n0 = None ->
+                                  Env_find e0 n0 =
+                                  Some (CIRec cv mi rp rules) ->
+                                  Env_find
+                                    SourceBasisRecursorEvidence.SourceBasisRecursorEvidence.BE.env
+                                    n0 =
+                                  Some (CIRec cv mi rp rules))
+                                 (fun
+                                    (_ : Env_find env
+                                           (ci_name (CIRec cv mi rp rules)) =
+                                         None)
+                                    (_ : Env_find e0
+                                           (ci_name (CIRec cv mi rp rules)) =
+                                         Some (CIRec cv mi rp rules)) =>
+                                  SourceInstalledBasis.BF.declarations_basis
+                                    kind (CIRec cv mi rp rules) H0)
+                                 n H2 hnone hfind
+                           end
+                     | or_intror H0 =>
+                         fun (next0 : Env) (model0 : EnvModel next0)
+                           (_ : SourceModelExtension.SourceModelExtension.Holds
+                                  e0
+                                  (em_cval
+                                     (SourceInstalledBasis.BS.installedModel
+                                        C M H env model kind hp hf))
+                                  next0 (em_cval model0))
+                           (_ : Env_find next0 n =
+                                Some (CIRec cv mi rp rules))
+                           (phi : Name -> nat) (fuel : nat)
+                           (mode : CheckMode)
+                           (_ : verifiedChecks mode = true)
+                           (_ : forall (k : nat) (mode' : CheckMode),
+                                k <= fuel ->
+                                verifiedChecks mode' = true ->
+                                SourceKnot.SourceKnot.Sound next0 model0 phi
+                                  (CoreKnot.CoreKnot.pureKnot mode' k))
+                           (d : nat) (e1 : Expr) (us : list Level)
+                           (reduct : Expr) (_ : getAppFn e1 = EConst n us)
+                           (_ : MajorPreparation.MajorPreparation.runIota
+                                  mode
+                                  (CoreReduction.CoreReduction.majorCalls
+                                     (CoreKnot.CoreKnot.pureKnot mode fuel))
+                                  next0 d e1 =
+                                ret (Some reduct))
+                           (_ : SourceFrame.SourceFrame.Frame d e1) =>
+                         False_ind
+                           (SourceFrame.SourceFrame.Frame d reduct /\
+                            SourceFrame.SourceFrame.LeavesSub reduct e1 /\
+                            (forall (gamma : list Expr) (rho : nat -> V),
+                             SourceContext.SourceContext.CtxOkS
+                               (em_cval model0) next0 phi d gamma e1 ->
+                             Sat (em_cval model0) next0 phi gamma rho ->
+                             SourceContext.SourceContext.LeavesGr
+                               (em_cval model0) next0 phi d e1 rho ->
+                             WellDenoted (em_cval model0) next0 phi rho
+                               (OpenTyping.OpenTyping.readAt d e1) ->
+                             interp (em_cval model0) next0 phi rho
+                               (OpenTyping.OpenTyping.readAt d e1) <>
+                             pt ->
+                             WellDenoted (em_cval model0) next0 phi rho
+                               (OpenTyping.OpenTyping.readAt d reduct) /\
+                             interp (em_cval model0) next0 phi rho
+                               (OpenTyping.OpenTyping.readAt d e1) =
+                             interp (em_cval model0) next0 phi rho
+                               (OpenTyping.OpenTyping.readAt d reduct)))
+                           (eq_ind None
+                              (fun e2 : option ConstantInfo =>
+                               match e2 with
+                               | Some _ => False
+                               | None => True
+                               end)
+                              I (Some (CIRec cv mi rp rules))
+                              (eq_ind (Env_find env n)
+                                 (fun o : option ConstantInfo =>
+                                  o = Some (CIRec cv mi rp rules))
+                                 H0 None hnone))
+                     end)
+              |})
+           he0 accepted)))
+which is ill-typed.
+Reason is: Illegal application: 
+The term "SourceInstalledBasis.BP.installed_inv" of type
+ "forall (ds : list ConstantInfo) (env : Env) (c : Name) (ci : ConstantInfo),
+  Env_find (SourceInstalledBasis.BP.BS.installed env ds) c = Some ci ->
+  List.In ci ds \/ Env_find env c = Some ci"
+cannot be applied to the terms
+ "SourceInstalledBasis.BS.declarations kind" : "list ConstantInfo"
+ "env" : "Env"
+ "c" : "Name"
+ "ci" : "ConstantInfo"
+ "hfind" : "Env_find e0 c = Some ci"
+The 5th term has type "Env_find e0 c = Some ci" which should be a subtype of
+ "Env_find
+    (SourceInstalledBasis.BP.BS.installed env
+       (SourceInstalledBasis.BS.declarations kind))
+    c =
+  Some ci".
+
+EXIT 1 seconds 5.04 peakKiB 2083124
+BUILD SourceInstalledBasisGrowth
+Closed under the global context
+EXIT 0 seconds 5.29 peakKiB 2057004
+BUILD SourceFoundationBasis
+Closed under the global context
+EXIT 0 seconds 5.32 peakKiB 2064488
+BUILD SourceFoundationValues
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 6.32 peakKiB 2115872
+BUILD SourceFoundationAxioms
+Closed under the global context
+EXIT 0 seconds 5.57 peakKiB 2115872
+BUILD SourceInstalledReduce
+Closed under the global context
+EXIT 0 seconds 0.26 peakKiB 2115872
+BUILD SourceResolutionNames
+File "./SourceResolutionNames.v", line 22, characters 46-58:
+Error: Found no subterm matching
+"map ci_name (env_consts {| env_consts := cs'; env_tables := ts' |})"
+in the current goal.
+
+EXIT 1 seconds 4.8 peakKiB 2115872
+BUILD SourceResolutionNames
+File "./SourceResolutionNames.v", line 43, characters 2-75:
+Error: Found no subterm matching
+"map (fun x : ConstantVal * nat => cv_name (fst x)) (combine gens classes)"
+in the current goal.
+
+EXIT 1 seconds 4.82 peakKiB 1943148
+BUILD SourceResolutionNames
+Closed under the global context
+EXIT 0 seconds 5.05 peakKiB 1991668
+BUILD SourceGeneratedResolution
+File "./SourceGeneratedResolution.v", line 63, characters 19-90:
+Error: Found no subterm matching
+"consBlockRecsT ?M1530 ?M1531 ?M1532 ?M1529 ?M1533" in the current goal.
+
+EXIT 1 seconds 4.79 peakKiB 1991668
+BUILD SourceGeneratedResolution
+File "./SourceGeneratedResolution.v", line 64, characters 27-126:
+Error:
+In environment
+ops : CheckerOps
+env : Env
+p : GeneratedRecursorCheck.B.BlockShape
+nested : bool
+params : list Expr
+table : list NestCtorNf
+rd : ClassRead
+initial : list TargetMajor
+cvs : list ConstantVal
+block : list ConstantInfo
+out : list (ConstantVal * (TargetMajor * list Expr))
+accepted :
+  genRecCheck ops env p nested params table rd initial cvs block = ret out
+old : RS.Stored env
+g : ClassGen
+pre : list Expr
+gens : list ConstantVal
+hp : targetRecPins p block = ret tt
+horiginal :
+  classStreamRecs ops env (SourceRecursorWitness.B.bs_recs p) =
+  ret
+    (map SourceRecursorWitness.B.rs_cvR (SourceRecursorWitness.B.bs_recs p))
+hk : (0 <? SourceRecursorWitness.B.blockK p) = true
+helim :
+  negb
+    (SourceRecursorWitness.B.bs_large p &&
+     negb
+       (blockLargeElimAllowed p
+          (nested
+           || existsb (fun m : TargetMajor => negb (isSome (majorMember m)))
+                initial))) =
+  true
+hparams : genParams g = params
+hnp : genNumParams g = SourceRecursorWitness.B.bs_nP p
+hslots : genSlots g = readSlots rd
+hlevel :
+  genElim g =
+  structElimLevel (SourceRecursorWitness.B.bs_elim p)
+    (SourceRecursorWitness.B.bs_large p)
+hnormals :
+  classesNfs ops env p (map cv_type cvs) table initial = ret (genClasses g)
+hctors :
+  classesCtors ops env p (map cv_type cvs) rd (genClasses g) 0 (genClasses g) =
+  ret (genCtors g)
+hminor :
+  (length (filter isMinor (readSlots rd)) =?
+   fold_right Nat.add 0 (map (length (A:=ClassCtor)) (genCtors g))) =
+  true
+hformers :
+  resultMapM (classFormerTy env cvs) (genClasses g) = ret (genFormerTys g)
+hprefix : prefixBinders g = Some pre
+hpvalue : genPrefix g = pre
+ht :
+  classRecTysOk ops env g (SourceRecursorWitness.B.blockK p)
+    (SourceRecursorWitness.B.bs_recs p)
+    (map SourceRecursorWitness.B.rs_cvR (SourceRecursorWitness.B.bs_recs p))
+    (readClasses rd) =
+  ret gens
+hr :
+  classRecsRulesOk ops env
+    (classFeR p (genClasses g) gens (readClasses rd) env) g
+    (classRecOf (readClasses rd) gens) gens (readClasses rd) =
+  ret out
+hlen : length gens = length (SourceRecursorWitness.B.bs_recs p)
+hstream :
+  length (SourceRecursorWitness.B.bs_recs p) <=
+  length
+    (map SourceRecursorWitness.B.rs_cvR (SourceRecursorWitness.B.bs_recs p))
+hclasses :
+  length (SourceRecursorWitness.B.bs_recs p) <= length (readClasses rd)
+hchecked : Forall (BlockRecursorFacts.ConstantChecked ops env) gens
+hgenerated :
+  Forall
+    (BlockRecursorFacts.EntryGenerated ops env
+       (classFeR p (genClasses g) gens (readClasses rd) env) g
+       (classRecOf (readClasses rd) gens))
+    out
+hnames : map fst out = gens
+final := consBlockRecsT (Env_find env) p 0 out env : Env
+hg :
+  SourceGeneralPrefix.Extends env (consBlockRecsT (Env_find env) p 0 out env)
+names : RS.Names env final
+recNames :
+  RS.Names (classFeR p (genClasses g) gens (readClasses rd) env) final
+Unable to unify
+ "Forall (RS.Info final) (BlockRecursorGeometry.infos (Env_find env) p 0 out)"
+with
+ "Forall
+    (RS.Info
+       (SourceBasisStage.SourceBasisStage.installed env
+          (BlockRecursorGeometry.infos (Env_find env) p 0 out)))
+    (BlockRecursorGeometry.infos (Env_find env) p 0 out)".
+
+EXIT 1 seconds 5.05 peakKiB 1943376
+BUILD SourceGeneratedResolution
+Closed under the global context
+EXIT 0 seconds 4.81 peakKiB 1997236
+BUILD SourceResolutionExtension
+Closed under the global context
+EXIT 0 seconds 4.81 peakKiB 1997236
+BUILD SourceResolutionTables
+File "./SourceResolutionTables.v", line 40, characters 45-57:
+Error: No primitive equality found.
+
+EXIT 1 seconds 4.82 peakKiB 1997236
+BUILD SourceResolutionTables
+File "./SourceResolutionTables.v", line 46, characters 10-69:
+Error:
+In environment
+t, c : Name
+lps : list Name
+np, nf : nat
+sort : Level
+guards : list Level
+cv : ConstantVal
+env : Env
+bodies : list Expr
+hb :
+  unwrap Internal CtorTelescope (structProjBodies t np nf (cv_type cv)) =
+  ret bodies
+hlen : length bodies = nf
+hguards :
+  forallb
+    (fun b : Expr =>
+     negb (hasFvar b) && allLevelParamsDefined lps b && constsResolve env b &&
+     looseBVarsBounded (np + 1) b)
+    bodies =
+  true
+hf : guard (isSome (Env_find env t)) Internal MissingContainer = ret tt
+hn :
+  guard (negb (isSome (Env_findTable env t))) Invalid DuplicateName = ret tt
+hr :
+  ret
+    {|
+      env_consts := env_consts env;
+      env_tables :=
+        {|
+          pt_structName := t;
+          pt_levelParams := lps;
+          pt_numParams := np;
+          pt_ctor := c;
+          pt_numFields := nf;
+          pt_structSort := sort;
+          pt_bodies := bodies;
+          pt_guards := guards
+        |} :: env_tables env
+    |} =
+  ret
+    {|
+      env_consts := env_consts env;
+      env_tables :=
+        {|
+          pt_structName := t;
+          pt_levelParams := lps;
+          pt_numParams := np;
+          pt_ctor := c;
+          pt_numFields := nf;
+          pt_structSort := sort;
+          pt_bodies := bodies;
+          pt_guards := guards
+        |} :: env_tables env
+    |}
+old : R.Holds env
+hstored :
+  RS.Stored
+    {|
+      env_consts := env_consts env;
+      env_tables :=
+        {|
+          pt_structName := t;
+          pt_levelParams := lps;
+          pt_numParams := np;
+          pt_ctor := c;
+          pt_numFields := nf;
+          pt_structSort := sort;
+          pt_bodies := bodies;
+          pt_guards := guards
+        |} :: env_tables env
+    |}
+heta :
+  R.EtaConstructors
+    {|
+      env_consts := env_consts env;
+      env_tables :=
+        {|
+          pt_structName := t;
+          pt_levelParams := lps;
+          pt_numParams := np;
+          pt_ctor := c;
+          pt_numFields := nf;
+          pt_structSort := sort;
+          pt_bodies := bodies;
+          pt_guards := guards
+        |} :: env_tables env
+    |}
+hheads :
+  SourceResolveMajor.Installed
+    {|
+      env_consts := env_consts env;
+      env_tables :=
+        {|
+          pt_structName := t;
+          pt_levelParams := lps;
+          pt_numParams := np;
+          pt_ctor := c;
+          pt_numFields := nf;
+          pt_structSort := sort;
+          pt_bodies := bodies;
+          pt_guards := guards
+        |} :: env_tables env
+    |}
+n : Name
+i : nat
+ci : ConstantInfo
+hfind : Env_find env n = Some ci
+hname : Name_eqb t n = true
+hi : i < nf
+hentry :
+  Some
+    (ProjTable_entry
+       {|
+         pt_structName := t;
+         pt_levelParams := lps;
+         pt_numParams := np;
+         pt_ctor := c;
+         pt_numFields := nf;
+         pt_structSort := sort;
+         pt_bodies := bodies;
+         pt_guards := guards
+       |} i) =
+  Some
+    (ProjTable_entry
+       {|
+         pt_structName := t;
+         pt_levelParams := lps;
+         pt_numParams := np;
+         pt_ctor := c;
+         pt_numFields := nf;
+         pt_structSort := sort;
+         pt_bodies := bodies;
+         pt_guards := guards
+       |} i)
+hfree : negb (hasFvar (nth i bodies (ESort LZero))) = true
+hlevels : allLevelParamsDefined lps (nth i bodies (ESort LZero)) = true
+hresolve : constsResolve env (nth i bodies (ESort LZero)) = true
+hbound : looseBVarsBounded (np + 1) (nth i bodies (ESort LZero)) = true
+The term
+ "RS.expression env env (RS.same_names env env eq_refl)
+    (nth i bodies (ESort LZero)) hresolve"
+has type "SourceResolveSyntax.R env (nth i bodies (ESort LZero))"
+while it is expected to have type
+ "SourceResolveSyntax.R
+    {|
+      env_consts := env_consts env;
+      env_tables :=
+        {|
+          pt_structName := t;
+          pt_levelParams := lps;
+          pt_numParams := np;
+          pt_ctor := c;
+          pt_numFields := nf;
+          pt_structSort := sort;
+          pt_bodies := bodies;
+          pt_guards := guards
+        |} :: env_tables env
+    |}
+    (nth i
+       (pt_bodies
+          {|
+            pt_structName := t;
+            pt_levelParams := lps;
+            pt_numParams := np;
+            pt_ctor := c;
+            pt_numFields := nf;
+            pt_structSort := sort;
+            pt_bodies := bodies;
+            pt_guards := guards
+          |})
+       (ESort LZero))".
+
+EXIT 1 seconds 4.8 peakKiB 1938400
+BUILD SourceResolutionTables
+Closed under the global context
+EXIT 0 seconds 4.8 peakKiB 1972596
+BUILD SourceResolutionRecursors
+Closed under the global context
+EXIT 0 seconds 4.8 peakKiB 1997660
+BUILD SourceResolutionStages
+Closed under the global context
+EXIT 0 seconds 4.79 peakKiB 1997896
+BUILD SourceBlockResolution
+File "./SourceBlockResolution.v", line 42, characters 27-28:
+Error:
+In environment
+ops : CheckerOps
+env : Env
+decl : list ConstantInfo
+np : nat
+out : Env
+accepted : checkInductive ops env decl np = ret out
+presence : SourceTablePresence.Holds env
+old : R.Holds env
+p : UniformBlockInstall.B.BlockParts
+hp : UniformBlockInstall.B.blockParts np decl = Some p
+hb : checkBlock ops env decl (UniformBlockInstall.B.toBlockShape p) = ret out
+The term "p" has type "UniformBlockInstall.B.BlockParts"
+while it is expected to have type "UniformBlockInstall.B.BlockShape".
+
+EXIT 1 seconds 5.05 peakKiB 1997896
+BUILD SourceBlockResolution
+Closed under the global context
+EXIT 0 seconds 5.06 peakKiB 2022408
+BUILD SourceConstructorFields
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 2022408
+BUILD SourceTableFields
+File "./SourceTableFields.v", line 30, characters 6-67:
+Error: Found no subterm matching "interp cval env ?M1614 ?M1615 ?M1613"
+in the current goal.
+
+EXIT 1 seconds 0.25 peakKiB 2022408
+BUILD SourceTableFields
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 439168
+BUILD SourceConstructorArity
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 439168
+BUILD SourceTableOrigins
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 439168
+BUILD GeneralBlockConstruction
+EXIT 0 seconds 4.8 peakKiB 2046012
+BUILD ConstructorFieldValue
+File "./ConstructorFieldValue.v", line 81, characters 12-25:
+Warning: Notation firstn_length is deprecated since 8.20.
+Use length_firstn instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./ConstructorFieldValue.v", line 81, characters 12-25:
+Warning: Notation firstn_length is deprecated since 8.20.
+Use length_firstn instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./ConstructorFieldValue.v", line 81, characters 12-25:
+Warning: Notation firstn_length is deprecated since 8.20.
+Use length_firstn instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./ConstructorFieldValue.v", line 82, characters 12-24:
+Warning: Notation skipn_length is deprecated since 8.20.
+Use length_skipn instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./ConstructorFieldValue.v", line 82, characters 12-24:
+Warning: Notation skipn_length is deprecated since 8.20.
+Use length_skipn instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./ConstructorFieldValue.v", line 82, characters 12-24:
+Warning: Notation skipn_length is deprecated since 8.20.
+Use length_skipn instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./ConstructorFieldValue.v", line 83, characters 12-24:
+Warning: Notation skipn_length is deprecated since 8.20.
+Use length_skipn instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./ConstructorFieldValue.v", line 83, characters 12-24:
+Warning: Notation skipn_length is deprecated since 8.20.
+Use length_skipn instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./ConstructorFieldValue.v", line 83, characters 12-24:
+Warning: Notation skipn_length is deprecated since 8.20.
+Use length_skipn instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 4.81 peakKiB 2046012
+BUILD GeneralConstructedFields
+Closed under the global context
+EXIT 0 seconds 4.81 peakKiB 2046012
+BUILD GeneralBlockFields
+File "./GeneralBlockFields.v", line 43, characters 4-41:
+Error: Found no subterm matching "pe_ctor entry" in hx.
+
+EXIT 1 seconds 4.55 peakKiB 2046012
+BUILD GeneralBlockFields
+File "./GeneralBlockFields.v", line 45, characters 18-20:
+Error:
+In environment
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+env : Env
+old : EnvModel env
+ops : CheckerOps
+raw : B.BlockShape
+q : BlockPass
+out : Env
+result : R.Result C M H env old ops raw q out
+old_fields : SourceProjectionFields.Holds env (em_cval old)
+names : SourceProjectionInvariant.ConstructorNames env
+presence : SourceTablePresence.Holds env
+block : list ConstantInfo
+ht : checkBlockTail ops block q = ret out
+n : Name
+i : nat
+entry : ProjEntry
+he : Env_findProj out n i = Some entry
+phi : Name -> nat
+us : list Level
+xs : list V
+hu : length us = length (pe_levelParams entry)
+hx : length xs = pe_numParams entry + pe_numFields entry
+hi : i < pe_numFields entry
+hfire : MajorPreparation.MajorPreparation.entryFireOk entry us = true
+hslots :
+  SpineModel.SpineModel.Slots
+    (SourceProjectionTypes.SourceProjectionTypes.head 
+       (em_cval final) out phi (pe_ctor entry) us)
+    xs
+hne :
+  field (S i)
+    (SpineModel.SpineModel.apps
+       (SourceProjectionTypes.SourceProjectionTypes.head 
+          (em_cval final) out phi (pe_ctor entry) us)
+       xs) <>
+  pt
+indexRows : list (list Level)
+recs : list (ConstantVal * (TargetMajor * list Expr))
+hirows :
+  checkBlockIdxSorts ops (passEnv q) (passShape q)
+    (combine (UniformBlockInstall.B.bs_members (passShape q)) (passFormers q)) =
+  ret indexRows
+hrec :
+  BlockRecCheck.GeneratedRecursorCheck.genRecCheck ops
+    (UniformBlockInstall.B.consBlockCtors
+       (UniformBlockInstall.B.bs_nP (passShape q)) 
+       (passCtors q) (passEnv q))
+    (passShape q) (blockNestedBit (passShape q) (passKinds q)) 
+    (passParams q) (passTable q) (passReading q) (passClasses q)
+    (passFormers q) block =
+  ret recs
+htable :
+  checkBlockTables (passShape q)
+    (combine (UniformBlockInstall.B.bs_members (passShape q))
+       (combine (passCtors q) (passSorts q)))
+    (consBlockRecsT
+       (Env_find
+          (UniformBlockInstall.B.consBlockCtors
+             (UniformBlockInstall.B.bs_nP (passShape q)) 
+             (passCtors q) (passEnv q)))
+       (passShape q) 0 recs
+       (UniformBlockInstall.B.consBlockCtors
+          (UniformBlockInstall.B.bs_nP (passShape q)) 
+          (passCtors q) (passEnv q))) =
+  ret out
+ms : SourceTableOrigins.B.MemberShape
+cv : ConstantVal
+nf : nat
+sorts : list Level
+m : nat
+hm : nth_error (passCtors q) m = Some [(cv, nf)]
+hctor : pe_ctor entry = cv_name cv
+hnp : pe_numParams entry = SourceTableOrigins.B.bs_nP (passShape q)
+hnf : pe_numFields entry = nf
+The term "hx" has type "length xs = pe_numParams entry + pe_numFields entry"
+while it is expected to have type
+ "length xs = GeneralConstructedFields.B.bs_nP (passShape q) + nf".
+
+EXIT 1 seconds 4.3 peakKiB 1956632
+BUILD GeneralBlockConstruction
+EXIT 0 seconds 4.81 peakKiB 2045068
+BUILD GeneralConstructedFields
+Closed under the global context
+EXIT 0 seconds 4.8 peakKiB 2045068
+BUILD GeneralBlockFields
+Closed under the global context
+EXIT 0 seconds 4.8 peakKiB 2045068
+BUILD SourceTableSubstitution
+File "./SourceTableSubstitution.v", line 61, characters 70-74:
+Error: The reference push was not found in the current environment.
+
+EXIT 1 seconds 0.5 peakKiB 2045068
+BUILD SourceTableSubstitution
+Closed under the global context
+EXIT 0 seconds 0.52 peakKiB 466208
+BUILD SourceUnusedDenotation
+Closed under the global context
+EXIT 0 seconds 0.26 peakKiB 466208
+BUILD SourceTableDomains
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 481604
+BUILD SourceTableParameters
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 480796
+BUILD SourceTableParameterFrame
+File "./SourceTableParameterFrame.v", line 14, characters 74-86:
+Error: Found no subterm matching
+"SourceBulkReading.prefix (xs ++ ?M1508) ?M1509" in the current goal.
+
+EXIT 1 seconds 0.5 peakKiB 480796
+BUILD SourceTableParameterFrame
+File "./SourceTableParameterFrame.v", line 24, characters 79-83:
+Error: Cannot infer the implicit parameter V of push whose type is 
+"Type" in environment:
+V : Type
+ST : SetTheory V
+
+EXIT 1 seconds 0.5 peakKiB 453212
+BUILD SourceTableParameterFrame
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 475324
+BUILD SourceTableDomainFrame
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 483824
+BUILD SourceTableBodies
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 502724
+BUILD SourceProjectionGuards
+File "./SourceProjectionGuards.v", line 17, characters 62-65:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds 0.25 peakKiB 502724
+BUILD SourceProjectionGuards
+EXIT -15 seconds 54.81 peakKiB 471932
+BUILD SourceProjectionGuards
+EXIT -15 seconds 29.54 peakKiB 451204
+BUILD SourceProjectionGuards
+EXIT -15 seconds 15.36 peakKiB 438808
+BUILD SourceProjectionGuards
+Chars 220 - 297 [From~Stdlib~Require~Import~Lis...] 0.088 secs (0.072u,0.016s)
+Chars 298 - 401 [From~ConLeche~Require~Import~S...] 0.027 secs (0.024u,0.003s)
+Chars 402 - 423 [Import~ListNotations.] 0. secs (0.u,0.s)
+Chars 424 - 449 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 450 - 535 [#[local]~Opaque~UniverseCompar...] 0. secs (0.u,0.s)
+Chars 536 - 566 [Module~SourceProjectionGuards.] 0. secs (0.u,0.s)
+Chars 567 - 610 [Import~BlockPositivity~Uniform...] 0. secs (0.u,0.s)
+Chars 611 - 637 [Module~B:=~~InductiveBlocks.] 0.006 secs (0.005u,0.s)
+Chars 638 - 743 [Definition~join~cty~np~sorts~a...] 0. secs (0.u,0.s)
+Chars 744 - 861 [Lemma~lower~:~~~forall~js~cty~...] 0. secs (0.u,0.s)
+Chars 862 - 868 [Proof.] 0. secs (0.u,0.s)
+Chars 871 - 913 [induction~js;~intros;~cbn[fold...] 0.001 secs (0.001u,0.s)
+Chars 916 - 950 [eapply~Nat.le_trans;~[~~|~appl...] 0. secs (0.u,0.s)
+Chars 953 - 1020 [unfold~join;~destruct~(structU...] 0.003 secs (0.002u,0.s)
+Chars 1021 - 1025 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1026 - 1201 [Lemma~member~:~~~forall~js~cty...] 0. secs (0.u,0.s)
+Chars 1202 - 1208 [Proof.] 0. secs (0.u,0.s)
+Chars 1211 - 1278 [induction~js;~intros~cty~np~so...] 0. secs (0.u,0.s)
+Chars 1281 - 1320 [destruct~hin~as~[<-|~hin];~cbn...] 0. secs (0.u,0.s)
+Chars 1323 - 1324 [-] 0. secs (0.u,0.s)
+Chars 1325 - 1360 [eapply~Nat.le_trans;~[~~|~appl...] 0. secs (0.u,0.s)
+Chars 1365 - 1408 [unfold~join;~rewrite~hj;~cbn[L...] 0. secs (0.u,0.s)
+Chars 1411 - 1412 [-] 0. secs (0.u,0.s)
+Chars 1413 - 1475 [exact~(IHjs~cty~np~sorts~phi~(...] 0. secs (0.u,0.s)
+Chars 1476 - 1480 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1481 - 1573 [Lemma~sequence~:~~~forall~(f~:...] 0. secs (0.u,0.s)
+Chars 1574 - 1580 [Proof.] 0. secs (0.u,0.s)
+Chars 1583 - 1685 [intros~f~n;~induction~n;~intro...] 0.001 secs (0.001u,0.s)
+Chars 1688 - 1719 [rewrite~IHn~by~lia;~f_equal;~lia.] 0. secs (0.u,0.s)
+Chars 1720 - 1724 [Qed.] 0.04 secs (0.036u,0.003s)
+Chars 1725 - 1962 [Theorem~zero~:~~~forall~cty~np...] 0. secs (0.u,0.s)
+Chars 1963 - 1969 [Proof.] 0. secs (0.u,0.s)
+Chars 1972 - 2124 [intros~cty~np~nf~sorts~i~phi~h...] 0. secs (0.u,0.s)
+Chars 2127 - 2133 [split.] 0. secs (0.u,0.s)
+Chars 2136 - 2137 [-] 0. secs (0.u,0.s)
+Chars 2138 - 2204 [pose~proof~(lower~(seq~0~i)~ct...] 0. secs (0.u,0.s)
+Chars 2207 - 2208 [-] 0. secs (0.u,0.s)
+Chars 2209 - 2318 [intros~j~hj~hu;~~pose~proof~~~...] 0.001 secs (0.001u,0.s)
+Chars 2319 - 2323 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 2324 - 2546 [Theorem~fire_prop~:~~~forall~e...] 0. secs (0.u,0.s)
+Chars 2547 - 2553 [Proof.] 0. secs (0.u,0.s)
+Chars 2556 - 2624 [intros~entry~us~hp~hr~phi;~unf...] 0. secs (0.u,0.s)
+Chars 2627 - 2822 [change~~~(negb~(B.levelIsProp~...] 0. secs (0.u,0.s)
+Chars 2825 - 2894 [rewrite~hp~in~hr;~cbn[negb~orb...] 0. secs (0.u,0.s)
+Chars 2897 - 3034 [destruct~~(UniverseCompare.isE...] 0. secs (0.u,0.s)
+Chars 3037 - 3145 [pose~proof~(UniverseCompare.is...] 0. secs (0.u,0.s)
+Chars 3146 - 3150 [Qed.] 0. secs (0.u,0.s)
+Chars 3151 - 3560 [Theorem~table~:~~~forall~t~c~l...] 0. secs (0.u,0.s)
+Chars 3561 - 3567 [Proof.] 0. secs (0.u,0.s)
+Chars 3570 - 3666 [intros~t~c~lps~np~nf~sort~cty~...] 0. secs (0.u,0.s)
+EXIT -15 seconds 20.9 peakKiB 444220
+BUILD SourceProjectionGuards
+Chars 220 - 297 [From~Stdlib~Require~Import~Lis...] 0.086 secs (0.07u,0.016s)
+Chars 298 - 401 [From~ConLeche~Require~Import~S...] 0.025 secs (0.022u,0.002s)
+Chars 402 - 423 [Import~ListNotations.] 0. secs (0.u,0.s)
+Chars 424 - 449 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 450 - 535 [#[local]~Opaque~UniverseCompar...] 0. secs (0.u,0.s)
+Chars 536 - 566 [Module~SourceProjectionGuards.] 0. secs (0.u,0.s)
+Chars 567 - 610 [Import~BlockPositivity~Uniform...] 0. secs (0.u,0.s)
+Chars 611 - 637 [Module~B:=~~InductiveBlocks.] 0.006 secs (0.006u,0.s)
+Chars 638 - 743 [Definition~join~cty~np~sorts~a...] 0. secs (0.u,0.s)
+Chars 744 - 861 [Lemma~lower~:~~~forall~js~cty~...] 0. secs (0.u,0.s)
+Chars 862 - 868 [Proof.] 0. secs (0.u,0.s)
+Chars 871 - 913 [induction~js;~intros;~cbn[fold...] 0.001 secs (0.001u,0.s)
+Chars 916 - 950 [eapply~Nat.le_trans;~[~~|~appl...] 0. secs (0.u,0.s)
+Chars 953 - 1020 [unfold~join;~destruct~(structU...] 0.003 secs (0.003u,0.s)
+Chars 1021 - 1025 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1026 - 1201 [Lemma~member~:~~~forall~js~cty...] 0. secs (0.u,0.s)
+Chars 1202 - 1208 [Proof.] 0. secs (0.u,0.s)
+Chars 1211 - 1278 [induction~js;~intros~cty~np~so...] 0. secs (0.u,0.s)
+Chars 1281 - 1320 [destruct~hin~as~[<-|~hin];~cbn...] 0. secs (0.u,0.s)
+Chars 1323 - 1324 [-] 0. secs (0.u,0.s)
+Chars 1325 - 1360 [eapply~Nat.le_trans;~[~~|~appl...] 0. secs (0.u,0.s)
+Chars 1365 - 1408 [unfold~join;~rewrite~hj;~cbn[L...] 0. secs (0.u,0.s)
+Chars 1411 - 1412 [-] 0. secs (0.u,0.s)
+Chars 1413 - 1475 [exact~(IHjs~cty~np~sorts~phi~(...] 0. secs (0.u,0.s)
+Chars 1476 - 1480 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1481 - 1573 [Lemma~sequence~:~~~forall~(f~:...] 0. secs (0.u,0.s)
+Chars 1574 - 1580 [Proof.] 0. secs (0.u,0.s)
+Chars 1583 - 1685 [intros~f~n;~induction~n;~intro...] 0.001 secs (0.001u,0.s)
+Chars 1688 - 1719 [rewrite~IHn~by~lia;~f_equal;~lia.] 0. secs (0.u,0.s)
+Chars 1720 - 1724 [Qed.] 0.037 secs (0.03u,0.006s)
+Chars 1725 - 1962 [Theorem~zero~:~~~forall~cty~np...] 0. secs (0.u,0.s)
+Chars 1963 - 1969 [Proof.] 0. secs (0.u,0.s)
+Chars 1972 - 2124 [intros~cty~np~nf~sorts~i~phi~h...] 0. secs (0.u,0.s)
+Chars 2127 - 2133 [split.] 0. secs (0.u,0.s)
+Chars 2136 - 2137 [-] 0. secs (0.u,0.s)
+Chars 2138 - 2204 [pose~proof~(lower~(seq~0~i)~ct...] 0. secs (0.u,0.s)
+Chars 2207 - 2208 [-] 0. secs (0.u,0.s)
+Chars 2209 - 2318 [intros~j~hj~hu;~~pose~proof~~~...] 0.001 secs (0.001u,0.s)
+Chars 2319 - 2323 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 2324 - 2546 [Theorem~fire_prop~:~~~forall~e...] 0. secs (0.u,0.s)
+Chars 2547 - 2553 [Proof.] 0. secs (0.u,0.s)
+Chars 2556 - 2624 [intros~entry~us~hp~hr~phi;~unf...] 0. secs (0.u,0.s)
+Chars 2627 - 2822 [change~~~(negb~(B.levelIsProp~...] 0. secs (0.u,0.s)
+Chars 2825 - 2894 [rewrite~hp~in~hr;~cbn[negb~orb...] 0. secs (0.u,0.s)
+Chars 2897 - 3034 [destruct~~(UniverseCompare.isE...] 0. secs (0.u,0.s)
+Chars 3037 - 3145 [pose~proof~(UniverseCompare.is...] 0. secs (0.u,0.s)
+Chars 3146 - 3150 [Qed.] 0. secs (0.u,0.s)
+Chars 3151 - 3560 [Theorem~table~:~~~forall~t~c~l...] 0. secs (0.u,0.s)
+Chars 3561 - 3567 [Proof.] 0. secs (0.u,0.s)
+Chars 3570 - 3666 [intros~t~c~lps~np~nf~sort~cty~...] 0. secs (0.u,0.s)
+Chars 3669 - 3789 [exact~~~(fire_prop~~~~~~(ProjT...] 0. secs (0.u,0.s)
+Chars 3790 - 3794 [Qed.] 0. secs (0.u,0.s)
+Chars 3795 - 3822 [End~SourceProjectionGuards.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 3823 - 3870 [Print~Assumptions~SourceProjec...] 0.112 secs (0.11u,0.s)
+EXIT 0 seconds 0.5 peakKiB 438552
+BUILD SourceTableUnused
+Chars 212 - 289 [From~Stdlib~Require~Import~Lis...] 0.086 secs (0.07u,0.016s)
+Chars 290 - 496 [From~ConLeche~Require~Import~S...] 0.168 secs (0.155u,0.012s)
+Chars 497 - 534 [Import~ListNotations~BlockPosi...] 0. secs (0.u,0.s)
+Chars 535 - 560 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 561 - 586 [Module~SourceTableUnused.] 0. secs (0.u,0.s)
+Chars 587 - 613 [Module~B:=~~InductiveBlocks.] 0.006 secs (0.006u,0.s)
+Chars 614 - 642 [Module~HM:=~~HoleMonotonicity.] 0. secs (0.u,0.s)
+Chars 643 - 773 [Lemma~strip_prefix~:~~~forall~...] 0. secs (0.u,0.s)
+Chars 774 - 780 [Proof.] 0. secs (0.u,0.s)
+Chars 783 - 902 [induction~ds;~intros~e~n;~cbn[...] 0. secs (0.u,0.s)
+Chars 905 - 966 [rewrite~IHds;~destruct~(B.stri...] 0. secs (0.u,0.s)
+Chars 967 - 971 [Qed.] 0. secs (0.u,0.s)
+Chars 972 - 1101 [Lemma~used_prefix~:~~~forall~n...] 0. secs (0.u,0.s)
+Chars 1102 - 1108 [Proof.] 0. secs (0.u,0.s)
+Chars 1111 - 1185 [intros~np~e~ds~body~hs~j;~dest...] 0. secs (0.u,0.s)
+Chars 1188 - 1346 [unfold~structUsedLater;~~repla...] 0.004 secs (0.004u,0.s)
+Chars 1347 - 1351 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1352 - 1565 [Theorem~raw_missing~:~~~forall...] 0. secs (0.u,0.s)
+Chars 1566 - 1572 [Proof.] 0. secs (0.u,0.s)
+Chars 1575 - 1627 [intros~np~nf~e~ds~body~fs~leaf...] 0. secs (0.u,0.s)
+Chars 1630 - 1718 [rewrite~(used_prefix~_~_~_~_~h...] 0. secs (0.u,0.s)
+Chars 1721 - 1791 [exact~(ConstructorU4Slots.hasL...] 0. secs (0.u,0.s)
+Chars 1792 - 1796 [Qed.] 0. secs (0.u,0.s)
+Chars 1797 - 1906 [Lemma~missing_predicate~:~~~fo...] 0. secs (0.u,0.s)
+Chars 1907 - 1913 [Proof.] 0. secs (0.u,0.s)
+Chars 1916 - 2098 [induction~e~~as~~~[n|~~~~n~~~~...] 0.001 secs (0.001u,0.s)
+Chars 2101 - 2102 [-] 0. secs (0.u,0.s)
+Chars 2103 - 2195 [intro~hp;~specialize~(hn~n~hp)...] 0. secs (0.u,0.s)
+Chars 2198 - 2199 [-] 0. secs (0.u,0.s)
+Chars 2200 - 2242 [apply~orb_false_iff~in~hf~as~[...] 0. secs (0.u,0.s)
+Chars 2247 - 2248 [+] 0. secs (0.u,0.s)
+Chars 2249 - 2330 [apply~iha;~~[~exact~ha~~|~intr...] 0. secs (0.u,0.s)
+Chars 2335 - 2336 [+] 0. secs (0.u,0.s)
+Chars 2337 - 2418 [apply~ihb;~~[~exact~hb~~|~intr...] 0. secs (0.u,0.s)
+Chars 2421 - 2422 [-] 0. secs (0.u,0.s)
+Chars 2423 - 2465 [apply~orb_false_iff~in~hf~as~[...] 0. secs (0.u,0.s)
+Chars 2470 - 2471 [+] 0. secs (0.u,0.s)
+Chars 2472 - 2553 [apply~iha;~~[~exact~ha~~|~intr...] 0. secs (0.u,0.s)
+Chars 2558 - 2559 [+] 0. secs (0.u,0.s)
+Chars 2560 - 2658 [apply~ihb;~~[~exact~hb~~|~intr...] 0. secs (0.u,0.s)
+Chars 2661 - 2662 [-] 0. secs (0.u,0.s)
+Chars 2663 - 2705 [apply~orb_false_iff~in~hf~as~[...] 0. secs (0.u,0.s)
+Chars 2710 - 2711 [+] 0. secs (0.u,0.s)
+Chars 2712 - 2793 [apply~iha;~~[~exact~ha~~|~intr...] 0. secs (0.u,0.s)
+Chars 2798 - 2799 [+] 0. secs (0.u,0.s)
+Chars 2800 - 2898 [apply~ihb;~~[~exact~hb~~|~intr...] 0. secs (0.u,0.s)
+Chars 2901 - 2902 [-] 0. secs (0.u,0.s)
+Chars 2903 - 2992 [apply~orb_false_iff~in~hf~as~[...] 0. secs (0.u,0.s)
+Chars 2997 - 2998 [+] 0. secs (0.u,0.s)
+Chars 2999 - 3113 [apply~iha;~~[~exact~ha~~|~intr...] 0. secs (0.u,0.s)
+Chars 3118 - 3119 [+] 0. secs (0.u,0.s)
+Chars 3120 - 3234 [apply~ihv;~~[~exact~hv~~|~intr...] 0. secs (0.u,0.s)
+Chars 3239 - 3240 [+] 0. secs (0.u,0.s)
+Chars 3241 - 3339 [apply~ihb;~~[~exact~hb~~|~intr...] 0. secs (0.u,0.s)
+Chars 3342 - 3343 [-] 0. secs (0.u,0.s)
+Chars 3344 - 3364 [apply~ih;~assumption.] 0. secs (0.u,0.s)
+Chars 3365 - 3369 [Qed.] 0.003 secs (0.003u,0.s)
+Chars 3370 - 3386 [Section~Reading.] 0. secs (0.u,0.s)
+Chars 3387 - 3419 [Context~{V~:~Type}~{ST~:~SetTh...] 0. secs (0.u,0.s)
+Chars 3420 - 3481 [Variables~(cval~:~Name~->~(Nam...] 0. secs (0.u,0.s)
+Chars 3482 - 3945 [Theorem~domain~:~~~forall~np~n...] 0.001 secs (0.001u,0.s)
+Chars 3946 - 3952 [Proof.] 0. secs (0.u,0.s)
+Chars 3955 - 4025 [intros~np~nf~e~ds~body~fs~leaf...] 0. secs (0.u,0.s)
+Chars 4028 - 4083 [set~(p~:=~fun~k~=>~k~<~i~/\~st...] 0. secs (0.u,0.s)
+Chars 4086 - 4116 [assert~(hfree~:~hasFvar~f~=~fa...] 0. secs (0.u,0.s)
+Chars 4119 - 4120 [{] 0. secs (0.u,0.s)
+Chars 4121 - 4237 [pose~proof~~(SourceTableDomain...] 0. secs (0.u,0.s)
+Chars 4242 - 4309 [rewrite~Forall_forall~in~hs;~a...] 0. secs (0.u,0.s)
+Chars 4310 - 4311 [}] 0. secs (0.u,0.s)
+Chars 4314 - 4345 [assert~(hmissing~:~HM.NoBVar~p...] 0. secs (0.u,0.s)
+Chars 4348 - 4349 [{] 0. secs (0.u,0.s)
+Chars 4350 - 4404 [apply~missing_predicate;~[~exa...] 0. secs (0.u,0.s)
+Chars 4409 - 4472 [replace~k~with~(i~-~1~-~(i~-~1...] 1.084 secs (1.076u,0.006s)
+File "./SourceTableUnused.v", line 74, characters 63-66:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds 1.54 peakKiB 485248
+BUILD SourceTableUnused
+Chars 212 - 289 [From~Stdlib~Require~Import~Lis...] 0.087 secs (0.069u,0.018s)
+Chars 290 - 496 [From~ConLeche~Require~Import~S...] 0.165 secs (0.148u,0.015s)
+Chars 497 - 534 [Import~ListNotations~BlockPosi...] 0. secs (0.u,0.s)
+Chars 535 - 560 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 561 - 586 [Module~SourceTableUnused.] 0. secs (0.u,0.s)
+Chars 587 - 613 [Module~B:=~~InductiveBlocks.] 0.006 secs (0.006u,0.s)
+Chars 614 - 642 [Module~HM:=~~HoleMonotonicity.] 0. secs (0.u,0.s)
+Chars 643 - 773 [Lemma~strip_prefix~:~~~forall~...] 0. secs (0.u,0.s)
+Chars 774 - 780 [Proof.] 0. secs (0.u,0.s)
+Chars 783 - 902 [induction~ds;~intros~e~n;~cbn[...] 0.001 secs (0.u,0.s)
+Chars 905 - 966 [rewrite~IHds;~destruct~(B.stri...] 0. secs (0.u,0.s)
+Chars 967 - 971 [Qed.] 0. secs (0.u,0.s)
+Chars 972 - 1101 [Lemma~used_prefix~:~~~forall~n...] 0. secs (0.u,0.s)
+Chars 1102 - 1108 [Proof.] 0. secs (0.u,0.s)
+Chars 1111 - 1185 [intros~np~e~ds~body~hs~j;~dest...] 0. secs (0.u,0.s)
+Chars 1188 - 1346 [unfold~structUsedLater;~~repla...] 0.004 secs (0.003u,0.s)
+Chars 1347 - 1351 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1352 - 1565 [Theorem~raw_missing~:~~~forall...] 0. secs (0.u,0.s)
+Chars 1566 - 1572 [Proof.] 0. secs (0.u,0.s)
+Chars 1575 - 1627 [intros~np~nf~e~ds~body~fs~leaf...] 0. secs (0.u,0.s)
+Chars 1630 - 1718 [rewrite~(used_prefix~_~_~_~_~h...] 0. secs (0.u,0.s)
+Chars 1721 - 1791 [exact~(ConstructorU4Slots.hasL...] 0. secs (0.u,0.s)
+Chars 1792 - 1796 [Qed.] 0. secs (0.u,0.s)
+Chars 1797 - 1906 [Lemma~missing_predicate~:~~~fo...] 0. secs (0.u,0.s)
+Chars 1907 - 1913 [Proof.] 0. secs (0.u,0.s)
+Chars 1916 - 2098 [induction~e~~as~~~[n|~~~~n~~~~...] 0.001 secs (0.001u,0.s)
+Chars 2101 - 2102 [-] 0. secs (0.u,0.s)
+Chars 2103 - 2195 [intro~hp;~specialize~(hn~n~hp)...] 0. secs (0.u,0.s)
+Chars 2198 - 2199 [-] 0. secs (0.u,0.s)
+Chars 2200 - 2242 [apply~orb_false_iff~in~hf~as~[...] 0. secs (0.u,0.s)
+Chars 2247 - 2248 [+] 0. secs (0.u,0.s)
+Chars 2249 - 2330 [apply~iha;~~[~exact~ha~~|~intr...] 0. secs (0.u,0.s)
+Chars 2335 - 2336 [+] 0. secs (0.u,0.s)
+Chars 2337 - 2418 [apply~ihb;~~[~exact~hb~~|~intr...] 0. secs (0.u,0.s)
+Chars 2421 - 2422 [-] 0. secs (0.u,0.s)
+Chars 2423 - 2465 [apply~orb_false_iff~in~hf~as~[...] 0. secs (0.u,0.s)
+Chars 2470 - 2471 [+] 0. secs (0.u,0.s)
+Chars 2472 - 2553 [apply~iha;~~[~exact~ha~~|~intr...] 0. secs (0.u,0.s)
+Chars 2558 - 2559 [+] 0. secs (0.u,0.s)
+Chars 2560 - 2658 [apply~ihb;~~[~exact~hb~~|~intr...] 0. secs (0.u,0.s)
+Chars 2661 - 2662 [-] 0. secs (0.u,0.s)
+Chars 2663 - 2705 [apply~orb_false_iff~in~hf~as~[...] 0. secs (0.u,0.s)
+Chars 2710 - 2711 [+] 0. secs (0.u,0.s)
+Chars 2712 - 2793 [apply~iha;~~[~exact~ha~~|~intr...] 0. secs (0.u,0.s)
+Chars 2798 - 2799 [+] 0. secs (0.u,0.s)
+Chars 2800 - 2898 [apply~ihb;~~[~exact~hb~~|~intr...] 0. secs (0.u,0.s)
+Chars 2901 - 2902 [-] 0. secs (0.u,0.s)
+Chars 2903 - 2992 [apply~orb_false_iff~in~hf~as~[...] 0. secs (0.u,0.s)
+Chars 2997 - 2998 [+] 0. secs (0.u,0.s)
+Chars 2999 - 3113 [apply~iha;~~[~exact~ha~~|~intr...] 0. secs (0.u,0.s)
+Chars 3118 - 3119 [+] 0. secs (0.u,0.s)
+Chars 3120 - 3234 [apply~ihv;~~[~exact~hv~~|~intr...] 0. secs (0.u,0.s)
+Chars 3239 - 3240 [+] 0. secs (0.u,0.s)
+Chars 3241 - 3339 [apply~ihb;~~[~exact~hb~~|~intr...] 0. secs (0.u,0.s)
+Chars 3342 - 3343 [-] 0. secs (0.u,0.s)
+Chars 3344 - 3364 [apply~ih;~assumption.] 0. secs (0.u,0.s)
+Chars 3365 - 3369 [Qed.] 0.003 secs (0.003u,0.s)
+Chars 3370 - 3386 [Section~Reading.] 0. secs (0.u,0.s)
+Chars 3387 - 3419 [Context~{V~:~Type}~{ST~:~SetTh...] 0. secs (0.u,0.s)
+Chars 3420 - 3481 [Variables~(cval~:~Name~->~(Nam...] 0. secs (0.u,0.s)
+Chars 3482 - 3945 [Theorem~domain~:~~~forall~np~n...] 0.001 secs (0.001u,0.s)
+Chars 3946 - 3952 [Proof.] 0. secs (0.u,0.s)
+Chars 3955 - 4025 [intros~np~nf~e~ds~body~fs~leaf...] 0. secs (0.u,0.s)
+Chars 4028 - 4083 [set~(p~:=~fun~k~=>~k~<~i~/\~st...] 0. secs (0.u,0.s)
+Chars 4086 - 4116 [assert~(hfree~:~hasFvar~f~=~fa...] 0. secs (0.u,0.s)
+Chars 4119 - 4120 [{] 0. secs (0.u,0.s)
+Chars 4121 - 4237 [pose~proof~~(SourceTableDomain...] 0. secs (0.u,0.s)
+Chars 4242 - 4309 [rewrite~Forall_forall~in~hs;~a...] 0. secs (0.u,0.s)
+Chars 4310 - 4311 [}] 0. secs (0.u,0.s)
+Chars 4314 - 4345 [assert~(hmissing~:~HM.NoBVar~p...] 0. secs (0.u,0.s)
+Chars 4348 - 4349 [{] 0. secs (0.u,0.s)
+Chars 4350 - 4404 [apply~missing_predicate;~[~exa...] 0. secs (0.u,0.s)
+Chars 4409 - 4495 [pose~proof~~(raw_missing~np~nf...] 0.001 secs (0.001u,0.s)
+Chars 4500 - 4549 [replace~(i~-~1~-~(i~-~1~-~k))~...] 0.004 secs (0.003u,0.s)
+Chars 4550 - 4551 [}] 0. secs (0.u,0.s)
+Chars 4554 - 4623 [assert~(hagree~:~HM.AgreeOff~p...] 0. secs (0.u,0.s)
+Chars 4626 - 4627 [{] 0. secs (0.u,0.s)
+Chars 4628 - 4679 [intros~k~hk;~destruct~(Nat.lt_...] 0. secs (0.u,0.s)
+Chars 4684 - 4685 [-] 0. secs (0.u,0.s)
+Chars 4686 - 4730 [assert~(hu~:~structUsedLater~e...] 0. secs (0.u,0.s)
+Chars 4737 - 4738 [{] 0. secs (0.u,0.s)
+Chars 4739 - 4831 [destruct~(structUsedLater~e~np...] 0. secs (0.u,0.s)
+Chars 4832 - 4833 [}] 0. secs (0.u,0.s)
+Chars 4840 - 4921 [pose~proof~~(BlockParameterVal...] 0.023 secs (0.019u,0.004s)
+Chars 4928 - 5009 [pose~proof~~(BlockParameterVal...] 0.001 secs (0.u,0.s)
+Chars 5016 - 5065 [replace~(length~xs~-~1~-~(i~-~...] 0.008 secs (0.008u,0.s)
+Chars 5072 - 5121 [replace~(length~ys~-~1~-~(i~-~...] 0.009 secs (0.009u,0.s)
+Chars 5128 - 5171 [rewrite~hxx,~hyy;~apply~agree;...] 0.001 secs (0.001u,0.s)
+Chars 5176 - 5177 [-] 0. secs (0.u,0.s)
+Chars 5178 - 5259 [rewrite~!ConstructorReturnRead...] 0.001 secs (0.001u,0.s)
+Chars 5260 - 5261 [}] 0. secs (0.u,0.s)
+Chars 5264 - 5416 [split;~~[~exact~(HM.interp_noB...] 0. secs (0.u,0.s)
+Chars 5417 - 5421 [Qed.] 0.01 secs (0.01u,0.s)
+Chars 5422 - 5434 [End~Reading.] 0. secs (0.u,0.s)
+Chars 5435 - 5457 [End~SourceTableUnused.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 5458 - 5501 [Print~Assumptions~SourceTableU...] 0.11 secs (0.106u,0.003s)
+EXIT 0 seconds 0.51 peakKiB 497164
+BUILD SourceRawFieldDomains
+Chars 210 - 248 [From~Stdlib~Require~Import~Lis...] 0.063 secs (0.048u,0.014s)
+Chars 249 - 588 [From~ConLeche~Require~Import~P...] 0.84 secs (0.772u,0.067s)
+Chars 589 - 610 [Import~ListNotations.] 0. secs (0.u,0.s)
+Chars 611 - 636 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 637 - 666 [Module~SourceRawFieldDomains.] 0. secs (0.u,0.s)
+Chars 667 - 840 [Import~BlockInstallation~Block...] 0.001 secs (0.001u,0.s)
+Chars 841 - 856 [Section~Fields.] 0. secs (0.u,0.s)
+Chars 857 - 908 [Context~{V~:~Type}~(C~:~P.Ops~...] 0. secs (0.u,0.s)
+Chars 909 - 944 [Let~ST~:~SetTheory~V~:=~fromCo...] 0. secs (0.u,0.s)
+Chars 945 - 972 [#[local]~Existing~Instance~ST.] 0. secs (0.u,0.s)
+Chars 973 - 1034 [Variables~(cval~:~Name~->~(Nam...] 0. secs (0.u,0.s)
+Chars 1035 - 1859 [Theorem~reading~:~~~forall~ops...] 0.006 secs (0.006u,0.s)
+Chars 1860 - 1866 [Proof.] 0. secs (0.u,0.s)
+Chars 1869 - 2033 [intros~ops~ctx~prog~hwh~names~...] 0. secs (0.u,0.s)
+Chars 2036 - 2216 [destruct~~(DeclaredFieldDomain...] 0.001 secs (0.001u,0.s)
+Chars 2219 - 2309 [destruct~(fieldsD_opened~ops~e...] 0.001 secs (0.001u,0.s)
+Chars 2312 - 2422 [pose~proof~~(SpecializedTelesc...] 0. secs (0.u,0.s)
+Chars 2425 - 2449 [rewrite~hvs~in~hdomains.] 0. secs (0.u,0.s)
+Chars 2452 - 2579 [pose~proof~~(fieldsD_domains~C...] 0. secs (0.u,0.s)
+Chars 2582 - 2608 [rewrite~hdomains~in~hnorm.] 0. secs (0.u,0.s)
+Chars 2611 - 2669 [eapply~ConstructorFieldDomains...] 0.001 secs (0.001u,0.s)
+Chars 2672 - 2762 [apply~ConstructorFieldDomains....] 0.001 secs (0.001u,0.s)
+Chars 2763 - 2767 [Qed.] 0.004 secs (0.004u,0.s)
+Chars 2768 - 2779 [End~Fields.] 0.001 secs (0.001u,0.s)
+Chars 2780 - 2806 [End~SourceRawFieldDomains.] 0.002 secs (0.002u,0.s)
+Closed under the global context
+Chars 2807 - 2855 [Print~Assumptions~SourceRawFie...] 0.219 secs (0.201u,0.013s)
+EXIT 0 seconds 1.27 peakKiB 632208
+BUILD SourceRawTelescope
+Chars 135 - 188 [From~Stdlib~Require~Import~Lis...] 0.043 secs (0.035u,0.008s)
+Chars 189 - 273 [From~ConLeche~Require~Import~S...] 0.095 secs (0.083u,0.011s)
+Chars 274 - 295 [Import~ListNotations.] 0. secs (0.u,0.s)
+Chars 296 - 321 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 322 - 348 [Module~SourceRawTelescope.] 0. secs (0.u,0.s)
+Chars 349 - 375 [Module~B:=~~InductiveBlocks.] 0.006 secs (0.005u,0.s)
+Chars 376 - 404 [Module~HM:=~~HoleMonotonicity.] 0.001 secs (0.001u,0.s)
+Chars 405 - 420 [Section~Fields.] 0. secs (0.u,0.s)
+Chars 421 - 453 [Context~{V~:~Type}~{ST~:~SetTh...] 0. secs (0.u,0.s)
+Chars 454 - 515 [Variables~(cval~:~Name~->~(Nam...] 0. secs (0.u,0.s)
+Chars 516 - 740 [Fixpoint~Good~(fs~:~list~Expr)...] 0. secs (0.u,0.s)
+Chars 741 - 832 [Theorem~good~:~~~forall~fs~tai...] 0. secs (0.u,0.s)
+Chars 833 - 839 [Proof.] 0. secs (0.u,0.s)
+Chars 842 - 885 [induction~fs;~intros~tail~rho~...] 0. secs (0.u,0.s)
+Chars 888 - 952 [cbn[B.mkPis~WellDenoted]~in~hw...] 0. secs (0.u,0.s)
+Chars 955 - 1036 [split;~~[~exact~hwa~~|~split;~...] 0. secs (0.u,0.s)
+Chars 1037 - 1041 [Qed.] 0. secs (0.u,0.s)
+Chars 1042 - 1212 [Theorem~tail~:~~~forall~fs~bod...] 0. secs (0.u,0.s)
+Chars 1213 - 1219 [Proof.] 0. secs (0.u,0.s)
+Chars 1222 - 1315 [induction~fs;~intros~body~rho~...] 0. secs (0.u,0.s)
+Chars 1318 - 1405 [destruct~hx~as~[hx~hxs];~cbn[B...] 0. secs (0.u,0.s)
+Chars 1408 - 1452 [exact~(IHfs~body~(push~x~rho)~...] 0. secs (0.u,0.s)
+Chars 1453 - 1457 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1458 - 1692 [Theorem~constructor~:~~~forall...] 0. secs (0.u,0.s)
+Chars 1693 - 1699 [Proof.] 0. secs (0.u,0.s)
+Chars 1702 - 1756 [intros~np~nf~cty~pds~body~fs~l...] 0. secs (0.u,0.s)
+Chars 1759 - 1808 [destruct~(B.stripPis_rebuild~_...] 0. secs (0.u,0.s)
+Chars 1811 - 1856 [pose~proof~(tail~pds~body~rho~...] 0. secs (0.u,0.s)
+Chars 1859 - 1933 [destruct~(B.stripPis_rebuild~_...] 0. secs (0.u,0.s)
+Chars 1934 - 1938 [Qed.] 0. secs (0.u,0.s)
+Chars 1939 - 2238 [Theorem~selected~:~~~forall~fs...] 0. secs (0.u,0.s)
+Chars 2239 - 2245 [Proof.] 0. secs (0.u,0.s)
+Chars 2248 - 2371 [induction~fs~as~[|~f~fs~ih];~i...] 0.001 secs (0.001u,0.s)
+File "./SourceRawTelescope.v", line 46, characters 2-84:
+Warning: Unused introduction patterns: hw [ht hg]
+[unused-intro-pattern,tactics,default]
+File "./SourceRawTelescope.v", line 46, characters 2-84:
+Warning: Unused introduction patterns: hm hx
+[unused-intro-pattern,tactics,default]
+Chars 2374 - 2456 [destruct~hg~as~[hw~[ht~hg]];~d...] 0. secs (0.u,0.s)
+Chars 2459 - 2460 [-] 0. secs (0.u,0.s)
+Chars 2461 - 2520 [inversion~hf;~inversion~hy;~su...] 0. secs (0.u,0.s)
+Chars 2523 - 2524 [-] 0. secs (0.u,0.s)
+Chars 2525 - 2572 [exact~(ih~(push~x~rho)~xs~(hg~...] 0. secs (0.u,0.s)
+File "./SourceRawTelescope.v", line 48, characters 10-12:
+Error: The variable ih was not found in the current environment.
+
+EXIT 1 seconds 0.25 peakKiB 632208
+BUILD SourceRawFieldDomains
+Chars 210 - 248 [From~Stdlib~Require~Import~Lis...] 0.037 secs (0.032u,0.005s)
+Chars 249 - 664 [From~ConLeche~Require~Import~P...] 0.699 secs (0.645u,0.053s)
+Chars 665 - 686 [Import~ListNotations.] 0. secs (0.u,0.s)
+Chars 687 - 712 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 713 - 742 [Module~SourceRawFieldDomains.] 0. secs (0.u,0.s)
+Chars 743 - 916 [Import~BlockInstallation~Block...] 0. secs (0.u,0.s)
+Chars 917 - 932 [Section~Fields.] 0. secs (0.u,0.s)
+Chars 933 - 984 [Context~{V~:~Type}~(C~:~P.Ops~...] 0. secs (0.u,0.s)
+Chars 985 - 1020 [Let~ST~:~SetTheory~V~:=~fromCo...] 0. secs (0.u,0.s)
+Chars 1021 - 1048 [#[local]~Existing~Instance~ST.] 0. secs (0.u,0.s)
+Chars 1049 - 1103 [Variables~(env~:~Env)~(model~:...] 0. secs (0.u,0.s)
+Chars 1104 - 1145 [#[local]~Abbreviation~cval~:=~...] 0. secs (0.u,0.s)
+Chars 1146 - 2020 [Theorem~reading~:~~~forall~ops...] 0.002 secs (0.002u,0.s)
+Chars 2021 - 2027 [Proof.] 0. secs (0.u,0.s)
+Chars 2030 - 2187 [intros~ops~ctx~prog~hwh~names~...] 0. secs (0.u,0.s)
+Chars 2190 - 2307 [pose~proof~~(SourceFramedReadi...] 0. secs (0.u,0.s)
+Chars 2310 - 2490 [destruct~~(DeclaredFieldDomain...] 0. secs (0.u,0.s)
+Chars 2493 - 2583 [destruct~(fieldsD_opened~ops~e...] 0. secs (0.u,0.s)
+Chars 2586 - 2696 [pose~proof~~(SpecializedTelesc...] 0. secs (0.u,0.s)
+Chars 2699 - 2723 [rewrite~hvs~in~hdomains.] 0. secs (0.u,0.s)
+Chars 2726 - 2862 [pose~proof~~(SourceTelescopeDo...] 0. secs (0.u,0.s)
+Chars 2865 - 2891 [rewrite~hdomains~in~hnorm.] 0. secs (0.u,0.s)
+Chars 2894 - 2952 [eapply~ConstructorFieldDomains...] 0. secs (0.u,0.s)
+Chars 2955 - 3045 [apply~ConstructorFieldDomains....] 0. secs (0.u,0.s)
+Chars 3046 - 3050 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 3051 - 3062 [End~Fields.] 0. secs (0.u,0.s)
+Chars 3063 - 3089 [End~SourceRawFieldDomains.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 3090 - 3138 [Print~Assumptions~SourceRawFie...] 0.218 secs (0.208u,0.009s)
+EXIT 0 seconds 1.01 peakKiB 692256
+BUILD SourceRawTelescope
+Chars 135 - 188 [From~Stdlib~Require~Import~Lis...] 0.038 secs (0.027u,0.01s)
+Chars 189 - 273 [From~ConLeche~Require~Import~S...] 0.073 secs (0.068u,0.005s)
+Chars 274 - 295 [Import~ListNotations.] 0. secs (0.u,0.s)
+Chars 296 - 321 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 322 - 348 [Module~SourceRawTelescope.] 0. secs (0.u,0.s)
+Chars 349 - 375 [Module~B:=~~InductiveBlocks.] 0.006 secs (0.006u,0.s)
+Chars 376 - 404 [Module~HM:=~~HoleMonotonicity.] 0. secs (0.u,0.s)
+Chars 405 - 420 [Section~Fields.] 0. secs (0.u,0.s)
+Chars 421 - 453 [Context~{V~:~Type}~{ST~:~SetTh...] 0. secs (0.u,0.s)
+Chars 454 - 515 [Variables~(cval~:~Name~->~(Nam...] 0. secs (0.u,0.s)
+Chars 516 - 740 [Fixpoint~Good~(fs~:~list~Expr)...] 0. secs (0.u,0.s)
+Chars 741 - 832 [Theorem~good~:~~~forall~fs~tai...] 0. secs (0.u,0.s)
+Chars 833 - 839 [Proof.] 0. secs (0.u,0.s)
+Chars 842 - 885 [induction~fs;~intros~tail~rho~...] 0. secs (0.u,0.s)
+Chars 888 - 952 [cbn[B.mkPis~WellDenoted]~in~hw...] 0. secs (0.u,0.s)
+Chars 955 - 1036 [split;~~[~exact~hwa~~|~split;~...] 0. secs (0.u,0.s)
+Chars 1037 - 1041 [Qed.] 0. secs (0.u,0.s)
+Chars 1042 - 1212 [Theorem~tail~:~~~forall~fs~bod...] 0. secs (0.u,0.s)
+Chars 1213 - 1219 [Proof.] 0. secs (0.u,0.s)
+Chars 1222 - 1315 [induction~fs;~intros~body~rho~...] 0. secs (0.u,0.s)
+Chars 1318 - 1405 [destruct~hx~as~[hx~hxs];~cbn[B...] 0. secs (0.u,0.s)
+Chars 1408 - 1452 [exact~(IHfs~body~(push~x~rho)~...] 0. secs (0.u,0.s)
+Chars 1453 - 1457 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1458 - 1692 [Theorem~constructor~:~~~forall...] 0. secs (0.u,0.s)
+Chars 1693 - 1699 [Proof.] 0. secs (0.u,0.s)
+Chars 1702 - 1756 [intros~np~nf~cty~pds~body~fs~l...] 0. secs (0.u,0.s)
+Chars 1759 - 1808 [destruct~(B.stripPis_rebuild~_...] 0. secs (0.u,0.s)
+Chars 1811 - 1856 [pose~proof~(tail~pds~body~rho~...] 0. secs (0.u,0.s)
+Chars 1859 - 1933 [destruct~(B.stripPis_rebuild~_...] 0. secs (0.u,0.s)
+Chars 1934 - 1938 [Qed.] 0. secs (0.u,0.s)
+Chars 1939 - 2238 [Theorem~selected~:~~~forall~fs...] 0. secs (0.u,0.s)
+Chars 2239 - 2245 [Proof.] 0. secs (0.u,0.s)
+Chars 2248 - 2406 [induction~fs~as~[|~f~fs~ih];~i...] 0.001 secs (0.u,0.s)
+Chars 2409 - 2491 [destruct~hg~as~[hw~[ht~hg]];~d...] 0. secs (0.u,0.s)
+Chars 2494 - 2495 [-] 0. secs (0.u,0.s)
+Chars 2496 - 2555 [inversion~hf;~inversion~hy;~su...] 0.037 secs (0.031u,0.005s)
+Chars 2558 - 2559 [-] 0. secs (0.u,0.s)
+Chars 2560 - 2607 [exact~(ih~(push~x~rho)~xs~(hg~...] 0. secs (0.u,0.s)
+Chars 2608 - 2612 [Qed.] 0.002 secs (0.002u,0.s)
+Chars 2613 - 2624 [End~Fields.] 0. secs (0.u,0.s)
+Chars 2625 - 2648 [End~SourceRawTelescope.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 2649 - 2698 [Print~Assumptions~SourceRawTel...] 0.001 secs (0.001u,0.s)
+Closed under the global context
+Chars 2699 - 2745 [Print~Assumptions~SourceRawTel...] 0. secs (0.u,0.s)
+EXIT 0 seconds 0.25 peakKiB 692256
+BUILD SourceTableSelected
+Chars 208 - 285 [From~Stdlib~Require~Import~Lis...] 0.099 secs (0.084u,0.014s)
+Chars 286 - 607 [From~ConLeche~Require~Import~S...] 0.19 secs (0.173u,0.014s)
+Chars 608 - 665 [Import~ListNotations~BlockPosi...] 0. secs (0.u,0.s)
+Chars 666 - 691 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 692 - 719 [Module~SourceTableSelected.] 0. secs (0.u,0.s)
+Chars 720 - 746 [Module~B:=~~InductiveBlocks.] 0.006 secs (0.006u,0.s)
+Chars 747 - 775 [Module~HM:=~~HoleMonotonicity.] 0. secs (0.u,0.s)
+Chars 776 - 805 [Module~D:=~~SourceTableDomains.] 0.007 secs (0.007u,0.s)
+Chars 806 - 822 [Section~Reading.] 0. secs (0.u,0.s)
+Chars 823 - 855 [Context~{V~:~Type}~{ST~:~SetTh...] 0. secs (0.u,0.s)
+Chars 856 - 917 [Variables~(cval~:~Name~->~(Nam...] 0. secs (0.u,0.s)
+Chars 918 - 1112 [Fixpoint~At~(fs~:~list~Expr)~(...] 0. secs (0.u,0.s)
+Chars 1113 - 1281 [Theorem~selected~:~~~forall~fs...] 0. secs (0.u,0.s)
+Chars 1282 - 1288 [Proof.] 0. secs (0.u,0.s)
+Chars 1291 - 1393 [induction~fs;~intros~xs~i~f~x~...] 0.001 secs (0.001u,0.s)
+Chars 1396 - 1397 [-] 0. secs (0.u,0.s)
+Chars 1398 - 1429 [inversion~hf;~subst;~reflexivity.] 0. secs (0.u,0.s)
+Chars 1432 - 1433 [-] 0. secs (0.u,0.s)
+Chars 1434 - 1473 [exact~(IHfs~xs~i~f~x~hf~hx~(pu...] 0. secs (0.u,0.s)
+Chars 1474 - 1478 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1479 - 1770 [Theorem~substituted~:~~~forall...] 0. secs (0.u,0.s)
+Chars 1771 - 1777 [Proof.] 0. secs (0.u,0.s)
+Chars 1780 - 1877 [intros~fs~hf;~induction~hf~as~...] 0.001 secs (0.001u,0.s)
+Chars 1880 - 1881 [-] 0. secs (0.u,0.s)
+Chars 1882 - 1966 [exact~~~(SourceTableSubstituti...] 0. secs (0.u,0.s)
+Chars 1969 - 1970 [-] 0. secs (0.u,0.s)
+Chars 1971 - 1998 [cbn[D.substituteFields~At].] 0. secs (0.u,0.s)
+Chars 2003 - 2170 [rewrite~<-~(SpecializedTelesco...] 0. secs (0.u,0.s)
+Chars 2175 - 2262 [replace~(S~(length~prior))~wit...] 0.001 secs (0.001u,0.s)
+Chars 2267 - 2305 [exact~(ih~v~hv~(prior~++~[x])~...] 0. secs (0.u,0.s)
+Chars 2306 - 2310 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 2311 - 2666 [Theorem~compiled~:~~~forall~n~...] 0.001 secs (0.001u,0.s)
+Chars 2667 - 2673 [Proof.] 0. secs (0.u,0.s)
+Chars 2676 - 2747 [induction~n;~intros~t~k~e~bodi...] 0. secs (0.u,0.s)
+Chars 2750 - 2751 [-] 0. secs (0.u,0.s)
+Chars 2752 - 2831 [cbn[structProjBodiesGo]~in~hr;...] 0. secs (0.u,0.s)
+Chars 2834 - 2835 [-] 0. secs (0.u,0.s)
+Chars 2836 - 2885 [destruct~e;~try~discriminate;~...] 0.002 secs (0.002u,0.s)
+Chars 2890 - 2974 [destruct~(B.stripPis~n~e2)~as~...] 0.002 secs (0.002u,0.s)
+Chars 2979 - 3123 [cbn[structProjBodiesGo]~in~hr;...] 0.001 secs (0.001u,0.s)
+Chars 3128 - 3208 [inversion~hr;~subst~bodies;~cb...] 0. secs (0.u,0.s)
+Chars 3213 - 3278 [destruct~i;~cbn[nth_error]~in~...] 0. secs (0.u,0.s)
+Chars 3283 - 3299 [cbn[seq~map~At].] 0. secs (0.u,0.s)
+Chars 3304 - 3673 [rewrite~~(IHn~t~(S~k)~(instant...] 0.029 secs (0.026u,0.002s)
+Chars 3678 - 3775 [assert~(hv~:~WellDenoted~cval~...] 0. secs (0.u,0.s)
+Chars 3780 - 3922 [exact~~~(substituted~gs~(D.str...] 0. secs (0.u,0.s)
+Chars 3923 - 3927 [Qed.] 0.005 secs (0.005u,0.s)
+Chars 3928 - 4343 [Theorem~parameters~:~~~forall~...] 0.001 secs (0.001u,0.s)
+Chars 4344 - 4350 [Proof.] 0. secs (0.u,0.s)
+Chars 4353 - 4456 [induction~args~as~[|~a~args~ih...] 0. secs (0.u,0.s)
+Chars 4459 - 4460 [-] 0. secs (0.u,0.s)
+Chars 4461 - 4560 [cbn[instPisAtLift]~in~hr;~inve...] 0.001 secs (0.001u,0.s)
+Chars 4565 - 4613 [rewrite~hf~in~hg;~inversion~hg...] 0.001 secs (0.001u,0.s)
+Chars 4616 - 4617 [-] 0. secs (0.u,0.s)
+Chars 4618 - 4674 [destruct~e;~try~discriminate;~...] 0.002 secs (0.002u,0.s)
+Chars 4679 - 4774 [destruct~(B.stripPis~(length~a...] 0.002 secs (0.002u,0.s)
+Chars 4779 - 4924 [cbn[hasFvar]~in~he;~apply~orb_...] 0.001 secs (0.001u,0.s)
+Chars 4929 - 5303 [rewrite~~(ih~(instantiate1Lift...] 0.002 secs (0.002u,0.s)
+Chars 5308 - 5401 [pose~proof~~(D.strip_closed~_~...] 0. secs (0.u,0.s)
+Chars 5406 - 5494 [pose~proof~~(substituted~fs~hf...] 0. secs (0.u,0.s)
+Chars 5499 - 5533 [rewrite~length_map~in~hd;~exac...] 0. secs (0.u,0.s)
+Chars 5534 - 5538 [Qed.] 0.005 secs (0.005u,0.s)
+Chars 5539 - 5709 [Theorem~base~:~~~forall~fs~k,~...] 0. secs (0.u,0.s)
+Chars 5710 - 5716 [Proof.] 0. secs (0.u,0.s)
+Chars 5719 - 5799 [induction~fs~as~[|~f~fs~ih];~i...] 0.003 secs (0.002u,0.s)
+Chars 5802 - 5803 [-] 0. secs (0.u,0.s)
+Chars 5804 - 5867 [destruct~hs~as~[hb~hs];~apply~...] 0. secs (0.u,0.s)
+Chars 5872 - 5873 [+] 0. secs (0.u,0.s)
+Chars 5874 - 5919 [exact~(proj2~(SourceFrame.boun...] 0. secs (0.u,0.s)
+Chars 5924 - 5925 [+] 0. secs (0.u,0.s)
+Chars 5926 - 6002 [intros~j~hj;~apply~Constructor...] 0. secs (0.u,0.s)
+Chars 6005 - 6006 [-] 0. secs (0.u,0.s)
+Chars 6007 - 6037 [destruct~hs~as~[hb~hs];~cbn[At].] 0. secs (0.u,0.s)
+Chars 6042 - 6172 [rewrite~<-~(SpecializedTelesco...] 0. secs (0.u,0.s)
+Chars 6177 - 6249 [apply~(ih~(S~k)~hs~(ps~++~[x])...] 0. secs (0.u,0.s)
+Chars 6250 - 6254 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 6255 - 6792 [Theorem~generated~:~~~forall~t...] 0.001 secs (0.001u,0.s)
+Chars 6793 - 6799 [Proof.] 0. secs (0.u,0.s)
+Chars 6802 - 6907 [intros~t~np~nf~cty~bodies~pds~...] 0. secs (0.u,0.s)
+Chars 6910 - 6969 [set~(frame~:=~SourceProjection...] 0. secs (0.u,0.s)
+Chars 6972 - 7079 [unfold~structProjBodies~in~hr;...] 0. secs (0.u,0.s)
+Chars 7082 - 7140 [change~(structProjBodiesGo~t~n...] 0. secs (0.u,0.s)
+Chars 7143 - 7246 [assert~(hl~:~length~(structPro...] 0. secs (0.u,0.s)
+Chars 7249 - 7337 [assert~(hp'~:~B.stripPis~(leng...] 0. secs (0.u,0.s)
+Chars 7340 - 7419 [destruct~(SourceTableParameter...] 0. secs (0.u,0.s)
+Chars 7422 - 7529 [pose~proof~~(SourceTableParame...] 0. secs (0.u,0.s)
+Chars 7532 - 7648 [rewrite~~(compiled~nf~t~0~resu...] 0.003 secs (0.003u,0.s)
+Chars 7651 - 7707 [assert~(hzero~:~frame~0~=~majo...] 0. secs (0.u,0.s)
+Chars 7710 - 7949 [rewrite~~(parameters~(structPr...] 0.002 secs (0.002u,0.s)
+Chars 7952 - 8048 [unfold~frame~at~1;~~rewrite~~~...] 0. secs (0.u,0.s)
+Chars 8051 - 8166 [pose~proof~~(proj2~~~~~(Source...] 0. secs (0.u,0.s)
+Chars 8169 - 8252 [pose~proof~(proj1~(SourceTable...] 0. secs (0.u,0.s)
+Chars 8255 - 8308 [exact~(base~fs~np~hfields~ps~f...] 0. secs (0.u,0.s)
+Chars 8309 - 8313 [Qed.] 0.002 secs (0.002u,0.s)
+Chars 8314 - 8326 [End~Reading.] 0. secs (0.u,0.s)
+Chars 8327 - 8351 [End~SourceTableSelected.] 0.001 secs (0.001u,0.s)
+Closed under the global context
+Chars 8352 - 8400 [Print~Assumptions~SourceTableS...] 0.128 secs (0.124u,0.003s)
+EXIT 0 seconds 0.76 peakKiB 505236
+BUILD SourceProjectionPayload
+Chars 186 - 253 [From~Stdlib~Require~Import~Lis...] 0.112 secs (0.091u,0.021s)
+Chars 254 - 519 [From~ConLeche~Require~Import~S...] 0.652 secs (0.612u,0.039s)
+Chars 520 - 577 [Import~ListNotations~BlockPosi...] 0. secs (0.u,0.s)
+Chars 578 - 603 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 604 - 635 [Module~SourceProjectionPayload.] 0. secs (0.u,0.s)
+Chars 636 - 662 [Module~B:=~~InductiveBlocks.] 0.007 secs (0.007u,0.s)
+Chars 663 - 691 [Module~HM:=~~HoleMonotonicity.] 0. secs (0.u,0.s)
+Chars 692 - 721 [Module~D:=~~SourceTableDomains.] 0.008 secs (0.008u,0.s)
+Chars 722 - 738 [Section~Payload.] 0. secs (0.u,0.s)
+Chars 739 - 771 [Context~{V~:~Type}~{ST~:~SetTh...] 0. secs (0.u,0.s)
+Chars 772 - 833 [Variables~(cval~:~Name~->~(Nam...] 0. secs (0.u,0.s)
+Chars 834 - 903 [Definition~projected~(major~:~...] 0. secs (0.u,0.s)
+Chars 904 - 998 [Lemma~projected_nth~:~~~forall...] 0. secs (0.u,0.s)
+Chars 999 - 1005 [Proof.] 0. secs (0.u,0.s)
+Chars 1008 - 1081 [intros~major~n~i~hi;~unfold~pr...] 0. secs (0.u,0.s)
+Chars 1084 - 1159 [assert~(hb~:~(i~<?~n)~=~true)~...] 0. secs (0.u,0.s)
+Chars 1160 - 1164 [Qed.] 0. secs (0.u,0.s)
+Chars 1165 - 1363 [Lemma~domain_value~:~~~forall~...] 0. secs (0.u,0.s)
+Chars 1364 - 1370 [Proof.] 0. secs (0.u,0.s)
+Chars 1373 - 1475 [induction~fs;~intros~xs~i~f~x~...] 0.002 secs (0.002u,0.s)
+Chars 1478 - 1479 [-] 0. secs (0.u,0.s)
+Chars 1480 - 1511 [inversion~hf;~subst;~reflexivity.] 0. secs (0.u,0.s)
+Chars 1514 - 1515 [-] 0. secs (0.u,0.s)
+Chars 1516 - 1555 [exact~(IHfs~xs~i~f~x~hf~hx~(pu...] 0. secs (0.u,0.s)
+Chars 1556 - 1560 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1561 - 2461 [Theorem~selected~:~~~forall~t~...] 0.003 secs (0.002u,0.s)
+Chars 2462 - 2468 [Proof.] 0. secs (0.u,0.s)
+Chars 2471 - 2614 [intros~t~np~nf~cty~bodies~pds~...] 0. secs (0.u,0.s)
+Chars 2617 - 2672 [pose~proof~(proj1~(B.stripPis_...] 0. secs (0.u,0.s)
+Chars 2675 - 2754 [assert~(hi~:~i~<~nf)~by~~(rewr...] 0. secs (0.u,0.s)
+Chars 2757 - 2864 [pose~proof~~(ConstructorReturn...] 0. secs (0.u,0.s)
+Chars 2867 - 2895 [set~(ys~:=~projected~major~nf).] 0. secs (0.u,0.s)
+Chars 2898 - 2988 [assert~(hys~:~length~ys~=~nf)~...] 0. secs (0.u,0.s)
+Chars 2991 - 3072 [assert~(hyi~:~nth_error~ys~i~=...] 0. secs (0.u,0.s)
+Chars 3075 - 3195 [destruct~~(SourceRawTelescope....] 0. secs (0.u,0.s)
+Chars 3198 - 3624 [destruct~~(SourceTableUnused.d...] 0.008 secs (0.008u,0.s)
+File "./SourceProjectionPayload.v", line 56, characters 6-72:
+Error: Found no subterm matching "nth j (projected major nf) pt"
+in the current goal.
+
+EXIT 1 seconds 1.01 peakKiB 616652
+BUILD SourceProjectionPayload
+Chars 186 - 253 [From~Stdlib~Require~Import~Lis...] 0.136 secs (0.115u,0.02s)
+Chars 254 - 519 [From~ConLeche~Require~Import~S...] 0.838 secs (0.786u,0.051s)
+Chars 520 - 577 [Import~ListNotations~BlockPosi...] 0.001 secs (0.001u,0.s)
+Chars 578 - 603 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 604 - 635 [Module~SourceProjectionPayload.] 0. secs (0.u,0.s)
+Chars 636 - 662 [Module~B:=~~InductiveBlocks.] 0.007 secs (0.007u,0.s)
+Chars 663 - 691 [Module~HM:=~~HoleMonotonicity.] 0.002 secs (0.002u,0.s)
+Chars 692 - 721 [Module~D:=~~SourceTableDomains.] 0.009 secs (0.009u,0.s)
+Chars 722 - 738 [Section~Payload.] 0. secs (0.u,0.s)
+Chars 739 - 771 [Context~{V~:~Type}~{ST~:~SetTh...] 0.001 secs (0.001u,0.s)
+Chars 772 - 833 [Variables~(cval~:~Name~->~(Nam...] 0. secs (0.u,0.s)
+Chars 834 - 903 [Definition~projected~(major~:~...] 0. secs (0.u,0.s)
+Chars 904 - 998 [Lemma~projected_nth~:~~~forall...] 0. secs (0.u,0.s)
+Chars 999 - 1005 [Proof.] 0. secs (0.u,0.s)
+Chars 1008 - 1081 [intros~major~n~i~hi;~unfold~pr...] 0. secs (0.u,0.s)
+Chars 1084 - 1159 [assert~(hb~:~(i~<?~n)~=~true)~...] 0. secs (0.u,0.s)
+Chars 1160 - 1164 [Qed.] 0. secs (0.u,0.s)
+Chars 1165 - 1363 [Lemma~domain_value~:~~~forall~...] 0. secs (0.u,0.s)
+Chars 1364 - 1370 [Proof.] 0. secs (0.u,0.s)
+Chars 1373 - 1475 [induction~fs;~intros~xs~i~f~x~...] 0.002 secs (0.002u,0.s)
+Chars 1478 - 1479 [-] 0. secs (0.u,0.s)
+Chars 1480 - 1511 [inversion~hf;~subst;~reflexivity.] 0. secs (0.u,0.s)
+Chars 1514 - 1515 [-] 0. secs (0.u,0.s)
+Chars 1516 - 1555 [exact~(IHfs~xs~i~f~x~hf~hx~(pu...] 0. secs (0.u,0.s)
+Chars 1556 - 1560 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1561 - 2461 [Theorem~selected~:~~~forall~t~...] 0.003 secs (0.003u,0.s)
+Chars 2462 - 2468 [Proof.] 0. secs (0.u,0.s)
+Chars 2471 - 2614 [intros~t~np~nf~cty~bodies~pds~...] 0. secs (0.u,0.s)
+Chars 2617 - 2672 [pose~proof~(proj1~(B.stripPis_...] 0. secs (0.u,0.s)
+Chars 2675 - 2754 [assert~(hi~:~i~<~nf)~by~~(rewr...] 0.001 secs (0.001u,0.s)
+Chars 2757 - 2864 [pose~proof~~(ConstructorReturn...] 0. secs (0.u,0.s)
+Chars 2867 - 2895 [set~(ys~:=~projected~major~nf).] 0. secs (0.u,0.s)
+Chars 2898 - 2988 [assert~(hys~:~length~ys~=~nf)~...] 0. secs (0.u,0.s)
+Chars 2991 - 3072 [assert~(hyi~:~nth_error~ys~i~=...] 0. secs (0.u,0.s)
+Chars 3075 - 3195 [destruct~~(SourceRawTelescope....] 0. secs (0.u,0.s)
+Chars 3198 - 3634 [destruct~~(SourceTableUnused.d...] 0.015 secs (0.014u,0.s)
+Chars 3637 - 3786 [destruct~~(SourceTableBodies.g...] 0.001 secs (0.001u,0.s)
+Chars 3789 - 3939 [change~~~(map~(interp~cval~env...] 0.001 secs (0.u,0.s)
+Chars 3942 - 4002 [pose~proof~(f_equal~(fun~vs~=>...] 0. secs (0.u,0.s)
+Chars 4005 - 4148 [rewrite~nth_error_map,~hbody,~...] 0.001 secs (0.001u,0.s)
+File "./SourceProjectionPayload.v", line 62, characters 2-87:
+Error: Found no subterm matching "nth_error (map ?M1669 ?M1671) ?M1670"
+in hvalue.
+
+EXIT 1 seconds 1.26 peakKiB 614764
+BUILD SourceProjectionPayload
+Chars 186 - 253 [From~Stdlib~Require~Import~Lis...] 0.095 secs (0.082u,0.013s)
+Chars 254 - 519 [From~ConLeche~Require~Import~S...] 0.657 secs (0.609u,0.047s)
+Chars 520 - 577 [Import~ListNotations~BlockPosi...] 0. secs (0.u,0.s)
+Chars 578 - 603 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 604 - 635 [Module~SourceProjectionPayload.] 0. secs (0.u,0.s)
+Chars 636 - 662 [Module~B:=~~InductiveBlocks.] 0.006 secs (0.006u,0.s)
+Chars 663 - 691 [Module~HM:=~~HoleMonotonicity.] 0.001 secs (0.001u,0.s)
+Chars 692 - 721 [Module~D:=~~SourceTableDomains.] 0.008 secs (0.008u,0.s)
+Chars 722 - 738 [Section~Payload.] 0. secs (0.u,0.s)
+Chars 739 - 771 [Context~{V~:~Type}~{ST~:~SetTh...] 0. secs (0.u,0.s)
+Chars 772 - 833 [Variables~(cval~:~Name~->~(Nam...] 0. secs (0.u,0.s)
+Chars 834 - 903 [Definition~projected~(major~:~...] 0. secs (0.u,0.s)
+Chars 904 - 998 [Lemma~projected_nth~:~~~forall...] 0. secs (0.u,0.s)
+Chars 999 - 1005 [Proof.] 0. secs (0.u,0.s)
+Chars 1008 - 1081 [intros~major~n~i~hi;~unfold~pr...] 0. secs (0.u,0.s)
+Chars 1084 - 1159 [assert~(hb~:~(i~<?~n)~=~true)~...] 0. secs (0.u,0.s)
+Chars 1160 - 1164 [Qed.] 0. secs (0.u,0.s)
+Chars 1165 - 1363 [Lemma~domain_value~:~~~forall~...] 0. secs (0.u,0.s)
+Chars 1364 - 1370 [Proof.] 0. secs (0.u,0.s)
+Chars 1373 - 1475 [induction~fs;~intros~xs~i~f~x~...] 0.002 secs (0.002u,0.s)
+Chars 1478 - 1479 [-] 0. secs (0.u,0.s)
+Chars 1480 - 1511 [inversion~hf;~subst;~reflexivity.] 0. secs (0.u,0.s)
+Chars 1514 - 1515 [-] 0. secs (0.u,0.s)
+Chars 1516 - 1555 [exact~(IHfs~xs~i~f~x~hf~hx~(pu...] 0. secs (0.u,0.s)
+Chars 1556 - 1560 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1561 - 2461 [Theorem~selected~:~~~forall~t~...] 0.003 secs (0.003u,0.s)
+Chars 2462 - 2468 [Proof.] 0. secs (0.u,0.s)
+Chars 2471 - 2614 [intros~t~np~nf~cty~bodies~pds~...] 0. secs (0.u,0.s)
+Chars 2617 - 2672 [pose~proof~(proj1~(B.stripPis_...] 0. secs (0.u,0.s)
+Chars 2675 - 2754 [assert~(hi~:~i~<~nf)~by~~(rewr...] 0. secs (0.u,0.s)
+Chars 2757 - 2864 [pose~proof~~(ConstructorReturn...] 0. secs (0.u,0.s)
+Chars 2867 - 2895 [set~(ys~:=~projected~major~nf).] 0. secs (0.u,0.s)
+Chars 2898 - 2988 [assert~(hys~:~length~ys~=~nf)~...] 0. secs (0.u,0.s)
+Chars 2991 - 3072 [assert~(hyi~:~nth_error~ys~i~=...] 0. secs (0.u,0.s)
+Chars 3075 - 3195 [destruct~~(SourceRawTelescope....] 0. secs (0.u,0.s)
+Chars 3198 - 3634 [destruct~~(SourceTableUnused.d...] 0.01 secs (0.01u,0.s)
+Chars 3637 - 3786 [destruct~~(SourceTableBodies.g...] 0.001 secs (0.001u,0.s)
+Chars 3789 - 3939 [change~~~(map~(interp~cval~env...] 0. secs (0.u,0.s)
+Chars 3942 - 4002 [pose~proof~(f_equal~(fun~vs~=>...] 0. secs (0.u,0.s)
+Chars 4005 - 4024 [cbn~beta~in~hvalue.] 0. secs (0.u,0.s)
+Chars 4027 - 4170 [rewrite~nth_error_map,~hbody,~...] 0. secs (0.u,0.s)
+Chars 4173 - 4179 [split.] 0. secs (0.u,0.s)
+Chars 4182 - 4183 [-] 0. secs (0.u,0.s)
+Chars 4184 - 4340 [apply~~(proj2~~~~~(SourceTable...] 0. secs (0.u,0.s)
+Chars 4345 - 4437 [apply~~(proj2~~~~~(SourceTable...] 0. secs (0.u,0.s)
+Chars 4442 - 4461 [exact~(proj1~hd~hw).] 0. secs (0.u,0.s)
+Chars 4464 - 4465 [-] 0. secs (0.u,0.s)
+Chars 4466 - 4511 [rewrite~hvalue,~<-~he,~hfield;...] 0. secs (0.u,0.s)
+Chars 4512 - 4516 [Qed.] 0.031 secs (0.026u,0.004s)
+Chars 4517 - 4529 [End~Payload.] 0. secs (0.u,0.s)
+Chars 4530 - 4558 [End~SourceProjectionPayload.] 0.001 secs (0.001u,0.s)
+Closed under the global context
+Chars 4559 - 4610 [Print~Assumptions~SourceProjec...] 0.138 secs (0.134u,0.003s)
+EXIT 0 seconds 1.02 peakKiB 661264
+BUILD SourceFieldSortChecks
+Chars 147 - 214 [From~Stdlib~Require~Import~Lis...] 0.096 secs (0.08u,0.015s)
+Chars 215 - 424 [From~ConLeche~Require~Import~S...] 0.137 secs (0.114u,0.022s)
+Chars 425 - 446 [Import~ListNotations.] 0. secs (0.u,0.s)
+Chars 447 - 472 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 473 - 502 [Module~SourceFieldSortChecks.] 0. secs (0.u,0.s)
+Chars 503 - 555 [Import~BlockInstallation~Block...] 0. secs (0.u,0.s)
+Chars 556 - 883 [Theorem~fields~:~~~forall~ops~...] 0.001 secs (0.001u,0.s)
+Chars 884 - 890 [Proof.] 0. secs (0.u,0.s)
+Chars 893 - 999 [intros~ops~env~prop~large~s~np...] 0. secs (0.u,0.s)
+Chars 1002 - 1003 [-] 0. secs (0.u,0.s)
+Chars 1004 - 1070 [inversion~hr;~subst;~split;~[~...] 0.001 secs (0.001u,0.s)
+Chars 1073 - 1074 [-] 0. secs (0.u,0.s)
+Chars 1075 - 1278 [apply~bind_ok~in~hr~as~[fv~[hf...] 0.002 secs (0.002u,0.s)
+Chars 1283 - 1382 [apply~unwrap_ok~in~hfv;~destru...] 0.004 secs (0.003u,0.s)
+Chars 1387 - 1440 [intros~j~v~hv;~destruct~(Nat.l...] 0. secs (0.u,0.s)
+Chars 1445 - 1446 [+] 0. secs (0.u,0.s)
+Chars 1447 - 1500 [rewrite~nth_error_app1~in~hv~b...] 0. secs (0.u,0.s)
+Chars 1505 - 1506 [+] 0. secs (0.u,0.s)
+Chars 1507 - 1519 [assert~(j~=~n).] 0. secs (0.u,0.s)
+Chars 1526 - 1527 [{] 0. secs (0.u,0.s)
+Chars 1528 - 1602 [assert~(j~<~length~(us~++~[u])...] 0. secs (0.u,0.s)
+Chars 1611 - 1660 [rewrite~length_app,~hlen~in~H;...] 0. secs (0.u,0.s)
+Chars 1661 - 1662 [}] 0. secs (0.u,0.s)
+Chars 1669 - 1766 [subst~j;~rewrite~nth_error_app...] 0.001 secs (0.001u,0.s)
+Chars 1773 - 1810 [exists~fv,ty;~repeat~split;~as...] 0. secs (0.u,0.s)
+Chars 1811 - 1815 [Qed.] 0.008 secs (0.008u,0.s)
+Chars 1816 - 1832 [Section~Reading.] 0. secs (0.u,0.s)
+Chars 1833 - 1865 [Context~{V~:~Type}~{ST~:~SetTh...] 0. secs (0.u,0.s)
+Chars 1866 - 1936 [Variables~(env~:~Env)~(model~:...] 0. secs (0.u,0.s)
+Chars 1937 - 1978 [#[local]~Abbreviation~cval~:=~...] 0. secs (0.u,0.s)
+Chars 1979 - 2077 [Hypothesis~~~(infer~:~~~~~~for...] 0. secs (0.u,0.s)
+Chars 2078 - 2186 [Hypothesis~~~(sort~:~~~~~~fora...] 0. secs (0.u,0.s)
+Chars 2187 - 2818 [Theorem~opened~:~~~forall~n~e~...] 0.002 secs (0.002u,0.s)
+File "./SourceFieldSortChecks.v", line 38, characters 2-19:
+Error: The reference SourceContext.Sat was not found in the current
+environment.
+
+EXIT 1 seconds 0.5 peakKiB 444928
+BUILD SourceFieldSortChecks
+Chars 147 - 214 [From~Stdlib~Require~Import~Lis...] 0.102 secs (0.093u,0.009s)
+Chars 215 - 424 [From~ConLeche~Require~Import~S...] 0.131 secs (0.106u,0.023s)
+Chars 425 - 446 [Import~ListNotations.] 0. secs (0.u,0.s)
+Chars 447 - 472 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 473 - 502 [Module~SourceFieldSortChecks.] 0. secs (0.u,0.s)
+Chars 503 - 555 [Import~BlockInstallation~Block...] 0. secs (0.u,0.s)
+Chars 556 - 883 [Theorem~fields~:~~~forall~ops~...] 0.001 secs (0.001u,0.s)
+Chars 884 - 890 [Proof.] 0. secs (0.u,0.s)
+Chars 893 - 999 [intros~ops~env~prop~large~s~np...] 0. secs (0.u,0.s)
+Chars 1002 - 1003 [-] 0. secs (0.u,0.s)
+Chars 1004 - 1070 [inversion~hr;~subst;~split;~[~...] 0.001 secs (0.001u,0.s)
+Chars 1073 - 1074 [-] 0. secs (0.u,0.s)
+Chars 1075 - 1278 [apply~bind_ok~in~hr~as~[fv~[hf...] 0.002 secs (0.002u,0.s)
+Chars 1283 - 1382 [apply~unwrap_ok~in~hfv;~destru...] 0.004 secs (0.004u,0.s)
+Chars 1387 - 1440 [intros~j~v~hv;~destruct~(Nat.l...] 0. secs (0.u,0.s)
+Chars 1445 - 1446 [+] 0. secs (0.u,0.s)
+Chars 1447 - 1500 [rewrite~nth_error_app1~in~hv~b...] 0. secs (0.u,0.s)
+Chars 1505 - 1506 [+] 0. secs (0.u,0.s)
+Chars 1507 - 1519 [assert~(j~=~n).] 0. secs (0.u,0.s)
+Chars 1526 - 1527 [{] 0. secs (0.u,0.s)
+Chars 1528 - 1602 [assert~(j~<~length~(us~++~[u])...] 0. secs (0.u,0.s)
+Chars 1611 - 1660 [rewrite~length_app,~hlen~in~H;...] 0. secs (0.u,0.s)
+Chars 1661 - 1662 [}] 0. secs (0.u,0.s)
+Chars 1669 - 1766 [subst~j;~rewrite~nth_error_app...] 0.001 secs (0.001u,0.s)
+Chars 1773 - 1810 [exists~fv,ty;~repeat~split;~as...] 0. secs (0.u,0.s)
+Chars 1811 - 1815 [Qed.] 0.011 secs (0.007u,0.s)
+Chars 1816 - 1832 [Section~Reading.] 0. secs (0.u,0.s)
+Chars 1833 - 1865 [Context~{V~:~Type}~{ST~:~SetTh...] 0. secs (0.u,0.s)
+Chars 1866 - 1936 [Variables~(env~:~Env)~(model~:...] 0. secs (0.u,0.s)
+Chars 1937 - 1978 [#[local]~Abbreviation~cval~:=~...] 0. secs (0.u,0.s)
+Chars 1979 - 2077 [Hypothesis~~~(infer~:~~~~~~for...] 0. secs (0.u,0.s)
+Chars 2078 - 2186 [Hypothesis~~~(sort~:~~~~~~fora...] 0.001 secs (0.u,0.s)
+Chars 2187 - 2804 [Theorem~opened~:~~~forall~n~e~...] 0.001 secs (0.001u,0.s)
+Chars 2805 - 2811 [Proof.] 0. secs (0.u,0.s)
+Chars 2814 - 2911 [intros~n~e~dep~fvs~tail~gamma~...] 0. secs (0.u,0.s)
+Chars 2914 - 2998 [destruct~(fields~ops~env~prop~...] 0. secs (0.u,0.s)
+Chars 3001 - 3083 [assert~(hui~:~nth_error~sorts~...] 0.001 secs (0.u,0.s)
+Chars 3086 - 3139 [destruct~(hfields~i~_~hui)~as~...] 0. secs (0.u,0.s)
+Chars 3142 - 3245 [assert~(hdom~:~nth_error~(map~...] 0. secs (0.u,0.s)
+Chars 3248 - 3325 [pose~proof~(ConstructorFieldIn...] 0. secs (0.u,0.s)
+Chars 3328 - 3466 [destruct~~(OpenFieldContext.fi...] 0. secs (0.u,0.s)
+Chars 3469 - 3515 [rewrite~(nth_error_nth~_~_~(ES...] 0. secs (0.u,0.s)
+Chars 3518 - 3672 [exact~~~(proj2~~~~~~(SourceFul...] 0.001 secs (0.u,0.s)
+Chars 3673 - 3677 [Qed.] 0.002 secs (0.002u,0.s)
+Chars 3678 - 3690 [End~Reading.] 0. secs (0.u,0.s)
+Chars 3691 - 3717 [End~SourceFieldSortChecks.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 3718 - 3765 [Print~Assumptions~SourceFieldS...] 0.137 secs (0.125u,0.01s)
+EXIT 0 seconds 0.5 peakKiB 466724
+BUILD SourceRawFieldSorts
+Chars 146 - 213 [From~Stdlib~Require~Import~Lis...] 0.09 secs (0.072u,0.018s)
+RESOURCE STOP rssKiB 1319332 availableKiB 2058900
+EXIT -15 seconds 2.78 peakKiB 1319332
+BUILD SourceRawFieldSorts
+Chars 146 - 213 [From~Stdlib~Require~Import~Lis...] 0.106 secs (0.082u,0.024s)
+Chars 214 - 644 [From~ConLeche~Require~Import~P...] 0.658 secs (0.588u,0.067s)
+Chars 645 - 666 [Import~ListNotations.] 0. secs (0.u,0.s)
+Chars 667 - 692 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 693 - 720 [Module~SourceRawFieldSorts.] 0. secs (0.u,0.s)
+Chars 721 - 808 [Import~BlockInstallation~Block...] 0. secs (0.u,0.s)
+Chars 809 - 835 [Module~B:=~~InductiveBlocks.] 0.006 secs (0.006u,0.s)
+Chars 836 - 864 [Module~HM:=~~HoleMonotonicity.] 0. secs (0.u,0.s)
+Chars 865 - 881 [Section~Reading.] 0. secs (0.u,0.s)
+Chars 882 - 933 [Context~{V~:~Type}~(C~:~P.Ops~...] 0. secs (0.u,0.s)
+Chars 934 - 969 [Let~ST~:~SetTheory~V~:=~fromCo...] 0. secs (0.u,0.s)
+Chars 970 - 997 [#[local]~Existing~Instance~ST.] 0. secs (0.u,0.s)
+Chars 998 - 1053 [Variables~(env~:~Env)~(model~:...] 0. secs (0.u,0.s)
+Chars 1054 - 1095 [#[local]~Abbreviation~cval~:=~...] 0. secs (0.u,0.s)
+Chars 1096 - 1198 [Hypothesis~~~(infer~:~~~~~~for...] 0. secs (0.u,0.s)
+Chars 1199 - 1311 [Hypothesis~~~(sort~:~~~~~~fora...] 0. secs (0.u,0.s)
+Chars 1312 - 1869 [Theorem~checked~:~~~forall~env...] 0.002 secs (0.002u,0.s)
+Chars 1870 - 1876 [Proof.] 0. secs (0.u,0.s)
+Chars 1879 - 2006 [intros~env0~name~lps~np~ni~res...] 0. secs (0.u,0.s)
+Chars 2009 - 2114 [destruct~~(ConstructorCheckFac...] 0. secs (0.u,0.s)
+Chars 2117 - 2200 [destruct~hex~~as~~~[ds~~~~[z~[...] 0.001 secs (0.001u,0.s)
+Chars 2203 - 2277 [destruct~hmore~~as~[hps~[hqs~[...] 0. secs (0.u,0.s)
+Chars 2280 - 2358 [destruct~(SourceDeclaration.ch...] 0. secs (0.u,0.s)
+Chars 2361 - 2399 [assert~(hfree~:~fvarRange~(cv_...] 0. secs (0.u,0.s)
+Chars 2402 - 2403 [{] 0. secs (0.u,0.s)
+Chars 2404 - 2489 [pose~proof~~(SourceFrame.wscop...] 0.006 secs (0.006u,0.s)
+File "./SourceRawFieldSorts.v", line 36, characters 15-40:
+Error: The reference SourceFrame.wscoped_range was not found in the current
+environment.
+
+EXIT 1 seconds 1.01 peakKiB 605744
+BUILD SourceRawFieldSorts
+Chars 146 - 213 [From~Stdlib~Require~Import~Lis...] 0.133 secs (0.104u,0.029s)
+RESOURCE STOP rssKiB 505540 availableKiB 2008516
+EXIT -15 seconds 0.52 peakKiB 505540
+BUILD SourcePreservingLevels
+Chars 248 - 286 [From~Stdlib~Require~Import~Lis...] 0.047 secs (0.039u,0.008s)
+Chars 287 - 377 [From~ConLeche~Require~Import~S...] 0.088 secs (0.07u,0.017s)
+Chars 378 - 417 [Import~ListNotations~BlockInst...] 0. secs (0.u,0.s)
+Chars 418 - 443 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 444 - 474 [Module~SourcePreservingLevels.] 0. secs (0.u,0.s)
+Chars 475 - 642 [Lemma~constant_levels~:~~~fora...] 0. secs (0.u,0.s)
+Chars 643 - 649 [Proof.] 0. secs (0.u,0.s)
+Chars 652 - 753 [induction~ps;~intros~vs~phi~ks...] 0.001 secs (0.u,0.001s)
+Chars 756 - 825 [destruct~(Name_eqb~a~n);~[~app...] 0. secs (0.u,0.s)
+File "./SourcePreservingLevels.v", line 15, characters 32-58:
+Error:
+In environment
+a : Name
+ps : list Name
+IHps :
+  forall (vs : list Level) (phi : Name -> nat) (ks : list Name)
+    (us : list Level) (n : Name),
+  Level_substFn phi ps (map (UniverseCompare.subst ks us) vs) n =
+  Level_substFn (UniverseCompare.substFn phi ks us) ps vs n
+l : Level
+vs : list Level
+phi : Name -> nat
+ks : list Name
+us : list Level
+n : Name
+Unable to unify
+ "Level_eval ?phi (UniverseCompare.subst ?ks ?vs ?l) =
+  Level_eval (UniverseCompare.substFn ?phi ?ks ?vs) ?l"
+with
+ "Level_substFn phi (a :: ps)
+    (UniverseCompare.subst ks us l :: map (UniverseCompare.subst ks us) vs) n =
+  Level_substFn (UniverseCompare.substFn phi ks us) (a :: ps) (l :: vs) n".
+
+EXIT 1 seconds 0.25 peakKiB 317696
+BUILD SourcePreservingLevels
+Chars 248 - 286 [From~Stdlib~Require~Import~Lis...] 0.045 secs (0.031u,0.013s)
+Chars 287 - 377 [From~ConLeche~Require~Import~S...] 0.087 secs (0.07u,0.017s)
+Chars 378 - 417 [Import~ListNotations~BlockInst...] 0. secs (0.u,0.s)
+Chars 418 - 443 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 444 - 474 [Module~SourcePreservingLevels.] 0. secs (0.u,0.s)
+Chars 475 - 642 [Lemma~constant_levels~:~~~fora...] 0. secs (0.u,0.s)
+Chars 643 - 649 [Proof.] 0. secs (0.u,0.s)
+Chars 652 - 760 [induction~ps;~intros~vs~phi~ks...] 0.001 secs (0.u,0.s)
+Chars 763 - 832 [destruct~(Name_eqb~a~n);~[~app...] 0. secs (0.u,0.s)
+Chars 833 - 837 [Qed.] 0. secs (0.u,0.s)
+Chars 838 - 854 [Section~Reading.] 0. secs (0.u,0.s)
+Chars 855 - 887 [Context~{V~:~Type}~{ST~:~SetTh...] 0. secs (0.u,0.s)
+Chars 888 - 934 [Variables~(cval~:~Name~->~(Nam...] 0. secs (0.u,0.s)
+Chars 935 - 1019 [Hypothesis~~~(congruent~:~~~~~...] 0. secs (0.u,0.s)
+Chars 1020 - 1170 [Theorem~value~:~~~forall~phi~k...] 0. secs (0.u,0.s)
+Chars 1171 - 1177 [Proof.] 0. secs (0.u,0.s)
+Chars 1180 - 1199 [intros~phi~ks~us~e.] 0. secs (0.u,0.s)
+Chars 1202 - 1374 [induction~e~~as~~~[i|~~~~idx~~...] 0.002 secs (0.002u,0.s)
+Chars 1377 - 1378 [-] 0. secs (0.u,0.s)
+Chars 1379 - 1426 [rewrite~UniverseCompare.eval_s...] 0. secs (0.u,0.s)
+Chars 1429 - 1430 [-] 0. secs (0.u,0.s)
+Chars 1431 - 1516 [destruct~(Env_find~env~c)~as~[...] 0. secs (0.u,0.s)
+Chars 1519 - 1520 [-] 0. secs (0.u,0.s)
+Chars 1521 - 1549 [rewrite~ihf,~iha;~reflexivity.] 0. secs (0.u,0.s)
+Chars 1552 - 1553 [-] 0. secs (0.u,0.s)
+Chars 1554 - 1605 [rewrite~ihA;~apply~lamV_congr;...] 0. secs (0.u,0.s)
+Chars 1608 - 1609 [-] 0. secs (0.u,0.s)
+Chars 1610 - 1660 [rewrite~ihA;~apply~piV_congr;~...] 0. secs (0.u,0.s)
+Chars 1663 - 1664 [-] 0. secs (0.u,0.s)
+Chars 1665 - 1693 [rewrite~ihv,~ihb;~reflexivity.] 0. secs (0.u,0.s)
+Chars 1696 - 1697 [-] 0. secs (0.u,0.s)
+Chars 1698 - 1728 [apply~interp_natLit_phi_congr.] 0. secs (0.u,0.s)
+Chars 1731 - 1732 [-] 0. secs (0.u,0.s)
+Chars 1733 - 1779 [apply~interp_strLit_phi_congr;...] 0. secs (0.u,0.s)
+Chars 1782 - 1783 [-] 0. secs (0.u,0.s)
+Chars 1784 - 1810 [rewrite~ihsub;~reflexivity.] 0. secs (0.u,0.s)
+Chars 1811 - 1815 [Qed.] 0.002 secs (0.002u,0.s)
+Chars 1816 - 1983 [Theorem~denotation~:~~~forall~...] 0. secs (0.u,0.s)
+Chars 1984 - 1990 [Proof.] 0. secs (0.u,0.s)
+Chars 1993 - 2012 [intros~phi~ks~us~e.] 0. secs (0.u,0.s)
+Chars 2015 - 2186 [induction~e~~as~~~[i|~~~~idx~~...] 0.063 secs (0.057u,0.005s)
+Chars 2189 - 2190 [-] 0. secs (0.u,0.s)
+Chars 2191 - 2222 [rewrite~length_map;~reflexivity.] 0. secs (0.u,0.s)
+Chars 2225 - 2226 [-] 0. secs (0.u,0.s)
+Chars 2227 - 2273 [rewrite~(ihf~rho),~(iha~rho),~...] 0.007 secs (0.006u,0.s)
+Chars 2276 - 2277 [-] 0. secs (0.u,0.s)
+Chars 2278 - 2302 [rewrite~(ihA~rho),~!value.] 0.002 secs (0.002u,0.s)
+Chars 2307 - 2414 [split;~intros~[h1~[h2~[h3~[B~[...] 0.001 secs (0.001u,0.s)
+Chars 2419 - 2420 [+] 0. secs (0.u,0.s)
+Chars 2421 - 2471 [intros~x~hx;~apply~(ihb~(push~...] 0. secs (0.u,0.s)
+Chars 2476 - 2477 [+] 0. secs (0.u,0.s)
+Chars 2478 - 2574 [exists~B;~split;~[~~|~exact~h5...] 0. secs (0.u,0.s)
+Chars 2579 - 2580 [+] 0. secs (0.u,0.s)
+Chars 2581 - 2631 [intros~x~hx;~apply~(ihb~(push~...] 0. secs (0.u,0.s)
+Chars 2636 - 2637 [+] 0. secs (0.u,0.s)
+Chars 2638 - 2731 [exists~B;~split;~[~~|~exact~h5...] 0. secs (0.u,0.s)
+Chars 2734 - 2735 [-] 0. secs (0.u,0.s)
+Chars 2736 - 2760 [rewrite~(ihA~rho),~!value.] 0.002 secs (0.002u,0.s)
+Chars 2765 - 2865 [split;~intros~[h1~[h2~[h3~h4]]...] 0. secs (0.u,0.s)
+Chars 2870 - 2871 [+] 0. secs (0.u,0.s)
+Chars 2872 - 2922 [intros~x~hx;~apply~(ihB~(push~...] 0. secs (0.u,0.s)
+Chars 2927 - 2928 [+] 0. secs (0.u,0.s)
+Chars 2929 - 2998 [intros~x~hx;~rewrite~<-~(value...] 0. secs (0.u,0.s)
+Chars 3003 - 3004 [+] 0. secs (0.u,0.s)
+Chars 3005 - 3055 [intros~x~hx;~apply~(ihB~(push~...] 0. secs (0.u,0.s)
+Chars 3060 - 3061 [+] 0. secs (0.u,0.s)
+Chars 3062 - 3128 [intros~x~hx;~rewrite~(value~ph...] 0. secs (0.u,0.s)
+Chars 3131 - 3132 [-] 0. secs (0.u,0.s)
+Chars 3133 - 3176 [rewrite~(ihv~rho),~value,~(ihb...] 0.003 secs (0.003u,0.s)
+Chars 3179 - 3180 [-] 0. secs (0.u,0.s)
+Chars 3181 - 3212 [rewrite~(ihsub~rho);~reflexivity.] 0.002 secs (0.002u,0.s)
+Chars 3213 - 3217 [Qed.] 0.011 secs (0.011u,0.s)
+Chars 3218 - 3230 [End~Reading.] 0. secs (0.u,0.s)
+Chars 3231 - 3258 [End~SourcePreservingLevels.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 3259 - 3311 [Print~Assumptions~SourcePreser...] 0.005 secs (0.004u,0.s)
+EXIT 0 seconds 0.5 peakKiB 423684
+BUILD SourceRawTelescopeGrowth
+Chars 142 - 180 [From~Stdlib~Require~Import~Lis...] 0.047 secs (0.037u,0.009s)
+Chars 181 - 296 [From~ConLeche~Require~Import~S...] 0.104 secs (0.083u,0.021s)
+Chars 297 - 318 [Import~ListNotations.] 0. secs (0.u,0.s)
+Chars 319 - 344 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 345 - 377 [Module~SourceRawTelescopeGrowth.] 0. secs (0.u,0.s)
+Chars 378 - 406 [Module~HM:=~~HoleMonotonicity.] 0.001 secs (0.001u,0.s)
+Chars 407 - 436 [Module~R:=~~SourceRawTelescope.] 0.009 secs (0.009u,0.s)
+Chars 437 - 452 [Section~Growth.] 0. secs (0.u,0.s)
+Chars 453 - 485 [Context~{V~:~Type}~{ST~:~SetTh...] 0. secs (0.u,0.s)
+Chars 486 - 650 [Variables~(env~:~Env)~(cval~:~...] 0. secs (0.u,0.s)
+Chars 651 - 737 [Theorem~good~:~~~forall~fs~rho...] 0. secs (0.u,0.s)
+Chars 738 - 744 [Proof.] 0. secs (0.u,0.s)
+Chars 747 - 785 [induction~fs;~intros~rho~hg;~[...] 0. secs (0.u,0.s)
+Chars 788 - 910 [destruct~hg~as~[hw~[ht~hg]];~~...] 0. secs (0.u,0.s)
+Chars 913 - 1008 [cbn[R.Good];~rewrite~he;~split...] 0. secs (0.u,0.s)
+Chars 1009 - 1013 [Qed.] 0. secs (0.u,0.s)
+Chars 1014 - 1156 [Theorem~fit~:~~~forall~fs~rho,...] 0. secs (0.u,0.s)
+Chars 1157 - 1163 [Proof.] 0. secs (0.u,0.s)
+Chars 1166 - 1240 [induction~fs;~intros~rho~hg~[|...] 0. secs (0.u,0.s)
+Chars 1243 - 1292 [destruct~hg~as~[hw~[ht~hg]];~d...] 0. secs (0.u,0.s)
+Chars 1295 - 1388 [rewrite~~(proj1~~~~~(SourceMod...] 0. secs (0.u,0.s)
+Chars 1391 - 1446 [split;~[~exact~hx~|~apply~IHfs...] 0. secs (0.u,0.s)
+Chars 1447 - 1451 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1452 - 1463 [End~Growth.] 0. secs (0.u,0.s)
+Chars 1464 - 1493 [End~SourceRawTelescopeGrowth.] 0.001 secs (0.001u,0.s)
+Closed under the global context
+Chars 1494 - 1541 [Print~Assumptions~SourceRawTel...] 0.005 secs (0.002u,0.002s)
+EXIT 0 seconds 0.25 peakKiB 423684
+BUILD SourceRawFieldSorts
+Chars 146 - 213 [From~Stdlib~Require~Import~Lis...] 0.106 secs (0.075u,0.03s)
+Chars 214 - 672 [From~ConLeche~Require~Import~P...] 0.666 secs (0.609u,0.056s)
+Chars 673 - 694 [Import~ListNotations.] 0. secs (0.u,0.s)
+Chars 695 - 720 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 721 - 748 [Module~SourceRawFieldSorts.] 0. secs (0.u,0.s)
+Chars 749 - 836 [Import~BlockInstallation~Block...] 0. secs (0.u,0.s)
+Chars 837 - 863 [Module~B:=~~InductiveBlocks.] 0.006 secs (0.006u,0.s)
+Chars 864 - 892 [Module~HM:=~~HoleMonotonicity.] 0.001 secs (0.001u,0.s)
+Chars 893 - 909 [Section~Reading.] 0. secs (0.u,0.s)
+Chars 910 - 961 [Context~{V~:~Type}~(C~:~P.Ops~...] 0. secs (0.u,0.s)
+Chars 962 - 997 [Let~ST~:~SetTheory~V~:=~fromCo...] 0. secs (0.u,0.s)
+Chars 998 - 1025 [#[local]~Existing~Instance~ST.] 0. secs (0.u,0.s)
+Chars 1026 - 1081 [Variables~(env~:~Env)~(model~:...] 0. secs (0.u,0.s)
+Chars 1082 - 1123 [#[local]~Abbreviation~cval~:=~...] 0. secs (0.u,0.s)
+Chars 1124 - 1226 [Hypothesis~~~(infer~:~~~~~~for...] 0. secs (0.u,0.s)
+Chars 1227 - 1339 [Hypothesis~~~(sort~:~~~~~~fora...] 0. secs (0.u,0.s)
+Chars 1340 - 1897 [Theorem~checked~:~~~forall~env...] 0.002 secs (0.002u,0.s)
+Chars 1898 - 1904 [Proof.] 0. secs (0.u,0.s)
+Chars 1907 - 2034 [intros~env0~name~lps~np~ni~res...] 0. secs (0.u,0.s)
+Chars 2037 - 2142 [destruct~~(ConstructorCheckFac...] 0. secs (0.u,0.s)
+Chars 2145 - 2228 [destruct~hex~~as~~~[ds~~~~[z~[...] 0.001 secs (0.001u,0.s)
+Chars 2231 - 2305 [destruct~hmore~~as~[hps~[hqs~[...] 0. secs (0.u,0.s)
+Chars 2308 - 2386 [destruct~(SourceDeclaration.ch...] 0. secs (0.u,0.s)
+Chars 2389 - 2427 [assert~(hfree~:~fvarRange~(cv_...] 0. secs (0.u,0.s)
+Chars 2430 - 2431 [{] 0. secs (0.u,0.s)
+Chars 2432 - 2517 [pose~proof~~(SourceFrame.wscop...] 0.001 secs (0.001u,0.s)
+Chars 2518 - 2519 [}] 0. secs (0.u,0.s)
+Chars 2522 - 2577 [assert~(hbound~:~bvarBound~(cv...] 0. secs (0.u,0.s)
+Chars 2580 - 2627 [assert~(hsrc~:~Scoped~0~(cv_ty...] 0.001 secs (0.001u,0.s)
+Chars 2630 - 2728 [pose~proof~~(SpecializedTelesc...] 0. secs (0.u,0.s)
+Chars 2731 - 2884 [rewrite~SpecializedTelescopeDo...] 0.002 secs (0.002u,0.s)
+Chars 2887 - 3032 [assert~~(hpfit'~:~~~HM.SpineFi...] 0. secs (0.u,0.s)
+Chars 3035 - 3237 [pose~proof~~(ParameterComparis...] 0. secs (0.u,0.s)
+Chars 3240 - 3357 [destruct~~(OpenTelescopeContex...] 0. secs (0.u,0.s)
+Chars 3360 - 3382 [cbn[Nat.add]~in~hframe.] 0. secs (0.u,0.s)
+Chars 3385 - 3445 [destruct~(openPisAtFvars_vars~...] 0. secs (0.u,0.s)
+Chars 3448 - 3476 [assert~(hpslen~:~length~ps~=~np).] 0. secs (0.u,0.s)
+Chars 3479 - 3480 [{] 0. secs (0.u,0.s)
+Chars 3481 - 3569 [pose~proof~~(ConstructorReturn...] 0.011 secs (0.011u,0.s)
+File "./SourceRawFieldSorts.v", line 50, characters 15-55:
+Error: The reference ConstructorReturnReading.spineFit_length was not found
+in the current environment.
+
+EXIT 1 seconds 1.01 peakKiB 603316
+BUILD SourceRawFieldSorts
+Chars 146 - 213 [From~Stdlib~Require~Import~Lis...] 0.106 secs (0.079u,0.026s)
+Chars 214 - 683 [From~ConLeche~Require~Import~P...] 0.655 secs (0.608u,0.046s)
+Chars 684 - 705 [Import~ListNotations.] 0. secs (0.u,0.s)
+Chars 706 - 731 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 732 - 759 [Module~SourceRawFieldSorts.] 0. secs (0.u,0.s)
+Chars 760 - 847 [Import~BlockInstallation~Block...] 0. secs (0.u,0.s)
+Chars 848 - 874 [Module~B:=~~InductiveBlocks.] 0.006 secs (0.006u,0.s)
+Chars 875 - 903 [Module~HM:=~~HoleMonotonicity.] 0. secs (0.u,0.s)
+Chars 904 - 920 [Section~Reading.] 0. secs (0.u,0.s)
+Chars 921 - 972 [Context~{V~:~Type}~(C~:~P.Ops~...] 0. secs (0.u,0.s)
+Chars 973 - 1008 [Let~ST~:~SetTheory~V~:=~fromCo...] 0. secs (0.u,0.s)
+Chars 1009 - 1036 [#[local]~Existing~Instance~ST.] 0. secs (0.u,0.s)
+Chars 1037 - 1092 [Variables~(env~:~Env)~(model~:...] 0. secs (0.u,0.s)
+Chars 1093 - 1134 [#[local]~Abbreviation~cval~:=~...] 0. secs (0.u,0.s)
+Chars 1135 - 1237 [Hypothesis~~~(infer~:~~~~~~for...] 0. secs (0.u,0.s)
+Chars 1238 - 1350 [Hypothesis~~~(sort~:~~~~~~fora...] 0. secs (0.u,0.s)
+Chars 1351 - 1908 [Theorem~checked~:~~~forall~env...] 0.001 secs (0.001u,0.s)
+Chars 1909 - 1915 [Proof.] 0. secs (0.u,0.s)
+Chars 1918 - 2045 [intros~env0~name~lps~np~ni~res...] 0. secs (0.u,0.s)
+Chars 2048 - 2153 [destruct~~(ConstructorCheckFac...] 0. secs (0.u,0.s)
+Chars 2156 - 2239 [destruct~hex~~as~~~[ds~~~~[z~[...] 0.001 secs (0.001u,0.s)
+Chars 2242 - 2316 [destruct~hmore~~as~[hps~[hqs~[...] 0. secs (0.u,0.s)
+Chars 2319 - 2397 [destruct~(SourceDeclaration.ch...] 0. secs (0.u,0.s)
+Chars 2400 - 2438 [assert~(hfree~:~fvarRange~(cv_...] 0. secs (0.u,0.s)
+Chars 2441 - 2442 [{] 0. secs (0.u,0.s)
+Chars 2443 - 2528 [pose~proof~~(SourceFrame.wscop...] 0.001 secs (0.u,0.s)
+Chars 2529 - 2530 [}] 0. secs (0.u,0.s)
+Chars 2533 - 2588 [assert~(hbound~:~bvarBound~(cv...] 0. secs (0.u,0.s)
+Chars 2591 - 2638 [assert~(hsrc~:~Scoped~0~(cv_ty...] 0.001 secs (0.001u,0.s)
+Chars 2641 - 2739 [pose~proof~~(SpecializedTelesc...] 0. secs (0.u,0.s)
+Chars 2742 - 2895 [rewrite~SpecializedTelescopeDo...] 0.002 secs (0.002u,0.s)
+Chars 2898 - 3043 [assert~~(hpfit'~:~~~HM.SpineFi...] 0. secs (0.u,0.s)
+Chars 3046 - 3248 [pose~proof~~(ParameterComparis...] 0. secs (0.u,0.s)
+Chars 3251 - 3368 [destruct~~(OpenTelescopeContex...] 0. secs (0.u,0.s)
+Chars 3371 - 3393 [cbn[Nat.add]~in~hframe.] 0. secs (0.u,0.s)
+Chars 3396 - 3456 [destruct~(openPisAtFvars_vars~...] 0. secs (0.u,0.s)
+Chars 3459 - 3487 [assert~(hpslen~:~length~ps~=~np).] 0. secs (0.u,0.s)
+Chars 3490 - 3491 [{] 0. secs (0.u,0.s)
+Chars 3492 - 3580 [pose~proof~~(ConstructorReturn...] 0. secs (0.u,0.s)
+Chars 3585 - 3645 [rewrite~(proj1~(B.stripPis_reb...] 0. secs (0.u,0.s)
+Chars 3646 - 3647 [}] 0. secs (0.u,0.s)
+Chars 3650 - 3698 [assert~(hpscope~:~forall~a,~In...] 0. secs (0.u,0.s)
+Chars 3701 - 3702 [{] 0. secs (0.u,0.s)
+Chars 3703 - 3836 [intros~a~ha;~apply~In_nth_erro...] 0. secs (0.u,0.s)
+Chars 3841 - 3921 [assert~(j~<~length~pfvs)~by~(a...] 0.007 secs (0.006u,0.s)
+Chars 3922 - 3923 [}] 0. secs (0.u,0.s)
+Chars 3926 - 4198 [pose~proof~~(SpecializedTelesc...] 0. secs (0.u,0.s)
+Chars 4201 - 4288 [rewrite~~(OpenTelescopeContext...] 0. secs (0.u,0.s)
+Chars 4291 - 4376 [pose~proof~(ConstructorFieldDo...] 0. secs (0.u,0.s)
+Chars 4379 - 4471 [pose~proof~~(NormalTelescopeDo...] 0. secs (0.u,0.s)
+Chars 4474 - 4697 [pose~proof~~(SourceFieldSortCh...] 0. secs (0.u,0.s)
+Chars 4700 - 4876 [rewrite~~(SingletonDomainTrans...] 0. secs (0.u,0.s)
+File "./SourceRawFieldSorts.v", line 62, characters 2-165:
+Error: Found no subterm matching
+"interp cval env phi
+   (HoleMonotonicity.consList (firstn i xs) (HM.consList ps base))
+   (nth i (FlatTelescopeAccessibility.readFields np (map fvarTypeD vs))
+      (ESort LZero))"
+in hsort.
+
+EXIT 1 seconds 1.01 peakKiB 602576
+BUILD SourceRawFieldSorts
+Chars 146 - 213 [From~Stdlib~Require~Import~Lis...] 0.105 secs (0.083u,0.021s)
+Chars 214 - 683 [From~ConLeche~Require~Import~P...] 0.63 secs (0.573u,0.056s)
+Chars 684 - 705 [Import~ListNotations.] 0. secs (0.u,0.s)
+Chars 706 - 731 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 732 - 759 [Module~SourceRawFieldSorts.] 0. secs (0.u,0.s)
+Chars 760 - 847 [Import~BlockInstallation~Block...] 0. secs (0.u,0.s)
+Chars 848 - 874 [Module~B:=~~InductiveBlocks.] 0.006 secs (0.006u,0.s)
+Chars 875 - 903 [Module~HM:=~~HoleMonotonicity.] 0. secs (0.u,0.s)
+Chars 904 - 920 [Section~Reading.] 0. secs (0.u,0.s)
+Chars 921 - 972 [Context~{V~:~Type}~(C~:~P.Ops~...] 0. secs (0.u,0.s)
+Chars 973 - 1008 [Let~ST~:~SetTheory~V~:=~fromCo...] 0. secs (0.u,0.s)
+Chars 1009 - 1036 [#[local]~Existing~Instance~ST.] 0. secs (0.u,0.s)
+Chars 1037 - 1092 [Variables~(env~:~Env)~(model~:...] 0. secs (0.u,0.s)
+Chars 1093 - 1134 [#[local]~Abbreviation~cval~:=~...] 0. secs (0.u,0.s)
+Chars 1135 - 1237 [Hypothesis~~~(infer~:~~~~~~for...] 0. secs (0.u,0.s)
+Chars 1238 - 1350 [Hypothesis~~~(sort~:~~~~~~fora...] 0. secs (0.u,0.s)
+Chars 1351 - 1908 [Theorem~checked~:~~~forall~env...] 0.002 secs (0.002u,0.s)
+Chars 1909 - 1915 [Proof.] 0. secs (0.u,0.s)
+Chars 1918 - 2045 [intros~env0~name~lps~np~ni~res...] 0. secs (0.u,0.s)
+Chars 2048 - 2153 [destruct~~(ConstructorCheckFac...] 0. secs (0.u,0.s)
+Chars 2156 - 2239 [destruct~hex~~as~~~[ds~~~~[z~[...] 0.001 secs (0.001u,0.s)
+Chars 2242 - 2316 [destruct~hmore~~as~[hps~[hqs~[...] 0. secs (0.u,0.s)
+Chars 2319 - 2397 [destruct~(SourceDeclaration.ch...] 0. secs (0.u,0.s)
+Chars 2400 - 2438 [assert~(hfree~:~fvarRange~(cv_...] 0. secs (0.u,0.s)
+Chars 2441 - 2442 [{] 0. secs (0.u,0.s)
+Chars 2443 - 2528 [pose~proof~~(SourceFrame.wscop...] 0.002 secs (0.002u,0.s)
+Chars 2529 - 2530 [}] 0. secs (0.u,0.s)
+Chars 2533 - 2588 [assert~(hbound~:~bvarBound~(cv...] 0. secs (0.u,0.s)
+Chars 2591 - 2638 [assert~(hsrc~:~Scoped~0~(cv_ty...] 0.001 secs (0.001u,0.s)
+Chars 2641 - 2739 [pose~proof~~(SpecializedTelesc...] 0. secs (0.u,0.s)
+Chars 2742 - 2895 [rewrite~SpecializedTelescopeDo...] 0.002 secs (0.002u,0.s)
+Chars 2898 - 3043 [assert~~(hpfit'~:~~~HM.SpineFi...] 0. secs (0.u,0.s)
+Chars 3046 - 3248 [pose~proof~~(ParameterComparis...] 0. secs (0.u,0.s)
+Chars 3251 - 3368 [destruct~~(OpenTelescopeContex...] 0. secs (0.u,0.s)
+Chars 3371 - 3393 [cbn[Nat.add]~in~hframe.] 0. secs (0.u,0.s)
+Chars 3396 - 3456 [destruct~(openPisAtFvars_vars~...] 0. secs (0.u,0.s)
+Chars 3459 - 3487 [assert~(hpslen~:~length~ps~=~np).] 0. secs (0.u,0.s)
+Chars 3490 - 3491 [{] 0. secs (0.u,0.s)
+Chars 3492 - 3580 [pose~proof~~(ConstructorReturn...] 0. secs (0.u,0.s)
+Chars 3585 - 3645 [rewrite~(proj1~(B.stripPis_reb...] 0. secs (0.u,0.s)
+Chars 3646 - 3647 [}] 0. secs (0.u,0.s)
+Chars 3650 - 3698 [assert~(hpscope~:~forall~a,~In...] 0. secs (0.u,0.s)
+Chars 3701 - 3702 [{] 0. secs (0.u,0.s)
+Chars 3703 - 3836 [intros~a~ha;~apply~In_nth_erro...] 0. secs (0.u,0.s)
+Chars 3841 - 3921 [assert~(j~<~length~pfvs)~by~(a...] 0.005 secs (0.005u,0.s)
+Chars 3922 - 3923 [}] 0. secs (0.u,0.s)
+Chars 3926 - 4198 [pose~proof~~(SpecializedTelesc...] 0. secs (0.u,0.s)
+Chars 4201 - 4288 [rewrite~~(OpenTelescopeContext...] 0. secs (0.u,0.s)
+Chars 4291 - 4376 [pose~proof~(ConstructorFieldDo...] 0. secs (0.u,0.s)
+Chars 4379 - 4471 [pose~proof~~(NormalTelescopeDo...] 0. secs (0.u,0.s)
+Chars 4474 - 4697 [pose~proof~~(SourceFieldSortCh...] 0. secs (0.u,0.s)
+Chars 4700 - 4871 [rewrite~~<-~(SingletonDomainTr...] 0. secs (0.u,0.s)
+File "./SourceRawFieldSorts.v", line 62, characters 2-160:
+Error: Found no subterm matching
+"interp cval env phi
+   (HoleMonotonicity.consList (firstn i xs)
+      (HoleMonotonicity.consList ps base))
+   (nth i fs (ESort LZero))"
+in the current goal.
+
+EXIT 1 seconds 1.01 peakKiB 605604
+BUILD SourceRawFieldSorts
+Chars 146 - 213 [From~Stdlib~Require~Import~Lis...] 0.106 secs (0.082u,0.023s)
+RESOURCE STOP rssKiB 602016 availableKiB 2085644
+EXIT -15 seconds 0.77 peakKiB 602016
+BUILD SourceRawFieldSorts
+Chars 146 - 213 [From~Stdlib~Require~Import~Lis...] 0.12 secs (0.094u,0.026s)
+Chars 214 - 683 [From~ConLeche~Require~Import~P...] 0.609 secs (0.536u,0.071s)
+Chars 684 - 705 [Import~ListNotations.] 0. secs (0.u,0.s)
+Chars 706 - 731 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 732 - 759 [Module~SourceRawFieldSorts.] 0. secs (0.u,0.s)
+Chars 760 - 847 [Import~BlockInstallation~Block...] 0. secs (0.u,0.s)
+Chars 848 - 874 [Module~B:=~~InductiveBlocks.] 0.007 secs (0.006u,0.s)
+Chars 875 - 903 [Module~HM:=~~HoleMonotonicity.] 0.001 secs (0.001u,0.s)
+Chars 904 - 920 [Section~Reading.] 0. secs (0.u,0.s)
+Chars 921 - 972 [Context~{V~:~Type}~(C~:~P.Ops~...] 0. secs (0.u,0.s)
+Chars 973 - 1008 [Let~ST~:~SetTheory~V~:=~fromCo...] 0. secs (0.u,0.s)
+Chars 1009 - 1036 [#[local]~Existing~Instance~ST.] 0. secs (0.u,0.s)
+Chars 1037 - 1092 [Variables~(env~:~Env)~(model~:...] 0. secs (0.u,0.s)
+Chars 1093 - 1134 [#[local]~Abbreviation~cval~:=~...] 0. secs (0.u,0.s)
+Chars 1135 - 1237 [Hypothesis~~~(infer~:~~~~~~for...] 0. secs (0.u,0.s)
+Chars 1238 - 1350 [Hypothesis~~~(sort~:~~~~~~fora...] 0. secs (0.u,0.s)
+Chars 1351 - 1908 [Theorem~checked~:~~~forall~env...] 0.002 secs (0.002u,0.s)
+Chars 1909 - 1915 [Proof.] 0. secs (0.u,0.s)
+Chars 1918 - 2045 [intros~env0~name~lps~np~ni~res...] 0. secs (0.u,0.s)
+Chars 2048 - 2153 [destruct~~(ConstructorCheckFac...] 0.001 secs (0.001u,0.s)
+Chars 2156 - 2239 [destruct~hex~~as~~~[ds~~~~[z~[...] 0.001 secs (0.001u,0.s)
+Chars 2242 - 2316 [destruct~hmore~~as~[hps~[hqs~[...] 0. secs (0.u,0.s)
+Chars 2319 - 2397 [destruct~(SourceDeclaration.ch...] 0. secs (0.u,0.s)
+Chars 2400 - 2438 [assert~(hfree~:~fvarRange~(cv_...] 0. secs (0.u,0.s)
+Chars 2441 - 2442 [{] 0. secs (0.u,0.s)
+Chars 2443 - 2528 [pose~proof~~(SourceFrame.wscop...] 0.002 secs (0.001u,0.s)
+Chars 2529 - 2530 [}] 0. secs (0.u,0.s)
+Chars 2533 - 2588 [assert~(hbound~:~bvarBound~(cv...] 0. secs (0.u,0.s)
+Chars 2591 - 2638 [assert~(hsrc~:~Scoped~0~(cv_ty...] 0.003 secs (0.003u,0.s)
+Chars 2641 - 2739 [pose~proof~~(SpecializedTelesc...] 0. secs (0.u,0.s)
+Chars 2742 - 2895 [rewrite~SpecializedTelescopeDo...] 0.006 secs (0.005u,0.s)
+Chars 2898 - 3043 [assert~~(hpfit'~:~~~HM.SpineFi...] 0.001 secs (0.001u,0.s)
+Chars 3046 - 3248 [pose~proof~~(ParameterComparis...] 0. secs (0.u,0.s)
+Chars 3251 - 3368 [destruct~~(OpenTelescopeContex...] 0.001 secs (0.001u,0.s)
+Chars 3371 - 3393 [cbn[Nat.add]~in~hframe.] 0. secs (0.u,0.s)
+Chars 3396 - 3456 [destruct~(openPisAtFvars_vars~...] 0.001 secs (0.u,0.s)
+Chars 3459 - 3487 [assert~(hpslen~:~length~ps~=~np).] 0. secs (0.u,0.s)
+Chars 3490 - 3491 [{] 0. secs (0.u,0.s)
+Chars 3492 - 3580 [pose~proof~~(ConstructorReturn...] 0. secs (0.u,0.s)
+Chars 3585 - 3645 [rewrite~(proj1~(B.stripPis_reb...] 0. secs (0.u,0.s)
+Chars 3646 - 3647 [}] 0. secs (0.u,0.s)
+Chars 3650 - 3698 [assert~(hpscope~:~forall~a,~In...] 0. secs (0.u,0.s)
+Chars 3701 - 3702 [{] 0. secs (0.u,0.s)
+Chars 3703 - 3836 [intros~a~ha;~apply~In_nth_erro...] 0.001 secs (0.001u,0.s)
+Chars 3841 - 3921 [assert~(j~<~length~pfvs)~by~(a...] 0.018 secs (0.017u,0.s)
+Chars 3922 - 3923 [}] 0. secs (0.u,0.s)
+Chars 3926 - 4198 [pose~proof~~(SpecializedTelesc...] 0.001 secs (0.001u,0.s)
+Chars 4201 - 4288 [rewrite~~(OpenTelescopeContext...] 0.001 secs (0.001u,0.s)
+Chars 4291 - 4376 [pose~proof~(ConstructorFieldDo...] 0. secs (0.u,0.s)
+Chars 4379 - 4471 [pose~proof~~(NormalTelescopeDo...] 0. secs (0.u,0.s)
+Chars 4474 - 4697 [pose~proof~~(SourceFieldSortCh...] 0. secs (0.u,0.s)
+Chars 4700 - 4722 [unfold~ST~in~hsort~|-~*.] 0. secs (0.u,0.s)
+Chars 4725 - 4896 [rewrite~~<-~(SingletonDomainTr...] 0.001 secs (0.001u,0.s)
+File "./SourceRawFieldSorts.v", line 63, characters 2-160:
+Error: Found no subterm matching
+"interp cval env phi
+   (HoleMonotonicity.consList (firstn i xs)
+      (HoleMonotonicity.consList ps base))
+   (nth i fs (ESort LZero))"
+in the current goal.
+
+EXIT 1 seconds 1.01 peakKiB 486380
+BUILD SourceRawFieldSorts
+Chars 146 - 213 [From~Stdlib~Require~Import~Lis...] 0.11 secs (0.087u,0.022s)
+Chars 214 - 683 [From~ConLeche~Require~Import~P...] 0.613 secs (0.541u,0.07s)
+Chars 684 - 705 [Import~ListNotations.] 0. secs (0.u,0.s)
+Chars 706 - 731 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 732 - 759 [Module~SourceRawFieldSorts.] 0. secs (0.u,0.s)
+Chars 760 - 847 [Import~BlockInstallation~Block...] 0. secs (0.u,0.s)
+Chars 848 - 874 [Module~B:=~~InductiveBlocks.] 0.007 secs (0.007u,0.s)
+Chars 875 - 903 [Module~HM:=~~HoleMonotonicity.] 0.001 secs (0.u,0.001s)
+Chars 904 - 920 [Section~Reading.] 0. secs (0.u,0.s)
+Chars 921 - 972 [Context~{V~:~Type}~(C~:~P.Ops~...] 0. secs (0.u,0.s)
+Chars 973 - 1008 [Let~ST~:~SetTheory~V~:=~fromCo...] 0. secs (0.u,0.s)
+Chars 1009 - 1036 [#[local]~Existing~Instance~ST.] 0. secs (0.u,0.s)
+Chars 1037 - 1092 [Variables~(env~:~Env)~(model~:...] 0. secs (0.u,0.s)
+Chars 1093 - 1134 [#[local]~Abbreviation~cval~:=~...] 0. secs (0.u,0.s)
+Chars 1135 - 1237 [Hypothesis~~~(infer~:~~~~~~for...] 0. secs (0.u,0.s)
+Chars 1238 - 1350 [Hypothesis~~~(sort~:~~~~~~fora...] 0. secs (0.u,0.s)
+Chars 1351 - 1908 [Theorem~checked~:~~~forall~env...] 0.002 secs (0.002u,0.s)
+Chars 1909 - 1915 [Proof.] 0. secs (0.u,0.s)
+Chars 1918 - 2045 [intros~env0~name~lps~np~ni~res...] 0. secs (0.u,0.s)
+Chars 2048 - 2153 [destruct~~(ConstructorCheckFac...] 0.001 secs (0.001u,0.s)
+Chars 2156 - 2239 [destruct~hex~~as~~~[ds~~~~[z~[...] 0.001 secs (0.001u,0.s)
+Chars 2242 - 2316 [destruct~hmore~~as~[hps~[hqs~[...] 0. secs (0.u,0.s)
+Chars 2319 - 2397 [destruct~(SourceDeclaration.ch...] 0. secs (0.u,0.s)
+Chars 2400 - 2438 [assert~(hfree~:~fvarRange~(cv_...] 0. secs (0.u,0.s)
+Chars 2441 - 2442 [{] 0. secs (0.u,0.s)
+Chars 2443 - 2528 [pose~proof~~(SourceFrame.wscop...] 0.002 secs (0.002u,0.s)
+Chars 2529 - 2530 [}] 0. secs (0.u,0.s)
+Chars 2533 - 2588 [assert~(hbound~:~bvarBound~(cv...] 0. secs (0.u,0.s)
+Chars 2591 - 2638 [assert~(hsrc~:~Scoped~0~(cv_ty...] 0.003 secs (0.003u,0.s)
+Chars 2641 - 2739 [pose~proof~~(SpecializedTelesc...] 0. secs (0.u,0.s)
+Chars 2742 - 2895 [rewrite~SpecializedTelescopeDo...] 0.006 secs (0.006u,0.s)
+Chars 2898 - 3043 [assert~~(hpfit'~:~~~HM.SpineFi...] 0.001 secs (0.001u,0.s)
+Chars 3046 - 3248 [pose~proof~~(ParameterComparis...] 0. secs (0.u,0.s)
+Chars 3251 - 3368 [destruct~~(OpenTelescopeContex...] 0.001 secs (0.001u,0.s)
+Chars 3371 - 3393 [cbn[Nat.add]~in~hframe.] 0. secs (0.u,0.s)
+Chars 3396 - 3456 [destruct~(openPisAtFvars_vars~...] 0.001 secs (0.001u,0.s)
+Chars 3459 - 3487 [assert~(hpslen~:~length~ps~=~np).] 0. secs (0.u,0.s)
+Chars 3490 - 3491 [{] 0. secs (0.u,0.s)
+Chars 3492 - 3580 [pose~proof~~(ConstructorReturn...] 0. secs (0.u,0.s)
+Chars 3585 - 3645 [rewrite~(proj1~(B.stripPis_reb...] 0. secs (0.u,0.s)
+Chars 3646 - 3647 [}] 0. secs (0.u,0.s)
+Chars 3650 - 3698 [assert~(hpscope~:~forall~a,~In...] 0. secs (0.u,0.s)
+Chars 3701 - 3702 [{] 0. secs (0.u,0.s)
+Chars 3703 - 3836 [intros~a~ha;~apply~In_nth_erro...] 0.001 secs (0.001u,0.s)
+Chars 3841 - 3921 [assert~(j~<~length~pfvs)~by~(a...] 0.018 secs (0.018u,0.s)
+Chars 3922 - 3923 [}] 0. secs (0.u,0.s)
+Chars 3926 - 4198 [pose~proof~~(SpecializedTelesc...] 0.001 secs (0.001u,0.s)
+Chars 4201 - 4288 [rewrite~~(OpenTelescopeContext...] 0.001 secs (0.001u,0.s)
+Chars 4291 - 4376 [pose~proof~(ConstructorFieldDo...] 0. secs (0.u,0.s)
+Chars 4379 - 4471 [pose~proof~~(NormalTelescopeDo...] 0. secs (0.u,0.s)
+Chars 4474 - 4697 [pose~proof~~(SourceFieldSortCh...] 0. secs (0.u,0.s)
+Chars 4700 - 4938 [exact~~~(eq_ind~_~(fun~A~:~V~=...] 0.001 secs (0.001u,0.s)
+Chars 4939 - 4943 [Qed.] 0.025 secs (0.025u,0.s)
+Chars 4944 - 4956 [End~Reading.] 0. secs (0.u,0.s)
+Chars 4957 - 4981 [End~SourceRawFieldSorts.] 0.002 secs (0.002u,0.s)
+Closed under the global context
+Chars 4982 - 5028 [Print~Assumptions~SourceRawFie...] 0.294 secs (0.285u,0.009s)
+EXIT 0 seconds 1.26 peakKiB 530588
+BUILD SourceProjectionZeroGuards
+Chars 200 - 267 [From~Stdlib~Require~Import~Lis...] 0.127 secs (0.113u,0.013s)
+Chars 268 - 428 [From~ConLeche~Require~Import~S...] 0.156 secs (0.136u,0.02s)
+Chars 429 - 504 [Import~ListNotations~BlockInst...] 0. secs (0.u,0.s)
+Chars 505 - 530 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 531 - 616 [#[local]~Opaque~UniverseCompar...] 0. secs (0.u,0.s)
+Chars 617 - 651 [Module~SourceProjectionZeroGua...] 0. secs (0.u,0.s)
+Chars 652 - 678 [Module~B:=~~InductiveBlocks.] 0.008 secs (0.007u,0.s)
+Chars 679 - 1221 [Theorem~selected~:~~~forall~op...] 0.002 secs (0.002u,0.s)
+Chars 1222 - 1228 [Proof.] 0. secs (0.u,0.s)
+Chars 1231 - 1328 [intros~ops~env~large~sort~np~f...] 0. secs (0.u,0.s)
+Chars 1331 - 1366 [destruct~(B.levelIsProp~sort)~...] 0. secs (0.u,0.s)
+Chars 1369 - 1370 [-] 0. secs (0.u,0.s)
+Chars 1371 - 1464 [exact~~~(SourceProjectionGuard...] 0. secs (0.u,0.s)
+Chars 1467 - 1468 [-] 0. secs (0.u,0.s)
+Chars 1469 - 1567 [destruct~~(CheckedZeroDomains....] 0. secs (0.u,0.s)
+Chars 1572 - 1636 [assert~(hall~:~forall~j,~j~<~n...] 0. secs (0.u,0.s)
+Chars 1641 - 1642 [{] 0. secs (0.u,0.s)
+Chars 1643 - 1757 [intros~j~hj;~~destruct~(hfield...] 0.007 secs (0.007u,0.s)
+Chars 1764 - 1818 [pose~proof~(UniverseCompare.le...] 0.002 secs (0.002u,0.s)
+Chars 1819 - 1820 [}] 0. secs (0.u,0.s)
+Chars 1825 - 1875 [split;~[~apply~hall;~exact~hi~...] 0.001 secs (0.u,0.s)
+Chars 1876 - 1880 [Qed.] 0.008 secs (0.007u,0.001s)
+Chars 1881 - 1912 [End~SourceProjectionZeroGuards.] 0.001 secs (0.001u,0.s)
+Closed under the global context
+Chars 1913 - 1967 [Print~Assumptions~SourceProjec...] 0.222 secs (0.214u,0.007s)
+EXIT 0 seconds 0.76 peakKiB 530588
+BUILD SourceProjectionInjection
+Chars 215 - 268 [From~Stdlib~Require~Import~Lis...] 0.049 secs (0.039u,0.009s)
+RESOURCE STOP rssKiB 924756 availableKiB 2008708
+EXIT -15 seconds 1.29 peakKiB 924756
+BUILD SourceProjectionInjection
+Chars 215 - 268 [From~Stdlib~Require~Import~Lis...] 0.05 secs (0.043u,0.006s)
+Chars 269 - 396 [From~ConLeche~Require~Import~P...] 0.114 secs (0.093u,0.021s)
+Chars 397 - 418 [Import~ListNotations.] 0. secs (0.u,0.s)
+Chars 419 - 444 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 445 - 478 [Module~SourceProjectionInjection.] 0. secs (0.u,0.s)
+Chars 479 - 498 [Section~Projection.] 0. secs (0.u,0.s)
+Chars 499 - 550 [Context~{V~:~Type}~(C~:~P.Ops~...] 0. secs (0.u,0.s)
+Chars 551 - 586 [Let~ST~:~SetTheory~V~:=~fromCo...] 0. secs (0.u,0.s)
+Chars 587 - 614 [#[local]~Existing~Instance~ST.] 0. secs (0.u,0.s)
+Chars 615 - 689 [Lemma~projection~:~~~forall~i~...] 0. secs (0.u,0.s)
+Chars 690 - 696 [Proof.] 0. secs (0.u,0.s)
+Chars 697 - 779 [induction~i;~intros;~cbn[SetTh...] 0. secs (0.u,0.s)
+Chars 780 - 784 [Qed.] 0. secs (0.u,0.s)
+Chars 785 - 929 [Theorem~field~:~~~forall~w~j~x...] 0. secs (0.u,0.s)
+Chars 930 - 936 [Proof.] 0. secs (0.u,0.s)
+Chars 939 - 962 [intros~[|~w]~j~xs~i~hi~hz.] 0. secs (0.u,0.s)
+Chars 965 - 966 [-] 0. secs (0.u,0.s)
+Chars 967 - 1050 [rewrite~(hz~eq_refl);~~exact~(...] 0. secs (0.u,0.s)
+Chars 1053 - 1054 [-] 0. secs (0.u,0.s)
+Chars 1055 - 1178 [change~~~(SetTheory.field~i~~~...] 0. secs (0.u,0.s)
+Chars 1183 - 1220 [rewrite~(P.ssnd_kpair~M~H),~pr...] 0. secs (0.u,0.s)
+Chars 1225 - 1264 [apply~(TupleTowers.projS_mkTow...] 0. secs (0.u,0.s)
+Chars 1269 - 1334 [rewrite~nth_error_app1~by~exac...] 0. secs (0.u,0.s)
+Chars 1335 - 1339 [Qed.] 0. secs (0.u,0.s)
+Chars 1340 - 1355 [End~Projection.] 0. secs (0.u,0.s)
+Chars 1356 - 1386 [End~SourceProjectionInjection.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 1387 - 1437 [Print~Assumptions~SourceProjec...] 0.197 secs (0.187u,0.009s)
+EXIT 0 seconds 0.51 peakKiB 203724
+BUILD SourceProjectionFieldPoints
+Chars 197 - 264 [From~Stdlib~Require~Import~Lis...] 0.111 secs (0.083u,0.027s)
+Chars 265 - 566 [From~ConLeche~Require~Import~P...] 0.611 secs (0.542u,0.068s)
+Chars 567 - 642 [Import~ListNotations~BlockInst...] 0.001 secs (0.001u,0.s)
+Chars 643 - 668 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 669 - 704 [Module~SourceProjectionFieldPo...] 0. secs (0.u,0.s)
+Chars 705 - 731 [Module~B:=~~InductiveBlocks.] 0.007 secs (0.007u,0.s)
+Chars 732 - 760 [Module~HM:=~~HoleMonotonicity.] 0.001 secs (0.001u,0.s)
+Chars 761 - 777 [Section~Reading.] 0. secs (0.u,0.s)
+Chars 778 - 829 [Context~{V~:~Type}~(C~:~P.Ops~...] 0. secs (0.u,0.s)
+Chars 830 - 865 [Let~ST~:~SetTheory~V~:=~fromCo...] 0. secs (0.u,0.s)
+Chars 866 - 893 [#[local]~Existing~Instance~ST.] 0. secs (0.u,0.s)
+Chars 894 - 949 [Variables~(env~:~Env)~(model~:...] 0. secs (0.u,0.s)
+Chars 950 - 991 [#[local]~Abbreviation~cval~:=~...] 0. secs (0.u,0.s)
+Chars 992 - 1094 [Hypothesis~~~(infer~:~~~~~~for...] 0. secs (0.u,0.s)
+Chars 1095 - 1207 [Hypothesis~~~(sort~:~~~~~~fora...] 0. secs (0.u,0.s)
+Chars 1208 - 1964 [Theorem~selected~:~~~forall~en...] 0.003 secs (0.003u,0.s)
+Chars 1965 - 1971 [Proof.] 0. secs (0.u,0.s)
+Chars 1974 - 2137 [intros~env0~name~lps~np~ni~res...] 0. secs (0.u,0.s)
+Chars 2140 - 2245 [destruct~~(ConstructorCheckFac...] 0.001 secs (0.001u,0.s)
+Chars 2248 - 2331 [destruct~hex~~as~~~[ds~~~~[z~[...] 0.001 secs (0.001u,0.s)
+Chars 2334 - 2408 [destruct~hmore~~as~[hps~[hqs~[...] 0. secs (0.u,0.s)
+Chars 2411 - 2610 [destruct~~(SourceProjectionZer...] 0. secs (0.u,0.s)
+Chars 2613 - 2663 [assert~(hzero~:~Level_eval~psi...] 0. secs (0.u,0.s)
+Chars 2666 - 2667 [{] 0. secs (0.u,0.s)
+Chars 2668 - 2742 [destruct~relevant~as~[->|~[hji...] 0. secs (0.u,0.s)
+Chars 2743 - 2744 [}] 0. secs (0.u,0.s)
+Chars 2747 - 2969 [pose~proof~~(SourceRawFieldSor...] 0. secs (0.u,0.s)
+Chars 2972 - 3212 [pose~proof~~(SourceRawTelescop...] 0. secs (0.u,0.s)
+Chars 3215 - 3286 [assert~(hfs~:~length~fs~=~nf)~...] 0. secs (0.u,0.s)
+Chars 3289 - 3314 [assert~(hxs~:~length~xs~=~nf).] 0. secs (0.u,0.s)
+Chars 3317 - 3318 [{] 0. secs (0.u,0.s)
+Chars 3319 - 3439 [pose~proof~~(ConstructorReturn...] 0. secs (0.u,0.s)
+Chars 3440 - 3441 [}] 0. secs (0.u,0.s)
+Chars 3444 - 3652 [pose~proof~~(SourceRawTelescop...] 0.011 secs (0.009u,0.001s)
+Chars 3655 - 3742 [rewrite~hzero~in~hgrade;~~exac...] 0. secs (0.u,0.s)
+Chars 3743 - 3747 [Qed.] 0.031 secs (0.031u,0.s)
+Chars 3748 - 3760 [End~Reading.] 0.001 secs (0.001u,0.s)
+Chars 3761 - 3793 [End~SourceProjectionFieldPoints.] 0.002 secs (0.002u,0.s)
+Closed under the global context
+Chars 3794 - 3849 [Print~Assumptions~SourceProjec...] 0.303 secs (0.296u,0.005s)
+EXIT 0 seconds 1.26 peakKiB 530636
+BUILD SourceProjectionConstructor
+Chars 282 - 349 [From~Stdlib~Require~Import~Lis...] 0.111 secs (0.094u,0.017s)
+Chars 350 - 803 [From~ConLeche~Require~Import~P...] 0.677 secs (0.612u,0.064s)
+Chars 804 - 879 [Import~ListNotations~BlockInst...] 0.001 secs (0.001u,0.s)
+Chars 880 - 905 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 906 - 941 [Module~SourceProjectionConstru...] 0. secs (0.u,0.s)
+Chars 942 - 968 [Module~B:=~~InductiveBlocks.] 0.008 secs (0.008u,0.s)
+Chars 969 - 997 [Module~HM:=~~HoleMonotonicity.] 0.001 secs (0.u,0.s)
+Chars 998 - 1017 [Section~Projection.] 0. secs (0.u,0.s)
+Chars 1018 - 1069 [Context~{V~:~Type}~(C~:~P.Ops~...] 0. secs (0.u,0.s)
+Chars 1070 - 1105 [Let~ST~:~SetTheory~V~:=~fromCo...] 0. secs (0.u,0.s)
+Chars 1106 - 1133 [#[local]~Existing~Instance~ST.] 0. secs (0.u,0.s)
+Chars 1134 - 1229 [Variables~(env~:~Env)~(model~:...] 0. secs (0.u,0.s)
+Chars 1230 - 1271 [#[local]~Abbreviation~cval~:=~...] 0. secs (0.u,0.s)
+Chars 1272 - 1342 [Hypothesis~(extension~:~Source...] 0. secs (0.u,0.s)
+Chars 1343 - 1433 [Hypothesis~~~(congruent~:~~~~~...] 0. secs (0.u,0.s)
+Chars 1434 - 1536 [Hypothesis~~~(infer~:~~~~~~for...] 0. secs (0.u,0.s)
+Chars 1537 - 1649 [Hypothesis~~~(sort~:~~~~~~fora...] 0.001 secs (0.001u,0.s)
+Chars 1650 - 2904 [Theorem~typed~:~~~forall~env0~...] 0.004 secs (0.004u,0.s)
+Chars 2905 - 2911 [Proof.] 0. secs (0.u,0.s)
+Chars 2914 - 3103 [intros~env0~name~lps~np~ni~res...] 0. secs (0.u,0.s)
+Chars 3106 - 3268 [rewrite~~(SourcePreservingLeve...] 0.005 secs (0.005u,0.s)
+Chars 3271 - 3383 [pose~proof~~(proj1~~~~~(proj2~...] 0. secs (0.u,0.s)
+Chars 3386 - 3463 [destruct~(SourceDeclaration.ch...] 0. secs (0.u,0.s)
+Chars 3466 - 3706 [pose~proof~~(SourceRawTelescop...] 0. secs (0.u,0.s)
+Chars 3709 - 3734 [assert~(hps~:~length~ps~=~np).] 0. secs (0.u,0.s)
+Chars 3737 - 3738 [{] 0. secs (0.u,0.s)
+Chars 3739 - 3827 [pose~proof~~(ConstructorReturn...] 0. secs (0.u,0.s)
+Chars 3832 - 3892 [rewrite~(proj1~(B.stripPis_reb...] 0. secs (0.u,0.s)
+Chars 3893 - 3894 [}] 0. secs (0.u,0.s)
+Chars 3897 - 3968 [assert~(hfs~:~length~fs~=~nf)~...] 0. secs (0.u,0.s)
+Chars 3971 - 3996 [assert~(hxs~:~length~xs~=~nf).] 0. secs (0.u,0.s)
+Chars 3999 - 4000 [{] 0. secs (0.u,0.s)
+Chars 4001 - 4115 [pose~proof~~(ConstructorReturn...] 0. secs (0.u,0.s)
+Chars 4116 - 4117 [}] 0. secs (0.u,0.s)
+Chars 4120 - 4234 [assert~~(hprojection~:~~~foral...] 0. secs (0.u,0.s)
+Chars 4237 - 4238 [{] 0. secs (0.u,0.s)
+Chars 4239 - 4342 [intros~j~hj~hrel;~rewrite~hmaj...] 0.007 secs (0.005u,0.001s)
+Chars 4347 - 4572 [exact~~~(SourceProjectionField...] 0. secs (0.u,0.s)
+Chars 4573 - 4574 [}] 0. secs (0.u,0.s)
+Chars 4577 - 5085 [apply~~(SourceProjectionPayloa...] 0.008 secs (0.008u,0.s)
+Chars 5088 - 5089 [-] 0. secs (0.u,0.s)
+Chars 5090 - 5136 [apply~hprojection;~[~exact~hi~...] 0. secs (0.u,0.s)
+Chars 5139 - 5140 [-] 0. secs (0.u,0.s)
+Chars 5141 - 5212 [intros~j~hj~hu;~symmetry;~appl...] 0.003 secs (0.003u,0.s)
+Chars 5213 - 5217 [Qed.] 0.012 secs (0.012u,0.s)
+Chars 5218 - 5233 [End~Projection.] 0. secs (0.u,0.s)
+Chars 5234 - 5266 [End~SourceProjectionConstructor.] 0.002 secs (0.002u,0.s)
+Closed under the global context
+Chars 5267 - 5319 [Print~Assumptions~SourceProjec...] 0.368 secs (0.35u,0.017s)
+EXIT 0 seconds 1.51 peakKiB 558404
+BUILD SourceTableEntries
+Chars 151 - 228 [From~Stdlib~Require~Import~Lis...] 0.148 secs (0.122u,0.025s)
+Chars 229 - 299 [From~ConLeche~Require~Import~S...] 0.049 secs (0.04u,0.008s)
+Chars 300 - 359 [Import~ListNotations~BlockInst...] 0.001 secs (0.u,0.s)
+Chars 360 - 385 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 386 - 412 [Module~SourceTableEntries.] 0. secs (0.u,0.s)
+Chars 413 - 439 [Module~B:=~~InductiveBlocks.] 0.013 secs (0.013u,0.s)
+Chars 440 - 763 [Definition~Generated~(t~c~:~Na...] 0.003 secs (0.003u,0.s)
+Chars 764 - 1043 [Theorem~table~:~~~forall~t~c~l...] 0.001 secs (0.001u,0.s)
+Chars 1044 - 1050 [Proof.] 0.001 secs (0.u,0.s)
+Chars 1053 - 1117 [intros~t~c~lps~np~nf~sort~guar...] 0. secs (0.u,0.s)
+Chars 1120 - 1328 [unfold~checkStructProjTable~in...] 0.009 secs (0.009u,0.s)
+Chars 1331 - 1450 [apply~unwrap_ok~in~hb;~apply~g...] 0.001 secs (0.001u,0.s)
+Chars 1453 - 1563 [unfold~Env_findProj,~Env_findT...] 0. secs (0.u,0.s)
+Chars 1566 - 1626 [destruct~(Env_find~env~name)~a...] 0.001 secs (0.001u,0.s)
+Chars 1629 - 1696 [cbn[find_table~pt_structName]~...] 0.001 secs (0.001u,0.s)
+Chars 1699 - 1700 [-] 0. secs (0.u,0.s)
+Chars 1701 - 1819 [apply~Name_eqb_eq~in~ht;~~dest...] 0.001 secs (0.001u,0.s)
+Chars 1824 - 1947 [apply~Nat.ltb_lt~in~hi;~invers...] 0.001 secs (0.u,0.s)
+Chars 1950 - 1951 [-] 0. secs (0.u,0.s)
+Chars 1952 - 2014 [left;~unfold~Env_findProj,~Env...] 0.001 secs (0.001u,0.s)
+Chars 2015 - 2019 [Qed.] 0.015 secs (0.014u,0.s)
+Chars 2020 - 2375 [Definition~EntryOf~(p~:~B.Bloc...] 0.004 secs (0.004u,0.s)
+Chars 2376 - 2587 [Theorem~batch~:~~~forall~p~ent...] 0.001 secs (0.001u,0.s)
+Chars 2588 - 2594 [Proof.] 0. secs (0.u,0.s)
+Chars 2597 - 2698 [intros~p~entries;~induction~en...] 0.003 secs (0.002u,0.s)
+Chars 2701 - 2702 [-] 0. secs (0.u,0.s)
+Chars 2703 - 2730 [inversion~hr;~left;~exact~he.] 0.004 secs (0.004u,0.s)
+Chars 2733 - 2734 [-] 0. secs (0.u,0.s)
+Chars 2735 - 2797 [cbn[checkBlockTables]~in~hr;~a...] 0.001 secs (0.001u,0.s)
+Chars 2802 - 2884 [destruct~(ih~mid~next~hr~name~...] 0.002 secs (0.002u,0.s)
+Chars 2889 - 2890 [+] 0. secs (0.u,0.s)
+Chars 2891 - 2975 [destruct~ctors~as~[|~[cv~nf]~[...] 0.01 secs (0.009u,0.s)
+Chars 2982 - 3064 [destruct~sortss~as~[|~sorts~[|...] 0.007 secs (0.007u,0.s)
+Chars 3071 - 3139 [destruct~(B.ms_nIdx~ms~=?~0)~e...] 0.004 secs (0.002u,0.001s)
+Chars 3146 - 3231 [destruct~(table~_~_~_~_~_~_~_~...] 0. secs (0.u,0.s)
+Chars 3238 - 3334 [right;~exists~ms,cv,nf,sorts;~...] 0.002 secs (0.002u,0.s)
+Chars 3339 - 3340 [+] 0. secs (0.u,0.s)
+Chars 3341 - 3411 [right;~exists~ms',cv,nf,sorts;...] 0.002 secs (0.002u,0.s)
+Chars 3412 - 3416 [Qed.] 0.021 secs (0.021u,0.s)
+Chars 3417 - 3440 [End~SourceTableEntries.] 0.003 secs (0.002u,0.s)
+Closed under the global context
+Chars 3441 - 3484 [Print~Assumptions~SourceTableE...] 0.032 secs (0.025u,0.s)
+EXIT 0 seconds 0.51 peakKiB 178888
+BUILD SourceStructureFormer
+Chars 217 - 270 [From~Stdlib~Require~Import~Lis...] 0.045 secs (0.038u,0.007s)
+Chars 271 - 483 [From~ConLeche~Require~Import~P...] 1.004 secs (0.87u,0.133s)
+Chars 484 - 505 [Import~ListNotations.] 0. secs (0.u,0.s)
+Chars 506 - 531 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 532 - 561 [Module~SourceStructureFormer.] 0. secs (0.u,0.s)
+Chars 562 - 603 [Import~BlockInstallation~Block...] 0. secs (0.u,0.s)
+Chars 604 - 632 [Module~HM:=~~HoleMonotonicity.] 0.001 secs (0.001u,0.s)
+Chars 633 - 661 [Module~HF:=~~MemberHoleFrames.] 0.054 secs (0.052u,0.001s)
+RESOURCE STOP rssKiB 717168 availableKiB 2018556
+EXIT -15 seconds 1.3 peakKiB 717168
+BUILD SourceStructureFormer
+Chars 217 - 270 [From~Stdlib~Require~Import~Lis...] 0.047 secs (0.033u,0.014s)
+Chars 271 - 483 [From~ConLeche~Require~Import~P...] 0.994 secs (0.863u,0.129s)
+Chars 484 - 505 [Import~ListNotations.] 0. secs (0.u,0.s)
+Chars 506 - 531 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 532 - 561 [Module~SourceStructureFormer.] 0. secs (0.u,0.s)
+Chars 562 - 603 [Import~BlockInstallation~Block...] 0. secs (0.u,0.s)
+Chars 604 - 619 [Section~Former.] 0. secs (0.u,0.s)
+Chars 620 - 671 [Context~{V~:~Type}~(C~:~P.Ops~...] 0. secs (0.u,0.s)
+Chars 672 - 707 [Let~ST~:~SetTheory~V~:=~fromCo...] 0. secs (0.u,0.s)
+Chars 708 - 735 [#[local]~Existing~Instance~ST.] 0. secs (0.u,0.s)
+Chars 736 - 901 [Variables~(cval~:~Name~->~(Nam...] 0. secs (0.u,0.s)
+Chars 902 - 1439 [Theorem~saturated~:~~~forall~b...] 0.001 secs (0.001u,0.s)
+Chars 1440 - 1446 [Proof.] 0. secs (0.u,0.s)
+Chars 1449 - 1491 [intros~base~pds~m~args~hidx~hl...] 0. secs (0.u,0.s)
+Chars 1494 - 1734 [destruct~~(MemberHoleFrames.ho...] 0.001 secs (0.001u,0.s)
+Chars 1737 - 1738 [-] 0. secs (0.u,0.s)
+Chars 1739 - 1759 [split;~[~exact~hfit~|~~].] 0. secs (0.u,0.s)
+Chars 1764 - 1997 [change~~~(SpineModel.apps~~~~~...] 0. secs (0.u,0.s)
+Chars 2002 - 2160 [rewrite~happ~in~hx;~~unfold~Cu...] 0. secs (0.u,0.s)
+Chars 2163 - 2164 [-] 0. secs (0.u,0.s)
+Chars 2165 - 2296 [change~~~(SpineModel.apps~~~~~...] 0. secs (0.u,0.s)
+Chars 2301 - 2362 [rewrite~hempty~in~hx;~exfalso;...] 0. secs (0.u,0.s)
+Chars 2365 - 2366 [-] 0. secs (0.u,0.s)
+Chars 2367 - 2495 [change~~~(SpineModel.apps~~~~~...] 0. secs (0.u,0.s)
+Chars 2500 - 2545 [exfalso;~exact~(@IsTy_ne_pt~V~...] 0. secs (0.u,0.s)
+Chars 2546 - 2550 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 2551 - 2562 [End~Former.] 0. secs (0.u,0.s)
+Chars 2563 - 2589 [End~SourceStructureFormer.] 0.001 secs (0.001u,0.s)
+Closed under the global context
+Chars 2590 - 2640 [Print~Assumptions~SourceStruct...] 0.151 secs (0.149u,0.001s)
+EXIT 0 seconds 1.29 peakKiB 701280
+BUILD SourceStructurePresentation
+Chars 218 - 271 [From~Stdlib~Require~Import~Lis...] 0.054 secs (0.04u,0.013s)
+RESOURCE STOP rssKiB 936888 availableKiB 1977564
+EXIT -15 seconds 1.56 peakKiB 936888
+BUILD SourceStructureRows
+Chars 138 - 205 [From~Stdlib~Require~Import~Lis...] 0.106 secs (0.072u,0.033s)
+Chars 206 - 389 [From~ConLeche~Require~Import~S...] 0.041 secs (0.036u,0.005s)
+Chars 390 - 465 [Import~ListNotations~BlockInst...] 0. secs (0.u,0.s)
+Chars 466 - 491 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 492 - 519 [Module~SourceStructureRows.] 0. secs (0.u,0.s)
+Chars 520 - 546 [Module~B:=~~InductiveBlocks.] 0.007 secs (0.007u,0.s)
+Chars 547 - 1310 [Theorem~entry~:~~~forall~ops~e...] 0.002 secs (0.002u,0.s)
+Chars 1311 - 1317 [Proof.] 0. secs (0.u,0.s)
+Chars 1320 - 1404 [intros~ops~env~p~cvs~ctors~sor...] 0.001 secs (0.001u,0.s)
+Chars 1407 - 1442 [apply~In_nth_error~in~hin~as~[...] 0. secs (0.u,0.s)
+Chars 1445 - 1523 [destruct~(AcceptedBlockMetadat...] 0. secs (0.u,0.s)
+Chars 1526 - 1605 [destruct~(AcceptedBlockMetadat...] 0. secs (0.u,0.s)
+Chars 1608 - 1693 [destruct~(ConstructorGroupFact...] 0. secs (0.u,0.s)
+Chars 1696 - 1756 [pose~proof~hcs~as~hread;~rewri...] 0. secs (0.u,0.s)
+Chars 1759 - 1849 [destruct~(nth_error~(combine~(...] 0.001 secs (0.001u,0.s)
+Chars 1852 - 1879 [inversion~hread~as~[hctors].] 0.001 secs (0.001u,0.s)
+Chars 1882 - 1961 [destruct~(AcceptedBlockMetadat...] 0. secs (0.u,0.s)
+Chars 1964 - 2009 [rewrite~hms~in~hms';~inversion...] 0.001 secs (0.001u,0.s)
+Chars 2012 - 2070 [destruct~(hrows~m~ms~former~hr...] 0. secs (0.u,0.s)
+Chars 2073 - 2135 [rewrite~hss~in~hrows_lookup;~i...] 0.001 secs (0.001u,0.s)
+Chars 2138 - 2177 [cbn[fst]~in~hctors;~rewrite~hc...] 0. secs (0.u,0.s)
+Chars 2180 - 2306 [destruct~~(proj2~~~~~(Construc...] 0. secs (0.u,0.s)
+Chars 2309 - 2371 [cbn[nth_error]~in~hu;~inversio...] 0.001 secs (0.001u,0.s)
+Chars 2374 - 2429 [exists~m,ms,cv,nf,sorts,former...] 0.001 secs (0.001u,0.s)
+File "./SourceStructureRows.v", line 37, characters 46-56:
+Error: No such assumption.
+
+EXIT 1 seconds 0.25 peakKiB 176600
+BUILD SourceStructureRows
+Chars 138 - 205 [From~Stdlib~Require~Import~Lis...] 0.112 secs (0.099u,0.013s)
+Chars 206 - 389 [From~ConLeche~Require~Import~S...] 0.041 secs (0.028u,0.012s)
+Chars 390 - 465 [Import~ListNotations~BlockInst...] 0. secs (0.u,0.s)
+Chars 466 - 491 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 492 - 519 [Module~SourceStructureRows.] 0. secs (0.u,0.s)
+Chars 520 - 546 [Module~B:=~~InductiveBlocks.] 0.006 secs (0.006u,0.s)
+Chars 547 - 1310 [Theorem~entry~:~~~forall~ops~e...] 0.002 secs (0.002u,0.s)
+Chars 1311 - 1317 [Proof.] 0. secs (0.u,0.s)
+Chars 1320 - 1404 [intros~ops~env~p~cvs~ctors~sor...] 0.001 secs (0.001u,0.s)
+Chars 1407 - 1442 [apply~In_nth_error~in~hin~as~[...] 0. secs (0.u,0.s)
+Chars 1445 - 1523 [destruct~(AcceptedBlockMetadat...] 0. secs (0.u,0.s)
+Chars 1526 - 1605 [destruct~(AcceptedBlockMetadat...] 0. secs (0.u,0.s)
+Chars 1608 - 1693 [destruct~(ConstructorGroupFact...] 0. secs (0.u,0.s)
+Chars 1696 - 1756 [pose~proof~hcs~as~hread;~rewri...] 0. secs (0.u,0.s)
+Chars 1759 - 1849 [destruct~(nth_error~(combine~(...] 0.002 secs (0.002u,0.s)
+Chars 1852 - 1879 [inversion~hread~as~[hctors].] 0. secs (0.u,0.s)
+Chars 1882 - 1961 [destruct~(AcceptedBlockMetadat...] 0. secs (0.u,0.s)
+Chars 1964 - 2009 [rewrite~hms~in~hms';~inversion...] 0.001 secs (0.001u,0.s)
+Chars 2012 - 2070 [destruct~(hrows~m~ms~former~hr...] 0. secs (0.u,0.s)
+Chars 2073 - 2135 [rewrite~hss~in~hrows_lookup;~i...] 0.001 secs (0.001u,0.s)
+Chars 2138 - 2177 [cbn[fst]~in~hctors;~rewrite~hc...] 0. secs (0.u,0.s)
+Chars 2180 - 2306 [destruct~~(proj2~~~~~(Construc...] 0. secs (0.u,0.s)
+Chars 2309 - 2371 [cbn[nth_error]~in~hu;~inversio...] 0.001 secs (0.001u,0.s)
+Chars 2374 - 2482 [exists~m,ms,cv,nf,sorts,former...] 0. secs (0.u,0.s)
+Chars 2483 - 2487 [Qed.] 0.011 secs (0.011u,0.s)
+Chars 2488 - 2814 [Theorem~indices_empty~:~~~fora...] 0.001 secs (0.001u,0.s)
+Chars 2815 - 2821 [Proof.] 0. secs (0.u,0.s)
+Chars 2824 - 2897 [intros~ops~env0~env1~rawp~p~is...] 0. secs (0.u,0.s)
+Chars 2900 - 2988 [destruct~(FormerCheckFacts.che...] 0. secs (0.u,0.s)
+Chars 2991 - 3039 [destruct~(hitems~m~cv~hcv)~as~...] 0. secs (0.u,0.s)
+Chars 3042 - 3091 [rewrite~hmem,~hms'~in~hms;~inv...] 0.001 secs (0.001u,0.s)
+Chars 3094 - 3120 [apply~length_zero_iff_nil.] 0. secs (0.u,0.s)
+Chars 3123 - 3291 [rewrite~~(proj1~(proj2~(proj2~...] 0.001 secs (0.001u,0.s)
+Chars 3292 - 3296 [Qed.] 0.004 secs (0.004u,0.s)
+Chars 3297 - 3321 [End~SourceStructureRows.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 3322 - 3366 [Print~Assumptions~SourceStruct...] 0.035 secs (0.035u,0.s)
+Closed under the global context
+Chars 3367 - 3419 [Print~Assumptions~SourceStruct...] 0.209 secs (0.204u,0.004s)
+EXIT 0 seconds 0.5 peakKiB 208360
+BUILD SourceRawConstructorPayload
+Chars 266 - 333 [From~Stdlib~Require~Import~Lis...] 0.109 secs (0.084u,0.025s)
+Chars 334 - 751 [From~ConLeche~Require~Import~P...] 0.926 secs (0.836u,0.09s)
+Chars 752 - 773 [Import~ListNotations.] 0. secs (0.u,0.s)
+Chars 774 - 799 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 800 - 835 [Module~SourceRawConstructorPay...] 0. secs (0.u,0.s)
+Chars 836 - 907 [Import~BlockInstallation~Block...] 0. secs (0.u,0.s)
+Chars 908 - 924 [Section~Payload.] 0. secs (0.u,0.s)
+Chars 925 - 976 [Context~{V~:~Type}~(C~:~P.Ops~...] 0. secs (0.u,0.s)
+Chars 977 - 1012 [Let~ST~:~SetTheory~V~:=~fromCo...] 0. secs (0.u,0.s)
+Chars 1013 - 1040 [#[local]~Existing~Instance~ST.] 0. secs (0.u,0.s)
+Chars 1041 - 1242 [Variables~(env~:~Env)~(model~:...] 0. secs (0.u,0.s)
+Chars 1243 - 1284 [#[local]~Abbreviation~cval~:=~...] 0. secs (0.u,0.s)
+Chars 1285 - 1348 [#[local]~Abbreviation~params~:...] 0. secs (0.u,0.s)
+Chars 1349 - 1394 [#[local]~Abbreviation~k~:=~(le...] 0. secs (0.u,0.s)
+Chars 1395 - 1500 [#[local]~Abbreviation~carrier~...] 0. secs (0.u,0.s)
+Chars 1501 - 1594 [#[local]~Abbreviation~frame~:=...] 0. secs (0.u,0.s)
+Chars 1595 - 1681 [#[local]~Abbreviation~rel~:=~~...] 0. secs (0.u,0.s)
+Chars 1682 - 1785 [Hypothesis~~~(normal~:~~~~~~fo...] 0. secs (0.u,0.s)
+Chars 1786 - 2599 [Theorem~fit~:~~~forall~p~cvs~h...] 0.002 secs (0.002u,0.s)
+Chars 2600 - 2606 [Proof.] 0. secs (0.u,0.s)
+Chars 2609 - 2723 [intros~p~cvs~holes~hc~hps~cv~n...] 0. secs (0.u,0.s)
+Chars 2726 - 2813 [destruct~(BlockHoleFacts.block...] 0.001 secs (0.001u,0.s)
+Chars 2816 - 2892 [destruct~(SourceDeclaration.ch...] 0. secs (0.u,0.s)
+Chars 2895 - 2933 [assert~(hfvar~:~fvarRange~(cv_...] 0. secs (0.u,0.s)
+Chars 2936 - 2937 [{] 0. secs (0.u,0.s)
+Chars 2938 - 3025 [pose~proof~~(SourceFrame.wscop...] 0.001 secs (0.001u,0.s)
+Chars 3026 - 3027 [}] 0. secs (0.u,0.s)
+Chars 3030 - 3125 [destruct~hmatch~as~[[hfields~h...] 0.001 secs (0.001u,0.s)
+Chars 3128 - 3191 [rewrite~hl,~BlockHoleFacts.ins...] 0. secs (0.u,0.s)
+Chars 3194 - 3223 [assert~(hrel~:~rel~frame~frame).] 0. secs (0.u,0.s)
+Chars 3226 - 3227 [{] 0. secs (0.u,0.s)
+Chars 3228 - 3308 [apply~~(MemberHoleFrames.accRe...] 0. secs (0.u,0.s)
+Chars 3313 - 3346 [apply~(Tuples.lfpTuple_mem~C~M...] 0. secs (0.u,0.s)
+Chars 3347 - 3348 [}] 0. secs (0.u,0.s)
+Chars 3351 - 3412 [pose~proof~(proj1~(proj2~annot...] 0. secs (0.u,0.s)
+Chars 3415 - 4072 [pose~proof~~(SourceRawFieldDom...] 0.001 secs (0.001u,0.s)
+Chars 4075 - 4204 [rewrite~~(BlockParameterValues...] 0. secs (0.u,0.s)
+File "./SourceRawConstructorPayload.v", line 57, characters 2-130:
+Error: Found no subterm matching
+"map (fun a : Expr => interp cval env phi frame (readAt (hiAt ctx 0) a))
+   (ctxParams ctx)"
+in hread.
+
+EXIT 1 seconds 1.28 peakKiB 696304
+BUILD SourceRawConstructorPayload
+Chars 266 - 333 [From~Stdlib~Require~Import~Lis...] 0.113 secs (0.089u,0.023s)
+Chars 334 - 751 [From~ConLeche~Require~Import~P...] 0.926 secs (0.825u,0.101s)
+Chars 752 - 773 [Import~ListNotations.] 0. secs (0.u,0.s)
+Chars 774 - 799 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 800 - 835 [Module~SourceRawConstructorPay...] 0. secs (0.u,0.s)
+Chars 836 - 907 [Import~BlockInstallation~Block...] 0. secs (0.u,0.s)
+Chars 908 - 924 [Section~Payload.] 0. secs (0.u,0.s)
+Chars 925 - 976 [Context~{V~:~Type}~(C~:~P.Ops~...] 0. secs (0.u,0.s)
+Chars 977 - 1012 [Let~ST~:~SetTheory~V~:=~fromCo...] 0. secs (0.u,0.s)
+Chars 1013 - 1040 [#[local]~Existing~Instance~ST.] 0. secs (0.u,0.s)
+Chars 1041 - 1242 [Variables~(env~:~Env)~(model~:...] 0. secs (0.u,0.s)
+Chars 1243 - 1284 [#[local]~Abbreviation~cval~:=~...] 0. secs (0.u,0.s)
+Chars 1285 - 1348 [#[local]~Abbreviation~params~:...] 0. secs (0.u,0.s)
+Chars 1349 - 1394 [#[local]~Abbreviation~k~:=~(le...] 0. secs (0.u,0.s)
+Chars 1395 - 1500 [#[local]~Abbreviation~carrier~...] 0. secs (0.u,0.s)
+Chars 1501 - 1594 [#[local]~Abbreviation~frame~:=...] 0. secs (0.u,0.s)
+Chars 1595 - 1681 [#[local]~Abbreviation~rel~:=~~...] 0. secs (0.u,0.s)
+Chars 1682 - 1785 [Hypothesis~~~(normal~:~~~~~~fo...] 0. secs (0.u,0.s)
+Chars 1786 - 2599 [Theorem~fit~:~~~forall~p~cvs~h...] 0.002 secs (0.001u,0.s)
+Chars 2600 - 2606 [Proof.] 0. secs (0.u,0.s)
+Chars 2609 - 2723 [intros~p~cvs~holes~hc~hps~cv~n...] 0. secs (0.u,0.s)
+Chars 2726 - 2813 [destruct~(BlockHoleFacts.block...] 0.001 secs (0.001u,0.s)
+Chars 2816 - 2892 [destruct~(SourceDeclaration.ch...] 0. secs (0.u,0.s)
+Chars 2895 - 2933 [assert~(hfvar~:~fvarRange~(cv_...] 0. secs (0.u,0.s)
+Chars 2936 - 2937 [{] 0. secs (0.u,0.s)
+Chars 2938 - 3025 [pose~proof~~(SourceFrame.wscop...] 0.001 secs (0.001u,0.s)
+Chars 3026 - 3027 [}] 0. secs (0.u,0.s)
+Chars 3030 - 3125 [destruct~hmatch~as~[[hfields~h...] 0.001 secs (0.001u,0.s)
+Chars 3128 - 3191 [rewrite~hl,~BlockHoleFacts.ins...] 0. secs (0.u,0.s)
+Chars 3194 - 3223 [assert~(hrel~:~rel~frame~frame).] 0. secs (0.u,0.s)
+Chars 3226 - 3227 [{] 0. secs (0.u,0.s)
+Chars 3228 - 3308 [apply~~(MemberHoleFrames.accRe...] 0. secs (0.u,0.s)
+Chars 3313 - 3346 [apply~(Tuples.lfpTuple_mem~C~M...] 0. secs (0.u,0.s)
+Chars 3347 - 3348 [}] 0. secs (0.u,0.s)
+Chars 3351 - 3412 [pose~proof~(proj1~(proj2~annot...] 0. secs (0.u,0.s)
+Chars 3415 - 4072 [pose~proof~~(SourceRawFieldDom...] 0.001 secs (0.001u,0.s)
+Chars 4075 - 4305 [change~~~(NormalTelescopeDomai...] 0.001 secs (0.001u,0.s)
+Chars 4308 - 4437 [rewrite~~(BlockParameterValues...] 0. secs (0.u,0.s)
+File "./SourceRawConstructorPayload.v", line 60, characters 2-130:
+Error: Found no subterm matching
+"map (fun a : Expr => interp cval env phi frame (readAt (hiAt ctx 0) a))
+   (ctxParams ctx)"
+in hread.
+
+EXIT 1 seconds 1.28 peakKiB 696880
+BUILD SourceRawConstructorPayload
+Chars 266 - 333 [From~Stdlib~Require~Import~Lis...] 0.106 secs (0.08u,0.025s)
+Chars 334 - 751 [From~ConLeche~Require~Import~P...] 0.927 secs (0.818u,0.107s)
+Chars 752 - 773 [Import~ListNotations.] 0. secs (0.u,0.s)
+Chars 774 - 799 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 800 - 835 [Module~SourceRawConstructorPay...] 0. secs (0.u,0.s)
+Chars 836 - 907 [Import~BlockInstallation~Block...] 0. secs (0.u,0.s)
+Chars 908 - 924 [Section~Payload.] 0. secs (0.u,0.s)
+Chars 925 - 976 [Context~{V~:~Type}~(C~:~P.Ops~...] 0. secs (0.u,0.s)
+Chars 977 - 1012 [Let~ST~:~SetTheory~V~:=~fromCo...] 0. secs (0.u,0.s)
+Chars 1013 - 1040 [#[local]~Existing~Instance~ST.] 0. secs (0.u,0.s)
+Chars 1041 - 1242 [Variables~(env~:~Env)~(model~:...] 0. secs (0.u,0.s)
+Chars 1243 - 1284 [#[local]~Abbreviation~cval~:=~...] 0. secs (0.u,0.s)
+Chars 1285 - 1348 [#[local]~Abbreviation~params~:...] 0. secs (0.u,0.s)
+Chars 1349 - 1394 [#[local]~Abbreviation~k~:=~(le...] 0. secs (0.u,0.s)
+Chars 1395 - 1500 [#[local]~Abbreviation~carrier~...] 0. secs (0.u,0.s)
+Chars 1501 - 1594 [#[local]~Abbreviation~frame~:=...] 0. secs (0.u,0.s)
+Chars 1595 - 1681 [#[local]~Abbreviation~rel~:=~~...] 0. secs (0.u,0.s)
+Chars 1682 - 1785 [Hypothesis~~~(normal~:~~~~~~fo...] 0. secs (0.u,0.s)
+Chars 1786 - 2599 [Theorem~fit~:~~~forall~p~cvs~h...] 0.002 secs (0.002u,0.s)
+Chars 2600 - 2606 [Proof.] 0. secs (0.u,0.s)
+Chars 2609 - 2723 [intros~p~cvs~holes~hc~hps~cv~n...] 0. secs (0.u,0.s)
+Chars 2726 - 2813 [destruct~(BlockHoleFacts.block...] 0.001 secs (0.001u,0.s)
+Chars 2816 - 2892 [destruct~(SourceDeclaration.ch...] 0. secs (0.u,0.s)
+Chars 2895 - 2933 [assert~(hfvar~:~fvarRange~(cv_...] 0. secs (0.u,0.s)
+Chars 2936 - 2937 [{] 0. secs (0.u,0.s)
+Chars 2938 - 3025 [pose~proof~~(SourceFrame.wscop...] 0.001 secs (0.001u,0.s)
+Chars 3026 - 3027 [}] 0. secs (0.u,0.s)
+Chars 3030 - 3125 [destruct~hmatch~as~[[hfields~h...] 0.001 secs (0.001u,0.s)
+Chars 3128 - 3191 [rewrite~hl,~BlockHoleFacts.ins...] 0. secs (0.u,0.s)
+Chars 3194 - 3223 [assert~(hrel~:~rel~frame~frame).] 0. secs (0.u,0.s)
+Chars 3226 - 3227 [{] 0. secs (0.u,0.s)
+Chars 3228 - 3308 [apply~~(MemberHoleFrames.accRe...] 0. secs (0.u,0.s)
+Chars 3313 - 3346 [apply~(Tuples.lfpTuple_mem~C~M...] 0. secs (0.u,0.s)
+Chars 3347 - 3348 [}] 0. secs (0.u,0.s)
+Chars 3351 - 3412 [pose~proof~(proj1~(proj2~annot...] 0. secs (0.u,0.s)
+Chars 3415 - 4072 [pose~proof~~(SourceRawFieldDom...] 0.001 secs (0.001u,0.s)
+Chars 4075 - 4305 [change~~~(NormalTelescopeDomai...] 0.001 secs (0.001u,0.s)
+Chars 4308 - 4618 [pose~proof~~(eq_ind~_~~~~~(fun...] 0.001 secs (0.001u,0.s)
+Chars 4621 - 4714 [exact~~~(proj1~~~~~~(NormalTel...] 0. secs (0.u,0.s)
+Chars 4715 - 4719 [Qed.] 0.004 secs (0.004u,0.s)
+Chars 4720 - 4732 [End~Payload.] 0. secs (0.u,0.s)
+Chars 4733 - 4765 [End~SourceRawConstructorPayload.] 0.001 secs (0.001u,0.s)
+Closed under the global context
+Chars 4766 - 4816 [Print~Assumptions~SourceRawCon...] 0.229 secs (0.223u,0.005s)
+EXIT 0 seconds 1.51 peakKiB 738344
+BUILD SourceStructureParameters
+Chars 217 - 255 [From~Stdlib~Require~Import~Lis...] 0.045 secs (0.035u,0.009s)
+RESOURCE STOP rssKiB 883968 availableKiB 2040408
+EXIT -15 seconds 1.03 peakKiB 883968
+BUILD SourceLevelInstance
+Chars 288 - 326 [From~Stdlib~Require~Import~Lis...] 0.044 secs (0.039u,0.005s)
+Chars 327 - 423 [From~ConLeche~Require~Import~S...] 0.096 secs (0.082u,0.013s)
+Chars 424 - 445 [Import~ListNotations.] 0. secs (0.u,0.s)
+Chars 446 - 471 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 472 - 499 [Module~SourceLevelInstance.] 0. secs (0.u,0.s)
+Chars 500 - 590 [Lemma~identity_member~:~~~fora...] 0. secs (0.u,0.s)
+Chars 591 - 597 [Proof.] 0. secs (0.u,0.s)
+Chars 600 - 660 [induction~ps~as~[|~p~ps~ih];~i...] 0. secs (0.u,0.s)
+Chars 663 - 737 [unfold~Level_substFn;~cbn[map~...] 0. secs (0.u,0.s)
+Chars 740 - 741 [-] 0. secs (0.u,0.s)
+Chars 742 - 786 [apply~Name_eqb_eq~in~he;~subst...] 0. secs (0.u,0.s)
+Chars 789 - 790 [-] 0. secs (0.u,0.s)
+Chars 791 - 886 [apply~ih;~destruct~hin~as~[heq...] 0. secs (0.u,0.s)
+Chars 887 - 891 [Qed.] 0. secs (0.u,0.s)
+Chars 892 - 962 [Lemma~absent~:~forall~ps~us~ph...] 0. secs (0.u,0.s)
+Chars 963 - 969 [Proof.] 0. secs (0.u,0.s)
+Chars 972 - 1077 [induction~ps~as~[|~p~ps~ih];~i...] 0. secs (0.u,0.s)
+Chars 1080 - 1109 [destruct~(Name_eqb~p~n)~eqn:he.] 0. secs (0.u,0.s)
+Chars 1112 - 1113 [-] 0. secs (0.u,0.s)
+Chars 1114 - 1180 [apply~Name_eqb_eq~in~he;~subst...] 0. secs (0.u,0.s)
+Chars 1183 - 1184 [-] 0. secs (0.u,0.s)
+Chars 1185 - 1227 [apply~ih;~intro~hi;~apply~hn;~...] 0. secs (0.u,0.s)
+Chars 1228 - 1232 [Qed.] 0. secs (0.u,0.s)
+Chars 1233 - 1395 [Theorem~restricted~:~~~forall~...] 0. secs (0.u,0.s)
+Chars 1396 - 1402 [Proof.] 0. secs (0.u,0.s)
+Chars 1405 - 1475 [intros~ps~us~phi~hlen~n;~destr...] 0. secs (0.u,0.s)
+Chars 1478 - 1479 [-] 0. secs (0.u,0.s)
+Chars 1480 - 1603 [rewrite~identity_member~by~exa...] 0. secs (0.u,0.s)
+Chars 1606 - 1607 [-] 0. secs (0.u,0.s)
+Chars 1608 - 1650 [rewrite~!absent~by~exact~hout;...] 0. secs (0.u,0.s)
+Chars 1651 - 1655 [Qed.] 0. secs (0.u,0.s)
+Chars 1656 - 1673 [Section~Constant.] 0. secs (0.u,0.s)
+Chars 1674 - 1706 [Context~{V~:~Type}~{ST~:~SetTh...] 0. secs (0.u,0.s)
+Chars 1707 - 1753 [Variables~(cval~:~Name~->~(Nam...] 0. secs (0.u,0.s)
+Chars 1754 - 1838 [Hypothesis~~~(congruent~:~~~~~...] 0. secs (0.u,0.s)
+Chars 1839 - 2111 [Theorem~constant~:~~~forall~na...] 0. secs (0.u,0.s)
+Chars 2112 - 2118 [Proof.] 0. secs (0.u,0.s)
+Chars 2121 - 2231 [intros~name~ci~hc~ps~hp~us~phi...] 0. secs (0.u,0.s)
+Chars 2232 - 2236 [Qed.] 0. secs (0.u,0.s)
+Chars 2237 - 2250 [End~Constant.] 0. secs (0.u,0.s)
+Chars 2251 - 2275 [End~SourceLevelInstance.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 2276 - 2323 [Print~Assumptions~SourceLevelI...] 0.209 secs (0.199u,0.009s)
+EXIT 0 seconds 0.5 peakKiB 198988
+BUILD SourceStructureParameters
+Chars 217 - 255 [From~Stdlib~Require~Import~Lis...] 0.048 secs (0.039u,0.009s)
+Chars 256 - 557 [From~ConLeche~Require~Import~P...] 0.196 secs (0.169u,0.026s)
+Chars 558 - 579 [Import~ListNotations.] 0. secs (0.u,0.s)
+Chars 580 - 605 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 606 - 639 [Module~SourceStructureParameters.] 0. secs (0.u,0.s)
+Chars 640 - 681 [Import~BlockInstallation~Block...] 0. secs (0.u,0.s)
+Chars 682 - 701 [Section~Parameters.] 0. secs (0.u,0.s)
+Chars 702 - 753 [Context~{V~:~Type}~(C~:~P.Ops~...] 0. secs (0.u,0.s)
+Chars 754 - 789 [Let~ST~:~SetTheory~V~:=~fromCo...] 0. secs (0.u,0.s)
+Chars 790 - 817 [#[local]~Existing~Instance~ST.] 0. secs (0.u,0.s)
+Chars 818 - 1020 [Variables~(env0~env1~:~Env)~(m...] 0. secs (0.u,0.s)
+Chars 1021 - 1064 [#[local]~Abbreviation~cval0~:=...] 0. secs (0.u,0.s)
+Chars 1065 - 1108 [#[local]~Abbreviation~cval1~:=...] 0. secs (0.u,0.s)
+Chars 1109 - 1183 [Hypothesis~~~(block_run~:~chec...] 0. secs (0.u,0.s)
+Chars 1184 - 1256 [Hypothesis~~~(context_run~:~bl...] 0. secs (0.u,0.s)
+Chars 1257 - 1321 [Hypothesis~(growth~:~Environme...] 0. secs (0.u,0.s)
+Chars 1322 - 1489 [Hypothesis~~~(types~:~~~~~~for...] 0. secs (0.u,0.s)
+Chars 1490 - 1602 [Hypothesis~~~(defeq_current~:~...] 0. secs (0.u,0.s)
+Chars 1603 - 1778 [Hypothesis~~~(types_current~:~...] 0. secs (0.u,0.s)
+Chars 1779 - 2235 [Theorem~constructor_fit~:~~~fo...] 0.001 secs (0.001u,0.s)
+Chars 2236 - 2242 [Proof.] 0. secs (0.u,0.s)
+Chars 2245 - 2325 [intros~m~former~hm~name~lps~ni...] 0. secs (0.u,0.s)
+Chars 2328 - 2423 [destruct~(FormerCheckFacts.che...] 0.001 secs (0.001u,0.s)
+Chars 2426 - 2477 [destruct~(hitems~m~former~hm)~...] 0. secs (0.u,0.s)
+Chars 2480 - 2563 [pose~proof~(proj1~(proj2~(proj...] 0. secs (0.u,0.s)
+Chars 2566 - 2643 [destruct~(SourceDeclaration.ch...] 0. secs (0.u,0.s)
+Chars 2646 - 2703 [assert~(hnp'~:~ctxNumParams~ct...] 0. secs (0.u,0.s)
+Chars 2706 - 2707 [{] 0. secs (0.u,0.s)
+Chars 2708 - 2805 [rewrite~~(proj1~~~~~(proj2~(pr...] 0. secs (0.u,0.s)
+Chars 2806 - 2807 [}] 0. secs (0.u,0.s)
+Chars 2810 - 2905 [pose~proof~(AcceptedParameterF...] 0. secs (0.u,0.s)
+Chars 2908 - 3030 [assert~~(htype~:~~~forall~rho,...] 0. secs (0.u,0.s)
+Chars 3033 - 3034 [{] 0. secs (0.u,0.s)
+Chars 3035 - 3204 [intro~rho;~destruct~(types~for...] 0. secs (0.u,0.s)
+Chars 3205 - 3206 [}] 0. secs (0.u,0.s)
+Chars 3209 - 3308 [pose~proof~~(ConstructorGroupF...] 0. secs (0.u,0.s)
+Chars 3311 - 3543 [exact~~~(proj2~~~~~~(Construct...] 0. secs (0.u,0.s)
+Chars 3544 - 3548 [Qed.] 0.002 secs (0.002u,0.s)
+Chars 3549 - 3564 [End~Parameters.] 0. secs (0.u,0.s)
+Chars 3565 - 3595 [End~SourceStructureParameters.] 0.001 secs (0.001u,0.s)
+Closed under the global context
+Chars 3596 - 3656 [Print~Assumptions~SourceStruct...] 0.282 secs (0.274u,0.007s)
+EXIT 0 seconds 0.76 peakKiB 261568
+BUILD SourceStructurePresentation
+Chars 218 - 271 [From~Stdlib~Require~Import~Lis...] 0.045 secs (0.035u,0.01s)
+Chars 272 - 626 [From~ConLeche~Require~Import~P...] 1.463 secs (1.263u,0.197s)
+Chars 627 - 648 [Import~ListNotations.] 0. secs (0.u,0.s)
+Chars 649 - 674 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 675 - 710 [Module~SourceStructurePresenta...] 0. secs (0.u,0.s)
+Chars 711 - 782 [Import~BlockInstallation~Block...] 0. secs (0.u,0.s)
+Chars 783 - 804 [Section~Presentation.] 0. secs (0.u,0.s)
+Chars 805 - 856 [Context~{V~:~Type}~(C~:~P.Ops~...] 0. secs (0.u,0.s)
+Chars 857 - 892 [Let~ST~:~SetTheory~V~:=~fromCo...] 0. secs (0.u,0.s)
+Chars 893 - 920 [#[local]~Existing~Instance~ST.] 0. secs (0.u,0.s)
+Chars 921 - 1095 [Variables~(env~:~Env)~(model~:...] 0.002 secs (0.002u,0.s)
+Chars 1096 - 1137 [#[local]~Abbreviation~cval~:=~...] 0. secs (0.u,0.s)
+Chars 1138 - 1183 [#[local]~Abbreviation~k~:=~(le...] 0. secs (0.u,0.s)
+Chars 1184 - 1287 [Hypothesis~~~(normal~:~~~~~~fo...] 0.003 secs (0.002u,0.s)
+Chars 1288 - 1394 [Hypothesis~~~(checked~:~~~~~~f...] 0. secs (0.u,0.s)
+Chars 1395 - 1517 [Hypothesis~~~(arity~:~~~~~~for...] 0.003 secs (0.003u,0.s)
+Chars 1518 - 1665 [Context~(OccChoice~:~P.Meta~(V...] 0. secs (0.u,0.s)
+Chars 1666 - 3128 [Theorem~presentation~:~~~foral...] 0.013 secs (0.013u,0.s)
+Chars 3129 - 3135 [Proof.] 0. secs (0.u,0.s)
+Chars 3138 - 3199 [intros~base~pds~m~args~hm~hidx...] 0. secs (0.u,0.s)
+Chars 3202 - 3328 [destruct~~(SourceStructureForm...] 0.004 secs (0.003u,0.001s)
+Chars 3331 - 3351 [split;~[~exact~hfit~|~~].] 0. secs (0.u,0.s)
+Chars 3354 - 3640 [apply~~(SourceCarrierShape.pre...] 0.001 secs (0.001u,0.s)
+Chars 3643 - 3644 [-] 0. secs (0.u,0.s)
+Chars 3645 - 3767 [apply~~(MemberHoleFrames.indic...] 0. secs (0.u,0.s)
+Chars 3770 - 3771 [-] 0. secs (0.u,0.s)
+Chars 3772 - 3783 [exact~hmem.] 0. secs (0.u,0.s)
+Chars 3784 - 3788 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 3789 - 3806 [End~Presentation.] 0. secs (0.u,0.s)
+Chars 3807 - 3839 [End~SourceStructurePresentation.] 0.001 secs (0.001u,0.s)
+Closed under the global context
+Chars 3840 - 3899 [Print~Assumptions~SourceStruct...] 0.63 secs (0.626u,0.003s)
+EXIT 0 seconds 2.27 peakKiB 996568
