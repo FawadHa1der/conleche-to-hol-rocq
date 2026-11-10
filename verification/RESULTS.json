@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-10T20:26:33.345756+00:00",
+  "recorded_utc": "2026-11-10T20:26:56.953532+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -1173,6 +1173,12 @@
       "exit_code": 0,
       "log": "logs/source-full-invariant-hol.log",
       "scope": "Fresh full replay on three frozen modules and runner, with all 28 closed-hypothesis theorem markers and final False-export regression. Accepted whole declaration folds, including concrete general blocks, preserve whole-table uniqueness/presence and exact flattened projection lookup from the empty full environment. General-block semantic models, remaining knot services, complete cached frontend and artifact closure remain open."
+    },
+    "x64_generic_inliner_and_outcome": {
+      "command": "./verification/x64/verify_components.sh (754-module frozen checkpoint, 32 new modules and independent coqchk)",
+      "exit_code": 0,
+      "log": "logs/x64-754-inliner-kernel.log",
+      "scope": "Exact upstream leaf inliner: local shifting, exit conversion, initialization, indexed environment and arbitrary rounds; all successful outcomes and non-fuel errors reproduce source runs with one additional source fuel unit per round. The target fuel-exhaustion boundary is explicit. Generic compiler base remains the independently checked722 snapshot. Concrete checker inlining equalities remain separate obligations. External machine return/outcome transport through the inliner is included. All 755 frozen hashes verified. Independent kernel audit passed in 24.8 seconds with no global axioms or unsafe flags. Concrete checker inlining equations, initial physical layout, staged source refinement and full checker-to-artifact composition remain open."
     }
   },
   "latest_source_sha256": {
@@ -1495,7 +1501,7 @@
     "rocq/AguaLFrameLocals.v": "a0881f34f29803f992322d70caa45104ea2f91e4497688ea548cae1fe201999e",
     "rocq/AguaLStackCheckOwnership.v": "89d1610d882947d214c2e6fc02471fe9c7bff7878a6ba25da463466d4323ba8c",
     "rocq/AguaLTests.v": "4bfd0efdeed6459705c34aaa2e0d84315b35ec14788ed4132913927538a37489",
-    "verification/x64/verify_components.sh": "29153a3003ee4f5796b6cedb5312110ea0f627865627721bb3f01fc0aba69579",
+    "verification/x64/verify_components.sh": "9670ed54fd7f48e1c4b0fbd7187fa21d230fb974974b1159edc04b9f787fdca9",
     "rocq/X64CallHoare.v": "abcb8df9371ab1737666fe6a5fb25e745117fd89fd71c1fd3401cb47379ed70e",
     "rocq/X64WhileHoare.v": "52a8f4369d8f8edbed822257c1d9dcf8f92626dec9793cb4a39d5f0d8e13bc2b",
     "rocq/AguaLWhileCommand.v": "b140c60397634ec4b26c32e16ca6fb303cb435ec9f4a41082ec74b0f62a46b39",
@@ -1947,7 +1953,39 @@
     "rocq/AguaLBinaryProgram.v": "f9572a4a01188442ad630a929d876fa83fb3afee2a1443337a6fbc261061990e",
     "rocq/AguaLBinaryWF.v": "d5c9ebebbcd19f0c57f29f71029a91a95d4d2eed7f88ff5ee0455a6f20db09ef",
     "rocq/X64ChunkComposition.v": "0acc07e09f037d994aa4572c0efa8119ea5e24ef67bdf7cb4ad1568fd474e3ce",
-    "rocq/AguaLCompileChunks.v": "8a7c73aa3af4ef30119b16060f051dee367f71dd24ae43cb8201d663af43a7b5"
+    "rocq/AguaLCompileChunks.v": "8a7c73aa3af4ef30119b16060f051dee367f71dd24ae43cb8201d663af43a7b5",
+    "rocq/AguaLInlineShift.v": "f5b459e9e27ce12032326e609cb926f2ebc4b51e03f8ef9d6eafb1e28c8d85c7",
+    "rocq/AguaLInlineState.v": "4541b84fb4bc76960577b0704574303c336ae9364fac661c2fc81e57e0afa504",
+    "rocq/AguaLInlineStep.v": "6b19f59be0e1cb47a4991ae67ea6bd44328b8acb2bbd7e0ee1caea89dc7de727",
+    "rocq/AguaLInlineExec.v": "1cacf954f6bbc826a3f501e93ba40a0357d4d41e9f7c66baa2bc6c9a6ad4e9b9",
+    "rocq/AguaLInlineConvert.v": "27a9c20acea03651983861274a78ea6c34c74600a47c1ce386a0b256b6e22ad9",
+    "rocq/AguaLInlineExitFacts.v": "b380589e5c5640f1a37cfd50e95e0683349e52637c725e7a2473221a75c5e679",
+    "rocq/AguaLInlineLowerFrame.v": "7ce80f541adfca5879cada7f1eec781b09e238b193ed38652dfa7406a1f76fff",
+    "rocq/AguaLInlineReturn.v": "c7c3efeb6537e9e39ed4d03ab3693f2fbd2c3fe1f38fbba1ea55fb4e0f2093e1",
+    "rocq/AguaLInlineSignals.v": "77c73596f472faefcd2b6a01af58b3ef4fe4ddd21dcd235c7f9ebe2f7bda6300",
+    "rocq/AguaLInlineConversionPost.v": "daa34e42d378f0dc852feb8563f1e0bdb04c6642cb17fe1cb3fd2e738d54f1b9",
+    "rocq/AguaLInlineConversionLeaves.v": "caffb6e46a35fb5e28658622726e871f64d2f9824b2d7f8a9af7a42dd4eb74f6",
+    "rocq/AguaLInlineConversionCorrect.v": "cc961985c306400ac3b9a464d04d430595640cf5045bab25989ba68fbe3990b2",
+    "rocq/AguaLInlineConversionExec.v": "58929cf94f9e867958f54eeb8b9ca6bc4f75b665b90fe5483490482feb7f618a",
+    "rocq/AguaLInlineBounds.v": "e8f569a1ca64a96be998287e8a5c7ae357209dabc8ed9b23fb04a191f2265012",
+    "rocq/AguaLInlineInitialization.v": "020029f65c79b584a916482e744bb2bb11be55fd7d107e9ece3cb567019b8d63",
+    "rocq/AguaLInlineParameters.v": "1d0eb6bb3846549473b0ed5a41762e7a91d75f51ecae4718cf85a1f7a74f5984",
+    "rocq/AguaLInlineInitialAgreement.v": "7d2979d86c8503c1c481bbe1c9644f705008d8ecb6239030ba5f329a822212bb",
+    "rocq/AguaLInlineBody.v": "2e71d05be2f3d08d27b66aaae31ac771dcfb15ea6d21de3246dae778e20267a1",
+    "rocq/AguaLInlineCallerPost.v": "74e77564d3026f3c1705f047492ab5362ac8206e9308da679c178f85c027e9cb",
+    "rocq/AguaLInlineCall.v": "977b81daf7b402f9ec56cd8d16c9f48cb8524cc379121ed10658611b5e61ce49",
+    "rocq/AguaLInlinePass.v": "75bdceb0fe16d615e2afb35966f61c9cae2bc995fba3149041faf4868e1301cd",
+    "rocq/AguaLInlineRef.v": "a49217a0084c3149f648ed3793e6b6cdee041c181d7679d1b30a209082f97a47",
+    "rocq/AguaLInlineLowerState.v": "d532c1b1829b254db80f7fcb2106d9c1179eace8f65a0d63c839969469371e85",
+    "rocq/AguaLInlineAtomic.v": "74c1c60b9313a79cddf5532745b4e8e768fa7955e9caa58d1fdea2ff23bb5e57",
+    "rocq/AguaLInlineCallRef.v": "c52c47e412070e31a9aa296692f47298a62cf686921ced716a5701ded5e0b51c",
+    "rocq/AguaLInlineCallerStep.v": "a7ee153bb5eb8622d013503be8a276eeeb06ffaef655b09b7c51c7edbfdf487a",
+    "rocq/AguaLInlineFunctionFacts.v": "e771daa0e89532881638002ff4c87e36df49e291f228266ca0278ef053d2a903",
+    "rocq/AguaLInlineRoundExec.v": "cf7dc6016e5eb21d7d37c02b55bd9eb94daade5baf10184232b00bc5cf33c9b7",
+    "rocq/AguaLInlineIndex.v": "12635e729146bbb0ab1a87475a2e885a9f13ee7c1e277857276929ccab7cee4e",
+    "rocq/AguaLInlineRun.v": "f04f7aa6d693f50db763d253a1fa4b469c858ce23c8c52bbe00970e144d99929",
+    "rocq/AguaLInlineProgram.v": "e125e39268f526b6d57f476df8a83644ecd9f70c04f07b5e35286be0136535f9",
+    "rocq/AguaLInlineOutcome.v": "0e670df4a5c4fec46c1e32a33b84b57fdfa357421eb7d3455d5fb37a731e54b5"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
