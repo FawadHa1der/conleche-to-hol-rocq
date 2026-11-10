@@ -1,0 +1,69 @@
+CHECK AguaCheckerModeCode
+Closed under the global context
+Closed under the global context
+EXIT AguaCheckerModeCode 0 seconds 0.67 peakKiB 226612
+CHECK AguaCheckerModeLink
+File "/tmp/conagua-abi810/AguaCheckerModeLink.v", line 511, characters 37-48:
+Error: Unable to unify "true" with
+ "if sectionEq ?s (chunkStart chunk0000)
+  then
+   (fix joinsValid (s t : section) (cs : list certifiedChunk) {struct cs} :
+        bool :=
+      match cs with
+      | [] => sectionEq s t
+      | c :: cs0 =>
+          (sectionEq s (chunkStart c) && joinsValid (chunkEnd c) t cs0)%bool
+      end)
+     (chunkEnd chunk0000) ?t []
+  else false".
+
+EXIT AguaCheckerModeLink 1 seconds 0.56 peakKiB 303712
+CHECK AguaCheckerModeLink
+File "/tmp/conagua-abi810/AguaCheckerModeLink.v", line 511, characters 62-73:
+Error: Unable to unify "true" with
+ "(fix joinsValid (s t : section) (cs : list certifiedChunk) {struct cs} :
+       bool :=
+     match cs with
+     | [] => sectionEq s t
+     | c :: cs0 =>
+         (sectionEq s (chunkStart c) && joinsValid (chunkEnd c) t cs0)%bool
+     end)
+    Text ?u checkerModesRepartitioned".
+
+EXIT AguaCheckerModeLink 1 seconds 0.56 peakKiB 303664
+CHECK AguaCheckerModeLink
+Closed under the global context
+Closed under the global context
+EXIT AguaCheckerModeLink 0 seconds 9.29 peakKiB 357760
+CHECK AguaCheckerModeSource
+File "/tmp/conagua-abi810/AguaCheckerModeSource.v", line 12, characters 101-102:
+Error:
+In environment
+fuel : nat
+m : AguaL.mem
+The term "1" has type "nat" while it is expected to have type "BinNums.Z".
+
+EXIT AguaCheckerModeSource 1 seconds 0.26 peakKiB 192472
+CHECK AguaCheckerModeSource
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT AguaCheckerModeSource 0 seconds 1.17 peakKiB 232524
+CHECK AguaCheckerModeExecution
+File "/tmp/conagua-abi810/AguaCheckerModeExecution.v", line 43, characters 63-87:
+Error: Unable to find an instance for the variable regionLength.
+
+EXIT AguaCheckerModeExecution 1 seconds 0.57 peakKiB 461128
+CHECK AguaCheckerModeExecution
+Closed under the global context
+Closed under the global context
+File "/tmp/conagua-abi810/AguaCheckerModeExecution.v", line 82, characters 8-34:
+Error: Unable to find an instance for the variable size.
+
+EXIT AguaCheckerModeExecution 1 seconds 59.12 peakKiB 797440
+CHECK AguaCheckerModeExecution
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT AguaCheckerModeExecution 0 seconds 87.72 peakKiB 800816
+PASS selected incoming ABI/caller bridge modules.
