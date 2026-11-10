@@ -25,7 +25,8 @@ let SOURCE_ENV_SERVICES = new_definition
      source_fullClaim S cval env phi d sub ty /\ source_redClaim S cval env phi d ty ty' ==>
      source_fullClaim S cval env phi d (EProj sn i sub) T) /\
    (!d sn i sub ty ty' T. source_inferProjection env sn i sub ty'=INR T /\
-     source_ioClaim S cval env phi d sub ty /\ source_redClaim S cval env phi d ty ty' ==>
+     source_ioClaim S cval env phi d sub ty /\ source_redClaim S cval env phi d ty ty' /\
+     (!A B. ty=EForall A B ==> ty'=ty) ==>
      source_ioClaim S cval env phi d (EProj sn i sub) T)`;;
 let SOURCE_RECURSIVE_SERVICES = new_definition
  `source_recursiveServices S cval env phi mode r <=>

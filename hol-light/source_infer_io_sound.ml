@@ -53,6 +53,29 @@ let SOURCE_IO_PI_BODY_SOUND = prove
     (X_CHOOSE_THEN `t:kexpr` (X_CHOOSE_THEN `v:klevel` STRIP_ASSUME_TAC)))) THEN
   ASM_REWRITE_TAC[] THEN MATCH_MP_TAC SOURCE_IO_PI THEN MAP_EVERY EXISTS_TAC [`s:kexpr`; `t:kexpr`] THEN
   ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THEN ASM_MESON_TAC[]);;
+let SOURCE_IO_PROJ_SUCCESS = prove
+ (`!r env d sn i sub out. source_inferOnlyBody(source_ioView r)env d(EProj sn i sub)=INR out ==>
+   ?ty ty'. source_call_inferio r env d sub=INR ty /\ source_call_whnf r env d ty=INR ty' /\
+     source_inferProjection env sn i sub ty'=INR out`,
+  REWRITE_TAC[SOURCE_INFER_ONLY_BODY;SOURCE_INFER_BODY;SOURCE_IO_VIEW_INFER;SOURCE_IO_VIEW_WHNF;
+    SOURCE_BIND_SUCCESS] THEN MESON_TAC[]);;
+let SOURCE_IO_PROJ_BODY_SOUND = prove
+ (`!S cval r env phi d sn i sub out.
+    (!d a ty. source_call_inferio r env d a=INR ty ==> source_ioClaim S cval env phi d a ty) /\
+    (!d a b. source_call_whnf r env d a=INR b ==> source_redClaim S cval env phi d a b) /\
+    (!d A B ty. source_call_whnf r env d(EForall A B)=INR ty ==> ty=EForall A B) /\
+    (!d sn i sub ty ty' T. source_inferProjection env sn i sub ty'=INR T /\
+      source_ioClaim S cval env phi d sub ty /\ source_redClaim S cval env phi d ty ty' /\
+      (!A B. ty=EForall A B ==> ty'=ty) ==> source_ioClaim S cval env phi d(EProj sn i sub)T) /\
+    source_inferOnlyBody(source_ioView r)env d(EProj sn i sub)=INR out ==>
+    source_ioClaim S cval env phi d(EProj sn i sub)out`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  MP_TAC(ISPECL[`r:source_calls`;`env:kenv`;`d:num`;`sn:kname`;`i:num`;`sub:kexpr`;`out:kexpr`]SOURCE_IO_PROJ_SUCCESS) THEN
+  ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `ty:kexpr`(X_CHOOSE_THEN `ty':kexpr` STRIP_ASSUME_TAC)) THEN
+  SUBGOAL_THEN `!A B. ty=EForall A B ==> ty'=ty` ASSUME_TAC THENL
+   [REPEAT GEN_TAC THEN DISCH_THEN SUBST_ALL_TAC THEN ASM_MESON_TAC[];ALL_TAC] THEN
+  FIRST_ASSUM(MATCH_MP_TAC o SPECL[`d:num`;`sn:kname`;`i:num`;`sub:kexpr`;`ty:kexpr`;`ty':kexpr`;`out:kexpr`]) THEN
+  ASM_REWRITE_TAC[] THEN CONJ_TAC THEN ASM_MESON_TAC[]);;
 let SOURCE_INFER_IO_BODY_SOUND = prove
  (`!e S cval r env phi d out. SetTheory S /\ GradedEnvModel S env cval /\
     (!c ci. Env_find env c=SOME ci ==> source_closedWithParams (cv_lparams (toConstantVal ci)) (cv_type (toConstantVal ci))) /\
@@ -60,7 +83,8 @@ let SOURCE_INFER_IO_BODY_SOUND = prove
     (!d a b. source_call_whnf r env d a=INR b ==> source_redClaim S cval env phi d a b) /\
     (!d A B ty. source_call_whnf r env d (EForall A B)=INR ty ==> ty=EForall A B) /\
     (!d sn i sub ty ty' T. source_inferProjection env sn i sub ty'=INR T /\
-      source_ioClaim S cval env phi d sub ty /\ source_redClaim S cval env phi d ty ty' ==>
+      source_ioClaim S cval env phi d sub ty /\ source_redClaim S cval env phi d ty ty' /\
+     (!A B. ty=EForall A B ==> ty'=ty) ==>
       source_ioClaim S cval env phi d (EProj sn i sub) T) /\
     source_inferOnlyBody (source_ioView r) env d e=INR out ==> source_ioClaim S cval env phi d e out`,
   GEN_TAC THEN STRUCT_CASES_TAC(ISPEC `e:kexpr` (cases "kexpr")) THEN REPEAT GEN_TAC THENL
@@ -76,8 +100,10 @@ let SOURCE_INFER_IO_BODY_SOUND = prove
     REWRITE_TAC[SOURCE_BODY_IO_LET; SOURCE_IO_VIEW_INFER] THEN MESON_TAC[SOURCE_IO_LET];
     REWRITE_TAC[SOURCE_IO_LITERAL_FULL_EQUAL] THEN STRIP_TAC THEN MATCH_MP_TAC SOURCE_FULL_IO THEN
       MATCH_MP_TAC SOURCE_INFER_LITERAL_SOUND THEN EXISTS_TAC `r:source_calls` THEN ASM_REWRITE_TAC[];
-    REWRITE_TAC[SOURCE_INFER_ONLY_BODY; SOURCE_INFER_BODY; SOURCE_IO_VIEW_INFER; SOURCE_IO_VIEW_WHNF; SOURCE_BIND_SUCCESS] THEN MESON_TAC[]]);;
+    STRIP_TAC THEN MATCH_MP_TAC SOURCE_IO_PROJ_BODY_SOUND THEN EXISTS_TAC `r:source_calls` THEN ASM_REWRITE_TAC[]]);;
 let source_infer_io_sound_theorems = [
+ "SOURCE_IO_PROJ_SUCCESS",SOURCE_IO_PROJ_SUCCESS;
+ "SOURCE_IO_PROJ_BODY_SOUND",SOURCE_IO_PROJ_BODY_SOUND;
  "SOURCE_IO_VIEW_WHNF",SOURCE_IO_VIEW_WHNF;
  "SOURCE_IO_CONST_FULL_EQUAL",SOURCE_IO_CONST_FULL_EQUAL;
  "SOURCE_IO_LITERAL_FULL_EQUAL",SOURCE_IO_LITERAL_FULL_EQUAL;
