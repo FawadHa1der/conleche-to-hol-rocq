@@ -1,0 +1,15 @@
+REPRODUCE embed_artifact.py
+{"sha256": "87089d5c952182bd43d0347dcf3876c0d722c35400468721f475b0737e783adf", "bytes": 4846455, "source_lines": 226228, "chunks": 453, "final_section": "Rodata"}
+REPRODUCE embed_checker.py
+{"boundary": "Untrusted data embedding; semantic source and checker.s compiler linkage remain separate obligations.", "sources": {"checker-inlined.prog": "736a6835419b689a99a17dc51cf8c3982a4a91283e772c9a8377b205059a8f12", "checker-results-tree.json": "c52274a0ccf39b6b94448abf0cee2fcf95681e0f4f2ba1588d5fb1a78270c6fe", "checker-stack-tree.json": "7ec8891d627deec310710c8f101290cae820e6648395aee345c63eb5cd2bd37a", "checker-table.json": "35e74376e071819b9129c2c5f807c946cc8852732f3157144b7eca8a65a47bda", "checker.prog": "80d245634197fc34ed64228ed34f90619e3df50cd3133399542fff8a8a80c789"}}
+REPRODUCE compare_checker_code.py
+Generated comparisons for functions 0..1818
+REPRODUCE checker_obligations.py
+Generated exact checker WF, entry 173, trampoline lines 32808..32853, and complete compiler composition obligations.
+REPRODUCE link_checker_artifact.py
+Generated source-interval linkage through artifact chunks 65..452.
+REPRODUCE abi_checker.py
+Generated exact ABI table/input/layout checks and ca_setup artifact linkage obligations.
+REPRODUCE inline_checker.py
+Generated 1819 function inlining obligations in 57 batches.
+PASS all 296 generated source hashes reproduced exactly.
