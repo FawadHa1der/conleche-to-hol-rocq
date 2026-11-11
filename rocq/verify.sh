@@ -1633,6 +1633,23 @@ coqc -R . ConLeche SourceNestedBlockAccessibility.v
 coqc -R . ConLeche NestedRetainedFrames.v
 coqc -R . ConLeche SourceNestedRetainedTyping.v
 coqc -R . ConLeche SourceNestedRetainedBounds.v
+coqc -R . ConLeche SourceNodeContextStep.v
+coqc -R . ConLeche SourceNodeValuationExtension.v
+coqc -R . ConLeche SourceStackSatisfaction.v
+coqc -R . ConLeche SourceActualGroupContext.v
+coqc -R . ConLeche SourceNodeContextFrame.v
+coqc -R . ConLeche SourceNodeContextMotive.v
+coqc -R . ConLeche SourceNodeContextFields.v
+coqc -R . ConLeche SourceNodeContextRowsFrame.v
+coqc -R . ConLeche SourceNodeContexts.v
+coqc -R . ConLeche SourceNodeAncestorFrame.v
+coqc -R . ConLeche SourceNodeTrueParameters.v
+coqc -R . ConLeche NestedConstructorOutputs.v
+coqc -R . ConLeche NestedRootOutputs.v
+coqc -R . ConLeche NestedPassData.v
+coqc -R . ConLeche SourceNestedPassData.v
+coqc -R . ConLeche NestedAbsoluteData.v
+coqc -R . ConLeche SourceSignedNestedBlock.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -3212,6 +3229,23 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceNestedBlockAccessibility \
   ConLeche.NestedRetainedFrames \
   ConLeche.SourceNestedRetainedTyping \
-  ConLeche.SourceNestedRetainedBounds
+  ConLeche.SourceNestedRetainedBounds \
+  ConLeche.SourceNodeContextStep \
+  ConLeche.SourceNodeValuationExtension \
+  ConLeche.SourceStackSatisfaction \
+  ConLeche.SourceActualGroupContext \
+  ConLeche.SourceNodeContextFrame \
+  ConLeche.SourceNodeContextMotive \
+  ConLeche.SourceNodeContextFields \
+  ConLeche.SourceNodeContextRowsFrame \
+  ConLeche.SourceNodeContexts \
+  ConLeche.SourceNodeAncestorFrame \
+  ConLeche.SourceNodeTrueParameters \
+  ConLeche.NestedConstructorOutputs \
+  ConLeche.NestedRootOutputs \
+  ConLeche.NestedPassData \
+  ConLeche.SourceNestedPassData \
+  ConLeche.NestedAbsoluteData \
+  ConLeche.SourceSignedNestedBlock
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
