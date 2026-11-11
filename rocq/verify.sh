@@ -1554,6 +1554,32 @@ coqc -R . ConLeche NestedRootRestriction.v
 coqc -R . ConLeche SourceNestedContainerCase.v
 coqc -R . ConLeche SourceNestedMonotonicity.v
 coqc -R . ConLeche SourceSignedNestedMono.v
+coqc -R . ConLeche SourceCanonicalClasses.v
+coqc -R . ConLeche SourceCanonicalPrefixFrame.v
+coqc -R . ConLeche SourcePosTree.v
+coqc -R . ConLeche SourceNodeReadback.v
+coqc -R . ConLeche SourceNodeValuation.v
+coqc -R . ConLeche SourceNodeList.v
+coqc -R . ConLeche SourceNodeFrameTie.v
+coqc -R . ConLeche SourceNodeMatch.v
+coqc -R . ConLeche StoredJointAccess.v
+coqc -R . ConLeche NestedAccMotive.v
+coqc -R . ConLeche NestedFieldAcc.v
+coqc -R . ConLeche NestedPiAcc.v
+coqc -R . ConLeche NestedTelescopeAcc.v
+coqc -R . ConLeche NestedTeleFields.v
+coqc -R . ConLeche NestedTelescopeBounds.v
+coqc -R . ConLeche NestedOrdinaryReadings.v
+coqc -R . ConLeche StoredGroupSupport.v
+coqc -R . ConLeche StoredJointSupport.v
+coqc -R . ConLeche TelescopeDomainReading.v
+coqc -R . ConLeche SourceNestedFieldDomains.v
+coqc -R . ConLeche NestedSubstitutionDomains.v
+coqc -R . ConLeche NestedFrameDomains.v
+coqc -R . ConLeche NestedFrozenDomains.v
+coqc -R . ConLeche StoredCanonicalDomains.v
+coqc -R . ConLeche SourceStoredNestedDomains.v
+coqc -R . ConLeche SourceStoredNestedBounds.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -3054,5 +3080,32 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.NestedRootRestriction \
   ConLeche.SourceNestedContainerCase \
   ConLeche.SourceNestedMonotonicity \
-  ConLeche.SourceSignedNestedMono
+  ConLeche.SourceSignedNestedMono \
+  ConLeche.SourceCanonicalClasses \
+  ConLeche.SourceCanonicalPrefixFrame \
+  ConLeche.SourcePosTree \
+  ConLeche.SourceNodeReadback \
+  ConLeche.SourceNodeValuation \
+  ConLeche.SourceNodeList \
+  ConLeche.SourceNodeFrameTie \
+  ConLeche.SourceNodeMatch \
+  ConLeche.StoredJointAccess \
+  ConLeche.NestedAccMotive \
+  ConLeche.NestedFieldAcc \
+  ConLeche.NestedPiAcc \
+  ConLeche.NestedTelescopeAcc \
+  ConLeche.NestedTeleFields \
+  ConLeche.NestedTelescopeBounds \
+  ConLeche.NestedOrdinaryReadings \
+  ConLeche.StoredGroupSupport \
+  ConLeche.StoredJointSupport \
+  ConLeche.TelescopeDomainReading \
+  ConLeche.SourceNestedFieldDomains \
+  ConLeche.NestedSubstitutionDomains \
+  ConLeche.NestedFrameDomains \
+  ConLeche.NestedFrozenDomains \
+  ConLeche.StoredCanonicalDomains \
+  ConLeche.SourceStoredNestedDomains \
+  ConLeche.SourceStoredNestedBounds
+
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
