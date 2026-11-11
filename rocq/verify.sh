@@ -1340,6 +1340,38 @@ coqc -R . ConLeche SourceRuntimeArguments.v
 coqc -R . ConLeche GeneralBlockCarrierFacts.v
 coqc -R . ConLeche GeneralBlockRuleSelection.v
 
+coqc -R . ConLeche StoredIndexedDatum.v
+coqc -R . ConLeche BoundedTowerProjection.v
+coqc -R . ConLeche IndexProjectionGuard.v
+coqc -R . ConLeche StoredIndexedFibre.v
+coqc -R . ConLeche StoredIndexedAccess.v
+coqc -R . ConLeche AcceptedParameterIndexBounds.v
+coqc -R . ConLeche StoredFieldsTyping.v
+coqc -R . ConLeche GeneralStoredParameters.v
+coqc -R . ConLeche GeneralStoredDatum.v
+coqc -R . ConLeche GeneralStoredIndices.v
+coqc -R . ConLeche GeneralStoredFieldReading.v
+coqc -R . ConLeche SourceNormalFieldTyping.v
+coqc -R . ConLeche StoredIndexedFrame.v
+coqc -R . ConLeche SourceCandidateIndexFit.v
+coqc -R . ConLeche GeneralStoredFields.v
+coqc -R . ConLeche GeneralStoredResultFit.v
+coqc -R . ConLeche IndexedFrameTransport.v
+coqc -R . ConLeche StoredIndexedCarrier.v
+coqc -R . ConLeche BoundedTelescopeFrames.v
+coqc -R . ConLeche GeneralStoredOperator.v
+coqc -R . ConLeche GeneralBlockCallFit.v
+coqc -R . ConLeche SourceConstructorInjection.v
+coqc -R . ConLeche GeneralBlockKStep.v
+coqc -R . ConLeche GeneralBlockRuleUniverse.v
+coqc -R . ConLeche SourceOwnRecursorEntries.v
+coqc -R . ConLeche GeneralBlockPositiveStep.v
+coqc -R . ConLeche GeneralBlockCaseThreeHeads.v
+coqc -R . ConLeche GeneralBlockCaseThreeFit.v
+coqc -R . ConLeche GeneralBlockCaseThreeStep.v
+coqc -R . ConLeche GeneralOwnRecursorEvidence.v
+coqc -R . ConLeche GeneralOwnBlockRecursors.v
+coqc -R . ConLeche GeneralFlatBlockFoundation.v
 coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotient ConLeche.BasisSyntax \
   ConLeche.Tuple ConLeche.Sigma ConLeche.TaggedSum ConLeche.GraphRec ConLeche.LevelCompareTests ConLeche.BlockPositivity ConLeche.BlockTail \
   ConLeche.AccessNested ConLeche.AccessGroups ConLeche.AccessParamGroup \
@@ -1385,5 +1417,6 @@ coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotie
   ConLeche.SourceEtaRows ConLeche.SourceTelescopeExtension ConLeche.SourceStructureReconstruction ConLeche.GeneralStructurePayload ConLeche.GeneralBlockEtaTargets ConLeche.GeneralBlockEta ConLeche.SourceTablePresenceBatch ConLeche.GeneralBlockTables ConLeche.GeneralBlockData ConLeche.SourceTelescopeFrames ConLeche.SourceRetainedResultIndices ConLeche.SourceFrozenResultIndices ConLeche.SourceCertifiedPayload ConLeche.SourceRuntimeRetainedIndices ConLeche.SourceDeclaredValueAgreement ConLeche.SourceResidualIndexFit ConLeche.PlainCaseThreePayload ConLeche.SourceCheckedIndexVector \
   ConLeche.SourceBlockConservative ConLeche.SourceNativeExtension ConLeche.GeneralBlockPreservation ConLeche.GeneralBlockFoundation ConLeche.GeneralBlockContainerNames ConLeche.SourceContainerNames ConLeche.StoredZeroFamily ConLeche.SourceRetainedConstructor ConLeche.SourceCaseThreeArguments ConLeche.LfpMajorAgreement ConLeche.GeneralEtaFabrication ConLeche.GeneralBlockRecursorConstruction ConLeche.GeneralFlatWitnessConstruction ConLeche.PlainCaseThreeGraphFit \
   ConLeche.SourceZeroPresentations ConLeche.StoredNatFibre ConLeche.StoredUnaryFamily ConLeche.StoredUnaryClause ConLeche.StoredNatFits ConLeche.StoredNatFamily ConLeche.SourceNatPresentation ConLeche.StoredEqFamily ConLeche.StoredEqClause ConLeche.SourceEqPresentation ConLeche.StoredPresentationVisibility ConLeche.SourceBasisStored ConLeche.SourceEtaFabrication ConLeche.GeneralEtaPreparation ConLeche.GeneralBlockCheckedRecursors ConLeche.GeneralFlatCheckedConstruction ConLeche.GeneralBlockPrefixReading ConLeche.StoredEtaSignature ConLeche.SourcePassClasses ConLeche.SourceNeverPropMajor ConLeche.PlainNeverPropUniverse ConLeche.StoredRuleOrigins ConLeche.SourceMajorEtaPreparation ConLeche.GeneralBlockRecursorRuns ConLeche.GeneralOwnMajorPreparation ConLeche.GeneralBlockRuleSupport \
-  ConLeche.StoredPresentationAppend ConLeche.SourceStoredBasisTransition ConLeche.StoredCoverageTransport ConLeche.SourceBasisCoverage ConLeche.SourceStoredFoundation ConLeche.SourceStoredOrdinary ConLeche.SourceFoundationValuesGrowth ConLeche.SourceStoredValues ConLeche.SourceFoundationAxiomsGrowth ConLeche.SourceStoredAxioms ConLeche.SourceStoredImmediate ConLeche.GeneralBlockGraphRule ConLeche.GeneralBlockRuntimeHead ConLeche.SourcePreparedRuleContext ConLeche.SourceRecursorOrigins ConLeche.GeneralBlockRecursorEvidence ConLeche.GeneralBlockRuntimeFit ConLeche.SourceRuntimeArguments ConLeche.GeneralBlockCarrierFacts ConLeche.GeneralBlockRuleSelection
+  ConLeche.StoredPresentationAppend ConLeche.SourceStoredBasisTransition ConLeche.StoredCoverageTransport ConLeche.SourceBasisCoverage ConLeche.SourceStoredFoundation ConLeche.SourceStoredOrdinary ConLeche.SourceFoundationValuesGrowth ConLeche.SourceStoredValues ConLeche.SourceFoundationAxiomsGrowth ConLeche.SourceStoredAxioms ConLeche.SourceStoredImmediate ConLeche.GeneralBlockGraphRule ConLeche.GeneralBlockRuntimeHead ConLeche.SourcePreparedRuleContext ConLeche.SourceRecursorOrigins ConLeche.GeneralBlockRecursorEvidence ConLeche.GeneralBlockRuntimeFit ConLeche.SourceRuntimeArguments ConLeche.GeneralBlockCarrierFacts ConLeche.GeneralBlockRuleSelection \
+  ConLeche.StoredIndexedDatum ConLeche.BoundedTowerProjection ConLeche.IndexProjectionGuard ConLeche.StoredIndexedFibre ConLeche.StoredIndexedAccess ConLeche.AcceptedParameterIndexBounds ConLeche.StoredFieldsTyping ConLeche.GeneralStoredParameters ConLeche.GeneralStoredDatum ConLeche.GeneralStoredIndices ConLeche.GeneralStoredFieldReading ConLeche.SourceNormalFieldTyping ConLeche.StoredIndexedFrame ConLeche.SourceCandidateIndexFit ConLeche.GeneralStoredFields ConLeche.GeneralStoredResultFit ConLeche.IndexedFrameTransport ConLeche.StoredIndexedCarrier ConLeche.BoundedTelescopeFrames ConLeche.GeneralStoredOperator ConLeche.GeneralBlockCallFit ConLeche.SourceConstructorInjection ConLeche.GeneralBlockKStep ConLeche.GeneralBlockRuleUniverse ConLeche.SourceOwnRecursorEntries ConLeche.GeneralBlockPositiveStep ConLeche.GeneralBlockCaseThreeHeads ConLeche.GeneralBlockCaseThreeFit ConLeche.GeneralBlockCaseThreeStep ConLeche.GeneralOwnRecursorEvidence ConLeche.GeneralOwnBlockRecursors ConLeche.GeneralFlatBlockFoundation
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
