@@ -1412,6 +1412,20 @@ coqc -R . ConLeche SourceBasisSignatureCoverage.v
 coqc -R . ConLeche SourceBasisSyntaxCoverage.v
 coqc -R . ConLeche StoredBasisModelGrowth.v
 coqc -R . ConLeche GeneralStoredSyntax.v
+coqc -R . ConLeche StoredConstructorReading.v
+coqc -R . ConLeche StoredConstructorFacts.v
+coqc -R . ConLeche GeneralStoredCtorMetadata.v
+coqc -R . ConLeche CanonicalCrestSyntax.v
+coqc -R . ConLeche GeneralStoredCtorContext.v
+coqc -R . ConLeche CanonicalHoleSyntax.v
+coqc -R . ConLeche CanonicalHoleContext.v
+coqc -R . ConLeche GeneralStoredHoleContext.v
+coqc -R . ConLeche SourcePassUniform.v
+coqc -R . ConLeche GeneralStoredCtorCanonical.v
+coqc -R . ConLeche GeneralStoredCtorReading.v
+coqc -R . ConLeche SourceBasisCtorReading.v
+coqc -R . ConLeche StoredCtorCoverage.v
+coqc -R . ConLeche SourceBasisCtorCoverage.v
 coqc -R . ConLeche SourceSignedFoundation.v
 coqc -R . ConLeche SourceSignedBasis.v
 coqc -R . ConLeche SourceSignedOrdinary.v
@@ -1452,6 +1466,10 @@ coqc -R . ConLeche ClassSeedLeaves.v
 coqc -R . ConLeche ClassSeedInputs.v
 coqc -R . ConLeche NestedPassDerivation.v
 coqc -R . ConLeche SourceNestedPass.v
+coqc -R . ConLeche TelescopeInstantiationShape.v
+coqc -R . ConLeche RawTelescopeN2.v
+coqc -R . ConLeche StoredIndexN2.v
+coqc -R . ConLeche StoredContainerN2.v
 coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotient ConLeche.BasisSyntax \
   ConLeche.Tuple ConLeche.Sigma ConLeche.TaggedSum ConLeche.GraphRec ConLeche.LevelCompareTests ConLeche.BlockPositivity ConLeche.BlockTail \
   ConLeche.AccessNested ConLeche.AccessGroups ConLeche.AccessParamGroup \
@@ -1578,5 +1596,23 @@ coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotie
   ConLeche.ClassSeedLeaves \
   ConLeche.ClassSeedInputs \
   ConLeche.NestedPassDerivation \
-  ConLeche.SourceNestedPass
+  ConLeche.SourceNestedPass \
+  ConLeche.StoredConstructorReading \
+  ConLeche.StoredConstructorFacts \
+  ConLeche.GeneralStoredCtorMetadata \
+  ConLeche.CanonicalCrestSyntax \
+  ConLeche.GeneralStoredCtorContext \
+  ConLeche.CanonicalHoleSyntax \
+  ConLeche.CanonicalHoleContext \
+  ConLeche.GeneralStoredHoleContext \
+  ConLeche.SourcePassUniform \
+  ConLeche.GeneralStoredCtorCanonical \
+  ConLeche.GeneralStoredCtorReading \
+  ConLeche.SourceBasisCtorReading \
+  ConLeche.StoredCtorCoverage \
+  ConLeche.SourceBasisCtorCoverage \
+  ConLeche.TelescopeInstantiationShape \
+  ConLeche.RawTelescopeN2 \
+  ConLeche.StoredIndexN2 \
+  ConLeche.StoredContainerN2
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

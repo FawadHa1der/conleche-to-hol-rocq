@@ -1,11 +1,11 @@
 (** The persistent stored foundation enriched with the typed former
-    signatures consumed at nested leaves. This companion leaves the
-    audited State and LFP Clause unchanged. Installers construct it. *)
+    signatures and constructor readings consumed by nested containers.
+    Installers construct every companion in the same returned model. *)
 From Stdlib Require Import Lists.List.
 From ConLeche Require Import Primitive SetTheory CoreBridge Syntax Denotes Semantics EnvExtend
   BlockPositivity StoredLfpDatum StoredFormerSignature StoredFormerSyntax StoredContainerCoverage
   SourceFoundation SourceStoredFoundation StoredSignatureCoverage StoredPresentationVisibility
-  SourceStoredOrdinary SourceModelExtension.
+  SourceStoredOrdinary SourceModelExtension StoredConstructorReading StoredCtorCoverage.
 Unset Implicit Arguments.
 Module SourceSignedFoundation.
 Section State.
@@ -15,13 +15,15 @@ Local Existing Instance ST.
 Record State(env:Env)(model:EnvModel env):Type:={
   stored:SourceStoredFoundation.State C M H env model;
   signatures:StoredSignatureCoverage.Holds C M H(SourceStoredFoundation.blocks C M H env model stored)(em_cval model);
-  former_syntax:StoredFormerSyntax.Coverage env(em_cval model)(SourceStoredFoundation.blocks C M H env model stored)
+  former_syntax:StoredFormerSyntax.Coverage env(em_cval model)(SourceStoredFoundation.blocks C M H env model stored);
+  constructor_readings:StoredCtorCoverage.Holds C M H env(SourceStoredFoundation.blocks C M H env model stored)
 }.
 Definition empty:State Env_empty(@EnvModel_empty V ST).
 Proof.
   refine({|stored:=SourceStoredFoundation.empty C M H|}).
   - apply StoredSignatureCoverage.empty.
   - intros datum impossible;contradiction.
+  - apply StoredCtorCoverage.empty.
 Defined.
 Theorem container:forall env model(state:State env model)ctx,
   (forall n,BlockPositivity.ctxFind ctx n=Env_find env n)->forall n cv caps,
@@ -30,7 +32,8 @@ Theorem container:forall env model(state:State env model)ctx,
     m<StoredLfpDatum.members datum /\StoredLfpDatum.member datum m=n /\
     StoredLfpDatum.Clause C M H datum(em_cval model) /\
     StoredFormerSignature.Holds C M H datum(em_cval model) /\
-    StoredFormerSyntax.Holds env(em_cval model)datum /\StoredContainerCoverage.BlockOk env ctx datum.
+    StoredFormerSyntax.Holds env(em_cval model)datum /\
+    StoredConstructorReading.Holds C M H datum env /\StoredContainerCoverage.BlockOk env ctx datum.
 Proof.
   intros env model state ctx find n cv caps lookup outside notquot.
   pose proof(SourceStoredFoundation.cover C M H env model(stored env model state)ctx find)as cover.
@@ -40,7 +43,8 @@ Proof.
       (StoredPresentationVisibility.presentations C M H env(em_cval model)
         (SourceStoredFoundation.stored C M H env model(stored env model state)))datum recorded).
   - split;[exact(signatures env model state datum recorded)|split;
-      [exact(former_syntax env model state datum recorded)|exact(StoredContainerCoverage.block_metadata env ctx _ cover datum recorded)]].
+      [exact(former_syntax env model state datum recorded)|split;
+        [exact(constructor_readings env model state datum recorded)|exact(StoredContainerCoverage.block_metadata env ctx _ cover datum recorded)]]].
 Qed.
 Definition ordinary:forall env(model:EnvModel env)next(nextModel:EnvModel next),
   State env model->SourceFoundation.Holds C M H next nextModel->
@@ -56,6 +60,9 @@ Proof.
       (SourceStoredFoundation.stored C M H env model(stored env model old))datum hi).
   - change(StoredFormerSyntax.Coverage next(em_cval nextModel)(SourceStoredFoundation.blocks C M H env model(stored env model old))).
     exact(StoredFormerSyntax.coverage_extension env(em_cval model)next(em_cval nextModel)_ growth(former_syntax env model old)).
+  - change(StoredCtorCoverage.Holds C M H next(SourceStoredFoundation.blocks C M H env model(stored env model old))).
+    exact(StoredCtorCoverage.extension C M H env next(SourceModelExtension.lookup _ _ _ _ growth)_
+      (constructor_readings env model old)).
 Defined.
 End State.
 End SourceSignedFoundation.
