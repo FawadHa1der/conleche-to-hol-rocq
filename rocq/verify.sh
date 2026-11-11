@@ -1470,6 +1470,28 @@ coqc -R . ConLeche TelescopeInstantiationShape.v
 coqc -R . ConLeche RawTelescopeN2.v
 coqc -R . ConLeche StoredIndexN2.v
 coqc -R . ConLeche StoredContainerN2.v
+coqc -R . ConLeche SourceSignedPrelude.v
+coqc -R . ConLeche SourceSignedDefault.v
+coqc -R . ConLeche FormerOutsideLookup.v
+coqc -R . ConLeche StoredFormerContext.v
+coqc -R . ConLeche SourceSignedContext.v
+coqc -R . ConLeche ClassOutsideFacts.v
+coqc -R . ConLeche StoredClassTarget.v
+coqc -R . ConLeche StoredClassArity.v
+coqc -R . ConLeche SourceSignedClasses.v
+coqc -R . ConLeche TelescopeFamilyOrder.v
+coqc -R . ConLeche StoredContainerOrder.v
+coqc -R . ConLeche NestedHoleRelation.v
+coqc -R . ConLeche StoredGroupCoordinates.v
+coqc -R . ConLeche StoredGroupValues.v
+coqc -R . ConLeche NestedHolePositions.v
+coqc -R . ConLeche NestedAccessibilityRelation.v
+coqc -R . ConLeche StoredGroupArity.v
+coqc -R . ConLeche StoredGroupRelation.v
+coqc -R . ConLeche StoredHoleSupport.v
+coqc -R . ConLeche StoredCanonicalHole.v
+coqc -R . ConLeche StoredCanonicalContext.v
+coqc -R . ConLeche StoredCanonicalFields.v
 coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotient ConLeche.BasisSyntax \
   ConLeche.Tuple ConLeche.Sigma ConLeche.TaggedSum ConLeche.GraphRec ConLeche.LevelCompareTests ConLeche.BlockPositivity ConLeche.BlockTail \
   ConLeche.AccessNested ConLeche.AccessGroups ConLeche.AccessParamGroup \
@@ -1614,5 +1636,27 @@ coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotie
   ConLeche.TelescopeInstantiationShape \
   ConLeche.RawTelescopeN2 \
   ConLeche.StoredIndexN2 \
-  ConLeche.StoredContainerN2
+  ConLeche.StoredContainerN2 \
+  ConLeche.SourceSignedPrelude \
+  ConLeche.SourceSignedDefault \
+  ConLeche.FormerOutsideLookup \
+  ConLeche.StoredFormerContext \
+  ConLeche.SourceSignedContext \
+  ConLeche.ClassOutsideFacts \
+  ConLeche.StoredClassTarget \
+  ConLeche.StoredClassArity \
+  ConLeche.SourceSignedClasses \
+  ConLeche.TelescopeFamilyOrder \
+  ConLeche.StoredContainerOrder \
+  ConLeche.NestedHoleRelation \
+  ConLeche.StoredGroupCoordinates \
+  ConLeche.StoredGroupValues \
+  ConLeche.NestedHolePositions \
+  ConLeche.NestedAccessibilityRelation \
+  ConLeche.StoredGroupArity \
+  ConLeche.StoredGroupRelation \
+  ConLeche.StoredHoleSupport \
+  ConLeche.StoredCanonicalHole \
+  ConLeche.StoredCanonicalContext \
+  ConLeche.StoredCanonicalFields
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
