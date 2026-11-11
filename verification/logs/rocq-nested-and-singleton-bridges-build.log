@@ -8328,3 +8328,165 @@ File "./NestedStoredFieldReading.v", line 70, characters 4-48:
 Error: Found no subterm matching "nth m dss []" in inside.
 
 EXIT 1 seconds=3.65 peakKiB=2033120
+BUILD NestedStoredFieldReading
+File "./NestedStoredFieldReading.v", line 118, characters 2-125:
+Error: No applicable tactic.
+
+EXIT 1 seconds=3.61 peakKiB=2040308
+BUILD NestedStoredFieldReading
+1 goal
+  
+  V : Type
+  C : P.Ops V
+  M : P.Meta V
+  H : P.Laws C
+  ST := fromCore C M H : SetTheory V
+  env : Env
+  old : EnvModel env
+  mode : CheckMode
+  fuel, sourceNp : nat
+  decl : list ConstantInfo
+  rawp : InductiveBlocks.BlockShape
+  q : BlockPass
+  out : Env
+  result :
+    NestedConstructorConstruction.Result C M H env old mode fuel decl rawp q
+      out
+  shape : InductiveBlocks.blockShape sourceNp decl = Some rawp
+  installed : SourceInstalledInvariant.Holds C M H env old
+  verified : verifiedChecks mode = true
+  TupleExt : forall f g : nat -> V, (forall n : nat, f n = g n) -> f = g
+  psi : Name -> nat
+  rho : nat -> V
+  sat : StoredLfpDatum.ParameterSat C M H datum psi rho
+  ============================
+  forall m : nat,
+  m < length (ctxNames ctx) ->
+  forall d : NestedRootData.Datum,
+  In d (nth m dss []) ->
+  ParameterContextBridge.FramedType cval env1 psi
+    (SourceVariableBindings.ContextOf (ctxParams ctx ++ holes)) 
+    (hiAt ctx 0) (NestedRootData.crest d)
+File "./NestedStoredFieldReading.v", line 120, characters 0-4:
+Error:  (in proof sized): Attempt to save an incomplete proof
+(there are remaining open goals).
+
+EXIT 1 seconds=3.61 peakKiB=2048776
+BUILD NestedStoredFieldReading
+File "./NestedStoredFieldReading.v", line 123, characters 2-20:
+Error: The reference TupleTowers.BoundS was not found in the current
+environment.
+
+EXIT 1 seconds=3.71 peakKiB=2049564
+BUILD NestedStoredFieldReading
+Closed under the global context
+EXIT 0 seconds=4.15 peakKiB=2138572
+BUILD NestedStoredFields
+File "./NestedStoredFields.v", line 85, characters 4-19:
+Error: Found no subterm matching
+"nth ?M1543 (map ?M1540 ?M1541) (?M1540 ?M1542)" in the current goal.
+
+EXIT 1 seconds=3.64 peakKiB=2070564
+BUILD NestedStoredFields
+File "./NestedStoredFields.v", line 90, characters 7-28:
+Error: The reference SourceKnot.whnf_sound was not found in the current
+environment.
+
+EXIT 1 seconds=3.74 peakKiB=2067028
+BUILD NestedStoredFields
+File "./NestedStoredFields.v", line 96, characters 55-61:
+Error:
+In environment
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+env : Env
+old : EnvModel env
+mode : CheckMode
+fuel, sourceNp : nat
+decl : list ConstantInfo
+rawp : InductiveBlocks.BlockShape
+q : BlockPass
+out : Env
+result :
+  NestedConstructorConstruction.Result C M H env old mode fuel decl rawp q
+    out
+shape : InductiveBlocks.blockShape sourceNp decl = Some rawp
+installed : SourceInstalledInvariant.Holds C M H env old
+verified : verifiedChecks mode = true
+TupleExt : forall f g : nat -> V, (forall n : nat, f n = g n) -> f = g
+psi : Name -> nat
+rho : nat -> V
+sat : StoredLfpDatum.ParameterSat C M H datum psi rho
+positive : w psi <> 0
+X : nat -> V
+hx :
+  Tuples.InTupleSpace C M (w psi) (StoredLfpDatum.width datum)
+    (StoredLfpDatum.indices C M H datum psi rho) X
+m : nat
+hm : m < StoredLfpDatum.width datum
+j : nat
+hj : j < length (nth m dss [])
+d := nth j (data m) NestedRootData.default : NestedRootData.Datum
+hd : In d (data m)
+selected :
+  StoredLfpDatum.fields datum psi m j =
+  (fun d : NestedRootData.Datum =>
+   FlatTelescopeAccessibility.readFields (hiAt ctx 0)
+     (NestedRootData.fields d))
+    d
+d0 : NestedRootData.Datum
+Unable to unify
+ "FlatTelescopeAccessibility.readFields (hiAt ctx 0)
+    (NestedRootData.fields d0)"
+with "FlatTelescopeAccessibility.readFields (hiAt ctx 0) d0".
+
+EXIT 1 seconds=3.71 peakKiB=2077464
+BUILD NestedStoredFields
+Closed under the global context
+EXIT 0 seconds=4.10 peakKiB=2168608
+BUILD NestedCandidateIndexFit
+Closed under the global context
+EXIT 0 seconds=0.81 peakKiB=385464
+BUILD NestedStoredResultFit
+Closed under the global context
+EXIT 0 seconds=4.15 peakKiB=2181724
+BUILD NestedStoredOperator
+File "./NestedStoredOperator.v", line 71, characters 64-75:
+Error: No applicable tactic.
+
+EXIT 1 seconds=3.69 peakKiB=2075796
+BUILD NestedStoredOperator
+Closed under the global context
+EXIT 0 seconds=4.36 peakKiB=2215432
+BUILD NestedStoredScopes
+File "./NestedStoredScopes.v", line 121, characters 36-57:
+Error: Found no subterm matching
+"nth ?M1543 (map ?M1540 ?M1541) (?M1540 ?M1542)" in he.
+
+EXIT 1 seconds=3.58 peakKiB=2096912
+BUILD NestedStoredScopes
+Closed under the global context
+EXIT 0 seconds=4.05 peakKiB=2144800
+BUILD NestedStoredValueFrames
+Closed under the global context
+EXIT 0 seconds=4.42 peakKiB=2238164
+BUILD NestedStoredLeaf
+File "./NestedStoredLeaf.v", line 93, characters 46-57:
+Error: No applicable tactic.
+
+EXIT 1 seconds=3.89 peakKiB=2153156
+BUILD NestedStoredLeaf
+Closed under the global context
+EXIT 0 seconds=4.56 peakKiB=2279060
+BUILD NestedStoredConstructorParams
+Closed under the global context
+EXIT 0 seconds=4.20 peakKiB=2165872
+BUILD NestedStoredConstructorValue
+Closed under the global context
+EXIT 0 seconds=4.37 peakKiB=2266080
+BUILD NestedStoredClause
+Closed under the global context
+EXIT 0 seconds=4.84 peakKiB=2329872

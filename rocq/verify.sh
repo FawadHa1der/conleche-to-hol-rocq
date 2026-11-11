@@ -1743,6 +1743,23 @@ coqc -R . ConLeche NestedConstructorConstruction.v
 coqc -R . ConLeche NestedStoredParameters.v
 coqc -R . ConLeche NestedStoredDatum.v
 coqc -R . ConLeche NestedStageReadings.v
+coqc -R . ConLeche StoredIndexDomainBase.v
+coqc -R . ConLeche SourceNestedFrameTransfer.v
+coqc -R . ConLeche SourceNodeFrameTransfer.v
+coqc -R . ConLeche SourceSignedNodeTransfer.v
+coqc -R . ConLeche SourceNodeTransfer.v
+coqc -R . ConLeche NestedStoredIndices.v
+coqc -R . ConLeche NestedStoredFieldReading.v
+coqc -R . ConLeche NestedStoredFields.v
+coqc -R . ConLeche NestedCandidateIndexFit.v
+coqc -R . ConLeche NestedStoredResultFit.v
+coqc -R . ConLeche NestedStoredOperator.v
+coqc -R . ConLeche NestedStoredScopes.v
+coqc -R . ConLeche NestedStoredValueFrames.v
+coqc -R . ConLeche NestedStoredLeaf.v
+coqc -R . ConLeche NestedStoredConstructorParams.v
+coqc -R . ConLeche NestedStoredConstructorValue.v
+coqc -R . ConLeche NestedStoredClause.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -3432,6 +3449,23 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.NestedConstructorConstruction \
   ConLeche.NestedStoredParameters \
   ConLeche.NestedStoredDatum \
-  ConLeche.NestedStageReadings
+  ConLeche.NestedStageReadings \
+  ConLeche.StoredIndexDomainBase \
+  ConLeche.SourceNestedFrameTransfer \
+  ConLeche.SourceNodeFrameTransfer \
+  ConLeche.SourceSignedNodeTransfer \
+  ConLeche.SourceNodeTransfer \
+  ConLeche.NestedStoredIndices \
+  ConLeche.NestedStoredFieldReading \
+  ConLeche.NestedStoredFields \
+  ConLeche.NestedCandidateIndexFit \
+  ConLeche.NestedStoredResultFit \
+  ConLeche.NestedStoredOperator \
+  ConLeche.NestedStoredScopes \
+  ConLeche.NestedStoredValueFrames \
+  ConLeche.NestedStoredLeaf \
+  ConLeche.NestedStoredConstructorParams \
+  ConLeche.NestedStoredConstructorValue \
+  ConLeche.NestedStoredClause
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
