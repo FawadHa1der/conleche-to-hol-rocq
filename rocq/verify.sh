@@ -1541,6 +1541,19 @@ coqc -R . ConLeche NestedFieldMono.v
 coqc -R . ConLeche NestedContextPrefix.v
 coqc -R . ConLeche SourcePreservingContainerLeaf.v
 coqc -R . ConLeche SourceSelectedPreservingLeaf.v
+coqc -R . ConLeche GeneratedParameterSatisfaction.v
+coqc -R . ConLeche ClosedTelescopeDomains.v
+coqc -R . ConLeche GeneratedRawPrefix.v
+coqc -R . ConLeche SourceReturnedPrefix.v
+coqc -R . ConLeche SourcePrefixClassFrame.v
+coqc -R . ConLeche StoredNestedArity.v
+coqc -R . ConLeche SourceNestedContainerMono.v
+coqc -R . ConLeche NestedFrameMotive.v
+coqc -R . ConLeche SourceNestedFrameCase.v
+coqc -R . ConLeche NestedRootRestriction.v
+coqc -R . ConLeche SourceNestedContainerCase.v
+coqc -R . ConLeche SourceNestedMonotonicity.v
+coqc -R . ConLeche SourceSignedNestedMono.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -3028,5 +3041,18 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.NestedFieldMono \
   ConLeche.NestedContextPrefix \
   ConLeche.SourcePreservingContainerLeaf \
-  ConLeche.SourceSelectedPreservingLeaf
+  ConLeche.SourceSelectedPreservingLeaf \
+  ConLeche.GeneratedParameterSatisfaction \
+  ConLeche.ClosedTelescopeDomains \
+  ConLeche.GeneratedRawPrefix \
+  ConLeche.SourceReturnedPrefix \
+  ConLeche.SourcePrefixClassFrame \
+  ConLeche.StoredNestedArity \
+  ConLeche.SourceNestedContainerMono \
+  ConLeche.NestedFrameMotive \
+  ConLeche.SourceNestedFrameCase \
+  ConLeche.NestedRootRestriction \
+  ConLeche.SourceNestedContainerCase \
+  ConLeche.SourceNestedMonotonicity \
+  ConLeche.SourceSignedNestedMono
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
