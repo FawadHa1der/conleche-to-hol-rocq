@@ -1615,6 +1615,24 @@ coqc -R . ConLeche StoredNestedUniverse.v
 coqc -R . ConLeche NestedFrameAccessibility.v
 coqc -R . ConLeche SourceNestedFrameAccCase.v
 coqc -R . ConLeche NestedAccRestriction.v
+coqc -R . ConLeche SourceNodeBindingFields.v
+coqc -R . ConLeche SourceNodeBindingFrame.v
+coqc -R . ConLeche SourceNodeBindings.v
+coqc -R . ConLeche FittedApplication.v
+coqc -R . ConLeche SourceActualNestedHole.v
+coqc -R . ConLeche SourceNodeValuationStep.v
+coqc -R . ConLeche SourceNestedContainerAccess.v
+coqc -R . ConLeche SourceNestedContainerAccCase.v
+coqc -R . ConLeche SourceNestedAccessibility.v
+coqc -R . ConLeche SourceSignedNestedAccess.v
+coqc -R . ConLeche IndexedSupportAssembly.v
+coqc -R . ConLeche NestedMemberFrame.v
+coqc -R . ConLeche NestedRootConstructorSupport.v
+coqc -R . ConLeche NestedRootData.v
+coqc -R . ConLeche SourceNestedBlockAccessibility.v
+coqc -R . ConLeche NestedRetainedFrames.v
+coqc -R . ConLeche SourceNestedRetainedTyping.v
+coqc -R . ConLeche SourceNestedRetainedBounds.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -3176,6 +3194,24 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.StoredNestedUniverse \
   ConLeche.NestedFrameAccessibility \
   ConLeche.SourceNestedFrameAccCase \
-  ConLeche.NestedAccRestriction
+  ConLeche.NestedAccRestriction \
+  ConLeche.SourceNodeBindingFields \
+  ConLeche.SourceNodeBindingFrame \
+  ConLeche.SourceNodeBindings \
+  ConLeche.FittedApplication \
+  ConLeche.SourceActualNestedHole \
+  ConLeche.SourceNodeValuationStep \
+  ConLeche.SourceNestedContainerAccess \
+  ConLeche.SourceNestedContainerAccCase \
+  ConLeche.SourceNestedAccessibility \
+  ConLeche.SourceSignedNestedAccess \
+  ConLeche.IndexedSupportAssembly \
+  ConLeche.NestedMemberFrame \
+  ConLeche.NestedRootConstructorSupport \
+  ConLeche.NestedRootData \
+  ConLeche.SourceNestedBlockAccessibility \
+  ConLeche.NestedRetainedFrames \
+  ConLeche.SourceNestedRetainedTyping \
+  ConLeche.SourceNestedRetainedBounds
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
