@@ -10187,3 +10187,255 @@ EXIT 0 seconds=0.67 peakKiB=348908
 BUILD ClassCallWalk
 Closed under the global context
 EXIT 0 seconds=0.72 peakKiB=351768
+BUILD CallDepthMove
+Closed under the global context
+EXIT 0 seconds=0.74 peakKiB=354424
+BUILD CallK53Move
+Closed under the global context
+EXIT 0 seconds=0.67 peakKiB=348084
+BUILD CallErasedSyntax
+Closed under the global context
+EXIT 0 seconds=0.44 peakKiB=315680
+BUILD CallK53Erasure
+Closed under the global context
+EXIT 0 seconds=0.63 peakKiB=346708
+BUILD CallOpenerTransport
+Closed under the global context
+EXIT 0 seconds=0.69 peakKiB=351532
+BUILD CallDomainOpening
+Closed under the global context
+EXIT 0 seconds=0.51 peakKiB=317672
+BUILD CallEntryTransfer
+Closed under the global context
+EXIT 0 seconds=0.70 peakKiB=349624
+BUILD ClassCallWalk
+Closed under the global context
+EXIT 0 seconds=0.79 peakKiB=351956
+BUILD ClassOpenerCount
+File "./ClassOpenerCount.v", line 31, characters 43-45:
+Error: The variable H1 was not found in the current environment.
+
+EXIT 1 seconds=0.26 peakKiB=198140
+BUILD ClassOpenerCount
+File "./ClassOpenerCount.v", line 31, characters 43-48:
+Error: The variable first was not found in the current environment.
+
+EXIT 1 seconds=0.26 peakKiB=195616
+BUILD ClassOpenerCount
+Closed under the global context
+EXIT 0 seconds=0.45 peakKiB=230772
+BUILD NestedProgressiveScopes
+File "./NestedProgressiveScopes.v", line 7, characters 16-32:
+Error: Unable to locate library
+SourceCallImages with prefix ConLeche (while searching for a .vos file).
+
+EXIT 1 seconds=0.16 peakKiB=124564
+BUILD NestedProgressiveScopes
+Closed under the global context
+EXIT 0 seconds=1.16 peakKiB=698120
+BUILD NestedRecordScopes
+Closed under the global context
+EXIT 0 seconds=1.18 peakKiB=696324
+BUILD ClassCanonicalEntry
+Closed under the global context
+EXIT 0 seconds=0.22 peakKiB=166404
+BUILD NestedConstructorVisit
+Closed under the global context
+EXIT 0 seconds=0.40 peakKiB=198784
+BUILD ClassOpenerCount
+Closed under the global context
+EXIT 0 seconds=0.45 peakKiB=231172
+BUILD NestedProgressiveScopes
+Closed under the global context
+EXIT 0 seconds=1.14 peakKiB=699164
+BUILD NestedRecordScopes
+Closed under the global context
+EXIT 0 seconds=1.21 peakKiB=696856
+BUILD ClassCanonicalEntry
+Closed under the global context
+EXIT 0 seconds=0.22 peakKiB=168476
+BUILD NestedConstructorVisit
+Closed under the global context
+EXIT 0 seconds=0.38 peakKiB=195332
+BUILD NestedTableFields
+Closed under the global context
+EXIT 0 seconds=1.23 peakKiB=704596
+BUILD NestedTableFrames
+File "./NestedTableFrames.v", line 61, characters 11-54:
+Error: Unknown interpretation for notation "_ && _".
+This notation is available in bool_scope.
+
+EXIT 1 seconds=1.09 peakKiB=677636
+BUILD NestedTableFrames
+Closed under the global context
+EXIT 0 seconds=1.27 peakKiB=706964
+BUILD NestedTableOccurrences
+Closed under the global context
+EXIT 0 seconds=1.23 peakKiB=712436
+BUILD NestedTableRun
+File "./NestedTableRun.v", line 28, characters 118-119:
+Error: The variable w was not found in the current environment.
+
+EXIT 1 seconds=1.04 peakKiB=658100
+BUILD NestedTableRun
+Closed under the global context
+EXIT 0 seconds=1.27 peakKiB=716296
+BUILD NestedTableRoots
+File "./NestedTableRoots.v", line 27, characters 46-56:
+Error:
+In environment
+ops : CheckerOps
+env : Env
+ctx : NestCtx
+scopes : SourceScopes.Scoped env
+lookup : forall n : Name, ctxFind ctx n = Env_find env n
+parameters : Forall (Scoped (ctxNumParams ctx)) (ctxParams ctx)
+normal :
+  forall (d : nat) (e nf : Expr),
+  opWhnf ops env d e = ret nf ->
+  SourceFrame.Frame d e -> SourceFrame.Frame d nf
+cs : list (ConstantVal * nat)
+css : list (list (ConstantVal * nat))
+IH :
+  forall (holes : list Expr) (st : NestState)
+    (normals : list (list (list NestFieldKind * Expr))) 
+    (out : NestState),
+  nestRoot ops env ctx holes css st = ret (normals, out) ->
+  length (ctxNames ctx) = length holes ->
+  Forall
+    (Forall
+       (fun q : ConstantVal * nat => NestStoredConstructors.Closed (fst q)))
+    css ->
+  Forall (SourceFrame.Frame (hiAt ctx 0)) (ctxParams ctx ++ holes) ->
+  StateScoped ctx st -> StateScoped ctx out
+holes : list Expr
+st : NestState
+head : list (list NestFieldKind * Expr)
+mid : NestState
+walk :
+  nestCtors ctx ops env
+    (fun crest : Expr => nestPos ops env ctx (whnfWalkFuel crest)) []
+    (hiAt ctx 0) (map LParam (ctxLps ctx)) (ctxParams ctx) 
+    (ctxNames ctx) holes cs st =
+  ret (head, mid)
+tail : list (list (list NestFieldKind * Expr))
+final : NestState
+later : nestRoot ops env ctx holes css (snd (head, mid)) = ret (tail, final)
+run :
+  ret (fst (head, mid) :: fst (tail, final), snd (tail, final)) =
+  ret (head :: tail, final)
+count : length (ctxNames ctx) = length holes
+closed :
+  Forall
+    (Forall
+       (fun q : ConstantVal * nat => NestStoredConstructors.Closed (fst q)))
+    (cs :: css)
+images : Forall (SourceFrame.Frame (hiAt ctx 0)) (ctxParams ctx ++ holes)
+table : StateScoped ctx st
+tailClosed :
+  Forall (fun q : ConstantVal * nat => NestStoredConstructors.Closed (fst q))
+    cs
+H :
+  Forall
+    (Forall
+       (fun q : ConstantVal * nat => NestStoredConstructors.Closed (fst q)))
+    css
+The term "tailClosed" has type
+ "Forall (fun q : ConstantVal * nat => NestStoredConstructors.Closed (fst q))
+    cs"
+while it is expected to have type
+ "Forall
+    (Forall
+       (fun q : ConstantVal * nat => NestStoredConstructors.Closed (fst q)))
+    css".
+
+EXIT 1 seconds=1.01 peakKiB=662596
+BUILD NestedTableRoots
+Closed under the global context
+EXIT 0 seconds=1.30 peakKiB=710440
+BUILD NestedPassTableScope
+Closed under the global context
+EXIT 0 seconds=1.39 peakKiB=732148
+BUILD SourcePassTableScope
+File "./SourcePassTableScope.v", line 45, characters 77-89:
+Error:
+In environment
+mode : CheckMode
+fuel : nat
+env : Env
+raw : BlockInstallation.B.BlockShape
+rec : bool
+q : BlockPass
+static : CachedBlockStatic.Holds env
+run : checkBlockPass (CoreKnot.opsAt mode fuel) env raw rec = ret q
+tys : list Expr
+ms : list TargetMajor
+classes :
+  classesNfs (CoreKnot.opsAt mode fuel) (passEnv q) 
+    (passShape q) tys (passTable q) (passClasses q) =
+  ret ms
+c : nat
+entry : NestCtorNf
+inside : In entry (majorNfs (nth c ms defaultMajor))
+bound : c < length ms
+The term "defaultMajor" has type "TargetMajor"
+while it is expected to have type "?n < length ?l".
+
+EXIT 1 seconds=1.05 peakKiB=684856
+BUILD SourcePassTableScope
+Closed under the global context
+EXIT 0 seconds=1.43 peakKiB=743036
+BUILD PassClassOpeners
+Closed under the global context
+EXIT 0 seconds=0.47 peakKiB=233200
+BUILD SourceNestedFieldPrefix
+File "./SourceNestedFieldPrefix.v", line 74, characters 10-54:
+Error: The reference ConstructorFieldInvariants.readFields_length
+was not found in the current environment.
+
+EXIT 1 seconds=0.75 peakKiB=473408
+BUILD NestedTableFields
+Closed under the global context
+EXIT 0 seconds=1.26 peakKiB=697324
+BUILD NestedTableFrames
+Closed under the global context
+EXIT 0 seconds=1.27 peakKiB=707284
+BUILD NestedTableOccurrences
+Closed under the global context
+EXIT 0 seconds=1.27 peakKiB=705508
+BUILD NestedTableRun
+Closed under the global context
+EXIT 0 seconds=1.30 peakKiB=718916
+BUILD NestedTableRoots
+Closed under the global context
+EXIT 0 seconds=1.31 peakKiB=713492
+BUILD NestedPassTableScope
+Closed under the global context
+EXIT 0 seconds=1.34 peakKiB=731508
+BUILD SourcePassTableScope
+Closed under the global context
+EXIT 0 seconds=1.40 peakKiB=742132
+BUILD PassClassOpeners
+Closed under the global context
+EXIT 0 seconds=0.46 peakKiB=233404
+BUILD SourceNestedFieldPrefix
+Closed under the global context
+EXIT 0 seconds=0.74 peakKiB=356988
+BUILD SourceClassCallSyntax
+Closed under the global context
+EXIT 0 seconds=1.39 peakKiB=752836
+BUILD NestedNodeRecords
+Closed under the global context
+EXIT 0 seconds=0.47 peakKiB=197292
+BUILD NestedVisitOrder
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=0.45 peakKiB=198320
+BUILD NestedNodeRecords
+File "./NestedNodeRecords.v", line 53, characters 91-96:
+Error: found is already used.
+
+EXIT 1 seconds=0.24 peakKiB=170776
+BUILD NestedNodeRecords
+Closed under the global context
+EXIT 0 seconds=0.53 peakKiB=201448

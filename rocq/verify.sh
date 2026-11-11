@@ -1862,6 +1862,39 @@ coqc -R . ConLeche CallWalkSyntax.v
 coqc -R . ConLeche ClassCallChecks.v
 coqc -R . ConLeche ClassMatchErasure.v
 coqc -R . ConLeche SourceCallNodeMatch.v
+coqc -R . ConLeche SourceGeneratedContainerReading.v
+coqc -R . ConLeche SourceCallNodeAdmission.v
+coqc -R . ConLeche CallErasedReading.v
+coqc -R . ConLeche SourceGeneratedContainerLanding.v
+coqc -R . ConLeche StoredPinnedCarrier.v
+coqc -R . ConLeche SourceMatchedNodeMetadata.v
+coqc -R . ConLeche StoredParameterLevels.v
+coqc -R . ConLeche SourceMatchedClassFrame.v
+coqc -R . ConLeche SourceSignedPinnedNode.v
+coqc -R . ConLeche CallDepthMove.v
+coqc -R . ConLeche CallK53Move.v
+coqc -R . ConLeche CallErasedSyntax.v
+coqc -R . ConLeche CallK53Erasure.v
+coqc -R . ConLeche CallOpenerTransport.v
+coqc -R . ConLeche CallDomainOpening.v
+coqc -R . ConLeche CallEntryTransfer.v
+coqc -R . ConLeche SourceCallEntrySemantics.v
+coqc -R . ConLeche ClassCallWalk.v
+coqc -R . ConLeche ClassOpenerCount.v
+coqc -R . ConLeche NestedProgressiveScopes.v
+coqc -R . ConLeche NestedRecordScopes.v
+coqc -R . ConLeche ClassCanonicalEntry.v
+coqc -R . ConLeche NestedConstructorVisit.v
+coqc -R . ConLeche NestedTableFields.v
+coqc -R . ConLeche NestedTableFrames.v
+coqc -R . ConLeche NestedTableOccurrences.v
+coqc -R . ConLeche NestedTableRun.v
+coqc -R . ConLeche NestedTableRoots.v
+coqc -R . ConLeche NestedPassTableScope.v
+coqc -R . ConLeche SourcePassTableScope.v
+coqc -R . ConLeche PassClassOpeners.v
+coqc -R . ConLeche SourceNestedFieldPrefix.v
+coqc -R . ConLeche SourceClassCallSyntax.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -3670,6 +3703,39 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.CallWalkSyntax \
   ConLeche.ClassCallChecks \
   ConLeche.ClassMatchErasure \
-  ConLeche.SourceCallNodeMatch
+  ConLeche.SourceCallNodeMatch \
+  ConLeche.SourceGeneratedContainerReading \
+  ConLeche.SourceCallNodeAdmission \
+  ConLeche.CallErasedReading \
+  ConLeche.SourceGeneratedContainerLanding \
+  ConLeche.StoredPinnedCarrier \
+  ConLeche.SourceMatchedNodeMetadata \
+  ConLeche.StoredParameterLevels \
+  ConLeche.SourceMatchedClassFrame \
+  ConLeche.SourceSignedPinnedNode \
+  ConLeche.CallDepthMove \
+  ConLeche.CallK53Move \
+  ConLeche.CallErasedSyntax \
+  ConLeche.CallK53Erasure \
+  ConLeche.CallOpenerTransport \
+  ConLeche.CallDomainOpening \
+  ConLeche.CallEntryTransfer \
+  ConLeche.SourceCallEntrySemantics \
+  ConLeche.ClassCallWalk \
+  ConLeche.ClassOpenerCount \
+  ConLeche.NestedProgressiveScopes \
+  ConLeche.NestedRecordScopes \
+  ConLeche.ClassCanonicalEntry \
+  ConLeche.NestedConstructorVisit \
+  ConLeche.NestedTableFields \
+  ConLeche.NestedTableFrames \
+  ConLeche.NestedTableOccurrences \
+  ConLeche.NestedTableRun \
+  ConLeche.NestedTableRoots \
+  ConLeche.NestedPassTableScope \
+  ConLeche.SourcePassTableScope \
+  ConLeche.PassClassOpeners \
+  ConLeche.SourceNestedFieldPrefix \
+  ConLeche.SourceClassCallSyntax
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
