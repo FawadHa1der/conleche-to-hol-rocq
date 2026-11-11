@@ -1650,6 +1650,25 @@ coqc -R . ConLeche NestedPassData.v
 coqc -R . ConLeche SourceNestedPassData.v
 coqc -R . ConLeche NestedAbsoluteData.v
 coqc -R . ConLeche SourceSignedNestedBlock.v
+coqc -R . ConLeche SourceRootValuation.v
+coqc -R . ConLeche SourceRootHoleTyping.v
+coqc -R . ConLeche SourceRootContext.v
+coqc -R . ConLeche StoredParameterLiveFit.v
+coqc -R . ConLeche SourceRootStoredParameters.v
+coqc -R . ConLeche SourceRootStoredContext.v
+coqc -R . ConLeche SourcePrefixRootContext.v
+coqc -R . ConLeche NestedFieldGaps.v
+coqc -R . ConLeche NestedNonrecursiveOperator.v
+coqc -R . ConLeche NestedNonrecursivePrefix.v
+coqc -R . ConLeche NestedDataRows.v
+coqc -R . ConLeche NestedNonrecursiveData.v
+coqc -R . ConLeche NestedUnitlikeFields.v
+coqc -R . ConLeche NestedSemanticData.v
+coqc -R . ConLeche NestedUnitlikeCarrier.v
+coqc -R . ConLeche NestedUnitlikeFormer.v
+coqc -R . ConLeche NestedNamedUnitlikeFormer.v
+coqc -R . ConLeche NestedConstructedUnitTypes.v
+coqc -R . ConLeche GeneralNestedTemporaryKnot.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -3246,6 +3265,25 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.NestedPassData \
   ConLeche.SourceNestedPassData \
   ConLeche.NestedAbsoluteData \
-  ConLeche.SourceSignedNestedBlock
+  ConLeche.SourceSignedNestedBlock \
+  ConLeche.SourceRootValuation \
+  ConLeche.SourceRootHoleTyping \
+  ConLeche.SourceRootContext \
+  ConLeche.StoredParameterLiveFit \
+  ConLeche.SourceRootStoredParameters \
+  ConLeche.SourceRootStoredContext \
+  ConLeche.SourcePrefixRootContext \
+  ConLeche.NestedFieldGaps \
+  ConLeche.NestedNonrecursiveOperator \
+  ConLeche.NestedNonrecursivePrefix \
+  ConLeche.NestedDataRows \
+  ConLeche.NestedNonrecursiveData \
+  ConLeche.NestedUnitlikeFields \
+  ConLeche.NestedSemanticData \
+  ConLeche.NestedUnitlikeCarrier \
+  ConLeche.NestedUnitlikeFormer \
+  ConLeche.NestedNamedUnitlikeFormer \
+  ConLeche.NestedConstructedUnitTypes \
+  ConLeche.GeneralNestedTemporaryKnot
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
