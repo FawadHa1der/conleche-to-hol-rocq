@@ -1440,6 +1440,18 @@ coqc -R . ConLeche NestedContainerDerivation.v
 coqc -R . ConLeche NestedOccurrenceDerivation.v
 coqc -R . ConLeche NestedRunDerivation.v
 coqc -R . ConLeche SourceDefaultFalse.v
+coqc -R . ConLeche GeneralSignedBlockFoundation.v
+coqc -R . ConLeche SourceSignedFlatFold.v
+coqc -R . ConLeche SourceSignedCached.v
+coqc -R . ConLeche StoredInstantiatedDomains.v
+coqc -R . ConLeche SourceNestedRun.v
+coqc -R . ConLeche NestedRootContext.v
+coqc -R . ConLeche NestedRootDerivation.v
+coqc -R . ConLeche NestedSeedDerivation.v
+coqc -R . ConLeche ClassSeedLeaves.v
+coqc -R . ConLeche ClassSeedInputs.v
+coqc -R . ConLeche NestedPassDerivation.v
+coqc -R . ConLeche SourceNestedPass.v
 coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotient ConLeche.BasisSyntax \
   ConLeche.Tuple ConLeche.Sigma ConLeche.TaggedSum ConLeche.GraphRec ConLeche.LevelCompareTests ConLeche.BlockPositivity ConLeche.BlockTail \
   ConLeche.AccessNested ConLeche.AccessGroups ConLeche.AccessParamGroup \
@@ -1554,5 +1566,17 @@ coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotie
   ConLeche.NestedContainerDerivation \
   ConLeche.NestedOccurrenceDerivation \
   ConLeche.NestedRunDerivation \
-  ConLeche.SourceDefaultFalse
+  ConLeche.SourceDefaultFalse \
+  ConLeche.GeneralSignedBlockFoundation \
+  ConLeche.SourceSignedFlatFold \
+  ConLeche.SourceSignedCached \
+  ConLeche.StoredInstantiatedDomains \
+  ConLeche.SourceNestedRun \
+  ConLeche.NestedRootContext \
+  ConLeche.NestedRootDerivation \
+  ConLeche.NestedSeedDerivation \
+  ConLeche.ClassSeedLeaves \
+  ConLeche.ClassSeedInputs \
+  ConLeche.NestedPassDerivation \
+  ConLeche.SourceNestedPass
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
