@@ -1,0 +1,42 @@
+{
+  "status": "coqc passed; independent combined coqchk pending",
+  "modules": [
+    {
+      "name": "SourceTelescopeFrames",
+      "path": "rocq/SourceTelescopeFrames.v",
+      "sha256": "f8a17c81e7fbc84ecae786adf25ceed1b57f9be345de66e29cc181d1720d442d"
+    },
+    {
+      "name": "SourceRetainedResultIndices",
+      "path": "rocq/SourceRetainedResultIndices.v",
+      "sha256": "d254a2b7b47039003a2e8993495759c0a65ed458d308c55bc5326082537e9387"
+    },
+    {
+      "name": "SourceFrozenResultIndices",
+      "path": "rocq/SourceFrozenResultIndices.v",
+      "sha256": "72d2ff69f1bb053296cf1fae13888f3de71805fa88c051163d21884aac8ddf29"
+    },
+    {
+      "name": "SourceCertifiedPayload",
+      "path": "rocq/SourceCertifiedPayload.v",
+      "sha256": "f952225dd056d2ebec499bc376fb74380d712b0932e293078b8d81e5a425e1bc"
+    },
+    {
+      "name": "SourceRuntimeRetainedIndices",
+      "path": "rocq/SourceRuntimeRetainedIndices.v",
+      "sha256": "1a91ca72ec1618ca3fa1b8b6785dd9d9822cafe0a1344506a1c5ba8920c9ba3d"
+    }
+  ],
+  "cache": "/tmp/inductive-gap-current",
+  "container": "conleche-fidelity-audit",
+  "logs": [
+    "verification/logs/rocq-general-stage-timing.log"
+  ],
+  "dependencies": "SourceCertifiedPayload uses SourceTelescopeFrames and main1176 SourceConstructorPayloadDomains; SourceRuntimeRetainedIndices uses SourceRetainedResultIndices and SourceFrozenResultIndices. Other imports are in main1176.",
+  "limitations": "Derives exact retained payload fit and runtime index readings from actual constructor/positivity checks and full certificates; extension-quantified runtime recursor At and accepted nested-family model installation remain. No new primitives or assumptions.",
+  "independent_kernel_audit": {
+    "status": "passed",
+    "checkpoint": "verification/logs/rocq-installed-data-and-runtime-indices-checkpoint.json",
+    "module_count": 1194
+  }
+}
