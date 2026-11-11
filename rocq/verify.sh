@@ -1698,7 +1698,17 @@ coqc -R . ConLeche SourceNameFreeReduction.v
 coqc -R . ConLeche SourceKnotNameFree.v
 coqc -R . ConLeche FormerNameFreeInputs.v
 coqc -R . ConLeche FormerNameFreeWhnf.v
+coqc -R . ConLeche SourceNodeOwners.v
+coqc -R . ConLeche SourceNodeEnumeration.v
+coqc -R . ConLeche SourceNodeEnumerationFacts.v
+coqc -R . ConLeche SourceNodeParents.v
+coqc -R . ConLeche NestedOutputFrames.v
 coqc -R . ConLeche NestedLiteralInputs.v
+coqc -R . ConLeche NestedRetainedSupport.v
+coqc -R . ConLeche NestedAcceptedSupport.v
+coqc -R . ConLeche FormerSyntaxServices.v
+coqc -R . ConLeche SourceNestedSupport.v
+coqc -R . ConLeche NestedConstructorReturn.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -3344,6 +3354,16 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceKnotNameFree \
   ConLeche.FormerNameFreeInputs \
   ConLeche.FormerNameFreeWhnf \
-  ConLeche.NestedLiteralInputs
+  ConLeche.SourceNodeOwners \
+  ConLeche.SourceNodeEnumeration \
+  ConLeche.SourceNodeEnumerationFacts \
+  ConLeche.SourceNodeParents \
+  ConLeche.NestedOutputFrames \
+  ConLeche.NestedLiteralInputs \
+  ConLeche.NestedRetainedSupport \
+  ConLeche.NestedAcceptedSupport \
+  ConLeche.FormerSyntaxServices \
+  ConLeche.SourceNestedSupport \
+  ConLeche.NestedConstructorReturn
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

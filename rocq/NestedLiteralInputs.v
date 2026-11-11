@@ -4,7 +4,7 @@
 From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat micromega.Lia.
 From ConLeche Require Import Syntax BlockParts BlockInstall BlockPositivity OpenSyntaxFacts OpenTyping
   FlatTeleAcc U4Slots FieldInvariants SourceFrame SourceFramedReading SourceRetainedBounds SourceDatumLiterals SourceLiteralInputs
-  NestedPosDeriv NestedPosShape NestedRetainedFrames NestedRootData NestedAbsoluteData.
+  NestedPosDeriv NestedPosShape NestedOutputFrames NestedRootData NestedAbsoluteData.
 Import ListNotations.
 Unset Implicit Arguments.
 Module NestedLiteralInputs.
@@ -24,9 +24,9 @@ Proof.
 Qed.
 Hypothesis infer_inputs:forall d e ty,opInfer ops env d e=ret ty->SourceLiteralInputs.guarded env e=true.
 Hypothesis normal:forall d e nf,opWhnf ops env d e=ret nf->SourceFrame.Frame d e->
-  SourceFrame.Frame d nf/\SourceFrame.LeavesSub nf e.
+  SourceFrame.Frame d nf.
 Lemma normal_frame:forall d e nf,opWhnf ops env d e=ret nf->SourceFrame.Frame d e->SourceFrame.Frame d nf.
-Proof. intros;exact(proj1(normal d e nf H H0)). Qed.
+Proof. exact normal. Qed.
 Lemma fields_scoped:forall d fs,NestedPosShape.FieldsFrame d fs->ConstructorU4Slots.FieldsScoped d fs.
 Proof.
   intros d fs;revert d;induction fs;intros d frames;[exact I|].
@@ -42,9 +42,9 @@ Proof.
   pose proof(NestedPosShape.telescope ops env ctx normal_frame _ _ deriv)as shape.
   cbn[NestedPosShape.TelescopeOutput]in shape;rewrite Nat.add_0_r in shape.
   destruct(shape frame)as[frames[result[kind_count count]]].
-  pose proof(NestedRetainedFrames.derived ops env ctx normal _ _ deriv)as retained.
-  cbn[NestedRetainedFrames.Result]in retained;rewrite Nat.add_0_r in retained.
-  pose proof(proj1(retained frame))as retained_frame.
+  pose proof(NestedOutputFrames.derived ops env ctx normal _ _ deriv)as retained.
+  cbn[NestedOutputFrames.Result]in retained;rewrite Nat.add_0_r in retained.
+  pose proof(retained frame)as retained_frame.
   assert(domains:FlatTelescopeAccessibility.readFields(hiAt ctx 0)(map fvarTypeD fvs)=
     FlatTelescopeAccessibility.readFields(hiAt ctx 0)(NestedRootData.fields d)).
   { apply(SourceRetainedBounds.opened_fields _ _ _ _ _ opened)with(tail:=readAt(hiAt ctx 0+length(NestedRootData.fields d))(NestedRootData.result d)).
