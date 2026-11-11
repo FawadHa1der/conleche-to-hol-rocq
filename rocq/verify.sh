@@ -1669,6 +1669,23 @@ coqc -R . ConLeche NestedUnitlikeFormer.v
 coqc -R . ConLeche NestedNamedUnitlikeFormer.v
 coqc -R . ConLeche NestedConstructedUnitTypes.v
 coqc -R . ConLeche GeneralNestedTemporaryKnot.v
+coqc -R . ConLeche SourcePrefixNodeContexts.v
+coqc -R . ConLeche StoredPreservingIndexN2.v
+coqc -R . ConLeche StoredIndexBase.v
+coqc -R . ConLeche SourceNodeIndexAgreement.v
+coqc -R . ConLeche SourceNodeAdmission.v
+coqc -R . ConLeche NestedCrestContext.v
+coqc -R . ConLeche NestedConstructorAnnotations.v
+coqc -R . ConLeche NestedConstructorChecks.v
+coqc -R . ConLeche NestedAcceptedContexts.v
+coqc -R . ConLeche NestedAcceptedOperator.v
+coqc -R . ConLeche GeneralNestedOperator.v
+coqc -R . ConLeche MemberNameSyntax.v
+coqc -R . ConLeche NestedMemberFree.v
+coqc -R . ConLeche MemberNameAnnotations.v
+coqc -R . ConLeche MemberNameContext.v
+coqc -R . ConLeche NestedUniformCrests.v
+coqc -R . ConLeche NestedRawSupport.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -3284,6 +3301,23 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.NestedUnitlikeFormer \
   ConLeche.NestedNamedUnitlikeFormer \
   ConLeche.NestedConstructedUnitTypes \
-  ConLeche.GeneralNestedTemporaryKnot
+  ConLeche.GeneralNestedTemporaryKnot \
+  ConLeche.SourcePrefixNodeContexts \
+  ConLeche.StoredPreservingIndexN2 \
+  ConLeche.StoredIndexBase \
+  ConLeche.SourceNodeIndexAgreement \
+  ConLeche.SourceNodeAdmission \
+  ConLeche.NestedCrestContext \
+  ConLeche.NestedConstructorAnnotations \
+  ConLeche.NestedConstructorChecks \
+  ConLeche.NestedAcceptedContexts \
+  ConLeche.NestedAcceptedOperator \
+  ConLeche.GeneralNestedOperator \
+  ConLeche.MemberNameSyntax \
+  ConLeche.NestedMemberFree \
+  ConLeche.MemberNameAnnotations \
+  ConLeche.MemberNameContext \
+  ConLeche.NestedUniformCrests \
+  ConLeche.NestedRawSupport
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
