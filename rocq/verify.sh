@@ -1709,6 +1709,24 @@ coqc -R . ConLeche NestedAcceptedSupport.v
 coqc -R . ConLeche FormerSyntaxServices.v
 coqc -R . ConLeche SourceNestedSupport.v
 coqc -R . ConLeche NestedConstructorReturn.v
+coqc -R . ConLeche SourceNodeHolePosition.v
+coqc -R . ConLeche SourceNodeHoleReading.v
+coqc -R . ConLeche StoredNamedFittedLeaf.v
+coqc -R . ConLeche SourceNodeHoleLeaf.v
+coqc -R . ConLeche SourceRootMemberLeaf.v
+coqc -R . ConLeche SourceNodeOwnerFrame.v
+coqc -R . ConLeche SourceNodeCoordinates.v
+coqc -R . ConLeche SourceNodeOwnerFacts.v
+coqc -R . ConLeche NestedConstructorTyping.v
+coqc -R . ConLeche NestedAcceptedConstructor.v
+coqc -R . ConLeche NestedDeclaredSupport.v
+coqc -R . ConLeche NestedValueRepresentation.v
+coqc -R . ConLeche NestedCurriedConstructor.v
+coqc -R . ConLeche NestedConstructorBindings.v
+coqc -R . ConLeche TypedConstructorGroup.v
+coqc -R . ConLeche TypedConstructorBatch.v
+coqc -R . ConLeche NestedConstructorBatch.v
+coqc -R . ConLeche GeneralNestedConstructorStage.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -3364,6 +3382,24 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.NestedAcceptedSupport \
   ConLeche.FormerSyntaxServices \
   ConLeche.SourceNestedSupport \
-  ConLeche.NestedConstructorReturn
+  ConLeche.NestedConstructorReturn \
+  ConLeche.SourceNodeHolePosition \
+  ConLeche.SourceNodeHoleReading \
+  ConLeche.StoredNamedFittedLeaf \
+  ConLeche.SourceNodeHoleLeaf \
+  ConLeche.SourceRootMemberLeaf \
+  ConLeche.SourceNodeOwnerFrame \
+  ConLeche.SourceNodeCoordinates \
+  ConLeche.SourceNodeOwnerFacts \
+  ConLeche.NestedConstructorTyping \
+  ConLeche.NestedAcceptedConstructor \
+  ConLeche.NestedDeclaredSupport \
+  ConLeche.NestedValueRepresentation \
+  ConLeche.NestedCurriedConstructor \
+  ConLeche.NestedConstructorBindings \
+  ConLeche.TypedConstructorGroup \
+  ConLeche.TypedConstructorBatch \
+  ConLeche.NestedConstructorBatch \
+  ConLeche.GeneralNestedConstructorStage
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

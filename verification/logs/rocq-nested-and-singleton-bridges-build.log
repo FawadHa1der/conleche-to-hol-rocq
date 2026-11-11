@@ -8062,3 +8062,159 @@ Unable to unify "Forall ?P (?x :: ?l)" with
  "Forall (Forall (NestedRootData.Checked ops env ctx holes)) []".
 
 EXIT 1 seconds=1.35 peakKiB=850660
+BUILD NestedDeclaredSupport
+File "./NestedDeclaredSupport.v", line 48, characters 26-37:
+Error: The variable IHalignment was not found in the current environment.
+
+EXIT 1 seconds=1.32 peakKiB=843432
+BUILD NestedDeclaredSupport
+File "./NestedDeclaredSupport.v", line 48, characters 26-28:
+Error:
+In environment
+ops : CheckerOps
+env : Env
+ctx : NestCtx
+holes : list Expr
+normal :
+  forall (dep : nat) (e nf : Expr),
+  opWhnf ops env dep e = ret nf ->
+  SourceFrame.Frame dep e -> SourceFrame.Frame dep nf
+cs : list (ConstantVal * nat)
+row : list NestedRootData.Datum
+css : list (list (ConstantVal * nat))
+rows : list (list NestedRootData.Datum)
+alignment :
+  Forall2 (Forall2 (NestedRootData.Matches ops env ctx holes)) 
+    (cs :: css) (row :: rows)
+relation : Forall2 (NestedRootData.Matches ops env ctx holes) cs row
+matching :
+  Forall2 (Forall2 (NestedRootData.Matches ops env ctx holes)) css rows
+ih :
+  Forall2 (Forall2 (NestedRootData.Matches ops env ctx holes)) css rows ->
+  Forall (Forall (NestedRootData.Checked ops env ctx holes)) rows
+The term "ih" has type
+ "Forall2 (Forall2 (NestedRootData.Matches ops env ctx holes)) css rows ->
+  Forall (Forall (NestedRootData.Checked ops env ctx holes)) rows"
+while it is expected to have type
+ "Forall (Forall (NestedRootData.Checked ops env ctx holes)) rows".
+
+EXIT 1 seconds=1.31 peakKiB=834780
+BUILD NestedDeclaredSupport
+Closed under the global context
+EXIT 0 seconds=1.46 peakKiB=884908
+BUILD NestedValueRepresentation
+File "./NestedValueRepresentation.v", line 31, characters 39-50:
+Error: Cannot find a relation to rewrite.
+
+EXIT 1 seconds=1.04 peakKiB=671880
+BUILD NestedValueRepresentation
+Closed under the global context
+EXIT 0 seconds=1.29 peakKiB=700948
+BUILD NestedCurriedConstructor
+Closed under the global context
+EXIT 0 seconds=2.67 peakKiB=1298500
+BUILD NestedConstructorBindings
+Closed under the global context
+EXIT 0 seconds=2.69 peakKiB=1473184
+BUILD NestedConstructorTyping
+Closed under the global context
+EXIT 0 seconds=0.98 peakKiB=432888
+BUILD NestedAcceptedConstructor
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=3.29 peakKiB=1337416
+BUILD NestedDeclaredSupport
+Closed under the global context
+EXIT 0 seconds=1.61 peakKiB=886740
+BUILD NestedValueRepresentation
+Closed under the global context
+EXIT 0 seconds=1.26 peakKiB=703056
+BUILD NestedCurriedConstructor
+Closed under the global context
+EXIT 0 seconds=2.72 peakKiB=1297192
+BUILD NestedConstructorBindings
+Closed under the global context
+EXIT 0 seconds=2.90 peakKiB=1470084
+BUILD TypedConstructorGroup
+File "./TypedConstructorGroup.v", line 34, characters 93-96:
+Error: Syntax Error: Lexer: Undefined token
+
+EXIT 1 seconds=0.21 peakKiB=159892
+BUILD TypedConstructorGroup
+Closed under the global context
+EXIT 0 seconds=0.55 peakKiB=205096
+BUILD TypedConstructorBatch
+File "./TypedConstructorBatch.v", line 44, characters 10-27:
+Error:
+In environment
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+env : Env
+model : EnvModel env
+ops : CheckerOps
+np : nat
+css : list (list (ConstantVal * nat))
+value : nat -> nat -> ConstantVal -> (Name -> nat) -> V
+unique :
+  Name_nodup
+    (map (fun a : ConstantVal * nat => cv_name (fst a)) (concat css)) =
+  true
+closed_type_sound :
+  forall cv : ConstantVal,
+  checkConstantVal ops env cv = ret tt ->
+  forall (phi : Name -> nat) (rho : nat -> V),
+  WellDenoted cval env phi rho (cv_type cv) /\
+  IsTy (interp cval env phi rho (cv_type cv))
+constant_checked :
+  forall (m : nat) (cs : list (ConstantVal * nat)),
+  nth_error css m = Some cs ->
+  forall (j : nat) (cv : ConstantVal) (nf : nat),
+  nth_error cs j = Some (cv, nf) -> checkConstantVal ops env cv = ret tt
+value_congr :
+  forall (m : nat) (cs : list (ConstantVal * nat)),
+  nth_error css m = Some cs ->
+  forall (j : nat) (cv : ConstantVal) (nf : nat),
+  nth_error cs j = Some (cv, nf) ->
+  forall phi phi' : Name -> nat,
+  (forall n : Name, phi n = phi' n) -> value m j cv phi = value m j cv phi'
+value_mem :
+  forall (m : nat) (cs : list (ConstantVal * nat)),
+  nth_error css m = Some cs ->
+  forall (j : nat) (cv : ConstantVal) (nf : nat),
+  nth_error cs j = Some (cv, nf) ->
+  forall (phi : Name -> nat) (rho : nat -> V),
+  value m j cv phi ∈ˢ interp cval env phi rho (cv_type cv)
+m : nat
+cs : list (ConstantVal * nat)
+hc : nth_error css m = Some cs
+env' : Env
+model' : EnvModel env'
+growth : EnvironmentGrowth.Grows env cval env' (em_cval model')
+fresh : TypedConstructorGroup.FreshList env' cs
+The term "closed_type_sound" has type
+ "forall cv : ConstantVal,
+  checkConstantVal ops env cv = ret tt ->
+  forall (phi : Name -> nat) (rho : nat -> V),
+  WellDenoted cval env phi rho (cv_type cv) /\
+  IsTy (interp cval env phi rho (cv_type cv))"
+while it is expected to have type
+ "forall (j : nat) (cv : ConstantVal) (nf : nat),
+  nth_error cs j = Some (cv, nf) -> checkConstantVal ops env cv = ret tt"
+(cannot unify "nat" and "ConstantVal").
+
+EXIT 1 seconds=0.23 peakKiB=165996
+BUILD TypedConstructorBatch
+Closed under the global context
+EXIT 0 seconds=0.46 peakKiB=203276
+BUILD NestedConstructorBatch
+Closed under the global context
+EXIT 0 seconds=34.27 peakKiB=1772876
+BUILD GeneralNestedConstructorStage
+Closed under the global context
+EXIT 0 seconds=4.81 peakKiB=2225168
+BUILD NestedPassFacts
+Closed under the global context
+EXIT 0 seconds=1.58 peakKiB=719780
