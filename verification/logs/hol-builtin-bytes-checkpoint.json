@@ -1,0 +1,29 @@
+{
+  "recorded_utc": "2026-11-11T01:14:35.241721+00:00",
+  "command": "HOL_KEEP_BUILD=1 HOLLIGHT_DIR=/usr/share/hol-light ./hol-light/verify.sh",
+  "exit_code": 0,
+  "log": "logs/source-builtin-bytes-hol.log",
+  "affected_theorems": [
+    "SOURCE_FULL_THEOREM_INSTALLED",
+    "SOURCE_BUILTIN_THEOREM_REJECT",
+    "SOURCE_BUILTIN_FOLD_FALSE",
+    "SOURCE_BUILTIN_INITIAL_FALSE_DECL",
+    "SOURCE_BUILTIN_INITIAL_FALSE_DECL_FROM_CORE",
+    "SOURCE_BUILTIN_PREPARED_SUFFICIENT",
+    "SOURCE_BUILTIN_BYTE_STREAM_MODEL",
+    "SOURCE_BUILTIN_BYTES_MODEL",
+    "SOURCE_BUILTIN_BYTE_STREAM_FALSE",
+    "SOURCE_BUILTIN_BYTES_FALSE",
+    "SOURCE_BUILTIN_BYTES_MODEL_FROM_CORE",
+    "SOURCE_BUILTIN_BYTES_FALSE_FROM_CORE"
+  ],
+  "source_sha256": {
+    "hol-light/source_builtin_rejection.ml": "27f654c886b420791efa3c23c2407cc63447ef47a0b92ce0e26cd73bfbafef70",
+    "hol-light/source_builtin_bytes.ml": "9ee304435fedde6f0e4b2e5e84e1bf22417c9de9ed6958780499448cd95b7bb7",
+    "hol-light/verify.sh": "0d186726973df3744be3758c06dad92a52e524f4b8b24021902a6f5cd016cfec",
+    "verification/emit_hol_prelude.py": "64bfea43be7fc26b3e514d38a05703eeb28506e3f9b4c459e3e5931856a5bef3"
+  },
+  "retained_build": "/tmp/verify-con-leche.isxXfq",
+  "snapshot_note": "Root independently verified all2 affected source files, runner/generator snapshots, all386 prior copied files against the retained full replay, and all prior source hashes against current bytes. 5 auxiliary runners are not copied and remain unchanged.",
+  "scope": "Actual scanner/parser preparation composes with the empty-start source declaration fold, yielding a primitive-derived model and theorem/False rejection under explicit source_builtinByteScope on the prepared declarations. This scope covers source_builtinDecl only; default-prelude And and Bool and general generated user recursors remain outside it. Full default bytes/parser/prelude/cached and actual artifact acceptance remain open."
+}
