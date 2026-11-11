@@ -1,0 +1,1367 @@
+CHECK AguaLConsPresize
+Chars 152 - 229 [From~Stdlib~Require~Import~Lis...] 0.13 secs (0.112u,0.017s)
+Chars 230 - 314 [From~ConLeche~Require~Import~X...] 0.01 secs (0.009u,0.001s)
+Chars 315 - 391 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 392 - 411 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 412 - 437 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 438 - 462 [Module~AguaLConsPresize.] 0. secs (0.u,0.s)
+Chars 464 - 860 [Definition~presizeCondition~a~...] 0.002 secs (0.002u,0.s)
+Chars 861 - 1026 [Definition~presizeBody~a~:=~~~...] 0. secs (0.u,0.s)
+Chars 1027 - 1087 [Definition~presizeFunction~a~:...] 0. secs (0.u,0.s)
+Chars 1088 - 1316 [Definition~presizeGate~m~a~n~:...] 0. secs (0.u,0.s)
+Chars 1317 - 1422 [Definition~presizeOK~m~a~n~:=~...] 0. secs (0.u,0.s)
+Chars 1423 - 1534 [Definition~presizeMem~m~a~n~:=...] 0. secs (0.u,0.s)
+Chars 1536 - 1586 [Lemma~presize_tier_zero~a~:~ti...] 0. secs (0.u,0.s)
+Chars 1587 - 1593 [Proof.] 0. secs (0.u,0.s)
+Chars 1594 - 1606 [reflexivity.] 0. secs (0.u,0.s)
+Chars 1607 - 1611 [Qed.] 0. secs (0.u,0.s)
+Chars 1612 - 1652 [Lemma~presize_zero_unsigned~:~...] 0. secs (0.u,0.s)
+Chars 1653 - 1659 [Proof.] 0. secs (0.u,0.s)
+Chars 1660 - 1672 [reflexivity.] 0. secs (0.u,0.s)
+Chars 1673 - 1677 [Qed.] 0. secs (0.u,0.s)
+Chars 1678 - 1717 [#[local]~Opaque~W~U~evalBin~ev...] 0. secs (0.u,0.s)
+Chars 1719 - 1923 [Lemma~presize_condition_form~a...] 0. secs (0.u,0.s)
+Chars 1924 - 1930 [Proof.] 0. secs (0.u,0.s)
+Chars 1933 - 2020 [unfold~presizeCondition,~presi...] 0.001 secs (0.001u,0.s)
+Chars 2023 - 2105 [destruct~(evalCmp~Eq~(evalBin~...] 0.001 secs (0.001u,0.s)
+Chars 2108 - 2170 [destruct~(evalCmp~Ule~(W~8)~(l...] 0. secs (0.u,0.s)
+Chars 2173 - 2253 [destruct~(evalCmp~Ule~(locals~...] 0. secs (0.u,0.s)
+Chars 2256 - 2382 [destruct~~(evalCmp~Ule~(evalBi...] 0. secs (0.u,0.s)
+Chars 2383 - 2387 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 2389 - 2506 [Lemma~presize_condition_value~...] 0. secs (0.u,0.s)
+Chars 2507 - 2513 [Proof.] 0. secs (0.u,0.s)
+Chars 2516 - 2565 [rewrite~presize_condition_form...] 0. secs (0.u,0.s)
+Chars 2568 - 2673 [destruct~(presizeGate~(heap~s)...] 0. secs (0.u,0.s)
+Chars 2676 - 2742 [unfold~ld64,~checked,~mapResul...] 0. secs (0.u,0.s)
+Chars 2745 - 2849 [destruct~(getZ~(words~(heap~s)...] 0.002 secs (0.002u,0.s)
+Chars 2850 - 2854 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 2856 - 3022 [Theorem~presize_body_success~p...] 0. secs (0.u,0.s)
+Chars 3023 - 3029 [Proof.] 0. secs (0.u,0.s)
+Chars 3032 - 3063 [unfold~presizeBody;~cbn[step].] 0. secs (0.u,0.s)
+Chars 3066 - 3160 [destruct~(evalC~(presizeCondit...] 0.001 secs (0.001u,0.s)
+Chars 3163 - 3225 [pose~proof~(presize_condition_...] 0. secs (0.u,0.s)
+Chars 3228 - 3298 [destruct~b;~cbn[step~evalE~bin...] 0.001 secs (0.001u,0.s)
+Chars 3301 - 3302 [-] 0. secs (0.u,0.s)
+Chars 3303 - 3329 [rewrite~presize_tier_zero.] 0. secs (0.u,0.s)
+Chars 3334 - 3413 [destruct~(bound~(W~0)~(words~(...] 0. secs (0.u,0.s)
+Chars 3418 - 3501 [cbn[step~evalArgs~evalE~bind~m...] 0.001 secs (0.001u,0.s)
+Chars 3504 - 3505 [-] 0. secs (0.u,0.s)
+Chars 3506 - 3615 [cbn[step~evalArgs~evalE~bind~m...] 0.001 secs (0.001u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLConsPresize.v", line 72, characters 100-111:
+Error:
+In environment
+p : program
+k : stmt -> state -> result (signal * state)
+a : nat
+heap0 : mem
+locals0 : nat -> word
+r : signal
+t : state
+Condition :
+  evalC (presizeCondition a) {| heap := heap0; locals := locals0 |} =
+  Ok false
+Value :
+  false =
+  presizeOK (heap {| heap := heap0; locals := locals0 |}) a
+    (locals {| heap := heap0; locals := locals0 |} 0)
+H : Ok (Returned [W 0], {| heap := heap0; locals := locals0 |}) = Ok (r, t)
+H1 : Returned [W 0] = r
+H2 : {| heap := heap0; locals := locals0 |} = t
+Unable to unify "{| heap := heap t; locals := locals t |}" with 
+"t".
+
+EXIT AguaLConsPresize 1; seconds 0.26; peakKiB 173920; minAvailableKiB 5101368
+CHECK AguaLConsPresize
+Chars 152 - 229 [From~Stdlib~Require~Import~Lis...] 0.131 secs (0.101u,0.029s)
+Chars 230 - 314 [From~ConLeche~Require~Import~X...] 0.01 secs (0.009u,0.s)
+Chars 315 - 391 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 392 - 411 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 412 - 437 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 438 - 462 [Module~AguaLConsPresize.] 0. secs (0.u,0.s)
+Chars 464 - 860 [Definition~presizeCondition~a~...] 0.002 secs (0.002u,0.s)
+Chars 861 - 1026 [Definition~presizeBody~a~:=~~~...] 0. secs (0.u,0.s)
+Chars 1027 - 1087 [Definition~presizeFunction~a~:...] 0. secs (0.u,0.s)
+Chars 1088 - 1316 [Definition~presizeGate~m~a~n~:...] 0. secs (0.u,0.s)
+Chars 1317 - 1422 [Definition~presizeOK~m~a~n~:=~...] 0. secs (0.u,0.s)
+Chars 1423 - 1534 [Definition~presizeMem~m~a~n~:=...] 0. secs (0.u,0.s)
+Chars 1536 - 1586 [Lemma~presize_tier_zero~a~:~ti...] 0. secs (0.u,0.s)
+Chars 1587 - 1593 [Proof.] 0. secs (0.u,0.s)
+Chars 1594 - 1606 [reflexivity.] 0. secs (0.u,0.s)
+Chars 1607 - 1611 [Qed.] 0. secs (0.u,0.s)
+Chars 1612 - 1652 [Lemma~presize_zero_unsigned~:~...] 0. secs (0.u,0.s)
+Chars 1653 - 1659 [Proof.] 0. secs (0.u,0.s)
+Chars 1660 - 1672 [reflexivity.] 0. secs (0.u,0.s)
+Chars 1673 - 1677 [Qed.] 0. secs (0.u,0.s)
+Chars 1678 - 1717 [#[local]~Opaque~W~U~evalBin~ev...] 0. secs (0.u,0.s)
+Chars 1719 - 1923 [Lemma~presize_condition_form~a...] 0. secs (0.u,0.s)
+Chars 1924 - 1930 [Proof.] 0. secs (0.u,0.s)
+Chars 1933 - 2020 [unfold~presizeCondition,~presi...] 0.001 secs (0.001u,0.s)
+Chars 2023 - 2105 [destruct~(evalCmp~Eq~(evalBin~...] 0.001 secs (0.001u,0.s)
+Chars 2108 - 2170 [destruct~(evalCmp~Ule~(W~8)~(l...] 0. secs (0.u,0.s)
+Chars 2173 - 2253 [destruct~(evalCmp~Ule~(locals~...] 0.001 secs (0.001u,0.s)
+Chars 2256 - 2382 [destruct~~(evalCmp~Ule~(evalBi...] 0. secs (0.u,0.s)
+Chars 2383 - 2387 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 2389 - 2506 [Lemma~presize_condition_value~...] 0. secs (0.u,0.s)
+Chars 2507 - 2513 [Proof.] 0. secs (0.u,0.s)
+Chars 2516 - 2565 [rewrite~presize_condition_form...] 0. secs (0.u,0.s)
+Chars 2568 - 2673 [destruct~(presizeGate~(heap~s)...] 0. secs (0.u,0.s)
+Chars 2676 - 2742 [unfold~ld64,~checked,~mapResul...] 0. secs (0.u,0.s)
+Chars 2745 - 2849 [destruct~(getZ~(words~(heap~s)...] 0.002 secs (0.002u,0.s)
+Chars 2850 - 2854 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 2856 - 3022 [Theorem~presize_body_success~p...] 0. secs (0.u,0.s)
+Chars 3023 - 3029 [Proof.] 0. secs (0.u,0.s)
+Chars 3032 - 3063 [unfold~presizeBody;~cbn[step].] 0. secs (0.u,0.s)
+Chars 3066 - 3160 [destruct~(evalC~(presizeCondit...] 0.001 secs (0.001u,0.s)
+Chars 3163 - 3225 [pose~proof~(presize_condition_...] 0. secs (0.u,0.s)
+Chars 3228 - 3298 [destruct~b;~cbn[step~evalE~bin...] 0.001 secs (0.001u,0.s)
+Chars 3301 - 3302 [-] 0. secs (0.u,0.s)
+Chars 3303 - 3329 [rewrite~presize_tier_zero.] 0. secs (0.u,0.s)
+Chars 3334 - 3413 [destruct~(bound~(W~0)~(words~(...] 0. secs (0.u,0.s)
+Chars 3418 - 3512 [cbn[step~evalArgs~evalE~bind~m...] 0.001 secs (0.001u,0.s)
+Chars 3515 - 3516 [-] 0. secs (0.u,0.s)
+Chars 3517 - 3637 [cbn[step~evalArgs~evalE~bind~m...] 0.001 secs (0.001u,0.s)
+Chars 3638 - 3642 [Qed.] 0.003 secs (0.003u,0.s)
+Chars 3644 - 3864 [Theorem~presize_invoke_success...] 0.001 secs (0.001u,0.s)
+Chars 3865 - 3871 [Proof.] 0. secs (0.u,0.s)
+Chars 3874 - 4021 [intros~Lookup~Run;~~destruct~~...] 0. secs (0.u,0.s)
+Chars 4024 - 4066 [destruct~fuel~as~[|~fuel];~[~d...] 0. secs (0.u,0.s)
+Chars 4069 - 4259 [destruct~~(@presize_body_succe...] 0. secs (0.u,0.s)
+Chars 4260 - 4264 [Qed.] 0.001 secs (0.001u,0.s)
+Closed under the global context
+Chars 4266 - 4307 [Print~Assumptions~presize_invo...] 0.002 secs (0.002u,0.s)
+Chars 4308 - 4329 [End~AguaLConsPresize.] 0. secs (0.u,0.s)
+EXIT AguaLConsPresize 0; seconds 0.26; peakKiB 175064; minAvailableKiB 5566572
+CHECK AguaLPow2AtLeast
+Chars 152 - 219 [From~Stdlib~Require~Import~Lis...] 0.137 secs (0.121u,0.016s)
+Chars 220 - 290 [From~ConLeche~Require~Import~X...] 0.006 secs (0.005u,0.s)
+Chars 291 - 353 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 354 - 373 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 374 - 399 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 400 - 424 [Module~AguaLPow2AtLeast.] 0. secs (0.u,0.s)
+Chars 425 - 494 [Definition~smear~x~shift~:=~ev...] 0. secs (0.u,0.s)
+Chars 495 - 578 [Definition~pow2Smeared~n~:=~~~...] 0.001 secs (0.001u,0.s)
+Chars 579 - 641 [Definition~pow2Result~n~:=~eva...] 0. secs (0.u,0.s)
+Chars 642 - 747 [Definition~smearStatement~shif...] 0. secs (0.u,0.s)
+Chars 748 - 952 [Definition~pow2Body~:=~~~Seq~(...] 0. secs (0.u,0.s)
+Chars 953 - 1001 [Definition~pow2Function~:=~Fun...] 0. secs (0.u,0.s)
+Chars 1002 - 1027 [#[local]~Opaque~W~U~evalBin.] 0. secs (0.u,0.s)
+Chars 1028 - 1158 [Theorem~pow2_body_success~p~k~...] 0. secs (0.u,0.s)
+Chars 1159 - 1165 [Proof.] 0. secs (0.u,0.s)
+Chars 1168 - 1248 [cbn[pow2Body~fold_right~smearS...] 0.202 secs (0.202u,0.s)
+Chars 1251 - 1295 [intro~H;~inversion~H;~split;~[...] 0.128 secs (0.127u,0.s)
+Chars 1298 - 1364 [unfold~pow2Result,~pow2Smeared...] 0. secs (0.u,0.s)
+Chars 1365 - 1369 [Qed.] 0.067 secs (0.064u,0.001s)
+Chars 1370 - 1544 [Theorem~pow2_invoke_success~p~...] 0.002 secs (0.002u,0.s)
+Chars 1545 - 1551 [Proof.] 0. secs (0.u,0.s)
+Chars 1554 - 1694 [intros~Lookup~Run;~~destruct~~...] 0.001 secs (0.001u,0.s)
+Chars 1697 - 1739 [destruct~fuel~as~[|~fuel];~[~d...] 0.001 secs (0.001u,0.s)
+Chars 1742 - 1908 [destruct~~(@pow2_body_success~...] 0.006 secs (0.006u,0.s)
+Chars 1911 - 1977 [split;~[~exact~Values~|~rewrit...] 0. secs (0.u,0.s)
+Chars 1978 - 1982 [Qed.] 0.006 secs (0.006u,0.s)
+Closed under the global context
+Chars 1983 - 2021 [Print~Assumptions~pow2_invoke_...] 0.032 secs (0.032u,0.s)
+Chars 2022 - 2043 [End~AguaLPow2AtLeast.] 0. secs (0.u,0.s)
+EXIT AguaLPow2AtLeast 0; seconds 0.69; peakKiB 190256; minAvailableKiB 5202856
+CHECK AguaLPresizeTables
+Chars 79 - 146 [From~Stdlib~Require~Import~Lis...] 0.129 secs (0.109u,0.019s)
+Chars 147 - 267 [From~ConLeche~Require~Import~X...] 0.01 secs (0.009u,0.s)
+Chars 268 - 380 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 381 - 405 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 406 - 428 [Open~Scope~list_scope.] 0. secs (0.u,0.s)
+Chars 429 - 454 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 455 - 481 [Module~AguaLPresizeTables.] 0. secs (0.u,0.s)
+Chars 482 - 575 [Definition~presizeAmount~m~inp...] 0. secs (0.u,0.s)
+Chars 576 - 741 [Definition~presizePart~input~s...] 0.001 secs (0.u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLPresizeTables.v", line 13, characters 12-15:
+Error:
+In environment
+input : ?T
+shift : ?T0
+name : ?T1
+tail : ?T2
+The term "[0]" has type "list Z" while it is expected to have type
+ "list nat".
+
+EXIT AguaLPresizeTables 1; seconds 0.21; peakKiB 158236; minAvailableKiB 4701464
+CHECK AguaLPresizeTables
+Chars 79 - 146 [From~Stdlib~Require~Import~Lis...] 0.136 secs (0.115u,0.02s)
+Chars 147 - 267 [From~ConLeche~Require~Import~X...] 0.01 secs (0.01u,0.s)
+Chars 268 - 380 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 381 - 405 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 406 - 428 [Open~Scope~list_scope.] 0. secs (0.u,0.s)
+Chars 429 - 454 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 455 - 481 [Module~AguaLPresizeTables.] 0. secs (0.u,0.s)
+Chars 482 - 575 [Definition~presizeAmount~m~inp...] 0. secs (0.u,0.s)
+Chars 576 - 749 [Definition~presizePart~input~s...] 0.001 secs (0.001u,0.s)
+Chars 750 - 923 [Definition~presizeTablesBody~i...] 0.001 secs (0.001u,0.s)
+Chars 924 - 1004 [Definition~presizeTablesFuncti...] 0. secs (0.u,0.s)
+Chars 1005 - 1230 [Definition~presizeTablesMem~m~...] 0. secs (0.u,0.s)
+Chars 1232 - 1303 [Lemma~presize_mem_bytes~m~a~n~...] 0. secs (0.u,0.s)
+Chars 1304 - 1310 [Proof.] 0. secs (0.u,0.s)
+Chars 1311 - 1370 [unfold~presizeMem;~destruct~(p...] 0. secs (0.u,0.s)
+Chars 1371 - 1375 [Qed.] 0. secs (0.u,0.s)
+Chars 1376 - 1496 [Lemma~presize_amount_mem~m~a~n...] 0. secs (0.u,0.s)
+Chars 1497 - 1503 [Proof.] 0. secs (0.u,0.s)
+Chars 1504 - 1570 [unfold~presizeAmount,~len8;~re...] 0. secs (0.u,0.s)
+Chars 1571 - 1575 [Qed.] 0. secs (0.u,0.s)
+Chars 1576 - 1628 [#[local]~Opaque~W~U~evalBin~po...] 0. secs (0.u,0.s)
+Chars 1630 - 2056 [Lemma~presize_part_success~p~f...] 0.001 secs (0.001u,0.s)
+Chars 2057 - 2063 [Proof.] 0. secs (0.u,0.s)
+Chars 2066 - 2150 [intros~Pow~Ps~Run;~unfold~pres...] 0.001 secs (0.001u,0.s)
+Chars 2153 - 2207 [destruct~(bind_ok~Run)~as~[[va...] 0. secs (0.u,0.s)
+Chars 2210 - 2373 [destruct~~(@pow2_invoke_succes...] 0.001 secs (0.001u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLPresizeTables.v", line 40, characters 6-12:
+Error:
+In environment
+p : list (string * fundecl)
+fuel, input : nat
+shift : Z
+name : string
+array : nat
+tail : stmt
+s : state
+r : signal
+t : state
+Pow : lookup p "pow2_at_least" = Some pow2Function
+Ps : lookup p name = Some (presizeFunction array)
+Run :
+  (r <-
+   (r <-
+    invoke p (exec p fuel) "pow2_at_least"
+      [evalBin BShr (len8 (heap s) input) (W shift)] s;;
+    (let '(rs, t) := r in Ok (Normal, setLocs t [0%nat] rs)));;
+   match r with
+   | (Normal, t) =>
+       r1 <-
+       (r1 <- invoke p (exec p fuel) name [locals t 0] t;;
+        (let '(rs, t0) := r1 in Ok (Normal, setLocs t0 [1%nat] rs)));;
+       match r1 with
+       | (Normal, t0) => step p (exec p fuel) tail t0
+       | (Broke as r2, t0) | (Returned _ as r2, t0) => Ok (r2, t0)
+       end
+   | (Broke as r0, t) | (Returned _ as r0, t) => Ok (r0, t)
+   end) =
+  Ok (r, t)
+values : signal
+mid : state
+First :
+  (r <-
+   invoke p (exec p fuel) "pow2_at_least"
+     [evalBin BShr (len8 (heap s) input) (W shift)] s;;
+   (let '(rs, t) := r in Ok (Normal, setLocs t [0%nat] rs))) =
+  Ok (values, mid)
+Rest :
+  match values with
+  | Normal =>
+      r <-
+      (r <- invoke p (exec p fuel) name [locals mid 0] mid;;
+       (let '(rs, t) := r in Ok (Normal, setLocs t [1%nat] rs)));;
+      match r with
+      | (Normal, t) => step p (exec p fuel) tail t
+      | (Broke as r0, t) | (Returned _ as r0, t) => Ok (r0, t)
+      end
+  | _ => Ok (values, mid)
+  end = Ok (r, t)
+The term "values" has type "signal" while it is expected to have type
+ "list word".
+
+EXIT AguaLPresizeTables 1; seconds 0.20; peakKiB 155112; minAvailableKiB 4531560
+CHECK AguaLPresizeTables
+Chars 79 - 146 [From~Stdlib~Require~Import~Lis...] 0.135 secs (0.109u,0.026s)
+Chars 147 - 267 [From~ConLeche~Require~Import~X...] 0.01 secs (0.009u,0.s)
+Chars 268 - 380 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 381 - 405 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 406 - 428 [Open~Scope~list_scope.] 0. secs (0.u,0.s)
+Chars 429 - 454 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 455 - 481 [Module~AguaLPresizeTables.] 0. secs (0.u,0.s)
+Chars 482 - 575 [Definition~presizeAmount~m~inp...] 0. secs (0.u,0.s)
+Chars 576 - 749 [Definition~presizePart~input~s...] 0.001 secs (0.001u,0.s)
+Chars 750 - 923 [Definition~presizeTablesBody~i...] 0.001 secs (0.001u,0.s)
+Chars 924 - 1004 [Definition~presizeTablesFuncti...] 0. secs (0.u,0.s)
+Chars 1005 - 1230 [Definition~presizeTablesMem~m~...] 0. secs (0.u,0.s)
+Chars 1232 - 1303 [Lemma~presize_mem_bytes~m~a~n~...] 0. secs (0.u,0.s)
+Chars 1304 - 1310 [Proof.] 0. secs (0.u,0.s)
+Chars 1311 - 1370 [unfold~presizeMem;~destruct~(p...] 0. secs (0.u,0.s)
+Chars 1371 - 1375 [Qed.] 0. secs (0.u,0.s)
+Chars 1376 - 1496 [Lemma~presize_amount_mem~m~a~n...] 0. secs (0.u,0.s)
+Chars 1497 - 1503 [Proof.] 0. secs (0.u,0.s)
+Chars 1504 - 1570 [unfold~presizeAmount,~len8;~re...] 0. secs (0.u,0.s)
+Chars 1571 - 1575 [Qed.] 0. secs (0.u,0.s)
+Chars 1576 - 1628 [#[local]~Opaque~W~U~evalBin~po...] 0. secs (0.u,0.s)
+Chars 1630 - 2056 [Lemma~presize_part_success~p~f...] 0.001 secs (0.001u,0.s)
+Chars 2057 - 2063 [Proof.] 0. secs (0.u,0.s)
+Chars 2066 - 2150 [intros~Pow~Ps~Run;~unfold~pres...] 0.001 secs (0.001u,0.s)
+Chars 2153 - 2328 [destruct~~(invoke~p~(exec~p~fu...] 0.002 secs (0.002u,0.s)
+Chars 2331 - 2494 [destruct~~(@pow2_invoke_succes...] 0.001 secs (0.001u,0.s)
+Chars 2497 - 2529 [cbn[bind~setLocs~hd~tl]~in~Run.] 0. secs (0.u,0.s)
+Chars 2532 - 2922 [change~~~(bind~~~~~~(bind~~~~~...] 0.001 secs (0.001u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLPresizeTables.v", line 44, characters 2-391:
+Error: Not convertible.
+
+EXIT AguaLPresizeTables 1; seconds 0.21; peakKiB 157400; minAvailableKiB 4759052
+CHECK AguaLPresizeTables
+Chars 79 - 146 [From~Stdlib~Require~Import~Lis...] 0.129 secs (0.113u,0.016s)
+Chars 147 - 267 [From~ConLeche~Require~Import~X...] 0.01 secs (0.009u,0.s)
+Chars 268 - 380 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 381 - 405 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 406 - 428 [Open~Scope~list_scope.] 0. secs (0.u,0.s)
+Chars 429 - 454 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 455 - 481 [Module~AguaLPresizeTables.] 0. secs (0.u,0.s)
+Chars 482 - 575 [Definition~presizeAmount~m~inp...] 0. secs (0.u,0.s)
+Chars 576 - 749 [Definition~presizePart~input~s...] 0.001 secs (0.001u,0.s)
+Chars 750 - 923 [Definition~presizeTablesBody~i...] 0.001 secs (0.001u,0.s)
+Chars 924 - 1004 [Definition~presizeTablesFuncti...] 0. secs (0.u,0.s)
+Chars 1005 - 1230 [Definition~presizeTablesMem~m~...] 0. secs (0.u,0.s)
+Chars 1232 - 1303 [Lemma~presize_mem_bytes~m~a~n~...] 0. secs (0.u,0.s)
+Chars 1304 - 1310 [Proof.] 0. secs (0.u,0.s)
+Chars 1311 - 1370 [unfold~presizeMem;~destruct~(p...] 0. secs (0.u,0.s)
+Chars 1371 - 1375 [Qed.] 0. secs (0.u,0.s)
+Chars 1376 - 1496 [Lemma~presize_amount_mem~m~a~n...] 0. secs (0.u,0.s)
+Chars 1497 - 1503 [Proof.] 0. secs (0.u,0.s)
+Chars 1504 - 1570 [unfold~presizeAmount,~len8;~re...] 0. secs (0.u,0.s)
+Chars 1571 - 1575 [Qed.] 0. secs (0.u,0.s)
+Chars 1576 - 1628 [#[local]~Opaque~W~U~evalBin~po...] 0. secs (0.u,0.s)
+Chars 1630 - 2056 [Lemma~presize_part_success~p~f...] 0.001 secs (0.001u,0.s)
+Chars 2057 - 2063 [Proof.] 0. secs (0.u,0.s)
+Chars 2066 - 2150 [intros~Pow~Ps~Run;~unfold~pres...] 0.001 secs (0.001u,0.s)
+Chars 2153 - 2328 [destruct~~(invoke~p~(exec~p~fu...] 0.002 secs (0.002u,0.s)
+Chars 2331 - 2494 [destruct~~(@pow2_invoke_succes...] 0.002 secs (0.002u,0.s)
+Chars 2497 - 2529 [cbn[bind~setLocs~hd~tl]~in~Run.] 0. secs (0.u,0.s)
+Chars 2532 - 2559 [cbn[locals~setLoc]~in~Run.] 0. secs (0.u,0.s)
+Chars 2562 - 2815 [destruct~~(invoke~p~(exec~p~fu...] 0.001 secs (0.001u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLPresizeTables.v", line 48, characters 59-71:
+Error: No primitive equality found.
+
+EXIT AguaLPresizeTables 1; seconds 0.21; peakKiB 161036; minAvailableKiB 3970072
+CHECK AguaLPresizeTables
+Chars 79 - 146 [From~Stdlib~Require~Import~Lis...] 0.134 secs (0.112u,0.021s)
+Chars 147 - 267 [From~ConLeche~Require~Import~X...] 0.011 secs (0.008u,0.003s)
+Chars 268 - 380 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 381 - 405 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 406 - 428 [Open~Scope~list_scope.] 0. secs (0.u,0.s)
+Chars 429 - 454 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 455 - 481 [Module~AguaLPresizeTables.] 0. secs (0.u,0.s)
+Chars 482 - 575 [Definition~presizeAmount~m~inp...] 0. secs (0.u,0.s)
+Chars 576 - 749 [Definition~presizePart~input~s...] 0.001 secs (0.u,0.s)
+Chars 750 - 923 [Definition~presizeTablesBody~i...] 0.001 secs (0.001u,0.s)
+Chars 924 - 1004 [Definition~presizeTablesFuncti...] 0. secs (0.u,0.s)
+Chars 1005 - 1230 [Definition~presizeTablesMem~m~...] 0. secs (0.u,0.s)
+Chars 1232 - 1303 [Lemma~presize_mem_bytes~m~a~n~...] 0. secs (0.u,0.s)
+Chars 1304 - 1310 [Proof.] 0. secs (0.u,0.s)
+Chars 1311 - 1370 [unfold~presizeMem;~destruct~(p...] 0. secs (0.u,0.s)
+Chars 1371 - 1375 [Qed.] 0. secs (0.u,0.s)
+Chars 1376 - 1496 [Lemma~presize_amount_mem~m~a~n...] 0. secs (0.u,0.s)
+Chars 1497 - 1503 [Proof.] 0. secs (0.u,0.s)
+Chars 1504 - 1570 [unfold~presizeAmount,~len8;~re...] 0. secs (0.u,0.s)
+Chars 1571 - 1575 [Qed.] 0. secs (0.u,0.s)
+Chars 1576 - 1628 [#[local]~Opaque~W~U~evalBin~po...] 0. secs (0.u,0.s)
+Chars 1630 - 2056 [Lemma~presize_part_success~p~f...] 0.001 secs (0.001u,0.s)
+Chars 2057 - 2063 [Proof.] 0. secs (0.u,0.s)
+Chars 2066 - 2150 [intros~Pow~Ps~Run;~unfold~pres...] 0.001 secs (0.001u,0.s)
+Chars 2153 - 2328 [destruct~~(invoke~p~(exec~p~fu...] 0.002 secs (0.002u,0.s)
+Chars 2331 - 2494 [destruct~~(@pow2_invoke_succes...] 0.001 secs (0.001u,0.s)
+Chars 2497 - 2529 [cbn[bind~setLocs~hd~tl]~in~Run.] 0. secs (0.u,0.s)
+Chars 2532 - 2559 [cbn[locals~setLoc]~in~Run.] 0. secs (0.u,0.s)
+((r <-
+  (r <-
+   invoke p (exec p fuel) name
+     [if (0 =? 0)%nat
+      then pow2Result (evalBin BShr (len8 (heap s) input) (W shift))
+      else locals s 0]
+     (setLoc s 0 (pow2Result (evalBin BShr (len8 (heap s) input) (W shift))));;
+   (let '(rs, t) := r in Ok (Normal, setLoc t 1 (hd (W 0) rs))));;
+  match r with
+  | (Normal, t) => step p (exec p fuel) tail t
+  | (Broke as r0, t) | (Returned _ as r0, t) => Ok (r0, t)
+  end) =
+ Ok (r, t))
+Chars 2562 - 2601 [match~type~of~Run~with~|~?T~=>...] 0. secs (0.u,0.s)
+Chars 2604 - 2857 [destruct~~(invoke~p~(exec~p~fu...] 0.001 secs (0.001u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLPresizeTables.v", line 49, characters 59-71:
+Error: No primitive equality found.
+
+EXIT AguaLPresizeTables 1; seconds 0.21; peakKiB 156688; minAvailableKiB 4621096
+CHECK AguaLPresizeTables
+Chars 79 - 146 [From~Stdlib~Require~Import~Lis...] 0.137 secs (0.114u,0.023s)
+Chars 147 - 267 [From~ConLeche~Require~Import~X...] 0.01 secs (0.006u,0.003s)
+Chars 268 - 380 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 381 - 405 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 406 - 428 [Open~Scope~list_scope.] 0. secs (0.u,0.s)
+Chars 429 - 454 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 455 - 481 [Module~AguaLPresizeTables.] 0. secs (0.u,0.s)
+Chars 482 - 575 [Definition~presizeAmount~m~inp...] 0. secs (0.u,0.s)
+Chars 576 - 749 [Definition~presizePart~input~s...] 0.001 secs (0.001u,0.s)
+Chars 750 - 923 [Definition~presizeTablesBody~i...] 0.001 secs (0.001u,0.s)
+Chars 924 - 1004 [Definition~presizeTablesFuncti...] 0. secs (0.u,0.s)
+Chars 1005 - 1230 [Definition~presizeTablesMem~m~...] 0. secs (0.u,0.s)
+Chars 1232 - 1303 [Lemma~presize_mem_bytes~m~a~n~...] 0. secs (0.u,0.s)
+Chars 1304 - 1310 [Proof.] 0. secs (0.u,0.s)
+Chars 1311 - 1370 [unfold~presizeMem;~destruct~(p...] 0. secs (0.u,0.s)
+Chars 1371 - 1375 [Qed.] 0. secs (0.u,0.s)
+Chars 1376 - 1496 [Lemma~presize_amount_mem~m~a~n...] 0. secs (0.u,0.s)
+Chars 1497 - 1503 [Proof.] 0. secs (0.u,0.s)
+Chars 1504 - 1570 [unfold~presizeAmount,~len8;~re...] 0. secs (0.u,0.s)
+Chars 1571 - 1575 [Qed.] 0. secs (0.u,0.s)
+Chars 1576 - 1628 [#[local]~Opaque~W~U~evalBin~po...] 0. secs (0.u,0.s)
+Chars 1630 - 2056 [Lemma~presize_part_success~p~f...] 0.001 secs (0.001u,0.s)
+Chars 2057 - 2063 [Proof.] 0. secs (0.u,0.s)
+Chars 2066 - 2150 [intros~Pow~Ps~Run;~unfold~pres...] 0.001 secs (0.001u,0.s)
+Chars 2153 - 2328 [destruct~~(invoke~p~(exec~p~fu...] 0.002 secs (0.002u,0.s)
+Chars 2331 - 2494 [destruct~~(@pow2_invoke_succes...] 0.001 secs (0.001u,0.s)
+Chars 2497 - 2529 [cbn[bind~setLocs~hd~tl]~in~Run.] 0. secs (0.u,0.s)
+Chars 2532 - 2567 [cbn[locals~setLoc~Nat.eqb]~in~...] 0. secs (0.u,0.s)
+Chars 2570 - 2823 [destruct~~(invoke~p~(exec~p~fu...] 0.001 secs (0.001u,0.s)
+Chars 2826 - 3079 [destruct~~(@presize_invoke_suc...] 0.001 secs (0.001u,0.s)
+Chars 3082 - 3114 [cbn[bind~setLocs~hd~tl]~in~Run.] 0. secs (0.u,0.s)
+Chars 3117 - 3127 [exact~Run.] 0. secs (0.u,0.s)
+Chars 3128 - 3132 [Qed.] 0.004 secs (0.003u,0.s)
+Chars 3134 - 3555 [Theorem~presize_tables_body_su...] 0.002 secs (0.002u,0.s)
+Chars 3556 - 3562 [Proof.] 0. secs (0.u,0.s)
+Chars 3565 - 3592 [intros~Pow~App~Lam~All~Run.] 0. secs (0.u,0.s)
+Chars 3595 - 3680 [apply~(presize_part_success~p~...] 0. secs (0.u,0.s)
+Chars 3683 - 3768 [apply~(presize_part_success~p~...] 0. secs (0.u,0.s)
+Chars 3771 - 3860 [apply~~(presize_part_success~p...] 0. secs (0.u,0.s)
+Chars 3863 - 3896 [cbn[heap~setHeap~setLoc]~in~Run.] 0. secs (0.u,0.s)
+Chars 3899 - 3934 [rewrite~!presize_amount_mem~in...] 0.001 secs (0.001u,0.s)
+Chars 3937 - 4001 [cbn[step~evalArgs~evalE~bind]~...] 0.003 secs (0.003u,0.s)
+Chars 4004 - 4037 [split;~[~reflexivity~|~reflexi...] 0. secs (0.u,0.s)
+Chars 4038 - 4042 [Qed.] 0.003 secs (0.003u,0.s)
+Chars 4044 - 4530 [Theorem~presize_tables_invoke_...] 0.002 secs (0.002u,0.s)
+Chars 4531 - 4537 [Proof.] 0. secs (0.u,0.s)
+Chars 4540 - 4574 [intros~Lookup~Pow~App~Lam~All~...] 0. secs (0.u,0.s)
+Chars 4577 - 4714 [destruct~~(@invoke_body~p~(exe...] 0. secs (0.u,0.s)
+Chars 4717 - 4759 [destruct~fuel~as~[|~fuel];~[~d...] 0. secs (0.u,0.s)
+Chars 4762 - 4916 [destruct~~(@presize_tables_bod...] 0. secs (0.u,0.s)
+Chars 4919 - 4997 [cbn[retVal~heap]~in~*;~split;~...] 0. secs (0.u,0.s)
+Chars 4998 - 5002 [Qed.] 0.002 secs (0.002u,0.s)
+Closed under the global context
+Chars 5003 - 5051 [Print~Assumptions~presize_tabl...] 0.029 secs (0.029u,0.s)
+Chars 5052 - 5075 [End~AguaLPresizeTables.] 0. secs (0.u,0.s)
+EXIT AguaLPresizeTables 0; seconds 0.31; peakKiB 177552; minAvailableKiB 5593752
+CHECK AguaLPresizeFrame
+Chars 154 - 216 [From~Stdlib~Require~Import~Lis...] 0.147 secs (0.126u,0.021s)
+Chars 217 - 350 [From~ConLeche~Require~Import~X...] 0.013 secs (0.012u,0.s)
+Chars 351 - 476 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 477 - 496 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 497 - 520 [Set~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 521 - 546 [Module~AguaLPresizeFrame.] 0. secs (0.u,0.s)
+Chars 547 - 933 [Record~HeaderFrame~(allowed~:~...] 0.002 secs (0.002u,0.s)
+Chars 934 - 994 [Lemma~header_frame_refl~allowe...] 0. secs (0.u,0.s)
+Chars 995 - 1001 [Proof.] 0. secs (0.u,0.s)
+Chars 1002 - 1027 [constructor;~reflexivity.] 0. secs (0.u,0.s)
+Chars 1028 - 1032 [Qed.] 0. secs (0.u,0.s)
+Chars 1033 - 1154 [Lemma~header_frame_trans~allow...] 0. secs (0.u,0.s)
+Chars 1155 - 1161 [Proof.] 0. secs (0.u,0.s)
+Chars 1164 - 1197 [intros~First~Second;~constructor.] 0. secs (0.u,0.s)
+Chars 1200 - 1201 [-] 0. secs (0.u,0.s)
+Chars 1202 - 1275 [intro~a;~rewrite~(header_bytes...] 0. secs (0.u,0.s)
+Chars 1278 - 1279 [-] 0. secs (0.u,0.s)
+Chars 1280 - 1357 [intro~g;~rewrite~(header_globa...] 0. secs (0.u,0.s)
+Chars 1360 - 1361 [-] 0. secs (0.u,0.s)
+Chars 1362 - 1435 [intro~a;~rewrite~(header_sizes...] 0. secs (0.u,0.s)
+Chars 1438 - 1439 [-] 0. secs (0.u,0.s)
+Chars 1440 - 1538 [intros~a~Outside;~~rewrite~(he...] 0. secs (0.u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLPresizeFrame.v", line 27, characters 51-58:
+Error:
+In environment
+allowed : list tiered
+m, n, o : mem
+First : HeaderFrame allowed m n
+Second : HeaderFrame allowed n o
+a : tiered
+Outside : ~ In a allowed
+The term "Outside" has type "~ In a allowed"
+while it is expected to have type "tiered".
+
+EXIT AguaLPresizeFrame 1; seconds 0.26; peakKiB 149912; minAvailableKiB 4857120
+CHECK AguaLPresizeFrame
+Chars 154 - 216 [From~Stdlib~Require~Import~Lis...] 0.126 secs (0.107u,0.018s)
+Chars 217 - 350 [From~ConLeche~Require~Import~X...] 0.012 secs (0.01u,0.002s)
+Chars 351 - 476 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 477 - 496 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 497 - 520 [Set~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 521 - 546 [Module~AguaLPresizeFrame.] 0. secs (0.u,0.s)
+Chars 547 - 933 [Record~HeaderFrame~(allowed~:~...] 0.002 secs (0.002u,0.s)
+Chars 934 - 994 [Lemma~header_frame_refl~allowe...] 0. secs (0.u,0.s)
+Chars 995 - 1001 [Proof.] 0. secs (0.u,0.s)
+Chars 1002 - 1027 [constructor;~reflexivity.] 0. secs (0.u,0.s)
+Chars 1028 - 1032 [Qed.] 0. secs (0.u,0.s)
+Chars 1033 - 1154 [Lemma~header_frame_trans~allow...] 0. secs (0.u,0.s)
+Chars 1155 - 1161 [Proof.] 0. secs (0.u,0.s)
+Chars 1164 - 1197 [intros~First~Second;~constructor.] 0. secs (0.u,0.s)
+Chars 1200 - 1201 [-] 0. secs (0.u,0.s)
+Chars 1202 - 1275 [intro~a;~rewrite~(header_bytes...] 0. secs (0.u,0.s)
+Chars 1278 - 1279 [-] 0. secs (0.u,0.s)
+Chars 1280 - 1357 [intro~g;~rewrite~(header_globa...] 0. secs (0.u,0.s)
+Chars 1360 - 1361 [-] 0. secs (0.u,0.s)
+Chars 1362 - 1435 [intro~a;~rewrite~(header_sizes...] 0. secs (0.u,0.s)
+Chars 1438 - 1439 [-] 0. secs (0.u,0.s)
+Chars 1440 - 1542 [intros~a~Outside;~~rewrite~(he...] 0. secs (0.u,0.s)
+Chars 1545 - 1546 [-] 0. secs (0.u,0.s)
+Chars 1547 - 1655 [intros~a~i~Nonzero;~~rewrite~(...] 0. secs (0.u,0.s)
+Chars 1656 - 1660 [Qed.] 0. secs (0.u,0.s)
+Chars 1661 - 1747 [Lemma~getZ_setZ_zero_other~A~(...] 0. secs (0.u,0.s)
+Chars 1748 - 1754 [Proof.] 0. secs (0.u,0.s)
+Chars 1757 - 1800 [intro~Nonzero;~destruct~xs;~[~...] 0. secs (0.u,0.s)
+Chars 1803 - 1899 [cbn[setZ~getZ];~destruct~(Z.eq...] 0.001 secs (0.001u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLPresizeFrame.v", line 33, characters 85-96:
+Error:
+In environment
+A : Type
+a : A
+xs : list A
+v : A
+i : Z
+Nonzero : i <> 0
+Eq : (i =? 0) = false
+Unable to unify "if 0 <? i then getZ xs (i - 1) else None" with
+ "getZ
+    (if 0 =? 0
+     then v :: xs
+     else if 0 <? 0 then a :: setZ xs (0 - 1) v else a :: xs)
+    i".
+
+EXIT AguaLPresizeFrame 1; seconds 0.21; peakKiB 158920; minAvailableKiB 3598000
+CHECK AguaLPresizeFrame
+Chars 154 - 216 [From~Stdlib~Require~Import~Lis...] 0.128 secs (0.112u,0.016s)
+Chars 217 - 350 [From~ConLeche~Require~Import~X...] 0.012 secs (0.011u,0.001s)
+Chars 351 - 476 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 477 - 496 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 497 - 520 [Set~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 521 - 546 [Module~AguaLPresizeFrame.] 0. secs (0.u,0.s)
+Chars 547 - 933 [Record~HeaderFrame~(allowed~:~...] 0.002 secs (0.002u,0.s)
+Chars 934 - 994 [Lemma~header_frame_refl~allowe...] 0. secs (0.u,0.s)
+Chars 995 - 1001 [Proof.] 0. secs (0.u,0.s)
+Chars 1002 - 1027 [constructor;~reflexivity.] 0. secs (0.u,0.s)
+Chars 1028 - 1032 [Qed.] 0. secs (0.u,0.s)
+Chars 1033 - 1154 [Lemma~header_frame_trans~allow...] 0. secs (0.u,0.s)
+Chars 1155 - 1161 [Proof.] 0. secs (0.u,0.s)
+Chars 1164 - 1197 [intros~First~Second;~constructor.] 0. secs (0.u,0.s)
+Chars 1200 - 1201 [-] 0. secs (0.u,0.s)
+Chars 1202 - 1275 [intro~a;~rewrite~(header_bytes...] 0. secs (0.u,0.s)
+Chars 1278 - 1279 [-] 0. secs (0.u,0.s)
+Chars 1280 - 1357 [intro~g;~rewrite~(header_globa...] 0. secs (0.u,0.s)
+Chars 1360 - 1361 [-] 0. secs (0.u,0.s)
+Chars 1362 - 1435 [intro~a;~rewrite~(header_sizes...] 0. secs (0.u,0.s)
+Chars 1438 - 1439 [-] 0. secs (0.u,0.s)
+Chars 1440 - 1542 [intros~a~Outside;~~rewrite~(he...] 0. secs (0.u,0.s)
+Chars 1545 - 1546 [-] 0. secs (0.u,0.s)
+Chars 1547 - 1655 [intros~a~i~Nonzero;~~rewrite~(...] 0. secs (0.u,0.s)
+Chars 1656 - 1660 [Qed.] 0. secs (0.u,0.s)
+Chars 1661 - 1747 [Lemma~getZ_setZ_zero_other~A~(...] 0. secs (0.u,0.s)
+Chars 1748 - 1754 [Proof.] 0. secs (0.u,0.s)
+Chars 1757 - 1800 [intro~Nonzero;~destruct~xs;~[~...] 0. secs (0.u,0.s)
+Chars 1803 - 1842 [change~(getZ~(v~::~xs)~i~=~get...] 0. secs (0.u,0.s)
+Chars 1845 - 1936 [cbn[getZ];~destruct~(Z.eqb~i~0...] 0. secs (0.u,0.s)
+Chars 1937 - 1941 [Qed.] 0. secs (0.u,0.s)
+Chars 1942 - 2054 [Theorem~presize_header_frame~a...] 0. secs (0.u,0.s)
+Chars 2055 - 2061 [Proof.] 0. secs (0.u,0.s)
+Chars 2064 - 2152 [intro~Member;~unfold~presizeMe...] 0. secs (0.u,0.s)
+Chars 2155 - 2167 [constructor.] 0. secs (0.u,0.s)
+Chars 2170 - 2171 [-] 0. secs (0.u,0.s)
+Chars 2172 - 2184 [reflexivity.] 0. secs (0.u,0.s)
+Chars 2187 - 2188 [-] 0. secs (0.u,0.s)
+Chars 2189 - 2201 [reflexivity.] 0. secs (0.u,0.s)
+Chars 2204 - 2205 [-] 0. secs (0.u,0.s)
+Chars 2206 - 2297 [intro~b;~cbn[set64~words];~des...] 0. secs (0.u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLPresizeFrame.v", line 43, characters 70-81:
+Error:
+In environment
+allowed : list tiered
+m : mem
+a : nat
+n : word
+Member : In (tier0 a) allowed
+b : tiered
+Unable to unify "words m b" with "words m (tier0 a)".
+
+EXIT AguaLPresizeFrame 1; seconds 0.20; peakKiB 158228; minAvailableKiB 3425828
+CHECK AguaLPresizeFrame
+Chars 154 - 216 [From~Stdlib~Require~Import~Lis...] 0.133 secs (0.114u,0.019s)
+Chars 217 - 350 [From~ConLeche~Require~Import~X...] 0.012 secs (0.011u,0.001s)
+Chars 351 - 476 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 477 - 496 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 497 - 520 [Set~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 521 - 546 [Module~AguaLPresizeFrame.] 0. secs (0.u,0.s)
+Chars 547 - 933 [Record~HeaderFrame~(allowed~:~...] 0.002 secs (0.002u,0.s)
+Chars 934 - 994 [Lemma~header_frame_refl~allowe...] 0. secs (0.u,0.s)
+Chars 995 - 1001 [Proof.] 0. secs (0.u,0.s)
+Chars 1002 - 1027 [constructor;~reflexivity.] 0. secs (0.u,0.s)
+Chars 1028 - 1032 [Qed.] 0. secs (0.u,0.s)
+Chars 1033 - 1154 [Lemma~header_frame_trans~allow...] 0. secs (0.u,0.s)
+Chars 1155 - 1161 [Proof.] 0. secs (0.u,0.s)
+Chars 1164 - 1197 [intros~First~Second;~constructor.] 0. secs (0.u,0.s)
+Chars 1200 - 1201 [-] 0. secs (0.u,0.s)
+Chars 1202 - 1275 [intro~a;~rewrite~(header_bytes...] 0. secs (0.u,0.s)
+Chars 1278 - 1279 [-] 0. secs (0.u,0.s)
+Chars 1280 - 1357 [intro~g;~rewrite~(header_globa...] 0. secs (0.u,0.s)
+Chars 1360 - 1361 [-] 0. secs (0.u,0.s)
+Chars 1362 - 1435 [intro~a;~rewrite~(header_sizes...] 0. secs (0.u,0.s)
+Chars 1438 - 1439 [-] 0. secs (0.u,0.s)
+Chars 1440 - 1542 [intros~a~Outside;~~rewrite~(he...] 0. secs (0.u,0.s)
+Chars 1545 - 1546 [-] 0. secs (0.u,0.s)
+Chars 1547 - 1655 [intros~a~i~Nonzero;~~rewrite~(...] 0. secs (0.u,0.s)
+Chars 1656 - 1660 [Qed.] 0. secs (0.u,0.s)
+Chars 1661 - 1747 [Lemma~getZ_setZ_zero_other~A~(...] 0. secs (0.u,0.s)
+Chars 1748 - 1754 [Proof.] 0. secs (0.u,0.s)
+Chars 1757 - 1800 [intro~Nonzero;~destruct~xs;~[~...] 0. secs (0.u,0.s)
+Chars 1803 - 1842 [change~(getZ~(v~::~xs)~i~=~get...] 0. secs (0.u,0.s)
+Chars 1845 - 1936 [cbn[getZ];~destruct~(Z.eqb~i~0...] 0. secs (0.u,0.s)
+Chars 1937 - 1941 [Qed.] 0. secs (0.u,0.s)
+Chars 1942 - 2054 [Theorem~presize_header_frame~a...] 0. secs (0.u,0.s)
+Chars 2055 - 2061 [Proof.] 0. secs (0.u,0.s)
+Chars 2064 - 2152 [intro~Member;~unfold~presizeMe...] 0. secs (0.u,0.s)
+Chars 2155 - 2167 [constructor.] 0. secs (0.u,0.s)
+Chars 2170 - 2171 [-] 0. secs (0.u,0.s)
+Chars 2172 - 2184 [reflexivity.] 0. secs (0.u,0.s)
+Chars 2187 - 2188 [-] 0. secs (0.u,0.s)
+Chars 2189 - 2201 [reflexivity.] 0. secs (0.u,0.s)
+Chars 2204 - 2205 [-] 0. secs (0.u,0.s)
+Chars 2206 - 2287 [intro~b;~cbn[set64~words];~des...] 0. secs (0.u,0.s)
+Chars 2292 - 2342 [apply~tierEq_eq~in~Eq;~subst~b...] 0. secs (0.u,0.s)
+Chars 2345 - 2346 [-] 0. secs (0.u,0.s)
+Chars 2347 - 2448 [intros~b~Outside;~~apply~~~(@w...] 0. secs (0.u,0.s)
+Chars 2453 - 2486 [intro~Eq;~subst~b;~contradiction.] 0. secs (0.u,0.s)
+Chars 2489 - 2490 [-] 0. secs (0.u,0.s)
+Chars 2491 - 2583 [intros~b~i~Nonzero;~cbn[set64~...] 0. secs (0.u,0.s)
+Chars 2588 - 2619 [apply~tierEq_eq~in~Eq;~subst~b.] 0. secs (0.u,0.s)
+Chars 2624 - 2690 [rewrite~presize_zero_unsigned;...] 0. secs (0.u,0.s)
+Chars 2691 - 2695 [Qed.] 0. secs (0.u,0.s)
+Chars 2696 - 2841 [Theorem~presize_tables_header_...] 0. secs (0.u,0.s)
+Chars 2842 - 2848 [Proof.] 0. secs (0.u,0.s)
+Chars 2851 - 2875 [unfold~presizeTablesMem.] 0. secs (0.u,0.s)
+Chars 2878 - 2948 [eapply~header_frame_trans;~[~a...] 0. secs (0.u,0.s)
+RESOURCE_STOP 208656 6168688
+EXIT AguaLPresizeFrame -9; seconds 30.09; peakKiB 208656; minAvailableKiB 3081088
+CHECK AguaLPresizeFrame
+Chars 154 - 216 [From~Stdlib~Require~Import~Lis...] 0.132 secs (0.106u,0.025s)
+Chars 217 - 350 [From~ConLeche~Require~Import~X...] 0.012 secs (0.009u,0.003s)
+Chars 351 - 476 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 477 - 496 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 497 - 520 [Set~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 521 - 546 [Module~AguaLPresizeFrame.] 0. secs (0.u,0.s)
+Chars 547 - 933 [Record~HeaderFrame~(allowed~:~...] 0.002 secs (0.002u,0.s)
+Chars 934 - 994 [Lemma~header_frame_refl~allowe...] 0. secs (0.u,0.s)
+Chars 995 - 1001 [Proof.] 0. secs (0.u,0.s)
+Chars 1002 - 1027 [constructor;~reflexivity.] 0. secs (0.u,0.s)
+Chars 1028 - 1032 [Qed.] 0. secs (0.u,0.s)
+Chars 1033 - 1154 [Lemma~header_frame_trans~allow...] 0. secs (0.u,0.s)
+Chars 1155 - 1161 [Proof.] 0. secs (0.u,0.s)
+Chars 1164 - 1197 [intros~First~Second;~constructor.] 0. secs (0.u,0.s)
+Chars 1200 - 1201 [-] 0. secs (0.u,0.s)
+Chars 1202 - 1275 [intro~a;~rewrite~(header_bytes...] 0. secs (0.u,0.s)
+Chars 1278 - 1279 [-] 0. secs (0.u,0.s)
+Chars 1280 - 1357 [intro~g;~rewrite~(header_globa...] 0. secs (0.u,0.s)
+Chars 1360 - 1361 [-] 0. secs (0.u,0.s)
+Chars 1362 - 1435 [intro~a;~rewrite~(header_sizes...] 0. secs (0.u,0.s)
+Chars 1438 - 1439 [-] 0. secs (0.u,0.s)
+Chars 1440 - 1542 [intros~a~Outside;~~rewrite~(he...] 0. secs (0.u,0.s)
+Chars 1545 - 1546 [-] 0. secs (0.u,0.s)
+Chars 1547 - 1655 [intros~a~i~Nonzero;~~rewrite~(...] 0. secs (0.u,0.s)
+Chars 1656 - 1660 [Qed.] 0. secs (0.u,0.s)
+Chars 1661 - 1747 [Lemma~getZ_setZ_zero_other~A~(...] 0. secs (0.u,0.s)
+Chars 1748 - 1754 [Proof.] 0. secs (0.u,0.s)
+Chars 1757 - 1800 [intro~Nonzero;~destruct~xs;~[~...] 0. secs (0.u,0.s)
+Chars 1803 - 1842 [change~(getZ~(v~::~xs)~i~=~get...] 0. secs (0.u,0.s)
+Chars 1845 - 1936 [cbn[getZ];~destruct~(Z.eqb~i~0...] 0. secs (0.u,0.s)
+Chars 1937 - 1941 [Qed.] 0. secs (0.u,0.s)
+Chars 1942 - 2054 [Theorem~presize_header_frame~a...] 0. secs (0.u,0.s)
+Chars 2055 - 2061 [Proof.] 0. secs (0.u,0.s)
+Chars 2064 - 2152 [intro~Member;~unfold~presizeMe...] 0. secs (0.u,0.s)
+Chars 2155 - 2167 [constructor.] 0. secs (0.u,0.s)
+Chars 2170 - 2171 [-] 0. secs (0.u,0.s)
+Chars 2172 - 2184 [reflexivity.] 0. secs (0.u,0.s)
+Chars 2187 - 2188 [-] 0. secs (0.u,0.s)
+Chars 2189 - 2201 [reflexivity.] 0. secs (0.u,0.s)
+Chars 2204 - 2205 [-] 0. secs (0.u,0.s)
+Chars 2206 - 2287 [intro~b;~cbn[set64~words];~des...] 0. secs (0.u,0.s)
+Chars 2292 - 2342 [apply~tierEq_eq~in~Eq;~subst~b...] 0. secs (0.u,0.s)
+Chars 2345 - 2346 [-] 0. secs (0.u,0.s)
+Chars 2347 - 2448 [intros~b~Outside;~~apply~~~(@w...] 0. secs (0.u,0.s)
+Chars 2453 - 2486 [intro~Eq;~subst~b;~contradiction.] 0. secs (0.u,0.s)
+Chars 2489 - 2490 [-] 0. secs (0.u,0.s)
+Chars 2491 - 2583 [intros~b~i~Nonzero;~cbn[set64~...] 0. secs (0.u,0.s)
+Chars 2588 - 2619 [apply~tierEq_eq~in~Eq;~subst~b.] 0. secs (0.u,0.s)
+Chars 2624 - 2690 [rewrite~presize_zero_unsigned;...] 0. secs (0.u,0.s)
+Chars 2691 - 2695 [Qed.] 0. secs (0.u,0.s)
+Chars 2696 - 2841 [Theorem~presize_tables_header_...] 0. secs (0.u,0.s)
+Chars 2842 - 2848 [Proof.] 0. secs (0.u,0.s)
+Chars 2851 - 2875 [unfold~presizeTablesMem.] 0. secs (0.u,0.s)
+Chars 2878 - 2957 [eapply~header_frame_trans~with...] 0. secs (0.u,0.s)
+Chars 2960 - 2961 [-] 0. secs (0.u,0.s)
+Chars 2962 - 3008 [apply~presize_header_frame;~le...] 0. secs (0.u,0.s)
+Chars 3011 - 3012 [-] 0. secs (0.u,0.s)
+Chars 3013 - 3141 [eapply~header_frame_trans~with...] 0. secs (0.u,0.s)
+Chars 3146 - 3147 [+] 0. secs (0.u,0.s)
+Chars 3148 - 3201 [apply~presize_header_frame;~ri...] 0. secs (0.u,0.s)
+Chars 3206 - 3207 [+] 0. secs (0.u,0.s)
+Chars 3208 - 3268 [apply~presize_header_frame;~ri...] 0. secs (0.u,0.s)
+Chars 3269 - 3273 [Qed.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 3274 - 3320 [Print~Assumptions~presize_tabl...] 0.004 secs (0.004u,0.s)
+Chars 3321 - 3343 [End~AguaLPresizeFrame.] 0. secs (0.u,0.s)
+EXIT AguaLPresizeFrame 0; seconds 0.26; peakKiB 156308; minAvailableKiB 6256264
+CHECK AguaLPresizeWords
+Chars 82 - 158 [From~Stdlib~Require~Import~Lis...] 0.132 secs (0.107u,0.025s)
+Chars 159 - 254 [From~ConLeche~Require~Import~X...] 0.011 secs (0.009u,0.001s)
+Chars 255 - 342 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 343 - 362 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 363 - 388 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 389 - 414 [Module~AguaLPresizeWords.] 0. secs (0.u,0.s)
+Chars 416 - 499 [Lemma~presize_mask~n~:~~~evalC...] 0. secs (0.u,0.s)
+Chars 500 - 506 [Proof.] 0. secs (0.u,0.s)
+Chars 509 - 586 [unfold~evalCmp,~evalBin,~eqb;~...] 0.001 secs (0.001u,0.s)
+Chars 589 - 645 [intro~Mask;~apply~Z.eqb_eq~in~...] 0. secs (0.u,0.s)
+Chars 648 - 717 [change~7~with~(Z.ones~3)~in~Ma...] 0.001 secs (0.001u,0.s)
+Chars 720 - 748 [change~(2~^~3)~with~8~in~Mask.] 0. secs (0.u,0.s)
+Chars 751 - 794 [rewrite~Z.mod_small~in~Mask;~[...] 0. secs (0.u,0.s)
+Chars 797 - 870 [pose~proof~(Z.mod_pos_bound~(U...] 0.001 secs (0.001u,0.s)
+Chars 871 - 875 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 876 - 984 [Lemma~presize_twice~n~:~~~U~n~...] 0. secs (0.u,0.s)
+Chars 985 - 991 [Proof.] 0. secs (0.u,0.s)
+Chars 994 - 1039 [intro~Bound;~pose~proof~(U_ran...] 0. secs (0.u,0.s)
+Chars 1042 - 1077 [assert~(Mul~:~U~(mul~n~(W~2))~...] 0. secs (0.u,0.s)
+Chars 1080 - 1081 [{] 0. secs (0.u,0.s)
+Chars 1082 - 1128 [rewrite~mul_unsigned;~change~(...] 0. secs (0.u,0.s)
+Chars 1133 - 1181 [apply~Z.mod_small;~unfold~word...] 0.002 secs (0.001u,0.s)
+Chars 1182 - 1183 [}] 0. secs (0.u,0.s)
+Chars 1186 - 1231 [change~(U~(add~(mul~n~(W~2))~(...] 0. secs (0.u,0.s)
+Chars 1234 - 1284 [rewrite~add_unsigned,~Mul;~cha...] 0. secs (0.u,0.s)
+Chars 1287 - 1346 [rewrite~Z.mod_small~by~(unfold...] 0.001 secs (0.001u,0.s)
+Chars 1347 - 1351 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1352 - 1585 [Theorem~presize_gate_layout~m~...] 0. secs (0.u,0.s)
+Chars 1586 - 1592 [Proof.] 0. secs (0.u,0.s)
+Chars 1595 - 1671 [intros~Fit~Gate;~unfold~presiz...] 0.007 secs (0.007u,0.s)
+Chars 1674 - 1716 [destruct~Gate~as~[Mask~[Low~[H...] 0. secs (0.u,0.s)
+Chars 1719 - 1763 [pose~proof~(presize_mask~n~Mas...] 0. secs (0.u,0.s)
+Chars 1766 - 1868 [cbn[evalCmp]~in~Low,~High,~Roo...] 0. secs (0.u,0.s)
+Chars 1871 - 1902 [change~(U~(W~8))~with~8~in~Low.] 0. secs (0.u,0.s)
+Chars 1905 - 1973 [change~(U~(W~11529215046068469...] 0.004 secs (0.004u,0.s)
+Chars 1976 - 2020 [rewrite~presize_twice~in~Room~...] 0. secs (0.u,0.s)
+Chars 2023 - 2091 [rewrite~observed_length_fit~in...] 0.002 secs (0.002u,0.s)
+RESOURCE_STOP 212532 5039756
+EXIT AguaLPresizeWords -9; seconds 30.08; peakKiB 212532; minAvailableKiB 4886492
+CHECK AguaLPresizeWords
+Chars 82 - 158 [From~Stdlib~Require~Import~Lis...] 0.136 secs (0.12u,0.015s)
+Chars 159 - 254 [From~ConLeche~Require~Import~X...] 0.012 secs (0.009u,0.003s)
+Chars 255 - 342 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 343 - 362 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 363 - 388 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 389 - 414 [Module~AguaLPresizeWords.] 0. secs (0.u,0.s)
+Chars 416 - 499 [Lemma~presize_mask~n~:~~~evalC...] 0. secs (0.u,0.s)
+Chars 500 - 506 [Proof.] 0. secs (0.u,0.s)
+Chars 509 - 586 [unfold~evalCmp,~evalBin,~eqb;~...] 0.001 secs (0.001u,0.s)
+Chars 589 - 645 [intro~Mask;~apply~Z.eqb_eq~in~...] 0. secs (0.u,0.s)
+Chars 648 - 717 [change~7~with~(Z.ones~3)~in~Ma...] 0.001 secs (0.001u,0.s)
+Chars 720 - 748 [change~(2~^~3)~with~8~in~Mask.] 0. secs (0.u,0.s)
+Chars 751 - 794 [rewrite~Z.mod_small~in~Mask;~[...] 0. secs (0.u,0.s)
+Chars 797 - 870 [pose~proof~(Z.mod_pos_bound~(U...] 0. secs (0.u,0.s)
+Chars 871 - 875 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 876 - 984 [Lemma~presize_twice~n~:~~~U~n~...] 0. secs (0.u,0.s)
+Chars 985 - 991 [Proof.] 0. secs (0.u,0.s)
+Chars 994 - 1039 [intro~Bound;~pose~proof~(U_ran...] 0. secs (0.u,0.s)
+Chars 1042 - 1077 [assert~(Mul~:~U~(mul~n~(W~2))~...] 0. secs (0.u,0.s)
+Chars 1080 - 1081 [{] 0. secs (0.u,0.s)
+Chars 1082 - 1128 [rewrite~mul_unsigned;~change~(...] 0. secs (0.u,0.s)
+Chars 1133 - 1181 [apply~Z.mod_small;~unfold~word...] 0.002 secs (0.u,0.s)
+Chars 1182 - 1183 [}] 0. secs (0.u,0.s)
+Chars 1186 - 1231 [change~(U~(add~(mul~n~(W~2))~(...] 0. secs (0.u,0.s)
+Chars 1234 - 1284 [rewrite~add_unsigned,~Mul;~cha...] 0. secs (0.u,0.s)
+Chars 1287 - 1346 [rewrite~Z.mod_small~by~(unfold...] 0.001 secs (0.001u,0.s)
+Chars 1347 - 1351 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1352 - 1393 [Lemma~presize_eight_unsigned~:...] 0. secs (0.u,0.s)
+Chars 1394 - 1400 [Proof.] 0. secs (0.u,0.s)
+Chars 1401 - 1413 [reflexivity.] 0. secs (0.u,0.s)
+Chars 1414 - 1418 [Qed.] 0. secs (0.u,0.s)
+Chars 1419 - 1496 [Lemma~presize_limit_unsigned~:...] 0. secs (0.u,0.s)
+Chars 1497 - 1503 [Proof.] 0. secs (0.u,0.s)
+Chars 1504 - 1516 [reflexivity.] 0.003 secs (0.003u,0.s)
+Chars 1517 - 1521 [Qed.] 0.003 secs (0.003u,0.s)
+Chars 1522 - 1553 [#[local]~Opaque~U~W~evalBin~le...] 0. secs (0.u,0.s)
+Chars 1554 - 1787 [Theorem~presize_gate_layout~m~...] 0. secs (0.u,0.s)
+Chars 1788 - 1794 [Proof.] 0. secs (0.u,0.s)
+Chars 1797 - 1873 [intros~Fit~Gate;~unfold~presiz...] 0.006 secs (0.006u,0.s)
+Chars 1876 - 1918 [destruct~Gate~as~[Mask~[Low~[H...] 0. secs (0.u,0.s)
+Chars 1921 - 1965 [pose~proof~(presize_mask~n~Mas...] 0. secs (0.u,0.s)
+Chars 1968 - 2070 [cbn[evalCmp]~in~Low,~High,~Roo...] 0. secs (0.u,0.s)
+Chars 2073 - 2111 [rewrite~presize_eight_unsigned...] 0. secs (0.u,0.s)
+Chars 2114 - 2153 [rewrite~presize_limit_unsigned...] 0. secs (0.u,0.s)
+Chars 2156 - 2200 [rewrite~presize_twice~in~Room~...] 0. secs (0.u,0.s)
+Chars 2203 - 2271 [rewrite~observed_length_fit~in...] 0.002 secs (0.001u,0.s)
+Chars 2272 - 2276 [Qed.] 0.003 secs (0.003u,0.s)
+Chars 2277 - 2376 [Lemma~presize_count~n~:~~~8~<=...] 0. secs (0.u,0.s)
+Chars 2377 - 2383 [Proof.] 0. secs (0.u,0.s)
+Chars 2386 - 2421 [intros~Low~High;~apply~U_injec...] 0. secs (0.u,0.s)
+Chars 2424 - 2439 [unfold~evalBin.] 0. secs (0.u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLPresizeWords.v", line 53, characters 2-16:
+Error: evalBin is opaque.
+
+EXIT AguaLPresizeWords 1; seconds 0.26; peakKiB 174424; minAvailableKiB 4869584
+CHECK AguaLPresizeWords
+Chars 82 - 158 [From~Stdlib~Require~Import~Lis...] 0.129 secs (0.111u,0.017s)
+Chars 159 - 254 [From~ConLeche~Require~Import~X...] 0.012 secs (0.011u,0.001s)
+Chars 255 - 342 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 343 - 362 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 363 - 388 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 389 - 414 [Module~AguaLPresizeWords.] 0. secs (0.u,0.s)
+Chars 416 - 499 [Lemma~presize_mask~n~:~~~evalC...] 0. secs (0.u,0.s)
+Chars 500 - 506 [Proof.] 0. secs (0.u,0.s)
+Chars 509 - 586 [unfold~evalCmp,~evalBin,~eqb;~...] 0.001 secs (0.001u,0.s)
+Chars 589 - 645 [intro~Mask;~apply~Z.eqb_eq~in~...] 0. secs (0.u,0.s)
+Chars 648 - 717 [change~7~with~(Z.ones~3)~in~Ma...] 0.001 secs (0.001u,0.s)
+Chars 720 - 748 [change~(2~^~3)~with~8~in~Mask.] 0. secs (0.u,0.s)
+Chars 751 - 794 [rewrite~Z.mod_small~in~Mask;~[...] 0. secs (0.u,0.s)
+Chars 797 - 870 [pose~proof~(Z.mod_pos_bound~(U...] 0.001 secs (0.001u,0.s)
+Chars 871 - 875 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 876 - 984 [Lemma~presize_twice~n~:~~~U~n~...] 0. secs (0.u,0.s)
+Chars 985 - 991 [Proof.] 0. secs (0.u,0.s)
+Chars 994 - 1039 [intro~Bound;~pose~proof~(U_ran...] 0. secs (0.u,0.s)
+Chars 1042 - 1077 [assert~(Mul~:~U~(mul~n~(W~2))~...] 0. secs (0.u,0.s)
+Chars 1080 - 1081 [{] 0. secs (0.u,0.s)
+Chars 1082 - 1128 [rewrite~mul_unsigned;~change~(...] 0. secs (0.u,0.s)
+Chars 1133 - 1181 [apply~Z.mod_small;~unfold~word...] 0.002 secs (0.001u,0.s)
+Chars 1182 - 1183 [}] 0. secs (0.u,0.s)
+Chars 1186 - 1231 [change~(U~(add~(mul~n~(W~2))~(...] 0. secs (0.u,0.s)
+Chars 1234 - 1284 [rewrite~add_unsigned,~Mul;~cha...] 0. secs (0.u,0.s)
+Chars 1287 - 1346 [rewrite~Z.mod_small~by~(unfold...] 0.001 secs (0.001u,0.s)
+Chars 1347 - 1351 [Qed.] 0.001 secs (0.u,0.s)
+Chars 1352 - 1393 [Lemma~presize_eight_unsigned~:...] 0. secs (0.u,0.s)
+Chars 1394 - 1400 [Proof.] 0. secs (0.u,0.s)
+Chars 1401 - 1413 [reflexivity.] 0. secs (0.u,0.s)
+Chars 1414 - 1418 [Qed.] 0. secs (0.u,0.s)
+Chars 1419 - 1496 [Lemma~presize_limit_unsigned~:...] 0. secs (0.u,0.s)
+Chars 1497 - 1503 [Proof.] 0. secs (0.u,0.s)
+Chars 1504 - 1516 [reflexivity.] 0.003 secs (0.002u,0.s)
+Chars 1517 - 1521 [Qed.] 0.003 secs (0.003u,0.s)
+Chars 1522 - 1553 [#[local]~Opaque~U~W~evalBin~le...] 0. secs (0.u,0.s)
+Chars 1554 - 1787 [Theorem~presize_gate_layout~m~...] 0. secs (0.u,0.s)
+Chars 1788 - 1794 [Proof.] 0. secs (0.u,0.s)
+Chars 1797 - 1873 [intros~Fit~Gate;~unfold~presiz...] 0.007 secs (0.006u,0.s)
+Chars 1876 - 1918 [destruct~Gate~as~[Mask~[Low~[H...] 0. secs (0.u,0.s)
+Chars 1921 - 1965 [pose~proof~(presize_mask~n~Mas...] 0. secs (0.u,0.s)
+Chars 1968 - 2070 [cbn[evalCmp]~in~Low,~High,~Roo...] 0. secs (0.u,0.s)
+Chars 2073 - 2111 [rewrite~presize_eight_unsigned...] 0. secs (0.u,0.s)
+Chars 2114 - 2153 [rewrite~presize_limit_unsigned...] 0. secs (0.u,0.s)
+Chars 2156 - 2200 [rewrite~presize_twice~in~Room~...] 0. secs (0.u,0.s)
+Chars 2203 - 2271 [rewrite~observed_length_fit~in...] 0.002 secs (0.001u,0.s)
+Chars 2272 - 2276 [Qed.] 0.003 secs (0.003u,0.s)
+Chars 2277 - 2303 [#[local]~Transparent~evalBin.] 0. secs (0.u,0.s)
+Chars 2304 - 2403 [Lemma~presize_count~n~:~~~8~<=...] 0. secs (0.u,0.s)
+Chars 2404 - 2410 [Proof.] 0. secs (0.u,0.s)
+Chars 2413 - 2448 [intros~Low~High;~apply~U_injec...] 0. secs (0.u,0.s)
+Chars 2451 - 2466 [unfold~evalBin.] 0. secs (0.u,0.s)
+Chars 2469 - 2526 [rewrite~add_unsigned,~sub_unsi...] 0. secs (0.u,0.s)
+Chars 2529 - 2578 [rewrite~Z.mod_small~by~(unfold...] 0. secs (0.u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLPresizeWords.v", line 56, characters 46-49:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT AguaLPresizeWords 1; seconds 0.26; peakKiB 175224; minAvailableKiB 4307436
+CHECK AguaLPresizeWords
+Chars 82 - 158 [From~Stdlib~Require~Import~Lis...] 0.131 secs (0.102u,0.029s)
+Chars 159 - 254 [From~ConLeche~Require~Import~X...] 0.012 secs (0.011u,0.s)
+Chars 255 - 342 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 343 - 362 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 363 - 388 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 389 - 414 [Module~AguaLPresizeWords.] 0. secs (0.u,0.s)
+Chars 416 - 499 [Lemma~presize_mask~n~:~~~evalC...] 0. secs (0.u,0.s)
+Chars 500 - 506 [Proof.] 0. secs (0.u,0.s)
+Chars 509 - 586 [unfold~evalCmp,~evalBin,~eqb;~...] 0.001 secs (0.001u,0.s)
+Chars 589 - 645 [intro~Mask;~apply~Z.eqb_eq~in~...] 0. secs (0.u,0.s)
+Chars 648 - 717 [change~7~with~(Z.ones~3)~in~Ma...] 0.001 secs (0.001u,0.s)
+Chars 720 - 748 [change~(2~^~3)~with~8~in~Mask.] 0. secs (0.u,0.s)
+Chars 751 - 794 [rewrite~Z.mod_small~in~Mask;~[...] 0. secs (0.u,0.s)
+Chars 797 - 870 [pose~proof~(Z.mod_pos_bound~(U...] 0.001 secs (0.001u,0.s)
+Chars 871 - 875 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 876 - 984 [Lemma~presize_twice~n~:~~~U~n~...] 0. secs (0.u,0.s)
+Chars 985 - 991 [Proof.] 0. secs (0.u,0.s)
+Chars 994 - 1039 [intro~Bound;~pose~proof~(U_ran...] 0. secs (0.u,0.s)
+Chars 1042 - 1077 [assert~(Mul~:~U~(mul~n~(W~2))~...] 0. secs (0.u,0.s)
+Chars 1080 - 1081 [{] 0. secs (0.u,0.s)
+Chars 1082 - 1128 [rewrite~mul_unsigned;~change~(...] 0. secs (0.u,0.s)
+Chars 1133 - 1181 [apply~Z.mod_small;~unfold~word...] 0.002 secs (0.001u,0.s)
+Chars 1182 - 1183 [}] 0. secs (0.u,0.s)
+Chars 1186 - 1231 [change~(U~(add~(mul~n~(W~2))~(...] 0. secs (0.u,0.s)
+Chars 1234 - 1284 [rewrite~add_unsigned,~Mul;~cha...] 0. secs (0.u,0.s)
+Chars 1287 - 1346 [rewrite~Z.mod_small~by~(unfold...] 0.001 secs (0.001u,0.s)
+Chars 1347 - 1351 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1352 - 1393 [Lemma~presize_eight_unsigned~:...] 0. secs (0.u,0.s)
+Chars 1394 - 1400 [Proof.] 0. secs (0.u,0.s)
+Chars 1401 - 1413 [reflexivity.] 0. secs (0.u,0.s)
+Chars 1414 - 1418 [Qed.] 0. secs (0.u,0.s)
+Chars 1419 - 1496 [Lemma~presize_limit_unsigned~:...] 0. secs (0.u,0.s)
+Chars 1497 - 1503 [Proof.] 0. secs (0.u,0.s)
+Chars 1504 - 1516 [reflexivity.] 0.003 secs (0.002u,0.s)
+Chars 1517 - 1521 [Qed.] 0.003 secs (0.003u,0.s)
+Chars 1522 - 1553 [#[local]~Opaque~U~W~evalBin~le...] 0. secs (0.u,0.s)
+Chars 1554 - 1787 [Theorem~presize_gate_layout~m~...] 0. secs (0.u,0.s)
+Chars 1788 - 1794 [Proof.] 0. secs (0.u,0.s)
+Chars 1797 - 1873 [intros~Fit~Gate;~unfold~presiz...] 0.006 secs (0.006u,0.s)
+Chars 1876 - 1918 [destruct~Gate~as~[Mask~[Low~[H...] 0. secs (0.u,0.s)
+Chars 1921 - 1965 [pose~proof~(presize_mask~n~Mas...] 0. secs (0.u,0.s)
+Chars 1968 - 2070 [cbn[evalCmp]~in~Low,~High,~Roo...] 0. secs (0.u,0.s)
+Chars 2073 - 2111 [rewrite~presize_eight_unsigned...] 0. secs (0.u,0.s)
+Chars 2114 - 2153 [rewrite~presize_limit_unsigned...] 0. secs (0.u,0.s)
+Chars 2156 - 2200 [rewrite~presize_twice~in~Room~...] 0. secs (0.u,0.s)
+Chars 2203 - 2271 [rewrite~observed_length_fit~in...] 0.001 secs (0.001u,0.s)
+Chars 2272 - 2276 [Qed.] 0.003 secs (0.003u,0.s)
+Chars 2277 - 2303 [#[local]~Transparent~evalBin.] 0. secs (0.u,0.s)
+Chars 2304 - 2403 [Lemma~presize_count~n~:~~~8~<=...] 0. secs (0.u,0.s)
+Chars 2404 - 2410 [Proof.] 0. secs (0.u,0.s)
+Chars 2413 - 2448 [intros~Low~High;~apply~U_injec...] 0. secs (0.u,0.s)
+Chars 2451 - 2466 [unfold~evalBin.] 0. secs (0.u,0.s)
+Chars 2469 - 2526 [rewrite~add_unsigned,~sub_unsi...] 0. secs (0.u,0.s)
+Chars 2529 - 2600 [rewrite~(Z.mod_small~(U~n~-~8)...] 0. secs (0.u,0.s)
+Chars 2603 - 2680 [rewrite~Z.sub_add,~Z.mod_small...] 0. secs (0.u,0.s)
+Chars 2681 - 2685 [Qed.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 2686 - 2724 [Print~Assumptions~presize_gate...] 0.249 secs (0.244u,0.003s)
+Chars 2725 - 2747 [End~AguaLPresizeWords.] 0. secs (0.u,0.s)
+EXIT AguaLPresizeWords 0; seconds 0.48; peakKiB 201868; minAvailableKiB 5780800
+CHECK AguaLPresizeLayout
+Chars 151 - 227 [From~Stdlib~Require~Import~Lis...] 0.131 secs (0.098u,0.033s)
+Chars 228 - 354 [From~ConLeche~Require~Import~X...] 0.016 secs (0.014u,0.001s)
+Chars 355 - 473 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 474 - 493 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 494 - 519 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 520 - 546 [Module~AguaLPresizeLayout.] 0. secs (0.u,0.s)
+Chars 547 - 624 [Definition~consSlotCount~m~a~:...] 0.001 secs (0.001u,0.s)
+Chars 625 - 795 [Definition~ConsHeaderLayout~m~...] 0.001 secs (0.001u,0.s)
+Chars 797 - 909 [Lemma~getD_zero_store~m~a~v~:~...] 0. secs (0.u,0.s)
+Chars 910 - 916 [Proof.] 0. secs (0.u,0.s)
+Chars 919 - 996 [intro~Nonempty;~cbn[set64~word...] 0. secs (0.u,0.s)
+Chars 999 - 1056 [destruct~(words~m~a);~[~cbn~in...] 0.001 secs (0.001u,0.s)
+Chars 1057 - 1061 [Qed.] 0. secs (0.u,0.s)
+Chars 1062 - 1154 [Lemma~count_zero_header~m~a~:~...] 0. secs (0.u,0.s)
+Chars 1155 - 1161 [Proof.] 0. secs (0.u,0.s)
+Chars 1162 - 1222 [intro~Zero;~unfold~consSlotCou...] 0. secs (0.u,0.s)
+Chars 1223 - 1227 [Qed.] 0. secs (0.u,0.s)
+Chars 1228 - 1259 [#[local]~Opaque~W~U~evalBin~le...] 0. secs (0.u,0.s)
+Chars 1260 - 1493 [Theorem~presize_layout~m~a~n~:...] 0. secs (0.u,0.s)
+Chars 1494 - 1500 [Proof.] 0. secs (0.u,0.s)
+Chars 1503 - 1580 [intros~Zero~Min~Max;~unfold~pr...] 0. secs (0.u,0.s)
+Chars 1583 - 1584 [-] 0. secs (0.u,0.s)
+Chars 1585 - 1622 [assert~(Gate~:~presizeGate~m~a...] 0. secs (0.u,0.s)
+Chars 1627 - 1628 [{] 0. secs (0.u,0.s)
+Chars 1629 - 1706 [unfold~presizeOK~in~Ready;~app...] 0. secs (0.u,0.s)
+Chars 1707 - 1708 [}] 0. secs (0.u,0.s)
+Chars 1713 - 1823 [destruct~(presize_gate_layout~...] 0. secs (0.001u,0.s)
+Chars 1828 - 1866 [unfold~ConsHeaderLayout,~consS...] 0. secs (0.u,0.s)
+Chars 1871 - 1939 [rewrite~getD_zero_store~by~lia...] 0.001 secs (0.001u,0.s)
+Chars 1944 - 1989 [rewrite~size_set64;~repeat~spl...] 0. secs (0.u,0.s)
+Chars 1992 - 1993 [-] 0. secs (0.u,0.s)
+Chars 1994 - 2059 [unfold~ConsHeaderLayout;~rewri...] 0. secs (0.u,0.s)
+Chars 2064 - 2131 [rewrite~presize_eight_unsigned...] 0.001 secs (0.001u,0.s)
+Chars 2132 - 2136 [Qed.] 0.002 secs (0.002u,0.s)
+Closed under the global context
+Chars 2137 - 2170 [Print~Assumptions~presize_layout.] 0.247 secs (0.242u,0.004s)
+Chars 2171 - 2194 [End~AguaLPresizeLayout.] 0. secs (0.u,0.s)
+EXIT AguaLPresizeLayout 0; seconds 0.52; peakKiB 207304; minAvailableKiB 5725048
+CHECK AguaLPresizeEmpty
+Chars 157 - 248 [From~Stdlib~Require~Import~Lis...] 0.132 secs (0.11u,0.022s)
+Chars 249 - 400 [From~ConLeche~Require~Import~X...] 0.017 secs (0.013u,0.003s)
+Chars 401 - 544 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 545 - 564 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 565 - 590 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 591 - 616 [Module~AguaLPresizeEmpty.] 0. secs (0.u,0.s)
+Chars 617 - 731 [Definition~EmptyConsMemory~m~a...] 0.001 secs (0.001u,0.s)
+Chars 732 - 819 [Lemma~presize_words_other~m~a~...] 0. secs (0.u,0.s)
+Chars 820 - 826 [Proof.] 0. secs (0.u,0.s)
+Chars 829 - 950 [intro~Other;~~apply~~~(@header...] 0. secs (0.u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLPresizeEmpty.v", line 16, characters 26-27:
+Error:
+In environment
+m : mem
+a : nat
+n : word
+b : tiered
+Other : b <> tier0 a
+The term "m" has type "mem" while it is expected to have type "list tiered".
+
+EXIT AguaLPresizeEmpty 1; seconds 0.21; peakKiB 160232; minAvailableKiB 6233520
+CHECK AguaLPresizeEmpty
+Chars 157 - 248 [From~Stdlib~Require~Import~Lis...] 0.151 secs (0.13u,0.021s)
+Chars 249 - 400 [From~ConLeche~Require~Import~X...] 0.018 secs (0.015u,0.002s)
+Chars 401 - 544 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 545 - 564 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 565 - 590 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 591 - 616 [Module~AguaLPresizeEmpty.] 0. secs (0.u,0.s)
+Chars 617 - 731 [Definition~EmptyConsMemory~m~a...] 0.001 secs (0.001u,0.s)
+Chars 732 - 819 [Lemma~presize_words_other~m~a~...] 0. secs (0.u,0.s)
+Chars 820 - 826 [Proof.] 0. secs (0.u,0.s)
+Chars 829 - 961 [intro~Other;~~apply~~~(@header...] 0. secs (0.u,0.s)
+Chars 964 - 1035 [simpl;~intros~[Eq|~No];~[~appl...] 0. secs (0.u,0.s)
+Chars 1036 - 1040 [Qed.] 0. secs (0.u,0.s)
+Chars 1041 - 1141 [Lemma~presize_words_size~m~a~n...] 0. secs (0.u,0.s)
+Chars 1142 - 1148 [Proof.] 0. secs (0.u,0.s)
+Chars 1149 - 1264 [exact~~~(@header_sizes~[tier0~...] 0. secs (0.u,0.s)
+Chars 1265 - 1269 [Qed.] 0. secs (0.u,0.s)
+Chars 1270 - 1293 [#[local]~Opaque~U~W~len64.] 0. secs (0.u,0.s)
+Chars 1294 - 1457 [Lemma~presize_layout_preserved...] 0. secs (0.u,0.s)
+Chars 1458 - 1464 [Proof.] 0. secs (0.u,0.s)
+Chars 1467 - 1559 [intros~Layout~Fit;~unfold~pres...] 0. secs (0.u,0.s)
+Chars 1562 - 1599 [assert~(Gate~:~presizeGate~m~a...] 0. secs (0.u,0.s)
+Chars 1602 - 1603 [{] 0. secs (0.u,0.s)
+Chars 1604 - 1681 [unfold~presizeOK~in~Ready;~app...] 0. secs (0.u,0.s)
+Chars 1682 - 1683 [}] 0. secs (0.u,0.s)
+Chars 1686 - 1763 [destruct~(presize_gate_layout~...] 0. secs (0.u,0.s)
+Chars 1766 - 1804 [unfold~ConsHeaderLayout,~consS...] 0. secs (0.u,0.s)
+Chars 1807 - 1875 [rewrite~getD_zero_store~by~lia...] 0.003 secs (0.002u,0.s)
+Chars 1878 - 1923 [rewrite~size_set64;~repeat~spl...] 0. secs (0.u,0.s)
+Chars 1924 - 1928 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1929 - 2093 [Theorem~presize_empty_preserve...] 0. secs (0.u,0.s)
+Chars 2094 - 2100 [Proof.] 0. secs (0.u,0.s)
+Chars 2103 - 2135 [intros~[Layout~Zero]~Fit;~split.] 0. secs (0.u,0.s)
+Chars 2138 - 2139 [-] 0. secs (0.u,0.s)
+Chars 2140 - 2182 [destruct~(Nat.eq_dec~a~b)~as~[...] 0. secs (0.u,0.s)
+Chars 2187 - 2188 [+] 0. secs (0.u,0.s)
+Chars 2189 - 2241 [subst~b;~apply~presize_layout_...] 0. secs (0.u,0.s)
+Chars 2246 - 2247 [+] 0. secs (0.u,0.s)
+Chars 2248 - 2337 [unfold~ConsHeaderLayout,~consS...] 0. secs (0.u,0.s)
+Chars 2344 - 2400 [intro~Eq;~apply~Other;~symmetr...] 0. secs (0.u,0.s)
+Chars 2403 - 2404 [-] 0. secs (0.u,0.s)
+Chars 2405 - 2435 [intros~i~Nonzero;~unfold~getD.] 0. secs (0.u,0.s)
+Chars 2440 - 2583 [rewrite~~(@header_nonzero~[tie...] 0. secs (0.u,0.s)
+Chars 2588 - 2607 [apply~Zero,~Nonzero.] 0. secs (0.u,0.s)
+Chars 2608 - 2612 [Qed.] 0. secs (0.u,0.s)
+Chars 2613 - 2818 [Theorem~presize_tables_empty_p...] 0. secs (0.u,0.s)
+Chars 2819 - 2825 [Proof.] 0. secs (0.u,0.s)
+Chars 2828 - 2870 [intros~Empty~Fit;~unfold~presi...] 0. secs (0.u,0.s)
+Chars 2873 - 2946 [apply~presize_empty_preserved;...] 0. secs (0.u,0.s)
+Chars 2949 - 3021 [apply~presize_empty_preserved;...] 0. secs (0.u,0.s)
+Chars 3024 - 3066 [apply~presize_empty_preserved;...] 0. secs (0.u,0.s)
+Chars 3067 - 3071 [Qed.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 3072 - 3121 [Print~Assumptions~presize_tabl...] 0.254 secs (0.246u,0.007s)
+Chars 3122 - 3144 [End~AguaLPresizeEmpty.] 0. secs (0.u,0.s)
+EXIT AguaLPresizeEmpty 0; seconds 0.52; peakKiB 208104; minAvailableKiB 5635468
+CHECK AguaLPresizeLoaded
+Chars 154 - 230 [From~Stdlib~Require~Import~Lis...] 0.139 secs (0.115u,0.024s)
+Chars 231 - 421 [From~ConLeche~Require~Import~X...] 0.027 secs (0.024u,0.002s)
+Chars 422 - 604 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 605 - 624 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 625 - 650 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 651 - 677 [Module~AguaLPresizeLoaded.] 0. secs (0.u,0.s)
+Chars 678 - 741 [Lemma~getD_repeat_zero~n~i~:~g...] 0.001 secs (0.001u,0.s)
+Chars 742 - 748 [Proof.] 0. secs (0.u,0.s)
+Chars 751 - 798 [revert~i;~induction~n;~intro~i...] 0.001 secs (0.001u,0.s)
+Chars 801 - 862 [cbn[repeat~getD~getZ];~destruc...] 0. secs (0.u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLPresizeLoaded.v", line 14, characters 49-60:
+Error:
+In environment
+n : nat
+IHn : forall i : Z, getD (W 0) (repeat (W 0) n) i = W 0
+i : Z
+Unable to unify "W 0" with "getD (W 0) (W 0 :: repeat (W 0) n) i".
+
+EXIT AguaLPresizeLoaded 1; seconds 0.26; peakKiB 181108; minAvailableKiB 4472540
+CHECK AguaLPresizeLoaded
+Chars 154 - 230 [From~Stdlib~Require~Import~Lis...] 0.127 secs (0.104u,0.023s)
+Chars 231 - 421 [From~ConLeche~Require~Import~X...] 0.025 secs (0.018u,0.006s)
+Chars 422 - 604 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 605 - 624 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 625 - 650 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 651 - 677 [Module~AguaLPresizeLoaded.] 0. secs (0.u,0.s)
+Chars 678 - 741 [Lemma~getD_repeat_zero~n~i~:~g...] 0.001 secs (0.001u,0.s)
+Chars 742 - 748 [Proof.] 0. secs (0.u,0.s)
+Chars 751 - 798 [revert~i;~induction~n;~intro~i...] 0.001 secs (0.001u,0.s)
+Chars 801 - 877 [cbn[repeat];~unfold~getD;~cbn[...] 0. secs (0.u,0.s)
+Chars 880 - 921 [destruct~(0~<?~i);~[~apply~IHn...] 0. secs (0.u,0.s)
+Chars 922 - 926 [Qed.] 0. secs (0.u,0.s)
+Chars 927 - 1060 [Lemma~load_heap_zero~input~pin...] 0. secs (0.u,0.s)
+Chars 1061 - 1067 [Proof.] 0. secs (0.u,0.s)
+Chars 1068 - 1091 [apply~getD_repeat_zero.] 0. secs (0.u,0.s)
+Chars 1092 - 1096 [Qed.] 0. secs (0.u,0.s)
+Chars 1097 - 1253 [Lemma~load_heap_empty~input~pi...] 0. secs (0.u,0.s)
+Chars 1254 - 1260 [Proof.] 0. secs (0.u,0.s)
+Chars 1263 - 1313 [intro~Min;~split;~[~~|~intros;...] 0. secs (0.u,0.s)
+Chars 1316 - 1391 [unfold~ConsHeaderLayout;~rewri...] 0. secs (0.u,0.s)
+Chars 1394 - 1522 [rewrite~presize_eight_unsigned...] 0. secs (0.u,0.s)
+Chars 1525 - 1566 [rewrite~repeat_length;~repeat~...] 0.001 secs (0.001u,0.s)
+Chars 1567 - 1571 [Qed.] 0. secs (0.u,0.s)
+Chars 1572 - 1900 [Theorem~loaded_capacity_presiz...] 0. secs (0.u,0.s)
+Chars 1901 - 1907 [Proof.] 0. secs (0.u,0.s)
+Chars 1910 - 2022 [intros~Member~[Slots~Tail];~~a...] 0. secs (0.u,0.s)
+Chars 2025 - 2083 [destruct~Slots~as~[Bound~Cons]...] 0. secs (0.u,0.s)
+Chars 2086 - 2158 [cbn[capacityArray~capacityCons...] 0. secs (0.u,0.s)
+Chars 2161 - 2197 [rewrite~repeat_length~in~Bound...] 0. secs (0.u,0.s)
+Chars 2200 - 2237 [apply~presize_tables_empty_pre...] 0. secs (0.u,0.s)
+Chars 2240 - 2241 [-] 0. secs (0.u,0.s)
+Chars 2242 - 2284 [apply~load_heap_empty;~exact~(...] 0. secs (0.u,0.s)
+Chars 2287 - 2288 [-] 0. secs (0.u,0.s)
+Chars 2289 - 2368 [cbn[words~setGlobal~loadHeap];...] 0. secs (0.u,0.s)
+Chars 2369 - 2373 [Qed.] 0.001 secs (0.001u,0.s)
+Closed under the global context
+Chars 2374 - 2423 [Print~Assumptions~loaded_capac...] 0.252 secs (0.249u,0.002s)
+Chars 2424 - 2447 [End~AguaLPresizeLoaded.] 0. secs (0.u,0.s)
+EXIT AguaLPresizeLoaded 0; seconds 0.49; peakKiB 211960; minAvailableKiB 4999624
+CHECK AguaLPresizePrefix
+Chars 150 - 217 [From~Stdlib~Require~Import~Lis...] 0.131 secs (0.111u,0.019s)
+Chars 218 - 434 [From~ConLeche~Require~Import~X...] 0.011 secs (0.009u,0.001s)
+Chars 435 - 643 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 644 - 668 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 669 - 691 [Open~Scope~list_scope.] 0. secs (0.u,0.s)
+Chars 692 - 717 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 718 - 744 [Module~AguaLPresizePrefix.] 0. secs (0.u,0.s)
+Chars 745 - 847 [Definition~presizedStageCalls~...] 0.001 secs (0.001u,0.s)
+Chars 848 - 1787 [Theorem~presized_stages_succes...] 0.003 secs (0.003u,0.s)
+Chars 1788 - 1794 [Proof.] 0. secs (0.u,0.s)
+Chars 1797 - 1858 [intros~Cap~Pin~Size~Pow~App~La...] 0. secs (0.u,0.s)
+Chars 1861 - 2044 [destruct~~(@initial_stages_suc...] 0.001 secs (0.u,0.s)
+Chars 2047 - 2163 [destruct~~(@stage_call_then~p~...] 0. secs (0.u,0.s)
+Chars 2166 - 2330 [destruct~~(@presize_tables_inv...] 0.001 secs (0.001u,0.s)
+Chars 2333 - 2378 [split;~[~exact~Bounds~|~split;...] 0. secs (0.u,0.s)
+Chars 2381 - 2460 [eexists;~split;~~[~rewrite~set...] 0.002 secs (0.002u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLPresizePrefix.v", line 40, characters 67-78:
+Error:
+In environment
+p : list (string * fundecl)
+fuel : nat
+tail : stmt
+slots : list capacitySlot
+a : nat
+data : list byte
+input, app, lam, all : nat
+s : state
+r : signal
+t : state
+Cap : lookup p "cap_check" = Some (capacityFunction slots)
+Pin : lookup p "pb_check" = Some (pinFunction a data)
+Size : lookup p "presize_tables" = Some (presizeTablesFunction input)
+Pow : lookup p "pow2_at_least" = Some pow2Function
+App : lookup p "app_presize" = Some (presizeFunction app)
+Lam : lookup p "lam_presize" = Some (presizeFunction lam)
+All : lookup p "forall_presize" = Some (presizeFunction all)
+Included : CapacityTailIncluded slots
+DataFit : Z.of_nat (Datatypes.length data) < wordModulus
+Fit : CapacityFits slots (heap s)
+Run : step p (exec p fuel) (presizedStageCalls tail) s = Ok (r, t)
+Bounds : CapacitiesN slots (heap s)
+Prefix :
+  bytes (heap s) a = data ++ skipn (Datatypes.length data) (bytes (heap s) a)
+mid : state
+Heap : heap mid = heap s
+Rest :
+  step p (exec p fuel) (Seq (Call [2%nat] "presize_tables" []) tail) mid =
+  Ok (r, t)
+SizeRun :
+  invoke p (exec p fuel) "presize_tables" [] mid =
+  Ok
+    ([W 0],
+     {|
+       heap := presizeTablesMem (heap mid) input app lam all;
+       locals := locals mid
+     |})
+Tail :
+  step p (exec p fuel) tail
+    (setLocs
+       {|
+         heap := presizeTablesMem (heap mid) input app lam all;
+         locals := locals mid
+       |} [2%nat] [W 0]) =
+  Ok (r, t)
+Unable to unify "presizeTablesMem (heap s) input app lam all" with 
+"heap s".
+
+EXIT AguaLPresizePrefix 1; seconds 0.20; peakKiB 156200; minAvailableKiB 5126432
+CHECK AguaLPresizePrefix
+Chars 150 - 217 [From~Stdlib~Require~Import~Lis...] 0.135 secs (0.118u,0.016s)
+Chars 218 - 434 [From~ConLeche~Require~Import~X...] 0.012 secs (0.011u,0.001s)
+Chars 435 - 643 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 644 - 668 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 669 - 691 [Open~Scope~list_scope.] 0. secs (0.u,0.s)
+Chars 692 - 717 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 718 - 744 [Module~AguaLPresizePrefix.] 0. secs (0.u,0.s)
+Chars 745 - 847 [Definition~presizedStageCalls~...] 0.001 secs (0.001u,0.s)
+Chars 848 - 1787 [Theorem~presized_stages_succes...] 0.003 secs (0.003u,0.s)
+Chars 1788 - 1794 [Proof.] 0. secs (0.u,0.s)
+Chars 1797 - 1858 [intros~Cap~Pin~Size~Pow~App~La...] 0. secs (0.u,0.s)
+Chars 1861 - 2044 [destruct~~(@initial_stages_suc...] 0.001 secs (0.001u,0.s)
+Chars 2047 - 2163 [destruct~~(@stage_call_then~p~...] 0.001 secs (0.001u,0.s)
+Chars 2166 - 2330 [destruct~~(@presize_tables_inv...] 0.001 secs (0.001u,0.s)
+Chars 2333 - 2378 [split;~[~exact~Bounds~|~split;...] 0. secs (0.u,0.s)
+Chars 2381 - 2487 [exists~~~~~(setLocs~~~~~~~(Agu...] 0. secs (0.u,0.s)
+Chars 2490 - 2560 [split;~[~rewrite~setLocs_heap;...] 0. secs (0.u,0.s)
+Chars 2563 - 2665 [split;~~[~rewrite~setLocs_heap...] 0. secs (0.u,0.s)
+Chars 2666 - 2670 [Qed.] 0.004 secs (0.004u,0.s)
+Closed under the global context
+Chars 2671 - 2713 [Print~Assumptions~presized_sta...] 0.259 secs (0.254u,0.004s)
+Chars 2714 - 2737 [End~AguaLPresizePrefix.] 0. secs (0.u,0.s)
+EXIT AguaLPresizePrefix 0; seconds 0.52; peakKiB 202300; minAvailableKiB 4546560
+CHECK AguaLPresizeRun
+Chars 83 - 150 [From~Stdlib~Require~Import~Lis...] 0.134 secs (0.108u,0.025s)
+Chars 151 - 351 [From~ConLeche~Require~Import~X...] 0.012 secs (0.012u,0.s)
+Chars 352 - 544 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 545 - 569 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 570 - 592 [Open~Scope~list_scope.] 0. secs (0.u,0.s)
+Chars 593 - 618 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 619 - 642 [Module~AguaLPresizeRun.] 0. secs (0.u,0.s)
+Chars 643 - 1688 [Theorem~presized_stage_run~p~n...] 0.005 secs (0.004u,0.s)
+Chars 1689 - 1695 [Proof.] 0. secs (0.u,0.s)
+Chars 1698 - 1766 [intros~Lookup~Cap~Pin~Size~Pow...] 0. secs (0.u,0.s)
+Chars 1769 - 1866 [rewrite~~(@run_lookup~p~fuel~n...] 0. secs (0.u,0.s)
+Chars 1869 - 1935 [destruct~fuel~as~[|~fuel];~[~d...] 0.001 secs (0.001u,0.s)
+Chars 1938 - 2074 [destruct~~(step~p~(exec~p~fuel...] 0.002 secs (0.002u,0.s)
+Chars 2077 - 2111 [inversion~Run;~subst~values~fi...] 0.001 secs (0.001u,0.s)
+Chars 2114 - 2341 [destruct~~(@presized_stages_su...] 0. secs (0.u,0.s)
+Chars 2344 - 2389 [split;~[~exact~Bounds~|~split;...] 0. secs (0.u,0.s)
+Chars 2392 - 2459 [exists~fuel,sig,last,next;~rep...] 0.002 secs (0.002u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLPresizeRun.v", line 39, characters 57-68:
+Error:
+In environment
+p : list (string * fundecl)
+name : string
+np, nl : nat
+tail : stmt
+slots : list capacitySlot
+a : nat
+data : list byte
+input, app, lam, all, fuel : nat
+args : list word
+m : mem
+Lookup :
+  lookup p name =
+  Some {| nparams := np; nlocals := nl; body := presizedStageCalls tail |}
+Cap : lookup p "cap_check" = Some (capacityFunction slots)
+Pin : lookup p "pb_check" = Some (pinFunction a data)
+Size : lookup p "presize_tables" = Some (presizeTablesFunction input)
+Pow : lookup p "pow2_at_least" = Some pow2Function
+App : lookup p "app_presize" = Some (presizeFunction app)
+Lam : lookup p "lam_presize" = Some (presizeFunction lam)
+All : lookup p "forall_presize" = Some (presizeFunction all)
+Included : CapacityTailIncluded slots
+DataFit : Z.of_nat (Datatypes.length data) < wordModulus
+Fit : CapacityFits slots m
+sig : signal
+last : state
+Body :
+  step p (exec p fuel) (presizedStageCalls tail)
+    {| heap := m; locals := localsInit args |} =
+  Ok (sig, last)
+Run : Ok (retVal sig, heap last) = Ok (retVal sig, heap last)
+Bounds : CapacitiesN slots (heap {| heap := m; locals := localsInit args |})
+Prefix :
+  bytes (heap {| heap := m; locals := localsInit args |}) a =
+  data ++
+  skipn (Datatypes.length data)
+    (bytes (heap {| heap := m; locals := localsInit args |}) a)
+next : state
+Heap :
+  heap next =
+  presizeTablesMem (heap {| heap := m; locals := localsInit args |}) input
+    app lam all
+Frame :
+  HeaderFrame [tier0 app; tier0 lam; tier0 all]
+    (heap {| heap := m; locals := localsInit args |}) 
+    (heap next)
+Tail : step p (exec p fuel) tail next = Ok (sig, last)
+a0 : nat
+Unable to unify "bytes m a0" with "bytes (heap next) a0".
+
+EXIT AguaLPresizeRun 1; seconds 0.21; peakKiB 155412; minAvailableKiB 4506776
+CHECK AguaLPresizeRun
+Chars 83 - 150 [From~Stdlib~Require~Import~Lis...] 0.127 secs (0.109u,0.018s)
+Chars 151 - 351 [From~ConLeche~Require~Import~X...] 0.011 secs (0.007u,0.003s)
+Chars 352 - 544 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 545 - 569 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 570 - 592 [Open~Scope~list_scope.] 0. secs (0.u,0.s)
+Chars 593 - 618 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 619 - 642 [Module~AguaLPresizeRun.] 0. secs (0.u,0.s)
+Chars 643 - 1688 [Theorem~presized_stage_run~p~n...] 0.005 secs (0.005u,0.s)
+Chars 1689 - 1695 [Proof.] 0. secs (0.u,0.s)
+Chars 1698 - 1766 [intros~Lookup~Cap~Pin~Size~Pow...] 0. secs (0.u,0.s)
+Chars 1769 - 1866 [rewrite~~(@run_lookup~p~fuel~n...] 0. secs (0.u,0.s)
+Chars 1869 - 1935 [destruct~fuel~as~[|~fuel];~[~d...] 0.001 secs (0.001u,0.s)
+Chars 1938 - 2074 [destruct~~(step~p~(exec~p~fuel...] 0.002 secs (0.002u,0.s)
+Chars 2077 - 2111 [inversion~Run;~subst~values~fi...] 0.001 secs (0.001u,0.s)
+Chars 2114 - 2341 [destruct~~(@presized_stages_su...] 0. secs (0.u,0.s)
+Chars 2344 - 2389 [split;~[~exact~Bounds~|~split;...] 0. secs (0.u,0.s)
+Chars 2392 - 2483 [exists~fuel,sig,last,next;~spl...] 0. secs (0.u,0.s)
+Chars 2486 - 2524 [split;~[~exact~Heap~|~split;~a...] 0. secs (0.u,0.s)
+Chars 2525 - 2529 [Qed.] 0.006 secs (0.006u,0.s)
+Closed under the global context
+Chars 2530 - 2567 [Print~Assumptions~presized_sta...] 0.258 secs (0.252u,0.005s)
+Chars 2568 - 2588 [End~AguaLPresizeRun.] 0. secs (0.u,0.s)
+EXIT AguaLPresizeRun 0; seconds 0.47; peakKiB 201840; minAvailableKiB 4495568
+CHECK AguaCheckerPresizeStage
+Chars 125 - 192 [From~Stdlib~Require~Import~Lis...] 0.134 secs (0.108u,0.026s)
+Chars 193 - 435 [From~ConLeche~Require~Import~X...] 0.042 secs (0.032u,0.01s)
+Chars 436 - 543 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 544 - 568 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 569 - 591 [Open~Scope~list_scope.] 0. secs (0.u,0.s)
+Chars 592 - 617 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 618 - 698 [Theorem~checker_pow2_at_least_...] 0. secs (0.u,0.s)
+Chars 699 - 705 [Proof.] 0. secs (0.u,0.s)
+Chars 706 - 730 [vm_compute;~reflexivity.] 0.021 secs (0.021u,0.s)
+Chars 731 - 735 [Qed.] 0.004 secs (0.003u,0.s)
+Chars 736 - 843 [Theorem~checker_pow2_at_least_...] 0. secs (0.u,0.s)
+Chars 844 - 850 [Proof.] 0. secs (0.u,0.s)
+Chars 851 - 919 [rewrite~<-~checker_pow2_at_lea...] 1.038 secs (1.026u,0.012s)
+Chars 920 - 924 [Qed.] 0.006 secs (0.006u,0.s)
+Chars 925 - 1008 [Theorem~checker_app_presize_de...] 0. secs (0.u,0.s)
+Chars 1009 - 1015 [Proof.] 0. secs (0.u,0.s)
+Chars 1016 - 1040 [vm_compute;~reflexivity.] 0.071 secs (0.071u,0.s)
+Chars 1041 - 1045 [Qed.] 0.007 secs (0.007u,0.s)
+Chars 1046 - 1154 [Theorem~checker_app_presize_lo...] 0. secs (0.u,0.s)
+Chars 1155 - 1161 [Proof.] 0. secs (0.u,0.s)
+Chars 1162 - 1228 [rewrite~<-~checker_app_presize...] 0.039 secs (0.038u,0.s)
+Chars 1229 - 1233 [Qed.] 0.007 secs (0.006u,0.s)
+Chars 1234 - 1318 [Theorem~checker_lam_presize_de...] 0. secs (0.u,0.s)
+Chars 1319 - 1325 [Proof.] 0. secs (0.u,0.s)
+Chars 1326 - 1350 [vm_compute;~reflexivity.] 0.033 secs (0.032u,0.s)
+Chars 1351 - 1355 [Qed.] 0.007 secs (0.007u,0.s)
+Chars 1356 - 1465 [Theorem~checker_lam_presize_lo...] 0. secs (0.u,0.s)
+Chars 1466 - 1472 [Proof.] 0. secs (0.u,0.s)
+Chars 1473 - 1539 [rewrite~<-~checker_lam_presize...] 0.054 secs (0.053u,0.s)
+Chars 1540 - 1544 [Qed.] 0.009 secs (0.009u,0.s)
+Chars 1545 - 1632 [Theorem~checker_forall_presize...] 0. secs (0.u,0.s)
+Chars 1633 - 1639 [Proof.] 0. secs (0.u,0.s)
+Chars 1640 - 1664 [vm_compute;~reflexivity.] 0.059 secs (0.057u,0.002s)
+Chars 1665 - 1669 [Qed.] 0.008 secs (0.008u,0.s)
+Chars 1670 - 1785 [Theorem~checker_forall_presize...] 0. secs (0.u,0.s)
+Chars 1786 - 1792 [Proof.] 0. secs (0.u,0.s)
+Chars 1793 - 1862 [rewrite~<-~checker_forall_pres...] 0.041 secs (0.04u,0.s)
+Chars 1863 - 1867 [Qed.] 0.007 secs (0.007u,0.s)
+Chars 1868 - 1962 [Theorem~checker_presize_tables...] 0. secs (0.u,0.s)
+Chars 1963 - 1969 [Proof.] 0. secs (0.u,0.s)
+Chars 1970 - 1994 [vm_compute;~reflexivity.] 0.011 secs (0.011u,0.s)
+Chars 1995 - 1999 [Qed.] 0.004 secs (0.004u,0.s)
+Chars 2000 - 2122 [Theorem~checker_presize_tables...] 0. secs (0.u,0.s)
+Chars 2123 - 2129 [Proof.] 0. secs (0.u,0.s)
+Chars 2130 - 2199 [rewrite~<-~checker_presize_tab...] 0.012 secs (0.012u,0.s)
+Chars 2200 - 2204 [Qed.] 0.004 secs (0.004u,0.s)
+Chars 2205 - 2440 [Theorem~checker_presize_stage~...] 0.001 secs (0.001u,0.s)
+Chars 2441 - 2447 [Proof.] 0. secs (0.u,0.s)
+Chars 2450 - 2667 [apply~presize_tables_invoke_su...] 0. secs (0.u,0.s)
+Chars 2668 - 2672 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 2673 - 2891 [Theorem~checker_presize_frame~...] 0. secs (0.u,0.s)
+Chars 2892 - 2898 [Proof.] 0. secs (0.u,0.s)
+Chars 2901 - 2998 [intro~Run;~~destruct~(checker_...] 0.001 secs (0.001u,0.s)
+Chars 3001 - 3035 [apply~presize_tables_header_fr...] 0.003 secs (0.003u,0.s)
+Chars 3036 - 3040 [Qed.] 0.001 secs (0.001u,0.s)
+EXIT AguaCheckerPresizeStage 0; seconds 1.74; peakKiB 304268; minAvailableKiB 5907896
+CHECK AguaCheckerPresizePrefix
+Chars 129 - 196 [From~Stdlib~Require~Import~Lis...] 0.127 secs (0.096u,0.03s)
+Chars 197 - 619 [From~ConLeche~Require~Import~X...] 0.044 secs (0.034u,0.01s)
+Chars 620 - 840 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 841 - 865 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 866 - 888 [Open~Scope~list_scope.] 0. secs (0.u,0.s)
+Chars 889 - 914 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 915 - 1771 [Definition~checkerArenaTail~:~...] 0.004 secs (0.004u,0.s)
+Chars 1772 - 1887 [Theorem~checker_arena_entry_de...] 0. secs (0.u,0.s)
+Chars 1888 - 1894 [Proof.] 0. secs (0.u,0.s)
+Chars 1895 - 1919 [vm_compute;~reflexivity.] 0.019 secs (0.019u,0.s)
+Chars 1920 - 1924 [Qed.] 0.004 secs (0.004u,0.s)
+Chars 1925 - 2064 [Theorem~checker_arena_entry_lo...] 0. secs (0.u,0.s)
+Chars 2065 - 2071 [Proof.] 0. secs (0.u,0.s)
+Chars 2072 - 2138 [rewrite~<-~checker_arena_entry...] 1.049 secs (1.035u,0.012s)
+Chars 2139 - 2143 [Qed.] 0.006 secs (0.006u,0.s)
+Chars 2144 - 2222 [#[local]~Opaque~checkerTable~c...] 0. secs (0.u,0.s)
+Chars 2223 - 3136 [Theorem~checker_arena_entry~in...] 0.006 secs (0.006u,0.s)
+Chars 3137 - 3143 [Proof.] 0. secs (0.u,0.s)
+Chars 3146 - 3877 [intro~Run;~~destruct~~~(@presi...] 0.017 secs (0.017u,0.s)
+Chars 3880 - 3925 [split;~[~exact~Bounds~|~split;...] 0.002 secs (0.002u,0.s)
+Chars 3928 - 4016 [exists~k,sig,last,next;~split;...] 0.004 secs (0.004u,0.s)
+Chars 4019 - 4081 [split;~[~exact~Heap~|~split;~[...] 0.001 secs (0.001u,0.s)
+Chars 4084 - 4203 [intros~a~Member;~rewrite~Heap;...] 0.001 secs (0.001u,0.s)
+Chars 4204 - 4208 [Qed.] 0.017 secs (0.017u,0.s)
+EXIT AguaCheckerPresizePrefix 0; seconds 1.38; peakKiB 271240; minAvailableKiB 5992396
