@@ -1727,6 +1727,22 @@ coqc -R . ConLeche TypedConstructorGroup.v
 coqc -R . ConLeche TypedConstructorBatch.v
 coqc -R . ConLeche NestedConstructorBatch.v
 coqc -R . ConLeche GeneralNestedConstructorStage.v
+coqc -R . ConLeche SourceNodeAdmissible.v
+coqc -R . ConLeche SourceNodeTop.v
+coqc -R . ConLeche SourceNodeAdmissionProjection.v
+coqc -R . ConLeche SourceSignedAdmittedNode.v
+coqc -R . ConLeche SourceNodeStackSuffix.v
+coqc -R . ConLeche SourceNodeHoleArity.v
+coqc -R . ConLeche SourceHoleFrameCases.v
+coqc -R . ConLeche SourceNodeHoleSubset.v
+coqc -R . ConLeche NestedPassFacts.v
+coqc -R . ConLeche GeneralNestedConstructorKnot.v
+coqc -R . ConLeche NestedConstructorServices.v
+coqc -R . ConLeche AcceptedNestedConstructors.v
+coqc -R . ConLeche NestedConstructorConstruction.v
+coqc -R . ConLeche NestedStoredParameters.v
+coqc -R . ConLeche NestedStoredDatum.v
+coqc -R . ConLeche NestedStageReadings.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -3400,6 +3416,22 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.TypedConstructorGroup \
   ConLeche.TypedConstructorBatch \
   ConLeche.NestedConstructorBatch \
-  ConLeche.GeneralNestedConstructorStage
+  ConLeche.GeneralNestedConstructorStage \
+  ConLeche.SourceNodeAdmissible \
+  ConLeche.SourceNodeTop \
+  ConLeche.SourceNodeAdmissionProjection \
+  ConLeche.SourceSignedAdmittedNode \
+  ConLeche.SourceNodeStackSuffix \
+  ConLeche.SourceNodeHoleArity \
+  ConLeche.SourceHoleFrameCases \
+  ConLeche.SourceNodeHoleSubset \
+  ConLeche.NestedPassFacts \
+  ConLeche.GeneralNestedConstructorKnot \
+  ConLeche.NestedConstructorServices \
+  ConLeche.AcceptedNestedConstructors \
+  ConLeche.NestedConstructorConstruction \
+  ConLeche.NestedStoredParameters \
+  ConLeche.NestedStoredDatum \
+  ConLeche.NestedStageReadings
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

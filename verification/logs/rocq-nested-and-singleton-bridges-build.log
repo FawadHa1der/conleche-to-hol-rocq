@@ -8218,3 +8218,113 @@ EXIT 0 seconds=4.81 peakKiB=2225168
 BUILD NestedPassFacts
 Closed under the global context
 EXIT 0 seconds=1.58 peakKiB=719780
+BUILD AcceptedNestedConstructors
+Closed under the global context
+EXIT 0 seconds=4.81 peakKiB=2239640
+BUILD GeneralNestedConstructorKnot
+File "./GeneralNestedConstructorKnot.v", line 24, characters 94-120:
+Error: The reference FInductiveBlocks.CtorDatum was not found in the current
+environment. Did you mean InductiveBlocks.stripPis, InductiveBlocks.rs_tgt,
+InductiveBlocks.optionNatEq or InductiveBlocks.ctorMember?
+
+EXIT 1 seconds=2.77 peakKiB=1539576
+BUILD GeneralNestedConstructorKnot
+Closed under the global context
+EXIT 0 seconds=3.48 peakKiB=1664916
+BUILD NestedConstructorServices
+File "./NestedConstructorServices.v", line 51, characters 10-67:
+Error:
+In environment
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+TupleExt : forall f g : nat -> V, (forall n : nat, f n = g n) -> f = g
+TreeMeta : P.Meta (Accessibility.BT V)
+OccChoice : P.Meta (V -> HoleAccessibility.Occ)
+env0, env1 : Env
+model0 : EnvModel env0
+prior : SourceSignedFoundation.State C M H env0 model0
+mode : CheckMode
+fuel, np : nat
+decl : list ConstantInfo
+rawp, p : InductiveBlocks.BlockShape
+cvs : list ConstantVal
+ctx : NestCtx
+holes : list Expr
+indexRows : list (list Level)
+ctors : list (list (ConstantVal * nat))
+sorts : list (list (list Level))
+data : list (list NestedRootData.Datum)
+shape_run : InductiveBlocks.blockShape np decl = Some rawp
+accepted : checkBlockInds ops env0 rawp isRec = ret (env1, (cvs, p))
+context_run : blockNestCtx p cvs (Env_find env1) = ret (ctx, holes)
+unique : NoDup (ctxNames ctx)
+ctor_unique :
+  Name_nodup
+    (map (fun ca : ConstantVal * nat => cv_name (fst ca)) (concat ctors)) =
+  true
+verified : verifiedChecks mode = true
+groups_run :
+  checkBlockCtors ops env1 env1 p
+    (combine (InductiveBlocks.bs_members p) cvs) =
+  ret (ctors, sorts)
+alignment :
+  Forall2 (Forall2 (NestedRootData.Matches ops env1 ctx holes)) ctors data
+uniform : nestUniform ctx ctors = ret tt
+abs_run :
+  checkAbsCtorSortsAll ops env1 ctx ctors
+    (map (map (NestedConstructorOutputs.output ctx)) data) =
+  ret tt
+phi : Name -> nat
+mode' : CheckMode
+fuel' : nat
+checked : verifiedChecks mode' = true
+The term "GeneralNestedConstructorStage.old C M H env0 model0 prior" has type
+ "SourceFoundation.SourceFoundation.I.Holds C M H env0 model0"
+while it is expected to have type
+ "EnvironmentGrowth.Grows env1
+    (em_cval
+       (GeneralNestedConstructorKnot.model1 C M H env0 env1 model0 mode fuel
+          rawp p cvs ctx holes data indexRows ?accepted 
+          ?context_run ?unique ?old ?verified))
+    (GeneralNestedConstructorKnot.env2 env1 ctx ctors) 
+    (em_cval model2)".
+
+EXIT 1 seconds=3.76 peakKiB=2012712
+BUILD NestedConstructorServices
+Closed under the global context
+EXIT 0 seconds=4.72 peakKiB=2192736
+BUILD AcceptedNestedConstructors
+Closed under the global context
+EXIT 0 seconds=4.92 peakKiB=2250932
+BUILD NestedConstructorConstruction
+Closed under the global context
+EXIT 0 seconds=4.92 peakKiB=2249580
+BUILD NestedStoredParameters
+Closed under the global context
+EXIT 0 seconds=4.04 peakKiB=2110052
+BUILD NestedStoredDatum
+Closed under the global context
+EXIT 0 seconds=3.81 peakKiB=2073508
+BUILD NestedConstructorConstruction
+Closed under the global context
+EXIT 0 seconds=4.93 peakKiB=2248332
+BUILD NestedStoredParameters
+Closed under the global context
+EXIT 0 seconds=3.97 peakKiB=2113068
+BUILD NestedStoredDatum
+Closed under the global context
+EXIT 0 seconds=3.66 peakKiB=2072860
+BUILD NestedStageReadings
+Closed under the global context
+EXIT 0 seconds=4.05 peakKiB=2121028
+BUILD NestedStoredIndices
+Closed under the global context
+EXIT 0 seconds=4.09 peakKiB=2126524
+BUILD NestedStoredFieldReading
+File "./NestedStoredFieldReading.v", line 70, characters 4-48:
+Error: Found no subterm matching "nth m dss []" in inside.
+
+EXIT 1 seconds=3.65 peakKiB=2033120
