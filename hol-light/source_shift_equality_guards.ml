@@ -1,0 +1,61 @@
+(* Exact literal, Boolean and projection guards used by source equality. *)
+open Con_leche;;
+open Source_defeq_body;;
+open Source_offset_sound;;
+open Source_depth_shift;;
+let SOURCE_DEPTH_FIXED_EQUALITY = prove
+ (`!e a p. source_fvarRange a=0 ==> (source_depthShift p e=a <=> e=a)`,
+  REPEAT GEN_TAC THEN DISCH_TAC THEN SUBGOAL_THEN `source_depthShift p a=a` ASSUME_TAC THENL
+   [MATCH_MP_TAC SOURCE_DEPTH_SHIFT_SELF THEN ASM_REWRITE_TAC[LE_0];
+    ASM_MESON_TAC[SOURCE_DEPTH_SHIFT_INJECTIVE]]);;
+let SOURCE_DEPTH_IS_BOOL_TRUE = prove
+ (`!e p. source_isBoolTrue(source_depthShift p e) <=> source_isBoolTrue e`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_IS_BOOL_TRUE] THEN MATCH_MP_TAC SOURCE_DEPTH_FIXED_EQUALITY THEN
+  REWRITE_TAC[SOURCE_FVARRANGE]);;
+let SOURCE_DEPTH_IS_NAT_ZERO = prove
+ (`!e p. source_isNatZero(source_depthShift p e) <=> source_isNatZero e`,
+  SIMP_TAC[SOURCE_IS_NAT_ZERO;SOURCE_DEPTH_FIXED_EQUALITY;SOURCE_FVARRANGE]);;
+let SOURCE_DEPTH_IS_LITERAL = prove
+ (`!e p. source_isLit(source_depthShift p e) <=> source_isLit e`,
+  REPEAT GEN_TAC THEN STRUCT_CASES_TAC(ISPEC `e:kexpr`(cases "kexpr")) THEN
+  REWRITE_TAC[SOURCE_DEPTH_SHIFT;SOURCE_IS_LIT;distinctness "kexpr";injectivity "kexpr"] THEN
+  TRY(COND_CASES_TAC THEN ASM_REWRITE_TAC[distinctness "kexpr"]) THEN MESON_TAC[]);;
+let SOURCE_DEPTH_PROJECTION_HEAD = prove
+ (`!e p. source_headIsProj(source_depthShift p e) <=> source_headIsProj e`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_HEAD_IS_PROJ;SOURCE_DEPTH_SHIFT_HEAD] THEN
+  STRUCT_CASES_TAC(ISPEC `getAppFn e`(cases "kexpr")) THEN REWRITE_TAC[SOURCE_DEPTH_SHIFT] THEN
+  TRY(COND_CASES_TAC THEN ASM_REWRITE_TAC[]));;
+let SOURCE_DEPTH_NAT_PRED_APP = prove
+ (`!f a p. source_natPred(EApp(source_depthShift p f)(source_depthShift p a))=
+   source_optionMap(source_depthShift p)(source_natPred(EApp f a))`,
+  REPEAT GEN_TAC THEN STRUCT_CASES_TAC(ISPEC `f:kexpr`(cases "kexpr")) THEN
+  REWRITE_TAC[SOURCE_DEPTH_SHIFT;SOURCE_NAT_PRED;SOURCE_OPTION_MAP] THEN
+  TRY(COND_CASES_TAC THEN ASM_REWRITE_TAC[SOURCE_OPTION_MAP] THEN NO_TAC) THEN
+  REPEAT(source_stuck_match_case_tac THEN REWRITE_TAC[SOURCE_OPTION_MAP]) THEN
+  COND_CASES_TAC THEN ASM_REWRITE_TAC[SOURCE_OPTION_MAP]);;
+let SOURCE_DEPTH_NAT_PRED = prove
+ (`!e p. source_natPred(source_depthShift p e)=source_optionMap(source_depthShift p)(source_natPred e)`,
+  REPEAT GEN_TAC THEN STRUCT_CASES_TAC(ISPEC `e:kexpr`(cases "kexpr")) THEN
+  REWRITE_TAC[SOURCE_DEPTH_SHIFT] THEN TRY(MATCH_ACCEPT_TAC(SPEC_ALL SOURCE_DEPTH_NAT_PRED_APP)) THEN
+  REWRITE_TAC[SOURCE_NAT_PRED;SOURCE_OPTION_MAP] THEN
+  TRY(COND_CASES_TAC THEN ASM_REWRITE_TAC[SOURCE_OPTION_MAP] THEN NO_TAC) THEN
+  STRUCT_CASES_TAC(ISPEC `a:kliteral`(cases "kliteral")) THEN REWRITE_TAC[] THEN
+  REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[SOURCE_OPTION_MAP;SOURCE_DEPTH_SHIFT]) THEN
+  REWRITE_TAC[SOURCE_OPTION_MAP;SOURCE_DEPTH_SHIFT]);;
+let SOURCE_NAT_PRED_FRAME = prove
+ (`!d e out. source_frame d e /\ source_natPred e=SOME out ==> source_frame d out`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN MP_TAC(SPECL[`e:kexpr`;`out:kexpr`]SOURCE_NAT_PRED_SHAPE) THEN
+  ASM_REWRITE_TAC[] THEN DISCH_THEN(DISJ_CASES_THEN2(X_CHOOSE_THEN `n:num` STRIP_ASSUME_TAC)ASSUME_TAC) THENL
+   [ASM_REWRITE_TAC[] THEN MATCH_MP_TAC SOURCE_CLOSED_FRAME THEN REWRITE_TAC[SOURCE_FVARRANGE;SOURCE_BVARBOUND];
+    ASM_MESON_TAC[SOURCE_FRAME_APP]]);;
+let source_shift_equality_guards_theorems = [
+ "SOURCE_DEPTH_FIXED_EQUALITY",SOURCE_DEPTH_FIXED_EQUALITY;
+ "SOURCE_DEPTH_IS_BOOL_TRUE",SOURCE_DEPTH_IS_BOOL_TRUE;
+ "SOURCE_DEPTH_IS_NAT_ZERO",SOURCE_DEPTH_IS_NAT_ZERO;
+ "SOURCE_DEPTH_IS_LITERAL",SOURCE_DEPTH_IS_LITERAL;
+ "SOURCE_DEPTH_PROJECTION_HEAD",SOURCE_DEPTH_PROJECTION_HEAD;
+ "SOURCE_DEPTH_NAT_PRED_APP",SOURCE_DEPTH_NAT_PRED_APP;
+ "SOURCE_DEPTH_NAT_PRED",SOURCE_DEPTH_NAT_PRED;
+ "SOURCE_NAT_PRED_FRAME",SOURCE_NAT_PRED_FRAME];;
+let ()=List.iter(fun(name,th)->if hyp th<>[] then failwith("Open hypotheses in "^name);
+ Printf.printf "[SOURCE SHIFT EQUALITY GUARDS VERIFIED] %s\n%!" name)source_shift_equality_guards_theorems;;
