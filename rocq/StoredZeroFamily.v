@@ -22,7 +22,7 @@ Definition datum:D.Data V:={|
   D.params:=fun _=>[];D.ownParams:=fun _ _=>[];D.indexFields:=fun _ _=>[];
   D.indexLevel:=fun _ _=>0;D.operator:=fun _ _ _ _=>family;
   D.injection:=fun _ _ _ _=>match level with 0=>P.pt C M|S _=>P.empty C M end;
-  D.constructorCount:=fun _=>0;D.constructorName:=fun _ _=>NAnon;
+  D.constructorCount:=fun _=>0;D.constructorName:=fun _ _=>name;
   D.fields:=fun _ _ _=>[];D.resultIndices:=fun _ _ _=>[]
 |}.
 Lemma maps:forall psi rho,Tuples.MapsTuple C M level 1(D.indices C M H datum psi rho)(D.operator datum psi rho).
