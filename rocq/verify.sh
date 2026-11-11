@@ -1530,6 +1530,25 @@ coqc -R . ConLeche SourceStoredParameters.v
 coqc -R . ConLeche ClassPinRuns.v
 coqc -R . ConLeche SourceSelectedClassParameters.v
 
+coqc -R . ConLeche NestedNodeInd.v
+coqc -R . ConLeche NestedClassInd.v
+coqc -R . ConLeche NestedNodeCalls.v
+coqc -R . ConLeche NestedPresentedInd.v
+coqc -R . ConLeche StoredClassFamily.v
+coqc -R . ConLeche StoredClassNodeTie.v
+coqc -R . ConLeche NestedTailSyntax.v
+coqc -R . ConLeche NestedResultSyntax.v
+coqc -R . ConLeche NestedResultReading.v
+coqc -R . ConLeche NestedFrameResult.v
+coqc -R . ConLeche StoredNestedResult.v
+coqc -R . ConLeche NestedResultAgreement.v
+coqc -R . ConLeche SourceNestedConstructorTransfer.v
+coqc -R . ConLeche StoredPreservingDomains.v
+coqc -R . ConLeche StoredPreservingN2.v
+coqc -R . ConLeche StoredPreservingContainerN2.v
+coqc -R . ConLeche StoredGroupMonotoneFrame.v
+coqc -R . ConLeche StoredMixedGroup.v
+
 coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotient ConLeche.BasisSyntax \
   ConLeche.Tuple ConLeche.Sigma ConLeche.TaggedSum ConLeche.GraphRec ConLeche.LevelCompareTests ConLeche.BlockPositivity ConLeche.BlockTail \
   ConLeche.AccessNested ConLeche.AccessGroups ConLeche.AccessParamGroup \
@@ -1709,5 +1728,5 @@ coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotie
   ConLeche.NestedFrameCrest \
   ConLeche.NestedSubstitutionReading \
   ConLeche.CanonicalCrestSupport ConLeche.StoredClassUniverse ConLeche.StoredNestKit ConLeche.NestedTelescopeSubstitution ConLeche.NestedFrameFields ConLeche.SourceNestedFields ConLeche.NestedGroupValuation ConLeche.StoredGroupValuation ConLeche.NestedFrozenFields ConLeche.SourceStoredNestedFields \
-  ConLeche.NestedFrozenLevels ConLeche.NestedParameterReading ConLeche.StoredNestedHole ConLeche.StoredNestedContext ConLeche.NestedSourceBindings ConLeche.StoredNestedBindings ConLeche.SourceStoredNestedCrest ConLeche.SourceStoredNestedConstructor ConLeche.SpinalInferenceInverse ConLeche.SourceSpinalFit ConLeche.SourceSpinalPrefix ConLeche.StoredParameterFit ConLeche.SourceStoredParameters ConLeche.ClassPinRuns ConLeche.SourceSelectedClassParameters
+  ConLeche.NestedFrozenLevels ConLeche.NestedParameterReading ConLeche.StoredNestedHole ConLeche.StoredNestedContext ConLeche.NestedSourceBindings ConLeche.StoredNestedBindings ConLeche.SourceStoredNestedCrest ConLeche.SourceStoredNestedConstructor ConLeche.SpinalInferenceInverse ConLeche.SourceSpinalFit ConLeche.SourceSpinalPrefix ConLeche.StoredParameterFit ConLeche.SourceStoredParameters ConLeche.ClassPinRuns ConLeche.SourceSelectedClassParameters ConLeche.NestedNodeInd ConLeche.NestedClassInd ConLeche.NestedNodeCalls ConLeche.NestedPresentedInd ConLeche.StoredClassFamily ConLeche.StoredClassNodeTie ConLeche.NestedTailSyntax ConLeche.NestedResultSyntax ConLeche.NestedResultReading ConLeche.NestedFrameResult ConLeche.StoredNestedResult ConLeche.NestedResultAgreement ConLeche.SourceNestedConstructorTransfer ConLeche.StoredPreservingDomains ConLeche.StoredPreservingN2 ConLeche.StoredPreservingContainerN2 ConLeche.StoredGroupMonotoneFrame ConLeche.StoredMixedGroup
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
