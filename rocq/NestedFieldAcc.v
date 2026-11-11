@@ -44,7 +44,7 @@ Proof.
   split;[intro positive;apply HoleAccessibility.constOn_ptOn;exact constant|].
   exists(fun _=>P.empty C M);split;[apply HoleAccessibility.constOn_acc;exact constant|split].
   - intros rho positive;apply(Families.empty_mem_tg C M H).
-  - intros ignored missing rho rho' agree;reflexivity.
+  - intros ignored missing rho rho' parameters agree;reflexivity.
 Qed.
 Theorem constant:forall prog d e wt,opWhnf ops env d e=ret wt->
   nestOcc(ctxNames ctx)(ctxNumParams ctx)(hiAt ctx(length prog))wt=false->
@@ -78,7 +78,7 @@ Proof.
       apply(HoleAccessibility.accOn_holeApp C M H cval env phi);assumption.
     + split.
       * intros rho positive;apply(P.tg_sing_mem M H);[apply(P.tg_positive M H);exact positive|apply(HoleAccessibility.small_pt C M H);exact positive].
-      * intros ignored missing rho rho' agree;reflexivity.
+      * intros ignored missing rho rho' parameters agree;reflexivity.
 Qed.
 End Fields.
 End NestedFieldAcc.

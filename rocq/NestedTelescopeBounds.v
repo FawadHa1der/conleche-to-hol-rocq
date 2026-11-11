@@ -57,6 +57,7 @@ Proof.
     apply(invariant l nf selected(ConstructorFieldInvariants.Ignored kinds l)).
     + exact(ConstructorFieldInvariants.u4_ignored fields(hiAt ctx(length prog))res kinds(length fields)l nf
         scope res_scope eq_refl unused selected).
+    + intros i scoped_parameter parameter;apply(proj2(agree i));unfold hiAt in *;lia.
     + assert(hi:hiAt ctx(length prog)=ctxNumParams ctx+(hiAt ctx(length prog)-ctxNumParams ctx))by(unfold hiAt;lia).
       rewrite hi;apply ConstructorFieldInvariants.tagr_agrees;exact agree.
   - rewrite!outside by exact out;reflexivity.

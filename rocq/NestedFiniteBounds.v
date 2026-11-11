@@ -28,6 +28,9 @@ Proof.
       * exact(ConstructorFieldInvariants.u4_ignored fields(hiAt ctx(length prog))res kinds(length fields)l nf
           scope res_scope eq_refl unused selected).
       * apply NestedFiniteScope.reading;exact(ConstructorFieldInvariants.fieldsScoped_nth fields(hiAt ctx(length prog))l nf scope selected).
+    + intros i scoped_parameter parameter;apply(proj2(agree i)).
+      * unfold hiAt in *;lia.
+      * unfold TelescopeMaskedBounds.ParamPos;unfold hiAt in *;split;lia.
     + apply NestedFiniteScope.agreement;[unfold hiAt;lia|exact agree].
   - rewrite!outside by exact out;reflexivity.
 Qed.

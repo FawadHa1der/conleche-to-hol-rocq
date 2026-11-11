@@ -1599,6 +1599,22 @@ coqc -R . ConLeche ScanTests.v
 coqc -R . ConLeche LevelCompareTests.v
 coqc -R . ConLeche AccessReadings.v
 coqc -R . ConLeche AccessNested.v
+coqc -R . ConLeche SourceNodeRuns.v
+coqc -R . ConLeche SourceCanonicalNodeGroup.v
+coqc -R . ConLeche SourceNodeMetadata.v
+coqc -R . ConLeche SourceNodeParameters.v
+coqc -R . ConLeche SourceStackBindings.v
+coqc -R . ConLeche SourceNodeBindingMotive.v
+coqc -R . ConLeche SourceNestedConstructorAccess.v
+coqc -R . ConLeche NestedParameterFrame.v
+coqc -R . ConLeche FiniteUniformBounds.v
+coqc -R . ConLeche NestedAccRows.v
+coqc -R . ConLeche NestedFiniteConstructorSupports.v
+coqc -R . ConLeche SourceNestedFrameSupports.v
+coqc -R . ConLeche StoredNestedUniverse.v
+coqc -R . ConLeche NestedFrameAccessibility.v
+coqc -R . ConLeche SourceNestedFrameAccCase.v
+coqc -R . ConLeche NestedAccRestriction.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -3144,6 +3160,22 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.ScanTests \
   ConLeche.LevelCompareTests \
   ConLeche.AccessReadings \
-  ConLeche.AccessNested
+  ConLeche.AccessNested \
+  ConLeche.SourceNodeRuns \
+  ConLeche.SourceCanonicalNodeGroup \
+  ConLeche.SourceNodeMetadata \
+  ConLeche.SourceNodeParameters \
+  ConLeche.SourceStackBindings \
+  ConLeche.SourceNodeBindingMotive \
+  ConLeche.SourceNestedConstructorAccess \
+  ConLeche.NestedParameterFrame \
+  ConLeche.FiniteUniformBounds \
+  ConLeche.NestedAccRows \
+  ConLeche.NestedFiniteConstructorSupports \
+  ConLeche.SourceNestedFrameSupports \
+  ConLeche.StoredNestedUniverse \
+  ConLeche.NestedFrameAccessibility \
+  ConLeche.SourceNestedFrameAccCase \
+  ConLeche.NestedAccRestriction
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

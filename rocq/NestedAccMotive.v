@@ -1,5 +1,7 @@
 (** Accessibility motive for a full keyed field derivation. Bounds read
-    only non-hole slots mentioned by the retained normal output. The
+    only non-hole slots mentioned by the retained normal output, together
+    with parameter positions (upstream MentP includes parameters mentioned
+    only inside annotations). The
     all-valuation bound and its invariance permit the actual U4 guard to
     assemble a uniform constructor bound, including nested field kinds. *)
 From Stdlib Require Import Lists.List.
@@ -17,6 +19,7 @@ Variables(env:Env)(model:EnvModel env)(phi:Name->nat)(ctx:BlockPositivity.NestCt
 Local Abbreviation cval:=(em_cval model).
 Definition Invariant (prog:list BlockPositivity.NestHole) d nf(bound:(nat->V)->V):=forall ignored,
   HoleMonotonicity.NoBVar ignored(OpenTyping.readAt d nf)->forall rho rho',
+  (forall i,i<d->d-1-i<BlockPositivity.ctxNumParams ctx->rho i=rho' i)->
   HoleMonotonicity.AgreeOff(fun i=>HoleMonotonicity.closedHoles d(BlockPositivity.ctxNumParams ctx)
     (BlockPositivity.hiAt ctx(length prog))i\/ignored i)rho rho'->bound rho=bound rho'.
 Definition Conclusion prog d nf q r e:=

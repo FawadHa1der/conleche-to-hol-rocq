@@ -35,7 +35,7 @@ Theorem bound_invariant:forall prog d a nb B,
   NestedAccMotive.Invariant ctx prog d(EForall a(abstract1 nb d 0))
     (HoleAccessibility.piBound C M H cval env phi w(readAt d a)B).
 Proof.
-  intros prog d a nb B[range bounded]no_occ closed invariant ignored missing rho rho' agree.
+  intros prog d a nb B[range bounded]no_occ closed invariant ignored missing rho rho' parameters agree.
   change(HoleMonotonicity.NoBVar ignored(readAt d a)/\
     HoleMonotonicity.NoBVar(HoleMonotonicity.shiftHole ignored)(closeN d 1(abstract1 nb d 0)))in missing.
   destruct missing as[domain_missing body_missing];rewrite closed in body_missing.
@@ -50,9 +50,10 @@ Proof.
     then P.sigmaPairs C A(fun x=>B(push x rho))else P.empty C M)domain_equal)|].
   destruct(P.decide M(HoleAccessibility.SmallAt C M w(interp cval env phi rho'(readAt d a))));[|reflexivity].
   apply(P.sigmaPairs_congr H);intros x member;apply(invariant(HoleMonotonicity.shiftHole ignored)body_missing).
-  intros[|i]absent;[reflexivity|];apply agree;intros[hole|ignored_slot];apply absent.
-  - left;unfold HoleMonotonicity.closedHoles in *;lia.
-  - right;exact ignored_slot.
+  - intros[|i]inside parameter;[reflexivity|];cbn;apply parameters;lia.
+  - intros[|i]absent;[reflexivity|];apply agree;intros[hole|ignored_slot];apply absent.
+    + left;unfold HoleMonotonicity.closedHoles in *;lia.
+    + right;exact ignored_slot.
 Qed.
 Theorem pi:forall prog d kb e a b kind nb trees,
   opWhnf ops env d e=ret(EForall a b)->
