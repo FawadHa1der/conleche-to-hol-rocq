@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-11T07:43:46.123186+00:00",
+  "recorded_utc": "2026-11-11T07:49:09.664352+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -1936,6 +1936,13 @@
       "log": "logs/source-normal34-hol.log",
       "manifest": "logs/hol-source-normal-frame-checkpoint.json",
       "scope": "Complete inference-body frame preservation and literal/native renaming are proved, including all expression constructors and actual native/delta output frames. Outer normalization, equality and complete six-slot knot equivariance and their use for unitlike omission remain in progress. Complete block/recursor integration, prelude semantic acceptance, default cached and whole artifact acceptance remain open."
+    },
+    "x64_reinsert_invariant": {
+      "command": "Full recursive independent coqchk1140; exact1118 prior identities",
+      "exit_code": 0,
+      "log": "logs/x64-1140-reinsert-invariant-kernel.log",
+      "manifest": "x64/reinsert-invariant-checkpoint.json",
+      "scope": "Full recursive generic machine/compiler/ABI/source-stage audit. Complete logical marked-entry reinsertion now preserves the pinned slot/node invariant through concrete wrapped probe paths, keep/move/swap stores, displaced-entry chains, outer cursor advancement, both marked ranges and original budget resets. It yields RawSlotsOK and a proved bridge to the existing SlotsOK relation. Incoming swept-table ReinsInv, concrete RawLayout, range bounds, generation bound and key/hash compatibility remain explicit and are not assumed to follow from the sweep. The full growModel physical array/byte/global/size frame, raw address geometry, exact store observations, finite-width mark/node arithmetic and old/new lookup-path preservation are proved. Constructing the initial reinsertion invariant from the top-down sweep, whole growth SlotsOK, general interning, global semantic interpretation and final cached checker acceptance remain open."
     }
   },
   "latest_source_sha256": {
@@ -2258,7 +2265,7 @@
     "rocq/AguaLFrameLocals.v": "a0881f34f29803f992322d70caa45104ea2f91e4497688ea548cae1fe201999e",
     "rocq/AguaLStackCheckOwnership.v": "89d1610d882947d214c2e6fc02471fe9c7bff7878a6ba25da463466d4323ba8c",
     "rocq/AguaLTests.v": "4bfd0efdeed6459705c34aaa2e0d84315b35ec14788ed4132913927538a37489",
-    "verification/x64/verify_components.sh": "873e8651c2217cd4788cce2ad4ddb5bcf757194fb13419b04a9d66522f85cee0",
+    "verification/x64/verify_components.sh": "52e9471534aa6222f0e15aef83ed29ed11113643c1c73f08fbd246d147fbf6cd",
     "rocq/X64CallHoare.v": "abcb8df9371ab1737666fe6a5fb25e745117fd89fd71c1fd3401cb47379ed70e",
     "rocq/X64WhileHoare.v": "52a8f4369d8f8edbed822257c1d9dcf8f92626dec9793cb4a39d5f0d8e13bc2b",
     "rocq/AguaLWhileCommand.v": "b140c60397634ec4b26c32e16ca6fb303cb435ec9f4a41082ec74b0f62a46b39",
@@ -4990,7 +4997,29 @@
     "hol-light/source_shift_literal.ml": "589e077d6b7329a7de6984c7b54ce0e89f6037c6fd4420db03fcac429335e1e2",
     "hol-light/source_shift_native_calls.ml": "09488603a93b8b75264d68dbda5412f5891d24b3add631f1ffdcb2aa71ed9e04",
     "hol-light/source_normal_frames.ml": "640993997b33fd050eea4104e76c31e059224564d3ea3c708ae928f20cd40788",
-    "hol-light/source_shift_native.ml": "7f55a1eaac3e6458c502bddf5e890a0a3dadd37f83181255aa32fea49ff9213a"
+    "hol-light/source_shift_native.ml": "7f55a1eaac3e6458c502bddf5e890a0a3dadd37f83181255aa32fea49ff9213a",
+    "rocq/AguaLArenaGrowthFrame.v": "14a2424289eafe088286f8ec4c5d5af917555f472e1097af68359058f35a3fca",
+    "rocq/AguaLArenaReinsertMemoryFrame.v": "ca87a74d6d536bff5b5614a0860c5584f1d8a984cd87717fb184f4ed70729518",
+    "rocq/AguaLArenaWholeGrowthFrame.v": "1e77231bbcbe038927f733093e322a93bff7dd662647538262a34e23546e1c87",
+    "rocq/AguaLArenaGrowthGeometry.v": "284ec2c663009ea5a20a3c9597a56c5db0be53c8e6343900164f310564bba562",
+    "rocq/AguaLArenaGrowthReads.v": "a819675b6f2c90d9a15e859009851ddff13ed4e9b720d0b99fc139a7c4e00268",
+    "rocq/AguaLArenaGrowthValues.v": "b227f9aebcb87437e122273424cbbf2905b6306206c080a1a4eff53e22e87cc4",
+    "rocq/AguaLArenaReinsertInvariant.v": "f3eab0d63fdb99ce4e45e5f607078d4acdd11ea7c6959191ae6f8ae0f2e689bd",
+    "rocq/AguaLArenaGrowthFinished.v": "88cbf0d75bec64c4b30776c62bf51549ee7fb81212956df7ff845dd9473a2196",
+    "rocq/AguaLArenaReinsertProbePath.v": "d6e3c660322fd341e2187038439672f2a405f319a7c70246d6e4a96f827501cc",
+    "rocq/AguaLArenaReinsertPreservesLive.v": "363f43266c10771c514f24307b409904fd51f2a1423faee402b83374da1f87d7",
+    "rocq/AguaLArenaReinsertObservations.v": "abcd9e186c736ed1483fe2448eb243d3e5c6a4abcef1d74a9c72b0cb4cced528",
+    "rocq/AguaLArenaReinsertFound.v": "78e3a92aeccaa9bf7d0bd7d2a97a75c3416d15355b7c5dbfdfb1bca979af168b",
+    "rocq/AguaLArenaReinsertSlotInvariant.v": "fc2a3ce77785b76ed3e344e372a574df5ad9b6bf3753b8338e0bc80edb974472",
+    "rocq/AguaLArenaGrowthNodeValues.v": "33643ed879853e9fa8911c2618c244b555403fb94e5fb093d0601ee5bb605fa4",
+    "rocq/AguaLArenaReinsertNodeInvariant.v": "f4300c5ce40b73058adcf943efd924959d21a8f0424d660c74ac5286b1b64293",
+    "rocq/AguaLArenaReinsertPlacementInvariant.v": "cbb692be1a864b94446b41eeb09f817905242565766eb6a00b59b182beb79dfc",
+    "rocq/AguaLArenaReinsertNext.v": "297658abca9f456d0d4dfabd108358815706db3b441e30280581916574b8100e",
+    "rocq/AguaLArenaReinsertHashPath.v": "85d8a89fd19230e95365ec9d3d6616d01205a0f2479261d31f29fdbad0dda50d",
+    "rocq/AguaLArenaReinsertChainInvariant.v": "4fd9b6c8c9c877de8d95a268ac4b06043b3e55a31ead225d5e44dcd68dda4889",
+    "rocq/AguaLArenaReinsertAdvance.v": "5848cd7ac60e014d44f132ed0f8c6914bf0600e327c82d97ec994f66d3a899ff",
+    "rocq/AguaLArenaRehashInvariant.v": "eeedae4eb000ce972364ec0ba2316c643929514a60f515ef6a6df9a02a78257a",
+    "rocq/AguaLArenaRehashRangesInvariant.v": "16e645db9231493fb5d4ef1528c538d150473c8255d641456b20ffd3200e2862"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
