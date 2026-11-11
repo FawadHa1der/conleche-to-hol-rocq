@@ -1824,6 +1824,27 @@ coqc -R . ConLeche NestedBlockData.v
 coqc -R . ConLeche NestedBlockPreservation.v
 coqc -R . ConLeche NestedBlockFoundation.v
 coqc -R . ConLeche NestedSignedFoundation.v
+coqc -R . ConLeche NestedFieldPathReading.v
+coqc -R . ConLeche SourceNestedFieldCall.v
+coqc -R . ConLeche GeneratedCallData.v
+coqc -R . ConLeche CallSubstitutionSyntax.v
+coqc -R . ConLeche CallSubstitutionReading.v
+coqc -R . ConLeche CallTelescopeReading.v
+coqc -R . ConLeche CallWalkSemantics.v
+coqc -R . ConLeche CallSubstitutionFrame.v
+coqc -R . ConLeche SourceAdmittedCallFrame.v
+coqc -R . ConLeche SourceCallImages.v
+coqc -R . ConLeche SourceAdmittedCallImages.v
+coqc -R . ConLeche SourceFieldCallCore.v
+coqc -R . ConLeche CallArgumentReadings.v
+coqc -R . ConLeche CallTelescopeTie.v
+coqc -R . ConLeche CheckedCallTie.v
+coqc -R . ConLeche CallOccurrenceSyntax.v
+coqc -R . ConLeche NestedCallPath.v
+coqc -R . ConLeche CallHoleReadback.v
+coqc -R . ConLeche CallOpenedTelescope.v
+coqc -R . ConLeche NestedCallOpening.v
+coqc -R . ConLeche SourceCheckedFieldCall.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -3594,6 +3615,27 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.NestedBlockData \
   ConLeche.NestedBlockPreservation \
   ConLeche.NestedBlockFoundation \
-  ConLeche.NestedSignedFoundation
+  ConLeche.NestedSignedFoundation \
+  ConLeche.NestedFieldPathReading \
+  ConLeche.SourceNestedFieldCall \
+  ConLeche.GeneratedCallData \
+  ConLeche.CallSubstitutionSyntax \
+  ConLeche.CallSubstitutionReading \
+  ConLeche.CallTelescopeReading \
+  ConLeche.CallWalkSemantics \
+  ConLeche.CallSubstitutionFrame \
+  ConLeche.SourceAdmittedCallFrame \
+  ConLeche.SourceCallImages \
+  ConLeche.SourceAdmittedCallImages \
+  ConLeche.SourceFieldCallCore \
+  ConLeche.CallArgumentReadings \
+  ConLeche.CallTelescopeTie \
+  ConLeche.CheckedCallTie \
+  ConLeche.CallOccurrenceSyntax \
+  ConLeche.NestedCallPath \
+  ConLeche.CallHoleReadback \
+  ConLeche.CallOpenedTelescope \
+  ConLeche.NestedCallOpening \
+  ConLeche.SourceCheckedFieldCall
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

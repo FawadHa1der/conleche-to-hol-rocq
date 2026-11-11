@@ -9522,3 +9522,372 @@ Use length_firstn instead.
 [deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
 Closed under the global context
 EXIT 0 seconds=0.77 peakKiB=344640
+BUILD CallTelescopeTie
+File "./CallTelescopeTie.v", line 74, characters 70-74:
+Error:
+In environment
+ctx : NestCtx
+prog : list NestHole
+fvs : list Expr
+i, D : nat
+vars :
+  forall x : Expr, In x fvs -> exists (j : nat) (ty : Expr), x = EFVar j ty
+count : i <= length fvs
+nd : Expr
+tele, teleW : list Expr
+major, leaf : Expr
+range : fvarRange nd <= hiAt ctx (length prog) + i
+checked :
+  ErasedEq
+    (replaceFVars
+       (imagesAfter (nestHoleImg ctx prog) (hiAt ctx (length prog))
+          (firstn i fvs))
+       nd)
+    (InductiveBlocks.mkPis tele major)
+shape : nd = InductiveBlocks.mkPis teleW leaf
+noMajor : NotPi major
+noLeaf : NotPi leaf
+tied :
+  ErasedEq (InductiveBlocks.mkPis tele major)
+    (InductiveBlocks.mkPis
+       (map
+          (substFvars (hiAt ctx (length prog) + i) D (callSubst ctx prog fvs))
+          teleW)
+       (substFvars (hiAt ctx (length prog) + i) D 
+          (callSubst ctx prog fvs) leaf))
+noSub :
+  NotPi
+    (substFvars (hiAt ctx (length prog) + i) D (callSubst ctx prog fvs) leaf)
+lengths : length tele = length teleW
+The term "tied" has type
+ "ErasedEq (InductiveBlocks.mkPis tele major)
+    (InductiveBlocks.mkPis
+       (map
+          (substFvars (hiAt ctx (length prog) + i) D (callSubst ctx prog fvs))
+          teleW)
+       (substFvars (hiAt ctx (length prog) + i) D 
+          (callSubst ctx prog fvs) leaf))"
+while it is expected to have type
+ "ErasedEq (InductiveBlocks.mkPis (map ?f tele) ?X)
+    (InductiveBlocks.mkPis teleW ?Y)".
+
+EXIT 1 seconds=0.48 peakKiB=313824
+BUILD CallTelescopeTie
+Closed under the global context
+EXIT 0 seconds=0.74 peakKiB=347100
+BUILD CheckedCallTie
+Closed under the global context
+EXIT 0 seconds=0.74 peakKiB=345208
+BUILD CallOccurrenceSyntax
+File "./CallOccurrenceSyntax.v", line 14, characters 49-60:
+Error: In environment
+f : Expr
+names : list Name
+lo, hi : nat
+Unable to unify "?b || false = ?b" with
+ "nestOcc names lo hi f = nestOcc names lo hi f || false".
+
+EXIT 1 seconds=0.42 peakKiB=295072
+BUILD CallOccurrenceSyntax
+File "./CallOccurrenceSyntax.v", line 15, characters 54-63:
+Error:
+In environment
+a : Expr
+xs : list Expr
+IHxs :
+  forall (f : Expr) (names : list Name) (lo hi : nat),
+  nestOcc names lo hi (mkAppN f xs) =
+  nestOcc names lo hi f || existsb (nestOcc names lo hi) xs
+f : Expr
+names : list Name
+lo, hi : nat
+Unable to unify "?b1 || (?b2 || ?b3) = ?b1 || ?b2 || ?b3" with
+ "nestOcc names lo hi f || nestOcc names lo hi a
+  || existsb (nestOcc names lo hi) xs =
+  nestOcc names lo hi f
+  || (nestOcc names lo hi a || existsb (nestOcc names lo hi) xs)".
+
+EXIT 1 seconds=0.42 peakKiB=298652
+BUILD CallOccurrenceSyntax
+File "./CallOccurrenceSyntax.v", line 25, characters 75-87:
+Error:
+In environment
+e : Expr
+IHe :
+  forall (names : list Name) (lo hi dep k : nat),
+  hi <= dep ->
+  nestOcc names lo hi (abstract1 e dep k) = nestOcc names lo hi e
+names : list Name
+lo, hi, dep, k : nat
+high : hi <= dep
+H : (dep <? hi) = false
+Unable to unify "?b && false = false" with "false = (lo <=? dep) && false".
+
+EXIT 1 seconds=0.49 peakKiB=313560
+BUILD CallOccurrenceSyntax
+File "./CallOccurrenceSyntax.v", line 61, characters 124-128:
+Error:
+In environment
+names : list Name
+lo, hi : nat
+f : nat -> option Expr
+d : nat
+x : Expr
+safe : Safe names lo hi f
+high : hi <= d
+free : nestOcc names 0 0 x = false
+v : nat
+y : Expr
+found : Some x = Some y
+H0 : x = y
+The term "free" has type "nestOcc names 0 0 x = false"
+while it is expected to have type "nestOcc names 0 0 y = false".
+
+EXIT 1 seconds=0.47 peakKiB=314772
+BUILD CallOccurrenceSyntax
+Closed under the global context
+EXIT 0 seconds=0.52 peakKiB=319508
+BUILD NestedCallPath
+Closed under the global context
+EXIT 0 seconds=0.73 peakKiB=353504
+BUILD CallHoleReadback
+File "./CallHoleReadback.v", line 26, characters 44-74:
+Error: Unable to find an instance for the variable h.
+
+EXIT 1 seconds=0.47 peakKiB=312632
+BUILD CallHoleReadback
+File "./CallHoleReadback.v", line 44, characters 0-4:
+Error:  (in proof head_and_args): Attempt to save an incomplete proof
+(there are remaining open goals).
+
+EXIT 1 seconds=0.47 peakKiB=314612
+BUILD CallHoleReadback
+Closed under the global context
+EXIT 0 seconds=0.72 peakKiB=345472
+BUILD CallOpenedTelescope
+File "./CallOpenedTelescope.v", line 19, characters 20-32:
+Error: The reference eraseFVarTys was not found in the current environment.
+
+EXIT 1 seconds=0.63 peakKiB=415484
+BUILD CallOpenedTelescope
+File "./CallOpenedTelescope.v", line 59, characters 46-50:
+Error:
+In environment
+ctx : NestCtx
+prog : list NestHole
+fvs : list Expr
+i, D : nat
+ds : list Expr
+count : i <= length fvs
+scopes : ConstructorU4Slots.FieldsScoped (hiAt ctx (length prog) + i) ds
+vs :=
+  RestoredRecursivePath.restoredVars
+    (imagesAfter (nestHoleImg ctx prog) (hiAt ctx (length prog))
+       (firstn i fvs))
+    (hiAt ctx (length prog) + i) D ds
+  : list Expr
+j : nat
+a, v : Expr
+left : nth_error ds j = Some a
+right : nth_error vs j = Some v
+The term "left" has type "nth_error ds j = Some a"
+while it is expected to have type "nth_error ds j = Some (fvarTypeD v)"
+(cannot unify "Some a" and "Some (fvarTypeD v)").
+
+EXIT 1 seconds=0.72 peakKiB=440652
+BUILD CallOpenedTelescope
+Closed under the global context
+EXIT 0 seconds=0.88 peakKiB=469688
+BUILD CallOpenedTelescope
+Closed under the global context
+EXIT 0 seconds=0.89 peakKiB=471976
+BUILD NestedCallOpening
+File "./NestedCallOpening.v", line 72, characters 44-57:
+Error: The variable Forall_firstn was not found in the current environment.
+
+EXIT 1 seconds=0.73 peakKiB=439076
+BUILD NestedCallOpening
+File "./NestedCallOpening.v", line 73, characters 82-97:
+Error:
+In environment
+ops : CheckerOps
+env : Env
+p : InductiveBlocks.BlockShape
+tys : list Expr
+mc : TargetMajor
+tele : list Expr
+major : Expr
+ctx : NestCtx
+prog : list NestHole
+nds : list Expr
+cur : Expr
+fvs : list Expr
+i : nat
+nd, e : Expr
+kind : NestFieldKind
+trees : list NestedPositivity.PosTree
+normal :
+  forall (dep : nat) (e nf : Expr),
+  SourceFrame.Frame dep e ->
+  opWhnf ops env dep e = ret nf -> SourceFrame.Frame dep nf
+names : InductiveBlocks.memberNames p = ctxNames ctx
+scopes : ConstructorU4Slots.FieldsScoped (hiAt ctx (length prog)) nds
+scoped : Scoped (hiAt ctx (length prog) + length nds) cur
+closed : ClosedImages (nestHoleImg ctx prog)
+count : length fvs = length nds
+vars :
+  forall x : Expr, In x fvs -> exists (n : nat) (ty : Expr), x = EFVar n ty
+selected : nth_error nds i = Some nd
+deriv :
+  NestedPositivity.PosD ops env ctx
+    (NestedPositivity.field prog (hiAt ctx (length prog) + i) 0 e kind nd)
+    trees
+framed : SourceFrame.Frame (hiAt ctx (length prog) + i) e
+fields : list Expr
+field : Expr
+restored :
+  targetPiDomsWith fvs
+    (replaceFVars (nestHoleImg ctx prog)
+       (closeTelescope nds (hiAt ctx (length prog)) cur)) =
+  Some fields
+chosen : nth_error fields i = Some field
+accepted : targetK53 ops env p tys mc tele major field = ret true
+g : ClassGen
+c, D : nat
+vs, indices, ds : list Expr
+parts :
+  (q <~
+   openPisAtFvars (length ds)
+     (replaceFVars
+        (imagesAfter (nestHoleImg ctx prog) (hiAt ctx (length prog))
+           (firstn i fvs))
+        nd)
+     D;;
+   Some
+     (fst q,
+      skipn (majorNumParams (nth c (genClasses g) defaultMajor))
+        (getAppArgs (snd q)))) =
+  Some (vs, indices)
+leaf : Expr
+path : NestedFieldLeaf.Path ctx prog (hiAt ctx (length prog) + i) nd ds leaf
+leafscope : SourceFrame.Frame (hiAt ctx (length prog) + i + length ds) leaf
+kindLeaf : NestedFieldLeaf.Leaf ctx prog leaf trees
+occurs :
+  nestOcc (ctxNames ctx) (ctxNumParams ctx) (hiAt ctx (length prog)) leaf =
+  true
+lengthTele : length tele = length ds
+fieldshape :
+  field =
+  replaceFVars
+    (imagesAfter (nestHoleImg ctx prog) (hiAt ctx (length prog))
+       (firstn i fvs))
+    nd
+closedFields :
+  ClosedImages
+    (imagesAfter (nestHoleImg ctx prog) (hiAt ctx (length prog))
+       (firstn i fvs))
+The term "proj1 leafscope" has type
+ "SourceFrame.WScoped (hiAt ctx (length prog) + i + length ds) leaf"
+while it is expected to have type
+ "Scoped (hiAt ctx (length prog) + i + length ds) leaf".
+
+EXIT 1 seconds=0.67 peakKiB=437248
+BUILD NestedCallOpening
+File "./NestedCallOpening.v", line 83, characters 120-122:
+Error:
+Syntax error: [naming_intropattern] expected after ':' (in [eqn_ipat]).
+
+EXIT 1 seconds=0.68 peakKiB=438992
+BUILD NestedCallOpening
+Closed under the global context
+EXIT 0 seconds=0.93 peakKiB=476120
+BUILD CallSubstitutionSyntax
+File "./CallSubstitutionSyntax.v", line 113, characters 40-53:
+Warning: Notation firstn_length is deprecated since 8.20.
+Use length_firstn instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./CallSubstitutionSyntax.v", line 113, characters 40-53:
+Warning: Notation firstn_length is deprecated since 8.20.
+Use length_firstn instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./CallSubstitutionSyntax.v", line 113, characters 40-53:
+Warning: Notation firstn_length is deprecated since 8.20.
+Use length_firstn instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+Closed under the global context
+EXIT 0 seconds=0.76 peakKiB=351460
+BUILD CallTelescopeTie
+Closed under the global context
+EXIT 0 seconds=0.67 peakKiB=343784
+BUILD CheckedCallTie
+Closed under the global context
+EXIT 0 seconds=0.72 peakKiB=349884
+BUILD CallOccurrenceSyntax
+Closed under the global context
+EXIT 0 seconds=0.52 peakKiB=313912
+BUILD NestedCallPath
+Closed under the global context
+EXIT 0 seconds=0.72 peakKiB=352440
+BUILD CallHoleReadback
+Closed under the global context
+EXIT 0 seconds=0.73 peakKiB=342856
+BUILD CallOpenedTelescope
+Closed under the global context
+EXIT 0 seconds=0.87 peakKiB=469912
+BUILD NestedCallOpening
+Closed under the global context
+EXIT 0 seconds=0.94 peakKiB=472744
+BUILD CallHeadOpening
+Closed under the global context
+EXIT 0 seconds=0.30 peakKiB=176620
+BUILD CallIndexOpening
+Closed under the global context
+EXIT 0 seconds=0.52 peakKiB=321028
+BUILD CheckedOpenedCall
+File "./CheckedOpenedCall.v", line 46, characters 58-99:
+Error: Found no subterm matching "nth_error (map ?M1503 ?M1505) ?M1504"
+in item.
+
+EXIT 1 seconds=0.47 peakKiB=312408
+BUILD CheckedOpenedCall
+Closed under the global context
+EXIT 0 seconds=0.53 peakKiB=322096
+BUILD CallLeafReadback
+File "./CallLeafReadback.v", line 25, characters 61-92:
+Error:
+In environment
+ctx : NestCtx
+prog : list NestHole
+image : nat -> option Expr
+leaf : Expr
+v : nat
+ty : Expr
+same : SameHoles ctx prog image
+head : getAppFn leaf = EFVar v ty
+low : ctxNumParams ctx <= v
+high : v < hiAt ctx 0
+Unable to unify "mkAppN ?f (?xs ++ ?ys) = mkAppN (mkAppN ?f ?xs) ?ys" with
+ "mkAppN
+    (mkAppN
+       (EConst (nth (v - ctxNumParams ctx) (ctxNames ctx) NAnon)
+          (map LParam (ctxLps ctx)))
+       (ctxParams ctx))
+    (map (replaceFVars image) (getAppArgs leaf)) =
+  mkAppN
+    (EConst (nth (v - ctxNumParams ctx) (ctxNames ctx) NAnon)
+       (map LParam (ctxLps ctx)))
+    (ctxParams ctx ++ map (replaceFVars image) (getAppArgs leaf))".
+
+EXIT 1 seconds=0.50 peakKiB=315128
+BUILD CallLeafReadback
+Closed under the global context
+EXIT 0 seconds=0.74 peakKiB=350516
+BUILD CallIndexSplit
+Closed under the global context
+EXIT 0 seconds=0.91 peakKiB=465744
+BUILD CallWalkSyntax
+File "./CallWalkSyntax.v", line 60, characters 64-91:
+Error: The reference CheckedCallTie.fvars_closed was not found in the current
+environment.
+
+EXIT 1 seconds=0.73 peakKiB=443068
