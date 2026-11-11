@@ -1492,6 +1492,17 @@ coqc -R . ConLeche StoredHoleSupport.v
 coqc -R . ConLeche StoredCanonicalHole.v
 coqc -R . ConLeche StoredCanonicalContext.v
 coqc -R . ConLeche StoredCanonicalFields.v
+coqc -R . ConLeche StoredNestedClause.v
+coqc -R . ConLeche StoredFamilySelection.v
+coqc -R . ConLeche StoredClassSelection.v
+coqc -R . ConLeche StoredSelectedGroup.v
+coqc -R . ConLeche SourceSelectedClassLeaf.v
+coqc -R . ConLeche NestedSubstitutionSyntax.v
+coqc -R . ConLeche NestedCanonicalLevels.v
+coqc -R . ConLeche NestedReplacementCongruence.v
+coqc -R . ConLeche NestedGroupSubstitution.v
+coqc -R . ConLeche NestedFrameCrest.v
+coqc -R . ConLeche NestedSubstitutionReading.v
 coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotient ConLeche.BasisSyntax \
   ConLeche.Tuple ConLeche.Sigma ConLeche.TaggedSum ConLeche.GraphRec ConLeche.LevelCompareTests ConLeche.BlockPositivity ConLeche.BlockTail \
   ConLeche.AccessNested ConLeche.AccessGroups ConLeche.AccessParamGroup \
@@ -1658,5 +1669,16 @@ coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotie
   ConLeche.StoredHoleSupport \
   ConLeche.StoredCanonicalHole \
   ConLeche.StoredCanonicalContext \
-  ConLeche.StoredCanonicalFields
+  ConLeche.StoredCanonicalFields \
+  ConLeche.StoredNestedClause \
+  ConLeche.StoredFamilySelection \
+  ConLeche.StoredClassSelection \
+  ConLeche.StoredSelectedGroup \
+  ConLeche.SourceSelectedClassLeaf \
+  ConLeche.NestedSubstitutionSyntax \
+  ConLeche.NestedCanonicalLevels \
+  ConLeche.NestedReplacementCongruence \
+  ConLeche.NestedGroupSubstitution \
+  ConLeche.NestedFrameCrest \
+  ConLeche.NestedSubstitutionReading
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
