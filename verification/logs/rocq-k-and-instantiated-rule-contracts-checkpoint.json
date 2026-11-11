@@ -1,0 +1,27 @@
+{
+  "status": "coqc passed; independent combined coqchk pending",
+  "modules": [
+    {
+      "name": "SourceCertifiedKRule",
+      "path": "rocq/SourceCertifiedKRule.v",
+      "sha256": "8fbd6b2896c0302f5f12e2261a983d26168e1fd4f0410fef2e1a2406877b9603"
+    },
+    {
+      "name": "SourceInstantiatedRuleContract",
+      "path": "rocq/SourceInstantiatedRuleContract.v",
+      "sha256": "760b884b6beaf898081f3e50f9c8190b35561f6bc524331e483550ee7f8ef400"
+    }
+  ],
+  "cache": "/tmp/inductive-gap-current",
+  "container": "conleche-fidelity-audit",
+  "logs": [
+    "verification/logs/rocq-general-stage-timing.log"
+  ],
+  "dependencies": "After SourceCertifiedRuleContract; earlier audited AcceptedKDecoder, StoredRuleScopes, UniverseRuleReading, SourceModelExtension.",
+  "limitations": "SourceCertifiedKRule requires the actual checked member list equality, not an arbitrary major-nonpoint premise. Final runtime At assembly and accepted nested-family construction remain; foundational metatheory stays explicit.",
+  "independent_kernel_audit": {
+    "status": "passed",
+    "checkpoint": "verification/logs/rocq-installed-projection-unit-runtime-checkpoint.json",
+    "module_count": 1176
+  }
+}
