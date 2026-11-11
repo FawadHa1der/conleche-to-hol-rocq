@@ -8951,3 +8951,574 @@ EXIT 0 seconds=3.91 peakKiB=2092004
 BUILD NestedBlockEtaTargets
 Closed under the global context
 EXIT 0 seconds=3.93 peakKiB=2151488
+BUILD NestedFinalReadings
+Closed under the global context
+EXIT 0 seconds=4.03 peakKiB=2190852
+BUILD NestedStructurePresentation
+File "./NestedStructurePresentation.v", line 64, characters 90-93:
+Error:
+In environment
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+env : Env
+old : EnvModel env
+mode : CheckMode
+fuel, sourceNp : nat
+decl : list ConstantInfo
+raw : InductiveBlocks.BlockShape
+q : BlockPass
+out : Env
+result :
+  NestedConstructorConstruction.Result C M H env old mode fuel decl raw q out
+shape : InductiveBlocks.blockShape sourceNp decl = Some raw
+prior : SourceSignedFoundation.State C M H env old
+verified : verifiedChecks mode = true
+TupleExt : forall f g : nat -> V, (forall n : nat, f n = g n) -> f = g
+OccChoice : P.Meta (V -> HoleAccessibility.Occ)
+TreeMeta : P.Meta (Accessibility.BT V)
+phi : Name -> nat
+base : nat -> V
+m : nat
+ps : list V
+member : m < length (ctxNames ctx)
+indices : ids m = []
+count :
+  length ps = length (AcceptedMotiveRange.parameters (passFormers q) ctx m)
+former :=
+  CurriedFormerInstallation.curried C M H (em_cval first) env1 phi ctx
+    (w phi) (u phi) ids data base
+    (AcceptedMotiveRange.parameters (passFormers q) ctx m) m
+  : V
+typed : IsTy (SpineModel.apps former ps)
+x : V
+value : x ∈ˢ SpineModel.apps former ps
+fit :
+  HoleMonotonicity.SpineFit (em_cval first) env1 phi base
+    (AcceptedMotiveRange.parameters (passFormers q) ctx m) ps
+carrier :
+  x
+  ∈ˢ P.app C M
+       (CurriedFormerInstallation.carrierAt C M H 
+          (em_cval first) env1 phi ctx (w phi) (u phi) ids data
+          (HoleMonotonicity.consList ps base) m)
+       (TupleTowers.tupW C M
+          (Level_eval phi (AcceptedIndexBounds.level ctx rows m)) [])
+sat :
+  StoredLfpDatum.ParameterSat C M H datum phi
+    (HoleMonotonicity.consList ps base)
+The term "phi" has type "Name -> nat" while it is expected to have type
+ "forall f g : nat -> V, (forall n : nat, f n = g n) -> f = g"
+(cannot unify "nat -> V" and "Name").
+
+EXIT 1 seconds=3.70 peakKiB=2133232
+BUILD NestedStructurePresentation
+Closed under the global context
+EXIT 0 seconds=4.79 peakKiB=2302412
+BUILD NestedStructurePayload
+File "./NestedStructurePayload.v", line 116, characters 40-71:
+Error:
+In environment
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+env : Env
+old : EnvModel env
+mode : CheckMode
+fuel, sourceNp : nat
+decl : list ConstantInfo
+rawp : InductiveBlocks.BlockShape
+q : BlockPass
+out : Env
+result :
+  NestedConstructorConstruction.Result C M H env old mode fuel decl rawp q
+    out
+final : EnvModel out
+final_growth :
+  SourceModelExtension.Holds
+    (InductiveBlocks.consBlockCtors (ctxNumParams ctx) ctors env1)
+    (em_cval
+       (NestedConstructorConstruction.middle C M H env old mode fuel decl
+          rawp q out result))
+    out (em_cval final)
+shape : InductiveBlocks.blockShape sourceNp decl = Some rawp
+prior : SourceSignedFoundation.State C M H env old
+verified : verifiedChecks mode = true
+OccChoice : P.Meta (V -> HoleAccessibility.Occ)
+TupleExt : forall f g : nat -> V, (forall n : nat, f n = g n) -> f = g
+TreeMeta : P.Meta (Accessibility.BT V)
+m : nat
+name : Name
+former, cv : ConstantVal
+nf : nat
+sorts : list Level
+hname : nth_error (ctxNames ctx) m = Some name
+hcv : nth_error cvs m = Some former
+hcs : nth_error ctors m = Some [(cv, nf)]
+hidx : ids m = []
+hcheck :
+  checkSumCtor ops env1 env1 name (ctxLps ctx) (ctxNumParams ctx) 0
+    (ctxSort ctx) (InductiveBlocks.bs_isProp p) (InductiveBlocks.bs_large p)
+    cv nf former =
+  ret (cv, sorts)
+phi : Name -> nat
+us : list Level
+ps : list V
+major : V
+hus : length us = length (ctxLps ctx)
+hps : length ps = ctxNumParams ctx
+psi := UniverseCompare.substFn phi (ctxLps ctx) us : Name -> nat
+hty :
+  IsTy
+    (SpineModel.apps
+       (CurriedFormerInstallation.curried C M H cval env1 psi ctx 
+          (w psi) (u psi) ids data base (pds m) m)
+       ps)
+hmem :
+  major
+  ∈ˢ SpineModel.apps
+       (CurriedFormerInstallation.curried C M H cval env1 psi ctx 
+          (w psi) (u psi) ids data base (pds m) m)
+       ps
+hm : m < k
+hread :
+  SourceProjectionTypes.head (em_cval final) out phi name us =
+  CurriedFormerInstallation.curried C M H cval env1 psi ctx 
+    (w psi) (u psi) ids data base (pds m) m
+hplen : length ps = length (pds m)
+hpf : HoleMonotonicity.SpineFit cval env1 psi base (pds m) ps
+sat :
+  StoredLfpDatum.ParameterSat C M H
+    (NestedStoredDatum.NestedStoredDatum.datum C M H env old mode fuel decl
+       rawp q out result)
+    psi (HoleMonotonicity.consList ps base)
+j : nat
+xs : list V
+hj :
+  j <
+  StoredLfpDatum.constructorCount
+    (NestedStoredDatum.NestedStoredDatum.datum C M H env old mode fuel decl
+       rawp q out result)
+    m
+storedfit :
+  HoleMonotonicity.SpineFit
+    (StoredLfpDatum.frozenValues
+       (NestedStoredDatum.NestedStoredDatum.datum C M H env old mode fuel
+          decl rawp q out result))
+    (StoredLfpDatum.frozenEnv
+       (NestedStoredDatum.NestedStoredDatum.datum C M H env old mode fuel
+          decl rawp q out result))
+    psi
+    (StoredLfpDatum.frame C M H
+       (NestedStoredDatum.NestedStoredDatum.datum C M H env old mode fuel
+          decl rawp q out result)
+       psi (HoleMonotonicity.consList ps base)
+       (StoredLfpDatum.carrier C M H
+          (NestedStoredDatum.NestedStoredDatum.datum C M H env old mode fuel
+             decl rawp q out result)
+          psi (HoleMonotonicity.consList ps base)))
+    (StoredLfpDatum.fields
+       (NestedStoredDatum.NestedStoredDatum.datum C M H env old mode fuel
+          decl rawp q out result)
+       psi m j)
+    xs
+hindex :
+  forall l : nat,
+  l <
+  length
+    (StoredLfpDatum.indexFields
+       (NestedStoredDatum.NestedStoredDatum.datum C M H env old mode fuel
+          decl rawp q out result)
+       m psi) ->
+  exists e : Expr,
+    nth_error
+      (StoredLfpDatum.resultIndices
+         (NestedStoredDatum.NestedStoredDatum.datum C M H env old mode fuel
+            decl rawp q out result)
+         psi m j)
+      l =
+    Some e /\
+    interp
+      (StoredLfpDatum.frozenValues
+         (NestedStoredDatum.NestedStoredDatum.datum C M H env old mode fuel
+            decl rawp q out result))
+      (StoredLfpDatum.frozenEnv
+         (NestedStoredDatum.NestedStoredDatum.datum C M H env old mode fuel
+            decl rawp q out result))
+      psi
+      (HoleMonotonicity.consList xs
+         (StoredLfpDatum.frame C M H
+            (NestedStoredDatum.NestedStoredDatum.datum C M H env old mode
+               fuel decl rawp q out result)
+            psi (HoleMonotonicity.consList ps base)
+            (StoredLfpDatum.carrier C M H
+               (NestedStoredDatum.NestedStoredDatum.datum C M H env old mode
+                  fuel decl rawp q out result)
+               psi (HoleMonotonicity.consList ps base))))
+      e =
+    TupleTowers.projS C M l
+      (TupleTowers.tupW C M (Level_eval psi (isorts m)) [])
+hinject :
+  major =
+  StoredLfpDatum.injection
+    (NestedStoredDatum.NestedStoredDatum.datum C M H env old mode fuel decl
+       rawp q out result)
+    psi m j xs
+hfit :
+  HoleMonotonicity.SpineFit cval env1 psi base
+    (FormerCheckFacts.parameters (ctxNumParams ctx) cv) ps
+hin : In (cv, nf) (concat ctors)
+row : list NestedRootData.Datum
+selectedRow : nth_error dss m = Some row
+group : Forall2 (NestedRootData.Matches ops env1 ctx holes) [(cv, nf)] row
+d : NestedRootData.Datum
+matched : NestedRootData.Matches ops env1 ctx holes (cv, nf) d
+H2 : [d] = row
+The term "nth_error_nth dss m [] selectedRow" has type 
+"nth m dss [] = row" while it is expected to have type 
+"nth m dss [] = [d]".
+
+EXIT 1 seconds=3.82 peakKiB=2186784
+BUILD NestedStructurePayload
+File "./NestedStructurePayload.v", line 123, characters 4-140:
+Error: Found no subterm matching
+"CurriedFormerInstallation.frameAt C M H cval env1 psi ctx 
+   (w psi) (u psi) ids data (HoleMonotonicity.consList ps base)"
+in the current goal.
+
+EXIT 1 seconds=3.78 peakKiB=2183076
+BUILD NestedStructurePayload
+File "./NestedStructurePayload.v", line 143, characters 4-5:
+Error: [Focus] Wrong bullet -: Current bullet - is not finished.
+
+EXIT 1 seconds=3.82 peakKiB=2188212
+BUILD NestedStructurePayload
+1 goal
+  
+  V : Type
+  C : P.Ops V
+  M : P.Meta V
+  H : P.Laws C
+  ST := fromCore C M H : SetTheory V
+  env : Env
+  old : EnvModel env
+  mode : CheckMode
+  fuel, sourceNp : nat
+  decl : list ConstantInfo
+  rawp : InductiveBlocks.BlockShape
+  q : BlockPass
+  out : Env
+  result :
+    NestedConstructorConstruction.Result C M H env old mode fuel decl rawp q
+      out
+  final : EnvModel out
+  final_growth :
+    SourceModelExtension.Holds
+      (InductiveBlocks.consBlockCtors (ctxNumParams ctx) ctors env1)
+      (em_cval
+         (NestedConstructorConstruction.middle C M H env old mode fuel decl
+            rawp q out result))
+      out (em_cval final)
+  shape : InductiveBlocks.blockShape sourceNp decl = Some rawp
+  prior : SourceSignedFoundation.State C M H env old
+  verified : verifiedChecks mode = true
+  OccChoice : P.Meta (V -> HoleAccessibility.Occ)
+  TupleExt : forall f g : nat -> V, (forall n : nat, f n = g n) -> f = g
+  TreeMeta : P.Meta (Accessibility.BT V)
+  m : nat
+  name : Name
+  former, cv : ConstantVal
+  nf : nat
+  sorts : list Level
+  hname : nth_error (ctxNames ctx) m = Some name
+  hcv : nth_error cvs m = Some former
+  hcs : nth_error ctors m = Some [(cv, nf)]
+  hidx : ids m = []
+  hcheck :
+    checkSumCtor ops env1 env1 name (ctxLps ctx) (ctxNumParams ctx) 0
+      (ctxSort ctx) (InductiveBlocks.bs_isProp p)
+      (InductiveBlocks.bs_large p) cv nf former =
+    ret (cv, sorts)
+  phi : Name -> nat
+  us : list Level
+  ps : list V
+  major : V
+  hus : length us = length (ctxLps ctx)
+  hps : length ps = ctxNumParams ctx
+  psi := UniverseCompare.substFn phi (ctxLps ctx) us : Name -> nat
+  hty :
+    IsTy
+      (SpineModel.apps
+         (CurriedFormerInstallation.curried C M H cval env1 psi ctx 
+            (w psi) (u psi) ids data base (pds m) m)
+         ps)
+  hmem :
+    major
+    ∈ˢ SpineModel.apps
+         (CurriedFormerInstallation.curried C M H cval env1 psi ctx 
+            (w psi) (u psi) ids data base (pds m) m)
+         ps
+  hm : m < k
+  hread :
+    SourceProjectionTypes.head (em_cval final) out phi name us =
+    CurriedFormerInstallation.curried C M H cval env1 psi ctx 
+      (w psi) (u psi) ids data base (pds m) m
+  hplen : length ps = length (pds m)
+  hpf : HoleMonotonicity.SpineFit cval env1 psi base (pds m) ps
+  sat :
+    StoredLfpDatum.ParameterSat C M H
+      (NestedStoredDatum.NestedStoredDatum.datum C M H env old mode fuel decl
+         rawp q out result)
+      psi (HoleMonotonicity.consList ps base)
+  xs : list V
+  d : NestedRootData.Datum
+  hinject : major = IndexedConstructors.injection C M (w psi) 0 xs
+  hindex :
+    forall l : nat,
+    l <
+    length
+      (StoredLfpDatum.indexFields
+         (NestedStoredDatum.NestedStoredDatum.datum C M H env old mode fuel
+            decl rawp q out result)
+         m psi) ->
+    exists e : Expr,
+      nth_error
+        (StoredLfpDatum.resultIndices
+           (NestedStoredDatum.NestedStoredDatum.datum C M H env old mode fuel
+              decl rawp q out result)
+           psi m 0)
+        l =
+      Some e /\
+      interp
+        (StoredLfpDatum.frozenValues
+           (NestedStoredDatum.NestedStoredDatum.datum C M H env old mode fuel
+              decl rawp q out result))
+        (StoredLfpDatum.frozenEnv
+           (NestedStoredDatum.NestedStoredDatum.datum C M H env old mode fuel
+              decl rawp q out result))
+        psi
+        (HoleMonotonicity.consList xs
+           (StoredLfpDatum.frame C M H
+              (NestedStoredDatum.NestedStoredDatum.datum C M H env old mode
+                 fuel decl rawp q out result)
+              psi (HoleMonotonicity.consList ps base)
+              (StoredLfpDatum.carrier C M H
+                 (NestedStoredDatum.NestedStoredDatum.datum C M H env old
+                    mode fuel decl rawp q out result)
+                 psi (HoleMonotonicity.consList ps base))))
+        e =
+      TupleTowers.projS C M l
+        (TupleTowers.tupW C M (Level_eval psi (isorts m)) [])
+  storedfit :
+    HoleMonotonicity.SpineFit
+      (StoredLfpDatum.frozenValues
+         (NestedStoredDatum.NestedStoredDatum.datum C M H env old mode fuel
+            decl rawp q out result))
+      (StoredLfpDatum.frozenEnv
+         (NestedStoredDatum.NestedStoredDatum.datum C M H env old mode fuel
+            decl rawp q out result))
+      psi
+      (StoredLfpDatum.frame C M H
+         (NestedStoredDatum.NestedStoredDatum.datum C M H env old mode fuel
+            decl rawp q out result)
+         psi (HoleMonotonicity.consList ps base)
+         (StoredLfpDatum.carrier C M H
+            (NestedStoredDatum.NestedStoredDatum.datum C M H env old mode
+               fuel decl rawp q out result)
+            psi (HoleMonotonicity.consList ps base)))
+      (StoredLfpDatum.fields
+         (NestedStoredDatum.NestedStoredDatum.datum C M H env old mode fuel
+            decl rawp q out result)
+         psi m 0)
+      xs
+  hj : 0 < 1
+  hfit :
+    HoleMonotonicity.SpineFit cval env1 psi base
+      (FormerCheckFacts.parameters (ctxNumParams ctx) cv) ps
+  hin : In (cv, nf) (concat ctors)
+  group : Forall2 (NestedRootData.Matches ops env1 ctx holes) [(cv, nf)] [d]
+  selectedRow : nth_error dss m = Some [d]
+  matched : NestedRootData.Matches ops env1 ctx holes (cv, nf) d
+  hdata : nth m dss [] = [d]
+  retained :
+    HoleMonotonicity.SpineFit cval env1 psi
+      (CurriedConstructorInstallation.frameAt C M H cval env1 psi ctx 
+         (w psi) (u psi) ids data (HoleMonotonicity.consList ps base))
+      (nth 0 (FlatBlockAccessibility.fields ctx data m) []) xs
+  hnormal :
+    HoleMonotonicity.SpineFit cval env1 psi
+      (CurriedConstructorInstallation.frameAt C M H cval env1 psi ctx 
+         (w psi) (u psi) ids data (HoleMonotonicity.consList ps base))
+      (FlatTelescopeAccessibility.readFields (hiAt ctx 0)
+         (NestedRootData.fields d))
+      xs
+  heq : cv = cv
+  hchecked : checkConstantVal ops env1 cv = ret tt
+  bs : list Expr
+  leaf : Expr
+  pfvs : list Expr
+  ptail : Expr
+  tfvs : list Expr
+  ttail : Expr
+  fvs : list Expr
+  rest : Expr
+  hstrip :
+    ConstructorCheckFacts.B.stripPis (ctxNumParams ctx + nf) (cv_type cv) =
+    Some (bs, leaf)
+  more :
+    getAppFn leaf = EConst name (map LParam (ctxLps ctx)) /\
+    length (getAppArgs leaf) = ctxNumParams ctx + 0 /\
+    firstn (ctxNumParams ctx) (getAppArgs leaf) =
+    structPsAt nf (ctxNumParams ctx) /\
+    openPisAtFvars (ctxNumParams ctx) (cv_type cv) 0 = Some (pfvs, ptail) /\
+    openPisAtFvars (ctxNumParams ctx) (cv_type former) 0 = Some (tfvs, ttail) /\
+    checkStructDomsAt ops env1 0 pfvs (map fvarTypeD tfvs) (ctxNumParams ctx) =
+    ret tt /\
+    openPisAtFvars nf ptail (ctxNumParams ctx) = Some (fvs, rest) /\
+    ConstructorCheckFacts.CheckedReturn name (ctxLps ctx) 
+      (ctxNumParams ctx) 0 pfvs rest /\
+    forallb (fun x : Expr => constsResolve env1 (fvarTypeD x)) fvs = true /\
+    forallb (constsResolve env1) (skipn (ctxNumParams ctx) (getAppArgs rest)) =
+    true /\
+    checkStructFieldSortsI ops env1 (InductiveBlocks.bs_isProp p)
+      (InductiveBlocks.bs_large p) (ctxSort ctx) (ctxNumParams ctx) fvs
+      (skipn (ctxNumParams ctx) (getAppArgs rest)) nf =
+    ret sorts
+  rawbody : Expr
+  rawfields : list Expr
+  hrawps :
+    InductiveBlocks.stripPis (ctxNumParams ctx) (cv_type cv) =
+    Some (FormerCheckFacts.parameters (ctxNumParams ctx) cv, rawbody)
+  hrawfields : InductiveBlocks.stripPis nf rawbody = Some (rawfields, leaf)
+  hcanon :
+    Some (FormerCheckFacts.parameters (ctxNumParams ctx) cv, rawbody) =
+    Some
+      (FormerCheckFacts.parameters (ctxNumParams ctx) cv,
+       ConstructorGroupFacts.parameterBody (ctxNumParams ctx) cv)
+  H2 : rawbody = ConstructorGroupFacts.parameterBody (ctxNumParams ctx) cv
+  applications :
+    FormerReplacementReading.FormerApplications cval env1 psi 
+      (ctxNames ctx) (map LParam (ctxLps ctx)) (ctxParams ctx) holes
+      (hiAt ctx 0)
+      (CurriedConstructorInstallation.frameAt C M H cval env1 psi ctx 
+         (w psi) (u psi) ids data (HoleMonotonicity.consList ps base))
+  ============================
+  P.Laws C
+File "./NestedStructurePayload.v", line 143, characters 4-5:
+Error: [Focus] Wrong bullet -: Current bullet - is not finished.
+
+EXIT 1 seconds=3.87 peakKiB=2191196
+BUILD NestedStructurePayload
+Closed under the global context
+EXIT 0 seconds=5.01 peakKiB=2356984
+BUILD NestedBlockProjection
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=6.00 peakKiB=2432072
+BUILD NestedConstructorReading
+Closed under the global context
+EXIT 0 seconds=3.74 peakKiB=2094632
+BUILD NestedBlockEta
+Closed under the global context
+EXIT 0 seconds=4.96 peakKiB=2363660
+BUILD NestedBlockData
+Closed under the global context
+EXIT 0 seconds=5.06 peakKiB=2309128
+BUILD NestedBlockPreservation
+File "./NestedBlockPreservation.v", line 46, characters 2-66:
+Error: Found no subterm matching "em_cval final n phi" in the current goal.
+
+EXIT 1 seconds=3.59 peakKiB=2055624
+BUILD NestedBlockPreservation
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=4.34 peakKiB=2160460
+BUILD NestedBlockFoundation
+Closed under the global context
+EXIT 0 seconds=5.23 peakKiB=2339924
+BUILD NestedSignedFoundation
+File "./NestedSignedFoundation.v", line 45, characters 55-60:
+Error:
+In environment
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+env : Env
+old : EnvModel env
+mode : CheckMode
+fuel, sourceNp : nat
+decl : list ConstantInfo
+raw : InductiveBlocks.BlockShape
+q : BlockPass
+out : Env
+result :
+  NestedConstructorConstruction.Result C M H env old mode fuel decl raw q out
+final : EnvModel out
+final_growth :
+  SourceModelExtension.Holds
+    (InductiveBlocks.consBlockCtors
+       (ctxNumParams
+          (NestedConstructorConstruction.context C M H env old mode fuel decl
+             raw q out result))
+       (passCtors q) (passEnv q))
+    (em_cval
+       (NestedConstructorConstruction.middle C M H env old mode fuel decl raw
+          q out result))
+    out (em_cval final)
+shape : InductiveBlocks.blockShape sourceNp decl = Some raw
+prior : SourceSignedFoundation.State C M H env old
+verified : verifiedChecks mode = true
+OccChoice : P.Meta (V -> HoleAccessibility.Occ)
+TupleExt : forall f g : nat -> V, (forall n : nat, f n = g n) -> f = g
+TreeMeta : P.Meta (Accessibility.BT V)
+recursors : SourceRecursorEvidence.Holds out (em_cval final)
+found :=
+  NestedBlockFoundation.assemble C M H env old mode fuel sourceNp decl raw q
+    out result final final_growth shape prior verified OccChoice TupleExt
+    TreeMeta recursors
+  : SourceFoundation.Holds C M H out final
+The term "final" has type "EnvModel out" while it is expected to have type
+ "Name".
+
+EXIT 1 seconds=3.71 peakKiB=2137652
+BUILD NestedSignedFoundation
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=5.40 peakKiB=2358640
+BUILD CallSubstitutionSyntax
+EXIT -9 seconds=0.83 peakKiB=548048
+BUILD CallSubstitutionSyntax
+File "./CallSubstitutionSyntax.v", line 59, characters 143-144:
+Error: Cannot infer this placeholder of type "Expr" in
+environment:
+a : Expr
+ds : list Expr
+IHds :
+  forall e : Expr,
+  eraseFVarTys (InductiveBlocks.mkPis ds e) =
+  InductiveBlocks.mkPis (map eraseFVarTys ds) (eraseFVarTys e)
+e : Expr
+
+EXIT 1 seconds=0.47 peakKiB=312760
+BUILD CallSubstitutionSyntax
+File "./CallSubstitutionSyntax.v", line 113, characters 40-53:
+Warning: Notation firstn_length is deprecated since 8.20.
+Use length_firstn instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./CallSubstitutionSyntax.v", line 113, characters 40-53:
+Warning: Notation firstn_length is deprecated since 8.20.
+Use length_firstn instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./CallSubstitutionSyntax.v", line 113, characters 40-53:
+Warning: Notation firstn_length is deprecated since 8.20.
+Use length_firstn instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+Closed under the global context
+EXIT 0 seconds=0.77 peakKiB=344640

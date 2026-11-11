@@ -1804,6 +1804,26 @@ coqc -R . ConLeche NestedConstructedFields.v
 coqc -R . ConLeche NestedBlockFields.v
 coqc -R . ConLeche NestedBlockTables.v
 coqc -R . ConLeche NestedBlockEtaTargets.v
+coqc -R . ConLeche SourceNodeChildOwner.v
+coqc -R . ConLeche SourceNodeAdmissionDrop.v
+coqc -R . ConLeche SourceNodeIndexDomains.v
+coqc -R . ConLeche StoredHoleAdmission.v
+coqc -R . ConLeche SourceNodeStackTransport.v
+coqc -R . ConLeche SourceNodeStackPositions.v
+coqc -R . ConLeche SourceNodeInheritedFrames.v
+coqc -R . ConLeche SourceNodeGroupAdmission.v
+coqc -R . ConLeche SourceNodeChildAdmission.v
+coqc -R . ConLeche NestedFieldLeaf.v
+coqc -R . ConLeche NestedFinalReadings.v
+coqc -R . ConLeche NestedStructurePresentation.v
+coqc -R . ConLeche NestedStructurePayload.v
+coqc -R . ConLeche NestedBlockProjection.v
+coqc -R . ConLeche NestedConstructorReading.v
+coqc -R . ConLeche NestedBlockEta.v
+coqc -R . ConLeche NestedBlockData.v
+coqc -R . ConLeche NestedBlockPreservation.v
+coqc -R . ConLeche NestedBlockFoundation.v
+coqc -R . ConLeche NestedSignedFoundation.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -3554,6 +3574,26 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.NestedConstructedFields \
   ConLeche.NestedBlockFields \
   ConLeche.NestedBlockTables \
-  ConLeche.NestedBlockEtaTargets
+  ConLeche.NestedBlockEtaTargets \
+  ConLeche.SourceNodeChildOwner \
+  ConLeche.SourceNodeAdmissionDrop \
+  ConLeche.SourceNodeIndexDomains \
+  ConLeche.StoredHoleAdmission \
+  ConLeche.SourceNodeStackTransport \
+  ConLeche.SourceNodeStackPositions \
+  ConLeche.SourceNodeInheritedFrames \
+  ConLeche.SourceNodeGroupAdmission \
+  ConLeche.SourceNodeChildAdmission \
+  ConLeche.NestedFieldLeaf \
+  ConLeche.NestedFinalReadings \
+  ConLeche.NestedStructurePresentation \
+  ConLeche.NestedStructurePayload \
+  ConLeche.NestedBlockProjection \
+  ConLeche.NestedConstructorReading \
+  ConLeche.NestedBlockEta \
+  ConLeche.NestedBlockData \
+  ConLeche.NestedBlockPreservation \
+  ConLeche.NestedBlockFoundation \
+  ConLeche.NestedSignedFoundation
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
