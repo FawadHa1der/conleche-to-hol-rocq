@@ -1,0 +1,41 @@
+{
+  "recorded_utc": "2026-11-11T08:27:32.257490+00:00",
+  "command": "HOL_KEEP_BUILD=1 HOLLIGHT_DIR=/usr/share/hol-light ./hol-light/verify.sh",
+  "exit_code": 0,
+  "log": "logs/source-head5-hol.log",
+  "affected_theorems": [
+    "SOURCE_UNFOLD_INFO_SPEC",
+    "SOURCE_UNFOLD_FOUND_SPEC",
+    "SOURCE_UNFOLD_HEAD_SPEC",
+    "SOURCE_UNFOLD_DEFINITION_SPEC",
+    "SOURCE_UNFOLD_INFO_POSSIBLE",
+    "SOURCE_UNFOLD_FOUND_POSSIBLE",
+    "SOURCE_UNFOLD_AT_POSSIBLE",
+    "SOURCE_UNFOLDABLE_AGREES",
+    "SOURCE_UNFOLD_RECURSOR_DECLINES",
+    "SOURCE_UNFOLD_ARITY_DECLINES",
+    "SOURCE_RED_APPSPINE",
+    "SOURCE_UNFOLD_DEFINITION_SOUND",
+    "SOURCE_SAME_HEADS_NONAPPLICATION",
+    "SOURCE_SAME_HEADS_MIXED",
+    "SOURCE_SAME_HEADS_NONCONSTANT",
+    "SOURCE_SAME_HEADS_DISTINCT",
+    "SOURCE_SAME_HEADS_NAME_ONLY"
+  ],
+  "regression_theorems": [
+    "SOURCE_SAME_HEADS_NONAPPLICATION",
+    "SOURCE_SAME_HEADS_MIXED",
+    "SOURCE_SAME_HEADS_NONCONSTANT",
+    "SOURCE_SAME_HEADS_DISTINCT",
+    "SOURCE_SAME_HEADS_NAME_ONLY"
+  ],
+  "source_sha256": {
+    "hol-light/source_delta.ml": "895514b42ba2062b36f3804c62da52db2d314bceb71a694269d1109c4022309a",
+    "hol-light/source_head_tests.ml": "1c28bd612b5a71314622b9d8bf847f9a8a28fb96a263490e499c9e0ef1a3b3f1",
+    "hol-light/verify.sh": "7c3d288647da1a7c2806872964b3a392d99f263d2f79bcffe0509936a20982c3",
+    "verification/emit_hol_prelude.py": "64bfea43be7fc26b3e514d38a05703eeb28506e3f9b4c459e3e5931856a5bef3"
+  },
+  "retained_build": "/tmp/verify-con-leche.S3l5ZI",
+  "snapshot_note": "Root independently verified the corrected delta source and new regression module, runner/generator snapshots, all 529 prior copied files against the retained full replay, and all prior source hashes against current bytes. 5 auxiliary runners are not copied and remain unchanged.",
+  "scope": "Corrected a source-fidelity bug in HOL sameConstHeads: two repeated tuple wildcard fallbacks matched only equal pairs. Both now use total whole-pair fallbacks, as the source requires. Five kernel regressions cover nonapplications, mixed constant/nonconstant application heads, unequal nonconstant heads, unequal constant names and the same-name positive case with arbitrary universe lists. The full HOL dependency closure and final False-export regression replay successfully with the corrected definition. Complete knot equivariance, general block/recursor semantics, prelude semantic acceptance and whole cached/x64 acceptance remain open."
+}

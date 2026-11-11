@@ -35,8 +35,8 @@ let SOURCE_HEAD_HINT = new_definition
  `source_headHint env e = match getAppFn e with EConst c us -> source_headHintFound (Env_find env c) | _ -> HintOpaque`;;
 let SOURCE_SAME_CONST_HEADS = new_definition
  `source_sameConstHeads a b <=> match a,b with
-    EApp f1 a1,EApp f2 a2 -> (match getAppFn f1,getAppFn f2 with EConst n1 us1,EConst n2 us2 -> n1 = n2 | _,_ -> F)
-    | _,_ -> F`;;
+    EApp f1 a1,EApp f2 a2 -> (match getAppFn f1,getAppFn f2 with EConst n1 us1,EConst n2 us2 -> n1 = n2 | _ -> F)
+    | _ -> F`;;
 let SOURCE_UNFOLD_INFO_SPEC = prove
  (`!ci us args e'. source_unfoldInfo ci us args = SOME e' <=>
     ?cv value hint. ci = CIDefn cv value hint /\ LENGTH us = LENGTH (cv_lparams cv) /\
