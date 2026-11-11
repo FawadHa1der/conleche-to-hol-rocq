@@ -1,0 +1,31 @@
+{
+  "status": "coqc passed; independent combined coqchk pending",
+  "modules": [
+    {
+      "name": "GeneralBlockRecursorConstruction",
+      "path": "rocq/GeneralBlockRecursorConstruction.v",
+      "sha256": "e51d13fa4927b139b0a43343078a4fa0878809a4f9e04bfb1a882a80e0ef75ea"
+    },
+    {
+      "name": "GeneralFlatWitnessConstruction",
+      "path": "rocq/GeneralFlatWitnessConstruction.v",
+      "sha256": "6f98977a94119b49644600f5b65407dec04278649ef1b1e1eea0cf65ed82be24"
+    },
+    {
+      "name": "PlainCaseThreeGraphFit",
+      "path": "rocq/PlainCaseThreeGraphFit.v",
+      "sha256": "f96abde39a2cdae1c70ed44f1391f2ce3d8539a99918f0085c54bafd87bf859f"
+    }
+  ],
+  "cache": "/tmp/inductive-gap-current",
+  "logs": [
+    "verification/logs/rocq-general-stage-timing.log"
+  ],
+  "dependencies": "After rocq-runtime-major-and-eta-fabrication-checkpoint.json. GeneralFlatWitnessConstruction requires GeneralBlockRecursorConstruction; PlainCaseThreeGraphFit requires SourceRetainedConstructor and SourceCaseThreeArguments plus main1194.",
+  "limitations": "Construction remains explicitly flat/own targets; arbitrary nested containers remain unfinished. Runtime At integration remains. The same actual Result.final carries former/constructor/recursor assignments. Foundation C/M/H and OccChoice/TupleExt/TreeMeta remain explicit theorem parameters.",
+  "independent_kernel_audit": {
+    "status": "passed",
+    "checkpoint": "verification/logs/rocq-foundation-and-shared-recursor-checkpoint.json",
+    "module_count": 1208
+  }
+}
