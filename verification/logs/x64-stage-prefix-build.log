@@ -1,0 +1,253 @@
+CHECK AguaLStageCalls
+Chars 145 - 198 [From~Stdlib~Require~Import~Lis...] 0.064 secs (0.047u,0.016s)
+Chars 199 - 248 [From~ConLeche~Require~Import~A...] 0.077 secs (0.068u,0.008s)
+Chars 249 - 290 [Import~ListNotations~AguaL~Agu...] 0. secs (0.u,0.s)
+Chars 291 - 315 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 316 - 341 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 342 - 365 [Module~AguaLStageCalls.] 0. secs (0.u,0.s)
+Chars 367 - 480 [Definition~initialStageCalls~t...] 0.001 secs (0.001u,0.s)
+Chars 482 - 701 [Theorem~stage_call_then~p~k~sl...] 0.001 secs (0.001u,0.s)
+Chars 702 - 708 [Proof.] 0. secs (0.u,0.s)
+Chars 711 - 747 [cbn[step~evalArgs~bind];~intro...] 0. secs (0.u,0.s)
+Chars 750 - 803 [destruct~(bind_ok~Run)~as~[[si...] 0. secs (0.u,0.s)
+Chars 806 - 862 [destruct~(bind_ok~Call)~as~[[v...] 0. secs (0.u,0.s)
+Chars 865 - 923 [inversion~Result;~subst~signal...] 0.002 secs (0.002u,0.s)
+Chars 924 - 928 [Qed.] 0.003 secs (0.003u,0.s)
+Closed under the global context
+Chars 930 - 964 [Print~Assumptions~stage_call_t...] 0.001 secs (0.001u,0.s)
+Chars 965 - 985 [End~AguaLStageCalls.] 0. secs (0.u,0.s)
+EXIT AguaLStageCalls 0; seconds 0.20; peakKiB 154488; minAvailableKiB 5596776
+CHECK AguaLInitialStages
+Chars 216 - 283 [From~Stdlib~Require~Import~Lis...] 0.136 secs (0.109u,0.027s)
+Chars 284 - 422 [From~ConLeche~Require~Import~X...] 0.011 secs (0.009u,0.001s)
+Chars 423 - 553 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 554 - 578 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 579 - 601 [Open~Scope~list_scope.] 0. secs (0.u,0.s)
+Chars 602 - 627 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 628 - 654 [Module~AguaLInitialStages.] 0. secs (0.u,0.s)
+Chars 656 - 1180 [Theorem~initial_stages_success...] 0.002 secs (0.002u,0.s)
+Chars 1181 - 1187 [Proof.] 0. secs (0.u,0.s)
+Chars 1190 - 1242 [intros~CapLookup~PinLookup~Inc...] 0. secs (0.u,0.s)
+Chars 1245 - 1397 [destruct~~(@stage_call_then~p~...] 0.001 secs (0.001u,0.s)
+Chars 1400 - 1535 [destruct~~(@capacity_invoke_su...] 0. secs (0.u,0.s)
+Chars 1538 - 1563 [subst~capValues~afterCap.] 0. secs (0.u,0.s)
+Chars 1566 - 1708 [destruct~~(@stage_call_then~p~...] 0. secs (0.u,0.s)
+Chars 1711 - 1888 [destruct~~(@pin_invoke_success...] 0. secs (0.u,0.s)
+Chars 1891 - 1932 [rewrite~setLocs_heap~in~PinMem...] 0. secs (0.u,0.s)
+Chars 1935 - 2004 [split;~[~apply~capacities_natu...] 0. secs (0.u,0.s)
+Chars 2007 - 2111 [exists~(setLocs~afterPins~[2%n...] 0. secs (0.u,0.s)
+Chars 2112 - 2116 [Qed.] 0.004 secs (0.004u,0.s)
+Closed under the global context
+Chars 2118 - 2159 [Print~Assumptions~initial_stag...] 0.229 secs (0.225u,0.003s)
+Chars 2160 - 2183 [End~AguaLInitialStages.] 0. secs (0.u,0.s)
+EXIT AguaLInitialStages 0; seconds 0.47; peakKiB 202792; minAvailableKiB 5407800
+CHECK AguaLInitialStagePost
+Chars 207 - 274 [From~Stdlib~Require~Import~Lis...] 0.132 secs (0.101u,0.031s)
+Chars 275 - 504 [From~ConLeche~Require~Import~X...] 0.012 secs (0.009u,0.003s)
+Chars 505 - 726 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 727 - 751 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 752 - 774 [Open~Scope~list_scope.] 0. secs (0.u,0.s)
+Chars 775 - 800 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 801 - 830 [Module~AguaLInitialStagePost.] 0. secs (0.u,0.s)
+Chars 832 - 1352 [Theorem~initial_stages_post~p~...] 0.002 secs (0.002u,0.s)
+Chars 1353 - 1359 [Proof.] 0. secs (0.u,0.s)
+Chars 1362 - 1415 [intros~Cap~Pin~Included~DataFi...] 0. secs (0.u,0.s)
+Chars 1418 - 1544 [destruct~~(@initial_stages_suc...] 0. secs (0.u,0.s)
+Chars 1547 - 1580 [assert~(Bytes~:~BytePreserved~...] 0. secs (0.u,0.s)
+Chars 1583 - 1584 [{] 0. secs (0.u,0.s)
+Chars 1585 - 1736 [apply~~(@step_no_byte_writes~p...] 0. secs (0.u,0.s)
+Chars 1737 - 1738 [}] 0. secs (0.u,0.s)
+Chars 1741 - 1747 [split.] 0. secs (0.u,0.s)
+Chars 1750 - 1751 [-] 0. secs (0.u,0.s)
+Chars 1752 - 1804 [apply~capacities_sizes~with~(s...] 0. secs (0.u,0.s)
+Chars 1809 - 1911 [exact~~~(post_sizes~~~~~~(@fso...] 0. secs (0.u,0.s)
+Chars 1914 - 1915 [-] 0. secs (0.u,0.s)
+Chars 1916 - 1965 [split;~[~exact~Bytes~|~rewrite...] 0. secs (0.u,0.s)
+Chars 1966 - 1970 [Qed.] 0.001 secs (0.001u,0.s)
+Closed under the global context
+Chars 1972 - 2010 [Print~Assumptions~initial_stag...] 0.319 secs (0.31u,0.008s)
+Chars 2011 - 2037 [End~AguaLInitialStagePost.] 0. secs (0.u,0.s)
+EXIT AguaLInitialStagePost 0; seconds 0.55; peakKiB 205764; minAvailableKiB 5544500
+CHECK AguaLInitialStageRun
+Chars 213 - 280 [From~Stdlib~Require~Import~Lis...] 0.131 secs (0.107u,0.023s)
+Chars 281 - 447 [From~ConLeche~Require~Import~X...] 0.013 secs (0.01u,0.002s)
+Chars 448 - 606 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 607 - 631 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 632 - 654 [Open~Scope~list_scope.] 0. secs (0.u,0.s)
+Chars 655 - 680 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 681 - 709 [Module~AguaLInitialStageRun.] 0. secs (0.u,0.s)
+Chars 711 - 1270 [Theorem~initial_stage_run~p~na...] 0.002 secs (0.002u,0.s)
+Chars 1271 - 1277 [Proof.] 0. secs (0.u,0.s)
+Chars 1280 - 1335 [intros~Lookup~Cap~Pin~Included...] 0. secs (0.u,0.s)
+Chars 1338 - 1445 [pose~proof~~(@lookup_no_byte_w...] 0. secs (0.u,0.s)
+Chars 1448 - 1488 [change~(noByteWrites~tail~=~tr...] 0. secs (0.u,0.s)
+Chars 1491 - 1587 [rewrite~~(@run_lookup~p~fuel~n...] 0. secs (0.u,0.s)
+Chars 1590 - 1632 [destruct~fuel~as~[|~fuel];~[~d...] 0. secs (0.u,0.s)
+Chars 1635 - 1770 [destruct~~(step~p~(exec~p~fuel...] 0.001 secs (0.001u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLInitialStageRun.v", line 30, characters 6-18:
+Error: No primitive equality found.
+
+EXIT AguaLInitialStageRun 1; seconds 0.21; peakKiB 158532; minAvailableKiB 6030584
+CHECK AguaLInitialStageRun
+Chars 213 - 280 [From~Stdlib~Require~Import~Lis...] 0.163 secs (0.137u,0.026s)
+Chars 281 - 447 [From~ConLeche~Require~Import~X...] 0.014 secs (0.013u,0.001s)
+Chars 448 - 606 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 607 - 631 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 632 - 654 [Open~Scope~list_scope.] 0. secs (0.u,0.s)
+Chars 655 - 680 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 681 - 709 [Module~AguaLInitialStageRun.] 0. secs (0.u,0.s)
+Chars 711 - 1270 [Theorem~initial_stage_run~p~na...] 0.002 secs (0.002u,0.s)
+Chars 1271 - 1277 [Proof.] 0. secs (0.u,0.s)
+Chars 1280 - 1335 [intros~Lookup~Cap~Pin~Included...] 0. secs (0.u,0.s)
+Chars 1338 - 1445 [pose~proof~~(@lookup_no_byte_w...] 0. secs (0.u,0.s)
+Chars 1448 - 1488 [change~(noByteWrites~tail~=~tr...] 0. secs (0.u,0.s)
+Chars 1491 - 1587 [rewrite~~(@run_lookup~p~fuel~n...] 0. secs (0.u,0.s)
+Chars 1590 - 1632 [destruct~fuel~as~[|~fuel];~[~d...] 0. secs (0.u,0.s)
+Chars 1635 - 1658 [cbn[exec~body]~in~Run.] 0. secs (0.u,0.s)
+Chars 1661 - 1796 [destruct~~(step~p~(exec~p~fuel...] 0.001 secs (0.001u,0.s)
+Chars 1799 - 1833 [inversion~Run;~subst~values~fi...] 0.001 secs (0.001u,0.s)
+Chars 1836 - 2008 [destruct~~(@initial_stages_pos...] 0. secs (0.u,0.s)
+Chars 2011 - 2092 [split;~~[~exact~Bounds~~|~spli...] 0. secs (0.u,0.s)
+Chars 2093 - 2097 [Qed.] 0.002 secs (0.002u,0.s)
+Closed under the global context
+Chars 2099 - 2135 [Print~Assumptions~initial_stag...] 0.318 secs (0.312u,0.005s)
+Chars 2136 - 2161 [End~AguaLInitialStageRun.] 0. secs (0.u,0.s)
+EXIT AguaLInitialStageRun 0; seconds 0.56; peakKiB 206084; minAvailableKiB 5790028
+CHECK AguaCheckerInitialStages
+Chars 136 - 203 [From~Stdlib~Require~Import~Lis...] 0.129 secs (0.112u,0.016s)
+Chars 204 - 706 [From~ConLeche~Require~Import~X...] 0.437 secs (0.224u,0.069s)
+Chars 707 - 923 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 924 - 948 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 949 - 971 [Open~Scope~list_scope.] 0. secs (0.u,0.s)
+Chars 972 - 997 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 998 - 1908 [Definition~checkerPhaseARest~:...] 0.006 secs (0.006u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaCheckerInitialStages.v", line 16, characters 794-813:
+Error: The reference X64CompilerBin.BAdd was not found in the current
+environment.
+
+EXIT AguaCheckerInitialStages 1; seconds 0.68; peakKiB 450432; minAvailableKiB 5127060
+CHECK AguaCheckerInitialStages
+Chars 136 - 203 [From~Stdlib~Require~Import~Lis...] 0.128 secs (0.105u,0.023s)
+Chars 204 - 721 [From~ConLeche~Require~Import~X...] 0.281 secs (0.237u,0.042s)
+Chars 722 - 938 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 939 - 963 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 964 - 986 [Open~Scope~list_scope.] 0. secs (0.u,0.s)
+Chars 987 - 1012 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 1013 - 1923 [Definition~checkerPhaseARest~:...] 0.005 secs (0.005u,0.s)
+Chars 1924 - 2038 [Theorem~checker_phase_a_defini...] 0. secs (0.u,0.s)
+Chars 2039 - 2045 [Proof.] 0. secs (0.u,0.s)
+Chars 2046 - 2070 [vm_compute;~reflexivity.] 0.019 secs (0.019u,0.s)
+Chars 2071 - 2075 [Qed.] 0.004 secs (0.004u,0.s)
+Chars 2076 - 2211 [Theorem~checker_phase_a_lookup...] 0. secs (0.u,0.s)
+Chars 2212 - 2218 [Proof.] 0. secs (0.u,0.s)
+Chars 2219 - 2281 [rewrite~<-~checker_phase_a_def...] 0.994 secs (0.976u,0.014s)
+Chars 2282 - 2286 [Qed.] 0.005 secs (0.005u,0.s)
+Chars 2287 - 2497 [Definition~CheckerInitialStage...] 0.002 secs (0.002u,0.s)
+Chars 2498 - 2606 [#[local]~Opaque~checkerTable~c...] 0. secs (0.u,0.s)
+Chars 2607 - 2877 [Theorem~checker_phase_a_initia...] 0. secs (0.u,0.s)
+Chars 2878 - 2884 [Proof.] 0. secs (0.u,0.s)
+Chars 2887 - 2897 [intro~Run.] 0. secs (0.u,0.s)
+Chars 2900 - 3425 [destruct~~(@initial_stage_run~...] 0.002 secs (0.002u,0.s)
+Chars 3428 - 3489 [unfold~CheckerInitialStageFact...] 0.001 secs (0.001u,0.s)
+Chars 3492 - 3493 [-] 0. secs (0.u,0.s)
+Chars 3494 - 3540 [rewrite~Bytes;~apply~initial_h...] 0. secs (0.u,0.s)
+Chars 3543 - 3544 [-] 0. secs (0.u,0.s)
+Chars 3545 - 3612 [split;~[~rewrite~Bytes;~apply~...] 0.001 secs (0.001u,0.s)
+Chars 3613 - 3617 [Qed.] 0.002 secs (0.002u,0.s)
+Chars 3618 - 3867 [Theorem~checker_mode3_initial~...] 0. secs (0.u,0.s)
+Chars 3868 - 3874 [Proof.] 0. secs (0.u,0.s)
+Chars 3877 - 3926 [intro~Run;~rewrite~checker_mod...] 0. secs (0.u,0.s)
+Chars 3929 - 3958 [unfold~mapResult,~bind~in~Run.] 0. secs (0.u,0.s)
+Chars 3961 - 4142 [destruct~~(run~AguaCheckerSour...] 0.001 secs (0.001u,0.s)
+Chars 4145 - 4205 [cbn[firstResult]~in~Run;~inver...] 0.001 secs (0.001u,0.s)
+Chars 4208 - 4293 [exact~~~(@checker_phase_a_init...] 0. secs (0.u,0.s)
+Chars 4294 - 4298 [Qed.] 0.004 secs (0.004u,0.s)
+Chars 4299 - 4457 [Theorem~checker_driver_first_i...] 0.001 secs (0.001u,0.s)
+Chars 4458 - 4464 [Proof.] 0. secs (0.u,0.s)
+Chars 4467 - 4553 [unfold~checkerDriverFirst;~rew...] 0. secs (0.u,0.s)
+Chars 4554 - 4558 [Qed.] 0. secs (0.u,0.s)
+EXIT AguaCheckerInitialStages 0; seconds 1.54; peakKiB 545492; minAvailableKiB 4579092
+CHECK AguaCheckerDriverInitialStages
+Chars 196 - 249 [From~Stdlib~Require~Import~Lis...] 0.062 secs (0.056u,0.006s)
+Chars 250 - 616 [From~ConLeche~Require~Import~X...] 0.347 secs (0.282u,0.063s)
+Chars 617 - 830 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 831 - 853 [Open~Scope~list_scope.] 0. secs (0.u,0.s)
+Chars 854 - 879 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 880 - 1058 [Definition~CheckerDriverInitia...] 0.001 secs (0.001u,0.s)
+Chars 1059 - 1194 [Theorem~checker_source_accepta...] 0. secs (0.u,0.s)
+Chars 1195 - 1201 [Proof.] 0. secs (0.u,0.s)
+Chars 1204 - 1287 [intros~[values~[memory~[Run~Ac...] 0. secs (0.u,0.s)
+Chars 1290 - 1356 [exact~(checker_driver_first_in...] 0. secs (0.u,0.s)
+Chars 1357 - 1361 [Qed.] 0. secs (0.u,0.s)
+Chars 1362 - 1524 [Theorem~checker_source_accepta...] 0. secs (0.u,0.s)
+Chars 1525 - 1531 [Proof.] 0. secs (0.u,0.s)
+Chars 1534 - 1689 [intro~Accept;~~destruct~(check...] 0.001 secs (0.001u,0.s)
+Chars 1690 - 1694 [Qed.] 0.002 secs (0.001u,0.s)
+Chars 1695 - 2409 [Theorem~checker_driver_initial...] 0.002 secs (0.002u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaCheckerDriverInitialStages.v", line 36, characters 30-31:
+Error:
+In environment
+h : Host (code checkerFile)
+base : nat
+size : nat
+ip : nat
+pp : nat
+sp : nat
+input : list byte
+pins : list byte
+target : word
+original : data
+s : state
+The term "0" has type "nat" while it is expected to have type "BinNums.Z".
+
+EXIT AguaCheckerDriverInitialStages 1; seconds 0.50; peakKiB 466700; minAvailableKiB 4007032
+CHECK AguaCheckerDriverInitialStages
+Chars 196 - 263 [From~Stdlib~Require~Import~Lis...] 0.127 secs (0.107u,0.02s)
+Chars 264 - 630 [From~ConLeche~Require~Import~X...] 0.281 secs (0.221u,0.058s)
+Chars 631 - 844 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 845 - 867 [Open~Scope~list_scope.] 0. secs (0.u,0.s)
+Chars 868 - 893 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 894 - 1072 [Definition~CheckerDriverInitia...] 0.001 secs (0.001u,0.s)
+Chars 1073 - 1208 [Theorem~checker_source_accepta...] 0. secs (0.u,0.s)
+Chars 1209 - 1215 [Proof.] 0. secs (0.u,0.s)
+Chars 1218 - 1301 [intros~[values~[memory~[Run~Ac...] 0.001 secs (0.001u,0.s)
+Chars 1304 - 1370 [exact~(checker_driver_first_in...] 0. secs (0.u,0.s)
+Chars 1371 - 1375 [Qed.] 0. secs (0.u,0.s)
+Chars 1376 - 1538 [Theorem~checker_source_accepta...] 0. secs (0.u,0.s)
+Chars 1539 - 1545 [Proof.] 0. secs (0.u,0.s)
+Chars 1548 - 1703 [intro~Accept;~~destruct~(check...] 0.001 secs (0.001u,0.s)
+Chars 1704 - 1708 [Qed.] 0.002 secs (0.002u,0.s)
+Chars 1709 - 2423 [Theorem~checker_driver_initial...] 0.002 secs (0.002u,0.s)
+Chars 2424 - 2430 [Proof.] 0. secs (0.u,0.s)
+Chars 2433 - 2572 [intro~Call;~eapply~eventually_...] 0.001 secs (0.001u,0.s)
+Chars 2575 - 2624 [intros~s~[Return~Accept];~spli...] 0.001 secs (0.001u,0.s)
+Chars 2627 - 2691 [intros~Status~Value;~pose~proo...] 0. secs (0.u,0.s)
+Chars 2694 - 2800 [split;~~[~apply~checker_source...] 0. secs (0.u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaCheckerDriverInitialStages.v", line 44, characters 56-92:
+Error: Unable to find an instance for the variable input.
+
+EXIT AguaCheckerDriverInitialStages 1; seconds 0.52; peakKiB 455724; minAvailableKiB 5170920
+CHECK AguaCheckerDriverInitialStages
+Chars 196 - 263 [From~Stdlib~Require~Import~Lis...] 0.145 secs (0.128u,0.017s)
+Chars 264 - 630 [From~ConLeche~Require~Import~X...] 0.35 secs (0.3u,0.049s)
+Chars 631 - 844 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 845 - 867 [Open~Scope~list_scope.] 0. secs (0.u,0.s)
+Chars 868 - 893 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 894 - 1072 [Definition~CheckerDriverInitia...] 0.001 secs (0.u,0.s)
+Chars 1073 - 1208 [Theorem~checker_source_accepta...] 0. secs (0.u,0.s)
+Chars 1209 - 1215 [Proof.] 0. secs (0.u,0.s)
+Chars 1218 - 1301 [intros~[values~[memory~[Run~Ac...] 0.001 secs (0.001u,0.s)
+Chars 1304 - 1370 [exact~(checker_driver_first_in...] 0. secs (0.u,0.s)
+Chars 1371 - 1375 [Qed.] 0. secs (0.u,0.s)
+Chars 1376 - 1538 [Theorem~checker_source_accepta...] 0. secs (0.u,0.s)
+Chars 1539 - 1545 [Proof.] 0. secs (0.u,0.s)
+Chars 1548 - 1703 [intro~Accept;~~destruct~(check...] 0.001 secs (0.001u,0.s)
+Chars 1704 - 1708 [Qed.] 0.002 secs (0.002u,0.s)
+Chars 1709 - 2423 [Theorem~checker_driver_initial...] 0.002 secs (0.002u,0.s)
+Chars 2424 - 2430 [Proof.] 0. secs (0.u,0.s)
+Chars 2433 - 2572 [intro~Call;~eapply~eventually_...] 0.001 secs (0.001u,0.s)
+Chars 2575 - 2624 [intros~s~[Return~Accept];~spli...] 0.001 secs (0.001u,0.s)
+Chars 2627 - 2691 [intros~Status~Value;~pose~proo...] 0. secs (0.u,0.s)
+Chars 2694 - 2831 [split;~~[~exact~(checker_sourc...] 0. secs (0.u,0.s)
+Chars 2832 - 2836 [Qed.] 0.003 secs (0.003u,0.s)
+EXIT AguaCheckerDriverInitialStages 0; seconds 0.58; peakKiB 471596; minAvailableKiB 4894016
