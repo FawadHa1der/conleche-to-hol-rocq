@@ -1,0 +1,1227 @@
+CHECK AguaLArenaGrowZeroCode
+Chars 142 - 209 [From~Stdlib~Require~Import~Lis...] 0.124 secs (0.103u,0.02s)
+Chars 210 - 269 [From~ConLeche~Require~Import~X...] 0.006 secs (0.004u,0.002s)
+Chars 270 - 321 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 322 - 341 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 342 - 367 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 368 - 398 [Module~AguaLArenaGrowZeroCode.] 0. secs (0.u,0.s)
+Chars 399 - 503 [Definition~zeroAddress~n~:=~~~...] 0.001 secs (0.u,0.s)
+Chars 504 - 588 [Definition~zeroAddressWord~x~n...] 0. secs (0.u,0.s)
+Chars 589 - 754 [Fixpoint~zeroStatements~sa~off...] 0. secs (0.u,0.s)
+Chars 755 - 922 [Fixpoint~zeroStoresMem~sa~m~ti...] 0. secs (0.u,0.s)
+Chars 923 - 999 [Definition~zeroOffsets~:=~~~[0...] 0. secs (0.u,0.s)
+Chars 1000 - 1126 [Definition~zeroAdvance~:=~~~Se...] 0. secs (0.u,0.s)
+Chars 1127 - 1199 [Definition~growZeroBody~sa~:=~...] 0. secs (0.u,0.s)
+Chars 1200 - 1289 [Definition~growZeroLoop~sa~:=~...] 0. secs (0.u,0.s)
+Chars 1290 - 1474 [Definition~growZeroStep~sa~s~:...] 0. secs (0.u,0.s)
+Chars 1475 - 1567 [Theorem~zero_address_eval~n~s~...] 0. secs (0.u,0.s)
+Chars 1568 - 1574 [Proof.] 0. secs (0.u,0.s)
+Chars 1575 - 1647 [unfold~zeroAddress,~zeroAddres...] 0. secs (0.u,0.s)
+Chars 1648 - 1652 [Qed.] 0. secs (0.u,0.s)
+Chars 1653 - 1680 [End~AguaLArenaGrowZeroCode.] 0. secs (0.u,0.s)
+EXIT AguaLArenaGrowZeroCode 0; seconds 0.21; peakKiB 160964; minAvailableKiB 5908192
+CHECK AguaLArenaGrowZeroStep
+Chars 120 - 187 [From~Stdlib~Require~Import~Lis...] 0.131 secs (0.112u,0.019s)
+Chars 188 - 284 [From~ConLeche~Require~Import~X...] 0.011 secs (0.008u,0.002s)
+Chars 285 - 373 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 374 - 393 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 394 - 419 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 420 - 450 [Module~AguaLArenaGrowZeroStep.] 0. secs (0.u,0.s)
+Chars 451 - 468 [#[local]~Opaque~U~W.] 0. secs (0.u,0.s)
+Chars 469 - 678 [Theorem~zero_stores_run~p~k~sa...] 0.001 secs (0.001u,0.s)
+Chars 679 - 685 [Proof.] 0. secs (0.u,0.s)
+Chars 688 - 744 [revert~s;~induction~offsets~as...] 0. secs (0.u,0.s)
+Chars 747 - 748 [-] 0. secs (0.u,0.s)
+Chars 749 - 771 [destruct~s;~exact~Run.] 0. secs (0.u,0.s)
+Chars 774 - 775 [-] 0. secs (0.u,0.s)
+Chars 776 - 868 [cbn[zeroStatements~step]~in~Ru...] 0. secs (0.u,0.s)
+Chars 873 - 1017 [destruct~~(bound~(zeroAddressW...] 0.001 secs (0.001u,0.s)
+Chars 1022 - 1077 [specialize~(IH~_~Run);~cbn[set...] 0. secs (0.u,0.s)
+Chars 1082 - 1282 [change~~~(step~p~k~tail~~~~~~(...] 0. secs (0.u,0.s)
+Chars 1283 - 1287 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1288 - 1401 [Theorem~grow_zero_step~p~k~sa~...] 0. secs (0.u,0.s)
+Chars 1402 - 1408 [Proof.] 0. secs (0.u,0.s)
+Chars 1411 - 1528 [intro~Run;~apply~zero_stores_r...] 0.001 secs (0.001u,0.s)
+Chars 1531 - 1616 [injection~Run~as~Signal~State;...] 0. secs (0.u,0.s)
+Chars 1617 - 1621 [Qed.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 1622 - 1655 [Print~Assumptions~grow_zero_step.] 0.001 secs (0.001u,0.s)
+Chars 1656 - 1683 [End~AguaLArenaGrowZeroStep.] 0. secs (0.u,0.s)
+EXIT AguaLArenaGrowZeroStep 0; seconds 0.23; peakKiB 162064; minAvailableKiB 5910688
+CHECK AguaLArenaGrowZeroLoop
+Chars 155 - 246 [From~Stdlib~Require~Import~Lis...] 0.129 secs (0.102u,0.027s)
+Chars 247 - 353 [From~ConLeche~Require~Import~X...] 0.013 secs (0.01u,0.002s)
+Chars 354 - 452 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 453 - 472 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 473 - 498 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 499 - 529 [Module~AguaLArenaGrowZeroLoop.] 0. secs (0.u,0.s)
+Chars 530 - 547 [#[local]~Opaque~U~W.] 0. secs (0.u,0.s)
+Chars 548 - 663 [Fixpoint~zeroIterations~sa~n~s...] 0.001 secs (0.u,0.s)
+Chars 665 - 759 [Lemma~decrement_count~e~:~~~U~...] 0. secs (0.u,0.s)
+Chars 760 - 766 [Proof.] 0. secs (0.u,0.s)
+Chars 769 - 816 [intro~Nonzero;~pose~proof~(U_r...] 0. secs (0.u,0.s)
+Chars 819 - 856 [assert~(Value~:~U~(sub~e~(W~1)...] 0. secs (0.u,0.s)
+Chars 859 - 860 [{] 0. secs (0.u,0.s)
+Chars 861 - 912 [rewrite~sub_unsigned,~one_unsi...] 0.001 secs (0.001u,0.s)
+Chars 913 - 914 [}] 0. secs (0.u,0.s)
+Chars 917 - 979 [rewrite~Value;~rewrite~<-~Z2Na...] 0.001 secs (0.001u,0.s)
+Chars 980 - 984 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 986 - 1137 [Theorem~grow_zero_loop~p~fuel~...] 0. secs (0.u,0.s)
+Chars 1138 - 1144 [Proof.] 0. secs (0.u,0.s)
+Chars 1147 - 1225 [revert~s~r~t;~induction~fuel~a...] 0. secs (0.u,0.s)
+Chars 1228 - 1294 [change~(step~p~(exec~p~fuel)~(...] 0. secs (0.u,0.s)
+Chars 1297 - 1368 [unfold~growZeroLoop~in~Run;~cb...] 0. secs (0.u,0.s)
+Chars 1371 - 1400 [rewrite~zero_unsigned~in~Run.] 0. secs (0.u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLArenaGrowZeroLoop.v", line 29, characters 2-30:
+Error: Found no subterm matching "U (W 0)" in Run.
+
+EXIT AguaLArenaGrowZeroLoop 1; seconds 0.21; peakKiB 157968; minAvailableKiB 5437136
+CHECK AguaLArenaGrowZeroLoop
+Chars 155 - 246 [From~Stdlib~Require~Import~Lis...] 0.131 secs (0.104u,0.026s)
+Chars 247 - 353 [From~ConLeche~Require~Import~X...] 0.012 secs (0.011u,0.s)
+Chars 354 - 452 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 453 - 472 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 473 - 498 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 499 - 529 [Module~AguaLArenaGrowZeroLoop.] 0. secs (0.u,0.s)
+Chars 530 - 547 [#[local]~Opaque~U~W.] 0. secs (0.u,0.s)
+Chars 548 - 663 [Fixpoint~zeroIterations~sa~n~s...] 0.001 secs (0.u,0.s)
+Chars 665 - 759 [Lemma~decrement_count~e~:~~~U~...] 0. secs (0.u,0.s)
+Chars 760 - 766 [Proof.] 0. secs (0.u,0.s)
+Chars 769 - 816 [intro~Nonzero;~pose~proof~(U_r...] 0. secs (0.u,0.s)
+Chars 819 - 856 [assert~(Value~:~U~(sub~e~(W~1)...] 0. secs (0.u,0.s)
+Chars 859 - 860 [{] 0. secs (0.u,0.s)
+Chars 861 - 912 [rewrite~sub_unsigned,~one_unsi...] 0.001 secs (0.001u,0.s)
+Chars 913 - 914 [}] 0. secs (0.u,0.s)
+Chars 917 - 979 [rewrite~Value;~rewrite~<-~Z2Na...] 0. secs (0.u,0.s)
+Chars 980 - 984 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 986 - 1137 [Theorem~grow_zero_loop~p~fuel~...] 0. secs (0.u,0.s)
+Chars 1138 - 1144 [Proof.] 0. secs (0.u,0.s)
+Chars 1147 - 1225 [revert~s~r~t;~induction~fuel~a...] 0. secs (0.u,0.s)
+Chars 1228 - 1294 [change~(step~p~(exec~p~fuel)~(...] 0. secs (0.u,0.s)
+Chars 1297 - 1368 [unfold~growZeroLoop~in~Run;~cb...] 0. secs (0.u,0.s)
+Chars 1371 - 1419 [unfold~eqb~in~Run;~rewrite~zer...] 0. secs (0.u,0.s)
+Chars 1422 - 1480 [destruct~(U~(locals~s~8)~=?~0)...] 0. secs (0.u,0.s)
+Chars 1483 - 1484 [-] 0. secs (0.u,0.s)
+Chars 1485 - 1535 [apply~Z.eqb_eq~in~Guard;~inver...] 0.001 secs (0.001u,0.s)
+Chars 1540 - 1574 [rewrite~Guard;~split;~reflexiv...] 0. secs (0.u,0.s)
+Chars 1577 - 1578 [-] 0. secs (0.u,0.s)
+Chars 1579 - 1604 [apply~Z.eqb_neq~in~Guard.] 0. secs (0.u,0.s)
+Chars 1609 - 1734 [destruct~(step~p~(exec~p~fuel)...] 0.001 secs (0.001u,0.s)
+Chars 1739 - 1820 [destruct~(grow_zero_step~p~(ex...] 0. secs (0.u,0.s)
+Chars 1825 - 1918 [subst~signal~mid;~~change~(exe...] 0. secs (0.u,0.s)
+Chars 1923 - 1989 [destruct~(IH~_~_~_~Run)~as~[Si...] 0. secs (0.u,0.s)
+Chars 1994 - 2061 [rewrite~(decrement_count~(loca...] 0. secs (0.u,0.s)
+Chars 2066 - 2078 [exact~State.] 0. secs (0.u,0.s)
+Chars 2079 - 2083 [Qed.] 0.003 secs (0.002u,0.s)
+Closed under the global context
+Chars 2084 - 2117 [Print~Assumptions~grow_zero_loop.] 0.218 secs (0.212u,0.005s)
+Chars 2118 - 2145 [End~AguaLArenaGrowZeroLoop.] 0. secs (0.u,0.s)
+EXIT AguaLArenaGrowZeroLoop 0; seconds 0.43; peakKiB 199452; minAvailableKiB 5750440
+CHECK AguaLArenaGrowZeroMemory
+Chars 118 - 209 [From~Stdlib~Require~Import~Lis...] 0.139 secs (0.115u,0.024s)
+Chars 210 - 308 [From~ConLeche~Require~Import~X...] 0.012 secs (0.006u,0.006s)
+Chars 309 - 399 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 400 - 419 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 420 - 445 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 446 - 478 [Module~AguaLArenaGrowZeroMemory.] 0. secs (0.u,0.s)
+Chars 479 - 500 [#[local]~Opaque~U~W~add.] 0. secs (0.u,0.s)
+Chars 501 - 628 [Theorem~zero_stores_size~sa~of...] 0.001 secs (0.u,0.s)
+Chars 629 - 635 [Proof.] 0. secs (0.u,0.s)
+Chars 636 - 751 [revert~m;~induction~offsets;~i...] 0.001 secs (0.u,0.001s)
+Chars 752 - 756 [Qed.] 0. secs (0.u,0.s)
+Chars 757 - 857 [Theorem~zero_stores_bytes~sa~o...] 0. secs (0.u,0.s)
+Chars 858 - 864 [Proof.] 0. secs (0.u,0.s)
+Chars 865 - 969 [revert~m;~induction~offsets;~i...] 0. secs (0.u,0.s)
+Chars 970 - 974 [Qed.] 0. secs (0.u,0.s)
+Chars 975 - 1081 [Theorem~zero_stores_globals~sa...] 0. secs (0.u,0.s)
+Chars 1082 - 1088 [Proof.] 0. secs (0.u,0.s)
+Chars 1089 - 1193 [revert~m;~induction~offsets;~i...] 0. secs (0.u,0.s)
+Chars 1194 - 1198 [Qed.] 0. secs (0.u,0.s)
+Chars 1200 - 1288 [Definition~zeroHits~x~offsets~...] 0. secs (0.u,0.s)
+Chars 1289 - 1556 [Theorem~zero_stores_read~sa~of...] 0. secs (0.u,0.s)
+Chars 1557 - 1563 [Proof.] 0. secs (0.u,0.s)
+Chars 1566 - 1692 [revert~m;~induction~offsets~as...] 0. secs (0.u,0.s)
+Chars 1695 - 1727 [cbn[zeroStoresMem];~rewrite~IH.] 0. secs (0.u,0.s)
+Chars 1730 - 1731 [-] 0. secs (0.u,0.s)
+Chars 1732 - 1787 [rewrite~read_word_set64,~(Boun...] 0. secs (0.u,0.s)
+Chars 1792 - 1949 [cbn[zeroHits~existsb];~~destru...] 0.002 secs (0.002u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLArenaGrowZeroMemory.v", line 30, characters 87-98:
+Error:
+In environment
+sa, n : nat
+ns : list nat
+t, x : word
+a : tiered
+q : word
+IH :
+  forall m : mem,
+  (forall n : nat,
+   In n ns -> bound (zeroAddressWord x n) (words m (tierA sa t)) = true) ->
+  readWord (zeroStoresMem sa m t x ns) a q =
+  (if true && zeroHits x ns q then W 0 else readWord m a q)
+m : mem
+Bounds :
+  forall n0 : nat,
+  In n0 (n :: ns) ->
+  bound (zeroAddressWord x n0) (words m (tierA sa t)) = true
+Unable to unify "if true && (true || true) then W 0 else readWord m a q" with
+ "if true && zeroHits x ns q
+  then W 0
+  else if true && true && true then W 0 else readWord m a q".
+
+EXIT AguaLArenaGrowZeroMemory 1; seconds 0.20; peakKiB 153732; minAvailableKiB 5822464
+CHECK AguaLArenaGrowZeroMemory
+Chars 118 - 209 [From~Stdlib~Require~Import~Lis...] 0.131 secs (0.111u,0.019s)
+Chars 210 - 308 [From~ConLeche~Require~Import~X...] 0.011 secs (0.01u,0.s)
+Chars 309 - 399 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 400 - 419 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 420 - 445 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 446 - 478 [Module~AguaLArenaGrowZeroMemory.] 0. secs (0.u,0.s)
+Chars 479 - 500 [#[local]~Opaque~U~W~add.] 0. secs (0.u,0.s)
+Chars 501 - 628 [Theorem~zero_stores_size~sa~of...] 0.001 secs (0.001u,0.s)
+Chars 629 - 635 [Proof.] 0. secs (0.u,0.s)
+Chars 636 - 751 [revert~m;~induction~offsets;~i...] 0.001 secs (0.001u,0.s)
+Chars 752 - 756 [Qed.] 0. secs (0.u,0.s)
+Chars 757 - 857 [Theorem~zero_stores_bytes~sa~o...] 0. secs (0.u,0.s)
+Chars 858 - 864 [Proof.] 0. secs (0.u,0.s)
+Chars 865 - 969 [revert~m;~induction~offsets;~i...] 0. secs (0.u,0.s)
+Chars 970 - 974 [Qed.] 0. secs (0.u,0.s)
+Chars 975 - 1081 [Theorem~zero_stores_globals~sa...] 0. secs (0.u,0.s)
+Chars 1082 - 1088 [Proof.] 0. secs (0.u,0.s)
+Chars 1089 - 1193 [revert~m;~induction~offsets;~i...] 0. secs (0.u,0.s)
+Chars 1194 - 1198 [Qed.] 0. secs (0.u,0.s)
+Chars 1200 - 1288 [Definition~zeroHits~x~offsets~...] 0. secs (0.u,0.s)
+Chars 1289 - 1556 [Theorem~zero_stores_read~sa~of...] 0. secs (0.u,0.s)
+Chars 1557 - 1563 [Proof.] 0. secs (0.u,0.s)
+Chars 1566 - 1692 [revert~m;~induction~offsets~as...] 0. secs (0.u,0.s)
+Chars 1695 - 1727 [cbn[zeroStoresMem];~rewrite~IH.] 0. secs (0.u,0.s)
+Chars 1730 - 1731 [-] 0. secs (0.u,0.s)
+Chars 1732 - 1787 [rewrite~read_word_set64,~(Boun...] 0. secs (0.u,0.s)
+Chars 1792 - 1957 [unfold~zeroHits;~cbn[existsb];...] 0.002 secs (0.002u,0.s)
+Chars 1960 - 1961 [-] 0. secs (0.u,0.s)
+Chars 1962 - 2037 [intros~j~J;~unfold~bound;~rewr...] 0. secs (0.u,0.s)
+Chars 2038 - 2042 [Qed.] 0.001 secs (0.001u,0.s)
+Closed under the global context
+Chars 2043 - 2078 [Print~Assumptions~zero_stores_...] 0.196 secs (0.189u,0.005s)
+Chars 2079 - 2108 [End~AguaLArenaGrowZeroMemory.] 0. secs (0.u,0.s)
+EXIT AguaLArenaGrowZeroMemory 0; seconds 0.41; peakKiB 198564; minAvailableKiB 5731520
+CHECK AguaLArenaGrowZeroRange
+Chars 83 - 174 [From~Stdlib~Require~Import~Lis...] 0.136 secs (0.11u,0.026s)
+Chars 175 - 267 [From~ConLeche~Require~Import~X...] 0.012 secs (0.009u,0.002s)
+Chars 268 - 352 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 353 - 372 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 373 - 398 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 399 - 430 [Module~AguaLArenaGrowZeroRange.] 0. secs (0.u,0.s)
+Chars 431 - 452 [#[local]~Opaque~U~W~add.] 0. secs (0.u,0.s)
+Chars 453 - 555 [Lemma~zero_address_value~x~n~:...] 0. secs (0.u,0.s)
+Chars 556 - 562 [Proof.] 0. secs (0.u,0.s)
+Chars 565 - 624 [intro~Room;~pose~proof~(U_rang...] 0. secs (0.u,0.s)
+Chars 627 - 656 [destruct~(Nat.eqb~n~0)~eqn:N.] 0. secs (0.u,0.s)
+Chars 659 - 660 [-] 0. secs (0.u,0.s)
+Chars 661 - 702 [apply~Nat.eqb_eq~in~N;~subst~n...] 0.001 secs (0.001u,0.s)
+Chars 705 - 706 [-] 0. secs (0.u,0.s)
+Chars 707 - 792 [rewrite~add_unsigned,~U_W,~Z.m...] 0.001 secs (0.001u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLArenaGrowZeroRange.v", line 15, characters 44-47:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT AguaLArenaGrowZeroRange 1; seconds 0.21; peakKiB 155188; minAvailableKiB 5767704
+CHECK AguaLArenaGrowZeroRange
+Chars 83 - 174 [From~Stdlib~Require~Import~Lis...] 0.139 secs (0.109u,0.03s)
+Chars 175 - 267 [From~ConLeche~Require~Import~X...] 0.012 secs (0.012u,0.s)
+Chars 268 - 352 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 353 - 372 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 373 - 398 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 399 - 430 [Module~AguaLArenaGrowZeroRange.] 0. secs (0.u,0.s)
+Chars 431 - 452 [#[local]~Opaque~U~W~add.] 0. secs (0.u,0.s)
+Chars 453 - 555 [Lemma~zero_address_value~x~n~:...] 0. secs (0.u,0.s)
+Chars 556 - 562 [Proof.] 0. secs (0.u,0.s)
+Chars 565 - 624 [intro~Room;~pose~proof~(U_rang...] 0. secs (0.u,0.s)
+Chars 627 - 656 [destruct~(Nat.eqb~n~0)~eqn:N.] 0. secs (0.u,0.s)
+Chars 659 - 660 [-] 0. secs (0.u,0.s)
+Chars 661 - 702 [apply~Nat.eqb_eq~in~N;~subst~n...] 0.001 secs (0.u,0.s)
+Chars 705 - 706 [-] 0. secs (0.u,0.s)
+Chars 707 - 819 [rewrite~add_unsigned,~U_W,~(Z....] 0.003 secs (0.002u,0.s)
+Chars 820 - 824 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 825 - 950 [Theorem~zero_hits_range~x~n~q~...] 0. secs (0.u,0.s)
+Chars 951 - 957 [Proof.] 0. secs (0.u,0.s)
+Chars 960 - 993 [intro~Room;~apply~eq_true_iff_eq.] 0. secs (0.u,0.s)
+Chars 996 - 1075 [unfold~zeroHits;~rewrite~exist...] 0.003 secs (0.003u,0.s)
+Chars 1078 - 1079 [-] 0. secs (0.u,0.s)
+Chars 1080 - 1155 [intros~[i~[Inside~Equal]];~app...] 0. secs (0.u,0.s)
+Chars 1160 - 1236 [apply~(f_equal~U)~in~Equal;~re...] 0.001 secs (0.001u,0.s)
+Chars 1239 - 1240 [-] 0. secs (0.u,0.s)
+Chars 1241 - 1259 [intros~[Low~High].] 0. secs (0.u,0.s)
+Chars 1264 - 1373 [exists~(Z.to_nat~(U~q~-~U~x));...] 0. secs (0.u,0.s)
+Chars 1378 - 1406 [split;~[~apply~in_seq;~lia~|~~].] 0.001 secs (0.001u,0.s)
+Chars 1411 - 1478 [apply~eqb_spec,~U_injective;~r...] 0.003 secs (0.002u,0.s)
+Chars 1479 - 1483 [Qed.] 0.006 secs (0.006u,0.s)
+Closed under the global context
+Chars 1484 - 1518 [Print~Assumptions~zero_hits_ra...] 0.226 secs (0.218u,0.008s)
+Chars 1519 - 1547 [End~AguaLArenaGrowZeroRange.] 0. secs (0.u,0.s)
+EXIT AguaLArenaGrowZeroRange 0; seconds 0.49; peakKiB 204428; minAvailableKiB 5782556
+CHECK AguaLArenaGrowZeroEffect
+Chars 155 - 246 [From~Stdlib~Require~Import~Lis...] 0.129 secs (0.104u,0.024s)
+Chars 247 - 382 [From~ConLeche~Require~Import~X...] 0.012 secs (0.009u,0.003s)
+Chars 383 - 510 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 511 - 530 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 531 - 556 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 557 - 589 [Module~AguaLArenaGrowZeroEffect.] 0. secs (0.u,0.s)
+Chars 590 - 611 [#[local]~Opaque~U~W~add.] 0. secs (0.u,0.s)
+Chars 612 - 666 [Definition~inRange~lo~hi~q~:=~...] 0. secs (0.u,0.s)
+Chars 667 - 1016 [Record~ZeroRange~a~m~m'~lo~hi~...] 0.002 secs (0.002u,0.s)
+Chars 1017 - 1067 [Lemma~in_range_empty~lo~q~:~in...] 0. secs (0.u,0.s)
+Chars 1068 - 1074 [Proof.] 0. secs (0.u,0.s)
+Chars 1077 - 1190 [unfold~inRange;~destruct~(lo~<...] 0.001 secs (0.001u,0.s)
+Chars 1191 - 1195 [Qed.] 0. secs (0.u,0.s)
+Chars 1196 - 1307 [Lemma~in_range_join~lo~mid~hi~...] 0. secs (0.u,0.s)
+Chars 1308 - 1314 [Proof.] 0. secs (0.u,0.s)
+Chars 1317 - 1371 [intros~Low~High;~apply~eq_true...] 0. secs (0.u,0.s)
+Chars 1374 - 1435 [rewrite~orb_true_iff,~!andb_tr...] 0.017 secs (0.014u,0.001s)
+Chars 1436 - 1440 [Qed.] 0.002 secs (0.002u,0.s)
+Chars 1441 - 1497 [Theorem~zero_range_empty~a~m~l...] 0. secs (0.u,0.s)
+Chars 1498 - 1504 [Proof.] 0. secs (0.u,0.s)
+Chars 1505 - 1592 [constructor;~intros;~try~refle...] 0.001 secs (0.001u,0.s)
+Chars 1593 - 1597 [Qed.] 0. secs (0.u,0.s)
+Chars 1598 - 1752 [Theorem~zero_range_compose~a~m...] 0. secs (0.u,0.s)
+Chars 1753 - 1759 [Proof.] 0. secs (0.u,0.s)
+Chars 1762 - 1859 [intros~Low~High~[Bytes~Globals...] 0. secs (0.u,0.s)
+Chars 1862 - 1863 [-] 0. secs (0.u,0.s)
+Chars 1864 - 1889 [now~rewrite~Bytes',~Bytes.] 0. secs (0.u,0.s)
+Chars 1892 - 1893 [-] 0. secs (0.u,0.s)
+Chars 1894 - 1923 [now~rewrite~Globals',~Globals.] 0. secs (0.u,0.s)
+Chars 1926 - 1927 [-] 0. secs (0.u,0.s)
+Chars 1928 - 1953 [now~rewrite~Sizes',~Sizes.] 0. secs (0.u,0.s)
+Chars 1956 - 1957 [-] 0. secs (0.u,0.s)
+Chars 1958 - 2007 [rewrite~Reads',~Reads,~in_rang...] 0. secs (0.u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLArenaGrowZeroEffect.v", line 39, characters 4-52:
+Error: Unable to find an instance for the variable mid.
+
+EXIT AguaLArenaGrowZeroEffect 1; seconds 0.26; peakKiB 174596; minAvailableKiB 5787268
+CHECK AguaLArenaGrowZeroEffect
+Chars 155 - 246 [From~Stdlib~Require~Import~Lis...] 0.136 secs (0.1u,0.036s)
+Chars 247 - 382 [From~ConLeche~Require~Import~X...] 0.011 secs (0.01u,0.s)
+Chars 383 - 510 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 511 - 530 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 531 - 556 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 557 - 589 [Module~AguaLArenaGrowZeroEffect.] 0. secs (0.u,0.s)
+Chars 590 - 611 [#[local]~Opaque~U~W~add.] 0. secs (0.u,0.s)
+Chars 612 - 666 [Definition~inRange~lo~hi~q~:=~...] 0. secs (0.u,0.s)
+Chars 667 - 1016 [Record~ZeroRange~a~m~m'~lo~hi~...] 0.001 secs (0.001u,0.s)
+Chars 1017 - 1067 [Lemma~in_range_empty~lo~q~:~in...] 0. secs (0.u,0.s)
+Chars 1068 - 1074 [Proof.] 0. secs (0.u,0.s)
+Chars 1077 - 1190 [unfold~inRange;~destruct~(lo~<...] 0.001 secs (0.001u,0.s)
+Chars 1191 - 1195 [Qed.] 0. secs (0.u,0.s)
+Chars 1196 - 1307 [Lemma~in_range_join~lo~mid~hi~...] 0. secs (0.u,0.s)
+Chars 1308 - 1314 [Proof.] 0. secs (0.u,0.s)
+Chars 1317 - 1371 [intros~Low~High;~apply~eq_true...] 0. secs (0.u,0.s)
+Chars 1374 - 1435 [rewrite~orb_true_iff,~!andb_tr...] 0.017 secs (0.016u,0.s)
+Chars 1436 - 1440 [Qed.] 0.002 secs (0.002u,0.s)
+Chars 1441 - 1497 [Theorem~zero_range_empty~a~m~l...] 0. secs (0.u,0.s)
+Chars 1498 - 1504 [Proof.] 0. secs (0.u,0.s)
+Chars 1505 - 1592 [constructor;~intros;~try~refle...] 0. secs (0.u,0.s)
+Chars 1593 - 1597 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1598 - 1752 [Theorem~zero_range_compose~a~m...] 0. secs (0.u,0.s)
+Chars 1753 - 1759 [Proof.] 0. secs (0.u,0.s)
+Chars 1762 - 1859 [intros~Low~High~[Bytes~Globals...] 0. secs (0.u,0.s)
+Chars 1862 - 1863 [-] 0. secs (0.u,0.s)
+Chars 1864 - 1889 [now~rewrite~Bytes',~Bytes.] 0. secs (0.u,0.s)
+Chars 1892 - 1893 [-] 0. secs (0.u,0.s)
+Chars 1894 - 1923 [now~rewrite~Globals',~Globals.] 0. secs (0.u,0.s)
+Chars 1926 - 1927 [-] 0. secs (0.u,0.s)
+Chars 1928 - 1953 [now~rewrite~Sizes',~Sizes.] 0. secs (0.u,0.s)
+Chars 1956 - 1957 [-] 0. secs (0.u,0.s)
+Chars 1958 - 2016 [rewrite~Reads',~Reads,~(in_ran...] 0. secs (0.u,0.s)
+Chars 2021 - 2094 [destruct~(tierEq~b~a),~(inRang...] 0.002 secs (0.002u,0.s)
+Chars 2095 - 2099 [Qed.] 0.002 secs (0.002u,0.s)
+Chars 2100 - 2295 [Theorem~zero_block_effect~sa~m...] 0.001 secs (0.001u,0.s)
+Chars 2296 - 2302 [Proof.] 0. secs (0.u,0.s)
+Chars 2305 - 2343 [intros~Wrap~Room;~constructor;...] 0. secs (0.u,0.s)
+Chars 2346 - 2347 [-] 0. secs (0.u,0.s)
+Chars 2348 - 2372 [apply~zero_stores_bytes.] 0. secs (0.u,0.s)
+Chars 2375 - 2376 [-] 0. secs (0.u,0.s)
+Chars 2377 - 2403 [apply~zero_stores_globals.] 0. secs (0.u,0.s)
+Chars 2406 - 2407 [-] 0. secs (0.u,0.s)
+Chars 2408 - 2431 [apply~zero_stores_size.] 0. secs (0.u,0.s)
+Chars 2434 - 2435 [-] 0. secs (0.u,0.s)
+Chars 2436 - 2461 [rewrite~zero_stores_read.] 0. secs (0.u,0.s)
+Chars 2466 - 2467 [+] 0. secs (0.u,0.s)
+Chars 2468 - 2554 [change~zeroOffsets~with~(seq~0...] 0. secs (0.u,0.s)
+Chars 2559 - 2560 [+] 0. secs (0.u,0.s)
+Chars 2561 - 2636 [intros~n~Inside;~change~(In~n~...] 0. secs (0.u,0.s)
+Chars 2643 - 2712 [unfold~bound;~apply~Z.ltb_lt;~...] 0.002 secs (0.002u,0.s)
+Chars 2713 - 2717 [Qed.] 0.002 secs (0.002u,0.s)
+Closed under the global context
+Chars 2718 - 2754 [Print~Assumptions~zero_block_e...] 0.229 secs (0.223u,0.004s)
+Chars 2755 - 2784 [End~AguaLArenaGrowZeroEffect.] 0. secs (0.u,0.s)
+EXIT AguaLArenaGrowZeroEffect 0; seconds 0.49; peakKiB 202580; minAvailableKiB 5977996
+CHECK AguaLArenaGrowZeroState
+Chars 75 - 166 [From~Stdlib~Require~Import~Lis...] 0.134 secs (0.106u,0.027s)
+Chars 167 - 273 [From~ConLeche~Require~Import~X...] 0.012 secs (0.011u,0.s)
+Chars 274 - 372 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 373 - 392 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 393 - 418 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 419 - 450 [Module~AguaLArenaGrowZeroState.] 0. secs (0.u,0.s)
+Chars 451 - 484 [Lemma~eight_unsigned~:~U~(W~8)...] 0. secs (0.u,0.s)
+Chars 485 - 491 [Proof.] 0. secs (0.u,0.s)
+Chars 492 - 504 [reflexivity.] 0. secs (0.u,0.s)
+Chars 505 - 509 [Qed.] 0. secs (0.u,0.s)
+Chars 510 - 535 [#[local]~Opaque~U~W~add~sub.] 0. secs (0.u,0.s)
+Chars 536 - 633 [Lemma~zero_step_other~sa~s~j~:...] 0. secs (0.u,0.s)
+Chars 634 - 640 [Proof.] 0. secs (0.u,0.s)
+Chars 643 - 794 [intros~Seven~Eight;~cbn[growZe...] 0. secs (0.u,0.s)
+Chars 795 - 799 [Qed.] 0. secs (0.u,0.s)
+Chars 800 - 914 [Lemma~zero_step_cursor~sa~s~:~...] 0. secs (0.u,0.s)
+Chars 915 - 921 [Proof.] 0. secs (0.u,0.s)
+Chars 924 - 989 [intro~Room;~change~(U~(add~(lo...] 0. secs (0.u,0.s)
+Chars 992 - 1094 [rewrite~add_unsigned,~eight_un...] 0.001 secs (0.u,0.s)
+Chars 1095 - 1099 [Qed.] 0. secs (0.u,0.s)
+Chars 1100 - 1211 [Theorem~zero_iterations_other~...] 0. secs (0.u,0.s)
+Chars 1212 - 1218 [Proof.] 0. secs (0.u,0.s)
+Chars 1219 - 1355 [revert~s;~induction~n;~intros~...] 0. secs (0.u,0.s)
+Chars 1356 - 1360 [Qed.] 0. secs (0.u,0.s)
+Chars 1361 - 1511 [Theorem~zero_iterations_cursor...] 0. secs (0.u,0.s)
+Chars 1512 - 1518 [Proof.] 0. secs (0.u,0.s)
+Chars 1521 - 1599 [revert~s;~induction~n~as~[|~n~...] 0. secs (0.u,0.s)
+Chars 1602 - 1660 [rewrite~Nat2Z.inj_succ~in~Room...] 0. secs (0.u,0.s)
+Chars 1663 - 1760 [assert~(Next~:~U~(locals~(grow...] 0.002 secs (0.001u,0.s)
+Chars 1763 - 1784 [rewrite~IH,~Next;~lia.] 0.001 secs (0.001u,0.s)
+Chars 1785 - 1789 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1790 - 1897 [Theorem~zero_iterations_count~...] 0. secs (0.u,0.s)
+Chars 1898 - 1904 [Proof.] 0. secs (0.u,0.s)
+Chars 1907 - 1956 [revert~s;~induction~n~as~[|~n~...] 0. secs (0.u,0.s)
+Chars 1959 - 1960 [-] 0. secs (0.u,0.s)
+Chars 1961 - 2037 [cbn[zeroIterations];~apply~U_i...] 0. secs (0.u,0.s)
+Chars 2040 - 2041 [-] 0. secs (0.u,0.s)
+Chars 2042 - 2073 [cbn[zeroIterations];~apply~IH.] 0. secs (0.u,0.s)
+Chars 2078 - 2125 [change~(U~(sub~(locals~s~8)~(W...] 0. secs (0.u,0.s)
+Chars 2130 - 2185 [rewrite~sub_unsigned,~one_unsi...] 0. secs (0.u,0.s)
+Chars 2190 - 2247 [replace~(Z.succ~(Z.of_nat~n)~-...] 0. secs (0.u,0.s)
+Chars 2252 - 2361 [rewrite~Z.mod_small;~~[~reflex...] 0. secs (0.u,0.s)
+Chars 2362 - 2366 [Qed.] 0.002 secs (0.002u,0.s)
+Closed under the global context
+Chars 2367 - 2407 [Print~Assumptions~zero_iterati...] 0.214 secs (0.213u,0.s)
+Chars 2408 - 2436 [End~AguaLArenaGrowZeroState.] 0. secs (0.u,0.s)
+EXIT AguaLArenaGrowZeroState 0; seconds 0.48; peakKiB 199092; minAvailableKiB 6000120
+CHECK AguaLArenaGrowZeroInterval
+Chars 131 - 222 [From~Stdlib~Require~Import~Lis...] 0.135 secs (0.104u,0.03s)
+Chars 223 - 389 [From~ConLeche~Require~Import~X...] 0.012 secs (0.01u,0.001s)
+Chars 390 - 548 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 549 - 568 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 569 - 594 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 595 - 629 [Module~AguaLArenaGrowZeroInter...] 0. secs (0.u,0.s)
+Chars 630 - 655 [#[local]~Opaque~U~W~add~sub.] 0. secs (0.u,0.s)
+Chars 656 - 966 [Theorem~zero_iterations_effect...] 0.001 secs (0.001u,0.s)
+Chars 967 - 973 [Proof.] 0. secs (0.u,0.s)
+Chars 976 - 1029 [revert~s;~induction~n~as~[|~n~...] 0. secs (0.u,0.s)
+Chars 1032 - 1033 [-] 0. secs (0.u,0.s)
+Chars 1034 - 1153 [cbn[zeroIterations];~~replace~...] 0.001 secs (0.001u,0.s)
+Chars 1156 - 1157 [-] 0. secs (0.u,0.s)
+Chars 1158 - 1221 [rewrite~Nat2Z.inj_succ~in~Wrap...] 0. secs (0.u,0.s)
+Chars 1226 - 1325 [assert~(Cursor~:~U~(locals~(gr...] 0.002 secs (0.001u,0.s)
+Chars 1330 - 1399 [assert~(Tier~:~locals~(growZer...] 0. secs (0.u,0.s)
+Chars 1404 - 1508 [assert~~(Sizes~:~~~forall~a,~~...] 0. secs (0.u,0.s)
+Chars 1513 - 1514 [{] 0. secs (0.u,0.s)
+Chars 1515 - 1623 [intro~a;~~change~~~~(List.leng...] 0. secs (0.u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLArenaGrowZeroInterval.v", line 25, characters 111-112:
+Error: Cannot infer this placeholder of type "nat" in
+environment:
+sa, n : nat
+IH :
+  forall s : state,
+  U (locals s 7) + 8 * Z.of_nat n < wordModulus ->
+  U (locals s 7) + 8 * Z.of_nat n <=
+  Z.of_nat (length (words (heap s) (tierA sa (locals s 0)))) ->
+  ZeroRange (tierA sa (locals s 0)) (heap s) (heap (zeroIterations sa n s))
+    (U (locals s 7)) (U (locals s 7) + 8 * Z.of_nat n)
+s : state
+Wrap : U (locals s 7) + 8 * Z.succ (Z.of_nat n) < wordModulus
+Room :
+  U (locals s 7) + 8 * Z.succ (Z.of_nat n) <=
+  Z.of_nat (length (words (heap s) (tierA sa (locals s 0))))
+Cursor : U (locals (growZeroStep sa s) 7) = U (locals s 7) + 8
+Tier : locals (growZeroStep sa s) 0 = locals s 0
+a : tiered
+
+EXIT AguaLArenaGrowZeroInterval 1; seconds 0.22; peakKiB 161716; minAvailableKiB 5993652
+CHECK AguaLArenaGrowZeroInterval
+Chars 131 - 222 [From~Stdlib~Require~Import~Lis...] 0.127 secs (0.099u,0.028s)
+Chars 223 - 389 [From~ConLeche~Require~Import~X...] 0.012 secs (0.008u,0.003s)
+Chars 390 - 548 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 549 - 568 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 569 - 594 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 595 - 629 [Module~AguaLArenaGrowZeroInter...] 0. secs (0.u,0.s)
+Chars 630 - 655 [#[local]~Opaque~U~W~add~sub.] 0. secs (0.u,0.s)
+Chars 656 - 966 [Theorem~zero_iterations_effect...] 0.001 secs (0.001u,0.s)
+Chars 967 - 973 [Proof.] 0. secs (0.u,0.s)
+Chars 976 - 1029 [revert~s;~induction~n~as~[|~n~...] 0. secs (0.u,0.s)
+Chars 1032 - 1033 [-] 0. secs (0.u,0.s)
+Chars 1034 - 1153 [cbn[zeroIterations];~~replace~...] 0.001 secs (0.001u,0.s)
+Chars 1156 - 1157 [-] 0. secs (0.u,0.s)
+Chars 1158 - 1221 [rewrite~Nat2Z.inj_succ~in~Wrap...] 0. secs (0.u,0.s)
+Chars 1226 - 1325 [assert~(Cursor~:~U~(locals~(gr...] 0.002 secs (0.001u,0.s)
+Chars 1330 - 1399 [assert~(Tier~:~locals~(growZer...] 0. secs (0.u,0.s)
+Chars 1404 - 1508 [assert~~(Sizes~:~~~forall~a,~~...] 0. secs (0.u,0.s)
+Chars 1513 - 1514 [{] 0. secs (0.u,0.s)
+Chars 1515 - 1652 [intro~a;~~change~~~~(List.leng...] 0. secs (0.u,0.s)
+Chars 1659 - 1682 [apply~zero_stores_size.] 0. secs (0.u,0.s)
+Chars 1683 - 1684 [}] 0. secs (0.u,0.s)
+Chars 1689 - 1883 [assert~~(Tail~:~~~ZeroRange~(t...] 0. secs (0.u,0.s)
+Chars 1888 - 1889 [{] 0. secs (0.u,0.s)
+Chars 1890 - 1959 [specialize~(IH~(growZeroStep~s...] 0. secs (0.u,0.s)
+Chars 1966 - 2057 [replace~(U~(locals~s~7)~+~8~*~...] 0. secs (0.u,0.s)
+Chars 2064 - 2078 [apply~IH;~lia.] 0.001 secs (0.001u,0.s)
+Chars 2079 - 2080 [}] 0. secs (0.u,0.s)
+Chars 2085 - 2180 [eapply~zero_range_compose~with...] 0.001 secs (0.001u,0.s)
+Chars 2185 - 2186 [+] 0. secs (0.u,0.s)
+Chars 2187 - 2216 [apply~zero_block_effect;~lia.] 0.001 secs (0.001u,0.s)
+Chars 2221 - 2222 [+] 0. secs (0.u,0.s)
+Chars 2223 - 2234 [exact~Tail.] 0. secs (0.u,0.s)
+Chars 2235 - 2239 [Qed.] 0.003 secs (0.003u,0.s)
+Chars 2240 - 2733 [Theorem~grow_zero_effect~p~fue...] 0.003 secs (0.003u,0.s)
+Chars 2734 - 2740 [Proof.] 0. secs (0.u,0.s)
+Chars 2743 - 2840 [intros~Run~Wrap~Room;~~destruc...] 0.001 secs (0.001u,0.s)
+Chars 2843 - 2973 [assert~(Count~:~Z.of_nat~(Z.to...] 0. secs (0.u,0.s)
+Chars 2976 - 3060 [split;~[~reflexivity~|~~];~spl...] 0. secs (0.u,0.s)
+Chars 3063 - 3154 [split;~~[~rewrite~zero_iterati...] 0.001 secs (0.001u,0.s)
+Chars 3157 - 3195 [split;~[~apply~zero_iterations...] 0. secs (0.u,0.s)
+Chars 3198 - 3271 [rewrite~<-~Count;~apply~zero_i...] 0.001 secs (0.001u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLArenaGrowZeroInterval.v", line 51, characters 25-47:
+Error:
+In environment
+p : program
+fuel, sa : nat
+s : state
+Run :
+  exec p fuel (growZeroLoop sa) s =
+  Ok (Normal, zeroIterations sa (Z.to_nat (U (locals s 8))) s)
+Wrap : U (locals s 7) + 8 * U (locals s 8) < wordModulus
+Room :
+  U (locals s 7) + 8 * U (locals s 8) <=
+  Z.of_nat (length (words (heap s) (tierA sa (locals s 0))))
+Count : Z.of_nat (Z.to_nat (U (locals s 8))) = U (locals s 8)
+Unable to unify "Z.to_nat (U (locals s 8))" with
+ "Z.to_nat (Z.of_nat (Z.to_nat (U (locals s 8))))".
+
+EXIT AguaLArenaGrowZeroInterval 1; seconds 0.26; peakKiB 160272; minAvailableKiB 5991500
+CHECK AguaLArenaGrowZeroInterval
+Chars 131 - 222 [From~Stdlib~Require~Import~Lis...] 0.131 secs (0.111u,0.019s)
+Chars 223 - 389 [From~ConLeche~Require~Import~X...] 0.013 secs (0.012u,0.001s)
+Chars 390 - 548 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 549 - 568 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 569 - 594 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 595 - 629 [Module~AguaLArenaGrowZeroInter...] 0. secs (0.u,0.s)
+Chars 630 - 655 [#[local]~Opaque~U~W~add~sub.] 0. secs (0.u,0.s)
+Chars 656 - 966 [Theorem~zero_iterations_effect...] 0.001 secs (0.u,0.s)
+Chars 967 - 973 [Proof.] 0. secs (0.u,0.s)
+Chars 976 - 1029 [revert~s;~induction~n~as~[|~n~...] 0. secs (0.u,0.s)
+Chars 1032 - 1033 [-] 0. secs (0.u,0.s)
+Chars 1034 - 1153 [cbn[zeroIterations];~~replace~...] 0.001 secs (0.001u,0.s)
+Chars 1156 - 1157 [-] 0. secs (0.u,0.s)
+Chars 1158 - 1221 [rewrite~Nat2Z.inj_succ~in~Wrap...] 0. secs (0.u,0.s)
+Chars 1226 - 1325 [assert~(Cursor~:~U~(locals~(gr...] 0.004 secs (0.001u,0.s)
+Chars 1330 - 1399 [assert~(Tier~:~locals~(growZer...] 0. secs (0.u,0.s)
+Chars 1404 - 1508 [assert~~(Sizes~:~~~forall~a,~~...] 0. secs (0.u,0.s)
+Chars 1513 - 1514 [{] 0. secs (0.u,0.s)
+Chars 1515 - 1652 [intro~a;~~change~~~~(List.leng...] 0. secs (0.u,0.s)
+Chars 1659 - 1682 [apply~zero_stores_size.] 0. secs (0.u,0.s)
+Chars 1683 - 1684 [}] 0. secs (0.u,0.s)
+Chars 1689 - 1883 [assert~~(Tail~:~~~ZeroRange~(t...] 0. secs (0.u,0.s)
+Chars 1888 - 1889 [{] 0. secs (0.u,0.s)
+Chars 1890 - 1959 [specialize~(IH~(growZeroStep~s...] 0. secs (0.u,0.s)
+Chars 1966 - 2057 [replace~(U~(locals~s~7)~+~8~*~...] 0. secs (0.u,0.s)
+Chars 2064 - 2078 [apply~IH;~lia.] 0.001 secs (0.001u,0.s)
+Chars 2079 - 2080 [}] 0. secs (0.u,0.s)
+Chars 2085 - 2180 [eapply~zero_range_compose~with...] 0.001 secs (0.001u,0.s)
+Chars 2185 - 2186 [+] 0. secs (0.u,0.s)
+Chars 2187 - 2216 [apply~zero_block_effect;~lia.] 0.001 secs (0.001u,0.s)
+Chars 2221 - 2222 [+] 0. secs (0.u,0.s)
+Chars 2223 - 2234 [exact~Tail.] 0. secs (0.u,0.s)
+Chars 2235 - 2239 [Qed.] 0.003 secs (0.003u,0.s)
+Chars 2240 - 2733 [Theorem~grow_zero_effect~p~fue...] 0.003 secs (0.003u,0.s)
+Chars 2734 - 2740 [Proof.] 0. secs (0.u,0.s)
+Chars 2743 - 2840 [intros~Run~Wrap~Room;~~destruc...] 0.002 secs (0.002u,0.s)
+Chars 2843 - 2973 [assert~(Count~:~Z.of_nat~(Z.to...] 0. secs (0.u,0.s)
+Chars 2976 - 3060 [split;~[~reflexivity~|~~];~spl...] 0. secs (0.u,0.s)
+Chars 3063 - 3154 [split;~~[~rewrite~zero_iterati...] 0. secs (0.u,0.s)
+Chars 3157 - 3195 [split;~[~apply~zero_iterations...] 0. secs (0.u,0.s)
+Chars 3198 - 3277 [pose~proof~(zero_iterations_ef...] 0. secs (0.u,0.s)
+Chars 3280 - 3330 [rewrite~Count~in~Effect;~apply...] 0. secs (0.u,0.s)
+Chars 3331 - 3335 [Qed.] 0.003 secs (0.003u,0.s)
+Closed under the global context
+Chars 3336 - 3371 [Print~Assumptions~grow_zero_ef...] 0.236 secs (0.231u,0.004s)
+Chars 3372 - 3403 [End~AguaLArenaGrowZeroInterval.] 0. secs (0.u,0.s)
+EXIT AguaLArenaGrowZeroInterval 0; seconds 0.51; peakKiB 204060; minAvailableKiB 5872196
+CHECK AguaLArenaGrowHeadCode
+Chars 72 - 124 [From~Stdlib~Require~Import~Lis...] 0.13 secs (0.103u,0.026s)
+Chars 125 - 184 [From~ConLeche~Require~Import~X...] 0.007 secs (0.006u,0.s)
+Chars 185 - 236 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 237 - 256 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 257 - 282 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 283 - 313 [Module~AguaLArenaGrowHeadCode.] 0. secs (0.u,0.s)
+Chars 314 - 647 [Definition~growHead1~sa~:=~~~S...] 0.001 secs (0.001u,0.s)
+Chars 648 - 870 [Definition~growHead2~sa~:=~~~S...] 0. secs (0.u,0.s)
+Chars 871 - 1023 [Definition~growHead3~:=~~~Seq~...] 0. secs (0.u,0.s)
+Chars 1024 - 1100 [Definition~growHead~sa~:=~Seq~...] 0. secs (0.u,0.s)
+Chars 1101 - 1334 [Definition~growHead1State~sa~s...] 0. secs (0.u,0.s)
+Chars 1335 - 1453 [Definition~growHead2State~sa~s...] 0. secs (0.u,0.s)
+Chars 1454 - 1589 [Definition~growHead3State~s~:=...] 0. secs (0.u,0.s)
+Chars 1590 - 1617 [End~AguaLArenaGrowHeadCode.] 0. secs (0.u,0.s)
+EXIT AguaLArenaGrowHeadCode 0; seconds 0.21; peakKiB 158644; minAvailableKiB 3869876
+CHECK AguaLArenaGrowHeadRun
+Chars 80 - 142 [From~Stdlib~Require~Import~Lis...] 0.137 secs (0.113u,0.024s)
+Chars 143 - 225 [From~ConLeche~Require~Import~X...] 0.007 secs (0.006u,0.001s)
+Chars 226 - 300 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 301 - 320 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 321 - 346 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 347 - 376 [Module~AguaLArenaGrowHeadRun.] 0. secs (0.u,0.s)
+Chars 377 - 394 [#[local]~Opaque~U~W.] 0. secs (0.u,0.s)
+Chars 395 - 701 [Theorem~grow_head1_success~p~k...] 0.001 secs (0.001u,0.s)
+Chars 702 - 708 [Proof.] 0. secs (0.u,0.s)
+Chars 711 - 772 [unfold~growHead1;~cbn[step~eva...] 0.004 secs (0.004u,0.s)
+Chars 775 - 921 [destruct~(getZ~(words~(heap~s)...] 0.002 secs (0.002u,0.s)
+Chars 924 - 1070 [destruct~(getZ~(words~(heap~s)...] 0.001 secs (0.001u,0.s)
+Chars 1073 - 1125 [intro~Run;~injection~Run~as~Si...] 0. secs (0.u,0.s)
+Chars 1128 - 1176 [exists~header,offset;~repeat~s...] 0. secs (0.u,0.s)
+Chars 1177 - 1181 [Qed.] 0.003 secs (0.003u,0.s)
+Chars 1182 - 1428 [Theorem~grow_head2_success~p~k...] 0.001 secs (0.001u,0.s)
+Chars 1429 - 1435 [Proof.] 0. secs (0.u,0.s)
+Chars 1438 - 1500 [unfold~growHead2;~cbn[step~eva...] 0.001 secs (0.001u,0.s)
+Chars 1503 - 1618 [destruct~(U~(locals~s~4)~<?~U~...] 0.001 secs (0.001u,0.s)
+Chars 1621 - 1728 [destruct~(bound~(W~0)~(words~(...] 0. secs (0.u,0.s)
+Chars 1731 - 1807 [intro~Run;~injection~Run~as~Si...] 0. secs (0.u,0.s)
+Chars 1810 - 1850 [repeat~split;~assumption~||~re...] 0. secs (0.u,0.s)
+Chars 1851 - 1855 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1856 - 1961 [Theorem~grow_head3_success~p~k...] 0. secs (0.u,0.s)
+Chars 1962 - 1968 [Proof.] 0. secs (0.u,0.s)
+Chars 1971 - 2105 [cbn[growHead3~step~evalE~bind~...] 0.001 secs (0.001u,0.s)
+Chars 2106 - 2110 [Qed.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 2111 - 2148 [Print~Assumptions~grow_head2_s...] 0.013 secs (0.013u,0.s)
+Chars 2149 - 2175 [End~AguaLArenaGrowHeadRun.] 0. secs (0.u,0.s)
+EXIT AguaLArenaGrowHeadRun 0; seconds 0.26; peakKiB 170208; minAvailableKiB 3839272
+CHECK AguaLArenaGrowArithmetic
+Chars 157 - 212 [From~Stdlib~Require~Import~ZAr...] 0.135 secs (0.099u,0.035s)
+Chars 213 - 285 [From~ConLeche~Require~Import~X...] 0.007 secs (0.005u,0.001s)
+Chars 286 - 336 [Import~X64Words~X64CompilerBin...] 0. secs (0.u,0.s)
+Chars 337 - 356 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 357 - 382 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 383 - 415 [Module~AguaLArenaGrowArithmetic.] 0. secs (0.u,0.s)
+Chars 416 - 447 [Lemma~two_unsigned~:~U~(W~2)~=~2.] 0. secs (0.u,0.s)
+Chars 448 - 454 [Proof.] 0. secs (0.u,0.s)
+Chars 455 - 467 [reflexivity.] 0.001 secs (0.u,0.s)
+Chars 468 - 472 [Qed.] 0. secs (0.u,0.s)
+Chars 473 - 510 [#[local]~Opaque~U~W~add~mul~su...] 0. secs (0.u,0.s)
+Chars 511 - 919 [Theorem~grow_arithmetic~n~off~...] 0.001 secs (0.001u,0.s)
+Chars 920 - 926 [Proof.] 0. secs (0.u,0.s)
+Chars 929 - 1027 [intros~Len~Positive~Multiple~L...] 0. secs (0.u,0.s)
+Chars 1030 - 1068 [assert~(Double~:~U~(mul~n~(W~2...] 0. secs (0.u,0.s)
+Chars 1071 - 1072 [{] 0. secs (0.u,0.s)
+Chars 1073 - 1149 [rewrite~mul_unsigned,~two_unsi...] 0.004 secs (0.003u,0.s)
+Chars 1150 - 1151 [}] 0. secs (0.u,0.s)
+Chars 1154 - 1202 [assert~(Quad~:~U~(mul~(mul~n~(...] 0. secs (0.u,0.s)
+Chars 1205 - 1206 [{] 0. secs (0.u,0.s)
+Chars 1207 - 1290 [rewrite~mul_unsigned,~two_unsi...] 0.002 secs (0.001u,0.s)
+Chars 1291 - 1292 [}] 0. secs (0.u,0.s)
+Chars 1295 - 1336 [assert~(Start~:~U~(add~off~(W~...] 0. secs (0.u,0.s)
+Chars 1339 - 1340 [{] 0. secs (0.u,0.s)
+Chars 1341 - 1417 [rewrite~add_unsigned,~two_unsi...] 0.001 secs (0.u,0.001s)
+Chars 1418 - 1419 [}] 0. secs (0.u,0.s)
+Chars 1422 - 1485 [assert~(End~:~U~(add~off~(mul~...] 0. secs (0.u,0.s)
+Chars 1488 - 1489 [{] 0. secs (0.u,0.s)
+Chars 1490 - 1558 [rewrite~add_unsigned,~Quad,~Z....] 0.002 secs (0.002u,0.s)
+Chars 1559 - 1560 [}] 0. secs (0.u,0.s)
+Chars 1563 - 1605 [assert~(Room~:~U~(sub~(W~len)~...] 0. secs (0.u,0.s)
+Chars 1608 - 1609 [{] 0. secs (0.u,0.s)
+Chars 1610 - 1720 [rewrite~sub_unsigned,~two_unsi...] 0.003 secs (0.003u,0.s)
+Chars 1721 - 1722 [}] 0. secs (0.u,0.s)
+Chars 1725 - 1793 [assert~(Cursor~:~U~(add~(add~o...] 0. secs (0.u,0.s)
+Chars 1796 - 1797 [{] 0. secs (0.u,0.s)
+Chars 1798 - 1874 [rewrite~add_unsigned,~Double,~...] 0.002 secs (0.002u,0.s)
+Chars 1875 - 1876 [}] 0. secs (0.u,0.s)
+Chars 1879 - 1925 [assert~(Count~:~U~(evalBin~BSh...] 0. secs (0.u,0.s)
+Chars 1928 - 1929 [{] 0. secs (0.u,0.s)
+Chars 1930 - 1997 [rewrite~shr_unsigned,~two_unsi...] 0. secs (0.u,0.s)
+Chars 2002 - 2048 [rewrite~Z.shiftr_div_pow2~by~l...] 0. secs (0.u,0.s)
+Chars 2049 - 2050 [}] 0. secs (0.u,0.s)
+Chars 2053 - 2084 [assert~(Cover~:~8~*~(U~n~/~4)~...] 0. secs (0.u,0.s)
+Chars 2087 - 2088 [{] 0. secs (0.u,0.s)
+Chars 2089 - 2157 [apply~Z.mod_divide~in~Multiple...] 0.001 secs (0.001u,0.s)
+Chars 2162 - 2243 [rewrite~Eq;~replace~(q~*~8)~wi...] 0.01 secs (0.01u,0.s)
+Chars 2244 - 2245 [}] 0. secs (0.u,0.s)
+Chars 2248 - 2273 [repeat~split;~assumption.] 0.002 secs (0.002u,0.s)
+Chars 2274 - 2278 [Qed.] 0.011 secs (0.01u,0.s)
+Closed under the global context
+Chars 2279 - 2313 [Print~Assumptions~grow_arithme...] 0.272 secs (0.262u,0.01s)
+Chars 2314 - 2343 [End~AguaLArenaGrowArithmetic.] 0. secs (0.u,0.s)
+EXIT AguaLArenaGrowArithmetic 0; seconds 0.55; peakKiB 202184; minAvailableKiB 5700696
+CHECK AguaLArenaGrowHeadState
+Chars 147 - 199 [From~Stdlib~Require~Import~Lis...] 0.132 secs (0.105u,0.027s)
+Chars 200 - 323 [From~ConLeche~Require~Import~X...] 0.012 secs (0.007u,0.004s)
+Chars 324 - 439 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 440 - 459 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 460 - 485 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 486 - 517 [Module~AguaLArenaGrowHeadState.] 0. secs (0.u,0.s)
+Chars 518 - 712 [Definition~growHeadState~sa~s~...] 0. secs (0.u,0.s)
+Chars 713 - 730 [#[local]~Opaque~U~W.] 0. secs (0.u,0.s)
+Chars 731 - 1056 [Theorem~grow_head_success~p~k~...] 0.001 secs (0.u,0.s)
+Chars 1057 - 1063 [Proof.] 0. secs (0.u,0.s)
+Chars 1066 - 1195 [cbn[growHead~step];~~destruct~...] 0.002 secs (0.002u,0.s)
+Chars 1198 - 1300 [destruct~(grow_head1_success~p...] 0. secs (0.u,0.s)
+Chars 1303 - 1334 [subst~signal~first;~cbn[bind].] 0. secs (0.u,0.s)
+Chars 1337 - 1477 [destruct~(step~p~k~(growHead2~...] 0.001 secs (0.001u,0.s)
+Chars 1480 - 1573 [destruct~(grow_head2_success~p...] 0. secs (0.u,0.s)
+Chars 1576 - 1683 [subst~signal~second;~intro~Run...] 0. secs (0.u,0.s)
+Chars 1686 - 1807 [assert~(Header~:~readWord~(hea...] 0. secs (0.u,0.s)
+Chars 1810 - 1931 [assert~(Offset~:~readWord~(hea...] 0. secs (0.u,0.s)
+Chars 1934 - 1963 [split;~[~reflexivity~|~~];~split.] 0. secs (0.u,0.s)
+Chars 1966 - 1967 [-] 0. secs (0.u,0.s)
+Chars 1968 - 2025 [unfold~growHeadState;~rewrite~...] 0. secs (0.u,0.s)
+Chars 2028 - 2029 [-] 0. secs (0.u,0.s)
+Chars 2030 - 2064 [rewrite~Header,~Offset;~exact~...] 0. secs (0.u,0.s)
+Chars 2065 - 2069 [Qed.] 0.005 secs (0.005u,0.s)
+Closed under the global context
+Chars 2070 - 2106 [Print~Assumptions~grow_head_su...] 0.013 secs (0.012u,0.s)
+Chars 2107 - 2135 [End~AguaLArenaGrowHeadState.] 0. secs (0.u,0.s)
+EXIT AguaLArenaGrowHeadState 0; seconds 0.26; peakKiB 176040; minAvailableKiB 5654304
+CHECK AguaLArenaGrowHeadBounds
+Chars 125 - 191 [From~Stdlib~Require~Import~Lis...] 0.138 secs (0.111u,0.027s)
+Chars 192 - 410 [From~ConLeche~Require~Import~X...] 0.013 secs (0.013u,0.s)
+Chars 411 - 621 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 622 - 641 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 642 - 667 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 668 - 700 [Module~AguaLArenaGrowHeadBounds.] 0. secs (0.u,0.s)
+Chars 701 - 738 [#[local]~Opaque~U~W~add~mul~su...] 0. secs (0.u,0.s)
+Chars 739 - 1345 [Theorem~grow_head_bounds~p~k~s...] 0.002 secs (0.001u,0.s)
+Chars 1346 - 1352 [Proof.] 0. secs (0.u,0.s)
+Chars 1355 - 1414 [intros~[Len~[Positive~[Multipl...] 0.001 secs (0.001u,0.s)
+Chars 1417 - 1515 [destruct~(grow_head_success~p~...] 0.001 secs (0.001u,0.s)
+Chars 1518 - 1843 [destruct~~(grow_arithmetic~(sl...] 0.002 secs (0.002u,0.s)
+Chars 1846 - 2112 [change~~~(U~~~~~~(add~(slotOff...] 0. secs (0.u,0.s)
+Chars 2115 - 2145 [rewrite~End,~Available~in~Room.] 0. secs (0.u,0.s)
+Chars 2148 - 2216 [split;~[~reflexivity~|~~];~spl...] 0. secs (0.u,0.s)
+Chars 2219 - 2416 [assert~~(X~:~~~U~(locals~(grow...] 0. secs (0.u,0.s)
+Chars 2419 - 2539 [assert~~(E~:~~~8~*~U~(locals~(...] 0. secs (0.u,0.s)
+Chars 2542 - 2543 [{] 0. secs (0.u,0.s)
+Chars 2544 - 2633 [change~~~(8~*~~~~U~~~~~~(evalB...] 0.002 secs (0.002u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLArenaGrowHeadBounds.v", line 38, characters 90-91:
+Error: Cannot infer this placeholder of type "Z" in
+environment:
+p : program
+k : stmt -> state -> result (signal * state)
+schema : AguaLArenaSchema.schema
+s : state
+Len :
+  Z.of_nat (length (words (heap s) (tierA (slotArray schema) (locals s 0)))) <
+  2305843009213693952
+Positive : 8 <= U (slotCount (slotArray schema) (heap s) (locals s 0))
+Multiple : U (slotCount (slotArray schema) (heap s) (locals s 0)) mod 8 = 0
+Layout :
+  2 + U (slotOffset (slotArray schema) (heap s) (locals s 0)) +
+  2 * U (slotCount (slotArray schema) (heap s) (locals s 0)) <=
+  Z.of_nat (length (words (heap s) (tierA (slotArray schema) (locals s 0))))
+Persistent :
+  locals s 0 = W 0 ->
+  slotOffset (slotArray schema) (heap s) (locals s 0) = W 0
+Run :
+  step p k (growHead (slotArray schema)) s =
+  Ok (Normal, growHeadState (slotArray schema) s)
+Room :
+  U (slotOffset (slotArray schema) (heap s) (locals s 0)) +
+  4 * U (slotCount (slotArray schema) (heap s) (locals s 0)) <=
+  Z.of_nat (length (words (heap s) (tierA (slotArray schema) (locals s 0)))) -
+  2
+Double :
+  U (mul (slotCount (slotArray schema) (heap s) (locals s 0)) (W 2)) =
+  2 * U (slotCount (slotArray schema) (heap s) (locals s 0))
+Quad :
+  U
+    (mul (mul (slotCount (slotArray schema) (heap s) (locals s 0)) (W 2))
+       (W 2)) =
+  4 * U (slotCount (slotArray schema) (heap s) (locals s 0))
+Start :
+  U (add (slotOffset (slotArray schema) (heap s) (locals s 0)) (W 2)) =
+  U (slotOffset (slotArray schema) (heap s) (locals s 0)) + 2
+End :
+  U
+    (add (slotOffset (slotArray schema) (heap s) (locals s 0))
+       (mul (mul (slotCount (slotArray schema) (heap s) (locals s 0)) (W 2))
+          (W 2))) =
+  U (slotOffset (slotArray schema) (heap s) (locals s 0)) +
+  4 * U (slotCount (slotArray schema) (heap s) (locals s 0))
+Available :
+  U
+    (sub
+       (W
+          (Z.of_nat
+             (length (words (heap s) (tierA (slotArray schema) (locals s 0))))))
+       (W 2)) =
+  Z.of_nat (length (words (heap s) (tierA (slotArray schema) (locals s 0)))) -
+  2
+Cursor :
+  U
+    (add (add (slotOffset (slotArray schema) (heap s) (locals s 0)) (W 2))
+       (mul (slotCount (slotArray schema) (heap s) (locals s 0)) (W 2))) =
+  U (slotOffset (slotArray schema) (heap s) (locals s 0)) + 2 +
+  2 * U (slotCount (slotArray schema) (heap s) (locals s 0))
+Count :
+  U (evalBin BShr (slotCount (slotArray schema) (heap s) (locals s 0)) (W 2)) =
+  U (slotCount (slotArray schema) (heap s) (locals s 0)) / 4
+Cover :
+  8 * (U (slotCount (slotArray schema) (heap s) (locals s 0)) / 4) =
+  2 * U (slotCount (slotArray schema) (heap s) (locals s 0))
+X :
+  U (locals (growHeadState (slotArray schema) s) 7) =
+  U (slotOffset (slotArray schema) (heap s) (locals s 0)) + 2 +
+  2 * U (slotCount (slotArray schema) (heap s) (locals s 0))
+
+EXIT AguaLArenaGrowHeadBounds 1; seconds 0.26; peakKiB 174996; minAvailableKiB 5618480
+CHECK AguaLArenaGrowHeadBounds
+Chars 125 - 191 [From~Stdlib~Require~Import~Lis...] 0.136 secs (0.117u,0.019s)
+Chars 192 - 410 [From~ConLeche~Require~Import~X...] 0.014 secs (0.012u,0.002s)
+Chars 411 - 621 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 622 - 641 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 642 - 667 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 668 - 700 [Module~AguaLArenaGrowHeadBounds.] 0. secs (0.u,0.s)
+Chars 701 - 738 [#[local]~Opaque~U~W~add~mul~su...] 0. secs (0.u,0.s)
+Chars 739 - 1345 [Theorem~grow_head_bounds~p~k~s...] 0.002 secs (0.001u,0.s)
+Chars 1346 - 1352 [Proof.] 0. secs (0.u,0.s)
+Chars 1355 - 1414 [intros~[Len~[Positive~[Multipl...] 0.001 secs (0.001u,0.s)
+Chars 1417 - 1515 [destruct~(grow_head_success~p~...] 0.001 secs (0.001u,0.s)
+Chars 1518 - 1843 [destruct~~(grow_arithmetic~(sl...] 0.002 secs (0.002u,0.s)
+Chars 1846 - 2112 [change~~~(U~~~~~~(add~(slotOff...] 0. secs (0.u,0.s)
+Chars 2115 - 2145 [rewrite~End,~Available~in~Room.] 0. secs (0.u,0.s)
+Chars 2148 - 2216 [split;~[~reflexivity~|~~];~spl...] 0. secs (0.u,0.s)
+Chars 2219 - 2416 [assert~~(X~:~~~U~(locals~(grow...] 0. secs (0.u,0.s)
+Chars 2419 - 2539 [assert~~(E~:~~~8~*~U~(locals~(...] 0. secs (0.u,0.s)
+Chars 2542 - 2543 [{] 0. secs (0.u,0.s)
+Chars 2544 - 2688 [change~~~(8~*~~~~U~~~~~~(evalB...] 0. secs (0.u,0.s)
+Chars 2693 - 2720 [rewrite~Count;~exact~Cover.] 0. secs (0.u,0.s)
+Chars 2721 - 2722 [}] 0. secs (0.u,0.s)
+Chars 2725 - 2810 [split;~[~exact~X~|~~];~split;~...] 0.004 secs (0.004u,0.s)
+Chars 2813 - 3128 [replace~~~(U~(slotOffset~(slot...] 0.001 secs (0.001u,0.s)
+Chars 3131 - 3475 [change~~~(U~(slotOffset~(slotA...] 0. secs (0.u,0.s)
+Chars 3478 - 3502 [rewrite~size_set64;~lia.] 0. secs (0.u,0.s)
+Chars 3503 - 3507 [Qed.] 0.015 secs (0.014u,0.s)
+Closed under the global context
+Chars 3508 - 3543 [Print~Assumptions~grow_head_bo...] 0.284 secs (0.278u,0.005s)
+Chars 3544 - 3573 [End~AguaLArenaGrowHeadBounds.] 0. secs (0.u,0.s)
+EXIT AguaLArenaGrowHeadBounds 0; seconds 0.51; peakKiB 205360; minAvailableKiB 5525828
+CHECK AguaLArenaGrowClear
+Chars 152 - 218 [From~Stdlib~Require~Import~Lis...] 0.131 secs (0.11u,0.021s)
+Chars 219 - 466 [From~ConLeche~Require~Import~X...] 0.014 secs (0.01u,0.003s)
+Chars 467 - 706 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 707 - 726 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 727 - 752 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 753 - 780 [Module~AguaLArenaGrowClear.] 0. secs (0.u,0.s)
+Chars 781 - 844 [Definition~growClear~sa~:=~Seq...] 0. secs (0.u,0.s)
+Chars 845 - 1412 [Definition~ClearPost~schema~s~...] 0.001 secs (0.001u,0.s)
+Chars 1413 - 1430 [#[local]~Opaque~U~W.] 0. secs (0.u,0.s)
+Chars 1431 - 1615 [Theorem~grow_clear_success~p~f...] 0. secs (0.u,0.s)
+Chars 1616 - 1622 [Proof.] 0. secs (0.u,0.s)
+Chars 1625 - 1686 [intros~Layout~Run;~destruct~fu...] 0. secs (0.u,0.s)
+Chars 1689 - 1768 [change~(step~p~(exec~p~fuel)~(...] 0. secs (0.u,0.s)
+Chars 1771 - 1799 [cbn[growClear~step]~in~Run.] 0. secs (0.u,0.s)
+Chars 1802 - 1937 [destruct~(step~p~(exec~p~fuel)...] 0.001 secs (0.001u,0.s)
+Chars 1940 - 2090 [destruct~(grow_head_bounds~p~(...] 0.001 secs (0.001u,0.s)
+Chars 2093 - 2182 [change~~~(exec~p~(Datatypes.S~...] 0. secs (0.u,0.s)
+Chars 2185 - 2319 [destruct~~(grow_zero_effect~p~...] 0. secs (0.u,0.s)
+Chars 2322 - 2370 [split;~[~exact~Signal~|~~];~un...] 0. secs (0.u,0.s)
+Chars 2373 - 2374 [-] 0. secs (0.u,0.s)
+Chars 2375 - 2417 [rewrite~Frame~by~discriminate;...] 0. secs (0.u,0.s)
+Chars 2420 - 2421 [-] 0. secs (0.u,0.s)
+Chars 2422 - 2450 [split;~[~exact~Zero~|~~];~split.] 0. secs (0.u,0.s)
+Chars 2455 - 2456 [+] 0. secs (0.u,0.s)
+Chars 2457 - 2487 [rewrite~End,~Cursor,~Count;~lia.] 0.001 secs (0.001u,0.s)
+Chars 2492 - 2493 [+] 0. secs (0.u,0.s)
+Chars 2494 - 2536 [rewrite~Tier,~Cursor,~Count,~S...] 0. secs (0.u,0.s)
+Chars 2543 - 2889 [replace~~~(U~(slotOffset~(slot...] 0.001 secs (0.001u,0.s)
+Chars 2896 - 2909 [exact~Effect.] 0. secs (0.u,0.s)
+Chars 2910 - 2914 [Qed.] 0.005 secs (0.005u,0.s)
+Closed under the global context
+Chars 2915 - 2952 [Print~Assumptions~grow_clear_s...] 0.3 secs (0.288u,0.011s)
+Chars 2953 - 2977 [End~AguaLArenaGrowClear.] 0. secs (0.u,0.s)
+EXIT AguaLArenaGrowClear 0; seconds 0.52; peakKiB 206988; minAvailableKiB 5539252
+CHECK AguaLArenaGrowClearMap
+Chars 142 - 277 [From~ConLeche~Require~Import~A...] 0.15 secs (0.116u,0.033s)
+Chars 278 - 391 [Import~AguaL~AguaLMapSource~Ag...] 0. secs (0.u,0.s)
+Chars 392 - 417 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 418 - 448 [Module~AguaLArenaGrowClearMap.] 0. secs (0.u,0.s)
+Chars 449 - 634 [Theorem~clear_post_renamed~f~s...] 0. secs (0.u,0.s)
+Chars 635 - 641 [Proof.] 0. secs (0.u,0.s)
+Chars 644 - 769 [intros~[Heap~Locals]~[Tier~[Co...] 0.002 secs (0.002u,0.s)
+Chars 772 - 835 [split;~[~exact~Tier~|~~];~spli...] 0.001 secs (0.001u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLArenaGrowClearMap.v", line 15, characters 38-43:
+Error:
+In environment
+f : nat -> nat
+schema : AguaLArenaSchema.schema
+s, source, target : state
+Heap : heap target = heap source
+Locals : forall x : nat, locals target (f x) = locals source x
+Tier : locals source 0 = locals (pullLocals f s) 0
+Count : locals source 8 = X64Words.X64Words.W BinNums.Z0
+Cursor :
+  X64Words.X64Words.U (locals source 7) =
+  BinInt.Z.add
+    (BinInt.Z.add
+       (X64Words.X64Words.U
+          (AguaLArenaSlots.AguaLArenaSlots.slotOffset 
+             (slotArray schema) (heap (pullLocals f s))
+             (locals (pullLocals f s) 0)))
+       (BinInt.Z.pos (BinNums.xO BinNums.xH)))
+    (BinInt.Z.mul (BinInt.Z.pos (BinNums.xO (BinNums.xO BinNums.xH)))
+       (X64Words.X64Words.U
+          (AguaLArenaSlots.AguaLArenaSlots.slotCount 
+             (slotArray schema) (heap (pullLocals f s))
+             (locals (pullLocals f s) 0))))
+Effect :
+  AguaLArenaGrowZeroEffect.AguaLArenaGrowZeroEffect.ZeroRange
+    (tierA (slotArray schema) (locals (pullLocals f s) 0))
+    (heap
+       (AguaLArenaGrowHeadState.AguaLArenaGrowHeadState.growHeadState
+          (slotArray schema) (pullLocals f s)))
+    (heap source)
+    (BinInt.Z.add
+       (BinInt.Z.add
+          (X64Words.X64Words.U
+             (AguaLArenaSlots.AguaLArenaSlots.slotOffset 
+                (slotArray schema) (heap (pullLocals f s))
+                (locals (pullLocals f s) 0)))
+          (BinInt.Z.pos (BinNums.xO BinNums.xH)))
+       (BinInt.Z.mul (BinInt.Z.pos (BinNums.xO BinNums.xH))
+          (X64Words.X64Words.U
+             (AguaLArenaSlots.AguaLArenaSlots.slotCount 
+                (slotArray schema) (heap (pullLocals f s))
+                (locals (pullLocals f s) 0)))))
+    (BinInt.Z.add
+       (BinInt.Z.add
+          (X64Words.X64Words.U
+             (AguaLArenaSlots.AguaLArenaSlots.slotOffset 
+                (slotArray schema) (heap (pullLocals f s))
+                (locals (pullLocals f s) 0)))
+          (BinInt.Z.pos (BinNums.xO BinNums.xH)))
+       (BinInt.Z.mul (BinInt.Z.pos (BinNums.xO (BinNums.xO BinNums.xH)))
+          (X64Words.X64Words.U
+             (AguaLArenaSlots.AguaLArenaSlots.slotCount 
+                (slotArray schema) (heap (pullLocals f s))
+                (locals (pullLocals f s) 0)))))
+The term "Count" has type "locals source 8 = X64Words.X64Words.W BinNums.Z0"
+while it is expected to have type
+ "locals target (f 8) = X64Words.X64Words.W BinNums.Z0".
+
+EXIT AguaLArenaGrowClearMap 1; seconds 0.21; peakKiB 151860; minAvailableKiB 5648384
+CHECK AguaLArenaGrowClearMap
+Chars 142 - 277 [From~ConLeche~Require~Import~A...] 0.146 secs (0.104u,0.041s)
+Chars 278 - 391 [Import~AguaL~AguaLMapSource~Ag...] 0. secs (0.u,0.s)
+Chars 392 - 417 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 418 - 448 [Module~AguaLArenaGrowClearMap.] 0. secs (0.u,0.s)
+Chars 449 - 634 [Theorem~clear_post_renamed~f~s...] 0. secs (0.u,0.s)
+Chars 635 - 641 [Proof.] 0. secs (0.u,0.s)
+Chars 644 - 770 [intros~[Heap~Locals]~[Tier~[Co...] 0.004 secs (0.004u,0.s)
+Chars 773 - 836 [split;~[~exact~Tier~|~~];~spli...] 0. secs (0.u,0.s)
+Chars 837 - 841 [Qed.] 0.002 secs (0.002u,0.s)
+Chars 842 - 1089 [Theorem~mapped_grow_clear~p~fu...] 0.001 secs (0.001u,0.s)
+Chars 1090 - 1096 [Proof.] 0. secs (0.u,0.s)
+Chars 1099 - 1121 [intros~Inj~Layout~Run.] 0. secs (0.u,0.s)
+Chars 1124 - 1236 [destruct~~(map_exec_success~p~...] 0. secs (0.u,0.s)
+Chars 1239 - 1339 [destruct~~(grow_clear_success~...] 0. secs (0.u,0.s)
+Chars 1342 - 1405 [split;~[~exact~Signal~|~~];~ea...] 0. secs (0.u,0.s)
+Chars 1406 - 1410 [Qed.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 1411 - 1447 [Print~Assumptions~mapped_grow_...] 0.279 secs (0.272u,0.005s)
+Chars 1448 - 1475 [End~AguaLArenaGrowClearMap.] 0. secs (0.u,0.s)
+EXIT AguaLArenaGrowClearMap 0; seconds 0.52; peakKiB 203452; minAvailableKiB 5648744
+CHECK AguaLArenaGrowClearThen
+Chars 150 - 354 [From~ConLeche~Require~Import~A...] 0.149 secs (0.117u,0.031s)
+Chars 355 - 537 [Import~AguaL~AguaLMapSource~Ag...] 0. secs (0.u,0.s)
+Chars 538 - 563 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 564 - 595 [Module~AguaLArenaGrowClearThen.] 0. secs (0.u,0.s)
+Chars 596 - 702 [Lemma~step_sequence_associativ...] 0. secs (0.u,0.s)
+Chars 703 - 709 [Proof.] 0. secs (0.u,0.s)
+Chars 712 - 798 [cbn[step];~destruct~(step~p~k~...] 0.003 secs (0.003u,0.s)
+Chars 801 - 846 [destruct~signal;~cbn[bind];~tr...] 0. secs (0.u,0.s)
+Chars 849 - 943 [destruct~(step~p~k~b~mid)~as~[...] 0. secs (0.u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLArenaGrowClearThen.v", line 14, characters 2-96:
+Error: No such goal.
+
+EXIT AguaLArenaGrowClearThen 1; seconds 0.20; peakKiB 152364; minAvailableKiB 5652124
+CHECK AguaLArenaGrowClearThen
+Chars 150 - 354 [From~ConLeche~Require~Import~A...] 0.142 secs (0.104u,0.037s)
+Chars 355 - 537 [Import~AguaL~AguaLMapSource~Ag...] 0. secs (0.u,0.s)
+Chars 538 - 563 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 564 - 595 [Module~AguaLArenaGrowClearThen.] 0. secs (0.u,0.s)
+Chars 596 - 702 [Lemma~step_sequence_associativ...] 0. secs (0.u,0.s)
+Chars 703 - 709 [Proof.] 0. secs (0.u,0.s)
+Chars 712 - 798 [cbn[step];~destruct~(step~p~k~...] 0.003 secs (0.003u,0.s)
+Chars 801 - 846 [destruct~signal;~cbn[bind];~tr...] 0. secs (0.u,0.s)
+Chars 847 - 851 [Qed.] 0.002 secs (0.002u,0.s)
+Chars 852 - 1228 [Theorem~mapped_grow_clear_then...] 0.001 secs (0.001u,0.s)
+Chars 1229 - 1235 [Proof.] 0. secs (0.u,0.s)
+Chars 1238 - 1302 [intros~Inj~Layout~Run;~rewrite...] 0. secs (0.u,0.s)
+Chars 1305 - 1404 [change~~~(step~p~(exec~p~fuel)...] 0. secs (0.u,0.s)
+Chars 1407 - 1425 [cbn[step]~in~Run.] 0. secs (0.u,0.s)
+Chars 1428 - 1575 [destruct~(step~p~(exec~p~fuel)...] 0.001 secs (0.001u,0.s)
+Chars 1578 - 1681 [change~~~(exec~p~(Datatypes.S~...] 0. secs (0.u,0.s)
+Chars 1684 - 1791 [destruct~~(mapped_grow_clear~p...] 0. secs (0.u,0.s)
+Chars 1794 - 1838 [subst~signal;~exists~mid;~spli...] 0. secs (0.u,0.s)
+Chars 1839 - 1843 [Qed.] 0.032 secs (0.032u,0.s)
+Closed under the global context
+Chars 1844 - 1885 [Print~Assumptions~mapped_grow_...] 0.306 secs (0.304u,0.s)
+Chars 1886 - 1914 [End~AguaLArenaGrowClearThen.] 0. secs (0.u,0.s)
+EXIT AguaLArenaGrowClearThen 0; seconds 0.57; peakKiB 204728; minAvailableKiB 5842116
+CHECK AguaCheckerGrowClear
+Chars 159 - 227 [From~Stdlib~Require~Import~Lis...] 0.066 secs (0.052u,0.013s)
+Chars 228 - 862 [From~ConLeche~Require~Import~A...] 0.107 secs (0.08u,0.027s)
+Chars 863 - 1073 [Import~AguaL~AguaLMapSource~Ag...] 0. secs (0.u,0.s)
+Chars 1074 - 1099 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 1100 - 1225 [Fixpoint~checker_growth_tail~n...] 0.001 secs (0.001u,0.s)
+Chars 1226 - 1322 [Definition~checker_growth_bran...] 0. secs (0.u,0.s)
+Chars 1323 - 1416 [Definition~checker_growth_rema...] 0. secs (0.u,0.s)
+Chars 1417 - 1541 [Definition~checker_app_push_gr...] 0. secs (0.u,0.s)
+Chars 1542 - 1646 [Definition~checker_app_push_gr...] 0. secs (0.u,0.s)
+Chars 1647 - 1840 [Theorem~checker_app_push_growt...] 0. secs (0.u,0.s)
+Chars 1841 - 1847 [Proof.] 0. secs (0.u,0.s)
+Chars 1848 - 1872 [vm_compute;~reflexivity.] 0.535 secs (0.523u,0.01s)
+Chars 1873 - 1877 [Qed.] 0.068 secs (0.068u,0.s)
+Chars 1878 - 2333 [Theorem~checker_app_push_growt...] 0.001 secs (0.001u,0.s)
+Chars 2334 - 2340 [Proof.] 0. secs (0.u,0.s)
+Chars 2343 - 2418 [intros~Layout~Run;~rewrite~che...] 0. secs (0.u,0.s)
+Chars 2421 - 2587 [exact~~~(mapped_grow_clear_the...] 0. secs (0.u,0.s)
+Chars 2588 - 2592 [Qed.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 2593 - 2651 [Print~Assumptions~checker_app_...] 0.602 secs (0.592u,0.007s)
+Chars 2652 - 2777 [Definition~checker_bvar_push_g...] 0. secs (0.u,0.s)
+Chars 2778 - 2884 [Definition~checker_bvar_push_g...] 0. secs (0.u,0.s)
+Chars 2885 - 3083 [Theorem~checker_bvar_push_grow...] 0. secs (0.u,0.s)
+Chars 3084 - 3090 [Proof.] 0. secs (0.u,0.s)
+Chars 3091 - 3115 [vm_compute;~reflexivity.] 0.515 secs (0.514u,0.s)
+Chars 3116 - 3120 [Qed.] 0.068 secs (0.068u,0.s)
+Chars 3121 - 3581 [Theorem~checker_bvar_push_grow...] 0.001 secs (0.001u,0.s)
+Chars 3582 - 3588 [Proof.] 0. secs (0.u,0.s)
+Chars 3591 - 3667 [intros~Layout~Run;~rewrite~che...] 0. secs (0.u,0.s)
+Chars 3670 - 3838 [exact~~~(mapped_grow_clear_the...] 0. secs (0.u,0.s)
+Chars 3839 - 3843 [Qed.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 3844 - 3903 [Print~Assumptions~checker_bvar...] 0.521 secs (0.52u,0.s)
+Chars 3904 - 4031 [Definition~checker_const_push_...] 0. secs (0.u,0.s)
+Chars 4032 - 4140 [Definition~checker_const_push_...] 0. secs (0.u,0.s)
+Chars 4141 - 4342 [Theorem~checker_const_push_gro...] 0. secs (0.u,0.s)
+Chars 4343 - 4349 [Proof.] 0. secs (0.u,0.s)
+Chars 4350 - 4374 [vm_compute;~reflexivity.] 0.541 secs (0.539u,0.s)
+Chars 4375 - 4379 [Qed.] 0.07 secs (0.07u,0.s)
+Chars 4380 - 4845 [Theorem~checker_const_push_gro...] 0.001 secs (0.001u,0.s)
+Chars 4846 - 4852 [Proof.] 0. secs (0.u,0.s)
+Chars 4855 - 4932 [intros~Layout~Run;~rewrite~che...] 0. secs (0.u,0.s)
+Chars 4935 - 5105 [exact~~~(mapped_grow_clear_the...] 0. secs (0.u,0.s)
+Chars 5106 - 5110 [Qed.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 5111 - 5171 [Print~Assumptions~checker_cons...] 0.532 secs (0.529u,0.s)
+Chars 5172 - 5299 [Definition~checker_forall_push...] 0. secs (0.u,0.s)
+Chars 5300 - 5410 [Definition~checker_forall_push...] 0. secs (0.u,0.s)
+Chars 5411 - 5615 [Theorem~checker_forall_push_gr...] 0. secs (0.u,0.s)
+Chars 5616 - 5622 [Proof.] 0. secs (0.u,0.s)
+Chars 5623 - 5647 [vm_compute;~reflexivity.] 0.534 secs (0.531u,0.001s)
+Chars 5648 - 5652 [Qed.] 0.07 secs (0.07u,0.s)
+Chars 5653 - 6123 [Theorem~checker_forall_push_gr...] 0.001 secs (0.001u,0.s)
+Chars 6124 - 6130 [Proof.] 0. secs (0.u,0.s)
+Chars 6133 - 6211 [intros~Layout~Run;~rewrite~che...] 0. secs (0.u,0.s)
+Chars 6214 - 6386 [exact~~~(mapped_grow_clear_the...] 0. secs (0.u,0.s)
+Chars 6387 - 6391 [Qed.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 6392 - 6453 [Print~Assumptions~checker_fora...] 0.553 secs (0.55u,0.s)
+Chars 6454 - 6580 [Definition~checker_fvar_push_g...] 0. secs (0.u,0.s)
+Chars 6581 - 6687 [Definition~checker_fvar_push_g...] 0. secs (0.u,0.s)
+Chars 6688 - 6886 [Theorem~checker_fvar_push_grow...] 0. secs (0.u,0.s)
+Chars 6887 - 6893 [Proof.] 0. secs (0.u,0.s)
+Chars 6894 - 6918 [vm_compute;~reflexivity.] 0.523 secs (0.522u,0.s)
+Chars 6919 - 6923 [Qed.] 0.07 secs (0.07u,0.s)
+Chars 6924 - 7384 [Theorem~checker_fvar_push_grow...] 0.001 secs (0.001u,0.s)
+Chars 7385 - 7391 [Proof.] 0. secs (0.u,0.s)
+Chars 7394 - 7470 [intros~Layout~Run;~rewrite~che...] 0. secs (0.u,0.s)
+Chars 7473 - 7641 [exact~~~(mapped_grow_clear_the...] 0. secs (0.u,0.s)
+Chars 7642 - 7646 [Qed.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 7647 - 7706 [Print~Assumptions~checker_fvar...] 0.565 secs (0.564u,0.s)
+Chars 7707 - 7833 [Definition~checker_imax_push_g...] 0. secs (0.u,0.s)
+Chars 7834 - 7940 [Definition~checker_imax_push_g...] 0. secs (0.u,0.s)
+Chars 7941 - 8141 [Theorem~checker_imax_push_grow...] 0. secs (0.u,0.s)
+Chars 8142 - 8148 [Proof.] 0. secs (0.u,0.s)
+Chars 8149 - 8173 [vm_compute;~reflexivity.] 0.505 secs (0.504u,0.s)
+Chars 8174 - 8178 [Qed.] 0.073 secs (0.072u,0.s)
+Chars 8179 - 8641 [Theorem~checker_imax_push_grow...] 0.001 secs (0.001u,0.s)
+Chars 8642 - 8648 [Proof.] 0. secs (0.u,0.s)
+Chars 8651 - 8727 [intros~Layout~Run;~rewrite~che...] 0. secs (0.u,0.s)
+Chars 8730 - 8900 [exact~~~(mapped_grow_clear_the...] 0. secs (0.u,0.s)
+Chars 8901 - 8905 [Qed.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 8906 - 8965 [Print~Assumptions~checker_imax...] 0.581 secs (0.579u,0.s)
+Chars 8966 - 9090 [Definition~checker_lam_push_gr...] 0. secs (0.u,0.s)
+Chars 9091 - 9195 [Definition~checker_lam_push_gr...] 0. secs (0.u,0.s)
+Chars 9196 - 9391 [Theorem~checker_lam_push_growt...] 0. secs (0.u,0.s)
+Chars 9392 - 9398 [Proof.] 0. secs (0.u,0.s)
+Chars 9399 - 9423 [vm_compute;~reflexivity.] 0.502 secs (0.501u,0.s)
+Chars 9424 - 9428 [Qed.] 0.075 secs (0.075u,0.s)
+Chars 9429 - 9884 [Theorem~checker_lam_push_growt...] 0.001 secs (0.001u,0.s)
+Chars 9885 - 9891 [Proof.] 0. secs (0.u,0.s)
+Chars 9894 - 9969 [intros~Layout~Run;~rewrite~che...] 0. secs (0.u,0.s)
+Chars 9972 - 10138 [exact~~~(mapped_grow_clear_the...] 0. secs (0.u,0.s)
+Chars 10139 - 10143 [Qed.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 10144 - 10202 [Print~Assumptions~checker_lam_...] 0.569 secs (0.568u,0.s)
+Chars 10203 - 10329 [Definition~checker_letE_push_g...] 0. secs (0.u,0.s)
+Chars 10330 - 10436 [Definition~checker_letE_push_g...] 0. secs (0.u,0.s)
+Chars 10437 - 10635 [Theorem~checker_letE_push_grow...] 0. secs (0.u,0.s)
+Chars 10636 - 10642 [Proof.] 0. secs (0.u,0.s)
+Chars 10643 - 10667 [vm_compute;~reflexivity.] 0.452 secs (0.451u,0.s)
+Chars 10668 - 10672 [Qed.] 0.063 secs (0.063u,0.s)
+Chars 10673 - 11131 [Theorem~checker_letE_push_grow...] 0.001 secs (0.001u,0.s)
+Chars 11132 - 11138 [Proof.] 0. secs (0.u,0.s)
+Chars 11141 - 11217 [intros~Layout~Run;~rewrite~che...] 0. secs (0.u,0.s)
+Chars 11220 - 11387 [exact~~~(mapped_grow_clear_the...] 0. secs (0.u,0.s)
+Chars 11388 - 11392 [Qed.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 11393 - 11452 [Print~Assumptions~checker_letE...] 0.587 secs (0.582u,0.002s)
+Chars 11453 - 11578 [Definition~checker_lit_push_gr...] 0. secs (0.u,0.s)
+Chars 11579 - 11683 [Definition~checker_lit_push_gr...] 0. secs (0.u,0.s)
+Chars 11684 - 11877 [Theorem~checker_lit_push_growt...] 0. secs (0.u,0.s)
+Chars 11878 - 11884 [Proof.] 0. secs (0.u,0.s)
+Chars 11885 - 11909 [vm_compute;~reflexivity.] 0.448 secs (0.447u,0.s)
+Chars 11910 - 11914 [Qed.] 0.059 secs (0.059u,0.s)
+Chars 11915 - 12370 [Theorem~checker_lit_push_growt...] 0.001 secs (0.001u,0.s)
+Chars 12371 - 12377 [Proof.] 0. secs (0.u,0.s)
+Chars 12380 - 12455 [intros~Layout~Run;~rewrite~che...] 0. secs (0.u,0.s)
+Chars 12458 - 12624 [exact~~~(mapped_grow_clear_the...] 0. secs (0.u,0.s)
+Chars 12625 - 12629 [Qed.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 12630 - 12688 [Print~Assumptions~checker_lit_...] 0.55 secs (0.55u,0.s)
+Chars 12689 - 12813 [Definition~checker_ls_push_gro...] 0. secs (0.u,0.s)
+Chars 12814 - 12916 [Definition~checker_ls_push_gro...] 0. secs (0.u,0.s)
+Chars 12917 - 13111 [Theorem~checker_ls_push_growth...] 0. secs (0.u,0.s)
+Chars 13112 - 13118 [Proof.] 0. secs (0.u,0.s)
+Chars 13119 - 13143 [vm_compute;~reflexivity.] 0.468 secs (0.468u,0.s)
+Chars 13144 - 13148 [Qed.] 0.063 secs (0.062u,0.s)
+Chars 13149 - 13609 [Theorem~checker_ls_push_growth...] 0.001 secs (0.001u,0.s)
+Chars 13610 - 13616 [Proof.] 0. secs (0.u,0.s)
+Chars 13619 - 13693 [intros~Layout~Run;~rewrite~che...] 0. secs (0.u,0.s)
+Chars 13696 - 13866 [exact~~~(mapped_grow_clear_the...] 0. secs (0.u,0.s)
+Chars 13867 - 13871 [Qed.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 13872 - 13929 [Print~Assumptions~checker_ls_p...] 0.53 secs (0.53u,0.s)
+Chars 13930 - 14055 [Definition~checker_max_push_gr...] 0. secs (0.u,0.s)
+Chars 14056 - 14160 [Definition~checker_max_push_gr...] 0. secs (0.u,0.s)
+Chars 14161 - 14358 [Theorem~checker_max_push_growt...] 0. secs (0.u,0.s)
+Chars 14359 - 14365 [Proof.] 0. secs (0.u,0.s)
+Chars 14366 - 14390 [vm_compute;~reflexivity.] 0.523 secs (0.522u,0.s)
+Chars 14391 - 14395 [Qed.] 0.068 secs (0.068u,0.s)
+Chars 14396 - 14853 [Theorem~checker_max_push_growt...] 0.001 secs (0.001u,0.s)
+Chars 14854 - 14860 [Proof.] 0. secs (0.u,0.s)
+Chars 14863 - 14938 [intros~Layout~Run;~rewrite~che...] 0. secs (0.u,0.s)
+Chars 14941 - 15109 [exact~~~(mapped_grow_clear_the...] 0. secs (0.u,0.s)
+Chars 15110 - 15114 [Qed.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 15115 - 15173 [Print~Assumptions~checker_max_...] 0.55 secs (0.55u,0.s)
+Chars 15174 - 15300 [Definition~checker_nanon_push_...] 0. secs (0.u,0.s)
+Chars 15301 - 15409 [Definition~checker_nanon_push_...] 0. secs (0.u,0.s)
+Chars 15410 - 15611 [Theorem~checker_nanon_push_gro...] 0. secs (0.u,0.s)
+Chars 15612 - 15618 [Proof.] 0. secs (0.u,0.s)
+Chars 15619 - 15643 [vm_compute;~reflexivity.] 0.488 secs (0.488u,0.s)
+Chars 15644 - 15648 [Qed.] 0.063 secs (0.063u,0.s)
+Chars 15649 - 16112 [Theorem~checker_nanon_push_gro...] 0.001 secs (0.001u,0.s)
+Chars 16113 - 16119 [Proof.] 0. secs (0.u,0.s)
+Chars 16122 - 16199 [intros~Layout~Run;~rewrite~che...] 0. secs (0.u,0.s)
+Chars 16202 - 16371 [exact~~~(mapped_grow_clear_the...] 0. secs (0.u,0.s)
+Chars 16372 - 16376 [Qed.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 16377 - 16437 [Print~Assumptions~checker_nano...] 0.518 secs (0.518u,0.s)
+Chars 16438 - 16564 [Definition~checker_nnum_push_g...] 0. secs (0.u,0.s)
+Chars 16565 - 16671 [Definition~checker_nnum_push_g...] 0. secs (0.u,0.s)
+Chars 16672 - 16870 [Theorem~checker_nnum_push_grow...] 0. secs (0.u,0.s)
+Chars 16871 - 16877 [Proof.] 0. secs (0.u,0.s)
+Chars 16878 - 16902 [vm_compute;~reflexivity.] 0.48 secs (0.48u,0.s)
+Chars 16903 - 16907 [Qed.] 0.066 secs (0.066u,0.s)
+Chars 16908 - 17366 [Theorem~checker_nnum_push_grow...] 0.001 secs (0.001u,0.s)
+Chars 17367 - 17373 [Proof.] 0. secs (0.u,0.s)
+Chars 17376 - 17452 [intros~Layout~Run;~rewrite~che...] 0. secs (0.u,0.s)
+Chars 17455 - 17622 [exact~~~(mapped_grow_clear_the...] 0. secs (0.u,0.s)
+Chars 17623 - 17627 [Qed.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 17628 - 17687 [Print~Assumptions~checker_nnum...] 0.545 secs (0.539u,0.004s)
+Chars 17688 - 17814 [Definition~checker_nstr_push_g...] 0. secs (0.u,0.s)
+Chars 17815 - 17921 [Definition~checker_nstr_push_g...] 0. secs (0.u,0.s)
+Chars 17922 - 18120 [Theorem~checker_nstr_push_grow...] 0. secs (0.u,0.s)
+Chars 18121 - 18127 [Proof.] 0. secs (0.u,0.s)
+Chars 18128 - 18152 [vm_compute;~reflexivity.] 0.473 secs (0.472u,0.001s)
+Chars 18153 - 18157 [Qed.] 0.068 secs (0.068u,0.s)
+Chars 18158 - 18616 [Theorem~checker_nstr_push_grow...] 0.001 secs (0.001u,0.s)
+Chars 18617 - 18623 [Proof.] 0. secs (0.u,0.s)
+Chars 18626 - 18702 [intros~Layout~Run;~rewrite~che...] 0. secs (0.u,0.s)
+Chars 18705 - 18872 [exact~~~(mapped_grow_clear_the...] 0. secs (0.u,0.s)
+Chars 18873 - 18877 [Qed.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 18878 - 18937 [Print~Assumptions~checker_nstr...] 0.553 secs (0.553u,0.s)
+Chars 18938 - 19064 [Definition~checker_param_push_...] 0. secs (0.u,0.s)
+Chars 19065 - 19173 [Definition~checker_param_push_...] 0. secs (0.u,0.s)
+Chars 19174 - 19375 [Theorem~checker_param_push_gro...] 0. secs (0.u,0.s)
+Chars 19376 - 19382 [Proof.] 0. secs (0.u,0.s)
+Chars 19383 - 19407 [vm_compute;~reflexivity.] 0.471 secs (0.471u,0.s)
+Chars 19408 - 19412 [Qed.] 0.069 secs (0.069u,0.s)
+Chars 19413 - 19878 [Theorem~checker_param_push_gro...] 0.001 secs (0.001u,0.s)
+Chars 19879 - 19885 [Proof.] 0. secs (0.u,0.s)
+Chars 19888 - 19965 [intros~Layout~Run;~rewrite~che...] 0. secs (0.u,0.s)
+Chars 19968 - 20138 [exact~~~(mapped_grow_clear_the...] 0. secs (0.u,0.s)
+Chars 20139 - 20143 [Qed.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 20144 - 20204 [Print~Assumptions~checker_para...] 0.559 secs (0.559u,0.s)
+Chars 20205 - 20331 [Definition~checker_proj_push_g...] 0. secs (0.u,0.s)
+Chars 20332 - 20438 [Definition~checker_proj_push_g...] 0. secs (0.u,0.s)
+Chars 20439 - 20637 [Theorem~checker_proj_push_grow...] 0. secs (0.u,0.s)
+Chars 20638 - 20644 [Proof.] 0. secs (0.u,0.s)
+Chars 20645 - 20669 [vm_compute;~reflexivity.] 0.437 secs (0.437u,0.s)
+Chars 20670 - 20674 [Qed.] 0.062 secs (0.062u,0.s)
+Chars 20675 - 21135 [Theorem~checker_proj_push_grow...] 0. secs (0.u,0.s)
+Chars 21136 - 21142 [Proof.] 0. secs (0.u,0.s)
+Chars 21145 - 21221 [intros~Layout~Run;~rewrite~che...] 0. secs (0.u,0.s)
+Chars 21224 - 21392 [exact~~~(mapped_grow_clear_the...] 0. secs (0.u,0.s)
+Chars 21393 - 21397 [Qed.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 21398 - 21457 [Print~Assumptions~checker_proj...] 0.584 secs (0.584u,0.s)
+Chars 21458 - 21584 [Definition~checker_sort_push_g...] 0. secs (0.u,0.s)
+Chars 21585 - 21691 [Definition~checker_sort_push_g...] 0. secs (0.u,0.s)
+Chars 21692 - 21890 [Theorem~checker_sort_push_grow...] 0. secs (0.u,0.s)
+Chars 21891 - 21897 [Proof.] 0. secs (0.u,0.s)
+Chars 21898 - 21922 [vm_compute;~reflexivity.] 0.469 secs (0.468u,0.s)
+Chars 21923 - 21927 [Qed.] 0.065 secs (0.065u,0.s)
+Chars 21928 - 22388 [Theorem~checker_sort_push_grow...] 0.001 secs (0.001u,0.s)
+Chars 22389 - 22395 [Proof.] 0. secs (0.u,0.s)
+Chars 22398 - 22474 [intros~Layout~Run;~rewrite~che...] 0. secs (0.u,0.s)
+Chars 22477 - 22645 [exact~~~(mapped_grow_clear_the...] 0. secs (0.u,0.s)
+Chars 22646 - 22650 [Qed.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 22651 - 22710 [Print~Assumptions~checker_sort...] 0.549 secs (0.549u,0.s)
+Chars 22711 - 22837 [Definition~checker_succ_push_g...] 0. secs (0.u,0.s)
+Chars 22838 - 22944 [Definition~checker_succ_push_g...] 0. secs (0.u,0.s)
+Chars 22945 - 23141 [Theorem~checker_succ_push_grow...] 0. secs (0.u,0.s)
+Chars 23142 - 23148 [Proof.] 0. secs (0.u,0.s)
+Chars 23149 - 23173 [vm_compute;~reflexivity.] 0.484 secs (0.484u,0.s)
+Chars 23174 - 23178 [Qed.] 0.063 secs (0.063u,0.s)
+Chars 23179 - 23639 [Theorem~checker_succ_push_grow...] 0.001 secs (0.001u,0.s)
+Chars 23640 - 23646 [Proof.] 0. secs (0.u,0.s)
+Chars 23649 - 23725 [intros~Layout~Run;~rewrite~che...] 0. secs (0.u,0.s)
+Chars 23728 - 23896 [exact~~~(mapped_grow_clear_the...] 0. secs (0.u,0.s)
+Chars 23897 - 23901 [Qed.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 23902 - 23961 [Print~Assumptions~checker_succ...] 0.53 secs (0.529u,0.s)
+Chars 23962 - 24087 [Definition~checker_zero_push_g...] 0. secs (0.u,0.s)
+Chars 24088 - 24194 [Definition~checker_zero_push_g...] 0. secs (0.u,0.s)
+Chars 24195 - 24391 [Theorem~checker_zero_push_grow...] 0. secs (0.u,0.s)
+Chars 24392 - 24398 [Proof.] 0. secs (0.u,0.s)
+Chars 24399 - 24423 [vm_compute;~reflexivity.] 0.52 secs (0.51u,0.s)
+Chars 24424 - 24428 [Qed.] 0.063 secs (0.063u,0.s)
+Chars 24429 - 24889 [Theorem~checker_zero_push_grow...] 0.001 secs (0.001u,0.s)
+Chars 24890 - 24896 [Proof.] 0. secs (0.u,0.s)
+Chars 24899 - 24975 [intros~Layout~Run;~rewrite~che...] 0. secs (0.u,0.s)
+Chars 24978 - 25146 [exact~~~(mapped_grow_clear_the...] 0. secs (0.u,0.s)
+Chars 25147 - 25151 [Qed.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 25152 - 25211 [Print~Assumptions~checker_zero...] 0.518 secs (0.518u,0.s)
+EXIT AguaCheckerGrowClear 0; seconds 21.50; peakKiB 311884; minAvailableKiB 5509752
