@@ -5,7 +5,7 @@ From Stdlib Require Import Lists.List.
 From ConLeche Require Import Primitive SetTheory CoreBridge Syntax Denotes Semantics EnvExtend
   BlockPositivity StoredLfpDatum StoredFormerSignature StoredFormerSyntax StoredContainerCoverage
   SourceFoundation SourceStoredFoundation StoredSignatureCoverage StoredPresentationVisibility
-  SourceStoredOrdinary SourceModelExtension StoredConstructorReading StoredCtorCoverage.
+  SourceStoredOrdinary SourceModelExtension StoredConstructorReading StoredCtorCoverage StoredFormerLevels.
 Unset Implicit Arguments.
 Module SourceSignedFoundation.
 Section State.
@@ -16,7 +16,8 @@ Record State(env:Env)(model:EnvModel env):Type:={
   stored:SourceStoredFoundation.State C M H env model;
   signatures:StoredSignatureCoverage.Holds C M H(SourceStoredFoundation.blocks C M H env model stored)(em_cval model);
   former_syntax:StoredFormerSyntax.Coverage env(em_cval model)(SourceStoredFoundation.blocks C M H env model stored);
-  constructor_readings:StoredCtorCoverage.Holds C M H env(SourceStoredFoundation.blocks C M H env model stored)
+  constructor_readings:StoredCtorCoverage.Holds C M H env(SourceStoredFoundation.blocks C M H env model stored);
+  former_levels:StoredFormerLevels.Coverage env(em_cval model)(SourceStoredFoundation.blocks C M H env model stored)
 }.
 Definition empty:State Env_empty(@EnvModel_empty V ST).
 Proof.
@@ -24,6 +25,7 @@ Proof.
   - apply StoredSignatureCoverage.empty.
   - intros datum impossible;contradiction.
   - apply StoredCtorCoverage.empty.
+  - intros datum impossible;contradiction.
 Defined.
 Theorem container:forall env model(state:State env model)ctx,
   (forall n,BlockPositivity.ctxFind ctx n=Env_find env n)->forall n cv caps,
@@ -63,6 +65,8 @@ Proof.
   - change(StoredCtorCoverage.Holds C M H next(SourceStoredFoundation.blocks C M H env model(stored env model old))).
     exact(StoredCtorCoverage.extension C M H env next(SourceModelExtension.lookup _ _ _ _ growth)_
       (constructor_readings env model old)).
+  - change(StoredFormerLevels.Coverage next(em_cval nextModel)(SourceStoredFoundation.blocks C M H env model(stored env model old))).
+    exact(StoredFormerLevels.coverage_extension env(em_cval model)next(em_cval nextModel)_ growth(former_levels env model old)).
 Defined.
 End State.
 End SourceSignedFoundation.

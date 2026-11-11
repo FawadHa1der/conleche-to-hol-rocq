@@ -6,7 +6,7 @@ From ConLeche Require Import Primitive SetTheory CoreBridge Syntax Denotes Seman
   BlockInstall BlockPositivity StoredLfpDatum StoredContainerCoverage StoredFormerSignature
   StoredFormerSyntax StoredConstructorReading StoredCtorCoverage StoredSignatureCoverage
   StoredPresentationVisibility SourceModelExtension SourceStoredFoundation SourceSignedFoundation
-  FormerOutsideLookup FormerLookupFacts StoredFormerContext.
+  FormerOutsideLookup FormerLookupFacts StoredFormerContext StoredFormerLevels.
 Unset Implicit Arguments.
 Module SourceSignedContext.
 Import BlockInstallation BlockPositivity.
@@ -23,6 +23,8 @@ Record Holds(env:Env)(cval:Name->(Name->nat)->V)(ctx:NestCtx):Type:={
   syntax:StoredFormerSyntax.Coverage env cval
     (StoredContainerCoverage.blocks C M H cval(StoredPresentationVisibility.presentations C M H env cval recorded));
   readings:StoredCtorCoverage.Holds C M H env
+    (StoredContainerCoverage.blocks C M H cval(StoredPresentationVisibility.presentations C M H env cval recorded));
+  levels:StoredFormerLevels.Coverage env cval
     (StoredContainerCoverage.blocks C M H cval(StoredPresentationVisibility.presentations C M H env cval recorded))
 }.
 Definition former:forall env model,SourceSignedFoundation.State C M H env model->
@@ -50,6 +52,8 @@ Proof.
   - change(StoredCtorCoverage.Holds C M H next(SourceStoredFoundation.blocks C M H env model old)).
     exact(StoredCtorCoverage.extension C M H env next(SourceModelExtension.lookup _ _ _ _ growth)_
       (SourceSignedFoundation.constructor_readings C M H env model state)).
+  - change(StoredFormerLevels.Coverage next nextval(SourceStoredFoundation.blocks C M H env model old)).
+    exact(StoredFormerLevels.coverage_extension _ _ _ _ _ growth(SourceSignedFoundation.former_levels C M H env model state)).
 Defined.
 End Context.
 End SourceSignedContext.

@@ -22,7 +22,7 @@ From ConLeche Require Import StoredSignatureCoverage.
 From ConLeche Require Import GeneralStoredSignature.
 From ConLeche Require Import StoredFormerSyntax.
 From ConLeche Require Import GeneralStoredSyntax.
-From ConLeche Require Import StoredCtorCoverage GeneralStoredCtorReading.
+From ConLeche Require Import StoredCtorCoverage GeneralStoredCtorReading StoredFormerLevels GeneralStoredLevels.
 Import ListNotations.
 Unset Implicit Arguments.
 Module GeneralSignedBlockFoundation.
@@ -99,6 +99,13 @@ Proof.
     + intros d member;destruct member as[<-|[]].
       exact(GeneralStoredCtorReading.constructed C M H env old mode fuel sourceNp decl raw q out built
         shape installed verified accepted TupleExt).
+  - change(StoredFormerLevels.Coverage out(em_cval next)(SourceStoredFoundation.blocks C M H env old prior++[datum])).
+    apply StoredFormerLevels.coverage_append.
+    + exact(StoredFormerLevels.coverage_extension env(em_cval old)out(em_cval next)_ growth
+        (SourceSignedFoundation.former_levels C M H env old signed)).
+    + intros d member;destruct member as[<-|[]].
+      exact(GeneralStoredLevels.constructed C M H env old mode fuel sourceNp decl raw q out built
+        shape installed verified accepted).
 Qed.
 End Foundation.
 End GeneralSignedBlockFoundation.

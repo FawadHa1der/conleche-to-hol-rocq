@@ -5,7 +5,7 @@ From ConLeche Require Import Primitive SetTheory CoreBridge Syntax Denotes Seman
   BlockInstall SourceFoundation SourceStoredFoundation SourceSignedFoundation SourceStoredBasisTransition
   SourceBasisStage SourceBasisStored SourceBasisCoverage SourceBasisSignatureCoverage SourceBasisSyntaxCoverage StoredBasisModelGrowth
   StoredContainerCoverage StoredPresentationVisibility StoredSignatureCoverage StoredFormerSyntax
-  StoredCtorCoverage SourceBasisCtorCoverage SourceModelExtension.
+  StoredCtorCoverage SourceBasisCtorCoverage SourceModelExtension StoredFormerLevels SourceBasisLevels.
 Import ListNotations.
 Unset Implicit Arguments.
 Module SourceSignedBasis.
@@ -52,6 +52,13 @@ Proof.
     + exact(StoredCtorCoverage.extension C M H env next(SourceModelExtension.lookup _ _ _ _ growth)_
         (SourceSignedFoundation.constructor_readings C M H env model signed)).
     + exact(SourceBasisCtorCoverage.loaded C M H next kind(SourceStoredBasisTransition.loaded env kind next run)).
+  - change(StoredFormerLevels.Coverage next(em_cval nextModel)(Pn.blocks C M H(em_cval nextModel)
+      (PV.presentations C M H next(em_cval nextModel)nextStored))).
+    rewrite blocks;apply StoredFormerLevels.coverage_append.
+    + exact(StoredFormerLevels.coverage_extension env(em_cval model)next(em_cval nextModel)_ growth
+        (SourceSignedFoundation.former_levels C M H env model signed)).
+    + exact(SourceBasisLevels.loaded C M H next nextModel(SourceFoundation.semantic C M H next nextModel nextFoundation)
+        kind(SourceStoredBasisTransition.loaded env kind next run)).
 Defined.
 End Basis.
 End SourceSignedBasis.
