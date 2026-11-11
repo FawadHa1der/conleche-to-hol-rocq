@@ -8731,3 +8731,223 @@ EXIT 0 seconds=4.30 peakKiB=2163724
 BUILD NestedStoredCtorReading
 Closed under the global context
 EXIT 0 seconds=4.12 peakKiB=2160068
+BUILD NestedStoredCoverage
+Closed under the global context
+EXIT 0 seconds=4.01 peakKiB=2219172
+BUILD NestedStoredPresentation
+File "./NestedStoredPresentation.v", line 49, characters 57-58:
+Error:
+In environment
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+env : Env
+cval : Name -> (Name -> nat) -> V
+next : Env
+nextval : Name -> (Name -> nat) -> V
+datum : StoredLfpDatum.Data V
+growth : SourceModelExtension.Holds env cval next nextval
+names : StoredContainerGrowth.ConstructorNames env
+built : Built env cval datum
+The term "C" has type "P.Ops V" while it is expected to have type "Env".
+
+EXIT 1 seconds=3.71 peakKiB=2079664
+BUILD NestedStoredPresentation
+File "./NestedStoredPresentation.v", line 89, characters 10-101:
+Error:
+In environment
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+env : Env
+old : EnvModel env
+mode : CheckMode
+fuel, sourceNp : nat
+decl : list ConstantInfo
+raw : InductiveBlocks.BlockShape
+q : BlockPass
+out : Env
+result :
+  NestedConstructorConstruction.Result C M H env old mode fuel decl raw q out
+shape : InductiveBlocks.blockShape sourceNp decl = Some raw
+prior : SourceSignedFoundation.State C M H env old
+verified : verifiedChecks mode = true
+TupleExt : forall f g : nat -> V, (forall n : nat, f n = g n) -> f = g
+OccChoice : P.Meta (V -> HoleAccessibility.Occ)
+TreeMeta : P.Meta (Accessibility.BT V)
+meta :
+  forall target : NestCtx,
+  (forall n : Name, ctxFind target n = Env_find env2 n) ->
+  StoredContainerCoverage.BlockOk env2 target datum
+The term
+ "NestedStoredLevels.constructed C M H env old mode fuel sourceNp decl raw q
+    out result shape"
+has type
+ "verifiedChecks mode = true ->
+  StoredFormerLevels.Holds env2 (em_cval middle) datum"
+while it is expected to have type
+ "StoredFormerLevels.Holds env2 (em_cval middle) datum"
+(cannot unify "nat" and "verifiedChecks mode = true").
+
+EXIT 1 seconds=3.73 peakKiB=2087784
+BUILD NestedStoredPresentation
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=5.12 peakKiB=2284736
+BUILD NestedSignedContext
+Closed under the global context
+EXIT 0 seconds=4.82 peakKiB=2262576
+BUILD NestedSignedGrowth
+Closed under the global context
+EXIT 0 seconds=4.87 peakKiB=2263432
+BUILD AcceptedNestedPresentation
+Closed under the global context
+EXIT 0 seconds=5.10 peakKiB=2291048
+BUILD StoredCarrierPresentation
+Closed under the global context
+EXIT 0 seconds=0.45 peakKiB=210520
+BUILD SourceNestedTypedDomains
+Closed under the global context
+EXIT 0 seconds=0.92 peakKiB=468224
+BUILD SourceNestedRawFieldDomains
+Closed under the global context
+EXIT 0 seconds=1.01 peakKiB=502016
+BUILD SourceNestedRawPayload
+Closed under the global context
+EXIT 0 seconds=1.04 peakKiB=528088
+BUILD NestedBlockUnits
+Closed under the global context
+EXIT 0 seconds=4.23 peakKiB=2169884
+BUILD NestedTelescopeLengths
+Closed under the global context
+EXIT 0 seconds=0.22 peakKiB=156960
+BUILD NestedConstructedFields
+File "./NestedConstructedFields.v", line 55, characters 38-75:
+Error: The reference FlatTelescopeAccessibility.readFields was not found
+in the current environment. Did you mean
+FlatBlockAccessibility.normalFields or FlatBlockAccessibility.fields?
+
+EXIT 1 seconds=3.71 peakKiB=2049392
+BUILD NestedConstructedFields
+File "./NestedConstructedFields.v", line 61, characters 25-35:
+Error: Tactic failure: congruence failed.
+
+EXIT 1 seconds=3.59 peakKiB=2033096
+BUILD NestedConstructedFields
+1 goal
+  
+  V : Type
+  C : P.Ops V
+  M : P.Meta V
+  H : P.Laws C
+  ST := fromCore C M H : SetTheory V
+  env : Env
+  old : EnvModel env
+  mode : CheckMode
+  fuel : nat
+  decl : list ConstantInfo
+  raw : InductiveBlocks.BlockShape
+  q : BlockPass
+  out : Env
+  result :
+    NestedConstructorConstruction.Result C M H env old mode fuel decl raw q
+      out
+  final : EnvModel out
+  final_growth :
+    SourceModelExtension.Holds env2 (em_cval middle) out (em_cval final)
+  m : nat
+  cs : list (ConstantVal * nat)
+  row : nth_error (passCtors q) m = Some cs
+  j : nat
+  cv : ConstantVal
+  nf : nat
+  item : nth_error cs j = Some (cv, nf)
+  matching :
+    Forall2 (Forall2 (NestedRootData.Matches ops (passEnv q) ctx holes))
+      (passCtors q) ds
+  entries : list NestedRootData.Datum
+  selectedRow : nth_error ds m = Some entries
+  group :
+    Forall2 (NestedRootData.Matches ops (passEnv q) ctx holes) cs entries
+  d : NestedRootData.Datum
+  selected : nth_error entries j = Some d
+  source : NestedRootData.source d = fst (cv, nf)
+  count : NestedRootData.arity d = nf
+  unique : Name_nodup (cv_lparams (NestedRootData.source d)) = true
+  crest :
+    nestCrest (ctxNames ctx) (map LParam (ctxLps ctx)) 
+      (ctxParams ctx) holes
+      (instantiateLevels (cv_lparams (NestedRootData.source d))
+         (map LParam (ctxLps ctx)) (cv_type (NestedRootData.source d))) =
+    Some (NestedRootData.crest d)
+  ty : Expr
+  sv : Level
+  trees : list NestedPosDeriv.NestedPositivity.PosTree
+  infer :
+    opInfer ops (passEnv q) (hiAt ctx 0) (NestedRootData.crest d) = ret ty
+  sort : opEnsureSort ops (passEnv q) (hiAt ctx 0) ty = ret sv
+  walk :
+    NestedPosDeriv.NestedPositivity.PosD ops (passEnv q) ctx
+      (NestedPosDeriv.NestedPositivity.tele [] (hiAt ctx 0)
+         (NestedRootData.arity d) 0 (NestedRootData.crest d)
+         (NestedRootData.kinds d) (NestedRootData.fields d)
+         (NestedRootData.result d))
+      trees
+  rest :
+    existsb
+      (fun i : nat =>
+       (negb (kindOrdinary (nth i (NestedRootData.kinds d) Ordinary)) &&
+        structUsedLater
+          (closeTelescope (NestedRootData.fields d) 
+             (hiAt ctx 0) (NestedRootData.result d))
+          0 i)%bool)
+      (seq 0 (NestedRootData.arity d)) =
+    false /\
+    nestResHead (NestedRootData.result d) = true /\
+    forallb
+      (fun e : Expr =>
+       negb (nestOcc (ctxNames ctx) (ctxNumParams ctx) (hiAt ctx 0) e))
+      (getAppArgs (NestedRootData.result d)) =
+    true
+  field :
+    nth_error
+      (map
+         (fun d : NestedRootData.Datum =>
+          FlatTelescopeAccessibility.readFields (hiAt ctx 0)
+            (NestedRootData.fields d))
+         entries)
+      j =
+    Some
+      (FlatTelescopeAccessibility.readFields (hiAt ctx 0)
+         (NestedRootData.fields d))
+  lengths :
+    length (NestedRootData.kinds d) = NestedRootData.arity d /\
+    length (NestedRootData.fields d) = NestedRootData.arity d
+  ============================
+  length (NestedRootData.fields d) = nf
+File "./NestedConstructedFields.v", line 61, characters 32-42:
+Error: Tactic failure: congruence failed.
+
+EXIT 1 seconds=3.62 peakKiB=2046216
+BUILD NestedConstructedFields
+Closed under the global context
+EXIT 0 seconds=3.74 peakKiB=2080824
+BUILD NestedBlockFields
+Closed under the global context
+EXIT 0 seconds=3.73 peakKiB=2080808
+BUILD NestedBlockTables
+File "./NestedBlockTables.v", line 57, characters 6-19:
+Error: The variable final_growth_ was not found in the current environment.
+
+EXIT 1 seconds=3.68 peakKiB=2038764
+BUILD NestedBlockTables
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=3.91 peakKiB=2092004
+BUILD NestedBlockEtaTargets
+Closed under the global context
+EXIT 0 seconds=3.93 peakKiB=2151488

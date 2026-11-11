@@ -1779,6 +1779,31 @@ coqc -R . ConLeche NestedStoredCtorMetadata.v
 coqc -R . ConLeche NestedStoredCtorContext.v
 coqc -R . ConLeche NestedStoredCtorCanonical.v
 coqc -R . ConLeche NestedStoredCtorReading.v
+coqc -R . ConLeche HoleTelescopeEta.v
+coqc -R . ConLeche StoredFormerHole.v
+coqc -R . ConLeche HoleSpineLanding.v
+coqc -R . ConLeche IndexSpineExtension.v
+coqc -R . ConLeche StoredHoleLanding.v
+coqc -R . ConLeche StoredNamedHoleValue.v
+coqc -R . ConLeche SourceRootMemberHole.v
+coqc -R . ConLeche SourceNodeHoleValue.v
+coqc -R . ConLeche SourceNodeHoleIndexArity.v
+coqc -R . ConLeche SourceNodeLanding.v
+coqc -R . ConLeche NestedStoredCoverage.v
+coqc -R . ConLeche NestedStoredPresentation.v
+coqc -R . ConLeche NestedSignedContext.v
+coqc -R . ConLeche NestedSignedGrowth.v
+coqc -R . ConLeche AcceptedNestedPresentation.v
+coqc -R . ConLeche StoredCarrierPresentation.v
+coqc -R . ConLeche SourceNestedTypedDomains.v
+coqc -R . ConLeche SourceNestedRawFieldDomains.v
+coqc -R . ConLeche SourceNestedRawPayload.v
+coqc -R . ConLeche NestedBlockUnits.v
+coqc -R . ConLeche NestedTelescopeLengths.v
+coqc -R . ConLeche NestedConstructedFields.v
+coqc -R . ConLeche NestedBlockFields.v
+coqc -R . ConLeche NestedBlockTables.v
+coqc -R . ConLeche NestedBlockEtaTargets.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -3504,6 +3529,31 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.NestedStoredCtorMetadata \
   ConLeche.NestedStoredCtorContext \
   ConLeche.NestedStoredCtorCanonical \
-  ConLeche.NestedStoredCtorReading
+  ConLeche.NestedStoredCtorReading \
+  ConLeche.HoleTelescopeEta \
+  ConLeche.StoredFormerHole \
+  ConLeche.HoleSpineLanding \
+  ConLeche.IndexSpineExtension \
+  ConLeche.StoredHoleLanding \
+  ConLeche.StoredNamedHoleValue \
+  ConLeche.SourceRootMemberHole \
+  ConLeche.SourceNodeHoleValue \
+  ConLeche.SourceNodeHoleIndexArity \
+  ConLeche.SourceNodeLanding \
+  ConLeche.NestedStoredCoverage \
+  ConLeche.NestedStoredPresentation \
+  ConLeche.NestedSignedContext \
+  ConLeche.NestedSignedGrowth \
+  ConLeche.AcceptedNestedPresentation \
+  ConLeche.StoredCarrierPresentation \
+  ConLeche.SourceNestedTypedDomains \
+  ConLeche.SourceNestedRawFieldDomains \
+  ConLeche.SourceNestedRawPayload \
+  ConLeche.NestedBlockUnits \
+  ConLeche.NestedTelescopeLengths \
+  ConLeche.NestedConstructedFields \
+  ConLeche.NestedBlockFields \
+  ConLeche.NestedBlockTables \
+  ConLeche.NestedBlockEtaTargets
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
