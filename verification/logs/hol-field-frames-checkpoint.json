@@ -1,0 +1,27 @@
+{
+  "recorded_utc": "2026-11-11T03:34:07.052571+00:00",
+  "command": "HOL_KEEP_BUILD=1 HOLLIGHT_DIR=/usr/share/hol-light ./hol-light/verify.sh",
+  "exit_code": 0,
+  "log": "logs/source-field-frames-hol.log",
+  "affected_theorems": [
+    "SOURCE_NEST_POS_OUTPUT",
+    "SOURCE_CALLS_WHNF_FRAMES",
+    "SOURCE_NEST_POS_FRAME",
+    "SOURCE_FRAMED_ORDINARY_READ",
+    "SOURCE_SOUND_ORDINARY_READ",
+    "SOURCE_NEST_FIELDS_FRAMES",
+    "SOURCE_FIELD_FRAMES_NO_HOLES",
+    "SOURCE_CHECKED_ORDINARY_FIELDS_CLOSED",
+    "SOURCE_SOUND_ORDINARY_FIELDS_CLOSED"
+  ],
+  "source_sha256": {
+    "hol-light/source_positivity_output.ml": "f4a5de5b7a5b8427b4852eb7213fcaf742e416336a286d29ff548825bd47e416",
+    "hol-light/source_positivity_frames.ml": "a441ad8e3dcac2d56fdba065780649a3de1f9913f74ba3cd62fd10b3a892c9c1",
+    "hol-light/source_field_frames.ml": "2c47c7fb88d662685ccaea3c064bac83e1219d4dfd633a343478fd04ebaf33df",
+    "hol-light/verify.sh": "3cc3f27d18da5556762f6c809ce80bf3a75622f81e28071c8995e57a2f339607",
+    "verification/emit_hol_prelude.py": "64bfea43be7fc26b3e514d38a05703eeb28506e3f9b4c459e3e5931856a5bef3"
+  },
+  "retained_build": "/tmp/verify-con-leche.wUz1rF",
+  "snapshot_note": "Root independently verified all 3 affected source files, runner/generator snapshots, all 412 prior copied files against the retained full replay, and all prior source hashes against current bytes. 5 auxiliary runners are not copied and remain unchanged.",
+  "scope": "Actual positivity and field-loop runs preserve full annotated source frames from actual whnf callback soundness. The accepted ordinary field telescope is closed with no hole occurrence, deriving its variable bounds from source execution rather than accepting output bounds. General seed grading, block/generated-recursor models, default prelude/cached and whole artifact acceptance remain open."
+}
