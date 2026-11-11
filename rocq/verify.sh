@@ -1845,6 +1845,23 @@ coqc -R . ConLeche CallHoleReadback.v
 coqc -R . ConLeche CallOpenedTelescope.v
 coqc -R . ConLeche NestedCallOpening.v
 coqc -R . ConLeche SourceCheckedFieldCall.v
+coqc -R . ConLeche GeneratedCallRun.v
+coqc -R . ConLeche GeneratedCallTarget.v
+coqc -R . ConLeche GeneratedCalleeSelection.v
+coqc -R . ConLeche StoredIndexExtension.v
+coqc -R . ConLeche SourceNodeIndexLanding.v
+coqc -R . ConLeche CallHeadOpening.v
+coqc -R . ConLeche CallIndexOpening.v
+coqc -R . ConLeche CheckedOpenedCall.v
+coqc -R . ConLeche CallLeafReadback.v
+coqc -R . ConLeche CallIndexSplit.v
+coqc -R . ConLeche SourceCallLeafReading.v
+coqc -R . ConLeche SourceGeneratedHoleLanding.v
+coqc -R . ConLeche CallParameterOpening.v
+coqc -R . ConLeche CallWalkSyntax.v
+coqc -R . ConLeche ClassCallChecks.v
+coqc -R . ConLeche ClassMatchErasure.v
+coqc -R . ConLeche SourceCallNodeMatch.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -3636,6 +3653,23 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.CallHoleReadback \
   ConLeche.CallOpenedTelescope \
   ConLeche.NestedCallOpening \
-  ConLeche.SourceCheckedFieldCall
+  ConLeche.SourceCheckedFieldCall \
+  ConLeche.GeneratedCallRun \
+  ConLeche.GeneratedCallTarget \
+  ConLeche.GeneratedCalleeSelection \
+  ConLeche.StoredIndexExtension \
+  ConLeche.SourceNodeIndexLanding \
+  ConLeche.CallHeadOpening \
+  ConLeche.CallIndexOpening \
+  ConLeche.CheckedOpenedCall \
+  ConLeche.CallLeafReadback \
+  ConLeche.CallIndexSplit \
+  ConLeche.SourceCallLeafReading \
+  ConLeche.SourceGeneratedHoleLanding \
+  ConLeche.CallParameterOpening \
+  ConLeche.CallWalkSyntax \
+  ConLeche.ClassCallChecks \
+  ConLeche.ClassMatchErasure \
+  ConLeche.SourceCallNodeMatch
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

@@ -9891,3 +9891,299 @@ Error: The reference CheckedCallTie.fvars_closed was not found in the current
 environment.
 
 EXIT 1 seconds=0.73 peakKiB=443068
+BUILD CallWalkSyntax
+File "./CallWalkSyntax.v", line 72, characters 10-58:
+Error: Unable to find an instance for the variables pre, target, np, j.
+
+EXIT 1 seconds=0.70 peakKiB=441436
+BUILD CallWalkSyntax
+Closed under the global context
+EXIT 0 seconds=1.21 peakKiB=483184
+BUILD CallParameterOpening
+File "./CallParameterOpening.v", line 12, characters 76-85:
+Error: The reference bvarBound was not found in the current environment.
+
+EXIT 1 seconds=0.46 peakKiB=312536
+BUILD CallParameterOpening
+File "./CallParameterOpening.v", line 15, characters 2-82:
+Error:
+In environment
+ops : CheckerOps
+env : Env
+p : B.BlockShape
+tys, pfvs : list Expr
+us, lvls : list Level
+run : targetClassMatch ops env p tys pfvs us [] lvls [] = ret true
+Unable to unify "Forall ?P (?x :: ?l)" with
+ "Forall (fun e : Expr => bvarBound e = 0) []".
+
+EXIT 1 seconds=0.40 peakKiB=292128
+BUILD CallParameterOpening
+File "./CallParameterOpening.v", line 21, characters 117-128:
+Error:
+In environment
+e : Expr
+n : Name
+us : list Level
+np : nat
+head : getAppFn e = EConst n us
+x : Expr
+l : list Expr
+prefix : firstn np (getAppArgs e) = x :: l
+H : bvarBound x = 0
+closed : Forall (fun e : Expr => bvarBound e = 0) l
+v : Expr
+k : nat
+IHclosed :
+  firstn np (getAppArgs e) = l ->
+  map (fun a : Expr => instantiate1 a v k) l = l
+Unable to unify "l" with "firstn np (getAppArgs e)".
+
+EXIT 1 seconds=0.45 peakKiB=316840
+BUILD CallParameterOpening
+Closed under the global context
+EXIT 0 seconds=0.73 peakKiB=349416
+BUILD CallWalkSyntax
+Closed under the global context
+EXIT 0 seconds=0.98 peakKiB=485020
+BUILD CallHeadOpening
+Closed under the global context
+EXIT 0 seconds=0.28 peakKiB=179652
+BUILD CallIndexOpening
+Closed under the global context
+EXIT 0 seconds=0.49 peakKiB=321024
+BUILD CheckedOpenedCall
+Closed under the global context
+EXIT 0 seconds=0.49 peakKiB=313548
+BUILD CallLeafReadback
+Closed under the global context
+EXIT 0 seconds=0.73 peakKiB=353304
+BUILD CallIndexSplit
+Closed under the global context
+EXIT 0 seconds=0.80 peakKiB=467088
+BUILD CallParameterOpening
+Closed under the global context
+EXIT 0 seconds=0.66 peakKiB=350736
+BUILD CallWalkSyntax
+Closed under the global context
+EXIT 0 seconds=0.95 peakKiB=481976
+BUILD ClassCallChecks
+Closed under the global context
+EXIT 0 seconds=0.47 peakKiB=205752
+BUILD ClassMatchErasure
+File "./ClassMatchErasure.v", line 45, characters 42-69:
+Error: The reference UniverseCompare.isEquivList was not found in the current
+environment.
+
+EXIT 1 seconds=0.51 peakKiB=316696
+BUILD ClassMatchErasure
+Closed under the global context
+EXIT 0 seconds=0.67 peakKiB=342800
+BUILD SourceCallNodeMatch
+File "./SourceCallNodeMatch.v", line 59, characters 13-24:
+Error: The reference imagesAfter was not found in the current environment.
+Did you mean imagesAfter_at?
+
+EXIT 1 seconds=1.13 peakKiB=677260
+BUILD SourceCallNodeMatch
+File "./SourceCallNodeMatch.v", line 61, characters 91-96:
+Error:
+In environment
+ops : CheckerOps
+env : Env
+ctx : NestCtx
+t : NestedPositivity.PosTree
+run : SourceNodeRuns.Runs ops env ctx t
+extra, prog : list NestHole
+b, D : nat
+fvs : list Expr
+e : Expr
+stack : prog = extra ++ SourcePosTree.ancestor t
+depth : hiAt ctx (length prog) <= b
+inside : In e (keyArgs (SourcePosTree.key t))
+closed : bvarBound e = 0
+range : fvarRange e <= hiAt ctx (length (SourcePosTree.ancestor t))
+scope :
+  MajorPreparation.MajorPreparation.wscopedB
+    (hiAt ctx (length (SourcePosTree.ancestor t))) e =
+  true
+rangeProg : fvarRange e <= hiAt ctx (length prog)
+equal :
+  ErasedEq (SourceNodeReadback.readback ctx (SourcePosTree.occurrence t) e)
+    (substFvars b D (callSubst ctx (extra ++ SourcePosTree.ancestor t) fvs) e)
+The term "equal" has type
+ "ErasedEq (SourceNodeReadback.readback ctx (SourcePosTree.occurrence t) e)
+    (substFvars b D (callSubst ctx (extra ++ SourcePosTree.ancestor t) fvs) e)"
+while it is expected to have type
+ "ErasedEq (SourceNodeReadback.readback ctx (SourcePosTree.occurrence t) e)
+    (substFvars b D (callSubst ctx prog fvs) e)".
+
+EXIT 1 seconds=1.13 peakKiB=676832
+BUILD SourceCallNodeMatch
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=1.52 peakKiB=724372
+BUILD ClassCallChecks
+Closed under the global context
+EXIT 0 seconds=0.43 peakKiB=201492
+BUILD ClassMatchErasure
+Closed under the global context
+EXIT 0 seconds=0.68 peakKiB=344064
+BUILD SourceCallNodeMatch
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=1.47 peakKiB=724324
+BUILD CallDepthMove
+File "./CallDepthMove.v", line 83, characters 78-89:
+Error:
+In environment
+n : nat
+IHn :
+  forall (e : Expr) (depth : nat) (vs : list Expr) (leaf : Expr),
+  openPisAtFvars n e depth = Some (vs, leaf) ->
+  forall cut dst : nat,
+  cut <= depth ->
+  openPisAtFvars n (move cut dst e) (depth - cut + dst) =
+  Some (map (move cut dst) vs, move cut dst leaf)
+e1, e2 : Expr
+depth : nat
+leaf : Expr
+ws : list Expr
+run :
+  option_map (fun q : list Expr * Expr => (EFVar depth e1 :: fst q, snd q))
+    (Some (ws, leaf)) =
+  Some (EFVar depth e1 :: ws, leaf)
+tail :
+  openPisAtFvars n (instantiate1 e2 (EFVar depth e1) 0) (S depth) =
+  Some (ws, leaf)
+cut, dst : nat
+low : cut <= depth
+next :
+  openPisAtFvars n
+    (instantiate1 (move cut dst e2)
+       (EFVar (depth - cut + dst) (move cut dst e1)) 0)
+    (S (depth - cut + dst)) =
+  Some (map (move cut dst) ws, move cut dst leaf)
+H : (depth <? cut) = false
+Unable to unify
+ "Some
+    ((if depth <? cut
+      then EFVar depth e1
+      else EFVar (depth - cut + dst) (move cut dst e1))
+     :: map (move cut dst) ws, move cut dst leaf)"
+with
+ "option_map
+    (fun q : list Expr * Expr =>
+     (EFVar (depth - cut + dst) (move cut dst e1) :: fst q, snd q))
+    (Some (map (move cut dst) ws, move cut dst leaf))".
+
+EXIT 1 seconds=0.57 peakKiB=324212
+BUILD CallDepthMove
+Closed under the global context
+EXIT 0 seconds=0.72 peakKiB=351460
+BUILD CallK53Move
+File "./CallK53Move.v", line 46, characters 92-95:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds=0.46 peakKiB=316996
+BUILD CallK53Move
+Closed under the global context
+EXIT 0 seconds=0.67 peakKiB=348128
+BUILD CallErasedSyntax
+Closed under the global context
+EXIT 0 seconds=0.47 peakKiB=317728
+BUILD CallK53Erasure
+File "./CallK53Erasure.v", line 47, characters 82-94:
+Error: Illegal application (Non-functional construction): 
+The expression "majorArgs" of type
+ "map eraseFVarTys (getAppArgs major) = map eraseFVarTys (getAppArgs major')"
+cannot be applied to the term
+ "mc" : "TargetMajor"
+
+EXIT 1 seconds=0.42 peakKiB=299484
+BUILD CallK53Erasure
+Closed under the global context
+EXIT 0 seconds=0.62 peakKiB=345036
+BUILD CallOpenerTransport
+Closed under the global context
+EXIT 0 seconds=0.68 peakKiB=351476
+BUILD CallDomainOpening
+File "./CallDomainOpening.v", line 23, characters 45-76:
+Error:
+In environment
+n : nat
+IHn :
+  forall e : Expr,
+  Shape n e ->
+  forall d : nat,
+  exists (vs : list Expr) (leaf : Expr),
+    openPisAtFvars n e d = Some (vs, leaf)
+e1, e2 : Expr
+shape : Shape (S n) (EForall e1 e2)
+d : nat
+The term "instantiate_shape (S n) (EForall e1 e2) shape ?v ?k" has type
+ "Shape (S n) (instantiate1 (EForall e1 e2) ?v ?k)"
+while it is expected to have type "Shape n (instantiate1 e2 (EFVar d e1) 0)".
+
+EXIT 1 seconds=0.42 peakKiB=296164
+BUILD CallDomainOpening
+File "./CallDomainOpening.v", line 55, characters 79-84:
+Error:
+In environment
+n : nat
+IHn :
+  forall (e e' : Expr) (d : nat) (vs vs' : list Expr) (leaf leaf' : Expr),
+  Tied n e e' ->
+  openPisAtFvars n e d = Some (vs, leaf) ->
+  openPisAtFvars n e' d = Some (vs', leaf') ->
+  map eraseFVarTys (map fvarTypeD vs) = map eraseFVarTys (map fvarTypeD vs')
+e1, e2, e'1, e'2 : Expr
+d : nat
+leaf, leaf' : Expr
+hd : ErasedEq e1 e'1
+tl : Tied n e2 e'2
+xs : list Expr
+run :
+  option_map (fun q : list Expr * Expr => (EFVar d e1 :: fst q, snd q))
+    (Some (xs, leaf)) =
+  Some (EFVar d e1 :: xs, leaf)
+tail :
+  openPisAtFvars n (instantiate1 e2 (EFVar d e1) 0) (S d) = Some (xs, leaf)
+xs' : list Expr
+run' :
+  option_map (fun q : list Expr * Expr => (EFVar d e'1 :: fst q, snd q))
+    (Some (xs', leaf')) =
+  Some (EFVar d e'1 :: xs', leaf')
+tail' :
+  openPisAtFvars n (instantiate1 e'2 (EFVar d e'1) 0) (S d) =
+  Some (xs', leaf')
+The term "tail'" has type
+ "openPisAtFvars n (instantiate1 e'2 (EFVar d e'1) 0) (S d) =
+  Some (xs', leaf')"
+while it is expected to have type
+ "openPisAtFvars n (instantiate1 e'2 (EFVar d e1) 0) (S d) =
+  Some (xs', ?leaf')"
+(cannot unify "openPisAtFvars n (instantiate1 e'2 (EFVar d e'1) 0) (S d)" and
+"openPisAtFvars n (instantiate1 e'2 (EFVar d e1) 0) (S d)").
+
+EXIT 1 seconds=0.47 peakKiB=317148
+BUILD CallDomainOpening
+Closed under the global context
+EXIT 0 seconds=0.52 peakKiB=320672
+BUILD CallEntryTransfer
+File "./CallEntryTransfer.v", line 25, characters 94-95:
+Error:
+Syntax error: [ltac_use_default] expected after [tactic] (in [tactic_command]).
+
+EXIT 1 seconds=0.43 peakKiB=302964
+BUILD CallEntryTransfer
+File "./CallEntryTransfer.v", line 48, characters 2-43:
+Error: Found no subterm matching "nth_error (map fvarTypeD xs) j" in same.
+
+EXIT 1 seconds=0.48 peakKiB=317416
+BUILD CallEntryTransfer
+Closed under the global context
+EXIT 0 seconds=0.67 peakKiB=348908
+BUILD ClassCallWalk
+Closed under the global context
+EXIT 0 seconds=0.72 peakKiB=351768
