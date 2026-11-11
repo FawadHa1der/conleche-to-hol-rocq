@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-11T05:55:02.226484+00:00",
+  "recorded_utc": "2026-11-11T05:55:51.638606+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -1725,6 +1725,13 @@
       "log": "logs/checker-nullary-frame-target-kernel.log",
       "manifest": "x64/checker-nullary-frame-checkpoint.json",
       "scope": "Target-only independent audit of checked actual zero/nanon find/push/intern write effects, including all growth branches and callees. The complete successful intern_zero/intern_nanon refinements now preserve one combined relation covering both logical nullary stores, all seventeen other empty constructor stores, PoolOK and all four empty walk memo relations. Exact recursively audited dependency objects are reused. Nonnullary constructors/growth, global node/derived interpretation, parser/prelude/declaration refinement and final cached semantic acceptance remain open."
+    },
+    "hol_stored_parameters": {
+      "command": "HOL_KEEP_BUILD=1 HOLLIGHT_DIR=/usr/share/hol-light ./hol-light/verify.sh",
+      "exit_code": 0,
+      "log": "logs/source-stored15-hol.log",
+      "manifest": "logs/hol-stored-parameters-checkpoint.json",
+      "scope": "Actual accepted former/block checks supply canonical stored parameter/index telescopes and block-wide common-parameter fit. Original raw declaration shape, exact openings, scopes and comparison runs are extracted, removing supplied strip results from these interfaces. Candidate-context assembly, general block/recursor models, complete pinned-prelude parse composition, default cached and whole artifact acceptance remain open."
     }
   },
   "latest_source_sha256": {
@@ -1732,7 +1739,7 @@
     "rocq/verify.sh": "5a218cd92da13266f18fb235fdcd14c159e34f49e44248e965c89d2e168fb078",
     "rocq/_CoqProject": "d46ac0b9a6c9d2024ad84b83e7ca3f9fac30cd123393f597d8cec0776b0e8a3e",
     "hol-light/build_foundation.sh": "e5243ecd343c6bfec2736918a9c5a7112302cc3e21e96c2b4a2dd22ef595acdd",
-    "hol-light/verify.sh": "4d4c428a31430b55ba8f464a1828723035d88520fd74df3605407be4d448c782",
+    "hol-light/verify.sh": "7359c747ddbbec279a14f4f35d1da683e284a4f805e5d15c5693003f4f71d057",
     "hol-light/core_audit.ml": "ff48110179e5731ae4a56aaac6aca230e27392e08b39463342a40e8dca1ea925",
     "hol-light/checker_foundation.ml": "c0cfb698dc1013cede9436c7c0952bb537fbf3e0408b31b572d2740deb36e760",
     "hol-light/con_leche.ml": "0b1b8fc02d3390aa91ff1d849a2b2632bd7f8a66ed93ed8d503ee136e882f272",
@@ -4488,7 +4495,10 @@
     "verification/x64/cross-frame-checkpoint.json": "ce1ada118f263e2719d5b2ffa058a0cd487c3ba6a06d75cba2d332955c7b7f5a",
     "verification/x64/checker-nullary-intern-checkpoint.json": "5bc761a0aa214ebc2c5af69fd8ca9331cdd2b2d83316507a9bd3e14c6655fbf6",
     "verification/x64/verify_checker_nullary_frame.py": "18185d8b1539bb462d4df5a50136bab535f50622c902e3d16f1fe51b2dc17a01",
-    "verification/x64/nullary_frame_checker.py": "ba692d2e882e8c8a7c1caa77961a68b46283e355cff8ab5e18360923c50861a4"
+    "verification/x64/nullary_frame_checker.py": "ba692d2e882e8c8a7c1caa77961a68b46283e355cff8ab5e18360923c50861a4",
+    "hol-light/source_accepted_parameters.ml": "702cd13069c0a77794e14d6e139a556188c32a729511f6fce4ba0a0cabb0aeb3",
+    "hol-light/source_former_parameters.ml": "d6c8255953adcd02e971163bdcbad20d8d0dd4d03190cf79d7dad5c306204495",
+    "hol-light/source_block_parameter_fit.ml": "e14c292417a8d92f3a6560ef5379e723249117499d5e1240adcc3f18c0a42cfa"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -5959,7 +5969,7 @@
     "hol-light/con_leche.ml": "b9cd76866cb87125cc2963cae26b5365e8829ddc354e8705e63b73fb490e6258",
     "hol-light/core_audit.ml": "25069ad87dfd4602766ef56c6c6650bf6b86fdaffa83d688462678909faf47fc",
     "hol-light/tests.ml": "49ecc89b0604488412c839afb91197baeeb16593c3ee9ea312efc5e266848ee6",
-    "hol-light/verify.sh": "4d4c428a31430b55ba8f464a1828723035d88520fd74df3605407be4d448c782",
+    "hol-light/verify.sh": "7359c747ddbbec279a14f4f35d1da683e284a4f805e5d15c5693003f4f71d057",
     "hol-light/verify_full_frontend.sh": "7417d3f55807719892f921372ff3dfcfe3a2360dccada25b3d4310a87cb29e29",
     "hol-light/zero_install.ml": "e48d4dfc575e7cefcc7f251159dfefc44dda236968fa7333767970c307ad136b",
     "hol-light/set_model_eq.ml": "844bcb26235b4a8d196ac4e8cabf0c8b1028de0ef4f712f7ccdb8b48276d9733",
@@ -6436,6 +6446,9 @@
     "hol-light/source_parameter_domain.ml": "7d9b1daa58c0d38dddbfb310cbadff43fcd05fca7c2387e9faa048f29a45f3b4",
     "hol-light/source_parameter_comparison.ml": "2c116cbdd02405bf0ef5087ff68657ddf83840f326fbebb1b4775733ffbf36e4",
     "hol-light/source_parameter_agreement.ml": "b4f879f6577d61a4699f3264331f82dbf4e54bb0694410f6c7448fa95a1b1abd",
-    "hol-light/source_former_checked.ml": "d41853f529dbb88babcefb9e38fbb63a1faae976d274e7d9ec5e29f40e94ce3c"
+    "hol-light/source_former_checked.ml": "d41853f529dbb88babcefb9e38fbb63a1faae976d274e7d9ec5e29f40e94ce3c",
+    "hol-light/source_accepted_parameters.ml": "702cd13069c0a77794e14d6e139a556188c32a729511f6fce4ba0a0cabb0aeb3",
+    "hol-light/source_former_parameters.ml": "d6c8255953adcd02e971163bdcbad20d8d0dd4d03190cf79d7dad5c306204495",
+    "hol-light/source_block_parameter_fit.ml": "e14c292417a8d92f3a6560ef5379e723249117499d5e1240adcc3f18c0a42cfa"
   }
 }
