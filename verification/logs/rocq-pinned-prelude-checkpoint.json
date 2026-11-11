@@ -1,0 +1,62 @@
+{
+  "modules": [
+    "SourcePreludeBytes",
+    "SourcePreludeParse",
+    "SourcePreludeFrontend",
+    "SourceDefaultFrontend",
+    "SourcePreludeState",
+    "SourcePreludeFoundation"
+  ],
+  "files": {
+    "rocq/SourcePreludeBytes.v": "dbe5f40cacee2ab840c3986d62c074daf9eb3fdffa3289e72b0e2fe4ea8a07fd",
+    "rocq/SourcePreludeParse.v": "0352b8437302bc19e12971758a8383cfc473d29dbfbdbaf1845e3ac7ed8fa15d",
+    "rocq/SourcePreludeFrontend.v": "7c60c4977af6e141fb30fcd95eb5c16e45ac7911258e2326e273a19e7ad55bde",
+    "rocq/SourceDefaultFrontend.v": "0d9b16329204bab8677ca46506e954f9a491b4d359b42f2cf0ebcada3a85261e",
+    "rocq/SourcePreludeState.v": "cb3d6db460aca49b631823bf5132b340f0f62a6b1f8ec0be879425abeb29e19a",
+    "rocq/SourcePreludeFoundation.v": "53a74ef6f556f447a1c44dceef0e999231f03149cdb3a8bbc7141e8dbf71750e",
+    "verification/emit_rocq_prelude.py": "17d5e414a75bf5d98abce7ac9d325a8c911f65fb7aec2c205029a3d8f5b91178"
+  },
+  "build_log": "verification/logs/rocq-pinned-prelude-build.log",
+  "compile": {
+    "SourcePreludeBytes": {
+      "exit_code": 0,
+      "seconds": 2.77,
+      "reported_peak_rss_kib": 801312
+    },
+    "SourcePreludeParse": {
+      "exit_code": 0,
+      "seconds": 3.78,
+      "reported_peak_rss_kib": 801312
+    },
+    "SourcePreludeFrontend": {
+      "exit_code": 0,
+      "seconds": 29.59,
+      "reported_peak_rss_kib": 3476192
+    },
+    "SourceDefaultFrontend": {
+      "exit_code": 0,
+      "seconds": 12.74,
+      "reported_peak_rss_kib": 4487904
+    },
+    "SourcePreludeState": {
+      "exit_code": 0,
+      "seconds": 5.03,
+      "reported_peak_rss_kib": 2036636
+    },
+    "SourcePreludeFoundation": {
+      "exit_code": 0,
+      "seconds": 12.32,
+      "reported_peak_rss_kib": 4557324
+    }
+  },
+  "pinned_input_bytes": 15700,
+  "pinned_input_sha256": "271aac666fe8b7636bd97fbcb84fb912c0d90095cec0cb8c8fa6c4811b335159",
+  "same_as_con_agua_vendored_prelude": true,
+  "scope": "Exact pinned byte and line reconstruction yields eleven declarations. The actual verified pure source fold at outerfuel256 accepts them and its flat/own trace is true; inner source loop budgets remain unchanged and are evaluated lazily. This constructs the full stored foundation from empty, including actual And/Bool blocks. The exact default prelude feeds the actual cached byte frontend; arbitrary prepared input still carries explicit flat/own eligibility, and unrestricted nested input/staged artifact linkage remain open. Primitive C/M/H and occurrence/tuple/tree metatheory remain explicit.",
+  "independent_check": "Passed full recursive main1354 coqchk; all four assumption categories empty",
+  "independent_kernel_audit": {
+    "status": "passed",
+    "checkpoint": "verification/logs/rocq-pinned-prelude-and-nested-derivation-checkpoint.json",
+    "module_count": 1354
+  }
+}

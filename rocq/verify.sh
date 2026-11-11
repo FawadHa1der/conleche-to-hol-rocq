@@ -1400,6 +1400,46 @@ coqc -R . ConLeche GeneralStoredMetadata.v
 coqc -R . ConLeche GeneralStoredCoverage.v
 coqc -R . ConLeche GeneralStoredBlockFoundation.v
 coqc -R . ConLeche SourceStoredFlatFold.v
+coqc -R . ConLeche StoredFormerSyntax.v
+coqc -R . ConLeche SourceBasisFormerSyntax.v
+coqc -R . ConLeche StoredContainerGroup.v
+coqc -R . ConLeche TelescopeAgreement.v
+coqc -R . ConLeche NestedIndexSyntax.v
+coqc -R . ConLeche NestedIndexReading.v
+coqc -R . ConLeche NestedPosDeriv.v
+coqc -R . ConLeche StoredSyntaxDomains.v
+coqc -R . ConLeche SourceBasisSignatureCoverage.v
+coqc -R . ConLeche SourceBasisSyntaxCoverage.v
+coqc -R . ConLeche StoredBasisModelGrowth.v
+coqc -R . ConLeche GeneralStoredSyntax.v
+coqc -R . ConLeche SourceSignedFoundation.v
+coqc -R . ConLeche SourceSignedBasis.v
+coqc -R . ConLeche SourceSignedOrdinary.v
+coqc -R . ConLeche SourceSignedValues.v
+coqc -R . ConLeche SourceSignedAxioms.v
+coqc -R . ConLeche NestedCacheFacts.v
+coqc -R . ConLeche NestedPosFacts.v
+coqc -R . ConLeche NestedPosFunctional.v
+coqc -R . ConLeche NestedPosRecords.v
+coqc -R . ConLeche TelescopeN2.v
+coqc -R . ConLeche NestedFieldDerivation.v
+coqc -R . ConLeche NestedPosShape.v
+coqc -R . ConLeche SourceNestedReading.v
+coqc -R . ConLeche SourceNestedTelescope.v
+coqc -R . ConLeche StoredDerivedGroup.v
+coqc -R . ConLeche SourcePreludeBytes.v
+coqc -R . ConLeche SourcePreludeParse.v
+coqc -R . ConLeche SourcePreludeFrontend.v
+coqc -R . ConLeche SourceDefaultFrontend.v
+coqc -R . ConLeche SourcePreludeState.v
+coqc -R . ConLeche SourcePreludeFoundation.v
+coqc -R . ConLeche NestedConstructorDerivation.v
+coqc -R . ConLeche NestedFrameDerivation.v
+coqc -R . ConLeche NestedInstantiationDepth.v
+coqc -R . ConLeche NestedContainerDerivation.v
+coqc -R . ConLeche NestedOccurrenceDerivation.v
+coqc -R . ConLeche NestedRunDerivation.v
+coqc -R . ConLeche SourceDefaultFalse.v
 coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotient ConLeche.BasisSyntax \
   ConLeche.Tuple ConLeche.Sigma ConLeche.TaggedSum ConLeche.GraphRec ConLeche.LevelCompareTests ConLeche.BlockPositivity ConLeche.BlockTail \
   ConLeche.AccessNested ConLeche.AccessGroups ConLeche.AccessParamGroup \
@@ -1474,5 +1514,45 @@ coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotie
   ConLeche.GeneralStoredMetadata \
   ConLeche.GeneralStoredCoverage \
   ConLeche.GeneralStoredBlockFoundation \
-  ConLeche.SourceStoredFlatFold
+  ConLeche.SourceStoredFlatFold \
+  ConLeche.StoredFormerSyntax \
+  ConLeche.SourceBasisFormerSyntax \
+  ConLeche.StoredContainerGroup \
+  ConLeche.TelescopeAgreement \
+  ConLeche.NestedIndexSyntax \
+  ConLeche.NestedIndexReading \
+  ConLeche.NestedPosDeriv \
+  ConLeche.StoredSyntaxDomains \
+  ConLeche.SourceBasisSignatureCoverage \
+  ConLeche.SourceBasisSyntaxCoverage \
+  ConLeche.StoredBasisModelGrowth \
+  ConLeche.GeneralStoredSyntax \
+  ConLeche.SourceSignedFoundation \
+  ConLeche.SourceSignedBasis \
+  ConLeche.SourceSignedOrdinary \
+  ConLeche.SourceSignedValues \
+  ConLeche.SourceSignedAxioms \
+  ConLeche.NestedCacheFacts \
+  ConLeche.NestedPosFacts \
+  ConLeche.NestedPosFunctional \
+  ConLeche.NestedPosRecords \
+  ConLeche.TelescopeN2 \
+  ConLeche.NestedFieldDerivation \
+  ConLeche.NestedPosShape \
+  ConLeche.SourceNestedReading \
+  ConLeche.SourceNestedTelescope \
+  ConLeche.StoredDerivedGroup \
+  ConLeche.SourcePreludeBytes \
+  ConLeche.SourcePreludeParse \
+  ConLeche.SourcePreludeFrontend \
+  ConLeche.SourceDefaultFrontend \
+  ConLeche.SourcePreludeState \
+  ConLeche.SourcePreludeFoundation \
+  ConLeche.NestedConstructorDerivation \
+  ConLeche.NestedFrameDerivation \
+  ConLeche.NestedInstantiationDepth \
+  ConLeche.NestedContainerDerivation \
+  ConLeche.NestedOccurrenceDerivation \
+  ConLeche.NestedRunDerivation \
+  ConLeche.SourceDefaultFalse
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
