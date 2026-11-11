@@ -41,6 +41,7 @@ let source_prelude_eager_advance target =
    if not(aconv(lhs(concl joined))(parse(prefix@[line])`StateD_init`)) then failwith "Prelude composition input mismatch";
    source_prelude_eager_progress:=(prefix@[line],next,joined);
    Printf.printf "[SOURCE PRELUDE EAGER RECORD] %d/%d %.3fs\n%!" (List.length prefix+1)(List.length lines)(Sys.time()-.started);
+   Gc.compact();
    loop()) in loop();;
 
 let ()=Gc.compact(); source_prelude_eager_advance 10;;
