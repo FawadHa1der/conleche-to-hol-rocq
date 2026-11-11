@@ -50,7 +50,10 @@ Record Entry(env:Env)(c j:nat)(cv:ConstantVal)(np nf:nat):Prop:={
   common_levels:forall m,m<StoredLfpDatum.members datum->exists cvm caps,
     Env_find env(StoredLfpDatum.member datum m)=Some(CIInd cvm caps) /\cv_lparams cvm=cv_lparams cv;
   parameters:Parameters cv np;
-  canonical:Canonical env c j cv np nf
+  canonical:Canonical env c j cv np nf;
+  canonical_resolved:forall crest,
+    nestCanonCrest(StoredLfpDatum.names datum)(map LParam(cv_lparams cv))np(cv_type cv)=Some crest->
+    constsResolve frozen crest=true
 }.
 Record Holds(env:Env):Prop:={
   names:length(StoredLfpDatum.names datum)=StoredLfpDatum.members datum;
@@ -90,6 +93,7 @@ Proof.
     exists cvm,caps;split;[exact(growth _ _ found)|exact equal].
   - exact(parameters env c j cv np nf old).
   - exact(canonical_extension env next growth c j cv np nf(canonical env c j cv np nf old)).
+  - exact(canonical_resolved env c j cv np nf old).
 Qed.
 Theorem extension:forall env next,
   (forall n ci,Env_find env n=Some ci->Env_find next n=Some ci)->Holds env->Holds next.

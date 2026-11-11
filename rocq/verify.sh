@@ -1422,6 +1422,7 @@ coqc -R . ConLeche CanonicalHoleContext.v
 coqc -R . ConLeche GeneralStoredHoleContext.v
 coqc -R . ConLeche SourcePassUniform.v
 coqc -R . ConLeche GeneralStoredCtorCanonical.v
+coqc -R . ConLeche CanonicalCrestSupport.v
 coqc -R . ConLeche GeneralStoredCtorReading.v
 coqc -R . ConLeche SourceBasisCtorReading.v
 coqc -R . ConLeche StoredCtorCoverage.v
@@ -1503,6 +1504,16 @@ coqc -R . ConLeche NestedReplacementCongruence.v
 coqc -R . ConLeche NestedGroupSubstitution.v
 coqc -R . ConLeche NestedFrameCrest.v
 coqc -R . ConLeche NestedSubstitutionReading.v
+coqc -R . ConLeche StoredClassUniverse.v
+coqc -R . ConLeche StoredNestKit.v
+coqc -R . ConLeche NestedTelescopeSubstitution.v
+coqc -R . ConLeche NestedFrameFields.v
+coqc -R . ConLeche SourceNestedFields.v
+coqc -R . ConLeche NestedGroupValuation.v
+coqc -R . ConLeche StoredGroupValuation.v
+coqc -R . ConLeche NestedFrozenFields.v
+coqc -R . ConLeche SourceStoredNestedFields.v
+
 coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotient ConLeche.BasisSyntax \
   ConLeche.Tuple ConLeche.Sigma ConLeche.TaggedSum ConLeche.GraphRec ConLeche.LevelCompareTests ConLeche.BlockPositivity ConLeche.BlockTail \
   ConLeche.AccessNested ConLeche.AccessGroups ConLeche.AccessParamGroup \
@@ -1680,5 +1691,6 @@ coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotie
   ConLeche.NestedReplacementCongruence \
   ConLeche.NestedGroupSubstitution \
   ConLeche.NestedFrameCrest \
-  ConLeche.NestedSubstitutionReading
+  ConLeche.NestedSubstitutionReading \
+  ConLeche.CanonicalCrestSupport ConLeche.StoredClassUniverse ConLeche.StoredNestKit ConLeche.NestedTelescopeSubstitution ConLeche.NestedFrameFields ConLeche.SourceNestedFields ConLeche.NestedGroupValuation ConLeche.StoredGroupValuation ConLeche.NestedFrozenFields ConLeche.SourceStoredNestedFields
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

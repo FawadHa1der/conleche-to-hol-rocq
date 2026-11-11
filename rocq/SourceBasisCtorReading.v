@@ -40,6 +40,7 @@ Proof.
     intro psi;split;[reflexivity|split;[reflexivity|exists[],[ESort(LSucc LZero)];split;[reflexivity|split;[reflexivity|split]]]].
     + exact nat_holes.
     + exact I.
+  - intros crest run;change(Some(EFVar 0(ESort LZero))=Some crest)in run;inversion run;reflexivity.
 Qed.
 Lemma succ_entry:StoredConstructorReading.Entry C M H natural env 0 1(toConstantVal BasisSyntax.natSuccRaw)0 1.
 Proof.
@@ -56,6 +57,8 @@ Proof.
     intro psi;split;[reflexivity|split;[reflexivity|exists[EBVar 0],[ESort(LSucc LZero)];split;[reflexivity|split;[reflexivity|split]]]].
     + exact nat_holes.
     + split;[intros rho rho' related;split;reflexivity|exact I].
+  - intros crest run;change(Some(EForall(EFVar 0(ESort LZero))(EFVar 0(ESort LZero)))=Some crest)in run;
+      inversion run;reflexivity.
 Qed.
 Theorem nat_family:StoredConstructorReading.Holds C M H natural env.
 Proof.
@@ -90,6 +93,8 @@ Proof.
     intro psi;split;[reflexivity|split;[reflexivity|exists[],[EForall(EBVar 1)(ESort LZero)];split;[reflexivity|split;[reflexivity|split]]]].
     + exact eq_holes.
     + exact I.
+  - intros crest run;change(Some(EApp(EFVar 2(ESort LZero))(EFVar 1(ESort LZero)))=Some crest)in run;
+      inversion run;reflexivity.
 Qed.
 Theorem eq_family:StoredConstructorReading.Holds C M H equality env.
 Proof.

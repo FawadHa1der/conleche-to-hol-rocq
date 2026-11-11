@@ -7,7 +7,7 @@ From ConLeche Require Import Primitive SetTheory CoreBridge Syntax Denotes Seman
   GeneralStoredConstructorValue GeneralStoredConstructorParams GeneralStoredParameters
   SourceInstalledInvariant SourceDeclaration SourceClaims CtorCheckFacts ConstructorGroupFacts
   StoredLfpDatum StoredConstructorReading SatisfiedSpine FittedContext
-  GeneralStoredCtorMetadata GeneralStoredCtorCanonical ResolvedReading SourceModelExtension.
+  GeneralStoredCtorMetadata GeneralStoredCtorCanonical ResolvedReading SourceModelExtension CanonicalCrestSupport.
 Import ListNotations.
 Unset Implicit Arguments.
 Module GeneralStoredCtorReading.
@@ -52,6 +52,7 @@ Proof.
   - exact params.
   - exact(GeneralStoredCtorCanonical.canonical C M H env old mode fuel sourceNp decl raw q out result
       shape installed verified accepted m cs inside row j ctor nf item).
+  - intros crest run;exact(CanonicalCrestSupport.resolved _ _ _ _ _ _ supported run).
 Qed.
 End Metadata.
 End GeneralStoredCtorReading.
