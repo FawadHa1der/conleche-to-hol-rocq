@@ -32,10 +32,9 @@ let SOURCE_BUILTIN_STATE_DEFINITION = prove
     ASM_MESON_TAC[SOURCE_DEFN_REDUCE_INVARIANT];
     ASM_MESON_TAC[SOURCE_STRUCTURE_DEFN_NATIVE];
     ASM_MESON_TAC[SOURCE_BUILTIN_DEFN_NATIVE];
-    MATCH_MP_TAC SOURCE_NAT_LITERAL_GROWTH THEN EXISTS_TAC `env:kenv` THEN ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `out=MK_env(CONS(CIDefn cv value hint)(env_consts env))(env_tables env)` SUBST1_TAC THENL
      [ASM_MESON_TAC[SOURCE_CHECK_DEFN_RUN];
-      MATCH_MP_TAC SOURCE_CHECKED_CONS_GROWTH THEN MAP_EVERY EXISTS_TAC[`source_pureKnot mode fuel`;`cv:constant_val`] THEN
+      MATCH_MP_TAC SOURCE_NAT_GUARDED_CONS THEN MAP_EVERY EXISTS_TAC[`source_pureKnot mode fuel`;`cv:constant_val`] THEN
       ASM_REWRITE_TAC[ci_name;toConstantVal]]]);;
 let SOURCE_BUILTIN_STATE_OPAQUE = prove
  (`!S cval env mode fuel cv value out. SetTheory S /\ source_builtinState S cval env /\ source_verifiedChecks mode /\
@@ -56,10 +55,9 @@ let SOURCE_BUILTIN_STATE_OPAQUE = prove
     ASM_MESON_TAC[SOURCE_REDUCE_INVARIANT_OPAQUE];
     ASM_MESON_TAC[SOURCE_STRUCTURE_OPAQUE];
     ASM_MESON_TAC[SOURCE_BUILTIN_OPAQUE];
-    MATCH_MP_TAC SOURCE_NAT_LITERAL_GROWTH THEN EXISTS_TAC `env:kenv` THEN ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `out=MK_env(CONS(CIAxiom cv)(env_consts env))(env_tables env)` SUBST1_TAC THENL
      [ASM_MESON_TAC[SOURCE_CHECK_OPAQUE_RUN];
-      MATCH_MP_TAC SOURCE_CHECKED_CONS_GROWTH THEN MAP_EVERY EXISTS_TAC[`source_pureKnot mode fuel`;`cv:constant_val`] THEN
+      MATCH_MP_TAC SOURCE_NAT_GUARDED_CONS THEN MAP_EVERY EXISTS_TAC[`source_pureKnot mode fuel`;`cv:constant_val`] THEN
       ASM_REWRITE_TAC[ci_name;toConstantVal]]]);;
 let SOURCE_BUILTIN_STATE_THEOREM = prove
  (`!S cval env mode fuel cv value out. SetTheory S /\ source_builtinState S cval env /\ source_verifiedChecks mode /\
@@ -77,10 +75,9 @@ let SOURCE_BUILTIN_STATE_THEOREM = prove
     ASM_MESON_TAC[SOURCE_THEOREM_REDUCE_INVARIANT];
     ASM_MESON_TAC[SOURCE_STRUCTURE_THEOREM];
     ASM_MESON_TAC[SOURCE_BUILTIN_THEOREM];
-    MATCH_MP_TAC SOURCE_NAT_LITERAL_GROWTH THEN EXISTS_TAC `env:kenv` THEN ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `out=MK_env(CONS(CIThm cv)(env_consts env))(env_tables env)` SUBST1_TAC THENL
      [ASM_MESON_TAC[SOURCE_CHECK_THEOREM_RUN];
-      MATCH_MP_TAC SOURCE_CHECKED_CONS_GROWTH THEN MAP_EVERY EXISTS_TAC[`source_pureKnot mode fuel`;`cv:constant_val`] THEN
+      MATCH_MP_TAC SOURCE_NAT_GUARDED_CONS THEN MAP_EVERY EXISTS_TAC[`source_pureKnot mode fuel`;`cv:constant_val`] THEN
       ASM_REWRITE_TAC[ci_name;toConstantVal]]]);;
 let source_builtin_state_values_theorems = [
  "SOURCE_CHECKED_CONS_GROWTH",SOURCE_CHECKED_CONS_GROWTH;

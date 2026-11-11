@@ -33,8 +33,7 @@ let SOURCE_BUILTIN_STATE_AXIOM = prove
     ASM_MESON_TAC[SOURCE_AXIOM_STAGE_INVARIANT];
     ASM_MESON_TAC[SOURCE_STRUCTURE_AXIOM];
     ASM_MESON_TAC[SOURCE_BUILTIN_AXIOM];
-    MATCH_MP_TAC SOURCE_NAT_LITERAL_GROWTH THEN EXISTS_TAC `env:kenv` THEN ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[SOURCE_AXIOM_STAGE_LOOKUP_GROWTH]]);;
+    ASM_MESON_TAC[SOURCE_NAT_GUARDED_AXIOM]]);;
 let SOURCE_BUILTIN_STATE_QUOTIENT = prove
  (`!S cval env kind cv out. SetTheory S /\ source_builtinState S cval env /\ source_checkQuotient env kind cv=INR out ==>
    source_builtinState S(source_quotientReading kind S cval)out`,
