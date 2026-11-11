@@ -1,0 +1,35 @@
+{
+  "recorded_utc": "2026-11-11T07:53:39.130475+00:00",
+  "command": "HOL_KEEP_BUILD=1 HOLLIGHT_DIR=/usr/share/hol-light ./hol-light/verify.sh",
+  "exit_code": 0,
+  "log": "logs/source-lambda15-hol.log",
+  "affected_theorems": [
+    "SOURCE_WHNF_STEP_FRAME",
+    "SOURCE_WHNF_LOOP_FRAME_RESULT",
+    "SOURCE_WHNF_BODY_FRAMES",
+    "SOURCE_DEPTH_WHNF_STEP",
+    "SOURCE_DEPTH_WHNF_LOOP",
+    "SOURCE_DEPTH_WHNF_BODY",
+    "SOURCE_OPENED_COMPARE_FRAMES",
+    "SOURCE_DEPTH_OPENED_COMPARE",
+    "SOURCE_DEPTH_LAMS_INNER",
+    "SOURCE_LAMS_PREFIX_ZERO",
+    "SOURCE_LAMS_PREFIX_SUC",
+    "SOURCE_DEPTH_LAMS_NEXT",
+    "SOURCE_DEPTH_LAMBDAS",
+    "SOURCE_DEPTH_DEFEQ_LIST",
+    "SOURCE_DEPTH_DEFEQ_SPINE"
+  ],
+  "source_sha256": {
+    "hol-light/source_normal_loop_frames.ml": "81a19f73109661b6a6035af1cdb76fc910c9564e0d2af84b25546773c4777308",
+    "hol-light/source_shift_normal.ml": "6cd8b2cf4c5d4d1c8d31428370c0f194958a7e3bb14ec1d17675d6abfdefe663",
+    "hol-light/source_shift_opened.ml": "1d93f40901ff96727496ab1c765a45a0c3fc6f45f9fc7a89334314ef30568756",
+    "hol-light/source_shift_lambdas.ml": "9db22a2be33ca0d7cf6526611bc5b4402b422c9a599dbfcc42afa2a062a4445f",
+    "hol-light/source_shift_spine.ml": "99c19595973cf84a7b53deff6a4b7753d3b4ece49b5be63bb45251d337f7aef3",
+    "hol-light/verify.sh": "4235c5be3c7b4e196c42c48c7dd37ae66d5c001643e6d66fe85877844572eaed",
+    "verification/emit_hol_prelude.py": "64bfea43be7fc26b3e514d38a05703eeb28506e3f9b4c459e3e5931856a5bef3"
+  },
+  "retained_build": "/tmp/verify-con-leche.gBOVeY",
+  "snapshot_note": "Root independently verified all five affected source files, runner/generator snapshots, all 520 prior copied files against the retained full replay, and all prior source hashes against current bytes. 5 auxiliary runners are not copied and remain unchanged.",
+  "scope": "The exact self-tail outer normalization loop preserves frames and renaming. Dependent opening, bounded verified lambda comparisons and reverse application-spine traversal preserve structural renaming. Complete core/iota/equality knot equivariance and its use for unitlike omission remain in progress. Complete block/recursor integration, prelude semantic acceptance, default cached and whole artifact acceptance remain open."
+}
