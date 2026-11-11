@@ -1,0 +1,31 @@
+{
+  "recorded_utc": "2026-11-11T09:08:14.247540+00:00",
+  "command": "HOL_KEEP_BUILD=1 HOLLIGHT_DIR=/usr/share/hol-light ./hol-light/verify.sh",
+  "exit_code": 0,
+  "log": "logs/source-equality12-hol.log",
+  "affected_theorems": [
+    "SOURCE_DEPTH_INDEX_INJECTIVE",
+    "SOURCE_STUCK_APPS_REFERENCE",
+    "SOURCE_DEPTH_STUCK_APPS",
+    "SOURCE_DEPTH_STRING_LEFT_CALL",
+    "SOURCE_DEPTH_STRING_RIGHT_CALL",
+    "SOURCE_DEPTH_STUCK_BODY",
+    "SOURCE_DEPTH_NORMALIZE_PAIR",
+    "SOURCE_DEPTH_EQUALITY_AFTER",
+    "SOURCE_DEPTH_EQUALITY_FALLBACK",
+    "SOURCE_DEPTH_EQUALITY_TAIL",
+    "SOURCE_EQUALITY_BODY_TAIL",
+    "SOURCE_DEPTH_EQUALITY_BODY"
+  ],
+  "source_sha256": {
+    "hol-light/source_shift_stuck_parts.ml": "85de90923d9b246cbde04e9fbc41f0553df8ca15ee14babf471b212f1bb631d9",
+    "hol-light/source_shift_stuck.ml": "19d92628550349964616eece691f7ec6650f5fa9e56d94ead49ea4e526da9260",
+    "hol-light/source_shift_equality_tail.ml": "d970e6b7948c2892be8c8900c9778a08fb339494b218b5503bc6515b1f3b3dcf",
+    "hol-light/source_shift_equality_body.ml": "a15c3c99e24e4b029facbe308a497913c6ee5576d08e02543eae146c1ed43dce",
+    "hol-light/verify.sh": "a46931e7ad4010c105598ee93c6f1b8e2dc73399a48e721a2b9bfb730858db9f",
+    "verification/emit_hol_prelude.py": "64bfea43be7fc26b3e514d38a05703eeb28506e3f9b4c459e3e5931856a5bef3"
+  },
+  "retained_build": "/tmp/verify-con-leche.2c2Wax",
+  "snapshot_note": "Root independently verified all four new structural modules, runner/generator snapshots, all 544 prior copied files against the retained full replay, and all prior source hashes against current bytes. 5 auxiliary runners are not copied and remain unchanged.",
+  "scope": "Twelve HOL structural lemmas prove depth transport for the complete actual equality body: stuck/string/application cases, normalization continuations, projection fallback, lazy reduction, proposition and Boolean paths. The full closure replays against the corrected source definitions with all runtime guards retained. Recursive structural shift/frame hypotheses remain for final checker-knot induction; iota/major/core transport, general block/recursor semantics, prelude semantic acceptance and whole cached/x64 acceptance remain open."
+}
