@@ -20,7 +20,7 @@ Hypothesis normal:forall d e nf,opWhnf ops env d e=ret nf->SourceClaims.Red env 
 Theorem reduced:forall prog d e wt nf,opWhnf ops env d e=ret wt->
   NestedAccMotive.Field C M H env model phi ctx w prog d wt nf->NestedAccMotive.Field C M H env model phi ctx w prog d e nf.
 Proof.
-  intros prog d e wt nf run next vars size bound known q r depth frame typed satisfied free.
+  intros prog d e wt nf run next vars size bound known q r depth frame typed satisfied free symmetric left.
   assert(on:SourceFramedReading.On env model phi r d e).
   { exact(conj(proj1 typed)(fun rho rho' rel=>
       conj(ex_intro _ (SourceVariableBindings.ContextOf vars)(conj typed(proj1(satisfied rho rho' rel))))
@@ -28,7 +28,7 @@ Proof.
   destruct(next vars size bound
     (SourceVariableBindings.known_sub vars e wt(proj1(proj2(normal d e wt run(proj1 typed))))known)
     q r depth frame(proj1(SourceFramedReading.framed_normal env model phi _ d e wt typed(normal d e wt run)))
-    satisfied free)as[point[A[access[small invariant]]]].
+    satisfied free symmetric left)as[point[A[access[small invariant]]]].
   split.
   - intro positive;exact(SourceFlatAccessibility.whnf_pt C M H env model phi ops normal d e wt r on run(point positive)).
   - exists A;split;[|exact(conj small invariant)].
@@ -37,7 +37,7 @@ Qed.
 Theorem absent:forall prog d e,nestOcc(ctxNames ctx)(ctxNumParams ctx)(hiAt ctx(length prog))e=false->
   NestedAccMotive.Field C M H env model phi ctx w prog d e e.
 Proof.
-  intros prog d e no_occ vars size bound known q r depth frame typed satisfied free.
+  intros prog d e no_occ vars size bound known q r depth frame typed satisfied free symmetric left.
   assert(constant:HoleMonotonicity.ConstOn cval env phi r(readAt d e)).
   { exact(FlatPositivityAcc.accNoOccurrence_const C M H cval env phi ctx prog d q r e frame
       (SourceFramedReading.scope d e(proj1 typed))no_occ). }
@@ -62,7 +62,7 @@ Theorem hole:forall prog d e wt i ty key,
   NestedAccMotive.Field C M H env model phi ctx w prog d e wt.
 Proof.
   intros prog d e wt i ty key run head found count no_occ;apply(reduced prog d e wt wt run).
-  intros vars size bound known q r depth frame typed satisfied free.
+  intros vars size bound known q r depth frame typed satisfied free symmetric left.
   assert(admissible:q(d-1-i)(length(map(readAt d)(getAppArgs wt)))).
   { rewrite length_map,count;exact(proj2 frame i key found). }
   assert(arguments:Forall(HoleMonotonicity.ConstOn cval env phi r)(map(readAt d)(getAppArgs wt))).

@@ -5,7 +5,7 @@ From Stdlib Require Import Lists.List Arith.PeanoNat micromega.Lia.
 From ConLeche Require Import Primitive SetTheory CoreBridge Syntax Denotes Semantics BlockInstall BlockPositivity
   OpenTyping HoleMono HoleAcc FlatPosMono FlatPosAcc FlatTeleAcc SourceFrame SourceClaims SourceVariableBindings
   SourceOpenBindings OpenCanonicalContext ParameterContextBridge SourceFramedReading
-  NestedPosDeriv SourceNestedReading NestedMonoMotive NestedAccMotive.
+  NestedPosDeriv SourceNestedReading NestedMonoMotive NestedAccMotive NestedComparableRelation.
 Import ListNotations.
 Unset Implicit Arguments.
 Module NestedTelescopeAcc.
@@ -26,17 +26,18 @@ Definition Telescope prog d cur fields:=forall vars,length vars=d->SourceOpenBin
   FlatPositivityAcc.AccHoleFrame ctx prog d q r->
   ParameterContextBridge.FramedType cval env phi(SourceVariableBindings.ContextOf vars)d cur->
   NestedMonoMotive.Satisfied env model phi vars r->
-  (w<>0->HoleAccessibility.PtFreeOn C M H q r)->Steps prog d fields q r.
+  (w<>0->HoleAccessibility.PtFreeOn C M H q r)->
+  NestedComparableRelation.Symmetric r->NestedComparableRelation.LeftReflexive r->Steps prog d fields q r.
 Hypothesis normal:forall d e nf,opWhnf ops env d e=ret nf->SourceClaims.Red env model phi d e nf.
 Theorem nil:forall prog d cur,Telescope prog d cur[].
-Proof. intros prog d cur vars size bound known q r depth frame typed satisfied free;exact I. Qed.
+Proof. intros prog d cur vars size bound known q r depth frame typed satisfied free symmetric left;exact I. Qed.
 Theorem cons:forall prog d a b kind nd fields trees,
   NestedPositivity.PosD ops env ctx(NestedPositivity.field prog d 0 a kind nd)trees->
   NestedAccMotive.Field C M H env model phi ctx w prog d a nd->
   Telescope prog(S d)(instantiate1 b(EFVar d a)0)fields->
   Telescope prog d(EForall a b)(nd::fields).
 Proof.
-  intros prog d a b kind nd fields trees deriv field tail vars size bound known q r depth frame typed satisfied free.
+  intros prog d a b kind nd fields trees deriv field tail vars size bound known q r depth frame typed satisfied free symmetric left.
   subst d;change(SourceVariableBindings.Known vars(EApp a b))in known.
   apply SourceVariableBindings.known_app in known as[known_a known_b].
   pose proof(ParameterContextBridge.domain cval env phi _ _ a b typed)as typed_a.
@@ -44,7 +45,7 @@ Proof.
     interp cval env phi rho(readAt(length vars)a)=interp cval env phi rho(readAt(length vars)nd)).
   { intros rho0 sat;exact(proj2(SourceNestedReading.reading env model phi ops normal ctx _ _ deriv rho0
       ltac:(exists(SourceVariableBindings.ContextOf vars);exact(conj typed_a sat)))). }
-  destruct(field vars eq_refl bound known_a q r depth frame typed_a satisfied free)as[point[B[access[small invariant]]]].
+  destruct(field vars eq_refl bound known_a q r depth frame typed_a satisfied free symmetric left)as[point[B[access[small invariant]]]].
   exists B;split.
   - apply(HoleAccessibility.accOn_eqOn C M H cval env phi w q r
       (Sat cval env phi(SourceVariableBindings.ContextOf vars))B(readAt(length vars)nd)(readAt(length vars)a));
@@ -68,6 +69,8 @@ Proof.
       * destruct(proj2(proj2 typed_a)rho' old')as[_[denoted type]];split;[exact denoted|split;[exact type|]].
         rewrite equal by exact old';exact member'.
     + intro positive;apply HoleAccessibility.ptFree_underBoth;apply free;exact positive.
+    + apply NestedComparableRelation.under_symmetric;exact symmetric.
+    + apply NestedComparableRelation.under_left;exact left.
 Qed.
 End Telescope.
 End NestedTelescopeAcc.

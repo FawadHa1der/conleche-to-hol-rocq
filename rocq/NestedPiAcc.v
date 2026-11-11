@@ -6,7 +6,7 @@ From Stdlib Require Import Lists.List Arith.PeanoNat micromega.Lia.
 From ConLeche Require Import Primitive SetTheory CoreBridge Family Syntax Denotes Semantics BlockInstall BlockPositivity
   OpenSyntaxFacts OpenTyping HoleMono HoleAcc FlatPosMono FlatPosAcc BoundInvariant SourceFrame SourceClaims
   SourceFramedReading SourceVariableBindings SourceOpenBindings OpenCanonicalContext ParameterContextBridge
-  NestedPosDeriv NestedPosShape SourceNestedReading NestedMonoMotive NestedAccMotive NestedFieldAcc.
+  NestedPosDeriv NestedPosShape SourceNestedReading NestedMonoMotive NestedAccMotive NestedFieldAcc NestedComparableRelation.
 Import ListNotations.
 Unset Implicit Arguments.
 Module NestedPiAcc.
@@ -63,7 +63,7 @@ Theorem pi:forall prog d kb e a b kind nb trees,
 Proof.
   intros prog d kb e a b kind nb trees run absent_a deriv body.
   apply(NestedFieldAcc.reduced C M H env model phi ops ctx w normal prog d e(EForall a b)_ run).
-  intros vars size bound known q r depth frame typed satisfied free;subst d.
+  intros vars size bound known q r depth frame typed satisfied free symmetric left;subst d.
   change(SourceVariableBindings.Known vars(EApp a b))in known;apply SourceVariableBindings.known_app in known as[known_a known_b].
   destruct(ParameterContextBridge.frame_pi_parts _ _ _(proj1 typed))as[frame_a[scope_b[bound_b leaves_b]]].
   pose proof(ParameterContextBridge.domain cval env phi _ _ a b typed)as typed_a.
@@ -88,7 +88,9 @@ Proof.
     (SourceVariableBindings.known_instantiate _ _ _ _ (SourceVariableBindings.known_append vars _ b known_b)(SourceOpenBindings.append_var vars a known_a))
     (HoleAccessibility.shiftQ q)(HoleAccessibility.underBoth C M H cval env phi r(readAt(length vars)a))ltac:(lia)
     (FlatPositivityAcc.accHoleFrame_under C M H cval env phi ctx prog(length vars)q r(readAt(length vars)a)depth frame)
-    next_typed next_sat(fun positive=>HoleAccessibility.ptFree_underBoth C M H cval env phi q r(readAt(length vars)a)(free positive)))
+    next_typed next_sat(fun positive=>HoleAccessibility.ptFree_underBoth C M H cval env phi q r(readAt(length vars)a)(free positive))
+    (NestedComparableRelation.under_symmetric C M H cval env phi r(readAt(length vars)a)symmetric)
+    (NestedComparableRelation.under_left C M H cval env phi r(readAt(length vars)a)left))
     as[point[B[access[small invariant]]]].
   assert(opened:readAt(S(length vars))(instantiate1 b(EFVar(length vars)a)0)=closeN(length vars)1 b).
   { unfold readAt;apply closeN_open_binder;[apply SourceFrame.wscoped_range;exact scope_b|exact bound_b]. }

@@ -5,7 +5,7 @@
 From Stdlib Require Import Lists.List.
 From ConLeche Require Import Primitive SetTheory CoreBridge Syntax Denotes Semantics
   BlockPositivity OpenTyping HoleMono HoleAcc FlatPosAcc SourceVariableBindings SourceOpenBindings
-  ParameterContextBridge NestedMonoMotive.
+  ParameterContextBridge NestedMonoMotive NestedComparableRelation.
 Import ListNotations.
 Unset Implicit Arguments.
 Module NestedAccMotive.
@@ -28,6 +28,7 @@ Definition Field prog d e nf:=forall vars,length vars=d->SourceOpenBindings.Boun
   FlatPositivityAcc.AccHoleFrame ctx prog d q r->
   ParameterContextBridge.FramedType cval env phi(SourceVariableBindings.ContextOf vars)d e->
   NestedMonoMotive.Satisfied env model phi vars r->
-  (w<>0->HoleAccessibility.PtFreeOn C M H q r)->Conclusion prog d nf q r(OpenTyping.readAt d e).
+  (w<>0->HoleAccessibility.PtFreeOn C M H q r)->
+  NestedComparableRelation.Symmetric r->NestedComparableRelation.LeftReflexive r->Conclusion prog d nf q r(OpenTyping.readAt d e).
 End Motive.
 End NestedAccMotive.
