@@ -1514,6 +1514,22 @@ coqc -R . ConLeche StoredGroupValuation.v
 coqc -R . ConLeche NestedFrozenFields.v
 coqc -R . ConLeche SourceStoredNestedFields.v
 
+coqc -R . ConLeche NestedFrozenLevels.v
+coqc -R . ConLeche NestedParameterReading.v
+coqc -R . ConLeche StoredNestedHole.v
+coqc -R . ConLeche StoredNestedContext.v
+coqc -R . ConLeche NestedSourceBindings.v
+coqc -R . ConLeche StoredNestedBindings.v
+coqc -R . ConLeche SourceStoredNestedCrest.v
+coqc -R . ConLeche SourceStoredNestedConstructor.v
+coqc -R . ConLeche SpinalInferenceInverse.v
+coqc -R . ConLeche SourceSpinalFit.v
+coqc -R . ConLeche SourceSpinalPrefix.v
+coqc -R . ConLeche StoredParameterFit.v
+coqc -R . ConLeche SourceStoredParameters.v
+coqc -R . ConLeche ClassPinRuns.v
+coqc -R . ConLeche SourceSelectedClassParameters.v
+
 coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotient ConLeche.BasisSyntax \
   ConLeche.Tuple ConLeche.Sigma ConLeche.TaggedSum ConLeche.GraphRec ConLeche.LevelCompareTests ConLeche.BlockPositivity ConLeche.BlockTail \
   ConLeche.AccessNested ConLeche.AccessGroups ConLeche.AccessParamGroup \
@@ -1692,5 +1708,6 @@ coqchk -silent -o -R . ConLeche ConLeche.Omega ConLeche.NatModel ConLeche.Quotie
   ConLeche.NestedGroupSubstitution \
   ConLeche.NestedFrameCrest \
   ConLeche.NestedSubstitutionReading \
-  ConLeche.CanonicalCrestSupport ConLeche.StoredClassUniverse ConLeche.StoredNestKit ConLeche.NestedTelescopeSubstitution ConLeche.NestedFrameFields ConLeche.SourceNestedFields ConLeche.NestedGroupValuation ConLeche.StoredGroupValuation ConLeche.NestedFrozenFields ConLeche.SourceStoredNestedFields
+  ConLeche.CanonicalCrestSupport ConLeche.StoredClassUniverse ConLeche.StoredNestKit ConLeche.NestedTelescopeSubstitution ConLeche.NestedFrameFields ConLeche.SourceNestedFields ConLeche.NestedGroupValuation ConLeche.StoredGroupValuation ConLeche.NestedFrozenFields ConLeche.SourceStoredNestedFields \
+  ConLeche.NestedFrozenLevels ConLeche.NestedParameterReading ConLeche.StoredNestedHole ConLeche.StoredNestedContext ConLeche.NestedSourceBindings ConLeche.StoredNestedBindings ConLeche.SourceStoredNestedCrest ConLeche.SourceStoredNestedConstructor ConLeche.SpinalInferenceInverse ConLeche.SourceSpinalFit ConLeche.SourceSpinalPrefix ConLeche.StoredParameterFit ConLeche.SourceStoredParameters ConLeche.ClassPinRuns ConLeche.SourceSelectedClassParameters
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
