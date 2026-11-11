@@ -50,9 +50,10 @@ let SOURCE_FIELD_FRAMES_NO_HOLES = prove
  (`!fs d names lo hi. source_rawFieldFrames d fs /\ ALL(\e. ~source_nestOcc names lo hi e)fs ==>
    source_rawNoHoleFields names lo hi d fs`,
   LIST_INDUCT_TAC THEN REWRITE_TAC[SOURCE_RAW_FIELD_FRAMES;SOURCE_RAW_NO_HOLE_FIELDS;ALL] THEN
-  REPEAT GEN_TAC THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-   [ASM_MESON_TAC[SOURCE_FRAME;SOURCE_WSCOPED_RANGE];
-    ASM_MESON_TAC[SOURCE_FRAME];FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]]);;
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  SUBGOAL_THEN `source_fvarRange h<=d /\ source_bvarBound h=0` STRIP_ASSUME_TAC THENL
+   [MP_TAC(REWRITE_RULE[SOURCE_FRAME](ASSUME `source_frame d h`)) THEN MESON_TAC[SOURCE_WSCOPED_RANGE];ALL_TAC] THEN
+  ASM_REWRITE_TAC[] THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]);;
 let SOURCE_CHECKED_ORDINARY_FIELDS_CLOSED = prove
  (`!n ctx r env fuel prog base j cur st ks nds body st'. source_whnfFrames r env /\ source_frame(base+j)cur /\
    source_nestFields(source_nestPos r env ctx fuel)prog base n j cur st=INR(ks,(nds,(body,st'))) /\
