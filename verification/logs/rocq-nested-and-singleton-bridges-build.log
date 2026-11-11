@@ -8490,3 +8490,244 @@ EXIT 0 seconds=4.37 peakKiB=2266080
 BUILD NestedStoredClause
 Closed under the global context
 EXIT 0 seconds=4.84 peakKiB=2329872
+BUILD NestedStoredSignature
+Closed under the global context
+EXIT 0 seconds=4.25 peakKiB=2128304
+BUILD NestedStoredSyntax
+Closed under the global context
+EXIT 0 seconds=4.12 peakKiB=2127312
+BUILD NestedStoredMetadata
+Closed under the global context
+EXIT 0 seconds=4.43 peakKiB=2229316
+BUILD NestedStoredLevels
+Closed under the global context
+EXIT 0 seconds=3.75 peakKiB=2091396
+BUILD NestedTelescopeInputs
+Closed under the global context
+EXIT 0 seconds=0.43 peakKiB=195616
+BUILD SourceNestedDomains
+File "./SourceNestedDomains.v", line 34, characters 10-14:
+Error: rest is already used.
+
+EXIT 1 seconds=0.27 peakKiB=195264
+BUILD SourceNestedDomains
+Closed under the global context
+EXIT 0 seconds=0.53 peakKiB=238820
+BUILD NestedStoredHoleContext
+Closed under the global context
+EXIT 0 seconds=3.94 peakKiB=2126540
+BUILD NestedStoredCtorMetadata
+Closed under the global context
+EXIT 0 seconds=4.12 peakKiB=2149180
+BUILD NestedStoredCtorContext
+File "./NestedStoredCtorContext.v", line 68, characters 107-116:
+Error:
+In environment
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+env : Env
+old : EnvModel env
+mode : CheckMode
+fuel, sourceNp : nat
+decl : list ConstantInfo
+raw : InductiveBlocks.BlockShape
+q : BlockPass
+out : Env
+result :
+  NestedConstructorConstruction.Result C M H env old mode fuel decl raw q out
+shape : InductiveBlocks.blockShape sourceNp decl = Some raw
+installed : SourceInstalledInvariant.Holds C M H env old
+verified : verifiedChecks mode = true
+psi : Name -> nat
+m : nat
+d : NestedRootData.Datum
+bound : m < length (ctxNames ctx)
+inside : In d (data m)
+vars : list Expr
+tail : Expr
+run :
+  openPisAtFvars (NestedRootData.arity d) (NestedRootData.crest d)
+    (hiAt ctx 0) =
+  Some (vars, tail)
+uniqueLevels : Name_nodup (cv_lparams (NestedRootData.source d)) = true
+crest :
+  nestCrest (ctxNames ctx) (map LParam (ctxLps ctx)) 
+    (ctxParams ctx) holes
+    (instantiateLevels (cv_lparams (NestedRootData.source d))
+       (map LParam (ctxLps ctx)) (cv_type (NestedRootData.source d))) =
+  Some (NestedRootData.crest d)
+ty : Expr
+sv : Level
+trees : list NestedPosDeriv.NestedPositivity.PosTree
+infer : opInfer ops env1 (hiAt ctx 0) (NestedRootData.crest d) = ret ty
+sort : opEnsureSort ops env1 (hiAt ctx 0) ty = ret sv
+walk :
+  NestedPosDeriv.NestedPositivity.PosD ops env1 ctx
+    (NestedPosDeriv.NestedPositivity.tele [] (hiAt ctx 0)
+       (NestedRootData.arity d) 0 (NestedRootData.crest d)
+       (NestedRootData.kinds d) (NestedRootData.fields d)
+       (NestedRootData.result d))
+    trees
+rest :
+  existsb
+    (fun i : nat =>
+     (negb (kindOrdinary (nth i (NestedRootData.kinds d) Ordinary)) &&
+      structUsedLater
+        (closeTelescope (NestedRootData.fields d) 
+           (hiAt ctx 0) (NestedRootData.result d))
+        0 i)%bool)
+    (seq 0 (NestedRootData.arity d)) =
+  false /\
+  nestResHead (NestedRootData.result d) = true /\
+  forallb
+    (fun e : Expr =>
+     negb (nestOcc (ctxNames ctx) (ctxNumParams ctx) (hiAt ctx 0) e))
+    (getAppArgs (NestedRootData.result d)) =
+  true
+domains :
+  forall (vars : list Expr) (tail : Expr),
+  openPisAtFvars (NestedRootData.arity d) (NestedRootData.crest d)
+    (hiAt ctx 0) =
+  Some (vars, tail) ->
+  forall r : HoleMono.HoleMonotonicity.FrameRel,
+  SourceFramedReading.On env1 first psi r (hiAt ctx 0)
+    (NestedRootData.crest d) ->
+  NormalTelescopeAccessibility.FieldsEqOn C M H (em_cval first) env1 psi r
+    (FlatTelescopeAccessibility.readFields (hiAt ctx 0) (map fvarTypeD vars))
+    (FlatTelescopeAccessibility.readFields (hiAt ctx 0)
+       (NestedRootData.fields d))
+The term "installed" has type "SourceInstalledInvariant.Holds C M H env old"
+while it is expected to have type "verifiedChecks mode = true".
+
+EXIT 1 seconds=3.52 peakKiB=2034228
+BUILD NestedStoredCtorContext
+Closed under the global context
+EXIT 0 seconds=3.78 peakKiB=2094660
+BUILD NestedStoredCtorCanonical
+File "./NestedStoredCtorCanonical.v", line 122, characters 113-122:
+Error:
+In environment
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+env : Env
+old : EnvModel env
+mode : CheckMode
+fuel, sourceNp : nat
+decl : list ConstantInfo
+raw : InductiveBlocks.BlockShape
+q : BlockPass
+out : Env
+result :
+  NestedConstructorConstruction.Result C M H env old mode fuel decl raw q out
+shape : InductiveBlocks.blockShape sourceNp decl = Some raw
+installed : SourceInstalledInvariant.Holds C M H env old
+verified : verifiedChecks mode = true
+m : nat
+cs : list (ConstantVal * nat)
+inside : m < length (ctxNames ctx)
+row : nth_error (passCtors q) m = Some cs
+j : nat
+ctor : ConstantVal
+nf : nat
+item : nth_error cs j = Some (ctor, nf)
+ds : list NestedRootData.Datum
+selectedRow :
+  nth_error
+    (NestedConstructorConstruction.data C M H env old mode fuel decl raw q
+       out result)
+    m =
+  Some ds
+aligned : Forall2 (NestedRootData.Matches ops env1 ctx holes) cs ds
+d : NestedRootData.Datum
+selected : nth_error ds j = Some d
+source : NestedRootData.source d = ctor
+count : NestedRootData.arity d = nf
+uniqueLevels : Name_nodup (cv_lparams (NestedRootData.source d)) = true
+crest :
+  nestCrest (ctxNames ctx) (map LParam (ctxLps ctx)) 
+    (ctxParams ctx) holes (cv_type ctor) =
+  Some (NestedRootData.crest d)
+ty : Expr
+sv : Level
+trees : list NestedPosDeriv.NestedPositivity.PosTree
+infer : opInfer ops env1 (hiAt ctx 0) (NestedRootData.crest d) = ret ty
+sort : opEnsureSort ops env1 (hiAt ctx 0) ty = ret sv
+walk :
+  NestedPosDeriv.NestedPositivity.PosD ops env1 ctx
+    (NestedPosDeriv.NestedPositivity.tele [] (hiAt ctx 0)
+       (NestedRootData.arity d) 0 (NestedRootData.crest d)
+       (NestedRootData.kinds d) (NestedRootData.fields d)
+       (NestedRootData.result d))
+    trees
+rest :
+  existsb
+    (fun i : nat =>
+     (negb (kindOrdinary (nth i (NestedRootData.kinds d) Ordinary)) &&
+      structUsedLater
+        (closeTelescope (NestedRootData.fields d) 
+           (hiAt ctx 0) (NestedRootData.result d))
+        0 i)%bool)
+    (seq 0 (NestedRootData.arity d)) =
+  false /\
+  nestResHead (NestedRootData.result d) = true /\
+  forallb
+    (fun e : Expr =>
+     negb (nestOcc (ctxNames ctx) (ctxNumParams ctx) (hiAt ctx 0) e))
+    (getAppArgs (NestedRootData.result d)) =
+  true
+inData : In d (data m)
+selectedData : nth_error (data m) j = Some d
+levels : cv_lparams ctor = ctxLps ctx
+uniform : nestUniform ctx (passCtors q) = ret tt
+rawcrest : Expr
+canonical :
+  nestCanonCrest (ctxNames ctx) (map LParam (cv_lparams ctor))
+    (ctxNumParams ctx) (cv_type ctor) =
+  Some rawcrest
+noOwn : nestOcc (ctxNames ctx) 0 0 rawcrest = false
+paramsLen : length (ctxParams ctx) = ctxNumParams ctx
+holesRun : nestHoles ctx = Some holes
+closed :
+  forall d0 k : nat,
+  closeN d0 k (NestedRootData.crest d) = closeN d0 k rawcrest
+canon : Some rawcrest = Some rawcrest
+annotation :
+  ParameterContextBridge.FramedType cv env1 (fun _ : Name => 0)
+    (SourceVariableBindings.ContextOf (ctxParams ctx ++ holes)) 
+    (hiAt ctx 0) (NestedRootData.crest d)
+vars : list Expr
+opened :
+  openPisAtFvars (NestedRootData.arity d) (NestedRootData.crest d)
+    (hiAt ctx 0) =
+  Some (vars, NestedRootData.result d)
+inputLen : length vars = NestedRootData.arity d
+sized :
+  SourceFrame.SourceFrame.Frame (hiAt ctx 0) (NestedRootData.crest d) ->
+  NestedPosShape.FieldsFrame (hiAt ctx 0) (NestedRootData.fields d) /\
+  SourceFrame.SourceFrame.Frame (hiAt ctx 0 + NestedRootData.arity d)
+    (NestedRootData.result d) /\
+  length (NestedRootData.kinds d) = NestedRootData.arity d /\
+  length (NestedRootData.fields d) = NestedRootData.arity d
+frames : NestedPosShape.FieldsFrame (hiAt ctx 0) (NestedRootData.fields d)
+resFrame :
+  SourceFrame.SourceFrame.Frame (hiAt ctx 0 + NestedRootData.arity d)
+    (NestedRootData.result d)
+kindsLen : length (NestedRootData.kinds d) = NestedRootData.arity d
+normalLen : length (NestedRootData.fields d) = NestedRootData.arity d
+psi : Name -> nat
+The term "installed" has type "SourceInstalledInvariant.Holds C M H env old"
+while it is expected to have type "verifiedChecks mode = true".
+
+EXIT 1 seconds=3.71 peakKiB=2074468
+BUILD NestedStoredCtorCanonical
+Closed under the global context
+EXIT 0 seconds=4.30 peakKiB=2163724
+BUILD NestedStoredCtorReading
+Closed under the global context
+EXIT 0 seconds=4.12 peakKiB=2160068

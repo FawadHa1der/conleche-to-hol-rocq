@@ -6,7 +6,7 @@ From ConLeche Require Import Primitive SetTheory CoreBridge Access Syntax Denote
 From ConLeche Require Import SourceFoundation.
 From ConLeche Require Import GeneralBlockConstruction.
 From ConLeche Require Import GeneralFlatBlockFoundation.
-From ConLeche Require Import GeneralStoredDatum.
+From ConLeche Require Import GeneralStoredDatum StoredLevelSyntax GeneralStoredLevelSyntax.
 From ConLeche Require Import GeneralStoredClause.
 From ConLeche Require Import GeneralStoredMetadata.
 From ConLeche Require Import GeneralStoredCoverage.
@@ -78,11 +78,15 @@ Proof.
   { intros d inside;apply in_app_iff in inside as[inside|inside].
     - exact(SourceStoredFoundation.widths C M H env old prior d inside).
     - destruct inside as[<-|[]];reflexivity. }
+  assert(level_syntax:forall d,In d(SourceStoredFoundation.blocks C M H env old prior++[datum])->StoredLevelSyntax.Holds d).
+  { intros d inside;apply in_app_iff in inside as[inside|inside].
+    - exact(SourceStoredFoundation.level_syntax C M H env old prior d inside).
+    - destruct inside as[<-|[]];apply GeneralStoredLevelSyntax.holds. }
   exists next;split;[|exact growth];constructor.
   pose(state := ({|
     SourceStoredFoundation.foundation:=found;SourceStoredFoundation.stored:=recorded;
     SourceStoredFoundation.constructor_names:=names;SourceStoredFoundation.families:=families;
-    SourceStoredFoundation.metadata:=complete;SourceStoredFoundation.widths:=widths|} : SourceStoredFoundation.State C M H out next)).
+    SourceStoredFoundation.metadata:=complete;SourceStoredFoundation.widths:=widths;SourceStoredFoundation.level_syntax:=level_syntax|} : SourceStoredFoundation.State C M H out next)).
   refine({|SourceSignedFoundation.stored:=state|}).
   - change(StoredSignatureCoverage.Holds C M H(SourceStoredFoundation.blocks C M H env old prior++[datum])(em_cval next)).
     apply StoredSignatureCoverage.append.

@@ -6,7 +6,7 @@ From ConLeche Require Import Primitive SetTheory CoreBridge Access Syntax Denote
   SourceFoundation SourceOwnTargets SourceModelExtension GeneralBlockFoundation
   GeneralBlockConstruction GeneralBlockRecursorConstruction GeneralBlockCheckedRecursors
   GeneralFlatCheckedConstruction GeneralOwnBlockRecursors GeneralFlatBlockFoundation
-  GeneralStoredDatum GeneralStoredClause GeneralStoredMetadata GeneralStoredCoverage SourceStoredFoundation
+  StoredLevelSyntax GeneralStoredLevelSyntax GeneralStoredDatum GeneralStoredClause GeneralStoredMetadata GeneralStoredCoverage SourceStoredFoundation
   StoredLfpDatum StoredContainerCoverage StoredCoverageTransport StoredPresentationVisibility StoredPresentationAppend
   GeneralConstructedFields.
 Import ListNotations.
@@ -63,10 +63,14 @@ Proof.
   { intros d inside;apply in_app_iff in inside as[inside|inside].
     - exact(SourceStoredFoundation.widths C M H env old prior d inside).
     - destruct inside as[<-|[]];reflexivity. }
+  assert(level_syntax:forall d,In d(SourceStoredFoundation.blocks C M H env old prior++[datum])->StoredLevelSyntax.Holds d).
+  { intros d inside;apply in_app_iff in inside as[inside|inside].
+    - exact(SourceStoredFoundation.level_syntax C M H env old prior d inside).
+    - destruct inside as[<-|[]];apply GeneralStoredLevelSyntax.holds. }
   exists next;split;[|exact growth];constructor.
   refine({|SourceStoredFoundation.foundation:=found;SourceStoredFoundation.stored:=recorded;
     SourceStoredFoundation.constructor_names:=names;SourceStoredFoundation.families:=families;
-    SourceStoredFoundation.metadata:=complete;SourceStoredFoundation.widths:=widths|}).
+    SourceStoredFoundation.metadata:=complete;SourceStoredFoundation.widths:=widths;SourceStoredFoundation.level_syntax:=level_syntax|}).
 Qed.
 End Foundation.
 End GeneralStoredBlockFoundation.

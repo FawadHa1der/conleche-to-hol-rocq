@@ -37,6 +37,7 @@ Proof.
       (S.constructor_names C M H env model old)V datum
       (S.metadata C M H env model old(T.context env)(fun _=>eq_refl)datum hd)).
   - exact(S.widths C M H env model old).
+  - exact(S.level_syntax C M H env model old).
 Defined.
 Definition cons:forall env(model:EnvModel env)ci(nextModel:EnvModel(mkEnv(ci::env_consts env)(env_tables env))),
   S.State C M H env model->SourceFoundation.Holds C M H (mkEnv(ci::env_consts env)(env_tables env)) nextModel->

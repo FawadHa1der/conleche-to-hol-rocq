@@ -5,7 +5,7 @@ From Stdlib Require Import Lists.List.
 From ConLeche Require Import Primitive SetTheory CoreBridge Syntax Denotes Semantics EnvExtend
   BlockInstall BlockPositivity SourceFoundation SourceBasisStage SourceBasisStored SourceContainerNames
   StoredLfpDatum StoredContainerCoverage StoredContainerGrowth StoredCoverageTransport StoredPresentationVisibility
-  SourceStoredBasisTransition SourceBasisCoverage.
+  SourceStoredBasisTransition SourceBasisCoverage StoredLevelSyntax SourceBasisLevelSyntax.
 Import ListNotations.
 Unset Implicit Arguments.
 Module SourceStoredFoundation.
@@ -25,7 +25,9 @@ Record State(env:Env)(model:EnvModel env):Type:={
   families:T.AllFamilies env(Pn.blocks C M H(em_cval model)(PV.presentations C M H env(em_cval model)stored));
   metadata:T.Metadata env(Pn.blocks C M H(em_cval model)(PV.presentations C M H env(em_cval model)stored));
   widths:forall datum,In datum(Pn.blocks C M H(em_cval model)(PV.presentations C M H env(em_cval model)stored))->
-    StoredLfpDatum.width datum=StoredLfpDatum.members datum
+    StoredLfpDatum.width datum=StoredLfpDatum.members datum;
+  level_syntax:forall datum,In datum(Pn.blocks C M H(em_cval model)(PV.presentations C M H env(em_cval model)stored))->
+    StoredLevelSyntax.Holds datum
 }.
 Definition blocks env model(state:State env model):=
   Pn.blocks C M H(em_cval model)(PV.presentations C M H env(em_cval model)(stored env model state)).
@@ -35,6 +37,7 @@ Proof.
   - exact SourceContainerNames.empty.
   - exact(T.empty_families V).
   - exact(T.empty_metadata V).
+  - intros datum impossible;contradiction.
   - intros datum impossible;contradiction.
 Defined.
 Theorem cover:forall env model(state:State env model)ctx,
@@ -63,6 +66,10 @@ Proof.
     rewrite hb;intros datum inside;apply in_app_iff in inside as[inside|inside].
     + exact(widths env model old datum inside).
     + exact(proj2(SourceBasisStored.shape C M H kind datum inside)).
+  - change(forall datum,In datum(Pn.blocks C M H(em_cval nextModel)(PV.presentations C M H next(em_cval nextModel)hstored))->StoredLevelSyntax.Holds datum).
+    rewrite hb;intros datum inside;apply in_app_iff in inside as[inside|inside].
+    + exact(level_syntax env model old datum inside).
+    + exact(SourceBasisLevelSyntax.holds C M H kind datum inside).
 Defined.
 End Foundation.
 End SourceStoredFoundation.
