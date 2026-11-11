@@ -58,10 +58,15 @@ Proof.
     (SourceStoredFoundation.constructor_names C M H env old prior)
     (SourceStoredFoundation.families C M H env old prior)
     (SourceStoredFoundation.metadata C M H env old prior))as[names[families complete]].
+  assert(widths:forall d,In d(SourceStoredFoundation.blocks C M H env old prior++[datum])->
+    StoredLfpDatum.width d=StoredLfpDatum.members d).
+  { intros d inside;apply in_app_iff in inside as[inside|inside].
+    - exact(SourceStoredFoundation.widths C M H env old prior d inside).
+    - destruct inside as[<-|[]];reflexivity. }
   exists next;split;[|exact growth];constructor.
   refine({|SourceStoredFoundation.foundation:=found;SourceStoredFoundation.stored:=recorded;
     SourceStoredFoundation.constructor_names:=names;SourceStoredFoundation.families:=families;
-    SourceStoredFoundation.metadata:=complete|}).
+    SourceStoredFoundation.metadata:=complete;SourceStoredFoundation.widths:=widths|}).
 Qed.
 End Foundation.
 End GeneralStoredBlockFoundation.

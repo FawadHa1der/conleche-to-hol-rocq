@@ -25,7 +25,10 @@ Record Holds(env:Env)(cval:Name->(Name->nat)->V)(ctx:NestCtx):Type:={
   readings:StoredCtorCoverage.Holds C M H env
     (StoredContainerCoverage.blocks C M H cval(StoredPresentationVisibility.presentations C M H env cval recorded));
   levels:StoredFormerLevels.Coverage env cval
-    (StoredContainerCoverage.blocks C M H cval(StoredPresentationVisibility.presentations C M H env cval recorded))
+    (StoredContainerCoverage.blocks C M H cval(StoredPresentationVisibility.presentations C M H env cval recorded));
+  widths:forall datum,In datum(StoredContainerCoverage.blocks C M H cval
+    (StoredPresentationVisibility.presentations C M H env cval recorded))->
+    StoredLfpDatum.width datum=StoredLfpDatum.members datum
 }.
 Definition former:forall env model,SourceSignedFoundation.State C M H env model->
   forall ops raw isRec next cvs p ctx holes nextval,
@@ -54,6 +57,7 @@ Proof.
       (SourceSignedFoundation.constructor_readings C M H env model state)).
   - change(StoredFormerLevels.Coverage next nextval(SourceStoredFoundation.blocks C M H env model old)).
     exact(StoredFormerLevels.coverage_extension _ _ _ _ _ growth(SourceSignedFoundation.former_levels C M H env model state)).
+  - exact(SourceStoredFoundation.widths C M H env model old).
 Defined.
 End Context.
 End SourceSignedContext.

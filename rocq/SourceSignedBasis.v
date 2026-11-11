@@ -4,7 +4,7 @@ From Stdlib Require Import Lists.List.
 From ConLeche Require Import Primitive SetTheory CoreBridge Syntax Denotes Semantics
   BlockInstall SourceFoundation SourceStoredFoundation SourceSignedFoundation SourceStoredBasisTransition
   SourceBasisStage SourceBasisStored SourceBasisCoverage SourceBasisSignatureCoverage SourceBasisSyntaxCoverage StoredBasisModelGrowth
-  StoredContainerCoverage StoredPresentationVisibility StoredSignatureCoverage StoredFormerSyntax
+  StoredLfpDatum StoredContainerCoverage StoredPresentationVisibility StoredSignatureCoverage StoredFormerSyntax
   StoredCtorCoverage SourceBasisCtorCoverage SourceModelExtension StoredFormerLevels SourceBasisLevels.
 Import ListNotations.
 Unset Implicit Arguments.
@@ -32,7 +32,11 @@ Proof.
     (SourceStoredFoundation.constructor_names C M H env model old)(SourceStoredFoundation.families C M H env model old)(SourceStoredFoundation.metadata C M H env model old))as[names[families metadata]].
   pose(state := (ltac:(
     refine({|SourceStoredFoundation.foundation:=nextFoundation;SourceStoredFoundation.stored:=nextStored;SourceStoredFoundation.constructor_names:=names|});
-    [rewrite blocks;exact families|rewrite blocks;exact metadata]) : SourceStoredFoundation.State C M H next nextModel)).
+    [rewrite blocks;exact families|rewrite blocks;exact metadata|];
+    change(forall datum,In datum(Pn.blocks C M H(em_cval nextModel)(PV.presentations C M H next(em_cval nextModel)nextStored))->
+      StoredLfpDatum.width datum=StoredLfpDatum.members datum);
+    rewrite blocks;intros datum inside;apply in_app_iff in inside as[inside|inside];
+    [exact(SourceStoredFoundation.widths C M H env model old datum inside)|exact(proj2(SourceBasisStored.shape C M H kind datum inside))]) : SourceStoredFoundation.State C M H next nextModel)).
   exists nextModel;refine({|SourceSignedFoundation.stored:=state|}).
   - change(StoredSignatureCoverage.Holds C M H(Pn.blocks C M H(em_cval nextModel)
       (PV.presentations C M H next(em_cval nextModel)nextStored))(em_cval nextModel)).

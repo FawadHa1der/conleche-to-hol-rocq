@@ -4,7 +4,7 @@
 From Stdlib Require Import Lists.List.
 From ConLeche Require Import Primitive SetTheory CoreBridge Syntax Denotes Semantics EnvExtend
   BlockInstall BlockPositivity SourceFoundation SourceBasisStage SourceBasisStored SourceContainerNames
-  StoredContainerCoverage StoredContainerGrowth StoredCoverageTransport StoredPresentationVisibility
+  StoredLfpDatum StoredContainerCoverage StoredContainerGrowth StoredCoverageTransport StoredPresentationVisibility
   SourceStoredBasisTransition SourceBasisCoverage.
 Import ListNotations.
 Unset Implicit Arguments.
@@ -23,7 +23,9 @@ Record State(env:Env)(model:EnvModel env):Type:={
   stored:PV.Recorded C M H env(em_cval model);
   constructor_names:StoredContainerGrowth.ConstructorNames env;
   families:T.AllFamilies env(Pn.blocks C M H(em_cval model)(PV.presentations C M H env(em_cval model)stored));
-  metadata:T.Metadata env(Pn.blocks C M H(em_cval model)(PV.presentations C M H env(em_cval model)stored))
+  metadata:T.Metadata env(Pn.blocks C M H(em_cval model)(PV.presentations C M H env(em_cval model)stored));
+  widths:forall datum,In datum(Pn.blocks C M H(em_cval model)(PV.presentations C M H env(em_cval model)stored))->
+    StoredLfpDatum.width datum=StoredLfpDatum.members datum
 }.
 Definition blocks env model(state:State env model):=
   Pn.blocks C M H(em_cval model)(PV.presentations C M H env(em_cval model)(stored env model state)).
@@ -33,6 +35,7 @@ Proof.
   - exact SourceContainerNames.empty.
   - exact(T.empty_families V).
   - exact(T.empty_metadata V).
+  - intros datum impossible;contradiction.
 Defined.
 Theorem cover:forall env model(state:State env model)ctx,
   (forall n,ctxFind ctx n=Env_find env n)->Pn.Cover env ctx(blocks env model state).
@@ -55,6 +58,11 @@ Proof.
   exists nextModel;refine({|foundation:=hfound;stored:=hstored;constructor_names:=hn|}).
   - change(T.AllFamilies next(Pn.blocks C M H(em_cval nextModel)(PV.presentations C M H next(em_cval nextModel)hstored)));rewrite hb;exact hf.
   - change(T.Metadata next(Pn.blocks C M H(em_cval nextModel)(PV.presentations C M H next(em_cval nextModel)hstored)));rewrite hb;exact hm.
+  - change(forall datum,In datum(Pn.blocks C M H(em_cval nextModel)(PV.presentations C M H next(em_cval nextModel)hstored))->
+      StoredLfpDatum.width datum=StoredLfpDatum.members datum).
+    rewrite hb;intros datum inside;apply in_app_iff in inside as[inside|inside].
+    + exact(widths env model old datum inside).
+    + exact(proj2(SourceBasisStored.shape C M H kind datum inside)).
 Defined.
 End Foundation.
 End SourceStoredFoundation.

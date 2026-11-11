@@ -1686,6 +1686,19 @@ coqc -R . ConLeche MemberNameAnnotations.v
 coqc -R . ConLeche MemberNameContext.v
 coqc -R . ConLeche NestedUniformCrests.v
 coqc -R . ConLeche NestedRawSupport.v
+coqc -R . ConLeche SourceSignedNodeAdmission.v
+coqc -R . ConLeche SourceNodeChildren.v
+coqc -R . ConLeche SourceNameFreeSyntax.v
+coqc -R . ConLeche SourceNameFreeLiteral.v
+coqc -R . ConLeche SourceNameFreeInference.v
+coqc -R . ConLeche SourceNameFreeMajor.v
+coqc -R . ConLeche SourceNameFreeNative.v
+coqc -R . ConLeche SourceNameFreeIota.v
+coqc -R . ConLeche SourceNameFreeReduction.v
+coqc -R . ConLeche SourceKnotNameFree.v
+coqc -R . ConLeche FormerNameFreeInputs.v
+coqc -R . ConLeche FormerNameFreeWhnf.v
+coqc -R . ConLeche NestedLiteralInputs.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -3318,6 +3331,19 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.MemberNameAnnotations \
   ConLeche.MemberNameContext \
   ConLeche.NestedUniformCrests \
-  ConLeche.NestedRawSupport
+  ConLeche.NestedRawSupport \
+  ConLeche.SourceSignedNodeAdmission \
+  ConLeche.SourceNodeChildren \
+  ConLeche.SourceNameFreeSyntax \
+  ConLeche.SourceNameFreeLiteral \
+  ConLeche.SourceNameFreeInference \
+  ConLeche.SourceNameFreeMajor \
+  ConLeche.SourceNameFreeNative \
+  ConLeche.SourceNameFreeIota \
+  ConLeche.SourceNameFreeReduction \
+  ConLeche.SourceKnotNameFree \
+  ConLeche.FormerNameFreeInputs \
+  ConLeche.FormerNameFreeWhnf \
+  ConLeche.NestedLiteralInputs
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
