@@ -1,0 +1,115 @@
+CHECK AguaCheckerFrontNat
+Chars 239 - 306 [From~Stdlib~Require~Import~Lis...] 0.124 secs (0.108u,0.015s)
+Chars 307 - 637 [From~ConLeche~Require~Import~F...] 0.058 secs (0.041u,0.017s)
+Chars 638 - 797 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 798 - 817 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 818 - 842 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 843 - 868 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 869 - 969 [Theorem~checker_name_fresh_def...] 0. secs (0.u,0.s)
+Chars 970 - 976 [Proof.] 0. secs (0.u,0.s)
+Chars 977 - 1000 [vm_compute;~reflexivity.] 0.021 secs (0.021u,0.s)
+Chars 1001 - 1005 [Qed.] 0.004 secs (0.004u,0.s)
+Chars 1006 - 1130 [Theorem~checker_name_fresh_loo...] 0. secs (0.u,0.s)
+Chars 1131 - 1137 [Proof.] 0. secs (0.u,0.s)
+Chars 1138 - 1201 [rewrite~<-~checker_name_fresh_...] 1.054 secs (1.038u,0.012s)
+Chars 1202 - 1206 [Qed.] 0.006 secs (0.006u,0.s)
+Chars 1207 - 1308 [Theorem~checker_level_fresh_de...] 0. secs (0.u,0.s)
+Chars 1309 - 1315 [Proof.] 0. secs (0.u,0.s)
+Chars 1316 - 1339 [vm_compute;~reflexivity.] 0.042 secs (0.042u,0.s)
+Chars 1340 - 1344 [Qed.] 0.005 secs (0.005u,0.s)
+Chars 1345 - 1471 [Theorem~checker_level_fresh_lo...] 0.001 secs (0.001u,0.s)
+Chars 1472 - 1478 [Proof.] 0. secs (0.u,0.s)
+Chars 1479 - 1543 [rewrite~<-~checker_level_fresh...] 0.03 secs (0.03u,0.s)
+Chars 1544 - 1548 [Qed.] 0.004 secs (0.004u,0.s)
+Chars 1549 - 1633 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 1634 - 1994 [Theorem~checker_name_source_ge...] 0.001 secs (0.001u,0.s)
+Chars 1995 - 2001 [Proof.] 0. secs (0.u,0.s)
+Chars 2004 - 2140 [intros~Relation~Run;~eapply~fr...] 0.003 secs (0.003u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaCheckerFrontNat.v", line 28, characters 11-34:
+Error:
+In environment
+fuel : nat
+state : AguaL.state
+i : word
+values : list word
+final : AguaL.state
+table : list (nat * word)
+Relation :
+  FrontSourceTable 64 (W 70) {| memoArray := 72; memoControl := W 64 |}
+    (heap state) table
+Run :
+  invoke AguaCheckerSourceProgram (exec AguaCheckerSourceProgram fuel)
+    "name_get" [i] state =
+  Ok (values, final)
+The term "checker_name_get_lookup" has type
+ "lookup AguaCheckerSourceProgram "name_get" =
+  Some
+    (AguaLFrontIdGet.AguaLFrontIdGet.exactFrontIdGet 64 (W 70) 72 "nsp_find")"
+while it is expected to have type
+ "lookup AguaCheckerSourceProgram "name_get" =
+  Some
+    (AguaLFrontIdGet.AguaLFrontIdGet.exactFrontIdGet 64 
+       (W 70) (memoArray ?schema) "nsp_find")".
+
+EXIT AguaCheckerFrontNat 1; seconds 1.44; peakKiB 284180; minAvailableKiB 4559992
+CHECK AguaCheckerFrontNat
+Chars 239 - 306 [From~Stdlib~Require~Import~Lis...] 0.127 secs (0.105u,0.022s)
+Chars 307 - 637 [From~ConLeche~Require~Import~F...] 0.058 secs (0.044u,0.014s)
+Chars 638 - 797 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 798 - 817 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 818 - 842 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 843 - 868 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 869 - 969 [Theorem~checker_name_fresh_def...] 0. secs (0.u,0.s)
+Chars 970 - 976 [Proof.] 0. secs (0.u,0.s)
+Chars 977 - 1000 [vm_compute;~reflexivity.] 0.021 secs (0.02u,0.s)
+Chars 1001 - 1005 [Qed.] 0.004 secs (0.004u,0.s)
+Chars 1006 - 1130 [Theorem~checker_name_fresh_loo...] 0. secs (0.u,0.s)
+Chars 1131 - 1137 [Proof.] 0. secs (0.u,0.s)
+Chars 1138 - 1201 [rewrite~<-~checker_name_fresh_...] 1.051 secs (1.042u,0.007s)
+Chars 1202 - 1206 [Qed.] 0.006 secs (0.006u,0.s)
+Chars 1207 - 1308 [Theorem~checker_level_fresh_de...] 0. secs (0.u,0.s)
+Chars 1309 - 1315 [Proof.] 0. secs (0.u,0.s)
+Chars 1316 - 1339 [vm_compute;~reflexivity.] 0.041 secs (0.04u,0.s)
+Chars 1340 - 1344 [Qed.] 0.005 secs (0.005u,0.s)
+Chars 1345 - 1471 [Theorem~checker_level_fresh_lo...] 0.001 secs (0.001u,0.s)
+Chars 1472 - 1478 [Proof.] 0. secs (0.u,0.s)
+Chars 1479 - 1543 [rewrite~<-~checker_level_fresh...] 0.031 secs (0.03u,0.001s)
+Chars 1544 - 1548 [Qed.] 0.005 secs (0.005u,0.s)
+Chars 1549 - 1633 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 1634 - 1994 [Theorem~checker_name_source_ge...] 0.001 secs (0.u,0.s)
+Chars 1995 - 2001 [Proof.] 0. secs (0.u,0.s)
+Chars 2004 - 2258 [intros~Relation~Run;~~eapply~~...] 0.001 secs (0.u,0.s)
+Chars 2259 - 2263 [Qed.] 0. secs (0.u,0.s)
+Chars 2264 - 2588 [Theorem~checker_name_source_fr...] 0.001 secs (0.001u,0.s)
+Chars 2589 - 2595 [Proof.] 0. secs (0.u,0.s)
+Chars 2598 - 2858 [intros~Relation~Run;~~eapply~~...] 0.001 secs (0.001u,0.s)
+Chars 2859 - 2863 [Qed.] 0. secs (0.u,0.s)
+Chars 2864 - 3435 [Theorem~checker_name_source_pu...] 0.002 secs (0.002u,0.s)
+Chars 3436 - 3442 [Proof.] 0. secs (0.u,0.s)
+Chars 3445 - 3878 [intros~Relation~Fits~NoGrow~Ru...] 0.074 secs (0.071u,0.002s)
+Chars 3879 - 3883 [Qed.] 0.002 secs (0.002u,0.s)
+Closed under the global context
+Chars 3884 - 3926 [Print~Assumptions~checker_name...] 0.535 secs (0.53u,0.003s)
+Closed under the global context
+Chars 3927 - 3971 [Print~Assumptions~checker_name...] 0.475 secs (0.472u,0.002s)
+Closed under the global context
+Chars 3972 - 4014 [Print~Assumptions~checker_name...] 0.553 secs (0.549u,0.001s)
+Chars 4015 - 4377 [Theorem~checker_level_source_g...] 0.001 secs (0.001u,0.s)
+Chars 4378 - 4384 [Proof.] 0. secs (0.u,0.s)
+Chars 4387 - 4643 [intros~Relation~Run;~~eapply~~...] 0.001 secs (0.001u,0.s)
+Chars 4644 - 4648 [Qed.] 0. secs (0.u,0.s)
+Chars 4649 - 4975 [Theorem~checker_level_source_f...] 0.001 secs (0.001u,0.s)
+Chars 4976 - 4982 [Proof.] 0. secs (0.u,0.s)
+Chars 4985 - 5247 [intros~Relation~Run;~~eapply~~...] 0.001 secs (0.001u,0.s)
+Chars 5248 - 5252 [Qed.] 0. secs (0.u,0.s)
+Chars 5253 - 5826 [Theorem~checker_level_source_p...] 0.002 secs (0.002u,0.s)
+Chars 5827 - 5833 [Proof.] 0. secs (0.u,0.s)
+Chars 5836 - 6271 [intros~Relation~Fits~NoGrow~Ru...] 0.24 secs (0.239u,0.s)
+Chars 6272 - 6276 [Qed.] 0.005 secs (0.005u,0.s)
+Closed under the global context
+Chars 6277 - 6320 [Print~Assumptions~checker_leve...] 0.477 secs (0.474u,0.001s)
+Closed under the global context
+Chars 6321 - 6366 [Print~Assumptions~checker_leve...] 0.471 secs (0.468u,0.s)
+Closed under the global context
+Chars 6367 - 6410 [Print~Assumptions~checker_leve...] 0.558 secs (0.557u,0.s)
+EXIT AguaCheckerFrontNat 0; seconds 4.83; peakKiB 347556; minAvailableKiB 3394728
