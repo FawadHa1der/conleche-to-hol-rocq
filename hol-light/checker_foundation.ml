@@ -47,7 +47,8 @@ let st_proj = new_recursive_definition num_RECURSION
  `(st_proj S 0 p = st_sfst S p) /\
   (!n p. st_proj S (SUC n) p = st_proj S n (st_ssnd S p))`;;
 let st_field = new_recursive_definition num_RECURSION
- `(st_field S 0 p = p) /\ (!n p. st_field S (SUC n) p = st_proj S n p)`;;
+ `(st_field S 0 p = st_sfst S p) /\
+  (!n p. st_field S (SUC n) p = st_field S n (st_ssnd S p))`;;
 
 (* Derived set operations over st_ops *)
 let st_Sub = new_definition
@@ -633,6 +634,9 @@ let ST_SSND_PT = prove
 let ST_PROJ_PT = prove
  (`!S n. SetTheory S ==> st_proj S n (st_pt S) = st_pt S`,
   GEN_TAC THEN INDUCT_TAC THEN ASM_SIMP_TAC[st_proj; ST_SFST_PT; ST_SSND_PT]);;
+let ST_FIELD_PROJ = prove
+ (`!n S p. st_field S n p=st_proj S n p`,
+  INDUCT_TAC THEN ASM_REWRITE_TAC[st_field;st_proj]);;
 
 let SET_THEORY_EXISTS_IFF_CORE = prove
  (`(?S. SetTheory S) <=> (?C:V set_core. SetTheoryCore C)`,
@@ -720,6 +724,7 @@ let checker_foundation_theorems = [
   "ST_SFST_PT", ST_SFST_PT;
   "ST_SSND_PT", ST_SSND_PT;
   "ST_PROJ_PT", ST_PROJ_PT;
+  "ST_FIELD_PROJ", ST_FIELD_PROJ;
   "SET_THEORY_EXISTS_IFF_CORE", SET_THEORY_EXISTS_IFF_CORE;
   "ST_PT_INHABITED", ST_PT_INHABITED;
   "ST_TYPEU_NOT_TRANSITIVE", ST_TYPEU_NOT_TRANSITIVE

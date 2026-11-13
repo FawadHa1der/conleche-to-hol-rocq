@@ -1,0 +1,70 @@
+{
+  "recorded_utc": "2026-11-13T23:13:41.319369+00:00",
+  "command": "HOL_KEEP_BUILD=1 HOLLIGHT_DIR=/usr/share/hol-light ./hol-light/verify.sh",
+  "exit_code": 0,
+  "log": "logs/source-fieldfix19-hol.log",
+  "affected_theorems": [
+    "SOURCE_LAMV_NONPOINT_GRAPH",
+    "SOURCE_LAMV_SLOT_DOMAIN",
+    "SOURCE_LAMV_SLOTS_CONS",
+    "SOURCE_HOLE_SLOTS_FIT",
+    "SOURCE_HOLE_SLOTS_APP",
+    "SOURCE_HOLE_PREFIX_SLOTS",
+    "SOURCE_RECORDED_CTOR_SLOTS",
+    "SOURCE_NAMED_CTOR_PREFIX_SLOTS",
+    "SOURCE_NAMED_CTOR_SLOTS_RUN",
+    "SOURCE_CARRIER_FIBRE",
+    "SOURCE_CARRIER_MEMBERS",
+    "SOURCE_RECORDED_CARRIER_MEMBERS",
+    "SOURCE_ACCEPTED_NONRECURSIVE_CARRIER_MEMBERS",
+    "SOURCE_FIELD_EXACT",
+    "SOURCE_FIELD_TAG",
+    "SOURCE_FIELD_FIRST",
+    "SOURCE_FIELD_SECOND",
+    "SOURCE_FIELD_FIRST_NOT_TAG",
+    "SOURCE_FIELD_ALL_POINT",
+    "SOURCE_FRAME_PROJ",
+    "SOURCE_READ_PROJ",
+    "SOURCE_CTX_PROJ",
+    "SOURCE_LEAVES_GR_PROJ",
+    "SOURCE_LEAVES_SUB_PROJ",
+    "SOURCE_FIELD_POINT",
+    "SOURCE_FIELD_NONPOINT",
+    "SOURCE_RED_PROJECTION",
+    "SOURCE_DEFEQ_PROJECTION"
+  ],
+  "new_theorem_count": 19,
+  "kernel_log_sha256": "294437e98b46649ee8e6600e14cd494b0635cf145ac40da25e5b3495cc8e6f7a",
+  "source_sha256": {
+    "hol-light/source_lam_slots.ml": "44983e8bd36130d7ee22e113a5dd8b8bdac649b365641a21982c84e5044a2191",
+    "hol-light/source_hole_slots.ml": "1b503d2daff407105f1f4012806e621f10995bbaf4169f6222e1550229686642",
+    "hol-light/source_ctor_slots.ml": "dd158fa5a6edcfe4c824f071dbf5ae7c7fb00224aba2b725b882b4194732c8e0",
+    "hol-light/source_carrier_members.ml": "c25c253b5496202999ae0bdaf6efa44c76ff38c76de6080b061f93daeae94ba8",
+    "hol-light/source_recorded_carrier_members.ml": "7571ade0becbde62cc439e07c9e3857cce0dcea522e11cfaee7c13cf381ad136",
+    "hol-light/source_accepted_carrier_members.ml": "54a31454a22097bada69f1af749aba35a2cfae4bf7adfb645ec57f37e50d8557",
+    "hol-light/source_field_regressions.ml": "97015e6df55be50b5363e6f57e8ae58c2069525254c3e5a3c1c7a8a23e02755f",
+    "hol-light/checker_foundation.ml": "5d43dc97c507106e128b23c374ce467bd7f7ca32519e8431a3ecccf88aae496c",
+    "hol-light/source_projection.ml": "868ac21cfdd337da674f2e49a3a0c76fea5401389025381f092adc151e3e4b6a",
+    "hol-light/verify.sh": "c1a420ac6b4a17152d3f5546925c0f05314d323d217484dd7f75c089cb487df9",
+    "verification/emit_hol_prelude.py": "64bfea43be7fc26b3e514d38a05703eeb28506e3f9b4c459e3e5931856a5bef3"
+  },
+  "retained_build": "/tmp/verify-con-leche.miPX0f",
+  "snapshot_note": "Root independently verified seven new modules and two changed prior sources and runner/generator snapshots, all 768 prior copied files against the retained full replay, and all prior source hashes against current bytes. 5 auxiliary runners are not copied and remain unchanged.",
+  "scope": "Corrected the HOL primitive st_field to the pinned source recursion, so EProj field(SUC i) skips the constructor tag and selects the actual payload field. ST_FIELD_PROJ is proved from the exact definitions, and six regressions cover tag, first/second payload, tag inequality and proof point. All 74 checker-foundation registry theorems and the full affected dependency closure replay under the changed definition. Nineteen new scalar/graph-slot/carrier-membership lemmas and nine existing source projection lemmas pass. Accepted nonrecursive carrier inversion and exact constructor slot evidence are proved; full eta and recursive installation remain open. The six unchanged standalone prelude inputs were hash-checked against their previous replay, but their fresh replay against the changed foundation is currently running and is not claimed completed by this checkpoint. Full parser, threaded/CLI and whole machine fidelity remain open.",
+  "changed_sources": {
+    "hol-light/checker_foundation.ml": {
+      "before": "c0cfb698dc1013cede9436c7c0952bb537fbf3e0408b31b572d2740deb36e760",
+      "after": "5d43dc97c507106e128b23c374ce467bd7f7ca32519e8431a3ecccf88aae496c"
+    },
+    "hol-light/source_projection.ml": {
+      "before": "8a11b41f3a9b111c0b0bb42fa7fc6b92387a248daabedca47f1eb3fd71b2bf60",
+      "after": "868ac21cfdd337da674f2e49a3a0c76fea5401389025381f092adc151e3e4b6a"
+    }
+  },
+  "rechecked_source_projection_theorems": 9,
+  "checker_foundation_closed_theorems": 74,
+  "separate_prelude_replay": {
+    "status": "pending",
+    "retained_build": "/tmp/verify-pinned-prelude.CwHX7L"
+  }
+}

@@ -25,7 +25,7 @@ let SOURCE_LEAVES_SUB_PROJ = prove
   REWRITE_TAC[SOURCE_LEAVES_SUB; SOURCE_FVARLEAVES]);;
 let SOURCE_FIELD_POINT = prove
  (`!S i. SetTheory S ==> st_field S (SUC i) (st_pt S) = st_pt S`,
-  SIMP_TAC[st_field; ST_PROJ_PT]);;
+  SIMP_TAC[ST_FIELD_PROJ; ST_PROJ_PT]);;
 let SOURCE_FIELD_NONPOINT = prove
  (`!S i v. SetTheory S /\ ~(st_field S (SUC i) v = st_pt S) ==> ~(v = st_pt S)`,
   MESON_TAC[SOURCE_FIELD_POINT]);;
