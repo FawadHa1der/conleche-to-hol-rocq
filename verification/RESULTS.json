@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-13T21:34:01.795556+00:00",
+  "recorded_utc": "2026-11-13T21:55:19.679770+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -3070,6 +3070,20 @@
       "log": "logs/checker-front-grow-target-kernel.log",
       "manifest": "x64/checker-front-grow-checkpoint.json",
       "scope": "Target-only audit with exact audited dependency reuse. Both actual nsp_put and lsp_put growth blocks computationally match the complete proven memo-growth template. Successful execution of each actual block implements the finite growth memory/count model and the incoming free-slot probe, preserving input keys/value and exposing exact new region coordinates. Checked reads/writes, zero/capacity guards, duplicate rejection and exhaustion checks remain actual source operations. Logical map preservation across growth, semantic arena handles and whole parser/checker acceptance remain open."
+    },
+    "x64_front_growth_relation": {
+      "command": "Independent generic1752 full recursive audit and literal checker2168 target audit with exact audited dependencies",
+      "exit_code": 0,
+      "log": "logs/x64-1752-front-growth-relation-kernel.log",
+      "manifest": "x64/front-growth-relation-checkpoint.json",
+      "scope": "Full recursive generic audit. Complete successful actual sparse memo growth preserves the original logical ID table and installs exact new region coordinates. The proof uses checked no-wrap bounds, four-word record separation, header-independent reinsertion with collision-chain and uniqueness preservation, a computable old-slot prefix map, and the full recursive rehash invariant. Header installation restores every MemoRelation condition, and the actual source block yields a genuine free-slot probe in that installed region. Full frontend put contracts still carry their prior NoGrow premise pending composition; semantic arena handles and complete parser/checker acceptance remain open."
+    },
+    "x64_literal_front_growth_relation": {
+      "command": "Independent generic1752 full recursive audit and literal checker2168 target audit with exact audited dependencies",
+      "exit_code": 0,
+      "log": "logs/checker-front-growth-relation-target-kernel.log",
+      "manifest": "x64/checker-front-growth-relation-checkpoint.json",
+      "scope": "Target-only audit with exact audited dependency reuse. Both actual nsp_put and lsp_put growth blocks preserve the entire original logical sparse table and return a real free-slot probe in the newly installed doubled region. Their exact source AST identities are reused from the audited concrete growth checkpoint. The invariant is constructed from finite prefix membership and checked physical record/header observations without additional axioms. Complete frontend insertion contracts still retain their earlier NoGrow premise pending composition; semantic handle decoding and whole parser/checker acceptance remain open."
     }
   },
   "latest_source_sha256": {
@@ -3392,7 +3406,7 @@
     "rocq/AguaLFrameLocals.v": "a0881f34f29803f992322d70caa45104ea2f91e4497688ea548cae1fe201999e",
     "rocq/AguaLStackCheckOwnership.v": "89d1610d882947d214c2e6fc02471fe9c7bff7878a6ba25da463466d4323ba8c",
     "rocq/AguaLTests.v": "4bfd0efdeed6459705c34aaa2e0d84315b35ec14788ed4132913927538a37489",
-    "verification/x64/verify_components.sh": "2cf31ff123711a016b7249e0e805f807b74f7573e61bc9c08e436a63253826b1",
+    "verification/x64/verify_components.sh": "77d1aa6fad09d6dbfcd2180a900095b61bdeb1ac7b4ebd6f427e089ec8e364c3",
     "rocq/X64CallHoare.v": "abcb8df9371ab1737666fe6a5fb25e745117fd89fd71c1fd3401cb47379ed70e",
     "rocq/X64WhileHoare.v": "52a8f4369d8f8edbed822257c1d9dcf8f92626dec9793cb4a39d5f0d8e13bc2b",
     "rocq/AguaLWhileCommand.v": "b140c60397634ec4b26c32e16ca6fb303cb435ec9f4a41082ec74b0f62a46b39",
@@ -7775,7 +7789,33 @@
     "verification/x64/front-grow-checkpoint.json": "60559464f0d979dda8aaca35c3afc0915acbed86fb4820c9918d513708f2c82d",
     "verification/x64/checker-front-nat-checkpoint.json": "986837f1d47ac3e46638eb8c31dfb7f7df2f57e34763e16837b7f9927fc8f027",
     "verification/x64/verify_checker_front_grow.py": "94d45dd214698ddd88d568a9f179c2185cfceeb5d1f522839454c1762051b1d0",
-    "verification/x64/front_grow_checker.py": "1a9e73bd0575fe52ae9a88e56fc33cb157e113f0789afdb29fe27b6c7d84fbfe"
+    "verification/x64/front_grow_checker.py": "1a9e73bd0575fe52ae9a88e56fc33cb157e113f0789afdb29fe27b6c7d84fbfe",
+    "rocq/AguaLArenaMemoGrowBounds.v": "60eef50adac567b289568c9f6b1f897c718a129aff69eda127e2f60777c2e796",
+    "rocq/AguaLArenaMemoMoveObserve.v": "71b141b08b12c73a8288e170e67f98fac4bc08f18d7681929d95cecfadc7780f",
+    "rocq/AguaLArenaMemoRange.v": "f713ea6b4411858f53e0570bb7164a16c34a68a6c6994d177957a33313049af9",
+    "rocq/AguaLArenaMemoMoveObservations.v": "efceac0622e01b886e699dbf0883fb3744064f7fca67e7d3b10f9aeb98a2eb45",
+    "rocq/AguaLArenaMemoSlotMissing.v": "12261a4c234721906144db68bf37c28286693c8aad4743c653b16f9782b85e18",
+    "rocq/AguaLArenaMemoSlotFree.v": "b2586f1ce59fc9754d3ce1a7ee3fcacf27ad5db2cc4dbeea7763241be5c6d486",
+    "rocq/AguaLFrontSparseReinsert.v": "82ebdcf639a8444b4e0812a70844cc2659efd0b2f9a968ad80b7e977bc547c53",
+    "rocq/AguaLFrontMemoPrefix.v": "1bfddb2e382d069f835c66ca76e6f8abbe723d260c4f0ec9ce340b5afcec4e27",
+    "rocq/AguaLFrontMemoPrefixSteps.v": "bc7b12b2c0db189e8105ea4305e31cfb313b4482eb021cc245ca1bd9ddeee9c8",
+    "rocq/AguaLArenaMemoAtPointwise.v": "3002c093033d09e7f961f9d21cb1f706f18e4b4813ed2015486ba3a8c467ce9c",
+    "rocq/AguaLArenaMemoMoveFrame.v": "b1a130b1cdfb565200ec4173a77ece484dfd98472aad79a34e0c7139fa9be4e1",
+    "rocq/AguaLFrontMemoRehashInvariant.v": "9c02938cb40fc556f700e31cc5e5dfea93c74ff10379fa007eb407fb547938af",
+    "rocq/AguaLFrontMemoRehashFacts.v": "8f1ccbc9809098d9ea00e81dce1510a6281ad487d98b1fde3317991845cdd187",
+    "rocq/AguaLFrontMemoRehashMove.v": "a06ba64e8c07447b33400ca9cde73fae44b0cf02627bab299fa0174cabf8a036",
+    "rocq/AguaLFrontMemoRehashPreserve.v": "5a9f06a530fcacda53d4e706b55034a4fc972f10c01eca56184f933e85f8aa8e",
+    "rocq/AguaLFrontMemoRehashed.v": "eb6f0068fef38a631c41c41a2c9ab70970a957fc8c4a38ce687c27fb48fa5529",
+    "rocq/AguaLArenaMemoGrowMemoryFacts.v": "d40f2d4fb099a0a5ddf1bcf327a868f4f24cfadd6ea28a544889ac959abc1c20",
+    "rocq/AguaLArenaMemoGrowLayout.v": "c480395198c9628cdc008580c0526006db746f0f999493875decd51c12bc57a5",
+    "rocq/AguaLFrontMemoAtFrame.v": "ecbdac6c89045b71d9d205e442e7a064d9044b650ccc3da46cb113e187d752c4",
+    "rocq/AguaLFrontMemoGrowInstall.v": "0ea2b4c8c8ff49bd6b1194529214ffb1f1a8ef69ff711ad10198e7f0d47d950b",
+    "rocq/AguaLFrontMemoGrowth.v": "1d41dcb51c5ebeb28665f30bd692cd0a27d3662de184556dc377eb3e2621a5b4",
+    "rocq/AguaLFrontMemoGrowthExecution.v": "4a4668dd7ea32f1aa124a0ddeea0fa5d6fa2b23b1c851a359639b476b57a5519",
+    "verification/x64/front-growth-relation-checkpoint.json": "8d32a475c93227fa606227fa08d6583105a053e86e9bc28b261ac38ef293df9c",
+    "verification/x64/checker-front-grow-checkpoint.json": "3e9ecdfd9060f204250b760132e19343449737b07b4e10c790e43b9e827d6d03",
+    "verification/x64/verify_checker_front_growth_relation.py": "1034b1564e4d559ac98f9b8e64f2fc160ee34b64ca24f482c1fe4db5f39e9621",
+    "verification/x64/front_growth_relation_checker.py": "e93e15d80d763b7adfeff375e62ee1a566b2d9fb548fade8659ad0f67fe63e3d"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
