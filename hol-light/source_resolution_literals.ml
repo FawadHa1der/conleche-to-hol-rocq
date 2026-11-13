@@ -1,0 +1,90 @@
+(* Exact literal expansion and projection-major preparation preserve raw
+   name support in the chosen support environment. *)
+open Con_leche;;
+open Source_resolution_inference;;
+let SOURCE_OPT_GUARD_RESOLVED = prove
+ (`!env n p. source_optGuard p(Env_find env n) ==> source_resolved env n`,
+  REWRITE_TAC[SOURCE_OPT_GUARD_SPEC;SOURCE_RESOLVED] THEN MESON_TAC[distinctness "option"]);;
+let SOURCE_NAT_GUARD_RESOLVES = prove
+ (`!env n. source_natLitSupported env ==> source_constsResolve env(ELit(LitNat n))`,
+  REWRITE_TAC[SOURCE_NAT_SUPPORTED;SOURCE_CONSTS_RESOLVE;SOURCE_LITERAL_NAMES;ALL] THEN
+  MESON_TAC[SOURCE_OPT_GUARD_RESOLVED]);;
+let SOURCE_STRING_GUARD_RESOLVES = prove
+ (`!env cs. source_strLitSupported env ==> source_constsResolve env(ELit(LitStr cs))`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_STR_SUPPORTED] THEN STRIP_TAC THEN
+  SUBGOAL_THEN `source_constsResolve env(ELit(LitNat 0))` MP_TAC THENL
+   [ASM_MESON_TAC[SOURCE_NAT_GUARD_RESOLVES];
+    REWRITE_TAC[SOURCE_CONSTS_RESOLVE;SOURCE_LITERAL_NAMES;ALL] THEN
+    ASM_MESON_TAC[SOURCE_OPT_GUARD_RESOLVED]]);;
+let SOURCE_NAT_CONSTRUCTOR_RESOLVES = prove
+ (`!n support. source_constsResolve support(ELit(LitNat n)) ==>
+   source_constsResolve support(natLitToConstructor n)`,
+  INDUCT_TAC THEN REWRITE_TAC[natLitToConstructor;SOURCE_CONSTS_RESOLVE;SOURCE_LITERAL_NAMES;ALL] THEN
+  REPEAT GEN_TAC THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[SOURCE_CONSTS_RESOLVE;SOURCE_LITERAL_NAMES;ALL]);;
+let SOURCE_CHARS_CONSTRUCTOR_RESOLVES = prove
+ (`!cs support. source_constsResolve support(ELit(LitStr cs)) ==>
+   source_constsResolve support(charListToConstructor cs)`,
+  LIST_INDUCT_TAC THEN REWRITE_TAC[SOURCE_CONSTS_RESOLVE;SOURCE_LITERAL_NAMES;ALL;charListToConstructor] THEN
+  REPEAT GEN_TAC THEN STRIP_TAC THEN ASM_REWRITE_TAC[SOURCE_CONSTS_RESOLVE;SOURCE_LITERAL_NAMES;ALL] THEN
+  FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[SOURCE_CONSTS_RESOLVE;SOURCE_LITERAL_NAMES;ALL]);;
+let SOURCE_STRING_CONSTRUCTOR_RESOLVES = prove
+ (`!cs support. source_constsResolve support(ELit(LitStr cs)) ==>
+   source_constsResolve support(strLitToConstructor cs)`,
+  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[strLitToConstructor;SOURCE_CONSTS_RESOLVE] THEN
+  CONJ_TAC THENL
+   [UNDISCH_TAC `source_constsResolve support(ELit(LitStr cs))` THEN
+    REWRITE_TAC[SOURCE_CONSTS_RESOLVE;SOURCE_LITERAL_NAMES;ALL] THEN MESON_TAC[];
+    MATCH_MP_TAC SOURCE_CHARS_CONSTRUCTOR_RESOLVES THEN ASM_REWRITE_TAC[]]);;
+let SOURCE_MAJOR_LITERAL_RESULT = prove
+ (`!lit support env r d. source_resolutionCalls support env r /\ source_constsResolve support(ELit lit) ==>
+   source_resolutionResult support(source_majorLiteral r env d lit)`,
+  MATCH_MP_TAC literal_INDUCT THEN CONJ_TAC THENL [X_GEN_TAC `n:num`;X_GEN_TAC `cs:num list`] THEN
+  REPEAT GEN_TAC THEN STRIP_TAC THEN REWRITE_TAC[SOURCE_MAJOR_LITERAL;SOURCE_LIT_TO_CTOR_IF_NAT] THENL
+   [COND_CASES_TAC THEN ASM_REWRITE_TAC[SOURCE_RESOLUTION_RESULT_CASES] THEN ASM_MESON_TAC[SOURCE_NAT_CONSTRUCTOR_RESOLVES];
+    COND_CASES_TAC THEN ASM_REWRITE_TAC[SOURCE_RESOLUTION_RESULT_CASES] THEN
+    SUBGOAL_THEN `source_constsResolve support(strLitToConstructor cs)` ASSUME_TAC THENL
+     [ASM_MESON_TAC[SOURCE_STRING_CONSTRUCTOR_RESOLVES];
+      REWRITE_TAC[SOURCE_RESOLUTION_RESULT] THEN ASM_MESON_TAC[SOURCE_RESOLUTION_CALLS]]]);;
+let SOURCE_MAJOR_LITERAL_RESOLVES = prove
+ (`!support env r d e v. source_resolutionCalls support env r /\ source_constsResolve support e /\
+   source_litMajorToCtor r env d e=INR v ==> source_constsResolve support v`,
+  REPEAT GEN_TAC THEN STRUCT_CASES_TAC(ISPEC `e:kexpr`(cases "kexpr")) THEN
+  REWRITE_TAC[SOURCE_LIT_MAJOR_TO_CTOR;injectivity "sum"] THEN
+  MESON_TAC[SOURCE_MAJOR_LITERAL_RESULT;SOURCE_RESOLUTION_RESULT]);;
+let SOURCE_PROJECTION_LITERAL_RESULT = prove
+ (`!lit support env r d. source_resolutionCalls support env r /\ source_constsResolve support(ELit lit) ==>
+   source_resolutionResult support(source_projLitToCtor r env d(ELit lit))`,
+  MATCH_MP_TAC literal_INDUCT THEN CONJ_TAC THENL [X_GEN_TAC `n:num`;X_GEN_TAC `cs:num list`] THEN
+  REPEAT GEN_TAC THEN STRIP_TAC THEN REWRITE_TAC[SOURCE_PROJ_LIT_TO_CTOR] THENL
+   [ASM_REWRITE_TAC[SOURCE_RESOLUTION_RESULT_CASES];
+    COND_CASES_TAC THEN ASM_REWRITE_TAC[SOURCE_RESOLUTION_RESULT_CASES] THEN
+    SUBGOAL_THEN `source_constsResolve support(strLitToConstructor cs)` ASSUME_TAC THENL
+     [ASM_MESON_TAC[SOURCE_STRING_CONSTRUCTOR_RESOLVES];
+      REWRITE_TAC[SOURCE_RESOLUTION_RESULT] THEN ASM_MESON_TAC[SOURCE_RESOLUTION_CALLS]]]);;
+let SOURCE_PROJECTION_LITERAL_RESOLVES = prove
+ (`!support env r d e v. source_resolutionCalls support env r /\ source_constsResolve support e /\
+   source_projLitToCtor r env d e=INR v ==> source_constsResolve support v`,
+  REPEAT GEN_TAC THEN STRUCT_CASES_TAC(ISPEC `e:kexpr`(cases "kexpr")) THENL
+   [REWRITE_TAC[SOURCE_PROJ_LIT_TO_CTOR;injectivity "sum"] THEN MESON_TAC[];
+    REWRITE_TAC[SOURCE_PROJ_LIT_TO_CTOR;injectivity "sum"] THEN MESON_TAC[];
+    REWRITE_TAC[SOURCE_PROJ_LIT_TO_CTOR;injectivity "sum"] THEN MESON_TAC[];
+    REWRITE_TAC[SOURCE_PROJ_LIT_TO_CTOR;injectivity "sum"] THEN MESON_TAC[];
+    REWRITE_TAC[SOURCE_PROJ_LIT_TO_CTOR;injectivity "sum"] THEN MESON_TAC[];
+    REWRITE_TAC[SOURCE_PROJ_LIT_TO_CTOR;injectivity "sum"] THEN MESON_TAC[];
+    REWRITE_TAC[SOURCE_PROJ_LIT_TO_CTOR;injectivity "sum"] THEN MESON_TAC[];
+    REWRITE_TAC[SOURCE_PROJ_LIT_TO_CTOR;injectivity "sum"] THEN MESON_TAC[];
+    MESON_TAC[SOURCE_PROJECTION_LITERAL_RESULT;SOURCE_RESOLUTION_RESULT];
+    REWRITE_TAC[SOURCE_PROJ_LIT_TO_CTOR;injectivity "sum"] THEN MESON_TAC[]]);;
+let source_resolution_literals_theorems=[
+ "SOURCE_OPT_GUARD_RESOLVED",SOURCE_OPT_GUARD_RESOLVED;
+ "SOURCE_NAT_GUARD_RESOLVES",SOURCE_NAT_GUARD_RESOLVES;
+ "SOURCE_STRING_GUARD_RESOLVES",SOURCE_STRING_GUARD_RESOLVES;
+ "SOURCE_NAT_CONSTRUCTOR_RESOLVES",SOURCE_NAT_CONSTRUCTOR_RESOLVES;
+ "SOURCE_CHARS_CONSTRUCTOR_RESOLVES",SOURCE_CHARS_CONSTRUCTOR_RESOLVES;
+ "SOURCE_STRING_CONSTRUCTOR_RESOLVES",SOURCE_STRING_CONSTRUCTOR_RESOLVES;
+ "SOURCE_MAJOR_LITERAL_RESULT",SOURCE_MAJOR_LITERAL_RESULT;
+ "SOURCE_MAJOR_LITERAL_RESOLVES",SOURCE_MAJOR_LITERAL_RESOLVES;
+ "SOURCE_PROJECTION_LITERAL_RESULT",SOURCE_PROJECTION_LITERAL_RESULT;
+ "SOURCE_PROJECTION_LITERAL_RESOLVES",SOURCE_PROJECTION_LITERAL_RESOLVES];;
+let ()=List.iter(fun(name,th)->if hyp th<>[] then failwith("Open hypotheses in "^name);
+ Printf.printf "[SOURCE RESOLUTION LITERALS VERIFIED] %s\n%!" name)source_resolution_literals_theorems;;

@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-13T17:16:02.520131+00:00",
+  "recorded_utc": "2026-11-13T17:22:49.133387+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -2552,6 +2552,13 @@
       "log": "logs/checker-string-read-target-kernel.log",
       "manifest": "x64/checker-string-read-checkpoint.json",
       "scope": "Target-only independent audit with exact audited dependency reuse. Literal limbs_eq, lit_hash and nstr_match definitions and lookups are computed from the pinned staged program. Complete successful source executions preserve all caller state and memory; equality agrees exactly with physical raw namePoolBytes components, the hash is the finite FNV fold over actual tagged words, and string record matching composes the concrete equality function. No input slice bound is assumed: successful source guards derive it. String interning, global arena mutation closure, parser and whole staged checker acceptance remain open."
+    },
+    "hol_source_reducer_support": {
+      "command": "HOL_KEEP_BUILD=1 HOLLIGHT_DIR=/usr/share/hol-light ./hol-light/verify.sh",
+      "exit_code": 0,
+      "log": "logs/source-reducer45-hol.log",
+      "manifest": "logs/hol-source-reducer-support-checkpoint.json",
+      "scope": "Forty-five HOL lemmas derive prior-name support through literal expansion, guarded native reduction, major preparation, iota, projection, beta/let application, outer normalization and the actual finite fuel knot. Both inference grades and both normalization slots are connected to the actual source_core implementation under explicit syntactic stored type, projection, value, rule, installed-head and native metadata invariants. Normalized carrier definitions and their proved equivalence remain unchanged. Accepted stored-metadata and crest-support invariants, full constructor/recursor preservation, semantic pinned-prelude acceptance and whole cached/x64 acceptance remain open."
     }
   },
   "latest_source_sha256": {
@@ -2559,7 +2566,7 @@
     "rocq/verify.sh": "118f7ba25383fb681b273b9e6ee3e0f081ae2018448204183ea4ad1fafa35f10",
     "rocq/_CoqProject": "6d86f7ab5a5b25a823dbd416080784c4fd055c1eaa21fab65fedc74585864025",
     "hol-light/build_foundation.sh": "e5243ecd343c6bfec2736918a9c5a7112302cc3e21e96c2b4a2dd22ef595acdd",
-    "hol-light/verify.sh": "cbe9305264717c2d44203b7cc2c63d38ad677a5c9494798946dc88ff1bb413d7",
+    "hol-light/verify.sh": "4640bd6aab8557983686a9c7b6c7e66c84cdcb6588784da85d218e72adbc4c90",
     "hol-light/core_audit.ml": "ff48110179e5731ae4a56aaac6aca230e27392e08b39463342a40e8dca1ea925",
     "hol-light/checker_foundation.ml": "c0cfb698dc1013cede9436c7c0952bb537fbf3e0408b31b572d2740deb36e760",
     "hol-light/con_leche.ml": "0b1b8fc02d3390aa91ff1d849a2b2632bd7f8a66ed93ed8d503ee136e882f272",
@@ -6533,7 +6540,15 @@
     "verification/x64/string-read-checkpoint.json": "c3aca1ddc136090fa4abe7b74e31ec79d0575b2d337978ae4f78739ada534703",
     "verification/x64/checker-number-intern-checkpoint.json": "2bbee787c5c4dff5bf77cb3796b1fc105d6fb0e3d6c125165566419b21eb00c8",
     "verification/x64/verify_checker_string_read.py": "e1785d6d8ab8a1889da3f5abb6578aa50da71a6bfedb9d33552401a1d5c0cbaf",
-    "verification/x64/string_read_checker.py": "f8004925227cd22d73805dc2474b5f2637c7a7b6a81981c2376571f9e2bc361e"
+    "verification/x64/string_read_checker.py": "f8004925227cd22d73805dc2474b5f2637c7a7b6a81981c2376571f9e2bc361e",
+    "hol-light/source_resolution_literals.ml": "310de51d53bafc804dab04af2e4ee8fb86558111878cc908ba31ab0a493355a0",
+    "hol-light/source_resolution_native.ml": "374a9fc805ee7e8a255a413267983a6a7d9b0adcc9c2ce7d05ade6315184c925",
+    "hol-light/source_resolution_major.ml": "023bba8300fd5718a6bf59c7a9a8c7f391b5101a206510895f19dbd6397d96ed",
+    "hol-light/source_resolution_iota.ml": "711402fa2f793a16a3efd27fc97875293b3b870d4429835a64f30d1f86cff9a0",
+    "hol-light/source_resolution_projection.ml": "7dc44f187bbcf9ecfe33fa14afe424fb0cbb8ed3d6ed2dc34e6c552d408ff7d8",
+    "hol-light/source_resolution_core.ml": "5c1c0a531e424a2748a632941ae22525eeb90abef613a70a5d263c07cdf5efe4",
+    "hol-light/source_resolution_normal.ml": "03d4f8cc9cf63635aa5e38a8cb1fd89ca14ab85c5a245a374b91e8a5630c23d5",
+    "hol-light/source_resolution_knot.ml": "51df8da84598ced1bc422a5d841fbf3bd6ec92854d6b5d72bf412a726edd2196"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -8481,7 +8496,7 @@
     "hol-light/con_leche.ml": "b9cd76866cb87125cc2963cae26b5365e8829ddc354e8705e63b73fb490e6258",
     "hol-light/core_audit.ml": "25069ad87dfd4602766ef56c6c6650bf6b86fdaffa83d688462678909faf47fc",
     "hol-light/tests.ml": "49ecc89b0604488412c839afb91197baeeb16593c3ee9ea312efc5e266848ee6",
-    "hol-light/verify.sh": "cbe9305264717c2d44203b7cc2c63d38ad677a5c9494798946dc88ff1bb413d7",
+    "hol-light/verify.sh": "4640bd6aab8557983686a9c7b6c7e66c84cdcb6588784da85d218e72adbc4c90",
     "hol-light/verify_full_frontend.sh": "7417d3f55807719892f921372ff3dfcfe3a2360dccada25b3d4310a87cb29e29",
     "hol-light/zero_install.ml": "e48d4dfc575e7cefcc7f251159dfefc44dda236968fa7333767970c307ad136b",
     "hol-light/set_model_eq.ml": "844bcb26235b4a8d196ac4e8cabf0c8b1028de0ef4f712f7ccdb8b48276d9733",
@@ -9114,6 +9129,14 @@
     "hol-light/source_resolution_reading.ml": "57ee6bc135da7833fdf55f747e5c17bd026eda068b50a9139e9bc9a2225a9082",
     "hol-light/source_resolution_fields.ml": "7c46de4b34c86196257b9d9cf8578019b7bd4e94c7e807f9fb5f7c69ffcc28f3",
     "hol-light/source_resolution_infer_atoms.ml": "7e501dcdffdb3bc5a9ce22133c12e6e30990ba50b17d86fffc37abbc01f05d15",
-    "hol-light/source_resolution_inference.ml": "409a7c917e8cacb9e6931cb08d3bf6fad921615ada2dfd304dfdc7aca1a2d47a"
+    "hol-light/source_resolution_inference.ml": "409a7c917e8cacb9e6931cb08d3bf6fad921615ada2dfd304dfdc7aca1a2d47a",
+    "hol-light/source_resolution_literals.ml": "310de51d53bafc804dab04af2e4ee8fb86558111878cc908ba31ab0a493355a0",
+    "hol-light/source_resolution_native.ml": "374a9fc805ee7e8a255a413267983a6a7d9b0adcc9c2ce7d05ade6315184c925",
+    "hol-light/source_resolution_major.ml": "023bba8300fd5718a6bf59c7a9a8c7f391b5101a206510895f19dbd6397d96ed",
+    "hol-light/source_resolution_iota.ml": "711402fa2f793a16a3efd27fc97875293b3b870d4429835a64f30d1f86cff9a0",
+    "hol-light/source_resolution_projection.ml": "7dc44f187bbcf9ecfe33fa14afe424fb0cbb8ed3d6ed2dc34e6c552d408ff7d8",
+    "hol-light/source_resolution_core.ml": "5c1c0a531e424a2748a632941ae22525eeb90abef613a70a5d263c07cdf5efe4",
+    "hol-light/source_resolution_normal.ml": "03d4f8cc9cf63635aa5e38a8cb1fd89ca14ab85c5a245a374b91e8a5630c23d5",
+    "hol-light/source_resolution_knot.ml": "51df8da84598ced1bc422a5d841fbf3bd6ec92854d6b5d72bf412a726edd2196"
   }
 }
