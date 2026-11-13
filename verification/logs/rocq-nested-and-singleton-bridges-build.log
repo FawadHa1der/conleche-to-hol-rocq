@@ -10566,3 +10566,108 @@ BUILD NestedPosReindex
 Closed under the global context
 Closed under the global context
 EXIT 0 seconds=0.26 peakKiB=171444
+BUILD NestedContextReindex
+File "./NestedContextReindex.v", line 78, characters 11-20:
+Error:
+In environment
+ctx : NestCtx
+find : Name -> option ConstantInfo
+inds : forall n : Name, indView (ctxFind ctx n) = indView (find n)
+containers :
+  forall n : Name,
+  Name_mem n (ctxNames ctx) = false ->
+  nestContainer ctx n = nestContainer next n
+group_containers :
+  forall n : Name,
+  Name_mem n (ctxNames ctx) = false ->
+  forall np : nat,
+  groupCtors ctx np (n :: nestFrameMates ctx n) =
+  groupCtors next np (n :: nestFrameMates ctx n)
+ops : CheckerOps
+env : Env
+prog : list NestHole
+dep, kb : nat
+e, w : Expr
+H : opWhnf ops env dep e = ret w
+H0 :
+  nestOcc (ctxNames ctx) (ctxNumParams ctx) (hiAt ctx (length prog)) w =
+  false
+Unable to unify "ctx" with "next".
+
+EXIT 1 seconds=0.32 peakKiB=178704
+BUILD NestedContextReindex
+Closed under the global context
+EXIT 0 seconds=0.36 peakKiB=182044
+BUILD NestedContextLookup
+Closed under the global context
+EXIT 0 seconds=0.26 peakKiB=173660
+BUILD NestedContextReindex
+Closed under the global context
+EXIT 0 seconds=0.36 peakKiB=180504
+BUILD NestedContextLookup
+Closed under the global context
+EXIT 0 seconds=0.26 peakKiB=173272
+BUILD NestedContextReindex
+Closed under the global context
+EXIT 0 seconds=0.37 peakKiB=181064
+BUILD NestedContextLookup
+Closed under the global context
+EXIT 0 seconds=0.27 peakKiB=172732
+BUILD SourceTypedModelExtension
+File "./SourceTypedModelExtension.v", line 24, characters 108-112:
+Error:  (in proof type_at): Attempt to save an incomplete proof
+(there are remaining open goals).
+
+EXIT 1 seconds=0.28 peakKiB=179400
+BUILD SourceTypedModelExtension
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=0.26 peakKiB=181028
+BUILD SourceVisitedFieldExtension
+Closed under the global context
+EXIT 0 seconds=0.68 peakKiB=357168
+BUILD NestedContextRecords
+File "./NestedContextRecords.v", line 57, characters 33-53:
+Error: The reference SourcePosTree.forest was not found in the current
+environment.
+
+EXIT 1 seconds=0.26 peakKiB=172740
+BUILD NestedContextRecords
+File "./NestedContextRecords.v", line 74, characters 32-33:
+Error: Syntax error: '.' expected after [command] (in [vernac_aux]).
+
+EXIT 1 seconds=0.26 peakKiB=172080
+BUILD NestedContextRecords
+Closed under the global context
+EXIT 0 seconds=0.26 peakKiB=171824
+BUILD NestedPosReindex
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=0.26 peakKiB=173272
+BUILD NestedContextReindex
+Closed under the global context
+EXIT 0 seconds=0.36 peakKiB=181916
+BUILD NestedContextLookup
+Closed under the global context
+EXIT 0 seconds=0.26 peakKiB=171168
+BUILD NestedContextRecords
+Closed under the global context
+EXIT 0 seconds=0.31 peakKiB=178968
+BUILD SourceTypedModelExtension
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=0.26 peakKiB=179836
+BUILD SourceVisitedFieldExtension
+Closed under the global context
+EXIT 0 seconds=0.72 peakKiB=354792
+BUILD SourceExternalContextGrowth
+File "./SourceExternalContextGrowth.v", line 24, characters 53-79:
+Error: The reference InductiveBlocks.BlockShape was not found in the current
+environment.
+
+EXIT 1 seconds=1.39 peakKiB=876504
+BUILD SourceExternalContextGrowth
+Closed under the global context
+EXIT 0 seconds=1.62 peakKiB=920504
+BUILD SourceConstructorContext
+EXIT -9 seconds=2.57 peakKiB=1599304

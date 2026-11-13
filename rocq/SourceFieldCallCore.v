@@ -36,6 +36,30 @@ Definition Result(prog:list NestHole)(i rp:nat)(fvs:list Expr)(fs:list V)(sigma:
     ErasedEq w(substFvars(hiAt ctx(length prog)+i)(rp+length fvs)(callSubst ctx prog fvs)a)->
     interp cv env phi(HoleMonotonicity.consList ys(HoleMonotonicity.consList(xs++fs)base))(readAt(rp+length fvs+length ys)w)=
     interp cv env phi(HoleMonotonicity.consList ys(HoleMonotonicity.consList(firstn i fs)sigma))(readAt(hiAt ctx(length prog)+i+length ys)a).
+Theorem retained:forall owner G prog sigma,
+  SourceNodeAdmissible.Val C M H cv env ctx own blocks ns phi base xs root owner G prog sigma->
+  forall i rp fvs fs nf ds leaf ws,
+  length xs=rp->ctxNumParams ctx<=rp->length fs=length fvs->i<=length fvs->
+  (forall j,j<length fvs->exists ty,nth_error fvs j=Some(EFVar(rp+j)ty))->
+  NestedFieldLeaf.Path ctx prog(hiAt ctx(length prog)+i)nf ds leaf->
+  Scoped(hiAt ctx(length prog)+i+length ds)leaf->length ds=length ws->
+  (forall j a w,nth_error ds j=Some a->nth_error ws j=Some w->
+    ErasedEq w(substFvars(hiAt ctx(length prog)+i)(rp+length fvs)(callSubst ctx prog fvs)a))->
+  TypeAt cv env phi(HoleMonotonicity.consList(firstn i fs)sigma)(hiAt ctx(length prog)+i)nf->
+  nth i fs(P.pt C M) ∈ˢ interp cv env phi(HoleMonotonicity.consList(firstn i fs)sigma)(readAt(hiAt ctx(length prog)+i)nf)->
+  Result prog i rp fvs fs sigma leaf ws.
+Proof.
+  intros owner G prog sigma accepted i rp fvs fs nf ds leaf ws prefix params count before vars path leaf_scope size tied typed element ys fitted.
+  apply(CallWalkSemantics.walked C M H cv env phi ctx prog(hiAt ctx(length prog)+i)(rp+length fvs)
+    nf ds leaf ws(callSubst ctx prog fvs)path leaf_scope ltac:(lia)).
+  - exact(SourceAdmittedCallImages.checked C M H cv env ctx own blocks ns phi base xs root frames owner G prog sigma accepted parameters rp fvs i params before vars).
+  - exact size.
+  - exact tied.
+  - exact(SourceAdmittedCallFrame.checked C M H cv env ctx own blocks ns phi base xs root owner G prog sigma accepted i rp fvs fs prefix params count before vars).
+  - exact typed.
+  - exact element.
+  - exact fitted.
+Qed.
 Theorem checked:forall owner G prog sigma,
   SourceNodeAdmissible.Val C M H cv env ctx own blocks ns phi base xs root owner G prog sigma->
   forall i rp fvs fs e kind nf kb trees ds leaf ws,

@@ -66,7 +66,7 @@ Proof.
   intros A B R xs;induction xs as[|x xs IH];intros[|y ys]size atIndex;try discriminate;[constructor|].
   constructor;[exact(atIndex 0 x y eq_refl eq_refl)|apply IH;[cbn[length]in size;lia|intros j a b;exact(atIndex(S j)a b)]].
 Qed.
-Theorem from_pre:forall ops env p tys ctx t,SourceNodeRuns.Runs ops env ctx t->forall major us P stack extra,
+Theorem from_pre_at:forall walkOps walkEnv ops env p tys ctx t,SourceNodeRuns.Runs walkOps walkEnv ctx t->forall major us P stack extra,
   majorMember major=None->In(majorInd major)(map fst(SourcePosTree.group t))->us=keyLevels(SourcePosTree.key t)->
   targetClassMatch ops env p tys(majorOpeners major)(majorLevels major)(majorArgs major)us P=ret true->
   stack=extra++SourcePosTree.ancestor t->length P=length(keyArgs(SourcePosTree.key t))->
@@ -74,17 +74,17 @@ Theorem from_pre:forall ops env p tys ctx t,SourceNodeRuns.Runs ops env ctx t->f
     nth_error(map(replaceFVars(nestHoleImg ctx stack))(keyArgs(SourcePosTree.key t)))j=Some b->ErasedEq a b)->
   SourceNodeMatch.Matches ops env p tys ctx major t.
 Proof.
-  intros ops env p tys ctx t run major us P stack extra outside member levels matched frames size tied.
+  intros walkOps walkEnv ops env p tys ctx t run major us P stack extra outside member levels matched frames size tied.
   split;[exact outside|split;[exact member|]].
   assert(equal:Forall2 ErasedEq P(map(SourceNodeReadback.readback ctx(SourcePosTree.occurrence t))(keyArgs(SourcePosTree.key t)))).
   { apply related;[rewrite length_map;exact size|intros j a b left right].
     rewrite nth_error_map in right;destruct(nth_error(keyArgs(SourcePosTree.key t))j)as[e|]eqn:item;try discriminate.
     inversion right;subst b;eapply erased_trans;[apply(tied j a(replaceFVars(nestHoleImg ctx stack)e)left);rewrite nth_error_map,item;reflexivity|].
-    rewrite frames,(readback ops env ctx t run extra e(nth_error_In _ _ item));reflexivity. }
+    rewrite frames,(readback walkOps walkEnv ctx t run extra e(nth_error_In _ _ item));reflexivity. }
   rewrite <-(ClassMatchErasure.checked ops env p tys(majorOpeners major)(majorLevels major)(majorArgs major)
     (keyLevels(SourcePosTree.key t))P _ equal),<-levels;exact matched.
 Qed.
-Theorem from_call:forall ops env p tys ctx t,SourceNodeRuns.Runs ops env ctx t->forall major us P args prog extra b D fvs,
+Theorem from_call_at:forall walkOps walkEnv ops env p tys ctx t,SourceNodeRuns.Runs walkOps walkEnv ctx t->forall major us P args prog extra b D fvs,
   majorMember major=None->In(majorInd major)(map fst(SourcePosTree.group t))->us=keyLevels(SourcePosTree.key t)->
   targetClassMatch ops env p tys(majorOpeners major)(majorLevels major)(majorArgs major)us P=ret true->
   prog=extra++SourcePosTree.ancestor t->hiAt ctx(length prog)<=b->
@@ -92,7 +92,7 @@ Theorem from_call:forall ops env p tys ctx t,SourceNodeRuns.Runs ops env ctx t->
   (forall j a e,nth_error P j=Some a->nth_error args j=Some e->ErasedEq a(substFvars b D(callSubst ctx prog fvs)e))->
   SourceNodeMatch.Matches ops env p tys ctx major t.
 Proof.
-  intros ops env p tys ctx t run major us P args prog extra b D fvs outside member levels matched stack depth size prefix tied.
+  intros walkOps walkEnv ops env p tys ctx t run major us P args prog extra b D fvs outside member levels matched stack depth size prefix tied.
   split;[exact outside|split;[exact member|]].
   assert(equal:Forall2 ErasedEq P(map(SourceNodeReadback.readback ctx(SourcePosTree.occurrence t))(keyArgs(SourcePosTree.key t)))).
   { apply related;[rewrite length_map;exact size|intros j a x left right].
@@ -101,10 +101,12 @@ Proof.
     assert(arg:nth_error args j=Some e).
     { pose proof(f_equal(fun xs=>nth_error xs j)prefix)as take;cbn beta in take;rewrite nth_error_firstn in take.
       assert((j<?length(keyArgs(SourcePosTree.key t)))=true)by(apply Nat.ltb_lt;exact small);rewrite H,item in take;exact take. }
-    eapply erased_trans;[exact(tied j a e left arg)|exact(call_readback ops env ctx t run extra prog b D fvs e stack depth(nth_error_In _ _ item))]. }
+    eapply erased_trans;[exact(tied j a e left arg)|exact(call_readback walkOps walkEnv ctx t run extra prog b D fvs e stack depth(nth_error_In _ _ item))]. }
   rewrite <-(ClassMatchErasure.checked ops env p tys(majorOpeners major)(majorLevels major)(majorArgs major)
     (keyLevels(SourcePosTree.key t))P _ equal),<-levels;exact matched.
 Qed.
+Definition from_pre (ops:CheckerOps)(env:Env):=from_pre_at ops env ops env.
+Definition from_call (ops:CheckerOps)(env:Env):=from_call_at ops env ops env.
 End SourceCallNodeMatch.
 Print Assumptions SourceCallNodeMatch.from_pre.
 Print Assumptions SourceCallNodeMatch.from_call.

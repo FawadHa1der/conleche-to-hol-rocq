@@ -1913,6 +1913,16 @@ coqc -R . ConLeche SourceClassSeedCoverage.v
 coqc -R . ConLeche SourceOutsideClassMetadata.v
 coqc -R . ConLeche NestedVisitedCrest.v
 coqc -R . ConLeche SourceVisitedConstructorFit.v
+coqc -R . ConLeche GeneratedCallExecution.v
+coqc -R . ConLeche SourceCheckedContainerMatch.v
+coqc -R . ConLeche SourceCheckedAncestorMatch.v
+coqc -R . ConLeche NestedPosReindex.v
+coqc -R . ConLeche NestedContextReindex.v
+coqc -R . ConLeche NestedContextLookup.v
+coqc -R . ConLeche NestedContextRecords.v
+coqc -R . ConLeche SourceTypedModelExtension.v
+coqc -R . ConLeche SourceVisitedFieldExtension.v
+coqc -R . ConLeche SourceGeneratedRetainedVisitReading.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -3772,6 +3782,16 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceClassSeedCoverage \
   ConLeche.SourceOutsideClassMetadata \
   ConLeche.NestedVisitedCrest \
-  ConLeche.SourceVisitedConstructorFit
+  ConLeche.SourceVisitedConstructorFit \
+  ConLeche.GeneratedCallExecution \
+  ConLeche.SourceCheckedContainerMatch \
+  ConLeche.SourceCheckedAncestorMatch \
+  ConLeche.NestedPosReindex \
+  ConLeche.NestedContextReindex \
+  ConLeche.NestedContextLookup \
+  ConLeche.NestedContextRecords \
+  ConLeche.SourceTypedModelExtension \
+  ConLeche.SourceVisitedFieldExtension \
+  ConLeche.SourceGeneratedRetainedVisitReading
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

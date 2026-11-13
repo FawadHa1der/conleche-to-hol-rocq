@@ -38,13 +38,13 @@ Proof.
   destruct(NestedCallPath.path_telescope _ _ _ _ _ _ path)as[-> fields].
   apply RestoredRecursivePath.restored_open;assumption.
 Qed.
-Theorem checked:forall ops env p tys mc tele major ctx prog nds cur fvs i nd e kind trees,
-  (forall dep e nf,SourceFrame.Frame dep e->opWhnf ops env dep e=ret nf->SourceFrame.Frame dep nf)->
+Theorem checked_at:forall walkOps walkEnv ops env p tys mc tele major ctx prog nds cur fvs i nd e kind trees,
+  (forall dep e nf,SourceFrame.Frame dep e->opWhnf walkOps walkEnv dep e=ret nf->SourceFrame.Frame dep nf)->
   InductiveBlocks.memberNames p=ctxNames ctx->
   ConstructorU4Slots.FieldsScoped(hiAt ctx(length prog))nds->Scoped(hiAt ctx(length prog)+length nds)cur->
   ClosedImages(nestHoleImg ctx prog)->length fvs=length nds->
   (forall x,In x fvs->exists n ty,x=EFVar n ty)->nth_error nds i=Some nd->
-  NestedPositivity.PosD ops env ctx(NestedPositivity.field prog(hiAt ctx(length prog)+i)0 e kind nd)trees->
+  NestedPositivity.PosD walkOps walkEnv ctx(NestedPositivity.field prog(hiAt ctx(length prog)+i)0 e kind nd)trees->
   SourceFrame.Frame(hiAt ctx(length prog)+i)e->forall fields field,
   targetPiDomsWith fvs(replaceFVars(nestHoleImg ctx prog)(closeTelescope nds(hiAt ctx(length prog))cur))=Some fields->
   nth_error fields i=Some field->targetK53 ops env p tys mc tele major field=ret true->forall g c D vs indices,
@@ -64,8 +64,8 @@ Theorem checked:forall ops env p tys mc tele major ctx prog nds cur fvs i nd e k
    indices=skipn(majorNumParams(nth c(genClasses g)defaultMajor))(getAppArgs restored) /\
    ErasedEq restored(substFvars(hiAt ctx(length prog)+i)D(callSubst ctx prog fvs)leaf)).
 Proof.
-  intros ops env p tys mc tele major ctx prog nds cur fvs i nd e kind trees normal names scopes scoped closed count vars selected deriv framed fields field restored chosen accepted g c D vs indices parts.
-  destruct(NestedCallPath.checked_path _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ normal names scopes scoped closed count vars selected deriv framed fields field restored chosen accepted)
+  intros walkOps walkEnv ops env p tys mc tele major ctx prog nds cur fvs i nd e kind trees normal names scopes scoped closed count vars selected deriv framed fields field restored chosen accepted g c D vs indices parts.
+  destruct(NestedCallPath.checked_path_at walkOps walkEnv _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ normal names scopes scoped closed count vars selected deriv framed fields field restored chosen accepted)
     as[ds[leaf[path[leafscope[kindLeaf[occurs lengthTele]]]]]].
   pose proof(restored_field _ _ _ _ _ _ _ _ _ scopes scoped closed count vars selected restored chosen)as fieldshape.
   assert(closedFields:ClosedImages(imagesAfter(nestHoleImg ctx prog)(hiAt ctx(length prog))(firstn i fvs))).
@@ -84,5 +84,6 @@ Proof.
     inversion right;subst w;eapply CallOpenedTelescope.selected;[exact before|exact(proj2(NestedCallPath.path_telescope _ _ _ _ _ _ path))|exact left|exact foundVar].
   - split;[reflexivity|apply CallOpenedTelescope.leaf;[exact before|exact(proj1 leafbound)]].
 Qed.
+Definition checked (ops:CheckerOps)(env:Env):=checked_at ops env ops env.
 End NestedCallOpening.
 Print Assumptions NestedCallOpening.checked.

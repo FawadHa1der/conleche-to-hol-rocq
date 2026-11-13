@@ -18,11 +18,11 @@ Local Abbreviation blocks:=(StoredContainerCoverage.blocks C M H cv presentation
 Hypothesis cover:StoredContainerCoverage.Cover env ctx blocks.
 Hypothesis syntax:forall datum,In datum blocks->StoredFormerSyntax.Holds env cv datum.
 Hypothesis readings:forall datum,In datum blocks->StoredConstructorReading.Holds C M H datum env.
-Theorem checked:forall ops p tys out c ns b phi,
+Theorem checked_at:forall (walkOps:CheckerOps)ops p tys out c ns b phi,
   let t:=SourceNodeOwners.SourceNodeOwners.entry ns b in
   let datum:=SourceNodeAdmissible.datum env own blocks ns b in
   let member:=SourceNodeAdmissible.component env own blocks ns b(majorInd(SourceTargetClasses.major out c))in
-  0<b->SourceNodeRuns.Runs ops env ctx t->
+  0<b->SourceNodeRuns.Runs walkOps env ctx t->
   SourceNodeMatch.Matches ops env p tys ctx(SourceTargetClasses.major out c)t->
   In datum blocks /\
   SourceCanonicalClasses.datum own blocks env out c=datum /\
@@ -33,11 +33,11 @@ Theorem checked:forall ops p tys out c ns b phi,
   exists decl caps,Env_find env(majorInd(SourceTargetClasses.major out c))=Some(CIInd decl caps) /\
     cv_lparams decl=SourceNodeList.levelParams env(keyName(SourcePosTree.key t)).
 Proof.
-  intros ops p tys out c ns b phi t datum member positive run matched.
+  intros walkOps ops p tys out c ns b phi t datum member positive run matched.
   pose proof(proj1 matched)as outside;pose proof(proj1(proj2 matched))as named.
   assert(selected:datum=SourceNodeList.selected own blocks env(keyName(SourcePosTree.key t)))
     by(apply SourceNodeCoordinates.datum;exact positive).
-  destruct(SourceCanonicalNodeGroup.selected C M H env ctx cv own presentations cover ops t run)as[_[recorded group]].
+  destruct(SourceCanonicalNodeGroup.selected C M H env ctx cv own presentations cover walkOps t run)as[_[recorded group]].
   rewrite <-selected in recorded,group.
   assert(inNames:In(majorInd(SourceTargetClasses.major out c))(StoredLfpDatum.names datum)).
   { apply(StoredContainerGroup.complete _ _ _ _ _ _ group);exact named. }
@@ -54,7 +54,7 @@ Proof.
   destruct(StoredGroupCoordinates.member V datum(majorInd(SourceTargetClasses.major out c))
     (StoredContainerCoverage.names_length C M H cv presentations datum recorded)inNames)as[bound name].
   change(member<StoredLfpDatum.members datum)in bound.
-  destruct(SourceNodeMetadata.checked C M H env ctx cv own presentations cover syntax readings ops t run)
+  destruct(SourceNodeMetadata.checked C M H env ctx cv own presentations cover syntax readings walkOps t run)
     as[lps[unique[arity[counts[common[keyParams[groupParams inferred]]]]]]].
   rewrite <-selected in counts,common.
   destruct(common member bound)as[decl[caps[found levels]]].
@@ -67,6 +67,7 @@ Proof.
       ltac:(rewrite keyParams;apply groupParams;exact named)decl caps found n).
   - split;[exact counts|exists decl,caps;split;[exact found|rewrite keyParams;exact levels]].
 Qed.
+Definition checked (ops:CheckerOps):=checked_at ops ops.
 End Metadata.
 End SourceMatchedNodeMetadata.
 Print Assumptions SourceMatchedNodeMetadata.checked.

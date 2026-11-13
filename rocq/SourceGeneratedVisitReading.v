@@ -22,26 +22,27 @@ Local Existing Instance ST.
 Variables(mode:CheckMode)(fuel:nat)(env:Env)(raw:InductiveBlocks.BlockShape)(rec:bool)(q:BlockPass).
 Local Abbreviation ops:=(CoreKnot.opsAt mode fuel).
 Local Abbreviation p:=(passShape q).
-Variable model:EnvModel(passEnv q).
+Variables(envC:Env)(walkOps:CheckerOps).
+Variable model:EnvModel envC.
 Local Abbreviation cv:=(em_cval model).
 Hypothesis static:CachedBlockStatic.Holds env.
 Hypothesis passed:checkBlockPass ops env raw rec=ret q.
 Variables(tys:list Expr)(ms:list TargetMajor).
-Hypothesis classes:classesNfs ops(passEnv q)p tys(passTable q)(passClasses q)=ret ms.
+Hypothesis classes:classesNfs ops envC p tys(passTable q)(passClasses q)=ret ms.
 Variables(ctx:NestCtx)(own:StoredLfpDatum.Data V)(blocks:list(StoredLfpDatum.Data V))(ns:list PosTree)
   (phi:Name->nat)(base:nat->V)(xs:list V)(root:list Expr).
-Hypothesis normal:forall d e nf,opWhnf ops(passEnv q)d e=ret nf->SourceClaims.Red(passEnv q)model phi d e nf.
+Hypothesis normal:forall d e nf,opWhnf walkOps envC d e=ret nf->SourceClaims.Red envC model phi d e nf.
 Hypothesis frames:forall t,In t ns->Forall(SourceFrame.Frame(hiAt ctx(length(SourcePosTree.ancestor t))))(keyArgs(SourcePosTree.key t)).
 Hypothesis parameters:Forall(Scoped(ctxNumParams ctx))(ctxParams ctx).
-Theorem checked:forall owner G prog sigma,
-  SourceNodeAdmissible.Val C M H cv(passEnv q)ctx own blocks ns phi base xs root owner G prog sigma->
+Theorem checked_at:forall owner G prog sigma,
+  SourceNodeAdmissible.Val C M H cv envC ctx own blocks ns phi base xs root owner G prog sigma->
   forall rd c decl nf x us ds crest kinds nds cur visits,
-  classCtorOf ops(passEnv q)p tys rd ms c(decl,nf)=ret x->
-  PosD ops(passEnv q)ctx(tele prog(hiAt ctx(length prog))nf 0 crest kinds nds cur)visits->
+  classCtorOf ops envC p tys rd ms c(decl,nf)=ret x->
+  PosD walkOps envC ctx(tele prog(hiAt ctx(length prog))nf 0 crest kinds nds cur)visits->
   In(nestCtorNf ctx prog(hiAt ctx(length prog))us ds decl nds cur)(majorNfs(nth c ms defaultMajor))->
   InductiveBlocks.memberNames p=ctxNames ctx->
-  SourceFramedReading.At(passEnv q)model phi sigma(hiAt ctx(length prog))crest->
-  forall fs,HoleMonotonicity.SpineFit cv(passEnv q)phi sigma
+  SourceFramedReading.At envC model phi sigma(hiAt ctx(length prog))crest->
+  forall fs,HoleMonotonicity.SpineFit cv envC phi sigma
     (FlatTelescopeAccessibility.readFields(hiAt ctx(length prog))nds)fs->
   forall i target teleCount,nth_error(ctorKinds x)i=Some(FieldRecursive target teleCount)->i<nf->
   forall rp fvs tail canonicalFields g vs indices,
@@ -61,7 +62,7 @@ Theorem checked:forall owner G prog sigma,
       (RestoredTelescopeSyntax.imagesAfter(nestHoleImg ctx prog)(hiAt ctx(length prog))(firstn i fvs))
       (hiAt ctx(length prog)+i)vs' in
      indices'=skipn(majorNumParams(nth target ms defaultMajor))(pre++map(replaceFVars image)(getAppArgs leaf)) /\
-     targetClassMatch ops(passEnv q)p tys(majorOpeners(nth target ms defaultMajor))
+     targetClassMatch ops envC p tys(majorOpeners(nth target ms defaultMajor))
        (majorLevels(nth target ms defaultMajor))(majorArgs(nth target ms defaultMajor))us'
        (firstn(majorNumParams(nth target ms defaultMajor))(pre++map(replaceFVars image)(getAppArgs leaf)))=ret true) /\
     length vs=length ds' /\
@@ -70,31 +71,31 @@ Theorem checked:forall owner G prog sigma,
       (hiAt ctx(length prog)+i)(rp+length fvs)ds' /\
     map eraseFVarTys(map fvarTypeD vs)=map eraseFVarTys(map fvarTypeD vs') /\
     map eraseFVarTys indices=map eraseFVarTys indices' /\
-    SourceFieldCallCore.Result C M H(passEnv q)model ctx phi base xs prog i rp fvs fs sigma leaf(map fvarTypeD vs') /\
-    SourceFieldCallCore.Result C M H(passEnv q)model ctx phi base xs prog i rp fvs fs sigma leaf(map fvarTypeD vs).
+    SourceFieldCallCore.Result C M H envC model ctx phi base xs prog i rp fvs fs sigma leaf(map fvarTypeD vs') /\
+    SourceFieldCallCore.Result C M H envC model ctx phi base xs prog i rp fvs fs sigma leaf(map fvarTypeD vs).
 Proof.
   intros owner G prog sigma admitted rd c decl nf x us ds crest kinds nds cur visits checked walk recorded names typed
     fs fit i target teleCount recursive bound rp fvs tail canonicalFields g vs indices opened restored classTie parts prefix np.
   destruct(ClassCanonicalEntry.checked _ _ _ _ _ _ _ _ _ checked)as[val[count rest]].
   cbn[fst snd]in val,count.
-  pose proof(NestedPosShape.telescope ops(passEnv q)ctx
-    (fun d e w run frame=>SourceNestedReading.normal_frame(passEnv q)model phi ops normal d e w run frame)_ _ walk)as output.
+  pose proof(NestedPosShape.telescope walkOps envC ctx
+    (fun d e w run frame=>SourceNestedReading.normal_frame envC model phi walkOps normal d e w run frame)_ _ walk)as output.
   cbn[NestedPosShape.TelescopeOutput]in output;rewrite Nat.add_0_r in output.
-  destruct(output(SourceNestedReading.at_frame(passEnv q)model phi _ _ _ typed))as[scopes[scopeCur[kindCount fieldCount]]].
+  destruct(output(SourceNestedReading.at_frame envC model phi _ _ _ typed))as[scopes[scopeCur[kindCount fieldCount]]].
   destruct(openPisAtFvars_vars _ _ _ _ _ opened)as[fvarCount fvarValues].
   assert(size:length fvs=length nds)by lia.
   assert(fieldSize:length fs=length fvs).
-  { pose proof(ConstructorReturnReading.spineFit_length V ST cv(passEnv q)phi _ _ _ fit)as size'.
+  { pose proof(ConstructorReturnReading.spineFit_length V ST cv envC phi _ _ _ fit)as size'.
     rewrite ConstructorFieldInvariants.readFields_length in size';lia. }
-  destruct(SourceNestedFieldPrefix.field C M H(passEnv q)model phi ops ctx normal _ _ _ _ _ _ _ _ walk sigma typed fs fit i bound)
+  destruct(SourceNestedFieldPrefix.field C M H envC model phi walkOps ctx normal _ _ _ _ _ _ _ _ walk sigma typed fs fit i bound)
     as[nd[input[kind[sub[selected[kindFound[deriv[included[inputAt element]]]]]]]]].
   pose(entry:=nestCtorNf ctx prog(hiAt ctx(length prog))us ds decl nds cur).
-  destruct(SourceClassCallSyntax.checked mode fuel env raw rec q static passed tys ms classes rd c(decl,nf)x checked
+  destruct(SourceClassCallSyntax.checked_at mode fuel env raw rec q static passed envC tys ms classes rd c(decl,nf)x checked
     i target teleCount recursive entry recorded ltac:(unfold entry,nestCtorNf;cbn[nfCtor];rewrite val;reflexivity)
     rp fvs tail canonicalFields opened restored g(rp+length fvs)vs indices classTie parts)
     as[tele[major[fields[field[sv[si[teleSize[classLeaf[restoredEntry[selectedField[canonicalOk[selectedOk other]]]]]]]]]]]].
-  destruct(SourceCallEntrySemantics.checked C M H(passEnv q)model ctx own blocks ns phi base xs root ops normal frames parameters
-    owner G prog sigma admitted p tys(nth target ms defaultMajor)tele major nds cur fvs i nd input kind sub rp fs fields field
+  destruct(SourceCallEntrySemantics.checked_at C M H envC model ctx own blocks ns phi base xs root walkOps normal frames parameters
+    ops envC owner G prog sigma admitted p tys(nth target ms defaultMajor)tele major nds cur fvs i nd input kind sub rp fs fields field
     (nth i canonicalFields defaultExpr)g target vs indices names(NestedRecordScopes.fields nds _ scopes)
     ltac:(rewrite fieldCount;exact(SourceFramedReading.scope _ _ scopeCur))size selected prefix np fieldSize
     ltac:(intros j hj;destruct(nth_error fvs j)as[v|]eqn:found;[destruct(fvarValues j v found)as[ty eq];exists ty;rewrite eq;reflexivity|apply nth_error_None in found;lia])
@@ -104,7 +105,7 @@ Proof.
   { intros z inside;apply In_nth_error in inside as[j found];destruct(fvarValues j z found)as[ty equal];exists(rp+j),ty;exact equal. }
   assert(closed:RestoredTelescopeSyntax.ClosedImages(nestHoleImg ctx prog)).
   { intros j e image;exact(proj2(SourceCallImages.hole_scoped ctx parameters prog
-      (SourceAdmittedCallImages.progressive C M H cv(passEnv q)ctx own blocks ns phi base xs root frames owner G prog sigma admitted)j e image)). }
+      (SourceAdmittedCallImages.progressive C M H cv envC ctx own blocks ns phi base xs root frames owner G prog sigma admitted)j e image)). }
   pose(image:=RestoredTelescopeSyntax.imagesAfter
     (RestoredTelescopeSyntax.imagesAfter(nestHoleImg ctx prog)(hiAt ctx(length prog))(firstn i fvs))
     (hiAt ctx(length prog)+i)vs').
@@ -133,5 +134,8 @@ Proof.
   exact(conj vsLength(conj shape(conj domains(conj indexes(conj result canonicalResult))))).
 Qed.
 End Visit.
+Definition checked{V:Type}(C:P.Ops V)(M:P.Meta V)(H:P.Laws C)
+  (mode:CheckMode)(fuel:nat)(env:Env)(raw:InductiveBlocks.BlockShape)(rec:bool)(q:BlockPass):=
+  checked_at C M H mode fuel env raw rec q(passEnv q)(CoreKnot.opsAt mode fuel).
 End SourceGeneratedVisitReading.
 Print Assumptions SourceGeneratedVisitReading.checked.

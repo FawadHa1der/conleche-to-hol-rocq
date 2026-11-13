@@ -53,13 +53,13 @@ Proof.
 Qed.
 Lemma notPi_count:forall e,NotPi e->length(fst(InductiveBlocks.piBinders e))=0.
 Proof. intros e noPi;destruct e;try reflexivity;exfalso;apply(noPi e1 e2);reflexivity. Qed.
-Theorem checked_path:forall ops env p tys mc tele major ctx prog nds cur fvs i nd e kind trees,
-  (forall dep e nf,SourceFrame.Frame dep e->opWhnf ops env dep e=ret nf->SourceFrame.Frame dep nf)->
+Theorem checked_path_at:forall walkOps walkEnv ops env p tys mc tele major ctx prog nds cur fvs i nd e kind trees,
+  (forall dep e nf,SourceFrame.Frame dep e->opWhnf walkOps walkEnv dep e=ret nf->SourceFrame.Frame dep nf)->
   InductiveBlocks.memberNames p=ctxNames ctx->
   ConstructorU4Slots.FieldsScoped(hiAt ctx(length prog))nds->Scoped(hiAt ctx(length prog)+length nds)cur->
   ClosedImages(nestHoleImg ctx prog)->length fvs=length nds->
   (forall x,In x fvs->exists n ty,x=EFVar n ty)->nth_error nds i=Some nd->
-  NestedPositivity.PosD ops env ctx(NestedPositivity.field prog(hiAt ctx(length prog)+i)0 e kind nd)trees->
+  NestedPositivity.PosD walkOps walkEnv ctx(NestedPositivity.field prog(hiAt ctx(length prog)+i)0 e kind nd)trees->
   SourceFrame.Frame(hiAt ctx(length prog)+i)e->
   forall fields field,
   targetPiDomsWith fvs(replaceFVars(nestHoleImg ctx prog)(closeTelescope nds(hiAt ctx(length prog))cur))=Some fields->
@@ -70,8 +70,8 @@ Theorem checked_path:forall ops env p tys mc tele major ctx prog nds cur fvs i n
     nestOcc(ctxNames ctx)(ctxNumParams ctx)(hiAt ctx(length prog))leaf=true /\
     length tele=length ds.
 Proof.
-  intros ops env p tys mc tele major ctx prog nds cur fvs i nd e kind trees normal names scopes scoped closed count vars selected deriv framed fields field opened found accepted.
-  destruct(NestedFieldLeaf.derived ops env ctx normal _ _ deriv framed)as[ds[leaf[path[scope leafkind]]]].
+  intros walkOps walkEnv ops env p tys mc tele major ctx prog nds cur fvs i nd e kind trees normal names scopes scoped closed count vars selected deriv framed fields field opened found accepted.
+  destruct(NestedFieldLeaf.derived walkOps walkEnv ctx normal _ _ deriv framed)as[ds[leaf[path[scope leafkind]]]].
   assert(restored:field=replaceFVars(imagesAfter(nestHoleImg ctx prog)(hiAt ctx(length prog))(firstn i fvs))nd).
   { rewrite(targetPiDomsWith_restored nds(hiAt ctx(length prog))cur(nestHoleImg ctx prog)fvs scopes scoped closed count(CheckedCallTie.fvars_closed fvs vars))in opened.
     inversion opened;subst fields;pose proof(openedDomains_nth nds(hiAt ctx(length prog))(nestHoleImg ctx prog)fvs count i nd selected)as chosen.
@@ -94,5 +94,6 @@ Proof.
   rewrite lengths,path_count with(ctx:=ctx)(prog:=prog)(dep:=hiAt ctx(length prog)+i)(ds:=ds)(leaf:=leaf)by exact path.
   rewrite notPi_count by(exact(leaf_notPi ctx prog leaf trees leafkind occurs));lia.
 Qed.
+Definition checked_path (ops:CheckerOps)(env:Env):=checked_path_at ops env ops env.
 End NestedCallPath.
 Print Assumptions NestedCallPath.checked_path.

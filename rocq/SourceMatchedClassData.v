@@ -33,12 +33,12 @@ Hypothesis values:forall datum,In datum blocks->forall n phi psi,(forall p,phi p
 Variables(phi:Name->nat)(ops:CheckerOps).
 Hypothesis infer:forall d e ty,opInfer ops env d e=ret ty->SourceClaims.Full env model phi d e ty.
 Hypothesis defeq:forall d a b,opDefEq ops env d a b=ret true->SourceClaims.DefEq env model phi d a b.
-Theorem checked:forall p out tys c ns b base xs,
+Theorem checked_at:forall (walkOps:CheckerOps)p out tys c ns b base xs,
   let t:=SourceNodeOwners.SourceNodeOwners.entry ns b in
   let major:=SourceTargetClasses.major out c in
   let datum:=SourceNodeAdmissible.datum env own blocks ns b in
   let psi:=SourceNodeAdmissible.levels env ns phi b in
-  0<b->SourceNodeRuns.Runs ops env ctx t->SourceNodeMatch.SourceNodeMatch.Matches ops env p tys ctx major t->
+  0<b->SourceNodeRuns.Runs walkOps env ctx t->SourceNodeMatch.SourceNodeMatch.Matches ops env p tys ctx major t->
   SourceOpenBindings.Bound(majorOpeners major)->ClassFormerContext.Signatures env
     (InductiveBlocks.blockLps p)(InductiveBlocks.memberNames p)tys->
   length(majorOpeners major)=InductiveBlocks.rulePrefixAt p c->length xs=InductiveBlocks.rulePrefixAt p c->
@@ -60,10 +60,10 @@ Theorem checked:forall p out tys c ns b base xs,
   (forall t j fs,SourceCanonicalClasses.fitted C M H own blocks cv env p out phi base xs c t j fs<->
     StoredLfpDatum.Fits C M H datum psi frame(StoredLfpDatum.carrier C M H datum psi frame)t m j fs).
 Proof.
-  intros p out tys c ns b base xs t major datum psi positive run matched variables formers openerCount count np sat parameters stack leftSat rightSat prefix m frame.
-  pose proof(SourceMatchedClassFrame.checked C M H TupleExt env model ctx own presentations cover syntax readings signatures levelSyntax values
-    phi ops infer defeq p out tys c ns b base xs positive run matched variables formers openerCount count np sat parameters stack leftSat rightSat)as frameEqual.
-  destruct(SourceMatchedNodeMetadata.checked C M H env ctx cv own presentations cover syntax readings ops p tys out c ns b phi
+  intros walkOps p out tys c ns b base xs t major datum psi positive run matched variables formers openerCount count np sat parameters stack leftSat rightSat prefix m frame.
+  pose proof(SourceMatchedClassFrame.checked_at C M H TupleExt env model ctx own presentations cover syntax readings signatures levelSyntax values
+    phi ops infer defeq walkOps p out tys c ns b base xs positive run matched variables formers openerCount count np sat parameters stack leftSat rightSat)as frameEqual.
+  destruct(SourceMatchedNodeMetadata.checked_at C M H env ctx cv own presentations cover syntax readings walkOps ops p tys out c ns b phi
     positive run matched)as[recorded[family[member[bound[equal rest]]]]].
   fold datum in recorded,family,bound;fold psi in equal;fold m in member,bound;fold frame in frameEqual,rightSat.
   pose proof(StoredContainerCoverage.clauses C M H cv presentations datum recorded)as clause.
@@ -105,6 +105,7 @@ Proof.
         exact(StoredUniverseCarrier.fitted C M H datum cv clause(levelSyntax datum recorded)(values datum recorded)
           (SourceCanonicalClasses.levels env out phi c)psi equal frame leftSat rightSat idx m j fs).
 Qed.
+Definition checked:=checked_at ops.
 End Frame.
 End SourceMatchedClassData.
 Print Assumptions SourceMatchedClassData.checked.
