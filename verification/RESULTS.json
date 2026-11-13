@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-13T18:06:54.835366+00:00",
+  "recorded_utc": "2026-11-13T18:19:36.452089+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -2664,6 +2664,27 @@
       "log": "logs/checker-name-stores-target-kernel.log",
       "manifest": "x64/checker-name-stores-checkpoint.json",
       "scope": "Target-only independent audit with exact audited dependency reuse. Six actual name insertion specializations and all three complete literal intern_nanon/intern_nnum/intern_nstr functions preserve one full NameStores invariant. The intern calls return exactly Syntax.NAnon/NNum/NStr under finite decoding, restore caller locals and preserve old name views. Unrelated nonempty stores retain record, hash/key and slot reachability facts. Actual hashing, record matching, checked writes and real optional growth are included. Incoming shared NameStores and prefix denotation remain explicit; remaining arena/parser and whole staged checker acceptance remain open."
+    },
+    "x64_name_memory": {
+      "command": "Independent generic1556 recursive audit, exact constructed Syntax recursive target audit, and literal checker1935 target audit with exact audited dependencies",
+      "exit_code": 0,
+      "log": "logs/x64-1556-name-memory-kernel.log",
+      "manifest": "x64/name-memory-checkpoint.json",
+      "scope": "Full recursive generic audit. Initial NameStores is constructed from the proved actual arena initializer. Finite physical heap decoding equals the complete name graph in both directions, including absent rows; successful old reads survive name-view extension. Non-name constructor footprints preserve all three nonempty name stores. Level parameter decoding is instantiated by finite physical name reads and proved equivalent to graph name decoding. Exact Syntax and literal entry/intern specializations are separately audited; whole arena/parser and staged acceptance remain open."
+    },
+    "x64_name_memory_syntax": {
+      "command": "Independent generic1556 recursive audit, exact constructed Syntax recursive target audit, and literal checker1935 target audit with exact audited dependencies",
+      "exit_code": 0,
+      "log": "logs/x64-name-memory-syntax-kernel.log",
+      "manifest": "x64/name-memory-syntax-checkpoint.json",
+      "scope": "The defined finite heap-name decoder returns exactly Syntax.Name. All three complete original name interns consume prefix names read from the incoming physical heap and return NAnon/NNum/NStr read from the final physical heap, retaining all caller locals, old views and the shared NameStores. Actual name fields, pool components, hashing, collision resolution and optional growth are included. Incoming shared stores and successful finite input reads remain explicit; initialization is separately connected to the actual check_a prefix. Remaining arena/parser and staged checker acceptance remain open."
+    },
+    "x64_literal_name_memory": {
+      "command": "Independent generic1556 recursive audit, exact constructed Syntax recursive target audit, and literal checker1935 target audit with exact audited dependencies",
+      "exit_code": 0,
+      "log": "logs/checker-name-memory-target-kernel.log",
+      "manifest": "x64/checker-name-memory-checkpoint.json",
+      "scope": "Target-only audit with exact audited dependency reuse. The actual check_a prefix constructs complete empty NameStores and every finite heap-name read is absent there. Complete literal intern_nanon/intern_nnum/intern_nstr calls consume and return exact Syntax using the defined physical heap decoder, retain all name stores, caller locals and old views. Input prefixes are successful physical reads, not supplied denotations. Actual string pool, word numeric components and real hashing/matching/growth execute. All global arena/parser and whole staged checker acceptance remain open."
     }
   },
   "latest_source_sha256": {
@@ -2986,7 +3007,7 @@
     "rocq/AguaLFrameLocals.v": "a0881f34f29803f992322d70caa45104ea2f91e4497688ea548cae1fe201999e",
     "rocq/AguaLStackCheckOwnership.v": "89d1610d882947d214c2e6fc02471fe9c7bff7878a6ba25da463466d4323ba8c",
     "rocq/AguaLTests.v": "4bfd0efdeed6459705c34aaa2e0d84315b35ec14788ed4132913927538a37489",
-    "verification/x64/verify_components.sh": "ec05f13d01f7f5d8d287a4f775d7ae07b4f398557afb884f404714f48163b038",
+    "verification/x64/verify_components.sh": "9b384589e49595a10d67df20ee968fc8282bf34e2405139e66e17094df331552",
     "rocq/X64CallHoare.v": "abcb8df9371ab1737666fe6a5fb25e745117fd89fd71c1fd3401cb47379ed70e",
     "rocq/X64WhileHoare.v": "52a8f4369d8f8edbed822257c1d9dcf8f92626dec9793cb4a39d5f0d8e13bc2b",
     "rocq/AguaLWhileCommand.v": "b140c60397634ec4b26c32e16ca6fb303cb435ec9f4a41082ec74b0f62a46b39",
@@ -6816,7 +6837,25 @@
     "verification/x64/name-stores-syntax-checkpoint.json": "c996a28ef31632ab8e61d6903fcba830763320c70919e06428214c74cdf90b32",
     "verification/x64/verify_checker_name_stores.py": "a6e63417e1b9358ae87a7b6a5c869537989041ad5dbcb918e0577e7a977898c1",
     "verification/x64/name_stores_checker.py": "47e982650bb35ac8bd271c173a2155249ca8ca87307e6596df305688c6acc4cd",
-    "verification/x64/name_all_intern_checker.py": "6a56ebcda9a86d792a912c0d7e8197d0deee4e2699abb3e6510b39b1a81c362f"
+    "verification/x64/name_all_intern_checker.py": "6a56ebcda9a86d792a912c0d7e8197d0deee4e2699abb3e6510b39b1a81c362f",
+    "rocq/AguaLArenaNameStoreObservation.v": "52d28f883491d202f921708b85620e4fdd7862806d86dd8a23cd731c98070ca2",
+    "rocq/AguaLArenaInitialNames.v": "40b61aa98bb44c8f710ca430ddd187f1d3af11b40b066691d7746fba6fc5ce2b",
+    "rocq/AguaLArenaNameStoresProtected.v": "be5179e97307574c6d9f8d54be8c339ac6f3c43eb96ae68624dbd90befc8060a",
+    "rocq/AguaLArenaNameMemoryReadback.v": "0ab13f7a3c4cffed88eba9a5077939fa1febf4b92bd26b3fe0229275566a5ede",
+    "rocq/AguaLArenaNameMemoryExtension.v": "cef7bd551ac2ac0bafbe964d94df8910b50365417efcb63895475f92c11d4ccb",
+    "rocq/AguaLArenaLevelNames.v": "bfc19b90aef2b37a14d219055fcec01400f00fa1f3c9058e06d49173f88989f5",
+    "rocq/AguaLArenaInitialNameReadback.v": "71faa40ba69716fad761feb5455c0635c41e06f7c2ecc22782324c31d760600a",
+    "verification/x64/verify_name_memory_syntax.py": "2ac94496ac1858e1fed785512aa5eb1fc74742d8e9ac05941e51055c11e4efb1",
+    "rocq/AguaLArenaNameMemorySyntax.v": "6922e20ccd34f82f7920e538a1f3ab114234db44a535b5641df9c206fcecaf83",
+    "rocq/AguaLArenaNameMemoryInternSyntax.v": "f4d54988449d8a9efe8a70f385fbdae1dd364738da804663e819c24fd1bd648a",
+    "verification/x64/name-memory-checkpoint.json": "eaed1c751a5e910ef1b07e7d9f929ca0d3aa3e0423815396c57a5393f9181416",
+    "verification/logs/x64-1556-name-memory-kernel.log": "ac0380b5a35023ca067e34ced3b78f5933467565a4cf3a6490e46ed5698f0ddb",
+    "verification/logs/x64-name-stores-syntax-kernel.log": "538d3f10e9a391a331ea6480212baa02d9b6c4b32b75f4ce8b850d62b428abf0",
+    "verification/x64/checker-name-stores-checkpoint.json": "cd9377d384e9625d2b144e293cd385e61e5d1afb1ec5e28405e3a7974b478803",
+    "verification/x64/name-memory-syntax-checkpoint.json": "0ce6073a7beda4c4f5b07427345c22a4ccd97604352b940a025545cce7f340d0",
+    "verification/x64/verify_checker_name_memory.py": "e34921a66a442023129b49400d659481fa8090a249f16a87eb9222911def99b5",
+    "verification/x64/initial_names_checker.py": "ee5171321748fde3aab06a11354f05127441dfba9280b69b7a096e50672ad0b8",
+    "verification/x64/name_memory_intern_checker.py": "94b74712791a85041dbda09d829d6fdd67f9d463185cfd667ecc9fc44556afe0"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
