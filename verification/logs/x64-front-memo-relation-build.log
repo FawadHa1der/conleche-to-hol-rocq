@@ -1,0 +1,622 @@
+CHECK AguaLArenaMemoProbeHit
+Chars 153 - 229 [From~Stdlib~Require~Import~Lis...] 0.135 secs (0.109u,0.026s)
+Chars 230 - 388 [From~ConLeche~Require~Import~X...] 0.016 secs (0.013u,0.003s)
+Chars 389 - 539 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 540 - 559 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 560 - 585 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 586 - 616 [Module~AguaLArenaMemoProbeHit.] 0. secs (0.u,0.s)
+Chars 617 - 651 [#[local]~Opaque~U~W~add~mul~eq...] 0. secs (0.u,0.s)
+Chars 652 - 722 [Theorem~memo_home_bounded~k1~k...] 0. secs (0.u,0.s)
+Chars 723 - 729 [Proof.] 0. secs (0.u,0.s)
+Chars 732 - 777 [intro~Positive;~unfold~memoHom...] 0. secs (0.u,0.s)
+Chars 780 - 829 [set~(mixed~:=~mul~(add~k1~(mul...] 0. secs (0.u,0.s)
+Chars 832 - 901 [pose~proof~(U_range~mixed)~as~...] 0. secs (0.u,0.s)
+Chars 904 - 952 [assert~(Product~:~0~<=~U~mixed...] 0. secs (0.u,0.s)
+Chars 955 - 956 [{] 0. secs (0.u,0.s)
+Chars 957 - 1064 [split;~~[~apply~Z.div_pos;~unf...] 0.005 secs (0.003u,0.s)
+Chars 1065 - 1066 [}] 0. secs (0.u,0.s)
+Chars 1069 - 1167 [change~(U~(W~(U~mixed~*~U~n~/~...] 0.002 secs (0.002u,0.s)
+Chars 1168 - 1172 [Qed.] 0.003 secs (0.003u,0.s)
+Chars 1173 - 1515 [Theorem~memo_probe_hit~sl~k1~k...] 0.001 secs (0.u,0.s)
+Chars 1516 - 1522 [Proof.] 0. secs (0.u,0.s)
+Chars 1525 - 1624 [unfold~memoProbe;~generalize~(...] 0. secs (0.u,0.s)
+Chars 1627 - 1713 [induction~fuel~as~[|~fuel~IH];...] 0. secs (0.u,0.s)
+Chars 1716 - 1798 [cbn[memoProbeFuel]~in~Run;~des...] 0. secs (0.u,0.s)
+Chars 1801 - 1868 [destruct~(eqb~(memoProbeWord~s...] 0. secs (0.u,0.s)
+Chars 1871 - 1872 [-] 0. secs (0.u,0.s)
+Chars 1873 - 1929 [destruct~(memoProbeMatch~sl~k1...] 0. secs (0.u,0.s)
+Chars 1934 - 1935 [+] 0. secs (0.u,0.s)
+Chars 1936 - 2036 [injection~Run~as~Slot~Steps;~s...] 0.012 secs (0.012u,0.s)
+Chars 2043 - 2115 [split;~[~apply~Z.ltb_lt;~exact...] 0. secs (0.u,0.s)
+Chars 2122 - 2223 [unfold~memoProbeMatch~in~Keys;...] 0. secs (0.u,0.s)
+Chars 2228 - 2229 [+] 0. secs (0.u,0.s)
+Chars 2230 - 2289 [eapply~IH;~[~apply~probe_next_...] 0. secs (0.u,0.s)
+Chars 2292 - 2293 [-] 0. secs (0.u,0.s)
+Chars 2294 - 2360 [assert~(Bad~:~W~0~=~W~1)~by~ex...] 0. secs (0.u,0.s)
+Chars 2365 - 2398 [contradiction~~(zero_not_one~B...] 0. secs (0.u,0.s)
+Chars 2399 - 2403 [Qed.] 0.003 secs (0.003u,0.s)
+Closed under the global context
+Chars 2404 - 2437 [Print~Assumptions~memo_probe_hit.] 0.217 secs (0.212u,0.004s)
+Chars 2438 - 2465 [End~AguaLArenaMemoProbeHit.] 0. secs (0.u,0.s)
+EXIT AguaLArenaMemoProbeHit 0; seconds 0.50; peakKiB 202332; minAvailableKiB 5537544
+CHECK AguaLArenaMemoLogicalHit
+Chars 153 - 229 [From~Stdlib~Require~Import~Lis...] 0.133 secs (0.121u,0.012s)
+Chars 230 - 423 [From~ConLeche~Require~Import~X...] 0.021 secs (0.018u,0.002s)
+Chars 424 - 609 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 610 - 629 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 630 - 655 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 656 - 688 [Module~AguaLArenaMemoLogicalHit.] 0. secs (0.u,0.s)
+Chars 689 - 723 [#[local]~Opaque~U~W~add~mul~eq...] 0. secs (0.u,0.s)
+Chars 724 - 897 [Lemma~memo_region_offset~schem...] 0. secs (0.u,0.s)
+Chars 898 - 904 [Proof.] 0. secs (0.u,0.s)
+Chars 907 - 968 [intros~[Region~_]~Index;~destr...] 0. secs (0.u,0.s)
+Chars 971 - 972 [-] 0. secs (0.u,0.s)
+Chars 973 - 1000 [pose~proof~(U_range~j);~lia.] 0.003 secs (0.002u,0.s)
+Chars 1003 - 1004 [-] 0. secs (0.u,0.s)
+Chars 1005 - 1079 [pose~proof~(U_range~j)~as~J;~p...] 0. secs (0.u,0.s)
+Chars 1084 - 1147 [pose~proof~(U_range~(len64~m~(...] 0. secs (0.u,0.s)
+Chars 1152 - 1253 [unfold~memoSlots~in~End;~unfol...] 0.003 secs (0.001u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLArenaMemoLogicalHit.v", line 19, characters 101-104:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT AguaLArenaMemoLogicalHit 1; seconds 0.26; peakKiB 153864; minAvailableKiB 5455628
+CHECK AguaLArenaMemoLogicalHit
+Chars 153 - 229 [From~Stdlib~Require~Import~Lis...] 0.115 secs (0.101u,0.013s)
+Chars 230 - 423 [From~ConLeche~Require~Import~X...] 0.017 secs (0.013u,0.003s)
+Chars 424 - 609 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 610 - 629 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 630 - 655 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 656 - 688 [Module~AguaLArenaMemoLogicalHit.] 0. secs (0.u,0.s)
+Chars 689 - 723 [#[local]~Opaque~U~W~add~mul~eq...] 0. secs (0.u,0.s)
+Chars 724 - 897 [Lemma~memo_region_offset~schem...] 0. secs (0.u,0.s)
+Chars 898 - 904 [Proof.] 0. secs (0.u,0.s)
+Chars 907 - 968 [intros~[Region~_]~Index;~destr...] 0. secs (0.u,0.s)
+Chars 971 - 972 [-] 0. secs (0.u,0.s)
+Chars 973 - 1000 [pose~proof~(U_range~j);~lia.] 0.002 secs (0.002u,0.s)
+Chars 1003 - 1004 [-] 0. secs (0.u,0.s)
+Chars 1005 - 1079 [pose~proof~(U_range~j)~as~J;~p...] 0. secs (0.u,0.s)
+Chars 1084 - 1147 [pose~proof~(U_range~(len64~m~(...] 0. secs (0.u,0.s)
+Chars 1152 - 1220 [assert~(Limit~:~U~(len64~m~(ti...] 0. secs (0.u,0.s)
+Chars 1225 - 1226 [{] 0. secs (0.u,0.s)
+Chars 1227 - 1282 [apply~Z.div_lt_upper_bound;~un...] 0.001 secs (0.001u,0.s)
+Chars 1283 - 1284 [}] 0. secs (0.u,0.s)
+Chars 1289 - 1390 [unfold~memoSlots~in~End;~unfol...] 0.001 secs (0.001u,0.s)
+Chars 1391 - 1395 [Qed.] 0.002 secs (0.002u,0.s)
+Chars 1396 - 1654 [Theorem~memo_model_hit~K~V~sch...] 0.001 secs (0.001u,0.s)
+Chars 1655 - 1661 [Proof.] 0. secs (0.u,0.s)
+Chars 1664 - 1720 [intros~[Room~[Stamp~[Region~[S...] 0. secs (0.u,0.s)
+Chars 1723 - 1766 [assert~(Positive~:~0~<~U~(memo...] 0. secs (0.u,0.s)
+Chars 1769 - 1770 [{] 0. secs (0.u,0.s)
+Chars 1771 - 1822 [pose~proof~(U_range~(memoCount...] 0. secs (0.u,0.s)
+Chars 1827 - 1899 [destruct~(Z.eq_dec~(U~(memoCou...] 0.001 secs (0.001u,0.s)
+Chars 1904 - 2009 [unfold~memoFindModel~in~Hit;~r...] 0. secs (0.u,0.s)
+Chars 2010 - 2011 [}] 0. secs (0.u,0.s)
+Chars 2014 - 2042 [unfold~memoFindModel~in~Hit.] 0. secs (0.u,0.s)
+Chars 2045 - 2352 [destruct~~(memo_probe_hit~(wor...] 0. secs (0.u,0.s)
+Chars 2355 - 2426 [subst~slot;~pose~proof~(memo_r...] 0. secs (0.u,0.s)
+Chars 2429 - 2495 [change~(memoKey1~schema~m~(add...] 0. secs (0.u,0.s)
+Chars 2498 - 2564 [change~(memoKey2~schema~m~(add...] 0. secs (0.u,0.s)
+Chars 2567 - 2621 [unfold~memoProbeWord~in~Live;~...] 0. secs (0.u,0.s)
+Chars 2624 - 2711 [change~~~(memoSlotStamp~schema...] 0. secs (0.u,0.s)
+Chars 2714 - 2838 [destruct~~(Slots~(add~(memoBas...] 0. secs (0.u,0.s)
+Chars 2841 - 2913 [exists~value;~split;~~[~rewrit...] 0. secs (0.u,0.s)
+Chars 2914 - 2918 [Qed.] 0.003 secs (0.003u,0.s)
+Closed under the global context
+Chars 2919 - 2952 [Print~Assumptions~memo_model_hit.] 0.194 secs (0.191u,0.002s)
+Chars 2953 - 2982 [End~AguaLArenaMemoLogicalHit.] 0. secs (0.u,0.s)
+EXIT AguaLArenaMemoLogicalHit 0; seconds 0.45; peakKiB 201452; minAvailableKiB 6712844
+CHECK AguaLFrontIdSparseRelation
+Chars 160 - 237 [From~Stdlib~Require~Import~Lis...] 0.117 secs (0.094u,0.023s)
+Chars 238 - 431 [From~ConLeche~Require~Import~X...] 0.018 secs (0.016u,0.001s)
+Chars 432 - 617 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 618 - 637 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 638 - 663 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 664 - 698 [Module~AguaLFrontIdSparseRelat...] 0. secs (0.u,0.s)
+Chars 699 - 740 [Definition~frontIdCodec~:~memo...] 0. secs (0.u,0.s)
+Chars 741 - 747 [Proof.] 0. secs (0.u,0.s)
+Chars 750 - 847 [refine~~~(MemoCodec~word~(fun~...] 0. secs (0.u,0.s)
+Chars 850 - 851 [-] 0. secs (0.u,0.s)
+Chars 852 - 898 [intros~a~b~[Allowed~Zero];~sub...] 0. secs (0.u,0.s)
+Chars 901 - 902 [-] 0. secs (0.u,0.s)
+Chars 903 - 940 [intros~a~b~[Allowed~_];~exact~...] 0. secs (0.u,0.s)
+Chars 941 - 949 [Defined.] 0. secs (0.u,0.s)
+Chars 950 - 1044 [Definition~FrontHandleValue~(_...] 0. secs (0.u,0.s)
+Chars 1045 - 1154 [Definition~FrontSparseRelation...] 0. secs (0.u,0.s)
+Chars 1155 - 1616 [Theorem~front_sparse_get_logic...] 0.001 secs (0.001u,0.s)
+Chars 1617 - 1623 [Proof.] 0. secs (0.u,0.s)
+Chars 1626 - 1663 [intros~Get~Find~Relation~Outsi...] 0. secs (0.u,0.s)
+Chars 1666 - 1837 [destruct~~(front_id_get_sparse...] 0. secs (0.u,0.s)
+Chars 1840 - 1861 [split;~[~exact~State~|~~].] 0. secs (0.u,0.s)
+Chars 1864 - 2023 [destruct~~(memo_model_hit~word...] 0. secs (0.u,0.s)
+Chars 2026 - 2114 [exists~value;~split;~~[~exact~...] 0. secs (0.u,0.s)
+Chars 2115 - 2119 [Qed.] 0.002 secs (0.002u,0.s)
+Closed under the global context
+Chars 2120 - 2163 [Print~Assumptions~front_sparse...] 0.204 secs (0.199u,0.004s)
+Chars 2164 - 2195 [End~AguaLFrontIdSparseRelation.] 0. secs (0.u,0.s)
+EXIT AguaLFrontIdSparseRelation 0; seconds 0.39; peakKiB 203252; minAvailableKiB 5098764
+CHECK AguaLArenaMemoProbeMiss
+Chars 153 - 229 [From~Stdlib~Require~Import~Lis...] 0.113 secs (0.09u,0.022s)
+Chars 230 - 355 [From~ConLeche~Require~Import~X...] 0.013 secs (0.012u,0.001s)
+Chars 356 - 471 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 472 - 491 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 492 - 517 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 518 - 549 [Module~AguaLArenaMemoProbeMiss.] 0. secs (0.u,0.s)
+Chars 550 - 584 [#[local]~Opaque~U~W~add~mul~eq...] 0. secs (0.u,0.s)
+Chars 585 - 1126 [Theorem~memo_probe_miss_path~s...] 0.002 secs (0.001u,0.s)
+Chars 1127 - 1133 [Proof.] 0. secs (0.u,0.s)
+Chars 1136 - 1235 [unfold~memoProbe;~generalize~(...] 0. secs (0.u,0.s)
+Chars 1238 - 1318 [induction~fuel~as~[|~fuel~IH];...] 0. secs (0.u,0.s)
+Chars 1321 - 1392 [cbn[memoProbeFuel]~in~Run;~des...] 0. secs (0.u,0.s)
+Chars 1395 - 1462 [destruct~(eqb~(memoProbeWord~s...] 0. secs (0.u,0.s)
+Chars 1465 - 1466 [-] 0. secs (0.u,0.s)
+Chars 1467 - 1523 [destruct~(memoProbeMatch~sl~k1...] 0. secs (0.u,0.s)
+Chars 1528 - 1529 [+] 0. secs (0.u,0.s)
+Chars 1530 - 1596 [assert~(Bad~:~W~1~=~W~0)~by~ex...] 0. secs (0.u,0.s)
+Chars 1603 - 1645 [contradiction~~(zero_not_one~(...] 0. secs (0.u,0.s)
+Chars 1650 - 1651 [+] 0. secs (0.u,0.s)
+Chars 1652 - 1757 [destruct~(IH~(probeNext~count~...] 0. secs (0.u,0.s)
+Chars 1764 - 1854 [exists~(Datatypes.S~distance);...] 0. secs (0.u,0.s)
+Chars 1861 - 1914 [intros~earlier~Before;~destruc...] 0. secs (0.u,0.s)
+Chars 1921 - 1922 [*] 0. secs (0.u,0.s)
+Chars 1923 - 1969 [cbn[walk];~split;~[~apply~eqb_...] 0. secs (0.u,0.s)
+Chars 1978 - 2091 [intros~[First~Second];~unfold~...] 0. secs (0.u,0.s)
+Chars 2098 - 2099 [*] 0. secs (0.u,0.s)
+Chars 2100 - 2136 [rewrite~walk_advance;~apply~Pa...] 0.001 secs (0.u,0.s)
+Chars 2139 - 2140 [-] 0. secs (0.u,0.s)
+Chars 2141 - 2231 [injection~Run~as~Slot~Steps;~s...] 0.008 secs (0.008u,0.s)
+Chars 2236 - 2301 [split;~[~apply~eqb_false;~exac...] 0. secs (0.u,0.s)
+Chars 2302 - 2306 [Qed.] 0.004 secs (0.004u,0.s)
+Closed under the global context
+Chars 2307 - 2346 [Print~Assumptions~memo_probe_m...] 0.177 secs (0.167u,0.009s)
+Chars 2347 - 2375 [End~AguaLArenaMemoProbeMiss.] 0. secs (0.u,0.s)
+EXIT AguaLArenaMemoProbeMiss 0; seconds 0.38; peakKiB 199300; minAvailableKiB 6656820
+CHECK AguaLArenaMemoLogicalMiss
+Chars 152 - 228 [From~Stdlib~Require~Import~Lis...] 0.113 secs (0.091u,0.021s)
+Chars 229 - 407 [From~ConLeche~Require~Import~X...] 0.018 secs (0.016u,0.002s)
+Chars 408 - 578 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 579 - 598 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 599 - 624 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 625 - 658 [Module~AguaLArenaMemoLogicalMiss.] 0. secs (0.u,0.s)
+Chars 659 - 878 [Theorem~memo_model_miss~K~V~sc...] 0.001 secs (0.u,0.s)
+Chars 879 - 885 [Proof.] 0. secs (0.u,0.s)
+Chars 888 - 935 [intros~[_~[_~[_~[_~[_~Complete...] 0. secs (0.u,0.s)
+Chars 938 - 967 [unfold~memoFindModel~in~Miss.] 0. secs (0.u,0.s)
+Chars 970 - 1208 [destruct~~(memo_probe_miss_pat...] 0. secs (0.u,0.s)
+Chars 1211 - 1275 [unfold~memoProbeWord~in~Free,~...] 0.002 secs (0.001u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLArenaMemoLogicalMiss.v", line 20, characters 36-65:
+Error: Found no subterm matching "add ?M1516 (W 0)" in Path.
+
+EXIT AguaLArenaMemoLogicalMiss 1; seconds 0.23; peakKiB 175664; minAvailableKiB 6675692
+CHECK AguaLArenaMemoLogicalMiss
+Chars 152 - 228 [From~Stdlib~Require~Import~Lis...] 0.122 secs (0.102u,0.02s)
+Chars 229 - 407 [From~ConLeche~Require~Import~X...] 0.018 secs (0.013u,0.005s)
+Chars 408 - 578 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 579 - 598 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 599 - 624 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 625 - 658 [Module~AguaLArenaMemoLogicalMiss.] 0. secs (0.u,0.s)
+Chars 659 - 878 [Theorem~memo_model_miss~K~V~sc...] 0.001 secs (0.001u,0.s)
+Chars 879 - 885 [Proof.] 0. secs (0.u,0.s)
+Chars 888 - 935 [intros~[_~[_~[_~[_~[_~Complete...] 0. secs (0.u,0.s)
+Chars 938 - 967 [unfold~memoFindModel~in~Miss.] 0. secs (0.u,0.s)
+Chars 970 - 1208 [destruct~~(memo_probe_miss_pat...] 0. secs (0.u,0.s)
+Chars 1211 - 1299 [unfold~memoProbeWord~in~Free,~...] 0.002 secs (0.002u,0.s)
+Chars 1302 - 1428 [change~~~(memoSlotStamp~schema...] 0.001 secs (0.001u,0.s)
+Chars 1431 - 1791 [change~~~(forall~earlier,~~~~(...] 0.002 secs (0.002u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLArenaMemoLogicalMiss.v", line 22, characters 2-361:
+Error: Not convertible.
+
+EXIT AguaLArenaMemoLogicalMiss 1; seconds 0.21; peakKiB 152292; minAvailableKiB 6696276
+CHECK AguaLArenaMemoLogicalMiss
+Chars 152 - 228 [From~Stdlib~Require~Import~Lis...] 0.134 secs (0.113u,0.02s)
+Chars 229 - 407 [From~ConLeche~Require~Import~X...] 0.019 secs (0.017u,0.002s)
+Chars 408 - 578 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 579 - 598 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 599 - 624 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 625 - 658 [Module~AguaLArenaMemoLogicalMiss.] 0. secs (0.u,0.s)
+Chars 659 - 878 [Theorem~memo_model_miss~K~V~sc...] 0.001 secs (0.001u,0.s)
+Chars 879 - 885 [Proof.] 0. secs (0.u,0.s)
+Chars 888 - 935 [intros~[_~[_~[_~[_~[_~Complete...] 0. secs (0.u,0.s)
+Chars 938 - 967 [unfold~memoFindModel~in~Miss.] 0. secs (0.u,0.s)
+Chars 970 - 1208 [destruct~~(memo_probe_miss_pat...] 0. secs (0.u,0.s)
+Chars 1211 - 1299 [unfold~memoProbeWord~in~Free,~...] 0.002 secs (0.002u,0.s)
+Chars 1302 - 1428 [change~~~(memoSlotStamp~schema...] 0.001 secs (0.001u,0.s)
+Chars 1431 - 1437 [idtac.] 0. secs (0.u,0.s)
+1 goal
+  
+  K : Type
+  V : Type
+  schema : memoSchema
+  codec : memoCodec K
+  VR : mem -> word -> V -> Prop
+  m : mem
+  f : K -> option V
+  k1, k2, slot, steps : word
+  Complete :
+    forall (x : K) (v : V),
+    f x = Some v ->
+    decodeKey K codec (fst (encodeKey K codec x)) (snd (encodeKey K codec x)) =
+    x /\
+    fst (encodeKey K codec x) <> tombstone /\
+    (exists d : nat,
+       memoSlotStamp schema m
+         (memoRun (memoBase schema m) (memoCount schema m)
+            (fst (encodeKey K codec x)) (snd (encodeKey K codec x)) d) =
+       memoStamp schema m /\
+       memoKey1 schema m
+         (memoRun (memoBase schema m) (memoCount schema m)
+            (fst (encodeKey K codec x)) (snd (encodeKey K codec x)) d) =
+       fst (encodeKey K codec x) /\
+       memoKey2 schema m
+         (memoRun (memoBase schema m) (memoCount schema m)
+            (fst (encodeKey K codec x)) (snd (encodeKey K codec x)) d) =
+       snd (encodeKey K codec x) /\
+       (forall e : nat,
+        (e < d)%nat ->
+        memoSlotStamp schema m
+          (memoRun (memoBase schema m) (memoCount schema m)
+             (fst (encodeKey K codec x)) (snd (encodeKey K codec x)) e) =
+        memoStamp schema m))
+  Valid : validKey K codec k1 k2
+  Miss :
+    memoProbe (words m (tier0 (memoArray schema))) k1 k2 
+      (memoStamp schema m) (memoBase schema m) (memoCount schema m)
+      (memoHome k1 k2 (memoCount schema m)) (W 0) =
+    [W 0; slot; steps]
+  distance : nat
+  Slot :
+    slot =
+    add (memoBase schema m)
+      (AguaLArenaSlots.AguaLArenaSlots.walk (memoCount schema m)
+         (memoHome k1 k2 (memoCount schema m)) distance)
+  Free :
+    memoSlotStamp schema m
+      (memoRun (memoBase schema m) (memoCount schema m) k1 k2 distance) <>
+    memoStamp schema m
+  Path :
+    forall earlier : nat,
+    (earlier < distance)%nat ->
+    getD (W 0) (words m (tier0 (memoArray schema)))
+      (U
+         (add
+            (mul
+               (add (memoBase schema m)
+                  (AguaLArenaSlots.AguaLArenaSlots.walk 
+                     (memoCount schema m)
+                     (memoHome k1 k2 (memoCount schema m)) earlier))
+               (W 4))
+            (W 0))) =
+    memoStamp schema m /\
+    ~
+    (getD (W 0) (words m (tier0 (memoArray schema)))
+       (U
+          (add
+             (mul
+                (add (memoBase schema m)
+                   (AguaLArenaSlots.AguaLArenaSlots.walk 
+                      (memoCount schema m)
+                      (memoHome k1 k2 (memoCount schema m)) earlier))
+                (W 4))
+             (W 1))) =
+     k1 /\
+     getD (W 0) (words m (tier0 (memoArray schema)))
+       (U
+          (add
+             (mul
+                (add (memoBase schema m)
+                   (AguaLArenaSlots.AguaLArenaSlots.walk 
+                      (memoCount schema m)
+                      (memoHome k1 k2 (memoCount schema m)) earlier))
+                (W 4))
+             (W 2))) =
+     k2)
+  ============================
+  f (decodeKey K codec k1 k2) = None
+Chars 1438 - 1443 [Show.] 0. secs (0.u,0.s)
+Chars 1446 - 1806 [change~~~(forall~earlier,~~~~(...] 0.002 secs (0.002u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLArenaMemoLogicalMiss.v", line 23, characters 2-361:
+Error: Not convertible.
+
+EXIT AguaLArenaMemoLogicalMiss 1; seconds 0.23; peakKiB 156068; minAvailableKiB 6762668
+CHECK AguaLArenaMemoLogicalMiss
+Chars 152 - 228 [From~Stdlib~Require~Import~Lis...] 0.112 secs (0.091u,0.021s)
+Chars 229 - 407 [From~ConLeche~Require~Import~X...] 0.017 secs (0.013u,0.003s)
+Chars 408 - 578 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 579 - 598 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 599 - 624 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 625 - 658 [Module~AguaLArenaMemoLogicalMiss.] 0. secs (0.u,0.s)
+Chars 659 - 878 [Theorem~memo_model_miss~K~V~sc...] 0.001 secs (0.001u,0.s)
+Chars 879 - 885 [Proof.] 0. secs (0.u,0.s)
+Chars 888 - 935 [intros~[_~[_~[_~[_~[_~Complete...] 0. secs (0.u,0.s)
+Chars 938 - 967 [unfold~memoFindModel~in~Miss.] 0. secs (0.u,0.s)
+Chars 970 - 1208 [destruct~~(memo_probe_miss_pat...] 0. secs (0.u,0.s)
+Chars 1211 - 1270 [unfold~memoProbeWord~in~Free,~...] 0. secs (0.u,0.s)
+Chars 1273 - 1399 [change~~~(memoSlotStamp~schema...] 0.001 secs (0.001u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLArenaMemoLogicalMiss.v", line 25, characters 93-94:
+Error:
+Syntax error: [ltac_use_default] expected after [tactic] (in [tactic_command]).
+
+EXIT AguaLArenaMemoLogicalMiss 1; seconds 0.21; peakKiB 168304; minAvailableKiB 6758856
+CHECK AguaLArenaMemoLogicalMiss
+Chars 152 - 228 [From~Stdlib~Require~Import~Lis...] 0.117 secs (0.096u,0.02s)
+Chars 229 - 407 [From~ConLeche~Require~Import~X...] 0.018 secs (0.015u,0.003s)
+Chars 408 - 578 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 579 - 598 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 599 - 624 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 625 - 658 [Module~AguaLArenaMemoLogicalMiss.] 0. secs (0.u,0.s)
+Chars 659 - 878 [Theorem~memo_model_miss~K~V~sc...] 0.001 secs (0.001u,0.s)
+Chars 879 - 885 [Proof.] 0. secs (0.u,0.s)
+Chars 888 - 935 [intros~[_~[_~[_~[_~[_~Complete...] 0. secs (0.u,0.s)
+Chars 938 - 967 [unfold~memoFindModel~in~Miss.] 0. secs (0.u,0.s)
+Chars 970 - 1208 [destruct~~(memo_probe_miss_pat...] 0. secs (0.u,0.s)
+Chars 1211 - 1270 [unfold~memoProbeWord~in~Free,~...] 0. secs (0.u,0.s)
+Chars 1273 - 1399 [change~~~(memoSlotStamp~schema...] 0.001 secs (0.001u,0.s)
+Chars 1402 - 1764 [assert~~(PathModel~:~~~forall~...] 0. secs (0.u,0.s)
+Chars 1767 - 1768 [{] 0. secs (0.u,0.s)
+Chars 1769 - 1860 [intros~earlier~Before;~special...] 0. secs (0.u,0.s)
+Chars 1861 - 1862 [}] 0. secs (0.u,0.s)
+Chars 1865 - 1903 [clear~Path;~rename~PathModel~i...] 0. secs (0.u,0.s)
+Chars 1906 - 1982 [destruct~(f~(decodeKey~K~codec...] 0. secs (0.u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLArenaMemoLogicalMiss.v", line 29, characters 70-72:
+Error:
+Syntax error: [intropatterns] expected after '[' (in [or_and_intropattern]).
+
+EXIT AguaLArenaMemoLogicalMiss 1; seconds 0.21; peakKiB 162256; minAvailableKiB 6768388
+CHECK AguaLArenaMemoLogicalMiss
+Chars 152 - 228 [From~Stdlib~Require~Import~Lis...] 0.124 secs (0.104u,0.019s)
+Chars 229 - 407 [From~ConLeche~Require~Import~X...] 0.019 secs (0.013u,0.005s)
+Chars 408 - 578 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 579 - 598 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 599 - 624 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 625 - 658 [Module~AguaLArenaMemoLogicalMiss.] 0. secs (0.u,0.s)
+Chars 659 - 878 [Theorem~memo_model_miss~K~V~sc...] 0.001 secs (0.u,0.s)
+Chars 879 - 885 [Proof.] 0. secs (0.u,0.s)
+Chars 888 - 935 [intros~[_~[_~[_~[_~[_~Complete...] 0. secs (0.u,0.s)
+Chars 938 - 967 [unfold~memoFindModel~in~Miss.] 0. secs (0.u,0.s)
+Chars 970 - 1208 [destruct~~(memo_probe_miss_pat...] 0. secs (0.u,0.s)
+Chars 1211 - 1270 [unfold~memoProbeWord~in~Free,~...] 0. secs (0.u,0.s)
+Chars 1273 - 1399 [change~~~(memoSlotStamp~schema...] 0.001 secs (0.001u,0.s)
+Chars 1402 - 1764 [assert~~(PathModel~:~~~forall~...] 0. secs (0.u,0.s)
+Chars 1767 - 1768 [{] 0. secs (0.u,0.s)
+Chars 1769 - 1860 [intros~earlier~Before;~special...] 0. secs (0.u,0.s)
+Chars 1861 - 1862 [}] 0. secs (0.u,0.s)
+Chars 1865 - 1903 [clear~Path;~rename~PathModel~i...] 0. secs (0.u,0.s)
+Chars 1906 - 1982 [destruct~(f~(decodeKey~K~codec...] 0. secs (0.u,0.s)
+Chars 1985 - 2094 [destruct~(Complete~(decodeKey~...] 0. secs (0.u,0.s)
+Chars 2097 - 2209 [rewrite~(codec_roundtrip~K~cod...] 0. secs (0.u,0.s)
+Chars 2212 - 2283 [exfalso;~destruct~(Nat.lt_ge_c...] 0. secs (0.u,0.s)
+Chars 2286 - 2287 [-] 0. secs (0.u,0.s)
+Chars 2288 - 2342 [exact~(proj2~(Path~position~Be...] 0. secs (0.u,0.s)
+Chars 2345 - 2346 [-] 0. secs (0.u,0.s)
+Chars 2347 - 2408 [destruct~(Nat.eq_dec~position~...] 0. secs (0.u,0.s)
+Chars 2413 - 2414 [+] 0. secs (0.u,0.s)
+Chars 2415 - 2448 [subst~position;~exact~(Free~Li...] 0. secs (0.u,0.s)
+Chars 2453 - 2454 [+] 0. secs (0.u,0.s)
+Chars 2455 - 2498 [exact~(Free~(Earlier~distance~...] 0.001 secs (0.001u,0.s)
+Chars 2499 - 2503 [Qed.] 22.162 secs (22.137u,0.011s)
+Closed under the global context
+Chars 2504 - 2538 [Print~Assumptions~memo_model_m...] 0.188 secs (0.187u,0.001s)
+Chars 2539 - 2569 [End~AguaLArenaMemoLogicalMiss.] 0. secs (0.u,0.s)
+EXIT AguaLArenaMemoLogicalMiss 0; seconds 22.56; peakKiB 218004; minAvailableKiB 4848992
+CHECK AguaLArenaMemoFrameRelation
+Chars 141 - 193 [From~Stdlib~Require~Import~Lis...] 0.119 secs (0.096u,0.023s)
+Chars 194 - 307 [From~ConLeche~Require~Import~X...] 0.028 secs (0.018u,0.007s)
+Chars 308 - 399 [Import~X64Words~AguaL~AguaLAre...] 0. secs (0.u,0.s)
+Chars 400 - 425 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 426 - 461 [Module~AguaLArenaMemoFrameRela...] 0. secs (0.u,0.s)
+Chars 462 - 676 [Theorem~memo_frame_relation~K~...] 0.001 secs (0.001u,0.s)
+Chars 677 - 683 [Proof.] 0. secs (0.u,0.s)
+Chars 686 - 750 [intros~Frame~Values~[Room~[Sta...] 0. secs (0.u,0.s)
+Chars 753 - 837 [destruct~(memo_frame_header~sc...] 0. secs (0.u,0.s)
+Chars 840 - 910 [unfold~MemoRelation;~split;~[~...] 0. secs (0.u,0.s)
+Chars 913 - 1005 [split;~~[~rewrite~StampEq;~exa...] 0. secs (0.u,0.s)
+Chars 1008 - 1055 [unfold~MemoAt;~rewrite~StampEq...] 0. secs (0.u,0.s)
+Chars 1058 - 1059 [-] 0. secs (0.u,0.s)
+Chars 1060 - 1165 [intros~j~Inside~Live~Allowed;~...] 0. secs (0.u,0.s)
+Chars 1170 - 1230 [rewrite~S~in~Live;~rewrite~K1~...] 0. secs (0.u,0.s)
+Chars 1235 - 1323 [destruct~(At~j~Inside~Live~All...] 0. secs (0.u,0.s)
+Chars 1328 - 1384 [exists~v;~split;~[~exact~Found...] 0. secs (0.u,0.s)
+Chars 1387 - 1388 [-] 0. secs (0.u,0.s)
+Chars 1389 - 1395 [split.] 0. secs (0.u,0.s)
+Chars 1400 - 1401 [+] 0. secs (0.u,0.s)
+Chars 1402 - 1460 [intros~j~j'~Inside~Inside'~Liv...] 0. secs (0.u,0.s)
+Chars 1467 - 1543 [destruct~(memo_frame_entries~s...] 0. secs (0.u,0.s)
+Chars 1550 - 1631 [destruct~(memo_frame_entries~s...] 0. secs (0.u,0.s)
+Chars 1638 - 1746 [rewrite~S~in~Live;~rewrite~S'~...] 0. secs (0.u,0.s)
+Chars 1753 - 1819 [exact~(Unique~j~j'~Inside~Insi...] 0. secs (0.u,0.s)
+Chars 1824 - 1825 [+] 0. secs (0.u,0.s)
+Chars 1826 - 1925 [intros~x~v~Found;~~destruct~(R...] 0. secs (0.u,0.s)
+Chars 1932 - 1991 [split;~[~exact~Decode~|~split;...] 0. secs (0.u,0.s)
+Chars 1998 - 2200 [destruct~~(memo_frame_entries~...] 0. secs (0.u,0.s)
+Chars 2207 - 2281 [rewrite~S,~Key1,~Key2;~split;~...] 0. secs (0.u,0.s)
+Chars 2288 - 2491 [intros~earlier~Before;~~rewrit...] 0. secs (0.u,0.s)
+Chars 2498 - 2526 [exact~(Path~earlier~Before).] 0. secs (0.u,0.s)
+Chars 2527 - 2531 [Qed.] 0.008 secs (0.007u,0.s)
+Closed under the global context
+Chars 2532 - 2570 [Print~Assumptions~memo_frame_r...] 0.013 secs (0.011u,0.002s)
+Chars 2571 - 2603 [End~AguaLArenaMemoFrameRelation.] 0. secs (0.u,0.s)
+EXIT AguaLArenaMemoFrameRelation 0; seconds 0.28; peakKiB 190240; minAvailableKiB 6747792
+CHECK AguaLFrontTableRelation
+Chars 153 - 244 [From~Stdlib~Require~Import~Lis...] 0.13 secs (0.118u,0.012s)
+Chars 245 - 434 [From~ConLeche~Require~Import~X...] 0.018 secs (0.016u,0.001s)
+Chars 435 - 616 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 617 - 636 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 637 - 662 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 663 - 694 [Module~AguaLFrontTableRelation.] 0. secs (0.u,0.s)
+Chars 695 - 1348 [Record~FrontTableRelation~arra...] 0.003 secs (0.002u,0.s)
+Chars 1349 - 1776 [Theorem~front_table_get~p~fuel...] 0.001 secs (0.u,0.001s)
+Chars 1777 - 1783 [Proof.] 0. secs (0.u,0.s)
+Chars 1786 - 1892 [intros~Get~Find~Relation~Run;~...] 0. secs (0.u,0.s)
+Chars 1895 - 1986 [destruct~(Z_lt_ge_dec~(U~i)~(U...] 0. secs (0.u,0.s)
+Chars 1989 - 1990 [-] 0. secs (0.u,0.s)
+Chars 1991 - 2132 [destruct~~(front_id_get_dense_...] 0. secs (0.u,0.s)
+Chars 2137 - 2198 [split;~[~exact~State~|~exists~...] 0. secs (0.u,0.s)
+Chars 2203 - 2283 [destruct~(Dense~i~Inside)~as~[...] 0. secs (0.u,0.s)
+Chars 2286 - 2287 [-] 0. secs (0.u,0.s)
+Chars 2288 - 2490 [apply~Z.ge_le~in~Outside;~~des...] 0. secs (0.u,0.s)
+Chars 2495 - 2601 [split;~~[~exact~State~~|~exist...] 0. secs (0.u,0.s)
+Chars 2602 - 2606 [Qed.] 0.002 secs (0.002u,0.s)
+Chars 2607 - 3007 [Theorem~front_table_zero~array...] 0. secs (0.u,0.s)
+Chars 3008 - 3014 [Proof.] 0. secs (0.u,0.s)
+Chars 3017 - 3079 [intros~Size~Control~Room~Ctl~E...] 0. secs (0.u,0.s)
+Chars 3082 - 3083 [-] 0. secs (0.u,0.s)
+Chars 3084 - 3124 [rewrite~Ctl;~change~(U~(W~0))~...] 0.003 secs (0.002u,0.s)
+Chars 3127 - 3128 [-] 0. secs (0.u,0.s)
+Chars 3129 - 3228 [intros~i~Inside;~rewrite~Ctl~i...] 0.001 secs (0.001u,0.s)
+Chars 3231 - 3232 [-] 0. secs (0.u,0.s)
+Chars 3233 - 3310 [exists~(fun~_~=>~None);~split;...] 0.292 secs (0.29u,0.001s)
+Chars 3311 - 3315 [Qed.] 0.001 secs (0.001u,0.s)
+Closed under the global context
+Chars 3316 - 3350 [Print~Assumptions~front_table_...] 0.204 secs (0.202u,0.001s)
+Closed under the global context
+Chars 3351 - 3386 [Print~Assumptions~front_table_...] 0.205 secs (0.204u,0.s)
+Chars 3387 - 3415 [End~AguaLFrontTableRelation.] 0. secs (0.u,0.s)
+EXIT AguaLFrontTableRelation 0; seconds 0.95; peakKiB 217628; minAvailableKiB 6713232
+CHECK AguaLFrontTableWriteFrame
+Chars 142 - 194 [From~Stdlib~Require~Import~Lis...] 0.119 secs (0.105u,0.014s)
+Chars 195 - 395 [From~ConLeche~Require~Import~X...] 0.028 secs (0.02u,0.007s)
+Chars 396 - 574 [Import~X64Words~AguaL~AguaLBce...] 0. secs (0.u,0.s)
+Chars 575 - 600 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 601 - 634 [Module~AguaLFrontTableWriteFrame.] 0. secs (0.u,0.s)
+Chars 635 - 755 [Lemma~front_half_size~m~array~...] 0. secs (0.u,0.s)
+Chars 756 - 762 [Proof.] 0. secs (0.u,0.s)
+Chars 763 - 793 [unfold~set32;~apply~size_set64.] 0. secs (0.u,0.s)
+Chars 794 - 798 [Qed.] 0. secs (0.u,0.s)
+Chars 799 - 956 [Lemma~front_half_control~m~arr...] 0. secs (0.u,0.s)
+Chars 957 - 963 [Proof.] 0. secs (0.u,0.s)
+Chars 964 - 1094 [intro~Other;~unfold~set32;~app...] 0. secs (0.u,0.s)
+Chars 1095 - 1099 [Qed.] 0. secs (0.u,0.s)
+Chars 1100 - 1251 [Theorem~front_half_memo_frame~...] 0. secs (0.u,0.s)
+Chars 1252 - 1258 [Proof.] 0. secs (0.u,0.s)
+Chars 1261 - 1284 [intros~Ctl~Array;~split.] 0. secs (0.u,0.s)
+Chars 1287 - 1288 [-] 0. secs (0.u,0.s)
+Chars 1289 - 1387 [unfold~set32;~apply~words_set6...] 0. secs (0.u,0.s)
+Chars 1390 - 1391 [-] 0. secs (0.u,0.s)
+Chars 1392 - 1457 [split;~[~apply~front_half_cont...] 0. secs (0.u,0.s)
+Chars 1458 - 1462 [Qed.] 0. secs (0.u,0.s)
+Chars 1463 - 1634 [Theorem~front_counter_memo_fra...] 0. secs (0.u,0.s)
+Chars 1635 - 1641 [Proof.] 0. secs (0.u,0.s)
+Chars 1644 - 1671 [intros~Array~Control;~split.] 0. secs (0.u,0.s)
+Chars 1674 - 1675 [-] 0. secs (0.u,0.s)
+Chars 1676 - 1761 [apply~words_set64_other;~intro...] 0. secs (0.u,0.s)
+Chars 1764 - 1765 [-] 0. secs (0.u,0.s)
+Chars 1766 - 1830 [split;~[~apply~read_word_set64...] 0. secs (0.u,0.s)
+Chars 1831 - 1835 [Qed.] 0. secs (0.u,0.s)
+Chars 1836 - 1997 [Theorem~front_sparse_framed~sc...] 0. secs (0.u,0.s)
+Chars 1998 - 2004 [Proof.] 0. secs (0.u,0.s)
+Chars 2005 - 2086 [intro~Frame;~apply~memo_frame_...] 0.302 secs (0.297u,0.004s)
+Chars 2087 - 2091 [Qed.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 2092 - 2130 [Print~Assumptions~front_sparse...] 0.01 secs (0.01u,0.s)
+Chars 2131 - 2161 [End~AguaLFrontTableWriteFrame.] 0. secs (0.u,0.s)
+EXIT AguaLFrontTableWriteFrame 0; seconds 0.52; peakKiB 212968; minAvailableKiB 6585788
+CHECK AguaLFrontTableOverwrite
+Chars 148 - 239 [From~Stdlib~Require~Import~Lis...] 0.123 secs (0.094u,0.028s)
+Chars 240 - 444 [From~ConLeche~Require~Import~X...] 0.027 secs (0.022u,0.005s)
+Chars 445 - 641 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 642 - 661 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 662 - 687 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 688 - 720 [Module~AguaLFrontTableOverwrite.] 0. secs (0.u,0.s)
+Chars 721 - 821 [Definition~bindFront~(table~:~...] 0. secs (0.u,0.s)
+Chars 822 - 839 [#[local]~Opaque~U~W.] 0. secs (0.u,0.s)
+Chars 840 - 1239 [Theorem~front_table_overwrite~...] 0.001 secs (0.001u,0.s)
+Chars 1240 - 1246 [Proof.] 0. secs (0.u,0.s)
+Chars 1249 - 1339 [intros~Ctl~Array~[Size~Control...] 0. secs (0.u,0.s)
+Chars 1342 - 1491 [assert~~(Counter~:~~~readWord~...] 0. secs (0.u,0.s)
+Chars 1494 - 1506 [constructor.] 0. secs (0.u,0.s)
+Chars 1509 - 1510 [-] 0. secs (0.u,0.s)
+Chars 1511 - 1546 [rewrite~front_half_size;~exact...] 0. secs (0.u,0.s)
+Chars 1549 - 1550 [-] 0. secs (0.u,0.s)
+Chars 1551 - 1589 [rewrite~front_half_size;~exact...] 0. secs (0.u,0.s)
+Chars 1592 - 1593 [-] 0. secs (0.u,0.s)
+Chars 1594 - 1639 [rewrite~Counter,~front_half_si...] 0. secs (0.u,0.s)
+Chars 1642 - 1643 [-] 0. secs (0.u,0.s)
+Chars 1644 - 1729 [intros~j~Bound;~rewrite~Counte...] 0. secs (0.u,0.s)
+Chars 1734 - 1735 [+] 0. secs (0.u,0.s)
+Chars 1736 - 1767 [apply~eqb_spec~in~Same;~subst~j.] 0. secs (0.u,0.s)
+Chars 1774 - 1898 [rewrite~front_dense_write_hand...] 0. secs (0.u,0.s)
+Chars 1903 - 1904 [+] 0. secs (0.u,0.s)
+Chars 1905 - 1997 [apply~eqb_false~in~Same;~rewri...] 0. secs (0.u,0.s)
+Chars 2000 - 2001 [-] 0. secs (0.u,0.s)
+Chars 2002 - 2022 [exists~sparse;~split.] 0. secs (0.u,0.s)
+Chars 2027 - 2028 [+] 0. secs (0.u,0.s)
+Chars 2029 - 2121 [apply~front_sparse_framed~with...] 0. secs (0.u,0.s)
+Chars 2126 - 2127 [+] 0. secs (0.u,0.s)
+Chars 2128 - 2170 [intros~j~Beyond;~rewrite~Count...] 0. secs (0.u,0.s)
+Chars 2177 - 2246 [assert~(Different~:~j~<>~i)~by...] 0.001 secs (0.001u,0.s)
+Chars 2253 - 2341 [unfold~bindFront;~rewrite~(pro...] 0. secs (0.u,0.s)
+Chars 2342 - 2346 [Qed.] 0.002 secs (0.002u,0.s)
+Chars 2347 - 2918 [Theorem~front_table_overwrite_...] 0.001 secs (0.001u,0.s)
+Chars 2919 - 2925 [Proof.] 0. secs (0.u,0.s)
+Chars 2928 - 2977 [intros~Lookup~Ctl~Array~Relati...] 0. secs (0.u,0.s)
+Chars 2980 - 3148 [destruct~~(front_id_put_overwr...] 0. secs (0.u,0.s)
+Chars 3151 - 3247 [split;~~[~exact~Values~~|~spli...] 0. secs (0.u,0.s)
+Chars 3248 - 3252 [Qed.] 0.001 secs (0.001u,0.s)
+Closed under the global context
+Chars 3253 - 3298 [Print~Assumptions~front_table_...] 0.218 secs (0.212u,0.005s)
+Chars 3299 - 3328 [End~AguaLFrontTableOverwrite.] 0. secs (0.u,0.s)
+EXIT AguaLFrontTableOverwrite 0; seconds 0.47; peakKiB 215052; minAvailableKiB 6536160
+CHECK AguaLFrontTableAppend
+Chars 157 - 248 [From~Stdlib~Require~Import~Lis...] 0.115 secs (0.093u,0.021s)
+Chars 249 - 507 [From~ConLeche~Require~Import~X...] 0.026 secs (0.021u,0.005s)
+Chars 508 - 758 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 759 - 778 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 779 - 804 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 805 - 834 [Module~AguaLFrontTableAppend.] 0. secs (0.u,0.s)
+Chars 835 - 852 [#[local]~Opaque~U~W.] 0. secs (0.u,0.s)
+Chars 853 - 1307 [Theorem~front_table_append~arr...] 0.001 secs (0.001u,0.s)
+Chars 1308 - 1314 [Proof.] 0. secs (0.u,0.s)
+Chars 1317 - 1423 [intros~Ctl~Array~MemoCtl~Stamp...] 0. secs (0.u,0.s)
+Chars 1426 - 1496 [assert~(Room~:~U~i~+~1~<=~2~*~...] 0. secs (0.u,0.s)
+Chars 1499 - 1500 [{] 0. secs (0.u,0.s)
+Chars 1501 - 1618 [apply~Z.ltb_lt~in~Half;~pose~p...] 0.006 secs (0.005u,0.s)
+Chars 1619 - 1620 [}] 0. secs (0.u,0.s)
+Chars 1623 - 1664 [assert~(Increment~:~U~(add~i~(...] 0. secs (0.u,0.s)
+Chars 1667 - 1668 [{] 0. secs (0.u,0.s)
+Chars 1669 - 1822 [rewrite~add_unsigned,~one_unsi...] 0.002 secs (0.002u,0.s)
+Chars 1823 - 1824 [}] 0. secs (0.u,0.s)
+Chars 1827 - 1923 [assert~~(Counter~:~~~readWord~...] 0. secs (0.u,0.s)
+Chars 1926 - 1927 [{] 0. secs (0.u,0.s)
+Chars 1928 - 2023 [apply~front_id_append_prefix;~...] 0. secs (0.u,0.s)
+Chars 2024 - 2025 [}] 0. secs (0.u,0.s)
+Chars 2028 - 2138 [assert~~(Sizes~:~~~forall~a,~~...] 0. secs (0.u,0.s)
+Chars 2141 - 2142 [{] 0. secs (0.u,0.s)
+Chars 2143 - 2219 [intro~a;~unfold~frontIdAppend;...] 0. secs (0.u,0.s)
+Chars 2220 - 2221 [}] 0. secs (0.u,0.s)
+Chars 2224 - 2236 [constructor.] 0. secs (0.u,0.s)
+Chars 2239 - 2240 [-] 0. secs (0.u,0.s)
+Chars 2241 - 2266 [rewrite~Sizes;~exact~Size.] 0. secs (0.u,0.s)
+Chars 2269 - 2270 [-] 0. secs (0.u,0.s)
+Chars 2271 - 2299 [rewrite~Sizes;~exact~Control.] 0. secs (0.u,0.s)
+Chars 2302 - 2303 [-] 0. secs (0.u,0.s)
+Chars 2304 - 2347 [rewrite~Counter,~Increment,~Si...] 0. secs (0.u,0.s)
+Chars 2350 - 2351 [-] 0. secs (0.u,0.s)
+Chars 2352 - 2447 [intros~j~Bound;~rewrite~Counte...] 0. secs (0.u,0.s)
+Chars 2452 - 2453 [+] 0. secs (0.u,0.s)
+Chars 2454 - 2574 [apply~eqb_spec~in~Same;~subst~...] 0. secs (0.u,0.s)
+Chars 2579 - 2580 [+] 0. secs (0.u,0.s)
+Chars 2581 - 2649 [apply~eqb_false~in~Same;~rewri...] 0.001 secs (0.001u,0.s)
+Chars 2656 - 2687 [apply~Dense;~rewrite~<-~Frontier.] 0. secs (0.u,0.s)
+Chars 2694 - 2778 [assert~(Different~:~U~j~<>~U~i...] 0.001 secs (0.001u,0.s)
+Chars 2781 - 2782 [-] 0. secs (0.u,0.s)
+Chars 2783 - 2803 [exists~sparse;~split.] 0. secs (0.u,0.s)
+Chars 2808 - 2809 [+] 0. secs (0.u,0.s)
+Chars 2810 - 2897 [unfold~frontIdAppend;~~apply~f...] 0. secs (0.u,0.s)
+Chars 2904 - 2905 [*] 0. secs (0.u,0.s)
+Chars 2906 - 2948 [apply~front_counter_memo_frame...] 0. secs (0.u,0.s)
+Chars 2955 - 2956 [*] 0. secs (0.u,0.s)
+Chars 2957 - 3049 [apply~front_sparse_framed~with...] 0. secs (0.u,0.s)
+Chars 3054 - 3055 [+] 0. secs (0.u,0.s)
+Chars 3056 - 3108 [intros~j~Beyond;~rewrite~Count...] 0. secs (0.u,0.s)
+Chars 3115 - 3184 [assert~(Different~:~j~<>~i)~by...] 0. secs (0.u,0.s)
+Chars 3191 - 3289 [unfold~bindFront;~rewrite~(pro...] 0.001 secs (0.001u,0.s)
+Chars 3290 - 3294 [Qed.] 0.005 secs (0.005u,0.s)
+Chars 3295 - 3980 [Theorem~front_table_append_cal...] 0.001 secs (0.001u,0.s)
+Chars 3981 - 3987 [Proof.] 0. secs (0.u,0.s)
+Chars 3990 - 4060 [intros~Lookup~Ctl~Array~MemoCt...] 0. secs (0.u,0.s)
+Chars 4063 - 4245 [destruct~~(front_id_put_append...] 0. secs (0.u,0.s)
+Chars 4248 - 4341 [split;~~[~exact~Values~~|~spli...] 0. secs (0.u,0.s)
+Chars 4342 - 4346 [Qed.] 0.001 secs (0.001u,0.s)
+Closed under the global context
+Chars 4347 - 4389 [Print~Assumptions~front_table_...] 0.211 secs (0.206u,0.004s)
+Chars 4390 - 4416 [End~AguaLFrontTableAppend.] 0. secs (0.u,0.s)
+EXIT AguaLFrontTableAppend 0; seconds 0.48; peakKiB 217192; minAvailableKiB 6506236

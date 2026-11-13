@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-13T20:14:23.131042+00:00",
+  "recorded_utc": "2026-11-13T20:28:22.463119+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -2937,6 +2937,20 @@
       "log": "logs/checker-front-sparse-target-kernel.log",
       "manifest": "x64/checker-front-sparse-checkpoint.json",
       "scope": "Target-only audit with exact audited dependency reuse. Literal nsp_find and lsp_find definitions compute to the proved exact memo template. Their successful full invocations return the finite stamped-key probe result and preserve caller state. Both actual name_get and level_get have complete dense-or-sparse success classification, with real packed-lane values in the dense branch and real memo slot values in the sparse hit branch. Logical sparse-map update/preservation and initialization bindings remain open."
+    },
+    "x64_front_table": {
+      "command": "Independent generic1671 full recursive audit and literal checker2074 target audit with exact audited dependencies",
+      "exit_code": 0,
+      "log": "logs/x64-1671-front-table-kernel.log",
+      "manifest": "x64/front-table-checkpoint.json",
+      "scope": "Full recursive generic audit. Actual finite memo hits recover logical map values and misses prove absence using arbitrary collision paths. Physical frames preserve nonempty memo maps. A word-ID specialization of upstream TblR retains actual array-size, control-bound, prefix and 32-bit handle obligations, proves complete dense/sparse successful reads and empty initialization, and is preserved by both actual dense overwrite and frontier insertion. No-wrap of the increment is derived from packed capacity. Sparse insertion/growth, source Nat-ID correspondence and complete parser initialization/acceptance remain open."
+    },
+    "x64_literal_front_table": {
+      "command": "Independent generic1671 full recursive audit and literal checker2074 target audit with exact audited dependencies",
+      "exit_code": 0,
+      "log": "logs/checker-front-table-target-kernel.log",
+      "manifest": "x64/checker-front-table-checkpoint.json",
+      "scope": "Target-only audit with exact audited dependency reuse. Both actual name_get and level_get now return their logical table binding, a bounded 32-bit handle, under the word-ID TblR specialization. Both actual dense name_put/level_put branches preserve the complete table relation with the requested binding updated, including all nonempty sparse entries, and restore caller locals. Sparse insertion/growth, source Nat-ID correspondence and complete parser initialization/acceptance remain open."
     }
   },
   "latest_source_sha256": {
@@ -3259,7 +3273,7 @@
     "rocq/AguaLFrameLocals.v": "a0881f34f29803f992322d70caa45104ea2f91e4497688ea548cae1fe201999e",
     "rocq/AguaLStackCheckOwnership.v": "89d1610d882947d214c2e6fc02471fe9c7bff7878a6ba25da463466d4323ba8c",
     "rocq/AguaLTests.v": "4bfd0efdeed6459705c34aaa2e0d84315b35ec14788ed4132913927538a37489",
-    "verification/x64/verify_components.sh": "1c1e537c1677bf2229c5fbe211d9779cd02e70b7cb1b27cdfd6c13d43507626b",
+    "verification/x64/verify_components.sh": "dbcd99bc9a546a5d16f8c75b5bda9863fce9a6aa5f5271d89e3dc93b40638cd3",
     "rocq/X64CallHoare.v": "abcb8df9371ab1737666fe6a5fb25e745117fd89fd71c1fd3401cb47379ed70e",
     "rocq/X64WhileHoare.v": "52a8f4369d8f8edbed822257c1d9dcf8f92626dec9793cb4a39d5f0d8e13bc2b",
     "rocq/AguaLWhileCommand.v": "b140c60397634ec4b26c32e16ca6fb303cb435ec9f4a41082ec74b0f62a46b39",
@@ -7432,7 +7446,21 @@
     "verification/x64/front-sparse-checkpoint.json": "a1a9fdf4bf9effea7b4af27e8473d16682f58e410d8345f9edc4bfd5d08f7bbd",
     "verification/x64/checker-front-decoding-checkpoint.json": "bd5abfcc20282bb436f97534ab76de50eb5ffe70f75d51846ce9f5268c5f2c92",
     "verification/x64/verify_checker_front_sparse.py": "81f666661648f8490f78a397014afea03fe5a59e6a557d1df912fbd28def13ae",
-    "verification/x64/front_sparse_read_checker.py": "b6a6c04404043d293212899ff8987b647983d4b41f6ab0a16a9d9f63d5fde9ea"
+    "verification/x64/front_sparse_read_checker.py": "b6a6c04404043d293212899ff8987b647983d4b41f6ab0a16a9d9f63d5fde9ea",
+    "rocq/AguaLArenaMemoProbeHit.v": "a985460d69d1e1d3152be98fcb767710ad155cad0a9a82059a56f2586f2b8387",
+    "rocq/AguaLArenaMemoLogicalHit.v": "7d7c1824a29cfe9d2939b814115972210954aade3de18e280b69926384e40ebc",
+    "rocq/AguaLFrontIdSparseRelation.v": "4ec37570cdb77fde1fc00546f0012df9d01b6db010c658bf703f74b6ffb50ca9",
+    "rocq/AguaLArenaMemoProbeMiss.v": "97570f6a36959fcd6426f101edf79fe28816653b4038d78a29efec4f56565d42",
+    "rocq/AguaLArenaMemoLogicalMiss.v": "585218747f74386ba452810dd3a12e48008930b55c03b7bd0997720f59397a29",
+    "rocq/AguaLArenaMemoFrameRelation.v": "bc97617a650279388d36bc8363eefa51f54565fa7c5108b073d2a3e4700dbfb8",
+    "rocq/AguaLFrontTableRelation.v": "29b90f11d7b939fee37b9ce47dd11b74279d047b1288cac052488aeaaf47a246",
+    "rocq/AguaLFrontTableWriteFrame.v": "b7f5528ca44f94a7fd698d35312d20f3876b9e32097290de43f9a2dca2b338a0",
+    "rocq/AguaLFrontTableOverwrite.v": "7faa72ec0692f1e4cf4ce3a42cc2b512735af325b644db3507398bc036266f5b",
+    "rocq/AguaLFrontTableAppend.v": "2ed7ddb3df8d18c4eb77fbadf55156daccdf737f7b14e2996b02d8094590eae4",
+    "verification/x64/front-table-checkpoint.json": "be644fa9e4626508f63e53d4e132dc60e57ed19a3229f9c2b48adc3e4df9e284",
+    "verification/x64/checker-front-sparse-checkpoint.json": "14013c8f652b5120bd7146afe9d2afe0e0c6695699feafa57659ff066105e9c6",
+    "verification/x64/verify_checker_front_table.py": "a74b243892e6f876e1f17c5df7191b975d06e0e04bb9d267fc369a5605398e6b",
+    "verification/x64/front_table_checker.py": "cda3f12575900bcc39b2d210307879703514f006e9ce5af1614637309b735003"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
