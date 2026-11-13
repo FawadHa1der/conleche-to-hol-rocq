@@ -1,0 +1,130 @@
+CHECK AguaCheckerFrontSparseRead
+Chars 162 - 229 [From~Stdlib~Require~Import~Lis...] 0.122 secs (0.096u,0.026s)
+Chars 230 - 506 [From~ConLeche~Require~Import~X...] 0.04 secs (0.035u,0.004s)
+Chars 507 - 671 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 672 - 691 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 692 - 716 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 717 - 742 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 743 - 842 [Theorem~checker_nsp_find_defin...] 0. secs (0.u,0.s)
+Chars 843 - 849 [Proof.] 0. secs (0.u,0.s)
+Chars 850 - 873 [vm_compute;~reflexivity.] 0.076 secs (0.074u,0.001s)
+Chars 874 - 878 [Qed.] 0.012 secs (0.012u,0.s)
+Chars 879 - 1000 [Theorem~checker_nsp_find_looku...] 0.001 secs (0.001u,0.s)
+Chars 1001 - 1007 [Proof.] 0. secs (0.u,0.s)
+Chars 1008 - 1069 [rewrite~<-~checker_nsp_find_de...] 0.945 secs (0.938u,0.006s)
+Chars 1070 - 1074 [Qed.] 0.01 secs (0.01u,0.s)
+Chars 1075 - 1174 [Theorem~checker_lsp_find_defin...] 0. secs (0.u,0.s)
+Chars 1175 - 1181 [Proof.] 0. secs (0.u,0.s)
+Chars 1182 - 1205 [vm_compute;~reflexivity.] 0.096 secs (0.095u,0.s)
+Chars 1206 - 1210 [Qed.] 0.011 secs (0.011u,0.s)
+Chars 1211 - 1332 [Theorem~checker_lsp_find_looku...] 0. secs (0.u,0.s)
+Chars 1333 - 1339 [Proof.] 0. secs (0.u,0.s)
+Chars 1340 - 1401 [rewrite~<-~checker_lsp_find_de...] 0.054 secs (0.052u,0.001s)
+Chars 1402 - 1406 [Qed.] 0.011 secs (0.011u,0.s)
+Chars 1407 - 1445 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 1446 - 1719 [Theorem~checker_nsp_find_probe...] 0.001 secs (0.001u,0.s)
+Chars 1720 - 1726 [Proof.] 0. secs (0.u,0.s)
+Chars 1727 - 1803 [intro~Run;~eapply~memo_find_in...] 0. secs (0.u,0.s)
+Chars 1804 - 1808 [Qed.] 0. secs (0.u,0.s)
+Chars 1809 - 2242 [Theorem~checker_name_get_spars...] 0.001 secs (0.001u,0.s)
+Chars 2243 - 2249 [Proof.] 0. secs (0.u,0.s)
+Chars 2252 - 2508 [intros~Outside~Run;~~eapply~~~...] 0.001 secs (0.001u,0.s)
+Chars 2509 - 2513 [Qed.] 0. secs (0.u,0.s)
+Chars 2514 - 3057 [Theorem~checker_name_get_compl...] 0.001 secs (0.001u,0.s)
+Chars 3058 - 3064 [Proof.] 0. secs (0.u,0.s)
+Chars 3067 - 3171 [intro~Run;~~destruct~(Z_lt_ge_...] 0.001 secs (0.001u,0.s)
+Chars 3174 - 3175 [-] 0. secs (0.u,0.s)
+Chars 3176 - 3265 [destruct~(checker_name_get_den...] 0. secs (0.u,0.s)
+Chars 3270 - 3322 [split;~[~exact~State~|~left;~e...] 0. secs (0.u,0.s)
+Chars 3325 - 3326 [-] 0. secs (0.u,0.s)
+Chars 3327 - 3427 [destruct~(checker_name_get_spa...] 0. secs (0.u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaCheckerFrontSparseRead.v", line 47, characters 64-71:
+Error:
+In environment
+fuel : nat
+state : AguaL.state
+i : word
+values : list word
+final : AguaL.state
+Run :
+  invoke AguaCheckerSourceProgram (exec AguaCheckerSourceProgram fuel)
+    "name_get" [i] state =
+  Ok (values, final)
+Outside : U i >= U (readWord (heap state) (tier0 1) (W 70))
+The term "Outside" has type
+ "U i >= U (readWord (heap state) (tier0 1) (W 70))"
+while it is expected to have type
+ "U (readWord (heap state) (tier0 1) (W 70)) <= U i"
+(cannot unify "(U (readWord (heap state) (tier0 1) (W 70)) ?= U i)%Z = Gt"
+and "(U i ?= U (readWord (heap state) (tier0 1) (W 70)))%Z = Lt").
+
+EXIT AguaCheckerFrontSparseRead 1; seconds 1.48; peakKiB 295504; minAvailableKiB 6641132
+CHECK AguaCheckerFrontSparseRead
+Chars 162 - 229 [From~Stdlib~Require~Import~Lis...] 0.116 secs (0.092u,0.023s)
+Chars 230 - 506 [From~ConLeche~Require~Import~X...] 0.039 secs (0.032u,0.007s)
+Chars 507 - 671 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 672 - 691 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 692 - 716 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 717 - 742 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 743 - 842 [Theorem~checker_nsp_find_defin...] 0. secs (0.u,0.s)
+Chars 843 - 849 [Proof.] 0. secs (0.u,0.s)
+Chars 850 - 873 [vm_compute;~reflexivity.] 0.077 secs (0.077u,0.s)
+Chars 874 - 878 [Qed.] 0.012 secs (0.012u,0.s)
+Chars 879 - 1000 [Theorem~checker_nsp_find_looku...] 0.001 secs (0.001u,0.s)
+Chars 1001 - 1007 [Proof.] 0. secs (0.u,0.s)
+Chars 1008 - 1069 [rewrite~<-~checker_nsp_find_de...] 0.939 secs (0.936u,0.002s)
+Chars 1070 - 1074 [Qed.] 0.011 secs (0.011u,0.s)
+Chars 1075 - 1174 [Theorem~checker_lsp_find_defin...] 0. secs (0.u,0.s)
+Chars 1175 - 1181 [Proof.] 0. secs (0.u,0.s)
+Chars 1182 - 1205 [vm_compute;~reflexivity.] 0.097 secs (0.097u,0.s)
+Chars 1206 - 1210 [Qed.] 0.011 secs (0.011u,0.s)
+Chars 1211 - 1332 [Theorem~checker_lsp_find_looku...] 0. secs (0.u,0.s)
+Chars 1333 - 1339 [Proof.] 0. secs (0.u,0.s)
+Chars 1340 - 1401 [rewrite~<-~checker_lsp_find_de...] 0.054 secs (0.051u,0.003s)
+Chars 1402 - 1406 [Qed.] 0.01 secs (0.01u,0.s)
+Chars 1407 - 1445 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 1446 - 1719 [Theorem~checker_nsp_find_probe...] 0.001 secs (0.001u,0.s)
+Chars 1720 - 1726 [Proof.] 0. secs (0.u,0.s)
+Chars 1727 - 1803 [intro~Run;~eapply~memo_find_in...] 0. secs (0.u,0.s)
+Chars 1804 - 1808 [Qed.] 0. secs (0.u,0.s)
+Chars 1809 - 2242 [Theorem~checker_name_get_spars...] 0.002 secs (0.001u,0.s)
+Chars 2243 - 2249 [Proof.] 0. secs (0.u,0.s)
+Chars 2252 - 2508 [intros~Outside~Run;~~eapply~~~...] 0.001 secs (0.u,0.001s)
+Chars 2509 - 2513 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 2514 - 3057 [Theorem~checker_name_get_compl...] 0.002 secs (0.002u,0.s)
+Chars 3058 - 3064 [Proof.] 0. secs (0.u,0.s)
+Chars 3067 - 3171 [intro~Run;~~destruct~(Z_lt_ge_...] 0.002 secs (0.002u,0.s)
+Chars 3174 - 3175 [-] 0. secs (0.u,0.s)
+Chars 3176 - 3265 [destruct~(checker_name_get_den...] 0.001 secs (0.001u,0.s)
+Chars 3270 - 3322 [split;~[~exact~State~|~left;~e...] 0.004 secs (0.u,0.002s)
+Chars 3325 - 3326 [-] 0. secs (0.u,0.s)
+Chars 3327 - 3452 [apply~Z.ge_le~in~Outside;~~des...] 0.001 secs (0.001u,0.s)
+Chars 3457 - 3525 [split;~[~exact~State~|~right;~...] 0. secs (0.u,0.s)
+Chars 3526 - 3530 [Qed.] 0.002 secs (0.002u,0.s)
+Closed under the global context
+Chars 3531 - 3572 [Print~Assumptions~checker_nsp_...] 0.482 secs (0.48u,0.001s)
+Closed under the global context
+Chars 3573 - 3617 [Print~Assumptions~checker_name...] 0.436 secs (0.434u,0.002s)
+Chars 3618 - 3891 [Theorem~checker_lsp_find_probe...] 0.001 secs (0.001u,0.s)
+Chars 3892 - 3898 [Proof.] 0. secs (0.u,0.s)
+Chars 3899 - 3975 [intro~Run;~eapply~memo_find_in...] 0. secs (0.u,0.s)
+Chars 3976 - 3980 [Qed.] 0. secs (0.u,0.s)
+Chars 3981 - 4416 [Theorem~checker_level_get_spar...] 0.001 secs (0.001u,0.s)
+Chars 4417 - 4423 [Proof.] 0. secs (0.u,0.s)
+Chars 4426 - 4684 [intros~Outside~Run;~~eapply~~~...] 0.001 secs (0.001u,0.s)
+Chars 4685 - 4689 [Qed.] 0. secs (0.u,0.s)
+Chars 4690 - 5235 [Theorem~checker_level_get_comp...] 0.001 secs (0.001u,0.s)
+Chars 5236 - 5242 [Proof.] 0. secs (0.u,0.s)
+Chars 5245 - 5349 [intro~Run;~~destruct~(Z_lt_ge_...] 0.001 secs (0.001u,0.s)
+Chars 5352 - 5353 [-] 0. secs (0.u,0.s)
+Chars 5354 - 5444 [destruct~(checker_level_get_de...] 0.001 secs (0.001u,0.s)
+Chars 5449 - 5501 [split;~[~exact~State~|~left;~e...] 0. secs (0.u,0.s)
+Chars 5504 - 5505 [-] 0. secs (0.u,0.s)
+Chars 5506 - 5632 [apply~Z.ge_le~in~Outside;~~des...] 0.001 secs (0.001u,0.s)
+Chars 5637 - 5705 [split;~[~exact~State~|~right;~...] 0. secs (0.u,0.s)
+Chars 5706 - 5710 [Qed.] 0.002 secs (0.002u,0.s)
+Closed under the global context
+Chars 5711 - 5752 [Print~Assumptions~checker_lsp_...] 0.427 secs (0.422u,0.004s)
+Closed under the global context
+Chars 5753 - 5798 [Print~Assumptions~checker_leve...] 0.435 secs (0.435u,0.s)
+EXIT AguaCheckerFrontSparseRead 0; seconds 3.30; peakKiB 333756; minAvailableKiB 5850360
