@@ -1922,7 +1922,6 @@ coqc -R . ConLeche NestedContextLookup.v
 coqc -R . ConLeche NestedContextRecords.v
 coqc -R . ConLeche SourceTypedModelExtension.v
 coqc -R . ConLeche SourceVisitedFieldExtension.v
-coqc -R . ConLeche SourceGeneratedRetainedVisitReading.v
 coqc -R . ConLeche SourceReturnedClassRows.v
 coqc -R . ConLeche SourceReturnedClassCoverage.v
 coqc -R . ConLeche SourceOwnClassData.v
@@ -1967,7 +1966,6 @@ coqc -R . ConLeche SourceReflectedNodeTransfer.v
 coqc -R . ConLeche SourceReflectedNodeVisit.v
 coqc -R . ConLeche SourceInductiveNodeSelection.v
 coqc -R . ConLeche SourceRetainedCallCandidate.v
-coqc -R . ConLeche SourceExecutedCallVisit.v
 coqc -R . ConLeche SourceVisitDepth.v
 coqc -R . ConLeche SourceContainerCallee.v
 coqc -R . ConLeche SourceClassPoint.v
@@ -1992,6 +1990,30 @@ coqc -R . ConLeche SourceReflectedTrueParameters.v
 coqc -R . ConLeche SourceConstructedTrueContexts.v
 coqc -R . ConLeche SourceConstructedTrueParameters.v
 coqc -R . ConLeche SourceConstructedNodeState.v
+coqc -R . ConLeche SourceFieldRootVisits.v
+coqc -R . ConLeche SourceGeneratedRetainedVisitReading.v
+coqc -R . ConLeche SourceExecutedCallVisit.v
+coqc -R . ConLeche SourceCallContext.v
+coqc -R . ConLeche SourceDirectCallee.v
+coqc -R . ConLeche SourceCallDirectTarget.v
+coqc -R . ConLeche SourceCallCandidateLanding.v
+coqc -R . ConLeche SourceReturnedClassPoint.v
+coqc -R . ConLeche SourceClassFrameExtension.v
+coqc -R . ConLeche SourceRootParameterContext.v
+coqc -R . ConLeche SourceExecutedNodeParents.v
+coqc -R . ConLeche SourcePrefixOwnParameters.v
+coqc -R . ConLeche SourceHoleFrameReindex.v
+coqc -R . ConLeche NestedVisitRoots.v
+coqc -R . ConLeche SourceReflectedNodeVisitRoots.v
+coqc -R . ConLeche SourceConstructedChildAdmission.v
+coqc -R . ConLeche SourceConstructedOwnParameters.v
+coqc -R . ConLeche SourceConstructedOutsideRoots.v
+coqc -R . ConLeche SourceConstructedOutsideCandidate.v
+coqc -R . ConLeche SourceConstructedNodeAdmission.v
+coqc -R . ConLeche SourceConstructedNodeTop.v
+coqc -R . ConLeche SourceConstructedHoleRelation.v
+coqc -R . ConLeche SourceConstructedTrueTransfer.v
+coqc -R . ConLeche SourceConstructedNodeKit.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -3861,7 +3883,6 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.NestedContextRecords \
   ConLeche.SourceTypedModelExtension \
   ConLeche.SourceVisitedFieldExtension \
-  ConLeche.SourceGeneratedRetainedVisitReading \
   ConLeche.SourceReturnedClassRows \
   ConLeche.SourceReturnedClassCoverage \
   ConLeche.SourceOwnClassData \
@@ -3906,7 +3927,6 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceReflectedNodeVisit \
   ConLeche.SourceInductiveNodeSelection \
   ConLeche.SourceRetainedCallCandidate \
-  ConLeche.SourceExecutedCallVisit \
   ConLeche.SourceVisitDepth \
   ConLeche.SourceContainerCallee \
   ConLeche.SourceClassPoint \
@@ -3930,6 +3950,30 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceReflectedTrueParameters \
   ConLeche.SourceConstructedTrueContexts \
   ConLeche.SourceConstructedTrueParameters \
-  ConLeche.SourceConstructedNodeState
+  ConLeche.SourceConstructedNodeState \
+  ConLeche.SourceFieldRootVisits \
+  ConLeche.SourceGeneratedRetainedVisitReading \
+  ConLeche.SourceExecutedCallVisit \
+  ConLeche.SourceCallContext \
+  ConLeche.SourceDirectCallee \
+  ConLeche.SourceCallDirectTarget \
+  ConLeche.SourceCallCandidateLanding \
+  ConLeche.SourceReturnedClassPoint \
+  ConLeche.SourceClassFrameExtension \
+  ConLeche.SourceRootParameterContext \
+  ConLeche.SourceExecutedNodeParents \
+  ConLeche.SourcePrefixOwnParameters \
+  ConLeche.SourceHoleFrameReindex \
+  ConLeche.NestedVisitRoots \
+  ConLeche.SourceReflectedNodeVisitRoots \
+  ConLeche.SourceConstructedChildAdmission \
+  ConLeche.SourceConstructedOwnParameters \
+  ConLeche.SourceConstructedOutsideRoots \
+  ConLeche.SourceConstructedOutsideCandidate \
+  ConLeche.SourceConstructedNodeAdmission \
+  ConLeche.SourceConstructedNodeTop \
+  ConLeche.SourceConstructedHoleRelation \
+  ConLeche.SourceConstructedTrueTransfer \
+  ConLeche.SourceConstructedNodeKit
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

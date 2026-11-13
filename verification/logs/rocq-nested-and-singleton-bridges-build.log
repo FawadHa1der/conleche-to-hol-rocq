@@ -11733,3 +11733,1024 @@ EXIT 0 seconds=0.42 peakKiB=198180
 BUILD SourceReflectedNodeVisitRoots
 Closed under the global context
 EXIT 0 seconds=1.61 peakKiB=777872
+BUILD SourceConstructedChildAdmission
+File "./SourceConstructedChildAdmission.v", line 74, characters 26-33:
+Error: Unknown existential variable.
+
+EXIT 1 seconds=3.80 peakKiB=2112364
+BUILD SourceConstructedChildAdmission
+File "./SourceConstructedChildAdmission.v", line 88, characters 5-58:
+Error:
+In environment
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+env : Env
+old : EnvModel env
+prior : SourceSignedFoundation.State C M H env old
+mode : CheckMode
+fuel, sourceNp : nat
+decl : list ConstantInfo
+raw : InductiveBlocks.BlockShape
+q : BlockPass
+out : Env
+result :
+  NestedConstructorConstruction.Result C M H env old mode fuel decl raw q out
+shape : InductiveBlocks.blockShape sourceNp decl = Some raw
+verified : verifiedChecks mode = true
+TupleExt : forall f g : nat -> V, (forall n : nat, f n = g n) -> f = g
+OccChoice : P.Meta (V -> HoleAccessibility.Occ)
+TreeMeta : P.Meta (Accessibility.BT V)
+nested : bool
+table : list NestCtorNf
+rd : ClassRead
+initial : list TargetMajor
+cvs : list ConstantVal
+block : list ConstantInfo
+recs : list (ConstantVal * (TargetMajor * list Expr))
+g : ClassGen
+pre : list Expr
+gens : list ConstantVal
+facts :
+  SourceRecursorWitness.Facts (CoreKnot.opsAt mode fuel) envC 
+    (passShape q) nested (ctxParams ctx) table rd initial cvs block recs g
+    pre gens
+phi : Name -> nat
+base : nat -> V
+xs : list V
+trees : list NestedPosDeriv.NestedPositivity.PosTree
+fit :
+  HoleMonotonicity.SpineFit (em_cval middle) envC phi base
+    (FlatTelescopeAccessibility.readFields 0 pre) xs
+execution :
+  SourcePassVisitForest.Execution (CoreKnot.opsAt mode fuel) q ctx holes
+    trees
+ns := SourcePosTree.forest trees
+  : list NestedPosDeriv.NestedPositivity.PosTree
+par := SourceNodeParents.pointers trees : nat -> nat
+datum := SourceNodeAdmissible.datum envC own allBlocks ns
+  : nat -> StoredLfpDatum.Data V
+psi := SourceNodeAdmissible.levels envC ns phi : nat -> Name -> nat
+frame :=
+  SourceNodeAdmissible.frame C M H (em_cval middle) envC next ns phi base xs
+  : nat -> nat -> V
+Val :=
+  SourceNodeAdmissible.Val C M H (em_cval middle) envC next own allBlocks ns
+    phi base xs root
+  : (nat -> nat) ->
+    (nat -> nat -> V -> V -> Prop) -> list NestHole -> (nat -> V) -> Prop
+b : nat
+G : nat -> nat -> V -> V -> Prop
+sigma, Y : nat -> V
+owner' : nat -> nat
+t := SourceNodeOwners.entry ns b : NestedPosDeriv.NestedPositivity.PosTree
+prog := SourcePosTree.ancestor t : list NestHole
+news := SourceNodeOwners.group next t : list NestHole
+d := datum b : StoredLfpDatum.Data V
+u := psi b : Name -> nat
+rho :=
+  SourceNodeAdmissible.keyFrame C M H (em_cval middle) envC next phi base
+    prog sigma (keyArgs (SourcePosTree.key t))
+  : nat -> V
+vals := StoredGroupValues.values C M H d u (SourcePosTree.group t) rho Y
+  : list V
+bigger :=
+  NestedRecursion.addOwn C M G b (StoredLfpDatum.width d)
+    (StoredLfpDatum.indices C M H d u (frame b)) Y
+  : nat -> nat -> V -> V -> Prop
+positive : 0 < b
+bound : b <= length ns
+accepted : Val (SourceNodeOwners.owner ns par b) G prog sigma
+typed :
+  Tuples.InTupleSpace C M (StoredLfpDatum.level d u) 
+    (StoredLfpDatum.width d) (StoredLfpDatum.indices C M H d u rho) Y
+satisfied :
+  Sat (em_cval middle) envC phi
+    (SourceVariableBindings.ContextOf
+       (SourceStackBindings.vars next root (rev news ++ prog)))
+    (HoleMonotonicity.consList vals sigma)
+owners :
+  forall i : nat,
+  owner' i =
+  (if i <? length prog then SourceNodeOwners.owner ns par b i else b)
+The term
+ "SourceExecutedNodeParents.checked (CoreKnot.opsAt mode fuel) q ctx holes
+    trees execution"
+has type
+ "SourceNodeOwners.ParentPtrs (SourcePosTree.forest trees)
+    (SourceNodeParents.pointers trees)"
+while it is expected to have type
+ "forall t : NestedPosDeriv.NestedPositivity.PosTree,
+  In t ns ->
+  Forall (SourceFrame.Frame (hiAt next (length (SourcePosTree.ancestor t))))
+    (keyArgs (SourcePosTree.key t))".
+
+EXIT 1 seconds=3.61 peakKiB=2106592
+BUILD SourceConstructedChildAdmission
+Closed under the global context
+EXIT 0 seconds=4.68 peakKiB=2283504
+BUILD SourceConstructedOwnParameters
+Closed under the global context
+EXIT 0 seconds=4.53 peakKiB=2254396
+BUILD SourceConstructedOutsideRoots
+Closed under the global context
+EXIT 0 seconds=3.78 peakKiB=2123116
+BUILD SourceConstructedOutsideCandidate
+File "./SourceConstructedOutsideCandidate.v", line 72, characters 32-40:
+Error: The reference grpHoles was not found in the current environment.
+
+EXIT 1 seconds=3.62 peakKiB=2104612
+BUILD SourceConstructedOutsideCandidate
+File "./SourceConstructedOutsideCandidate.v", line 117, characters 4-115:
+Error: Found no subterm matching
+"SourceStackBindings.vars ctx root
+   (rev (grpNews us ds (hiAt ctx (length prog)) grp) ++ prog)"
+in the current goal.
+
+EXIT 1 seconds=3.57 peakKiB=2116960
+BUILD SourceConstructedOutsideCandidate
+File "./SourceConstructedOutsideCandidate.v", line 118, characters 116-133:
+Error:
+In environment
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+env : Env
+old : EnvModel env
+prior : SourceSignedFoundation.State C M H env old
+mode : CheckMode
+fuel, sourceNp : nat
+decl : list ConstantInfo
+raw : InductiveBlocks.BlockShape
+q : BlockPass
+out : Env
+result :
+  NestedConstructorConstruction.Result C M H env old mode fuel decl raw q out
+shape : InductiveBlocks.blockShape sourceNp decl = Some raw
+verified : verifiedChecks mode = true
+TupleExt : forall f g : nat -> V, (forall n : nat, f n = g n) -> f = g
+OccChoice : P.Meta (V -> HoleAccessibility.Occ)
+TreeMeta : P.Meta (Accessibility.BT V)
+nested : bool
+table : list NestCtorNf
+rd : ClassRead
+initial : list TargetMajor
+cvs : list ConstantVal
+block : list ConstantInfo
+recs : list (ConstantVal * (TargetMajor * list Expr))
+g : ClassGen
+pre : list Expr
+gens : list ConstantVal
+facts :
+  SourceRecursorWitness.Facts (CoreKnot.opsAt mode fuel) envC 
+    (passShape q) nested (ctxParams ctx) table rd initial cvs block recs g
+    pre gens
+phi : Name -> nat
+base : nat -> V
+xs : list V
+trees : list PosTree
+prefixFit :
+  HoleMonotonicity.SpineFit (em_cval middle) envC phi base
+    (FlatTelescopeAccessibility.readFields 0 pre) xs
+execution :
+  SourcePassVisitForest.Execution (CoreKnot.opsAt mode fuel) q ctx holes
+    trees
+recorded :
+  NestedPosRecords.TreeRec (CoreKnot.opsAt mode fuel) 
+    (passEnv q) ctx (passTable q) trees
+ns := SourcePosTree.forest trees : list PosTree
+par := SourceNodeParents.pointers trees : nat -> nat
+b : nat
+positive : 0 < b
+bounded : b <= length ns
+t := SourceNodeOwners.entry ns b : PosTree
+prog := SourcePosTree.ancestor t : list NestHole
+us := keyLevels (SourcePosTree.key t) : list Level
+ds := keyArgs (SourcePosTree.key t) : list Expr
+grp := SourcePosTree.group t : list (Name * Expr)
+dep := hiAt ctx (length prog) : nat
+d :=
+  SourceNodeList.selected own allBlocks envC (keyName (SourcePosTree.key t))
+  : StoredLfpDatum.Data V
+psi :=
+  UniverseCompare.substFn phi
+    (SourceNodeList.levelParams envC (keyName (SourcePosTree.key t))) us
+  : Name -> nat
+c : nat
+member : c < StoredLfpDatum.members d
+j : nat
+ctorBound : j < StoredLfpDatum.constructorCount d c
+listed : In t ns
+run : SourceNodeRuns.Runs (CoreKnot.opsAt mode fuel) (passEnv q) ctx t
+visits :
+  let datum :=
+    SourceNodeList.selected own allBlocks envC
+      (keyName (SourcePosTree.key t))
+    in
+  let psi :=
+    UniverseCompare.substFn phi
+      (SourceNodeList.levelParams envC (keyName (SourcePosTree.key t)))
+      (keyLevels (SourcePosTree.key t))
+    in
+  let prog := SourcePosTree.ancestor t in
+  let us := keyLevels (SourcePosTree.key t) in
+  let ds := keyArgs (SourcePosTree.key t) in
+  let grp := SourcePosTree.group t in
+  let dep := hiAt ctx (length prog) in
+  forall c : nat,
+  c < StoredLfpDatum.members datum ->
+  forall j : nat,
+  j < StoredLfpDatum.constructorCount datum c ->
+  exists
+    (cv : ConstantVal) (nf : nat) (crest : Expr) (kinds : list NestFieldKind) 
+  (fields : list Expr) (res : Expr) (visits : list PosTree),
+    StoredConstructorReading.Entry C M H datum (passEnv q) c j cv 
+      (length ds) nf /\
+    nestCrest (map fst grp) us ds (grpHoles dep grp)
+      (instantiateLevels (cv_lparams cv) us (cv_type cv)) =
+    Some crest /\
+    PosD (CoreKnot.opsAt mode fuel) (passEnv q) ctx
+      (tele (rev (grpNews us ds dep grp) ++ prog) 
+         (dep + length grp) nf 0 crest kinds fields res)
+      visits /\
+    NestedVisitRoots.Included visits (SourcePosTree.children t) /\
+    NestedVisitOrder.Included visits (SourcePosTree.children t) /\
+    In
+      (nestCtorNf ctx (rev (grpNews us ds dep grp) ++ prog)
+         (dep + length grp) us ds cv fields res)
+      (passTable q) /\
+    length fields = nf /\
+    length kinds = nf /\
+    (forall sigma base Y : nat -> V,
+     Sat (em_cval middle) envC phi
+       (SourceVariableBindings.ContextOf
+          (SourceStackBindings.vars ctx root (SourcePosTree.ancestor t)))
+       sigma ->
+     let params :=
+       HoleMonotonicity.consList
+         (NestedSubstitutionReading.NestedSubstitutionReading.readValues
+            (em_cval middle) envC phi dep sigma ds)
+         base
+       in
+     let target :=
+       HoleMonotonicity.consList
+         (StoredGroupValues.values C M H datum psi grp params Y) sigma
+       in
+     Tuples.InTupleSpace C M (StoredLfpDatum.level datum psi)
+       (StoredLfpDatum.width datum)
+       (StoredLfpDatum.indices C M H datum psi params) Y ->
+     forall (idx : V) (xs : list V),
+     StoredLfpDatum.Fits C M H datum psi params Y idx c j xs ->
+     SourceFramedReading.At (passEnv q) first phi target 
+       (dep + length grp) crest /\
+     HoleMonotonicity.SpineFit (em_cval middle) envC phi target
+       (FlatTelescopeAccessibility.readFields (dep + length grp) fields) xs /\
+     Sat (em_cval middle) envC phi
+       (SourceVariableBindings.ContextOf
+          (SourceStackBindings.vars ctx root prog ++ grpHoles dep grp))
+       target)
+cv : ConstantVal
+nf : nat
+crest : Expr
+kinds : list NestFieldKind
+fields : list Expr
+res : Expr
+walked : list PosTree
+entry :
+  StoredConstructorReading.Entry C M H
+    (SourceNodeList.selected own allBlocks envC
+       (keyName (SourcePosTree.key t)))
+    (passEnv q) c j cv (length (keyArgs (SourcePosTree.key t))) nf
+crestRun :
+  nestCrest (map fst (SourcePosTree.group t))
+    (keyLevels (SourcePosTree.key t)) (keyArgs (SourcePosTree.key t))
+    (grpHoles (hiAt ctx (length (SourcePosTree.ancestor t)))
+       (SourcePosTree.group t))
+    (instantiateLevels (cv_lparams cv) (keyLevels (SourcePosTree.key t))
+       (cv_type cv)) =
+  Some crest
+walk :
+  PosD (CoreKnot.opsAt mode fuel) (passEnv q) ctx
+    (tele
+       (rev
+          (grpNews (keyLevels (SourcePosTree.key t))
+             (keyArgs (SourcePosTree.key t))
+             (hiAt ctx (length (SourcePosTree.ancestor t)))
+             (SourcePosTree.group t)) ++
+        SourcePosTree.ancestor t)
+       (hiAt ctx (length (SourcePosTree.ancestor t)) +
+        length (SourcePosTree.group t))
+       nf 0 crest kinds fields res)
+    walked
+rootInside : NestedVisitRoots.Included walked (SourcePosTree.children t)
+included : NestedVisitOrder.Included walked (SourcePosTree.children t)
+inTable :
+  In
+    (nestCtorNf ctx
+       (rev
+          (grpNews (keyLevels (SourcePosTree.key t))
+             (keyArgs (SourcePosTree.key t))
+             (hiAt ctx (length (SourcePosTree.ancestor t)))
+             (SourcePosTree.group t)) ++
+        SourcePosTree.ancestor t)
+       (hiAt ctx (length (SourcePosTree.ancestor t)) +
+        length (SourcePosTree.group t))
+       (keyLevels (SourcePosTree.key t)) (keyArgs (SourcePosTree.key t)) cv
+       fields res)
+    (passTable q)
+fieldCount : length fields = nf
+kindCount : length kinds = nf
+semantic :
+  forall sigma base Y : nat -> V,
+  Sat (em_cval middle) envC phi
+    (SourceVariableBindings.ContextOf
+       (SourceStackBindings.vars ctx root (SourcePosTree.ancestor t)))
+    sigma ->
+  let params :=
+    HoleMonotonicity.consList
+      (NestedSubstitutionReading.NestedSubstitutionReading.readValues
+         (em_cval middle) envC phi
+         (hiAt ctx (length (SourcePosTree.ancestor t))) sigma
+         (keyArgs (SourcePosTree.key t)))
+      base
+    in
+  let target :=
+    HoleMonotonicity.consList
+      (StoredGroupValues.values C M H
+         (SourceNodeList.selected own allBlocks envC
+            (keyName (SourcePosTree.key t)))
+         (UniverseCompare.substFn phi
+            (SourceNodeList.levelParams envC (keyName (SourcePosTree.key t)))
+            (keyLevels (SourcePosTree.key t)))
+         (SourcePosTree.group t) params Y)
+      sigma
+    in
+  Tuples.InTupleSpace C M
+    (StoredLfpDatum.level
+       (SourceNodeList.selected own allBlocks envC
+          (keyName (SourcePosTree.key t)))
+       (UniverseCompare.substFn phi
+          (SourceNodeList.levelParams envC (keyName (SourcePosTree.key t)))
+          (keyLevels (SourcePosTree.key t))))
+    (StoredLfpDatum.width
+       (SourceNodeList.selected own allBlocks envC
+          (keyName (SourcePosTree.key t))))
+    (StoredLfpDatum.indices C M H
+       (SourceNodeList.selected own allBlocks envC
+          (keyName (SourcePosTree.key t)))
+       (UniverseCompare.substFn phi
+          (SourceNodeList.levelParams envC (keyName (SourcePosTree.key t)))
+          (keyLevels (SourcePosTree.key t)))
+       params)
+    Y ->
+  forall (idx : V) (xs : list V),
+  StoredLfpDatum.Fits C M H
+    (SourceNodeList.selected own allBlocks envC
+       (keyName (SourcePosTree.key t)))
+    (UniverseCompare.substFn phi
+       (SourceNodeList.levelParams envC (keyName (SourcePosTree.key t)))
+       (keyLevels (SourcePosTree.key t)))
+    params Y idx c j xs ->
+  SourceFramedReading.At (passEnv q) first phi target
+    (hiAt ctx (length (SourcePosTree.ancestor t)) +
+     length (SourcePosTree.group t))
+    crest /\
+  HoleMonotonicity.SpineFit (em_cval middle) envC phi target
+    (FlatTelescopeAccessibility.readFields
+       (hiAt ctx (length (SourcePosTree.ancestor t)) +
+        length (SourcePosTree.group t))
+       fields)
+    xs /\
+  Sat (em_cval middle) envC phi
+    (SourceVariableBindings.ContextOf
+       (SourceStackBindings.vars ctx root (SourcePosTree.ancestor t) ++
+        grpHoles (hiAt ctx (length (SourcePosTree.ancestor t)))
+          (SourcePosTree.group t)))
+    target
+G : nat -> nat -> V -> V -> Prop
+sigma, Y : nat -> V
+admitted :
+  SourceNodeAdmissible.Val C M H (em_cval middle) envC next own allBlocks ns
+    phi base xs root (SourceNodeOwners.owner ns par b) G prog sigma
+params :=
+  SourceNodeAdmissible.keyFrame C M H (em_cval middle) envC next phi base
+    prog sigma ds
+  : nat -> V
+vals := StoredGroupValues.values C M H d psi grp params Y : list V
+target := HoleMonotonicity.consList vals sigma : nat -> V
+actual :=
+  SourceNodeAdmissible.frame C M H (em_cval middle) envC next ns phi base xs
+    b
+  : nat -> V
+bigger :=
+  NestedRecursion.addOwn C M G b (StoredLfpDatum.width d)
+    (StoredLfpDatum.indices C M H d psi actual) Y
+  : nat -> nat -> V -> V -> Prop
+typed :
+  Tuples.InTupleSpace C M (StoredLfpDatum.level d psi)
+    (StoredLfpDatum.width d) (StoredLfpDatum.indices C M H d psi params) Y
+idx : V
+fs : list V
+fitted : StoredLfpDatum.Fits C M H d psi params Y idx c j fs
+oldVal :
+  SourceNodeAdmissible.Val C M H (em_cval middle) envC ctx own
+    (SourceStoredFoundation.SourceStoredFoundation.blocks C M H env old
+       (SourceSignedFoundation.stored C M H env old prior))
+    ns phi base xs root (SourceNodeOwners.owner ns par b) G prog sigma
+sat :
+  Sat (em_cval middle) envC phi
+    (SourceVariableBindings.ContextOf
+       (SourceStackBindings.vars ctx root prog))
+    sigma
+crestAt :
+  SourceFramedReading.At (passEnv q) first phi
+    (HoleMonotonicity.consList
+       (StoredGroupValues.values C M H
+          (SourceNodeList.selected own allBlocks envC
+             (keyName (SourcePosTree.key t)))
+          (UniverseCompare.substFn phi
+             (SourceNodeList.levelParams envC (keyName (SourcePosTree.key t)))
+             (keyLevels (SourcePosTree.key t)))
+          (SourcePosTree.group t)
+          (HoleMonotonicity.consList
+             (NestedSubstitutionReading.NestedSubstitutionReading.readValues
+                (em_cval middle) envC phi
+                (hiAt ctx (length (SourcePosTree.ancestor t))) sigma
+                (keyArgs (SourcePosTree.key t)))
+             base)
+          Y)
+       sigma)
+    (hiAt ctx (length (SourcePosTree.ancestor t)) +
+     length (SourcePosTree.group t))
+    crest
+fieldFit :
+  HoleMonotonicity.SpineFit (em_cval middle) envC phi
+    (HoleMonotonicity.consList
+       (StoredGroupValues.values C M H
+          (SourceNodeList.selected own allBlocks envC
+             (keyName (SourcePosTree.key t)))
+          (UniverseCompare.substFn phi
+             (SourceNodeList.levelParams envC (keyName (SourcePosTree.key t)))
+             (keyLevels (SourcePosTree.key t)))
+          (SourcePosTree.group t)
+          (HoleMonotonicity.consList
+             (NestedSubstitutionReading.NestedSubstitutionReading.readValues
+                (em_cval middle) envC phi
+                (hiAt ctx (length (SourcePosTree.ancestor t))) sigma
+                (keyArgs (SourcePosTree.key t)))
+             base)
+          Y)
+       sigma)
+    (FlatTelescopeAccessibility.readFields
+       (hiAt ctx (length (SourcePosTree.ancestor t)) +
+        length (SourcePosTree.group t))
+       fields)
+    fs
+groupSat :
+  Sat (em_cval middle) envC phi
+    (SourceVariableBindings.ContextOf
+       (SourceStackBindings.vars ctx root (SourcePosTree.ancestor t) ++
+        grpHoles (hiAt ctx (length (SourcePosTree.ancestor t)))
+          (SourcePosTree.group t)))
+    (HoleMonotonicity.consList
+       (StoredGroupValues.values C M H
+          (SourceNodeList.selected own allBlocks envC
+             (keyName (SourcePosTree.key t)))
+          (UniverseCompare.substFn phi
+             (SourceNodeList.levelParams envC (keyName (SourcePosTree.key t)))
+             (keyLevels (SourcePosTree.key t)))
+          (SourcePosTree.group t)
+          (HoleMonotonicity.consList
+             (NestedSubstitutionReading.NestedSubstitutionReading.readValues
+                (em_cval middle) envC phi
+                (hiAt ctx (length (SourcePosTree.ancestor t))) sigma
+                (keyArgs (SourcePosTree.key t)))
+             base)
+          Y)
+       sigma)
+selected :
+  StoredFamilySelection.StoredFamilySelection.select 
+    (passEnv q) blocks (keyName (SourcePosTree.key t)) =
+  Some
+    (SourceNodeList.selected own blocks (passEnv q)
+       (keyName (SourcePosTree.key t)))
+isStored :
+  In
+    (SourceNodeList.selected own blocks (passEnv q)
+       (keyName (SourcePosTree.key t)))
+    blocks
+group :
+  StoredContainerGroup.Facts ctx
+    (SourceNodeList.selected own blocks (passEnv q)
+       (keyName (SourcePosTree.key t)))
+    (hiAt ctx (length (SourcePosTree.ancestor t)))
+    (keyLevels (SourcePosTree.key t)) (keyArgs (SourcePosTree.key t))
+    (SourcePosTree.group t)
+stackEqual :
+  SourceStackBindings.vars ctx root
+    (rev (grpNews us ds (hiAt ctx (length prog)) grp) ++ prog) =
+  SourceStackBindings.vars ctx root prog ++
+  grpHoles (length root + length prog) grp
+The term "eq_sym stackEqual" has type
+ "SourceStackBindings.vars ctx root prog ++
+  grpHoles (length root + length prog) grp =
+  SourceStackBindings.vars ctx root
+    (rev (grpNews us ds (hiAt ctx (length prog)) grp) ++ prog)"
+while it is expected to have type
+ "SourceStackBindings.vars ctx root (SourcePosTree.ancestor t) ++
+  grpHoles (hiAt ctx (length (SourcePosTree.ancestor t)))
+    (SourcePosTree.group t) =
+  ?y"
+(cannot unify "SourceStackBindings.vars ctx root prog ++
+               grpHoles (length root + length prog) grp"
+and
+"SourceStackBindings.vars ctx root (SourcePosTree.ancestor t) ++
+ grpHoles (hiAt ctx (length (SourcePosTree.ancestor t)))
+   (SourcePosTree.group t)").
+
+EXIT 1 seconds=3.53 peakKiB=2118860
+BUILD SourceConstructedOutsideCandidate
+File "./SourceConstructedOutsideCandidate.v", line 125, characters 2-140:
+Error: Found no subterm matching
+"SourceNodeList.datum own allBlocks envC ns b" in child.
+
+EXIT 1 seconds=3.32 peakKiB=2118748
+BUILD SourceConstructedOutsideCandidate
+File "./SourceConstructedOutsideCandidate.v", line 127, characters 2-140:
+Error: Found no subterm matching
+"SourceNodeList.datum own allBlocks envC ns b" in child.
+
+EXIT 1 seconds=3.37 peakKiB=2120112
+BUILD SourceConstructedOutsideCandidate
+(0 < b ->
+ b <= length (SourcePosTree.forest trees) ->
+ SourceNodeAdmissible.Val C M H (em_cval middle) envC next own allBlocks
+   (SourcePosTree.forest trees) phi base xs root
+   (SourceNodeOwners.owner (SourcePosTree.forest trees)
+      (SourceNodeParents.pointers trees) b)
+   G
+   (SourcePosTree.ancestor
+      (SourceNodeOwners.entry (SourcePosTree.forest trees) b))
+   sigma ->
+ Tuples.InTupleSpace C M
+   (StoredLfpDatum.level
+      (SourceNodeList.datum own allBlocks envC (SourcePosTree.forest trees) b)
+      (SourceNodeList.levels envC (SourcePosTree.forest trees) phi b))
+   (StoredLfpDatum.width
+      (SourceNodeList.datum own allBlocks envC (SourcePosTree.forest trees) b))
+   (StoredLfpDatum.indices C M H
+      (SourceNodeList.datum own allBlocks envC (SourcePosTree.forest trees) b)
+      (SourceNodeList.levels envC (SourcePosTree.forest trees) phi b)
+      (SourceNodeAdmissible.keyFrame C M H (em_cval middle) envC next phi
+         base
+         (SourcePosTree.ancestor
+            (SourceNodeOwners.entry (SourcePosTree.forest trees) b))
+         sigma
+         (keyArgs
+            (SourcePosTree.key
+               (SourceNodeOwners.entry (SourcePosTree.forest trees) b)))))
+   Y ->
+ Sat (em_cval middle) envC phi
+   (SourceVariableBindings.ContextOf
+      (SourceStackBindings.vars next root
+         (rev
+            (SourceNodeOwners.group next
+               (SourceNodeOwners.entry (SourcePosTree.forest trees) b)) ++
+          SourcePosTree.ancestor
+            (SourceNodeOwners.entry (SourcePosTree.forest trees) b))))
+   (HoleMonotonicity.consList
+      (StoredGroupValues.values C M H
+         (SourceNodeList.datum own allBlocks envC
+            (SourcePosTree.forest trees) b)
+         (SourceNodeList.levels envC (SourcePosTree.forest trees) phi b)
+         (SourcePosTree.group
+            (SourceNodeOwners.entry (SourcePosTree.forest trees) b))
+         (SourceNodeAdmissible.keyFrame C M H (em_cval middle) envC next phi
+            base
+            (SourcePosTree.ancestor
+               (SourceNodeOwners.entry (SourcePosTree.forest trees) b))
+            sigma
+            (keyArgs
+               (SourcePosTree.key
+                  (SourceNodeOwners.entry (SourcePosTree.forest trees) b))))
+         Y)
+      sigma) ->
+ (forall i : nat,
+  (if i <? length prog then SourceNodeOwners.owner ns par b i else b) =
+  (if
+    i <?
+    length
+      (SourcePosTree.ancestor
+         (SourceNodeOwners.entry (SourcePosTree.forest trees) b))
+   then
+    SourceNodeOwners.owner (SourcePosTree.forest trees)
+      (SourceNodeParents.pointers trees) b i
+   else b)) ->
+ SourceNodeAdmissible.Val C M H (em_cval middle) envC next own allBlocks
+   (SourcePosTree.forest trees) phi base xs root
+   (fun i : nat =>
+    if i <? length prog then SourceNodeOwners.owner ns par b i else b)
+   (NestedRecursion.addOwn C M G b
+      (StoredLfpDatum.width
+         (SourceNodeList.datum own allBlocks envC
+            (SourcePosTree.forest trees) b))
+      (StoredLfpDatum.indices C M H
+         (SourceNodeList.datum own allBlocks envC
+            (SourcePosTree.forest trees) b)
+         (SourceNodeList.levels envC (SourcePosTree.forest trees) phi b)
+         (SourceNodeAdmissible.frame C M H (em_cval middle) envC next
+            (SourcePosTree.forest trees) phi base xs b))
+      Y)
+   (rev
+      (SourceNodeOwners.group next
+         (SourceNodeOwners.entry (SourcePosTree.forest trees) b)) ++
+    SourcePosTree.ancestor
+      (SourceNodeOwners.entry (SourcePosTree.forest trees) b))
+   (HoleMonotonicity.consList
+      (StoredGroupValues.values C M H
+         (SourceNodeList.datum own allBlocks envC
+            (SourcePosTree.forest trees) b)
+         (SourceNodeList.levels envC (SourcePosTree.forest trees) phi b)
+         (SourcePosTree.group
+            (SourceNodeOwners.entry (SourcePosTree.forest trees) b))
+         (SourceNodeAdmissible.keyFrame C M H (em_cval middle) envC next phi
+            base
+            (SourcePosTree.ancestor
+               (SourceNodeOwners.entry (SourcePosTree.forest trees) b))
+            sigma
+            (keyArgs
+               (SourcePosTree.key
+                  (SourceNodeOwners.entry (SourcePosTree.forest trees) b))))
+         Y)
+      sigma))
+File "./SourceConstructedOutsideCandidate.v", line 128, characters 2-140:
+Error: Found no subterm matching
+"SourceNodeList.datum own allBlocks envC ns b" in child.
+
+EXIT 1 seconds=3.41 peakKiB=2115432
+BUILD SourceConstructedOutsideCandidate
+Closed under the global context
+EXIT 0 seconds=4.54 peakKiB=2300256
+BUILD SourceConstructedNodeAdmission
+File "./SourceConstructedNodeAdmission.v", line 125, characters 25-28:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds=3.46 peakKiB=2109652
+BUILD SourceConstructedNodeAdmission
+Closed under the global context
+EXIT 0 seconds=4.49 peakKiB=2276716
+BUILD SourceConstructedNodeTop
+Closed under the global context
+EXIT 0 seconds=4.59 peakKiB=2284928
+BUILD SourceConstructedHoleRelation
+Closed under the global context
+EXIT 0 seconds=4.60 peakKiB=2284320
+BUILD SourceConstructedTrueTransfer
+File "./SourceConstructedTrueTransfer.v", line 131, characters 72-75:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds=3.29 peakKiB=2115608
+BUILD SourceConstructedTrueTransfer
+File "./SourceConstructedTrueTransfer.v", line 138, characters 4-29:
+Error: Found no subterm matching
+"length (SourceStackBindings.vars ctx root prog)" in transfer.
+
+EXIT 1 seconds=3.36 peakKiB=2122048
+BUILD SourceConstructedTrueTransfer
+File "./SourceConstructedTrueTransfer.v", line 141, characters 167-168:
+Error: Cannot infer this placeholder of type "Type" in
+environment:
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+env : Env
+old : EnvModel env
+prior : SourceSignedFoundation.State C M H env old
+mode : CheckMode
+fuel, sourceNp : nat
+decl : list ConstantInfo
+raw : InductiveBlocks.BlockShape
+q : BlockPass
+out : Env
+result :
+  NestedConstructorConstruction.Result C M H env old mode fuel decl raw q out
+shape : InductiveBlocks.blockShape sourceNp decl = Some raw
+verified : verifiedChecks mode = true
+TupleExt : forall f g : nat -> V, (forall n : nat, f n = g n) -> f = g
+OccChoice : P.Meta (V -> HoleAccessibility.Occ)
+TreeMeta : P.Meta (Accessibility.BT V)
+nested : bool
+table : list NestCtorNf
+rd : ClassRead
+initial : list TargetMajor
+cvs : list ConstantVal
+block : list ConstantInfo
+recs : list (ConstantVal * (TargetMajor * list Expr))
+g : ClassGen
+pre : list Expr
+gens : list ConstantVal
+facts :
+  SourceRecursorWitness.Facts (CoreKnot.opsAt mode fuel) envC 
+    (passShape q) nested (ctxParams ctx) table rd initial cvs block recs g
+    pre gens
+phi : Name -> nat
+base : nat -> V
+xs : list V
+trees : list NestedPosDeriv.NestedPositivity.PosTree
+prefixFit :
+  HoleMonotonicity.SpineFit (em_cval middle) envC phi base
+    (FlatTelescopeAccessibility.readFields 0 pre) xs
+execution :
+  SourcePassVisitForest.Execution (CoreKnot.opsAt mode fuel) q ctx holes
+    trees
+ns := SourcePosTree.forest trees
+  : list NestedPosDeriv.NestedPositivity.PosTree
+par := SourceNodeParents.pointers trees : nat -> nat
+datum := SourceNodeAdmissible.datum envC own allBlocks ns
+  : nat -> StoredLfpDatum.Data V
+psi := SourceNodeAdmissible.levels envC ns phi : nat -> Name -> nat
+frame :=
+  SourceNodeAdmissible.frame C M H (em_cval middle) envC next ns phi base xs
+  : nat -> nat -> V
+Adm :=
+  SourceNodeAdmissible.Adm C M H (em_cval middle) envC next own allBlocks ns
+    phi base xs root par
+  : nat -> (nat -> nat -> V -> V -> Prop) -> (nat -> V) -> Prop
+G : nat -> nat -> V -> V -> Prop
+valid :
+  forall (b m : nat) (t y : V),
+  G b m t y ->
+  SourceNodeAdmissible.trueElement C M H (em_cval middle) envC next own
+    allBlocks ns phi base xs b m t y
+i : nat
+limit : S i < S (length ns)
+sigma : nat -> V
+t := nth i ns SourcePosTree.defaultTree
+  : NestedPosDeriv.NestedPositivity.PosTree
+accepted :
+  SourceNodeAdmissible.Val C M H (em_cval middle) envC next own allBlocks ns
+    phi base xs root (SourceNodeOwners.owner ns par (S i)) G
+    (SourcePosTree.ancestor t) sigma
+Y : nat -> V
+d :=
+  SourceNodeList.selected own allBlocks envC (keyName (SourcePosTree.key t))
+  : StoredLfpDatum.Data V
+u :=
+  UniverseCompare.substFn phi
+    (SourceNodeList.levelParams envC (keyName (SourcePosTree.key t)))
+    (keyLevels (SourcePosTree.key t))
+  : Name -> nat
+actual :=
+  SourceNodeList.nodeFrame C M H (em_cval middle) envC next phi base xs t
+  : nat -> V
+typed :
+  Tuples.InTupleSpace C M (StoredLfpDatum.level d u) 
+    (StoredLfpDatum.width d) (StoredLfpDatum.indices C M H d u actual) Y
+order :
+  Tuples.TupleLe C M (StoredLfpDatum.width d)
+    (StoredLfpDatum.indices C M H d u actual) Y
+    (StoredLfpDatum.carrier C M H d u actual)
+idx : V
+c, j : nat
+fs : list V
+component : c < StoredLfpDatum.width d
+prog := SourcePosTree.ancestor t : list NestHole
+params :=
+  fun a : nat -> V =>
+  SourceNodeAdmissible.keyFrame C M H (em_cval middle) envC next phi base
+    prog a (keyArgs (SourcePosTree.key t))
+  : (nat -> V) -> nat -> V
+fitted : StoredLfpDatum.Fits C M H d u (params sigma) Y idx c j fs
+listed : In t ns
+entry : SourceNodeOwners.entry ns (S i) = t
+trueVal :=
+  SourceNodeValuation.trueVal C M H (em_cval middle) envC phi next base xs
+    prog
+  : nat -> V
+Val :=
+  SourceNodeAdmissible.Val C M H (em_cval middle) envC next own allBlocks ns
+    phi base xs root (SourceNodeOwners.owner ns par (S i)) G prog
+  : (nat -> V) -> Prop
+R := fun a b : nat -> V => Val a /\ b = trueVal
+  : (nat -> V) -> (nat -> V) -> Prop
+width : StoredLfpDatum.width d = StoredLfpDatum.members d
+run :
+  SourceNodeRuns.Runs
+    (NestedPosReindex.pinned (CoreKnot.opsAt mode fuel) (passEnv q)) envC
+    next t
+frames :
+  Forall (SourceFrame.Frame (hiAt next (length (SourcePosTree.ancestor t))))
+    (keyArgs (SourcePosTree.key t))
+count : ctxNumParams ctx <= length xs
+actual_params : params trueVal = actual
+equal :
+  forall rho : nat -> V,
+  Val rho ->
+  forall m : nat,
+  m < StoredLfpDatum.width d ->
+  StoredLfpDatum.indices C M H d u (params rho) m =
+  StoredLfpDatum.indices C M H d u actual m
+candidates :
+  forall a b : nat -> V,
+  R a b ->
+  Tuples.InTupleSpace C M (StoredLfpDatum.level d u) 
+    (StoredLfpDatum.width d) (StoredLfpDatum.indices C M H d u (params a)) Y /\
+  Tuples.InTupleSpace C M (StoredLfpDatum.level d u) 
+    (StoredLfpDatum.width d) (StoredLfpDatum.indices C M H d u (params b))
+    (StoredLfpDatum.carrier C M H d u actual)
+compared :
+  forall a b : nat -> V,
+  R a b ->
+  forall m : nat,
+  m < StoredLfpDatum.members d ->
+  Families.FamLe C M (StoredLfpDatum.indices C M H d u (params a) m) 
+    (Y m) (StoredLfpDatum.carrier C M H d u actual m)
+holeframe :
+  FlatPositivityMono.HoleFrame ctx prog (hiAt ctx (length prog))
+    (fun rho tau : nat -> V =>
+     SourceNodeAdmissible.Val C M H (em_cval middle) envC next own allBlocks
+       ns phi base xs root (SourceNodeOwners.owner ns par (S i)) G prog rho /\
+     tau =
+     SourceNodeValuation.trueVal C M H (em_cval middle) envC phi next base xs
+       prog)
+satisfied :
+  forall rho tau : nat -> V,
+  SourceNodeAdmissible.Val C M H (em_cval middle) envC next own allBlocks ns
+    phi base xs root (SourceNodeOwners.owner ns par (S i)) G prog rho /\
+  tau =
+  SourceNodeValuation.trueVal C M H (em_cval middle) envC phi next base xs
+    prog ->
+  Sat (em_cval middle) envC phi
+    (SourceVariableBindings.ContextOf
+       (SourceStackBindings.vars ctx root prog))
+    rho /\
+  Sat (em_cval middle) envC phi
+    (SourceVariableBindings.ContextOf
+       (SourceStackBindings.vars ctx root prog))
+    tau
+transfer :
+  let params :=
+    fun rho : nat -> V =>
+    HoleMonotonicity.consList
+      (NestedSubstitutionReading.NestedSubstitutionReading.readValues
+         (em_cval middle) envC phi (hiAt ctx (length prog)) rho
+         (keyArgs (SourcePosTree.key t)))
+      ((fun _ : nat -> V => base) rho)
+    in
+  (forall rho tau : nat -> V,
+   R rho tau ->
+   Tuples.InTupleSpace C M (StoredLfpDatum.level d u)
+     (StoredLfpDatum.width d) (StoredLfpDatum.indices C M H d u (params rho))
+     ((fun _ _ : nat -> V => Y) rho tau) /\
+   Tuples.InTupleSpace C M (StoredLfpDatum.level d u)
+     (StoredLfpDatum.width d) (StoredLfpDatum.indices C M H d u (params tau))
+     ((fun _ _ : nat -> V => StoredLfpDatum.carrier C M H d u actual) rho tau)) ->
+  (forall rho tau : nat -> V,
+   R rho tau ->
+   forall m : nat,
+   m < StoredLfpDatum.members d ->
+   Families.FamLe C M (StoredLfpDatum.indices C M H d u (params rho) m)
+     ((fun _ _ : nat -> V => Y) rho tau m)
+     ((fun _ _ : nat -> V => StoredLfpDatum.carrier C M H d u actual) rho tau
+        m)) ->
+  forall rho tau : nat -> V,
+  R rho tau ->
+  forall c : nat,
+  c < StoredLfpDatum.members d ->
+  forall (idx : V) (j : nat) (xs : list V),
+  StoredLfpDatum.Fits C M H d u (params rho)
+    ((fun _ _ : nat -> V => Y) rho tau) idx c j xs ->
+  StoredLfpDatum.Fits C M H d u (params tau)
+    ((fun _ _ : nat -> V => StoredLfpDatum.carrier C M H d u actual) rho tau)
+    idx c j xs
+depth :
+  length (SourceStackBindings.vars ctx root prog) = hiAt ctx (length prog)
+
+EXIT 1 seconds=3.60 peakKiB=2115028
+BUILD SourceConstructedTrueTransfer
+Closed under the global context
+EXIT 0 seconds=4.56 peakKiB=2292712
+BUILD SourceConstructedNodeKit
+File "./SourceConstructedNodeKit.v", line 57, characters 60-84:
+Error: The reference NestedPositivity.PosTree was not found in the current
+environment.
+
+EXIT 1 seconds=3.29 peakKiB=2115732
+BUILD SourceConstructedNodeKit
+File "./SourceConstructedNodeKit.v", line 70, characters 15-24:
+Error:
+In environment
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+env : Env
+old : EnvModel env
+prior : SourceSignedFoundation.State C M H env old
+mode : CheckMode
+fuel, sourceNp : nat
+decl : list ConstantInfo
+raw : InductiveBlocks.BlockShape
+q : BlockPass
+out : Env
+result :
+  NestedConstructorConstruction.Result C M H env old mode fuel decl raw q out
+shape : InductiveBlocks.blockShape sourceNp decl = Some raw
+verified : verifiedChecks mode = true
+TupleExt : forall f g : nat -> V, (forall n : nat, f n = g n) -> f = g
+OccChoice : P.Meta (V -> HoleAccessibility.Occ)
+TreeMeta : P.Meta (Accessibility.BT V)
+nested : bool
+table : list NestCtorNf
+rd : ClassRead
+initial : list TargetMajor
+cvs : list ConstantVal
+block : list ConstantInfo
+recs : list (ConstantVal * (TargetMajor * list Expr))
+g : ClassGen
+pre : list Expr
+gens : list ConstantVal
+facts :
+  SourceRecursorWitness.Facts (CoreKnot.opsAt mode fuel) envC 
+    (passShape q) nested (ctxParams ctx) table rd initial cvs block recs g
+    pre gens
+phi : Name -> nat
+base : nat -> V
+xs : list V
+trees : list NestedPositivity.PosTree
+prefixFit :
+  HoleMonotonicity.SpineFit (em_cval middle) envC phi base
+    (FlatTelescopeAccessibility.readFields 0 pre) xs
+execution :
+  SourcePassVisitForest.Execution (CoreKnot.opsAt mode fuel) q ctx holes
+    trees
+d : NestedRecursion.Decoding V
+The term "P.empty C" has type "P.Meta V -> V"
+while it is expected to have type "V".
+
+EXIT 1 seconds=3.29 peakKiB=2097688
+BUILD SourceConstructedNodeKit
+Closed under the global context
+EXIT 0 seconds=4.99 peakKiB=2298532
+BUILD SourceExecutedNodeParents
+Closed under the global context
+EXIT 0 seconds=1.19 peakKiB=724452
+BUILD SourcePrefixOwnParameters
+Closed under the global context
+EXIT 0 seconds=1.55 peakKiB=904960
+BUILD SourceHoleFrameReindex
+Closed under the global context
+EXIT 0 seconds=0.21 peakKiB=162632
+BUILD NestedVisitRoots
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=0.42 peakKiB=199108
+BUILD SourceReflectedNodeVisitRoots
+Closed under the global context
+EXIT 0 seconds=1.55 peakKiB=777020
+BUILD SourceConstructedChildAdmission
+Closed under the global context
+EXIT 0 seconds=4.95 peakKiB=2286828
+BUILD SourceConstructedOwnParameters
+Closed under the global context
+EXIT 0 seconds=4.58 peakKiB=2254348
+BUILD SourceConstructedOutsideRoots
+Closed under the global context
+EXIT 0 seconds=3.96 peakKiB=2123604
+BUILD SourceConstructedOutsideCandidate
+Closed under the global context
+EXIT 0 seconds=5.21 peakKiB=2299672
+BUILD SourceConstructedNodeAdmission
+Closed under the global context
+EXIT 0 seconds=4.86 peakKiB=2277804
+BUILD SourceConstructedNodeTop
+Closed under the global context
+EXIT 0 seconds=4.80 peakKiB=2285464
+BUILD SourceConstructedHoleRelation
+Closed under the global context
+EXIT 0 seconds=4.85 peakKiB=2287276
+BUILD SourceConstructedTrueTransfer
+Closed under the global context
+EXIT 0 seconds=5.42 peakKiB=2293432
+BUILD SourceConstructedNodeKit
+Closed under the global context
+EXIT 0 seconds=4.84 peakKiB=2295052
+BUILD NestedRootVisitRoots
+Closed under the global context
+EXIT 0 seconds=0.47 peakKiB=198988
+BUILD NestedRootVisitRoots
+Closed under the global context
+EXIT 0 seconds=0.44 peakKiB=197176
+BUILD SourceConstructedRootCandidate
+Closed under the global context
+EXIT 0 seconds=4.55 peakKiB=2281508
+BUILD SourceConstructedKitLands
+Closed under the global context
+EXIT 0 seconds=4.79 peakKiB=2306020

@@ -10,7 +10,7 @@ Import ListNotations.
 Unset Implicit Arguments.
 Module SourceCallLeafTarget.
 Import BlockInstallation BlockPositivity BlockRecursors GeneratedRecursorCheck.
-Definition Cases ctx ns owner caller p out c prog leaf us pre b:Prop:=
+Definition Cases ctx ns owner caller p out c prog leaf sub us pre b:Prop:=
   (b=0 /\exists m ty,m<length(ctxNames ctx) /\getAppFn leaf=EFVar(ctxNumParams ctx+m)ty /\
     length(getAppArgs leaf)=nth m(ctxNumIndices ctx)0 /\
     (forall x,In x(getAppArgs leaf)->nestOcc(ctxNames ctx)(ctxNumParams ctx)(hiAt ctx(length prog))x=false) /\
@@ -30,7 +30,7 @@ Definition Cases ctx ns owner caller p out c prog leaf us pre b:Prop:=
     np<=length(getAppArgs leaf) /\length(getAppArgs leaf)=np+ni /\
     (forall x,In x(skipn np(getAppArgs leaf))->nestOcc(ctxNames ctx)(ctxNumParams ctx)(hiAt ctx(length prog))x=false) /\
     (forall x,In x(firstn np(getAppArgs leaf))->bvarBound x=0 /\fvarRange x<=hiAt ctx(length prog)) /\
-    SourcePosTree.occurrence(SourceNodeOwners.entry ns b)=prog /\
+    In(SourceNodeOwners.entry ns b)sub /\SourcePosTree.occurrence(SourceNodeOwners.entry ns b)=prog /\
     SourcePosTree.key(SourceNodeOwners.entry ns b)=mkNestKey(majorInd(SourceTargetClasses.major out c))us(firstn np(getAppArgs leaf)) /\
     nestInstType ctx(hiAt ctx(length prog))(SourcePosTree.key(SourceNodeOwners.entry ns b))=ret(ni,ty) /\
     majorMember(SourceTargetClasses.major out c)=None /\majorNumParams(SourceTargetClasses.major out c)=np /\
@@ -67,7 +67,7 @@ Theorem checked:forall ops envC p params ctors rd initial nested table cvs block
   targetClassMatch ops envC p(map cv_type cvs)(majorOpeners major)(majorLevels major)(majorArgs major)us
     (firstn(majorNumParams major)(pre++map(replaceFVars image)(getAppArgs leaf)))=ret true->
   exists b,SourceReturnedClassCoverage.Related ops envI envC p(map cv_type cvs)ctx out ns c b /\
-    Cases ctx ns owner caller p out c prog leaf us pre b.
+    Cases ctx ns owner caller p out c prog leaf sub us pre b.
 Proof.
   intros ops envC p params ctors rd initial nested table cvs block out g prefix gens classes facts names unique
     parameterCount paramsCount contextCount lookup evalValues evalBlocks ns phi base xs root owner G prog sigma runs admitted
@@ -115,7 +115,7 @@ Proof.
     rewrite <-named,entry.
     split;[exact positive|split;[exact bounded|split;[exact head|split;[reflexivity|]]]].
     split;[exact external|split;[exact container|split;[exact enough|split;[exact total|]]]].
-    split;[exact free|split;[exact scopes|split;[exact occurrence|split;[exact key|]]]].
+    split;[exact free|split;[exact scopes|split;[exact inside|split;[exact occurrence|split;[exact key|]]]]].
     split;[rewrite key;exact instantiate|split;[exact outside|split;[exact count|exact(deeper caller callerBound(below t inside))]]].
   - rewrite impossible in occurs;discriminate.
 Qed.

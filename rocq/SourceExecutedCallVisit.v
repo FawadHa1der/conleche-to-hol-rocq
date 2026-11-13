@@ -6,7 +6,7 @@ From Stdlib Require Import Lists.List Arith.PeanoNat micromega.Lia.
 From ConLeche Require Import Primitive SetTheory CoreBridge Syntax Denotes Semantics SpineModel UnionRec
   BlockParts BlockInstall BlockPositivity BlockRecursor BlockRecCheck BlockTail CoreKnot CachedBlockStatic
   OpenSyntaxFacts OpenTyping FlatPosMono FlatTeleAcc HoleMono CtorReturn FieldInvariants NestedPosDeriv NestedPosShape NestedFieldLeaf
-  SourcePosTree SourceFrame SourceClaims SourceFramedReading SourceNestedReading SourceNestedFieldPrefix
+  SourcePosTree SourceFrame SourceClaims SourceFramedReading SourceNestedReading SourceNestedFieldPrefix SourceFieldRootVisits
   StoredLfpDatum SourceNodeAdmissible SourceModelExtension SourceFieldCallCore SourceCallLeafReading
   SourceRecursorWitness SourceReturnedClassCoverage SourceTargetClasses SourceReturnedConstructorExecution
   GeneratedCallData GeneratedCallExecution SourceGeneratedRetainedVisitReading
@@ -54,7 +54,7 @@ Theorem checked:forall owner G prog sigma,
     SourceTargetClasses.major out c'=nth target(genClasses g)defaultMajor /\
     ihParts g target(length ds')field(length(genPrefix g)+length fvs)=Some(vs,indices) /\
     NestedFieldLeaf.Path ctx prog(hiAt ctx(length prog)+i)(nth i nds defaultExpr)ds' leaf /\
-    (NestedFieldLeaf.Leaf ctx prog leaf sub /\SourceNestedFieldPrefix.Included sub visits) /\
+    (NestedFieldLeaf.Leaf ctx prog leaf sub /\SourceNestedFieldPrefix.Included sub visits /\SourceFieldRootVisits.Included sub visits) /\
     SourceFrame.Frame(hiAt ctx(length prog)+i+length ds')leaf /\
     nestOcc(ctxNames ctx)(ctxNumParams ctx)(hiAt ctx(length prog))leaf=true /\
     CallLeafReadback.Origin ctx prog leaf n us' pre /\n=majorInd(nth target(genClasses g)defaultMajor) /\

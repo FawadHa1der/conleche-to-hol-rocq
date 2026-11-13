@@ -6,7 +6,7 @@ From Stdlib Require Import Lists.List Arith.PeanoNat micromega.Lia.
 From ConLeche Require Import Primitive SetTheory CoreBridge Syntax Denotes Semantics
   BlockParts BlockInstall BlockPositivity BlockRecursor BlockRecCheck BlockTail CoreKnot CachedBlockStatic
   OpenSyntaxFacts OpenTyping FlatPosMono HoleMono FlatTeleAcc CtorReturn FieldInvariants U4Slots NestedPosDeriv NestedPosShape NestedRecordScopes
-  SourcePosTree SourceFrame SourceClaims SourceFramedReading SourceNestedReading SourceNestedFieldPrefix
+  SourcePosTree SourceFrame SourceClaims SourceFramedReading SourceNestedReading SourceNestedFieldPrefix SourceFieldRootVisits
   StoredLfpDatum SourceNodeAdmissible RestoredTelescopeSyntax RestoredRecursivePath NestedFieldLeaf SourceFieldCallCore
   SourceClassCallSyntax SourceCallEntrySemantics ClassCanonicalEntry NestedCallOpening CallLeafReadback CallParameterOpening
   CheckedCallTie SourceCallImages SourceAdmittedCallImages SourceModelExtension SourceVisitedFieldExtension.
@@ -56,7 +56,7 @@ Theorem checked:forall owner G prog sigma,
   exists field ds' leaf vs' indices' sub n us' pre,
     ihParts g target teleCount field(rp+length fvs)=Some(vs',indices') /\
     NestedFieldLeaf.Path ctx prog(hiAt ctx(length prog)+i)(nth i nds defaultExpr)ds' leaf /\
-    (NestedFieldLeaf.Leaf ctx prog leaf sub /\SourceNestedFieldPrefix.Included sub visits) /\
+    (NestedFieldLeaf.Leaf ctx prog leaf sub /\SourceNestedFieldPrefix.Included sub visits /\SourceFieldRootVisits.Included sub visits) /\
     SourceFrame.Frame(hiAt ctx(length prog)+i+length ds')leaf /\
     nestOcc(ctxNames ctx)(ctxNumParams ctx)(hiAt ctx(length prog))leaf=true /\
     CallLeafReadback.Origin ctx prog leaf n us' pre /\n=majorInd(nth target ms defaultMajor) /\
@@ -93,7 +93,7 @@ Proof.
     (FlatTelescopeAccessibility.readFields(hiAt ctx(length prog))nds)fs).
   { exact(proj2(SourceVisitedFieldExtension.fit C M H(passEnv q)oldmodel envC cv phi ops ctx growth normal
       _ _ _ _ _ _ _ _ walk sigma typed fs)fit). }
-  destruct(SourceNestedFieldPrefix.field C M H(passEnv q)oldmodel phi ops ctx normal _ _ _ _ _ _ _ _ walk sigma typed fs oldFit i bound)
+  destruct(SourceFieldRootVisits.field C M H(passEnv q)oldmodel phi ops ctx normal _ _ _ _ _ _ _ _ walk sigma typed fs oldFit i bound)
     as[nd[input[kind[sub[selected[kindFound[deriv[included[inputAt element]]]]]]]]].
   pose(entry:=nestCtorNf ctx prog(hiAt ctx(length prog))us ds decl nds cur).
   destruct(SourceClassCallSyntax.checked_at mode fuel env raw rec q static passed envC tys ms classes rd c(decl,nf)x checked
@@ -139,7 +139,7 @@ Proof.
   { unfold classLeafAt in classLeaf;rewrite majorhead in classLeaf;apply Name_eqb_eq;exact classLeaf. }
   exists field,ds',leaf,vs',indices',sub,n,us',pre;split;[rewrite <-teleSize;exact selectedParts|].
   split;[rewrite(nth_error_nth _ _ defaultExpr selected);exact path|].
-  split;[exact(conj leafKind included)|split;[exact leafFrame|split;[exact occurs|split;[exact origin|]]]].
+  split;[exact(conj leafKind(conj(SourceFieldRootVisits.forest sub visits included)included))|split;[exact leafFrame|split;[exact occurs|split;[exact origin|]]]].
   split;[exact named|split;[exact(conj indexShape matched)|]].
   exact(conj vsLength(conj shape(conj domains(conj indexes(conj result canonicalResult))))).
 Qed.
