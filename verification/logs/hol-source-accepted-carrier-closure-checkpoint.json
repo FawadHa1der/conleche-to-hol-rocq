@@ -1,0 +1,36 @@
+{
+  "recorded_utc": "2026-11-13T19:20:46.962769+00:00",
+  "command": "HOL_KEEP_BUILD=1 HOLLIGHT_DIR=/usr/share/hol-light ./hol-light/verify.sh",
+  "exit_code": 0,
+  "log": "logs/source-carrier15-hol.log",
+  "affected_theorems": [
+    "SOURCE_CTOR_FIELDS_ALL",
+    "SOURCE_CTOR_RELATION_AT",
+    "SOURCE_RECORDED_FIELDS_ALL",
+    "SOURCE_RECORDED_FIELD_AT",
+    "SOURCE_RECORDED_CARRIER_FRAME_EXACT",
+    "SOURCE_RECORDED_FIELD_CLOSED",
+    "SOURCE_RECORDED_BOUNDS_ALL_TUPLES",
+    "SOURCE_RECORDED_CARRIER_CLOSED",
+    "SOURCE_ACCEPTED_CTOR_ROWS_EXACT",
+    "SOURCE_ACCEPTED_RECORDED_FIELD_BOUND",
+    "SOURCE_ACCEPTED_NONRECURSIVE_CARRIER_CLOSED",
+    "SOURCE_RECORDED_OPERATOR_MONO",
+    "SOURCE_RECORDED_OPERATOR_MAPS",
+    "SOURCE_RECORDED_CONSTRUCTOR_MEMBER",
+    "SOURCE_ACCEPTED_NONRECURSIVE_CONSTRUCTOR_MEMBER"
+  ],
+  "source_sha256": {
+    "hol-light/source_recorded_operator_bounds.ml": "591a7f4074cb9330f00a3788d8ccaea8d5e922f83a64dcbff249027a87c0aea0",
+    "hol-light/source_recorded_carrier_closed.ml": "8bc9abf29b938047c0c7769a491335f274787f46bf16cdee1e81c9e42029c96f",
+    "hol-light/source_accepted_operator_bounds.ml": "f7e6ea2bfadd57a66be0fbe9715d86a5638bcbc9d7cb0b500fbf7645f232cf54",
+    "hol-light/source_accepted_carrier_closed.ml": "768d4f4857b32ac364efc941de5f3da196ac0193dbb1aa14adc2ef8d7c0a72e2",
+    "hol-light/source_recorded_constructor.ml": "0111d6794dc500720c6d1a578b328dc1e4aaf614f5f150254367e73e678a470a",
+    "hol-light/source_accepted_constructor_member.ml": "8401891f9ff0133a50a4fdcd7711c4f92d7d61fb7854e6dbad52d89448d56836",
+    "hol-light/verify.sh": "0f06e0a369164924f7b8983650fef164111f8a1fb78a874b6bb7071caf1a4136",
+    "verification/emit_hol_prelude.py": "64bfea43be7fc26b3e514d38a05703eeb28506e3f9b4c459e3e5931856a5bef3"
+  },
+  "retained_build": "/tmp/verify-con-leche.MpFBdY",
+  "snapshot_note": "Root independently verified all six new carrier and constructor modules plus runner/generator snapshots, all 679 prior copied files against the retained full replay, and all prior source hashes against current bytes. 5 auxiliary runners are not copied and remain unchanged.",
+  "scope": "Fifteen HOL lemmas derive closure of the concrete normalized nonrecursive constructor operator and membership of primitive constructor injections from actual accepted checks. Operator monotonicity, universe bounds and stored field contexts are derived without a carrier-closure oracle. Curried constructor constant typing, recursive carriers, generated recursors, semantic pinned-prelude acceptance and whole machine checker acceptance remain open."
+}
