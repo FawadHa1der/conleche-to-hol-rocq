@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-13T18:28:52.493987+00:00",
+  "recorded_utc": "2026-11-13T18:35:52.938243+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -2713,6 +2713,27 @@
       "log": "logs/checker-param-named-target-kernel.log",
       "manifest": "x64/checker-param-named-checkpoint.json",
       "scope": "Target-only audit with exact audited dependency reuse. Complete literal intern_param consumes a name read from actual heap fields and returns exact Syntax.LParam using the final physical heap decoder. The whole name store invariant, complete parameter store, prior level views and caller locals are preserved by actual checked find/push/optional growth. Incoming constructed level graph/stores and finite successful name read remain explicit. All other global arena/parser and whole staged checker acceptance remain open."
+    },
+    "x64_succ_named": {
+      "command": "Independent generic1572 recursive audit, exact constructed Syntax recursive target audit, and literal checker1955 target audit with exact audited dependencies",
+      "exit_code": 0,
+      "log": "logs/x64-1572-succ-named-kernel.log",
+      "manifest": "x64/succ-named-checkpoint.json",
+      "scope": "Full recursive generic audit. Exact pool/control/name-array observation preserves complete NameStores. Actual successor record/metadata/slot/count writes and optional growth preserve those arrays and full physical name decoding. Every actual successor intern branch returns the recursive successor through the final heap name decoder, preserves old views and caller locals, and retains its complete metadata-bearing word store. Incoming shared names, constructed level graph/store and child interpretation remain explicit; other arena/parser and staged acceptance remain open."
+    },
+    "x64_succ_named_syntax": {
+      "command": "Independent generic1572 recursive audit, exact constructed Syntax recursive target audit, and literal checker1955 target audit with exact audited dependencies",
+      "exit_code": 0,
+      "log": "logs/x64-succ-named-syntax-kernel.log",
+      "manifest": "x64/succ-named-syntax-checkpoint.json",
+      "scope": "Actual successor interning returns exact Syntax.LSucc through the final physical heap name decoder. Full name and successor metadata stores, previous level views and caller locals are retained through actual lookup, checked record/derived-column writes and optional growth. Incoming name stores, constructed level graph/store and child Syntax evaluation remain explicit; remaining arena/parser and whole staged acceptance remain open."
+    },
+    "x64_literal_succ_named": {
+      "command": "Independent generic1572 recursive audit, exact constructed Syntax recursive target audit, and literal checker1955 target audit with exact audited dependencies",
+      "exit_code": 0,
+      "log": "logs/checker-succ-named-target-kernel.log",
+      "manifest": "x64/checker-succ-named-checkpoint.json",
+      "scope": "Target-only audit with exact audited dependency reuse. Complete literal intern_succ returns exact Syntax.LSucc through the final physical heap name decoder. The shared full name stores, complete successor record/metadata store, prior level views and caller locals survive actual find/push/derived-column/optional growth execution. Incoming constructed physical invariants and finite child decoding remain explicit. Other global arena/parser and whole staged checker acceptance remain open."
     }
   },
   "latest_source_sha256": {
@@ -3035,7 +3056,7 @@
     "rocq/AguaLFrameLocals.v": "a0881f34f29803f992322d70caa45104ea2f91e4497688ea548cae1fe201999e",
     "rocq/AguaLStackCheckOwnership.v": "89d1610d882947d214c2e6fc02471fe9c7bff7878a6ba25da463466d4323ba8c",
     "rocq/AguaLTests.v": "4bfd0efdeed6459705c34aaa2e0d84315b35ec14788ed4132913927538a37489",
-    "verification/x64/verify_components.sh": "804db07b132177e4159cdda06111b70da8fda806cd1f679ad08300d37561a8a3",
+    "verification/x64/verify_components.sh": "ea6c366dc7800e56053b854d01eb12e5a41c9d54b7320f3b5d4baf23b4c37f0e",
     "rocq/X64CallHoare.v": "abcb8df9371ab1737666fe6a5fb25e745117fd89fd71c1fd3401cb47379ed70e",
     "rocq/X64WhileHoare.v": "52a8f4369d8f8edbed822257c1d9dcf8f92626dec9793cb4a39d5f0d8e13bc2b",
     "rocq/AguaLWhileCommand.v": "b140c60397634ec4b26c32e16ca6fb303cb435ec9f4a41082ec74b0f62a46b39",
@@ -6925,7 +6946,24 @@
     "verification/x64/checker-name-memory-checkpoint.json": "f1fd452e7a48b1dad864007aab63de48434eae7578abae67cc168647ef46eda2",
     "verification/x64/param-named-syntax-checkpoint.json": "5f57e68f2e537a81e48c39a91507702a4d2051a91e77641d1259b7a1302ecbac",
     "verification/x64/verify_checker_param_named.py": "afafd6979ca7506de9c1456c45fdd30e1cc141b4dcab50ee84d852b78cae9b41",
-    "verification/x64/param_named_checker.py": "c5c08f794bbfce5e5cd51b8bebd666fd83bd57a2fe5291c00c456ad090a2fcf1"
+    "verification/x64/param_named_checker.py": "c5c08f794bbfce5e5cd51b8bebd666fd83bd57a2fe5291c00c456ad090a2fcf1",
+    "rocq/AguaLArenaNameArrayObservation.v": "d107ab70bde40cfeeb29d8e28d0141820ea1042c96e8d90ff79c1c59dc4d3456",
+    "rocq/AguaLArenaNameColumnFrame.v": "b6915d818d92dc247b6920677a673aaca090ef34870f21f2731975c7fbaf9dfd",
+    "rocq/AguaLArenaLevelColumnNameStores.v": "45f240547214f05e1c14c55bbf84d96a63ec47591c356e9676fbf8dc00e98f5e",
+    "rocq/AguaLArenaSuccPushCallNames.v": "57096e4e381df75284bba127eeb200b1cf092c7f6471061697a97a5fbede032c",
+    "rocq/AguaLArenaSuccScratchNames.v": "df4bcf01fd1453fbb2d9656a775dbe8d07fa7442c6ced6b65d2343f38a11dd2f",
+    "rocq/AguaLArenaSuccInternNames.v": "e6295998abf28863dbb6457f9c32936d78164850c0a9854a386bbd734ff4226f",
+    "rocq/AguaLArenaSuccCallNames.v": "0b0d39341f89f897583f040df053cdd8a3ea17d9a75e6e24c04a61c09aa5fba2",
+    "rocq/AguaLArenaSuccNamed.v": "6c56f5e1cd692fd924ff358a08a3a9d81f15c8760ae05367840691e671ea7d3d",
+    "verification/x64/verify_succ_named_syntax.py": "688e5518f2807206b5dda38f5fe6f3a9633616b649da8e832f63b1d67a2cc09f",
+    "rocq/AguaLArenaSuccNamedSyntax.v": "1540aef056546566f92013d11f60c78c7ac472c17f7b556eff5fd1d69bf149f2",
+    "verification/x64/succ-named-checkpoint.json": "f951d53c2ebf8c90ddcf8219a2d79b8f2bc5a89a07a61017e38888f0d11b79ef",
+    "verification/logs/x64-1572-succ-named-kernel.log": "3c01b91e3bb78794ac983b2bfd704c489446b898361843ec8f6b772d0fc2e5dd",
+    "verification/logs/x64-param-named-syntax-kernel.log": "1f8ee18a3e9d1d04ffaf73c9d39cb56198ff15c2db33f366493bc74d00260ca6",
+    "verification/x64/checker-param-named-checkpoint.json": "32abfc0f2444b284d2de4b32a393d214b6c0e8ddc96a3b69b8808d7bf368bbe3",
+    "verification/x64/succ-named-syntax-checkpoint.json": "762a4a570f8d3cedd727b98133d5fe7225e3a917b6cfc16ef98c099996183e43",
+    "verification/x64/verify_checker_succ_named.py": "4929580696cfeff354142f1c3116f7f2c2902b50bd040f7da1c354ebe383a95f",
+    "verification/x64/succ_named_checker.py": "c2f43fbb8f97154aa763e2ef1f93ba4cda91cbc0f4e5ee65639f05c7b8bd666f"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
