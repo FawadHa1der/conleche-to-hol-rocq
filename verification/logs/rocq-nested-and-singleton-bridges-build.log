@@ -11032,3 +11032,341 @@ EXIT 1 seconds=0.36 peakKiB=247232
 BUILD SourceNodeReadyFields
 Closed under the global context
 EXIT 0 seconds=0.57 peakKiB=275324
+BUILD SourceNodeReadyFrame
+Closed under the global context
+EXIT 0 seconds=0.87 peakKiB=305764
+BUILD SourceNodeReadiness
+Closed under the global context
+EXIT 0 seconds=0.93 peakKiB=309876
+BUILD SourceNodeContextReflection
+File "./SourceNodeContextReflection.v", line 55, characters 59-74:
+Error: Found no subterm matching "hiAt ctx (length prog)"
+in the current goal.
+
+EXIT 1 seconds=1.33 peakKiB=705280
+BUILD SourceNodeContextReflection
+Closed under the global context
+EXIT 0 seconds=1.84 peakKiB=757024
+BUILD SourceAcceptedRootReflection
+File "./SourceAcceptedRootReflection.v", line 28, characters 60-61:
+Error: Cannot infer this placeholder of type
+"NestedStackSupport.Args first
+   (SourceVariableBindings.ContextOf (ctxParams ctx ++ holes))"
+in
+environment:
+V : Type
+ST : SetTheory V
+env, first, next : Env
+cval, nextval : Name -> (Name -> nat) -> V
+ops : CheckerOps
+raw, p : InductiveBlocks.BlockShape
+rec : bool
+cvs : list ConstantVal
+ctx : NestCtx
+holes : list Expr
+accepted : checkBlockInds ops env raw rec = ret (first, (cvs, p))
+context : blockNestCtx p cvs (Env_find first) = ret (ctx, holes)
+unique : NoDup (ctxNames ctx)
+old_types :
+  forall (name : Name) (ci : ConstantInfo),
+  Env_find env name = Some ci ->
+  constsResolve env (cv_type (toConstantVal ci)) = true
+growth : SourceModelExtension.Holds first cval next nextval
+tables : env_tables next = env_tables first
+presence : SourceTablePresence.Holds first
+phi : Name -> nat
+rho : nat -> V
+sat :
+  Sat nextval next phi
+    (SourceVariableBindings.ContextOf (ctxParams ctx ++ holes)) rho
+
+EXIT 1 seconds=0.31 peakKiB=231728
+BUILD SourceAcceptedRootReflection
+Closed under the global context
+EXIT 0 seconds=0.58 peakKiB=275852
+BUILD SourceConstructedContextReflection
+File "./SourceConstructedContextReflection.v", line 40, characters 32-55:
+Error: Cannot infer the implicit parameter V of EnvironmentGrowth.Grows whose
+type is "Type" in
+environment:
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+env : Env
+old : EnvModel env
+prior : SourceSignedFoundation.State C M H env old
+mode : CheckMode
+fuel : nat
+decl : list ConstantInfo
+raw : InductiveBlocks.BlockShape
+q : BlockPass
+out : Env
+result :
+  NestedConstructorConstruction.Result C M H env old mode fuel decl raw q out
+verified : verifiedChecks mode = true
+e : Env
+
+EXIT 1 seconds=4.57 peakKiB=2044088
+BUILD SourceConstructedContextReflection
+File "./SourceConstructedContextReflection.v", line 68, characters 8-426:
+Error: Unable to find an instance for the variable fuel.
+
+EXIT 1 seconds=4.59 peakKiB=2031132
+BUILD SourceConstructedContextReflection
+Closed under the global context
+EXIT 0 seconds=4.00 peakKiB=2111676
+BUILD SourceReflectedConstructorVisit
+Closed under the global context
+EXIT 0 seconds=1.58 peakKiB=744528
+BUILD SourceIndependentContextReflection
+Closed under the global context
+EXIT 0 seconds=0.51 peakKiB=244604
+BUILD SourceNestedGroupReflection
+Closed under the global context
+EXIT 0 seconds=1.40 peakKiB=733484
+BUILD SourceNodeReadyMotive
+Closed under the global context
+EXIT 0 seconds=0.53 peakKiB=272864
+BUILD SourceNodeReadyFields
+Closed under the global context
+EXIT 0 seconds=0.57 peakKiB=278080
+BUILD SourceNodeReadyFrame
+Closed under the global context
+EXIT 0 seconds=0.63 peakKiB=306952
+BUILD SourceNodeReadiness
+Closed under the global context
+EXIT 0 seconds=0.63 peakKiB=307100
+BUILD SourceNodeContextReflection
+Closed under the global context
+EXIT 0 seconds=1.46 peakKiB=757004
+BUILD SourceAcceptedRootReflection
+Closed under the global context
+EXIT 0 seconds=0.57 peakKiB=280456
+BUILD SourceConstructedContextReflection
+Closed under the global context
+EXIT 0 seconds=3.70 peakKiB=2105016
+BUILD SourceReflectedConstructorVisit
+Closed under the global context
+EXIT 0 seconds=1.56 peakKiB=746360
+BUILD SourceForestReadiness
+File "./SourceForestReadiness.v", line 8, characters 96-117:
+Error: Unable to locate library
+SourcePassVisitForest with prefix ConLeche (while searching for a .vos file).
+
+EXIT 1 seconds=0.16 peakKiB=127420
+BUILD SourceForestReadiness
+File "./SourceForestReadiness.v", line 8, characters 96-117:
+Error: Unable to locate library
+SourcePassVisitForest with prefix ConLeche (while searching for a .vos file).
+
+EXIT 1 seconds=0.16 peakKiB=127496
+BUILD SourceForestReadiness
+File "./SourceForestReadiness.v", line 61, characters 22-50:
+Error: No product even after head-reduction.
+
+EXIT 1 seconds=1.15 peakKiB=709008
+BUILD SourceForestReadiness
+File "./SourceForestReadiness.v", line 61, characters 22-50:
+Error: No product even after head-reduction.
+
+EXIT 1 seconds=1.13 peakKiB=705288
+BUILD SourceForestReadiness
+1 goal
+  
+  ops : CheckerOps
+  q : BlockPass
+  ctx : NestCtx
+  holes : list Expr
+  Ready : list NestHole -> Prop
+  depth : length root = hiAt ctx 0
+  bound : SourceOpenBindings.Bound root
+  hole_count : length (ctxNames ctx) = length holes
+  hole_run : nestHoles ctx = Some holes
+  ready : Ready []
+  derived :
+    forall (j : PosJ) (ts : list PosTree),
+    PosD ops (passEnv q) ctx j ts ->
+    SourceNodeReadyMotive.Result ctx root Ready j ts
+  x : list (ConstantVal * nat)
+  l : list (list (ConstantVal * nat))
+  closed :
+    Forall
+      (Forall
+         (fun ca : ConstantVal * nat =>
+          NestStoredConstructors.Closed (fst ca)))
+      (x :: l)
+  seeds : list (list PosTree)
+  y : list PosTree
+  l' : list (list PosTree)
+  H :
+    PosD ops (passEnv q) ctx
+      (ctors [] (hiAt ctx 0) (map LParam (ctxLps ctx)) 
+         (ctxParams ctx) (ctxNames ctx) holes x)
+      y
+  root_runs :
+    Forall2
+      (fun (cs : list (ConstantVal * nat)) (visits : list PosTree) =>
+       PosD ops (passEnv q) ctx
+         (ctors [] (hiAt ctx 0) (map LParam (ctxLps ctx)) 
+            (ctxParams ctx) (ctxNames ctx) holes cs)
+         visits)
+      l l'
+  IHroot_runs :
+    Forall
+      (Forall
+         (fun ca : ConstantVal * nat =>
+          NestStoredConstructors.Closed (fst ca)))
+      l ->
+    (forall (cs : list (ConstantVal * nat)) (visits : list PosTree),
+     In cs l ->
+     PosD ops (passEnv q) ctx
+       (ctors [] (hiAt ctx 0) (map LParam (ctxLps ctx)) 
+          (ctxParams ctx) (ctxNames ctx) holes cs)
+       visits ->
+     SourceNodeReadyMotive.Forest ctx root Ready visits) ->
+    SourceNodeReadyMotive.Forest ctx root Ready (concat l')
+  all :
+    forall (cs : list (ConstantVal * nat)) (visits : list PosTree),
+    In cs (x :: l) ->
+    PosD ops (passEnv q) ctx
+      (ctors [] (hiAt ctx 0) (map LParam (ctxLps ctx)) 
+         (ctxParams ctx) (ctxNames ctx) holes cs)
+      visits ->
+    SourceNodeReadyMotive.Forest ctx root Ready visits
+  ============================
+  SourceNodeReadyMotive.Forest ctx root Ready (concat l')
+2 goals
+  
+  ops : CheckerOps
+  q : BlockPass
+  ctx : NestCtx
+  holes : list Expr
+  Ready : list NestHole -> Prop
+  depth : length root = hiAt ctx 0
+  bound : SourceOpenBindings.Bound root
+  hole_count : length (ctxNames ctx) = length holes
+  hole_run : nestHoles ctx = Some holes
+  ready : Ready []
+  derived :
+    forall (j : PosJ) (ts : list PosTree),
+    PosD ops (passEnv q) ctx j ts ->
+    SourceNodeReadyMotive.Result ctx root Ready j ts
+  x : list (ConstantVal * nat)
+  l : list (list (ConstantVal * nat))
+  closed :
+    Forall
+      (Forall
+         (fun ca : ConstantVal * nat =>
+          NestStoredConstructors.Closed (fst ca)))
+      (x :: l)
+  seeds : list (list PosTree)
+  y : list PosTree
+  l' : list (list PosTree)
+  H :
+    PosD ops (passEnv q) ctx
+      (ctors [] (hiAt ctx 0) (map LParam (ctxLps ctx)) 
+         (ctxParams ctx) (ctxNames ctx) holes x)
+      y
+  root_runs :
+    Forall2
+      (fun (cs : list (ConstantVal * nat)) (visits : list PosTree) =>
+       PosD ops (passEnv q) ctx
+         (ctors [] (hiAt ctx 0) (map LParam (ctxLps ctx)) 
+            (ctxParams ctx) (ctxNames ctx) holes cs)
+         visits)
+      l l'
+  IHroot_runs :
+    Forall
+      (Forall
+         (fun ca : ConstantVal * nat =>
+          NestStoredConstructors.Closed (fst ca)))
+      l ->
+    (forall (cs : list (ConstantVal * nat)) (visits : list PosTree),
+     In cs l ->
+     PosD ops (passEnv q) ctx
+       (ctors [] (hiAt ctx 0) (map LParam (ctxLps ctx)) 
+          (ctxParams ctx) (ctxNames ctx) holes cs)
+       visits ->
+     SourceNodeReadyMotive.Forest ctx root Ready visits) ->
+    SourceNodeReadyMotive.Forest ctx root Ready (concat l')
+  all :
+    forall (cs : list (ConstantVal * nat)) (visits : list PosTree),
+    In cs (x :: l) ->
+    PosD ops (passEnv q) ctx
+      (ctors [] (hiAt ctx 0) (map LParam (ctxLps ctx)) 
+         (ctxParams ctx) (ctxNames ctx) holes cs)
+      visits ->
+    SourceNodeReadyMotive.Forest ctx root Ready visits
+  ============================
+  Forall
+    (Forall
+       (fun ca : ConstantVal * nat => NestStoredConstructors.Closed (fst ca)))
+    l
+
+goal 2 is:
+ forall (cs : list (ConstantVal * nat)) (visits : list PosTree),
+ In cs l ->
+ PosD ops (passEnv q) ctx
+   (ctors [] (hiAt ctx 0) (map LParam (ctxLps ctx)) 
+      (ctxParams ctx) (ctxNames ctx) holes cs)
+   visits ->
+ SourceNodeReadyMotive.Forest ctx root Ready visits
+File "./SourceForestReadiness.v", line 62, characters 2-3:
+Error: [Focus] Wrong bullet -: Current bullet - is not finished.
+
+EXIT 1 seconds=1.19 peakKiB=708228
+BUILD SourceForestReadiness
+Closed under the global context
+EXIT 0 seconds=1.39 peakKiB=742108
+BUILD SourceConstructedForestReflection
+File "./SourceConstructedForestReflection.v", line 38, characters 10-119:
+Error:
+In environment
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+env : Env
+old : EnvModel env
+prior : SourceSignedFoundation.State C M H env old
+mode : CheckMode
+fuel : nat
+decl : list ConstantInfo
+raw : InductiveBlocks.BlockShape
+q : BlockPass
+out : Env
+result :
+  NestedConstructorConstruction.Result C M H env old mode fuel decl raw q out
+verified : verifiedChecks mode = true
+phi : Name -> nat
+trees : list NestedPosDeriv.NestedPositivity.PosTree
+execution :
+  SourcePassVisitForest.Execution (CoreKnot.opsAt mode fuel) q ctx holes
+    trees
+context_run :
+  blockNestCtx (passShape q) (passFormers q) (Env_find (passEnv q)) =
+  ret (ctx, holes)
+names : ctxNames ctx = InductiveBlocks.memberNames (passShape q)
+levels : ctxLps ctx = InductiveBlocks.blockLps (passShape q)
+params : ctxNumParams ctx = InductiveBlocks.bs_nP (passShape q)
+count : length (ctxParams ctx) = ctxNumParams ctx
+holes_run : nestHoles ctx = Some holes
+The term
+ "AcceptedBlockFrames.bindings (CoreKnot.opsAt mode fuel) env 
+    (passEnv q) raw (passShape q) (InductiveBlocks.blockRawRec raw)
+    (passFormers q) ctx holes
+    (NestedPassFacts.formers (CoreKnot.opsAt mode fuel) env raw q ctx holes
+       (NestedConstructorConstruction.data C M H env old mode fuel decl raw q
+          out result)
+       facts)
+    context_run"
+has type
+ "NoDup (ctxNames ctx) -> SourceOpenBindings.SourceOpenBindings.Bound root"
+while it is expected to have type
+ "SourceOpenBindings.SourceOpenBindings.Bound root"
+(cannot unify "nat" and "NoDup (ctxNames ctx)").
+
+EXIT 1 seconds=3.57 peakKiB=2023928

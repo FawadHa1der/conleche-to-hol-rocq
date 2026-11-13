@@ -1943,6 +1943,21 @@ coqc -R . ConLeche NestedGroupSupport.v
 coqc -R . ConLeche NestedVisitSupport.v
 coqc -R . ConLeche SourceSupportedStackExtension.v
 coqc -R . ConLeche SourceVisitedConstructorGrowth.v
+coqc -R . ConLeche SourceOwnClassRecords.v
+coqc -R . ConLeche NestedRootVisits.v
+coqc -R . ConLeche SourcePassVisitForest.v
+coqc -R . ConLeche SourceConstructedPassForest.v
+coqc -R . ConLeche SourceConstructedCallForest.v
+coqc -R . ConLeche SourceIndependentContextReflection.v
+coqc -R . ConLeche SourceNestedGroupReflection.v
+coqc -R . ConLeche SourceNodeReadyMotive.v
+coqc -R . ConLeche SourceNodeReadyFields.v
+coqc -R . ConLeche SourceNodeReadyFrame.v
+coqc -R . ConLeche SourceNodeReadiness.v
+coqc -R . ConLeche SourceNodeContextReflection.v
+coqc -R . ConLeche SourceAcceptedRootReflection.v
+coqc -R . ConLeche SourceConstructedContextReflection.v
+coqc -R . ConLeche SourceReflectedConstructorVisit.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -3832,6 +3847,21 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.NestedGroupSupport \
   ConLeche.NestedVisitSupport \
   ConLeche.SourceSupportedStackExtension \
-  ConLeche.SourceVisitedConstructorGrowth
+  ConLeche.SourceVisitedConstructorGrowth \
+  ConLeche.SourceOwnClassRecords \
+  ConLeche.NestedRootVisits \
+  ConLeche.SourcePassVisitForest \
+  ConLeche.SourceConstructedPassForest \
+  ConLeche.SourceConstructedCallForest \
+  ConLeche.SourceIndependentContextReflection \
+  ConLeche.SourceNestedGroupReflection \
+  ConLeche.SourceNodeReadyMotive \
+  ConLeche.SourceNodeReadyFields \
+  ConLeche.SourceNodeReadyFrame \
+  ConLeche.SourceNodeReadiness \
+  ConLeche.SourceNodeContextReflection \
+  ConLeche.SourceAcceptedRootReflection \
+  ConLeche.SourceConstructedContextReflection \
+  ConLeche.SourceReflectedConstructorVisit
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
