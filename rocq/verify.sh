@@ -2092,6 +2092,21 @@ coqc -R . ConLeche SourceProgressiveNodes.v
 coqc -R . ConLeche SourceTrueCallFrame.v
 coqc -R . ConLeche SourceTrueFieldCall.v
 coqc -R . ConLeche SourceTrueRetainedCall.v
+coqc -R . ConLeche GeneratedClassMinorLevels.v
+coqc -R . ConLeche SourceConstructedRecursorValue.v
+coqc -R . ConLeche SourceConstructedRecursorDeclarations.v
+coqc -R . ConLeche SourceTrueCallEntry.v
+coqc -R . ConLeche SourceGeneratedTrueVisitReading.v
+coqc -R . ConLeche SourceExecutedTrueCallVisit.v
+coqc -R . ConLeche SourceExecutedProgressiveNodes.v
+coqc -R . ConLeche SourceConstructedFullCaller.v
+coqc -R . ConLeche SourceConstructedFullCallerClass.v
+coqc -R . ConLeche SourceConstructedTrueCallVisit.v
+coqc -R . ConLeche GeneratedClassBound.v
+coqc -R . ConLeche SourceConstructedMotiveRange.v
+coqc -R . ConLeche SourceConstructedClassBound.v
+coqc -R . ConLeche SourceConstructedRecursorTyping.v
+coqc -R . ConLeche SourceConstructedNamedRecursor.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -4130,6 +4145,21 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceProgressiveNodes \
   ConLeche.SourceTrueCallFrame \
   ConLeche.SourceTrueFieldCall \
-  ConLeche.SourceTrueRetainedCall
+  ConLeche.SourceTrueRetainedCall \
+  ConLeche.GeneratedClassMinorLevels \
+  ConLeche.SourceConstructedRecursorValue \
+  ConLeche.SourceConstructedRecursorDeclarations \
+  ConLeche.SourceTrueCallEntry \
+  ConLeche.SourceGeneratedTrueVisitReading \
+  ConLeche.SourceExecutedTrueCallVisit \
+  ConLeche.SourceExecutedProgressiveNodes \
+  ConLeche.SourceConstructedFullCaller \
+  ConLeche.SourceConstructedFullCallerClass \
+  ConLeche.SourceConstructedTrueCallVisit \
+  ConLeche.GeneratedClassBound \
+  ConLeche.SourceConstructedMotiveRange \
+  ConLeche.SourceConstructedClassBound \
+  ConLeche.SourceConstructedRecursorTyping \
+  ConLeche.SourceConstructedNamedRecursor
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
