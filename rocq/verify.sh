@@ -1958,6 +1958,15 @@ coqc -R . ConLeche SourceNodeContextReflection.v
 coqc -R . ConLeche SourceAcceptedRootReflection.v
 coqc -R . ConLeche SourceConstructedContextReflection.v
 coqc -R . ConLeche SourceReflectedConstructorVisit.v
+coqc -R . ConLeche SourceReturnedConstructorExecution.v
+coqc -R . ConLeche SourceConstructedOwnExecution.v
+coqc -R . ConLeche SourceExecutedCallVisit.v
+coqc -R . ConLeche SourceForestReadiness.v
+coqc -R . ConLeche SourceConstructedForestReflection.v
+coqc -R . ConLeche SourceNodeParameterExtension.v
+coqc -R . ConLeche SourceReflectedNodeTransfer.v
+coqc -R . ConLeche SourceReflectedNodeVisit.v
+coqc -R . ConLeche SourceInductiveNodeSelection.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -3862,6 +3871,15 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceNodeContextReflection \
   ConLeche.SourceAcceptedRootReflection \
   ConLeche.SourceConstructedContextReflection \
-  ConLeche.SourceReflectedConstructorVisit
+  ConLeche.SourceReflectedConstructorVisit \
+  ConLeche.SourceReturnedConstructorExecution \
+  ConLeche.SourceConstructedOwnExecution \
+  ConLeche.SourceExecutedCallVisit \
+  ConLeche.SourceForestReadiness \
+  ConLeche.SourceConstructedForestReflection \
+  ConLeche.SourceNodeParameterExtension \
+  ConLeche.SourceReflectedNodeTransfer \
+  ConLeche.SourceReflectedNodeVisit \
+  ConLeche.SourceInductiveNodeSelection
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
