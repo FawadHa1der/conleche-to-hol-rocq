@@ -2069,6 +2069,29 @@ coqc -R . ConLeche GeneratedMinorDepth.v
 coqc -R . ConLeche GeneratedMinorPrefix.v
 coqc -R . ConLeche GeneratedMinorApplication.v
 coqc -R . ConLeche SourceCallIndexTyping.v
+coqc -R . ConLeche GeneratedCheckedSignature.v
+coqc -R . ConLeche StoredPreservingTelescope.v
+coqc -R . ConLeche StoredGeneratedIndexReading.v
+coqc -R . ConLeche StoredGeneratedMajorReading.v
+coqc -R . ConLeche SourceConstructedOutsideSelection.v
+coqc -R . ConLeche SourceConstructedOwnSelection.v
+coqc -R . ConLeche SourceConstructedGeneratedSelection.v
+coqc -R . ConLeche SourceConstructedGeneratedFrame.v
+coqc -R . ConLeche StoredUniverseProducts.v
+coqc -R . ConLeche SourceConstructedGeneratedReading.v
+coqc -R . ConLeche StoredIndexProjection.v
+coqc -R . ConLeche SourceCarrierValuation.v
+coqc -R . ConLeche SourceStoredCarrierValuation.v
+coqc -R . ConLeche SourceTrueCallIndex.v
+coqc -R . ConLeche GeneratedClassMinor.v
+coqc -R . ConLeche SourceConstructedCurriedType.v
+coqc -R . ConLeche SourceConstructedCarrierValuation.v
+coqc -R . ConLeche GeneratedClassHypothesis.v
+coqc -R . ConLeche SourceConstructedFullVisit.v
+coqc -R . ConLeche SourceProgressiveNodes.v
+coqc -R . ConLeche SourceTrueCallFrame.v
+coqc -R . ConLeche SourceTrueFieldCall.v
+coqc -R . ConLeche SourceTrueRetainedCall.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -4084,6 +4107,29 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.GeneratedMinorDepth \
   ConLeche.GeneratedMinorPrefix \
   ConLeche.GeneratedMinorApplication \
-  ConLeche.SourceCallIndexTyping
+  ConLeche.SourceCallIndexTyping \
+  ConLeche.GeneratedCheckedSignature \
+  ConLeche.StoredPreservingTelescope \
+  ConLeche.StoredGeneratedIndexReading \
+  ConLeche.StoredGeneratedMajorReading \
+  ConLeche.SourceConstructedOutsideSelection \
+  ConLeche.SourceConstructedOwnSelection \
+  ConLeche.SourceConstructedGeneratedSelection \
+  ConLeche.SourceConstructedGeneratedFrame \
+  ConLeche.StoredUniverseProducts \
+  ConLeche.SourceConstructedGeneratedReading \
+  ConLeche.StoredIndexProjection \
+  ConLeche.SourceCarrierValuation \
+  ConLeche.SourceStoredCarrierValuation \
+  ConLeche.SourceTrueCallIndex \
+  ConLeche.GeneratedClassMinor \
+  ConLeche.SourceConstructedCurriedType \
+  ConLeche.SourceConstructedCarrierValuation \
+  ConLeche.GeneratedClassHypothesis \
+  ConLeche.SourceConstructedFullVisit \
+  ConLeche.SourceProgressiveNodes \
+  ConLeche.SourceTrueCallFrame \
+  ConLeche.SourceTrueFieldCall \
+  ConLeche.SourceTrueRetainedCall
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
