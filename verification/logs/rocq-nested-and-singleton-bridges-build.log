@@ -23241,3 +23241,69 @@ Error: The reference IotaExecution.iotaCase3 was not found in the current
 environment.
 
 EXIT 1 seconds=3.47 peakKiB=2171576
+BUILD NestedAuxPositiveStep
+Closed under the global context
+EXIT 0 seconds=9.86 peakKiB=2333428
+BUILD SourceCompleteFalse
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=15.51 peakKiB=2869076
+BUILD SourceCompleteCached
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=22.32 peakKiB=2962900
+BUILD SourceCompleteFrontend
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=32.73 peakKiB=2968056
+BUILD ExportLocated
+File "./ExportLocated.v", line 109, characters 40-50:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./ExportLocated.v", line 109, characters 40-50:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./ExportLocated.v", line 109, characters 40-50:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./ExportLocated.v", line 129, characters 42-58:
+Error: Illegal application (Non-functional construction): 
+The expression "Nat.leb_le ?n ?m" of type "(?n <=? ?m) = true <-> ?n <= ?m"
+cannot be applied to the term
+ "H" : "limit <= length input"
+
+EXIT 1 seconds=0.42 peakKiB=176024
+BUILD ExportLocated
+File "./ExportLocated.v", line 137, characters 21-24:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds=0.42 peakKiB=173584
+BUILD ExportLocated
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=1.21 peakKiB=194436
+BUILD ExportFidelityTests
+EXIT 0 seconds=0.79 peakKiB=188796
+BUILD ExportLocated
+File "./ExportLocated.v", line 140, characters 69-80:
+Error:
+In environment
+limit : nat
+input : list nat
+out : StateD
+test : length input < limit
+same :
+  erase (inr out) =
+  Some (ExportC.parseLines StateD_init (splitLines_go [] input))
+run : finished (feed StateD_init [] 0 input) = inr out
+H0 : inr out = ExportC.parseLines StateD_init (splitLines_go [] input)
+Unable to unify "inr out" with "ExportC.parseBytes input".
+
+EXIT 1 seconds=0.41 peakKiB=174068

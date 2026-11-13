@@ -46275,3 +46275,143 @@ EXIT 0 seconds 6.06 peakKiB 1990088
 BUILD SourceConstructedKStep
 Closed under the global context
 EXIT 0 seconds 6.03 peakKiB 1990088
+BUILD SourceConstructedAuxUniverse
+Closed under the global context
+EXIT 0 seconds 4.31 peakKiB 1844528
+BUILD NestedAuxPositiveStep
+Closed under the global context
+EXIT 0 seconds 5.33 peakKiB 1989396
+BUILD SourceConstructedRecursorEvidence
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 7.42 peakKiB 2094532
+BUILD NestedCompleteFoundation
+Closed under the global context
+EXIT 0 seconds 5.53 peakKiB 2016744
+BUILD SourceCompleteFold
+Closed under the global context
+EXIT 0 seconds 6.05 peakKiB 2099296
+BUILD ScanCursor
+File "./ScanCursor.v", line 17, characters 41-46:
+Error: Cannot infer the implicit parameter A of skipn whose type is "Type".
+
+EXIT 1 seconds 0.25 peakKiB 317504
+BUILD ScanCursor
+File "./ScanCursor.v", line 43, characters 64-75:
+Error:
+In environment
+fuel : nat
+ih :
+  forall (p : nat -> bool) (b : list nat) (i : nat),
+  length b - i <= fuel ->
+  skipn (skipFuel fuel p b i) b = Scan.dropWhile p (skipn i b)
+p : nat -> bool
+b : list nat
+i : nat
+enough : length b - i <= S fuel
+bound : i < length b
+Unable to unify "byteAt b i :: skipn (S i) b" with 
+"skipn i b".
+
+EXIT 1 seconds 0.25 peakKiB 356056
+BUILD ScanCursor
+File "./ScanCursor.v", line 54, characters 11-17:
+Error: The variable le_dec was not found in the current environment.
+
+EXIT 1 seconds 0.26 peakKiB 376760
+BUILD ScanCursor
+File "./ScanCursor.v", line 59, characters 12-24:
+Warning: Notation skipn_length is deprecated since 8.20.
+Use length_skipn instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./ScanCursor.v", line 59, characters 12-24:
+Warning: Notation skipn_length is deprecated since 8.20.
+Use length_skipn instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./ScanCursor.v", line 59, characters 12-24:
+Warning: Notation skipn_length is deprecated since 8.20.
+Use length_skipn instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 431480
+BUILD ScanCursorLiteral
+File "./ScanCursorLiteral.v", line 26, characters 91-93:
+Error:
+In environment
+fuel : nat
+ih :
+  forall (b : Bytes) (i : nat) (lit : list nat) (k : nat),
+  length lit - k <= fuel ->
+  matchFuel fuel b i lit k =
+  match Scan.stripBytes (skipn k lit) (skipn i b) with
+  | Some _ => true
+  | None => false
+  end
+b : Bytes
+i : nat
+lit : list nat
+k : nat
+enough : length lit - k <= S fuel
+kl : k < length lit
+ib : i < length b
+Unable to unify
+ "matchFuel fuel ?b ?i ?lit ?k =
+  match Scan.stripBytes (skipn ?k ?lit) (skipn ?i ?b) with
+  | Some _ => true
+  | None => false
+  end"
+with
+ "(ScanCursor.byteAt lit k =? ScanCursor.byteAt b i) &&
+  matchFuel fuel b (S i) lit (S k) =
+  match
+    (if ScanCursor.byteAt lit k =? ScanCursor.byteAt b i
+     then Scan.stripBytes (skipn (S k) lit) (skipn (S i) b)
+     else None)
+  with
+  | Some _ => true
+  | None => false
+  end".
+
+EXIT 1 seconds 0.25 peakKiB 321408
+BUILD ScanCursorLiteral
+File "./ScanCursorLiteral.v", line 46, characters 12-24:
+Warning: Notation skipn_length is deprecated since 8.20.
+Use length_skipn instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./ScanCursorLiteral.v", line 46, characters 12-24:
+Warning: Notation skipn_length is deprecated since 8.20.
+Use length_skipn instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./ScanCursorLiteral.v", line 46, characters 12-24:
+Warning: Notation skipn_length is deprecated since 8.20.
+Use length_skipn instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./ScanCursorLiteral.v", line 54, characters 63-69:
+Error: Cannot infer the implicit parameter A of length whose type is 
+"Type" in environment:
+width : nat
+
+EXIT 1 seconds 0.25 peakKiB 373552
+BUILD ScanCursor
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.77 peakKiB 431108
+BUILD ScanCursorLiteral
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 431108
+BUILD ScanCursorResult
+File "./ScanCursorResult.v", line 32, characters 91-97:
+Error:
+In environment
+prefix : Bytes
+input : Bytes
+rest : Bytes
+The term "prefix" has type "Bytes" while it is expected to have type
+ "string".
+
+EXIT 1 seconds 0.25 peakKiB 322844

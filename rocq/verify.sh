@@ -2287,6 +2287,14 @@ coqc -R . ConLeche SourceCapableValues.v
 coqc -R . ConLeche SourceCapableAxioms.v
 coqc -R . ConLeche SourceCapableFlatFold.v
 coqc -R . ConLeche SourceCapablePrelude.v
+coqc -R . ConLeche SourceConstructedAuxUniverse.v
+coqc -R . ConLeche NestedAuxPositiveStep.v
+coqc -R . ConLeche SourceConstructedRecursorEvidence.v
+coqc -R . ConLeche NestedCompleteFoundation.v
+coqc -R . ConLeche SourceCompleteFold.v
+coqc -R . ConLeche SourceCompleteFalse.v
+coqc -R . ConLeche SourceCompleteCached.v
+coqc -R . ConLeche SourceCompleteFrontend.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -4520,6 +4528,14 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceCapableValues \
   ConLeche.SourceCapableAxioms \
   ConLeche.SourceCapableFlatFold \
-  ConLeche.SourceCapablePrelude
+  ConLeche.SourceCapablePrelude \
+  ConLeche.SourceConstructedAuxUniverse \
+  ConLeche.NestedAuxPositiveStep \
+  ConLeche.SourceConstructedRecursorEvidence \
+  ConLeche.NestedCompleteFoundation \
+  ConLeche.SourceCompleteFold \
+  ConLeche.SourceCompleteFalse \
+  ConLeche.SourceCompleteCached \
+  ConLeche.SourceCompleteFrontend
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
