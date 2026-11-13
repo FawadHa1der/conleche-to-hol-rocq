@@ -1,0 +1,1220 @@
+CHECK AguaLArenaMemoPutCode
+Chars 150 - 202 [From~Stdlib~Require~Import~Lis...] 0.128 secs (0.105u,0.023s)
+Chars 203 - 283 [From~ConLeche~Require~Import~X...] 0.014 secs (0.013u,0.001s)
+Chars 284 - 356 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 357 - 376 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 377 - 402 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 403 - 432 [Module~AguaLArenaMemoPutCode.] 0. secs (0.u,0.s)
+Chars 433 - 899 [Definition~memoPutRegion~schem...] 0.001 secs (0.001u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLArenaMemoPutCode.v", line 24, characters 95-96:
+Error:
+Syntax error: '|' or ',' or ')' expected after [term level 200] (in [term]).
+
+EXIT AguaLArenaMemoPutCode 1; seconds 0.21; peakKiB 156616; minAvailableKiB 5397372
+CHECK AguaLArenaMemoPutCode
+Chars 150 - 202 [From~Stdlib~Require~Import~Lis...] 0.126 secs (0.104u,0.021s)
+Chars 203 - 283 [From~ConLeche~Require~Import~X...] 0.014 secs (0.011u,0.002s)
+Chars 284 - 356 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 357 - 376 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 377 - 402 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 403 - 432 [Module~AguaLArenaMemoPutCode.] 0. secs (0.u,0.s)
+Chars 433 - 899 [Definition~memoPutRegion~schem...] 0.001 secs (0.001u,0.s)
+Chars 900 - 1615 [Definition~memoPutFresh~schema...] 0.001 secs (0.001u,0.s)
+Chars 1616 - 1866 [Definition~memoPutBody~schema~...] 0. secs (0.u,0.s)
+Chars 1867 - 1945 [Definition~exactMemoPut~schema...] 0. secs (0.u,0.s)
+Chars 1946 - 1972 [End~AguaLArenaMemoPutCode.] 0. secs (0.u,0.s)
+EXIT AguaLArenaMemoPutCode 0; seconds 0.21; peakKiB 157800; minAvailableKiB 4508288
+CHECK AguaLArenaMemoPutHit
+Chars 138 - 215 [From~Stdlib~Require~Import~Lis...] 0.126 secs (0.111u,0.015s)
+Chars 216 - 329 [From~ConLeche~Require~Import~X...] 0.013 secs (0.01u,0.003s)
+Chars 330 - 435 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 436 - 455 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 456 - 481 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 482 - 510 [Module~AguaLArenaMemoPutHit.] 0. secs (0.u,0.s)
+Chars 511 - 544 [#[local]~Opaque~U~W~evalBin~ad...] 0. secs (0.u,0.s)
+Chars 545 - 898 [Theorem~memo_put_hit_body~p~k~...] 0.001 secs (0.001u,0.s)
+Chars 899 - 905 [Proof.] 0. secs (0.u,0.s)
+Chars 908 - 1003 [intros~Found~Run;~unfold~memoP...] 0.002 secs (0.002u,0.s)
+Chars 1006 - 1069 [rewrite~(proj2~(eqb_false~_~_)...] 0. secs (0.u,0.s)
+Chars 1072 - 1183 [change~(evalBin~BAdd~(evalBin~...] 0. secs (0.u,0.s)
+Chars 1186 - 1333 [destruct~~(bound~(add~(mul~(lo...] 0.001 secs (0.001u,0.s)
+Chars 1336 - 1419 [injection~Run~as~Signal~Output...] 0.001 secs (0.001u,0.s)
+Chars 1420 - 1424 [Qed.] 0.116 secs (0.115u,0.s)
+Chars 1425 - 1881 [Theorem~memo_put_hit_invoke~p~...] 0.003 secs (0.003u,0.s)
+Chars 1882 - 1888 [Proof.] 0. secs (0.u,0.s)
+Chars 1891 - 1992 [intros~Lookup~Found~Run;~~appl...] 0. secs (0.u,0.s)
+Chars 1995 - 2086 [destruct~Run~as~[r~[last~[Body...] 0.002 secs (0.002u,0.s)
+Chars 2089 - 2219 [change~~~(step~p~(exec~p~fuel)...] 0. secs (0.u,0.s)
+Chars 2222 - 2383 [destruct~~(memo_put_hit_body~p...] 0.001 secs (0.u,0.s)
+Chars 2386 - 2467 [subst~r~final;~split;~~[~exact...] 0.001 secs (0.001u,0.s)
+Chars 2468 - 2472 [Qed.] 0.006 secs (0.006u,0.s)
+Closed under the global context
+Chars 2473 - 2511 [Print~Assumptions~memo_put_hit...] 0.176 secs (0.176u,0.s)
+Chars 2512 - 2537 [End~AguaLArenaMemoPutHit.] 0. secs (0.u,0.s)
+EXIT AguaLArenaMemoPutHit 0; seconds 0.53; peakKiB 201332; minAvailableKiB 4428652
+CHECK AguaLArenaMemoGeometry
+Chars 155 - 210 [From~Stdlib~Require~Import~ZAr...] 0.12 secs (0.1u,0.02s)
+Chars 211 - 255 [From~ConLeche~Require~Import~X...] 0.007 secs (0.006u,0.s)
+Chars 256 - 278 [Import~X64Words~AguaL.] 0. secs (0.u,0.s)
+Chars 279 - 298 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 299 - 324 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 325 - 355 [Module~AguaLArenaMemoGeometry.] 0. secs (0.u,0.s)
+Chars 356 - 424 [Definition~memoAddress~slot~fi...] 0. secs (0.u,0.s)
+Chars 425 - 467 [Lemma~four_divides_word~:~(4~|...] 0. secs (0.u,0.s)
+Chars 468 - 474 [Proof.] 0. secs (0.u,0.s)
+Chars 475 - 514 [exists~4611686018427387904;~re...] 0.001 secs (0.001u,0.s)
+Chars 515 - 519 [Qed.] 0. secs (0.u,0.s)
+Chars 520 - 537 [#[local]~Opaque~U~W.] 0. secs (0.u,0.s)
+Chars 538 - 631 [Theorem~memo_field_residue~slo...] 0. secs (0.u,0.s)
+Chars 632 - 638 [Proof.] 0. secs (0.u,0.s)
+Chars 641 - 737 [intro~Field;~unfold~memoAddres...] 0. secs (0.u,0.s)
+Chars 740 - 810 [rewrite~Z.add_mod~by~lia;~rewr...] 0.001 secs (0.001u,0.s)
+Chars 813 - 890 [rewrite~Z.mod_mod_divide~by~ex...] 0. secs (0.u,0.s)
+Chars 893 - 945 [rewrite~U_W,~Z.mod_small~by~(u...] 0.002 secs (0.001u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLArenaMemoGeometry.v", line 18, characters 49-52:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT AguaLArenaMemoGeometry 1; seconds 0.22; peakKiB 162224; minAvailableKiB 6707768
+CHECK AguaLArenaMemoGeometry
+Chars 155 - 210 [From~Stdlib~Require~Import~ZAr...] 0.12 secs (0.1u,0.02s)
+Chars 211 - 255 [From~ConLeche~Require~Import~X...] 0.007 secs (0.004u,0.002s)
+Chars 256 - 278 [Import~X64Words~AguaL.] 0. secs (0.u,0.s)
+Chars 279 - 298 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 299 - 324 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 325 - 355 [Module~AguaLArenaMemoGeometry.] 0. secs (0.u,0.s)
+Chars 356 - 424 [Definition~memoAddress~slot~fi...] 0. secs (0.u,0.s)
+Chars 425 - 467 [Lemma~four_divides_word~:~(4~|...] 0. secs (0.u,0.s)
+Chars 468 - 474 [Proof.] 0. secs (0.u,0.s)
+Chars 475 - 514 [exists~4611686018427387904;~re...] 0.001 secs (0.001u,0.s)
+Chars 515 - 519 [Qed.] 0. secs (0.u,0.s)
+Chars 520 - 537 [#[local]~Opaque~U~W.] 0. secs (0.u,0.s)
+Chars 538 - 631 [Theorem~memo_field_residue~slo...] 0. secs (0.u,0.s)
+Chars 632 - 638 [Proof.] 0. secs (0.u,0.s)
+Chars 641 - 737 [intro~Field;~unfold~memoAddres...] 0. secs (0.u,0.s)
+Chars 740 - 810 [rewrite~Z.add_mod~by~lia;~rewr...] 0.001 secs (0.u,0.001s)
+Chars 813 - 890 [rewrite~Z.mod_mod_divide~by~ex...] 0. secs (0.u,0.s)
+Chars 893 - 965 [rewrite~U_W,~(Z.mod_small~fiel...] 0. secs (0.u,0.s)
+Chars 968 - 1045 [rewrite~(Z.mod_small~field~4)~...] 0. secs (0.u,0.s)
+Chars 1046 - 1050 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1051 - 1157 [Theorem~memo_value_not_field~s...] 0. secs (0.u,0.s)
+Chars 1158 - 1164 [Proof.] 0. secs (0.u,0.s)
+Chars 1167 - 1230 [intros~Field~Equal;~apply~(f_e...] 0. secs (0.u,0.s)
+Chars 1233 - 1281 [rewrite~!memo_field_residue~in...] 0. secs (0.u,0.s)
+Chars 1282 - 1286 [Qed.] 0. secs (0.u,0.s)
+Chars 1287 - 1372 [Theorem~memo_value_not_header~...] 0. secs (0.u,0.s)
+Chars 1373 - 1379 [Proof.] 0. secs (0.u,0.s)
+Chars 1382 - 1445 [intros~Field~Equal;~apply~(f_e...] 0. secs (0.u,0.s)
+Chars 1448 - 1568 [rewrite~memo_field_residue~in~...] 0.002 secs (0.001u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLArenaMemoGeometry.v", line 29, characters 113-116:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT AguaLArenaMemoGeometry 1; seconds 0.23; peakKiB 157856; minAvailableKiB 6701760
+CHECK AguaLArenaMemoGeometry
+Chars 155 - 210 [From~Stdlib~Require~Import~ZAr...] 0.12 secs (0.086u,0.034s)
+Chars 211 - 255 [From~ConLeche~Require~Import~X...] 0.007 secs (0.004u,0.002s)
+Chars 256 - 278 [Import~X64Words~AguaL.] 0. secs (0.u,0.s)
+Chars 279 - 298 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 299 - 324 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 325 - 355 [Module~AguaLArenaMemoGeometry.] 0. secs (0.u,0.s)
+Chars 356 - 424 [Definition~memoAddress~slot~fi...] 0. secs (0.u,0.s)
+Chars 425 - 467 [Lemma~four_divides_word~:~(4~|...] 0. secs (0.u,0.s)
+Chars 468 - 474 [Proof.] 0. secs (0.u,0.s)
+Chars 475 - 514 [exists~4611686018427387904;~re...] 0.001 secs (0.001u,0.s)
+Chars 515 - 519 [Qed.] 0. secs (0.u,0.s)
+Chars 520 - 537 [#[local]~Opaque~U~W.] 0. secs (0.u,0.s)
+Chars 538 - 631 [Theorem~memo_field_residue~slo...] 0. secs (0.u,0.s)
+Chars 632 - 638 [Proof.] 0. secs (0.u,0.s)
+Chars 641 - 737 [intro~Field;~unfold~memoAddres...] 0. secs (0.u,0.s)
+Chars 740 - 810 [rewrite~Z.add_mod~by~lia;~rewr...] 0.001 secs (0.001u,0.s)
+Chars 813 - 890 [rewrite~Z.mod_mod_divide~by~ex...] 0. secs (0.u,0.s)
+Chars 893 - 965 [rewrite~U_W,~(Z.mod_small~fiel...] 0. secs (0.u,0.s)
+Chars 968 - 1045 [rewrite~(Z.mod_small~field~4)~...] 0. secs (0.u,0.s)
+Chars 1046 - 1050 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1051 - 1157 [Theorem~memo_value_not_field~s...] 0. secs (0.u,0.s)
+Chars 1158 - 1164 [Proof.] 0. secs (0.u,0.s)
+Chars 1167 - 1230 [intros~Field~Equal;~apply~(f_e...] 0. secs (0.u,0.s)
+Chars 1233 - 1281 [rewrite~!memo_field_residue~in...] 0. secs (0.u,0.s)
+Chars 1282 - 1286 [Qed.] 0. secs (0.u,0.s)
+Chars 1287 - 1372 [Theorem~memo_value_not_header~...] 0. secs (0.u,0.s)
+Chars 1373 - 1379 [Proof.] 0. secs (0.u,0.s)
+Chars 1382 - 1445 [intros~Field~Equal;~apply~(f_e...] 0. secs (0.u,0.s)
+Chars 1448 - 1598 [rewrite~memo_field_residue~in~...] 0.001 secs (0.001u,0.s)
+Chars 1599 - 1603 [Qed.] 0. secs (0.u,0.s)
+Chars 1604 - 1735 [Theorem~memo_address_unsigned~...] 0. secs (0.u,0.s)
+Chars 1736 - 1742 [Proof.] 0. secs (0.u,0.s)
+Chars 1745 - 1798 [intros~Slot~Field;~pose~proof~...] 0. secs (0.u,0.s)
+Chars 1801 - 1878 [unfold~memoAddress;~rewrite~ad...] 0. secs (0.u,0.s)
+Chars 1881 - 1934 [rewrite~U_W,~!Z.mod_small;~unf...] 0.003 secs (0.003u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLArenaMemoGeometry.v", line 36, characters 51-54:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT AguaLArenaMemoGeometry 1; seconds 0.22; peakKiB 153140; minAvailableKiB 6739664
+CHECK AguaLArenaMemoGeometry
+Chars 155 - 210 [From~Stdlib~Require~Import~ZAr...] 0.126 secs (0.106u,0.019s)
+Chars 211 - 255 [From~ConLeche~Require~Import~X...] 0.008 secs (0.004u,0.004s)
+Chars 256 - 278 [Import~X64Words~AguaL.] 0. secs (0.u,0.s)
+Chars 279 - 298 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 299 - 324 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 325 - 355 [Module~AguaLArenaMemoGeometry.] 0. secs (0.u,0.s)
+Chars 356 - 424 [Definition~memoAddress~slot~fi...] 0. secs (0.u,0.s)
+Chars 425 - 467 [Lemma~four_divides_word~:~(4~|...] 0. secs (0.u,0.s)
+Chars 468 - 474 [Proof.] 0. secs (0.u,0.s)
+Chars 475 - 514 [exists~4611686018427387904;~re...] 0.001 secs (0.001u,0.s)
+Chars 515 - 519 [Qed.] 0. secs (0.u,0.s)
+Chars 520 - 537 [#[local]~Opaque~U~W.] 0. secs (0.u,0.s)
+Chars 538 - 631 [Theorem~memo_field_residue~slo...] 0. secs (0.u,0.s)
+Chars 632 - 638 [Proof.] 0. secs (0.u,0.s)
+Chars 641 - 737 [intro~Field;~unfold~memoAddres...] 0. secs (0.u,0.s)
+Chars 740 - 810 [rewrite~Z.add_mod~by~lia;~rewr...] 0.001 secs (0.001u,0.s)
+Chars 813 - 890 [rewrite~Z.mod_mod_divide~by~ex...] 0. secs (0.u,0.s)
+Chars 893 - 965 [rewrite~U_W,~(Z.mod_small~fiel...] 0. secs (0.u,0.s)
+Chars 968 - 1045 [rewrite~(Z.mod_small~field~4)~...] 0. secs (0.u,0.s)
+Chars 1046 - 1050 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1051 - 1157 [Theorem~memo_value_not_field~s...] 0. secs (0.u,0.s)
+Chars 1158 - 1164 [Proof.] 0. secs (0.u,0.s)
+Chars 1167 - 1230 [intros~Field~Equal;~apply~(f_e...] 0. secs (0.u,0.s)
+Chars 1233 - 1281 [rewrite~!memo_field_residue~in...] 0.001 secs (0.001u,0.s)
+Chars 1282 - 1286 [Qed.] 0. secs (0.u,0.s)
+Chars 1287 - 1372 [Theorem~memo_value_not_header~...] 0. secs (0.u,0.s)
+Chars 1373 - 1379 [Proof.] 0. secs (0.u,0.s)
+Chars 1382 - 1445 [intros~Field~Equal;~apply~(f_e...] 0. secs (0.u,0.s)
+Chars 1448 - 1598 [rewrite~memo_field_residue~in~...] 0.001 secs (0.001u,0.s)
+Chars 1599 - 1603 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1604 - 1735 [Theorem~memo_address_unsigned~...] 0. secs (0.u,0.s)
+Chars 1736 - 1742 [Proof.] 0. secs (0.u,0.s)
+Chars 1745 - 1798 [intros~Slot~Field;~pose~proof~...] 0. secs (0.u,0.s)
+Chars 1801 - 1878 [unfold~memoAddress;~rewrite~ad...] 0. secs (0.u,0.s)
+Chars 1881 - 1990 [rewrite~U_W,~(Z.mod_small~fiel...] 0.003 secs (0.002u,0.s)
+Chars 1993 - 2036 [rewrite~Z.mod_small;~unfold~wo...] 0.001 secs (0.001u,0.s)
+Chars 2037 - 2041 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 2042 - 2172 [Theorem~memo_value_injective~a...] 0. secs (0.u,0.s)
+Chars 2173 - 2179 [Proof.] 0. secs (0.u,0.s)
+Chars 2182 - 2295 [intros~A~B~Equal;~apply~(f_equ...] 0.002 secs (0.002u,0.s)
+Chars 2296 - 2300 [Qed.] 0.001 secs (0.001u,0.s)
+Closed under the global context
+Chars 2301 - 2340 [Print~Assumptions~memo_value_n...] 0.2 secs (0.194u,0.005s)
+Closed under the global context
+Chars 2341 - 2380 [Print~Assumptions~memo_value_i...] 0.158 secs (0.156u,0.001s)
+Chars 2381 - 2408 [End~AguaLArenaMemoGeometry.] 0. secs (0.u,0.s)
+EXIT AguaLArenaMemoGeometry 0; seconds 0.57; peakKiB 206688; minAvailableKiB 6584668
+CHECK AguaLArenaMemoValueWrite
+Chars 153 - 229 [From~Stdlib~Require~Import~Lis...] 0.122 secs (0.105u,0.017s)
+Chars 230 - 374 [From~ConLeche~Require~Import~X...] 0.014 secs (0.009u,0.005s)
+Chars 375 - 511 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 512 - 531 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 532 - 557 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 558 - 590 [Module~AguaLArenaMemoValueWrite.] 0. secs (0.u,0.s)
+Chars 591 - 700 [Definition~memoSetValue~schema...] 0. secs (0.u,0.s)
+Chars 701 - 718 [#[local]~Opaque~U~W.] 0. secs (0.u,0.s)
+Chars 719 - 894 [Lemma~memo_value_write_control...] 0. secs (0.u,0.s)
+Chars 895 - 901 [Proof.] 0. secs (0.u,0.s)
+Chars 902 - 1039 [intro~Other;~unfold~memoSetVal...] 0. secs (0.u,0.s)
+Chars 1040 - 1044 [Qed.] 0. secs (0.u,0.s)
+Chars 1045 - 1248 [Lemma~memo_value_write_header~...] 0. secs (0.u,0.s)
+Chars 1249 - 1255 [Proof.] 0. secs (0.u,0.s)
+Chars 1256 - 1350 [intro~Field;~unfold~memoSetVal...] 0. secs (0.u,0.s)
+Chars 1351 - 1355 [Qed.] 0. secs (0.u,0.s)
+Chars 1356 - 1494 [Lemma~memo_value_write_stamp~s...] 0. secs (0.u,0.s)
+Chars 1495 - 1501 [Proof.] 0. secs (0.u,0.s)
+Chars 1504 - 1566 [unfold~memoSlotStamp,~memoSetV...] 0. secs (0.u,0.s)
+Chars 1569 - 1636 [rewrite~<-~(add_zero~(mul~j~(W...] 0.001 secs (0.001u,0.s)
+Chars 1637 - 1641 [Qed.] 0. secs (0.u,0.s)
+Chars 1642 - 1769 [Lemma~memo_value_write_key1~sc...] 0. secs (0.u,0.s)
+Chars 1770 - 1776 [Proof.] 0. secs (0.u,0.s)
+Chars 1777 - 1859 [unfold~memoKey1,~memoSetValue;...] 0. secs (0.u,0.s)
+Chars 1860 - 1864 [Qed.] 0. secs (0.u,0.s)
+Chars 1865 - 1992 [Lemma~memo_value_write_key2~sc...] 0. secs (0.u,0.s)
+Chars 1993 - 1999 [Proof.] 0. secs (0.u,0.s)
+Chars 2000 - 2082 [unfold~memoKey2,~memoSetValue;...] 0. secs (0.u,0.s)
+Chars 2083 - 2087 [Qed.] 0. secs (0.u,0.s)
+Chars 2088 - 2223 [Lemma~memo_value_write_size~sc...] 0. secs (0.u,0.s)
+Chars 2224 - 2230 [Proof.] 0. secs (0.u,0.s)
+Chars 2231 - 2268 [unfold~memoSetValue;~apply~siz...] 0. secs (0.u,0.s)
+Chars 2269 - 2273 [Qed.] 0. secs (0.u,0.s)
+Chars 2274 - 2654 [Theorem~memo_value_write_layou...] 0. secs (0.u,0.s)
+Chars 2655 - 2661 [Proof.] 0. secs (0.u,0.s)
+Chars 2664 - 2762 [intro~Other;~~assert~~~(Stamp~...] 0. secs (0.u,0.s)
+Chars 2765 - 2766 [{] 0. secs (0.u,0.s)
+Chars 2767 - 2844 [unfold~memoStamp;~rewrite~memo...] 0. secs (0.u,0.s)
+Chars 2845 - 2846 [}] 0. secs (0.u,0.s)
+Chars 2849 - 2952 [split;~[~exact~Stamp~|~~];~unf...] 0.002 secs (0.002u,0.s)
+Chars 2955 - 3023 [unfold~len64;~rewrite~memo_val...] 0. secs (0.u,0.s)
+Chars 3024 - 3028 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 3029 - 3192 [Theorem~memo_value_write_regio...] 0. secs (0.u,0.s)
+Chars 3193 - 3199 [Proof.] 0. secs (0.u,0.s)
+Chars 3202 - 3315 [intros~Other~Region;~~destruct...] 0. secs (0.u,0.s)
+Chars 3318 - 3400 [unfold~MemoRegionOK;~~rewrite~...] 0.001 secs (0.001u,0.s)
+Chars 3403 - 3454 [setoid_rewrite~memo_value_writ...] 0.016 secs (0.016u,0.s)
+Chars 3455 - 3459 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 3460 - 3651 [Theorem~memo_value_write_same~...] 0. secs (0.u,0.s)
+Chars 3652 - 3658 [Proof.] 0. secs (0.u,0.s)
+Chars 3661 - 3775 [intro~Bound;~unfold~memoValue,...] 0. secs (0.u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLArenaMemoValueWrite.v", line 56, characters 68-79:
+Error: The variable tierEq_self was not found in the current environment.
+
+EXIT AguaLArenaMemoValueWrite 1; seconds 0.26; peakKiB 178636; minAvailableKiB 6452436
+CHECK AguaLArenaMemoValueWrite
+Chars 153 - 229 [From~Stdlib~Require~Import~Lis...] 0.124 secs (0.105u,0.019s)
+Chars 230 - 388 [From~ConLeche~Require~Import~X...] 0.015 secs (0.011u,0.004s)
+Chars 389 - 539 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 540 - 559 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 560 - 585 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 586 - 618 [Module~AguaLArenaMemoValueWrite.] 0. secs (0.u,0.s)
+Chars 619 - 728 [Definition~memoSetValue~schema...] 0. secs (0.u,0.s)
+Chars 729 - 746 [#[local]~Opaque~U~W.] 0. secs (0.u,0.s)
+Chars 747 - 922 [Lemma~memo_value_write_control...] 0. secs (0.u,0.s)
+Chars 923 - 929 [Proof.] 0. secs (0.u,0.s)
+Chars 930 - 1067 [intro~Other;~unfold~memoSetVal...] 0. secs (0.u,0.s)
+Chars 1068 - 1072 [Qed.] 0. secs (0.u,0.s)
+Chars 1073 - 1276 [Lemma~memo_value_write_header~...] 0. secs (0.u,0.s)
+Chars 1277 - 1283 [Proof.] 0. secs (0.u,0.s)
+Chars 1284 - 1378 [intro~Field;~unfold~memoSetVal...] 0. secs (0.u,0.s)
+Chars 1379 - 1383 [Qed.] 0. secs (0.u,0.s)
+Chars 1384 - 1522 [Lemma~memo_value_write_stamp~s...] 0. secs (0.u,0.s)
+Chars 1523 - 1529 [Proof.] 0. secs (0.u,0.s)
+Chars 1532 - 1594 [unfold~memoSlotStamp,~memoSetV...] 0. secs (0.u,0.s)
+Chars 1597 - 1664 [rewrite~<-~(add_zero~(mul~j~(W...] 0.001 secs (0.u,0.s)
+Chars 1665 - 1669 [Qed.] 0. secs (0.u,0.s)
+Chars 1670 - 1797 [Lemma~memo_value_write_key1~sc...] 0. secs (0.u,0.s)
+Chars 1798 - 1804 [Proof.] 0. secs (0.u,0.s)
+Chars 1805 - 1887 [unfold~memoKey1,~memoSetValue;...] 0. secs (0.u,0.s)
+Chars 1888 - 1892 [Qed.] 0. secs (0.u,0.s)
+Chars 1893 - 2020 [Lemma~memo_value_write_key2~sc...] 0. secs (0.u,0.s)
+Chars 2021 - 2027 [Proof.] 0. secs (0.u,0.s)
+Chars 2028 - 2110 [unfold~memoKey2,~memoSetValue;...] 0. secs (0.u,0.s)
+Chars 2111 - 2115 [Qed.] 0. secs (0.u,0.s)
+Chars 2116 - 2251 [Lemma~memo_value_write_size~sc...] 0. secs (0.u,0.s)
+Chars 2252 - 2258 [Proof.] 0. secs (0.u,0.s)
+Chars 2259 - 2296 [unfold~memoSetValue;~apply~siz...] 0. secs (0.u,0.s)
+Chars 2297 - 2301 [Qed.] 0. secs (0.u,0.s)
+Chars 2302 - 2682 [Theorem~memo_value_write_layou...] 0. secs (0.u,0.s)
+Chars 2683 - 2689 [Proof.] 0. secs (0.u,0.s)
+Chars 2692 - 2790 [intro~Other;~~assert~~~(Stamp~...] 0. secs (0.u,0.s)
+Chars 2793 - 2794 [{] 0. secs (0.u,0.s)
+Chars 2795 - 2872 [unfold~memoStamp;~rewrite~memo...] 0. secs (0.u,0.s)
+Chars 2873 - 2874 [}] 0. secs (0.u,0.s)
+Chars 2877 - 2980 [split;~[~exact~Stamp~|~~];~unf...] 0.002 secs (0.002u,0.s)
+Chars 2983 - 3051 [unfold~len64;~rewrite~memo_val...] 0. secs (0.u,0.s)
+Chars 3052 - 3056 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 3057 - 3220 [Theorem~memo_value_write_regio...] 0. secs (0.u,0.s)
+Chars 3221 - 3227 [Proof.] 0. secs (0.u,0.s)
+Chars 3230 - 3343 [intros~Other~Region;~~destruct...] 0. secs (0.u,0.s)
+Chars 3346 - 3428 [unfold~MemoRegionOK;~~rewrite~...] 0.001 secs (0.001u,0.s)
+Chars 3431 - 3482 [setoid_rewrite~memo_value_writ...] 0.017 secs (0.017u,0.s)
+Chars 3483 - 3487 [Qed.] 0.002 secs (0.002u,0.s)
+Chars 3488 - 3679 [Theorem~memo_value_write_same~...] 0. secs (0.u,0.s)
+Chars 3680 - 3686 [Proof.] 0. secs (0.u,0.s)
+Chars 3689 - 3803 [intro~Bound;~unfold~memoValue,...] 0. secs (0.u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLArenaMemoValueWrite.v", line 56, characters 68-79:
+Error: The variable tierEq_self was not found in the current environment.
+
+EXIT AguaLArenaMemoValueWrite 1; seconds 0.26; peakKiB 176040; minAvailableKiB 6311624
+CHECK AguaLArenaMemoValueWrite
+Chars 153 - 229 [From~Stdlib~Require~Import~Lis...] 0.125 secs (0.098u,0.026s)
+Chars 230 - 390 [From~ConLeche~Require~Import~X...] 0.018 secs (0.013u,0.004s)
+Chars 391 - 543 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 544 - 563 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 564 - 589 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 590 - 622 [Module~AguaLArenaMemoValueWrite.] 0. secs (0.u,0.s)
+Chars 623 - 732 [Definition~memoSetValue~schema...] 0. secs (0.u,0.s)
+Chars 733 - 750 [#[local]~Opaque~U~W.] 0. secs (0.u,0.s)
+Chars 751 - 926 [Lemma~memo_value_write_control...] 0. secs (0.u,0.s)
+Chars 927 - 933 [Proof.] 0. secs (0.u,0.s)
+Chars 934 - 1071 [intro~Other;~unfold~memoSetVal...] 0. secs (0.u,0.s)
+Chars 1072 - 1076 [Qed.] 0. secs (0.u,0.s)
+Chars 1077 - 1280 [Lemma~memo_value_write_header~...] 0. secs (0.u,0.s)
+Chars 1281 - 1287 [Proof.] 0. secs (0.u,0.s)
+Chars 1288 - 1382 [intro~Field;~unfold~memoSetVal...] 0. secs (0.u,0.s)
+Chars 1383 - 1387 [Qed.] 0. secs (0.u,0.s)
+Chars 1388 - 1526 [Lemma~memo_value_write_stamp~s...] 0. secs (0.u,0.s)
+Chars 1527 - 1533 [Proof.] 0. secs (0.u,0.s)
+Chars 1536 - 1598 [unfold~memoSlotStamp,~memoSetV...] 0. secs (0.u,0.s)
+Chars 1601 - 1668 [rewrite~<-~(add_zero~(mul~j~(W...] 0.001 secs (0.u,0.001s)
+Chars 1669 - 1673 [Qed.] 0. secs (0.u,0.s)
+Chars 1674 - 1801 [Lemma~memo_value_write_key1~sc...] 0. secs (0.u,0.s)
+Chars 1802 - 1808 [Proof.] 0. secs (0.u,0.s)
+Chars 1809 - 1891 [unfold~memoKey1,~memoSetValue;...] 0. secs (0.u,0.s)
+Chars 1892 - 1896 [Qed.] 0. secs (0.u,0.s)
+Chars 1897 - 2024 [Lemma~memo_value_write_key2~sc...] 0. secs (0.u,0.s)
+Chars 2025 - 2031 [Proof.] 0. secs (0.u,0.s)
+Chars 2032 - 2114 [unfold~memoKey2,~memoSetValue;...] 0. secs (0.u,0.s)
+Chars 2115 - 2119 [Qed.] 0. secs (0.u,0.s)
+Chars 2120 - 2255 [Lemma~memo_value_write_size~sc...] 0. secs (0.u,0.s)
+Chars 2256 - 2262 [Proof.] 0. secs (0.u,0.s)
+Chars 2263 - 2300 [unfold~memoSetValue;~apply~siz...] 0. secs (0.u,0.s)
+Chars 2301 - 2305 [Qed.] 0. secs (0.u,0.s)
+Chars 2306 - 2686 [Theorem~memo_value_write_layou...] 0. secs (0.u,0.s)
+Chars 2687 - 2693 [Proof.] 0. secs (0.u,0.s)
+Chars 2696 - 2794 [intro~Other;~~assert~~~(Stamp~...] 0. secs (0.u,0.s)
+Chars 2797 - 2798 [{] 0. secs (0.u,0.s)
+Chars 2799 - 2876 [unfold~memoStamp;~rewrite~memo...] 0. secs (0.u,0.s)
+Chars 2877 - 2878 [}] 0. secs (0.u,0.s)
+Chars 2881 - 2984 [split;~[~exact~Stamp~|~~];~unf...] 0.002 secs (0.002u,0.s)
+Chars 2987 - 3055 [unfold~len64;~rewrite~memo_val...] 0. secs (0.u,0.s)
+Chars 3056 - 3060 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 3061 - 3224 [Theorem~memo_value_write_regio...] 0. secs (0.u,0.s)
+Chars 3225 - 3231 [Proof.] 0. secs (0.u,0.s)
+Chars 3234 - 3347 [intros~Other~Region;~~destruct...] 0. secs (0.u,0.s)
+Chars 3350 - 3432 [unfold~MemoRegionOK;~~rewrite~...] 0.001 secs (0.001u,0.s)
+Chars 3435 - 3486 [setoid_rewrite~memo_value_writ...] 0.017 secs (0.016u,0.s)
+Chars 3487 - 3491 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 3492 - 3683 [Theorem~memo_value_write_same~...] 0. secs (0.u,0.s)
+Chars 3684 - 3690 [Proof.] 0. secs (0.u,0.s)
+Chars 3693 - 3807 [intro~Bound;~unfold~memoValue,...] 0. secs (0.u,0.s)
+Chars 3808 - 3812 [Qed.] 0. secs (0.u,0.s)
+Chars 3813 - 4013 [Theorem~memo_value_write_other...] 0. secs (0.u,0.s)
+Chars 4014 - 4020 [Proof.] 0. secs (0.u,0.s)
+Chars 4023 - 4105 [intros~Slot~J~Different;~unfol...] 0. secs (0.u,0.s)
+Chars 4108 - 4168 [intro~Equal;~apply~Different,~...] 0. secs (0.u,0.s)
+Chars 4169 - 4173 [Qed.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 4174 - 4216 [Print~Assumptions~memo_value_w...] 0.231 secs (0.227u,0.003s)
+Closed under the global context
+Chars 4217 - 4258 [Print~Assumptions~memo_value_w...] 0.168 secs (0.166u,0.s)
+Chars 4259 - 4288 [End~AguaLArenaMemoValueWrite.] 0. secs (0.u,0.s)
+EXIT AguaLArenaMemoValueWrite 0; seconds 0.67; peakKiB 214416; minAvailableKiB 6399256
+CHECK AguaLFrontSparseOverwrite
+Chars 157 - 233 [From~Stdlib~Require~Import~Lis...] 0.133 secs (0.101u,0.031s)
+Chars 234 - 424 [From~ConLeche~Require~Import~X...] 0.033 secs (0.027u,0.005s)
+Chars 425 - 607 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 608 - 627 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 628 - 653 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 654 - 687 [Module~AguaLFrontSparseOverwrite.] 0. secs (0.u,0.s)
+Chars 688 - 705 [#[local]~Opaque~U~W.] 0. secs (0.u,0.s)
+Chars 706 - 854 [Lemma~memo_region_slot_small~s...] 0.001 secs (0.001u,0.s)
+Chars 855 - 861 [Proof.] 0. secs (0.u,0.s)
+Chars 864 - 904 [intros~[[Zero|~[Base~End]]~Res...] 0. secs (0.u,0.s)
+Chars 907 - 908 [-] 0. secs (0.u,0.s)
+Chars 909 - 913 [lia.] 0.003 secs (0.002u,0.s)
+Chars 916 - 917 [-] 0. secs (0.u,0.s)
+Chars 918 - 985 [pose~proof~(U_range~(len64~m~(...] 0. secs (0.u,0.s)
+Chars 990 - 1044 [assert~(Limit~:~memoSlots~sche...] 0. secs (0.u,0.s)
+Chars 1049 - 1050 [{] 0. secs (0.u,0.s)
+Chars 1051 - 1123 [unfold~memoSlots;~apply~Z.div_...] 0.001 secs (0.001u,0.s)
+Chars 1124 - 1125 [}] 0. secs (0.u,0.s)
+Chars 1130 - 1134 [lia.] 0. secs (0.u,0.s)
+Chars 1135 - 1139 [Qed.] 0.002 secs (0.002u,0.s)
+Chars 1140 - 1653 [Theorem~front_sparse_overwrite...] 0.001 secs (0.001u,0.s)
+Chars 1654 - 1660 [Proof.] 0. secs (0.u,0.s)
+Chars 1663 - 1761 [intros~Ctl~[Room~[Nonzero~[Reg...] 0. secs (0.u,0.s)
+Chars 1764 - 1835 [pose~proof~(memo_region_slot_s...] 0. secs (0.u,0.s)
+Chars 1838 - 1939 [destruct~(At~slot~Inside~Live~...] 0. secs (0.u,0.s)
+Chars 1942 - 2019 [change~(sparse~(memoKey1~schem...] 0. secs (0.u,0.s)
+Chars 2022 - 2113 [destruct~(memo_value_write_lay...] 0. secs (0.u,0.s)
+Chars 2116 - 2206 [unfold~FrontSparseRelation,~Me...] 0. secs (0.u,0.s)
+Chars 2209 - 2295 [split;~~[~rewrite~Stamp;~exact...] 0. secs (0.u,0.s)
+Chars 2298 - 2343 [unfold~MemoAt;~rewrite~Stamp,~...] 0.001 secs (0.001u,0.s)
+Chars 2346 - 2347 [-] 0. secs (0.u,0.s)
+Chars 2348 - 2458 [intros~j~InJ~LiveJ~AllowedJ;~r...] 0. secs (0.u,0.s)
+Chars 2463 - 2515 [rewrite~memo_value_write_key1,...] 0.012 secs (0.012u,0.s)
+Chars 2520 - 2590 [destruct~(At~j~InJ~LiveJ~Allow...] 0. secs (0.u,0.s)
+Chars 2595 - 2616 [split;~[~exact~Valid~|~~].] 0. secs (0.u,0.s)
+Chars 2621 - 2814 [change~~~(exists~v,~~~~~~bindF...] 0. secs (0.u,0.s)
+Chars 2819 - 2850 [destruct~(eqb~j~slot)~eqn:Same.] 0. secs (0.u,0.s)
+Chars 2855 - 2856 [+] 0. secs (0.u,0.s)
+Chars 2857 - 2957 [apply~eqb_spec~in~Same;~subst~...] 0. secs (0.u,0.s)
+Chars 2964 - 3079 [split;~~[~reflexivity~~|~unfol...] 0. secs (0.u,0.s)
+Chars 3084 - 3085 [+] 0. secs (0.u,0.s)
+Chars 3086 - 3110 [apply~eqb_false~in~Same.] 0. secs (0.u,0.s)
+Chars 3117 - 3161 [assert~(Different~:~memoKey1~s...] 0. secs (0.u,0.s)
+Chars 3168 - 3169 [{] 0. secs (0.u,0.s)
+Chars 3170 - 3193 [intro~Equal;~apply~Same.] 0. secs (0.u,0.s)
+Chars 3202 - 3278 [change~(memoKey1~schema~m~j~<>...] 0. secs (0.u,0.s)
+Chars 3287 - 3400 [apply~(Unique~j~slot~InJ~Insid...] 0. secs (0.u,0.s)
+Chars 3401 - 3402 [}] 0. secs (0.u,0.s)
+Chars 3409 - 3481 [exists~prior;~unfold~bindFront...] 0. secs (0.u,0.s)
+Chars 3488 - 3509 [split;~[~exact~Found~|~~].] 0. secs (0.u,0.s)
+Chars 3516 - 3659 [unfold~FrontHandleValue~in~*;~...] 0. secs (0.u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLFrontSparseOverwrite.v", line 54, characters 103-125:
+Error: Unable to find an instance for the variables schema, m.
+
+EXIT AguaLFrontSparseOverwrite 1; seconds 0.26; peakKiB 183260; minAvailableKiB 6527852
+CHECK AguaLFrontSparseOverwrite
+Chars 157 - 233 [From~Stdlib~Require~Import~Lis...] 0.123 secs (0.105u,0.017s)
+Chars 234 - 424 [From~ConLeche~Require~Import~X...] 0.03 secs (0.028u,0.001s)
+Chars 425 - 607 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 608 - 627 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 628 - 653 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 654 - 687 [Module~AguaLFrontSparseOverwrite.] 0. secs (0.u,0.s)
+Chars 688 - 705 [#[local]~Opaque~U~W.] 0. secs (0.u,0.s)
+Chars 706 - 854 [Lemma~memo_region_slot_small~s...] 0.001 secs (0.001u,0.s)
+Chars 855 - 861 [Proof.] 0. secs (0.u,0.s)
+Chars 864 - 904 [intros~[[Zero|~[Base~End]]~Res...] 0. secs (0.u,0.s)
+Chars 907 - 908 [-] 0. secs (0.u,0.s)
+Chars 909 - 913 [lia.] 0.002 secs (0.u,0.001s)
+Chars 916 - 917 [-] 0. secs (0.u,0.s)
+Chars 918 - 985 [pose~proof~(U_range~(len64~m~(...] 0. secs (0.u,0.s)
+Chars 990 - 1044 [assert~(Limit~:~memoSlots~sche...] 0. secs (0.u,0.s)
+Chars 1049 - 1050 [{] 0. secs (0.u,0.s)
+Chars 1051 - 1123 [unfold~memoSlots;~apply~Z.div_...] 0.001 secs (0.001u,0.s)
+Chars 1124 - 1125 [}] 0. secs (0.u,0.s)
+Chars 1130 - 1134 [lia.] 0. secs (0.u,0.s)
+Chars 1135 - 1139 [Qed.] 0.002 secs (0.002u,0.s)
+Chars 1140 - 1653 [Theorem~front_sparse_overwrite...] 0.001 secs (0.001u,0.s)
+Chars 1654 - 1660 [Proof.] 0. secs (0.u,0.s)
+Chars 1663 - 1761 [intros~Ctl~[Room~[Nonzero~[Reg...] 0. secs (0.u,0.s)
+Chars 1764 - 1835 [pose~proof~(memo_region_slot_s...] 0. secs (0.u,0.s)
+Chars 1838 - 1939 [destruct~(At~slot~Inside~Live~...] 0. secs (0.u,0.s)
+Chars 1942 - 2019 [change~(sparse~(memoKey1~schem...] 0. secs (0.u,0.s)
+Chars 2022 - 2113 [destruct~(memo_value_write_lay...] 0. secs (0.u,0.s)
+Chars 2116 - 2206 [unfold~FrontSparseRelation,~Me...] 0. secs (0.u,0.s)
+Chars 2209 - 2295 [split;~~[~rewrite~Stamp;~exact...] 0. secs (0.u,0.s)
+Chars 2298 - 2343 [unfold~MemoAt;~rewrite~Stamp,~...] 0.001 secs (0.001u,0.s)
+Chars 2346 - 2347 [-] 0. secs (0.u,0.s)
+Chars 2348 - 2458 [intros~j~InJ~LiveJ~AllowedJ;~r...] 0. secs (0.u,0.s)
+Chars 2463 - 2515 [rewrite~memo_value_write_key1,...] 0.012 secs (0.011u,0.s)
+Chars 2520 - 2590 [destruct~(At~j~InJ~LiveJ~Allow...] 0. secs (0.u,0.s)
+Chars 2595 - 2616 [split;~[~exact~Valid~|~~].] 0. secs (0.u,0.s)
+Chars 2621 - 2814 [change~~~(exists~v,~~~~~~bindF...] 0. secs (0.u,0.s)
+Chars 2819 - 2850 [destruct~(eqb~j~slot)~eqn:Same.] 0. secs (0.u,0.s)
+Chars 2855 - 2856 [+] 0. secs (0.u,0.s)
+Chars 2857 - 2957 [apply~eqb_spec~in~Same;~subst~...] 0. secs (0.u,0.s)
+Chars 2964 - 3079 [split;~~[~reflexivity~~|~unfol...] 0. secs (0.u,0.s)
+Chars 3084 - 3085 [+] 0. secs (0.u,0.s)
+Chars 3086 - 3110 [apply~eqb_false~in~Same.] 0. secs (0.u,0.s)
+Chars 3117 - 3161 [assert~(Different~:~memoKey1~s...] 0. secs (0.u,0.s)
+Chars 3168 - 3169 [{] 0. secs (0.u,0.s)
+Chars 3170 - 3193 [intro~Equal;~apply~Same.] 0. secs (0.u,0.s)
+Chars 3202 - 3278 [change~(memoKey1~schema~m~j~<>...] 0. secs (0.u,0.s)
+Chars 3287 - 3400 [apply~(Unique~j~slot~InJ~Insid...] 0. secs (0.u,0.s)
+Chars 3401 - 3402 [}] 0. secs (0.u,0.s)
+Chars 3409 - 3481 [exists~prior;~unfold~bindFront...] 0. secs (0.u,0.s)
+Chars 3488 - 3509 [split;~[~exact~Found~|~~].] 0. secs (0.u,0.s)
+Chars 3516 - 3672 [unfold~FrontHandleValue~in~*;~...] 0.001 secs (0.001u,0.s)
+Chars 3675 - 3676 [-] 0. secs (0.u,0.s)
+Chars 3677 - 3683 [split.] 0. secs (0.u,0.s)
+Chars 3688 - 3689 [+] 0. secs (0.u,0.s)
+Chars 3690 - 3745 [intros~j~j'~InJ~InJ'~LiveJ~Liv...] 0. secs (0.u,0.s)
+Chars 3752 - 3961 [rewrite~!memo_value_write_stam...] 0.002 secs (0.002u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLFrontSparseOverwrite.v", line 58, characters 98-103:
+Error:
+In environment
+schema : memoSchema
+m : mem
+sparse : word -> option word
+key, slot, value : word
+Ctl : memoArray schema <> 1%nat
+Room : U (memoControl schema) + 2 <= Z.of_nat (length (words m (tier0 1)))
+Nonzero : memoStamp schema m <> W 0
+Region : MemoRegionOK schema m
+At :
+  forall j : word,
+  InRegion (memoBase schema m) (memoCount schema m) j ->
+  memoSlotStamp schema m j = memoStamp schema m ->
+  memoKey1 schema m j <> tombstone ->
+  validKey word frontIdCodec (memoKey1 schema m j) (memoKey2 schema m j) /\
+  MemoValue word FrontHandleValue m (memoValue schema m j)
+    (sparse
+       (decodeKey word frontIdCodec (memoKey1 schema m j)
+          (memoKey2 schema m j)))
+Unique :
+  forall j j' : word,
+  InRegion (memoBase schema m) (memoCount schema m) j ->
+  InRegion (memoBase schema m) (memoCount schema m) j' ->
+  memoSlotStamp schema m j = memoStamp schema m ->
+  memoSlotStamp schema m j' = memoStamp schema m ->
+  memoKey1 schema m j <> tombstone ->
+  memoKey1 schema m j = memoKey1 schema m j' ->
+  memoKey2 schema m j = memoKey2 schema m j' -> j = j'
+Reach :
+  forall x v : word,
+  sparse x = Some v ->
+  decodeKey word frontIdCodec (fst (encodeKey word frontIdCodec x))
+    (snd (encodeKey word frontIdCodec x)) =
+  x /\
+  fst (encodeKey word frontIdCodec x) <> tombstone /\
+  (exists d : nat,
+     memoSlotStamp schema m
+       (memoRun (memoBase schema m) (memoCount schema m)
+          (fst (encodeKey word frontIdCodec x))
+          (snd (encodeKey word frontIdCodec x)) d) =
+     memoStamp schema m /\
+     memoKey1 schema m
+       (memoRun (memoBase schema m) (memoCount schema m)
+          (fst (encodeKey word frontIdCodec x))
+          (snd (encodeKey word frontIdCodec x)) d) =
+     fst (encodeKey word frontIdCodec x) /\
+     memoKey2 schema m
+       (memoRun (memoBase schema m) (memoCount schema m)
+          (fst (encodeKey word frontIdCodec x))
+          (snd (encodeKey word frontIdCodec x)) d) =
+     snd (encodeKey word frontIdCodec x) /\
+     (forall e : nat,
+      (e < d)%nat ->
+      memoSlotStamp schema m
+        (memoRun (memoBase schema m) (memoCount schema m)
+           (fst (encodeKey word frontIdCodec x))
+           (snd (encodeKey word frontIdCodec x)) e) =
+      memoStamp schema m))
+Inside : InRegion (memoBase schema m) (memoCount schema m) slot
+Live : memoSlotStamp schema m slot = memoStamp schema m
+Key1 : memoKey1 schema m slot = key
+Key2 : memoKey2 schema m slot = W 0
+Allowed : key <> tombstone
+Fits : U value < 4294967296
+Bound :
+  bound (memoAddress slot 3) (words m (tier0 (memoArray schema))) = true
+SlotSmall : U slot < 4611686018427387904
+SlotValid :
+  validKey word frontIdCodec (memoKey1 schema m slot)
+    (memoKey2 schema m slot)
+old : word
+Old : sparse key = Some old
+OldValue : FrontHandleValue m (memoValue schema m slot) old
+Stamp :
+  memoStamp schema (memoSetValue schema m slot value) = memoStamp schema m
+Base : memoBase schema (memoSetValue schema m slot value) = memoBase schema m
+Count :
+  memoCount schema (memoSetValue schema m slot value) = memoCount schema m
+Slots :
+  memoSlots schema (memoSetValue schema m slot value) = memoSlots schema m
+j, j' : word
+InJ : InRegion (memoBase schema m) (memoCount schema m) j
+InJ' : InRegion (memoBase schema m) (memoCount schema m) j'
+LiveJ : memoSlotStamp schema m j = memoStamp schema m
+LiveJ' : memoSlotStamp schema m j' = memoStamp schema m
+AllowedJ : memoKey1 schema m j <> tombstone
+Same1 :
+  memoKey1 schema m j = memoKey1 schema (memoSetValue schema m slot value) j'
+Same2 : memoKey2 schema m j = memoKey2 schema m j'
+The term "Same1" has type
+ "memoKey1 schema m j = memoKey1 schema (memoSetValue schema m slot value) j'"
+while it is expected to have type
+ "memoKey1 schema m j = memoKey1 schema m j'".
+
+EXIT AguaLFrontSparseOverwrite 1; seconds 0.27; peakKiB 187624; minAvailableKiB 6585972
+CHECK AguaLFrontSparseOverwrite
+Chars 157 - 233 [From~Stdlib~Require~Import~Lis...] 0.132 secs (0.111u,0.021s)
+Chars 234 - 424 [From~ConLeche~Require~Import~X...] 0.031 secs (0.026u,0.005s)
+Chars 425 - 607 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 608 - 627 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 628 - 653 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 654 - 687 [Module~AguaLFrontSparseOverwrite.] 0. secs (0.u,0.s)
+Chars 688 - 705 [#[local]~Opaque~U~W.] 0. secs (0.u,0.s)
+Chars 706 - 854 [Lemma~memo_region_slot_small~s...] 0.001 secs (0.001u,0.s)
+Chars 855 - 861 [Proof.] 0. secs (0.u,0.s)
+Chars 864 - 904 [intros~[[Zero|~[Base~End]]~Res...] 0. secs (0.u,0.s)
+Chars 907 - 908 [-] 0. secs (0.u,0.s)
+Chars 909 - 913 [lia.] 0.002 secs (0.u,0.001s)
+Chars 916 - 917 [-] 0. secs (0.u,0.s)
+Chars 918 - 985 [pose~proof~(U_range~(len64~m~(...] 0. secs (0.u,0.s)
+Chars 990 - 1044 [assert~(Limit~:~memoSlots~sche...] 0. secs (0.u,0.s)
+Chars 1049 - 1050 [{] 0. secs (0.u,0.s)
+Chars 1051 - 1123 [unfold~memoSlots;~apply~Z.div_...] 0.001 secs (0.001u,0.s)
+Chars 1124 - 1125 [}] 0. secs (0.u,0.s)
+Chars 1130 - 1134 [lia.] 0. secs (0.u,0.s)
+Chars 1135 - 1139 [Qed.] 0.002 secs (0.001u,0.001s)
+Chars 1140 - 1653 [Theorem~front_sparse_overwrite...] 0.001 secs (0.001u,0.s)
+Chars 1654 - 1660 [Proof.] 0. secs (0.u,0.s)
+Chars 1663 - 1761 [intros~Ctl~[Room~[Nonzero~[Reg...] 0. secs (0.u,0.s)
+Chars 1764 - 1835 [pose~proof~(memo_region_slot_s...] 0. secs (0.u,0.s)
+Chars 1838 - 1939 [destruct~(At~slot~Inside~Live~...] 0. secs (0.u,0.s)
+Chars 1942 - 2019 [change~(sparse~(memoKey1~schem...] 0. secs (0.u,0.s)
+Chars 2022 - 2113 [destruct~(memo_value_write_lay...] 0. secs (0.u,0.s)
+Chars 2116 - 2206 [unfold~FrontSparseRelation,~Me...] 0. secs (0.u,0.s)
+Chars 2209 - 2295 [split;~~[~rewrite~Stamp;~exact...] 0. secs (0.u,0.s)
+Chars 2298 - 2343 [unfold~MemoAt;~rewrite~Stamp,~...] 0.001 secs (0.001u,0.s)
+Chars 2346 - 2347 [-] 0. secs (0.u,0.s)
+Chars 2348 - 2458 [intros~j~InJ~LiveJ~AllowedJ;~r...] 0. secs (0.u,0.s)
+Chars 2463 - 2515 [rewrite~memo_value_write_key1,...] 0.012 secs (0.012u,0.s)
+Chars 2520 - 2590 [destruct~(At~j~InJ~LiveJ~Allow...] 0. secs (0.u,0.s)
+Chars 2595 - 2616 [split;~[~exact~Valid~|~~].] 0. secs (0.u,0.s)
+Chars 2621 - 2814 [change~~~(exists~v,~~~~~~bindF...] 0. secs (0.u,0.s)
+Chars 2819 - 2850 [destruct~(eqb~j~slot)~eqn:Same.] 0. secs (0.u,0.s)
+Chars 2855 - 2856 [+] 0. secs (0.u,0.s)
+Chars 2857 - 2957 [apply~eqb_spec~in~Same;~subst~...] 0. secs (0.u,0.s)
+Chars 2964 - 3079 [split;~~[~reflexivity~~|~unfol...] 0. secs (0.u,0.s)
+Chars 3084 - 3085 [+] 0. secs (0.u,0.s)
+Chars 3086 - 3110 [apply~eqb_false~in~Same.] 0. secs (0.u,0.s)
+Chars 3117 - 3161 [assert~(Different~:~memoKey1~s...] 0. secs (0.u,0.s)
+Chars 3168 - 3169 [{] 0. secs (0.u,0.s)
+Chars 3170 - 3193 [intro~Equal;~apply~Same.] 0. secs (0.u,0.s)
+Chars 3202 - 3278 [change~(memoKey1~schema~m~j~<>...] 0. secs (0.u,0.s)
+Chars 3287 - 3400 [apply~(Unique~j~slot~InJ~Insid...] 0. secs (0.u,0.s)
+Chars 3401 - 3402 [}] 0. secs (0.u,0.s)
+Chars 3409 - 3481 [exists~prior;~unfold~bindFront...] 0. secs (0.u,0.s)
+Chars 3488 - 3509 [split;~[~exact~Found~|~~].] 0. secs (0.u,0.s)
+Chars 3516 - 3672 [unfold~FrontHandleValue~in~*;~...] 0.001 secs (0.u,0.s)
+Chars 3675 - 3676 [-] 0. secs (0.u,0.s)
+Chars 3677 - 3683 [split.] 0. secs (0.u,0.s)
+Chars 3688 - 3689 [+] 0. secs (0.u,0.s)
+Chars 3690 - 3745 [intros~j~j'~InJ~InJ'~LiveJ~Liv...] 0. secs (0.u,0.s)
+Chars 3752 - 3841 [rewrite~memo_value_write_stamp...] 0. secs (0.u,0.s)
+Chars 3848 - 3894 [repeat~rewrite~memo_value_writ...] 0. secs (0.u,0.s)
+Chars 3901 - 3947 [repeat~rewrite~memo_value_writ...] 0. secs (0.u,0.s)
+Chars 3954 - 4017 [exact~(Unique~j~j'~InJ~InJ'~Li...] 0. secs (0.u,0.s)
+Chars 4022 - 4023 [+] 0. secs (0.u,0.s)
+Chars 4024 - 4043 [intros~x~v~Updated.] 0. secs (0.u,0.s)
+Chars 4050 - 4101 [assert~(Previous~:~exists~prio...] 0. secs (0.u,0.s)
+Chars 4108 - 4109 [{] 0. secs (0.u,0.s)
+Chars 4110 - 4168 [unfold~bindFront~in~Updated;~d...] 0. secs (0.u,0.s)
+Chars 4177 - 4178 [-] 0. secs (0.u,0.s)
+Chars 4179 - 4231 [apply~eqb_spec~in~Same;~subst~...] 0. secs (0.u,0.s)
+Chars 4240 - 4241 [-] 0. secs (0.u,0.s)
+Chars 4242 - 4265 [exists~v;~exact~Updated.] 0. secs (0.u,0.s)
+Chars 4266 - 4267 [}] 0. secs (0.u,0.s)
+Chars 4274 - 4312 [destruct~Previous~as~[prior~Pr...] 0. secs (0.u,0.s)
+Chars 4319 - 4413 [destruct~(Reach~x~prior~Previo...] 0. secs (0.u,0.s)
+Chars 4420 - 4479 [split;~[~exact~Decode~|~split;...] 0. secs (0.u,0.s)
+Chars 4486 - 4561 [rewrite~memo_value_write_stamp...] 0.034 secs (0.033u,0.s)
+Chars 4568 - 4624 [split;~[~exact~AtSlot~|~split;...] 0. secs (0.u,0.s)
+Chars 4631 - 4715 [intros~earlier~Before;~rewrite...] 0. secs (0.u,0.s)
+Chars 4716 - 4720 [Qed.] 0.02 secs (0.02u,0.s)
+Closed under the global context
+Chars 4721 - 4762 [Print~Assumptions~front_sparse...] 0.23 secs (0.225u,0.004s)
+Chars 4763 - 4793 [End~AguaLFrontSparseOverwrite.] 0. secs (0.u,0.s)
+EXIT AguaLFrontSparseOverwrite 0; seconds 0.55; peakKiB 217884; minAvailableKiB 6511912
+CHECK AguaLArenaMemoHitSlot
+Chars 148 - 214 [From~Stdlib~Require~Import~Lis...] 0.137 secs (0.107u,0.029s)
+Chars 215 - 419 [From~ConLeche~Require~Import~X...] 0.021 secs (0.018u,0.003s)
+Chars 420 - 616 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 617 - 636 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 637 - 662 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 663 - 692 [Module~AguaLArenaMemoHitSlot.] 0. secs (0.u,0.s)
+Chars 693 - 727 [#[local]~Opaque~U~W~add~mul~eq...] 0. secs (0.u,0.s)
+Chars 728 - 1029 [Theorem~memo_model_hit_slot~sc...] 0.001 secs (0.001u,0.s)
+Chars 1030 - 1036 [Proof.] 0. secs (0.u,0.s)
+Chars 1039 - 1057 [intros~Region~Hit.] 0. secs (0.u,0.s)
+Chars 1060 - 1103 [assert~(Positive~:~0~<~U~(memo...] 0. secs (0.u,0.s)
+Chars 1106 - 1107 [{] 0. secs (0.u,0.s)
+Chars 1108 - 1159 [pose~proof~(U_range~(memoCount...] 0. secs (0.u,0.s)
+Chars 1164 - 1236 [destruct~(Z.eq_dec~(U~(memoCou...] 0.001 secs (0.001u,0.s)
+Chars 1241 - 1346 [unfold~memoFindModel~in~Hit;~r...] 0. secs (0.u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLArenaMemoHitSlot.v", line 24, characters 90-103:
+Error: The variable zero_unsigned was not found in the current environment.
+
+EXIT AguaLArenaMemoHitSlot 1; seconds 0.21; peakKiB 153968; minAvailableKiB 6623224
+CHECK AguaLArenaMemoHitSlot
+Chars 148 - 214 [From~Stdlib~Require~Import~Lis...] 0.132 secs (0.102u,0.029s)
+Chars 215 - 435 [From~ConLeche~Require~Import~X...] 0.02 secs (0.016u,0.003s)
+Chars 436 - 648 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 649 - 668 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 669 - 694 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 695 - 724 [Module~AguaLArenaMemoHitSlot.] 0. secs (0.u,0.s)
+Chars 725 - 759 [#[local]~Opaque~U~W~add~mul~eq...] 0. secs (0.u,0.s)
+Chars 760 - 1061 [Theorem~memo_model_hit_slot~sc...] 0.001 secs (0.001u,0.s)
+Chars 1062 - 1068 [Proof.] 0. secs (0.u,0.s)
+Chars 1071 - 1089 [intros~Region~Hit.] 0. secs (0.u,0.s)
+Chars 1092 - 1135 [assert~(Positive~:~0~<~U~(memo...] 0. secs (0.u,0.s)
+Chars 1138 - 1139 [{] 0. secs (0.u,0.s)
+Chars 1140 - 1191 [pose~proof~(U_range~(memoCount...] 0. secs (0.u,0.s)
+Chars 1196 - 1268 [destruct~(Z.eq_dec~(U~(memoCou...] 0.001 secs (0.001u,0.s)
+Chars 1273 - 1378 [unfold~memoFindModel~in~Hit;~r...] 0.001 secs (0.001u,0.s)
+Chars 1379 - 1380 [}] 0. secs (0.u,0.s)
+Chars 1383 - 1411 [unfold~memoFindModel~in~Hit.] 0. secs (0.u,0.s)
+Chars 1414 - 1721 [destruct~~(memo_probe_hit~(wor...] 0. secs (0.u,0.s)
+Chars 1724 - 1795 [subst~slot;~split;~[~exact~(me...] 0. secs (0.u,0.s)
+Chars 1798 - 1852 [unfold~memoProbeWord~in~Live;~...] 0. secs (0.u,0.s)
+Chars 1855 - 1890 [exact~(conj~Live~(conj~Key1~Ke...] 0. secs (0.u,0.s)
+Chars 1891 - 1895 [Qed.] 0.002 secs (0.002u,0.s)
+Closed under the global context
+Chars 1896 - 1934 [Print~Assumptions~memo_model_h...] 0.213 secs (0.21u,0.002s)
+Chars 1935 - 1961 [End~AguaLArenaMemoHitSlot.] 0. secs (0.u,0.s)
+EXIT AguaLArenaMemoHitSlot 0; seconds 0.43; peakKiB 202792; minAvailableKiB 6603956
+CHECK AguaLFrontSparsePutHit
+Chars 148 - 200 [From~Stdlib~Require~Import~Lis...] 0.133 secs (0.112u,0.02s)
+Chars 201 - 488 [From~ConLeche~Require~Import~X...] 0.032 secs (0.019u,0.013s)
+Chars 489 - 768 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 769 - 788 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 789 - 814 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 815 - 845 [Module~AguaLFrontSparsePutHit.] 0. secs (0.u,0.s)
+Chars 846 - 1419 [Theorem~front_sparse_put_hit~p...] 0.002 secs (0.002u,0.s)
+Chars 1420 - 1426 [Proof.] 0. secs (0.u,0.s)
+Chars 1429 - 1477 [intros~Lookup~Ctl~Relation~All...] 0. secs (0.u,0.s)
+Chars 1480 - 1648 [destruct~~(memo_put_hit_invoke...] 0.001 secs (0.001u,0.s)
+Chars 1651 - 1715 [split;~~[~exact~Values~|~split...] 0. secs (0.u,0.s)
+Chars 1718 - 1770 [destruct~Relation~as~[Room~[No...] 0. secs (0.u,0.s)
+Chars 1773 - 1883 [destruct~~(memo_model_hit_slot...] 0. secs (0.u,0.s)
+Chars 1886 - 1945 [rewrite~Memory;~apply~front_sp...] 0. secs (0.u,0.s)
+Chars 1948 - 2000 [exact~(conj~Room~(conj~Nonzero...] 0. secs (0.u,0.s)
+Chars 2001 - 2005 [Qed.] 0.003 secs (0.003u,0.s)
+Closed under the global context
+Chars 2006 - 2045 [Print~Assumptions~front_sparse...] 0.229 secs (0.223u,0.005s)
+Chars 2046 - 2073 [End~AguaLFrontSparsePutHit.] 0. secs (0.u,0.s)
+EXIT AguaLFrontSparsePutHit 0; seconds 0.49; peakKiB 215512; minAvailableKiB 6587264
+CHECK AguaLFrontSparsePresent
+Chars 212 - 264 [From~Stdlib~Require~Import~Lis...] 0.132 secs (0.116u,0.015s)
+Chars 265 - 432 [From~ConLeche~Require~Import~X...] 0.021 secs (0.016u,0.005s)
+Chars 433 - 592 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 593 - 618 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 619 - 650 [Module~AguaLFrontSparsePresent.] 0. secs (0.u,0.s)
+Chars 651 - 904 [Theorem~front_sparse_present~s...] 0.002 secs (0.002u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLFrontSparsePresent.v", line 12, characters 46-55:
+Error: The reference tombstone was not found in the current environment.
+
+EXIT AguaLFrontSparsePresent 1; seconds 0.21; peakKiB 154976; minAvailableKiB 4516532
+CHECK AguaLFrontSparsePresent
+Chars 212 - 264 [From~Stdlib~Require~Import~Lis...] 0.137 secs (0.109u,0.027s)
+Chars 265 - 455 [From~ConLeche~Require~Import~X...] 0.02 secs (0.017u,0.003s)
+Chars 456 - 638 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 639 - 664 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 665 - 696 [Module~AguaLFrontSparsePresent.] 0. secs (0.u,0.s)
+Chars 697 - 950 [Theorem~front_sparse_present~s...] 0.001 secs (0.001u,0.s)
+Chars 951 - 957 [Proof.] 0. secs (0.u,0.s)
+Chars 960 - 1001 [intros~Relation~Allowed~Presen...] 0. secs (0.u,0.s)
+Chars 1004 - 1212 [pose~proof~~(memo_probe_outcom...] 0. secs (0.u,0.s)
+RESOURCE_STOP 219036 6503216
+EXIT AguaLFrontSparsePresent -9; seconds 30.10; peakKiB 219036; minAvailableKiB 4377548
+CHECK AguaLFrontSparsePresent
+Chars 212 - 264 [From~Stdlib~Require~Import~Lis...] 0.128 secs (0.104u,0.023s)
+Chars 265 - 455 [From~ConLeche~Require~Import~X...] 0.02 secs (0.016u,0.004s)
+Chars 456 - 638 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 639 - 664 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 665 - 696 [Module~AguaLFrontSparsePresent.] 0. secs (0.u,0.s)
+Chars 697 - 726 [#[local]~Opaque~U~W~add~mul~eqb.] 0. secs (0.u,0.s)
+Chars 727 - 980 [Theorem~front_sparse_present~s...] 0.001 secs (0.001u,0.s)
+Chars 981 - 987 [Proof.] 0. secs (0.u,0.s)
+Chars 990 - 1031 [intros~Relation~Allowed~Presen...] 0. secs (0.u,0.s)
+Chars 1034 - 1242 [pose~proof~~(memo_probe_outcom...] 0. secs (0.u,0.s)
+Chars 1245 - 1296 [fold~(memoFindModel~schema~m~k...] 0. secs (0.u,0.s)
+Chars 1299 - 1399 [destruct~Outcome~as~[Empty|~[s...] 0. secs (0.u,0.s)
+Chars 1402 - 1560 [pose~proof~~(memo_model_miss~w...] 0. secs (0.u,0.s)
+Chars 1563 - 1610 [change~(sparse~key~=~None)~in~...] 0. secs (0.u,0.s)
+Chars 1611 - 1615 [Qed.] 0.001 secs (0.001u,0.s)
+Closed under the global context
+Chars 1616 - 1655 [Print~Assumptions~front_sparse...] 0.217 secs (0.212u,0.003s)
+Chars 1656 - 1684 [End~AguaLFrontSparsePresent.] 0. secs (0.u,0.s)
+EXIT AguaLFrontSparsePresent 0; seconds 0.44; peakKiB 204160; minAvailableKiB 6526552
+CHECK AguaLFrontIdSparsePut
+Chars 150 - 226 [From~Stdlib~Require~Import~Lis...] 0.126 secs (0.104u,0.022s)
+Chars 227 - 565 [From~ConLeche~Require~Import~X...] 0.02 secs (0.014u,0.005s)
+Chars 566 - 896 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 897 - 916 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 917 - 942 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 943 - 972 [Module~AguaLFrontIdSparsePut.] 0. secs (0.u,0.s)
+Chars 973 - 1155 [Definition~FrontSparsePath~m~a...] 0.001 secs (0.001u,0.s)
+Chars 1156 - 1193 [#[local]~Opaque~U~W~evalBin~ad...] 0. secs (0.u,0.s)
+Chars 1194 - 1924 [Theorem~front_id_put_sparse_bo...] 0.002 secs (0.002u,0.s)
+Chars 1925 - 1931 [Proof.] 0. secs (0.u,0.s)
+Chars 1934 - 2002 [intros~FindLookup~PutLookup~[O...] 0. secs (0.u,0.s)
+Chars 2005 - 2086 [unfold~frontIdPutBody~in~Run;~...] 0.007 secs (0.007u,0.s)
+Chars 2089 - 2191 [destruct~(ld64~(heap~s)~(tier0...] 0.003 secs (0.003u,0.s)
+Chars 2194 - 2243 [pose~proof~(front_id_ld64~_~_~...] 0. secs (0.u,0.s)
+Chars 2246 - 2294 [cbn[setLoc~locals~heap~Nat.eqb...] 0. secs (0.u,0.s)
+Chars 2297 - 2443 [assert~~(SkipAppend~:~~~(if~eq...] 0. secs (0.u,0.s)
+Chars 2446 - 2447 [{] 0. secs (0.u,0.s)
+Chars 2448 - 2506 [destruct~(eqb~(locals~s~0)~siz...] 0.002 secs (0.002u,0.s)
+Chars 2511 - 2626 [apply~eqb_spec~in~Equal;~destr...] 0. secs (0.u,0.s)
+Chars 2631 - 2657 [apply~Z.ltb_ge;~exact~Full.] 0. secs (0.u,0.s)
+Chars 2658 - 2659 [}] 0. secs (0.u,0.s)
+Chars 2662 - 2770 [destruct~(eqb~(locals~s~0)~siz...] 0.003 secs (0.003u,0.s)
+Chars 2773 - 2877 [all:~~assert~(Beyond~:~(U~(loc...] 0. secs (0.u,0.s)
+Chars 2880 - 2925 [all:~rewrite~Beyond~in~Run;~cb...] 0. secs (0.u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLFrontIdSparsePut.v", line 41, characters 7-28:
+Error: Found no subterm matching "U (locals s 0) <? U size" in Run.
+
+EXIT AguaLFrontIdSparsePut 1; seconds 0.27; peakKiB 160156; minAvailableKiB 6521516
+CHECK AguaLFrontIdSparsePut
+Chars 150 - 226 [From~Stdlib~Require~Import~Lis...] 0.124 secs (0.096u,0.028s)
+Chars 227 - 565 [From~ConLeche~Require~Import~X...] 0.019 secs (0.012u,0.006s)
+Chars 566 - 896 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 897 - 916 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 917 - 942 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 943 - 972 [Module~AguaLFrontIdSparsePut.] 0. secs (0.u,0.s)
+Chars 973 - 1155 [Definition~FrontSparsePath~m~a...] 0.001 secs (0.u,0.s)
+Chars 1156 - 1193 [#[local]~Opaque~U~W~evalBin~ad...] 0. secs (0.u,0.s)
+Chars 1194 - 1924 [Theorem~front_id_put_sparse_bo...] 0.001 secs (0.001u,0.s)
+Chars 1925 - 1931 [Proof.] 0. secs (0.u,0.s)
+Chars 1934 - 2002 [intros~FindLookup~PutLookup~[O...] 0. secs (0.u,0.s)
+Chars 2005 - 2086 [unfold~frontIdPutBody~in~Run;~...] 0.007 secs (0.007u,0.s)
+Chars 2089 - 2191 [destruct~(ld64~(heap~s)~(tier0...] 0.003 secs (0.003u,0.s)
+Chars 2194 - 2243 [pose~proof~(front_id_ld64~_~_~...] 0. secs (0.u,0.s)
+Chars 2246 - 2294 [cbn[setLoc~locals~heap~Nat.eqb...] 0. secs (0.u,0.s)
+Chars 2297 - 2443 [assert~~(SkipAppend~:~~~(if~eq...] 0. secs (0.u,0.s)
+Chars 2446 - 2447 [{] 0. secs (0.u,0.s)
+Chars 2448 - 2506 [destruct~(eqb~(locals~s~0)~siz...] 0.002 secs (0.002u,0.s)
+Chars 2511 - 2626 [apply~eqb_spec~in~Equal;~destr...] 0. secs (0.u,0.s)
+Chars 2631 - 2657 [apply~Z.ltb_ge;~exact~Full.] 0. secs (0.u,0.s)
+Chars 2658 - 2659 [}] 0. secs (0.u,0.s)
+Chars 2662 - 2770 [destruct~(eqb~(locals~s~0)~siz...] 0.003 secs (0.003u,0.s)
+Chars 2773 - 2877 [all:~~assert~(Beyond~:~(U~(loc...] 0. secs (0.u,0.s)
+((r <-
+  (if U (locals (setLoc s 2 size) 0) <? U (locals (setLoc s 2 size) 2)
+   then
+    r <- step p (exec p fuel) (frontIdDenseWrite array) (setLoc s 2 size);;
+    match r with
+    | (Normal, t) => Ok (Returned [W 0], t)
+    | (Broke as r0, t) | (Returned _ as r0, t) => Ok (r0, t)
+    end
+   else Ok (Normal, setLoc s 2 size));;
+  match r with
+  | (Normal, t) =>
+      r1 <-
+      (if eqb (locals t 0) (W 18446744073709551615)
+       then Error (Aborted (W 0))
+       else Ok (Normal, t));;
+      match r1 with
+      | (Normal, t0) =>
+          r3 <-
+          (r3 <- invoke p (exec p fuel) findName [locals t0 0; W 0] t0;;
+           (let
+            '(rs, t1) := r3 in
+             Ok (Normal, setLocs t1 [3%nat; 4%nat; 5%nat] rs)));;
+          match r3 with
+          | (Normal, t1) =>
+              r5 <-
+              (r5 <-
+               invoke p (exec p fuel) putName
+                 [locals t1 0; W 0; locals t1 1; locals t1 3; locals t1 4] t1;;
+               (let '(rs, t2) := r5 in Ok (Normal, setLocs t2 [6%nat] rs)));;
+              match r5 with
+              | (Normal, t2) => Ok (Returned [W 0], t2)
+              | (Broke as r6, t2) | (Returned _ as r6, t2) => Ok (r6, t2)
+              end
+          | (Broke as r4, t1) | (Returned _ as r4, t1) => Ok (r4, t1)
+          end
+      | (Broke as r2, t0) | (Returned _ as r2, t0) => Ok (r2, t0)
+      end
+  | (Broke as r0, t) | (Returned _ as r0, t) => Ok (r0, t)
+  end) =
+ Ok (r, final))
+((r <-
+  (if U (locals (setLoc s 2 size) 0) <? U (locals (setLoc s 2 size) 2)
+   then
+    r <- step p (exec p fuel) (frontIdDenseWrite array) (setLoc s 2 size);;
+    match r with
+    | (Normal, t) => Ok (Returned [W 0], t)
+    | (Broke as r0, t) | (Returned _ as r0, t) => Ok (r0, t)
+    end
+   else Ok (Normal, setLoc s 2 size));;
+  match r with
+  | (Normal, t) =>
+      r1 <-
+      (if eqb (locals t 0) (W 18446744073709551615)
+       then Error (Aborted (W 0))
+       else Ok (Normal, t));;
+      match r1 with
+      | (Normal, t0) =>
+          r3 <-
+          (r3 <- invoke p (exec p fuel) findName [locals t0 0; W 0] t0;;
+           (let
+            '(rs, t1) := r3 in
+             Ok (Normal, setLocs t1 [3%nat; 4%nat; 5%nat] rs)));;
+          match r3 with
+          | (Normal, t1) =>
+              r5 <-
+              (r5 <-
+               invoke p (exec p fuel) putName
+                 [locals t1 0; W 0; locals t1 1; locals t1 3; locals t1 4] t1;;
+               (let '(rs, t2) := r5 in Ok (Normal, setLocs t2 [6%nat] rs)));;
+              match r5 with
+              | (Normal, t2) => Ok (Returned [W 0], t2)
+              | (Broke as r6, t2) | (Returned _ as r6, t2) => Ok (r6, t2)
+              end
+          | (Broke as r4, t1) | (Returned _ as r4, t1) => Ok (r4, t1)
+          end
+      | (Broke as r2, t0) | (Returned _ as r2, t0) => Ok (r2, t0)
+      end
+  | (Broke as r0, t) | (Returned _ as r0, t) => Ok (r0, t)
+  end) =
+ Ok (r, final))
+Chars 2880 - 2924 [all:~match~type~of~Run~with~~~...] 0.003 secs (0.003u,0.s)
+Chars 2927 - 2972 [all:~rewrite~Beyond~in~Run;~cb...] 0. secs (0.u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLFrontIdSparsePut.v", line 42, characters 7-28:
+Error: Found no subterm matching "U (locals s 0) <? U size" in Run.
+
+EXIT AguaLFrontIdSparsePut 1; seconds 0.22; peakKiB 162556; minAvailableKiB 6643824
+CHECK AguaLFrontIdSparsePut
+Chars 150 - 226 [From~Stdlib~Require~Import~Lis...] 0.122 secs (0.093u,0.029s)
+Chars 227 - 565 [From~ConLeche~Require~Import~X...] 0.019 secs (0.014u,0.004s)
+Chars 566 - 896 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 897 - 916 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 917 - 942 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 943 - 972 [Module~AguaLFrontIdSparsePut.] 0. secs (0.u,0.s)
+Chars 973 - 1155 [Definition~FrontSparsePath~m~a...] 0. secs (0.u,0.s)
+Chars 1156 - 1193 [#[local]~Opaque~U~W~evalBin~ad...] 0. secs (0.u,0.s)
+Chars 1194 - 1924 [Theorem~front_id_put_sparse_bo...] 0.001 secs (0.001u,0.s)
+Chars 1925 - 1931 [Proof.] 0. secs (0.u,0.s)
+Chars 1934 - 2002 [intros~FindLookup~PutLookup~[O...] 0. secs (0.u,0.s)
+Chars 2005 - 2086 [unfold~frontIdPutBody~in~Run;~...] 0.007 secs (0.007u,0.s)
+Chars 2089 - 2218 [destruct~(ld64~(heap~s)~(tier0...] 0.003 secs (0.002u,0.s)
+Chars 2221 - 2270 [pose~proof~(front_id_ld64~_~_~...] 0. secs (0.u,0.s)
+Chars 2273 - 2321 [cbn[setLoc~locals~heap~Nat.eqb...] 0. secs (0.u,0.s)
+Chars 2324 - 2470 [assert~~(SkipAppend~:~~~(if~eq...] 0. secs (0.u,0.s)
+Chars 2473 - 2474 [{] 0. secs (0.u,0.s)
+Chars 2475 - 2533 [destruct~(eqb~(locals~s~0)~siz...] 0.002 secs (0.002u,0.s)
+Chars 2538 - 2653 [apply~eqb_spec~in~Equal;~destr...] 0. secs (0.u,0.s)
+Chars 2658 - 2684 [apply~Z.ltb_ge;~exact~Full.] 0. secs (0.u,0.s)
+Chars 2685 - 2686 [}] 0. secs (0.u,0.s)
+Chars 2689 - 2851 [destruct~(eqb~(locals~s~0)~siz...] 0.003 secs (0.003u,0.s)
+Chars 2854 - 2958 [all:~~assert~(Beyond~:~(U~(loc...] 0. secs (0.u,0.s)
+Chars 2961 - 3033 [all:~rewrite~Beyond~in~Run;~cb...] 0. secs (0.u,0.s)
+Chars 3036 - 3167 [all:~~destruct~(eqb~(locals~s~...] 0.02 secs (0.02u,0.s)
+Chars 3170 - 3353 [all:~~destruct~~~(invoke~p~(ex...] 0.02 secs (0.02u,0.s)
+Chars 3356 - 3521 [all:~~destruct~~~(memo_find_in...] 0.002 secs (0.002u,0.s)
+Chars 3524 - 3603 [all:~~assert~(Allowed~:~locals...] 0. secs (0.u,0.s)
+Chars 3606 - 3774 [all:~~destruct~~~(front_sparse...] 0. secs (0.u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLFrontIdSparsePut.v", line 49, characters 10-25:
+Error: Found no subterm matching
+"memoFindModel schema (heap (setLoc s 2 size)) (locals s 0) (W 0)"
+in the current goal.
+
+EXIT AguaLFrontIdSparsePut 1; seconds 0.27; peakKiB 180348; minAvailableKiB 6639116
+CHECK AguaLFrontIdSparsePut
+Chars 150 - 226 [From~Stdlib~Require~Import~Lis...] 0.121 secs (0.086u,0.034s)
+Chars 227 - 565 [From~ConLeche~Require~Import~X...] 0.019 secs (0.014u,0.005s)
+Chars 566 - 896 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 897 - 916 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 917 - 942 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 943 - 972 [Module~AguaLFrontIdSparsePut.] 0. secs (0.u,0.s)
+Chars 973 - 1155 [Definition~FrontSparsePath~m~a...] 0. secs (0.u,0.s)
+Chars 1156 - 1193 [#[local]~Opaque~U~W~evalBin~ad...] 0. secs (0.u,0.s)
+Chars 1194 - 1924 [Theorem~front_id_put_sparse_bo...] 0.002 secs (0.002u,0.s)
+Chars 1925 - 1931 [Proof.] 0. secs (0.u,0.s)
+Chars 1934 - 2002 [intros~FindLookup~PutLookup~[O...] 0. secs (0.u,0.s)
+Chars 2005 - 2086 [unfold~frontIdPutBody~in~Run;~...] 0.006 secs (0.006u,0.s)
+Chars 2089 - 2218 [destruct~(ld64~(heap~s)~(tier0...] 0.003 secs (0.003u,0.s)
+Chars 2221 - 2270 [pose~proof~(front_id_ld64~_~_~...] 0. secs (0.u,0.s)
+Chars 2273 - 2321 [cbn[setLoc~locals~heap~Nat.eqb...] 0. secs (0.u,0.s)
+Chars 2324 - 2470 [assert~~(SkipAppend~:~~~(if~eq...] 0. secs (0.u,0.s)
+Chars 2473 - 2474 [{] 0. secs (0.u,0.s)
+Chars 2475 - 2533 [destruct~(eqb~(locals~s~0)~siz...] 0.002 secs (0.002u,0.s)
+Chars 2538 - 2653 [apply~eqb_spec~in~Equal;~destr...] 0. secs (0.u,0.s)
+Chars 2658 - 2684 [apply~Z.ltb_ge;~exact~Full.] 0. secs (0.u,0.s)
+Chars 2685 - 2686 [}] 0. secs (0.u,0.s)
+Chars 2689 - 2851 [destruct~(eqb~(locals~s~0)~siz...] 0.003 secs (0.003u,0.s)
+Chars 2854 - 2958 [all:~~assert~(Beyond~:~(U~(loc...] 0. secs (0.u,0.s)
+Chars 2961 - 3033 [all:~rewrite~Beyond~in~Run;~cb...] 0. secs (0.u,0.s)
+Chars 3036 - 3167 [all:~~destruct~(eqb~(locals~s~...] 0.02 secs (0.019u,0.001s)
+Chars 3170 - 3353 [all:~~destruct~~~(invoke~p~(ex...] 0.02 secs (0.02u,0.s)
+Chars 3356 - 3548 [all:~~destruct~~~(memo_find_in...] 0.002 secs (0.002u,0.s)
+Chars 3551 - 3630 [all:~~assert~(Allowed~:~locals...] 0. secs (0.u,0.s)
+Chars 3633 - 3801 [all:~~destruct~~~(front_sparse...] 0. secs (0.u,0.s)
+Chars 3804 - 3930 [all:~~rewrite~<-~Model~in~Hit;...] 0.001 secs (0.001u,0.s)
+Chars 3933 - 4183 [all:~~destruct~~~(invoke~p~(ex...] 0.018 secs (0.018u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLFrontIdSparsePut.v", line 54, characters 51-63:
+Error: No primitive equality found.
+
+EXIT AguaLFrontIdSparsePut 1; seconds 0.32; peakKiB 181980; minAvailableKiB 6622004
+CHECK AguaLFrontIdSparsePut
+Chars 150 - 226 [From~Stdlib~Require~Import~Lis...] 0.125 secs (0.095u,0.029s)
+Chars 227 - 565 [From~ConLeche~Require~Import~X...] 0.023 secs (0.018u,0.005s)
+Chars 566 - 896 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 897 - 916 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 917 - 942 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 943 - 972 [Module~AguaLFrontIdSparsePut.] 0. secs (0.u,0.s)
+Chars 973 - 1155 [Definition~FrontSparsePath~m~a...] 0.001 secs (0.001u,0.s)
+Chars 1156 - 1193 [#[local]~Opaque~U~W~evalBin~ad...] 0. secs (0.u,0.s)
+Chars 1194 - 1924 [Theorem~front_id_put_sparse_bo...] 0.002 secs (0.002u,0.s)
+Chars 1925 - 1931 [Proof.] 0. secs (0.u,0.s)
+Chars 1934 - 2002 [intros~FindLookup~PutLookup~[O...] 0. secs (0.u,0.s)
+Chars 2005 - 2086 [unfold~frontIdPutBody~in~Run;~...] 0.007 secs (0.006u,0.s)
+Chars 2089 - 2218 [destruct~(ld64~(heap~s)~(tier0...] 0.003 secs (0.003u,0.s)
+Chars 2221 - 2270 [pose~proof~(front_id_ld64~_~_~...] 0. secs (0.u,0.s)
+Chars 2273 - 2321 [cbn[setLoc~locals~heap~Nat.eqb...] 0. secs (0.u,0.s)
+Chars 2324 - 2470 [assert~~(SkipAppend~:~~~(if~eq...] 0. secs (0.u,0.s)
+Chars 2473 - 2474 [{] 0. secs (0.u,0.s)
+Chars 2475 - 2533 [destruct~(eqb~(locals~s~0)~siz...] 0.002 secs (0.002u,0.s)
+Chars 2538 - 2653 [apply~eqb_spec~in~Equal;~destr...] 0. secs (0.u,0.s)
+Chars 2658 - 2684 [apply~Z.ltb_ge;~exact~Full.] 0. secs (0.u,0.s)
+Chars 2685 - 2686 [}] 0. secs (0.u,0.s)
+Chars 2689 - 2851 [destruct~(eqb~(locals~s~0)~siz...] 0.003 secs (0.003u,0.s)
+Chars 2854 - 2958 [all:~~assert~(Beyond~:~(U~(loc...] 0. secs (0.u,0.s)
+Chars 2961 - 3033 [all:~rewrite~Beyond~in~Run;~cb...] 0. secs (0.u,0.s)
+Chars 3036 - 3167 [all:~~destruct~(eqb~(locals~s~...] 0.021 secs (0.021u,0.s)
+Chars 3170 - 3353 [all:~~destruct~~~(invoke~p~(ex...] 0.021 secs (0.021u,0.s)
+Chars 3356 - 3548 [all:~~destruct~~~(memo_find_in...] 0.002 secs (0.002u,0.s)
+Chars 3551 - 3630 [all:~~assert~(Allowed~:~locals...] 0. secs (0.u,0.s)
+Chars 3633 - 3801 [all:~~destruct~~~(front_sparse...] 0. secs (0.u,0.s)
+Chars 3804 - 3930 [all:~~rewrite~<-~Model~in~Hit;...] 0.001 secs (0.001u,0.s)
+((r <-
+  (r <-
+   invoke p (exec p fuel) putName [locals s 0; W 0; locals s 1; W 1; slot]
+     (setLoc (setLoc (setLoc (setLoc s 2 size) 3 (W 1)) 4 slot) 5 steps);;
+   (let '(rs, t) := r in Ok (Normal, setLoc t 6 (hd (W 0) rs))));;
+  match r with
+  | (Normal, t) => Ok (Returned [W 0], t)
+  | (Broke as r0, t) | (Returned _ as r0, t) => Ok (r0, t)
+  end) =
+ Ok (r, final))
+((r <-
+  (r <-
+   invoke p (exec p fuel) putName [locals s 0; W 0; locals s 1; W 1; slot]
+     (setLoc (setLoc (setLoc (setLoc s 2 size) 3 (W 1)) 4 slot) 5 steps);;
+   (let '(rs, t) := r in Ok (Normal, setLoc t 6 (hd (W 0) rs))));;
+  match r with
+  | (Normal, t) => Ok (Returned [W 0], t)
+  | (Broke as r0, t) | (Returned _ as r0, t) => Ok (r0, t)
+  end) =
+ Ok (r, final))
+Chars 3933 - 3977 [all:~match~type~of~Run~with~~~...] 0.001 secs (0.u,0.s)
+Chars 3980 - 4230 [all:~~destruct~~~(invoke~p~(ex...] 0.019 secs (0.019u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaLFrontIdSparsePut.v", line 55, characters 51-63:
+Error: No primitive equality found.
+
+EXIT AguaLFrontIdSparsePut 1; seconds 0.31; peakKiB 180760; minAvailableKiB 6230072
+CHECK AguaLFrontIdSparsePut
+Chars 150 - 226 [From~Stdlib~Require~Import~Lis...] 0.127 secs (0.102u,0.024s)
+Chars 227 - 565 [From~ConLeche~Require~Import~X...] 0.019 secs (0.017u,0.002s)
+Chars 566 - 896 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 897 - 916 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 917 - 942 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 943 - 972 [Module~AguaLFrontIdSparsePut.] 0. secs (0.u,0.s)
+Chars 973 - 1155 [Definition~FrontSparsePath~m~a...] 0. secs (0.u,0.s)
+Chars 1156 - 1193 [#[local]~Opaque~U~W~evalBin~ad...] 0. secs (0.u,0.s)
+Chars 1194 - 1924 [Theorem~front_id_put_sparse_bo...] 0.001 secs (0.001u,0.s)
+Chars 1925 - 1931 [Proof.] 0. secs (0.u,0.s)
+Chars 1934 - 2002 [intros~FindLookup~PutLookup~[O...] 0. secs (0.u,0.s)
+Chars 2005 - 2086 [unfold~frontIdPutBody~in~Run;~...] 0.007 secs (0.007u,0.s)
+Chars 2089 - 2218 [destruct~(ld64~(heap~s)~(tier0...] 0.002 secs (0.002u,0.s)
+Chars 2221 - 2270 [pose~proof~(front_id_ld64~_~_~...] 0. secs (0.u,0.s)
+Chars 2273 - 2321 [cbn[setLoc~locals~heap~Nat.eqb...] 0. secs (0.u,0.s)
+Chars 2324 - 2470 [assert~~(SkipAppend~:~~~(if~eq...] 0. secs (0.u,0.s)
+Chars 2473 - 2474 [{] 0. secs (0.u,0.s)
+Chars 2475 - 2533 [destruct~(eqb~(locals~s~0)~siz...] 0.002 secs (0.002u,0.s)
+Chars 2538 - 2653 [apply~eqb_spec~in~Equal;~destr...] 0. secs (0.u,0.s)
+Chars 2658 - 2684 [apply~Z.ltb_ge;~exact~Full.] 0. secs (0.u,0.s)
+Chars 2685 - 2686 [}] 0. secs (0.u,0.s)
+Chars 2689 - 2851 [destruct~(eqb~(locals~s~0)~siz...] 0.003 secs (0.003u,0.s)
+Chars 2854 - 2958 [all:~~assert~(Beyond~:~(U~(loc...] 0. secs (0.u,0.s)
+Chars 2961 - 3033 [all:~rewrite~Beyond~in~Run;~cb...] 0. secs (0.u,0.s)
+Chars 3036 - 3167 [all:~~destruct~(eqb~(locals~s~...] 0.02 secs (0.02u,0.s)
+Chars 3170 - 3353 [all:~~destruct~~~(invoke~p~(ex...] 0.02 secs (0.02u,0.s)
+Chars 3356 - 3548 [all:~~destruct~~~(memo_find_in...] 0.002 secs (0.002u,0.s)
+Chars 3551 - 3630 [all:~~assert~(Allowed~:~locals...] 0. secs (0.u,0.s)
+Chars 3633 - 3801 [all:~~destruct~~~(front_sparse...] 0. secs (0.u,0.s)
+Chars 3804 - 3930 [all:~~rewrite~<-~Model~in~Hit;...] 0.001 secs (0.001u,0.s)
+Chars 3933 - 4186 [all:~~destruct~~~(invoke~p~(ex...] 0.02 secs (0.02u,0.s)
+Chars 4189 - 4455 [all:~~destruct~~~(memo_put_hit...] 0.002 secs (0.002u,0.s)
+Chars 4458 - 4568 [all:~~injection~Run~as~Signal~...] 0.002 secs (0.002u,0.s)
+Chars 4571 - 4643 [all:~~split;~~~[~rewrite~<-~Mo...] 0. secs (0.u,0.s)
+Chars 4644 - 4648 [Qed.] 0.03 secs (0.029u,0.001s)
+Closed under the global context
+Chars 4649 - 4692 [Print~Assumptions~front_id_put...] 0.218 secs (0.213u,0.004s)
+Chars 4693 - 4719 [End~AguaLFrontIdSparsePut.] 0. secs (0.u,0.s)
+EXIT AguaLFrontIdSparsePut 0; seconds 0.54; peakKiB 208476; minAvailableKiB 6667260
+CHECK AguaLFrontIdSparsePut
+Chars 150 - 226 [From~Stdlib~Require~Import~Lis...] 0.124 secs (0.096u,0.027s)
+Chars 227 - 565 [From~ConLeche~Require~Import~X...] 0.019 secs (0.017u,0.001s)
+Chars 566 - 896 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 897 - 916 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 917 - 942 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 943 - 972 [Module~AguaLFrontIdSparsePut.] 0. secs (0.u,0.s)
+Chars 973 - 1155 [Definition~FrontSparsePath~m~a...] 0. secs (0.u,0.s)
+Chars 1156 - 1193 [#[local]~Opaque~U~W~evalBin~ad...] 0. secs (0.u,0.s)
+Chars 1194 - 1924 [Theorem~front_id_put_sparse_bo...] 0.001 secs (0.001u,0.s)
+Chars 1925 - 1931 [Proof.] 0. secs (0.u,0.s)
+Chars 1934 - 2002 [intros~FindLookup~PutLookup~[O...] 0. secs (0.u,0.s)
+Chars 2005 - 2086 [unfold~frontIdPutBody~in~Run;~...] 0.007 secs (0.007u,0.s)
+Chars 2089 - 2218 [destruct~(ld64~(heap~s)~(tier0...] 0.002 secs (0.002u,0.s)
+Chars 2221 - 2270 [pose~proof~(front_id_ld64~_~_~...] 0. secs (0.u,0.s)
+Chars 2273 - 2321 [cbn[setLoc~locals~heap~Nat.eqb...] 0. secs (0.u,0.s)
+Chars 2324 - 2470 [assert~~(SkipAppend~:~~~(if~eq...] 0. secs (0.u,0.s)
+Chars 2473 - 2474 [{] 0. secs (0.u,0.s)
+Chars 2475 - 2533 [destruct~(eqb~(locals~s~0)~siz...] 0.002 secs (0.002u,0.s)
+Chars 2538 - 2653 [apply~eqb_spec~in~Equal;~destr...] 0. secs (0.u,0.s)
+Chars 2658 - 2684 [apply~Z.ltb_ge;~exact~Full.] 0. secs (0.u,0.s)
+Chars 2685 - 2686 [}] 0. secs (0.u,0.s)
+Chars 2689 - 2851 [destruct~(eqb~(locals~s~0)~siz...] 0.003 secs (0.003u,0.s)
+Chars 2854 - 2958 [all:~~assert~(Beyond~:~(U~(loc...] 0. secs (0.u,0.s)
+Chars 2961 - 3033 [all:~rewrite~Beyond~in~Run;~cb...] 0. secs (0.u,0.s)
+Chars 3036 - 3167 [all:~~destruct~(eqb~(locals~s~...] 0.019 secs (0.019u,0.s)
+Chars 3170 - 3353 [all:~~destruct~~~(invoke~p~(ex...] 0.02 secs (0.02u,0.s)
+Chars 3356 - 3548 [all:~~destruct~~~(memo_find_in...] 0.002 secs (0.002u,0.s)
+Chars 3551 - 3630 [all:~~assert~(Allowed~:~locals...] 0. secs (0.u,0.s)
+Chars 3633 - 3801 [all:~~destruct~~~(front_sparse...] 0. secs (0.u,0.s)
+Chars 3804 - 3930 [all:~~rewrite~<-~Model~in~Hit;...] 0.001 secs (0.001u,0.s)
+Chars 3933 - 4186 [all:~~destruct~~~(invoke~p~(ex...] 0.019 secs (0.019u,0.s)
+Chars 4189 - 4455 [all:~~destruct~~~(memo_put_hit...] 0.002 secs (0.002u,0.s)
+Chars 4458 - 4568 [all:~~injection~Run~as~Signal~...] 0.002 secs (0.002u,0.s)
+Chars 4571 - 4643 [all:~~split;~~~[~rewrite~<-~Mo...] 0. secs (0.u,0.s)
+Chars 4644 - 4648 [Qed.] 0.031 secs (0.031u,0.s)
+Chars 4649 - 5416 [Theorem~front_id_put_sparse_in...] 0.005 secs (0.005u,0.s)
+Chars 5417 - 5423 [Proof.] 0. secs (0.u,0.s)
+Chars 5426 - 5475 [intros~Lookup~Find~Put~Path~Re...] 0. secs (0.u,0.s)
+Chars 5478 - 5577 [apply~invoke_body~with~(fd~:=~...] 0. secs (0.u,0.s)
+Chars 5580 - 5671 [destruct~Run~as~[r~[last~[Body...] 0.001 secs (0.001u,0.s)
+Chars 5674 - 5815 [change~~~(step~p~(exec~p~fuel)...] 0. secs (0.u,0.s)
+Chars 5818 - 6066 [destruct~~(front_id_put_sparse...] 0.002 secs (0.002u,0.s)
+Chars 6069 - 6147 [subst~r~final;~split;~~[~exact...] 0.001 secs (0.001u,0.s)
+Chars 6150 - 6205 [exists~slot,steps;~exact~(conj...] 0. secs (0.u,0.s)
+Chars 6206 - 6210 [Qed.] 0.008 secs (0.008u,0.s)
+Closed under the global context
+Chars 6211 - 6254 [Print~Assumptions~front_id_put...] 0.216 secs (0.212u,0.004s)
+Closed under the global context
+Chars 6255 - 6300 [Print~Assumptions~front_id_put...] 0.163 secs (0.162u,0.s)
+Chars 6301 - 6327 [End~AguaLFrontIdSparsePut.] 0. secs (0.u,0.s)
+EXIT AguaLFrontIdSparsePut 0; seconds 0.76; peakKiB 219492; minAvailableKiB 6632028
+CHECK AguaLFrontTableSparseOverwrite
+Chars 156 - 232 [From~Stdlib~Require~Import~Lis...] 0.117 secs (0.093u,0.023s)
+Chars 233 - 592 [From~ConLeche~Require~Import~X...] 0.028 secs (0.022u,0.005s)
+Chars 593 - 944 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 945 - 964 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 965 - 990 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 991 - 1029 [Module~AguaLFrontTableSparseOv...] 0. secs (0.u,0.s)
+Chars 1030 - 1047 [#[local]~Opaque~U~W.] 0. secs (0.u,0.s)
+Chars 1048 - 1563 [Theorem~front_table_sparse_val...] 0.001 secs (0.001u,0.s)
+Chars 1564 - 1570 [Proof.] 0. secs (0.u,0.s)
+Chars 1573 - 1645 [intros~Ctl~Array~[Size~Control...] 0. secs (0.u,0.s)
+Chars 1648 - 1806 [assert~~(Counter~:~~~readWord~...] 0. secs (0.u,0.s)
+Chars 1809 - 1916 [assert~~(Cells~:~~~forall~j,~~...] 0. secs (0.u,0.s)
+Chars 1919 - 1920 [{] 0. secs (0.u,0.s)
+Chars 1921 - 2009 [intro~j;~unfold~frontDenseRead...] 0. secs (0.u,0.s)
+Chars 2014 - 2091 [intro~Equal;~apply~(f_equal~ar...] 0. secs (0.u,0.s)
+Chars 2092 - 2093 [}] 0. secs (0.u,0.s)
+Chars 2096 - 2108 [constructor.] 0. secs (0.u,0.s)
+Chars 2111 - 2112 [-] 0. secs (0.u,0.s)
+Chars 2113 - 2154 [rewrite~memo_value_write_size;...] 0. secs (0.u,0.s)
+Chars 2157 - 2158 [-] 0. secs (0.u,0.s)
+Chars 2159 - 2203 [rewrite~memo_value_write_size;...] 0. secs (0.u,0.s)
+Chars 2206 - 2207 [-] 0. secs (0.u,0.s)
+Chars 2208 - 2259 [rewrite~Counter,~memo_value_wr...] 0. secs (0.u,0.s)
+Chars 2262 - 2263 [-] 0. secs (0.u,0.s)
+Chars 2264 - 2320 [intros~j~Inside;~rewrite~Count...] 0. secs (0.u,0.s)
+Chars 2325 - 2396 [assert~(Different~:~j~<>~key)~...] 0.001 secs (0.001u,0.s)
+Chars 2401 - 2483 [unfold~bindFront;~rewrite~(pro...] 0. secs (0.u,0.s)
+Chars 2486 - 2487 [-] 0. secs (0.u,0.s)
+Chars 2488 - 2546 [exists~(bindFront~sparse~key~v...] 0. secs (0.u,0.s)
+Chars 2551 - 2674 [intros~j~Beyond;~rewrite~Count...] 0. secs (0.u,0.s)
+Chars 2675 - 2679 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 2680 - 3402 [Theorem~front_table_sparse_ove...] 0.001 secs (0.001u,0.s)
+Chars 3403 - 3409 [Proof.] 0. secs (0.u,0.s)
+Chars 3412 - 3476 [intros~Lookup~Find~Put~Ctl~Arr...] 0. secs (0.u,0.s)
+Chars 3479 - 3583 [destruct~(table_sparse~array~c...] 0. secs (0.u,0.s)
+Chars 3586 - 3681 [assert~(Bound~:~sparse~i~=~Som...] 0. secs (0.u,0.s)
+Chars 3684 - 3926 [destruct~~(front_id_put_sparse...] 0. secs (0.u,0.s)
+Chars 3929 - 3986 [split;~[~exact~Values~|~split;...] 0. secs (0.u,0.s)
+Chars 3989 - 4097 [eapply~front_table_sparse_valu...] 0. secs (0.u,0.s)
+Chars 4100 - 4148 [destruct~Sparse~as~[Room~[Epoc...] 0. secs (0.u,0.s)
+Chars 4151 - 4263 [destruct~~(memo_model_hit_slot...] 0. secs (0.u,0.s)
+Chars 4266 - 4360 [apply~front_sparse_overwrite;~...] 0. secs (0.u,0.s)
+Chars 4361 - 4365 [Qed.] 0.003 secs (0.003u,0.s)
+Closed under the global context
+Chars 4366 - 4418 [Print~Assumptions~front_table_...] 0.221 secs (0.214u,0.006s)
+Chars 4419 - 4454 [End~AguaLFrontTableSparseOverw...] 0. secs (0.u,0.s)
+EXIT AguaLFrontTableSparseOverwrite 0; seconds 0.49; peakKiB 217620; minAvailableKiB 6629652
+CHECK AguaLFrontTableUpdate
+Chars 214 - 280 [From~Stdlib~Require~Import~Lis...] 0.119 secs (0.104u,0.014s)
+Chars 281 - 567 [From~ConLeche~Require~Import~X...] 0.029 secs (0.019u,0.01s)
+Chars 568 - 846 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 847 - 866 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 867 - 892 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 893 - 922 [Module~AguaLFrontTableUpdate.] 0. secs (0.u,0.s)
+Chars 923 - 940 [#[local]~Opaque~U~W.] 0. secs (0.u,0.s)
+Chars 941 - 1650 [Theorem~front_table_update_cal...] 0.002 secs (0.002u,0.s)
+Chars 1651 - 1657 [Proof.] 0. secs (0.u,0.s)
+Chars 1660 - 1732 [intros~Lookup~Find~Put~Ctl~Arr...] 0. secs (0.u,0.s)
+Chars 1735 - 1830 [destruct~(Z_lt_ge_dec~(U~i)~(U...] 0. secs (0.u,0.s)
+Chars 1833 - 1834 [-] 0. secs (0.u,0.s)
+Chars 1835 - 2001 [exact~~~(front_table_overwrite...] 0. secs (0.u,0.s)
+Chars 2004 - 2005 [-] 0. secs (0.u,0.s)
+Chars 2006 - 2031 [apply~Z.ge_le~in~Outside.] 0. secs (0.u,0.s)
+Chars 2036 - 2236 [assert~~(Sparse~:~~~FrontSpars...] 0. secs (0.u,0.s)
+Chars 2241 - 2242 [{] 0. secs (0.u,0.s)
+Chars 2243 - 2456 [intro~Path;~~exact~~~~(front_t...] 0. secs (0.u,0.s)
+Chars 2457 - 2458 [}] 0. secs (0.u,0.s)
+Chars 2463 - 2535 [destruct~(eqb~i~(readWord~(hea...] 0. secs (0.u,0.s)
+Chars 2540 - 2541 [+] 0. secs (0.u,0.s)
+Chars 2542 - 2569 [apply~eqb_spec~in~Frontier.] 0. secs (0.u,0.s)
+Chars 2576 - 2680 [destruct~~(Z_lt_ge_dec~(U~(eva...] 0. secs (0.u,0.s)
+Chars 2687 - 2688 [*] 0. secs (0.u,0.s)
+Chars 2689 - 2876 [exact~~~(front_table_append_ca...] 0. secs (0.u,0.s)
+Chars 2883 - 2884 [*] 0. secs (0.u,0.s)
+Chars 2885 - 2951 [apply~Sparse;~split;~[~exact~O...] 0. secs (0.u,0.s)
+Chars 2956 - 2957 [+] 0. secs (0.u,0.s)
+Chars 2958 - 3029 [apply~Sparse;~split;~~[~exact~...] 0. secs (0.u,0.s)
+Chars 3030 - 3034 [Qed.] 0.001 secs (0.001u,0.s)
+Closed under the global context
+Chars 3035 - 3077 [Print~Assumptions~front_table_...] 0.241 secs (0.231u,0.007s)
+Chars 3078 - 3104 [End~AguaLFrontTableUpdate.] 0. secs (0.u,0.s)
+EXIT AguaLFrontTableUpdate 0; seconds 0.49; peakKiB 215776; minAvailableKiB 6616296
