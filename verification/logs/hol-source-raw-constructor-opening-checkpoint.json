@@ -1,0 +1,38 @@
+{
+  "recorded_utc": "2026-11-13T19:49:00.524600+00:00",
+  "command": "HOL_KEEP_BUILD=1 HOLLIGHT_DIR=/usr/share/hol-light ./hol-light/verify.sh",
+  "exit_code": 0,
+  "log": "logs/source-crest17-hol.log",
+  "affected_theorems": [
+    "SOURCE_SUM_CTOR_RETURN_CHECKED",
+    "SOURCE_SUM_CTORS_RETURN_CHECKED",
+    "SOURCE_BLOCK_CTORS_RETURN_CHECKED",
+    "SOURCE_PH_APP_FRESH_OPEN",
+    "SOURCE_APP_HOLE_FRESH_OPEN",
+    "SOURCE_FVAR_OPTION_OPEN",
+    "SOURCE_REPLACE_APPS_FRESH_OPEN",
+    "SOURCE_CANON_APPS_FRESH_OPEN",
+    "SOURCE_OPEN_PHS_LENGTH",
+    "SOURCE_OPEN_PHS_FRESH",
+    "SOURCE_OPEN_PIS_ERASED_VARIABLES",
+    "SOURCE_OPEN_PIS_ERASED_SPECIALIZE",
+    "SOURCE_REPLACE_APPS_SPECIALIZE",
+    "SOURCE_CANON_APPS_OPENED_SPECIALIZE",
+    "SOURCE_ERASE_INDEXED_REPLACEMENT",
+    "SOURCE_ERASE_KEY_MAP",
+    "SOURCE_CREST_ERASED_INTERMEDIATE"
+  ],
+  "source_sha256": {
+    "hol-light/source_ctor_return_guards.ml": "d36523173e2ab1b7f1e3ecf09d5c1a2845fba1aa4340b6cd198e1780b4b084fc",
+    "hol-light/source_parameter_prefix_open.ml": "0cc7b40a8f9f3b208f3da6e6fc1f99f2399a79ad361d20071fafb1a59bdc72ac",
+    "hol-light/source_crest_fresh_open.ml": "74a9be5a7ab7341c6d10e900707dc1ce0e712d4a09861904e1ac83e9d4366ed7",
+    "hol-light/source_opened_placeholders.ml": "cd26ca9f554ad02a5a409ad8f34728bcbddbf38ff4156d591d9d2d521b8d8ac9",
+    "hol-light/source_crest_specialize.ml": "32637d69b6f66d4ccda6e76d9c442054c4c105f85ad9a41c7997b070cc52b9e2",
+    "hol-light/source_crest_key_erasure.ml": "f8ae5c6e470c9f1ca5ae07f194dfc46f84ba683eaec5d7a0164908a7f8221bbe",
+    "hol-light/verify.sh": "a080f1001c4cada2cbce1b0761e1133750f4ff765b89531790ab2b62db2f4512",
+    "verification/emit_hol_prelude.py": "64bfea43be7fc26b3e514d38a05703eeb28506e3f9b4c459e3e5931856a5bef3"
+  },
+  "retained_build": "/tmp/verify-con-leche.Cpthsq",
+  "snapshot_note": "Root independently verified all six new raw guard and opening modules plus runner/generator snapshots, all 689 prior copied files against the retained full replay, and all prior source hashes against current bytes. 5 auxiliary runners are not copied and remain unchanged.",
+  "scope": "Seventeen HOL lemmas retain actual raw constructor return guards through constructor groups and blocks, prove that canonical member-hole replacement commutes with fresh field opening and specialization, and preserve exact erased free-variable identities through context annotation installation. These connect raw accepted checks to the normalized constructor return path. Final curried constructor typing, recursive carriers, generated recursors, semantic pinned-prelude acceptance and whole machine checker acceptance remain open."
+}
