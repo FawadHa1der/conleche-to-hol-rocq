@@ -1,0 +1,91 @@
+CHECK AguaCheckerFrontInitState
+Chars 176 - 229 [From~Stdlib~Require~Import~Lis...] 0.059 secs (0.047u,0.012s)
+Chars 230 - 548 [From~ConLeche~Require~Import~X...] 0.134 secs (0.109u,0.022s)
+Chars 549 - 710 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 711 - 735 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 736 - 761 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 762 - 896 [Theorem~checker_front_init_def...] 0.001 secs (0.001u,0.s)
+Chars 897 - 903 [Proof.] 0. secs (0.u,0.s)
+Chars 904 - 927 [vm_compute;~reflexivity.] 0.021 secs (0.021u,0.s)
+Chars 928 - 932 [Qed.] 0.005 secs (0.005u,0.s)
+Chars 933 - 1091 [Theorem~checker_front_init_loo...] 0.002 secs (0.002u,0.s)
+Chars 1092 - 1098 [Proof.] 0. secs (0.u,0.s)
+Chars 1099 - 1162 [rewrite~<-~checker_front_init_...] 0.99 secs (0.978u,0.009s)
+Chars 1163 - 1167 [Qed.] 0.005 secs (0.005u,0.s)
+Chars 1168 - 1206 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 1207 - 1627 [Theorem~checker_front_init_sta...] 0.001 secs (0.001u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaCheckerFrontInitState.v", line 21, characters 12-13:
+Error:
+In environment
+names : AguaLArenaNameGraph.AguaLArenaNameGraph.nameGraph
+levels : AguaLArenaLevelGraph.AguaLArenaLevelGraph.levelGraph
+fuel : nat
+state : state
+values : list word
+final : AguaL.state
+The term "0" has type "nat" while it is expected to have type "BinNums.Z".
+
+EXIT AguaCheckerFrontInitState 1; seconds 1.30; peakKiB 285824; minAvailableKiB 6541356
+CHECK AguaCheckerFrontInitState
+Chars 176 - 243 [From~Stdlib~Require~Import~Lis...] 0.128 secs (0.102u,0.026s)
+Chars 244 - 562 [From~ConLeche~Require~Import~X...] 0.08 secs (0.062u,0.018s)
+Chars 563 - 724 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 725 - 749 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 750 - 775 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 776 - 910 [Theorem~checker_front_init_def...] 0.001 secs (0.u,0.001s)
+Chars 911 - 917 [Proof.] 0. secs (0.u,0.s)
+Chars 918 - 941 [vm_compute;~reflexivity.] 0.017 secs (0.016u,0.s)
+Chars 942 - 946 [Qed.] 0.004 secs (0.004u,0.s)
+Chars 947 - 1105 [Theorem~checker_front_init_loo...] 0.001 secs (0.001u,0.s)
+Chars 1106 - 1112 [Proof.] 0. secs (0.u,0.s)
+Chars 1113 - 1176 [rewrite~<-~checker_front_init_...] 1.038 secs (1.029u,0.006s)
+Chars 1177 - 1181 [Qed.] 0.004 secs (0.004u,0.s)
+Chars 1182 - 1220 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 1221 - 1641 [Theorem~checker_front_init_sta...] 0.001 secs (0.001u,0.s)
+Chars 1642 - 1648 [Proof.] 0. secs (0.u,0.s)
+Chars 1651 - 2067 [intros~Initial~Run;~~eapply~(f...] 0.001 secs (0.001u,0.s)
+File "/tmp/conagua-sequential-concrete/AguaCheckerFrontInitState.v", line 26, characters 49-60:
+Error:
+In environment
+names : AguaLArenaNameGraph.AguaLArenaNameGraph.nameGraph
+levels : AguaLArenaLevelGraph.AguaLArenaLevelGraph.levelGraph
+fuel : nat
+state : AguaL.state
+values : list word
+final : AguaL.state
+Initial : NameLevelState names levels (heap state)
+Run :
+  invoke AguaCheckerSourceProgram (exec AguaCheckerSourceProgram fuel)
+    "front_init" [] state =
+  Ok (values, final)
+Unable to unify "true" with
+ "(fix existsb (l : list string) : bool :=
+     match l with
+     | [] => false
+     | a :: l0 => ((?namePut =? a) || existsb l0)%bool
+     end)
+    checkerFrontIdNames".
+
+EXIT AguaCheckerFrontInitState 1; seconds 1.35; peakKiB 287464; minAvailableKiB 4708656
+CHECK AguaCheckerFrontInitState
+Chars 176 - 243 [From~Stdlib~Require~Import~Lis...] 0.135 secs (0.108u,0.027s)
+Chars 244 - 562 [From~ConLeche~Require~Import~X...] 0.082 secs (0.06u,0.021s)
+Chars 563 - 724 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 725 - 749 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 750 - 775 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 776 - 910 [Theorem~checker_front_init_def...] 0.001 secs (0.001u,0.s)
+Chars 911 - 917 [Proof.] 0. secs (0.u,0.s)
+Chars 918 - 941 [vm_compute;~reflexivity.] 0.018 secs (0.017u,0.s)
+Chars 942 - 946 [Qed.] 0.004 secs (0.004u,0.s)
+Chars 947 - 1105 [Theorem~checker_front_init_loo...] 0.001 secs (0.001u,0.s)
+Chars 1106 - 1112 [Proof.] 0. secs (0.u,0.s)
+Chars 1113 - 1176 [rewrite~<-~checker_front_init_...] 1.045 secs (1.031u,0.012s)
+Chars 1177 - 1181 [Qed.] 0.004 secs (0.004u,0.s)
+Chars 1182 - 1220 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 1221 - 1641 [Theorem~checker_front_init_sta...] 0.001 secs (0.001u,0.s)
+Chars 1642 - 1648 [Proof.] 0. secs (0.u,0.s)
+Chars 1651 - 2290 [intros~Initial~Run;~~eapply~~~...] 0.004 secs (0.004u,0.s)
+Chars 2291 - 2295 [Qed.] 0.001 secs (0.001u,0.s)
+Closed under the global context
+Chars 2296 - 2339 [Print~Assumptions~checker_fron...] 1.208 secs (1.196u,0.01s)
+EXIT AguaCheckerFrontInitState 0; seconds 2.61; peakKiB 338264; minAvailableKiB 5811348
