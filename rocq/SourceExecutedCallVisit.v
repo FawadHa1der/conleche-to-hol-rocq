@@ -10,7 +10,7 @@ From ConLeche Require Import Primitive SetTheory CoreBridge Syntax Denotes Seman
   StoredLfpDatum SourceNodeAdmissible SourceModelExtension SourceFieldCallCore SourceCallLeafReading
   SourceRecursorWitness SourceReturnedClassCoverage SourceTargetClasses SourceReturnedConstructorExecution
   GeneratedCallData GeneratedCallExecution SourceGeneratedRetainedVisitReading
-  RestoredTelescopeSyntax RestoredRecursivePath CallLeafReadback CallErasedReading.
+  RestoredTelescopeSyntax RestoredRecursivePath CallLeafReadback CallErasedReading SourceRetainedCallCandidate.
 Import ListNotations.
 Unset Implicit Arguments.
 Module SourceExecutedCallVisit.
@@ -73,7 +73,13 @@ Theorem checked:forall owner G prog sigma,
       (FlatTelescopeAccessibility.readFields(length(genPrefix g)+length fvs)(map fvarTypeD vs))args /\
     point=tup c'(SourceCallLeafReading.ruleValues C M H envC model phi base xs(length(genPrefix g))fvs fs args indices) /\
     value=SpineModel.apps(nth i fs(P.pt C M))args /\
-    SourceFieldCallCore.Result C M H envC model ctx phi base xs prog i(length(genPrefix g))fvs fs sigma leaf(map fvarTypeD vs).
+    SourceFieldCallCore.Result C M H envC model ctx phi base xs prog i(length(genPrefix g))fvs fs sigma leaf(map fvarTypeD vs) /\
+    forall owner' G' sigma' fs',
+    SourceNodeAdmissible.Val C M H(em_cval model)envC ctx own blocks ns phi base xs root owner' G' prog sigma'->
+    SourceFramedReading.At(passEnv q)oldmodel phi sigma'(hiAt ctx(length prog))crest->
+    HoleMonotonicity.SpineFit(em_cval model)envC phi sigma'
+      (FlatTelescopeAccessibility.readFields(hiAt ctx(length prog))nds)fs'->
+    SourceFieldCallCore.Result C M H envC model ctx phi base xs prog i(length(genPrefix g))fvs fs' sigma' leaf(map fvarTypeD vs).
 Proof.
   intros owner G prog sigma admitted nested block out g prefix gens facts c j decl nf us ds crest kinds nds cur visits
     bound selected walk recorded names typed fs fit prefixSize np c' point value called.
@@ -118,11 +124,24 @@ Proof.
   assert(canonicalPoint:point=tup c'(SourceCallLeafReading.ruleValues C M H envC model phi base xs(length(genPrefix g))fvs fs args indices)).
   { rewrite <-(CallErasedReading.indices C M H envC model phi base xs _ fvs fs args _ _ indexEq).
     unfold SourceCallLeafReading.ruleValues;rewrite fvarCount,actualArgumentCount;exact pointEq. }
+  assert(uniform:forall owner' G' sigma' fs',
+    SourceNodeAdmissible.Val C M H(em_cval model)envC ctx own blocks ns phi base xs root owner' G' prog sigma'->
+    SourceFramedReading.At(passEnv q)oldmodel phi sigma'(hiAt ctx(length prog))crest->
+    HoleMonotonicity.SpineFit(em_cval model)envC phi sigma'
+      (FlatTelescopeAccessibility.readFields(hiAt ctx(length prog))nds)fs'->
+    SourceFieldCallCore.Result C M H envC model ctx phi base xs prog i(length(genPrefix g))fvs fs' sigma' leaf(map fvarTypeD vs)).
+  { intros owner' G' sigma' fs' accepted typed' fit';rewrite vars.
+    exact(SourceRetainedCallCandidate.checked C M H(passEnv q)oldmodel envC model ops ctx own blocks ns
+      phi base xs root growth normal frames parameters prog nf crest kinds nds cur visits walk
+      i(nth i nds defaultExpr)ds' leaf ltac:(apply nth_error_nth';rewrite fieldCount,<-ctorCount;exact indexBound)
+      path leafFrame(ctorDeclared(GeneratedCallData.constructor g(passReading q)c j))
+      (length(genPrefix g))fvs tail ltac:(rewrite <-ctorCount;exact opened)prefixSize np
+      owner' G' sigma' fs' accepted typed' fit'). }
   exists fvs,i,target,field,ds',leaf,vs,indices,sub,n,us',pre,args.
   split;[rewrite fvarCount;exact ctorCount|split;[rewrite <-ctorCount;exact indexBound|split;[exact calleeBound|]]].
   split;[exact calleeRow|split;[exact calleeMajor|split;[rewrite <-teleCount;exact readParts|]]].
   exact(conj path(conj leafVisits(conj leafFrame(conj occurs(conj origin(conj named(conj indexShape
-    (conj vars(conj canonicalFit(conj canonicalPoint(conj valueEq reading))))))))))).
+    (conj vars(conj canonicalFit(conj canonicalPoint(conj valueEq(conj reading uniform)))))))))))).
 Qed.
 End Visit.
 End SourceExecutedCallVisit.
