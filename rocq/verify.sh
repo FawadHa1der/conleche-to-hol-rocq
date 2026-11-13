@@ -2107,6 +2107,27 @@ coqc -R . ConLeche SourceConstructedMotiveRange.v
 coqc -R . ConLeche SourceConstructedClassBound.v
 coqc -R . ConLeche SourceConstructedRecursorTyping.v
 coqc -R . ConLeche SourceConstructedNamedRecursor.v
+coqc -R . ConLeche SourceConstructedRecursorModel.v
+coqc -R . ConLeche SourceConstructedRecursorReading.v
+coqc -R . ConLeche GeneratedCallRuntime.v
+coqc -R . ConLeche GeneratedClassRuntime.v
+coqc -R . ConLeche SourceMatchedParameterClassIndex.v
+coqc -R . ConLeche SourceConstructedOutsideIndexFit.v
+coqc -R . ConLeche SourceConstructedClassIndexFit.v
+coqc -R . ConLeche SourceTrueValuation.v
+coqc -R . ConLeche SourceConstructedTrueGroupContext.v
+coqc -R . ConLeche SourceConstructedTrueValuation.v
+coqc -R . ConLeche SourceTrueContainerLanding.v
+coqc -R . ConLeche SourceTrueCallLanding.v
+coqc -R . ConLeche SourceConstructedTrueLanding.v
+coqc -R . ConLeche SourceConstructedTrueCallerClass.v
+coqc -R . ConLeche SourceConstructedCallTyping.v
+coqc -R . ConLeche SourceConstructedCallTargetsTyped.v
+coqc -R . ConLeche SourceConstructedHypothesisTyping.v
+coqc -R . ConLeche SourceConstructedCallRowTyping.v
+coqc -R . ConLeche SourceConstructedCallRowTargets.v
+coqc -R . ConLeche SourceConstructedHypothesisRuntime.v
+coqc -R . ConLeche SourceConstructedHypothesisDomain.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -4160,6 +4181,27 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceConstructedMotiveRange \
   ConLeche.SourceConstructedClassBound \
   ConLeche.SourceConstructedRecursorTyping \
-  ConLeche.SourceConstructedNamedRecursor
+  ConLeche.SourceConstructedNamedRecursor \
+  ConLeche.SourceConstructedRecursorModel \
+  ConLeche.SourceConstructedRecursorReading \
+  ConLeche.GeneratedCallRuntime \
+  ConLeche.GeneratedClassRuntime \
+  ConLeche.SourceMatchedParameterClassIndex \
+  ConLeche.SourceConstructedOutsideIndexFit \
+  ConLeche.SourceConstructedClassIndexFit \
+  ConLeche.SourceTrueValuation \
+  ConLeche.SourceConstructedTrueGroupContext \
+  ConLeche.SourceConstructedTrueValuation \
+  ConLeche.SourceTrueContainerLanding \
+  ConLeche.SourceTrueCallLanding \
+  ConLeche.SourceConstructedTrueLanding \
+  ConLeche.SourceConstructedTrueCallerClass \
+  ConLeche.SourceConstructedCallTyping \
+  ConLeche.SourceConstructedCallTargetsTyped \
+  ConLeche.SourceConstructedHypothesisTyping \
+  ConLeche.SourceConstructedCallRowTyping \
+  ConLeche.SourceConstructedCallRowTargets \
+  ConLeche.SourceConstructedHypothesisRuntime \
+  ConLeche.SourceConstructedHypothesisDomain
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

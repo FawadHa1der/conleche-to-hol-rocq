@@ -17777,3 +17777,206 @@ EXIT 0 seconds=1.43 peakKiB=738972
 BUILD SourceTrueCallLanding
 Closed under the global context
 EXIT 0 seconds=1.60 peakKiB=786036
+BUILD SourceConstructedTrueLanding
+Closed under the global context
+EXIT 0 seconds=5.02 peakKiB=2297840
+BUILD SourceConstructedTrueCallerClass
+Closed under the global context
+EXIT 0 seconds=5.33 peakKiB=2339112
+BUILD SourceConstructedCallTyping
+File "./SourceConstructedCallTyping.v", line 107, characters 80-88:
+Error:
+In environment
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+env : Env
+old : EnvModel env
+prior : SourceSignedFoundation.State C M H env old
+mode : CheckMode
+fuel, sourceNp : nat
+decl : list ConstantInfo
+raw : InductiveBlocks.BlockShape
+q : BlockPass
+out : Env
+result :
+  NestedConstructorConstruction.Result C M H env old mode fuel decl raw q out
+shape : InductiveBlocks.blockShape sourceNp decl = Some raw
+verified : verifiedChecks mode = true
+TupleExt : forall f g : nat -> V, (forall n : nat, f n = g n) -> f = g
+OccChoice : P.Meta (V -> HoleAccessibility.Occ)
+TreeMeta : P.Meta (Accessibility.BT V)
+nested : bool
+block : list ConstantInfo
+recs : list (ConstantVal * (TargetMajor * list Expr))
+g : ClassGen
+pre : list Expr
+gens : list ConstantVal
+facts :
+  SourceRecursorWitness.Facts (CoreKnot.opsAt mode fuel) envC 
+    (passShape q) nested (passParams q) (passTable q) 
+    (passReading q) (passClasses q) (passFormers q) block recs g pre gens
+phi : Name -> nat
+base : nat -> V
+xs : list V
+trees : list PosTree
+prefixFit :
+  HoleMonotonicity.SpineFit (em_cval middle) envC phi base
+    (FlatTelescopeAccessibility.readFields 0 pre) xs
+execution :
+  SourcePassVisitForest.Execution (CoreKnot.opsAt mode fuel) q ctx holes
+    trees
+recorded :
+  NestedPosRecords.NestedPosRecords.TreeRec (CoreKnot.opsAt mode fuel)
+    (passEnv q) ctx (passTable q) trees
+c, b : nat
+cb : c < length recs
+related : Related c b
+t : V
+j : nat
+fs : list V
+index :
+  P.mem C t
+    (NestedClause.indices (NestedRecursion.clause C M baseKit b)
+       (component c b))
+m :=
+  SourceNodeAdmissible.component envC own allBlocks ns b
+    (majorInd (SourceTargetClasses.major recs c))
+  : nat
+fitted :
+  StoredLfpDatum.Fits C M H (datum b) (psi b) (frame b)
+    (StoredLfpDatum.carrier C M H (datum b) (psi b) (frame b)) t m j fs
+c' : nat
+t', y : V
+called :
+  GeneratedCallData.Calls C M H (em_cval middle) envC phi point base
+    (GeneratedCallData.data g (passReading q)) xs c j fs
+    (UnionRecursion.tagged C M c' t' y)
+bound : b < S (length ns)
+member :
+  SourceNodeAdmissible.component envC own allBlocks ns b
+    (majorInd (SourceTargetClasses.major recs c)) <
+  StoredLfpDatum.width (datum b)
+coordinate : component c b = m
+classMember :
+  SourceCanonicalClasses.member own allBlocks envC (passShape q) recs c =
+  SourceNodeAdmissible.component envC own allBlocks ns b
+    (majorInd (SourceTargetClasses.major recs c))
+prog : list NestHole
+cv : ConstantVal
+nf : nat
+us : list Level
+ds : list Expr
+crest : Expr
+kinds : list NestFieldKind
+fields : list Expr
+res : Expr
+visits : list PosTree
+selected :
+  nth_error (majorCtors (SourceTargetClasses.major recs c)) j = Some (cv, nf)
+inClass :
+  In (nestCtorNf ctx prog (hiAt ctx (length prog)) us ds cv fields res)
+    (majorNfs (SourceTargetClasses.major recs c))
+walk :
+  PosD (CoreKnot.opsAt mode fuel) (passEnv q) ctx
+    (tele prog (hiAt ctx (length prog)) nf 0 crest kinds fields res) visits
+direct :
+  forall t : PosTree,
+  In t visits ->
+  b = 0 \/ In t (SourcePosTree.children (SourceNodeOwners.entry ns b))
+inForest : forall t : PosTree, In t visits -> In t ns
+empty : b = 0 -> prog = []
+closed : SourceNodeReadback.ClosedStack prog
+progressive : SourceCallImages.SourceCallImages.Progressive ctx prog
+sigma :=
+  SourceNodeValuation.trueVal C M H (em_cval middle) envC phi ctx base xs
+    prog
+  : nat -> V
+fieldFit :
+  HoleMonotonicity.SpineFit (em_cval middle) envC phi sigma
+    (FlatTelescopeAccessibility.readFields (hiAt ctx (length prog)) fields)
+    fs
+crestAt :
+  SourceFramedReading.SourceFramedReading.At (passEnv q) first phi sigma
+    (hiAt ctx (length prog)) crest
+valuation :
+  SourceNodeAdmissible.Val C M H (em_cval middle) envC next own allBlocks ns
+    phi base xs root (SourceDirectCallee.walkOwner ns par b)
+    (fun (_ _ : nat) (_ _ : V) => True) prog sigma
+owner := SourceDirectCallee.walkOwner ns par b : nat -> nat
+The term "sourceNp" has type "nat" while it is expected to have type
+ "list ConstantInfo".
+
+EXIT 1 seconds=3.83 peakKiB=2123088
+BUILD SourceConstructedCallTyping
+Closed under the global context
+EXIT 0 seconds=5.60 peakKiB=2372144
+BUILD SourceConstructedCallTargetsTyped
+File "./SourceConstructedCallTargetsTyped.v", line 88, characters 4-26:
+Error: Found no subterm matching
+"NestedClause.indices
+   (NestedRecursion.clause C M
+      (SourceConstructedNodeKit.kit C M H env old prior mode fuel sourceNp
+         decl raw q out result shape verified TupleExt OccChoice TreeMeta
+         nested (passTable q) (passReading q) (passClasses q) 
+         (passFormers q) block recs g pre gens
+         (SourceConstructedClassKitData.SourceConstructedClassKitData.contextual
+            C M H env old mode fuel decl raw q out result nested block recs g
+            pre gens facts)
+         phi base xs trees prefixFit execution)
+      b)
+   (SourceCallCandidateLanding.component C M H envC middle own
+      currentPresentations (SourcePosTree.forest trees) 
+      (passShape q) recs c b)"
+in the current goal.
+
+EXIT 1 seconds=3.60 peakKiB=2122944
+BUILD SourceConstructedCallTargetsTyped
+Closed under the global context
+EXIT 0 seconds=5.38 peakKiB=2365644
+BUILD SourceConstructedHypothesisTyping
+File "./SourceConstructedHypothesisTyping.v", line 88, characters 26-78:
+Error: No such bound variable n
+(no bound variables at all in the expression).
+
+EXIT 1 seconds=3.75 peakKiB=2131924
+BUILD SourceConstructedHypothesisTyping
+Closed under the global context
+EXIT 0 seconds=5.76 peakKiB=2373020
+BUILD SourceConstructedCallRowTyping
+File "./SourceConstructedCallRowTyping.v", line 27, characters 68-98:
+Error: Unable to locate library
+SourceConstructedClassIndexFit with prefix ConLeche (while searching for a .vos file).
+
+EXIT 1 seconds=3.32 peakKiB=2120192
+BUILD SourceConstructedCallRowTyping
+Closed under the global context
+EXIT 0 seconds=5.42 peakKiB=2373044
+BUILD SourceConstructedCallRowTargets
+Closed under the global context
+EXIT 0 seconds=5.30 peakKiB=2368116
+BUILD SourceConstructedHypothesisDomain
+Closed under the global context
+EXIT 0 seconds=5.56 peakKiB=2374448
+BUILD GeneratedMinorInputScopes
+Closed under the global context
+EXIT 0 seconds=1.26 peakKiB=677424
+BUILD GeneratedMinorNameSelection
+File "./GeneratedMinorNameSelection.v", line 28, characters 26-27:
+Error: The variable y was not found in the current environment.
+
+EXIT 1 seconds=1.04 peakKiB=641844
+BUILD GeneratedMinorNameSelection
+Closed under the global context
+EXIT 0 seconds=1.26 peakKiB=692132
+BUILD ContainerCtorLookup
+File "./ContainerCtorLookup.v", line 36, characters 12-28:
+Error: Found no subterm matching "ci_name (CICtor cv cp nf)"
+in the current goal.
+
+EXIT 1 seconds=0.22 peakKiB=167972
+BUILD ContainerCtorLookup
+Closed under the global context
+EXIT 0 seconds=0.27 peakKiB=174116
