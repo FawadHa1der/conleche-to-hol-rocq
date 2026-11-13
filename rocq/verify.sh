@@ -2168,6 +2168,24 @@ coqc -R . ConLeche SourceConstructedMinorApplication.v
 coqc -R . ConLeche CanonicalResultArguments.v
 coqc -R . ConLeche CanonicalConstructorResults.v
 coqc -R . ConLeche StoredConstructorRawResults.v
+coqc -R . ConLeche SourceConstructedCallFit.v
+coqc -R . ConLeche SourceConstructedRuleEquation.v
+coqc -R . ConLeche NestedEtaFabrication.v
+coqc -R . ConLeche NestedRecursorTableModel.v
+coqc -R . ConLeche NestedEtaPreparation.v
+coqc -R . ConLeche NestedOwnMajorPreparation.v
+coqc -R . ConLeche StoredGeneratedConstructorResults.v
+coqc -R . ConLeche ContainerConstructorResult.v
+coqc -R . ConLeche StoredUniverseResults.v
+coqc -R . ConLeche SourceConstructedRawResultIndices.v
+coqc -R . ConLeche StoredDeclaredRestriction.v
+coqc -R . ConLeche StoredConstructorRestriction.v
+coqc -R . ConLeche StoredConstructorApplication.v
+coqc -R . ConLeche StoredFittedProjection.v
+coqc -R . ConLeche SourceConstructedConstructorApplication.v
+coqc -R . ConLeche SourceConstructedMinorBound.v
+coqc -R . ConLeche SourceConstructedClassStep.v
+coqc -R . ConLeche SourceConstructedOrdinaryModel.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -4282,6 +4300,24 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceConstructedMinorApplication \
   ConLeche.CanonicalResultArguments \
   ConLeche.CanonicalConstructorResults \
-  ConLeche.StoredConstructorRawResults
+  ConLeche.StoredConstructorRawResults \
+  ConLeche.SourceConstructedCallFit \
+  ConLeche.SourceConstructedRuleEquation \
+  ConLeche.NestedEtaFabrication \
+  ConLeche.NestedRecursorTableModel \
+  ConLeche.NestedEtaPreparation \
+  ConLeche.NestedOwnMajorPreparation \
+  ConLeche.StoredGeneratedConstructorResults \
+  ConLeche.ContainerConstructorResult \
+  ConLeche.StoredUniverseResults \
+  ConLeche.SourceConstructedRawResultIndices \
+  ConLeche.StoredDeclaredRestriction \
+  ConLeche.StoredConstructorRestriction \
+  ConLeche.StoredConstructorApplication \
+  ConLeche.StoredFittedProjection \
+  ConLeche.SourceConstructedConstructorApplication \
+  ConLeche.SourceConstructedMinorBound \
+  ConLeche.SourceConstructedClassStep \
+  ConLeche.SourceConstructedOrdinaryModel
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

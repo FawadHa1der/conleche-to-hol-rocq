@@ -18929,3 +18929,540 @@ EXIT 0 seconds=0.26 peakKiB=172840
 BUILD StoredUniverseResults
 Closed under the global context
 EXIT 0 seconds=0.48 peakKiB=208092
+BUILD StoredDeclaredRestriction
+File "./StoredDeclaredRestriction.v", line 48, characters 49-50:
+Error: x is already used.
+
+EXIT 1 seconds=0.26 peakKiB=173412
+BUILD SourceConstructedRawResultIndices
+Closed under the global context
+EXIT 0 seconds=5.69 peakKiB=2333132
+BUILD StoredDeclaredRestriction
+Closed under the global context
+EXIT 0 seconds=0.47 peakKiB=199024
+BUILD StoredConstructorRestriction
+File "./StoredConstructorRestriction.v", line 57, characters 140-146:
+Error:
+In environment
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+env : Env
+cval : Name -> (Name -> nat) -> V
+datum : StoredLfpDatum.Data V
+clause : StoredLfpDatum.Clause C M H datum cval
+signature : StoredFormerSignature.Holds C M H datum cval
+syntax : StoredFormerSyntax.Holds env cval datum
+c, j : nat
+cv : ConstantVal
+np, nf : nat
+entry : StoredConstructorReading.Entry C M H datum env c j cv np nf
+member : c < StoredLfpDatum.members datum
+psi : Name -> nat
+base : nat -> V
+ps : list V
+size : length ps = np
+satisfied :
+  StoredLfpDatum.ParameterSat C M H datum psi
+    (HoleMonotonicity.consList ps base)
+former : ConstantVal
+caps : IndCaps
+found :
+  Env_find env (StoredLfpDatum.member datum c) = Some (CIInd former caps)
+common : cv_lparams former = cv_lparams cv
+nu := Level_substFn psi (cv_lparams cv) (map LParam (cv_lparams cv))
+  : Name -> nat
+own :
+  Sat (StoredLfpDatum.frozenValues datum) (StoredLfpDatum.frozenEnv datum)
+    psi (rev (StoredLfpDatum.ownParams datum c psi))
+    (HoleMonotonicity.consList ps base)
+fitted :
+  FittedSpine.HM.SpineFit (StoredLfpDatum.frozenValues datum)
+    (StoredLfpDatum.frozenEnv datum) psi base
+    (StoredLfpDatum.ownParams datum c psi) ps
+The term "fitted" has type
+ "FittedSpine.HM.SpineFit (StoredLfpDatum.frozenValues datum)
+    (StoredLfpDatum.frozenEnv datum) psi base
+    (StoredLfpDatum.ownParams datum c psi) ps"
+while it is expected to have type
+ "HoleMonotonicity.SpineFit (StoredLfpDatum.frozenValues datum)
+    (StoredLfpDatum.frozenEnv datum) psi base
+    (map (fun e : Expr => e)
+       (map (fun e : Expr => e) (StoredLfpDatum.ownParams datum c psi)))
+    ps".
+
+EXIT 1 seconds=0.41 peakKiB=245192
+BUILD StoredConstructorRestriction
+File "./StoredConstructorRestriction.v", line 57, characters 67-70:
+Error:
+In environment
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+env : Env
+cval : Name -> (Name -> nat) -> V
+datum : StoredLfpDatum.Data V
+clause : StoredLfpDatum.Clause C M H datum cval
+signature : StoredFormerSignature.Holds C M H datum cval
+syntax : StoredFormerSyntax.Holds env cval datum
+c, j : nat
+cv : ConstantVal
+np, nf : nat
+entry : StoredConstructorReading.Entry C M H datum env c j cv np nf
+member : c < StoredLfpDatum.members datum
+psi : Name -> nat
+base : nat -> V
+ps : list V
+size : length ps = np
+satisfied :
+  StoredLfpDatum.ParameterSat C M H datum psi
+    (HoleMonotonicity.consList ps base)
+former : ConstantVal
+caps : IndCaps
+found :
+  Env_find env (StoredLfpDatum.member datum c) = Some (CIInd former caps)
+common : cv_lparams former = cv_lparams cv
+nu := Level_substFn psi (cv_lparams cv) (map LParam (cv_lparams cv))
+  : Name -> nat
+own :
+  Sat (StoredLfpDatum.frozenValues datum) (StoredLfpDatum.frozenEnv datum)
+    psi (rev (StoredLfpDatum.ownParams datum c psi))
+    (HoleMonotonicity.consList ps base)
+fitted :
+  FittedSpine.HM.SpineFit (StoredLfpDatum.frozenValues datum)
+    (StoredLfpDatum.frozenEnv datum) psi base
+    (StoredLfpDatum.ownParams datum c psi) ps
+e : Expr
+inside : In e (StoredLfpDatum.ownParams datum c psi)
+rho : nat -> V
+The term "env" has type "Env" while it is expected to have type "P.Ops ?V".
+
+EXIT 1 seconds=0.36 peakKiB=251820
+BUILD StoredConstructorRestriction
+File "./StoredConstructorRestriction.v", line 83, characters 2-26:
+Error: Found no subterm matching "StoredFormerSyntax.D.level datum nu"
+in the current goal.
+
+EXIT 1 seconds=0.39 peakKiB=255076
+BUILD StoredConstructorRestriction
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=0.74 peakKiB=300160
+BUILD StoredConstructorApplication
+File "./StoredConstructorApplication.v", line 69, characters 82-86:
+Error:
+In environment
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+env : Env
+cval : Name -> (Name -> nat) -> V
+datum : StoredLfpDatum.Data V
+congruent :
+  forall (n : Name) (phi psi : Name -> nat),
+  (forall k : Name, phi k = psi k) -> cval n phi = cval n psi
+clause : StoredLfpDatum.Clause C M H datum cval
+signature : StoredFormerSignature.Holds C M H datum cval
+syntax : StoredFormerSyntax.Holds env cval datum
+levels : StoredFormerLevels.Holds env cval datum
+names : length (StoredLfpDatum.names datum) = StoredLfpDatum.members datum
+c, j : nat
+cv : ConstantVal
+np, nf : nat
+entry : StoredConstructorReading.Entry C M H datum env c j cv np nf
+member : c < StoredLfpDatum.members datum
+selected : j < StoredLfpDatum.constructorCount datum c
+psi : Name -> nat
+base : nat -> V
+ps, fs : list V
+count : length ps = np
+satisfied :
+  StoredLfpDatum.ParameterSat C M H datum psi
+    (HoleMonotonicity.consList ps base)
+payload :
+  HoleMonotonicity.SpineFit (StoredLfpDatum.frozenValues datum)
+    (StoredLfpDatum.frozenEnv datum) psi
+    (StoredLfpDatum.frame C M H datum psi (HoleMonotonicity.consList ps base)
+       (StoredLfpDatum.carrier C M H datum psi
+          (HoleMonotonicity.consList ps base)))
+    (StoredLfpDatum.fields datum psi c j) fs
+rho : nat -> V
+nu := Level_substFn psi (cv_lparams cv) (map LParam (cv_lparams cv))
+  : Name -> nat
+restricted :
+  StoredLfpDatum.ParameterSat C M H datum nu
+    (HoleMonotonicity.consList ps base)
+params : list Expr
+body : Expr
+raw : list Expr
+leaf : Expr
+paramStrip : InductiveBlocks.stripPis np (cv_type cv) = Some (params, body)
+fieldStrip : InductiveBlocks.stripPis nf body = Some (raw, leaf)
+fields :
+  forall xs : list V,
+  HoleMonotonicity.SpineFit cval env psi (HoleMonotonicity.consList ps base)
+    raw xs <->
+  HoleMonotonicity.SpineFit (StoredLfpDatum.frozenValues datum)
+    (StoredLfpDatum.frozenEnv datum) psi
+    (StoredLfpDatum.frame C M H datum psi (HoleMonotonicity.consList ps base)
+       (StoredLfpDatum.carrier C M H datum psi
+          (HoleMonotonicity.consList ps base)))
+    (StoredLfpDatum.fields datum psi c j) xs
+fieldStrip' : Some (raw, leaf) = Some (raw, leaf)
+paramStrip' : Some (params, body) = Some (params, body)
+fields' :
+  forall xs : list V,
+  HoleMonotonicity.SpineFit cval env nu (HoleMonotonicity.consList ps base)
+    raw xs <->
+  HoleMonotonicity.SpineFit (StoredLfpDatum.frozenValues datum)
+    (StoredLfpDatum.frozenEnv datum) nu
+    (StoredLfpDatum.frame C M H datum nu (HoleMonotonicity.consList ps base)
+       (StoredLfpDatum.carrier C M H datum nu
+          (HoleMonotonicity.consList ps base)))
+    (StoredLfpDatum.fields datum nu c j) xs
+bodyDeclared : allLevelParamsDefined (cv_lparams cv) body = true
+rawDeclared :
+  Forall (fun e : Expr => allLevelParamsDefined (cv_lparams cv) e = true) raw
+rawFit :
+  HoleMonotonicity.SpineFit cval env nu (HoleMonotonicity.consList ps base)
+    raw fs
+frozenFit :
+  HoleMonotonicity.SpineFit (StoredLfpDatum.frozenValues datum)
+    (StoredLfpDatum.frozenEnv datum) nu
+    (StoredLfpDatum.frame C M H datum nu (HoleMonotonicity.consList ps base)
+       (StoredLfpDatum.carrier C M H datum nu
+          (HoleMonotonicity.consList ps base)))
+    (StoredLfpDatum.fields datum nu c j) fs
+bounded : c < StoredLfpDatum.width datum
+resultValues :=
+  map
+    (interp (StoredLfpDatum.frozenValues datum)
+       (StoredLfpDatum.frozenEnv datum) nu
+       (HoleMonotonicity.consList fs
+          (StoredLfpDatum.frame C M H datum nu
+             (HoleMonotonicity.consList ps base)
+             (StoredLfpDatum.carrier C M H datum nu
+                (HoleMonotonicity.consList ps base)))))
+    (StoredLfpDatum.resultIndices datum nu c j)
+  : list V
+resultFit :
+  HoleMonotonicity.SpineFit (StoredLfpDatum.frozenValues datum)
+    (StoredLfpDatum.frozenEnv datum) nu (HoleMonotonicity.consList ps base)
+    (StoredLfpDatum.indexFields datum c nu)
+    (map
+       (interp (StoredLfpDatum.frozenValues datum)
+          (StoredLfpDatum.frozenEnv datum) nu
+          (HoleMonotonicity.consList fs
+             (StoredLfpDatum.frame C M H datum nu
+                (HoleMonotonicity.consList ps base)
+                (StoredLfpDatum.carrier C M H datum nu
+                   (HoleMonotonicity.consList ps base)))))
+       (StoredLfpDatum.resultIndices datum nu c j))
+index :=
+  TupleTowers.tupW C M (StoredLfpDatum.indexLevel datum c nu) resultValues
+  : V
+indexMember :
+  P.mem C index
+    (StoredLfpDatum.indices C M H datum nu
+       (HoleMonotonicity.consList ps base) c)
+fitted :
+  StoredLfpDatum.Fits C M H datum nu (HoleMonotonicity.consList ps base)
+    (StoredLfpDatum.carrier C M H datum nu
+       (HoleMonotonicity.consList ps base))
+    index c j fs
+The term "cval" has type "Name -> (Name -> nat) -> V"
+while it is expected to have type "StoredLfpDatum.Data V".
+
+EXIT 1 seconds=1.10 peakKiB=678272
+BUILD StoredConstructorApplication
+File "./StoredConstructorApplication.v", line 73, characters 116-117:
+Error: Cannot infer this placeholder of type "V" in
+environment:
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+env : Env
+cval : Name -> (Name -> nat) -> V
+datum : StoredLfpDatum.Data V
+congruent :
+  forall (n : Name) (phi psi : Name -> nat),
+  (forall k : Name, phi k = psi k) -> cval n phi = cval n psi
+clause : StoredLfpDatum.Clause C M H datum cval
+signature : StoredFormerSignature.Holds C M H datum cval
+syntax : StoredFormerSyntax.Holds env cval datum
+levels : StoredFormerLevels.Holds env cval datum
+names : length (StoredLfpDatum.names datum) = StoredLfpDatum.members datum
+c, j : nat
+cv : ConstantVal
+np, nf : nat
+entry : StoredConstructorReading.Entry C M H datum env c j cv np nf
+member : c < StoredLfpDatum.members datum
+selected : j < StoredLfpDatum.constructorCount datum c
+psi : Name -> nat
+base : nat -> V
+ps, fs : list V
+count : length ps = np
+satisfied :
+  StoredLfpDatum.ParameterSat C M H datum psi
+    (HoleMonotonicity.consList ps base)
+payload :
+  HoleMonotonicity.SpineFit (StoredLfpDatum.frozenValues datum)
+    (StoredLfpDatum.frozenEnv datum) psi
+    (StoredLfpDatum.frame C M H datum psi (HoleMonotonicity.consList ps base)
+       (StoredLfpDatum.carrier C M H datum psi
+          (HoleMonotonicity.consList ps base)))
+    (StoredLfpDatum.fields datum psi c j) fs
+rho : nat -> V
+nu := Level_substFn psi (cv_lparams cv) (map LParam (cv_lparams cv))
+  : Name -> nat
+restricted :
+  StoredLfpDatum.ParameterSat C M H datum nu
+    (HoleMonotonicity.consList ps base)
+params : list Expr
+body : Expr
+raw : list Expr
+leaf : Expr
+paramStrip : InductiveBlocks.stripPis np (cv_type cv) = Some (params, body)
+fieldStrip : InductiveBlocks.stripPis nf body = Some (raw, leaf)
+fields :
+  forall xs : list V,
+  HoleMonotonicity.SpineFit cval env psi (HoleMonotonicity.consList ps base)
+    raw xs <->
+  HoleMonotonicity.SpineFit (StoredLfpDatum.frozenValues datum)
+    (StoredLfpDatum.frozenEnv datum) psi
+    (StoredLfpDatum.frame C M H datum psi (HoleMonotonicity.consList ps base)
+       (StoredLfpDatum.carrier C M H datum psi
+          (HoleMonotonicity.consList ps base)))
+    (StoredLfpDatum.fields datum psi c j) xs
+fieldStrip' : Some (raw, leaf) = Some (raw, leaf)
+paramStrip' : Some (params, body) = Some (params, body)
+fields' :
+  forall xs : list V,
+  HoleMonotonicity.SpineFit cval env nu (HoleMonotonicity.consList ps base)
+    raw xs <->
+  HoleMonotonicity.SpineFit (StoredLfpDatum.frozenValues datum)
+    (StoredLfpDatum.frozenEnv datum) nu
+    (StoredLfpDatum.frame C M H datum nu (HoleMonotonicity.consList ps base)
+       (StoredLfpDatum.carrier C M H datum nu
+          (HoleMonotonicity.consList ps base)))
+    (StoredLfpDatum.fields datum nu c j) xs
+bodyDeclared : allLevelParamsDefined (cv_lparams cv) body = true
+rawDeclared :
+  Forall (fun e : Expr => allLevelParamsDefined (cv_lparams cv) e = true) raw
+rawFit :
+  HoleMonotonicity.SpineFit cval env nu (HoleMonotonicity.consList ps base)
+    raw fs
+frozenFit :
+  HoleMonotonicity.SpineFit (StoredLfpDatum.frozenValues datum)
+    (StoredLfpDatum.frozenEnv datum) nu
+    (StoredLfpDatum.frame C M H datum nu (HoleMonotonicity.consList ps base)
+       (StoredLfpDatum.carrier C M H datum nu
+          (HoleMonotonicity.consList ps base)))
+    (StoredLfpDatum.fields datum nu c j) fs
+bounded : c < StoredLfpDatum.width datum
+resultValues :=
+  map
+    (interp (StoredLfpDatum.frozenValues datum)
+       (StoredLfpDatum.frozenEnv datum) nu
+       (HoleMonotonicity.consList fs
+          (StoredLfpDatum.frame C M H datum nu
+             (HoleMonotonicity.consList ps base)
+             (StoredLfpDatum.carrier C M H datum nu
+                (HoleMonotonicity.consList ps base)))))
+    (StoredLfpDatum.resultIndices datum nu c j)
+  : list V
+resultFit :
+  HoleMonotonicity.SpineFit (StoredLfpDatum.frozenValues datum)
+    (StoredLfpDatum.frozenEnv datum) nu (HoleMonotonicity.consList ps base)
+    (StoredLfpDatum.indexFields datum c nu)
+    (map
+       (interp (StoredLfpDatum.frozenValues datum)
+          (StoredLfpDatum.frozenEnv datum) nu
+          (HoleMonotonicity.consList fs
+             (StoredLfpDatum.frame C M H datum nu
+                (HoleMonotonicity.consList ps base)
+                (StoredLfpDatum.carrier C M H datum nu
+                   (HoleMonotonicity.consList ps base)))))
+       (StoredLfpDatum.resultIndices datum nu c j))
+index :=
+  TupleTowers.tupW C M (StoredLfpDatum.indexLevel datum c nu) resultValues
+  : V
+indexMember :
+  P.mem C index
+    (StoredLfpDatum.indices C M H datum nu
+       (HoleMonotonicity.consList ps base) c)
+fitted :
+  StoredLfpDatum.Fits C M H datum nu (HoleMonotonicity.consList ps base)
+    (StoredLfpDatum.carrier C M H datum nu
+       (HoleMonotonicity.consList ps base))
+    index c j fs
+parameterFit :
+  HoleMonotonicity.SpineFit (StoredLfpDatum.frozenValues datum)
+    (StoredLfpDatum.frozenEnv datum) nu base (StoredLfpDatum.params datum nu)
+    ps
+value :
+  SpineModel.apps (cval (StoredLfpDatum.constructorName datum c j) nu)
+    (ps ++ fs) =
+  StoredLfpDatum.injection datum nu c j fs
+lookup :
+  Env_find env (StoredLfpDatum.constructorName datum c j) =
+  Some (CICtor cv np nf)
+named : cv_name cv = StoredLfpDatum.constructorName datum c j
+
+EXIT 1 seconds=1.05 peakKiB=676644
+BUILD StoredConstructorApplication
+File "./StoredConstructorApplication.v", line 74, characters 2-15:
+Error: Found no subterm matching
+"SpineModel.apps (cval (StoredLfpDatum.constructorName datum c j) nu)
+   (ps ++ fs)"
+in the current goal.
+
+EXIT 1 seconds=1.13 peakKiB=679536
+BUILD StoredConstructorApplication
+File "./StoredConstructorApplication.v", line 74, characters 21-34:
+Error: Found no subterm matching
+"SpineModel.apps (cval (StoredLfpDatum.constructorName datum c j) nu)
+   (ps ++ fs)"
+in the current goal.
+
+EXIT 1 seconds=1.05 peakKiB=677432
+BUILD StoredConstructorApplication
+File "./StoredConstructorApplication.v", line 79, characters 105-117:
+Error: No primitive equality found.
+
+EXIT 1 seconds=1.03 peakKiB=671140
+BUILD StoredConstructorApplication
+Closed under the global context
+EXIT 0 seconds=1.32 peakKiB=723428
+BUILD StoredFittedProjection
+Closed under the global context
+EXIT 0 seconds=0.41 peakKiB=209756
+BUILD SourceConstructedConstructorApplication
+File "./SourceConstructedConstructorApplication.v", line 157, characters 24-40:
+Error: Found no subterm matching
+"interp (em_cval middle) envC phi (HoleMonotonicity.consList xs base)
+   (EConst (cv_name cv) (majorLevels (SourceTargetClasses.major recs c)))"
+in the current goal.
+
+EXIT 1 seconds=3.43 peakKiB=2134136
+BUILD SourceConstructedConstructorApplication
+Closed under the global context
+EXIT 0 seconds=4.74 peakKiB=2333996
+BUILD SourceConstructedMinorBound
+File "./SourceConstructedMinorBound.v", line 78, characters 8-29:
+Error: The reference UnionRecursion.tagged was not found in the current
+environment.
+
+EXIT 1 seconds=3.29 peakKiB=2141452
+BUILD SourceConstructedMinorBound
+File "./SourceConstructedMinorBound.v", line 129, characters 4-80:
+Error: Found no subterm matching
+"SpineModel.apps
+   (interp (em_cval middle) envC phi (HoleMonotonicity.consList xs base)
+      (EConst (cv_name (ctorVal x))
+         (majorLevels (nth target (genClasses g) defaultMajor))))
+   (GeneratedMajorReading.parameterValues C M H (em_cval middle) envC phi g
+      target (length (genPrefix g)) (HoleMonotonicity.consList xs base) ++
+    fs)"
+in the current goal.
+
+EXIT 1 seconds=3.35 peakKiB=2139044
+BUILD SourceConstructedMinorBound
+Closed under the global context
+EXIT 0 seconds=4.70 peakKiB=2345624
+BUILD SourceConstructedClassStep
+Closed under the global context
+EXIT 0 seconds=5.58 peakKiB=2383736
+BUILD StoredGeneratedConstructorResults
+Closed under the global context
+EXIT 0 seconds=1.27 peakKiB=702784
+BUILD ContainerConstructorResult
+Closed under the global context
+EXIT 0 seconds=0.27 peakKiB=173868
+BUILD StoredUniverseResults
+Closed under the global context
+EXIT 0 seconds=0.43 peakKiB=209764
+BUILD SourceConstructedRawResultIndices
+Closed under the global context
+EXIT 0 seconds=5.21 peakKiB=2337812
+BUILD StoredDeclaredRestriction
+Closed under the global context
+EXIT 0 seconds=0.44 peakKiB=202668
+BUILD StoredConstructorRestriction
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=0.76 peakKiB=298896
+BUILD StoredConstructorApplication
+Closed under the global context
+EXIT 0 seconds=1.37 peakKiB=721580
+BUILD StoredFittedProjection
+Closed under the global context
+EXIT 0 seconds=0.45 peakKiB=213104
+BUILD SourceConstructedConstructorApplication
+Closed under the global context
+EXIT 0 seconds=5.18 peakKiB=2327440
+BUILD SourceConstructedMinorBound
+Closed under the global context
+EXIT 0 seconds=5.20 peakKiB=2348352
+BUILD SourceConstructedClassStep
+Closed under the global context
+EXIT 0 seconds=5.68 peakKiB=2384864
+BUILD SourceRawSingletonFields
+File "./SourceRawSingletonFields.v", line 35, characters 192-193:
+Error: Syntax error: '|' or ']' expected (in [or_and_intropattern]).
+
+EXIT 1 seconds=1.03 peakKiB=636128
+BUILD SourceReturnedSingletonGuard
+File "./SourceReturnedSingletonGuard.v", line 39, characters 11-22:
+Error: Illegal application (Non-functional construction): 
+The expression "initial" of type "list TargetMajor"
+cannot be applied to the term
+ "ops" : "CheckerOps"
+
+EXIT 1 seconds=0.26 peakKiB=183104
+BUILD SourceRawSingletonFields
+File "./SourceRawSingletonFields.v", line 55, characters 54-56:
+Error: Syntax error: '|' or ']' expected (in [or_and_intropattern]).
+
+EXIT 1 seconds=0.99 peakKiB=639004
+BUILD SourceReturnedSingletonGuard
+File "./SourceReturnedSingletonGuard.v", line 42, characters 26-28:
+Error:
+Syntax error: [intropatterns] expected after '[' (in [or_and_intropattern]).
+
+EXIT 1 seconds=0.26 peakKiB=192728
+BUILD SourceReturnedSingletonGuard
+File "./SourceReturnedSingletonGuard.v", line 46, characters 57-65:
+Error: selected is already used.
+
+EXIT 1 seconds=0.26 peakKiB=189828
+BUILD SourceRawSingletonFields
+File "./SourceRawSingletonFields.v", line 87, characters 2-58:
+Error: Found no subterm matching
+"map
+   (interp cval env phi
+      (HoleMonotonicity.consList xs (HoleMonotonicity.consList ps base)))
+   (map (readAt (np + nf)) (skipn np (getAppArgs rest)))"
+in the current goal.
+
+EXIT 1 seconds=1.15 peakKiB=646320
+BUILD SourceReturnedSingletonGuard
+Closed under the global context
+EXIT 0 seconds=0.52 peakKiB=233172
+BUILD SourceRawSingletonFields
+Closed under the global context
+EXIT 0 seconds=1.39 peakKiB=698276
+BUILD ResolvedSpine
+Closed under the global context
+EXIT 0 seconds=0.26 peakKiB=181880
+BUILD StoredCheckedSingletonFields
+Closed under the global context
+EXIT 0 seconds=1.49 peakKiB=732812
