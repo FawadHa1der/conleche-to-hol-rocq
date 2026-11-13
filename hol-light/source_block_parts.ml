@@ -48,7 +48,7 @@ let SOURCE_BLOCK_MEMBER_COUNTS = new_recursive_definition list_RECURSION
     source_optionMap(CONS(SND cnt))(source_blockMemberCounts np k nc names rs(SUC m)ts))`;;
 let SOURCE_BLOCK_SHAPE = new_definition
  `source_blockShape np block=match source_blockSplit block with NONE -> NONE | SOME(cvTs,cs,rs) -> 
-  match cvTs,rs with CONS cvT0 ts,CONS(cvR0,raw)rest -> 
+  (match cvTs,rs with CONS cvT0 ts,CONS(cvR0,raw)rest -> ( 
    let lps=cv_lparams cvT0 in let names=MAP cv_name cvTs in let k=LENGTH cvTs in
    match source_blockMemberCounts np k(LENGTH cs)names rs 0 cvTs with NONE -> NONE | SOME ns -> 
     if ALL(\cv. ~MEM(cv_name cv)source_reservedBasisNames)cvTs /\
@@ -64,8 +64,8 @@ let SOURCE_BLOCK_SHAPE = new_definition
      let large=match cv_lparams cvR0 with CONS elim relps -> if relps=lps /\ ~MEM elim lps then SOME elim else NONE | [] -> NONE in
      match large with SOME elim -> SOME(SourceBlockShape members recs np elim sort T(uc_equiv sort LZero=SOME T))
        | NONE -> SOME(SourceBlockShape members recs np NAnon sort F(uc_equiv sort LZero=SOME T))
-    else NONE
-  | _ -> NONE`;;
+    else NONE)
+  | _ -> NONE)`;;
 let SOURCE_BLOCK_SPLIT_EMPTY = prove
  (`source_blockSplit []=SOME([],[],[])`,REWRITE_TAC[SOURCE_BLOCK_SPLIT]);;
 let SOURCE_BLOCK_COUNTS_SORT = prove
