@@ -5,7 +5,7 @@ From ConLeche Require Import Primitive SetTheory CoreBridge Syntax Denotes Seman
   BlockInstall SourceFoundation SourceStoredFoundation SourceSignedFoundation SourceStoredBasisTransition
   SourceBasisStage SourceBasisStored SourceBasisCoverage SourceBasisSignatureCoverage SourceBasisSyntaxCoverage StoredBasisModelGrowth
   StoredLfpDatum StoredContainerCoverage StoredPresentationVisibility StoredSignatureCoverage StoredFormerSyntax
-  StoredCtorCoverage SourceBasisCtorCoverage SourceModelExtension StoredFormerLevels SourceBasisLevels StoredLevelSyntax SourceBasisLevelSyntax.
+  StoredCtorCoverage SourceBasisCtorCoverage SourceModelExtension StoredFormerLevels SourceBasisLevels StoredLevelSyntax SourceBasisLevelSyntax SourceBasisEtaBuilder SourceBasisRuntimeCoverage StoredConstructorRuntime.
 Import ListNotations.
 Unset Implicit Arguments.
 Module SourceSignedBasis.
@@ -65,6 +65,15 @@ Proof.
     + exact(StoredFormerLevels.coverage_extension env(em_cval model)next(em_cval nextModel)_ growth
         (SourceSignedFoundation.former_levels C M H env model signed)).
     + exact(SourceBasisLevels.loaded C M H next nextModel(SourceFoundation.semantic C M H next nextModel nextFoundation)
+        kind(SourceStoredBasisTransition.loaded env kind next run)).
+  - exact(SourceBasisEtaBuilder.checked env(em_cval model)kind next(em_cval nextModel)run growth
+      (SourceSignedFoundation.eta_builders C M H env model signed)).
+  - change(StoredConstructorRuntime.Coverage C M H next(em_cval nextModel)(Pn.blocks C M H(em_cval nextModel)
+      (PV.presentations C M H next(em_cval nextModel)nextStored))).
+    rewrite blocks;apply StoredConstructorRuntime.coverage_append.
+    + exact(StoredConstructorRuntime.coverage_extension C M H env(em_cval model)next(em_cval nextModel)_ growth
+        (SourceSignedFoundation.constructor_runtime C M H env model signed)).
+    + exact(SourceBasisRuntimeCoverage.loaded C M H next nextModel(SourceFoundation.semantic C M H next nextModel nextFoundation)
         kind(SourceStoredBasisTransition.loaded env kind next run)).
 Defined.
 End Basis.

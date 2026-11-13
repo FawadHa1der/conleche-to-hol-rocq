@@ -7,6 +7,7 @@ From ConLeche Require Import Primitive SetTheory CoreBridge Access Syntax Semant
   NestedConstructorConstruction SourceModelExtension SourceSignedFoundation SourceSignedContext
   SourceStoredFoundation SourceFoundation SourceRecursorEvidence StoredCoverageTransport
   NestedStoredDatum NestedSignedContext NestedSignedGrowth NestedBlockFoundation NestedConstructedFields.
+From ConLeche Require Import NestedBlockEtaBuilder NestedStoredRuntime StoredConstructorRuntime.
 Import ListNotations.
 Unset Implicit Arguments.
 Module NestedSignedFoundation.
@@ -48,11 +49,25 @@ Proof.
     SourceStoredFoundation.widths:=SourceSignedContext.widths C M H _ _ _ current;
     SourceStoredFoundation.level_syntax:=SourceSignedContext.level_syntax C M H _ _ _ current
   |} : SourceStoredFoundation.State C M H out final)).
-  exact({|SourceSignedFoundation.stored:=state;
+  refine({|SourceSignedFoundation.stored:=state;
     SourceSignedFoundation.signatures:=SourceSignedContext.signatures C M H _ _ _ current;
     SourceSignedFoundation.former_syntax:=SourceSignedContext.syntax C M H _ _ _ current;
     SourceSignedFoundation.constructor_readings:=SourceSignedContext.readings C M H _ _ _ current;
-    SourceSignedFoundation.former_levels:=SourceSignedContext.levels C M H _ _ _ current|}).
+    SourceSignedFoundation.former_levels:=SourceSignedContext.levels C M H _ _ _ current;
+    SourceSignedFoundation.eta_builders:=NestedBlockEtaBuilder.installed C M H env old mode fuel sourceNp decl raw q out result
+      final final_growth shape prior verified OccChoice TupleExt TreeMeta
+      (SourceSignedFoundation.eta_builders C M H env old prior);
+    SourceSignedFoundation.constructor_runtime:=_|}).
+  change(StoredConstructorRuntime.Coverage C M H out(em_cval final)
+    (SourceStoredFoundation.blocks C M H env old(SourceSignedFoundation.stored C M H env old prior)++
+      [NestedStoredDatum.datum C M H env old mode fuel decl raw q out result])).
+  apply StoredConstructorRuntime.coverage_append.
+  - exact(StoredConstructorRuntime.coverage_extension C M H env(em_cval old)out(em_cval final)_
+      (NestedConstructedFields.old_extension C M H env old mode fuel decl raw q out result final final_growth)
+      (SourceSignedFoundation.constructor_runtime C M H env old prior)).
+  - intros d member;destruct member as[<-|[]].
+    exact(NestedStoredRuntime.constructed C M H env old mode fuel sourceNp decl raw q out result
+      final final_growth shape prior verified TupleExt OccChoice TreeMeta).
 Defined.
 Theorem blocks:SourceStoredFoundation.blocks C M H out final(SourceSignedFoundation.stored C M H out final installed)=
   SourceStoredFoundation.blocks C M H env old(SourceSignedFoundation.stored C M H env old prior)++

@@ -1710,75 +1710,16 @@ coqc -R . ConLeche StoredUniverseCarrier.v
 coqc -R . ConLeche SourceBasisLevelSyntax.v
 coqc -R . ConLeche SourceStoredFoundation.v
 coqc -R . ConLeche SourceStoredOrdinary.v
-coqc -R . ConLeche SourceSignedFoundation.v
-coqc -R . ConLeche SourceSignedContext.v
-coqc -R . ConLeche SourceSelectedClassParameters.v
-coqc -R . ConLeche SourceSelectedClassFrame.v
-coqc -R . ConLeche SourceGeneratedClassFrame.v
-coqc -R . ConLeche SourcePrefixClassFrame.v
-coqc -R . ConLeche SourceCanonicalPrefixFrame.v
-coqc -R . ConLeche SourceSignedNestedMono.v
-coqc -R . ConLeche SourceSelectedPreservingLeaf.v
-coqc -R . ConLeche SourceSelectedClassLeaf.v
-coqc -R . ConLeche SourceSignedClasses.v
-coqc -R . ConLeche SourceSignedBasis.v
-coqc -R . ConLeche SourceSignedOrdinary.v
-coqc -R . ConLeche SourceSignedValues.v
-coqc -R . ConLeche SourceSignedAxioms.v
 coqc -R . ConLeche SourceStoredValues.v
 coqc -R . ConLeche SourceStoredAxioms.v
 coqc -R . ConLeche SourceStoredImmediate.v
-coqc -R . ConLeche SourceSignedNestedAccess.v
-coqc -R . ConLeche SourceSignedNestedBlock.v
-coqc -R . ConLeche NestedAcceptedOperator.v
-coqc -R . ConLeche GeneralNestedOperator.v
-coqc -R . ConLeche SourceSignedNodeAdmission.v
-coqc -R . ConLeche NestedAcceptedConstructor.v
-coqc -R . ConLeche NestedCurriedConstructor.v
-coqc -R . ConLeche NestedConstructorBatch.v
-coqc -R . ConLeche GeneralNestedConstructorStage.v
-coqc -R . ConLeche SourceSignedAdmittedNode.v
-coqc -R . ConLeche NestedConstructorServices.v
-coqc -R . ConLeche AcceptedNestedConstructors.v
-coqc -R . ConLeche NestedConstructorConstruction.v
-coqc -R . ConLeche NestedStoredParameters.v
-coqc -R . ConLeche NestedStoredDatum.v
-coqc -R . ConLeche NestedStageReadings.v
-coqc -R . ConLeche SourceSignedNodeTransfer.v
-coqc -R . ConLeche SourceNodeTransfer.v
-coqc -R . ConLeche NestedStoredIndices.v
-coqc -R . ConLeche NestedStoredFieldReading.v
-coqc -R . ConLeche NestedStoredFields.v
-coqc -R . ConLeche NestedStoredResultFit.v
-coqc -R . ConLeche NestedStoredOperator.v
-coqc -R . ConLeche NestedStoredScopes.v
-coqc -R . ConLeche NestedStoredValueFrames.v
-coqc -R . ConLeche NestedStoredLeaf.v
-coqc -R . ConLeche NestedStoredConstructorParams.v
-coqc -R . ConLeche NestedStoredConstructorValue.v
-coqc -R . ConLeche NestedStoredClause.v
 coqc -R . ConLeche GeneralStoredLevelSyntax.v
-coqc -R . ConLeche GeneralSignedBlockFoundation.v
-coqc -R . ConLeche SourceSignedFlatFold.v
-coqc -R . ConLeche SourceSignedCached.v
-coqc -R . ConLeche SourceSignedDefault.v
-coqc -R . ConLeche SourceSignedPrelude.v
 coqc -R . ConLeche GeneralStoredBlockFoundation.v
 coqc -R . ConLeche SourceStoredFlatFold.v
 coqc -R . ConLeche SourcePreludeFoundation.v
-coqc -R . ConLeche NestedStoredLevelSyntax.v
 coqc -R . ConLeche StoredClassPointwiseTie.v
-coqc -R . ConLeche NestedStoredSignature.v
-coqc -R . ConLeche NestedStoredSyntax.v
-coqc -R . ConLeche NestedStoredMetadata.v
-coqc -R . ConLeche NestedStoredLevels.v
 coqc -R . ConLeche NestedTelescopeInputs.v
 coqc -R . ConLeche SourceNestedDomains.v
-coqc -R . ConLeche NestedStoredHoleContext.v
-coqc -R . ConLeche NestedStoredCtorMetadata.v
-coqc -R . ConLeche NestedStoredCtorContext.v
-coqc -R . ConLeche NestedStoredCtorCanonical.v
-coqc -R . ConLeche NestedStoredCtorReading.v
 coqc -R . ConLeche HoleTelescopeEta.v
 coqc -R . ConLeche StoredFormerHole.v
 coqc -R . ConLeche HoleSpineLanding.v
@@ -1789,21 +1730,11 @@ coqc -R . ConLeche SourceRootMemberHole.v
 coqc -R . ConLeche SourceNodeHoleValue.v
 coqc -R . ConLeche SourceNodeHoleIndexArity.v
 coqc -R . ConLeche SourceNodeLanding.v
-coqc -R . ConLeche NestedStoredCoverage.v
-coqc -R . ConLeche NestedStoredPresentation.v
-coqc -R . ConLeche NestedSignedContext.v
-coqc -R . ConLeche NestedSignedGrowth.v
-coqc -R . ConLeche AcceptedNestedPresentation.v
 coqc -R . ConLeche StoredCarrierPresentation.v
 coqc -R . ConLeche SourceNestedTypedDomains.v
 coqc -R . ConLeche SourceNestedRawFieldDomains.v
 coqc -R . ConLeche SourceNestedRawPayload.v
-coqc -R . ConLeche NestedBlockUnits.v
 coqc -R . ConLeche NestedTelescopeLengths.v
-coqc -R . ConLeche NestedConstructedFields.v
-coqc -R . ConLeche NestedBlockFields.v
-coqc -R . ConLeche NestedBlockTables.v
-coqc -R . ConLeche NestedBlockEtaTargets.v
 coqc -R . ConLeche SourceNodeChildOwner.v
 coqc -R . ConLeche SourceNodeAdmissionDrop.v
 coqc -R . ConLeche SourceNodeIndexDomains.v
@@ -1814,16 +1745,6 @@ coqc -R . ConLeche SourceNodeInheritedFrames.v
 coqc -R . ConLeche SourceNodeGroupAdmission.v
 coqc -R . ConLeche SourceNodeChildAdmission.v
 coqc -R . ConLeche NestedFieldLeaf.v
-coqc -R . ConLeche NestedFinalReadings.v
-coqc -R . ConLeche NestedStructurePresentation.v
-coqc -R . ConLeche NestedStructurePayload.v
-coqc -R . ConLeche NestedBlockProjection.v
-coqc -R . ConLeche NestedConstructorReading.v
-coqc -R . ConLeche NestedBlockEta.v
-coqc -R . ConLeche NestedBlockData.v
-coqc -R . ConLeche NestedBlockPreservation.v
-coqc -R . ConLeche NestedBlockFoundation.v
-coqc -R . ConLeche NestedSignedFoundation.v
 coqc -R . ConLeche NestedFieldPathReading.v
 coqc -R . ConLeche SourceNestedFieldCall.v
 coqc -R . ConLeche GeneratedCallData.v
@@ -1870,7 +1791,6 @@ coqc -R . ConLeche StoredPinnedCarrier.v
 coqc -R . ConLeche SourceMatchedNodeMetadata.v
 coqc -R . ConLeche StoredParameterLevels.v
 coqc -R . ConLeche SourceMatchedClassFrame.v
-coqc -R . ConLeche SourceSignedPinnedNode.v
 coqc -R . ConLeche CallDepthMove.v
 coqc -R . ConLeche CallK53Move.v
 coqc -R . ConLeche CallErasedSyntax.v
@@ -1926,16 +1846,11 @@ coqc -R . ConLeche SourceReturnedClassRows.v
 coqc -R . ConLeche SourceReturnedClassCoverage.v
 coqc -R . ConLeche SourceOwnClassData.v
 coqc -R . ConLeche SourceExternalContextGrowth.v
-coqc -R . ConLeche SourceConstructorContext.v
 coqc -R . ConLeche NestedContextSyntax.v
 coqc -R . ConLeche SourceContextValuation.v
 coqc -R . ConLeche SourceReturnedOwnMetadata.v
-coqc -R . ConLeche SourceConstructedOwnClass.v
 coqc -R . ConLeche SourceRootCandidateAdmission.v
 coqc -R . ConLeche SourceModelContext.v
-coqc -R . ConLeche SourceConstructedRootContext.v
-coqc -R . ConLeche SourceConstructedRootAdmission.v
-coqc -R . ConLeche SourceConstructedRootVisit.v
 coqc -R . ConLeche SourceSupportedReflection.v
 coqc -R . ConLeche NestedStackSupport.v
 coqc -R . ConLeche NestedGroupSupport.v
@@ -1945,8 +1860,6 @@ coqc -R . ConLeche SourceVisitedConstructorGrowth.v
 coqc -R . ConLeche SourceOwnClassRecords.v
 coqc -R . ConLeche NestedRootVisits.v
 coqc -R . ConLeche SourcePassVisitForest.v
-coqc -R . ConLeche SourceConstructedPassForest.v
-coqc -R . ConLeche SourceConstructedCallForest.v
 coqc -R . ConLeche SourceIndependentContextReflection.v
 coqc -R . ConLeche SourceNestedGroupReflection.v
 coqc -R . ConLeche SourceNodeReadyMotive.v
@@ -1955,12 +1868,9 @@ coqc -R . ConLeche SourceNodeReadyFrame.v
 coqc -R . ConLeche SourceNodeReadiness.v
 coqc -R . ConLeche SourceNodeContextReflection.v
 coqc -R . ConLeche SourceAcceptedRootReflection.v
-coqc -R . ConLeche SourceConstructedContextReflection.v
 coqc -R . ConLeche SourceReflectedConstructorVisit.v
 coqc -R . ConLeche SourceReturnedConstructorExecution.v
-coqc -R . ConLeche SourceConstructedOwnExecution.v
 coqc -R . ConLeche SourceForestReadiness.v
-coqc -R . ConLeche SourceConstructedForestReflection.v
 coqc -R . ConLeche SourceNodeParameterExtension.v
 coqc -R . ConLeche SourceReflectedNodeTransfer.v
 coqc -R . ConLeche SourceReflectedNodeVisit.v
@@ -1972,11 +1882,7 @@ coqc -R . ConLeche SourceClassPoint.v
 coqc -R . ConLeche SourceMemberCallee.v
 coqc -R . ConLeche SourceExecutedNodeRuns.v
 coqc -R . ConLeche SourceReflectedNodeVisitUniform.v
-coqc -R . ConLeche SourceConstructedNodeData.v
-coqc -R . ConLeche SourceConstructedOutsideVisit.v
-coqc -R . ConLeche SourceConstructedNodeTransfer.v
 coqc -R . ConLeche SourceOwnBlockAppend.v
-coqc -R . ConLeche SourceConstructedFullContext.v
 coqc -R . ConLeche SourceNodeExternalNames.v
 coqc -R . ConLeche SourceAncestorCallee.v
 coqc -R . ConLeche SourceNodeMatchReindex.v
@@ -1985,11 +1891,7 @@ coqc -R . ConLeche SourceCallLeafTarget.v
 coqc -R . ConLeche SourceNamedApplicationExtension.v
 coqc -R . ConLeche SourceReflectedGroupContext.v
 coqc -R . ConLeche SourceReflectedNodeContexts.v
-coqc -R . ConLeche SourceConstructedPrefixContext.v
 coqc -R . ConLeche SourceReflectedTrueParameters.v
-coqc -R . ConLeche SourceConstructedTrueContexts.v
-coqc -R . ConLeche SourceConstructedTrueParameters.v
-coqc -R . ConLeche SourceConstructedNodeState.v
 coqc -R . ConLeche SourceFieldRootVisits.v
 coqc -R . ConLeche SourceGeneratedRetainedVisitReading.v
 coqc -R . ConLeche SourceExecutedCallVisit.v
@@ -2005,64 +1907,21 @@ coqc -R . ConLeche SourcePrefixOwnParameters.v
 coqc -R . ConLeche SourceHoleFrameReindex.v
 coqc -R . ConLeche NestedVisitRoots.v
 coqc -R . ConLeche SourceReflectedNodeVisitRoots.v
-coqc -R . ConLeche SourceConstructedChildAdmission.v
-coqc -R . ConLeche SourceConstructedOwnParameters.v
-coqc -R . ConLeche SourceConstructedOutsideRoots.v
-coqc -R . ConLeche SourceConstructedOutsideCandidate.v
-coqc -R . ConLeche SourceConstructedNodeAdmission.v
-coqc -R . ConLeche SourceConstructedNodeTop.v
-coqc -R . ConLeche SourceConstructedHoleRelation.v
-coqc -R . ConLeche SourceConstructedTrueTransfer.v
-coqc -R . ConLeche SourceConstructedNodeKit.v
-coqc -R . ConLeche SourceReflectedClassParameters.v
 coqc -R . ConLeche SourcePassContextParameters.v
-coqc -R . ConLeche SourceConstructedClassParameters.v
 coqc -R . ConLeche ClassComparisonPrefix.v
 coqc -R . ConLeche SourceMatchedParameterClassFrame.v
 coqc -R . ConLeche SourceMatchedParameterClassData.v
 coqc -R . ConLeche SourcePassGeneratorClosure.v
 coqc -R . ConLeche SourceExecutedNodeScopes.v
 coqc -R . ConLeche SourceReturnedBoundedPrefix.v
-coqc -R . ConLeche SourceConstructedGenerator.v
-coqc -R . ConLeche SourceConstructedFormerSignatures.v
-coqc -R . ConLeche SourceConstructedClassContext.v
-coqc -R . ConLeche SourceConstructedOutsideClassData.v
-coqc -R . ConLeche SourceConstructedClassData.v
 coqc -R . ConLeche NestedRootVisitRoots.v
-coqc -R . ConLeche SourceConstructedRootCandidate.v
-coqc -R . ConLeche SourceConstructedKitLands.v
-coqc -R . ConLeche SourceConstructedCallFacts.v
-coqc -R . ConLeche SourceConstructedCandidateLanding.v
-coqc -R . ConLeche SourceConstructedCallTargets.v
-coqc -R . ConLeche SourceConstructedCallVisit.v
 coqc -R . ConLeche SourceExecutedClassCoverage.v
-coqc -R . ConLeche SourceConstructedClassCoordinates.v
-coqc -R . ConLeche SourceConstructedClassKitData.v
-coqc -R . ConLeche SourceConstructedClassPoint.v
-coqc -R . ConLeche SourceConstructedClassStorage.v
-coqc -R . ConLeche SourceConstructedClassDecoding.v
-coqc -R . ConLeche SourceConstructedClassUniverse.v
-coqc -R . ConLeche SourceConstructedClassGraphData.v
 coqc -R . ConLeche SourceClassConstructorEntries.v
-coqc -R . ConLeche SourceConstructedCallerVisit.v
-coqc -R . ConLeche SourceConstructedOutsideEntries.v
-coqc -R . ConLeche SourceConstructedOwnEntries.v
-coqc -R . ConLeche SourceConstructedClassConstructorBound.v
-coqc -R . ConLeche SourceConstructedCallerClass.v
-coqc -R . ConLeche SourceConstructedCallLanding.v
-coqc -R . ConLeche SourceConstructedClassInd.v
-coqc -R . ConLeche SourceConstructedClassInduction.v
-coqc -R . ConLeche SourceConstructedClassGraph.v
 coqc -R . ConLeche GeneratedClassRecursorValue.v
-coqc -R . ConLeche SourceConstructedClassGuard.v
-coqc -R . ConLeche SourceConstructedCurriedGraph.v
 coqc -R . ConLeche SourceClassLevelReading.v
-coqc -R . ConLeche SourceConstructedClassReading.v
 coqc -R . ConLeche GeneratedCallLevelReading.v
-coqc -R . ConLeche SourceConstructedClassLevelReading.v
 coqc -R . ConLeche GeneratedClassGraphTransfer.v
 coqc -R . ConLeche GeneratedClassLevelValue.v
-coqc -R . ConLeche SourceConstructedCurriedLevelValue.v
 coqc -R . ConLeche GeneratedIHDepth.v
 coqc -R . ConLeche GeneratedCallIHReading.v
 coqc -R . ConLeche GeneratedMinorDepth.v
@@ -2073,52 +1932,233 @@ coqc -R . ConLeche GeneratedCheckedSignature.v
 coqc -R . ConLeche StoredPreservingTelescope.v
 coqc -R . ConLeche StoredGeneratedIndexReading.v
 coqc -R . ConLeche StoredGeneratedMajorReading.v
-coqc -R . ConLeche SourceConstructedOutsideSelection.v
-coqc -R . ConLeche SourceConstructedOwnSelection.v
-coqc -R . ConLeche SourceConstructedGeneratedSelection.v
-coqc -R . ConLeche SourceConstructedGeneratedFrame.v
 coqc -R . ConLeche StoredUniverseProducts.v
-coqc -R . ConLeche SourceConstructedGeneratedReading.v
 coqc -R . ConLeche StoredIndexProjection.v
 coqc -R . ConLeche SourceCarrierValuation.v
 coqc -R . ConLeche SourceStoredCarrierValuation.v
 coqc -R . ConLeche SourceTrueCallIndex.v
 coqc -R . ConLeche GeneratedClassMinor.v
-coqc -R . ConLeche SourceConstructedCurriedType.v
-coqc -R . ConLeche SourceConstructedCarrierValuation.v
 coqc -R . ConLeche GeneratedClassHypothesis.v
-coqc -R . ConLeche SourceConstructedFullVisit.v
 coqc -R . ConLeche SourceProgressiveNodes.v
 coqc -R . ConLeche SourceTrueCallFrame.v
 coqc -R . ConLeche SourceTrueFieldCall.v
 coqc -R . ConLeche SourceTrueRetainedCall.v
 coqc -R . ConLeche GeneratedClassMinorLevels.v
-coqc -R . ConLeche SourceConstructedRecursorValue.v
-coqc -R . ConLeche SourceConstructedRecursorDeclarations.v
 coqc -R . ConLeche SourceTrueCallEntry.v
 coqc -R . ConLeche SourceGeneratedTrueVisitReading.v
 coqc -R . ConLeche SourceExecutedTrueCallVisit.v
 coqc -R . ConLeche SourceExecutedProgressiveNodes.v
+coqc -R . ConLeche GeneratedClassBound.v
+coqc -R . ConLeche GeneratedCallRuntime.v
+coqc -R . ConLeche GeneratedClassRuntime.v
+coqc -R . ConLeche SourceMatchedParameterClassIndex.v
+coqc -R . ConLeche SourceTrueValuation.v
+coqc -R . ConLeche SourceTrueContainerLanding.v
+coqc -R . ConLeche SourceTrueCallLanding.v
+coqc -R . ConLeche GeneratedCallRuntimeScopes.v
+coqc -R . ConLeche GeneratedClassRuleReading.v
+coqc -R . ConLeche GeneratedCallRuntimeList.v
+coqc -R . ConLeche GeneratedCallSupport.v
+coqc -R . ConLeche GeneratedCallRuntimeGrowth.v
+coqc -R . ConLeche GeneratedCallCallees.v
+coqc -R . ConLeche GeneratedMinorInputScopes.v
+coqc -R . ConLeche GeneratedMinorNameSelection.v
+coqc -R . ConLeche ContainerCtorLookup.v
+coqc -R . ConLeche GeneratedMinorNameSupport.v
+coqc -R . ConLeche CanonicalTelescopeShape.v
+coqc -R . ConLeche CanonicalConstructorDomains.v
+coqc -R . ConLeche StoredConstructorImage.v
+coqc -R . ConLeche StoredConstructorRawFields.v
+coqc -R . ConLeche StoredGeneratedConstructorFields.v
+coqc -R . ConLeche GeneratedClassRuleSpine.v
+coqc -R . ConLeche GeneratedClassSpineFit.v
+coqc -R . ConLeche GeneratedRowMotive.v
+coqc -R . ConLeche CanonicalResultArguments.v
+coqc -R . ConLeche CanonicalConstructorResults.v
+coqc -R . ConLeche StoredConstructorRawResults.v
+coqc -R . ConLeche StoredGeneratedConstructorResults.v
+coqc -R . ConLeche ContainerConstructorResult.v
+coqc -R . ConLeche StoredUniverseResults.v
+coqc -R . ConLeche StoredDeclaredRestriction.v
+coqc -R . ConLeche StoredConstructorRestriction.v
+coqc -R . ConLeche StoredConstructorApplication.v
+coqc -R . ConLeche StoredFittedProjection.v
+coqc -R . ConLeche StoredClassPresentation.v
+coqc -R . ConLeche SourceAssignedRecursorReading.v
+coqc -R . ConLeche SourceReturnedSingletonGuard.v
+coqc -R . ConLeche SourceRawSingletonFields.v
+coqc -R . ConLeche ResolvedSpine.v
+coqc -R . ConLeche StoredCheckedSingletonFields.v
+coqc -R . ConLeche StoredCertifiedPayload.v
+coqc -R . ConLeche StoredPlainFirePayload.v
+coqc -R . ConLeche StoredRuntimeResultIndices.v
+coqc -R . ConLeche StoredCaseThreeIndex.v
+coqc -R . ConLeche StoredRuntimeConstructorApplication.v
+coqc -R . ConLeche StoredIndexVectorFit.v
+coqc -R . ConLeche NestedFireUniverse.v
+coqc -R . ConLeche StoredFireCertificates.v
+coqc -R . ConLeche SourceNestedPinReading.v
+coqc -R . ConLeche SourceFireParameters.v
+coqc -R . ConLeche StoredComparedFirePayload.v
+coqc -R . ConLeche SourceEtaBuilder.v
+coqc -R . ConLeche StoredConstructorRuntime.v
+coqc -R . ConLeche SourceSignedFoundation.v
+coqc -R . ConLeche SourceSignedContext.v
+coqc -R . ConLeche SourceSelectedClassParameters.v
+coqc -R . ConLeche SourceSelectedClassFrame.v
+coqc -R . ConLeche SourceGeneratedClassFrame.v
+coqc -R . ConLeche SourcePrefixClassFrame.v
+coqc -R . ConLeche SourceCanonicalPrefixFrame.v
+coqc -R . ConLeche SourceSignedNestedMono.v
+coqc -R . ConLeche SourceSelectedPreservingLeaf.v
+coqc -R . ConLeche SourceSelectedClassLeaf.v
+coqc -R . ConLeche SourceSignedClasses.v
+coqc -R . ConLeche SourceSignedOrdinary.v
+coqc -R . ConLeche SourceSignedValues.v
+coqc -R . ConLeche SourceSignedAxioms.v
+coqc -R . ConLeche SourceSignedNestedAccess.v
+coqc -R . ConLeche SourceSignedNestedBlock.v
+coqc -R . ConLeche NestedAcceptedOperator.v
+coqc -R . ConLeche GeneralNestedOperator.v
+coqc -R . ConLeche SourceSignedNodeAdmission.v
+coqc -R . ConLeche NestedAcceptedConstructor.v
+coqc -R . ConLeche NestedCurriedConstructor.v
+coqc -R . ConLeche NestedConstructorBatch.v
+coqc -R . ConLeche GeneralNestedConstructorStage.v
+coqc -R . ConLeche SourceSignedAdmittedNode.v
+coqc -R . ConLeche NestedConstructorServices.v
+coqc -R . ConLeche AcceptedNestedConstructors.v
+coqc -R . ConLeche NestedConstructorConstruction.v
+coqc -R . ConLeche NestedStoredParameters.v
+coqc -R . ConLeche NestedStoredDatum.v
+coqc -R . ConLeche NestedStageReadings.v
+coqc -R . ConLeche SourceSignedNodeTransfer.v
+coqc -R . ConLeche SourceNodeTransfer.v
+coqc -R . ConLeche NestedStoredIndices.v
+coqc -R . ConLeche NestedStoredFieldReading.v
+coqc -R . ConLeche NestedStoredFields.v
+coqc -R . ConLeche NestedStoredResultFit.v
+coqc -R . ConLeche NestedStoredOperator.v
+coqc -R . ConLeche NestedStoredScopes.v
+coqc -R . ConLeche NestedStoredValueFrames.v
+coqc -R . ConLeche NestedStoredLeaf.v
+coqc -R . ConLeche NestedStoredConstructorParams.v
+coqc -R . ConLeche NestedStoredConstructorValue.v
+coqc -R . ConLeche NestedStoredClause.v
+coqc -R . ConLeche NestedStoredLevelSyntax.v
+coqc -R . ConLeche NestedStoredSignature.v
+coqc -R . ConLeche NestedStoredSyntax.v
+coqc -R . ConLeche NestedStoredMetadata.v
+coqc -R . ConLeche NestedStoredLevels.v
+coqc -R . ConLeche NestedStoredHoleContext.v
+coqc -R . ConLeche NestedStoredCtorMetadata.v
+coqc -R . ConLeche NestedStoredCtorContext.v
+coqc -R . ConLeche NestedStoredCtorCanonical.v
+coqc -R . ConLeche NestedStoredCtorReading.v
+coqc -R . ConLeche NestedStoredCoverage.v
+coqc -R . ConLeche NestedStoredPresentation.v
+coqc -R . ConLeche NestedSignedContext.v
+coqc -R . ConLeche NestedSignedGrowth.v
+coqc -R . ConLeche AcceptedNestedPresentation.v
+coqc -R . ConLeche NestedBlockUnits.v
+coqc -R . ConLeche NestedConstructedFields.v
+coqc -R . ConLeche NestedBlockFields.v
+coqc -R . ConLeche NestedBlockTables.v
+coqc -R . ConLeche NestedBlockEtaTargets.v
+coqc -R . ConLeche NestedFinalReadings.v
+coqc -R . ConLeche NestedStructurePresentation.v
+coqc -R . ConLeche NestedStructurePayload.v
+coqc -R . ConLeche NestedBlockProjection.v
+coqc -R . ConLeche NestedConstructorReading.v
+coqc -R . ConLeche NestedBlockEta.v
+coqc -R . ConLeche NestedBlockData.v
+coqc -R . ConLeche NestedBlockPreservation.v
+coqc -R . ConLeche NestedBlockFoundation.v
+coqc -R . ConLeche SourceSignedPinnedNode.v
+coqc -R . ConLeche SourceConstructorContext.v
+coqc -R . ConLeche SourceConstructedOwnClass.v
+coqc -R . ConLeche SourceConstructedRootContext.v
+coqc -R . ConLeche SourceConstructedRootAdmission.v
+coqc -R . ConLeche SourceConstructedRootVisit.v
+coqc -R . ConLeche SourceConstructedPassForest.v
+coqc -R . ConLeche SourceConstructedCallForest.v
+coqc -R . ConLeche SourceConstructedContextReflection.v
+coqc -R . ConLeche SourceConstructedOwnExecution.v
+coqc -R . ConLeche SourceConstructedForestReflection.v
+coqc -R . ConLeche SourceConstructedNodeData.v
+coqc -R . ConLeche SourceConstructedOutsideVisit.v
+coqc -R . ConLeche SourceConstructedNodeTransfer.v
+coqc -R . ConLeche SourceConstructedFullContext.v
+coqc -R . ConLeche SourceConstructedPrefixContext.v
+coqc -R . ConLeche SourceConstructedTrueContexts.v
+coqc -R . ConLeche SourceConstructedTrueParameters.v
+coqc -R . ConLeche SourceConstructedNodeState.v
+coqc -R . ConLeche SourceConstructedChildAdmission.v
+coqc -R . ConLeche SourceConstructedOwnParameters.v
+coqc -R . ConLeche SourceConstructedOutsideRoots.v
+coqc -R . ConLeche SourceConstructedOutsideCandidate.v
+coqc -R . ConLeche SourceConstructedNodeAdmission.v
+coqc -R . ConLeche SourceConstructedNodeTop.v
+coqc -R . ConLeche SourceConstructedHoleRelation.v
+coqc -R . ConLeche SourceConstructedTrueTransfer.v
+coqc -R . ConLeche SourceConstructedNodeKit.v
+coqc -R . ConLeche SourceReflectedClassParameters.v
+coqc -R . ConLeche SourceConstructedClassParameters.v
+coqc -R . ConLeche SourceConstructedGenerator.v
+coqc -R . ConLeche SourceConstructedFormerSignatures.v
+coqc -R . ConLeche SourceConstructedClassContext.v
+coqc -R . ConLeche SourceConstructedOutsideClassData.v
+coqc -R . ConLeche SourceConstructedClassData.v
+coqc -R . ConLeche SourceConstructedRootCandidate.v
+coqc -R . ConLeche SourceConstructedKitLands.v
+coqc -R . ConLeche SourceConstructedCallFacts.v
+coqc -R . ConLeche SourceConstructedCandidateLanding.v
+coqc -R . ConLeche SourceConstructedCallTargets.v
+coqc -R . ConLeche SourceConstructedCallVisit.v
+coqc -R . ConLeche SourceConstructedClassCoordinates.v
+coqc -R . ConLeche SourceConstructedClassKitData.v
+coqc -R . ConLeche SourceConstructedClassPoint.v
+coqc -R . ConLeche SourceConstructedClassStorage.v
+coqc -R . ConLeche SourceConstructedClassDecoding.v
+coqc -R . ConLeche SourceConstructedClassUniverse.v
+coqc -R . ConLeche SourceConstructedClassGraphData.v
+coqc -R . ConLeche SourceConstructedCallerVisit.v
+coqc -R . ConLeche SourceConstructedOutsideEntries.v
+coqc -R . ConLeche SourceConstructedOwnEntries.v
+coqc -R . ConLeche SourceConstructedClassConstructorBound.v
+coqc -R . ConLeche SourceConstructedCallerClass.v
+coqc -R . ConLeche SourceConstructedCallLanding.v
+coqc -R . ConLeche SourceConstructedClassInd.v
+coqc -R . ConLeche SourceConstructedClassInduction.v
+coqc -R . ConLeche SourceConstructedClassGraph.v
+coqc -R . ConLeche SourceConstructedClassGuard.v
+coqc -R . ConLeche SourceConstructedCurriedGraph.v
+coqc -R . ConLeche SourceConstructedClassReading.v
+coqc -R . ConLeche SourceConstructedClassLevelReading.v
+coqc -R . ConLeche SourceConstructedCurriedLevelValue.v
+coqc -R . ConLeche SourceConstructedOutsideSelection.v
+coqc -R . ConLeche SourceConstructedOwnSelection.v
+coqc -R . ConLeche SourceConstructedGeneratedSelection.v
+coqc -R . ConLeche SourceConstructedGeneratedFrame.v
+coqc -R . ConLeche SourceConstructedGeneratedReading.v
+coqc -R . ConLeche SourceConstructedCurriedType.v
+coqc -R . ConLeche SourceConstructedCarrierValuation.v
+coqc -R . ConLeche SourceConstructedFullVisit.v
+coqc -R . ConLeche SourceConstructedRecursorValue.v
+coqc -R . ConLeche SourceConstructedRecursorDeclarations.v
 coqc -R . ConLeche SourceConstructedFullCaller.v
 coqc -R . ConLeche SourceConstructedFullCallerClass.v
 coqc -R . ConLeche SourceConstructedTrueCallVisit.v
-coqc -R . ConLeche GeneratedClassBound.v
 coqc -R . ConLeche SourceConstructedMotiveRange.v
 coqc -R . ConLeche SourceConstructedClassBound.v
 coqc -R . ConLeche SourceConstructedRecursorTyping.v
 coqc -R . ConLeche SourceConstructedNamedRecursor.v
 coqc -R . ConLeche SourceConstructedRecursorModel.v
 coqc -R . ConLeche SourceConstructedRecursorReading.v
-coqc -R . ConLeche GeneratedCallRuntime.v
-coqc -R . ConLeche GeneratedClassRuntime.v
-coqc -R . ConLeche SourceMatchedParameterClassIndex.v
 coqc -R . ConLeche SourceConstructedOutsideIndexFit.v
 coqc -R . ConLeche SourceConstructedClassIndexFit.v
-coqc -R . ConLeche SourceTrueValuation.v
 coqc -R . ConLeche SourceConstructedTrueGroupContext.v
 coqc -R . ConLeche SourceConstructedTrueValuation.v
-coqc -R . ConLeche SourceTrueContainerLanding.v
-coqc -R . ConLeche SourceTrueCallLanding.v
 coqc -R . ConLeche SourceConstructedTrueLanding.v
 coqc -R . ConLeche SourceConstructedTrueCallerClass.v
 coqc -R . ConLeche SourceConstructedCallTyping.v
@@ -2128,77 +2168,43 @@ coqc -R . ConLeche SourceConstructedCallRowTyping.v
 coqc -R . ConLeche SourceConstructedCallRowTargets.v
 coqc -R . ConLeche SourceConstructedHypothesisRuntime.v
 coqc -R . ConLeche SourceConstructedHypothesisDomain.v
-coqc -R . ConLeche GeneratedCallRuntimeScopes.v
-coqc -R . ConLeche GeneratedClassRuleReading.v
-coqc -R . ConLeche GeneratedCallRuntimeList.v
 coqc -R . ConLeche SourceConstructedParameterOpeners.v
 coqc -R . ConLeche SourceConstructedRecursivePrefix.v
-coqc -R . ConLeche GeneratedCallSupport.v
-coqc -R . ConLeche GeneratedCallRuntimeGrowth.v
-coqc -R . ConLeche GeneratedCallCallees.v
 coqc -R . ConLeche SourceConstructedCallRuntimeList.v
 coqc -R . ConLeche SourceConstructedRuleInputs.v
-coqc -R . ConLeche GeneratedMinorInputScopes.v
-coqc -R . ConLeche GeneratedMinorNameSelection.v
-coqc -R . ConLeche ContainerCtorLookup.v
 coqc -R . ConLeche SourceReturnedConstructorLookup.v
 coqc -R . ConLeche SourceConstructedMinorInputs.v
-coqc -R . ConLeche GeneratedMinorNameSupport.v
 coqc -R . ConLeche SourceConstructedMinorSelection.v
 coqc -R . ConLeche SourceConstructedMinorScopes.v
 coqc -R . ConLeche SourceConstructedCallSupport.v
 coqc -R . ConLeche SourceConstructedRuleReading.v
-coqc -R . ConLeche CanonicalTelescopeShape.v
-coqc -R . ConLeche CanonicalConstructorDomains.v
-coqc -R . ConLeche StoredConstructorImage.v
-coqc -R . ConLeche StoredConstructorRawFields.v
-coqc -R . ConLeche StoredGeneratedConstructorFields.v
-coqc -R . ConLeche GeneratedClassRuleSpine.v
 coqc -R . ConLeche SourceConstructedMiddleServices.v
 coqc -R . ConLeche SourceConstructedBareRuleTyping.v
 coqc -R . ConLeche SourceConstructedRuleSpine.v
-coqc -R . ConLeche GeneratedClassSpineFit.v
 coqc -R . ConLeche SourceConstructedRuntimeFit.v
 coqc -R . ConLeche SourceConstructedConstructorEntry.v
 coqc -R . ConLeche SourceConstructedConstructorSpecialization.v
 coqc -R . ConLeche SourceConstructedRawFieldFit.v
 coqc -R . ConLeche SourceConstructedRuleComputation.v
-coqc -R . ConLeche GeneratedRowMotive.v
 coqc -R . ConLeche SourceConstructedMinorApplication.v
-coqc -R . ConLeche CanonicalResultArguments.v
-coqc -R . ConLeche CanonicalConstructorResults.v
-coqc -R . ConLeche StoredConstructorRawResults.v
 coqc -R . ConLeche SourceConstructedCallFit.v
 coqc -R . ConLeche SourceConstructedRuleEquation.v
 coqc -R . ConLeche NestedEtaFabrication.v
 coqc -R . ConLeche NestedRecursorTableModel.v
 coqc -R . ConLeche NestedEtaPreparation.v
 coqc -R . ConLeche NestedOwnMajorPreparation.v
-coqc -R . ConLeche StoredGeneratedConstructorResults.v
-coqc -R . ConLeche ContainerConstructorResult.v
-coqc -R . ConLeche StoredUniverseResults.v
 coqc -R . ConLeche SourceConstructedRawResultIndices.v
-coqc -R . ConLeche StoredDeclaredRestriction.v
-coqc -R . ConLeche StoredConstructorRestriction.v
-coqc -R . ConLeche StoredConstructorApplication.v
-coqc -R . ConLeche StoredFittedProjection.v
 coqc -R . ConLeche SourceConstructedConstructorApplication.v
 coqc -R . ConLeche SourceConstructedMinorBound.v
 coqc -R . ConLeche SourceConstructedClassStep.v
 coqc -R . ConLeche SourceConstructedOrdinaryModel.v
-coqc -R . ConLeche StoredClassPresentation.v
 coqc -R . ConLeche SourceConstructedCarrierPresentation.v
 coqc -R . ConLeche NestedRuntimeConstructor.v
-coqc -R . ConLeche SourceAssignedRecursorReading.v
 coqc -R . ConLeche SourceAssignedRecursivePrefix.v
 coqc -R . ConLeche SourceAssignedCallRuntimeList.v
 coqc -R . ConLeche SourceAssignedRuleReading.v
 coqc -R . ConLeche SourceAssignedRuleSpine.v
 coqc -R . ConLeche SourceAssignedRuleComputation.v
-coqc -R . ConLeche SourceReturnedSingletonGuard.v
-coqc -R . ConLeche SourceRawSingletonFields.v
-coqc -R . ConLeche ResolvedSpine.v
-coqc -R . ConLeche StoredCheckedSingletonFields.v
 coqc -R . ConLeche NestedStoredSingleton.v
 coqc -R . ConLeche SourceConstructedClassSingleton.v
 coqc -R . ConLeche SourceConstructedActualGraph.v
@@ -2211,6 +2217,35 @@ coqc -R . ConLeche SourceConstructedActualNamedRecursor.v
 coqc -R . ConLeche SourceConstructedActualRecursorModel.v
 coqc -R . ConLeche SourceConstructedActualRuntime.v
 coqc -R . ConLeche SourceConstructedActualModel.v
+coqc -R . ConLeche NestedOwnRuleOrigins.v
+coqc -R . ConLeche NestedOwnPositiveStep.v
+coqc -R . ConLeche SourceConstructedNullaryPresentation.v
+coqc -R . ConLeche NestedOwnRuleK.v
+coqc -R . ConLeche NestedOwnKStep.v
+coqc -R . ConLeche NestedOwnCaseThreeFit.v
+coqc -R . ConLeche SourceConstructedCarrierAgreement.v
+coqc -R . ConLeche NestedOwnCaseThreeStep.v
+coqc -R . ConLeche NestedOwnRuleUniverse.v
+coqc -R . ConLeche NestedOwnRecursorEvidence.v
+coqc -R . ConLeche SourceBasisEtaBuilder.v
+coqc -R . ConLeche SourceBasisConstructorRuntime.v
+coqc -R . ConLeche SourceBasisRuntimeCoverage.v
+coqc -R . ConLeche SourceSignedBasis.v
+coqc -R . ConLeche GeneralBlockEtaBuilder.v
+coqc -R . ConLeche StoredIndexedRuntime.v
+coqc -R . ConLeche GeneralStoredRuntime.v
+coqc -R . ConLeche GeneralSignedBlockFoundation.v
+coqc -R . ConLeche SourceSignedFlatFold.v
+coqc -R . ConLeche SourceSignedCached.v
+coqc -R . ConLeche SourceSignedDefault.v
+coqc -R . ConLeche SourceSignedPrelude.v
+coqc -R . ConLeche NestedBlockEtaBuilder.v
+coqc -R . ConLeche NestedStoredRuntime.v
+coqc -R . ConLeche NestedSignedFoundation.v
+coqc -R . ConLeche StoredConstructorSlots.v
+coqc -R . ConLeche SourceStoredEtaPreparation.v
+coqc -R . ConLeche SourceStoredConstructorShape.v
+coqc -R . ConLeche SourceConstructedPositiveStep.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -3868,75 +3903,16 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceBasisLevelSyntax \
   ConLeche.SourceStoredFoundation \
   ConLeche.SourceStoredOrdinary \
-  ConLeche.SourceSignedFoundation \
-  ConLeche.SourceSignedContext \
-  ConLeche.SourceSelectedClassParameters \
-  ConLeche.SourceSelectedClassFrame \
-  ConLeche.SourceGeneratedClassFrame \
-  ConLeche.SourcePrefixClassFrame \
-  ConLeche.SourceCanonicalPrefixFrame \
-  ConLeche.SourceSignedNestedMono \
-  ConLeche.SourceSelectedPreservingLeaf \
-  ConLeche.SourceSelectedClassLeaf \
-  ConLeche.SourceSignedClasses \
-  ConLeche.SourceSignedBasis \
-  ConLeche.SourceSignedOrdinary \
-  ConLeche.SourceSignedValues \
-  ConLeche.SourceSignedAxioms \
   ConLeche.SourceStoredValues \
   ConLeche.SourceStoredAxioms \
   ConLeche.SourceStoredImmediate \
-  ConLeche.SourceSignedNestedAccess \
-  ConLeche.SourceSignedNestedBlock \
-  ConLeche.NestedAcceptedOperator \
-  ConLeche.GeneralNestedOperator \
-  ConLeche.SourceSignedNodeAdmission \
-  ConLeche.NestedAcceptedConstructor \
-  ConLeche.NestedCurriedConstructor \
-  ConLeche.NestedConstructorBatch \
-  ConLeche.GeneralNestedConstructorStage \
-  ConLeche.SourceSignedAdmittedNode \
-  ConLeche.NestedConstructorServices \
-  ConLeche.AcceptedNestedConstructors \
-  ConLeche.NestedConstructorConstruction \
-  ConLeche.NestedStoredParameters \
-  ConLeche.NestedStoredDatum \
-  ConLeche.NestedStageReadings \
-  ConLeche.SourceSignedNodeTransfer \
-  ConLeche.SourceNodeTransfer \
-  ConLeche.NestedStoredIndices \
-  ConLeche.NestedStoredFieldReading \
-  ConLeche.NestedStoredFields \
-  ConLeche.NestedStoredResultFit \
-  ConLeche.NestedStoredOperator \
-  ConLeche.NestedStoredScopes \
-  ConLeche.NestedStoredValueFrames \
-  ConLeche.NestedStoredLeaf \
-  ConLeche.NestedStoredConstructorParams \
-  ConLeche.NestedStoredConstructorValue \
-  ConLeche.NestedStoredClause \
   ConLeche.GeneralStoredLevelSyntax \
-  ConLeche.GeneralSignedBlockFoundation \
-  ConLeche.SourceSignedFlatFold \
-  ConLeche.SourceSignedCached \
-  ConLeche.SourceSignedDefault \
-  ConLeche.SourceSignedPrelude \
   ConLeche.GeneralStoredBlockFoundation \
   ConLeche.SourceStoredFlatFold \
   ConLeche.SourcePreludeFoundation \
-  ConLeche.NestedStoredLevelSyntax \
   ConLeche.StoredClassPointwiseTie \
-  ConLeche.NestedStoredSignature \
-  ConLeche.NestedStoredSyntax \
-  ConLeche.NestedStoredMetadata \
-  ConLeche.NestedStoredLevels \
   ConLeche.NestedTelescopeInputs \
   ConLeche.SourceNestedDomains \
-  ConLeche.NestedStoredHoleContext \
-  ConLeche.NestedStoredCtorMetadata \
-  ConLeche.NestedStoredCtorContext \
-  ConLeche.NestedStoredCtorCanonical \
-  ConLeche.NestedStoredCtorReading \
   ConLeche.HoleTelescopeEta \
   ConLeche.StoredFormerHole \
   ConLeche.HoleSpineLanding \
@@ -3947,21 +3923,11 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceNodeHoleValue \
   ConLeche.SourceNodeHoleIndexArity \
   ConLeche.SourceNodeLanding \
-  ConLeche.NestedStoredCoverage \
-  ConLeche.NestedStoredPresentation \
-  ConLeche.NestedSignedContext \
-  ConLeche.NestedSignedGrowth \
-  ConLeche.AcceptedNestedPresentation \
   ConLeche.StoredCarrierPresentation \
   ConLeche.SourceNestedTypedDomains \
   ConLeche.SourceNestedRawFieldDomains \
   ConLeche.SourceNestedRawPayload \
-  ConLeche.NestedBlockUnits \
   ConLeche.NestedTelescopeLengths \
-  ConLeche.NestedConstructedFields \
-  ConLeche.NestedBlockFields \
-  ConLeche.NestedBlockTables \
-  ConLeche.NestedBlockEtaTargets \
   ConLeche.SourceNodeChildOwner \
   ConLeche.SourceNodeAdmissionDrop \
   ConLeche.SourceNodeIndexDomains \
@@ -3972,16 +3938,6 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceNodeGroupAdmission \
   ConLeche.SourceNodeChildAdmission \
   ConLeche.NestedFieldLeaf \
-  ConLeche.NestedFinalReadings \
-  ConLeche.NestedStructurePresentation \
-  ConLeche.NestedStructurePayload \
-  ConLeche.NestedBlockProjection \
-  ConLeche.NestedConstructorReading \
-  ConLeche.NestedBlockEta \
-  ConLeche.NestedBlockData \
-  ConLeche.NestedBlockPreservation \
-  ConLeche.NestedBlockFoundation \
-  ConLeche.NestedSignedFoundation \
   ConLeche.NestedFieldPathReading \
   ConLeche.SourceNestedFieldCall \
   ConLeche.GeneratedCallData \
@@ -4028,7 +3984,6 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceMatchedNodeMetadata \
   ConLeche.StoredParameterLevels \
   ConLeche.SourceMatchedClassFrame \
-  ConLeche.SourceSignedPinnedNode \
   ConLeche.CallDepthMove \
   ConLeche.CallK53Move \
   ConLeche.CallErasedSyntax \
@@ -4084,16 +4039,11 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceReturnedClassCoverage \
   ConLeche.SourceOwnClassData \
   ConLeche.SourceExternalContextGrowth \
-  ConLeche.SourceConstructorContext \
   ConLeche.NestedContextSyntax \
   ConLeche.SourceContextValuation \
   ConLeche.SourceReturnedOwnMetadata \
-  ConLeche.SourceConstructedOwnClass \
   ConLeche.SourceRootCandidateAdmission \
   ConLeche.SourceModelContext \
-  ConLeche.SourceConstructedRootContext \
-  ConLeche.SourceConstructedRootAdmission \
-  ConLeche.SourceConstructedRootVisit \
   ConLeche.SourceSupportedReflection \
   ConLeche.NestedStackSupport \
   ConLeche.NestedGroupSupport \
@@ -4103,8 +4053,6 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceOwnClassRecords \
   ConLeche.NestedRootVisits \
   ConLeche.SourcePassVisitForest \
-  ConLeche.SourceConstructedPassForest \
-  ConLeche.SourceConstructedCallForest \
   ConLeche.SourceIndependentContextReflection \
   ConLeche.SourceNestedGroupReflection \
   ConLeche.SourceNodeReadyMotive \
@@ -4113,12 +4061,9 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceNodeReadiness \
   ConLeche.SourceNodeContextReflection \
   ConLeche.SourceAcceptedRootReflection \
-  ConLeche.SourceConstructedContextReflection \
   ConLeche.SourceReflectedConstructorVisit \
   ConLeche.SourceReturnedConstructorExecution \
-  ConLeche.SourceConstructedOwnExecution \
   ConLeche.SourceForestReadiness \
-  ConLeche.SourceConstructedForestReflection \
   ConLeche.SourceNodeParameterExtension \
   ConLeche.SourceReflectedNodeTransfer \
   ConLeche.SourceReflectedNodeVisit \
@@ -4130,11 +4075,7 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceMemberCallee \
   ConLeche.SourceExecutedNodeRuns \
   ConLeche.SourceReflectedNodeVisitUniform \
-  ConLeche.SourceConstructedNodeData \
-  ConLeche.SourceConstructedOutsideVisit \
-  ConLeche.SourceConstructedNodeTransfer \
   ConLeche.SourceOwnBlockAppend \
-  ConLeche.SourceConstructedFullContext \
   ConLeche.SourceNodeExternalNames \
   ConLeche.SourceAncestorCallee \
   ConLeche.SourceNodeMatchReindex \
@@ -4143,11 +4084,7 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceNamedApplicationExtension \
   ConLeche.SourceReflectedGroupContext \
   ConLeche.SourceReflectedNodeContexts \
-  ConLeche.SourceConstructedPrefixContext \
   ConLeche.SourceReflectedTrueParameters \
-  ConLeche.SourceConstructedTrueContexts \
-  ConLeche.SourceConstructedTrueParameters \
-  ConLeche.SourceConstructedNodeState \
   ConLeche.SourceFieldRootVisits \
   ConLeche.SourceGeneratedRetainedVisitReading \
   ConLeche.SourceExecutedCallVisit \
@@ -4163,64 +4100,21 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceHoleFrameReindex \
   ConLeche.NestedVisitRoots \
   ConLeche.SourceReflectedNodeVisitRoots \
-  ConLeche.SourceConstructedChildAdmission \
-  ConLeche.SourceConstructedOwnParameters \
-  ConLeche.SourceConstructedOutsideRoots \
-  ConLeche.SourceConstructedOutsideCandidate \
-  ConLeche.SourceConstructedNodeAdmission \
-  ConLeche.SourceConstructedNodeTop \
-  ConLeche.SourceConstructedHoleRelation \
-  ConLeche.SourceConstructedTrueTransfer \
-  ConLeche.SourceConstructedNodeKit \
-  ConLeche.SourceReflectedClassParameters \
   ConLeche.SourcePassContextParameters \
-  ConLeche.SourceConstructedClassParameters \
   ConLeche.ClassComparisonPrefix \
   ConLeche.SourceMatchedParameterClassFrame \
   ConLeche.SourceMatchedParameterClassData \
   ConLeche.SourcePassGeneratorClosure \
   ConLeche.SourceExecutedNodeScopes \
   ConLeche.SourceReturnedBoundedPrefix \
-  ConLeche.SourceConstructedGenerator \
-  ConLeche.SourceConstructedFormerSignatures \
-  ConLeche.SourceConstructedClassContext \
-  ConLeche.SourceConstructedOutsideClassData \
-  ConLeche.SourceConstructedClassData \
   ConLeche.NestedRootVisitRoots \
-  ConLeche.SourceConstructedRootCandidate \
-  ConLeche.SourceConstructedKitLands \
-  ConLeche.SourceConstructedCallFacts \
-  ConLeche.SourceConstructedCandidateLanding \
-  ConLeche.SourceConstructedCallTargets \
-  ConLeche.SourceConstructedCallVisit \
   ConLeche.SourceExecutedClassCoverage \
-  ConLeche.SourceConstructedClassCoordinates \
-  ConLeche.SourceConstructedClassKitData \
-  ConLeche.SourceConstructedClassPoint \
-  ConLeche.SourceConstructedClassStorage \
-  ConLeche.SourceConstructedClassDecoding \
-  ConLeche.SourceConstructedClassUniverse \
-  ConLeche.SourceConstructedClassGraphData \
   ConLeche.SourceClassConstructorEntries \
-  ConLeche.SourceConstructedCallerVisit \
-  ConLeche.SourceConstructedOutsideEntries \
-  ConLeche.SourceConstructedOwnEntries \
-  ConLeche.SourceConstructedClassConstructorBound \
-  ConLeche.SourceConstructedCallerClass \
-  ConLeche.SourceConstructedCallLanding \
-  ConLeche.SourceConstructedClassInd \
-  ConLeche.SourceConstructedClassInduction \
-  ConLeche.SourceConstructedClassGraph \
   ConLeche.GeneratedClassRecursorValue \
-  ConLeche.SourceConstructedClassGuard \
-  ConLeche.SourceConstructedCurriedGraph \
   ConLeche.SourceClassLevelReading \
-  ConLeche.SourceConstructedClassReading \
   ConLeche.GeneratedCallLevelReading \
-  ConLeche.SourceConstructedClassLevelReading \
   ConLeche.GeneratedClassGraphTransfer \
   ConLeche.GeneratedClassLevelValue \
-  ConLeche.SourceConstructedCurriedLevelValue \
   ConLeche.GeneratedIHDepth \
   ConLeche.GeneratedCallIHReading \
   ConLeche.GeneratedMinorDepth \
@@ -4231,52 +4125,233 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.StoredPreservingTelescope \
   ConLeche.StoredGeneratedIndexReading \
   ConLeche.StoredGeneratedMajorReading \
-  ConLeche.SourceConstructedOutsideSelection \
-  ConLeche.SourceConstructedOwnSelection \
-  ConLeche.SourceConstructedGeneratedSelection \
-  ConLeche.SourceConstructedGeneratedFrame \
   ConLeche.StoredUniverseProducts \
-  ConLeche.SourceConstructedGeneratedReading \
   ConLeche.StoredIndexProjection \
   ConLeche.SourceCarrierValuation \
   ConLeche.SourceStoredCarrierValuation \
   ConLeche.SourceTrueCallIndex \
   ConLeche.GeneratedClassMinor \
-  ConLeche.SourceConstructedCurriedType \
-  ConLeche.SourceConstructedCarrierValuation \
   ConLeche.GeneratedClassHypothesis \
-  ConLeche.SourceConstructedFullVisit \
   ConLeche.SourceProgressiveNodes \
   ConLeche.SourceTrueCallFrame \
   ConLeche.SourceTrueFieldCall \
   ConLeche.SourceTrueRetainedCall \
   ConLeche.GeneratedClassMinorLevels \
-  ConLeche.SourceConstructedRecursorValue \
-  ConLeche.SourceConstructedRecursorDeclarations \
   ConLeche.SourceTrueCallEntry \
   ConLeche.SourceGeneratedTrueVisitReading \
   ConLeche.SourceExecutedTrueCallVisit \
   ConLeche.SourceExecutedProgressiveNodes \
+  ConLeche.GeneratedClassBound \
+  ConLeche.GeneratedCallRuntime \
+  ConLeche.GeneratedClassRuntime \
+  ConLeche.SourceMatchedParameterClassIndex \
+  ConLeche.SourceTrueValuation \
+  ConLeche.SourceTrueContainerLanding \
+  ConLeche.SourceTrueCallLanding \
+  ConLeche.GeneratedCallRuntimeScopes \
+  ConLeche.GeneratedClassRuleReading \
+  ConLeche.GeneratedCallRuntimeList \
+  ConLeche.GeneratedCallSupport \
+  ConLeche.GeneratedCallRuntimeGrowth \
+  ConLeche.GeneratedCallCallees \
+  ConLeche.GeneratedMinorInputScopes \
+  ConLeche.GeneratedMinorNameSelection \
+  ConLeche.ContainerCtorLookup \
+  ConLeche.GeneratedMinorNameSupport \
+  ConLeche.CanonicalTelescopeShape \
+  ConLeche.CanonicalConstructorDomains \
+  ConLeche.StoredConstructorImage \
+  ConLeche.StoredConstructorRawFields \
+  ConLeche.StoredGeneratedConstructorFields \
+  ConLeche.GeneratedClassRuleSpine \
+  ConLeche.GeneratedClassSpineFit \
+  ConLeche.GeneratedRowMotive \
+  ConLeche.CanonicalResultArguments \
+  ConLeche.CanonicalConstructorResults \
+  ConLeche.StoredConstructorRawResults \
+  ConLeche.StoredGeneratedConstructorResults \
+  ConLeche.ContainerConstructorResult \
+  ConLeche.StoredUniverseResults \
+  ConLeche.StoredDeclaredRestriction \
+  ConLeche.StoredConstructorRestriction \
+  ConLeche.StoredConstructorApplication \
+  ConLeche.StoredFittedProjection \
+  ConLeche.StoredClassPresentation \
+  ConLeche.SourceAssignedRecursorReading \
+  ConLeche.SourceReturnedSingletonGuard \
+  ConLeche.SourceRawSingletonFields \
+  ConLeche.ResolvedSpine \
+  ConLeche.StoredCheckedSingletonFields \
+  ConLeche.StoredCertifiedPayload \
+  ConLeche.StoredPlainFirePayload \
+  ConLeche.StoredRuntimeResultIndices \
+  ConLeche.StoredCaseThreeIndex \
+  ConLeche.StoredRuntimeConstructorApplication \
+  ConLeche.StoredIndexVectorFit \
+  ConLeche.NestedFireUniverse \
+  ConLeche.StoredFireCertificates \
+  ConLeche.SourceNestedPinReading \
+  ConLeche.SourceFireParameters \
+  ConLeche.StoredComparedFirePayload \
+  ConLeche.SourceEtaBuilder \
+  ConLeche.StoredConstructorRuntime \
+  ConLeche.SourceSignedFoundation \
+  ConLeche.SourceSignedContext \
+  ConLeche.SourceSelectedClassParameters \
+  ConLeche.SourceSelectedClassFrame \
+  ConLeche.SourceGeneratedClassFrame \
+  ConLeche.SourcePrefixClassFrame \
+  ConLeche.SourceCanonicalPrefixFrame \
+  ConLeche.SourceSignedNestedMono \
+  ConLeche.SourceSelectedPreservingLeaf \
+  ConLeche.SourceSelectedClassLeaf \
+  ConLeche.SourceSignedClasses \
+  ConLeche.SourceSignedOrdinary \
+  ConLeche.SourceSignedValues \
+  ConLeche.SourceSignedAxioms \
+  ConLeche.SourceSignedNestedAccess \
+  ConLeche.SourceSignedNestedBlock \
+  ConLeche.NestedAcceptedOperator \
+  ConLeche.GeneralNestedOperator \
+  ConLeche.SourceSignedNodeAdmission \
+  ConLeche.NestedAcceptedConstructor \
+  ConLeche.NestedCurriedConstructor \
+  ConLeche.NestedConstructorBatch \
+  ConLeche.GeneralNestedConstructorStage \
+  ConLeche.SourceSignedAdmittedNode \
+  ConLeche.NestedConstructorServices \
+  ConLeche.AcceptedNestedConstructors \
+  ConLeche.NestedConstructorConstruction \
+  ConLeche.NestedStoredParameters \
+  ConLeche.NestedStoredDatum \
+  ConLeche.NestedStageReadings \
+  ConLeche.SourceSignedNodeTransfer \
+  ConLeche.SourceNodeTransfer \
+  ConLeche.NestedStoredIndices \
+  ConLeche.NestedStoredFieldReading \
+  ConLeche.NestedStoredFields \
+  ConLeche.NestedStoredResultFit \
+  ConLeche.NestedStoredOperator \
+  ConLeche.NestedStoredScopes \
+  ConLeche.NestedStoredValueFrames \
+  ConLeche.NestedStoredLeaf \
+  ConLeche.NestedStoredConstructorParams \
+  ConLeche.NestedStoredConstructorValue \
+  ConLeche.NestedStoredClause \
+  ConLeche.NestedStoredLevelSyntax \
+  ConLeche.NestedStoredSignature \
+  ConLeche.NestedStoredSyntax \
+  ConLeche.NestedStoredMetadata \
+  ConLeche.NestedStoredLevels \
+  ConLeche.NestedStoredHoleContext \
+  ConLeche.NestedStoredCtorMetadata \
+  ConLeche.NestedStoredCtorContext \
+  ConLeche.NestedStoredCtorCanonical \
+  ConLeche.NestedStoredCtorReading \
+  ConLeche.NestedStoredCoverage \
+  ConLeche.NestedStoredPresentation \
+  ConLeche.NestedSignedContext \
+  ConLeche.NestedSignedGrowth \
+  ConLeche.AcceptedNestedPresentation \
+  ConLeche.NestedBlockUnits \
+  ConLeche.NestedConstructedFields \
+  ConLeche.NestedBlockFields \
+  ConLeche.NestedBlockTables \
+  ConLeche.NestedBlockEtaTargets \
+  ConLeche.NestedFinalReadings \
+  ConLeche.NestedStructurePresentation \
+  ConLeche.NestedStructurePayload \
+  ConLeche.NestedBlockProjection \
+  ConLeche.NestedConstructorReading \
+  ConLeche.NestedBlockEta \
+  ConLeche.NestedBlockData \
+  ConLeche.NestedBlockPreservation \
+  ConLeche.NestedBlockFoundation \
+  ConLeche.SourceSignedPinnedNode \
+  ConLeche.SourceConstructorContext \
+  ConLeche.SourceConstructedOwnClass \
+  ConLeche.SourceConstructedRootContext \
+  ConLeche.SourceConstructedRootAdmission \
+  ConLeche.SourceConstructedRootVisit \
+  ConLeche.SourceConstructedPassForest \
+  ConLeche.SourceConstructedCallForest \
+  ConLeche.SourceConstructedContextReflection \
+  ConLeche.SourceConstructedOwnExecution \
+  ConLeche.SourceConstructedForestReflection \
+  ConLeche.SourceConstructedNodeData \
+  ConLeche.SourceConstructedOutsideVisit \
+  ConLeche.SourceConstructedNodeTransfer \
+  ConLeche.SourceConstructedFullContext \
+  ConLeche.SourceConstructedPrefixContext \
+  ConLeche.SourceConstructedTrueContexts \
+  ConLeche.SourceConstructedTrueParameters \
+  ConLeche.SourceConstructedNodeState \
+  ConLeche.SourceConstructedChildAdmission \
+  ConLeche.SourceConstructedOwnParameters \
+  ConLeche.SourceConstructedOutsideRoots \
+  ConLeche.SourceConstructedOutsideCandidate \
+  ConLeche.SourceConstructedNodeAdmission \
+  ConLeche.SourceConstructedNodeTop \
+  ConLeche.SourceConstructedHoleRelation \
+  ConLeche.SourceConstructedTrueTransfer \
+  ConLeche.SourceConstructedNodeKit \
+  ConLeche.SourceReflectedClassParameters \
+  ConLeche.SourceConstructedClassParameters \
+  ConLeche.SourceConstructedGenerator \
+  ConLeche.SourceConstructedFormerSignatures \
+  ConLeche.SourceConstructedClassContext \
+  ConLeche.SourceConstructedOutsideClassData \
+  ConLeche.SourceConstructedClassData \
+  ConLeche.SourceConstructedRootCandidate \
+  ConLeche.SourceConstructedKitLands \
+  ConLeche.SourceConstructedCallFacts \
+  ConLeche.SourceConstructedCandidateLanding \
+  ConLeche.SourceConstructedCallTargets \
+  ConLeche.SourceConstructedCallVisit \
+  ConLeche.SourceConstructedClassCoordinates \
+  ConLeche.SourceConstructedClassKitData \
+  ConLeche.SourceConstructedClassPoint \
+  ConLeche.SourceConstructedClassStorage \
+  ConLeche.SourceConstructedClassDecoding \
+  ConLeche.SourceConstructedClassUniverse \
+  ConLeche.SourceConstructedClassGraphData \
+  ConLeche.SourceConstructedCallerVisit \
+  ConLeche.SourceConstructedOutsideEntries \
+  ConLeche.SourceConstructedOwnEntries \
+  ConLeche.SourceConstructedClassConstructorBound \
+  ConLeche.SourceConstructedCallerClass \
+  ConLeche.SourceConstructedCallLanding \
+  ConLeche.SourceConstructedClassInd \
+  ConLeche.SourceConstructedClassInduction \
+  ConLeche.SourceConstructedClassGraph \
+  ConLeche.SourceConstructedClassGuard \
+  ConLeche.SourceConstructedCurriedGraph \
+  ConLeche.SourceConstructedClassReading \
+  ConLeche.SourceConstructedClassLevelReading \
+  ConLeche.SourceConstructedCurriedLevelValue \
+  ConLeche.SourceConstructedOutsideSelection \
+  ConLeche.SourceConstructedOwnSelection \
+  ConLeche.SourceConstructedGeneratedSelection \
+  ConLeche.SourceConstructedGeneratedFrame \
+  ConLeche.SourceConstructedGeneratedReading \
+  ConLeche.SourceConstructedCurriedType \
+  ConLeche.SourceConstructedCarrierValuation \
+  ConLeche.SourceConstructedFullVisit \
+  ConLeche.SourceConstructedRecursorValue \
+  ConLeche.SourceConstructedRecursorDeclarations \
   ConLeche.SourceConstructedFullCaller \
   ConLeche.SourceConstructedFullCallerClass \
   ConLeche.SourceConstructedTrueCallVisit \
-  ConLeche.GeneratedClassBound \
   ConLeche.SourceConstructedMotiveRange \
   ConLeche.SourceConstructedClassBound \
   ConLeche.SourceConstructedRecursorTyping \
   ConLeche.SourceConstructedNamedRecursor \
   ConLeche.SourceConstructedRecursorModel \
   ConLeche.SourceConstructedRecursorReading \
-  ConLeche.GeneratedCallRuntime \
-  ConLeche.GeneratedClassRuntime \
-  ConLeche.SourceMatchedParameterClassIndex \
   ConLeche.SourceConstructedOutsideIndexFit \
   ConLeche.SourceConstructedClassIndexFit \
-  ConLeche.SourceTrueValuation \
   ConLeche.SourceConstructedTrueGroupContext \
   ConLeche.SourceConstructedTrueValuation \
-  ConLeche.SourceTrueContainerLanding \
-  ConLeche.SourceTrueCallLanding \
   ConLeche.SourceConstructedTrueLanding \
   ConLeche.SourceConstructedTrueCallerClass \
   ConLeche.SourceConstructedCallTyping \
@@ -4286,77 +4361,43 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceConstructedCallRowTargets \
   ConLeche.SourceConstructedHypothesisRuntime \
   ConLeche.SourceConstructedHypothesisDomain \
-  ConLeche.GeneratedCallRuntimeScopes \
-  ConLeche.GeneratedClassRuleReading \
-  ConLeche.GeneratedCallRuntimeList \
   ConLeche.SourceConstructedParameterOpeners \
   ConLeche.SourceConstructedRecursivePrefix \
-  ConLeche.GeneratedCallSupport \
-  ConLeche.GeneratedCallRuntimeGrowth \
-  ConLeche.GeneratedCallCallees \
   ConLeche.SourceConstructedCallRuntimeList \
   ConLeche.SourceConstructedRuleInputs \
-  ConLeche.GeneratedMinorInputScopes \
-  ConLeche.GeneratedMinorNameSelection \
-  ConLeche.ContainerCtorLookup \
   ConLeche.SourceReturnedConstructorLookup \
   ConLeche.SourceConstructedMinorInputs \
-  ConLeche.GeneratedMinorNameSupport \
   ConLeche.SourceConstructedMinorSelection \
   ConLeche.SourceConstructedMinorScopes \
   ConLeche.SourceConstructedCallSupport \
   ConLeche.SourceConstructedRuleReading \
-  ConLeche.CanonicalTelescopeShape \
-  ConLeche.CanonicalConstructorDomains \
-  ConLeche.StoredConstructorImage \
-  ConLeche.StoredConstructorRawFields \
-  ConLeche.StoredGeneratedConstructorFields \
-  ConLeche.GeneratedClassRuleSpine \
   ConLeche.SourceConstructedMiddleServices \
   ConLeche.SourceConstructedBareRuleTyping \
   ConLeche.SourceConstructedRuleSpine \
-  ConLeche.GeneratedClassSpineFit \
   ConLeche.SourceConstructedRuntimeFit \
   ConLeche.SourceConstructedConstructorEntry \
   ConLeche.SourceConstructedConstructorSpecialization \
   ConLeche.SourceConstructedRawFieldFit \
   ConLeche.SourceConstructedRuleComputation \
-  ConLeche.GeneratedRowMotive \
   ConLeche.SourceConstructedMinorApplication \
-  ConLeche.CanonicalResultArguments \
-  ConLeche.CanonicalConstructorResults \
-  ConLeche.StoredConstructorRawResults \
   ConLeche.SourceConstructedCallFit \
   ConLeche.SourceConstructedRuleEquation \
   ConLeche.NestedEtaFabrication \
   ConLeche.NestedRecursorTableModel \
   ConLeche.NestedEtaPreparation \
   ConLeche.NestedOwnMajorPreparation \
-  ConLeche.StoredGeneratedConstructorResults \
-  ConLeche.ContainerConstructorResult \
-  ConLeche.StoredUniverseResults \
   ConLeche.SourceConstructedRawResultIndices \
-  ConLeche.StoredDeclaredRestriction \
-  ConLeche.StoredConstructorRestriction \
-  ConLeche.StoredConstructorApplication \
-  ConLeche.StoredFittedProjection \
   ConLeche.SourceConstructedConstructorApplication \
   ConLeche.SourceConstructedMinorBound \
   ConLeche.SourceConstructedClassStep \
   ConLeche.SourceConstructedOrdinaryModel \
-  ConLeche.StoredClassPresentation \
   ConLeche.SourceConstructedCarrierPresentation \
   ConLeche.NestedRuntimeConstructor \
-  ConLeche.SourceAssignedRecursorReading \
   ConLeche.SourceAssignedRecursivePrefix \
   ConLeche.SourceAssignedCallRuntimeList \
   ConLeche.SourceAssignedRuleReading \
   ConLeche.SourceAssignedRuleSpine \
   ConLeche.SourceAssignedRuleComputation \
-  ConLeche.SourceReturnedSingletonGuard \
-  ConLeche.SourceRawSingletonFields \
-  ConLeche.ResolvedSpine \
-  ConLeche.StoredCheckedSingletonFields \
   ConLeche.NestedStoredSingleton \
   ConLeche.SourceConstructedClassSingleton \
   ConLeche.SourceConstructedActualGraph \
@@ -4368,6 +4409,35 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceConstructedActualNamedRecursor \
   ConLeche.SourceConstructedActualRecursorModel \
   ConLeche.SourceConstructedActualRuntime \
-  ConLeche.SourceConstructedActualModel
+  ConLeche.SourceConstructedActualModel \
+  ConLeche.NestedOwnRuleOrigins \
+  ConLeche.NestedOwnPositiveStep \
+  ConLeche.SourceConstructedNullaryPresentation \
+  ConLeche.NestedOwnRuleK \
+  ConLeche.NestedOwnKStep \
+  ConLeche.NestedOwnCaseThreeFit \
+  ConLeche.SourceConstructedCarrierAgreement \
+  ConLeche.NestedOwnCaseThreeStep \
+  ConLeche.NestedOwnRuleUniverse \
+  ConLeche.NestedOwnRecursorEvidence \
+  ConLeche.SourceBasisEtaBuilder \
+  ConLeche.SourceBasisConstructorRuntime \
+  ConLeche.SourceBasisRuntimeCoverage \
+  ConLeche.SourceSignedBasis \
+  ConLeche.GeneralBlockEtaBuilder \
+  ConLeche.StoredIndexedRuntime \
+  ConLeche.GeneralStoredRuntime \
+  ConLeche.GeneralSignedBlockFoundation \
+  ConLeche.SourceSignedFlatFold \
+  ConLeche.SourceSignedCached \
+  ConLeche.SourceSignedDefault \
+  ConLeche.SourceSignedPrelude \
+  ConLeche.NestedBlockEtaBuilder \
+  ConLeche.NestedStoredRuntime \
+  ConLeche.NestedSignedFoundation \
+  ConLeche.StoredConstructorSlots \
+  ConLeche.SourceStoredEtaPreparation \
+  ConLeche.SourceStoredConstructorShape \
+  ConLeche.SourceConstructedPositiveStep
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

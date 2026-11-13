@@ -23,6 +23,7 @@ From ConLeche Require Import GeneralStoredSignature.
 From ConLeche Require Import StoredFormerSyntax.
 From ConLeche Require Import GeneralStoredSyntax.
 From ConLeche Require Import StoredCtorCoverage GeneralStoredCtorReading StoredFormerLevels GeneralStoredLevels.
+From ConLeche Require Import GeneralBlockEtaBuilder GeneralStoredRuntime StoredConstructorRuntime.
 Import ListNotations.
 Unset Implicit Arguments.
 Module GeneralSignedBlockFoundation.
@@ -115,6 +116,16 @@ Proof.
     + intros d member;destruct member as[<-|[]].
       exact(GeneralStoredLevels.constructed C M H env old mode fuel sourceNp decl raw q out built
         shape installed verified accepted).
+  - exact(GeneralBlockEtaBuilder.installed C M H env old mode fuel sourceNp decl raw q out built
+      shape installed resolution verified accepted OccChoice TupleExt TreeMeta tail
+      (SourceSignedFoundation.eta_builders C M H env old signed)).
+  - change(StoredConstructorRuntime.Coverage C M H out(em_cval next)(SourceStoredFoundation.blocks C M H env old prior++[datum])).
+    apply StoredConstructorRuntime.coverage_append.
+    + exact(StoredConstructorRuntime.coverage_extension C M H env(em_cval old)out(em_cval next)_ growth
+        (SourceSignedFoundation.constructor_runtime C M H env old signed)).
+    + intros d member;destruct member as[<-|[]].
+      exact(GeneralStoredRuntime.constructed C M H env old mode fuel sourceNp decl raw q out built
+        shape installed resolution verified accepted TupleExt OccChoice TreeMeta).
 Qed.
 End Foundation.
 End GeneralSignedBlockFoundation.

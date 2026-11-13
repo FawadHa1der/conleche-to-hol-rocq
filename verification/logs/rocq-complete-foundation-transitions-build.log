@@ -45381,3 +45381,813 @@ Closed under the global context
 Closed under the global context
 Closed under the global context
 EXIT 0 seconds 7.81 peakKiB 2110644
+BUILD NestedOwnRuleOrigins
+Closed under the global context
+EXIT 0 seconds 3.54 peakKiB 1676824
+BUILD NestedOwnPositiveStep
+File "./NestedOwnPositiveStep.v", line 107, characters 116-117:
+Error: Syntax error: '|' or ']' expected (in [or_and_intropattern]).
+
+EXIT 1 seconds 3.54 peakKiB 1740916
+BUILD NestedOwnPositiveStep
+File "./NestedOwnPositiveStep.v", line 160, characters 4-197:
+Error: No applicable tactic.
+
+EXIT 1 seconds 3.56 peakKiB 1751664
+BUILD NestedOwnPositiveStep
+File "./NestedOwnPositiveStep.v", line 162, characters 12-26:
+Error: Found no subterm matching
+"interp (em_cval nextModel) next theta rho (readAt dep prepared)"
+in the current goal.
+
+EXIT 1 seconds 3.36 peakKiB 1750944
+BUILD NestedOwnPositiveStep
+Closed under the global context
+EXIT 0 seconds 5.41 peakKiB 1990900
+BUILD SourceConstructedNullaryPresentation
+File "./SourceConstructedNullaryPresentation.v", line 94, characters 4-248:
+Error: Found no subterm matching
+"StoredLfpDatum.constructorCount (datum c) (member c)" in bound.
+
+EXIT 1 seconds 3.31 peakKiB 1990900
+BUILD SourceConstructedNullaryPresentation
+File "./SourceConstructedNullaryPresentation.v", line 105, characters 2-51:
+Error: Found no subterm matching
+"length (StoredLfpDatum.fields (datum c) (levels c) (member c) 0)" in count.
+
+EXIT 1 seconds 3.56 peakKiB 1723804
+BUILD SourceConstructedNullaryPresentation
+Closed under the global context
+EXIT 0 seconds 4.56 peakKiB 1855800
+BUILD NestedOwnRuleK
+Closed under the global context
+EXIT 0 seconds 3.55 peakKiB 1855800
+BUILD NestedOwnKStep
+Closed under the global context
+EXIT 0 seconds 5.8 peakKiB 1978460
+BUILD StoredCertifiedPayload
+Closed under the global context
+EXIT 0 seconds 1.29 peakKiB 782772
+BUILD StoredPlainFirePayload
+File "./StoredPlainFirePayload.v", line 34, characters 58-75:
+Error: The reference SourceClaims.Full was not found in the current
+environment.
+
+EXIT 1 seconds 1.27 peakKiB 779344
+BUILD StoredPlainFirePayload
+File "./StoredPlainFirePayload.v", line 103, characters 36-46:
+Error: No such assumption.
+
+EXIT 1 seconds 1.26 peakKiB 823688
+BUILD StoredPlainFirePayload
+Closed under the global context
+EXIT 0 seconds 1.51 peakKiB 855892
+BUILD StoredRuntimeResultIndices
+File "./StoredRuntimeResultIndices.v", line 47, characters 2-200:
+Error: Found no subterm matching
+"map
+   (interp (StoredLfpDatum.frozenValues datum)
+      (StoredLfpDatum.frozenEnv datum) psi
+      (HoleMonotonicity.consList fs
+         (StoredLfpDatum.frame C M H datum psi
+            (HoleMonotonicity.consList ps base)
+            (StoredLfpDatum.carrier C M H datum psi
+               (HoleMonotonicity.consList ps base)))))
+   (StoredLfpDatum.resultIndices datum psi c j)"
+in the current goal.
+
+EXIT 1 seconds 1.01 peakKiB 707056
+BUILD StoredRuntimeResultIndices
+Closed under the global context
+EXIT 0 seconds 1.26 peakKiB 783260
+BUILD StoredCaseThreeIndex
+File "./StoredCaseThreeIndex.v", line 60, characters 2-31:
+Error: Found no subterm matching
+"map
+   (interp values frozen psi
+      (HoleMonotonicity.consList fs
+         (StoredLfpDatum.frame C M H datum psi frame
+            (StoredLfpDatum.carrier C M H datum psi frame))))
+   (StoredLfpDatum.resultIndices datum psi c j)"
+in actualFit.
+
+EXIT 1 seconds 0.25 peakKiB 442856
+BUILD StoredCaseThreeIndex
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 461860
+BUILD StoredRuntimeConstructorApplication
+File "./StoredRuntimeConstructorApplication.v", line 63, characters 87-88:
+Error: Cannot infer this placeholder of type "V" in
+environment:
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+env : Env
+model : EnvModel env
+datum : StoredLfpDatum.Data V
+clause : StoredLfpDatum.Clause C M H datum cval
+signature : StoredFormerSignature.Holds C M H datum cval
+syntax : StoredFormerSyntax.Holds env cval datum
+levels : StoredFormerLevels.Holds env cval datum
+names : length (StoredLfpDatum.names datum) = StoredLfpDatum.members datum
+next : Env
+nextModel : EnvModel next
+extension : SourceModelExtension.Holds env cval next (em_cval nextModel)
+c, j : nat
+cv : ConstantVal
+np, nf : nat
+entry : StoredConstructorReading.Entry C M H datum env c j cv np nf
+member : c < StoredLfpDatum.members datum
+selected : j < StoredLfpDatum.constructorCount datum c
+psi : Name -> nat
+base : nat -> V
+ps, fs : list V
+count : length ps = np
+parameters :
+  StoredLfpDatum.ParameterSat C M H datum psi
+    (HoleMonotonicity.consList ps base)
+payload :
+  HoleMonotonicity.SpineFit (StoredLfpDatum.frozenValues datum)
+    (StoredLfpDatum.frozenEnv datum) psi
+    (StoredLfpDatum.frame C M H datum psi (HoleMonotonicity.consList ps base)
+       (StoredLfpDatum.carrier C M H datum psi
+          (HoleMonotonicity.consList ps base)))
+    (StoredLfpDatum.fields datum psi c j) fs
+theta : Name -> nat
+us : list Level
+rho : nat -> V
+dep : nat
+args : list Expr
+agree :
+  forall n : Name,
+  In n (cv_lparams cv) -> Level_substFn theta (cv_lparams cv) us n = psi n
+values :
+  map
+    (fun a : Expr =>
+     interp (em_cval nextModel) next theta rho (OpenTyping.readAt dep a))
+    args =
+  ps ++ fs
+lookup :
+  Env_find env (StoredLfpDatum.constructorName datum c j) =
+  Some (CICtor cv np nf)
+named : cv_name cv = StoredLfpDatum.constructorName datum c j
+found : Env_find env (cv_name cv) = Some (CICtor cv np nf)
+
+EXIT 1 seconds 1.01 peakKiB 708052
+BUILD StoredRuntimeConstructorApplication
+Closed under the global context
+EXIT 0 seconds 1.26 peakKiB 786180
+BUILD StoredIndexVectorFit
+File "./StoredIndexVectorFit.v", line 38, characters 40-53:
+Error: Found no subterm matching
+"map
+   (interp (StoredLfpDatum.frozenValues datum)
+      (StoredLfpDatum.frozenEnv datum) psi
+      (HoleMonotonicity.consList fs
+         (StoredLfpDatum.frame C M H datum psi rho
+            (StoredLfpDatum.carrier C M H datum psi rho))))
+   (StoredLfpDatum.resultIndices datum psi c j)"
+in the current goal.
+
+EXIT 1 seconds 0.26 peakKiB 370612
+BUILD StoredIndexVectorFit
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 447884
+BUILD NestedOwnCaseThreeFit
+File "./NestedOwnCaseThreeFit.v", line 102, characters 2-25:
+Error: The reference IotaExecution.iotaCase3 was not found in the current
+environment.
+
+EXIT 1 seconds 3.81 peakKiB 1741168
+BUILD NestedOwnCaseThreeFit
+File "./NestedOwnCaseThreeFit.v", line 175, characters 11-52:
+Error: The reference SourceConstructedConstructorEntry.checked was not found
+in the current environment. Did you mean
+SourceConstructedOwnSelection.checked, SourceConstructedClassGuard.checked,
+SourceConstructedClassContext.checked, SourceConstructedClassBound.checked,
+SourceConstructedGeneratedFrame.checked,
+SourceConstructedClassUniverse.checked or SourceConstructedClassStep.checked?
+
+EXIT 1 seconds 4.02 peakKiB 1756900
+BUILD NestedOwnCaseThreeFit
+File "./NestedOwnCaseThreeFit.v", line 180, characters 4-245:
+Error: Found no subterm matching
+"StoredLfpDatum.constructorCount
+   (SourceCanonicalClasses.datum own allBlocks envC recs c)
+   (SourceCanonicalClasses.member own allBlocks envC (passShape q) recs c)"
+in the current goal.
+
+EXIT 1 seconds 3.77 peakKiB 1757244
+BUILD NestedOwnCaseThreeFit
+File "./NestedOwnCaseThreeFit.v", line 235, characters 21-62:
+Error: Found no subterm matching
+"SourceCanonicalClasses.levels envC recs phi c" in the current goal.
+
+EXIT 1 seconds 3.88 peakKiB 1757196
+BUILD SourceConstructedCarrierAgreement
+Closed under the global context
+EXIT 0 seconds 4.55 peakKiB 1845636
+BUILD NestedOwnCaseThreeFit
+Closed under the global context
+EXIT 0 seconds 5.61 peakKiB 1984300
+BUILD NestedOwnCaseThreeStep
+File "./NestedOwnCaseThreeStep.v", line 165, characters 4-25:
+Error: Found no subterm matching
+"interp (em_cval nextModel) next theta rho (readAt dep prepared)"
+in the current goal.
+
+EXIT 1 seconds 4.02 peakKiB 1756464
+BUILD NestedOwnCaseThreeStep
+File "./NestedOwnCaseThreeStep.v", line 169, characters 96-105:
+Error:
+In environment
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+env : Env
+old : EnvModel env
+prior : SourceSignedFoundation.State C M H env old
+mode : CheckMode
+fuel, sourceNp : nat
+decl : list ConstantInfo
+raw : InductiveBlocks.BlockShape
+q : BlockPass
+out : Env
+result :
+  NestedConstructorConstruction.Result C M H env old mode fuel block raw q
+    out
+shape : InductiveBlocks.blockShape sourceNp block = Some raw
+verified : verifiedChecks mode = true
+TupleExt : forall f g : nat -> V, (forall n : nat, f n = g n) -> f = g
+OccChoice : P.Meta (V -> HoleAccessibility.Occ)
+TreeMeta : P.Meta (Accessibility.BT V)
+recs : list (ConstantVal * (TargetMajor * list Expr))
+g : ClassGen
+pre : list Expr
+gens : list ConstantVal
+facts :
+  SourceRecursorWitness.Facts (CoreKnot.opsAt mode fuel) envC 
+    (passShape q) nested (passParams q) (passTable q) 
+    (passReading q) (passClasses q) (passFormers q) block recs g pre gens
+base : nat -> V
+generated :
+  genRecCheck (CoreKnot.opsAt mode fuel) envC (passShape q) nested
+    (passParams q) (passTable q) (passReading q) (passClasses q)
+    (passFormers q) block =
+  ret recs
+next : Env
+nextModel : EnvModel next
+future :
+  SourceModelExtension.Holds out (em_cval model) next (em_cval nextModel)
+theta : Name -> nat
+c : nat
+cv : ConstantVal
+major : TargetMajor
+rhss : list Expr
+m : nat
+us : list Level
+dep : nat
+e, prepared : Expr
+rule : RecRule
+ctorUs : list Level
+actor : ConstantVal
+anp, anf : nat
+runmode : CheckMode
+runops : CheckerOps
+row : nth_error recs c = Some (cv, (major, rhss))
+ownMajor : majorMember major = Some m
+member :
+  In rule
+    (tgtStoredRules (Env_find envC) cv
+       (InductiveBlocks.rulePrefixAt (passShape q) c) major rhss)
+head : getAppFn e = EConst (cv_name cv) us
+count :
+  length (getAppArgs e) = InductiveBlocks.majorIdxAt (passShape q) c + 1
+arity : length us = length (cv_lparams cv)
+red :
+  SourceClaims.Red next nextModel theta dep
+    (nth (InductiveBlocks.majorIdxAt (passShape q) c) 
+       (getAppArgs e) (EBVar 0))
+    prepared
+preparedHead : getAppFn prepared = EConst (rr_ctor rule) ctorUs
+preparedCount :
+  length (getAppArgs prepared) = rr_ctorParams rule + rr_nfields rule
+actorFound : Env_find next (rr_ctor rule) = Some (CICtor actor anp anf)
+ctorArity : length ctorUs = length (cv_lparams actor)
+verifiedRun : verifiedChecks runmode = true
+case3 :
+  IotaExecution.iotaCase3 next rule actor
+    (fst
+       (IotaExecution.recFireComparands rule (cv_lparams cv) us
+          (cv_lparams actor) (getAppArgs e)
+          (InductiveBlocks.rulePrefixAt (passShape q) c))) =
+  true
+fire :
+  IotaExecution.fireCheck runmode runops next dep cv
+    (InductiveBlocks.majorIdxAt (passShape q) c)
+    (InductiveBlocks.rulePrefixAt (passShape q) c) rule actor us ctorUs
+    (getAppArgs e) (getAppArgs prepared) =
+  ret true
+infer :
+  forall a T : Expr,
+  opInfer runops next dep a = ret T ->
+  SourceClaims.Full next nextModel theta dep a T
+equal :
+  forall a b : Expr,
+  opDefEq runops next dep a b = ret true ->
+  SourceClaims.DefEq next nextModel theta dep a b
+cb : c < length recs
+selected : SourceTargetClasses.major recs c = major
+scope :
+  Forall
+    (fun rule : RecRule =>
+     hasFvar (rr_rhs rule) = false /\ bvarBound (rr_rhs rule) = 0)
+    (tgtStoredRules (Env_find envC) cv
+       (InductiveBlocks.rulePrefixAt (passShape q) c) major rhss)
+closed : hasFvar (rr_rhs rule) = false
+bounded : bvarBound (rr_rhs rule) = 0
+inst := instantiateLevels (cv_lparams cv) us (rr_rhs rule) : Expr
+instClosed : hasFvar inst = false
+instBound : bvarBound inst = 0
+framed : SourceFrame.Frame dep e
+outFrame :
+  SourceFrame.Frame dep
+    (mkAppN inst
+       (firstn (InductiveBlocks.rulePrefixAt (passShape q) c) (getAppArgs e) ++
+        skipn (rr_ctorParams rule) (getAppArgs prepared)))
+outLeaves :
+  SourceFrame.LeavesSub
+    (mkAppN inst
+       (firstn (InductiveBlocks.rulePrefixAt (passShape q) c) (getAppArgs e) ++
+        skipn (rr_ctorParams rule) (getAppArgs prepared)))
+    e
+gamma : list Expr
+rho : nat -> V
+compatible : SourceContext.CtxOkS (em_cval nextModel) next theta dep gamma e
+saturated : Sat (em_cval nextModel) next theta gamma rho
+leaves : SourceContext.LeavesGr (em_cval nextModel) next theta dep e rho
+denoted : WellDenoted (em_cval nextModel) next theta rho (readAt dep e)
+nonpoint : interp (em_cval nextModel) next theta rho (readAt dep e) <> pt
+phi := Level_substFn theta (cv_lparams cv) us : Name -> nat
+read :=
+  fun a : Expr => interp (em_cval nextModel) next theta rho (readAt dep a)
+  : Expr -> V
+xs :=
+  map read
+    (firstn (InductiveBlocks.rulePrefixAt (passShape q) c) (getAppArgs e))
+  : list V
+is :=
+  map read
+    (skipn (InductiveBlocks.rulePrefixAt (passShape q) c)
+       (firstn (InductiveBlocks.majorIdxAt (passShape q) c) (getAppArgs e)))
+  : list V
+x :=
+  read
+    (nth (InductiveBlocks.majorIdxAt (passShape q) c) 
+       (getAppArgs e) (EBVar 0))
+  : V
+fs := skipn (rr_ctorParams rule) (map read (getAppArgs prepared)) : list V
+prefixFit :
+  HoleMonotonicity.SpineFit (em_cval middle) envC phi base
+    (FlatTelescopeAccessibility.readFields 0 pre) xs
+indexFit :
+  GeneratedClassRecursorValue.indexFit C M H own allBlocks 
+    (em_cval middle) envC (passShape q) recs phi base xs c is
+majorFit : P.mem C x (P.app C M (carrier phi xs c) (point phi c is))
+indexMember :
+  P.mem C (point phi c is)
+    (SourceCanonicalClasses.indices C M H own allBlocks 
+       (em_cval middle) envC (passShape q) recs phi base xs c)
+ready :
+  Forall (SourceComparisonValues.Ready next nextModel theta dep gamma rho)
+    (getAppArgs e)
+majorIn :
+  In
+    (nth (InductiveBlocks.majorIdxAt (passShape q) c) 
+       (getAppArgs e) (EBVar 0))
+    (getAppArgs e)
+majorReady :
+  SourceComparisonValues.Ready next nextModel theta dep gamma rho
+    (nth (InductiveBlocks.majorIdxAt (passShape q) c) 
+       (getAppArgs e) (EBVar 0))
+preparedGood :
+  SourceIotaCertificates.Good next nextModel theta dep gamma rho prepared
+goodArgs :
+  Forall (SourceIotaCertificates.Good next nextModel theta dep gamma rho)
+    (getAppArgs prepared)
+j : nat
+ruleAt :
+  nth_error
+    (tgtStoredRules (Env_find envC) cv
+       (InductiveBlocks.rulePrefixAt (passShape q) c) major rhss)
+    j =
+  Some rule
+payload :
+  fitted (Level_substFn theta (cv_lparams cv) us)
+    (map
+       (fun a : Expr =>
+        interp (em_cval nextModel) next theta rho (readAt dep a))
+       (firstn (InductiveBlocks.rulePrefixAt (passShape q) c) (getAppArgs e)))
+    c
+    (point (Level_substFn theta (cv_lparams cv) us) c
+       (map
+          (fun a : Expr =>
+           interp (em_cval nextModel) next theta rho (readAt dep a))
+          (skipn (InductiveBlocks.rulePrefixAt (passShape q) c)
+             (firstn (InductiveBlocks.majorIdxAt (passShape q) c)
+                (getAppArgs e)))))
+    j
+    (skipn (rr_ctorParams rule)
+       (map
+          (fun a : Expr =>
+           interp (em_cval nextModel) next theta rho (readAt dep a))
+          (getAppArgs prepared)))
+preparedDenoted :
+  WellDenoted (em_cval nextModel) next theta rho (readAt dep prepared)
+preparedValue :
+  interp (em_cval nextModel) next theta rho (readAt dep prepared) =
+  injection phi c j fs
+preparedShape :
+  prepared = mkAppN (EConst (rr_ctor rule) ctorUs) (getAppArgs prepared)
+injectedMember :
+  P.mem C (injection phi c j fs)
+    (P.app C M (carrier phi xs c) (point phi c is))
+preparedMember :
+  P.mem C (interp (em_cval nextModel) next theta rho (readAt dep prepared))
+    (P.app C M (carrier phi xs c) (point phi c is))
+The term "prefixFit" has type
+ "HoleMonotonicity.SpineFit (em_cval middle) envC phi base
+    (FlatTelescopeAccessibility.readFields 0 pre) xs"
+while it is expected to have type "Env".
+
+EXIT 1 seconds 4.27 peakKiB 1757284
+BUILD NestedOwnCaseThreeStep
+Closed under the global context
+EXIT 0 seconds 6.3 peakKiB 1987448
+BUILD NestedOwnRuleUniverse
+File "./NestedOwnRuleUniverse.v", line 120, characters 72-76:
+Error:
+In environment
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+env : Env
+old : EnvModel env
+prior : SourceSignedFoundation.State C M H env old
+mode : CheckMode
+fuel, sourceNp : nat
+decl : list ConstantInfo
+raw : InductiveBlocks.BlockShape
+q : BlockPass
+out : Env
+result :
+  NestedConstructorConstruction.Result C M H env old mode fuel block raw q
+    out
+shape : InductiveBlocks.blockShape sourceNp block = Some raw
+verified : verifiedChecks mode = true
+TupleExt : forall f g : nat -> V, (forall n : nat, f n = g n) -> f = g
+OccChoice : P.Meta (V -> HoleAccessibility.Occ)
+TreeMeta : P.Meta (Accessibility.BT V)
+recs : list (ConstantVal * (TargetMajor * list Expr))
+g : ClassGen
+pre : list Expr
+gens : list ConstantVal
+facts :
+  SourceRecursorWitness.Facts (CoreKnot.opsAt mode fuel) envC 
+    (passShape q) nested (passParams q) (passTable q) 
+    (passReading q) (passClasses q) (passFormers q) block recs g pre gens
+base : nat -> V
+generated :
+  genRecCheck (CoreKnot.opsAt mode fuel) envC (passShape q) nested
+    (passParams q) (passTable q) (passReading q) (passClasses q)
+    (passFormers q) block =
+  ret recs
+next : Env
+nextModel : EnvModel next
+future :
+  SourceModelExtension.Holds out (em_cval model) next (em_cval nextModel)
+c : nat
+cv : ConstantVal
+major : TargetMajor
+rhss : list Expr
+m : nat
+row : nth_error recs c = Some (cv, (major, rhss))
+ownMajor : majorMember major = Some m
+theta : Name -> nat
+rule : RecRule
+us : list Level
+args : list Expr
+rp : nat
+member :
+  In rule
+    (tgtStoredRules (Env_find envC) cv
+       (InductiveBlocks.rulePrefixAt (passShape q) c) major rhss)
+ctor : ConstantVal
+nf : nat
+actorFound :
+  Env_find next (rr_ctor rule) = Some (CICtor ctor (ctxNumParams ctx) nf)
+arity : length us = length (cv_lparams cv)
+notK : rr_k rule = false
+notCase :
+  IotaExecution.iotaCase3 next rule ctor
+    (fst
+       (IotaExecution.recFireComparands rule (cv_lparams cv) us
+          (cv_lparams ctor) args rp)) =
+  false
+mb : m < length (ctxNames ctx)
+j : nat
+rhs : Expr
+cs : list (ConstantVal * nat)
+ctorRow : nth_error (passCtors q) m = Some cs
+ctorAt : nth_error cs j = Some (ctor, nf)
+majorCtor : nth_error (majorCtors major) j = Some (ctor, nf)
+ruleAt :
+  nth_error
+    (tgtStoredRules (Env_find envC) cv
+       (InductiveBlocks.rulePrefixAt (passShape q) c) major rhss)
+    j =
+  Some rule
+rhsAt : nth_error rhss j = Some rhs
+lookup :
+  Env_find envC (cv_name ctor) = Some (CICtor ctor (ctxNumParams ctx) nf)
+name : rr_ctor rule = cv_name ctor
+fields : rr_nfields rule = nf
+params : rr_ctorParams rule = ctxNumParams ctx
+body : rr_rhs rule = rhs
+plain : rr_fire rule = FirePlain
+extensionC :
+  SourceModelExtension.Holds envC (em_cval middle) next (em_cval nextModel)
+formerFound :
+  Env_find envC (nth m (ctxNames ctx) NAnon) =
+  Some
+    (CIInd (nth m (passFormers q) InductiveBlocks.defaultCV)
+       (InductiveBlocks.blockCapsAt (passShape q) m
+          (InductiveBlocks.blockRawRec raw)))
+nextFormer :
+  Env_find next (nth m (ctxNames ctx) NAnon) =
+  Some
+    (CIInd (nth m (passFormers q) InductiveBlocks.defaultCV)
+       (InductiveBlocks.blockCapsAt (passShape q) m
+          (InductiveBlocks.blockRawRec raw)))
+The term "block" has type "list ConstantInfo"
+while it is expected to have type "nat".
+
+EXIT 1 seconds 3.87 peakKiB 1741288
+BUILD NestedOwnRuleUniverse
+Closed under the global context
+EXIT 0 seconds 5.04 peakKiB 1966388
+BUILD NestedOwnRecursorEvidence
+Closed under the global context
+EXIT 0 seconds 5.85 peakKiB 1988224
+BUILD StoredConstructorRuntime
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 456144
+BUILD SourceStoredConstructorShape
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 459664
+BUILD SourceConstructedPositiveStep
+File "./SourceConstructedPositiveStep.v", line 150, characters 84-109:
+Error: The variable majorDenotedmajorNonpoint was not found in the current
+environment.
+
+EXIT 1 seconds 4.02 peakKiB 1750584
+BUILD SourceConstructedPositiveStep
+File "./SourceConstructedPositiveStep.v", line 164, characters 2-99:
+Error: Not convertible.
+
+EXIT 1 seconds 4.04 peakKiB 1754620
+BUILD SourceConstructedPositiveStep
+File "./SourceConstructedPositiveStep.v", line 168, characters 4-238:
+Error: Found no subterm matching
+"StoredLfpDatum.constructorCount
+   (SourceCanonicalClasses.datum own allBlocks envC recs c)
+   (SourceCanonicalClasses.member own allBlocks envC (passShape q) recs c)"
+in the current goal.
+
+EXIT 1 seconds 3.81 peakKiB 1754844
+BUILD SourceConstructedPositiveStep
+Closed under the global context
+EXIT 0 seconds 5.81 peakKiB 1993072
+BUILD NestedFireUniverse
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 442244
+BUILD StoredFireCertificates
+Closed under the global context
+EXIT 0 seconds 1.51 peakKiB 851188
+BUILD SourceNestedPinReading
+File "./SourceNestedPinReading.v", line 30, characters 74-86:
+Error: Found no subterm matching
+"SourceBulkReading.prefix (xs ++ ?M1508) ?M1509" in the current goal.
+
+EXIT 1 seconds 1.26 peakKiB 741720
+BUILD SourceNestedPinReading
+Closed under the global context
+EXIT 0 seconds 1.26 peakKiB 762668
+BUILD SourceNestedPinReading
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 1.29 peakKiB 766208
+BUILD SourceFireParameters
+Closed under the global context
+EXIT 0 seconds 0.26 peakKiB 370588
+BUILD StoredComparedFirePayload
+Closed under the global context
+EXIT 0 seconds 1.56 peakKiB 856696
+BUILD SourceClassPinDenotation
+File "./SourceClassPinDenotation.v", line 37, characters 24-49:
+Error: The reference FlatPositivityMono.Scoped was not found in the current
+environment.
+
+EXIT 1 seconds 0.51 peakKiB 468844
+BUILD SourceClassPinDenotation
+File "./SourceClassPinDenotation.v", line 43, characters 97-98:
+Error:
+In environment
+V : Type
+ST : SetTheory V
+env : Env
+model : EnvModel env
+phi : Name -> nat
+ops : CheckerOps
+infer :
+  forall (d : nat) (e ty : Expr),
+  opInfer ops env d e = ret ty -> SourceClaims.Full env model phi d e ty
+e : Expr
+n : nat
+range : fvarRange e <= n
+bound : bvarBound e = 0
+ys : list V
+rho : nat -> V
+denoted : WellDenoted cv env phi rho (closeN n 0 e)
+The term "V" has type "Type" while it is expected to have type "list ?V".
+
+EXIT 1 seconds 0.51 peakKiB 469148
+BUILD SourceClassPinDenotation
+Closed under the global context
+EXIT 0 seconds 0.76 peakKiB 528620
+BUILD SourceNestedPinFrame
+Closed under the global context
+EXIT 0 seconds 1.27 peakKiB 762536
+BUILD SourceClosedSpineContext
+File "./SourceClosedSpineContext.v", line 10, characters 42-52:
+Error: The reference fvarLeaves was not found in the current environment.
+
+EXIT 1 seconds 0.25 peakKiB 359040
+BUILD SourceClosedSpineContext
+File "./SourceClosedSpineContext.v", line 16, characters 48-52:
+Error: head is already used.
+
+EXIT 1 seconds 0.25 peakKiB 353792
+BUILD SourceClosedSpineContext
+File "./SourceClosedSpineContext.v", line 17, characters 2-3:
+Error: [Focus] Wrong bullet -: Current bullet - is not finished.
+
+EXIT 1 seconds 0.25 peakKiB 355896
+BUILD SourceClosedSpineContext
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 446780
+BUILD SourceNestedPinReady
+Closed under the global context
+EXIT 0 seconds 1.26 peakKiB 763352
+BUILD GeneratedClassLevels
+File "./GeneratedClassLevels.v", line 31, characters 22-26:
+Error:
+In environment
+g : ClassGen
+c : nat
+ks : list Name
+ifs : list Expr
+major : Expr
+hm : genMajor g c (length (genPrefix g)) = Some (ifs, major)
+declared :
+  allLevelParamsDefined ks
+    (closeTelescope (genPrefix g ++ map fvarTypeD ifs ++ [major]) 0
+       (mkAppN (motVar g c)
+          (ifs ++ [EFVar (length (genPrefix g) + length ifs) major]))) =
+  true
+generated :
+  (q <~ Some (ifs, major);;
+   (let
+    '(ifs, maj) := q in
+     Some
+       (closeTelescope (genPrefix g ++ map fvarTypeD ifs ++ [maj]) 0
+          (mkAppN (motVar g c)
+             (ifs ++ [EFVar (length (genPrefix g) + length ifs) maj]))))) =
+  Some
+    (closeTelescope (genPrefix g ++ map fvarTypeD ifs ++ [major]) 0
+       (mkAppN (motVar g c)
+          (ifs ++ [EFVar (length (genPrefix g) + length ifs) major])))
+fields :
+  DeclaredValueLevels.DeclaredValueLevels.FieldsDefined ks
+    (FlatTelescopeAccessibility.readFields 0
+       (genPrefix g ++ map fvarTypeD ifs ++ [major]))
+last :
+  In (readAt (length (genPrefix g ++ map fvarTypeD ifs)) major)
+    (FlatTelescopeAccessibility.readFields 0
+       ((genPrefix g ++ map fvarTypeD ifs) ++ [major]))
+The term "last" has type
+ "In (readAt (length (genPrefix g ++ map fvarTypeD ifs)) major)
+    (FlatTelescopeAccessibility.readFields 0
+       ((genPrefix g ++ map fvarTypeD ifs) ++ [major]))"
+while it is expected to have type
+ "In ?e
+    (FlatTelescopeAccessibility.readFields 0
+       (genPrefix g ++ map fvarTypeD ifs ++ [major]))".
+
+EXIT 1 seconds 1.52 peakKiB 844056
+BUILD SourceNestedPinDeclared
+File "./SourceNestedPinDeclared.v", line 30, characters 36-71:
+Error: The reference SourceNestedPinReading.instantiated was not found
+in the current environment. Did you mean SourceNestedPinReading.denotation,
+SourceNestedPinReading.abstraction, SourceNestedPinReading.reading,
+SourceNestedPinReading.close_declared,
+SourceNestedPinReading.prefix_append or SourceNestedPinReading.close_free?
+
+EXIT 1 seconds 1.02 peakKiB 703248
+BUILD GeneratedClassLevels
+File "./GeneratedClassLevels.v", line 37, characters 46-60:
+Error: Unable to apply lemma of type
+ "forall (A : Type) (f : A -> bool) (l : list A),
+  forallb f l = true <-> (forall x : A, In x l -> f x = true)"
+on hypothesis of type
+ "forallb (Level_allParamsDefined ks)
+    (majorLevels (nth c (genClasses g) defaultMajor)) =
+  true".
+
+EXIT 1 seconds 1.51 peakKiB 844032
+BUILD GeneratedClassLevels
+Closed under the global context
+EXIT 0 seconds 1.51 peakKiB 847616
+BUILD SourceNestedPinDeclared
+File "./SourceNestedPinDeclared.v", line 31, characters 6-19:
+Error: The variable declaredarity was not found in the current environment.
+
+EXIT 1 seconds 1.01 peakKiB 847616
+BUILD SourceNestedPinDeclared
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 1.51 peakKiB 763352
+BUILD SourceNestedPinFrame
+Closed under the global context
+EXIT 0 seconds 1.25 peakKiB 763352
+BUILD SourceNestedPinReady
+Closed under the global context
+EXIT 0 seconds 1.26 peakKiB 764052
+BUILD StoredClassPinLevels
+Closed under the global context
+EXIT 0 seconds 1.51 peakKiB 871504
+BUILD SourceNestedPins
+Closed under the global context
+EXIT 0 seconds 1.26 peakKiB 762456
+BUILD ContainerCtorResult
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 426892
+BUILD NestedFireComparands
+File "./NestedFireComparands.v", line 13, characters 7-24:
+Error: The reference instantiateLevels was not found in the current
+environment.
+
+EXIT 1 seconds 0.25 peakKiB 335136
+BUILD NestedFireComparands
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 338576
+BUILD StoredComparedCaseThreeFit
+File "./StoredComparedCaseThreeFit.v", line 79, characters 10-26:
+Error: Found no subterm matching
+"map read
+   (snd
+      (IotaExecution.recFireComparands rule (cv_lparams recval) us
+         (cv_lparams cv) args rp)) ++
+ skipn np (map read margs)"
+in the current goal.
+
+EXIT 1 seconds 1.26 peakKiB 780892
+BUILD StoredComparedCaseThreeFit
+File "./StoredComparedCaseThreeFit.v", line 79, characters 10-32:
+Error: Found no subterm matching "map read margs" in tele.
+
+EXIT 1 seconds 1.26 peakKiB 781848
+BUILD StoredComparedCaseThreeFit
+Closed under the global context
+EXIT 0 seconds 1.54 peakKiB 861072
+BUILD StoredCapabilitySyntax
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 382380
+BUILD StoredCapabilityContainer
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 431908
+BUILD StoredClassRuleK
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 446000
+BUILD StoredCapabilityUniverse
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 384280
+BUILD NestedNeverPropUniverse
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 448764
