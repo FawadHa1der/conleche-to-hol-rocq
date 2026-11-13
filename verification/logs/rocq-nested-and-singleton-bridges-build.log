@@ -10710,3 +10710,325 @@ Error: Found no subterm matching
 
 EXIT 1 seconds=0.36 peakKiB=244268
 BUILD NestedStackSupport
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=0.41 peakKiB=244016
+BUILD NestedGroupSupport
+File "./NestedGroupSupport.v", line 17, characters 36-43:
+Error: The variable nparams was not found in the current environment.
+
+EXIT 1 seconds=0.31 peakKiB=229388
+BUILD NestedGroupSupport
+File "./NestedGroupSupport.v", line 36, characters 44-54:
+Error: Unable to apply lemma of type
+ "forall (A B : Type) (f : A -> B) (l : list A) (y : B),
+  In y (map f l) <-> (exists x : A, f x = y /\ In x l)"
+on hypothesis of type
+ "In x
+    ((cv, fields)
+     :: map (fun c : ConstantVal * (nat * nat) => (fst c, snd (snd c))) rest)".
+
+EXIT 1 seconds=0.31 peakKiB=227540
+BUILD NestedGroupSupport
+File "./NestedGroupSupport.v", line 36, characters 108-114:
+Error: The variable params was not found in the current environment.
+
+EXIT 1 seconds=0.31 peakKiB=230036
+BUILD NestedGroupSupport
+File "./NestedGroupSupport.v", line 44, characters 39-41:
+Error: Syntax error: [term] expected after '=' (in [term]).
+
+EXIT 1 seconds=0.36 peakKiB=245052
+BUILD NestedGroupSupport
+File "./NestedGroupSupport.v", line 52, characters 48-54:
+Error: Cannot infer the implicit parameter A of length whose type is 
+"Type" in
+environment:
+env : Env
+ctx : NestCtx
+types :
+  forall (n : Name) (ci : ConstantInfo),
+  ctxFind ctx n = Some ci ->
+  SourceResolveSyntax.R env (cv_type (toConstantVal ci))
+
+EXIT 1 seconds=0.36 peakKiB=245788
+BUILD NestedGroupSupport
+Closed under the global context
+EXIT 0 seconds=0.57 peakKiB=275520
+BUILD NestedVisitSupport
+Closed under the global context
+EXIT 0 seconds=0.52 peakKiB=272164
+BUILD SourceSupportedStackExtension
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=0.36 peakKiB=252488
+BUILD SourceSupportedStackExtension
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=0.37 peakKiB=255900
+BUILD SourceVisitedConstructorGrowth
+Closed under the global context
+EXIT 0 seconds=1.28 peakKiB=736356
+BUILD SourceSupportedReflection
+Closed under the global context
+EXIT 0 seconds=0.31 peakKiB=181448
+BUILD NestedStackSupport
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=0.36 peakKiB=244832
+BUILD NestedGroupSupport
+Closed under the global context
+EXIT 0 seconds=0.58 peakKiB=274372
+BUILD NestedVisitSupport
+Closed under the global context
+EXIT 0 seconds=0.56 peakKiB=273284
+BUILD SourceSupportedStackExtension
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=0.41 peakKiB=257060
+BUILD SourceVisitedConstructorGrowth
+Closed under the global context
+EXIT 0 seconds=1.49 peakKiB=734252
+BUILD SourceIndependentContextReflection
+File "./SourceIndependentContextReflection.v", line 30, characters 10-36:
+Error: The reference OpenSyntaxFacts.closeN_add was not found in the current
+environment.
+
+EXIT 1 seconds=0.31 peakKiB=213744
+BUILD SourceIndependentContextReflection
+Closed under the global context
+EXIT 0 seconds=0.51 peakKiB=242956
+BUILD SourceNestedGroupReflection
+File "./SourceNestedGroupReflection.v", line 47, characters 42-43:
+Error:
+In environment
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+env : Env
+model : EnvModel env
+next : Env
+nextval : Name -> (Name -> nat) -> V
+phi : Name -> nat
+mode : CheckMode
+ctx : NestCtx
+datum : StoredLfpDatum.Data V
+growth : SourceModelExtension.Holds env cval next nextval
+clause : StoredLfpDatum.Clause C M H datum cval
+signature : StoredFormerSignature.Holds C M H datum cval
+syntax : StoredFormerSyntax.Holds env cval datum
+lookup : forall n : Name, ctxFind ctx n = Env_find env n
+infer_calls :
+  forall (f d : nat) (e ty : Expr),
+  infer (pureKnot mode f) env d e = ret ty ->
+  SourceClaims.Full env model phi d e ty
+defeq_calls :
+  forall (f d : nat) (a b : Expr),
+  defeq (pureKnot mode f) env d a b = ret true ->
+  SourceClaims.DefEq env model phi d a b
+eager_calls :
+  forall (f d : nat) (a b : Expr),
+  defeqE (pureKnot mode f) env d a b = ret true ->
+  SourceClaims.DefEq env model phi d a b
+vars : list Expr
+us : list Level
+ds : list Expr
+grp : list (Name * Expr)
+lps : list Name
+fuel : nat
+out : Expr
+group : StoredContainerGroup.Facts ctx datum (length vars) us ds grp
+common :
+  forall m : nat,
+  m < StoredLfpDatum.members datum ->
+  exists (cv : ConstantVal) (caps : IndCaps),
+    Env_find env (StoredLfpDatum.member datum m) = Some (CIInd cv caps) /\
+    cv_lparams cv = lps
+counts :
+  forall psi : Name -> nat,
+  length (StoredLfpDatum.params datum psi) = length ds
+frames : Forall (SourceFrame.Frame (length vars)) ds
+known : Forall (SourceVariableBindings.Known vars) ds
+inferred :
+  opInfer (opsAt mode fuel) env (length vars)
+    (mkAppN (EConst (fst (hd (NAnon, ESort LZero) grp)) us) ds) =
+  ret out
+reflected :
+  SourceIndependentContextReflection.Reflect env next cval nextval phi vars
+j : nat
+p : Name * Expr
+selected :
+  Some (EFVar (length vars + j) (snd p)) =
+  Some (EFVar (length vars + j) (snd p))
+bound : j < length grp
+found : nth_error grp j = Some p
+The term "C" has type "P.Ops V" while it is expected to have type "Env".
+
+EXIT 1 seconds=1.15 peakKiB=681552
+BUILD SourceNestedGroupReflection
+File "./SourceNestedGroupReflection.v", line 64, characters 58-59:
+Error: Cannot infer this placeholder of type
+"Tuples.InTupleSpace C M (StoredLfpDatum.level datum psi)
+   (StoredLfpDatum.width datum)
+   (StoredLfpDatum.indices C M H datum psi
+      (HoleMonotonicity.consList
+         (NestedSubstitutionReading.readValues cval env phi 
+            (length vars) rho ds)
+         rho))
+   (StoredLfpDatum.carrier C M H datum psi params)"
+in
+environment:
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+env : Env
+model : EnvModel env
+next : Env
+nextval : Name -> (Name -> nat) -> V
+phi : Name -> nat
+mode : CheckMode
+ctx : NestCtx
+datum : StoredLfpDatum.Data V
+growth : SourceModelExtension.Holds env cval next nextval
+clause : StoredLfpDatum.Clause C M H datum cval
+signature : StoredFormerSignature.Holds C M H datum cval
+syntax : StoredFormerSyntax.Holds env cval datum
+lookup : forall n : Name, ctxFind ctx n = Env_find env n
+infer_calls :
+  forall (f d : nat) (e ty : Expr),
+  infer (pureKnot mode f) env d e = ret ty ->
+  SourceClaims.Full env model phi d e ty
+defeq_calls :
+  forall (f d : nat) (a b : Expr),
+  defeq (pureKnot mode f) env d a b = ret true ->
+  SourceClaims.DefEq env model phi d a b
+eager_calls :
+  forall (f d : nat) (a b : Expr),
+  defeqE (pureKnot mode f) env d a b = ret true ->
+  SourceClaims.DefEq env model phi d a b
+vars : list Expr
+us : list Level
+ds : list Expr
+grp : list (Name * Expr)
+lps : list Name
+fuel : nat
+out : Expr
+group : StoredContainerGroup.Facts ctx datum (length vars) us ds grp
+common :
+  forall m : nat,
+  m < StoredLfpDatum.members datum ->
+  exists (cv : ConstantVal) (caps : IndCaps),
+    Env_find env (StoredLfpDatum.member datum m) = Some (CIInd cv caps) /\
+    cv_lparams cv = lps
+counts :
+  forall psi : Name -> nat,
+  length (StoredLfpDatum.params datum psi) = length ds
+frames : Forall (SourceFrame.Frame (length vars)) ds
+known : Forall (SourceVariableBindings.Known vars) ds
+inferred :
+  opInfer (opsAt mode fuel) env (length vars)
+    (mkAppN (EConst (fst (hd (NAnon, ESort LZero) grp)) us) ds) =
+  ret out
+reflected :
+  SourceIndependentContextReflection.Reflect env next cval nextval phi vars
+j : nat
+p : Name * Expr
+selected :
+  Some (EFVar (length vars + j) (snd p)) =
+  Some (EFVar (length vars + j) (snd p))
+bound : j < length grp
+found : nth_error grp j = Some p
+rho : nat -> V
+sat : Sat cval env phi (SourceVariableBindings.ContextOf vars) rho
+parameters :
+  StoredLfpDatum.ParameterSat C M H datum
+    (UniverseCompare.substFn phi lps us)
+    (HoleMonotonicity.consList
+       (NestedSubstitutionReading.readValues cval env phi 
+          (length vars) rho ds)
+       rho)
+arguments :
+  Forall
+    (fun a : Expr => WellDenoted cval env phi rho (readAt (length vars) a))
+    ds
+m : nat
+member : m < StoredContainerGroup.D.members datum
+name : fst p = StoredContainerGroup.D.member datum m
+cv : ConstantVal
+caps : IndCaps
+entry : Env_find env (StoredLfpDatum.member datum m) = Some (CIInd cv caps)
+levels : cv_lparams cv = lps
+ni : nat
+run :
+  nestInstType ctx (length vars)
+    {| keyName := fst p; keyLevels := us; keyArgs := ds |} =
+  ret (ni, snd p)
+s : Level
+instantiate :
+  instPisWith ds (instantiateLevels (cv_lparams cv) us (cv_type cv)) =
+  Some (snd p)
+strip :
+  isSome
+    (NestedIndexSyntax.B.stripPis
+       (length
+          (keyArgs {| keyName := fst p; keyLevels := us; keyArgs := ds |}))
+       (cv_type cv)) =
+  true
+arity :
+  length (keyLevels {| keyName := fst p; keyLevels := us; keyArgs := ds |}) =
+  length (cv_lparams cv)
+entry' : Some (CIInd cv caps) = Some (CIInd cv caps)
+rest :
+  snd (NestedIndexSyntax.B.piBinders (snd p)) = ESort s /\
+  ni = length (fst (NestedIndexSyntax.B.piBinders (snd p))) /\
+  NestedIndexSyntax.PiFree (ctxNames ctx) (ctxNumParams ctx) 
+    (length vars) (snd p) /\
+  (forall phi : Name -> nat, Level_eval phi s = Level_eval phi (ctxSort ctx))
+psi := UniverseCompare.substFn phi lps us : Name -> nat
+params :=
+  HoleMonotonicity.consList
+    (NestedSubstitutionReading.readValues cval env phi (length vars) rho ds)
+    rho
+  : nat -> V
+typed :
+  let psi0 := psi in
+  let ps :=
+    NestedSubstitutionReading.readValues cval env phi (length vars) rho ds in
+  let params0 := HoleMonotonicity.consList ps rho in
+  length ds = length (StoredLfpDatum.params datum psi0) ->
+  StoredLfpDatum.ParameterSat C M H datum psi0 params0 ->
+  Tuples.InTupleSpace C M (StoredLfpDatum.level datum psi0)
+    (StoredLfpDatum.width datum)
+    (StoredLfpDatum.indices C M H datum psi0 params0)
+    (StoredLfpDatum.carrier C M H datum psi params) ->
+  SourceFrame.Frame (length vars) (snd p) /\
+  FlatPositivityMono.TypeAt cval env phi rho (length vars) (snd p) /\
+  P.mem C
+    (StoredLfpDatum.holeValue C M H datum psi0 params0
+       (StoredLfpDatum.carrier C M H datum psi params) m)
+    (interp cval env phi rho (readAt (length vars) (snd p)))
+
+EXIT 1 seconds=2.37 peakKiB=682908
+BUILD SourceNestedGroupReflection
+File "./SourceNestedGroupReflection.v", line 64, characters 4-235:
+Error: Proof is not complete.
+
+EXIT 1 seconds=1.18 peakKiB=684924
+BUILD SourceNestedGroupReflection
+Closed under the global context
+EXIT 0 seconds=1.49 peakKiB=729604
+BUILD SourceNodeReadyMotive
+Closed under the global context
+EXIT 0 seconds=0.56 peakKiB=276196
+BUILD SourceNodeReadyFields
+File "./SourceNodeReadyFields.v", line 81, characters 58-60:
+Error: Syntax error: '|' or ']' expected (in [or_and_intropattern]).
+
+EXIT 1 seconds=0.36 peakKiB=247232
+BUILD SourceNodeReadyFields
+Closed under the global context
+EXIT 0 seconds=0.57 peakKiB=275324

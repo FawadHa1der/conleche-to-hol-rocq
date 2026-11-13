@@ -1930,6 +1930,19 @@ coqc -R . ConLeche SourceExternalContextGrowth.v
 coqc -R . ConLeche SourceConstructorContext.v
 coqc -R . ConLeche NestedContextSyntax.v
 coqc -R . ConLeche SourceContextValuation.v
+coqc -R . ConLeche SourceReturnedOwnMetadata.v
+coqc -R . ConLeche SourceConstructedOwnClass.v
+coqc -R . ConLeche SourceRootCandidateAdmission.v
+coqc -R . ConLeche SourceModelContext.v
+coqc -R . ConLeche SourceConstructedRootContext.v
+coqc -R . ConLeche SourceConstructedRootAdmission.v
+coqc -R . ConLeche SourceConstructedRootVisit.v
+coqc -R . ConLeche SourceSupportedReflection.v
+coqc -R . ConLeche NestedStackSupport.v
+coqc -R . ConLeche NestedGroupSupport.v
+coqc -R . ConLeche NestedVisitSupport.v
+coqc -R . ConLeche SourceSupportedStackExtension.v
+coqc -R . ConLeche SourceVisitedConstructorGrowth.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -3806,6 +3819,19 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceExternalContextGrowth \
   ConLeche.SourceConstructorContext \
   ConLeche.NestedContextSyntax \
-  ConLeche.SourceContextValuation
+  ConLeche.SourceContextValuation \
+  ConLeche.SourceReturnedOwnMetadata \
+  ConLeche.SourceConstructedOwnClass \
+  ConLeche.SourceRootCandidateAdmission \
+  ConLeche.SourceModelContext \
+  ConLeche.SourceConstructedRootContext \
+  ConLeche.SourceConstructedRootAdmission \
+  ConLeche.SourceConstructedRootVisit \
+  ConLeche.SourceSupportedReflection \
+  ConLeche.NestedStackSupport \
+  ConLeche.NestedGroupSupport \
+  ConLeche.NestedVisitSupport \
+  ConLeche.SourceSupportedStackExtension \
+  ConLeche.SourceVisitedConstructorGrowth
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
