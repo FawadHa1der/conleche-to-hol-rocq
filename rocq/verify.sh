@@ -1895,6 +1895,24 @@ coqc -R . ConLeche SourcePassTableScope.v
 coqc -R . ConLeche PassClassOpeners.v
 coqc -R . ConLeche SourceNestedFieldPrefix.v
 coqc -R . ConLeche SourceClassCallSyntax.v
+coqc -R . ConLeche SourceGeneratedVisitReading.v
+coqc -R . ConLeche SourceMatchedClassData.v
+coqc -R . ConLeche SourceGeneratedNodeMatch.v
+coqc -R . ConLeche GeneratedCalleeClass.v
+coqc -R . ConLeche SourceCallTargetMetadata.v
+coqc -R . ConLeche SourceNodeParameterCount.v
+coqc -R . ConLeche NestedVisitOrder.v
+coqc -R . ConLeche NestedNodeRecords.v
+coqc -R . ConLeche ClassTableSelection.v
+coqc -R . ConLeche SourceNodeClassRecords.v
+coqc -R . ConLeche SeedReadbackSyntax.v
+coqc -R . ConLeche SeedClassMatch.v
+coqc -R . ConLeche ClassSeedNodeCoverage.v
+coqc -R . ConLeche ClassSeedCoverage.v
+coqc -R . ConLeche SourceClassSeedCoverage.v
+coqc -R . ConLeche SourceOutsideClassMetadata.v
+coqc -R . ConLeche NestedVisitedCrest.v
+coqc -R . ConLeche SourceVisitedConstructorFit.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -3736,6 +3754,24 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePassTableScope \
   ConLeche.PassClassOpeners \
   ConLeche.SourceNestedFieldPrefix \
-  ConLeche.SourceClassCallSyntax
+  ConLeche.SourceClassCallSyntax \
+  ConLeche.SourceGeneratedVisitReading \
+  ConLeche.SourceMatchedClassData \
+  ConLeche.SourceGeneratedNodeMatch \
+  ConLeche.GeneratedCalleeClass \
+  ConLeche.SourceCallTargetMetadata \
+  ConLeche.SourceNodeParameterCount \
+  ConLeche.NestedVisitOrder \
+  ConLeche.NestedNodeRecords \
+  ConLeche.ClassTableSelection \
+  ConLeche.SourceNodeClassRecords \
+  ConLeche.SeedReadbackSyntax \
+  ConLeche.SeedClassMatch \
+  ConLeche.ClassSeedNodeCoverage \
+  ConLeche.ClassSeedCoverage \
+  ConLeche.SourceClassSeedCoverage \
+  ConLeche.SourceOutsideClassMetadata \
+  ConLeche.NestedVisitedCrest \
+  ConLeche.SourceVisitedConstructorFit
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

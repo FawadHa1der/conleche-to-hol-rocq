@@ -53,5 +53,26 @@ Proof.
   intros mode fuel env raw rec q static run tys ms classes c entry inside.
   destruct(class_entry _ _ _ _ _ _ static run tys ms classes c entry inside);lia.
 Qed.
+Theorem class_entry_at:forall mode fuel env raw rec q,CachedBlockStatic.Holds env->
+  checkBlockPass(CoreKnot.opsAt mode fuel)env raw rec=ret q->forall envC tys ms,
+  classesNfs(CoreKnot.opsAt mode fuel)envC(passShape q)tys(passTable q)(passClasses q)=ret ms->
+  forall c entry,In entry(majorNfs(nth c ms defaultMajor))->
+  Scoped(InductiveBlocks.bs_nP(passShape q))(nfType entry).
+Proof.
+  intros mode fuel env raw rec q static run envC tys ms classes c entry inside.
+  assert(bound:c<length ms).
+  { destruct(Nat.lt_ge_cases c(length ms));[assumption|rewrite nth_overflow in inside by assumption;contradiction]. }
+  apply(proj1(Forall_forall _ _)(pass mode fuel env raw rec q static run)entry).
+  exact(ClassCtorFacts.classesNfs_subset _ _ _ _ _ _ _ classes _ ltac:(apply nth_In;exact bound)entry inside).
+Qed.
+Theorem class_range_at:forall mode fuel env raw rec q,CachedBlockStatic.Holds env->
+  checkBlockPass(CoreKnot.opsAt mode fuel)env raw rec=ret q->forall envC tys ms,
+  classesNfs(CoreKnot.opsAt mode fuel)envC(passShape q)tys(passTable q)(passClasses q)=ret ms->
+  forall c entry,In entry(majorNfs(nth c ms defaultMajor))->
+  fvarRange(nfType entry)<=InductiveBlocks.bs_nP(passShape q)+InductiveBlocks.blockK(passShape q).
+Proof.
+  intros mode fuel env raw rec q static run envC tys ms classes c entry inside.
+  destruct(class_entry_at _ _ _ _ _ _ static run envC tys ms classes c entry inside);lia.
+Qed.
 End SourcePassTableScope.
 Print Assumptions SourcePassTableScope.class_entry.

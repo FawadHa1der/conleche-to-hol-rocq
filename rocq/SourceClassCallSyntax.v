@@ -41,7 +41,7 @@ Theorem checked:forall rd c ca x,classCtorOf ops(passEnv q)p tys rd ms c ca=ret 
   forall g D vs indices,nth t(genClasses g)defaultMajor=nth t ms defaultMajor->
   ihParts g t count(nth i canonicalFields defaultExpr)D=Some(vs,indices)->
   exists tele major fields field vs' indices',
-    length tele=count /\targetPiDomsWith fvs(nfType entry)=Some fields /\nth_error fields i=Some field /\
+    length tele=count /\classLeafAt(nth t ms defaultMajor)major=true /\targetPiDomsWith fvs(nfType entry)=Some fields /\nth_error fields i=Some field /\
     targetK53 ops(passEnv q)p tys(nth t ms defaultMajor)tele major(nth i canonicalFields defaultExpr)=ret true /\
     targetK53 ops(passEnv q)p tys(nth t ms defaultMajor)tele major field=ret true /\
     ihParts g t count field D=Some(vs',indices') /\length vs=length vs' /\
@@ -54,7 +54,7 @@ Proof.
   destruct(opened_entry rd c ca x checked i t count recursive entry inside name depth fvs tail opened)as[fields fieldRun].
   destruct(ClassCallWalk.checked _ _ _ _ _ _ _ _ _ checked i t count recursive
     (PassClassOpeners.checked _ _ _ _ _ passed tys ms classes t)depth fvs tail opened)
-    as[tele[major[size accepted]]].
+    as[tele[major[size[leaf accepted]]]].
   destruct(accepted canonical canonicalFields canonicalIn canonicalName
     (SourcePassTableScope.class_range mode fuel env raw rec q static passed tys ms classes c canonical canonicalIn)canonicalRun)
     as[head[headSelected headAccepted]].

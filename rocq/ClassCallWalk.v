@@ -14,7 +14,7 @@ Theorem checked:forall ops env p tys rd ms c ca x,
   nth_error(ctorKinds x)i=Some(FieldRecursive t count)->
   length(majorOpeners(nth t ms defaultMajor))<=InductiveBlocks.bs_nP p+InductiveBlocks.blockK p->
   forall depth fvs tail,openPisAtFvars(ctorNumFields x)(ctorDeclared x)depth=Some(fvs,tail)->
-  exists tele major,length tele=count /\
+  exists tele major,length tele=count /\classLeafAt(nth t ms defaultMajor)major=true /\
     forall entry fields,In entry(majorNfs(nth c ms defaultMajor))->nfCtor entry=cv_name(ctorVal x)->
     fvarRange(nfType entry)<=InductiveBlocks.bs_nP p+InductiveBlocks.blockK p->
     targetPiDomsWith fvs(nfType entry)=Some fields->
@@ -26,6 +26,9 @@ Proof.
     as[oldvs[oldtail[oldtele[oldmajor[oldopened[strip[size[leaf agree]]]]]]]].
   set(cut:=InductiveBlocks.bs_nP p+InductiveBlocks.blockK p).
   exists(map(CallDepthMove.move cut depth)oldtele),(CallDepthMove.move cut depth oldmajor);split;[rewrite length_map;exact size|].
+  split.
+  - unfold classLeafAt in *;rewrite CallDepthMove.head;destruct(getAppFn oldmajor);try discriminate;exact leaf.
+  -
   intros entry fields inside name scope generated.
   assert(member:In entry(filter(fun e=>Name_eqb(nfCtor e)(cv_name(ctorVal x)))(majorNfs(nth c ms defaultMajor)))).
   { apply filter_In;split;[exact inside|apply Name_eqb_eq;exact name]. }
@@ -56,7 +59,7 @@ Proof.
   intros ops env p tys rd ms c ca x run i t count recursive params depth fvs tail opened canonical entry fields fields'
     canonicalIn canonicalName entryIn entryName scope scope' generated generated' g D vs indices cls parts.
   destruct(checked _ _ _ _ _ _ _ _ _ run i t count recursive params depth fvs tail opened)
-    as[tele[major[size checks]]].
+    as[tele[major[size[leaf checks]]]].
   destruct(checks canonical fields canonicalIn canonicalName scope generated)as[field[selected accepted]].
   destruct(checks entry fields' entryIn entryName scope' generated')as[field'[selected' accepted']].
   rewrite(nth_error_nth _ _ defaultExpr selected)in parts.
