@@ -12754,3 +12754,272 @@ EXIT 0 seconds=4.55 peakKiB=2281508
 BUILD SourceConstructedKitLands
 Closed under the global context
 EXIT 0 seconds=4.79 peakKiB=2306020
+BUILD SourceConstructedCandidateLanding
+File "./SourceConstructedCandidateLanding.v", line 109, characters 5-58:
+Error:
+In environment
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+env : Env
+old : EnvModel env
+prior : SourceSignedFoundation.State C M H env old
+mode : CheckMode
+fuel, sourceNp : nat
+decl : list ConstantInfo
+raw : InductiveBlocks.BlockShape
+q : BlockPass
+out : Env
+result :
+  NestedConstructorConstruction.Result C M H env old mode fuel decl raw q out
+shape : InductiveBlocks.blockShape sourceNp decl = Some raw
+verified : verifiedChecks mode = true
+TupleExt : forall f g : nat -> V, (forall n : nat, f n = g n) -> f = g
+OccChoice : P.Meta (V -> HoleAccessibility.Occ)
+TreeMeta : P.Meta (Accessibility.BT V)
+nested : bool
+table : list NestCtorNf
+rd : ClassRead
+initial : list TargetMajor
+cvs : list ConstantVal
+block : list ConstantInfo
+recs : list (ConstantVal * (TargetMajor * list Expr))
+g : ClassGen
+pre : list Expr
+gens : list ConstantVal
+facts :
+  SourceRecursorWitness.Facts (CoreKnot.opsAt mode fuel) envC 
+    (passShape q) nested (ctxParams ctx) table rd initial cvs block recs g
+    pre gens
+phi : Name -> nat
+base : nat -> V
+xs : list V
+trees : list NestedPosDeriv.NestedPositivity.PosTree
+fit :
+  HoleMonotonicity.SpineFit (em_cval middle) envC phi base
+    (FlatTelescopeAccessibility.readFields 0 pre) xs
+execution :
+  SourcePassVisitForest.Execution (CoreKnot.opsAt mode fuel) q ctx holes
+    trees
+ns := SourcePosTree.forest trees
+  : list NestedPosDeriv.NestedPositivity.PosTree
+par := SourceNodeParents.pointers trees : nat -> nat
+datum := SourceNodeAdmissible.datum envC own allBlocks ns
+  : nat -> StoredLfpDatum.Data V
+psi := SourceNodeAdmissible.levels envC ns phi : nat -> Name -> nat
+frame :=
+  SourceNodeAdmissible.frame C M H (em_cval middle) envC next ns phi base xs
+  : nat -> nat -> V
+component :=
+  SourceCallCandidateLanding.component C M H envC middle own
+    currentPresentations ns (passShape q) recs
+  : nat -> nat -> nat
+caller, c, b : nat
+owner : nat -> nat
+G : nat -> nat -> V -> V -> Prop
+Y : nat -> V
+prog : list NestHole
+sigma : nat -> V
+leaf : Expr
+sub : list NestedPosDeriv.NestedPositivity.PosTree
+us : list Level
+prefix : list Expr
+i, rp : nat
+fvs : list Expr
+fs : list V
+ds : list Expr
+cases :
+  SourceCallLeafTarget.Cases ctx ns owner caller (passShape q) recs c prog
+    leaf sub us prefix b
+owners :
+  forall (n : Name) (lv : list Level),
+  getAppFn leaf = EConst n lv ->
+  SourceDirectCallee.Owners ns par b owner prog
+closed : SourceNodeReadback.ClosedStack prog
+admitted :
+  SourceNodeAdmissible.Val C M H (em_cval middle) envC next own allBlocks ns
+    phi base xs root owner
+    (NestedRecursion.addOwn C M G caller
+       (StoredLfpDatum.width (datum caller))
+       (StoredLfpDatum.indices C M H (datum caller) 
+          (psi caller) (frame caller))
+       Y)
+    prog sigma
+before : i <= length fvs
+fieldBefore : i <= length fs
+scope : fvarRange leaf <= hiAt ctx (length prog) + i + length ds
+width : component c b < StoredLfpDatum.width (datum b)
+f :=
+  RestoredTelescopeSyntax.imagesAfter (nestHoleImg ctx prog)
+    (hiAt ctx (length prog)) (firstn i fvs)
+  : nat -> option Expr
+vs :=
+  RestoredRecursivePath.restoredVars f (hiAt ctx (length prog) + i)
+    (rp + length fvs) ds
+  : list Expr
+image :=
+  RestoredTelescopeSyntax.imagesAfter f (hiAt ctx (length prog) + i) vs
+  : nat -> option Expr
+resultAt :
+  SourceFieldCallCore.Result C M H envC middle ctx phi base xs prog i rp fvs
+    fs sigma leaf (map fvarTypeD vs)
+ys : list V
+argumentFit :
+  HoleMonotonicity.SpineFit (em_cval middle) envC phi
+    (HoleMonotonicity.consList (xs ++ fs) base)
+    (FlatTelescopeAccessibility.readFields (rp + length fvs)
+       (map fvarTypeD vs))
+    ys
+indices :=
+  SourceCallLeafReading.ruleValues C M H envC middle phi base xs rp fvs fs ys
+    (skipn (majorNumParams (SourceTargetClasses.major recs c))
+       (prefix ++ map (replaceFVars image) (getAppArgs leaf)))
+  : list V
+indexMember :
+  P.mem C
+    (SourceNodeAdmissible.point C M envC own allBlocks ns phi b
+       (component c b) indices)
+    (StoredLfpDatum.indices C M H (datum b) (psi b) (frame b) (component c b))
+The term
+ "SourceExecutedNodeParents.checked (CoreKnot.opsAt mode fuel) q ctx holes
+    trees execution"
+has type
+ "SourceNodeOwners.ParentPtrs (SourcePosTree.forest trees)
+    (SourceNodeParents.pointers trees)"
+while it is expected to have type
+ "forall t : NestedPosDeriv.NestedPositivity.PosTree,
+  In t ns ->
+  Forall (SourceFrame.Frame (hiAt next (length (SourcePosTree.ancestor t))))
+    (keyArgs (SourcePosTree.key t))".
+
+EXIT 1 seconds=3.37 peakKiB=2115804
+BUILD SourceConstructedCandidateLanding
+File "./SourceConstructedCandidateLanding.v", line 113, characters 5-261:
+Error: The type of this term is a product while it is expected to be
+ InductiveBlocks.BlockShape.
+
+EXIT 1 seconds=3.50 peakKiB=2111888
+BUILD SourceConstructedCandidateLanding
+Closed under the global context
+EXIT 0 seconds=4.80 peakKiB=2297176
+BUILD SourceConstructedCallFacts
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=3.81 peakKiB=2214464
+BUILD SourceConstructedCallTargets
+File "./SourceConstructedCallTargets.v", line 75, characters 2-18:
+Error: The reference targetClassMatch was not found in the current
+environment.
+
+EXIT 1 seconds=3.21 peakKiB=2116304
+BUILD SourceConstructedCallTargets
+Closed under the global context
+EXIT 0 seconds=5.23 peakKiB=2293376
+BUILD SourceConstructedCallVisit
+File "./SourceConstructedCallVisit.v", line 69, characters 83-87:
+Error:
+In environment
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+env : Env
+old : EnvModel env
+prior : SourceSignedFoundation.State C M H env old
+mode : CheckMode
+fuel, sourceNp : nat
+decl : list ConstantInfo
+raw : InductiveBlocks.BlockShape
+q : BlockPass
+out : Env
+result :
+  NestedConstructorConstruction.Result C M H env old mode fuel decl raw q out
+shape : InductiveBlocks.blockShape sourceNp decl = Some raw
+verified : verifiedChecks mode = true
+TupleExt : forall f g : nat -> V, (forall n : nat, f n = g n) -> f = g
+OccChoice : P.Meta (V -> HoleAccessibility.Occ)
+TreeMeta : P.Meta (Accessibility.BT V)
+nested : bool
+block : list ConstantInfo
+recs : list (ConstantVal * (TargetMajor * list Expr))
+g : ClassGen
+pre : list Expr
+gens : list ConstantVal
+facts :
+  SourceRecursorWitness.Facts (CoreKnot.opsAt mode fuel) envC 
+    (passShape q) nested (passParams q) (passTable q) 
+    (passReading q) (passClasses q) (passFormers q) block recs g pre gens
+phi : Name -> nat
+base : nat -> V
+xs : list V
+trees : list NestedPositivity.PosTree
+prefixFit :
+  HoleMonotonicity.SpineFit (em_cval middle) envC phi base
+    (FlatTelescopeAccessibility.readFields 0 pre) xs
+execution :
+  SourcePassVisitForest.Execution (CoreKnot.opsAt mode fuel) q ctx holes
+    trees
+The term "base" has type "nat -> V" while it is expected to have type
+ "list Expr".
+
+EXIT 1 seconds=3.96 peakKiB=2121388
+BUILD SourceConstructedCallVisit
+File "./SourceConstructedCallVisit.v", line 82, characters 5-63:
+Error: Illegal application (Non-functional construction): 
+The expression "SourceConstructedCallFacts.static C M H env old prior"
+of type "CachedBlockStatic.CachedBlockStatic.Holds env"
+cannot be applied to the term
+ "mode" : "CheckMode"
+
+EXIT 1 seconds=3.51 peakKiB=2122708
+BUILD SourceConstructedCallVisit
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=5.33 peakKiB=2334392
+BUILD SourceConstructedCallFacts
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=4.09 peakKiB=2215288
+BUILD SourceConstructedCandidateLanding
+Closed under the global context
+EXIT 0 seconds=4.79 peakKiB=2298424
+BUILD SourceConstructedCallTargets
+Closed under the global context
+EXIT 0 seconds=4.80 peakKiB=2287460
+BUILD SourceConstructedCallVisit
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=5.55 peakKiB=2337004
+BUILD SourceConstructedCallerVisit
+File "./SourceConstructedCallerVisit.v", line 127, characters 14-21:
+Error: The variable grpNews was not found in the current environment.
+
+EXIT 1 seconds=3.71 peakKiB=2128620
+BUILD SourceConstructedCallerVisit
+File "./SourceConstructedCallerVisit.v", line 134, characters 43-46:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds=3.74 peakKiB=2133440
+BUILD SourceConstructedCallerVisit
+File "./SourceConstructedCallerVisit.v", line 142, characters 55-105:
+Error: Found no subterm matching "SourceNodeOwners.entry ?M1862 (S ?M1863)"
+in t.
+
+EXIT 1 seconds=3.63 peakKiB=2133664
+BUILD SourceConstructedCallerVisit
+File "./SourceConstructedCallerVisit.v", line 144, characters 63-93:
+Error: Found no subterm matching
+"StoredLfpDatum.indices C M H
+   (SourceNodeAdmissible.datum envC own allBlocks
+      (SourcePosTree.forest trees) (S b))
+   (SourceNodeAdmissible.levels envC (SourcePosTree.forest trees) phi (S b))
+   rho i"
+in the current goal.
+
+EXIT 1 seconds=3.44 peakKiB=2133368
+BUILD SourceClassConstructorEntries
+Closed under the global context
+EXIT 0 seconds=0.31 peakKiB=182564

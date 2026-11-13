@@ -2014,6 +2014,27 @@ coqc -R . ConLeche SourceConstructedNodeTop.v
 coqc -R . ConLeche SourceConstructedHoleRelation.v
 coqc -R . ConLeche SourceConstructedTrueTransfer.v
 coqc -R . ConLeche SourceConstructedNodeKit.v
+coqc -R . ConLeche SourceReflectedClassParameters.v
+coqc -R . ConLeche SourcePassContextParameters.v
+coqc -R . ConLeche SourceConstructedClassParameters.v
+coqc -R . ConLeche ClassComparisonPrefix.v
+coqc -R . ConLeche SourceMatchedParameterClassFrame.v
+coqc -R . ConLeche SourceMatchedParameterClassData.v
+coqc -R . ConLeche SourcePassGeneratorClosure.v
+coqc -R . ConLeche SourceExecutedNodeScopes.v
+coqc -R . ConLeche SourceReturnedBoundedPrefix.v
+coqc -R . ConLeche SourceConstructedGenerator.v
+coqc -R . ConLeche SourceConstructedFormerSignatures.v
+coqc -R . ConLeche SourceConstructedClassContext.v
+coqc -R . ConLeche SourceConstructedOutsideClassData.v
+coqc -R . ConLeche SourceConstructedClassData.v
+coqc -R . ConLeche NestedRootVisitRoots.v
+coqc -R . ConLeche SourceConstructedRootCandidate.v
+coqc -R . ConLeche SourceConstructedKitLands.v
+coqc -R . ConLeche SourceConstructedCallFacts.v
+coqc -R . ConLeche SourceConstructedCandidateLanding.v
+coqc -R . ConLeche SourceConstructedCallTargets.v
+coqc -R . ConLeche SourceConstructedCallVisit.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -3974,6 +3995,27 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceConstructedNodeTop \
   ConLeche.SourceConstructedHoleRelation \
   ConLeche.SourceConstructedTrueTransfer \
-  ConLeche.SourceConstructedNodeKit
+  ConLeche.SourceConstructedNodeKit \
+  ConLeche.SourceReflectedClassParameters \
+  ConLeche.SourcePassContextParameters \
+  ConLeche.SourceConstructedClassParameters \
+  ConLeche.ClassComparisonPrefix \
+  ConLeche.SourceMatchedParameterClassFrame \
+  ConLeche.SourceMatchedParameterClassData \
+  ConLeche.SourcePassGeneratorClosure \
+  ConLeche.SourceExecutedNodeScopes \
+  ConLeche.SourceReturnedBoundedPrefix \
+  ConLeche.SourceConstructedGenerator \
+  ConLeche.SourceConstructedFormerSignatures \
+  ConLeche.SourceConstructedClassContext \
+  ConLeche.SourceConstructedOutsideClassData \
+  ConLeche.SourceConstructedClassData \
+  ConLeche.NestedRootVisitRoots \
+  ConLeche.SourceConstructedRootCandidate \
+  ConLeche.SourceConstructedKitLands \
+  ConLeche.SourceConstructedCallFacts \
+  ConLeche.SourceConstructedCandidateLanding \
+  ConLeche.SourceConstructedCallTargets \
+  ConLeche.SourceConstructedCallVisit
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
