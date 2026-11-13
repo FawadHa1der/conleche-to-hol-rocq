@@ -2153,6 +2153,21 @@ coqc -R . ConLeche CanonicalConstructorDomains.v
 coqc -R . ConLeche StoredConstructorImage.v
 coqc -R . ConLeche StoredConstructorRawFields.v
 coqc -R . ConLeche StoredGeneratedConstructorFields.v
+coqc -R . ConLeche GeneratedClassRuleSpine.v
+coqc -R . ConLeche SourceConstructedMiddleServices.v
+coqc -R . ConLeche SourceConstructedBareRuleTyping.v
+coqc -R . ConLeche SourceConstructedRuleSpine.v
+coqc -R . ConLeche GeneratedClassSpineFit.v
+coqc -R . ConLeche SourceConstructedRuntimeFit.v
+coqc -R . ConLeche SourceConstructedConstructorEntry.v
+coqc -R . ConLeche SourceConstructedConstructorSpecialization.v
+coqc -R . ConLeche SourceConstructedRawFieldFit.v
+coqc -R . ConLeche SourceConstructedRuleComputation.v
+coqc -R . ConLeche GeneratedRowMotive.v
+coqc -R . ConLeche SourceConstructedMinorApplication.v
+coqc -R . ConLeche CanonicalResultArguments.v
+coqc -R . ConLeche CanonicalConstructorResults.v
+coqc -R . ConLeche StoredConstructorRawResults.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -4252,6 +4267,21 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.CanonicalConstructorDomains \
   ConLeche.StoredConstructorImage \
   ConLeche.StoredConstructorRawFields \
-  ConLeche.StoredGeneratedConstructorFields
+  ConLeche.StoredGeneratedConstructorFields \
+  ConLeche.GeneratedClassRuleSpine \
+  ConLeche.SourceConstructedMiddleServices \
+  ConLeche.SourceConstructedBareRuleTyping \
+  ConLeche.SourceConstructedRuleSpine \
+  ConLeche.GeneratedClassSpineFit \
+  ConLeche.SourceConstructedRuntimeFit \
+  ConLeche.SourceConstructedConstructorEntry \
+  ConLeche.SourceConstructedConstructorSpecialization \
+  ConLeche.SourceConstructedRawFieldFit \
+  ConLeche.SourceConstructedRuleComputation \
+  ConLeche.GeneratedRowMotive \
+  ConLeche.SourceConstructedMinorApplication \
+  ConLeche.CanonicalResultArguments \
+  ConLeche.CanonicalConstructorResults \
+  ConLeche.StoredConstructorRawResults
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
