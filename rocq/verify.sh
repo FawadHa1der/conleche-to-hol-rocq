@@ -2246,6 +2246,47 @@ coqc -R . ConLeche StoredConstructorSlots.v
 coqc -R . ConLeche SourceStoredEtaPreparation.v
 coqc -R . ConLeche SourceStoredConstructorShape.v
 coqc -R . ConLeche SourceConstructedPositiveStep.v
+coqc -R . ConLeche SourceClassPinDenotation.v
+coqc -R . ConLeche SourceNestedPinDeclared.v
+coqc -R . ConLeche SourceNestedPinFrame.v
+coqc -R . ConLeche SourceClosedSpineContext.v
+coqc -R . ConLeche SourceNestedPinReady.v
+coqc -R . ConLeche GeneratedClassLevels.v
+coqc -R . ConLeche StoredClassPinLevels.v
+coqc -R . ConLeche SourceNestedPins.v
+coqc -R . ConLeche NestedFireComparands.v
+coqc -R . ConLeche SourceConstructedPinDenotation.v
+coqc -R . ConLeche SourceConstructedNestedPins.v
+coqc -R . ConLeche SourceConstructedFirePins.v
+coqc -R . ConLeche SourceConstructedFireUniverse.v
+coqc -R . ConLeche StoredComparedCaseThreeFit.v
+coqc -R . ConLeche SourceConstructedConstructorUniverse.v
+coqc -R . ConLeche NestedAuxCaseThreeFit.v
+coqc -R . ConLeche NestedAuxCaseThreeStep.v
+coqc -R . ConLeche SourceExtendedEtaPreparation.v
+coqc -R . ConLeche StoredCapabilitySyntax.v
+coqc -R . ConLeche SourceBasisCapabilitySyntax.v
+coqc -R . ConLeche StoredCapabilityContainer.v
+coqc -R . ConLeche StoredClassRuleK.v
+coqc -R . ConLeche SourceConstructedRuleK.v
+coqc -R . ConLeche SourceConstructedKStep.v
+coqc -R . ConLeche StoredCapabilityUniverse.v
+coqc -R . ConLeche NestedNeverPropUniverse.v
+coqc -R . ConLeche StoredBlockCapabilities.v
+coqc -R . ConLeche SourceBasisCapabilityTransition.v
+coqc -R . ConLeche SourceCapableFoundation.v
+coqc -R . ConLeche SourceCapableBasis.v
+coqc -R . ConLeche SourceCapableOrdinary.v
+coqc -R . ConLeche GeneralStoredCapabilities.v
+coqc -R . ConLeche NestedStoredCapabilities.v
+coqc -R . ConLeche SourceConstructedRuntimeCompanions.v
+coqc -R . ConLeche SourceConstructedCapabilities.v
+coqc -R . ConLeche GeneralCapableFoundation.v
+coqc -R . ConLeche NestedCapableFoundation.v
+coqc -R . ConLeche SourceCapableValues.v
+coqc -R . ConLeche SourceCapableAxioms.v
+coqc -R . ConLeche SourceCapableFlatFold.v
+coqc -R . ConLeche SourceCapablePrelude.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -4438,6 +4479,47 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.StoredConstructorSlots \
   ConLeche.SourceStoredEtaPreparation \
   ConLeche.SourceStoredConstructorShape \
-  ConLeche.SourceConstructedPositiveStep
+  ConLeche.SourceConstructedPositiveStep \
+  ConLeche.SourceClassPinDenotation \
+  ConLeche.SourceNestedPinDeclared \
+  ConLeche.SourceNestedPinFrame \
+  ConLeche.SourceClosedSpineContext \
+  ConLeche.SourceNestedPinReady \
+  ConLeche.GeneratedClassLevels \
+  ConLeche.StoredClassPinLevels \
+  ConLeche.SourceNestedPins \
+  ConLeche.NestedFireComparands \
+  ConLeche.SourceConstructedPinDenotation \
+  ConLeche.SourceConstructedNestedPins \
+  ConLeche.SourceConstructedFirePins \
+  ConLeche.SourceConstructedFireUniverse \
+  ConLeche.StoredComparedCaseThreeFit \
+  ConLeche.SourceConstructedConstructorUniverse \
+  ConLeche.NestedAuxCaseThreeFit \
+  ConLeche.NestedAuxCaseThreeStep \
+  ConLeche.SourceExtendedEtaPreparation \
+  ConLeche.StoredCapabilitySyntax \
+  ConLeche.SourceBasisCapabilitySyntax \
+  ConLeche.StoredCapabilityContainer \
+  ConLeche.StoredClassRuleK \
+  ConLeche.SourceConstructedRuleK \
+  ConLeche.SourceConstructedKStep \
+  ConLeche.StoredCapabilityUniverse \
+  ConLeche.NestedNeverPropUniverse \
+  ConLeche.StoredBlockCapabilities \
+  ConLeche.SourceBasisCapabilityTransition \
+  ConLeche.SourceCapableFoundation \
+  ConLeche.SourceCapableBasis \
+  ConLeche.SourceCapableOrdinary \
+  ConLeche.GeneralStoredCapabilities \
+  ConLeche.NestedStoredCapabilities \
+  ConLeche.SourceConstructedRuntimeCompanions \
+  ConLeche.SourceConstructedCapabilities \
+  ConLeche.GeneralCapableFoundation \
+  ConLeche.NestedCapableFoundation \
+  ConLeche.SourceCapableValues \
+  ConLeche.SourceCapableAxioms \
+  ConLeche.SourceCapableFlatFold \
+  ConLeche.SourceCapablePrelude
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
