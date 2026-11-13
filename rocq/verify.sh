@@ -1979,6 +1979,19 @@ coqc -R . ConLeche SourceConstructedOutsideVisit.v
 coqc -R . ConLeche SourceConstructedNodeTransfer.v
 coqc -R . ConLeche SourceOwnBlockAppend.v
 coqc -R . ConLeche SourceConstructedFullContext.v
+coqc -R . ConLeche SourceNodeExternalNames.v
+coqc -R . ConLeche SourceAncestorCallee.v
+coqc -R . ConLeche SourceNodeMatchReindex.v
+coqc -R . ConLeche SourceCallOriginUnique.v
+coqc -R . ConLeche SourceCallLeafTarget.v
+coqc -R . ConLeche SourceNamedApplicationExtension.v
+coqc -R . ConLeche SourceReflectedGroupContext.v
+coqc -R . ConLeche SourceReflectedNodeContexts.v
+coqc -R . ConLeche SourceConstructedPrefixContext.v
+coqc -R . ConLeche SourceReflectedTrueParameters.v
+coqc -R . ConLeche SourceConstructedTrueContexts.v
+coqc -R . ConLeche SourceConstructedTrueParameters.v
+coqc -R . ConLeche SourceConstructedNodeState.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -3904,6 +3917,19 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceConstructedOutsideVisit \
   ConLeche.SourceConstructedNodeTransfer \
   ConLeche.SourceOwnBlockAppend \
-  ConLeche.SourceConstructedFullContext
+  ConLeche.SourceConstructedFullContext \
+  ConLeche.SourceNodeExternalNames \
+  ConLeche.SourceAncestorCallee \
+  ConLeche.SourceNodeMatchReindex \
+  ConLeche.SourceCallOriginUnique \
+  ConLeche.SourceCallLeafTarget \
+  ConLeche.SourceNamedApplicationExtension \
+  ConLeche.SourceReflectedGroupContext \
+  ConLeche.SourceReflectedNodeContexts \
+  ConLeche.SourceConstructedPrefixContext \
+  ConLeche.SourceReflectedTrueParameters \
+  ConLeche.SourceConstructedTrueContexts \
+  ConLeche.SourceConstructedTrueParameters \
+  ConLeche.SourceConstructedNodeState
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

@@ -11426,3 +11426,310 @@ Error: The reference OpenTyping.closeN was not found in the current
 environment.
 
 EXIT 1 seconds=0.21 peakKiB=165488
+BUILD SourceNamedApplicationExtension
+File "./SourceNamedApplicationExtension.v", line 20, characters 24-46:
+Error: The reference OpenSyntaxFacts.closeN was not found in the current
+environment. Did you mean OpenSyntaxFacts.closeN_add?
+
+EXIT 1 seconds=0.21 peakKiB=162608
+BUILD SourceNamedApplicationExtension
+Closed under the global context
+EXIT 0 seconds=0.26 peakKiB=186372
+BUILD SourceReflectedGroupContext
+File "./SourceReflectedGroupContext.v", line 57, characters 2-130:
+Error: Found no subterm matching
+"interp nextval next phi (trueVal occ)
+   (readAt (hiAt ctx (length occ))
+      (mkAppN (EConst (StoredContainerGroup.D.member datum m) us) ds))"
+in the current goal.
+
+EXIT 1 seconds=1.09 peakKiB=691088
+BUILD SourceReflectedGroupContext
+1 goal
+  
+  V : Type
+  C : P.Ops V
+  M : P.Meta V
+  H : P.Laws C
+  ST := fromCore C M H : SetTheory V
+  env : Env
+  model : EnvModel env
+  next : Env
+  nextval : Name -> (Name -> nat) -> V
+  phi : Name -> nat
+  ctx : NestCtx
+  datum : StoredLfpDatum.Data V
+  base : nat -> V
+  xs : list V
+  growth : SourceModelExtension.Holds env cval next nextval
+  lookup : forall n : Name, ctxFind ctx n = Env_find env n
+  clause : StoredLfpDatum.Clause C M H datum cval
+  signature : StoredFormerSignature.Holds C M H datum cval
+  syntax : StoredFormerSyntax.Holds env cval datum
+  levels : StoredFormerLevels.Holds env cval datum
+  occ : list NestHole
+  us : list Level
+  ds : list Expr
+  grp : list (Name * Expr)
+  lps : list Name
+  paramBase : nat -> V
+  group :
+    StoredContainerGroup.Facts ctx datum (hiAt ctx (length occ)) us ds grp
+  common :
+    forall (m : nat) (cv : ConstantVal) (caps : IndCaps),
+    m < StoredLfpDatum.members datum ->
+    Env_find env (StoredLfpDatum.member datum m) = Some (CIInd cv caps) ->
+    cv_lparams cv = lps
+  frames : Forall (SourceFrame.Frame (hiAt ctx (length occ))) ds
+  arguments :
+    forall a : Expr,
+    In a ds ->
+    WellDenoted cval env phi (trueVal occ) (readAt (hiAt ctx (length occ)) a)
+  psi := UniverseCompare.substFn phi lps us : Name -> nat
+  params :=
+    HoleMonotonicity.consList
+      (NestedSubstitutionReading.readValues cval env phi
+         (hiAt ctx (length occ)) (trueVal occ) ds)
+      paramBase
+    : nat -> V
+  count : length ds = length (StoredLfpDatum.params datum psi)
+  fit : StoredLfpDatum.ParameterSat C M H datum psi params
+  p : Name * Expr
+  inside : In p grp
+  m : nat
+  bound : m < StoredContainerGroup.D.members datum
+  name : fst p = StoredContainerGroup.D.member datum m
+  ni : nat
+  run :
+    nestInstType ctx (hiAt ctx (length occ))
+      {| keyName := fst p; keyLevels := us; keyArgs := ds |} =
+    ret (ni, snd p)
+  cv : ConstantVal
+  caps : IndCaps
+  s : Level
+  found :
+    Env_find env (StoredContainerGroup.D.member datum m) =
+    Some (CIInd cv caps)
+  arity : length us = length (cv_lparams cv)
+  strip :
+    isSome
+      (NestedIndexSyntax.B.stripPis
+         (length
+            (keyArgs {| keyName := fst p; keyLevels := us; keyArgs := ds |}))
+         (cv_type cv)) =
+    true
+  instantiate :
+    instPisWith ds (instantiateLevels (cv_lparams cv) us (cv_type cv)) =
+    Some (snd p)
+  rest :
+    snd (NestedIndexSyntax.B.piBinders (snd p)) = ESort s /\
+    ni = length (fst (NestedIndexSyntax.B.piBinders (snd p))) /\
+    NestedIndexSyntax.PiFree (ctxNames ctx) (ctxNumParams ctx)
+      (hiAt ctx (length occ)) (snd p) /\
+    (forall phi : Name -> nat,
+     Level_eval phi s = Level_eval phi (ctxSort ctx))
+  declared : cv_lparams cv = lps
+  framed : SourceFrame.Frame (hiAt ctx (length occ)) (snd p)
+  typed :
+    FlatPosMono.FlatPositivityMono.TypeAt cval env phi 
+      (trueVal occ) (hiAt ctx (length occ)) (snd p)
+  member :
+    P.mem C
+      (interp cval env phi (trueVal occ)
+         (readAt (hiAt ctx (length occ))
+            (mkAppN (EConst (StoredLfpDatum.member datum m) us) ds)))
+      (interp cval env phi (trueVal occ)
+         (readAt (hiAt ctx (length occ)) (snd p)))
+  current :
+    FlatPosMono.FlatPositivityMono.TypeAt nextval next phi 
+      (trueVal occ) (hiAt ctx (length occ)) (snd p)
+  equal :
+    interp nextval next phi (trueVal occ)
+      (readAt (hiAt ctx (length occ)) (snd p)) =
+    interp cval env phi (trueVal occ)
+      (readAt (hiAt ctx (length occ)) (snd p))
+  ============================
+  P.mem C
+    (interp nextval next phi (trueVal occ)
+       (readAt (hiAt ctx (length occ))
+          (mkAppN (EConst (StoredContainerGroup.D.member datum m) us) ds)))
+    (interp nextval next phi (trueVal occ)
+       (readAt (hiAt ctx (length occ)) (snd p)))
+File "./SourceReflectedGroupContext.v", line 58, characters 2-130:
+Error: Found no subterm matching
+"interp nextval next phi (trueVal occ)
+   (readAt (hiAt ctx (length occ))
+      (mkAppN (EConst (StoredContainerGroup.D.member datum m) us) ds))"
+in the current goal.
+
+EXIT 1 seconds=1.09 peakKiB=696216
+BUILD SourceReflectedGroupContext
+Closed under the global context
+EXIT 0 seconds=1.36 peakKiB=740916
+BUILD SourceReflectedNodeContexts
+File "./SourceReflectedNodeContexts.v", line 78, characters 59-67:
+Error: The variable declared was not found in the current environment.
+
+EXIT 1 seconds=1.20 peakKiB=705964
+BUILD SourceReflectedNodeContexts
+Closed under the global context
+EXIT 0 seconds=1.45 peakKiB=759568
+BUILD SourceConstructedPrefixContext
+File "./SourceConstructedPrefixContext.v", line 54, characters 105-106:
+Error:
+Syntax error: [ltac_use_default] expected after [tactic] (in [tactic_command]).
+
+EXIT 1 seconds=3.42 peakKiB=2096396
+BUILD SourceConstructedPrefixContext
+Closed under the global context
+EXIT 0 seconds=4.16 peakKiB=2257744
+BUILD SourceConstructedTrueContexts
+File "./SourceConstructedTrueContexts.v", line 46, characters 34-40:
+Error: The reference CtorNf was not found in the current environment.
+
+EXIT 1 seconds=3.27 peakKiB=2107272
+BUILD SourceConstructedTrueContexts
+File "./SourceConstructedTrueContexts.v", line 62, characters 48-154:
+Error:
+In environment
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+env : Env
+old : EnvModel env
+prior : SourceSignedFoundation.State C M H env old
+mode : CheckMode
+fuel, sourceNp : nat
+decl : list ConstantInfo
+raw : InductiveBlocks.BlockShape
+q : BlockPass
+out : Env
+result :
+  NestedConstructorConstruction.Result C M H env old mode fuel decl raw q out
+shape : InductiveBlocks.blockShape sourceNp decl = Some raw
+verified : verifiedChecks mode = true
+TupleExt : forall f g : nat -> V, (forall n : nat, f n = g n) -> f = g
+OccChoice : P.Meta (V -> HoleAccessibility.Occ)
+TreeMeta : P.Meta (Accessibility.BT V)
+nested : bool
+table : list NestCtorNf
+rd : ClassRead
+initial : list TargetMajor
+cvs : list ConstantVal
+block : list ConstantInfo
+recs : list (ConstantVal * (TargetMajor * list Expr))
+g : ClassGen
+pre : list Expr
+gens : list ConstantVal
+facts :
+  SourceRecursorWitness.Facts (CoreKnot.opsAt mode fuel) envC 
+    (passShape q) nested (ctxParams ctx) table rd initial cvs block recs g
+    pre gens
+phi : Name -> nat
+base : nat -> V
+xs : list V
+trees : list NestedPosDeriv.NestedPositivity.PosTree
+fit :
+  HoleMonotonicity.SpineFit (em_cval middle) envC phi base
+    (FlatTelescopeAccessibility.readFields 0 pre) xs
+execution :
+  SourcePassVisitForest.Execution (CoreKnot.opsAt mode fuel) q ctx holes
+    trees
+contextRun :
+  blockNestCtx (passShape q) (passFormers q) (Env_find (passEnv q)) =
+  ret (ctx, holes)
+names : ctxNames ctx = InductiveBlocks.memberNames (passShape q)
+levels : ctxLps ctx = InductiveBlocks.blockLps (passShape q)
+params : ctxNumParams ctx = InductiveBlocks.bs_nP (passShape q)
+count : length (ctxParams ctx) = ctxNumParams ctx
+holesRun : nestHoles ctx = Some holes
+prefixCount : ctxNumParams ctx <= length xs
+rootBound : SourceOpenBindings.SourceOpenBindings.Bound root
+rootClosed : SourceNodeReadback.ClosedStack []
+rootSat :
+  Sat (em_cval middle) envC phi
+    (SourceVariableBindings.ContextOf (SourceStackBindings.vars ctx root []))
+    (SourceNodeValuation.trueVal C M H (em_cval middle) envC phi ctx base xs
+       [])
+The term
+ "SourceConstructedContextReflection.root_reflection C M H env old prior mode
+    fuel decl raw q out result phi"
+has type
+ "SourceIndependentContextReflection.Reflect (passEnv q) envC 
+    (em_cval first) (em_cval middle) phi root"
+while it is expected to have type
+ "SourceIndependentContextReflection.Reflect (passEnv q) envC 
+    (em_cval first) (em_cval middle) phi (root ++ [])"
+(cannot unify "Sat (em_cval middle) envC phi
+                 (SourceVariableBindings.ContextOf (root ++ [])) rho"
+and
+"Sat (em_cval middle) envC phi (SourceVariableBindings.ContextOf root) rho").
+
+EXIT 1 seconds=3.21 peakKiB=2090268
+BUILD SourceReflectedTrueParameters
+Closed under the global context
+EXIT 0 seconds=1.30 peakKiB=736976
+BUILD SourceConstructedTrueContexts
+File "./SourceConstructedTrueContexts.v", line 71, characters 10-491:
+Error: Unable to find an instance for the variable fuel.
+
+EXIT 1 seconds=3.29 peakKiB=2107164
+BUILD SourceConstructedTrueContexts
+Closed under the global context
+EXIT 0 seconds=4.44 peakKiB=2275412
+BUILD SourceConstructedTrueParameters
+Closed under the global context
+EXIT 0 seconds=4.32 peakKiB=2274664
+BUILD SourceConstructedNodeState
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=5.44 peakKiB=2347168
+BUILD SourceNamedApplicationExtension
+Closed under the global context
+EXIT 0 seconds=0.23 peakKiB=175564
+BUILD SourceReflectedGroupContext
+Closed under the global context
+EXIT 0 seconds=1.22 peakKiB=737008
+BUILD SourceReflectedNodeContexts
+Closed under the global context
+EXIT 0 seconds=1.36 peakKiB=765244
+BUILD SourceConstructedPrefixContext
+Closed under the global context
+EXIT 0 seconds=4.32 peakKiB=2260020
+BUILD SourceReflectedTrueParameters
+Closed under the global context
+EXIT 0 seconds=1.28 peakKiB=739064
+BUILD SourceConstructedTrueContexts
+Closed under the global context
+EXIT 0 seconds=4.43 peakKiB=2272552
+BUILD SourceConstructedTrueParameters
+Closed under the global context
+EXIT 0 seconds=4.42 peakKiB=2273856
+BUILD SourceConstructedNodeState
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=5.44 peakKiB=2349184
+BUILD SourceExecutedNodeParents
+Closed under the global context
+EXIT 0 seconds=1.22 peakKiB=722536
+BUILD SourcePrefixOwnParameters
+File "./SourcePrefixOwnParameters.v", line 30, characters 59-60:
+Error:
+Syntax error: [ltac_use_default] expected after [tactic] (in [tactic_command]).
+
+EXIT 1 seconds=1.48 peakKiB=845168
+BUILD SourcePrefixOwnParameters
+Closed under the global context
+EXIT 0 seconds=1.77 peakKiB=901676
+BUILD SourceHoleFrameReindex
+Closed under the global context
+EXIT 0 seconds=0.21 peakKiB=157964
+BUILD NestedVisitRoots
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=0.42 peakKiB=198180
+BUILD SourceReflectedNodeVisitRoots
+Closed under the global context
+EXIT 0 seconds=1.61 peakKiB=777872
