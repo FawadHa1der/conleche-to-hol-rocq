@@ -2035,6 +2035,24 @@ coqc -R . ConLeche SourceConstructedCallFacts.v
 coqc -R . ConLeche SourceConstructedCandidateLanding.v
 coqc -R . ConLeche SourceConstructedCallTargets.v
 coqc -R . ConLeche SourceConstructedCallVisit.v
+coqc -R . ConLeche SourceExecutedClassCoverage.v
+coqc -R . ConLeche SourceConstructedClassCoordinates.v
+coqc -R . ConLeche SourceConstructedClassKitData.v
+coqc -R . ConLeche SourceConstructedClassPoint.v
+coqc -R . ConLeche SourceConstructedClassStorage.v
+coqc -R . ConLeche SourceConstructedClassDecoding.v
+coqc -R . ConLeche SourceConstructedClassUniverse.v
+coqc -R . ConLeche SourceConstructedClassGraphData.v
+coqc -R . ConLeche SourceClassConstructorEntries.v
+coqc -R . ConLeche SourceConstructedCallerVisit.v
+coqc -R . ConLeche SourceConstructedOutsideEntries.v
+coqc -R . ConLeche SourceConstructedOwnEntries.v
+coqc -R . ConLeche SourceConstructedClassConstructorBound.v
+coqc -R . ConLeche SourceConstructedCallerClass.v
+coqc -R . ConLeche SourceConstructedCallLanding.v
+coqc -R . ConLeche SourceConstructedClassInd.v
+coqc -R . ConLeche SourceConstructedClassInduction.v
+coqc -R . ConLeche SourceConstructedClassGraph.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -4016,6 +4034,24 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceConstructedCallFacts \
   ConLeche.SourceConstructedCandidateLanding \
   ConLeche.SourceConstructedCallTargets \
-  ConLeche.SourceConstructedCallVisit
+  ConLeche.SourceConstructedCallVisit \
+  ConLeche.SourceExecutedClassCoverage \
+  ConLeche.SourceConstructedClassCoordinates \
+  ConLeche.SourceConstructedClassKitData \
+  ConLeche.SourceConstructedClassPoint \
+  ConLeche.SourceConstructedClassStorage \
+  ConLeche.SourceConstructedClassDecoding \
+  ConLeche.SourceConstructedClassUniverse \
+  ConLeche.SourceConstructedClassGraphData \
+  ConLeche.SourceClassConstructorEntries \
+  ConLeche.SourceConstructedCallerVisit \
+  ConLeche.SourceConstructedOutsideEntries \
+  ConLeche.SourceConstructedOwnEntries \
+  ConLeche.SourceConstructedClassConstructorBound \
+  ConLeche.SourceConstructedCallerClass \
+  ConLeche.SourceConstructedCallLanding \
+  ConLeche.SourceConstructedClassInd \
+  ConLeche.SourceConstructedClassInduction \
+  ConLeche.SourceConstructedClassGraph
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
