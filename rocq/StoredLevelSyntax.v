@@ -1,4 +1,4 @@
-(** Finite stored syntax respects pointwise universe assignments.
+(** Finite stored syntax and frozen values respect pointwise universe assignments.
     This property is constructed by installers; it does not identify
     Name-indexed functions or add a functional-extensionality axiom. *)
 From Stdlib Require Import Lists.List.
@@ -15,7 +15,8 @@ Record Equal(phi psi:Name->nat):Prop:={
   own_parameters:forall c,StoredLfpDatum.ownParams datum c phi=StoredLfpDatum.ownParams datum c psi;
   index_fields:forall c,StoredLfpDatum.indexFields datum c phi=StoredLfpDatum.indexFields datum c psi;
   fields:forall c j,StoredLfpDatum.fields datum phi c j=StoredLfpDatum.fields datum psi c j;
-  results:forall c j,StoredLfpDatum.resultIndices datum phi c j=StoredLfpDatum.resultIndices datum psi c j
+  results:forall c j,StoredLfpDatum.resultIndices datum phi c j=StoredLfpDatum.resultIndices datum psi c j;
+  frozen_values:forall n,StoredLfpDatum.frozenValues datum n phi=StoredLfpDatum.frozenValues datum n psi
 }.
 Definition Holds:=forall phi psi,(forall n,phi n=psi n)->Equal phi psi.
 End Syntax.

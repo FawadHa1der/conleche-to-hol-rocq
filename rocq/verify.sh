@@ -2053,6 +2053,22 @@ coqc -R . ConLeche SourceConstructedCallLanding.v
 coqc -R . ConLeche SourceConstructedClassInd.v
 coqc -R . ConLeche SourceConstructedClassInduction.v
 coqc -R . ConLeche SourceConstructedClassGraph.v
+coqc -R . ConLeche GeneratedClassRecursorValue.v
+coqc -R . ConLeche SourceConstructedClassGuard.v
+coqc -R . ConLeche SourceConstructedCurriedGraph.v
+coqc -R . ConLeche SourceClassLevelReading.v
+coqc -R . ConLeche SourceConstructedClassReading.v
+coqc -R . ConLeche GeneratedCallLevelReading.v
+coqc -R . ConLeche SourceConstructedClassLevelReading.v
+coqc -R . ConLeche GeneratedClassGraphTransfer.v
+coqc -R . ConLeche GeneratedClassLevelValue.v
+coqc -R . ConLeche SourceConstructedCurriedLevelValue.v
+coqc -R . ConLeche GeneratedIHDepth.v
+coqc -R . ConLeche GeneratedCallIHReading.v
+coqc -R . ConLeche GeneratedMinorDepth.v
+coqc -R . ConLeche GeneratedMinorPrefix.v
+coqc -R . ConLeche GeneratedMinorApplication.v
+coqc -R . ConLeche SourceCallIndexTyping.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -4052,6 +4068,22 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceConstructedCallLanding \
   ConLeche.SourceConstructedClassInd \
   ConLeche.SourceConstructedClassInduction \
-  ConLeche.SourceConstructedClassGraph
+  ConLeche.SourceConstructedClassGraph \
+  ConLeche.GeneratedClassRecursorValue \
+  ConLeche.SourceConstructedClassGuard \
+  ConLeche.SourceConstructedCurriedGraph \
+  ConLeche.SourceClassLevelReading \
+  ConLeche.SourceConstructedClassReading \
+  ConLeche.GeneratedCallLevelReading \
+  ConLeche.SourceConstructedClassLevelReading \
+  ConLeche.GeneratedClassGraphTransfer \
+  ConLeche.GeneratedClassLevelValue \
+  ConLeche.SourceConstructedCurriedLevelValue \
+  ConLeche.GeneratedIHDepth \
+  ConLeche.GeneratedCallIHReading \
+  ConLeche.GeneratedMinorDepth \
+  ConLeche.GeneratedMinorPrefix \
+  ConLeche.GeneratedMinorApplication \
+  ConLeche.SourceCallIndexTyping
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

@@ -20,7 +20,12 @@ Local Abbreviation first:=(GeneralBlockConstruction.first C M H env old ops rawp
 Local Abbreviation rows:=(GeneralBlockConstruction.index_rows C M H env old ops rawp q out result).
 Local Abbreviation data:=(fun m=>nth m(GeneralBlockConstruction.data C M H env old ops rawp q out result)[]).
 Theorem holds:StoredLevelSyntax.Holds(GeneralStoredDatum.datum C M H env old mode fuel rawp q out result).
-Proof. unfold GeneralStoredDatum.datum;apply StoredIndexedLevelSyntax.holds;intros;apply Level_eval_phi_congr;assumption. Qed.
+Proof.
+  unfold GeneralStoredDatum.datum;apply StoredIndexedLevelSyntax.holds.
+  - intros;apply Level_eval_phi_congr;assumption.
+  - intros;apply Level_eval_phi_congr;assumption.
+  - exact(em_cval_congr first).
+Qed.
 End Syntax.
 End GeneralStoredLevelSyntax.
 Print Assumptions GeneralStoredLevelSyntax.holds.

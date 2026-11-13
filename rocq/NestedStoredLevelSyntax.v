@@ -20,7 +20,12 @@ Local Abbreviation first:=(NestedConstructorConstruction.first C M H env old mod
 Local Abbreviation rows:=(NestedConstructorConstruction.index_rows C M H env old mode fuel decl rawp q out result).
 Local Abbreviation data:=(fun m=>nth m(NestedConstructorConstruction.data C M H env old mode fuel decl rawp q out result)[]).
 Theorem holds:StoredLevelSyntax.Holds(NestedStoredDatum.datum C M H env old mode fuel decl rawp q out result).
-Proof. unfold NestedStoredDatum.datum;apply StoredIndexedLevelSyntax.holds;intros;apply Level_eval_phi_congr;assumption. Qed.
+Proof.
+  unfold NestedStoredDatum.datum;apply StoredIndexedLevelSyntax.holds.
+  - intros;apply Level_eval_phi_congr;assumption.
+  - intros;apply Level_eval_phi_congr;assumption.
+  - exact(em_cval_congr first).
+Qed.
 End Syntax.
 End NestedStoredLevelSyntax.
 Print Assumptions NestedStoredLevelSyntax.holds.

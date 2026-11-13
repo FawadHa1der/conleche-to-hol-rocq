@@ -15897,3 +15897,814 @@ EXIT 1 seconds=3.37 peakKiB=2144304
 BUILD SourceConstructedCallLanding
 Closed under the global context
 EXIT 0 seconds=5.70 peakKiB=2369388
+BUILD GeneratedIHDepth
+File "./GeneratedIHDepth.v", line 30, characters 0-4:
+Error:  (in proof abstract_move): Attempt to save an incomplete proof
+(there are remaining open goals).
+
+EXIT 1 seconds=0.66 peakKiB=462716
+BUILD GeneratedIHDepth
+File "./GeneratedIHDepth.v", line 48, characters 36-38:
+Error: Syntax error: '|' or ']' expected (in [or_and_intropattern]).
+
+EXIT 1 seconds=0.73 peakKiB=466824
+BUILD GeneratedIHDepth
+File "./GeneratedIHDepth.v", line 81, characters 2-40:
+Error: Found no subterm matching "map ?M1795 ?M1796 ++ map ?M1795 ?M1797"
+in the current goal.
+
+EXIT 1 seconds=0.79 peakKiB=471364
+BUILD GeneratedIHDepth
+1 goal
+  
+  g : ClassGen
+  t, tele : nat
+  w, f : Expr
+  d : nat
+  vs : list Expr
+  leaf : Expr
+  parts :
+    (q <~ Some (vs, leaf);;
+     Some
+       (fst q,
+        skipn (majorNumParams (nth t (genClasses g) defaultMajor))
+          (getAppArgs (snd q)))) =
+    Some
+      (vs,
+       skipn (majorNumParams (nth t (genClasses g) defaultMajor))
+         (getAppArgs leaf))
+  opened : openPisAtFvars tele w d = Some (vs, leaf)
+  run :
+    (q <~
+     Some
+       (vs,
+        skipn (majorNumParams (nth t (genClasses g) defaultMajor))
+          (getAppArgs leaf));;
+     Some
+       (closeTelescope (map fvarTypeD (fst q)) d
+          (mkAppN (motVar g t) (snd q ++ [mkAppN f (fst q)])))) =
+    Some
+      (closeTelescope (map fvarTypeD vs) d
+         (mkAppN (motVar g t)
+            (skipn (majorNumParams (nth t (genClasses g) defaultMajor))
+               (getAppArgs leaf) ++
+             [mkAppN f vs])))
+  cut, dst : nat
+  forward : cut <= dst
+  low : cut <= d
+  motive : fvarRange (motVar g t) <= cut
+  ============================
+  closeTelescope (map (CallDepthMove.move cut dst) (map fvarTypeD vs))
+    (d - cut + dst)
+    (mkAppN (CallDepthMove.move cut dst (motVar g t))
+       (map (CallDepthMove.move cut dst)
+          (skipn (majorNumParams (nth t (genClasses g) defaultMajor))
+             (getAppArgs leaf)) ++
+        [CallDepthMove.move cut dst (mkAppN f vs)])) =
+  CallDepthMove.move cut dst
+    (closeTelescope (map fvarTypeD vs) d
+       (mkAppN (motVar g t)
+          (skipn (majorNumParams (nth t (genClasses g) defaultMajor))
+             (getAppArgs leaf) ++
+           [mkAppN f vs])))
+File "./GeneratedIHDepth.v", line 83, characters 2-19:
+Error: Found no subterm matching "map ?M1795 ?M1796 ++ map ?M1795 ?M1797"
+in the current goal.
+
+EXIT 1 seconds=0.79 peakKiB=470216
+BUILD GeneratedIHDepth
+Closed under the global context
+EXIT 0 seconds=0.93 peakKiB=505320
+BUILD GeneratedCallIHReading
+File "./GeneratedCallIHReading.v", line 45, characters 62-63:
+Error: Cannot infer this placeholder of type "nat" in
+environment:
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+cval : Name -> (Name -> nat) -> V
+env : Env
+phi : Name -> nat
+g : ClassGen
+t, tele : nat
+w, f : Expr
+d : nat
+vs : list Expr
+leaf : Expr
+parts :
+  (q <~ Some (vs, leaf);;
+   Some
+     (fst q,
+      skipn (majorNumParams (nth t (genClasses g) defaultMajor))
+        (getAppArgs (snd q)))) =
+  Some
+    (vs,
+     skipn (majorNumParams (nth t (genClasses g) defaultMajor))
+       (getAppArgs leaf))
+opened : openPisAtFvars tele w d = Some (vs, leaf)
+hw : Scoped d w
+hf : Scoped d f
+hm : Scoped d (motVar g t)
+rho : nat -> V
+r : nat
+len : length vs = tele
+fields : ConstructorU4Slots.FieldsScoped d (map fvarTypeD vs)
+leafScope : Scoped (d + tele) leaf
+
+EXIT 1 seconds=0.67 peakKiB=451328
+BUILD GeneratedCallIHReading
+File "./GeneratedCallIHReading.v", line 58, characters 73-84:
+Error:
+In environment
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+cval : Name -> (Name -> nat) -> V
+env : Env
+phi : Name -> nat
+g : ClassGen
+t, tele : nat
+w, f : Expr
+d : nat
+vs : list Expr
+leaf : Expr
+parts :
+  (q <~ Some (vs, leaf);;
+   Some
+     (fst q,
+      skipn (majorNumParams (nth t (genClasses g) defaultMajor))
+        (getAppArgs (snd q)))) =
+  Some
+    (vs,
+     skipn (majorNumParams (nth t (genClasses g) defaultMajor))
+       (getAppArgs leaf))
+opened : openPisAtFvars tele w d = Some (vs, leaf)
+hw : Scoped d w
+hf : Scoped d f
+hm : Scoped d (motVar g t)
+rho : nat -> V
+r : nat
+len : length vs = tele
+fields : ConstructorU4Slots.FieldsScoped d (map fvarTypeD vs)
+leafScope : Scoped (d + tele) leaf
+bodyRange :
+  fvarRange
+    (mkAppN (motVar g t)
+       (skipn (majorNumParams (nth t (genClasses g) defaultMajor))
+          (getAppArgs leaf) ++
+        [mkAppN f vs])) <=
+  d + tele
+bodyClosed :
+  bvarBound
+    (mkAppN (motVar g t)
+       (skipn (majorNumParams (nth t (genClasses g) defaultMajor))
+          (getAppArgs leaf) ++
+        [mkAppN f vs])) =
+  0
+bound :
+  fvarRange
+    (mkAppN (motVar g t)
+       (skipn (majorNumParams (nth t (genClasses g) defaultMajor))
+          (getAppArgs leaf) ++
+        [mkAppN f vs])) <=
+  d + length (map fvarTypeD vs)
+args : list V
+fit :
+  HoleMonotonicity.SpineFit cval env phi rho
+    (FlatTelescopeAccessibility.readFields d (map fvarTypeD vs)) args
+argsLength : length args = length vs
+motive :
+  interp cval env phi (HoleMonotonicity.consList args rho)
+    (closeN (d + length vs) 0 (motVar g t)) =
+  interp cval env phi rho (closeN d 0 (motVar g t))
+Unable to unify
+ "SpineModel.apps (interp cval env phi rho (closeN d 0 (motVar g t)))
+    (map
+       (fun x : Expr =>
+        interp cval env phi (HoleMonotonicity.consList args rho)
+          (closeN (d + length vs) 0 x))
+       (skipn (majorNumParams (nth t (genClasses g) defaultMajor))
+          (getAppArgs leaf)) ++
+     [interp cval env phi (HoleMonotonicity.consList args rho)
+        (closeN (d + length vs) 0 (mkAppN f vs))])"
+with
+ "SpineModel.apps (interp cval env phi rho (closeN d 0 (motVar g t)))
+    (map (interp cval env phi (HoleMonotonicity.consList args rho))
+       (map (closeN (d + length vs) 0)
+          (skipn (majorNumParams (nth t (genClasses g) defaultMajor))
+             (getAppArgs leaf)) ++
+        [closeN (d + length vs) 0 (mkAppN f vs)]))".
+
+EXIT 1 seconds=0.68 peakKiB=461504
+BUILD GeneratedCallIHReading
+File "./GeneratedCallIHReading.v", line 83, characters 4-133:
+Error: Found no subterm matching
+"interp cval env phi (HoleMonotonicity.consList prior rho)
+   (readAt (length (genPrefix g) + ctorNumFields x + length prior) ty)"
+in the current goal.
+
+EXIT 1 seconds=0.72 peakKiB=467688
+BUILD GeneratedCallIHReading
+File "./GeneratedCallIHReading.v", line 105, characters 17-18:
+Error: Cannot infer this placeholder of type "ClassRead" in
+environment:
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+cval : Name -> (Name -> nat) -> V
+env : Env
+phi : Name -> nat
+g : ClassGen
+rd : ClassRead
+x : ClassCtor
+fvs, ws : list Expr
+l, i, t, tele : nat
+vs, indices : list Expr
+s : nat
+selected : nth_error (GeneratedSlotList.rows x) l = Some (i, (t, tele))
+parts :
+  ihParts g t tele (nth i ws defaultExpr)
+    (length (genPrefix g) + ctorNumFields x) =
+  Some (vs, indices)
+hw : Scoped (length (genPrefix g) + ctorNumFields x) (nth i ws defaultExpr)
+hf : Scoped (length (genPrefix g) + ctorNumFields x) (nth i fvs defaultExpr)
+slot : motiveSlot {| readSlots := genSlots g; readClasses := [] |} t = Some s
+bound : genNumParams g + s < length (genPrefix g)
+motiveScope : Scoped (length (genPrefix g) + ctorNumFields x) (motVar g t)
+
+EXIT 1 seconds=0.73 peakKiB=475568
+BUILD GeneratedCallIHReading
+File "./GeneratedCallIHReading.v", line 109, characters 39-93:
+Error: Found no subterm matching
+"HoleMonotonicity.consList (?M1543 ++ ?M1544) ?M1545" in motive.
+
+EXIT 1 seconds=0.73 peakKiB=470556
+BUILD GeneratedCallIHReading
+File "./GeneratedCallIHReading.v", line 110, characters 2-16:
+Error: Found no subterm matching
+"interp cval env phi (HoleMonotonicity.consList (prefix ++ fields) base)
+   (readAt (length (genPrefix g) + ctorNumFields x) (motVar g t))"
+in the current goal.
+
+EXIT 1 seconds=0.72 peakKiB=472596
+BUILD GeneratedCallIHReading
+Closed under the global context
+EXIT 0 seconds=0.98 peakKiB=509800
+BUILD GeneratedMinorDepth
+File "./GeneratedMinorDepth.v", line 13, characters 35-45:
+Error: The variable map_id_ext was not found in the current environment.
+
+EXIT 1 seconds=0.67 peakKiB=447024
+BUILD GeneratedMinorDepth
+File "./GeneratedMinorDepth.v", line 63, characters 17-42:
+Error: Found no subterm matching
+"targetPiDomsWith (map (CallDepthMove.move dep (dep + extra)) fvs)
+   (ctorWalked x)"
+in the current goal.
+
+EXIT 1 seconds=0.69 peakKiB=466788
+BUILD GeneratedMinorDepth
+File "./GeneratedMinorDepth.v", line 64, characters 9-19:
+Error: Cannot infer the implicit parameter D of optionBind whose type is
+"Type" in
+environment:
+g : ClassGen
+c : nat
+x : ClassCtor
+dep : nat
+fvs : list Expr
+res : Expr
+ihs : list Expr
+generated :
+  minorTy g c x dep =
+  Some
+    (closeTelescope (map fvarTypeD fvs ++ ihs) dep
+       (GeneratedMinorReading.conclusion g c x fvs res))
+declared : fvarRange (ctorDeclared x) <= dep
+walked : fvarRange (ctorWalked x) <= dep
+motive : fvarRange (motVar g c) <= dep
+arguments :
+  forall a : Expr,
+  In a (majorArgs (nth c (genClasses g) defaultMajor)) -> fvarRange a <= dep
+rowMotives :
+  forall row : nat * (nat * nat),
+  In row (GeneratedSlotList.rows x) ->
+  fvarRange (motVar g (fst (snd row))) <= dep
+extra : nat
+ws : list Expr
+opened :
+  openPisAtFvars (ctorNumFields x) (ctorDeclared x) dep = Some (fvs, res)
+restored : targetPiDomsWith fvs (ctorWalked x) = Some ws
+rows :
+  optionMapM (GeneratedMinorReading.ihType g x dep fvs ws)
+    (seq 0 (length (GeneratedSlotList.rows x))) =
+  Some ihs
+opened' :
+  openPisAtFvars (ctorNumFields x) (ctorDeclared x) (dep + extra) =
+  Some
+    (map (CallDepthMove.move dep (dep + extra)) fvs,
+     CallDepthMove.move dep (dep + extra) res)
+restored' :
+  targetPiDomsWith (map (CallDepthMove.move dep (dep + extra)) fvs)
+    (ctorWalked x) =
+  Some (map (CallDepthMove.move dep (dep + extra)) ws)
+rows' :
+  optionMapM
+    (GeneratedMinorReading.ihType g x (dep + extra)
+       (map (CallDepthMove.move dep (dep + extra)) fvs)
+       (map (CallDepthMove.move dep (dep + extra)) ws))
+    (seq 0 (length (GeneratedSlotList.rows x))) =
+  Some (map (CallDepthMove.move dep (dep + extra)) ihs)
+
+EXIT 1 seconds=0.67 peakKiB=459948
+BUILD GeneratedMinorDepth
+File "./GeneratedMinorDepth.v", line 66, characters 46-47:
+Error: Cannot infer this placeholder of type "list Expr -> option Expr" in
+environment:
+g : ClassGen
+c : nat
+x : ClassCtor
+dep : nat
+fvs : list Expr
+res : Expr
+ihs : list Expr
+generated :
+  minorTy g c x dep =
+  Some
+    (closeTelescope (map fvarTypeD fvs ++ ihs) dep
+       (GeneratedMinorReading.conclusion g c x fvs res))
+declared : fvarRange (ctorDeclared x) <= dep
+walked : fvarRange (ctorWalked x) <= dep
+motive : fvarRange (motVar g c) <= dep
+arguments :
+  forall a : Expr,
+  In a (majorArgs (nth c (genClasses g) defaultMajor)) -> fvarRange a <= dep
+rowMotives :
+  forall row : nat * (nat * nat),
+  In row (GeneratedSlotList.rows x) ->
+  fvarRange (motVar g (fst (snd row))) <= dep
+extra : nat
+ws : list Expr
+opened :
+  openPisAtFvars (ctorNumFields x) (ctorDeclared x) dep = Some (fvs, res)
+restored : targetPiDomsWith fvs (ctorWalked x) = Some ws
+rows :
+  optionMapM (GeneratedMinorReading.ihType g x dep fvs ws)
+    (seq 0 (length (GeneratedSlotList.rows x))) =
+  Some ihs
+opened' :
+  openPisAtFvars (ctorNumFields x) (ctorDeclared x) (dep + extra) =
+  Some
+    (map (CallDepthMove.move dep (dep + extra)) fvs,
+     CallDepthMove.move dep (dep + extra) res)
+restored' :
+  targetPiDomsWith (map (CallDepthMove.move dep (dep + extra)) fvs)
+    (ctorWalked x) =
+  Some (map (CallDepthMove.move dep (dep + extra)) ws)
+rows' :
+  optionMapM
+    (GeneratedMinorReading.ihType g x (dep + extra)
+       (map (CallDepthMove.move dep (dep + extra)) fvs)
+       (map (CallDepthMove.move dep (dep + extra)) ws))
+    (seq 0 (length (GeneratedSlotList.rows x))) =
+  Some (map (CallDepthMove.move dep (dep + extra)) ihs)
+
+EXIT 1 seconds=0.72 peakKiB=468420
+BUILD GeneratedMinorDepth
+File "./GeneratedMinorDepth.v", line 78, characters 2-40:
+Error: Found no subterm matching
+"mkAppN (CallDepthMove.move ?M2529 ?M2530 ?M2528)
+   (map (CallDepthMove.move ?M2529 ?M2530) ?M2527)"
+in the current goal.
+
+EXIT 1 seconds=0.83 peakKiB=473796
+BUILD GeneratedMinorDepth
+File "./GeneratedMinorDepth.v", line 83, characters 8-39:
+Error:
+In environment
+g : ClassGen
+c : nat
+x : ClassCtor
+dep : nat
+fvs : list Expr
+res : Expr
+ihs : list Expr
+generated :
+  minorTy g c x dep =
+  Some
+    (closeTelescope (map fvarTypeD fvs ++ ihs) dep
+       (GeneratedMinorReading.conclusion g c x fvs res))
+declared : fvarRange (ctorDeclared x) <= dep
+walked : fvarRange (ctorWalked x) <= dep
+motive : fvarRange (motVar g c) <= dep
+arguments :
+  forall a : Expr,
+  In a (majorArgs (nth c (genClasses g) defaultMajor)) -> fvarRange a <= dep
+rowMotives :
+  forall row : nat * (nat * nat),
+  In row (GeneratedSlotList.rows x) ->
+  fvarRange (motVar g (fst (snd row))) <= dep
+extra : nat
+ws : list Expr
+opened :
+  openPisAtFvars (ctorNumFields x) (ctorDeclared x) dep = Some (fvs, res)
+restored : targetPiDomsWith fvs (ctorWalked x) = Some ws
+rows :
+  optionMapM (GeneratedMinorReading.ihType g x dep fvs ws)
+    (seq 0 (length (GeneratedSlotList.rows x))) =
+  Some ihs
+opened' :
+  openPisAtFvars (ctorNumFields x) (ctorDeclared x) (dep + extra) =
+  Some
+    (map (CallDepthMove.move dep (dep + extra)) fvs,
+     CallDepthMove.move dep (dep + extra) res)
+restored' :
+  targetPiDomsWith (map (CallDepthMove.move dep (dep + extra)) fvs)
+    (ctorWalked x) =
+  Some (map (CallDepthMove.move dep (dep + extra)) ws)
+rows' :
+  optionMapM
+    (GeneratedMinorReading.ihType g x (dep + extra)
+       (map (CallDepthMove.move dep (dep + extra)) fvs)
+       (map (CallDepthMove.move dep (dep + extra)) ws))
+    (seq 0 (length (GeneratedSlotList.rows x))) =
+  Some (map (CallDepthMove.move dep (dep + extra)) ihs)
+conclusion :
+  CallDepthMove.move dep (dep + extra)
+    (GeneratedMinorReading.conclusion g c x fvs res) =
+  GeneratedMinorReading.conclusion g c x
+    (map (CallDepthMove.move dep (dep + extra)) fvs)
+    (CallDepthMove.move dep (dep + extra) res)
+Unable to unify
+ "closeTelescope (map (CallDepthMove.move ?cut ?dst) ?fs) 
+    (?d - ?cut + ?dst) (CallDepthMove.move ?cut ?dst ?body) =
+  CallDepthMove.move ?cut ?dst (closeTelescope ?fs ?d ?body)"
+with
+ "closeTelescope
+    (map (CallDepthMove.move dep (dep - dep + (dep + extra)))
+       (map fvarTypeD fvs ++ ihs))
+    (dep + extra)
+    (CallDepthMove.move dep (dep + extra)
+       (GeneratedMinorReading.conclusion g c x fvs res)) =
+  CallDepthMove.move dep (dep + extra)
+    (closeTelescope (map fvarTypeD fvs ++ ihs) dep
+       (GeneratedMinorReading.conclusion g c x fvs res))".
+
+EXIT 1 seconds=0.79 peakKiB=472800
+BUILD GeneratedMinorDepth
+Closed under the global context
+EXIT 0 seconds=0.93 peakKiB=501384
+BUILD GeneratedMinorPrefix
+File "./GeneratedMinorPrefix.v", line 39, characters 2-16:
+Error: The reference classMinorSlot was not found in the current environment.
+
+EXIT 1 seconds=0.69 peakKiB=467748
+BUILD GeneratedMinorPrefix
+Closed under the global context
+EXIT 0 seconds=0.88 peakKiB=501648
+BUILD GeneratedIHDepth
+Closed under the global context
+EXIT 0 seconds=0.99 peakKiB=502288
+BUILD GeneratedCallIHReading
+Closed under the global context
+EXIT 0 seconds=0.97 peakKiB=506768
+BUILD GeneratedMinorDepth
+Closed under the global context
+EXIT 0 seconds=0.94 peakKiB=500292
+BUILD GeneratedMinorPrefix
+Closed under the global context
+EXIT 0 seconds=0.98 peakKiB=505288
+BUILD GeneratedMinorApplication
+File "./GeneratedMinorApplication.v", line 62, characters 52-65:
+Warning: Notation firstn_length is deprecated since 8.20.
+Use length_firstn instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./GeneratedMinorApplication.v", line 62, characters 52-65:
+Warning: Notation firstn_length is deprecated since 8.20.
+Use length_firstn instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./GeneratedMinorApplication.v", line 62, characters 52-65:
+Warning: Notation firstn_length is deprecated since 8.20.
+Use length_firstn instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+Closed under the global context
+EXIT 0 seconds=1.04 peakKiB=528976
+BUILD SourceCallIndexTyping
+File "./SourceCallIndexTyping.v", line 44, characters 58-69:
+Error:
+In environment
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+env : Env
+model : EnvModel env
+ctx : NestCtx
+phi : Name -> nat
+base : nat -> V
+xs : list V
+prog : list NestHole
+i, rp : nat
+fvs : list Expr
+fs : list V
+sigma : nat -> V
+leaf : Expr
+ws : list Expr
+ys : list V
+v : nat
+ty : Expr
+datum : StoredLfpDatum.Data V
+psi : Name -> nat
+params, X : nat -> V
+m : nat
+before : i <= length fs
+bound : v < hiAt ctx (length prog)
+head : getAppFn leaf = EFVar v ty
+holeValue :
+  sigma (hiAt ctx (length prog) - 1 - v) =
+  StoredLfpDatum.holeValue C M H datum psi params X m
+arity :
+  length (getAppArgs leaf) = length (StoredLfpDatum.indexFields datum m psi)
+result :
+  SourceFieldCallCore.Result C M H env model ctx phi base xs prog i rp fvs fs
+    sigma leaf ws
+fit :
+  HoleMonotonicity.SpineFit cv env phi
+    (HoleMonotonicity.consList (xs ++ fs) base)
+    (FlatTelescopeAccessibility.readFields (rp + length fvs) ws) ys
+is :=
+  SourceCallLeafReading.walkValues C M H env model ctx phi prog i fs sigma ys
+    (getAppArgs leaf)
+  : list V
+count : length ys = length ws
+denoted :
+  WellDenoted cv env phi
+    (HoleMonotonicity.consList ys
+       (HoleMonotonicity.consList (firstn i fs) sigma))
+    (readAt (hiAt ctx (length prog) + i + length ys) leaf)
+typed :
+  IsTy
+    (interp cv env phi
+       (HoleMonotonicity.consList ys
+          (HoleMonotonicity.consList (firstn i fs) sigma))
+       (readAt (hiAt ctx (length prog) + i + length ys) leaf))
+element :
+  SpineModel.apps (nth i fs (P.pt C M)) ys
+  ∈ˢ SpineModel.apps
+       (interp cv env phi
+          (HoleMonotonicity.consList ys
+             (HoleMonotonicity.consList (firstn i fs) sigma))
+          (readAt (hiAt ctx (length prog) + i + length ys) (getAppFn leaf)))
+       (map
+          (fun a : Expr =>
+           interp cv env phi
+             (HoleMonotonicity.consList ys
+                (HoleMonotonicity.consList (firstn i fs) sigma))
+             (readAt (hiAt ctx (length prog) + i + length ys) a))
+          (getAppArgs leaf))
+readings :
+  forall (j : nat) (a w : Expr),
+  nth_error (getAppArgs leaf) j = Some a ->
+  nestOcc (ctxNames ctx) (ctxNumParams ctx) (hiAt ctx (length prog)) a =
+  false ->
+  CallSubstitutionSyntax.CallSubstitutionSyntax.ErasedEq w
+    (CallSubstitutionSyntax.CallSubstitutionSyntax.substFvars
+       (hiAt ctx (length prog) + i) (rp + length fvs)
+       (CallSubstitutionSyntax.CallSubstitutionSyntax.callSubst ctx prog fvs)
+       a) ->
+  interp cv env phi
+    (HoleMonotonicity.consList ys (HoleMonotonicity.consList (xs ++ fs) base))
+    (readAt (rp + length fvs + length ys) w) =
+  interp cv env phi
+    (HoleMonotonicity.consList ys
+       (HoleMonotonicity.consList (firstn i fs) sigma))
+    (readAt (hiAt ctx (length prog) + i + length ys) a)
+headValue :
+  interp cv env phi
+    (HoleMonotonicity.consList ys
+       (HoleMonotonicity.consList (firstn i fs) sigma))
+    (readAt (hiAt ctx (length prog) + i + length ys) (getAppFn leaf)) =
+  StoredLfpDatum.holeValue C M H datum psi params X m
+Unable to unify
+ "SpineModel.apps (StoredLfpDatum.holeValue C M H datum psi params X m) is"
+with
+ "SpineModel.apps (StoredLfpDatum.holeValue C M H datum psi params X m)
+    (map
+       (interp cv env phi
+          (HoleMonotonicity.consList ys
+             (HoleMonotonicity.consList (firstn i fs) sigma)))
+       (map (readAt (hiAt ctx (length prog) + i + length ys))
+          (getAppArgs leaf)))".
+
+EXIT 1 seconds=1.10 peakKiB=677220
+BUILD SourceCallIndexTyping
+Closed under the global context
+EXIT 0 seconds=1.33 peakKiB=722164
+BUILD SourceCarrierValuation
+File "./SourceCarrierValuation.v", line 63, characters 84-85:
+Error: The reference p was not found in the current environment.
+
+EXIT 1 seconds=1.13 peakKiB=683840
+BUILD SourceCarrierValuation
+File "./SourceCarrierValuation.v", line 66, characters 14-21:
+Error: The reference grpNews was not found in the current environment.
+
+EXIT 1 seconds=1.14 peakKiB=684400
+BUILD SourceCarrierValuation
+File "./SourceCarrierValuation.v", line 66, characters 14-21:
+Error: The reference grpNews was not found in the current environment.
+
+EXIT 1 seconds=1.14 peakKiB=685824
+BUILD SourceCarrierValuation
+Closed under the global context
+EXIT 0 seconds=1.31 peakKiB=715144
+BUILD SourceStoredCarrierValuation
+File "./SourceStoredCarrierValuation.v", line 76, characters 8-246:
+Error:
+In environment
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+env : Env
+model : EnvModel env
+ctx : NestCtx
+own : StoredLfpDatum.Data V
+presentations : StoredContainerCoverage.Presentations C M H cval
+cover : StoredContainerCoverage.Cover env ctx blocks
+signatures :
+  forall datum : StoredContainerCoverage.D.Data V,
+  In datum blocks -> StoredFormerSignature.Holds C M H datum cval
+syntax :
+  forall datum : StoredContainerCoverage.D.Data V,
+  In datum blocks -> StoredFormerSyntax.Holds env cval datum
+readings :
+  forall datum : StoredContainerCoverage.D.Data V,
+  In datum blocks -> StoredConstructorReading.Holds C M H datum env
+levels :
+  forall datum : StoredContainerCoverage.D.Data V,
+  In datum blocks -> StoredFormerLevels.Holds env cval datum
+TupleExt : forall f g : nat -> V, (forall n : nat, f n = g n) -> f = g
+ops : CheckerOps
+t : PosTree
+phi : Name -> nat
+base : nat -> V
+xs : list V
+datum :=
+  SourceNodeList.selected own blocks env (keyName (SourcePosTree.key t))
+  : StoredLfpDatum.Data V
+psi :=
+  UniverseCompare.substFn phi
+    (SourceNodeList.levelParams env (keyName (SourcePosTree.key t)))
+    (BlockPositivity.keyLevels (SourcePosTree.key t))
+  : Name -> nat
+rho := SourceNodeList.nodeFrame C M H cval env ctx phi base xs t : nat -> V
+prog := SourcePosTree.ancestor t : list NestHole
+us := BlockPositivity.keyLevels (SourcePosTree.key t) : list Level
+ds := keyArgs (SourcePosTree.key t) : list Expr
+grp := SourcePosTree.group t : list (Name * Expr)
+run : SourceNodeRuns.Runs ops env ctx t
+count : ctxNumParams ctx <= length xs
+parameters : Forall GeneratedPrefixClosed.Closed (ctxParams ctx)
+stack : SourceNodeReadback.ClosedStack prog
+frames : Forall (SourceFrame.Frame (hiAt ctx (length prog))) ds
+cv : ConstantVal
+fit :
+  StoredLfpDatum.ParameterSat C M H datum
+    (UniverseCompare.substFn phi (cv_lparams cv) us)
+    (HoleMonotonicity.consList
+       (NestedSubstitutionReading.readValues cval env phi
+          (hiAt ctx (length prog))
+          (SourceNodeValuation.trueVal C M H cval env phi ctx base xs prog)
+          ds)
+       base)
+p : Name * Expr
+inside : In p grp
+recorded : In datum blocks
+group :
+  StoredContainerGroup.Facts ctx datum
+    (hiAt ctx (length (SourcePosTree.ancestor t)))
+    (BlockPositivity.keyLevels (SourcePosTree.key t))
+    (keyArgs (SourcePosTree.key t)) (SourcePosTree.group t)
+lps : list Name
+unique : NoDup lps
+arity : length (BlockPositivity.keyLevels (SourcePosTree.key t)) = length lps
+counts :
+  forall psi : Name -> nat,
+  length (StoredLfpDatum.params datum psi) =
+  length (keyArgs (SourcePosTree.key t))
+common :
+  forall m : nat,
+  m < StoredLfpDatum.members datum ->
+  exists (cv : ConstantVal) (caps : IndCaps),
+    Env_find env (StoredLfpDatum.member datum m) = Some (CIInd cv caps) /\
+    cv_lparams cv = lps
+keyLevels :
+  SourceNodeList.levelParams env (keyName (SourcePosTree.key t)) = lps
+groupLevels :
+  forall n : Name,
+  In n (map fst (SourcePosTree.group t)) ->
+  SourceNodeList.levelParams env n = lps
+rest :
+  exists out : Expr,
+    opInfer ops env (hiAt ctx (length (SourcePosTree.ancestor t)))
+      (mkAppN
+         (EConst (fst (hd (NAnon, ESort LZero) (SourcePosTree.group t)))
+            (BlockPositivity.keyLevels (SourcePosTree.key t)))
+         (keyArgs (SourcePosTree.key t))) =
+    ret out
+bound :
+  StoredGroupCoordinates.index datum (fst p) < StoredLfpDatum.members datum
+name :
+  StoredLfpDatum.member datum (StoredGroupCoordinates.index datum (fst p)) =
+  fst p
+caps : IndCaps
+found :
+  Env_find env
+    (StoredLfpDatum.member datum (StoredGroupCoordinates.index datum (fst p))) =
+  Some (CIInd cv caps)
+declared : cv_lparams cv = lps
+frame :
+  rho =
+  HoleMonotonicity.consList
+    (NestedSubstitutionReading.readValues cval env phi
+       (hiAt ctx (length prog))
+       (SourceNodeValuation.trueVal C M H cval env phi ctx base xs prog) ds)
+    base
+level : psi = UniverseCompare.substFn phi (cv_lparams cv) us
+Unable to unify
+ "interp cval env phi ?rho
+    (readAt (hiAt ctx (length prog))
+       (mkAppN
+          (EConst
+             (StoredLfpDatum.member datum
+                (StoredGroupCoordinates.index datum (fst p)))
+             us)
+          ds)) =
+  StoredLfpDatum.holeValue C M H datum
+    (UniverseCompare.substFn phi (cv_lparams cv) us)
+    (HoleMonotonicity.consList
+       (NestedSubstitutionReading.readValues cval env phi
+          (hiAt ctx (length prog)) ?rho ds)
+       base)
+    (StoredLfpDatum.carrier C M H datum
+       (UniverseCompare.substFn phi (cv_lparams cv) us)
+       (HoleMonotonicity.consList
+          (NestedSubstitutionReading.readValues cval env phi
+             (hiAt ctx (length prog)) ?rho ds)
+          base))
+    (StoredGroupCoordinates.index datum (fst p))"
+with
+ "interp cval env phi
+    (SourceNodeValuation.trueVal C M H cval env phi ctx base xs prog)
+    (readAt (hiAt ctx (length prog))
+       (mkAppN
+          (EConst
+             (StoredLfpDatum.member datum
+                (StoredGroupCoordinates.index datum (fst p)))
+             us)
+          ds)) =
+  StoredLfpDatum.holeValue C M H datum
+    (UniverseCompare.substFn phi (cv_lparams cv) us)
+    (HoleMonotonicity.consList
+       (NestedSubstitutionReading.readValues cval env phi
+          (hiAt ctx (length prog))
+          (SourceNodeValuation.trueVal C M H cval env phi ctx base xs prog)
+          ds)
+       base)
+    (StoredLfpDatum.carrier C M H datum
+       (UniverseCompare.substFn phi (cv_lparams cv) us)
+       (HoleMonotonicity.consList
+          (NestedSubstitutionReading.readValues cval env phi
+             (hiAt ctx (length prog))
+             (SourceNodeValuation.trueVal C M H cval env phi ctx base xs prog)
+             ds)
+          base))
+    (StoredGroupCoordinates.index datum
+       (StoredLfpDatum.member datum
+          (StoredGroupCoordinates.index datum (fst p))))".
+
+EXIT 1 seconds=1.10 peakKiB=695328
+BUILD SourceStoredCarrierValuation
+Closed under the global context
+EXIT 0 seconds=1.35 peakKiB=748876
+BUILD SourceTrueCallIndex
+Closed under the global context
+EXIT 0 seconds=1.38 peakKiB=753536
+BUILD GeneratedClassMinor
+File "./GeneratedClassMinor.v", line 15, characters 8-22:
+Error: The reference classMinorSlot was not found in the current environment.
+
+EXIT 1 seconds=1.14 peakKiB=686504
+BUILD GeneratedClassMinor
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=1.32 peakKiB=736596
