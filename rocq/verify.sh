@@ -2128,6 +2128,31 @@ coqc -R . ConLeche SourceConstructedCallRowTyping.v
 coqc -R . ConLeche SourceConstructedCallRowTargets.v
 coqc -R . ConLeche SourceConstructedHypothesisRuntime.v
 coqc -R . ConLeche SourceConstructedHypothesisDomain.v
+coqc -R . ConLeche GeneratedCallRuntimeScopes.v
+coqc -R . ConLeche GeneratedClassRuleReading.v
+coqc -R . ConLeche GeneratedCallRuntimeList.v
+coqc -R . ConLeche SourceConstructedParameterOpeners.v
+coqc -R . ConLeche SourceConstructedRecursivePrefix.v
+coqc -R . ConLeche GeneratedCallSupport.v
+coqc -R . ConLeche GeneratedCallRuntimeGrowth.v
+coqc -R . ConLeche GeneratedCallCallees.v
+coqc -R . ConLeche SourceConstructedCallRuntimeList.v
+coqc -R . ConLeche SourceConstructedRuleInputs.v
+coqc -R . ConLeche GeneratedMinorInputScopes.v
+coqc -R . ConLeche GeneratedMinorNameSelection.v
+coqc -R . ConLeche ContainerCtorLookup.v
+coqc -R . ConLeche SourceReturnedConstructorLookup.v
+coqc -R . ConLeche SourceConstructedMinorInputs.v
+coqc -R . ConLeche GeneratedMinorNameSupport.v
+coqc -R . ConLeche SourceConstructedMinorSelection.v
+coqc -R . ConLeche SourceConstructedMinorScopes.v
+coqc -R . ConLeche SourceConstructedCallSupport.v
+coqc -R . ConLeche SourceConstructedRuleReading.v
+coqc -R . ConLeche CanonicalTelescopeShape.v
+coqc -R . ConLeche CanonicalConstructorDomains.v
+coqc -R . ConLeche StoredConstructorImage.v
+coqc -R . ConLeche StoredConstructorRawFields.v
+coqc -R . ConLeche StoredGeneratedConstructorFields.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -4202,6 +4227,31 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceConstructedCallRowTyping \
   ConLeche.SourceConstructedCallRowTargets \
   ConLeche.SourceConstructedHypothesisRuntime \
-  ConLeche.SourceConstructedHypothesisDomain
+  ConLeche.SourceConstructedHypothesisDomain \
+  ConLeche.GeneratedCallRuntimeScopes \
+  ConLeche.GeneratedClassRuleReading \
+  ConLeche.GeneratedCallRuntimeList \
+  ConLeche.SourceConstructedParameterOpeners \
+  ConLeche.SourceConstructedRecursivePrefix \
+  ConLeche.GeneratedCallSupport \
+  ConLeche.GeneratedCallRuntimeGrowth \
+  ConLeche.GeneratedCallCallees \
+  ConLeche.SourceConstructedCallRuntimeList \
+  ConLeche.SourceConstructedRuleInputs \
+  ConLeche.GeneratedMinorInputScopes \
+  ConLeche.GeneratedMinorNameSelection \
+  ConLeche.ContainerCtorLookup \
+  ConLeche.SourceReturnedConstructorLookup \
+  ConLeche.SourceConstructedMinorInputs \
+  ConLeche.GeneratedMinorNameSupport \
+  ConLeche.SourceConstructedMinorSelection \
+  ConLeche.SourceConstructedMinorScopes \
+  ConLeche.SourceConstructedCallSupport \
+  ConLeche.SourceConstructedRuleReading \
+  ConLeche.CanonicalTelescopeShape \
+  ConLeche.CanonicalConstructorDomains \
+  ConLeche.StoredConstructorImage \
+  ConLeche.StoredConstructorRawFields \
+  ConLeche.StoredGeneratedConstructorFields
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

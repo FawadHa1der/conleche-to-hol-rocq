@@ -17980,3 +17980,389 @@ EXIT 1 seconds=0.22 peakKiB=167972
 BUILD ContainerCtorLookup
 Closed under the global context
 EXIT 0 seconds=0.27 peakKiB=174116
+BUILD SourceReturnedConstructorLookup
+Closed under the global context
+EXIT 0 seconds=3.42 peakKiB=2072996
+BUILD SourceConstructedMinorInputs
+File "./SourceConstructedMinorInputs.v", line 93, characters 19-59:
+Error: The reference AcceptedRecursorStages.classes_ctor_runs was not found
+in the current environment.
+
+EXIT 1 seconds=3.37 peakKiB=2127808
+BUILD SourceConstructedMinorInputs
+File "./SourceConstructedMinorInputs.v", line 98, characters 10-40:
+Error: The reference ContainerCtorLookup.functional was not found
+in the current environment.
+
+EXIT 1 seconds=3.45 peakKiB=2127176
+BUILD SourceConstructedMinorInputs
+File "./SourceConstructedMinorInputs.v", line 102, characters 15-73:
+Error: Illegal application (Non-functional construction): 
+The expression "SourceConstructedGenerator.static C M H env old prior"
+of type "CachedBlockStatic.Holds env"
+cannot be applied to the term
+ "mode" : "CheckMode"
+
+EXIT 1 seconds=3.56 peakKiB=2112600
+BUILD SourceConstructedMinorInputs
+File "./SourceConstructedMinorInputs.v", line 117, characters 55-56:
+Error: Cannot infer this placeholder of type "Expr" in
+environment:
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+env : Env
+old : EnvModel env
+prior : SourceSignedFoundation.State C M H env old
+mode : CheckMode
+fuel, sourceNp : nat
+decl : list ConstantInfo
+raw : InductiveBlocks.BlockShape
+q : BlockPass
+out : Env
+result :
+  NestedConstructorConstruction.Result C M H env old mode fuel decl raw q out
+shape : InductiveBlocks.blockShape sourceNp decl = Some raw
+verified : verifiedChecks mode = true
+TupleExt : forall f g : nat -> V, (forall n : nat, f n = g n) -> f = g
+OccChoice : P.Meta (V -> HoleAccessibility.Occ)
+TreeMeta : P.Meta (Accessibility.BT V)
+nested : bool
+block : list ConstantInfo
+recs : list (ConstantVal * (TargetMajor * list Expr))
+g : ClassGen
+pre : list Expr
+gens : list ConstantVal
+facts :
+  SourceRecursorWitness.Facts (CoreKnot.opsAt mode fuel) envC 
+    (passShape q) nested (passParams q) (passTable q) 
+    (passReading q) (passClasses q) (passFormers q) block recs g pre gens
+phi : Name -> nat
+base : nat -> V
+xs : list V
+fit :
+  HoleMonotonicity.SpineFit (em_cval middle) envC phi base
+    (FlatTelescopeAccessibility.readFields 0 pre) xs
+c, j : nat
+cv : ConstantVal
+nf : nat
+cb : c < length recs
+selected :
+  nth_error (majorCtors (SourceTargetClasses.major recs c)) j = Some (cv, nf)
+target := GeneratedCallData.classOf (passReading q) c : nat
+x := GeneratedCallData.constructor g (passReading q) c j : ClassCtor
+passed :
+  checkBlockPass (CoreKnot.opsAt mode fuel) env raw
+    (InductiveBlocks.blockRawRec raw) =
+  ret q
+context :
+  blockNestCtx (passShape q) (passFormers q) (Env_find (passEnv q)) =
+  ret (ctx, holes)
+classes :
+  checkBlockClasses (CoreKnot.opsAt mode fuel) (passEnv q) 
+    (passShape q) (passParams q) (passCtors q) =
+  ret (passReading q, passClasses q)
+targetBound : target < length (genClasses g)
+majorAt :
+  SourceTargetClasses.major recs c = nth target (genClasses g) defaultMajor
+ctorAt : nth_error (nth target (genCtors g) []) j = Some x
+ctorRun :
+  classCtorOf (CoreKnot.opsAt mode fuel) envC (passShape q)
+    (map cv_type (passFormers q)) (passReading q) 
+    (genClasses g) target (cv, nf) =
+  ret x
+ctorValue : ctorVal x = cv
+ctorCount : ctorNumFields x = nf
+rhs :
+  exists rhs : Expr,
+    nth_error (snd (snd (nth c recs SourceTargetClasses.defaultRow))) j =
+    Some rhs /\
+    classGenRule g (classRecOf (readClasses (passReading q)) gens)
+      (map LParam
+         (cv_lparams (fst (nth c recs SourceTargetClasses.defaultRow))))
+      (GeneratedCallData.classOf (passReading q) c)
+      (GeneratedCallData.constructor g (passReading q) c j) =
+    Some rhs
+majorAt' :
+  SourceTargetClasses.major recs c = nth target (genClasses g) defaultMajor
+otherAt : nth_error (readClasses (passReading q)) c = Some target
+otherBound : target < length (genClasses g)
+inClasses : In (SourceTargetClasses.major recs c) (genClasses g)
+memberTarget :
+  InductiveBlocks.recTgtAt (passShape q) c =
+  match majorMember (SourceTargetClasses.major recs c) with
+  | Some m => m
+  | None => InductiveBlocks.blockK (passShape q)
+  end
+enough : InductiveBlocks.bs_nP (passShape q) <= length xs
+argsScope :
+  forall a : Expr,
+  In a (majorArgs (nth target (genClasses g) defaultMajor)) ->
+  Scoped (genNumParams g) a
+entry : NestCtorNf
+pos : nat
+meta : list (nat * nat)
+fvs : list Expr
+tail : Expr
+kinds : list ClassField
+declared : Expr
+inside : In entry (majorNfs (nth target (genClasses g) defaultMajor))
+name : nfCtor entry = cv_name (fst (cv, nf))
+slot :
+  classMinorSlot (passReading q) target (cv_name (fst (cv, nf))) =
+  ret (pos, meta)
+opened :
+  openPisAtFvars (snd (cv, nf)) (nfType entry)
+    (InductiveBlocks.bs_nP (passShape q) +
+     InductiveBlocks.blockK (passShape q)) =
+  Some (fvs, tail)
+kindsRun : classFieldsOf (passShape q) meta 0 fvs = ret kinds
+agree :
+  classFieldsAgree (CoreKnot.opsAt mode fuel) envC 
+    (passShape q) (map cv_type (passFormers q)) (genClasses g) fvs
+    (filter
+       (fun e : NestCtorNf => Name_eqb (nfCtor e) (cv_name (fst (cv, nf))))
+       (majorNfs (nth target (genClasses g) defaultMajor)))
+    0 kinds =
+  ret tt
+specialized :
+  instPisWith (majorArgs (nth target (genClasses g) defaultMajor))
+    (targetCtorAt (nth target (genClasses g) defaultMajor) (fst (cv, nf))) =
+  Some declared
+shapeX :
+  x =
+  {|
+    ctorVal := fst (cv, nf);
+    ctorNumFields := snd (cv, nf);
+    ctorKinds := kinds;
+    ctorDeclared := declared;
+    ctorWalked := nfType entry
+  |}
+slotX :
+  classMinorSlot (passReading q) target (cv_name (ctorVal x)) =
+  ret (pos, meta)
+functional :
+  GeneratedMinorNameSelection.Functional (nth target (genCtors g) [])
+storedScope : SourceScopes.Scoped envC
+cp : nat
+found : Env_find envC (cv_name cv) = Some (CICtor cv cp nf)
+cvScope : SourceConstants.ClosedWithParams (cv_lparams cv) (cv_type cv)
+rawScope :
+  Scoped 0 (targetCtorAt (nth target (genClasses g) defaultMajor) cv)
+
+EXIT 1 seconds=3.54 peakKiB=2123236
+BUILD SourceConstructedMinorInputs
+Closed under the global context
+EXIT 0 seconds=4.61 peakKiB=2304096
+BUILD SourceConstructedMinorSelection
+File "./SourceConstructedMinorSelection.v", line 88, characters 15-46:
+Error: The reference ConstructorU4Slots.FieldsScoped was not found
+in the current environment.
+
+EXIT 1 seconds=3.33 peakKiB=2127244
+BUILD SourceConstructedMinorSelection
+Closed under the global context
+EXIT 0 seconds=5.05 peakKiB=2314692
+BUILD CanonicalTelescopeShape
+File "./CanonicalTelescopeShape.v", line 14, characters 22-33:
+Error: In environment
+n, i : nat
+ty : Expr
+k : nat
+Unable to unify "0" with
+ "depth
+    (if n =? k then EFVar i ty else if k <? n then EBVar (n - 1) else EBVar n)".
+
+EXIT 1 seconds=0.23 peakKiB=171220
+BUILD SourceConstructedMinorScopes
+File "./SourceConstructedMinorScopes.v", line 101, characters 19-38:
+Error: The variable openPisAtFvars_vars was not found in the current
+environment.
+
+EXIT 1 seconds=3.21 peakKiB=2128964
+BUILD CanonicalTelescopeShape
+Closed under the global context
+EXIT 0 seconds=0.46 peakKiB=202796
+BUILD SourceConstructedMinorScopes
+File "./SourceConstructedMinorScopes.v", line 111, characters 10-36:
+Error: Illegal application (Non-functional construction): 
+The expression "Forall_nth ?P ?l" of type
+ "Forall ?P ?l <->
+  (forall (i0 : nat) (d : ?A), i0 < length ?l -> ?P (nth i0 ?l d))"
+cannot be applied to the term
+ "defaultExpr" : "Expr"
+
+EXIT 1 seconds=3.25 peakKiB=2116656
+BUILD SourceConstructedMinorScopes
+Closed under the global context
+EXIT 0 seconds=4.72 peakKiB=2319280
+BUILD CanonicalConstructorDomains
+File "./CanonicalConstructorDomains.v", line 49, characters 4-5:
+Error: [Focus] Wrong bullet -: Try unfocusing with "}".
+
+EXIT 1 seconds=0.74 peakKiB=475396
+BUILD CanonicalConstructorDomains
+File "./CanonicalConstructorDomains.v", line 54, characters 67-77:
+Error:
+In environment
+V : Type
+ST : SetTheory V
+cval : Name -> (Name -> nat) -> V
+env : Env
+phi : Name -> nat
+names : list Name
+us : list Level
+np : nat
+e : Expr
+fields : list Expr
+tail : Expr
+rho : nat -> V
+free : fvarRange e = 0
+bounded : bvarBound e = 0
+result : Expr
+reading :
+  readAt (np + length names)
+    (replaceApps (nestCanonSub names us np) 0 np result) =
+  InductiveBlocks.mkPis fields tail
+canon :
+  nestCanonCrest names us np e =
+  Some (replaceApps (nestCanonSub names us np) 0 np result)
+images :
+  WholeApplicationReading.ImageLaw cval env phi (nestCanonSub names us np) 0
+    np (np + length names) rho
+params : list Expr
+body : Expr
+raw : list Expr
+leaf : Expr
+paramStrip : InductiveBlocks.stripPis np e = Some (params, body)
+fieldStrip : InductiveBlocks.stripPis (length fields) body = Some (raw, leaf)
+instantiated : instPisWith (nestPhs np) e = Some result
+execution :
+  option_map (replaceApps (nestCanonSub names us np) 0 np) (Some result) =
+  Some (replaceApps (nestCanonSub names us np) 0 np result)
+count : length (nestPhs np) = np
+gs : list Expr
+z : Expr
+specialized : InductiveBlocks.stripPis (length fields) result = Some (gs, z)
+stripClosed :
+  Some (fields, tail) =
+  Some
+    (NestedTelescopeSubstitution.closedFields (np + length names) 0
+       (map (replaceApps (nestCanonSub names us np) 0 np) gs),
+     closeN (np + length names) (0 + length fields)
+       (replaceApps (nestCanonSub names us np) 0 np z))
+fieldsEq :
+  fields =
+  NestedTelescopeSubstitution.closedFields (np + length names) 0
+    (map (replaceApps (nestCanonSub names us np) 0 np) gs)
+H :
+  tail =
+  closeN (np + length names)
+    (length
+       (NestedTelescopeSubstitution.closedFields (np + length names) 0
+          (map (replaceApps (nestCanonSub names us np) 0 np) gs)))
+    (replaceApps (nestCanonSub names us np) 0 np z)
+fieldReading :
+  SpecializedTelescopeReading.Reads cval env phi rho rho
+    (closeFields (np + length names) 0 gs) fields
+argsScope :
+  forall a : Expr, In a (nestPhs np) -> Scoped (np + length names) a
+bodyFree : fvarRange body <= 0
+bodyBound : bvarBound body <= 0 + np
+rawScope : RawScoped 0 np raw
+The term "fieldStrip" has type
+ "InductiveBlocks.stripPis (length fields) body = Some (raw, leaf)"
+while it is expected to have type
+ "InductiveBlocks.stripPis
+    (length
+       (NestedTelescopeSubstitution.closedFields (np + length names) 0
+          (map (replaceApps (nestCanonSub names us np) 0 np) gs)))
+    body =
+  Some (raw, leaf)".
+
+EXIT 1 seconds=0.69 peakKiB=468200
+BUILD CanonicalConstructorDomains
+File "./CanonicalConstructorDomains.v", line 62, characters 8-24:
+Error: Unable to find an instance for the variable k.
+
+EXIT 1 seconds=0.75 peakKiB=477776
+BUILD GeneratedMinorNameSupport
+Closed under the global context
+EXIT 0 seconds=1.24 peakKiB=806584
+BUILD CanonicalConstructorDomains
+File "./CanonicalConstructorDomains.v", line 63, characters 10-56:
+Error: The reference FormerReplacementReading.placeholderValues_seq
+was not found in the current environment.
+
+EXIT 1 seconds=0.71 peakKiB=482512
+BUILD SourceConstructedMinorSelection
+Closed under the global context
+EXIT 0 seconds=4.61 peakKiB=2314704
+BUILD SourceConstructedMinorScopes
+Closed under the global context
+EXIT 0 seconds=4.59 peakKiB=2317372
+BUILD CanonicalConstructorDomains
+Closed under the global context
+EXIT 0 seconds=0.86 peakKiB=512952
+BUILD StoredConstructorImage
+File "./StoredConstructorImage.v", line 22, characters 2-69:
+Error: Invalid occurrence number: 2.
+
+EXIT 1 seconds=0.33 peakKiB=241572
+BUILD StoredConstructorImage
+File "./StoredConstructorImage.v", line 38, characters 8-35:
+Error:
+In environment
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+env : Env
+cval : Name -> (Name -> nat) -> V
+datum : StoredLfpDatum.Data V
+psi : Name -> nat
+rho, X : nat -> V
+np, m : nat
+bound : m < StoredLfpDatum.members datum
+Unable to unify
+ "HoleMonotonicity.consList ?xs ?rho (length ?xs - 1 - ?i) = ?v"
+with
+ "HoleMonotonicity.consList
+    (map (StoredLfpDatum.holeValue C M H datum psi rho X)
+       (seq 0
+          (length
+             (map (StoredLfpDatum.holeValue C M H datum psi rho X)
+                (seq 0 (StoredLfpDatum.members datum))))))
+    rho (0 + (StoredLfpDatum.members datum - 1 - m)) =
+  StoredLfpDatum.holeValue C M H datum psi rho X m".
+
+EXIT 1 seconds=0.40 peakKiB=254872
+BUILD StoredConstructorImage
+Closed under the global context
+EXIT 0 seconds=0.58 peakKiB=284068
+BUILD StoredConstructorRawFields
+Closed under the global context
+EXIT 0 seconds=1.20 peakKiB=722696
+BUILD StoredGeneratedConstructorFields
+File "./StoredGeneratedConstructorFields.v", line 50, characters 9-15:
+Error: params is already used.
+
+EXIT 1 seconds=1.08 peakKiB=661392
+BUILD StoredGeneratedConstructorFields
+Closed under the global context
+EXIT 0 seconds=1.24 peakKiB=724808
+BUILD GeneratedRowMotive
+File "./GeneratedRowMotive.v", line 27, characters 2-125:
+Error: Found no subterm matching
+"interp cval env phi
+   (HoleMonotonicity.consList fs (HoleMonotonicity.consList xs base))
+   (readAt (length xs + length fs) (motVar g t))"
+in the current goal.
+
+EXIT 1 seconds=1.00 peakKiB=682436
+BUILD GeneratedRowMotive
+Closed under the global context
+EXIT 0 seconds=1.16 peakKiB=719696
