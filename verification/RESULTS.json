@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-13T23:13:41.319369+00:00",
+  "recorded_utc": "2026-11-13T23:29:13.455198+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -3209,6 +3209,20 @@
       "log": "logs/source-fieldfix19-hol.log",
       "manifest": "logs/hol-source-exact-field-projection-checkpoint.json",
       "scope": "Corrected the HOL primitive st_field to the pinned source recursion, so EProj field(SUC i) skips the constructor tag and selects the actual payload field. ST_FIELD_PROJ is proved from the exact definitions, and six regressions cover tag, first/second payload, tag inequality and proof point. All 74 checker-foundation registry theorems and the full affected dependency closure replay under the changed definition. Nineteen new scalar/graph-slot/carrier-membership lemmas and nine existing source projection lemmas pass. Accepted nonrecursive carrier inversion and exact constructor slot evidence are proved; full eta and recursive installation remain open. The six unchanged standalone prelude inputs were hash-checked against their previous replay, but their fresh replay against the changed foundation is currently running and is not claimed completed by this checkpoint. Full parser, threaded/CLI and whole machine fidelity remain open."
+    },
+    "x64_front_escape": {
+      "command": "Independent generic1811 full recursive audit and combined2259 target audit with exact audited dependency reuse",
+      "exit_code": 0,
+      "log": "logs/x64-1811-front-escape-kernel.log",
+      "manifest": "x64/front-escape-checkpoint.json",
+      "scope": "Full recursive generic audit. Exact successful execution of actual utf8_put refines its fixed-width byte/write model and preserves input bytes, globals, lengths and all non-pool arrays. Physical byte_in, hex_val, hex3, hex4, esc_sur and esc_one helper calls refine their word models, including rejected digits, Unicode replacement branches and paired surrogates, while restoring caller state. Actual optimized str_put_esc loop, source Scan.unescape correspondence, pool frontier and whole checker acceptance remain open."
+    },
+    "x64_literal_front_escape": {
+      "command": "Independent generic1811 full recursive audit and combined2259 target audit with exact audited dependency reuse",
+      "exit_code": 0,
+      "log": "logs/checker-front-escape-target-kernel.log",
+      "manifest": "x64/checker-front-escape-checkpoint.json",
+      "scope": "Target-only audit with exact audited dependency reuse. Independently computed equality with actual pinned functions proves utf8_put, byte_in, hex_val, hex3, hex4, esc_sur and esc_one successful execution refines their physical input and finite-word memory models. UTF8 writes preserve every non-pool array and exact unmodified pool cells; all decoder helpers restore the complete caller state. Optimized str_put_esc scanning/bulk-copy loop, correspondence to source Scan.unescape, prior-name pool-frontier preservation and whole checker acceptance remain open."
     }
   },
   "latest_source_sha256": {
@@ -3531,7 +3545,7 @@
     "rocq/AguaLFrameLocals.v": "a0881f34f29803f992322d70caa45104ea2f91e4497688ea548cae1fe201999e",
     "rocq/AguaLStackCheckOwnership.v": "89d1610d882947d214c2e6fc02471fe9c7bff7878a6ba25da463466d4323ba8c",
     "rocq/AguaLTests.v": "4bfd0efdeed6459705c34aaa2e0d84315b35ec14788ed4132913927538a37489",
-    "verification/x64/verify_components.sh": "e5586a521de9edc8424b6ad58f93c9d55dd97bc5aa74be6cefa46b3636f6788f",
+    "verification/x64/verify_components.sh": "de92e97f7e6d378d2a555f842279d5000dc4866a7bd8672a1eee67f866e17a55",
     "rocq/X64CallHoare.v": "abcb8df9371ab1737666fe6a5fb25e745117fd89fd71c1fd3401cb47379ed70e",
     "rocq/X64WhileHoare.v": "52a8f4369d8f8edbed822257c1d9dcf8f92626dec9793cb4a39d5f0d8e13bc2b",
     "rocq/AguaLWhileCommand.v": "b140c60397634ec4b26c32e16ca6fb303cb435ec9f4a41082ec74b0f62a46b39",
@@ -8158,7 +8172,25 @@
     "hol-light/source_recorded_carrier_members.ml": "7571ade0becbde62cc439e07c9e3857cce0dcea522e11cfaee7c13cf381ad136",
     "hol-light/source_accepted_carrier_members.ml": "54a31454a22097bada69f1af749aba35a2cfae4bf7adfb645ec57f37e50d8557",
     "hol-light/source_field_regressions.ml": "97015e6df55be50b5363e6f57e8ae58c2069525254c3e5a3c1c7a8a23e02755f",
-    "hol-light/source_projection.ml": "868ac21cfdd337da674f2e49a3a0c76fea5401389025381f092adc151e3e4b6a"
+    "hol-light/source_projection.ml": "868ac21cfdd337da674f2e49a3a0c76fea5401389025381f092adc151e3e4b6a",
+    "rocq/AguaLFrontUtf8Code.v": "ed26628f3166b5e32a7119d90942239dc312e84b28e44bd604fcaa76cf83f290",
+    "rocq/AguaLFrontUtf8Model.v": "f12af4f76de3f6aa8f11f4038036dce465cf46f1eef3c18e784b5a5f60c29cdf",
+    "rocq/AguaLFrontUtf8Execution.v": "a832b60873c52013028d0d35aa04af427b00688f748091f152533ea55e5d4b25",
+    "rocq/AguaLFrontUtf8Frame.v": "f9092bf1092bee57e5b77b17f9b11e0eae976af89a30eaad6c9a8aa431c76397",
+    "rocq/AguaLFrontByteIn.v": "96999805b138485c97abcbf7a29ff96475d723d19da8425fa7afbf025fd8723f",
+    "rocq/AguaLFrontHexValue.v": "5e7bb86c34781a72168a0cc2f3231b1d4355dbb6f7be9bb647e49d8a864d34dc",
+    "rocq/AguaLFrontHexCode.v": "3082ccc3d4c8dfddc137374d47ec0234f73d3a0fb8151a24ff76ee698d928cef",
+    "rocq/AguaLFrontHexModel.v": "b2471490f703d3a6d73b6edef1246c5ef31f23d9fb1bf4bf971ceb64ac0e9ed7",
+    "rocq/AguaLFrontHexExecution.v": "f4693e0007b7a4cdac8077a9d3f032a22d0df837f679cbcf8da2630d846b7e17",
+    "rocq/AguaLFrontEscapeCode.v": "8e6832790195f9bcaeceaab2a293935775529541ab7cd08c4ff760828c520241",
+    "rocq/AguaLFrontEscapeModel.v": "5b1491053857be8042e2460fc0f6aff162fc2d7668c4be1c3024b03d3d93598c",
+    "rocq/AguaLFrontEscapeSur.v": "9a362dd002c20785882aa86e45fba7216964b078d8774cfd15bca946c027cda1",
+    "rocq/AguaLFrontEscapeOne.v": "1611d86a6ef575b18eaa5f9de54529f37bafa9c36d4188215d0fe7efdec77945",
+    "verification/x64/front-escape-checkpoint.json": "47e020b284769923180de085046c5ad8e416c42b9d55197c42380db3afbeeb86",
+    "verification/x64/checker-front-level-lines-checkpoint.json": "8b4e2c94a848e688a99af12b1b39ffe6ff4627406bbd9ad00e77907c40118a46",
+    "verification/x64/verify_checker_front_escape.py": "8a5a74535555b51898cc6833d5cbaec4a36df91e10918e3bff6590ff3ff9dae9",
+    "verification/x64/front_utf8_checker.py": "22c71904ac1040652a3cdb5fa3f121c8338f57b61945a4614ea3b1c14607d356",
+    "verification/x64/front_escape_checker.py": "8f4737654d6b667033a0ce5b21a8f6b54086ee9d6807b9d0f23493a936f18578"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
