@@ -2295,6 +2295,19 @@ coqc -R . ConLeche SourceCompleteFold.v
 coqc -R . ConLeche SourceCompleteFalse.v
 coqc -R . ConLeche SourceCompleteCached.v
 coqc -R . ConLeche SourceCompleteFrontend.v
+coqc -R . ConLeche ScanCursor.v
+coqc -R . ConLeche ScanCursorLiteral.v
+coqc -R . ConLeche ScanCursorResult.v
+coqc -R . ConLeche ScanCursorKey.v
+coqc -R . ConLeche ScanCursorNumber.v
+coqc -R . ConLeche ScanDecimalWord.v
+coqc -R . ConLeche ScanCursorWord.v
+coqc -R . ConLeche ExportLocated.v
+coqc -R . ConLeche ExportChunkPosition.v
+coqc -R . ConLeche ExportFidelityTests.v
+coqc -R . ConLeche SourceGuardedPrelude.v
+coqc -R . ConLeche SourceGuardedFrontend.v
+coqc -R . ConLeche SourceCompleteGuarded.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -4536,6 +4549,19 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceCompleteFold \
   ConLeche.SourceCompleteFalse \
   ConLeche.SourceCompleteCached \
-  ConLeche.SourceCompleteFrontend
+  ConLeche.SourceCompleteFrontend \
+  ConLeche.ScanCursor \
+  ConLeche.ScanCursorLiteral \
+  ConLeche.ScanCursorResult \
+  ConLeche.ScanCursorKey \
+  ConLeche.ScanCursorNumber \
+  ConLeche.ScanDecimalWord \
+  ConLeche.ScanCursorWord \
+  ConLeche.ExportLocated \
+  ConLeche.ExportChunkPosition \
+  ConLeche.ExportFidelityTests \
+  ConLeche.SourceGuardedPrelude \
+  ConLeche.SourceGuardedFrontend \
+  ConLeche.SourceCompleteGuarded
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

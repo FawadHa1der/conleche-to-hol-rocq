@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-13T23:29:13.455198+00:00",
+  "recorded_utc": "2026-11-13T23:33:35.767824+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -3223,12 +3223,19 @@
       "log": "logs/checker-front-escape-target-kernel.log",
       "manifest": "x64/checker-front-escape-checkpoint.json",
       "scope": "Target-only audit with exact audited dependency reuse. Independently computed equality with actual pinned functions proves utf8_put, byte_in, hex_val, hex3, hex4, esc_sur and esc_one successful execution refines their physical input and finite-word memory models. UTF8 writes preserve every non-pool array and exact unmodified pool cells; all decoder helpers restore the complete caller state. Optimized str_put_esc scanning/bulk-copy loop, correspondence to source Scan.unescape, prior-name pool-frontier preservation and whole checker acceptance remain open."
+    },
+    "rocq_guarded_parser_and_indexed_scanner": {
+      "command": "Verify2240 prior source/object pairs before mutation, compile13 new modules with no prior source changes, full recursive coqchk over2253 modules",
+      "exit_code": 0,
+      "log": "logs/rocq-guarded-parser-and-indexed-scanner-kernel.log",
+      "manifest": "logs/rocq-guarded-parser-and-indexed-scanner-checkpoint.json",
+      "scope": "The streaming parser now checks the exact cumulative address-space guard before each chunk, carries incomplete lines, preserves empty middle chunks and reports line/column locations with source error precedence. Guarded pinned-prelude and input acceptance derive the size bound and complete unrestricted foundation, cached checker soundness and False rejection. Twenty-one fidelity regressions cover UTF8, surrogates, metadata and guard/error order; seventeen source slot tables were structurally compared. Direct indexed whitespace/digit loops, literal matching, boolean scanning, key termination and JSON number boundaries refine the existing list scanner. The actual indexed UInt64 decimal loop and eighteen-digit optimization are proved with modular byte subtraction/multiply/add and exact suffix/cursor laws. UTF8/string scanning, key classification and whole-record indexed correspondence, exact error rendering, threaded/CLI behavior, recursive HOL installation and whole x64 acceptance remain open. Primitive C/M/H, verified mode and OccChoice/TupleExt/TreeMeta remain explicit; no metatheory consistency claim is made."
     }
   },
   "latest_source_sha256": {
     ".gitignore": "3825cfb3882e456a024b27ef8b7ae3db89a92ee9a13c1acaa6f24dbb42c3b810",
-    "rocq/verify.sh": "b2af0c101617d2738ef50dfaf6ef33877783ba83d866cfc8195864bdc9ff8dc6",
-    "rocq/_CoqProject": "2558b6718278834c030fbcde84fef41bb4ac87034789307f01709d04ba78972a",
+    "rocq/verify.sh": "e47c2c4bcc81b6832a4bc3ac30668af4ad60f6e8473b8ca4d62b80a188b78126",
+    "rocq/_CoqProject": "9e4fc3d13c38014ac29a8fad0f5d25545d39aa0fa6aeb6ac94151082e2fee028",
     "hol-light/build_foundation.sh": "e5243ecd343c6bfec2736918a9c5a7112302cc3e21e96c2b4a2dd22ef595acdd",
     "hol-light/verify.sh": "c1a420ac6b4a17152d3f5546925c0f05314d323d217484dd7f75c089cb487df9",
     "hol-light/core_audit.ml": "ff48110179e5731ae4a56aaac6aca230e27392e08b39463342a40e8dca1ea925",
@@ -8190,7 +8197,20 @@
     "verification/x64/checker-front-level-lines-checkpoint.json": "8b4e2c94a848e688a99af12b1b39ffe6ff4627406bbd9ad00e77907c40118a46",
     "verification/x64/verify_checker_front_escape.py": "8a5a74535555b51898cc6833d5cbaec4a36df91e10918e3bff6590ff3ff9dae9",
     "verification/x64/front_utf8_checker.py": "22c71904ac1040652a3cdb5fa3f121c8338f57b61945a4614ea3b1c14607d356",
-    "verification/x64/front_escape_checker.py": "8f4737654d6b667033a0ce5b21a8f6b54086ee9d6807b9d0f23493a936f18578"
+    "verification/x64/front_escape_checker.py": "8f4737654d6b667033a0ce5b21a8f6b54086ee9d6807b9d0f23493a936f18578",
+    "rocq/ScanCursor.v": "b1689ea93b98513e543f32cbf8f315f3f9200d349827652c27a5e9f8e0c0879b",
+    "rocq/ScanCursorLiteral.v": "5a9f7154fc0478a0504b21e886745449e169d5c33145626d283f0f5edb6effc8",
+    "rocq/ScanCursorResult.v": "50f58ed7ef4afb4154a5b489f7f08523190e08287cb5ad580036d649fb55b35e",
+    "rocq/ScanCursorKey.v": "df33c4847a83ebc7b7484c908c696ee994fda6d30528a99696406842361b27e1",
+    "rocq/ScanCursorNumber.v": "406f4549056b02e6eb4dfac6855f5b76d0dff251104ebdd4ecf706eac30d0aeb",
+    "rocq/ScanDecimalWord.v": "890a2900aceaca70ada6db160533ac828043e19e3b1174a7fa1873bdfe061982",
+    "rocq/ScanCursorWord.v": "460571818bac6517e33967cd72dbaa0f43e04ea0403e2e0fcca3e7f2ae8829af",
+    "rocq/ExportLocated.v": "dd28d465fcc9b9da71b6d44e2ca8f2ff5cb7e44211fd4820ffb8326fcf244ab1",
+    "rocq/ExportChunkPosition.v": "1fdbfa56a34dc85edffbb62ae6ed4153b216636c880149b42db7b21188956d9d",
+    "rocq/ExportFidelityTests.v": "dd7b0b598a726e6f6439d5a23298bd589a9fdfc1cb7fac50e9e1cff42cf8feb5",
+    "rocq/SourceGuardedPrelude.v": "056fc17a31c1c0aee503f2408f52c66a20e818dc51e4a0fb5be7ed6528b6f60d",
+    "rocq/SourceGuardedFrontend.v": "5ad22ef4411afd37cdb19559fd8a371fcc4bf384395e3545e5609442ee7b9b12",
+    "rocq/SourceCompleteGuarded.v": "7d53b16cb9f1a4d6a4c07ffbdc039d29d1d1f54cf445cce4802e1261dc690522"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -10433,8 +10453,21 @@
     "rocq/SourceCompleteFalse.v": "3ba82bb2b42465197afec7a74a4d5519a9a7cbf698b09741a77cc71f832f4be5",
     "rocq/SourceCompleteCached.v": "367b91d8fe2db632d88255785df19bcf0e619e0df0396967b84958bd739dbf10",
     "rocq/SourceCompleteFrontend.v": "ca503487d6e83d30ab34f4b17fe443a2f8fe665ee767f0f672817125ce2d3a75",
-    "rocq/verify.sh": "b2af0c101617d2738ef50dfaf6ef33877783ba83d866cfc8195864bdc9ff8dc6",
-    "rocq/_CoqProject": "2558b6718278834c030fbcde84fef41bb4ac87034789307f01709d04ba78972a"
+    "rocq/ScanCursor.v": "b1689ea93b98513e543f32cbf8f315f3f9200d349827652c27a5e9f8e0c0879b",
+    "rocq/ScanCursorLiteral.v": "5a9f7154fc0478a0504b21e886745449e169d5c33145626d283f0f5edb6effc8",
+    "rocq/ScanCursorResult.v": "50f58ed7ef4afb4154a5b489f7f08523190e08287cb5ad580036d649fb55b35e",
+    "rocq/ScanCursorKey.v": "df33c4847a83ebc7b7484c908c696ee994fda6d30528a99696406842361b27e1",
+    "rocq/ScanCursorNumber.v": "406f4549056b02e6eb4dfac6855f5b76d0dff251104ebdd4ecf706eac30d0aeb",
+    "rocq/ScanDecimalWord.v": "890a2900aceaca70ada6db160533ac828043e19e3b1174a7fa1873bdfe061982",
+    "rocq/ScanCursorWord.v": "460571818bac6517e33967cd72dbaa0f43e04ea0403e2e0fcca3e7f2ae8829af",
+    "rocq/ExportLocated.v": "dd28d465fcc9b9da71b6d44e2ca8f2ff5cb7e44211fd4820ffb8326fcf244ab1",
+    "rocq/ExportChunkPosition.v": "1fdbfa56a34dc85edffbb62ae6ed4153b216636c880149b42db7b21188956d9d",
+    "rocq/ExportFidelityTests.v": "dd7b0b598a726e6f6439d5a23298bd589a9fdfc1cb7fac50e9e1cff42cf8feb5",
+    "rocq/SourceGuardedPrelude.v": "056fc17a31c1c0aee503f2408f52c66a20e818dc51e4a0fb5be7ed6528b6f60d",
+    "rocq/SourceGuardedFrontend.v": "5ad22ef4411afd37cdb19559fd8a371fcc4bf384395e3545e5609442ee7b9b12",
+    "rocq/SourceCompleteGuarded.v": "7d53b16cb9f1a4d6a4c07ffbdc039d29d1d1f54cf445cce4802e1261dc690522",
+    "rocq/verify.sh": "e47c2c4bcc81b6832a4bc3ac30668af4ad60f6e8473b8ca4d62b80a188b78126",
+    "rocq/_CoqProject": "9e4fc3d13c38014ac29a8fad0f5d25545d39aa0fa6aeb6ac94151082e2fee028"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",

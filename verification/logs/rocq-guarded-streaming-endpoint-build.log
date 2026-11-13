@@ -1,0 +1,94 @@
+BUILD ExportLocated
+File "./ExportLocated.v", line 109, characters 40-50:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./ExportLocated.v", line 109, characters 40-50:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./ExportLocated.v", line 109, characters 40-50:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./ExportLocated.v", line 129, characters 42-58:
+Error: Illegal application (Non-functional construction): 
+The expression "Nat.leb_le ?n ?m" of type "(?n <=? ?m) = true <-> ?n <= ?m"
+cannot be applied to the term
+ "H" : "limit <= length input"
+
+EXIT 1 seconds=0.42 peakKiB=176024
+BUILD ExportLocated
+File "./ExportLocated.v", line 137, characters 21-24:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds=0.42 peakKiB=173584
+BUILD ExportLocated
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=1.21 peakKiB=194436
+BUILD ExportFidelityTests
+EXIT 0 seconds=0.79 peakKiB=188796
+BUILD ExportLocated
+File "./ExportLocated.v", line 140, characters 69-80:
+Error:
+In environment
+limit : nat
+input : list nat
+out : StateD
+test : length input < limit
+same :
+  erase (inr out) =
+  Some (ExportC.parseLines StateD_init (splitLines_go [] input))
+run : finished (feed StateD_init [] 0 input) = inr out
+H0 : inr out = ExportC.parseLines StateD_init (splitLines_go [] input)
+Unable to unify "inr out" with "ExportC.parseBytes input".
+
+EXIT 1 seconds=0.41 peakKiB=174068
+BUILD ExportLocated
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=1.23 peakKiB=195660
+BUILD ExportFidelityTests
+EXIT 0 seconds=0.77 peakKiB=188940
+BUILD SourceGuardedPrelude
+Closed under the global context
+EXIT 0 seconds=0.87 peakKiB=194600
+BUILD SourceGuardedFrontend
+EXIT -9 seconds=6.51 peakKiB=1048964
+BUILD SourceGuardedFrontend
+File "./SourceGuardedFrontend.v", line 41, characters 36-261:
+Error: Not convertible.
+
+EXIT 1 seconds=78.63 peakKiB=1108504
+BUILD SourceGuardedFrontend
+File "./SourceGuardedFrontend.v", line 43, characters 4-96:
+Error: No head constant to reduce.
+
+EXIT 1 seconds=78.71 peakKiB=1110016
+BUILD SourceGuardedFrontend
+Closed under the global context
+EXIT 0 seconds=79.39 peakKiB=1108216
+BUILD SourceCompleteGuarded
+File "./SourceCompleteGuarded.v", line 59, characters 2-42:
+Error: User interrupt.
+
+EXIT 1 seconds=179.67 peakKiB=2773600
+BUILD SourceCompleteGuarded
+File "./SourceCompleteGuarded.v", line 13, characters 39-64:
+Error: The reference SourcePreludeFrontend.run was not found in the current
+environment. Did you mean SourceGuardedFrontend.run?
+
+EXIT 1 seconds=4.88 peakKiB=2691456
+BUILD SourceCompleteGuarded
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=17.92 peakKiB=2965052
+BUILD ExportChunkPosition
+File "./ExportChunkPosition.v", line 19, characters 21-24:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds=0.33 peakKiB=173464
+BUILD ExportChunkPosition
+Closed under the global context
+EXIT 0 seconds=0.83 peakKiB=194028

@@ -1,0 +1,39 @@
+{
+  "modules": [
+    "ScanCursor",
+    "ScanCursorLiteral",
+    "ScanCursorResult",
+    "ScanCursorKey",
+    "ScanCursorNumber",
+    "ScanDecimalWord",
+    "ScanCursorWord"
+  ],
+  "changed_modules": [],
+  "files": {
+    "rocq/ScanCursor.v": "b1689ea93b98513e543f32cbf8f315f3f9200d349827652c27a5e9f8e0c0879b",
+    "rocq/ScanCursorLiteral.v": "5a9f7154fc0478a0504b21e886745449e169d5c33145626d283f0f5edb6effc8",
+    "rocq/ScanCursorResult.v": "50f58ed7ef4afb4154a5b489f7f08523190e08287cb5ad580036d649fb55b35e",
+    "rocq/ScanCursorKey.v": "df33c4847a83ebc7b7484c908c696ee994fda6d30528a99696406842361b27e1",
+    "rocq/ScanCursorNumber.v": "406f4549056b02e6eb4dfac6855f5b76d0dff251104ebdd4ecf706eac30d0aeb",
+    "rocq/ScanDecimalWord.v": "890a2900aceaca70ada6db160533ac828043e19e3b1174a7fa1873bdfe061982",
+    "rocq/ScanCursorWord.v": "460571818bac6517e33967cd72dbaa0f43e04ea0403e2e0fcca3e7f2ae8829af"
+  },
+  "checked_objects": {
+    "ScanCursor": "fce3c25174ea03b47f99265286cc7346419a47d6ded96f64193c37242b206835",
+    "ScanCursorLiteral": "d3b58780755811b56a1160fc17693906ec01c173b544cc7cdf996833b2c42f17",
+    "ScanCursorResult": "381f47f588520eb137e3d99852dda579c4e45ccb9ce8e42fdf038941dda18f33",
+    "ScanCursorKey": "34db747948ffa4193c6a02086c415ce791ae95a3bdd0fbb360ce8ca998fdba7c",
+    "ScanCursorNumber": "05ad93b7e58a258b1825f1939cc7ec5677096571f0415201134ab81ee4738571",
+    "ScanDecimalWord": "1aaaef80b668201f4cddde387a05067ba3aac4566babe458e5f57afcfac7a975",
+    "ScanCursorWord": "de52c60ba6259e177abfe163479230d3f117b6e079887bcf3dcb9eb0e0ed887d"
+  },
+  "retained_build": "/tmp/tmp.A1xsVXZFMp",
+  "build_log": "verification/logs/rocq-complete-foundation-transitions-build.log",
+  "audit": "Passed independent MAIN2253 full recursive coqchk over all2253 modules; all four assumption categories empty.",
+  "scope": "Direct indexed whitespace/digit scanning, unbounded decimal accumulation, literal and boolean scanning, key termination and JSON number boundaries refine the list-byte recognizer. The actual indexed UInt64 decimal loop and 18-digit optimization are proved using exact modular UInt8 subtraction and UInt64 multiplication/addition. Exact consumed lengths, remaining byte slices, malformed-key and leading-zero rejection, boolean error positions and nonwrapping bounded cursors are proved. These are scalar bridges; UTF8/string scanning, key classification, whole record loops, error rendering, CLI and machine acceptance remain open.",
+  "independent_kernel_audit": {
+    "status": "passed",
+    "module_count": 2253,
+    "checkpoint": "verification/logs/rocq-guarded-parser-and-indexed-scanner-checkpoint.json"
+  }
+}

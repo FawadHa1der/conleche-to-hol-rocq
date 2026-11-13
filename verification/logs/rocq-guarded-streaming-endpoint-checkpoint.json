@@ -1,0 +1,83 @@
+{
+  "modules": [
+    "ExportLocated",
+    "ExportChunkPosition",
+    "ExportFidelityTests",
+    "SourceGuardedPrelude",
+    "SourceGuardedFrontend",
+    "SourceCompleteGuarded"
+  ],
+  "changed_modules": [],
+  "files": {
+    "rocq/ExportLocated.v": "dd28d465fcc9b9da71b6d44e2ca8f2ff5cb7e44211fd4820ffb8326fcf244ab1",
+    "rocq/ExportChunkPosition.v": "1fdbfa56a34dc85edffbb62ae6ed4153b216636c880149b42db7b21188956d9d",
+    "rocq/ExportFidelityTests.v": "dd7b0b598a726e6f6439d5a23298bd589a9fdfc1cb7fac50e9e1cff42cf8feb5",
+    "rocq/SourceGuardedPrelude.v": "056fc17a31c1c0aee503f2408f52c66a20e818dc51e4a0fb5be7ed6528b6f60d",
+    "rocq/SourceGuardedFrontend.v": "5ad22ef4411afd37cdb19559fd8a371fcc4bf384395e3545e5609442ee7b9b12",
+    "rocq/SourceCompleteGuarded.v": "7d53b16cb9f1a4d6a4c07ffbdc039d29d1d1f54cf445cce4802e1261dc690522"
+  },
+  "base": "MAIN2240 514e813",
+  "cache": "/tmp/inductive-gap-current",
+  "checked_objects": {
+    "ExportLocated": "c91b019fee31a721d2a38cb41e4ac0a7a7d19d7c16f5290ccd5c9d98af93ff6d",
+    "ExportChunkPosition": "30c4b66b0b02d8fbcf231a474658993d753e6b5f1e6e9a1991276b49076af23b",
+    "ExportFidelityTests": "ae4d12ef7f9c9a1dda7c8ea2701ade140489aa8e60edebb9e4b43771827f3cb6",
+    "SourceGuardedPrelude": "2fb67966f201943e3a47a1444e8bddfb87d308556c603c3af317fbc8de35fb72",
+    "SourceGuardedFrontend": "0ccd2d8192c9c9487e33baa0f27fbff3638d53eca79d510f225815ede30a8870",
+    "SourceCompleteGuarded": "f57df7fb8157be85f591a2572e1b374a52df5df4fb901516b2525cf574e70c83"
+  },
+  "compile": "verification/logs/rocq-guarded-streaming-endpoint-build.log",
+  "latest_compile": {
+    "ExportLocated": {
+      "seconds": 1.23,
+      "peak_kib": 195660
+    },
+    "ExportChunkPosition": {
+      "seconds": 0.83,
+      "peak_kib": 194028
+    },
+    "ExportFidelityTests": {
+      "seconds": 0.77,
+      "peak_kib": 188940
+    },
+    "SourceGuardedPrelude": {
+      "seconds": 0.87,
+      "peak_kib": 194600
+    },
+    "SourceGuardedFrontend": {
+      "seconds": 79.39,
+      "peak_kib": 1108216
+    },
+    "SourceCompleteGuarded": {
+      "seconds": 17.92,
+      "peak_kib": 2965052
+    }
+  },
+  "audit": "Passed independent MAIN2253 full recursive coqchk over all2253 modules; all four assumption categories empty.",
+  "scope": "New size-guarded streaming parser with carried partial lines, cumulative byte count, exact before-chunk size-test ordering, one-based line numbers, scanner byte columns and structured failure classes. Both-outcome erasure agrees with ExportC on all bounded inputs; successful guarded parsing is equivalent to old parser success plus the address-space bound. The actual guarded pinned-prelude frontend is connected to unrestricted model construction, cached soundness, no constant of type False, and complete False-record byte rejection.",
+  "fidelity_finding": "Prior ExportC.parseBytes/parseChunks omit the USize size guard and failure locations present in pinned Frontend/ExportC.lean. The new ExportLocated/SourceGuardedFrontend endpoint retains them without editing prior sources.",
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Frontend/Scan/Naive.lean": "5e2a8545f9a991f4989b83034f8d73e78bdc1d38fc5d89822394da402398a8ee",
+    "upstream-con-leche/ConLeche/Frontend/Scan/Fast.lean": "325e8615e08e057e881ccc00f3b161debf59dc9810105953972b8c7cf37e6e33",
+    "upstream-con-leche/ConLeche/Frontend/ExportC.lean": "c8d03e0252ef264cf5dfd5c0bb743434441f9e80f4004041148d9f0aa9c482f6",
+    "upstream-con-leche/ConLeche/Verify/Frontend/Lines.lean": "32d9d975cd6e3cfcdfd38a3ea67ba15efb5ca908c399aa226002dea0d2175130",
+    "upstream-con-leche/ConLeche/Verify/Frontend/Chunks.lean": "6aa0f3eeb83542945e7b51918354d4902646e6f7c27073caf39803eaea6ea1d6"
+  },
+  "review_checks": [
+    "All 17 scanner object slot-key/mask/read-vs-drop tables matched the pinned Naive source by structural extraction.",
+    "21 checked regressions cover duplicate precedence/locations, UTF8 and surrogate handling, intentionally loose metadata, reference/rebinding priority, inductive redundant fields, inclusive capacity threshold and streaming error-before-later-size ordering.",
+    "ExportChunkPosition proves the feed counter equals the actual newline count and establishes error position after arbitrary successful byte prefixes; carried tails contain no newline."
+  ],
+  "limits": [
+    "No universal equality with the upstream indexed scanner is claimed; the separate cursor-to-list proof remains in progress.",
+    "Failure reasons remain structured abstractions of upstream rendered display strings.",
+    "64-bit USize threshold is explicit; parseChunksAt/parseBytesAt expose the identical algorithm for other address-space limits.",
+    "Existing SourceCompleteFrontend metatheory parameters remain explicit in SourceCompleteGuarded."
+  ],
+  "development_attempts": "Retained all diagnostics in the dedicated log: local tactic fixes, 1 GiB guarded import stop, two sum-wrapper normalization errors, and one interrupted slow final rewrite. The last check of every module passed.",
+  "independent_kernel_audit": {
+    "status": "passed",
+    "module_count": 2253,
+    "checkpoint": "verification/logs/rocq-guarded-parser-and-indexed-scanner-checkpoint.json"
+  }
+}

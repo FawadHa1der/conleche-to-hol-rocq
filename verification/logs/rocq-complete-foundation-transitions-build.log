@@ -46415,3 +46415,220 @@ The term "prefix" has type "Bytes" while it is expected to have type
  "string".
 
 EXIT 1 seconds 0.25 peakKiB 322844
+BUILD ScanCursorResult
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 426056
+BUILD ScanCursorKey
+File "./ScanCursorKey.v", line 40, characters 35-46:
+Error:
+In environment
+fuel : nat
+ih :
+  forall (b : list nat) (j : nat),
+  0 < j ->
+  length b - j <= fuel ->
+  Scan.naiveKeyBody (skipn j b) =
+  (let e := keyEndFuel fuel b j in
+   if e =? 0 then None else Some (firstn (e - j) (skipn j b), skipn (S e) b))
+b : list nat
+j : nat
+positive : 0 < j
+enough : length b - j <= S fuel
+jb : j < length b
+quote : ScanCursor.byteAt b j = 34
+jzero : (j =? 0) = false
+Unable to unify
+ "Some (firstn 0 (ScanCursor.byteAt b j :: skipn (S j) b), skipn (S j) b)"
+with
+ "match ScanCursor.byteAt b j with
+  | 34 => Some ([], skipn (S j) b)
+  | _ =>
+      if (ScanCursor.byteAt b j <? 32) || (ScanCursor.byteAt b j =? 92)
+      then None
+      else
+       match Scan.naiveKeyBody (skipn (S j) b) with
+       | Some (key, r) => Some (ScanCursor.byteAt b j :: key, r)
+       | None => None
+       end
+  end".
+
+EXIT 1 seconds 0.51 peakKiB 413740
+BUILD ScanCursorKey
+File "./ScanCursorKey.v", line 50, characters 80-91:
+Error:
+In environment
+fuel : nat
+ih :
+  forall (b : list nat) (j : nat),
+  0 < j ->
+  length b - j <= fuel ->
+  Scan.naiveKeyBody (skipn j b) =
+  (let e := keyEndFuel fuel b j in
+   if e =? 0 then None else Some (firstn (e - j) (skipn j b), skipn (S e) b))
+b : list nat
+j : nat
+positive : 0 < j
+enough : length b - j <= S fuel
+jb : j < length b
+c : nat
+byte : c = ScanCursor.byteAt b j
+quote : (c =? 34) = false
+bad : (c <? 32) || (c =? 92) = false
+body :
+  Scan.naiveKeyBody (c :: skipn (S j) b) =
+  match Scan.naiveKeyBody (skipn (S j) b) with
+  | Some (key, rest) => Some (c :: key, rest)
+  | None => None
+  end
+e : nat
+result : e = keyEndFuel fuel b (S j)
+zero : (e =? 0) = true
+Unable to unify "None" with
+ "match
+    (let e := e in
+     if e =? 0
+     then None
+     else Some (firstn (e - S j) (skipn (S j) b), skipn (S e) b))
+  with
+  | Some (key, rest) => Some (c :: key, rest)
+  | None => None
+  end".
+
+EXIT 1 seconds 0.25 peakKiB 415236
+BUILD ScanCursorKey
+File "./ScanCursorKey.v", line 63, characters 2-3:
+Error: [Focus] Wrong bullet -: Current bullet - is not finished.
+
+EXIT 1 seconds 0.5 peakKiB 415436
+BUILD ScanCursorKey
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 432972
+BUILD ScanCursor
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.76 peakKiB 433284
+BUILD ScanCursorLiteral
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 433284
+BUILD ScanCursorResult
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 433284
+BUILD ScanCursorKey
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 433736
+BUILD ScanCursorNumber
+File "./ScanCursorNumber.v", line 14, characters 38-52:
+Error: Cannot infer the implicit parameter A of Scan.takeWhile whose type is
+"Type".
+
+EXIT 1 seconds 0.25 peakKiB 286380
+BUILD ScanCursorNumber
+File "./ScanCursorNumber.v", line 33, characters 62-78:
+Error: Found no subterm matching "Scan.takeWhile Scan.isDigit (skipn i b)"
+in the current goal.
+
+EXIT 1 seconds 0.5 peakKiB 422844
+BUILD ScanCursorNumber
+File "./ScanCursorNumber.v", line 36, characters 42-53:
+Error:
+In environment
+b : list nat
+i : nat
+digits : [] = Scan.takeWhile Scan.isDigit (skipn i b)
+boundary : ScanCursor.skip Scan.isDigit b i = i + length []
+Unable to unify "None" with
+ "option_map (fun '(value, next) => (value, skipn next b))
+    (if i =? i then None else Some (ScanCursor.readNat b i 0, i))".
+
+EXIT 1 seconds 0.5 peakKiB 422028
+BUILD ScanCursorNumber
+File "./ScanCursorNumber.v", line 45, characters 6-24:
+Error: Found no subterm matching "i + length (c :: ds)" in the current goal.
+
+EXIT 1 seconds 0.5 peakKiB 423500
+BUILD ScanCursorNumber
+File "./ScanCursorNumber.v", line 48, characters 15-31:
+Error: Found no subterm matching "i + S (length []) =? i"
+in the current goal.
+
+EXIT 1 seconds 0.5 peakKiB 422836
+BUILD ScanCursorNumber
+File "./ScanCursorNumber.v", line 48, characters 61-72:
+Error:
+In environment
+b : list nat
+i, c : nat
+digits : [c] = Scan.takeWhile Scan.isDigit (skipn i b)
+boundary : ScanCursor.skip Scan.isDigit b i = i + 1
+tail : list nat
+suffix : skipn i b = c :: tail
+head : ScanCursor.byteAt b i = c
+nonempty : (i + 1 =? i) = false
+rest : skipn (i + 1) b = Scan.dropWhile Scan.isDigit (skipn i b)
+Unable to unify
+ "if (c =? 48) && negb (0 =? 0)
+  then None
+  else Some (Scan.digitsVal [c], Scan.dropWhile Scan.isDigit (skipn i b))"
+with "Some (Scan.digitsVal [c], Scan.dropWhile Scan.isDigit (skipn i b))".
+
+EXIT 1 seconds 0.5 peakKiB 424768
+BUILD ScanCursorNumber
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 441840
+BUILD ScanCursor
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.76 peakKiB 431068
+BUILD ScanCursorLiteral
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 431068
+BUILD ScanCursorResult
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 431068
+BUILD ScanCursorKey
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 434112
+BUILD ScanCursorNumber
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 443048
+BUILD ScanDecimalWord
+File "./ScanDecimalWord.v", line 23, characters 2-50:
+Error: Proof is not complete.
+
+EXIT 1 seconds 0.26 peakKiB 351996
+BUILD ScanDecimalWord
+File "./ScanDecimalWord.v", line 50, characters 53-56:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds 0.5 peakKiB 424188
+BUILD ScanDecimalWord
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 440928
+BUILD ScanCursorWord
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.52 peakKiB 440616
+BUILD ScanCursorStringEnd
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.86 peakKiB 464044
+BUILD ScanCursorEscape
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 426076
