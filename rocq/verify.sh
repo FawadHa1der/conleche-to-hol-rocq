@@ -1923,6 +1923,13 @@ coqc -R . ConLeche NestedContextRecords.v
 coqc -R . ConLeche SourceTypedModelExtension.v
 coqc -R . ConLeche SourceVisitedFieldExtension.v
 coqc -R . ConLeche SourceGeneratedRetainedVisitReading.v
+coqc -R . ConLeche SourceReturnedClassRows.v
+coqc -R . ConLeche SourceReturnedClassCoverage.v
+coqc -R . ConLeche SourceOwnClassData.v
+coqc -R . ConLeche SourceExternalContextGrowth.v
+coqc -R . ConLeche SourceConstructorContext.v
+coqc -R . ConLeche NestedContextSyntax.v
+coqc -R . ConLeche SourceContextValuation.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -3792,6 +3799,13 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.NestedContextRecords \
   ConLeche.SourceTypedModelExtension \
   ConLeche.SourceVisitedFieldExtension \
-  ConLeche.SourceGeneratedRetainedVisitReading
+  ConLeche.SourceGeneratedRetainedVisitReading \
+  ConLeche.SourceReturnedClassRows \
+  ConLeche.SourceReturnedClassCoverage \
+  ConLeche.SourceOwnClassData \
+  ConLeche.SourceExternalContextGrowth \
+  ConLeche.SourceConstructorContext \
+  ConLeche.NestedContextSyntax \
+  ConLeche.SourceContextValuation
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
