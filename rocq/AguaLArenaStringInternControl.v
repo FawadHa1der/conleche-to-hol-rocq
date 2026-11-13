@@ -1,0 +1,30 @@
+(** Exact source hit, return and scratch-open decisions in string-pair interning. *)
+From Stdlib Require Import Lists.List Strings.String ZArith.ZArith Bool.Bool.
+From ConLeche Require Import X64Words X64CompilerBin AguaL AguaLArenaMemory AguaLArenaStringInternCode.
+Import ListNotations X64Words X64CompilerBin AguaL AguaLArenaMemory AguaLArenaStringInternCode.
+Open Scope Z_scope.
+Unset Implicit Arguments.
+Module AguaLArenaStringInternControl.
+Lemma one_zero_eqb : eqb (W 1) (W 0)=false. Proof. reflexivity. Qed.
+Local Opaque U W eqb.
+Theorem string_hit_zero p k base s : locals s 5=W 0 -> step p k (stringHit base) s=Ok (Normal,s).
+Proof.
+  intro Zero; cbn [stringHit step evalC evalCmp evalE bind]; rewrite Zero,X64Words.eqb_refl; reflexivity.
+Qed.
+Theorem string_hit_one p k base s : locals s 5=W 1 ->
+  step p k (stringHit base) s=Ok (Returned [add base (locals s 6)],s).
+Proof.
+  intro One; cbn [stringHit step evalC evalCmp evalE bind]; rewrite One,one_zero_eqb; reflexivity.
+Qed.
+Theorem string_return p k base s :
+  step p k (stringReturn base) s=Ok (Returned [add base (locals s 6)],s).
+Proof. reflexivity. Qed.
+Theorem string_open_read s on : negb (eqb (readWord (heap s) (tier0 1) (W 1)) (W 0))=on ->
+  forall out,evalC stringOpen s=Ok out -> out=on.
+Proof.
+  intros Open out; cbn [stringOpen evalC evalCmp evalE bind]; unfold ld64,checked.
+  destruct (getZ (words (heap s) (tier0 1)) (U (W 1))) as [value|] eqn:Read;
+    cbn [bind]; [|discriminate].
+  unfold readWord,getD in Open; rewrite Read in Open; intro Result; injection Result as Same; congruence.
+Qed.
+End AguaLArenaStringInternControl.

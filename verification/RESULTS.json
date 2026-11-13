@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-13T17:41:39.254461+00:00",
+  "recorded_utc": "2026-11-13T17:48:54.616170+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -2601,6 +2601,27 @@
       "log": "logs/checker-string-push-target-kernel.log",
       "manifest": "x64/checker-string-push-checkpoint.json",
       "scope": "Target-only independent audit with exact audited dependency reuse. Literal nstr_push definition and lookup are computed from the pinned staged program, including exact local renaming and the full fingerprint growth block. Successful persistent and scratch calls return the original index and preserve caller locals, all prior name views and physical name records; the allocated handle recursively denotes NameStr of the interpreted prefix and actual raw pool component. The passed fingerprint equality, observed incoming graph, complete string store, prefix denotation and actual free probe remain explicit. intern_nstr, global arena/parser and whole staged checker acceptance remain open."
+    },
+    "x64_string_intern": {
+      "command": "Independent generic1519 recursive audit, exact constructed Syntax recursive target audit, and literal checker1891 target audit with exact audited dependencies",
+      "exit_code": 0,
+      "log": "logs/x64-1519-string-intern-kernel.log",
+      "manifest": "x64/string-intern-checkpoint.json",
+      "scope": "Full recursive generic audit. Complete successful actual intern_nstr executes the real lit_hash call and prefix FNV step, probes persistent and scratch records using nstr_find/nstr_match/limbs_eq, and performs the actual four-word insertion with optional in-place growth. All four source branches return a recursively interpreted NameStr of the actual physical pool component, preserve old name views and all caller locals, and retain physically observed name records plus the aligned full string store. Incoming NameObserved, NameStringStore and prefix denotation remain explicit. All three name-cons store invariants still need joining with the remaining arena constructors, parser and whole staged checker acceptance."
+    },
+    "x64_string_intern_syntax": {
+      "command": "Independent generic1519 recursive audit, exact constructed Syntax recursive target audit, and literal checker1891 target audit with exact audited dependencies",
+      "exit_code": 0,
+      "log": "logs/x64-string-intern-syntax-kernel.log",
+      "manifest": "x64/string-intern-syntax-checkpoint.json",
+      "scope": "The complete successful actual string-name interning call returns exactly Syntax.NStr of the recursively decoded prefix and actual physical pool component. The proof executes ordinary lit_hash/nstr_find/nstr_match/limbs_eq and real nstr_push with growth, retains finite readback, old name views, physical name/POOL observations, the aligned full string store and every caller local. Input NameObserved, NameStringStore and prefix denotation remain explicit. Complete arena state, parser and whole staged acceptance remain open."
+    },
+    "x64_literal_string_intern": {
+      "command": "Independent generic1519 recursive audit, exact constructed Syntax recursive target audit, and literal checker1891 target audit with exact audited dependencies",
+      "exit_code": 0,
+      "log": "logs/checker-string-intern-target-kernel.log",
+      "manifest": "x64/checker-string-intern-checkpoint.json",
+      "scope": "Target-only independent audit with exact audited dependency reuse. The complete literal intern_nstr definition and lookup are computed from the pinned staged program. Successful execution through actual lit_hash, nstr_find/nstr_match/limbs_eq and nstr_push returns exactly Syntax.NStr of the decoded prefix and physical raw pool component. All branches preserve caller locals and old name views, while retaining the observed name graph and aligned full string store. Only incoming graph observation, string store and prefix denotation remain explicit. Global arena/store composition, parser and whole staged checker acceptance remain open."
     }
   },
   "latest_source_sha256": {
@@ -2923,7 +2944,7 @@
     "rocq/AguaLFrameLocals.v": "a0881f34f29803f992322d70caa45104ea2f91e4497688ea548cae1fe201999e",
     "rocq/AguaLStackCheckOwnership.v": "89d1610d882947d214c2e6fc02471fe9c7bff7878a6ba25da463466d4323ba8c",
     "rocq/AguaLTests.v": "4bfd0efdeed6459705c34aaa2e0d84315b35ec14788ed4132913927538a37489",
-    "verification/x64/verify_components.sh": "da9f2849db976c5a1a6f932fa4a0c8c1942c9b2dbb08d561e02b1102dedb9a78",
+    "verification/x64/verify_components.sh": "0a726c0e81926e6756fd680a08bbe7f407934419c91d56fdef7114157f280cad",
     "rocq/X64CallHoare.v": "abcb8df9371ab1737666fe6a5fb25e745117fd89fd71c1fd3401cb47379ed70e",
     "rocq/X64WhileHoare.v": "52a8f4369d8f8edbed822257c1d9dcf8f92626dec9793cb4a39d5f0d8e13bc2b",
     "rocq/AguaLWhileCommand.v": "b140c60397634ec4b26c32e16ca6fb303cb435ec9f4a41082ec74b0f62a46b39",
@@ -6660,7 +6681,26 @@
     "verification/x64/string-push-checkpoint.json": "e9285c029c17a3356ba51cc47508bd13bcf32dbe2b901f704c46df7ccecee66e",
     "verification/x64/checker-string-find-checkpoint.json": "5de8bc3301b1f668d060cad15049b00f3cf369bf8de9033e158d0a0539198862",
     "verification/x64/verify_checker_string_push.py": "8f37d115e291e16d6de140563fc1e13daaaa7e9a53ca83532b27530380ce30c9",
-    "verification/x64/string_push_checker.py": "a7ecefbc2fcf198cacd4fd53e6ff1cb318e3971cc49a77a11e54c8800e33ed04"
+    "verification/x64/string_push_checker.py": "a7ecefbc2fcf198cacd4fd53e6ff1cb318e3971cc49a77a11e54c8800e33ed04",
+    "rocq/AguaLArenaStringInternCode.v": "e52cdbdc038f2aee7c4c3789f824109bb5c96b6218f6fc51c36f8aa2e94ca0d0",
+    "rocq/AguaLArenaStringInternControl.v": "b87fefd56c8a943ae3533e136d4c43e0f631b06c3c454e2b5a4199c8d0cf40c7",
+    "rocq/AguaLArenaStringInternHash.v": "fefe7a1daf65e1748ab13941a35e73ecfee3a067aedcd3e4ed8b3e63b438eafc",
+    "rocq/AguaLArenaStringInternFind.v": "b794a5176504abe078ab4790d0a405c9edb7b3fee48df3ab8bc0e5e601f4ba8d",
+    "rocq/AguaLArenaStringPushSemantic.v": "6ce50d6787ce75c0fb8eee897a5adad7623e86f4b2bbcef7f76cbc86ecd82c73",
+    "rocq/AguaLArenaStringScratchSemantic.v": "eebefca20faeedf1fa2a512dc68ce23dfed757b0b0e1fdc3da4a85bc8be5e91d",
+    "rocq/AguaLArenaStringInternSemantic.v": "6ef824373e06d51147991f6e9c821b53a6fa0494952570cc219068c86e46061f",
+    "rocq/AguaLArenaStringInternComplete.v": "c8d25af5fb212dee3a703082a7b6e88604228787133e45d4c45b651e538d915b",
+    "rocq/AguaLArenaStringInternInvoke.v": "c1c6a6eb3c4a185030e262dcdacfecb7e07fea7bf31ba75190cae1b36bc9ba4c",
+    "rocq/AguaLArenaStringPostEvaluation.v": "5da442cd3f093e5df33e4688cd009a5f767e0450509ea16629d86c81e7b657de",
+    "verification/x64/verify_string_intern_syntax.py": "fcb08214c7b1b404ab95b2ac949be6727131a521ca2e9a1d227cf344ea0f2418",
+    "rocq/AguaLArenaStringInternSyntax.v": "f0593d6c0416d558ddad2ba79d73c3633f1d9231a3cd627a8563406168c26024",
+    "verification/x64/string-intern-checkpoint.json": "c9df8ef41ccb34cf8cdd90b04d8b8b57574583064e1a6b3a3170bca792daeff7",
+    "verification/logs/x64-1519-string-intern-kernel.log": "5cfb1be38d20c8d40c695bdeabcfb57793c8b1b695bfbd5b23e0062647a48dc7",
+    "verification/logs/x64-number-intern-syntax-kernel.log": "858cbdf8444cd16ba83f77a70365e764a8c9676793a619ee3c5e5ac062c6b3a9",
+    "verification/x64/checker-string-push-checkpoint.json": "6468781c926a003a879456d12f362d77ec068a6051308824527e3215799aba45",
+    "verification/x64/string-intern-syntax-checkpoint.json": "7406407bebe627765b035c7dfce5e2252741f8d1fa6a31848977ca1aae353d78",
+    "verification/x64/verify_checker_string_intern.py": "89ae824f4f638951ce1c1a583feeeeedd26d8eae8f4b02438063f4c234a693c4",
+    "verification/x64/string_intern_checker.py": "d0d21422ab094c2ba63e65faf84e560509b57dc7a416849a12af0b7b900368ef"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
