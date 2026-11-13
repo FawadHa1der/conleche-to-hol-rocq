@@ -45186,3 +45186,198 @@ Error: The reference IndexedConstructors.injection was not found
 in the current environment.
 
 EXIT 1 seconds 3.54 peakKiB 1723708
+BUILD SourceConstructedCarrierPresentation
+Closed under the global context
+EXIT 0 seconds 4.55 peakKiB 1857520
+BUILD NestedRuntimeConstructor
+File "./NestedRuntimeConstructor.v", line 75, characters 10-15:
+Error:
+In environment
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+env : Env
+old : EnvModel env
+mode : CheckMode
+fuel, sourceNp : nat
+decl : list ConstantInfo
+rawp : InductiveBlocks.BlockShape
+q : BlockPass
+out : Env
+result :
+  NestedConstructorConstruction.Result C M H env old mode fuel decl rawp q
+    out
+final : EnvModel out
+final_growth :
+  SourceModelExtension.Holds
+    (InductiveBlocks.consBlockCtors (ctxNumParams ctx) ctors env1)
+    (em_cval
+       (NestedConstructorConstruction.middle C M H env old mode fuel decl
+          rawp q out result))
+    out (em_cval final)
+shape : InductiveBlocks.blockShape sourceNp decl = Some rawp
+prior : SourceSignedFoundation.State C M H env old
+verified : verifiedChecks mode = true
+next : Env
+model : EnvModel next
+extension :
+  SourceModelExtension.Holds out (em_cval final) next (em_cval model)
+m : nat
+cs : list (ConstantVal * nat)
+bound : m < k
+row : nth_error ctors m = Some cs
+j : nat
+cv : ConstantVal
+nf : nat
+selected : nth_error cs j = Some (cv, nf)
+phi : Name -> nat
+us : list Level
+count : length us = length (ctxLps ctx)
+found :
+  Env_find (InductiveBlocks.consBlockCtors (ctxNumParams ctx) ctors env1)
+    (cv_name cv) =
+  Some (CICtor cv (ctxNumParams ctx) nf)
+finalFound :
+  Env_find out (cv_name cv) = Some (CICtor cv (ctxNumParams ctx) nf)
+The term "prior" has type "SourceSignedFoundation.State C M H env old"
+while it is expected to have type "verifiedChecks mode = true".
+
+EXIT 1 seconds 3.54 peakKiB 1635428
+BUILD NestedRuntimeConstructor
+Closed under the global context
+EXIT 0 seconds 3.32 peakKiB 1687028
+BUILD SourceAssignedRecursorReading
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 372696
+BUILD SourceAssignedRecursivePrefix
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 4.89 peakKiB 1878392
+BUILD SourceAssignedCallRuntimeList
+Closed under the global context
+EXIT 0 seconds 4.39 peakKiB 1901828
+BUILD SourceAssignedRuleReading
+Closed under the global context
+EXIT 0 seconds 4.61 peakKiB 1912464
+BUILD SourceAssignedRuleSpine
+Closed under the global context
+EXIT 0 seconds 4.56 peakKiB 1912464
+BUILD SourceAssignedRuleComputation
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 6.35 peakKiB 1983460
+BUILD SourceReturnedSingletonGuard
+Closed under the global context
+EXIT 0 seconds 0.52 peakKiB 461060
+BUILD SourceRawSingletonFields
+Closed under the global context
+EXIT 0 seconds 1.27 peakKiB 761756
+BUILD ResolvedSpine
+Closed under the global context
+EXIT 0 seconds 0.26 peakKiB 761756
+BUILD StoredCheckedSingletonFields
+Closed under the global context
+EXIT 0 seconds 1.28 peakKiB 784692
+BUILD NestedStoredSingleton
+Closed under the global context
+EXIT 0 seconds 4.07 peakKiB 1805952
+BUILD SourceConstructedClassSingleton
+Closed under the global context
+EXIT 0 seconds 4.31 peakKiB 1860788
+BUILD SourceConstructedActualGraph
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 5.95 peakKiB 1995564
+BUILD SourceConstructedActualCurriedGraph
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 6.12 peakKiB 1995564
+BUILD SourceConstructedActualRecursorTyping
+Closed under the global context
+EXIT 0 seconds 4.65 peakKiB 1995564
+BUILD SourceConstructedActualNamedRecursor
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 6.12 peakKiB 1999936
+BUILD SourceConstructedActualRecursorModel
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 6.11 peakKiB 1999936
+BUILD SourceConstructedActualModel
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 7.69 peakKiB 2083960
+BUILD SourceAssignedRuleEquation
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 6.93 peakKiB 2083960
+BUILD SourceAssignedRuntimeFit
+Closed under the global context
+EXIT 0 seconds 4.83 peakKiB 2083960
+BUILD SourceAssignedCallFit
+Closed under the global context
+EXIT 0 seconds 4.81 peakKiB 2083960
+BUILD SourceConstructedActualRuntime
+File "./SourceConstructedActualRuntime.v", line 119, characters 2-18:
+Error: The reference SpineModel.Slots was not found in the current
+environment.
+
+EXIT 1 seconds 3.54 peakKiB 2083960
+BUILD SourceConstructedActualRuntime
+File "./SourceConstructedActualRuntime.v", line 139, characters 19-27:
+Error:
+In environment
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+env : Env
+old : EnvModel env
+prior : SourceSignedFoundation.State C M H env old
+mode : CheckMode
+fuel, sourceNp : nat
+decl : list ConstantInfo
+raw : InductiveBlocks.BlockShape
+q : BlockPass
+out : Env
+result :
+  NestedConstructorConstruction.Result C M H env old mode fuel block raw q
+    out
+shape : InductiveBlocks.blockShape sourceNp block = Some raw
+verified : verifiedChecks mode = true
+TupleExt : forall f g : nat -> V, (forall n : nat, f n = g n) -> f = g
+OccChoice : P.Meta (V -> HoleAccessibility.Occ)
+TreeMeta : P.Meta (Accessibility.BT V)
+recs : list (ConstantVal * (TargetMajor * list Expr))
+g : ClassGen
+pre : list Expr
+gens : list ConstantVal
+facts :
+  SourceRecursorWitness.Facts (CoreKnot.opsAt mode fuel) envC 
+    (passShape q) nested (passParams q) (passTable q) 
+    (passReading q) (passClasses q) (passFormers q) block recs g pre gens
+base : nat -> V
+generated :
+  genRecCheck (CoreKnot.opsAt mode fuel) envC (passShape q) nested
+    (passParams q) (passTable q) (passReading q) (passClasses q)
+    (passFormers q) block =
+  ret recs
+next : Env
+nextModel : EnvModel next
+future :
+  SourceModelExtension.Holds out (em_cval model) next (em_cval nextModel)
+The term "TupleExt" has type
+ "forall f g : nat -> V, (forall n : nat, f n = g n) -> f = g"
+while it is expected to have type "bool".
+
+EXIT 1 seconds 3.31 peakKiB 1739624
+BUILD SourceConstructedActualRuntime
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 7.81 peakKiB 2110644

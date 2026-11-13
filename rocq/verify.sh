@@ -2186,6 +2186,31 @@ coqc -R . ConLeche SourceConstructedConstructorApplication.v
 coqc -R . ConLeche SourceConstructedMinorBound.v
 coqc -R . ConLeche SourceConstructedClassStep.v
 coqc -R . ConLeche SourceConstructedOrdinaryModel.v
+coqc -R . ConLeche StoredClassPresentation.v
+coqc -R . ConLeche SourceConstructedCarrierPresentation.v
+coqc -R . ConLeche NestedRuntimeConstructor.v
+coqc -R . ConLeche SourceAssignedRecursorReading.v
+coqc -R . ConLeche SourceAssignedRecursivePrefix.v
+coqc -R . ConLeche SourceAssignedCallRuntimeList.v
+coqc -R . ConLeche SourceAssignedRuleReading.v
+coqc -R . ConLeche SourceAssignedRuleSpine.v
+coqc -R . ConLeche SourceAssignedRuleComputation.v
+coqc -R . ConLeche SourceReturnedSingletonGuard.v
+coqc -R . ConLeche SourceRawSingletonFields.v
+coqc -R . ConLeche ResolvedSpine.v
+coqc -R . ConLeche StoredCheckedSingletonFields.v
+coqc -R . ConLeche NestedStoredSingleton.v
+coqc -R . ConLeche SourceConstructedClassSingleton.v
+coqc -R . ConLeche SourceConstructedActualGraph.v
+coqc -R . ConLeche SourceConstructedActualCurriedGraph.v
+coqc -R . ConLeche SourceAssignedRuleEquation.v
+coqc -R . ConLeche SourceConstructedActualRecursorTyping.v
+coqc -R . ConLeche SourceAssignedRuntimeFit.v
+coqc -R . ConLeche SourceAssignedCallFit.v
+coqc -R . ConLeche SourceConstructedActualNamedRecursor.v
+coqc -R . ConLeche SourceConstructedActualRecursorModel.v
+coqc -R . ConLeche SourceConstructedActualRuntime.v
+coqc -R . ConLeche SourceConstructedActualModel.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -4318,6 +4343,31 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceConstructedConstructorApplication \
   ConLeche.SourceConstructedMinorBound \
   ConLeche.SourceConstructedClassStep \
-  ConLeche.SourceConstructedOrdinaryModel
+  ConLeche.SourceConstructedOrdinaryModel \
+  ConLeche.StoredClassPresentation \
+  ConLeche.SourceConstructedCarrierPresentation \
+  ConLeche.NestedRuntimeConstructor \
+  ConLeche.SourceAssignedRecursorReading \
+  ConLeche.SourceAssignedRecursivePrefix \
+  ConLeche.SourceAssignedCallRuntimeList \
+  ConLeche.SourceAssignedRuleReading \
+  ConLeche.SourceAssignedRuleSpine \
+  ConLeche.SourceAssignedRuleComputation \
+  ConLeche.SourceReturnedSingletonGuard \
+  ConLeche.SourceRawSingletonFields \
+  ConLeche.ResolvedSpine \
+  ConLeche.StoredCheckedSingletonFields \
+  ConLeche.NestedStoredSingleton \
+  ConLeche.SourceConstructedClassSingleton \
+  ConLeche.SourceConstructedActualGraph \
+  ConLeche.SourceConstructedActualCurriedGraph \
+  ConLeche.SourceAssignedRuleEquation \
+  ConLeche.SourceConstructedActualRecursorTyping \
+  ConLeche.SourceAssignedRuntimeFit \
+  ConLeche.SourceAssignedCallFit \
+  ConLeche.SourceConstructedActualNamedRecursor \
+  ConLeche.SourceConstructedActualRecursorModel \
+  ConLeche.SourceConstructedActualRuntime \
+  ConLeche.SourceConstructedActualModel
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
