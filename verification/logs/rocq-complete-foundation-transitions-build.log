@@ -50129,3 +50129,82 @@ ExportRoundsPages.rank, ExportRoundsPages.pages, ExportRoundsPages.names,
 ExportRoundsPages.mask or ExportRoundsPages.Pages?
 
 EXIT 1 seconds 0.51 peakKiB 433484
+BUILD ExportRoundsPublishedPages
+Closed under the global context
+EXIT 0 seconds 1.26 peakKiB 459428
+BUILD ExportRoundsSegmentMonotone
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.52 peakKiB 426484
+BUILD ExportRoundsSegmentInvariant
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 444784
+BUILD ExportRoundsPublishedInvariant
+Closed under the global context
+EXIT 0 seconds 1.8 peakKiB 504296
+BUILD ExportRoundsWindowClaim
+EXIT 0 seconds 0.26 peakKiB 428668
+BUILD ExportRoundsRankBounds
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 441820
+BUILD ExportRoundsPublishedOutside
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 1.26 peakKiB 457832
+BUILD ExportRoundsPublishedSlots
+Closed under the global context
+EXIT 0 seconds 1.01 peakKiB 457832
+BUILD ExportRoundsPublishedLookup
+File "./ExportRoundsPublishedLookup.v", line 30, characters 20-72:
+Error: Unable to find an instance for the variable default.
+
+EXIT 1 seconds 0.26 peakKiB 431892
+BUILD ExportRoundsPublishedLookup
+Closed under the global context
+EXIT 0 seconds 1.26 peakKiB 456880
+BUILD ExportRoundsPublishedInputs
+File "./ExportRoundsPublishedInputs.v", line 17, characters 29-31:
+Error:
+In environment
+A : Type
+default : A
+prior : ExportRoundsPages.Pages A
+s : ExportRoundsSegment.Seg A
+news : list (list A)
+Size :
+  length news =
+  (ExportRoundsByRank.rEnd A s (ExportRoundsPages.count prior) + 4095) / 4096 -
+  ExportRoundsPages.count prior / 4096
+Entries :
+  forall i : nat,
+  i < length news ->
+  nth i news [] =
+  ExportRoundsPageBuild.pageOf A default prior
+    (ExportRoundsByRank.byRank A s (ExportRoundsPages.count prior))
+    (ExportRoundsPages.count prior)
+    (ExportRoundsByRank.rEnd A s (ExportRoundsPages.count prior))
+    (ExportRoundsPageSlices.pagesFrom (ExportRoundsPages.count prior) + i)
+i : nat
+H : i < length news
+The term "[]" has type "list ?A" while it is expected to have type
+ "?n < length ?l".
+
+EXIT 1 seconds 0.76 peakKiB 442324
+BUILD ExportRoundsPublishedInputs
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.29 peakKiB 537396
+BUILD ExportRoundBuilders
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 379952
+BUILD ExportRoundsKeysPush
+File "./ExportRoundsKeysPush.v", line 24, characters 3-20:
+Error: Cannot coerce Shape to an evaluable reference.
+
+EXIT 1 seconds 0.25 peakKiB 314820
+BUILD ExportRoundsKeysPush
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 423156

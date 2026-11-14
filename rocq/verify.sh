@@ -2551,6 +2551,21 @@ coqc -R . ConLeche ExportRoundsPageMeaning.v
 coqc -R . ConLeche ExportRoundsPageSlots.v
 coqc -R . ConLeche ExportRoundsPageSlices.v
 coqc -R . ConLeche ExportRoundsPagePartition.v
+coqc -R . ConLeche ExportRoundsWindowRuns.v
+coqc -R . ConLeche ExportRoundsWindowRanks.v
+coqc -R . ConLeche ExportRoundsPageLookup.v
+coqc -R . ConLeche ExportRoundsPageArithmetic.v
+coqc -R . ConLeche ExportRoundsPageSplice.v
+coqc -R . ConLeche ExportRoundsPublishedPages.v
+coqc -R . ConLeche ExportRoundsSegmentMonotone.v
+coqc -R . ConLeche ExportRoundsSegmentInvariant.v
+coqc -R . ConLeche ExportRoundsPublishedInvariant.v
+coqc -R . ConLeche ExportRoundsWindowClaim.v
+coqc -R . ConLeche ExportRoundsRankBounds.v
+coqc -R . ConLeche ExportRoundsPublishedOutside.v
+coqc -R . ConLeche ExportRoundsPublishedSlots.v
+coqc -R . ConLeche ExportRoundsPublishedLookup.v
+coqc -R . ConLeche ExportRoundsPublishedInputs.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5048,6 +5063,21 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.ExportRoundsPageMeaning \
   ConLeche.ExportRoundsPageSlots \
   ConLeche.ExportRoundsPageSlices \
-  ConLeche.ExportRoundsPagePartition
+  ConLeche.ExportRoundsPagePartition \
+  ConLeche.ExportRoundsWindowRuns \
+  ConLeche.ExportRoundsWindowRanks \
+  ConLeche.ExportRoundsPageLookup \
+  ConLeche.ExportRoundsPageArithmetic \
+  ConLeche.ExportRoundsPageSplice \
+  ConLeche.ExportRoundsPublishedPages \
+  ConLeche.ExportRoundsSegmentMonotone \
+  ConLeche.ExportRoundsSegmentInvariant \
+  ConLeche.ExportRoundsPublishedInvariant \
+  ConLeche.ExportRoundsWindowClaim \
+  ConLeche.ExportRoundsRankBounds \
+  ConLeche.ExportRoundsPublishedOutside \
+  ConLeche.ExportRoundsPublishedSlots \
+  ConLeche.ExportRoundsPublishedLookup \
+  ConLeche.ExportRoundsPublishedInputs
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

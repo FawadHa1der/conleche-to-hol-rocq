@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "source_files": {
+    "upstream-con-leche/ConLeche/Frontend/RoundsWork.lean": "b00c145b937629de43bedacffea8bf6766553e182aef19c098ce9393cadb7ff7",
+    "upstream-con-leche/ConLeche/Verify/Frontend/Rounds.lean": "031e86f1f8f61fa8792ced93abba07286725834b948530907cd2bf96f9ba5be1",
+    "upstream-con-leche/ConLeche/Verify/Frontend/RoundsWork.lean": "e2ac87bae33f74aeb0c57c0bdf7f38c37ec12f7da78bf940e54db65abefd5b88"
+  },
+  "complete_source_controls": {
+    "upstream-con-leche/ConLeche/Frontend/RoundsWork.lean": {
+      "winRunsGo": "def winRunsGo (ks : @& Array Keys) (st : @& Array Nat) (c : Nat) (acc : Array Run) :\n    Array Run :=\n  if h : c < ks.size then winRunsGo ks st (c + 1) (keysRuns ks[c] (st.getD c 0) acc) else acc\ntermination_by ks.size - c",
+      "Pages.after": "def Pages.after (P : Pages \u03b1) (s : Seg \u03b1) (news : Array (Array \u03b1)) : Pages \u03b1 :=\n  let st := rstarts s.keys P.n\n  \u27e8P.pages.extract 0 (P.n / 4096) ++ news, winRunsGo s.keys st 0 P.runs,\n   st.getD s.keys.size 0\u27e9"
+    },
+    "upstream-con-leche/ConLeche/Verify/Frontend/Rounds.lean": {
+      "winClaim": "def winClaim (ks : Array Keys) (st : Array Nat) (j c : Nat) : Option Nat :=\n  if h : c < ks.size then ((ks[c].idx j).map (st.getD c 0 + \u00b7)).or (winClaim ks st j (c + 1))\n  else none\ntermination_by ks.size - c",
+      "Pages.Inv": "structure Pages.Inv (P : Pages \u03b1) (b : Nat) : Prop where\n  runs : RunsOK P.runs.toList b P.n\n  full : \u2200 r, r < P.n \u2192 (P.atRank r).isSome\n  cover : P.n / 4096 \u2264 P.pages.size",
+      "SegOK": "structure SegOK (s : Seg \u03b1) (lo hi : Nat) : Prop where\n  tabs : s.tabs.size = s.keys.size\n  mono : s.mono\n  lo : s.starts.getD 0 0 = lo\n  hi : s.starts.getD s.keys.size 0 = hi\n  keys : \u2200 c (h : c < s.keys.size), \u2203 l, s.keys[c].Rep l \u2227 Incr l \u2227\n    \u2200 k, k < s.keys[c].cnt \u2192 s.starts.getD c 0 \u2264 s.keys[c].keyOf k \u2227\n      s.keys[c].keyOf k < s.starts.getD (c + 1) 0\n  full : \u2200 c (h : c < s.keys.size) k, k < s.keys[c].cnt \u2192 (s.getAt c k).isSome"
+    },
+    "upstream-con-leche/ConLeche/Verify/Frontend/RoundsWork.lean": {
+      "Seg.mono": "def Seg.mono (s : Seg \u03b1) : Prop :=\n  \u2200 c, c < s.tabs.size \u2192 s.starts.getD c 0 \u2264 s.starts.getD (c + 1) 0",
+      "pageView": "def pageView (P : Pages \u03b1) (s : Seg \u03b1) (lo hi j : Nat) : Option \u03b1 :=\n  if j < lo then P.get j else if j < hi then s.get j else none"
+    }
+  },
+  "rocq_sources": {
+    "rocq/ExportRoundsWindowRuns.v": "d8bc3c4a6abadb659860301ad94904d1c905c9e01546505c6ec398c28126f724",
+    "rocq/ExportRoundsWindowRanks.v": "41467d05d32d68325caeb9a8408c441930d07404122ef30e003bc55275b58275",
+    "rocq/ExportRoundsPageLookup.v": "a9d6c3835a459de0bc111a43d823be57ac306e45a61fd0cdeb2e6db9a572772c",
+    "rocq/ExportRoundsPageArithmetic.v": "358fcb00280936166f89693b85a22a66040ba6af6376c34e9688ee26ed6de5cd",
+    "rocq/ExportRoundsPageSplice.v": "24fe7d440dc2d2ed0c7ff5e763e4d2f66dcab13fb1b3db23f4ac3f3b47c8c363",
+    "rocq/ExportRoundsPublishedPages.v": "5c3c752ad35212e2a821e48bc9f3bb32ce7faea1dd754005bbc8c7e13a4df7fb",
+    "rocq/ExportRoundsSegmentMonotone.v": "d1978960fdbc17145e11f21d47b13e56adcdb5d427595394c58ada2045d3113a",
+    "rocq/ExportRoundsSegmentInvariant.v": "0f427f346ab85a4f62f3c90bb27a8b61bcaac011710857b7822d9fe34c6cd8f6",
+    "rocq/ExportRoundsPublishedInvariant.v": "e914d3dab42e4d31e3d55e087a58a1f1a16d901f3d18c9e5212131721fdb11d7",
+    "rocq/ExportRoundsWindowClaim.v": "8a8f11e632d7070f65ee173a25189b122dbbb242e2498911a5046f7050db0f4b",
+    "rocq/ExportRoundsRankBounds.v": "6c7d9b09e994690adb931b5ef5ff85ff98df6dcbe24ee22518ac2440147e09f6",
+    "rocq/ExportRoundsPublishedOutside.v": "e454b6d692fd747517080cb6b1a8f31bed81c3e2962c515dc4b6ae524829b652",
+    "rocq/ExportRoundsPublishedSlots.v": "01c13f9fce319171c1648ab087ed67b4f8f7bc575d376fec2226ce79de7719e1",
+    "rocq/ExportRoundsPublishedLookup.v": "affddb776ac35b1be15fb01f5168c64e16574440866535c1b8319107beee18fa",
+    "rocq/ExportRoundsPublishedInputs.v": "82bde914fa467c80bd66758fb81be8e1019aed235594f0ccab137f28a4f5c7ab"
+  },
+  "endpoints": [
+    "ExportRoundsWindowRuns.source",
+    "ExportRoundsWindowRanks.spec",
+    "ExportRoundsPageSplice.get",
+    "ExportRoundsSegmentMonotone.get_holds",
+    "ExportRoundsPublishedPages.at_rank",
+    "ExportRoundsPublishedInvariant.invariant",
+    "ExportRoundsPublishedLookup.spec",
+    "ExportRoundsPublishedInputs.source_spec",
+    "ExportRoundsPublishedInputs.owner_spec"
+  ],
+  "scope": "Complete actual Pages.after publication preserves source RunsOK, populated ranks and page coverage, and its index lookup equals the prior/window/counter view. Exact source SegOK is used, including getD monotonicity without an extra physical starts-array length premise. Window run construction and page splicing are checked for empty/gappy runs and partial pages. The exact source page-count/entry premises imply the concrete page builder; positive-owner finSlice joins discharge them directly. This is reviewed pure-array/list source transcription with kernel-checked Rocq equations and semantic refinement. Building SegOK from actual round execution, global owner protocol, native IO/scheduler/compiler/extern execution and whole x64 acceptance remain separate."
+}
