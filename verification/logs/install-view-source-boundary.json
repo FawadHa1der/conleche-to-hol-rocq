@@ -1,0 +1,57 @@
+{
+  "status": "passed",
+  "source_files": {
+    "upstream-con-leche/ConLeche/Verify/Cached/ViewCongr.lean": "479dbf03a98c636fcb995c9ea39fad81323ba459a1aff7d00d740923c820df06",
+    "upstream-con-leche/ConLeche/Cached/ParsedC.lean": "d0cf86da2630b3843e422c71cb4426d24bec06532f309971576d94e656335d9f"
+  },
+  "complete_source_controls": {
+    "upstream-con-leche/ConLeche/Verify/Cached/ViewCongr.lean": {
+      "RelRun": "def RelRun {\u03b1 : Type} (R : \u03b1 \u2192 \u03b1 \u2192 Prop) (x\u2081 x\u2082 : CheckCM \u03b1) : Prop :=\n  \u2200 s, (\u2203 e, x\u2081 s = .error e \u2227 x\u2082 s = .error e) \u2228\n    (\u2203 a\u2081 a\u2082 s', x\u2081 s = .ok (a\u2081, s') \u2227 x\u2082 s = .ok (a\u2082, s') \u2227 R a\u2081 a\u2082)",
+      "PushedFrom": "def PushedFrom (fe\u2081 fe\u2082 : FEnv) (a\u2081 a\u2082 : FEnv) : Prop :=\n  \u2203 L Q, a\u2081 = FEnv.pushDelta L Q fe\u2081 \u2227 a\u2082 = FEnv.pushDelta L Q fe\u2082",
+      "EnvFree": "structure EnvFree (ops : CheckerOps m) : Prop where\n  inferType : \u2200 e, ops.inferType e = ops.inferType Env.empty\n  isDefEq : \u2200 e, ops.isDefEq e = ops.isDefEq Env.empty\n  ensureSort : \u2200 e, ops.ensureSort e = ops.ensureSort Env.empty\n  whnf : \u2200 e, ops.whnf e = ops.whnf Env.empty",
+      "installStep": "def installStep (mode : CheckMode) (pins : List NatOpPinSet) (W : FEnv) (pd : Declaration) :\n    Except CheckError (List ConstantInfo \u00d7 List ProjTable \u00d7 Option ValueGroup) :=\n  match valueStep W pd with\n  | some (.ok (ci, vg)) => .ok ([ci], [], some vg)\n  | some (.error e) => .error e\n  | none =>\n    match checkDeclStepC mode pins W pd {} with\n    | .ok (W', _) => .ok (W'.env.consts.reverse, W'.env.tables.reverse, none)\n    | .error e => .error e"
+    },
+    "upstream-con-leche/ConLeche/Cached/ParsedC.lean": {
+      "checkDeclC": "def checkDeclC (pins : List NatOpPinSet) (fe : FEnv) (pd : Declaration) :\n    CheckCM FEnv :=\n  match pd with\n  | .defnDecl cv value hint => do\n    checkConstantValC mode fe cv\n    if natOpNames.contains cv.name || natDivModNames.contains cv.name then\n      let ci \u2190 checkDefnValCI mode fe cv value hint\n      let fe2 := fe.overlay [ci]\n      if natOpNames.contains cv.name then\n        unless natOpGuardF fe2 cv.name &&\n            (natOpDeps cv.name).all (natOpStoredOkF fe2) do\n          throw (.notImplemented\n            s!\"nonstandard structural Nat operation environment ({cv.name})\")\n        match fe2.find? cv.name with\n        | some (.defnInfo _ value' _) =>\n          let ok \u2190 certifyNatEqs (sharedOpsC mode fe) fe.env\n            ((natOpEquations 0 cv.name).map fun eq =>\n              (Expr.substConst0 cv.name value' eq.1,\n               Expr.substConst0 cv.name value' eq.2))\n          unless ok do\n            throw (.notImplemented\n              s!\"nonstandard structural Nat operation ({cv.name})\")\n        | _ => throw (.internal\n            s!\"structural Nat operation not stored ({cv.name})\")\n      if natDivModNames.contains cv.name then\n        checkDivModPinF (sharedOpsC mode fe) pins fe fe2 cv.name\n      pure (fe.push ci)\n    else\n      throw (.internal s!\"definition {cv.name} reached the ordinary step\")\n  | .thmDecl cv _ =>\n    throw (.internal s!\"theorem {cv.name} reached the ordinary step\")\n  | .opaqueDecl cv value => do\n    checkConstantValC mode fe cv\n    -- only a `reduce*` opaque reaches this step: phase A installs the\n    -- others (`installStepC`)\n    if reduceOpNames.contains cv.name then do\n      let ci \u2190 checkOpaqueValCI mode fe cv value\n      checkReducePinF (sharedOpsC mode fe) fe (fe.overlay [ci]) cv.name value\n      pure (fe.push ci)\n    else\n      throw (.internal s!\"opaque {cv.name} reached the ordinary step\")\n  | .axiomDecl cv =>\n    -- `checkDecl`'s twin (task #293): `Quot.sound` is the pinned\n    -- quotient block's own record \u2014 compared with the pin, installing\n    -- nothing, declining on a mismatch.\n    if cv.name = quotSoundName then\n      (if ConstantInfo.canonEq (.axiomInfo cv) (quotBasis.getD 4 (.axiomInfo default)) then\n        pure fe\n      else\n        throw (.notImplemented \"quotient soundness axiom mismatch\"))\n    else do\n      checkConstantValC mode fe cv\n      if stdAxiomOkF fe cv then\n        pure (fe.push (.axiomInfo cv))\n      else if cv.name = trustCompilerName then\n        if trustCompilerOkF fe cv then\n          pure (fe.push (.axiomInfo cv))\n        else throw (.notImplemented\n          s!\"unsupported Lean.trustCompiler shape ({cv.name})\")\n      else if cv.name = ofReduceNatName \u2228 cv.name = ofReduceBoolName then\n        if ofReduceAxOkF fe cv then\n          pure (fe.push (.axiomInfo cv))\n        else throw (.notImplemented\n          s!\"unsupported compiler-trust axiom environment ({cv.name})\")\n      else if cv.name = propextName \u2228 cv.name = choiceName then\n        throw (.notImplemented s!\"standard axiom shape mismatch ({cv.name})\")\n      else if cv.name = sorryAxName then\n        pure fe\n      else\n        throw (.notImplemented (nonStdAxiomMsg cv.name))\n  | .basisDecl kind => checkBasisDeclC fe kind\n  | .indDecl block nP =>\n    -- **THE PINNED BASIS BLOCKS** (`checkDecl`'s twin, task #293): the\n    -- stream's own `Nat` block, recognised here and installed as the\n    -- pin; a block under a pinned name that does not match falls\n    -- through and the reserved-name check rejects it.\n    match basisPinHit block with\n    | some kind => checkBasisDeclC fe kind\n    | none =>\n    -- TASK #228: the stream's DECLARED parameter count, checked before\n    -- the dispatch (`checkDecl`'s twin).\n    if indParamsOk nP block then\n      -- ONE ROUTE (task #210), dispatched by the RECOGNISER alone (task\n      -- #219): a recognised block is the installer's, nested ones\n      -- included; any other declines (`checkShapelessS`).\n      match blockParts? nP block with\n      | some p => checkBlockKS mode fe block p\n      | none => checkShapelessS mode fe block\n    else throw (.invalid \"number of parameters mismatch\")\n  | .quotDecl k cv =>\n    -- `checkDecl`'s twin (task #293): the `type` record installs the\n    -- pinned block whole, the other members install nothing, and a\n    -- record that does not match its pin is a positive decline.\n    if quotPinHit k cv then\n      (match k with\n       | .type => checkBasisDeclC fe .quotK\n       | _ => pure fe)\n    else throw (.notImplemented (match k with\n      | .sound => \"quotient soundness axiom mismatch\"\n      | _ => \"quotient declaration mismatch\"))",
+      "checkDeclStepC": "def checkDeclStepC (pins : List NatOpPinSet) (fe : FEnv) (pd : Declaration) :\n    CheckCM FEnv := do\n  flushC\n  checkDeclC mode pins fe pd\n\nend ConLeche.Cached"
+    }
+  },
+  "rocq_sources": {
+    "rocq/CachedRelRun.v": "8118c087a97287854f3e343cabeeeb57471e243a5077cf363414a131249ab65c",
+    "rocq/SourceDeltaAlgebra.v": "b773e892262780a0f011a60f93d91b1ddc99964c4e01a71d58173b66a8d13c50",
+    "rocq/SourcePushedFrom.v": "4504c8b051654aaebc0eeabfa34597030318bbd2d3d89f1748e67801db69b01f",
+    "rocq/SourceDeltaEffects.v": "e90058016390d28a2cac6079203d4882abebdf62b3c0f7439af89cf2e98a8ae3",
+    "rocq/CachedTwinBasis.v": "53176050aa33619fdd588276c4ea94cc530fe56d21b1971a87df58d148030437",
+    "rocq/CachedTwinQuotient.v": "678feca1f55428bc3b2c11a6388c04d5e8c06ca2507eca28417d1cfa0bf88750",
+    "rocq/CachedViewDeclarations.v": "073b35cc17f0930eb8611ad7a1327068ed36d2f29449a89d98db74ee28766e54",
+    "rocq/SourceTwinOverlay.v": "ccf1f4391f9cafdc32ae7fcbf773c037517644235f3dcd35fa7015c60aba13dc",
+    "rocq/CachedViewAxiomPins.v": "8e5d6af6b5355689fd47f5f4dedd666a1c7699ca81fd285a3f84f75e602f0a02",
+    "rocq/CachedTwinAxiom.v": "640477c713397bc763c7e549c5b5ec58221a95b8b87842c7992a92bcb7469623",
+    "rocq/CachedViewNatPins.v": "05933ff8b33df8f751a0125d2c4ca255de442210f98cffaa40786120c79912c9",
+    "rocq/CachedViewWfPins.v": "2dee0a7d84591b68b0e4a53d2d013e1037ed8cff774d177a42d09dbe7d25c328",
+    "rocq/CachedViewNatEquations.v": "32acf28c90fb11cb6d6b9a8622de6a60226b8dbaff8df01c7d159d4ee0dda1db",
+    "rocq/CachedViewReduceCertificate.v": "8ab3637c309889a7a54a02659bae72660a924e0ca13771154222ad04782d62d4",
+    "rocq/CachedTwinReduce.v": "7622bd01c8be3502cfe6d2ae5691969d91053dd7cf3c35e9fa80e8a25663479c",
+    "rocq/CachedViewWfChecks.v": "b30add476044c6599926a13e2c09b907cfb9ebfdf8ed00cc6b076200fdc73da2",
+    "rocq/CachedTwinNatDefinition.v": "9e4707a62a9032f1555772fa4bee72218552dafbd92db46e3502b824d8a8c0f5",
+    "rocq/CachedViewBlockOps.v": "d1264edacd2ebc7f071a70bf42398b8dae19a1dd3447980e48ee871fba2baec8",
+    "rocq/CachedViewFormerChecks.v": "3ff09a42022f7a2937349563592d290381eefaa569ae6fad7df4714c24c2b9b9",
+    "rocq/SourceBlockDeltas.v": "2f4e788ce68771e122cf3485fe4923b43572562125717deae694f9c0745b7582"
+  },
+  "endpoints": [
+    "CachedRelRun.success",
+    "SourcePushedFrom.transitive",
+    "SourceDeltaEffects.worker",
+    "CachedTwinBasis.check",
+    "CachedTwinQuotient.check",
+    "CachedTwinAxiom.check",
+    "CachedTwinReduce.check",
+    "CachedTwinNatDefinition.check",
+    "CachedViewDeclarations.run",
+    "SourceTwinOverlay.read",
+    "CachedViewBlockOps.shared",
+    "CachedViewFormerChecks.agree",
+    "SourceBlockDeltas.constructor_pushed"
+  ],
+  "scope": "Exact worker/serial installation congruence now covers basis and quotient records, axiom pins including compiler-trust and Quot.sound, reduce-operation opaques, and native definitions including ordered structural and WF-certificate searches. Runs have identical errors or the same concrete ordered push delta and exact successor cache. The actual cached core supplies callback equality; bounded views have equal read-only overlays. Ordinary declaration checks, shared block-operation instances, former telescope normalization/agreement and exact former/constructor push deltas are also proved. General inductive installation congruence, the actual all-record parallel commit/worker loops, prediction/runtime task provenance and native hash/thunk/scheduler/compiler linkage remain open."
+}

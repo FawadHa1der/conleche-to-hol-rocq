@@ -2735,6 +2735,26 @@ coqc -R . ConLeche CachedViewStuck.v
 coqc -R . ConLeche CachedViewEquality.v
 coqc -R . ConLeche CachedViewKnot.v
 coqc -R . ConLeche SourceWorkerCore.v
+coqc -R . ConLeche CachedRelRun.v
+coqc -R . ConLeche SourceDeltaAlgebra.v
+coqc -R . ConLeche SourcePushedFrom.v
+coqc -R . ConLeche SourceDeltaEffects.v
+coqc -R . ConLeche CachedTwinBasis.v
+coqc -R . ConLeche CachedTwinQuotient.v
+coqc -R . ConLeche CachedViewDeclarations.v
+coqc -R . ConLeche SourceTwinOverlay.v
+coqc -R . ConLeche CachedViewAxiomPins.v
+coqc -R . ConLeche CachedTwinAxiom.v
+coqc -R . ConLeche CachedViewNatPins.v
+coqc -R . ConLeche CachedViewWfPins.v
+coqc -R . ConLeche CachedViewNatEquations.v
+coqc -R . ConLeche CachedViewReduceCertificate.v
+coqc -R . ConLeche CachedTwinReduce.v
+coqc -R . ConLeche CachedViewWfChecks.v
+coqc -R . ConLeche CachedTwinNatDefinition.v
+coqc -R . ConLeche CachedViewBlockOps.v
+coqc -R . ConLeche CachedViewFormerChecks.v
+coqc -R . ConLeche SourceBlockDeltas.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5416,6 +5436,26 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.CachedViewStuck \
   ConLeche.CachedViewEquality \
   ConLeche.CachedViewKnot \
-  ConLeche.SourceWorkerCore
+  ConLeche.SourceWorkerCore \
+  ConLeche.CachedRelRun \
+  ConLeche.SourceDeltaAlgebra \
+  ConLeche.SourcePushedFrom \
+  ConLeche.SourceDeltaEffects \
+  ConLeche.CachedTwinBasis \
+  ConLeche.CachedTwinQuotient \
+  ConLeche.CachedViewDeclarations \
+  ConLeche.SourceTwinOverlay \
+  ConLeche.CachedViewAxiomPins \
+  ConLeche.CachedTwinAxiom \
+  ConLeche.CachedViewNatPins \
+  ConLeche.CachedViewWfPins \
+  ConLeche.CachedViewNatEquations \
+  ConLeche.CachedViewReduceCertificate \
+  ConLeche.CachedTwinReduce \
+  ConLeche.CachedViewWfChecks \
+  ConLeche.CachedTwinNatDefinition \
+  ConLeche.CachedViewBlockOps \
+  ConLeche.CachedViewFormerChecks \
+  ConLeche.SourceBlockDeltas
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

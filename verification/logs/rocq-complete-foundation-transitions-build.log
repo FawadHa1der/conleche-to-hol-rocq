@@ -52151,3 +52151,223 @@ with
     |} n (SourceIndex.visibleBelow fe + length (ci :: L))".
 
 EXIT 1 seconds 0.25 peakKiB 293332
+BUILD SourceTwinOverlay
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 427368
+BUILD CachedViewAxiomPins
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 437092
+BUILD CachedTwinAxiom
+File "./CachedTwinAxiom.v", line 9, characters 81-85:
+Error: The reference lift was not found in the current environment.
+Did you mean list, liftN or left?
+
+EXIT 1 seconds 1.51 peakKiB 862224
+BUILD CachedTwinAxiom
+Closed under the global context
+EXIT 0 seconds 1.52 peakKiB 862408
+BUILD CachedViewNatPins
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 862408
+BUILD CachedViewWfPins
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 862408
+BUILD CachedViewNatEquations
+Closed under the global context
+EXIT 0 seconds 1.52 peakKiB 862408
+BUILD CachedViewReduceCertificate
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 862408
+BUILD CachedTwinReduce
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 862408
+BUILD CachedViewWfChecks
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 436624
+BUILD CachedTwinNatDefinition
+Closed under the global context
+EXIT 0 seconds 1.52 peakKiB 876608
+BUILD CachedViewBlockOps
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 439008
+BUILD CachedViewFormerChecks
+File "./CachedViewFormerChecks.v", line 28, characters 1-215:
+Error: Tactic failure: Incorrect number of goals (expected 20 tactics).
+
+EXIT 1 seconds 0.26 peakKiB 439008
+BUILD CachedViewFormerChecks
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.26 peakKiB 436716
+BUILD SourceBlockDeltas
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.26 peakKiB 437796
+BUILD CachedViewConstructorChecks
+File "./CachedViewConstructorChecks.v", line 35, characters 85-94:
+Error: The variable fvarTypeD was not found in the current environment.
+
+EXIT 1 seconds 0.26 peakKiB 388544
+BUILD SourceNestContextTwin
+File "./SourceNestContextTwin.v", line 25, characters 1-80:
+Error: Found no subterm matching "ctxNumParams a" in the current goal.
+
+EXIT 1 seconds 0.25 peakKiB 339588
+BUILD CachedViewConstructorChecks
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 437000
+BUILD SourceNestContextTwin
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 437000
+BUILD SourceNestContextReads
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 383512
+BUILD CachedViewNestContext
+File "./CachedViewNestContext.v", line 14, characters 96-114:
+Error:
+In environment
+p : B.BlockShape
+cvs : list ConstantVal
+f, g : Name -> option ConstantInfo
+Read : forall n : Name, f n = g n
+cv : ConstantVal
+s : CachedState.CState
+Unable to unify
+ "(exists e : BlockError,
+     (fun H : CachedState.CState => inl ?e@{s:=H}) s = inl e /\
+     (fun H : CachedState.CState => inl ?e@{s:=H}) s = inl e) \/
+  (exists (u : ?A) (v : ?A@{s:=u}) (out : CachedState.CState),
+     (fun H : CachedState.CState => inl ?e@{s:=H}) s = ret (u, out) /\
+     (fun H : CachedState.CState => inl ?e@{s:=H}) s = ret (v, out) /\
+     ?R@{s:=out} u v)"
+with
+ "(exists e : BlockError,
+     CachedDeclarationChecks.CachedDeclarationChecks.lift
+       (cv0 <- ret cv;;
+        pq <-
+        unwrap Internal FormerTelescope
+          (openPisAtFvars (B.bs_nP p) (cv_type cv0) 0);;
+        holes <-
+        unwrap Internal MissingHole
+          (nestHoles
+             {|
+               ctxNames := B.memberNames p;
+               ctxLps := B.blockLps p;
+               ctxNumParams := B.bs_nP p;
+               ctxNumIndices := B.nIdxs p;
+               ctxParams := fst pq;
+               ctxSort := B.bs_resSort p;
+               ctxFind := f
+             |});;
+        ret
+          ({|
+             ctxNames := B.memberNames p;
+             ctxLps := B.blockLps p;
+             ctxNumParams := B.bs_nP p;
+             ctxNumIndices := B.nIdxs p;
+             ctxParams := fst pq;
+             ctxSort := B.bs_resSort p;
+             ctxFind := f
+           |}, holes))
+       s =
+     inl e /\
+     CachedDeclarationChecks.CachedDeclarationChecks.lift
+       (cv0 <- ret cv;;
+        pq <-
+        unwrap Internal FormerTelescope
+          (openPisAtFvars (B.bs_nP p) (cv_type cv0) 0);;
+        holes <-
+        unwrap Internal MissingHole
+          (nestHoles
+             {|
+               ctxNames := B.memberNames p;
+               ctxLps := B.blockLps p;
+               ctxNumParams := B.bs_nP p;
+               ctxNumIndices := B.nIdxs p;
+               ctxParams := fst pq;
+               ctxSort := B.bs_resSort p;
+               ctxFind := g
+             |});;
+        ret
+          ({|
+             ctxNames := B.memberNames p;
+             ctxLps := B.blockLps p;
+             ctxNumParams := B.bs_nP p;
+             ctxNumIndices := B.nIdxs p;
+             ctxParams := fst pq;
+             ctxSort := B.bs_resSort p;
+             ctxFind := g
+           |}, holes))
+       s =
+     inl e) \/
+  (exists (u v : NestCtx * list Expr) (out : CachedState.CState),
+     CachedDeclarationChecks.CachedDeclarationChecks.lift
+       (cv0 <- ret cv;;
+        pq <-
+        unwrap Internal FormerTelescope
+          (openPisAtFvars (B.bs_nP p) (cv_type cv0) 0);;
+        holes <-
+        unwrap Internal MissingHole
+          (nestHoles
+             {|
+               ctxNames := B.memberNames p;
+               ctxLps := B.blockLps p;
+               ctxNumParams := B.bs_nP p;
+               ctxNumIndices := B.nIdxs p;
+               ctxParams := fst pq;
+               ctxSort := B.bs_resSort p;
+               ctxFind := f
+             |});;
+        ret
+          ({|
+             ctxNames := B.memberNames p;
+             ctxLps := B.blockLps p;
+             ctxNumParams := B.bs_nP p;
+             ctxNumIndices := B.nIdxs p;
+             ctxParams := fst pq;
+             ctxSort := B.bs_resSort p;
+             ctxFind := f
+           |}, holes))
+       s =
+     ret (u, out) /\
+     CachedDeclarationChecks.CachedDeclarationChecks.lift
+       (cv0 <- ret cv;;
+        pq <-
+        unwrap Internal FormerTelescope
+          (openPisAtFvars (B.bs_nP p) (cv_type cv0) 0);;
+        holes <-
+        unwrap Internal MissingHole
+          (nestHoles
+             {|
+               ctxNames := B.memberNames p;
+               ctxLps := B.blockLps p;
+               ctxNumParams := B.bs_nP p;
+               ctxNumIndices := B.nIdxs p;
+               ctxParams := fst pq;
+               ctxSort := B.bs_resSort p;
+               ctxFind := g
+             |});;
+        ret
+          ({|
+             ctxNames := B.memberNames p;
+             ctxLps := B.blockLps p;
+             ctxNumParams := B.bs_nP p;
+             ctxNumIndices := B.nIdxs p;
+             ctxParams := fst pq;
+             ctxSort := B.bs_resSort p;
+             ctxFind := g
+           |}, holes))
+       s =
+     ret (v, out) /\ Related u v)".
+
+EXIT 1 seconds 0.26 peakKiB 385444
