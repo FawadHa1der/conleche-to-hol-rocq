@@ -52371,3 +52371,255 @@ with
      ret (v, out) /\ Related u v)".
 
 EXIT 1 seconds 0.26 peakKiB 385444
+BUILD CachedViewNestContext
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 394308
+BUILD CachedViewNestFields
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.26 peakKiB 441752
+BUILD CachedViewNestContainer
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 441752
+BUILD CachedViewNestPos
+File "./CachedViewNestPos.v", line 25, characters 29-38:
+Error:
+In environment
+p, q : CachedBlockOps.CachedBlockOps.Ops
+a, b : SourceIndex.Indexed
+ctxA, ctxB : NestCtx
+Ops : CachedViewBlockOps.Equal p q
+Ctx : SourceNestContextTwin.Equal ctxA ctxB
+fuel : nat
+IH :
+  CachedViewNestFields.Walks (nestPos p a ctxA fuel) (nestPos q b ctxB fuel)
+prog : list NestHole
+dep, kb : nat
+e : Expr
+st : NestState
+n : nat
+w : Expr
+Unable to unify
+ "CachedBlockOps.CachedBlockOps.unwrap BlockInstall.BlockInstallation.Invalid
+    BlockInstall.BlockInstallation.NonValidOccurrence
+    (nestHoleAt ctxB prog n)"
+with
+ "CachedBlockOps.CachedBlockOps.unwrap BlockInstall.BlockInstallation.Invalid
+    BlockInstall.BlockInstallation.NonValidOccurrence
+    (nestHoleAt ctxA prog n)".
+
+EXIT 1 seconds 0.25 peakKiB 439100
+BUILD CachedViewAbsSorts
+Closed under the global context
+EXIT 0 seconds 0.26 peakKiB 389464
+BUILD CachedViewNestPos
+File "./CachedViewNestPos.v", line 26, characters 8-41:
+Error:
+In environment
+p, q : CachedBlockOps.CachedBlockOps.Ops
+a, b : SourceIndex.Indexed
+ctxA, ctxB : NestCtx
+Ops : CachedViewBlockOps.Equal p q
+Ctx : SourceNestContextTwin.Equal ctxA ctxB
+fuel : nat
+IH :
+  CachedViewNestFields.Walks (nestPos p a ctxA fuel) (nestPos q b ctxB fuel)
+prog : list NestHole
+dep, kb : nat
+e : Expr
+st : NestState
+n : nat
+w : Expr
+a0 : NestHole
+s : CachedState.CachedState.CState
+Unable to unify
+ "nestCont ?ctxA ?p ?a ?x ?prog ?kb ?n ?us ?args ?st s =
+  nestCont ?ctxB ?q ?b ?y ?prog ?kb ?n ?us ?args ?st s"
+with
+ "CachedBlockOps.CachedBlockOps.guard
+    (List.forallb
+       (fun x : Expr =>
+        negb
+          (nestOcc (ctxNames ctxB) (ctxNumParams ctxB)
+             (hiAt ctxB (length prog)) x))
+       nil &&
+     PeanoNat.Nat.eqb (length nil + length (keyArgs (holeKey a0)))
+       (nestArity ctxA (keyName (holeKey a0))))
+    BlockInstall.BlockInstallation.Invalid
+    BlockInstall.BlockInstallation.NonValidOccurrence s =
+  CachedBlockOps.CachedBlockOps.guard
+    (List.forallb
+       (fun x : Expr =>
+        negb
+          (nestOcc (ctxNames ctxB) (ctxNumParams ctxB)
+             (hiAt ctxB (length prog)) x))
+       nil &&
+     PeanoNat.Nat.eqb (length nil + length (keyArgs (holeKey a0)))
+       (nestArity ctxB (keyName (holeKey a0))))
+    BlockInstall.BlockInstallation.Invalid
+    BlockInstall.BlockInstallation.NonValidOccurrence s".
+
+EXIT 1 seconds 0.51 peakKiB 440568
+BUILD CachedViewNestPos
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 440576
+BUILD CachedRelEquality
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 353072
+BUILD CachedViewNestRoot
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 440220
+BUILD CachedViewBlockPositivity
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 442256
+BUILD CachedViewClassComparison
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 438440
+BUILD CachedViewClassFields
+File "./CachedViewClassFields.v", line 16, characters 15-25:
+Error: The variable exprListEq was not found in the current environment.
+
+EXIT 1 seconds 0.26 peakKiB 438440
+BUILD CachedViewClassFields
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 439368
+BUILD CachedViewClassReads
+File "./CachedViewClassReads.v", line 21, characters 9-35:
+Error: The reference CachedViewClassReads.ctors was not found in the current
+environment.
+
+EXIT 1 seconds 0.26 peakKiB 438216
+BUILD CachedViewRecursorTypes
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 438532
+BUILD CachedViewGeneratedRules
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 438532
+BUILD CachedViewClassReads
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 440056
+BUILD CachedViewGeneratedRecursors
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 455312
+BUILD SourceStoredRulesTwin
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 455312
+BUILD CachedTwinBlockInds
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 396848
+BUILD CachedTwinBlockTables
+File "./CachedTwinBlockTables.v", line 16, characters 30-149:
+Error: Unknown interpretation for notation "_ && _".
+This notation is available in bool_scope.
+
+EXIT 1 seconds 0.25 peakKiB 396848
+BUILD CachedTwinBlockPass
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 460496
+BUILD CachedTwinBlockTables
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 455104
+BUILD CachedTwinBlockTail
+File "./CachedTwinBlockTail.v", line 35, characters 10-11:
+Error: u is already used.
+
+EXIT 1 seconds 0.25 peakKiB 442096
+BUILD CachedTwinBlockTail
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 460136
+BUILD CachedTwinBlock
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 460136
+BUILD CachedTwinImmediate
+File "./CachedTwinImmediate.v", line 32, characters 9-38:
+Error:
+In environment
+mode : CheckMode
+fuel : nat
+pins : list NatWfChecks.NatWfChecks.PinSet
+a, b : SourceIndex.Indexed
+val : ConstantVal
+Twin : SourceIndexTwin.Twin a b
+Read : forall n : Name, SourceIndex.find a n = SourceIndex.find b n
+Calls :
+  CachedPointwise.Calls (CachedExecutable.CachedExecutable.knot mode a fuel)
+    (CachedExecutable.CachedExecutable.knot mode b fuel)
+s : CachedState.CachedState.CState
+Unable to unify
+ "(exists e : BlockInstall.BlockInstallation.BlockError,
+     CachedNatDefinitionStage.CachedNatDefinitionStage.check 
+       ?p@{s:=e} ?pins@{s:=e} ?a@{s:=e} ?cv@{s:=e} 
+       ?value@{s:=e} ?hint@{s:=e} s =
+     inl e /\
+     CachedNatDefinitionStage.CachedNatDefinitionStage.check 
+       ?q@{s:=e} ?pins@{s:=e} ?b@{s:=e} ?cv@{s:=e} 
+       ?value@{s:=e} ?hint@{s:=e} s =
+     inl e) \/
+  (exists (u v : SourceIndex.Indexed) (out : CachedState.CachedState.CState),
+     CachedNatDefinitionStage.CachedNatDefinitionStage.check 
+       ?p@{s:=out} ?pins@{s:=out} ?a@{s:=out} ?cv@{s:=out} 
+       ?value@{s:=out} ?hint@{s:=out} s =
+     BlockInstall.BlockInstallation.ret (u, out) /\
+     CachedNatDefinitionStage.CachedNatDefinitionStage.check 
+       ?q@{s:=out} ?pins@{s:=out} ?b@{s:=out} ?cv@{s:=out} 
+       ?value@{s:=out} ?hint@{s:=out} s =
+     BlockInstall.BlockInstallation.ret (v, out) /\
+     SourcePushedFrom.Pushed ?a@{s:=out} ?b@{s:=out} u v)"
+with
+ "(exists e : BlockInstall.BlockInstallation.BlockError,
+     CachedAxiomStage.CachedAxiomStage.check
+       (CachedExecutable.CachedExecutable.knot mode a fuel) a val s =
+     inl e /\
+     CachedAxiomStage.CachedAxiomStage.check
+       (CachedExecutable.CachedExecutable.knot mode b fuel) b val s =
+     inl e) \/
+  (exists (u v : SourceIndex.Indexed) (out : CachedState.CachedState.CState),
+     CachedAxiomStage.CachedAxiomStage.check
+       (CachedExecutable.CachedExecutable.knot mode a fuel) a val s =
+     BlockInstall.BlockInstallation.ret (u, out) /\
+     CachedAxiomStage.CachedAxiomStage.check
+       (CachedExecutable.CachedExecutable.knot mode b fuel) b val s =
+     BlockInstall.BlockInstallation.ret (v, out) /\
+     SourcePushedFrom.Pushed a b u v)".
+
+EXIT 1 seconds 1.52 peakKiB 863800
+BUILD CachedTwinImmediate
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 1.78 peakKiB 925172
+BUILD SourceRecordInstall
+Closed under the global context
+EXIT 0 seconds 1.52 peakKiB 864308
+BUILD SourceRecordCommit
+File "./SourceRecordCommit.v", line 25, characters 9-40:
+Error: Unable to find an instance for the variables hash, B, slots.
+
+EXIT 1 seconds 1.52 peakKiB 865180
+BUILD SourceRecordCommit
+File "./SourceRecordCommit.v", line 32, characters 43-52:
+Error: Found no subterm matching
+"CachedImmediate.CachedImmediate.step mode fuel pins
+   (CachedBlockTail.CachedBlockTail.checkBlock mode fuel) fe d empty"
+in the current goal.
+
+EXIT 1 seconds 1.51 peakKiB 866284
+BUILD SourceRecordCommit
+File "./SourceRecordCommit.v", line 35, characters 5-179:
+Error: Found no subterm matching
+"rev
+   (env_consts
+      (SourceIndex.environment
+         (SourceIndexDelta.pushDelta L Q
+            (SourceWorkerView.make hash B slots (SourceIndex.visibleBelow fe)))))"
+in the current goal.
+
+EXIT 1 seconds 1.52 peakKiB 864732
+BUILD SourceRecordCommit
+Closed under the global context
+EXIT 0 seconds 1.76 peakKiB 923784

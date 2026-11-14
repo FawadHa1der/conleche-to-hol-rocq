@@ -2755,6 +2755,30 @@ coqc -R . ConLeche CachedTwinNatDefinition.v
 coqc -R . ConLeche CachedViewBlockOps.v
 coqc -R . ConLeche CachedViewFormerChecks.v
 coqc -R . ConLeche SourceBlockDeltas.v
+coqc -R . ConLeche CachedViewConstructorChecks.v
+coqc -R . ConLeche SourceNestContextTwin.v
+coqc -R . ConLeche SourceNestContextReads.v
+coqc -R . ConLeche CachedViewNestContext.v
+coqc -R . ConLeche CachedViewNestFields.v
+coqc -R . ConLeche CachedViewNestContainer.v
+coqc -R . ConLeche CachedViewNestPos.v
+coqc -R . ConLeche CachedViewAbsSorts.v
+coqc -R . ConLeche CachedRelEquality.v
+coqc -R . ConLeche CachedViewNestRoot.v
+coqc -R . ConLeche CachedViewBlockPositivity.v
+coqc -R . ConLeche CachedViewClassComparison.v
+coqc -R . ConLeche CachedViewClassFields.v
+coqc -R . ConLeche CachedViewClassReads.v
+coqc -R . ConLeche CachedViewRecursorTypes.v
+coqc -R . ConLeche CachedViewGeneratedRules.v
+coqc -R . ConLeche CachedViewGeneratedRecursors.v
+coqc -R . ConLeche SourceStoredRulesTwin.v
+coqc -R . ConLeche CachedTwinBlockInds.v
+coqc -R . ConLeche CachedTwinBlockTables.v
+coqc -R . ConLeche CachedTwinBlockPass.v
+coqc -R . ConLeche CachedTwinBlockTail.v
+coqc -R . ConLeche CachedTwinBlock.v
+coqc -R . ConLeche CachedTwinImmediate.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5456,6 +5480,30 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.CachedTwinNatDefinition \
   ConLeche.CachedViewBlockOps \
   ConLeche.CachedViewFormerChecks \
-  ConLeche.SourceBlockDeltas
+  ConLeche.SourceBlockDeltas \
+  ConLeche.CachedViewConstructorChecks \
+  ConLeche.SourceNestContextTwin \
+  ConLeche.SourceNestContextReads \
+  ConLeche.CachedViewNestContext \
+  ConLeche.CachedViewNestFields \
+  ConLeche.CachedViewNestContainer \
+  ConLeche.CachedViewNestPos \
+  ConLeche.CachedViewAbsSorts \
+  ConLeche.CachedRelEquality \
+  ConLeche.CachedViewNestRoot \
+  ConLeche.CachedViewBlockPositivity \
+  ConLeche.CachedViewClassComparison \
+  ConLeche.CachedViewClassFields \
+  ConLeche.CachedViewClassReads \
+  ConLeche.CachedViewRecursorTypes \
+  ConLeche.CachedViewGeneratedRules \
+  ConLeche.CachedViewGeneratedRecursors \
+  ConLeche.SourceStoredRulesTwin \
+  ConLeche.CachedTwinBlockInds \
+  ConLeche.CachedTwinBlockTables \
+  ConLeche.CachedTwinBlockPass \
+  ConLeche.CachedTwinBlockTail \
+  ConLeche.CachedTwinBlock \
+  ConLeche.CachedTwinImmediate
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
