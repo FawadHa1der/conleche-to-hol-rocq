@@ -2700,6 +2700,27 @@ coqc -R . ConLeche SourceIndexTwin.v
 coqc -R . ConLeche CachedViewGuards.v
 coqc -R . ConLeche SourceValueInstall.v
 coqc -R . ConLeche SourceBuiltCommit.v
+coqc -R . ConLeche CachedPointwise.v
+coqc -R . ConLeche CachedViewReads.v
+coqc -R . ConLeche CachedViewProjection.v
+coqc -R . ConLeche CachedViewNative.v
+coqc -R . ConLeche CachedViewNormal.v
+coqc -R . ConLeche CachedViewSpine.v
+coqc -R . ConLeche CachedViewBinders.v
+coqc -R . ConLeche CachedViewInference.v
+coqc -R . ConLeche CachedViewLiteralReduction.v
+coqc -R . ConLeche CachedViewProjectionReduction.v
+coqc -R . ConLeche CachedViewIotaLists.v
+coqc -R . ConLeche CachedViewIotaCertificates.v
+coqc -R . ConLeche CachedViewFire.v
+coqc -R . ConLeche CachedViewIotaPrepared.v
+coqc -R . ConLeche CachedViewFabrication.v
+coqc -R . ConLeche CachedViewMajorGuards.v
+coqc -R . ConLeche CachedViewMajorBranches.v
+coqc -R . ConLeche CachedViewMajorPreparation.v
+coqc -R . ConLeche CachedViewIota.v
+coqc -R . ConLeche CachedViewSpinal.v
+coqc -R . ConLeche CachedViewCore.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5346,6 +5367,27 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceIndexTwin \
   ConLeche.CachedViewGuards \
   ConLeche.SourceValueInstall \
-  ConLeche.SourceBuiltCommit
+  ConLeche.SourceBuiltCommit \
+  ConLeche.CachedPointwise \
+  ConLeche.CachedViewReads \
+  ConLeche.CachedViewProjection \
+  ConLeche.CachedViewNative \
+  ConLeche.CachedViewNormal \
+  ConLeche.CachedViewSpine \
+  ConLeche.CachedViewBinders \
+  ConLeche.CachedViewInference \
+  ConLeche.CachedViewLiteralReduction \
+  ConLeche.CachedViewProjectionReduction \
+  ConLeche.CachedViewIotaLists \
+  ConLeche.CachedViewIotaCertificates \
+  ConLeche.CachedViewFire \
+  ConLeche.CachedViewIotaPrepared \
+  ConLeche.CachedViewFabrication \
+  ConLeche.CachedViewMajorGuards \
+  ConLeche.CachedViewMajorBranches \
+  ConLeche.CachedViewMajorPreparation \
+  ConLeche.CachedViewIota \
+  ConLeche.CachedViewSpinal \
+  ConLeche.CachedViewCore
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
