@@ -2308,6 +2308,16 @@ coqc -R . ConLeche ExportFidelityTests.v
 coqc -R . ConLeche SourceGuardedPrelude.v
 coqc -R . ConLeche SourceGuardedFrontend.v
 coqc -R . ConLeche SourceCompleteGuarded.v
+coqc -R . ConLeche ScanCursorStringEnd.v
+coqc -R . ConLeche ScanCursorEscape.v
+coqc -R . ConLeche ScanEscapeStep.v
+coqc -R . ConLeche ScanEscapeStepFacts.v
+coqc -R . ConLeche ScanFastKey.v
+coqc -R . ConLeche ScanFastKeyProof.v
+coqc -R . ConLeche ScanFastKeyCorrespondence.v
+coqc -R . ConLeche ScanFastKeyWord.v
+coqc -R . ConLeche ScanFastKeyWordProof.v
+coqc -R . ConLeche ScanFastKeyResult.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -4562,6 +4572,16 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.ExportFidelityTests \
   ConLeche.SourceGuardedPrelude \
   ConLeche.SourceGuardedFrontend \
-  ConLeche.SourceCompleteGuarded
+  ConLeche.SourceCompleteGuarded \
+  ConLeche.ScanCursorStringEnd \
+  ConLeche.ScanCursorEscape \
+  ConLeche.ScanEscapeStep \
+  ConLeche.ScanEscapeStepFacts \
+  ConLeche.ScanFastKey \
+  ConLeche.ScanFastKeyProof \
+  ConLeche.ScanFastKeyCorrespondence \
+  ConLeche.ScanFastKeyWord \
+  ConLeche.ScanFastKeyWordProof \
+  ConLeche.ScanFastKeyResult
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
