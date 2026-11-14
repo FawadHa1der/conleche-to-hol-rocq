@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-14T03:26:05.229855+00:00",
+  "recorded_utc": "2026-11-14T03:38:11.323833+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -3627,6 +3627,20 @@
       "exit_code": 0,
       "log": "logs/byte-diagnostics-source-boundary.json",
       "scope": "All actual Fast-parser failures have exact source diagnostic class/line and complete UTF8 message/output bytes. Dynamic name and quoted-string validity follows from actual guarded execution on byte-bounded input, including every inductive metadata error. Byte-backed interpolation uses the pinned pure String operations and agrees with the complete source templates. Native extern/compiler, allocation and OS output execution remain separate."
+    },
+    "x64_front_string_token": {
+      "command": "Independent generic1944 full recursive audit and combined2500 target audit with exact audited dependency reuse",
+      "exit_code": 0,
+      "log": "logs/x64-1944-front-string-token-kernel.log",
+      "manifest": "x64/front-string-token-checkpoint.json",
+      "scope": "Full recursive generic audit. Concrete pool append preserves all constructor records, full name/level hash-cons stores and frontend ID storage under explicitly bounded live string-record pool intervals. The live interval invariant is proved for empty initialized storage, retained by exact checked pool allocation without wrap, unrelated constructor frames, and complete actual intern_nstr hit/miss, persistent/scratch and table-growth branches when the newly supplied interval lies below the frontier. The separate target audit joins actual source string-token validation and physical POOL output and decoded ID table preservation. Complete apply_str sequencing, remaining parser primitives, earlier initialization composition and whole checker acceptance remain open."
+    },
+    "x64_literal_front_string_token": {
+      "command": "Independent generic1944 full recursive audit and combined2500 target audit with exact audited dependency reuse",
+      "exit_code": 0,
+      "log": "logs/checker-front-string-token-target-kernel.log",
+      "manifest": "x64/checker-front-string-token-checkpoint.json",
+      "scope": "Target-only audit with exact audited dependency reuse. Actual pinned scan_string followed by str_put_esc produces exactly the accepted Scan.naiveStr output in the physical POOL, with exact cursor suffix, UTF8 validity, output count, PoolOK and preservation of every prior pool byte below the old frontier. Actual string allocation also preserves full NameLevelState and both decoded source ID tables under NamePoolBounded, proved separately for initialized storage and maintained by allocation and actual string interning. Complete apply_str and parser/record sequencing, remaining primitives, earlier initialization composition and whole checker acceptance remain open."
     }
   },
   "latest_source_sha256": {
@@ -3949,7 +3963,7 @@
     "rocq/AguaLFrameLocals.v": "a0881f34f29803f992322d70caa45104ea2f91e4497688ea548cae1fe201999e",
     "rocq/AguaLStackCheckOwnership.v": "89d1610d882947d214c2e6fc02471fe9c7bff7878a6ba25da463466d4323ba8c",
     "rocq/AguaLTests.v": "4bfd0efdeed6459705c34aaa2e0d84315b35ec14788ed4132913927538a37489",
-    "verification/x64/verify_components.sh": "41b8fb09d71fafc9ea0b5369f07767c660972bc8887fa8cd8bd351fc8efdeb3a",
+    "verification/x64/verify_components.sh": "8d59d00cd29963284214060059eacd01684e4df095eee6cc0ccd6dbaed6690ff",
     "rocq/X64CallHoare.v": "abcb8df9371ab1737666fe6a5fb25e745117fd89fd71c1fd3401cb47379ed70e",
     "rocq/X64WhileHoare.v": "52a8f4369d8f8edbed822257c1d9dcf8f92626dec9793cb4a39d5f0d8e13bc2b",
     "rocq/AguaLWhileCommand.v": "b140c60397634ec4b26c32e16ca6fb303cb435ec9f4a41082ec74b0f62a46b39",
@@ -9160,7 +9174,31 @@
     "verification/check_byte_diagnostics_boundary.py": "e960fbf4d310576b637d81f4ab6f6b62027e90486a75e2bbf927c92c179fe513",
     "verification/logs/byte-diagnostics-source-boundary.json": "d5dd1d75255a08c31415291e626c0ce104754336f3ee1fd73129ae0a4daa77e5",
     "verification/check_fast_outcome_source.py": "2e14e8a8e4d80ee9d1ac26c6615e3684fae3dae2498cd448b7f14689d70e4b69",
-    "verification/logs/rocq-fast-outcome-source-correspondence.json": "583852e2b235b19f903de1de91e5fc9d635fb996a616f75d5f1c3358f08b0ba6"
+    "verification/logs/rocq-fast-outcome-source-correspondence.json": "583852e2b235b19f903de1de91e5fc9d635fb996a616f75d5f1c3358f08b0ba6",
+    "rocq/AguaLFrontStringArenaFrame.v": "eb22271fa5e376235dce006eb47997b53e113275c96cacafa03893bcbd1b3d3e",
+    "rocq/AguaLFrontStringStoreFrame.v": "10ee041767f5c94f5fed725b6cef0bfcdd8d8de6222a3a9f563c70ca8043b842",
+    "rocq/AguaLArenaNamePoolBounded.v": "42706ab06e43a9fc3a911fb91bb20963780f48220088f821ae14526a6edf0e29",
+    "rocq/AguaLFrontStringNameFrame.v": "7087bb307bd2dc6343f135396635e5f4fcd871e7e568a5a29a5b13460098ff2b",
+    "rocq/AguaLFrontStringLevelFrame.v": "38996b992408979796a57305a621094b070fa16b1122bc6738a10cccca87df7c",
+    "rocq/AguaLFrontStrPutAllocation.v": "91f09a09215ffac45451c1a3f7f53b43855bf63cf40fdce3714e30a744e83edb",
+    "rocq/AguaLFrontStringStateFrame.v": "d1ccfc400648f71c5490619444e85e5d003770c3c96140e5fd12f7702d8b2171",
+    "rocq/AguaLFrontStringIdFrame.v": "764d865729de7e9d7f33182486d3a282332c77810b18e976d937a5babb4472c7",
+    "rocq/AguaLArenaStringAppendPool.v": "0fd54105ff1306ba05569e4086864bbde853095ae1b7654c4d5962dc0106de41",
+    "rocq/AguaLArenaStringPoolMetadata.v": "b10b6f974f2b27486e38a2bc2c682caee9169f99d07b8406a084b2166a76a2c8",
+    "rocq/AguaLArenaStringCallPool.v": "d682c642b9877e858f0485f5b7244e29ae453749c4530d24d1c12f766de175f5",
+    "rocq/AguaLArenaStringPushCallPool.v": "b2421a5db1e32747de2ff39d42b307e144b2610fd0b37331f4498158ea25751d",
+    "rocq/AguaLArenaStringScratchPool.v": "b3d6618e0892e3702212cdf1149038412a791c804a44184960b276b3dc7480eb",
+    "rocq/AguaLArenaStringInternPool.v": "cfecead07a8a26fcefb1dbe98178ca1429f32687a2bf48a5f796c5a2cf3454fd",
+    "rocq/AguaLArenaStringCompletePool.v": "1204709dec3723e120e4262d11ef7b2e737eb8865061f044167fd242a7c39dbb",
+    "rocq/AguaLArenaStringInvokePool.v": "faca8786ce832e1e6065348896a0213f85651e99bed6b0b98061a70e71bbb20e",
+    "verification/x64/front-string-token-checkpoint.json": "f7729909b143fe273c5b931faf9c4db96ce0f76d3dc82950517923e69bf59314",
+    "verification/x64/checker-front-scan-string-checkpoint.json": "1768d280333858d46a6168e5fde6f74518124f9e8ebb530a53f381157219553e",
+    "verification/x64/verify_checker_front_string_token.py": "cd6c5ec04b2517ef63309dea15670d2348e60b5204596b0c44e5f732f824ae35",
+    "verification/x64/front_string_token_checker.py": "b1b7d9eddc50b6c9963db58790f93de26b3b0344e67e74be814dee9f80fa2d63",
+    "rocq/AguaLFrontSourceStringBody.v": "7699364b54c08d48df4aa68903d89b33b24da0554c063ee10a6f85555978e1d2",
+    "rocq/AguaLFrontSourceStringInterval.v": "b1fc821f1fbe8d86bc70f26ccbc5ffe8773816dd295d9aa14ed74c688688add0",
+    "rocq/AguaLFrontSourceStringTokenPut.v": "f5d7b09b26f55de4c1a2409543790643e8a49cf0e25ed18db39eb4b6bc4d6863",
+    "rocq/AguaLFrontSourceStringTables.v": "7e5a5fd6b003f83a1790e0c6a33f4a9e7cd814903d7db85bfd8df453de0786be"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -12522,8 +12560,8 @@
     "rocq_main": "logs/rocq-complete-parser-errors-and-byte-output-checkpoint.json",
     "hol_generated_semantics": "logs/hol-ordinary-branch-and-reading-frames-checkpoint.json",
     "hol_corrected_prelude": "logs/hol-corrected-foundation-prelude-checkpoint.json",
-    "x64_generic": "x64/front-scan-string-checkpoint.json",
-    "x64_literal_checker": "x64/checker-front-scan-string-checkpoint.json",
+    "x64_generic": "x64/front-string-token-checkpoint.json",
+    "x64_literal_checker": "x64/checker-front-string-token-checkpoint.json",
     "remaining": "STATUS.md#remaining-completion-boundaries"
   }
 }
