@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-14T00:50:15.209048+00:00",
+  "recorded_utc": "2026-11-14T00:58:26.467768+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -3355,6 +3355,20 @@
       "log": "logs/rocq-utf8-library-and-expression-objects-kernel.log",
       "manifest": "logs/rocq-utf8-library-and-expression-objects-checkpoint.json",
       "scope": "The pinned pure Lean UTF8 library byte masks, UInt32 scalar assembly, overlong/surrogate/range checks, indexed character decoder, scalar and leading-byte cursor sizes, and complete decoder/validator loops refine Scan.decodeUTF8 and Scan.validUTF8 for every byte-bounded list, including failures. Both pinned toolchain source definitions are checked by a separate reproducible identity/comparison script; their continuation-helper complement is proved. UTF8 encoding/Char conversion and native extern runtime linkage remain separate obligations. Direct application, projection, recursor-rule/list, constant, lambda, forall, let and string-name object scanners now refine both natural/list and modular-USize located results, discharging all concrete reader premises and UInt32 mask bounds. Source optional/dropped-field validation, duplicate precedence and Unicode error behavior have concrete regressions. Inductive/declaration objects, record dispatch, exact error rendering, threaded/CLI behavior, recursive HOL installation and whole x64 acceptance remain open. Existing guarded checker endpoints retain explicit primitive C/M/H, verified mode and OccChoice/TupleExt/TreeMeta; no metatheory consistency claim is made."
+    },
+    "x64_front_string_bounds": {
+      "command": "Independent generic1862 full recursive audit and combined2355 target audit with exact audited dependency reuse",
+      "exit_code": 0,
+      "log": "logs/x64-1862-front-string-bounds-kernel.log",
+      "manifest": "x64/front-string-bounds-checkpoint.json",
+      "scope": "Full recursive generic audit. Exact backslash scan table and maximal bounded plain-prefix behavior are proved. Escape UTF8 output length is bounded by actual consumed bytes, the real forward check excludes cursor wrapping, output-count growth is bounded by input progress, and the concrete 40-bit pool-index bound supplies emitter cursor fit. Actual str_put_esc leading guards establish the input interval. Source whole-loop/count and pool-byte specializations are separately audited; full emitted-string equality, global arena preservation, preceding initialization and whole checker acceptance remain open."
+    },
+    "x64_literal_front_string_bounds": {
+      "command": "Independent generic1862 full recursive audit and combined2355 target audit with exact audited dependency reuse",
+      "exit_code": 0,
+      "log": "logs/checker-front-string-bounds-target-kernel.log",
+      "manifest": "x64/checker-front-string-bounds-checkpoint.json",
+      "scope": "Target-only audit with exact audited dependency reuse. Complete actual checker str_put_esc output count is at most ending minus start, with input bounds derived from actual guards. Successful escape cursors remain inside the physical input; checked iterations preserve count-at-most-consumed. The explicit 40-bit pool-index plus total-input-span bound supplies every reached UTF8 cursor condition, and actual tagged poolRead exposes the exact Scan.utf8Of output bytes. Maximal plain-prefix copying factors the source unescape computation. Whole emitted-string equality, discharge of initial pool/input capacity, global arena preservation, preceding initialization and whole checker acceptance remain separate obligations."
     }
   },
   "latest_source_sha256": {
@@ -3677,7 +3691,7 @@
     "rocq/AguaLFrameLocals.v": "a0881f34f29803f992322d70caa45104ea2f91e4497688ea548cae1fe201999e",
     "rocq/AguaLStackCheckOwnership.v": "89d1610d882947d214c2e6fc02471fe9c7bff7878a6ba25da463466d4323ba8c",
     "rocq/AguaLTests.v": "4bfd0efdeed6459705c34aaa2e0d84315b35ec14788ed4132913927538a37489",
-    "verification/x64/verify_components.sh": "6f20ee367e2567253b8056b0d3dc992478276d2ddb3cd862f610d57f6e8903ae",
+    "verification/x64/verify_components.sh": "a22ad8c133e86767f095d314a7261e3be40a738c5b19703aa8ed1c5c3a6a5936",
     "rocq/X64CallHoare.v": "abcb8df9371ab1737666fe6a5fb25e745117fd89fd71c1fd3401cb47379ed70e",
     "rocq/X64WhileHoare.v": "52a8f4369d8f8edbed822257c1d9dcf8f92626dec9793cb4a39d5f0d8e13bc2b",
     "rocq/AguaLWhileCommand.v": "b140c60397634ec4b26c32e16ca6fb303cb435ec9f4a41082ec74b0f62a46b39",
@@ -8526,7 +8540,24 @@
     "rocq/ScanCursorLetExprWord.v": "34177f3d4b37603e7e7cac76906352fba14d7eaab626e80503a78bb70f0cf234",
     "rocq/ScanCursorStrName.v": "467e3f6338321b75e3942e867de5fa7369b6102f1001c47cd748bb64fd2e8dc9",
     "rocq/ScanCursorStrNameWord.v": "56c413c21d10990b978c250a5087ab74e4a16027938e691f9a5642fee3bce406",
-    "rocq/ScanObjectFidelityTests.v": "db70be921aebf11e7ecef323b1fd5b898889fe74232875c1b52d02b91c063f72"
+    "rocq/ScanObjectFidelityTests.v": "db70be921aebf11e7ecef323b1fd5b898889fe74232875c1b52d02b91c063f72",
+    "rocq/AguaLFrontEscapeClass.v": "69208bc33f98f2d1bb77d4560fab1a77566cc5fe55d83e7d43bea8fb1aca7bcd",
+    "rocq/AguaLFrontPlainScan.v": "a101c80c8d5af87014aabe47654dc94ee25b6e101fa45032f034ec0258222583",
+    "rocq/AguaLFrontUtf8PoolCursor.v": "6e07cfa7bbb33de45f6607b2ca2ae5613c9704e744bffe61995e8bf9136df1bc",
+    "rocq/AguaLFrontEscapeOutputSize.v": "94c3074cc39ac7aadf1f52e40e3bb01f2b38c7a52e0146a22906b39e2ef6e6d4",
+    "rocq/AguaLFrontEscapeProgressSize.v": "5ae644078792b20776d284166e450846ae0c2c84dca4f656f8ef367e171759ee",
+    "rocq/AguaLFrontEscapeCount.v": "6eae0abe4ec64def1cafc4fc724c7b23ac3b65af05e6e5ea5a481087ad8f6261",
+    "rocq/AguaLFrontStrPutBounds.v": "eac21245c4b8bb5ee2be5471020e4bd56427da853b551f0c5258f24ecbc235fc",
+    "verification/x64/front-string-bounds-checkpoint.json": "322b5771b3cdd24334ce816b6aac1eb532d0575d8fe0be802b679816644f97e4",
+    "verification/x64/checker-front-string-output-checkpoint.json": "551d0751cb0c673436c8e1d0b9afa41a861ede15a16c8593dbc38ab25a2cb0b3",
+    "verification/x64/verify_checker_front_string_bounds.py": "6078383df55beb87320ee74ceff156a36a31ca57cbacc9e7d6eb66e6357d55ea",
+    "verification/x64/front_string_bounds_checker.py": "9bc5e3946b66efcca189023c5861db47f70bed63e5b1a8555a64c9b154738797",
+    "rocq/AguaLFrontSourcePlainRun.v": "6d8e0aad83624049f38e430144eae3e09fa895c3db6d219dd59a4093e767afca",
+    "rocq/AguaLFrontSourceEscapeBounds.v": "304d427b8fb54c248516eb016566920e52246943a9ed14025ee955313db3f217",
+    "rocq/AguaLFrontSourceLoopBounds.v": "7acb1f3f496eb64ff82b245fde72cbe45829c04b065fcfc765d8818906502e8a",
+    "rocq/AguaLFrontSourceStrPutCount.v": "a6d6aeb2fe3651073d3c75ce4a61fdc54384834dd8b1833f04735ec0ef40da96",
+    "rocq/AguaLFrontSourceWriterCursor.v": "dee75bbe38644357c25bea3be01b7831c3b360f88e47b58cdce9cd3ca4a49060",
+    "rocq/AguaLFrontSourcePoolByte.v": "c77337904b5f991f08acbb82898df05f535af21d33f3f21755c6c45e9783e0a8"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
