@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-14T00:16:09.253255+00:00",
+  "recorded_utc": "2026-11-14T00:21:07.574915+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -3279,6 +3279,20 @@
       "log": "logs/rocq-full-indexed-string-and-list-kernel.log",
       "manifest": "logs/rocq-full-indexed-string-and-list-checkpoint.json",
       "scope": "The complete indexed string scanner and accumulator decoder refine list parsing on both outcomes, with exact body slicing, raw UTF8 versus escape error categories and successful/error positions. Actual UInt32 subtraction, masks, shifts, OR and surrogate addition are proved equal to scalar arithmetic; exact Dxxx/hex3 continuation behavior, incomplete-lookahead failure, codepoint bounds and valid advancing cursors are derived. Quoted natural, binderInfo and numeric-list scanners also refine the list parser; their explicit modular index variants preserve outcomes and positions. Full modular USize string/lookahead correspondence, direct indexed object/record correspondence, exact error rendering, threaded/CLI behavior, recursive HOL installation and whole x64 acceptance remain open. UTF8 validation uses the shared Scan.validUTF8 specification; the endpoint remains a byte-string model. Existing complete guarded checker endpoints retain explicit primitive C/M/H, verified mode and OccChoice/TupleExt/TreeMeta; no metatheory consistency claim is made."
+    },
+    "x64_front_escape_source": {
+      "command": "Independent generic1842 full recursive audit and combined2318 target audit with exact audited dependency reuse",
+      "exit_code": 0,
+      "log": "logs/x64-1842-front-escape-source-kernel.log",
+      "manifest": "x64/front-escape-source-checkpoint.json",
+      "scope": "Full recursive generic audit. Actual hexadecimal classification and 3/4-nibble assembly, UTF8 and surrogate arithmetic, physical bounded-list input reads and cursor offsets, complete escape-model to scalar decoding including failure and consumed lengths, and complete optimized string-writer memory frame. Physical-to-indexed/source and literal checker call specializations are separate audited targets. Lookahead room, global pool prefix/live-name preservation, complete string output, initialization and full checker acceptance remain explicit open composition obligations."
+    },
+    "x64_literal_front_escape_source": {
+      "command": "Independent generic1842 full recursive audit and combined2318 target audit with exact audited dependency reuse",
+      "exit_code": 0,
+      "log": "logs/checker-front-escape-source-target-kernel.log",
+      "manifest": "x64/checker-front-escape-source-checkpoint.json",
+      "scope": "Target-only audit with exact audited dependency reuse. Actual checker esc_one results agree with the exact source afterSlash decoder, including rejected escape flags, UTF8 and hexadecimal arithmetic, surrogate replacement/continuation, and unchanged source suffix. Physical input comes from the real IN byte array, with explicit supplied ending and index+11 finite-word bounds. All successful complete str_put_esc calls preserve caller locals, input bytes, globals, word-array lengths, all non-POOL arrays and CTL except its frontier. Complete emitted string equality, weakening/discharging lookahead room, live-pool/name preservation, preceding initialization and full checker acceptance remain separate obligations."
     }
   },
   "latest_source_sha256": {
@@ -3601,7 +3615,7 @@
     "rocq/AguaLFrameLocals.v": "a0881f34f29803f992322d70caa45104ea2f91e4497688ea548cae1fe201999e",
     "rocq/AguaLStackCheckOwnership.v": "89d1610d882947d214c2e6fc02471fe9c7bff7878a6ba25da463466d4323ba8c",
     "rocq/AguaLTests.v": "4bfd0efdeed6459705c34aaa2e0d84315b35ec14788ed4132913927538a37489",
-    "verification/x64/verify_components.sh": "ea1113bd512bd617500a69e3a03e6486f8c3df6008b641a54c1cfbb3c381aa0e",
+    "verification/x64/verify_components.sh": "085e84a7bb549188db63821bf9d1d404de81ec35631d2d3818dd450f70c005f4",
     "rocq/X64CallHoare.v": "abcb8df9371ab1737666fe6a5fb25e745117fd89fd71c1fd3401cb47379ed70e",
     "rocq/X64WhileHoare.v": "52a8f4369d8f8edbed822257c1d9dcf8f92626dec9793cb4a39d5f0d8e13bc2b",
     "rocq/AguaLWhileCommand.v": "b140c60397634ec4b26c32e16ca6fb303cb435ec9f4a41082ec74b0f62a46b39",
@@ -8331,7 +8345,40 @@
     "rocq/ScanCursorQuotedNat.v": "6378917d6df2fb6fa24dc5b4d4f1d633431a8273c0e3063213af2e9374898bfb",
     "rocq/ScanCursorBinderInfo.v": "41524f8b7ef799e1db51628b0baaaf42707653615eca145b1748fff22ce0c684",
     "rocq/ScanCursorNatList.v": "08e3b7cc004bf8523ce2ea7727d13ae99e4dce1602c69f6124df079f395e5e4a",
-    "rocq/ScanCursorNatListWord.v": "04db54f680fb35684ff3af6d9d9e3a12cfd87a53b21163e7e01d00ed45c90f7c"
+    "rocq/ScanCursorNatListWord.v": "04db54f680fb35684ff3af6d9d9e3a12cfd87a53b21163e7e01d00ed45c90f7c",
+    "rocq/AguaLFrontHexArithmetic.v": "5eec1e585196fb6b2de9e121c7e41b9944763de4f757473bf0170e42a9aeac4c",
+    "rocq/AguaLFrontHexPacking.v": "accdab65bf0c54c726a45894625ac9b49b0b5e461393207a022ad51446e2d4af",
+    "rocq/AguaLFrontHexWords.v": "e86b9399774ba85922f325dc01c97187a26b30adbaf9d74c251af2a974a267df",
+    "rocq/AguaLFrontHexScalar.v": "9fb26897a98040a69f0512fbb8a347dde1dec6a8df27306c262991a9c42a2d8f",
+    "rocq/AguaLFrontInputList.v": "86cd0e2e32461eaed3aef3df77adbc8d9bdbf0add7835a9ab78b1be6c3fcd80e",
+    "rocq/AguaLFrontInputOffset.v": "52afd5554364aeb150455c810cb868459c1c044a67b91b08d39783df68dee3d7",
+    "rocq/AguaLFrontSurrogateArithmetic.v": "376375f8166eb4defadc72d8c846ea28efa63819e6c58f1e731d4019768d4498",
+    "rocq/AguaLFrontHexBounds.v": "11db7fb40222bbd80d38b05af29cc2b652c72394b1e30d80cfcf309c3d06f964",
+    "rocq/AguaLFrontEscapeBounds.v": "90d1aebe9011aec12707330d195f966bece7be92fe53c34f49131ed7eec26e63",
+    "rocq/AguaLFrontEscapeScalar.v": "771f69b0c57041ecf508f28a5ec8d39960b4c8b377bf0e7411087fb5120c4f98",
+    "rocq/AguaLFrontEscapeFetch.v": "ff97fa6ac9687d34bf5c2be94b23c1707311dfcd3d948886ed44e264db4d9388",
+    "rocq/AguaLFrontSurrogateScalar.v": "1da4770d1bca11a2c577e8cb7f4628f5d25dc26603ca81067b63b3b39b560a8d",
+    "rocq/AguaLFrontEscapeScalarRefinement.v": "db6c964244008ef01ebad59d028db0b1acb1f022c6a326b1bcdd7695187ffea6",
+    "rocq/AguaLFrontEscapeScalarFacts.v": "3c47532b8bc3ba9842c1aa696036edc34708b9eb8e83773dc9d88985371cbe56",
+    "rocq/AguaLFrontUtf8Growth.v": "867979696e285b0a4ab2ae9d0ff83bbbfd1eb12709e0e7757c531cac1f09bd5b",
+    "rocq/AguaLFrontEscapeGrowth.v": "965c3fc5508c1ff0de5a74480f621a077ef1c5e45c0b0a971c083fe11d6908af",
+    "rocq/AguaLFrontStringLoopFrame.v": "aaa6447fa8d1a43cc4d04ab79d2e0d72676de42c94a1ad97c539b862eb10becd",
+    "rocq/AguaLFrontStringWriteFrame.v": "293a19b2ff3f622e7ecd6fb65c5ed7ca0d1d197265bc7003fe5436e35b7c061c",
+    "verification/x64/front-escape-source-checkpoint.json": "a0c8987f5ea7a30185d0ed5af7c0a1642bc7924e06f30edd7b5241701e6bebec",
+    "verification/x64/checker-front-str-put-checkpoint.json": "a297e1e13566a0d3188762b94d1fe2791e1b421f43b02b86e80c94ba64c3196a",
+    "verification/logs/rocq-full-indexed-string-and-list-checkpoint.json": "1e3a6f3cd89b52ca92e7d7213f442b62dff0a6913505b6de53d2887a8ef365db",
+    "verification/x64/verify_checker_front_escape_source.py": "f634ec800afdc42b12d8c038426ea4d5d0cb849b023cac12bb45cf48f5baccee",
+    "verification/x64/front_escape_source_checker.py": "8f9c35629bbe14d5240f557e4701ab1a921ed47c8536aa0b0ecc7d07978d903c",
+    "verification/x64/front_string_frame_checker.py": "61e42b0dcaa39ed326fb916d70f2ca0d8ed454cc94d948f0e183f2301ab5e245",
+    "rocq/AguaLFrontSourceUtf8.v": "c4b96e9689c15c6b74be4acf3e568ffb9d5aea28604ab7a8acc2aa579ad4659b",
+    "rocq/AguaLFrontSourceHex.v": "2fd3fb56bc4cc2b1285bfbce488a905035184460c63bad6397bee0212ff8888a",
+    "rocq/AguaLFrontSourceHexRead.v": "86cbf000fabbf7744145aab54fe53190fb8d5e57caa39ec70ad2146c4dd973f7",
+    "rocq/AguaLFrontSourceHexSurrogate.v": "ee1e91c0394655112cf1be0913d6f00cb92a00bfcbe66c92eb370a82001941b6",
+    "rocq/AguaLFrontSourceSimpleEscape.v": "7c22ba12c1a4e21eb8c269838cdd63d403660c567e64fca58e649620b0b89dec",
+    "rocq/AguaLFrontIndexedHex.v": "33437c10d29a273e6ddf5525a7d824a928d58a5e7dcb3ab5b8fa2ab70e474a77",
+    "rocq/AguaLFrontIndexedEscape.v": "af17de4872d24b75c2aa949d5219539a211d0865eb86e5cbc354171d8774bb46",
+    "rocq/AguaLFrontPhysicalEscape.v": "fd5b288c7a2dcf25b0417072790d06aa82fb74491e1aaefff103be1122359967",
+    "rocq/AguaLFrontSourceEscapeResult.v": "e277bbe2b6d3004fd376541784faf6a05b1ea23dfb1d73ba13e11b44336e77a6"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
