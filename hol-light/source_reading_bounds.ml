@@ -1,0 +1,40 @@
+(* Annotation erasure preserves the closed reader exactly. These lemmas
+   isolate the bounds needed for reading from bounds needed by source inference. *)
+open Con_leche;;
+open Source_canonical_erasure;;
+open Source_checked_prefix_frames;;
+let SOURCE_ERASE_WSCOPED = prove
+ (`!e d. source_wscoped d(source_eraseFVarTys e) <=> source_fvarRange e<=d`,
+  MATCH_MP_TAC expr_INDUCT THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_ERASE_FVAR_TYS;SOURCE_REPLACE_FVARS;SOURCE_WSCOPED;SOURCE_FVARRANGE;
+    LE_0;UC_MAX_LE;LE_SUC_LT] THEN REPEAT STRIP_TAC THEN ASM_MESON_TAC[]);;
+let SOURCE_ERASE_BVAR_BOUND = prove
+ (`!e. source_bvarBound(source_eraseFVarTys e)=source_bvarBound e`,
+  MATCH_MP_TAC expr_INDUCT THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_ERASE_FVAR_TYS;SOURCE_REPLACE_FVARS;SOURCE_BVARBOUND] THEN REPEAT STRIP_TAC THEN ASM_MESON_TAC[]);;
+let SOURCE_ERASE_LEAVES_BOUNDED = prove
+ (`!e. source_leavesBounded(source_eraseFVarTys e)`,
+  MATCH_MP_TAC expr_INDUCT THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_ERASE_FVAR_TYS;SOURCE_REPLACE_FVARS;SOURCE_LEAVES_BOUNDED;
+    SOURCE_FVARLEAVES;MEM;MEM_APPEND;PAIR_EQ;SOURCE_BVARBOUND] THEN REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[SOURCE_BVARBOUND] THEN ASM_MESON_TAC[]);;
+let SOURCE_ERASE_FRAME = prove
+ (`!d e. source_frame d(source_eraseFVarTys e) <=> source_fvarRange e<=d /\ source_bvarBound e=0`,
+  REWRITE_TAC[SOURCE_FRAME;SOURCE_ERASE_WSCOPED;SOURCE_ERASE_BVAR_BOUND;SOURCE_ERASE_LEAVES_BOUNDED]);;
+let SOURCE_READ_FIELDS_ERASE = prove
+ (`!fs d. source_readFields d(MAP source_eraseFVarTys fs)=source_readFields d fs`,
+  LIST_INDUCT_TAC THEN ASM_REWRITE_TAC[MAP;SOURCE_READ_FIELDS;SOURCE_READ_AT;SOURCE_ERASE_CLOSEN]);;
+let SOURCE_CLOSED_PREFIX_READ_FRAMES = prove
+ (`!fs gs d body. ALL(\e. source_bvarBound e=0)fs /\
+   source_fvarRange(source_closeTelescope(APPEND fs gs)d body)<=d ==>
+   source_rawFieldFrames d(MAP source_eraseFVarTys fs)`,
+  LIST_INDUCT_TAC THEN REWRITE_TAC[ALL;APPEND;MAP;SOURCE_RAW_FIELD_FRAMES;SOURCE_CLOSE_TELESCOPE;SOURCE_FVARRANGE;UC_MAX_LE] THEN
+  REPEAT GEN_TAC THEN STRIP_TAC THEN CONJ_TAC THENL
+   [ASM_REWRITE_TAC[SOURCE_ERASE_FRAME];
+    FIRST_X_ASSUM MATCH_MP_TAC THEN EXISTS_TAC `gs:kexpr list` THEN EXISTS_TAC `body:kexpr` THEN
+    ASM_REWRITE_TAC[] THEN MATCH_MP_TAC SOURCE_ABSTRACT_RANGE_INVERSE THEN EXISTS_TAC `0` THEN ASM_REWRITE_TAC[]]);;
+let source_reading_bounds_theorems=[
+ "SOURCE_ERASE_WSCOPED",SOURCE_ERASE_WSCOPED;
+ "SOURCE_ERASE_BVAR_BOUND",SOURCE_ERASE_BVAR_BOUND;
+ "SOURCE_ERASE_LEAVES_BOUNDED",SOURCE_ERASE_LEAVES_BOUNDED;
+ "SOURCE_ERASE_FRAME",SOURCE_ERASE_FRAME;
+ "SOURCE_READ_FIELDS_ERASE",SOURCE_READ_FIELDS_ERASE;
+ "SOURCE_CLOSED_PREFIX_READ_FRAMES",SOURCE_CLOSED_PREFIX_READ_FRAMES];;
+let ()=List.iter(fun(name,th)->if hyp th<>[] then failwith("Open hypotheses in "^name);
+ Printf.printf "[SOURCE READING BOUNDS VERIFIED] %s\n%!" name)source_reading_bounds_theorems;;

@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-14T03:19:30.480459+00:00",
+  "recorded_utc": "2026-11-14T03:22:32.245863+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -3607,6 +3607,13 @@
       "log": "logs/checker-front-scan-string-target-kernel.log",
       "manifest": "x64/checker-front-scan-string-checkpoint.json",
       "scope": "Target-only audit with exact audited dependency reuse. The pinned scan_string definition is computed equal to the proved complete implementation. Every successful finite invocation returns exactly the audited Fast string parser success cursor or zero on any source error and preserves the entire state. A nonzero return gives the exact Scan.naiveStr output and unconsumed suffix; zero gives a source parser error at the original input position. All helper contracts are derived and all escape/UTF8 interval requirements follow from physical input length+4<2^64. No caller-supplied validity or body-span hypothesis remains. Initial-state construction, remaining frontend primitives and whole checker acceptance remain open."
+    },
+    "hol_ordinary_branch_and_reading_frames": {
+      "command": "HOL_KEEP_BUILD=1 HOLLIGHT_DIR=/usr/share/hol-light ./hol-light/verify.sh",
+      "exit_code": 0,
+      "log": "logs/source-branch21-hol.log",
+      "manifest": "logs/hol-ordinary-branch-and-reading-frames-checkpoint.json",
+      "scope": "Actual installed constructor application reads its exact normalized payload, including erased point cases. The actual first-match recursor-rule selector determines its unique constructor and minor slot, and prefix fitting yields selected minor membership. Ordinary normalized branch conclusions read motive applications to that source constructor value. Exact annotation-erased read equivalence supplies generated frames and motive reading without an original annotation-scope premise. Original generated-prefix bvarBound0, parameter/former frames and prefix fitting remain explicit where used. Complete accepted recursor installation and general recursive HOL carriers remain open."
     }
   },
   "latest_source_sha256": {
@@ -3614,7 +3621,7 @@
     "rocq/verify.sh": "6c3834a723bbd32c393a8cc0bcc64ff8598caa925fae68f6a477ef22dcbeeb66",
     "rocq/_CoqProject": "68f768868307f347b22ec7f2a98c82e1d6ddad36a4d21275b1555ca22ddf0a60",
     "hol-light/build_foundation.sh": "e5243ecd343c6bfec2736918a9c5a7112302cc3e21e96c2b4a2dd22ef595acdd",
-    "hol-light/verify.sh": "e9de337d7d9c40c07cf600bf0557b59fbd8b155b7005bc1acfc0cb710d568eff",
+    "hol-light/verify.sh": "6bb7f85266352da4b1210efc16c1d5fc190ba12736d2ee486ce5a245b49b1a65",
     "hol-light/core_audit.ml": "ff48110179e5731ae4a56aaac6aca230e27392e08b39463342a40e8dca1ea925",
     "hol-light/checker_foundation.ml": "5d43dc97c507106e128b23c374ce467bd7f7ca32519e8431a3ecccf88aae496c",
     "hol-light/con_leche.ml": "0b1b8fc02d3390aa91ff1d849a2b2632bd7f8a66ed93ed8d503ee136e882f272",
@@ -9110,7 +9117,14 @@
     "rocq/AguaLFrontSourceScanStringReadout.v": "ed7b78d509b99c8f8aa89fbdc4721578f36be52873433c897be4aa57bce3be52",
     "rocq/AguaLFrontSourceScanStringModel.v": "173c2703d7bfaa9d3a415ee7777a5fbe5b261384bb07e0d88c96cd998a4c5f57",
     "rocq/AguaLFrontSourceScanString.v": "0b72b27800a071456ae9e9824ede89c7ffcbe21fa95f0f0ecaff9dbfdd874190",
-    "rocq/AguaLFrontSourceStringOutcomes.v": "5a85f501c129e8550b62678615a50ba4f3c393f67baafba052e59e57cf719279"
+    "rocq/AguaLFrontSourceStringOutcomes.v": "5a85f501c129e8550b62678615a50ba4f3c393f67baafba052e59e57cf719279",
+    "hol-light/source_constructor_application.ml": "be951fbd1edb57dcb5abf01c52f921f70bcb0d385aaed616a9386c7e2f5dceb7",
+    "hol-light/source_ordinary_branch_contract.ml": "7e4fa877b6b640d2bc5976e74803c076731edd53be6b55030dad35cbc724e0c4",
+    "hol-light/source_minor_selection.ml": "68ec5d56c36a1039821f72cf8f8fdf9b060db867d5c85223cf48d64d6434a027",
+    "hol-light/source_selected_minor.ml": "f31105c4ad39bad70c55aed12f4f385c295464e048869b0eca2e343b7e18a476",
+    "hol-light/source_reading_bounds.ml": "efb59142aa41301f51d503f615ae29dd852098d499377ef597bbc9cfcbb41576",
+    "hol-light/source_prefix_read_bounds.ml": "58422456aa613e4f98fadcc3c4e43f9ed67415498c80d79c49e4d1c0e22184da",
+    "hol-light/source_read_motive.ml": "255ecfe3d9ef501d7656a9eb6dda1805ffa8f6ae733e5b3324c785e7ff05d8cd"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -11549,7 +11563,7 @@
     "hol-light/con_leche.ml": "b9cd76866cb87125cc2963cae26b5365e8829ddc354e8705e63b73fb490e6258",
     "hol-light/core_audit.ml": "25069ad87dfd4602766ef56c6c6650bf6b86fdaffa83d688462678909faf47fc",
     "hol-light/tests.ml": "49ecc89b0604488412c839afb91197baeeb16593c3ee9ea312efc5e266848ee6",
-    "hol-light/verify.sh": "e9de337d7d9c40c07cf600bf0557b59fbd8b155b7005bc1acfc0cb710d568eff",
+    "hol-light/verify.sh": "6bb7f85266352da4b1210efc16c1d5fc190ba12736d2ee486ce5a245b49b1a65",
     "hol-light/verify_full_frontend.sh": "7417d3f55807719892f921372ff3dfcfe3a2360dccada25b3d4310a87cb29e29",
     "hol-light/zero_install.ml": "e48d4dfc575e7cefcc7f251159dfefc44dda236968fa7333767970c307ad136b",
     "hol-light/set_model_eq.ml": "844bcb26235b4a8d196ac4e8cabf0c8b1028de0ef4f712f7ccdb8b48276d9733",
@@ -12433,7 +12447,14 @@
     "hol-light/source_motive_selected.ml": "dabb3a9df48ff223b56dfc7463fde66d3b818705e1d3a6344a497e76d910cc87",
     "hol-light/source_generated_major_frames.ml": "0c8b40d92e0d24ed5563b27fc9db8730b57d23be0181e508af0b88908b981681",
     "hol-light/source_selected_codomain.ml": "05f3307a123772720b9027af915d684a49819cf652abc648942275b0b64ff650",
-    "hol-light/source_ordinary_conclusion_reading.ml": "d079c598813e096ec9598799d6089d11869542c93442218a6b27509e3b349148"
+    "hol-light/source_ordinary_conclusion_reading.ml": "d079c598813e096ec9598799d6089d11869542c93442218a6b27509e3b349148",
+    "hol-light/source_constructor_application.ml": "be951fbd1edb57dcb5abf01c52f921f70bcb0d385aaed616a9386c7e2f5dceb7",
+    "hol-light/source_ordinary_branch_contract.ml": "7e4fa877b6b640d2bc5976e74803c076731edd53be6b55030dad35cbc724e0c4",
+    "hol-light/source_minor_selection.ml": "68ec5d56c36a1039821f72cf8f8fdf9b060db867d5c85223cf48d64d6434a027",
+    "hol-light/source_selected_minor.ml": "f31105c4ad39bad70c55aed12f4f385c295464e048869b0eca2e343b7e18a476",
+    "hol-light/source_reading_bounds.ml": "efb59142aa41301f51d503f615ae29dd852098d499377ef597bbc9cfcbb41576",
+    "hol-light/source_prefix_read_bounds.ml": "58422456aa613e4f98fadcc3c4e43f9ed67415498c80d79c49e4d1c0e22184da",
+    "hol-light/source_read_motive.ml": "255ecfe3d9ef501d7656a9eb6dda1805ffa8f6ae733e5b3324c785e7ff05d8cd"
   },
   "latest_hol_prelude_replay": {
     "status": "passed",
@@ -12444,7 +12465,7 @@
   },
   "current_checked_boundaries": {
     "rocq_main": "logs/rocq-byte-display-and-driver-invariants-checkpoint.json",
-    "hol_generated_semantics": "logs/hol-selected-motive-and-major-frames-checkpoint.json",
+    "hol_generated_semantics": "logs/hol-ordinary-branch-and-reading-frames-checkpoint.json",
     "hol_corrected_prelude": "logs/hol-corrected-foundation-prelude-checkpoint.json",
     "x64_generic": "x64/front-scan-string-checkpoint.json",
     "x64_literal_checker": "x64/checker-front-scan-string-checkpoint.json",
