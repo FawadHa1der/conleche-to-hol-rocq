@@ -2318,6 +2318,23 @@ coqc -R . ConLeche ScanFastKeyCorrespondence.v
 coqc -R . ConLeche ScanFastKeyWord.v
 coqc -R . ConLeche ScanFastKeyWordProof.v
 coqc -R . ConLeche ScanFastKeyResult.v
+coqc -R . ConLeche ScalarBitPacking.v
+coqc -R . ConLeche ScanFastHexWord.v
+coqc -R . ConLeche ScanFastHexSlice.v
+coqc -R . ConLeche ScanFastSurrogateWord.v
+coqc -R . ConLeche ScanHexContinuation.v
+coqc -R . ConLeche ScanFastEscapeOne.v
+coqc -R . ConLeche ScanSurrogateLookahead.v
+coqc -R . ConLeche ScanFastContinuation.v
+coqc -R . ConLeche ScanFastEscapeSource.v
+coqc -R . ConLeche ScanFastEscapeBounds.v
+coqc -R . ConLeche ScanFastUnescape.v
+coqc -R . ConLeche ScanFastString.v
+coqc -R . ConLeche ScanFastEscapeRange.v
+coqc -R . ConLeche ScanCursorQuotedNat.v
+coqc -R . ConLeche ScanCursorBinderInfo.v
+coqc -R . ConLeche ScanCursorNatList.v
+coqc -R . ConLeche ScanCursorNatListWord.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -4582,6 +4599,23 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.ScanFastKeyCorrespondence \
   ConLeche.ScanFastKeyWord \
   ConLeche.ScanFastKeyWordProof \
-  ConLeche.ScanFastKeyResult
+  ConLeche.ScanFastKeyResult \
+  ConLeche.ScalarBitPacking \
+  ConLeche.ScanFastHexWord \
+  ConLeche.ScanFastHexSlice \
+  ConLeche.ScanFastSurrogateWord \
+  ConLeche.ScanHexContinuation \
+  ConLeche.ScanFastEscapeOne \
+  ConLeche.ScanSurrogateLookahead \
+  ConLeche.ScanFastContinuation \
+  ConLeche.ScanFastEscapeSource \
+  ConLeche.ScanFastEscapeBounds \
+  ConLeche.ScanFastUnescape \
+  ConLeche.ScanFastString \
+  ConLeche.ScanFastEscapeRange \
+  ConLeche.ScanCursorQuotedNat \
+  ConLeche.ScanCursorBinderInfo \
+  ConLeche.ScanCursorNatList \
+  ConLeche.ScanCursorNatListWord
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

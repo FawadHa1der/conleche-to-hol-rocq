@@ -1,0 +1,60 @@
+{
+  "modules": [
+    "ScanCursorNatList",
+    "ScanCursorNatListWord"
+  ],
+  "changed_modules": [],
+  "files": {
+    "rocq/ScanCursorNatList.v": "08e3b7cc004bf8523ce2ea7727d13ae99e4dce1602c69f6124df079f395e5e4a",
+    "rocq/ScanCursorNatListWord.v": "04db54f680fb35684ff3af6d9d9e3a12cfd87a53b21163e7e01d00ed45c90f7c"
+  },
+  "base": "MAIN2253 0317823",
+  "cache": "/tmp/inductive-gap-current",
+  "checked_objects": {
+    "ScanCursorNatList": "f68d37254dac7d737ee4756be1f1285dc4f32c314daeb7c90bc763d4ccd7e374",
+    "ScanCursorNatListWord": "83788322f5283add7c9ff1e43536179155b91c7881e8404095ca3c002ea889e3"
+  },
+  "compile": "verification/logs/rocq-numeric-list-build.log",
+  "latest_compile": {
+    "ScanCursorNatList": {
+      "seconds": 3.2,
+      "peak_kib": 197636
+    },
+    "ScanCursorNatListWord": {
+      "seconds": 1.64,
+      "peak_kib": 196284
+    }
+  },
+  "audit": "Passed independent MAIN2280 full recursive coqchk over all2280 modules; all four assumption categories empty.",
+  "scope": "Direct source numeric-list loop and wrapper, including whitespace/separator state, actual numEnd/readNatAt, duplicate separator and trailing-comma rejection, and the actual progress guard. Complete operational/list-parser correspondence, full located-result modular-index refinement, and success/error cursor bounds.",
+  "endpoints": [
+    "ScanCursorNatList.loopFuel_eval",
+    "ScanCursorNatList.refines",
+    "ScanCursorNatList.loopFuel_bounds",
+    "ScanCursorNatListWord.located_refines",
+    "ScanCursorNatListWord.list_refines",
+    "ScanCursorNatListWord.success_bounds"
+  ],
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Frontend/Scan/Fast.lean": "325e8615e08e057e881ccc00f3b161debf59dc9810105953972b8c7cf37e6e33"
+  },
+  "source_lines": "Fast.lean scanNatListLoop and scanNatList lines670\u2013700",
+  "limits": [
+    "This completes the numeric-list scanner; object and record scanner correspondence remains separate.",
+    "Machine additions are represented modulo a positive address space implied by length b < width; index-loop refinements come from the previously checked ScanCursor/ScanCursorLiteral/ScanCursorWord modules."
+  ],
+  "focused_recursive_audit": {
+    "status": "passed",
+    "explicit_module_count": 8,
+    "recursive": true,
+    "seconds": 64.23,
+    "peak_kib": 786696,
+    "four_assumption_categories": "empty",
+    "log": "verification/logs/rocq-scalar-object-kernel.log"
+  },
+  "main_kernel_audit": {
+    "status": "passed",
+    "module_count": 2280,
+    "checkpoint": "verification/logs/rocq-full-indexed-string-and-list-checkpoint.json"
+  }
+}

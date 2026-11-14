@@ -1,0 +1,71 @@
+{
+  "modules": [
+    "ScanCursorQuotedNat",
+    "ScanCursorBinderInfo"
+  ],
+  "changed_modules": [],
+  "files": {
+    "rocq/ScanCursorQuotedNat.v": "6378917d6df2fb6fa24dc5b4d4f1d633431a8273c0e3063213af2e9374898bfb",
+    "rocq/ScanCursorBinderInfo.v": "41524f8b7ef799e1db51628b0baaaf42707653615eca145b1748fff22ce0c684"
+  },
+  "base": "MAIN2253 0317823",
+  "cache": "/tmp/inductive-gap-current",
+  "checked_objects": {
+    "ScanCursorQuotedNat": "0c1c93dda205ffac18ab9e1d52d0b14e27986e8beff3040ddcb1d2e42194d393",
+    "ScanCursorBinderInfo": "2cd294ddab6dea09e3413f9f0c5cde6d5eb6c117fcc6d752648ab861dc3311e1"
+  },
+  "compile": "verification/logs/rocq-quoted-binder-build.log",
+  "latest_compile": {
+    "ScanCursorQuotedNat": {
+      "seconds": 1.55,
+      "peak_kib": 192828
+    },
+    "ScanCursorBinderInfo": {
+      "seconds": 1.78,
+      "peak_kib": 190896
+    }
+  },
+  "audit": "Passed independent MAIN2280 full recursive coqchk over all2280 modules; all four assumption categories empty.",
+  "kernel_attempt": {
+    "status": "resource_stop",
+    "seconds": 40.82,
+    "peak_kib": 526160,
+    "available_kib": 4057340,
+    "log": "verification/logs/rocq-quoted-binder-kernel.log",
+    "proof_diagnostic": null
+  },
+  "scope": "Direct Fast scanQuotedNat and scanBinderInfo, preserving branch order, actual fast decimal readNatAt, quoted leading-zero behavior, four literal binder spellings, zero failure sentinel and exact error cursor. Both-outcome equality to list scanner, cursor success bounds, explicit modular additions and bounded modular refinement proved.",
+  "endpoints": [
+    "ScanCursorQuotedNat.refines",
+    "ScanCursorQuotedNat.error_position",
+    "ScanCursorQuotedNat.success_bounds",
+    "ScanCursorQuotedNat.word_list_refines",
+    "ScanCursorBinderInfo.refines",
+    "ScanCursorBinderInfo.zero_iff",
+    "ScanCursorBinderInfo.error_position",
+    "ScanCursorBinderInfo.success_bounds",
+    "ScanCursorBinderInfo.word_list_refines"
+  ],
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Frontend/Scan/Fast.lean": "325e8615e08e057e881ccc00f3b161debf59dc9810105953972b8c7cf37e6e33"
+  },
+  "source_lines": "Fast.lean scanQuotedNat lines647\u2013653; scanBinderInfo lines657\u2013663",
+  "limits": [
+    "No complete list/object/record scanner refinement is claimed by these scalar modules.",
+    "Machine additions are represented modulo a positive address space implied by length b < width; index-loop refinements come from the previously checked ScanCursor/ScanCursorLiteral/ScanCursorWord modules."
+  ],
+  "focused_recursive_audit": {
+    "status": "passed",
+    "explicit_module_count": 8,
+    "recursive": true,
+    "seconds": 64.23,
+    "peak_kib": 786696,
+    "four_assumption_categories": "empty",
+    "log": "verification/logs/rocq-scalar-object-kernel.log"
+  },
+  "main_kernel_audit": {
+    "status": "passed",
+    "module_count": 2280,
+    "checkpoint": "verification/logs/rocq-full-indexed-string-and-list-checkpoint.json"
+  }
+}

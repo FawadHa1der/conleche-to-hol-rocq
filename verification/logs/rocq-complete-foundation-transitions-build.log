@@ -47762,3 +47762,154 @@ Warning: To avoid stack overflow, large numbers in nat are interpreted as
 applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
 Closed under the global context
 EXIT 0 seconds 12.87 peakKiB 1005044
+BUILD ScanFastContinuation
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 2.77 peakKiB 663888
+BUILD ScanFastEscapeSource
+File "./ScanFastEscapeSource.v", line 35, characters 4-73:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanFastEscapeSource.v", line 35, characters 4-73:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanFastEscapeSource.v", line 36, characters 4-75:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanFastEscapeSource.v", line 36, characters 4-75:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanFastEscapeSource.v", line 37, characters 4-75:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanFastEscapeSource.v", line 37, characters 4-75:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanFastEscapeSource.v", line 39, characters 4-40:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanFastEscapeSource.v", line 39, characters 4-40:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanFastEscapeSource.v", line 39, characters 4-40:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanFastEscapeSource.v", line 39, characters 4-40:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanFastEscapeSource.v", line 40, characters 58-86:
+Error: Found no subterm matching "Z.to_nat (Z.of_nat ?M1636)"
+in the current goal.
+
+EXIT 1 seconds 0.51 peakKiB 462496
+BUILD ScanFastEscapeSource
+File "./ScanFastEscapeSource.v", line 35, characters 4-73:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanFastEscapeSource.v", line 35, characters 4-73:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanFastEscapeSource.v", line 36, characters 4-75:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanFastEscapeSource.v", line 36, characters 4-75:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanFastEscapeSource.v", line 37, characters 4-75:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanFastEscapeSource.v", line 37, characters 4-75:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanFastEscapeSource.v", line 39, characters 4-40:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanFastEscapeSource.v", line 39, characters 4-40:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanFastEscapeSource.v", line 39, characters 4-40:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanFastEscapeSource.v", line 39, characters 4-40:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanFastEscapeSource.v", line 41, characters 6-27:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanFastEscapeSource.v", line 41, characters 6-27:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 1.76 peakKiB 607864
+BUILD ScanFastEscapeBounds
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 463468
+BUILD ScanFastUnescape
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 2.54 peakKiB 495856
+BUILD ScanFastString
+File "./ScanFastString.v", line 45, characters 51-62:
+Error:
+In environment
+b : Bytes
+i : nat
+rest : list nat
+suffix : skipn i b = ScanCursor.byteAt b i :: rest
+tail : skipn (S i) b = rest
+quote : ScanCursor.byteAt b i = 34
+e : nat
+Heqe : e = ScanCursorStringEnd.strClose b (S i)
+body :
+  Scan.naiveStrBody rest =
+  (let e := e in
+   if e =? 0 then None else Some (firstn (e - S i) rest, skipn (S e) b))
+Unable to unify
+ "match ScanCursor.byteAt b i with
+  | 0 | _ => err expectedString (ScanCursor.byteAt b i :: rest)
+  end"
+with "err expectedString (ScanCursor.byteAt b i :: rest)".
+
+EXIT 1 seconds 0.25 peakKiB 421288
+BUILD ScanFastString
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 1.51 peakKiB 496548
+BUILD ScanFastEscapeRange
+Closed under the global context
+EXIT 0 seconds 0.77 peakKiB 517620
+BUILD ScanCursorStringWord
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 425184
+BUILD ScanFastHexIndexWord
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 437916
+BUILD ScanFastContinuationWord
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 461568
+BUILD ScanFastEscapeWord
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 461876
+BUILD ScanFastUnescapeWord
+File "./ScanFastUnescapeWord.v", line 29, characters 43-49:
+Error:
+Syntax error: [ltac_use_default] expected after [tactic] (in [tactic_command]).
+
+EXIT 1 seconds 0.25 peakKiB 341180
+BUILD ScanFastUnescapeWord
+File "./ScanFastUnescapeWord.v", line 34, characters 13-37:
+Error: The reference ScanFastEscapeOne.escape was not found in the current
+environment. Did you mean ScanFastEscapeWord.escape?
+
+EXIT 1 seconds 0.25 peakKiB 424128
+BUILD ScanFastUnescapeWord
+Closed under the global context
+EXIT 0 seconds 1.56 peakKiB 495544
+BUILD ScanFastStringWord
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 1.53 peakKiB 500168
