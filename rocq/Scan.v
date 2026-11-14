@@ -331,7 +331,7 @@ Definition naiveHints l : NRes HintsRec :=
     match naiveLit "opaque""" l' with Some r => ok HROpaque r | None => err badHints l end end
   | 123 :: l' =>
     match dropWhile isWs l' with
-    | 34 :: p' as p =>
+    | (34 :: p') as p =>
       match naiveKeyBody p' with
       | None => err badHints p
       | Some (key,r1) => match keyOf key with

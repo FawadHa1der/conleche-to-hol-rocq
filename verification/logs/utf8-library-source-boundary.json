@@ -6,7 +6,9 @@
       "files": {
         "Init/Prelude.lean": "390e6b57ead28cb821a65533b21357f2f02d0a1525602f5a1ce9ee3eeb81fd12",
         "Init/Data/String/Decode.lean": "5918a53dda9e731ca6508c9ffff485cee4a665256b83354bb799a2f15dcf0085",
-        "Init/Data/String/Basic.lean": "444a567e4aeb1ed8d6ad8001941e3c4a14994c217d4a787e3e5119d4ab623de3"
+        "Init/Data/String/Basic.lean": "444a567e4aeb1ed8d6ad8001941e3c4a14994c217d4a787e3e5119d4ab623de3",
+        "Init/Data/String/Defs.lean": "d7f1e84682fb033a58cbfc2ff0b717924f2c2a8685688044f18f71d51fd3f471",
+        "Init/Data/String/Bootstrap.lean": "23f245ddbf06875c7774527a1fd834bef96cd1ac95a63da57850b022093fc177"
       },
       "declarations": {
         "Char.ofNatAux": {
@@ -28,6 +30,11 @@
           "file": "Init/Prelude.lean",
           "line": 3626,
           "computational_text_sha256": "68772837165d396d9e9f65a8e718111d3545368b7b6ce1e51a552c61aa1c3f4e"
+        },
+        "List.utf8Encode": {
+          "file": "Init/Prelude.lean",
+          "line": 3657,
+          "computational_text_sha256": "b26de1cdb2ec6e7a637dc7943fcf542c6021f2ec95f841bc3d5943d0b19865f5"
         },
         "parseFirstByte": {
           "file": "Init/Data/String/Decode.lean",
@@ -119,10 +126,35 @@
           "line": 185,
           "computational_text_sha256": "e0bba66ea5297f0e6c6ceda48060c96ea33bb82b28597523879e4a10574eeb01"
         },
+        "String.fromUTF8": {
+          "file": "Init/Data/String/Defs.lean",
+          "line": 68,
+          "computational_text_sha256": "a90c6ad02d136796399592c2aa29091d104bda39b906a8f8aa01db84806e83d7"
+        },
+        "String.toUTF8": {
+          "file": "Init/Data/String/Defs.lean",
+          "line": 75,
+          "computational_text_sha256": "f8236715cf14e9513316586e7dd2ed3c4a02eb7f3264b090879d5b8810251de2"
+        },
+        "push": {
+          "file": "Init/Data/String/Bootstrap.lean",
+          "line": 33,
+          "computational_text_sha256": "0f95bb0dad70041f8a981ef934f0e6c6b586c1f1572733542c1fa69bc43d1738"
+        },
+        "singleton": {
+          "file": "Init/Data/String/Bootstrap.lean",
+          "line": 52,
+          "computational_text_sha256": "44a1834ee2f221c1295ab7343b01658e3d6121dd2b0c3330090f7cc3082edacf"
+        },
         "isInvalidContinuationByte": {
           "file": "Init/Data/String/Decode.lean",
           "line": 362,
           "computational_text_sha256": "7bc98b55d1548c83f0573f37f2c156f09679002c48662a9db0da0392aef7cd20"
+        },
+        "ByteArray.IsValidUTF8.decision": {
+          "file": "Init/Data/String/Basic.lean",
+          "line": 178,
+          "computational_text_sha256": "3a7f986a63142586880b71dd277c8510e9be231781bbfa5ac5199e24dbc623c6"
         }
       }
     },
@@ -130,7 +162,9 @@
       "files": {
         "Init/Prelude.lean": "3344cf9b303feb42a03da1c25e397c452829f4fa326cd0a8ba96b778f753ba97",
         "Init/Data/String/Decode.lean": "023556bfa2af353c37fef915f723c21e167ae671b1ecb07be2729d26cdb58d43",
-        "Init/Data/String/Basic.lean": "e6ddcfd31d368e032e5492a146803eb2f5b83f931d7aab8d236b22f0ed329005"
+        "Init/Data/String/Basic.lean": "e6ddcfd31d368e032e5492a146803eb2f5b83f931d7aab8d236b22f0ed329005",
+        "Init/Data/String/Defs.lean": "d7beb22f6ac68d9550cecd9b74e733c862c0c6a59dc40542ba106f732ba81eb8",
+        "Init/Data/String/Bootstrap.lean": "23f245ddbf06875c7774527a1fd834bef96cd1ac95a63da57850b022093fc177"
       },
       "declarations": {
         "Char.ofNatAux": {
@@ -152,6 +186,11 @@
           "file": "Init/Prelude.lean",
           "line": 3648,
           "computational_text_sha256": "68772837165d396d9e9f65a8e718111d3545368b7b6ce1e51a552c61aa1c3f4e"
+        },
+        "List.utf8Encode": {
+          "file": "Init/Prelude.lean",
+          "line": 3679,
+          "computational_text_sha256": "b26de1cdb2ec6e7a637dc7943fcf542c6021f2ec95f841bc3d5943d0b19865f5"
         },
         "parseFirstByte": {
           "file": "Init/Data/String/Decode.lean",
@@ -243,19 +282,45 @@
           "line": 185,
           "computational_text_sha256": "e0bba66ea5297f0e6c6ceda48060c96ea33bb82b28597523879e4a10574eeb01"
         },
+        "String.fromUTF8": {
+          "file": "Init/Data/String/Defs.lean",
+          "line": 68,
+          "computational_text_sha256": "2cc2f1e477cb2179a1380f0dda4c1421bce203ff90a1538a1e2278e51033671e"
+        },
+        "String.toUTF8": {
+          "file": "Init/Data/String/Defs.lean",
+          "line": 78,
+          "computational_text_sha256": "e019b9eceb01c8bb9d0f75e786dd442ff178efe95beb145d48d87e441432dd38"
+        },
+        "push": {
+          "file": "Init/Data/String/Bootstrap.lean",
+          "line": 33,
+          "computational_text_sha256": "0f95bb0dad70041f8a981ef934f0e6c6b586c1f1572733542c1fa69bc43d1738"
+        },
+        "singleton": {
+          "file": "Init/Data/String/Bootstrap.lean",
+          "line": 52,
+          "computational_text_sha256": "44a1834ee2f221c1295ab7343b01658e3d6121dd2b0c3330090f7cc3082edacf"
+        },
         "_root_.UInt8.isUTF8ContinuationByte": {
           "file": "Init/Data/String/Decode.lean",
           "line": 425,
           "computational_text_sha256": "7bf1496028d25ab0706fc0aa8b96e59059fd2889f16eb16279cb01a2f0ad7c60"
+        },
+        "ByteArray.IsValidUTF8.decision": {
+          "file": "Init/Data/String/Basic.lean",
+          "line": 178,
+          "computational_text_sha256": "3a7f986a63142586880b71dd277c8510e9be231781bbfa5ac5199e24dbc623c6"
         }
       }
     }
   },
-  "same_computational_definitions_after_proved_continuation_complement": [
+  "same_pure_definitions_after_reviewed_normalizations": [
     "Char.ofNatAux",
     "Char.ofNat",
     "Char.utf8Size",
     "String.utf8EncodeChar",
+    "List.utf8Encode",
     "parseFirstByte",
     "assemble₁",
     "verify₁",
@@ -273,10 +338,21 @@
     "utf8ByteSize",
     "ByteArray.utf8Decode?",
     "ByteArray.validateUTF8",
-    "String.fromUTF8?"
+    "String.fromUTF8?",
+    "String.fromUTF8",
+    "String.toUTF8",
+    "push",
+    "singleton"
+  ],
+  "normalizations": [
+    "proved negative/positive continuation helper complement",
+    "erasure of borrowed-reference calling-convention annotation"
   ],
   "continuation_complement_theorem": "ScanUtf8ByteClass.invalid_complement",
   "decoder_theorem": "ScanUtf8Library.decode_source",
   "validator_theorem": "ScanUtf8Library.validate_source",
-  "scope": "Both pinned pure Lean library decoder/validator definitions, including exact masks, UInt32 assembly, malformed-input guards and actual cursor advances, are transcribed and proved equal to Scan.decodeUTF8/Scan.validUTF8 for byte-bounded lists. Char conversion/UTF8 encoding definitions are pinned here for the subsequent encoding bridge. Native extern and compiled-runtime correctness are separate obligations."
+  "encoder_theorem": "ScanUtf8Encode.encode_source",
+  "escape_character_theorem": "ScanUtf8Encode.escape_char",
+  "complete_string_theorem": "ScanFastLibraryString.word64_refines",
+  "scope": "Both pinned pure Lean library decoder/validator definitions, including exact masks, UInt32 assembly, malformed-input guards and actual cursor advances, are transcribed and proved equal to Scan.decodeUTF8/Scan.validUTF8 for byte-bounded lists. Character conversion, exact modulo-byte encoding and the UTF8 validity decision feed the complete modular string scanner with the original encoded byte representation. Native extern and compiled-runtime correctness are separate obligations."
 }

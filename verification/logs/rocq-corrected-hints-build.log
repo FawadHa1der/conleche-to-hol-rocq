@@ -1,0 +1,806 @@
+BUILD ScanCursorHints
+Closed under the global context
+EXIT 0 seconds=9.32 peakKiB=221676
+BUILD ScanCursorHintsWord
+Closed under the global context
+EXIT 0 seconds=4.95 peakKiB=234204
+BUILD ScanCursorLineControl
+File "./ScanCursorLineControl.v", line 110, characters 88-99:
+Error:
+In environment
+readers : Key -> option (Bytes -> nat -> Result LinePayload)
+agreement : PayloadsRefine readers
+fuel : nat
+ih :
+  forall (b : list nat) (i : nat) (want : bool) (idxKind idx : nat)
+    (pl : LinePayload),
+  length b - i <= fuel ->
+  idxKind <= 3 ->
+  Scan.LoopEval Scan.lineStep (skipn i b)
+    {|
+      Scan.lineWant := want;
+      Scan.lineIndex := index idxKind idx;
+      Scan.linePayload := pl
+    |} (erase b (loopFuel readers fuel b i want idxKind idx pl))
+b : list nat
+i, idx : nat
+pl : LinePayload
+enough : length b - i <= S fuel
+bounded : 1 <= 3
+inside : i < length b
+suffix : skipn i b = ScanCursor.byteAt b i :: skipn (S i) b
+ws : Scan.isWs (ScanCursor.byteAt b i) = false
+close : (ScanCursor.byteAt b i =? 125) = false
+comma : (ScanCursor.byteAt b i =? 44) = false
+quote : (ScanCursor.byteAt b i =? 34) = true
+keybody :
+  Scan.naiveKeyBody (skipn (S i) b) =
+  Some
+    (firstn (ScanCursorKey.keyEnd b (i + 1) - (i + 1)) (skipn (i + 1) b),
+     skipn (S (ScanCursorKey.keyEnd b (i + 1))) b)
+key_failed : ScanCursorKey.keyEnd b (i + 1) <> 0
+key_lo : i + 1 <= ScanCursorKey.keyEnd b (i + 1)
+key_hi : ScanCursorKey.keyEnd b (i + 1) < length b
+key_bool : (ScanCursorKey.keyEnd b (i + 1) =? 0) = false
+v := ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1)) : nat
+value_failed : (v =? i) = false
+valuebody :
+  Scan.naiveValue (skipn (S (ScanCursorKey.keyEnd b (i + 1))) b) =
+  Some (skipn v b)
+key : Key
+classified :
+  key = ScanFastKey.keyAt b i (ScanCursorKey.keyEnd b (i + 1) - (i + 1))
+classifier :
+  key =
+  Scan.keyOf
+    (firstn (ScanCursorKey.keyEnd b (i + 1) - (i + 1)) (skipn (i + 1) b))
+ik : IdxKey
+index_key : Scan.indexKey key = Some ik
+duplicate : 1 <> 0
+Unable to unify "Scan.Finished (erase b (Failure duplicateKey i))" with
+ "match index 1 idx with
+  | Some _ =>
+      Scan.Finished
+        (err duplicateKey (ScanCursor.byteAt b i :: skipn (S i) b))
+  | None =>
+      match Scan.naiveNum (skipn v b) with
+      | Some (n, r) =>
+          Scan.Continue r
+            {|
+              Scan.lineWant := false;
+              Scan.lineIndex := Some (ik, n);
+              Scan.linePayload := pl
+            |}
+      | None => Scan.Finished (err expectedNat (skipn v b))
+      end
+  end".
+
+EXIT 1 seconds=0.51 peakKiB=181596
+BUILD ScanCursorLineControl
+Closed under the global context
+EXIT 0 seconds=3.49 peakKiB=215916
+BUILD ScanCursorHints
+Closed under the global context
+EXIT 0 seconds=8.34 peakKiB=219144
+BUILD ScanCursorHintsWord
+Closed under the global context
+EXIT 0 seconds=4.67 peakKiB=234196
+BUILD ScanCursorDefDecl
+Closed under the global context
+EXIT 0 seconds=5.58 peakKiB=282132
+BUILD ScanCursorDefDeclWord
+Closed under the global context
+EXIT 0 seconds=7.58 peakKiB=304560
+BUILD ScanCursorLineControl
+Closed under the global context
+EXIT 0 seconds=3.38 peakKiB=215552
+BUILD ScanCursorLineForward
+File "./ScanCursorLineForward.v", line 46, characters 82-84:
+Error: Syntax Error: Lexer: Undefined token
+
+EXIT 1 seconds=0.72 peakKiB=164704
+BUILD ScanCursorLineForward
+File "./ScanCursorLineForward.v", line 49, characters 61-67:
+Error: Cannot infer the implicit parameter A of length whose type is "Type".
+
+EXIT 1 seconds=0.73 peakKiB=164388
+BUILD ScanCursorLineForward
+File "./ScanCursorLineForward.v", line 69, characters 1-88:
+Error: Not convertible.
+
+EXIT 1 seconds=0.77 peakKiB=166192
+BUILD ScanCursorLineForward
+File "./ScanCursorLineForward.v", line 69, characters 1-88:
+Error: Not convertible.
+
+EXIT 1 seconds=0.77 peakKiB=167704
+BUILD ScanCursorLineForward
+File "./ScanCursorLineForward.v", line 39, characters 53-64:
+Error: In environment
+l, rest : list nat
+Unable to unify "headList (123 :: rest)" with
+ "match
+    Scan.run Scan.lineStep rest
+      {|
+        Scan.lineWant := true;
+        Scan.lineIndex := None;
+        Scan.linePayload := LPAbsent
+      |}
+  with
+  | ok value l2 =>
+      match Scan.dropWhile Scan.isWs l2 with
+      | [] => ok (value, None) []
+      | 0 :: rest => err trailing (0 :: rest)
+      | 1 :: rest => err trailing (1 :: rest)
+      | 2 :: rest => err trailing (2 :: rest)
+      | 3 :: rest => err trailing (3 :: rest)
+      | 4 :: rest => err trailing (4 :: rest)
+      | 5 :: rest => err trailing (5 :: rest)
+      | 6 :: rest => err trailing (6 :: rest)
+      | 7 :: rest => err trailing (7 :: rest)
+      | 8 :: rest => err trailing (8 :: rest)
+      | 9 :: rest => err trailing (9 :: rest)
+      | 10 :: rest => ok (value, Some rest) rest
+      | S (S (S (S (S (S (S (S (S (S (S n10)))))))))) :: rest =>
+          err trailing
+            (S (S (S (S (S (S (S (S (S (S (S n10)))))))))) :: rest)
+      end
+  | err t r => err t r
+  end".
+
+EXIT 1 seconds=1.66 peakKiB=165668
+BUILD ScanCursorLineForward
+File "./ScanCursorLineForward.v", line 40, characters 101-112:
+Error:
+In environment
+l, rest : list nat
+tag : ErrTag
+rest0 : Bytes
+Unable to unify "bodyList rest" with "err tag rest0".
+
+EXIT 1 seconds=1.70 peakKiB=165732
+BUILD ScanCursorLineForward
+Closed under the global context
+EXIT 0 seconds=3.56 peakKiB=175732
+BUILD ScanCursorPayload
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=8.86 peakKiB=319572
+BUILD ScanFastLineLoop
+File "./ScanFastLineLoop.v", line 111, characters 1-166:
+Error: No matching clauses for match.
+
+EXIT 1 seconds=0.94 peakKiB=194492
+BUILD ScanFastLineLoop
+(loopFuel fuel b position false idxKind idx (LPExpr value) =
+ (if i <? position
+  then
+   ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b position
+     false idxKind idx (LPExpr value)
+  else Failure noProgress i))
+(Failure noProgress i =
+ (if i <? position
+  then
+   ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b position
+     false idxKind idx (LPExpr value)
+  else Failure noProgress i))
+(loopFuel fuel b position false idxKind idx (LPDecl value) =
+ (if i <? position
+  then
+   ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b position
+     false idxKind idx (LPDecl value)
+  else Failure noProgress i))
+(Failure noProgress i =
+ (if i <? position
+  then
+   ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b position
+     false idxKind idx (LPDecl value)
+  else Failure noProgress i))
+(Failure expectedNat
+   (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1))) =
+ match
+   ScanCursorObject.mapResult (fun n : nat => LPExpr (ERBvar n))
+     (ScanCursorObjectReaders.natural b
+        (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1))))
+ with
+ | Success payload e =>
+     if i <? e
+     then
+      ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b e false
+        idxKind idx payload
+     else Failure noProgress i
+ | Failure tag position => Failure tag position
+ end)
+(loopFuel fuel b
+   (ScanCursorNumber.numEnd b
+      (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1))))
+   false idxKind idx
+   (LPExpr
+      (ERBvar
+         (ScanCursorWord.readNatAt b
+            (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1)))
+            (ScanCursorNumber.numEnd b
+               (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1))))))) =
+ match
+   ScanCursorObject.mapResult (fun n : nat => LPExpr (ERBvar n))
+     (ScanCursorObjectReaders.natural b
+        (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1))))
+ with
+ | Success payload e =>
+     if i <? e
+     then
+      ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b e false
+        idxKind idx payload
+     else Failure noProgress i
+ | Failure tag position => Failure tag position
+ end)
+(Failure noProgress i =
+ match
+   ScanCursorObject.mapResult (fun n : nat => LPExpr (ERBvar n))
+     (ScanCursorObjectReaders.natural b
+        (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1))))
+ with
+ | Success payload e =>
+     if i <? e
+     then
+      ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b e false
+        idxKind idx payload
+     else Failure noProgress i
+ | Failure tag position => Failure tag position
+ end)
+(loopFuel fuel b position false idxKind idx (LPExpr value) =
+ (if i <? position
+  then
+   ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b position
+     false idxKind idx (LPExpr value)
+  else Failure noProgress i))
+(Failure noProgress i =
+ (if i <? position
+  then
+   ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b position
+     false idxKind idx (LPExpr value)
+  else Failure noProgress i))
+(loopFuel fuel b position false idxKind idx (LPDecl value) =
+ (if i <? position
+  then
+   ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b position
+     false idxKind idx (LPDecl value)
+  else Failure noProgress i))
+(Failure noProgress i =
+ (if i <? position
+  then
+   ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b position
+     false idxKind idx (LPDecl value)
+  else Failure noProgress i))
+(loopFuel fuel b position false idxKind idx (LPExpr value) =
+ (if i <? position
+  then
+   ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b position
+     false idxKind idx (LPExpr value)
+  else Failure noProgress i))
+(Failure noProgress i =
+ (if i <? position
+  then
+   ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b position
+     false idxKind idx (LPExpr value)
+  else Failure noProgress i))
+(match value with
+ | [] =>
+     Failure expectedList
+       (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1)))
+ | [a] =>
+     Failure expectedList
+       (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1)))
+ | [a; d] =>
+     loopFuel fuel b position false idxKind idx (LPLevel (LRIMax a d))
+ | a :: d :: _ :: _ =>
+     Failure expectedList
+       (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1)))
+ end =
+ match
+   ScanCursorPayload.levelPair true b
+     (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1)))
+ with
+ | Success payload e =>
+     if i <? e
+     then
+      ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b e false
+        idxKind idx payload
+     else Failure noProgress i
+ | Failure tag position => Failure tag position
+ end)
+(match value with
+ | [_; _] => Failure noProgress i
+ | _ =>
+     Failure expectedList
+       (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1)))
+ end =
+ match
+   ScanCursorPayload.levelPair true b
+     (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1)))
+ with
+ | Success payload e =>
+     if i <? e
+     then
+      ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b e false
+        idxKind idx payload
+     else Failure noProgress i
+ | Failure tag position => Failure tag position
+ end)
+(Failure tag position =
+ match
+   ScanCursorPayload.levelPair true b
+     (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1)))
+ with
+ | Success payload e =>
+     if i <? e
+     then
+      ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b e false
+        idxKind idx payload
+     else Failure noProgress i
+ | Failure tag position => Failure tag position
+ end)
+(loopFuel fuel b position false idxKind idx (LPDecl value) =
+ (if i <? position
+  then
+   ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b position
+     false idxKind idx (LPDecl value)
+  else Failure noProgress i))
+(Failure noProgress i =
+ (if i <? position
+  then
+   ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b position
+     false idxKind idx (LPDecl value)
+  else Failure noProgress i))
+(loopFuel fuel b position false idxKind idx (LPExpr value) =
+ (if i <? position
+  then
+   ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b position
+     false idxKind idx (LPExpr value)
+  else Failure noProgress i))
+(Failure noProgress i =
+ (if i <? position
+  then
+   ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b position
+     false idxKind idx (LPExpr value)
+  else Failure noProgress i))
+(loopFuel fuel b position false idxKind idx (LPExpr value) =
+ (if i <? position
+  then
+   ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b position
+     false idxKind idx (LPExpr value)
+  else Failure noProgress i))
+(Failure noProgress i =
+ (if i <? position
+  then
+   ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b position
+     false idxKind idx (LPExpr value)
+  else Failure noProgress i))
+(match value with
+ | [] =>
+     Failure expectedList
+       (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1)))
+ | [a] =>
+     Failure expectedList
+       (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1)))
+ | [a; d] => loopFuel fuel b position false idxKind idx (LPLevel (LRMax a d))
+ | a :: d :: _ :: _ =>
+     Failure expectedList
+       (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1)))
+ end =
+ match
+   ScanCursorPayload.levelPair false b
+     (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1)))
+ with
+ | Success payload e =>
+     if i <? e
+     then
+      ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b e false
+        idxKind idx payload
+     else Failure noProgress i
+ | Failure tag position => Failure tag position
+ end)
+(match value with
+ | [_; _] => Failure noProgress i
+ | _ =>
+     Failure expectedList
+       (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1)))
+ end =
+ match
+   ScanCursorPayload.levelPair false b
+     (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1)))
+ with
+ | Success payload e =>
+     if i <? e
+     then
+      ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b e false
+        idxKind idx payload
+     else Failure noProgress i
+ | Failure tag position => Failure tag position
+ end)
+(Failure tag position =
+ match
+   ScanCursorPayload.levelPair false b
+     (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1)))
+ with
+ | Success payload e =>
+     if i <? e
+     then
+      ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b e false
+        idxKind idx payload
+     else Failure noProgress i
+ | Failure tag position => Failure tag position
+ end)
+(Failure expectedObject
+   (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1))) =
+ match
+   ScanCursorHeader.scanHeader b
+     (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1)))
+ with
+ | Success payload e =>
+     if i <? e
+     then
+      ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b e false
+        idxKind idx payload
+     else Failure noProgress i
+ | Failure tag position => Failure tag position
+ end)
+(Failure expectedObject
+   (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1))) =
+ match
+   ScanCursorHeader.scanHeader b
+     (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1)))
+ with
+ | Success payload e =>
+     if i <? e
+     then
+      ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b e false
+        idxKind idx payload
+     else Failure noProgress i
+ | Failure tag position => Failure tag position
+ end)
+(loopFuel fuel b
+   (ScanCursorBraced.skipBraced b
+      (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1)) + 1) 0)
+   false idxKind idx LPHeader =
+ match
+   ScanCursorHeader.scanHeader b
+     (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1)))
+ with
+ | Success payload e =>
+     if i <? e
+     then
+      ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b e false
+        idxKind idx payload
+     else Failure noProgress i
+ | Failure tag position => Failure tag position
+ end)
+(Failure noProgress i =
+ match
+   ScanCursorHeader.scanHeader b
+     (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1)))
+ with
+ | Success payload e =>
+     if i <? e
+     then
+      ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b e false
+        idxKind idx payload
+     else Failure noProgress i
+ | Failure tag position => Failure tag position
+ end)
+(loopFuel fuel b position false idxKind idx (LPExpr (ERNatVal value)) =
+ (if i <? position
+  then
+   ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b position
+     false idxKind idx (LPExpr (ERNatVal value))
+  else Failure noProgress i))
+(Failure noProgress i =
+ (if i <? position
+  then
+   ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b position
+     false idxKind idx (LPExpr (ERNatVal value))
+  else Failure noProgress i))
+(loopFuel fuel b position false idxKind idx (LPName value) =
+ (if i <? position
+  then
+   ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b position
+     false idxKind idx (LPName value)
+  else Failure noProgress i))
+(Failure noProgress i =
+ (if i <? position
+  then
+   ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b position
+     false idxKind idx (LPName value)
+  else Failure noProgress i))
+(loopFuel fuel b position false idxKind idx (LPDecl value) =
+ (if i <? position
+  then
+   ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b position
+     false idxKind idx (LPDecl value)
+  else Failure noProgress i))
+(Failure noProgress i =
+ (if i <? position
+  then
+   ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b position
+     false idxKind idx (LPDecl value)
+  else Failure noProgress i))
+(Failure expectedNat
+   (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1))) =
+ match
+   ScanCursorObject.mapResult (fun n : nat => LPLevel (LRParam n))
+     (ScanCursorObjectReaders.natural b
+        (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1))))
+ with
+ | Success payload e =>
+     if i <? e
+     then
+      ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b e false
+        idxKind idx payload
+     else Failure noProgress i
+ | Failure tag position => Failure tag position
+ end)
+(loopFuel fuel b
+   (ScanCursorNumber.numEnd b
+      (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1))))
+   false idxKind idx
+   (LPLevel
+      (LRParam
+         (ScanCursorWord.readNatAt b
+            (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1)))
+            (ScanCursorNumber.numEnd b
+               (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1))))))) =
+ match
+   ScanCursorObject.mapResult (fun n : nat => LPLevel (LRParam n))
+     (ScanCursorObjectReaders.natural b
+        (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1))))
+ with
+ | Success payload e =>
+     if i <? e
+     then
+      ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b e false
+        idxKind idx payload
+     else Failure noProgress i
+ | Failure tag position => Failure tag position
+ end)
+(Failure noProgress i =
+ match
+   ScanCursorObject.mapResult (fun n : nat => LPLevel (LRParam n))
+     (ScanCursorObjectReaders.natural b
+        (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1))))
+ with
+ | Success payload e =>
+     if i <? e
+     then
+      ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b e false
+        idxKind idx payload
+     else Failure noProgress i
+ | Failure tag position => Failure tag position
+ end)
+(loopFuel fuel b position false idxKind idx (LPExpr value) =
+ (if i <? position
+  then
+   ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b position
+     false idxKind idx (LPExpr value)
+  else Failure noProgress i))
+(Failure noProgress i =
+ (if i <? position
+  then
+   ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b position
+     false idxKind idx (LPExpr value)
+  else Failure noProgress i))
+(loopFuel fuel b position false idxKind idx (LPDecl value) =
+ (if i <? position
+  then
+   ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b position
+     false idxKind idx (LPDecl value)
+  else Failure noProgress i))
+(Failure noProgress i =
+ (if i <? position
+  then
+   ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b position
+     false idxKind idx (LPDecl value)
+  else Failure noProgress i))
+(Failure expectedNat
+   (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1))) =
+ match
+   ScanCursorObject.mapResult (fun n : nat => LPExpr (ERSort n))
+     (ScanCursorObjectReaders.natural b
+        (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1))))
+ with
+ | Success payload e =>
+     if i <? e
+     then
+      ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b e false
+        idxKind idx payload
+     else Failure noProgress i
+ | Failure tag position => Failure tag position
+ end)
+(loopFuel fuel b
+   (ScanCursorNumber.numEnd b
+      (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1))))
+   false idxKind idx
+   (LPExpr
+      (ERSort
+         (ScanCursorWord.readNatAt b
+            (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1)))
+            (ScanCursorNumber.numEnd b
+               (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1))))))) =
+ match
+   ScanCursorObject.mapResult (fun n : nat => LPExpr (ERSort n))
+     (ScanCursorObjectReaders.natural b
+        (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1))))
+ with
+ | Success payload e =>
+     if i <? e
+     then
+      ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b e false
+        idxKind idx payload
+     else Failure noProgress i
+ | Failure tag position => Failure tag position
+ end)
+(Failure noProgress i =
+ match
+   ScanCursorObject.mapResult (fun n : nat => LPExpr (ERSort n))
+     (ScanCursorObjectReaders.natural b
+        (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1))))
+ with
+ | Success payload e =>
+     if i <? e
+     then
+      ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b e false
+        idxKind idx payload
+     else Failure noProgress i
+ | Failure tag position => Failure tag position
+ end)
+(loopFuel fuel b position false idxKind idx (LPName value) =
+ (if i <? position
+  then
+   ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b position
+     false idxKind idx (LPName value)
+  else Failure noProgress i))
+(Failure noProgress i =
+ (if i <? position
+  then
+   ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b position
+     false idxKind idx (LPName value)
+  else Failure noProgress i))
+(loopFuel fuel b position false idxKind idx (LPExpr (ERStrVal value)) =
+ (if i <? position
+  then
+   ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b position
+     false idxKind idx (LPExpr (ERStrVal value))
+  else Failure noProgress i))
+(Failure noProgress i =
+ (if i <? position
+  then
+   ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b position
+     false idxKind idx (LPExpr (ERStrVal value))
+  else Failure noProgress i))
+(Failure expectedNat
+   (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1))) =
+ match
+   ScanCursorObject.mapResult (fun n : nat => LPLevel (LRSucc n))
+     (ScanCursorObjectReaders.natural b
+        (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1))))
+ with
+ | Success payload e =>
+     if i <? e
+     then
+      ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b e false
+        idxKind idx payload
+     else Failure noProgress i
+ | Failure tag position => Failure tag position
+ end)
+(loopFuel fuel b
+   (ScanCursorNumber.numEnd b
+      (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1))))
+   false idxKind idx
+   (LPLevel
+      (LRSucc
+         (ScanCursorWord.readNatAt b
+            (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1)))
+            (ScanCursorNumber.numEnd b
+               (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1))))))) =
+ match
+   ScanCursorObject.mapResult (fun n : nat => LPLevel (LRSucc n))
+     (ScanCursorObjectReaders.natural b
+        (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1))))
+ with
+ | Success payload e =>
+     if i <? e
+     then
+      ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b e false
+        idxKind idx payload
+     else Failure noProgress i
+ | Failure tag position => Failure tag position
+ end)
+(Failure noProgress i =
+ match
+   ScanCursorObject.mapResult (fun n : nat => LPLevel (LRSucc n))
+     (ScanCursorObjectReaders.natural b
+        (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1))))
+ with
+ | Success payload e =>
+     if i <? e
+     then
+      ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b e false
+        idxKind idx payload
+     else Failure noProgress i
+ | Failure tag position => Failure tag position
+ end)
+(loopFuel fuel b position false idxKind idx (LPDecl value) =
+ (if i <? position
+  then
+   ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b position
+     false idxKind idx (LPDecl value)
+  else Failure noProgress i))
+(Failure noProgress i =
+ (if i <? position
+  then
+   ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b position
+     false idxKind idx (LPDecl value)
+  else Failure noProgress i))
+File "./ScanFastLineLoop.v", line 112, characters 1-166:
+Error: No matching clauses for match.
+
+EXIT 1 seconds=0.98 peakKiB=196548
+BUILD ScanFastLineLoop
+(loopFuel fuel b position false idxKind idx (LPLevel (LRIMax a d)) =
+ Failure noProgress i)
+(Failure noProgress i =
+ ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b position
+   false idxKind idx (LPLevel (LRIMax a d)))
+(loopFuel fuel b position false idxKind idx (LPLevel (LRMax a d)) =
+ Failure noProgress i)
+(Failure noProgress i =
+ ScanCursorLineControl.loopFuel ScanCursorPayload.readers fuel b position
+   false idxKind idx (LPLevel (LRMax a d)))
+File "./ScanFastLineLoop.v", line 118, characters 0-4:
+Error:  (in proof loop_spec): Attempt to save an incomplete proof
+(there are remaining open goals).
+
+EXIT 1 seconds=0.98 peakKiB=194892
+BUILD ScanFastLineLoop
+File "./ScanFastLineLoop.v", line 120, characters 100-125:
+Error:
+In environment
+b : Bytes
+i : nat
+want : bool
+idxKind, idx : nat
+pl : LinePayload
+H : idxKind <= 3
+Unable to unify
+ "match ScanCursorPayload.readers ?key with
+  | Some current =>
+      match Scan.payloadParser ?key with
+      | Some old =>
+          forall (b : Bytes) (i : nat),
+          erase b (current b i) = old (skipn i b)
+      | None => False
+      end
+  | None =>
+      match Scan.payloadParser ?key with
+      | Some _ => False
+      | None => True
+      end
+  end"
+with
+ "forall key : Key,
+  match ScanCursorPayload.readers key with
+  | Some current =>
+      match Scan.payloadParser key with
+      | Some old =>
+          forall (b : Bytes) (i : nat),
+          erase b (current b i) = old (skipn i b)
+      | None => False
+      end
+  | None =>
+      match Scan.payloadParser key with
+      | Some _ => False
+      | None => True
+      end
+  end".
+
+EXIT 1 seconds=1.57 peakKiB=208276
+BUILD ScanFastLibraryStrName

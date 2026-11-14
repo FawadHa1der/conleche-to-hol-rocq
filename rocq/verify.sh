@@ -2379,6 +2379,43 @@ coqc -R . ConLeche ScanCursorLetExprWord.v
 coqc -R . ConLeche ScanCursorStrName.v
 coqc -R . ConLeche ScanCursorStrNameWord.v
 coqc -R . ConLeche ScanObjectFidelityTests.v
+coqc -R . ConLeche ScanUtf8Encode.v
+coqc -R . ConLeche ScanFastLibraryUnescape.v
+coqc -R . ConLeche ScanFastLibraryWord.v
+coqc -R . ConLeche ScanFastLibraryString.v
+coqc -R . ConLeche ScanCursorBraced.v
+coqc -R . ConLeche ScanCursorBracedWord.v
+coqc -R . ConLeche ScanCursorHeader.v
+coqc -R . ConLeche ScanHeaderFidelityTests.v
+coqc -R . ConLeche ScanHintsErrorTests.v
+coqc -R . ConLeche ScanCursorIndCtor.v
+coqc -R . ConLeche ScanCursorIndCtorWord.v
+coqc -R . ConLeche ScanCursorIndCtorList.v
+coqc -R . ConLeche ScanCursorIndCtorListWord.v
+coqc -R . ConLeche ScanCursorIndType.v
+coqc -R . ConLeche ScanCursorIndTypeWord.v
+coqc -R . ConLeche ScanCursorIndTypeList.v
+coqc -R . ConLeche ScanCursorIndTypeListWord.v
+coqc -R . ConLeche ScanCursorIndRec.v
+coqc -R . ConLeche ScanCursorIndRecWord.v
+coqc -R . ConLeche ScanCursorIndRecList.v
+coqc -R . ConLeche ScanCursorIndRecListWord.v
+coqc -R . ConLeche ScanInductiveObjectTests.v
+coqc -R . ConLeche ScanCursorAxiomDecl.v
+coqc -R . ConLeche ScanCursorAxiomDeclWord.v
+coqc -R . ConLeche ScanCursorThmDecl.v
+coqc -R . ConLeche ScanCursorThmDeclWord.v
+coqc -R . ConLeche ScanCursorOpaqueDecl.v
+coqc -R . ConLeche ScanCursorOpaqueDeclWord.v
+coqc -R . ConLeche ScanCursorQuotDecl.v
+coqc -R . ConLeche ScanCursorQuotDeclWord.v
+coqc -R . ConLeche ScanCursorIndDecl.v
+coqc -R . ConLeche ScanCursorIndDeclWord.v
+coqc -R . ConLeche ScanCursorHints.v
+coqc -R . ConLeche ScanCursorHintsWord.v
+coqc -R . ConLeche ScanCursorDefDecl.v
+coqc -R . ConLeche ScanCursorDefDeclWord.v
+coqc -R . ConLeche ScanCursorLineControl.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -4704,6 +4741,43 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.ScanCursorLetExprWord \
   ConLeche.ScanCursorStrName \
   ConLeche.ScanCursorStrNameWord \
-  ConLeche.ScanObjectFidelityTests
+  ConLeche.ScanObjectFidelityTests \
+  ConLeche.ScanUtf8Encode \
+  ConLeche.ScanFastLibraryUnescape \
+  ConLeche.ScanFastLibraryWord \
+  ConLeche.ScanFastLibraryString \
+  ConLeche.ScanCursorBraced \
+  ConLeche.ScanCursorBracedWord \
+  ConLeche.ScanCursorHeader \
+  ConLeche.ScanHeaderFidelityTests \
+  ConLeche.ScanHintsErrorTests \
+  ConLeche.ScanCursorIndCtor \
+  ConLeche.ScanCursorIndCtorWord \
+  ConLeche.ScanCursorIndCtorList \
+  ConLeche.ScanCursorIndCtorListWord \
+  ConLeche.ScanCursorIndType \
+  ConLeche.ScanCursorIndTypeWord \
+  ConLeche.ScanCursorIndTypeList \
+  ConLeche.ScanCursorIndTypeListWord \
+  ConLeche.ScanCursorIndRec \
+  ConLeche.ScanCursorIndRecWord \
+  ConLeche.ScanCursorIndRecList \
+  ConLeche.ScanCursorIndRecListWord \
+  ConLeche.ScanInductiveObjectTests \
+  ConLeche.ScanCursorAxiomDecl \
+  ConLeche.ScanCursorAxiomDeclWord \
+  ConLeche.ScanCursorThmDecl \
+  ConLeche.ScanCursorThmDeclWord \
+  ConLeche.ScanCursorOpaqueDecl \
+  ConLeche.ScanCursorOpaqueDeclWord \
+  ConLeche.ScanCursorQuotDecl \
+  ConLeche.ScanCursorQuotDeclWord \
+  ConLeche.ScanCursorIndDecl \
+  ConLeche.ScanCursorIndDeclWord \
+  ConLeche.ScanCursorHints \
+  ConLeche.ScanCursorHintsWord \
+  ConLeche.ScanCursorDefDecl \
+  ConLeche.ScanCursorDefDeclWord \
+  ConLeche.ScanCursorLineControl
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
