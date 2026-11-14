@@ -1,0 +1,44 @@
+{
+  "recorded_utc": "2026-11-14T01:29:02.380570+00:00",
+  "command": "HOL_KEEP_BUILD=1 HOLLIGHT_DIR=/usr/share/hol-light ./hol-light/verify.sh",
+  "exit_code": 0,
+  "log": "logs/source-case16-hol.log",
+  "theorems": [
+    "SOURCE_NTH_DEFAULT_EXACT",
+    "SOURCE_CASE_VALUE_INJECTION",
+    "SOURCE_CASE_VALUE_TYPED",
+    "SOURCE_CASE_FUNCTION_TYPED",
+    "SOURCE_CASE_FUNCTION_IOTA",
+    "SOURCE_CASE_OUTPUT_EXISTS",
+    "SOURCE_ERASED_CASE_SELECTED",
+    "SOURCE_ERASED_CASE_TYPED",
+    "SOURCE_ERASED_CASE_UNIQUE",
+    "SOURCE_FIBRE_CASE_TYPED",
+    "SOURCE_FIBRE_CASE_IOTA",
+    "SOURCE_FIBRE_ELIMINATOR_TYPED",
+    "SOURCE_FIBRE_ELIMINATOR_IOTA",
+    "SOURCE_CASE_OUTPUT_POINT",
+    "SOURCE_CASE_OUTPUT_PROOF_UNIQUE",
+    "SOURCE_ERASED_CASE_PROOF_IOTA"
+  ],
+  "new_theorem_count": 16,
+  "kernel_log_sha256": "b39210328ae3e98ff51a5ec5bebf7373bc8efc06dfa60a6064718ad7b058e876",
+  "source_sha256": {
+    "hol-light/source_case_values.ml": "95b899218f56b291527eeb0edd421f1048b7c95243ab3a9ac4fdf750fe75a6d5",
+    "hol-light/source_case_erased.ml": "2ebc8ef6778052803e27fa4749231ede3dca1fa509ecf50c70f22840d2165b65",
+    "hol-light/source_fibre_eliminator.ml": "1934315dcaacbb62ddadf2d01760dca0782121786be8540bb1b862dad171affc",
+    "hol-light/source_case_proofs.ml": "f4bb63637f9785014aabae41666323cd9e5f60f99fa569ee432215d8f256924a",
+    "hol-light/verify.sh": "41b350e6bbb214cfe9732af6a9aa388f62f489e1125039db4320ab378a1a10ec",
+    "verification/emit_hol_prelude.py": "64bfea43be7fc26b3e514d38a05703eeb28506e3f9b4c459e3e5931856a5bef3"
+  },
+  "retained_build": "/tmp/verify-con-leche.brFK7Q",
+  "snapshot_note": "Root independently checked six live/build inputs, 836 prior copied files, five auxiliary source hashes and six prelude snapshots against the successfully replayed corrected-foundation prelude.",
+  "scope": "Constructs a dependent case eliminator over the original normalized block fibres. Strict fibres recover the exact constructor tag and typed field payload; erased fibres use a chosen branch output. Dependent typing and strict iota are proved; erased iota explicitly requires branch agreement, and Prop-result agreement is derived from graded membership. Source-generated motive/minor typing contracts, large-Prop elimination agreement, complete generated recursor installation and general recursive carriers remain separate obligations. This checkpoint does not claim accepted whole-checker semantics.",
+  "checker_foundation_closed_theorems": 74,
+  "separate_prelude_replay": {
+    "status": "passed",
+    "retained_build": "/tmp/verify-pinned-prelude.CwHX7L",
+    "checkpoint": "verification/logs/hol-corrected-foundation-prelude-checkpoint.json",
+    "checkpoint_sha256": "c6675d2d368e677c0e2bf3a9700fb8576f5661e3ec35e0d7750694537eb866fe"
+  }
+}
