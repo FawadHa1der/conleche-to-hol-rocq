@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-14T06:24:14.014503+00:00",
+  "recorded_utc": "2026-11-14T06:35:22.397973+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -3947,12 +3947,25 @@
       "log": "logs/checker-front-literals-target-kernel.log",
       "manifest": "x64/checker-front-literals-checkpoint.json",
       "scope": "Target-only audit with exact audited dependency reuse. Four pinned functions Fn1024 match_lit,Fn1025 match_word,Fn1482 scan_binder_info andFn1483 scan_bool equal the proved syntax including the exact ROM tables. Every successful actual scan_bool call equals the complete source Boolean result encoding (true,false,failure and cursor); every successful scan_binder_info call equals the complete direct source spelling switch. Both restore complete caller state. Literal matching agrees with ScanCursorLiteral for every input cursor word, under only input length<2^64 and exact nonzero ROM slice bounds. Ordered first-missing-byte zero failure prevents later index wrap; no extra lookahead-room premise remains. Whole specialized sub_val/sub_rec/record loops, initialization and final staged checker acceptance remain open."
+    },
+    "rocq_accepted_window_invariant": {
+      "command": "Verify2554 prior pairs, compile10 additions and recursively kernel-check2564 modules",
+      "exit_code": 0,
+      "log": "logs/rocq-accepted-window-invariant-kernel.log",
+      "manifest": "logs/rocq-accepted-window-invariant-checkpoint.json",
+      "scope": "The actual scanned chunks embed at their original window offsets. Exact startsGo/ofRound0/after0 and setLate/fullAt operations are transcribed. Successful after0 over actual pending-cleared round0 outputs constructs source WinInv. Its starts equal original serial counters, stored entries are Good, and its exact geometry and earlier-entry/initial-late contracts establish the audited roundR hypotheses. Installing actual successful later-round outputs preserves WinInv using the source owner pending and RRok contracts. Full completed-window GoodTabs/serial publication, owner scheduling/protocol and native execution remain to be connected."
+    },
+    "rounds_window_boundary": {
+      "command": "python3 verification/check_rounds_window_boundary.py",
+      "exit_code": 0,
+      "log": "logs/rounds-window-source-boundary.json",
+      "scope": "The actual scanned chunks embed at their original window offsets. Exact startsGo/ofRound0/after0 and setLate/fullAt operations are transcribed. Successful after0 over actual pending-cleared round0 outputs constructs source WinInv. Its starts equal original serial counters, stored entries are Good, and its exact geometry and earlier-entry/initial-late contracts establish the audited roundR hypotheses. Installing actual successful later-round outputs preserves WinInv using the source owner pending and RRok contracts. Full completed-window GoodTabs/serial publication, owner scheduling/protocol and native execution remain to be connected."
     }
   },
   "latest_source_sha256": {
     ".gitignore": "3825cfb3882e456a024b27ef8b7ae3db89a92ee9a13c1acaa6f24dbb42c3b810",
-    "rocq/verify.sh": "5aedf86f07b2651706e106832e2f8105ee18d25d28a62eefe58749d64d867774",
-    "rocq/_CoqProject": "8c1402b59a1946f9d680de47c7791282756fafa4c3a7848cb2850dbcd7bb7a3c",
+    "rocq/verify.sh": "d4c3d8283591cd1d2eef5f3f1ee2d207b2ae1cfb6d09ad04481ef8e49fd4feeb",
+    "rocq/_CoqProject": "8c1e51bc657417ebec8b8610ac40cfdaa63c1da7d0947e422e7bffbee9535998",
     "hol-light/build_foundation.sh": "e5243ecd343c6bfec2736918a9c5a7112302cc3e21e96c2b4a2dd22ef595acdd",
     "hol-light/verify.sh": "ed25ce2ff993575fb739744e2b402195aaa01e196f302e5d7f56fcf03d149ce6",
     "hol-light/core_audit.ml": "ff48110179e5731ae4a56aaac6aca230e27392e08b39463342a40e8dca1ea925",
@@ -9913,7 +9926,19 @@
     "rocq/AguaLFrontSourceMatchValue.v": "d88f0c6b5dd0ce55e251710b5f58a285bcf7b2c322fb7634afa4136fffb80f71",
     "rocq/AguaLFrontSourceMatchSlices.v": "f61266a27144f09200dc557a21a02ed2e74ba01fbb9026578c63e34707f34c71",
     "rocq/AguaLFrontSourceBool.v": "4cbe5a15566c08370378980b32722dcb1188ba2a1080a1749551fbf4b64c55d1",
-    "rocq/AguaLFrontSourceBinder.v": "5adca45d0e2af5a1477cba0e4fd7a3e748e4ebcf2e6d7cfcb811a7a08e76e004"
+    "rocq/AguaLFrontSourceBinder.v": "5adca45d0e2af5a1477cba0e4fd7a3e748e4ebcf2e6d7cfcb811a7a08e76e004",
+    "rocq/ExportRoundsChunkOffsets.v": "9ade783e22c3f4984be464adb0501f452b8e4ba4b4ca258a1ece69cc89136a58",
+    "rocq/ExportRoundsStarts.v": "5fa6dad48de0dafd41ef91e2e8b7be63fdcaa20c8e4abf9f28cee8809423cdf0",
+    "rocq/ExportRoundsAssembly.v": "69881e4f1376c68a2aedcda2adfba77e1c2ec6e23c239e1413287da375d44017",
+    "rocq/ExportRoundsWindowInvariant.v": "e2b3182ed514c4b5be7e83f917f659cebb3a49ae6c7183aeabfefb67e1908eb6",
+    "rocq/ExportRoundsWindowSelect.v": "046582ae5b17f3c8df7e290ab734e780772d5f32d1a115df0a26e87e9828b39e",
+    "rocq/ExportRoundsWindowStarts.v": "77ec7b5312aa009c042c8ec860747f2a9107f54fe4bf89134ec5e70e86e142c7",
+    "rocq/ExportRoundsWindowStore.v": "d14ab0e5a503811a3b85b2ce40851121961cd9a99521c994d67ea2e41bf09225",
+    "rocq/ExportRoundsWindowContext.v": "c0c0688417d77bd4dffc1a4e22ed4010fabf89c07ae4e57e5a41eaa7dbb15c58",
+    "rocq/ExportRoundsWindowRound.v": "acedbd3b5d1eed2b0bff49afe234ea102a19be185f93dec6392bf06c47386e8f",
+    "rocq/ExportRoundsWindowUpdate.v": "7dadb037cdd35de9d65a6a8a92402f1a821bfcefdd8947838d544588caca9e90",
+    "verification/check_rounds_window_boundary.py": "aaeab3b116fab5d61318a45627e80a497ae23a22d8106d0a2245e78b0611fc78",
+    "verification/logs/rounds-window-source-boundary.json": "94a72ad8d423ca7491ec5f6b41aa47ba39da6f9a08b53f211e1fbac70276b28f"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -12470,8 +12495,18 @@
     "rocq/ExportRoundsLaterStep.v": "5a61505f419e3427a78e9f745eb791103223b9d536435a8d5b9f0613f187d678",
     "rocq/ExportRoundsLaterRun.v": "dd68a5175433c95547e30fb3ebf781f4bfcdeaa10580da5b2ab29f797b6f74c1",
     "rocq/ExportRoundsLaterPending.v": "4869fde2ba032d215d8d1279111cb75e2176dba86ce81cdc145938fb1574b346",
-    "rocq/verify.sh": "5aedf86f07b2651706e106832e2f8105ee18d25d28a62eefe58749d64d867774",
-    "rocq/_CoqProject": "8c1402b59a1946f9d680de47c7791282756fafa4c3a7848cb2850dbcd7bb7a3c"
+    "rocq/ExportRoundsChunkOffsets.v": "9ade783e22c3f4984be464adb0501f452b8e4ba4b4ca258a1ece69cc89136a58",
+    "rocq/ExportRoundsStarts.v": "5fa6dad48de0dafd41ef91e2e8b7be63fdcaa20c8e4abf9f28cee8809423cdf0",
+    "rocq/ExportRoundsAssembly.v": "69881e4f1376c68a2aedcda2adfba77e1c2ec6e23c239e1413287da375d44017",
+    "rocq/ExportRoundsWindowInvariant.v": "e2b3182ed514c4b5be7e83f917f659cebb3a49ae6c7183aeabfefb67e1908eb6",
+    "rocq/ExportRoundsWindowSelect.v": "046582ae5b17f3c8df7e290ab734e780772d5f32d1a115df0a26e87e9828b39e",
+    "rocq/ExportRoundsWindowStarts.v": "77ec7b5312aa009c042c8ec860747f2a9107f54fe4bf89134ec5e70e86e142c7",
+    "rocq/ExportRoundsWindowStore.v": "d14ab0e5a503811a3b85b2ce40851121961cd9a99521c994d67ea2e41bf09225",
+    "rocq/ExportRoundsWindowContext.v": "c0c0688417d77bd4dffc1a4e22ed4010fabf89c07ae4e57e5a41eaa7dbb15c58",
+    "rocq/ExportRoundsWindowRound.v": "acedbd3b5d1eed2b0bff49afe234ea102a19be185f93dec6392bf06c47386e8f",
+    "rocq/ExportRoundsWindowUpdate.v": "7dadb037cdd35de9d65a6a8a92402f1a821bfcefdd8947838d544588caca9e90",
+    "rocq/verify.sh": "d4c3d8283591cd1d2eef5f3f1ee2d207b2ae1cfb6d09ad04481ef8e49fd4feeb",
+    "rocq/_CoqProject": "8c1e51bc657417ebec8b8610ac40cfdaa63c1da7d0947e422e7bffbee9535998"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",
@@ -13510,7 +13545,7 @@
     "kernel_log_sha256": "f738b5fd4b6396170b63760aa457c2adbc91673c2d656fd543117822bf4eb6e1"
   },
   "current_checked_boundaries": {
-    "rocq_main": "logs/rocq-later-round-execution-invariant-checkpoint.json",
+    "rocq_main": "logs/rocq-accepted-window-invariant-checkpoint.json",
     "hol_generated_semantics": "logs/hol-complete-pass-bounds-and-accepted-readings-checkpoint.json",
     "hol_corrected_prelude": "logs/hol-corrected-foundation-prelude-checkpoint.json",
     "x64_generic": "x64/front-literals-checkpoint.json",

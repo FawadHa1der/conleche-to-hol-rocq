@@ -50803,3 +50803,307 @@ BUILD ExportRoundsAssembly
 Closed under the global context
 Closed under the global context
 EXIT 0 seconds 0.5 peakKiB 439400
+BUILD ExportRoundsWindowInvariant
+File "./ExportRoundsWindowInvariant.v", line 64, characters 39-46:
+Error:
+In environment
+defaults : ExportRoundsZero.Defaults
+width : nat
+P : ExportRoundsPages.ExportRoundsPages.Prior
+c0 : ExportRoundsCounters.Ctr
+bs : list (list nat)
+os : list ExportRoundsZero.R0
+Length : length os = length bs
+c : nat
+b : list nat
+Outputs :
+  nth_error os c =
+  Some
+    (discard
+       (ExportRoundsZero.round0 defaults P c0 c
+          (ExportRoundsChunkOffsets.recsOf width b)))
+Checked :
+  ExportRoundsAssembly.after0 (ExportRoundsAssembly.ofRound0 defaults c0 os)
+    os =
+  true
+Found : nth_error bs c = Some b
+Bad :
+  ExportRoundsZero.bad
+    (discard
+       (ExportRoundsZero.round0 defaults P c0 c
+          (ExportRoundsChunkOffsets.recsOf width b))) =
+  false
+N :
+  ExportRoundsAssembly.firstOK Name
+    (ExportRoundsWindow.names (ExportRoundsAssembly.ofRound0 defaults c0 os))
+    c =
+  true
+L :
+  ExportRoundsAssembly.firstOK Level
+    (ExportRoundsWindow.levels (ExportRoundsAssembly.ofRound0 defaults c0 os))
+    c =
+  true
+E :
+  ExportRoundsAssembly.firstOK Expr
+    (ExportRoundsWindow.expressions
+       (ExportRoundsAssembly.ofRound0 defaults c0 os))
+    c =
+  true
+The term "Outputs" has type
+ "nth_error os c =
+  Some
+    (discard
+       (ExportRoundsZero.round0 defaults P c0 c
+          (ExportRoundsChunkOffsets.recsOf width b)))"
+while it is expected to have type
+ "nth_error os c =
+  Some
+    (ExportRoundsZero.round0 defaults P c0 c
+       (ExportRoundsChunkOffsets.recsOf width b))".
+
+EXIT 1 seconds 0.25 peakKiB 406176
+BUILD ExportRoundsWindowInvariant
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 456168
+BUILD ExportRoundsWindowSelect
+EXIT 0 seconds 0.25 peakKiB 443216
+BUILD ExportRoundsWindowStarts
+File "./ExportRoundsWindowStarts.v", line 15, characters 2-77:
+Error: Found no subterm matching
+"length (ExportRoundsSegment.keys (ExportRoundsLaterContext.segment A Sel W))"
+in the current goal.
+
+EXIT 1 seconds 0.25 peakKiB 371368
+BUILD ExportRoundsWindowStarts
+File "./ExportRoundsWindowStarts.v", line 26, characters 3-43:
+Error: Found no subterm matching
+"ExportRoundsStarts.spec (ExportRoundsSegment.keys seg)
+   (atTable (ExportRoundsWindow.c0 W) (table A Sel)) c"
+in the current goal.
+
+EXIT 1 seconds 0.25 peakKiB 388576
+BUILD ExportRoundsWindowStarts
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 459560
+BUILD ExportRoundsWindowStore
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 459124
+BUILD ExportRoundsWindowContext
+File "./ExportRoundsWindowContext.v", line 28, characters 1-98:
+Error: Found no subterm matching
+"nth c
+   (ExportRoundsSegment.tabs (ExportRoundsLaterContext.segment Name Names W))
+   (ExportRoundsChunkTable.blank Name)"
+in the current goal.
+
+EXIT 1 seconds 0.26 peakKiB 392080
+BUILD ExportRoundsWindowContext
+EXIT -15 seconds 70.71 peakKiB 805736
+BUILD ExportRoundsWindowContext
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 463660
+BUILD ExportRoundsWindowRound
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 462228
+BUILD ExportRoundsWindowUpdate
+File "./ExportRoundsWindowUpdate.v", line 55, characters 34-47:
+Error:
+In environment
+defaults : ExportRoundsZero.Defaults
+width : nat
+P : ExportRoundsPages.ExportRoundsPages.Prior
+bs : list (list nat)
+W : ExportRoundsWindow.Win
+os : list ExportRoundsLater.RR
+Inv : WinInv defaults width P bs W
+Length : length os = ExportRoundsWindow.chunks W
+Rounds :
+  forall (c : nat) (b : list nat) (r : ExportRoundsLater.RR),
+  nth_error bs c = Some b ->
+  nth_error os c = Some r -> RRok defaults width P W c b r
+c : nat
+b : list nat
+Found : nth_error bs c = Some b
+Bad :
+  ExportRoundsZero.bad
+    (ExportRoundsZero.round0 defaults P (ExportRoundsWindow.c0 W) c
+       (ExportRoundsChunkOffsets.recsOf width b)) =
+  false
+NT :
+  TabAt Name (ExportRoundsWindow.names W) c
+    (ExportRoundsZero.names
+       (ExportRoundsZero.round0 defaults P (ExportRoundsWindow.c0 W) c
+          (ExportRoundsChunkOffsets.recsOf width b)))
+    (ExportRoundsLate.LateOK Name
+       (ExportRoundsChunkOffsets.winCtx width P (ExportRoundsWindow.c0 W) bs)
+       ExportRoundsTagged.ExportRoundsTagged.NameValue
+       (ExportRoundsZero.names
+          (ExportRoundsZero.round0 defaults P (ExportRoundsWindow.c0 W) c
+             (ExportRoundsChunkOffsets.recsOf width b))))
+LT :
+  TabAt Level (ExportRoundsWindow.levels W) c
+    (ExportRoundsZero.levels
+       (ExportRoundsZero.round0 defaults P (ExportRoundsWindow.c0 W) c
+          (ExportRoundsChunkOffsets.recsOf width b)))
+    (ExportRoundsLate.LateOK Level
+       (ExportRoundsChunkOffsets.winCtx width P (ExportRoundsWindow.c0 W) bs)
+       ExportRoundsTagged.ExportRoundsTagged.LevelValue
+       (ExportRoundsZero.levels
+          (ExportRoundsZero.round0 defaults P (ExportRoundsWindow.c0 W) c
+             (ExportRoundsChunkOffsets.recsOf width b))))
+ET :
+  TabAt Expr (ExportRoundsWindow.expressions W) c
+    (ExportRoundsZero.expressions
+       (ExportRoundsZero.round0 defaults P (ExportRoundsWindow.c0 W) c
+          (ExportRoundsChunkOffsets.recsOf width b)))
+    (ExportRoundsLate.LateOK Expr
+       (ExportRoundsChunkOffsets.winCtx width P (ExportRoundsWindow.c0 W) bs)
+       ExportRoundsTagged.ExportRoundsTagged.ExprValue
+       (ExportRoundsZero.expressions
+          (ExportRoundsZero.round0 defaults P (ExportRoundsWindow.c0 W) c
+             (ExportRoundsChunkOffsets.recsOf width b))))
+N : ExportRoundsAssembly.firstOK Name (ExportRoundsWindow.names W) c = true
+L : ExportRoundsAssembly.firstOK Level (ExportRoundsWindow.levels W) c = true
+E :
+  ExportRoundsAssembly.firstOK Expr (ExportRoundsWindow.expressions W) c =
+  true
+Inside : c < length os
+Result : nth_error os c = Some (nth c os (ExportRoundsLater.initial W c))
+Round :
+  RRok defaults width P W c b (nth c os (ExportRoundsLater.initial W c))
+Unable to unify
+ "(exists T : ExportRoundsChunkTable.CTab ?A,
+     nth_error
+       (ExportRoundsSegment.tabs
+          (ExportRoundsLaterContext.segment ?A ?Sel
+             (ExportRoundsAssembly.setWindow ?W ?os)))
+       ?c =
+     Some T /\
+     ExportRoundsChunkTable.initial T =
+     ExportRoundsBuilder.ExportRoundsBuilder.data
+       (builder ?A ?Sel
+          (ExportRoundsZero.round0 ?defaults ?P (ExportRoundsWindow.c0 ?W) 
+             ?c (ExportRoundsChunkOffsets.recsOf ?width ?b))) /\
+     ExportRoundsChunkTable.late T =
+     ExportRoundsBuilder.ExportRoundsBuilder.late
+       (builder ?A ?Sel
+          (ExportRoundsZero.round0 ?defaults ?P (ExportRoundsWindow.c0 ?W) 
+             ?c (ExportRoundsChunkOffsets.recsOf ?width ?b))) /\
+     ExportRoundsChunkTable.slots T =
+     ExportRoundsBuilder.ExportRoundsBuilder.slots
+       (builder ?A ?Sel
+          (ExportRoundsZero.round0 ?defaults ?P (ExportRoundsWindow.c0 ?W) 
+             ?c (ExportRoundsChunkOffsets.recsOf ?width ?b))) /\
+     ExportRoundsLate.LateOK ?A
+       (ExportRoundsChunkOffsets.winCtx ?width ?P 
+          (ExportRoundsWindow.c0 ?W) ?bs)
+       (inject ?A ?Sel)
+       (builder ?A ?Sel
+          (ExportRoundsZero.round0 ?defaults ?P (ExportRoundsWindow.c0 ?W) 
+             ?c (ExportRoundsChunkOffsets.recsOf ?width ?b)))
+       (ExportRoundsChunkTable.values T) (ExportRoundsChunkTable.done T)) /\
+  nth_error
+    (ExportRoundsSegment.keys
+       (ExportRoundsLaterContext.segment ?A ?Sel
+          (ExportRoundsAssembly.setWindow ?W ?os)))
+    ?c =
+  Some
+    (ExportRoundsBuilder.ExportRoundsBuilder.keys 
+       ?A
+       (builder ?A ?Sel
+          (ExportRoundsZero.round0 ?defaults ?P (ExportRoundsWindow.c0 ?W) 
+             ?c (ExportRoundsChunkOffsets.recsOf ?width ?b))))"
+with
+ "(exists T : ExportRoundsChunkTable.CTab Name,
+     nth_error
+       (ExportRoundsSegment.tabs
+          (ExportRoundsWindow.names (ExportRoundsAssembly.setWindow W os)))
+       c =
+     Some T /\
+     ExportRoundsChunkTable.initial T =
+     ExportRoundsBuilder.ExportRoundsBuilder.data
+       (ExportRoundsZero.names
+          (ExportRoundsZero.round0 defaults P
+             (ExportRoundsWindow.c0 (ExportRoundsAssembly.setWindow W os)) c
+             (ExportRoundsChunkOffsets.recsOf width b))) /\
+     ExportRoundsChunkTable.late T =
+     ExportRoundsBuilder.ExportRoundsBuilder.late
+       (ExportRoundsZero.names
+          (ExportRoundsZero.round0 defaults P
+             (ExportRoundsWindow.c0 (ExportRoundsAssembly.setWindow W os)) c
+             (ExportRoundsChunkOffsets.recsOf width b))) /\
+     ExportRoundsChunkTable.slots T =
+     ExportRoundsBuilder.ExportRoundsBuilder.slots
+       (ExportRoundsZero.names
+          (ExportRoundsZero.round0 defaults P
+             (ExportRoundsWindow.c0 (ExportRoundsAssembly.setWindow W os)) c
+             (ExportRoundsChunkOffsets.recsOf width b))) /\
+     ExportRoundsLate.LateOK Name
+       (ExportRoundsChunkOffsets.winCtx width P
+          (ExportRoundsWindow.c0 (ExportRoundsAssembly.setWindow W os)) bs)
+       ExportRoundsTagged.ExportRoundsTagged.NameValue
+       (ExportRoundsZero.names
+          (ExportRoundsZero.round0 defaults P
+             (ExportRoundsWindow.c0 (ExportRoundsAssembly.setWindow W os)) c
+             (ExportRoundsChunkOffsets.recsOf width b)))
+       (ExportRoundsChunkTable.values T) (ExportRoundsChunkTable.done T)) /\
+  nth_error
+    (ExportRoundsSegment.keys
+       (ExportRoundsWindow.names (ExportRoundsAssembly.setWindow W os)))
+    c =
+  Some
+    (ExportRoundsBuilder.ExportRoundsBuilder.keys Name
+       (ExportRoundsZero.names
+          (ExportRoundsZero.round0 defaults P
+             (ExportRoundsWindow.c0 (ExportRoundsAssembly.setWindow W os)) c
+             (ExportRoundsChunkOffsets.recsOf width b))))".
+
+EXIT 1 seconds 0.51 peakKiB 444884
+BUILD ExportRoundsWindowUpdate
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 465304
+BUILD ExportRoundsIncreasing
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 439868
+BUILD ExportRoundsWindowOrder
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 466808
+BUILD ExportRoundsWindowLimits
+File "./ExportRoundsWindowLimits.v", line 14, characters 37-39:
+Error:
+Syntax error: [ltac_use_default] expected after [tactic] (in [tactic_command]).
+
+EXIT 1 seconds 0.25 peakKiB 370448
+BUILD ExportRoundsWindowLimits
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.52 peakKiB 467868
+BUILD ExportRoundsWindowFull
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 460332
+BUILD ExportRoundsWindowGeometry
+File "./ExportRoundsWindowGeometry.v", line 46, characters 152-153:
+Error:
+Syntax error: [ltac_use_default] expected after [tactic] (in [tactic_command]).
+
+EXIT 1 seconds 0.25 peakKiB 447596
+BUILD ExportRoundsWindowGeometry
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 465364
+BUILD ExportRoundsWindowSegment
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 461912
+BUILD ExportRoundsWindowPublication
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 2.28 peakKiB 484264
+BUILD ExportRoundsWindowPositions
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 459716
+BUILD ExportRoundsLookupWitness
+File "./ExportRoundsLookupWitness.v", line 16, characters 12-19:
+Error: Unknown existential variable.
+
+EXIT 1 seconds 0.25 peakKiB 459716

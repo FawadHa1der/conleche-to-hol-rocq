@@ -2609,6 +2609,16 @@ coqc -R . ConLeche ExportRoundsLaterGood.v
 coqc -R . ConLeche ExportRoundsLaterStep.v
 coqc -R . ConLeche ExportRoundsLaterRun.v
 coqc -R . ConLeche ExportRoundsLaterPending.v
+coqc -R . ConLeche ExportRoundsChunkOffsets.v
+coqc -R . ConLeche ExportRoundsStarts.v
+coqc -R . ConLeche ExportRoundsAssembly.v
+coqc -R . ConLeche ExportRoundsWindowInvariant.v
+coqc -R . ConLeche ExportRoundsWindowSelect.v
+coqc -R . ConLeche ExportRoundsWindowStarts.v
+coqc -R . ConLeche ExportRoundsWindowStore.v
+coqc -R . ConLeche ExportRoundsWindowContext.v
+coqc -R . ConLeche ExportRoundsWindowRound.v
+coqc -R . ConLeche ExportRoundsWindowUpdate.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5164,6 +5174,16 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.ExportRoundsLaterGood \
   ConLeche.ExportRoundsLaterStep \
   ConLeche.ExportRoundsLaterRun \
-  ConLeche.ExportRoundsLaterPending
+  ConLeche.ExportRoundsLaterPending \
+  ConLeche.ExportRoundsChunkOffsets \
+  ConLeche.ExportRoundsStarts \
+  ConLeche.ExportRoundsAssembly \
+  ConLeche.ExportRoundsWindowInvariant \
+  ConLeche.ExportRoundsWindowSelect \
+  ConLeche.ExportRoundsWindowStarts \
+  ConLeche.ExportRoundsWindowStore \
+  ConLeche.ExportRoundsWindowContext \
+  ConLeche.ExportRoundsWindowRound \
+  ConLeche.ExportRoundsWindowUpdate
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

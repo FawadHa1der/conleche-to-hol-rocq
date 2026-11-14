@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "source_files": {
+    "upstream-con-leche/ConLeche/Frontend/RoundsWork.lean": "b00c145b937629de43bedacffea8bf6766553e182aef19c098ce9393cadb7ff7",
+    "upstream-con-leche/ConLeche/Verify/Frontend/Rounds.lean": "031e86f1f8f61fa8792ced93abba07286725834b948530907cd2bf96f9ba5be1"
+  },
+  "complete_source_controls": {
+    "upstream-con-leche/ConLeche/Frontend/RoundsWork.lean": {
+      "startsGo": "def startsGo (ks : @& Array Keys) (i a : Nat) (acc : Array Nat) : Array Nat :=\n  if h : i < ks.size then\n    let K := ks[i]\n    let a' := if K.cnt == 0 then a else K.keyOf (K.cnt - 1) + 1\n    startsGo ks (i + 1) a' (acc.push a')\n  else acc\ntermination_by ks.size - i",
+      "Seg.mk'": "def Seg.mk' (a : Nat) (ts : Array (CTab \u03b1)) (ks : Array Keys) : Seg \u03b1 :=\n  \u27e8ts, ks, startsGo ks 0 a #[a]\u27e9",
+      "Win.ofRound0": "def Win.ofRound0 (c0 : Ctr) (os : Array R0) : Win :=\n  \u27e8c0, Seg.mk' c0.n (os.map (\u00b7.n.tab)) (os.map (\u00b7.n.keys)),\n   Seg.mk' c0.l (os.map (\u00b7.l.tab)) (os.map (\u00b7.l.keys)),\n   Seg.mk' c0.e (os.map (\u00b7.e.tab)) (os.map (\u00b7.e.keys)), os.size\u27e9",
+      "Seg.setLate": "def Seg.setLate (s : Seg \u03b1) (lvs : Array (Array \u03b1 \u00d7 ByteArray)) : Seg \u03b1 :=\n  { s with tabs := (s.tabs.zip lvs).map fun (t, lv, ld) => { t with lv := lv, ldone := ld } }",
+      "Win.setLate": "def Win.setLate (W : Win) (os : Array RR) : Win :=\n  { W with n := W.n.setLate (os.map fun o => (o.vn, o.dn)),\n           l := W.l.setLate (os.map fun o => (o.vl, o.dl)),\n           e := W.e.setLate (os.map fun o => (o.ve, o.de)) }",
+      "Seg.firstOK": "@[inline] def Seg.firstOK (s : @& Seg \u03b1) (c : Nat) : Bool :=\n  match s.keys[c]? with\n  | some K => K.cnt == 0 || s.starts.getD c 0 \u2264 K.first\n  | none => false",
+      "after0": "def after0 (W : Win) (os : Array R0) : Bool :=\n  os.size == W.nc &&\n    (List.range os.size).all (fun c => match os[c]? with\n      | some o => !o.bad && W.n.firstOK c && W.l.firstOK c && W.e.firstOK c\n      | none => false)",
+      "Win.fullAt": "def Win.fullAt (W : @& Win) (c : Nat) : Bool :=\n  (W.n.tabs.getD c .blank).full && (W.l.tabs.getD c .blank).full &&\n    (W.e.tabs.getD c .blank).full"
+    },
+    "upstream-con-leche/ConLeche/Verify/Frontend/Rounds.lean": {
+      "recsOf": "@[expose] def recsOf (b : ByteArray) : Array LineRec := (scanChunk b).recs",
+      "chunkRecs": "@[expose] def chunkRecs (bs : List ByteArray) : List LineRec :=\n  (bs.map fun b => (recsOf b).toList).flatten",
+      "chunkOff": "@[expose] def chunkOff (bs : List ByteArray) (c : Nat) : Nat :=\n  ((bs.take c).map fun b => (recsOf b).size).sum",
+      "winCtx": "@[expose] def winCtx (P : Prior) (c0 : Ctr) (bs : List ByteArray) : WCtx := \u27e8P, c0, chunkRecs bs\u27e9",
+      "TabAt": "@[expose] def TabAt (s : Seg \u03b1) (c : Nat) (t : TB \u03b1) (Q : Array \u03b1 \u2192 ByteArray \u2192 Prop) : Prop :=\n  (\u2203 T, s.tabs[c]? = some T \u2227 T.d0 = t.d \u2227 T.late = t.late \u2227 T.ls = t.ls \u2227 Q T.lv T.ldone) \u2227\n    s.keys[c]? = some t.keys",
+      "WinInv": "@[expose] def WinInv (P : Prior) (bs : List ByteArray) (W : Win) : Prop :=\n  W.nc = bs.length \u2227 W.n.tabs.size = W.nc \u2227 W.l.tabs.size = W.nc \u2227 W.e.tabs.size = W.nc \u2227\n  W.n.keys.size = W.nc \u2227 W.l.keys.size = W.nc \u2227 W.e.keys.size = W.nc \u2227\n  (\u2200 c (h : c < bs.length), (round0 P W.c0 c (recsOf bs[c])).bad = false \u2227\n    TabAt W.n c (round0 P W.c0 c (recsOf bs[c])).n\n      (LateOK (winCtx P W.c0 bs) TV.n (round0 P W.c0 c (recsOf bs[c])).n) \u2227\n    TabAt W.l c (round0 P W.c0 c (recsOf bs[c])).l\n      (LateOK (winCtx P W.c0 bs) TV.l (round0 P W.c0 c (recsOf bs[c])).l) \u2227\n    TabAt W.e c (round0 P W.c0 c (recsOf bs[c])).e\n      (LateOK (winCtx P W.c0 bs) TV.e (round0 P W.c0 c (recsOf bs[c])).e) \u2227\n    W.n.firstOK c = true \u2227 W.l.firstOK c = true \u2227 W.e.firstOK c = true) \u2227\n  W.n.starts = startsGo W.n.keys 0 W.c0.n #[W.c0.n] \u2227\n  W.l.starts = startsGo W.l.keys 0 W.c0.l #[W.c0.l] \u2227\n  W.e.starts = startsGo W.e.keys 0 W.c0.e #[W.c0.e]",
+      "RR.lates": "@[expose] def RR.lates (r : RR) :\n    (Array Name \u00d7 ByteArray) \u00d7 (Array Level \u00d7 ByteArray) \u00d7 (Array Expr \u00d7 ByteArray) :=\n  ((r.vn, r.dn), (r.vl, r.dl), (r.ve, r.de))",
+      "RRok": "@[expose] def RRok (P : Prior) (W : Win) (c : Nat) (b : ByteArray) (r : RR) : Prop :=\n  \u2203 pend, PendOK P W.c0 c (recsOf b) pend \u2227\n    RR.lates r = RR.lates (roundR P W c (recsOf b) pend) \u2227\n    (roundR P W c (recsOf b) pend).bad = false"
+    }
+  },
+  "rocq_sources": {
+    "rocq/ExportRoundsChunkOffsets.v": "9ade783e22c3f4984be464adb0501f452b8e4ba4b4ca258a1ece69cc89136a58",
+    "rocq/ExportRoundsStarts.v": "5fa6dad48de0dafd41ef91e2e8b7be63fdcaa20c8e4abf9f28cee8809423cdf0",
+    "rocq/ExportRoundsAssembly.v": "69881e4f1376c68a2aedcda2adfba77e1c2ec6e23c239e1413287da375d44017",
+    "rocq/ExportRoundsWindowInvariant.v": "e2b3182ed514c4b5be7e83f917f659cebb3a49ae6c7183aeabfefb67e1908eb6",
+    "rocq/ExportRoundsWindowSelect.v": "046582ae5b17f3c8df7e290ab734e780772d5f32d1a115df0a26e87e9828b39e",
+    "rocq/ExportRoundsWindowStarts.v": "77ec7b5312aa009c042c8ec860747f2a9107f54fe4bf89134ec5e70e86e142c7",
+    "rocq/ExportRoundsWindowStore.v": "d14ab0e5a503811a3b85b2ce40851121961cd9a99521c994d67ea2e41bf09225",
+    "rocq/ExportRoundsWindowContext.v": "c0c0688417d77bd4dffc1a4e22ed4010fabf89c07ae4e57e5a41eaa7dbb15c58",
+    "rocq/ExportRoundsWindowRound.v": "acedbd3b5d1eed2b0bff49afe234ea102a19be185f93dec6392bf06c47386e8f",
+    "rocq/ExportRoundsWindowUpdate.v": "7dadb037cdd35de9d65a6a8a92402f1a821bfcefdd8947838d544588caca9e90"
+  },
+  "endpoints": [
+    "ExportRoundsChunkOffsets.embedded",
+    "ExportRoundsWindowInvariant.ofRound0",
+    "ExportRoundsWindowStarts.starts",
+    "ExportRoundsWindowStore.store",
+    "ExportRoundsWindowContext.chunk_context",
+    "ExportRoundsWindowUpdate.setWindow"
+  ],
+  "scope": "The actual scanned chunks embed at their original window offsets. Exact startsGo/ofRound0/after0 and setLate/fullAt operations are transcribed. Successful after0 over actual pending-cleared round0 outputs constructs source WinInv. Its starts equal original serial counters, stored entries are Good, and its exact geometry and earlier-entry/initial-late contracts establish the audited roundR hypotheses. Installing actual successful later-round outputs preserves WinInv using the source owner pending and RRok contracts. Full completed-window GoodTabs/serial publication, owner scheduling/protocol and native execution remain to be connected."
+}
