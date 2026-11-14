@@ -52623,3 +52623,153 @@ EXIT 1 seconds 1.52 peakKiB 864732
 BUILD SourceRecordCommit
 Closed under the global context
 EXIT 0 seconds 1.76 peakKiB 923784
+BUILD SourceWorkerResult
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 1.52 peakKiB 864720
+BUILD SourceWorkerCommit
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 1.77 peakKiB 928848
+BUILD SourceParallelCommit
+File "./SourceParallelCommit.v", line 13, characters 40-47:
+Error:
+Syntax error: ':=' or ':' or [name] expected after [name] (in [closed_binder]).
+
+EXIT 1 seconds 1.54 peakKiB 864472
+BUILD SourceParallelCommit
+EXIT 0 seconds 1.53 peakKiB 864556
+BUILD SourceParallelCommitCorrect
+File "./SourceParallelCommitCorrect.v", line 37, characters 42-46:
+Error:
+In environment
+mode : CheckMode
+fuel : nat
+pins : list NatWfChecks.NatWfChecks.PinSet
+missing : BlockError
+ds : list Declaration
+hash : Name -> nat
+B : SourceDeferredBase.BaseIdx
+slots : SourceDeferredBase.Slots
+vis : list nat
+replies : list (option nat)
+Injective : SourceDeferredBase.BaseInj hash B
+d : Declaration
+rest : list Declaration
+IH :
+  forall (k i c : nat) (fe : SourceIndex.Indexed)
+    (pend : list CachedPending.Pending)
+    (result : CachedPending.Result CachedInstallDriver.Accumulator),
+  skipn k ds = rest ->
+  SourceIndex.visibleBelow fe = c ->
+  SourceIndexBelow.Below fe ->
+  SourceDeferredView.Agrees hash B slots fe ->
+  loop mode fuel pins missing ds hash B slots vis replies rest k i c fe pend =
+  Verdict result ->
+  CachedInstallDriver.install (immediate mode fuel pins) rest
+    {|
+      CachedInstallDriver.position := i;
+      CachedInstallDriver.environment := fe;
+      CachedInstallDriver.pendingChecks := pend
+    |} =
+  result
+k, i : nat
+fe : SourceIndex.Indexed
+pend : list CachedPending.Pending
+result : CachedPending.Result CachedInstallDriver.Accumulator
+Suffix : skipn k ds = d :: rest
+Below : SourceIndexBelow.Below fe
+Agree : SourceDeferredView.Agrees hash B slots fe
+AtV : nth_error vis k = Some (SourceIndex.visibleBelow fe)
+Reply : nth_error replies k = Some (Some k)
+L : list ConstantInfo
+Q : list ProjTable
+vg : option SourceCheckerSplit.SourceCheckerSplit.ValueGroup
+Worker :
+  workerRes mode fuel pins missing ds hash B slots vis k = inr (L, Q, vg)
+Good : goodB ds hash B slots vis k (inr (L, Q, vg)) = true
+Run :
+  loop mode fuel pins missing ds hash B slots vis replies rest 
+    (S k) (S i) (SourceIndex.visibleBelow fe + length L)
+    (SourceIndexDelta.pushDelta L Q fe)
+    (pushPending pend i (SourceIndex.visibleBelow fe) vg) =
+  Verdict result
+Record : nth_error ds k = Some d
+Step :
+  CachedInstallDriver.declStep (immediate mode fuel pins)
+    {|
+      CachedInstallDriver.position := i;
+      CachedInstallDriver.environment := fe;
+      CachedInstallDriver.pendingChecks := pend
+    |} d =
+  SourceRecordCommit.SourceRecordCommit.commit i fe pend (inr (L, Q, vg))
+The term "Good" has type
+ "goodB ds hash B slots vis k (inr (L, Q, vg)) = true"
+while it is expected to have type
+ "goodB ds hash B slots vis k
+    (workerRes mode fuel pins missing ds hash B slots vis k) =
+  true".
+
+EXIT 1 seconds 1.51 peakKiB 865176
+BUILD SourceParallelCommitCorrect
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 1.79 peakKiB 932364
+BUILD SourceBuiltParallelCommit
+Closed under the global context
+EXIT 0 seconds 1.52 peakKiB 922312
+BUILD SourceParallelPool
+Closed under the global context
+EXIT 0 seconds 1.52 peakKiB 923812
+BUILD SourceParallelFrontend
+File "./SourceParallelFrontend.v", line 31, characters 43-52:
+Error:
+In environment
+predicted : SourceBaseInsert.PredictedSlots
+offs : list nat
+buckets : list (list (list nat))
+shards : list (SourceBaseBuilder.BuiltShard predicted offs buckets)
+B := SourceBaseBuilder.buildBase predicted offs buckets shards
+  : list (list (Name * SourceDeferredBase.SourceDeferredBase.Entry))
+mode : CheckMode
+pins : list NatWfChecks.NatWfChecks.PinSet
+ds : list Declaration
+missing : BlockInstall.BlockInstallation.BlockError
+hash : Name -> nat
+slots : SourceDeferredBase.SourceDeferredBase.Slots
+vis : list nat
+replies : list (option nat)
+streams : list (list (nat * nat))
+out : Env
+Accepted : option_map checkResult (Some (inr out)) = Some (inr out)
+Checked :
+  executedPrepared mode pins ds missing hash B slots vis replies streams =
+  Some (inr out)
+The term "predicted" has type "SourceBaseInsert.PredictedSlots"
+while it is expected to have type "Name -> nat".
+
+EXIT 1 seconds 1.51 peakKiB 923812
+BUILD SourceParallelFrontend
+Closed under the global context
+EXIT 0 seconds 8.59 peakKiB 1120252
+BUILD SourceCompleteParallel
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 32.2 peakKiB 2805208
+BUILD SourceInstallSkel
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 429540
+BUILD CachedYields
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 429540
+BUILD SourceSkelPush
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 429540
+BUILD CachedSkelFormers
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 446196
+BUILD CachedSkelConstructors
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 446196

@@ -1,0 +1,107 @@
+{
+  "modules": [
+    "SourceRecordInstall",
+    "SourceRecordCommit",
+    "SourceWorkerResult",
+    "SourceWorkerCommit",
+    "SourceParallelCommit",
+    "SourceParallelCommitCorrect",
+    "SourceBuiltParallelCommit",
+    "SourceParallelPool",
+    "SourceParallelFrontend",
+    "SourceCompleteParallel"
+  ],
+  "changed_modules": [],
+  "files": {
+    "rocq/SourceRecordInstall.v": "9f976754cc79ca02f5b641f561a57b9efb34d505b059afb59ad0a6a97ec5c444",
+    "rocq/SourceRecordCommit.v": "3583cf994aefc0e438a3c9dc55ac7b5f549a8ad7b83405a40a9b9c77c24332e0",
+    "rocq/SourceWorkerResult.v": "42ce64be6ceb85f0c8ec8c1215d930e0be102da0d40e2fdb9386882c9f6b9adc",
+    "rocq/SourceWorkerCommit.v": "c64b173e871795c9da1cd101fd210730e63b70923dafe2ce58876fbb87f630a5",
+    "rocq/SourceParallelCommit.v": "4591c759831c7970754ec28cc6d3259379e3dcafcfa377c24d680eafdc208654",
+    "rocq/SourceParallelCommitCorrect.v": "ea987f24329e216cf7da99d011a2691a4ea36a852a8a9b69a74023c5388191ed",
+    "rocq/SourceBuiltParallelCommit.v": "4dc5f338ea66890c31caee75fcaf56b989464d7fa0fe8d5a5491fc25a294bef5",
+    "rocq/SourceParallelPool.v": "33afb4d6e439a2412bf253d917d9e03edf5f5c1617d9a0d5f5512107844cb49b",
+    "rocq/SourceParallelFrontend.v": "0b1fcc9deaab1318894973b3b772ced41ae92b12bb7b7dcc748aaba18c90ccd8",
+    "rocq/SourceCompleteParallel.v": "3f9b39f1f29eff2a394236de6eec084060b6f4cd87e0a5410923e23fe3e6a877",
+    "verification/check_parallel_commit_boundary.py": "c3575a340b297d93118dfffff0a900134855cc40e9f001b000dc04342abc18db",
+    "verification/logs/parallel-commit-source-boundary.json": "b56fc5f2d31226de0639807364271fb24e969839b702b6067ece98dda023c321"
+  },
+  "cache": "/tmp/conleche-render-corrected-main",
+  "checked_objects": {
+    "SourceRecordInstall": "ab264c2dad69425fefb36226013f133f29b119a9de983a77121c12513242dd7a",
+    "SourceRecordCommit": "93af6bf31fe763d50f131d6e4cd905ad461c98e92c7280c8c58d3ac8631fbcf2",
+    "SourceWorkerResult": "3e7bc491aeba6a694d4242a96d5359c99b845b541c34ab9130aa0b954dd01354",
+    "SourceWorkerCommit": "e3a28f9e8e5831cc46f67c2a62a2d8e9dcb056da8aebd519bb8bcdff91eddd1d",
+    "SourceParallelCommit": "fe555241fcb31e77dea4082ac9146e893b6468ae28a1548e6b3757d40b24ee8f",
+    "SourceParallelCommitCorrect": "aa7306ac543b670faef10fc9b3e24499e470d8dcb9c9609e5f8eceb3c67635ca",
+    "SourceBuiltParallelCommit": "eff09e80efaa39a5df882cf7872342e57d5c1bdabed13a9712ba9a2d27b26ab3",
+    "SourceParallelPool": "33b3758fa70d21e169050e9ffc3431370be1cac8cb9e788ad59676a48c812c5e",
+    "SourceParallelFrontend": "a7dec53d2ce413d377d9f0a327b95ab20a8b37f209086dd06f5f387ef0cc22ef",
+    "SourceCompleteParallel": "dedc76097e8a301b2924c2cefe218938730f9b1ae2ed05f9117867f060c4871f"
+  },
+  "base": "Audited MAIN2724 (57ccece); no prior source changes",
+  "compile": "verification/logs/rocq-complete-foundation-transitions-build.log",
+  "audit": "Passed independent MAIN2734 full recursive coqchk over all2734 modules; all four assumption categories empty.",
+  "latest_compile": {
+    "SourceRecordInstall": {
+      "exit": 0,
+      "seconds": 1.52,
+      "peak_kib": 864308
+    },
+    "SourceRecordCommit": {
+      "exit": 0,
+      "seconds": 1.76,
+      "peak_kib": 923784
+    },
+    "SourceWorkerResult": {
+      "exit": 0,
+      "seconds": 1.52,
+      "peak_kib": 864720
+    },
+    "SourceWorkerCommit": {
+      "exit": 0,
+      "seconds": 1.77,
+      "peak_kib": 928848
+    },
+    "SourceParallelCommit": {
+      "exit": 0,
+      "seconds": 1.53,
+      "peak_kib": 864556
+    },
+    "SourceParallelCommitCorrect": {
+      "exit": 0,
+      "seconds": 1.79,
+      "peak_kib": 932364
+    },
+    "SourceBuiltParallelCommit": {
+      "exit": 0,
+      "seconds": 1.52,
+      "peak_kib": 922312
+    },
+    "SourceParallelPool": {
+      "exit": 0,
+      "seconds": 1.52,
+      "peak_kib": 923812
+    },
+    "SourceParallelFrontend": {
+      "exit": 0,
+      "seconds": 8.59,
+      "peak_kib": 1120252
+    },
+    "SourceCompleteParallel": {
+      "exit": 0,
+      "seconds": 32.2,
+      "peak_kib": 2805208
+    }
+  },
+  "scope": "Every actual worker install result now commits to exactly the serial declaration step, for successes and rejections across all records including general inductives and quotients. The actual workerRes/slotOfRes/goodB computations and proof-carrying result packet are implemented. The finite ordered commit-loop control flow checks predicted counters, observed result indices, computed good flags and And pins, preserves bounded/agreed views after checked slot commits, and proves every returned verdict equals the serial install fold. Inputs are finite observed reply indices, not supplied worker results or success proofs. Actual shard construction discharges base injectivity. The exact owner input and pinned prelude, this finite parallel phase A, and actual finite pooled phase B now reach the constructed foundation, no-false-constant and cached-checker soundness endpoints. Mispredictions, incomplete pool observations and foundational metatheory parameters remain explicit; the unreachable-worker diagnostic payload is abstracted by a parameter. Prediction correctness/misprediction exclusion, native worker observation/publication provenance, hashing, thunk blocking, synchronization, runtime and compiler linkage remain open.",
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Verify/Cached/ViewCongr.lean": "479dbf03a98c636fcb995c9ea39fad81323ba459a1aff7d00d740923c820df06",
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "main_kernel_audit": {
+    "status": "passed",
+    "module_count": 2734,
+    "checkpoint": "verification/logs/rocq-cached-parallel-commit-checkpoint.json"
+  }
+}

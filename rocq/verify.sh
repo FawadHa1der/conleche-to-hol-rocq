@@ -2779,6 +2779,16 @@ coqc -R . ConLeche CachedTwinBlockPass.v
 coqc -R . ConLeche CachedTwinBlockTail.v
 coqc -R . ConLeche CachedTwinBlock.v
 coqc -R . ConLeche CachedTwinImmediate.v
+coqc -R . ConLeche SourceRecordInstall.v
+coqc -R . ConLeche SourceRecordCommit.v
+coqc -R . ConLeche SourceWorkerResult.v
+coqc -R . ConLeche SourceWorkerCommit.v
+coqc -R . ConLeche SourceParallelCommit.v
+coqc -R . ConLeche SourceParallelCommitCorrect.v
+coqc -R . ConLeche SourceBuiltParallelCommit.v
+coqc -R . ConLeche SourceParallelPool.v
+coqc -R . ConLeche SourceParallelFrontend.v
+coqc -R . ConLeche SourceCompleteParallel.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5504,6 +5514,16 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.CachedTwinBlockPass \
   ConLeche.CachedTwinBlockTail \
   ConLeche.CachedTwinBlock \
-  ConLeche.CachedTwinImmediate
+  ConLeche.CachedTwinImmediate \
+  ConLeche.SourceRecordInstall \
+  ConLeche.SourceRecordCommit \
+  ConLeche.SourceWorkerResult \
+  ConLeche.SourceWorkerCommit \
+  ConLeche.SourceParallelCommit \
+  ConLeche.SourceParallelCommitCorrect \
+  ConLeche.SourceBuiltParallelCommit \
+  ConLeche.SourceParallelPool \
+  ConLeche.SourceParallelFrontend \
+  ConLeche.SourceCompleteParallel
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
