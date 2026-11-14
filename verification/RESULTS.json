@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-14T04:05:53.376544+00:00",
+  "recorded_utc": "2026-11-14T04:10:44.767060+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -3696,12 +3696,25 @@
       "log": "logs/checker-front-decimal-leaves-target-kernel.log",
       "manifest": "x64/checker-front-decimal-leaves-checkpoint.json",
       "scope": "Target-only audit with exact audited dependency reuse. Computes the pinned Fn1505 skip_digits, Fn1506 skip_ws and Fn1224 num_end definitions and lookup equalities. Proves their complete successful actual invocations agree with the source indexed scanner, preserve the complete state, and retain all 256 literal table entries and exact leading-zero rejection. Requires only physical input length below 2^64; the successor no-wrap condition is derived after nonempty scanning, and incoming cursors beyond input length are included. Complete read_nat optimization, frontend dispatch, initialization and whole checker acceptance remain open."
+    },
+    "rocq_rounds_tables_and_serial_state": {
+      "command": "Verify2461 prior pairs, compile14 additions and recursively kernel-check2475 modules",
+      "exit_code": 0,
+      "log": "logs/rocq-rounds-tables-and-serial-state-kernel.log",
+      "manifest": "logs/rocq-rounds-tables-and-serial-state-checkpoint.json",
+      "scope": "The pinned rounds counters and cut lookups preserve bounded serial states under increasing successful records. Exact measured binary-search and materialization loops are proved terminating and satisfy their source equations. Under the source RunsOK invariant, optimized page lookup equals linear run lookup, materialized serial-state lookups equal published counter-cut lookups, and the initial prior materializes to StateD_init. This is the pure array/list and finite-map boundary. Page publication, page equality, general threaded round construction, owner protocol, native IO/scheduler/compiler/extern execution, accepted recursive HOL installation and whole x64 acceptance remain open."
+    },
+    "rounds_tables_boundary": {
+      "command": "python3 verification/check_rounds_tables_boundary.py",
+      "exit_code": 0,
+      "log": "logs/rounds-tables-source-boundary.json",
+      "scope": "Pinned rounds-table counters, cut lookups, binary search, page addressing and measured table-materialization loops. Under the source RunsOK invariant, optimized lookup equals linear run lookup and materialized serial-state lookup equals the counter-cut published page lookup. Increasing successful serial records preserve counter bounds; initial finished tables materialize to the exact initial serial state. This is reviewed source transcription with kernel-checked Rocq equations, using pure array/list and finite-map observations. Page equality, page publication, general round construction, owner protocol, scheduler and native runtime remain separate."
     }
   },
   "latest_source_sha256": {
     ".gitignore": "3825cfb3882e456a024b27ef8b7ae3db89a92ee9a13c1acaa6f24dbb42c3b810",
-    "rocq/verify.sh": "146475bd92710c798e8a8b2eb5fb0e4c5d47a4b4bcd6f32a016a301f3eb6dfe6",
-    "rocq/_CoqProject": "e5159a2d3d91702375fde14fc3bd62c548846f27f10f9d4cfb622598ad9383c2",
+    "rocq/verify.sh": "241f5ec6afe7330cb52aa7345f7eaf46eacc659ab9162c8becd667326b971aba",
+    "rocq/_CoqProject": "868051834a4bc0b4a0cbf29b6e828155ab2a483e015671388d59ee52fe8dc437",
     "hol-light/build_foundation.sh": "e5243ecd343c6bfec2736918a9c5a7112302cc3e21e96c2b4a2dd22ef595acdd",
     "hol-light/verify.sh": "a969966facf24399df7c356672c791742515b8441e562e8ad993f53e721c7f57",
     "hol-light/core_audit.ml": "ff48110179e5731ae4a56aaac6aca230e27392e08b39463342a40e8dca1ea925",
@@ -9300,7 +9313,23 @@
     "verification/x64/verify_checker_front_decimal_leaves.py": "c3bf83504b1c830fb4ad4ab97b31ec484052ce74c6649316d5db83c0c8c98e71",
     "verification/x64/front_decimal_leaves_checker.py": "8e68eabdbe8359410d70cbf28e5da3e4543376a8db1404c1fa8f6fc777cd00ff",
     "rocq/AguaLFrontSourceSkip.v": "97966d439009f4a9db9eb7002e72aaa0ed8a68aee537467710031a771c145844",
-    "rocq/AguaLFrontSourceNumEnd.v": "7fd98652a909325a35b035cf763c51721fb0306511f40916f1ff43163b7b4e7f"
+    "rocq/AguaLFrontSourceNumEnd.v": "7fd98652a909325a35b035cf763c51721fb0306511f40916f1ff43163b7b4e7f",
+    "rocq/ExportRoundsCounters.v": "37cfab7fa8eaa1055c8cf57ddad668a15875c6482a714531baa63bc89b60e361",
+    "rocq/ExportRoundsState.v": "ca68fa262e088e363a2b9941f5665df6214dbe8dfa7ab1f13bd99911ddcbb9a2",
+    "rocq/ExportRoundsRuns.v": "d3b30204d54a48813baf530dcb7beb0f2202b049509d30a9bcf0c9ab15eb71c5",
+    "rocq/ExportRoundsFind.v": "1539f97c3d50fa626806c6cb49e169303445c75db7e4c90f05c5d6ab8557650b",
+    "rocq/ExportRoundsPages.v": "f66d2be50e2761da5483981c180242e00de4807f81decbd4aa25391a6c414a60",
+    "rocq/ExportRoundsInitial.v": "2ad7a84c7ca495f437de757c310530cd9b7fdf6d3abce6b6aa39c465484dce04",
+    "rocq/ExportFindSome.v": "7508aec37b70e4ab38315b600b0c93c0c0f5352139072038ac9e16d0388eccff",
+    "rocq/ExportRoundsRunInvariant.v": "842011fc8218856f348a157f6ea302a9ecac9f57d7a4773fd25194c215676570",
+    "rocq/ExportRoundsRank.v": "ff123e68d8d99a93b967963fdd109bda4f7b603b6899d7ae0a1e70607a1ce126",
+    "rocq/ExportRoundsToTable.v": "c74c0c8b61c97e9cdde069d556da700f42751fcfa7184770ea01cfbb3fd26ca8",
+    "rocq/ExportRoundsRunLookup.v": "891d5606eec0f348ac869404d88402478b82ac697d8ece606cb14f2237c3251f",
+    "rocq/ExportRoundsTableFold.v": "9e57474ef72f1a7d6a7a19e3e66a0f752a1e60006120df31118f8c4ddeb60167",
+    "rocq/ExportRoundsTableLookup.v": "2f53f07af1cc65408cf0733f471693b359c95f6784c413c5fa95b55c70f0908b",
+    "rocq/ExportRoundsStateLookup.v": "c97bafd36ac48664f0b8fe045b734f93fb403989a201b64e4aae5e3b0ad8ec19",
+    "verification/check_rounds_tables_boundary.py": "30872bd55d9df64d4aabd57713ce0de749f1bab868abec9d2a6c722c30d603ff",
+    "verification/logs/rounds-tables-source-boundary.json": "49752a75e200bc4223a22c5bfbef4dc61f349b6bba14ca7210b1e9b25b7c8944"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -11764,8 +11793,22 @@
     "rocq/SourceCompleteSerial.v": "e4f94b2262faef0c27449fddd756f55b9f97342587f750abde0755674921f57a",
     "rocq/ExportReadWindowLines.v": "aec7c620b4c6c83f5e81d636026800192bd1b93d32d9796fa2c8b1363ec4d640",
     "rocq/ExportReadWindowTests.v": "08a53a3d1cfd3884e70015495751fb6a503b2b20a945e34284c1fc4a9c004420",
-    "rocq/verify.sh": "146475bd92710c798e8a8b2eb5fb0e4c5d47a4b4bcd6f32a016a301f3eb6dfe6",
-    "rocq/_CoqProject": "e5159a2d3d91702375fde14fc3bd62c548846f27f10f9d4cfb622598ad9383c2"
+    "rocq/ExportRoundsCounters.v": "37cfab7fa8eaa1055c8cf57ddad668a15875c6482a714531baa63bc89b60e361",
+    "rocq/ExportRoundsState.v": "ca68fa262e088e363a2b9941f5665df6214dbe8dfa7ab1f13bd99911ddcbb9a2",
+    "rocq/ExportRoundsRuns.v": "d3b30204d54a48813baf530dcb7beb0f2202b049509d30a9bcf0c9ab15eb71c5",
+    "rocq/ExportRoundsFind.v": "1539f97c3d50fa626806c6cb49e169303445c75db7e4c90f05c5d6ab8557650b",
+    "rocq/ExportRoundsPages.v": "f66d2be50e2761da5483981c180242e00de4807f81decbd4aa25391a6c414a60",
+    "rocq/ExportRoundsInitial.v": "2ad7a84c7ca495f437de757c310530cd9b7fdf6d3abce6b6aa39c465484dce04",
+    "rocq/ExportFindSome.v": "7508aec37b70e4ab38315b600b0c93c0c0f5352139072038ac9e16d0388eccff",
+    "rocq/ExportRoundsRunInvariant.v": "842011fc8218856f348a157f6ea302a9ecac9f57d7a4773fd25194c215676570",
+    "rocq/ExportRoundsRank.v": "ff123e68d8d99a93b967963fdd109bda4f7b603b6899d7ae0a1e70607a1ce126",
+    "rocq/ExportRoundsToTable.v": "c74c0c8b61c97e9cdde069d556da700f42751fcfa7184770ea01cfbb3fd26ca8",
+    "rocq/ExportRoundsRunLookup.v": "891d5606eec0f348ac869404d88402478b82ac697d8ece606cb14f2237c3251f",
+    "rocq/ExportRoundsTableFold.v": "9e57474ef72f1a7d6a7a19e3e66a0f752a1e60006120df31118f8c4ddeb60167",
+    "rocq/ExportRoundsTableLookup.v": "2f53f07af1cc65408cf0733f471693b359c95f6784c413c5fa95b55c70f0908b",
+    "rocq/ExportRoundsStateLookup.v": "c97bafd36ac48664f0b8fe045b734f93fb403989a201b64e4aae5e3b0ad8ec19",
+    "rocq/verify.sh": "241f5ec6afe7330cb52aa7345f7eaf46eacc659ab9162c8becd667326b971aba",
+    "rocq/_CoqProject": "868051834a4bc0b4a0cbf29b6e828155ab2a483e015671388d59ee52fe8dc437"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",
@@ -12685,7 +12728,7 @@
     "kernel_log_sha256": "f738b5fd4b6396170b63760aa457c2adbc91673c2d656fd543117822bf4eb6e1"
   },
   "current_checked_boundaries": {
-    "rocq_main": "logs/rocq-serial-foundation-and-owner-reader-checkpoint.json",
+    "rocq_main": "logs/rocq-rounds-tables-and-serial-state-checkpoint.json",
     "hol_generated_semantics": "logs/hol-class-inputs-and-recursive-support-checkpoint.json",
     "hol_corrected_prelude": "logs/hol-corrected-foundation-prelude-checkpoint.json",
     "x64_generic": "x64/front-decimal-leaves-checkpoint.json",

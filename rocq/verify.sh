@@ -2516,6 +2516,20 @@ coqc -R . ConLeche ExportSerialDiagnostic.v
 coqc -R . ConLeche SourceCompleteSerial.v
 coqc -R . ConLeche ExportReadWindowLines.v
 coqc -R . ConLeche ExportReadWindowTests.v
+coqc -R . ConLeche ExportRoundsCounters.v
+coqc -R . ConLeche ExportRoundsState.v
+coqc -R . ConLeche ExportRoundsRuns.v
+coqc -R . ConLeche ExportRoundsFind.v
+coqc -R . ConLeche ExportRoundsPages.v
+coqc -R . ConLeche ExportRoundsInitial.v
+coqc -R . ConLeche ExportFindSome.v
+coqc -R . ConLeche ExportRoundsRunInvariant.v
+coqc -R . ConLeche ExportRoundsRank.v
+coqc -R . ConLeche ExportRoundsToTable.v
+coqc -R . ConLeche ExportRoundsRunLookup.v
+coqc -R . ConLeche ExportRoundsTableFold.v
+coqc -R . ConLeche ExportRoundsTableLookup.v
+coqc -R . ConLeche ExportRoundsStateLookup.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -4978,6 +4992,20 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.ExportSerialDiagnostic \
   ConLeche.SourceCompleteSerial \
   ConLeche.ExportReadWindowLines \
-  ConLeche.ExportReadWindowTests
+  ConLeche.ExportReadWindowTests \
+  ConLeche.ExportRoundsCounters \
+  ConLeche.ExportRoundsState \
+  ConLeche.ExportRoundsRuns \
+  ConLeche.ExportRoundsFind \
+  ConLeche.ExportRoundsPages \
+  ConLeche.ExportRoundsInitial \
+  ConLeche.ExportFindSome \
+  ConLeche.ExportRoundsRunInvariant \
+  ConLeche.ExportRoundsRank \
+  ConLeche.ExportRoundsToTable \
+  ConLeche.ExportRoundsRunLookup \
+  ConLeche.ExportRoundsTableFold \
+  ConLeche.ExportRoundsTableLookup \
+  ConLeche.ExportRoundsStateLookup
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

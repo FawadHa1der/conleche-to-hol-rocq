@@ -1,0 +1,56 @@
+{
+  "status": "passed",
+  "source_files": {
+    "upstream-con-leche/ConLeche/Frontend/Rounds.lean": "fc7bbc31a733a6cc0651cb8cd1634977f55416ea4d2c47b963a514a117d8ab87",
+    "upstream-con-leche/ConLeche/Verify/Frontend/Rounds.lean": "031e86f1f8f61fa8792ced93abba07286725834b948530907cd2bf96f9ba5be1"
+  },
+  "complete_source_controls": {
+    "Ctr.step": "def Ctr.step (c : Ctr) : LineRec \u2192 Ctr\n          | .name i _ => { c with n := i + 1 }\n          | .level i _ => { c with l := i + 1 }\n          | .expr i _ => { c with e := i + 1 }\n          | _ => c",
+    "Ctr.stepAll": "def Ctr.stepAll (c : Ctr) : List LineRec \u2192 Ctr\n          | [] => c\n          | r :: rs => (c.step r).stepAll rs",
+    "Ctr.fits": "def Ctr.fits (c : Ctr) : LineRec \u2192 Bool\n          | .name i _ => c.n \u2264 i\n          | .level i _ => c.l \u2264 i\n          | .expr i _ => c.e \u2264 i\n          | _ => true",
+    "Ctr.beq": "def Ctr.beq (a b : Ctr) : Bool := a.n == b.n && a.l == b.l && a.e == b.e",
+    "cutLk": "def cutLk (T : Tabs) (c : Ctr) : Lk String where\n          name j := match (if j < c.n then T.n j else none) with\n            | some n => pure n\n            | none => throw s!\"undefined name index {j}\"\n          level j := match (if j < c.l then T.l j else none) with\n            | some l => pure l\n            | none => throw s!\"undefined level index {j}\"\n          expr j := match (if j < c.e then T.e j else none) with\n            | some e => pure e\n            | none => throw s!\"undefined expr index {j}\"\n            ",
+    "Run.rank": "def Run.rank (x : @& Run) (j : Nat) : Option Nat :=\n          if x.i \u2264 j \u2227 j < x.e then some (x.r + (j - x.i)) else none",
+    "Pages.atRank": "def Pages.atRank (P : @& Pages \u03b1) (r : Nat) : Option \u03b1 :=\n          let p := r >>> 12\n          if h : p < P.pages.size then P.pages[p][r &&& 4095]? else none",
+    "runFind": "def runFind (rs : @& Array Run) (j lo hi : Nat) : Nat :=\n          if lo + 1 < hi then\n            let mid := (lo + hi) / 2\n            if (rs.getD mid default).i \u2264 j then runFind rs j mid hi else runFind rs j lo mid\n          else lo\n          termination_by hi - lo",
+    "Pages.rank": "def Pages.rank (P : @& Pages \u03b1) (j : Nat) : Option Nat :=\n          let c := if P.runs.size < 2 then 0 else runFind P.runs j 0 P.runs.size\n          if h : c < P.runs.size then P.runs[c].rank j else none",
+    "Pages.get": "def Pages.get (P : @& Pages \u03b1) (j : Nat) : Option \u03b1 :=\n          match P.rank j with\n          | some r => P.atRank r\n          | none => none",
+    "Prior.tabs": "def Prior.tabs (P : Prior) : Tabs := \u27e8P.n.get, P.l.get, P.e.get\u27e9",
+    "Prior.init": "def Prior.init : Prior :=\n          \u27e8\u27e8#[#[.anonymous]], #[\u27e80, 1, 0\u27e9], 1\u27e9, \u27e8#[#[.zero]], #[\u27e80, 1, 0\u27e9], 1\u27e9, \u27e8#[], #[], 0\u27e9\u27e9",
+    "Pages.toTable": "def Pages.toTable (P : Pages \u03b1) (cut : Nat) : IdTable \u03b1 :=\n          runsGo 0 {}\n          where\n          runsGo (k : Nat) (t : IdTable \u03b1) : IdTable \u03b1 :=\n            if h : k < P.runs.size then runsGo (k + 1) (runGo P.runs[k] P.runs[k].i t) else t\n          termination_by P.runs.size - k\n          runGo (x : Run) (j : Nat) (t : IdTable \u03b1) : IdTable \u03b1 :=\n            if j < x.e \u2227 j < cut then\n              runGo x (j + 1) (match P.atRank (x.r + (j - x.i)) with\n                | some v => t.insert j v\n                | none => t)\n            else t\n          termination_by x.e - j",
+    "Prior.toState": "def Prior.toState (P : Prior) (c : Ctr) (ds : Array Declaration) : StateD :=\n          \u27e8P.n.toTable c.n, P.l.toTable c.l, P.e.toTable c.e, ds\u27e9"
+  },
+  "rocq_sources": {
+    "rocq/ExportRoundsCounters.v": "37cfab7fa8eaa1055c8cf57ddad668a15875c6482a714531baa63bc89b60e361",
+    "rocq/ExportRoundsState.v": "ca68fa262e088e363a2b9941f5665df6214dbe8dfa7ab1f13bd99911ddcbb9a2",
+    "rocq/ExportRoundsRuns.v": "d3b30204d54a48813baf530dcb7beb0f2202b049509d30a9bcf0c9ab15eb71c5",
+    "rocq/ExportRoundsFind.v": "1539f97c3d50fa626806c6cb49e169303445c75db7e4c90f05c5d6ab8557650b",
+    "rocq/ExportRoundsPages.v": "f66d2be50e2761da5483981c180242e00de4807f81decbd4aa25391a6c414a60",
+    "rocq/ExportRoundsInitial.v": "2ad7a84c7ca495f437de757c310530cd9b7fdf6d3abce6b6aa39c465484dce04",
+    "rocq/ExportFindSome.v": "7508aec37b70e4ab38315b600b0c93c0c0f5352139072038ac9e16d0388eccff",
+    "rocq/ExportRoundsRunInvariant.v": "842011fc8218856f348a157f6ea302a9ecac9f57d7a4773fd25194c215676570",
+    "rocq/ExportRoundsRank.v": "ff123e68d8d99a93b967963fdd109bda4f7b603b6899d7ae0a1e70607a1ce126",
+    "rocq/ExportRoundsToTable.v": "c74c0c8b61c97e9cdde069d556da700f42751fcfa7184770ea01cfbb3fd26ca8",
+    "rocq/ExportRoundsRunLookup.v": "891d5606eec0f348ac869404d88402478b82ac697d8ece606cb14f2237c3251f",
+    "rocq/ExportRoundsTableFold.v": "9e57474ef72f1a7d6a7a19e3e66a0f752a1e60006120df31118f8c4ddeb60167",
+    "rocq/ExportRoundsTableLookup.v": "2f53f07af1cc65408cf0733f471693b359c95f6784c413c5fa95b55c70f0908b",
+    "rocq/ExportRoundsStateLookup.v": "c97bafd36ac48664f0b8fe045b734f93fb403989a201b64e4aae5e3b0ad8ec19"
+  },
+  "endpoints": [
+    "ExportRoundsCounters.cut_agrees",
+    "ExportRoundsState.apply_list",
+    "ExportRoundsRuns.source",
+    "ExportRoundsFind.correct",
+    "ExportRoundsPages.page_index",
+    "ExportRoundsRank.rank_eq",
+    "ExportRoundsToTable.run_source",
+    "ExportRoundsToTable.rows_source",
+    "ExportRoundsToTable.state_bounded",
+    "ExportRoundsTableLookup.get",
+    "ExportRoundsStateLookup.names",
+    "ExportRoundsStateLookup.levels",
+    "ExportRoundsStateLookup.expressions",
+    "ExportRoundsStateLookup.initial"
+  ],
+  "scope": "Pinned rounds-table counters, cut lookups, binary search, page addressing and measured table-materialization loops. Under the source RunsOK invariant, optimized lookup equals linear run lookup and materialized serial-state lookup equals the counter-cut published page lookup. Increasing successful serial records preserve counter bounds; initial finished tables materialize to the exact initial serial state. This is reviewed source transcription with kernel-checked Rocq equations, using pure array/list and finite-map observations. Page equality, page publication, general round construction, owner protocol, scheduler and native runtime remain separate."
+}

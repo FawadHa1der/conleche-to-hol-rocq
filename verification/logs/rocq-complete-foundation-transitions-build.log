@@ -49696,3 +49696,149 @@ EXIT 0 seconds 0.5 peakKiB 424992
 BUILD ExportRoundsFind
 Closed under the global context
 EXIT 0 seconds 0.5 peakKiB 425560
+BUILD ExportRoundsPages
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 440052
+BUILD ExportRoundsInitial
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 343604
+BUILD ExportFindSome
+File "./ExportFindSome.v", line 12, characters 11-40:
+Error: Found no subterm matching "f (nth 0 (x :: xs) default)"
+in the current goal.
+
+EXIT 1 seconds 0.25 peakKiB 286852
+BUILD ExportFindSome
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 422952
+BUILD ExportRoundsRunInvariant
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 423316
+BUILD ExportRoundsRank
+File "./ExportRoundsRank.v", line 38, characters 38-59:
+Error:
+In environment
+A : Type
+p : ExportRoundsPages.Pages A
+bound, size, j : nat
+OK : RunsOK (ExportRoundsPages.runs p) bound size
+Small : 2 <= length (ExportRoundsPages.runs p)
+Choice :
+  ExportRoundsFind.Choice (ExportRoundsPages.runs p) j 0
+    (length (ExportRoundsPages.runs p))
+    (runFind (ExportRoundsPages.runs p) j 0
+       (length (ExportRoundsPages.runs p)))
+Bounds :
+  0 <=
+  runFind (ExportRoundsPages.runs p) j 0 (length (ExportRoundsPages.runs p)) <
+  length (ExportRoundsPages.runs p)
+Unable to unify "ExportFindSome.find ?A ?B ?f ?xs = ?f (nth ?c ?xs ?default)"
+with
+ "ExportFindSome.find Run nat (fun r : Run => rank r j)
+    (ExportRoundsPages.runs p) =
+  rank
+    (nth
+       (runFind (ExportRoundsPages.runs p) j 0
+          (length (ExportRoundsPages.runs p)))
+       (ExportRoundsPages.runs p) default)
+    j".
+
+EXIT 1 seconds 0.25 peakKiB 427808
+BUILD ExportRoundsRank
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 444456
+BUILD ExportRoundsToTable
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 443936
+BUILD ExportRoundsRunLookup
+File "./ExportRoundsRunLookup.v", line 52, characters 5-14:
+Error: The reference Bool.andb was not found in the current environment.
+Did you mean Bool.ifb, Bool.eqb or Bool.andb_if?
+
+EXIT 1 seconds 0.25 peakKiB 427188
+BUILD ExportRoundsRunLookup
+File "./ExportRoundsRunLookup.v", line 55, characters 0-4:
+Error:  (in proof runGo): Attempt to save an incomplete proof
+(there are remaining open goals).
+
+EXIT 1 seconds 0.25 peakKiB 427536
+BUILD ExportRoundsRunLookup
+1 goal
+  
+  A : Type
+  p : ExportRoundsPages.Pages A
+  r : ExportRoundsRuns.Run
+  cut, j : nat
+  table : list (nat * A)
+  index : nat
+  Start : j <= index
+  End : (ExportRoundsRuns.ending r <? S index) = false
+  Cut : (cut <? S index) = false
+  ============================
+  table_get (ExportRoundsToTable.runGo A p r cut j table) index =
+  overlay A (value A p r index) (table_get table index)
+File "./ExportRoundsRunLookup.v", line 56, characters 0-4:
+Error:  (in proof runGo): Attempt to save an incomplete proof
+(there are remaining open goals).
+
+EXIT 1 seconds 0.25 peakKiB 428112
+BUILD ExportRoundsRunLookup
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 442076
+BUILD ExportRoundsTableFold
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 457728
+BUILD ExportRoundsTableLookup
+File "./ExportRoundsTableLookup.v", line 28, characters 89-92:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds 0.25 peakKiB 443800
+BUILD ExportRoundsTableLookup
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 459396
+BUILD ExportRoundsStateLookup
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.76 peakKiB 458368
+BUILD ExportRoundsKeys
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 421024
+BUILD ExportRoundsKeysFind
+File "./ExportRoundsKeysFind.v", line 16, characters 80-82:
+Error: Syntax Error: Lexer: Undefined token
+
+EXIT 1 seconds 0.25 peakKiB 421024
+BUILD ExportRoundsKeysFind
+File "./ExportRoundsKeysFind.v", line 22, characters 25-34:
+Error: The variable le_lt_dec was not found in the current environment.
+
+EXIT 1 seconds 0.26 peakKiB 348656
+BUILD ExportRoundsKeysFind
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 430352
+BUILD ExportRoundsKeysRep
+File "./ExportRoundsKeysRep.v", line 24, characters 28-31:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds 0.25 peakKiB 318060
+BUILD ExportRoundsKeysRep
+File "./ExportRoundsKeysRep.v", line 24, characters 28-31:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds 0.25 peakKiB 317776
+BUILD ExportRoundsKeysRep
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 423272
+BUILD ExportRoundsChunkTable
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 424584
