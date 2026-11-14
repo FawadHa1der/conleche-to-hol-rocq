@@ -2335,6 +2335,16 @@ coqc -R . ConLeche ScanCursorQuotedNat.v
 coqc -R . ConLeche ScanCursorBinderInfo.v
 coqc -R . ConLeche ScanCursorNatList.v
 coqc -R . ConLeche ScanCursorNatListWord.v
+coqc -R . ConLeche ScanCursorStringWord.v
+coqc -R . ConLeche ScanFastHexIndexWord.v
+coqc -R . ConLeche ScanFastContinuationWord.v
+coqc -R . ConLeche ScanFastEscapeWord.v
+coqc -R . ConLeche ScanFastUnescapeWord.v
+coqc -R . ConLeche ScanFastStringWord.v
+coqc -R . ConLeche ScanCursorValue.v
+coqc -R . ConLeche ScanLoopFinish.v
+coqc -R . ConLeche ScanCursorNumName.v
+coqc -R . ConLeche ScanCursorNumNameWord.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -4616,6 +4626,16 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.ScanCursorQuotedNat \
   ConLeche.ScanCursorBinderInfo \
   ConLeche.ScanCursorNatList \
-  ConLeche.ScanCursorNatListWord
+  ConLeche.ScanCursorNatListWord \
+  ConLeche.ScanCursorStringWord \
+  ConLeche.ScanFastHexIndexWord \
+  ConLeche.ScanFastContinuationWord \
+  ConLeche.ScanFastEscapeWord \
+  ConLeche.ScanFastUnescapeWord \
+  ConLeche.ScanFastStringWord \
+  ConLeche.ScanCursorValue \
+  ConLeche.ScanLoopFinish \
+  ConLeche.ScanCursorNumName \
+  ConLeche.ScanCursorNumNameWord
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

@@ -1,0 +1,153 @@
+BUILD ScanCursorValue
+File "./ScanCursorValue.v", line 21, characters 62-65:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds=0.31 peakKiB=167040
+BUILD ScanCursorValue
+File "./ScanCursorValue.v", line 47, characters 19-31:
+Error:
+In environment
+b : list nat
+i, ke : nat
+before : i <= ke
+closing : ke < length b
+p : nat
+position : p = ScanCursor.skipWs b (ke + 1)
+c : nat
+rest : list nat
+suffix : skipn p b = c :: rest
+skipped : c :: rest = Scan.dropWhile Scan.isWs (skipn (ke + 1) b)
+lower : ke + 1 <= p
+head : ScanCursor.byteAt b p = c
+tail : skipn (S p) b = rest
+colon : c = 58
+next_lower : p + 1 <= ScanCursor.skip Scan.isWs b (p + 1)
+different : (ScanCursor.skipWs b (p + 1) =? i) = false
+after :
+  skipn (ScanCursor.skip Scan.isWs b (S p)) b = Scan.dropWhile Scan.isWs rest
+The term "eq_sym after" has type
+ "Scan.dropWhile Scan.isWs rest = skipn (ScanCursor.skip Scan.isWs b (S p)) b"
+while it is expected to have type
+ "Scan.dropWhile Scan.isWs rest = skipn (ScanCursor.skipWs b (p + 1)) b".
+
+EXIT 1 seconds=0.36 peakKiB=169616
+BUILD ScanCursorValue
+File "./ScanCursorValue.v", line 54, characters 8-37:
+Error: Unable to find an instance for the variable i.
+
+EXIT 1 seconds=0.67 peakKiB=178544
+BUILD ScanCursorValue
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=1.52 peakKiB=192040
+BUILD ScanLoopFinish
+Closed under the global context
+EXIT 0 seconds=0.69 peakKiB=168312
+BUILD ScanCursorNumName
+File "./ScanCursorNumName.v", line 82, characters 46-48:
+Error:
+Syntax error: [ltac_use_default] expected after [tactic] (in [tactic_command]).
+
+EXIT 1 seconds=0.36 peakKiB=178272
+BUILD ScanCursorNumName
+File "./ScanCursorNumName.v", line 94, characters 28-61:
+Error: Found no subterm matching
+"ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1)) =? i"
+in valuebody.
+
+EXIT 1 seconds=0.47 peakKiB=178660
+BUILD ScanCursorNumName
+EXIT 0 seconds=0.46 peakKiB=178520
+BUILD ScanCursorNumName
+File "./ScanCursorNumName.v", line 112, characters 75-79:
+Error: The reference seen was not found in the current environment.
+
+EXIT 1 seconds=0.83 peakKiB=187660
+BUILD ScanCursorNumName
+Closed under the global context
+EXIT 0 seconds=3.89 peakKiB=214608
+BUILD ScanCursorNumName
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=9.82 peakKiB=240676
+BUILD ScanCursorNumNameWord
+File "./ScanCursorNumNameWord.v", line 16, characters 9-20:
+Warning: Notation Nat.add_mod is deprecated since 8.17.
+Use Div0.add_mod instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanCursorNumNameWord.v", line 16, characters 36-48:
+Warning: Notation Nat.mod_same is deprecated since 8.17.
+Use Div0.mod_same instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanCursorNumNameWord.v", line 16, characters 9-20:
+Warning: Notation Nat.add_mod is deprecated since 8.17.
+Use Div0.add_mod instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanCursorNumNameWord.v", line 16, characters 9-20:
+Warning: Notation Nat.add_mod is deprecated since 8.17.
+Use Div0.add_mod instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanCursorNumNameWord.v", line 16, characters 36-48:
+Warning: Notation Nat.mod_same is deprecated since 8.17.
+Use Div0.mod_same instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanCursorNumNameWord.v", line 16, characters 36-48:
+Warning: Notation Nat.mod_same is deprecated since 8.17.
+Use Div0.mod_same instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanCursorNumNameWord.v", line 17, characters 9-20:
+Warning: Notation Nat.mod_mod is deprecated since 8.17.
+Use Div0.mod_mod instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanCursorNumNameWord.v", line 17, characters 9-20:
+Warning: Notation Nat.mod_mod is deprecated since 8.17.
+Use Div0.mod_mod instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanCursorNumNameWord.v", line 17, characters 9-20:
+Warning: Notation Nat.mod_mod is deprecated since 8.17.
+Use Div0.mod_mod instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanCursorNumNameWord.v", line 90, characters 65-66:
+Error: The reference v was not found in the current environment.
+
+EXIT 1 seconds=0.42 peakKiB=179304
+BUILD ScanCursorNumNameWord
+File "./ScanCursorNumNameWord.v", line 16, characters 9-20:
+Warning: Notation Nat.add_mod is deprecated since 8.17.
+Use Div0.add_mod instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanCursorNumNameWord.v", line 16, characters 36-48:
+Warning: Notation Nat.mod_same is deprecated since 8.17.
+Use Div0.mod_same instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanCursorNumNameWord.v", line 16, characters 9-20:
+Warning: Notation Nat.add_mod is deprecated since 8.17.
+Use Div0.add_mod instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanCursorNumNameWord.v", line 16, characters 9-20:
+Warning: Notation Nat.add_mod is deprecated since 8.17.
+Use Div0.add_mod instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanCursorNumNameWord.v", line 16, characters 36-48:
+Warning: Notation Nat.mod_same is deprecated since 8.17.
+Use Div0.mod_same instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanCursorNumNameWord.v", line 16, characters 36-48:
+Warning: Notation Nat.mod_same is deprecated since 8.17.
+Use Div0.mod_same instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanCursorNumNameWord.v", line 17, characters 9-20:
+Warning: Notation Nat.mod_mod is deprecated since 8.17.
+Use Div0.mod_mod instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanCursorNumNameWord.v", line 17, characters 9-20:
+Warning: Notation Nat.mod_mod is deprecated since 8.17.
+Use Div0.mod_mod instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanCursorNumNameWord.v", line 17, characters 9-20:
+Warning: Notation Nat.mod_mod is deprecated since 8.17.
+Use Div0.mod_mod instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=6.54 peakKiB=240560

@@ -1,0 +1,89 @@
+{
+  "modules": [
+    "ScanCursorValue",
+    "ScanLoopFinish",
+    "ScanCursorNumName",
+    "ScanCursorNumNameWord"
+  ],
+  "changed_modules": [],
+  "files": {
+    "rocq/ScanCursorValue.v": "5181dfed96fe20653a0c222d9ff50ae8b32231bbeea10a6c5ef060c29cbf44ad",
+    "rocq/ScanLoopFinish.v": "5384abc3dfb2a580e4cc57cffb95c76ae9bad4571e3e8bb091becdfd4139f199",
+    "rocq/ScanCursorNumName.v": "187ba4a7958efdf7149c213034023164129454d8e0fbf09ffa6a743908c275e3",
+    "rocq/ScanCursorNumNameWord.v": "ca481a9013015c181e9386a3309d3a40a2bb0aa6eb38229cd68d7a1b9ee73dcb"
+  },
+  "base": "MAIN2263 a7f8d0f plus frozen scalar/list helpers",
+  "cache": "/tmp/inductive-gap-current",
+  "checked_objects": {
+    "ScanCursorValue": "fb49a71865e73a8f97ccd8bc71148c49bbf4073d484dd2b0bd4c5965df54458f",
+    "ScanLoopFinish": "e1efc8ef01a2df65a06c30fbe7ee94d1e3d12c1a9bc54e4752b818f7d36a6273",
+    "ScanCursorNumName": "c40f8aac79f48eedc68909d608d2f07f4fa9b152113bd21a4acc31551d9ec10a",
+    "ScanCursorNumNameWord": "0e132dc1edb1d16394f5a841825df5758712330a3162e4afbcf236e8a1a1659d"
+  },
+  "compile": "verification/logs/rocq-numeric-object-build.log",
+  "latest_compile": {
+    "ScanCursorValue": {
+      "seconds": 1.52,
+      "peak_kib": 192040
+    },
+    "ScanLoopFinish": {
+      "seconds": 0.69,
+      "peak_kib": 168312
+    },
+    "ScanCursorNumName": {
+      "seconds": 9.82,
+      "peak_kib": 240676
+    },
+    "ScanCursorNumNameWord": {
+      "seconds": 6.54,
+      "peak_kib": 240560
+    }
+  },
+  "audit": "Passed independent MAIN2290 full recursive coqchk over all2290 modules; all four assumption categories empty.",
+  "scope": "Actual valueAt key-to-value cursor and the concrete numeric-name object scanner. Complete source branch ordering: whitespace/close/comma/key; malformed-key then colon then field classification then duplicate mask then number parsing; real numeric slot updates and progress guard. Loop operational semantics and final record construction match naiveNumName on success and failure. Machine variant uses explicit modulo USize additions/subtraction and UInt32 updates, deriving the reachable mask invariant from zero.",
+  "endpoints": [
+    "ScanCursorValue.refines",
+    "ScanCursorValue.word_refines",
+    "ScanCursorNumName.loopFuel_eval",
+    "ScanCursorNumName.refines",
+    "ScanCursorNumNameWord.loopFuel_refines",
+    "ScanCursorNumNameWord.located_refines",
+    "ScanCursorNumNameWord.list_refines"
+  ],
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Frontend/Scan/Fast.lean": "325e8615e08e057e881ccc00f3b161debf59dc9810105953972b8c7cf37e6e33"
+  },
+  "source_function_slices": {
+    "valueAt": "7e23b68bea16d198fc1d2371ccbb656b8e03e70c82548a8162ba6f3c907f9f3c",
+    "scanNumNameLoop": "86d6ab302d97bdbe7bf13573aa39b4967f18d552c4969056538f624bce19db8e",
+    "scanNumName": "5582c403352d8265f1917edc86fa1b9817df7318bf4f3da954c08670981f8cea"
+  },
+  "source_lines": "Fast.lean valueAt lines448\u2013451; numeric-name loop/wrapper lines836\u2013890",
+  "dependencies_pending_main": [
+    "ScanCursorQuotedNat",
+    "ScanCursorNatList"
+  ],
+  "regressions": [
+    "Reordered numeric-name keys are accepted with exact NRNum(pre,n) metadata.",
+    "A duplicate i field is rejected at its opening quote before malformed duplicate value parsing."
+  ],
+  "limits": [
+    "The numeric-name object is complete; other object kinds and full line/record control remain separate obligations.",
+    "Address-space boundedness is explicit for machine-index refinements; UInt32 masks are derived from the actual initial state and the two source masks."
+  ],
+  "development_attempts": "All syntax/tactic development diagnostics retained; no admitted theorem, axiom, or aborted theorem remains in the frozen modules.",
+  "focused_recursive_audit": {
+    "status": "passed",
+    "explicit_module_count": 8,
+    "recursive": true,
+    "seconds": 64.23,
+    "peak_kib": 786696,
+    "four_assumption_categories": "empty",
+    "log": "verification/logs/rocq-scalar-object-kernel.log"
+  },
+  "main_kernel_audit": {
+    "status": "passed",
+    "module_count": 2290,
+    "checkpoint": "verification/logs/rocq-modular-string-and-numeric-object-checkpoint.json"
+  }
+}
