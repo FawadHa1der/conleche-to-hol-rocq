@@ -1,0 +1,31 @@
+{
+  "modules": [
+    "ScanDecodedScalars",
+    "StringStorage",
+    "DisplayByteStorage",
+    "DisplayByteName",
+    "DisplayScalarValues"
+  ],
+  "changed_modules": [],
+  "files": {
+    "rocq/ScanDecodedScalars.v": "30b814684cb8991d7974c31524c7f5b6344fd29e39c789f5b20e1217a603ec03",
+    "rocq/StringStorage.v": "0993f4572d2e381fe7b3e40304c8a24cce8b473f43680b5cc1b22c27141ea583",
+    "rocq/DisplayByteStorage.v": "8cb71fbe15286c4677245a002c2ee053fb1bd2dc6609454fb1f1081bcdc9c1e5",
+    "rocq/DisplayByteName.v": "13655a6bc584e005c12c000e31c7bae62964c6feff808035bdf235254535c628",
+    "rocq/DisplayScalarValues.v": "3749917dd9ea0b520fc526f1ca38f592f0e4c910035ecbc7d9bd09d0de950ef4"
+  },
+  "base": "Audited MAIN2421 (4aebc73)",
+  "cache": "/tmp/conleche-render-corrected-main",
+  "compile": "verification/logs/rocq-complete-foundation-transitions-build.log",
+  "transcription_files": {
+    "verification/check_display_storage_boundary.py": "36af8ea03f40896d840560fb158480dfb978c8deaac999ebfeba6a2131221a0f",
+    "verification/logs/display-storage-source-boundary.json": "1b16044496de79357c5bb73b245996f95825bb59842aabe927deb97b04abd6de"
+  },
+  "audit": "Passed independent MAIN2428 full recursive coqchk over all2428 modules; all four assumption categories empty.",
+  "scope": "Pure String UTF8 storage, decoded lengths and byte append underpin complete byte-backed quoted-string and name rendering. Every scalar piece excludes the erased invalid-String fallback; output bytes equal the encoding of the checked character-level display, including numeric components, cap, escapes and elision counts. Outputs themselves satisfy the source String storage invariant. Native allocation/mutation/extern/compiler correctness and full runtime output execution remain separate.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "module_count": 2428,
+    "checkpoint": "verification/logs/rocq-byte-display-and-driver-invariants-checkpoint.json"
+  }
+}

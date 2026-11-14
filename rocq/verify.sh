@@ -2476,6 +2476,13 @@ coqc -R . ConLeche ExportFastGuard.v
 coqc -R . ConLeche ExportFastDiagnostic.v
 coqc -R . ConLeche SourceFastFrontend.v
 coqc -R . ConLeche SourceCompleteFast.v
+coqc -R . ConLeche ScanDecodedScalars.v
+coqc -R . ConLeche StringStorage.v
+coqc -R . ConLeche DisplayByteStorage.v
+coqc -R . ConLeche DisplayByteName.v
+coqc -R . ConLeche DisplayScalarValues.v
+coqc -R . ConLeche ExportFastInvariant.v
+coqc -R . ConLeche ExportFastDiagnosticTotal.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -4898,6 +4905,13 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.ExportFastGuard \
   ConLeche.ExportFastDiagnostic \
   ConLeche.SourceFastFrontend \
-  ConLeche.SourceCompleteFast
+  ConLeche.SourceCompleteFast \
+  ConLeche.ScanDecodedScalars \
+  ConLeche.StringStorage \
+  ConLeche.DisplayByteStorage \
+  ConLeche.DisplayByteName \
+  ConLeche.DisplayScalarValues \
+  ConLeche.ExportFastInvariant \
+  ConLeche.ExportFastDiagnosticTotal
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

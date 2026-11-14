@@ -49259,3 +49259,206 @@ EXIT 1 seconds 0.26 peakKiB 368848
 BUILD DisplayByteName
 Closed under the global context
 EXIT 0 seconds 1.78 peakKiB 474668
+BUILD DisplayScalarValues
+File "./DisplayScalarValues.v", line 52, characters 50-76:
+Error: The reference DisplayIdentifier.idShaped was not found in the current
+environment.
+
+EXIT 1 seconds 0.5 peakKiB 450104
+BUILD DisplayScalarValues
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.53 peakKiB 489764
+BUILD ExportErrorData
+EXIT 0 seconds 0.26 peakKiB 388808
+BUILD ExportErrorNames
+File "./ExportErrorNames.v", line 22, characters 108-110:
+Error:
+In environment
+L : Lk
+Names : forall i : nat, Good ExportNameValidity.validName (name L i)
+Exprs : forall i : nat, Safe (expr L i)
+params : nat
+allNames : list Name
+allCtors : list IndCtorRec
+owner : Name
+Owner : ExportNameValidity.validName owner
+n : Name
+ns : list Name
+Head : ExportNameValidity.validName n
+Tail : Forall ExportNameValidity.validName ns
+IH :
+  forall j : nat, Safe (orderTypeCtors L params allNames allCtors owner ns j)
+j : nat
+i : IndCtorRec
+a : unit
+n0 : nat
+a0 : Name
+H : ExportNameValidity.validName a0
+Unable to unify
+ "match orderTypeCtors L params allNames allCtors owner ns ?j with
+  | inl reason => Valid reason
+  | inr value => (fun _ : list IndCtorRec => True) value
+  end"
+with
+ "match
+    (if Name_eqb a0 owner
+     then inr tt
+     else inl (Invalid (ConstructorOwner n a0 owner)))
+  with
+  | inl reason => Valid reason
+  | inr value => (fun _ : unit => True) value
+  end".
+
+EXIT 1 seconds 0.25 peakKiB 388808
+BUILD ExportErrorData
+EXIT 0 seconds 0.26 peakKiB 390028
+BUILD ExportErrorNames
+File "./ExportErrorNames.v", line 43, characters 22-32:
+Error: No such assumption.
+
+EXIT 1 seconds 0.26 peakKiB 440872
+BUILD ExportErrorNames
+File "./ExportErrorNames.v", line 49, characters 8-22:
+Error:
+In environment
+L : Lk
+Names : forall i : nat, Good ExportNameValidity.validName (name L i)
+Exprs : forall i : nat, Safe (expr L i)
+types : list IndTypeRec
+ctors : list IndCtorRec
+recs : list IndRecRec
+Unable to unify
+ "match x <- ?r;; ?f x with
+  | inl reason => Valid reason
+  | inr value => (fun _ : ?B => True) value
+  end"
+with
+ "match mapM (fun t : IndTypeRec => name L (cvName (typeCV t))) types with
+  | inl reason => Valid reason
+  | inr value => (fun _ : list Name => True) value
+  end".
+
+EXIT 1 seconds 0.25 peakKiB 440848
+BUILD ExportErrorNames
+File "./ExportErrorNames.v", line 54, characters 9-14:
+Error:
+In environment
+L : Lk
+Names : forall i : nat, Good ExportNameValidity.validName (name L i)
+Exprs : forall i : nat, Safe (expr L i)
+types : list IndTypeRec
+ctors : list IndCtorRec
+recs : list IndRecRec
+tyNames : list Name
+TyNames : Forall ExportNameValidity.validName tyNames
+tyTypes : list Expr
+listed : list (list Name)
+Listed : Forall (Forall ExportNameValidity.validName) listed
+ctorNames : list Name
+Unable to unify "list IndCtorRec" with
+ "Safe
+    (orderCtors L (hd 0 (map typeNumParams types)) ctorNames ctors tyNames
+       listed)".
+
+EXIT 1 seconds 0.25 peakKiB 441652
+BUILD ExportErrorNames
+Closed under the global context
+EXIT 0 seconds 0.26 peakKiB 441728
+BUILD ExportErrorReconstruction
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 443828
+BUILD ExportFastErrorData
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 11.84 peakKiB 624208
+BUILD DisplayMessage
+File "./DisplayMessage.v", line 13, characters 14-19:
+Error: The constructor right (in type sumbool) is expected to be applied to
+1 argument while it is actually applied to no arguments.
+
+EXIT 1 seconds 0.25 peakKiB 362868
+BUILD DisplayMessage
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.28 peakKiB 481172
+BUILD DisplayMessageTemplates
+File "./DisplayMessageTemplates.v", line 59, characters 0-4:
+Error:  (in proof parse_valid): Attempt to save an incomplete proof
+(there are remaining open goals).
+
+EXIT 1 seconds 0.5 peakKiB 442512
+BUILD DisplayMessageTemplates
+REMAINING (DisplayMessage.Valid (text "unknown quotient kind "))
+File "./DisplayMessageTemplates.v", line 60, characters 0-4:
+Error:  (in proof parse_valid): Attempt to save an incomplete proof
+(there are remaining open goals).
+
+EXIT 1 seconds 0.5 peakKiB 442868
+BUILD DisplayMessageTemplates
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 443312
+BUILD DisplayFailureMessages
+File "./DisplayFailureMessages.v", line 40, characters 3-53:
+Error: Found no subterm matching
+"DisplayMessage.characters (DisplayMessageTemplates.invalid ?M1543)"
+in the current goal.
+
+EXIT 1 seconds 0.5 peakKiB 444068
+BUILD DisplayFailureMessages
+INVALID_GOAL
+(Some
+   (source
+      {|
+        class := ExportLocated.Invalid;
+        body := DisplayMessageTemplates.invalid p;
+        line := n
+      |}) =
+ Some
+   {|
+     ExportDiagnosticRender.class := ExportLocated.Invalid;
+     ExportDiagnosticRender.message := ExportDiagnosticRender.invalid p;
+     ExportDiagnosticRender.line := n
+   |})
+INVALID_GOAL
+(Some
+   (source
+      {|
+        class := ExportLocated.Invalid;
+        body := DisplayMessageTemplates.invalid p;
+        line := n
+      |}) =
+ Some
+   {|
+     ExportDiagnosticRender.class := ExportLocated.Invalid;
+     ExportDiagnosticRender.message := ExportDiagnosticRender.invalid p;
+     ExportDiagnosticRender.line := n
+   |})
+File "./DisplayFailureMessages.v", line 41, characters 8-58:
+Error: Found no subterm matching
+"DisplayMessage.characters (DisplayMessageTemplates.invalid ?M1543)"
+in the current goal.
+
+EXIT 1 seconds 0.25 peakKiB 443076
+BUILD DisplayFailureMessages
+File "./DisplayFailureMessages.v", line 53, characters 3-159:
+Error: Tactic failure: Incorrect number of goals (expected 6 tactics).
+
+EXIT 1 seconds 0.51 peakKiB 445776
+BUILD DisplayFailureMessages
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 459828
+BUILD ExportByteDiagnostic
+File "./ExportByteDiagnostic.v", line 25, characters 57-78:
+Error: The reference ScanTypes.concatBytes was not found in the current
+environment. Did you mean ScanTypes.Bytes or ScanTypes.bytes?
+
+EXIT 1 seconds 0.25 peakKiB 383776
+BUILD ExportByteDiagnostic
+File "./ExportByteDiagnostic.v", line 38, characters 97-99:
+Error: Syntax Error: Lexer: Undefined token
+
+EXIT 1 seconds 0.25 peakKiB 380960

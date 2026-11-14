@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "versions": {
+    "leanprover/lean4:v4.35.0": {
+      "Init/Prelude.lean": "390e6b57ead28cb821a65533b21357f2f02d0a1525602f5a1ce9ee3eeb81fd12",
+      "Init/Data/String/Defs.lean": "d7f1e84682fb033a58cbfc2ff0b717924f2c2a8685688044f18f71d51fd3f471"
+    },
+    "leanprover/lean4:nightly-2026-10-20": {
+      "Init/Prelude.lean": "3344cf9b303feb42a03da1c25e397c452829f4fa326cd0a8ba96b778f753ba97",
+      "Init/Data/String/Defs.lean": "d7beb22f6ac68d9550cecd9b74e733c862c0c6a59dc40542ba106f732ba81eb8"
+    }
+  },
+  "rocq_sources": {
+    "rocq/ScanDecodedScalars.v": "30b814684cb8991d7974c31524c7f5b6344fd29e39c789f5b20e1217a603ec03",
+    "rocq/StringStorage.v": "0993f4572d2e381fe7b3e40304c8a24cce8b473f43680b5cc1b22c27141ea583",
+    "rocq/DisplayByteStorage.v": "8cb71fbe15286c4677245a002c2ee053fb1bd2dc6609454fb1f1081bcdc9c1e5",
+    "rocq/DisplayByteName.v": "13655a6bc584e005c12c000e31c7bae62964c6feff808035bdf235254535c628",
+    "rocq/DisplayScalarValues.v": "3749917dd9ea0b520fc526f1ca38f592f0e4c910035ecbc7d9bd09d0de950ef4"
+  },
+  "endpoints": [
+    "ScanDecodedScalars.decoded",
+    "StringStorage.decoded",
+    "StringStorage.encoding_injective",
+    "DisplayByteStorage.piece_lift",
+    "DisplayByteStorage.quoted_bytes",
+    "DisplayByteName.rendered",
+    "DisplayScalarValues.quoted_storage",
+    "DisplayScalarValues.name_storage"
+  ],
+  "scope": "Pure String UTF8 storage, decoded lengths and byte append underpin complete byte-backed quoted-string and name rendering. Every scalar piece excludes the erased invalid-String fallback; output bytes equal the encoding of the checked character-level display, including numeric components, cap, escapes and elision counts. Outputs themselves satisfy the source String storage invariant. Native allocation/mutation/extern/compiler correctness and full runtime output execution remain separate."
+}
