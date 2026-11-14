@@ -2683,6 +2683,14 @@ coqc -R . ConLeche CachedPoolBounds.v
 coqc -R . ConLeche CachedPoolDriver.v
 coqc -R . ConLeche SourcePooledFrontend.v
 coqc -R . ConLeche SourceCompletePooled.v
+coqc -R . ConLeche SourceDeferredBase.v
+coqc -R . ConLeche SourceDeferredSlots.v
+coqc -R . ConLeche SourceDeferredCounter.v
+coqc -R . ConLeche SourceIndexBelow.v
+coqc -R . ConLeche SourceDeferredAgreement.v
+coqc -R . ConLeche SourceIndexDelta.v
+coqc -R . ConLeche SourceDeferredBatch.v
+coqc -R . ConLeche SourceDeferredView.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5312,6 +5320,14 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.CachedPoolBounds \
   ConLeche.CachedPoolDriver \
   ConLeche.SourcePooledFrontend \
-  ConLeche.SourceCompletePooled
+  ConLeche.SourceCompletePooled \
+  ConLeche.SourceDeferredBase \
+  ConLeche.SourceDeferredSlots \
+  ConLeche.SourceDeferredCounter \
+  ConLeche.SourceIndexBelow \
+  ConLeche.SourceDeferredAgreement \
+  ConLeche.SourceIndexDelta \
+  ConLeche.SourceDeferredBatch \
+  ConLeche.SourceDeferredView
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

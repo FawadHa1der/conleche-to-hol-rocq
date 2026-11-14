@@ -1,0 +1,92 @@
+{
+  "modules": [
+    "SourceDeferredBase",
+    "SourceDeferredSlots",
+    "SourceDeferredCounter",
+    "SourceIndexBelow",
+    "SourceDeferredAgreement",
+    "SourceIndexDelta",
+    "SourceDeferredBatch",
+    "SourceDeferredView"
+  ],
+  "changed_modules": [],
+  "files": {
+    "rocq/SourceDeferredBase.v": "27e4c4db53b75a4eee650e0e045e93d8d53ba52f4e157479a7db66f886b82768",
+    "rocq/SourceDeferredSlots.v": "567a4e0b6e164e6d1666d5c2e6e4f2d8c070f0b629d126aa6dbb8f380acb4e9b",
+    "rocq/SourceDeferredCounter.v": "b9c53f770b064af06d8318c28a1e16cadeb446d498ced36e3d6a76c49675056e",
+    "rocq/SourceIndexBelow.v": "ebfa0f02c05a5e036fa9efa9fe33888bee4cb77c0cc01aa8789d0bf271ef24bf",
+    "rocq/SourceDeferredAgreement.v": "fbe03ca19bfdabdd277429ba4c7a4791918f21b2ba0c7aeedd1baee6030a4d57",
+    "rocq/SourceIndexDelta.v": "3abcca6ae954bf1c3c8042624166e2de01fc5158ba6ade9e4f65e15219787ea7",
+    "rocq/SourceDeferredBatch.v": "db1119d8a9e51db75a9b435e90aa1eee3b7033df015237f78fced2c7f0ac91a1",
+    "rocq/SourceDeferredView.v": "86f618975be2a97d0a6e74664a226988e08dcd4a71785e98d5ee2ccafa1defc0",
+    "verification/check_deferred_view_boundary.py": "f8c7e422b3d23f3439e3187af342f86ede9530d68921b2e1fa08cae15775ceb7",
+    "verification/logs/deferred-view-source-boundary.json": "52bb4fe2bc10a66d0596a97ddbc165d8df74cf57992336e8e07a3c5c50b64f80"
+  },
+  "cache": "/tmp/conleche-render-corrected-main",
+  "checked_objects": {
+    "SourceDeferredBase": "2fb881fc128f5513f5b042ff56e3cf30d28c882000d857b67fa6889dbc72d0c7",
+    "SourceDeferredSlots": "ae68c03b0d89ef4bcb1cbfb964800250f64dad0694ada15c2e5ecabc0d827c09",
+    "SourceDeferredCounter": "8e52da20cf3effbd0cc0353dfb173ef5ea1aa6a75a2801c353560b279192a879",
+    "SourceIndexBelow": "d77a3783608d7b81e4735834f0aa1e827473ddbad99eb286c35ba02af2cc70cd",
+    "SourceDeferredAgreement": "3bf4c22b3c4c065c2703a40cec38c7f80694862b3c1f2bb2e5ef36eee007804d",
+    "SourceIndexDelta": "0c37dd6d928ec0a1d008a18acb39ebbe5b36b9b68346ce4ea16622e29279d8d1",
+    "SourceDeferredBatch": "599c8f51a4fac913e46aa8a3e61e083e1d307a81775b4173851b9d062fbf586a",
+    "SourceDeferredView": "70978552f11a1d85698713cb7571c3a5dba4413aa76c830b89e36ac397c66918"
+  },
+  "base": "Audited MAIN2628 (ad24d58); no prior source changes",
+  "compile": "verification/logs/rocq-complete-foundation-transitions-build.log",
+  "audit": "Passed independent MAIN2636 full recursive coqchk over all2636 modules; all four assumption categories empty.",
+  "latest_compile": {
+    "SourceDeferredBase": {
+      "exit": 0,
+      "seconds": 0.25,
+      "peak_kib": 413232
+    },
+    "SourceDeferredSlots": {
+      "exit": 0,
+      "seconds": 0.25,
+      "peak_kib": 413412
+    },
+    "SourceDeferredCounter": {
+      "exit": 0,
+      "seconds": 0.51,
+      "peak_kib": 425876
+    },
+    "SourceIndexBelow": {
+      "exit": 0,
+      "seconds": 0.5,
+      "peak_kib": 423424
+    },
+    "SourceDeferredAgreement": {
+      "exit": 0,
+      "seconds": 0.5,
+      "peak_kib": 423424
+    },
+    "SourceIndexDelta": {
+      "exit": 0,
+      "seconds": 0.25,
+      "peak_kib": 423344
+    },
+    "SourceDeferredBatch": {
+      "exit": 0,
+      "seconds": 0.51,
+      "peak_kib": 425384
+    },
+    "SourceDeferredView": {
+      "exit": 0,
+      "seconds": 0.51,
+      "peak_kib": 423076
+    }
+  },
+  "scope": "Exact deferred FBase value lookups use the source sharding observation, visibility counter, slot contents and last-installed projection table. Actual slotIs, slotTablesIs, slotsOk and commitOk guards derive their constant/table witnesses with lawful structural equality. Checked visibility advances expose exactly the predicted name; serial IdxBelow, pushAll and pushDelta preserve counters and lookup behavior. Starting from the empty serial index, an actual successful commitOk preserves full ViewAgrees for constants, raw tables and gated table lookup under BaseInj. Hash-data observations and logical thunk contents are explicit inputs; native hashing/blocking/pointer behavior remain separate. Construction of BaseInj by the actual prediction/shard builder, executable cached worker-view congruence, parallel commit/worker loops and native scheduler/compiler linkage remain open.",
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Kernel/FEnv.lean": "dc6d9caa0d5931ff0f66c773ce29d2e9a8955aa34e60bdc6b99852701c4e6294",
+    "upstream-con-leche/ConLeche/Verify/Cached/ParInstall.lean": "51356b447c3264f9d5976bc67b194dde698078e4040c971b05281a2db7e32131",
+    "upstream-con-leche/ConLeche/Kernel/Inductives/BlockInstallF.lean": "0de6cd54af8e1faecaf143d5674ae9e72f87197c05729cde7515af625d5de736"
+  },
+  "main_kernel_audit": {
+    "status": "passed",
+    "module_count": 2636,
+    "checkpoint": "verification/logs/rocq-deferred-view-commit-checkpoint.json"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-14T08:11:27.353065+00:00",
+  "recorded_utc": "2026-11-14T08:16:22.784869+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -4150,12 +4150,25 @@
       "log": "logs/checker-front-record-spans-target-kernel.log",
       "manifest": "x64/checker-front-record-spans-checkpoint.json",
       "scope": "Target-only audit with exact audited dependency reuse. Complete pinned sub_rec calls for constant and string-name objects produce the exact source ERConst/NRStr constructors when the actual endpoint and retained numeric field pass nonzero/non-sentinel acceptance. The seen-mask invariant derives required list/string presence from the actual closing check, with no caller-supplied initialized-pointer assumption. Constants retain an exact source scanNatList observation at the physical stored pointer; string names retain the exact source validated raw span. Actual sub_rec followed by str_put_esc writes exactly that source name text to physical POOL, proves UTF8 validity/count and preserves PoolOK and all previously live bytes. Input length+4<2^64, successful actual calls and numeric sentinel exclusions remain explicit. Subsequent constant-list hydration, whole line_rec/frontend initialization, complete invocation existence and staged checker acceptance remain open."
+    },
+    "rocq_deferred_view_commit": {
+      "command": "Verify2628 prior pairs, compile8 additions and recursively kernel-check2636 modules",
+      "exit_code": 0,
+      "log": "logs/rocq-deferred-view-commit-kernel.log",
+      "manifest": "logs/rocq-deferred-view-commit-checkpoint.json",
+      "scope": "Exact deferred FBase value lookups use the source sharding observation, visibility counter, slot contents and last-installed projection table. Actual slotIs, slotTablesIs, slotsOk and commitOk guards derive their constant/table witnesses with lawful structural equality. Checked visibility advances expose exactly the predicted name; serial IdxBelow, pushAll and pushDelta preserve counters and lookup behavior. Starting from the empty serial index, an actual successful commitOk preserves full ViewAgrees for constants, raw tables and gated table lookup under BaseInj. Hash-data observations and logical thunk contents are explicit inputs; native hashing/blocking/pointer behavior remain separate. Construction of BaseInj by the actual prediction/shard builder, executable cached worker-view congruence, parallel commit/worker loops and native scheduler/compiler linkage remain open."
+    },
+    "deferred_view_boundary": {
+      "command": "python3 verification/check_deferred_view_boundary.py",
+      "exit_code": 0,
+      "log": "logs/deferred-view-source-boundary.json",
+      "scope": "Exact deferred FBase value lookups use the source sharding observation, visibility counter, slot contents and last-installed projection table. Actual slotIs, slotTablesIs, slotsOk and commitOk guards derive their constant/table witnesses with lawful structural equality. Checked visibility advances expose exactly the predicted name; serial IdxBelow, pushAll and pushDelta preserve counters and lookup behavior. Starting from the empty serial index, an actual successful commitOk preserves full ViewAgrees for constants, raw tables and gated table lookup under BaseInj. Hash-data observations and logical thunk contents are explicit inputs; native hashing/blocking/pointer behavior remain separate. Construction of BaseInj by the actual prediction/shard builder, executable cached worker-view congruence, parallel commit/worker loops and native scheduler/compiler linkage remain open."
     }
   },
   "latest_source_sha256": {
     ".gitignore": "3825cfb3882e456a024b27ef8b7ae3db89a92ee9a13c1acaa6f24dbb42c3b810",
-    "rocq/verify.sh": "262c4e194ea717ddb3ecf58ee3e86bc463c1f61ee2b275280624b698e752cea6",
-    "rocq/_CoqProject": "ac01fe0f0138343ca75c06a6f1401b6a612a05ac4187f0e416e53ae07d7caa67",
+    "rocq/verify.sh": "24fba66fdb97e9c9dbeed95cf63388237383abadf049aab918c5d8e238ac4efd",
+    "rocq/_CoqProject": "ab9130187c73325faadddc0ea0c5a6c1267ff9727ce8ab3c67333efcd0eca3a4",
     "hol-light/build_foundation.sh": "e5243ecd343c6bfec2736918a9c5a7112302cc3e21e96c2b4a2dd22ef595acdd",
     "hol-light/verify.sh": "28eb4326451b1b89fb7560dca25cf4053ff769915edee38a623a338f3ebc6ffa",
     "hol-light/core_audit.ml": "ff48110179e5731ae4a56aaac6aca230e27392e08b39463342a40e8dca1ea925",
@@ -10394,7 +10407,17 @@
     "rocq/AguaLFrontSourceStringPayload.v": "67defd515e8d358ce7d7f34b3cc091de4014be9653b99844b2685bff9d820a32",
     "rocq/AguaLFrontSourceConstantRecord.v": "7548174a859e82dab48b97b0c8a30037721e73480c81efcaca1d50d78fbde9b9",
     "rocq/AguaLFrontSourceStringRecord.v": "6582e56d25bb2e67429590c96d078a555bf4ca328e307700927ce518bee98f22",
-    "rocq/AguaLFrontSourceStringSpanDecoded.v": "74d06333d0d28e742b4f1fb4dd224a52cfdd7facf5eef7f24ea7902dc9bcef4b"
+    "rocq/AguaLFrontSourceStringSpanDecoded.v": "74d06333d0d28e742b4f1fb4dd224a52cfdd7facf5eef7f24ea7902dc9bcef4b",
+    "rocq/SourceDeferredBase.v": "27e4c4db53b75a4eee650e0e045e93d8d53ba52f4e157479a7db66f886b82768",
+    "rocq/SourceDeferredSlots.v": "567a4e0b6e164e6d1666d5c2e6e4f2d8c070f0b629d126aa6dbb8f380acb4e9b",
+    "rocq/SourceDeferredCounter.v": "b9c53f770b064af06d8318c28a1e16cadeb446d498ced36e3d6a76c49675056e",
+    "rocq/SourceIndexBelow.v": "ebfa0f02c05a5e036fa9efa9fe33888bee4cb77c0cc01aa8789d0bf271ef24bf",
+    "rocq/SourceDeferredAgreement.v": "fbe03ca19bfdabdd277429ba4c7a4791918f21b2ba0c7aeedd1baee6030a4d57",
+    "rocq/SourceIndexDelta.v": "3abcca6ae954bf1c3c8042624166e2de01fc5158ba6ade9e4f65e15219787ea7",
+    "rocq/SourceDeferredBatch.v": "db1119d8a9e51db75a9b435e90aa1eee3b7033df015237f78fced2c7f0ac91a1",
+    "rocq/SourceDeferredView.v": "86f618975be2a97d0a6e74664a226988e08dcd4a71785e98d5ee2ccafa1defc0",
+    "verification/check_deferred_view_boundary.py": "f8c7e422b3d23f3439e3187af342f86ede9530d68921b2e1fa08cae15775ceb7",
+    "verification/logs/deferred-view-source-boundary.json": "52bb4fe2bc10a66d0596a97ddbc165d8df74cf57992336e8e07a3c5c50b64f80"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -13025,8 +13048,16 @@
     "rocq/CachedPoolDriver.v": "0d8af043d8f380ee34a45f44fbcc16ee9723fe3d503189f0c7e6c2d81d3d3dc9",
     "rocq/SourcePooledFrontend.v": "f2d4de22e16116ce5785b581d34628cbd3246b26ebf05ef444ccab8fbca7bef6",
     "rocq/SourceCompletePooled.v": "807ab05fffa75883e3afff3b5d1766408dd75997e7c7ea727002b2f28d8f760f",
-    "rocq/verify.sh": "262c4e194ea717ddb3ecf58ee3e86bc463c1f61ee2b275280624b698e752cea6",
-    "rocq/_CoqProject": "ac01fe0f0138343ca75c06a6f1401b6a612a05ac4187f0e416e53ae07d7caa67"
+    "rocq/SourceDeferredBase.v": "27e4c4db53b75a4eee650e0e045e93d8d53ba52f4e157479a7db66f886b82768",
+    "rocq/SourceDeferredSlots.v": "567a4e0b6e164e6d1666d5c2e6e4f2d8c070f0b629d126aa6dbb8f380acb4e9b",
+    "rocq/SourceDeferredCounter.v": "b9c53f770b064af06d8318c28a1e16cadeb446d498ced36e3d6a76c49675056e",
+    "rocq/SourceIndexBelow.v": "ebfa0f02c05a5e036fa9efa9fe33888bee4cb77c0cc01aa8789d0bf271ef24bf",
+    "rocq/SourceDeferredAgreement.v": "fbe03ca19bfdabdd277429ba4c7a4791918f21b2ba0c7aeedd1baee6030a4d57",
+    "rocq/SourceIndexDelta.v": "3abcca6ae954bf1c3c8042624166e2de01fc5158ba6ade9e4f65e15219787ea7",
+    "rocq/SourceDeferredBatch.v": "db1119d8a9e51db75a9b435e90aa1eee3b7033df015237f78fced2c7f0ac91a1",
+    "rocq/SourceDeferredView.v": "86f618975be2a97d0a6e74664a226988e08dcd4a71785e98d5ee2ccafa1defc0",
+    "rocq/verify.sh": "24fba66fdb97e9c9dbeed95cf63388237383abadf049aab918c5d8e238ac4efd",
+    "rocq/_CoqProject": "ab9130187c73325faadddc0ea0c5a6c1267ff9727ce8ab3c67333efcd0eca3a4"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",
@@ -14141,7 +14172,7 @@
     "kernel_log_sha256": "f738b5fd4b6396170b63760aa457c2adbc91673c2d656fd543117822bf4eb6e1"
   },
   "current_checked_boundaries": {
-    "rocq_main": "logs/rocq-executed-pool-foundation-checkpoint.json",
+    "rocq_main": "logs/rocq-deferred-view-commit-checkpoint.json",
     "hol_generated_semantics": "logs/hol-stored-rules-and-generated-field-fit-checkpoint.json",
     "hol_corrected_prelude": "logs/hol-corrected-foundation-prelude-checkpoint.json",
     "x64_generic": "x64/front-record-source-checkpoint.json",

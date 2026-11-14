@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "source_files": {
+    "upstream-con-leche/ConLeche/Kernel/FEnv.lean": "dc6d9caa0d5931ff0f66c773ce29d2e9a8955aa34e60bdc6b99852701c4e6294",
+    "upstream-con-leche/ConLeche/Verify/Cached/ParInstall.lean": "51356b447c3264f9d5976bc67b194dde698078e4040c971b05281a2db7e32131",
+    "upstream-con-leche/ConLeche/Kernel/Inductives/BlockInstallF.lean": "0de6cd54af8e1faecaf143d5674ae9e72f87197c05729cde7515af625d5de736"
+  },
+  "complete_source_controls": {
+    "upstream-con-leche/ConLeche/Kernel/FEnv.lean": {
+      "baseShard": "@[inline] def baseShard (n : Name) (m : Nat) : Nat := (n.hashData >>> 32).toNat % m",
+      "baseGet?": "def baseGet? (idx : Array (Std.HashMap Name (Nat \u00d7 Nat \u00d7 Nat))) (n : Name) :\n    Option (Nat \u00d7 Nat \u00d7 Nat) :=\n  match idx[baseShard n idx.size]? with\n  | some m => m[n]?\n  | none => none",
+      "FBase.find?": "def FBase.find? (b : FBase) (n : Name) : Option ConstantInfo :=\n  match baseGet? b.idx n with\n  | some (c, k, j) =>\n    if c < b.below then\n      if h : k < b.slots.size then (b.slots[k]).get.1[j]? else none\n    else none\n  | none => none",
+      "ProjTable.lastOf?": "def ProjTable.lastOf? (T : Name) : List ProjTable \u2192 Option ProjTable\n  | [] => none\n  | t :: ts =>\n    match ProjTable.lastOf? T ts with\n    | some r => some r\n    | none => if t.structName == T then some t else none",
+      "FBase.findTable?": "def FBase.findTable? (b : FBase) (T : Name) : Option ProjTable :=\n  match baseGet? b.idx T with\n  | some (c, k, _) =>\n    if c < b.below then\n      if h : k < b.slots.size then ProjTable.lastOf? T (b.slots[k]).get.2 else none\n    else none\n  | none => none",
+      "push": "def push (fe : FEnv) (ci : ConstantInfo) : FEnv :=\n  \u27e8\u27e8ci :: fe.env.consts, fe.env.tables\u27e9, fe.idx.insert ci.name (fe.visibleBelow, ci),\n   fe.visibleBelow + 1, fe.base, fe.ovl, fe.tbls\u27e9",
+      "pushTable": "def pushTable (fe : FEnv) (t : ProjTable) : FEnv :=\n  \u27e8\u27e8fe.env.consts, t :: fe.env.tables\u27e9, fe.idx, fe.visibleBelow, fe.base, fe.ovl,\n   fe.tbls.insert t.structName t\u27e9",
+      "pushTables": "def pushTables : List ProjTable \u2192 FEnv \u2192 FEnv\n  | [], fe => fe\n  | t :: Q, fe => pushTables Q (fe.pushTable t)"
+    },
+    "upstream-con-leche/ConLeche/Verify/Cached/ParInstall.lean": {
+      "IdxBelow": "def IdxBelow (fe : FEnv) : Prop :=\n  fe.ovl = [] \u2227\n    \u2200 (n : Name) (c : Nat) (ci : ConstantInfo), fe.idx[n]? = some (c, ci) \u2192 c < fe.visibleBelow",
+      "BaseInj": "def BaseInj (B : BaseIdx) : Prop :=\n  \u2200 (n\u2081 n\u2082 : Name) (c : Nat) (x\u2081 x\u2082 : Nat \u00d7 Nat),\n    baseGet? B n\u2081 = some (c, x\u2081) \u2192 baseGet? B n\u2082 = some (c, x\u2082) \u2192 n\u2081 = n\u2082",
+      "workerView": "def workerView (B : BaseIdx) (S : Slots) (v : Nat) : FEnv :=\n  \u27e8\u27e8[], []\u27e9, {}, v, \u27e8B, S, v\u27e9, [], {}\u27e9",
+      "ViewAgrees": "structure ViewAgrees (B : BaseIdx) (S : Slots) (fe : FEnv) : Prop where\n  find : \u2200 n, (workerView B S fe.visibleBelow).find? n = fe.find? n\n  raw : \u2200 T, (workerView B S fe.visibleBelow).rawTable? T = fe.rawTable? T",
+      "slotGet": "def slotGet (S : Slots) (k j : Nat) : Option ConstantInfo :=\n  if h : k < S.size then (S[k]).get.1[j]? else none",
+      "slotTables": "def slotTables (S : Slots) (k : Nat) : Option (List ProjTable) :=\n  if h : k < S.size then some (S[k]).get.2 else none",
+      "slotIs": "def slotIs (S : Slots) (k j : Nat) (ci : ConstantInfo) : Bool :=\n  match slotGet S k j with\n  | some ci' => withPtrEq ci' ci (fun _ => decide (ci' = ci)) (fun h => by simp [h])\n  | none => false",
+      "slotTablesIs": "def slotTablesIs (S : Slots) (k : Nat) (Q : List ProjTable) : Bool :=\n  match slotTables S k with\n  | some Q' => withPtrEq Q' Q (fun _ => decide (Q' = Q)) (fun h => by simp [h])\n  | none => false",
+      "slotOk": "def slotOk (B : BaseIdx) (S : Slots) (Q : List ProjTable) (v : Nat) (ci : ConstantInfo) :\n    Bool :=\n  match baseGet? B ci.name with\n  | some (c, k, j) => c == v && slotIs S k j ci && slotTablesIs S k Q\n  | none => false",
+      "slotsOk": "def slotsOk (B : BaseIdx) (S : Slots) (Q : List ProjTable) : Nat \u2192 List ConstantInfo \u2192 Bool\n  | _, [] => true\n  | v, ci :: L => slotOk B S Q v ci && slotsOk B S Q (v + 1) L",
+      "commitOk": "def commitOk (B : BaseIdx) (S : Slots) (v : Nat) (L : List ConstantInfo)\n    (Q : List ProjTable) : Bool :=\n  slotsOk B S Q v L && Q.all (fun t => L.any (\u00b7.name == t.structName))"
+    },
+    "upstream-con-leche/ConLeche/Kernel/Inductives/BlockInstallF.lean": {
+      "FEnv.pushAll": "def FEnv.pushAll : List ConstantInfo \u2192 FEnv \u2192 FEnv\n  | [], fe => fe\n  | ci :: rest, fe => FEnv.pushAll rest (fe.push ci)",
+      "FEnv.pushDelta": "def FEnv.pushDelta (L : List ConstantInfo) (Q : List ProjTable) (fe : FEnv) : FEnv :=\n  FEnv.pushTables Q (FEnv.pushAll L fe)"
+    }
+  },
+  "rocq_sources": {
+    "rocq/SourceDeferredBase.v": "27e4c4db53b75a4eee650e0e045e93d8d53ba52f4e157479a7db66f886b82768",
+    "rocq/SourceDeferredSlots.v": "567a4e0b6e164e6d1666d5c2e6e4f2d8c070f0b629d126aa6dbb8f380acb4e9b",
+    "rocq/SourceDeferredCounter.v": "b9c53f770b064af06d8318c28a1e16cadeb446d498ced36e3d6a76c49675056e",
+    "rocq/SourceIndexBelow.v": "ebfa0f02c05a5e036fa9efa9fe33888bee4cb77c0cc01aa8789d0bf271ef24bf",
+    "rocq/SourceDeferredAgreement.v": "fbe03ca19bfdabdd277429ba4c7a4791918f21b2ba0c7aeedd1baee6030a4d57",
+    "rocq/SourceIndexDelta.v": "3abcca6ae954bf1c3c8042624166e2de01fc5158ba6ade9e4f65e15219787ea7",
+    "rocq/SourceDeferredBatch.v": "db1119d8a9e51db75a9b435e90aa1eee3b7033df015237f78fced2c7f0ac91a1",
+    "rocq/SourceDeferredView.v": "86f618975be2a97d0a6e74664a226988e08dcd4a71785e98d5ee2ccafa1defc0"
+  },
+  "endpoints": [
+    "SourceDeferredBase.slot_get_source",
+    "SourceDeferredSlots.committed",
+    "SourceDeferredCounter.find_step",
+    "SourceIndexBelow.find_push",
+    "SourceIndexDelta.delta_raw",
+    "SourceDeferredBatch.constants",
+    "SourceDeferredBatch.raw_tables",
+    "SourceDeferredView.commit",
+    "SourceDeferredView.gated"
+  ],
+  "scope": "Exact deferred FBase value lookups use the source sharding observation, visibility counter, slot contents and last-installed projection table. Actual slotIs, slotTablesIs, slotsOk and commitOk guards derive their constant/table witnesses with lawful structural equality. Checked visibility advances expose exactly the predicted name; serial IdxBelow, pushAll and pushDelta preserve counters and lookup behavior. Starting from the empty serial index, an actual successful commitOk preserves full ViewAgrees for constants, raw tables and gated table lookup under BaseInj. Hash-data observations and logical thunk contents are explicit inputs; native hashing/blocking/pointer behavior remain separate. Construction of BaseInj by the actual prediction/shard builder, executable cached worker-view congruence, parallel commit/worker loops and native scheduler/compiler linkage remain open."
+}
