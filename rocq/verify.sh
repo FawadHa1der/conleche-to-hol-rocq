@@ -2345,6 +2345,40 @@ coqc -R . ConLeche ScanCursorValue.v
 coqc -R . ConLeche ScanLoopFinish.v
 coqc -R . ConLeche ScanCursorNumName.v
 coqc -R . ConLeche ScanCursorNumNameWord.v
+coqc -R . ConLeche ScanFastEscapeScalarValid.v
+coqc -R . ConLeche ScanUtf8ByteClass.v
+coqc -R . ConLeche ScanUtf8Assembly.v
+coqc -R . ConLeche ScanUtf8Checked.v
+coqc -R . ConLeche ScanUtf8CheckedRange.v
+coqc -R . ConLeche ScanUtf8Scalar.v
+coqc -R . ConLeche ScanUtf8List.v
+coqc -R . ConLeche ScanUtf8Cursor.v
+coqc -R . ConLeche ScanUtf8Size.v
+coqc -R . ConLeche ScanUtf8Library.v
+coqc -R . ConLeche ScanCursorObject.v
+coqc -R . ConLeche ScanCursorObjectReaders.v
+coqc -R . ConLeche ScanCursorAppExpr.v
+coqc -R . ConLeche ScanCursorAppExprWord.v
+coqc -R . ConLeche ScanCursorMask.v
+coqc -R . ConLeche ScanCursorProjExpr.v
+coqc -R . ConLeche ScanCursorProjExprWord.v
+coqc -R . ConLeche ScanCursorRule.v
+coqc -R . ConLeche ScanCursorRuleWord.v
+coqc -R . ConLeche ScanCursorList.v
+coqc -R . ConLeche ScanCursorRuleList.v
+coqc -R . ConLeche ScanCursorRuleListWord.v
+coqc -R . ConLeche ScanCursorBoolWord.v
+coqc -R . ConLeche ScanCursorConstExpr.v
+coqc -R . ConLeche ScanCursorConstExprWord.v
+coqc -R . ConLeche ScanCursorLamExpr.v
+coqc -R . ConLeche ScanCursorLamExprWord.v
+coqc -R . ConLeche ScanCursorForallExpr.v
+coqc -R . ConLeche ScanCursorForallExprWord.v
+coqc -R . ConLeche ScanCursorLetExpr.v
+coqc -R . ConLeche ScanCursorLetExprWord.v
+coqc -R . ConLeche ScanCursorStrName.v
+coqc -R . ConLeche ScanCursorStrNameWord.v
+coqc -R . ConLeche ScanObjectFidelityTests.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -4636,6 +4670,40 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.ScanCursorValue \
   ConLeche.ScanLoopFinish \
   ConLeche.ScanCursorNumName \
-  ConLeche.ScanCursorNumNameWord
+  ConLeche.ScanCursorNumNameWord \
+  ConLeche.ScanFastEscapeScalarValid \
+  ConLeche.ScanUtf8ByteClass \
+  ConLeche.ScanUtf8Assembly \
+  ConLeche.ScanUtf8Checked \
+  ConLeche.ScanUtf8CheckedRange \
+  ConLeche.ScanUtf8Scalar \
+  ConLeche.ScanUtf8List \
+  ConLeche.ScanUtf8Cursor \
+  ConLeche.ScanUtf8Size \
+  ConLeche.ScanUtf8Library \
+  ConLeche.ScanCursorObject \
+  ConLeche.ScanCursorObjectReaders \
+  ConLeche.ScanCursorAppExpr \
+  ConLeche.ScanCursorAppExprWord \
+  ConLeche.ScanCursorMask \
+  ConLeche.ScanCursorProjExpr \
+  ConLeche.ScanCursorProjExprWord \
+  ConLeche.ScanCursorRule \
+  ConLeche.ScanCursorRuleWord \
+  ConLeche.ScanCursorList \
+  ConLeche.ScanCursorRuleList \
+  ConLeche.ScanCursorRuleListWord \
+  ConLeche.ScanCursorBoolWord \
+  ConLeche.ScanCursorConstExpr \
+  ConLeche.ScanCursorConstExprWord \
+  ConLeche.ScanCursorLamExpr \
+  ConLeche.ScanCursorLamExprWord \
+  ConLeche.ScanCursorForallExpr \
+  ConLeche.ScanCursorForallExprWord \
+  ConLeche.ScanCursorLetExpr \
+  ConLeche.ScanCursorLetExprWord \
+  ConLeche.ScanCursorStrName \
+  ConLeche.ScanCursorStrNameWord \
+  ConLeche.ScanObjectFidelityTests
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

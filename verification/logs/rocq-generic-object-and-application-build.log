@@ -1,0 +1,63 @@
+BUILD ScanCursorObject
+Closed under the global context
+EXIT 0 seconds=3.39 peakKiB=212984
+BUILD ScanCursorObject
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=15.91 peakKiB=287384
+BUILD ScanCursorObjectReaders
+Closed under the global context
+EXIT 0 seconds=0.78 peakKiB=197560
+BUILD ScanCursorAppExpr
+File "./ScanCursorAppExpr.v", line 72, characters 57-59:
+Error:
+In environment
+fuel : nat
+ih :
+  forall (b : Bytes) (i : nat) (want : bool) (seen arg fn : nat),
+  loopFuel fuel b i want seen arg fn =
+  ScanCursorObject.mapResult finish
+    (ScanCursorObject.loopFuel fields 3 fuel b i want seen (arg, fn))
+b : Bytes
+i, seen, arg, fn : nat
+Unable to unify
+ "loopFuel fuel ?b ?i ?want ?seen ?arg ?fn =
+  ScanCursorObject.mapResult finish
+    (ScanCursorObject.loopFuel fields 3 fuel ?b ?i ?want ?seen (?arg, ?fn))"
+with
+ "Failure expectedNat
+    (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1))) =
+  ScanCursorObject.mapResult finish
+    match
+      ScanCursorObject.mapResult (fun value : nat => (value, snd (arg, fn)))
+        (ScanCursorObjectReaders.natural b
+           (ScanCursorValue.valueAt b i (ScanCursorKey.keyEnd b (i + 1))))
+    with
+    | Success next endpoint =>
+        if i <? endpoint
+        then
+         ScanCursorObject.loopFuel fields 3 fuel b endpoint false
+           (Nat.lor seen 1) next
+        else Failure noProgress i
+    | Failure tag position => Failure tag position
+    end".
+
+EXIT 1 seconds=0.39 peakKiB=176388
+BUILD ScanCursorAppExpr
+Closed under the global context
+EXIT 0 seconds=3.36 peakKiB=218248
+BUILD ScanCursorAppExprWord
+File "./ScanCursorAppExprWord.v", line 84, characters 32-60:
+Error:
+In environment
+width : nat
+b : list nat
+i : nat
+The term "Scan.naiveNumName (skipn i b)" has type 
+"NRes NameRec" while it is expected to have type "NRes ExprRec".
+
+EXIT 1 seconds=0.46 peakKiB=181460
+BUILD ScanCursorAppExprWord
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=6.83 peakKiB=245860

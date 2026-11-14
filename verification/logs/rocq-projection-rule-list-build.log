@@ -1,0 +1,53 @@
+BUILD ScanCursorMask
+Closed under the global context
+EXIT 0 seconds=1.02 peakKiB=198220
+BUILD ScanCursorProjExpr
+File "./ScanCursorProjExpr.v", line 69, characters 117-128:
+Error:
+In environment
+fuel : nat
+ih :
+  forall (b : Bytes) (i : nat) (want : bool) (seen ix st tn : nat),
+  loopFuel fuel b i want seen ix st tn =
+  ScanCursorObject.mapResult finish
+    (ScanCursorObject.loopFuel fields 7 fuel b i want seen (ix, st, tn))
+b : Bytes
+i : nat
+want : bool
+seen, ix, st, tn : nat
+Unable to unify
+ "ScanCursorObject.mapResult finish
+    (if negb (Nat.land seen 7 =? 7)
+     then Failure missingKey i
+     else Success (ix, st, tn) (S i))"
+with "Failure missingKey i".
+
+EXIT 1 seconds=0.37 peakKiB=177952
+BUILD ScanCursorProjExpr
+Closed under the global context
+EXIT 0 seconds=3.45 peakKiB=218480
+BUILD ScanCursorProjExprWord
+File "./ScanCursorProjExprWord.v", line 76, characters 65-69:
+Error: The reference seen was not found in the current environment.
+
+EXIT 1 seconds=0.45 peakKiB=180276
+BUILD ScanCursorProjExprWord
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=7.18 peakKiB=250000
+BUILD ScanCursorRule
+Closed under the global context
+EXIT 0 seconds=3.40 peakKiB=219264
+BUILD ScanCursorRuleWord
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=7.14 peakKiB=248536
+BUILD ScanCursorList
+Closed under the global context
+EXIT 0 seconds=2.57 peakKiB=200640
+BUILD ScanCursorRuleList
+Closed under the global context
+EXIT 0 seconds=3.33 peakKiB=219580
+BUILD ScanCursorRuleListWord
+Closed under the global context
+EXIT 0 seconds=5.08 peakKiB=247648

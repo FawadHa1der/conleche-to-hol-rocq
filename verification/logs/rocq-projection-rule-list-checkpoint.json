@@ -1,0 +1,111 @@
+{
+  "modules": [
+    "ScanCursorMask",
+    "ScanCursorProjExpr",
+    "ScanCursorProjExprWord",
+    "ScanCursorRule",
+    "ScanCursorRuleWord",
+    "ScanCursorList",
+    "ScanCursorRuleList",
+    "ScanCursorRuleListWord"
+  ],
+  "changed_modules": [],
+  "files": {
+    "rocq/ScanCursorMask.v": "a27b40d5a28e6924040c0027569b84b724e2f210f840affa9e45174e08a4487d",
+    "rocq/ScanCursorProjExpr.v": "7410c1743b351146b9efd67ef424e13f53d08ccd823db28ecf86b0ef1d62664c",
+    "rocq/ScanCursorProjExprWord.v": "de56c0e7cacabe34b77c07124872151badd407242effc1971be81449d5111350",
+    "rocq/ScanCursorRule.v": "cf188dff5252789f9001c6f782b8a0719a815e3001dc7f8ca9fdc40f6043a237",
+    "rocq/ScanCursorRuleWord.v": "9361d00ec84602ac51a6e19cdbe1ff0fbc5484f0021c0f42b37b5db3001a6265",
+    "rocq/ScanCursorList.v": "415777cd7554b7b3a0c09fe0c5b892f973aae8fdb4279d1bf03e7d7a5df0d21d",
+    "rocq/ScanCursorRuleList.v": "48c2b4302b01d53b5f37f506e2e24b4de547151c5988b3eff3e0d03e8f8708d5",
+    "rocq/ScanCursorRuleListWord.v": "b45f73996e6e1c4db5db1026c2e8f3e6a21a812374dc15be5cb26b7d928fef57"
+  },
+  "base": "MAIN2290 7f2b749 plus frozen generic-object/application four",
+  "cache": "/tmp/inductive-gap-current",
+  "checked_objects": {
+    "ScanCursorMask": "2f8a3e7b4b786e943fdb709ce4a8696035931e01909174eea990b802d14be1c4",
+    "ScanCursorProjExpr": "20abd856a2b652f2e1d65d6d891af1781cc53466601371c6f732020d08fbaaa8",
+    "ScanCursorProjExprWord": "919c2cfd268b4e941b9868244f3607c2763b0ec6981f3e40bc8123455bc01b91",
+    "ScanCursorRule": "2176a98c96722762c66b74871e6148c6c82a7058df7281a19bab58cae0626e36",
+    "ScanCursorRuleWord": "78ad020b99c54a0a57770f2714283ca7d4a8961d0ecfa1f4ba18e9ea059408d3",
+    "ScanCursorList": "487f3942d2be6ed64f201fa658c5e354c6daff82e4e21d0107f7f356da2a19dd",
+    "ScanCursorRuleList": "0a316c16cb939ae69a4b5df9ef8102081d6f364d04326a8c80eaa0405c8b7b8f",
+    "ScanCursorRuleListWord": "ac36bcb8dc6db85f41cdbd25ec0d6d3f213fed34a2d2dcda5519b9370d56ab50"
+  },
+  "compile": "verification/logs/rocq-projection-rule-list-build.log",
+  "latest_compile": {
+    "ScanCursorMask": {
+      "seconds": 1.02,
+      "peak_kib": 198220
+    },
+    "ScanCursorProjExpr": {
+      "seconds": 3.45,
+      "peak_kib": 218480
+    },
+    "ScanCursorProjExprWord": {
+      "seconds": 7.18,
+      "peak_kib": 250000
+    },
+    "ScanCursorRule": {
+      "seconds": 3.4,
+      "peak_kib": 219264
+    },
+    "ScanCursorRuleWord": {
+      "seconds": 7.14,
+      "peak_kib": 248536
+    },
+    "ScanCursorList": {
+      "seconds": 2.57,
+      "peak_kib": 200640
+    },
+    "ScanCursorRuleList": {
+      "seconds": 3.33,
+      "peak_kib": 219580
+    },
+    "ScanCursorRuleListWord": {
+      "seconds": 5.08,
+      "peak_kib": 247648
+    }
+  },
+  "audit": "Passed independent MAIN2324 full recursive coqchk over all2324 modules; all four assumption categories empty.",
+  "scope": "Direct Fast projection and recursor-rule object loops, plus actual rule-list control/reader composition. Natural index endpoints refine the list reference for both outcomes. Machine versions retain modulo additions, key-length subtraction, and UInt32 mask updates, proved exactly equal to natural located results for bounded buffers. Generic list operational semantics handles no-progress paths without a reader progress axiom; concrete rule-list endpoint discharges all item-reader conditions.",
+  "endpoints": [
+    "ScanCursorMask.u32_update",
+    "ScanCursorProjExpr.refines",
+    "ScanCursorProjExprWord.located_refines",
+    "ScanCursorProjExprWord.list_refines",
+    "ScanCursorRule.refines",
+    "ScanCursorRuleWord.located_refines",
+    "ScanCursorRuleWord.list_refines",
+    "ScanCursorList.refines",
+    "ScanCursorRuleList.refines",
+    "ScanCursorRuleListWord.located_refines",
+    "ScanCursorRuleListWord.list_refines"
+  ],
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Frontend/Scan/Fast.lean": "325e8615e08e057e881ccc00f3b161debf59dc9810105953972b8c7cf37e6e33"
+  },
+  "source_function_slices": {
+    "scanProjExprLoop": "6f762de7de1c1c8e0476575c59789bf00a022c5b09d2ba9c16f5a9f1fc01c0ab",
+    "scanProjExpr": "b7f1e18076e5e376fc7895499911ab04713a59edcc7d332da1ae56f459feb7be",
+    "scanRuleLoop": "c04e0e3c89bd03f038f7d591c0ac6f3139faedccb517c72c2352f58fa53a9390",
+    "scanRule": "0b7439d2c65f99e89c88bab51c0b736677ee966c1e65eba7747a28b4a8844a71",
+    "scanRuleListLoop": "12191cd1879a51bd50feeb210b7a4e185ac0f0234c5ade2b3c4f6a51b6bc94b2",
+    "scanRules": "9bf76fcabe1f4517ac09979b38e8083ef54900bf9d5ed9eedca2fcecb6616185"
+  },
+  "source_lines": "Fast.lean lines1227\u20131391",
+  "dependencies_pending_main": [
+    "ScanCursorObject",
+    "ScanCursorObjectReaders"
+  ],
+  "limits": [
+    "Remaining binder/string/constant/let/declaration objects and full line/record control are separate obligations.",
+    "Address-space boundedness is explicit for modular cursor refinement. UInt32 initial-mask bound is discharged by each concrete entry point."
+  ],
+  "development_attempts": "All development diagnostics retained, including rejected required-mask transcription and tactic pattern corrections. No admitted theorem, axiom, or aborted theorem remains.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "module_count": 2324,
+    "checkpoint": "verification/logs/rocq-utf8-library-and-expression-objects-checkpoint.json"
+  }
+}
