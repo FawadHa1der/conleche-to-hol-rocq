@@ -2635,6 +2635,13 @@ coqc -R . ConLeche ExportRoundsDeclarationView.v
 coqc -R . ConLeche ExportRoundsDeclarationSpec.v
 coqc -R . ConLeche ExportRoundsWindowDeclarations.v
 coqc -R . ConLeche ExportRoundsWindowSerial.v
+coqc -R . ConLeche ExportRoundsByteWindow.v
+coqc -R . ConLeche ExportRoundsJoinParts.v
+coqc -R . ConLeche ExportRoundsFinishing.v
+coqc -R . ConLeche ExportRoundsDeclarationPieces.v
+coqc -R . ConLeche ExportRoundsFinishDeclarations.v
+coqc -R . ConLeche ExportRoundsGlobal.v
+coqc -R . ConLeche ExportRoundsGlobalWindow.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5216,6 +5223,13 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.ExportRoundsDeclarationView \
   ConLeche.ExportRoundsDeclarationSpec \
   ConLeche.ExportRoundsWindowDeclarations \
-  ConLeche.ExportRoundsWindowSerial
+  ConLeche.ExportRoundsWindowSerial \
+  ConLeche.ExportRoundsByteWindow \
+  ConLeche.ExportRoundsJoinParts \
+  ConLeche.ExportRoundsFinishing \
+  ConLeche.ExportRoundsDeclarationPieces \
+  ConLeche.ExportRoundsFinishDeclarations \
+  ConLeche.ExportRoundsGlobal \
+  ConLeche.ExportRoundsGlobalWindow
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

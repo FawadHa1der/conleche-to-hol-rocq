@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "source_files": {
+    "upstream-con-leche/ConLeche/Frontend/Rounds.lean": "fc7bbc31a733a6cc0651cb8cd1634977f55416ea4d2c47b963a514a117d8ab87",
+    "upstream-con-leche/ConLeche/Frontend/RoundsWork.lean": "b00c145b937629de43bedacffea8bf6766553e182aef19c098ce9393cadb7ff7",
+    "upstream-con-leche/ConLeche/Verify/Frontend/Rounds.lean": "031e86f1f8f61fa8792ced93abba07286725834b948530907cd2bf96f9ba5be1"
+  },
+  "complete_source_controls": {
+    "upstream-con-leche/ConLeche/Frontend/Rounds.lean": {
+      "scanEnds": "@[inline] def scanEnds (b : @& ByteArray) (sc : @& ScannedChunk) : Bool :=\n  match sc.stop with\n  | .tail i => i.toNat == b.size\n  | _ => false",
+      "GSt": "structure GSt where\n  P : Prior\n  c : Ctr\n  ds : Array Declaration\n  lineNo : Nat\n  total : Nat",
+      "GSt.init": "def GSt.init : GSt := \u27e8Prior.init, \u27e81, 1, 0\u27e9, #[], 0, 0\u27e9"
+    },
+    "upstream-con-leche/ConLeche/Frontend/RoundsWork.lean": {
+      "Prior.setFrom": "def Prior.setFrom (P : Prior) (W : Win) (nn : Array (Array Name))\n    (nl : Array (Array Level)) (ne : Array (Array Expr)) : Prior :=\n  \u27e8P.n.after W.n nn, P.l.after W.l nl, P.e.after W.e ne\u27e9"
+    },
+    "upstream-con-leche/ConLeche/Verify/Frontend/Rounds.lean": {
+      "GOK": "def GOK (g : GSt) : Prop :=\n  \u2203 st, Reached st .empty g.lineNo g.total \u2227 Holds st g.P.tabs g.c \u2227 st.decls = g.ds \u2227\n    g.P.Inv g.c",
+      "FinPart": "structure FinPart where\n  pn : Array (Array Name)\n  pl : Array (Array Level)\n  pe : Array (Array Expr)\n  ds : Array Declaration\n  deriving Inhabited",
+      "FinOK": "@[expose] def FinOK (P : Prior) (W : Win) (m c : Nat) (b : ByteArray) (x : FinPart) : Prop :=\n  x.pn = finSlice P.n W.n m c \u2227 x.pl = finSlice P.l W.l m c \u2227 x.pe = finSlice P.e W.e m c \u2227\n  scanEnds b (scanChunk b) = true \u2227 W.fullAt c = true \u2227 chunkDecls P W c (recsOf b) = some x.ds",
+      "joinN": "def joinN (ps : Array FinPart) : Array (Array Name) := ps.foldl (fun a x => a ++ x.pn) #[]\ndef joinL (ps : Array FinPart) : Array (Array Level) := ps.foldl (fun a x => a ++ x.pl) #[]\ndef joinE (ps : Array FinPart) : Array (Array Expr) := ps.foldl (fun a x => a ++ x.pe) #[]\ndef joinD (ps : Array FinPart) : Array Declaration := ps.foldl (fun a x => a ++ x.ds) #[]",
+      "joinL": "def joinL (ps : Array FinPart) : Array (Array Level) := ps.foldl (fun a x => a ++ x.pl) #[]\ndef joinE (ps : Array FinPart) : Array (Array Expr) := ps.foldl (fun a x => a ++ x.pe) #[]\ndef joinD (ps : Array FinPart) : Array Declaration := ps.foldl (fun a x => a ++ x.ds) #[]",
+      "joinE": "def joinE (ps : Array FinPart) : Array (Array Expr) := ps.foldl (fun a x => a ++ x.pe) #[]\ndef joinD (ps : Array FinPart) : Array Declaration := ps.foldl (fun a x => a ++ x.ds) #[]",
+      "joinD": "def joinD (ps : Array FinPart) : Array Declaration := ps.foldl (fun a x => a ++ x.ds) #[]"
+    }
+  },
+  "rocq_sources": {
+    "rocq/ExportRoundsByteWindow.v": "f646a0f1a4e84335515ebc94d7d63d52d5db3969f3862ef7aa81f93bcca0fb46",
+    "rocq/ExportRoundsJoinParts.v": "f8734f5707604055d23b04794ebdc37e795e8c678162a7f47e9ac74780b6d284",
+    "rocq/ExportRoundsFinishing.v": "d9f4e55f32262a9544abf04348d883219d6bb84873b2e5202c3c7d80187e92f8",
+    "rocq/ExportRoundsDeclarationPieces.v": "2f4a96cc14b350ea55cdd9df084f898e49d8e2b9fda2fb7fa49bffc5cbb5d242",
+    "rocq/ExportRoundsFinishDeclarations.v": "a26a76b7df9797889ad13813c42603ad7ec3dc2fcdaac7d8cabd9eb2b2c5bb3d",
+    "rocq/ExportRoundsGlobal.v": "a6dec4d1ad159d3b54ba1a69ccf4604ae39c43ce2ae653afc5e49611493a2f83",
+    "rocq/ExportRoundsGlobalWindow.v": "11e8c215eb3cfc3512ba81ef2a5824e660931e3f7a738daea4a643c8b34a4015"
+  },
+  "endpoints": [
+    "ExportRoundsByteWindow.reached",
+    "ExportRoundsFinishing.publication",
+    "ExportRoundsFinishDeclarations.joined",
+    "ExportRoundsGlobal.init",
+    "ExportRoundsGlobal.finish",
+    "ExportRoundsGlobalWindow.window"
+  ],
+  "scope": "Exact scanEnds and the guarded chunkStep connect successful record folds to the actual serial byte-parser Reached invariant. Actual FinPart/FinOK owner outputs publish the joined page slices and original declaration order. The source GSt/GOK initial and finish invariants are proved; the complete GOK.window theorem now derives serial reachability, held published tables, declarations, line counts, byte counts and prior invariants from the actual accepted window and owner finish contracts. Owner execution/identity checks and coordinator protocol, fallback state reconstruction, native IO/scheduling/compiler execution remain to be connected."
+}

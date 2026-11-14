@@ -51300,3 +51300,130 @@ EXIT 0 seconds 0.51 peakKiB 462896
 BUILD ExportRoundsDeclarationPieces
 Closed under the global context
 EXIT 0 seconds 0.25 peakKiB 444952
+BUILD ExportRoundsFinishDeclarations
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 470964
+BUILD ExportRoundsGlobal
+File "./ExportRoundsGlobal.v", line 17, characters 107-118:
+Error: In environment
+A : Type
+v : A
+Unable to unify
+ "length
+    (ExportRoundsPages.pages
+       {|
+         ExportRoundsPages.pages := [[v]];
+         ExportRoundsPages.runs :=
+           [{|
+              ExportRoundsRuns.first := 0;
+              ExportRoundsRuns.ending := 1;
+              ExportRoundsRuns.rankStart := 0
+            |}];
+         ExportRoundsPages.count := 1
+       |})"
+with
+ "ExportRoundsPages.count
+    {|
+      ExportRoundsPages.pages := [[v]];
+      ExportRoundsPages.runs :=
+        [{|
+           ExportRoundsRuns.first := 0;
+           ExportRoundsRuns.ending := 1;
+           ExportRoundsRuns.rankStart := 0
+         |}];
+      ExportRoundsPages.count := 1
+    |} /
+  4096".
+
+EXIT 1 seconds 0.51 peakKiB 450784
+BUILD ExportRoundsGlobal
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 466148
+BUILD ExportRoundsGlobalWindow
+Closed under the global context
+EXIT 0 seconds 1.26 peakKiB 481152
+BUILD ExportOwnerReply
+Closed under the global context
+EXIT 0 seconds 0.26 peakKiB 225680
+BUILD ExportOwnerGather
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 443520
+BUILD ExportOwnerEquality
+Closed under the global context
+EXIT 0 seconds 0.26 peakKiB 427400
+BUILD ExportOwnerState
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 459364
+BUILD ExportOwnerStart
+File "./ExportOwnerStart.v", line 7, characters 22-28:
+Error: Cannot infer the type of filler in
+environment:
+A : Type
+Q : nat -> list nat -> A -> Prop
+
+EXIT 1 seconds 0.25 peakKiB 367640
+BUILD ExportOwnerStart
+File "./ExportOwnerStart.v", line 14, characters 37-38:
+Error: Cannot infer the type of c in
+environment:
+defaults : ExportRoundsZero.Defaults
+width : nat
+P : ExportRoundsPages.ExportRoundsPages.Prior
+c0 : ExportRoundsCounters.ExportRoundsCounters.Ctr
+
+EXIT 1 seconds 0.25 peakKiB 371736
+BUILD ExportOwnerStart
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 444828
+BUILD ExportOwnerFinish
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 447968
+BUILD ExportOwnerRound
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 447792
+BUILD ExportOwnerCollected
+File "./ExportOwnerCollected.v", line 19, characters 1-25:
+Error: Found no subterm matching "nth_error vs c" in the current goal.
+
+EXIT 1 seconds 0.25 peakKiB 392236
+BUILD ExportOwnerCollected
+File "./ExportOwnerCollected.v", line 19, characters 27-29:
+Error:
+In environment
+defaults : ExportRoundsZero.Defaults
+width : nat
+P : ExportRoundsPages.ExportRoundsPages.Prior
+c0 : ExportRoundsCounters.ExportRoundsCounters.Ctr
+bs : list (list nat)
+replies :
+  list
+    (option
+       (ExportOwnerReply.ORes ExportOwnerStart.Payload
+          (ExportOwnerStart.R0Q defaults width P c0)))
+vs : list ExportOwnerStart.Payload
+Gather :
+  ExportOwnerGather.go ExportOwnerStart.Payload
+    (ExportOwnerStart.R0Q defaults width P c0) bs replies
+    (fun i : nat => None) [] =
+  Some vs
+Guard :
+  ExportRoundsAssembly.after0
+    (ExportRoundsAssembly.ofRound0 defaults c0 (map fst vs)) 
+    (map fst vs) =
+  true
+Size : length vs = length bs
+Checked :
+  ExportOwnerGather.Prefix ExportOwnerStart.Payload
+    (ExportOwnerStart.R0Q defaults width P c0) bs vs
+c : nat
+b : list nat
+Found : nth_error bs c = Some b
+Inside : c < length vs
+At : nth_error vs c = Some (nth c vs ExportOwnerStart.defaultPayload)
+The term "vs" has type "list ExportOwnerStart.Payload"
+while it is expected to have type "nat".
+
+EXIT 1 seconds 0.25 peakKiB 392248
