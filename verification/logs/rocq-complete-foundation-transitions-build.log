@@ -52773,3 +52773,195 @@ BUILD CachedSkelConstructors
 Closed under the global context
 Closed under the global context
 EXIT 0 seconds 0.51 peakKiB 446196
+BUILD CachedSkelRecursors
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 463104
+BUILD CachedSkelBlock
+File "./CachedSkelBlock.v", line 21, characters 28-31:
+Error: Syntax error: [term] expected after '=' (in [term]).
+
+EXIT 1 seconds 0.26 peakKiB 445368
+BUILD CachedSkelBlock
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 467256
+BUILD CachedSkelImmediate
+Closed under the global context
+EXIT 0 seconds 1.76 peakKiB 918908
+BUILD SourceSkelAppend
+File "./SourceSkelAppend.v", line 12, characters 65-69:
+Error:
+In environment
+a : B.MemberShape
+ms : list B.MemberShape
+IHms :
+  forall x y : list InstallSkel,
+  blockIndSkels ms (x ++ y) = blockIndSkels ms x ++ y
+x, y : list InstallSkel
+Unable to unify "blockIndSkels ms (?x ++ ?y) = blockIndSkels ms ?x ++ ?y"
+with
+ "blockIndSkels ms (Ind (cv_name (B.ms_cvT a)) :: x ++ y) =
+  blockIndSkels ms (Ind (cv_name (B.ms_cvT a)) :: x) ++ y".
+
+EXIT 1 seconds 0.25 peakKiB 355936
+BUILD SourceSkelAppend
+File "./SourceSkelAppend.v", line 24, characters 29-30:
+Error: The variable c was not found in the current environment.
+
+EXIT 1 seconds 0.25 peakKiB 376068
+BUILD SourceSkelAppend
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 433196
+BUILD CachedSkelDriver
+File "./CachedSkelDriver.v", line 36, characters 38-42:
+Error:
+In environment
+mode : CheckMode
+fuel : nat
+pins : list NatWfChecks.NatWfChecks.PinSet
+p : CachedInstallDriver.Accumulator
+d : Declaration
+fe : SourceIndex.Indexed
+pend : list CachedPending.Pending
+post : CState
+Run :
+  CachedInstallDriver.step (SourceRecordInstall.immediate mode fuel pins)
+    (CachedInstallDriver.position p) (CachedInstallDriver.environment p)
+    (CachedInstallDriver.pendingChecks p) d empty =
+  inr (fe, pend, post)
+H :
+  inr
+    {|
+      CachedInstallDriver.position := S (CachedInstallDriver.position p);
+      CachedInstallDriver.environment := fe;
+      CachedInstallDriver.pendingChecks := pend
+    |} =
+  inr
+    {|
+      CachedInstallDriver.position := S (CachedInstallDriver.position p);
+      CachedInstallDriver.environment := fe;
+      CachedInstallDriver.pendingChecks := pend
+    |}
+Unable to unify
+ "forall (s : CState) (a : SourceIndex.Indexed * list CachedPending.Pending)
+    (post0 : CState),
+  CachedInstallDriver.step (SourceRecordInstall.immediate ?mode ?fuel ?pins)
+    ?i ?fe ?pend ?d s =
+  ret (a, post0) ->
+  (fun q : SourceIndex.Indexed * list CachedPending.Pending =>
+   SourceSkelPush.skels (fst q) = declCSkels ?d (SourceSkelPush.skels ?fe)) a"
+with
+ "SourceSkelPush.skels
+    (CachedInstallDriver.environment
+       {|
+         CachedInstallDriver.position := S (CachedInstallDriver.position p);
+         CachedInstallDriver.environment := fe;
+         CachedInstallDriver.pendingChecks := pend
+       |}) =
+  declCSkels d (SourceSkelPush.skels (CachedInstallDriver.environment p))".
+
+EXIT 1 seconds 1.76 peakKiB 902900
+BUILD CachedSkelDriver
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 2.02 peakKiB 923680
+BUILD SourceWorkerPrediction
+Closed under the global context
+EXIT 0 seconds 1.76 peakKiB 919948
+BUILD SourceSkelCounters
+File "./SourceSkelCounters.v", line 18, characters 3-21:
+Error: Found no subterm matching
+"SourceRecordInstall.immediate mode fuel pins fe d s" in Bad.
+
+EXIT 1 seconds 1.51 peakKiB 867912
+BUILD SourceSkelCounters
+File "./SourceSkelCounters.v", line 44, characters 12-14:
+Error: Unexpected introduction pattern (none were expected in the branch).
+
+EXIT 1 seconds 1.52 peakKiB 867628
+BUILD SourceSkelCounters
+File "./SourceSkelCounters.v", line 47, characters 41-92:
+Error: Found no subterm matching "length (rev ?M1587)" in Skels.
+
+EXIT 1 seconds 1.52 peakKiB 867620
+BUILD SourceSkelCounters
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 2.01 peakKiB 937336
+BUILD SourcePredictChunk
+File "./SourcePredictChunk.v", line 23, characters 25-87:
+Error: Cannot infer ?T in the partial instance "list (?T * (?T0 * nat))"
+found for this placeholder of type "Type" in environment:
+k : ?T0
+
+EXIT 1 seconds 0.25 peakKiB 369060
+BUILD SourcePredictChunk
+File "./SourcePredictChunk.v", line 41, characters 70-71:
+Error: Cannot infer this placeholder of type "list nat" in
+environment:
+ds : list Declaration
+hash : Name -> nat
+nshards, a : nat
+ks : list nat
+IHks :
+  forall p : Prediction,
+  sizes (records ds hash nshards ks p) =
+  sizes p ++ map (fun k : nat => length (namesAt ds k)) ks
+p : Prediction
+
+EXIT 1 seconds 0.26 peakKiB 383996
+BUILD SourcePredictChunk
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 433088
+BUILD SourcePredictBuckets
+File "./SourcePredictBuckets.v", line 14, characters 93-97:
+Error: The variable IHxs was not found in the current environment.
+
+EXIT 1 seconds 0.25 peakKiB 365820
+BUILD SourcePredictBuckets
+File "./SourcePredictBuckets.v", line 15, characters 40-51:
+Error: In environment
+A : Type
+i : nat
+f : A -> A
+k : nat
+Unable to unify "option_map f (nth_error [] k)" with
+ "nth_error (modify i f []) k".
+
+EXIT 1 seconds 0.25 peakKiB 361220
+BUILD SourcePredictBuckets
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 446056
+BUILD SourcePredictionAssembly
+File "./SourcePredictionAssembly.v", line 17, characters 100-111:
+Error:
+In environment
+a : nat
+xs : list nat
+IHxs :
+  forall (ys : list nat) (start : nat),
+  prefixes (xs ++ ys) start =
+  prefixes xs start ++ prefixes ys (start + total xs)
+ys : list nat
+start : nat
+Unable to unify
+ "start :: prefixes xs (start + a) ++ prefixes ys (start + total (a :: xs))"
+with
+ "start :: prefixes xs (start + a) ++ prefixes ys (start + a + total xs)".
+
+EXIT 1 seconds 0.25 peakKiB 360504
+BUILD SourcePredictionAssembly
+File "./SourcePredictionAssembly.v", line 36, characters 14-21:
+Error: a is already used.
+
+EXIT 1 seconds 0.25 peakKiB 374284
+BUILD SourcePredictionAssembly
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 434512
+BUILD SourcePredictionCoverage
+File "./SourcePredictionCoverage.v", line 35, characters 101-103:
+Error: Syntax Error: Lexer: Undefined token
+
+EXIT 1 seconds 0.25 peakKiB 433572

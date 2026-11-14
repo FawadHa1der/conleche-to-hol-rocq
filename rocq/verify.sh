@@ -2789,6 +2789,18 @@ coqc -R . ConLeche SourceBuiltParallelCommit.v
 coqc -R . ConLeche SourceParallelPool.v
 coqc -R . ConLeche SourceParallelFrontend.v
 coqc -R . ConLeche SourceCompleteParallel.v
+coqc -R . ConLeche SourceInstallSkel.v
+coqc -R . ConLeche CachedYields.v
+coqc -R . ConLeche SourceSkelPush.v
+coqc -R . ConLeche CachedSkelFormers.v
+coqc -R . ConLeche CachedSkelConstructors.v
+coqc -R . ConLeche CachedSkelRecursors.v
+coqc -R . ConLeche CachedSkelBlock.v
+coqc -R . ConLeche CachedSkelImmediate.v
+coqc -R . ConLeche SourceSkelAppend.v
+coqc -R . ConLeche CachedSkelDriver.v
+coqc -R . ConLeche SourceWorkerPrediction.v
+coqc -R . ConLeche SourceSkelCounters.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5524,6 +5536,18 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceBuiltParallelCommit \
   ConLeche.SourceParallelPool \
   ConLeche.SourceParallelFrontend \
-  ConLeche.SourceCompleteParallel
+  ConLeche.SourceCompleteParallel \
+  ConLeche.SourceInstallSkel \
+  ConLeche.CachedYields \
+  ConLeche.SourceSkelPush \
+  ConLeche.CachedSkelFormers \
+  ConLeche.CachedSkelConstructors \
+  ConLeche.CachedSkelRecursors \
+  ConLeche.CachedSkelBlock \
+  ConLeche.CachedSkelImmediate \
+  ConLeche.SourceSkelAppend \
+  ConLeche.CachedSkelDriver \
+  ConLeche.SourceWorkerPrediction \
+  ConLeche.SourceSkelCounters
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

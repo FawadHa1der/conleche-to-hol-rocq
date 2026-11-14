@@ -1,0 +1,62 @@
+{
+  "status": "passed",
+  "source_files": {
+    "upstream-con-leche/ConLeche/Cached/InstallSkel.lean": "5a3a98897fad1dd96b1b3055e349e162fcd1f4e7c4f53fa3f7fadac5ad3bbec0",
+    "upstream-con-leche/ConLeche/Cached/Installed.lean": "865db57afba8bc168d14b1653c5e1edfc0404f97ee5d21595f8216b3a3cf64f6",
+    "upstream-con-leche/ConLeche/Verify/Cached/ViewCongr.lean": "479dbf03a98c636fcb995c9ea39fad81323ba459a1aff7d00d740923c820df06",
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "complete_source_controls": {
+    "upstream-con-leche/ConLeche/Cached/InstallSkel.lean": {
+      "InstallSkel": "inductive InstallSkel where\n  | ax   (n : Name)\n  | defn (n : Name)\n  | thm  (n : Name)\n  | ind  (n : Name)\n  | ctor (n : Name) (numParams numFields : Nat)\n  | recr (n : Name) (majorIdx rulePrefix : Nat)\n  deriving DecidableEq, Repr, Inhabited",
+      "skelName": "def skelName : InstallSkel \u2192 Name\n  | .ax n | .defn n | .thm n | .ind n => n\n  | .ctor n _ _ | .recr n _ _ => n",
+      "ciSkel": "def ciSkel : ConstantInfo \u2192 InstallSkel\n  | .axiomInfo cv => .ax cv.name\n  | .defnInfo cv _ _ => .defn cv.name\n  | .thmInfo cv => .thm cv.name\n  | .indInfo cv _ => .ind cv.name\n  | .ctorInfo cv nP nF => .ctor cv.name nP nF\n  | .recInfo cv mI rP _ => .recr cv.name mI rP",
+      "envSkels": "def envSkels (env : Env) : List InstallSkel := env.consts.map ciSkel",
+      "sumCtorSkels": "def sumCtorSkels (nP : Nat) (cs : List (Name \u00d7 Nat)) (sk : List InstallSkel) :\n    List InstallSkel :=\n  cs.foldl (fun acc c => .ctor c.1 nP c.2 :: acc) sk",
+      "blockIndSkels": "def blockIndSkels : List MemberShape \u2192 List InstallSkel \u2192 List InstallSkel\n  | [], sk => sk\n  | ms :: rest, sk => blockIndSkels rest (.ind ms.cvT.name :: sk)",
+      "blockCtorSkels": "def blockCtorSkels (nP : Nat) : List MemberShape \u2192 List InstallSkel \u2192 List InstallSkel\n  | [], sk => sk\n  | ms :: rest, sk =>\n    blockCtorSkels nP rest (sumCtorSkels nP (ms.ctors.map fun c => (c.1.name, c.2)) sk)",
+      "blockRecSkels": "def blockRecSkels (q : BlockShape) : Nat \u2192 List RecShape \u2192 List InstallSkel \u2192\n    List InstallSkel\n  | _, [], sk => sk\n  | r, rc :: rest, sk =>\n    blockRecSkels q (r + 1) rest\n      (.recr rc.cvR.name (q.majorIdxAt r) (q.rulePrefixAt r) :: sk)",
+      "blockSkels": "def blockSkels (p : BlockParts) (sk : List InstallSkel) : List InstallSkel :=\n  blockRecSkels p.toBlockShape 0 p.recs\n    (blockCtorSkels p.nP p.members (blockIndSkels p.members sk))",
+      "indDeclSkels": "def indDeclSkels (nP : Nat) (block : List ConstantInfo) (sk : List InstallSkel) :\n    List InstallSkel :=\n  match blockParts? nP block with\n  | some p => blockSkels p sk\n  | none => sk",
+      "declCSkels": "def declCSkels : Declaration \u2192 List InstallSkel \u2192 List InstallSkel\n  | .defnDecl cv _ _, sk => .defn cv.name :: sk\n  | .thmDecl cv _, sk => .thm cv.name :: sk\n  | .opaqueDecl cv _, sk => .ax cv.name :: sk\n  | .axiomDecl cv, sk =>\n    -- task #293: `Quot.sound` is the pinned quotient block's own\n    -- record and installs nothing of its own, like `sorryAx`\n    if cv.name = sorryAxName \u2228 cv.name = quotSoundName then sk\n    else .ax cv.name :: sk\n  | .basisDecl kind, sk =>\n    kind.declsA.foldl (fun acc ci => ciSkel ci :: acc) sk\n  -- task #293: the quotient package's `type` record installs the\n  -- pinned block; its other records are members of that block\n  | .quotDecl k _, sk =>\n    match k with\n    | .type => BasisKind.quotK.declsA.foldl (fun acc ci => ciSkel ci :: acc) sk\n    | _ => sk\n  | .indDecl block nP, sk =>\n    -- task #293: a block the fold recognises as a pinned one installs\n    -- the pin\n    match basisPinHit block with\n    | some kind => kind.declsA.foldl (fun acc ci => ciSkel ci :: acc) sk\n    | none => indDeclSkels nP block sk",
+      "predictSlots": "def predictSlots (pd : Declaration) : Array Name :=\n  ((declCSkels pd []).map skelName).reverse.toArray\n\nend ConLeche.Cached"
+    },
+    "upstream-con-leche/ConLeche/Cached/Installed.lean": {
+      "installStepC": "def installStepC (pins : List NatOpPinSet) (i : Nat) (fe : FEnv)\n    (pend : Array PendingCheck) :\n    Declaration \u2192 CheckCM (FEnv \u00d7 Array PendingCheck)\n  | .defnDecl cv value hint =>\n    if natOpNames.contains cv.name || natDivModNames.contains cv.name then do\n      pure (\u2190 checkDeclStepC mode pins fe (.defnDecl cv value hint), pend)\n    else do\n      installGuardsC fe cv value\n      -- RC linearity: the counter is read BEFORE the push, so that\n      -- `fe` reaches `push` unshared (read after it, the push copies\n      -- the whole index at every install)\n      let vis := fe.visibleBelow\n      pure (fe.push (.defnInfo cv value hint),\n        pend.push \u27e8\u27e8.defn, cv, value\u27e9, i, vis\u27e9)\n  | .thmDecl cv value => do\n    -- a theorem installs BY STATEMENT: the header's install half\n    -- only; the value is recorded raw and never touched here (phase B\n    -- guards it, `checkPending`), so phase A never enters a\n    -- theorem's body\n    flushC\n    installHeaderC fe cv\n    let vis := fe.visibleBelow\n    pure (fe.push (.thmInfo cv),\n      pend.push \u27e8\u27e8.thm, cv, value\u27e9, i, vis\u27e9)\n  | .opaqueDecl cv value =>\n    if reduceOpNames.contains cv.name then do\n      pure (\u2190 checkDeclStepC mode pins fe (.opaqueDecl cv value), pend)\n    else do\n      installGuardsC fe cv value\n      let vis := fe.visibleBelow\n      pure (fe.push (.axiomInfo cv),\n        pend.push \u27e8\u27e8.opaque, cv, value\u27e9, i, vis\u27e9)\n  | pd => do\n    pure (\u2190 checkDeclStepC mode pins fe pd, pend)",
+      "checkDecls": "def checkDecls (mode : CheckMode) (pins : List NatOpPinSet)\n    (ds : Array Declaration) :\n    Except (CheckError \u00d7 Nat) Env := do\n  let p \u2190 ds.foldlM (installDeclStep mode pins) (0, mkFEnv Env.empty, #[])\n  checkPendingList mode p.2.1 p.2.2.toList\n  pure p.2.1.env"
+    },
+    "upstream-con-leche/ConLeche/Verify/Cached/ViewCongr.lean": {
+      "installStep": "def installStep (mode : CheckMode) (pins : List NatOpPinSet) (W : FEnv) (pd : Declaration) :\n    Except CheckError (List ConstantInfo \u00d7 List ProjTable \u00d7 Option ValueGroup) :=\n  match valueStep W pd with\n  | some (.ok (ci, vg)) => .ok ([ci], [], some vg)\n  | some (.error e) => .error e\n  | none =>\n    match checkDeclStepC mode pins W pd {} with\n    | .ok (W', _) => .ok (W'.env.consts.reverse, W'.env.tables.reverse, none)\n    | .error e => .error e"
+    },
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": {
+      "workerRes": "def workerRes (mode : CheckMode) (ds : Array Declaration) (B : BaseIdx) (S : Slots)\n    (vis : Array Nat) (k : Nat) : Except CheckError (List ConstantInfo \u00d7 List ProjTable \u00d7 Option ValueGroup) :=\n  match ds[k]?, vis[k]? with\n  | some pd, some v => installStep mode natOpPinSets (workerView B S v) pd\n  | _, _ => .error (.internal \"parallel install: no such record\")"
+    }
+  },
+  "rocq_sources": {
+    "rocq/SourceInstallSkel.v": "274c5d87f6ff31e6ac589bb4aaed2daa2a19f393b145ea3abde303b07c596f77",
+    "rocq/CachedYields.v": "2e655dc390f9756c186afa746e7ae3ad1de5f9708c5ff0c7183f398aec9a88b8",
+    "rocq/SourceSkelPush.v": "e9977032d3d1a4bb52c6789b1c4ca6429bc7f91529bbe8452690d882f8f92dbe",
+    "rocq/CachedSkelFormers.v": "31dbbbadc56759865c706bd3177e021d0a985fd04dcbe49ca9ff48990c77adb7",
+    "rocq/CachedSkelConstructors.v": "f3d301790ba4615ce63d9ee2f8d0af8280a91ec7e561365855f405680c8966a3",
+    "rocq/CachedSkelRecursors.v": "e802d0addb3d314f5dfa541a92937cd68ea46e148b974755ae0b4b2808681618",
+    "rocq/CachedSkelBlock.v": "9543b61b960c1f73a107671864dd9f4334ebdc76c33a0bb0f12edac8b2dd609e",
+    "rocq/CachedSkelImmediate.v": "9001bf29b08d1280dceee65c9c4d38d1e3e8ac09548c6574577ee5cc0e0995c4",
+    "rocq/SourceSkelAppend.v": "fac0c363c5e94df37197ba0ad36eb5e952dc8bddb550411bbfecdc53fc110e1c",
+    "rocq/CachedSkelDriver.v": "dcc2bfff1b230cfc518841fc2b7453b251f3af62cd558d3a5345b30d20e6ab19",
+    "rocq/SourceWorkerPrediction.v": "1d135779bc235f05241b8feaa5e9758d33f2a0379f66ce3cd6359fc3af941305",
+    "rocq/SourceSkelCounters.v": "2c6e18e7cb92fa57131940829b731d59e8da3ef4a883876f73c5e59f04211e64"
+  },
+  "endpoints": [
+    "CachedSkelFormers.skeleton",
+    "CachedSkelConstructors.groups",
+    "CachedSkelRecursors.generated",
+    "CachedSkelBlock.check",
+    "CachedSkelImmediate.step",
+    "CachedSkelDriver.accepted",
+    "CachedSkelDriver.modes",
+    "SourceWorkerPrediction.worker",
+    "SourceSkelCounters.declaration",
+    "SourceSkelCounters.install"
+  ],
+  "scope": "The actual source InstallSkel, declCSkels and predictSlots computations are ported. Every successful actual cached installation step and serial fold installs exactly the declaration-only skeleton at every mode and finite core fuel, including all pinned bases, quotient records, normalized general formers, constructors, generated recursors and projection-table tails. No core-success, block-installer or result-shape oracle is assumed. Trusted/verified accepting outputs consequently have exactly the same skeletons. Every actual accepting worker publishes exactly the predicted names and count in push order. Successful bounded serial steps and prefixes advance by exactly the predicted slot counts. Prediction chunk/shard coverage and duplicate handling, table ownership and native publication/observation provenance must still connect these results to misprediction exclusion; runtime and compiler linkage remain open."
+}
