@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-14T03:14:17.783882+00:00",
+  "recorded_utc": "2026-11-14T03:19:30.480459+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -3593,6 +3593,20 @@
       "exit_code": 0,
       "log": "logs/display-storage-source-boundary.json",
       "scope": "Pure String UTF8 storage, decoded lengths and byte append underpin complete byte-backed quoted-string and name rendering. Every scalar piece excludes the erased invalid-String fallback; output bytes equal the encoding of the checked character-level display, including numeric components, cap, escapes and elision counts. Outputs themselves satisfy the source String storage invariant. Native allocation/mutation/extern/compiler correctness and full runtime output execution remain separate."
+    },
+    "x64_front_scan_string": {
+      "command": "Independent generic1928 full recursive audit and combined2479 target audit with exact audited dependency reuse",
+      "exit_code": 0,
+      "log": "logs/x64-1928-front-scan-string-kernel.log",
+      "manifest": "x64/front-scan-string-checkpoint.json",
+      "scope": "Full recursive generic audit. The complete actual scan_string invocation executes the checked input/quote guard and ordinary str_close, has_escape, unescape and utf8_valid calls. Every successful finite execution returns its exact finite word-model result and preserves the physical state. All helper contracts are derived from previously proved actual invocations. The separate target audit connects complete source string-token success and rejection. Initialization, remaining frontend primitives and whole checker acceptance remain open."
+    },
+    "x64_literal_front_scan_string": {
+      "command": "Independent generic1928 full recursive audit and combined2479 target audit with exact audited dependency reuse",
+      "exit_code": 0,
+      "log": "logs/checker-front-scan-string-target-kernel.log",
+      "manifest": "x64/checker-front-scan-string-checkpoint.json",
+      "scope": "Target-only audit with exact audited dependency reuse. The pinned scan_string definition is computed equal to the proved complete implementation. Every successful finite invocation returns exactly the audited Fast string parser success cursor or zero on any source error and preserves the entire state. A nonzero return gives the exact Scan.naiveStr output and unconsumed suffix; zero gives a source parser error at the original input position. All helper contracts are derived and all escape/UTF8 interval requirements follow from physical input length+4<2^64. No caller-supplied validity or body-span hypothesis remains. Initial-state construction, remaining frontend primitives and whole checker acceptance remain open."
     }
   },
   "latest_source_sha256": {
@@ -3915,7 +3929,7 @@
     "rocq/AguaLFrameLocals.v": "a0881f34f29803f992322d70caa45104ea2f91e4497688ea548cae1fe201999e",
     "rocq/AguaLStackCheckOwnership.v": "89d1610d882947d214c2e6fc02471fe9c7bff7878a6ba25da463466d4323ba8c",
     "rocq/AguaLTests.v": "4bfd0efdeed6459705c34aaa2e0d84315b35ec14788ed4132913927538a37489",
-    "verification/x64/verify_components.sh": "d9a03758bc29282e8819faed26f9614d9897b7c04956ca4cd4d6495e0604cebe",
+    "verification/x64/verify_components.sh": "41b8fb09d71fafc9ea0b5369f07767c660972bc8887fa8cd8bd351fc8efdeb3a",
     "rocq/X64CallHoare.v": "abcb8df9371ab1737666fe6a5fb25e745117fd89fd71c1fd3401cb47379ed70e",
     "rocq/X64WhileHoare.v": "52a8f4369d8f8edbed822257c1d9dcf8f92626dec9793cb4a39d5f0d8e13bc2b",
     "rocq/AguaLWhileCommand.v": "b140c60397634ec4b26c32e16ca6fb303cb435ec9f4a41082ec74b0f62a46b39",
@@ -9082,7 +9096,21 @@
     "rocq/ExportFastInvariant.v": "aad7d1d666def079e8b761b59589f7e0c21a872793da5f7ecdc9bff0833bdb4b",
     "rocq/ExportFastDiagnosticTotal.v": "822f6047a2751ac799765553fc26d59a05d251dd1809dc61a0a280686669bb6d",
     "verification/check_display_storage_boundary.py": "36af8ea03f40896d840560fb158480dfb978c8deaac999ebfeba6a2131221a0f",
-    "verification/logs/display-storage-source-boundary.json": "1b16044496de79357c5bb73b245996f95825bb59842aabe927deb97b04abd6de"
+    "verification/logs/display-storage-source-boundary.json": "1b16044496de79357c5bb73b245996f95825bb59842aabe927deb97b04abd6de",
+    "rocq/AguaLFrontScanStringCode.v": "6530f059ad188289796d57fb5b383cef5e2928ab992f3064d1e39398ba6808ec",
+    "rocq/AguaLFrontScanStringContracts.v": "dc20dc0a3ddffcad1c52b421ae40c95cdd844636b6d42e50d933d71b9b486234",
+    "rocq/AguaLFrontScanStringQuote.v": "960432268796287fdceb61baf67f7d75616c44404d63354e5aecc41203304f5c",
+    "rocq/AguaLFrontScanStringExecution.v": "9374a2b359a991ad12587ceda1f6abb39486f59c0303b22575b1f5d1ea4f6343",
+    "verification/x64/front-scan-string-checkpoint.json": "3591345b9f19e11bc35beaeff641cc5d4ba4d61c1c968fd60d0c16a541f8fc2c",
+    "verification/x64/checker-front-unescape-checkpoint.json": "606229c9a163d470d0c224485b73b5a915e2a55b19a5499e9688dfc5765748b9",
+    "verification/x64/verify_checker_front_scan_string.py": "24a484f3275b13e2fea460fe0b2978059a21edf54298a4ae995411b60393f63a",
+    "verification/x64/front_scan_string_checker.py": "b36a5524961cbcf7993fce91adb8bc059186430ed79434360f78bdc86b63ee49",
+    "rocq/AguaLFrontSourceScanStringBounds.v": "5c7a89bc7fec325c6f877eaaf4c07d5fdd3d560b1dd88619a47bd1919b35642a",
+    "rocq/AguaLFrontSourceScanStringQuote.v": "9842e16ba35d425347f9acf43c839b1ba3922381aceefbc6c5dbb9f6159417dd",
+    "rocq/AguaLFrontSourceScanStringReadout.v": "ed7b78d509b99c8f8aa89fbdc4721578f36be52873433c897be4aa57bce3be52",
+    "rocq/AguaLFrontSourceScanStringModel.v": "173c2703d7bfaa9d3a415ee7777a5fbe5b261384bb07e0d88c96cd998a4c5f57",
+    "rocq/AguaLFrontSourceScanString.v": "0b72b27800a071456ae9e9824ede89c7ffcbe21fa95f0f0ecaff9dbfdd874190",
+    "rocq/AguaLFrontSourceStringOutcomes.v": "5a85f501c129e8550b62678615a50ba4f3c393f67baafba052e59e57cf719279"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -12418,8 +12446,8 @@
     "rocq_main": "logs/rocq-byte-display-and-driver-invariants-checkpoint.json",
     "hol_generated_semantics": "logs/hol-selected-motive-and-major-frames-checkpoint.json",
     "hol_corrected_prelude": "logs/hol-corrected-foundation-prelude-checkpoint.json",
-    "x64_generic": "x64/front-unescape-checkpoint.json",
-    "x64_literal_checker": "x64/checker-front-unescape-checkpoint.json",
+    "x64_generic": "x64/front-scan-string-checkpoint.json",
+    "x64_literal_checker": "x64/checker-front-scan-string-checkpoint.json",
     "remaining": "STATUS.md#remaining-completion-boundaries"
   }
 }
