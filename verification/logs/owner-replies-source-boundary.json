@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "source_files": {
+    "upstream-con-leche/ConLeche/Driver/OwnerParse.lean": "a903ea38a2af7c705432733f3e7b959fd7445fb7802a89a51af0803c6e75c656"
+  },
+  "complete_source_controls": {
+    "upstream-con-leche/ConLeche/Driver/OwnerParse.lean": {
+      "sameB": "@[inline] def sameB {\u03b1 : Type} [BEq \u03b1] [LawfulBEq \u03b1] (a b : \u03b1) : Bool :=\n  withPtrEq a b (fun _ => a == b) (fun h => by simp [h])",
+      "ORes": "structure ORes (\u03b2 : Type) (Q : Nat \u2192 ByteArray \u2192 \u03b2 \u2192 Prop) where\n  c : Nat\n  b : ByteArray\n  ok : Bool\n  v : \u03b2\n  h : ok = true \u2192 Q c b v",
+      "ORes.none": "def ORes.none [Inhabited \u03b2] {Q : Nat \u2192 ByteArray \u2192 \u03b2 \u2192 Prop} (c : Nat) : ORes \u03b2 Q :=\n  \u27e8c, .empty, false, default, by simp\u27e9",
+      "R0Q": "def R0Q (P : Prior) (c0 : Ctr) (c : Nat) (b : ByteArray) (x : R0 \u00d7 Nat \u00d7 Nat) : Prop :=\n  x.1 = { round0 P c0 c (recsOf b) with pend := #[] } \u2227 x.2.2 = (recsOf b).size",
+      "RRQ": "def RRQ (P : Prior) (W : Win) (c : Nat) (b : ByteArray) (x : RR \u00d7 Nat) : Prop :=\n  RRok P W c b x.1",
+      "Mine": "structure Mine where\n  b : ByteArray\n  sc : ScannedChunk\n  h : sc = scanChunk b",
+      "Keep": "structure Keep where\n  n : Array Name\n  l : Array Level\n  e : Array Expr",
+      "Keep.none": "def Keep.none : Keep := \u27e8#[], #[], #[]\u27e9",
+      "Hold": "structure Hold where\n  tn : TB Name\n  tl : TB Level\n  te : TB Expr\n  out : Keep",
+      "Hold.none": "def Hold.none : Hold := \u27e8\u27e8#[], .empty, #[], 0, 0, #[], 0\u27e9, \u27e8#[], .empty, #[], 0, 0, #[], 0\u27e9,\n  \u27e8#[], .empty, #[], 0, 0, #[], 0\u27e9, .none\u27e9",
+      "Cur": "structure Cur where\n  b : ByteArray\n  sc : ScannedChunk\n  hsc : sc = scanChunk b\n  P : Prior\n  c0 : Ctr\n  c : Nat\n  pend : Array Pend\n  hp : PendOK P c0 c sc.recs pend\n  /-- the late entries the last round copied from -/\n  inp : Keep := .none\n  /-- this window's tables, held (`Hold`) -/\n  hold : Hold := .none\n  /-- the window before's tables, held until the first message after\n  this window's round 0 -/\n  prevHold : Hold := .none",
+      "Cur.is": "@[inline] def Cur.is (x : Cur) (P : Prior) (c0 : Ctr) : Bool :=\n  x.c0.beq c0 && sameB x.P P",
+      "ownerLoop": "partial def ownerLoop (bx : Box) (noMark : Bool) (cur : Option Cur) (nxt : Option Mine)\n    (fin : Hold) : IO Unit := do\n  match \u2190 bx.recv with\n  | .stop => return\n  | .chunk b =>\n    ownerLoop bx noMark cur (some \u27e8b, scanChunkCap (b.size / 32) b, scanChunkCap_eq _ _\u27e9) fin\n  | .start P c0 c out =>\n    match nxt with\n    | some \u27e8b, sc, hx\u27e9 =>\n      let o := round0 P c0 c sc.recs\n      markSlots noMark o.n.d o.n.late; markSlots noMark o.l.d o.l.late\n      markSlots noMark o.e.d o.e.late\n      out.resolve \u27e8c, b, true, ({ o with pend := #[] }, o.pend.size, sc.recs.size),\n        by intro _; subst hx; exact \u27e8rfl, rfl\u27e9\u27e9\n      -- the next window's chunk is now the current one\n      ownerLoop bx noMark (some \u27e8b, sc, hx, P, c0, c, o.pend, pendOK_round0 _ _ _ _,\n        .none, \u27e8o.n, o.l, o.e, .none\u27e9, fin\u27e9) none .none\n    | none =>\n      -- no chunk: the window falls back\n      out.resolve (.none c)\n      ownerLoop bx noMark none none fin\n  | .round P W out =>\n    match cur with\n    | some x =>\n      if hi : x.is P W.c0 then\n        let o := roundR P W x.c x.sc.recs x.pend\n        markEach noMark o.fn; markEach noMark o.fl; markEach noMark o.fe\n        out.resolve \u27e8x.c, x.b, !o.bad,\n          ({ o with pend := #[], fn := #[], fl := #[], fe := #[] }, o.pend.size), by\n            intro hb\n            obtain \u27e8h1, h2\u27e9 := Cur.is_eq hi\n            have hr : recsOf x.b = x.sc.recs := by rw [recsOf, \u2190 x.hsc]\n            refine \u27e8x.pend, ?_, ?_, ?_\u27e9\n            \u00b7 rw [hr, \u2190 h1, \u2190 h2]; exact x.hp\n            \u00b7 rw [hr]; rfl\n            \u00b7 rw [hr]; simpa using hb\u27e9\n        let inp : Keep := \u27e8(W.n.tabs.getD x.c .blank).lv, (W.l.tabs.getD x.c .blank).lv,\n          (W.e.tabs.getD x.c .blank).lv\u27e9\n        let hold : Hold := { x.hold with out := \u27e8o.vn, o.vl, o.ve\u27e9 }\n        let x' : Cur := { x with\n          pend := o.pend\n          hp := x.hp.afterRound P W\n          inp := inp\n          hold := hold\n          prevHold := .none }\n        ownerLoop bx noMark (some x') nxt fin\n      else\n        out.resolve (.none x.c)\n        ownerLoop bx noMark cur nxt fin\n    | none =>\n      out.resolve (.none 0)\n      ownerLoop bx noMark cur nxt fin\n  | .finish P W m c out =>\n    let pn := finSlice P.n W.n m c\n    let pl := finSlice P.l W.l m c\n    let pe := finSlice P.e W.e m c\n    match cur with\n    | some x =>\n      if x.is P W.c0 && x.c == c then\n        let ds := chunkDecls P W c x.sc.recs\n        if let some d := ds then markEach noMark d\n        out.resolve \u27e8c, x.b, scanEnds x.b x.sc && W.fullAt c && ds.isSome,\n          \u27e8pn, pl, pe, ds.getD #[]\u27e9, by\n            intro h\n            simp only [Bool.and_eq_true] at h\n            obtain \u27e8\u27e8he, hf\u27e9, hd\u27e9 := h\n            have hr : recsOf x.b = x.sc.recs := by rw [recsOf, \u2190 x.hsc]\n            refine \u27e8rfl, rfl, rfl, by rw [\u2190 x.hsc]; exact he, hf, ?_\u27e9\n            rw [hr]\n            show ds = some (ds.getD #[])\n            obtain \u27e8d, hd\u27e9 := Option.isSome_iff_exists.mp hd\n            rw [hd]; rfl\u27e9\n      else out.resolve (.none c)\n    | none => out.resolve (.none c)\n    -- this window's tables, held into the next window\n    ownerLoop bx noMark none nxt (match cur with | some x => x.hold | none => .none)",
+      "gather": "def gather {\u03b2 : Type} {Q : Nat \u2192 ByteArray \u2192 \u03b2 \u2192 Prop} (bs : Array ByteArray)\n    (rs : Array (Option (ORes \u03b2 Q))) (dflt : (i : Nat) \u2192 Option {v : \u03b2 // \u2200 b, Q i b v})\n    (acc : Array \u03b2) (hacc : \u2200 i (h : i < acc.size) (hb : i < bs.size), Q i bs[i] acc[i]) :\n    Option {vs : Array \u03b2 // vs.size = bs.size \u2227\n      \u2200 i (h : i < vs.size) (hb : i < bs.size), Q i bs[i] vs[i]} :=\n  if hc : acc.size < rs.size then\n    match rs[acc.size] with\n    | none =>\n      match dflt acc.size with\n      | some \u27e8v, hv\u27e9 => gather bs rs dflt (acc.push v) (gather_push hacc fun _ => hv _)\n      | none => none\n    | some x =>\n      if hx : x.ok && x.c == acc.size &&\n          (match bs[acc.size]? with | some b => sameB x.b b | none => false) then\n        gather bs rs dflt (acc.push x.v) (gather_push hacc fun hb => by\n          simp only [Bool.and_eq_true, beq_iff_eq, Array.getElem?_eq_getElem hb, sameB_iff] at hx\n          obtain \u27e8\u27e8hok, hcc\u27e9, hbb\u27e9 := hx\n          have := x.h hok\n          rw [hcc, hbb] at this; exact this)\n      else none\n  else if h : acc.size = bs.size then some \u27e8acc, h, hacc\u27e9 else none\ntermination_by rs.size - acc.size",
+      "idleRR": "def idleRR (W : Win) (c : Nat) : RR :=\n  \u27e8(W.n.tabs.getD c .blank).lv, (W.n.tabs.getD c .blank).ldone,\n   (W.l.tabs.getD c .blank).lv, (W.l.tabs.getD c .blank).ldone,\n   (W.e.tabs.getD c .blank).lv, (W.e.tabs.getD c .blank).ldone, #[], #[], #[], #[], 0, false\u27e9"
+    }
+  },
+  "rocq_sources": {
+    "rocq/ExportOwnerReply.v": "9aadcf7f31de61a4ddb057f1a4a716d5152cc8eb6dcb226b3c4d7019585e2058",
+    "rocq/ExportOwnerEquality.v": "e7f81f8f60d6b63e5bbccbe0468929282c3a0d76333454ce371a1b6c253aea6a",
+    "rocq/ExportOwnerGather.v": "318c6cdfdfc44bd2a13de5e6bcfb55ed631187fd728131ed01ecf8634704a4fe",
+    "rocq/ExportOwnerState.v": "8410c7925b8efb1c57495b66722548914470f5064e33c6928266ebeab0b91d69",
+    "rocq/ExportOwnerStart.v": "bf05735b858fa7e18b4cf94286d74d01018f58de751633ebfacc88f6093fb177",
+    "rocq/ExportOwnerFinish.v": "4cb260df5f838facccb4802c4f140b6f11086c4085b660da7501c35dcceb61d4",
+    "rocq/ExportOwnerRound.v": "c7332b04b6e761524bf3eb883fe9e5f4a104ec7ad15a59b681dbdd34bdf8aa7a",
+    "rocq/ExportOwnerCollected.v": "1acdde9a8dac6a242fff2ee276a60148e7acab4aba2ae7d63ce7827d774ec7cc"
+  },
+  "endpoints": [
+    "ExportOwnerGather.source",
+    "ExportOwnerGather.gathered",
+    "ExportOwnerStart.fromNext",
+    "ExportOwnerFinish.reply",
+    "ExportOwnerRound.reply",
+    "ExportOwnerRound.next",
+    "ExportOwnerCollected.round0",
+    "ExportOwnerCollected.later",
+    "ExportOwnerCollected.window"
+  ],
+  "scope": "Exact value projections of owner round-zero, later-round and finish computations construct the same source ORes contracts from their executed operations, including retained previous/current arrays and pending provenance. Lawful prior/current-window and byte/index guards are proved. Exact gather recursion checks replies against the coordinator original bytes and proves final size plus per-chunk contracts. Collected actual round-zero replies construct WinInv, collected later outputs preserve it, and collected finish outputs advance the source GOK invariant. Pointer-first equality is represented by its lawful Boolean observation; persistence marks preserve these values. Full mailbox/promise/IO scheduling traces, coordinator round/stream loops and fallback state reconstruction remain to be connected; native runtime memory behavior and final compiler execution remain outside these value proofs."
+}

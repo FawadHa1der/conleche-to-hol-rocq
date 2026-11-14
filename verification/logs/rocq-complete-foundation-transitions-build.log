@@ -51427,3 +51427,92 @@ The term "vs" has type "list ExportOwnerStart.Payload"
 while it is expected to have type "nat".
 
 EXIT 1 seconds 0.25 peakKiB 392248
+BUILD ExportOwnerCollected
+File "./ExportOwnerCollected.v", line 19, characters 1-35:
+Error: Found no subterm matching "nth_error vs c" in the current goal.
+
+EXIT 1 seconds 0.25 peakKiB 391548
+BUILD ExportOwnerCollected
+(option_map fst (nth_error vs c) =
+ Some
+   (discard
+      (ExportRoundsZero.round0 defaults P c0 c
+         (ExportRoundsChunkOffsets.ExportRoundsChunkOffsets.recsOf width b))))
+File "./ExportOwnerCollected.v", line 21, characters 1-11:
+Error: Found no subterm matching "nth_error vs c" in the current goal.
+
+EXIT 1 seconds 0.25 peakKiB 391492
+BUILD ExportOwnerCollected
+File "./ExportOwnerCollected.v", line 33, characters 53-76:
+Error: Found no subterm matching "length vs" in the current goal.
+
+EXIT 1 seconds 0.25 peakKiB 409536
+BUILD ExportOwnerCollected
+File "./ExportOwnerCollected.v", line 34, characters 93-105:
+Error: No primitive equality found.
+
+EXIT 1 seconds 0.26 peakKiB 409920
+BUILD ExportOwnerCollected
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 1.52 peakKiB 489504
+BUILD ExportStateEquiv
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 425232
+BUILD ExportStreamEquiv
+Closed under the global context
+EXIT 0 seconds 0.52 peakKiB 444308
+BUILD ExportSourceReached
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 444960
+BUILD ExportRoundsFallbackState
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 465912
+BUILD ExportOwnerFallback
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 465556
+BUILD ExportOwnerRounds
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 469368
+BUILD ExportOwnerAcceptedWindow
+File "./ExportOwnerAcceptedWindow.v", line 17, characters 17-41:
+Error:
+In environment
+defaults : ExportRoundsZero.ExportRoundsZero.Defaults
+width : nat
+P : ExportRoundsPages.ExportRoundsPages.Prior
+c0 : ExportRoundsCounters.ExportRoundsCounters.Ctr
+bs : list (list nat)
+replies :
+  list
+    (option
+       (ExportOwnerReply.ExportOwnerReply.ORes ExportOwnerStart.Payload
+          (ExportOwnerStart.R0Q defaults width P c0)))
+vs : list ExportOwnerStart.Payload
+Gather :
+  ExportOwnerGather.go ExportOwnerStart.Payload
+    (ExportOwnerStart.R0Q defaults width P c0) bs replies
+    (fun i : nat => None) [] =
+  Some vs
+Size : length vs = length bs
+Checked :
+  ExportOwnerGather.Prefix ExportOwnerStart.Payload
+    (ExportOwnerStart.R0Q defaults width P c0) bs vs
+c : nat
+x : ExportOwnerStart.Payload
+X : nth_error vs c = Some x
+b : list nat
+B : nth_error bs c = Some b
+The term "proj2 (Checked c b x B X)" has type
+ "snd (snd x) = length (ExportRoundsChunkOffsets.recsOf width b)"
+while it is expected to have type
+ "option_map
+    (fun x : ExportRoundsZero.ExportRoundsZero.R0 * (nat * nat) =>
+     snd (snd x))
+    (nth_error vs c) =
+  Some (length (ExportRoundsChunkOffsets.recsOf width b))".
+
+EXIT 1 seconds 0.25 peakKiB 398460

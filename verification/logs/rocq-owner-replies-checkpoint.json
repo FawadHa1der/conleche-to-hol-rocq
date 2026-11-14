@@ -1,0 +1,90 @@
+{
+  "modules": [
+    "ExportOwnerReply",
+    "ExportOwnerEquality",
+    "ExportOwnerGather",
+    "ExportOwnerState",
+    "ExportOwnerStart",
+    "ExportOwnerFinish",
+    "ExportOwnerRound",
+    "ExportOwnerCollected"
+  ],
+  "changed_modules": [],
+  "files": {
+    "rocq/ExportOwnerReply.v": "9aadcf7f31de61a4ddb057f1a4a716d5152cc8eb6dcb226b3c4d7019585e2058",
+    "rocq/ExportOwnerEquality.v": "e7f81f8f60d6b63e5bbccbe0468929282c3a0d76333454ce371a1b6c253aea6a",
+    "rocq/ExportOwnerGather.v": "318c6cdfdfc44bd2a13de5e6bcfb55ed631187fd728131ed01ecf8634704a4fe",
+    "rocq/ExportOwnerState.v": "8410c7925b8efb1c57495b66722548914470f5064e33c6928266ebeab0b91d69",
+    "rocq/ExportOwnerStart.v": "bf05735b858fa7e18b4cf94286d74d01018f58de751633ebfacc88f6093fb177",
+    "rocq/ExportOwnerFinish.v": "4cb260df5f838facccb4802c4f140b6f11086c4085b660da7501c35dcceb61d4",
+    "rocq/ExportOwnerRound.v": "c7332b04b6e761524bf3eb883fe9e5f4a104ec7ad15a59b681dbdd34bdf8aa7a",
+    "rocq/ExportOwnerCollected.v": "1acdde9a8dac6a242fff2ee276a60148e7acab4aba2ae7d63ce7827d774ec7cc",
+    "verification/check_owner_replies_boundary.py": "534e01e9d9af73ff9915682c1a9ada1b27eb93fd6bc9839c9003b5a7c3bdf661",
+    "verification/logs/owner-replies-source-boundary.json": "25edbc6581e75c269f10959469ce26448e84f23e8099d2643f79d9032d88b20b"
+  },
+  "cache": "/tmp/conleche-render-corrected-main",
+  "checked_objects": {
+    "ExportOwnerReply": "97da59bc9af48c68cfd7071b7359f253806172ccec265c108ea47da29a8a11e8",
+    "ExportOwnerEquality": "68192041ce1c2591b772d9c3c83eac30bd5f835cb1470d6d89a74eb00bb2c069",
+    "ExportOwnerGather": "b3fa87b7dd8e40e2c87c53c6ee2604bc4bd3e5d20e408ff2cf60bc9f30006ec7",
+    "ExportOwnerState": "4487206cb77da106f7c2e7078c597d33784c02292d2b614076b15eff6aa63b76",
+    "ExportOwnerStart": "bfca2ed1e0b459169491f965289ad3086586965f4f41218f7003327f574c88a2",
+    "ExportOwnerFinish": "26472342af15318dd8cc5dbea8bb717e5c6b7f205fa9e1af9f783dd1d38aa983",
+    "ExportOwnerRound": "4e2a9bfb36e3c8b152562906e94ccaf4ec104f417c7bc9dbaa96d3a3e6379e8f",
+    "ExportOwnerCollected": "9f73ded5f5c3d0bd147ac37da7917319503033f21f403faa1a787ec4aa2c74bc"
+  },
+  "base": "Audited MAIN2587 (aeb00ef); no prior source changes",
+  "compile": "verification/logs/rocq-complete-foundation-transitions-build.log",
+  "audit": "Passed independent MAIN2595 full recursive coqchk over all2595 modules; all four assumption categories empty.",
+  "latest_compile": {
+    "ExportOwnerReply": {
+      "exit": 0,
+      "seconds": 0.26,
+      "peak_kib": 225680
+    },
+    "ExportOwnerEquality": {
+      "exit": 0,
+      "seconds": 0.26,
+      "peak_kib": 427400
+    },
+    "ExportOwnerGather": {
+      "exit": 0,
+      "seconds": 0.51,
+      "peak_kib": 443520
+    },
+    "ExportOwnerState": {
+      "exit": 0,
+      "seconds": 0.51,
+      "peak_kib": 459364
+    },
+    "ExportOwnerStart": {
+      "exit": 0,
+      "seconds": 0.25,
+      "peak_kib": 444828
+    },
+    "ExportOwnerFinish": {
+      "exit": 0,
+      "seconds": 0.25,
+      "peak_kib": 447968
+    },
+    "ExportOwnerRound": {
+      "exit": 0,
+      "seconds": 0.25,
+      "peak_kib": 447792
+    },
+    "ExportOwnerCollected": {
+      "exit": 0,
+      "seconds": 1.52,
+      "peak_kib": 489504
+    }
+  },
+  "scope": "Exact value projections of owner round-zero, later-round and finish computations construct the same source ORes contracts from their executed operations, including retained previous/current arrays and pending provenance. Lawful prior/current-window and byte/index guards are proved. Exact gather recursion checks replies against the coordinator original bytes and proves final size plus per-chunk contracts. Collected actual round-zero replies construct WinInv, collected later outputs preserve it, and collected finish outputs advance the source GOK invariant. Pointer-first equality is represented by its lawful Boolean observation; persistence marks preserve these values. Full mailbox/promise/IO scheduling traces, coordinator round/stream loops and fallback state reconstruction remain to be connected; native runtime memory behavior and final compiler execution remain outside these value proofs.",
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/OwnerParse.lean": "a903ea38a2af7c705432733f3e7b959fd7445fb7802a89a51af0803c6e75c656"
+  },
+  "main_kernel_audit": {
+    "status": "passed",
+    "module_count": 2595,
+    "checkpoint": "verification/logs/rocq-owner-replies-and-gather-checkpoint.json"
+  }
+}

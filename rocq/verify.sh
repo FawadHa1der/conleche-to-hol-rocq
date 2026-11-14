@@ -2642,6 +2642,14 @@ coqc -R . ConLeche ExportRoundsDeclarationPieces.v
 coqc -R . ConLeche ExportRoundsFinishDeclarations.v
 coqc -R . ConLeche ExportRoundsGlobal.v
 coqc -R . ConLeche ExportRoundsGlobalWindow.v
+coqc -R . ConLeche ExportOwnerReply.v
+coqc -R . ConLeche ExportOwnerEquality.v
+coqc -R . ConLeche ExportOwnerGather.v
+coqc -R . ConLeche ExportOwnerState.v
+coqc -R . ConLeche ExportOwnerStart.v
+coqc -R . ConLeche ExportOwnerFinish.v
+coqc -R . ConLeche ExportOwnerRound.v
+coqc -R . ConLeche ExportOwnerCollected.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5230,6 +5238,14 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.ExportRoundsDeclarationPieces \
   ConLeche.ExportRoundsFinishDeclarations \
   ConLeche.ExportRoundsGlobal \
-  ConLeche.ExportRoundsGlobalWindow
+  ConLeche.ExportRoundsGlobalWindow \
+  ConLeche.ExportOwnerReply \
+  ConLeche.ExportOwnerEquality \
+  ConLeche.ExportOwnerGather \
+  ConLeche.ExportOwnerState \
+  ConLeche.ExportOwnerStart \
+  ConLeche.ExportOwnerFinish \
+  ConLeche.ExportOwnerRound \
+  ConLeche.ExportOwnerCollected
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
