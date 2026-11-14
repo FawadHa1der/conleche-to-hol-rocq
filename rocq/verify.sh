@@ -2586,6 +2586,17 @@ coqc -R . ConLeche ExportRoundsLineOK.v
 coqc -R . ConLeche ExportRoundsAllOK.v
 coqc -R . ConLeche ExportRoundsGoodGaps.v
 coqc -R . ConLeche ExportRoundsGoodSerial.v
+coqc -R . ConLeche ExportRoundsCounterLast.v
+coqc -R . ConLeche ExportRoundsEmbedding.v
+coqc -R . ConLeche ExportRoundsSelector.v
+coqc -R . ConLeche ExportRoundsZeroReferences.v
+coqc -R . ConLeche ExportRoundsZeroEntries.v
+coqc -R . ConLeche ExportRoundsZeroGood.v
+coqc -R . ConLeche ExportRoundsZeroGoodStep.v
+coqc -R . ConLeche ExportRoundsZeroGoodRun.v
+coqc -R . ConLeche ExportRoundsPending.v
+coqc -R . ConLeche ExportRoundsPendingStep.v
+coqc -R . ConLeche ExportRoundsPendingRun.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5118,6 +5129,17 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.ExportRoundsLineOK \
   ConLeche.ExportRoundsAllOK \
   ConLeche.ExportRoundsGoodGaps \
-  ConLeche.ExportRoundsGoodSerial
+  ConLeche.ExportRoundsGoodSerial \
+  ConLeche.ExportRoundsCounterLast \
+  ConLeche.ExportRoundsEmbedding \
+  ConLeche.ExportRoundsSelector \
+  ConLeche.ExportRoundsZeroReferences \
+  ConLeche.ExportRoundsZeroEntries \
+  ConLeche.ExportRoundsZeroGood \
+  ConLeche.ExportRoundsZeroGoodStep \
+  ConLeche.ExportRoundsZeroGoodRun \
+  ConLeche.ExportRoundsPending \
+  ConLeche.ExportRoundsPendingStep \
+  ConLeche.ExportRoundsPendingRun
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

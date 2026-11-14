@@ -50498,3 +50498,147 @@ BUILD ExportRoundsZeroGoodRun
 Closed under the global context
 Closed under the global context
 EXIT 0 seconds 0.51 peakKiB 445972
+BUILD ExportRoundsPending
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 441176
+BUILD ExportRoundsPendingStep
+File "./ExportRoundsPendingStep.v", line 27, characters 49-50:
+Error: Cannot infer this placeholder of type "list nat" in
+environment:
+defaults : Defaults
+P : ExportRoundsPages.ExportRoundsPages.Prior
+c0 : ExportRoundsCounters.ExportRoundsCounters.Ctr
+recs : list LineRec
+p, c : nat
+s : R0
+i : nat
+r : NameRec
+NI :
+  ExportRoundsBuilder.Inv Name (names s)
+    (ExportRoundsRecordKeys.ExportRoundsRecordKeys.idsT NameTable
+       (firstn p recs))
+LI :
+  ExportRoundsBuilder.Inv Level (levels s)
+    (ExportRoundsRecordKeys.ExportRoundsRecordKeys.idsT LevelTable
+       (firstn p recs))
+EI :
+  ExportRoundsBuilder.Inv Expr (expressions s)
+    (ExportRoundsRecordKeys.ExportRoundsRecordKeys.idsT ExprTable
+       (firstn p recs))
+Old : Invariant recs p s
+Found : nth_error recs p = Some (LRName i r)
+NC :
+  length (ExportRoundsBuilder.data (names s)) =
+  length
+    (ExportRoundsRecordKeys.ExportRoundsRecordKeys.idsT NameTable
+       (firstn p recs))
+LC :
+  length (ExportRoundsBuilder.data (levels s)) =
+  length
+    (ExportRoundsRecordKeys.ExportRoundsRecordKeys.idsT LevelTable
+       (firstn p recs))
+EC :
+  length (ExportRoundsBuilder.data (expressions s)) =
+  length
+    (ExportRoundsRecordKeys.ExportRoundsRecordKeys.idsT ExprTable
+       (firstn p recs))
+c1, k : nat
+table : WT
+H :
+  bad
+    {|
+      names :=
+        ExportRoundsBuilder.push Name (names s) i (defaultName defaults) true;
+      levels := levels s;
+      expressions := expressions s;
+      pend :=
+        pend s ++
+        [pendingLine p s (ExportRoundsBuilder.pending (names s)) c1 k table];
+      progress := progress s;
+      bad := false
+    |} =
+  false
+
+EXIT 1 seconds 0.26 peakKiB 390512
+BUILD ExportRoundsPendingStep
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 440948
+BUILD ExportRoundsPendingRun
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 447248
+BUILD ExportRoundsLaterLookup
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 442664
+BUILD ExportRoundsSet
+File "./ExportRoundsSet.v", line 15, characters 14-25:
+Error: In environment
+A : Type
+v : A
+i : nat
+Unable to unify "if 0 =? i then if S i <? 0 then Some v else None else None"
+with "None".
+
+EXIT 1 seconds 0.26 peakKiB 305768
+BUILD ExportRoundsSet
+File "./ExportRoundsSet.v", line 15, characters 27-38:
+Error: The reference Nat.ltb_0_r was not found in the current environment.
+Did you mean Nat.sub_0_r, Nat.nlt_0_r, Nat.lt_1_r, Nat.lt_0_2, Nat.lt_0_1,
+Nat.lor_0_r, Nat.le_0_r, Nat.lcm_0_r, Nat.sub_1_r, Nat.sub_0_l, Nat.pow_0_r,
+Nat.neq_0_r, Nat.mul_0_r, Nat.mod_0_r, Nat.min_0_r, Nat.max_0_r,
+Nat.lxor_0_r, Nat.ltb_nlt, Nat.ltb_lt, Nat.ltb_ge, Nat.lt_1_l, Nat.lt_1_2,
+Nat.lor_0_l, Nat.le_1_r, Nat.le_0_l, Nat.le_0_2, Nat.le_0_1, Nat.lcm_1_r,
+Nat.lcm_0_l, Nat.land_0_r, Nat.gcd_0_r, Nat.div_0_r or Nat.add_0_r?
+
+EXIT 1 seconds 0.25 peakKiB 303668
+BUILD ExportRoundsSet
+File "./ExportRoundsSet.v", line 25, characters 11-41:
+Error: Unable to apply lemma of type
+ "forall (A : Type) (l : list A) (n : nat) (x d : A),
+  nth_error l n = Some x -> nth n l d = x"
+on hypothesis of type
+ "nth_error (set A xs i v) i =
+  (if match length xs with
+      | 0 => false
+      | S m' => i <=? m'
+      end
+   then Some v
+   else None)".
+
+EXIT 1 seconds 0.25 peakKiB 322672
+BUILD ExportRoundsSet
+File "./ExportRoundsSet.v", line 23, characters 66-75:
+Error: The reference Bool.andb was not found in the current environment.
+Did you mean Bool.ifb, Bool.eqb or Bool.andb_if?
+
+EXIT 1 seconds 0.26 peakKiB 320528
+BUILD ExportRoundsSet
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 419404
+BUILD ExportRoundsLate
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 444548
+BUILD ExportRoundsLineKeys
+File "./ExportRoundsLineKeys.v", line 31, characters 110-113:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds 0.26 peakKiB 379712
+BUILD ExportRoundsLineKeys
+File "./ExportRoundsLineKeys.v", line 32, characters 3-99:
+Error: Found no subterm matching
+"ExportRoundsKeys.keyOf (ExportRoundsBuilder.keys A t) (length (v :: vs) - 1)"
+in the current goal.
+
+EXIT 1 seconds 0.26 peakKiB 382300
+BUILD ExportRoundsLineKeys
+File "./ExportRoundsLineKeys.v", line 37, characters 67-84:
+Error: Cannot infer the implicit parameter A of cons whose type is 
+"Type" in environment:
+p : nat
+
+EXIT 1 seconds 0.51 peakKiB 429436
+BUILD ExportRoundsLineKeys
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 444680

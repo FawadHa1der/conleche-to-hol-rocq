@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "source_files": {
+    "upstream-con-leche/ConLeche/Verify/Frontend/RoundsWork.lean": "e2ac87bae33f74aeb0c57c0bdf7f38c37ec12f7da78bf940e54db65abefd5b88"
+  },
+  "complete_source_controls": {
+    "upstream-con-leche/ConLeche/Verify/Frontend/RoundsWork.lean": {
+      "Emb": "@[expose] def Emb (\u0393 : WCtx) (P : Prior) (c0 : Ctr) (off : Nat) (recs : Array LineRec) : Prop :=\n  \u0393.P = P \u2227 \u0393.c0 = c0 \u2227 off + recs.size \u2264 \u0393.rs.length \u2227\n    \u2200 q (h : q < recs.size), \u0393.rs[off + q]? = some recs[q]",
+      "GoodIn": "@[expose] def GoodIn (P : Prior) (c0 : Ctr) (recs : Array LineRec) (j : Nat) (v : TV) : Prop :=\n  \u2200 \u0393 off, Emb \u0393 P c0 off recs \u2192 Good \u0393 j v",
+      "TBI": "structure TBI (P : Prior) (c0 : Ctr) (recs : Array LineRec) (t : Tb) (inj : \u03b1 \u2192 TV) (p : Nat)\n    (d : Array \u03b1) (lt : ByteArray) (ls : Array Nat) (np f : Nat) (ids : Array Nat) (b : Nat) :\n    Prop where\n  size : d.size = (idsT t (recs.toList.take p)).length\n  ltsz : lt.size = d.size\n  lssz : ls.size = d.size\n  shape : (ids.isEmpty = true \u2227 \u2200 k (h : k < (idsT t (recs.toList.take p)).length),\n      (idsT t (recs.toList.take p))[k] = f + k) \u2228\n    (ids.isEmpty = false \u2227 ids.toList = idsT t (recs.toList.take p))\n  incr : Incr (idsT t (recs.toList.take p))\n  last : \u2200 i, (idsT t (recs.toList.take p)).getLast? = some i \u2192 b = i + 1\n  head : \u2200 i, (idsT t (recs.toList.take p)).head? = some i \u2192 f = i\n  lsLt : \u2200 k, k < d.size \u2192 byteN lt k = 1 \u2192 ls.getD k 0 < np\n  lsInj : \u2200 k k', k < d.size \u2192 k' < d.size \u2192 byteN lt k = 1 \u2192 byteN lt k' = 1 \u2192\n    ls.getD k 0 = ls.getD k' 0 \u2192 k = k'\n  good : \u2200 k v, d[k]? = some v \u2192 byteN lt k \u2260 1 \u2192\n    GoodIn P c0 recs ((idsT t (recs.toList.take p)).getD k 0) (inj v)",
+      "TB.lateAt": "@[expose] def TB.lateAt (t : TB \u03b1) (k s : Nat) : Prop :=\n  k < t.d.size \u2227 byteN t.late k = 1 \u2227 t.ls.getD k 0 = s",
+      "PendI": "@[expose] def PendI (recs : Array LineRec) (p : Nat) (pend : Array Pend) (tn : TB Name)\n    (tl : TB Level) (te : TB Expr) : Prop :=\n  \u2200 e \u2208 pend.toList, e.pos < p \u2227\n    e.kn = (idsT .n (recs.toList.take e.pos)).length \u2227\n    e.kl = (idsT .l (recs.toList.take e.pos)).length \u2227\n    e.ke = (idsT .e (recs.toList.take e.pos)).length \u2227\n    (match recs[e.pos]? with\n     | some (.name _ _) => tn.lateAt e.kn e.s\n     | some (.level _ _) => tl.lateAt e.kl e.s\n     | some (.expr _ _) => te.lateAt e.ke e.s\n     | _ => False)",
+      "TB.I": "@[expose] def TB.I (P : Prior) (c0 : Ctr) (recs : Array LineRec) (t : Tb) (inj : \u03b1 \u2192 TV) (p : Nat)\n    (x : TB \u03b1) : Prop :=\n  TBI P c0 recs t inj p x.d x.late x.ls x.np x.first x.ids x.b",
+      "R0I": "structure R0I (P : Prior) (c0 : Ctr) (recs : Array LineRec) (p : Nat) (tn : TB Name)\n    (tl : TB Level) (te : TB Expr) (pend : Array Pend) : Prop where\n  n : tn.I P c0 recs .n TV.n p\n  l : tl.I P c0 recs .l TV.l p\n  e : te.I P c0 recs .e TV.e p\n  pend : PendI recs p pend tn tl te"
+    }
+  },
+  "rocq_sources": {
+    "rocq/ExportRoundsCounterLast.v": "fadec7565348cf94ab8cfd4b04ba432217d9c2bd33256afac1ef4ef913e4b327",
+    "rocq/ExportRoundsEmbedding.v": "ab440f850d00440b6a00eab0fc19eb142648747856f9831575261a07b6a8d854",
+    "rocq/ExportRoundsSelector.v": "b20148a19d2ae06c00a0c7a298ce1a19aea2d4164cb472bf1afb313a9f45441b",
+    "rocq/ExportRoundsZeroReferences.v": "03fe5d775c34f9e820d9b5502d7681db404cc71dab5fa665d7648e057db694fe",
+    "rocq/ExportRoundsZeroEntries.v": "9a239cfdb5a1a6f884d3ed746c97d42bf860ded39b1896ca33e4b93ac90f8f2c",
+    "rocq/ExportRoundsZeroGood.v": "6bae28585d6b22661697d59aea264a5edf20aa55d359a172777cfe8311bf63c1",
+    "rocq/ExportRoundsZeroGoodStep.v": "c5b81f97c8a819ce40ef9fde6cd382965335774b68b9319b3f939d0604c96978",
+    "rocq/ExportRoundsZeroGoodRun.v": "c37c6147511b1d8e3bb4052e659f7d82e1114134eb24491519d25925e0c06b2b",
+    "rocq/ExportRoundsPending.v": "d4ebc78a28af43b453af0eb293b143af7d532e4f7ca2f749568acb07152725fc",
+    "rocq/ExportRoundsPendingStep.v": "4063be7e38050a6c47a766befb11e472c36687642542a7acce783959c9d5f9e7",
+    "rocq/ExportRoundsPendingRun.v": "50d0bc18eefa143208e7a0ff721194b619793950454c78ea7ddd3c8f39ff6510"
+  },
+  "endpoints": [
+    "ExportRoundsEmbedding.nonempty_counter",
+    "ExportRoundsZeroReferences.refs",
+    "ExportRoundsZeroGood.entry",
+    "ExportRoundsZeroGoodRun.computed_entries",
+    "ExportRoundsPendingStep.step_pending",
+    "ExportRoundsPendingRun.round0_spec"
+  ],
+  "scope": "Complete source round0_spec: every successful actual first-round execution has exact key/count, ordering, last/first key, byte/slot size and unique late-number invariants; every completed entry is GoodIn in every containing source window; every pending entry has its original record position, all three prefix counts and its actual allocated late slot. Lookup success derives source Good and allowed-reference bounds from the actual prior/own-table branches. These are reviewed transcriptions of the pinned source definitions and proofs. Later-round lookup/execution, accepted-window assembly, owner protocol and native execution remain open."
+}
