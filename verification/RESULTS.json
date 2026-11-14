@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-14T10:08:32.586592+00:00",
+  "recorded_utc": "2026-11-14T10:14:27.347079+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -4408,12 +4408,25 @@
       "log": "logs/checker-front-braced-target-kernel.log",
       "manifest": "x64/checker-front-braced-checkpoint.json",
       "scope": "Target-only audit with exact audited dependency reuse. Pinned skip_braced syntax and lookup are checked, and complete invocation is constructed at fuel2+2*physical input length for arbitrary incoming word index/depth, with unchanged caller state and bounded nonzero one-word result. The physical word loop equals the exact source natural loop under depth+remaining-input<2^64; this invariant is derived from only input length<2^64 at the actual zero-depth frontend entry. Consequently the literal zero-depth invocation returns the exact ScanCursorBraced.skipBraced endpoint with no successful-call or callback premise. Generic arbitrary-depth execution retains machine-word wrapping, rather than claiming unbounded source equality. Whole line_rec, declaration scanners, frontend initialization and staged acceptance remain open."
+    },
+    "rocq_cached_prediction_pipeline": {
+      "command": "Verify2746 prior pairs, compile8 additions and recursively kernel-check2754 modules",
+      "exit_code": 0,
+      "log": "logs/rocq-cached-prediction-pipeline-kernel.log",
+      "manifest": "logs/rocq-cached-prediction-pipeline-checkpoint.json",
+      "scope": "The actual finite predictChunk loop, chunkBounds and post-prediction assembly are ported, retaining out-of-range/empty behavior and explicit source hash observations. Every bucket contains exactly its matching chunk-relative slot counters in order. Computed source chunks cover each record once; the assembled visibility counters equal declaration prefix sums and exactly match every accepting serial prefix. Every global predicted slot has the exact record/within-record position, and predicted name order is the reverse of actual installed environment order. Complete cached phase-A geometry establishes distinct predicted names for every successful prefix without a uniqueness oracle. The finite commit loop cannot take its PredictedCounter misprediction branch when using these computed counters, regardless of reply observations or slot data. First-occurrence shard lookup at incomplete prefixes, published-slot/table ownership, remaining misprediction exclusion and native publication/observation provenance remain open; hashing/runtime/compiler linkage remains explicit."
+    },
+    "prediction_pipeline_boundary": {
+      "command": "python3 verification/check_prediction_pipeline_boundary.py",
+      "exit_code": 0,
+      "log": "logs/prediction-pipeline-source-boundary.json",
+      "scope": "The actual finite predictChunk loop, chunkBounds and post-prediction assembly are ported, retaining out-of-range/empty behavior and explicit source hash observations. Every bucket contains exactly its matching chunk-relative slot counters in order. Computed source chunks cover each record once; the assembled visibility counters equal declaration prefix sums and exactly match every accepting serial prefix. Every global predicted slot has the exact record/within-record position, and predicted name order is the reverse of actual installed environment order. Complete cached phase-A geometry establishes distinct predicted names for every successful prefix without a uniqueness oracle. The finite commit loop cannot take its PredictedCounter misprediction branch when using these computed counters, regardless of reply observations or slot data. First-occurrence shard lookup at incomplete prefixes, published-slot/table ownership, remaining misprediction exclusion and native publication/observation provenance remain open; hashing/runtime/compiler linkage remains explicit."
     }
   },
   "latest_source_sha256": {
     ".gitignore": "3825cfb3882e456a024b27ef8b7ae3db89a92ee9a13c1acaa6f24dbb42c3b810",
-    "rocq/verify.sh": "d713d949d9b015c917170cf2e42d4ee62d12b6e37d62067852143b51b4d3cae5",
-    "rocq/_CoqProject": "dc91976e0757972013ad6eec88ebf34f4bedf1bf385e8235beb5f6765cfb0fa6",
+    "rocq/verify.sh": "5297f2a3abea86ac746af684c8b907ee5d2b5457837c0ffc468e30af3def391e",
+    "rocq/_CoqProject": "0a86cf0966d5bd753221d7445de1de3a84166b04e8e9fce1012cd9b4d10c9733",
     "hol-light/build_foundation.sh": "e5243ecd343c6bfec2736918a9c5a7112302cc3e21e96c2b4a2dd22ef595acdd",
     "hol-light/verify.sh": "568de96f3fd6b05287e6fd01d65f5899e4034599d72db72c76a28c4ea93b3af4",
     "hol-light/core_audit.ml": "ff48110179e5731ae4a56aaac6aca230e27392e08b39463342a40e8dca1ea925",
@@ -11005,7 +11018,17 @@
     "verification/x64/front_braced_source_checker.py": "eac214877a6c87341ac56541b48111c67314b0204943c6953b79058568a5d02f",
     "rocq/AguaLFrontSourceBracedWords.v": "4ab6d964e8fc0b01e9dbe431ec8fb1d45026471267f1d97b5ae3d27950dcd88d",
     "rocq/AguaLFrontSourceBracedFuel.v": "032ce52728ec349074ad79a1aca1269e40391835f1bd1644b8789228ca807390",
-    "rocq/AguaLFrontSourceBraced.v": "e9be3b7cdb0a9db7b10909c093cb703bf5b4ab466321fb0fb1692822716a428f"
+    "rocq/AguaLFrontSourceBraced.v": "e9be3b7cdb0a9db7b10909c093cb703bf5b4ab466321fb0fb1692822716a428f",
+    "rocq/SourcePredictChunk.v": "b8efa70ccf53902cc45529cf548b43857593d531e736ab09b7b65bef6462743a",
+    "rocq/SourcePredictBuckets.v": "73117220bb924f7a020be80d59150a655a8ab98932a802a15f6aef5305a4eb84",
+    "rocq/SourcePredictionAssembly.v": "f37b51439f360cc934f3193e853ee842df9b24458f293e0e6a999273066095f4",
+    "rocq/SourcePredictionCoverage.v": "3d2cef2a20a6322e79980d74ad5f3c36cc0b7c9b2f51c2315a216087c0658e9d",
+    "rocq/SourcePredictionCounters.v": "b8b3e2545291080efa8e082bb06a619bd307c9697351008d7c784e0f122f2c69",
+    "rocq/SourceParallelCounterSafety.v": "20f8372b832b071ca2c1879bb78017106640093fb2d2f3cfecce835796a59f03",
+    "rocq/SourcePredictionOrder.v": "2f28a9f9b8b6a11c20f11a0cd838b5f309911a1919b0500255ff57f17cfb1528",
+    "rocq/SourcePredictionUnique.v": "103839ad747dab6cb1e89405bb493399281971c3db5936054a06e0f52fa6edbc",
+    "verification/check_prediction_pipeline_boundary.py": "ebf5ef58f5e51e98da9ccfc59c8da25ba2266cc3d06a662e3fe4c1b683d968e0",
+    "verification/logs/prediction-pipeline-source-boundary.json": "fb17591119882640a3df224757fca0d85cf5f3e658d4d88f02dbddcb07ff52a8"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -13754,8 +13777,16 @@
     "rocq/CachedSkelDriver.v": "dcc2bfff1b230cfc518841fc2b7453b251f3af62cd558d3a5345b30d20e6ab19",
     "rocq/SourceWorkerPrediction.v": "1d135779bc235f05241b8feaa5e9758d33f2a0379f66ce3cd6359fc3af941305",
     "rocq/SourceSkelCounters.v": "2c6e18e7cb92fa57131940829b731d59e8da3ef4a883876f73c5e59f04211e64",
-    "rocq/verify.sh": "d713d949d9b015c917170cf2e42d4ee62d12b6e37d62067852143b51b4d3cae5",
-    "rocq/_CoqProject": "dc91976e0757972013ad6eec88ebf34f4bedf1bf385e8235beb5f6765cfb0fa6"
+    "rocq/SourcePredictChunk.v": "b8efa70ccf53902cc45529cf548b43857593d531e736ab09b7b65bef6462743a",
+    "rocq/SourcePredictBuckets.v": "73117220bb924f7a020be80d59150a655a8ab98932a802a15f6aef5305a4eb84",
+    "rocq/SourcePredictionAssembly.v": "f37b51439f360cc934f3193e853ee842df9b24458f293e0e6a999273066095f4",
+    "rocq/SourcePredictionCoverage.v": "3d2cef2a20a6322e79980d74ad5f3c36cc0b7c9b2f51c2315a216087c0658e9d",
+    "rocq/SourcePredictionCounters.v": "b8b3e2545291080efa8e082bb06a619bd307c9697351008d7c784e0f122f2c69",
+    "rocq/SourceParallelCounterSafety.v": "20f8372b832b071ca2c1879bb78017106640093fb2d2f3cfecce835796a59f03",
+    "rocq/SourcePredictionOrder.v": "2f28a9f9b8b6a11c20f11a0cd838b5f309911a1919b0500255ff57f17cfb1528",
+    "rocq/SourcePredictionUnique.v": "103839ad747dab6cb1e89405bb493399281971c3db5936054a06e0f52fa6edbc",
+    "rocq/verify.sh": "5297f2a3abea86ac746af684c8b907ee5d2b5457837c0ffc468e30af3def391e",
+    "rocq/_CoqProject": "0a86cf0966d5bd753221d7445de1de3a84166b04e8e9fce1012cd9b4d10c9733"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",
@@ -14954,7 +14985,7 @@
     "kernel_log_sha256": "f738b5fd4b6396170b63760aa457c2adbc91673c2d656fd543117822bf4eb6e1"
   },
   "current_checked_boundaries": {
-    "rocq_main": "logs/rocq-cached-install-skeleton-checkpoint.json",
+    "rocq_main": "logs/rocq-cached-prediction-pipeline-checkpoint.json",
     "hol_generated_semantics": "logs/hol-recursor-and-group-indices-checkpoint.json",
     "hol_corrected_prelude": "logs/hol-corrected-foundation-prelude-checkpoint.json",
     "x64_generic": "x64/front-braced-checkpoint.json",

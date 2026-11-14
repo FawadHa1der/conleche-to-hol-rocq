@@ -1,0 +1,91 @@
+{
+  "modules": [
+    "SourcePredictChunk",
+    "SourcePredictBuckets",
+    "SourcePredictionAssembly",
+    "SourcePredictionCoverage",
+    "SourcePredictionCounters",
+    "SourceParallelCounterSafety",
+    "SourcePredictionOrder",
+    "SourcePredictionUnique"
+  ],
+  "changed_modules": [],
+  "files": {
+    "rocq/SourcePredictChunk.v": "b8efa70ccf53902cc45529cf548b43857593d531e736ab09b7b65bef6462743a",
+    "rocq/SourcePredictBuckets.v": "73117220bb924f7a020be80d59150a655a8ab98932a802a15f6aef5305a4eb84",
+    "rocq/SourcePredictionAssembly.v": "f37b51439f360cc934f3193e853ee842df9b24458f293e0e6a999273066095f4",
+    "rocq/SourcePredictionCoverage.v": "3d2cef2a20a6322e79980d74ad5f3c36cc0b7c9b2f51c2315a216087c0658e9d",
+    "rocq/SourcePredictionCounters.v": "b8b3e2545291080efa8e082bb06a619bd307c9697351008d7c784e0f122f2c69",
+    "rocq/SourceParallelCounterSafety.v": "20f8372b832b071ca2c1879bb78017106640093fb2d2f3cfecce835796a59f03",
+    "rocq/SourcePredictionOrder.v": "2f28a9f9b8b6a11c20f11a0cd838b5f309911a1919b0500255ff57f17cfb1528",
+    "rocq/SourcePredictionUnique.v": "103839ad747dab6cb1e89405bb493399281971c3db5936054a06e0f52fa6edbc",
+    "verification/check_prediction_pipeline_boundary.py": "ebf5ef58f5e51e98da9ccfc59c8da25ba2266cc3d06a662e3fe4c1b683d968e0",
+    "verification/logs/prediction-pipeline-source-boundary.json": "fb17591119882640a3df224757fca0d85cf5f3e658d4d88f02dbddcb07ff52a8"
+  },
+  "cache": "/tmp/conleche-render-corrected-main",
+  "checked_objects": {
+    "SourcePredictChunk": "887c6e09d61edeb12d9cc0788396605832513ba94204890e7df32e0f023dc5f3",
+    "SourcePredictBuckets": "2be70a079f3b2af1e994a57dc8b4da818a1d93c57f46695ee0fdd34847497f69",
+    "SourcePredictionAssembly": "89e80f97f399849030447891c726fa473013c471cd4a851c2d5fbef7cdfc20b6",
+    "SourcePredictionCoverage": "0106997a2703bf3dcd08866dd32a9c1bf7ecf4b8ae998f519565334d8bab2ab0",
+    "SourcePredictionCounters": "cdfc5a9004b16b06ca86288fdf6fe009c9e52cddd3c6b4f2212ab758fb7aa744",
+    "SourceParallelCounterSafety": "216db40d25b7dc9d00230e34bebd95a52264a95136e73e1dd454b5de8ef3f417",
+    "SourcePredictionOrder": "73d82a2aac8a8df977a96fec52c49bb56642faf0f94479d4e0890066ad8f1e69",
+    "SourcePredictionUnique": "22203cf6c9900800f1a3c73c949cf2f840c880f44b1c5002996bc4a2430d0b32"
+  },
+  "base": "Audited MAIN2746 (f2c67ab); no prior source changes",
+  "compile": "verification/logs/rocq-complete-foundation-transitions-build.log",
+  "audit": "Passed independent MAIN2754 full recursive coqchk over all2754 modules; all four assumption categories empty.",
+  "latest_compile": {
+    "SourcePredictChunk": {
+      "exit": 0,
+      "seconds": 0.25,
+      "peak_kib": 433088
+    },
+    "SourcePredictBuckets": {
+      "exit": 0,
+      "seconds": 0.5,
+      "peak_kib": 446056
+    },
+    "SourcePredictionAssembly": {
+      "exit": 0,
+      "seconds": 0.5,
+      "peak_kib": 434512
+    },
+    "SourcePredictionCoverage": {
+      "exit": 0,
+      "seconds": 0.5,
+      "peak_kib": 448484
+    },
+    "SourcePredictionCounters": {
+      "exit": 0,
+      "seconds": 1.78,
+      "peak_kib": 933992
+    },
+    "SourceParallelCounterSafety": {
+      "exit": 0,
+      "seconds": 1.76,
+      "peak_kib": 920168
+    },
+    "SourcePredictionOrder": {
+      "exit": 0,
+      "seconds": 1.79,
+      "peak_kib": 924972
+    },
+    "SourcePredictionUnique": {
+      "exit": 0,
+      "seconds": 2.79,
+      "peak_kib": 1059180
+    }
+  },
+  "scope": "The actual finite predictChunk loop, chunkBounds and post-prediction assembly are ported, retaining out-of-range/empty behavior and explicit source hash observations. Every bucket contains exactly its matching chunk-relative slot counters in order. Computed source chunks cover each record once; the assembled visibility counters equal declaration prefix sums and exactly match every accepting serial prefix. Every global predicted slot has the exact record/within-record position, and predicted name order is the reverse of actual installed environment order. Complete cached phase-A geometry establishes distinct predicted names for every successful prefix without a uniqueness oracle. The finite commit loop cannot take its PredictedCounter misprediction branch when using these computed counters, regardless of reply observations or slot data. First-occurrence shard lookup at incomplete prefixes, published-slot/table ownership, remaining misprediction exclusion and native publication/observation provenance remain open; hashing/runtime/compiler linkage remains explicit.",
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787",
+    "upstream-con-leche/ConLeche/Cached/InstallSkel.lean": "5a3a98897fad1dd96b1b3055e349e162fcd1f4e7c4f53fa3f7fadac5ad3bbec0"
+  },
+  "main_kernel_audit": {
+    "status": "passed",
+    "module_count": 2754,
+    "checkpoint": "verification/logs/rocq-cached-prediction-pipeline-checkpoint.json"
+  }
+}

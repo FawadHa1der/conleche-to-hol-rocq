@@ -2801,6 +2801,14 @@ coqc -R . ConLeche SourceSkelAppend.v
 coqc -R . ConLeche CachedSkelDriver.v
 coqc -R . ConLeche SourceWorkerPrediction.v
 coqc -R . ConLeche SourceSkelCounters.v
+coqc -R . ConLeche SourcePredictChunk.v
+coqc -R . ConLeche SourcePredictBuckets.v
+coqc -R . ConLeche SourcePredictionAssembly.v
+coqc -R . ConLeche SourcePredictionCoverage.v
+coqc -R . ConLeche SourcePredictionCounters.v
+coqc -R . ConLeche SourceParallelCounterSafety.v
+coqc -R . ConLeche SourcePredictionOrder.v
+coqc -R . ConLeche SourcePredictionUnique.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5548,6 +5556,14 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceSkelAppend \
   ConLeche.CachedSkelDriver \
   ConLeche.SourceWorkerPrediction \
-  ConLeche.SourceSkelCounters
+  ConLeche.SourceSkelCounters \
+  ConLeche.SourcePredictChunk \
+  ConLeche.SourcePredictBuckets \
+  ConLeche.SourcePredictionAssembly \
+  ConLeche.SourcePredictionCoverage \
+  ConLeche.SourcePredictionCounters \
+  ConLeche.SourceParallelCounterSafety \
+  ConLeche.SourcePredictionOrder \
+  ConLeche.SourcePredictionUnique
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

@@ -52965,3 +52965,202 @@ File "./SourcePredictionCoverage.v", line 35, characters 101-103:
 Error: Syntax Error: Lexer: Undefined token
 
 EXIT 1 seconds 0.25 peakKiB 433572
+BUILD SourcePredictionCoverage
+File "./SourcePredictionCoverage.v", line 37, characters 59-66:
+Error:
+In environment
+n, parts : nat
+Positive : 0 < parts
+Shape :
+  map
+    (fun x : nat =>
+     recordsOf
+       (Nat.min n (x * width n parts),
+        Nat.min n (x * width n parts + width n parts)))
+    (seq 0 parts) =
+  map
+    (fun k : nat =>
+     seq (Nat.min n (k * width n parts))
+       (Nat.min n (S k * width n parts) - Nat.min n (k * width n parts)))
+    (seq 0 parts)
+Unable to unify "?n <= ?parts * width ?n ?parts" with 
+"n <= 0".
+
+EXIT 1 seconds 0.25 peakKiB 433744
+BUILD SourcePredictionCoverage
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 448484
+BUILD SourcePredictionCounters
+File "./SourcePredictionCounters.v", line 21, characters 60-63:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds 1.51 peakKiB 867392
+BUILD SourcePredictionCounters
+File "./SourcePredictionCounters.v", line 26, characters 8-10:
+Error: Syntax error: [ident_decl] expected after [thm_token] (in [gallina]).
+
+EXIT 1 seconds 1.52 peakKiB 868644
+BUILD SourcePredictionCounters
+Closed under the global context
+EXIT 0 seconds 1.78 peakKiB 933992
+BUILD SourceParallelCounterSafety
+File "./SourceParallelCounterSafety.v", line 12, characters 86-132:
+Error: The reference BlockInstallation.BlockInstallation.BlockError
+was not found in the current environment. Did you mean
+BlockInstall.BlockInstallation.BlockError,
+BlockInstall.BlockInstallation.mkBlockError,
+BlockInstall.BlockInstallation.NoFormer,
+BlockInstall.BlockInstallation.FormerSort,
+BlockInstall.BlockInstallation.CheckerOps,
+BlockInstall.BlockInstallation.opInfer,
+BlockInstall.BlockInstallation.checkSumCtor,
+BlockInstall.BlockInstallation.unwrap_ok,
+BlockInstall.BlockInstallation.unwrap, BlockInstall.BlockInstallation.ret,
+BlockInstall.BlockInstallation.opWhnf,
+BlockInstall.BlockInstallation.opEnsureSort,
+BlockInstall.BlockInstallation.opDefEq,
+BlockInstall.BlockInstallation.mkCheckerOps,
+BlockInstall.BlockInstallation.guard_ok,
+BlockInstall.BlockInstallation.guard, BlockInstall.BlockInstallation.exprEq,
+BlockInstall.BlockInstallation.checkSumCtors,
+BlockInstall.BlockInstallation.checkDomsAt,
+BlockInstall.BlockInstallation.checkBlockCtors,
+BlockInstall.BlockInstallation.checkBlockAgree,
+BlockInstall.BlockInstallation.bind_ok,
+BlockInstall.BlockInstallation.Internal,
+BlockInstall.BlockInstallation.ErrorSite,
+BlockInstall.BlockInstallation.ErrorKind,
+BlockInstall.BlockInstallation.CtorReturn,
+BlockInstall.BlockInstallation.structPsAt,
+BlockInstall.BlockInstallation.resolved,
+BlockInstall.BlockInstallation.liftFueled,
+BlockInstall.BlockInstallation.isSome,
+BlockInstall.BlockInstallation.fvarTypeD,
+BlockInstall.BlockInstallation.fail,
+BlockInstall.BlockInstallation.exprListEq,
+BlockInstall.BlockInstallation.errorSite,
+BlockInstall.BlockInstallation.errorKind,
+BlockInstall.BlockInstallation.checkSumTele,
+BlockInstall.BlockInstallation.checkBlockTeles,
+BlockInstall.BlockInstallation.checkBlockTele,
+BlockInstall.BlockInstallation.checkBlockInds,
+BlockInstall.BlockInstallation.bind,
+BlockInstall.BlockInstallation.abstract1,
+BlockInstall.BlockInstallation.Unsupported,
+BlockInstall.BlockInstallation.Result,
+BlockInstall.BlockInstallation.MissingHole,
+BlockInstall.BlockInstallation.Invalid,
+BlockInstall.BlockInstallation.FieldIndex,
+BlockInstall.BlockInstallation.Exhausted or
+BlockInstall.BlockInstallation.ContainerSort?
+
+EXIT 1 seconds 1.52 peakKiB 933992
+BUILD SourcePredictionOrder
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 1.79 peakKiB 924972
+BUILD SourceParallelCounterSafety
+Closed under the global context
+EXIT 0 seconds 1.76 peakKiB 920168
+BUILD SourcePredictionUnique
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 2.79 peakKiB 1059180
+BUILD SourceBaseFirst
+File "./SourceBaseFirst.v", line 25, characters 59-60:
+Error: Cannot infer this placeholder of type "option Entry" in
+environment:
+slots : PredictedSlots
+off, a : nat
+cs : list nat
+IHcs :
+  forall (m : list (Name * Entry)) (n : Name),
+  get (shardInsert slots off cs m) n =
+  match get m n with
+  | Some value => Some value
+  | None => first slots off cs n
+  end
+m : list (Name * Entry)
+n : Name
+
+EXIT 1 seconds 0.25 peakKiB 305356
+BUILD SourceBaseFirst
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 329012
+BUILD SourceBuiltFirst
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 329012
+BUILD SourceBucketOffsets
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 446732
+BUILD SourcePredictionLookup
+File "./SourcePredictionLookup.v", line 22, characters 64-90:
+Error: Found no subterm matching "nth_error whole off" in the current goal.
+
+EXIT 1 seconds 0.25 peakKiB 371612
+BUILD SourcePredictionLookup
+File "./SourcePredictionLookup.v", line 22, characters 64-68:
+Error: The reference Show was not found in the current environment.
+
+EXIT 1 seconds 0.26 peakKiB 378380
+BUILD SourcePredictionLookup
+1 goal
+  
+  hash : Name -> nat
+  parts : nat
+  pos : nat * nat
+  ss : list (Name * (nat * nat))
+  IH :
+    forall (whole : list (Name * (nat * nat))) (off : nat) 
+      (n : Name) (s : nat),
+    (forall j : nat, nth_error whole (off + j) = nth_error ss j) ->
+    SourceDeferredBase.shard hash n parts = s ->
+    SourceBaseFirst.first whole 0 (matching hash parts s off ss) n =
+    lookup n off ss
+  whole : list (Name * (nat * nat))
+  off : nat
+  n : Name
+  s : nat
+  Reads :
+    forall j : nat, nth_error whole (off + j) = nth_error ((n, pos) :: ss) j
+  Shard : SourceDeferredBase.shard hash n parts = s
+  Head : nth_error whole off = Some (n, pos)
+  Tail : forall j : nat, nth_error whole (S off + j) = nth_error ss j
+  ============================
+  match SourceBaseFirst.candidate whole 0 off n with
+  | Some value => Some value
+  | None =>
+      SourceBaseFirst.first whole 0 (matching hash parts s (S off) ss) n
+  end = Some (off, pos)
+File "./SourcePredictionLookup.v", line 24, characters 3-29:
+Error: Found no subterm matching "nth_error whole off" in the current goal.
+
+EXIT 1 seconds 0.26 peakKiB 374236
+BUILD SourcePredictionLookup
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 447956
+BUILD SourcePredictionEntries
+File "./SourcePredictionEntries.v", line 38, characters 110-111:
+Error: Cannot infer this placeholder of type "option (Name * (nat * nat))" in
+environment:
+head : Declaration
+ds : list Declaration
+IH :
+  forall (start k : nat) (d : Declaration) (j : nat),
+  nth_error ds k = Some d ->
+  j < length (predictSlots d) ->
+  nth_error (recordSlots ds start)
+    (total
+       (map (fun d0 : Declaration => length (predictSlots d0)) (firstn k ds)) +
+     j) =
+  option_map (fun n : Name => (n, (start + k, j)))
+    (nth_error (predictSlots d) j)
+start, j : nat
+Bound : j < length (predictSlots head)
+At : Some head = Some head
+
+EXIT 1 seconds 1.51 peakKiB 868264
