@@ -2721,6 +2721,20 @@ coqc -R . ConLeche CachedViewMajorPreparation.v
 coqc -R . ConLeche CachedViewIota.v
 coqc -R . ConLeche CachedViewSpinal.v
 coqc -R . ConLeche CachedViewCore.v
+coqc -R . ConLeche CachedViewEqualityBasics.v
+coqc -R . ConLeche CachedViewPropRead.v
+coqc -R . ConLeche CachedViewProposition.v
+coqc -R . ConLeche CachedViewLambdaEquality.v
+coqc -R . ConLeche CachedViewQuick.v
+coqc -R . ConLeche CachedViewDelta.v
+coqc -R . ConLeche CachedViewLazyLoop.v
+coqc -R . ConLeche CachedViewLazyProjection.v
+coqc -R . ConLeche CachedViewStructure.v
+coqc -R . ConLeche CachedViewEta.v
+coqc -R . ConLeche CachedViewStuck.v
+coqc -R . ConLeche CachedViewEquality.v
+coqc -R . ConLeche CachedViewKnot.v
+coqc -R . ConLeche SourceWorkerCore.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5388,6 +5402,20 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.CachedViewMajorPreparation \
   ConLeche.CachedViewIota \
   ConLeche.CachedViewSpinal \
-  ConLeche.CachedViewCore
+  ConLeche.CachedViewCore \
+  ConLeche.CachedViewEqualityBasics \
+  ConLeche.CachedViewPropRead \
+  ConLeche.CachedViewProposition \
+  ConLeche.CachedViewLambdaEquality \
+  ConLeche.CachedViewQuick \
+  ConLeche.CachedViewDelta \
+  ConLeche.CachedViewLazyLoop \
+  ConLeche.CachedViewLazyProjection \
+  ConLeche.CachedViewStructure \
+  ConLeche.CachedViewEta \
+  ConLeche.CachedViewStuck \
+  ConLeche.CachedViewEquality \
+  ConLeche.CachedViewKnot \
+  ConLeche.SourceWorkerCore
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

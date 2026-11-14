@@ -52080,3 +52080,74 @@ EXIT 0 seconds 0.25 peakKiB 432908
 BUILD CachedViewStuck
 Closed under the global context
 EXIT 0 seconds 0.5 peakKiB 440532
+BUILD CachedViewEquality
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 437248
+BUILD CachedViewKnot
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 437724
+BUILD SourceWorkerCore
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 452532
+BUILD CachedRelRun
+File "./CachedRelRun.v", line 40, characters 2-12:
+Error: Tactic failure: congruence failed.
+
+EXIT 1 seconds 0.25 peakKiB 427908
+BUILD CachedRelRun
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 430140
+BUILD SourceDeltaAlgebra
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 430140
+BUILD SourcePushedFrom
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 430140
+BUILD SourceDeltaEffects
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 314984
+BUILD CachedTwinBasis
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 451632
+BUILD CachedTwinQuotient
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 1.51 peakKiB 904404
+BUILD CachedViewDeclarations
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 437468
+BUILD SourceTwinOverlay
+File "./SourceTwinOverlay.v", line 16, characters 86-97:
+Error:
+In environment
+fe : SourceIndex.Indexed
+ci : ConstantInfo
+L : list ConstantInfo
+Empty : SourceIndex.ovl fe = []
+Bound :
+  forall (n : Name) (c : nat) (ci : ConstantInfo),
+  SourceIndex.getIndex (SourceIndex.index fe) n = Some (c, ci) ->
+  c < SourceIndex.visibleBelow fe
+n : Name
+Found : SourceIndex.getIndex (SourceIndex.index fe) n = None
+Unable to unify "SourceIndex.indexedFind fe n (SourceIndex.visibleBelow fe)"
+with
+ "SourceIndex.indexedFind
+    {|
+      SourceIndex.environment :=
+        {|
+          env_consts := (ci :: L) ++ env_consts (SourceIndex.environment fe);
+          env_tables := env_tables (SourceIndex.environment fe)
+        |};
+      SourceIndex.index := SourceIndex.index fe;
+      SourceIndex.visibleBelow := SourceIndex.visibleBelow fe;
+      SourceIndex.ovl := ci :: L;
+      SourceIndex.tableIndex := SourceIndex.tableIndex fe
+    |} n (SourceIndex.visibleBelow fe + length (ci :: L))".
+
+EXIT 1 seconds 0.25 peakKiB 293332
