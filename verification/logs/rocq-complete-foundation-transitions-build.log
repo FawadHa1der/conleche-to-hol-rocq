@@ -51647,3 +51647,156 @@ BUILD ExportOwnerInputBytes
 Closed under the global context
 Closed under the global context
 EXIT 0 seconds 16.12 peakKiB 656760
+BUILD CachedRecordEvidence
+File "./CachedRecordEvidence.v", line 24, characters 48-98:
+Error: Abstracting over the term "r" leads to a term
+fun r0 : CachedPending.Failure + unit =>
+match
+  match r0 as s return r0 = s -> Result mode fe pcs with
+  | inl f => fun _ : r0 = inl f => inl f
+  | inr u =>
+      match u as u0 return r0 = inr u0 -> Result mode fe pcs with
+      | tt =>
+          fun Checked : r0 = inr tt =>
+          inr
+            (exist (fun k0 : nat => GroupChecked mode fe pcs k0) k
+               (eq_ind_r
+                  (fun o : option CachedPending.Pending =>
+                   match o with
+                   | Some pc0 => CachedPending.fresh mode fe pc0 = inr tt
+                   | None => True
+                   end)
+                  Checked Found))
+      end
+  end eq_refl
+with
+| inl err => inl err
+| inr k0 => inr (proj1_sig k0)
+end = match r0 with
+      | inl e => inl e
+      | inr _ => inr k
+      end
+which is ill-typed.
+Reason is: Illegal application: 
+The term "eq_ind_r" of type
+ "forall (A : Type) (x : A) (P : A -> Prop),
+  P x -> forall y : A, y = x -> P y"
+cannot be applied to the terms
+ "option CachedPending.Pending" : "Set"
+ "Some pc" : "option CachedPending.Pending"
+ "fun o : option CachedPending.Pending =>
+  match o with
+  | Some pc => CachedPending.fresh mode fe pc = inr tt
+  | None => True
+  end" : "option CachedPending.Pending -> Prop"
+ "Checked" : "r0 = inr tt"
+ "nth_error pcs k" : "option CachedPending.Pending"
+ "Found" : "nth_error pcs k = Some pc"
+The 4th term has type "r0 = inr tt" which should be a subtype of
+ "(fun o : option CachedPending.Pending =>
+   match o with
+   | Some pc => CachedPending.fresh mode fe pc = inr tt
+   | None => True
+   end) (Some pc)".
+(cannot unify "r0 = inr tt" and "CachedPending.fresh mode fe pc = inr tt")
+
+EXIT 1 seconds 0.25 peakKiB 379180
+BUILD CachedRecordEvidence
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 438176
+BUILD CachedCollectEvidence
+File "./CachedCollectEvidence.v", line 17, characters 27-39:
+Error: No primitive equality found.
+
+EXIT 1 seconds 0.25 peakKiB 438176
+BUILD CachedCollectEvidence
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 450828
+BUILD CachedPoolResults
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 449508
+BUILD CachedPoolDriver
+Closed under the global context
+EXIT 0 seconds 0.52 peakKiB 450052
+BUILD SourcePooledFrontend
+Closed under the global context
+EXIT 0 seconds 8.46 peakKiB 1114172
+BUILD CachedCheckLoop
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 452016
+BUILD CachedPoolOne
+File "./CachedPoolOne.v", line 15, characters 0-79:
+Error:
+The following term contains unresolved implicit arguments:
+  (fun (mode : CheckMode) (fe : SourceIndex.SourceIndex.Indexed)
+     (pcs : list CachedPending.Pending) =>
+   map
+     (fun x : ?A * Result mode fe pcs => (fst x, erase mode fe pcs (snd x))))
+More precisely: 
+- ?A: Cannot infer the implicit parameter A of pair whose type is 
+  "Type" in
+  environment:
+  mode : CheckMode
+  fe : SourceIndex.SourceIndex.Indexed
+  pcs : list CachedPending.Pending
+
+EXIT 1 seconds 0.26 peakKiB 452016
+BUILD CachedPoolOne
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 439596
+BUILD CachedPoolWorker
+Closed under the global context
+EXIT 0 seconds 0.26 peakKiB 438400
+BUILD CachedPoolRawEvidence
+File "./CachedPoolRawEvidence.v", line 47, characters 34-47:
+Error: The variable Forall_repeat was not found in the current environment.
+
+EXIT 1 seconds 0.25 peakKiB 436484
+BUILD CachedPoolRawEvidence
+File "./CachedPoolRawEvidence.v", line 47, characters 94-95:
+Error: This proof is focused, but cannot be unfocused this way
+
+EXIT 1 seconds 0.25 peakKiB 436432
+BUILD CachedPoolRawEvidence
+File "./CachedPoolRawEvidence.v", line 48, characters 2-90:
+Error:
+In environment
+mode : CheckMode
+fe : SourceIndex.SourceIndex.Indexed
+pcs : list CachedPending.Pending
+groups : list (list (nat * CachedPending.Result nat))
+Groups : Forall (Good mode fe pcs) groups
+Accepted :
+  CachedPending.collect pcs
+    (CachedPoolResults.merge (CachedPending.Result nat) 
+       (repeat None 0) groups)
+    0 =
+  inr tt
+Unable to unify "Forall ?P (?x :: ?l)" with "Forall (Slot mode fe pcs) []".
+
+EXIT 1 seconds 0.25 peakKiB 436468
+BUILD CachedPoolRawEvidence
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 449164
+BUILD CachedPoolExecution
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 451424
+BUILD CachedPoolDriver
+File "./CachedPoolDriver.v", line 35, characters 0-4:
+Error:  (in proof executed_accepted): Attempt to save an incomplete proof
+(there are remaining open goals).
+
+EXIT 1 seconds 0.25 peakKiB 394592
+BUILD CachedPoolDriver
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 454280
+BUILD SourcePooledFrontend
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 16.12 peakKiB 1136388
+BUILD SourceCompletePooled
