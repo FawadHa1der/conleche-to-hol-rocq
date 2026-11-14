@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "source_files": {
+    "upstream-con-leche/ConLeche/Verify/Cached/ParInstall.lean": "51356b447c3264f9d5976bc67b194dde698078e4040c971b05281a2db7e32131",
+    "upstream-con-leche/ConLeche/Verify/Cached/ViewCongr.lean": "479dbf03a98c636fcb995c9ea39fad81323ba459a1aff7d00d740923c820df06",
+    "upstream-con-leche/ConLeche/Cached/Installed.lean": "865db57afba8bc168d14b1653c5e1edfc0404f97ee5d21595f8216b3a3cf64f6"
+  },
+  "complete_source_controls": {
+    "upstream-con-leche/ConLeche/Verify/Cached/ParInstall.lean": {
+      "SlotsOf": "def SlotsOf (slots : Array (Name \u00d7 Nat \u00d7 Nat)) (m : Std.HashMap Name (Nat \u00d7 Nat \u00d7 Nat)) :\n    Prop :=\n  \u2200 (n : Name) (c : Nat) (x : Nat \u00d7 Nat),\n    m[n]? = some (c, x) \u2192 \u2203 h : c < slots.size, slots[c].1 = n",
+      "shardInsert": "def shardInsert (slots : Array (Name \u00d7 Nat \u00d7 Nat)) (off : Nat) (cs : Array Nat)\n    (m : Std.HashMap Name (Nat \u00d7 Nat \u00d7 Nat)) : Std.HashMap Name (Nat \u00d7 Nat \u00d7 Nat) :=\n  cs.foldl (fun m i =>\n    match slots[off + i]? with\n    | some s => m.insertIfNew s.1 (off + i, s.2)\n    | none => m) m",
+      "buildShard": "def buildShard (slots : Array (Name \u00d7 Nat \u00d7 Nat)) (offs : Array Nat)\n    (buckets : Array (Array (Array Nat))) (s : Nat) : Std.HashMap Name (Nat \u00d7 Nat \u00d7 Nat) :=\n  (Array.range buckets.size).foldl (fun m t =>\n    shardInsert slots (offs[t]?.getD 0) ((buckets[t]?.bind (\u00b7[s]?)).getD #[]) m) {}",
+      "BuiltShard": "abbrev BuiltShard (slots : Array (Name \u00d7 Nat \u00d7 Nat)) (offs : Array Nat)\n    (buckets : Array (Array (Array Nat))) : Type :=\n  { m : Std.HashMap Name (Nat \u00d7 Nat \u00d7 Nat) // \u2203 s, m = buildShard slots offs buckets s }",
+      "workerView": "def workerView (B : BaseIdx) (S : Slots) (v : Nat) : FEnv :=\n  \u27e8\u27e8[], []\u27e9, {}, v, \u27e8B, S, v\u27e9, [], {}\u27e9",
+      "valueStep": "def valueStep (W : FEnv) : Declaration \u2192\n    Option (Except CheckError (ConstantInfo \u00d7 ValueGroup))\n  | .defnDecl cv value hint =>\n    if natOpNames.contains cv.name || natDivModNames.contains cv.name then none\n    else some (match installGuardsC W cv value {} with\n      | .ok (_, _) => .ok (.defnInfo cv value hint, \u27e8.defn, cv, value\u27e9)\n      | .error e => .error e)\n  | .thmDecl cv value =>\n    some (match installHeaderC W cv ({} : CState).flushed with\n      | .ok (_, _) => .ok (.thmInfo cv, \u27e8.thm, cv, value\u27e9)\n      | .error e => .error e)\n  | .opaqueDecl cv value =>\n    if reduceOpNames.contains cv.name then none\n    else some (match installGuardsC W cv value {} with\n      | .ok (_, _) => .ok (.axiomInfo cv, \u27e8.opaque, cv, value\u27e9)\n      | .error e => .error e)\n  | _ => none"
+    },
+    "upstream-con-leche/ConLeche/Verify/Cached/ViewCongr.lean": {
+      "Twin": "structure Twin (fe\u2081 fe\u2082 : FEnv) : Prop where\n  find : fe\u2081.find? = fe\u2082.find?\n  raw : fe\u2081.rawTable? = fe\u2082.rawTable?\n  vis : fe\u2081.visibleBelow = fe\u2082.visibleBelow\n  idx\u2081 : IdxBelow fe\u2081\n  idx\u2082 : IdxBelow fe\u2082"
+    },
+    "upstream-con-leche/ConLeche/Cached/Installed.lean": {
+      "installHeaderC": "def installHeaderC (fe : FEnv) (cv : ConstantVal) :\n    CheckCM Unit := do\n  if (fe.find? cv.name).isSome then\n    throw (.invalid s!\"duplicate declaration {cv.name}\")\n  if reservedBasisNames.contains cv.name then\n    throw (.invalid s!\"reserved basis name {cv.name}\")\n  unless Name.nodup cv.levelParams do\n    throw (.invalid s!\"duplicate universe parameters in {cv.name}\")\n  unless Expr.looseBVarsBounded 0 cv.type do\n    throw (.invalid s!\"loose bound variable in type of {cv.name}\")\n  if Expr.hasFvar cv.type then\n    throw (.invalid s!\"unexpected free variable in type of {cv.name}\")\n  unless Expr.allLevelParamsDefinedC cv.levelParams cv.type do\n    throw (.invalid s!\"undeclared universe parameter in type of {cv.name}\")\n  unless constsResolveFC fe cv.type do\n    throw (unresolvedConstsErrorL (strLitSupportedF fe) s!\"type of {cv.name}\" cv.type)",
+      "installValueGuardsC": "def installValueGuardsC (fe : FEnv) (cv : ConstantVal) (value : Expr) : CheckCM Unit := do\n  unless Expr.looseBVarsBounded 0 value do\n    throw (.invalid s!\"loose bound variable in value of {cv.name}\")\n  if value.hasFvar then\n    throw (.invalid s!\"unexpected free variable in value of {cv.name}\")\n  unless Expr.allLevelParamsDefinedC cv.levelParams value do\n    throw (.invalid s!\"undeclared universe parameter in value of {cv.name}\")\n  unless constsResolveFC fe value do\n    throw (unresolvedConstsErrorL (strLitSupportedF fe) s!\"value of {cv.name}\" value)",
+      "installGuardsC": "def installGuardsC (fe : FEnv) (cv : ConstantVal) (value : Expr) :\n    CheckCM Unit := do\n  flushC\n  installHeaderC fe cv\n  installValueGuardsC fe cv value",
+      "installStepC": "def installStepC (pins : List NatOpPinSet) (i : Nat) (fe : FEnv)\n    (pend : Array PendingCheck) :\n    Declaration \u2192 CheckCM (FEnv \u00d7 Array PendingCheck)\n  | .defnDecl cv value hint =>\n    if natOpNames.contains cv.name || natDivModNames.contains cv.name then do\n      pure (\u2190 checkDeclStepC mode pins fe (.defnDecl cv value hint), pend)\n    else do\n      installGuardsC fe cv value\n      -- RC linearity: the counter is read BEFORE the push, so that\n      -- `fe` reaches `push` unshared (read after it, the push copies\n      -- the whole index at every install)\n      let vis := fe.visibleBelow\n      pure (fe.push (.defnInfo cv value hint),\n        pend.push \u27e8\u27e8.defn, cv, value\u27e9, i, vis\u27e9)\n  | .thmDecl cv value => do\n    -- a theorem installs BY STATEMENT: the header's install half\n    -- only; the value is recorded raw and never touched here (phase B\n    -- guards it, `checkPending`), so phase A never enters a\n    -- theorem's body\n    flushC\n    installHeaderC fe cv\n    let vis := fe.visibleBelow\n    pure (fe.push (.thmInfo cv),\n      pend.push \u27e8\u27e8.thm, cv, value\u27e9, i, vis\u27e9)\n  | .opaqueDecl cv value =>\n    if reduceOpNames.contains cv.name then do\n      pure (\u2190 checkDeclStepC mode pins fe (.opaqueDecl cv value), pend)\n    else do\n      installGuardsC fe cv value\n      let vis := fe.visibleBelow\n      pure (fe.push (.axiomInfo cv),\n        pend.push \u27e8\u27e8.opaque, cv, value\u27e9, i, vis\u27e9)\n  | pd => do\n    pure (\u2190 checkDeclStepC mode pins fe pd, pend)"
+    }
+  },
+  "rocq_sources": {
+    "rocq/SourceBaseInsert.v": "f4444d1aa3787cdca212fa72bc662a759e1616b7e886746a1edaae34b5621ff2",
+    "rocq/SourceBaseBuilder.v": "b35d382ed2665bd47464ecd99fbf32bcc1365bae1cd8c38502f61d459608cb92",
+    "rocq/SourceViewMap.v": "cdfdb9dcc803a180a9574bd209ac2bddecaebb259fa6fbb2b859cceae96bec0b",
+    "rocq/SourceDeferredSupport.v": "8f746bd768831597a5771210339b1061799919d3a914daa99997a57fadfd3f74",
+    "rocq/SourceWorkerView.v": "02812bc384b224b85f9f7560415234a0484663d621721cd2f3988e9c976eac9e",
+    "rocq/SourceIndexTwin.v": "3739fcf3593f3908abb7420f938c04a6c2f101f3691de239cbabee18a36ffa91",
+    "rocq/CachedViewGuards.v": "cd807263d2c0eadcad6457ef3b42938aa2e848b58150b2e15e6be4d41ca586bf",
+    "rocq/SourceValueInstall.v": "678f02e3278f4d5a762e6ce4ed5792378a05def27cf1992fc22c112c8beff254",
+    "rocq/SourceBuiltCommit.v": "1c48cff9376ac6403ba84dfdcdf1b41bbf1324db9c032ba08825c132d95f50a4"
+  },
+  "endpoints": [
+    "SourceBaseInsert.shard_slots",
+    "SourceBaseBuilder.built_base_injective",
+    "SourceWorkerView.find",
+    "SourceWorkerView.raw",
+    "SourceWorkerView.table",
+    "SourceWorkerView.below",
+    "SourceIndexTwin.delta",
+    "CachedViewGuards.header",
+    "SourceValueInstall.commit",
+    "SourceValueInstall.commit_error",
+    "SourceBuiltCommit.executable_view"
+  ],
+  "scope": "Actual insertIfNew, shardInsert and buildShard folds construct BaseInj for any returned BuiltShard list; duplicate or inaccurate predictions require no separate injection premise. A finite executable worker representation is constructed only from base keys, the visibility counter and logical slot contents; its constant, raw-table and gated-table reads equal the source deferred view, and all materialized entries are below the fixed counter. Pointwise Twin is preserved by actual constant/table pushes. Exact cached declaration guards, including literal support and error categories, are congruent in reads. Successful and failing valueStep results at that worker view equal the actual serial cached install step for separable definition, theorem and opaque records. Starting from empty, actual successful commitOk guards over built shards construct successive executable Twin views without a BaseInj oracle. This is value-level refinement with an explicit hash observation and logical thunk contents, not native HashMap layout or eager thunk execution. Full cached-core and all-record install congruence, the parallel commit/worker loops, prediction/runtime task provenance and native scheduler/compiler linkage remain open."
+}

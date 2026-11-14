@@ -2691,6 +2691,15 @@ coqc -R . ConLeche SourceDeferredAgreement.v
 coqc -R . ConLeche SourceIndexDelta.v
 coqc -R . ConLeche SourceDeferredBatch.v
 coqc -R . ConLeche SourceDeferredView.v
+coqc -R . ConLeche SourceBaseInsert.v
+coqc -R . ConLeche SourceBaseBuilder.v
+coqc -R . ConLeche SourceViewMap.v
+coqc -R . ConLeche SourceDeferredSupport.v
+coqc -R . ConLeche SourceWorkerView.v
+coqc -R . ConLeche SourceIndexTwin.v
+coqc -R . ConLeche CachedViewGuards.v
+coqc -R . ConLeche SourceValueInstall.v
+coqc -R . ConLeche SourceBuiltCommit.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5328,6 +5337,15 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceDeferredAgreement \
   ConLeche.SourceIndexDelta \
   ConLeche.SourceDeferredBatch \
-  ConLeche.SourceDeferredView
+  ConLeche.SourceDeferredView \
+  ConLeche.SourceBaseInsert \
+  ConLeche.SourceBaseBuilder \
+  ConLeche.SourceViewMap \
+  ConLeche.SourceDeferredSupport \
+  ConLeche.SourceWorkerView \
+  ConLeche.SourceIndexTwin \
+  ConLeche.CachedViewGuards \
+  ConLeche.SourceValueInstall \
+  ConLeche.SourceBuiltCommit
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

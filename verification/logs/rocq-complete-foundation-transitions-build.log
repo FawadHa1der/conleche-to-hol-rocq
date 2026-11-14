@@ -51865,3 +51865,142 @@ BUILD SourceDeferredView
 Closed under the global context
 Closed under the global context
 EXIT 0 seconds 0.51 peakKiB 423076
+BUILD SourceBaseInsert
+File "./SourceBaseInsert.v", line 30, characters 26-31:
+Error:
+In environment
+slots : PredictedSlots
+off : nat
+m : list (Name * Entry)
+i : nat
+Before : SlotsOf slots m
+key : Name
+y : nat * nat
+Slot : nth_error slots (off + i) = Some (key, y)
+c : nat
+x : nat * nat
+w : Entry
+Old : get m key = Some w
+Found : Some w = Some (c, x)
+The term "Found" has type "Some w = Some (c, x)"
+while it is expected to have type "get m key = Some (c, x)".
+
+EXIT 1 seconds 0.25 peakKiB 307860
+BUILD SourceBaseInsert
+File "./SourceBaseInsert.v", line 31, characters 45-46:
+Error: The variable y was not found in the current environment.
+
+EXIT 1 seconds 0.25 peakKiB 312564
+BUILD SourceBaseInsert
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 325976
+BUILD SourceBaseBuilder
+File "./SourceBaseBuilder.v", line 29, characters 8-13:
+Error:
+In environment
+hash : Name -> nat
+slots : PredictedSlots
+B : list (list (Name * Entry))
+All : forall m : list (Name * Entry), In m B -> SlotsOf slots m
+n : Name
+c : nat
+x : nat * nat
+m : list (Name * Entry)
+Shard : nth_error B (shard hash n (length B)) = Some m
+Found : get m n = Some (c, x)
+Unable to unify "SlotsOf slots m" with
+ "exists s : Name * (nat * nat), nth_error slots c = Some s /\ fst s = n".
+
+EXIT 1 seconds 0.25 peakKiB 325976
+BUILD SourceBaseBuilder
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 333764
+BUILD SourceViewMap
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 356420
+BUILD SourceDeferredSupport
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 357036
+BUILD SourceWorkerView
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 357036
+BUILD SourceIndexTwin
+File "./SourceIndexTwin.v", line 36, characters 26-27:
+Error: a is already used.
+
+EXIT 1 seconds 0.25 peakKiB 298660
+BUILD SourceIndexTwin
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 424568
+BUILD CachedViewGuards
+File "./CachedViewGuards.v", line 15, characters 38-44:
+Error: The reference isSome was not found in the current environment.
+Did you mean Some?
+
+EXIT 1 seconds 0.25 peakKiB 424568
+BUILD CachedViewGuards
+File "./CachedViewGuards.v", line 21, characters 3-15:
+Error: Found no subterm matching "SourceIndex.find a ?M1533"
+in the current goal.
+
+EXIT 1 seconds 0.25 peakKiB 395372
+BUILD CachedViewGuards
+File "./CachedViewGuards.v", line 22, characters 1-2:
+Error: [Focus] Wrong bullet -: No more goals.
+
+EXIT 1 seconds 0.25 peakKiB 396192
+BUILD CachedViewGuards
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 434644
+BUILD SourceValueInstall
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 442036
+BUILD SourceBuiltCommit
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 425548
+BUILD CachedPointwise
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 384192
+BUILD CachedViewReads
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 430252
+BUILD CachedViewProjection
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 430252
+BUILD CachedViewNative
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 437660
+BUILD CachedViewNormal
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 437660
+BUILD CachedViewSpine
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 428504
+BUILD CachedViewBinders
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 429280
+BUILD CachedViewInference
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 435992
+BUILD CachedViewLiteralReduction
+Closed under the global context
+EXIT 0 seconds 0.26 peakKiB 385832
+BUILD CachedViewProjectionReduction
+Closed under the global context
+EXIT 0 seconds 0.26 peakKiB 391628
+BUILD CachedViewIotaLists
+Closed under the global context
+EXIT 0 seconds 0.26 peakKiB 391628
