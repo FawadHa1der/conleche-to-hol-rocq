@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-14T02:19:52.948642+00:00",
+  "recorded_utc": "2026-11-14T02:25:56.643503+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -3498,6 +3498,20 @@
       "exit_code": 0,
       "log": "logs/frontend-diagnostic-source-boundary.json",
       "scope": "Exact source frontend diagnostic templates, source failure classes, line numbers and CheckError prefixes. Dynamic names/strings use the character-list display models; native String storage/iteration and complete driver behavior remain separate. The absent source message for the port-only InvalidStringLiteral case is explicit; actual scanned-literal reconstruction is proved unable to reach it."
+    },
+    "x64_front_utf8_char": {
+      "command": "Independent generic1904 full recursive audit and combined2425 target audit with exact audited dependency reuse",
+      "exit_code": 0,
+      "log": "logs/x64-1904-front-utf8-char-kernel.log",
+      "manifest": "x64/front-utf8-char-checkpoint.json",
+      "scope": "Full recursive generic audit. Every successful actual utf8_char invocation preserves state and returns the exact word decoder result. Actual masks, shifts and bitwise OR are proved equal to scalar codepoint assembly; checked physical reads and bounded-window tests yield the complete scalar decoding result and consumed-byte bounds. The explicit index<ending<=physical length and ending+4<2^64 source-link conditions match upstream Utf8Link. Full utf8_valid loop, scan_string, initialization and complete checker acceptance remain open."
+    },
+    "x64_literal_front_utf8_char": {
+      "command": "Independent generic1904 full recursive audit and combined2425 target audit with exact audited dependency reuse",
+      "exit_code": 0,
+      "log": "logs/checker-front-utf8-char-target-kernel.log",
+      "manifest": "x64/checker-front-utf8-char-checkpoint.json",
+      "scope": "Target-only audit with exact audited dependency reuse. Literal utf8_char syntax and lookup are computed equal to the actual pinned checker function. Every successful invocation preserves state and returns exactly the pinned library ScanUtf8List.step codepoint and byte count on the physical bounded input window, or the actual zero/zero invalid result. Covers ASCII, all2/3/4-byte branches, overlong sequences, surrogate and out-of-range rejection. Explicit source-link premises index<ending<=physical length and ending+4<2^64 match upstream Utf8Link and await driver discharge. Full utf8_valid, unescape validator, scan_string, initialization and complete checker acceptance remain open."
     }
   },
   "latest_source_sha256": {
@@ -3820,7 +3834,7 @@
     "rocq/AguaLFrameLocals.v": "a0881f34f29803f992322d70caa45104ea2f91e4497688ea548cae1fe201999e",
     "rocq/AguaLStackCheckOwnership.v": "89d1610d882947d214c2e6fc02471fe9c7bff7878a6ba25da463466d4323ba8c",
     "rocq/AguaLTests.v": "4bfd0efdeed6459705c34aaa2e0d84315b35ec14788ed4132913927538a37489",
-    "verification/x64/verify_components.sh": "52cadd14059819c2e52e226800942f52a0ab76f777c6bed5d8199b02614d810a",
+    "verification/x64/verify_components.sh": "404c1e1f4b77bf685b5f233fd0b016d2b19aa340c25bdf556704e906f693fc52",
     "rocq/X64CallHoare.v": "abcb8df9371ab1737666fe6a5fb25e745117fd89fd71c1fd3401cb47379ed70e",
     "rocq/X64WhileHoare.v": "52a8f4369d8f8edbed822257c1d9dcf8f92626dec9793cb4a39d5f0d8e13bc2b",
     "rocq/AguaLWhileCommand.v": "b140c60397634ec4b26c32e16ca6fb303cb435ec9f4a41082ec74b0f62a46b39",
@@ -8880,7 +8894,22 @@
     "verification/check_display_name_boundary.py": "3dd608d6fcab85f668c09f10ddd9bfef6b9e712fbc9f92ec956dc493dd81a429",
     "verification/logs/display-name-source-boundary.json": "c5fc0336faea0d2f008d3689bb3b0924f0546e31afc297c98519d98fc3011449",
     "verification/check_frontend_diagnostic_boundary.py": "17c67ef17b0f6a394b80069da132f572cee9476203faf8c2adc9f83c3cca54a9",
-    "verification/logs/frontend-diagnostic-source-boundary.json": "2a9e03d1591ca2089f3b3fe76dbb787c56b0118a7895c2846fdb50bdbc81927a"
+    "verification/logs/frontend-diagnostic-source-boundary.json": "2a9e03d1591ca2089f3b3fe76dbb787c56b0118a7895c2846fdb50bdbc81927a",
+    "rocq/AguaLFrontUtf8CharCode.v": "e619b78e542564a8747688aa684440f3f12380540304dbf943bc1be179bc3db5",
+    "rocq/AguaLFrontUtf8CharModel.v": "d8b7dfb69b3360a0cdc0d93524551a25846ed8b69f1a4ba9977852ea37d3c48d",
+    "rocq/AguaLFrontUtf8CharExecution.v": "a3fca2ab85744d3e9e0bfe4d4d16045f369600400f9eb5cce9fb01800afeb8bb",
+    "rocq/AguaLFrontUtf8CharArithmetic.v": "e4a8e1c84520dc5b30469fc96293698307d4a00d657ae2dc385ba884e411483b",
+    "rocq/AguaLFrontUtf8CharScalar.v": "0471782eed4f399e31fd118614bb59556e2ae91d10d8650833d6ebbdd9697f06",
+    "rocq/AguaLFrontUtf8CharInput.v": "58aaf098c2e2bdc649be3eb94a252b0db5a15f122e1480ad03e2f96ea9c635a7",
+    "rocq/AguaLFrontUtf8CharDecode.v": "744e1564ec87b9cf8edc5b18c47e16ff0a0b9964b004d176bbe0aeb42bc89510",
+    "rocq/AguaLFrontUtf8CharRange.v": "15307e5fcddce85c1a54b087e3051623c92865eb3f2f2aa168aedcd264daace7",
+    "verification/x64/front-utf8-char-checkpoint.json": "e6ab4a636a2f6cd99ffadd87cae97f5e17ab54bead7d9763cef4ab1de8fe82c7",
+    "verification/x64/checker-front-string-scan-checkpoint.json": "effdee0bb5fae0f0119857cb7683ad2b84409c7963c3d9933393fb0aa804ecf9",
+    "verification/x64/verify_checker_front_utf8_char.py": "9a0682d7eb23e482e48d4187db2b30023690f62e4f14183c27a0d1582fc475b1",
+    "verification/x64/front_utf8_char_checker.py": "0d3cf754ba6b4a5a442bbd774020e59addbb61ede44e44d4ffc2eeab17bd54e4",
+    "rocq/AguaLFrontSourceUtf8CharChecked.v": "4bb7b1b9ccefcbea6adf26ca11b650717c0430a340acfcd595052b52023d18d0",
+    "rocq/AguaLFrontSourceUtf8CharScalar.v": "84bd71f48f2245d5b6bfb39915b9fb134c54099fecb66133457b66c71ce60dd4",
+    "rocq/AguaLFrontSourceUtf8Char.v": "b35c2b0fb0a77d2dd798aa04942bb6b67d9f7bfbc39df9f9d9dbf28b668b834d"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -12170,8 +12199,8 @@
     "rocq_main": "logs/rocq-newline-and-display-validity-checkpoint.json",
     "hol_generated_semantics": "logs/hol-checked-case-and-generated-prefix-checkpoint.json",
     "hol_corrected_prelude": "logs/hol-corrected-foundation-prelude-checkpoint.json",
-    "x64_generic": "x64/front-string-scan-checkpoint.json",
-    "x64_literal_checker": "x64/checker-front-string-scan-checkpoint.json",
+    "x64_generic": "x64/front-utf8-char-checkpoint.json",
+    "x64_literal_checker": "x64/checker-front-utf8-char-checkpoint.json",
     "remaining": "STATUS.md#remaining-completion-boundaries"
   }
 }
