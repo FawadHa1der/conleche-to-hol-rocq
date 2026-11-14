@@ -1,67 +1,76 @@
 #!/usr/bin/env python3
-"""Check the identity of reviewed completed-window and published-table definitions.
-
-Pure arrays are represented by list content. The source bodies below were
-reviewed against the corresponding Rocq definitions; the kernel checks their
-control and refinement theorems. This is not a cross-language compiler proof.
-"""
-import hashlib
-import json
+"""Identity gate for reviewed completed-window serial publication contracts."""
+import hashlib,json
 from pathlib import Path
 from check_string_iteration_boundary import contains
-ROOT = Path(__file__).resolve().parents[1]
-sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+ROOT=Path(__file__).resolve().parents[1]
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 PINS = {'upstream-con-leche/ConLeche/Frontend/RoundsWork.lean': 'b00c145b937629de43bedacffea8bf6766553e182aef19c098ce9393cadb7ff7',
  'upstream-con-leche/ConLeche/Verify/Frontend/Rounds.lean': '031e86f1f8f61fa8792ced93abba07286725834b948530907cd2bf96f9ba5be1',
  'upstream-con-leche/ConLeche/Verify/Frontend/RoundsWork.lean': 'e2ac87bae33f74aeb0c57c0bdf7f38c37ec12f7da78bf940e54db65abefd5b88'}
-MODULES = ['ExportRoundsWindowRuns',
- 'ExportRoundsWindowRanks',
- 'ExportRoundsPageLookup',
- 'ExportRoundsPageArithmetic',
- 'ExportRoundsPageSplice',
- 'ExportRoundsPublishedPages',
- 'ExportRoundsSegmentMonotone',
- 'ExportRoundsSegmentInvariant',
- 'ExportRoundsPublishedInvariant',
- 'ExportRoundsWindowClaim',
- 'ExportRoundsRankBounds',
- 'ExportRoundsPublishedOutside',
- 'ExportRoundsPublishedSlots',
- 'ExportRoundsPublishedLookup',
- 'ExportRoundsPublishedInputs']
-SOURCE_CONTROLS = {'upstream-con-leche/ConLeche/Frontend/RoundsWork.lean': {'winRunsGo': 'def winRunsGo (ks : @& Array Keys) '
-                                                                       '(st : @& Array Nat) (c : Nat) (acc : '
-                                                                       'Array Run) :\n'
-                                                                       '    Array Run :=\n'
-                                                                       '  if h : c < ks.size then winRunsGo '
-                                                                       'ks st (c + 1) (keysRuns ks[c] '
-                                                                       '(st.getD c 0) acc) else acc\n'
-                                                                       'termination_by ks.size - c',
-                                                          'Pages.after': 'def Pages.after (P : Pages α) (s : '
-                                                                         'Seg α) (news : Array (Array α)) : '
-                                                                         'Pages α :=\n'
-                                                                         '  let st := rstarts s.keys P.n\n'
-                                                                         '  ⟨P.pages.extract 0 (P.n / 4096) '
-                                                                         '++ news, winRunsGo s.keys st 0 '
-                                                                         'P.runs,\n'
-                                                                         '   st.getD s.keys.size 0⟩'},
- 'upstream-con-leche/ConLeche/Verify/Frontend/Rounds.lean': {'winClaim': 'def winClaim (ks : Array Keys) (st '
-                                                                         ': Array Nat) (j c : Nat) : Option '
-                                                                         'Nat :=\n'
-                                                                         '  if h : c < ks.size then '
-                                                                         '((ks[c].idx j).map (st.getD c 0 + '
-                                                                         '·)).or (winClaim ks st j (c + 1))\n'
-                                                                         '  else none\n'
-                                                                         'termination_by ks.size - c',
-                                                             'Pages.Inv': 'structure Pages.Inv (P : Pages α) '
-                                                                          '(b : Nat) : Prop where\n'
-                                                                          '  runs : RunsOK P.runs.toList b '
-                                                                          'P.n\n'
-                                                                          '  full : ∀ r, r < P.n → (P.atRank '
-                                                                          'r).isSome\n'
-                                                                          '  cover : P.n / 4096 ≤ '
-                                                                          'P.pages.size',
-                                                             'SegOK': 'structure SegOK (s : Seg α) (lo hi : '
+MODULES = ['ExportRoundsIncreasing',
+ 'ExportRoundsWindowOrder',
+ 'ExportRoundsWindowLimits',
+ 'ExportRoundsWindowFull',
+ 'ExportRoundsWindowGeometry',
+ 'ExportRoundsWindowSegment',
+ 'ExportRoundsWindowPublication',
+ 'ExportRoundsWindowPositions',
+ 'ExportRoundsLookupWitness',
+ 'ExportRoundsWindowBinding',
+ 'ExportRoundsWindowGoodTables',
+ 'ExportRoundsDeclarations',
+ 'ExportRoundsDeclarationView',
+ 'ExportRoundsDeclarationSpec',
+ 'ExportRoundsWindowDeclarations',
+ 'ExportRoundsWindowSerial']
+SOURCE_CONTROLS = {'upstream-con-leche/ConLeche/Frontend/RoundsWork.lean': {'vN': '@[inline] def vN (P : @& Prior) (W : @& '
+                                                                'Win) (b j : Nat) : Except String Name :=\n'
+                                                                '  match (if j < b then (if j < W.c0.n then '
+                                                                'P.n.get j else W.n.get j) else none) with\n'
+                                                                '  | some n => pure n\n'
+                                                                '  | none => throw s!"undefined name index '
+                                                                '{j}"',
+                                                          'vL': '@[inline] def vL (P : @& Prior) (W : @& '
+                                                                'Win) (b j : Nat) : Except String Level :=\n'
+                                                                '  match (if j < b then (if j < W.c0.l then '
+                                                                'P.l.get j else W.l.get j) else none) with\n'
+                                                                '  | some l => pure l\n'
+                                                                '  | none => throw s!"undefined level index '
+                                                                '{j}"',
+                                                          'vE': '@[inline] def vE (P : @& Prior) (W : @& '
+                                                                'Win) (b j : Nat) : Except String Expr :=\n'
+                                                                '  match (if j < b then (if j < W.c0.e then '
+                                                                'P.e.get j else W.e.get j) else none) with\n'
+                                                                '  | some e => pure e\n'
+                                                                '  | none => throw s!"undefined expr index '
+                                                                '{j}"',
+                                                          'chunkDeclsGo': 'def chunkDeclsGo (P : @& Prior) '
+                                                                          '(W : @& Win) (d : @& Array '
+                                                                          'LineRec) (i : Nat) (ct : Ctr)\n'
+                                                                          '    (acc : Array Declaration) : '
+                                                                          'Option (Array Declaration) :=\n'
+                                                                          '  if h : i < d.size then\n'
+                                                                          '    match d[i] with\n'
+                                                                          '    | .decl r =>\n'
+                                                                          '      match declOfF (vN P W ct.n) '
+                                                                          '(vL P W ct.l) (vE P W ct.e) r '
+                                                                          'with\n'
+                                                                          '      | .ok (.inl x) => '
+                                                                          'chunkDeclsGo P W d (i + 1) ct '
+                                                                          '(acc.push x)\n'
+                                                                          '      | _ => none\n'
+                                                                          '    | r => chunkDeclsGo P W d (i '
+                                                                          '+ 1) (ct.step r) acc\n'
+                                                                          '  else some acc\n'
+                                                                          'termination_by d.size - i',
+                                                          'chunkDecls': 'def chunkDecls (P : @& Prior) (W : '
+                                                                        '@& Win) (c : Nat) (d : @& Array '
+                                                                        'LineRec) :\n'
+                                                                        '    Option (Array Declaration) :=\n'
+                                                                        '  chunkDeclsGo P W d 0 (W.start c) '
+                                                                        '#[]'},
+ 'upstream-con-leche/ConLeche/Verify/Frontend/Rounds.lean': {'SegOK': 'structure SegOK (s : Seg α) (lo hi : '
                                                                       'Nat) : Prop where\n'
                                                                       '  tabs : s.tabs.size = s.keys.size\n'
                                                                       '  mono : s.mono\n'
@@ -78,96 +87,89 @@ SOURCE_CONTROLS = {'upstream-con-leche/ConLeche/Frontend/RoundsWork.lean': {'win
                                                                       '  full : ∀ c (h : c < s.keys.size) k, '
                                                                       'k < s.keys[c].cnt → (s.getAt c '
                                                                       'k).isSome'},
- 'upstream-con-leche/ConLeche/Verify/Frontend/RoundsWork.lean': {'Seg.mono': 'def Seg.mono (s : Seg α) : '
-                                                                             'Prop :=\n'
-                                                                             '  ∀ c, c < s.tabs.size → '
-                                                                             's.starts.getD c 0 ≤ '
-                                                                             's.starts.getD (c + 1) 0',
-                                                                 'pageView': 'def pageView (P : Pages α) (s '
-                                                                             ': Seg α) (lo hi j : Nat) : '
-                                                                             'Option α :=\n'
-                                                                             '  if j < lo then P.get j else '
-                                                                             'if j < hi then s.get j else '
-                                                                             'none'}}
-ROCQ_CONTROLS = {'ExportRoundsWindowRuns': ['Fixpoint fuel steps ks st c acc:=match steps with\n'
-                            ' |0=>acc|S steps=>if c<?length ks then\n'
-                            '   fuel steps ks st(S c)(ExportRoundsKeyRuns.keysRuns(nth c ks '
-                            'ExportRoundsKeys.default)(nth c st 0)acc)else acc end.',
-                            'Definition go ks st c acc:=fuel(length ks-c)ks st c acc.',
-                            'Fixpoint claimFuel steps ks st j c:=match steps with\n'
-                            ' |0=>None|S steps=>if c<?length ks then\n'
-                            '   ExportRoundsPushRun.orElse _ (ExportRoundsKeyRanks.from(nth c ks '
-                            'ExportRoundsKeys.default)(nth c st 0)j 0)\n'
-                            '    (claimFuel steps ks st j(S c))else None end.',
-                            'Definition claim ks st j c:=claimFuel(length ks-c)ks st j c.'],
- 'ExportRoundsWindowRanks': ['Definition Geometry ks(bound:nat->nat):=forall c,c<length ks->exists values,\n'
-                             ' ExportRoundsKeysRep.Rep(nth c ks '
-                             'ExportRoundsKeys.default)values/\\ExportRoundsKeysFind.Strict values/\\\n'
-                             ' forall i,i<ExportRoundsKeys.count(nth c ks ExportRoundsKeys.default)->\n'
-                             ' bound c<=ExportRoundsKeys.keyOf(nth c ks ExportRoundsKeys.default)i<bound(S '
-                             'c).',
-                             'Definition RankSteps ks st:=forall c,c<length ks->nth(S c)st 0=nth c st '
-                             '0+ExportRoundsKeys.count(nth c ks ExportRoundsKeys.default).'],
- 'ExportRoundsPageSplice': ['Definition lookup A(rows:list(list A))r:=match nth_error rows(r/4096)with\n'
-                            ' |Some page=>nth_error page(r mod 4096)|None=>None end.',
-                            'Definition splice A(prior:ExportRoundsPages.Pages A)lo '
-                            'news:=firstn(lo/4096)(ExportRoundsPages.pages prior)++news.'],
- 'ExportRoundsPublishedPages': ['Definition Inv A(prior:ExportRoundsPages.Pages A)bound:=\n'
-                                ' ExportRoundsRunInvariant.RunsOK(ExportRoundsPages.runs '
-                                'prior)bound(ExportRoundsPages.count prior)/\\\n'
-                                ' (forall j,j<ExportRoundsPages.count prior->exists '
-                                'value,ExportRoundsPages.atRank A prior j=Some value)/\\\n'
-                                ' ExportRoundsPages.count prior/4096<=length(ExportRoundsPages.pages prior).',
-                                'Definition after A(prior:ExportRoundsPages.Pages '
-                                'A)(s:ExportRoundsSegment.Seg A)news:=\n'
-                                ' let st:=ExportRoundsRankStarts.starts(ExportRoundsSegment.keys '
-                                's)(ExportRoundsPages.count prior)in\n'
-                                ' ExportRoundsPages.mkPages A\n'
-                                ' (firstn(ExportRoundsPages.count prior/4096)(ExportRoundsPages.pages '
-                                'prior)++news)\n'
-                                ' (ExportRoundsWindowRuns.go(ExportRoundsSegment.keys s)st '
-                                '0(ExportRoundsPages.runs prior))\n'
-                                ' (nth(length(ExportRoundsSegment.keys s))st 0).',
-                                'Definition newPages A default prior s:=\n'
-                                ' let lo:=ExportRoundsPages.count prior in let hi:=ExportRoundsByRank.rEnd A '
-                                's lo in\n'
-                                ' ExportRoundsPageSlices.pagesSlice A default '
-                                'prior(ExportRoundsByRank.byRank A s lo)lo hi(lo/4096)((hi+4095)/4096).'],
- 'ExportRoundsSegmentMonotone': ['Definition Mono A(s:Seg A):=forall c,c<length(tabs s)->nth c(starts '
-                                 's)0<=nth(S c)(starts s)0.'],
- 'ExportRoundsSegmentInvariant': ['Record SegOK A(s:ExportRoundsSegment.Seg A)lo hi:Prop:=mkSegOK{\n'
-                                  ' tables:length(ExportRoundsSegment.tabs '
-                                  's)=length(ExportRoundsSegment.keys s);\n'
-                                  ' monotone:ExportRoundsSegmentMonotone.Mono A s;\n'
-                                  ' low:nth 0(ExportRoundsSegment.starts s)0=lo;\n'
-                                  ' high:nth(length(ExportRoundsSegment.keys s))(ExportRoundsSegment.starts '
-                                  's)0=hi;\n'
-                                  ' keys:ExportRoundsWindowRanks.Geometry(ExportRoundsSegment.keys s)(fun '
-                                  'c=>nth c(ExportRoundsSegment.starts s)0);\n'
-                                  ' full:forall c,c<length(ExportRoundsSegment.keys s)->forall '
-                                  'k,k<ExportRoundsKeys.count(nth c(ExportRoundsSegment.keys '
-                                  's)ExportRoundsKeys.default)->\n'
-                                  '  exists value,ExportRoundsSegment.getAt A s c k=Some value}.'],
- 'ExportRoundsPublishedLookup': ['Definition pageView A prior s lo hi j:=if j<?lo then ExportRoundsPages.get '
-                                 'A prior j else if j<?hi then ExportRoundsSegment.get A s j else None.']}
+ 'upstream-con-leche/ConLeche/Verify/Frontend/RoundsWork.lean': {'ViewBelow': '@[expose] def ViewBelow (Γ : '
+                                                                              'WCtx) (P : Prior) (W : Win) '
+                                                                              '(off n : Nat) (T : Tabs) : '
+                                                                              'Prop :=\n'
+                                                                              '  ∀ q, q ≤ n → ∀ {α : Type} '
+                                                                              '(S : Sel α) j, j < (Γ.ctr '
+                                                                              '(off + q)).at S.tb →\n'
+                                                                              '    S.tab T j = if j < '
+                                                                              'W.c0.at S.tb then (S.pages '
+                                                                              'P).get j else (S.seg W).get '
+                                                                              'j'}}
+ROCQ_CONTROLS = {'ExportRoundsWindowPublication': ['Definition PriorInv P c:=ExportRoundsPublishedPages.Inv '
+                                   'Name(ExportRoundsPages.names P)(ExportRoundsCounters.names c)/\\\n'
+                                   ' ExportRoundsPublishedPages.Inv Level(ExportRoundsPages.levels '
+                                   'P)(ExportRoundsCounters.levels c)/\\\n'
+                                   ' ExportRoundsPublishedPages.Inv Expr(ExportRoundsPages.expressions '
+                                   'P)(ExportRoundsCounters.expressions c).\n',
+                                   'Definition default_for A(Sel:Sel A):ExportRoundsZero.Defaults->A:=match '
+                                   'Sel in Sel B return ExportRoundsZero.Defaults->B with\n'
+                                   ' '
+                                   '|Names=>ExportRoundsZero.defaultName|Levels=>ExportRoundsZero.defaultLevel|Expressions=>ExportRoundsZero.defaultExpr '
+                                   'end.\n',
+                                   'Definition published A default P seg '
+                                   'owners:=ExportRoundsPublishedPages.after A P seg\n'
+                                   ' (ExportRoundsPagePartition.join _ (ExportRoundsPageSlices.finSlice A '
+                                   'default P seg owners)owners).\n',
+                                   'Definition prior_after defaults P W owners:=ExportRoundsPages.mkPrior\n'
+                                   ' (published Name(ExportRoundsZero.defaultName '
+                                   'defaults)(ExportRoundsPages.names P)(ExportRoundsWindow.names W)owners)\n'
+                                   ' (published Level(ExportRoundsZero.defaultLevel '
+                                   'defaults)(ExportRoundsPages.levels P)(ExportRoundsWindow.levels '
+                                   'W)owners)\n'
+                                   ' (published Expr(ExportRoundsZero.defaultExpr '
+                                   'defaults)(ExportRoundsPages.expressions '
+                                   'P)(ExportRoundsWindow.expressions W)owners).\n'],
+ 'ExportRoundsLookupWitness': ['Definition Witness A(s:Seg A)j v:=exists c K k,nth_error(keys s)c=Some '
+                               'K/\\ExportRoundsKeys.idx K j=Some k/\\getAt A s c k=Some v.\n'],
+ 'ExportRoundsWindowGoodTables': ["Definition View P W P':=forall A(Sel:Sel A)j,ExportRoundsPages.get "
+                                  "A(pages A Sel P')j=\n"
+                                  ' ExportRoundsPublishedLookup.pageView A(pages A Sel '
+                                  'P)(ExportRoundsLaterContext.segment A Sel W)\n'
+                                  ' (atTable(ExportRoundsWindow.c0 W)(table A '
+                                  'Sel))(atTable(ExportRoundsWindow.cEnd W)(table A Sel))j.\n'],
+ 'ExportRoundsDeclarations': ['Definition view A prior seg lo j:=if j<?lo then ExportRoundsPages.get A prior '
+                              'j else ExportRoundsSegment.get A seg j.\n',
+                              'Definition vN P W b:=lookup Name ExportC.Names(view '
+                              'Name(ExportRoundsPages.names P)(ExportRoundsWindow.names '
+                              'W)(names(ExportRoundsWindow.c0 W)))b.\n',
+                              'Definition vL P W b:=lookup Level ExportC.Levels(view '
+                              'Level(ExportRoundsPages.levels P)(ExportRoundsWindow.levels '
+                              'W)(levels(ExportRoundsWindow.c0 W)))b.\n',
+                              'Definition vE P W b:=lookup Expr ExportC.Expressions(view '
+                              'Expr(ExportRoundsPages.expressions P)(ExportRoundsWindow.expressions '
+                              'W)(expressions(ExportRoundsWindow.c0 W)))b.\n',
+                              'Definition lk P W ct:=ExportC.mkLk(vN P W(names ct))(vL P W(levels ct))(vE P '
+                              'W(expressions ct)).\n',
+                              'Fixpoint runList P W records ct acc:=match records with\n'
+                              ' |[]=>Some acc\n'
+                              ' |LRDecl d::rs=>match ExportC.declOf(lk P W ct)d with inr value=>runList P W '
+                              'rs ct(acc++[value])|inl _=>None end\n'
+                              ' |r::rs=>runList P W rs(step ct r)acc end.\n',
+                              'Definition go P W records i ct acc:=runList P W(skipn i records)ct acc.\n',
+                              'Definition chunkDecls P W c records:=go P W records '
+                              '0(ExportRoundsWindow.start W c)[].\n'],
+ 'ExportRoundsDeclarationSpec': ['Fixpoint Declared T ct records:Prop:=match records with\n'
+                                 ' |[]=>True|LRDecl d::rs=>(exists value,ExportC.declOf(cutLk T ct)d=inr '
+                                 'value)/\\Declared T ct rs\n'
+                                 ' |r::rs=>Declared T(step ct r)rs end.\n']}
+SCOPE = ('Actual accepted completed windows derive serially increasing original records, exact endpoint counters, '
+ 'segment geometry/fullness, and valid prior tables from actual joined owner page slices. Every original '
+ 'binding is readable and every returned stored value is Good; these derive the complete source GoodTabs '
+ 'contract. The exact chunkDeclsGo/chunkDecls pass uses source prior/window cut lookups; its successful '
+ 'execution establishes every serial declaration builder and the exact declaration order. Actual completed '
+ 'rounds, successful chunk declaration passes and prior-held state therefore compose to the serial record '
+ 'fold, final held state, final counters and valid published prior. Owner completion/scheduling/protocol, '
+ 'byte-level chunkStep composition and native execution remain to be connected.')
 def main():
-    for p, h in PINS.items():
-        assert sha(ROOT.parent / p) == h, p
-    for file, bodies in SOURCE_CONTROLS.items():
-        source = (ROOT.parent / file).read_text()
-        for body in bodies.values():
-            contains(source, body)
-    for module, bodies in ROCQ_CONTROLS.items():
-        text = (ROOT / "rocq" / (module + ".v")).read_text()
-        for body in bodies:
-            contains(text, body)
-    print(json.dumps({"status": "passed", "source_files": PINS,
-        "complete_source_controls": SOURCE_CONTROLS,
-        "rocq_sources": {f"rocq/{m}.v": sha(ROOT / "rocq" / f"{m}.v") for m in MODULES},
-        "endpoints": ["ExportRoundsWindowRuns.source", "ExportRoundsWindowRanks.spec", "ExportRoundsPageSplice.get",
-            "ExportRoundsSegmentMonotone.get_holds", "ExportRoundsPublishedPages.at_rank", "ExportRoundsPublishedInvariant.invariant",
-            "ExportRoundsPublishedLookup.spec", "ExportRoundsPublishedInputs.source_spec", "ExportRoundsPublishedInputs.owner_spec"],
-        "scope": "Complete actual Pages.after publication preserves source RunsOK, populated ranks and page coverage, and its index lookup equals the prior/window/counter view. Exact source SegOK is used, including getD monotonicity without an extra physical starts-array length premise. Window run construction and page splicing are checked for empty/gappy runs and partial pages. The exact source page-count/entry premises imply the concrete page builder; positive-owner finSlice joins discharge them directly. This is reviewed pure-array/list source transcription with kernel-checked Rocq equations and semantic refinement. Building SegOK from actual round execution, global owner protocol, native IO/scheduler/compiler/extern execution and whole x64 acceptance remain separate."}, indent=2))
-
-if __name__ == "__main__":
-    main()
+    for p,h in PINS.items():
+        assert sha(ROOT.parent/p)==h,p
+        for body in SOURCE_CONTROLS[p].values():contains((ROOT.parent/p).read_text(),body)
+    for m,bodies in ROCQ_CONTROLS.items():
+        for body in bodies:contains((ROOT/'rocq'/f'{m}.v').read_text(),body)
+    print(json.dumps({'status':'passed','source_files':PINS,'complete_source_controls':SOURCE_CONTROLS,
+      'rocq_sources':{f'rocq/{m}.v':sha(ROOT/'rocq'/f'{m}.v')for m in MODULES},
+      'endpoints':['ExportRoundsWindowOrder.increasing','ExportRoundsWindowSegment.complete','ExportRoundsWindowGoodTables.published','ExportRoundsWindowDeclarations.all','ExportRoundsWindowSerial.serial'],'scope':SCOPE},indent=2))
+if __name__=='__main__':main()

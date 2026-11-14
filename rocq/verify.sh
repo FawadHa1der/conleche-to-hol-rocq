@@ -2619,6 +2619,22 @@ coqc -R . ConLeche ExportRoundsWindowStore.v
 coqc -R . ConLeche ExportRoundsWindowContext.v
 coqc -R . ConLeche ExportRoundsWindowRound.v
 coqc -R . ConLeche ExportRoundsWindowUpdate.v
+coqc -R . ConLeche ExportRoundsIncreasing.v
+coqc -R . ConLeche ExportRoundsWindowOrder.v
+coqc -R . ConLeche ExportRoundsWindowLimits.v
+coqc -R . ConLeche ExportRoundsWindowFull.v
+coqc -R . ConLeche ExportRoundsWindowGeometry.v
+coqc -R . ConLeche ExportRoundsWindowSegment.v
+coqc -R . ConLeche ExportRoundsWindowPublication.v
+coqc -R . ConLeche ExportRoundsWindowPositions.v
+coqc -R . ConLeche ExportRoundsLookupWitness.v
+coqc -R . ConLeche ExportRoundsWindowBinding.v
+coqc -R . ConLeche ExportRoundsWindowGoodTables.v
+coqc -R . ConLeche ExportRoundsDeclarations.v
+coqc -R . ConLeche ExportRoundsDeclarationView.v
+coqc -R . ConLeche ExportRoundsDeclarationSpec.v
+coqc -R . ConLeche ExportRoundsWindowDeclarations.v
+coqc -R . ConLeche ExportRoundsWindowSerial.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5184,6 +5200,22 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.ExportRoundsWindowStore \
   ConLeche.ExportRoundsWindowContext \
   ConLeche.ExportRoundsWindowRound \
-  ConLeche.ExportRoundsWindowUpdate
+  ConLeche.ExportRoundsWindowUpdate \
+  ConLeche.ExportRoundsIncreasing \
+  ConLeche.ExportRoundsWindowOrder \
+  ConLeche.ExportRoundsWindowLimits \
+  ConLeche.ExportRoundsWindowFull \
+  ConLeche.ExportRoundsWindowGeometry \
+  ConLeche.ExportRoundsWindowSegment \
+  ConLeche.ExportRoundsWindowPublication \
+  ConLeche.ExportRoundsWindowPositions \
+  ConLeche.ExportRoundsLookupWitness \
+  ConLeche.ExportRoundsWindowBinding \
+  ConLeche.ExportRoundsWindowGoodTables \
+  ConLeche.ExportRoundsDeclarations \
+  ConLeche.ExportRoundsDeclarationView \
+  ConLeche.ExportRoundsDeclarationSpec \
+  ConLeche.ExportRoundsWindowDeclarations \
+  ConLeche.ExportRoundsWindowSerial
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

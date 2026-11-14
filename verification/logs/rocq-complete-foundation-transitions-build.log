@@ -51107,3 +51107,196 @@ File "./ExportRoundsLookupWitness.v", line 16, characters 12-19:
 Error: Unknown existential variable.
 
 EXIT 1 seconds 0.25 peakKiB 459716
+BUILD ExportRoundsLookupWitness
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 301080
+BUILD ExportRoundsWindowBinding
+File "./ExportRoundsWindowBinding.v", line 22, characters 22-45:
+Error: The reference ExportRoundsZero.round0 was not found in the current
+environment. Did you mean ExportRoundsKeys.count or ExportRoundsKeys.source?
+
+EXIT 1 seconds 0.25 peakKiB 397052
+BUILD ExportRoundsWindowBinding
+File "./ExportRoundsWindowBinding.v", line 27, characters 52-58:
+Error:
+In environment
+defaults : ExportRoundsZero.Defaults
+width : nat
+P : ExportRoundsPages.ExportRoundsPages.Prior
+bs : list (list nat)
+W : ExportRoundsWindow.Win
+A : Type
+Sel : ExportRoundsSelector.Sel A
+p : nat
+r : ScanTypes.ScanTypes.LineRec
+j : nat
+Inv : WinInv defaults width P bs W
+Full :
+  forall c : nat, c < length bs -> ExportRoundsAssembly.fullAt W c = true
+Found : nth_error (ExportRoundsChunkOffsets.chunkRecs width bs) p = Some r
+Id : idAt (table A Sel) r = Some j
+c : nat
+b : list nat
+q : nat
+Chunk : nth_error bs c = Some b
+Record : nth_error (ExportRoundsChunkOffsets.recsOf width b) q = Some r
+Position : p = ExportRoundsChunkOffsets.chunkOff width bs c + q
+t :=
+  builder A Sel
+    (ExportRoundsZero.round0 defaults P (ExportRoundsWindow.c0 W) c
+       (ExportRoundsChunkOffsets.recsOf width b))
+  : ExportRoundsBuilder.TB A
+Build :
+  ExportRoundsBuilder.Inv A t
+    (ExportRoundsRecordKeys.idsT (wt (table A Sel))
+       (ExportRoundsChunkOffsets.recsOf width b))
+Head :
+  ExportRoundsBuilderShape.ExportRoundsBuilderShape.Head A t
+    (ExportRoundsRecordKeys.idsT (wt (table A Sel))
+       (ExportRoundsChunkOffsets.recsOf width b))
+Unique : ExportRoundsBuilderShape.ExportRoundsBuilderShape.Unique A t
+k :=
+  length
+    (ExportRoundsRecordKeys.idsT (wt (table A Sel))
+       (firstn q (ExportRoundsChunkOffsets.recsOf width b)))
+  : nat
+Slot : k < length (ExportRoundsBuilder.data t)
+Value : ExportRoundsKeys.keyOf (ExportRoundsBuilder.keys A t) k = j
+Tab :
+  exists T : ExportRoundsChunkTable.ExportRoundsChunkTable.CTab A,
+    nth_error
+      (ExportRoundsSegment.tabs (ExportRoundsLaterContext.segment A Sel W)) c =
+    Some T /\
+    ExportRoundsChunkTable.ExportRoundsChunkTable.initial T =
+    ExportRoundsBuilder.data t /\
+    ExportRoundsChunkTable.ExportRoundsChunkTable.late T =
+    ExportRoundsBuilder.late t /\
+    ExportRoundsChunkTable.ExportRoundsChunkTable.slots T =
+    ExportRoundsBuilder.slots t /\
+    ExportRoundsLate.ExportRoundsLate.LateOK A
+      (ExportRoundsChunkOffsets.winCtx width P (ExportRoundsWindow.c0 W) bs)
+      (inject A Sel) t
+      (ExportRoundsChunkTable.ExportRoundsChunkTable.values T)
+      (ExportRoundsChunkTable.ExportRoundsChunkTable.done T)
+Key :
+  nth_error
+    (ExportRoundsSegment.keys (ExportRoundsLaterContext.segment A Sel W)) c =
+  Some (ExportRoundsBuilder.keys A t)
+s := ExportRoundsLaterContext.segment A Sel W : ExportRoundsSegment.Seg A
+Rep :
+  ExportRoundsKeysRep.Rep (ExportRoundsBuilder.keys A t)
+    (ExportRoundsRecordKeys.idsT (wt (table A Sel))
+       (ExportRoundsChunkOffsets.recsOf width b))
+The term "Unique" has type
+ "ExportRoundsBuilderShape.ExportRoundsBuilderShape.Unique A t"
+while it is expected to have type
+ "ExportRoundsKeysFind.ExportRoundsKeysFind.Strict
+    (ExportRoundsRecordKeys.idsT (wt (table A Sel))
+       (ExportRoundsChunkOffsets.recsOf width b))"
+(cannot unify "k0 < k'" and "k0 < length (ExportRoundsBuilder.data t)").
+
+EXIT 1 seconds 0.26 peakKiB 392124
+BUILD ExportRoundsWindowBinding
+File "./ExportRoundsWindowBinding.v", line 37, characters 32-49:
+Error: Found no subterm matching
+"nth_error
+   (ExportRoundsSegment.keys (ExportRoundsLaterContext.segment A Sel W)) c"
+in the current goal.
+
+EXIT 1 seconds 0.25 peakKiB 401240
+BUILD ExportRoundsWindowBinding
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 464892
+BUILD ExportRoundsWindowGoodTables
+Closed under the global context
+EXIT 0 seconds 1.26 peakKiB 478780
+BUILD ExportRoundsDeclarations
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 440248
+BUILD ExportRoundsDeclarationView
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 466304
+BUILD ExportRoundsDeclarationSpec
+File "./ExportRoundsDeclarationSpec.v", line 13, characters 8-10:
+Error: Syntax error: [ident_decl] expected after [thm_token] (in [gallina]).
+
+EXIT 1 seconds 0.26 peakKiB 378264
+BUILD ExportRoundsDeclarationSpec
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 464004
+BUILD ExportRoundsWindowDeclarations
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 467680
+BUILD ExportRoundsWindowSerial
+File "./ExportRoundsWindowSerial.v", line 18, characters 67-141:
+Error:
+In environment:
+st : StateD
+P : ExportRoundsPages.Prior
+W : ExportRoundsWindow.Win
+P' : ExportRoundsPages.Prior
+View : ExportRoundsWindowGoodTables.View P W P'
+N :
+  forall j : nat,
+  table_get (st_names st) j =
+  (if j <? ExportRoundsCounters.names (ExportRoundsWindow.c0 W)
+   then ExportRoundsCounters.tabNames (ExportRoundsPages.tabs P) j
+   else None)
+L :
+  forall j : nat,
+  table_get (st_levels st) j =
+  (if j <? ExportRoundsCounters.levels (ExportRoundsWindow.c0 W)
+   then ExportRoundsCounters.tabLevels (ExportRoundsPages.tabs P) j
+   else None)
+E :
+  forall j : nat,
+  table_get (st_exprs st) j =
+  (if j <? ExportRoundsCounters.expressions (ExportRoundsWindow.c0 W)
+   then ExportRoundsCounters.tabExpressions (ExportRoundsPages.tabs P) j
+   else None)
+j : nat
+Before : (j <? ExportRoundsCounters.names (ExportRoundsWindow.c0 W)) = true
+Could not find an instance for the following existential variables:
+?y : ?A
+
+?y0 : ?A
+
+?y1 : ?A
+
+EXIT 1 seconds 0.25 peakKiB 395100
+BUILD ExportRoundsWindowSerial
+Closed under the global context
+EXIT 0 seconds 1.26 peakKiB 480004
+BUILD ExportRoundsByteWindow
+File "./ExportRoundsByteWindow.v", line 25, characters 67-100:
+Error: Found no subterm matching
+"ExportStreamScan.applyList st (ExportRoundsChunkOffsets.recsOf width b)
+   number"
+in Same.
+
+EXIT 1 seconds 0.25 peakKiB 378424
+BUILD ExportRoundsByteWindow
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 461056
+BUILD ExportRoundsJoinParts
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 440160
+BUILD ExportRoundsFinishing
+File "./ExportRoundsFinishing.v", line 16, characters 35-61:
+Error: The reference ExportStreamScan.scanChunk was not found in the current
+environment.
+
+EXIT 1 seconds 0.25 peakKiB 394884
+BUILD ExportRoundsFinishing
+File "./ExportRoundsFinishing.v", line 53, characters 44-57:
+Error: Found no subterm matching
+"ExportRoundsJoinParts.join FinPart (list Name) (part Name Names) ps"
+in the current goal.
+
+EXIT 1 seconds 0.5 peakKiB 448280
+BUILD ExportRoundsFinishing
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 462896
+BUILD ExportRoundsDeclarationPieces
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 444952
