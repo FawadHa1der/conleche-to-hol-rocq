@@ -2502,6 +2502,20 @@ coqc -R . ConLeche ExportFastPrefixObservation.v
 coqc -R . ConLeche ExportFastOutcome.v
 coqc -R . ConLeche ExportByteObservations.v
 coqc -R . ConLeche ExportFastOutcomeTests.v
+coqc -R . ConLeche ExportStreamScan.v
+coqc -R . ConLeche ExportStreamFusion.v
+coqc -R . ConLeche ExportStreamStep.v
+coqc -R . ConLeche ExportStreamReached.v
+coqc -R . ConLeche ExportSerialTrace.v
+coqc -R . ConLeche ExportStreamIndexed.v
+coqc -R . ConLeche SourceSerialFrontend.v
+coqc -R . ConLeche ExportSerialChunks.v
+coqc -R . ConLeche ExportLastNewline.v
+coqc -R . ConLeche ExportReadWindow.v
+coqc -R . ConLeche ExportSerialDiagnostic.v
+coqc -R . ConLeche SourceCompleteSerial.v
+coqc -R . ConLeche ExportReadWindowLines.v
+coqc -R . ConLeche ExportReadWindowTests.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -4950,6 +4964,20 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.ExportFastPrefixObservation \
   ConLeche.ExportFastOutcome \
   ConLeche.ExportByteObservations \
-  ConLeche.ExportFastOutcomeTests
+  ConLeche.ExportFastOutcomeTests \
+  ConLeche.ExportStreamScan \
+  ConLeche.ExportStreamFusion \
+  ConLeche.ExportStreamStep \
+  ConLeche.ExportStreamReached \
+  ConLeche.ExportSerialTrace \
+  ConLeche.ExportStreamIndexed \
+  ConLeche.SourceSerialFrontend \
+  ConLeche.ExportSerialChunks \
+  ConLeche.ExportLastNewline \
+  ConLeche.ExportReadWindow \
+  ConLeche.ExportSerialDiagnostic \
+  ConLeche.SourceCompleteSerial \
+  ConLeche.ExportReadWindowLines \
+  ConLeche.ExportReadWindowTests
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

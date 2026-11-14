@@ -49564,3 +49564,135 @@ EXIT 0 seconds 0.51 peakKiB 456988
 BUILD SourceSerialFrontend
 Closed under the global context
 EXIT 0 seconds 7.82 peakKiB 1085900
+BUILD ExportSerialChunks
+File "./ExportSerialChunks.v", line 13, characters 0-92:
+Error:
+The following term contains unresolved implicit arguments:
+  (fun (buffers : list (list ?T)) (pending : list ?T) =>
+   match pending with
+   | [] => buffers
+   | _ :: _ => buffers ++ [pending]
+   end)
+More precisely: 
+- ?T: Cannot infer ?T in the partial instance "list (list ?T)" found for the
+  type of this pattern-matching problem.
+
+EXIT 1 seconds 0.25 peakKiB 364700
+BUILD ExportSerialChunks
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.26 peakKiB 441844
+BUILD ExportLastNewline
+File "./ExportLastNewline.v", line 24, characters 21-24:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds 0.26 peakKiB 338176
+BUILD ExportLastNewline
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 423128
+BUILD ExportReadWindow
+File "./ExportReadWindow.v", line 9, characters 0-87:
+Error:
+The following term contains unresolved implicit arguments:
+  (fun pending prefix : list ?T =>
+   match pending with
+   | [] => prefix
+   | _ :: _ => pending ++ prefix
+   end)
+More precisely: 
+- ?T: Cannot infer ?T in the partial instance "list ?T" found for the type of
+  this pattern-matching problem.
+
+EXIT 1 seconds 0.25 peakKiB 361692
+BUILD ExportReadWindow
+File "./ExportReadWindow.v", line 40, characters 37-39:
+Error:
+In environment
+b : nat
+buffer : list nat
+reads, acc : list (list nat)
+tail : list nat
+window : Window
+rest : list (list nat)
+k : nat
+IH :
+  (concatBytes acc ++ tail ++ b :: buffer) ++ concatBytes reads =
+  (concatBytes (buffers window) ++ pending window) ++ concatBytes rest
+m : nat
+eof : bool
+Done : eof || (m <=? length acc) = false
+Cut : ExportLastNewline.below (b :: buffer) (length (b :: buffer)) = Some k
+Run :
+  run m (acc ++ [carried tail (firstn (S k) (b :: buffer))])
+    (skipn (S k) (b :: buffer)) false reads =
+  Some (window, rest)
+The term "IH" has type
+ "(concatBytes acc ++ tail ++ b :: buffer) ++ concatBytes reads =
+  (concatBytes (buffers window) ++ pending window) ++ concatBytes rest"
+while it is expected to have type
+ "(concatBytes acc ++ tail) ++ concatBytes ((b :: buffer) :: reads) =
+  (concatBytes (buffers window) ++ pending window) ++ concatBytes rest".
+
+EXIT 1 seconds 0.26 peakKiB 440632
+BUILD ExportReadWindow
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 453828
+BUILD ExportSerialDiagnostic
+Closed under the global context
+EXIT 0 seconds 6.6 peakKiB 612004
+BUILD SourceCompleteSerial
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 29.64 peakKiB 2732764
+BUILD ExportReadWindowLines
+File "./ExportReadWindowLines.v", line 12, characters 31-33:
+Error:
+In environment
+A : Type
+k : nat
+default : A
+IH :
+  forall xs : list A,
+  k < length xs -> firstn (S k) xs = firstn k xs ++ [nth k xs default]
+x : A
+xs : list A
+Bound : S k < S (length xs)
+Unable to unify "firstn (S k) ?xs = firstn k ?xs ++ [nth k ?xs default]" with
+ "x :: match xs with
+       | [] => []
+       | a :: l => a :: firstn k l
+       end =
+  (x :: firstn k xs) ++ [nth k xs default]".
+
+EXIT 1 seconds 0.25 peakKiB 388088
+BUILD ExportReadWindowLines
+File "./ExportReadWindowLines.v", line 39, characters 45-48:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds 0.25 peakKiB 443552
+BUILD ExportReadWindowLines
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 458216
+BUILD ExportReadWindowTests
+EXIT 0 seconds 0.25 peakKiB 441680
+BUILD ExportRoundsCounters
+File "./ExportRoundsCounters.v", line 24, characters 104-117:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds 0.25 peakKiB 425048
+BUILD ExportRoundsCounters
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 443392
+BUILD ExportRoundsState
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 457184
+BUILD ExportRoundsRuns
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 424992
+BUILD ExportRoundsFind
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 425560
