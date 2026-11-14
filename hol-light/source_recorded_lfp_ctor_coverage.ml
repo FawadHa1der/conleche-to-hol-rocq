@@ -1,0 +1,56 @@
+(* Actual ordered constructor installation supplies lookup coverage for
+   the constructed frozen domain companion. No recursor model or recursive
+   carrier theorem is used to manufacture these syntax/readings witnesses. *)
+open Con_leche;;
+open Source_recorded_lfp_ctor_domains;;
+open Source_ctor_installed_values;;
+let SOURCE_ACCEPTED_LFP_CONSTRUCTOR_DOMAINS = prove
+ (`!S cval ds pins base p isRec out cvs p1 ctx hs css sorts mode outs st iws.
+   SetTheory S /\ source_builtinState S cval(source_flattenEnv base) /\ source_verifiedChecks mode /\
+   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR base /\
+   source_checkBlockInds(source_core mode)(source_flattenEnv base)p isRec=INR(out,cvs,p1) /\
+   source_nameNodup(source_memberNames p) /\
+   source_nameNodup(MAP(\c. cv_name(FST c))(source_allCtors p)) /\
+   source_blockNestCtx p1 cvs(Env_find out)=INR(ctx,hs) /\ (isRec <=> source_blockRawRec p1) /\
+   source_checkBlockCtors(source_core mode)out out p1(source_zip(source_bs_members p1)cvs)=INR(css,sorts) /\
+   source_nestUniform ctx css=INR T /\
+   source_nestRoot(source_core mode)out ctx hs css source_emptyNestState=INR(outs,st) ==>
+   source_lfpConstructorDomains S(source_recordedLfpData S cval(source_flattenEnv base)ctx iws p1 outs)
+    (source_consBlockCtors(source_bs_nP p1)css out)`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  SUBGOAL_THEN `css=MAP source_ms_ctors(source_bs_members p1) /\ source_allCtors p1=source_allCtors p /\
+    source_ctxNumParams ctx=source_bs_nP p1 /\ source_ctxNames ctx=source_memberNames p1` STRIP_ASSUME_TAC THENL
+   [REPEAT CONJ_TAC THENL
+     [ASM_MESON_TAC[SOURCE_ACCEPTED_CTOR_ROWS_EXACT];
+      ASM_MESON_TAC[SOURCE_BLOCK_INDS_RUN;SOURCE_BLOCK_SORT_CTORS];
+      ASM_MESON_TAC[SOURCE_ACCEPTED_CONTEXT_LAYOUT;SOURCE_BLOCK_INDS_PARAMETER_COUNT];
+      ASM_MESON_TAC[Source_accepted_root_records.SOURCE_BLOCK_CONTEXT_GEOMETRY]];ALL_TAC] THEN
+  SUBGOAL_THEN `LENGTH(source_lfpParams(source_recordedLfpData S cval(source_flattenEnv base)ctx iws p1 outs))=
+    source_ctxNumParams ctx` ASSUME_TAC THENL
+   [ASM_MESON_TAC[SOURCE_RECORDED_LFP_PARAMETER_COUNT];ALL_TAC] THEN
+  REWRITE_TAC[SOURCE_LFP_CONSTRUCTOR_DOMAINS;SOURCE_RECORDED_LFP_HEADER;SOURCE_RECORDED_LFP_RAW] THEN
+  MAP_EVERY X_GEN_TAC[`m:num`;`j:num`;`fs:kexpr list`] THEN STRIP_TAC THEN
+  MP_TAC(SPECL[`S:st_ops`;`cval:kname->(kname->num)->V`;`ds:kdeclaration list`;`pins:nat_pin_set list`;`base:source_full_env`;
+    `p:source_block_shape`;`isRec:bool`;`out:kenv`;`cvs:constant_val list`;`p1:source_block_shape`;`ctx:source_nest_ctx`;`hs:kexpr list`;
+    `css:((constant_val#num)list)list`;`sorts:((klevel list)list)list`;`mode:source_mode`;`outs:((source_nest_kind list#kexpr)list)list`;
+    `st:source_nest_state`;`iws:(kname->num)->num->num`;`m:num`;`j:num`;`fs:kexpr list`]SOURCE_ACCEPTED_RECORDED_LFP_DOMAIN) THEN
+  ASM_REWRITE_TAC[] THEN
+  DISCH_THEN(X_CHOOSE_THEN `cv:constant_val`(X_CHOOSE_THEN `nf:num` STRIP_ASSUME_TAC)) THEN
+  MAP_EVERY EXISTS_TAC[`cv:constant_val`;`nf:num`] THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
+   [REWRITE_TAC[SOURCE_RECORDED_LFP_DATA;SOURCE_LFP_CTORNAMES;SOURCE_NTH_OPTION_MAP] THEN
+    ASM_REWRITE_TAC[SOURCE_OPTION_MAP;FST];ALL_TAC] THEN
+  SUBGOAL_THEN `MEM(cv,nf)(source_allCtors p1)` ASSUME_TAC THENL
+   [REWRITE_TAC[SOURCE_BLOCK_ALL_CTORS;SOURCE_FLAT_MEMBER] THEN
+    EXISTS_TAC `source_ms_ctors(source_blockMemberAt p1 m)` THEN CONJ_TAC THENL
+     [REWRITE_TAC[MEM_MAP] THEN EXISTS_TAC `source_blockMemberAt p1 m` THEN REWRITE_TAC[] THEN
+      SUBGOAL_THEN `m<LENGTH(source_bs_members p1)` ASSUME_TAC THENL
+       [ASM_MESON_TAC[SOURCE_BLOCK_MEMBER_NAMES;LENGTH_MAP];
+        ASM_SIMP_TAC[SOURCE_BLOCK_MEMBER_AT] THEN ASM_MESON_TAC[MEM_EL]];
+      ASM_MESON_TAC[SOURCE_NTH_OPTION_RUN;MEM_EL]];ALL_TAC] THEN
+  ASM_REWRITE_TAC[SOURCE_BLOCK_CTORS_FLAT;GSYM SOURCE_BLOCK_ALL_CTORS] THEN
+  MATCH_MP_TAC SOURCE_CTORS_LOOKUP_MEMBER THEN ASM_REWRITE_TAC[] THEN
+  ASM_MESON_TAC[]);;
+let source_recorded_lfp_ctor_coverage_theorems=[
+ "SOURCE_ACCEPTED_LFP_CONSTRUCTOR_DOMAINS",SOURCE_ACCEPTED_LFP_CONSTRUCTOR_DOMAINS];;
+let ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith("Nonclosed theorem "^name);
+ Printf.printf "[SOURCE RECORDED LFP CTOR COVERAGE VERIFIED] %s\n%!" name)source_recorded_lfp_ctor_coverage_theorems;;
