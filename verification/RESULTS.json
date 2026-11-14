@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-14T00:58:26.467768+00:00",
+  "recorded_utc": "2026-11-14T01:01:02.890830+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -3369,6 +3369,13 @@
       "log": "logs/checker-front-string-bounds-target-kernel.log",
       "manifest": "x64/checker-front-string-bounds-checkpoint.json",
       "scope": "Target-only audit with exact audited dependency reuse. Complete actual checker str_put_esc output count is at most ending minus start, with input bounds derived from actual guards. Successful escape cursors remain inside the physical input; checked iterations preserve count-at-most-consumed. The explicit 40-bit pool-index plus total-input-span bound supplies every reached UTF8 cursor condition, and actual tagged poolRead exposes the exact Scan.utf8Of output bytes. Maximal plain-prefix copying factors the source unescape computation. Whole emitted-string equality, discharge of initial pool/input capacity, global arena preservation, preceding initialization and whole checker acceptance remain separate obligations."
+    },
+    "hol_accepted_eta_name_presence": {
+      "command": "HOL_KEEP_BUILD=1 HOLLIGHT_DIR=/usr/share/hol-light ./hol-light/verify.sh",
+      "exit_code": 0,
+      "log": "logs/source-etanames38-hol.log",
+      "manifest": "logs/hol-accepted-eta-name-presence-checkpoint.json",
+      "scope": "Every actual accepted source declaration fold preserves presence of the constructor referenced by each eta-capable former. This is proved through basis and general inductive blocks, generated recursor installation, table updates, definitions, theorems, opaque declarations, axioms and quotients. Fresh constructor insertion therefore cannot activate an old dangling eta reference. This checkpoint is an operational metadata invariant, not a semantic construction for general recursive blocks. Whole installed semantic state composition, generated recursor grading and general recursive HOL carriers remain open. The separate corrected-foundation prelude replay remains pending."
     }
   },
   "latest_source_sha256": {
@@ -3376,7 +3383,7 @@
     "rocq/verify.sh": "e502bf8077959133e1afc73ee854eed06de0f8b21aa9391a03f53d6ca1dd788e",
     "rocq/_CoqProject": "a75b999e0badd95c8a9a4f5508bcd7d589ebe2daa9fe7022a8a9e381b9987736",
     "hol-light/build_foundation.sh": "e5243ecd343c6bfec2736918a9c5a7112302cc3e21e96c2b4a2dd22ef595acdd",
-    "hol-light/verify.sh": "aedc5cfb07d3b70adcf34ec2ce03fd3d760a0415c2ff170b98aadfbef2afbbfc",
+    "hol-light/verify.sh": "a12438be0990a75a1577ae0f78cf4b9c0bcfddad1dcaeb9d5cc1f00b003d75c5",
     "hol-light/core_audit.ml": "ff48110179e5731ae4a56aaac6aca230e27392e08b39463342a40e8dca1ea925",
     "hol-light/checker_foundation.ml": "5d43dc97c507106e128b23c374ce467bd7f7ca32519e8431a3ecccf88aae496c",
     "hol-light/con_leche.ml": "0b1b8fc02d3390aa91ff1d849a2b2632bd7f8a66ed93ed8d503ee136e882f272",
@@ -8557,7 +8564,15 @@
     "rocq/AguaLFrontSourceLoopBounds.v": "7acb1f3f496eb64ff82b245fde72cbe45829c04b065fcfc765d8818906502e8a",
     "rocq/AguaLFrontSourceStrPutCount.v": "a6d6aeb2fe3651073d3c75ce4a61fdc54384834dd8b1833f04735ec0ef40da96",
     "rocq/AguaLFrontSourceWriterCursor.v": "dee75bbe38644357c25bea3be01b7831c3b360f88e47b58cdce9cd3ca4a49060",
-    "rocq/AguaLFrontSourcePoolByte.v": "c77337904b5f991f08acbb82898df05f535af21d33f3f21755c6c45e9783e0a8"
+    "rocq/AguaLFrontSourcePoolByte.v": "c77337904b5f991f08acbb82898df05f535af21d33f3f21755c6c45e9783e0a8",
+    "hol-light/source_eta_names.ml": "8c17c6bc11b44f843dbf547d8e5d8299217a3d3b56a2b5c29068fa67d438ef0e",
+    "hol-light/source_eta_names_install.ml": "234cc78586a6d29d26a0697a1079cadca063654c3a39f8da7b125cdad5cc06f0",
+    "hol-light/source_eta_names_accepted.ml": "3e7ffb64cac43d3595f66ddb5ae8cc05ca92211bb1d3d77973d94164f56c0210",
+    "hol-light/source_eta_names_basis.ml": "1ed4e88731648af065ea5d7599b181dcb82567ee8837cc44c2004091dbb2a785",
+    "hol-light/source_eta_names_tail.ml": "78a6eb66b9cc1a2f389361a83a22ed6eb0726a1fde673892746437fe25480724",
+    "hol-light/source_eta_names_block.ml": "04dad60ae7c89c04939d93b35a12e8d6ec8b096c66ef81a823b081ce7cb611f4",
+    "hol-light/source_eta_names_values.ml": "e15699ba45dbb60fca496613135c3d55534d97f7a21e6ea379a8142ce468d396",
+    "hol-light/source_eta_names_fold.ml": "b30afebd4afe6bacb872f1b6ba13c5fd7a7e5904e54015f89557ef58d38886cb"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -10892,7 +10907,7 @@
     "hol-light/con_leche.ml": "b9cd76866cb87125cc2963cae26b5365e8829ddc354e8705e63b73fb490e6258",
     "hol-light/core_audit.ml": "25069ad87dfd4602766ef56c6c6650bf6b86fdaffa83d688462678909faf47fc",
     "hol-light/tests.ml": "49ecc89b0604488412c839afb91197baeeb16593c3ee9ea312efc5e266848ee6",
-    "hol-light/verify.sh": "aedc5cfb07d3b70adcf34ec2ce03fd3d760a0415c2ff170b98aadfbef2afbbfc",
+    "hol-light/verify.sh": "a12438be0990a75a1577ae0f78cf4b9c0bcfddad1dcaeb9d5cc1f00b003d75c5",
     "hol-light/verify_full_frontend.sh": "7417d3f55807719892f921372ff3dfcfe3a2360dccada25b3d4310a87cb29e29",
     "hol-light/zero_install.ml": "e48d4dfc575e7cefcc7f251159dfefc44dda236968fa7333767970c307ad136b",
     "hol-light/set_model_eq.ml": "844bcb26235b4a8d196ac4e8cabf0c8b1028de0ef4f712f7ccdb8b48276d9733",
@@ -11718,6 +11733,14 @@
     "hol-light/source_ctor_former_runtime.ml": "2cce00355112e73e275a0336726c0de2f5a336843f9e38bf599288fff1978ce2",
     "hol-light/source_ctor_installed_eta.ml": "b996c095e66677aab89e774b59510ee88e64b6978882688482b7040e5df78f5a",
     "hol-light/source_rule_split.ml": "1ef14ff46eef7eaa8b473beb944bc0a4a124d3c5958714e1bfd616ceec28122d",
-    "hol-light/source_ctor_eta_spine.ml": "380cbd08dba9d10eac47ca9ee887ab70786f0459eee21e90abfda1afcecd1f09"
+    "hol-light/source_ctor_eta_spine.ml": "380cbd08dba9d10eac47ca9ee887ab70786f0459eee21e90abfda1afcecd1f09",
+    "hol-light/source_eta_names.ml": "8c17c6bc11b44f843dbf547d8e5d8299217a3d3b56a2b5c29068fa67d438ef0e",
+    "hol-light/source_eta_names_install.ml": "234cc78586a6d29d26a0697a1079cadca063654c3a39f8da7b125cdad5cc06f0",
+    "hol-light/source_eta_names_accepted.ml": "3e7ffb64cac43d3595f66ddb5ae8cc05ca92211bb1d3d77973d94164f56c0210",
+    "hol-light/source_eta_names_basis.ml": "1ed4e88731648af065ea5d7599b181dcb82567ee8837cc44c2004091dbb2a785",
+    "hol-light/source_eta_names_tail.ml": "78a6eb66b9cc1a2f389361a83a22ed6eb0726a1fde673892746437fe25480724",
+    "hol-light/source_eta_names_block.ml": "04dad60ae7c89c04939d93b35a12e8d6ec8b096c66ef81a823b081ce7cb611f4",
+    "hol-light/source_eta_names_values.ml": "e15699ba45dbb60fca496613135c3d55534d97f7a21e6ea379a8142ce468d396",
+    "hol-light/source_eta_names_fold.ml": "b30afebd4afe6bacb872f1b6ba13c5fd7a7e5904e54015f89557ef58d38886cb"
   }
 }
