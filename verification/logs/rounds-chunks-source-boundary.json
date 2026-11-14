@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "source_files": {
+    "upstream-con-leche/ConLeche/Frontend/RoundsWork.lean": "b00c145b937629de43bedacffea8bf6766553e182aef19c098ce9393cadb7ff7",
+    "upstream-con-leche/ConLeche/Verify/Frontend/Rounds.lean": "031e86f1f8f61fa8792ced93abba07286725834b948530907cd2bf96f9ba5be1",
+    "upstream-con-leche/ConLeche/Verify/Frontend/RoundsWork.lean": "e2ac87bae33f74aeb0c57c0bdf7f38c37ec12f7da78bf940e54db65abefd5b88"
+  },
+  "complete_source_controls": {
+    "Keys.keyOf": "def Keys.keyOf (K : @& Keys) (k : Nat) : Nat :=\n  if K.ids.isEmpty then K.first + k else K.ids.getD k 0",
+    "keysFind": "def keysFind (ids : @& Array Nat) (j lo hi : Nat) : Nat :=\n  if lo < hi then\n    let mid := (lo + hi) / 2\n    if ids.getD mid 0 < j then keysFind ids j (mid + 1) hi else keysFind ids j lo mid\n  else lo\ntermination_by hi - lo",
+    "Keys.idx": "def Keys.idx (K : @& Keys) (j : Nat) : Option Nat :=\n  if K.ids.isEmpty then\n    if K.first \u2264 j \u2227 j < K.first + K.cnt then some (j - K.first) else none\n  else\n    let k := keysFind K.ids j 0 K.ids.size\n    if k < K.cnt \u2227 K.ids.getD k 0 == j then some k else none",
+    "byteN": "def byteN (a : @& ByteArray) (i : Nat) : UInt8 :=\n  if h : i < a.size then a[i] else 0",
+    "lateVal": "def lateVal (lv : @& Array \u03b1) (ldone : @& ByteArray) (s : Nat) : Option \u03b1 :=\n  if byteN ldone s == 1 then\n    if h : s < lv.size then some lv[s] else none\n  else none",
+    "slotGet": "def slotGet (d0 : @& Array \u03b1) (late : @& ByteArray) (ls : @& Array Nat)\n    (lv : @& Array \u03b1) (ldone : @& ByteArray) (k : Nat) : Option \u03b1 :=\n  if h : k < d0.size then\n    if byteN late k == 1 then lateVal lv ldone (ls.getD k 0) else some d0[k]\n  else none",
+    "CTab.get": "def CTab.get (t : @& CTab \u03b1) (k : Nat) : Option \u03b1 :=\n  slotGet t.d0 t.late t.ls t.lv t.ldone k",
+    "CTab.full": "def CTab.full (t : @& CTab \u03b1) : Bool :=\n  t.ldone.size == t.lv.size && t.ldone.data.all (\u00b7 == 1)",
+    "Seg.findGo": "def Seg.findGo (st : @& Array Nat) (j lo hi : Nat) : Nat :=\n  if lo + 1 < hi then\n    let mid := (lo + hi) / 2\n    if st.getD mid 0 \u2264 j then Seg.findGo st j mid hi else Seg.findGo st j lo mid\n  else lo\ntermination_by hi - lo",
+    "Seg.getAt": "def Seg.getAt (s : @& Seg \u03b1) (e k : Nat) : Option \u03b1 :=\n  if h : e < s.tabs.size then s.tabs[e].get k else none",
+    "Seg.atC": "def Seg.atC (s : @& Seg \u03b1) (e j : Nat) : Option \u03b1 :=\n  if h : e < s.keys.size then\n    match s.keys[e].idx j with\n    | some k => s.getAt e k\n    | none => none\n  else none",
+    "Seg.getSlow": "def Seg.getSlow (s : @& Seg \u03b1) (j : Nat) : Option \u03b1 :=\n  go 0\nwhere\n  go (c : Nat) : Option \u03b1 :=\n    if c < s.tabs.size then\n      if s.starts.getD c 0 \u2264 j \u2227 j < s.starts.getD (c + 1) 0 then s.atC c j\n      else go (c + 1)\n    else none\n  termination_by s.tabs.size - c",
+    "Seg.get": "def Seg.get (s : @& Seg \u03b1) (j : Nat) : Option \u03b1 :=\n  let c := Seg.findGo s.starts j 0 s.tabs.size\n  if c < s.tabs.size \u2227 s.starts.getD c 0 \u2264 j \u2227 j < s.starts.getD (c + 1) 0 then s.atC c j\n  else Seg.getSlow s j",
+    "pushRun": "def pushRun (rs : Array Run) (x : Run) : Array Run :=\n  match rs.back? with\n  | some y => if y.e == x.i && y.r + (y.e - y.i) == x.r then rs.pop.push \u27e8y.i, x.e, y.r\u27e9\n    else rs.push x\n  | none => rs.push x",
+    "idsRuns": "def idsRuns (K : @& Keys) (base k : Nat) (acc : Array Run) : Array Run :=\n  if k < K.cnt then idsRuns K base (k + 1) (pushRun acc \u27e8K.keyOf k, K.keyOf k + 1, base + k\u27e9)\n  else acc\ntermination_by K.cnt - k",
+    "keysRuns": "def keysRuns (K : @& Keys) (base : Nat) (acc : Array Run) : Array Run :=\n  if K.cnt == 0 then acc\n  else if K.ids.isEmpty then pushRun acc \u27e8K.first, K.first + K.cnt, base\u27e9\n  else idsRuns K base 0 acc"
+  },
+  "rocq_sources": {
+    "rocq/ExportRoundsKeys.v": "3a90ad76a2c079854394d5824cc83253caccf2dec364fea0b4598495d8a1d3d7",
+    "rocq/ExportRoundsKeysFind.v": "f7b20d32a111db78cc6cc266ae7c88044cd8a763ebe5c9b31aed4c27d51e8a43",
+    "rocq/ExportRoundsKeysRep.v": "1f8a39d4c7797174c109cacd60efed71650d3a02c8e724af082a18dc226b33f6",
+    "rocq/ExportRoundsChunkTable.v": "755d253b81a53db1b04c0c70d15dedcd78fd37733555210fc713ed2d9a167540",
+    "rocq/ExportRoundsSegment.v": "c4d22eb941439c27634fddfc5fdc087af823427a269397b56a11adb5c7acdb34",
+    "rocq/ExportRoundsSegmentLookup.v": "3998f19252c1beffc9a8531712b50e888e997da81c6c176f0c3cb7b8ef7d292b",
+    "rocq/ExportRoundsPushRun.v": "67423de75db962f0932f3add17e06626dbcedb42b6354dd0e894715bcf23665f",
+    "rocq/ExportRoundsPushInvariant.v": "b7f7848b165cc5b804ae93d5345ec29306bf10f7c7d369fa661278b34f975c87",
+    "rocq/ExportRoundsKeyRuns.v": "a3c9efbb6e8441a9cbd06ab0ddeaab2afb848d2e42f180fdf059e79b2e95a51a",
+    "rocq/ExportRoundsKeyRanks.v": "277d1fc8714c70ae56cd1a12206dfe4c1751c94b33576b61b8d833827dbe4623",
+    "rocq/ExportRoundsIdsRuns.v": "2675f187a636e40fc8ee6219cc9e31c9f746c7c74ff06ead22d2aa0440f28312",
+    "rocq/ExportRoundsKeysRuns.v": "3ef69d11306cc34991e074c56d5824322f1a963034e2535f19988738292d9933"
+  },
+  "endpoints": [
+    "ExportRoundsKeys.source",
+    "ExportRoundsKeysFind.correct",
+    "ExportRoundsKeysRep.idx_iff",
+    "ExportRoundsChunkTable.complete",
+    "ExportRoundsSegment.find_source",
+    "ExportRoundsSegment.slow_source",
+    "ExportRoundsSegmentLookup.get_eq_slow",
+    "ExportRoundsPushRun.find",
+    "ExportRoundsPushInvariant.push",
+    "ExportRoundsKeyRuns.source",
+    "ExportRoundsIdsRuns.spec",
+    "ExportRoundsKeysRuns.spec"
+  ],
+  "scope": "Exact chunk-key binary search and dense/sparse lookup under source representation and strict ordering; full deferred tables supply every slot under the actual slot bounds. Segment lookup with its binary-search hint agrees with its linear fallback under monotone starts. Actual run append/fusion and measured sparse/dense key-run construction preserve RunsOK and publish precisely each key position plus its rank base. These are reviewed pure array/list source transcriptions with kernel-checked Rocq equations and refinement. Key collection, complete round execution, page publication, threaded owner protocol and native execution remain separate."
+}

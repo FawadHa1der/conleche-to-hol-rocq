@@ -2530,6 +2530,18 @@ coqc -R . ConLeche ExportRoundsRunLookup.v
 coqc -R . ConLeche ExportRoundsTableFold.v
 coqc -R . ConLeche ExportRoundsTableLookup.v
 coqc -R . ConLeche ExportRoundsStateLookup.v
+coqc -R . ConLeche ExportRoundsKeys.v
+coqc -R . ConLeche ExportRoundsKeysFind.v
+coqc -R . ConLeche ExportRoundsKeysRep.v
+coqc -R . ConLeche ExportRoundsChunkTable.v
+coqc -R . ConLeche ExportRoundsSegment.v
+coqc -R . ConLeche ExportRoundsSegmentLookup.v
+coqc -R . ConLeche ExportRoundsPushRun.v
+coqc -R . ConLeche ExportRoundsPushInvariant.v
+coqc -R . ConLeche ExportRoundsKeyRuns.v
+coqc -R . ConLeche ExportRoundsKeyRanks.v
+coqc -R . ConLeche ExportRoundsIdsRuns.v
+coqc -R . ConLeche ExportRoundsKeysRuns.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5006,6 +5018,18 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.ExportRoundsRunLookup \
   ConLeche.ExportRoundsTableFold \
   ConLeche.ExportRoundsTableLookup \
-  ConLeche.ExportRoundsStateLookup
+  ConLeche.ExportRoundsStateLookup \
+  ConLeche.ExportRoundsKeys \
+  ConLeche.ExportRoundsKeysFind \
+  ConLeche.ExportRoundsKeysRep \
+  ConLeche.ExportRoundsChunkTable \
+  ConLeche.ExportRoundsSegment \
+  ConLeche.ExportRoundsSegmentLookup \
+  ConLeche.ExportRoundsPushRun \
+  ConLeche.ExportRoundsPushInvariant \
+  ConLeche.ExportRoundsKeyRuns \
+  ConLeche.ExportRoundsKeyRanks \
+  ConLeche.ExportRoundsIdsRuns \
+  ConLeche.ExportRoundsKeysRuns
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

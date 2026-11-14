@@ -49842,3 +49842,182 @@ BUILD ExportRoundsChunkTable
 Closed under the global context
 Closed under the global context
 EXIT 0 seconds 0.51 peakKiB 424584
+BUILD ExportRoundsSegment
+File "./ExportRoundsSegment.v", line 16, characters 21-62:
+Error: Found no subterm matching
+"ExportRoundsRuns.first
+   (nth ?M1093 (startRuns ?M1092) ExportRoundsRuns.default)"
+in the current goal.
+
+EXIT 1 seconds 0.26 peakKiB 288116
+BUILD ExportRoundsSegment
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 423964
+BUILD ExportRoundsSegmentLookup
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 423964
+BUILD ExportRoundsPushRun
+File "./ExportRoundsPushRun.v", line 7, characters 0-63:
+Error:
+The following term contains unresolved implicit arguments:
+  (fun rs : list ?T => match rev rs with
+                       | [] => None
+                       | r :: _ => Some r
+                       end)
+More precisely: 
+- ?T: Cannot infer ?T in the partial instance "option ?T" found for the type
+  of this pattern-matching problem.
+
+EXIT 1 seconds 0.25 peakKiB 335484
+BUILD ExportRoundsPushRun
+File "./ExportRoundsPushRun.v", line 32, characters 42-45:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds 0.25 peakKiB 425772
+BUILD ExportRoundsPushRun
+(Some (rankStart y + (j - first y)) =
+ match
+   (if j <? ending y then Some (rankStart y + (j - first y)) else None)
+ with
+ | Some value => Some value
+ | None => Some (rankStart x + (j - first x))
+ end)
+(Some (rankStart y + (j - first y)) =
+ match
+   (if j <? ending y then Some (rankStart y + (j - first y)) else None)
+ with
+ | Some value => Some value
+ | None => None
+ end)
+(None =
+ match
+   (if j <? ending y then Some (rankStart y + (j - first y)) else None)
+ with
+ | Some value => Some value
+ | None => None
+ end)
+File "./ExportRoundsPushRun.v", line 34, characters 0-4:
+Error:  (in proof rank_fuse): Attempt to save an incomplete proof
+(there are remaining open goals).
+
+EXIT 1 seconds 0.25 peakKiB 425832
+BUILD ExportRoundsPushRun
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 447320
+BUILD ExportRoundsPushInvariant
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 443592
+BUILD ExportRoundsKeyRuns
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 440468
+BUILD ExportRoundsKeyRanks
+File "./ExportRoundsKeyRanks.v", line 20, characters 58-77:
+Error: The reference Nat.ltb_succ_diag_r was not found in the current
+environment. Did you mean Nat.lt_succ_diag_r, Nat.le_succ_diag_r,
+Nat.nlt_succ_diag_l, Nat.neq_succ_diag_r, Nat.nle_succ_diag_l,
+Nat.neq_succ_diag_l, Nat.gcd_sub_diag_r, Nat.mul_succ_div_gt,
+Nat.lt_succ_r or Nat.lt_div2_diag_l?
+
+EXIT 1 seconds 0.25 peakKiB 440468
+BUILD ExportRoundsKeyRanks
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 442600
+BUILD ExportRoundsIdsRuns
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 443548
+BUILD ExportRoundsKeysRuns
+File "./ExportRoundsKeysRuns.v", line 25, characters 13-37:
+Error: Invalid occurrence number: 2.
+
+EXIT 1 seconds 0.26 peakKiB 347384
+BUILD ExportRoundsKeysRuns
+File "./ExportRoundsKeysRuns.v", line 35, characters 57-110:
+Error:
+In environment
+keys : Keys
+values : list nat
+base, b, ending : nat
+acc : list ExportRoundsRuns.Run
+Rep : ExportRoundsKeysRep.Rep keys values
+Strict : ExportRoundsKeysFind.Strict values
+Bounds : forall i : nat, i < count keys -> b <= keyOf keys i < ending
+BeforeEnd : b <= ending
+OK : RunsOK acc b base
+EmptyCount : count keys <> 0
+Ids : ids keys = []
+Key : forall i : nat, keyOf keys i = first keys + i
+Low : b <= first keys + 0 < ending
+High : b <= first keys + (count keys - 1) < ending
+Result :
+  RunsOK
+    (ExportRoundsPushRun.pushRun acc
+       {|
+         ExportRoundsRuns.first := first keys;
+         ExportRoundsRuns.ending := first keys + count keys;
+         ExportRoundsRuns.rankStart := base
+       |})
+    (first keys + count keys) (base + (first keys + count keys - first keys))
+j : nat
+Unable to unify
+ "Forall
+    (fun r : ExportRoundsRuns.Run =>
+     ExportRoundsRuns.first r <= ExportRoundsRuns.ending r)
+    ?rs"
+with
+ "ExportRoundsRuns.first
+    {|
+      ExportRoundsRuns.first := first keys;
+      ExportRoundsRuns.ending := first keys + count keys;
+      ExportRoundsRuns.rankStart := base
+    |} <=
+  ExportRoundsRuns.ending
+    {|
+      ExportRoundsRuns.first := first keys;
+      ExportRoundsRuns.ending := first keys + count keys;
+      ExportRoundsRuns.rankStart := base
+    |}".
+
+EXIT 1 seconds 0.26 peakKiB 427268
+BUILD ExportRoundsKeysRuns
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 442872
+BUILD ExportRoundsRankStarts
+File "./ExportRoundsRankStarts.v", line 12, characters 38-40:
+Error: Syntax error: ',' or [case_type] or 'with' expected (in [term_match]).
+
+EXIT 1 seconds 0.26 peakKiB 280444
+BUILD ExportRoundsRankStarts
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.77 peakKiB 426884
+BUILD ExportRoundsSegmentHeld
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 423744
+BUILD ExportRoundsByRank
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 424408
+BUILD ExportRoundsAdvance
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 422584
+BUILD ExportRoundsPageBuild
+Closed under the global context
+EXIT 0 seconds 11.34 peakKiB 1028296
+BUILD ExportRoundsPageMeaning
+File "./ExportRoundsPageMeaning.v", line 29, characters 46-57:
+Error: Found no subterm matching "p * 4096 + i <? lo" in the current goal.
+
+EXIT 1 seconds 2.51 peakKiB 453832
+BUILD ExportRoundsPageMeaning
+Closed under the global context
+EXIT 0 seconds 3.52 peakKiB 480088
+BUILD ExportRoundsPageSlots
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.77 peakKiB 535036
+BUILD ExportRoundsPageSlices
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 450572
