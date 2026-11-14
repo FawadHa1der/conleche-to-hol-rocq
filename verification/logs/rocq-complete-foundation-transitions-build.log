@@ -49462,3 +49462,105 @@ File "./ExportByteDiagnostic.v", line 38, characters 97-99:
 Error: Syntax Error: Lexer: Undefined token
 
 EXIT 1 seconds 0.25 peakKiB 380960
+BUILD ExportByteDiagnostic
+Closed under the global context
+EXIT 0 seconds 6.57 peakKiB 604800
+BUILD ScanCursorBounds
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 451772
+BUILD ScanContainerBounds
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 451800
+BUILD ScanSpecialBounds
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.75 peakKiB 485544
+BUILD ScanObjectBounds
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 1.01 peakKiB 485544
+BUILD ScanFastErrorPosition
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 5.87 peakKiB 564244
+BUILD ExportFastFeedResult
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 12.81 peakKiB 627936
+BUILD ExportFailureObservation
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 627936
+BUILD ExportFastPrefixObservation
+Closed under the global context
+EXIT 0 seconds 6.82 peakKiB 627936
+BUILD ExportFastOutcome
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 12.89 peakKiB 629276
+BUILD ExportFastOutcomeTests
+EXIT 0 seconds 0.26 peakKiB 629276
+BUILD ExportByteObservations
+Closed under the global context
+EXIT 0 seconds 6.59 peakKiB 613068
+BUILD ExportStreamScan
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 459576
+BUILD ExportStreamFusion
+File "./ExportStreamFusion.v", line 14, characters 96-107:
+Error:
+In environment
+width : nat
+b : list nat
+i : nat
+acc : list LineRec
+st : StateD
+number : nat
+reason : ExportLocated.Failure
+Unable to unify "ExportFailureObservation.result (inl reason)" with
+ "ExportFailureObservation.result
+    (applyScanned st {| records := acc; stop := Tail i |} number)".
+
+EXIT 1 seconds 0.25 peakKiB 364068
+BUILD ExportStreamFusion
+Closed under the global context
+EXIT 0 seconds 0.26 peakKiB 443476
+BUILD ExportStreamStep
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 440996
+BUILD ExportStreamReached
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 443240
+BUILD ExportSerialTrace
+File "./ExportSerialTrace.v", line 38, characters 49-59:
+Error:
+In environment
+b : nat
+buffer : list nat
+rest : list ByteArray
+IH :
+  Forall (fun c : nat => c < 256) (concatBytes rest) ->
+  Forall (fun c : nat => c < 256) (concatBytes (input rest))
+Buffer : Forall (fun c : nat => c < 256) (b :: buffer)
+Rest : Forall (fun c : nat => c < 256) (concatBytes rest)
+Unable to unify
+ "(Forall ?P (?l1 ++ ?l2) -> Forall ?P ?l1 /\ Forall ?P ?l2) /\
+  (Forall ?P ?l1 /\ Forall ?P ?l2 -> Forall ?P (?l1 ++ ?l2))"
+with "S b <= 256".
+
+EXIT 1 seconds 0.51 peakKiB 440628
+BUILD ExportSerialTrace
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 442320
+BUILD ExportStreamIndexed
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 456988
+BUILD SourceSerialFrontend
+Closed under the global context
+EXIT 0 seconds 7.82 peakKiB 1085900

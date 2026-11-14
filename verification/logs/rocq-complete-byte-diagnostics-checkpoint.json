@@ -1,0 +1,86 @@
+{
+  "modules": [
+    "ExportErrorData",
+    "ExportErrorNames",
+    "ExportErrorReconstruction",
+    "ExportFastErrorData",
+    "DisplayMessage",
+    "DisplayMessageTemplates",
+    "DisplayFailureMessages",
+    "ExportByteDiagnostic",
+    "ExportByteObservations"
+  ],
+  "changed_modules": [],
+  "files": {
+    "rocq/ExportErrorData.v": "75185539b2725a986ae2c070b6d91fb2211bca276fe2d4cddb8f517811e69faf",
+    "rocq/ExportErrorNames.v": "5393fb970225f56c133dd0f610e967718afe7060d7d2af9a5c5441a194ee2e1d",
+    "rocq/ExportErrorReconstruction.v": "86426aa2c9c2bed4bdf807abecf1047cd0f859d402dd435d106f6b91c5dabecd",
+    "rocq/ExportFastErrorData.v": "52487490c6665acfd1d81a349bb5d1c22bec16c41c25235316c084ffbfc6e845",
+    "rocq/DisplayMessage.v": "fad3b431b427048784ce2957f53a51831d80ff86eeea7c615940bbe8f43d35cd",
+    "rocq/DisplayMessageTemplates.v": "cfe93a3529e7bf8ca1326ee95648a84ea61307a5be36fa3c9714ec5a817b929b",
+    "rocq/DisplayFailureMessages.v": "e2f6ee9acf6730cdbd88ae40fd48c65d3ca389fc5f57a59e6dc7d9481dec1c99",
+    "rocq/ExportByteDiagnostic.v": "25e03b420aa3e8f8612120435593c6ddd1b7c20b6016c99bfbb96e3771877015",
+    "rocq/ExportByteObservations.v": "d025030c502337df57b6a87867af4f63a36f885c6c64c95c74e4f3f41b469059",
+    "verification/check_byte_diagnostics_boundary.py": "e960fbf4d310576b637d81f4ab6f6b62027e90486a75e2bbf927c92c179fe513",
+    "verification/logs/byte-diagnostics-source-boundary.json": "d5dd1d75255a08c31415291e626c0ce104754336f3ee1fd73129ae0a4daa77e5"
+  },
+  "cache": "/tmp/conleche-render-corrected-main",
+  "checked_objects": {
+    "ExportErrorData": "3d6cc92395ccebe01962cf1771b165fe09b1fab50efc67708a0df9d2f612e6a3",
+    "ExportErrorNames": "b1de24b4d438f0b754fd254dd8a1854f656859e068435bb0eaefaae3f261c5db",
+    "ExportErrorReconstruction": "4fccbad48cfd891e437dc3a81244923ae52b97ef8f4892fe5de4a7629d29981c",
+    "ExportFastErrorData": "a5e63aba6eba1c448cfc418b1d94d38e80dbece4d914d4057095e0ca886a90e0",
+    "DisplayMessage": "c40c961be4e171f37d64e3018091e6e510fce98696ee55f5901177ce974d40e7",
+    "DisplayMessageTemplates": "2f5c15747e37996d3d159ce68c1a04e71b5e4732fae1a4c42d406c42e120d169",
+    "DisplayFailureMessages": "1a4015a93b61fdc0299092b8e4e5309322f4a277e7f63e64927105654346b734",
+    "ExportByteDiagnostic": "e0ca8f6939e33eee3fe9f00d508e59e8d9a98937f22f68c5d28faff70b47dc5f",
+    "ExportByteObservations": "9aca90293fa0b0cc854af1bc3bdc00a89c7bdefff79274542f90c832e19d93e6"
+  },
+  "base": "Audited MAIN2428 (9772747) and the frozen complete Fast error-outcome cohort; no prior source changes",
+  "compile": "verification/logs/rocq-complete-foundation-transitions-build.log",
+  "audit": "Passed independent MAIN2447 full recursive coqchk over all2447 modules; all four assumption categories empty.",
+  "latest_compile": {
+    "ExportErrorData": {
+      "seconds": 0.26,
+      "peak_kib": 390028
+    },
+    "ExportErrorNames": {
+      "seconds": 0.26,
+      "peak_kib": 441728
+    },
+    "ExportErrorReconstruction": {
+      "seconds": 0.25,
+      "peak_kib": 443828
+    },
+    "ExportFastErrorData": {
+      "seconds": 11.84,
+      "peak_kib": 624208
+    },
+    "DisplayMessage": {
+      "seconds": 3.28,
+      "peak_kib": 481172
+    },
+    "DisplayMessageTemplates": {
+      "seconds": 0.5,
+      "peak_kib": 443312
+    },
+    "DisplayFailureMessages": {
+      "seconds": 0.5,
+      "peak_kib": 459828
+    },
+    "ExportByteDiagnostic": {
+      "seconds": 6.57,
+      "peak_kib": 604800
+    },
+    "ExportByteObservations": {
+      "seconds": 6.59,
+      "peak_kib": 613068
+    }
+  },
+  "scope": "All actual Fast-parser failures have exact source diagnostic class/line and complete UTF8 message/output bytes. Dynamic name and quoted-string validity follows from actual guarded execution on byte-bounded input, including every inductive metadata error. Byte-backed interpolation uses the pinned pure String operations and agrees with the complete source templates. Native extern/compiler, allocation and OS output execution remain separate. Whole-byte and chunked parsing produce identical complete diagnostic output bytes below the cumulative source size bound; above it, the actual guard and earlier-error precedence remain explicit.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "module_count": 2447,
+    "checkpoint": "verification/logs/rocq-complete-parser-errors-and-byte-output-checkpoint.json"
+  }
+}

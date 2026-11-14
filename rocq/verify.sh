@@ -2483,6 +2483,25 @@ coqc -R . ConLeche DisplayByteName.v
 coqc -R . ConLeche DisplayScalarValues.v
 coqc -R . ConLeche ExportFastInvariant.v
 coqc -R . ConLeche ExportFastDiagnosticTotal.v
+coqc -R . ConLeche ExportErrorData.v
+coqc -R . ConLeche ExportErrorNames.v
+coqc -R . ConLeche ExportErrorReconstruction.v
+coqc -R . ConLeche ExportFastErrorData.v
+coqc -R . ConLeche DisplayMessage.v
+coqc -R . ConLeche DisplayMessageTemplates.v
+coqc -R . ConLeche DisplayFailureMessages.v
+coqc -R . ConLeche ExportByteDiagnostic.v
+coqc -R . ConLeche ScanCursorBounds.v
+coqc -R . ConLeche ScanContainerBounds.v
+coqc -R . ConLeche ScanSpecialBounds.v
+coqc -R . ConLeche ScanObjectBounds.v
+coqc -R . ConLeche ScanFastErrorPosition.v
+coqc -R . ConLeche ExportFastFeedResult.v
+coqc -R . ConLeche ExportFailureObservation.v
+coqc -R . ConLeche ExportFastPrefixObservation.v
+coqc -R . ConLeche ExportFastOutcome.v
+coqc -R . ConLeche ExportByteObservations.v
+coqc -R . ConLeche ExportFastOutcomeTests.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -4912,6 +4931,25 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.DisplayByteName \
   ConLeche.DisplayScalarValues \
   ConLeche.ExportFastInvariant \
-  ConLeche.ExportFastDiagnosticTotal
+  ConLeche.ExportFastDiagnosticTotal \
+  ConLeche.ExportErrorData \
+  ConLeche.ExportErrorNames \
+  ConLeche.ExportErrorReconstruction \
+  ConLeche.ExportFastErrorData \
+  ConLeche.DisplayMessage \
+  ConLeche.DisplayMessageTemplates \
+  ConLeche.DisplayFailureMessages \
+  ConLeche.ExportByteDiagnostic \
+  ConLeche.ScanCursorBounds \
+  ConLeche.ScanContainerBounds \
+  ConLeche.ScanSpecialBounds \
+  ConLeche.ScanObjectBounds \
+  ConLeche.ScanFastErrorPosition \
+  ConLeche.ExportFastFeedResult \
+  ConLeche.ExportFailureObservation \
+  ConLeche.ExportFastPrefixObservation \
+  ConLeche.ExportFastOutcome \
+  ConLeche.ExportByteObservations \
+  ConLeche.ExportFastOutcomeTests
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

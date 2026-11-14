@@ -1,0 +1,57 @@
+{
+  "status": "passed",
+  "source_files": {
+    "upstream-con-leche/ConLeche/Frontend/ExportC.lean": "c8d03e0252ef264cf5dfd5c0bb743434441f9e80f4004041148d9f0aa9c482f6",
+    "upstream-con-leche/ConLeche/Kernel/Core.lean": "d619e0f34e2356fe7bf52211603b441521304fd6f0bfd65ada93fb25d3518264",
+    "upstream-con-leche/ConLeche/Frontend/Export.lean": "656ce5b479f0991a2e348d9bee1a61809365fd2db45b8d966659158b9f9273e8"
+  },
+  "library_versions": {
+    "leanprover/lean4:v4.35.0": {
+      "Init/Prelude.lean": "390e6b57ead28cb821a65533b21357f2f02d0a1525602f5a1ce9ee3eeb81fd12",
+      "Init/Data/String/Defs.lean": "d7f1e84682fb033a58cbfc2ff0b717924f2c2a8685688044f18f71d51fd3f471"
+    },
+    "leanprover/lean4:nightly-2026-10-20": {
+      "Init/Prelude.lean": "3344cf9b303feb42a03da1c25e397c452829f4fa326cd0a8ba96b778f753ba97",
+      "Init/Data/String/Defs.lean": "d7beb22f6ac68d9550cecd9b74e733c862c0c6a59dc40542ba106f732ba81eb8"
+    }
+  },
+  "templates": [
+    "boolean",
+    "tableUndefined",
+    "tableRebound",
+    "parseError",
+    "declined",
+    "invalid"
+  ],
+  "dependencies": {
+    "rocq/ExportDiagnosticRender.v": "f5d3a60f74c63e45f630b805d36dbc2f457dfad59c3e4df929064c3b0ec56c00",
+    "rocq/ExportStringValidity.v": "d2f4e1db8bf7990eea4200ec4e09a14aa5224a7b0fce7d1a192b3d6d9e056736",
+    "rocq/ScanDecodedScalars.v": "30b814684cb8991d7974c31524c7f5b6344fd29e39c789f5b20e1217a603ec03",
+    "rocq/StringStorage.v": "0993f4572d2e381fe7b3e40304c8a24cce8b473f43680b5cc1b22c27141ea583",
+    "rocq/DisplayByteStorage.v": "8cb71fbe15286c4677245a002c2ee053fb1bd2dc6609454fb1f1081bcdc9c1e5",
+    "rocq/DisplayByteName.v": "13655a6bc584e005c12c000e31c7bae62964c6feff808035bdf235254535c628",
+    "rocq/DisplayScalarValues.v": "3749917dd9ea0b520fc526f1ca38f592f0e4c910035ecbc7d9bd09d0de950ef4"
+  },
+  "rocq_sources": {
+    "rocq/ExportErrorData.v": "75185539b2725a986ae2c070b6d91fb2211bca276fe2d4cddb8f517811e69faf",
+    "rocq/ExportErrorNames.v": "5393fb970225f56c133dd0f610e967718afe7060d7d2af9a5c5441a194ee2e1d",
+    "rocq/ExportErrorReconstruction.v": "86426aa2c9c2bed4bdf807abecf1047cd0f859d402dd435d106f6b91c5dabecd",
+    "rocq/ExportFastErrorData.v": "52487490c6665acfd1d81a349bb5d1c22bec16c41c25235316c084ffbfc6e845",
+    "rocq/DisplayMessage.v": "fad3b431b427048784ce2957f53a51831d80ff86eeea7c615940bbe8f43d35cd",
+    "rocq/DisplayMessageTemplates.v": "cfe93a3529e7bf8ca1326ee95648a84ea61307a5be36fa3c9714ec5a817b929b",
+    "rocq/DisplayFailureMessages.v": "e2f6ee9acf6730cdbd88ae40fd48c65d3ca389fc5f57a59e6dc7d9481dec1c99",
+    "rocq/ExportByteDiagnostic.v": "25e03b420aa3e8f8612120435593c6ddd1b7c20b6016c99bfbb96e3771877015",
+    "rocq/ExportByteObservations.v": "d025030c502337df57b6a87867af4f63a36f885c6c64c95c74e4f3f41b469059"
+  },
+  "endpoints": [
+    "ExportErrorReconstruction.apply_line",
+    "ExportFastErrorData.failure",
+    "DisplayMessage.encoded",
+    "DisplayMessage.storage",
+    "DisplayFailureMessages.rendered_source",
+    "DisplayFailureMessages.rendered_valid",
+    "ExportByteDiagnostic.failure_output",
+    "ExportByteObservations.chunks_bytes"
+  ],
+  "scope": "All actual Fast-parser failures have exact source diagnostic class/line and complete UTF8 message/output bytes. Dynamic name and quoted-string validity follows from actual guarded execution on byte-bounded input, including every inductive metadata error. Byte-backed interpolation uses the pinned pure String operations and agrees with the complete source templates. Native extern/compiler, allocation and OS output execution remain separate."
+}

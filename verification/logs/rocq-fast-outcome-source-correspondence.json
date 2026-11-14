@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "source_file": "upstream-con-leche/ConLeche/Verify/Frontend/Lines.lean",
+  "source_sha256": "32d9d975cd6e3cfcdfd38a3ea67ba15efb5ca908c399aa226002dea0d2175130",
+  "source_parseLines": "@[expose] def parseLines (st : StateD) (l : List UInt8) (lineNo : Nat) :\n    Except (CheckError \u00d7 Nat) StateD :=\n  match naiveLine l with\n  | .err e rest =>\n    .error (.internal (ScanErr.render \u27e8l.length - rest.length, e\u27e9), lineNo + 1)\n  | .ok (r, none) _ =>\n    match applyLine st r with\n    | .error msg => .error (.internal msg, lineNo + 1)\n    | .ok (.inr v) => .error (v.toError, lineNo + 1)\n    | .ok (.inl st) => .ok st\n  | .ok (r, some rest) _ =>\n    match applyLine st r with\n    | .error msg => .error (.internal msg, lineNo + 1)\n    | .ok (.inr v) => .error (v.toError, lineNo + 1)\n    | .ok (.inl st) =>\n      if _h : rest.length < l.length then parseLines st rest (lineNo + 1)\n      else .error (.internal \"the line scanner made no progress\", lineNo + 1)",
+  "source_equation_sha256": "8c5d08ecba52349499496443342ad0d859cf2dfb4fb7b5385f7633d1d60f7b6f",
+  "reference_equation_sha256": "17d255e83bbd4e5dffd823f8187e8d31a38994912aeece51927d710d5d0285e9",
+  "driver_transcription_rechecked": {
+    "status": "PASS",
+    "source_files": {
+      "upstream-con-leche/ConLeche/Frontend/ExportC.lean": "c8d03e0252ef264cf5dfd5c0bb743434441f9e80f4004041148d9f0aa9c482f6",
+      "upstream-con-leche/ConLeche/Frontend/Scan/Fast.lean": "325e8615e08e057e881ccc00f3b161debf59dc9810105953972b8c7cf37e6e33"
+    },
+    "source_functions": [
+      {
+        "function": "applyFinalLine",
+        "sha256": "4f52a155f0b41b4d3f64c009025996c7ee055a67bb9d737bce00d86142f888ea",
+        "source": "def applyFinalLine (st : StateD) (b : @& ByteArray) (i : USize)\n    (lineNo : Nat) : Except (CheckError \u00d7 Nat) StateD :=\n  match scanLineSpec b i with\n  | .err e => .error (.internal (ScanErr.render \u27e8e.offset - i.toNat, e.what\u27e9), lineNo)\n  | .ok r _ =>\n    match applyLine st r with\n    | .error msg => .error (.internal msg, lineNo)\n    | .ok (.inr v) => .error (v.toError, lineNo)\n    | .ok (.inl st) => .ok st"
+      },
+      {
+        "function": "feedChunk",
+        "sha256": "df35cb628fb915967904872f1db68bab853074f21f25224aee171745c27d4523",
+        "source": "def feedChunk (st : StateD) (b : @& ByteArray) (i : USize) (lineNo : Nat) :\n    Except (CheckError \u00d7 Nat) (StateD \u00d7 Nat \u00d7 USize) :=\n  if _h : i < b.usize then\n    match scanLineSpec b i with\n    | .err e =>\n      if newlineFrom b i then\n        .error (.internal (ScanErr.render \u27e8e.offset - i.toNat, e.what\u27e9), lineNo + 1)\n      else .ok (st, lineNo, i)\n    | .ok r j =>\n      \n      \n      \n      \n      if j == 0 then .ok (st, lineNo, i)\n      else\n        match applyLine st r with\n        | .error msg => .error (.internal msg, lineNo + 1)\n        | .ok (.inr v) => .error (v.toError, lineNo + 1)\n        | .ok (.inl st) =>\n          if _hj : i < j then feedChunk st b j (lineNo + 1)\n          else .error (.internal \"the line scanner made no progress\", lineNo + 1)\n  else .ok (st, lineNo, i)"
+      },
+      {
+        "function": "parseBytes",
+        "sha256": "c05c44c3548805923e8717e2dec012ff0954544930dc325d515584eb8c5980c8",
+        "source": "def parseBytes (b : ByteArray) :\n    Except (CheckError \u00d7 Nat) ParseResultD := do\n  if b.size \u2265 USize.size then throw sizeError\n  let (st, lineNo, tail) \u2190 feedChunk .init b 0 0\n  if tail < b.usize then\n    let st \u2190 applyFinalLine st b tail (lineNo + 1)\n    return .ofState st\n  else\n    return .ofState st"
+      },
+      {
+        "function": "chunkStep",
+        "sha256": "3c8c39d1651a946cd51f7ec102cd7ed40d9a50bf04a6c46d260b3f3137b8d9bc",
+        "source": "def chunkStep (st : StateD) (carry : ByteArray) (lineNo total : Nat) (buf0 : ByteArray) :\n    Except (CheckError \u00d7 Nat) (StateD \u00d7 ByteArray \u00d7 Nat \u00d7 Nat) :=\n  if total + buf0.size \u2265 USize.size then .error sizeError\n  else\n    let buf := if carry.isEmpty then buf0 else carry ++ buf0\n    match feedChunk st buf 0 lineNo with\n    | .error e => .error e\n    | .ok (st, lineNo, tail) =>\n      .ok (st, buf.extract tail.toNat buf.size, lineNo, total + buf0.size)"
+      },
+      {
+        "function": "chunkFinish",
+        "sha256": "8aed0af601aa61ce5ae1be4a806291b72c58340c4133342a71da7b6f52fba23d",
+        "source": "def chunkFinish (st : StateD) (carry : ByteArray) (lineNo : Nat) :\n    Except (CheckError \u00d7 Nat) ParseResultD :=\n  if carry.isEmpty then .ok (.ofState st)\n  else\n    match applyFinalLine st carry 0 (lineNo + 1) with\n    | .error e => .error e\n    | .ok st => .ok (.ofState st)"
+      },
+      {
+        "function": "parseChunks",
+        "sha256": "c7eb15c6b28c915db0eef7626d8c6c650d4b91a8c95b8312ecf7a5f74270c9f9",
+        "source": "def parseChunks (chunks : List ByteArray) :\n    Except (CheckError \u00d7 Nat) ParseResultD :=\n  go .init .empty 0 0 chunks\nwhere\n  go (st : StateD) (carry : ByteArray) (lineNo total : Nat) :\n      List ByteArray \u2192 Except (CheckError \u00d7 Nat) ParseResultD\n    | [] => chunkFinish st carry lineNo\n    | c :: cs =>\n      match chunkStep st carry lineNo total c with\n      | .error e => .error e\n      | .ok (st, carry, lineNo, total) => go st carry lineNo total cs"
+      }
+    ],
+    "paired_driver_equations": [
+      {
+        "start": "Definition scanError",
+        "sha256": "82bab88ec1f689c09d154eec780b0ca1438e2faea4c6c497950fbea10665d8db"
+      },
+      {
+        "start": "Theorem feed_source",
+        "sha256": "1d5477339a9f2f35bdf2996158cacf9e91b3bad5e15256da380833fa7d9d1bf8"
+      },
+      {
+        "start": "Definition finishChunk",
+        "sha256": "969e195fa81ef6f5d4271c847bbf2adfed6c06d3885df521e522f8b227f7b875"
+      }
+    ],
+    "checked_files": {
+      "rocq/ExportFastDriver.v": "fc8746ac596e0f27071143781be66d361a4e0954e7ef66ea0d523b93e919658e",
+      "rocq/ScanFastNewline.v": "b44ae1b00ff4d444470896a945ca6ae3fec859bfa397a510451f4e4068dc1d3a",
+      "rocq/ExportFastDiagnostic.v": "bf8763f9d5f9feeec1c3e0370424638bfa1732922bbbd87f4708ce41a7a46050"
+    },
+    "scope": "Complete source guards, branch/result order, carry extraction and cumulative-count updates checked against explicit paired equations. ScanFastLine is the proved direct modular reader; ExportC.applyLine retains existing reconstructed failure classes. StateD carries source ofState declarations plus internal tables. Kernel proofs establish measured recursion and successful byte/chunk equivalence; native extern linkage and full diagnostic outcome equality are not claimed."
+  },
+  "proof_sources": {
+    "rocq/ScanCursorBounds.v": "56e20d5609aa5a8530f72e1b44ef38d509dcffd97e6c8df3470c9e9899bd48d2",
+    "rocq/ScanContainerBounds.v": "820b87c9c6c12cf975fddf52ab3372ee7981b9005b11d9077c487173222e0af5",
+    "rocq/ScanSpecialBounds.v": "d3cbb5ced74c0c44961d88a0a591cf4bdc2510993e220c413bcf73a8d19dbf01",
+    "rocq/ScanObjectBounds.v": "ce060cfebf66429cf28f2612eaf6b46fc49cca42327eee2dd1f88cae7f261d9c",
+    "rocq/ScanFastErrorPosition.v": "74c2c8b073f1070b3f4ffe1e6349484d7fd5aab0a0cc3e2d725f45e7cef6abe5",
+    "rocq/ExportFastFeedResult.v": "7c2dc9c05a7916af62f7a1e49da232c0b0d8d4618e3562fe7f697401d1633019",
+    "rocq/ExportFailureObservation.v": "35f936eb4a941f6b6958f376e91d977ad0dbe690ee81aa131259cd53711d5007",
+    "rocq/ExportFastPrefixObservation.v": "888f51db015adae8d9709fe137838a70c4ade2ea99e27907e59b2d677c8078d2",
+    "rocq/ExportFastOutcome.v": "d6b42cf762f17533473a2c204938e401eda3d21c89925270b81c2a6a13bad4c5",
+    "rocq/ExportFastOutcomeTests.v": "c829343798249219a289466fcedac8c56fa9a48dff297d637948897e685eebaf"
+  },
+  "scope": "Actual scalar/object/line EOF bounds, exact same-buffer full outcomes, and suffix-erased chunk/source-byte outcomes. Total-byte bound is explicit for partition equality; cumulative guard and earlier-error precedence are retained independently. Source tag, line, column, error payload and rendering are preserved; auxiliary suffix equality and native extern linkage are not asserted."
+}
