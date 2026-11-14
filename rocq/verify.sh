@@ -2542,6 +2542,15 @@ coqc -R . ConLeche ExportRoundsKeyRuns.v
 coqc -R . ConLeche ExportRoundsKeyRanks.v
 coqc -R . ConLeche ExportRoundsIdsRuns.v
 coqc -R . ConLeche ExportRoundsKeysRuns.v
+coqc -R . ConLeche ExportRoundsRankStarts.v
+coqc -R . ConLeche ExportRoundsSegmentHeld.v
+coqc -R . ConLeche ExportRoundsByRank.v
+coqc -R . ConLeche ExportRoundsAdvance.v
+coqc -R . ConLeche ExportRoundsPageBuild.v
+coqc -R . ConLeche ExportRoundsPageMeaning.v
+coqc -R . ConLeche ExportRoundsPageSlots.v
+coqc -R . ConLeche ExportRoundsPageSlices.v
+coqc -R . ConLeche ExportRoundsPagePartition.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5030,6 +5039,15 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.ExportRoundsKeyRuns \
   ConLeche.ExportRoundsKeyRanks \
   ConLeche.ExportRoundsIdsRuns \
-  ConLeche.ExportRoundsKeysRuns
+  ConLeche.ExportRoundsKeysRuns \
+  ConLeche.ExportRoundsRankStarts \
+  ConLeche.ExportRoundsSegmentHeld \
+  ConLeche.ExportRoundsByRank \
+  ConLeche.ExportRoundsAdvance \
+  ConLeche.ExportRoundsPageBuild \
+  ConLeche.ExportRoundsPageMeaning \
+  ConLeche.ExportRoundsPageSlots \
+  ConLeche.ExportRoundsPageSlices \
+  ConLeche.ExportRoundsPagePartition
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

@@ -1,0 +1,86 @@
+{
+  "modules": [
+    "ExportRoundsRankStarts",
+    "ExportRoundsSegmentHeld",
+    "ExportRoundsByRank",
+    "ExportRoundsAdvance",
+    "ExportRoundsPageBuild",
+    "ExportRoundsPageMeaning",
+    "ExportRoundsPageSlots",
+    "ExportRoundsPageSlices",
+    "ExportRoundsPagePartition"
+  ],
+  "changed_modules": [],
+  "files": {
+    "rocq/ExportRoundsRankStarts.v": "3c8c3444c5444fc47a51be265f1f25d0f1f8b4b9aa3590889f5095e2882e96fa",
+    "rocq/ExportRoundsSegmentHeld.v": "c0f7b211ed8fdb801c4fd16f0f20fd37fc6327a58d63188eb39fa9b3194eee6e",
+    "rocq/ExportRoundsByRank.v": "7afddae98d3404177dd57a3ed21f7fa891be46e916ff69ecf7fed4baf828b32c",
+    "rocq/ExportRoundsAdvance.v": "7a59baff369e65081f86ad4389503cede064277c1c695f3a703209a213eedfaa",
+    "rocq/ExportRoundsPageBuild.v": "354f152c466a9185059b63808d488ce4705e09460abe6d840b3e444ae9ffbd3c",
+    "rocq/ExportRoundsPageMeaning.v": "665d5850ca0bf8a5c886fc389d09a49797a2cb2137fa83ef435e22e4cfb94b2a",
+    "rocq/ExportRoundsPageSlots.v": "696bba4913b51f9a348516af4d01876d0f8f762e1ac0606943db535ab862b1a0",
+    "rocq/ExportRoundsPageSlices.v": "33b629287f39c41859b18997e919767a57b74a39b975d4302b56208d8b5e466e",
+    "rocq/ExportRoundsPagePartition.v": "fc227d492e69a48f19e1d59b74d763f6d111b6aae8b2f63c498e2f785cf07624",
+    "verification/check_rounds_pages_boundary.py": "78ff4f50ae38dcf3ab69cee4b55f01a8d9ed80fcb11d85b871c0ef02237737c3",
+    "verification/logs/rounds-pages-source-boundary.json": "614f90ddc197a733398b151c98d26cce903f340d7e5df15e0c4123054901fc78"
+  },
+  "cache": "/tmp/conleche-render-corrected-main",
+  "checked_objects": {
+    "ExportRoundsRankStarts": "c775b7abac00558b1741cf4b3b7e764e34081da825dc881777e1125c6d40027a",
+    "ExportRoundsSegmentHeld": "28f697df1b4a8e29ef70b7addfb5c2604ac583c3a9b2139797dca9e16d529e46",
+    "ExportRoundsByRank": "5b49fae3362c5452d237494c7219a8848cc49d1d2788a1070a2249b8bc535d68",
+    "ExportRoundsAdvance": "f54fd06f1e67d968f29e9cf6b66dfdf9e231ab12f7fa4952597ffaf5a651aa28",
+    "ExportRoundsPageBuild": "a1853f07ee23d39a57d138566c9e1e290901d6248a667e4e3b494e190a415b6f",
+    "ExportRoundsPageMeaning": "f97eb1f4536b413bb73fecee09a69bb541a590148805c8a5e5e6adcd0c02a16e",
+    "ExportRoundsPageSlots": "813d7e746d2e224f1f9dfbe2b113ca9e14e920dc94909dcfc307058f76e7e79f",
+    "ExportRoundsPageSlices": "95ccfba5ed2c0ecc4ad634a31096b58bf0463ecb6c4f11767fdc5facf053cda6",
+    "ExportRoundsPagePartition": "3444b24c316514b6e7c189b3d1232e87408866d6e686c4fc4e9c5872044b3f44"
+  },
+  "base": "Audited MAIN2487 (b966c4e); no prior source changes",
+  "compile": "verification/logs/rocq-complete-foundation-transitions-build.log",
+  "audit": "Passed independent MAIN2496 full recursive coqchk over all2496 modules; all four assumption categories empty.",
+  "latest_compile": {
+    "ExportRoundsRankStarts": {
+      "seconds": 0.77,
+      "peak_kib": 426884
+    },
+    "ExportRoundsSegmentHeld": {
+      "seconds": 0.5,
+      "peak_kib": 423744
+    },
+    "ExportRoundsByRank": {
+      "seconds": 0.5,
+      "peak_kib": 424408
+    },
+    "ExportRoundsAdvance": {
+      "seconds": 0.5,
+      "peak_kib": 422584
+    },
+    "ExportRoundsPageBuild": {
+      "seconds": 11.34,
+      "peak_kib": 1028296
+    },
+    "ExportRoundsPageMeaning": {
+      "seconds": 3.52,
+      "peak_kib": 480088
+    },
+    "ExportRoundsPageSlots": {
+      "seconds": 3.77,
+      "peak_kib": 535036
+    },
+    "ExportRoundsPageSlices": {
+      "seconds": 0.51,
+      "peak_kib": 450572
+    },
+    "ExportRoundsPagePartition": {
+      "seconds": 0.5,
+      "peak_kib": 445028
+    }
+  },
+  "scope": "Exact rank-start accumulation and byRank key mapping preserve original chunk-slot lookup. Actual measured cursor advancement and pageGo/pageOf publish precisely the prior/window rank value with source default fillers; page length and every slot, including partial final pages, are checked under monotone segment starts and ordered rank limits. Actual per-owner integer-division slices join to exactly the whole page interval for positive owner counts. These are reviewed pure-array source transcriptions with kernel-checked Rocq equations and refinement. Finished-page splicing and full table invariants, complete round execution, owner protocol, scheduler and native execution remain separate.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "module_count": 2496,
+    "checkpoint": "verification/logs/rocq-rounds-page-builder-and-owner-slices-checkpoint.json"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "status": "passed",
+  "source_files": {
+    "upstream-con-leche/ConLeche/Frontend/RoundsWork.lean": "b00c145b937629de43bedacffea8bf6766553e182aef19c098ce9393cadb7ff7",
+    "upstream-con-leche/ConLeche/Verify/Frontend/Rounds.lean": "031e86f1f8f61fa8792ced93abba07286725834b948530907cd2bf96f9ba5be1",
+    "upstream-con-leche/ConLeche/Verify/Frontend/RoundsWork.lean": "e2ac87bae33f74aeb0c57c0bdf7f38c37ec12f7da78bf940e54db65abefd5b88"
+  },
+  "complete_source_controls": {
+    "rstartsGo": "def rstartsGo (ks : @& Array Keys) (i a : Nat) (acc : Array Nat) : Array Nat :=\n  if h : i < ks.size then rstartsGo ks (i + 1) (a + ks[i].cnt) (acc.push (a + ks[i].cnt))\n  else acc\ntermination_by ks.size - i",
+    "rstarts": "def rstarts (ks : @& Array Keys) (r0 : Nat) : Array Nat := rstartsGo ks 0 r0 #[r0]",
+    "Seg.byRank": "def Seg.byRank (s : Seg \u03b1) (r0 : Nat) : Seg \u03b1 :=\n  let st := rstarts s.keys r0\n  \u27e8s.tabs, s.keys.mapIdx fun c K => \u27e8st.getD c 0, K.cnt, #[]\u27e9, st\u27e9",
+    "Seg.rEnd": "def Seg.rEnd (s : @& Seg \u03b1) (r0 : Nat) : Nat := (rstarts s.keys r0).getD s.keys.size 0",
+    "Seg.adv": "def Seg.adv (st : @& Array Nat) (n j c : Nat) : Nat :=\n  if c + 1 < n \u2227 st.getD (c + 1) 0 \u2264 j then Seg.adv st n j (c + 1) else c\ntermination_by n - c",
+    "pageGo": "def pageGo [Inhabited \u03b1] (P : @& Pages \u03b1) (s : @& Seg \u03b1) (lo hi p : Nat) (i c : Nat)\n    (v : Array \u03b1) : Array \u03b1 :=\n  if i < 4096 then\n    let j := p * 4096 + i\n    if j < lo then\n      pageGo P s lo hi p (i + 1) c (v.push ((P.atRank j).getD default))\n    else if j < hi then\n      let c := Seg.adv s.starts s.tabs.size j c\n      let x := if c < s.tabs.size \u2227 s.starts.getD c 0 \u2264 j \u2227 j < s.starts.getD (c + 1) 0 then\n          s.atC c j\n        else s.get j\n      pageGo P s lo hi p (i + 1) c (v.push (x.getD default))\n    else v\n  else v\ntermination_by 4096 - i",
+    "pageOf": "def pageOf [Inhabited \u03b1] (P : @& Pages \u03b1) (s : @& Seg \u03b1) (lo hi p : Nat) : Array \u03b1 :=\n  let j0 := max lo (p * 4096)\n  pageGo P s lo hi p 0 (Seg.findGo s.starts j0 0 s.tabs.size) (Array.mkEmpty 4096)",
+    "pagesFrom": "def pagesFrom (lo : Nat) : Nat := lo / 4096\n@[inline] def pagesCount (lo hi : Nat) : Nat := (hi + 4095) / 4096 - lo / 4096",
+    "pagesCount": "def pagesCount (lo hi : Nat) : Nat := (hi + 4095) / 4096 - lo / 4096",
+    "slice": "def slice (p0 cnt m j : Nat) : Nat \u00d7 Nat :=\n  (p0 + j * cnt / m, p0 + (j + 1) * cnt / m)",
+    "pagesSlice": "def pagesSlice [Inhabited \u03b1] (P : @& Pages \u03b1) (s : @& Seg \u03b1) (lo hi a b : Nat) :\n    Array (Array \u03b1) :=\n  go a (Array.mkEmpty (b - a))\nwhere\n  go (p : Nat) (acc : Array (Array \u03b1)) : Array (Array \u03b1) :=\n    if p < b then go (p + 1) (acc.push (pageOf P s lo hi p)) else acc\n  termination_by b - p",
+    "finSlice": "def finSlice [Inhabited \u03b1] (P : @& Pages \u03b1) (s : @& Seg \u03b1) (m c : Nat) : Array (Array \u03b1) :=\n  let hi := s.rEnd P.n\n  let ab := slice (pagesFrom P.n) (pagesCount P.n hi) m c\n  pagesSlice P (s.byRank P.n) P.n hi ab.1 ab.2"
+  },
+  "rocq_sources": {
+    "rocq/ExportRoundsRankStarts.v": "3c8c3444c5444fc47a51be265f1f25d0f1f8b4b9aa3590889f5095e2882e96fa",
+    "rocq/ExportRoundsSegmentHeld.v": "c0f7b211ed8fdb801c4fd16f0f20fd37fc6327a58d63188eb39fa9b3194eee6e",
+    "rocq/ExportRoundsByRank.v": "7afddae98d3404177dd57a3ed21f7fa891be46e916ff69ecf7fed4baf828b32c",
+    "rocq/ExportRoundsAdvance.v": "7a59baff369e65081f86ad4389503cede064277c1c695f3a703209a213eedfaa",
+    "rocq/ExportRoundsPageBuild.v": "354f152c466a9185059b63808d488ce4705e09460abe6d840b3e444ae9ffbd3c",
+    "rocq/ExportRoundsPageMeaning.v": "665d5850ca0bf8a5c886fc389d09a49797a2cb2137fa83ef435e22e4cfb94b2a",
+    "rocq/ExportRoundsPageSlots.v": "696bba4913b51f9a348516af4d01876d0f8f762e1ac0606943db535ab862b1a0",
+    "rocq/ExportRoundsPageSlices.v": "33b629287f39c41859b18997e919767a57b74a39b975d4302b56208d8b5e466e",
+    "rocq/ExportRoundsPagePartition.v": "fc227d492e69a48f19e1d59b74d763f6d111b6aae8b2f63c498e2f785cf07624"
+  },
+  "endpoints": [
+    "ExportRoundsRankStarts.source",
+    "ExportRoundsRankStarts.correct",
+    "ExportRoundsByRank.get_slot",
+    "ExportRoundsAdvance.source",
+    "ExportRoundsPageBuild.source",
+    "ExportRoundsPageMeaning.page_values",
+    "ExportRoundsPageSlots.length",
+    "ExportRoundsPageSlots.slot",
+    "ExportRoundsPageSlices.source",
+    "ExportRoundsPageSlices.slot",
+    "ExportRoundsPagePartition.partition",
+    "ExportRoundsPagePartition.pages_join"
+  ],
+  "scope": "Exact rank-start accumulation and byRank key mapping preserve original chunk-slot lookup. Actual measured cursor advancement and pageGo/pageOf publish precisely the prior/window rank value with source default fillers; page length and every slot, including partial final pages, are checked under monotone segment starts and ordered rank limits. Actual per-owner integer-division slices join to exactly the whole page interval for positive owner counts. These are reviewed pure-array source transcriptions with kernel-checked Rocq equations and refinement. Finished-page splicing and full table invariants, complete round execution, owner protocol, scheduler and native execution remain separate."
+}
