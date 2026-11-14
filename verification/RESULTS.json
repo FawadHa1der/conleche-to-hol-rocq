@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-14T10:14:27.347079+00:00",
+  "recorded_utc": "2026-11-14T10:26:10.956328+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -4421,12 +4421,25 @@
       "exit_code": 0,
       "log": "logs/prediction-pipeline-source-boundary.json",
       "scope": "The actual finite predictChunk loop, chunkBounds and post-prediction assembly are ported, retaining out-of-range/empty behavior and explicit source hash observations. Every bucket contains exactly its matching chunk-relative slot counters in order. Computed source chunks cover each record once; the assembled visibility counters equal declaration prefix sums and exactly match every accepting serial prefix. Every global predicted slot has the exact record/within-record position, and predicted name order is the reverse of actual installed environment order. Complete cached phase-A geometry establishes distinct predicted names for every successful prefix without a uniqueness oracle. The finite commit loop cannot take its PredictedCounter misprediction branch when using these computed counters, regardless of reply observations or slot data. First-occurrence shard lookup at incomplete prefixes, published-slot/table ownership, remaining misprediction exclusion and native publication/observation provenance remain open; hashing/runtime/compiler linkage remains explicit."
+    },
+    "rocq_cached_prediction_lookup": {
+      "command": "Verify2754 prior pairs, compile7 additions and recursively kernel-check2761 modules",
+      "exit_code": 0,
+      "log": "logs/rocq-cached-prediction-lookup-kernel.log",
+      "manifest": "logs/rocq-cached-prediction-lookup-checkpoint.json",
+      "scope": "The actual insertion and shard-building folds are proved to keep exactly the first matching absolute counter, including duplicate predictions. Actual chunk-relative buckets plus computed assembly offsets equal each shard's complete ordered global counters. The fully computed source prediction/base pipeline therefore returns the first global occurrence with its exact counter, record and local position. Every record's indexed name is proved present at its predicted prefix counter plus local offset. Complete cached successful-prefix geometry derives distinct predicted names, so actual base hits for each accepted record have the exact expected counter/record/position even with arbitrary later duplicate predictions; no base-coverage or global-uniqueness oracle. The hash observation remains explicit. Published-slot equality, actual output-table ownership and native publication/observation provenance remain to close the remaining misprediction branches; runtime/compiler linkage remains open."
+    },
+    "prediction_lookup_boundary": {
+      "command": "python3 verification/check_prediction_lookup_boundary.py",
+      "exit_code": 0,
+      "log": "logs/prediction-lookup-source-boundary.json",
+      "scope": "The actual insertion and shard-building folds are proved to keep exactly the first matching absolute counter, including duplicate predictions. Actual chunk-relative buckets plus computed assembly offsets equal each shard's complete ordered global counters. The fully computed source prediction/base pipeline therefore returns the first global occurrence with its exact counter, record and local position. Every record's indexed name is proved present at its predicted prefix counter plus local offset. Complete cached successful-prefix geometry derives distinct predicted names, so actual base hits for each accepted record have the exact expected counter/record/position even with arbitrary later duplicate predictions; no base-coverage or global-uniqueness oracle. The hash observation remains explicit. Published-slot equality, actual output-table ownership and native publication/observation provenance remain to close the remaining misprediction branches; runtime/compiler linkage remains open."
     }
   },
   "latest_source_sha256": {
     ".gitignore": "3825cfb3882e456a024b27ef8b7ae3db89a92ee9a13c1acaa6f24dbb42c3b810",
-    "rocq/verify.sh": "5297f2a3abea86ac746af684c8b907ee5d2b5457837c0ffc468e30af3def391e",
-    "rocq/_CoqProject": "0a86cf0966d5bd753221d7445de1de3a84166b04e8e9fce1012cd9b4d10c9733",
+    "rocq/verify.sh": "c8240189a6b2babb16d0f1575855160f4422cee283dbe4b058923cc6fd40f9d3",
+    "rocq/_CoqProject": "d7bce015faf60d0df871379efc893f882acd32d28b79a4b86d773111ebd7a4eb",
     "hol-light/build_foundation.sh": "e5243ecd343c6bfec2736918a9c5a7112302cc3e21e96c2b4a2dd22ef595acdd",
     "hol-light/verify.sh": "568de96f3fd6b05287e6fd01d65f5899e4034599d72db72c76a28c4ea93b3af4",
     "hol-light/core_audit.ml": "ff48110179e5731ae4a56aaac6aca230e27392e08b39463342a40e8dca1ea925",
@@ -11028,7 +11041,16 @@
     "rocq/SourcePredictionOrder.v": "2f28a9f9b8b6a11c20f11a0cd838b5f309911a1919b0500255ff57f17cfb1528",
     "rocq/SourcePredictionUnique.v": "103839ad747dab6cb1e89405bb493399281971c3db5936054a06e0f52fa6edbc",
     "verification/check_prediction_pipeline_boundary.py": "ebf5ef58f5e51e98da9ccfc59c8da25ba2266cc3d06a662e3fe4c1b683d968e0",
-    "verification/logs/prediction-pipeline-source-boundary.json": "fb17591119882640a3df224757fca0d85cf5f3e658d4d88f02dbddcb07ff52a8"
+    "verification/logs/prediction-pipeline-source-boundary.json": "fb17591119882640a3df224757fca0d85cf5f3e658d4d88f02dbddcb07ff52a8",
+    "rocq/SourceBaseFirst.v": "f5c889782938ddac320e4f1946da9f9c060b6b27787f681d01a505ca3cc14970",
+    "rocq/SourceBuiltFirst.v": "0ec1c6947898c15ead9418923b0484db6fb2f6c656f38f5939f99ed79010f8d3",
+    "rocq/SourceBucketOffsets.v": "977b47b4858eef632830cdd87ca2ada953fd5799ad9c8fe96b537798cdee387f",
+    "rocq/SourcePredictionLookup.v": "daab32d7c5c59cccfe3c58811b5dbf32244c5cbcbd6b05192b638b1fe21540fd",
+    "rocq/SourcePredictionEntries.v": "528aa2d0e768200449b135d9031c96e8272990528fb2307035a474c532096370",
+    "rocq/SourcePredictionFirstPosition.v": "baddb88493c21526ffe352c9cc544f3035d3ae2e7d0795fc40406d02bc048db2",
+    "rocq/SourcePredictionAcceptedLookup.v": "4a6791aec865b5de4dee1c2466943238a02a0fea5d0092e0cd3a244aa9d22260",
+    "verification/check_prediction_lookup_boundary.py": "f55c1ff3e372db41889ae16c35d91e4b25cca752abc2acc254d89359ac8b64d5",
+    "verification/logs/prediction-lookup-source-boundary.json": "215a211a833a76b9c94f97dfac782b4fb758cfce487cc78bb6f50176cc72d7c2"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -13785,8 +13807,15 @@
     "rocq/SourceParallelCounterSafety.v": "20f8372b832b071ca2c1879bb78017106640093fb2d2f3cfecce835796a59f03",
     "rocq/SourcePredictionOrder.v": "2f28a9f9b8b6a11c20f11a0cd838b5f309911a1919b0500255ff57f17cfb1528",
     "rocq/SourcePredictionUnique.v": "103839ad747dab6cb1e89405bb493399281971c3db5936054a06e0f52fa6edbc",
-    "rocq/verify.sh": "5297f2a3abea86ac746af684c8b907ee5d2b5457837c0ffc468e30af3def391e",
-    "rocq/_CoqProject": "0a86cf0966d5bd753221d7445de1de3a84166b04e8e9fce1012cd9b4d10c9733"
+    "rocq/SourceBaseFirst.v": "f5c889782938ddac320e4f1946da9f9c060b6b27787f681d01a505ca3cc14970",
+    "rocq/SourceBuiltFirst.v": "0ec1c6947898c15ead9418923b0484db6fb2f6c656f38f5939f99ed79010f8d3",
+    "rocq/SourceBucketOffsets.v": "977b47b4858eef632830cdd87ca2ada953fd5799ad9c8fe96b537798cdee387f",
+    "rocq/SourcePredictionLookup.v": "daab32d7c5c59cccfe3c58811b5dbf32244c5cbcbd6b05192b638b1fe21540fd",
+    "rocq/SourcePredictionEntries.v": "528aa2d0e768200449b135d9031c96e8272990528fb2307035a474c532096370",
+    "rocq/SourcePredictionFirstPosition.v": "baddb88493c21526ffe352c9cc544f3035d3ae2e7d0795fc40406d02bc048db2",
+    "rocq/SourcePredictionAcceptedLookup.v": "4a6791aec865b5de4dee1c2466943238a02a0fea5d0092e0cd3a244aa9d22260",
+    "rocq/verify.sh": "c8240189a6b2babb16d0f1575855160f4422cee283dbe4b058923cc6fd40f9d3",
+    "rocq/_CoqProject": "d7bce015faf60d0df871379efc893f882acd32d28b79a4b86d773111ebd7a4eb"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",
@@ -14985,7 +15014,7 @@
     "kernel_log_sha256": "f738b5fd4b6396170b63760aa457c2adbc91673c2d656fd543117822bf4eb6e1"
   },
   "current_checked_boundaries": {
-    "rocq_main": "logs/rocq-cached-prediction-pipeline-checkpoint.json",
+    "rocq_main": "logs/rocq-cached-prediction-lookup-checkpoint.json",
     "hol_generated_semantics": "logs/hol-recursor-and-group-indices-checkpoint.json",
     "hol_corrected_prelude": "logs/hol-corrected-foundation-prelude-checkpoint.json",
     "x64_generic": "x64/front-braced-checkpoint.json",

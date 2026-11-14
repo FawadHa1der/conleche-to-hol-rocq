@@ -53164,3 +53164,154 @@ Bound : j < length (predictSlots head)
 At : Some head = Some head
 
 EXIT 1 seconds 1.51 peakKiB 868264
+BUILD SourcePredictionEntries
+Closed under the global context
+EXIT 0 seconds 1.76 peakKiB 925852
+BUILD SourcePredictionFirstPosition
+File "./SourcePredictionFirstPosition.v", line 24, characters 15-49:
+Error: Unable to find an instance for the variables i, pos.
+
+EXIT 1 seconds 1.51 peakKiB 868512
+BUILD SourcePredictionAcceptedLookup
+File "./SourcePredictionAcceptedLookup.v", line 6, characters 48-77:
+Error: Unable to locate library
+SourcePredictionFirstPosition with prefix ConLeche (while searching for a .vos file).
+
+EXIT 1 seconds 0.26 peakKiB 275448
+BUILD SourcePredictionFirstPosition
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 1.76 peakKiB 920856
+BUILD SourcePredictionAcceptedLookup
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.02 peakKiB 1065276
+BUILD CachedTableOrigins
+File "./CachedTableOrigins.v", line 45, characters 75-81:
+Error:
+In environment
+p : B.BlockShape
+entries :
+  list (B.MemberShape * (list (ConstantVal * nat) * list (list Level)))
+fe : SourceIndex.Indexed
+Members :
+  forall
+    entry : B.MemberShape * (list (ConstantVal * nat) * list (list Level)),
+  In entry entries -> In (fst entry) (B.bs_members p)
+next : SourceIndex.Indexed
+Consts : consts next = consts fe
+Tables :
+  forall t : ProjTable,
+  In t (tabs next) ->
+  In t (tabs fe) \/
+  In (pt_structName t)
+    (map
+       (fun
+          entry : B.MemberShape *
+                  (list (ConstantVal * nat) * list (list Level)) =>
+        cv_name (B.ms_cvT (fst entry)))
+       entries)
+t : ProjTable
+InT : In t (tabs next)
+entry : B.MemberShape * (list (ConstantVal * nat) * list (list Level))
+InEntry : In entry entries
+m : B.MemberShape
+Unable to unify "cv_name (B.ms_cvT m)" with "cv_name m".
+
+EXIT 1 seconds 0.25 peakKiB 439164
+BUILD CachedTableOrigins
+File "./CachedTableOrigins.v", line 45, characters 69-84:
+Error: Found no subterm matching "map ?M1551 (map ?M1550 ?M1552)"
+in the current goal.
+
+EXIT 1 seconds 0.25 peakKiB 439968
+BUILD CachedTableOrigins
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 442304
+BUILD CachedBlockTableOrigins
+File "./CachedBlockTableOrigins.v", line 31, characters 62-74:
+Error: Unable to apply lemma of type
+ "forall (A B : Type) (l : list A) (l' : list B) (x : A) (y : B),
+  In (x, y) (combine l l') -> In x l"
+on hypothesis of type
+ "In entry
+    (combine (CachedBlockTail.B.bs_members (passShape q))
+       (combine (passCtors q) (passSorts q)))".
+
+EXIT 1 seconds 0.5 peakKiB 445964
+BUILD CachedBlockTableOrigins
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 449340
+BUILD SourceBlockMemberSlots
+File "./SourceBlockMemberSlots.v", line 13, characters 14-59:
+Error: Found no subterm matching "blockIndSkels ms ([] ++ sk)"
+in the current goal.
+
+EXIT 1 seconds 0.5 peakKiB 447268
+BUILD SourceBlockMemberSlots
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 464244
+BUILD CachedImmediateTables
+Closed under the global context
+EXIT 0 seconds 1.76 peakKiB 922152
+BUILD SourceWorkerTables
+File "./SourceWorkerTables.v", line 20, characters 38-43:
+Error:
+In environment
+mode : CheckMode
+fuel : nat
+pins : list NatWfChecks.NatWfChecks.PinSet
+W : SourceIndex.Indexed
+d : Declaration
+Empty : tabs W = []
+next : SourceIndex.Indexed
+post : CState
+Immediate :
+  SourceRecordInstall.immediate mode fuel pins W d empty = inr (next, post)
+Run :
+  ret
+    (rev (env_consts (SourceIndex.environment next)),
+     rev (env_tables (SourceIndex.environment next)), None) =
+  ret
+    (rev (env_consts (SourceIndex.environment next)),
+     rev (env_tables (SourceIndex.environment next)), None)
+t : ProjTable
+Member : In t (rev (env_tables (SourceIndex.environment next)))
+Owned : CachedImmediateTables.Owned next
+Unable to unify "CachedImmediateTables.Owned next" with
+ "In (pt_structName t)
+    (rev (rev (map ci_name (env_consts (SourceIndex.environment next)))))".
+
+EXIT 1 seconds 1.51 peakKiB 922152
+BUILD SourceWorkerTables
+in_rev
+     : forall (A : Type) (l : list A) (x : A), In x l <-> In x (rev l)
+File "./SourceWorkerTables.v", line 21, characters 38-43:
+Error:
+In environment
+mode : CheckMode
+fuel : nat
+pins : list NatWfChecks.NatWfChecks.PinSet
+W : SourceIndex.Indexed
+d : Declaration
+Empty : tabs W = []
+next : SourceIndex.Indexed
+post : CState
+Immediate :
+  SourceRecordInstall.immediate mode fuel pins W d empty = inr (next, post)
+Run :
+  ret
+    (rev (env_consts (SourceIndex.environment next)),
+     rev (env_tables (SourceIndex.environment next)), None) =
+  ret
+    (rev (env_consts (SourceIndex.environment next)),
+     rev (env_tables (SourceIndex.environment next)), None)
+t : ProjTable
+Member : In t (rev (env_tables (SourceIndex.environment next)))
+Owned : CachedImmediateTables.Owned next
+Unable to unify "CachedImmediateTables.Owned next" with
+ "In (pt_structName t)
+    (rev (rev (map ci_name (env_consts (SourceIndex.environment next)))))".
+
+EXIT 1 seconds 1.51 peakKiB 866760

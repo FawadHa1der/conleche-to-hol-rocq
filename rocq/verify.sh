@@ -2809,6 +2809,13 @@ coqc -R . ConLeche SourcePredictionCounters.v
 coqc -R . ConLeche SourceParallelCounterSafety.v
 coqc -R . ConLeche SourcePredictionOrder.v
 coqc -R . ConLeche SourcePredictionUnique.v
+coqc -R . ConLeche SourceBaseFirst.v
+coqc -R . ConLeche SourceBuiltFirst.v
+coqc -R . ConLeche SourceBucketOffsets.v
+coqc -R . ConLeche SourcePredictionLookup.v
+coqc -R . ConLeche SourcePredictionEntries.v
+coqc -R . ConLeche SourcePredictionFirstPosition.v
+coqc -R . ConLeche SourcePredictionAcceptedLookup.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5564,6 +5571,13 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePredictionCounters \
   ConLeche.SourceParallelCounterSafety \
   ConLeche.SourcePredictionOrder \
-  ConLeche.SourcePredictionUnique
+  ConLeche.SourcePredictionUnique \
+  ConLeche.SourceBaseFirst \
+  ConLeche.SourceBuiltFirst \
+  ConLeche.SourceBucketOffsets \
+  ConLeche.SourcePredictionLookup \
+  ConLeche.SourcePredictionEntries \
+  ConLeche.SourcePredictionFirstPosition \
+  ConLeche.SourcePredictionAcceptedLookup
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

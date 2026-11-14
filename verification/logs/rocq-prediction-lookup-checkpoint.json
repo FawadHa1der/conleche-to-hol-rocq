@@ -1,0 +1,84 @@
+{
+  "modules": [
+    "SourceBaseFirst",
+    "SourceBuiltFirst",
+    "SourceBucketOffsets",
+    "SourcePredictionLookup",
+    "SourcePredictionEntries",
+    "SourcePredictionFirstPosition",
+    "SourcePredictionAcceptedLookup"
+  ],
+  "changed_modules": [],
+  "files": {
+    "rocq/SourceBaseFirst.v": "f5c889782938ddac320e4f1946da9f9c060b6b27787f681d01a505ca3cc14970",
+    "rocq/SourceBuiltFirst.v": "0ec1c6947898c15ead9418923b0484db6fb2f6c656f38f5939f99ed79010f8d3",
+    "rocq/SourceBucketOffsets.v": "977b47b4858eef632830cdd87ca2ada953fd5799ad9c8fe96b537798cdee387f",
+    "rocq/SourcePredictionLookup.v": "daab32d7c5c59cccfe3c58811b5dbf32244c5cbcbd6b05192b638b1fe21540fd",
+    "rocq/SourcePredictionEntries.v": "528aa2d0e768200449b135d9031c96e8272990528fb2307035a474c532096370",
+    "rocq/SourcePredictionFirstPosition.v": "baddb88493c21526ffe352c9cc544f3035d3ae2e7d0795fc40406d02bc048db2",
+    "rocq/SourcePredictionAcceptedLookup.v": "4a6791aec865b5de4dee1c2466943238a02a0fea5d0092e0cd3a244aa9d22260",
+    "verification/check_prediction_lookup_boundary.py": "f55c1ff3e372db41889ae16c35d91e4b25cca752abc2acc254d89359ac8b64d5",
+    "verification/logs/prediction-lookup-source-boundary.json": "215a211a833a76b9c94f97dfac782b4fb758cfce487cc78bb6f50176cc72d7c2"
+  },
+  "cache": "/tmp/conleche-render-corrected-main",
+  "checked_objects": {
+    "SourceBaseFirst": "45baf7a1fcfc426af2ff5708c5dec8e5b0caeaca5b0a2fd34fc32bf747d0c537",
+    "SourceBuiltFirst": "21dc7e8728cbc3696644078d30245083db4c084c36d0d8101e295f4d0acdc08b",
+    "SourceBucketOffsets": "a00f1306ee7f6b4c878d62b7718cc4d3de1b7933c08158e0c7fc81b1c07490d2",
+    "SourcePredictionLookup": "ffd06760b3faf70efbe1c56de86e7bb33f38ad300a492e08d037b449865af090",
+    "SourcePredictionEntries": "b056ccf57035ef1dc30a101fd4a9ce848cd82e2f292d07ab5f5317cef4e25627",
+    "SourcePredictionFirstPosition": "18004ef155e59eec12f7d0371dfd9214f119fd539e36636ce710a884292d1fdd",
+    "SourcePredictionAcceptedLookup": "3aa4a9c67d1fbc18e35306b68f63edf19a007e4ae95ef40799af09bfbdeb3574"
+  },
+  "base": "Audited MAIN2754 (f919ef6); no prior source changes",
+  "compile": "verification/logs/rocq-complete-foundation-transitions-build.log",
+  "audit": "Passed independent MAIN2761 full recursive coqchk over all2761 modules; all four assumption categories empty.",
+  "latest_compile": {
+    "SourceBaseFirst": {
+      "exit": 0,
+      "seconds": 0.25,
+      "peak_kib": 329012
+    },
+    "SourceBuiltFirst": {
+      "exit": 0,
+      "seconds": 0.25,
+      "peak_kib": 329012
+    },
+    "SourceBucketOffsets": {
+      "exit": 0,
+      "seconds": 0.51,
+      "peak_kib": 446732
+    },
+    "SourcePredictionLookup": {
+      "exit": 0,
+      "seconds": 0.51,
+      "peak_kib": 447956
+    },
+    "SourcePredictionEntries": {
+      "exit": 0,
+      "seconds": 1.76,
+      "peak_kib": 925852
+    },
+    "SourcePredictionFirstPosition": {
+      "exit": 0,
+      "seconds": 1.76,
+      "peak_kib": 920856
+    },
+    "SourcePredictionAcceptedLookup": {
+      "exit": 0,
+      "seconds": 3.02,
+      "peak_kib": 1065276
+    }
+  },
+  "scope": "The actual insertion and shard-building folds are proved to keep exactly the first matching absolute counter, including duplicate predictions. Actual chunk-relative buckets plus computed assembly offsets equal each shard's complete ordered global counters. The fully computed source prediction/base pipeline therefore returns the first global occurrence with its exact counter, record and local position. Every record's indexed name is proved present at its predicted prefix counter plus local offset. Complete cached successful-prefix geometry derives distinct predicted names, so actual base hits for each accepted record have the exact expected counter/record/position even with arbitrary later duplicate predictions; no base-coverage or global-uniqueness oracle. The hash observation remains explicit. Published-slot equality, actual output-table ownership and native publication/observation provenance remain to close the remaining misprediction branches; runtime/compiler linkage remains open.",
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Verify/Cached/ParInstall.lean": "51356b447c3264f9d5976bc67b194dde698078e4040c971b05281a2db7e32131",
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787",
+    "upstream-con-leche/ConLeche/Kernel/FEnv.lean": "dc6d9caa0d5931ff0f66c773ce29d2e9a8955aa34e60bdc6b99852701c4e6294"
+  },
+  "main_kernel_audit": {
+    "status": "passed",
+    "module_count": 2761,
+    "checkpoint": "verification/logs/rocq-cached-prediction-lookup-checkpoint.json"
+  }
+}
