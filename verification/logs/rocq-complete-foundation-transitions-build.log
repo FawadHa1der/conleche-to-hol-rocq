@@ -50345,3 +50345,156 @@ BUILD ExportRoundsGoodTables
 Closed under the global context
 Closed under the global context
 EXIT 0 seconds 0.5 peakKiB 443068
+BUILD ExportLookupCongruence
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 423532
+BUILD ExportRoundsHolds
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 440896
+BUILD ExportRoundsLineOK
+File "./ExportRoundsLineOK.v", line 28, characters 157-167:
+Error: Unable to find an instance for the variable cut.
+
+EXIT 1 seconds 0.25 peakKiB 440896
+BUILD ExportRoundsLineOK
+File "./ExportRoundsLineOK.v", line 40, characters 103-104:
+Error:
+In environment
+T : Tabs
+c : Ctr
+d : DeclRec
+st : StateD
+value : Declaration
+Built : ExportC.declOf (cutLk T c) d = inr value
+HN :
+  forall j : nat,
+  table_get (st_names st) j =
+  (if j <? ExportRoundsCounters.names c then tabNames T j else None)
+HL :
+  forall j : nat,
+  table_get (st_levels st) j =
+  (if j <? ExportRoundsCounters.levels c then tabLevels T j else None)
+HE :
+  forall j : nat,
+  table_get (st_exprs st) j =
+  (if j <? ExportRoundsCounters.expressions c
+   then tabExpressions T j
+   else None)
+N :
+  forall j : nat,
+  ExportC.name (ExportC.stateLk st) j = ExportC.name (cutLk T c) j
+L :
+  forall j : nat,
+  ExportC.level (ExportC.stateLk st) j = ExportC.level (cutLk T c) j
+E :
+  forall j : nat,
+  ExportC.expr (ExportC.stateLk st) j = ExportC.expr (cutLk T c) j
+The term "L" has type
+ "forall j : nat,
+  ExportC.level (ExportC.stateLk st) j = ExportC.level (cutLk T c) j"
+while it is expected to have type
+ "forall j : nat,
+  ExportC.expr (ExportC.stateLk st) j = ExportC.expr (cutLk T c) j"
+(cannot unify "ExportC.level (ExportC.stateLk st) j =
+               ExportC.level (cutLk T c) j"
+and "ExportC.expr (ExportC.stateLk st) j = ExportC.expr (cutLk T c) j").
+
+EXIT 1 seconds 0.25 peakKiB 371436
+BUILD ExportRoundsLineOK
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 440672
+BUILD ExportRoundsAllOK
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 457420
+BUILD ExportRoundsGoodGaps
+File "./ExportRoundsGoodGaps.v", line 12, characters 73-77:
+Error:
+Syntax error: [simple_intropattern] expected after 'as' (in [as_ipat]).
+
+EXIT 1 seconds 0.26 peakKiB 457420
+BUILD ExportRoundsGoodGaps
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 442632
+BUILD ExportRoundsGoodSerial
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 456504
+BUILD ExportRoundsCounterLast
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 442048
+BUILD ExportRoundsEmbedding
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 443548
+BUILD ExportRoundsSelector
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 349088
+BUILD ExportRoundsZeroReferences
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 442488
+BUILD ExportRoundsZeroEntries
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 442368
+BUILD ExportRoundsZeroGood
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 442000
+BUILD ExportRoundsZeroGoodStep
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 441488
+BUILD ExportRoundsZeroGoodRun
+File "./ExportRoundsZeroGoodRun.v", line 18, characters 7-27:
+Error: Found no subterm matching
+"bad (step defaults P c0 c p (nth p recs LRBlank) s)" in Good.
+
+EXIT 1 seconds 0.25 peakKiB 372352
+BUILD ExportRoundsZeroGoodRun
+File "./ExportRoundsZeroGoodRun.v", line 18, characters 7-19:
+Error: No primitive equality found.
+
+EXIT 1 seconds 0.25 peakKiB 373364
+BUILD ExportRoundsZeroGoodRun
+1 goal
+  
+  fuel : nat
+  IH :
+    forall (defaults : Defaults)
+      (P : ExportRoundsPages.ExportRoundsPages.Prior)
+      (c0 : ExportRoundsCounters.ExportRoundsCounters.Ctr)
+      (recs : list LineRec) (p c : nat) (s : R0),
+    length recs - p <= fuel ->
+    p <= length recs ->
+    ExportRoundsZeroInvariant.TablesInv s (firstn p recs) ->
+    ExportRoundsZeroGood.EntriesAll P c0 recs s (firstn p recs) ->
+    bad (go defaults P c0 c recs p s) = false ->
+    ExportRoundsZeroGood.EntriesAll P c0 recs (go defaults P c0 c recs p s)
+      recs
+  defaults : Defaults
+  P : ExportRoundsPages.ExportRoundsPages.Prior
+  c0 : ExportRoundsCounters.ExportRoundsCounters.Ctr
+  recs : list LineRec
+  p, c : nat
+  s : R0
+  Enough : length recs - p <= S fuel
+  Bound : p <= length recs
+  Inv : ExportRoundsZeroInvariant.TablesInv s (firstn p recs)
+  Entries : ExportRoundsZeroGood.EntriesAll P c0 recs s (firstn p recs)
+  Inside : p < length recs
+  Good :
+    bad
+      (let next := step defaults P c0 c p (nth p recs LRBlank) s in
+       if bad next then next else go defaults P c0 c recs (S p) next) =
+    false
+  Found : nth_error recs p = Some (nth p recs LRBlank)
+  Step : bad (step defaults P c0 c p (nth p recs LRBlank) s) = true
+  ============================
+  ExportRoundsZeroGood.EntriesAll P c0 recs
+    (let next := step defaults P c0 c p (nth p recs LRBlank) s in
+     if bad next then next else go defaults P c0 c recs (S p) next)
+    recs
+File "./ExportRoundsZeroGoodRun.v", line 18, characters 13-25:
+Error: No primitive equality found.
+
+EXIT 1 seconds 0.26 peakKiB 375732
+BUILD ExportRoundsZeroGoodRun
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 445972

@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "source_files": {
+    "upstream-con-leche/ConLeche/Verify/Frontend/Good.lean": "90388ca4e5d2cc7d1e54a44d6ea784778c0bf3e37d67f28235c8603af7ac325e",
+    "upstream-con-leche/ConLeche/Verify/Frontend/Dense.lean": "d553329b1a2392f60f847372428d0ab36c9ccb611bb0bd364ee0f1e0d52f9fc8"
+  },
+  "complete_source_controls": {
+    "upstream-con-leche/ConLeche/Verify/Frontend/Good.lean": {
+      "Tb": "inductive Tb where\n  | n\n  | l\n  | e\n  deriving DecidableEq",
+      "ctrAt": "@[expose] def ctrAt (c : Ctr) (rs : List LineRec) (p : Nat) : Ctr := c.stepAll (rs.take p)",
+      "WCtx": "structure WCtx where\n  P : Prior\n  c0 : Ctr\n  rs : List LineRec",
+      "TV": "inductive TV where\n  | n (x : Name)\n  | l (x : Level)\n  | e (x : Expr)",
+      "TV.tb": "@[expose] def TV.tb : TV \u2192 Tb\n  | .n _ => .n\n  | .l _ => .l\n  | .e _ => .e",
+      "Tabs.at": "@[expose] def Tabs.at (T : Tabs) : Tb \u2192 Nat \u2192 Option TV\n  | .n, j => (T.n j).map .n\n  | .l, j => (T.l j).map .l\n  | .e, j => (T.e j).map .e",
+      "lkAt": "@[expose] def lkAt {\u03b5 : Type} (nm : Nat \u2192 Except \u03b5 Name) (lv : Nat \u2192 Except \u03b5 Level)\n    (ex : Nat \u2192 Except \u03b5 Expr) : Tb \u2192 Nat \u2192 Option TV\n  | .n, i => match nm i with | .ok w => some (.n w) | .error _ => none\n  | .l, i => match lv i with | .ok w => some (.l w) | .error _ => none\n  | .e, i => match ex i with | .ok w => some (.e w) | .error _ => none",
+      "ExtAt": "@[expose] def ExtAt {\u03b5 \u03b5' : Type} (nm : Nat \u2192 Except \u03b5 Name) (lv : Nat \u2192 Except \u03b5 Level)\n    (ex : Nat \u2192 Except \u03b5 Expr) (nm' : Nat \u2192 Except \u03b5' Name) (lv' : Nat \u2192 Except \u03b5' Level)\n    (ex' : Nat \u2192 Except \u03b5' Expr) : Prop :=\n  \u2200 t i v, lkAt nm lv ex t i = some v \u2192 lkAt nm' lv' ex' t i = some v",
+      "lineVal": "@[expose] def lineVal {\u03b5 : Type} (nm : Nat \u2192 Except \u03b5 Name) (lv : Nat \u2192 Except \u03b5 Level)\n    (ex : Nat \u2192 Except \u03b5 Expr) : LineRec \u2192 Option (Except \u03b5 TV)\n  | .name _ x => some (TV.n <$> nameOfF nm lv ex x)\n  | .level _ x => some (TV.l <$> levelOfF nm lv ex x)\n  | .expr _ x => some (TV.e <$> exprOfF nm lv ex x)\n  | _ => none",
+      "Good": "inductive Good (\u0393 : WCtx) : Nat \u2192 TV \u2192 Prop where\n  | prior {t : Tb} {j : Nat} {v : TV} : j < \u0393.c0.at t \u2192 \u0393.P.tabs.at t j = some v \u2192 Good \u0393 j v\n  | line {\u03b5 : Type} {p j : Nat} {r : LineRec} {t : Tb} {v : TV} (nm : Nat \u2192 Except \u03b5 Name)\n      (lv : Nat \u2192 Except \u03b5 Level) (ex : Nat \u2192 Except \u03b5 Expr) :\n      \u0393.rs[p]? = some r \u2192 r.idAt t = some j \u2192\n      (\u2200 t' i w, lkAt nm lv ex t' i = some w \u2192 Good \u0393 i w) \u2192\n      (\u2200 t' i w, lkAt nm lv ex t' i = some w \u2192 i < \u0393.c0.at t' \u2228 i < (\u0393.ctr p).at t') \u2192\n      lineVal nm lv ex r = some (.ok v) \u2192 Good \u0393 j v",
+      "GoodTabs": "structure GoodTabs (\u0393 : WCtx) (T : Tabs) : Prop where\n  inc : IncAll \u0393.c0 \u0393.rs\n  keep : \u2200 t j, j < \u0393.c0.at t \u2192 T.at t j = \u0393.P.tabs.at t j\n  good : \u2200 t j v, \u0393.c0.at t \u2264 j \u2192 T.at t j = some v \u2192 Good \u0393 j v\n  full : \u2200 t p (h : p < \u0393.rs.length) i, \u0393.rs[p].idAt t = some i \u2192 (T.at t i).isSome",
+      "BoundBefore": "def BoundBefore (\u0393 : WCtx) (t : Tb) (j n : Nat) : Prop :=\n  \u2200 q (hq : q < \u0393.rs.length), \u0393.rs[q].idAt t = some j \u2192 q < n"
+    },
+    "upstream-con-leche/ConLeche/Verify/Frontend/Dense.lean": {
+      "Holds": "structure Holds (st : StateD) (T : Tabs) (c : Ctr) : Prop where\n  n : \u2200 j, st.names.get? j = if j < c.n then T.n j else none\n  l : \u2200 j, st.levels.get? j = if j < c.l then T.l j else none\n  e : \u2200 j, st.exprs.get? j = if j < c.e then T.e j else none",
+      "LineOK": "@[expose] def LineOK (T : Tabs) (c : Ctr) : LineRec \u2192 Prop\n  | .name i r => c.n \u2264 i \u2227 (\u2200 j, c.n \u2264 j \u2192 j < i \u2192 T.n j = none) \u2227\n      \u2203 v, T.n i = some v \u2227 nameOf (cutLk T c) r = .ok v\n  | .level i r => c.l \u2264 i \u2227 (\u2200 j, c.l \u2264 j \u2192 j < i \u2192 T.l j = none) \u2227\n      \u2203 v, T.l i = some v \u2227 levelOf (cutLk T c) r = .ok v\n  | .expr i r => c.e \u2264 i \u2227 (\u2200 j, c.e \u2264 j \u2192 j < i \u2192 T.e j = none) \u2227\n      \u2203 v, T.e i = some v \u2227 exprOf (cutLk T c) r = .ok v\n  | .decl d => \u2203 x, declOf (cutLk T c) d = .ok (.inl x)\n  | .header => True\n  | .blank => True",
+      "lineDecl": "@[expose] def lineDecl (T : Tabs) (c : Ctr) : LineRec \u2192 Option Declaration\n  | .decl d => match declOf (cutLk T c) d with\n    | .ok (.inl x) => some x\n    | _ => none\n  | _ => none",
+      "AllOK": "@[expose] def AllOK (T : Tabs) : Ctr \u2192 List LineRec \u2192 Prop\n  | _, [] => True\n  | c, r :: rs => LineOK T c r \u2227 AllOK T (c.step r) rs",
+      "declsAlong": "@[expose] def declsAlong (T : Tabs) : Ctr \u2192 List LineRec \u2192 Array Declaration \u2192 Array Declaration\n  | _, [], acc => acc\n  | c, r :: rs, acc => declsAlong T (c.step r) rs\n      (match lineDecl T c r with\n       | some x => acc.push x\n       | none => acc)",
+      "IncAll": "@[expose] def IncAll : Ctr \u2192 List LineRec \u2192 Prop\n  | _, [] => True\n  | c, r :: rs => c.fits r = true \u2227 IncAll (c.step r) rs"
+    }
+  },
+  "rocq_sources": {
+    "rocq/ExportRoundsCounterOrder.v": "d6b26cc69ddab807f86643dddb0df00cbd9ef11ecd8c34953e1ffd55b3b39ad4",
+    "rocq/ExportRoundsTagged.v": "96f1bd97c9192a1a7833b36926b9faf4b2d1924eb8339ec496524e95efb59347",
+    "rocq/ExportRoundsGood.v": "5e02f8a76d0159e66f1fdf6a862ee46baae4ed64711618596bb0faa08aaa962d",
+    "rocq/ExportRoundsGoodTables.v": "9f98279de3affdece1a32e85921fde68054dc3b3e6306901bed13f03acd4df86",
+    "rocq/ExportLookupCongruence.v": "b77d3f9a0a5b0a2df5f60e5c3ade2edfd3dada28f12e7cee6eb3c0e97df5092b",
+    "rocq/ExportRoundsHolds.v": "a470644dc294da4cfccef25f2f2e8181a0a2a6a6463ff6ca1bd81b1ebdf80dea",
+    "rocq/ExportRoundsLineOK.v": "4670e2b6c64cc1cd1e41ac2414e941e25775fb114e680456eb8f8386f81d4e15",
+    "rocq/ExportRoundsAllOK.v": "effca1f88ae08a8b2a0c081de7eb1ee8152473f0805dc65a5ed11bb6b410f7f2",
+    "rocq/ExportRoundsGoodGaps.v": "3196470bb3b6f1a1af470d0b3f39c8d36215253bfdf2542b590ec5d3bac66fba",
+    "rocq/ExportRoundsGoodSerial.v": "cca0cdc4e1a8dfea620a2edcb6e6c552861f1050a25064cda859a28d04bd4733"
+  },
+  "endpoints": [
+    "ExportRoundsCounterOrder.unique",
+    "ExportRoundsTagged.line_mono",
+    "ExportRoundsGood.good_line",
+    "ExportRoundsGoodTables.all_good_has",
+    "ExportLookupCongruence.declaration",
+    "ExportRoundsLineOK.serial_line",
+    "ExportRoundsAllOK.serial",
+    "ExportRoundsGoodGaps.table_none",
+    "ExportRoundsGoodSerial.serial"
+  ],
+  "scope": "The exact source Good invariant and GoodTabs hypotheses imply that every table record has its serial value and skipped index gaps are empty. Increasing counters locate bindings uniquely. With successful declaration builders and a serial state holding the initial cut tables, the complete actual Stream.applyList succeeds with exact final cut lookups, line count and declaration order. All serial declaration builders respect pointwise lookup equality without functional extensionality. These are reviewed source proof transcriptions; actual round0/roundR entry semantics, pending provenance, accepted-window assembly, owner protocol and native execution must still establish the hypotheses."
+}
