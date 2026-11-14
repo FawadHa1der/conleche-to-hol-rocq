@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-14T02:25:56.643503+00:00",
+  "recorded_utc": "2026-11-14T02:33:00.482980+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -3512,6 +3512,20 @@
       "log": "logs/checker-front-utf8-char-target-kernel.log",
       "manifest": "x64/checker-front-utf8-char-checkpoint.json",
       "scope": "Target-only audit with exact audited dependency reuse. Literal utf8_char syntax and lookup are computed equal to the actual pinned checker function. Every successful invocation preserves state and returns exactly the pinned library ScanUtf8List.step codepoint and byte count on the physical bounded input window, or the actual zero/zero invalid result. Covers ASCII, all2/3/4-byte branches, overlong sequences, surrogate and out-of-range rejection. Explicit source-link premises index<ending<=physical length and ending+4<2^64 match upstream Utf8Link and await driver discharge. Full utf8_valid, unescape validator, scan_string, initialization and complete checker acceptance remain open."
+    },
+    "x64_front_utf8_valid": {
+      "command": "Independent generic1911 full recursive audit and combined2438 target audit with exact audited dependency reuse",
+      "exit_code": 0,
+      "log": "logs/x64-1911-front-utf8-valid-kernel.log",
+      "manifest": "x64/front-utf8-valid-checkpoint.json",
+      "scope": "Full recursive generic audit. Complete actual utf8_valid finite execution refines its word model through real ASCII Scan8 and ordinary verified utf8_char calls, including early rejection and state preservation. Literal ASCII class and maximal run are proved exact; actual nonwrapping decoded-byte advancement selects the exact input suffix. The separate target audit joins full source UTF8 validity. Ending<=physical length and ending+4<2^64 remain explicit source-link premises; unescape validator, scan_string, initialization and whole checker acceptance remain open."
+    },
+    "x64_literal_front_utf8_valid": {
+      "command": "Independent generic1911 full recursive audit and combined2438 target audit with exact audited dependency reuse",
+      "exit_code": 0,
+      "log": "logs/checker-front-utf8-valid-target-kernel.log",
+      "manifest": "x64/checker-front-utf8-valid-checkpoint.json",
+      "scope": "Target-only audit with exact audited dependency reuse. The actual pinned checker utf8_valid definition and literal ASCII class are computed equal to the proved implementation. Every successful invocation returns exactly Scan.validUTF8 of the bounded physical input slice and preserves the entire state. Includes optimized ASCII skipping, actual character-decoder calls, exact no-wrap advancement, finite loop and early rejection, including empty or reversed slices without an added index-order premise. Source-link premises ending<=physical length and ending+4<2^64 remain explicit for driver discharge. Unescape validator, full scan_string, initialization and whole checker acceptance remain open."
     }
   },
   "latest_source_sha256": {
@@ -3834,7 +3848,7 @@
     "rocq/AguaLFrameLocals.v": "a0881f34f29803f992322d70caa45104ea2f91e4497688ea548cae1fe201999e",
     "rocq/AguaLStackCheckOwnership.v": "89d1610d882947d214c2e6fc02471fe9c7bff7878a6ba25da463466d4323ba8c",
     "rocq/AguaLTests.v": "4bfd0efdeed6459705c34aaa2e0d84315b35ec14788ed4132913927538a37489",
-    "verification/x64/verify_components.sh": "404c1e1f4b77bf685b5f233fd0b016d2b19aa340c25bdf556704e906f693fc52",
+    "verification/x64/verify_components.sh": "dcb03e579f1fb9fe34c56e91e4078a9f809862f53a60129818ba9faa60e488cc",
     "rocq/X64CallHoare.v": "abcb8df9371ab1737666fe6a5fb25e745117fd89fd71c1fd3401cb47379ed70e",
     "rocq/X64WhileHoare.v": "52a8f4369d8f8edbed822257c1d9dcf8f92626dec9793cb4a39d5f0d8e13bc2b",
     "rocq/AguaLWhileCommand.v": "b140c60397634ec4b26c32e16ca6fb303cb435ec9f4a41082ec74b0f62a46b39",
@@ -8909,7 +8923,23 @@
     "verification/x64/front_utf8_char_checker.py": "0d3cf754ba6b4a5a442bbd774020e59addbb61ede44e44d4ffc2eeab17bd54e4",
     "rocq/AguaLFrontSourceUtf8CharChecked.v": "4bb7b1b9ccefcbea6adf26ca11b650717c0430a340acfcd595052b52023d18d0",
     "rocq/AguaLFrontSourceUtf8CharScalar.v": "84bd71f48f2245d5b6bfb39915b9fb134c54099fecb66133457b66c71ce60dd4",
-    "rocq/AguaLFrontSourceUtf8Char.v": "b35c2b0fb0a77d2dd798aa04942bb6b67d9f7bfbc39df9f9d9dbf28b668b834d"
+    "rocq/AguaLFrontSourceUtf8Char.v": "b35c2b0fb0a77d2dd798aa04942bb6b67d9f7bfbc39df9f9d9dbf28b668b834d",
+    "rocq/AguaLFrontUtf8ValidCode.v": "9a428ade1c1419e34998fc600585bffe009128e4331dc474fb28939df0450cdf",
+    "rocq/AguaLFrontUtf8ValidTail.v": "03da08fb5494c001fad9dc40b3177594af16d663222dcd8a392bafed7ee888db",
+    "rocq/AguaLFrontUtf8ValidIteration.v": "5443a87cca2d45770d05252ca291fd3979d5f19c0f86d9190297ada01a958ea8",
+    "rocq/AguaLFrontUtf8ValidLoop.v": "79dd45759ad69c7f85a70494751fdac181c3c12473afcd0c0384d86059be0751",
+    "rocq/AguaLFrontUtf8ValidExecution.v": "1cf6836f7ea47c7abb953d71377e800bb57ad1ba82419fa51a10e4eae76ff66b",
+    "rocq/AguaLFrontAsciiScan.v": "0f66302c0201c40bdbd3e21a99c8a20030009842f0017c38b223d24676be6bbe",
+    "rocq/AguaLFrontUtf8Advance.v": "94afcb65fc6c3423a290d588b57e735254c0b99df4b47a77415351135e78fef7",
+    "verification/x64/front-utf8-valid-checkpoint.json": "a2e86849c54807390e5b917e4ea38f686a273a985f8faf01f8c9971d3a808707",
+    "verification/x64/checker-front-utf8-char-checkpoint.json": "cc7f7f7684dc45fdd2ce86cccb0680415ef65b21d1bb6dfff48857ee3ed1092c",
+    "verification/x64/verify_checker_front_utf8_valid.py": "bc68b9c37718faa4c057adb07b90d6a6026e167e1b3645693d69857d6f981cf1",
+    "verification/x64/front_utf8_valid_checker.py": "9ed58c69b18a7be696448befddc392072052a217a74ae76ba2afd0d8908a13cc",
+    "rocq/AguaLFrontSourceAsciiScan.v": "64a2748c73e70a2094b9d89943b53c27624a3adbf459b254c8b97c3fbc6410dc",
+    "rocq/AguaLFrontSourceUtf8ValidStep.v": "b572e5b3264d4d02c29c16e0b404e6c5099052224965f0bd836ff3e657c78cc8",
+    "rocq/AguaLFrontSourceUtf8ValidTail.v": "f93df7105eac8019d2f39caa85be95a022f26208951b3b770b12ca4457b193b5",
+    "rocq/AguaLFrontSourceUtf8ValidModel.v": "2d5221d2f6172262e0f8856fd34524680f21bbc93408f70e8ffba5d53c55bf81",
+    "rocq/AguaLFrontSourceUtf8Valid.v": "f230869e83e394d266f5d9d303189056f38f3a0c4ff14aaf15914a2c746c7040"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -12199,8 +12229,8 @@
     "rocq_main": "logs/rocq-newline-and-display-validity-checkpoint.json",
     "hol_generated_semantics": "logs/hol-checked-case-and-generated-prefix-checkpoint.json",
     "hol_corrected_prelude": "logs/hol-corrected-foundation-prelude-checkpoint.json",
-    "x64_generic": "x64/front-utf8-char-checkpoint.json",
-    "x64_literal_checker": "x64/checker-front-utf8-char-checkpoint.json",
+    "x64_generic": "x64/front-utf8-valid-checkpoint.json",
+    "x64_literal_checker": "x64/checker-front-utf8-valid-checkpoint.json",
     "remaining": "STATUS.md#remaining-completion-boundaries"
   }
 }
