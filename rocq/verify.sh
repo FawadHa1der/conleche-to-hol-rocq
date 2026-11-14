@@ -2597,6 +2597,18 @@ coqc -R . ConLeche ExportRoundsZeroGoodRun.v
 coqc -R . ConLeche ExportRoundsPending.v
 coqc -R . ConLeche ExportRoundsPendingStep.v
 coqc -R . ConLeche ExportRoundsPendingRun.v
+coqc -R . ConLeche ExportRoundsLaterLookup.v
+coqc -R . ConLeche ExportRoundsSet.v
+coqc -R . ConLeche ExportRoundsLate.v
+coqc -R . ConLeche ExportRoundsLineKeys.v
+coqc -R . ConLeche ExportRoundsWindow.v
+coqc -R . ConLeche ExportRoundsLater.v
+coqc -R . ConLeche ExportRoundsLaterReferences.v
+coqc -R . ConLeche ExportRoundsLaterContext.v
+coqc -R . ConLeche ExportRoundsLaterGood.v
+coqc -R . ConLeche ExportRoundsLaterStep.v
+coqc -R . ConLeche ExportRoundsLaterRun.v
+coqc -R . ConLeche ExportRoundsLaterPending.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5140,6 +5152,18 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.ExportRoundsZeroGoodRun \
   ConLeche.ExportRoundsPending \
   ConLeche.ExportRoundsPendingStep \
-  ConLeche.ExportRoundsPendingRun
+  ConLeche.ExportRoundsPendingRun \
+  ConLeche.ExportRoundsLaterLookup \
+  ConLeche.ExportRoundsSet \
+  ConLeche.ExportRoundsLate \
+  ConLeche.ExportRoundsLineKeys \
+  ConLeche.ExportRoundsWindow \
+  ConLeche.ExportRoundsLater \
+  ConLeche.ExportRoundsLaterReferences \
+  ConLeche.ExportRoundsLaterContext \
+  ConLeche.ExportRoundsLaterGood \
+  ConLeche.ExportRoundsLaterStep \
+  ConLeche.ExportRoundsLaterRun \
+  ConLeche.ExportRoundsLaterPending
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

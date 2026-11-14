@@ -50642,3 +50642,164 @@ BUILD ExportRoundsLineKeys
 Closed under the global context
 Closed under the global context
 EXIT 0 seconds 0.51 peakKiB 444680
+BUILD ExportRoundsWindow
+EXIT 0 seconds 0.25 peakKiB 336444
+BUILD ExportRoundsLater
+Closed under the global context
+EXIT 0 seconds 0.52 peakKiB 439944
+BUILD ExportRoundsLaterReferences
+File "./ExportRoundsLaterReferences.v", line 22, characters 52-73:
+Error: The reference ExportRoundsPages.get was not found in the current
+environment. Did you mean ExportRoundsSegment.get, ExportRoundsLate.zero,
+ExportRoundsLate.write, ExportRoundsKeys.idx, ExportRoundsKeys.ids,
+ExportRoundsSegment.getAt, ExportRoundsSegment.Seg or ExportRoundsKeys.Keys?
+
+EXIT 1 seconds 0.25 peakKiB 356884
+BUILD ExportRoundsLaterReferences
+File "./ExportRoundsLaterReferences.v", line 23, characters 103-105:
+Error: Syntax Error: Lexer: Undefined token
+
+EXIT 1 seconds 0.25 peakKiB 346368
+BUILD ExportRoundsLaterReferences
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 441688
+BUILD ExportRoundsLaterContext
+File "./ExportRoundsLaterContext.v", line 25, characters 32-60:
+Error: The reference ExportRoundsTagged.NameValue was not found
+in the current environment.
+
+EXIT 1 seconds 0.25 peakKiB 365308
+BUILD ExportRoundsLaterContext
+EXIT 0 seconds 0.26 peakKiB 354660
+BUILD ExportRoundsLaterGood
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 442556
+BUILD ExportRoundsLaterStep
+File "./ExportRoundsLaterStep.v", line 30, characters 109-119:
+Error: No such assumption.
+
+EXIT 1 seconds 0.26 peakKiB 382036
+BUILD ExportRoundsLaterStep
+File "./ExportRoundsLaterStep.v", line 35, characters 24-30:
+Error: Illegal application (Non-functional construction): 
+The expression "Good" of type
+ "bad
+    {|
+      vn :=
+        ExportRoundsSet.ExportRoundsSet.set Name (vn s)
+          (ExportRoundsZero.slot e) value;
+      dn :=
+        ExportRoundsSet.ExportRoundsSet.set nat (dn s)
+          (ExportRoundsZero.slot e) 1;
+      vl := vl s;
+      dl := dl s;
+      ve := ve s;
+      de := de s;
+      fn := fn s ++ [value];
+      fl := fl s;
+      fe := fe s;
+      pend := pend s;
+      progress := S (progress s);
+      bad := false
+    |} =
+  false"
+cannot be applied to the term
+ "G" : "WCtx"
+
+EXIT 1 seconds 0.25 peakKiB 428368
+BUILD ExportRoundsLaterStep
+File "./ExportRoundsLaterStep.v", line 41, characters 7-25:
+Error: Found no subterm matching
+"length
+   (ExportRoundsRecordKeys.idsT NameTable
+      (firstn (ExportRoundsZero.pos e) recs))"
+in Key.
+
+EXIT 1 seconds 0.25 peakKiB 427496
+BUILD ExportRoundsLaterStep
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 446528
+BUILD ExportRoundsLaterRun
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 442688
+BUILD ExportRoundsLaterPending
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 429996
+BUILD ExportRoundsChunkOffsets
+File "./ExportRoundsChunkOffsets.v", line 26, characters 103-106:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds 0.25 peakKiB 444404
+BUILD ExportRoundsChunkOffsets
+File "./ExportRoundsChunkOffsets.v", line 31, characters 11-19:
+Error:
+In environment
+width : nat
+P : ExportRoundsPages.ExportRoundsPages.Prior
+c0 : ExportRoundsCounters.ExportRoundsCounters.Ctr
+head : list nat
+bs : list (list nat)
+IH :
+  forall (c : nat) (b : list nat),
+  nth_error bs c = Some b ->
+  Emb (winCtx width P c0 bs) P c0 (chunkOff width bs c) (recsOf width b)
+c : nat
+b : list nat
+Found : nth_error bs c = Some b
+Bound :
+  chunkOff width bs c + length (recsOf width b) <=
+  length (records (winCtx width P c0 bs))
+At :
+  forall (q : nat) (r : LineRec),
+  nth_error (recsOf width b) q = Some r ->
+  nth_error (records (winCtx width P c0 bs)) (chunkOff width bs c + q) =
+  Some r
+q : nat
+r : LineRec
+Q : nth_error (recsOf width b) q = Some r
+The term "At q r Q" has type
+ "nth_error (records (winCtx width P c0 bs)) (chunkOff width bs c + q) =
+  Some r"
+while it is expected to have type
+ "nth_error (concat (map (recsOf width) bs))
+    (length (recsOf width head) +
+     fold_right Nat.add 0
+       (map (fun b : list nat => length (recsOf width b)) (firstn c bs)) +
+     q - length (recsOf width head)) =
+  Some r".
+
+EXIT 1 seconds 0.5 peakKiB 444168
+BUILD ExportRoundsChunkOffsets
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 460572
+BUILD ExportRoundsStarts
+File "./ExportRoundsStarts.v", line 20, characters 20-27:
+Error: a is already used.
+
+EXIT 1 seconds 0.25 peakKiB 346612
+BUILD ExportRoundsStarts
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 444468
+BUILD ExportRoundsAssembly
+File "./ExportRoundsAssembly.v", line 41, characters 74-88:
+Warning: Notation combine_length is deprecated since 8.20.
+Use length_combine instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./ExportRoundsAssembly.v", line 41, characters 74-88:
+Warning: Notation combine_length is deprecated since 8.20.
+Use length_combine instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./ExportRoundsAssembly.v", line 41, characters 74-88:
+Warning: Notation combine_length is deprecated since 8.20.
+Use length_combine instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 440100
+BUILD ExportRoundsAssembly
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 439400
