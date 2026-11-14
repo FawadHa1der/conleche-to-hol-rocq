@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "source_files": {
+    "upstream-con-leche/ConLeche/Frontend/ExportC.lean": "c8d03e0252ef264cf5dfd5c0bb743434441f9e80f4004041148d9f0aa9c482f6",
+    "upstream-con-leche/ConLeche/Kernel/Core.lean": "d619e0f34e2356fe7bf52211603b441521304fd6f0bfd65ada93fb25d3518264",
+    "upstream-con-leche/ConLeche/Frontend/Export.lean": "656ce5b479f0991a2e348d9bee1a61809365fd2db45b8d966659158b9f9273e8"
+  },
+  "invalid_reason_templates": 11,
+  "definitions": [
+    "tableUndefined",
+    "tableRebound",
+    "parseError",
+    "declined",
+    "quoted",
+    "boolean",
+    "showError"
+  ],
+  "rocq_sources": {
+    "rocq/ExportDiagnosticRender.v": "f5d3a60f74c63e45f630b805d36dbc2f457dfad59c3e4df929064c3b0ec56c00",
+    "rocq/ExportStringValidity.v": "d2f4e1db8bf7990eea4200ec4e09a14aa5224a7b0fce7d1a192b3d6d9e056736"
+  },
+  "endpoints": [
+    "ExportDiagnosticRender.classification",
+    "ExportDiagnosticRender.line_number",
+    "ExportDiagnosticRender.scanned_error",
+    "ExportStringValidity.literal_apply_no_invalid_string"
+  ],
+  "scope": "Exact source frontend diagnostic templates, source failure classes, line numbers and CheckError prefixes. Dynamic names/strings use the character-list display models; native String storage/iteration and complete driver behavior remain separate. The absent source message for the port-only InvalidStringLiteral case is explicit; actual scanned-literal reconstruction is proved unable to reach it."
+}

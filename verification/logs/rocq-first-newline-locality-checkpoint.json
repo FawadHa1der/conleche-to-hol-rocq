@@ -1,0 +1,95 @@
+{
+  "modules": [
+    "ScanLineLocal",
+    "ScanScalarLocal",
+    "ScanStringLocal",
+    "ScanContainerLocal",
+    "ScanHintsLocal",
+    "ScanPayloadLocal",
+    "ScanCompleteLineLocal",
+    "ScanLineConsumed",
+    "ScanFastLineLocal"
+  ],
+  "changed_modules": [],
+  "files": {
+    "rocq/ScanLineLocal.v": "88cd10f021edb1a022337d5dd046da2910d72eaa0ce398ca66add0e524bca78c",
+    "rocq/ScanScalarLocal.v": "1b3a5b66c99c75a235eea157cd7ede3f0f1d1121e28231e2387099663505ff2a",
+    "rocq/ScanStringLocal.v": "8a1ec66f1f5b7e3849ea602a56f136b5a039f8b2d0f112cb1b2d09d53653d0c5",
+    "rocq/ScanContainerLocal.v": "4b67ceeae1c668200c27ee3f39c31bce1373e34903c5f226aaf2b62b34f3c0a4",
+    "rocq/ScanHintsLocal.v": "22cabcc2432c59870b1f61dff8657e304db31a6534ef81ea2f41c5981c1cf675",
+    "rocq/ScanPayloadLocal.v": "3f19a3289808e776972c340b604ba509c1ee58a5e27f4e8dabfaef0be32712e8",
+    "rocq/ScanCompleteLineLocal.v": "2a62adc1d2a9720afabc3efb9806a28c43590994c6122d8c2cd6e59cfa5583e7",
+    "rocq/ScanLineConsumed.v": "c4bb26be7fa221591b326dca00bc4feb8f60981c548016c68cfb922888c8baa5",
+    "rocq/ScanFastLineLocal.v": "b9dc61cef3fd5fd8c4a3680fa183262edc6b7f4b0631617a20ab869761c4f1c9"
+  },
+  "cache": "/tmp/inductive-hints-current",
+  "checked_objects": {
+    "ScanLineLocal": "af149d5ea844fb934757ec8e7b7be26619d374d5e2b29edb6619d29b2b7e9831",
+    "ScanScalarLocal": "9947330af83420edadd81f6354fb7679031763c6d20e9f5a7ab717060b0d6cb4",
+    "ScanStringLocal": "a1ad5589714a93674ddee4176d8bd379f47e6bac3526da02143e271763319c44",
+    "ScanContainerLocal": "d52e070128d631b805846a32e34a08fa1f6e71bc86c10168d1a618df31e6ddc2",
+    "ScanHintsLocal": "e0b9ff734e2076495adb00933ad0ff34036588da334374ecc2840507f6226581",
+    "ScanPayloadLocal": "619c3ca45aab68fd1998327526566a9bddd5e8fa419e6447592aad9b887c1602",
+    "ScanCompleteLineLocal": "2202b2a9965b526f3864ebeb592cc32c1ba550501b52a692c8770a70ec4b0d47",
+    "ScanLineConsumed": "1daf81038940fb1b2d6b17cc21d128bbe7b0663c731b41611cf95cf7b5218b0a",
+    "ScanFastLineLocal": "a75f76776aacd68a5466fd2eb2bb3c8fff3901ddf90ebdb2b7ebc64b64113a17"
+  },
+  "base": "Audited MAIN2378 (6fd600c), corrected Scan and complete Fast line11",
+  "compile": "verification/logs/rocq-corrected-hints-build.log",
+  "audit": "Passed independent MAIN2398 full recursive coqchk over all2398 modules; all four assumption categories empty.",
+  "latest_compile": {
+    "ScanLineLocal": {
+      "seconds": 0.82,
+      "peak_kib": 169848
+    },
+    "ScanScalarLocal": {
+      "seconds": 0.67,
+      "peak_kib": 159108
+    },
+    "ScanStringLocal": {
+      "seconds": 2.23,
+      "peak_kib": 174472
+    },
+    "ScanContainerLocal": {
+      "seconds": 2.29,
+      "peak_kib": 176608
+    },
+    "ScanHintsLocal": {
+      "seconds": 16.52,
+      "peak_kib": 255380
+    },
+    "ScanPayloadLocal": {
+      "seconds": 3.79,
+      "peak_kib": 182080
+    },
+    "ScanCompleteLineLocal": {
+      "seconds": 3.24,
+      "peak_kib": 187172
+    },
+    "ScanLineConsumed": {
+      "seconds": 7.32,
+      "peak_kib": 305468
+    },
+    "ScanFastLineLocal": {
+      "seconds": 20.29,
+      "peak_kib": 356744
+    }
+  },
+  "scope": "Full exact first-newline locality across actual scalar/string/hints/list/object/payload/line control; successful complete lines consume exactly that newline; actual modular Fast cursors strictly advance and errors remain at the same prefix-relative byte. No reader-locality premise remains in final theorems. Does not yet claim chunk-driver composition.",
+  "upstream_locality": {
+    "path": "upstream-con-leche/ConLeche/Verify/Frontend/Local.lean",
+    "sha256": "01aba868769df25d899d4913e140426f5c0c0eab407b3b0d73ec196c195fd88b"
+  },
+  "endpoints": [
+    "ScanCompleteLineLocal.line",
+    "ScanCompleteLineLocal.incomplete_no_newline",
+    "ScanLineConsumed.complete_prefix",
+    "ScanFastLineLocal.complete",
+    "ScanFastLineLocal.error_position"
+  ],
+  "main_kernel_audit": {
+    "status": "passed",
+    "module_count": 2398,
+    "checkpoint": "verification/logs/rocq-newline-and-display-validity-checkpoint.json"
+  }
+}

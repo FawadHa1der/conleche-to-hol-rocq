@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "upstream_name_sha256": "a686507d5d5dfeff2f5c0fc16c1a4827ce52c7524617974f7031b2657e8e1f75",
+  "versions": {
+    "leanprover/lean4:v4.35.0": {
+      "meta_sha256": "0eaca72186f0ffbabf06707769c041319916d28f557185d865077bfb063fd74d",
+      "char_sha256": "eb172f2a018dae3fcfe1f1d13d3a20f95604781e2cd9d2fee496e35141c5b2fe",
+      "predicates": [
+        "alpha",
+        "digit",
+        "letterLike",
+        "subscript",
+        "first",
+        "rest"
+      ]
+    },
+    "leanprover/lean4:nightly-2026-10-20": {
+      "meta_sha256": "a7ce90ba918dac836302f761e2d3a21677523a6a87739e34200ccb6cafdccb50",
+      "char_sha256": "eb172f2a018dae3fcfe1f1d13d3a20f95604781e2cd9d2fee496e35141c5b2fe",
+      "predicates": [
+        "alpha",
+        "digit",
+        "letterLike",
+        "subscript",
+        "first",
+        "rest"
+      ]
+    }
+  },
+  "rocq_sources": {
+    "rocq/DisplayIdentifier.v": "92a46e6759bb081763537ed31c67527228240a7c0f1f5282ffd08694aede0254",
+    "rocq/DisplayName.v": "fcdf81203fc835f8f3ad67153b18c1dcfd586ce6b2e74fb210f540a73dc4ea2a",
+    "rocq/ScanObjectInvariant.v": "c1872332f6261b1da41095f599077ef7f81fc6b9f846adfd243dd9337db906bb",
+    "rocq/ScanDisplayStrings.v": "ccbc428a831c377102e395d8885e475225e7586e6c21b46a6734acc614bf9eb3",
+    "rocq/ScanAllStringValidity.v": "5ca2bc78ee70ab1b01b26994f52f191475622df760becc1b6d646f6e355057c0",
+    "rocq/ScanFastDisplayValidity.v": "1ac9ef53cf894c279e3fa8641cfb245804241ce372d99375ab61ff8b819b10d7",
+    "rocq/ExportNameValidity.v": "acc89564dfbb2892439c4e35af1a4791bd096139d90a7b9a215de24ee2101248"
+  },
+  "endpoints": [
+    "DisplayIdentifier.shaped_safe",
+    "DisplayIdentifier.rest_separators",
+    "DisplayName.body_cap",
+    "DisplayName.characters_representation",
+    "ScanFastDisplayValidity.word64_name",
+    "ScanFastDisplayValidity.word64_safety",
+    "ScanFastDisplayValidity.word64_quotient",
+    "ExportNameValidity.parsed_bytes"
+  ],
+  "scope": "Exact pinned identifier predicates compared as Boolean-expression trees, and source name component/accumulator/fold rendering transcribed on character lists. Actual complete word64 parsing derives validity of name/safety/quotient string fields, and reconstruction preserves valid name tables from the initial state. These invariants exclude the model character-decoder fallback on parsed data. Native String storage/iteration and complete threaded/CLI execution remain separate."
+}

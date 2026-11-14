@@ -1828,3 +1828,239 @@ EXIT 1 seconds=0.27 peakKiB=136320
 BUILD ScanLineLocal
 Closed under the global context
 EXIT 0 seconds=0.82 peakKiB=169848
+BUILD ScanScalarLocal
+File "./ScanScalarLocal.v", line 19, characters 18-38:
+Error: Found no subterm matching
+"(c =? 48) && negb (Datatypes.length ds =? 0)" in the current goal.
+
+EXIT 1 seconds=0.21 peakKiB=148648
+BUILD ScanScalarLocal
+File "./ScanScalarLocal.v", line 35, characters 57-67:
+Error: No such assumption.
+
+EXIT 1 seconds=0.26 peakKiB=152984
+BUILD ScanScalarLocal
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=0.67 peakKiB=159108
+BUILD ScanStringLocal
+File "./ScanStringLocal.v", line 95, characters 132-156:
+Error: Found no subterm matching
+"match ?M1275 with
+ | 34 => ok (Scan.digitsVal ?M1274) ?M1276
+ | _ => err badNatVal ?M1277
+ end"
+in the current goal.
+
+EXIT 1 seconds=1.40 peakKiB=166208
+BUILD ScanStringLocal
+1 goal
+  
+  c : nat
+  l : list nat
+  none : ~ In 10 (c :: l)
+  quote : (c =? 34) = true
+  d : nat
+  ds : list nat
+  digits : Scan.takeWhile Scan.isDigit l = d :: ds
+  e : nat
+  rest : list nat
+  tail : Scan.dropWhile Scan.isDigit l = e :: rest
+  dropped : Suffix (e :: rest) l
+  close : (e =? 34) = true
+  x : list nat
+  ============================
+  match (e :: rest) ++ 10 :: x with
+  | 34 :: tail0 => ok (Scan.digitsVal (d :: ds)) tail0
+  | _ => err badNatVal (c :: l ++ 10 :: x)
+  end = lift (10 :: x) (ok (Scan.digitsVal (d :: ds)) rest)
+File "./ScanStringLocal.v", line 95, characters 139-163:
+Error: Found no subterm matching
+"match ?M1275 with
+ | 34 => ok (Scan.digitsVal ?M1274) ?M1276
+ | _ => err badNatVal ?M1277
+ end"
+in the current goal.
+
+EXIT 1 seconds=1.41 peakKiB=165820
+BUILD ScanStringLocal
+File "./ScanStringLocal.v", line 114, characters 174-176:
+Error: Syntax Error: Lexer: Undefined token
+
+EXIT 1 seconds=1.59 peakKiB=166584
+BUILD ScanContainerLocal
+File "./ScanContainerLocal.v", line 4, characters 74-89:
+Error: Unable to locate library
+ScanStringLocal with prefix ConLeche (while searching for a .vos file).
+
+EXIT 1 seconds=0.21 peakKiB=142040
+BUILD ScanStringLocal
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=2.23 peakKiB=174472
+BUILD ScanContainerLocal
+File "./ScanContainerLocal.v", line 26, characters 145-157:
+Error: Found no subterm matching "item ((c :: l) ++ 10 :: ?M1280)"
+in the current goal.
+
+EXIT 1 seconds=0.26 peakKiB=142024
+BUILD ScanContainerLocal
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=2.29 peakKiB=176608
+BUILD ScanHintsLocal
+Closed under the global context
+EXIT 0 seconds=16.52 peakKiB=255380
+BUILD ScanPayloadLocal
+File "./ScanPayloadLocal.v", line 161, characters 24-48:
+Error: Found no subterm matching "Scan.naiveHeader (?M1114 :: ?M1115)"
+in the current goal.
+
+EXIT 1 seconds=1.65 peakKiB=165900
+BUILD ScanPayloadLocal
+Closed under the global context
+EXIT 0 seconds=3.79 peakKiB=182080
+BUILD ScanCompleteLineLocal
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=3.24 peakKiB=187172
+BUILD ScanLineConsumed
+File "./ScanLineConsumed.v", line 15, characters 11-38:
+Error: The reference ScanCursorLineControl.index was not found in the current
+environment.
+
+EXIT 1 seconds=0.26 peakKiB=180532
+BUILD ScanLineConsumed
+Closed under the global context
+EXIT 0 seconds=7.32 peakKiB=305468
+BUILD ScanFastLineLocal
+File "./ScanFastLineLocal.v", line 39, characters 111-114:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds=0.32 peakKiB=182016
+BUILD ScanFastLineLocal
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=20.29 peakKiB=356744
+BUILD ScanFastNewline
+Closed under the global context
+EXIT 0 seconds=0.73 peakKiB=171024
+BUILD ExportFastDriver
+File "./ExportFastDriver.v", line 6, characters 29-37:
+Error: Unable to locate library
+Frontend with prefix ConLeche (while searching for a .vos file).
+
+EXIT 1 seconds=0.21 peakKiB=138368
+BUILD ExportFastDriver
+File "./ExportFastDriver.v", line 11, characters 48-57:
+Error: The reference ScanError was not found in the current environment.
+
+EXIT 1 seconds=0.26 peakKiB=182936
+BUILD ExportFastDriver
+Closed under the global context
+EXIT 0 seconds=0.87 peakKiB=214088
+BUILD ExportByteLines
+Closed under the global context
+EXIT 0 seconds=0.78 peakKiB=211088
+BUILD ExportFastFeed
+File "./ExportFastFeed.v", line 26, characters 43-57:
+Error: Found no subterm matching "i <? length b" in the current goal.
+
+EXIT 1 seconds=0.26 peakKiB=183212
+BUILD ExportFastFeed
+1 goal
+  
+  measure : nat
+  ih :
+    forall (width : nat) (b : list nat) (i : nat) 
+      (st : StateD) (number : nat) (out : StateD),
+    length b - i < measure ->
+    length b < width ->
+    Forall (fun c : nat => c < 256) b ->
+    ExportFastDriver.finishChunk width b
+      (ExportFastDriver.feedChunk width st b i number) =
+    inr out <-> ExportByteLines.parseLines st (skipn i b) number = inr out
+  width : nat
+  b : list nat
+  i : nat
+  st : StateD
+  number : nat
+  out : StateD
+  enough : length b - i < S measure
+  size : length b < width
+  bytes : Forall (fun c : nat => c < 256) b
+  inside : (i <? length b) = true
+  record : LineRec
+  scanned : ScanFastLine.scanLineFwd width b i = Success record 0
+  reading : ok (record, None) [] = Scan.naiveLine (skipn i b)
+  ============================
+  ExportFastDriver.finishChunk width b
+    (if 0 =? 0
+     then inr (st, number, i)
+     else
+      match ExportFastDriver.applyRecord st (S number) record with
+      | inl reason => inl reason
+      | inr next =>
+          if i <? 0
+          then ExportFastDriver.feedChunk width next b 0 (S number)
+          else
+           inl
+             (ExportLocated.Located (S number) None
+                (ExportC.ScanFailure noProgress (skipn i b)))
+      end) =
+  inr out <->
+  match ExportFastDriver.applyRecord st (S number) record with
+  | inl reason => inl reason
+  | inr st' => inr st'
+  end = inr out
+File "./ExportFastFeed.v", line 26, characters 50-64:
+Error: Found no subterm matching "i <? length b" in the current goal.
+
+EXIT 1 seconds=0.26 peakKiB=186024
+BUILD ExportFastFeed
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=20.65 peakKiB=364524
+BUILD ScanLineExtension
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds=8.62 peakKiB=313564
+BUILD ExportFastFeedPrefix
+File "./ExportFastFeedPrefix.v", line 24, characters 0-437:
+Error:
+The following term contains unresolved implicit arguments:
+  (?T ->
+   StateD ->
+   Bytes -> nat -> nat -> ExportLocated.Result (StateD * nat * nat) -> Prop)
+More precisely: 
+- ?T: Cannot infer the type of width.
+
+EXIT 1 seconds=0.26 peakKiB=188192
+BUILD ExportFastFeedPrefix
+File "./ExportFastFeedPrefix.v", line 47, characters 51-83:
+Error: Found no subterm matching
+"ExportFastDriver.applyRecord st (S number) record" in accepted.
+
+EXIT 1 seconds=0.31 peakKiB=192496
+BUILD ExportFastFeedPrefix
+Closed under the global context
+EXIT 0 seconds=11.33 peakKiB=362540
+BUILD ExportFastChunks
+File "./ExportFastChunks.v", line 43, characters 72-75:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds=0.33 peakKiB=193348
+BUILD ExportFastChunks
+File "./ExportFastChunks.v", line 43, characters 59-81:
+Error: Found no subterm matching
+"match ?M1574 with
+ | [] => ?M1575
+ | _ :: _ => ?M1574 ++ ?M1575
+ end"
+in the current goal.
+
+EXIT 1 seconds=0.35 peakKiB=194336
