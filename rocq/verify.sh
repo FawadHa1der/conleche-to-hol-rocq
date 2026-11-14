@@ -2671,6 +2671,18 @@ coqc -R . ConLeche ExportOwnerSerialInput.v
 coqc -R . ConLeche ExportOwnerStreamInput.v
 coqc -R . ConLeche SourceOwnerInput.v
 coqc -R . ConLeche ExportOwnerInputBytes.v
+coqc -R . ConLeche CachedRecordEvidence.v
+coqc -R . ConLeche CachedCollectEvidence.v
+coqc -R . ConLeche CachedCheckLoop.v
+coqc -R . ConLeche CachedPoolResults.v
+coqc -R . ConLeche CachedPoolOne.v
+coqc -R . ConLeche CachedPoolWorker.v
+coqc -R . ConLeche CachedPoolRawEvidence.v
+coqc -R . ConLeche CachedPoolExecution.v
+coqc -R . ConLeche CachedPoolBounds.v
+coqc -R . ConLeche CachedPoolDriver.v
+coqc -R . ConLeche SourcePooledFrontend.v
+coqc -R . ConLeche SourceCompletePooled.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5288,6 +5300,18 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.ExportOwnerSerialInput \
   ConLeche.ExportOwnerStreamInput \
   ConLeche.SourceOwnerInput \
-  ConLeche.ExportOwnerInputBytes
+  ConLeche.ExportOwnerInputBytes \
+  ConLeche.CachedRecordEvidence \
+  ConLeche.CachedCollectEvidence \
+  ConLeche.CachedCheckLoop \
+  ConLeche.CachedPoolResults \
+  ConLeche.CachedPoolOne \
+  ConLeche.CachedPoolWorker \
+  ConLeche.CachedPoolRawEvidence \
+  ConLeche.CachedPoolExecution \
+  ConLeche.CachedPoolBounds \
+  ConLeche.CachedPoolDriver \
+  ConLeche.SourcePooledFrontend \
+  ConLeche.SourceCompletePooled
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
