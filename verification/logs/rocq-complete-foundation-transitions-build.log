@@ -48763,3 +48763,499 @@ BUILD DisplayStringCursor
 Closed under the global context
 Closed under the global context
 EXIT 0 seconds 2.32 peakKiB 454356
+BUILD ScanDecodedBytes
+File "./ScanDecodedBytes.v", line 16, characters 1-109:
+Error: No applicable tactic.
+
+EXIT 1 seconds 0.25 peakKiB 412364
+BUILD ScanDecodedBytes
+Closed under the global context
+EXIT 0 seconds 2.77 peakKiB 453008
+BUILD ExportReconstructionErrors
+File "./ExportReconstructionErrors.v", line 41, characters 26-27:
+Error: The variable b was not found in the current environment.
+
+EXIT 1 seconds 0.25 peakKiB 425740
+BUILD ExportReconstructionErrors
+File "./ExportReconstructionErrors.v", line 41, characters 1-105:
+Error: No matching clauses for match.
+
+EXIT 1 seconds 0.26 peakKiB 425376
+BUILD ExportReconstructionErrors
+REMAINING (Safe (inl (ParseFailure InvalidStringLiteral)))
+File "./ExportReconstructionErrors.v", line 42, characters 1-105:
+Error: No matching clauses for match.
+
+EXIT 1 seconds 0.25 peakKiB 424200
+BUILD ExportReconstructionErrors
+File "./ExportReconstructionErrors.v", line 41, characters 1-13:
+Error: No primitive equality found.
+
+EXIT 1 seconds 0.25 peakKiB 424608
+BUILD ExportReconstructionErrors
+1 goal
+  
+  L : Lk
+  Names : forall i : nat, Safe (name L i)
+  Levels : forall i : nat, Safe (level L i)
+  Exprs : forall i : nat, Safe (expr L i)
+  s : Bytes
+  Valid : ScanStringValidity.expression (ERStrVal s)
+  ============================
+  Safe (inl (ParseFailure InvalidStringLiteral))
+File "./ExportReconstructionErrors.v", line 41, characters 1-13:
+Error: No primitive equality found.
+
+EXIT 1 seconds 0.26 peakKiB 424124
+BUILD ExportReconstructionErrors
+File "./ExportReconstructionErrors.v", line 51, characters 0-4:
+Error:  (in proof type_ctors_safe): Attempt to save an incomplete proof
+(there are remaining open goals).
+
+EXIT 1 seconds 0.26 peakKiB 424716
+BUILD ExportReconstructionErrors
+File "./ExportReconstructionErrors.v", line 73, characters 9-17:
+Error:
+In environment
+L : Lk
+Names : forall i : nat, Safe (name L i)
+Levels : forall i : nat, Safe (level L i)
+Exprs : forall i : nat, Safe (expr L i)
+types : list IndTypeRec
+ctors : list IndCtorRec
+recs : list IndRecRec
+a : list Name
+a0 : list Expr
+a1 : list (list Name)
+a2 : list Name
+a3 : list IndCtorRec
+a4 : IndRecRec
+a5 : Name
+a6 : unit
+Unable to unify
+ "match
+    validateRec L ?params ?types ?ctors ?expected ?names ?signatures ?r
+  with
+  | inl e => Allowed e
+  | inr _ => True
+  end"
+with
+ "match
+    match a5 with
+    | NStr owner s =>
+        if
+         NameComponent_eqb s
+           (bytes
+              (String.String
+                 (Ascii.Ascii false true false false true true true false)
+                 (String.String
+                    (Ascii.Ascii true false true false false true true false)
+                    (String.String
+                       (Ascii.Ascii true true false false false true true
+                          false)
+                       String.EmptyString))))
+        then
+         validateIndices a5 owner (hd 0 (map typeNumParams types))
+           (recNumIndices a4) a a0
+        else inr tt
+    | _ => inr tt
+    end
+  with
+  | inl e => Allowed e
+  | inr _ => True
+  end".
+
+EXIT 1 seconds 0.25 peakKiB 425844
+BUILD ExportReconstructionErrors
+File "./ExportReconstructionErrors.v", line 95, characters 0-4:
+Error:  (in proof apply_line): Attempt to save an incomplete proof
+(there are remaining open goals).
+
+EXIT 1 seconds 0.51 peakKiB 426168
+BUILD ExportReconstructionErrors
+LEFT (Safe (name (stateLk st) i0))
+LEFT (Safe (name (stateLk st) i0))
+LEFT (Safe (level (stateLk st) i0))
+LEFT (Safe (name (stateLk st) i0))
+LEFT (Safe (level (stateLk st) i0))
+LEFT (Safe (expr (stateLk st) i0))
+LEFT (Safe (name (stateLk st) i))
+LEFT (Safe (expr (stateLk st) i))
+File "./ExportReconstructionErrors.v", line 96, characters 0-4:
+Error:  (in proof apply_line): Attempt to save an incomplete proof
+(there are remaining open goals).
+
+EXIT 1 seconds 0.5 peakKiB 425844
+BUILD ExportReconstructionErrors
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 425892
+BUILD ExportDiagnosticTotal
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.76 peakKiB 449268
+BUILD ScanUtf8Roundtrip
+File "./ScanUtf8Roundtrip.v", line 9, characters 0-55:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 9, characters 0-55:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 9, characters 0-55:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 12, characters 82-85:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds 0.25 peakKiB 420828
+BUILD ScanUtf8Roundtrip
+File "./ScanUtf8Roundtrip.v", line 14, characters 0-170:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 23, characters 9-20:
+Warning: Notation Nat.div_div is deprecated since 8.17.
+Use Div0.div_div instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanUtf8Roundtrip.v", line 23, characters 9-20:
+Warning: Notation Nat.div_div is deprecated since 8.17.
+Use Div0.div_div instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanUtf8Roundtrip.v", line 23, characters 9-20:
+Warning: Notation Nat.div_div is deprecated since 8.17.
+Use Div0.div_div instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanUtf8Roundtrip.v", line 25, characters 1-49:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 25, characters 1-49:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 50, characters 3-4:
+Error: [Focus] Wrong bullet +: Current bullet + is not finished.
+
+EXIT 1 seconds 31.67 peakKiB 958344
+BUILD ScanUtf8Roundtrip
+File "./ScanUtf8Roundtrip.v", line 14, characters 0-170:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 23, characters 9-20:
+Warning: Notation Nat.div_div is deprecated since 8.17.
+Use Div0.div_div instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanUtf8Roundtrip.v", line 23, characters 9-20:
+Warning: Notation Nat.div_div is deprecated since 8.17.
+Use Div0.div_div instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanUtf8Roundtrip.v", line 23, characters 9-20:
+Warning: Notation Nat.div_div is deprecated since 8.17.
+Use Div0.div_div instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanUtf8Roundtrip.v", line 25, characters 1-49:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 25, characters 1-49:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 50, characters 5-75:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 50, characters 5-75:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+RESOURCE STOP rssKiB 1264156 availableKiB 2541800
+EXIT -15 seconds 122.89 peakKiB 1264156
+BUILD ScanUtf8Prefix
+File "./ScanUtf8Prefix.v", line 23, characters 0-304:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+Closed under the global context
+EXIT 0 seconds 1.02 peakKiB 465416
+BUILD ScanUtf8Roundtrip
+File "./ScanUtf8Roundtrip.v", line 14, characters 0-170:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 23, characters 9-20:
+Warning: Notation Nat.div_div is deprecated since 8.17.
+Use Div0.div_div instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanUtf8Roundtrip.v", line 23, characters 9-20:
+Warning: Notation Nat.div_div is deprecated since 8.17.
+Use Div0.div_div instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanUtf8Roundtrip.v", line 23, characters 9-20:
+Warning: Notation Nat.div_div is deprecated since 8.17.
+Use Div0.div_div instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanUtf8Roundtrip.v", line 25, characters 1-49:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 25, characters 1-49:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 31, characters 30-53:
+Error: The reference ScanUtf8List.range_true was not found in the current
+environment.
+
+EXIT 1 seconds 2.58 peakKiB 870432
+BUILD ScanUtf8Boundary
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 4.1 peakKiB 473764
+BUILD ScanUtf8Roundtrip
+File "./ScanUtf8Roundtrip.v", line 14, characters 0-170:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 23, characters 9-20:
+Warning: Notation Nat.div_div is deprecated since 8.17.
+Use Div0.div_div instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanUtf8Roundtrip.v", line 23, characters 9-20:
+Warning: Notation Nat.div_div is deprecated since 8.17.
+Use Div0.div_div instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanUtf8Roundtrip.v", line 23, characters 9-20:
+Warning: Notation Nat.div_div is deprecated since 8.17.
+Use Div0.div_div instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanUtf8Roundtrip.v", line 25, characters 1-49:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 25, characters 1-49:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 43, characters 5-75:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 43, characters 5-75:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 46, characters 10-13:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds 4.53 peakKiB 869312
+BUILD ScanUtf8Roundtrip
+File "./ScanUtf8Roundtrip.v", line 14, characters 0-170:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 23, characters 9-20:
+Warning: Notation Nat.div_div is deprecated since 8.17.
+Use Div0.div_div instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanUtf8Roundtrip.v", line 23, characters 9-20:
+Warning: Notation Nat.div_div is deprecated since 8.17.
+Use Div0.div_div instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanUtf8Roundtrip.v", line 23, characters 9-20:
+Warning: Notation Nat.div_div is deprecated since 8.17.
+Use Div0.div_div instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanUtf8Roundtrip.v", line 25, characters 1-49:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 25, characters 1-49:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 43, characters 5-75:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 43, characters 5-75:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 56, characters 10-155:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 56, characters 10-155:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 56, characters 10-155:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 56, characters 10-155:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 56, characters 10-142:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds 6.39 peakKiB 881636
+BUILD ScanUtf8Roundtrip
+File "./ScanUtf8Roundtrip.v", line 14, characters 0-170:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 23, characters 9-20:
+Warning: Notation Nat.div_div is deprecated since 8.17.
+Use Div0.div_div instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanUtf8Roundtrip.v", line 23, characters 9-20:
+Warning: Notation Nat.div_div is deprecated since 8.17.
+Use Div0.div_div instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanUtf8Roundtrip.v", line 23, characters 9-20:
+Warning: Notation Nat.div_div is deprecated since 8.17.
+Use Div0.div_div instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanUtf8Roundtrip.v", line 25, characters 1-49:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 25, characters 1-49:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 43, characters 5-75:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 43, characters 5-75:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 56, characters 10-146:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 56, characters 10-146:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 58, characters 10-177:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 58, characters 10-177:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 59, characters 81-82:
+Error: Cannot infer this placeholder of type "option (list nat)" in
+environment:
+n : nat
+tail : list nat
+Bound : (Z.of_nat n < 1114112)%Z
+Valid : (Z.of_nat n < 55296)%Z \/ (57343 < Z.of_nat n)%Z
+D0 : n = 64 * (n / 64) + n mod 64
+D1 : n / 64 = 64 * (n / 4096) + (n / 64) mod 64
+D2 :
+  n / 4096 =
+  64 *
+  (n /
+   Init.Nat.of_num_uint
+     (Number.UIntDecimal
+        (Decimal.D2
+           (Decimal.D6
+              (Decimal.D2 (Decimal.D1 (Decimal.D4 (Decimal.D4 Decimal.Nil)))))))) +
+  (n / 4096) mod 64
+M0 : n mod 64 < 64
+M1 : (n / 64) mod 64 < 64
+M2 : (n / 4096) mod 64 < 64
+A : 128 <= n
+B : 2048 <= n
+C : (65536 <= Z.of_nat n)%Z
+Value :
+  (240 +
+   n /
+   Init.Nat.of_num_uint
+     (Number.UIntDecimal
+        (Decimal.D2
+           (Decimal.D6
+              (Decimal.D2 (Decimal.D1 (Decimal.D4 (Decimal.D4 Decimal.Nil))))))) -
+   240) *
+  (64 * 4096) + (128 + (n / 4096) mod 64 - 128) * 4096 +
+  (128 + (n / 64) mod 64 - 128) * 64 + (128 + n mod 64) - 128 = n
+
+EXIT 1 seconds 6.59 peakKiB 898768
+BUILD ScanUtf8Roundtrip
+File "./ScanUtf8Roundtrip.v", line 14, characters 0-170:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 23, characters 9-20:
+Warning: Notation Nat.div_div is deprecated since 8.17.
+Use Div0.div_div instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanUtf8Roundtrip.v", line 23, characters 9-20:
+Warning: Notation Nat.div_div is deprecated since 8.17.
+Use Div0.div_div instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanUtf8Roundtrip.v", line 23, characters 9-20:
+Warning: Notation Nat.div_div is deprecated since 8.17.
+Use Div0.div_div instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./ScanUtf8Roundtrip.v", line 25, characters 1-49:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 25, characters 1-49:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 43, characters 5-75:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 43, characters 5-75:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 56, characters 10-146:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 56, characters 10-146:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 58, characters 10-216:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 58, characters 10-216:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 62, characters 10-90:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 62, characters 10-90:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 64, characters 13-93:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Roundtrip.v", line 64, characters 13-93:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 10.76 peakKiB 1005216
+BUILD ScanUtf8Boundary
+File "./ScanUtf8Boundary.v", line 74, characters 3-109:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Boundary.v", line 74, characters 3-109:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./ScanUtf8Boundary.v", line 74, characters 3-109:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 5.07 peakKiB 1005216
+BUILD ScanUtf8Segments
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 1.26 peakKiB 1005216
+BUILD DisplayParsedStrings
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 18.46 peakKiB 1005216
+BUILD ScanDecodedScalars
+File "./ScanDecodedScalars.v", line 48, characters 32-42:
+Error: No such assumption.
+
+EXIT 1 seconds 0.51 peakKiB 423408
+BUILD ScanDecodedScalars
+Closed under the global context
+EXIT 0 seconds 1.51 peakKiB 449892
+BUILD StringStorage
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 1.78 peakKiB 451244
+BUILD DisplayByteStorage
+File "./DisplayByteStorage.v", line 21, characters 0-194:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 8.93 peakKiB 559416
+BUILD DisplayByteName
+File "./DisplayByteName.v", line 16, characters 14-16:
+Error: Syntax error: '.' expected after [gallina] (in [vernac_aux]).
+
+EXIT 1 seconds 0.26 peakKiB 368848
+BUILD DisplayByteName
+Closed under the global context
+EXIT 0 seconds 1.78 peakKiB 474668

@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "source_files": {
+    "upstream-con-leche/ConLeche/Frontend/ExportC.lean": "c8d03e0252ef264cf5dfd5c0bb743434441f9e80f4004041148d9f0aa9c482f6",
+    "upstream-con-leche/ConLeche/Frontend/Scan/Fast.lean": "325e8615e08e057e881ccc00f3b161debf59dc9810105953972b8c7cf37e6e33"
+  },
+  "source_functions": [
+    {
+      "function": "applyFinalLine",
+      "sha256": "4f52a155f0b41b4d3f64c009025996c7ee055a67bb9d737bce00d86142f888ea",
+      "source": "def applyFinalLine (st : StateD) (b : @& ByteArray) (i : USize)\n    (lineNo : Nat) : Except (CheckError \u00d7 Nat) StateD :=\n  match scanLineSpec b i with\n  | .err e => .error (.internal (ScanErr.render \u27e8e.offset - i.toNat, e.what\u27e9), lineNo)\n  | .ok r _ =>\n    match applyLine st r with\n    | .error msg => .error (.internal msg, lineNo)\n    | .ok (.inr v) => .error (v.toError, lineNo)\n    | .ok (.inl st) => .ok st"
+    },
+    {
+      "function": "feedChunk",
+      "sha256": "df35cb628fb915967904872f1db68bab853074f21f25224aee171745c27d4523",
+      "source": "def feedChunk (st : StateD) (b : @& ByteArray) (i : USize) (lineNo : Nat) :\n    Except (CheckError \u00d7 Nat) (StateD \u00d7 Nat \u00d7 USize) :=\n  if _h : i < b.usize then\n    match scanLineSpec b i with\n    | .err e =>\n      if newlineFrom b i then\n        .error (.internal (ScanErr.render \u27e8e.offset - i.toNat, e.what\u27e9), lineNo + 1)\n      else .ok (st, lineNo, i)\n    | .ok r j =>\n      \n      \n      \n      \n      if j == 0 then .ok (st, lineNo, i)\n      else\n        match applyLine st r with\n        | .error msg => .error (.internal msg, lineNo + 1)\n        | .ok (.inr v) => .error (v.toError, lineNo + 1)\n        | .ok (.inl st) =>\n          if _hj : i < j then feedChunk st b j (lineNo + 1)\n          else .error (.internal \"the line scanner made no progress\", lineNo + 1)\n  else .ok (st, lineNo, i)"
+    },
+    {
+      "function": "parseBytes",
+      "sha256": "c05c44c3548805923e8717e2dec012ff0954544930dc325d515584eb8c5980c8",
+      "source": "def parseBytes (b : ByteArray) :\n    Except (CheckError \u00d7 Nat) ParseResultD := do\n  if b.size \u2265 USize.size then throw sizeError\n  let (st, lineNo, tail) \u2190 feedChunk .init b 0 0\n  if tail < b.usize then\n    let st \u2190 applyFinalLine st b tail (lineNo + 1)\n    return .ofState st\n  else\n    return .ofState st"
+    },
+    {
+      "function": "chunkStep",
+      "sha256": "3c8c39d1651a946cd51f7ec102cd7ed40d9a50bf04a6c46d260b3f3137b8d9bc",
+      "source": "def chunkStep (st : StateD) (carry : ByteArray) (lineNo total : Nat) (buf0 : ByteArray) :\n    Except (CheckError \u00d7 Nat) (StateD \u00d7 ByteArray \u00d7 Nat \u00d7 Nat) :=\n  if total + buf0.size \u2265 USize.size then .error sizeError\n  else\n    let buf := if carry.isEmpty then buf0 else carry ++ buf0\n    match feedChunk st buf 0 lineNo with\n    | .error e => .error e\n    | .ok (st, lineNo, tail) =>\n      .ok (st, buf.extract tail.toNat buf.size, lineNo, total + buf0.size)"
+    },
+    {
+      "function": "chunkFinish",
+      "sha256": "8aed0af601aa61ce5ae1be4a806291b72c58340c4133342a71da7b6f52fba23d",
+      "source": "def chunkFinish (st : StateD) (carry : ByteArray) (lineNo : Nat) :\n    Except (CheckError \u00d7 Nat) ParseResultD :=\n  if carry.isEmpty then .ok (.ofState st)\n  else\n    match applyFinalLine st carry 0 (lineNo + 1) with\n    | .error e => .error e\n    | .ok st => .ok (.ofState st)"
+    },
+    {
+      "function": "parseChunks",
+      "sha256": "c7eb15c6b28c915db0eef7626d8c6c650d4b91a8c95b8312ecf7a5f74270c9f9",
+      "source": "def parseChunks (chunks : List ByteArray) :\n    Except (CheckError \u00d7 Nat) ParseResultD :=\n  go .init .empty 0 0 chunks\nwhere\n  go (st : StateD) (carry : ByteArray) (lineNo total : Nat) :\n      List ByteArray \u2192 Except (CheckError \u00d7 Nat) ParseResultD\n    | [] => chunkFinish st carry lineNo\n    | c :: cs =>\n      match chunkStep st carry lineNo total c with\n      | .error e => .error e\n      | .ok (st, carry, lineNo, total) => go st carry lineNo total cs"
+    }
+  ],
+  "paired_driver_equations": [
+    {
+      "start": "Definition scanError",
+      "sha256": "82bab88ec1f689c09d154eec780b0ca1438e2faea4c6c497950fbea10665d8db"
+    },
+    {
+      "start": "Theorem feed_source",
+      "sha256": "1d5477339a9f2f35bdf2996158cacf9e91b3bad5e15256da380833fa7d9d1bf8"
+    },
+    {
+      "start": "Definition finishChunk",
+      "sha256": "969e195fa81ef6f5d4271c847bbf2adfed6c06d3885df521e522f8b227f7b875"
+    }
+  ],
+  "checked_files": {
+    "rocq/ExportFastDriver.v": "fc8746ac596e0f27071143781be66d361a4e0954e7ef66ea0d523b93e919658e",
+    "rocq/ScanFastNewline.v": "b44ae1b00ff4d444470896a945ca6ae3fec859bfa397a510451f4e4068dc1d3a",
+    "rocq/ExportFastDiagnostic.v": "bf8763f9d5f9feeec1c3e0370424638bfa1732922bbbd87f4708ce41a7a46050"
+  },
+  "scope": "Complete source guards, branch/result order, carry extraction and cumulative-count updates checked against explicit paired equations. ScanFastLine is the proved direct modular reader; ExportC.applyLine retains existing reconstructed failure classes. StateD carries source ofState declarations plus internal tables. Kernel proofs establish measured recursion and successful byte/chunk equivalence; native extern linkage and full diagnostic outcome equality are not claimed."
+}

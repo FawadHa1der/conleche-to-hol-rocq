@@ -1,0 +1,44 @@
+{
+  "modules": [
+    "StringCursorFold",
+    "DisplayStringCursor",
+    "ScanDecodedBytes",
+    "DisplayParsedStrings",
+    "ExportReconstructionErrors",
+    "ExportDiagnosticTotal",
+    "ScanUtf8Prefix",
+    "ScanUtf8Roundtrip",
+    "ScanUtf8Boundary",
+    "ScanUtf8Segments"
+  ],
+  "changed_modules": [],
+  "files": {
+    "rocq/StringCursorFold.v": "4799c9f1a89b49619c0d5f089a39239572ec576c30d8a44a9f95ce7ef3ea1098",
+    "rocq/DisplayStringCursor.v": "5260998693ef4235ac659b76e016a59f6e65a80338e4252b60a6af37ce628fcc",
+    "rocq/ScanDecodedBytes.v": "802073431dc82e06ca8f1d7e47eeda1104d050f32f4521ca43ce40527cea92de",
+    "rocq/DisplayParsedStrings.v": "5ebaa75ad5644510e2aa2ba7695e52614e349131f6deba4c31b3f407cf78d938",
+    "rocq/ExportReconstructionErrors.v": "70d771c9168585e7e307e9d770cb24652e515659c5d07cb5abb2657da3ef14c2",
+    "rocq/ExportDiagnosticTotal.v": "a131a47e89e835714b3752638e207e3b39c77165efa2e4b56eec709bdcd6e428",
+    "rocq/ScanUtf8Prefix.v": "568db1d5df8d79d24d8b558b047caa29e731b2e13fe0342e25795b70461c0e2c",
+    "rocq/ScanUtf8Roundtrip.v": "bfe4dbf6152eef88b7fab02bcb0f1a2283a634631675519f49bf02438b626c2a",
+    "rocq/ScanUtf8Boundary.v": "e7c663c15aaf53f0e28c0ed50521e3fbf588dea899b190c985a6fc104cbc9803",
+    "rocq/ScanUtf8Segments.v": "57a7341061684d2d4f54684edcc8bcfc6682a430965c81c63799c2081c8f20f5"
+  },
+  "base": "Audited MAIN2398 (6717e21)",
+  "cache": "/tmp/conleche-render-corrected-main",
+  "compile": "verification/logs/rocq-complete-foundation-transitions-build.log",
+  "transcription_files": {
+    "verification/check_string_iteration_boundary.py": "cfc6bdb89e33212fea8fd5d3db75d491d9c54de7e4fdea49a42c6843ae7f7f41",
+    "verification/logs/string-iteration-source-boundary.json": "b2c1689fbe71391455748302e4f758128c8ae2e82b2ae5d1984b925088649784"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-agua/ConAgua/Scan/StrLink.lean": "f6e8a6f8924527256fc42ea7e63f94ca8ea11df9c4f5d4198c3114b7d4e1e63e"
+  },
+  "audit": "Passed independent MAIN2421 full recursive coqchk over all2421 modules; all four assumption categories empty.",
+  "scope": "Actual pure String byte-position getter/advance/fold and decoded character-list display agree; actual scanned fields and reconstructed names supply validity and byte bounds. Complete actual reconstruction cannot invent scanner errors or port-only invalid-string errors, yielding total concrete guarded-frontend diagnostics with exact class and line. Unicode-scalar encoding roundtrips with arbitrary tail; exact non-continuation boundaries give decoder concatenation and upstream StrLink valid_split/EndsChar valid_append laws without caller byte bounds. Output String storage, native extern/compiler/runtime, general recursive HOL installation and whole x64 acceptance remain separate.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "module_count": 2421,
+    "checkpoint": "verification/logs/rocq-actual-fast-foundation-and-utf8-checkpoint.json"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "versions": {
+    "leanprover/lean4:v4.35.0": {
+      "Init/Data/String/Defs.lean": "d7f1e84682fb033a58cbfc2ff0b717924f2c2a8685688044f18f71d51fd3f471",
+      "Init/Data/String/Length.lean": "b127ae3594da3d05f0ed2f528418b2b221e10f654591dd2ca65f5f946df73058",
+      "Init/Data/String/Iterate.lean": "a31a38318e1bda9493819d72bc48294414ad37c6269a676120b66524088130ba",
+      "Init/Data/String/Basic.lean": "444a567e4aeb1ed8d6ad8001941e3c4a14994c217d4a787e3e5119d4ab623de3",
+      "Init/Data/String/Decode.lean": "5918a53dda9e731ca6508c9ffff485cee4a665256b83354bb799a2f15dcf0085"
+    },
+    "leanprover/lean4:nightly-2026-10-20": {
+      "Init/Data/String/Defs.lean": "d7beb22f6ac68d9550cecd9b74e733c862c0c6a59dc40542ba106f732ba81eb8",
+      "Init/Data/String/Length.lean": "9e5f70594b25c9d51bc370ff0794397930a4212b123f03c8f719034ef297b52f",
+      "Init/Data/String/Iterate.lean": "a31a38318e1bda9493819d72bc48294414ad37c6269a676120b66524088130ba",
+      "Init/Data/String/Basic.lean": "e6ddcfd31d368e032e5492a146803eb2f5b83f931d7aab8d236b22f0ed329005",
+      "Init/Data/String/Decode.lean": "023556bfa2af353c37fef915f723c21e167ae671b1ecb07be2729d26cdb58d43"
+    }
+  },
+  "rocq_sources": {
+    "rocq/StringCursorFold.v": "4799c9f1a89b49619c0d5f089a39239572ec576c30d8a44a9f95ce7ef3ea1098",
+    "rocq/DisplayStringCursor.v": "5260998693ef4235ac659b76e016a59f6e65a80338e4252b60a6af37ce628fcc",
+    "rocq/ScanDecodedBytes.v": "802073431dc82e06ca8f1d7e47eeda1104d050f32f4521ca43ce40527cea92de",
+    "rocq/DisplayParsedStrings.v": "5ebaa75ad5644510e2aa2ba7695e52614e349131f6deba4c31b3f407cf78d938"
+  },
+  "endpoints": [
+    "StringCursorFold.foldFuel_decoded",
+    "StringCursorFold.get_present",
+    "DisplayStringCursor.component_decoded",
+    "DisplayStringCursor.str_decoded",
+    "ScanDecodedBytes.valid",
+    "DisplayParsedStrings.word64_name",
+    "DisplayParsedStrings.word64_safety",
+    "DisplayParsedStrings.word64_quotient",
+    "DisplayParsedStrings.reconstructed_name"
+  ],
+  "scope": "Pinned pure String decoding, length and finite position-iterator loop extraction, preserving exact end equality, first-byte width and decoded getter. The complete loop equals character-list fold on valid UTF8; its erased getter fallback is unreachable. This connects displayed input strings to the existing accumulator semantics. Actual word64 string-bearing fields and reconstructed name components discharge every validity/byte premise. Output String storage representation, native externs and compiler/runtime correspondence remain separate."
+}
