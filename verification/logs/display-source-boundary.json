@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "upstream_name_sha256": "a686507d5d5dfeff2f5c0fc16c1a4827ce52c7524617974f7031b2657e8e1f75",
+  "pinned_char_basic_sha256": "eb172f2a018dae3fcfe1f1d13d3a20f95604781e2cd9d2fee496e35141c5b2fe",
+  "source_declarations": [
+    "Display.unsafeChar",
+    "Display.maxLen",
+    "Display.Acc.piece",
+    "Display.Acc.chars",
+    "Display.Acc.finish",
+    "Display.codeEscape",
+    "Display.Acc.escaped",
+    "Display.str"
+  ],
+  "rocq_sources": {
+    "rocq/DisplayAccumulator.v": "27140bb1280667c2abd3b1e7185d613f50dc7c585491b8be6701dbdbbd085ea0",
+    "rocq/DisplayEscape.v": "eba5c3a401d7c6740b9acfab336de3e0a6b7319c41906c5fb0baf2a90da9c23d"
+  },
+  "endpoints": [
+    "DisplayAccumulator.chars_valid",
+    "DisplayAccumulator.chars_full",
+    "DisplayEscape.upper_refines",
+    "DisplayEscape.codeEscape_ascii",
+    "DisplayEscape.escaped_valid",
+    "DisplayEscape.escaped_full"
+  ],
+  "scope": "Character-list transcription of exact display cap, output accumulation, dropped-character accounting, Unicode unsafe ranges, uppercase UInt32 arithmetic, codepoint escapes and quoted string control. String storage/iterator correspondence, full name rendering and complete frontend error rendering remain separate obligations."
+}

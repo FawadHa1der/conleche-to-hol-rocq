@@ -2416,6 +2416,23 @@ coqc -R . ConLeche ScanCursorHintsWord.v
 coqc -R . ConLeche ScanCursorDefDecl.v
 coqc -R . ConLeche ScanCursorDefDeclWord.v
 coqc -R . ConLeche ScanCursorLineControl.v
+coqc -R . ConLeche ScanDecimalRender.v
+coqc -R . ConLeche ScanDecimalFast.v
+coqc -R . ConLeche ScanErrorRender.v
+coqc -R . ConLeche ExportDiagnosticFields.v
+coqc -R . ConLeche DisplayAccumulator.v
+coqc -R . ConLeche DisplayEscape.v
+coqc -R . ConLeche ScanCursorPayload.v
+coqc -R . ConLeche ScanCursorLineForward.v
+coqc -R . ConLeche ScanFastLineLoop.v
+coqc -R . ConLeche ScanFastLineLoopWord.v
+coqc -R . ConLeche ScanFastLibraryStrName.v
+coqc -R . ConLeche ScanFastLibraryDefDecl.v
+coqc -R . ConLeche ScanCursorSkipWord.v
+coqc -R . ConLeche ScanFastLineNatural.v
+coqc -R . ConLeche ScanFastLibraryLineLoop.v
+coqc -R . ConLeche ScanFastLine.v
+coqc -R . ConLeche ScanFastLineTests.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -4778,6 +4795,23 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.ScanCursorHintsWord \
   ConLeche.ScanCursorDefDecl \
   ConLeche.ScanCursorDefDeclWord \
-  ConLeche.ScanCursorLineControl
+  ConLeche.ScanCursorLineControl \
+  ConLeche.ScanDecimalRender \
+  ConLeche.ScanDecimalFast \
+  ConLeche.ScanErrorRender \
+  ConLeche.ExportDiagnosticFields \
+  ConLeche.DisplayAccumulator \
+  ConLeche.DisplayEscape \
+  ConLeche.ScanCursorPayload \
+  ConLeche.ScanCursorLineForward \
+  ConLeche.ScanFastLineLoop \
+  ConLeche.ScanFastLineLoopWord \
+  ConLeche.ScanFastLibraryStrName \
+  ConLeche.ScanFastLibraryDefDecl \
+  ConLeche.ScanCursorSkipWord \
+  ConLeche.ScanFastLineNatural \
+  ConLeche.ScanFastLibraryLineLoop \
+  ConLeche.ScanFastLine \
+  ConLeche.ScanFastLineTests
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

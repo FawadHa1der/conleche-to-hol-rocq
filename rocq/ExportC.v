@@ -14,7 +14,7 @@ Inductive DeclineReason := UnsafeAxiom | UnsafeOpaque | UnsafeInductive
   | DefinitionSafety (safety : Bytes) | DisagreeingParameters.
 Inductive InvalidReason := DuplicateConstructor | ConstructorCount (listed records : nat)
   | MissingConstructor (name : Name)
-  | ConstructorIndex (name : Name) (actual expected : nat)
+  | ConstructorIndex (name owner : Name) (actual expected : nat)
   | ConstructorOwner (name actual expected : Name)
   | ConstructorFields (name : Name) (fields params telescope : nat)
   | RecursorParameters (name : Name) (actual expected : nat)
@@ -83,7 +83,7 @@ Fixpoint orderTypeCtors (L : Lk) (nPd : nat) (allNames : list Name)
     | None => inl (Invalid (MissingConstructor n))
     | Some c =>
       (match ctorCidx c with None => inr tt | Some ci =>
-        if Nat.eqb ci j then inr tt else inl (Invalid (ConstructorIndex n ci j)) end) ;;_
+        if Nat.eqb ci j then inr tt else inl (Invalid (ConstructorIndex n owner ci j)) end) ;;_
       (match ctorInduct c with None => inr tt | Some iw =>
         iwn <- name L iw ;; if Name_eqb iwn owner then inr tt
         else inl (Invalid (ConstructorOwner n iwn owner)) end) ;;_
