@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-14T09:15:02.137908+00:00",
+  "recorded_utc": "2026-11-14T09:22:40.196855+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -4306,6 +4306,13 @@
       "log": "logs/checker-front-unescape-completion-target-kernel.log",
       "manifest": "x64/checker-front-unescape-completion-checkpoint.json",
       "scope": "Target-only audit with exact audited dependency reuse. Actual pinned UTF8 character/validator and all byte/hex/surrogate helpers execute and return exact source results. Full actual validating-unescape loop and invocation are constructed, with fuel5+2*input length and exact sourceUnescape result, preserving the entire caller state. Strict escape progress comes from the already proved exact physical/source escape bridge, avoiding an artificial extra lookahead-room premise. Original input order, physical endpoint, input length<2^64 and ending+4<2^64 premises remain. No successful-call or callback-execution assumption remains in these endpoints. Whole scan_string, record/frontend initialization and staged checker acceptance remain open."
+    },
+    "x64_literal_front_value_completion": {
+      "command": "Independent2820 target audit with exact2816 audited dependencies and4newtargets",
+      "exit_code": 0,
+      "log": "logs/checker-front-value-completion-target-kernel.log",
+      "manifest": "x64/checker-front-value-completion-checkpoint.json",
+      "scope": "Target-only audit with exact audited dependency reuse. Complete actual scan_string execution now constructs the closing-quote, escaped-byte, UTF8-validity and validating-unescape calls and returns the exact source acceptance cursor at fuel6+2*input length. Every actual sub_val branch also executes: binder, Boolean, natural list, string, and numeric fallback, with exact source field-reader result at fuel18+2*input length. These theorems preserve the entire caller state and require only input length+4<2^64 after actual pinned lookups are discharged. No successful-invocation or callback-result premise remains. Whole sub_rec/line_rec/frontend initialization and staged checker acceptance remain open."
     }
   },
   "latest_source_sha256": {
@@ -10752,7 +10759,13 @@
     "rocq/AguaLFrontSourceUnescapeProgress.v": "c2172bcf0bcc129af624718e6b8cceb40dee5863787fb9c3d2444aea21fa5063",
     "rocq/AguaLFrontSourceUnescapeComplete.v": "9e653688a4faaee0e10a30b3108dc597ae3e4dbe9db432d36ec030acebdbe11b",
     "rocq/AguaLFrontSourceUnescapeBodyComplete.v": "8eec5b463f2689776d4407f55ffc214a709562222f7bf6b1636279b2c2e1b7b2",
-    "rocq/AguaLFrontSourceUnescapeInvocation.v": "72969c4b774dcb2e0f8b3ec82e85ee2596221c12dd995732d7ff01b94f46798d"
+    "rocq/AguaLFrontSourceUnescapeInvocation.v": "72969c4b774dcb2e0f8b3ec82e85ee2596221c12dd995732d7ff01b94f46798d",
+    "verification/x64/checker-front-unescape-completion-checkpoint.json": "0e56d480dc386489d62dedfc6174bbd0c2fd0c773e12d72e91c146b75e854d61",
+    "verification/x64/verify_checker_front_value_completion.py": "ed6bcbcb24783a47b13058900ef3d5dde05ca1d76a9d623eabcc6dcae95b530a",
+    "verification/x64/front_value_completion_checker.py": "c4f5a74f3899b1f21eee4240fbfedf661c599665e1b2c7502e74ca5e424b9311",
+    "rocq/AguaLFrontSourceStringQuoteComplete.v": "58772f3c7db11188360916e30f40fba4ba0c6d3c60402cc7949c4dda1181556b",
+    "rocq/AguaLFrontSourceStringBodyComplete.v": "f5b17ddd3b957bbbda5c7291051fbd48caa5833079f3f069973bd488c308bb01",
+    "rocq/AguaLFrontSourceStringInvocation.v": "0542f3a7ba53d6d8fe467fe52d91609ffa9232587b8c476bf67f2bdf85250bb6"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -14617,7 +14630,7 @@
     "hol_generated_semantics": "logs/hol-checked-constructor-and-stored-case-checkpoint.json",
     "hol_corrected_prelude": "logs/hol-corrected-foundation-prelude-checkpoint.json",
     "x64_generic": "x64/front-unescape-completion-checkpoint.json",
-    "x64_literal_checker": "x64/checker-front-unescape-completion-checkpoint.json",
+    "x64_literal_checker": "x64/checker-front-value-completion-checkpoint.json",
     "remaining": "STATUS.md#remaining-completion-boundaries"
   }
 }
