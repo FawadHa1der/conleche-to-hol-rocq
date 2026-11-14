@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-14T03:38:11.323833+00:00",
+  "recorded_utc": "2026-11-14T03:41:25.836426+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -3641,6 +3641,13 @@
       "log": "logs/checker-front-string-token-target-kernel.log",
       "manifest": "x64/checker-front-string-token-checkpoint.json",
       "scope": "Target-only audit with exact audited dependency reuse. Actual pinned scan_string followed by str_put_esc produces exactly the accepted Scan.naiveStr output in the physical POOL, with exact cursor suffix, UTF8 validity, output count, PoolOK and preservation of every prior pool byte below the old frontier. Actual string allocation also preserves full NameLevelState and both decoded source ID tables under NamePoolBounded, proved separately for initialized storage and maintained by allocation and actual string interning. Complete apply_str and parser/record sequencing, remaining primitives, earlier initialization composition and whole checker acceptance remain open."
+    },
+    "hol_generated_recursive_prefix_closure": {
+      "command": "HOL_KEEP_BUILD=1 HOLLIGHT_DIR=/usr/share/hol-light ./hol-light/verify.sh",
+      "exit_code": 0,
+      "log": "logs/source-closure22-hol.log",
+      "manifest": "logs/hol-generated-recursive-prefix-closure-checkpoint.json",
+      "scope": "Exact loose-index facts, original type closure and the actual recursive IH construction derive closure of generated motives, arbitrary recursive minors and the whole generated prefix. The minor argument uses the actual filtered recursive rows and IH types without an ordinary-field restriction. This supplies checked prefix reader frames from source_generationClosed, retaining explicit original-signature/table closure and major-argument inputs until those are derived from accepted stages. Complete accepted recursor installation and general recursive HOL carrier semantics remain open."
     }
   },
   "latest_source_sha256": {
@@ -3648,7 +3655,7 @@
     "rocq/verify.sh": "5648f291bd6f1d2af2edf8d588fd6c50d83b6b79d829f1bae8ba2c57707925fe",
     "rocq/_CoqProject": "fea21791a2ab1fdc31210a5a62f8f460134c65fd424e2dc298e4236d4e77cd11",
     "hol-light/build_foundation.sh": "e5243ecd343c6bfec2736918a9c5a7112302cc3e21e96c2b4a2dd22ef595acdd",
-    "hol-light/verify.sh": "6bb7f85266352da4b1210efc16c1d5fc190ba12736d2ee486ce5a245b49b1a65",
+    "hol-light/verify.sh": "282417a3f34acc3419df7a18880f082a3abd5bd5353c0ca39f4a71cd113a27fd",
     "hol-light/core_audit.ml": "ff48110179e5731ae4a56aaac6aca230e27392e08b39463342a40e8dca1ea925",
     "hol-light/checker_foundation.ml": "5d43dc97c507106e128b23c374ce467bd7f7ca32519e8431a3ecccf88aae496c",
     "hol-light/con_leche.ml": "0b1b8fc02d3390aa91ff1d849a2b2632bd7f8a66ed93ed8d503ee136e882f272",
@@ -9198,7 +9205,12 @@
     "rocq/AguaLFrontSourceStringBody.v": "7699364b54c08d48df4aa68903d89b33b24da0554c063ee10a6f85555978e1d2",
     "rocq/AguaLFrontSourceStringInterval.v": "b1fc821f1fbe8d86bc70f26ccbc5ffe8773816dd295d9aa14ed74c688688add0",
     "rocq/AguaLFrontSourceStringTokenPut.v": "f5d7b09b26f55de4c1a2409543790643e8a49cf0e25ed18db39eb4b6bc4d6863",
-    "rocq/AguaLFrontSourceStringTables.v": "7e5a5fd6b003f83a1790e0c6a33f4a9e7cd814903d7db85bfd8df453de0786be"
+    "rocq/AguaLFrontSourceStringTables.v": "7e5a5fd6b003f83a1790e0c6a33f4a9e7cd814903d7db85bfd8df453de0786be",
+    "hol-light/source_generated_closure.ml": "25b747fd2ddd121fd39a62d59ce116bf283c73bf939fd6a924f7e4af4b6d2f39",
+    "hol-light/source_generated_type_closure.ml": "0c9694a58fcebb1d9e64dd7e39e877f485cc4bd32dc153b827adce4520f2636f",
+    "hol-light/source_generated_ih.ml": "c687c25bb1099ef1ce1ad12ea1b6684040bdc80c1dae796cc32f9e3829dcec82",
+    "hol-light/source_generated_minor_closure.ml": "3a172b76ebd130bf94ef77f66218f6ae6999926559dde15f91ab2c87dacd4a84",
+    "hol-light/source_generated_prefix_closure.ml": "4d63d4ae9686a384cf48f3f7861a38b66c776a1a187787f29cd3df40c1d9b0e7"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -11656,7 +11668,7 @@
     "hol-light/con_leche.ml": "b9cd76866cb87125cc2963cae26b5365e8829ddc354e8705e63b73fb490e6258",
     "hol-light/core_audit.ml": "25069ad87dfd4602766ef56c6c6650bf6b86fdaffa83d688462678909faf47fc",
     "hol-light/tests.ml": "49ecc89b0604488412c839afb91197baeeb16593c3ee9ea312efc5e266848ee6",
-    "hol-light/verify.sh": "6bb7f85266352da4b1210efc16c1d5fc190ba12736d2ee486ce5a245b49b1a65",
+    "hol-light/verify.sh": "282417a3f34acc3419df7a18880f082a3abd5bd5353c0ca39f4a71cd113a27fd",
     "hol-light/verify_full_frontend.sh": "7417d3f55807719892f921372ff3dfcfe3a2360dccada25b3d4310a87cb29e29",
     "hol-light/zero_install.ml": "e48d4dfc575e7cefcc7f251159dfefc44dda236968fa7333767970c307ad136b",
     "hol-light/set_model_eq.ml": "844bcb26235b4a8d196ac4e8cabf0c8b1028de0ef4f712f7ccdb8b48276d9733",
@@ -12547,7 +12559,12 @@
     "hol-light/source_selected_minor.ml": "f31105c4ad39bad70c55aed12f4f385c295464e048869b0eca2e343b7e18a476",
     "hol-light/source_reading_bounds.ml": "efb59142aa41301f51d503f615ae29dd852098d499377ef597bbc9cfcbb41576",
     "hol-light/source_prefix_read_bounds.ml": "58422456aa613e4f98fadcc3c4e43f9ed67415498c80d79c49e4d1c0e22184da",
-    "hol-light/source_read_motive.ml": "255ecfe3d9ef501d7656a9eb6dda1805ffa8f6ae733e5b3324c785e7ff05d8cd"
+    "hol-light/source_read_motive.ml": "255ecfe3d9ef501d7656a9eb6dda1805ffa8f6ae733e5b3324c785e7ff05d8cd",
+    "hol-light/source_generated_closure.ml": "25b747fd2ddd121fd39a62d59ce116bf283c73bf939fd6a924f7e4af4b6d2f39",
+    "hol-light/source_generated_type_closure.ml": "0c9694a58fcebb1d9e64dd7e39e877f485cc4bd32dc153b827adce4520f2636f",
+    "hol-light/source_generated_ih.ml": "c687c25bb1099ef1ce1ad12ea1b6684040bdc80c1dae796cc32f9e3829dcec82",
+    "hol-light/source_generated_minor_closure.ml": "3a172b76ebd130bf94ef77f66218f6ae6999926559dde15f91ab2c87dacd4a84",
+    "hol-light/source_generated_prefix_closure.ml": "4d63d4ae9686a384cf48f3f7861a38b66c776a1a187787f29cd3df40c1d9b0e7"
   },
   "latest_hol_prelude_replay": {
     "status": "passed",
@@ -12558,7 +12575,7 @@
   },
   "current_checked_boundaries": {
     "rocq_main": "logs/rocq-complete-parser-errors-and-byte-output-checkpoint.json",
-    "hol_generated_semantics": "logs/hol-ordinary-branch-and-reading-frames-checkpoint.json",
+    "hol_generated_semantics": "logs/hol-generated-recursive-prefix-closure-checkpoint.json",
     "hol_corrected_prelude": "logs/hol-corrected-foundation-prelude-checkpoint.json",
     "x64_generic": "x64/front-string-token-checkpoint.json",
     "x64_literal_checker": "x64/checker-front-string-token-checkpoint.json",
