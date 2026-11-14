@@ -51516,3 +51516,134 @@ while it is expected to have type
   Some (length (ExportRoundsChunkOffsets.recsOf width b))".
 
 EXIT 1 seconds 0.25 peakKiB 398460
+BUILD ExportOwnerAcceptedWindow
+File "./ExportOwnerAcceptedWindow.v", line 25, characters 0-232:
+Error:
+The following term contains unresolved implicit arguments:
+  (fun (_ : ?T) (g : GSt) (bs : list (list nat)) (W : ExportRoundsWindow.Win)
+     (vs : list ExportOwnerStart.Payload)
+     (ps : list ExportRoundsFinishing.FinPart) =>
+   {|
+     prior := ExportRoundsFinishing.published (prior g) W ps;
+     counters := ExportRoundsWindow.cEnd W;
+     declarations := declarations g ++ ExportRoundsFinishing.joinD ps;
+     lineNo := lineNo g + lineCount vs;
+     total := total g + ExportRoundsByteWindow.byteSize bs
+   |})
+More precisely: 
+- ?T: Cannot infer the type of width.
+
+EXIT 1 seconds 0.51 peakKiB 450880
+BUILD ExportOwnerAcceptedWindow
+Closed under the global context
+EXIT 0 seconds 1.27 peakKiB 487232
+BUILD ExportOwnerBegin
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 467524
+BUILD ExportOwnerCommit
+Closed under the global context
+EXIT 0 seconds 1.26 peakKiB 482356
+BUILD ExportOwnerSerial
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 463064
+BUILD ExportOwnerStream
+Closed under the global context
+EXIT 0 seconds 1.26 peakKiB 485716
+BUILD SourceOwnerFrontend
+Closed under the global context
+EXIT 0 seconds 8.81 peakKiB 1115608
+BUILD SourceCompleteOwner
+RESOURCE STOP rssKiB 1281224 availableKiB 5396716
+EXIT -15 seconds 1.78 peakKiB 1281224
+BUILD SourceCompleteOwner
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 32.6 peakKiB 2805924
+BUILD ExportRoundsByteExecution
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 460684
+BUILD ExportRoundsGlobalExecution
+File "./ExportRoundsGlobalExecution.v", line 36, characters 156-160:
+Error:
+In environment
+defaults : ExportRoundsZero.ExportRoundsZero.Defaults
+width : nat
+g : GSt
+bs : list (list nat)
+W : ExportRoundsWindow.Win
+ps : list FinPart
+old : StateD
+Reached :
+  ExportStreamReached.ExportStreamReached.Reached width old [] 
+    (lineNo g) (total g)
+HeldOld :
+  ExportRoundsHolds.Holds old (ExportRoundsPages.tabs (prior g)) (counters g)
+DeclsOld : st_decls old = declarations g
+Prior :
+  ExportRoundsWindowPublication.PriorInv (prior g) (ExportRoundsWindow.c0 W)
+Inv : WinInv defaults width (prior g) bs W
+Start : ExportRoundsWindow.c0 W = counters g
+Finished : AllFinished defaults width (prior g) bs W ps
+Positive : 0 < length bs
+Size : total g + ExportRoundsByteWindow.byteSize bs < width
+GlobalNext : GOK width (ExportRoundsGlobalWindow.after width g bs W ps)
+Held :
+  ExportRoundsHolds.Holds
+    (ExportRoundsToTable.ExportRoundsToTable.toState 
+       (prior g) (ExportRoundsWindow.c0 W) (declarations g))
+    (ExportRoundsPages.tabs (prior g)) (ExportRoundsWindow.c0 W)
+Full :
+  forall c : nat, c < length bs -> ExportRoundsAssembly.fullAt W c = true
+Declarations :
+  forall (c : nat) (b : list nat),
+  nth_error bs c = Some b ->
+  exists ds : list Syntax.Declaration,
+    ExportRoundsDeclarations.chunkDecls (prior g) W c
+      (ExportRoundsChunkOffsets.recsOf width b) =
+    Some ds
+Ends :
+  forall b : list nat,
+  In b bs ->
+  ExportRoundsByteWindow.scanEnds b (ExportStreamScan.scanChunk width b) =
+  true
+Owners : 0 < length ps
+P' := published (prior g) W ps : ExportRoundsPages.Prior
+Equal :
+  P' =
+  ExportRoundsWindowPublication.prior_after defaults (prior g) W (length ps)
+View : ExportRoundsWindowGoodTables.View (prior g) W P'
+The term "Held" has type
+ "ExportRoundsHolds.Holds
+    (ExportRoundsToTable.ExportRoundsToTable.toState 
+       (prior g) (ExportRoundsWindow.c0 W) (declarations g))
+    (ExportRoundsPages.tabs (prior g)) (ExportRoundsWindow.c0 W)"
+while it is expected to have type
+ "ExportRoundsHolds.Holds (ExportOwnerFallback.state g)
+    (ExportRoundsPages.tabs (prior g)) (ExportRoundsWindow.c0 W)".
+
+EXIT 1 seconds 0.26 peakKiB 460684
+BUILD ExportRoundsGlobalExecution
+Closed under the global context
+EXIT 0 seconds 1.26 peakKiB 481740
+BUILD ExportOwnerCommitExecution
+Closed under the global context
+EXIT 0 seconds 1.26 peakKiB 485772
+BUILD ExportOwnerProvenance
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 1.26 peakKiB 485772
+BUILD ExportOwnerSerialInput
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 453848
+BUILD ExportOwnerStreamInput
+Closed under the global context
+EXIT 0 seconds 1.26 peakKiB 484040
+BUILD SourceOwnerInput
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 17.16 peakKiB 1134744
+BUILD ExportOwnerInputBytes
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 16.12 peakKiB 656760

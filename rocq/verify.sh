@@ -2650,6 +2650,19 @@ coqc -R . ConLeche ExportOwnerStart.v
 coqc -R . ConLeche ExportOwnerFinish.v
 coqc -R . ConLeche ExportOwnerRound.v
 coqc -R . ConLeche ExportOwnerCollected.v
+coqc -R . ConLeche ExportStateEquiv.v
+coqc -R . ConLeche ExportStreamEquiv.v
+coqc -R . ConLeche ExportSourceReached.v
+coqc -R . ConLeche ExportRoundsFallbackState.v
+coqc -R . ConLeche ExportOwnerFallback.v
+coqc -R . ConLeche ExportOwnerRounds.v
+coqc -R . ConLeche ExportOwnerAcceptedWindow.v
+coqc -R . ConLeche ExportOwnerBegin.v
+coqc -R . ConLeche ExportOwnerCommit.v
+coqc -R . ConLeche ExportOwnerSerial.v
+coqc -R . ConLeche ExportOwnerStream.v
+coqc -R . ConLeche SourceOwnerFrontend.v
+coqc -R . ConLeche SourceCompleteOwner.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5246,6 +5259,19 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.ExportOwnerStart \
   ConLeche.ExportOwnerFinish \
   ConLeche.ExportOwnerRound \
-  ConLeche.ExportOwnerCollected
+  ConLeche.ExportOwnerCollected \
+  ConLeche.ExportStateEquiv \
+  ConLeche.ExportStreamEquiv \
+  ConLeche.ExportSourceReached \
+  ConLeche.ExportRoundsFallbackState \
+  ConLeche.ExportOwnerFallback \
+  ConLeche.ExportOwnerRounds \
+  ConLeche.ExportOwnerAcceptedWindow \
+  ConLeche.ExportOwnerBegin \
+  ConLeche.ExportOwnerCommit \
+  ConLeche.ExportOwnerSerial \
+  ConLeche.ExportOwnerStream \
+  ConLeche.SourceOwnerFrontend \
+  ConLeche.SourceCompleteOwner
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
