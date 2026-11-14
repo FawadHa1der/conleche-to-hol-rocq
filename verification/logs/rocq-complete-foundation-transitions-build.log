@@ -50208,3 +50208,140 @@ EXIT 1 seconds 0.25 peakKiB 314820
 BUILD ExportRoundsKeysPush
 Closed under the global context
 EXIT 0 seconds 0.5 peakKiB 423156
+BUILD ExportRoundsKeysPush
+File "./ExportRoundsKeysPush.v", line 49, characters 34-39:
+Error:
+In environment
+values : list nat
+bound : nat
+Last : bound = S (nth (length values - 1) values 0)
+i : nat
+Found : nth_error values (length values - 1) = Some i
+The term "Found" has type "nth_error values (length values - 1) = Some i"
+while it is expected to have type "nat".
+
+EXIT 1 seconds 0.25 peakKiB 410124
+BUILD ExportRoundsKeysPush
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 425484
+BUILD ExportRoundsZeroLookup
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.52 peakKiB 440584
+BUILD ExportRoundBuilderRefinement
+Closed under the global context
+EXIT 0 seconds 0.26 peakKiB 423712
+BUILD ExportRoundsBuilder
+File "./ExportRoundsBuilder.v", line 67, characters 9-22:
+Error: The variable length_repeat was not found in the current environment.
+
+EXIT 1 seconds 0.25 peakKiB 409888
+BUILD ExportRoundsBuilder
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.52 peakKiB 426156
+BUILD ExportRoundsZero
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 441268
+BUILD ExportRoundsRecordKeys
+EXIT 0 seconds 0.25 peakKiB 343028
+BUILD ExportRoundsZeroInvariant
+File "./ExportRoundsZeroInvariant.v", line 21, characters 47-52:
+Error: No product even after head-reduction.
+
+EXIT 1 seconds 0.5 peakKiB 425920
+BUILD ExportRoundsZeroInvariant
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 442268
+BUILD ExportRoundsBuilderShape
+File "./ExportRoundsBuilderShape.v", line 33, characters 60-70:
+Error: No such assumption.
+
+EXIT 1 seconds 0.25 peakKiB 347784
+BUILD ExportRoundsBuilderShape
+File "./ExportRoundsBuilderShape.v", line 33, characters 61-71:
+Error: No such assumption.
+
+EXIT 1 seconds 0.25 peakKiB 346248
+BUILD ExportRoundsBuilderShape
+File "./ExportRoundsBuilderShape.v", line 33, characters 82-87:
+Error:
+In environment
+A : Type
+t : TB A
+values : list nat
+id : nat
+value : A
+waiting : bool
+Rep : ExportRoundsKeysRep.Rep (keys A t) values
+Strict : ExportRoundsKeysFind.ExportRoundsKeysFind.Strict values
+Last : ExportRoundsKeysPush.ExportRoundsKeysPush.LastCounter values (bound t)
+LateLength : length (late t) = length (data t)
+SlotLength : length (slots t) = length (data t)
+Slots :
+  forall k : nat,
+  k < length (data t) ->
+  ExportRoundsChunkTable.byteN (late t) k = 1 ->
+  nth k (slots t) 0 < pending t
+Unique : ExportRoundsBuilderShape.Unique A t
+k, k' : nat
+Bound : k < length (data t) + 1
+Bound' : k' < length (data t) + 1
+Late : nth k (late t) 0 = 1
+Late' : nth k' (late t) 0 = 1
+Equal :
+  nth k (slots t) 0 =
+  nth k' (slots t ++ [if waiting then pending t else 0]) 0
+H : k < length (data t)
+H0 : k' < length (data t)
+The term "Equal" has type
+ "nth k (slots t) 0 =
+  nth k' (slots t ++ [if waiting then pending t else 0]) 0"
+while it is expected to have type "nth k (slots t) 0 = nth k' (slots t) 0".
+
+EXIT 1 seconds 0.25 peakKiB 351984
+BUILD ExportRoundsBuilderShape
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 424456
+BUILD ExportRoundsZeroShape
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 440820
+BUILD ExportRoundsCounterOrder
+File "./ExportRoundsCounterOrder.v", line 8, characters 11-13:
+Error: Syntax error: [ident_decl] expected after [def_token] (in [gallina]).
+
+EXIT 1 seconds 0.25 peakKiB 331216
+BUILD ExportRoundsCounterOrder
+File "./ExportRoundsCounterOrder.v", line 17, characters 126-131:
+Error: No such hypothesis: Found
+
+EXIT 1 seconds 0.25 peakKiB 351700
+BUILD ExportRoundsCounterOrder
+File "./ExportRoundsCounterOrder.v", line 44, characters 35-40:
+Error: The variable le_at was not found in the current environment.
+
+EXIT 1 seconds 0.25 peakKiB 425688
+BUILD ExportRoundsCounterOrder
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 443728
+BUILD ExportRoundsTagged
+File "./ExportRoundsTagged.v", line 68, characters 6-14:
+Error: Unknown existential variable.
+
+EXIT 1 seconds 0.51 peakKiB 427200
+BUILD ExportRoundsTagged
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.52 peakKiB 427860
+BUILD ExportRoundsGood
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 442120
+BUILD ExportRoundsGoodTables
+File "./ExportRoundsGoodTables.v", line 18, characters 11-31:
+Error: Unable to find an instance for the variable G.
+
+EXIT 1 seconds 0.25 peakKiB 338952
+BUILD ExportRoundsGoodTables
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 443068

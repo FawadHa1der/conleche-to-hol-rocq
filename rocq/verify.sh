@@ -2566,6 +2566,16 @@ coqc -R . ConLeche ExportRoundsPublishedOutside.v
 coqc -R . ConLeche ExportRoundsPublishedSlots.v
 coqc -R . ConLeche ExportRoundsPublishedLookup.v
 coqc -R . ConLeche ExportRoundsPublishedInputs.v
+coqc -R . ConLeche ExportRoundBuilders.v
+coqc -R . ConLeche ExportRoundBuilderRefinement.v
+coqc -R . ConLeche ExportRoundsKeysPush.v
+coqc -R . ConLeche ExportRoundsZeroLookup.v
+coqc -R . ConLeche ExportRoundsBuilder.v
+coqc -R . ConLeche ExportRoundsBuilderShape.v
+coqc -R . ConLeche ExportRoundsZero.v
+coqc -R . ConLeche ExportRoundsRecordKeys.v
+coqc -R . ConLeche ExportRoundsZeroInvariant.v
+coqc -R . ConLeche ExportRoundsZeroShape.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5078,6 +5088,16 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.ExportRoundsPublishedOutside \
   ConLeche.ExportRoundsPublishedSlots \
   ConLeche.ExportRoundsPublishedLookup \
-  ConLeche.ExportRoundsPublishedInputs
+  ConLeche.ExportRoundsPublishedInputs \
+  ConLeche.ExportRoundBuilders \
+  ConLeche.ExportRoundBuilderRefinement \
+  ConLeche.ExportRoundsKeysPush \
+  ConLeche.ExportRoundsZeroLookup \
+  ConLeche.ExportRoundsBuilder \
+  ConLeche.ExportRoundsBuilderShape \
+  ConLeche.ExportRoundsZero \
+  ConLeche.ExportRoundsRecordKeys \
+  ConLeche.ExportRoundsZeroInvariant \
+  ConLeche.ExportRoundsZeroShape
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

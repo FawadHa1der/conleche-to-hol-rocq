@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-14T04:59:34.001075+00:00",
+  "recorded_utc": "2026-11-14T05:15:28.772112+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -3811,12 +3811,25 @@
       "log": "logs/checker-front-key-value-target-kernel.log",
       "manifest": "x64/checker-front-key-value-checkpoint.json",
       "scope": "Target-only audit with exact audited dependency reuse. Computes pinned Fn0877 key_end and Fn1669 value_at and Fn1522 slot_nat definitions and lookups, including all256 actual key class bytes. Proves complete successful physical invocations equal the exact indexed source scanners and preserve state. Key scanner includes escaped/control/unterminated failure and arbitrary incoming cursor; value_at requires a valid closing cursor. Composes actual successful nonzero key_end with value_at to derive that cursor bound, requiring only physical input length below2^64. A successful nonzero actual numeric slot additionally recovers the exact source JSON-number parse and enforces key-position progress. Member/record parsing, initialization and complete checker acceptance remain open."
+    },
+    "rocq_first_round_storage_and_execution": {
+      "command": "Verify2511 prior pairs, compile10 additions and recursively kernel-check2521 modules",
+      "exit_code": 0,
+      "log": "logs/rocq-first-round-storage-and-execution-kernel.log",
+      "manifest": "logs/rocq-first-round-storage-and-execution-checkpoint.json",
+      "scope": "Actual first-round table builders, r0Look and round0Go are transcribed with exact anomaly/defer/success branches. A checked source equation recovers indexed recursion from the list-tail implementation. Successful error-polymorphic builders refine the serial builders. Every non-anomalous round0 run derives its exact record keys, strict order, final counters, first keys, array lengths, bounded late slots and injective late-slot numbering. Fillers are explicit Inhabited parameters. String-byte decoding is an explicit representation extension; its error branch is irrelevant on valid source strings. These are reviewed pure-source transcriptions, not a cross-language compiler proof. Entry-value Good semantics, pending-record provenance, later rounds, accepted-window geometry, owner protocol and native execution remain separate."
+    },
+    "rounds_zero_boundary": {
+      "command": "python3 verification/check_rounds_zero_boundary.py",
+      "exit_code": 0,
+      "log": "logs/rounds-zero-source-boundary.json",
+      "scope": "Actual first-round table builders, r0Look and round0Go are transcribed with exact anomaly/defer/success branches. A checked source equation recovers indexed recursion from the list-tail implementation. Successful error-polymorphic builders refine the serial builders. Every non-anomalous round0 run derives its exact record keys, strict order, final counters, first keys, array lengths, bounded late slots and injective late-slot numbering. Fillers are explicit Inhabited parameters. String-byte decoding is an explicit representation extension; its error branch is irrelevant on valid source strings. These are reviewed pure-source transcriptions, not a cross-language compiler proof. Entry-value Good semantics, pending-record provenance, later rounds, accepted-window geometry, owner protocol and native execution remain separate."
     }
   },
   "latest_source_sha256": {
     ".gitignore": "3825cfb3882e456a024b27ef8b7ae3db89a92ee9a13c1acaa6f24dbb42c3b810",
-    "rocq/verify.sh": "ec41c7a9e14d53f3647f3c849d0d2a8c8e22317f43983caad3eb74d9ac98e30c",
-    "rocq/_CoqProject": "b4667bef3e8b14d29461b5a0a5dca74ac9f1faa0b193f3aff4d46cc204502a31",
+    "rocq/verify.sh": "01305b96491a1e01371b44014e4b4809afe2882848baee7d68e703d40d759dc9",
+    "rocq/_CoqProject": "4fc23cd140e80a641bc1482ed99a84c376c6ba035ac4fa8d09ff22265bd260aa",
     "hol-light/build_foundation.sh": "e5243ecd343c6bfec2736918a9c5a7112302cc3e21e96c2b4a2dd22ef595acdd",
     "hol-light/verify.sh": "2a987fe32b74e6ab361d1f15c25d7d0d0f0dfe039e88e09b0e54d324727e3ef9",
     "hol-light/core_audit.ml": "ff48110179e5731ae4a56aaac6aca230e27392e08b39463342a40e8dca1ea925",
@@ -9571,7 +9584,19 @@
     "rocq/AguaLFrontSourceKeyScan.v": "533c5df6c0cd38988e904ebfe9abaad2ecd436ea721162ee3b71dd8222fc4bf0",
     "rocq/AguaLFrontSourceKeyEnd.v": "c042feebeb9b2c93e5acf520ef50f69976d004248694655dbf4073033a99ee42",
     "rocq/AguaLFrontSourceValueAt.v": "d2b7d8f4f7031433732b283daf911184830e30dff94985fedbcb44b50eba59b6",
-    "rocq/AguaLFrontSourceSlotNat.v": "0d971032c3773f7733e3c13e104c7f0d45757cbc7985663d4760fa1a065a55ec"
+    "rocq/AguaLFrontSourceSlotNat.v": "0d971032c3773f7733e3c13e104c7f0d45757cbc7985663d4760fa1a065a55ec",
+    "rocq/ExportRoundBuilders.v": "d07e904581f2e56b4f44ee250fea666b51bd72eef42cb25800ecdc68f473cd28",
+    "rocq/ExportRoundBuilderRefinement.v": "4a87dee4a973aa7752477b870dc8905dfdb25f9607350f71a4acec44762f1d7a",
+    "rocq/ExportRoundsKeysPush.v": "04e8d031dde415ad60c064c1100061bb8ecb11cae0409b3b911825233da45a10",
+    "rocq/ExportRoundsZeroLookup.v": "7c0aa3737b63e891c12e4adedf3b9c8ee22483a98af649c3718bc9ef58e8437a",
+    "rocq/ExportRoundsBuilder.v": "e403d071a28574247f577f611ccb509bddf9c02aafd18198347ef579c0ed66e7",
+    "rocq/ExportRoundsBuilderShape.v": "4b9bc940c235603c37ecc2d192711874056181e28c7735f43cb8f38b68e14e31",
+    "rocq/ExportRoundsZero.v": "eda61156341b8cba2c8c5b18631064090642e7899a976c52e21030881f11186a",
+    "rocq/ExportRoundsRecordKeys.v": "2b94e9c93fe4915cf0e1e6fa6fb799c4bd9259ba177cec9669dbf60f9178c8c7",
+    "rocq/ExportRoundsZeroInvariant.v": "de7383c9583fcf57b8ae9c5253915a2f161ab87c31a5a5f3a7b118df80fa1c74",
+    "rocq/ExportRoundsZeroShape.v": "b9a954f88c8886b64b4e14e5d290dadd2a0217c70d9f384557f449782caa8ac5",
+    "verification/check_rounds_zero_boundary.py": "c5f5daccfafb14a673160484ea15c56291c80cc8397ca77b895df0eca1789504",
+    "verification/logs/rounds-zero-source-boundary.json": "bd83712155d53bf47325be5778ba9e1e658b135485c321147ba2ccbe7cc27aee"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -12085,8 +12110,18 @@
     "rocq/ExportRoundsPublishedSlots.v": "01c13f9fce319171c1648ab087ed67b4f8f7bc575d376fec2226ce79de7719e1",
     "rocq/ExportRoundsPublishedLookup.v": "affddb776ac35b1be15fb01f5168c64e16574440866535c1b8319107beee18fa",
     "rocq/ExportRoundsPublishedInputs.v": "82bde914fa467c80bd66758fb81be8e1019aed235594f0ccab137f28a4f5c7ab",
-    "rocq/verify.sh": "ec41c7a9e14d53f3647f3c849d0d2a8c8e22317f43983caad3eb74d9ac98e30c",
-    "rocq/_CoqProject": "b4667bef3e8b14d29461b5a0a5dca74ac9f1faa0b193f3aff4d46cc204502a31"
+    "rocq/ExportRoundBuilders.v": "d07e904581f2e56b4f44ee250fea666b51bd72eef42cb25800ecdc68f473cd28",
+    "rocq/ExportRoundBuilderRefinement.v": "4a87dee4a973aa7752477b870dc8905dfdb25f9607350f71a4acec44762f1d7a",
+    "rocq/ExportRoundsKeysPush.v": "04e8d031dde415ad60c064c1100061bb8ecb11cae0409b3b911825233da45a10",
+    "rocq/ExportRoundsZeroLookup.v": "7c0aa3737b63e891c12e4adedf3b9c8ee22483a98af649c3718bc9ef58e8437a",
+    "rocq/ExportRoundsBuilder.v": "e403d071a28574247f577f611ccb509bddf9c02aafd18198347ef579c0ed66e7",
+    "rocq/ExportRoundsBuilderShape.v": "4b9bc940c235603c37ecc2d192711874056181e28c7735f43cb8f38b68e14e31",
+    "rocq/ExportRoundsZero.v": "eda61156341b8cba2c8c5b18631064090642e7899a976c52e21030881f11186a",
+    "rocq/ExportRoundsRecordKeys.v": "2b94e9c93fe4915cf0e1e6fa6fb799c4bd9259ba177cec9669dbf60f9178c8c7",
+    "rocq/ExportRoundsZeroInvariant.v": "de7383c9583fcf57b8ae9c5253915a2f161ab87c31a5a5f3a7b118df80fa1c74",
+    "rocq/ExportRoundsZeroShape.v": "b9a954f88c8886b64b4e14e5d290dadd2a0217c70d9f384557f449782caa8ac5",
+    "rocq/verify.sh": "01305b96491a1e01371b44014e4b4809afe2882848baee7d68e703d40d759dc9",
+    "rocq/_CoqProject": "4fc23cd140e80a641bc1482ed99a84c376c6ba035ac4fa8d09ff22265bd260aa"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",
@@ -13050,7 +13085,7 @@
     "kernel_log_sha256": "f738b5fd4b6396170b63760aa457c2adbc91673c2d656fd543117822bf4eb6e1"
   },
   "current_checked_boundaries": {
-    "rocq_main": "logs/rocq-complete-rounds-table-publication-checkpoint.json",
+    "rocq_main": "logs/rocq-first-round-storage-and-execution-checkpoint.json",
     "hol_generated_semantics": "logs/hol-normalization-state-and-recursive-operator-checkpoint.json",
     "hol_corrected_prelude": "logs/hol-corrected-foundation-prelude-checkpoint.json",
     "x64_generic": "x64/front-key-value-checkpoint.json",
