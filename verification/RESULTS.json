@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-14T09:04:00.812625+00:00",
+  "recorded_utc": "2026-11-14T09:04:52.530618+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -4272,6 +4272,13 @@
       "log": "logs/checker-front-sequence-completion-target-kernel.log",
       "manifest": "x64/checker-front-sequence-completion-checkpoint.json",
       "scope": "Target-only audit with exact audited dependency reuse. Constructed invocations of the actual pinned scan_nat_list, has_escape and str_close return their exact source ScanCursor counterparts and preserve the entire caller state. Natural-list and closing-quote invocations use explicit input-sized fuels; has_escape uses any positive fuel. Source comparison assumes actual input length<2^64. Execution of the two string helpers itself needs no data-size premise. No successful invocation or assumed subcall result is required. Whole scan_string, record/frontend initialization and staged checker acceptance remain open."
+    },
+    "hol_checked_constructor_and_stored_case": {
+      "command": "HOL_KEEP_BUILD=1 HOLLIGHT_DIR=/usr/share/hol-light ./hol-light/verify.sh",
+      "exit_code": 0,
+      "log": "logs/source-checked10-hol.log",
+      "manifest": "logs/hol-checked-constructor-and-stored-case-checkpoint.json",
+      "scope": "Actual accepted constructor return guards derive the raw and canonical index metadata for the class own self-universe instance. The normalized checked RHS has its selected-motive codomain at the actual normalized indices; the constructed named constructor value computes the required injection in the frozen fitting. Strict and Prop-valued stored cases satisfy the resulting case computation without an independent output-agreement premise. Named-prefix and contextual fitting, general recursive branch/leaf membership and installation, large-Prop indexed recovery, general monotonicity/accessibility and the full semantic fold remain open."
     }
   },
   "latest_source_sha256": {
@@ -4279,7 +4286,7 @@
     "rocq/verify.sh": "99658cd459558c6ad27ebda3f936d139f2c1feb82da060344d6b14e0fec1eb9d",
     "rocq/_CoqProject": "9c96a9c0f1c9517853da17c00f7a243855dda5c90d6b2e147209ca9cee63a858",
     "hol-light/build_foundation.sh": "e5243ecd343c6bfec2736918a9c5a7112302cc3e21e96c2b4a2dd22ef595acdd",
-    "hol-light/verify.sh": "30d0ec099e5cf9594f53e279cf7dd24c7f8cc464dd5fbab809a31c41806aea8d",
+    "hol-light/verify.sh": "2ca30e57ac57217f4f3162c967cfa457ef2fdfe8d54dc4aa7f8d31a786883a24",
     "hol-light/core_audit.ml": "ff48110179e5731ae4a56aaac6aca230e27392e08b39463342a40e8dca1ea925",
     "hol-light/checker_foundation.ml": "5d43dc97c507106e128b23c374ce467bd7f7ca32519e8431a3ecccf88aae496c",
     "hol-light/con_leche.ml": "0b1b8fc02d3390aa91ff1d849a2b2632bd7f8a66ed93ed8d503ee136e882f272",
@@ -10669,7 +10676,14 @@
     "verification/x64/front-sequence-completion-checkpoint.json": "f79b58986e5d73a4707bee73be6b15d83ab16731c402f84340aa158fa8ad0146",
     "verification/x64/checker-front-member-completion-checkpoint.json": "ba7541f804db6d5dcadb3867df31d7e07bc8829866e9d768f9ecb3632f0c82be",
     "verification/x64/verify_checker_front_sequence_completion.py": "c27144421036b0644a35698d7da26f2088fddfaf50c010392527ef74b60f9bcd",
-    "verification/x64/front_sequence_completion_checker.py": "843c7e723fa2aa5f788e68ac7e8e2d3c94c9e5dadd35b986eb4d4c7b4a31d5d3"
+    "verification/x64/front_sequence_completion_checker.py": "843c7e723fa2aa5f788e68ac7e8e2d3c94c9e5dadd35b986eb4d4c7b4a31d5d3",
+    "hol-light/source_checked_index_parts.ml": "72f7d7144142595da73d4e245ab79a5699ab0084c27c2987bfc61c41bbd7df8d",
+    "hol-light/source_checked_canonical_indices.ml": "7486c68bae40ccb51027f6eda22e9bccde74c4f66f45c651a81bad78ed0fb226",
+    "hol-light/source_checked_contextual_indices.ml": "48877584ea58587a94c8b4919d5f704869f0ef74ae2a5f066ec6d62c07ae0704",
+    "hol-light/source_checked_contextual_fields.ml": "b3b755c11eb505375c9b426ec7d3432d18c56022e3bb3a950927c480ca4b9eee",
+    "hol-light/source_checked_normalized_contract.ml": "973f64d5d30ace3722fc2bcbc0de79dbff46b1711f0be6f1950540d270c5f8be",
+    "hol-light/source_constructed_rule_contract.ml": "85f4a2b696da9cd201673c2286663e0e135bc0cbbec5407851cf627f1621a937",
+    "hol-light/source_stored_case_computation.ml": "961ddec52d21f4938296f97a5e22c3bdba715c31d81c88e66a8d4629f4695d6a"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -13360,7 +13374,7 @@
     "hol-light/con_leche.ml": "b9cd76866cb87125cc2963cae26b5365e8829ddc354e8705e63b73fb490e6258",
     "hol-light/core_audit.ml": "25069ad87dfd4602766ef56c6c6650bf6b86fdaffa83d688462678909faf47fc",
     "hol-light/tests.ml": "49ecc89b0604488412c839afb91197baeeb16593c3ee9ea312efc5e266848ee6",
-    "hol-light/verify.sh": "30d0ec099e5cf9594f53e279cf7dd24c7f8cc464dd5fbab809a31c41806aea8d",
+    "hol-light/verify.sh": "2ca30e57ac57217f4f3162c967cfa457ef2fdfe8d54dc4aa7f8d31a786883a24",
     "hol-light/verify_full_frontend.sh": "7417d3f55807719892f921372ff3dfcfe3a2360dccada25b3d4310a87cb29e29",
     "hol-light/zero_install.ml": "e48d4dfc575e7cefcc7f251159dfefc44dda236968fa7333767970c307ad136b",
     "hol-light/set_model_eq.ml": "844bcb26235b4a8d196ac4e8cabf0c8b1028de0ef4f712f7ccdb8b48276d9733",
@@ -14493,7 +14507,14 @@
     "hol-light/source_recorded_lfp_ctor_coverage.ml": "96c4b6b704500816ada5793c84b0bc30627499f3e77ff98ff4e7ee1f1cea6a4b",
     "hol-light/source_stored_lfp_domain_state.ml": "0a6b2ae4bc4fab2c29ad1278d7c17aec5372f383f0fc567315394f259d0ac39d",
     "hol-light/source_accepted_domain_coverage.ml": "f324b2bfcc2a22eda936046b31a9efa30dd428b603fd5d61ec26f821995d06ee",
-    "hol-light/source_accepted_recursive_maps.ml": "3e5be49692ca3c58130e7536d84ff2208977c5f72e7ad5e0a3982b5e27653252"
+    "hol-light/source_accepted_recursive_maps.ml": "3e5be49692ca3c58130e7536d84ff2208977c5f72e7ad5e0a3982b5e27653252",
+    "hol-light/source_checked_index_parts.ml": "72f7d7144142595da73d4e245ab79a5699ab0084c27c2987bfc61c41bbd7df8d",
+    "hol-light/source_checked_canonical_indices.ml": "7486c68bae40ccb51027f6eda22e9bccde74c4f66f45c651a81bad78ed0fb226",
+    "hol-light/source_checked_contextual_indices.ml": "48877584ea58587a94c8b4919d5f704869f0ef74ae2a5f066ec6d62c07ae0704",
+    "hol-light/source_checked_contextual_fields.ml": "b3b755c11eb505375c9b426ec7d3432d18c56022e3bb3a950927c480ca4b9eee",
+    "hol-light/source_checked_normalized_contract.ml": "973f64d5d30ace3722fc2bcbc0de79dbff46b1711f0be6f1950540d270c5f8be",
+    "hol-light/source_constructed_rule_contract.ml": "85f4a2b696da9cd201673c2286663e0e135bc0cbbec5407851cf627f1621a937",
+    "hol-light/source_stored_case_computation.ml": "961ddec52d21f4938296f97a5e22c3bdba715c31d81c88e66a8d4629f4695d6a"
   },
   "latest_hol_prelude_replay": {
     "status": "passed",
@@ -14504,7 +14525,7 @@
   },
   "current_checked_boundaries": {
     "rocq_main": "logs/rocq-cached-view-knot-checkpoint.json",
-    "hol_generated_semantics": "logs/hol-generated-indices-and-recursive-operator-maps-checkpoint.json",
+    "hol_generated_semantics": "logs/hol-checked-constructor-and-stored-case-checkpoint.json",
     "hol_corrected_prelude": "logs/hol-corrected-foundation-prelude-checkpoint.json",
     "x64_generic": "x64/front-sequence-completion-checkpoint.json",
     "x64_literal_checker": "x64/checker-front-sequence-completion-checkpoint.json",
