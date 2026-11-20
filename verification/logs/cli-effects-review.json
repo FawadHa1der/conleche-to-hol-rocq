@@ -1,0 +1,38 @@
+{
+  "recorded_utc": "2026-11-20T17:56:40.201614+00:00",
+  "kind": "source review for pending IO-effect refinement; not a proof",
+  "source": "upstream-con-leche/Main.lean",
+  "sha256": "24a07e43e1a32b76bc94038942962a8ab055fcd819916e83c74bcea0fcc5909f",
+  "observations": [
+    {
+      "line": 380,
+      "behavior": "The two environment-variable writes are in a try; its error handler writes a diagnostic and returns 3. That handler diagnostic write is not itself caught."
+    },
+    {
+      "line": 400,
+      "behavior": "Help is tested before parseArgs and returns 0 without reading an input; it is not a file acceptance."
+    },
+    {
+      "line": 427,
+      "behavior": "The main run-body catch uses a best-effort diagnostic and returns 3."
+    },
+    {
+      "line": 482,
+      "behavior": "The outer main flushes stdout then stderr outside the run catch. Do not assume run totality implies the complete process wrapper cannot throw."
+    },
+    {
+      "line": 486,
+      "behavior": "Drain failures are swallowed after both flushes."
+    },
+    {
+      "line": 487,
+      "behavior": "Process exit occurs after flushes and drain. The standard run verdicts 0/1/2/3 fit UInt8."
+    }
+  ],
+  "remaining": [
+    "Model exact IO effects and failure paths before claiming complete CLI/process refinement.",
+    "Preserve the actual uncaught outer-flush behavior; do not silently strengthen it from source comments.",
+    "Carry actual parsed declaration count, selected mode and accepted checker result into stdout.",
+    "Restore complete checker error payload rendering; current BlockError sites intentionally erase display strings."
+  ]
+}

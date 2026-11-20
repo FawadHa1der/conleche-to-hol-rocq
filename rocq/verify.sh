@@ -2905,6 +2905,17 @@ coqc -R . ConLeche SourceCliArgs.v
 coqc -R . ConLeche SourceCliArgsFacts.v
 coqc -R . ConLeche SourceCliRun.v
 coqc -R . ConLeche SourceCompleteCli.v
+coqc -R . ConLeche SourceCliFileSelection.v
+coqc -R . ConLeche SourceAcceptedOutput.v
+coqc -R . ConLeche SourceDriverReport.v
+coqc -R . ConLeche SourceCliReport.v
+coqc -R . ConLeche SourceCompleteCliReport.v
+coqc -R . ConLeche SourceProcessEffects.v
+coqc -R . ConLeche SourceProcessTraceFacts.v
+coqc -R . ConLeche SourceProcessRun.v
+coqc -R . ConLeche SourceProcessMain.v
+coqc -R . ConLeche SourceProcessAcceptance.v
+coqc -R . ConLeche SourceAcceptedProcess.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5756,6 +5767,17 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceCliArgs \
   ConLeche.SourceCliArgsFacts \
   ConLeche.SourceCliRun \
-  ConLeche.SourceCompleteCli
+  ConLeche.SourceCompleteCli \
+  ConLeche.SourceCliFileSelection \
+  ConLeche.SourceAcceptedOutput \
+  ConLeche.SourceDriverReport \
+  ConLeche.SourceCliReport \
+  ConLeche.SourceCompleteCliReport \
+  ConLeche.SourceProcessEffects \
+  ConLeche.SourceProcessTraceFacts \
+  ConLeche.SourceProcessRun \
+  ConLeche.SourceProcessMain \
+  ConLeche.SourceProcessAcceptance \
+  ConLeche.SourceAcceptedProcess
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
