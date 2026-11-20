@@ -1,0 +1,39 @@
+{
+  "recorded_utc": "2026-11-20T19:07:27.897752+00:00",
+  "status": "target_checks_passed_pending_full_recursive_audit",
+  "modules": [
+    "SourceDiagnosticEqualityBasics",
+    "SourceDiagnosticQuick",
+    "SourceDiagnosticStructures",
+    "SourceDiagnosticDelta",
+    "SourceDiagnosticLazy",
+    "SourceDiagnosticStuck",
+    "SourceDiagnosticEquality",
+    "SourceDiagnosticExecutable",
+    "SourceDiagnosticDriver"
+  ],
+  "files": {
+    "rocq/SourceDiagnosticEqualityBasics.v": "1c5123ef36435bbf860e9cd8f48bf3837c89b60049ef6ce5eb6946b307685c01",
+    "rocq/SourceDiagnosticQuick.v": "e7def5bc10f897c7fa261712ac0aa6b1217bf946ab0ff9bea59a19896f5de350",
+    "rocq/SourceDiagnosticStructures.v": "39e261d75f31ba66b2362f60a6180ee79bdb458f37b65dbe0c4479c7f07043d5",
+    "rocq/SourceDiagnosticDelta.v": "8548e96fba655e6ef987512be368d8adadb4a031b79812c947dc99990085cba9",
+    "rocq/SourceDiagnosticLazy.v": "870032942604dc66568c6902165fc598ec172ce3a509bda4df4fd6c5ff983cc5",
+    "rocq/SourceDiagnosticStuck.v": "8da8cfd8ec2a7d81b89a065dca5493cd31729012ec286ce6db4a6871eb42f1f8",
+    "rocq/SourceDiagnosticEquality.v": "4f397947134478b2a8a9b12d001c821b2ebdb20a21bf14fad8d863201caa4160",
+    "rocq/SourceDiagnosticExecutable.v": "cfd846e795467b9eee3e56eb16d7a4039b6b2efb7dd648f07f6e921ff52bc01c",
+    "rocq/SourceDiagnosticDriver.v": "547675d60702e0dd73ef1e50bbc174b2f478c797a441fd7d717a1e707b31cc99"
+  },
+  "compile": "verification/logs/rocq-diagnostic-knot-target.log",
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Cached/CoreC.lean": "f7bdd72ecebd4e80e20b6069dd2b0ff0e0c12d79d2d7341b76f70827c2deccc8",
+    "upstream-con-leche/ConLeche/Cached/StateC.lean": "3572a3df97e104c5e1d8c474d04a23199bca5b517e1014802911c19c5b0ddb04",
+    "upstream-con-leche/ConLeche/Kernel/Core.lean": "d619e0f34e2356fe7bf52211603b441521304fd6f0bfd65ada93fb25d3518264"
+  },
+  "scope": "The complete rich cached six-slot recursive core is constructed, with exact source diagnostics and pointwise erasure proved by fuel induction, including eager-tower transitions and hereditary infer-only inference. Equality covers quick/binder certificates, structure/unit/proposition/eta cases, constant/app/string congruence, native and hint-controlled delta loops, projections and all fallback branches. SourceDiagnosticDriver instantiates the actual two-phase fold with this constructed core; acceptance and cache successors correspond without any recursive-slot relatedness hypothesis. The rich immediate declaration/general-inductive implementation remains an explicit parameter, so this is not yet the complete diagnostic frontend. Full IO/file/telemetry composition, native runtime/compiler linkage and remaining HOL/x64 semantics remain open.",
+  "audit": "Passed independent MAIN2907 full recursive coqchk over all2907 modules; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "module_count": 2907,
+    "checkpoint": "verification/logs/rocq-diagnostic-knot-closure-checkpoint.json"
+  }
+}

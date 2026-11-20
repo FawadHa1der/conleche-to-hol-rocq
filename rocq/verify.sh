@@ -2953,6 +2953,15 @@ coqc -R . ConLeche SourceDiagnosticMajor.v
 coqc -R . ConLeche SourceDiagnosticFire.v
 coqc -R . ConLeche SourceDiagnosticHeadReduction.v
 coqc -R . ConLeche SourceDiagnosticCoreLoop.v
+coqc -R . ConLeche SourceDiagnosticEqualityBasics.v
+coqc -R . ConLeche SourceDiagnosticQuick.v
+coqc -R . ConLeche SourceDiagnosticStructures.v
+coqc -R . ConLeche SourceDiagnosticDelta.v
+coqc -R . ConLeche SourceDiagnosticLazy.v
+coqc -R . ConLeche SourceDiagnosticStuck.v
+coqc -R . ConLeche SourceDiagnosticEquality.v
+coqc -R . ConLeche SourceDiagnosticExecutable.v
+coqc -R . ConLeche SourceDiagnosticDriver.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5852,6 +5861,15 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceDiagnosticMajor \
   ConLeche.SourceDiagnosticFire \
   ConLeche.SourceDiagnosticHeadReduction \
-  ConLeche.SourceDiagnosticCoreLoop
+  ConLeche.SourceDiagnosticCoreLoop \
+  ConLeche.SourceDiagnosticEqualityBasics \
+  ConLeche.SourceDiagnosticQuick \
+  ConLeche.SourceDiagnosticStructures \
+  ConLeche.SourceDiagnosticDelta \
+  ConLeche.SourceDiagnosticLazy \
+  ConLeche.SourceDiagnosticStuck \
+  ConLeche.SourceDiagnosticEquality \
+  ConLeche.SourceDiagnosticExecutable \
+  ConLeche.SourceDiagnosticDriver
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
