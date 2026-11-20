@@ -2886,6 +2886,16 @@ coqc -R . ConLeche CachedReferenceChecks.v
 coqc -R . ConLeche SourceComputedReferencePool.v
 coqc -R . ConLeche SourceComputedReferenceFrontend.v
 coqc -R . ConLeche SourceCompleteComputedReferences.v
+coqc -R . ConLeche CachedPoolReferenceWorkerFrames.v
+coqc -R . ConLeche SourcePoolTasks.v
+coqc -R . ConLeche SourcePoolTaskInvariant.v
+coqc -R . ConLeche SourcePoolTaskCollected.v
+coqc -R . ConLeche SourcePoolTaskSpawn.v
+coqc -R . ConLeche SourcePoolTaskWait.v
+coqc -R . ConLeche SourcePoolTaskExecute.v
+coqc -R . ConLeche SourceTaskPool.v
+coqc -R . ConLeche SourceTaskFrontend.v
+coqc -R . ConLeche SourceCompleteTasks.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5718,6 +5728,16 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.CachedReferenceChecks \
   ConLeche.SourceComputedReferencePool \
   ConLeche.SourceComputedReferenceFrontend \
-  ConLeche.SourceCompleteComputedReferences
+  ConLeche.SourceCompleteComputedReferences \
+  ConLeche.CachedPoolReferenceWorkerFrames \
+  ConLeche.SourcePoolTasks \
+  ConLeche.SourcePoolTaskInvariant \
+  ConLeche.SourcePoolTaskCollected \
+  ConLeche.SourcePoolTaskSpawn \
+  ConLeche.SourcePoolTaskWait \
+  ConLeche.SourcePoolTaskExecute \
+  ConLeche.SourceTaskPool \
+  ConLeche.SourceTaskFrontend \
+  ConLeche.SourceCompleteTasks
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

@@ -54504,3 +54504,135 @@ EXIT 1 seconds 0.51 peakKiB 438580
 BUILD SourcePoolTaskCollected
 Closed under the global context
 EXIT 0 seconds 0.51 peakKiB 458388
+BUILD SourcePoolTaskSpawn
+File "./SourcePoolTaskSpawn.v", line 32, characters 88-107:
+Error: Found no subterm matching "w <? length (P.workers p)"
+in the current goal.
+
+EXIT 1 seconds 0.5 peakKiB 441488
+BUILD SourcePoolTaskSpawn
+1 goal
+  
+  mode : Syntax.CheckMode
+  fe : SourceIndex.SourceIndex.Indexed
+  pcs : list CachedPending.CachedPending.Pending
+  p : P.State
+  w : nat
+  out : P.State
+  Tick : P.tick mode fe pcs w p = Some out
+  t : CachedPoolReferences.Worker
+  At : nth_error (CachedPoolReferences.workers p) w = Some t
+  Inside : (w <? length (P.workers p)) = true
+  ============================
+  (if
+    w <?
+    SourcePoolTasks.spawned
+      {|
+        pool := p;
+        SourcePoolTasks.spawned := length (P.workers p);
+        waiting := true;
+        joined := 0;
+        gathered := []
+      |}
+   then
+    option_map
+      (withPool
+         {|
+           pool := p;
+           SourcePoolTasks.spawned := length (P.workers p);
+           waiting := true;
+           joined := 0;
+           gathered := []
+         |})
+      (P.tick mode fe pcs w p)
+   else None) =
+  Some
+    {|
+      pool := out;
+      SourcePoolTasks.spawned := length (P.workers out);
+      waiting := true;
+      joined := 0;
+      gathered := []
+    |}
+File "./SourcePoolTaskSpawn.v", line 34, characters 1-20:
+Error: Found no subterm matching "w <? length (P.workers p)"
+in the current goal.
+
+EXIT 1 seconds 0.5 peakKiB 440992
+BUILD SourcePoolTaskSpawn
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 455904
+BUILD SourcePoolTaskWait
+File "./SourcePoolTaskWait.v", line 29, characters 8-31:
+Error:
+In environment
+mode : Syntax.CheckMode
+fe : SourceIndex.SourceIndex.Indexed
+pcs : list CachedPending.CachedPending.Pending
+fuel : nat
+IHfuel : forall s : State, Runs mode fe pcs s (drain fuel s)
+s, out : State
+Wait : wait s = Some out
+The term "Wait" has type "wait s = Some out"
+while it is expected to have type "Action".
+
+EXIT 1 seconds 0.25 peakKiB 441140
+BUILD SourcePoolTaskWait
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 457044
+BUILD SourcePoolTaskExecute
+File "./SourcePoolTaskExecute.v", line 32, characters 12-32:
+Error: Found no subterm matching
+"SourcePoolTasks.finish pcs
+   (SourcePoolTaskWait.drain
+      (length (P.workers (CachedReferenceChecks.state mode fe pcs jobs)))
+      (before mode fe pcs jobs))"
+in the current goal.
+
+EXIT 1 seconds 0.5 peakKiB 444948
+BUILD SourcePoolTaskExecute
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.76 peakKiB 475708
+BUILD SourceTaskPool
+Closed under the global context
+EXIT 0 seconds 2.01 peakKiB 1010660
+BUILD SourceTaskFrontend
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 9.3 peakKiB 1262576
+BUILD SourceCompleteTasks
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 31.89 peakKiB 2811668
+BUILD SourceSerialCheckLoop
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 451348
+BUILD SourceDriverPhases
+Closed under the global context
+EXIT 0 seconds 2.51 peakKiB 1079868
+BUILD SourceCliNat
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 1.51 peakKiB 445648
+BUILD SourceCliArgs
+EXIT 0 seconds 0.25 peakKiB 422948
+BUILD SourceCliArgsFacts
+File "./SourceCliArgsFacts.v", line 39, characters 86-90:
+Error:
+In environment
+a : Args
+hw, n : nat
+Jobs : jobs a = Some n
+Count : forall n0 : nat, Some n = Some n0 -> 0 < n0
+The term "Jobs" has type "jobs a = Some n" while it is expected to have type
+ "Some n = Some n".
+
+EXIT 1 seconds 0.25 peakKiB 423220
+BUILD SourceCliArgsFacts
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 438516
