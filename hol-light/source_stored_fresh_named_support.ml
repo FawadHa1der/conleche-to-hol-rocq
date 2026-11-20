@@ -1,0 +1,71 @@
+(* Executed fresh group checking constructs the named container field's
+   actual carrier accessibility, with every stored row derived internally. *)
+open Con_leche;;
+open Source_stored_fresh_frame_support;;
+open Source_stored_executed_key_finite;;
+open Source_nested_relation_drop;;
+open Source_stored_key_validity;;
+open Source_nested_variable_types;;
+open Source_nested_telescope_context;;
+let SOURCE_LFP_FRESH_NAMED_SUPPORT = prove
+ (`!S D cval env us ds grp hi phi r ctx fuel prog st st' outer K n seed ni ty names indices kb rel0 blocks.
+   SetTheory S /\ source_callsSound S cval env phi r /\ source_whnfFrames r env /\
+   GradedEnvModel S env cval /\ source_envScoped env /\ source_ctxNumParams ctx<=hi /\
+   source_lfpConstructorDomains S D env /\ source_lfpCtorSyntax D env /\
+   source_lfpCtorReturnGuards D env /\ source_lfpCtorResults D env /\ source_lfpTableShape D /\
+   source_retainedNames(source_lfpFrozenValues D)(source_lfpFrozenEnv D)cval env /\
+   LENGTH ds=LENGTH(source_lfpParams D) /\
+   (!c. MEM c(MAP FST grp) <=> MEM c(source_lfpNames D)) /\ ALL(source_frame hi)ds /\
+   source_keysAll K st /\ source_lfpFormerRecord S D env cval /\ source_ctxFind ctx=Env_find env /\
+   hi=source_hiAt ctx(LENGTH(outer:source_nest_hole list)) /\
+   prog=APPEND(REVERSE(source_groupNews us ds hi grp))outer /\
+   source_nestedRelationFrame S ctx(source_lfpLevel D(Level_substFn phi(source_lfpLparams D)us))outer(hi+kb)rel0 /\
+   source_nthOption(source_lfpNames D)seed=SOME n /\
+   source_nestInstType ctx hi(SourceNestKey n us ds)=INR(ni,ty) /\
+   source_nestGrowGroup ctx hi us ds names[(n,ty)]=INR grp /\
+   source_nestedVariableTypes S cval env phi rel0(hi+kb)(mkAppN(EConst n us)(APPEND ds indices)) /\
+   LENGTH indices=ni /\ ALL(\a. ~source_nestOcc(source_ctxNames ctx)(source_ctxNumParams ctx)hi a)indices /\
+   source_lfpSupportedState S env cval blocks /\ MEM D blocks /\
+   (!d rel' e before out. source_keysAll K before /\
+     source_nestedRelationFrame S ctx(source_lfpLevel D(Level_substFn phi(source_lfpLparams D)us))prog d rel' /\
+     source_nestedVariableTypes S cval env phi rel' d e /\ source_nestPos r env ctx fuel prog d 0 e before=INR out ==>
+     source_keysAll K(SND(SND out)) /\ source_nestedFieldConclusion S cval env phi ctx
+      (source_lfpLevel D(Level_substFn phi(source_lfpLparams D)us))prog d(FST(SND out))
+      (source_closedOccurrence ctx prog d)rel') /\ source_lfpFieldBounds S D /\
+   source_nestFrame ctx r env(source_nestPos r env ctx fuel)outer hi us ds(LENGTH ds)grp st=INR st' ==>
+   source_keysAll K st' /\
+   source_nestedFieldConclusion S cval env phi ctx(Level_eval phi(source_ctxSort ctx))outer(hi+kb)
+    (mkAppN(EConst n us)(APPEND ds indices))(source_closedOccurrence ctx outer(hi+kb))rel0`,
+
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  SUBGOAL_THEN `source_nestedRelationFrame S ctx(source_lfpLevel D(Level_substFn phi(source_lfpLparams D)us))outer hi(source_dropRel kb rel0)` ASSUME_TAC THENL
+   [MATCH_MP_TAC SOURCE_NESTED_RELATION_DROP THEN ASM_REWRITE_TAC[];ALL_TAC] THEN
+  MP_TAC(SPECL[`S:st_ops`;`D:source_lfp_datum`;`cval:kname->(kname->num)->V`;`env:kenv`;`us:klevel list`;
+    `ds:kexpr list`;`grp:(kname#kexpr)list`;`hi:num`;`phi:kname->num`;`r:source_calls`;`ctx:source_nest_ctx`;`fuel:num`;
+    `prog:source_nest_hole list`;`st:source_nest_state`;`st':source_nest_state`;`source_closedOccurrence ctx outer hi`;
+    `source_dropRel kb rel0`;`outer:source_nest_hole list`;`K:source_nest_key->bool`;`n:kname`;`seed:num`;
+    `ni:num`;`ty:kexpr`;`names:kname list`;`indices:kexpr list`;`kb:num`;`rel0:(num->V)->(num->V)->bool`]
+     SOURCE_LFP_FRESH_FRAME_SUPPORT) THEN
+  ANTS_TAC THENL [ASM_REWRITE_TAC[];DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC(LABEL_TAC "row_support"))] THEN
+  ASM_REWRITE_TAC[] THEN
+  SUBGOAL_THEN `?cv caps. source_lfpFormerEntry D env seed n cv caps /\ cv_lparams cv=source_lfpLparams D`
+   (X_CHOOSE_THEN `cv:constant_val`(X_CHOOSE_THEN `caps:ind_caps` STRIP_ASSUME_TAC)) THENL
+   [ASM_MESON_TAC[SOURCE_LFP_FORMER_RECORD;SOURCE_LFP_FORMER_SYNTAX;SOURCE_LFP_FORMER_ENTRY;SOURCE_LFP_LEVEL_PARAMS_LOOKUP];ALL_TAC] THEN
+  MP_TAC(SPECL[`S:st_ops`;`D:source_lfp_datum`;`env:kenv`;`cval:kname->(kname->num)->V`;`seed:num`;`n:kname`;
+    `cv:constant_val`;`caps:ind_caps`;`phi:kname->num`;`us:klevel list`;`ds:kexpr list`;`indices:kexpr list`;
+    `ctx:source_nest_ctx`;`outer:source_nest_hole list`;`hi:num`;`kb:num`;`ni:num`;`ty:kexpr`;`grp:(kname#kexpr)list`;
+    `rel0:(num->V)->(num->V)->bool`;`blocks:source_lfp_datum list`;`names:kname list`]SOURCE_LFP_EXECUTED_KEY_FINITE_CONCLUSION) THEN
+  ANTS_TAC THENL
+   [ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
+     [ASM_MESON_TAC[GEM_LEGACY];
+      ASM_MESON_TAC[SOURCE_NESTED_VARIABLE_TYPED];
+      ASM_MESON_TAC[SOURCE_NESTED_RELATION_FRAME];
+      MAP_EVERY X_GEN_TAC[`a:num`;`j:num`] THEN STRIP_TAC THEN
+      USE_THEN "row_support"(MP_TAC o SPECL[`a:num`;`j:num`;`EL j(source_lfpFields D a)`]) THEN
+      ANTS_TAC THENL [ASM_REWRITE_TAC[SOURCE_NTH_OPTION_RUN];ALL_TAC] THEN
+      SUBGOAL_THEN `source_keyValid kb rel0=(\sigma. source_dropRel kb rel0 sigma sigma)` SUBST1_TAC THENL
+       [MATCH_MP_TAC SOURCE_KEY_VALID_SELF THEN ASM_MESON_TAC[SOURCE_NESTED_RELATION_FRAME];ASM_REWRITE_TAC[]]];
+    ASM_REWRITE_TAC[]]);;
+let source_stored_fresh_named_support_theorems=["SOURCE_LFP_FRESH_NAMED_SUPPORT",SOURCE_LFP_FRESH_NAMED_SUPPORT];;
+let ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith("Nonclosed theorem "^name);
+ Printf.printf "[SOURCE STORED FRESH NAMED SUPPORT VERIFIED] %s\n%!" name)source_stored_fresh_named_support_theorems;;
