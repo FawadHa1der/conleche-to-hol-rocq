@@ -28,25 +28,26 @@ Definition success{k}(op:Op k):Value k->Prop:=match op with
 Definition Reply k:=(Text+Value k)%type.
 Definition GoodReply{k}(op:Op k)(reply:Reply k):Prop:=match reply with
  |inl _=>fallible op=true|inr value=>success op value end.
-CoInductive Program(A:Type):Type:=Return(value:A)|Raise(error:Text)
+CoInductive Program(A:Type):Type:=Return(value:A)|Raise(error:Text)|Panic(message:Text)
  |Call(k:Kind)(op:Op k)(next:Reply k->Program A)|Exit(code:nat).
 Arguments Return{A} _.
 Arguments Raise{A} _.
+Arguments Panic{A} _.
 Arguments Call{A k} _ _.
 Arguments Exit{A} _.
 Definition observe{A}(p:Program A):Program A:=match p with
- |Return value=>Return value|Raise error=>Raise error
+ |Return value=>Return value|Raise error=>Raise error|Panic message=>Panic message
  |Call op next=>Call op next|Exit code=>Exit code end.
 Lemma observe_eq A(p:Program A):observe p=p.
 Proof. destruct p;reflexivity. Qed.
 CoFixpoint bind{A B}(p:Program A)(next:A->Program B):Program B:=match p with
- |Return value=>next value|Raise error=>Raise error|Exit code=>Exit code
+ |Return value=>next value|Raise error=>Raise error|Panic message=>Panic message|Exit code=>Exit code
  |Call op continuation=>Call op(fun reply=>bind(continuation reply)next)end.
 CoFixpoint catch{A}(p:Program A)(handler:Text->Program A):Program A:=match p with
- |Return value=>Return value|Raise error=>handler error|Exit code=>Exit code
+ |Return value=>Return value|Raise error=>handler error|Panic message=>Panic message|Exit code=>Exit code
  |Call op continuation=>Call op(fun reply=>catch(continuation reply)handler)end.
 Lemma bind_unfold A B(p:Program A)(next:A->Program B):bind p next=match p with
- |Return value=>next value|Raise error=>Raise error|Exit code=>Exit code
+ |Return value=>next value|Raise error=>Raise error|Panic message=>Panic message|Exit code=>Exit code
  |Call op continuation=>Call op(fun reply=>bind(continuation reply)next)end.
 Proof.
  rewrite <-(observe_eq _ (bind p next));destruct p;try reflexivity.
@@ -103,7 +104,7 @@ Theorem bind_normal_inv A B(p:Program A)(next:A->Program B)trace value:
  exists returned before after,trace=before++after /\
  Runs p before(Normal returned) /\ Runs(next returned)after(Normal value).
 Proof.
- revert p;induction trace as[|event trace IH];intro p;destruct p as[returned|error|k op continuation|code];
+ revert p;induction trace as[|event trace IH];intro p;destruct p as[returned|error|message|k op continuation|code];
  rewrite bind_unfold;intro Run.
  all:try solve[exists returned,[],[];repeat split;[constructor|exact Run]].
  all:try solve[exists returned,[],(event::trace);repeat split;[constructor|exact Run]].

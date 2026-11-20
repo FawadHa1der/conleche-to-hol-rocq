@@ -1,0 +1,60 @@
+{
+  "recorded_utc": "2026-11-20T22:47:31.167831+00:00",
+  "status": "target_checks_passed_pending_full_recursive_audit",
+  "modules": [
+    "SourceIOTraceFacts",
+    "SourceIOControl",
+    "SourceIORun",
+    "SourceIOMain",
+    "SourceStats",
+    "SourceStatsRss",
+    "SourceIOPanic",
+    "SourceStatsIO"
+  ],
+  "changed_prior_modules": [
+    "SourceIOEffects"
+  ],
+  "recompiled_prior_modules": [
+    "SourceIOEffects",
+    "SourceSerialIO",
+    "SourceDiagnosticSerialIO",
+    "SourceSerialFoundation"
+  ],
+  "files": {
+    "rocq/SourceIOTraceFacts.v": "3b7400c706264c8c1629af87470ffd165b1107d1b1451576eaf5368dc32e6675",
+    "rocq/SourceIOControl.v": "d21285fb8da3917d98c55f08f7acd6fa446845407c8ef9247989979398d30d84",
+    "rocq/SourceIORun.v": "331cec7a3ef65530258df641db37dabe28c814963da0eb411acb0d5020f82716",
+    "rocq/SourceIOMain.v": "b36b5f84fd66c9e9d0817a79adc6a33bd4b2f62d3ce65033d5504a3f5550a269",
+    "rocq/SourceStats.v": "7754fb9f385a25309ced9015e5bbf9a8427f44cb23f7d13ccba46e56417a45a1",
+    "rocq/SourceStatsRss.v": "227e94db488d9e347835dc90e9847a09a3188226281eb0e76b6509050840e9b3",
+    "rocq/SourceIOPanic.v": "da67ff19c3bf0d82013229c602ea8965961fd2b5abb14a302151d694fb1e2bcd",
+    "rocq/SourceStatsIO.v": "d0af54d076a3061024f719a94ceaf342c73d2d0e70764844899ec53fad8a0118",
+    "rocq/SourceIOEffects.v": "b552b40637dea041dce60884f7116f40fc0a3a7d325483457ec3319b078fcae2"
+  },
+  "compile": "verification/logs/rocq-typed-process-stats-target.log",
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/Stats.lean": "1142d636a799e79f3fd3fba415c49b1c9593bcdcf3fd22308aa809f2e01fdc6b",
+    "upstream-con-leche/ConLeche/Driver/Run.lean": "60ba6cb9bfb5afe6c10f17f9786370faf50cf25cd5b8281e47e61a0a4a53638d",
+    "upstream-con-leche/ConLeche/Frontend/Stream.lean": "58a9dbd60b9ae17fd7ebfef42ca682234520152279eef8c33a0616109553f847",
+    "upstream-con-leche/Main.lean": "24a07e43e1a32b76bc94038942962a8ab055fcd819916e83c74bcea0fcc5909f"
+  },
+  "pinned_toolchain_review": {
+    "version": "leanprover/lean4:v4.35.0",
+    "source_sha256": {
+      "Init/Data/String/Slice.lean": "a96d590d6fe8328167b9867de39112af96446cc8426351278b85d87a7040b7c1",
+      "Init/Data/String/Search.lean": "d3c892c7a01d61b0ceff64ff7d1ab6c21500fb8a609eb3be70d368b4f33a596e",
+      "Init/Data/Char/Basic.lean": "eb172f2a018dae3fcfe1f1d13d3a20f95604781e2cd9d2fee496e35141c5b2fe"
+    },
+    "observations": [
+      "String/Slice.toNat! panics on invalid natural text; it does not throw an IO.Error.",
+      "Char.isWhitespace is space/tab/CR/LF; Char.isDigit is ASCII decimal."
+    ]
+  },
+  "scope": "Typed source IO retains separate normal, IO-error, terminal-exit and panic observations. Finite-trace inversion connects the exact setup/catch/flush/drain/main wrappers to the body: exit zero requires body zero under explicit non-exit and UInt8-range premises. Runtime panics propagate through bind/catch and main without becoming an IO error or verdict. The exact source WStats/PoolRep accumulators and formatting, top-five bounds, first VmHWM line and pinned toNat! panic are modeled. printStats executes phase/pool lines, RSS read, optional RSS output and flush in source order; output IO failures propagate and malformed RSS aborts. The serial checker/foundation endpoint is recompiled against this conservative explicit-panic extension. Primitive foundation/metatheory parameters remain explicit. Full checkMain phase/worker timing integration, parallel rich-error provenance, OS/native runtime refinement, remaining HOL semantics and full native artifact acceptance remain open.",
+  "audit": "Passed independent MAIN2943 full recursive coqchk over all2943 modules; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "module_count": 2943,
+    "checkpoint": "verification/logs/rocq-typed-process-stats-closure-checkpoint.json"
+  }
+}

@@ -2990,6 +2990,14 @@ coqc -R . ConLeche SourceIOEffects.v
 coqc -R . ConLeche SourceSerialIO.v
 coqc -R . ConLeche SourceDiagnosticSerialIO.v
 coqc -R . ConLeche SourceSerialFoundation.v
+coqc -R . ConLeche SourceIOTraceFacts.v
+coqc -R . ConLeche SourceIOControl.v
+coqc -R . ConLeche SourceIORun.v
+coqc -R . ConLeche SourceIOMain.v
+coqc -R . ConLeche SourceStats.v
+coqc -R . ConLeche SourceStatsRss.v
+coqc -R . ConLeche SourceIOPanic.v
+coqc -R . ConLeche SourceStatsIO.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5926,6 +5934,14 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceIOEffects \
   ConLeche.SourceSerialIO \
   ConLeche.SourceDiagnosticSerialIO \
-  ConLeche.SourceSerialFoundation
+  ConLeche.SourceSerialFoundation \
+  ConLeche.SourceIOTraceFacts \
+  ConLeche.SourceIOControl \
+  ConLeche.SourceIORun \
+  ConLeche.SourceIOMain \
+  ConLeche.SourceStats \
+  ConLeche.SourceStatsRss \
+  ConLeche.SourceIOPanic \
+  ConLeche.SourceStatsIO
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
