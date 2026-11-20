@@ -2971,6 +2971,19 @@ coqc -R . ConLeche SourceDiagnosticReduce.v
 coqc -R . ConLeche SourceDiagnosticNat.v
 coqc -R . ConLeche SourceDiagnosticImmediate.v
 coqc -R . ConLeche SourceDiagnosticImmediateDriver.v
+coqc -R . ConLeche SourceDiagnosticBlockOps.v
+coqc -R . ConLeche SourceDiagnosticBlockFormers.v
+coqc -R . ConLeche SourceDiagnosticBlockConstructors.v
+coqc -R . ConLeche SourceDiagnosticBlockData.v
+coqc -R . ConLeche SourceDiagnosticPositivity.v
+coqc -R . ConLeche SourceDiagnosticRecData.v
+coqc -R . ConLeche SourceDiagnosticRecTargets.v
+coqc -R . ConLeche SourceDiagnosticRecConstructors.v
+coqc -R . ConLeche SourceDiagnosticRecChecks.v
+coqc -R . ConLeche SourceDiagnosticGeneration.v
+coqc -R . ConLeche SourceDiagnosticBlockTail.v
+coqc -R . ConLeche SourceDiagnosticComplete.v
+coqc -R . ConLeche SourceDiagnosticFoundation.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5888,6 +5901,19 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceDiagnosticReduce \
   ConLeche.SourceDiagnosticNat \
   ConLeche.SourceDiagnosticImmediate \
-  ConLeche.SourceDiagnosticImmediateDriver
+  ConLeche.SourceDiagnosticImmediateDriver \
+  ConLeche.SourceDiagnosticBlockOps \
+  ConLeche.SourceDiagnosticBlockFormers \
+  ConLeche.SourceDiagnosticBlockConstructors \
+  ConLeche.SourceDiagnosticBlockData \
+  ConLeche.SourceDiagnosticPositivity \
+  ConLeche.SourceDiagnosticRecData \
+  ConLeche.SourceDiagnosticRecTargets \
+  ConLeche.SourceDiagnosticRecConstructors \
+  ConLeche.SourceDiagnosticRecChecks \
+  ConLeche.SourceDiagnosticGeneration \
+  ConLeche.SourceDiagnosticBlockTail \
+  ConLeche.SourceDiagnosticComplete \
+  ConLeche.SourceDiagnosticFoundation
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
