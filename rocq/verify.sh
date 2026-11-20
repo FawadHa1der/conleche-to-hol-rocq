@@ -2861,6 +2861,17 @@ coqc -R . ConLeche CachedInterleavedChecks.v
 coqc -R . ConLeche SourceInterleavedPool.v
 coqc -R . ConLeche SourceInterleavedFrontend.v
 coqc -R . ConLeche SourceCompleteInterleaved.v
+coqc -R . ConLeche SourceRefProtocol.v
+coqc -R . ConLeche SourceRefHistory.v
+coqc -R . ConLeche SourceRefCalls.v
+coqc -R . ConLeche CachedPoolReferences.v
+coqc -R . ConLeche CachedPoolReferenceFrames.v
+coqc -R . ConLeche CachedPoolReferenceValid.v
+coqc -R . ConLeche CachedPoolReferenceRefinement.v
+coqc -R . ConLeche CachedPoolReferenceCollected.v
+coqc -R . ConLeche SourceReferencePool.v
+coqc -R . ConLeche SourceReferenceFrontend.v
+coqc -R . ConLeche SourceCompleteReferences.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5668,6 +5679,17 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.CachedInterleavedChecks \
   ConLeche.SourceInterleavedPool \
   ConLeche.SourceInterleavedFrontend \
-  ConLeche.SourceCompleteInterleaved
+  ConLeche.SourceCompleteInterleaved \
+  ConLeche.SourceRefProtocol \
+  ConLeche.SourceRefHistory \
+  ConLeche.SourceRefCalls \
+  ConLeche.CachedPoolReferences \
+  ConLeche.CachedPoolReferenceFrames \
+  ConLeche.CachedPoolReferenceValid \
+  ConLeche.CachedPoolReferenceRefinement \
+  ConLeche.CachedPoolReferenceCollected \
+  ConLeche.SourceReferencePool \
+  ConLeche.SourceReferenceFrontend \
+  ConLeche.SourceCompleteReferences
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

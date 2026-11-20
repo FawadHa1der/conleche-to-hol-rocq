@@ -1,0 +1,48 @@
+{
+  "modules": [
+    "SourceRefProtocol",
+    "SourceRefHistory",
+    "SourceRefCalls",
+    "CachedPoolReferences",
+    "CachedPoolReferenceFrames",
+    "CachedPoolReferenceValid",
+    "CachedPoolReferenceRefinement",
+    "CachedPoolReferenceCollected",
+    "SourceReferencePool",
+    "SourceReferenceFrontend",
+    "SourceCompleteReferences"
+  ],
+  "changed_modules": [],
+  "cache": "/tmp/conleche-render-corrected-main",
+  "files": {
+    "rocq/SourceRefProtocol.v": "1ba35411267024d1d5f98610166bd4591ff19cf8e309d86e8d47b327f461e037",
+    "rocq/SourceRefHistory.v": "9857c0409c7e6c95d2cc27fb4e00748cec4b41626d3df7334a8ebd7bd62eb26a",
+    "rocq/SourceRefCalls.v": "5919f261b2557431992551c5295489a964936b5dd61573156e21d1765e55b92b",
+    "rocq/CachedPoolReferences.v": "9a456970c2baa2bb67c1700224809dc8a94fd854e3e8d20cf6ea2a99d9c56e5a",
+    "rocq/CachedPoolReferenceFrames.v": "487944643f3e8365c137c4c266440debb14c263b6182ff955c6ee5040dc34a30",
+    "rocq/CachedPoolReferenceValid.v": "a7ba07adbb5883fa1f0b78323850335f01578481693ec09a1c190038bbdeb0ed",
+    "rocq/CachedPoolReferenceRefinement.v": "6aabc28c748983647447b14eb4d25c5ce01dd08d633de3d8752dd91d3c7baf9d",
+    "rocq/CachedPoolReferenceCollected.v": "dd509f47e5a6d0f715b8d8188c90913cef5553e57653f2e73f32a87737a411b0",
+    "rocq/SourceReferencePool.v": "934cf78f5ade689b3edfdff9d28d026441372962811523841a6d7828cb295a64",
+    "rocq/SourceReferenceFrontend.v": "95a845e2a5992723787401ef89b66184f2c32abbac07a550f29b93b9f70d60b8",
+    "rocq/SourceCompleteReferences.v": "351c8d6ae2b6d175893d12074718345ba0cfead11d9807dd2da8127df74d8cd7",
+    "verification/runtime/lean-4.35.0/io.cpp": "c8ef5d102a706d2aae710eac1f2dc9a2b6a81e5245cf5ccb36500973b32aa77f",
+    "verification/runtime/lean-4.35.0/ST.lean": "4a325615002a1d73094620ace32eef25d812572144e14f55b81a6f18b1ad49b0",
+    "verification/runtime/lean-4.35.0/LICENSE": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e",
+    "verification/runtime/lean-4.35.0/SOURCE.json": "e71f103b9dd6b86ac53807a8a9f3ac8076bf9b0cef1eadbd6b7575a9405831f3",
+    "verification/check_reference_boundary.py": "d0de818115574d57f8fff5d21be3cd69f8dba2f6e332fbe1f3f030376eaa4d6a",
+    "verification/logs/reference-source-boundary.json": "c2ed551a19e5773f46131a4bc2376f3c7c643229d11dfaadd4f54590162d9eee"
+  },
+  "base": "Audited MAIN2806 (3f427b4); no prior source changes",
+  "compile": "verification/logs/rocq-complete-foundation-transitions-build.log",
+  "audit": "Passed independent MAIN2817 full recursive coqchk over all2817 modules; all four assumption categories empty.",
+  "scope": "Pinned Lean4.35.0 reference sources identify the effective implemented_by take/put wrappers. The Rocq multi-threaded value protocol proves unique cell ownership, empty-cell release assertions, arbitrary get/modify call histories, and exact claim/minimum return values. Source checkWorker/checkOne now expand both shared references into those protocol steps; shadow words are projection-only ghost state and no control decision reads them. Every step preserves actual call identity and refines the earlier worker schedule. Every normally completed reference-level pool run therefore returns the exact serial verdict, and the original Fast chunks/pinned prelude/computed phase-A path yields model existence, no false constant and cached checker soundness. No precomputed worker responses are supplied. Atomic exchanges are primitive model steps; native pointer ownership/reference counting/allocation, C++ memory and machine-code semantics, task startup/join/fairness, telemetry/IO exceptions and remaining HOL/x64 correspondence remain open. This cohort proves normal-run refinement, not unconditional native termination. Primitive foundation/metatheory parameters remain explicit.",
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/CheckPool.lean": "4ad4cacbb767efb3f23c85d59771405bd7a4b2230ab26e443e4e1d3e7a4e333c"
+  },
+  "main_kernel_audit": {
+    "status": "passed",
+    "module_count": 2817,
+    "checkpoint": "verification/logs/rocq-cached-reference-foundation-checkpoint.json"
+  }
+}

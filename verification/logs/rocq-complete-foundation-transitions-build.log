@@ -53930,3 +53930,360 @@ Closed under the global context
 Closed under the global context
 Closed under the global context
 EXIT 0 seconds 0.25 peakKiB 264632
+BUILD SourceRefCalls
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 363300
+BUILD CachedPoolReferences
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 437780
+BUILD CachedPoolReferenceFrames
+File "./CachedPoolReferenceFrames.v", line 15, characters 19-20:
+Error: Cannot infer the type of p.
+
+EXIT 1 seconds 0.25 peakKiB 370896
+BUILD CachedPoolReferenceFrames
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 440012
+BUILD CachedPoolReferenceFrames
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 440052
+BUILD CachedPoolReferenceValid
+File "./CachedPoolReferenceValid.v", line 44, characters 12-17:
+Error: Not an inductive definition.
+
+EXIT 1 seconds 0.25 peakKiB 437272
+BUILD CachedPoolReferenceValid
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 455252
+BUILD CachedPoolReferenceRefinement
+File "./CachedPoolReferenceRefinement.v", line 16, characters 1-92:
+Error: Found no subterm matching
+"ExportRoundsSet.set P.Worker (P.workers (project s)) w (projectWorker old)"
+in the current goal.
+
+EXIT 1 seconds 0.25 peakKiB 372236
+BUILD CachedPoolReferenceRefinement
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 456792
+BUILD CachedPoolReferenceCollected
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 454676
+BUILD SourceReferencePool
+File "./SourceReferencePool.v", line 8, characters 0-167:
+Error:
+The following term contains unresolved implicit arguments:
+  (forall fe : SourceIndex.Indexed,
+   CachedPending.Failure + ?T -> SourceParallelPool.Failure + Env)
+More precisely: 
+- ?T: Cannot infer the 2nd argument of the inductive type (sum) of this term
+  in environment:
+  fe : SourceIndex.Indexed
+
+EXIT 1 seconds 1.79 peakKiB 959764
+BUILD SourceReferencePool
+Closed under the global context
+EXIT 0 seconds 1.76 peakKiB 1001884
+BUILD SourceReferenceFrontend
+Closed under the global context
+EXIT 0 seconds 8.92 peakKiB 1244512
+BUILD SourceCompleteReferences
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 33.55 peakKiB 2808688
+BUILD SourceRefAtomic
+File "./SourceRefAtomic.v", line 51, characters 1-21:
+Error: Found no subterm matching "?M774 =? ?M774" in the current goal.
+
+EXIT 1 seconds 0.25 peakKiB 252376
+BUILD SourceRefAtomic
+File "./SourceRefAtomic.v", line 55, characters 17-28:
+Error:
+In environment
+w : nat
+s : R.State
+value : nat
+Cell : R.cell s = Some value
+Idle : R.threads s w = R.Idle
+Unable to unify "Some (?out, ?result)" with
+ "match
+    R.tick w (SourceRefProtocol.update s w SourceRefProtocol.WaitingGet)
+  with
+  | Some (out, event) =>
+      match C.response event with
+      | Some result => Some (out, result)
+      | None =>
+          match R.tick w out with
+          | Some (out0, event0) =>
+              match C.response event0 with
+              | Some result => Some (out0, result)
+              | None =>
+                  match R.tick w out0 with
+                  | Some (out1, event1) =>
+                      match C.response event1 with
+                      | Some result => Some (out1, result)
+                      | None => None
+                      end
+                  | None => None
+                  end
+              end
+          | None => None
+          end
+      end
+  | None => None
+  end".
+
+EXIT 1 seconds 0.25 peakKiB 269520
+BUILD SourceRefAtomic
+File "./SourceRefAtomic.v", line 55, characters 17-28:
+Error:
+In environment
+w : nat
+s : R.State
+value : nat
+Cell : R.cell s = Some value
+Idle : R.threads s w = R.Idle
+Unable to unify "Some (?out, ?result)" with
+ "match
+    R.tick w (SourceRefProtocol.update s w SourceRefProtocol.WaitingGet)
+  with
+  | Some (out, event) =>
+      match C.response event with
+      | Some result => Some (out, result)
+      | None =>
+          match R.tick w out with
+          | Some (out0, event0) =>
+              match C.response event0 with
+              | Some result => Some (out0, result)
+              | None =>
+                  match R.tick w out0 with
+                  | Some (out1, event1) =>
+                      match C.response event1 with
+                      | Some result => Some (out1, result)
+                      | None => None
+                      end
+                  | None => None
+                  end
+              end
+          | None => None
+          end
+      end
+  | None => None
+  end".
+
+EXIT 1 seconds 0.26 peakKiB 269164
+BUILD SourceRefAtomic
+File "./SourceRefAtomic.v", line 55, characters 17-28:
+Error:
+In environment
+w : nat
+s : R.State
+value : nat
+Cell : R.cell s = Some value
+Idle : R.threads s w = R.Idle
+Unable to unify "Some (?out, ?result)" with
+ "match
+    match (let (cell, _) := s in cell) with
+    | Some v =>
+        Some
+          ({|
+             R.cell := None;
+             R.threads :=
+               fun j : nat =>
+               if j =? w
+               then R.HeldGet v false
+               else
+                if j =? w
+                then SourceRefProtocol.WaitingGet
+                else (let (_, threads) := s in threads) j
+           |}, R.Silent)
+    | None =>
+        Some
+          ({|
+             R.cell := let (cell, _) := s in cell;
+             R.threads :=
+               fun j : nat =>
+               if j =? w
+               then SourceRefProtocol.WaitingGet
+               else (let (_, threads) := s in threads) j
+           |}, R.Silent)
+    end
+  with
+  | Some (out, event) =>
+      match
+        match event with
+        | SourceRefProtocol.Silent => None
+        | SourceRefProtocol.Read _ value |
+          SourceRefProtocol.Modify _ _ value _ => 
+            Some value
+        end
+      with
+      | Some result => Some (out, result)
+      | None =>
+          match
+            match (let (_, threads) := out in threads) w with
+            | R.WaitingGet =>
+                match (let (cell, _) := out in cell) with
+                | Some v =>
+                    Some
+                      ({|
+                         R.cell := None;
+                         R.threads :=
+                           fun j : nat =>
+                           if j =? w
+                           then R.HeldGet v false
+                           else (let (_, threads) := out in threads) j
+                       |}, R.Silent)
+                | None => Some (out, R.Silent)
+                end
+            | R.WaitingModify f =>
+                match (let (cell, _) := out in cell) with
+                | Some v =>
+                    Some
+                      ({|
+                         R.cell := None;
+                         R.threads :=
+                           fun j : nat =>
+                           if j =? w
+                           then R.HeldModify f v
+                           else (let (_, threads) := out in threads) j
+                       |}, R.Silent)
+                | None => Some (out, R.Silent)
+                end
+            | R.HeldGet v true =>
+                Some
+                  ({|
+                     R.cell := Some v;
+                     R.threads :=
+                       fun j : nat =>
+                       if j =? w
+                       then R.Returned v
+                       else (let (_, threads) := out in threads) j
+                   |}, R.Read w v)
+            | R.HeldGet v false =>
+                Some
+                  ({|
+                     R.cell := let (cell, _) := out in cell;
+                     R.threads :=
+                       fun j : nat =>
+                       if j =? w
+                       then R.HeldGet v true
+                       else (let (_, threads) := out in threads) j
+                   |}, R.Silent)
+            | R.HeldModify f v =>
+                Some
+                  ({|
+                     R.cell := Some (snd (f v));
+                     R.threads :=
+                       fun j : nat =>
+                       if j =? w
+                       then R.Returned (fst (f v))
+                       else (let (_, threads) := out in threads) j
+                   |}, R.Modify w v (fst (f v)) (snd (f v)))
+            | _ => None
+            end
+          with
+          | Some (out0, event0) =>
+              match
+                match event0 with
+                | SourceRefProtocol.Silent => None
+                | SourceRefProtocol.Read _ value |
+                  SourceRefProtocol.Modify _ _ value _ => 
+                    Some value
+                end
+              with
+              | Some result => Some (out0, result)
+              | None =>
+                  match
+                    match (let (_, threads) := out0 in threads) w with
+                    | R.WaitingGet =>
+                        match (let (cell, _) := out0 in cell) with
+                        | Some v =>
+                            Some
+                              ({|
+                                 R.cell := None;
+                                 R.threads :=
+                                   fun j : nat =>
+                                   if j =? w
+                                   then R.HeldGet v false
+                                   else
+                                    (let (_, threads) := out0 in threads) j
+                               |}, R.Silent)
+                        | None => Some (out0, R.Silent)
+                        end
+                    | R.WaitingModify f =>
+                        match (let (cell, _) := out0 in cell) with
+                        | Some v =>
+                            Some
+                              ({|
+                                 R.cell := None;
+                                 R.threads :=
+                                   fun j : nat =>
+                                   if j =? w
+                                   then R.HeldModify f v
+                                   else
+                                    (let (_, threads) := out0 in threads) j
+                               |}, R.Silent)
+                        | None => Some (out0, R.Silent)
+                        end
+                    | R.HeldGet v true =>
+                        Some
+                          ({|
+                             R.cell := Some v;
+                             R.threads :=
+                               fun j : nat =>
+                               if j =? w
+                               then R.Returned v
+                               else (let (_, threads) := out0 in threads) j
+                           |}, R.Read w v)
+                    | R.HeldGet v false =>
+                        Some
+                          ({|
+                             R.cell := let (cell, _) := out0 in cell;
+                             R.threads :=
+                               fun j : nat =>
+                               if j =? w
+                               then R.HeldGet v true
+                               else (let (_, threads) := out0 in threads) j
+                           |}, R.Silent)
+                    | R.HeldModify f v =>
+                        Some
+                          ({|
+                             R.cell := Some (snd (f v));
+                             R.threads :=
+                               fun j : nat =>
+                               if j =? w
+                               then R.Returned (fst (f v))
+                               else (let (_, threads) := out0 in threads) j
+                           |}, R.Modify w v (fst (f v)) (snd (f v)))
+                    | _ => None
+                    end
+                  with
+                  | Some (out1, event1) =>
+                      match
+                        match event1 with
+                        | SourceRefProtocol.Silent => None
+                        | SourceRefProtocol.Read _ value |
+                          SourceRefProtocol.Modify _ _ value _ => 
+                            Some value
+                        end
+                      with
+                      | Some result => Some (out1, result)
+                      | None => None
+                      end
+                  | None => None
+                  end
+              end
+          | None => None
+          end
+      end
+  | None => None
+  end".
+
+EXIT 1 seconds 0.25 peakKiB 323560
+BUILD SourceRefAtomic
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 330300
