@@ -2998,6 +2998,25 @@ coqc -R . ConLeche SourceStats.v
 coqc -R . ConLeche SourceStatsRss.v
 coqc -R . ConLeche SourceIOPanic.v
 coqc -R . ConLeche SourceStatsIO.v
+coqc -R . ConLeche SourceIORequestFacts.v
+coqc -R . ConLeche SourceSerialHeartbeat.v
+coqc -R . ConLeche SourceTimedInstall.v
+coqc -R . ConLeche SourceTimedCheck.v
+coqc -R . ConLeche SourceTimedDiagnostic.v
+coqc -R . ConLeche SourceDedicatedIO.v
+coqc -R . ConLeche SourceDriverDiagnostic.v
+coqc -R . ConLeche SourceDedicatedCheck.v
+coqc -R . ConLeche SourcePhaseText.v
+coqc -R . ConLeche SourcePhaseIO.v
+coqc -R . ConLeche SourceSerialDeclsIO.v
+coqc -R . ConLeche SourceSerialDeclsComplete.v
+coqc -R . ConLeche SourceSerialIOControl.v
+coqc -R . ConLeche SourceOutputIO.v
+coqc -R . ConLeche SourceParseFailureIO.v
+coqc -R . ConLeche SourceSerialCheckMainIO.v
+coqc -R . ConLeche SourceSerialProcess.v
+coqc -R . ConLeche SourceSerialProcessFoundation.v
+coqc -R . ConLeche SourceSerialParseDiagnostic.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5942,6 +5961,25 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceStats \
   ConLeche.SourceStatsRss \
   ConLeche.SourceIOPanic \
-  ConLeche.SourceStatsIO
+  ConLeche.SourceStatsIO \
+  ConLeche.SourceIORequestFacts \
+  ConLeche.SourceSerialHeartbeat \
+  ConLeche.SourceTimedInstall \
+  ConLeche.SourceTimedCheck \
+  ConLeche.SourceTimedDiagnostic \
+  ConLeche.SourceDedicatedIO \
+  ConLeche.SourceDriverDiagnostic \
+  ConLeche.SourceDedicatedCheck \
+  ConLeche.SourcePhaseText \
+  ConLeche.SourcePhaseIO \
+  ConLeche.SourceSerialDeclsIO \
+  ConLeche.SourceSerialDeclsComplete \
+  ConLeche.SourceSerialIOControl \
+  ConLeche.SourceOutputIO \
+  ConLeche.SourceParseFailureIO \
+  ConLeche.SourceSerialCheckMainIO \
+  ConLeche.SourceSerialProcess \
+  ConLeche.SourceSerialProcessFoundation \
+  ConLeche.SourceSerialParseDiagnostic
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
