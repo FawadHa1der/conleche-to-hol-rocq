@@ -2824,6 +2824,13 @@ coqc -R . ConLeche SourceWorkerTables.v
 coqc -R . ConLeche SourcePublishedSlots.v
 coqc -R . ConLeche SourcePublishedCommit.v
 coqc -R . ConLeche SourcePublishedParallel.v
+coqc -R . ConLeche SourcePredictionPast.v
+coqc -R . ConLeche SourceWorkerSlotPrefix.v
+coqc -R . ConLeche SourceConstructedSlots.v
+coqc -R . ConLeche SourceConstructedParallel.v
+coqc -R . ConLeche SourceConstructedPool.v
+coqc -R . ConLeche SourceConstructedFrontend.v
+coqc -R . ConLeche SourceCompleteConstructed.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5594,6 +5601,13 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceWorkerTables \
   ConLeche.SourcePublishedSlots \
   ConLeche.SourcePublishedCommit \
-  ConLeche.SourcePublishedParallel
+  ConLeche.SourcePublishedParallel \
+  ConLeche.SourcePredictionPast \
+  ConLeche.SourceWorkerSlotPrefix \
+  ConLeche.SourceConstructedSlots \
+  ConLeche.SourceConstructedParallel \
+  ConLeche.SourceConstructedPool \
+  ConLeche.SourceConstructedFrontend \
+  ConLeche.SourceCompleteConstructed
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
