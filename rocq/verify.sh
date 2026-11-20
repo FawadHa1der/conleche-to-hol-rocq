@@ -2844,6 +2844,12 @@ coqc -R . ConLeche CachedPoolScheduleClaims.v
 coqc -R . ConLeche CachedPoolScheduleCoverage.v
 coqc -R . ConLeche CachedPoolMergePresence.v
 coqc -R . ConLeche CachedPoolScheduleCollected.v
+coqc -R . ConLeche CachedPoolScheduleMeasure.v
+coqc -R . ConLeche CachedPoolScheduleDrive.v
+coqc -R . ConLeche CachedScheduledChecks.v
+coqc -R . ConLeche SourceScheduledPool.v
+coqc -R . ConLeche SourceScheduledFrontend.v
+coqc -R . ConLeche SourceCompleteScheduled.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5634,6 +5640,12 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.CachedPoolScheduleClaims \
   ConLeche.CachedPoolScheduleCoverage \
   ConLeche.CachedPoolMergePresence \
-  ConLeche.CachedPoolScheduleCollected
+  ConLeche.CachedPoolScheduleCollected \
+  ConLeche.CachedPoolScheduleMeasure \
+  ConLeche.CachedPoolScheduleDrive \
+  ConLeche.CachedScheduledChecks \
+  ConLeche.SourceScheduledPool \
+  ConLeche.SourceScheduledFrontend \
+  ConLeche.SourceCompleteScheduled
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
