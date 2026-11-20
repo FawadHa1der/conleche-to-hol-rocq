@@ -1,0 +1,82 @@
+(* A stored constructor uses the block's parameter names, which need not
+   equal the constructor declaration's names. Reinstantiation is proved
+   for the actual source substitution, including first-match lookup. *)
+open Con_leche;;
+open Level_compare;;
+open Source_parameters;;
+open Source_universe_parameters;;
+let UC_SUBST_GO_MAP_IMAGE = prove
+ (`!ks us n f. MEM n ks /\ LENGTH us=LENGTH ks ==>
+   (f:klevel->klevel)(uc_subst_go ks us n)=uc_subst_go ks(MAP f us)n`,
+  LIST_INDUCT_TAC THENL [REWRITE_TAC[MEM];ALL_TAC] THEN
+  REPEAT GEN_TAC THEN STRUCT_CASES_TAC(ISPEC `us:klevel list`(cases "list")) THEN
+  REWRITE_TAC[LENGTH;NOT_SUC;SUC_INJ;MEM] THEN STRIP_TAC THEN
+  REWRITE_TAC[UC_SUBST_GO;UC_SUBST_HEAD;MAP] THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
+  ASM_MESON_TAC[]);;
+let UC_SUBST_COMPOSITION_PARAMS = prove
+ (`!u ks us ls vs. source_levelParams ks u /\ LENGTH us=LENGTH ks ==>
+   uc_subst ls vs(uc_subst ks us u)=uc_subst ks(MAP(uc_subst ls vs)us)u`,
+  MATCH_MP_TAC level_INDUCT THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THEN
+  REWRITE_TAC[SOURCE_LEVEL_PARAMS;UC_SUBST] THEN
+  ASM_MESON_TAC[UC_SUBST_GO_MAP_IMAGE]);;
+let SOURCE_LEVELS_COMPOSITION_PARAMS = prove
+ (`!e ks us ls vs. source_exprParams ks e /\ LENGTH us=LENGTH ks ==>
+   source_instantiateLevels ls vs(source_instantiateLevels ks us e)=
+    source_instantiateLevels ks(MAP(uc_subst ls vs)us)e`,
+  MATCH_MP_TAC expr_INDUCT THEN REPEAT CONJ_TAC THENL
+   [REWRITE_TAC[SOURCE_INSTANTIATELEVELS];
+    REPEAT GEN_TAC THEN DISCH_TAC THEN REPEAT GEN_TAC THEN
+    REWRITE_TAC[SOURCE_EXPR_PARAMS;SOURCE_INSTANTIATELEVELS] THEN ASM_MESON_TAC[];
+    REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_EXPR_PARAMS;SOURCE_INSTANTIATELEVELS] THEN
+    SIMP_TAC[UC_SUBST_COMPOSITION_PARAMS];
+    REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_EXPR_PARAMS;SOURCE_INSTANTIATELEVELS] THEN STRIP_TAC THEN
+    AP_TERM_TAC THEN REWRITE_TAC[GSYM MAP_o] THEN MATCH_MP_TAC MAP_EQ THEN
+    REWRITE_TAC[GSYM ALL_MEM;o_DEF] THEN ASM_MESON_TAC[UC_SUBST_COMPOSITION_PARAMS;ALL_MEM];
+    REPEAT GEN_TAC THEN STRIP_TAC THEN REPEAT GEN_TAC THEN
+    REWRITE_TAC[SOURCE_EXPR_PARAMS;SOURCE_INSTANTIATELEVELS] THEN ASM_MESON_TAC[];
+    REPEAT GEN_TAC THEN STRIP_TAC THEN REPEAT GEN_TAC THEN
+    REWRITE_TAC[SOURCE_EXPR_PARAMS;SOURCE_INSTANTIATELEVELS] THEN ASM_MESON_TAC[];
+    REPEAT GEN_TAC THEN STRIP_TAC THEN REPEAT GEN_TAC THEN
+    REWRITE_TAC[SOURCE_EXPR_PARAMS;SOURCE_INSTANTIATELEVELS] THEN ASM_MESON_TAC[];
+    REPEAT GEN_TAC THEN STRIP_TAC THEN REPEAT GEN_TAC THEN
+    REWRITE_TAC[SOURCE_EXPR_PARAMS;SOURCE_INSTANTIATELEVELS] THEN ASM_MESON_TAC[];
+    REWRITE_TAC[SOURCE_INSTANTIATELEVELS];
+    REPEAT GEN_TAC THEN DISCH_TAC THEN REPEAT GEN_TAC THEN
+    REWRITE_TAC[SOURCE_EXPR_PARAMS;SOURCE_INSTANTIATELEVELS] THEN ASM_MESON_TAC[]]);;
+let UC_SUBST_GO_PARAMS = prove
+ (`!ks us n ls. MEM n ks /\ LENGTH us=LENGTH ks /\ ALL(source_levelParams ls)us ==>
+   source_levelParams ls(uc_subst_go ks us n)`,
+  LIST_INDUCT_TAC THENL [REWRITE_TAC[MEM];ALL_TAC] THEN
+  REPEAT GEN_TAC THEN STRUCT_CASES_TAC(ISPEC `us:klevel list`(cases "list")) THEN
+  REWRITE_TAC[LENGTH;NOT_SUC;SUC_INJ;MEM;ALL] THEN STRIP_TAC THEN
+  REWRITE_TAC[UC_SUBST_GO;UC_SUBST_HEAD] THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]);;
+let UC_SUBST_PARAMS = prove
+ (`!u ks us ls. source_levelParams ks u /\ LENGTH us=LENGTH ks /\ ALL(source_levelParams ls)us ==>
+   source_levelParams ls(uc_subst ks us u)`,
+  MATCH_MP_TAC level_INDUCT THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THEN
+  REWRITE_TAC[SOURCE_LEVEL_PARAMS;UC_SUBST] THEN ASM_MESON_TAC[UC_SUBST_GO_PARAMS]);;
+let SOURCE_LEVELS_PARAMS = prove
+ (`!e ks us ls. source_exprParams ks e /\ LENGTH us=LENGTH ks /\ ALL(source_levelParams ls)us ==>
+   source_exprParams ls(source_instantiateLevels ks us e)`,
+  MATCH_MP_TAC expr_INDUCT THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THEN
+  REWRITE_TAC[SOURCE_EXPR_PARAMS;SOURCE_INSTANTIATELEVELS;GSYM ALL_MEM;MEM_MAP] THEN
+  ASM_MESON_TAC[UC_SUBST_PARAMS;ALL_MEM]);;
+let SOURCE_CTOR_LEVEL_REINSTANTIATE = prove
+ (`!e ks ls us. source_exprParams ks e /\ LENGTH ls=LENGTH ks /\
+   source_nameNodup ls /\ LENGTH us=LENGTH ls ==>
+   source_instantiateLevels ls us(source_instantiateLevels ks(MAP LParam ls)e)=
+    source_instantiateLevels ks us e`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  MP_TAC(SPECL[`e:kexpr`;`ks:kname list`;`MAP LParam ls`;`ls:kname list`;`us:klevel list`]
+    SOURCE_LEVELS_COMPOSITION_PARAMS) THEN
+  ASM_SIMP_TAC[LENGTH_MAP;UC_SUBST_PARAMETER_VECTOR]);;
+let source_ctor_level_renaming_theorems=[
+ "UC_SUBST_GO_MAP_IMAGE",UC_SUBST_GO_MAP_IMAGE;
+ "UC_SUBST_COMPOSITION_PARAMS",UC_SUBST_COMPOSITION_PARAMS;
+ "SOURCE_LEVELS_COMPOSITION_PARAMS",SOURCE_LEVELS_COMPOSITION_PARAMS;
+ "UC_SUBST_GO_PARAMS",UC_SUBST_GO_PARAMS;
+ "UC_SUBST_PARAMS",UC_SUBST_PARAMS;
+ "SOURCE_LEVELS_PARAMS",SOURCE_LEVELS_PARAMS;
+ "SOURCE_CTOR_LEVEL_REINSTANTIATE",SOURCE_CTOR_LEVEL_REINSTANTIATE];;
+let ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith("Nonclosed theorem "^name);
+ Printf.printf "[SOURCE CTOR LEVEL RENAMING VERIFIED] %s\n%!" name)source_ctor_level_renaming_theorems;;
