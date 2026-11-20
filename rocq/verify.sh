@@ -3050,6 +3050,35 @@ coqc -R . ConLeche SourceCliSerialIO.v
 coqc -R . ConLeche SourcePinnedSerialProcess.v
 coqc -R . ConLeche SourceDiagnosticPoolResults.v
 coqc -R . ConLeche SourceDiagnosticPoolCoherence.v
+coqc -R . ConLeche SourceDiagnosticPoolInterleaving.v
+coqc -R . ConLeche SourceDiagnosticPoolProjection.v
+coqc -R . ConLeche SourceDiagnosticPoolReferences.v
+coqc -R . ConLeche SourceDiagnosticPoolReferenceCallRuns.v
+coqc -R . ConLeche SourceDiagnosticPoolReferenceFrames.v
+coqc -R . ConLeche SourceDiagnosticPoolReferenceInvocations.v
+coqc -R . ConLeche SourceDiagnosticPoolReferenceMacro.v
+coqc -R . ConLeche SourceDiagnosticPoolReferenceSettled.v
+coqc -R . ConLeche SourceDiagnosticPoolReferenceMacroAvailable.v
+coqc -R . ConLeche SourceDiagnosticPoolReferenceMacroCorrect.v
+coqc -R . ConLeche SourceDiagnosticPoolReferenceValid.v
+coqc -R . ConLeche SourceDiagnosticPoolReferenceRefinement.v
+coqc -R . ConLeche SourceDiagnosticPoolReferenceWorkerFrames.v
+coqc -R . ConLeche SourceDiagnosticPoolRows.v
+coqc -R . ConLeche SourceDiagnosticPoolTable.v
+coqc -R . ConLeche SourceDiagnosticPoolCollected.v
+coqc -R . ConLeche SourceDiagnosticPoolReferenceCollected.v
+coqc -R . ConLeche SourceDiagnosticPoolReferenceDrive.v
+coqc -R . ConLeche SourceDiagnosticPoolReferenceMacroRuns.v
+coqc -R . ConLeche SourceDiagnosticPoolTasks.v
+coqc -R . ConLeche SourceDiagnosticPoolTaskInvariant.v
+coqc -R . ConLeche SourceDiagnosticPoolTaskCollected.v
+coqc -R . ConLeche SourceDiagnosticFullPool.v
+coqc -R . ConLeche SourceDiagnosticPoolTaskSpawn.v
+coqc -R . ConLeche SourceDiagnosticPoolTaskWait.v
+coqc -R . ConLeche SourceDiagnosticReferenceChecks.v
+coqc -R . ConLeche SourceDiagnosticPoolTaskExecute.v
+coqc -R . ConLeche SourceDiagnosticPooledDeclarations.v
+coqc -R . ConLeche SourceDiagnosticPoolFoundation.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -6043,6 +6072,35 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceCliSerialIO \
   ConLeche.SourcePinnedSerialProcess \
   ConLeche.SourceDiagnosticPoolResults \
-  ConLeche.SourceDiagnosticPoolCoherence
+  ConLeche.SourceDiagnosticPoolCoherence \
+  ConLeche.SourceDiagnosticPoolInterleaving \
+  ConLeche.SourceDiagnosticPoolProjection \
+  ConLeche.SourceDiagnosticPoolReferences \
+  ConLeche.SourceDiagnosticPoolReferenceCallRuns \
+  ConLeche.SourceDiagnosticPoolReferenceFrames \
+  ConLeche.SourceDiagnosticPoolReferenceInvocations \
+  ConLeche.SourceDiagnosticPoolReferenceMacro \
+  ConLeche.SourceDiagnosticPoolReferenceSettled \
+  ConLeche.SourceDiagnosticPoolReferenceMacroAvailable \
+  ConLeche.SourceDiagnosticPoolReferenceMacroCorrect \
+  ConLeche.SourceDiagnosticPoolReferenceValid \
+  ConLeche.SourceDiagnosticPoolReferenceRefinement \
+  ConLeche.SourceDiagnosticPoolReferenceWorkerFrames \
+  ConLeche.SourceDiagnosticPoolRows \
+  ConLeche.SourceDiagnosticPoolTable \
+  ConLeche.SourceDiagnosticPoolCollected \
+  ConLeche.SourceDiagnosticPoolReferenceCollected \
+  ConLeche.SourceDiagnosticPoolReferenceDrive \
+  ConLeche.SourceDiagnosticPoolReferenceMacroRuns \
+  ConLeche.SourceDiagnosticPoolTasks \
+  ConLeche.SourceDiagnosticPoolTaskInvariant \
+  ConLeche.SourceDiagnosticPoolTaskCollected \
+  ConLeche.SourceDiagnosticFullPool \
+  ConLeche.SourceDiagnosticPoolTaskSpawn \
+  ConLeche.SourceDiagnosticPoolTaskWait \
+  ConLeche.SourceDiagnosticReferenceChecks \
+  ConLeche.SourceDiagnosticPoolTaskExecute \
+  ConLeche.SourceDiagnosticPooledDeclarations \
+  ConLeche.SourceDiagnosticPoolFoundation
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
