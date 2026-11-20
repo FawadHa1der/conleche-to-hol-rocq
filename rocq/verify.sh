@@ -2935,6 +2935,17 @@ coqc -R . ConLeche SourceDiagnosticInstallFold.v
 coqc -R . ConLeche SourceDiagnosticCheckFold.v
 coqc -R . ConLeche SourceDriverText.v
 coqc -R . ConLeche SourceDiagnosticOutput.v
+coqc -R . ConLeche SourceDiagnosticMemo.v
+coqc -R . ConLeche SourceDiagnosticFuel.v
+coqc -R . ConLeche SourceDiagnosticStored.v
+coqc -R . ConLeche SourceDiagnosticNative.v
+coqc -R . ConLeche SourceDiagnosticUnfold.v
+coqc -R . ConLeche SourceDiagnosticNormalLoop.v
+coqc -R . ConLeche SourceDiagnosticSyntax.v
+coqc -R . ConLeche SourceDiagnosticSpine.v
+coqc -R . ConLeche SourceDiagnosticBinders.v
+coqc -R . ConLeche SourceDiagnosticProjection.v
+coqc -R . ConLeche SourceDiagnosticInference.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5816,6 +5827,17 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceDiagnosticInstallFold \
   ConLeche.SourceDiagnosticCheckFold \
   ConLeche.SourceDriverText \
-  ConLeche.SourceDiagnosticOutput
+  ConLeche.SourceDiagnosticOutput \
+  ConLeche.SourceDiagnosticMemo \
+  ConLeche.SourceDiagnosticFuel \
+  ConLeche.SourceDiagnosticStored \
+  ConLeche.SourceDiagnosticNative \
+  ConLeche.SourceDiagnosticUnfold \
+  ConLeche.SourceDiagnosticNormalLoop \
+  ConLeche.SourceDiagnosticSyntax \
+  ConLeche.SourceDiagnosticSpine \
+  ConLeche.SourceDiagnosticBinders \
+  ConLeche.SourceDiagnosticProjection \
+  ConLeche.SourceDiagnosticInference
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

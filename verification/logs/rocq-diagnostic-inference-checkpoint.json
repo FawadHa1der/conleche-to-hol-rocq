@@ -1,0 +1,43 @@
+{
+  "recorded_utc": "2026-11-20T18:50:07.915604+00:00",
+  "status": "target_checks_passed_pending_full_recursive_audit",
+  "modules": [
+    "SourceDiagnosticMemo",
+    "SourceDiagnosticFuel",
+    "SourceDiagnosticStored",
+    "SourceDiagnosticNative",
+    "SourceDiagnosticUnfold",
+    "SourceDiagnosticNormalLoop",
+    "SourceDiagnosticSyntax",
+    "SourceDiagnosticSpine",
+    "SourceDiagnosticBinders",
+    "SourceDiagnosticProjection",
+    "SourceDiagnosticInference"
+  ],
+  "files": {
+    "rocq/SourceDiagnosticMemo.v": "aef23318fa83f36ae0ea5af2086acbc02779ab069967b01035b40d6f7e86dc97",
+    "rocq/SourceDiagnosticFuel.v": "bad84febdd39127c96cfc0a39be9bc96a13589c9c691edb89dbc18d83260274a",
+    "rocq/SourceDiagnosticStored.v": "20eb1e978e463e78db91fe28140a9e091ffd9c7be99c4bcc184b878a5cb7edf4",
+    "rocq/SourceDiagnosticNative.v": "451a7b61fb28307d48ddf0084a3576d8c2347293ccbd50126fcf38ccc19a5dc5",
+    "rocq/SourceDiagnosticUnfold.v": "d68c17fef852cf80ecf2f7b1d48469f3907f924102e314a8b9bf585fc3c4b054",
+    "rocq/SourceDiagnosticNormalLoop.v": "b5a1022c9585de26a40e83c96cee951c6e2919902c4270bad02772b0de0e1ac0",
+    "rocq/SourceDiagnosticSyntax.v": "bf716189db8cc952506239ec523647d2d4d1d354912390a5b4da607d1d2bd869",
+    "rocq/SourceDiagnosticSpine.v": "711786eb563e9b11a84213574604229e511fbe30d2b786695dbc0065cfb80cf9",
+    "rocq/SourceDiagnosticBinders.v": "56f7bd07b8d27f061fab0e6be2d2d7cdfca54691090d59c62b6d50525a27f253",
+    "rocq/SourceDiagnosticProjection.v": "cac78cc71ce59ea86458f4bfe55430652972ae49dbb7bb29ac4a78c8cf97df91",
+    "rocq/SourceDiagnosticInference.v": "d509fe73279db2b4c5f1db51764087f63e4cb1011143bf58169e7246e7fb5937"
+  },
+  "compile": "verification/logs/rocq-diagnostic-inference-target.log",
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Cached/CoreC.lean": "f7bdd72ecebd4e80e20b6069dd2b0ff0e0c12d79d2d7341b76f70827c2deccc8",
+    "upstream-con-leche/ConLeche/Cached/StateC.lean": "3572a3df97e104c5e1d8c474d04a23199bca5b517e1014802911c19c5b0ddb04",
+    "upstream-con-leche/ConLeche/Kernel/Core.lean": "d619e0f34e2356fe7bf52211603b441521304fd6f0bfd65ada93fb25d3518264"
+  },
+  "scope": "Full source error payloads are now constructed through actual unary/binary memo wrappers, zero-fuel entry points, stored type/value/rule caches, native Nat reduction, definition unfolding and the entire weak-head loop. The full and hereditary infer-only bodies execute the actual spine, telescope, let and projection guards and preserve exact source messages, cache states, guard order and decline/reject distinctions. Erasure to the existing checked cached bodies is pointwise under recursive-slot correspondence, without a successful-query oracle or functional extensionality. The complete rich head/equality bodies and recursive knot, immediate declaration/inductive diagnostics, full IO/file/telemetry composition and native compiler/runtime correspondence remain open.",
+  "audit": "Passed independent MAIN2891 full recursive coqchk over all2891 modules; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "module_count": 2891,
+    "checkpoint": "verification/logs/rocq-diagnostic-inference-closure-checkpoint.json"
+  }
+}
