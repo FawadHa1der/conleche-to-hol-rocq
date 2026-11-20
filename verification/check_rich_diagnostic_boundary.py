@@ -1,0 +1,12 @@
+#!/usr/bin/env python3
+"""Identity/evaluation evidence for rich source diagnostics; not a native execution proof."""
+from pathlib import Path
+import hashlib,json
+ROOT=Path(__file__).resolve().parents[1]
+PINS={'upstream-con-leche/ConLeche/Cached/StateC.lean': '3572a3df97e104c5e1d8c474d04a23199bca5b517e1014802911c19c5b0ddb04', 'upstream-con-leche/ConLeche/Cached/CoreC.lean': 'f7bdd72ecebd4e80e20b6069dd2b0ff0e0c12d79d2d7341b76f70827c2deccc8', 'upstream-con-leche/ConLeche/Cached/ParsedC.lean': 'd0cf86da2630b3843e422c71cb4426d24bec06532f309971576d94e656335d9f', 'upstream-con-leche/ConLeche/Cached/Installed.lean': '865db57afba8bc168d14b1653c5e1edfc0404f97ee5d21595f8216b3a3cf64f6', 'upstream-con-leche/ConLeche/Kernel/CheckerSplit.lean': 'd6ad4a3f9f90f3ea8ab051ac00791d2a65830c35ce2241067215ae013a1fc80b', 'upstream-con-leche/ConLeche/Kernel/Env.lean': 'e80f8d5480cfa349303d1cb993814c1bbecbf0567d18760cbdda656a1818ff61', 'upstream-con-leche/ConLeche/Driver/Run.lean': '60ba6cb9bfb5afe6c10f17f9786370faf50cf25cd5b8281e47e61a0a4a53638d'}
+READBACK={'verification/fixtures/driver-label-readback.lean': '941f8421b5b72b9a4d8d82b8c4f7dd29dd6f24dac350d95be4724b27de7a2e14', 'verification/logs/driver-label-readback.log': 'a4a0030b6baf4f00be6b5029ce6f84d593a6502ed7d90e5613373bb549b4f9f4'}
+for p,h in PINS.items():assert hashlib.sha256((ROOT.parent/p).read_bytes()).hexdigest()==h,p
+for p,h in READBACK.items():assert hashlib.sha256((ROOT/p).read_bytes()).hexdigest()==h,p
+out={'status':'passed reviewed rich diagnostic source identities','upstream_sources':PINS,'readback_files':READBACK,'readback_kind':'Pinned source executable evaluation supplements transcription of five finite BasisKind repr strings and duration examples; it is not a kernel correspondence theorem.','readback_command':'LEAN_PATH=<upstream>/.lake/build/lib/lean <lean-4.35.0>/bin/lean verification/fixtures/driver-label-readback.lean','scope':'Diagnostic state, eager transactions, full guard and deferred-value messages, source first-failure install/check folds, exact fold-position labels and checker-error output. Immediate declaration diagnostics and the full rich recursive core remain construction parameters; pointwise erasure requirements are explicit. Full IO/process/body and native execution remain separate.','native_correspondence_claim':False}
+(ROOT/'verification/logs/rich-diagnostic-source-boundary.json').write_text(json.dumps(out,indent=2)+'\n')
+print('PASS pinned rich diagnostic sources and literal readback evidence')

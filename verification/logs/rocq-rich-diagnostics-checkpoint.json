@@ -1,0 +1,49 @@
+{
+  "recorded_utc": "2026-11-20T18:37:02.735633+00:00",
+  "status": "target_checks_passed_pending_full_recursive_audit",
+  "modules": [
+    "SourceDiagnosticState",
+    "SourceDiagnosticCore",
+    "SourceDiagnosticValues",
+    "SourceDiagnosticInstall",
+    "SourceDiagnosticFailure",
+    "SourceDiagnosticInstallFold",
+    "SourceDiagnosticCheckFold",
+    "SourceDriverText",
+    "SourceDiagnosticOutput"
+  ],
+  "files": {
+    "rocq/SourceDiagnosticState.v": "a2addc15ab2cd81d5d8d9afbb93f5118c532029e41ac15bb4ef236ddda8ed58c",
+    "rocq/SourceDiagnosticCore.v": "57426fe0a908321f21774c9d9828610855ffb6bad470457c13f8d2077b284f0a",
+    "rocq/SourceDiagnosticValues.v": "9e72e7dd8dd79a216e472550455d6c96347ff309daeb0864b1137ff9bb8f5bf5",
+    "rocq/SourceDiagnosticInstall.v": "25ebca531352838eee837b60f0993e41e64ca73337a9215d3193abae628652de",
+    "rocq/SourceDiagnosticFailure.v": "117095b4f02ace451d282ae226603fb2006ea20e8456004002846b4f02cc4f5e",
+    "rocq/SourceDiagnosticInstallFold.v": "57a98300c3c67a26ca0b5b8ccebe9c55713292300740a9f0b4d0cd475af332ef",
+    "rocq/SourceDiagnosticCheckFold.v": "c0189f7950877988ef09ac2308c1894645a62d1354e7de35d322e0e6ab64a2e6",
+    "rocq/SourceDriverText.v": "23bf5c903382d50aa136cc0f743e6af3a8a7a09a44747c8b726dcba469b5d39e",
+    "rocq/SourceDiagnosticOutput.v": "87cf0e6b174a15c00bbca90108b440b06d3c39329f5badf3136cb16791e0386c"
+  },
+  "compile": "verification/logs/rocq-rich-diagnostics-target.log",
+  "transcription_files": {
+    "verification/check_rich_diagnostic_boundary.py": "cc8bd4419bb8246a9cb8c60e6eaacd0f34ce4d122312448d47f04201620be796",
+    "verification/logs/rich-diagnostic-source-boundary.json": "99cec4433524528806ee33631894aa1f48d59e81501f55f41eb30cc6f75da571",
+    "verification/fixtures/driver-label-readback.lean": "941f8421b5b72b9a4d8d82b8c4f7dd29dd6f24dac350d95be4724b27de7a2e14",
+    "verification/logs/driver-label-readback.log": "a4a0030b6baf4f00be6b5029ce6f84d593a6502ed7d90e5613373bb549b4f9f4"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Cached/StateC.lean": "3572a3df97e104c5e1d8c474d04a23199bca5b517e1014802911c19c5b0ddb04",
+    "upstream-con-leche/ConLeche/Cached/CoreC.lean": "f7bdd72ecebd4e80e20b6069dd2b0ff0e0c12d79d2d7341b76f70827c2deccc8",
+    "upstream-con-leche/ConLeche/Cached/ParsedC.lean": "d0cf86da2630b3843e422c71cb4426d24bec06532f309971576d94e656335d9f",
+    "upstream-con-leche/ConLeche/Cached/Installed.lean": "865db57afba8bc168d14b1653c5e1edfc0404f97ee5d21595f8216b3a3cf64f6",
+    "upstream-con-leche/ConLeche/Kernel/CheckerSplit.lean": "d6ad4a3f9f90f3ea8ab051ac00791d2a65830c35ce2241067215ae013a1fc80b",
+    "upstream-con-leche/ConLeche/Kernel/Env.lean": "e80f8d5480cfa349303d1cb993814c1bbecbf0567d18760cbdda656a1818ff61",
+    "upstream-con-leche/ConLeche/Driver/Run.lean": "60ba6cb9bfb5afe6c10f17f9786370faf50cf25cd5b8281e47e61a0a4a53638d"
+  },
+  "scope": "Full source diagnostic payloads now propagate through StateT over the actual cached state, flush/eager transactions, sort/proposition/value checks, syntactic installation guards, ordered phase-A installation and phase-B pending checks. The two-phase diagnostic fold has exact erasure to the existing source driver, with the rich immediate checker and pointwise recursive-core correspondence explicit construction parameters. No functional extensionality or successful callback outcome is assumed. First-failure positions survive, complete pending/And/collector payloads retain source exit codes, and the checker-error line uses the already-prepared record and exact mode/integer-time formatting. Five finite basis repr strings and duration examples were additionally checked using the pinned source executable; that evaluation is not a native correspondence proof. Constructing the full rich recursive core and immediate declaration/inductive diagnostics, integrating the full IO/telemetry/file body, native runtime/compiler linkage and remaining HOL/x64 semantics remain open. Existing actual verified CLI foundation/no-false results are preserved.",
+  "audit": "Passed independent MAIN2880 full recursive coqchk over all2880 modules; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "module_count": 2880,
+    "checkpoint": "verification/logs/rocq-rich-diagnostics-closure-checkpoint.json"
+  }
+}
