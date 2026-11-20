@@ -2896,6 +2896,15 @@ coqc -R . ConLeche SourcePoolTaskExecute.v
 coqc -R . ConLeche SourceTaskPool.v
 coqc -R . ConLeche SourceTaskFrontend.v
 coqc -R . ConLeche SourceCompleteTasks.v
+coqc -R . ConLeche SourceSerialCheckLoop.v
+coqc -R . ConLeche SourceDriverPhases.v
+coqc -R . ConLeche SourceDriverFrontend.v
+coqc -R . ConLeche SourceCompleteDriver.v
+coqc -R . ConLeche SourceCliNat.v
+coqc -R . ConLeche SourceCliArgs.v
+coqc -R . ConLeche SourceCliArgsFacts.v
+coqc -R . ConLeche SourceCliRun.v
+coqc -R . ConLeche SourceCompleteCli.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5738,6 +5747,15 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePoolTaskExecute \
   ConLeche.SourceTaskPool \
   ConLeche.SourceTaskFrontend \
-  ConLeche.SourceCompleteTasks
+  ConLeche.SourceCompleteTasks \
+  ConLeche.SourceSerialCheckLoop \
+  ConLeche.SourceDriverPhases \
+  ConLeche.SourceDriverFrontend \
+  ConLeche.SourceCompleteDriver \
+  ConLeche.SourceCliNat \
+  ConLeche.SourceCliArgs \
+  ConLeche.SourceCliArgsFacts \
+  ConLeche.SourceCliRun \
+  ConLeche.SourceCompleteCli
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
