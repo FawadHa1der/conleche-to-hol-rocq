@@ -1,0 +1,35 @@
+{
+  "recorded_utc": "2026-11-20T18:59:01.163925+00:00",
+  "status": "target_checks_passed_pending_full_recursive_audit",
+  "modules": [
+    "SourceDiagnosticEffects",
+    "SourceDiagnosticIotaChecks",
+    "SourceDiagnosticRescueCalls",
+    "SourceDiagnosticMajor",
+    "SourceDiagnosticFire",
+    "SourceDiagnosticHeadReduction",
+    "SourceDiagnosticCoreLoop"
+  ],
+  "files": {
+    "rocq/SourceDiagnosticEffects.v": "025b4cf9cf6eb42469e5914a43a534d96b6fb7b3c17d067e09314415ae3343af",
+    "rocq/SourceDiagnosticIotaChecks.v": "a91f705ceb2a62fd065457502d5c7a973721109df1fe22fc094ff40f6e4e8a56",
+    "rocq/SourceDiagnosticRescueCalls.v": "cc5fe0ba9da1f9b306528d346f6ab1856af13b85d2dc28a254567cbee89a2c70",
+    "rocq/SourceDiagnosticMajor.v": "10a5ec0318a3f64de68223765385023754248f20a5a5fb3f8978775a110622d2",
+    "rocq/SourceDiagnosticFire.v": "45f61770f06f530313937959aa1c66a008a9919f11bbbe0f8e2093b033b25459",
+    "rocq/SourceDiagnosticHeadReduction.v": "6e7006e706aabf92c45c13b6f75093f9dda31d480b63a54301194f0de622cc31",
+    "rocq/SourceDiagnosticCoreLoop.v": "3976c9cbd72853a171418280151c59faa3d841945a9ee4461a05721984020129"
+  },
+  "compile": "verification/logs/rocq-diagnostic-head-target.log",
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Cached/CoreC.lean": "f7bdd72ecebd4e80e20b6069dd2b0ff0e0c12d79d2d7341b76f70827c2deccc8",
+    "upstream-con-leche/ConLeche/Cached/StateC.lean": "3572a3df97e104c5e1d8c474d04a23199bca5b517e1014802911c19c5b0ddb04",
+    "upstream-con-leche/ConLeche/Kernel/Core.lean": "d619e0f34e2356fe7bf52211603b441521304fd6f0bfd65ada93fb25d3518264"
+  },
+  "scope": "Complete rich head normalization now executes actual bulk substitution, level-cache comparison, constructor telescope certificates, canonical index checks, K/eta/And major rescues, projection and beta paths, recursor firing with stored RHS, and the bounded head loop. Exact erasure preserves cache effects, first failing recursive payload and the distinct source loop/fuel diagnostics. The full head, full/IO inference, and normal bodies now have checked pointwise correspondence under related recursive slots. The rich equality body and recursive knot, immediate declaration/inductive diagnostics, full IO/file/telemetry composition and native linkage remain open; no successful callback outcomes or functional extensionality are assumed.",
+  "audit": "Passed independent MAIN2898 full recursive coqchk over all2898 modules; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "module_count": 2898,
+    "checkpoint": "verification/logs/rocq-diagnostic-head-closure-checkpoint.json"
+  }
+}

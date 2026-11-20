@@ -2946,6 +2946,13 @@ coqc -R . ConLeche SourceDiagnosticSpine.v
 coqc -R . ConLeche SourceDiagnosticBinders.v
 coqc -R . ConLeche SourceDiagnosticProjection.v
 coqc -R . ConLeche SourceDiagnosticInference.v
+coqc -R . ConLeche SourceDiagnosticEffects.v
+coqc -R . ConLeche SourceDiagnosticIotaChecks.v
+coqc -R . ConLeche SourceDiagnosticRescueCalls.v
+coqc -R . ConLeche SourceDiagnosticMajor.v
+coqc -R . ConLeche SourceDiagnosticFire.v
+coqc -R . ConLeche SourceDiagnosticHeadReduction.v
+coqc -R . ConLeche SourceDiagnosticCoreLoop.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5838,6 +5845,13 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceDiagnosticSpine \
   ConLeche.SourceDiagnosticBinders \
   ConLeche.SourceDiagnosticProjection \
-  ConLeche.SourceDiagnosticInference
+  ConLeche.SourceDiagnosticInference \
+  ConLeche.SourceDiagnosticEffects \
+  ConLeche.SourceDiagnosticIotaChecks \
+  ConLeche.SourceDiagnosticRescueCalls \
+  ConLeche.SourceDiagnosticMajor \
+  ConLeche.SourceDiagnosticFire \
+  ConLeche.SourceDiagnosticHeadReduction \
+  ConLeche.SourceDiagnosticCoreLoop
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
