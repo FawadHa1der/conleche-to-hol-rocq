@@ -2816,6 +2816,14 @@ coqc -R . ConLeche SourcePredictionLookup.v
 coqc -R . ConLeche SourcePredictionEntries.v
 coqc -R . ConLeche SourcePredictionFirstPosition.v
 coqc -R . ConLeche SourcePredictionAcceptedLookup.v
+coqc -R . ConLeche CachedTableOrigins.v
+coqc -R . ConLeche CachedBlockTableOrigins.v
+coqc -R . ConLeche SourceBlockMemberSlots.v
+coqc -R . ConLeche CachedImmediateTables.v
+coqc -R . ConLeche SourceWorkerTables.v
+coqc -R . ConLeche SourcePublishedSlots.v
+coqc -R . ConLeche SourcePublishedCommit.v
+coqc -R . ConLeche SourcePublishedParallel.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5578,6 +5586,14 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePredictionLookup \
   ConLeche.SourcePredictionEntries \
   ConLeche.SourcePredictionFirstPosition \
-  ConLeche.SourcePredictionAcceptedLookup
+  ConLeche.SourcePredictionAcceptedLookup \
+  ConLeche.CachedTableOrigins \
+  ConLeche.CachedBlockTableOrigins \
+  ConLeche.SourceBlockMemberSlots \
+  ConLeche.CachedImmediateTables \
+  ConLeche.SourceWorkerTables \
+  ConLeche.SourcePublishedSlots \
+  ConLeche.SourcePublishedCommit \
+  ConLeche.SourcePublishedParallel
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

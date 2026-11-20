@@ -53315,3 +53315,329 @@ Unable to unify "CachedImmediateTables.Owned next" with
     (rev (rev (map ci_name (env_consts (SourceIndex.environment next)))))".
 
 EXIT 1 seconds 1.51 peakKiB 866760
+BUILD SourceWorkerTables
+File "./SourceWorkerTables.v", line 31, characters 17-28:
+Error:
+In environment
+mode : CheckMode
+fuel : nat
+pins : list NatWfChecks.NatWfChecks.PinSet
+missing : BlockError
+ds : list Declaration
+hash : Name -> nat
+B : SourceDeferredBase.SourceDeferredBase.BaseIdx
+slots : SourceDeferredBase.SourceDeferredBase.Slots
+vis : list nat
+k : nat
+d : Declaration
+v : nat
+L : list ConstantInfo
+Q : list ProjTable
+vg : option SourceCheckerSplit.SourceCheckerSplit.ValueGroup
+Decl : nth_error ds k = Some d
+Counter : nth_error vis k = Some v
+Run :
+  SourceRecordInstall.installStep mode fuel pins
+    (SourceWorkerView.make hash B slots v) d =
+  ret (L, Q, vg)
+Unable to unify "[]" with
+ "let (_, env_tables) := SourceIndex.environment ?W in env_tables".
+
+EXIT 1 seconds 1.77 peakKiB 866276
+BUILD SourceWorkerTables
+Closed under the global context
+EXIT 0 seconds 1.52 peakKiB 920436
+BUILD SourcePublishedSlots
+Closed under the global context
+EXIT 0 seconds 2.77 peakKiB 1059692
+BUILD SourcePublishedCommit
+Closed under the global context
+EXIT 0 seconds 2.53 peakKiB 1060724
+BUILD SourcePublishedParallel
+File "./SourcePublishedParallel.v", line 27, characters 86-87:
+Error:
+In environment
+mode : CheckMode
+fuel : nat
+pins : list NatWfChecks.NatWfChecks.PinSet
+missing : BlockError
+ds : list Declaration
+hash : Name -> nat
+parts : nat
+slots : SourceDeferredBase.Slots
+replies : list (option nat)
+Parts : 0 < parts
+B := SourcePredictionLookup.actual ds hash parts
+  : list (list (Name * SourceDeferredBase.Entry))
+vis := SourcePublishedCommit.counters ds hash parts : list nat
+Replies :
+  forall k : nat, k < length ds -> nth_error replies k = Some (Some k)
+Published :
+  forall k : nat,
+  k < length ds ->
+  nth_error slots k =
+  Some (slotOfRes (workerRes mode fuel pins missing ds hash B slots vis k))
+rest : list Declaration
+before : list Declaration
+p : Accumulator
+The term "p" has type "Accumulator" while it is expected to have type
+ "CheckMode".
+
+EXIT 1 seconds 1.76 peakKiB 958368
+BUILD SourcePublishedParallel
+File "./SourcePublishedParallel.v", line 53, characters 113-121:
+Error:
+In environment
+mode : CheckMode
+fuel : nat
+pins : list NatWfChecks.NatWfChecks.PinSet
+missing : BlockError
+ds : list Declaration
+hash : Name -> nat
+parts : nat
+slots : SourceDeferredBase.Slots
+replies : list (option nat)
+Parts : 0 < parts
+B := SourcePredictionLookup.actual ds hash parts
+  : list (list (Name * SourceDeferredBase.Entry))
+vis := SourcePublishedCommit.counters ds hash parts : list nat
+Replies :
+  forall k : nat, k < length ds -> nth_error replies k = Some (Some k)
+Published :
+  forall k : nat,
+  k < length ds ->
+  nth_error slots k =
+  Some (slotOfRes (workerRes mode fuel pins missing ds hash B slots vis k))
+d : Declaration
+rest : list Declaration
+IH :
+  forall (before : list Declaration) (p : Accumulator),
+  ds = before ++ rest ->
+  install (SourceRecordInstall.immediate mode fuel pins) before initial =
+  inr p ->
+  SourceDeferredView.Agrees hash B slots (environment p) ->
+  loop mode fuel pins missing ds hash B slots vis replies rest
+    (length before) (CachedInstallDriver.position p)
+    (SourceIndex.visibleBelow (environment p)) (environment p)
+    (pendingChecks p) =
+  Verdict (install (SourceRecordInstall.immediate mode fuel pins) rest p)
+before : list Declaration
+p : Accumulator
+Ds : ds = before ++ d :: rest
+Prefix :
+  install (SourceRecordInstall.immediate mode fuel pins) before initial =
+  inr p
+Agree : SourceDeferredView.Agrees hash B slots (environment p)
+Inside : length before < length ds
+Decl : nth_error ds (length before) = Some d
+Below : SourceIndexBelow.Below (environment p)
+Count :
+  SourceIndex.visibleBelow (environment p) =
+  SourceSkelCounters.predictedEnd before
+    (SourceIndex.visibleBelow (environment initial))
+Counter :
+  nth_error vis (length before) =
+  Some (SourceIndex.visibleBelow (environment p))
+Pin : SourcePins.andPinOk d = true
+L : list ConstantInfo
+Q : list ProjTable
+vg : option SourceCheckerSplit.SourceCheckerSplit.ValueGroup
+Worker :
+  workerRes mode fuel pins missing ds hash B slots vis (length before) =
+  inr (L, Q, vg)
+Good, GoodTrue :
+  goodB ds hash B slots vis (length before) (inr (L, Q, vg)) = true
+Step :
+  declStep (SourceRecordInstall.immediate mode fuel pins) p d =
+  SourceRecordCommit.commit (CachedInstallDriver.position p) 
+    (environment p) (pendingChecks p) (inr (L, Q, vg))
+The term "GoodTrue" has type
+ "goodB ds hash B slots vis (length before) (inr (L, Q, vg)) = true"
+while it is expected to have type
+ "goodB ds hash B slots vis (length before)
+    (workerRes mode fuel pins missing ds hash B slots vis (length before)) =
+  true".
+
+EXIT 1 seconds 1.76 peakKiB 959296
+BUILD SourcePublishedParallel
+File "./SourcePublishedParallel.v", line 67, characters 5-53:
+Error: Found no subterm matching "declStep ?immediate p d"
+in the current goal.
+
+EXIT 1 seconds 1.76 peakKiB 958540
+BUILD SourcePublishedParallel
+Closed under the global context
+EXIT 0 seconds 2.77 peakKiB 1062472
+BUILD SourcePredictionPast
+File "./SourcePredictionPast.v", line 40, characters 33-64:
+Error:
+In environment
+before : list Declaration
+after : list Declaration
+hash : Name -> nat
+parts : nat
+n : ?T
+c : ?T0
+k : ?T1
+j : ?T2
+The term "actual (before ++ after) hash parts" has type
+ "0 < parts ->
+  SourcePredictionAssembly.globalSlots
+    (SourcePredictionAssembly.assemble
+       (SourcePredictionCoverage.SourcePredictionCoverage.predictions
+          (before ++ after) hash parts)) =
+  recordSlots (before ++ after) 0"
+while it is expected to have type "SourceDeferredBase.BaseIdx".
+
+EXIT 1 seconds 1.77 peakKiB 869272
+BUILD SourcePredictionPast
+File "./SourcePredictionPast.v", line 60, characters 9-22:
+Warning: Notation firstn_length is deprecated since 8.20.
+Use length_firstn instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./SourcePredictionPast.v", line 60, characters 9-22:
+Warning: Notation firstn_length is deprecated since 8.20.
+Use length_firstn instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./SourcePredictionPast.v", line 60, characters 9-22:
+Warning: Notation firstn_length is deprecated since 8.20.
+Use length_firstn instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+Closed under the global context
+EXIT 0 seconds 2.01 peakKiB 924628
+BUILD SourceWorkerSlotPrefix
+Closed under the global context
+EXIT 0 seconds 2.01 peakKiB 995312
+BUILD SourcePredictionPast
+Closed under the global context
+EXIT 0 seconds 2.02 peakKiB 924632
+BUILD SourceWorkerSlotPrefix
+Closed under the global context
+EXIT 0 seconds 2.01 peakKiB 995280
+BUILD SourceConstructedSlots
+File "./SourceConstructedSlots.v", line 38, characters 3-18:
+Error: Found no subterm matching "worker (build (S n)) n"
+in the current goal.
+
+EXIT 1 seconds 1.76 peakKiB 958788
+BUILD SourceConstructedSlots
+File "./SourceConstructedSlots.v", line 38, characters 3-124:
+Error: Not convertible.
+
+EXIT 1 seconds 1.77 peakKiB 958312
+BUILD SourceConstructedSlots
+1 goal
+  
+  mode : CheckMode
+  fuel : nat
+  pins : list NatWfChecks.NatWfChecks.PinSet
+  missing : BlockInstall.BlockInstallation.BlockError
+  ds : list Declaration
+  hash : Name -> nat
+  parts : nat
+  B := SourcePredictionLookup.actual ds hash parts
+    : list (list (Name * SourceDeferredBase.Entry))
+  vis := SourcePublishedCommit.counters ds hash parts : list nat
+  Parts : 0 < parts
+  n : nat
+  IH :
+    n <= length ds ->
+    forall k : nat,
+    k < n ->
+    nth_error (build n) k =
+    Some (SourceWorkerResult.slotOfRes (worker (build n) k))
+  Bound : S n <= length ds
+  Stable : worker (build n) n = worker (build (S n)) n
+  NextInside : n < length ds
+  Inside : n < S n
+  ============================
+  Some (SourceWorkerResult.slotOfRes (worker (build n) n)) =
+  Some
+    (SourceWorkerResult.slotOfRes
+       (worker
+          (build n ++ [SourceWorkerResult.slotOfRes (worker (build n) n)]) n))
+File "./SourceConstructedSlots.v", line 39, characters 3-124:
+Error: Not convertible.
+
+EXIT 1 seconds 2.01 peakKiB 958676
+BUILD SourceConstructedSlots
+File "./SourceConstructedSlots.v", line 39, characters 18-29:
+Error:
+In environment
+mode : CheckMode
+fuel : nat
+pins : list NatWfChecks.NatWfChecks.PinSet
+missing : BlockInstall.BlockInstallation.BlockError
+ds : list Declaration
+hash : Name -> nat
+parts : nat
+B := SourcePredictionLookup.actual ds hash parts
+  : list (list (Name * SourceDeferredBase.Entry))
+vis := SourcePublishedCommit.counters ds hash parts : list nat
+Parts : 0 < parts
+n : nat
+IH :
+  n <= length ds ->
+  forall k : nat,
+  k < n ->
+  nth_error (build n) k =
+  Some (SourceWorkerResult.slotOfRes (worker (build n) k))
+Bound : S n <= length ds
+Stable :
+  worker (build n) n =
+  worker (build n ++ [SourceWorkerResult.slotOfRes (worker (build n) n)]) n
+NextInside : n < length ds
+Inside : n < S n
+Unable to unify
+ "Some
+    (SourceWorkerResult.slotOfRes
+       (worker
+          (build n ++
+           [SourceWorkerResult.slotOfRes
+              (worker
+                 (build n ++
+                  [SourceWorkerResult.slotOfRes (worker (build n) n)])
+                 n)])
+          n))"
+with
+ "Some
+    (SourceWorkerResult.slotOfRes
+       (worker
+          (build n ++ [SourceWorkerResult.slotOfRes (worker (build n) n)]) n))".
+
+EXIT 1 seconds 2.01 peakKiB 982256
+BUILD SourceConstructedSlots
+File "./SourceConstructedSlots.v", line 58, characters 18-137:
+Error: Found no subterm matching
+"SourceWorkerResult.workerRes mode fuel pins missing ds hash
+   (SourcePredictionLookup.actual ds hash parts) slots
+   (SourcePublishedCommit.counters ds hash parts) n"
+in the current goal.
+
+EXIT 1 seconds 1.78 peakKiB 958804
+BUILD SourceConstructedParallel
+File "./SourceConstructedParallel.v", line 6, characters 70-92:
+Error: Unable to locate library
+SourceConstructedSlots with prefix ConLeche (while searching for a .vos file).
+
+EXIT 1 seconds 0.25 peakKiB 168408
+BUILD SourceConstructedSlots
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 2.01 peakKiB 1003488
+BUILD SourceConstructedParallel
+File "./SourceConstructedParallel.v", line 10, characters 0-56:
+Error:
+The following term contains unresolved implicit arguments:
+  (fun ds : list ?A => map Some (seq 0 (length ds)))
+More precisely: 
+- ?A: Cannot infer the implicit parameter A of length whose type is "Type".
+
+EXIT 1 seconds 1.78 peakKiB 1003488
+BUILD SourceConstructedParallel
+Closed under the global context
+EXIT 0 seconds 2.52 peakKiB 1061196
+BUILD SourceConstructedPool
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.04 peakKiB 1077192

@@ -1,0 +1,40 @@
+{
+  "modules": [
+    "CachedTableOrigins",
+    "CachedBlockTableOrigins",
+    "SourceBlockMemberSlots",
+    "CachedImmediateTables",
+    "SourceWorkerTables",
+    "SourcePublishedSlots",
+    "SourcePublishedCommit",
+    "SourcePublishedParallel"
+  ],
+  "changed_modules": [],
+  "cache": "/tmp/conleche-render-corrected-main",
+  "files": {
+    "rocq/CachedTableOrigins.v": "6ed01603751ef806af9aa7bcb1397bd774673daf5bba323a5a8ddbd42c22f9e3",
+    "rocq/CachedBlockTableOrigins.v": "2ccff02e97d111aee499582d302a424079503324163a0d5601a6aacbf895e90d",
+    "rocq/SourceBlockMemberSlots.v": "c28ae9e7e002f0757acad248ed78a61fff6f50eebb7372baf4c3b916c60a9d30",
+    "rocq/CachedImmediateTables.v": "1c50325484c55d89e65cc33e5b3bd1dbfd91056759199c1dee48cee6f4e4bf34",
+    "rocq/SourceWorkerTables.v": "e3f527b7c636b5e0bf63ecbc0f0771223f338e75f794841661c7cc7d8227f74c",
+    "rocq/SourcePublishedSlots.v": "8322972770b6e2ebd2d07dd534b07329440aa9d5c1a9323faa9e015a69ea954b",
+    "rocq/SourcePublishedCommit.v": "56c1b9857f6623165618e4e71a16f208b37242605093a0bb129c32fd43c6133c",
+    "rocq/SourcePublishedParallel.v": "f2da3e2a37ac5e75209b527f4bfa1da3df63169db61a8894dfc061bef1ac10a1",
+    "verification/check_publication_boundary.py": "804f0d620ecdc339d7093f8ec368964c94ffafdc9b6f2d37e74d6242491ed621",
+    "verification/logs/publication-source-boundary.json": "50d5ff505e79151e08a18fd553684f2cd0a6f12388dfe4efc9697a8d64699001"
+  },
+  "base": "Audited MAIN2761 (5f245ca); no prior source changes",
+  "compile": "verification/logs/rocq-complete-foundation-transitions-build.log",
+  "audit": "Passed independent MAIN2769 full recursive coqchk over all2769 modules; all four assumption categories empty.",
+  "scope": "Every accepting actual immediate record and worker is proved to return projection tables owned by its own output constants, including general inductive blocks. Actual computed base lookup, worker names, and an accepted serial prefix derive commitOk for a result published in its own slot. The accepted next prefix is constructed from worker/serial view congruence, so goodB equals the declaration pin without an assumed slot guard. The complete finite ordered commit loop is exactly the serial fold, including the first error, for computed predictions and actual workers when each delivered index is the requested index and each slot contains its computed worker result. All five misprediction outcomes are then excluded. Publication and delivery are still explicit observations; native promise/thread provenance, termination, native hashing and runtime/compiler linkage remain open.",
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Verify/Cached/ParInstall.lean": "51356b447c3264f9d5976bc67b194dde698078e4040c971b05281a2db7e32131",
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787",
+    "upstream-con-leche/ConLeche/Kernel/FEnv.lean": "dc6d9caa0d5931ff0f66c773ce29d2e9a8955aa34e60bdc6b99852701c4e6294"
+  },
+  "main_kernel_audit": {
+    "status": "passed",
+    "module_count": 2769,
+    "checkpoint": "verification/logs/rocq-cached-publication-checkpoint.json"
+  }
+}
