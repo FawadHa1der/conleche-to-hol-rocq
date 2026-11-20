@@ -46,6 +46,9 @@ if ! command -v coqc >/dev/null 2>&1 || ! command -v coqchk >/dev/null 2>&1; the
   exit 1
 fi
 
+python3 "$SCRIPT_DIR/../verification/emit_rocq_usage.py" --check
+python3 "$SCRIPT_DIR/../verification/emit_rocq_nat_pins.py" --check
+
 BUILD_DIR="$(mktemp -d)"
 if [ "${ROCQ_KEEP_BUILD:-0}" = 1 ]; then
   echo "Retaining fresh Rocq build at $BUILD_DIR"
@@ -3017,6 +3020,36 @@ coqc -R . ConLeche SourceSerialCheckMainIO.v
 coqc -R . ConLeche SourceSerialProcess.v
 coqc -R . ConLeche SourceSerialProcessFoundation.v
 coqc -R . ConLeche SourceSerialParseDiagnostic.v
+coqc -R . ConLeche SourceNatPinData00.v
+coqc -R . ConLeche SourceNatPinData01.v
+coqc -R . ConLeche SourceNatPinData02.v
+coqc -R . ConLeche SourceNatPinData03.v
+coqc -R . ConLeche SourceNatPinData04.v
+coqc -R . ConLeche SourceNatPinData05.v
+coqc -R . ConLeche SourceNatPinData06.v
+coqc -R . ConLeche SourceNatPinData07.v
+coqc -R . ConLeche SourceNatPinData08.v
+coqc -R . ConLeche SourceNatPinData09.v
+coqc -R . ConLeche SourceNatPinData10.v
+coqc -R . ConLeche SourceNatPinData11.v
+coqc -R . ConLeche SourceNatPinData12.v
+coqc -R . ConLeche SourceNatPinData13.v
+coqc -R . ConLeche SourceNatPinData14.v
+coqc -R . ConLeche SourceNatPinData15.v
+coqc -R . ConLeche SourceNatPinData16.v
+coqc -R . ConLeche SourceNatPinData17.v
+coqc -R . ConLeche SourceNatPinData18.v
+coqc -R . ConLeche SourceNatPinData19.v
+coqc -R . ConLeche SourceNatPinData20.v
+coqc -R . ConLeche SourceNatPinData21.v
+coqc -R . ConLeche SourceNatPinData22.v
+coqc -R . ConLeche SourceNatPins.v
+coqc -R . ConLeche SourceCliUsage.v
+coqc -R . ConLeche SourceCliDispatchIO.v
+coqc -R . ConLeche SourceCliSerialIO.v
+coqc -R . ConLeche SourcePinnedSerialProcess.v
+coqc -R . ConLeche SourceDiagnosticPoolResults.v
+coqc -R . ConLeche SourceDiagnosticPoolCoherence.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5980,6 +6013,36 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceSerialCheckMainIO \
   ConLeche.SourceSerialProcess \
   ConLeche.SourceSerialProcessFoundation \
-  ConLeche.SourceSerialParseDiagnostic
+  ConLeche.SourceSerialParseDiagnostic \
+  ConLeche.SourceNatPinData00 \
+  ConLeche.SourceNatPinData01 \
+  ConLeche.SourceNatPinData02 \
+  ConLeche.SourceNatPinData03 \
+  ConLeche.SourceNatPinData04 \
+  ConLeche.SourceNatPinData05 \
+  ConLeche.SourceNatPinData06 \
+  ConLeche.SourceNatPinData07 \
+  ConLeche.SourceNatPinData08 \
+  ConLeche.SourceNatPinData09 \
+  ConLeche.SourceNatPinData10 \
+  ConLeche.SourceNatPinData11 \
+  ConLeche.SourceNatPinData12 \
+  ConLeche.SourceNatPinData13 \
+  ConLeche.SourceNatPinData14 \
+  ConLeche.SourceNatPinData15 \
+  ConLeche.SourceNatPinData16 \
+  ConLeche.SourceNatPinData17 \
+  ConLeche.SourceNatPinData18 \
+  ConLeche.SourceNatPinData19 \
+  ConLeche.SourceNatPinData20 \
+  ConLeche.SourceNatPinData21 \
+  ConLeche.SourceNatPinData22 \
+  ConLeche.SourceNatPins \
+  ConLeche.SourceCliUsage \
+  ConLeche.SourceCliDispatchIO \
+  ConLeche.SourceCliSerialIO \
+  ConLeche.SourcePinnedSerialProcess \
+  ConLeche.SourceDiagnosticPoolResults \
+  ConLeche.SourceDiagnosticPoolCoherence
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
