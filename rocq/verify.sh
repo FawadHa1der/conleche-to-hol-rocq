@@ -2872,6 +2872,20 @@ coqc -R . ConLeche CachedPoolReferenceCollected.v
 coqc -R . ConLeche SourceReferencePool.v
 coqc -R . ConLeche SourceReferenceFrontend.v
 coqc -R . ConLeche SourceCompleteReferences.v
+coqc -R . ConLeche SourceRefAtomic.v
+coqc -R . ConLeche SourceRefAtomicFacts.v
+coqc -R . ConLeche CachedPoolReferenceSettled.v
+coqc -R . ConLeche CachedPoolReferenceMacro.v
+coqc -R . ConLeche CachedPoolReferenceMacroCorrect.v
+coqc -R . ConLeche CachedPoolReferenceMacroAvailable.v
+coqc -R . ConLeche CachedPoolReferenceDrive.v
+coqc -R . ConLeche CachedPoolReferenceCallRuns.v
+coqc -R . ConLeche CachedPoolReferenceInvocations.v
+coqc -R . ConLeche CachedPoolReferenceMacroRuns.v
+coqc -R . ConLeche CachedReferenceChecks.v
+coqc -R . ConLeche SourceComputedReferencePool.v
+coqc -R . ConLeche SourceComputedReferenceFrontend.v
+coqc -R . ConLeche SourceCompleteComputedReferences.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5690,6 +5704,20 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.CachedPoolReferenceCollected \
   ConLeche.SourceReferencePool \
   ConLeche.SourceReferenceFrontend \
-  ConLeche.SourceCompleteReferences
+  ConLeche.SourceCompleteReferences \
+  ConLeche.SourceRefAtomic \
+  ConLeche.SourceRefAtomicFacts \
+  ConLeche.CachedPoolReferenceSettled \
+  ConLeche.CachedPoolReferenceMacro \
+  ConLeche.CachedPoolReferenceMacroCorrect \
+  ConLeche.CachedPoolReferenceMacroAvailable \
+  ConLeche.CachedPoolReferenceDrive \
+  ConLeche.CachedPoolReferenceCallRuns \
+  ConLeche.CachedPoolReferenceInvocations \
+  ConLeche.CachedPoolReferenceMacroRuns \
+  ConLeche.CachedReferenceChecks \
+  ConLeche.SourceComputedReferencePool \
+  ConLeche.SourceComputedReferenceFrontend \
+  ConLeche.SourceCompleteComputedReferences
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

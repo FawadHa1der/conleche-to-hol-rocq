@@ -54287,3 +54287,220 @@ Closed under the global context
 Closed under the global context
 Closed under the global context
 EXIT 0 seconds 0.25 peakKiB 330300
+BUILD SourceRefAtomicFacts
+Closed under the global context
+EXIT 0 seconds 0.26 peakKiB 248904
+BUILD CachedPoolReferenceSettled
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 441144
+BUILD CachedPoolReferenceMacro
+EXIT 0 seconds 0.25 peakKiB 392084
+BUILD CachedPoolReferenceMacroCorrect
+File "./CachedPoolReferenceMacroCorrect.v", line 17, characters 68-74:
+Error: The variable Result was not found in the current environment.
+
+EXIT 1 seconds 0.26 peakKiB 439844
+BUILD CachedPoolReferenceMacroCorrect
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 446836
+BUILD CachedPoolReferenceMacroAvailable
+File "./CachedPoolReferenceMacroAvailable.v", line 18, characters 101-103:
+Error: Syntax Error: Lexer: Undefined token
+
+EXIT 1 seconds 0.25 peakKiB 441216
+BUILD CachedPoolReferenceMacroAvailable
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 446104
+BUILD CachedPoolReferenceDrive
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 466856
+BUILD CachedPoolReferenceCallRuns
+File "./CachedPoolReferenceCallRuns.v", line 13, characters 8-31:
+Error: Casts are not supported in this pattern.
+
+EXIT 1 seconds 0.26 peakKiB 376796
+BUILD CachedPoolReferenceCallRuns
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 441864
+BUILD CachedPoolReferenceInvocations
+File "./CachedPoolReferenceInvocations.v", line 13, characters 30-31:
+Error: a is already used.
+
+EXIT 1 seconds 0.25 peakKiB 383544
+BUILD CachedPoolReferenceInvocations
+File "./CachedPoolReferenceInvocations.v", line 28, characters 26-30:
+Error:
+In environment
+mode : Syntax.CheckMode
+fe : SourceIndex.SourceIndex.Indexed
+pcs : list CachedPending.CachedPending.Pending
+s : State
+w : nat
+t : Worker
+fuel : nat
+ref : A.R.State
+k : nat
+At : nth_error (workers s) w = Some t
+Control : control t = Plain P.Idle
+Fuel : remaining t = S fuel
+Good : R.Good (cursorShadow s) (nextRef s)
+startRef : SourceRefProtocol.State
+Invoke : H.invoke w H.claim (nextRef s) = Some startRef
+Run : A.drive 3 w startRef = Some (ref, k)
+pending :=
+  {|
+    remaining := remaining t;
+    control := Claiming;
+    claims := claims t;
+    rows := rows t
+  |} : Worker
+start :=
+  withNext s startRef R.Silent
+    (ExportRoundsSet.set Worker (workers s) w pending)
+  : State
+StartAt : nth_error (workers start) w = Some pending
+The term "Good" has type "R.Good (cursorShadow s) (nextRef s)"
+while it is expected to have type "SourceRefProtocol.State".
+
+EXIT 1 seconds 0.5 peakKiB 438968
+BUILD CachedPoolReferenceInvocations
+File "./CachedPoolReferenceInvocations.v", line 32, characters 44-55:
+Error:
+In environment
+mode : Syntax.CheckMode
+fe : SourceIndex.SourceIndex.Indexed
+pcs : list CachedPending.CachedPending.Pending
+s : State
+w : nat
+t : Worker
+fuel : nat
+ref : A.R.State
+k : nat
+At : nth_error (workers s) w = Some t
+Control : control t = Plain P.Idle
+Fuel : remaining t = S fuel
+Good : R.Good (cursorShadow s) (nextRef s)
+startRef : SourceRefProtocol.State
+Invoke : H.invoke w H.claim (nextRef s) = Some startRef
+Run : A.drive 3 w startRef = Some (ref, k)
+pending :=
+  {|
+    remaining := remaining t;
+    control := Claiming;
+    claims := claims t;
+    rows := rows t
+  |} : Worker
+start :=
+  withNext s startRef R.Silent
+    (ExportRoundsSet.set Worker (workers s) w pending)
+  : State
+StartAt : nth_error (workers start) w = Some pending
+Body :
+  Runs mode fe pcs
+    {|
+      cursorShadow := cursorShadow s;
+      limitShadow := limitShadow s;
+      nextRef := startRef;
+      limitRef := limitRef s;
+      workers :=
+        ExportRoundsSet.set Worker (workers s) w
+          {|
+            remaining := remaining t;
+            control := Claiming;
+            claims := claims t;
+            rows := rows t
+          |}
+    |}
+    {|
+      cursorShadow := S k;
+      limitShadow := limitShadow s;
+      nextRef := ref;
+      limitRef := limitRef s;
+      workers :=
+        ExportRoundsSet.set Worker (workers s) w
+          match nth_error pcs k with
+          | Some _ =>
+              {|
+                remaining := Nat.pred (remaining t);
+                control := Plain (P.Claimed k);
+                claims := claims t;
+                rows := rows t
+              |}
+          | None =>
+              {|
+                remaining := Nat.pred (remaining t);
+                control := Plain P.Done;
+                claims := claims t ++ [(k, 0)];
+                rows := rows t
+              |}
+          end
+    |}
+Unable to unify "Some start" with
+ "Some
+    (withNext s startRef R.Silent
+       (ExportRoundsSet.set Worker (workers s) w
+          {|
+            remaining := S fuel;
+            control := Claiming;
+            claims := claims t;
+            rows := rows t
+          |}))".
+
+EXIT 1 seconds 0.25 peakKiB 438700
+BUILD CachedPoolReferenceInvocations
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.76 peakKiB 458760
+BUILD CachedPoolReferenceMacroRuns
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.76 peakKiB 472176
+BUILD CachedReferenceChecks
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 466128
+BUILD SourceComputedReferencePool
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 2.28 peakKiB 1011792
+BUILD SourceComputedReferenceFrontend
+Closed under the global context
+Closed under the global context
+RESOURCE STOP rssKiB 1264508 availableKiB 5515596
+EXIT -15 seconds 8.82 peakKiB 1264508
+BUILD SourceComputedReferenceFrontend
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 9.66 peakKiB 1265020
+BUILD SourceCompleteComputedReferences
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 31.99 peakKiB 2818724
+BUILD CachedPoolReferenceWorkerFrames
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 454800
+BUILD SourcePoolTasks
+EXIT 0 seconds 0.5 peakKiB 439720
+BUILD SourcePoolTaskInvariant
+File "./SourcePoolTaskInvariant.v", line 40, characters 3-8:
+Error: No product even after head-reduction.
+
+EXIT 1 seconds 0.5 peakKiB 439720
+BUILD SourcePoolTaskInvariant
+Closed under the global context
+EXIT 0 seconds 0.75 peakKiB 454728
+BUILD SourcePoolTaskCollected
+File "./SourcePoolTaskCollected.v", line 38, characters 47-63:
+Error: Found no subterm matching "rev (map P.rows (P.workers (pool s)))"
+in the current goal.
+
+EXIT 1 seconds 0.51 peakKiB 438580
+BUILD SourcePoolTaskCollected
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 458388
