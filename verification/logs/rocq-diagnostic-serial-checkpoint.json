@@ -1,0 +1,35 @@
+{
+  "recorded_utc": "2026-11-20T19:59:26.085268+00:00",
+  "status": "target_checks_passed_pending_full_recursive_audit",
+  "modules": [
+    "SourceDiagnosticFrontend",
+    "SourcePreparationOutput",
+    "SourceIOEffects",
+    "SourceSerialIO",
+    "SourceDiagnosticSerialIO",
+    "SourceSerialFoundation"
+  ],
+  "files": {
+    "rocq/SourceDiagnosticFrontend.v": "d3905dc4c6d9f683726ecb62e80f4602753b46a9792a2286bb497450a977fafe",
+    "rocq/SourcePreparationOutput.v": "eda8fa78f7c36aa8b28c4b4eb1c50423762d636a7c673c46ce30d43813135db5",
+    "rocq/SourceIOEffects.v": "7f247bc793038fbc681eaa3c66ac63bc110c9e1b0ed65a36e8f8252b7fd746de",
+    "rocq/SourceSerialIO.v": "bad6d73e6353404c53774f024b10f1e9442aa3ff037ab29231245590a1c7945a",
+    "rocq/SourceDiagnosticSerialIO.v": "b9313dd94744623b3c937f6952b1217b4b6d90d30ea81d42d6d04b199305fdf9",
+    "rocq/SourceSerialFoundation.v": "972526019eae6740546f1ba02e74098ce62b85a09d36fcc31f9983d3e7b61995"
+  },
+  "compile": "verification/logs/rocq-diagnostic-serial-target.log",
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Frontend/Stream.lean": "58a9dbd60b9ae17fd7ebfef42ca682234520152279eef8c33a0616109553f847",
+    "upstream-con-leche/ConLeche/Frontend/ExportC.lean": "c8d03e0252ef264cf5dfd5c0bb743434441f9e80f4004041148d9f0aa9c482f6",
+    "upstream-con-leche/ConLeche/Frontend/Prepare.lean": "a9376c984dbf846eb743a95958b7ea7eac8a250e1252e6c165f1dbe0fbc68e90",
+    "upstream-con-leche/ConLeche/Driver/Run.lean": "60ba6cb9bfb5afe6c10f17f9786370faf50cf25cd5b8281e47e61a0a4a53638d",
+    "upstream-con-leche/Main.lean": "24a07e43e1a32b76bc94038942962a8ab055fcd819916e83c74bcea0fcc5909f"
+  },
+  "scope": "The complete rich checker is connected to the actual Fast parser, pinned prelude and preparation receipts. A coinductive typed source IO program implements forward-only file opening and streaming reads, preserving EOF, first-error stopping and IO failures without artificial loop fuel. Both execution directions connect finite normal file traces to the consumed Fast-parser input and the complete rich declaration result. Observed verified serial acceptance constructs the primitive foundation and excludes a false constant. Primitive laws and occurrence/tree metatheory and tuple extensionality remain explicit parameters. This is source IO control semantics, not native OS refinement. Parallel rich-error provenance, checkMain timing/telemetry/output and process-exit composition, remaining HOL semantic closure and native x64 acceptance remain open.",
+  "audit": "Passed independent MAIN2935 full recursive coqchk over all2935 modules; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "module_count": 2935,
+    "checkpoint": "verification/logs/rocq-diagnostic-serial-closure-checkpoint.json"
+  }
+}

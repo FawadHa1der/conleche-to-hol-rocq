@@ -2984,6 +2984,12 @@ coqc -R . ConLeche SourceDiagnosticGeneration.v
 coqc -R . ConLeche SourceDiagnosticBlockTail.v
 coqc -R . ConLeche SourceDiagnosticComplete.v
 coqc -R . ConLeche SourceDiagnosticFoundation.v
+coqc -R . ConLeche SourceDiagnosticFrontend.v
+coqc -R . ConLeche SourcePreparationOutput.v
+coqc -R . ConLeche SourceIOEffects.v
+coqc -R . ConLeche SourceSerialIO.v
+coqc -R . ConLeche SourceDiagnosticSerialIO.v
+coqc -R . ConLeche SourceSerialFoundation.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5914,6 +5920,12 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceDiagnosticGeneration \
   ConLeche.SourceDiagnosticBlockTail \
   ConLeche.SourceDiagnosticComplete \
-  ConLeche.SourceDiagnosticFoundation
+  ConLeche.SourceDiagnosticFoundation \
+  ConLeche.SourceDiagnosticFrontend \
+  ConLeche.SourcePreparationOutput \
+  ConLeche.SourceIOEffects \
+  ConLeche.SourceSerialIO \
+  ConLeche.SourceDiagnosticSerialIO \
+  ConLeche.SourceSerialFoundation
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
