@@ -2916,6 +2916,16 @@ coqc -R . ConLeche SourceProcessRun.v
 coqc -R . ConLeche SourceProcessMain.v
 coqc -R . ConLeche SourceProcessAcceptance.v
 coqc -R . ConLeche SourceAcceptedProcess.v
+coqc -R . ConLeche SourceCheckError.v
+coqc -R . ConLeche SourceParseOutput.v
+coqc -R . ConLeche SourcePendingError.v
+coqc -R . ConLeche SourceDriverReportFacts.v
+coqc -R . ConLeche SourceCliVerdict.v
+coqc -R . ConLeche SourceCliParseDiagnostic.v
+coqc -R . ConLeche SourceParseProcess.v
+coqc -R . ConLeche SourceCompleteCliVerdict.v
+coqc -R . ConLeche SourceDiagnosticResult.v
+coqc -R . ConLeche SourceDiagnosticGuards.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5778,6 +5788,16 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceProcessRun \
   ConLeche.SourceProcessMain \
   ConLeche.SourceProcessAcceptance \
-  ConLeche.SourceAcceptedProcess
+  ConLeche.SourceAcceptedProcess \
+  ConLeche.SourceCheckError \
+  ConLeche.SourceParseOutput \
+  ConLeche.SourcePendingError \
+  ConLeche.SourceDriverReportFacts \
+  ConLeche.SourceCliVerdict \
+  ConLeche.SourceCliParseDiagnostic \
+  ConLeche.SourceParseProcess \
+  ConLeche.SourceCompleteCliVerdict \
+  ConLeche.SourceDiagnosticResult \
+  ConLeche.SourceDiagnosticGuards
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
