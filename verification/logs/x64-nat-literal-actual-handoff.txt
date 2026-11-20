@@ -1,0 +1,112 @@
+NAT LITERAL RETAINED-SPAN / EXACT SHARED STORE LOOKUP MILESTONE
+
+Scope and authorization
+- This milestone ends at actual line_rec retained source provenance and actual
+  read-only CLit matching/finding. It does not claim node_lit, nat_dec,
+  intern_lit, lit_push, physical literal graph update, or front_run nat support.
+- Parent requested sealing here to free the agent slot for root HOL503 work.
+- All 26 new source modules and 2 generated modules pass individual hash-bound
+  coqc checks; printed main assumptions are closed. No axioms/admissions.
+- Use the accompanying JSON for exact paths, hashes, test results and base.
+  The old 66/25 cohorts, their generators/inventories and logs are unchanged.
+
+Verified endpoints
+1. AguaCheckerFrontNatSpanPayload.checker_line_rec_natspan_payload_complete
+   and checker_line_rec_natspan_payload_finite construct the actual pinned
+   line_rec invocation and connect the scanner's source result to stronger
+   NatSpanResultPayload. Hypotheses are input length + 4 < wordModulus and
+   fuel >= checkerLineRecBudget (finite endpoint chooses that budget).
+   No reader/call/history oracle. The resulting memory is the input memory.
+2. NatSpanPayloadWords for LPExpr(ERNatVal n) retains tag=W16,
+   NaturalValue a n, AND NatLiteralSpan m b c n. The latter is the exact
+   successful ScanCursorQuotedNat.scanQuotedNat start/end provenance with
+   b=start+1 and c=end-1. Leading zeroes and arbitrary precision n are allowed.
+   Never add a<>NONE: actual node_lit ignores scalar a and consumes b/c.
+3. AguaCheckerFrontNatLiteralRead.checker_lit_match_execution and
+   checker_lit_match_str_execution prove both actual kind0/kind1 matching,
+   including stored hash, stored length and real limbs_eq call, with no heap
+   change and no supplied child invocation.
+4. checker_lit_find_execution connects the exact actual lit_find body, header
+   reads, fingerprint filtering, collision probing and real lit_match call to
+   literalFindProbe, memory unchanged and nonempty return tuple.
+   Hypothesis is successful actual invoke, plus no logical table invariant.
+   This is physical execution refinement, not yet logical interning correctness.
+
+Exact pinned source layout
+checker.prog SHA256:
+80d245634197fc34ed64228ed34f90619e3df50cd3133399542fff8a8a80c789
+There is NO intern_nat or nat_push in this source.
+- dec_chunk: Fn0386, Part012, source line398, FunDecl2 5.
+- expr_node: Fn0500, Part015, line512, FunDecl4 6. Tag16 calls node_lit[2;3].
+- intern_lit: Fn0819, Part025, line831, FunDecl2 8; intern_lit_str Fn0820.
+- lit_find: Fn0927, Part028, line939, FunDecl4 13; lit_find_str Fn0928.
+- lit_hash: Fn0930, Part029, line942 (reuse existing exact proved hash).
+- lit_match: Fn0932, Part029, line944, FunDecl5 7; lit_match_str Fn0933.
+- lit_push: Fn0934, Part029, line946, FunDecl5 30; lit_push_str Fn0935.
+- nat_dec: Fn1062, Part033, line1074, FunDecl2 11.
+- nat_mad: Fn1087, Part033, line1099, FunDecl4 9.
+- node_lit: Fn1214, Part037, line1226, FunDecl2 5.
+
+Remaining implementation plan (unproved, no scaffolding claims)
+A. Prove decimal arithmetic and exact source loops.
+   dec_chunk accumulates low64 decimal value and power10 across bytes at
+   input243[start+i], with digit = (byte-48)&255. For a checked digit span
+   and length<=19, show exact decimal value and power10 (10^19<2^64).
+   nat_mad multiplies each little-endian pool limb by a word multiplier,
+   adds carry, writes low64, and returns high64 + comparison carry.
+   Prove the full carry equation and little-endian value equation, including
+   bounds and canonical nonzero highest limb (empty limbs denotes zero).
+   nat_dec chunks the retained arbitrary precision span in blocks<=19,
+   invokes actual dec_chunk and nat_mad, appends nonzero carry, advances its
+   cursor, finally stores the pool cursor and returns[offset;limbLength].
+   Prove the digit fold equals ScanCursorWord.readNatAt/ScanCursor.readNat;
+   no dependence on the old scalar NONE payload. Preserve all preexisting
+   pooled records through a bounded prefix frame.
+B. Prove the shared CLit logical store and mutation.
+   CLit recordArray2, slotArray3, recordWidth4, countAddress2, tag8,
+   narrow handle; physical fields [kind;poolOffset;limbLength;storedHash].
+   Kind0 is nat; kind1 is string. Both use exact lit_hash and limbs_eq;
+   do not erase kind1 records or exclude strings from the invariant.
+   physicalExprLiteral already interprets kind0 using exprLimbValue of
+   actual exprPoolWords and kind1 using actual namePoolBytes.
+   Need a record relation with canonical nat limbs (for semantic equality)
+   and valid string words, or an explicit raw-key-to-semantic graph bridge.
+   Prove RecordMatch, StoreRelation/FingerprintStore and actual lit_push
+   append, original full collision/growth path, scratch behavior, exact
+   intern_lit hit/miss/append, physical graph update and old handle extension.
+C. Compose actual node_lit, expr_node and apply_expr with expr_put,
+   source Frontend.applyLine nat resolution, all seven existing complete
+   expression stores and every other physical expression view preserved.
+   Add a larger complete-store invariant seeded by actual front_init,
+   mixed front_line frame and actual front_run loop integration. Preserve
+   names/levels/universe lists and bounded old pool contents.
+   Constructor metadata semantic invariant remains a separate prior gap.
+
+Useful existing proof modules
+- AguaLArenaLitHashFunction.lit_hash_invoke and
+  AguaLArenaLimbsFunction.limbs_invoke (actual calls, memory unchanged).
+- AguaLArenaPoolReadback.poolWords, pool_words_sequence;
+  AguaLArenaPoolHashReadback.pool_hash_words;
+  AguaLArenaUniverseListRecord.pool_eq_words, pool_words_length.
+- AguaLArenaUniverseListRelation and corresponding FindLogical stack show
+  finite fingerprint record/query/table interfaces; nat finder stack here
+  deliberately stops before an unproved semantic CLit relation.
+- AguaLArenaUniverseListPush* / Intern* and name-string storage proofs show
+  pooled prefix/read frame and actual fingerprint growth composition.
+- AguaLArenaExprPhysical defines exprPoolWords, exprLimbValue and
+  physicalExprLiteral; ExprGraph.litRows uses ExprNat/ExprString keys.
+- ScanCursorQuotedNat.success_bounds, ScanCursorWord.readNatAt_digits,
+  readNat64_slice, take_valid, ScanCursor.readNat_zero connect span semantics.
+- Existing seven constructor models: AguaLFrontSevenSourceState,
+  AguaCheckerFrontWholeSevenSource and AguaCheckerFrontSevenRun.
+
+Tooling and sealing
+Host checker /tmp/nat-literal-actual-check-host.py calls container
+/tmp/nat-literal-actual-check.py, all source hashes bound. Generated checker
+/tmp/nat-literal-generated-check.py reads /tmp/nat-literal-source-generated.
+All append only to x64-front-nat-literal-actual-build.log. The log contains
+failed attempts and subsequent passing corrections, preserving full history.
+DO NOT reuse these helpers after sealing: copy to fresh next-stage helper/log.
+Final generated host directory /tmp/nat-literal-actual-final-generated.
+All checked .v/.vo in container /tmp/conagua-front-put-corrected; need parent
+frozen target audit on audited3401 base (no heavy audit run by this agent).
