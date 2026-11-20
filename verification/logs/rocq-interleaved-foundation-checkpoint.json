@@ -1,0 +1,42 @@
+{
+  "modules": [
+    "CachedPoolInterleaving",
+    "CachedPoolInterleavingValid",
+    "CachedPoolInterleavingRefinement",
+    "CachedPoolInterleavingCollected",
+    "CachedPoolInterleavingMeasure",
+    "CachedPoolInterleavingBounds",
+    "CachedPoolInterleavingDrive",
+    "CachedInterleavedChecks",
+    "SourceInterleavedPool",
+    "SourceInterleavedFrontend",
+    "SourceCompleteInterleaved"
+  ],
+  "changed_modules": [],
+  "cache": "/tmp/conleche-render-corrected-main",
+  "files": {
+    "rocq/CachedPoolInterleaving.v": "d6d6dfc9648bd6b7c9793b1e4c26b0b6ee0dcd5a3157e50c2d2e41d170e68e9f",
+    "rocq/CachedPoolInterleavingValid.v": "5149a9ffcfc47107167b93aa8a2708e9f68a8adb048d16df222c5cb57ad7c25d",
+    "rocq/CachedPoolInterleavingRefinement.v": "0e8ab462fc3a2dcb18e0b457224ee2108f3d935f58f75f62ac1bc57d3a55268c",
+    "rocq/CachedPoolInterleavingCollected.v": "f423e1f9577ead2d336dc178a23690654e2aab3ceaf69195fdbac4e76457d517",
+    "rocq/CachedPoolInterleavingMeasure.v": "bf1fa602f70062f0d87ddbcf5faff89bcfb62349580d85ad83fe55797baeb52b",
+    "rocq/CachedPoolInterleavingBounds.v": "dcdbcbd8426fd30d1d183f90085004be4560a0db5d855bbbcc34b933c0c5fbff",
+    "rocq/CachedPoolInterleavingDrive.v": "a1f5598b494b87471cad32ecf372e5eefb82d127d177e435674ab094dc5996bc",
+    "rocq/CachedInterleavedChecks.v": "f176b16b5f0981f8569cd3b4ebc452c63b9c2f1f8c145e1cc26586c99fa7f093",
+    "rocq/SourceInterleavedPool.v": "fdee8cd6216d0557930bb068eca7ffb062503ea4161e6652f5828c4310ae02ae",
+    "rocq/SourceInterleavedFrontend.v": "cb603c826da369f9910a7f2d6cb40b2b75ca96bdcbbd8f9085ce9669e008504c",
+    "rocq/SourceCompleteInterleaved.v": "b3d3863a89d7929139f211804cb8b0b17118bd66c6b9475b9cb1f35984a4958e"
+  },
+  "base": "Audited MAIN2795 (66a8eef); no prior source changes",
+  "compile": "verification/logs/rocq-complete-foundation-transitions-build.log",
+  "audit": "Passed independent MAIN2806 full recursive coqchk over all2806 modules; all four assumption categories empty.",
+  "scope": "The source check-pool effect model separates result computation, failure-limit minimum update, and worker-local result append into independently interleavable steps. Every stored intermediate result is the actual fresh checker result. Projection linearizes at the shared update and treats the subsequent local append as a stutter; every normally completed interleaving collects exactly the serial result. A strict finite measure and progress invariant construct a completed run. That computed finer pool, computed phase-A slots, actual Fast chunks and pinned prelude connect to model existence, no false constant and cached checker soundness. Primitive foundation/metatheory parameters remain explicit. This closes the prior bundled-update/append abstraction inside the source effect model; native reference/task/IO/telemetry behavior, compiler linkage and remaining HOL/x64 correspondence remain open.",
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/CheckPool.lean": "4ad4cacbb767efb3f23c85d59771405bd7a4b2230ab26e443e4e1d3e7a4e333c"
+  },
+  "main_kernel_audit": {
+    "status": "passed",
+    "module_count": 2806,
+    "checkpoint": "verification/logs/rocq-cached-interleaved-foundation-checkpoint.json"
+  }
+}

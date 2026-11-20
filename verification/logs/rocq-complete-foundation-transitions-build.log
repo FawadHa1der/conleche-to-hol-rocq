@@ -53891,3 +53891,42 @@ Closed under the global context
 EXIT 0 seconds 2.04 peakKiB 998100
 BUILD SourceInterleavedFrontend
 Closed under the global context
+Closed under the global context
+EXIT 0 seconds 8.93 peakKiB 1245972
+BUILD SourceCompleteInterleaved
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 30.88 peakKiB 2807264
+BUILD SourceRefProtocol
+File "./SourceRefProtocol.v", line 94, characters 53-76:
+Error:
+In environment
+value : nat
+s : State
+w : nat
+Valid : Good value s
+v : nat
+Thread : threads s w = HeldGet v true
+The term "owner value s w v Valid" has type
+ "owned (threads s w) = Some v ->
+  cell s = None /\
+  v = value /\ (forall j : nat, j <> w -> owned (threads s j) = None)"
+while it is expected to have type "?A /\ ?B".
+
+EXIT 1 seconds 0.26 peakKiB 313680
+BUILD SourceRefProtocol
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 319496
+BUILD SourceRefHistory
+File "./SourceRefHistory.v", line 38, characters 77-81:
+Error: The constructor next (in type Runs) is expected to be applied to
+7 arguments while it is actually applied to no arguments.
+
+EXIT 1 seconds 0.25 peakKiB 218888
+BUILD SourceRefHistory
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 264632

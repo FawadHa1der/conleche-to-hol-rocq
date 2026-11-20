@@ -2850,6 +2850,17 @@ coqc -R . ConLeche CachedScheduledChecks.v
 coqc -R . ConLeche SourceScheduledPool.v
 coqc -R . ConLeche SourceScheduledFrontend.v
 coqc -R . ConLeche SourceCompleteScheduled.v
+coqc -R . ConLeche CachedPoolInterleaving.v
+coqc -R . ConLeche CachedPoolInterleavingValid.v
+coqc -R . ConLeche CachedPoolInterleavingRefinement.v
+coqc -R . ConLeche CachedPoolInterleavingCollected.v
+coqc -R . ConLeche CachedPoolInterleavingMeasure.v
+coqc -R . ConLeche CachedPoolInterleavingBounds.v
+coqc -R . ConLeche CachedPoolInterleavingDrive.v
+coqc -R . ConLeche CachedInterleavedChecks.v
+coqc -R . ConLeche SourceInterleavedPool.v
+coqc -R . ConLeche SourceInterleavedFrontend.v
+coqc -R . ConLeche SourceCompleteInterleaved.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5646,6 +5657,17 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.CachedScheduledChecks \
   ConLeche.SourceScheduledPool \
   ConLeche.SourceScheduledFrontend \
-  ConLeche.SourceCompleteScheduled
+  ConLeche.SourceCompleteScheduled \
+  ConLeche.CachedPoolInterleaving \
+  ConLeche.CachedPoolInterleavingValid \
+  ConLeche.CachedPoolInterleavingRefinement \
+  ConLeche.CachedPoolInterleavingCollected \
+  ConLeche.CachedPoolInterleavingMeasure \
+  ConLeche.CachedPoolInterleavingBounds \
+  ConLeche.CachedPoolInterleavingDrive \
+  ConLeche.CachedInterleavedChecks \
+  ConLeche.SourceInterleavedPool \
+  ConLeche.SourceInterleavedFrontend \
+  ConLeche.SourceCompleteInterleaved
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
