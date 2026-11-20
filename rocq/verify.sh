@@ -2831,6 +2831,19 @@ coqc -R . ConLeche SourceConstructedParallel.v
 coqc -R . ConLeche SourceConstructedPool.v
 coqc -R . ConLeche SourceConstructedFrontend.v
 coqc -R . ConLeche SourceCompleteConstructed.v
+coqc -R . ConLeche CachedPoolRowOrigins.v
+coqc -R . ConLeche CachedPoolMergeOrigins.v
+coqc -R . ConLeche CachedPoolCollectExact.v
+coqc -R . ConLeche CachedPoolCovered.v
+coqc -R . ConLeche CachedPoolSchedule.v
+coqc -R . ConLeche CachedPoolScheduleReplay.v
+coqc -R . ConLeche CachedPoolScheduleRows.v
+coqc -R . ConLeche CachedPoolScheduleLimit.v
+coqc -R . ConLeche CachedPoolScheduleBounds.v
+coqc -R . ConLeche CachedPoolScheduleClaims.v
+coqc -R . ConLeche CachedPoolScheduleCoverage.v
+coqc -R . ConLeche CachedPoolMergePresence.v
+coqc -R . ConLeche CachedPoolScheduleCollected.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -5608,6 +5621,19 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceConstructedParallel \
   ConLeche.SourceConstructedPool \
   ConLeche.SourceConstructedFrontend \
-  ConLeche.SourceCompleteConstructed
+  ConLeche.SourceCompleteConstructed \
+  ConLeche.CachedPoolRowOrigins \
+  ConLeche.CachedPoolMergeOrigins \
+  ConLeche.CachedPoolCollectExact \
+  ConLeche.CachedPoolCovered \
+  ConLeche.CachedPoolSchedule \
+  ConLeche.CachedPoolScheduleReplay \
+  ConLeche.CachedPoolScheduleRows \
+  ConLeche.CachedPoolScheduleLimit \
+  ConLeche.CachedPoolScheduleBounds \
+  ConLeche.CachedPoolScheduleClaims \
+  ConLeche.CachedPoolScheduleCoverage \
+  ConLeche.CachedPoolMergePresence \
+  ConLeche.CachedPoolScheduleCollected
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

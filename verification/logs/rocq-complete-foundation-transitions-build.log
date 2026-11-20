@@ -53678,3 +53678,161 @@ Error: No such goal.
 
 EXIT 1 seconds 0.5 peakKiB 437912
 BUILD CachedPoolCovered
+EXIT -15 seconds 99.93 peakKiB 604188
+BUILD CachedPoolCovered
+File "./CachedPoolCovered.v", line 44, characters 13-14:
+Error: r is already used.
+
+EXIT 1 seconds 0.51 peakKiB 438348
+BUILD CachedPoolCovered
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 453392
+BUILD CachedPoolSchedule
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 450364
+BUILD CachedPoolScheduleReplay
+File "./CachedPoolScheduleReplay.v", line 40, characters 5-33:
+Error: Found no subterm matching
+"CachedPoolWorker.run mode fe pcs (S (length pcs))
+   (claims
+      {|
+        remaining := S fuel; phase := Idle; claims := history; rows := result
+      |} ++
+    [(cursor s, 0)])
+   []"
+in the current goal.
+
+EXIT 1 seconds 0.25 peakKiB 436548
+BUILD CachedPoolScheduleReplay
+File "./CachedPoolScheduleReplay.v", line 47, characters 22-58:
+Error: Found no subterm matching
+"CachedPoolWorker.run mode fe pcs (S (length pcs))
+   (history ++ (k, observed) :: suffix) []"
+in the current goal.
+
+EXIT 1 seconds 0.25 peakKiB 436276
+BUILD CachedPoolScheduleReplay
+File "./CachedPoolScheduleReplay.v", line 59, characters 74-105:
+Error: Found no subterm matching
+"CachedPoolWorker.run mode fe pcs (S (length pcs)) history []"
+in the current goal.
+
+EXIT 1 seconds 0.25 peakKiB 436336
+BUILD CachedPoolScheduleReplay
+File "./CachedPoolScheduleReplay.v", line 65, characters 57-71:
+Error: Unable to apply lemma of type
+ "forall (A : Type) (f : A -> bool) (l : list A),
+  forallb f l = true <-> (forall x : A, In x l -> f x = true)"
+on hypothesis of type "forallb done (workers out) = true".
+
+EXIT 1 seconds 0.25 peakKiB 436272
+BUILD CachedPoolScheduleReplay
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 439136
+BUILD CachedPoolScheduleRows
+File "./CachedPoolScheduleRows.v", line 44, characters 79-89:
+Error: No such assumption.
+
+EXIT 1 seconds 0.25 peakKiB 435500
+BUILD CachedPoolScheduleRows
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 439268
+BUILD CachedPoolScheduleLimit
+BUILD CachedPoolScheduleBounds
+File "./CachedPoolScheduleBounds.v", line 52, characters 55-59:
+Error: The variable Head was not found in the current environment.
+
+EXIT 1 seconds 0.5 peakKiB 439760
+EXIT -15 seconds 67.01 peakKiB 548428
+BUILD CachedPoolScheduleBounds
+File "./CachedPoolScheduleBounds.v", line 55, characters 18-23:
+Error:
+In environment
+n : nat
+s : State
+t : Worker
+ts : list Worker
+Workers : workers s = t :: ts
+Bounds : Forall (Good n (cursor s)) (t :: ts)
+Nonempty : t :: ts <> []
+Phase : phase t = Done
+This : true = true
+Rest : forallb done ts = true
+Fuel : S n <= remaining t + cursor s
+Past : Done = Done -> n < cursor s
+Active : Valid n Done
+Tail : Forall (Good n (cursor s)) ts
+The term "Phase" has type "phase t = Done" while it is expected to have type
+ "Done = Done".
+
+EXIT 1 seconds 0.51 peakKiB 440504
+BUILD CachedPoolScheduleBounds
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 440728
+BUILD CachedPoolScheduleLimit
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 451692
+BUILD CachedPoolScheduleClaims
+File "./CachedPoolScheduleClaims.v", line 35, characters 10-13:
+Error: Cannot infer the implicit parameter B of fst whose type is "Type".
+
+EXIT 1 seconds 0.25 peakKiB 397732
+BUILD CachedPoolScheduleClaims
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 453988
+BUILD CachedPoolScheduleCoverage
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 456996
+BUILD CachedPoolMergePresence
+File "./CachedPoolMergePresence.v", line 56, characters 10-23:
+Error: The variable length_repeat was not found in the current environment.
+
+EXIT 1 seconds 0.25 peakKiB 435616
+BUILD CachedPoolMergePresence
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 449092
+BUILD CachedPoolScheduleBounds
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 449092
+BUILD CachedPoolScheduleCollected
+File "./CachedPoolScheduleCollected.v", line 25, characters 29-48:
+Error: The reference SourceIndex.Indexed was not found in the current
+environment.
+
+EXIT 1 seconds 0.25 peakKiB 391644
+BUILD CachedPoolScheduleCollected
+File "./CachedPoolScheduleCollected.v", line 37, characters 113-116:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds 0.25 peakKiB 438500
+BUILD CachedPoolScheduleCollected
+File "./CachedPoolScheduleCollected.v", line 62, characters 10-43:
+Error: Unable to find an instance for the variables mode, fe.
+
+EXIT 1 seconds 0.25 peakKiB 439304
+BUILD CachedPoolScheduleCollected
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 454480
+BUILD CachedPoolScheduleMeasure
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 454616
+BUILD CachedPoolScheduleDrive
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 456056
+BUILD CachedScheduledChecks
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 455704
+BUILD SourceScheduledPool
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.29 peakKiB 1080580
+BUILD SourceScheduledFrontend
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 16.45 peakKiB 1291532
+BUILD SourceCompleteScheduled
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 31.48 peakKiB 2798888

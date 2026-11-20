@@ -1,0 +1,48 @@
+{
+  "modules": [
+    "CachedPoolRowOrigins",
+    "CachedPoolMergeOrigins",
+    "CachedPoolCollectExact",
+    "CachedPoolCovered",
+    "CachedPoolSchedule",
+    "CachedPoolScheduleReplay",
+    "CachedPoolScheduleRows",
+    "CachedPoolScheduleLimit",
+    "CachedPoolScheduleBounds",
+    "CachedPoolScheduleClaims",
+    "CachedPoolScheduleCoverage",
+    "CachedPoolMergePresence",
+    "CachedPoolScheduleCollected"
+  ],
+  "changed_modules": [],
+  "cache": "/tmp/conleche-render-corrected-main",
+  "files": {
+    "rocq/CachedPoolRowOrigins.v": "ed5b180ebb51ea7e35ecf9af99d3060b3f58c1f68cded377928717427e21006e",
+    "rocq/CachedPoolMergeOrigins.v": "8a449bf6449cf9edfb423765ff41d40e1261f9e04cd198b90e500fbc3eb9057a",
+    "rocq/CachedPoolCollectExact.v": "b08eb0040445cee74ce073c313f81106ac3cb461fff4d0de97fd9e364c22ad32",
+    "rocq/CachedPoolCovered.v": "20dd7581bb5aef7b4095a92ad68469bcfd33e08fcf0f87a783953ea12b7c2dc9",
+    "rocq/CachedPoolSchedule.v": "9fb54eb730d15322ef413cf36fb9c461f697770f50a605183ea6b30bf5f7ca56",
+    "rocq/CachedPoolScheduleReplay.v": "5732e490d67637c44f84a5d1a793c742dc8fc9a6fb20b3744f457f5c7fe3b5db",
+    "rocq/CachedPoolScheduleRows.v": "7f32e4d2140cc46fd93145d7a7baa4c86f7ba3680f19231e6379dbeeaadc5261",
+    "rocq/CachedPoolScheduleLimit.v": "573fd6607e458fbe8f8d51a3f3c89656ddb348b4b7fbae52f68c828d8efdb9ce",
+    "rocq/CachedPoolScheduleBounds.v": "a1dcdca9cd35f3cb91ec411587b720f51345ea5fddd9b9ec3e19e77835c79106",
+    "rocq/CachedPoolScheduleClaims.v": "99b977e659657842127084c5aca6f0bb22e8029789ccce9975ae3c772b882ce0",
+    "rocq/CachedPoolScheduleCoverage.v": "05631661e5cc0d03845c270ca36f9c9f2641230b6660f20fce1cebefbe31301a",
+    "rocq/CachedPoolMergePresence.v": "22809c96bcd7acdc3e9faa427aeaf59cf5620da13e5c3988fb7b5e48c89f07de",
+    "rocq/CachedPoolScheduleCollected.v": "119d93efa174581cbd6aeb547895411df3223b6ad125363db85c58d3cc8bb98c"
+  },
+  "base": "Audited MAIN2776 (738de4f); no prior source changes",
+  "compile": "verification/logs/rocq-complete-foundation-transitions-build.log",
+  "audit": "Passed independent MAIN2789 full recursive coqchk over all2789 modules; all four assumption categories empty.",
+  "scope": "Actual phase-B worker rows now retain exact success and failure provenance through arbitrary indexed merges. Any real check error returned by finite pooled checking is the serial first error; arbitrary incomplete observations can only expose missing results. A separate finite value-level scheduler models source atomic claims, captured limit reads, and pure check completion with minimum update of the current shared limit. Every local worker is proved to replay the existing checkWorker function on its generated observations. Every claimed index remains active or in a completed history; every limit names the initial count or an actual error row; skipped completed records are behind a published error. Fuel/cursor bounds and a nonempty completed worker set yield coverage of all input records. Actual merge and ordered collection therefore equal the serial checker on every completed schedule, excluding missing/wrong-index outcomes without supplied check results or coverage certificates. Native IO/atomic linearization, the abstraction of pure check completion and worker-local row append, runtime exceptions/fairness, compiler behavior, and HOL/x64 completion remain explicit open boundaries.",
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/CheckPool.lean": "4ad4cacbb767efb3f23c85d59771405bd7a4b2230ab26e443e4e1d3e7a4e333c",
+    "upstream-con-leche/ConLeche/Cached/Installed.lean": "865db57afba8bc168d14b1653c5e1edfc0404f97ee5d21595f8216b3a3cf64f6"
+  },
+  "operational_boundary": "Runs is the finite claim/read/check value projection, not a theorem about native execution of Lean IO primitives.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "module_count": 2789,
+    "checkpoint": "verification/logs/rocq-cached-pool-schedule-checkpoint.json"
+  }
+}
