@@ -1,0 +1,291 @@
+CHECK AguaLFrontInductiveAllocCode
+Chars 156 - 208 [From~Stdlib~Require~Import~Lis...] 0.128 secs (0.108u,0.019s)
+Chars 209 - 268 [From~ConLeche~Require~Import~X...] 0.01 secs (0.009u,0.s)
+Chars 269 - 320 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 321 - 340 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 341 - 366 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 367 - 403 [Module~AguaLFrontInductiveAllo...] 0. secs (0.u,0.s)
+Chars 404 - 814 [Definition~inductiveAllocBody~...] 0.002 secs (0.002u,0.s)
+Chars 815 - 878 [Definition~exactInductiveAlloc...] 0. secs (0.u,0.s)
+Chars 879 - 927 [Definition~inductiveAllocBase~...] 0. secs (0.u,0.s)
+Chars 928 - 1009 [Definition~inductiveAllocTop~t...] 0. secs (0.u,0.s)
+Chars 1010 - 1105 [Definition~inductiveAllocMemor...] 0. secs (0.u,0.s)
+Chars 1106 - 1139 [End~AguaLFrontInductiveAllocCode.] 0. secs (0.u,0.s)
+EXIT AguaLFrontInductiveAllocCode 0; seconds 0.20; peakKiB 153004; minAvailableKiB 6435204
+CHECK AguaLFrontInductiveAllocExecution
+Chars 141 - 203 [From~Stdlib~Require~Import~Lis...] 0.123 secs (0.104u,0.019s)
+Chars 204 - 292 [From~ConLeche~Require~Import~X...] 0.01 secs (0.009u,0.001s)
+Chars 293 - 373 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 374 - 393 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 394 - 419 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 420 - 461 [Module~AguaLFrontInductiveAllo...] 0. secs (0.u,0.s)
+Chars 462 - 520 [#[local]~Opaque~U~W~word~byte~...] 0. secs (0.u,0.s)
+Chars 521 - 1040 [Theorem~inductive_alloc_succes...] 0.002 secs (0.002u,0.s)
+Chars 1041 - 1047 [Proof.] 0. secs (0.u,0.s)
+Chars 1049 - 1150 [intros~Lookup~Run;~destruct~fu...] 0.001 secs (0.001u,0.s)
+Chars 1152 - 1195 [unfold~invoke~in~Run;~rewrite~...] 0. secs (0.u,0.s)
+Chars 1197 - 1346 [cbn[exactInductiveAlloc~body~e...] 0.006 secs (0.006u,0.s)
+Chars 1348 - 1403 [unfold~X64Words.eqb~in~Run;~ch...] 0. secs (0.u,0.s)
+Chars 1405 - 1531 [destruct~(U~(len64~(heap~s)~(t...] 0.004 secs (0.004u,0.s)
+Chars 1533 - 1650 [destruct~(ld64~(heap~s)~(tier0...] 0.004 secs (0.004u,0.s)
+Chars 1652 - 1716 [change~(evalBin~BAdd~top~(W~1)...] 0. secs (0.u,0.s)
+Chars 1718 - 1853 [destruct~(U~(len64~(heap~s)~(t...] 0.003 secs (0.003u,0.s)
+Chars 1855 - 1989 [change~(evalBin~BSub~(len64~(h...] 0. secs (0.u,0.s)
+Chars 1991 - 2136 [destruct~~(U~(sub~(len64~(heap...] 0.003 secs (0.003u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLFrontInductiveAllocExecution.v", line 28, characters 131-143:
+Error: No primitive equality found.
+
+EXIT AguaLFrontInductiveAllocExecution 1; seconds 0.26; peakKiB 170900; minAvailableKiB 6415312
+CHECK AguaLFrontInductiveAllocExecution
+Chars 141 - 203 [From~Stdlib~Require~Import~Lis...] 0.122 secs (0.101u,0.02s)
+Chars 204 - 292 [From~ConLeche~Require~Import~X...] 0.011 secs (0.009u,0.001s)
+Chars 293 - 373 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 374 - 393 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 394 - 419 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 420 - 461 [Module~AguaLFrontInductiveAllo...] 0. secs (0.u,0.s)
+Chars 462 - 520 [#[local]~Opaque~U~W~word~byte~...] 0. secs (0.u,0.s)
+Chars 521 - 1040 [Theorem~inductive_alloc_succes...] 0.002 secs (0.002u,0.s)
+Chars 1041 - 1047 [Proof.] 0. secs (0.u,0.s)
+Chars 1049 - 1150 [intros~Lookup~Run;~destruct~fu...] 0.001 secs (0.001u,0.s)
+Chars 1152 - 1195 [unfold~invoke~in~Run;~rewrite~...] 0. secs (0.u,0.s)
+Chars 1197 - 1346 [cbn[exactInductiveAlloc~body~e...] 0.006 secs (0.006u,0.s)
+Chars 1348 - 1403 [unfold~X64Words.eqb~in~Run;~ch...] 0. secs (0.u,0.s)
+Chars 1405 - 1531 [destruct~(U~(len64~(heap~s)~(t...] 0.004 secs (0.004u,0.s)
+Chars 1533 - 1650 [destruct~(ld64~(heap~s)~(tier0...] 0.004 secs (0.004u,0.s)
+Chars 1652 - 1716 [change~(evalBin~BAdd~top~(W~1)...] 0. secs (0.u,0.s)
+Chars 1718 - 1853 [destruct~(U~(len64~(heap~s)~(t...] 0.003 secs (0.003u,0.s)
+Chars 1855 - 1989 [change~(evalBin~BSub~(len64~(h...] 0. secs (0.u,0.s)
+((r <-
+  (r <-
+   (if
+     U (sub (len64 (heap s) (tier0 68)) (inductiveAllocBase top)) <?
+     U (localsInit [size] 0)
+    then Error (Aborted (W 556))
+    else
+     Ok
+       (Normal,
+        setLoc {| heap := heap s; locals := localsInit [size] |} 1
+          (inductiveAllocBase top)));;
+   match r with
+   | (Normal, t) =>
+       r1 <-
+       (if bound (W 0) (words (heap t) (tier0 68))
+        then
+         Ok
+           (Normal,
+            setHeap t
+              (set64 (heap t) (tier0 68) (W 0)
+                 (evalBin BAdd (evalBin BSub (locals t 1) (W 1)) (locals t 0))))
+        else Error OutOfBounds);;
+       match r1 with
+       | (Normal, t0) => Ok (Returned [locals t0 1], t0)
+       | (Broke as r2, t0) | (Returned _ as r2, t0) => Ok (r2, t0)
+       end
+   | (Broke as r0, t) | (Returned _ as r0, t) => Ok (r0, t)
+   end);;
+  (let
+   '(r0, t) := r in Ok (retVal r0, {| heap := heap t; locals := locals s |}))) =
+ Ok (returned, final))
+Chars 1991 - 2030 [match~type~of~Run~with~|~?T~=>...] 0.001 secs (0.001u,0.s)
+Chars 2032 - 2177 [destruct~~(U~(sub~(len64~(heap...] 0.003 secs (0.003u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLFrontInductiveAllocExecution.v", line 29, characters 131-143:
+Error: No primitive equality found.
+
+EXIT AguaLFrontInductiveAllocExecution 1; seconds 0.25; peakKiB 170472; minAvailableKiB 6393600
+CHECK AguaLFrontInductiveAllocExecution
+Chars 141 - 203 [From~Stdlib~Require~Import~Lis...] 0.123 secs (0.099u,0.023s)
+Chars 204 - 292 [From~ConLeche~Require~Import~X...] 0.01 secs (0.009u,0.001s)
+Chars 293 - 373 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 374 - 393 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 394 - 419 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 420 - 461 [Module~AguaLFrontInductiveAllo...] 0. secs (0.u,0.s)
+Chars 462 - 520 [#[local]~Opaque~U~W~word~byte~...] 0. secs (0.u,0.s)
+Chars 521 - 1040 [Theorem~inductive_alloc_succes...] 0.002 secs (0.001u,0.s)
+Chars 1041 - 1047 [Proof.] 0. secs (0.u,0.s)
+Chars 1049 - 1150 [intros~Lookup~Run;~destruct~fu...] 0.001 secs (0.001u,0.s)
+Chars 1152 - 1195 [unfold~invoke~in~Run;~rewrite~...] 0. secs (0.u,0.s)
+Chars 1197 - 1346 [cbn[exactInductiveAlloc~body~e...] 0.006 secs (0.006u,0.s)
+Chars 1348 - 1403 [unfold~X64Words.eqb~in~Run;~ch...] 0. secs (0.u,0.s)
+Chars 1405 - 1531 [destruct~(U~(len64~(heap~s)~(t...] 0.004 secs (0.004u,0.s)
+Chars 1533 - 1650 [destruct~(ld64~(heap~s)~(tier0...] 0.004 secs (0.004u,0.s)
+Chars 1652 - 1716 [change~(evalBin~BAdd~top~(W~1)...] 0. secs (0.u,0.s)
+Chars 1718 - 1868 [destruct~(U~(len64~(heap~s)~(t...] 0.003 secs (0.003u,0.s)
+Chars 1870 - 2004 [change~(evalBin~BSub~(len64~(h...] 0. secs (0.u,0.s)
+Chars 2006 - 2032 [cbn[localsInit~nth]~in~Run.] 0. secs (0.u,0.s)
+Chars 2034 - 2194 [destruct~~(U~(sub~(len64~(heap...] 0.003 secs (0.003u,0.s)
+Chars 2196 - 2302 [change~(evalBin~BAdd~(evalBin~...] 0. secs (0.u,0.s)
+Chars 2304 - 2446 [destruct~(bound~(W~0)~(words~(...] 0.002 secs (0.002u,0.s)
+Chars 2448 - 2532 [injection~Run~as~Returned~Fina...] 0.001 secs (0.001u,0.s)
+Chars 2534 - 2724 [split;~~[~reflexivity~~|~split...] 0.002 secs (0.002u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLFrontInductiveAllocExecution.v", line 33, characters 33-36:
+Error:
+In environment
+p : list (String.string * fundecl)
+fuel : nat
+name : String.string
+s : state
+size : word
+Lookup : lookup p name = Some exactInductiveAlloc
+Nonempty : (U (len64 (heap s) (tier0 68)) =? 0) = false
+top : word
+Top : ld64 (heap s) (tier0 68) (W 0) = Ok top
+BaseRoom :
+  (U (len64 (heap s) (tier0 68)) <? U (inductiveAllocBase top)) = false
+SizeRoom :
+  (U (sub (len64 (heap s) (tier0 68)) (inductiveAllocBase top)) <? U size) =
+  false
+HeaderRoom : bound (W 0) (words (heap s) (tier0 68)) = true
+The term "Top" has type "ld64 (heap s) (tier0 68) (W 0) = Ok top"
+while it is expected to have type "Ok top = Ok top".
+
+EXIT AguaLFrontInductiveAllocExecution 1; seconds 0.26; peakKiB 170812; minAvailableKiB 6394456
+CHECK AguaLFrontInductiveAllocExecution
+Chars 141 - 203 [From~Stdlib~Require~Import~Lis...] 0.142 secs (0.115u,0.026s)
+Chars 204 - 292 [From~ConLeche~Require~Import~X...] 0.011 secs (0.01u,0.001s)
+Chars 293 - 373 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 374 - 393 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 394 - 419 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 420 - 461 [Module~AguaLFrontInductiveAllo...] 0. secs (0.u,0.s)
+Chars 462 - 520 [#[local]~Opaque~U~W~word~byte~...] 0. secs (0.u,0.s)
+Chars 521 - 1040 [Theorem~inductive_alloc_succes...] 0.002 secs (0.002u,0.s)
+Chars 1041 - 1047 [Proof.] 0. secs (0.u,0.s)
+Chars 1049 - 1150 [intros~Lookup~Run;~destruct~fu...] 0.001 secs (0.001u,0.s)
+Chars 1152 - 1195 [unfold~invoke~in~Run;~rewrite~...] 0. secs (0.u,0.s)
+Chars 1197 - 1346 [cbn[exactInductiveAlloc~body~e...] 0.006 secs (0.006u,0.s)
+Chars 1348 - 1403 [unfold~X64Words.eqb~in~Run;~ch...] 0. secs (0.u,0.s)
+Chars 1405 - 1531 [destruct~(U~(len64~(heap~s)~(t...] 0.005 secs (0.004u,0.s)
+Chars 1533 - 1650 [destruct~(ld64~(heap~s)~(tier0...] 0.007 secs (0.004u,0.s)
+Chars 1652 - 1716 [change~(evalBin~BAdd~top~(W~1)...] 0. secs (0.u,0.s)
+Chars 1718 - 1868 [destruct~(U~(len64~(heap~s)~(t...] 0.003 secs (0.003u,0.s)
+Chars 1870 - 2004 [change~(evalBin~BSub~(len64~(h...] 0. secs (0.u,0.s)
+Chars 2006 - 2032 [cbn[localsInit~nth]~in~Run.] 0. secs (0.u,0.s)
+Chars 2034 - 2194 [destruct~~(U~(sub~(len64~(heap...] 0.003 secs (0.003u,0.s)
+Chars 2196 - 2302 [change~(evalBin~BAdd~(evalBin~...] 0. secs (0.u,0.s)
+Chars 2304 - 2446 [destruct~(bound~(W~0)~(words~(...] 0.002 secs (0.002u,0.s)
+Chars 2448 - 2532 [injection~Run~as~Returned~Fina...] 0.001 secs (0.001u,0.s)
+Chars 2534 - 2721 [split;~~[~reflexivity~~|~split...] 0.001 secs (0.001u,0.s)
+Chars 2722 - 2726 [Qed.] 0.014 secs (0.014u,0.s)
+Chars 2727 - 2765 [End~AguaLFrontInductiveAllocEx...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 2766 - 2842 [Print~Assumptions~AguaLFrontIn...] 0.019 secs (0.017u,0.001s)
+EXIT AguaLFrontInductiveAllocExecution 0; seconds 0.31; peakKiB 175632; minAvailableKiB 6438504
+CHECK AguaLFrontInductiveAllocGeometry
+Chars 145 - 211 [From~Stdlib~Require~Import~Lis...] 0.131 secs (0.106u,0.024s)
+Chars 212 - 325 [From~ConLeche~Require~Import~X...] 0.059 secs (0.043u,0.016s)
+Chars 326 - 417 [Import~X64Words~AguaL~AguaLAre...] 0. secs (0.u,0.s)
+Chars 418 - 437 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 438 - 463 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 464 - 504 [Module~AguaLFrontInductiveAllo...] 0. secs (0.u,0.s)
+Chars 505 - 530 [#[local]~Opaque~U~W~add~sub.] 0. secs (0.u,0.s)
+Chars 531 - 875 [Theorem~inductive_alloc_geomet...] 0.001 secs (0.001u,0.s)
+Chars 876 - 882 [Proof.] 0. secs (0.u,0.s)
+Chars 884 - 979 [intros~[Small~Ready]~Header~Ba...] 0. secs (0.u,0.s)
+Chars 981 - 1058 [assert~~(Length~:~~~U~(len64~m...] 0. secs (0.u,0.s)
+Chars 1060 - 1061 [{] 0. secs (0.u,0.s)
+Chars 1062 - 1109 [unfold~len64;~rewrite~U_W;~app...] 0.001 secs (0.001u,0.s)
+Chars 1110 - 1111 [}] 0. secs (0.u,0.s)
+Chars 1113 - 1160 [assert~(Base~:~U~(inductiveAll...] 0. secs (0.u,0.s)
+Chars 1162 - 1163 [{] 0. secs (0.u,0.s)
+Chars 1164 - 1278 [unfold~inductiveAllocBase;~rew...] 0.004 secs (0.003u,0.s)
+Chars 1279 - 1280 [}] 0. secs (0.u,0.s)
+Chars 1282 - 1314 [rewrite~Length,~Base~in~BaseRoom.] 0. secs (0.u,0.s)
+Chars 1316 - 1435 [assert~~(Remaining~:~~~U~(sub~...] 0. secs (0.u,0.s)
+Chars 1437 - 1438 [{] 0. secs (0.u,0.s)
+Chars 1439 - 1518 [rewrite~sub_unsigned,~Length,~...] 0.001 secs (0.001u,0.s)
+Chars 1519 - 1520 [}] 0. secs (0.u,0.s)
+Chars 1522 - 1552 [rewrite~Remaining~in~SizeRoom.] 0. secs (0.u,0.s)
+Chars 1554 - 1604 [assert~(Back~:~sub~(inductiveA...] 0. secs (0.u,0.s)
+Chars 1606 - 1607 [{] 0. secs (0.u,0.s)
+Chars 1608 - 1741 [apply~U_injective;~rewrite~sub...] 0.001 secs (0.001u,0.s)
+Chars 1742 - 1743 [}] 0. secs (0.u,0.s)
+Chars 1745 - 1898 [split;~~[~exact~Base~~|~split;...] 0.006 secs (0.002u,0.s)
+Chars 1899 - 1903 [Qed.] 0.006 secs (0.004u,0.s)
+Chars 1904 - 1941 [End~AguaLFrontInductiveAllocGe...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 1942 - 2018 [Print~Assumptions~AguaLFrontIn...] 0.222 secs (0.206u,0.004s)
+EXIT AguaLFrontInductiveAllocGeometry 0; seconds 0.51; peakKiB 233120; minAvailableKiB 6375016
+CHECK AguaLFrontInductiveAllocFrame
+Chars 139 - 205 [From~Stdlib~Require~Import~Lis...] 0.132 secs (0.103u,0.028s)
+Chars 206 - 456 [From~ConLeche~Require~Import~X...] 0.061 secs (0.053u,0.008s)
+Chars 457 - 685 [Import~X64Words~AguaL~AguaLAre...] 0. secs (0.u,0.s)
+Chars 686 - 705 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 706 - 731 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 732 - 769 [Module~AguaLFrontInductiveAllo...] 0. secs (0.u,0.s)
+Chars 770 - 795 [#[local]~Opaque~U~W~add~sub.] 0. secs (0.u,0.s)
+Chars 796 - 995 [Theorem~inductive_alloc_frame~...] 0. secs (0.u,0.s)
+Chars 996 - 1002 [Proof.] 0. secs (0.u,0.s)
+Chars 1004 - 1084 [split;~~[~apply~param_frame_wr...] 0. secs (0.u,0.s)
+Chars 1086 - 1210 [unfold~inductiveAllocMemory;~a...] 0.004 secs (0.003u,0.s)
+Chars 1211 - 1215 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1216 - 1576 [Theorem~inductive_alloc_ready~...] 0.001 secs (0.001u,0.s)
+Chars 1577 - 1583 [Proof.] 0. secs (0.u,0.s)
+Chars 1585 - 1629 [intros~Ready~Header~BaseRoom~S...] 0. secs (0.u,0.s)
+Chars 1631 - 1730 [destruct~(inductive_alloc_geom...] 0. secs (0.u,0.s)
+Chars 1732 - 1830 [assert~~(After~:~~~readWord~(i...] 0. secs (0.u,0.s)
+Chars 1832 - 1833 [{] 0. secs (0.u,0.s)
+Chars 1834 - 1895 [unfold~inductiveAllocMemory;~a...] 0. secs (0.u,0.s)
+Chars 1896 - 1897 [}] 0. secs (0.u,0.s)
+Chars 1899 - 2010 [assert~~(Count~:~~~U~(readWord...] 0. secs (0.u,0.s)
+Chars 2012 - 2038 [split;~[~split~|~exact~Count~].] 0. secs (0.u,0.s)
+Chars 2040 - 2041 [-] 0. secs (0.u,0.s)
+Chars 2042 - 2128 [eapply~param_small_frame;~~[~a...] 0. secs (0.u,0.s)
+Chars 2130 - 2131 [-] 0. secs (0.u,0.s)
+Chars 2132 - 2208 [rewrite~Count;~unfold~inductiv...] 0. secs (0.u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLFrontInductiveAllocFrame.v", line 36, characters 53-63:
+Error: The variable size_set64 was not found in the current environment.
+
+EXIT AguaLFrontInductiveAllocFrame 1; seconds 0.31; peakKiB 204832; minAvailableKiB 6447612
+CHECK AguaLFrontInductiveAllocFrame
+Chars 139 - 205 [From~Stdlib~Require~Import~Lis...] 0.133 secs (0.106u,0.027s)
+Chars 206 - 470 [From~ConLeche~Require~Import~X...] 0.061 secs (0.054u,0.006s)
+Chars 471 - 713 [Import~X64Words~AguaL~AguaLBce...] 0. secs (0.u,0.s)
+Chars 714 - 733 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 734 - 759 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 760 - 797 [Module~AguaLFrontInductiveAllo...] 0. secs (0.u,0.s)
+Chars 798 - 823 [#[local]~Opaque~U~W~add~sub.] 0. secs (0.u,0.s)
+Chars 824 - 1023 [Theorem~inductive_alloc_frame~...] 0. secs (0.u,0.s)
+Chars 1024 - 1030 [Proof.] 0. secs (0.u,0.s)
+Chars 1032 - 1112 [split;~~[~apply~param_frame_wr...] 0. secs (0.u,0.s)
+Chars 1114 - 1238 [unfold~inductiveAllocMemory;~a...] 0.012 secs (0.003u,0.001s)
+Chars 1239 - 1243 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1244 - 1604 [Theorem~inductive_alloc_ready~...] 0.001 secs (0.001u,0.s)
+Chars 1605 - 1611 [Proof.] 0. secs (0.u,0.s)
+Chars 1613 - 1657 [intros~Ready~Header~BaseRoom~S...] 0. secs (0.u,0.s)
+Chars 1659 - 1758 [destruct~(inductive_alloc_geom...] 0. secs (0.u,0.s)
+Chars 1760 - 1858 [assert~~(After~:~~~readWord~(i...] 0. secs (0.u,0.s)
+Chars 1860 - 1861 [{] 0. secs (0.u,0.s)
+Chars 1862 - 1923 [unfold~inductiveAllocMemory;~a...] 0. secs (0.u,0.s)
+Chars 1924 - 1925 [}] 0. secs (0.u,0.s)
+Chars 1927 - 2038 [assert~~(Count~:~~~U~(readWord...] 0. secs (0.u,0.s)
+Chars 2040 - 2066 [split;~[~split~|~exact~Count~].] 0. secs (0.u,0.s)
+Chars 2068 - 2069 [-] 0. secs (0.u,0.s)
+Chars 2070 - 2156 [eapply~param_small_frame;~~[~a...] 0. secs (0.u,0.s)
+Chars 2158 - 2159 [-] 0. secs (0.u,0.s)
+Chars 2160 - 2236 [rewrite~Count;~unfold~inductiv...] 0. secs (0.u,0.s)
+Chars 2237 - 2241 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 2242 - 2276 [End~AguaLFrontInductiveAllocFr...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 2277 - 2347 [Print~Assumptions~AguaLFrontIn...] 0.227 secs (0.221u,0.005s)
+EXIT AguaLFrontInductiveAllocFrame 0; seconds 0.55; peakKiB 235552; minAvailableKiB 6380976
+CHECK AguaLFrontInductiveAllocReady
+Chars 152 - 218 [From~Stdlib~Require~Import~Lis...] 0.128 secs (0.105u,0.023s)
+Chars 219 - 522 [From~ConLeche~Require~Import~X...] 0.06 secs (0.052u,0.008s)
+Chars 523 - 818 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 819 - 838 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 839 - 864 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 865 - 902 [Module~AguaLFrontInductiveAllo...] 0. secs (0.u,0.s)
+Chars 903 - 928 [#[local]~Opaque~U~W~add~sub.] 0. secs (0.u,0.s)
+Chars 929 - 1476 [Theorem~inductive_alloc_ready_...] 0.002 secs (0.002u,0.s)
+Chars 1477 - 1483 [Proof.] 0. secs (0.u,0.s)
+Chars 1485 - 1509 [intros~Lookup~Ready~Run.] 0. secs (0.u,0.s)
+Chars 1511 - 1674 [destruct~~(inductive_alloc_suc...] 0.005 secs (0.003u,0.s)
+Chars 1676 - 1742 [pose~proof~(front_id_ld64~(hea...] 0. secs (0.u,0.s)
+Chars 1744 - 1848 [destruct~~(inductive_alloc_geo...] 0.001 secs (0.001u,0.s)
+Chars 1850 - 1950 [destruct~~(inductive_alloc_rea...] 0.001 secs (0.001u,0.s)
+Chars 1952 - 2028 [split;~~[~exact~Locals~~|~exis...] 0. secs (0.u,0.s)
+Chars 2030 - 2137 [rewrite~Header,~Heap;~split;~~...] 0. secs (0.u,0.s)
+Chars 2138 - 2142 [Qed.] 0.006 secs (0.005u,0.001s)
+Chars 2143 - 2177 [End~AguaLFrontInductiveAllocRe...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 2178 - 2258 [Print~Assumptions~AguaLFrontIn...] 0.231 secs (0.227u,0.003s)
+EXIT AguaLFrontInductiveAllocReady 0; seconds 0.54; peakKiB 232492; minAvailableKiB 6407624
