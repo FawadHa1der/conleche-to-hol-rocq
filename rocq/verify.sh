@@ -3464,6 +3464,20 @@ coqc -R . ConLeche SourceDeferredCountAwait.v
 coqc -R . ConLeche SourceSchedulerCountReadCaller.v
 coqc -R . ConLeche SourceTypedRefReadOrigin.v
 coqc -R . ConLeche SourceSchedulerCountReadOrigin.v
+coqc -R . ConLeche SourceTypedRefModifyOrigin.v
+coqc -R . ConLeche SourceDeferredTreeAwait.v
+coqc -R . ConLeche SourceSchedulerTreeModifyOrigin.v
+coqc -R . ConLeche SourceSchedulerTreeModifyCaller.v
+coqc -R . ConLeche SourceSchedulerTreeCallReplies.v
+coqc -R . ConLeche SourceDeferredCountModifyAwait.v
+coqc -R . ConLeche SourceSchedulerCountModifyCaller.v
+coqc -R . ConLeche SourceSchedulerDeferredLockCaller.v
+coqc -R . ConLeche SourceSchedulerDeferredTailCaller.v
+coqc -R . ConLeche SourceSchedulerDeferredCallerProjections.v
+coqc -R . ConLeche SourceSchedulerDeferredCallerState.v
+coqc -R . ConLeche SourceSchedulerDeferredCallerSteps.v
+coqc -R . ConLeche SourceSchedulerDeferredCallerPreservation.v
+coqc -R . ConLeche SourceSchedulerDeferredCallerExecution.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -6871,6 +6885,20 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceDeferredCountAwait \
   ConLeche.SourceSchedulerCountReadCaller \
   ConLeche.SourceTypedRefReadOrigin \
-  ConLeche.SourceSchedulerCountReadOrigin
+  ConLeche.SourceSchedulerCountReadOrigin \
+  ConLeche.SourceTypedRefModifyOrigin \
+  ConLeche.SourceDeferredTreeAwait \
+  ConLeche.SourceSchedulerTreeModifyOrigin \
+  ConLeche.SourceSchedulerTreeModifyCaller \
+  ConLeche.SourceSchedulerTreeCallReplies \
+  ConLeche.SourceDeferredCountModifyAwait \
+  ConLeche.SourceSchedulerCountModifyCaller \
+  ConLeche.SourceSchedulerDeferredLockCaller \
+  ConLeche.SourceSchedulerDeferredTailCaller \
+  ConLeche.SourceSchedulerDeferredCallerProjections \
+  ConLeche.SourceSchedulerDeferredCallerState \
+  ConLeche.SourceSchedulerDeferredCallerSteps \
+  ConLeche.SourceSchedulerDeferredCallerPreservation \
+  ConLeche.SourceSchedulerDeferredCallerExecution
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

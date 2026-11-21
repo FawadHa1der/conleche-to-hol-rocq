@@ -1,0 +1,51 @@
+{
+  "recorded_utc": "2026-11-21T11:53:34.448124+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceTypedRefModifyOrigin",
+    "SourceDeferredTreeAwait",
+    "SourceSchedulerTreeModifyOrigin",
+    "SourceSchedulerTreeModifyCaller",
+    "SourceSchedulerTreeCallReplies",
+    "SourceDeferredCountModifyAwait",
+    "SourceSchedulerCountModifyCaller",
+    "SourceSchedulerDeferredLockCaller",
+    "SourceSchedulerDeferredTailCaller",
+    "SourceSchedulerDeferredCallerProjections",
+    "SourceSchedulerDeferredCallerState",
+    "SourceSchedulerDeferredCallerSteps",
+    "SourceSchedulerDeferredCallerPreservation",
+    "SourceSchedulerDeferredCallerExecution"
+  ],
+  "files": {
+    "rocq/SourceTypedRefModifyOrigin.v": "5650a0836b5d59652ba776a889a19df084e528ca360c865fa17c4fa079a70654",
+    "rocq/SourceDeferredTreeAwait.v": "8264d5ad944e16d3d72e755effb91057b5673602ccc90ccac08526438caa72b5",
+    "rocq/SourceSchedulerTreeModifyOrigin.v": "0ec88f952d486bdc93092cb47efcfee76d6aa13a09f0bf0632e909d2b6f728aa",
+    "rocq/SourceSchedulerTreeModifyCaller.v": "aa143d446b473b61ae23803c5cda8f7ad3680369a1ecd1f69204c20f13389636",
+    "rocq/SourceSchedulerTreeCallReplies.v": "7a2ac9d6bd0b764d6b7b7f99f93a7e31da472d740739427036d8fd10750a5e43",
+    "rocq/SourceDeferredCountModifyAwait.v": "70242e4063b1527cc9fc96425482c355ed8809aa820bfd2dd26525d0876aa69c",
+    "rocq/SourceSchedulerCountModifyCaller.v": "b469c66fb1ae3a064933fce99b5e2fdf57d274ab2ac07b8eb0bc58272fa1d7e9",
+    "rocq/SourceSchedulerDeferredLockCaller.v": "030e428010ba62156cb928d5605164811b3156f24028067ae2145fbef5edc89b",
+    "rocq/SourceSchedulerDeferredTailCaller.v": "7b117df7362c6c1fc4d26ff3bd1b171c25fbee9d0d0a53f6539202b76a432234",
+    "rocq/SourceSchedulerDeferredCallerProjections.v": "0dd7bdcd7b64e9991546be9af2095914eaf541ce7345fdc8ce58ee835236b2bf",
+    "rocq/SourceSchedulerDeferredCallerState.v": "bf7d72ddf215202322774fb1f9bd07f13fc6dfe662159c41211ee639156d30a3",
+    "rocq/SourceSchedulerDeferredCallerSteps.v": "3a2a40c57c53415ad2c5d2e4cf1957c4dd2b2c984b83273e90f650c4c51d4662",
+    "rocq/SourceSchedulerDeferredCallerPreservation.v": "ae70adaaabee5db53f324a5feea485325f37eeb9dfab3cb69b9b999b2c1c135a",
+    "rocq/SourceSchedulerDeferredCallerExecution.v": "fe305cdf5ae15303b04b694593791d3832d208bd8fc295bc28736bee8297a896"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-deferred-caller-machine-local-build.log",
+  "local_build_log_sha256": "5914e44ab20ce75138c7b193fde2057ee790da99ea4d0bce587899811be0c41c",
+  "scope": "Source queue-call primitives now compose into a checked caller interpreter: pending tree/count callbacks and lock requests retain their continuations, delayed modify replies originate in the exact callback and old/new values at raw release, and source unlock/notify instructions preserve the paired scheduler. Completed composed enqueue/pop calls project to exact literal source call traces and actual paired/raw execution, including the zero-read path, empty-pop count skip and exact enqueue notification suffix; global historical enqueue ownership remains duplicate-free. These are completed-call value-state safety/refinement theorems. Whole worker/commit actor-loop placement, entry/buffer and caller-frame admissibility/totality, local counter/cursor call-site interleavings, idle/stop/drain behavior, native mutex/atomics/allocation/marking/reference-counting, remaining HOL semantics and actual compiler/runtime/artifact acceptance remain open. Primitive laws and metatheory remain explicit; no full-port completion or unconditional termination is claimed.",
+  "audit": "All14 new modules independently kernel-checked with exact3406-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3420,
+    "new_targets": 14,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-deferred-caller-machine-closure-checkpoint.json"
+  }
+}
