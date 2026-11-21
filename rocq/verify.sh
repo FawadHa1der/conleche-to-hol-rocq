@@ -3408,6 +3408,17 @@ coqc -R . ConLeche SourceSchedulerReadyDelivery.v
 coqc -R . ConLeche SourceSchedulerReplyMirror.v
 coqc -R . ConLeche SourceSchedulerReplyInstrumentation.v
 coqc -R . ConLeche SourceSchedulerDeliveredExecution.v
+coqc -R . ConLeche SourceSchedulerCounterCells.v
+coqc -R . ConLeche SourceSchedulerCounterArrayCalls.v
+coqc -R . ConLeche SourceSchedulerCounterCellSteps.v
+coqc -R . ConLeche SourceSchedulerGlobalState.v
+coqc -R . ConLeche SourceSchedulerGlobalSteps.v
+coqc -R . ConLeche SourceSchedulerGlobalPreservation.v
+coqc -R . ConLeche SourceSchedulerGlobalViewSteps.v
+coqc -R . ConLeche SourceSchedulerGlobalCountViews.v
+coqc -R . ConLeche SourceSchedulerGlobalProjection.v
+coqc -R . ConLeche SourceSchedulerReadyRecords.v
+coqc -R . ConLeche SourceSchedulerGlobalReady.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -6759,6 +6770,17 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceSchedulerReadyDelivery \
   ConLeche.SourceSchedulerReplyMirror \
   ConLeche.SourceSchedulerReplyInstrumentation \
-  ConLeche.SourceSchedulerDeliveredExecution
+  ConLeche.SourceSchedulerDeliveredExecution \
+  ConLeche.SourceSchedulerCounterCells \
+  ConLeche.SourceSchedulerCounterArrayCalls \
+  ConLeche.SourceSchedulerCounterCellSteps \
+  ConLeche.SourceSchedulerGlobalState \
+  ConLeche.SourceSchedulerGlobalSteps \
+  ConLeche.SourceSchedulerGlobalPreservation \
+  ConLeche.SourceSchedulerGlobalViewSteps \
+  ConLeche.SourceSchedulerGlobalCountViews \
+  ConLeche.SourceSchedulerGlobalProjection \
+  ConLeche.SourceSchedulerReadyRecords \
+  ConLeche.SourceSchedulerGlobalReady
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

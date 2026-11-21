@@ -1,0 +1,45 @@
+{
+  "recorded_utc": "2026-11-21T10:00:37.763179+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceSchedulerCounterCells",
+    "SourceSchedulerCounterArrayCalls",
+    "SourceSchedulerCounterCellSteps",
+    "SourceSchedulerGlobalState",
+    "SourceSchedulerGlobalSteps",
+    "SourceSchedulerGlobalPreservation",
+    "SourceSchedulerGlobalViewSteps",
+    "SourceSchedulerGlobalCountViews",
+    "SourceSchedulerGlobalProjection",
+    "SourceSchedulerReadyRecords",
+    "SourceSchedulerGlobalReady"
+  ],
+  "files": {
+    "rocq/SourceSchedulerCounterCells.v": "be7018fbcc26f1571dd61a47c4f80d66ed4c34cb3249196bdfa7db55e57b413f",
+    "rocq/SourceSchedulerCounterArrayCalls.v": "b52cc88a886025a01fd1f57c6783e00361d5fb6ce87365c76d7abb398a920da3",
+    "rocq/SourceSchedulerCounterCellSteps.v": "2b5e8f46b5a77d7bc0c9802c6040c544d3f51b8db4dcf4f1c2d93994fa34061f",
+    "rocq/SourceSchedulerGlobalState.v": "a0c9a3ad55250335a643ee2aa840dcbce15b2382cd4c82dbbcb4faad605f240a",
+    "rocq/SourceSchedulerGlobalSteps.v": "d0c585f897d5d0c0ae6fe3584a28c0ad8397b418ba6f2b9306b3972560c1d214",
+    "rocq/SourceSchedulerGlobalPreservation.v": "f678e864e2224c2f20ee8678722caf375672b96055c312c4a9f5eb7f74223cbd",
+    "rocq/SourceSchedulerGlobalViewSteps.v": "ce72f183037c459ba3588be1795d79240b473ae286fce8f992580faf74b2091e",
+    "rocq/SourceSchedulerGlobalCountViews.v": "320d2de50d7eb88693c85b48e1db6929a9c5d1bd0f53869b2b03c89034cb80c3",
+    "rocq/SourceSchedulerGlobalProjection.v": "fc9282672118855d95a6a7b845c86b0e25921781ed6354679c796453bd2564d2",
+    "rocq/SourceSchedulerReadyRecords.v": "3251c619f1478c546006ba03413ece282d5afc794d629b6be739e793ba1fea30",
+    "rocq/SourceSchedulerGlobalReady.v": "3fc7456c6554d4e91bba5e0941fbdcb0c61bd99821315be436b79703c0262eec"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-global-ready-local-build.log",
+  "local_build_log_sha256": "3b9e719221366f7bb9f8f674fb756c9d92ad938eaa1bd5a21e34cee43493d037",
+  "scope": "A single shared scheduler state contains the publication array, activated release frames, cursor reference and complete counter-cell array. Every indexed publication, cursor, release, counter call/tick and reply-delivery transition preserves its invariants and projects to the checked per-record delivered execution; other indices interleave freely. Source dependency-graph rows and computed initial counts therefore imply that the complete global list of delivered ready records is duplicate-free, without supplied per-counter matching histories or readiness uniqueness. Ghost labels and reply ownership admit every underlying valid counter invocation/tick. Full worker/commit program-counter projection (including call-site/local-step interleavings), continuation/deferred routing and queue-enqueue ownership, mutex/condition-variable and stop/drain composition, native allocation/marking/reference-counting, remaining HOL semantics and actual compiler/runtime/artifact acceptance remain open. Primitive laws and metatheory remain explicit; no full-port completion is claimed.",
+  "audit": "All11 new modules independently kernel-checked with exact3350-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3361,
+    "new_targets": 11,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-global-ready-closure-checkpoint.json"
+  }
+}

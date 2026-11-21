@@ -1,0 +1,155 @@
+BUILD SourceSchedulerCounterCells
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 454088
+BUILD SourceSchedulerCounterArrayCalls
+File "./SourceSchedulerCounterArrayCalls.v", line 25, characters 21-49:
+Error: Found no subterm matching "Forall ?P ?l" in the current goal.
+
+EXIT 1 seconds 0.26 peakKiB 440172
+BUILD SourceSchedulerCounterArrayCalls
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 458176
+BUILD SourceSchedulerCounterCellSteps
+File "./SourceSchedulerCounterCellSteps.v", line 16, characters 123-133:
+Error: No such assumption.
+
+EXIT 1 seconds 0.26 peakKiB 440952
+BUILD SourceSchedulerCounterCellSteps
+File "./SourceSchedulerCounterCellSteps.v", line 40, characters 54-58:
+Error:
+In environment
+owner : nat
+cell : SourceSchedulerCounterCells.Cell
+key : nat
+ready : bool
+Good : SourceSchedulerCounterCells.Valid cell
+mail : SourceSchedulerReplyMailbox.State
+Take :
+  SourceSchedulerReplyMailbox.take owner
+    (SourceSchedulerCounterCells.mailbox cell) =
+  Some (mail, (key, ready))
+Same :
+  SourceSchedulerCounterCells.counter
+    {|
+      SourceSchedulerCounterCells.counter :=
+        SourceSchedulerCounterCells.counter cell;
+      SourceSchedulerCounterCells.mailbox := mail
+    |} =
+  SourceSchedulerCounterCells.counter cell
+Valid :
+  SourceSchedulerCounterCells.Valid
+    {|
+      SourceSchedulerCounterCells.counter :=
+        SourceSchedulerCounterCells.counter cell;
+      SourceSchedulerCounterCells.mailbox := mail
+    |}
+The term "Take" has type
+ "SourceSchedulerReplyMailbox.take owner
+    (SourceSchedulerCounterCells.mailbox cell) =
+  Some (mail, (key, ready))"
+while it is expected to have type
+ "Some (mail, (key, ready)) =
+  Some
+    (SourceSchedulerCounterCells.mailbox
+       {|
+         SourceSchedulerCounterCells.counter :=
+           SourceSchedulerCounterCells.counter cell;
+         SourceSchedulerCounterCells.mailbox := mail
+       |},
+     (key, ready))".
+
+EXIT 1 seconds 0.25 peakKiB 440316
+BUILD SourceSchedulerCounterCellSteps
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 454052
+BUILD SourceSchedulerGlobalState
+RESOURCE STOP rssKiB 1288632 availableKiB 5438368
+EXIT -15 seconds 2.29 peakKiB 1288632
+BUILD SourceSchedulerGlobalState
+File "./SourceSchedulerGlobalState.v", line 34, characters 75-85:
+Warning: Notation map_length is deprecated since 8.20.
+Use length_map instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./SourceSchedulerGlobalState.v", line 34, characters 75-85:
+Warning: Notation map_length is deprecated since 8.20.
+Use length_map instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 2.53 peakKiB 1334732
+BUILD SourceSchedulerGlobalSteps
+EXIT 0 seconds 2.53 peakKiB 1290592
+BUILD SourceSchedulerGlobalPreservation
+Closed under the global context
+EXIT 0 seconds 2.53 peakKiB 1336232
+BUILD SourceSchedulerGlobalViewSteps
+File "./SourceSchedulerGlobalViewSteps.v", line 54, characters 101-134:
+Error: The reference SourceSchedulerLabelledRef.invoke was not found
+in the current environment. Did you mean SourceSchedulerLocalCursor.invoked?
+
+EXIT 1 seconds 2.56 peakKiB 1333460
+BUILD SourceSchedulerGlobalViewSteps
+Closed under the global context
+EXIT 0 seconds 2.55 peakKiB 1346152
+BUILD SourceSchedulerGlobalCountViews
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 2.56 peakKiB 1347064
+BUILD SourceSchedulerGlobalProjection
+Closed under the global context
+EXIT 0 seconds 2.58 peakKiB 1346900
+BUILD SourceSchedulerReadyRecords
+File "./SourceSchedulerReadyRecords.v", line 34, characters 57-59:
+Error:
+In environment
+key, index, slot : nat
+rest : list (nat * (nat * bool))
+IH :
+  SourceInstallPublicationLedger.occurrences key (ready rest) =
+  count (SourceSchedulerGlobalProjection.selected (nat * bool) key rest)
+The term "IH" has type
+ "SourceInstallPublicationLedger.occurrences key (ready rest) =
+  count (SourceSchedulerGlobalProjection.selected (nat * bool) key rest)"
+while it is expected to have type
+ "(if key =? index
+   then S (SourceInstallPublicationLedger.occurrences key (ready rest))
+   else SourceInstallPublicationLedger.occurrences key (ready rest)) =
+  count
+    (if key =? index
+     then
+      (slot, true)
+      :: SourceSchedulerGlobalProjection.selected (nat * bool) key rest
+     else SourceSchedulerGlobalProjection.selected (nat * bool) key rest)".
+
+EXIT 1 seconds 2.58 peakKiB 1288860
+BUILD SourceSchedulerReadyRecords
+File "./SourceSchedulerReadyRecords.v", line 34, characters 57-59:
+Error:
+In environment
+key, index, slot : nat
+rest : list (nat * (nat * bool))
+IH :
+  SourceInstallPublicationLedger.occurrences key (ready rest) =
+  count (SourceSchedulerGlobalProjection.selected (nat * bool) key rest)
+The term "IH" has type
+ "SourceInstallPublicationLedger.occurrences key (ready rest) =
+  count (SourceSchedulerGlobalProjection.selected (nat * bool) key rest)"
+while it is expected to have type
+ "SourceInstallPublicationLedger.occurrences key (ready rest) =
+  count
+    (if index =? key
+     then
+      (slot, false)
+      :: SourceSchedulerGlobalProjection.selected (nat * bool) key rest
+     else SourceSchedulerGlobalProjection.selected (nat * bool) key rest)".
+
+EXIT 1 seconds 2.53 peakKiB 1288084
+BUILD SourceSchedulerReadyRecords
+Closed under the global context
+EXIT 0 seconds 2.54 peakKiB 1290576
+BUILD SourceSchedulerGlobalReady
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 2.78 peakKiB 1361404
