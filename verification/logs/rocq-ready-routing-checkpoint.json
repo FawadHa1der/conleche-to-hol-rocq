@@ -1,0 +1,39 @@
+{
+  "recorded_utc": "2026-11-21T10:10:19.551391+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceSchedulerReadyPrefix",
+    "SourceSchedulerReadyBuffers",
+    "SourceSchedulerBufferTransfer",
+    "SourceSchedulerBufferQueue",
+    "SourceSchedulerRoutedState",
+    "SourceSchedulerReleaseRouting",
+    "SourceSchedulerRoutedQueue",
+    "SourceSchedulerRoutedExecution"
+  ],
+  "files": {
+    "rocq/SourceSchedulerReadyPrefix.v": "20c2ac496e0cd2e7af8e15dce9583c416fdb7bad448947c82e83aacda40aafd2",
+    "rocq/SourceSchedulerReadyBuffers.v": "b0e637d95ab2a66c27b52bde34fd1238879ce0af7d91da0248199bdf0952b758",
+    "rocq/SourceSchedulerBufferTransfer.v": "4a118a83faf8b60fe34c07fa052eac6df7265ede8768667590f08182d2796dcc",
+    "rocq/SourceSchedulerBufferQueue.v": "1cc1971da2c8de217f02b4eb14d415e369845e1982c499a746858f1f9384db1c",
+    "rocq/SourceSchedulerRoutedState.v": "0d25807325019404ea142c03e3e5dc7f0b5d1dbce781aee3545d8c11fcc34959",
+    "rocq/SourceSchedulerReleaseRouting.v": "9f77640d206efe3c72913ce633c5bbd4985e85329c07f03684d54ac278691177",
+    "rocq/SourceSchedulerRoutedQueue.v": "c4125980d06ac77a7c8a244ea4f7f068bfd7c0ba3d5f1fc1157604813ccd65ea",
+    "rocq/SourceSchedulerRoutedExecution.v": "57002f9631b36c7623db7d1bdd79fb2454c75b2e706686c12b5c17d3241bbc64"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-ready-routing-local-build.log",
+  "local_build_log_sha256": "1fcede4266921b9ab9317ce403d864ff43dd130952dc222a5127873e195ea286",
+  "scope": "Every true shared-scheduler reply is fresh relative to the complete prior ready history. Routing those replies into local release buffers preserves unique ownership; source first/rest release tails and singleton commit continuations transfer that ownership to a historical enqueue ledger. Empty and singleton releases perform no queue operation. Actual typed tree/count enqueue and pop calls compose with these shared scheduler transitions, deriving unique queue insertions and exact deferred tree/count size agreement with no independent queue-freshness premise. Caller destinations, local buffer lifecycle and the placement of queue critical sections still require the full source worker/commit program-counter and mutex/CV refinement; call-site/local-step interleavings, stop/drain composition, native allocation/marking/reference-counting, remaining HOL semantics and actual compiler/runtime/artifact acceptance remain open. Primitive laws and metatheory remain explicit; no full-port completion is claimed.",
+  "audit": "All8 new modules independently kernel-checked with exact3361-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3369,
+    "new_targets": 8,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-ready-routing-closure-checkpoint.json"
+  }
+}

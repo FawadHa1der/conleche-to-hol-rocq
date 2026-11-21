@@ -3419,6 +3419,14 @@ coqc -R . ConLeche SourceSchedulerGlobalCountViews.v
 coqc -R . ConLeche SourceSchedulerGlobalProjection.v
 coqc -R . ConLeche SourceSchedulerReadyRecords.v
 coqc -R . ConLeche SourceSchedulerGlobalReady.v
+coqc -R . ConLeche SourceSchedulerReadyPrefix.v
+coqc -R . ConLeche SourceSchedulerReadyBuffers.v
+coqc -R . ConLeche SourceSchedulerBufferTransfer.v
+coqc -R . ConLeche SourceSchedulerBufferQueue.v
+coqc -R . ConLeche SourceSchedulerRoutedState.v
+coqc -R . ConLeche SourceSchedulerReleaseRouting.v
+coqc -R . ConLeche SourceSchedulerRoutedQueue.v
+coqc -R . ConLeche SourceSchedulerRoutedExecution.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -6781,6 +6789,14 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceSchedulerGlobalCountViews \
   ConLeche.SourceSchedulerGlobalProjection \
   ConLeche.SourceSchedulerReadyRecords \
-  ConLeche.SourceSchedulerGlobalReady
+  ConLeche.SourceSchedulerGlobalReady \
+  ConLeche.SourceSchedulerReadyPrefix \
+  ConLeche.SourceSchedulerReadyBuffers \
+  ConLeche.SourceSchedulerBufferTransfer \
+  ConLeche.SourceSchedulerBufferQueue \
+  ConLeche.SourceSchedulerRoutedState \
+  ConLeche.SourceSchedulerReleaseRouting \
+  ConLeche.SourceSchedulerRoutedQueue \
+  ConLeche.SourceSchedulerRoutedExecution
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

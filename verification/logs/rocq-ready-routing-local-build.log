@@ -1,0 +1,67 @@
+BUILD SourceSchedulerReadyPrefix
+File "./SourceSchedulerReadyPrefix.v", line 39, characters 46-52:
+Error:
+In environment
+V : Type
+hash : Syntax.Name -> nat
+base : SourceDeferredBase.SourceDeferredBase.BaseIdx
+gate : nat
+ds : list Syntax.Declaration
+jobs : nat
+events : list SourceSchedulerGlobalSteps.CountEvent
+receipts : list SourceSchedulerGlobalSteps.Receipt
+s : SourceSchedulerGlobalState.SourceSchedulerGlobalState.State V
+event : option SourceSchedulerGlobalSteps.CountEvent
+key, index : nat
+out : SourceSchedulerGlobalState.SourceSchedulerGlobalState.State V
+Run :
+  SourceSchedulerGlobalSteps.Runs V
+    (SourceDependencyGraph.run hash base gate ds jobs) 
+    (length ds) (SourceSchedulerGlobalReady.initial V hash base gate ds jobs)
+    events receipts s
+One :
+  SourceSchedulerGlobalSteps.Step V
+    (SourceDependencyGraph.run hash base gate ds jobs) 
+    (length ds) s event (Some (key, (index, true))) out
+Unique : NoDup (key :: rev (SourceSchedulerReadyRecords.ready receipts))
+Absent : ~ In key (rev (SourceSchedulerReadyRecords.ready receipts))
+Tail : NoDup (rev (SourceSchedulerReadyRecords.ready receipts))
+Member : In key (SourceSchedulerReadyRecords.ready receipts)
+The term "Member" has type
+ "In key (SourceSchedulerReadyRecords.ready receipts)"
+while it is expected to have type
+ "In key (rev (rev (SourceSchedulerReadyRecords.ready receipts)))".
+
+EXIT 1 seconds 2.31 peakKiB 1289792
+BUILD SourceSchedulerReadyPrefix
+Closed under the global context
+EXIT 0 seconds 2.78 peakKiB 1345044
+BUILD SourceSchedulerReadyBuffers
+File "./SourceSchedulerReadyBuffers.v", line 26, characters 19-24:
+Error: Not an inductive goal with 1 constructor.
+
+EXIT 1 seconds 0.26 peakKiB 1345044
+BUILD SourceSchedulerReadyBuffers
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 247212
+BUILD SourceSchedulerBufferTransfer
+Closed under the global context
+EXIT 0 seconds 0.76 peakKiB 580028
+BUILD SourceSchedulerBufferQueue
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 1.02 peakKiB 612832
+BUILD SourceSchedulerRoutedState
+Closed under the global context
+EXIT 0 seconds 3.11 peakKiB 1533844
+BUILD SourceSchedulerReleaseRouting
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.07 peakKiB 1533844
+BUILD SourceSchedulerRoutedQueue
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.03 peakKiB 1500580
+BUILD SourceSchedulerRoutedExecution
+Closed under the global context
+EXIT 0 seconds 3.28 peakKiB 1544244
