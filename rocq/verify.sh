@@ -3432,6 +3432,13 @@ coqc -R . ConLeche SourceDeferredCriticalStages.v
 coqc -R . ConLeche SourceDeferredCriticalRouting.v
 coqc -R . ConLeche SourceSchedulerDeferredLock.v
 coqc -R . ConLeche SourceSchedulerDeferredSync.v
+coqc -R . ConLeche SourceTypedRefSingleWriter.v
+coqc -R . ConLeche SourceDeferredStageCallbacks.v
+coqc -R . ConLeche SourceDeferredConcurrentRefs.v
+coqc -R . ConLeche SourceDeferredTreeRelease.v
+coqc -R . ConLeche SourceDeferredCountRelease.v
+coqc -R . ConLeche SourceDeferredConcurrentControl.v
+coqc -R . ConLeche SourceDeferredConcurrentExecution.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -6807,6 +6814,13 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceDeferredCriticalStages \
   ConLeche.SourceDeferredCriticalRouting \
   ConLeche.SourceSchedulerDeferredLock \
-  ConLeche.SourceSchedulerDeferredSync
+  ConLeche.SourceSchedulerDeferredSync \
+  ConLeche.SourceTypedRefSingleWriter \
+  ConLeche.SourceDeferredStageCallbacks \
+  ConLeche.SourceDeferredConcurrentRefs \
+  ConLeche.SourceDeferredTreeRelease \
+  ConLeche.SourceDeferredCountRelease \
+  ConLeche.SourceDeferredConcurrentControl \
+  ConLeche.SourceDeferredConcurrentExecution
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

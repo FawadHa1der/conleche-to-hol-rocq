@@ -1,0 +1,86 @@
+BUILD SourceTypedRefSingleWriter
+File "./SourceTypedRefSingleWriter.v", line 17, characters 0-220:
+Error:
+The following term contains unresolved implicit arguments:
+  (option (?A * (V -> R * V)) ->
+   ?A -> SourceTypedRefHistory.Request V R -> Prop)
+More precisely: 
+- ?A: Cannot infer the implicit parameter A of pair whose type is 
+  "Type" in environment:
+  V : Type
+  R : Type
+
+EXIT 1 seconds 0.25 peakKiB 178136
+BUILD SourceTypedRefSingleWriter
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 295148
+BUILD SourceDeferredStageCallbacks
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 439888
+BUILD SourceDeferredConcurrentRefs
+File "./SourceDeferredConcurrentRefs.v", line 42, characters 90-91:
+Error:
+In environment
+owner : nat
+s : State
+raw : SourceTypedRefProtocol.State nat unit
+Control : SourceSchedulerDeferredLock.Valid (control s)
+Tree :
+  SourceTypedRefProtocol.Good
+    (SourceDeferredCriticalStages.tree
+       (SourceSchedulerDeferredLock.queue (control s)))
+    (tree_ref s)
+Count :
+  SourceTypedRefProtocol.Good
+    (SourceDeferredCriticalStages.count
+       (SourceSchedulerDeferredLock.queue (control s)))
+    (count_ref s)
+TreeSafe :
+  SourceTypedRefSingleWriter.Safe SourceTreeCore.Tree
+    SourceDeferredRefCalls.Reply
+    (SourceDeferredStageCallbacks.tree_permit (control s)) 
+    (tree_ref s)
+CountSafe :
+  SourceTypedRefSingleWriter.Safe nat unit
+    (SourceDeferredStageCallbacks.count_permit (control s)) 
+    (count_ref s)
+Call :
+  SourceTypedRefHistory.invoke nat unit owner SourceTypedRefHistory.Get
+    (count_ref s) =
+  Some raw
+The term "I" has type "True" while it is expected to have type
+ "SourceTypedRefSingleWriter.Allowed nat unit
+    (SourceDeferredStageCallbacks.count_permit
+       (control
+          {|
+            control := control s; tree_ref := tree_ref s; count_ref := raw
+          |}))
+    ?who ?op".
+
+EXIT 1 seconds 0.52 peakKiB 440312
+BUILD SourceDeferredConcurrentRefs
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 441228
+BUILD SourceDeferredTreeRelease
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 473888
+BUILD SourceDeferredCountRelease
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 474720
+BUILD SourceDeferredConcurrentControl
+File "./SourceDeferredConcurrentControl.v", line 39, characters 14-20:
+Error: Unknown existential variable.
+
+EXIT 1 seconds 0.52 peakKiB 440504
+BUILD SourceDeferredConcurrentControl
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 440800
+BUILD SourceDeferredConcurrentExecution
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.77 peakKiB 480688
