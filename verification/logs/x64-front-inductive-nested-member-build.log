@@ -1,0 +1,1130 @@
+CHECK AguaLFrontInductiveMemberNestedExecution
+Chars 156 - 237 [From~Stdlib~Require~Import~Lis...] 0.126 secs (0.104u,0.022s)
+Chars 238 - 552 [From~ConLeche~Require~Import~X...] 0.018 secs (0.015u,0.002s)
+Chars 553 - 859 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 860 - 884 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 885 - 904 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 905 - 930 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 931 - 979 [Module~AguaLFrontInductiveMemb...] 0. secs (0.u,0.s)
+Chars 980 - 1039 [#[local]~Opaque~word~byte~U~W~...] 0. secs (0.u,0.s)
+Chars 1040 - 1893 [Theorem~ind_member_nested_exec...] 0.003 secs (0.003u,0.s)
+Chars 1894 - 1900 [Proof.] 0. secs (0.u,0.s)
+Chars 1902 - 1981 [intros~Code~Slot~Meaning~Put~R...] 0. secs (0.u,0.s)
+Chars 1983 - 2113 [change~~~(restoreStep~p~(exec~...] 0. secs (0.u,0.s)
+Chars 2115 - 2143 [unfold~indMemberBody~in~Run.] 0. secs (0.u,0.s)
+Chars 2145 - 2327 [rewrite~~(restore_call~p~(exec...] 0.001 secs (0.001u,0.s)
+Chars 2329 - 2419 [rewrite~(ind_slot_invoke~p~fue...] 0. secs (0.u,0.s)
+Chars 2421 - 2485 [unfold~restoreStep,~indMemberT...] 0. secs (0.u,0.s)
+Chars 2487 - 2559 [normalize_constants~Run;~norma...] 0.027 secs (0.026u,0.s)
+Chars 2561 - 2644 [destruct~(U~start~<=?~U~positi...] 0.064 secs (0.062u,0.001s)
+File "/tmp/conagua-front-put-corrected/AguaLFrontInductiveMemberNestedExecution.v", line 36, characters 69-81:
+Error: No primitive equality found.
+
+EXIT AguaLFrontInductiveMemberNestedExecution 1; seconds 0.31; peakKiB 180896; minAvailableKiB 6467928
+CHECK AguaLFrontInductiveMemberNestedExecution
+Chars 156 - 237 [From~Stdlib~Require~Import~Lis...] 0.129 secs (0.113u,0.015s)
+Chars 238 - 552 [From~ConLeche~Require~Import~X...] 0.018 secs (0.013u,0.004s)
+Chars 553 - 859 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 860 - 884 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 885 - 904 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 905 - 930 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 931 - 979 [Module~AguaLFrontInductiveMemb...] 0. secs (0.u,0.s)
+Chars 980 - 1039 [#[local]~Opaque~word~byte~U~W~...] 0. secs (0.u,0.s)
+Chars 1040 - 1893 [Theorem~ind_member_nested_exec...] 0.003 secs (0.003u,0.s)
+Chars 1894 - 1900 [Proof.] 0. secs (0.u,0.s)
+Chars 1902 - 1981 [intros~Code~Slot~Meaning~Put~R...] 0. secs (0.u,0.s)
+Chars 1983 - 2113 [change~~~(restoreStep~p~(exec~...] 0. secs (0.u,0.s)
+Chars 2115 - 2143 [unfold~indMemberBody~in~Run.] 0. secs (0.u,0.s)
+Chars 2145 - 2327 [rewrite~~(restore_call~p~(exec...] 0.001 secs (0.001u,0.s)
+Chars 2329 - 2419 [rewrite~(ind_slot_invoke~p~fue...] 0. secs (0.u,0.s)
+Chars 2421 - 2485 [unfold~restoreStep,~indMemberT...] 0. secs (0.u,0.s)
+Chars 2487 - 2559 [normalize_constants~Run;~norma...] 0.026 secs (0.026u,0.s)
+((r <-
+  (r <-
+   (v <-
+    (if eqb (W 7) (W 3)
+     then Ok true
+     else if eqb (W 7) (W 4) then Ok true else Ok (eqb (W 7) (W 5)));;
+    (if v
+     then
+      r <-
+      (r <-
+       invoke p (exec p (Datatypes.S fuel)) "ind_nlist"
+         [kind; base; start; W 7; offset]
+         {|
+           heap := heap s;
+           locals :=
+             fun i : nat =>
+             if (i =? 7)%nat
+             then element
+             else
+              if (i =? 6)%nat
+              then offset
+              else
+               if (i =? 5)%nat
+               then W 7
+               else
+                match i with
+                | 0%nat => kind
+                | 1%nat => base
+                | 2%nat => position
+                | 3%nat => key
+                | 4%nat => start
+                | _ => W 0
+                end
+         |};;
+       (let '(rs, t) := r in Ok (Normal, setLoc t 8 (hd (W 0) rs))));;
+      match r with
+      | (Normal, t) => Ok (Returned [locals t 8], t)
+      | (Broke as r0, t) | (Returned _ as r0, t) => Ok (r0, t)
+      end
+     else
+      Ok
+        (Normal,
+         {|
+           heap := heap s;
+           locals :=
+             fun i : nat =>
+             if (i =? 7)%nat
+             then element
+             else
+              if (i =? 6)%nat
+              then offset
+              else
+               if (i =? 5)%nat
+               then W 7
+               else
+                match i with
+                | 0%nat => kind
+                | 1%nat => base
+                | 2%nat => position
+                | 3%nat => key
+                | 4%nat => start
+                | _ => W 0
+                end
+         |})));;
+   match r with
+   | (Normal, t) =>
+       r1 <-
+       (if eqb (locals t 5) (W 7)
+        then
+         r1 <-
+         (if U (locals t 4) <=? U (locals t 2)
+          then Error (Aborted (W 0))
+          else Ok (Normal, t));;
+         match r1 with
+         | (Normal, t0) =>
+             r3 <-
+             (r3 <-
+              invoke p (exec p (Datatypes.S fuel)) "ind_list"
+                [locals t0 4; locals t0 7] t0;;
+              (let
+               '(rs, t1) := r3 in
+                Ok
+                  (Normal,
+                   setLoc
+                     (setLoc (setLoc t1 10 (hd (W 0) rs)) 11
+                        (hd (W 0) (tl rs)))
+                     8 (hd (W 0) (tl (tl rs))))));;
+             match r3 with
+             | (Normal, t1) =>
+                 r5 <-
+                 (r5 <-
+                  invoke p (exec p (Datatypes.S fuel)) "fld_put"
+                    [locals t1 0; locals t1 1; locals t1 6; locals t1 10] t1;;
+                  (let
+                   '(rs, t2) := r5 in Ok (Normal, setLoc t2 9 (hd (W 0) rs))));;
+                 match r5 with
+                 | (Normal, t2) =>
+                     r7 <-
+                     (r7 <-
+                      invoke p (exec p (Datatypes.S fuel)) "fld_put"
+                        [locals t2 0; locals t2 1;
+                         X64CompilerBin.X64CompilerBin.evalBin
+                           X64CompilerBin.X64CompilerBin.BAdd 
+                           (locals t2 6) (W 1);
+                         locals t2 11]
+                        t2;;
+                      (let
+                       '(rs, t3) := r7 in
+                        Ok (Normal, setLoc t3 9 (hd (W 0) rs))));;
+                     match r7 with
+                     | (Normal, t3) => Ok (Returned [locals t3 8], t3)
+                     | (Broke as r8, t3) | (Returned _ as r8, t3) =>
+                         Ok (r8, t3)
+                     end
+                 | (Broke as r6, t2) | (Returned _ as r6, t2) => Ok (r6, t2)
+                 end
+             | (Broke as r4, t1) | (Returned _ as r4, t1) => Ok (r4, t1)
+             end
+         | (Broke as r2, t0) | (Returned _ as r2, t0) => Ok (r2, t0)
+         end
+        else Ok (Normal, t));;
+       match r1 with
+       | (Normal, _) => Error (Aborted (W 0))
+       | (Broke as r2, t0) | (Returned _ as r2, t0) => Ok (r2, t0)
+       end
+   | (Broke as r0, t) | (Returned _ as r0, t) => Ok (r0, t)
+   end);;
+  (let
+   '(signal, after) := r in
+    Ok (retVal signal, {| heap := heap after; locals := locals s |}))) =
+ Ok (returned, final))
+Chars 2561 - 2616 [match~type~of~Run~with~|~?stat...] 0.003 secs (0.003u,0.s)
+Chars 2618 - 2701 [destruct~(U~start~<=?~U~positi...] 0.064 secs (0.064u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLFrontInductiveMemberNestedExecution.v", line 37, characters 69-81:
+Error: No primitive equality found.
+
+EXIT AguaLFrontInductiveMemberNestedExecution 1; seconds 0.31; peakKiB 182828; minAvailableKiB 6503300
+CHECK AguaLFrontInductiveMemberNestedExecution
+Chars 156 - 237 [From~Stdlib~Require~Import~Lis...] 0.132 secs (0.108u,0.024s)
+Chars 238 - 552 [From~ConLeche~Require~Import~X...] 0.02 secs (0.017u,0.003s)
+Chars 553 - 859 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 860 - 884 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 885 - 904 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 905 - 930 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 931 - 979 [Module~AguaLFrontInductiveMemb...] 0. secs (0.u,0.s)
+Chars 980 - 1039 [#[local]~Opaque~word~byte~U~W~...] 0. secs (0.u,0.s)
+Chars 1040 - 1893 [Theorem~ind_member_nested_exec...] 0.003 secs (0.001u,0.002s)
+Chars 1894 - 1900 [Proof.] 0. secs (0.u,0.s)
+Chars 1902 - 1981 [intros~Code~Slot~Meaning~Put~R...] 0. secs (0.u,0.s)
+Chars 1983 - 2113 [change~~~(restoreStep~p~(exec~...] 0. secs (0.u,0.s)
+Chars 2115 - 2143 [unfold~indMemberBody~in~Run.] 0. secs (0.u,0.s)
+Chars 2145 - 2327 [rewrite~~(restore_call~p~(exec...] 0.007 secs (0.002u,0.004s)
+Chars 2329 - 2419 [rewrite~(ind_slot_invoke~p~fue...] 0. secs (0.u,0.s)
+Chars 2421 - 2485 [unfold~restoreStep,~indMemberT...] 0. secs (0.u,0.s)
+Chars 2487 - 2516 [do~6~normalize_constants~Run.] 0.03 secs (0.03u,0.s)
+Chars 2518 - 2601 [destruct~(U~start~<=?~U~positi...] 0.004 secs (0.004u,0.s)
+Chars 2603 - 2630 [apply~Z.leb_gt~in~Progress.] 0. secs (0.u,0.s)
+Chars 2632 - 2824 [match~type~of~Run~with~|~conte...] 0.001 secs (0.001u,0.s)
+Chars 2826 - 2971 [destruct~(invoke~p~(exec~p~(Da...] 0.005 secs (0.005u,0.s)
+Chars 2973 - 3031 [ind_field_write~Run~Put~fuel;~...] 0.009 secs (0.008u,0.s)
+Chars 3033 - 3081 [normalize_constants~Run;~norma...] 0. secs (0.u,0.s)
+Chars 3083 - 3136 [injection~Run~as~Returned~Fina...] 0. secs (0.u,0.s)
+Chars 3138 - 3201 [split;~[~exact~Progress~|~spli...] 0. secs (0.u,0.s)
+Chars 3203 - 3279 [split;~~[~exact~Call~~|~split;...] 0.002 secs (0.002u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLFrontInductiveMemberNestedExecution.v", line 46, characters 14-18:
+Error:
+In environment
+p : list (string * fundecl)
+fuel : nat
+name : string
+s : state
+kind, base, position, key, start, offset, element : word
+Code : lookup p name = Some exactIndMember
+Slot : lookup p "ind_slot" = Some exactIndSlot
+Meaning : indSlotValues kind key = [W 7; offset; element]
+Put : lookup p "fld_put" = Some exactIndFieldPut
+Progress : U position < U start
+values : list word
+after : state
+Call :
+  invoke p (exec p (Datatypes.S fuel)) "ind_list" [start; element] s =
+  Ok (values, after)
+Heqb :
+  bound (add base offset)
+    (words
+       (heap
+          (setLoc
+             (setLoc
+                (setLoc
+                   {|
+                     heap := heap after;
+                     locals :=
+                       fun i : nat =>
+                       if (i =? 7)%nat
+                       then element
+                       else
+                        if (i =? 6)%nat
+                        then offset
+                        else
+                         if (i =? 5)%nat
+                         then W 7
+                         else
+                          match i with
+                          | 0%nat => kind
+                          | 1%nat => base
+                          | 2%nat => position
+                          | 3%nat => key
+                          | 4%nat => start
+                          | _ => W 0
+                          end
+                   |} 10 (hd (W 0) values))
+                11 (hd (W 0) (tl values)))
+             8 (hd (W 0) (tl (tl values)))))
+       (indFieldArray kind)) =
+  true
+Heqb0 :
+  bound
+    (add base
+       (X64CompilerBin.X64CompilerBin.evalBin
+          X64CompilerBin.X64CompilerBin.BAdd offset 
+          (W 1)))
+    (words
+       (heap
+          (setLoc
+             {|
+               heap :=
+                 indFieldMemory (heap after) kind base offset
+                   (hd (W 0) values);
+               locals :=
+                 fun y : nat =>
+                 if (y =? 8)%nat
+                 then hd (W 0) (tl (tl values))
+                 else
+                  if (y =? 11)%nat
+                  then hd (W 0) (tl values)
+                  else
+                   if (y =? 10)%nat
+                   then hd (W 0) values
+                   else
+                    if (y =? 7)%nat
+                    then element
+                    else
+                     if (y =? 6)%nat
+                     then offset
+                     else
+                      if (y =? 5)%nat
+                      then W 7
+                      else
+                       match y with
+                       | 0%nat => kind
+                       | 1%nat => base
+                       | 2%nat => position
+                       | 3%nat => key
+                       | 4%nat => start
+                       | _ => W 0
+                       end
+             |} 9 (W 0)))
+       (indFieldArray kind)) =
+  true
+The term "Call" has type
+ "invoke p (exec p (Datatypes.S fuel)) "ind_list" [start; element] s =
+  Ok (values, after)"
+while it is expected to have type "Ok (values, after) = Ok (values, after)".
+
+EXIT AguaLFrontInductiveMemberNestedExecution 1; seconds 0.32; peakKiB 181620; minAvailableKiB 6454488
+CHECK AguaLFrontInductiveMemberNestedExecution
+Chars 156 - 237 [From~Stdlib~Require~Import~Lis...] 0.133 secs (0.105u,0.027s)
+Chars 238 - 552 [From~ConLeche~Require~Import~X...] 0.018 secs (0.012u,0.006s)
+Chars 553 - 859 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 860 - 884 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 885 - 904 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 905 - 930 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 931 - 979 [Module~AguaLFrontInductiveMemb...] 0. secs (0.u,0.s)
+Chars 980 - 1039 [#[local]~Opaque~word~byte~U~W~...] 0. secs (0.u,0.s)
+Chars 1040 - 1893 [Theorem~ind_member_nested_exec...] 0.003 secs (0.003u,0.s)
+Chars 1894 - 1900 [Proof.] 0. secs (0.u,0.s)
+Chars 1902 - 1981 [intros~Code~Slot~Meaning~Put~R...] 0. secs (0.u,0.s)
+Chars 1983 - 2113 [change~~~(restoreStep~p~(exec~...] 0. secs (0.u,0.s)
+Chars 2115 - 2143 [unfold~indMemberBody~in~Run.] 0. secs (0.u,0.s)
+Chars 2145 - 2327 [rewrite~~(restore_call~p~(exec...] 0.001 secs (0.001u,0.s)
+Chars 2329 - 2419 [rewrite~(ind_slot_invoke~p~fue...] 0. secs (0.u,0.s)
+Chars 2421 - 2485 [unfold~restoreStep,~indMemberT...] 0. secs (0.u,0.s)
+Chars 2487 - 2516 [do~6~normalize_constants~Run.] 0.03 secs (0.029u,0.s)
+Chars 2518 - 2601 [destruct~(U~start~<=?~U~positi...] 0.003 secs (0.003u,0.s)
+Chars 2603 - 2630 [apply~Z.leb_gt~in~Progress.] 0. secs (0.u,0.s)
+Chars 2632 - 2824 [match~type~of~Run~with~|~conte...] 0.001 secs (0.001u,0.s)
+Chars 2826 - 2971 [destruct~(invoke~p~(exec~p~(Da...] 0.004 secs (0.004u,0.s)
+Chars 2973 - 3031 [ind_field_write~Run~Put~fuel;~...] 0.008 secs (0.007u,0.s)
+Chars 3033 - 3081 [normalize_constants~Run;~norma...] 0. secs (0.u,0.s)
+Chars 3083 - 3136 [injection~Run~as~Returned~Fina...] 0. secs (0.u,0.s)
+Chars 3138 - 3201 [split;~[~exact~Progress~|~spli...] 0. secs (0.u,0.s)
+Chars 3203 - 3280 [split;~~[~reflexivity~~|~split...] 0. secs (0.u,0.s)
+Chars 3281 - 3285 [Qed.] 0.08 secs (0.079u,0.s)
+Chars 3286 - 3331 [End~AguaLFrontInductiveMemberN...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 3332 - 3419 [Print~Assumptions~AguaLFrontIn...] 0.123 secs (0.122u,0.001s)
+EXIT AguaLFrontInductiveMemberNestedExecution 0; seconds 0.47; peakKiB 189496; minAvailableKiB 6588640
+COMPILED AguaLFrontInductiveMemberNestedExecution SOURCE 18e2799f27c4eb905fc847aafb4d823d3e118f9c01b0cd7ca7990d82a1499880 OBJECT 630bea035542ffb574b273d5e3937f7a5f7654f0548eb0b7e3e9f75092517267
+CHECK AguaLFrontInductiveMemberNestedKind
+Chars 154 - 216 [From~Stdlib~Require~Import~Lis...] 0.132 secs (0.109u,0.022s)
+Chars 217 - 283 [From~ConLeche~Require~Import~X...] 0.011 secs (0.009u,0.002s)
+Chars 284 - 342 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 343 - 362 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 363 - 388 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 389 - 432 [Module~AguaLFrontInductiveMemb...] 0. secs (0.u,0.s)
+Chars 433 - 455 [#[local]~Opaque~word~W~U.] 0. secs (0.u,0.s)
+Chars 456 - 569 [Theorem~ind_slot_nested_nonrul...] 0. secs (0.u,0.s)
+Chars 570 - 576 [Proof.] 0. secs (0.u,0.s)
+Chars 578 - 654 [intros~Meaning~Kind;~unfold~in...] 0.001 secs (0.001u,0.s)
+Chars 656 - 730 [cbn~in~Meaning;~repeat~rewrite...] 0.001 secs (0.001u,0.s)
+Chars 732 - 966 [repeat~~match~type~of~Meaning~...] 0.002 secs (0.002u,0.s)
+Chars 967 - 971 [Qed.] 0.003 secs (0.003u,0.s)
+Chars 972 - 1012 [End~AguaLFrontInductiveMemberN...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 1013 - 1091 [Print~Assumptions~AguaLFrontIn...] 0. secs (0.u,0.s)
+EXIT AguaLFrontInductiveMemberNestedKind 0; seconds 0.21; peakKiB 153388; minAvailableKiB 6459268
+COMPILED AguaLFrontInductiveMemberNestedKind SOURCE 8ba2f4860091f2d919ffe4b1aa3e9475fb518b550bd747f1d8f008981a180381 OBJECT 6df777275126436e9827cef111c61962e23e3feefe98a68259c0f9b1bd7b0e71
+CHECK AguaLFrontInductiveMemberNestedCall
+Chars 155 - 222 [From~Stdlib~Require~Import~Lis...] 0.127 secs (0.1u,0.026s)
+Chars 223 - 633 [From~ConLeche~Require~Import~X...] 0.018 secs (0.011u,0.006s)
+Chars 634 - 1036 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 1037 - 1061 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 1062 - 1081 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 1082 - 1107 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 1108 - 1151 [Module~AguaLFrontInductiveMemb...] 0. secs (0.u,0.s)
+Chars 1152 - 2050 [Theorem~ind_member_nested_call...] 0.003 secs (0.003u,0.s)
+Chars 2051 - 2057 [Proof.] 0. secs (0.u,0.s)
+Chars 2059 - 2116 [intros~Code~Slot~Meaning~Put~R...] 0. secs (0.u,0.s)
+Chars 2118 - 2119 [-] 0. secs (0.u,0.s)
+Chars 2120 - 2172 [exfalso;~exact~(invoke_zero_re...] 0. secs (0.u,0.s)
+Chars 2174 - 2175 [-] 0. secs (0.u,0.s)
+Chars 2176 - 2200 [destruct~fuel~as~[|~fuel].] 0. secs (0.u,0.s)
+Chars 2204 - 2205 [+] 0. secs (0.u,0.s)
+Chars 2206 - 2269 [exfalso;~eapply~invoke_one_cal...] 0. secs (0.u,0.s)
+Chars 2273 - 2274 [+] 0. secs (0.u,0.s)
+Chars 2275 - 2490 [destruct~~(ind_member_nested_e...] 0.002 secs (0.002u,0.s)
+Chars 2496 - 2643 [destruct~~(ind_nlist_ids_field...] 0.001 secs (0.001u,0.s)
+Chars 2649 - 2718 [split;~~[~exact~Progress~|~spl...] 0. secs (0.u,0.s)
+Chars 2724 - 2806 [split;~~[~reflexivity~~|~split...] 0. secs (0.u,0.s)
+Chars 2812 - 2876 [rewrite~Heap;~split;~[~exact~P...] 0. secs (0.u,0.s)
+Chars 2882 - 2978 [apply~ind_nlist_ids_fields_fra...] 0. secs (0.u,0.s)
+Chars 2979 - 2983 [Qed.] 0.007 secs (0.006u,0.s)
+Chars 2984 - 3024 [End~AguaLFrontInductiveMemberN...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 3025 - 3102 [Print~Assumptions~AguaLFrontIn...] 0.344 secs (0.342u,0.001s)
+EXIT AguaLFrontInductiveMemberNestedCall 0; seconds 0.56; peakKiB 203076; minAvailableKiB 6452488
+COMPILED AguaLFrontInductiveMemberNestedCall SOURCE 4160fab7751bf67a0fa8dac1ee4d3addee1b883bb1f28a978dc02ca5bc1774ee OBJECT 3dc60c972be09f52ee154117ba653b9bace1558fcb28869bc0169dacb7b47cbf
+CHECK AguaLFrontInductiveObjectListCode
+Chars 153 - 220 [From~Stdlib~Require~Import~Lis...] 0.12 secs (0.097u,0.022s)
+Chars 221 - 280 [From~ConLeche~Require~Import~X...] 0.008 secs (0.006u,0.002s)
+Chars 281 - 332 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 333 - 357 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 358 - 377 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 378 - 403 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 404 - 445 [Module~AguaLFrontInductiveObje...] 0. secs (0.u,0.s)
+Chars 446 - 858 [Definition~indObjectListAppend...] 0.002 secs (0.002u,0.s)
+Chars 859 - 1193 [Definition~indObjectListIterat...] 0.001 secs (0.001u,0.s)
+Chars 1194 - 1288 [Definition~indObjectListLoop~:...] 0. secs (0.u,0.s)
+Chars 1289 - 1659 [Definition~indObjectListBody~:...] 0.002 secs (0.001u,0.s)
+Chars 1660 - 1721 [Definition~exactIndObjectList~...] 0. secs (0.u,0.s)
+Chars 1722 - 1760 [End~AguaLFrontInductiveObjectL...] 0. secs (0.u,0.s)
+EXIT AguaLFrontInductiveObjectListCode 0; seconds 0.22; peakKiB 159852; minAvailableKiB 6586420
+COMPILED AguaLFrontInductiveObjectListCode SOURCE 02f64011ee89b2840e29080d338441f425dc32db9ccdbaeb281cfdf80219b00f OBJECT eb0c1958c9da4d14a6f7921470fd0dc387404a9ef4cd997f2a6d20f12be65ace
+CHECK AguaLFrontInductiveObjectListCode
+Chars 153 - 220 [From~Stdlib~Require~Import~Lis...] 0.126 secs (0.103u,0.023s)
+Chars 221 - 280 [From~ConLeche~Require~Import~X...] 0.008 secs (0.004u,0.003s)
+Chars 281 - 332 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 333 - 357 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 358 - 377 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 378 - 403 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 404 - 445 [Module~AguaLFrontInductiveObje...] 0. secs (0.u,0.s)
+Chars 446 - 631 [Definition~indObjectListFlags~...] 0.001 secs (0.001u,0.s)
+Chars 632 - 908 [Definition~indObjectListAppend...] 0.001 secs (0.u,0.s)
+Chars 909 - 1243 [Definition~indObjectListIterat...] 0.001 secs (0.001u,0.s)
+Chars 1244 - 1338 [Definition~indObjectListLoop~:...] 0. secs (0.u,0.s)
+Chars 1339 - 1709 [Definition~indObjectListBody~:...] 0.002 secs (0.002u,0.s)
+Chars 1710 - 1771 [Definition~exactIndObjectList~...] 0. secs (0.u,0.s)
+Chars 1772 - 1810 [End~AguaLFrontInductiveObjectL...] 0. secs (0.u,0.s)
+EXIT AguaLFrontInductiveObjectListCode 0; seconds 0.22; peakKiB 158396; minAvailableKiB 6709876
+COMPILED AguaLFrontInductiveObjectListCode SOURCE 34539eda08fce4576663ddcc38e6374609d36cd39fe870d12394b7d21355724d OBJECT 7244eaed4c364fa61d186d48de2a1a54e8f11de4e449e481b9a61f0cfb2729ba
+CHECK AguaLFrontInductiveObjectListFlags
+Chars 140 - 192 [From~Stdlib~Require~Import~Lis...] 0.119 secs (0.099u,0.02s)
+Chars 193 - 324 [From~ConLeche~Require~Import~X...] 0.014 secs (0.01u,0.003s)
+Chars 325 - 448 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 449 - 468 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 469 - 494 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 495 - 537 [Module~AguaLFrontInductiveObje...] 0. secs (0.u,0.s)
+Chars 538 - 689 [Definition~indObjectFlagsMemor...] 0.001 secs (0.u,0.s)
+Chars 690 - 727 [#[local]~Opaque~U~W~add~bound~...] 0. secs (0.u,0.s)
+Chars 728 - 1158 [Theorem~ind_object_flags~p~k~s...] 0.001 secs (0.001u,0.s)
+Chars 1159 - 1165 [Proof.] 0. secs (0.u,0.s)
+Chars 1167 - 1245 [intro~Run;~~cbn[indObjectListF...] 0.002 secs (0.002u,0.s)
+Chars 1247 - 1337 [unfold~indObjectFlagsMemory;~~...] 0.003 secs (0.003u,0.s)
+Chars 1339 - 1340 [-] 0. secs (0.u,0.s)
+Chars 1341 - 1445 [destruct~(bound~(add~(locals~s...] 0.003 secs (0.003u,0.s)
+Chars 1449 - 1504 [cbn[step~evalE~evalBin~bind~se...] 0. secs (0.u,0.s)
+Chars 1508 - 1661 [destruct~~(bound~(add~(locals~...] 0.002 secs (0.002u,0.s)
+Chars 1665 - 1760 [injection~Run~as~Signal~Final;...] 0.003 secs (0.003u,0.s)
+Chars 1764 - 1765 [+] 0. secs (0.u,0.s)
+Chars 1766 - 1830 [eapply~word_store_trans;~apply...] 0. secs (0.u,0.s)
+Chars 1834 - 1835 [+] 0. secs (0.u,0.s)
+Chars 1836 - 1862 [intros~_;~split;~assumption.] 0. secs (0.u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLFrontInductiveObjectListFlags.v", line 30, characters 20-30:
+Error: No such assumption.
+
+EXIT AguaLFrontInductiveObjectListFlags 1; seconds 0.23; peakKiB 165668; minAvailableKiB 6714268
+CHECK AguaLFrontInductiveObjectListFlags
+Chars 140 - 192 [From~Stdlib~Require~Import~Lis...] 0.122 secs (0.094u,0.028s)
+Chars 193 - 324 [From~ConLeche~Require~Import~X...] 0.015 secs (0.011u,0.004s)
+Chars 325 - 448 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 449 - 468 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 469 - 494 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 495 - 537 [Module~AguaLFrontInductiveObje...] 0. secs (0.u,0.s)
+Chars 538 - 689 [Definition~indObjectFlagsMemor...] 0.001 secs (0.001u,0.s)
+Chars 690 - 727 [#[local]~Opaque~U~W~add~bound~...] 0. secs (0.u,0.s)
+Chars 728 - 1158 [Theorem~ind_object_flags~p~k~s...] 0.001 secs (0.001u,0.s)
+Chars 1159 - 1165 [Proof.] 0. secs (0.u,0.s)
+Chars 1167 - 1245 [intro~Run;~~cbn[indObjectListF...] 0.002 secs (0.002u,0.s)
+Chars 1247 - 1337 [unfold~indObjectFlagsMemory;~~...] 0.003 secs (0.003u,0.s)
+Chars 1339 - 1340 [-] 0. secs (0.u,0.s)
+Chars 1341 - 1445 [destruct~(bound~(add~(locals~s...] 0.003 secs (0.003u,0.s)
+Chars 1449 - 1504 [cbn[step~evalE~evalBin~bind~se...] 0. secs (0.u,0.s)
+Chars 1508 - 1661 [destruct~~(bound~(add~(locals~...] 0.003 secs (0.003u,0.s)
+Chars 1665 - 1760 [injection~Run~as~Signal~Final;...] 0.003 secs (0.003u,0.s)
+Chars 1764 - 1765 [+] 0. secs (0.u,0.s)
+Chars 1766 - 1830 [eapply~word_store_trans;~apply...] 0. secs (0.u,0.s)
+Chars 1834 - 1835 [+] 0. secs (0.u,0.s)
+Chars 1836 - 1863 [intros~_;~split;~reflexivity.] 0. secs (0.u,0.s)
+Chars 1865 - 1866 [-] 0. secs (0.u,0.s)
+Chars 1867 - 1998 [injection~Run~as~Signal~Final;...] 0.001 secs (0.001u,0.s)
+Chars 2002 - 2015 [discriminate.] 0. secs (0.u,0.s)
+Chars 2016 - 2020 [Qed.] 0.005 secs (0.005u,0.s)
+Chars 2021 - 2060 [End~AguaLFrontInductiveObjectL...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 2061 - 2131 [Print~Assumptions~AguaLFrontIn...] 0.003 secs (0.003u,0.s)
+EXIT AguaLFrontInductiveObjectListFlags 0; seconds 0.27; peakKiB 176964; minAvailableKiB 6602672
+COMPILED AguaLFrontInductiveObjectListFlags SOURCE 0aa1050ad0542f14db76900cbf923bc992504a95e927ebcd0322a1f33517314f OBJECT defc9a8f66c0d80cc4eb7349ab7408d1dc772c1e50303b567191e042bf487724
+CHECK AguaLFrontInductiveObjectListAppend
+Chars 162 - 229 [From~Stdlib~Require~Import~Lis...] 0.125 secs (0.107u,0.018s)
+Chars 230 - 431 [From~ConLeche~Require~Import~X...] 0.015 secs (0.012u,0.003s)
+Chars 432 - 625 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 626 - 650 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 651 - 670 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 671 - 696 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 697 - 740 [Module~AguaLFrontInductiveObje...] 0. secs (0.u,0.s)
+Chars 741 - 1277 [Definition~IndObjectListAppend...] 0.002 secs (0.002u,0.s)
+Chars 1278 - 1334 [#[local]~Opaque~U~W~add~bound~...] 0. secs (0.u,0.s)
+Chars 1335 - 1485 [Theorem~ind_object_list_append...] 0. secs (0.u,0.s)
+Chars 1486 - 1492 [Proof.] 0. secs (0.u,0.s)
+Chars 1494 - 1560 [intro~Run;~cbn[indObjectListAp...] 0.003 secs (0.003u,0.s)
+Chars 1562 - 1702 [destruct~(invoke~p~k~"fld_allo...] 0.002 secs (0.002u,0.s)
+Chars 1704 - 1824 [pose~proof~~(@invoke_locals~p~...] 0. secs (0.u,0.s)
+Chars 1826 - 1856 [cbn[setLocs~hd~tl~step]~in~Run.] 0. secs (0.u,0.s)
+Chars 1858 - 2007 [destruct~~(step~p~k~indObjectL...] 0.002 secs (0.002u,0.s)
+Chars 2009 - 2100 [destruct~(ind_object_flags~p~k...] 0.002 secs (0.002u,0.s)
+Chars 2102 - 2181 [normalize_constants~Run;~rewri...] 0.001 secs (0.001u,0.s)
+Chars 2183 - 2383 [match~type~of~Run~with~|~conte...] 0. secs (0.u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLFrontInductiveObjectListAppend.v", line 33, characters 1-97:
+Error: Found no subterm matching
+"invoke p k "ind_obj" [locals s 2; locals s 1; hd (W 0) allocatedValues]
+   {|
+     heap :=
+       heap
+         {|
+           heap :=
+             indObjectFlagsMemory (heap allocated) 
+               (locals s 1) (hd (W 0) allocatedValues);
+           locals := locals s
+         |};
+     locals :=
+       fun y : nat =>
+       if (y =? 7)%nat then hd (W 0) allocatedValues else locals s y
+   |}"
+in Run.
+
+EXIT AguaLFrontInductiveObjectListAppend 1; seconds 0.23; peakKiB 165672; minAvailableKiB 6739204
+CHECK AguaLFrontInductiveObjectListAppend
+Chars 162 - 229 [From~Stdlib~Require~Import~Lis...] 0.119 secs (0.095u,0.023s)
+Chars 230 - 431 [From~ConLeche~Require~Import~X...] 0.015 secs (0.013u,0.002s)
+Chars 432 - 625 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 626 - 650 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 651 - 670 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 671 - 696 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 697 - 740 [Module~AguaLFrontInductiveObje...] 0. secs (0.u,0.s)
+Chars 741 - 1277 [Definition~IndObjectListAppend...] 0.002 secs (0.001u,0.s)
+Chars 1278 - 1334 [#[local]~Opaque~U~W~add~bound~...] 0. secs (0.u,0.s)
+Chars 1335 - 1485 [Theorem~ind_object_list_append...] 0. secs (0.u,0.s)
+Chars 1486 - 1492 [Proof.] 0. secs (0.u,0.s)
+Chars 1494 - 1560 [intro~Run;~cbn[indObjectListAp...] 0.003 secs (0.003u,0.s)
+Chars 1562 - 1702 [destruct~(invoke~p~k~"fld_allo...] 0.002 secs (0.002u,0.s)
+Chars 1704 - 1824 [pose~proof~~(@invoke_locals~p~...] 0. secs (0.u,0.s)
+Chars 1826 - 1856 [cbn[setLocs~hd~tl~step]~in~Run.] 0. secs (0.u,0.s)
+Chars 1858 - 2007 [destruct~~(step~p~k~indObjectL...] 0.002 secs (0.002u,0.s)
+Chars 2009 - 2100 [destruct~(ind_object_flags~p~k...] 0.002 secs (0.002u,0.s)
+Chars 2102 - 2181 [normalize_constants~Run;~rewri...] 0. secs (0.u,0.s)
+Chars 2183 - 2435 [match~type~of~Run~with~|~conte...] 0. secs (0.u,0.s)
+Chars 2437 - 2683 [destruct~~(invoke~p~k~"ind_obj...] 0.003 secs (0.003u,0.s)
+Chars 2685 - 2780 [destruct~(U~(hd~(W~0)~values)~...] 0.001 secs (0.u,0.s)
+Chars 2782 - 2858 [apply~Z.leb_gt~in~Progress;~in...] 0. secs (0.u,0.s)
+Chars 2860 - 2955 [split;~~[~reflexivity~~|~unfol...] 0. secs (0.u,0.s)
+Chars 2957 - 3036 [split;~~[~exact~Allocate~~|~sp...] 0. secs (0.u,0.s)
+Chars 3037 - 3041 [Qed.] 0.007 secs (0.007u,0.s)
+Chars 3042 - 3281 [Theorem~ind_object_list_append...] 0. secs (0.u,0.s)
+Chars 3282 - 3288 [Proof.] 0. secs (0.u,0.s)
+Chars 3290 - 3371 [intros~~[allocatedValues~~~[al...] 0.001 secs (0.u,0.001s)
+Chars 3373 - 3444 [cbn[locals~setLoc~Nat.eqb];~re...] 0. secs (0.u,0.s)
+Chars 3445 - 3449 [Qed.] 0.002 secs (0.002u,0.s)
+Chars 3450 - 3490 [End~AguaLFrontInductiveObjectL...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 3491 - 3568 [Print~Assumptions~AguaLFrontIn...] 0.017 secs (0.015u,0.s)
+EXIT AguaLFrontInductiveObjectListAppend 0; seconds 0.29; peakKiB 181276; minAvailableKiB 6682916
+COMPILED AguaLFrontInductiveObjectListAppend SOURCE 607824f15bf99ea1af43d22a19c78aa18e9e9ae7bec80cfce6124bb83b8f8914 OBJECT 6d4f496c62d2e9ad1d14275dad0459fe6911736e58b504254a95761be2001af9
+CHECK AguaLFrontInductiveObjectListIteration
+Chars 157 - 209 [From~Stdlib~Require~Import~Lis...] 0.142 secs (0.109u,0.032s)
+Chars 210 - 340 [From~ConLeche~Require~Import~X...] 0.017 secs (0.012u,0.005s)
+Chars 341 - 463 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 464 - 483 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 484 - 509 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 510 - 556 [Module~AguaLFrontInductiveObje...] 0. secs (0.u,0.s)
+Chars 557 - 675 [Definition~IndObjectListKeep~s...] 0.001 secs (0.001u,0.s)
+Chars 676 - 909 [Definition~IndObjectListClosed...] 0.002 secs (0.002u,0.s)
+Chars 910 - 1170 [Definition~IndObjectListContin...] 0.001 secs (0.001u,0.s)
+Chars 1171 - 1212 [#[local]~Opaque~U~W~add~indObj...] 0. secs (0.u,0.s)
+Chars 1213 - 1437 [Theorem~ind_object_list_iterat...] 0. secs (0.u,0.s)
+Chars 1438 - 1444 [Proof.] 0. secs (0.u,0.s)
+Chars 1446 - 1520 [intro~Run;~cbn[indObjectListIt...] 0.003 secs (0.003u,0.s)
+Chars 1522 - 1606 [destruct~(U~(len8~(heap~s)~243...] 0.003 secs (0.003u,0.s)
+Chars 1608 - 1675 [apply~Z.leb_gt~in~End;~cbn[ste...] 0. secs (0.u,0.s)
+Chars 1677 - 1789 [destruct~(getZ~(bytes~(heap~s)...] 0.003 secs (0.003u,0.s)
+Chars 1791 - 1859 [cbn[step~evalE~evalC~evalCmp~s...] 0. secs (0.u,0.s)
+Chars 1861 - 1915 [destruct~(eqb~(W~(UB~b))~(W~93...] 0.001 secs (0.001u,0.s)
+Chars 1917 - 1918 [-] 0. secs (0.u,0.s)
+Chars 1919 - 2034 [cbn[step~evalE~evalArgs~evalBi...] 0.001 secs (0.001u,0.s)
+Chars 2038 - 2156 [left;~split;~~[~reflexivity~~|...] 0.001 secs (0.001u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLFrontInductiveObjectListIteration.v", line 31, characters 96-104:
+Error: The variable eqb_true was not found in the current environment.
+
+EXIT AguaLFrontInductiveObjectListIteration 1; seconds 0.26; peakKiB 174788; minAvailableKiB 6703780
+CHECK AguaLFrontInductiveObjectListIteration
+Chars 157 - 209 [From~Stdlib~Require~Import~Lis...] 0.116 secs (0.094u,0.021s)
+Chars 210 - 340 [From~ConLeche~Require~Import~X...] 0.016 secs (0.012u,0.004s)
+Chars 341 - 463 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 464 - 483 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 484 - 509 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 510 - 556 [Module~AguaLFrontInductiveObje...] 0. secs (0.u,0.s)
+Chars 557 - 675 [Definition~IndObjectListKeep~s...] 0. secs (0.u,0.s)
+Chars 676 - 909 [Definition~IndObjectListClosed...] 0.002 secs (0.002u,0.s)
+Chars 910 - 1170 [Definition~IndObjectListContin...] 0.001 secs (0.001u,0.s)
+Chars 1171 - 1212 [#[local]~Opaque~U~W~add~indObj...] 0. secs (0.u,0.s)
+Chars 1213 - 1437 [Theorem~ind_object_list_iterat...] 0. secs (0.u,0.s)
+Chars 1438 - 1444 [Proof.] 0. secs (0.u,0.s)
+Chars 1446 - 1520 [intro~Run;~cbn[indObjectListIt...] 0.003 secs (0.003u,0.s)
+Chars 1522 - 1606 [destruct~(U~(len8~(heap~s)~243...] 0.003 secs (0.002u,0.s)
+Chars 1608 - 1675 [apply~Z.leb_gt~in~End;~cbn[ste...] 0. secs (0.u,0.s)
+Chars 1677 - 1789 [destruct~(getZ~(bytes~(heap~s)...] 0.002 secs (0.002u,0.s)
+Chars 1791 - 1859 [cbn[step~evalE~evalC~evalCmp~s...] 0. secs (0.u,0.s)
+Chars 1861 - 1915 [destruct~(eqb~(W~(UB~b))~(W~93...] 0.001 secs (0.001u,0.s)
+Chars 1917 - 1918 [-] 0. secs (0.u,0.s)
+Chars 1919 - 2034 [cbn[step~evalE~evalArgs~evalBi...] 0.001 secs (0.001u,0.s)
+Chars 2038 - 2156 [left;~split;~~[~reflexivity~~|...] 0.001 secs (0.001u,0.s)
+Chars 2158 - 2159 [-] 0. secs (0.u,0.s)
+Chars 2160 - 2216 [destruct~(eqb~(W~(UB~b))~(W~12...] 0.001 secs (0.001u,0.s)
+Chars 2220 - 2221 [+] 0. secs (0.u,0.s)
+Chars 2222 - 2313 [destruct~~(ind_object_list_app...] 0.002 secs (0.002u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLFrontInductiveObjectListIteration.v", line 33, characters 74-77:
+Error:
+In environment
+p : program
+k : stmt -> state -> result (AguaL.signal * state)
+s : state
+signal : AguaL.signal
+final : state
+End : U (locals s 2) < U (len8 (heap s) 243)
+b : byte
+Byte : getZ (bytes (heap s) 243) (U (locals s 2)) = Some b
+Close : eqb (W (UB b)) (W 93) = false
+Run :
+  (if eqb (locals (setLoc s 5 (W (UB b))) 5) (W 123)
+   then step p k indObjectListAppend (setLoc s 5 (W (UB b)))
+   else
+    Ok
+      (Normal,
+       setLoc (setLoc s 5 (W (UB b))) 2
+         (evalBin BAdd (locals (setLoc s 5 (W (UB b))) 2) (W 1)))) =
+  Ok (signal, final)
+Object : eqb (W (UB b)) (W 123) = true
+The term "Run" has type
+ "(if eqb (locals (setLoc s 5 (W (UB b))) 5) (W 123)
+   then step p k indObjectListAppend (setLoc s 5 (W (UB b)))
+   else
+    Ok
+      (Normal,
+       setLoc (setLoc s 5 (W (UB b))) 2
+         (evalBin BAdd (locals (setLoc s 5 (W (UB b))) 2) (W 1)))) =
+  Ok (signal, final)"
+while it is expected to have type
+ "step p k indObjectListAppend (setLoc s 5 (W (UB b))) = Ok (signal, final)".
+
+EXIT AguaLFrontInductiveObjectListIteration 1; seconds 0.22; peakKiB 162352; minAvailableKiB 6717100
+CHECK AguaLFrontInductiveObjectListIteration
+Chars 157 - 209 [From~Stdlib~Require~Import~Lis...] 0.114 secs (0.094u,0.02s)
+Chars 210 - 340 [From~ConLeche~Require~Import~X...] 0.016 secs (0.015u,0.s)
+Chars 341 - 463 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 464 - 483 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 484 - 509 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 510 - 556 [Module~AguaLFrontInductiveObje...] 0. secs (0.u,0.s)
+Chars 557 - 675 [Definition~IndObjectListKeep~s...] 0. secs (0.u,0.s)
+Chars 676 - 909 [Definition~IndObjectListClosed...] 0.002 secs (0.002u,0.s)
+Chars 910 - 1170 [Definition~IndObjectListContin...] 0.001 secs (0.001u,0.s)
+Chars 1171 - 1212 [#[local]~Opaque~U~W~add~indObj...] 0. secs (0.u,0.s)
+Chars 1213 - 1437 [Theorem~ind_object_list_iterat...] 0. secs (0.u,0.s)
+Chars 1438 - 1444 [Proof.] 0. secs (0.u,0.s)
+Chars 1446 - 1520 [intro~Run;~cbn[indObjectListIt...] 0.003 secs (0.003u,0.s)
+Chars 1522 - 1606 [destruct~(U~(len8~(heap~s)~243...] 0.003 secs (0.003u,0.s)
+Chars 1608 - 1675 [apply~Z.leb_gt~in~End;~cbn[ste...] 0. secs (0.u,0.s)
+Chars 1677 - 1789 [destruct~(getZ~(bytes~(heap~s)...] 0.002 secs (0.002u,0.s)
+Chars 1791 - 1859 [cbn[step~evalE~evalC~evalCmp~s...] 0. secs (0.u,0.s)
+Chars 1861 - 1915 [destruct~(eqb~(W~(UB~b))~(W~93...] 0.001 secs (0.001u,0.s)
+Chars 1917 - 1918 [-] 0. secs (0.u,0.s)
+Chars 1919 - 2034 [cbn[step~evalE~evalArgs~evalBi...] 0.001 secs (0.001u,0.s)
+Chars 2038 - 2156 [left;~split;~~[~reflexivity~~|...] 0.001 secs (0.001u,0.s)
+Chars 2158 - 2159 [-] 0. secs (0.u,0.s)
+Chars 2160 - 2249 [cbn[locals~setLoc~Nat.eqb]~in~...] 0.001 secs (0.001u,0.s)
+Chars 2253 - 2254 [+] 0. secs (0.u,0.s)
+Chars 2255 - 2346 [destruct~~(ind_object_list_app...] 0. secs (0.u,0.s)
+Chars 2352 - 2451 [destruct~~(ind_object_list_app...] 0. secs (0.u,0.s)
+Chars 2457 - 2529 [right;~split;~~[~exact~Signal~...] 0. secs (0.u,0.s)
+Chars 2535 - 2618 [right;~exists~b;~split;~~[~exa...] 0. secs (0.u,0.s)
+Chars 2622 - 2623 [+] 0. secs (0.u,0.s)
+Chars 2624 - 2730 [cbn[step~evalE~evalBin~bind~lo...] 0. secs (0.u,0.s)
+Chars 2736 - 2825 [right;~split;~~[~reflexivity~~...] 0. secs (0.u,0.s)
+Chars 2826 - 2830 [Qed.] 0.005 secs (0.005u,0.s)
+Chars 2831 - 2874 [End~AguaLFrontInductiveObjectL...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 2875 - 2958 [Print~Assumptions~AguaLFrontIn...] 0.184 secs (0.175u,0.008s)
+EXIT AguaLFrontInductiveObjectListIteration 0; seconds 0.45; peakKiB 197136; minAvailableKiB 6600984
+COMPILED AguaLFrontInductiveObjectListIteration SOURCE b60a92360d37ceaeecb598ff638e90aaced1a3fde0d85abbf6c320912fc6b179 OBJECT db9c6d9cd2830a90be0e83b6966611abc781cde51afb1dbae71f3fb0c0f6d240
+CHECK AguaLFrontInductiveObjectListIteration
+Chars 157 - 209 [From~Stdlib~Require~Import~Lis...] 0.114 secs (0.097u,0.016s)
+Chars 210 - 340 [From~ConLeche~Require~Import~X...] 0.015 secs (0.01u,0.004s)
+Chars 341 - 463 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 464 - 483 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 484 - 509 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 510 - 556 [Module~AguaLFrontInductiveObje...] 0. secs (0.u,0.s)
+Chars 557 - 675 [Definition~IndObjectListKeep~s...] 0. secs (0.u,0.s)
+Chars 676 - 909 [Definition~IndObjectListClosed...] 0.002 secs (0.002u,0.s)
+Chars 910 - 1123 [Definition~IndObjectListSkippe...] 0.001 secs (0.001u,0.s)
+Chars 1124 - 1293 [Definition~IndObjectListAdded~...] 0.001 secs (0.001u,0.s)
+Chars 1294 - 1440 [Definition~IndObjectListContin...] 0. secs (0.u,0.s)
+Chars 1441 - 1482 [#[local]~Opaque~U~W~add~indObj...] 0. secs (0.u,0.s)
+Chars 1483 - 1707 [Theorem~ind_object_list_iterat...] 0. secs (0.u,0.s)
+Chars 1708 - 1714 [Proof.] 0. secs (0.u,0.s)
+Chars 1716 - 1790 [intro~Run;~cbn[indObjectListIt...] 0.003 secs (0.003u,0.s)
+Chars 1792 - 1876 [destruct~(U~(len8~(heap~s)~243...] 0.003 secs (0.003u,0.s)
+Chars 1878 - 1945 [apply~Z.leb_gt~in~End;~cbn[ste...] 0. secs (0.u,0.s)
+Chars 1947 - 2059 [destruct~(getZ~(bytes~(heap~s)...] 0.002 secs (0.002u,0.s)
+Chars 2061 - 2129 [cbn[step~evalE~evalC~evalCmp~s...] 0. secs (0.u,0.s)
+Chars 2131 - 2185 [destruct~(eqb~(W~(UB~b))~(W~93...] 0.001 secs (0.001u,0.s)
+Chars 2187 - 2188 [-] 0. secs (0.u,0.s)
+Chars 2189 - 2304 [cbn[step~evalE~evalArgs~evalBi...] 0.001 secs (0.001u,0.s)
+Chars 2308 - 2426 [left;~split;~~[~reflexivity~~|...] 0.001 secs (0.001u,0.s)
+Chars 2428 - 2429 [-] 0. secs (0.u,0.s)
+Chars 2430 - 2519 [cbn[locals~setLoc~Nat.eqb]~in~...] 0.001 secs (0.001u,0.s)
+Chars 2523 - 2524 [+] 0. secs (0.u,0.s)
+Chars 2525 - 2616 [destruct~~(ind_object_list_app...] 0. secs (0.u,0.s)
+Chars 2622 - 2721 [destruct~~(ind_object_list_app...] 0. secs (0.u,0.s)
+Chars 2727 - 2799 [right;~split;~~[~exact~Signal~...] 0. secs (0.u,0.s)
+Chars 2805 - 2906 [split;~~[~exact~End~~|~right;~...] 0.001 secs (0.001u,0.s)
+Chars 2910 - 2911 [+] 0. secs (0.u,0.s)
+Chars 2912 - 3018 [cbn[step~evalE~evalBin~bind~lo...] 0. secs (0.u,0.s)
+Chars 3024 - 3115 [right;~split;~~[~reflexivity~~...] 0.001 secs (0.001u,0.s)
+Chars 3121 - 3238 [split;~~[~exact~Byte~~|~split;...] 0. secs (0.u,0.s)
+Chars 3239 - 3243 [Qed.] 0.006 secs (0.006u,0.s)
+Chars 3244 - 3287 [End~AguaLFrontInductiveObjectL...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 3288 - 3371 [Print~Assumptions~AguaLFrontIn...] 0.179 secs (0.172u,0.006s)
+EXIT AguaLFrontInductiveObjectListIteration 0; seconds 0.44; peakKiB 202060; minAvailableKiB 6619816
+COMPILED AguaLFrontInductiveObjectListIteration SOURCE 998274388526f671291c5e6a98b1000c7cb8f360a7e38112ecf01d7d6d795170 OBJECT 3d90ecfc05ca1efbc18f51ab4fefa1ab3b9553014bb1f94fbd51a3c42ddead50
+CHECK AguaLFrontInductiveObjectListTrace
+Chars 150 - 202 [From~Stdlib~Require~Import~Lis...] 0.129 secs (0.102u,0.027s)
+Chars 203 - 357 [From~ConLeche~Require~Import~X...] 0.017 secs (0.009u,0.007s)
+Chars 358 - 504 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 505 - 524 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 525 - 550 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 551 - 593 [Module~AguaLFrontInductiveObje...] 0. secs (0.u,0.s)
+Chars 594 - 1213 [Inductive~IndObjectListTrace~(...] 0.077 secs (0.075u,0.s)
+Chars 1214 - 1370 [Fixpoint~indObjectCountAfter~(...] 0. secs (0.u,0.s)
+Chars 1371 - 1415 [#[local]~Opaque~U~W~add~indObj...] 0. secs (0.u,0.s)
+Chars 1416 - 1575 [Theorem~ind_object_list_trace~...] 0.001 secs (0.u,0.s)
+Chars 1576 - 1582 [Proof.] 0. secs (0.u,0.s)
+Chars 1584 - 1676 [revert~s~signal~final;~inducti...] 0.001 secs (0.001u,0.s)
+Chars 1678 - 1791 [cbn[exec~indObjectListLoop~ste...] 0.002 secs (0.002u,0.s)
+Chars 1793 - 1912 [destruct~(step~p~(exec~p~fuel)...] 0.001 secs (0.001u,0.s)
+Chars 1914 - 2027 [destruct~(ind_object_list_iter...] 0. secs (0.u,0.s)
+Chars 2029 - 2030 [-] 0. secs (0.u,0.s)
+Chars 2031 - 2137 [pose~proof~Closed~as~[Returned...] 0.002 secs (0.002u,0.s)
+Chars 2141 - 2186 [exists~O;~apply~ObjectTraceClo...] 0. secs (0.u,0.s)
+Chars 2188 - 2189 [-] 0. secs (0.u,0.s)
+Chars 2190 - 2282 [subst~r;~cbn[bind]~in~Run;~~ch...] 0. secs (0.u,0.s)
+Chars 2286 - 2374 [destruct~(IH~middle~signal~fin...] 0.001 secs (0.001u,0.s)
+Chars 2378 - 2379 [+] 0. secs (0.u,0.s)
+Chars 2380 - 2454 [exists~count;~eapply~ObjectTra...] 0. secs (0.u,0.s)
+Chars 2458 - 2459 [+] 0. secs (0.u,0.s)
+Chars 2460 - 2547 [exists~(Datatypes.S~count);~ea...] 0. secs (0.u,0.s)
+Chars 2548 - 2552 [Qed.] 0.006 secs (0.006u,0.s)
+Chars 2553 - 2761 [Theorem~ind_object_trace_retur...] 0.001 secs (0.001u,0.s)
+Chars 2762 - 2768 [Proof.] 0. secs (0.u,0.s)
+Chars 2770 - 2927 [intro~Trace;~~induction~Trace~...] 0.001 secs (0.001u,0.s)
+Chars 2929 - 2930 [-] 0. secs (0.u,0.s)
+Chars 2931 - 3039 [destruct~Closed~as~[Returned~_...] 0.001 secs (0.001u,0.s)
+Chars 3041 - 3042 [-] 0. secs (0.u,0.s)
+Chars 3043 - 3123 [destruct~IH~as~[total~[ending~...] 0. secs (0.u,0.s)
+Chars 3127 - 3204 [destruct~Skipped~~as~[b~[Byte~...] 0.001 secs (0.001u,0.s)
+Chars 3208 - 3298 [rewrite~Base~in~Returned;~rewr...] 0.001 secs (0.001u,0.s)
+Chars 3300 - 3301 [-] 0. secs (0.u,0.s)
+Chars 3302 - 3382 [destruct~IH~as~[total~[ending~...] 0. secs (0.u,0.s)
+Chars 3386 - 3428 [destruct~Added~as~[b~[Byte~[Ob...] 0.001 secs (0.001u,0.s)
+Chars 3432 - 3590 [destruct~~(ind_object_list_app...] 0.001 secs (0.001u,0.s)
+Chars 3594 - 3702 [rewrite~Base~in~Returned;~rewr...] 0.003 secs (0.003u,0.s)
+Chars 3703 - 3707 [Qed.] 0.013 secs (0.013u,0.s)
+Chars 3708 - 3747 [End~AguaLFrontInductiveObjectL...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 3748 - 3823 [Print~Assumptions~AguaLFrontIn...] 0.183 secs (0.181u,0.001s)
+Closed under the global context
+Chars 3824 - 3901 [Print~Assumptions~AguaLFrontIn...] 0.003 secs (0.003u,0.s)
+EXIT AguaLFrontInductiveObjectListTrace 0; seconds 0.54; peakKiB 204584; minAvailableKiB 6499888
+COMPILED AguaLFrontInductiveObjectListTrace SOURCE 4c401c42e4e848c4fac0d495a95921af666b3f612da3222e321bc3a6d9636997 OBJECT 3a7544e5c17972f90bc21f7d7a59f7ef53903c1ac574d74b7bcca70897d85152
+CHECK AguaLFrontInductiveObjectListEntry
+Chars 150 - 217 [From~Stdlib~Require~Import~Lis...] 0.126 secs (0.102u,0.024s)
+Chars 218 - 358 [From~ConLeche~Require~Import~X...] 0.017 secs (0.015u,0.002s)
+Chars 359 - 491 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 492 - 516 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 517 - 536 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 537 - 562 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 563 - 605 [Module~AguaLFrontInductiveObje...] 0. secs (0.u,0.s)
+Chars 606 - 645 [#[local]~Opaque~U~W~add~indObj...] 0. secs (0.u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLFrontInductiveObjectListEntry.v", line 15, characters 106-107:
+Error: Syntax error: '.' expected after [gallina] (in [vernac_aux]).
+
+EXIT AguaLFrontInductiveObjectListEntry 1; seconds 0.21; peakKiB 158044; minAvailableKiB 6430640
+CHECK AguaLFrontInductiveObjectListEntry
+Chars 150 - 217 [From~Stdlib~Require~Import~Lis...] 0.13 secs (0.111u,0.019s)
+Chars 218 - 358 [From~ConLeche~Require~Import~X...] 0.016 secs (0.015u,0.s)
+Chars 359 - 491 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 492 - 516 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 517 - 536 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 537 - 562 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 563 - 605 [Module~AguaLFrontInductiveObje...] 0. secs (0.u,0.s)
+Chars 606 - 645 [#[local]~Opaque~U~W~add~indObj...] 0. secs (0.u,0.s)
+Chars 646 - 1332 [Theorem~ind_object_list_body~p...] 0.003 secs (0.003u,0.s)
+Chars 1333 - 1339 [Proof.] 0. secs (0.u,0.s)
+Chars 1341 - 1410 [intro~Run;~cbn[indObjectListBo...] 0.004 secs (0.004u,0.s)
+Chars 1412 - 1496 [destruct~(U~(len8~(heap~s)~243...] 0.008 secs (0.008u,0.s)
+Chars 1498 - 1538 [apply~Z.leb_gt~in~End;~unfold~...] 0. secs (0.u,0.s)
+Chars 1540 - 1652 [destruct~(getZ~(bytes~(heap~s)...] 0.006 secs (0.006u,0.s)
+Chars 1654 - 1728 [destruct~(eqb~(W~(UB~b))~(W~91...] 0.004 secs (0.004u,0.s)
+Chars 1730 - 1766 [cbn[step~evalE~evalArgs~bind]~...] 0. secs (0.u,0.s)
+Chars 1768 - 1893 [destruct~(invoke~p~(exec~p~fue...] 0.005 secs (0.005u,0.s)
+Chars 1895 - 1996 [pose~proof~~(@invoke_locals~p~...] 0. secs (0.u,0.s)
+Chars 1998 - 2097 [cbn[setLocs~hd~tl~step~evalE~e...] 0. secs (0.u,0.s)
+Chars 2099 - 2277 [destruct~~(invoke~p~(exec~p~fu...] 0.004 secs (0.004u,0.s)
+Chars 2279 - 2438 [pose~proof~~(@invoke_locals~p~...] 0. secs (0.u,0.s)
+Chars 2440 - 2520 [cbn[setLocs~hd~tl~step~evalE~e...] 0. secs (0.u,0.s)
+Chars 2522 - 2613 [rewrite~AllocatedLocals~in~Run...] 0. secs (0.u,0.s)
+Chars 2615 - 2706 [set~~(ready~:=~~~setLoc~(setLo...] 0.001 secs (0.001u,0.s)
+Chars 2708 - 2821 [destruct~(step~p~(exec~p~fuel)...] 0.003 secs (0.003u,0.s)
+Chars 2823 - 2899 [change~(exec~p~(Datatypes.S~fu...] 0. secs (0.u,0.s)
+Chars 2901 - 2987 [destruct~(ind_object_list_trac...] 0.001 secs (0.001u,0.s)
+Chars 2989 - 3085 [destruct~(ind_object_trace_ret...] 0.002 secs (0.002u,0.s)
+Chars 3087 - 3236 [cbn[ready~locals~setLoc~Nat.eq...] 0. secs (0.u,0.s)
+Chars 3238 - 3311 [subst~r;~cbn[bind]~in~Run;~inj...] 0.005 secs (0.005u,0.s)
+Chars 3313 - 3403 [split;~~[~exact~End~~|~exists~...] 0.003 secs (0.003u,0.s)
+Chars 3405 - 3501 [split;~~[~exact~Byte~~|~split;...] 0.01 secs (0.01u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLFrontInductiveObjectListEntry.v", line 47, characters 14-18:
+Error:
+In environment
+p : program
+fuel : nat
+s : state
+End : U (locals s 0) < U (len8 (heap s) 243)
+b : byte
+Byte : getZ (bytes (heap s) 243) (U (locals s 0)) = Some b
+Open : eqb (W (UB b)) (W 91) = true
+sizeValues : list word
+sized : state
+Size :
+  invoke p (exec p fuel) "ind_size" [locals s 1] s = Ok (sizeValues, sized)
+allocationValues : list word
+allocated : state
+Allocate :
+  invoke p (exec p fuel) "fld_alloc" [locals s 1; W 0]
+    (setLoc sized 8 (hd (W 0) sizeValues)) =
+  Ok (allocationValues, allocated)
+ready :=
+  setLoc (setLoc allocated 3 (hd (W 0) allocationValues)) 2
+    (add (locals s 0) (W 1))
+  : state
+middle : state
+total, ending : word
+Loop :
+  exec p (Datatypes.S fuel) indObjectListLoop ready =
+  Ok (Returned [hd (W 0) allocationValues; total; ending], middle)
+SizedLocals : locals sized = locals s
+AllocatedLocals :
+  locals allocated = locals (setLoc sized 8 (hd (W 0) sizeValues))
+count : nat
+Trace :
+  IndObjectListTrace p ready count
+    (Returned [hd (W 0) allocationValues; total; ending]) middle
+Count : total = indObjectCountAfter count (locals s 4)
+The term "Byte" has type
+ "getZ (bytes (heap s) 243) (U (locals s 0)) = Some b"
+while it is expected to have type "Some b = Some b".
+
+EXIT AguaLFrontInductiveObjectListEntry 1; seconds 0.32; peakKiB 181284; minAvailableKiB 6522744
+CHECK AguaLFrontInductiveObjectListEntry
+Chars 150 - 217 [From~Stdlib~Require~Import~Lis...] 0.129 secs (0.099u,0.03s)
+Chars 218 - 358 [From~ConLeche~Require~Import~X...] 0.017 secs (0.015u,0.002s)
+Chars 359 - 491 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 492 - 516 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 517 - 536 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 537 - 562 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 563 - 605 [Module~AguaLFrontInductiveObje...] 0. secs (0.u,0.s)
+Chars 606 - 645 [#[local]~Opaque~U~W~add~indObj...] 0. secs (0.u,0.s)
+Chars 646 - 1332 [Theorem~ind_object_list_body~p...] 0.004 secs (0.003u,0.s)
+Chars 1333 - 1339 [Proof.] 0. secs (0.u,0.s)
+Chars 1341 - 1410 [intro~Run;~cbn[indObjectListBo...] 0.004 secs (0.004u,0.s)
+Chars 1412 - 1496 [destruct~(U~(len8~(heap~s)~243...] 0.009 secs (0.007u,0.s)
+Chars 1498 - 1538 [apply~Z.leb_gt~in~End;~unfold~...] 0. secs (0.u,0.s)
+Chars 1540 - 1652 [destruct~(getZ~(bytes~(heap~s)...] 0.006 secs (0.006u,0.s)
+Chars 1654 - 1728 [destruct~(eqb~(W~(UB~b))~(W~91...] 0.004 secs (0.004u,0.s)
+Chars 1730 - 1766 [cbn[step~evalE~evalArgs~bind]~...] 0. secs (0.u,0.s)
+Chars 1768 - 1893 [destruct~(invoke~p~(exec~p~fue...] 0.005 secs (0.005u,0.s)
+Chars 1895 - 1996 [pose~proof~~(@invoke_locals~p~...] 0. secs (0.u,0.s)
+Chars 1998 - 2097 [cbn[setLocs~hd~tl~step~evalE~e...] 0. secs (0.u,0.s)
+Chars 2099 - 2277 [destruct~~(invoke~p~(exec~p~fu...] 0.004 secs (0.004u,0.s)
+Chars 2279 - 2438 [pose~proof~~(@invoke_locals~p~...] 0. secs (0.u,0.s)
+Chars 2440 - 2520 [cbn[setLocs~hd~tl~step~evalE~e...] 0. secs (0.u,0.s)
+Chars 2522 - 2613 [rewrite~AllocatedLocals~in~Run...] 0. secs (0.u,0.s)
+Chars 2615 - 2706 [set~~(ready~:=~~~setLoc~(setLo...] 0.001 secs (0.001u,0.s)
+Chars 2708 - 2821 [destruct~(step~p~(exec~p~fuel)...] 0.003 secs (0.003u,0.s)
+Chars 2823 - 2899 [change~(exec~p~(Datatypes.S~fu...] 0. secs (0.u,0.s)
+Chars 2901 - 2987 [destruct~(ind_object_list_trac...] 0.001 secs (0.001u,0.s)
+Chars 2989 - 3085 [destruct~(ind_object_trace_ret...] 0.002 secs (0.002u,0.s)
+Chars 3087 - 3236 [cbn[ready~locals~setLoc~Nat.eq...] 0. secs (0.u,0.s)
+Chars 3238 - 3311 [subst~r;~cbn[bind]~in~Run;~inj...] 0.005 secs (0.005u,0.s)
+Chars 3313 - 3403 [split;~~[~exact~End~~|~exists~...] 0.003 secs (0.003u,0.s)
+Chars 3405 - 3503 [split;~~[~reflexivity~~|~split...] 0.003 secs (0.003u,0.s)
+Chars 3505 - 3557 [split;~[~exact~Trace~|~split;~...] 0. secs (0.u,0.s)
+Chars 3558 - 3562 [Qed.] 0.042 secs (0.042u,0.s)
+Chars 3563 - 3865 [Theorem~ind_object_list_result...] 0.003 secs (0.003u,0.s)
+Chars 3866 - 3872 [Proof.] 0. secs (0.u,0.s)
+Chars 3874 - 3957 [intros~Code~Run;~apply~invoke_...] 0. secs (0.u,0.s)
+Chars 3959 - 4041 [destruct~Run~as~[signal~[last~...] 0.001 secs (0.001u,0.s)
+Chars 4043 - 4150 [change~~~(step~p~(exec~p~fuel)...] 0. secs (0.u,0.s)
+Chars 4152 - 4380 [destruct~~(ind_object_list_bod...] 0.009 secs (0.009u,0.s)
+Chars 4382 - 4497 [subst~signal~final;~cbn[retVal...] 0.001 secs (0.001u,0.s)
+Chars 4499 - 4534 [split;~[~exact~Returned~|~exac...] 0. secs (0.u,0.s)
+Chars 4535 - 4539 [Qed.] 0.014 secs (0.014u,0.s)
+Chars 4540 - 4579 [End~AguaLFrontInductiveObjectL...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 4580 - 4654 [Print~Assumptions~AguaLFrontIn...] 0.213 secs (0.203u,0.004s)
+Closed under the global context
+Chars 4655 - 4731 [Print~Assumptions~AguaLFrontIn...] 0.174 secs (0.163u,0.004s)
+EXIT AguaLFrontInductiveObjectListEntry 0; seconds 0.79; peakKiB 214484; minAvailableKiB 6478064
+COMPILED AguaLFrontInductiveObjectListEntry SOURCE 880c8276a05b236289ec9577a6aaf833e8deedacbcd4e277ddc86149533b3d39 OBJECT cf6171a8e59ffdc739f7d82dd5047624b240997ade7ebb5e69389dc1c9252275
+CHECK AguaLFrontInductiveObjectListTrace
+Chars 150 - 202 [From~Stdlib~Require~Import~Lis...] 0.131 secs (0.115u,0.016s)
+Chars 203 - 357 [From~ConLeche~Require~Import~X...] 0.018 secs (0.014u,0.004s)
+Chars 358 - 504 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 505 - 524 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 525 - 550 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 551 - 593 [Module~AguaLFrontInductiveObje...] 0. secs (0.u,0.s)
+Chars 594 - 1281 [Inductive~IndObjectListTrace~(...] 0.095 secs (0.091u,0.003s)
+Chars 1282 - 1438 [Fixpoint~indObjectCountAfter~(...] 0. secs (0.u,0.s)
+Chars 1439 - 1483 [#[local]~Opaque~U~W~add~indObj...] 0. secs (0.u,0.s)
+Chars 1484 - 1643 [Theorem~ind_object_list_trace~...] 0.001 secs (0.001u,0.s)
+Chars 1644 - 1650 [Proof.] 0. secs (0.u,0.s)
+Chars 1652 - 1744 [revert~s~signal~final;~inducti...] 0.002 secs (0.002u,0.s)
+Chars 1746 - 1859 [cbn[exec~indObjectListLoop~ste...] 0.001 secs (0.001u,0.s)
+Chars 1861 - 1980 [destruct~(step~p~(exec~p~fuel)...] 0.001 secs (0.001u,0.s)
+Chars 1982 - 2095 [destruct~(ind_object_list_iter...] 0. secs (0.u,0.s)
+Chars 2097 - 2098 [-] 0. secs (0.u,0.s)
+Chars 2099 - 2205 [pose~proof~Closed~as~[Returned...] 0.002 secs (0.002u,0.s)
+Chars 2209 - 2254 [exists~O;~apply~ObjectTraceClo...] 0. secs (0.u,0.s)
+Chars 2256 - 2257 [-] 0. secs (0.u,0.s)
+Chars 2258 - 2350 [subst~r;~cbn[bind]~in~Run;~~ch...] 0. secs (0.u,0.s)
+Chars 2354 - 2442 [destruct~(IH~middle~signal~fin...] 0.001 secs (0.001u,0.s)
+Chars 2446 - 2447 [+] 0. secs (0.u,0.s)
+Chars 2448 - 2534 [exists~count;~eapply~ObjectTra...] 0. secs (0.u,0.s)
+Chars 2538 - 2539 [+] 0. secs (0.u,0.s)
+Chars 2540 - 2639 [exists~(Datatypes.S~count);~ea...] 0. secs (0.u,0.s)
+Chars 2640 - 2644 [Qed.] 0.007 secs (0.007u,0.s)
+Chars 2645 - 2853 [Theorem~ind_object_trace_retur...] 0.001 secs (0.001u,0.s)
+Chars 2854 - 2860 [Proof.] 0. secs (0.u,0.s)
+Chars 2862 - 3031 [intro~Trace;~~induction~Trace~...] 0.001 secs (0.u,0.s)
+Chars 3033 - 3034 [-] 0. secs (0.u,0.s)
+Chars 3035 - 3143 [destruct~Closed~as~[Returned~_...] 0.001 secs (0.001u,0.s)
+Chars 3145 - 3146 [-] 0. secs (0.u,0.s)
+Chars 3147 - 3227 [destruct~IH~as~[total~[ending~...] 0.001 secs (0.001u,0.s)
+Chars 3231 - 3308 [destruct~Skipped~~as~[b~[Byte~...] 0.001 secs (0.001u,0.s)
+Chars 3312 - 3402 [rewrite~Base~in~Returned;~rewr...] 0. secs (0.u,0.s)
+Chars 3404 - 3405 [-] 0. secs (0.u,0.s)
+Chars 3406 - 3486 [destruct~IH~as~[total~[ending~...] 0. secs (0.u,0.s)
+Chars 3490 - 3532 [destruct~Added~as~[b~[Byte~[Ob...] 0. secs (0.u,0.s)
+Chars 3536 - 3694 [destruct~~(ind_object_list_app...] 0. secs (0.u,0.s)
+Chars 3698 - 3806 [rewrite~Base~in~Returned;~rewr...] 0.001 secs (0.001u,0.s)
+Chars 3807 - 3811 [Qed.] 0.007 secs (0.007u,0.s)
+Chars 3812 - 3851 [End~AguaLFrontInductiveObjectL...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 3852 - 3927 [Print~Assumptions~AguaLFrontIn...] 0.196 secs (0.193u,0.002s)
+Closed under the global context
+Chars 3928 - 4005 [Print~Assumptions~AguaLFrontIn...] 0.004 secs (0.004u,0.s)
+EXIT AguaLFrontInductiveObjectListTrace 0; seconds 0.59; peakKiB 204400; minAvailableKiB 6539124
+COMPILED AguaLFrontInductiveObjectListTrace SOURCE 6ebf3befaaeda777ef59cb9cb1b61278d0e1df79efa2fad6ed85e5e8d1f91183 OBJECT a6e699b48b7e6082597332a58b611aa3c35c299a58c0607def5d6453c4f2b312
+CHECK AguaLFrontInductiveObjectListEntry
+Chars 150 - 217 [From~Stdlib~Require~Import~Lis...] 0.133 secs (0.102u,0.03s)
+Chars 218 - 358 [From~ConLeche~Require~Import~X...] 0.016 secs (0.012u,0.003s)
+Chars 359 - 491 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 492 - 516 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 517 - 536 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 537 - 562 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 563 - 605 [Module~AguaLFrontInductiveObje...] 0. secs (0.u,0.s)
+Chars 606 - 645 [#[local]~Opaque~U~W~add~indObj...] 0. secs (0.u,0.s)
+Chars 646 - 1332 [Theorem~ind_object_list_body~p...] 0.003 secs (0.003u,0.s)
+Chars 1333 - 1339 [Proof.] 0. secs (0.u,0.s)
+Chars 1341 - 1410 [intro~Run;~cbn[indObjectListBo...] 0.004 secs (0.004u,0.s)
+Chars 1412 - 1496 [destruct~(U~(len8~(heap~s)~243...] 0.008 secs (0.008u,0.s)
+Chars 1498 - 1538 [apply~Z.leb_gt~in~End;~unfold~...] 0. secs (0.u,0.s)
+Chars 1540 - 1652 [destruct~(getZ~(bytes~(heap~s)...] 0.006 secs (0.005u,0.s)
+Chars 1654 - 1728 [destruct~(eqb~(W~(UB~b))~(W~91...] 0.004 secs (0.004u,0.s)
+Chars 1730 - 1766 [cbn[step~evalE~evalArgs~bind]~...] 0. secs (0.u,0.s)
+Chars 1768 - 1893 [destruct~(invoke~p~(exec~p~fue...] 0.005 secs (0.005u,0.s)
+Chars 1895 - 1996 [pose~proof~~(@invoke_locals~p~...] 0. secs (0.u,0.s)
+Chars 1998 - 2097 [cbn[setLocs~hd~tl~step~evalE~e...] 0. secs (0.u,0.s)
+Chars 2099 - 2277 [destruct~~(invoke~p~(exec~p~fu...] 0.004 secs (0.004u,0.s)
+Chars 2279 - 2438 [pose~proof~~(@invoke_locals~p~...] 0. secs (0.u,0.s)
+Chars 2440 - 2520 [cbn[setLocs~hd~tl~step~evalE~e...] 0. secs (0.u,0.s)
+Chars 2522 - 2613 [rewrite~AllocatedLocals~in~Run...] 0. secs (0.u,0.s)
+Chars 2615 - 2706 [set~~(ready~:=~~~setLoc~(setLo...] 0.001 secs (0.001u,0.s)
+Chars 2708 - 2821 [destruct~(step~p~(exec~p~fuel)...] 0.003 secs (0.003u,0.s)
+Chars 2823 - 2899 [change~(exec~p~(Datatypes.S~fu...] 0. secs (0.u,0.s)
+Chars 2901 - 2987 [destruct~(ind_object_list_trac...] 0.001 secs (0.001u,0.s)
+Chars 2989 - 3085 [destruct~(ind_object_trace_ret...] 0.002 secs (0.002u,0.s)
+Chars 3087 - 3236 [cbn[ready~locals~setLoc~Nat.eq...] 0. secs (0.u,0.s)
+Chars 3238 - 3311 [subst~r;~cbn[bind]~in~Run;~inj...] 0.005 secs (0.005u,0.s)
+Chars 3313 - 3403 [split;~~[~exact~End~~|~exists~...] 0.003 secs (0.003u,0.s)
+Chars 3405 - 3503 [split;~~[~reflexivity~~|~split...] 0.002 secs (0.002u,0.s)
+Chars 3505 - 3557 [split;~[~exact~Trace~|~split;~...] 0. secs (0.u,0.s)
+Chars 3558 - 3562 [Qed.] 0.039 secs (0.037u,0.001s)
+Chars 3563 - 3865 [Theorem~ind_object_list_result...] 0.003 secs (0.003u,0.s)
+Chars 3866 - 3872 [Proof.] 0. secs (0.u,0.s)
+Chars 3874 - 3957 [intros~Code~Run;~apply~invoke_...] 0. secs (0.u,0.s)
+Chars 3959 - 4041 [destruct~Run~as~[signal~[last~...] 0.001 secs (0.u,0.s)
+Chars 4043 - 4150 [change~~~(step~p~(exec~p~fuel)...] 0. secs (0.u,0.s)
+Chars 4152 - 4380 [destruct~~(ind_object_list_bod...] 0.008 secs (0.008u,0.s)
+Chars 4382 - 4497 [subst~signal~final;~cbn[retVal...] 0.001 secs (0.001u,0.s)
+Chars 4499 - 4534 [split;~[~exact~Returned~|~exac...] 0. secs (0.u,0.s)
+Chars 4535 - 4539 [Qed.] 0.013 secs (0.013u,0.s)
+Chars 4540 - 4579 [End~AguaLFrontInductiveObjectL...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 4580 - 4654 [Print~Assumptions~AguaLFrontIn...] 0.203 secs (0.199u,0.003s)
+Closed under the global context
+Chars 4655 - 4731 [Print~Assumptions~AguaLFrontIn...] 0.156 secs (0.155u,0.s)
+EXIT AguaLFrontInductiveObjectListEntry 0; seconds 0.72; peakKiB 214072; minAvailableKiB 6519488
+COMPILED AguaLFrontInductiveObjectListEntry SOURCE 880c8276a05b236289ec9577a6aaf833e8deedacbcd4e277ddc86149533b3d39 OBJECT b6292fe639960ff15b14d1a2beab6a8ea1ac44f4d57a88ceca038dd08adb4e6b
+CHECK AguaLFrontInductiveObjectListCount
+Chars 150 - 216 [From~Stdlib~Require~Import~Lis...] 0.124 secs (0.108u,0.015s)
+Chars 217 - 372 [From~ConLeche~Require~Import~X...] 0.017 secs (0.013u,0.003s)
+Chars 373 - 520 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 521 - 540 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 541 - 566 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 567 - 609 [Module~AguaLFrontInductiveObje...] 0. secs (0.u,0.s)
+Chars 610 - 631 [#[local]~Opaque~U~W~add.] 0. secs (0.u,0.s)
+Chars 632 - 778 [Theorem~ind_object_trace_count...] 0. secs (0.u,0.s)
+Chars 779 - 785 [Proof.] 0. secs (0.u,0.s)
+Chars 787 - 956 [intro~Trace;~~induction~Trace~...] 0.001 secs (0.001u,0.s)
+Chars 958 - 959 [-] 0. secs (0.u,0.s)
+Chars 960 - 1013 [pose~proof~(U_range~(locals~s~...] 0.001 secs (0.001u,0.s)
+Chars 1015 - 1016 [-] 0. secs (0.u,0.s)
+Chars 1017 - 1089 [destruct~Skipped~as~[b~[Byte~[...] 0. secs (0.u,0.s)
+Chars 1093 - 1154 [rewrite~Cursor,~add_unsigned~i...] 0. secs (0.u,0.s)
+Chars 1158 - 1254 [pose~proof~(U_range~(locals~s~...] 0. secs (0.u,0.s)
+Chars 1258 - 1295 [rewrite~Z.mod_small~in~IH~by~l...] 0.006 secs (0.003u,0.001s)
+Chars 1297 - 1298 [-] 0. secs (0.u,0.s)
+Chars 1299 - 1341 [destruct~Added~as~[b~[Byte~[Ob...] 0. secs (0.u,0.s)
+Chars 1345 - 1499 [destruct~~(ind_object_list_app...] 0. secs (0.u,0.s)
+Chars 1503 - 1530 [rewrite~Nat2Z.inj_succ;~lia.] 0. secs (0.u,0.s)
+Chars 1531 - 1535 [Qed.] 0.005 secs (0.004u,0.s)
+Chars 1536 - 1662 [Theorem~ind_object_count_after...] 0. secs (0.u,0.s)
+Chars 1663 - 1669 [Proof.] 0. secs (0.u,0.s)
+Chars 1671 - 1755 [revert~initial;~induction~coun...] 0. secs (0.u,0.s)
+Chars 1757 - 1758 [-] 0. secs (0.u,0.s)
+Chars 1759 - 1817 [rewrite~Z.add_0_r,~Z.mod_small...] 0. secs (0.u,0.s)
+Chars 1819 - 1820 [-] 0. secs (0.u,0.s)
+Chars 1821 - 1908 [rewrite~IH,~add_unsigned;~chan...] 0. secs (0.u,0.s)
+Chars 1912 - 1947 [rewrite~Nat2Z.inj_succ;~f_equa...] 0. secs (0.u,0.s)
+Chars 1948 - 1952 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1953 - 2193 [Theorem~ind_object_trace_count...] 0. secs (0.u,0.s)
+Chars 2194 - 2200 [Proof.] 0. secs (0.u,0.s)
+Chars 2202 - 2318 [intros~Trace~Zero;~~destruct~(...] 0. secs (0.u,0.s)
+Chars 2320 - 2400 [pose~proof~(ind_object_trace_c...] 0. secs (0.u,0.s)
+Chars 2402 - 2490 [pose~proof~(U_range~(locals~s~...] 0. secs (0.u,0.s)
+Chars 2492 - 2555 [exists~count,ending;~split;~[~...] 0. secs (0.u,0.s)
+Chars 2557 - 2654 [rewrite~Count,~Zero,~ind_objec...] 0.001 secs (0.001u,0.s)
+Chars 2655 - 2659 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 2660 - 2699 [End~AguaLFrontInductiveObjectL...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 2700 - 2778 [Print~Assumptions~AguaLFrontIn...] 0.225 secs (0.213u,0.009s)
+EXIT AguaLFrontInductiveObjectListCount 0; seconds 0.47; peakKiB 202292; minAvailableKiB 6537704
+COMPILED AguaLFrontInductiveObjectListCount SOURCE 7c9a74c004250991056c7ad35d247d48f95c6490620ce3095acffc966cc3aec3 OBJECT 606b565856b1e2516d754c50d2e3057557a66b9483021743f486c35a9382b2a7
+CHECK AguaLFrontInductiveObjectListEntry
+Chars 150 - 231 [From~Stdlib~Require~Import~Lis...] 0.129 secs (0.105u,0.024s)
+Chars 232 - 407 [From~ConLeche~Require~Import~X...] 0.016 secs (0.012u,0.003s)
+Chars 408 - 575 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 576 - 600 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 601 - 620 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 621 - 646 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 647 - 689 [Module~AguaLFrontInductiveObje...] 0. secs (0.u,0.s)
+Chars 690 - 729 [#[local]~Opaque~U~W~add~indObj...] 0. secs (0.u,0.s)
+Chars 730 - 1416 [Theorem~ind_object_list_body~p...] 0.003 secs (0.003u,0.s)
+Chars 1417 - 1423 [Proof.] 0. secs (0.u,0.s)
+Chars 1425 - 1494 [intro~Run;~cbn[indObjectListBo...] 0.004 secs (0.004u,0.s)
+Chars 1496 - 1580 [destruct~(U~(len8~(heap~s)~243...] 0.008 secs (0.007u,0.s)
+Chars 1582 - 1622 [apply~Z.leb_gt~in~End;~unfold~...] 0. secs (0.u,0.s)
+Chars 1624 - 1736 [destruct~(getZ~(bytes~(heap~s)...] 0.006 secs (0.006u,0.s)
+Chars 1738 - 1812 [destruct~(eqb~(W~(UB~b))~(W~91...] 0.004 secs (0.004u,0.s)
+Chars 1814 - 1850 [cbn[step~evalE~evalArgs~bind]~...] 0. secs (0.u,0.s)
+Chars 1852 - 1977 [destruct~(invoke~p~(exec~p~fue...] 0.005 secs (0.005u,0.s)
+Chars 1979 - 2080 [pose~proof~~(@invoke_locals~p~...] 0. secs (0.u,0.s)
+Chars 2082 - 2181 [cbn[setLocs~hd~tl~step~evalE~e...] 0. secs (0.u,0.s)
+Chars 2183 - 2361 [destruct~~(invoke~p~(exec~p~fu...] 0.004 secs (0.004u,0.s)
+Chars 2363 - 2522 [pose~proof~~(@invoke_locals~p~...] 0. secs (0.u,0.s)
+Chars 2524 - 2604 [cbn[setLocs~hd~tl~step~evalE~e...] 0. secs (0.u,0.s)
+Chars 2606 - 2697 [rewrite~AllocatedLocals~in~Run...] 0. secs (0.u,0.s)
+Chars 2699 - 2790 [set~~(ready~:=~~~setLoc~(setLo...] 0.001 secs (0.001u,0.s)
+Chars 2792 - 2905 [destruct~(step~p~(exec~p~fuel)...] 0.003 secs (0.003u,0.s)
+Chars 2907 - 2983 [change~(exec~p~(Datatypes.S~fu...] 0. secs (0.u,0.s)
+Chars 2985 - 3071 [destruct~(ind_object_list_trac...] 0.001 secs (0.001u,0.s)
+Chars 3073 - 3169 [destruct~(ind_object_trace_ret...] 0.002 secs (0.002u,0.s)
+Chars 3171 - 3320 [cbn[ready~locals~setLoc~Nat.eq...] 0. secs (0.u,0.s)
+Chars 3322 - 3395 [subst~r;~cbn[bind]~in~Run;~inj...] 0.005 secs (0.005u,0.s)
+Chars 3397 - 3487 [split;~~[~exact~End~~|~exists~...] 0.003 secs (0.003u,0.s)
+Chars 3489 - 3587 [split;~~[~reflexivity~~|~split...] 0.002 secs (0.002u,0.s)
+Chars 3589 - 3641 [split;~[~exact~Trace~|~split;~...] 0. secs (0.u,0.s)
+Chars 3642 - 3646 [Qed.] 0.04 secs (0.04u,0.s)
+Chars 3647 - 4007 [Theorem~ind_object_list_result...] 0.003 secs (0.003u,0.s)
+Chars 4008 - 4014 [Proof.] 0. secs (0.u,0.s)
+Chars 4016 - 4099 [intros~Code~Run;~apply~invoke_...] 0. secs (0.u,0.s)
+Chars 4101 - 4183 [destruct~Run~as~[signal~[last~...] 0.001 secs (0.001u,0.s)
+Chars 4185 - 4292 [change~~~(step~p~(exec~p~fuel)...] 0. secs (0.u,0.s)
+Chars 4294 - 4522 [destruct~~(ind_object_list_bod...] 0.008 secs (0.008u,0.s)
+Chars 4524 - 4737 [match~type~of~Trace~with~|~Ind...] 0. secs (0.u,0.s)
+Chars 4739 - 4792 [assert~(SizeBound~:~Z.of_nat~o...] 0.005 secs (0.005u,0.s)
+Chars 4794 - 4849 [change~(count~=~indObjectCount...] 0. secs (0.u,0.s)
+Chars 4851 - 4966 [subst~signal~final;~cbn[retVal...] 0.001 secs (0.001u,0.s)
+Chars 4968 - 5036 [split;~~[~exact~Returned~|~spl...] 0. secs (0.u,0.s)
+Chars 5038 - 5130 [rewrite~Count,~ind_object_coun...] 0.001 secs (0.001u,0.s)
+Chars 5131 - 5135 [Qed.] 0.013 secs (0.013u,0.s)
+Chars 5136 - 5175 [End~AguaLFrontInductiveObjectL...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 5176 - 5250 [Print~Assumptions~AguaLFrontIn...] 0.205 secs (0.202u,0.002s)
+Closed under the global context
+Chars 5251 - 5327 [Print~Assumptions~AguaLFrontIn...] 0.169 secs (0.167u,0.002s)
+EXIT AguaLFrontInductiveObjectListEntry 0; seconds 0.73; peakKiB 218228; minAvailableKiB 6522196
+COMPILED AguaLFrontInductiveObjectListEntry SOURCE ebb673c42ae563541aafd4837445929cf3962a72784d44bb2548a4101e67319b OBJECT 4e022fafa97dac5370432346dc9fb14d79c1a8d2664bf7d3a95561c4d369772c
+CHECK AguaLFrontInductiveMemberNestedResult
+Chars 155 - 222 [From~Stdlib~Require~Import~Lis...] 0.141 secs (0.11u,0.03s)
+Chars 223 - 536 [From~ConLeche~Require~Import~X...] 0.019 secs (0.016u,0.003s)
+Chars 537 - 842 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 843 - 867 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 868 - 887 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 888 - 913 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 914 - 959 [Module~AguaLFrontInductiveMemb...] 0. secs (0.u,0.s)
+Chars 960 - 1941 [Theorem~ind_member_nested_resu...] 0.004 secs (0.004u,0.s)
+Chars 1942 - 1948 [Proof.] 0. secs (0.u,0.s)
+Chars 1950 - 1988 [intros~Code~Slot~Meaning~Put~L...] 0. secs (0.u,0.s)
+Chars 1990 - 2223 [destruct~~(ind_member_nested_c...] 0.003 secs (0.003u,0.s)
+Chars 2225 - 2425 [destruct~~(ind_object_list_res...] 0.002 secs (0.002u,0.s)
+Chars 2427 - 2490 [subst~values;~cbn[hd~tl]~in~Ca...] 0.001 secs (0.001u,0.s)
+Chars 2492 - 2587 [split;~~[~exact~Progress~~|~sp...] 0.001 secs (0.001u,0.s)
+Chars 2589 - 2702 [split;~~[~exact~Fuel~~|~split;...] 0. secs (0.u,0.s)
+Chars 2704 - 2762 [split;~[~exact~Heap~|~split;~[...] 0. secs (0.u,0.s)
+Chars 2763 - 2767 [Qed.] 0.01 secs (0.01u,0.s)
+Chars 2768 - 2810 [End~AguaLFrontInductiveMemberN...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 2811 - 2892 [Print~Assumptions~AguaLFrontIn...] 0.372 secs (0.37u,0.001s)
+EXIT AguaLFrontInductiveMemberNestedResult 0; seconds 0.64; peakKiB 207828; minAvailableKiB 6557176
+COMPILED AguaLFrontInductiveMemberNestedResult SOURCE bbaa19d5b3865c8714a3be258a9aa4b6be40dd1e9c6fbe51116b51903504ed7f OBJECT 6977d37426b6ea2eda41bb0d17dd953df4906fe92ef92471fab1dfb0eabc4de3
