@@ -3283,6 +3283,28 @@ coqc -R . ConLeche SourceDiagnosticSelfCleanFoundation.v
 coqc -R . ConLeche SourceSchedulerCountCalls.v
 coqc -R . ConLeche SourceSchedulerCountArray.v
 coqc -R . ConLeche SourceSchedulerReleaseCounts.v
+coqc -R . ConLeche SourceSchedulerCursorCalls.v
+coqc -R . ConLeche SourceSchedulerCursorPartition.v
+coqc -R . ConLeche SourceSchedulerCursorExecution.v
+coqc -R . ConLeche SourceInstallDependencyNames.v
+coqc -R . ConLeche SourceInstallDependencyFilter.v
+coqc -R . ConLeche SourceDependencySortSwap.v
+coqc -R . ConLeche SourceDependencyQSort.v
+coqc -R . ConLeche SourceDependencySwapValues.v
+coqc -R . ConLeche SourceDependencyPivotBounds.v
+coqc -R . ConLeche SourceDependencyQSortExecution.v
+coqc -R . ConLeche SourceDependencyScanInvariant.v
+coqc -R . ConLeche SourceDependencyPartitionOrder.v
+coqc -R . ConLeche SourceDependencySortRegions.v
+coqc -R . ConLeche SourceDependencyPartitionFrames.v
+coqc -R . ConLeche SourceDependencySortFrames.v
+coqc -R . ConLeche SourceDependencyQSortCorrect.v
+coqc -R . ConLeche SourceInstallDependencyDedup.v
+coqc -R . ConLeche SourceInstallDependencyDistinct.v
+coqc -R . ConLeche SourceInstallRecordDependencies.v
+coqc -R . ConLeche SourceInstallDependencyCounts.v
+coqc -R . ConLeche SourceSchedulerDependencyTokens.v
+coqc -R . ConLeche SourceSchedulerCountHistory.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -6509,6 +6531,28 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceDiagnosticSelfCleanFoundation \
   ConLeche.SourceSchedulerCountCalls \
   ConLeche.SourceSchedulerCountArray \
-  ConLeche.SourceSchedulerReleaseCounts
+  ConLeche.SourceSchedulerReleaseCounts \
+  ConLeche.SourceSchedulerCursorCalls \
+  ConLeche.SourceSchedulerCursorPartition \
+  ConLeche.SourceSchedulerCursorExecution \
+  ConLeche.SourceInstallDependencyNames \
+  ConLeche.SourceInstallDependencyFilter \
+  ConLeche.SourceDependencySortSwap \
+  ConLeche.SourceDependencyQSort \
+  ConLeche.SourceDependencySwapValues \
+  ConLeche.SourceDependencyPivotBounds \
+  ConLeche.SourceDependencyQSortExecution \
+  ConLeche.SourceDependencyScanInvariant \
+  ConLeche.SourceDependencyPartitionOrder \
+  ConLeche.SourceDependencySortRegions \
+  ConLeche.SourceDependencyPartitionFrames \
+  ConLeche.SourceDependencySortFrames \
+  ConLeche.SourceDependencyQSortCorrect \
+  ConLeche.SourceInstallDependencyDedup \
+  ConLeche.SourceInstallDependencyDistinct \
+  ConLeche.SourceInstallRecordDependencies \
+  ConLeche.SourceInstallDependencyCounts \
+  ConLeche.SourceSchedulerDependencyTokens \
+  ConLeche.SourceSchedulerCountHistory
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

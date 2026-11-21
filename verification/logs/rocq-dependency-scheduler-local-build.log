@@ -1,0 +1,168 @@
+BUILD SourceSchedulerCursorCalls
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 375132
+BUILD SourceSchedulerCursorPartition
+File "./SourceSchedulerCursorPartition.v", line 10, characters 47-49:
+Error: Syntax error: ',' or [case_type] or 'with' expected (in [term_match]).
+
+EXIT 1 seconds 0.25 peakKiB 313484
+BUILD SourceSchedulerCursorPartition
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 429780
+BUILD SourceSchedulerCursorExecution
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 430896
+BUILD SourceInstallDependencyNames
+File "./SourceInstallDependencyNames.v", line 14, characters 30-40:
+Error: The reference stringName was not found in the current environment.
+
+EXIT 1 seconds 0.26 peakKiB 291412
+BUILD SourceInstallDependencyNames
+File "./SourceInstallDependencyNames.v", line 14, characters 30-40:
+Error: The reference stringName was not found in the current environment.
+
+EXIT 1 seconds 0.26 peakKiB 331024
+BUILD SourceInstallDependencyNames
+File "./SourceInstallDependencyNames.v", line 22, characters 56-63:
+Error: The reference andName was not found in the current environment.
+Did you mean natName?
+
+EXIT 1 seconds 0.25 peakKiB 337728
+BUILD SourceInstallDependencyNames
+Closed under the global context
+EXIT 0 seconds 0.26 peakKiB 424008
+BUILD SourceInstallDependencyFilter
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.26 peakKiB 425304
+BUILD SourceDependencySortSwap
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 346028
+BUILD SourceDependencyQSort
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 371636
+BUILD SourceDependencySwapValues
+Closed under the global context
+EXIT 0 seconds 0.52 peakKiB 423580
+BUILD SourceDependencyPivotBounds
+File "./SourceDependencyPivotBounds.v", line 22, characters 12-14:
+Error:
+Syntax error: [ltac_use_default] expected after [tactic] (in [tactic_command]).
+
+EXIT 1 seconds 0.26 peakKiB 327116
+BUILD SourceDependencyPivotBounds
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 428384
+BUILD SourceDependencyQSortExecution
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 424260
+BUILD SourceDependencyScanInvariant
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 428440
+BUILD SourceDependencyPartitionOrder
+Closed under the global context
+EXIT 0 seconds 0.52 peakKiB 424896
+BUILD SourceDependencySortRegions
+File "./SourceDependencySortRegions.v", line 26, characters 99-110:
+Error:
+ The relation (Outside xs xs) is not a declared reflexive relation. Maybe you need to require the Corelib.Classes.RelationClasses library
+
+EXIT 1 seconds 0.25 peakKiB 346392
+BUILD SourceDependencySortRegions
+File "./SourceDependencySortRegions.v", line 39, characters 7-24:
+Error:
+In environment
+xs : list nat
+lo, hi : nat
+Bound : lo <= hi
+Inside : hi < length xs
+Low : lo <= (lo + hi) / 2
+High : (lo + hi) / 2 <= hi
+j : nat
+Apart : j < lo \/ hi < j
+Unable to unify
+ "forall j0 : nat,
+  j0 < ?lo \/ ?hi < j0 -> nth j0 (Q.swapIf ?xs ?i ?k) 0 = nth j0 ?xs 0"
+with "nth j (Q.swapIf xs ((lo + hi) / 2) lo) 0 = nth j xs 0".
+
+EXIT 1 seconds 0.25 peakKiB 410604
+BUILD SourceDependencySortRegions
+File "./SourceDependencySortRegions.v", line 47, characters 7-25:
+Error:
+In environment
+xs : list nat
+lo, hi, a, b : nat
+P : nat -> Prop
+Bound : lo <= hi
+Inside : hi < length xs
+Lower : a <= lo
+Upper : hi < b
+All : I.Region xs a b P
+Low : lo <= (lo + hi) / 2
+High : (lo + hi) / 2 <= hi
+Unable to unify
+ "forall j : nat, ?a <= j -> j < ?b -> ?P (nth j (Q.swapIf ?xs ?i ?k) 0)"
+with "a <= hi".
+
+EXIT 1 seconds 0.25 peakKiB 411644
+BUILD SourceDependencySortRegions
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 428880
+BUILD SourceDependencyPartitionFrames
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.52 peakKiB 428804
+BUILD SourceDependencySortFrames
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 425840
+BUILD SourceDependencyQSortCorrect
+File "./SourceDependencyQSortCorrect.v", line 35, characters 101-104:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds 0.25 peakKiB 413104
+BUILD SourceDependencyQSortCorrect
+File "./SourceDependencyQSortCorrect.v", line 45, characters 127-130:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds 0.25 peakKiB 415264
+BUILD SourceDependencyQSortCorrect
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 435052
+BUILD SourceInstallDependencyDedup
+File "./SourceInstallDependencyDedup.v", line 22, characters 79-90:
+Error:
+In environment
+x : nat
+rest : list nat
+IH :
+  forall acc : list nat,
+  fold_left step rest acc = acc ++ squeeze (back acc) rest
+acc : list nat
+Unable to unify "acc ++ squeeze (back acc) rest" with
+ "step acc x ++ squeeze (back (step acc x)) rest".
+
+EXIT 1 seconds 0.25 peakKiB 319360
+BUILD SourceInstallDependencyDedup
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 426592
+BUILD SourceInstallDependencyDistinct
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 427288
+BUILD SourceInstallRecordDependencies
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 442120
+BUILD SourceInstallDependencyCounts
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 448068
+BUILD SourceSchedulerDependencyTokens
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 456344
+BUILD SourceSchedulerCountHistory
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 456344
