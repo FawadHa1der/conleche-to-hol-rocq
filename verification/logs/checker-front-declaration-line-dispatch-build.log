@@ -1,0 +1,72 @@
+CHECK AguaCheckerFrontWholeDeclaration
+Chars 0 - 81 [From~Stdlib~Require~Import~Lis...] 0.126 secs (0.103u,0.023s)
+Chars 82 - 953 [From~ConLeche~Require~Import~F...] 0.266 secs (0.16u,0.039s)
+Chars 954 - 1516 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 1517 - 1541 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 1542 - 1561 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 1562 - 1587 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 1588 - 1691 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 1693 - 2046 [From~ConLeche~Require~Import~E...] 0.038 secs (0.031u,0.003s)
+Chars 2047 - 2290 [Import~AguaLArenaMemory~AguaLS...] 0. secs (0.u,0.s)
+Chars 2291 - 2608 [Theorem~checker_line_rec_decla...] 0.001 secs (0.001u,0.s)
+Chars 2609 - 2615 [Proof.] 0. secs (0.u,0.s)
+Chars 2616 - 2684 [rewrite~checker_line_readers_s...] 0.001 secs (0.001u,0.s)
+Chars 2685 - 2689 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 2690 - 4065 [Theorem~checker_front_line_dec...] 0.004 secs (0.004u,0.s)
+Chars 4066 - 4072 [Proof.] 0. secs (0.u,0.s)
+Chars 4074 - 4130 [intros~Ready~State~Utf8~Size~O...] 0. secs (0.u,0.s)
+Chars 4132 - 4185 [pose~proof~(invoke_locals~_~_~...] 0. secs (0.u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaCheckerFrontWholeDeclaration.v", line 49, characters 12-39:
+Error: Illegal application (Non-functional construction): 
+The expression "invoke_locals ?p ?k ?name ?args ?s ?e" of type
+ "locals ?t = locals ?s"
+cannot be applied to the term
+ "?y" : "?T"
+
+EXIT AguaCheckerFrontWholeDeclaration 1; seconds 0.53; peakKiB 314644; minAvailableKiB 6170156
+CHECK AguaCheckerFrontWholeDeclaration
+Chars 0 - 81 [From~Stdlib~Require~Import~Lis...] 0.124 secs (0.103u,0.02s)
+Chars 82 - 953 [From~ConLeche~Require~Import~F...] 0.193 secs (0.167u,0.025s)
+Chars 954 - 1516 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 1517 - 1541 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 1542 - 1561 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 1562 - 1587 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 1588 - 1691 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 1693 - 2046 [From~ConLeche~Require~Import~E...] 0.038 secs (0.034u,0.004s)
+Chars 2047 - 2290 [Import~AguaLArenaMemory~AguaLS...] 0. secs (0.u,0.s)
+Chars 2291 - 2608 [Theorem~checker_line_rec_decla...] 0.001 secs (0.u,0.s)
+Chars 2609 - 2615 [Proof.] 0. secs (0.u,0.s)
+Chars 2616 - 2684 [rewrite~checker_line_readers_s...] 0.001 secs (0.001u,0.s)
+Chars 2685 - 2689 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 2690 - 4065 [Theorem~checker_front_line_dec...] 0.004 secs (0.004u,0.s)
+Chars 4066 - 4072 [Proof.] 0. secs (0.u,0.s)
+Chars 4074 - 4130 [intros~Ready~State~Utf8~Size~O...] 0. secs (0.u,0.s)
+Chars 4132 - 4186 [pose~proof~(@invoke_locals~_~_...] 0. secs (0.u,0.s)
+Chars 4188 - 4259 [pose~proof~(@checker_source_by...] 0. secs (0.u,0.s)
+Chars 4261 - 4402 [pose~proof~~(checker_front_lin...] 0. secs (0.u,0.s)
+Chars 4404 - 4513 [destruct~(line_forward_source~...] 0.005 secs (0.005u,0.s)
+Chars 4515 - 4590 [set~(prefix~:=~ScanCursor.skip...] 0.004 secs (0.004u,0.s)
+Chars 4592 - 4713 [assert~~(Length~:~~~List.lengt...] 0.001 secs (0.001u,0.s)
+Chars 4715 - 4756 [cbn~zeta~in~Driver;~fold~prefi...] 0. secs (0.u,0.s)
+Chars 4758 - 4793 [set~(start~:=~W~(Z.of_nat~pref...] 0.003 secs (0.003u,0.s)
+Chars 4795 - 4868 [set~(values~:=~lineRecValue~ch...] 0.003 secs (0.003u,0.s)
+Chars 4870 - 4928 [assert~(Cursor~:~Z.to_nat~(U~(...] 0. secs (0.u,0.s)
+Chars 4930 - 4931 [{] 0. secs (0.u,0.s)
+Chars 4932 - 5013 [unfold~start;~rewrite~line_nat...] 0.009 secs (0.006u,0.s)
+Chars 5014 - 5015 [}] 0. secs (0.u,0.s)
+Chars 5017 - 5051 [assert~(Tag~:~nth~1~values~(W~...] 0. secs (0.u,0.s)
+Chars 5053 - 5054 [{] 0. secs (0.u,0.s)
+Chars 5055 - 5158 [unfold~values;~eapply~checker_...] 0.003 secs (0.002u,0.s)
+Chars 5159 - 5160 [}] 0. secs (0.u,0.s)
+Chars 5162 - 5254 [rewrite~Driver~in~Run;~unfold~...] 0. secs (0.u,0.s)
+Chars 5256 - 5301 [change~(U~(W~0))~with~0~in~Run...] 0. secs (0.u,0.s)
+Chars 5303 - 5380 [destruct~(front_line_return_su...] 0.005 secs (0.005u,0.s)
+Chars 5382 - 5443 [unfold~start~in~Applied;~rewri...] 0. secs (0.u,0.s)
+Chars 5445 - 5673 [destruct~~(checker_apply_dline...] 0.002 secs (0.002u,0.s)
+Chars 5675 - 5752 [split;~~[~exact~Returned~~|~sp...] 0.001 secs (0.001u,0.s)
+Chars 5753 - 5757 [Qed.] 0.086 secs (0.083u,0.002s)
+Closed under the global context
+Chars 5758 - 5809 [Print~Assumptions~checker_line...] 3.313 secs (3.29u,0.021s)
+Closed under the global context
+Chars 5810 - 5866 [Print~Assumptions~checker_fron...] 9.535 secs (9.498u,0.027s)
+EXIT AguaCheckerFrontWholeDeclaration 0; seconds 13.45; peakKiB 536092; minAvailableKiB 6069220
