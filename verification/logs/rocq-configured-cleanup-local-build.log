@@ -1,0 +1,293 @@
+BUILD SourceInstallChunkInitialization
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 450616
+BUILD SourceDiagnosticSelfConfigured
+File "./SourceDiagnosticSelfConfigured.v", line 21, characters 57-60:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds 3.35 peakKiB 1583356
+BUILD SourceDiagnosticSelfConfigured
+Closed under the global context
+EXIT 0 seconds 4.1 peakKiB 1685476
+BUILD SourceDiagnosticSelfConfiguredExecution
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 8.3 peakKiB 2609524
+BUILD SourceDiagnosticSelfConfiguredFoundation
+Closed under the global context
+EXIT 0 seconds 8.88 peakKiB 3024388
+BUILD SourcePromiseReady
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 363872
+BUILD SourcePromiseCleanup
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.26 peakKiB 414596
+BUILD SourcePromiseSlotsReady
+File "./SourcePromiseSlotsReady.v", line 18, characters 24-40:
+Error: The variable Forall_nth_error was not found in the current
+environment.
+
+EXIT 1 seconds 0.26 peakKiB 414596
+BUILD SourcePromiseSlotsReady
+File "./SourcePromiseSlotsReady.v", line 20, characters 6-8:
+Error: Syntax error: [ident_decl] expected after [thm_token] (in [gallina]).
+
+EXIT 1 seconds 0.25 peakKiB 318456
+BUILD SourcePromiseSlotsReady
+File "./SourcePromiseSlotsReady.v", line 23, characters 13-26:
+Error: The variable Forall_repeat was not found in the current environment.
+
+EXIT 1 seconds 0.26 peakKiB 323592
+BUILD SourcePromiseSlotsReady
+Closed under the global context
+EXIT 0 seconds 0.26 peakKiB 371452
+BUILD SourceDiagnosticPromiseFrames
+RESOURCE STOP rssKiB 1264132 availableKiB 5484756
+EXIT -15 seconds 2.59 peakKiB 1264260
+BUILD SourceDiagnosticPromiseFrames
+Closed under the global context
+EXIT 0 seconds 3.02 peakKiB 1379664
+BUILD SourceDiagnosticSelfCommitState
+File "./SourceDiagnosticSelfCommitState.v", line 53, characters 35-46:
+Error:
+In environment
+mode : CheckMode
+fuel : nat
+pins : list NatWfChecks.NatWfChecks.PinSet
+ds : list Declaration
+hash : Name -> nat
+parts, owner : nat
+d : Declaration
+rest : list Declaration
+IH :
+  forall (states : States) (refs : list Ref) (k i c : nat)
+    (fe : SourceIndex.Indexed)
+    (pend : list CachedPending.CachedPending.Pending),
+  project (loop states refs rest k i c fe pend) =
+  SourceDiagnosticSelfCommit.loop mode fuel pins ds hash parts owner states
+    refs rest k i c fe pend
+states : States
+refs : list Ref
+k, i, c : nat
+fe : SourceIndex.Indexed
+pend : list CachedPending.CachedPending.Pending
+Unable to unify
+ "match nth_error (SourceDiagnosticSelfCommit.vis ds hash parts) k with
+  | Some v =>
+      if v =? c
+      then
+       match
+         SourceDiagnosticSelfCommit.S.step mode fuel pins ds hash parts owner
+           states refs k
+       with
+       | Some (next, stored, (k', r, good)) =>
+           if k' =? k
+           then
+            if good
+            then
+             match r with
+             | inl error =>
+                 Some
+                   (SourceDiagnosticSelfCommit.O.Verdict
+                      (inl
+                         (SourceDiagnosticSelfCommit.F.CheckFailure error i)))
+             | inr (L, Q, vg) =>
+                 SourceDiagnosticSelfCommit.loop mode fuel pins ds hash parts
+                   owner next stored rest (S k) (S i) 
+                   (c + length L) (SourceIndexDelta.pushDelta L Q fe)
+                   (SourceRecordInstall.pushPending pend i c vg)
+             end
+            else
+             if SourcePins.andPinOk d
+             then
+              Some
+                (SourceDiagnosticSelfCommit.O.Mispredicted k i
+                   SourceDiagnosticSelfCommit.M.PredictedSlot)
+             else
+              match
+                SourceDiagnosticInstallFold.declStep
+                  (SourceDiagnosticComplete.step mode fuel pins)
+                  {|
+                    C.P.D.position := i;
+                    C.P.D.environment := fe;
+                    C.P.D.pendingChecks := pend
+                  |} d
+              with
+              | inl error =>
+                  Some (SourceDiagnosticSelfCommit.O.Verdict (inl error))
+              | inr _ =>
+                  Some
+                    (SourceDiagnosticSelfCommit.O.Mispredicted k i
+                       SourceDiagnosticSelfCommit.M.AndPin)
+              end
+           else
+            Some
+              (SourceDiagnosticSelfCommit.O.Mispredicted k i
+                 SourceDiagnosticSelfCommit.M.ResultIndex)
+       | None => None
+       end
+      else
+       Some
+         (SourceDiagnosticSelfCommit.O.Mispredicted k i
+            SourceDiagnosticSelfCommit.M.PredictedCounter)
+  | None =>
+      Some
+        (SourceDiagnosticSelfCommit.O.Mispredicted k i
+           SourceDiagnosticSelfCommit.M.PredictedCounter)
+  end"
+with "project (finish states refs (O.Mispredicted k i M.PredictedCounter))".
+
+EXIT 1 seconds 2.77 peakKiB 1379664
+BUILD SourceDiagnosticSelfCommitState
+File "./SourceDiagnosticSelfCommitState.v", line 53, characters 35-46:
+Error:
+In environment
+mode : CheckMode
+fuel : nat
+pins : list NatWfChecks.NatWfChecks.PinSet
+ds : list Declaration
+hash : Name -> nat
+parts, owner : nat
+d : Declaration
+rest : list Declaration
+IH :
+  forall (states : States) (refs : list Ref) (k i c : nat)
+    (fe : SourceIndex.Indexed)
+    (pend : list CachedPending.CachedPending.Pending),
+  project (loop states refs rest k i c fe pend) =
+  SourceDiagnosticSelfCommit.loop mode fuel pins ds hash parts owner states
+    refs rest k i c fe pend
+states : States
+refs : list Ref
+k, i, c : nat
+fe : SourceIndex.Indexed
+pend : list CachedPending.CachedPending.Pending
+Unable to unify
+ "match nth_error (SourceDiagnosticSelfCommit.vis ds hash parts) k with
+  | Some v =>
+      if v =? c
+      then
+       match
+         SourceDiagnosticSelfCommit.S.step mode fuel pins ds hash parts owner
+           states refs k
+       with
+       | Some (next, stored, (k', r, good)) =>
+           if k' =? k
+           then
+            if good
+            then
+             match r with
+             | inl error =>
+                 Some
+                   (SourceDiagnosticSelfCommit.O.Verdict
+                      (inl
+                         (SourceDiagnosticSelfCommit.F.CheckFailure error i)))
+             | inr (L, Q, vg) =>
+                 SourceDiagnosticSelfCommit.loop mode fuel pins ds hash parts
+                   owner next stored rest (S k) (S i) 
+                   (c + length L) (SourceIndexDelta.pushDelta L Q fe)
+                   (SourceRecordInstall.pushPending pend i c vg)
+             end
+            else
+             if SourcePins.andPinOk d
+             then
+              Some
+                (SourceDiagnosticSelfCommit.O.Mispredicted k i
+                   SourceDiagnosticSelfCommit.M.PredictedSlot)
+             else
+              match
+                SourceDiagnosticInstallFold.declStep
+                  (SourceDiagnosticComplete.step mode fuel pins)
+                  {|
+                    C.P.D.position := i;
+                    C.P.D.environment := fe;
+                    C.P.D.pendingChecks := pend
+                  |} d
+              with
+              | inl error =>
+                  Some (SourceDiagnosticSelfCommit.O.Verdict (inl error))
+              | inr _ =>
+                  Some
+                    (SourceDiagnosticSelfCommit.O.Mispredicted k i
+                       SourceDiagnosticSelfCommit.M.AndPin)
+              end
+           else
+            Some
+              (SourceDiagnosticSelfCommit.O.Mispredicted k i
+                 SourceDiagnosticSelfCommit.M.ResultIndex)
+       | None => None
+       end
+      else
+       Some
+         (SourceDiagnosticSelfCommit.O.Mispredicted k i
+            SourceDiagnosticSelfCommit.M.PredictedCounter)
+  | None =>
+      Some
+        (SourceDiagnosticSelfCommit.O.Mispredicted k i
+           SourceDiagnosticSelfCommit.M.PredictedCounter)
+  end"
+with "project (finish states refs (O.Mispredicted k i M.PredictedCounter))".
+
+EXIT 1 seconds 2.77 peakKiB 1311584
+BUILD SourceDiagnosticSelfCommitState
+Closed under the global context
+EXIT 0 seconds 4.03 peakKiB 1462880
+BUILD SourceDiagnosticCommitCleanup
+File "./SourceDiagnosticCommitCleanup.v", line 53, characters 76-78:
+Error: Syntax Error: Lexer: Undefined token
+
+EXIT 1 seconds 2.84 peakKiB 1342408
+BUILD SourceDiagnosticCommitCleanup
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.85 peakKiB 1489932
+BUILD SourceDiagnosticSelfCommitSettled
+File "./SourceDiagnosticSelfCommitSettled.v", line 39, characters 36-39:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds 3.1 peakKiB 1424828
+BUILD SourceDiagnosticSelfCommitSettled
+Closed under the global context
+EXIT 0 seconds 3.78 peakKiB 1550160
+BUILD SourceDiagnosticCommitCleanupReadable
+Closed under the global context
+EXIT 0 seconds 4.3 peakKiB 1661372
+BUILD SourceDiagnosticSelfCleanChecks
+Closed under the global context
+EXIT 0 seconds 6.69 peakKiB 2123704
+BUILD SourceDiagnosticSelfCleanExecution
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 10.78 peakKiB 3168324
+BUILD SourceDiagnosticSelfCleanFoundation
+RESOURCE STOP rssKiB 3146172 availableKiB 3332220
+EXIT -15 seconds 8.86 peakKiB 3168324
+BUILD SourceDiagnosticSelfCleanFoundation
+RESOURCE STOP rssKiB 3169136 availableKiB 3273864
+EXIT -15 seconds 9.11 peakKiB 3169136
+BUILD SourceSchedulerCountCalls
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 229772
+BUILD SourceSchedulerCountArray
+File "./SourceSchedulerCountArray.v", line 22, characters 63-67:
+Error:  (in proof lookup): Attempt to save an incomplete proof
+(there are remaining open goals).
+
+EXIT 1 seconds 0.25 peakKiB 309892
+BUILD SourceSchedulerCountArray
+File "./SourceSchedulerCountArray.v", line 29, characters 101-105:
+Error:  (in proof update): Attempt to save an incomplete proof
+(there are remaining open goals).
+
+EXIT 1 seconds 0.25 peakKiB 318088
+BUILD SourceDiagnosticSelfCleanFoundation
+Closed under the global context
+EXIT 0 seconds 9.84 peakKiB 3246728
+BUILD SourceSchedulerCountArray
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 366564
+BUILD SourceSchedulerReleaseCounts
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 414620

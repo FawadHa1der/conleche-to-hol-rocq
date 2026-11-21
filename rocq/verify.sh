@@ -3265,6 +3265,24 @@ coqc -R . ConLeche SourceDiagnosticSelfCommit.v
 coqc -R . ConLeche SourceDiagnosticSelfChecks.v
 coqc -R . ConLeche SourceDiagnosticSelfExecution.v
 coqc -R . ConLeche SourceDiagnosticSelfFoundation.v
+coqc -R . ConLeche SourceInstallChunkInitialization.v
+coqc -R . ConLeche SourceDiagnosticSelfConfigured.v
+coqc -R . ConLeche SourceDiagnosticSelfConfiguredExecution.v
+coqc -R . ConLeche SourceDiagnosticSelfConfiguredFoundation.v
+coqc -R . ConLeche SourcePromiseReady.v
+coqc -R . ConLeche SourcePromiseCleanup.v
+coqc -R . ConLeche SourcePromiseSlotsReady.v
+coqc -R . ConLeche SourceDiagnosticPromiseFrames.v
+coqc -R . ConLeche SourceDiagnosticSelfCommitState.v
+coqc -R . ConLeche SourceDiagnosticCommitCleanup.v
+coqc -R . ConLeche SourceDiagnosticSelfCommitSettled.v
+coqc -R . ConLeche SourceDiagnosticCommitCleanupReadable.v
+coqc -R . ConLeche SourceDiagnosticSelfCleanChecks.v
+coqc -R . ConLeche SourceDiagnosticSelfCleanExecution.v
+coqc -R . ConLeche SourceDiagnosticSelfCleanFoundation.v
+coqc -R . ConLeche SourceSchedulerCountCalls.v
+coqc -R . ConLeche SourceSchedulerCountArray.v
+coqc -R . ConLeche SourceSchedulerReleaseCounts.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -6473,6 +6491,24 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceDiagnosticSelfCommit \
   ConLeche.SourceDiagnosticSelfChecks \
   ConLeche.SourceDiagnosticSelfExecution \
-  ConLeche.SourceDiagnosticSelfFoundation
+  ConLeche.SourceDiagnosticSelfFoundation \
+  ConLeche.SourceInstallChunkInitialization \
+  ConLeche.SourceDiagnosticSelfConfigured \
+  ConLeche.SourceDiagnosticSelfConfiguredExecution \
+  ConLeche.SourceDiagnosticSelfConfiguredFoundation \
+  ConLeche.SourcePromiseReady \
+  ConLeche.SourcePromiseCleanup \
+  ConLeche.SourcePromiseSlotsReady \
+  ConLeche.SourceDiagnosticPromiseFrames \
+  ConLeche.SourceDiagnosticSelfCommitState \
+  ConLeche.SourceDiagnosticCommitCleanup \
+  ConLeche.SourceDiagnosticSelfCommitSettled \
+  ConLeche.SourceDiagnosticCommitCleanupReadable \
+  ConLeche.SourceDiagnosticSelfCleanChecks \
+  ConLeche.SourceDiagnosticSelfCleanExecution \
+  ConLeche.SourceDiagnosticSelfCleanFoundation \
+  ConLeche.SourceSchedulerCountCalls \
+  ConLeche.SourceSchedulerCountArray \
+  ConLeche.SourceSchedulerReleaseCounts
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
