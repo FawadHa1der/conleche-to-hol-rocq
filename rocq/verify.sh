@@ -3369,6 +3369,19 @@ coqc -R . ConLeche SourceInstallOwnershipHistory.v
 coqc -R . ConLeche SourceInstallOwnershipRefs.v
 coqc -R . ConLeche SourceSchedulerOwnedEvents.v
 coqc -R . ConLeche SourceDeferredQueueOwnership.v
+coqc -R . ConLeche SourceArrayReadRange.v
+coqc -R . ConLeche SourceSchedulerReleaseTraversal.v
+coqc -R . ConLeche SourceSchedulerReleaseLedger.v
+coqc -R . ConLeche SourceSchedulerReleaseGraph.v
+coqc -R . ConLeche SourceSchedulerCountReplies.v
+coqc -R . ConLeche SourceSchedulerTargetTokens.v
+coqc -R . ConLeche SourceSchedulerLabelledRef.v
+coqc -R . ConLeche SourceSchedulerLabelTracking.v
+coqc -R . ConLeche SourceSchedulerLabelAccounting.v
+coqc -R . ConLeche SourceSchedulerOverlappingTokens.v
+coqc -R . ConLeche SourceSchedulerIssueLedger.v
+coqc -R . ConLeche SourceSchedulerCallsiteState.v
+coqc -R . ConLeche SourceSchedulerCallsiteInvariant.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -6681,6 +6694,19 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceInstallOwnershipHistory \
   ConLeche.SourceInstallOwnershipRefs \
   ConLeche.SourceSchedulerOwnedEvents \
-  ConLeche.SourceDeferredQueueOwnership
+  ConLeche.SourceDeferredQueueOwnership \
+  ConLeche.SourceArrayReadRange \
+  ConLeche.SourceSchedulerReleaseTraversal \
+  ConLeche.SourceSchedulerReleaseLedger \
+  ConLeche.SourceSchedulerReleaseGraph \
+  ConLeche.SourceSchedulerCountReplies \
+  ConLeche.SourceSchedulerTargetTokens \
+  ConLeche.SourceSchedulerLabelledRef \
+  ConLeche.SourceSchedulerLabelTracking \
+  ConLeche.SourceSchedulerLabelAccounting \
+  ConLeche.SourceSchedulerOverlappingTokens \
+  ConLeche.SourceSchedulerIssueLedger \
+  ConLeche.SourceSchedulerCallsiteState \
+  ConLeche.SourceSchedulerCallsiteInvariant
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

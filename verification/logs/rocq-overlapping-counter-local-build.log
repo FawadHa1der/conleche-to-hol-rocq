@@ -1,0 +1,126 @@
+BUILD SourceArrayReadRange
+File "./SourceArrayReadRange.v", line 17, characters 16-39:
+Error: Cannot infer the implicit parameter A of cons whose type is 
+"Type" in environment:
+A : Type
+source : list A
+
+EXIT 1 seconds 0.25 peakKiB 311588
+BUILD SourceArrayReadRange
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 423440
+BUILD SourceSchedulerReleaseTraversal
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 427392
+BUILD SourceSchedulerReleaseLedger
+File "./SourceSchedulerReleaseLedger.v", line 21, characters 6-8:
+Error: Syntax error: [ident_decl] expected after [thm_token] (in [gallina]).
+
+EXIT 1 seconds 0.25 peakKiB 427392
+BUILD SourceSchedulerReleaseLedger
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 430364
+BUILD SourceSchedulerReleaseGraph
+Closed under the global context
+EXIT 0 seconds 0.75 peakKiB 542532
+BUILD SourceSchedulerCountReplies
+File "./SourceSchedulerCountReplies.v", line 27, characters 84-86:
+Error:
+In environment
+value, owner : nat
+events : list (SourceTypedRefProtocol.Event nat nat)
+out : nat
+Rest : H.Observations nat nat (value - 1) events out
+IH :
+  Forall C.AllowedEvent events ->
+  answers events = T.replies (value - 1) (C.decrements events)
+All :
+  Forall C.AllowedEvent
+    (SourceTypedRefProtocol.Modify owner value (value - 1) (value - 1)
+     :: events)
+AllRest : Forall C.AllowedEvent events
+Unable to unify
+ "answers events = T.replies (value - 1) (C.decrements events)"
+with
+ "(value - 1 =? 0) :: answers events =
+  T.replies value (1 + C.decrements events)".
+
+EXIT 1 seconds 0.51 peakKiB 542532
+BUILD SourceSchedulerCountReplies
+File "./SourceSchedulerCountReplies.v", line 42, characters 23-34:
+Error: No applicable tactic.
+
+EXIT 1 seconds 0.5 peakKiB 441328
+BUILD SourceSchedulerCountReplies
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 463000
+BUILD SourceSchedulerTargetTokens
+Closed under the global context
+EXIT 0 seconds 1.01 peakKiB 596736
+BUILD SourceSchedulerLabelledRef
+File "./SourceSchedulerLabelledRef.v", line 43, characters 108-109:
+Error:
+In environment
+s : State
+owner, n : nat
+raw : SourceTypedRefProtocol.State nat nat
+Actual : H.invoke nat nat owner (request (Some n)) (reference s) = Some raw
+The term "I" has type "True" while it is expected to have type
+ "R.AllowedOp ?op@{token:=Some n}".
+
+EXIT 1 seconds 0.25 peakKiB 360184
+BUILD SourceSchedulerLabelledRef
+Closed under the global context
+EXIT 0 seconds 0.26 peakKiB 412032
+BUILD SourceSchedulerLabelTracking
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 415064
+BUILD SourceSchedulerLabelAccounting
+File "./SourceSchedulerLabelAccounting.v", line 104, characters 114-117:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds 0.5 peakKiB 420400
+BUILD SourceSchedulerLabelAccounting
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 444500
+BUILD SourceSchedulerOverlappingTokens
+File "./SourceSchedulerOverlappingTokens.v", line 43, characters 46-52:
+Error: The reference T.size was not found in the current environment.
+Did you mean G.size or D.size?
+
+EXIT 1 seconds 1.26 peakKiB 631584
+BUILD SourceSchedulerIssueLedger
+Closed under the global context
+EXIT 0 seconds 1.27 peakKiB 675948
+BUILD SourceSchedulerOverlappingTokens
+Closed under the global context
+EXIT 0 seconds 1.52 peakKiB 755932
+BUILD SourceSchedulerCallsiteState
+File "./SourceSchedulerCallsiteState.v", line 57, characters 1-159:
+Error: Unable to find an instance for the variables parent, key, next.
+
+EXIT 1 seconds 1.26 peakKiB 755932
+BUILD SourceSchedulerCallsiteInvariant
+File "./SourceSchedulerCallsiteInvariant.v", line 4, characters 36-64:
+Error: Unable to locate library
+SourceSchedulerCallsiteState with prefix ConLeche (while searching for a .vos file).
+
+EXIT 1 seconds 0.25 peakKiB 280956
+BUILD SourceSchedulerCallsiteState
+File "./SourceSchedulerCallsiteState.v", line 65, characters 26-54:
+Error: The reference SourceTypedRefHistory.invoke was not found
+in the current environment.
+
+EXIT 1 seconds 1.27 peakKiB 670968
+BUILD SourceSchedulerCallsiteState
+Closed under the global context
+EXIT 0 seconds 1.52 peakKiB 688604
+BUILD SourceSchedulerCallsiteInvariant
+Closed under the global context
+RESOURCE STOP rssKiB 1337244 availableKiB 5173600
+EXIT -15 seconds 4.29 peakKiB 1337244
+BUILD SourceSchedulerCallsiteInvariant
+Closed under the global context
+EXIT 0 seconds 4.3 peakKiB 1336832

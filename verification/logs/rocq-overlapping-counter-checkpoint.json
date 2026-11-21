@@ -1,0 +1,49 @@
+{
+  "recorded_utc": "2026-11-21T08:49:02.542999+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceArrayReadRange",
+    "SourceSchedulerReleaseTraversal",
+    "SourceSchedulerReleaseLedger",
+    "SourceSchedulerReleaseGraph",
+    "SourceSchedulerCountReplies",
+    "SourceSchedulerTargetTokens",
+    "SourceSchedulerLabelledRef",
+    "SourceSchedulerLabelTracking",
+    "SourceSchedulerLabelAccounting",
+    "SourceSchedulerOverlappingTokens",
+    "SourceSchedulerIssueLedger",
+    "SourceSchedulerCallsiteState",
+    "SourceSchedulerCallsiteInvariant"
+  ],
+  "files": {
+    "rocq/SourceArrayReadRange.v": "20b773c5545e50c1a09042e29fc92a098da025afdafd935cd175d8b39d041b0d",
+    "rocq/SourceSchedulerReleaseTraversal.v": "67529952e74d3993912fbdddc682758ef628a8fcbb560bcbcb92ca4aa27404b1",
+    "rocq/SourceSchedulerReleaseLedger.v": "41a6886be65c12dd42eab9da736e4a1a99fa12f375932e121bdefb1e6c5a4796",
+    "rocq/SourceSchedulerReleaseGraph.v": "c72895b1867d427830bb87108a3cf36e117978280deed688f3f10567b4770c7a",
+    "rocq/SourceSchedulerCountReplies.v": "b6f60fb55f02b467c75d4f97262b9ed0b38a92cfd9476d32f7d02df8cf5c5e68",
+    "rocq/SourceSchedulerTargetTokens.v": "9fb9551f09e233425a8dc36778e5fd9d001342f8b94c9a1e33def106d56169ee",
+    "rocq/SourceSchedulerLabelledRef.v": "cdb8c155033dc2c77a22724e0ff8a3a38fd063611dfdd51ad8d3afcb7d08ab04",
+    "rocq/SourceSchedulerLabelTracking.v": "9c79b71cc71cd0e56ebe2b28d45a8032f97ca4583ec68d8494f71de7d761a680",
+    "rocq/SourceSchedulerLabelAccounting.v": "72b8ed2de54bddee0a9c8ae668a32db451769984305e3fbfb7ce14225d34a916",
+    "rocq/SourceSchedulerOverlappingTokens.v": "7d10e1a3b580a5c6a04f34a22ab201ba19761f2b43bbe9c2aa3038c23f9be255",
+    "rocq/SourceSchedulerIssueLedger.v": "5a5bc844f03af33722e91b89a022109f424ed95fd53e09c5db9b9412164780fb",
+    "rocq/SourceSchedulerCallsiteState.v": "85cdb7d62353c3e7515b95e8a08ae2fdfcd051982e7ef65c71538ffb90dba2d2",
+    "rocq/SourceSchedulerCallsiteInvariant.v": "fb0650edd63cf74088140b77581ad96a0304efc11a7e14af7a2105fa56a596ab"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-overlapping-counter-local-build.log",
+  "local_build_log_sha256": "e88e0b235152d1c0edef9c9bd2fdd51775f979da60887e28978510f944a3da3a",
+  "scope": "Actual dependency-array release walks, including interleaved invocation-time indices, produce distinct parent/target pairs from the computed source graph. Actual overlapping typed-reference get/decrement calls carry ghost invocation labels through their real take/put phases; every modify release retires one live label. Label conservation derives the completed-decrement bound, and source call-site indices plus a linear cursor entitlement derive distinct issued tokens and at most one ready reply per record. No positivity guard, fresh-label runtime guard, sequential-reference premise, or independently assumed reply uniqueness is added. The call-site protocol still requires projection from actual worker-local cursor block consumption and unique publication/release ownership. Complete worker/commit projection, ready routing, mutex/condition-variable and stop/drain composition, native allocation/marking/reference-counting, remaining HOL semantic and actual compiler/runtime/artifact acceptance remain open. Primitive laws and metatheory remain explicit; no full-port completion is claimed.",
+  "audit": "All13 new modules independently kernel-checked with exact3311-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3324,
+    "new_targets": 13,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-overlapping-counter-closure-checkpoint.json"
+  }
+}
