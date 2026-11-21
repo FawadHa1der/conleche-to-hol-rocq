@@ -1,0 +1,22 @@
+{
+  "recorded_utc": "2026-11-21T10:35:57.332842+00:00",
+  "status": "scope correction; original checked theorem and frozen audit preserved",
+  "corrects_checkpoint": "verification/x64/checker-front-inductive-rec-fields-checkpoint.json",
+  "checkpoint_commit": "fa418fcd",
+  "incorrect_description": "the strict required mask 2047 yields complete storage.",
+  "correct_description": "the checked 2047 mask is a stronger sufficient condition for complete storage; the source required mask is 2046 because the ignored all field is optional.",
+  "source_required_mask": 2046,
+  "checked_sufficient_mask": 2047,
+  "reason": "Bit 0 is the ignored optional all field. rec_seen_complete proves the all-eleven-bits sufficient condition. ScanCursorIndRec and the pinned upstream parser require bits 1 through 10 only. The stored field at index 0 is True, so its presence is unnecessary for RecStored. An exact 2046 completion theorem and enclosing recursor parser composition are pending in a separate cohort.",
+  "proof_impact": "No audited theorem is invalidated or weakened. The 2047 theorem must not be cited as exact acceptance correspondence. No complete recursor or native endpoint was claimed.",
+  "files": {
+    "rocq/ScanCursorIndRec.v": "2030497e26360da80651a11d8686106e5ae39458322f5290eb8146896f8eee9c",
+    "rocq/Scan.v": "cb8e377fdf484e7c8735df85c539880e70306b4e23076eff318644a0a2188f9c",
+    "rocq/AguaLFrontInductiveRecStored.v": "1d2247481d98462d690f1ddd217c360ec59c37010308334601249580a23b1604",
+    "verification/x64/checker-front-inductive-rec-fields-checkpoint.json": "82bee6a13ef24b2c91480ba485d050ed2791285fffc5dbf5c0d215f9ee6796c6",
+    "verification/x64/verify_checker_front_inductive_rec_fields.py": "e94fafece180e43bbcf5b82b3cffd9f24263894dfc25676698e000311f27857c"
+  },
+  "upstream_files": {
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/ConLeche/Frontend/Scan/Naive.lean": "5e2a8545f9a991f4989b83034f8d73e78bdc1d38fc5d89822394da402398a8ee"
+  }
+}
