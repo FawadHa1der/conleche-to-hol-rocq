@@ -1,0 +1,11 @@
+{
+  "recorded_utc": "2026-11-21T02:18:19.321031+00:00",
+  "status": "open",
+  "source_sha256": {
+    "rocq/AguaLArenaExprSyntax.v": "2fa41804eb1f086a8c2a9c52d5030785c268a7fbd17ed388495ad42b282309dc",
+    "rocq/Frontend.v": "2fb2c5af4e5d95113dd977196ddff58e1eca089a6fe52dd5d411bde5c431cb59",
+    "rocq/ExportC.v": "ccc9a820cabba577c68bada2f3f09d9dc13bb5d5105c5eb7c56c84eb81fb90f0"
+  },
+  "audited_intermediate": "x64/checker-front-mixed-run-checkpoint.json",
+  "finding": "The current x64 arena meaning and Frontend.applyLine intermediate retain literal string payloads as raw UTF-8 bytes. ExportC.exprOf ERStrVal decodes those bytes to Unicode scalar characters before creating LitStr. The saved intermediate theorems do not yet establish direct equality to ExportC for non-ASCII string literals. A raw-byte-to-scalar expression/state interpretation bridge, including nested expressions and rich declaration types/values, is required. Existing frozen proof sources and audit manifests remain unchanged; full_port_complete remains false."
+}
