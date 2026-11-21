@@ -1,0 +1,170 @@
+BUILD SourceDependencyFineTasks
+File "./SourceDependencyFineTasks.v", line 44, characters 0-32:
+Error: Extra arguments: Value.
+
+EXIT 1 seconds 0.25 peakKiB 364052
+BUILD SourceDependencyFineTasks
+EXIT 0 seconds 0.26 peakKiB 371992
+BUILD SourceDependencyFineOccupancy
+File "./SourceDependencyFineOccupancy.v", line 19, characters 104-107:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds 0.25 peakKiB 416548
+BUILD SourceDependencyFineOccupancy
+File "./SourceDependencyFineOccupancy.v", line 28, characters 26-29:
+Error: Cannot infer the implicit parameter B of fst whose type is 
+"Type" in environment:
+Payload : Type
+Value : Type
+key : nat
+
+EXIT 1 seconds 0.25 peakKiB 415580
+BUILD SourceDependencyFineOccupancy
+File "./SourceDependencyFineOccupancy.v", line 31, characters 36-47:
+Error:
+In environment
+Payload : Type
+Value : Type
+key : nat
+acc : list (nat * Value)
+value : Value
+Unable to unify "count_occ Nat.eq_dec (map fst acc) key + 1" with
+ "count_occ Nat.eq_dec (map fst acc) key +
+  (if Nat.eq_dec (fst (key, value)) key then 1 else 0)".
+
+EXIT 1 seconds 0.26 peakKiB 416372
+BUILD SourceDependencyFineOccupancy
+File "./SourceDependencyFineOccupancy.v", line 53, characters 41-44:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds 0.25 peakKiB 416320
+BUILD SourceDependencyFineOccupancy
+File "./SourceDependencyFineOccupancy.v", line 53, characters 55-58:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds 0.26 peakKiB 415612
+BUILD SourceDependencyFineOccupancy
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 434248
+BUILD SourceDependencyFineInvariant
+File "./SourceDependencyFineInvariant.v", line 26, characters 6-8:
+Error: Syntax error: [ident_decl] expected after [thm_token] (in [gallina]).
+
+EXIT 1 seconds 0.51 peakKiB 437712
+BUILD SourceDependencyFineInvariant
+File "./SourceDependencyFineInvariant.v", line 56, characters 21-41:
+Error: Found no subterm matching
+"T.total Payload Value ?M1582
+   (repeat {| O.T.phase := T.Ready; O.T.receipts := [] |} ?M1583)"
+in the current goal.
+
+EXIT 1 seconds 0.5 peakKiB 446752
+BUILD SourceDependencyFineInvariant
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 468608
+BUILD SourceDependencyFineCoverage
+File "./SourceDependencyFineCoverage.v", line 30, characters 1-145:
+Error: Found no subterm matching
+"O.total Payload Value key
+   (ExportRoundsSet.set W ws w
+      {|
+        I.O.T.phase := O.T.Held cursor indexItem;
+        I.O.T.receipts := O.T.receipts Payload Value worker
+      |})"
+in the current goal.
+
+EXIT 1 seconds 0.5 peakKiB 455520
+BUILD SourceDependencyFineCoverage
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 497720
+BUILD SourceDependencyFinePreservation
+File "./SourceDependencyFinePreservation.v", line 33, characters 90-98:
+Error: Illegal application (Non-functional construction): 
+The expression "S" of type "Type"
+cannot be applied to the term
+ "cursor" : "nat"
+
+EXIT 1 seconds 0.51 peakKiB 475160
+BUILD SourceDependencyFinePreservation
+File "./SourceDependencyFinePreservation.v", line 56, characters 9-19:
+Error: Unable to find an instance for the variable item.
+
+EXIT 1 seconds 0.51 peakKiB 475436
+BUILD SourceDependencyFinePreservation
+Closed under the global context
+EXIT 0 seconds 0.78 peakKiB 531460
+BUILD SourceDependencyFineCompleted
+File "./SourceDependencyFineCompleted.v", line 74, characters 24-32:
+Error: Cannot infer the type of fallback in
+environment:
+Payload : Type
+Value : Type
+fine : list Payload
+compute : Payload -> Value
+jobs : nat
+s : T.State Payload Value
+
+EXIT 1 seconds 0.77 peakKiB 543164
+BUILD SourceDependencyFineCompleted
+Closed under the global context
+EXIT 0 seconds 1.0 peakKiB 595640
+BUILD SourceDependencyFineCompleted
+File "./SourceDependencyFineCompleted.v", line 92, characters 43-48:
+Error:
+In environment
+Payload : Type
+Value : Type
+fine : list Payload
+compute : Payload -> Value
+jobs : nat
+s : T.State Payload Value
+Jobs : 0 < jobs
+head : Payload
+rest : list Payload
+Trace :
+  T.Runs Payload Value (head :: rest) compute (T.initial Payload Value jobs)
+    s
+Finished : T.finished Payload Value s = true
+The term "Trace" has type
+ "T.Runs Payload Value (head :: rest) compute (T.initial Payload Value jobs)
+    s"
+while it is expected to have type
+ "T.Runs Payload Value fine compute (T.initial Payload Value jobs) s".
+
+EXIT 1 seconds 0.77 peakKiB 542456
+BUILD SourceDependencyFineCompleted
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 1.04 peakKiB 598432
+BUILD SourceDependencyPacketAssembly
+File "./SourceDependencyPacketAssembly.v", line 28, characters 97-98:
+Error: Cannot infer this placeholder of type "Output" in
+environment:
+A : Type
+counts : Counts
+states : States
+edges : Edges
+rest : list Packet
+IH :
+  forall out : Output,
+  loop (map Some rest) out =
+  (fst (fst out) ++ fst (fst (projected rest)),
+   snd (fst out) ++ snd (fst (projected rest)),
+   snd out ++ snd (projected rest))
+oldCounts : Counts
+oldStates : States
+oldEdges : list Edges
+
+EXIT 1 seconds 0.26 peakKiB 312044
+BUILD SourceDependencyPacketAssembly
+Closed under the global context
+EXIT 0 seconds 0.26 peakKiB 344860
+BUILD SourceDependencyInitializedArrays
+Closed under the global context
+EXIT 0 seconds 0.78 peakKiB 584736
+BUILD SourceSchedulerCursorHistory
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 429368
+BUILD SourceSchedulerReleaseOrder
+Closed under the global context
+EXIT 0 seconds 0.75 peakKiB 539460

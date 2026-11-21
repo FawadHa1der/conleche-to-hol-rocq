@@ -3327,6 +3327,16 @@ coqc -R . ConLeche SourceTypedRefRestrictedHistory.v
 coqc -R . ConLeche SourceDependencyFineClaims.v
 coqc -R . ConLeche SourceDependencyFineResults.v
 coqc -R . ConLeche SourceDependencyFineWorker.v
+coqc -R . ConLeche SourceDependencyFineTasks.v
+coqc -R . ConLeche SourceDependencyFineOccupancy.v
+coqc -R . ConLeche SourceDependencyFineInvariant.v
+coqc -R . ConLeche SourceDependencyFineCoverage.v
+coqc -R . ConLeche SourceDependencyFinePreservation.v
+coqc -R . ConLeche SourceDependencyFineCompleted.v
+coqc -R . ConLeche SourceDependencyPacketAssembly.v
+coqc -R . ConLeche SourceDependencyInitializedArrays.v
+coqc -R . ConLeche SourceSchedulerCursorHistory.v
+coqc -R . ConLeche SourceSchedulerReleaseOrder.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -6597,6 +6607,16 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceTypedRefRestrictedHistory \
   ConLeche.SourceDependencyFineClaims \
   ConLeche.SourceDependencyFineResults \
-  ConLeche.SourceDependencyFineWorker
+  ConLeche.SourceDependencyFineWorker \
+  ConLeche.SourceDependencyFineTasks \
+  ConLeche.SourceDependencyFineOccupancy \
+  ConLeche.SourceDependencyFineInvariant \
+  ConLeche.SourceDependencyFineCoverage \
+  ConLeche.SourceDependencyFinePreservation \
+  ConLeche.SourceDependencyFineCompleted \
+  ConLeche.SourceDependencyPacketAssembly \
+  ConLeche.SourceDependencyInitializedArrays \
+  ConLeche.SourceSchedulerCursorHistory \
+  ConLeche.SourceSchedulerReleaseOrder
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
