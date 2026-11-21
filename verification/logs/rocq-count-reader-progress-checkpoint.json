@@ -1,0 +1,31 @@
+{
+  "recorded_utc": "2026-11-21T12:47:55.110058+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceTypedRefTickRuns",
+    "SourceTypedRefReadersProgress",
+    "SourceSchedulerCountCallerProgress",
+    "SourceSchedulerCountInstructionComplete"
+  ],
+  "files": {
+    "rocq/SourceTypedRefTickRuns.v": "8933cf8b048fea8539787371a40bb0c71aa334f2ee1f01ec66998d74c5d28e37",
+    "rocq/SourceTypedRefReadersProgress.v": "77a8e898a5a94e44d8030fb60730565665407f22616a2c0125acf6ff63588360",
+    "rocq/SourceSchedulerCountCallerProgress.v": "2abf03952078f4002f929a799f36fd252ab3aaf19ecbc967b2f64af74a6fa3d1",
+    "rocq/SourceSchedulerCountInstructionComplete.v": "15e9a720846ad9ea273ef892e443b50e356627de9b8bb267631e12dcea27d12f"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-count-reader-progress-local-build.log",
+  "local_build_log_sha256": "ca5d368d73b330f30576309f377acdd42824a34a2271f14a6c40854855f6f5c4",
+  "scope": "An actually invoked source count increment/decrement now has a constructive finite execution through overlapping count readers and exact caller resumption. The raw sole-writer proof permits arbitrary waiting readers; if a reader holds the cell it finishes in at most two ticks, then the writer acquires and releases in two ticks. These concrete ticks lift through the actual count observer into the paired scheduler and retained source continuation. No whole-reference quiescence or supplied reply is required. The component endpoint still requires the actual successful count invocation and its selected source-stage permission; full actor-PC/frame correspondence must derive call availability at the appropriate program point. Remaining complete queue-call progress, worker/commit actor-loop placement, local counter/cursor interleavings, idle/stop/drain behavior, native mutex/atomics/allocation/marking/reference-counting, remaining HOL semantics and compiler/runtime/artifact acceptance remain open. Primitive laws and metatheory remain explicit; no full-port completion or unfair-schedule termination is claimed.",
+  "audit": "All4 new modules independently kernel-checked with exact3440-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3444,
+    "new_targets": 4,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-count-reader-progress-closure-checkpoint.json"
+  }
+}

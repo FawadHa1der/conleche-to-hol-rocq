@@ -3498,6 +3498,10 @@ coqc -R . ConLeche SourceTypedRefModifyProgress.v
 coqc -R . ConLeche SourceSchedulerTreeCallerProgress.v
 coqc -R . ConLeche SourceSchedulerTreeInstructionComplete.v
 coqc -R . ConLeche SourceSchedulerLockedTreeCompletion.v
+coqc -R . ConLeche SourceTypedRefTickRuns.v
+coqc -R . ConLeche SourceTypedRefReadersProgress.v
+coqc -R . ConLeche SourceSchedulerCountCallerProgress.v
+coqc -R . ConLeche SourceSchedulerCountInstructionComplete.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -6939,6 +6943,10 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceTypedRefModifyProgress \
   ConLeche.SourceSchedulerTreeCallerProgress \
   ConLeche.SourceSchedulerTreeInstructionComplete \
-  ConLeche.SourceSchedulerLockedTreeCompletion
+  ConLeche.SourceSchedulerLockedTreeCompletion \
+  ConLeche.SourceTypedRefTickRuns \
+  ConLeche.SourceTypedRefReadersProgress \
+  ConLeche.SourceSchedulerCountCallerProgress \
+  ConLeche.SourceSchedulerCountInstructionComplete
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
