@@ -1,0 +1,31 @@
+{
+  "recorded_utc": "2026-11-21T04:28:36.627640+00:00",
+  "status": "full_recursive_kernel_audit_passed",
+  "modules": [
+    "SourceInstallWaitDrive",
+    "SourceDiagnosticPreparedPublication",
+    "SourceDiagnosticHandshakePublication"
+  ],
+  "files": {
+    "rocq/SourceInstallWaitDrive.v": "996d7a33db927066fbc0ca4c87bf88ab92e91a8539bb1301b4af2d3978860e0b",
+    "rocq/SourceDiagnosticPreparedPublication.v": "4c335820fc9e0809ed96b1767d571b029df306da43dcd63ad2ef8d0ae92eb79e",
+    "rocq/SourceDiagnosticHandshakePublication.v": "276fc995d043c4b81601cba8957d0ae0cfa0e83688fcd2ef069e9d1b8add82ac"
+  },
+  "transcription_files": {
+    "verification/runtime/lean-4.35.0/Mutex.lean": "e7f66577077fed41cd6333382263bdda73bdb1aaac230b0cff6033cb3193dd29",
+    "verification/runtime/lean-4.35.0/mutex.cpp": "aaf9f0f22dd0e355a6c779040ca3a06f1ea24c8266a87538673dd1195c655a45",
+    "verification/runtime/lean-4.35.0/MUTEX-SOURCE.json": "40e625871da5655683552680db40b5c5a6f1ce0b0fb6ea5d1d25e38e4b6be47e",
+    "verification/runtime/lean-4.35.0/Promise.lean": "0f9ab86789ac9672d78921a0587a5cecb115abe06781d04471ffe3d52b795845",
+    "verification/runtime/lean-4.35.0/object.cpp": "1dba3476a698ab05f8f0a56c323487755790675046e90219218cb9727658ead4"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "scope": "SourceInstallWaitDrive executes the certified sixteen-round handshake using actual reference replies; all resulting calls expand to checked typed reference histories. SourceDiagnosticPreparedPublication splits the existing actual worker computation at the record store: claim, rich result, promise publication and goodB produce the exact expected packet while the record remains taken. SourceDiagnosticHandshakePublication then runs the concrete record-store/wait protocol, deriving both returned/finished phases, the exact stored worker packet, reset natural-number commitWait, and the enlarged published-slot prefix. Complete source commit self-install/wait dispatch, dependency scheduling/release, statistics, marking/RC, native mutex/task-manager/atomic projection, owner IO, and whole artifact acceptance remain open.",
+  "audit": "Passed independent MAIN3207 full recursive coqchk over all3207 modules; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "module_count": 3207,
+    "checkpoint": "verification/logs/rocq-wait-self-install-closure-checkpoint.json"
+  }
+}

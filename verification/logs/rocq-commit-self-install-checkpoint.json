@@ -1,0 +1,32 @@
+{
+  "recorded_utc": "2026-11-21T04:40:15.662950+00:00",
+  "status": "full_recursive_kernel_audit_passed",
+  "modules": [
+    "SourceDiagnosticClaimedPublication",
+    "SourceDiagnosticCommitAcquire",
+    "SourceDiagnosticSelfInstallState",
+    "SourceDiagnosticSelfCommit",
+    "SourceDiagnosticSelfChecks",
+    "SourceDiagnosticSelfExecution",
+    "SourceDiagnosticSelfFoundation"
+  ],
+  "files": {
+    "rocq/SourceDiagnosticClaimedPublication.v": "60effda6e4f6d4ecb5791d040a0825733a7452444ab55f0d794ec99445c590ea",
+    "rocq/SourceDiagnosticCommitAcquire.v": "18f6169024240d93d703fbb7219280468990054065fcac7096fc7c4e4a9a2207",
+    "rocq/SourceDiagnosticSelfInstallState.v": "1188fa7606fd08ce0cdbaa0632dc3705f8eff189b74ab286f6ae6fe6d7438cc3",
+    "rocq/SourceDiagnosticSelfCommit.v": "b6132f02f2f8a261221675deb5f2b44a9c7d377a8828e32546059745927ece27",
+    "rocq/SourceDiagnosticSelfChecks.v": "d279898f4e81dfaa5e047ace417a4d61340ad93e726370b5ba264d421aa25a37",
+    "rocq/SourceDiagnosticSelfExecution.v": "f9d2fd300585457eadf01f10c614b7542faad426437745469886a40fab34093f",
+    "rocq/SourceDiagnosticSelfFoundation.v": "836038ac10d09fb07dcf85e1ba3f2b6a10227f6803fc2d163f0df76ad7b0de88"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "scope": "Commit acquisition executes actual peek/claim dispatch: done reads return their packet, free reads lead to one successful claim and the claimed install body, and a taken record reaches the explicit wait continuation. The fresh-array invariant proves record-order self-installation always completes: each record is computed, its promise resolved and packet stored only when commit visits it. SourceDiagnosticSelfCommit.serial gives the exact rich serial result including the first failing record; no precomputed packet/reply array is supplied. SelfChecks, SelfExecution and SelfFoundation connect this finite value-control execution to actual typed monitored checking and the constructed primitive foundation. None denotes a suspended/uncompleted acquisition, not an invented source error. General worker/wait continuation dispatch, dependency scheduling/release, marking/RC, statistics/clock IO, native atomic/mutex/task-manager/owner IO and full artifact acceptance remain open. Primitive laws and metatheory remain explicit.",
+  "audit": "Passed independent MAIN3207 full recursive coqchk over all3207 modules; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "module_count": 3207,
+    "checkpoint": "verification/logs/rocq-wait-self-install-closure-checkpoint.json"
+  }
+}

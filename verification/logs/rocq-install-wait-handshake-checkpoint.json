@@ -1,0 +1,37 @@
+{
+  "recorded_utc": "2026-11-21T04:23:12.842229+00:00",
+  "status": "full_recursive_kernel_audit_passed",
+  "modules": [
+    "SourceInstallWaitProtocol",
+    "SourceInstallWaitSafety",
+    "SourceValueRefCalls",
+    "SourceInstallWaitRefs",
+    "SourceInstallWaitRefinement",
+    "SourceInstallWaitExecution"
+  ],
+  "files": {
+    "rocq/SourceInstallWaitProtocol.v": "2f5fdb7ff3b165d162c3fd0b3334fb56678756814a45e015edf3419e3afa9839",
+    "rocq/SourceInstallWaitSafety.v": "2d4d4fc286b078a1bbff8eaf712502b09c0df334977955522c974e6b962c36db",
+    "rocq/SourceValueRefCalls.v": "b2528ddc3e5898d79aae41c2e1d61460a98f424309cc0b699680feda9307ad65",
+    "rocq/SourceInstallWaitRefs.v": "d9cd7691b1e119b09d00bf722c3320b3c82c511df0a6f770774e9f149c9ada27",
+    "rocq/SourceInstallWaitRefinement.v": "534b8cb99213266b4aed873de5034fa4d4c294beac7426dbe294cf4cbee7025c",
+    "rocq/SourceInstallWaitExecution.v": "4f69e170e3e8ca9ecc09803c10a949297e050d8fe1ae47dbcf0502e103fdba46"
+  },
+  "transcription_files": {
+    "verification/runtime/lean-4.35.0/Mutex.lean": "e7f66577077fed41cd6333382263bdda73bdb1aaac230b0cff6033cb3193dd29",
+    "verification/runtime/lean-4.35.0/mutex.cpp": "aaf9f0f22dd0e355a6c779040ca3a06f1ea24c8266a87538673dd1195c655a45",
+    "verification/runtime/lean-4.35.0/MUTEX-SOURCE.json": "40e625871da5655683552680db40b5c5a6f1ce0b0fb6ea5d1d25e38e4b6be47e",
+    "verification/runtime/lean-4.35.0/ST.lean": "4a325615002a1d73094620ace32eef25d812572144e14f55b81a6f18b1ad49b0",
+    "verification/runtime/lean-4.35.0/io.cpp": "c8ef5d102a706d2aae710eac1f2dc9a2b6a81e5245cf5ccb36500973b32aa77f"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "scope": "The exact installAndPublish/waitDone store-load ordering is represented at atomic reference-operation boundaries with explicit mutex ownership, atomic release/enqueue, reacquisition and spurious wakeups. Kernel-evaluated finite certificates prove preservation for all control configurations; the completed installer never leaves commit sleeping. A sixteen-round finite source-order schedule completes every valid handshake state without assuming fairness. Actual get and swap calls implement the record and natural-number commitWait fields (0 or k+1); forward and reverse reference-history refinements derive the handshake invariant and no-lost-wakeup property for constructed histories. The initial taken record is obtained by an actual successful modifyGet claim from a fresh free reference. Native mutex/condition-variable and atomic-memory/reference-count refinement, composition with worker/promise publication and complete scheduling/statistics, owner IO and native artifact acceptance remain open.",
+  "audit": "Passed independent MAIN3207 full recursive coqchk over all3207 modules; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "module_count": 3207,
+    "checkpoint": "verification/logs/rocq-wait-self-install-closure-checkpoint.json"
+  }
+}

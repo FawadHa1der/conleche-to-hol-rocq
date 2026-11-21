@@ -3249,6 +3249,22 @@ coqc -R . ConLeche SourceDiagnosticRuntimeInstall.v
 coqc -R . ConLeche SourceDiagnosticRuntimeChecks.v
 coqc -R . ConLeche SourceDiagnosticRuntimeExecution.v
 coqc -R . ConLeche SourceDiagnosticRuntimeFoundation.v
+coqc -R . ConLeche SourceInstallWaitProtocol.v
+coqc -R . ConLeche SourceInstallWaitSafety.v
+coqc -R . ConLeche SourceValueRefCalls.v
+coqc -R . ConLeche SourceInstallWaitRefs.v
+coqc -R . ConLeche SourceInstallWaitRefinement.v
+coqc -R . ConLeche SourceInstallWaitExecution.v
+coqc -R . ConLeche SourceInstallWaitDrive.v
+coqc -R . ConLeche SourceDiagnosticPreparedPublication.v
+coqc -R . ConLeche SourceDiagnosticHandshakePublication.v
+coqc -R . ConLeche SourceDiagnosticClaimedPublication.v
+coqc -R . ConLeche SourceDiagnosticCommitAcquire.v
+coqc -R . ConLeche SourceDiagnosticSelfInstallState.v
+coqc -R . ConLeche SourceDiagnosticSelfCommit.v
+coqc -R . ConLeche SourceDiagnosticSelfChecks.v
+coqc -R . ConLeche SourceDiagnosticSelfExecution.v
+coqc -R . ConLeche SourceDiagnosticSelfFoundation.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -6441,6 +6457,22 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceDiagnosticRuntimeInstall \
   ConLeche.SourceDiagnosticRuntimeChecks \
   ConLeche.SourceDiagnosticRuntimeExecution \
-  ConLeche.SourceDiagnosticRuntimeFoundation
+  ConLeche.SourceDiagnosticRuntimeFoundation \
+  ConLeche.SourceInstallWaitProtocol \
+  ConLeche.SourceInstallWaitSafety \
+  ConLeche.SourceValueRefCalls \
+  ConLeche.SourceInstallWaitRefs \
+  ConLeche.SourceInstallWaitRefinement \
+  ConLeche.SourceInstallWaitExecution \
+  ConLeche.SourceInstallWaitDrive \
+  ConLeche.SourceDiagnosticPreparedPublication \
+  ConLeche.SourceDiagnosticHandshakePublication \
+  ConLeche.SourceDiagnosticClaimedPublication \
+  ConLeche.SourceDiagnosticCommitAcquire \
+  ConLeche.SourceDiagnosticSelfInstallState \
+  ConLeche.SourceDiagnosticSelfCommit \
+  ConLeche.SourceDiagnosticSelfChecks \
+  ConLeche.SourceDiagnosticSelfExecution \
+  ConLeche.SourceDiagnosticSelfFoundation
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
