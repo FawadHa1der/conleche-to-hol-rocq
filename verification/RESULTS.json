@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-21T09:19:00.516461+00:00",
+  "recorded_utc": "2026-11-21T09:26:26.552184+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -4734,12 +4734,19 @@
       "log": "logs/rocq-cursor-publication-closure-target-kernel.log",
       "manifest": "logs/rocq-cursor-publication-closure-checkpoint.json",
       "scope": "Actual overlapping cursor claims allocate disjoint worker-local block suffixes, and lo increments consume each record at most once, including exact fresh/existing/saturated branch bounds. The combined cursor/counter transition model derives the cursor entitlement used by once-ready; it no longer assumes independent cursor-label freshness. Actual interleaved get/tryTake/set(done) operations preserve installation permission at reference release points, consume publication permission once, and derive at most one actual publication per record. Projection of arbitrary interleaved reference-array events to each record yields a distinct global publication ledger. The permission is source installation control, not a new reference-value guard. Full worker/commit projection into this control, publication-triggered release-frame lifecycle and ready routing, mutex/condition-variable and stop/drain composition, native allocation and marking/reference-counting, remaining HOL semantics and actual compiler/runtime/artifact acceptance remain open. Primitive laws and metatheory remain explicit; no full-port completion is claimed.\n"
+    },
+    "rocq_publication_scheduler_closure": {
+      "command": "Verify3335 prior source/object pairs and703 libraries, compile6 additions and kernel-check every new target; combined closure3341",
+      "exit_code": 0,
+      "log": "logs/rocq-publication-scheduler-closure-target-kernel.log",
+      "manifest": "logs/rocq-publication-scheduler-closure-checkpoint.json",
+      "scope": "Actual interleaved publication-reference history activates each dependency release frame once. The dormant frame equals the exact source initialization; publication activation preserves its invocation-index projection, and later active calls advance that projection without resetting it. Publication, release-frame invocation, worker-local cursor and overlapping counter operations are composed in one transition model, which derives at most one ready reply per record without independent cursor/publication uniqueness or positivity premises. The mutable integration uses direct module references to avoid repeated signature expansion; no prior frozen module changed. Full worker/commit program projection into this combined model, once-only reply delivery and continuation/deferred routing, mutex/condition-variable and stop/drain composition, native allocation/marking/reference-counting, remaining HOL semantics and actual compiler/runtime/artifact acceptance remain open. Primitive laws and metatheory remain explicit; no full-port completion is claimed.\n"
     }
   },
   "latest_source_sha256": {
     ".gitignore": "3825cfb3882e456a024b27ef8b7ae3db89a92ee9a13c1acaa6f24dbb42c3b810",
-    "rocq/verify.sh": "56755744a53003caa099cfb0d0358e0b54700dd50540d8367690dcea245216c9",
-    "rocq/_CoqProject": "05f4b9390580c5e8cd5a7592659a55be7d9bfc6aac17ecfd3ff336d6c591cf9a",
+    "rocq/verify.sh": "1fe58ded194d333a684de593e8fbde4d6552ab4f87f072538d74ec5fe4bfed2e",
+    "rocq/_CoqProject": "9ace29aff14cb2463ef5e58e588d6ba9f44f29cf0878999bd862b8fdda497717",
     "hol-light/build_foundation.sh": "e5243ecd343c6bfec2736918a9c5a7112302cc3e21e96c2b4a2dd22ef595acdd",
     "hol-light/verify.sh": "daf07f234e5d5e19c1d0fb819818c3e4fe4d93b42b0b0f1d04b38aecdcd78a61",
     "hol-light/core_audit.ml": "ff48110179e5731ae4a56aaac6aca230e27392e08b39463342a40e8dca1ea925",
@@ -14187,7 +14194,13 @@
     "rocq/AguaLFrontInductiveObjectListEntry.v": "ebb673c42ae563541aafd4837445929cf3962a72784d44bb2548a4101e67319b",
     "rocq/AguaLFrontInductiveMemberNestedResult.v": "bbaa19d5b3865c8714a3be258a9aa4b6be40dd1e9c6fbe51116b51903504ed7f",
     "verification/x64/checker-front-inductive-nested-member-checkpoint.json": "efdde6297d7e2020b6fcd69ef6780a8893148999e086b364e024a975f0b957d9",
-    "verification/logs/checker-front-inductive-nested-member-target-kernel.log": "278a957bd8544b3dfb42c03dffc24675e049760394c0a92416a2c372f2f0ab7b"
+    "verification/logs/checker-front-inductive-nested-member-target-kernel.log": "278a957bd8544b3dfb42c03dffc24675e049760394c0a92416a2c372f2f0ab7b",
+    "rocq/SourceReleaseFrameLifecycle.v": "cdaa70e20e08579c55ca04818c5955809dd047441f0a42bbba54bf0875587646",
+    "rocq/SourceReleaseFramePreservation.v": "67ca389e90b43c5d48e84b7788999393c118a8ee372e25ad5fe03af5bce538b8",
+    "rocq/SourcePublicationFrameHistory.v": "be07ebce121eb82004e64ef34e113afd4fbe10c5217405c1b0123d8e4496b21c",
+    "rocq/SourcePublicationCountJoin.v": "5c76e8f23b52a2cf8462ebf79ace6e20da302341a27161512af47009518bf771",
+    "rocq/SourcePublicationScheduler.v": "91b45054f34bbaea02efcc0799cb5573293852e57bc5fd9f8d7ccca5469985de",
+    "rocq/SourcePublicationSchedulerReady.v": "503eca871729ea0fb589c7920481df0e2830d092a9f985fda498a5ab7bd6cabf"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -17525,8 +17538,14 @@
     "rocq/SourceInstallPublicationHistory.v": "3c09ef6d0f013b87bd2c13817edb44433f8598fa7a193b2e4211bd5be845748a",
     "rocq/SourceInstallPublicationArray.v": "beacd92221849e8c927a89d2cb107c712f50bcdd8677fbbc21f051374a8519ca",
     "rocq/SourceInstallPublicationLedger.v": "fc5014eaf2f8d36e8635231974bb28f4b073ec59e2a3533de971dcab7902ac54",
-    "rocq/verify.sh": "56755744a53003caa099cfb0d0358e0b54700dd50540d8367690dcea245216c9",
-    "rocq/_CoqProject": "05f4b9390580c5e8cd5a7592659a55be7d9bfc6aac17ecfd3ff336d6c591cf9a"
+    "rocq/SourceReleaseFrameLifecycle.v": "cdaa70e20e08579c55ca04818c5955809dd047441f0a42bbba54bf0875587646",
+    "rocq/SourceReleaseFramePreservation.v": "67ca389e90b43c5d48e84b7788999393c118a8ee372e25ad5fe03af5bce538b8",
+    "rocq/SourcePublicationFrameHistory.v": "be07ebce121eb82004e64ef34e113afd4fbe10c5217405c1b0123d8e4496b21c",
+    "rocq/SourcePublicationCountJoin.v": "5c76e8f23b52a2cf8462ebf79ace6e20da302341a27161512af47009518bf771",
+    "rocq/SourcePublicationScheduler.v": "91b45054f34bbaea02efcc0799cb5573293852e57bc5fd9f8d7ccca5469985de",
+    "rocq/SourcePublicationSchedulerReady.v": "503eca871729ea0fb589c7920481df0e2830d092a9f985fda498a5ab7bd6cabf",
+    "rocq/verify.sh": "1fe58ded194d333a684de593e8fbde4d6552ab4f87f072538d74ec5fe4bfed2e",
+    "rocq/_CoqProject": "9ace29aff14cb2463ef5e58e588d6ba9f44f29cf0878999bd862b8fdda497717"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",
@@ -19526,7 +19545,7 @@
     "kernel_log_sha256": "f738b5fd4b6396170b63760aa457c2adbc91673c2d656fd543117822bf4eb6e1"
   },
   "current_checked_boundaries": {
-    "rocq_main": "logs/rocq-cursor-publication-closure-checkpoint.json",
+    "rocq_main": "logs/rocq-publication-scheduler-closure-checkpoint.json",
     "hol_generated_semantics": "logs/hol-named-recursor-full-checkpoint.json",
     "hol_corrected_prelude": "logs/hol-corrected-foundation-prelude-checkpoint.json",
     "x64_generic": "x64/front-line-rec-checkpoint.json",

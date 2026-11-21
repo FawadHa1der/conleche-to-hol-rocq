@@ -1,0 +1,35 @@
+{
+  "recorded_utc": "2026-11-21T09:23:12.461157+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceReleaseFrameLifecycle",
+    "SourceReleaseFramePreservation",
+    "SourcePublicationFrameHistory",
+    "SourcePublicationCountJoin",
+    "SourcePublicationScheduler",
+    "SourcePublicationSchedulerReady"
+  ],
+  "files": {
+    "rocq/SourceReleaseFrameLifecycle.v": "cdaa70e20e08579c55ca04818c5955809dd047441f0a42bbba54bf0875587646",
+    "rocq/SourceReleaseFramePreservation.v": "67ca389e90b43c5d48e84b7788999393c118a8ee372e25ad5fe03af5bce538b8",
+    "rocq/SourcePublicationFrameHistory.v": "be07ebce121eb82004e64ef34e113afd4fbe10c5217405c1b0123d8e4496b21c",
+    "rocq/SourcePublicationCountJoin.v": "5c76e8f23b52a2cf8462ebf79ace6e20da302341a27161512af47009518bf771",
+    "rocq/SourcePublicationScheduler.v": "91b45054f34bbaea02efcc0799cb5573293852e57bc5fd9f8d7ccca5469985de",
+    "rocq/SourcePublicationSchedulerReady.v": "503eca871729ea0fb589c7920481df0e2830d092a9f985fda498a5ab7bd6cabf"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-publication-scheduler-local-build.log",
+  "local_build_log_sha256": "53d22027ffa6349a322f1934fdcae8527ace467bcd22438fcbdfeceaae67d85c",
+  "scope": "Actual interleaved publication-reference history activates each dependency release frame once. The dormant frame equals the exact source initialization; publication activation preserves its invocation-index projection, and later active calls advance that projection without resetting it. Publication, release-frame invocation, worker-local cursor and overlapping counter operations are composed in one transition model, which derives at most one ready reply per record without independent cursor/publication uniqueness or positivity premises. The mutable integration uses direct module references to avoid repeated signature expansion; no prior frozen module changed. Full worker/commit program projection into this combined model, once-only reply delivery and continuation/deferred routing, mutex/condition-variable and stop/drain composition, native allocation/marking/reference-counting, remaining HOL semantics and actual compiler/runtime/artifact acceptance remain open. Primitive laws and metatheory remain explicit; no full-port completion is claimed.",
+  "audit": "All6 new modules independently kernel-checked with exact3335-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3341,
+    "new_targets": 6,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-publication-scheduler-closure-checkpoint.json"
+  }
+}

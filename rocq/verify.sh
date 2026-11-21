@@ -3393,6 +3393,12 @@ coqc -R . ConLeche SourceInstallPublicationPreservation.v
 coqc -R . ConLeche SourceInstallPublicationHistory.v
 coqc -R . ConLeche SourceInstallPublicationArray.v
 coqc -R . ConLeche SourceInstallPublicationLedger.v
+coqc -R . ConLeche SourceReleaseFrameLifecycle.v
+coqc -R . ConLeche SourceReleaseFramePreservation.v
+coqc -R . ConLeche SourcePublicationFrameHistory.v
+coqc -R . ConLeche SourcePublicationCountJoin.v
+coqc -R . ConLeche SourcePublicationScheduler.v
+coqc -R . ConLeche SourcePublicationSchedulerReady.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -6729,6 +6735,12 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceInstallPublicationPreservation \
   ConLeche.SourceInstallPublicationHistory \
   ConLeche.SourceInstallPublicationArray \
-  ConLeche.SourceInstallPublicationLedger
+  ConLeche.SourceInstallPublicationLedger \
+  ConLeche.SourceReleaseFrameLifecycle \
+  ConLeche.SourceReleaseFramePreservation \
+  ConLeche.SourcePublicationFrameHistory \
+  ConLeche.SourcePublicationCountJoin \
+  ConLeche.SourcePublicationScheduler \
+  ConLeche.SourcePublicationSchedulerReady
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

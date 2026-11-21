@@ -1,0 +1,166 @@
+BUILD SourceReleaseFrameLifecycle
+File "./SourceReleaseFrameLifecycle.v", line 58, characters 2-28:
+Error: key is used in hypothesis Fresh.
+
+EXIT 1 seconds 1.27 peakKiB 630868
+BUILD SourceReleaseFrameLifecycle
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 1.26 peakKiB 687020
+BUILD SourceReleaseFramePreservation
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 1.76 peakKiB 825928
+BUILD SourcePublicationFrameHistory
+File "./SourcePublicationFrameHistory.v", line 45, characters 0-117:
+Error:
+The following term contains unresolved implicit arguments:
+  (fun (key : nat) (event : P.Event ?T ?T0) (slots : list F.Slot) =>
+   match event with
+   | P.Swapped _ _ _ => F.activate rows key slots
+   | _ => Some slots
+   end)
+More precisely: 
+- ?T: Cannot infer the 1st argument of the inductive type (P.Event) of this
+  term in environment:
+  T : Type
+  rows : list (list nat)
+  key : nat
+- ?T0: Cannot infer the 2nd argument of the inductive type (P.Event) of this
+  term in environment:
+  T : Type
+  rows : list (list nat)
+  key : nat
+
+EXIT 1 seconds 4.29 peakKiB 1237552
+BUILD SourcePublicationFrameHistory
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 5.3 peakKiB 1629740
+BUILD SourcePublicationCountJoin
+File "./SourcePublicationCountJoin.v", line 23, characters 40-79:
+Error: The reference SourceInstallPublicationLedger.released was not found
+in the current environment. Did you mean
+SourceInstallPublicationArray.selected,
+SourceInstallPublicationArray.indexed, SourceInstallPublicationArray.same,
+SourceInstallPublicationArray.size, SourceInstallPublicationArray.other,
+SourceInstallPublicationArray.more, SourceInstallPublicationArray.done,
+SourceInstallPublicationArray.Step_sind,
+SourceInstallPublicationArray.Step_ind, SourceInstallPublicationArray.Step,
+SourceInstallPublicationArray.Runs_sind,
+SourceInstallPublicationArray.Runs_ind, SourceInstallPublicationArray.Runs or
+SourceInstallPublicationArray.Event?
+
+EXIT 1 seconds 8.0 peakKiB 2125288
+BUILD SourcePublicationCountJoin
+Closed under the global context
+EXIT 0 seconds 9.58 peakKiB 2600424
+BUILD SourcePublicationScheduler
+RESOURCE STOP rssKiB 3158224 availableKiB 3602580
+EXIT -15 seconds 11.42 peakKiB 3158224
+BUILD SourcePublicationScheduler
+RESOURCE STOP rssKiB 3672824 availableKiB 3183560
+EXIT -15 seconds 17.12 peakKiB 3672824
+BUILD SourcePublicationScheduler
+Chars 220 - 258 [From~Stdlib~Require~Import~Lis...] 0.042 secs (0.034u,0.008s)
+Chars 259 - 546 [From~ConLeche~Require~Import~S...] 3.425 secs (3.024u,0.393s)
+Chars 547 - 568 [Import~ListNotations.] 0. secs (0.u,0.s)
+Chars 569 - 594 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 595 - 629 [Module~SourcePublicationSchedu...] 0. secs (0.u,0.s)
+Chars 630 - 667 [Module~J:=~~SourcePublicationC...] 9.764 secs (9.673u,0.088s)
+Chars 668 - 708 [Module~H:=~~SourcePublicationF...] 6.029 secs (6.008u,0.019s)
+Chars 709 - 747 [Module~F:=~~SourceReleaseFrame...] 2.098 secs (2.087u,0.009s)
+Chars 748 - 788 [Module~A:=~~SourceInstallPubli...] 0.189 secs (0.189u,0.s)
+Chars 789 - 831 [Module~C:=~~SourceInstallPubli...] 0.043 secs (0.043u,0.s)
+Chars 832 - 872 [Module~P:=~~SourceSchedulerCur...] 1.428 secs (1.428u,0.s)
+Chars 873 - 912 [Module~S:=~~SourceSchedulerCal...] 1.548 secs (1.543u,0.004s)
+Chars 913 - 950 [Module~L:=~~SourceSchedulerLab...] 0.043 secs (0.043u,0.s)
+Chars 951 - 984 [Module~R:=~~SourceTypedRefProt...] 0.011 secs (0.011u,0.s)
+Chars 985 - 1001 [Section~Payload.] 0. secs (0.u,0.s)
+Chars 1002 - 1018 [Context~(V~:~Type).] 0. secs (0.u,0.s)
+Chars 1019 - 1128 [Record~State~:=~~mkState{~~~~~...] 0. secs (0.u,0.s)
+Chars 1129 - 1234 [Definition~initial~rows~count~...] 0. secs (0.u,0.s)
+Chars 1235 - 1398 [Definition~Valid~rows~s~:=~~~H...] 0. secs (0.u,0.s)
+Chars 1399 - 1541 [Definition~released~s~next~par...] 0. secs (0.u,0.s)
+Chars 1542 - 2614 [Inductive~Step~rows~n~target~:...] 0.006 secs (0.006u,0.s)
+Chars 2615 - 2881 [Inductive~Runs~rows~n~target~:...] 0.002 secs (0.002u,0.s)
+Chars 2882 - 3040 [Theorem~one~rows~n~target~s~ev...] 0. secs (0.u,0.s)
+Chars 3041 - 3047 [Proof.] 0. secs (0.u,0.s)
+Chars 3049 - 3235 [intros~[Before~Mirror]~Run;~~d...] 0.001 secs (0.001u,0.s)
+Chars 3237 - 3238 [-] 0. secs (0.u,0.s)
+Chars 3239 - 3284 [split;~cbn[records~slots~count...] 0. secs (0.u,0.s)
+Chars 3288 - 3289 [+] 0. secs (0.u,0.s)
+Chars 3290 - 3346 [eapply~H.record;~[~exact~Befor...] 0. secs (0.u,0.s)
+Chars 3350 - 3351 [+] 0. secs (0.u,0.s)
+Chars 3352 - 3439 [rewrite~(J.activation_stutters...] 0. secs (0.u,0.s)
+Chars 3441 - 3442 [-] 0. secs (0.u,0.s)
+Chars 3443 - 3455 [constructor.] 0. secs (0.u,0.s)
+Chars 3457 - 3458 [-] 0. secs (0.u,0.s)
+Chars 3459 - 3570 [split;~cbn[records~slots~count...] 0. secs (0.u,0.s)
+Chars 3572 - 3573 [-] 0. secs (0.u,0.s)
+Chars 3574 - 3612 [eapply~P.more;~[~exact~One~|~c...] 0. secs (0.u,0.s)
+Chars 3614 - 3615 [-] 0. secs (0.u,0.s)
+Chars 3616 - 3716 [split;~~cbn[records~slots~coun...] 0. secs (0.u,0.s)
+Chars 3720 - 3721 [+] 0. secs (0.u,0.s)
+Chars 3722 - 3765 [eapply~H.issued;~[~exact~Befor...] 0. secs (0.u,0.s)
+Chars 3769 - 3770 [+] 0. secs (0.u,0.s)
+Chars 3771 - 3783 [reflexivity.] 0. secs (0.u,0.s)
+Chars 3785 - 3786 [-] 0. secs (0.u,0.s)
+Chars 3787 - 3856 [unfold~released;~eapply~P.more...] 0. secs (0.u,0.s)
+Chars 3860 - 3920 [eapply~J.target_owner;~[~exact...] 0. secs (0.u,0.s)
+Chars 3922 - 3923 [-] 0. secs (0.u,0.s)
+Chars 3924 - 4024 [split;~~cbn[records~slots~coun...] 0. secs (0.u,0.s)
+Chars 4028 - 4029 [+] 0. secs (0.u,0.s)
+Chars 4030 - 4073 [eapply~H.issued;~[~exact~Befor...] 0. secs (0.u,0.s)
+Chars 4077 - 4078 [+] 0. secs (0.u,0.s)
+Chars 4079 - 4091 [reflexivity.] 0. secs (0.u,0.s)
+Chars 4093 - 4094 [-] 0. secs (0.u,0.s)
+Chars 4095 - 4155 [unfold~released;~eapply~P.more...] 0. secs (0.u,0.s)
+Chars 4159 - 4217 [eapply~J.other;~[~exact~Differ...] 0. secs (0.u,0.s)
+Chars 4218 - 4222 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 4223 - 4374 [Lemma~cursor_append~n~target~s...] 0. secs (0.u,0.s)
+Chars 4375 - 4381 [Proof.] 0. secs (0.u,0.s)
+Chars 4383 - 4474 [intro~Run;~induction~Run~as~[s...] 0. secs (0.u,0.s)
+Chars 4476 - 4577 [replace~(S.emit~event~events~+...] 0. secs (0.u,0.s)
+Chars 4579 - 4625 [eapply~P.more;~[~exact~One~|~a...] 0. secs (0.u,0.s)
+Chars 4626 - 4630 [Qed.] 0. secs (0.u,0.s)
+Chars 4631 - 4788 [Theorem~projection~rows~n~targ...] 0. secs (0.u,0.s)
+Chars 4789 - 4795 [Proof.] 0. secs (0.u,0.s)
+Chars 4797 - 4877 [intro~Run;~induction~Run~as~[s...] 0. secs (0.u,0.s)
+Chars 4879 - 4880 [-] 0. secs (0.u,0.s)
+Chars 4881 - 4914 [split;~[~exact~Before~|~constr...] 0. secs (0.u,0.s)
+Chars 4916 - 4917 [-] 0. secs (0.u,0.s)
+Chars 4918 - 5013 [destruct~(one~rows~n~target~s~...] 0. secs (0.u,0.s)
+Chars 5017 - 5124 [split;~~[~exact~After~~|~repla...] 0. secs (0.u,0.s)
+Chars 5128 - 5172 [eapply~cursor_append;~[~exact~...] 0. secs (0.u,0.s)
+Chars 5173 - 5177 [Qed.] 0. secs (0.u,0.s)
+Chars 5178 - 5240 [Theorem~initialized~rows~count...] 0. secs (0.u,0.s)
+Chars 5241 - 5247 [Proof.] 0. secs (0.u,0.s)
+Chars 5249 - 5376 [split;~~[~apply~H.initialized~...] 0. secs (0.u,0.s)
+Chars 5377 - 5381 [Qed.] 0. secs (0.u,0.s)
+Chars 5382 - 5394 [End~Payload.] 0.002 secs (0.002u,0.s)
+Chars 5395 - 5426 [End~SourcePublicationScheduler.] 5.997 secs (5.98u,0.015s)
+Closed under the global context
+Chars 5427 - 5483 [Print~Assumptions~SourcePublic...] 0.143 secs (0.139u,0.003s)
+EXIT 0 seconds 31.55 peakKiB 3363428
+BUILD SourceReleaseFrameLifecycle
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 540460
+BUILD SourceReleaseFramePreservation
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.77 peakKiB 576012
+BUILD SourcePublicationFrameHistory
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 1.02 peakKiB 658072
+BUILD SourcePublicationCountJoin
+Closed under the global context
+EXIT 0 seconds 1.04 peakKiB 687368
+BUILD SourcePublicationScheduler
+Closed under the global context
+EXIT 0 seconds 1.04 peakKiB 723044
+BUILD SourcePublicationSchedulerReady
+Closed under the global context
+EXIT 0 seconds 3.04 peakKiB 1395688
