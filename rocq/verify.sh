@@ -3502,6 +3502,20 @@ coqc -R . ConLeche SourceTypedRefTickRuns.v
 coqc -R . ConLeche SourceTypedRefReadersProgress.v
 coqc -R . ConLeche SourceSchedulerCountCallerProgress.v
 coqc -R . ConLeche SourceSchedulerCountInstructionComplete.v
+coqc -R . ConLeche SourceTypedRefQuiet.v
+coqc -R . ConLeche SourceSchedulerCallerQuiet.v
+coqc -R . ConLeche SourceSchedulerActorQuiet.v
+coqc -R . ConLeche SourceSchedulerCountFramedProgress.v
+coqc -R . ConLeche SourceTypedRefReaderDrain.v
+coqc -R . ConLeche SourceSchedulerCountStageProgress.v
+coqc -R . ConLeche SourceSchedulerTreeFramedProgress.v
+coqc -R . ConLeche SourceSchedulerTreeFramedComplete.v
+coqc -R . ConLeche SourceSchedulerMutexFinite.v
+coqc -R . ConLeche SourceDeferredMutexProjection.v
+coqc -R . ConLeche SourceSchedulerTailFramedProgress.v
+coqc -R . ConLeche SourceDeferredCriticalAdvance.v
+coqc -R . ConLeche SourceSchedulerFramedEntry.v
+coqc -R . ConLeche SourceSchedulerQueueCriticalComplete.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -6947,6 +6961,20 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceTypedRefTickRuns \
   ConLeche.SourceTypedRefReadersProgress \
   ConLeche.SourceSchedulerCountCallerProgress \
-  ConLeche.SourceSchedulerCountInstructionComplete
+  ConLeche.SourceSchedulerCountInstructionComplete \
+  ConLeche.SourceTypedRefQuiet \
+  ConLeche.SourceSchedulerCallerQuiet \
+  ConLeche.SourceSchedulerActorQuiet \
+  ConLeche.SourceSchedulerCountFramedProgress \
+  ConLeche.SourceTypedRefReaderDrain \
+  ConLeche.SourceSchedulerCountStageProgress \
+  ConLeche.SourceSchedulerTreeFramedProgress \
+  ConLeche.SourceSchedulerTreeFramedComplete \
+  ConLeche.SourceSchedulerMutexFinite \
+  ConLeche.SourceDeferredMutexProjection \
+  ConLeche.SourceSchedulerTailFramedProgress \
+  ConLeche.SourceDeferredCriticalAdvance \
+  ConLeche.SourceSchedulerFramedEntry \
+  ConLeche.SourceSchedulerQueueCriticalComplete
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

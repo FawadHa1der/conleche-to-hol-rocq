@@ -1,0 +1,51 @@
+{
+  "recorded_utc": "2026-11-21T13:17:14.524578+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceTypedRefQuiet",
+    "SourceSchedulerCallerQuiet",
+    "SourceSchedulerActorQuiet",
+    "SourceSchedulerCountFramedProgress",
+    "SourceTypedRefReaderDrain",
+    "SourceSchedulerCountStageProgress",
+    "SourceSchedulerTreeFramedProgress",
+    "SourceSchedulerTreeFramedComplete",
+    "SourceSchedulerMutexFinite",
+    "SourceDeferredMutexProjection",
+    "SourceSchedulerTailFramedProgress",
+    "SourceDeferredCriticalAdvance",
+    "SourceSchedulerFramedEntry",
+    "SourceSchedulerQueueCriticalComplete"
+  ],
+  "files": {
+    "rocq/SourceTypedRefQuiet.v": "7d59e2dbd3351ac44e75d2e4bf9a2d9e95b061cb7a3210d424a88b84bbd7f60d",
+    "rocq/SourceSchedulerCallerQuiet.v": "22cd39c139b50f12256625e91e109602075e2de42ec570a0c9e96d7d9fe69f08",
+    "rocq/SourceSchedulerActorQuiet.v": "deca5554947ca861a2f0ba005a81700fe4217e0fdb4ff95641f61e8bd0257f74",
+    "rocq/SourceSchedulerCountFramedProgress.v": "65cd21aca4a1497efe98707ce63f9da42cc305c4d2fb298898c73a3e7cc5ab78",
+    "rocq/SourceTypedRefReaderDrain.v": "ce7059ea0d27529e94503756a9d11e519e87e8ddcf7232f09dbca393a2c3b778",
+    "rocq/SourceSchedulerCountStageProgress.v": "30a9cc0e4356427199463e309f0d4e2079c57db3014c0546ca3ec751a31cc586",
+    "rocq/SourceSchedulerTreeFramedProgress.v": "51954bc4181c751db2862791aa71c7e8af5f1bb5fd04ba2da8d0752770190b38",
+    "rocq/SourceSchedulerTreeFramedComplete.v": "ed8ac9c47a49bb975a1d29b76255ed68d1898039aeeca90987bcbb2e0b91851f",
+    "rocq/SourceSchedulerMutexFinite.v": "267d3fbe30665ed1b02fb9948258efa36910e37797490f7311d2852819cb4c49",
+    "rocq/SourceDeferredMutexProjection.v": "e84525dad71c826f83fba38d52c43d53d3c75d00b15a2a17e0f765b147afd1b1",
+    "rocq/SourceSchedulerTailFramedProgress.v": "f5245403bfc67a69284037e484a40d3f24894bca95165daaa5fe9308cf98b724",
+    "rocq/SourceDeferredCriticalAdvance.v": "63840c05c136c7438abcadc74173a05755f0429f4f61f1ae2a089f8561642cc4",
+    "rocq/SourceSchedulerFramedEntry.v": "c5a64acd1ffb88b07a10a5ccb530cadb2be7282a404073c47b3ff3ce8db0089a",
+    "rocq/SourceSchedulerQueueCriticalComplete.v": "a3829192964c86fc0c2148ee1d465c059d33fe4bfb1adc7fe77363a139bba667"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-framed-queue-completion-local-build.log",
+  "local_build_log_sha256": "13e3fe9d1ca4732b757df99d0ddb9d167cef4f4ee46fe3f793efa5a26f921614",
+  "scope": "The literal queue critical sections now have constructive complete executions after mutex acquisition: computed setup, actual tree and count invocation, physical ticks, exact source resumption, unlock and every requested notification. Insert/pop releases derive the next count permission, and the count release advances the actual critical section exactly once. Count readers may overlap; a read-only drain preserves the critical stage before the writer releases. An actor-position invariant derives actual invocation availability and is preserved by the constructed execution. Constructive notification choice follows from finite mutex support, which is derived from initialized physical histories without classical choice. The component entry still takes the caller-position invariant, tree modify-only history, empty transaction, actual mutex ownership, release-buffer layout, and finite mutex support where notifications are needed. Their initialized-history derivations are checked, but full worker/commit actor-PC and frame correspondence must place these components at their actual program points. Initial unlocked pop reads, mutex acquisition/wait progress, local counter/cursor interleavings, idle/stop/drain behavior, native mutex/atomics/allocation/marking/reference-counting, remaining HOL semantics and compiler/runtime/artifact acceptance remain open. Primitive laws and metatheory remain explicit; no full-port completion or unfair-schedule termination is claimed.",
+  "audit": "All14 new modules independently kernel-checked with exact3444-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3458,
+    "new_targets": 14,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-framed-queue-completion-closure-checkpoint.json"
+  }
+}
