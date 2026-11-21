@@ -1,0 +1,47 @@
+{
+  "recorded_utc": "2026-11-21T08:08:21.875622+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceSchedulerTokenRemoval",
+    "SourceSchedulerTokenConsumption",
+    "SourceSchedulerEventTokens",
+    "SourceSchedulerEventPartition",
+    "SourceSchedulerEventAccounting",
+    "SourceInstallRecordArray",
+    "SourceInstallClaimValues",
+    "SourceInstallClaimOwnership",
+    "SourceInstallOwnershipHistory",
+    "SourceInstallOwnershipRefs",
+    "SourceSchedulerOwnedEvents",
+    "SourceDeferredQueueOwnership"
+  ],
+  "files": {
+    "rocq/SourceSchedulerTokenRemoval.v": "ed3d2a2e4b8e0c5c299e7ff0cd70d2bd2ec601b7ba7ae73ef0626dd910890184",
+    "rocq/SourceSchedulerTokenConsumption.v": "bdc935e4b89e9ff43d1bee2c2d1500e5849e628663b9edbcf05b8694c3784376",
+    "rocq/SourceSchedulerEventTokens.v": "43a3649edcd8e0c8e9a9eb04f65d9a1372af045b52969efa044909e84e05bfd5",
+    "rocq/SourceSchedulerEventPartition.v": "604f8bde4e0c0202a9bac236af93e7c35a07fb6910633cb509180006617770dc",
+    "rocq/SourceSchedulerEventAccounting.v": "c894a4d4cd3918ebff1e5c6a3cddf5f6312bb25d67107fa8fe4a2549f778f432",
+    "rocq/SourceInstallRecordArray.v": "079cdf830a5f825d62005feb13235b2a7cae70771d4e8ceb1a37ecaf380d9351",
+    "rocq/SourceInstallClaimValues.v": "01899a4bfd9cf5587c7aaf1e9500a0e0a2a7cef9af6f903e2005a1b7b3634fa8",
+    "rocq/SourceInstallClaimOwnership.v": "776f8ea87c0c83842658b66c5acaae6f198ee6e92514afa83914417ec9928b78",
+    "rocq/SourceInstallOwnershipHistory.v": "298c1e77b1d37694223a794287e3cdc4dd04a239d7504eff587eff9883fc1d1c",
+    "rocq/SourceInstallOwnershipRefs.v": "ccfe1ec424564c5f70b62c7dd1fa6330429833275f80d89521788985b5a04383",
+    "rocq/SourceSchedulerOwnedEvents.v": "68ca7816ce482bbf9e3e4336563445aa249436a2dda54fbfc172181ff96768f8",
+    "rocq/SourceDeferredQueueOwnership.v": "72bddf89446553003e9e945e4d95a4d6f87cf7607e1a91ff321d7eadd60f9a7b"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-scheduler-ownership-local-build.log",
+  "local_build_log_sha256": "d5238139ddda775228588acf9ef5f83d1c9ebb2673465cc3a7a2e157d4992d1e",
+  "scope": "Actual source dependency tokens are distinct; their removal and actual typed counter calls derive positivity and at most one ready reply per record from a unique event projection. Cursor/publication event selection is connected to the computed reverse graph. Indexed source tryTake/store/peek calls refine the record arrays, and the exact source value callback plus an installation ownership controller prove at most one completion per record; actual reference calls construct that controller projection. Merging its completion history with the actual cursor history derives event uniqueness under the stated projection equalities. Unique enqueue ownership and the retained queue-key subset derive the freshness needed by actual deferred tree/counter calls. Full worker/commit projection into this controller, per-record interleaving of release walks and token emission, once-ready routing to continuations/deferred batches, mutex/condition-variable and stop/drain composition, native task/ref allocation and marking/RC, HOL semantic and compiler/runtime/artifact acceptance remain open. No full-port completion is claimed.",
+  "audit": "All12 new modules independently kernel-checked with exact3299-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3311,
+    "new_targets": 12,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-scheduler-ownership-closure-checkpoint.json"
+  }
+}

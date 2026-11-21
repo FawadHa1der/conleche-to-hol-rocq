@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-21T08:37:40.232155+00:00",
+  "recorded_utc": "2026-11-21T08:39:03.138011+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -4713,12 +4713,19 @@
       "log": "logs/rocq-deferred-tree-closure-kernel.log",
       "manifest": "logs/rocq-deferred-tree-closure-checkpoint.json",
       "scope": "Exact pinned Std TreeSet Nat/unit insertion, contains, minimum, min/max extraction, glue, erase, cached-size balance and search ordering are implemented and proved; every proof-eliminated impossible branch is excluded by the actual balance preconditions. Cardinality, membership, uniqueness, minimum choice and precise removal are derived. Deferred release fold, typed reference enqueue/counter increment, counter fast-path read, minimum/erase modifyGet and conditional counter decrement execute in source order and preserve tree/count agreement at completed critical sections. Freshness of enqueued records is an explicit boundary obligation to be derived from global scheduler token ownership. Mutex/condition-variable interleavings, allocation/reference identity/native atomic projection, global worker coordination and actual compiler/runtime acceptance remain open; no full-port completion is claimed.\n"
+    },
+    "rocq_scheduler_ownership_closure": {
+      "command": "Verify3299 prior source/object pairs and703 libraries, compile12 additions and kernel-check every new target; combined closure3311",
+      "exit_code": 0,
+      "log": "logs/rocq-scheduler-ownership-closure-target-kernel.log",
+      "manifest": "logs/rocq-scheduler-ownership-closure-checkpoint.json",
+      "scope": "Actual source dependency tokens are distinct; their removal and actual typed counter calls derive positivity and at most one ready reply per record from a unique event projection. Cursor/publication event selection is connected to the computed reverse graph. Indexed source tryTake/store/peek calls refine the record arrays, and the exact source value callback plus an installation ownership controller prove at most one completion per record; actual reference calls construct that controller projection. Merging its completion history with the actual cursor history derives event uniqueness under the stated projection equalities. Unique enqueue ownership and the retained queue-key subset derive the freshness needed by actual deferred tree/counter calls. Full worker/commit projection into this controller, per-record interleaving of release walks and token emission, once-ready routing to continuations/deferred batches, mutex/condition-variable and stop/drain composition, native task/ref allocation and marking/RC, HOL semantic and compiler/runtime/artifact acceptance remain open. No full-port completion is claimed.\n"
     }
   },
   "latest_source_sha256": {
     ".gitignore": "3825cfb3882e456a024b27ef8b7ae3db89a92ee9a13c1acaa6f24dbb42c3b810",
-    "rocq/verify.sh": "4e0a825ec62ea1aaa4a9f2328481dced35802b029aaaad1793195e1cf4afbc7e",
-    "rocq/_CoqProject": "3f1ab735be322cecf3b388cf753645e69fef015e310a88a5a6c92a9a5b198296",
+    "rocq/verify.sh": "28440409b6df7e2ba7e5f8ed4970d033321e938a76c2dfba817b48973eac82b8",
+    "rocq/_CoqProject": "bd16205307ef9e393943746c8289b8620bd14e1b2019166a54f5974255a3fc2e",
     "hol-light/build_foundation.sh": "e5243ecd343c6bfec2736918a9c5a7112302cc3e21e96c2b4a2dd22ef595acdd",
     "hol-light/verify.sh": "d8f739afb4f51186ba86086f3b3805cfcd0ab8d94bdf7127bcddf2e5f925f6b8",
     "hol-light/core_audit.ml": "ff48110179e5731ae4a56aaac6aca230e27392e08b39463342a40e8dca1ea925",
@@ -14067,7 +14074,19 @@
     "rocq/AguaLFrontInductiveFieldAllocCode.v": "ff4988748516e69571bcb8d108297091975018b2c860644fa2e4d897461c3892",
     "rocq/AguaLFrontInductiveFieldAllocExecution.v": "5cd6b3a83d887e0858d68676f8c0d51e57eaa672b8a70548bb60c8e2c47a5fa5",
     "verification/x64/checker-front-inductive-list-fields-checkpoint.json": "ca172c6cf3c3f4af0c48f5bcdfa6ef58af7ec1e290c8fa0355edcdf6aeb805df",
-    "verification/logs/checker-front-inductive-list-fields-target-kernel.log": "bf35378593c49808b407477ba373a01edcdb472cb07e5a50c3970d2f02396464"
+    "verification/logs/checker-front-inductive-list-fields-target-kernel.log": "bf35378593c49808b407477ba373a01edcdb472cb07e5a50c3970d2f02396464",
+    "rocq/SourceSchedulerTokenRemoval.v": "ed3d2a2e4b8e0c5c299e7ff0cd70d2bd2ec601b7ba7ae73ef0626dd910890184",
+    "rocq/SourceSchedulerTokenConsumption.v": "bdc935e4b89e9ff43d1bee2c2d1500e5849e628663b9edbcf05b8694c3784376",
+    "rocq/SourceSchedulerEventTokens.v": "43a3649edcd8e0c8e9a9eb04f65d9a1372af045b52969efa044909e84e05bfd5",
+    "rocq/SourceSchedulerEventPartition.v": "604f8bde4e0c0202a9bac236af93e7c35a07fb6910633cb509180006617770dc",
+    "rocq/SourceSchedulerEventAccounting.v": "c894a4d4cd3918ebff1e5c6a3cddf5f6312bb25d67107fa8fe4a2549f778f432",
+    "rocq/SourceInstallRecordArray.v": "079cdf830a5f825d62005feb13235b2a7cae70771d4e8ceb1a37ecaf380d9351",
+    "rocq/SourceInstallClaimValues.v": "01899a4bfd9cf5587c7aaf1e9500a0e0a2a7cef9af6f903e2005a1b7b3634fa8",
+    "rocq/SourceInstallClaimOwnership.v": "776f8ea87c0c83842658b66c5acaae6f198ee6e92514afa83914417ec9928b78",
+    "rocq/SourceInstallOwnershipHistory.v": "298c1e77b1d37694223a794287e3cdc4dd04a239d7504eff587eff9883fc1d1c",
+    "rocq/SourceInstallOwnershipRefs.v": "ccfe1ec424564c5f70b62c7dd1fa6330429833275f80d89521788985b5a04383",
+    "rocq/SourceSchedulerOwnedEvents.v": "68ca7816ce482bbf9e3e4336563445aa249436a2dda54fbfc172181ff96768f8",
+    "rocq/SourceDeferredQueueOwnership.v": "72bddf89446553003e9e945e4d95a4d6f87cf7607e1a91ff321d7eadd60f9a7b"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -17369,8 +17388,20 @@
     "rocq/SourceTypedRefCalls.v": "f67d865c1e1fe798980fddba52cadca9f91b5b78c929302bbbe71b897e65a99f",
     "rocq/SourceDeferredRefCalls.v": "bb16b95969a83cf55ea33643e0de71d0db400db299697a455d6a49b242a78ba9",
     "rocq/SourceDeferredQueue.v": "dbd8ec67946f1157b86d2ad745cbfebb6dc022b997c098f98f8b7deb0b8c7132",
-    "rocq/verify.sh": "4e0a825ec62ea1aaa4a9f2328481dced35802b029aaaad1793195e1cf4afbc7e",
-    "rocq/_CoqProject": "3f1ab735be322cecf3b388cf753645e69fef015e310a88a5a6c92a9a5b198296"
+    "rocq/SourceSchedulerTokenRemoval.v": "ed3d2a2e4b8e0c5c299e7ff0cd70d2bd2ec601b7ba7ae73ef0626dd910890184",
+    "rocq/SourceSchedulerTokenConsumption.v": "bdc935e4b89e9ff43d1bee2c2d1500e5849e628663b9edbcf05b8694c3784376",
+    "rocq/SourceSchedulerEventTokens.v": "43a3649edcd8e0c8e9a9eb04f65d9a1372af045b52969efa044909e84e05bfd5",
+    "rocq/SourceSchedulerEventPartition.v": "604f8bde4e0c0202a9bac236af93e7c35a07fb6910633cb509180006617770dc",
+    "rocq/SourceSchedulerEventAccounting.v": "c894a4d4cd3918ebff1e5c6a3cddf5f6312bb25d67107fa8fe4a2549f778f432",
+    "rocq/SourceInstallRecordArray.v": "079cdf830a5f825d62005feb13235b2a7cae70771d4e8ceb1a37ecaf380d9351",
+    "rocq/SourceInstallClaimValues.v": "01899a4bfd9cf5587c7aaf1e9500a0e0a2a7cef9af6f903e2005a1b7b3634fa8",
+    "rocq/SourceInstallClaimOwnership.v": "776f8ea87c0c83842658b66c5acaae6f198ee6e92514afa83914417ec9928b78",
+    "rocq/SourceInstallOwnershipHistory.v": "298c1e77b1d37694223a794287e3cdc4dd04a239d7504eff587eff9883fc1d1c",
+    "rocq/SourceInstallOwnershipRefs.v": "ccfe1ec424564c5f70b62c7dd1fa6330429833275f80d89521788985b5a04383",
+    "rocq/SourceSchedulerOwnedEvents.v": "68ca7816ce482bbf9e3e4336563445aa249436a2dda54fbfc172181ff96768f8",
+    "rocq/SourceDeferredQueueOwnership.v": "72bddf89446553003e9e945e4d95a4d6f87cf7607e1a91ff321d7eadd60f9a7b",
+    "rocq/verify.sh": "28440409b6df7e2ba7e5f8ed4970d033321e938a76c2dfba817b48973eac82b8",
+    "rocq/_CoqProject": "bd16205307ef9e393943746c8289b8620bd14e1b2019166a54f5974255a3fc2e"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",
@@ -19339,7 +19370,7 @@
     "kernel_log_sha256": "f738b5fd4b6396170b63760aa457c2adbc91673c2d656fd543117822bf4eb6e1"
   },
   "current_checked_boundaries": {
-    "rocq_main": "logs/rocq-deferred-tree-closure-checkpoint.json",
+    "rocq_main": "logs/rocq-scheduler-ownership-closure-checkpoint.json",
     "hol_generated_semantics": "logs/hol-recursor-value-full-checkpoint.json",
     "hol_corrected_prelude": "logs/hol-corrected-foundation-prelude-checkpoint.json",
     "x64_generic": "x64/front-line-rec-checkpoint.json",

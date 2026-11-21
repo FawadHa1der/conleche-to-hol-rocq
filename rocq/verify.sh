@@ -3357,6 +3357,18 @@ coqc -R . ConLeche SourceDeferredTreeBatch.v
 coqc -R . ConLeche SourceTypedRefCalls.v
 coqc -R . ConLeche SourceDeferredRefCalls.v
 coqc -R . ConLeche SourceDeferredQueue.v
+coqc -R . ConLeche SourceSchedulerTokenRemoval.v
+coqc -R . ConLeche SourceSchedulerTokenConsumption.v
+coqc -R . ConLeche SourceSchedulerEventTokens.v
+coqc -R . ConLeche SourceSchedulerEventPartition.v
+coqc -R . ConLeche SourceSchedulerEventAccounting.v
+coqc -R . ConLeche SourceInstallRecordArray.v
+coqc -R . ConLeche SourceInstallClaimValues.v
+coqc -R . ConLeche SourceInstallClaimOwnership.v
+coqc -R . ConLeche SourceInstallOwnershipHistory.v
+coqc -R . ConLeche SourceInstallOwnershipRefs.v
+coqc -R . ConLeche SourceSchedulerOwnedEvents.v
+coqc -R . ConLeche SourceDeferredQueueOwnership.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -6657,6 +6669,18 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceDeferredTreeBatch \
   ConLeche.SourceTypedRefCalls \
   ConLeche.SourceDeferredRefCalls \
-  ConLeche.SourceDeferredQueue
+  ConLeche.SourceDeferredQueue \
+  ConLeche.SourceSchedulerTokenRemoval \
+  ConLeche.SourceSchedulerTokenConsumption \
+  ConLeche.SourceSchedulerEventTokens \
+  ConLeche.SourceSchedulerEventPartition \
+  ConLeche.SourceSchedulerEventAccounting \
+  ConLeche.SourceInstallRecordArray \
+  ConLeche.SourceInstallClaimValues \
+  ConLeche.SourceInstallClaimOwnership \
+  ConLeche.SourceInstallOwnershipHistory \
+  ConLeche.SourceInstallOwnershipRefs \
+  ConLeche.SourceSchedulerOwnedEvents \
+  ConLeche.SourceDeferredQueueOwnership
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
