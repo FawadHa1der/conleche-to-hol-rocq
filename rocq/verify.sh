@@ -3478,6 +3478,18 @@ coqc -R . ConLeche SourceSchedulerDeferredCallerState.v
 coqc -R . ConLeche SourceSchedulerDeferredCallerSteps.v
 coqc -R . ConLeche SourceSchedulerDeferredCallerPreservation.v
 coqc -R . ConLeche SourceSchedulerDeferredCallerExecution.v
+coqc -R . ConLeche SourceDeferredCallerResults.v
+coqc -R . ConLeche SourceSchedulerReleaseCallerEndpoint.v
+coqc -R . ConLeche SourceDeferredPopEntry.v
+coqc -R . ConLeche SourceSchedulerRawPopOrigin.v
+coqc -R . ConLeche SourceSchedulerReadyMonotone.v
+coqc -R . ConLeche SourceDeferredTreeReplyStep.v
+coqc -R . ConLeche SourceSchedulerTreePhysicalOrigin.v
+coqc -R . ConLeche SourceSchedulerPopReplyOrigin.v
+coqc -R . ConLeche SourceDeferredCallerEventReady.v
+coqc -R . ConLeche SourceSchedulerTreeCallerOrigin.v
+coqc -R . ConLeche SourceSchedulerOtherCallerTraces.v
+coqc -R . ConLeche SourceSchedulerCallerResultTrace.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -6899,6 +6911,18 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceSchedulerDeferredCallerState \
   ConLeche.SourceSchedulerDeferredCallerSteps \
   ConLeche.SourceSchedulerDeferredCallerPreservation \
-  ConLeche.SourceSchedulerDeferredCallerExecution
+  ConLeche.SourceSchedulerDeferredCallerExecution \
+  ConLeche.SourceDeferredCallerResults \
+  ConLeche.SourceSchedulerReleaseCallerEndpoint \
+  ConLeche.SourceDeferredPopEntry \
+  ConLeche.SourceSchedulerRawPopOrigin \
+  ConLeche.SourceSchedulerReadyMonotone \
+  ConLeche.SourceDeferredTreeReplyStep \
+  ConLeche.SourceSchedulerTreePhysicalOrigin \
+  ConLeche.SourceSchedulerPopReplyOrigin \
+  ConLeche.SourceDeferredCallerEventReady \
+  ConLeche.SourceSchedulerTreeCallerOrigin \
+  ConLeche.SourceSchedulerOtherCallerTraces \
+  ConLeche.SourceSchedulerCallerResultTrace
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

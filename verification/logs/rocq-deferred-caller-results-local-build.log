@@ -1,0 +1,90 @@
+BUILD SourceDeferredCallerResults
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.26 peakKiB 191652
+BUILD SourceSchedulerReleaseCallerEndpoint
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.79 peakKiB 1555048
+BUILD SourceDeferredPopEntry
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 439208
+BUILD SourceSchedulerRawPopOrigin
+Closed under the global context
+EXIT 0 seconds 3.27 peakKiB 1520980
+BUILD SourceSchedulerReadyMonotone
+File "./SourceSchedulerReadyMonotone.v", line 47, characters 57-91:
+Error: The reference SourceSchedulerDeferredLock.finish was not found
+in the current environment. Did you mean
+SourceSchedulerRawDeferredFinish.finish,
+SourceSchedulerRawDeferredFinish.finished,
+SourceSchedulerReleaseRouting.finish or
+SourceSchedulerRawDeferredExecution.finish?
+
+EXIT 1 seconds 3.04 peakKiB 1503940
+BUILD SourceSchedulerReadyMonotone
+Closed under the global context
+EXIT 0 seconds 3.05 peakKiB 1504280
+BUILD SourceDeferredTreeReplyStep
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 442148
+BUILD SourceSchedulerTreePhysicalOrigin
+Closed under the global context
+EXIT 0 seconds 3.04 peakKiB 1504568
+BUILD SourceSchedulerPopReplyOrigin
+Closed under the global context
+EXIT 0 seconds 3.27 peakKiB 1545976
+BUILD SourceDeferredCallerEventReady
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 209484
+BUILD SourceSchedulerTreeCallerOrigin
+File "./SourceSchedulerTreeCallerOrigin.v", line 66, characters 5-116:
+Error:
+In environment
+V : Type
+who : nat
+hash : Syntax.Name -> nat
+base : SourceDeferredBase.SourceDeferredBase.BaseIdx
+gate : nat
+ds : list Syntax.Declaration
+jobs : nat
+s : SourceSchedulerTreeModifyCaller.State V
+Before : Origin hash base gate ds jobs s
+next : option nat -> SourceDeferredCallerProgram.Program
+answer : option nat
+At :
+  SourceSchedulerTreeModifyCaller.control V s =
+  SourceSchedulerTreeModifyCaller.RemovePending next
+Reply :
+  SourceTypedRefProtocol.threads
+    (SourceDeferredConcurrentRefs.tree_ref
+       (SourceSchedulerRawDeferredState.raw V
+          (SourceSchedulerTreeModifyCaller.shared V s)))
+    who =
+  SourceTypedRefProtocol.Returned (inr (inr answer))
+Unable to unify "Forall ?P (?x :: ?l)" with
+ "Forall
+    (SourceDeferredCallerEventReady.Allowed
+       (SourceSchedulerReadyMonotone.Ready V
+          (SourceSchedulerRawDeferredState.routing V
+             (SourceSchedulerTreeModifyCaller.shared V
+                {|
+                  SourceSchedulerTreeModifyCaller.shared :=
+                    SourceSchedulerTreeModifyCaller.shared V s;
+                  SourceSchedulerTreeModifyCaller.control :=
+                    SourceSchedulerTreeModifyCaller.Running (next answer)
+                |}))))
+    []".
+
+EXIT 1 seconds 3.03 peakKiB 1506236
+BUILD SourceSchedulerTreeCallerOrigin
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.29 peakKiB 1544316
+BUILD SourceSchedulerOtherCallerTraces
+Closed under the global context
+EXIT 0 seconds 2.8 peakKiB 1506016
+BUILD SourceSchedulerCallerResultTrace
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.53 peakKiB 1555000
