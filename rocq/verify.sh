@@ -3399,6 +3399,15 @@ coqc -R . ConLeche SourcePublicationFrameHistory.v
 coqc -R . ConLeche SourcePublicationCountJoin.v
 coqc -R . ConLeche SourcePublicationScheduler.v
 coqc -R . ConLeche SourcePublicationSchedulerReady.v
+coqc -R . ConLeche SourceTypedRefThreadFrames.v
+coqc -R . ConLeche SourceSchedulerReplyMailbox.v
+coqc -R . ConLeche SourceSchedulerReplyPreservation.v
+coqc -R . ConLeche SourceSchedulerReplySteps.v
+coqc -R . ConLeche SourceSchedulerReplyHistory.v
+coqc -R . ConLeche SourceSchedulerReadyDelivery.v
+coqc -R . ConLeche SourceSchedulerReplyMirror.v
+coqc -R . ConLeche SourceSchedulerReplyInstrumentation.v
+coqc -R . ConLeche SourceSchedulerDeliveredExecution.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -6741,6 +6750,15 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePublicationFrameHistory \
   ConLeche.SourcePublicationCountJoin \
   ConLeche.SourcePublicationScheduler \
-  ConLeche.SourcePublicationSchedulerReady
+  ConLeche.SourcePublicationSchedulerReady \
+  ConLeche.SourceTypedRefThreadFrames \
+  ConLeche.SourceSchedulerReplyMailbox \
+  ConLeche.SourceSchedulerReplyPreservation \
+  ConLeche.SourceSchedulerReplySteps \
+  ConLeche.SourceSchedulerReplyHistory \
+  ConLeche.SourceSchedulerReadyDelivery \
+  ConLeche.SourceSchedulerReplyMirror \
+  ConLeche.SourceSchedulerReplyInstrumentation \
+  ConLeche.SourceSchedulerDeliveredExecution
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
