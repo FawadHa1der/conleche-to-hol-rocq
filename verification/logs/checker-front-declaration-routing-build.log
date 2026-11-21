@@ -1,0 +1,755 @@
+CHECK AguaCheckerFrontDeclRouting
+Chars 1 - 82 [From~Stdlib~Require~Import~Lis...] 0.128 secs (0.107u,0.02s)
+Chars 83 - 440 [From~ConLeche~Require~Import~X...] 0.094 secs (0.081u,0.013s)
+Chars 441 - 708 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 709 - 733 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 734 - 753 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 754 - 779 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 780 - 853 [Theorem~checker_decl_tag_defin...] 0. secs (0.u,0.s)
+Chars 854 - 860 [Proof.] 0. secs (0.u,0.s)
+Chars 861 - 884 [vm_compute;~reflexivity.] 0.021 secs (0.021u,0.s)
+Chars 885 - 889 [Qed.] 0.004 secs (0.004u,0.s)
+Chars 890 - 967 [Theorem~checker_decl_value_def...] 0. secs (0.u,0.s)
+Chars 968 - 974 [Proof.] 0. secs (0.u,0.s)
+Chars 975 - 998 [vm_compute;~reflexivity.] 0.036 secs (0.035u,0.s)
+Chars 999 - 1003 [Qed.] 0.006 secs (0.006u,0.s)
+Chars 1004 - 1098 [Theorem~checker_decl_tag_looku...] 0. secs (0.u,0.s)
+Chars 1099 - 1105 [Proof.] 0. secs (0.u,0.s)
+Chars 1106 - 1167 [rewrite~<-~checker_decl_tag_de...] 1.024 secs (1.012u,0.008s)
+Chars 1168 - 1172 [Qed.] 0.006 secs (0.006u,0.s)
+Chars 1173 - 1270 [Theorem~checker_decl_value_loo...] 0. secs (0.u,0.s)
+Chars 1271 - 1277 [Proof.] 0. secs (0.u,0.s)
+Chars 1278 - 1341 [rewrite~<-~checker_decl_value_...] 0.043 secs (0.04u,0.001s)
+Chars 1342 - 1346 [Qed.] 0.006 secs (0.006u,0.s)
+Chars 1347 - 1415 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 1416 - 1650 [Theorem~checker_decl_tag_resul...] 0.001 secs (0.001u,0.s)
+Chars 1651 - 1657 [Proof.] 0. secs (0.u,0.s)
+Chars 1659 - 1683 [destruct~fuel~as~[|~fuel].] 0. secs (0.u,0.s)
+Chars 1685 - 1686 [-] 0. secs (0.u,0.s)
+Chars 1687 - 1766 [unfold~invoke~at~1;~rewrite~ch...] 0.001 secs (0.001u,0.s)
+Chars 1768 - 1769 [-] 0. secs (0.u,0.s)
+Chars 1770 - 2119 [intro~Run;~destruct~kind;~cbn[...] 0.074 secs (0.074u,0.s)
+Chars 2120 - 2124 [Qed.] 0.052 secs (0.051u,0.s)
+Chars 2125 - 2727 [Theorem~checker_decl_value_sou...] 0.003 secs (0.003u,0.s)
+Chars 2728 - 2734 [Proof.] 0. secs (0.u,0.s)
+Chars 2736 - 2783 [intros~Size~Source~Run;~destru...] 0. secs (0.u,0.s)
+Chars 2785 - 2786 [{] 0. secs (0.u,0.s)
+Chars 2787 - 2888 [unfold~invoke~at~1~in~Run;~rew...] 0. secs (0.u,0.s)
+Chars 2889 - 2890 [}] 0. secs (0.u,0.s)
+Chars 2892 - 3162 [destruct~kind;~cbn[ordinaryKey...] 0.093 secs (0.093u,0.s)
+Chars 3164 - 3704 [all:~~match~type~of~Source~wit...] 0.074 secs (0.074u,0.s)
+Chars 3706 - 3751 [all:~repeat~progress~normalize...] 0.008 secs (0.008u,0.s)
+Chars 3753 - 4192 [all:~~match~type~of~Source~wit...] 0.29 secs (0.287u,0.001s)
+Chars 4194 - 4239 [all:~repeat~progress~normalize...] 0.01 secs (0.01u,0.s)
+Chars 4241 - 4373 [all:~~destruct~s;~injection~Ru...] 0.028 secs (0.028u,0.s)
+Chars 4375 - 4589 [all:~~match~type~of~Source~wit...] 0.003 secs (0.003u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaCheckerFrontDeclRouting.v", line 73, characters 28-29:
+Error: Cannot infer this placeholder of type "mem" in
+environment:
+fuel : nat
+heap0 : mem
+locals0 : nat -> word
+position : word
+index : nat
+record : DeclRec
+ending : nat
+tag, n, ps, ty, value, hint, height, flags : word
+Size :
+  Z.of_nat
+    (Datatypes.length
+       (AguaL.bytes (heap {| heap := heap0; locals := locals0 |}) 243)) +
+  4 < wordModulus
+Source :
+  ordinaryReader OrdinaryAxiom
+    (frontInput (heap {| heap := heap0; locals := locals0 |})) index =
+  Success record ending
+object : list word
+Codes :
+  invoke AguaCheckerSourceProgram (exec AguaCheckerSourceProgram fuel)
+    "decl_code" [W (Z.of_nat 4)]
+    (setLoc
+       (setLoc
+          (setLoc
+             (setLoc
+                (setLoc
+                   (setLoc
+                      (setLoc
+                         (setLoc
+                            {|
+                              heap :=
+                                heap {| heap := heap0; locals := locals0 |};
+                              locals :=
+                                localsInit
+                                  [position; W (Z.of_nat 4);
+                                   W (Z.of_nat index); tag; n; ps; ty; value;
+                                   hint; height; flags]
+                            |} 11 (hd (W 0) object))
+                         4 (hd (W 0) (tl object)))
+                      5 (hd (W 0) (tl (tl object))))
+                   6 (hd (W 0) (tl (tl (tl object)))))
+                7 (hd (W 0) (tl (tl (tl (tl object))))))
+             8 (hd (W 0) (tl (tl (tl (tl (tl object)))))))
+          9 (hd (W 0) (tl (tl (tl (tl (tl (tl object))))))))
+       10 (hd (W 0) (tl (tl (tl (tl (tl (tl (tl object))))))))) =
+  Ok
+    ([ordinaryTag OrdinaryAxiom],
+     setLoc
+       (setLoc
+          (setLoc
+             (setLoc
+                (setLoc
+                   (setLoc
+                      (setLoc
+                         (setLoc
+                            {|
+                              heap :=
+                                heap {| heap := heap0; locals := locals0 |};
+                              locals :=
+                                localsInit
+                                  [position; W (Z.of_nat 4);
+                                   W (Z.of_nat index); tag; n; ps; ty; value;
+                                   hint; height; flags]
+                            |} 11 (hd (W 0) object))
+                         4 (hd (W 0) (tl object)))
+                      5 (hd (W 0) (tl (tl object))))
+                   6 (hd (W 0) (tl (tl (tl object)))))
+                7 (hd (W 0) (tl (tl (tl (tl object))))))
+             8 (hd (W 0) (tl (tl (tl (tl (tl object)))))))
+          9 (hd (W 0) (tl (tl (tl (tl (tl (tl object))))))))
+       10 (hd (W 0) (tl (tl (tl (tl (tl (tl (tl object)))))))))
+Object :
+  invoke AguaCheckerSourceProgram (exec AguaCheckerSourceProgram fuel)
+    "rec_decl_obj" [W (Z.of_nat index)]
+    {|
+      heap := heap {| heap := heap0; locals := locals0 |};
+      locals :=
+        localsInit
+          [position; W (Z.of_nat 4); W (Z.of_nat index); tag; n; ps; ty;
+           value; hint; height; flags]
+    |} =
+  Ok
+    (object,
+     {|
+       heap := heap {| heap := heap0; locals := locals0 |};
+       locals :=
+         localsInit
+           [position; W (Z.of_nat 4); W (Z.of_nat index); tag; n; ps; ty;
+            value; hint; height; flags]
+     |})
+Header : hd (W 0) object = W (Z.of_nat ending)
+Payload :
+  DeclarationPayload
+    (heap
+       {|
+         heap := heap {| heap := heap0; locals := locals0 |};
+         locals :=
+           localsInit
+             [position; W (Z.of_nat 4); W (Z.of_nat index); tag; n; ps; ty;
+              value; hint; height; flags]
+       |})
+    object record
+
+EXIT AguaCheckerFrontDeclRouting 1; seconds 2.10; peakKiB 341520; minAvailableKiB 6073028
+CHECK AguaCheckerFrontDeclRouting
+Chars 1 - 82 [From~Stdlib~Require~Import~Lis...] 0.151 secs (0.125u,0.024s)
+Chars 83 - 440 [From~ConLeche~Require~Import~X...] 0.116 secs (0.096u,0.019s)
+Chars 441 - 708 [Import~ListNotations~X64Words~...] 0.001 secs (0.u,0.001s)
+Chars 709 - 733 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 734 - 753 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 754 - 779 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 780 - 853 [Theorem~checker_decl_tag_defin...] 0. secs (0.u,0.s)
+Chars 854 - 860 [Proof.] 0. secs (0.u,0.s)
+Chars 861 - 884 [vm_compute;~reflexivity.] 0.024 secs (0.023u,0.s)
+Chars 885 - 889 [Qed.] 0.005 secs (0.005u,0.s)
+Chars 890 - 967 [Theorem~checker_decl_value_def...] 0. secs (0.u,0.s)
+Chars 968 - 974 [Proof.] 0. secs (0.u,0.s)
+Chars 975 - 998 [vm_compute;~reflexivity.] 0.038 secs (0.038u,0.s)
+Chars 999 - 1003 [Qed.] 0.006 secs (0.006u,0.s)
+Chars 1004 - 1098 [Theorem~checker_decl_tag_looku...] 0. secs (0.u,0.s)
+Chars 1099 - 1105 [Proof.] 0. secs (0.u,0.s)
+Chars 1106 - 1167 [rewrite~<-~checker_decl_tag_de...] 1.078 secs (1.069u,0.007s)
+Chars 1168 - 1172 [Qed.] 0.006 secs (0.006u,0.s)
+Chars 1173 - 1270 [Theorem~checker_decl_value_loo...] 0. secs (0.u,0.s)
+Chars 1271 - 1277 [Proof.] 0. secs (0.u,0.s)
+Chars 1278 - 1341 [rewrite~<-~checker_decl_value_...] 0.045 secs (0.045u,0.s)
+Chars 1342 - 1346 [Qed.] 0.006 secs (0.006u,0.s)
+Chars 1347 - 1415 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 1416 - 1650 [Theorem~checker_decl_tag_resul...] 0.001 secs (0.u,0.s)
+Chars 1651 - 1657 [Proof.] 0. secs (0.u,0.s)
+Chars 1659 - 1683 [destruct~fuel~as~[|~fuel].] 0. secs (0.u,0.s)
+Chars 1685 - 1686 [-] 0. secs (0.u,0.s)
+Chars 1687 - 1766 [unfold~invoke~at~1;~rewrite~ch...] 0.001 secs (0.001u,0.s)
+Chars 1768 - 1769 [-] 0. secs (0.u,0.s)
+Chars 1770 - 2119 [intro~Run;~destruct~kind;~cbn[...] 0.076 secs (0.075u,0.s)
+Chars 2120 - 2124 [Qed.] 0.043 secs (0.042u,0.s)
+Chars 2125 - 2727 [Theorem~checker_decl_value_sou...] 0.003 secs (0.003u,0.s)
+Chars 2728 - 2734 [Proof.] 0. secs (0.u,0.s)
+Chars 2736 - 2783 [intros~Size~Source~Run;~destru...] 0. secs (0.u,0.s)
+Chars 2785 - 2786 [{] 0. secs (0.u,0.s)
+Chars 2787 - 2888 [unfold~invoke~at~1~in~Run;~rew...] 0. secs (0.u,0.s)
+Chars 2889 - 2890 [}] 0. secs (0.u,0.s)
+Chars 2892 - 3162 [destruct~kind;~cbn[ordinaryKey...] 0.093 secs (0.093u,0.s)
+Chars 3164 - 3704 [all:~~match~type~of~Source~wit...] 0.074 secs (0.072u,0.001s)
+Chars 3706 - 3751 [all:~repeat~progress~normalize...] 0.008 secs (0.008u,0.s)
+Chars 3753 - 4192 [all:~~match~type~of~Source~wit...] 0.295 secs (0.293u,0.s)
+Chars 4194 - 4239 [all:~repeat~progress~normalize...] 0.01 secs (0.01u,0.s)
+Chars 4241 - 4373 [all:~~destruct~s;~injection~Ru...] 0.029 secs (0.029u,0.s)
+Chars 4375 - 4636 [all:~~match~type~of~Source~wit...] 0. secs (0.u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaCheckerFrontDeclRouting.v", line 73, characters 46-131:
+Error: Not convertible.
+
+EXIT AguaCheckerFrontDeclRouting 1; seconds 2.20; peakKiB 341988; minAvailableKiB 6044268
+CHECK AguaCheckerFrontDeclRouting
+Chars 1 - 82 [From~Stdlib~Require~Import~Lis...] 0.131 secs (0.108u,0.022s)
+Chars 83 - 440 [From~ConLeche~Require~Import~X...] 0.095 secs (0.075u,0.02s)
+Chars 441 - 708 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 709 - 733 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 734 - 753 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 754 - 779 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 780 - 853 [Theorem~checker_decl_tag_defin...] 0. secs (0.u,0.s)
+Chars 854 - 860 [Proof.] 0. secs (0.u,0.s)
+Chars 861 - 884 [vm_compute;~reflexivity.] 0.022 secs (0.022u,0.s)
+Chars 885 - 889 [Qed.] 0.004 secs (0.004u,0.s)
+Chars 890 - 967 [Theorem~checker_decl_value_def...] 0. secs (0.u,0.s)
+Chars 968 - 974 [Proof.] 0. secs (0.u,0.s)
+Chars 975 - 998 [vm_compute;~reflexivity.] 0.035 secs (0.035u,0.s)
+Chars 999 - 1003 [Qed.] 0.006 secs (0.006u,0.s)
+Chars 1004 - 1098 [Theorem~checker_decl_tag_looku...] 0. secs (0.u,0.s)
+Chars 1099 - 1105 [Proof.] 0. secs (0.u,0.s)
+Chars 1106 - 1167 [rewrite~<-~checker_decl_tag_de...] 1.034 secs (1.026u,0.004s)
+Chars 1168 - 1172 [Qed.] 0.006 secs (0.006u,0.s)
+Chars 1173 - 1270 [Theorem~checker_decl_value_loo...] 0. secs (0.u,0.s)
+Chars 1271 - 1277 [Proof.] 0. secs (0.u,0.s)
+Chars 1278 - 1341 [rewrite~<-~checker_decl_value_...] 0.043 secs (0.042u,0.s)
+Chars 1342 - 1346 [Qed.] 0.006 secs (0.005u,0.001s)
+Chars 1347 - 1415 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 1416 - 1650 [Theorem~checker_decl_tag_resul...] 0.001 secs (0.001u,0.s)
+Chars 1651 - 1657 [Proof.] 0. secs (0.u,0.s)
+Chars 1659 - 1683 [destruct~fuel~as~[|~fuel].] 0. secs (0.u,0.s)
+Chars 1685 - 1686 [-] 0. secs (0.u,0.s)
+Chars 1687 - 1766 [unfold~invoke~at~1;~rewrite~ch...] 0.001 secs (0.001u,0.s)
+Chars 1768 - 1769 [-] 0. secs (0.u,0.s)
+Chars 1770 - 2119 [intro~Run;~destruct~kind;~cbn[...] 0.074 secs (0.074u,0.s)
+Chars 2120 - 2124 [Qed.] 0.041 secs (0.039u,0.001s)
+Chars 2125 - 2727 [Theorem~checker_decl_value_sou...] 0.003 secs (0.002u,0.s)
+Chars 2728 - 2734 [Proof.] 0. secs (0.u,0.s)
+Chars 2736 - 2783 [intros~Size~Source~Run;~destru...] 0. secs (0.u,0.s)
+Chars 2785 - 2786 [{] 0. secs (0.u,0.s)
+Chars 2787 - 2888 [unfold~invoke~at~1~in~Run;~rew...] 0. secs (0.u,0.s)
+Chars 2889 - 2890 [}] 0. secs (0.u,0.s)
+Chars 2892 - 3162 [destruct~kind;~cbn[ordinaryKey...] 0.092 secs (0.091u,0.s)
+Chars 3164 - 3704 [all:~~match~type~of~Source~wit...] 0.073 secs (0.072u,0.s)
+Chars 3706 - 3751 [all:~repeat~progress~normalize...] 0.007 secs (0.007u,0.s)
+Chars 3753 - 4192 [all:~~match~type~of~Source~wit...] 0.29 secs (0.289u,0.s)
+Chars 4194 - 4239 [all:~repeat~progress~normalize...] 0.01 secs (0.01u,0.s)
+Chars 4241 - 4373 [all:~~destruct~s;~injection~Ru...] 0.027 secs (0.027u,0.s)
+Chars 4375 - 4719 [all:~~match~type~of~Source~wit...] 0.077 secs (0.076u,0.s)
+Chars 4720 - 4724 [Qed.] 0.36 secs (0.353u,0.005s)
+Closed under the global context
+Chars 4725 - 4767 [Print~Assumptions~checker_decl...] 0.274 secs (0.269u,0.003s)
+Closed under the global context
+Chars 4768 - 4812 [Print~Assumptions~checker_decl...] 7.367 secs (7.322u,0.04s)
+EXIT AguaCheckerFrontDeclRouting 0; seconds 10.19; peakKiB 512176; minAvailableKiB 5666500
+CHECK AguaCheckerFrontDeclRouting
+Chars 1 - 82 [From~Stdlib~Require~Import~Lis...] 0.124 secs (0.105u,0.019s)
+Chars 83 - 440 [From~ConLeche~Require~Import~X...] 0.091 secs (0.079u,0.012s)
+Chars 441 - 708 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 709 - 733 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 734 - 753 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 754 - 779 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 780 - 853 [Theorem~checker_decl_tag_defin...] 0. secs (0.u,0.s)
+Chars 854 - 860 [Proof.] 0. secs (0.u,0.s)
+Chars 861 - 884 [vm_compute;~reflexivity.] 0.022 secs (0.021u,0.s)
+Chars 885 - 889 [Qed.] 0.004 secs (0.004u,0.s)
+Chars 890 - 967 [Theorem~checker_decl_value_def...] 0. secs (0.u,0.s)
+Chars 968 - 974 [Proof.] 0. secs (0.u,0.s)
+Chars 975 - 998 [vm_compute;~reflexivity.] 0.035 secs (0.035u,0.s)
+Chars 999 - 1003 [Qed.] 0.005 secs (0.005u,0.s)
+Chars 1004 - 1098 [Theorem~checker_decl_tag_looku...] 0. secs (0.u,0.s)
+Chars 1099 - 1105 [Proof.] 0. secs (0.u,0.s)
+Chars 1106 - 1167 [rewrite~<-~checker_decl_tag_de...] 0.994 secs (0.985u,0.008s)
+Chars 1168 - 1172 [Qed.] 0.006 secs (0.006u,0.s)
+Chars 1173 - 1270 [Theorem~checker_decl_value_loo...] 0. secs (0.u,0.s)
+Chars 1271 - 1277 [Proof.] 0. secs (0.u,0.s)
+Chars 1278 - 1341 [rewrite~<-~checker_decl_value_...] 0.041 secs (0.041u,0.s)
+Chars 1342 - 1346 [Qed.] 0.006 secs (0.006u,0.s)
+Chars 1347 - 1415 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 1416 - 1650 [Theorem~checker_decl_tag_resul...] 0.001 secs (0.001u,0.s)
+Chars 1651 - 1657 [Proof.] 0. secs (0.u,0.s)
+Chars 1659 - 1683 [destruct~fuel~as~[|~fuel].] 0. secs (0.u,0.s)
+Chars 1685 - 1686 [-] 0. secs (0.u,0.s)
+Chars 1687 - 1766 [unfold~invoke~at~1;~rewrite~ch...] 0.001 secs (0.001u,0.s)
+Chars 1768 - 1769 [-] 0. secs (0.u,0.s)
+Chars 1770 - 2119 [intro~Run;~destruct~kind;~cbn[...] 0.072 secs (0.071u,0.s)
+Chars 2120 - 2124 [Qed.] 0.041 secs (0.038u,0.003s)
+Chars 2125 - 2755 [Theorem~checker_decl_value_sou...] 0.003 secs (0.003u,0.s)
+Chars 2756 - 2762 [Proof.] 0. secs (0.u,0.s)
+Chars 2764 - 2811 [intros~Size~Source~Run;~destru...] 0. secs (0.u,0.s)
+Chars 2813 - 2814 [{] 0. secs (0.u,0.s)
+Chars 2815 - 2916 [unfold~invoke~at~1~in~Run;~rew...] 0. secs (0.u,0.s)
+Chars 2917 - 2918 [}] 0. secs (0.u,0.s)
+Chars 2920 - 3190 [destruct~kind;~cbn[ordinaryKey...] 0.089 secs (0.087u,0.001s)
+Chars 3192 - 3732 [all:~~match~type~of~Source~wit...] 0.072 secs (0.071u,0.001s)
+Chars 3734 - 3779 [all:~repeat~progress~normalize...] 0.008 secs (0.008u,0.s)
+Chars 3781 - 4220 [all:~~match~type~of~Source~wit...] 0.286 secs (0.285u,0.001s)
+Chars 4222 - 4267 [all:~repeat~progress~normalize...] 0.01 secs (0.01u,0.s)
+Chars 4269 - 4421 [all:~~destruct~s;~injection~Ru...] 0.03 secs (0.028u,0.002s)
+Chars 4423 - 4767 [all:~~match~type~of~Source~wit...] 0.074 secs (0.073u,0.s)
+Chars 4768 - 4772 [Qed.] 0.35 secs (0.348u,0.002s)
+Closed under the global context
+Chars 4773 - 4815 [Print~Assumptions~checker_decl...] 0.268 secs (0.264u,0.002s)
+Closed under the global context
+Chars 4816 - 4860 [Print~Assumptions~checker_decl...] 7.222 secs (7.183u,0.038s)
+EXIT AguaCheckerFrontDeclRouting 0; seconds 9.97; peakKiB 510740; minAvailableKiB 6123852
+CHECK AguaCheckerFrontDeclLineClose
+Chars 1 - 92 [From~Stdlib~Require~Import~Lis...] 0.127 secs (0.106u,0.02s)
+Chars 93 - 450 [From~ConLeche~Require~Import~X...] 0.074 secs (0.064u,0.01s)
+Chars 451 - 726 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 727 - 751 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 752 - 771 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 772 - 797 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 798 - 873 [Theorem~checker_decl_line_defi...] 0. secs (0.u,0.s)
+Chars 874 - 880 [Proof.] 0. secs (0.u,0.s)
+Chars 881 - 904 [vm_compute;~reflexivity.] 0.109 secs (0.107u,0.001s)
+Chars 905 - 909 [Qed.] 0.014 secs (0.014u,0.s)
+Chars 910 - 1010 [Theorem~checker_decl_line_look...] 0. secs (0.u,0.s)
+Chars 1011 - 1017 [Proof.] 0. secs (0.u,0.s)
+Chars 1018 - 1080 [rewrite~<-~checker_decl_line_d...] 1.105 secs (1.1u,0.004s)
+Chars 1081 - 1085 [Qed.] 0.014 secs (0.014u,0.s)
+Chars 1086 - 1154 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 1155 - 1505 [Theorem~checker_decl_line_clos...] 0.001 secs (0.001u,0.s)
+Chars 1506 - 1512 [Proof.] 0. secs (0.u,0.s)
+Chars 1514 - 1592 [intros~Size~[Heap~Cursor~Want]...] 0. secs (0.u,0.s)
+Chars 1594 - 1656 [destruct~(member_close_bounds~...] 0. secs (0.u,0.s)
+Chars 1658 - 1768 [assert~~(Length~:~List.length~...] 0. secs (0.u,0.s)
+Chars 1770 - 1829 [cbn[exec~declLineLoop~step~eva...] 0. secs (0.u,0.s)
+Chars 1831 - 1885 [change~(eqb~(W~0)~(W~0))~with~...] 0. secs (0.u,0.s)
+Chars 1887 - 1955 [unfold~declLineIteration~in~Ru...] 0.007 secs (0.007u,0.s)
+Chars 1957 - 2149 [destruct~~(invoke~AguaCheckerS...] 0.009 secs (0.009u,0.s)
+Chars 2151 - 2301 [destruct~~(checker_next_member...] 0.006 secs (0.006u,0.s)
+Chars 2303 - 2413 [rewrite~Heap,~Cursor,~Want~in~...] 0.008 secs (0.003u,0.001s)
+Chars 2415 - 2486 [change~(Z.to_nat~(U~(W~(Z.of_n...] 0. secs (0.u,0.s)
+Chars 2488 - 2539 [rewrite~member_words,~View~in~...] 0. secs (0.u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaCheckerFrontDeclLineClose.v", line 36, characters 9-21:
+Error: The variable member_words was not found in the current environment.
+
+EXIT AguaCheckerFrontDeclLineClose 1; seconds 1.58; peakKiB 302736; minAvailableKiB 6239076
+CHECK AguaCheckerFrontDeclLineClose
+Chars 1 - 92 [From~Stdlib~Require~Import~Lis...] 0.132 secs (0.113u,0.018s)
+Chars 93 - 477 [From~ConLeche~Require~Import~X...] 0.078 secs (0.066u,0.012s)
+Chars 478 - 780 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 781 - 805 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 806 - 825 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 826 - 851 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 852 - 927 [Theorem~checker_decl_line_defi...] 0. secs (0.u,0.s)
+Chars 928 - 934 [Proof.] 0. secs (0.u,0.s)
+Chars 935 - 958 [vm_compute;~reflexivity.] 0.11 secs (0.109u,0.s)
+Chars 959 - 963 [Qed.] 0.013 secs (0.012u,0.s)
+Chars 964 - 1064 [Theorem~checker_decl_line_look...] 0. secs (0.u,0.s)
+Chars 1065 - 1071 [Proof.] 0. secs (0.u,0.s)
+Chars 1072 - 1134 [rewrite~<-~checker_decl_line_d...] 1.1 secs (1.095u,0.005s)
+Chars 1135 - 1139 [Qed.] 0.014 secs (0.014u,0.s)
+Chars 1140 - 1208 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 1209 - 1559 [Theorem~checker_decl_line_clos...] 0.001 secs (0.001u,0.s)
+Chars 1560 - 1566 [Proof.] 0. secs (0.u,0.s)
+Chars 1568 - 1646 [intros~Size~[Heap~Cursor~Want]...] 0. secs (0.u,0.s)
+Chars 1648 - 1710 [destruct~(member_close_bounds~...] 0. secs (0.u,0.s)
+Chars 1712 - 1822 [assert~~(Length~:~List.length~...] 0. secs (0.u,0.s)
+Chars 1824 - 1883 [cbn[exec~declLineLoop~step~eva...] 0. secs (0.u,0.s)
+Chars 1885 - 1939 [change~(eqb~(W~0)~(W~0))~with~...] 0. secs (0.u,0.s)
+Chars 1941 - 2009 [unfold~declLineIteration~in~Ru...] 0.007 secs (0.007u,0.s)
+Chars 2011 - 2203 [destruct~~(invoke~AguaCheckerS...] 0.009 secs (0.008u,0.s)
+Chars 2205 - 2355 [destruct~~(checker_next_member...] 0.006 secs (0.006u,0.s)
+Chars 2357 - 2467 [rewrite~Heap,~Cursor,~Want~in~...] 0.007 secs (0.004u,0.s)
+Chars 2469 - 2540 [change~(Z.to_nat~(U~(W~(Z.of_n...] 0. secs (0.u,0.s)
+Chars 2542 - 2593 [rewrite~member_words,~View~in~...] 0. secs (0.u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaCheckerFrontDeclLineClose.v", line 36, characters 9-21:
+Error: The variable member_words was not found in the current environment.
+
+EXIT AguaCheckerFrontDeclLineClose 1; seconds 1.57; peakKiB 302388; minAvailableKiB 6095716
+CHECK AguaCheckerFrontDeclLineField
+Chars 1 - 92 [From~Stdlib~Require~Import~Lis...] 0.125 secs (0.086u,0.038s)
+Chars 93 - 670 [From~ConLeche~Require~Import~X...] 0.004 secs (0.002u,0.001s)
+File "/tmp/conagua-front-put-corrected/AguaCheckerFrontDeclLineField.v", line 7, characters 104-133:
+Error: Unable to locate library
+AguaCheckerFrontDeclLineClose with prefix ConLeche (while searching for a .vos file).
+
+EXIT AguaCheckerFrontDeclLineField 1; seconds 0.21; peakKiB 158140; minAvailableKiB 6355588
+CHECK AguaCheckerFrontDeclLineClose
+Chars 1 - 92 [From~Stdlib~Require~Import~Lis...] 0.128 secs (0.108u,0.02s)
+Chars 93 - 477 [From~ConLeche~Require~Import~X...] 0.074 secs (0.06u,0.014s)
+Chars 478 - 780 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 781 - 805 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 806 - 825 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 826 - 851 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 852 - 927 [Theorem~checker_decl_line_defi...] 0. secs (0.u,0.s)
+Chars 928 - 934 [Proof.] 0. secs (0.u,0.s)
+Chars 935 - 958 [vm_compute;~reflexivity.] 0.11 secs (0.107u,0.002s)
+Chars 959 - 963 [Qed.] 0.014 secs (0.014u,0.s)
+Chars 964 - 1064 [Theorem~checker_decl_line_look...] 0. secs (0.u,0.s)
+Chars 1065 - 1071 [Proof.] 0. secs (0.u,0.s)
+Chars 1072 - 1134 [rewrite~<-~checker_decl_line_d...] 1.107 secs (1.099u,0.006s)
+Chars 1135 - 1139 [Qed.] 0.014 secs (0.014u,0.s)
+Chars 1140 - 1208 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 1209 - 1559 [Theorem~checker_decl_line_clos...] 0.001 secs (0.001u,0.s)
+Chars 1560 - 1566 [Proof.] 0. secs (0.u,0.s)
+Chars 1568 - 1646 [intros~Size~[Heap~Cursor~Want]...] 0. secs (0.u,0.s)
+Chars 1648 - 1710 [destruct~(member_close_bounds~...] 0. secs (0.u,0.s)
+Chars 1712 - 1822 [assert~~(Length~:~List.length~...] 0. secs (0.u,0.s)
+Chars 1824 - 1883 [cbn[exec~declLineLoop~step~eva...] 0. secs (0.u,0.s)
+Chars 1885 - 1939 [change~(eqb~(W~0)~(W~0))~with~...] 0. secs (0.u,0.s)
+Chars 1941 - 2009 [unfold~declLineIteration~in~Ru...] 0.007 secs (0.007u,0.s)
+Chars 2011 - 2203 [destruct~~(invoke~AguaCheckerS...] 0.009 secs (0.008u,0.s)
+Chars 2205 - 2355 [destruct~~(checker_next_member...] 0.006 secs (0.005u,0.001s)
+Chars 2357 - 2467 [rewrite~Heap,~Cursor,~Want~in~...] 0.007 secs (0.004u,0.s)
+Chars 2469 - 2540 [change~(Z.to_nat~(U~(W~(Z.of_n...] 0. secs (0.u,0.s)
+Chars 2542 - 2593 [rewrite~member_words,~View~in~...] 0. secs (0.u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaCheckerFrontDeclLineClose.v", line 36, characters 9-21:
+Error: The variable member_words was not found in the current environment.
+
+EXIT AguaCheckerFrontDeclLineClose 1; seconds 1.60; peakKiB 304332; minAvailableKiB 6273428
+CHECK AguaCheckerFrontDeclLineClose
+Chars 1 - 92 [From~Stdlib~Require~Import~Lis...] 0.131 secs (0.103u,0.028s)
+Chars 93 - 506 [From~ConLeche~Require~Import~X...] 0.074 secs (0.06u,0.014s)
+Chars 507 - 838 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 839 - 863 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 864 - 883 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 884 - 909 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 910 - 985 [Theorem~checker_decl_line_defi...] 0. secs (0.u,0.s)
+Chars 986 - 992 [Proof.] 0.003 secs (0.u,0.s)
+Chars 993 - 1016 [vm_compute;~reflexivity.] 0.111 secs (0.106u,0.001s)
+Chars 1017 - 1021 [Qed.] 0.013 secs (0.013u,0.s)
+Chars 1022 - 1122 [Theorem~checker_decl_line_look...] 0. secs (0.u,0.s)
+Chars 1123 - 1129 [Proof.] 0. secs (0.u,0.s)
+Chars 1130 - 1192 [rewrite~<-~checker_decl_line_d...] 1.08 secs (1.072u,0.006s)
+Chars 1193 - 1197 [Qed.] 0.014 secs (0.014u,0.s)
+Chars 1198 - 1266 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 1267 - 1617 [Theorem~checker_decl_line_clos...] 0.001 secs (0.001u,0.s)
+Chars 1618 - 1624 [Proof.] 0. secs (0.u,0.s)
+Chars 1626 - 1704 [intros~Size~[Heap~Cursor~Want]...] 0. secs (0.u,0.s)
+Chars 1706 - 1768 [destruct~(member_close_bounds~...] 0. secs (0.u,0.s)
+Chars 1770 - 1880 [assert~~(Length~:~List.length~...] 0. secs (0.u,0.s)
+Chars 1882 - 1941 [cbn[exec~declLineLoop~step~eva...] 0. secs (0.u,0.s)
+Chars 1943 - 1997 [change~(eqb~(W~0)~(W~0))~with~...] 0. secs (0.u,0.s)
+Chars 1999 - 2067 [unfold~declLineIteration~in~Ru...] 0.007 secs (0.006u,0.s)
+Chars 2069 - 2261 [destruct~~(invoke~AguaCheckerS...] 0.009 secs (0.009u,0.s)
+Chars 2263 - 2413 [destruct~~(checker_next_member...] 0.005 secs (0.005u,0.s)
+Chars 2415 - 2525 [rewrite~Heap,~Cursor,~Want~in~...] 0.004 secs (0.002u,0.001s)
+Chars 2527 - 2598 [change~(Z.to_nat~(U~(W~(Z.of_n...] 0. secs (0.u,0.s)
+Chars 2600 - 2651 [rewrite~member_words,~View~in~...] 0. secs (0.u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaCheckerFrontDeclLineClose.v", line 36, characters 1-37:
+Error: Found no subterm matching
+"sourceMemberValue ?M1560 ?M1561 (wantCode ?M1562)" in Members.
+
+EXIT AguaCheckerFrontDeclLineClose 1; seconds 1.55; peakKiB 302636; minAvailableKiB 6345580
+CHECK AguaCheckerFrontDeclLineClose
+Chars 1 - 92 [From~Stdlib~Require~Import~Lis...] 0.124 secs (0.094u,0.029s)
+Chars 93 - 506 [From~ConLeche~Require~Import~X...] 0.071 secs (0.06u,0.011s)
+Chars 507 - 838 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 839 - 863 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 864 - 883 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 884 - 909 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 910 - 985 [Theorem~checker_decl_line_defi...] 0. secs (0.u,0.s)
+Chars 986 - 992 [Proof.] 0. secs (0.u,0.s)
+Chars 993 - 1016 [vm_compute;~reflexivity.] 0.108 secs (0.105u,0.001s)
+Chars 1017 - 1021 [Qed.] 0.013 secs (0.013u,0.s)
+Chars 1022 - 1122 [Theorem~checker_decl_line_look...] 0. secs (0.u,0.s)
+Chars 1123 - 1129 [Proof.] 0. secs (0.u,0.s)
+Chars 1130 - 1192 [rewrite~<-~checker_decl_line_d...] 1.063 secs (1.054u,0.006s)
+Chars 1193 - 1197 [Qed.] 0.014 secs (0.014u,0.s)
+Chars 1198 - 1266 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 1267 - 1617 [Theorem~checker_decl_line_clos...] 0.002 secs (0.002u,0.s)
+Chars 1618 - 1624 [Proof.] 0. secs (0.u,0.s)
+Chars 1626 - 1704 [intros~Size~[Heap~Cursor~Want]...] 0.001 secs (0.u,0.s)
+Chars 1706 - 1768 [destruct~(member_close_bounds~...] 0. secs (0.u,0.s)
+Chars 1770 - 1880 [assert~~(Length~:~List.length~...] 0.001 secs (0.001u,0.s)
+Chars 1882 - 1941 [cbn[exec~declLineLoop~step~eva...] 0. secs (0.u,0.s)
+Chars 1943 - 1997 [change~(eqb~(W~0)~(W~0))~with~...] 0. secs (0.u,0.s)
+Chars 1999 - 2067 [unfold~declLineIteration~in~Ru...] 0.008 secs (0.008u,0.s)
+Chars 2069 - 2261 [destruct~~(invoke~AguaCheckerS...] 0.009 secs (0.009u,0.s)
+Chars 2263 - 2413 [destruct~~(checker_next_member...] 0.006 secs (0.005u,0.s)
+Chars 2415 - 2525 [rewrite~Heap,~Cursor,~Want~in~...] 0.005 secs (0.004u,0.s)
+Chars 2527 - 2598 [change~(Z.to_nat~(U~(W~(Z.of_n...] 0. secs (0.u,0.s)
+Chars 2600 - 2677 [rewrite~(member_words~(frontIn...] 0. secs (0.u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaCheckerFrontDeclLineClose.v", line 36, characters 1-63:
+Error: Found no subterm matching
+"sourceMemberValue (frontInput m) index (wantCode false)" in Members.
+
+EXIT AguaCheckerFrontDeclLineClose 1; seconds 1.50; peakKiB 301340; minAvailableKiB 6294436
+CHECK AguaCheckerFrontDeclLineClose
+Chars 1 - 92 [From~Stdlib~Require~Import~Lis...] 0.124 secs (0.103u,0.02s)
+Chars 93 - 506 [From~ConLeche~Require~Import~X...] 0.071 secs (0.057u,0.014s)
+Chars 507 - 838 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 839 - 863 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 864 - 883 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 884 - 909 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 910 - 985 [Theorem~checker_decl_line_defi...] 0. secs (0.u,0.s)
+Chars 986 - 992 [Proof.] 0. secs (0.u,0.s)
+Chars 993 - 1016 [vm_compute;~reflexivity.] 0.115 secs (0.106u,0.s)
+Chars 1017 - 1021 [Qed.] 0.013 secs (0.013u,0.s)
+Chars 1022 - 1122 [Theorem~checker_decl_line_look...] 0. secs (0.u,0.s)
+Chars 1123 - 1129 [Proof.] 0. secs (0.u,0.s)
+Chars 1130 - 1192 [rewrite~<-~checker_decl_line_d...] 1.079 secs (1.072u,0.004s)
+Chars 1193 - 1197 [Qed.] 0.014 secs (0.014u,0.s)
+Chars 1198 - 1266 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 1267 - 1617 [Theorem~checker_decl_line_clos...] 0.001 secs (0.001u,0.s)
+Chars 1618 - 1624 [Proof.] 0. secs (0.u,0.s)
+Chars 1626 - 1704 [intros~Size~[Heap~Cursor~Want]...] 0. secs (0.u,0.s)
+Chars 1706 - 1768 [destruct~(member_close_bounds~...] 0. secs (0.u,0.s)
+Chars 1770 - 1880 [assert~~(Length~:~List.length~...] 0. secs (0.u,0.s)
+Chars 1882 - 1941 [cbn[exec~declLineLoop~step~eva...] 0. secs (0.u,0.s)
+Chars 1943 - 1997 [change~(eqb~(W~0)~(W~0))~with~...] 0. secs (0.u,0.s)
+Chars 1999 - 2067 [unfold~declLineIteration~in~Ru...] 0.007 secs (0.007u,0.s)
+Chars 2069 - 2261 [destruct~~(invoke~AguaCheckerS...] 0.009 secs (0.009u,0.s)
+Chars 2263 - 2413 [destruct~~(checker_next_member...] 0.005 secs (0.005u,0.s)
+Chars 2415 - 2525 [rewrite~Heap,~Cursor,~Want~in~...] 0.004 secs (0.004u,0.s)
+Chars 2527 - 2598 [change~(Z.to_nat~(U~(W~(Z.of_n...] 0. secs (0.u,0.s)
+MEMBERS (members = encodeMember (sourceMemberValue (frontInput m) index 0))
+Chars 2600 - 2653 [match~type~of~Members~with~|~?...] 0. secs (0.u,0.s)
+Chars 2655 - 2732 [rewrite~(member_words~(frontIn...] 0. secs (0.u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaCheckerFrontDeclLineClose.v", line 37, characters 1-63:
+Error: Found no subterm matching
+"sourceMemberValue (frontInput m) index (wantCode false)" in Members.
+
+EXIT AguaCheckerFrontDeclLineClose 1; seconds 1.57; peakKiB 303932; minAvailableKiB 6321984
+CHECK AguaCheckerFrontDeclLineClose
+Chars 1 - 92 [From~Stdlib~Require~Import~Lis...] 0.127 secs (0.097u,0.029s)
+Chars 93 - 506 [From~ConLeche~Require~Import~X...] 0.074 secs (0.062u,0.012s)
+Chars 507 - 838 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 839 - 863 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 864 - 883 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 884 - 909 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 910 - 985 [Theorem~checker_decl_line_defi...] 0. secs (0.u,0.s)
+Chars 986 - 992 [Proof.] 0. secs (0.u,0.s)
+Chars 993 - 1016 [vm_compute;~reflexivity.] 0.118 secs (0.109u,0.001s)
+Chars 1017 - 1021 [Qed.] 0.014 secs (0.014u,0.s)
+Chars 1022 - 1122 [Theorem~checker_decl_line_look...] 0. secs (0.u,0.s)
+Chars 1123 - 1129 [Proof.] 0. secs (0.u,0.s)
+Chars 1130 - 1192 [rewrite~<-~checker_decl_line_d...] 1.122 secs (1.106u,0.006s)
+Chars 1193 - 1197 [Qed.] 0.014 secs (0.014u,0.s)
+Chars 1198 - 1266 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 1267 - 1617 [Theorem~checker_decl_line_clos...] 0.001 secs (0.001u,0.s)
+Chars 1618 - 1624 [Proof.] 0. secs (0.u,0.s)
+Chars 1626 - 1704 [intros~Size~[Heap~Cursor~Want]...] 0. secs (0.u,0.s)
+Chars 1706 - 1768 [destruct~(member_close_bounds~...] 0. secs (0.u,0.s)
+Chars 1770 - 1880 [assert~~(Length~:~List.length~...] 0.001 secs (0.001u,0.s)
+Chars 1882 - 1941 [cbn[exec~declLineLoop~step~eva...] 0. secs (0.u,0.s)
+Chars 1943 - 1997 [change~(eqb~(W~0)~(W~0))~with~...] 0.004 secs (0.u,0.s)
+Chars 1999 - 2067 [unfold~declLineIteration~in~Ru...] 0.007 secs (0.007u,0.s)
+Chars 2069 - 2261 [destruct~~(invoke~AguaCheckerS...] 0.009 secs (0.009u,0.s)
+Chars 2263 - 2413 [destruct~~(checker_next_member...] 0.007 secs (0.006u,0.s)
+Chars 2415 - 2525 [rewrite~Heap,~Cursor,~Want~in~...] 0.011 secs (0.004u,0.s)
+Chars 2527 - 2598 [change~(Z.to_nat~(U~(W~(Z.of_n...] 0. secs (0.u,0.s)
+Chars 2600 - 2693 [change~~~(members~=~~~~encodeM...] 0. secs (0.u,0.s)
+Chars 2695 - 2772 [rewrite~(member_words~(frontIn...] 0.002 secs (0.001u,0.s)
+Chars 2774 - 2853 [cbn[encodeMember~viewWords~map...] 0.007 secs (0.007u,0.s)
+Chars 2855 - 2935 [injection~Run~as~Signal~Final;...] 0.001 secs (0.001u,0.s)
+Chars 2936 - 2940 [Qed.] 0.064 secs (0.062u,0.001s)
+Closed under the global context
+Chars 2941 - 2988 [Print~Assumptions~checker_decl...] 3.156 secs (3.136u,0.008s)
+EXIT AguaCheckerFrontDeclLineClose 0; seconds 4.83; peakKiB 348584; minAvailableKiB 5866728
+CHECK AguaCheckerFrontDeclLineField
+Chars 1 - 92 [From~Stdlib~Require~Import~Lis...] 0.154 secs (0.133u,0.021s)
+Chars 93 - 699 [From~ConLeche~Require~Import~X...] 0.114 secs (0.096u,0.018s)
+Chars 700 - 1192 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 1193 - 1217 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 1218 - 1237 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 1238 - 1263 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 1264 - 1332 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 1333 - 1964 [Theorem~checker_decl_line_fiel...] 0.002 secs (0.001u,0.s)
+Chars 1965 - 1971 [Proof.] 0. secs (0.u,0.s)
+Chars 1973 - 2073 [intros~Size~[Heap~Cursor~Want]...] 0.001 secs (0.u,0.s)
+Chars 2075 - 2147 [destruct~(member_field_bounds~...] 0. secs (0.u,0.s)
+Chars 2149 - 2210 [destruct~(member_close_bounds~...] 0. secs (0.u,0.s)
+Chars 2212 - 2322 [assert~~(Length~:~List.length~...] 0.001 secs (0.u,0.s)
+Chars 2324 - 2383 [cbn[exec~declLineLoop~step~eva...] 0. secs (0.u,0.s)
+Chars 2385 - 2439 [change~(eqb~(W~0)~(W~0))~with~...] 0. secs (0.u,0.s)
+Chars 2441 - 2509 [unfold~declLineIteration~in~Ru...] 0.007 secs (0.007u,0.s)
+Chars 2511 - 2703 [destruct~~(invoke~AguaCheckerS...] 0.011 secs (0.011u,0.s)
+Chars 2705 - 2855 [destruct~~(checker_next_member...] 0.007 secs (0.006u,0.s)
+Chars 2857 - 2967 [rewrite~Heap,~Cursor,~Want~in~...] 0.006 secs (0.006u,0.s)
+Chars 2969 - 3038 [change~(Z.to_nat~(U~(W~(Z.of_n...] 0.001 secs (0.001u,0.s)
+Chars 3040 - 3132 [change~~~(members~=~~~~encodeM...] 0. secs (0.u,0.s)
+Chars 3134 - 3210 [rewrite~(member_words~(frontIn...] 0.004 secs (0.004u,0.s)
+Chars 3212 - 3291 [cbn[encodeMember~viewWords~map...] 0.009 secs (0.009u,0.s)
+Chars 3293 - 3963 [match~type~of~Run~with~|~conte...] 0.024 secs (0.023u,0.s)
+Chars 3965 - 4028 [repeat~progress~normalize_cons...] 0.004 secs (0.004u,0.s)
+Chars 4030 - 4073 [rewrite~!word_constant_value~i...] 0.016 secs (0.016u,0.s)
+Chars 4075 - 4157 [assert~(Check~:~(Z.of_nat~endp...] 0.003 secs (0.003u,0.s)
+Chars 4159 - 4221 [rewrite~Check~in~Run;~repeat~p...] 0.002 secs (0.002u,0.s)
+Chars 4223 - 4670 [match~type~of~Run~with~|~exec~...] 0. secs (0.u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaCheckerFrontDeclLineField.v", line 55, characters 1-448:
+Error: No matching clauses for match.
+
+EXIT AguaCheckerFrontDeclLineField 1; seconds 0.49; peakKiB 245416; minAvailableKiB 6176104
+CHECK AguaCheckerFrontDeclLineField
+Chars 1 - 92 [From~Stdlib~Require~Import~Lis...] 0.136 secs (0.118u,0.017s)
+Chars 93 - 699 [From~ConLeche~Require~Import~X...] 0.101 secs (0.086u,0.015s)
+Chars 700 - 1192 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 1193 - 1217 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 1218 - 1237 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 1238 - 1263 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 1264 - 1332 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 1333 - 1964 [Theorem~checker_decl_line_fiel...] 0.002 secs (0.002u,0.s)
+Chars 1965 - 1971 [Proof.] 0. secs (0.u,0.s)
+Chars 1973 - 2073 [intros~Size~[Heap~Cursor~Want]...] 0.001 secs (0.001u,0.s)
+Chars 2075 - 2147 [destruct~(member_field_bounds~...] 0. secs (0.u,0.s)
+Chars 2149 - 2210 [destruct~(member_close_bounds~...] 0. secs (0.u,0.s)
+Chars 2212 - 2322 [assert~~(Length~:~List.length~...] 0.001 secs (0.001u,0.s)
+Chars 2324 - 2383 [cbn[exec~declLineLoop~step~eva...] 0. secs (0.u,0.s)
+Chars 2385 - 2439 [change~(eqb~(W~0)~(W~0))~with~...] 0. secs (0.u,0.s)
+Chars 2441 - 2509 [unfold~declLineIteration~in~Ru...] 0.01 secs (0.007u,0.s)
+Chars 2511 - 2703 [destruct~~(invoke~AguaCheckerS...] 0.01 secs (0.01u,0.s)
+Chars 2705 - 2855 [destruct~~(checker_next_member...] 0.006 secs (0.006u,0.s)
+Chars 2857 - 2967 [rewrite~Heap,~Cursor,~Want~in~...] 0.005 secs (0.005u,0.s)
+Chars 2969 - 3038 [change~(Z.to_nat~(U~(W~(Z.of_n...] 0. secs (0.u,0.s)
+Chars 3040 - 3132 [change~~~(members~=~~~~encodeM...] 0. secs (0.u,0.s)
+Chars 3134 - 3210 [rewrite~(member_words~(frontIn...] 0.002 secs (0.002u,0.s)
+Chars 3212 - 3291 [cbn[encodeMember~viewWords~map...] 0.009 secs (0.009u,0.s)
+Chars 3293 - 3963 [match~type~of~Run~with~|~conte...] 0.022 secs (0.022u,0.s)
+Chars 3965 - 4028 [repeat~progress~normalize_cons...] 0.004 secs (0.004u,0.s)
+Chars 4030 - 4073 [rewrite~!word_constant_value~i...] 0.015 secs (0.015u,0.s)
+Chars 4075 - 4157 [assert~(Check~:~(Z.of_nat~endp...] 0.004 secs (0.004u,0.s)
+Chars 4159 - 4221 [rewrite~Check~in~Run;~repeat~p...] 0.003 secs (0.003u,0.s)
+LOOPRUN
+(exec AguaCheckerSourceProgram fuel
+   (While (Compare Eq (Const (W 0)) (Const (W 0)))
+      (Seq
+         (Call [10%nat; 11%nat; 1%nat; 12%nat; 13%nat] "next_member"
+            [Var 0; Var 1])
+         (Seq
+            (Ite (Compare Eq (Var 10) (Const (W 0)))
+               (Return
+                  [Const (W 0); Const (W 0); Const (W 0); 
+                   Const (W 0); Const (W 0); Const (W 0); 
+                   Const (W 0); Const (W 0)])
+               Skip)
+            (Seq
+               (Ite (Compare Eq (Var 10) (Const (W 1)))
+                  (Return
+                     [Var 2; Var 3; Var 4; Var 5; Var 6; Var 7; Var 8; Var 9])
+                  Skip)
+               (Seq
+                  (Call
+                     [14%nat; 2%nat; 3%nat; 4%nat; 5%nat; 6%nat; 7%nat;
+                      8%nat; 9%nat]
+                     "decl_val"
+                     [Var 11; Var 12; Var 13; Var 2; 
+                      Var 3; Var 4; Var 5; Var 6; 
+                      Var 7; Var 8; Var 9])
+                  (Seq
+                     (Ite (Compare Ule (Var 14) (Var 11))
+                        (Return
+                           [Const (W 0); Const (W 0); 
+                            Const (W 0); Const (W 0); 
+                            Const (W 0); Const (W 0); 
+                            Const (W 0); Const (W 0)])
+                        Skip)
+                     (Seq (Assign 0 (Var 14)) (Assign 1 (Const (W 0))))))))))
+   (setLoc
+      (setLoc
+         (setLoc
+            (setLoc
+               (setLoc
+                  (setLoc
+                     (setLoc
+                        (setLoc
+                           (setLoc
+                              (setLoc
+                                 (setLoc
+                                    (setLoc
+                                       (setLoc
+                                          (setLoc
+                                             (setLoc
+                                                (setLoc s 10 (W (Z.of_nat 2)))
+                                                11 
+                                                (W (Z.of_nat position)))
+                                             1 (W (Z.of_nat 1)))
+                                          12
+                                          (W
+                                             (Z.of_nat
+                                                (AguaLFrontKeyOracle.AguaLFrontKeyOracle.keyCode
+                                                 (ordinaryKey kind)))))
+                                       13 (W (Z.of_nat index)))
+                                    14 (W (Z.of_nat endpoint)))
+                                 2 (hd (W 0) (tl values)))
+                              3 (hd (W 0) (tl (tl values))))
+                           4 (hd (W 0) (tl (tl (tl values)))))
+                        5 (hd (W 0) (tl (tl (tl (tl values))))))
+                     6 (hd (W 0) (tl (tl (tl (tl (tl values)))))))
+                  7 (hd (W 0) (tl (tl (tl (tl (tl (tl values))))))))
+               8 (hd (W 0) (tl (tl (tl (tl (tl (tl (tl values)))))))))
+            9 (hd (W 0) (tl (tl (tl (tl (tl (tl (tl (tl values))))))))))
+         0 (W (Z.of_nat endpoint)))
+      1 (W 0)) =
+ Ok (signal, final))
+Chars 4223 - 4272 [match~type~of~Run~with~|~?t~=>...] 0.004 secs (0.004u,0.s)
+Chars 4274 - 4721 [match~type~of~Run~with~|~exec~...] 0.001 secs (0.001u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaCheckerFrontDeclLineField.v", line 56, characters 1-448:
+Error: No matching clauses for match.
+
+EXIT AguaCheckerFrontDeclLineField 1; seconds 0.45; peakKiB 247248; minAvailableKiB 6070372
+CHECK AguaCheckerFrontDeclLineField
+Chars 1 - 92 [From~Stdlib~Require~Import~Lis...] 0.128 secs (0.102u,0.026s)
+Chars 93 - 699 [From~ConLeche~Require~Import~X...] 0.095 secs (0.076u,0.019s)
+Chars 700 - 1192 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 1193 - 1217 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 1218 - 1237 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 1238 - 1263 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 1264 - 1332 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 1333 - 1964 [Theorem~checker_decl_line_fiel...] 0.002 secs (0.001u,0.001s)
+Chars 1965 - 1971 [Proof.] 0. secs (0.u,0.s)
+Chars 1973 - 2073 [intros~Size~[Heap~Cursor~Want]...] 0.001 secs (0.001u,0.s)
+Chars 2075 - 2147 [destruct~(member_field_bounds~...] 0. secs (0.u,0.s)
+Chars 2149 - 2210 [destruct~(member_close_bounds~...] 0. secs (0.u,0.s)
+Chars 2212 - 2322 [assert~~(Length~:~List.length~...] 0.001 secs (0.001u,0.s)
+Chars 2324 - 2383 [cbn[exec~declLineLoop~step~eva...] 0. secs (0.u,0.s)
+Chars 2385 - 2439 [change~(eqb~(W~0)~(W~0))~with~...] 0. secs (0.u,0.s)
+Chars 2441 - 2509 [unfold~declLineIteration~in~Ru...] 0.007 secs (0.007u,0.s)
+Chars 2511 - 2703 [destruct~~(invoke~AguaCheckerS...] 0.01 secs (0.008u,0.002s)
+Chars 2705 - 2855 [destruct~~(checker_next_member...] 0.006 secs (0.006u,0.s)
+Chars 2857 - 2967 [rewrite~Heap,~Cursor,~Want~in~...] 0.005 secs (0.005u,0.s)
+Chars 2969 - 3038 [change~(Z.to_nat~(U~(W~(Z.of_n...] 0. secs (0.u,0.s)
+Chars 3040 - 3132 [change~~~(members~=~~~~encodeM...] 0. secs (0.u,0.s)
+Chars 3134 - 3210 [rewrite~(member_words~(frontIn...] 0.001 secs (0.001u,0.s)
+Chars 3212 - 3291 [cbn[encodeMember~viewWords~map...] 0.009 secs (0.009u,0.s)
+Chars 3293 - 3963 [match~type~of~Run~with~|~conte...] 0.022 secs (0.022u,0.s)
+Chars 3965 - 4028 [repeat~progress~normalize_cons...] 0.004 secs (0.004u,0.s)
+Chars 4030 - 4073 [rewrite~!word_constant_value~i...] 0.015 secs (0.015u,0.s)
+Chars 4075 - 4157 [assert~(Check~:~(Z.of_nat~endp...] 0.003 secs (0.003u,0.s)
+Chars 4159 - 4221 [rewrite~Check~in~Run;~repeat~p...] 0.002 secs (0.002u,0.s)
+Chars 4223 - 4266 [fold~declLineIteration~declLin...] 0. secs (0.u,0.s)
+Chars 4268 - 4732 [match~type~of~Run~with~|~exec~...] 0.016 secs (0.015u,0.s)
+Chars 4734 - 4825 [rewrite~Current~in~Signal;~spl...] 0. secs (0.u,0.s)
+Chars 4827 - 4828 [-] 0. secs (0.u,0.s)
+Chars 4829 - 4937 [replace~(hd~(W~0)~(tl~values))...] 0.01 secs (0.01u,0.s)
+Chars 4939 - 4940 [-] 0. secs (0.u,0.s)
+Chars 4941 - 5014 [cbn[heap~setLoc~setLocs]~in~Pa...] 0. secs (0.u,0.s)
+Chars 5015 - 5019 [Qed.] 0.065 secs (0.062u,0.002s)
+Closed under the global context
+Chars 5020 - 5067 [Print~Assumptions~checker_decl...] 7.502 secs (7.443u,0.049s)
+EXIT AguaCheckerFrontDeclLineField 0; seconds 8.04; peakKiB 417108; minAvailableKiB 5889760
+CHECK AguaCheckerFrontDeclLineSource
+Chars 1 - 68 [From~Stdlib~Require~Import~Lis...] 0.139 secs (0.116u,0.023s)
+Chars 69 - 522 [From~ConLeche~Require~Import~X...] 0.108 secs (0.081u,0.024s)
+Chars 523 - 866 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 867 - 891 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 892 - 911 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 912 - 937 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 938 - 1019 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 1020 - 1547 [Theorem~checker_rec_decl_line_...] 0.002 secs (0.002u,0.s)
+Chars 1548 - 1554 [Proof.] 0. secs (0.u,0.s)
+Chars 1556 - 1588 [intros~Size~Ordinary~Source~Run.] 0. secs (0.u,0.s)
+Chars 1590 - 1724 [destruct~(declaration_line_vie...] 0.001 secs (0.001u,0.s)
+Chars 1726 - 1791 [pose~proof~(ordinary_reader_re...] 0. secs (0.u,0.s)
+Chars 1793 - 1875 [apply~invoke_body~with~(fd~:=~...] 0. secs (0.u,0.s)
+Chars 1877 - 1967 [destruct~Run~as~[signal~[last~...] 0.001 secs (0.001u,0.s)
+Chars 1969 - 2065 [cbn[exec~exactDeclLine~body~de...] 0.001 secs (0.001u,0.s)
+Chars 2067 - 2566 [match~type~of~Body~with~|~cont...] 0.003 secs (0.003u,0.s)
+Chars 2568 - 2664 [subst~r;~injection~Body~as~Sig...] 0.001 secs (0.001u,0.s)
+Chars 2666 - 2760 [split;~~[~rewrite~Heap;~destru...] 0.001 secs (0.001u,0.s)
+Chars 2762 - 2799 [cbn[heap];~rewrite~Heap;~exact...] 0. secs (0.u,0.s)
+Chars 2800 - 2804 [Qed.] 0.021 secs (0.021u,0.s)
+Closed under the global context
+Chars 2805 - 2852 [Print~Assumptions~checker_rec_...] 7.649 secs (7.603u,0.041s)
+EXIT AguaCheckerFrontDeclLineSource 0; seconds 8.03; peakKiB 418872; minAvailableKiB 5704836
