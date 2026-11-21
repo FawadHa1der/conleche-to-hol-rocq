@@ -3128,6 +3128,28 @@ coqc -R . ConLeche SourcePoolMonitoredHeartbeat.v
 coqc -R . ConLeche SourcePoolMonitoredUnlock.v
 coqc -R . ConLeche SourcePoolMonitoredCritical.v
 coqc -R . ConLeche SourcePoolMonitoredPublication.v
+coqc -R . ConLeche SourcePoolTimedCanonical.v
+coqc -R . ConLeche SourcePoolTimedSchedule.v
+coqc -R . ConLeche SourcePoolTimedCheckExecution.v
+coqc -R . ConLeche SourcePoolTimedTaskExecution.v
+coqc -R . ConLeche SourcePoolMonitoredReady.v
+coqc -R . ConLeche SourcePoolMonitoredBegin.v
+coqc -R . ConLeche SourcePoolTaskPublicationIndex.v
+coqc -R . ConLeche SourcePoolMonitoredAdvanceExecution.v
+coqc -R . ConLeche SourcePoolMonitoredSimpleSteps.v
+coqc -R . ConLeche SourcePoolMonitoredTimedExecution.v
+coqc -R . ConLeche SourcePoolMonitoredTaskExecution.v
+coqc -R . ConLeche SourcePoolMonitoredIOExecution.v
+coqc -R . ConLeche SourceDiagnosticViewGuards.v
+coqc -R . ConLeche SourceDiagnosticValueInstall.v
+coqc -R . ConLeche SourceDiagnosticValueSerial.v
+coqc -R . ConLeche SourceDiagnosticRecordInstall.v
+coqc -R . ConLeche SourceDiagnosticWorkerResult.v
+coqc -R . ConLeche SourceDiagnosticRecordCommit.v
+coqc -R . ConLeche SourceDiagnosticParallelCommit.v
+coqc -R . ConLeche SourceDiagnosticParallelAccepted.v
+coqc -R . ConLeche SourceDiagnosticParallelChecks.v
+coqc -R . ConLeche SourceDiagnosticParallelFoundation.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -6199,6 +6221,28 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePoolMonitoredHeartbeat \
   ConLeche.SourcePoolMonitoredUnlock \
   ConLeche.SourcePoolMonitoredCritical \
-  ConLeche.SourcePoolMonitoredPublication
+  ConLeche.SourcePoolMonitoredPublication \
+  ConLeche.SourcePoolTimedCanonical \
+  ConLeche.SourcePoolTimedSchedule \
+  ConLeche.SourcePoolTimedCheckExecution \
+  ConLeche.SourcePoolTimedTaskExecution \
+  ConLeche.SourcePoolMonitoredReady \
+  ConLeche.SourcePoolMonitoredBegin \
+  ConLeche.SourcePoolTaskPublicationIndex \
+  ConLeche.SourcePoolMonitoredAdvanceExecution \
+  ConLeche.SourcePoolMonitoredSimpleSteps \
+  ConLeche.SourcePoolMonitoredTimedExecution \
+  ConLeche.SourcePoolMonitoredTaskExecution \
+  ConLeche.SourcePoolMonitoredIOExecution \
+  ConLeche.SourceDiagnosticViewGuards \
+  ConLeche.SourceDiagnosticValueInstall \
+  ConLeche.SourceDiagnosticValueSerial \
+  ConLeche.SourceDiagnosticRecordInstall \
+  ConLeche.SourceDiagnosticWorkerResult \
+  ConLeche.SourceDiagnosticRecordCommit \
+  ConLeche.SourceDiagnosticParallelCommit \
+  ConLeche.SourceDiagnosticParallelAccepted \
+  ConLeche.SourceDiagnosticParallelChecks \
+  ConLeche.SourceDiagnosticParallelFoundation
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

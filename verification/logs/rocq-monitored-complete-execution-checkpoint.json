@@ -1,0 +1,43 @@
+{
+  "recorded_utc": "2026-11-21T02:06:56.006288+00:00",
+  "status": "full_recursive_kernel_audit_passed",
+  "modules": [
+    "SourcePoolTimedCanonical",
+    "SourcePoolTimedSchedule",
+    "SourcePoolTimedCheckExecution",
+    "SourcePoolTimedTaskExecution",
+    "SourcePoolMonitoredReady",
+    "SourcePoolMonitoredBegin",
+    "SourcePoolTaskPublicationIndex",
+    "SourcePoolMonitoredAdvanceExecution",
+    "SourcePoolMonitoredSimpleSteps",
+    "SourcePoolMonitoredTimedExecution",
+    "SourcePoolMonitoredTaskExecution",
+    "SourcePoolMonitoredIOExecution"
+  ],
+  "files": {
+    "rocq/SourcePoolTimedCanonical.v": "f5d28a758a047f473f7373448a6742b90e93b9ea5a165c69d5298173c002ee14",
+    "rocq/SourcePoolTimedSchedule.v": "37a4f1d0b1f89143e7038b8b14dbfed08827baf3897df9f402ee53f180c4e949",
+    "rocq/SourcePoolTimedCheckExecution.v": "e75c66db8c34ed22ec7da3961c2def39825537c7d8ba2d4ab76dbe5203c274f6",
+    "rocq/SourcePoolTimedTaskExecution.v": "efa743dee1c72c1f49dad72bf8af7f5b9032d8594d4e28f07570b5297349d7d0",
+    "rocq/SourcePoolMonitoredReady.v": "52f899a97a26a792e34e302ce7b19125e9044108a130ecb18f684d877644cda0",
+    "rocq/SourcePoolMonitoredBegin.v": "ff3e726e01a686beb48e3101d840de5c01acc37ac49917f161778c697688eb4f",
+    "rocq/SourcePoolTaskPublicationIndex.v": "330c2810ea6eb6f44deafe98671a22e387f72027e41974c4846ac12e40b19adc",
+    "rocq/SourcePoolMonitoredAdvanceExecution.v": "11ba5b2a00fc7955b49fcc338fd2f5e41afb37ec44569ae5c1bc8e8a53c36598",
+    "rocq/SourcePoolMonitoredSimpleSteps.v": "98d39ab94dbd179df1884be47503a8e33bbe012a9a33e1913ac2850efa1ed78a",
+    "rocq/SourcePoolMonitoredTimedExecution.v": "abdb01b9930f17854a14fb0d3973049b54e46cf6128cb49a92bf9ef29baa90aa",
+    "rocq/SourcePoolMonitoredTaskExecution.v": "876cea564465dc0b885e72cf1a8b5768bb32ea839b5096c5378d09fed53108c1",
+    "rocq/SourcePoolMonitoredIOExecution.v": "b2492d09cbc28eeb40175e8c956ea6423743f64575f10873b6d92c77c8c2912e"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/CheckPool.lean": "4ad4cacbb767efb3f23c85d59771405bd7a4b2230ab26e443e4e1d3e7a4e333c",
+    "upstream-con-leche/ConLeche/Driver/Stats.lean": "1142d636a799e79f3fd3fba415c49b1c9593bcdcf3fd22308aa809f2e01fdc6b"
+  },
+  "scope": "For every actual checker input, jobs count and progress stride, construct a complete finite monitored-pool execution and scheduling choices for the typed IO program; both successful acceptance and the exact rich serial checker failure are retained. A canonical worker timing invariant inserts both clocks around exactly executed checks. Every timed step is extended by actual live-cell setup, published-row progress, protected counter increment, reporting and ordered successful task waits. Published progress indices come from the actual checker history. The complete IO result is the actual rich serial checker result and acceptance holds if and only if that checker accepts. No successful schedule is a premise. This is a source-level construction with zero clock replies and successful output effects, not native allocation, task scheduling or compiler/runtime refinement. Earlier arbitrary observed-run and error/statistics correspondence remains available. Parallel installation/owner IO integration, native runtime linkage, remaining HOL semantic closure and full native artifact acceptance remain open.",
+  "audit": "Passed independent MAIN3092 full recursive coqchk over all3092 modules; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "module_count": 3092,
+    "checkpoint": "verification/logs/rocq-monitored-complete-closure-checkpoint.json"
+  }
+}
