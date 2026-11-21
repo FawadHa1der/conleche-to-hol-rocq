@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Connect the original front_run invocation through initialization and its real loop."""
+import argparse,hashlib
+from pathlib import Path
+from grow_clear_checker import ROOT,SOURCE_SHA
+from front_line_source_arena_checker import HEADER
+TEXT=r'''
+From ConLeche Require Import AguaLAbiInitialHeap AguaLCapacity AguaLCapacityStage AguaLPresizeTables
+ AguaLArenaExprGraph AguaLArenaUniverseListGraph AguaLFrontEightInput AguaLFrontEightParse AguaLFrontEightSourceState AguaLFrontRunCode AguaLFrontRunInitialization
+ AguaCheckerTable AguaCheckerCapacityStage AguaCheckerFrontRunInitialized AguaCheckerFrontInitializedEightSource
+ AguaCheckerFrontEightHistory AguaCheckerFrontEightRunTail AguaCheckerFrontBasicLoopBudget AguaCheckerByteFrame.
+Import AguaLAbiInitialHeap AguaLCapacity AguaLCapacityStage AguaLPresizeTables AguaLArenaExprGraph AguaLArenaUniverseListGraph
+ AguaLFrontEightInput AguaLFrontEightParse AguaLFrontEightSourceState AguaLFrontRunCode AguaLFrontRunInitialization.
+Local Opaque checkerTable checkerCapacitySlots U W add.
+Theorem checker_front_run_eight_source input pins mode modeValue saved records fuel returned final:
+ CapacitiesN checkerCapacitySlots(setGlobal(initialHeap checkerTable input pins)mode modeValue)->
+ Z.of_nat(List.length input)+4<wordModulus->
+ EightInputLines(map(fun b=>Z.to_nat(UB b))input)0 records->
+ (checkerLineRecBudget(presizeTablesMem(setGlobal(initialHeap checkerTable input pins)mode modeValue)243 5 28 30)+List.length records+2<=fuel)%nat->
+ invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)"front_run"[]
+ (State(presizeTablesMem(setGlobal(initialHeap checkerTable input pins)mode modeValue)243 5 28 30)saved)=Ok(returned,final)->
+ returned=[W 0] /\locals final=saved /\exists names levels nameValue levelValue lists graph handles st,
+ applyEightLines StateD_init records=inr st /\EightSourceState names levels lists graph(heap final)handles[(0%nat,nameValue)][(0%nat,levelValue)]st /\
+ AguaL.bytes(heap final)243=input.
+Proof.
+ intros Caps Size Parsed Enough Run.
+ set(initial:=presizeTablesMem(setGlobal(initialHeap checkerTable input pins)mode modeValue)243 5 28 30)in *.
+ destruct(front_run_memory_initialization AguaCheckerSourceProgram fuel "front_run" "front_init" "front_line" initial saved returned final checker_front_run_lookup Run)
+ as[k[initValues[ready[signal[last[Fuel[Init[Tail[Return Final]]]]]]]]].
+ destruct(checker_front_initialized_eight_source input pins mode modeValue(localsInit[])k initValues ready Caps Init)
+ as(InitReturn & InitLocals & Input & names & levels & nameValue & levelValue & Initial);subst initValues fuel.
+ pose proof(@checker_source_byte_frame k "front_init"[](State initial(localsInit[]))[W 0]ready Init 243%nat)as Bytes.
+ cbn[heap]in Bytes.
+ assert(Source:frontInput(heap(setLocs ready[1%nat][W 0]))=map(fun b=>Z.to_nat(UB b))input).
+ { change(frontInput(heap ready)=map(fun b=>Z.to_nat(UB b))input);unfold frontInput;rewrite Input;reflexivity. }
+ assert(Cursor:locals(setLocs ready[1%nat][W 0])0=W(Z.of_nat 0)).
+ { cbn[setLocs setLoc locals Nat.eqb hd tl];rewrite InitLocals;reflexivity. }
+ assert(ReadySize:Z.of_nat(List.length(AguaL.bytes(heap(setLocs ready[1%nat][W 0]))243))+4<wordModulus).
+ { change(Z.of_nat(List.length(AguaL.bytes(heap ready)243))+4<wordModulus);rewrite Input;exact Size. }
+ assert(ReadyEnough:(checkerLineRecBudget(heap(setLocs ready[1%nat][W 0]))+List.length records+2<=Datatypes.S k)%nat).
+ { change(checkerLineRecBudget(heap ready)+List.length records+2<=Datatypes.S k)%nat.
+   rewrite(checker_line_budget_input initial(heap ready)Bytes);exact Enough. }
+ destruct(checker_front_run_eight_tail(map(fun b=>Z.to_nat(UB b))input)0 records k(setLocs ready[1%nat][W 0])signal last
+ names levels emptyUniverseListGraph emptyExprGraph[][(0%nat,nameValue)][(0%nat,levelValue)]StateD_init Parsed Source Cursor ltac:(change(0<wordModulus);reflexivity)
+ ReadySize ReadyEnough Initial Tail)as(Signal & lists & graph & handles & st & Fold & Last & FinalInput).
+ subst signal final;cbn[retVal]in Return;split;[exact Return|];split;[reflexivity|].
+ exists names,levels,nameValue,levelValue,lists,graph,handles,st;split;[exact Fold|];split;[exact Last|].
+ cbn[heap];rewrite FinalInput;exact Input.
+Qed.
+Print Assumptions checker_front_run_eight_source.
+Theorem checker_front_run_eight_checked parseFuel input pins mode modeValue saved records fuel returned final:
+ CapacitiesN checkerCapacitySlots(setGlobal(initialHeap checkerTable input pins)mode modeValue)->
+ Z.of_nat(List.length input)+4<wordModulus->
+ scanEightInput parseFuel(map(fun b=>Z.to_nat(UB b))input)0=Some records->
+ (checkerLineRecBudget(presizeTablesMem(setGlobal(initialHeap checkerTable input pins)mode modeValue)243 5 28 30)+List.length records+2<=fuel)%nat->
+ invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)"front_run"[]
+ (State(presizeTablesMem(setGlobal(initialHeap checkerTable input pins)mode modeValue)243 5 28 30)saved)=Ok(returned,final)->
+ returned=[W 0] /\locals final=saved /\exists names levels nameValue levelValue lists graph handles st,
+ applyEightLines StateD_init records=inr st /\EightSourceState names levels lists graph(heap final)handles[(0%nat,nameValue)][(0%nat,levelValue)]st /\
+ AguaL.bytes(heap final)243=input.
+Proof.
+ intros Caps Size Parsed Enough Run;exact(checker_front_run_eight_source input pins mode modeValue saved records fuel returned final
+ Caps Size(scan_eight_input_sound parseFuel(map(fun b=>Z.to_nat(UB b))input)0 records Parsed)Enough Run).
+Qed.
+Print Assumptions checker_front_run_eight_checked.
+
+'''
+def main():
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('output',type=Path);a=p.parse_args()
+ if hashlib.sha256((ROOT/'con-agua-hol-light/artifact/staged/checker.prog').read_bytes()).hexdigest()!=SOURCE_SHA:raise ValueError('pinned source changed')
+ a.output.mkdir(parents=True,exist_ok=True);(a.output/'AguaCheckerFrontEightRun.v').write_text(HEADER+TEXT)
+ print('Generated original initialized front_run invocation to eight source fold.')
+if __name__=='__main__':main()
