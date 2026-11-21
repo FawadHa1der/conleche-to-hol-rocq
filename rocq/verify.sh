@@ -3305,6 +3305,28 @@ coqc -R . ConLeche SourceInstallRecordDependencies.v
 coqc -R . ConLeche SourceInstallDependencyCounts.v
 coqc -R . ConLeche SourceSchedulerDependencyTokens.v
 coqc -R . ConLeche SourceSchedulerCountHistory.v
+coqc -R . ConLeche SourceDependencyGroups.v
+coqc -R . ConLeche SourceDependencyGroupIndex.v
+coqc -R . ConLeche SourceDependencyGroupRead.v
+coqc -R . ConLeche SourceDependencyGroupFold.v
+coqc -R . ConLeche SourceDependencyGroupedChunk.v
+coqc -R . ConLeche SourceDependencyGroupKeys.v
+coqc -R . ConLeche SourceDependencyChunkIndex.v
+coqc -R . ConLeche SourceDependencyGroupBounds.v
+coqc -R . ConLeche SourceDependencyBuckets.v
+coqc -R . ConLeche SourceDependencyBucketRead.v
+coqc -R . ConLeche SourceArrayIndexedFold.v
+coqc -R . ConLeche SourceDependentsChunk.v
+coqc -R . ConLeche SourceDependencyEdgeAssembly.v
+coqc -R . ConLeche SourceDependencyChunkInterval.v
+coqc -R . ConLeche SourceDependencyArrayAssembly.v
+coqc -R . ConLeche SourceDependencyCountAssembly.v
+coqc -R . ConLeche SourceDependencyGraph.v
+coqc -R . ConLeche SourceDependencyChunkValues.v
+coqc -R . ConLeche SourceTypedRefRestrictedHistory.v
+coqc -R . ConLeche SourceDependencyFineClaims.v
+coqc -R . ConLeche SourceDependencyFineResults.v
+coqc -R . ConLeche SourceDependencyFineWorker.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -6553,6 +6575,28 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceInstallRecordDependencies \
   ConLeche.SourceInstallDependencyCounts \
   ConLeche.SourceSchedulerDependencyTokens \
-  ConLeche.SourceSchedulerCountHistory
+  ConLeche.SourceSchedulerCountHistory \
+  ConLeche.SourceDependencyGroups \
+  ConLeche.SourceDependencyGroupIndex \
+  ConLeche.SourceDependencyGroupRead \
+  ConLeche.SourceDependencyGroupFold \
+  ConLeche.SourceDependencyGroupedChunk \
+  ConLeche.SourceDependencyGroupKeys \
+  ConLeche.SourceDependencyChunkIndex \
+  ConLeche.SourceDependencyGroupBounds \
+  ConLeche.SourceDependencyBuckets \
+  ConLeche.SourceDependencyBucketRead \
+  ConLeche.SourceArrayIndexedFold \
+  ConLeche.SourceDependentsChunk \
+  ConLeche.SourceDependencyEdgeAssembly \
+  ConLeche.SourceDependencyChunkInterval \
+  ConLeche.SourceDependencyArrayAssembly \
+  ConLeche.SourceDependencyCountAssembly \
+  ConLeche.SourceDependencyGraph \
+  ConLeche.SourceDependencyChunkValues \
+  ConLeche.SourceTypedRefRestrictedHistory \
+  ConLeche.SourceDependencyFineClaims \
+  ConLeche.SourceDependencyFineResults \
+  ConLeche.SourceDependencyFineWorker
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

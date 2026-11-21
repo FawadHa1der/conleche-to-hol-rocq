@@ -1,0 +1,407 @@
+BUILD SourceDependencyGroups
+File "./SourceDependencyGroups.v", line 30, characters 30-66:
+Error: Found no subterm matching "nth_error gs i" in the current goal.
+
+EXIT 1 seconds 0.25 peakKiB 298260
+BUILD SourceDependencyGroups
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 356748
+BUILD SourceDependencyGroupIndex
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 420736
+BUILD SourceDependencyGroupRead
+File "./SourceDependencyGroupRead.v", line 35, characters 13-19:
+Error:
+In environment
+s : G.State
+d, k : nat
+Valid : G.Indexed s
+key, i : nat
+Get : G.index s d = Some i
+members : list nat
+At : nth_error (G.groups s) i = Some (d, members)
+Different : key <> d
+KD : (key =? d) = false
+Other : G.index s key = None
+Unable to unify "read ?s ?d = []" with
+ "read
+    {|
+      K.G.positions := G.positions s; K.G.groups := G.change (G.groups s) i k
+    |} key =
+  read s key".
+
+EXIT 1 seconds 0.25 peakKiB 317932
+BUILD SourceDependencyGroupRead
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 420436
+BUILD SourceDependencyGroupFold
+File "./SourceDependencyGroupFold.v", line 24, characters 102-122:
+Error: Tactic failure: congruence failed.
+
+EXIT 1 seconds 0.25 peakKiB 317644
+BUILD SourceDependencyGroupFold
+Closed under the global context
+EXIT 0 seconds 0.52 peakKiB 422172
+BUILD SourceDependencyGroupedChunk
+File "./SourceDependencyGroupedChunk.v", line 28, characters 122-133:
+Error:
+In environment
+hash : Name -> nat
+base : SourceDeferredBase.SourceDeferredBase.BaseIdx
+gate : nat
+ds : list Declaration
+k : nat
+rest : list nat
+IH :
+  forall s : G.State,
+  G.Indexed s ->
+  forall key : nat,
+  R.read (records rest s) key = R.read s key ++ filter (member key) rest
+s : G.State
+Valid : G.Indexed s
+key : nat
+i : In key (D.dependencies hash base gate ds k)
+Unable to unify
+ "R.read s key ++
+  (if member key k
+   then k :: filter (member key) rest
+   else filter (member key) rest)"
+with
+ "F.R.read s key ++
+  [k] ++
+  filter
+    (fun k : nat =>
+     if in_dec Nat.eq_dec key (D.dependencies hash base gate ds k)
+     then true
+     else false)
+    rest".
+
+EXIT 1 seconds 0.25 peakKiB 429400
+BUILD SourceDependencyGroupedChunk
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 452600
+BUILD SourceDependencyGroupKeys
+File "./SourceDependencyGroupKeys.v", line 21, characters 77-89:
+Error: No primitive equality found.
+
+EXIT 1 seconds 0.26 peakKiB 323328
+BUILD SourceDependencyGroupKeys
+Closed under the global context
+EXIT 0 seconds 0.52 peakKiB 424084
+BUILD SourceDependencyChunkIndex
+File "./SourceDependencyChunkIndex.v", line 18, characters 64-86:
+Warning: Notation Nat.div_lt_upper_bound is deprecated since 8.17.
+Use Div0.div_lt_upper_bound instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./SourceDependencyChunkIndex.v", line 18, characters 64-86:
+Warning: Notation Nat.div_lt_upper_bound is deprecated since 8.17.
+Use Div0.div_lt_upper_bound instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+Closed under the global context
+EXIT 0 seconds 0.52 peakKiB 448516
+BUILD SourceDependencyGroupBounds
+File "./SourceDependencyGroupBounds.v", line 36, characters 107-110:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds 0.26 peakKiB 448516
+BUILD SourceDependencyGroupBounds
+Closed under the global context
+EXIT 0 seconds 0.52 peakKiB 455004
+BUILD SourceDependencyBuckets
+File "./SourceDependencyBuckets.v", line 20, characters 59-71:
+Error: Found no subterm matching "length (emit n parts gs ?M1508)"
+in the current goal.
+
+EXIT 1 seconds 0.25 peakKiB 365228
+BUILD SourceDependencyBuckets
+File "./SourceDependencyBuckets.v", line 32, characters 5-39:
+Error: Found no subterm matching
+"nth_error
+   (emit n parts rest
+      (SourcePredictChunk.modify (I.index n parts (fst g))
+         (fun old : list G.Group => old ++ [g]) edges))
+   bucket"
+in the current goal.
+
+EXIT 1 seconds 0.25 peakKiB 375956
+BUILD SourceDependencyBuckets
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 447736
+BUILD SourceDependencyBucketRead
+File "./SourceDependencyBucketRead.v", line 15, characters 40-47:
+Error: The reference I.index was not found in the current environment.
+
+EXIT 1 seconds 0.25 peakKiB 441996
+BUILD SourceDependencyBucketRead
+File "./SourceDependencyBucketRead.v", line 20, characters 18-28:
+Error: Found no subterm matching
+"K.collect key (filter (B.selects n parts (I.index n parts key)) rest)"
+in the current goal.
+
+EXIT 1 seconds 0.25 peakKiB 441756
+BUILD SourceDependencyBucketRead
+File "./SourceDependencyBucketRead.v", line 31, characters 39-80:
+Error:
+In environment
+hash : Syntax.Name -> nat
+base : SourceDeferredBase.SourceDeferredBase.BaseIdx
+gate : nat
+ds : list Syntax.Declaration
+n, parts, lo, hi, key : nat
+Parts : 0 < parts
+Inside : key < n
+The term "proj1 (C.complete hash base gate ds lo hi)" has type
+ "C.G.Indexed (C.run hash base gate ds lo hi)"
+while it is expected to have type "nat".
+
+EXIT 1 seconds 0.25 peakKiB 441864
+BUILD SourceDependencyBucketRead
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.76 peakKiB 470212
+BUILD SourceArrayIndexedFold
+File "./SourceArrayIndexedFold.v", line 22, characters 140-141:
+Error: Cannot infer this placeholder of type "S" in
+environment:
+A : Type
+S : Type
+step : S -> A -> S
+xs : list A
+s : S
+
+EXIT 1 seconds 0.26 peakKiB 369152
+BUILD SourceArrayIndexedFold
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 374824
+BUILD SourceDependentsChunk
+File "./SourceDependentsChunk.v", line 51, characters 38-41:
+Error:
+In environment
+r, lo : nat
+es : list (list G.Group)
+gs : list G.Group
+Get : nth_error es r = Some gs
+Bounds :
+  forall gs0 : list G.Group,
+  Some gs = Some gs0 -> Forall (fun g : G.Group => lo <= fst g) gs0
+acc : list (list nat)
+key : nat
+old : list nat
+Key : lo <= key
+At : nth_error acc (key - lo) = Some old
+The term "Get" has type "nth_error es r = Some gs"
+while it is expected to have type "Some gs = Some gs".
+
+EXIT 1 seconds 0.25 peakKiB 432752
+BUILD SourceDependentsChunk
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 449140
+BUILD SourceDependencyEdgeAssembly
+File "./SourceDependencyEdgeAssembly.v", line 50, characters 18-20:
+Error:
+Syntax error: [ltac_expr] or [tactic_then_locality] expected after ';' (in [ltac_expr]).
+
+EXIT 1 seconds 0.51 peakKiB 447672
+BUILD SourceDependencyEdgeAssembly
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 475736
+BUILD SourceDependencyChunkInterval
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 449172
+BUILD SourceDependencyArrayAssembly
+File "./SourceDependencyArrayAssembly.v", line 32, characters 54-64:
+Warning: Notation map_length is deprecated since 8.20.
+Use length_map instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./SourceDependencyArrayAssembly.v", line 32, characters 65-75:
+Warning: Notation seq_length is deprecated since 8.20.
+Use length_seq instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./SourceDependencyArrayAssembly.v", line 32, characters 54-64:
+Warning: Notation map_length is deprecated since 8.20.
+Use length_map instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./SourceDependencyArrayAssembly.v", line 32, characters 54-64:
+Warning: Notation map_length is deprecated since 8.20.
+Use length_map instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./SourceDependencyArrayAssembly.v", line 32, characters 65-75:
+Warning: Notation seq_length is deprecated since 8.20.
+Use length_seq instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./SourceDependencyArrayAssembly.v", line 32, characters 65-75:
+Warning: Notation seq_length is deprecated since 8.20.
+Use length_seq instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./SourceDependencyArrayAssembly.v", line 41, characters 16-118:
+Error: Not convertible.
+
+EXIT 1 seconds 0.5 peakKiB 447420
+BUILD SourceDependencyArrayAssembly
+File "./SourceDependencyArrayAssembly.v", line 32, characters 54-64:
+Warning: Notation map_length is deprecated since 8.20.
+Use length_map instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./SourceDependencyArrayAssembly.v", line 32, characters 65-75:
+Warning: Notation seq_length is deprecated since 8.20.
+Use length_seq instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./SourceDependencyArrayAssembly.v", line 32, characters 54-64:
+Warning: Notation map_length is deprecated since 8.20.
+Use length_map instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./SourceDependencyArrayAssembly.v", line 32, characters 54-64:
+Warning: Notation map_length is deprecated since 8.20.
+Use length_map instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./SourceDependencyArrayAssembly.v", line 32, characters 65-75:
+Warning: Notation seq_length is deprecated since 8.20.
+Use length_seq instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./SourceDependencyArrayAssembly.v", line 32, characters 65-75:
+Warning: Notation seq_length is deprecated since 8.20.
+Use length_seq instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./SourceDependencyArrayAssembly.v", line 45, characters 51-61:
+Warning: Notation map_length is deprecated since 8.20.
+Use length_map instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./SourceDependencyArrayAssembly.v", line 45, characters 62-72:
+Warning: Notation seq_length is deprecated since 8.20.
+Use length_seq instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./SourceDependencyArrayAssembly.v", line 45, characters 51-61:
+Warning: Notation map_length is deprecated since 8.20.
+Use length_map instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./SourceDependencyArrayAssembly.v", line 45, characters 51-61:
+Warning: Notation map_length is deprecated since 8.20.
+Use length_map instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./SourceDependencyArrayAssembly.v", line 45, characters 62-72:
+Warning: Notation seq_length is deprecated since 8.20.
+Use length_seq instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./SourceDependencyArrayAssembly.v", line 45, characters 62-72:
+Warning: Notation seq_length is deprecated since 8.20.
+Use length_seq instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 483896
+BUILD SourceDependencyCountAssembly
+File "./SourceDependencyCountAssembly.v", line 18, characters 33-63:
+Error: Cannot infer the implicit parameter R of
+SourceTypedRefProtocol.initial whose type is "Type" in
+environment:
+hash : Name -> nat
+base : D.D.F.B.BaseIdx
+gate : nat
+ds : list Declaration
+n, fine : nat
+Fine : 0 < fine
+
+EXIT 1 seconds 0.5 peakKiB 448828
+BUILD SourceDependencyCountAssembly
+File "./SourceDependencyCountAssembly.v", line 21, characters 1-100:
+Error: Found no subterm matching
+"map
+   (fun pair : nat * nat =>
+    map SourceTypedRefProtocol.initial
+      (map (D.value hash base gate ds) (seq (fst pair) (snd pair - fst pair))))
+   (P.chunkBounds n fine)"
+in the current goal.
+
+EXIT 1 seconds 0.52 peakKiB 448760
+BUILD SourceDependencyCountAssembly
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 477332
+BUILD SourceDependencyGraph
+File "./SourceDependencyGraph.v", line 17, characters 91-96:
+Error: Tactic failure: tauto failed.
+
+EXIT 1 seconds 0.5 peakKiB 468396
+BUILD SourceDependencyGraph
+File "./SourceDependencyGraph.v", line 20, characters 59-62:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds 0.5 peakKiB 468752
+BUILD SourceDependencyGraph
+File "./SourceDependencyGraph.v", line 38, characters 9-16:
+Error:
+In environment
+hash : Name -> nat
+base : SourceDeferredBase.SourceDeferredBase.BaseIdx
+gate : nat
+ds : list Declaration
+jobs, key : nat
+Inside : key < length ds
+k : nat
+H : In k (E.dependents hash base gate ds (length ds) key)
+Unable to unify
+ "(In ?k (E.dependents ?hash ?base ?gate ?ds ?n ?key) ->
+   ?k < ?n /\ In ?key (D.dependencies ?hash ?base ?gate ?ds ?k)) /\
+  (?k < ?n /\ In ?key (D.dependencies ?hash ?base ?gate ?ds ?k) ->
+   In ?k (E.dependents ?hash ?base ?gate ?ds ?n ?key))"
+with "S k <= length ds".
+
+EXIT 1 seconds 1.52 peakKiB 473176
+BUILD SourceDependencyGraph
+Closed under the global context
+EXIT 0 seconds 2.77 peakKiB 517596
+BUILD SourceTypedRefRestrictedHistory
+File "./SourceTypedRefRestrictedHistory.v", line 11, characters 0-33:
+Error: Modules and Module Types are not allowed inside sections.
+
+EXIT 1 seconds 0.25 peakKiB 517596
+BUILD SourceTypedRefRestrictedHistory
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 408220
+BUILD SourceDependencyFineClaims
+File "./SourceDependencyFineClaims.v", line 39, characters 45-56:
+Error:
+In environment
+v, w : nat
+events : list (SourceTypedRefProtocol.Event nat nat)
+out : nat
+Rest : H.Observations nat nat (S v) events out
+IH :
+  Forall (R.AllowedEvent increment) events ->
+  claims events = seq (S v) (length (claims events)) /\
+  out = S v + length (claims events)
+All :
+  Forall (R.AllowedEvent increment)
+    (SourceTypedRefProtocol.Modify w v v (S v) :: events)
+AllRest : Forall (R.AllowedEvent increment) events
+Sequence : claims events = seq (S v) (length (claims events))
+Finish : out = S v + length (claims events)
+Unable to unify
+ "v :: seq (S v) (length (seq (S v) (length (claims events))))"
+with "v :: seq (S v) (length (claims events))".
+
+EXIT 1 seconds 0.26 peakKiB 408220
+BUILD SourceDependencyFineClaims
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 430592
+BUILD SourceDependencyFineResults
+File "./SourceDependencyFineResults.v", line 29, characters 3-80:
+Error: Found no subterm matching
+"nth_error (collect rest (ExportRoundsSet.set (option A) acc ?i ?v)) key"
+in the current goal.
+
+EXIT 1 seconds 0.25 peakKiB 430592
+BUILD SourceDependencyFineResults
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 444844
+BUILD SourceDependencyFineWorker
+File "./SourceDependencyFineWorker.v", line 19, characters 11-15:
+Error: The constructor pair (in type prod) is expected to be applied to
+2 arguments while it is actually applied to no arguments.
+
+EXIT 1 seconds 0.25 peakKiB 444844
+BUILD SourceDependencyFineWorker
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 433592
+BUILD SourceDependencyChunkValues
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 444696
