@@ -1,0 +1,144 @@
+BUILD SourceDeferredCallerProgram
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 221288
+BUILD SourceDeferredCallerTraceShapes
+Closed under the global context
+EXIT 0 seconds 0.26 peakKiB 361436
+BUILD SourceDeferredCallerTraceShapes
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 365812
+BUILD SourceTypedRefAwait
+File "./SourceTypedRefAwait.v", line 23, characters 112-115:
+Error:
+In environment
+V : Type
+R : Type
+s : State V R
+who : nat
+Phase : threads s who = WaitingGet
+Fit : Fits Get WaitingGet
+The term "Fit" has type "Fits Get WaitingGet"
+while it is expected to have type "Fits Get (threads s who)".
+
+EXIT 1 seconds 0.25 peakKiB 206752
+BUILD SourceTypedRefAwait
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.26 peakKiB 287344
+BUILD SourceTypedRefAwait
+File "./SourceTypedRefAwait.v", line 63, characters 57-62:
+Error:
+In environment
+V : Type
+R : Type
+call : Call
+who : nat
+reply : V + R
+s : State V R
+owner0 : nat
+op : SourceTypedRefHistory.Request V R
+out : State V R
+H : who <> owner0
+H0 : SourceTypedRefHistory.invoke V R owner0 op s = Some out
+Reply : threads s who = Returned reply
+The term "owner" has type
+ "forall (V R : Type) (value : V) (s : State V R) (w : nat) (old : V),
+  Good value s ->
+  owned (threads s w) = Some old ->
+  cell s = None /\
+  old = value /\ (forall j : nat, j <> w -> owned (threads s j) = None)"
+while it is expected to have type "nat".
+
+EXIT 1 seconds 0.26 peakKiB 299112
+BUILD SourceTypedRefAwait
+File "./SourceTypedRefAwait.v", line 69, characters 15-22:
+Error: Cannot infer the implicit parameter V of threads whose type is 
+"Type" in environment:
+V : Type
+R : Type
+
+EXIT 1 seconds 0.25 peakKiB 306892
+BUILD SourceTypedRefAwait
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 362316
+BUILD SourceDeferredCountAwait
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 441592
+BUILD SourceSchedulerCountReadCaller
+File "./SourceSchedulerCountReadCaller.v", line 64, characters 53-59:
+Error:
+In environment
+V : Type
+who : nat
+s : State
+At :
+  control s =
+  Pending
+    (fun value : nat =>
+     if Nat.eqb value 0
+     then SourceDeferredCallerProgram.Return None
+     else
+      SourceDeferredCallerProgram.Lock
+        (SourceDeferredCallerProgram.Remove
+           (fun answer : option nat =>
+            match answer with
+            | Some key =>
+                SourceDeferredCallerProgram.SubtractCount
+                  (SourceDeferredCallerProgram.Unlock
+                     (SourceDeferredCallerProgram.Return (Some key)))
+            | None =>
+                SourceDeferredCallerProgram.Unlock
+                  (SourceDeferredCallerProgram.Return None)
+            end)))
+Reply :
+  SourceTypedRefProtocol.threads
+    (SourceDeferredConcurrentRefs.count_ref
+       (SourceSchedulerRawDeferredState.raw V (shared s)))
+    who =
+  SourceTypedRefProtocol.Returned (inl 0)
+hash : Syntax.Name -> nat
+base : SourceDeferredBase.SourceDeferredBase.BaseIdx
+gate : nat
+ds : list Syntax.Declaration
+jobs : nat
+Unable to unify
+ "Step ?hash ?base ?gate ?ds ?jobs ?s
+    {| shared := shared ?s; control := Running (?next ?value) |}"
+with
+ "Step hash base gate ds jobs s
+    {|
+      shared := shared s;
+      control := Running (SourceDeferredCallerProgram.Return None)
+    |}".
+
+EXIT 1 seconds 3.28 peakKiB 1505784
+BUILD SourceSchedulerCountReadCaller
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.3 peakKiB 1539132
+BUILD SourceSchedulerCountReadCaller
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.31 peakKiB 1541564
+BUILD SourceTypedRefReadOrigin
+File "./SourceTypedRefReadOrigin.v", line 47, characters 10-16:
+Error: The variable answer was not found in the current environment.
+
+EXIT 1 seconds 0.26 peakKiB 263828
+BUILD SourceTypedRefReadOrigin
+Closed under the global context
+EXIT 0 seconds 0.26 peakKiB 291352
+BUILD SourceTypedRefReadOrigin
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 305808
+BUILD SourceSchedulerCountReadOrigin
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.56 peakKiB 1537892

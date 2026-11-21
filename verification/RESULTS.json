@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-21T11:31:57.107807+00:00",
+  "recorded_utc": "2026-11-21T11:34:43.440952+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -4790,12 +4790,19 @@
       "log": "logs/rocq-deferred-callers-closure-target-kernel.log",
       "manifest": "logs/rocq-deferred-callers-closure-checkpoint.json",
       "scope": "Actual deferred-reference modify events now identify exact source callback results and their next caller stages: empty pop skips the count update, nonempty pop selects its decrement, and enqueue selects its batch-length increment. Concrete reference invocation/tick and mutex actions lift to the paired scheduler invariant. Successful actual lock acquisition derives transaction inactivity and mutex ownership; source release first/rest and commit singleton-buffer cases then derive valid enqueue entry without independent freshness or inactivity assumptions. Empty and singleton release branches perform no queue operation. These are caller branch components, not the complete caller automaton: unlocked fast-pop reads, delayed returns, notification loops, full worker/commit program-counter mapping, local/call-site interleavings and idle/stop/drain behavior remain open. Native mutex/atomics/allocation/marking/reference-counting, remaining HOL semantics and actual compiler/runtime/artifact acceptance remain open. Primitive laws and metatheory remain explicit; no full-port completion is claimed.\n"
+    },
+    "rocq_count_read_caller_closure": {
+      "command": "Verify3399 prior source/object pairs and703 libraries, compile7 additions and kernel-check every new target; combined closure3406",
+      "exit_code": 0,
+      "log": "logs/rocq-count-read-caller-closure-target-kernel.log",
+      "manifest": "logs/rocq-count-read-caller-closure-checkpoint.json",
+      "scope": "The literal source release/defer/pop programs now have exact completed trace shapes, including the unlocked zero-count fast return, locked empty/nonempty pop distinction and exact notification suffix. A count-read caller separates actual invocation, interleaved raw execution and delayed resumption. Other callers preserve its pending callback and returned reply, and every resumed get value is traced to an actual raw read release during that invocation. Paired scheduler waiting executions project to this protected reference history and preserve ready/queue ownership. The resumed zero branch does not assume that the current tree or count is still empty. Completing the caller automaton through lock, tree/count update, unlock and notifications remains open, as do full worker/commit program-counter mapping, local/call-site interleavings, idle/stop/drain behavior, native mutex/atomics/allocation/marking/reference-counting, remaining HOL semantics and actual compiler/runtime/artifact acceptance. Primitive laws and metatheory remain explicit; no full-port completion is claimed.\n"
     }
   },
   "latest_source_sha256": {
     ".gitignore": "3825cfb3882e456a024b27ef8b7ae3db89a92ee9a13c1acaa6f24dbb42c3b810",
-    "rocq/verify.sh": "30f76ebdbbe52b511f7beeb121dbfcb1b6ecdba6dcc7ec36ed09b06428d3f218",
-    "rocq/_CoqProject": "dc46bdccd5d1cfad2e941c45e3b86eceb4ab69fd2af54cb9aad53b5e46fa5c47",
+    "rocq/verify.sh": "87be698a29eefd7e90dcd61402cda1ea5e0b8f7c29475df9f210e27f905c179b",
+    "rocq/_CoqProject": "cade7a7be4bd31e18c924a41336c959bd193c360e4354b49a2806e5df7d494ab",
     "hol-light/build_foundation.sh": "e5243ecd343c6bfec2736918a9c5a7112302cc3e21e96c2b4a2dd22ef595acdd",
     "hol-light/verify.sh": "daf07f234e5d5e19c1d0fb819818c3e4fe4d93b42b0b0f1d04b38aecdcd78a61",
     "hol-light/core_audit.ml": "ff48110179e5731ae4a56aaac6aca230e27392e08b39463342a40e8dca1ea925",
@@ -14517,7 +14524,14 @@
     "rocq/AguaLFrontInductiveCtorSimpleValues.v": "5a29f824b865385d3c87fd9a1b45a108bf5d424e63b27f2edf66bd4dd4260d1f",
     "rocq/AguaLFrontInductiveCtorSeenSimple.v": "7ff817d0f2d36e70a5ec784931420ac55605e0c8c5cca6fe34718fe7bcf8342b",
     "verification/x64/checker-front-inductive-ctor-fields-checkpoint.json": "4e2171e06fd4dc68c533fe27a20fef71d998f34e518350a0c2c4ec7f18a2f974",
-    "verification/logs/checker-front-inductive-ctor-fields-target-kernel.log": "63e77325c22b4230d42515b6d8d337f1a3a06e297ba5b229f4377afed99487ee"
+    "verification/logs/checker-front-inductive-ctor-fields-target-kernel.log": "63e77325c22b4230d42515b6d8d337f1a3a06e297ba5b229f4377afed99487ee",
+    "rocq/SourceDeferredCallerProgram.v": "f544428f0d883f96551ea0509e0f1b4f6b10d507249bd71d3a94be005535f350",
+    "rocq/SourceDeferredCallerTraceShapes.v": "dd399db6b177443d60a134d273ccf6613c605a2dc90598d0cb6647062b8d68ad",
+    "rocq/SourceTypedRefAwait.v": "3413da65b8389d8a85961abfe3e59c66bbd30878f577d0009f03918836838b7e",
+    "rocq/SourceDeferredCountAwait.v": "011409359ee967f53e88ff4a925ea7c724f4215009d7c2fa5a34cca2eb60153f",
+    "rocq/SourceSchedulerCountReadCaller.v": "73e3b0c8bfa36d840c1b40a900e44479c76c5f8582426e050eb761758bb1df00",
+    "rocq/SourceTypedRefReadOrigin.v": "2b67d242095cdcabdc89caadb2915877e3c07f55f278dccda5bb51b1f3cd53de",
+    "rocq/SourceSchedulerCountReadOrigin.v": "ebbe3669bc9ad2a6f2c1ccbb39fc8ed904a3e85b9273530f7ec4ab685789e321"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -17919,8 +17933,15 @@
     "rocq/SourceDeferredCallerStages.v": "cc92804256bff965025f858213ee4e0b0b21fdf1fd012446f2bf94e0693427de",
     "rocq/SourceSchedulerDeferredLockedEntry.v": "d1009540447a1548df14ea70bab9120f927b227fc4a5f5a1af5e1ecbd70179e4",
     "rocq/SourceSchedulerDeferredReleasePlan.v": "e36affab159df007dcb575fade3894a00dc43b193af6622bf6a2ee84b68acc34",
-    "rocq/verify.sh": "30f76ebdbbe52b511f7beeb121dbfcb1b6ecdba6dcc7ec36ed09b06428d3f218",
-    "rocq/_CoqProject": "dc46bdccd5d1cfad2e941c45e3b86eceb4ab69fd2af54cb9aad53b5e46fa5c47"
+    "rocq/SourceDeferredCallerProgram.v": "f544428f0d883f96551ea0509e0f1b4f6b10d507249bd71d3a94be005535f350",
+    "rocq/SourceDeferredCallerTraceShapes.v": "dd399db6b177443d60a134d273ccf6613c605a2dc90598d0cb6647062b8d68ad",
+    "rocq/SourceTypedRefAwait.v": "3413da65b8389d8a85961abfe3e59c66bbd30878f577d0009f03918836838b7e",
+    "rocq/SourceDeferredCountAwait.v": "011409359ee967f53e88ff4a925ea7c724f4215009d7c2fa5a34cca2eb60153f",
+    "rocq/SourceSchedulerCountReadCaller.v": "73e3b0c8bfa36d840c1b40a900e44479c76c5f8582426e050eb761758bb1df00",
+    "rocq/SourceTypedRefReadOrigin.v": "2b67d242095cdcabdc89caadb2915877e3c07f55f278dccda5bb51b1f3cd53de",
+    "rocq/SourceSchedulerCountReadOrigin.v": "ebbe3669bc9ad2a6f2c1ccbb39fc8ed904a3e85b9273530f7ec4ab685789e321",
+    "rocq/verify.sh": "87be698a29eefd7e90dcd61402cda1ea5e0b8f7c29475df9f210e27f905c179b",
+    "rocq/_CoqProject": "cade7a7be4bd31e18c924a41336c959bd193c360e4354b49a2806e5df7d494ab"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",
@@ -19920,7 +19941,7 @@
     "kernel_log_sha256": "f738b5fd4b6396170b63760aa457c2adbc91673c2d656fd543117822bf4eb6e1"
   },
   "current_checked_boundaries": {
-    "rocq_main": "logs/rocq-deferred-callers-closure-checkpoint.json",
+    "rocq_main": "logs/rocq-count-read-caller-closure-checkpoint.json",
     "hol_generated_semantics": "logs/hol-named-recursor-full-checkpoint.json",
     "hol_corrected_prelude": "logs/hol-corrected-foundation-prelude-checkpoint.json",
     "x64_generic": "x64/front-line-rec-checkpoint.json",

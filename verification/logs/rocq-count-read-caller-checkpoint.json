@@ -1,0 +1,37 @@
+{
+  "recorded_utc": "2026-11-21T11:33:11.313716+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceDeferredCallerProgram",
+    "SourceDeferredCallerTraceShapes",
+    "SourceTypedRefAwait",
+    "SourceDeferredCountAwait",
+    "SourceSchedulerCountReadCaller",
+    "SourceTypedRefReadOrigin",
+    "SourceSchedulerCountReadOrigin"
+  ],
+  "files": {
+    "rocq/SourceDeferredCallerProgram.v": "f544428f0d883f96551ea0509e0f1b4f6b10d507249bd71d3a94be005535f350",
+    "rocq/SourceDeferredCallerTraceShapes.v": "dd399db6b177443d60a134d273ccf6613c605a2dc90598d0cb6647062b8d68ad",
+    "rocq/SourceTypedRefAwait.v": "3413da65b8389d8a85961abfe3e59c66bbd30878f577d0009f03918836838b7e",
+    "rocq/SourceDeferredCountAwait.v": "011409359ee967f53e88ff4a925ea7c724f4215009d7c2fa5a34cca2eb60153f",
+    "rocq/SourceSchedulerCountReadCaller.v": "73e3b0c8bfa36d840c1b40a900e44479c76c5f8582426e050eb761758bb1df00",
+    "rocq/SourceTypedRefReadOrigin.v": "2b67d242095cdcabdc89caadb2915877e3c07f55f278dccda5bb51b1f3cd53de",
+    "rocq/SourceSchedulerCountReadOrigin.v": "ebbe3669bc9ad2a6f2c1ccbb39fc8ed904a3e85b9273530f7ec4ab685789e321"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-count-read-caller-local-build.log",
+  "local_build_log_sha256": "c7b2e3dcd7170f944e7f8f58079be73ed6f54a7b319b5f4f8467d03878a8b59f",
+  "scope": "The literal source release/defer/pop programs now have exact completed trace shapes, including the unlocked zero-count fast return, locked empty/nonempty pop distinction and exact notification suffix. A count-read caller separates actual invocation, interleaved raw execution and delayed resumption. Other callers preserve its pending callback and returned reply, and every resumed get value is traced to an actual raw read release during that invocation. Paired scheduler waiting executions project to this protected reference history and preserve ready/queue ownership. The resumed zero branch does not assume that the current tree or count is still empty. Completing the caller automaton through lock, tree/count update, unlock and notifications remains open, as do full worker/commit program-counter mapping, local/call-site interleavings, idle/stop/drain behavior, native mutex/atomics/allocation/marking/reference-counting, remaining HOL semantics and actual compiler/runtime/artifact acceptance. Primitive laws and metatheory remain explicit; no full-port completion is claimed.",
+  "audit": "All7 new modules independently kernel-checked with exact3399-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3406,
+    "new_targets": 7,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-count-read-caller-closure-checkpoint.json"
+  }
+}
