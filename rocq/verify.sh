@@ -3106,6 +3106,11 @@ coqc -R . ConLeche SourcePoolMonitoredCounter.v
 coqc -R . ConLeche SourcePoolMonitoredResults.v
 coqc -R . ConLeche SourcePoolMonitoredDeclarations.v
 coqc -R . ConLeche SourcePoolMonitoredFoundation.v
+coqc -R . ConLeche SourcePoolGateInvariant.v
+coqc -R . ConLeche SourcePoolMonitoredLive.v
+coqc -R . ConLeche SourcePoolMonitoredReplay.v
+coqc -R . ConLeche SourcePoolMonitoredStats.v
+coqc -R . ConLeche SourcePoolMonitoredProgress.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -6155,6 +6160,11 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePoolMonitoredCounter \
   ConLeche.SourcePoolMonitoredResults \
   ConLeche.SourcePoolMonitoredDeclarations \
-  ConLeche.SourcePoolMonitoredFoundation
+  ConLeche.SourcePoolMonitoredFoundation \
+  ConLeche.SourcePoolGateInvariant \
+  ConLeche.SourcePoolMonitoredLive \
+  ConLeche.SourcePoolMonitoredReplay \
+  ConLeche.SourcePoolMonitoredStats \
+  ConLeche.SourcePoolMonitoredProgress
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

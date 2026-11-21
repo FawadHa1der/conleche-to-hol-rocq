@@ -1,0 +1,29 @@
+{
+  "recorded_utc": "2026-11-21T01:08:07.463388+00:00",
+  "status": "full_recursive_kernel_audit_passed",
+  "modules": [
+    "SourcePoolGateInvariant",
+    "SourcePoolMonitoredLive",
+    "SourcePoolMonitoredReplay",
+    "SourcePoolMonitoredStats",
+    "SourcePoolMonitoredProgress"
+  ],
+  "files": {
+    "rocq/SourcePoolGateInvariant.v": "57826ca02cc5114c17b333caa754e8c9fb8cf34048dec520586fe00cfaf62efb",
+    "rocq/SourcePoolMonitoredLive.v": "46ae72175c838abc28193c110aa69616316ef52441114e559b8be6515931c391",
+    "rocq/SourcePoolMonitoredReplay.v": "c46379cf801b2de1b7f0cacd444bcfee6c76c1356f9fa3ffb34a3760ea93270f",
+    "rocq/SourcePoolMonitoredStats.v": "a6ed1916134d0c334305a64cc36fcf544ed684d715b3d67c042740a94278d056",
+    "rocq/SourcePoolMonitoredProgress.v": "22a513a761f763c9b2c1181d38fea065073720960b4828892c35c2bc2074cddf"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/CheckPool.lean": "4ad4cacbb767efb3f23c85d59771405bd7a4b2230ab26e443e4e1d3e7a4e333c",
+    "upstream-con-leche/ConLeche/Driver/Stats.lean": "1142d636a799e79f3fd3fba415c49b1c9593bcdcf3fd22308aa809f2e01fdc6b"
+  },
+  "scope": "The integrated monitored pool preserves exact progress-gate mutex ownership and counter values. Cleanup is always available to the owned worker after output failure, preserves the protected reference and releases ownership before the worker becomes failed. All live report cursors remain valid under interleaved cell writes. Every finite valid monitored transition history replays through typed IO with the same external replies. Successful progress writes carry strictly increasing actual completed counts. Worker statistics counts equal actual published row counts; ordered successful replies retain exact counts and failed replies contribute neither rows nor statistics. Source-observable equivalence of early internal full-statistics accounting, construction of complete progress-enabled schedules, parallel installation and owner parsing, native runtime refinement, remaining HOL semantics and full native artifact acceptance remain open.",
+  "audit": "Passed independent MAIN3053 full recursive coqchk over all3053 modules; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "module_count": 3053,
+    "checkpoint": "verification/logs/rocq-monitored-invariants-closure-checkpoint.json"
+  }
+}
