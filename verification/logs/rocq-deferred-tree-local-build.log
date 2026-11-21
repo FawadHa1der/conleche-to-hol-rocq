@@ -1,0 +1,216 @@
+BUILD SourceTreeCore
+File "./SourceTreeCore.v", line 58, characters 1-17:
+Error: "at" clause not supported for this reduction tactic.
+
+EXIT 1 seconds 0.25 peakKiB 364068
+BUILD SourceTreeCore
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 423956
+BUILD SourceTreeBalanceLeft
+File "./SourceTreeBalanceLeft.v", line 19, characters 40-45:
+Error: Cannot infer a type for this expression.
+
+EXIT 1 seconds 0.25 peakKiB 292704
+BUILD SourceTreeBalanceLeft
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 424872
+BUILD SourceTreeBalanceLeftLeaf
+File "./SourceTreeBalanceLeftLeaf.v", line 24, characters 3-123:
+Error: Tactic failure: Incorrect number of goals (expected 4 tactics).
+
+EXIT 1 seconds 0.25 peakKiB 294920
+BUILD SourceTreeBalanceLeftLeaf
+File "./SourceTreeBalanceLeftLeaf.v", line 29, characters 7-18:
+Error: No applicable tactic.
+
+EXIT 1 seconds 0.5 peakKiB 418692
+BUILD SourceTreeBalanceLeftLeaf
+File "./SourceTreeBalanceLeftLeaf.v", line 30, characters 13-14:
+Error:
+In environment
+k, lk, llk : nat
+lll, llr : Tree
+lrk : nat
+lrl, lrr : Tree
+H5 :
+  size lll + 1 + size llr + (size lrl + 1 + size lrr) <= 1 \/
+  size lll + 1 + size llr <= 3 * (size lrl + 1 + size lrr) /\
+  size lrl + 1 + size lrr <= 3 * (size lll + 1 + size llr)
+Allowed :
+  3 * (size lll + 1 + size llr + 1 + (size lrl + 1 + size lrr)) <=
+  9 * 0 + 3 * 0 + 0 + 3 /\
+  0 + 1 <= size lll + 1 + size llr + 1 + (size lrl + 1 + size lrr) \/
+  RootBalance (size lll + 1 + size llr + 1 + (size lrl + 1 + size lrr))
+    (0 + 1) \/
+  RootBalance (size lll + 1 + size llr + 1 + (size lrl + 1 + size lrr)) 0
+H6 : Balanced lrl
+H7 : Balanced lrr
+H8 :
+  size lrl + size lrr <= 1 \/
+  size lrl <= 3 * size lrr /\ size lrr <= 3 * size lrl
+H4 : Balanced lll
+H9 : Balanced llr
+H10 :
+  size lll + size llr <= 1 \/
+  size lll <= 3 * size llr /\ size llr <= 3 * size lll
+The term "I" has type "True" while it is expected to have type
+ "exists out : Tree,
+    L.run true k
+      (Inner (size lll + 1 + size llr + 1 + (size lrl + 1 + size lrr)) lk
+         (Inner (size lll + 1 + size llr) llk lll llr)
+         (Inner (size lrl + 1 + size lrr) lrk lrl lrr))
+      Leaf =
+    Some out /\
+    Balanced out /\
+    size out = 1 + (size lll + 1 + size llr + 1 + (size lrl + 1 + size lrr)) /\
+    keys out =
+    keys
+      (Inner (size lll + 1 + size llr + 1 + (size lrl + 1 + size lrr)) lk
+         (Inner (size lll + 1 + size llr) llk lll llr)
+         (Inner (size lrl + 1 + size lrr) lrk lrl lrr)) ++
+    [k]".
+
+EXIT 1 seconds 0.5 peakKiB 416984
+BUILD SourceTreeBalanceLeftLeaf
+Closed under the global context
+EXIT 0 seconds 0.76 peakKiB 442136
+BUILD SourceTreeBalanceLeftNode
+Closed under the global context
+EXIT 0 seconds 0.75 peakKiB 449256
+BUILD SourceTreeMirror
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 449256
+BUILD SourceTreeBalanceLeftCorrect
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 421972
+BUILD SourceTreeBalanceRight
+File "./SourceTreeBalanceRight.v", line 43, characters 69-81:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds 0.26 peakKiB 408468
+BUILD SourceTreeBalanceRight
+File "./SourceTreeBalanceRight.v", line 45, characters 0-4:
+Error:  (in proof reflection): Attempt to save an incomplete proof
+(there are remaining open goals).
+
+EXIT 1 seconds 0.25 peakKiB 406244
+BUILD SourceTreeBalanceRight
+File "./SourceTreeBalanceRight.v", line 45, characters 13-14:
+Error:
+In environment
+erase : bool
+k, ls, lk : nat
+ll, lr : Tree
+rs, rk : nat
+The term "I" has type "True" while it is expected to have type "ls = rs".
+
+EXIT 1 seconds 0.25 peakKiB 408476
+BUILD SourceTreeBalanceRight
+File "./SourceTreeBalanceRight.v", line 53, characters 28-31:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds 0.25 peakKiB 407316
+BUILD SourceTreeBalanceRight
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 428396
+BUILD SourceTreeOrder
+File "./SourceTreeOrder.v", line 28, characters 50-53:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds 0.26 peakKiB 337376
+BUILD SourceTreeOrder
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 421036
+BUILD SourceTreeInsert
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 429216
+BUILD SourceTreeInsertContents
+File "./SourceTreeInsertContents.v", line 16, characters 69-89:
+Error: Tactic failure: congruence failed.
+
+EXIT 1 seconds 0.25 peakKiB 305404
+BUILD SourceTreeInsertContents
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 426464
+BUILD SourceTreeViews
+File "./SourceTreeViews.v", line 53, characters 99-102:
+Error: Tactic failure:  Cannot find witness.
+
+EXIT 1 seconds 0.26 peakKiB 410828
+BUILD SourceTreeViews
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.76 peakKiB 431708
+BUILD SourceTreeGlue
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 431436
+BUILD SourceTreeErase
+File "./SourceTreeErase.v", line 19, characters 51-56:
+Error: The reference L.run was not found in the current environment.
+Did you mean R.run or G.run?
+
+EXIT 1 seconds 0.26 peakKiB 316076
+BUILD SourceTreeErase
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 432872
+BUILD SourceTreeEraseContents
+Closed under the global context
+EXIT 0 seconds 0.78 peakKiB 438428
+BUILD SourceTreeSet
+File "./SourceTreeSet.v", line 34, characters 81-83:
+Error: Syntax Error: Lexer: Undefined token
+
+EXIT 1 seconds 0.26 peakKiB 414180
+BUILD SourceTreeSet
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.77 peakKiB 446936
+BUILD SourceDeferredTreeValues
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 451828
+BUILD SourceDeferredTreeBatch
+Closed under the global context
+EXIT 0 seconds 0.75 peakKiB 483796
+BUILD SourceTypedRefCalls
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 249856
+BUILD SourceDeferredRefCalls
+File "./SourceDeferredRefCalls.v", line 38, characters 47-51:
+Error:
+In environment
+owner : nat
+records : list nat
+t : SourceTreeCore.Tree
+n : nat
+s : State
+Tree : C.Ready SourceTreeCore.Tree Reply t (tree s)
+Count : C.Ready nat unit n (count s)
+The term "Tree" has type "C.Ready SourceTreeCore.Tree Reply t (tree s)"
+while it is expected to have type "Type".
+
+EXIT 1 seconds 0.51 peakKiB 454180
+BUILD SourceDeferredRefCalls
+File "./SourceDeferredRefCalls.v", line 50, characters 56-57:
+Error: Syntax error: '|' or ']' expected (in [or_and_intropattern]).
+
+EXIT 1 seconds 0.5 peakKiB 454928
+BUILD SourceDeferredRefCalls
+File "./SourceDeferredRefCalls.v", line 50, characters 98-110:
+Error: Found no subterm matching
+"C.modify Tree Reply owner
+   (fun t : Tree => (inr (fst (V.pop t)), snd (V.pop t))) 
+   (tree s)"
+in the current goal.
+
+EXIT 1 seconds 0.52 peakKiB 453604
+BUILD SourceDeferredRefCalls
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 473328
+BUILD SourceDeferredQueue
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 1.27 peakKiB 586620

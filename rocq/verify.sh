@@ -3337,6 +3337,26 @@ coqc -R . ConLeche SourceDependencyPacketAssembly.v
 coqc -R . ConLeche SourceDependencyInitializedArrays.v
 coqc -R . ConLeche SourceSchedulerCursorHistory.v
 coqc -R . ConLeche SourceSchedulerReleaseOrder.v
+coqc -R . ConLeche SourceTreeCore.v
+coqc -R . ConLeche SourceTreeBalanceLeft.v
+coqc -R . ConLeche SourceTreeBalanceLeftLeaf.v
+coqc -R . ConLeche SourceTreeBalanceLeftNode.v
+coqc -R . ConLeche SourceTreeBalanceLeftCorrect.v
+coqc -R . ConLeche SourceTreeMirror.v
+coqc -R . ConLeche SourceTreeBalanceRight.v
+coqc -R . ConLeche SourceTreeOrder.v
+coqc -R . ConLeche SourceTreeInsert.v
+coqc -R . ConLeche SourceTreeInsertContents.v
+coqc -R . ConLeche SourceTreeViews.v
+coqc -R . ConLeche SourceTreeGlue.v
+coqc -R . ConLeche SourceTreeErase.v
+coqc -R . ConLeche SourceTreeEraseContents.v
+coqc -R . ConLeche SourceTreeSet.v
+coqc -R . ConLeche SourceDeferredTreeValues.v
+coqc -R . ConLeche SourceDeferredTreeBatch.v
+coqc -R . ConLeche SourceTypedRefCalls.v
+coqc -R . ConLeche SourceDeferredRefCalls.v
+coqc -R . ConLeche SourceDeferredQueue.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -6617,6 +6637,26 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceDependencyPacketAssembly \
   ConLeche.SourceDependencyInitializedArrays \
   ConLeche.SourceSchedulerCursorHistory \
-  ConLeche.SourceSchedulerReleaseOrder
+  ConLeche.SourceSchedulerReleaseOrder \
+  ConLeche.SourceTreeCore \
+  ConLeche.SourceTreeBalanceLeft \
+  ConLeche.SourceTreeBalanceLeftLeaf \
+  ConLeche.SourceTreeBalanceLeftNode \
+  ConLeche.SourceTreeBalanceLeftCorrect \
+  ConLeche.SourceTreeMirror \
+  ConLeche.SourceTreeBalanceRight \
+  ConLeche.SourceTreeOrder \
+  ConLeche.SourceTreeInsert \
+  ConLeche.SourceTreeInsertContents \
+  ConLeche.SourceTreeViews \
+  ConLeche.SourceTreeGlue \
+  ConLeche.SourceTreeErase \
+  ConLeche.SourceTreeEraseContents \
+  ConLeche.SourceTreeSet \
+  ConLeche.SourceDeferredTreeValues \
+  ConLeche.SourceDeferredTreeBatch \
+  ConLeche.SourceTypedRefCalls \
+  ConLeche.SourceDeferredRefCalls \
+  ConLeche.SourceDeferredQueue
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
