@@ -3079,6 +3079,14 @@ coqc -R . ConLeche SourceDiagnosticReferenceChecks.v
 coqc -R . ConLeche SourceDiagnosticPoolTaskExecute.v
 coqc -R . ConLeche SourceDiagnosticPooledDeclarations.v
 coqc -R . ConLeche SourceDiagnosticPoolFoundation.v
+coqc -R . ConLeche SourcePoolWaitResults.v
+coqc -R . ConLeche SourcePoolWaitIO.v
+coqc -R . ConLeche SourcePoolTimedTasks.v
+coqc -R . ConLeche SourcePoolTimedProjection.v
+coqc -R . ConLeche SourcePoolTimedCounts.v
+coqc -R . ConLeche SourcePoolTimedInvariant.v
+coqc -R . ConLeche SourcePoolTimedIO.v
+coqc -R . ConLeche SourcePoolTimedResults.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -6101,6 +6109,14 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceDiagnosticReferenceChecks \
   ConLeche.SourceDiagnosticPoolTaskExecute \
   ConLeche.SourceDiagnosticPooledDeclarations \
-  ConLeche.SourceDiagnosticPoolFoundation
+  ConLeche.SourceDiagnosticPoolFoundation \
+  ConLeche.SourcePoolWaitResults \
+  ConLeche.SourcePoolWaitIO \
+  ConLeche.SourcePoolTimedTasks \
+  ConLeche.SourcePoolTimedProjection \
+  ConLeche.SourcePoolTimedCounts \
+  ConLeche.SourcePoolTimedInvariant \
+  ConLeche.SourcePoolTimedIO \
+  ConLeche.SourcePoolTimedResults
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
