@@ -1,0 +1,39 @@
+{
+  "recorded_utc": "2026-11-21T01:26:28.493169+00:00",
+  "status": "full_recursive_kernel_audit_passed",
+  "modules": [
+    "SourcePoolStatsDelay",
+    "SourcePoolStatsChanges",
+    "SourcePoolMonitoredStatsChanges",
+    "SourcePoolStatsLedger",
+    "SourcePoolStatsSample",
+    "SourcePoolDeferredStats",
+    "SourcePoolDeferredWait",
+    "SourcePoolMonitoredSize",
+    "SourcePoolDeferredReport",
+    "SourcePoolDeferredIO"
+  ],
+  "files": {
+    "rocq/SourcePoolStatsDelay.v": "c2fc5cf53914dc8912ce4456622005310a537dd49e373d72b096b99121c35c21",
+    "rocq/SourcePoolStatsChanges.v": "9b6dc106b256553cd1587bfe349c3816be0e3de6ee89f83c9678d20c968ae7ad",
+    "rocq/SourcePoolMonitoredStatsChanges.v": "1823dcbca1201d880f3422bfbc8d3f962e9c05bc6f1ef6d87e7d67a5e4480e83",
+    "rocq/SourcePoolStatsLedger.v": "46dcfd22be99d4a9164081e05e2725cf41be92f041e0c8472ab59819a43b36a6",
+    "rocq/SourcePoolStatsSample.v": "260a113f6f2d384b2d610e5dd2461af6df1c252c6f9a9e84cc20473834b8dcd1",
+    "rocq/SourcePoolDeferredStats.v": "735c05046b2607342ac34677d67dbaa737ab99e831e725601dae7a79dd2b1590",
+    "rocq/SourcePoolDeferredWait.v": "6f8b11e2cf5aa29a4afd80f4284e9df5f363d554640af3bd6526dfad61c26a0c",
+    "rocq/SourcePoolMonitoredSize.v": "17191df36cc1a28b80eb7bf9c34485495b43de08ae0cc3e70d40301f52c298da",
+    "rocq/SourcePoolDeferredReport.v": "b6dd3db45e8c5c4272394c6e3190b2de80b32a3229a4cac0ae539f2a61bb14af",
+    "rocq/SourcePoolDeferredIO.v": "96108349dcc120e57af11c3b24a886b94cc9ebc8413d389315cf4ea191d21120"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/CheckPool.lean": "4ad4cacbb767efb3f23c85d59771405bd7a4b2230ab26e443e4e1d3e7a4e333c",
+    "upstream-con-leche/ConLeche/Driver/Stats.lean": "1142d636a799e79f3fd3fba415c49b1c9593bcdcf3fd22308aa809f2e01fdc6b"
+  },
+  "scope": "Every observed completed typed monitored-pool IO execution has a companion execution committing full worker statistics only after successful heartbeat cleanup. Actual timed-worker transitions supply each index/start/end sample, progress-disabled publications commit immediately, pending debts cannot return a task payload, failed workers discard statistics, and successful ordered task replies use the committed statistics. The fixed worker count, complete final PoolRep and public verdict equal the source-positioned ordered gathering. This closes the prior internal early-accounting observability boundary. Construction of complete progress-enabled schedules, parallel installation and owner parsing, native runtime refinement, remaining HOL semantic closure and full native artifact acceptance remain open.",
+  "audit": "Passed independent MAIN3070 full recursive coqchk over all3070 modules; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "module_count": 3070,
+    "checkpoint": "verification/logs/rocq-deferred-progress-closure-checkpoint.json"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "recorded_utc": "2026-11-21T01:40:38.637421+00:00",
+  "status": "full_recursive_kernel_audit_passed",
+  "modules": [
+    "SourcePoolMonitoredSchedule",
+    "SourcePoolMonitoredReadDrive",
+    "SourcePoolMonitoredOutput",
+    "SourcePoolMonitoredHeartbeat",
+    "SourcePoolMonitoredUnlock",
+    "SourcePoolMonitoredCritical",
+    "SourcePoolMonitoredPublication"
+  ],
+  "files": {
+    "rocq/SourcePoolMonitoredSchedule.v": "f87fb15c6d1e4ab9bb3010ef5453b746b5c24fc6ac9cc17753f43f70d3e7f500",
+    "rocq/SourcePoolMonitoredReadDrive.v": "8779086b5f7aa4cb805ad5fb797ef3b9d1f39116e096205148331f7f483cee6c",
+    "rocq/SourcePoolMonitoredOutput.v": "68138462014c8747ca7c05e6e22563de1828939bdfeb64d339bb7333d78103d1",
+    "rocq/SourcePoolMonitoredHeartbeat.v": "86119fc8799856ebef65af44ec2383f14e503f7936428179cf0093c17508505e",
+    "rocq/SourcePoolMonitoredUnlock.v": "290ada76cee4c85ffcf5ce53b514677805ddbf508dd3a7dd5c654153cc80dbee",
+    "rocq/SourcePoolMonitoredCritical.v": "160c92abc91bb3a9da898aebb31745e3b4b9544d2f6bcb7633f6108754fd97a0",
+    "rocq/SourcePoolMonitoredPublication.v": "2a2ab92af32d0b2fdbd97df7a3ee4627b7b229c7ba6a5fa8ed25152f9f6d544a"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/CheckPool.lean": "4ad4cacbb767efb3f23c85d59771405bd7a4b2230ab26e443e4e1d3e7a4e333c",
+    "upstream-con-leche/ConLeche/Driver/Stats.lean": "1142d636a799e79f3fd3fba415c49b1c9593bcdcf3fd22308aa809f2e01fdc6b"
+  },
+  "scope": "Constructive finite actual monitored-pool progress tails: drive live sequential reads to a line-ready gate, perform both clock effects, write and flush the exact generated line, release the owned mutex, and retain every other worker gate. The actual reference-backed protected increment constructs its own completed count; both due and skipped heartbeat branches finish, preserve the checker/task state, and return the worker to Ready with an unlocked valid counter. Published-row progress tails clear the live cell and complete this critical section. Full lifting of the computed checker pool to a complete progress-enabled run, parallel installation and owner parsing, native runtime refinement, remaining HOL semantic closure and full native artifact acceptance remain open.",
+  "audit": "Passed independent MAIN3070 full recursive coqchk over all3070 modules; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "module_count": 3070,
+    "checkpoint": "verification/logs/rocq-deferred-progress-closure-checkpoint.json"
+  }
+}

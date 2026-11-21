@@ -3111,6 +3111,23 @@ coqc -R . ConLeche SourcePoolMonitoredLive.v
 coqc -R . ConLeche SourcePoolMonitoredReplay.v
 coqc -R . ConLeche SourcePoolMonitoredStats.v
 coqc -R . ConLeche SourcePoolMonitoredProgress.v
+coqc -R . ConLeche SourcePoolStatsDelay.v
+coqc -R . ConLeche SourcePoolStatsChanges.v
+coqc -R . ConLeche SourcePoolMonitoredStatsChanges.v
+coqc -R . ConLeche SourcePoolStatsLedger.v
+coqc -R . ConLeche SourcePoolStatsSample.v
+coqc -R . ConLeche SourcePoolDeferredStats.v
+coqc -R . ConLeche SourcePoolDeferredWait.v
+coqc -R . ConLeche SourcePoolMonitoredSize.v
+coqc -R . ConLeche SourcePoolDeferredReport.v
+coqc -R . ConLeche SourcePoolDeferredIO.v
+coqc -R . ConLeche SourcePoolMonitoredSchedule.v
+coqc -R . ConLeche SourcePoolMonitoredReadDrive.v
+coqc -R . ConLeche SourcePoolMonitoredOutput.v
+coqc -R . ConLeche SourcePoolMonitoredHeartbeat.v
+coqc -R . ConLeche SourcePoolMonitoredUnlock.v
+coqc -R . ConLeche SourcePoolMonitoredCritical.v
+coqc -R . ConLeche SourcePoolMonitoredPublication.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -6165,6 +6182,23 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePoolMonitoredLive \
   ConLeche.SourcePoolMonitoredReplay \
   ConLeche.SourcePoolMonitoredStats \
-  ConLeche.SourcePoolMonitoredProgress
+  ConLeche.SourcePoolMonitoredProgress \
+  ConLeche.SourcePoolStatsDelay \
+  ConLeche.SourcePoolStatsChanges \
+  ConLeche.SourcePoolMonitoredStatsChanges \
+  ConLeche.SourcePoolStatsLedger \
+  ConLeche.SourcePoolStatsSample \
+  ConLeche.SourcePoolDeferredStats \
+  ConLeche.SourcePoolDeferredWait \
+  ConLeche.SourcePoolMonitoredSize \
+  ConLeche.SourcePoolDeferredReport \
+  ConLeche.SourcePoolDeferredIO \
+  ConLeche.SourcePoolMonitoredSchedule \
+  ConLeche.SourcePoolMonitoredReadDrive \
+  ConLeche.SourcePoolMonitoredOutput \
+  ConLeche.SourcePoolMonitoredHeartbeat \
+  ConLeche.SourcePoolMonitoredUnlock \
+  ConLeche.SourcePoolMonitoredCritical \
+  ConLeche.SourcePoolMonitoredPublication
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
