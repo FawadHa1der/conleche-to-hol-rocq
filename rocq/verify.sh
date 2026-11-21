@@ -3224,6 +3224,31 @@ coqc -R . ConLeche SourceDiagnosticConstructedParallel.v
 coqc -R . ConLeche SourceDiagnosticConstructedChecks.v
 coqc -R . ConLeche SourceDiagnosticConstructedExecution.v
 coqc -R . ConLeche SourceDiagnosticConstructedFoundation.v
+coqc -R . ConLeche SourceTypedRefProtocol.v
+coqc -R . ConLeche SourceTypedRefHistory.v
+coqc -R . ConLeche SourceInstallRecordState.v
+coqc -R . ConLeche SourceInstallClaimHistory.v
+coqc -R . ConLeche SourceDiagnosticWorkerPrefix.v
+coqc -R . ConLeche SourcePromiseProtocol.v
+coqc -R . ConLeche SourcePromiseAtomic.v
+coqc -R . ConLeche SourceTypedRefSwapCAS.v
+coqc -R . ConLeche SourcePromiseSlots.v
+coqc -R . ConLeche SourceDiagnosticPromiseView.v
+coqc -R . ConLeche SourceDiagnosticPromiseConstruction.v
+coqc -R . ConLeche SourceTypedRefAtomic.v
+coqc -R . ConLeche SourceInstallRecordCalls.v
+coqc -R . ConLeche SourceCommitSlotPrefix.v
+coqc -R . ConLeche SourceDiagnosticGoodPrefix.v
+coqc -R . ConLeche SourceDiagnosticInstallPacket.v
+coqc -R . ConLeche SourceDiagnosticPacketCommit.v
+coqc -R . ConLeche SourceDiagnosticInstallPublication.v
+coqc -R . ConLeche SourceDiagnosticRuntimeBuild.v
+coqc -R . ConLeche SourceInstallReadArray.v
+coqc -R . ConLeche SourceDiagnosticReferenceCommit.v
+coqc -R . ConLeche SourceDiagnosticRuntimeInstall.v
+coqc -R . ConLeche SourceDiagnosticRuntimeChecks.v
+coqc -R . ConLeche SourceDiagnosticRuntimeExecution.v
+coqc -R . ConLeche SourceDiagnosticRuntimeFoundation.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -6391,6 +6416,31 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceDiagnosticConstructedParallel \
   ConLeche.SourceDiagnosticConstructedChecks \
   ConLeche.SourceDiagnosticConstructedExecution \
-  ConLeche.SourceDiagnosticConstructedFoundation
+  ConLeche.SourceDiagnosticConstructedFoundation \
+  ConLeche.SourceTypedRefProtocol \
+  ConLeche.SourceTypedRefHistory \
+  ConLeche.SourceInstallRecordState \
+  ConLeche.SourceInstallClaimHistory \
+  ConLeche.SourceDiagnosticWorkerPrefix \
+  ConLeche.SourcePromiseProtocol \
+  ConLeche.SourcePromiseAtomic \
+  ConLeche.SourceTypedRefSwapCAS \
+  ConLeche.SourcePromiseSlots \
+  ConLeche.SourceDiagnosticPromiseView \
+  ConLeche.SourceDiagnosticPromiseConstruction \
+  ConLeche.SourceTypedRefAtomic \
+  ConLeche.SourceInstallRecordCalls \
+  ConLeche.SourceCommitSlotPrefix \
+  ConLeche.SourceDiagnosticGoodPrefix \
+  ConLeche.SourceDiagnosticInstallPacket \
+  ConLeche.SourceDiagnosticPacketCommit \
+  ConLeche.SourceDiagnosticInstallPublication \
+  ConLeche.SourceDiagnosticRuntimeBuild \
+  ConLeche.SourceInstallReadArray \
+  ConLeche.SourceDiagnosticReferenceCommit \
+  ConLeche.SourceDiagnosticRuntimeInstall \
+  ConLeche.SourceDiagnosticRuntimeChecks \
+  ConLeche.SourceDiagnosticRuntimeExecution \
+  ConLeche.SourceDiagnosticRuntimeFoundation
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

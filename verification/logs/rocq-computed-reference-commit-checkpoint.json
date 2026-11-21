@@ -1,0 +1,52 @@
+{
+  "recorded_utc": "2026-11-21T03:56:26.210375+00:00",
+  "status": "full_recursive_kernel_audit_passed",
+  "modules": [
+    "SourceTypedRefAtomic",
+    "SourceInstallRecordCalls",
+    "SourceCommitSlotPrefix",
+    "SourceDiagnosticGoodPrefix",
+    "SourceDiagnosticInstallPacket",
+    "SourceDiagnosticPacketCommit",
+    "SourceDiagnosticInstallPublication",
+    "SourceDiagnosticRuntimeBuild",
+    "SourceInstallReadArray",
+    "SourceDiagnosticReferenceCommit",
+    "SourceDiagnosticRuntimeInstall",
+    "SourceDiagnosticRuntimeChecks",
+    "SourceDiagnosticRuntimeExecution",
+    "SourceDiagnosticRuntimeFoundation"
+  ],
+  "files": {
+    "rocq/SourceTypedRefAtomic.v": "571bd6d707d526e605b5be92f2cc2583d462fa258bbcf336de1cce78713e39fe",
+    "rocq/SourceInstallRecordCalls.v": "c955ee9040eef9b3e1b35a77bf2c6d2bf5f7bab6ceddd90561f44c3adebced13",
+    "rocq/SourceCommitSlotPrefix.v": "b62246ff6fdd627a1c85b3b1017e82ab4b1b113b20c6a753afacec1c6d46d64c",
+    "rocq/SourceDiagnosticGoodPrefix.v": "32975075e20d5e1925b8b10dcdea3957a8e2d9f91f764e2be7fb3ad199f482e5",
+    "rocq/SourceDiagnosticInstallPacket.v": "bb75f3d4cdd7ae1ca379bd1bf3345c9c4add576f8171ecfa2d663da4cb7be3fc",
+    "rocq/SourceDiagnosticPacketCommit.v": "5059234492e5583542b67bd48fa6fb3b1f22ddec85e10b7bf2a46db11ad066b9",
+    "rocq/SourceDiagnosticInstallPublication.v": "7c58f4cacc6f00a14669394e765b2df703afc8bfc11f24df5bfc4357d04db224",
+    "rocq/SourceDiagnosticRuntimeBuild.v": "2e53009e79a3922045d23944a2ece80c6578f9409e757f47dac697524e105d71",
+    "rocq/SourceInstallReadArray.v": "f15c8c4cf51dc838840b57d0ab1862d96f8bd36a23c26b75efb5554685414053",
+    "rocq/SourceDiagnosticReferenceCommit.v": "5ea1c5f354789d5f3132e8545ee0df3e3f9211b9e04943960d77a938c4a8aa4b",
+    "rocq/SourceDiagnosticRuntimeInstall.v": "fa2f63748a49db2d1df03c89c91863b6dc0a5a2e0d30125bec3ff9301854194a",
+    "rocq/SourceDiagnosticRuntimeChecks.v": "d74e69d6bc4f3e288722218204571e1a6c04491e6d1c95361e4a61f8af908122",
+    "rocq/SourceDiagnosticRuntimeExecution.v": "f9fd19999ec8043b9c1c05407739e8cf595515fcf7e07b3b73b92d24ff160700",
+    "rocq/SourceDiagnosticRuntimeFoundation.v": "bdea757509f3f1c645eb00c1e67f8c590a2b7dc086d0461dee0bea9b7a2410eb"
+  },
+  "transcription_files": {
+    "verification/runtime/lean-4.35.0/ST.lean": "4a325615002a1d73094620ace32eef25d812572144e14f55b81a6f18b1ad49b0",
+    "verification/runtime/lean-4.35.0/io.cpp": "c8ef5d102a706d2aae710eac1f2dc9a2b6a81e5245cf5ccb36500973b32aa77f",
+    "verification/runtime/lean-4.35.0/Promise.lean": "0f9ab86789ac9672d78921a0587a5cecb115abe06781d04471ffe3d52b795845",
+    "verification/runtime/lean-4.35.0/object.cpp": "1dba3476a698ab05f8f0a56c323487755790675046e90219218cb9727658ead4"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "scope": "Typed reference calls are constructed from initial cells, including source swap/discard set. Full goodB Boolean stability is derived from actual prediction counters, worker output counts and earlier-slot equality, including duplicate names and errors. The record-order value-control path executes claim, rich worker evaluation, promise resolution, goodB and storage of the exact runtime packet. Record induction constructs the complete promise and record-reference arrays; commit executes actual reference gets in source order and consumes stored packets without recomputing workers, preserving early errors. SourceDiagnosticRuntimeInstall.serial gives the exact rich serial installation result; RuntimeChecks, RuntimeExecution and RuntimeFoundation compose it with finite typed monitored checking and the constructed primitive foundation. Primitive laws, choice, tuple extensionality and tree metatheory remain explicit. Full source dependency scheduling, mark/RC ownership, global promise-manager and condition-variable projection, owner IO, native compiler/runtime/artifact acceptance and remaining HOL semantics are not claimed.",
+  "audit": "Passed independent MAIN3191 full recursive coqchk over all3191 modules; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "module_count": 3191,
+    "checkpoint": "verification/logs/rocq-runtime-publication-closure-checkpoint.json"
+  }
+}

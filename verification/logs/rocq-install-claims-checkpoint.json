@@ -1,0 +1,32 @@
+{
+  "recorded_utc": "2026-11-21T03:12:27.508113+00:00",
+  "status": "full_recursive_kernel_audit_passed",
+  "modules": [
+    "SourceTypedRefProtocol",
+    "SourceTypedRefHistory",
+    "SourceInstallRecordState",
+    "SourceInstallClaimHistory",
+    "SourceDiagnosticWorkerPrefix"
+  ],
+  "files": {
+    "rocq/SourceTypedRefProtocol.v": "d163c5c5ca174eb2ff9fd89678429854e247448fd429878c5ca0276c8c9a1dbc",
+    "rocq/SourceTypedRefHistory.v": "b36e1a12003105d0b4508a3018aa41a85a4b9866600b9e94ac46415e9dea059d",
+    "rocq/SourceInstallRecordState.v": "05963c52db6f616c720ac08f9a7b88912c5f98a0c4bbc9ab46f425a1029d2cc6",
+    "rocq/SourceInstallClaimHistory.v": "2d8cf5edbd8b651cb2a5bbecff7d37c373fae0fb28b8cd3867b32df193335b91",
+    "rocq/SourceDiagnosticWorkerPrefix.v": "fbe645837d24edb38e2978118d650a5e556aa60d7fc444f8361d54244308e8a0"
+  },
+  "transcription_files": {
+    "verification/runtime/lean-4.35.0/ST.lean": "4a325615002a1d73094620ace32eef25d812572144e14f55b81a6f18b1ad49b0",
+    "verification/runtime/lean-4.35.0/io.cpp": "c8ef5d102a706d2aae710eac1f2dc9a2b6a81e5245cf5ccb36500973b32aa77f"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "scope": "The typed value-level reference protocol preserves both get replies and modifyGet replies, and models set through a distinct atomic swap on an occupied cell as prescribed by the pinned ST source. Arbitrary legal interleavings of record get, tryTake and set-done calls grant at most one successful claim, derived from actual reference release observations rather than a unique-owner premise. The actual rich worker result depends only on strictly earlier slots, including full failure text, using equality of the finite worker views. The native swap load/compare_exchange loop, pointer identity, reference counting, promise publication and delivery, the full install scheduler and native artifact remain separate obligations.",
+  "audit": "Passed independent MAIN3191 full recursive coqchk over all3191 modules; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "module_count": 3191,
+    "checkpoint": "verification/logs/rocq-runtime-publication-closure-checkpoint.json"
+  }
+}

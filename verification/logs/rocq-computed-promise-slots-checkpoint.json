@@ -1,0 +1,32 @@
+{
+  "recorded_utc": "2026-11-21T03:39:56.512414+00:00",
+  "status": "full_recursive_kernel_audit_passed",
+  "modules": [
+    "SourceTypedRefSwapCAS",
+    "SourcePromiseSlots",
+    "SourceDiagnosticPromiseView",
+    "SourceDiagnosticPromiseConstruction"
+  ],
+  "files": {
+    "rocq/SourceTypedRefSwapCAS.v": "2b62afbc188b40875d0050184c0451c589245ce2313272bfae4d6493bb552eb5",
+    "rocq/SourcePromiseSlots.v": "b58d78c6b0a51683ca2b480429d4218eb3da115dc5e05c5439867d74492ce5f8",
+    "rocq/SourceDiagnosticPromiseView.v": "be830279c38a1be4eac87385b8ed07fa79372311d74496519e236357314089cc",
+    "rocq/SourceDiagnosticPromiseConstruction.v": "7562306cccc6173303519a87593a37a24736d17adff6ef8c8b51c665944ed139"
+  },
+  "transcription_files": {
+    "verification/runtime/lean-4.35.0/ST.lean": "4a325615002a1d73094620ace32eef25d812572144e14f55b81a6f18b1ad49b0",
+    "verification/runtime/lean-4.35.0/io.cpp": "c8ef5d102a706d2aae710eac1f2dc9a2b6a81e5245cf5ccb36500973b32aa77f",
+    "verification/runtime/lean-4.35.0/Promise.lean": "0f9ab86789ac9672d78921a0587a5cecb115abe06781d04471ffe3d52b795845",
+    "verification/runtime/lean-4.35.0/object.cpp": "1dba3476a698ab05f8f0a56c323487755790675046e90219218cb9727658ead4"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "scope": "The pointer-token load/compare_exchange_strong swap loop refines the typed atomic reference protocol with explicit retry stuttering. Source slotChunk allocates the preallocated unresolved value-state array; dropped and unresolved promises stay distinct. Every actual rich worker computes its publication from current earlier slots, and publication executes the finite two-check promise protocol. Record induction derives earlier-slot readiness, preserves all future initial states, and constructs a completely resolved array equal to the concrete logical slot fixed point, without a supplied publication/worker-result witness. The constructed slots give the exact rich serial installation verdict through the concrete commit loop. Native object/RC/atomic ownership, global task-manager projection and notifications, record-state claim/result delivery composition, install scheduling/statistics, owner IO and full native artifact acceptance remain open.",
+  "audit": "Passed independent MAIN3191 full recursive coqchk over all3191 modules; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "module_count": 3191,
+    "checkpoint": "verification/logs/rocq-runtime-publication-closure-checkpoint.json"
+  }
+}

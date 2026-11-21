@@ -1,0 +1,28 @@
+{
+  "recorded_utc": "2026-11-21T03:23:20.102065+00:00",
+  "status": "full_recursive_kernel_audit_passed",
+  "modules": [
+    "SourcePromiseProtocol",
+    "SourcePromiseAtomic"
+  ],
+  "files": {
+    "rocq/SourcePromiseProtocol.v": "a3fb848c1e7b27ea740dddf594834905357d7b7ffac797900cd7ecb6b8cb5de1",
+    "rocq/SourcePromiseAtomic.v": "78e97fbc8a545c5ca6a76f9f337fdda0b509d5ac4875fe5daef3bc6a59d89b5a"
+  },
+  "transcription_files": {
+    "verification/runtime/lean-4.35.0/Promise.lean": "0f9ab86789ac9672d78921a0587a5cecb115abe06781d04471ffe3d52b795845",
+    "verification/runtime/lean-4.35.0/Task.lean": "4d8ab05df493b69d8169f17986723e3b8c9c697a485b20821f4a2134f5ab56bc",
+    "verification/runtime/lean-4.35.0/object.cpp": "1dba3476a698ab05f8f0a56c323487755790675046e90219218cb9727658ead4",
+    "verification/runtime/lean-4.35.0/PROMISE-SOURCE.json": "4fad521140335f9b21733f53ac74dcf7e638c93470d60a69965ae64dce6346c1"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "scope": "Value-level task_manager::resolve follows the unlocked fast check, shared-mutex acquisition, second check, publication and unlock. Normal resolution and deactivation are represented by Some payload and None payload. Arbitrary interleavings preserve the first published value, and an available-mutex call has a computed finite execution with the exact prior-or-new value. Runtime sources are exact git blobs at pinned Lean4.35.0 commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc; the Lean files also match the installed toolchain. Marking, native pointer/reference-count/atomic ownership, global task-manager projection and dependency notification, install-slot/record-state composition, full scheduling and native artifact acceptance remain open.",
+  "audit": "Passed independent MAIN3191 full recursive coqchk over all3191 modules; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "module_count": 3191,
+    "checkpoint": "verification/logs/rocq-runtime-publication-closure-checkpoint.json"
+  }
+}
