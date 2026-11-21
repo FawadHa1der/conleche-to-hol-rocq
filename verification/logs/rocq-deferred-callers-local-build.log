@@ -1,0 +1,62 @@
+BUILD SourceDeferredCallbackResults
+File "./SourceDeferredCallbackResults.v", line 43, characters 162-166:
+Error:
+In environment
+who : nat
+s : SourceSchedulerDeferredLock.State
+n : nat
+next : SourceDeferredCriticalStages.State
+Tick :
+  SourceDeferredCriticalStages.tick (SourceSchedulerDeferredLock.queue s) =
+  Some next
+The term "Tick" has type
+ "SourceDeferredCriticalStages.tick (SourceSchedulerDeferredLock.queue s) =
+  Some next"
+while it is expected to have type
+ "Some next =
+  Some
+    (SourceSchedulerDeferredLock.queue
+       {|
+         SourceSchedulerDeferredLock.mutex :=
+           SourceSchedulerDeferredLock.mutex s;
+         SourceSchedulerDeferredLock.queue := next;
+         SourceSchedulerDeferredLock.active := Some n
+       |})".
+
+EXIT 1 seconds 0.52 peakKiB 439036
+BUILD SourceDeferredCallbackResults
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 440512
+BUILD SourceSchedulerDeferredActions
+File "./SourceSchedulerDeferredActions.v", line 18, characters 7-160:
+Error: Tactic failure: Incorrect number of goals (expected 0 tactics).
+
+EXIT 1 seconds 2.78 peakKiB 1500812
+BUILD SourceSchedulerDeferredActions
+File "./SourceSchedulerDeferredActions.v", line 18, characters 147-185:
+Error: Unable to find an instance for the variable owner.
+
+EXIT 1 seconds 2.81 peakKiB 1502044
+BUILD SourceDeferredCallerStages
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 441120
+BUILD SourceSchedulerDeferredActions
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.33 peakKiB 1551656
+BUILD SourceSchedulerDeferredLockedEntry
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.35 peakKiB 1550760
+BUILD SourceSchedulerDeferredReleasePlan
+File "./SourceSchedulerDeferredReleasePlan.v", line 28, characters 0-4:
+Error:  (in proof immediate): Attempt to save an incomplete proof
+(there are remaining open goals).
+
+EXIT 1 seconds 3.03 peakKiB 1502944
+BUILD SourceSchedulerDeferredReleasePlan
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.32 peakKiB 1549216

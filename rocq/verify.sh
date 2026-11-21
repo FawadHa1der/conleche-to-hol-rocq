@@ -3452,6 +3452,11 @@ coqc -R . ConLeche SourceDeferredRawFrames.v
 coqc -R . ConLeche SourceSchedulerRawDeferredExecution.v
 coqc -R . ConLeche SourceSchedulerRawDeferredBoundary.v
 coqc -R . ConLeche SourceSchedulerRawDeferredProjection.v
+coqc -R . ConLeche SourceDeferredCallbackResults.v
+coqc -R . ConLeche SourceSchedulerDeferredActions.v
+coqc -R . ConLeche SourceDeferredCallerStages.v
+coqc -R . ConLeche SourceSchedulerDeferredLockedEntry.v
+coqc -R . ConLeche SourceSchedulerDeferredReleasePlan.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -6847,6 +6852,11 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceDeferredRawFrames \
   ConLeche.SourceSchedulerRawDeferredExecution \
   ConLeche.SourceSchedulerRawDeferredBoundary \
-  ConLeche.SourceSchedulerRawDeferredProjection
+  ConLeche.SourceSchedulerRawDeferredProjection \
+  ConLeche.SourceDeferredCallbackResults \
+  ConLeche.SourceSchedulerDeferredActions \
+  ConLeche.SourceDeferredCallerStages \
+  ConLeche.SourceSchedulerDeferredLockedEntry \
+  ConLeche.SourceSchedulerDeferredReleasePlan
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
