@@ -3427,6 +3427,11 @@ coqc -R . ConLeche SourceSchedulerRoutedState.v
 coqc -R . ConLeche SourceSchedulerReleaseRouting.v
 coqc -R . ConLeche SourceSchedulerRoutedQueue.v
 coqc -R . ConLeche SourceSchedulerRoutedExecution.v
+coqc -R . ConLeche SourceSchedulerMutex.v
+coqc -R . ConLeche SourceDeferredCriticalStages.v
+coqc -R . ConLeche SourceDeferredCriticalRouting.v
+coqc -R . ConLeche SourceSchedulerDeferredLock.v
+coqc -R . ConLeche SourceSchedulerDeferredSync.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -6797,6 +6802,11 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceSchedulerRoutedState \
   ConLeche.SourceSchedulerReleaseRouting \
   ConLeche.SourceSchedulerRoutedQueue \
-  ConLeche.SourceSchedulerRoutedExecution
+  ConLeche.SourceSchedulerRoutedExecution \
+  ConLeche.SourceSchedulerMutex \
+  ConLeche.SourceDeferredCriticalStages \
+  ConLeche.SourceDeferredCriticalRouting \
+  ConLeche.SourceSchedulerDeferredLock \
+  ConLeche.SourceSchedulerDeferredSync
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

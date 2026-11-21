@@ -1,0 +1,53 @@
+BUILD SourceSchedulerMutex
+File "./SourceSchedulerMutex.v", line 57, characters 1-187:
+Error: Tactic failure: Incorrect number of goals (expected 6 tactics).
+
+EXIT 1 seconds 0.26 peakKiB 218916
+BUILD SourceSchedulerMutex
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.26 peakKiB 328736
+BUILD SourceDeferredCriticalStages
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.52 peakKiB 458040
+BUILD SourceDeferredCriticalRouting
+Closed under the global context
+EXIT 0 seconds 2.82 peakKiB 1520864
+BUILD SourceSchedulerDeferredLock
+File "./SourceSchedulerDeferredLock.v", line 44, characters 28-38:
+Error: No such assumption.
+
+EXIT 1 seconds 0.25 peakKiB 432640
+BUILD SourceSchedulerDeferredLock
+File "./SourceSchedulerDeferredLock.v", line 57, characters 19-33:
+Error: Found no subterm matching "active s" in the current goal.
+
+EXIT 1 seconds 0.26 peakKiB 433240
+BUILD SourceSchedulerDeferredLock
+File "./SourceSchedulerDeferredLock.v", line 72, characters 86-92:
+Error:
+In environment
+s : State
+next : SourceSchedulerMutex.State
+Mutex : SourceSchedulerMutex.Valid (mutex s)
+Queue : SourceDeferredCriticalStages.Valid (queue s)
+who : nat
+Active : active s = Some who
+Status : SourceSchedulerMutex.owner (mutex s) = Some who
+Run : SourceSchedulerMutex.Step (mutex s) next
+Owner :
+  forall who0 : nat,
+  Some who = Some who0 -> SourceSchedulerMutex.owner next = Some who0
+The term "Active" has type "active s = Some who"
+while it is expected to have type "Some who = Some who".
+
+EXIT 1 seconds 0.26 peakKiB 433176
+BUILD SourceSchedulerDeferredLock
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 434312
+BUILD SourceSchedulerDeferredSync
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 432536

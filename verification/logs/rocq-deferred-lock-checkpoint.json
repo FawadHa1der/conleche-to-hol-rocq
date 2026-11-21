@@ -1,0 +1,33 @@
+{
+  "recorded_utc": "2026-11-21T10:21:35.122628+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceSchedulerMutex",
+    "SourceDeferredCriticalStages",
+    "SourceDeferredCriticalRouting",
+    "SourceSchedulerDeferredLock",
+    "SourceSchedulerDeferredSync"
+  ],
+  "files": {
+    "rocq/SourceSchedulerMutex.v": "32025c299565250d74988ee3f6052cf40d71330e642d6ebe35e6835ad6ab6e31",
+    "rocq/SourceDeferredCriticalStages.v": "1de77d2e5a85cf8cb417e85d3ec4fa549919ae1114a3e46a1f31e8beefd20738",
+    "rocq/SourceDeferredCriticalRouting.v": "27b6169f973e5001d85adeb5cdff72aacd88fb1c71c9b20cdd21211ec1f9914b",
+    "rocq/SourceSchedulerDeferredLock.v": "081d5d255d2cecc2126acfb1026608b013a96c5f013e644c8ed0c562a6059296",
+    "rocq/SourceSchedulerDeferredSync.v": "b7b245814ff091e4bc82098de2ed6e791e31545b2fa70e2d66c67c4ed501426a"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-deferred-lock-local-build.log",
+  "local_build_log_sha256": "71aeb7f89d572030feabcd816a2b16f3978146dd73b5b06e60bedfa3a0288a63",
+  "scope": "An arbitrary-caller value-level BaseMutex/Condvar model preserves exclusive ownership across requests, acquisition, unlock, atomic wait/release, notification, reacquisition and spurious wakeups. Deferred queue tree and counter changes now have separate source-ordered stages: unlocked count reads expose the actual temporary enqueue/pop size difference, and exact agreement is restored before unlock. Ready-routing ownership discharges enqueue freshness at entry. Active transactions retain mutex ownership; actual requests and notifications preserve them, and competing acquisitions block. These value/control layers still require composition with independently interleaved raw reference calls, full worker/commit program-counter destinations and buffer lifecycle, source call-site/local-step interleavings, idle/stop/drain behavior, native mutex/atomic/allocation/marking/reference-counting, remaining HOL semantics and actual compiler/runtime/artifact acceptance. Primitive laws and metatheory remain explicit; no full-port completion is claimed.",
+  "audit": "All5 new modules independently kernel-checked with exact3369-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3374,
+    "new_targets": 5,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-deferred-lock-closure-checkpoint.json"
+  }
+}
