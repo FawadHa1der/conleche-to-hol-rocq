@@ -3150,6 +3150,80 @@ coqc -R . ConLeche SourceDiagnosticParallelCommit.v
 coqc -R . ConLeche SourceDiagnosticParallelAccepted.v
 coqc -R . ConLeche SourceDiagnosticParallelChecks.v
 coqc -R . ConLeche SourceDiagnosticParallelFoundation.v
+coqc -R . ConLeche SourceDiagnosticPointwise.v
+coqc -R . ConLeche SourceDiagnosticViewBinders.v
+coqc -R . ConLeche SourceDiagnosticViewFabrication.v
+coqc -R . ConLeche SourceDiagnosticViewIotaCertificates.v
+coqc -R . ConLeche SourceDiagnosticViewIotaLists.v
+coqc -R . ConLeche SourceDiagnosticViewEqualityBasics.v
+coqc -R . ConLeche SourceDiagnosticViewLambdaEquality.v
+coqc -R . ConLeche SourceDiagnosticViewLiteralReduction.v
+coqc -R . ConLeche SourceDiagnosticViewMajorBranches.v
+coqc -R . ConLeche SourceDiagnosticViewEta.v
+coqc -R . ConLeche SourceDiagnosticViewMajorPreparation.v
+coqc -R . ConLeche SourceDiagnosticViewNative.v
+coqc -R . ConLeche SourceDiagnosticViewProjection.v
+coqc -R . ConLeche SourceDiagnosticViewProjectionReduction.v
+coqc -R . ConLeche SourceDiagnosticViewProposition.v
+coqc -R . ConLeche SourceDiagnosticViewQuick.v
+coqc -R . ConLeche SourceDiagnosticViewReads.v
+coqc -R . ConLeche SourceDiagnosticViewDelta.v
+coqc -R . ConLeche SourceDiagnosticViewFire.v
+coqc -R . ConLeche SourceDiagnosticViewIotaPrepared.v
+coqc -R . ConLeche SourceDiagnosticViewIota.v
+coqc -R . ConLeche SourceDiagnosticViewLazyLoop.v
+coqc -R . ConLeche SourceDiagnosticViewLazyProjection.v
+coqc -R . ConLeche SourceDiagnosticViewNormal.v
+coqc -R . ConLeche SourceDiagnosticViewSpinal.v
+coqc -R . ConLeche SourceDiagnosticViewCore.v
+coqc -R . ConLeche SourceDiagnosticViewSpine.v
+coqc -R . ConLeche SourceDiagnosticViewInference.v
+coqc -R . ConLeche SourceDiagnosticViewStructure.v
+coqc -R . ConLeche SourceDiagnosticViewStuck.v
+coqc -R . ConLeche SourceDiagnosticViewEquality.v
+coqc -R . ConLeche SourceDiagnosticViewKnot.v
+coqc -R . ConLeche SourceDiagnosticRelRun.v
+coqc -R . ConLeche SourceDiagnosticRelEquality.v
+coqc -R . ConLeche SourceDiagnosticTwinBasis.v
+coqc -R . ConLeche SourceDiagnosticTwinBlockTables.v
+coqc -R . ConLeche SourceDiagnosticTwinQuotient.v
+coqc -R . ConLeche SourceDiagnosticViewBlockOps.v
+coqc -R . ConLeche SourceDiagnosticViewClassComparison.v
+coqc -R . ConLeche SourceDiagnosticViewClassFields.v
+coqc -R . ConLeche SourceDiagnosticViewClassReads.v
+coqc -R . ConLeche SourceDiagnosticViewDeclarations.v
+coqc -R . ConLeche SourceDiagnosticTwinAxiom.v
+coqc -R . ConLeche SourceDiagnosticViewFormerChecks.v
+coqc -R . ConLeche SourceDiagnosticTwinBlockInds.v
+coqc -R . ConLeche SourceDiagnosticViewConstructorChecks.v
+coqc -R . ConLeche SourceDiagnosticViewAbsSorts.v
+coqc -R . ConLeche SourceDiagnosticViewGeneratedRules.v
+coqc -R . ConLeche SourceDiagnosticViewNatEquations.v
+coqc -R . ConLeche SourceDiagnosticViewNestContext.v
+coqc -R . ConLeche SourceDiagnosticViewNestData.v
+coqc -R . ConLeche SourceDiagnosticViewNestFields.v
+coqc -R . ConLeche SourceDiagnosticViewNestContainer.v
+coqc -R . ConLeche SourceDiagnosticViewNestPos.v
+coqc -R . ConLeche SourceDiagnosticViewNestRoot.v
+coqc -R . ConLeche SourceDiagnosticViewBlockPositivity.v
+coqc -R . ConLeche SourceDiagnosticTwinBlockPass.v
+coqc -R . ConLeche SourceDiagnosticViewRecursorTypes.v
+coqc -R . ConLeche SourceDiagnosticViewGeneratedRecursors.v
+coqc -R . ConLeche SourceDiagnosticTwinBlockTail.v
+coqc -R . ConLeche SourceDiagnosticTwinBlock.v
+coqc -R . ConLeche SourceDiagnosticViewReduceCertificate.v
+coqc -R . ConLeche SourceDiagnosticTwinReduce.v
+coqc -R . ConLeche SourceDiagnosticViewWfChecks.v
+coqc -R . ConLeche SourceDiagnosticTwinNatDefinition.v
+coqc -R . ConLeche SourceDiagnosticTwinImmediate.v
+coqc -R . ConLeche SourceDiagnosticRecordExact.v
+coqc -R . ConLeche SourceDiagnosticWorkerCommit.v
+coqc -R . ConLeche SourceDiagnosticParallelExact.v
+coqc -R . ConLeche SourceDiagnosticConstructedInstall.v
+coqc -R . ConLeche SourceDiagnosticConstructedParallel.v
+coqc -R . ConLeche SourceDiagnosticConstructedChecks.v
+coqc -R . ConLeche SourceDiagnosticConstructedExecution.v
+coqc -R . ConLeche SourceDiagnosticConstructedFoundation.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -6243,6 +6317,80 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceDiagnosticParallelCommit \
   ConLeche.SourceDiagnosticParallelAccepted \
   ConLeche.SourceDiagnosticParallelChecks \
-  ConLeche.SourceDiagnosticParallelFoundation
+  ConLeche.SourceDiagnosticParallelFoundation \
+  ConLeche.SourceDiagnosticPointwise \
+  ConLeche.SourceDiagnosticViewBinders \
+  ConLeche.SourceDiagnosticViewFabrication \
+  ConLeche.SourceDiagnosticViewIotaCertificates \
+  ConLeche.SourceDiagnosticViewIotaLists \
+  ConLeche.SourceDiagnosticViewEqualityBasics \
+  ConLeche.SourceDiagnosticViewLambdaEquality \
+  ConLeche.SourceDiagnosticViewLiteralReduction \
+  ConLeche.SourceDiagnosticViewMajorBranches \
+  ConLeche.SourceDiagnosticViewEta \
+  ConLeche.SourceDiagnosticViewMajorPreparation \
+  ConLeche.SourceDiagnosticViewNative \
+  ConLeche.SourceDiagnosticViewProjection \
+  ConLeche.SourceDiagnosticViewProjectionReduction \
+  ConLeche.SourceDiagnosticViewProposition \
+  ConLeche.SourceDiagnosticViewQuick \
+  ConLeche.SourceDiagnosticViewReads \
+  ConLeche.SourceDiagnosticViewDelta \
+  ConLeche.SourceDiagnosticViewFire \
+  ConLeche.SourceDiagnosticViewIotaPrepared \
+  ConLeche.SourceDiagnosticViewIota \
+  ConLeche.SourceDiagnosticViewLazyLoop \
+  ConLeche.SourceDiagnosticViewLazyProjection \
+  ConLeche.SourceDiagnosticViewNormal \
+  ConLeche.SourceDiagnosticViewSpinal \
+  ConLeche.SourceDiagnosticViewCore \
+  ConLeche.SourceDiagnosticViewSpine \
+  ConLeche.SourceDiagnosticViewInference \
+  ConLeche.SourceDiagnosticViewStructure \
+  ConLeche.SourceDiagnosticViewStuck \
+  ConLeche.SourceDiagnosticViewEquality \
+  ConLeche.SourceDiagnosticViewKnot \
+  ConLeche.SourceDiagnosticRelRun \
+  ConLeche.SourceDiagnosticRelEquality \
+  ConLeche.SourceDiagnosticTwinBasis \
+  ConLeche.SourceDiagnosticTwinBlockTables \
+  ConLeche.SourceDiagnosticTwinQuotient \
+  ConLeche.SourceDiagnosticViewBlockOps \
+  ConLeche.SourceDiagnosticViewClassComparison \
+  ConLeche.SourceDiagnosticViewClassFields \
+  ConLeche.SourceDiagnosticViewClassReads \
+  ConLeche.SourceDiagnosticViewDeclarations \
+  ConLeche.SourceDiagnosticTwinAxiom \
+  ConLeche.SourceDiagnosticViewFormerChecks \
+  ConLeche.SourceDiagnosticTwinBlockInds \
+  ConLeche.SourceDiagnosticViewConstructorChecks \
+  ConLeche.SourceDiagnosticViewAbsSorts \
+  ConLeche.SourceDiagnosticViewGeneratedRules \
+  ConLeche.SourceDiagnosticViewNatEquations \
+  ConLeche.SourceDiagnosticViewNestContext \
+  ConLeche.SourceDiagnosticViewNestData \
+  ConLeche.SourceDiagnosticViewNestFields \
+  ConLeche.SourceDiagnosticViewNestContainer \
+  ConLeche.SourceDiagnosticViewNestPos \
+  ConLeche.SourceDiagnosticViewNestRoot \
+  ConLeche.SourceDiagnosticViewBlockPositivity \
+  ConLeche.SourceDiagnosticTwinBlockPass \
+  ConLeche.SourceDiagnosticViewRecursorTypes \
+  ConLeche.SourceDiagnosticViewGeneratedRecursors \
+  ConLeche.SourceDiagnosticTwinBlockTail \
+  ConLeche.SourceDiagnosticTwinBlock \
+  ConLeche.SourceDiagnosticViewReduceCertificate \
+  ConLeche.SourceDiagnosticTwinReduce \
+  ConLeche.SourceDiagnosticViewWfChecks \
+  ConLeche.SourceDiagnosticTwinNatDefinition \
+  ConLeche.SourceDiagnosticTwinImmediate \
+  ConLeche.SourceDiagnosticRecordExact \
+  ConLeche.SourceDiagnosticWorkerCommit \
+  ConLeche.SourceDiagnosticParallelExact \
+  ConLeche.SourceDiagnosticConstructedInstall \
+  ConLeche.SourceDiagnosticConstructedParallel \
+  ConLeche.SourceDiagnosticConstructedChecks \
+  ConLeche.SourceDiagnosticConstructedExecution \
+  ConLeche.SourceDiagnosticConstructedFoundation
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
