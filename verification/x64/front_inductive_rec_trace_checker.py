@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Bind complete original recursor object histories to typed metadata and both arena-preservation invariants."""
+import argparse, hashlib
+from pathlib import Path
+from grow_clear_checker import ROOT, SOURCE_SHA
+
+TEXT = r'''From Stdlib Require Import Lists.List Strings.String ZArith.ZArith micromega.Lia.
+From ConLeche Require Import X64Words AguaL AguaLWordStoreFrame AguaLFrontInputList AguaLFrontKeyOracle AguaLFrontSourceMemberBounds AguaLFrontSourceNatListWords
+ AguaLFrontInductiveWorkCode AguaLFrontInductiveRecordOwnership AguaLFrontInductiveRecStored AguaLFrontInductiveRecRequired AguaLFrontInductiveRecEnvironment AguaLFrontInductiveRecSourceStep
+ AguaLFrontInductiveObjectStepModel AguaLFrontInductiveObjectTrace AguaCheckerSourceProgram AguaCheckerFrontInductiveRecMemberSeen.
+Import ListNotations X64Words AguaL AguaLWordStoreFrame AguaLFrontInputList AguaLFrontKeyOracle AguaLFrontSourceMemberBounds AguaLFrontSourceNatListWords
+ AguaLFrontInductiveWorkCode AguaLFrontInductiveRecordOwnership AguaLFrontInductiveRecStored AguaLFrontInductiveRecRequired AguaLFrontInductiveRecEnvironment AguaLFrontInductiveRecSourceStep
+ AguaLFrontInductiveObjectStepModel AguaLFrontInductiveObjectTrace.
+Open Scope string_scope.
+Open Scope Z_scope.
+Unset Implicit Arguments.
+Local Opaque AguaCheckerSourceProgram exec invoke U W add.
+Theorem checker_inductive_rec_trace_hydration s want count signal final:
+ IndObjectTrace AguaCheckerSourceProgram s want count signal final->forall base seen record result ending,
+ locals s 1=W 2->locals s 2=base->RecordOwned(heap s)base(W 11)->WorkReady(heap s)71->RecSeen(heap s)base seen record->
+ Z.of_nat(List.length(AguaL.bytes(heap s)243))<wordModulus->
+ recLoop(frontInput(heap s))(Z.to_nat(U(locals s 0)))want seen record=Some(result,ending)->
+ signal=Returned[W(Z.of_nat ending)]/\RecStored(heap final)base result/\RecPreserved(heap s)(heap final)base.
+Proof.
+ intro Trace;induction Trace as[s want position trailing signal final View Returned Heap|
+ s want position key start middle count signal final fuel View Result Frame Trace IH];
+ intros base seen record result ending Kind Base Owned Lists Seen Size Parsed.
+ - destruct(rec_source_close _ _ _ _ _ _ _ _ _ View Parsed)as[Complete[Record Ending]].
+   subst result ending;split;[rewrite Returned,natural_increment;reflexivity|split].
+   + rewrite Heap;exact(rec_seen_required _ _ _ _ Seen Complete).
+   + rewrite Heap;apply rec_preserved_refl;assumption.
+ - destruct(rec_source_field _ _ _ _ _ _ _ _ _ _ View Parsed)
+   as[slot[next[endpoint[Field[Fresh[Read[Progress Rest]]]]]]].
+   destruct Result as[Normal[values[after[Call[CallProgress Middle]]]]].
+   rewrite Kind,Base in Call;destruct(member_field_bounds _ _ _ _ _ _ View)as[_ Bounds].
+   destruct(checker_inductive_rec_member_seen fuel s base position key start seen record slot next endpoint values after
+   Owned Lists Seen Size Bounds Field Read Call)as[Values[Locals[Preserved NextSeen]]].
+   destruct(ind_object_field_registers s(heap after)values position key start)
+   as[MiddleHeap[MiddleCursor[MiddleKind[MiddleBase MiddleWant]]]].
+   assert(HeapMiddle:heap middle=heap after)by(rewrite Middle;exact MiddleHeap).
+   assert(KindMiddle:locals middle 1=W 2)by(rewrite Middle,MiddleKind;exact Kind).
+   assert(BaseMiddle:locals middle 2=base)by(rewrite Middle,MiddleBase;exact Base).
+   assert(OwnedMiddle:RecordOwned(heap middle)base(W 11))by(rewrite HeapMiddle;exact(rec_preserved_owned _ _ _ Preserved)).
+   assert(ListsMiddle:WorkReady(heap middle)71)by(rewrite HeapMiddle;exact(rec_preserved_lists _ _ _ Preserved)).
+   assert(SeenMiddle:RecSeen(heap middle)base(Nat.lor seen(ScanCursorObject.ScanCursorObject.mask slot))next)by(rewrite HeapMiddle;exact NextSeen).
+   assert(Bytes:AguaL.bytes(heap middle)243=AguaL.bytes(heap s)243)by(exact(word_store_bytes _ _ _ Frame 243%nat)).
+   assert(Input:frontInput(heap middle)=frontInput(heap s))by(unfold frontInput;rewrite Bytes;reflexivity).
+   assert(SizeMiddle:Z.of_nat(List.length(AguaL.bytes(heap middle)243))<wordModulus)by(rewrite Bytes;exact Size).
+   assert(Length:List.length(frontInput(heap s))=List.length(AguaL.bytes(heap s)243))by(unfold frontInput;apply length_map).
+   pose proof(rec_loop_inside _ _ _ _ _ _ _ Rest)as EndpointBound.
+   assert(Cursor:Z.to_nat(U(locals middle 0))=endpoint).
+   { rewrite Middle,MiddleCursor,Values;cbn[hd];rewrite U_W,Z.mod_small by lia;apply Nat2Z.id. }
+   assert(NextSource:recLoop(frontInput(heap middle))(Z.to_nat(U(locals middle 0)))false(Nat.lor seen(ScanCursorObject.ScanCursorObject.mask slot))next=Some(result,ending)).
+   { rewrite Input,Cursor;exact Rest. }
+   destruct(IH base(Nat.lor seen(ScanCursorObject.ScanCursorObject.mask slot))next result ending KindMiddle BaseMiddle OwnedMiddle ListsMiddle SeenMiddle SizeMiddle NextSource)
+   as[Signal[Stored LastPreserved]].
+   split;[exact Signal|split;[exact Stored|]].
+   apply(rec_preserved_trans(heap s)(heap middle)(heap final)base);[rewrite HeapMiddle;exact Preserved|exact LastPreserved].
+Qed.
+Print Assumptions checker_inductive_rec_trace_hydration.
+'''
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('output',type=Path)
+    args=parser.parse_args()
+    source=ROOT/'con-agua-hol-light/artifact/staged/checker.prog'
+    if hashlib.sha256(source.read_bytes()).hexdigest()!=SOURCE_SHA:
+        raise ValueError('pinned source changed')
+    args.output.mkdir(parents=True,exist_ok=True)
+    (args.output/'AguaCheckerFrontInductiveRecTrace.v').write_text(TEXT)
+    print('Generated complete original recursor object history to strict source metadata and compositional arena preservation.')
+
+if __name__=='__main__':main()
