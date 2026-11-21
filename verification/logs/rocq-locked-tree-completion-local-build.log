@@ -1,0 +1,136 @@
+BUILD SourceTypedRefModifyOnly
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.26 peakKiB 258900
+BUILD SourceDeferredTreeModifyOnly
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 440476
+BUILD SourceSchedulerDeferredEntryCalls
+File "./SourceSchedulerDeferredEntryCalls.v", line 60, characters 176-188:
+Error: Found no subterm matching
+"SourceDeferredConcurrentRefs.tree_ref
+   (SourceSchedulerRawDeferredState.raw V setup)"
+in the current goal.
+
+EXIT 1 seconds 3.33 peakKiB 1504376
+BUILD SourceSchedulerAcquiredTreeCalls
+File "./SourceSchedulerAcquiredTreeCalls.v", line 5, characters 29-62:
+Error: Unable to locate library
+SourceSchedulerDeferredEntryCalls with prefix ConLeche (while searching for a .vos file).
+
+EXIT 1 seconds 0.26 peakKiB 170044
+BUILD SourceSchedulerDeferredEntryCalls
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.57 peakKiB 1558216
+BUILD SourceSchedulerAcquiredTreeCalls
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.34 peakKiB 1558216
+BUILD SourceTypedRefModifyProgress
+File "./SourceTypedRefModifyProgress.v", line 25, characters 76-79:
+Error: Cannot infer the implicit parameter A of fst whose type is 
+"Type" in environment:
+V : Type
+R : Type
+
+EXIT 1 seconds 0.26 peakKiB 206148
+BUILD SourceTypedRefModifyProgress
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 231816
+BUILD SourceSchedulerTreeCallerProgress
+Closed under the global context
+EXIT 0 seconds 3.05 peakKiB 1539512
+BUILD SourceSchedulerTreeInstructionComplete
+File "./SourceSchedulerTreeInstructionComplete.v", line 29, characters 81-93:
+Error:
+In environment
+V : Type
+who : nat
+hash : Syntax.Name -> nat
+base : SourceDeferredBase.SourceDeferredBase.BaseIdx
+gate : nat
+ds : list Syntax.Declaration
+jobs : nat
+s : SourceSchedulerRawDeferredState.State V
+records : list nat
+next : SourceDeferredCallerProgram.Program
+raw :
+  SourceTypedRefProtocol.State SourceTreeCore.Tree
+    SourceDeferredRefCalls.Reply
+Valid : SourceSchedulerRawDeferredState.Valid V hash base gate ds jobs s
+Only :
+  SourceDeferredTreeModifyOnly.Only (SourceSchedulerRawDeferredState.raw V s)
+Permit :
+  SourceDeferredStageCallbacks.tree_permit
+    (SourceDeferredConcurrentRefs.control
+       (SourceSchedulerRawDeferredState.raw V s)) =
+  Some (who, SourceSchedulerTreeModifyCaller.insert_callback records)
+Call :
+  SourceTypedRefHistory.invoke SourceTreeCore.Tree
+    SourceDeferredRefCalls.Reply who
+    (SourceTypedRefHistory.ModifyGet
+       (SourceSchedulerTreeModifyCaller.insert_callback records))
+    (SourceDeferredConcurrentRefs.tree_ref
+       (SourceSchedulerRawDeferredState.raw V s)) =
+  Some raw
+Invoke :
+  SourceSchedulerTreeModifyCaller.Step V who hash base gate ds jobs
+    {|
+      SourceSchedulerTreeModifyCaller.shared := s;
+      SourceSchedulerTreeModifyCaller.control :=
+        SourceSchedulerTreeModifyCaller.Running
+          (SourceDeferredCallerProgram.Insert records next)
+    |}
+    (SourceSchedulerTreeModifyCaller.invoked V
+       (SourceSchedulerTreeModifyCaller.shared V
+          {|
+            SourceSchedulerTreeModifyCaller.shared := s;
+            SourceSchedulerTreeModifyCaller.control :=
+              SourceSchedulerTreeModifyCaller.Running
+                (SourceDeferredCallerProgram.Insert records next)
+          |})
+       raw (SourceSchedulerTreeModifyCaller.InsertPending records next))
+The term "conj Valid I" has type
+ "SourceSchedulerRawDeferredState.Valid V hash base gate ds jobs s /\ True"
+while it is expected to have type
+ "SourceSchedulerTreeModifyCaller.Valid V who hash base gate ds jobs ?s".
+
+EXIT 1 seconds 2.84 peakKiB 1504616
+BUILD SourceSchedulerTreeInstructionComplete
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.33 peakKiB 1553944
+BUILD SourceSchedulerLockedTreeCompletion
+File "./SourceSchedulerLockedTreeCompletion.v", line 78, characters 8-14:
+Error:
+In environment
+V : Type
+who : nat
+hash : Syntax.Name -> nat
+base : SourceDeferredBase.SourceDeferredBase.BaseIdx
+gate : nat
+ds : list Syntax.Declaration
+jobs : nat
+s : SourceSchedulerRawDeferredState.State V
+mutex : SourceSchedulerMutex.State
+next : option nat -> SourceDeferredCallerProgram.Program
+History :
+  SourceSchedulerRawDeferredExecution.Runs V hash base gate ds jobs
+    (SourceSchedulerRawDeferredState.initial V hash base gate ds jobs) s
+Acquire :
+  SourceSchedulerMutex.acquire who
+    (SourceSchedulerDeferredLock.mutex
+       (SourceDeferredConcurrentRefs.control
+          (SourceSchedulerRawDeferredState.raw V s))) =
+  Some mutex
+Valid : SourceSchedulerRawDeferredState.Valid V hash base gate ds jobs s
+Unable to unify "s" with "SourceSchedulerDeferredActions.sync V s mutex".
+
+EXIT 1 seconds 3.08 peakKiB 1504452
+BUILD SourceSchedulerLockedTreeCompletion
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.35 peakKiB 1553396

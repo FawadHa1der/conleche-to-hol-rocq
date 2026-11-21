@@ -3490,6 +3490,14 @@ coqc -R . ConLeche SourceDeferredCallerEventReady.v
 coqc -R . ConLeche SourceSchedulerTreeCallerOrigin.v
 coqc -R . ConLeche SourceSchedulerOtherCallerTraces.v
 coqc -R . ConLeche SourceSchedulerCallerResultTrace.v
+coqc -R . ConLeche SourceTypedRefModifyOnly.v
+coqc -R . ConLeche SourceDeferredTreeModifyOnly.v
+coqc -R . ConLeche SourceSchedulerDeferredEntryCalls.v
+coqc -R . ConLeche SourceSchedulerAcquiredTreeCalls.v
+coqc -R . ConLeche SourceTypedRefModifyProgress.v
+coqc -R . ConLeche SourceSchedulerTreeCallerProgress.v
+coqc -R . ConLeche SourceSchedulerTreeInstructionComplete.v
+coqc -R . ConLeche SourceSchedulerLockedTreeCompletion.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -6923,6 +6931,14 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceDeferredCallerEventReady \
   ConLeche.SourceSchedulerTreeCallerOrigin \
   ConLeche.SourceSchedulerOtherCallerTraces \
-  ConLeche.SourceSchedulerCallerResultTrace
+  ConLeche.SourceSchedulerCallerResultTrace \
+  ConLeche.SourceTypedRefModifyOnly \
+  ConLeche.SourceDeferredTreeModifyOnly \
+  ConLeche.SourceSchedulerDeferredEntryCalls \
+  ConLeche.SourceSchedulerAcquiredTreeCalls \
+  ConLeche.SourceTypedRefModifyProgress \
+  ConLeche.SourceSchedulerTreeCallerProgress \
+  ConLeche.SourceSchedulerTreeInstructionComplete \
+  ConLeche.SourceSchedulerLockedTreeCompletion
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

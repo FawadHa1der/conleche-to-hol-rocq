@@ -1,0 +1,39 @@
+{
+  "recorded_utc": "2026-11-21T12:39:06.409836+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceTypedRefModifyOnly",
+    "SourceDeferredTreeModifyOnly",
+    "SourceSchedulerDeferredEntryCalls",
+    "SourceSchedulerAcquiredTreeCalls",
+    "SourceTypedRefModifyProgress",
+    "SourceSchedulerTreeCallerProgress",
+    "SourceSchedulerTreeInstructionComplete",
+    "SourceSchedulerLockedTreeCompletion"
+  ],
+  "files": {
+    "rocq/SourceTypedRefModifyOnly.v": "7abd279058d11addfeb08141fea769f7582a5b55e4e2d5aca95198df393a9d65",
+    "rocq/SourceDeferredTreeModifyOnly.v": "42b157225726c057f3be9436acaff4f62fb134e25760180ae83a8c85933b43f8",
+    "rocq/SourceSchedulerDeferredEntryCalls.v": "96d99a52188a26cff32d6f6167d91eef8471bf0beda6f7e3aa84d69a5e83e250",
+    "rocq/SourceSchedulerAcquiredTreeCalls.v": "26eba13ecee004972bf7eae63cab80abc969a7e0b667591a2f0eb79dae1d1e8f",
+    "rocq/SourceTypedRefModifyProgress.v": "9dd53c7c0f0e7a301dba2f1f83531896a5c7a3c8a16c4247607c41d8e8bd818a",
+    "rocq/SourceSchedulerTreeCallerProgress.v": "94b03605aa8385074e273c6fc579752360de4015a40bacd636bbde55d0e3d17f",
+    "rocq/SourceSchedulerTreeInstructionComplete.v": "c8fcc5e8a1b2f9b65f2ade8be63f1fedb0c4d112c8f3de4b5f1a5f0e1aa32276",
+    "rocq/SourceSchedulerLockedTreeCompletion.v": "67170bb5176363a7e14c65d2abe2b44b6bc92e58e02e4edee07f40e480c70eea"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-locked-tree-completion-local-build.log",
+  "local_build_log_sha256": "5ad449b1f94e789160540f95e235328d31e419d0983b2d04cc6af8fb9d973efd",
+  "scope": "After an actual successful mutex acquisition in a reachable scheduler, source insert/remove instructions now have constructive finite executions through ownership setup, invocation, both physical reference ticks and caller resumption. The tree modify-only invariant is derived from the complete raw history; inactive writer permission implies actual invocation availability. Entry derives the exact callback and the pop result is computed from the actual starting tree. No independent quiescence, callback, freshness, reply-origin or tree-call existence premise is supplied at these acquired-lock endpoints. This proves finite executions of the tree instructions, not termination under arbitrary unfair schedules. Count-call availability/completion, remaining complete queue-call progress, whole worker/commit actor-loop placement, local counter/cursor call-site interleavings, idle/stop/drain behavior, native mutex/atomics/allocation/marking/reference-counting, remaining HOL semantics and compiler/runtime/artifact acceptance remain open. Primitive laws and metatheory remain explicit; no full-port completion is claimed.",
+  "audit": "All8 new modules independently kernel-checked with exact3432-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3440,
+    "new_targets": 8,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-locked-tree-completion-closure-checkpoint.json"
+  }
+}
