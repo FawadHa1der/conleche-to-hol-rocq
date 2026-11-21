@@ -3087,6 +3087,25 @@ coqc -R . ConLeche SourcePoolTimedCounts.v
 coqc -R . ConLeche SourcePoolTimedInvariant.v
 coqc -R . ConLeche SourcePoolTimedIO.v
 coqc -R . ConLeche SourcePoolTimedResults.v
+coqc -R . ConLeche SourcePoolLive.v
+coqc -R . ConLeche SourcePoolLiveFacts.v
+coqc -R . ConLeche SourcePoolLiveFinite.v
+coqc -R . ConLeche SourcePoolHeartbeat.v
+coqc -R . ConLeche SourceIOFinally.v
+coqc -R . ConLeche SourcePoolProgressCounter.v
+coqc -R . ConLeche SourcePoolProgressInvariant.v
+coqc -R . ConLeche SourcePoolProgressExecution.v
+coqc -R . ConLeche SourcePoolMonitoredTasks.v
+coqc -R . ConLeche SourcePoolMonitoredFailure.v
+coqc -R . ConLeche SourcePoolMonitoredProjection.v
+coqc -R . ConLeche SourcePoolMonitoredRows.v
+coqc -R . ConLeche SourcePoolMonitoredFinalized.v
+coqc -R . ConLeche SourcePoolMonitoredCollected.v
+coqc -R . ConLeche SourcePoolMonitoredIO.v
+coqc -R . ConLeche SourcePoolMonitoredCounter.v
+coqc -R . ConLeche SourcePoolMonitoredResults.v
+coqc -R . ConLeche SourcePoolMonitoredDeclarations.v
+coqc -R . ConLeche SourcePoolMonitoredFoundation.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -6117,6 +6136,25 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePoolTimedCounts \
   ConLeche.SourcePoolTimedInvariant \
   ConLeche.SourcePoolTimedIO \
-  ConLeche.SourcePoolTimedResults
+  ConLeche.SourcePoolTimedResults \
+  ConLeche.SourcePoolLive \
+  ConLeche.SourcePoolLiveFacts \
+  ConLeche.SourcePoolLiveFinite \
+  ConLeche.SourcePoolHeartbeat \
+  ConLeche.SourceIOFinally \
+  ConLeche.SourcePoolProgressCounter \
+  ConLeche.SourcePoolProgressInvariant \
+  ConLeche.SourcePoolProgressExecution \
+  ConLeche.SourcePoolMonitoredTasks \
+  ConLeche.SourcePoolMonitoredFailure \
+  ConLeche.SourcePoolMonitoredProjection \
+  ConLeche.SourcePoolMonitoredRows \
+  ConLeche.SourcePoolMonitoredFinalized \
+  ConLeche.SourcePoolMonitoredCollected \
+  ConLeche.SourcePoolMonitoredIO \
+  ConLeche.SourcePoolMonitoredCounter \
+  ConLeche.SourcePoolMonitoredResults \
+  ConLeche.SourcePoolMonitoredDeclarations \
+  ConLeche.SourcePoolMonitoredFoundation
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
