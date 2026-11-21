@@ -3382,6 +3382,17 @@ coqc -R . ConLeche SourceSchedulerOverlappingTokens.v
 coqc -R . ConLeche SourceSchedulerIssueLedger.v
 coqc -R . ConLeche SourceSchedulerCallsiteState.v
 coqc -R . ConLeche SourceSchedulerCallsiteInvariant.v
+coqc -R . ConLeche SourceSchedulerBlockOwnership.v
+coqc -R . ConLeche SourceSchedulerLocalCursor.v
+coqc -R . ConLeche SourceSchedulerCursorCallsite.v
+coqc -R . ConLeche SourceSchedulerCursorReady.v
+coqc -R . ConLeche SourceSchedulerCursorBranches.v
+coqc -R . ConLeche SourceTypedRefSwapShape.v
+coqc -R . ConLeche SourceInstallPublicationControl.v
+coqc -R . ConLeche SourceInstallPublicationPreservation.v
+coqc -R . ConLeche SourceInstallPublicationHistory.v
+coqc -R . ConLeche SourceInstallPublicationArray.v
+coqc -R . ConLeche SourceInstallPublicationLedger.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -6707,6 +6718,17 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceSchedulerOverlappingTokens \
   ConLeche.SourceSchedulerIssueLedger \
   ConLeche.SourceSchedulerCallsiteState \
-  ConLeche.SourceSchedulerCallsiteInvariant
+  ConLeche.SourceSchedulerCallsiteInvariant \
+  ConLeche.SourceSchedulerBlockOwnership \
+  ConLeche.SourceSchedulerLocalCursor \
+  ConLeche.SourceSchedulerCursorCallsite \
+  ConLeche.SourceSchedulerCursorReady \
+  ConLeche.SourceSchedulerCursorBranches \
+  ConLeche.SourceTypedRefSwapShape \
+  ConLeche.SourceInstallPublicationControl \
+  ConLeche.SourceInstallPublicationPreservation \
+  ConLeche.SourceInstallPublicationHistory \
+  ConLeche.SourceInstallPublicationArray \
+  ConLeche.SourceInstallPublicationLedger
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

@@ -1,0 +1,207 @@
+BUILD SourceSchedulerBlockOwnership
+File "./SourceSchedulerBlockOwnership.v", line 15, characters 0-230:
+Error:
+The following term contains unresolved implicit arguments:
+  (fun (frontier : nat) (consumed : list nat) (blocks : ?T -> nat * nat) =>
+   NoDup consumed /\
+   Forall (fun key : nat => key < frontier) consumed /\
+   (forall (owner : ?T) (key : nat),
+    inside (blocks owner) key ->
+    key < frontier /\
+    ~ In key consumed /\
+    (forall other : ?T, inside (blocks other) key -> other = owner)))
+More precisely: 
+- ?T: Cannot infer ?T in the partial instance "?T -> nat * nat" found for the
+  type of blocks in environment:
+  frontier : nat
+  consumed : list nat
+
+EXIT 1 seconds 0.26 peakKiB 283280
+BUILD SourceSchedulerBlockOwnership
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 422256
+BUILD SourceSchedulerLocalCursor
+File "./SourceSchedulerLocalCursor.v", line 32, characters 32-43:
+Error:
+ The relation R.AllowedOp is not a declared reflexive relation. Maybe you need to require the Corelib.Classes.RelationClasses library
+
+EXIT 1 seconds 0.25 peakKiB 344700
+BUILD SourceSchedulerLocalCursor
+File "./SourceSchedulerLocalCursor.v", line 41, characters 85-95:
+Error: No such assumption.
+
+EXIT 1 seconds 0.26 peakKiB 357416
+BUILD SourceSchedulerLocalCursor
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 434316
+BUILD SourceSchedulerCursorCallsite
+File "./SourceSchedulerCursorCallsite.v", line 52, characters 50-67:
+Error: Found no subterm matching "W.used (W.ticked ?M1609 ?M1610 ?M1611)"
+in the current goal.
+
+EXIT 1 seconds 1.51 peakKiB 739736
+BUILD SourceSchedulerCursorCallsite
+File "./SourceSchedulerCursorCallsite.v", line 55, characters 51-63:
+Error: Found no subterm matching "W.used local" in the current goal.
+
+EXIT 1 seconds 1.51 peakKiB 739932
+BUILD SourceSchedulerCursorCallsite
+File "./SourceSchedulerCursorCallsite.v", line 59, characters 48-53:
+Error:
+In environment
+n, target : nat
+s : State
+Before : W.Valid n (walk s)
+Value : S.cursor (scheduler s) = true
+Link : true = true <-> In target (W.used (walk s))
+owner : nat
+local : W.State
+raw : L.State
+Take : W.consume owner (walk s) = Some (local, target)
+Call : L.invoke owner (Some target) (S.counter (scheduler s)) = Some raw
+Fresh : ~ In target (W.used (walk s))
+The term "Value" has type "S.cursor (scheduler s) = true"
+while it is expected to have type "true = true".
+
+EXIT 1 seconds 1.51 peakKiB 739684
+BUILD SourceSchedulerCursorCallsite
+Closed under the global context
+EXIT 0 seconds 2.02 peakKiB 865136
+BUILD SourceSchedulerCursorReady
+Closed under the global context
+EXIT 0 seconds 8.07 peakKiB 2225816
+BUILD SourceSchedulerCursorBranches
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 432048
+BUILD SourceTypedRefSwapShape
+Closed under the global context
+EXIT 0 seconds 0.26 peakKiB 338604
+BUILD SourceTypedRefSwapShape
+File "./SourceTypedRefSwapShape.v", line 26, characters 59-64:
+Error: value is already used.
+
+EXIT 1 seconds 0.25 peakKiB 200308
+BUILD SourceTypedRefSwapShape
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 361404
+BUILD SourceInstallPublicationControl
+File "./SourceInstallPublicationControl.v", line 31, characters 0-195:
+Error:
+The following term contains unresolved implicit arguments:
+  (fun (s : State) (raw : Ref) (event : P.Event ?T bool) =>
+   match event with
+   | P.Modify owner _ true _ =>
+       {| reference := raw; ticket := Held owner; completed := completed s |}
+   | P.Modify owner _ false _ => kept s raw
+   | P.Swapped owner _ _ =>
+       {|
+         reference := raw; ticket := Spent; completed := owner :: completed s
+       |}
+   | _ => kept s raw
+   end)
+More precisely: 
+- ?T: Cannot infer the 1st argument of the inductive type (P.Event) of this
+  term in environment:
+  A : Type
+  s : State
+  raw : Ref
+
+EXIT 1 seconds 0.26 peakKiB 361404
+BUILD SourceInstallPublicationControl
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 347212
+BUILD SourceInstallPublicationPreservation
+File "./SourceInstallPublicationPreservation.v", line 26, characters 72-79:
+Error:
+In environment
+A : Type
+s : S.State A
+owner : nat
+op : H.Request Value bool
+raw : SourceTypedRefProtocol.State Value bool
+value : Value
+Good : S.P.Good value (S.reference A s)
+Safe : S.C.Safe A (S.reference A s)
+Nonfree : S.ticket A s <> S.Unclaimed -> value <> S.R.Free A
+Aligned : S.Aligned A s
+Ledger : S.Ledger A s
+NoSwap : T.NoSwap Value bool (H.waiting Value bool op)
+Allowed : C.AllowedOp A op
+Run : H.invoke Value bool owner op (S.reference A s) = Some raw
+who : nat
+payload : Value
+At : S.P.threads raw who = S.P.WaitingSwap payload
+Unable to unify "S.Aligned A s" with "S.ticket A s = S.Publishing who".
+
+EXIT 1 seconds 0.25 peakKiB 343972
+BUILD SourceInstallPublicationPreservation
+File "./SourceInstallPublicationPreservation.v", line 69, characters 80-91:
+Error:
+In environment
+A : Type
+s : S.State A
+owner : nat
+raw : P.State Value bool
+who : nat
+Good : S.P.Good (S.R.Taken A) (S.reference A s)
+Safe : S.C.Safe A (S.reference A s)
+Nonfree : S.ticket A s <> S.Unclaimed -> S.R.Taken A <> S.R.Free A
+Aligned : S.Aligned A s
+Ledger : S.Ledger A s
+NextGood : P.Good (S.R.Taken A) raw
+Run :
+  P.tick owner (S.reference A s) =
+  Some (raw, P.Modify who (S.R.Taken A) true (S.R.Taken A))
+NextSafe : C.Safe A raw
+Allowed : (true, S.R.Taken A) = (false, S.R.Taken A)
+H0 : true = false
+Unable to unify "R.Free A" with "S.R.Taken A".
+
+EXIT 1 seconds 0.26 peakKiB 410760
+BUILD SourceInstallPublicationPreservation
+File "./SourceInstallPublicationPreservation.v", line 94, characters 104-117:
+Error: No such contradiction
+
+EXIT 1 seconds 0.26 peakKiB 411296
+BUILD SourceInstallPublicationPreservation
+File "./SourceInstallPublicationPreservation.v", line 101, characters 72-84:
+Error: No primitive equality found.
+
+EXIT 1 seconds 0.26 peakKiB 412240
+BUILD SourceInstallPublicationPreservation
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 416116
+BUILD SourceInstallPublicationHistory
+Closed under the global context
+EXIT 0 seconds 0.52 peakKiB 437952
+BUILD SourceInstallPublicationArray
+File "./SourceInstallPublicationArray.v", line 16, characters 18-21:
+Error:
+In environment
+A : Type
+The term "nat" has type "Set" while it is expected to have type "nat".
+
+EXIT 1 seconds 0.25 peakKiB 418912
+BUILD SourceInstallPublicationArray
+File "./SourceInstallPublicationArray.v", line 58, characters 7-10:
+Error:
+In environment
+A : Type
+n : nat
+IHn :
+  forall key : nat, key < n -> nth_error (initial n) key = Some (S.initial A)
+key : nat
+Inside : S key < S n
+H0 : S key = n
+Unable to unify "nth_error (initial n) ?key = Some (S.initial A)" with
+ "nth_error (S.initial A :: repeat (S.initial A) key) key =
+  Some (S.initial A)".
+
+EXIT 1 seconds 0.25 peakKiB 417756
+BUILD SourceInstallPublicationArray
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 442140
+BUILD SourceInstallPublicationLedger
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 473216

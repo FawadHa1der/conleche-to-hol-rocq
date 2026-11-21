@@ -1,0 +1,45 @@
+{
+  "recorded_utc": "2026-11-21T09:10:23.792880+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceSchedulerBlockOwnership",
+    "SourceSchedulerLocalCursor",
+    "SourceSchedulerCursorCallsite",
+    "SourceSchedulerCursorReady",
+    "SourceSchedulerCursorBranches",
+    "SourceTypedRefSwapShape",
+    "SourceInstallPublicationControl",
+    "SourceInstallPublicationPreservation",
+    "SourceInstallPublicationHistory",
+    "SourceInstallPublicationArray",
+    "SourceInstallPublicationLedger"
+  ],
+  "files": {
+    "rocq/SourceSchedulerBlockOwnership.v": "3f454e8736f4d2a96691d7dccf628cd5ade62c36b3a5410d54f521524ac22f4e",
+    "rocq/SourceSchedulerLocalCursor.v": "abd02017d46bb21156266561591c4596de283d10dd444955b4e730790da76ce8",
+    "rocq/SourceSchedulerCursorCallsite.v": "2828db8bc74ee1ea47fde36000a7704b291140ad79b01410924a5852e6e78c6b",
+    "rocq/SourceSchedulerCursorReady.v": "98ef0e87f46325737393de8ff3772ac8b1d17e4ed5948793a1d140d61f1e70a7",
+    "rocq/SourceSchedulerCursorBranches.v": "faaab200abbcd2004fea3713897aa60930e9b58a74ac5ce1c8968ddeae952e8e",
+    "rocq/SourceTypedRefSwapShape.v": "ebb6d82a0b1952d5faaa125fec0fd4f6b72e36617a2afbfe8de99548f320344e",
+    "rocq/SourceInstallPublicationControl.v": "0dfc0301d927aa8185c2e919e8a6deafb0e695d5c4c1cbb2c5f1618554c219cb",
+    "rocq/SourceInstallPublicationPreservation.v": "0fc8b212631c03987667cac018256690d3daeae2363653a2cb57f063e0d73f9c",
+    "rocq/SourceInstallPublicationHistory.v": "3c09ef6d0f013b87bd2c13817edb44433f8598fa7a193b2e4211bd5be845748a",
+    "rocq/SourceInstallPublicationArray.v": "beacd92221849e8c927a89d2cb107c712f50bcdd8677fbbc21f051374a8519ca",
+    "rocq/SourceInstallPublicationLedger.v": "fc5014eaf2f8d36e8635231974bb28f4b073ec59e2a3533de971dcab7902ac54"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-cursor-publication-local-build.log",
+  "local_build_log_sha256": "448c40aefcad40939386eaac3d90777473ef60de8c9137c3086d950440a084c7",
+  "scope": "Actual overlapping cursor claims allocate disjoint worker-local block suffixes, and lo increments consume each record at most once, including exact fresh/existing/saturated branch bounds. The combined cursor/counter transition model derives the cursor entitlement used by once-ready; it no longer assumes independent cursor-label freshness. Actual interleaved get/tryTake/set(done) operations preserve installation permission at reference release points, consume publication permission once, and derive at most one actual publication per record. Projection of arbitrary interleaved reference-array events to each record yields a distinct global publication ledger. The permission is source installation control, not a new reference-value guard. Full worker/commit projection into this control, publication-triggered release-frame lifecycle and ready routing, mutex/condition-variable and stop/drain composition, native allocation and marking/reference-counting, remaining HOL semantics and actual compiler/runtime/artifact acceptance remain open. Primitive laws and metatheory remain explicit; no full-port completion is claimed.",
+  "audit": "All11 new modules independently kernel-checked with exact3324-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3335,
+    "new_targets": 11,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-cursor-publication-closure-checkpoint.json"
+  }
+}
