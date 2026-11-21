@@ -1,0 +1,49 @@
+{
+  "recorded_utc": "2026-11-21T11:05:38.041423+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceDeferredCriticalResults",
+    "SourceDeferredActiveTrace",
+    "SourceDeferredTransactionView",
+    "SourceDeferredTransactionRouting",
+    "SourceDeferredInactiveFrame",
+    "SourceSchedulerRawDeferredState",
+    "SourceSchedulerRawDeferredEntry",
+    "SourceSchedulerRawDeferredInterleave",
+    "SourceSchedulerRawDeferredFinish",
+    "SourceDeferredRawFrames",
+    "SourceSchedulerRawDeferredExecution",
+    "SourceSchedulerRawDeferredBoundary",
+    "SourceSchedulerRawDeferredProjection"
+  ],
+  "files": {
+    "rocq/SourceDeferredCriticalResults.v": "ad7f91c0af6f46e1000f5c8cf048f568d61520eea8a21ab01f42fd49fa42622e",
+    "rocq/SourceDeferredActiveTrace.v": "5d47857d6e6ba1a9fe571f84f645c0404aeebca2c0f1e048944e55bd0a5903cd",
+    "rocq/SourceDeferredTransactionView.v": "a9121c8ecf866cffc61849e5d630108df8aab09b975bab08d0389b971ebb97a4",
+    "rocq/SourceDeferredTransactionRouting.v": "358f522f92c44468df028a85eea10dd47c26b402de7b29d34297657e2b18cb65",
+    "rocq/SourceDeferredInactiveFrame.v": "b326ef1d8e05bf3a3c5a1b39887ff14542a271f49d262188be1101e527f73f29",
+    "rocq/SourceSchedulerRawDeferredState.v": "341de9ec43b4edc4731c02c2f1196f6246904420678f0df95cb9c703f41e1c25",
+    "rocq/SourceSchedulerRawDeferredEntry.v": "4f5aef0ed658e9e706cd13d16da94bb1a8cb7691943aa2c494418ca9fa016217",
+    "rocq/SourceSchedulerRawDeferredInterleave.v": "ba4d680220dd95f2961c76ae6ace60e4080f0efea1c005299afd9d4929fd1e80",
+    "rocq/SourceSchedulerRawDeferredFinish.v": "97471047bde53cc034ec1be2efa4ea4f25e6f5e549f866c1c1b5c54d8b6dda6d",
+    "rocq/SourceDeferredRawFrames.v": "77ff56ecde9b3f73ba591711f6361339304560e9207cacd68ea353b014c200ce",
+    "rocq/SourceSchedulerRawDeferredExecution.v": "6fc758d47b0c284a14025882fd5ce585f27e1b075a7d19ae342c469f0d191826",
+    "rocq/SourceSchedulerRawDeferredBoundary.v": "eb5117174ed9244dcd0d922747cf3263ca51807aeb9424ea0a7adc8dc0fd4b84",
+    "rocq/SourceSchedulerRawDeferredProjection.v": "3e56c323b82d50f6cd85621ab6dbffa1a3fd3b2fdaca7a396a76ca1a67e51802"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-paired-deferred-local-build.log",
+  "local_build_log_sha256": "78296e11644ee8da90ba3e48897d1fb29464fd69d609aca1e1190731fc398108",
+  "scope": "A paired execution now carries globally unique ready-routing ownership through the actual deferred tree/count reference transactions while scheduler operations and arbitrary raw readers interleave. Entry derives enqueue freshness from local ready buffers, reserves the exact ghost queue result under the mutex, and retains old-key provenance through a pending pop. Executable raw ticks preserve transaction ownership without an added guard; actual unlock restores physical tree/count agreement and returns only ready-origin keys. Erasing the ownership instrumentation produces the actual raw reference/mutex history, with no ghost reference calls inserted. The caller destination and consume choices remain a projected control interface; full worker/commit program-counter mapping, local/call-site interleavings and idle/stop/drain behavior remain open. Native mutex/atomics/allocation/marking/reference-counting, remaining HOL semantics and actual compiler/runtime/artifact acceptance remain open. Primitive laws and metatheory remain explicit; no full-port completion is claimed.",
+  "audit": "All13 new modules independently kernel-checked with exact3381-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3394,
+    "new_targets": 13,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-paired-deferred-closure-checkpoint.json"
+  }
+}

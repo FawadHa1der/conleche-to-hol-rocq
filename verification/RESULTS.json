@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-21T11:00:15.770679+00:00",
+  "recorded_utc": "2026-11-21T11:07:23.058855+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -4776,12 +4776,19 @@
       "log": "logs/rocq-deferred-concurrent-closure-target-kernel.log",
       "manifest": "logs/rocq-deferred-concurrent-closure-checkpoint.json",
       "scope": "Actual deferred tree/count reference invocations and take/put ticks now compose with the separately stepped queue and mutex control while arbitrary unlocked readers remain in flight. Pending writer callbacks are tied to the source stage and mutex owner; actual modify releases identify the exact callback, advance that stage and clear pending writer permission. Every valid underlying tick admits the instrumentation with no additional runtime guard. Actual unlocked count reads observe the temporary enqueue/pop difference, and completed transactions restore raw-reference good-value agreement with tree size without an AllQuiet premise. Enqueue-entry freshness is proved from ready-routing ownership in the prior layer; carrying that routing state through the raw critical-section transaction remains part of the full caller/program-counter composition. Worker/commit destinations and local buffer lifecycle, call-site/local-step interleavings, idle/stop/drain behavior, native mutex/atomics/allocation/marking/reference-counting, remaining HOL semantics and actual compiler/runtime/artifact acceptance remain open. Primitive laws and metatheory remain explicit; no full-port completion is claimed.\n"
+    },
+    "rocq_paired_deferred_closure": {
+      "command": "Verify3381 prior source/object pairs and703 libraries, compile13 additions and kernel-check every new target; combined closure3394",
+      "exit_code": 0,
+      "log": "logs/rocq-paired-deferred-closure-target-kernel.log",
+      "manifest": "logs/rocq-paired-deferred-closure-checkpoint.json",
+      "scope": "A paired execution now carries globally unique ready-routing ownership through the actual deferred tree/count reference transactions while scheduler operations and arbitrary raw readers interleave. Entry derives enqueue freshness from local ready buffers, reserves the exact ghost queue result under the mutex, and retains old-key provenance through a pending pop. Executable raw ticks preserve transaction ownership without an added guard; actual unlock restores physical tree/count agreement and returns only ready-origin keys. Erasing the ownership instrumentation produces the actual raw reference/mutex history, with no ghost reference calls inserted. The caller destination and consume choices remain a projected control interface; full worker/commit program-counter mapping, local/call-site interleavings and idle/stop/drain behavior remain open. Native mutex/atomics/allocation/marking/reference-counting, remaining HOL semantics and actual compiler/runtime/artifact acceptance remain open. Primitive laws and metatheory remain explicit; no full-port completion is claimed.\n"
     }
   },
   "latest_source_sha256": {
     ".gitignore": "3825cfb3882e456a024b27ef8b7ae3db89a92ee9a13c1acaa6f24dbb42c3b810",
-    "rocq/verify.sh": "7f5365d6a4edaf1b8a15430435d22e8e4556bfea8c3cac65597ffd8c1882d2d8",
-    "rocq/_CoqProject": "3da5413ae857990d71a359b645f7ab50e4b9118c681e8b2ec804458190b8e906",
+    "rocq/verify.sh": "a42eca159e13cf4496bd9b3ea7ff09280300073b7e65e4fbc81f48fd7afb817b",
+    "rocq/_CoqProject": "da3b8a20e8d751fde9b00346b8db6faa8cd448a3ce8fdddc3647d6c97f6b1342",
     "hol-light/build_foundation.sh": "e5243ecd343c6bfec2736918a9c5a7112302cc3e21e96c2b4a2dd22ef595acdd",
     "hol-light/verify.sh": "daf07f234e5d5e19c1d0fb819818c3e4fe4d93b42b0b0f1d04b38aecdcd78a61",
     "hol-light/core_audit.ml": "ff48110179e5731ae4a56aaac6aca230e27392e08b39463342a40e8dca1ea925",
@@ -14409,7 +14416,20 @@
     "rocq/AguaLFrontInductiveNestedRecLifetime.v": "e313492a2b052520a7a41a269d5f28d7f13007d206577e88b8c1a315fd92fd45",
     "rocq/AguaLFrontInductiveNestedRecord.v": "a2542afd9b090cb0a41fad65811dc14358bd2833ddded179a956d8d06bf3e8e0",
     "verification/x64/checker-front-inductive-block-recs-checkpoint.json": "cd4bc95c538682b19d423d53b7e1ed07be3a9640a9bca1f2219ce3db1eb0c547",
-    "verification/logs/checker-front-inductive-block-recs-target-kernel.log": "b9c1812b2d7502350ab21eee83257eba3bbe03a1c521c0f5a92989f68cbb0a1f"
+    "verification/logs/checker-front-inductive-block-recs-target-kernel.log": "b9c1812b2d7502350ab21eee83257eba3bbe03a1c521c0f5a92989f68cbb0a1f",
+    "rocq/SourceDeferredCriticalResults.v": "ad7f91c0af6f46e1000f5c8cf048f568d61520eea8a21ab01f42fd49fa42622e",
+    "rocq/SourceDeferredActiveTrace.v": "5d47857d6e6ba1a9fe571f84f645c0404aeebca2c0f1e048944e55bd0a5903cd",
+    "rocq/SourceDeferredTransactionView.v": "a9121c8ecf866cffc61849e5d630108df8aab09b975bab08d0389b971ebb97a4",
+    "rocq/SourceDeferredTransactionRouting.v": "358f522f92c44468df028a85eea10dd47c26b402de7b29d34297657e2b18cb65",
+    "rocq/SourceDeferredInactiveFrame.v": "b326ef1d8e05bf3a3c5a1b39887ff14542a271f49d262188be1101e527f73f29",
+    "rocq/SourceSchedulerRawDeferredState.v": "341de9ec43b4edc4731c02c2f1196f6246904420678f0df95cb9c703f41e1c25",
+    "rocq/SourceSchedulerRawDeferredEntry.v": "4f5aef0ed658e9e706cd13d16da94bb1a8cb7691943aa2c494418ca9fa016217",
+    "rocq/SourceSchedulerRawDeferredInterleave.v": "ba4d680220dd95f2961c76ae6ace60e4080f0efea1c005299afd9d4929fd1e80",
+    "rocq/SourceSchedulerRawDeferredFinish.v": "97471047bde53cc034ec1be2efa4ea4f25e6f5e549f866c1c1b5c54d8b6dda6d",
+    "rocq/SourceDeferredRawFrames.v": "77ff56ecde9b3f73ba591711f6361339304560e9207cacd68ea353b014c200ce",
+    "rocq/SourceSchedulerRawDeferredExecution.v": "6fc758d47b0c284a14025882fd5ce585f27e1b075a7d19ae342c469f0d191826",
+    "rocq/SourceSchedulerRawDeferredBoundary.v": "eb5117174ed9244dcd0d922747cf3263ca51807aeb9424ea0a7adc8dc0fd4b84",
+    "rocq/SourceSchedulerRawDeferredProjection.v": "3e56c323b82d50f6cd85621ab6dbffa1a3fd3b2fdaca7a396a76ca1a67e51802"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -17793,8 +17813,21 @@
     "rocq/SourceDeferredCountRelease.v": "e98e97ba743fedfb5d0ac850cce9216cd57ea4ad04875cd577dd6c54159d0196",
     "rocq/SourceDeferredConcurrentControl.v": "7dd820f11455c6cbab6b8b2d87cad15c2d9050753b4a15ac56035d05b9113cb7",
     "rocq/SourceDeferredConcurrentExecution.v": "6a2f17671fb3b7859f0dfcbda83ce5141474b0eb72cce8aa52b9e0112a91bb95",
-    "rocq/verify.sh": "7f5365d6a4edaf1b8a15430435d22e8e4556bfea8c3cac65597ffd8c1882d2d8",
-    "rocq/_CoqProject": "3da5413ae857990d71a359b645f7ab50e4b9118c681e8b2ec804458190b8e906"
+    "rocq/SourceDeferredCriticalResults.v": "ad7f91c0af6f46e1000f5c8cf048f568d61520eea8a21ab01f42fd49fa42622e",
+    "rocq/SourceDeferredActiveTrace.v": "5d47857d6e6ba1a9fe571f84f645c0404aeebca2c0f1e048944e55bd0a5903cd",
+    "rocq/SourceDeferredTransactionView.v": "a9121c8ecf866cffc61849e5d630108df8aab09b975bab08d0389b971ebb97a4",
+    "rocq/SourceDeferredTransactionRouting.v": "358f522f92c44468df028a85eea10dd47c26b402de7b29d34297657e2b18cb65",
+    "rocq/SourceDeferredInactiveFrame.v": "b326ef1d8e05bf3a3c5a1b39887ff14542a271f49d262188be1101e527f73f29",
+    "rocq/SourceSchedulerRawDeferredState.v": "341de9ec43b4edc4731c02c2f1196f6246904420678f0df95cb9c703f41e1c25",
+    "rocq/SourceSchedulerRawDeferredEntry.v": "4f5aef0ed658e9e706cd13d16da94bb1a8cb7691943aa2c494418ca9fa016217",
+    "rocq/SourceSchedulerRawDeferredInterleave.v": "ba4d680220dd95f2961c76ae6ace60e4080f0efea1c005299afd9d4929fd1e80",
+    "rocq/SourceSchedulerRawDeferredFinish.v": "97471047bde53cc034ec1be2efa4ea4f25e6f5e549f866c1c1b5c54d8b6dda6d",
+    "rocq/SourceDeferredRawFrames.v": "77ff56ecde9b3f73ba591711f6361339304560e9207cacd68ea353b014c200ce",
+    "rocq/SourceSchedulerRawDeferredExecution.v": "6fc758d47b0c284a14025882fd5ce585f27e1b075a7d19ae342c469f0d191826",
+    "rocq/SourceSchedulerRawDeferredBoundary.v": "eb5117174ed9244dcd0d922747cf3263ca51807aeb9424ea0a7adc8dc0fd4b84",
+    "rocq/SourceSchedulerRawDeferredProjection.v": "3e56c323b82d50f6cd85621ab6dbffa1a3fd3b2fdaca7a396a76ca1a67e51802",
+    "rocq/verify.sh": "a42eca159e13cf4496bd9b3ea7ff09280300073b7e65e4fbc81f48fd7afb817b",
+    "rocq/_CoqProject": "da3b8a20e8d751fde9b00346b8db6faa8cd448a3ce8fdddc3647d6c97f6b1342"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",
@@ -19794,7 +19827,7 @@
     "kernel_log_sha256": "f738b5fd4b6396170b63760aa457c2adbc91673c2d656fd543117822bf4eb6e1"
   },
   "current_checked_boundaries": {
-    "rocq_main": "logs/rocq-deferred-concurrent-closure-checkpoint.json",
+    "rocq_main": "logs/rocq-paired-deferred-closure-checkpoint.json",
     "hol_generated_semantics": "logs/hol-named-recursor-full-checkpoint.json",
     "hol_corrected_prelude": "logs/hol-corrected-foundation-prelude-checkpoint.json",
     "x64_generic": "x64/front-line-rec-checkpoint.json",

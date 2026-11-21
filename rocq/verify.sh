@@ -3439,6 +3439,19 @@ coqc -R . ConLeche SourceDeferredTreeRelease.v
 coqc -R . ConLeche SourceDeferredCountRelease.v
 coqc -R . ConLeche SourceDeferredConcurrentControl.v
 coqc -R . ConLeche SourceDeferredConcurrentExecution.v
+coqc -R . ConLeche SourceDeferredCriticalResults.v
+coqc -R . ConLeche SourceDeferredActiveTrace.v
+coqc -R . ConLeche SourceDeferredTransactionView.v
+coqc -R . ConLeche SourceDeferredTransactionRouting.v
+coqc -R . ConLeche SourceDeferredInactiveFrame.v
+coqc -R . ConLeche SourceSchedulerRawDeferredState.v
+coqc -R . ConLeche SourceSchedulerRawDeferredEntry.v
+coqc -R . ConLeche SourceSchedulerRawDeferredInterleave.v
+coqc -R . ConLeche SourceSchedulerRawDeferredFinish.v
+coqc -R . ConLeche SourceDeferredRawFrames.v
+coqc -R . ConLeche SourceSchedulerRawDeferredExecution.v
+coqc -R . ConLeche SourceSchedulerRawDeferredBoundary.v
+coqc -R . ConLeche SourceSchedulerRawDeferredProjection.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -6821,6 +6834,19 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceDeferredTreeRelease \
   ConLeche.SourceDeferredCountRelease \
   ConLeche.SourceDeferredConcurrentControl \
-  ConLeche.SourceDeferredConcurrentExecution
+  ConLeche.SourceDeferredConcurrentExecution \
+  ConLeche.SourceDeferredCriticalResults \
+  ConLeche.SourceDeferredActiveTrace \
+  ConLeche.SourceDeferredTransactionView \
+  ConLeche.SourceDeferredTransactionRouting \
+  ConLeche.SourceDeferredInactiveFrame \
+  ConLeche.SourceSchedulerRawDeferredState \
+  ConLeche.SourceSchedulerRawDeferredEntry \
+  ConLeche.SourceSchedulerRawDeferredInterleave \
+  ConLeche.SourceSchedulerRawDeferredFinish \
+  ConLeche.SourceDeferredRawFrames \
+  ConLeche.SourceSchedulerRawDeferredExecution \
+  ConLeche.SourceSchedulerRawDeferredBoundary \
+  ConLeche.SourceSchedulerRawDeferredProjection
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
