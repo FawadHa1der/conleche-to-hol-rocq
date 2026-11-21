@@ -1,0 +1,242 @@
+BUILD SourceSchedulerQueueActorState
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.03 peakKiB 1507108
+BUILD SourceSchedulerMutexCallerFrames
+Closed under the global context
+EXIT 0 seconds 0.26 peakKiB 233168
+BUILD SourceDeferredCallerLockGrammar
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.26 peakKiB 360888
+BUILD SourceSchedulerQueueActorCommands
+Closed under the global context
+EXIT 0 seconds 3.04 peakKiB 1505820
+BUILD SourceSchedulerQueueActorRebase
+File "./SourceSchedulerQueueActorRebase.v", line 28, characters 0-4:
+Error:  (in proof quiet): Attempt to save an incomplete proof
+(there are remaining open goals).
+
+EXIT 1 seconds 3.04 peakKiB 1503944
+BUILD SourceSchedulerQueueActorRebase
+REBASE QUIET REMAINDER
+(SourceSchedulerActorQuiet.TreeReady V who
+   (SourceSchedulerDeferredCallerState.Ready V out program))
+REBASE QUIET REMAINDER
+(SourceSchedulerActorQuiet.CountReady V who
+   (SourceSchedulerDeferredCallerState.Ready V out program))
+REBASE QUIET REMAINDER
+(SourceSchedulerActorQuiet.TreeReady V who
+   (SourceSchedulerDeferredCallerState.Reading V
+      {|
+        SourceSchedulerCountReadCaller.shared := out;
+        SourceSchedulerCountReadCaller.control :=
+          SourceSchedulerCountReadCaller.Running program
+      |}))
+REBASE QUIET REMAINDER
+(SourceSchedulerActorQuiet.CountReady V who
+   (SourceSchedulerDeferredCallerState.Reading V
+      {|
+        SourceSchedulerCountReadCaller.shared := out;
+        SourceSchedulerCountReadCaller.control :=
+          SourceSchedulerCountReadCaller.Running program
+      |}))
+REBASE QUIET REMAINDER
+(SourceSchedulerActorQuiet.TreeReady V who
+   (SourceSchedulerDeferredCallerState.Reading V
+      {|
+        SourceSchedulerCountReadCaller.shared := out;
+        SourceSchedulerCountReadCaller.control :=
+          SourceSchedulerCountReadCaller.Pending next
+      |}))
+REBASE QUIET REMAINDER
+(SourceSchedulerActorQuiet.TreeReady V who
+   (SourceSchedulerDeferredCallerState.Tree V
+      {|
+        SourceSchedulerTreeModifyCaller.shared := out;
+        SourceSchedulerTreeModifyCaller.control :=
+          SourceSchedulerTreeModifyCaller.Running program
+      |}))
+REBASE QUIET REMAINDER
+(SourceSchedulerActorQuiet.CountReady V who
+   (SourceSchedulerDeferredCallerState.Tree V
+      {|
+        SourceSchedulerTreeModifyCaller.shared := out;
+        SourceSchedulerTreeModifyCaller.control :=
+          SourceSchedulerTreeModifyCaller.Running program
+      |}))
+REBASE QUIET REMAINDER
+(SourceSchedulerActorQuiet.CountReady V who
+   (SourceSchedulerDeferredCallerState.Tree V
+      {|
+        SourceSchedulerTreeModifyCaller.shared := out;
+        SourceSchedulerTreeModifyCaller.control :=
+          SourceSchedulerTreeModifyCaller.InsertPending records next
+      |}))
+REBASE QUIET REMAINDER
+(SourceSchedulerActorQuiet.CountReady V who
+   (SourceSchedulerDeferredCallerState.Tree V
+      {|
+        SourceSchedulerTreeModifyCaller.shared := out;
+        SourceSchedulerTreeModifyCaller.control :=
+          SourceSchedulerTreeModifyCaller.RemovePending next
+      |}))
+REBASE QUIET REMAINDER
+(SourceSchedulerActorQuiet.TreeReady V who
+   (SourceSchedulerDeferredCallerState.Counting V
+      {|
+        SourceSchedulerCountModifyCaller.shared := out;
+        SourceSchedulerCountModifyCaller.control :=
+          SourceSchedulerCountModifyCaller.Running body
+      |}))
+REBASE QUIET REMAINDER
+(SourceSchedulerActorQuiet.CountReady V who
+   (SourceSchedulerDeferredCallerState.Counting V
+      {|
+        SourceSchedulerCountModifyCaller.shared := out;
+        SourceSchedulerCountModifyCaller.control :=
+          SourceSchedulerCountModifyCaller.Running body
+      |}))
+REBASE QUIET REMAINDER
+(SourceSchedulerActorQuiet.TreeReady V who
+   (SourceSchedulerDeferredCallerState.Counting V
+      {|
+        SourceSchedulerCountModifyCaller.shared := out;
+        SourceSchedulerCountModifyCaller.control :=
+          SourceSchedulerCountModifyCaller.Pending op next
+      |}))
+REBASE QUIET REMAINDER
+(SourceSchedulerActorQuiet.TreeReady V who
+   (SourceSchedulerDeferredCallerState.Locking V
+      {|
+        SourceSchedulerDeferredLockCaller.shared := out;
+        SourceSchedulerDeferredLockCaller.control :=
+          SourceSchedulerDeferredLockCaller.control V
+            {|
+              SourceSchedulerDeferredLockCaller.shared := original;
+              SourceSchedulerDeferredLockCaller.control :=
+                SourceSchedulerDeferredLockCaller.Running program
+            |}
+      |}))
+REBASE QUIET REMAINDER
+(SourceSchedulerActorQuiet.CountReady V who
+   (SourceSchedulerDeferredCallerState.Locking V
+      {|
+        SourceSchedulerDeferredLockCaller.shared := out;
+        SourceSchedulerDeferredLockCaller.control :=
+          SourceSchedulerDeferredLockCaller.control V
+            {|
+              SourceSchedulerDeferredLockCaller.shared := original;
+              SourceSchedulerDeferredLockCaller.control :=
+                SourceSchedulerDeferredLockCaller.Running program
+            |}
+      |}))
+REBASE QUIET REMAINDER
+(SourceSchedulerActorQuiet.TreeReady V who
+   (SourceSchedulerDeferredCallerState.Locking V
+      {|
+        SourceSchedulerDeferredLockCaller.shared := out;
+        SourceSchedulerDeferredLockCaller.control :=
+          SourceSchedulerDeferredLockCaller.control V
+            {|
+              SourceSchedulerDeferredLockCaller.shared := original;
+              SourceSchedulerDeferredLockCaller.control :=
+                SourceSchedulerDeferredLockCaller.Waiting next
+            |}
+      |}))
+REBASE QUIET REMAINDER
+(SourceSchedulerActorQuiet.CountReady V who
+   (SourceSchedulerDeferredCallerState.Locking V
+      {|
+        SourceSchedulerDeferredLockCaller.shared := out;
+        SourceSchedulerDeferredLockCaller.control :=
+          SourceSchedulerDeferredLockCaller.control V
+            {|
+              SourceSchedulerDeferredLockCaller.shared := original;
+              SourceSchedulerDeferredLockCaller.control :=
+                SourceSchedulerDeferredLockCaller.Waiting next
+            |}
+      |}))
+File "./SourceSchedulerQueueActorRebase.v", line 29, characters 0-4:
+Error:  (in proof quiet): Attempt to save an incomplete proof
+(there are remaining open goals).
+
+EXIT 1 seconds 2.86 peakKiB 1504888
+BUILD SourceSchedulerQueueActorRebase
+File "./SourceSchedulerQueueActorRebase.v", line 36, characters 93-102:
+Error: Found no subterm matching
+"SourceTypedRefProtocol.threads
+   (SourceDeferredConcurrentRefs.count_ref
+      (SourceSchedulerRawDeferredState.raw V out))
+   who"
+in the current goal.
+
+EXIT 1 seconds 3.03 peakKiB 1505008
+BUILD SourceSchedulerQueueActorRebase
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 2.82 peakKiB 1506996
+BUILD SourceSchedulerQueueActorReferenceFrames
+Closed under the global context
+EXIT 0 seconds 3.05 peakKiB 1508168
+BUILD SourceSchedulerQueueActorMutexFrames
+Closed under the global context
+EXIT 0 seconds 3.04 peakKiB 1508420
+BUILD SourceTypedRefQuietTicks
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 1508420
+BUILD SourceSchedulerQueueActorCommandPreservation
+Closed under the global context
+EXIT 0 seconds 3.56 peakKiB 1546372
+BUILD SourceSchedulerQueueActorTickFrames
+File "./SourceSchedulerQueueActorTickFrames.v", line 75, characters 208-280:
+Error: Found no subterm matching "SourceDeferredConcurrentRefs.tree_ref next"
+in the current goal.
+
+EXIT 1 seconds 2.83 peakKiB 1502236
+BUILD SourceSchedulerQueueActorTickFrames
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.79 peakKiB 1555908
+BUILD SourceSchedulerQueueActorExecution
+File "./SourceSchedulerQueueActorExecution.v", line 81, characters 24-31:
+Error:
+In environment
+V : Type
+hash : Syntax.Name -> nat
+base : SourceDeferredBase.SourceDeferredBase.BaseIdx
+gate : nat
+ds : list Syntax.Declaration
+jobs : nat
+programs :
+  nat -> SourceDeferredCallerProgram.SourceDeferredCallerProgram.Program
+out : SourceSchedulerQueueActorState.State V
+Run :
+  Runs hash base gate ds jobs
+    (SourceSchedulerQueueActorState.initial V hash base gate ds jobs programs)
+    out
+Unable to unify
+ "SourceSchedulerQueueActorState.Valid V ?hash ?base ?gate ?ds ?jobs ?out /\
+  SourceSchedulerQueueActorState.Quiet V ?out /\
+  SourceSchedulerRawDeferredExecution.Runs V ?hash 
+    ?base ?gate ?ds ?jobs (SourceSchedulerQueueActorState.shared V ?s)
+    (SourceSchedulerQueueActorState.shared V ?out)"
+with
+ "SourceSchedulerQueueActorState.Valid V hash base gate ds jobs out /\
+  SourceSchedulerQueueActorState.Quiet V out /\
+  SourceSchedulerRawDeferredExecution.Runs V hash base gate ds jobs
+    (SourceSchedulerRawDeferredState.initial V hash base gate ds jobs)
+    (SourceSchedulerQueueActorState.shared V out)".
+
+EXIT 1 seconds 3.03 peakKiB 1503688
+BUILD SourceSchedulerQueueActorExecution
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.55 peakKiB 1557048
+BUILD SourceSchedulerQueueActorRouting
+Closed under the global context
+EXIT 0 seconds 3.27 peakKiB 1546968
+BUILD SourceSchedulerQueueActorExecution
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.8 peakKiB 1558712

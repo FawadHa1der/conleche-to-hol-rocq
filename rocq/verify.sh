@@ -3521,6 +3521,18 @@ coqc -R . ConLeche SourceSchedulerReadFramedProgress.v
 coqc -R . ConLeche SourceSchedulerLockFramedProgress.v
 coqc -R . ConLeche SourceSchedulerQueueCallsComplete.v
 coqc -R . ConLeche SourceSchedulerReachableQueueCalls.v
+coqc -R . ConLeche SourceSchedulerQueueActorState.v
+coqc -R . ConLeche SourceDeferredCallerLockGrammar.v
+coqc -R . ConLeche SourceSchedulerMutexCallerFrames.v
+coqc -R . ConLeche SourceSchedulerQueueActorCommands.v
+coqc -R . ConLeche SourceSchedulerQueueActorRebase.v
+coqc -R . ConLeche SourceSchedulerQueueActorReferenceFrames.v
+coqc -R . ConLeche SourceSchedulerQueueActorMutexFrames.v
+coqc -R . ConLeche SourceSchedulerQueueActorCommandPreservation.v
+coqc -R . ConLeche SourceTypedRefQuietTicks.v
+coqc -R . ConLeche SourceSchedulerQueueActorTickFrames.v
+coqc -R . ConLeche SourceSchedulerQueueActorRouting.v
+coqc -R . ConLeche SourceSchedulerQueueActorExecution.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -6985,6 +6997,18 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceSchedulerReadFramedProgress \
   ConLeche.SourceSchedulerLockFramedProgress \
   ConLeche.SourceSchedulerQueueCallsComplete \
-  ConLeche.SourceSchedulerReachableQueueCalls
+  ConLeche.SourceSchedulerReachableQueueCalls \
+  ConLeche.SourceSchedulerQueueActorState \
+  ConLeche.SourceDeferredCallerLockGrammar \
+  ConLeche.SourceSchedulerMutexCallerFrames \
+  ConLeche.SourceSchedulerQueueActorCommands \
+  ConLeche.SourceSchedulerQueueActorRebase \
+  ConLeche.SourceSchedulerQueueActorReferenceFrames \
+  ConLeche.SourceSchedulerQueueActorMutexFrames \
+  ConLeche.SourceSchedulerQueueActorCommandPreservation \
+  ConLeche.SourceTypedRefQuietTicks \
+  ConLeche.SourceSchedulerQueueActorTickFrames \
+  ConLeche.SourceSchedulerQueueActorRouting \
+  ConLeche.SourceSchedulerQueueActorExecution
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

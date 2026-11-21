@@ -1,0 +1,47 @@
+{
+  "recorded_utc": "2026-11-21T14:03:03.902366+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceSchedulerQueueActorState",
+    "SourceDeferredCallerLockGrammar",
+    "SourceSchedulerMutexCallerFrames",
+    "SourceSchedulerQueueActorCommands",
+    "SourceSchedulerQueueActorRebase",
+    "SourceSchedulerQueueActorReferenceFrames",
+    "SourceSchedulerQueueActorMutexFrames",
+    "SourceSchedulerQueueActorCommandPreservation",
+    "SourceTypedRefQuietTicks",
+    "SourceSchedulerQueueActorTickFrames",
+    "SourceSchedulerQueueActorRouting",
+    "SourceSchedulerQueueActorExecution"
+  ],
+  "files": {
+    "rocq/SourceSchedulerQueueActorState.v": "6821360ca7c1be0337afed19c11397ac346db36c36e2cd650b1e950540272ce9",
+    "rocq/SourceDeferredCallerLockGrammar.v": "a813f58a001e7095099ebb1a00bbf6735e04474faa746cb404535835bf9748f2",
+    "rocq/SourceSchedulerMutexCallerFrames.v": "d94fa8d697be02ba9c6d616186fe8cd1ba3524ee5fa1ed62a703aedcb5e8a68b",
+    "rocq/SourceSchedulerQueueActorCommands.v": "e6f8d1ae9e6d151c03b18161ef4d99b06bee95c01298cf9ebe82b245e9f8aab5",
+    "rocq/SourceSchedulerQueueActorRebase.v": "64901ab69d608292aaa9bc4e95221ba557358199071b2fa561fbe1695c779863",
+    "rocq/SourceSchedulerQueueActorReferenceFrames.v": "f59182af713e4c218c04ce4226928440fa71740964a7341a2cc507cedef188f6",
+    "rocq/SourceSchedulerQueueActorMutexFrames.v": "272cf63d2a9618f39f34ec3bd8821e9bffd5124e6230b496f9c4a9c26c1e9756",
+    "rocq/SourceSchedulerQueueActorCommandPreservation.v": "27b9b1dd7105ca69af40fb81fe798d3a693dd3e2b8e0422216c5e7756ccda742",
+    "rocq/SourceTypedRefQuietTicks.v": "7b93a7d0bece6263d9963aa16ef95d54de3cedcc552c0fdaaf9581e6d84973bc",
+    "rocq/SourceSchedulerQueueActorTickFrames.v": "f2a7ad575e8e922effbc95c87192c08892d8c65d6279708db7e628e95d1386a0",
+    "rocq/SourceSchedulerQueueActorRouting.v": "2ddd71b7a5e6afcd6afebd2e7fce2b2aff0cee85dc7270da31a9e685095a1dbb",
+    "rocq/SourceSchedulerQueueActorExecution.v": "e973d2a080fc4512f1c7c982b2d3298eec54f6e2eb128310e64d6fbd4f7f29bd"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-shared-queue-actors-local-build.log",
+  "local_build_log_sha256": "ff136ae8b55957fc6cce715984dc8eef0c0bcf1a67ff155c8f8992a44f2abb23",
+  "scope": "A simultaneous queue-actor execution now shares one physical scheduler state while retaining private caller program controls. Concrete selected source commands, physical tree/count ticks and actual scheduler/dependency routing preserve every caller invariant and project to the existing physical history. Other actors cannot overwrite a pending caller reply or disturb its pending mutex acquisition. Inactive-reference phase preservation is derived from concrete operations: an inactive caller cannot itself tick, and other caller invocations preserve its phase. Initialized shared execution therefore derives actual tree/count invocation availability at ready program points without a supplied caller-frame premise. Literal queue lock/unlock grammar is checked separately. This is a queue-subsystem correspondence, not the full worker/commit program: mutex request eligibility, contended progress, embedding the previously constructed complete call paths into this shared execution, per-dependent release collection/buffer placement, complete worker/commit actor control, cursor interleavings, idle/stop/drain, native mutex/atomics/allocation/marking/reference-counting, remaining HOL semantics and compiler/runtime/artifact acceptance remain open. Primitive laws and metatheory remain explicit; no full-port completion or unfair-schedule termination is claimed.",
+  "audit": "All12 new modules independently kernel-checked with exact3463-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3475,
+    "new_targets": 12,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-shared-queue-actors-closure-checkpoint.json"
+  }
+}
