@@ -1,0 +1,337 @@
+CHECK AguaLFrontInductiveRecLifetime
+Chars 149 - 215 [From~Stdlib~Require~Import~Lis...] 0.114 secs (0.093u,0.021s)
+Chars 216 - 536 [From~ConLeche~Require~Import~X...] 0.049 secs (0.04u,0.009s)
+Chars 537 - 849 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 850 - 869 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 870 - 895 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 896 - 934 [Module~AguaLFrontInductiveRecL...] 0. secs (0.u,0.s)
+Chars 935 - 956 [#[local]~Opaque~U~W~add.] 0. secs (0.u,0.s)
+Chars 957 - 1427 [Theorem~rec_stored_retained~m~...] 0.002 secs (0.002u,0.s)
+Chars 1428 - 1434 [Proof.] 0. secs (0.u,0.s)
+Chars 1436 - 1521 [intros~[Ready~Block]~Stored~Fi...] 0.001 secs (0.001u,0.s)
+Chars 1523 - 1676 [assert~~(Cells~:~~~forall~offs...] 0. secs (0.u,0.s)
+Chars 1678 - 1679 [{] 0. secs (0.u,0.s)
+Chars 1680 - 1713 [intros~offset~Bound;~apply~Pre...] 0. secs (0.u,0.s)
+Chars 1717 - 1761 [assert~(Index~:~U~(W~(Z.of_nat...] 0. secs (0.u,0.s)
+Chars 1765 - 1766 [{] 0. secs (0.u,0.s)
+Chars 1767 - 1833 [rewrite~rec_offset_word~by~exa...] 0.001 secs (0.001u,0.s)
+Chars 1834 - 1835 [}] 0. secs (0.u,0.s)
+Chars 1839 - 1932 [exact~~~(proj1~~~~~~(proj2~~~~...] 0. secs (0.u,0.s)
+Chars 1933 - 1934 [}] 0. secs (0.u,0.s)
+Chars 1936 - 1942 [split.] 0. secs (0.u,0.s)
+Chars 1944 - 1945 [-] 0. secs (0.u,0.s)
+Chars 1946 - 2030 [split;~~[~exact~FinalReady~~|~...] 0. secs (0.u,0.s)
+Chars 2032 - 2033 [-] 0. secs (0.u,0.s)
+Chars 2034 - 2092 [intros~index~Bound;~pose~proof...] 0. secs (0.u,0.s)
+Chars 2096 - 2141 [assert~(Offset~:~(recFieldOffs...] 0. secs (0.u,0.s)
+Chars 2145 - 2146 [{] 0. secs (0.u,0.s)
+Chars 2147 - 2202 [do~11~(destruct~index~as~[|~in...] 0.007 secs (0.007u,0.s)
+Chars 2203 - 2204 [}] 0. secs (0.u,0.s)
+Chars 2208 - 2284 [unfold~RecFieldStored~in~*;~de...] 0.002 secs (0.002u,0.s)
+Chars 2288 - 2289 [+] 0. secs (0.u,0.s)
+Chars 2290 - 2381 [destruct~Field~as~[Read~Range]...] 0. secs (0.u,0.s)
+Chars 2385 - 2386 [+] 0. secs (0.u,0.s)
+Chars 2387 - 2429 [rewrite~Cells~by~exact~Offset;...] 0. secs (0.u,0.s)
+Chars 2433 - 2434 [+] 0. secs (0.u,0.s)
+Chars 2435 - 2548 [destruct~Field~as~[pointer~[Re...] 0. secs (0.u,0.s)
+Chars 2554 - 2637 [exists~ending;~unfold~frontInp...] 0. secs (0.u,0.s)
+Chars 2641 - 2642 [+] 0. secs (0.u,0.s)
+Chars 2643 - 2760 [destruct~Field~as~[pointer~[Re...] 0.001 secs (0.u,0.s)
+Chars 2766 - 2767 [*] 0. secs (0.u,0.s)
+Chars 2768 - 2859 [change~~~(readWord~final~(tier...] 0. secs (0.u,0.s)
+Chars 2867 - 2900 [rewrite~Cells~by~lia;~exact~Co...] 0. secs (0.u,0.s)
+Chars 2906 - 2907 [*] 0. secs (0.u,0.s)
+Chars 2908 - 2997 [eapply~rule_vector_retained;~~...] 0. secs (0.u,0.s)
+Chars 2998 - 3002 [Qed.] 0.007 secs (0.007u,0.s)
+Chars 3003 - 3038 [End~AguaLFrontInductiveRecLife...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 3039 - 3108 [Print~Assumptions~AguaLFrontIn...] 0.203 secs (0.199u,0.003s)
+EXIT AguaLFrontInductiveRecLifetime 0; seconds 0.51; peakKiB 231776; minAvailableKiB 6628096
+COMPILED AguaLFrontInductiveRecLifetime SOURCE 7ca9dfc09368034ac37272593651e30759a3a420da596d95570af7dc9f5a6a2e OBJECT 5ef67e23a0573bee706d888abc2623e11105afdc1e497d5dbfd30e105a7d8d0a
+CHECK AguaLFrontInductiveRecVector
+Chars 160 - 226 [From~Stdlib~Require~Import~Lis...] 0.12 secs (0.093u,0.027s)
+Chars 227 - 442 [From~ConLeche~Require~Import~X...] 0.049 secs (0.044u,0.004s)
+Chars 443 - 650 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 651 - 670 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 671 - 696 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 697 - 733 [Module~AguaLFrontInductiveRecV...] 0. secs (0.u,0.s)
+Chars 734 - 796 [Definition~recAddress~base~ind...] 0. secs (0.u,0.s)
+Chars 797 - 978 [Definition~RecVector~m~base~re...] 0. secs (0.u,0.s)
+Chars 979 - 1000 [#[local]~Opaque~U~W~add.] 0. secs (0.u,0.s)
+Chars 1001 - 1053 [Theorem~rec_vector_empty~m~bas...] 0. secs (0.u,0.s)
+Chars 1054 - 1060 [Proof.] 0. secs (0.u,0.s)
+Chars 1061 - 1131 [intros~index~record~Found;~rew...] 0. secs (0.u,0.s)
+Chars 1132 - 1136 [Qed.] 0. secs (0.u,0.s)
+Chars 1137 - 1554 [Theorem~rec_vector_retained~m~...] 0.002 secs (0.002u,0.s)
+Chars 1555 - 1561 [Proof.] 0. secs (0.u,0.s)
+Chars 1563 - 1702 [intros~Vector~Ready~Lists~Grow...] 0. secs (0.u,0.s)
+Chars 1704 - 1835 [exact~~~(rec_stored_retained~m...] 0. secs (0.u,0.s)
+Chars 1836 - 1840 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1841 - 2069 [Theorem~rec_vector_snoc~m~base...] 0. secs (0.u,0.s)
+Chars 2070 - 2076 [Proof.] 0. secs (0.u,0.s)
+Chars 2078 - 2194 [intros~Vector~Owned~Stored~ind...] 0. secs (0.u,0.s)
+Chars 2196 - 2197 [-] 0. secs (0.u,0.s)
+Chars 2198 - 2278 [rewrite~nth_error_app1~in~Foun...] 0. secs (0.u,0.s)
+Chars 2280 - 2281 [-] 0. secs (0.u,0.s)
+Chars 2282 - 2331 [rewrite~nth_error_app2~in~Foun...] 0. secs (0.u,0.s)
+Chars 2335 - 2375 [assert~(Equal~:~index~=~List.l...] 0. secs (0.u,0.s)
+Chars 2379 - 2380 [{] 0. secs (0.u,0.s)
+Chars 2381 - 2505 [destruct~(index~-~List.length~...] 0.004 secs (0.004u,0.s)
+Chars 2506 - 2507 [}] 0. secs (0.u,0.s)
+Chars 2511 - 2615 [subst~index;~rewrite~Nat.sub_d...] 0. secs (0.u,0.s)
+Chars 2616 - 2620 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 2621 - 2654 [End~AguaLFrontInductiveRecVector.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 2655 - 2718 [Print~Assumptions~AguaLFrontIn...] 0.2 secs (0.191u,0.007s)
+EXIT AguaLFrontInductiveRecVector 0; seconds 0.49; peakKiB 230088; minAvailableKiB 6628764
+COMPILED AguaLFrontInductiveRecVector SOURCE 8adc5e98ffc46945a02ee6db506761b2c31c808807d5a8d11100a8b8bd51abd3 OBJECT 256d52e79feec72f2c312692410df71e0e09a9dfecad73fc41c681731f31980e
+CHECK AguaLFrontInductiveRecListSource
+Chars 157 - 234 [From~Stdlib~Require~Import~Lis...] 0.097 secs (0.082u,0.015s)
+Chars 235 - 401 [From~ConLeche~Require~Import~S...] 0.055 secs (0.042u,0.012s)
+Chars 402 - 511 [Import~ListNotations~ScanTypes...] 0. secs (0.u,0.s)
+Chars 512 - 533 [Open~Scope~nat_scope.] 0. secs (0.u,0.s)
+Chars 534 - 559 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 560 - 600 [Module~AguaLFrontInductiveRecL...] 0. secs (0.u,0.s)
+Chars 601 - 742 [Definition~recListLoop~b~curso...] 0.001 secs (0.001u,0.s)
+Chars 743 - 941 [Lemma~rec_list_fuel~fuel~b~cur...] 0. secs (0.u,0.s)
+Chars 942 - 948 [Proof.] 0. secs (0.u,0.s)
+Chars 950 - 1113 [intro~Enough;~unfold~recListLo...] 0.002 secs (0.002u,0.s)
+Chars 1114 - 1118 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1119 - 1300 [Lemma~rec_list_expand~b~cursor...] 0. secs (0.u,0.s)
+Chars 1301 - 1307 [Proof.] 0. secs (0.u,0.s)
+Chars 1308 - 1341 [symmetry;~apply~rec_list_fuel;...] 0.003 secs (0.003u,0.s)
+Chars 1342 - 1346 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1347 - 1544 [Theorem~rec_list_source_close~...] 0. secs (0.u,0.s)
+Chars 1545 - 1551 [Proof.] 0. secs (0.u,0.s)
+Chars 1553 - 1651 [intros~Inside~Byte~Parsed;~rew...] 0. secs (0.u,0.s)
+Chars 1653 - 1753 [assert~(Bound~:~(cursor~<?~len...] 0.001 secs (0.001u,0.s)
+Chars 1755 - 1839 [cbn[Scan.isWs~Nat.eqb]~in~Pars...] 0.005 secs (0.005u,0.s)
+Chars 1841 - 1898 [cbn[successOnly]~in~Parsed;~in...] 0.002 secs (0.002u,0.s)
+Chars 1899 - 1903 [Qed.] 0.006 secs (0.006u,0.s)
+Chars 1904 - 2176 [Theorem~rec_list_source_skip~b...] 0.002 secs (0.002u,0.s)
+Chars 2177 - 2183 [Proof.] 0. secs (0.u,0.s)
+Chars 2185 - 2297 [intros~Inside~NotClose~NotObje...] 0.001 secs (0.001u,0.s)
+Chars 2299 - 2394 [assert~(Bound~:~(cursor~<?~len...] 0.001 secs (0.001u,0.s)
+Chars 2396 - 2450 [destruct~(Scan.isWs~(ScanCurso...] 0.003 secs (0.003u,0.s)
+Chars 2452 - 2453 [-] 0. secs (0.u,0.s)
+Chars 2454 - 2518 [exists~want;~rewrite~rec_list_...] 0.003 secs (0.003u,0.s)
+Chars 2520 - 2521 [-] 0. secs (0.u,0.s)
+Chars 2522 - 2635 [assert~(Close~:~(ScanCursor.by...] 0.001 secs (0.001u,0.s)
+Chars 2639 - 2689 [destruct~(ScanCursor.byteAt~b~...] 0.003 secs (0.003u,0.s)
+Chars 2693 - 2694 [+] 0. secs (0.u,0.s)
+Chars 2695 - 2788 [destruct~want;~~[~discriminate...] 0.003 secs (0.002u,0.s)
+Chars 2792 - 2793 [+] 0. secs (0.u,0.s)
+Chars 2794 - 2912 [assert~(Object~:~(123~=?~ScanC...] 0.003 secs (0.003u,0.s)
+Chars 2913 - 2917 [Qed.] 0.009 secs (0.009u,0.s)
+Chars 2918 - 3250 [Theorem~rec_list_source_object...] 0.002 secs (0.002u,0.s)
+Chars 3251 - 3257 [Proof.] 0. secs (0.u,0.s)
+Chars 3259 - 3357 [intros~Inside~Byte~Parsed;~rew...] 0. secs (0.u,0.s)
+Chars 3359 - 3459 [assert~(Bound~:~(cursor~<?~len...] 0.002 secs (0.002u,0.s)
+Chars 3461 - 3542 [cbn[Scan.isWs~Nat.eqb]~in~Pars...] 0.014 secs (0.014u,0.s)
+Chars 3544 - 3648 [destruct~(ScanCursorIndRec.sca...] 0.01 secs (0.01u,0.s)
+Chars 3650 - 3705 [destruct~(cursor~<?~endpoint)~...] 0.004 secs (0.004u,0.s)
+Chars 3707 - 3736 [apply~Nat.ltb_lt~in~Progress.] 0. secs (0.u,0.s)
+Chars 3738 - 3890 [change~~~(successOnly~~~~~~(Sc...] 0. secs (0.u,0.s)
+Chars 3892 - 3931 [rewrite~rec_list_fuel~in~Parse...] 0.001 secs (0.001u,0.s)
+Chars 3933 - 3980 [exists~record,endpoint;~repeat...] 0. secs (0.u,0.s)
+Chars 3981 - 3985 [Qed.] 0.008 secs (0.008u,0.s)
+Chars 3986 - 4023 [End~AguaLFrontInductiveRecList...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 4024 - 4098 [Print~Assumptions~AguaLFrontIn...] 0.186 secs (0.182u,0.004s)
+EXIT AguaLFrontInductiveRecListSource 0; seconds 0.52; peakKiB 225584; minAvailableKiB 6640816
+COMPILED AguaLFrontInductiveRecListSource SOURCE de645ec5a51a1ccb10928a1efd1baaff4e82dc71200fc9f02c92dac6961efe0f OBJECT 8e388fcc2e9ee031a096c9db949d111a5fa268623592e6a1315659dada53a024
+CHECK AguaLFrontInductiveRecListSourceEntry
+Chars 156 - 223 [From~Stdlib~Require~Import~Lis...] 0.098 secs (0.082u,0.015s)
+Chars 224 - 390 [From~ConLeche~Require~Import~S...] 0.056 secs (0.044u,0.011s)
+Chars 391 - 501 [Import~ListNotations~ScanTypes...] 0. secs (0.u,0.s)
+Chars 502 - 523 [Open~Scope~nat_scope.] 0. secs (0.u,0.s)
+Chars 524 - 549 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 550 - 595 [Module~AguaLFrontInductiveRecL...] 0. secs (0.u,0.s)
+Chars 596 - 784 [Theorem~rec_list_source_entry~...] 0. secs (0.u,0.s)
+Chars 785 - 791 [Proof.] 0. secs (0.u,0.s)
+Chars 793 - 900 [unfold~ScanCursorIndRecList.sc...] 0.001 secs (0.001u,0.s)
+Chars 902 - 932 [assert~(Inside~:~start~<~lengt...] 0. secs (0.u,0.s)
+Chars 934 - 935 [{] 0. secs (0.u,0.s)
+Chars 936 - 992 [destruct~(Nat.lt_ge_cases~star...] 0. secs (0.u,0.s)
+Chars 996 - 1091 [unfold~ScanCursor.byteAt~in~Br...] 0. secs (0.u,0.s)
+Chars 1092 - 1093 [}] 0. secs (0.u,0.s)
+Chars 1095 - 1181 [unfold~ScanCursorIndRecList.sc...] 0. secs (0.u,0.s)
+Chars 1183 - 1291 [intro~Parsed;~split;~~[~exact~...] 0. secs (0.u,0.s)
+Chars 1292 - 1296 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1297 - 1339 [End~AguaLFrontInductiveRecList...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 1340 - 1418 [Print~Assumptions~AguaLFrontIn...] 0.01 secs (0.009u,0.s)
+EXIT AguaLFrontInductiveRecListSourceEntry 0; seconds 0.27; peakKiB 195316; minAvailableKiB 6692064
+COMPILED AguaLFrontInductiveRecListSourceEntry SOURCE 275b2d29828eaf7dbbcc5901b197b201cdc36bd2b396b5bf92f4e5cd52cd4e05 OBJECT b3e9a016f804b29e97d535e2e1dd6824fd5a5e4e168dd8553b9a50d2e2fff52c
+CHECK AguaLFrontInductiveRecSourceBounds
+Chars 68 - 121 [From~Stdlib~Require~Import~Lis...] 0.04 secs (0.028u,0.011s)
+Chars 122 - 259 [From~ConLeche~Require~Import~S...] 0.086 secs (0.071u,0.014s)
+Chars 260 - 361 [Import~ListNotations~ScanTypes...] 0. secs (0.u,0.s)
+Chars 362 - 387 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 388 - 430 [Module~AguaLFrontInductiveRecS...] 0. secs (0.u,0.s)
+Chars 431 - 565 [Theorem~rec_source_endpoint_bo...] 0. secs (0.u,0.s)
+Chars 566 - 572 [Proof.] 0. secs (0.u,0.s)
+Chars 574 - 682 [rewrite~ScanCursorIndRec.gener...] 0.036 secs (0.035u,0.s)
+Chars 684 - 733 [unfold~scanLoop;~apply~object_...] 0.026 secs (0.025u,0.001s)
+File "/tmp/conagua-front-put-corrected/AguaLFrontInductiveRecSourceBounds.v", line 11, characters 23-49:
+Error:
+In environment
+b : Bytes
+start : nat
+record : IndRecRec
+ending : nat
+Unable to unify
+ "loopFuel ?fields ?required ?fuel ?b ?cursor ?want ?seen ?state =
+  Success ?result ?ending"
+with
+ "mapResult ScanCursorIndRec.finish
+    (loopFuel ScanCursorIndRec.fields 2046 (length b - S start) b 
+       (S start) true 0
+       {|
+         recCV := {| cvName := 0; cvLevelParams := []; cvType := 0 |};
+         recIsUnsafe := false;
+         recK := false;
+         recNumIndices := 0;
+         recNumMinors := 0;
+         recNumMotives := 0;
+         recNumParams := 0;
+         recRules := []
+       |}) =
+  Success record ending".
+
+EXIT AguaLFrontInductiveRecSourceBounds 1; seconds 0.33; peakKiB 194244; minAvailableKiB 6682920
+CHECK AguaLFrontInductiveRecSourceBounds
+Chars 68 - 121 [From~Stdlib~Require~Import~Lis...] 0.041 secs (0.035u,0.006s)
+Chars 122 - 259 [From~ConLeche~Require~Import~S...] 0.084 secs (0.07u,0.013s)
+Chars 260 - 361 [Import~ListNotations~ScanTypes...] 0. secs (0.u,0.s)
+Chars 362 - 387 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 388 - 430 [Module~AguaLFrontInductiveRecS...] 0. secs (0.u,0.s)
+Chars 431 - 565 [Theorem~rec_source_endpoint_bo...] 0. secs (0.u,0.s)
+Chars 566 - 572 [Proof.] 0. secs (0.u,0.s)
+Chars 574 - 682 [rewrite~ScanCursorIndRec.gener...] 0.035 secs (0.035u,0.s)
+Chars 684 - 943 [unfold~scanLoop;~~destruct~~~(...] 0.036 secs (0.035u,0.001s)
+Chars 945 - 1016 [injection~Parsed~as~<-~<-;~eap...] 0.001 secs (0.001u,0.s)
+Chars 1017 - 1021 [Qed.] 0.009 secs (0.008u,0.s)
+Chars 1022 - 1061 [End~AguaLFrontInductiveRecSour...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 1062 - 1141 [Print~Assumptions~AguaLFrontIn...] 0.233 secs (0.225u,0.007s)
+EXIT AguaLFrontInductiveRecSourceBounds 0; seconds 0.50; peakKiB 211008; minAvailableKiB 6607912
+COMPILED AguaLFrontInductiveRecSourceBounds SOURCE cf7cfcb7e3b1021795895da65fea1490a14ff07b5a39a7d7d504f16a18b98df3 OBJECT bcf2b4c060f440ef85431918a850e3f0ae4b1d0eae2a79a51c55bcdebf705b88
+CHECK AguaLFrontInductiveRecListEnvironment
+Chars 156 - 222 [From~Stdlib~Require~Import~Lis...] 0.114 secs (0.096u,0.017s)
+Chars 223 - 362 [From~ConLeche~Require~Import~X...] 0.048 secs (0.034u,0.013s)
+Chars 363 - 494 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 495 - 514 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 515 - 540 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 541 - 586 [Module~AguaLFrontInductiveRecL...] 0. secs (0.u,0.s)
+Chars 587 - 1073 [Record~RecListPreserved~m~fina...] 0.006 secs (0.006u,0.s)
+Chars 1074 - 1095 [#[local]~Opaque~U~W~add.] 0. secs (0.u,0.s)
+Chars 1096 - 1183 [Theorem~rec_list_preserved_ref...] 0. secs (0.u,0.s)
+Chars 1184 - 1190 [Proof.] 0. secs (0.u,0.s)
+Chars 1191 - 1305 [intros~Records~Lists;~construc...] 0.005 secs (0.005u,0.s)
+Chars 1306 - 1310 [Qed.] 0. secs (0.u,0.s)
+Chars 1311 - 1442 [Theorem~rec_list_preserved_tra...] 0. secs (0.u,0.s)
+Chars 1443 - 1449 [Proof.] 0. secs (0.u,0.s)
+Chars 1451 - 1530 [intros~[ARecords~ALists~ARG~AL...] 0. secs (0.u,0.s)
+Chars 1532 - 1567 [constructor;~try~assumption;~t...] 0.004 secs (0.004u,0.s)
+Chars 1569 - 1570 [-] 0. secs (0.u,0.s)
+Chars 1571 - 1630 [intros~index~Bound;~rewrite~BR...] 0.003 secs (0.003u,0.s)
+Chars 1632 - 1633 [-] 0. secs (0.u,0.s)
+Chars 1634 - 1693 [intros~index~Bound;~rewrite~BL...] 0.002 secs (0.002u,0.s)
+Chars 1695 - 1696 [-] 0. secs (0.u,0.s)
+Chars 1697 - 1741 [eapply~word_store_trans;~[~exa...] 0. secs (0.u,0.s)
+Chars 1742 - 1746 [Qed.] 0.002 secs (0.002u,0.s)
+Chars 1747 - 1884 [Theorem~rec_list_vector_retain...] 0. secs (0.u,0.s)
+Chars 1885 - 1891 [Proof.] 0. secs (0.u,0.s)
+Chars 1893 - 1961 [intros~[Ready~Lists~Growth~Lis...] 0. secs (0.u,0.s)
+Chars 1963 - 2072 [exact~~~(rec_vector_retained~m...] 0. secs (0.u,0.s)
+Chars 2073 - 2077 [Qed.] 0. secs (0.u,0.s)
+Chars 2078 - 2120 [End~AguaLFrontInductiveRecList...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 2121 - 2202 [Print~Assumptions~AguaLFrontIn...] 0.183 secs (0.176u,0.006s)
+EXIT AguaLFrontInductiveRecListEnvironment 0; seconds 0.43; peakKiB 232904; minAvailableKiB 6584416
+COMPILED AguaLFrontInductiveRecListEnvironment SOURCE 314f3cc611e1b54f94483ce3b10822956aeb785c3553a0ee09b53c2c6369f8f0 OBJECT 9c3453cd45af887a8c28ce74535c3a055a3b7fe29cd23ad9e51c3e2ab3703ae9
+CHECK AguaLFrontInductiveRecListExamples
+Chars 138 - 176 [From~Stdlib~Require~Import~Lis...] 0.04 secs (0.033u,0.007s)
+Chars 177 - 291 [From~ConLeche~Require~Import~S...] 0.09 secs (0.068u,0.021s)
+Chars 292 - 377 [Import~ListNotations~ScanTypes...] 0. secs (0.u,0.s)
+Chars 378 - 420 [Module~AguaLFrontInductiveRecL...] 0. secs (0.u,0.s)
+Chars 421 - 498 [Definition~secondRec~:=~~~mkIn...] 0.001 secs (0.001u,0.s)
+Chars 499 - 1010 [Definition~secondBytes~:~Bytes...] 0.034 secs (0.034u,0.s)
+Chars 1011 - 1088 [Definition~twoRecs~:~Bytes~:=~...] 0.001 secs (0.u,0.s)
+Chars 1089 - 1220 [Example~ordered_distinct_metad...] 0. secs (0.u,0.s)
+Chars 1221 - 1227 [Proof.] 0. secs (0.u,0.s)
+Chars 1228 - 1251 [vm_compute;~reflexivity.] 0.005 secs (0.005u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLFrontInductiveRecListExamples.v", line 12, characters 18-29:
+Error: Unable to unify
+ "Success
+    [{|
+       recCV := {| cvName := 3; cvLevelParams := [1; 2]; cvType := 11 |};
+       recIsUnsafe := true;
+       recK := false;
+       recNumIndices := 4;
+       recNumMinors := 5;
+       recNumMotives := 6;
+       recNumParams := 7;
+       recRules := [{| ruleCtor := 8; ruleNfields := 9; ruleRhs := 10 |}]
+     |};
+     {|
+       recCV := {| cvName := 20; cvLevelParams := []; cvType := 25 |};
+       recIsUnsafe := false;
+       recK := true;
+       recNumIndices := 21;
+       recNumMinors := 22;
+       recNumMotives := 23;
+       recNumParams := 24;
+       recRules := []
+     |}]
+    309"
+with "Failure expectedList 1".
+
+EXIT AguaLFrontInductiveRecListExamples 1; seconds 0.28; peakKiB 181116; minAvailableKiB 6436364
+CHECK AguaLFrontInductiveRecListExamples
+Chars 138 - 176 [From~Stdlib~Require~Import~Lis...] 0.039 secs (0.031u,0.008s)
+Chars 177 - 291 [From~ConLeche~Require~Import~S...] 0.084 secs (0.063u,0.021s)
+Chars 292 - 377 [Import~ListNotations~ScanTypes...] 0. secs (0.u,0.s)
+Chars 378 - 420 [Module~AguaLFrontInductiveRecL...] 0. secs (0.u,0.s)
+Chars 421 - 498 [Definition~secondRec~:=~~~mkIn...] 0.001 secs (0.001u,0.s)
+Chars 499 - 1010 [Definition~secondBytes~:~Bytes...] 0.033 secs (0.033u,0.s)
+Chars 1011 - 1088 [Definition~twoRecs~:~Bytes~:=~...] 0.001 secs (0.001u,0.s)
+Chars 1089 - 1220 [Example~ordered_distinct_metad...] 0. secs (0.u,0.s)
+Chars 1221 - 1227 [Proof.] 0. secs (0.u,0.s)
+Chars 1228 - 1251 [vm_compute;~reflexivity.] 0.01 secs (0.01u,0.s)
+Chars 1252 - 1256 [Qed.] 0.007 secs (0.007u,0.s)
+Chars 1257 - 1335 [Example~empty_rec_list~:~~~Sca...] 0. secs (0.u,0.s)
+Chars 1336 - 1342 [Proof.] 0. secs (0.u,0.s)
+Chars 1343 - 1366 [vm_compute;~reflexivity.] 0. secs (0.u,0.s)
+Chars 1367 - 1371 [Qed.] 0. secs (0.u,0.s)
+Chars 1372 - 1411 [End~AguaLFrontInductiveRecList...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 1412 - 1491 [Print~Assumptions~AguaLFrontIn...] 0.004 secs (0.004u,0.s)
+EXIT AguaLFrontInductiveRecListExamples 0; seconds 0.28; peakKiB 183248; minAvailableKiB 6618724
+COMPILED AguaLFrontInductiveRecListExamples SOURCE e059b2e40fec1bbb47b1458255b4b781fd989b2127a6b5d7c4253c2a3db68c16 OBJECT b8f6506aaf8fbd75549169ed146d3576a3c919cab4368a0ce9fda1cf509dfed7
+CHECK AguaLFrontInductiveRecListExamples
+Chars 138 - 176 [From~Stdlib~Require~Import~Lis...] 0.039 secs (0.031u,0.007s)
+Chars 177 - 291 [From~ConLeche~Require~Import~S...] 0.089 secs (0.069u,0.019s)
+Chars 292 - 377 [Import~ListNotations~ScanTypes...] 0. secs (0.u,0.s)
+Chars 378 - 420 [Module~AguaLFrontInductiveRecL...] 0. secs (0.u,0.s)
+Chars 421 - 498 [Definition~secondRec~:=~~~mkIn...] 0.001 secs (0.001u,0.s)
+Chars 499 - 1010 [Definition~secondBytes~:~Bytes...] 0.034 secs (0.031u,0.002s)
+Chars 1011 - 1088 [Definition~twoRecs~:~Bytes~:=~...] 0.001 secs (0.001u,0.s)
+Chars 1089 - 1220 [Example~ordered_distinct_metad...] 0. secs (0.u,0.s)
+Chars 1221 - 1227 [Proof.] 0. secs (0.u,0.s)
+Chars 1228 - 1251 [vm_compute;~reflexivity.] 0.01 secs (0.009u,0.s)
+Chars 1252 - 1256 [Qed.] 0.007 secs (0.007u,0.s)
+Chars 1257 - 1335 [Example~empty_rec_list~:~~~Sca...] 0. secs (0.u,0.s)
+Chars 1336 - 1342 [Proof.] 0. secs (0.u,0.s)
+Chars 1343 - 1366 [vm_compute;~reflexivity.] 0. secs (0.u,0.s)
+Chars 1367 - 1371 [Qed.] 0. secs (0.u,0.s)
+Chars 1372 - 1467 [Example~newline_is_rejected~:~...] 0. secs (0.u,0.s)
+Chars 1468 - 1474 [Proof.] 0. secs (0.u,0.s)
+Chars 1475 - 1498 [vm_compute;~reflexivity.] 0. secs (0.u,0.s)
+Chars 1499 - 1503 [Qed.] 0. secs (0.u,0.s)
+Chars 1504 - 1543 [End~AguaLFrontInductiveRecList...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 1544 - 1623 [Print~Assumptions~AguaLFrontIn...] 0.004 secs (0.004u,0.s)
+EXIT AguaLFrontInductiveRecListExamples 0; seconds 0.27; peakKiB 181604; minAvailableKiB 6501224
+COMPILED AguaLFrontInductiveRecListExamples SOURCE b398c81801f2c6aab13b37dbfc3c41136725793c5d4ef76197e117a2adb977a1 OBJECT ddcb3b0c8e70306bd97e5a659b85aa4d6c195238d6bb9469a83562139a0e9509
