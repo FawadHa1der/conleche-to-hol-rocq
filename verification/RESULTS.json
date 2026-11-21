@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-21T13:30:18.020080+00:00",
+  "recorded_utc": "2026-11-21T13:35:04.139714+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -4832,12 +4832,19 @@
       "log": "logs/rocq-framed-queue-completion-closure-target-kernel.log",
       "manifest": "logs/rocq-framed-queue-completion-closure-checkpoint.json",
       "scope": "The literal queue critical sections now have constructive complete executions after mutex acquisition: computed setup, actual tree and count invocation, physical ticks, exact source resumption, unlock and every requested notification. Insert/pop releases derive the next count permission, and the count release advances the actual critical section exactly once. Count readers may overlap; a read-only drain preserves the critical stage before the writer releases. An actor-position invariant derives actual invocation availability and is preserved by the constructed execution. Constructive notification choice follows from finite mutex support, which is derived from initialized physical histories without classical choice. The component entry still takes the caller-position invariant, tree modify-only history, empty transaction, actual mutex ownership, release-buffer layout, and finite mutex support where notifications are needed. Their initialized-history derivations are checked, but full worker/commit actor-PC and frame correspondence must place these components at their actual program points. Initial unlocked pop reads, mutex acquisition/wait progress, local counter/cursor interleavings, idle/stop/drain behavior, native mutex/atomics/allocation/marking/reference-counting, remaining HOL semantics and compiler/runtime/artifact acceptance remain open. Primitive laws and metatheory remain explicit; no full-port completion or unfair-schedule termination is claimed.\n"
+    },
+    "rocq_free_mutex_queue_calls_closure": {
+      "command": "Verify3458 prior source/object pairs and703 libraries, compile5 additions and kernel-check every new target; combined closure3463",
+      "exit_code": 0,
+      "log": "logs/rocq-free-mutex-queue-calls-closure-target-kernel.log",
+      "manifest": "logs/rocq-free-mutex-queue-calls-closure-checkpoint.json",
+      "scope": "Complete literal enqueue/defer, collected-release-buffer, and popDeferred queue-call executions are constructed whenever the source caller can request a free mutex. Pop includes its actual unlocked count get, retained-value zero branch, later lock acquisition, tree selection, conditional decrement and unlock. Gets complete through held readers or writers; their exact read value resumes the original continuation while mutex/routing/transaction/tree-reference state is preserved. Actual request/acquisition derives critical-section ownership and transaction inactivity. Initialized framed caller histories derive the source reference invariants, tree modify-only behavior and finite notification support; no separate successful reference invocation, intermediate callback permission, returned reply or notification choice is supplied. Successful pop results have the checked ready-record provenance. Free mutex/request eligibility, release-buffer placement, and the whole worker/commit actor-PC/frame correspondence remain explicit scheduling boundaries. Actual per-dependent release collection, contended-mutex/wait progress, local counter/cursor interleavings, idle/stop/drain behavior, native mutex/atomics/allocation/marking/reference-counting, remaining HOL semantics and compiler/runtime/artifact acceptance remain open. Primitive laws and metatheory remain explicit; no full-port completion or unfair-schedule termination is claimed.\n"
     }
   },
   "latest_source_sha256": {
     ".gitignore": "3825cfb3882e456a024b27ef8b7ae3db89a92ee9a13c1acaa6f24dbb42c3b810",
-    "rocq/verify.sh": "bdf52a820b6c2639fb0cac2a13650f321d5b55a7ff2be38779340b7b9e1315f2",
-    "rocq/_CoqProject": "867c9b12f61546b0660c650960377f421f99f59560c25b8fb0b4f2c3fa60427e",
+    "rocq/verify.sh": "e244b82749ebe36be30cc9c6e2fd7326d61dfaa31331aefdaf7cce9902919d02",
+    "rocq/_CoqProject": "46e223aebe83c979442e17efd52958b72b2cf6fb312ea946ad277bfc73cbc074",
     "hol-light/build_foundation.sh": "e5243ecd343c6bfec2736918a9c5a7112302cc3e21e96c2b4a2dd22ef595acdd",
     "hol-light/verify.sh": "daf07f234e5d5e19c1d0fb819818c3e4fe4d93b42b0b0f1d04b38aecdcd78a61",
     "hol-light/core_audit.ml": "ff48110179e5731ae4a56aaac6aca230e27392e08b39463342a40e8dca1ea925",
@@ -14765,7 +14772,12 @@
     "rocq/AguaLFrontInductiveRecNaturalBound.v": "aa6fbdaf18c8d2240954ce1bb87d37437efa3afacf194f3b3cb9c070cb91dd59",
     "rocq/AguaLFrontInductiveRecPermanentInputs.v": "9af16931fc9bca7611f33983382061bd21ed6b84901db24d3dc39c0834755a0f",
     "verification/x64/checker-front-inductive-rec-inputs-checkpoint.json": "b6f0b7e0cafdfa7e52daf34acaa9551fa9234b18ef676a3bfa94c30aa06b0365",
-    "verification/logs/checker-front-inductive-rec-inputs-target-kernel.log": "2777f22f57abf7d352667d017f51851c6de2327fe06cb1aa60e802dfc1e72b87"
+    "verification/logs/checker-front-inductive-rec-inputs-target-kernel.log": "2777f22f57abf7d352667d017f51851c6de2327fe06cb1aa60e802dfc1e72b87",
+    "rocq/SourceTypedRefGetProgress.v": "04d95a405216f161229198078173cdbad7b024a83603f3bc7812dc04a494dcad",
+    "rocq/SourceSchedulerReadFramedProgress.v": "f5d2cd06540b006de715b1dbd2c4daca5c3532efd241a5660be5941110af2c56",
+    "rocq/SourceSchedulerLockFramedProgress.v": "c606a6000f3300a5bdc052c976b611f15419ff20894f7b596c88248a75d49666",
+    "rocq/SourceSchedulerQueueCallsComplete.v": "348c28450c82454878a5c91c9bad08e0d5eb15b575abc93338fb984190daf15e",
+    "rocq/SourceSchedulerReachableQueueCalls.v": "b344aeaefd3eae49a1d492c0405332a978a2656d31081c4d8fced96b65622b0e"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -18226,8 +18238,13 @@
     "rocq/SourceDeferredCriticalAdvance.v": "63840c05c136c7438abcadc74173a05755f0429f4f61f1ae2a089f8561642cc4",
     "rocq/SourceSchedulerFramedEntry.v": "c5a64acd1ffb88b07a10a5ccb530cadb2be7282a404073c47b3ff3ce8db0089a",
     "rocq/SourceSchedulerQueueCriticalComplete.v": "a3829192964c86fc0c2148ee1d465c059d33fe4bfb1adc7fe77363a139bba667",
-    "rocq/verify.sh": "bdf52a820b6c2639fb0cac2a13650f321d5b55a7ff2be38779340b7b9e1315f2",
-    "rocq/_CoqProject": "867c9b12f61546b0660c650960377f421f99f59560c25b8fb0b4f2c3fa60427e"
+    "rocq/SourceTypedRefGetProgress.v": "04d95a405216f161229198078173cdbad7b024a83603f3bc7812dc04a494dcad",
+    "rocq/SourceSchedulerReadFramedProgress.v": "f5d2cd06540b006de715b1dbd2c4daca5c3532efd241a5660be5941110af2c56",
+    "rocq/SourceSchedulerLockFramedProgress.v": "c606a6000f3300a5bdc052c976b611f15419ff20894f7b596c88248a75d49666",
+    "rocq/SourceSchedulerQueueCallsComplete.v": "348c28450c82454878a5c91c9bad08e0d5eb15b575abc93338fb984190daf15e",
+    "rocq/SourceSchedulerReachableQueueCalls.v": "b344aeaefd3eae49a1d492c0405332a978a2656d31081c4d8fced96b65622b0e",
+    "rocq/verify.sh": "e244b82749ebe36be30cc9c6e2fd7326d61dfaa31331aefdaf7cce9902919d02",
+    "rocq/_CoqProject": "46e223aebe83c979442e17efd52958b72b2cf6fb312ea946ad277bfc73cbc074"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",
@@ -20227,7 +20244,7 @@
     "kernel_log_sha256": "f738b5fd4b6396170b63760aa457c2adbc91673c2d656fd543117822bf4eb6e1"
   },
   "current_checked_boundaries": {
-    "rocq_main": "logs/rocq-framed-queue-completion-closure-checkpoint.json",
+    "rocq_main": "logs/rocq-free-mutex-queue-calls-closure-checkpoint.json",
     "hol_generated_semantics": "logs/hol-named-recursor-full-checkpoint.json",
     "hol_corrected_prelude": "logs/hol-corrected-foundation-prelude-checkpoint.json",
     "x64_generic": "x64/front-line-rec-checkpoint.json",

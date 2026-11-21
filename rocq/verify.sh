@@ -3516,6 +3516,11 @@ coqc -R . ConLeche SourceSchedulerTailFramedProgress.v
 coqc -R . ConLeche SourceDeferredCriticalAdvance.v
 coqc -R . ConLeche SourceSchedulerFramedEntry.v
 coqc -R . ConLeche SourceSchedulerQueueCriticalComplete.v
+coqc -R . ConLeche SourceTypedRefGetProgress.v
+coqc -R . ConLeche SourceSchedulerReadFramedProgress.v
+coqc -R . ConLeche SourceSchedulerLockFramedProgress.v
+coqc -R . ConLeche SourceSchedulerQueueCallsComplete.v
+coqc -R . ConLeche SourceSchedulerReachableQueueCalls.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -6975,6 +6980,11 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceSchedulerTailFramedProgress \
   ConLeche.SourceDeferredCriticalAdvance \
   ConLeche.SourceSchedulerFramedEntry \
-  ConLeche.SourceSchedulerQueueCriticalComplete
+  ConLeche.SourceSchedulerQueueCriticalComplete \
+  ConLeche.SourceTypedRefGetProgress \
+  ConLeche.SourceSchedulerReadFramedProgress \
+  ConLeche.SourceSchedulerLockFramedProgress \
+  ConLeche.SourceSchedulerQueueCallsComplete \
+  ConLeche.SourceSchedulerReachableQueueCalls
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

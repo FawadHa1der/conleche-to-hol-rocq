@@ -1,0 +1,33 @@
+{
+  "recorded_utc": "2026-11-21T13:30:53.558940+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceTypedRefGetProgress",
+    "SourceSchedulerReadFramedProgress",
+    "SourceSchedulerLockFramedProgress",
+    "SourceSchedulerQueueCallsComplete",
+    "SourceSchedulerReachableQueueCalls"
+  ],
+  "files": {
+    "rocq/SourceTypedRefGetProgress.v": "04d95a405216f161229198078173cdbad7b024a83603f3bc7812dc04a494dcad",
+    "rocq/SourceSchedulerReadFramedProgress.v": "f5d2cd06540b006de715b1dbd2c4daca5c3532efd241a5660be5941110af2c56",
+    "rocq/SourceSchedulerLockFramedProgress.v": "c606a6000f3300a5bdc052c976b611f15419ff20894f7b596c88248a75d49666",
+    "rocq/SourceSchedulerQueueCallsComplete.v": "348c28450c82454878a5c91c9bad08e0d5eb15b575abc93338fb984190daf15e",
+    "rocq/SourceSchedulerReachableQueueCalls.v": "b344aeaefd3eae49a1d492c0405332a978a2656d31081c4d8fced96b65622b0e"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-free-mutex-queue-calls-local-build.log",
+  "local_build_log_sha256": "050b9aff4f705027553a0a63df1e368650f6acd685d93d5756ffcd9d4dfe5094",
+  "scope": "Complete literal enqueue/defer, collected-release-buffer, and popDeferred queue-call executions are constructed whenever the source caller can request a free mutex. Pop includes its actual unlocked count get, retained-value zero branch, later lock acquisition, tree selection, conditional decrement and unlock. Gets complete through held readers or writers; their exact read value resumes the original continuation while mutex/routing/transaction/tree-reference state is preserved. Actual request/acquisition derives critical-section ownership and transaction inactivity. Initialized framed caller histories derive the source reference invariants, tree modify-only behavior and finite notification support; no separate successful reference invocation, intermediate callback permission, returned reply or notification choice is supplied. Successful pop results have the checked ready-record provenance. Free mutex/request eligibility, release-buffer placement, and the whole worker/commit actor-PC/frame correspondence remain explicit scheduling boundaries. Actual per-dependent release collection, contended-mutex/wait progress, local counter/cursor interleavings, idle/stop/drain behavior, native mutex/atomics/allocation/marking/reference-counting, remaining HOL semantics and compiler/runtime/artifact acceptance remain open. Primitive laws and metatheory remain explicit; no full-port completion or unfair-schedule termination is claimed.",
+  "audit": "All5 new modules independently kernel-checked with exact3458-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3463,
+    "new_targets": 5,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-free-mutex-queue-calls-closure-checkpoint.json"
+  }
+}
