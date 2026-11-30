@@ -1,0 +1,31 @@
+{
+  "recorded_utc": "2026-11-30T14:28:30.689444+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceSchedulerQueueActorPhysicalHistory",
+    "SourceSchedulerQueueActorTreeTicks",
+    "SourceSchedulerQueueActorTreeInstruction",
+    "SourceSchedulerQueueActorTreeProgress"
+  ],
+  "files": {
+    "rocq/SourceSchedulerQueueActorPhysicalHistory.v": "38d78a79c2e2cd5bf79015584ecfc3fe3ce124a70116c4704ac07191ffcea5ef",
+    "rocq/SourceSchedulerQueueActorTreeTicks.v": "89f417e970f4971fda44fb09f8561ef3e6e82117acd775f834e89bcc38821c87",
+    "rocq/SourceSchedulerQueueActorTreeInstruction.v": "80a6b1a566f52b8fe9f926aa1b9441b26f67287d5f3b38f8ea21625034e62b47",
+    "rocq/SourceSchedulerQueueActorTreeProgress.v": "36c1ddd2c996357891e056d5af55f230afa9bb7e783e837385ffff26568f0fd2"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-shared-tree-progress-local-build.log",
+  "local_build_log_sha256": "814b5703aa14ec1649944fe12a3e13b7e47daa68aa74faf568148ce3c01253da",
+  "scope": "Complete source tree insert/remove instructions now execute inside simultaneous queue history. The exact source callbacks and continuations are retained across dispatch, actual invocation, two physical modifier ticks, retained-result resumption and return to the caller. Actual tree-only discipline and writer safety make the two ticks available; the physical release advances the critical section exactly once and yields the callback result of the original tree. Every other actor keeps its private control; the mutex, routing, transaction and count reference are preserved. Physical-history projection separately derives tree modify-only discipline and finite mutex support from initialized shared execution. Reference invocation availability is derived from actor invariants; the source callback permit remains an explicit local entry condition for enclosing critical-section setup to discharge. Full shared enqueue/pop/release critical sections, contended holder completion, whole worker/commit control and per-dependent release collection, cursor/idle/stop/drain, native primitives, remaining HOL semantics, actual x64 validator/install/whole-file/native acceptance and final integrated fresh audits remain open. Primitive laws and metatheory remain explicit; full_port_complete remains false.",
+  "audit": "All4 new modules independently kernel-checked with exact3488-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3492,
+    "new_targets": 4,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-shared-tree-progress-closure-checkpoint.json"
+  }
+}

@@ -3546,6 +3546,10 @@ coqc -R . ConLeche SourceSchedulerQueueActorLockProgress.v
 coqc -R . ConLeche SourceSchedulerQueueActorCountStageTicks.v
 coqc -R . ConLeche SourceSchedulerQueueActorCountStageProgress.v
 coqc -R . ConLeche SourceSchedulerQueueActorWriteProgress.v
+coqc -R . ConLeche SourceSchedulerQueueActorPhysicalHistory.v
+coqc -R . ConLeche SourceSchedulerQueueActorTreeTicks.v
+coqc -R . ConLeche SourceSchedulerQueueActorTreeInstruction.v
+coqc -R . ConLeche SourceSchedulerQueueActorTreeProgress.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7035,6 +7039,10 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceSchedulerQueueActorLockProgress \
   ConLeche.SourceSchedulerQueueActorCountStageTicks \
   ConLeche.SourceSchedulerQueueActorCountStageProgress \
-  ConLeche.SourceSchedulerQueueActorWriteProgress
+  ConLeche.SourceSchedulerQueueActorWriteProgress \
+  ConLeche.SourceSchedulerQueueActorPhysicalHistory \
+  ConLeche.SourceSchedulerQueueActorTreeTicks \
+  ConLeche.SourceSchedulerQueueActorTreeInstruction \
+  ConLeche.SourceSchedulerQueueActorTreeProgress
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

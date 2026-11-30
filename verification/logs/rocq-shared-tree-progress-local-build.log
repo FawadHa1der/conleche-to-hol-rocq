@@ -1,0 +1,54 @@
+BUILD SourceSchedulerQueueActorPhysicalHistory
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.29 peakKiB 1555348
+BUILD SourceSchedulerQueueActorTreeTicks
+Closed under the global context
+EXIT 0 seconds 3.06 peakKiB 1555348
+BUILD SourceSchedulerQueueActorTreeInstruction
+File "./SourceSchedulerQueueActorTreeInstruction.v", line 35, characters 142-187:
+Error:
+In environment
+V : Type
+who : nat
+hash : Syntax.Name -> nat
+base : SourceDeferredBase.SourceDeferredBase.BaseIdx
+gate : nat
+ds : list Syntax.Declaration
+jobs : nat
+s : SourceSchedulerTreeModifyCaller.State V
+next : SourceDeferredRefCalls.Reply -> SourceDeferredCallerProgram.Program
+value : SourceTreeCore.Tree
+At : SourceSchedulerTreeModifyCaller.control V s = pending Remove next
+Reply :
+  SourceTypedRefProtocol.threads
+    (SourceDeferredConcurrentRefs.tree_ref
+       (SourceSchedulerRawDeferredState.raw V
+          (SourceSchedulerTreeModifyCaller.shared V s)))
+    who =
+  SourceTypedRefProtocol.Returned (inr (reply Remove value))
+Unable to unify
+ "SourceSchedulerTreeModifyCaller.Step ?V ?who ?hash 
+    ?base ?gate ?ds ?jobs ?s
+    {|
+      SourceSchedulerTreeModifyCaller.shared :=
+        SourceSchedulerTreeModifyCaller.shared ?V ?s;
+      SourceSchedulerTreeModifyCaller.control :=
+        SourceSchedulerTreeModifyCaller.Running (?next ?answer)
+    |}"
+with
+ "SourceSchedulerTreeModifyCaller.Step V who hash base gate ds jobs s
+    {|
+      SourceSchedulerTreeModifyCaller.shared :=
+        SourceSchedulerTreeModifyCaller.shared V s;
+      SourceSchedulerTreeModifyCaller.control :=
+        SourceSchedulerTreeModifyCaller.Running (next (reply Remove value))
+    |}".
+
+EXIT 1 seconds 2.78 peakKiB 1505644
+BUILD SourceSchedulerQueueActorTreeInstruction
+Closed under the global context
+EXIT 0 seconds 3.03 peakKiB 1509048
+BUILD SourceSchedulerQueueActorTreeProgress
+Closed under the global context
+EXIT 0 seconds 3.28 peakKiB 1548724

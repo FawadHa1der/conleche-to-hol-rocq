@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-30T14:22:01.715615+00:00",
+  "recorded_utc": "2026-11-30T14:40:46.650649+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -4867,12 +4867,19 @@
       "log": "logs/rocq-shared-count-write-progress-closure-target-kernel.log",
       "manifest": "logs/rocq-shared-count-write-progress-closure-checkpoint.json",
       "scope": "Complete source count writes now execute inside the simultaneous queue-actor model. Actual invocation follows from caller reference availability and the exact source callback permit; finite reader draining, the writer acquisition/release ticks, retained unit reply, resumption and exact next control are constructed. The proof retains every other actor control and the physical mutex, routing, transaction and tree reference. Reader draining preserves the full critical control; the physical writer release advances it exactly once. No successful invocation, reader-free-cell or supplied caller-frame premise is required. The source callback permit remains an explicit local entry condition to be derived by enclosing critical-section setup and stage progression. Full shared tree/critical-section enqueue/pop/release paths, contended holder completion, whole worker/commit control and release collection, cursor/idle/stop/drain, native primitive refinement, remaining HOL semantics, actual x64 validator/install/whole-file/native acceptance and final integrated fresh recursive audits remain open. Primitive laws and metatheory remain explicit; full_port_complete remains false.\n"
+    },
+    "rocq_shared_tree_progress_closure": {
+      "command": "Verify3488 prior source/object pairs and703 libraries, compile4 additions and kernel-check every new target; combined closure3492",
+      "exit_code": 0,
+      "log": "logs/rocq-shared-tree-progress-closure-target-kernel.log",
+      "manifest": "logs/rocq-shared-tree-progress-closure-checkpoint.json",
+      "scope": "Complete source tree insert/remove instructions now execute inside simultaneous queue history. The exact source callbacks and continuations are retained across dispatch, actual invocation, two physical modifier ticks, retained-result resumption and return to the caller. Actual tree-only discipline and writer safety make the two ticks available; the physical release advances the critical section exactly once and yields the callback result of the original tree. Every other actor keeps its private control; the mutex, routing, transaction and count reference are preserved. Physical-history projection separately derives tree modify-only discipline and finite mutex support from initialized shared execution. Reference invocation availability is derived from actor invariants; the source callback permit remains an explicit local entry condition for enclosing critical-section setup to discharge. Full shared enqueue/pop/release critical sections, contended holder completion, whole worker/commit control and per-dependent release collection, cursor/idle/stop/drain, native primitives, remaining HOL semantics, actual x64 validator/install/whole-file/native acceptance and final integrated fresh audits remain open. Primitive laws and metatheory remain explicit; full_port_complete remains false.\n"
     }
   },
   "latest_source_sha256": {
     ".gitignore": "3825cfb3882e456a024b27ef8b7ae3db89a92ee9a13c1acaa6f24dbb42c3b810",
-    "rocq/verify.sh": "c3959076da9b46d99903279291da124a2236ce2b1e82bb4352b9779814c126ba",
-    "rocq/_CoqProject": "0c8ededd42bab5bef9bb6e09a0c812fdfae2f2421de6df733dc40a4286623e05",
+    "rocq/verify.sh": "9aa51fa1a4f314f28dcf4b0eacfd9746822e46b4b4825c6089e787d0d151493a",
+    "rocq/_CoqProject": "9335cb0ee73b705437082be937cfe210f20fc2f0fa28158d783bc08f13a39cd2",
     "hol-light/build_foundation.sh": "e5243ecd343c6bfec2736918a9c5a7112302cc3e21e96c2b4a2dd22ef595acdd",
     "hol-light/verify.sh": "daf07f234e5d5e19c1d0fb819818c3e4fe4d93b42b0b0f1d04b38aecdcd78a61",
     "hol-light/core_audit.ml": "ff48110179e5731ae4a56aaac6aca230e27392e08b39463342a40e8dca1ea925",
@@ -14931,7 +14938,11 @@
     "verification/logs/checker-front-inductive-validator-search-target-kernel.log": "5d406b53637aaad8d03dba9a9ef1d6fbcdd55e0f0599a25a6b58ba3b48e8f266",
     "rocq/SourceSchedulerQueueActorCountStageTicks.v": "da07de8027337490f728a790dd9f1a1c768c832426f5a9ea7f0603c71acd2c6b",
     "rocq/SourceSchedulerQueueActorCountStageProgress.v": "567b671660c6b38559f116a2ba80164cc3bd058f0219ed1f8cf638747be5eeb3",
-    "rocq/SourceSchedulerQueueActorWriteProgress.v": "91633d16dc376c0017c83ebe50fdf76e971c4dac05e8f3e5b99ef1a8d4e726b2"
+    "rocq/SourceSchedulerQueueActorWriteProgress.v": "91633d16dc376c0017c83ebe50fdf76e971c4dac05e8f3e5b99ef1a8d4e726b2",
+    "rocq/SourceSchedulerQueueActorPhysicalHistory.v": "38d78a79c2e2cd5bf79015584ecfc3fe3ce124a70116c4704ac07191ffcea5ef",
+    "rocq/SourceSchedulerQueueActorTreeTicks.v": "89f417e970f4971fda44fb09f8561ef3e6e82117acd775f834e89bcc38821c87",
+    "rocq/SourceSchedulerQueueActorTreeInstruction.v": "80a6b1a566f52b8fe9f926aa1b9441b26f67287d5f3b38f8ea21625034e62b47",
+    "rocq/SourceSchedulerQueueActorTreeProgress.v": "36c1ddd2c996357891e056d5af55f230afa9bb7e783e837385ffff26568f0fd2"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -18422,8 +18433,12 @@
     "rocq/SourceSchedulerQueueActorCountStageTicks.v": "da07de8027337490f728a790dd9f1a1c768c832426f5a9ea7f0603c71acd2c6b",
     "rocq/SourceSchedulerQueueActorCountStageProgress.v": "567b671660c6b38559f116a2ba80164cc3bd058f0219ed1f8cf638747be5eeb3",
     "rocq/SourceSchedulerQueueActorWriteProgress.v": "91633d16dc376c0017c83ebe50fdf76e971c4dac05e8f3e5b99ef1a8d4e726b2",
-    "rocq/verify.sh": "c3959076da9b46d99903279291da124a2236ce2b1e82bb4352b9779814c126ba",
-    "rocq/_CoqProject": "0c8ededd42bab5bef9bb6e09a0c812fdfae2f2421de6df733dc40a4286623e05"
+    "rocq/SourceSchedulerQueueActorPhysicalHistory.v": "38d78a79c2e2cd5bf79015584ecfc3fe3ce124a70116c4704ac07191ffcea5ef",
+    "rocq/SourceSchedulerQueueActorTreeTicks.v": "89f417e970f4971fda44fb09f8561ef3e6e82117acd775f834e89bcc38821c87",
+    "rocq/SourceSchedulerQueueActorTreeInstruction.v": "80a6b1a566f52b8fe9f926aa1b9441b26f67287d5f3b38f8ea21625034e62b47",
+    "rocq/SourceSchedulerQueueActorTreeProgress.v": "36c1ddd2c996357891e056d5af55f230afa9bb7e783e837385ffff26568f0fd2",
+    "rocq/verify.sh": "9aa51fa1a4f314f28dcf4b0eacfd9746822e46b4b4825c6089e787d0d151493a",
+    "rocq/_CoqProject": "9335cb0ee73b705437082be937cfe210f20fc2f0fa28158d783bc08f13a39cd2"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",
@@ -20423,7 +20438,7 @@
     "kernel_log_sha256": "f738b5fd4b6396170b63760aa457c2adbc91673c2d656fd543117822bf4eb6e1"
   },
   "current_checked_boundaries": {
-    "rocq_main": "logs/rocq-shared-count-write-progress-closure-checkpoint.json",
+    "rocq_main": "logs/rocq-shared-tree-progress-closure-checkpoint.json",
     "hol_generated_semantics": "logs/hol-named-recursor-full-checkpoint.json",
     "hol_corrected_prelude": "logs/hol-corrected-foundation-prelude-checkpoint.json",
     "x64_generic": "x64/front-line-rec-checkpoint.json",
