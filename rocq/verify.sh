@@ -3760,6 +3760,15 @@ coqc -R . ConLeche SourceParallelCommitDeferFresh.v
 coqc -R . ConLeche SourceParallelCommitSelfFresh.v
 coqc -R . ConLeche SourceParallelCommitClaim.v
 coqc -R . ConLeche SourceParallelCommitAcquire.v
+coqc -R . ConLeche SourceCommitMutexCalls.v
+coqc -R . ConLeche SourceParallelWaitCounters.v
+coqc -R . ConLeche SourceParallelWaitResources.v
+coqc -R . ConLeche SourceParallelWaitRead.v
+coqc -R . ConLeche SourceParallelWaitAnnounce.v
+coqc -R . ConLeche SourceParallelWaitFinish.v
+coqc -R . ConLeche SourceParallelWaitMutex.v
+coqc -R . ConLeche SourceParallelWaitPrelude.v
+coqc -R . ConLeche SourceParallelWaitIteration.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7463,6 +7472,15 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceParallelCommitDeferFresh \
   ConLeche.SourceParallelCommitSelfFresh \
   ConLeche.SourceParallelCommitClaim \
-  ConLeche.SourceParallelCommitAcquire
+  ConLeche.SourceParallelCommitAcquire \
+  ConLeche.SourceCommitMutexCalls \
+  ConLeche.SourceParallelWaitCounters \
+  ConLeche.SourceParallelWaitResources \
+  ConLeche.SourceParallelWaitRead \
+  ConLeche.SourceParallelWaitAnnounce \
+  ConLeche.SourceParallelWaitFinish \
+  ConLeche.SourceParallelWaitMutex \
+  ConLeche.SourceParallelWaitPrelude \
+  ConLeche.SourceParallelWaitIteration
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

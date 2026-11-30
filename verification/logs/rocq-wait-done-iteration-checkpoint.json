@@ -1,0 +1,42 @@
+{
+  "recorded_utc": "2026-11-30T21:53:55.620059+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceCommitMutexCalls",
+    "SourceParallelWaitCounters",
+    "SourceParallelWaitResources",
+    "SourceParallelWaitRead",
+    "SourceParallelWaitAnnounce",
+    "SourceParallelWaitFinish",
+    "SourceParallelWaitMutex",
+    "SourceParallelWaitPrelude",
+    "SourceParallelWaitIteration"
+  ],
+  "files": {
+    "rocq/SourceCommitMutexCalls.v": "5bda7577e92408cb7d24dc718d93e6f73d0754122d639d2de38c9e0676b7d48d",
+    "rocq/SourceParallelWaitCounters.v": "7bd383986a194a112b3b3ff00576fc9de2239c115394f5927aedf1288df03d46",
+    "rocq/SourceParallelWaitResources.v": "e6eb4c4c6069c0d4cc76f6d87d3216f514a47078173e2783deb149fdbf13eef2",
+    "rocq/SourceParallelWaitRead.v": "8ef7d9c38fa612ea2eb291726f62fd8095cfdf5366619881cbec2441b0ec7d83",
+    "rocq/SourceParallelWaitAnnounce.v": "a30a74a9fc8f184234d81d5d8c9c8030d18856d0a3eb64956a767a4cb97f8984",
+    "rocq/SourceParallelWaitFinish.v": "efb859e11a91e58260dae5b2c8474b304fb88e90d90b5d3802fded26ee7a580f",
+    "rocq/SourceParallelWaitMutex.v": "cb4a4be035c002e41000f2bd15103cbdc7f06ea151efb83ff5cc341f94a1c02d",
+    "rocq/SourceParallelWaitPrelude.v": "bca18b0f13292b2d7d9188518f8674cfcf8fdb2a655340b2dc0e612de75bde82",
+    "rocq/SourceParallelWaitIteration.v": "6ae11d45ebb71d563cba8d81d752f915c982a1c060d6b2fe7c96c016c8b6b844"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-wait-done-iteration-local-build.log",
+  "local_build_log_sha256": "48970b3444de9894e07e5649f5955929fd76dc7a44115f14d6120909aa231ef1",
+  "scope": "The literal waitDone prefix now performs the actual indexed lookup and first reference get, returns missing/completed replies immediately, or records the external start time, sets commitWait to key+1 and locks the real commit mutex. Its held-lock iteration performs a fresh actual get: a completed packet unlocks, clears commitWait and updates cst indices0/1 using the actual callback input; an incomplete reply executes the real condition-variable wait, releasing the mutex and entering Sleeping. Actual wake and reacquisition helpers and exact shared/reference resource frames are checked. This is a finite source-control step theorem, not a fairness or termination theorem. The installer publication/signal-to-sleeping-reader handoff, repeated waiting/worker/commit control, logical view-prefix/read-support and abandonment invariants, persistent marking, stop/task drain, native primitive/compiler/runtime/artifact acceptance, remaining HOL graph/service/declaration closure and final fresh recursive audits remain open. Full-port completion remains false.",
+  "local_compiler_note": "All nine targets passed with explicit o=5,4.25GiB RSS ceiling and2GiB available-memory floor; local log retains repaired syntax/tactic failures.",
+  "audit": "All9 new modules independently kernel-checked with exact3702-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3711,
+    "new_targets": 9,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-wait-done-iteration-closure-checkpoint.json"
+  }
+}
