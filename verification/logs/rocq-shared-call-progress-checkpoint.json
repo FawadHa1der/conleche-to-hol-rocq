@@ -1,0 +1,31 @@
+{
+  "recorded_utc": "2026-11-30T14:06:23.800163+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceSchedulerQueueActorCountTicks",
+    "SourceSchedulerQueueActorPaths",
+    "SourceSchedulerQueueActorReadProgress",
+    "SourceSchedulerQueueActorLockProgress"
+  ],
+  "files": {
+    "rocq/SourceSchedulerQueueActorCountTicks.v": "0b5565ef7179c78d7aee105a9559fe6a06065d1e2d1ab9d38ee603f290bcbe3f",
+    "rocq/SourceSchedulerQueueActorPaths.v": "8b1535886bc885186bc79f694908bb435a700134625e089c74d97aca30f7ab3d",
+    "rocq/SourceSchedulerQueueActorReadProgress.v": "40fb99e7728b219a728a1792ee46c169a11eea2b2214a99a87efeb2323ec71c4",
+    "rocq/SourceSchedulerQueueActorLockProgress.v": "3453cf86354300280d310cec1a862eceb66ea17a8560ef3c97ed59103d6e1f45"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-shared-call-progress-local-build.log",
+  "local_build_log_sha256": "b519b4d6e85ee02f3a79156bc78facd9ad56a4a2db58965dd19e567370762528",
+  "scope": "Actual physical count-reference paths now lift into the simultaneous queue-actor execution while retaining every private control and preserving the other reference, mutex, routing and transaction fields. A source ReadCount call executes dispatch, actual Get invocation, finite physical ticks (including completion of an overlapping reader or writer), retained-result resumption and return to its exact continuation; reference invocation availability is derived from actor invariants. Source Lock likewise executes actual dispatch, request, acquisition and continuation in the shared execution, deriving an empty transaction and physical ownership. From initialized histories of lock-typed queue programs its request eligibility is derived; only physical mutex freedom is needed for this constructed acquisition path. These are constructive paths, not termination under every schedule. They lift reads and lock acquisition, while full shared critical-section enqueue/pop/release paths, contended holder completion, complete worker/commit control and release collection, cursor/idle/stop/drain, native primitives, remaining HOL semantics, actual x64 validator/install/whole-file/native acceptance and final integrated recursive audits remain open. Primitive laws and metatheory remain explicit; full_port_complete remains false.",
+  "audit": "All4 new modules independently kernel-checked with exact3481-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3485,
+    "new_targets": 4,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-shared-call-progress-closure-checkpoint.json"
+  }
+}
