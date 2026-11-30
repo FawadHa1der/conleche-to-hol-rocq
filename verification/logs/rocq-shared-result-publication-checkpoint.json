@@ -1,0 +1,36 @@
+{
+  "recorded_utc": "2026-11-30T19:06:01.668238+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceTypedRefAnySwapProgress",
+    "SourceInstallPublishProgress",
+    "SourceInstallPublicationSplit",
+    "SourceSchedulerQueueActorPublishedCursor",
+    "SourceSchedulerQueueActorPublish",
+    "SourceInstallHeldTicket"
+  ],
+  "files": {
+    "rocq/SourceTypedRefAnySwapProgress.v": "bdbd05aa0aa2bfbddef720d6945ed855075a0f0e45ebabd44845382dcaba1840",
+    "rocq/SourceInstallPublishProgress.v": "0c7da0a6d054f0e71b1fcf027ad7c4c7335753df655e34ab7638e3701ecc2847",
+    "rocq/SourceInstallPublicationSplit.v": "6bbc558d30205982dea03a6c6a70b6016f70965b61f2e70ed9931615db4afbf2",
+    "rocq/SourceSchedulerQueueActorPublishedCursor.v": "9c113d5145063bb334bdaff27cd63a7a05dd158b001e1dc6585fca10f1ba0f47",
+    "rocq/SourceSchedulerQueueActorPublish.v": "5021404ba9da1d58492524b20126a41a6f90c8d89b4031d9a6d0748677144f29",
+    "rocq/SourceInstallHeldTicket.v": "a80fde188f4f760c0868d732ca127f27ee12c3e18bfa91c638aa21b841cb9fbc"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-shared-result-publication-local-build.log",
+  "local_build_log_sha256": "9c86f1d48dd717c89ee2072d3fb6f355e6cd47c24d8e66413dd673d59cd9022d",
+  "scope": "A successful caller publication ticket now authorizes the actual nonquiescent set(done q) reference exchange inside the shared scheduler. Existing reference owners first release; the actual exchange stores q, returns the real old value, consumes the ticket, restores selected-caller record availability and activates the exact dependency-release frame with bounds derived from initialized history. The complete invocation prefix and final exchange are retained, along with cursor, counter arrays, buffers, receipt history, private queue controls and physical mutex/queue frames. Other callers actual get/take/publish operations and every real reference tick preserve the successful caller held ticket; no new successful claim or foreign publisher can replace it. The published value remains an explicit computation result parameter. Source order for workerRes, persistent marking, promise resolution, goodB, commit-wait signaling and release, whole worker/commit source-PC assembly, nextReady record-availability transport, global stop/wait projection, buffer lifecycle/task drain, native primitives, remaining HOL graph/service/declaration semantics, actual x64 full comparison/expected-K/validator/install/native acceptance and fresh integrated recursive audits remain open. Primitive laws and metatheory remain explicit; full_port_complete remains false.",
+  "local_compiler_note": "All six targets passed bounded compilation with explicit o=20; registered build retains3.5GiB ceiling and2GiB available-memory floor.",
+  "audit": "All6 new modules independently kernel-checked with exact3603-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3609,
+    "new_targets": 6,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-shared-result-publication-closure-checkpoint.json"
+  }
+}

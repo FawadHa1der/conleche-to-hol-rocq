@@ -3661,6 +3661,12 @@ coqc -R . ConLeche SourceInstallForeignAvailable.v
 coqc -R . ConLeche SourceInstallForeignArray.v
 coqc -R . ConLeche SourceSchedulerWorkerNextReady.v
 coqc -R . ConLeche SourceSchedulerWorkerTake.v
+coqc -R . ConLeche SourceTypedRefAnySwapProgress.v
+coqc -R . ConLeche SourceInstallPublishProgress.v
+coqc -R . ConLeche SourceInstallPublicationSplit.v
+coqc -R . ConLeche SourceSchedulerQueueActorPublishedCursor.v
+coqc -R . ConLeche SourceSchedulerQueueActorPublish.v
+coqc -R . ConLeche SourceInstallHeldTicket.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7265,6 +7271,12 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceInstallForeignAvailable \
   ConLeche.SourceInstallForeignArray \
   ConLeche.SourceSchedulerWorkerNextReady \
-  ConLeche.SourceSchedulerWorkerTake
+  ConLeche.SourceSchedulerWorkerTake \
+  ConLeche.SourceTypedRefAnySwapProgress \
+  ConLeche.SourceInstallPublishProgress \
+  ConLeche.SourceInstallPublicationSplit \
+  ConLeche.SourceSchedulerQueueActorPublishedCursor \
+  ConLeche.SourceSchedulerQueueActorPublish \
+  ConLeche.SourceInstallHeldTicket
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

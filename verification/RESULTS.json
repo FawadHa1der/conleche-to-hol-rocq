@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-30T18:59:10.995893+00:00",
+  "recorded_utc": "2026-11-30T19:13:21.707974+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -5007,12 +5007,19 @@
       "log": "logs/rocq-worker-callsites-closure-target-kernel.log",
       "manifest": "logs/rocq-worker-callsites-closure-checkpoint.json",
       "scope": "Literal workerLoop control now represents continuation selection, nested nextReady, tryTake, installation and returned timing. A continuation bypasses nextReady once; a failed claim clears it; nested nextReady control is proved aligned with actual local bounds and an absent continuation. Executed nextReady source histories embed at the worker call site while retaining their actual shared/stop histories. The worker tryTake call uses the real indexed claim reply and publication ticket, preserving nextReady eligibility, record-call availability, local bounds and mutex state. Every actual record tick and other callers get/take/publish operations preserve an idle/returned observer, including indexed array interleavings. Whole-worker source-PC assembly and transport of record-call eligibility through complete nextReady remain open: earlier nextReady Segment contracts do not state record-array preservation, so it is not inferred from them. Actual installTimed payload/computation, promise/mark/publication/commit-wait/release order, full worker/commit loop, global stop/wait projection, task drain, native primitives, remaining HOL graph/service/declaration semantics, actual x64 expected-K/full validator/install/native acceptance and fresh integrated recursive audits remain open. Primitive laws and metatheory remain explicit; full_port_complete remains false.\n"
+    },
+    "rocq_shared_result_publication_closure": {
+      "command": "Verify3603 prior source/object pairs and703 libraries, compile6 additions and kernel-check every new target; combined closure3609",
+      "exit_code": 0,
+      "log": "logs/rocq-shared-result-publication-closure-target-kernel.log",
+      "manifest": "logs/rocq-shared-result-publication-closure-checkpoint.json",
+      "scope": "A successful caller publication ticket now authorizes the actual nonquiescent set(done q) reference exchange inside the shared scheduler. Existing reference owners first release; the actual exchange stores q, returns the real old value, consumes the ticket, restores selected-caller record availability and activates the exact dependency-release frame with bounds derived from initialized history. The complete invocation prefix and final exchange are retained, along with cursor, counter arrays, buffers, receipt history, private queue controls and physical mutex/queue frames. Other callers actual get/take/publish operations and every real reference tick preserve the successful caller held ticket; no new successful claim or foreign publisher can replace it. The published value remains an explicit computation result parameter. Source order for workerRes, persistent marking, promise resolution, goodB, commit-wait signaling and release, whole worker/commit source-PC assembly, nextReady record-availability transport, global stop/wait projection, buffer lifecycle/task drain, native primitives, remaining HOL graph/service/declaration semantics, actual x64 full comparison/expected-K/validator/install/native acceptance and fresh integrated recursive audits remain open. Primitive laws and metatheory remain explicit; full_port_complete remains false.\n"
     }
   },
   "latest_source_sha256": {
     ".gitignore": "3825cfb3882e456a024b27ef8b7ae3db89a92ee9a13c1acaa6f24dbb42c3b810",
-    "rocq/verify.sh": "be8ac1912dc95d0701635b974ea1111e0e179a7e290d32f409b72d83ab5a3b0e",
-    "rocq/_CoqProject": "adcaf67914b44c98c1147cd6552dbc01b10e277ed18a7eef1246b005ff587545",
+    "rocq/verify.sh": "a83244787cc6e21852501e17bbf0aeb415397c0c11e5412a2b07e0a65e657ec8",
+    "rocq/_CoqProject": "0319456a631a19155f04c3869ca62da2884cc9baa188f0ab2ac4df119906ab5e",
     "hol-light/build_foundation.sh": "e5243ecd343c6bfec2736918a9c5a7112302cc3e21e96c2b4a2dd22ef595acdd",
     "hol-light/verify.sh": "daf07f234e5d5e19c1d0fb819818c3e4fe4d93b42b0b0f1d04b38aecdcd78a61",
     "hol-light/core_audit.ml": "ff48110179e5731ae4a56aaac6aca230e27392e08b39463342a40e8dca1ea925",
@@ -15409,7 +15416,13 @@
     "rocq/AguaLLevelEqualZero.v": "491400b77e29fc6ac01b4b18af6d589b3de3215279dfbf44858a3b742bc28e25",
     "rocq/AguaLLevelZeroDecision.v": "dc186dedb4b3b5e6f57d148c9c96148e8ceafd93d6653da05244f7961b8b1910",
     "verification/x64/checker-front-inductive-validator-level-equal-zero-checkpoint.json": "148e8eb25edc0fbaf5384387878571e59b3145481dd1c5f659041d3f235b1037",
-    "verification/logs/checker-front-inductive-validator-level-equal-zero-target-kernel.log": "fbe912faf6c37e552a6539fba2443210c57b7b72c7e2a2930ff73837d7c8f779"
+    "verification/logs/checker-front-inductive-validator-level-equal-zero-target-kernel.log": "fbe912faf6c37e552a6539fba2443210c57b7b72c7e2a2930ff73837d7c8f779",
+    "rocq/SourceTypedRefAnySwapProgress.v": "bdbd05aa0aa2bfbddef720d6945ed855075a0f0e45ebabd44845382dcaba1840",
+    "rocq/SourceInstallPublishProgress.v": "0c7da0a6d054f0e71b1fcf027ad7c4c7335753df655e34ab7638e3701ecc2847",
+    "rocq/SourceInstallPublicationSplit.v": "6bbc558d30205982dea03a6c6a70b6016f70965b61f2e70ed9931615db4afbf2",
+    "rocq/SourceSchedulerQueueActorPublishedCursor.v": "9c113d5145063bb334bdaff27cd63a7a05dd158b001e1dc6585fca10f1ba0f47",
+    "rocq/SourceSchedulerQueueActorPublish.v": "5021404ba9da1d58492524b20126a41a6f90c8d89b4031d9a6d0748677144f29",
+    "rocq/SourceInstallHeldTicket.v": "a80fde188f4f760c0868d732ca127f27ee12c3e18bfa91c638aa21b841cb9fbc"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -19015,8 +19028,14 @@
     "rocq/SourceInstallForeignArray.v": "c151c7755aaa0a4de7c27171c2cf98624db9c9ca5b3e9ebf2c23f496ddb7808a",
     "rocq/SourceSchedulerWorkerNextReady.v": "be3cca161ddc1660679457d7b6f3785263f2670f7f8e5d05e304a985a928fc8e",
     "rocq/SourceSchedulerWorkerTake.v": "24e272f05e0d571a443d5d4535487bb349bf3ac94d9a7cf84ca8569e9edc8c91",
-    "rocq/verify.sh": "be8ac1912dc95d0701635b974ea1111e0e179a7e290d32f409b72d83ab5a3b0e",
-    "rocq/_CoqProject": "adcaf67914b44c98c1147cd6552dbc01b10e277ed18a7eef1246b005ff587545"
+    "rocq/SourceTypedRefAnySwapProgress.v": "bdbd05aa0aa2bfbddef720d6945ed855075a0f0e45ebabd44845382dcaba1840",
+    "rocq/SourceInstallPublishProgress.v": "0c7da0a6d054f0e71b1fcf027ad7c4c7335753df655e34ab7638e3701ecc2847",
+    "rocq/SourceInstallPublicationSplit.v": "6bbc558d30205982dea03a6c6a70b6016f70965b61f2e70ed9931615db4afbf2",
+    "rocq/SourceSchedulerQueueActorPublishedCursor.v": "9c113d5145063bb334bdaff27cd63a7a05dd158b001e1dc6585fca10f1ba0f47",
+    "rocq/SourceSchedulerQueueActorPublish.v": "5021404ba9da1d58492524b20126a41a6f90c8d89b4031d9a6d0748677144f29",
+    "rocq/SourceInstallHeldTicket.v": "a80fde188f4f760c0868d732ca127f27ee12c3e18bfa91c638aa21b841cb9fbc",
+    "rocq/verify.sh": "a83244787cc6e21852501e17bbf0aeb415397c0c11e5412a2b07e0a65e657ec8",
+    "rocq/_CoqProject": "0319456a631a19155f04c3869ca62da2884cc9baa188f0ab2ac4df119906ab5e"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",
@@ -21016,7 +21035,7 @@
     "kernel_log_sha256": "f738b5fd4b6396170b63760aa457c2adbc91673c2d656fd543117822bf4eb6e1"
   },
   "current_checked_boundaries": {
-    "rocq_main": "logs/rocq-worker-callsites-closure-checkpoint.json",
+    "rocq_main": "logs/rocq-shared-result-publication-closure-checkpoint.json",
     "hol_generated_semantics": "logs/hol-named-recursor-full-checkpoint.json",
     "hol_corrected_prelude": "logs/hol-corrected-foundation-prelude-checkpoint.json",
     "x64_generic": "x64/front-line-rec-checkpoint.json",
