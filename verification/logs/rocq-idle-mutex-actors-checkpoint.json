@@ -1,0 +1,27 @@
+{
+  "recorded_utc": "2026-11-30T15:43:38.332712+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceSchedulerIdleMutexActions",
+    "SourceSchedulerQueueActorIdleMutex"
+  ],
+  "files": {
+    "rocq/SourceSchedulerIdleMutexActions.v": "26e582af14bb42f8fe31f92bab5c16f09b9af86277dcb9b02d73be2c659ba457",
+    "rocq/SourceSchedulerQueueActorIdleMutex.v": "6b759ff6762222cc51c8f346344904ea1b9d4bbf532f7d59b08d9ed8e3f5430d"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-idle-mutex-actors-local-build.log",
+  "local_build_log_sha256": "5a3314f4f754e2c140d295d6148cfd0dada8b987c0361c467fb4b19fbe545708",
+  "scope": "Concrete idle worker mutex and condition operations now coexist with simultaneous queue callers. Actual request, acquisition, unlock, atomic wait, wake and notify-all calls lift to the checked shared raw protocol. Waiting/unlocking outside a queue critical section requires no active queue transaction; requests and notifications may overlap queue work. Every private queue continuation and reference phase is preserved, and other active queue callers retain their actual mutex protocol without assuming every worker is awake. The selected idle worker is identified by its returned queue control; its enclosing worker program must still choose each operation in source order. Whole worker/commit control and phase-specific invariants, commit-wait handshake, counter eligibility and buffer lifecycle, contended progress, cursor/idle/stop/drain, native primitives, remaining HOL semantics, actual x64 validator/install/whole-file/native acceptance and final integrated fresh audits remain open. Primitive laws and metatheory remain explicit; full_port_complete remains false.",
+  "audit": "All2 new modules independently kernel-checked with exact3512-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3514,
+    "new_targets": 2,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-idle-mutex-actors-closure-checkpoint.json"
+  }
+}
