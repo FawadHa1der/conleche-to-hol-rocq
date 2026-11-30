@@ -3795,6 +3795,17 @@ coqc -R . ConLeche SourceParallelWaitReadObservers.v
 coqc -R . ConLeche SourceParallelWaitFinishObservers.v
 coqc -R . ConLeche SourceParallelWaitCompletedObservers.v
 coqc -R . ConLeche SourceParallelWaitWorkerResources.v
+coqc -R . ConLeche SourceSchedulerQueueActorPublicationFrameStep.v
+coqc -R . ConLeche SourceSchedulerQueueActorPublicationFrameHistory.v
+coqc -R . ConLeche SourceSchedulerQueueActorDonePeekFrame.v
+coqc -R . ConLeche SourceParallelWaitDoneReadFrame.v
+coqc -R . ConLeche SourceParallelWaitCompletedReleaseFrame.v
+coqc -R . ConLeche SourceParallelWaitResumeWorker.v
+coqc -R . ConLeche SourceParallelWaitIterationExecution.v
+coqc -R . ConLeche SourceParallelWaitResumeExecution.v
+coqc -R . ConLeche SourceParallelPublicationWaitReady.v
+coqc -R . ConLeche SourceParallelReleaseAfterWait.v
+coqc -R . ConLeche SourceParallelInstallWaitInterleaved.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7533,6 +7544,17 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceParallelWaitReadObservers \
   ConLeche.SourceParallelWaitFinishObservers \
   ConLeche.SourceParallelWaitCompletedObservers \
-  ConLeche.SourceParallelWaitWorkerResources
+  ConLeche.SourceParallelWaitWorkerResources \
+  ConLeche.SourceSchedulerQueueActorPublicationFrameStep \
+  ConLeche.SourceSchedulerQueueActorPublicationFrameHistory \
+  ConLeche.SourceSchedulerQueueActorDonePeekFrame \
+  ConLeche.SourceParallelWaitDoneReadFrame \
+  ConLeche.SourceParallelWaitCompletedReleaseFrame \
+  ConLeche.SourceParallelWaitResumeWorker \
+  ConLeche.SourceParallelWaitIterationExecution \
+  ConLeche.SourceParallelWaitResumeExecution \
+  ConLeche.SourceParallelPublicationWaitReady \
+  ConLeche.SourceParallelReleaseAfterWait \
+  ConLeche.SourceParallelInstallWaitInterleaved
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
