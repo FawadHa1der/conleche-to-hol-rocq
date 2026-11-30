@@ -1,0 +1,31 @@
+{
+  "recorded_utc": "2026-11-30T16:16:55.932998+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceSchedulerStopReference",
+    "SourceSchedulerStopProgress",
+    "SourceSchedulerNextReadyControl",
+    "SourceSchedulerQueueActorIdleDecision"
+  ],
+  "files": {
+    "rocq/SourceSchedulerStopReference.v": "a292b373e9ea1d3e9810052291e5d1ae22ad64a7aa460c6a0725691ae7a3980c",
+    "rocq/SourceSchedulerStopProgress.v": "3f1d545eb406fcf6de700274ade13a1c22041cc0707495a7e41baf906222b462",
+    "rocq/SourceSchedulerNextReadyControl.v": "ef708011d2492a9a2b6622827810bdf15381726ffa5f3bec6ce626ddd4bc9a5e",
+    "rocq/SourceSchedulerQueueActorIdleDecision.v": "072f56fb02c03cba73a141cbec8624962ecdbd7ecede476f882c4a3b049a95b7"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-stop-idle-decision-local-build.log",
+  "local_build_log_sha256": "39ed92d709930c5daa537d0c76f4ebf05339ca91c1813335f09c6c6180f95184",
+  "scope": "The actual scheduler stop reference now supports arbitrary overlapping source gets and set-true calls with a checked monotone exchange history. After a true store, subsequent read-release events retain true; older replies are not reinterpreted as current values. Source get and set calls have finite concrete tick paths without global reference quiescence. Literal nextReady control now records stop/pop/cursor/decrement/lock/condition-wait/reacquire/unlock order, preserves its count-index bounds, and keeps the saturated claim low=n+1, high=n. Its locked stop/count decision is connected to actual stop-reference replies and the concrete held-mutex count-read path: true skips deferredN, false uses the retained count and selects wait exactly for zero, with the full mutex unchanged. The control is a transcription with call-result events; complete execution placement, cursor/counter and publication/commit-handshake integration, counter eligibility and buffer lifecycle, contended progress, stop-notification/drain, native primitives, remaining HOL semantics, actual x64 whole-file/native acceptance and final integrated fresh recursive audits remain open. Primitive laws and metatheory remain explicit; full_port_complete remains false.",
+  "audit": "All4 new modules independently kernel-checked with exact3520-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3524,
+    "new_targets": 4,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-stop-idle-decision-closure-checkpoint.json"
+  }
+}

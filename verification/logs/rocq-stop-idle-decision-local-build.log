@@ -1,0 +1,121 @@
+BUILD SourceSchedulerStopReference
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 341296
+BUILD SourceSchedulerStopProgress
+File "./SourceSchedulerStopProgress.v", line 30, characters 67-77:
+Warning: Notation map_length is deprecated since 8.20.
+Use length_map instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./SourceSchedulerStopProgress.v", line 30, characters 67-77:
+Warning: Notation map_length is deprecated since 8.20.
+Use length_map instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./SourceSchedulerStopProgress.v", line 30, characters 67-77:
+Warning: Notation map_length is deprecated since 8.20.
+Use length_map instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./SourceSchedulerStopProgress.v", line 57, characters 49-50:
+Error: Cannot infer this placeholder of type "Prop" in
+environment:
+s : P.State bool unit
+who : nat
+value : bool
+Good : P.Good value s
+Safe : S.Safe s
+Waiting : P.threads s who = P.WaitingSwap true
+events : list (nat * SourceTypedRefProtocol.Event bool unit)
+mid : SourceTypedRefProtocol.State bool unit
+Prefix : T.Runs bool unit s events mid
+Bound : length events <= 2
+Full : P.cell mid = Some value
+Pending : P.threads mid who = P.WaitingSwap true
+out :=
+  {|
+    S.P.cell := Some true;
+    S.P.threads := P.replace (P.threads mid) who (P.Returned (inl value))
+  |} : P.State bool unit
+Last : P.tick who mid = Some (out, P.Swapped who value true)
+Actual : T.Runs bool unit s (events ++ [(who, P.Swapped who value true)]) out
+Run : S.Runs s (map snd events ++ [P.Swapped who value true]) out
+History :
+  S.H.Runs bool unit s (map snd events ++ [P.Swapped who value true]) out
+After : S.Safe out
+Allowed :
+  Forall S.AllowedEvent (map snd events ++ [P.Swapped who value true])
+last : bool
+Observed :
+  H.Observations bool unit value
+    (map snd events ++ [P.Swapped who value true]) last
+LastGood :
+  match SourceTypedRefProtocol.cell out with
+  | Some stored =>
+      stored = last /\
+      (forall w : nat,
+       SourceTypedRefProtocol.owned (SourceTypedRefProtocol.threads out w) =
+       None)
+  | None =>
+      exists w : nat,
+        SourceTypedRefProtocol.owned (SourceTypedRefProtocol.threads out w) =
+        Some last /\
+        (forall j : nat,
+         j <> w ->
+         SourceTypedRefProtocol.owned (SourceTypedRefProtocol.threads out j) =
+         None)
+  end
+
+EXIT 1 seconds 0.25 peakKiB 409020
+BUILD SourceSchedulerStopProgress
+File "./SourceSchedulerStopProgress.v", line 69, characters 80-81:
+Error:
+In environment
+s : P.State bool unit
+who : nat
+value : bool
+Good : P.Good value s
+Safe : S.Safe s
+Ready : Available who s
+mid : SourceTypedRefProtocol.State bool unit
+Call : H.invoke bool unit who H.Get s = Some mid
+Waiting : P.threads mid who = H.waiting bool unit H.Get
+MidGood : SourceTypedRefProtocol.Good value mid
+MidSafe : S.Safe mid
+events : list S.Event
+out : S.Ref
+answer : bool
+Run : S.Runs mid events out
+Bound : length events <= 5
+Rest :
+  P.threads out who = P.Returned (inl answer) /\
+  S.Safe out /\ (exists last : bool, P.Good last out)
+The term "I" has type "True" while it is expected to have type
+ "S.Allowed ?op".
+
+EXIT 1 seconds 0.5 peakKiB 409816
+BUILD SourceSchedulerStopProgress
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 426064
+BUILD SourceSchedulerNextReadyControl
+File "./SourceSchedulerNextReadyControl.v", line 41, characters 79-93:
+Error: In environment
+n, low, high : nat
+s : State
+Unable to unify
+ "match phase (selected ?n ?key ?low ?high) with
+  | Count key => key < ?n
+  | _ => True
+  end"
+with "match phase s with
+      | Count key => key < n
+      | _ => True
+      end".
+
+EXIT 1 seconds 0.25 peakKiB 426064
+BUILD SourceSchedulerNextReadyControl
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.5 peakKiB 426332
+BUILD SourceSchedulerQueueActorIdleDecision
+Closed under the global context
+EXIT 0 seconds 4.28 peakKiB 1552116
