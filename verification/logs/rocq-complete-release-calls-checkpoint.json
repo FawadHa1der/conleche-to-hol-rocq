@@ -1,0 +1,31 @@
+{
+  "recorded_utc": "2026-11-30T15:26:53.514948+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceSchedulerQueueActorCallEntry",
+    "SourceSchedulerQueueActorRepeatedExecution",
+    "SourceSchedulerQueueActorCollectedRelease",
+    "SourceSchedulerQueueActorReleaseComplete"
+  ],
+  "files": {
+    "rocq/SourceSchedulerQueueActorCallEntry.v": "82a872dc3df07604c8ee33160ab90faecf9688c14bb227c8443d03da2de05518",
+    "rocq/SourceSchedulerQueueActorRepeatedExecution.v": "ca4391d4a5631f52ba05e0b4a56607eae6d4d25680251e11ad2f72e8fc6c693e",
+    "rocq/SourceSchedulerQueueActorCollectedRelease.v": "1794a62ca0417cde2b26ea05247a206537f74feaa2acda401c4661fd47682398",
+    "rocq/SourceSchedulerQueueActorReleaseComplete.v": "153ed0d43287c8025741458d796e3d75b1e11c8b15c126f766156f7e2ca56e52"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-complete-release-calls-local-build.log",
+  "local_build_log_sha256": "0fb5acfbff673b2c0e1cd2100c752e201e9236e7f683c10ba6151b4c80fd524c",
+  "scope": "Complete source release now composes the actual finite dependency-count collection with the literal queue call and its return. The collection appends exact delivered counter receipts in dependency order; its actual buffer determines the empty, singleton or tail-enqueue branch, and tail enqueue performs every count update, unlock and notification before returning the first ready dependency. A new pure call-entry transition follows an actor return, reads the actual release buffer, preserves the shared state and every other actor, and maintains initialized queue-resource and mutex invariants across repeated literal calls. The initialized-history release endpoint no longer assumes intermediate queue programs, callback invocations or caller frames. An active freshly initialized release frame, empty caller buffer, dependency-counter eligibility and a free queue mutex remain explicit source-stage entry conditions. Publication/worker placement must still derive these conditions. The repeated queue-call model does not yet include condition-wait worker states; whole worker/commit control and phase-specific invariants, contended queue-holder progress, cursor/idle/stop/drain, native primitives, remaining HOL semantics, actual x64 validator/install/whole-file/native acceptance and final integrated fresh audits remain open. The constructed executions establish existence, not termination under unfair schedules. Primitive laws and metatheory remain explicit; full_port_complete remains false.",
+  "audit": "All4 new modules independently kernel-checked with exact3506-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3510,
+    "new_targets": 4,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-complete-release-calls-closure-checkpoint.json"
+  }
+}
