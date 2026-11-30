@@ -1,0 +1,36 @@
+{
+  "recorded_utc": "2026-11-30T18:53:04.389749+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceSchedulerWorkerControl",
+    "SourceSchedulerWorkerTrace",
+    "SourceInstallForeignAvailable",
+    "SourceInstallForeignArray",
+    "SourceSchedulerWorkerNextReady",
+    "SourceSchedulerWorkerTake"
+  ],
+  "files": {
+    "rocq/SourceSchedulerWorkerControl.v": "9778e1cc2de73732245c9284253dd1045b052e6e8be911faf0fcfda8b6cd20e4",
+    "rocq/SourceSchedulerWorkerTrace.v": "ce103e44d35bce24873ae85beea12cca54724da210174f56663f38eb291fe6f2",
+    "rocq/SourceInstallForeignAvailable.v": "db2c1ffd3189c45e4eab2a25d935d85c2e7ac57f71476001b22a96b9ce70d1e6",
+    "rocq/SourceInstallForeignArray.v": "c151c7755aaa0a4de7c27171c2cf98624db9c9ca5b3e9ebf2c23f496ddb7808a",
+    "rocq/SourceSchedulerWorkerNextReady.v": "be3cca161ddc1660679457d7b6f3785263f2670f7f8e5d05e304a985a928fc8e",
+    "rocq/SourceSchedulerWorkerTake.v": "24e272f05e0d571a443d5d4535487bb349bf3ac94d9a7cf84ca8569e9edc8c91"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-worker-callsites-local-build.log",
+  "local_build_log_sha256": "38e0f2a943b41a00631d5dd4583c6dba475de28de54e776c3ee10b39cbb52388",
+  "scope": "Literal workerLoop control now represents continuation selection, nested nextReady, tryTake, installation and returned timing. A continuation bypasses nextReady once; a failed claim clears it; nested nextReady control is proved aligned with actual local bounds and an absent continuation. Executed nextReady source histories embed at the worker call site while retaining their actual shared/stop histories. The worker tryTake call uses the real indexed claim reply and publication ticket, preserving nextReady eligibility, record-call availability, local bounds and mutex state. Every actual record tick and other callers get/take/publish operations preserve an idle/returned observer, including indexed array interleavings. Whole-worker source-PC assembly and transport of record-call eligibility through complete nextReady remain open: earlier nextReady Segment contracts do not state record-array preservation, so it is not inferred from them. Actual installTimed payload/computation, promise/mark/publication/commit-wait/release order, full worker/commit loop, global stop/wait projection, task drain, native primitives, remaining HOL graph/service/declaration semantics, actual x64 expected-K/full validator/install/native acceptance and fresh integrated recursive audits remain open. Primitive laws and metatheory remain explicit; full_port_complete remains false.",
+  "local_compiler_note": "All six targets passed bounded compilation with explicit o=20; WorkerControl alignment was added before freezing and all three dependent wrappers recompiled. Registered build retains3.5GiB ceiling and2GiB available-memory floor.",
+  "audit": "All6 new modules independently kernel-checked with exact3597-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3603,
+    "new_targets": 6,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-worker-callsites-closure-checkpoint.json"
+  }
+}
