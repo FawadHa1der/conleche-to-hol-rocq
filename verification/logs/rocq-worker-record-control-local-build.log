@@ -1,0 +1,79 @@
+BUILD SourceInstallInvocationTrace
+COMPILER OCAMLRUNPARAM=o=20 rss_limit_kib=3670016 available_floor_kib=2097152
+File "./SourceInstallInvocationTrace.v", line 24, characters 58-72:
+Error: Cannot find any non-recursive equality over observer.
+
+EXIT 1 seconds 4.04 peakKiB 1822808
+BUILD SourceInstallInvocationTrace
+COMPILER OCAMLRUNPARAM=o=20 rss_limit_kib=3670016 available_floor_kib=2097152
+File "./SourceInstallInvocationTrace.v", line 42, characters 21-54:
+Error:
+In environment
+V : Type
+observer : nat
+refs : list (SourceInstallPublicationControl.State V)
+key : nat
+before : SourceInstallPublicationControl.State V
+calls : list nat
+event :
+  SourceTypedRefProtocol.Event
+    (SourceInstallRecordState.SourceInstallRecordState.RecordState V) bool
+after : SourceInstallPublicationControl.State V
+e : nth_error refs key = Some before
+r : RefStep before calls event after
+Absent : ~ In observer calls
+Ready : SourceSchedulerQueueActorRecordReady.ArrayReady V observer refs
+Unable to unify
+ "?key@{event:=(key, event);
+        out:=ExportRoundsSet.set (SourceInstallPublicationControl.State V)
+               refs key after;
+        Run:=indexed refs key before calls event after e r}"
+with "key" (cannot instantiate "?key" because "key" is not in its scope:
+available arguments are "V" "observer" "refs" "calls" 
+"(key, event)"
+"ExportRoundsSet.set (SourceInstallPublicationControl.State V) refs key after"
+"indexed refs key before calls event after e r" "Absent" 
+"Ready").
+
+EXIT 1 seconds 3.6 peakKiB 1822484
+BUILD SourceInstallInvocationTrace
+COMPILER OCAMLRUNPARAM=o=20 rss_limit_kib=3670016 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 3.85 peakKiB 1853700
+BUILD SourceSchedulerRawRecordTrace
+COMPILER OCAMLRUNPARAM=o=20 rss_limit_kib=3670016 available_floor_kib=2097152
+File "./SourceSchedulerRawRecordTrace.v", line 36, characters 52-63:
+Error: No applicable tactic.
+
+EXIT 1 seconds 3.59 peakKiB 1853700
+BUILD SourceSchedulerRawRecordTrace
+COMPILER OCAMLRUNPARAM=o=20 rss_limit_kib=3670016 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 3.08 peakKiB 1832084
+BUILD SourceSchedulerQueueActorRecordTrace
+COMPILER OCAMLRUNPARAM=o=20 rss_limit_kib=3670016 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 3.31 peakKiB 1881380
+BUILD SourceInstallCallerControl
+COMPILER OCAMLRUNPARAM=o=20 rss_limit_kib=3670016 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 3.08 peakKiB 1854964
+BUILD SourceSchedulerWorkerRecordControl
+COMPILER OCAMLRUNPARAM=o=20 rss_limit_kib=3670016 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 3.08 peakKiB 1868660
+BUILD SourceSchedulerWorkerRecordProjection
+COMPILER OCAMLRUNPARAM=o=20 rss_limit_kib=3670016 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 3.04 peakKiB 1830260
+BUILD SourceSchedulerWorkerSharedRecords
+COMPILER OCAMLRUNPARAM=o=20 rss_limit_kib=3670016 available_floor_kib=2097152
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.53 peakKiB 1932592
+BUILD SourceSchedulerWorkerSharedRecords
+COMPILER OCAMLRUNPARAM=o=20 rss_limit_kib=3670016 available_floor_kib=2097152
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.85 peakKiB 1965960

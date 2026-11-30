@@ -1,0 +1,38 @@
+{
+  "recorded_utc": "2026-11-30T19:45:31.980953+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceInstallInvocationTrace",
+    "SourceSchedulerRawRecordTrace",
+    "SourceSchedulerQueueActorRecordTrace",
+    "SourceInstallCallerControl",
+    "SourceSchedulerWorkerRecordControl",
+    "SourceSchedulerWorkerRecordProjection",
+    "SourceSchedulerWorkerSharedRecords"
+  ],
+  "files": {
+    "rocq/SourceInstallInvocationTrace.v": "f32b5d300822afa4423f8c719e6438baffa43f966f0b56be6f0d8d1b012a5966",
+    "rocq/SourceSchedulerRawRecordTrace.v": "52d63dbf3fb6de2ead76e896655cf4dfc1c6ff75332a1b27d5890267c1b6f1a0",
+    "rocq/SourceSchedulerQueueActorRecordTrace.v": "d128f5d3058899714af16a964c6d1657363a1f5095c1c535f8f3deec8f55aee9",
+    "rocq/SourceInstallCallerControl.v": "2039625d8bc6e2b5d0d4e11397d74486369b3305356d78887098e57c2263a10d",
+    "rocq/SourceSchedulerWorkerRecordControl.v": "dbea2a09b9daa2f2b8f3682196955fd9bc5463a3c9ff645d453f18f11e222426",
+    "rocq/SourceSchedulerWorkerRecordProjection.v": "3d3ca63d8b0675f793f7c115b39ecc802592a9d5d13fc9ba8cdfcf9c5c088410",
+    "rocq/SourceSchedulerWorkerSharedRecords.v": "0b6b068b0934a960f0be337eaf232ea58f03d5cbe63c903306149e4848e277eb"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-worker-record-control-local-build.log",
+  "local_build_log_sha256": "0170d01b464ac51a150e8afd53d6421f32fd4c8cb0f10ffe93f38b07b848f41f",
+  "scope": "Every actual ambient shared-scheduler execution now projects to indexed record invocations identifying each calling thread; queue/cursor/counter/mutex actions preserve records. Actual call/return control allows only one pending record per caller and proves that all other record references remain available under arbitrary foreign invocations and ticks. Source worker phases restrict claim to Take and publication to Install; a successful or failed Taken event uses the actual returned bool, and the missing-record branch returns false. Non-worker callers may invoke and return independently. This worker record control is constructively lifted, one step and whole history, into the existing shared scheduler, with record-array alignment and a NextReady availability theorem derived from initialized reachable control rather than supplied availability. The remaining literal nextReady/release queue and cursor trace lowering into this coupled discipline is still required; the broad older Segment contract alone does not imply this discipline. Install control events still need the full computed promise/timing/commit/release effects; noMark=true body correspondence is separately checked, while noMark=false persistent marking, buffer reuse, full commit/stop/task drain, native primitives, remaining HOL graph/service/declaration closure, complete actual x64 comparison/validator/install/native acceptance and fresh integrated recursive audits remain open. Primitive laws and metatheory remain explicit; full_port_complete remains false.",
+  "local_compiler_note": "All seven targets passed bounded compilation with explicit o=20; registered build retains3.5GiB ceiling and2GiB available-memory floor. Earlier proof-script errors are retained in local build evidence.",
+  "audit": "All7 new modules independently kernel-checked with exact3617-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3624,
+    "new_targets": 7,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-worker-record-control-closure-checkpoint.json"
+  }
+}

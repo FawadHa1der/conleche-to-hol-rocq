@@ -3675,6 +3675,13 @@ coqc -R . ConLeche SourceCommitWaitSignal.v
 coqc -R . ConLeche SourceSchedulerPublicationReleaseReady.v
 coqc -R . ConLeche SourceDiagnosticSharedPublication.v
 coqc -R . ConLeche SourceDiagnosticSharedInstallNoMark.v
+coqc -R . ConLeche SourceInstallInvocationTrace.v
+coqc -R . ConLeche SourceSchedulerRawRecordTrace.v
+coqc -R . ConLeche SourceSchedulerQueueActorRecordTrace.v
+coqc -R . ConLeche SourceInstallCallerControl.v
+coqc -R . ConLeche SourceSchedulerWorkerRecordControl.v
+coqc -R . ConLeche SourceSchedulerWorkerRecordProjection.v
+coqc -R . ConLeche SourceSchedulerWorkerSharedRecords.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7293,6 +7300,13 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceCommitWaitSignal \
   ConLeche.SourceSchedulerPublicationReleaseReady \
   ConLeche.SourceDiagnosticSharedPublication \
-  ConLeche.SourceDiagnosticSharedInstallNoMark
+  ConLeche.SourceDiagnosticSharedInstallNoMark \
+  ConLeche.SourceInstallInvocationTrace \
+  ConLeche.SourceSchedulerRawRecordTrace \
+  ConLeche.SourceSchedulerQueueActorRecordTrace \
+  ConLeche.SourceInstallCallerControl \
+  ConLeche.SourceSchedulerWorkerRecordControl \
+  ConLeche.SourceSchedulerWorkerRecordProjection \
+  ConLeche.SourceSchedulerWorkerSharedRecords
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
