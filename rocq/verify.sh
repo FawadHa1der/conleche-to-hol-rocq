@@ -3556,6 +3556,14 @@ coqc -R . ConLeche SourceSchedulerQueueActorTreeCalls.v
 coqc -R . ConLeche SourceSchedulerQueueActorCriticalComplete.v
 coqc -R . ConLeche SourceSchedulerQueueActorCallsComplete.v
 coqc -R . ConLeche SourceSchedulerQueueActorReachableCalls.v
+coqc -R . ConLeche SourceTypedRefModifyAcquisition.v
+coqc -R . ConLeche SourceSchedulerCounterTickProgress.v
+coqc -R . ConLeche SourceSchedulerReachableCounter.v
+coqc -R . ConLeche SourceSchedulerQueueActorCounterTicks.v
+coqc -R . ConLeche SourceSchedulerQueueActorCounterComplete.v
+coqc -R . ConLeche SourceSchedulerQueueActorReleaseEntry.v
+coqc -R . ConLeche SourceSchedulerQueueActorReleaseIteration.v
+coqc -R . ConLeche SourceSchedulerQueueActorReleaseCollection.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7055,6 +7063,14 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceSchedulerQueueActorTreeCalls \
   ConLeche.SourceSchedulerQueueActorCriticalComplete \
   ConLeche.SourceSchedulerQueueActorCallsComplete \
-  ConLeche.SourceSchedulerQueueActorReachableCalls
+  ConLeche.SourceSchedulerQueueActorReachableCalls \
+  ConLeche.SourceTypedRefModifyAcquisition \
+  ConLeche.SourceSchedulerCounterTickProgress \
+  ConLeche.SourceSchedulerReachableCounter \
+  ConLeche.SourceSchedulerQueueActorCounterTicks \
+  ConLeche.SourceSchedulerQueueActorCounterComplete \
+  ConLeche.SourceSchedulerQueueActorReleaseEntry \
+  ConLeche.SourceSchedulerQueueActorReleaseIteration \
+  ConLeche.SourceSchedulerQueueActorReleaseCollection
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

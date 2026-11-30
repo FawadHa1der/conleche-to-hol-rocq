@@ -1,0 +1,39 @@
+{
+  "recorded_utc": "2026-11-30T15:18:29.749190+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceTypedRefModifyAcquisition",
+    "SourceSchedulerCounterTickProgress",
+    "SourceSchedulerReachableCounter",
+    "SourceSchedulerQueueActorCounterTicks",
+    "SourceSchedulerQueueActorCounterComplete",
+    "SourceSchedulerQueueActorReleaseEntry",
+    "SourceSchedulerQueueActorReleaseIteration",
+    "SourceSchedulerQueueActorReleaseCollection"
+  ],
+  "files": {
+    "rocq/SourceTypedRefModifyAcquisition.v": "3e28e84aedd4ea0393fbea4603157ddd048cc59a60d6818fbef582f0ad8607bd",
+    "rocq/SourceSchedulerCounterTickProgress.v": "39889e4a49e01f1bd121f02b77c1c6eb1e0cd25d4d9dcd728b4b4a69c69425ea",
+    "rocq/SourceSchedulerReachableCounter.v": "d7d6f5d31ae6e739ff1824c25d9958bb3c8ae73c96b1f748491e015cd3b8fa50",
+    "rocq/SourceSchedulerQueueActorCounterTicks.v": "6df675cdbb252af1d0c83dc9979cd90e8c101d1f0d2dd09e166922fd2335b852",
+    "rocq/SourceSchedulerQueueActorCounterComplete.v": "e501a8de01198e7cb1225419934f6833be866f20c36fad8a3842df16dd3a3e9d",
+    "rocq/SourceSchedulerQueueActorReleaseEntry.v": "ea593fa552af4f08275da5d7c5faadcd5981ac6df0c9b07c89a8a7a5f3b86c1b",
+    "rocq/SourceSchedulerQueueActorReleaseIteration.v": "194bf0445d5d1b1449397bcd541eb562103d526e58c2c538ccfc6f0e0e7b2acf",
+    "rocq/SourceSchedulerQueueActorReleaseCollection.v": "f382a74541a5ecbb254473dc2ef1caafb2dc758b7e8a6a6eca6293296f8aa6c0"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-release-collection-local-build.log",
+  "local_build_log_sha256": "4fafdf7b3921ce9008880082ff9d3977af5fde0434d072a48d7b4d0454ddfd73",
+  "scope": "The complete finite dependent-count collection loop now executes in the simultaneous scheduler. Every remaining dependency is read exactly once in source order, its actual indexed decrement completes, and its actual boolean reply is delivered once. The resulting source buffer is exactly the true replies in the newly appended scheduler receipt history. Physical reference validity and dependency/count-array bounds are derived from initialized scheduler history and the actual release frame. Pending modifiers can finish a prior reader or writer before using the actual acquired value; no sole-writer or invocation-time value premise is imposed on dependency counters. The loop preserves every queue actor control, raw deferred state and transaction, and restores this caller counter eligibility for every next iteration. Counter eligibility is proved at initialization, remains an explicit local entry invariant for subsequent release invocations, and is preserved by the collection loop. The active release frame and empty initial buffer remain source-stage entry conditions. The enclosing publication/worker placement and switch from collection to the already checked queue call remain open, as do contended queue-holder progress, whole worker/commit control, cursor/idle/stop/drain, native primitives, remaining HOL semantics, actual x64 validator/install/whole-file/native acceptance and final integrated fresh audits. The constructed paths establish existence, not unfair-schedule termination. Primitive laws and metatheory remain explicit; full_port_complete remains false.",
+  "audit": "All8 new modules independently kernel-checked with exact3498-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3506,
+    "new_targets": 8,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-release-collection-closure-checkpoint.json"
+  }
+}
