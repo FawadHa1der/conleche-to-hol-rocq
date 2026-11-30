@@ -3825,6 +3825,12 @@ coqc -R . ConLeche SourceDeferredPromiseLookup.v
 coqc -R . ConLeche SourceDeferredPromiseReadStable.v
 coqc -R . ConLeche SourceDeferredPromiseTrace.v
 coqc -R . ConLeche SourceDiagnosticPromiseReadTrace.v
+coqc -R . ConLeche SourcePromiseQueryProgram.v
+coqc -R . ConLeche SourcePromiseGuardQueries.v
+coqc -R . ConLeche SourcePromiseDiagnosticGuards.v
+coqc -R . ConLeche SourcePromiseValueQueries.v
+coqc -R . ConLeche SourcePromiseOwnPublicationView.v
+coqc -R . ConLeche SourcePromiseOrdinaryWorker.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7593,6 +7599,12 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceDeferredPromiseLookup \
   ConLeche.SourceDeferredPromiseReadStable \
   ConLeche.SourceDeferredPromiseTrace \
-  ConLeche.SourceDiagnosticPromiseReadTrace
+  ConLeche.SourceDiagnosticPromiseReadTrace \
+  ConLeche.SourcePromiseQueryProgram \
+  ConLeche.SourcePromiseGuardQueries \
+  ConLeche.SourcePromiseDiagnosticGuards \
+  ConLeche.SourcePromiseValueQueries \
+  ConLeche.SourcePromiseOwnPublicationView \
+  ConLeche.SourcePromiseOrdinaryWorker
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
