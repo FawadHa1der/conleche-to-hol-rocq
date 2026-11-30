@@ -1,0 +1,36 @@
+{
+  "recorded_utc": "2026-11-30T23:26:47.185192+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourcePromiseReadHistory",
+    "SourcePromiseArrayHistory",
+    "SourceDeferredPromiseLookup",
+    "SourceDeferredPromiseReadStable",
+    "SourceDeferredPromiseTrace",
+    "SourceDiagnosticPromiseReadTrace"
+  ],
+  "files": {
+    "rocq/SourcePromiseReadHistory.v": "379f9c37341708cbeb0236de28e4012e0129d0677a7d7ae200eca0a316ee3596",
+    "rocq/SourcePromiseArrayHistory.v": "fca519153030613690132bf1e2da8c1d31829e6d98119222270f119b5827538d",
+    "rocq/SourceDeferredPromiseLookup.v": "0adeefb8e4eda9b033f62afcc93dba1714d4a983460a66072ec55666d6cec5c8",
+    "rocq/SourceDeferredPromiseReadStable.v": "f86cfe110301580b55bb90228f358afe0c6770eeec9622af01b0e8d0b5d8feb9",
+    "rocq/SourceDeferredPromiseTrace.v": "a60792a7e1d5a2a701f850a23fde9b5a8c2e381b6fd841499c11824cb2614819",
+    "rocq/SourceDiagnosticPromiseReadTrace.v": "42d5850d767c7c6f46840341c213ff422c780afa6b4bbb814eb13c006de18dec"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-promise-read-trace-local-build.log",
+  "local_build_log_sha256": "c97bb411b46164a315e4aec5bb32f33e02f2d2af3536adbd7584d7599fac60d1",
+  "scope": "Actual result?.get/getD reads preserve the distinction between unresolved and dropped promises. Every completed read is retained by arbitrary actual promise-protocol interleavings, including later normal and cleanup resolution. Deferred constant and raw projection-table lookups test base membership and visibility before demanding the exact indexed slot; unresolved demanded slots block and cannot produce completed missing answers. Every completed lookup agrees with any logical slot view extending its observed resolutions. An actual interleaving read trace has one coherent final logical view, and that view is definitionally the diagnostic worker's existing promise snapshot; completed reads therefore provide exact SourceWorkerView answers, including gated table lookup. These are checked concrete lookup/effect semantics, not a proof that the complete checker evaluator has yet been projected to that trace. Full evaluator projection, source worker/commit control, generalized read-support replacing blanket prefix eligibility, abandonment/stop/task drain, persistent marking, native primitive/compiler/runtime/artifact acceptance, remaining HOL closure and final fresh integrated recursive audits remain open. Full-port completion remains false.",
+  "local_compiler_note": "All six targets passed with explicit o=5,4.25GiB RSS ceiling and2GiB available-memory floor; local log retains the repaired slot-length inference failure.",
+  "audit": "All6 new modules independently kernel-checked with exact3761-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3767,
+    "new_targets": 6,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-promise-read-trace-closure-checkpoint.json"
+  }
+}

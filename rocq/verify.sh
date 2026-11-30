@@ -3819,6 +3819,12 @@ coqc -R . ConLeche SourceInstallComputedArray.v
 coqc -R . ConLeche SourceInstallComputedCalls.v
 coqc -R . ConLeche SourceDiagnosticComputedPublication.v
 coqc -R . ConLeche SourceSchedulerComputedPacketRead.v
+coqc -R . ConLeche SourcePromiseReadHistory.v
+coqc -R . ConLeche SourcePromiseArrayHistory.v
+coqc -R . ConLeche SourceDeferredPromiseLookup.v
+coqc -R . ConLeche SourceDeferredPromiseReadStable.v
+coqc -R . ConLeche SourceDeferredPromiseTrace.v
+coqc -R . ConLeche SourceDiagnosticPromiseReadTrace.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7581,6 +7587,12 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceInstallComputedArray \
   ConLeche.SourceInstallComputedCalls \
   ConLeche.SourceDiagnosticComputedPublication \
-  ConLeche.SourceSchedulerComputedPacketRead
+  ConLeche.SourceSchedulerComputedPacketRead \
+  ConLeche.SourcePromiseReadHistory \
+  ConLeche.SourcePromiseArrayHistory \
+  ConLeche.SourceDeferredPromiseLookup \
+  ConLeche.SourceDeferredPromiseReadStable \
+  ConLeche.SourceDeferredPromiseTrace \
+  ConLeche.SourceDiagnosticPromiseReadTrace
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
