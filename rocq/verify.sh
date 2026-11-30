@@ -3697,6 +3697,23 @@ coqc -R . ConLeche SourceSchedulerCursorRecordFresh.v
 coqc -R . ConLeche SourceSchedulerNextReadyRecordCursor.v
 coqc -R . ConLeche SourceSchedulerNextReadyRecordIteration.v
 coqc -R . ConLeche SourceSchedulerWorkerNextReadyRecords.v
+coqc -R . ConLeche SourceSchedulerQueueActorEnqueueFrames.v
+coqc -R . ConLeche SourceSchedulerQueueActorEnqueueEntryFrame.v
+coqc -R . ConLeche SourceSchedulerQueueActorEnqueueTreeFrame.v
+coqc -R . ConLeche SourceSchedulerQueueActorUnlockFrame.v
+coqc -R . ConLeche SourceSchedulerQueueActorNotifyFrame.v
+coqc -R . ConLeche SourceSchedulerQueueActorEnqueueCriticalFrame.v
+coqc -R . ConLeche SourceSchedulerQueueActorEnqueueCallFrame.v
+coqc -R . ConLeche SourceSchedulerQueueActorCollectedFrame.v
+coqc -R . ConLeche SourceSchedulerQueueActorRetainedRelease.v
+coqc -R . ConLeche SourceSchedulerQueueActorReleaseReturn.v
+coqc -R . ConLeche SourceSchedulerReleaseRecordReply.v
+coqc -R . ConLeche SourceSchedulerReleaseRecordEntry.v
+coqc -R . ConLeche SourceSchedulerReleaseRecordCount.v
+coqc -R . ConLeche SourceSchedulerReleaseRecordIteration.v
+coqc -R . ConLeche SourceSchedulerReleaseRecordCollection.v
+coqc -R . ConLeche SourceSchedulerQueueActorRecordRelease.v
+coqc -R . ConLeche SourceSchedulerQueueActorReleaseResources.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7337,6 +7354,23 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceSchedulerCursorRecordFresh \
   ConLeche.SourceSchedulerNextReadyRecordCursor \
   ConLeche.SourceSchedulerNextReadyRecordIteration \
-  ConLeche.SourceSchedulerWorkerNextReadyRecords
+  ConLeche.SourceSchedulerWorkerNextReadyRecords \
+  ConLeche.SourceSchedulerQueueActorEnqueueFrames \
+  ConLeche.SourceSchedulerQueueActorEnqueueEntryFrame \
+  ConLeche.SourceSchedulerQueueActorEnqueueTreeFrame \
+  ConLeche.SourceSchedulerQueueActorUnlockFrame \
+  ConLeche.SourceSchedulerQueueActorNotifyFrame \
+  ConLeche.SourceSchedulerQueueActorEnqueueCriticalFrame \
+  ConLeche.SourceSchedulerQueueActorEnqueueCallFrame \
+  ConLeche.SourceSchedulerQueueActorCollectedFrame \
+  ConLeche.SourceSchedulerQueueActorRetainedRelease \
+  ConLeche.SourceSchedulerQueueActorReleaseReturn \
+  ConLeche.SourceSchedulerReleaseRecordReply \
+  ConLeche.SourceSchedulerReleaseRecordEntry \
+  ConLeche.SourceSchedulerReleaseRecordCount \
+  ConLeche.SourceSchedulerReleaseRecordIteration \
+  ConLeche.SourceSchedulerReleaseRecordCollection \
+  ConLeche.SourceSchedulerQueueActorRecordRelease \
+  ConLeche.SourceSchedulerQueueActorReleaseResources
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

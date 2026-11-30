@@ -1,0 +1,58 @@
+{
+  "recorded_utc": "2026-11-30T20:20:27.175294+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceSchedulerQueueActorEnqueueFrames",
+    "SourceSchedulerQueueActorEnqueueEntryFrame",
+    "SourceSchedulerQueueActorEnqueueTreeFrame",
+    "SourceSchedulerQueueActorUnlockFrame",
+    "SourceSchedulerQueueActorNotifyFrame",
+    "SourceSchedulerQueueActorEnqueueCriticalFrame",
+    "SourceSchedulerQueueActorEnqueueCallFrame",
+    "SourceSchedulerQueueActorCollectedFrame",
+    "SourceSchedulerQueueActorRetainedRelease",
+    "SourceSchedulerQueueActorReleaseReturn",
+    "SourceSchedulerReleaseRecordReply",
+    "SourceSchedulerReleaseRecordEntry",
+    "SourceSchedulerReleaseRecordCount",
+    "SourceSchedulerReleaseRecordIteration",
+    "SourceSchedulerReleaseRecordCollection",
+    "SourceSchedulerQueueActorRecordRelease",
+    "SourceSchedulerQueueActorReleaseResources"
+  ],
+  "files": {
+    "rocq/SourceSchedulerQueueActorEnqueueFrames.v": "2a08822362eb5f8506c96f71adc019d64f3873203d1bfd4d0d8f7f3db3d05034",
+    "rocq/SourceSchedulerQueueActorEnqueueEntryFrame.v": "699c69f729f4d2dfc4498a034fe1688cfad27b02af4b93c7b5509357cfdc2535",
+    "rocq/SourceSchedulerQueueActorEnqueueTreeFrame.v": "0bd60cb355168539e81b962f8cd70fa19d88ca5f509ccc82888786741ae78a84",
+    "rocq/SourceSchedulerQueueActorUnlockFrame.v": "6af48aef2eea9c38128a9aa2df8690fdafc5e49c99f5da819b5a20c3e105b56b",
+    "rocq/SourceSchedulerQueueActorNotifyFrame.v": "2c372c755d9aa44026e564cfafc68998d021cdbe380c711c36cfce804433eeec",
+    "rocq/SourceSchedulerQueueActorEnqueueCriticalFrame.v": "69d5a1f623e56d2988ef21860275d3a3b41a6542c7b11a5fd8cd6047b5f57fd9",
+    "rocq/SourceSchedulerQueueActorEnqueueCallFrame.v": "eeb4ed22ee3d57b91c64d384723cbb40a924676efeb41b1d97ebe85c8a982647",
+    "rocq/SourceSchedulerQueueActorCollectedFrame.v": "42367c8976424fb4a70104263c965cdb1a11018a4a2867b3ca09e31660b434fa",
+    "rocq/SourceSchedulerQueueActorRetainedRelease.v": "b69d46413e02352c20e2fffe94479025a6bb0a49646ebc9b4f4f6d6d2f8843d7",
+    "rocq/SourceSchedulerQueueActorReleaseReturn.v": "5be55a795b10b831c39b64329391dba182bd9d9e644cb1d49363453374adf095",
+    "rocq/SourceSchedulerReleaseRecordReply.v": "4312f743f1184e343d0f7397b7c078e689ce852543b00632dd699c22f0ed8dc8",
+    "rocq/SourceSchedulerReleaseRecordEntry.v": "8f7bc058fd5a37b38da0d5e81e958c1b88e281f86eca93ee9280f16203ca4a0d",
+    "rocq/SourceSchedulerReleaseRecordCount.v": "013708c71d1fae1cbf9d1da56c8e14b3cfe2b0b8690f8d5098f0571f4f178729",
+    "rocq/SourceSchedulerReleaseRecordIteration.v": "edc84ecc7c58e86cfb63d7ba92640f3cf00da13949ed8ec4eb9c1706d941d21c",
+    "rocq/SourceSchedulerReleaseRecordCollection.v": "8b966c310e70a927efd37f102990b4aa174f73b5d1935d28614e2331968cc5c1",
+    "rocq/SourceSchedulerQueueActorRecordRelease.v": "d206e98603c9a6a37387283b501c0b2c971fef451dd33b10f87bc8bf722d77a2",
+    "rocq/SourceSchedulerQueueActorReleaseResources.v": "817767854a3086331dc14c393b8eacf38074a6c35cc32f6c5287d203d7483a4a"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-release-resources-local-build.log",
+  "local_build_log_sha256": "50379d0f66468c790015b1e8f6f760e9b4a0bf8aa444cbf8ade6757f08f93775",
+  "scope": "The complete finite literal release now preserves the entire record array and cursor through every actual indexed dependency decrement and delivery. The actual collected queue call enqueues its exact source tail and retains only its returned head, finishes every requested notification and leaves the queue mutex unowned. A guarded return transition consumes precisely that optional returned head; it cannot discard any remaining ready dependency. Composition derives an empty reusable buffer, counter access, record access, free caller mutex phase and an unowned shared mutex at the next call boundary. All actual scheduler histories, delivered receipts and dependency order are retained. Record/counter availability at entry, an activated release frame and available queue mutex are explicit inputs. Complete repeated worker/commit source-control lowering, timing/live updates, out-of-order promise/prefix invariants, noMark=false persistent marking, complete waitDone/stop/task drain, native primitives, remaining HOL graph/service/declaration closure and actual x64 expected-K/validator/install/native acceptance remain open. Final fresh integrated recursive audits remain mandatory; no fairness theorem is asserted and full_port_complete remains false.",
+  "local_compiler_note": "All seventeen targets passed bounded compilation with explicit o=20 and 3.5GiB RSS ceiling, with 2GiB available-memory floor. Local proof-script repairs are retained in the evidence.",
+  "audit": "All17 new modules independently kernel-checked with exact3639-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3656,
+    "new_targets": 17,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-release-resources-closure-checkpoint.json"
+  }
+}
