@@ -3590,6 +3590,17 @@ coqc -R . ConLeche SourceSchedulerQueueActorIdlePath.v
 coqc -R . ConLeche SourceSchedulerQueueActorIdleResume.v
 coqc -R . ConLeche SourceSchedulerQueueActorNotifyAll.v
 coqc -R . ConLeche SourceSchedulerQueueActorStopNotify.v
+coqc -R . ConLeche SourceSchedulerStopWaitProtocol.v
+coqc -R . ConLeche SourceSchedulerStopWaitMutexProjection.v
+coqc -R . ConLeche SourceSchedulerStopWaitRefProjection.v
+coqc -R . ConLeche SourceSchedulerStopWaitState.v
+coqc -R . ConLeche SourceSchedulerStopWaitRefExecution.v
+coqc -R . ConLeche SourceSchedulerStopWaitRefSound.v
+coqc -R . ConLeche SourceSchedulerStopWaitMutexExecution.v
+coqc -R . ConLeche SourceSchedulerStopWaitMutexSound.v
+coqc -R . ConLeche SourceSchedulerStopWaitSleeping.v
+coqc -R . ConLeche SourceSchedulerStopWaitExecution.v
+coqc -R . ConLeche SourceSchedulerStopWaitPrimitiveTraces.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7123,6 +7134,17 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceSchedulerQueueActorIdlePath \
   ConLeche.SourceSchedulerQueueActorIdleResume \
   ConLeche.SourceSchedulerQueueActorNotifyAll \
-  ConLeche.SourceSchedulerQueueActorStopNotify
+  ConLeche.SourceSchedulerQueueActorStopNotify \
+  ConLeche.SourceSchedulerStopWaitProtocol \
+  ConLeche.SourceSchedulerStopWaitMutexProjection \
+  ConLeche.SourceSchedulerStopWaitRefProjection \
+  ConLeche.SourceSchedulerStopWaitState \
+  ConLeche.SourceSchedulerStopWaitRefExecution \
+  ConLeche.SourceSchedulerStopWaitRefSound \
+  ConLeche.SourceSchedulerStopWaitMutexExecution \
+  ConLeche.SourceSchedulerStopWaitMutexSound \
+  ConLeche.SourceSchedulerStopWaitSleeping \
+  ConLeche.SourceSchedulerStopWaitExecution \
+  ConLeche.SourceSchedulerStopWaitPrimitiveTraces
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

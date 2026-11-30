@@ -1,0 +1,83 @@
+BUILD SourceSchedulerStopWaitProtocol
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 361084
+BUILD SourceSchedulerStopWaitMutexProjection
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.78 peakKiB 1506020
+BUILD SourceSchedulerStopWaitRefProjection
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.25 peakKiB 1506020
+BUILD SourceSchedulerStopWaitState
+Closed under the global context
+EXIT 0 seconds 3.77 peakKiB 1506736
+BUILD SourceSchedulerStopWaitRefExecution
+File "./SourceSchedulerStopWaitRefExecution.v", line 15, characters 47-57:
+Error: The reference C.ReadStop was not found in the current environment.
+
+EXIT 1 seconds 4.02 peakKiB 1506736
+BUILD SourceSchedulerStopWaitRefExecution
+EXIT 0 seconds 3.77 peakKiB 1506588
+BUILD SourceSchedulerStopWaitRefSound
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.78 peakKiB 1508716
+BUILD SourceSchedulerStopWaitMutexExecution
+Closed under the global context
+EXIT 0 seconds 3.77 peakKiB 1508716
+BUILD SourceSchedulerStopWaitMutexSound
+File "./SourceSchedulerStopWaitMutexSound.v", line 36, characters 65-76:
+Error:
+In environment
+w, n : nat
+Different : w <> n
+s : E.S.State
+H : E.S.notifier s = E.C.Notify
+Valid : S.M.Valid (S.mutex s)
+Unable to unify
+ "Some
+    {|
+      MP.C.stopped := E.S.flag s;
+      MP.C.owner := S.MP.owner w n (E.M.notify_all (E.S.mutex s));
+      MP.C.worker := E.notified (E.S.worker s);
+      MP.C.notifier := E.C.Finished
+    |}"
+with
+ "Some
+    {|
+      MP.C.stopped := S.flag s;
+      MP.C.owner := S.MP.owner w n (S.mutex s);
+      MP.C.worker :=
+        match S.worker s with
+        | S.C.Acquire => S.C.Acquire
+        | S.C.ReadStop => S.C.ReadStop
+        | S.C.ReadTrue => S.C.ReadTrue
+        | S.C.ReadFalse => S.C.ReadFalse
+        | S.C.ReadCount => S.C.ReadCount
+        | S.C.Wait => S.C.Wait
+        | S.C.Unlock => S.C.Unlock
+        | S.C.Again => S.C.Again
+        | _ => S.C.Reacquire
+        end;
+      MP.C.notifier := S.C.Finished
+    |}".
+
+EXIT 1 seconds 3.79 peakKiB 1504968
+BUILD SourceSchedulerStopWaitMutexSound
+Closed under the global context
+EXIT 0 seconds 4.02 peakKiB 1521004
+BUILD SourceSchedulerStopWaitSleeping
+Closed under the global context
+EXIT 0 seconds 3.77 peakKiB 1521004
+BUILD SourceSchedulerStopWaitExecution
+Closed under the global context
+EXIT 0 seconds 4.02 peakKiB 1556212
+BUILD SourceSchedulerStopWaitPrimitiveTraces
+File "./SourceSchedulerStopWaitPrimitiveTraces.v", line 50, characters 79-81:
+Error: The variable H0 was not found in the current environment.
+
+EXIT 1 seconds 4.02 peakKiB 1587216
+BUILD SourceSchedulerStopWaitPrimitiveTraces
+Closed under the global context
+EXIT 0 seconds 4.02 peakKiB 1588124

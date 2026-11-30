@@ -1,0 +1,45 @@
+{
+  "recorded_utc": "2026-11-30T17:03:32.215392+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceSchedulerStopWaitProtocol",
+    "SourceSchedulerStopWaitMutexProjection",
+    "SourceSchedulerStopWaitRefProjection",
+    "SourceSchedulerStopWaitState",
+    "SourceSchedulerStopWaitRefExecution",
+    "SourceSchedulerStopWaitRefSound",
+    "SourceSchedulerStopWaitMutexExecution",
+    "SourceSchedulerStopWaitMutexSound",
+    "SourceSchedulerStopWaitSleeping",
+    "SourceSchedulerStopWaitExecution",
+    "SourceSchedulerStopWaitPrimitiveTraces"
+  ],
+  "files": {
+    "rocq/SourceSchedulerStopWaitProtocol.v": "e347e494eeb3b9ddfe0911361172ee2eadeff7c2ea177b308304c7371594cb77",
+    "rocq/SourceSchedulerStopWaitMutexProjection.v": "98a575fe8ac818e83b49ca192ef140f493734c5feb1289696ccf2711c532effb",
+    "rocq/SourceSchedulerStopWaitRefProjection.v": "3f46a0ef017cbe89519663d952a6d467e5a756f2b493258516286a778e1c8665",
+    "rocq/SourceSchedulerStopWaitState.v": "60acbf865a212c338c322a86f1c19644966ff58ac4cc3c0ad0cb261561ca595e",
+    "rocq/SourceSchedulerStopWaitRefExecution.v": "c7ab6db48df5dca10e65475fc34ffc2a4622ee780ee9c4f5f9b770742a52dbd7",
+    "rocq/SourceSchedulerStopWaitRefSound.v": "ccdc85fad6dabb3486aa11c95d0f5a9c811012f66e3898f8705b740d3810c75c",
+    "rocq/SourceSchedulerStopWaitMutexExecution.v": "54ae6a06a62cc4e9b722f575ef96f21220934b53ab2772a472b8cf59caeb11b8",
+    "rocq/SourceSchedulerStopWaitMutexSound.v": "9ec800e3c73a7a5cfdbfdff1c74af9cebeb7ec998086aa1add9efb66f3b0c787",
+    "rocq/SourceSchedulerStopWaitSleeping.v": "60061bb5a8f18f5aeaf805a37408194a6d435fd99288175e7f59c10e47e8ad35",
+    "rocq/SourceSchedulerStopWaitExecution.v": "fcb5c34c4a5242b30626dab0f64c77e1ceb809d49d8ab4736265137d4ef40eba",
+    "rocq/SourceSchedulerStopWaitPrimitiveTraces.v": "a9f84b1b7dc55efd12d726b2713e5c7b71d9b571ef3de409adb6c20767c19364"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-concrete-stop-wait-local-build.log",
+  "local_build_log_sha256": "d4312e03d0cd20a61428c50de672fa3b6c6bea7d9406f2aeeb8b818cf39af234",
+  "scope": "The selected stop/wait handshake now executes actual polymorphic stop/count references and the actual value-level shared mutex, allowing other callers, other mutex owners, spurious and external wakeups, and repeated idle attempts. The control keeps a completed false stop reply separate from its later branch; the wait decision uses an actual count reply. Every reference and mutex transition projects to the exhaustively checked finite source-order certificate, and actual sleeper registration agrees with its control phase. The initialized interleaved execution proves that the selected worker cannot be sleeping in any state after the stop notifier finishes. Erasing control produces actual stop-reference, count-reference and mutex traces. This is safety for the concrete handshake model, not yet a projection from the complete shared worker/commit program or a native condition-variable theorem. Complete worker/commit placement, cursor/counter/publication/commit-wait integration, counter eligibility and buffer lifecycle, contended progress, optional unresolved-promise walk and task drain, native primitives, remaining HOL semantics, actual x64 whole-file/native acceptance and final integrated fresh recursive audits remain open. Primitive laws and metatheory remain explicit; full_port_complete remains false.",
+  "audit": "All11 new modules independently kernel-checked with exact3532-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3543,
+    "new_targets": 11,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-concrete-stop-wait-closure-checkpoint.json"
+  }
+}
