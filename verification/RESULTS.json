@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-30T16:24:04.459626+00:00",
+  "recorded_utc": "2026-11-30T16:31:57.744251+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -4930,12 +4930,19 @@
       "log": "logs/rocq-stop-idle-decision-closure-target-kernel.log",
       "manifest": "logs/rocq-stop-idle-decision-closure-checkpoint.json",
       "scope": "The actual scheduler stop reference now supports arbitrary overlapping source gets and set-true calls with a checked monotone exchange history. After a true store, subsequent read-release events retain true; older replies are not reinterpreted as current values. Source get and set calls have finite concrete tick paths without global reference quiescence. Literal nextReady control now records stop/pop/cursor/decrement/lock/condition-wait/reacquire/unlock order, preserves its count-index bounds, and keeps the saturated claim low=n+1, high=n. Its locked stop/count decision is connected to actual stop-reference replies and the concrete held-mutex count-read path: true skips deferredN, false uses the retained count and selects wait exactly for zero, with the full mutex unchanged. The control is a transcription with call-result events; complete execution placement, cursor/counter and publication/commit-handshake integration, counter eligibility and buffer lifecycle, contended progress, stop-notification/drain, native primitives, remaining HOL semantics, actual x64 whole-file/native acceptance and final integrated fresh recursive audits remain open. Primitive laws and metatheory remain explicit; full_port_complete remains false.\n"
+    },
+    "rocq_complete_idle_path_closure": {
+      "command": "Verify3524 prior source/object pairs and703 libraries, compile5 additions and kernel-check every new target; combined closure3529",
+      "exit_code": 0,
+      "log": "logs/rocq-complete-idle-path-closure-target-kernel.log",
+      "manifest": "logs/rocq-complete-idle-path-closure-checkpoint.json",
+      "scope": "The complete finite nextReady idle branch now connects actual mutex request/acquisition, the real stop get, optional deferredN get, and atomic wait or unlock. Successful acquisition derives no active queue transaction from the actual free owner, rather than adding a source guard. Both reads retain their actual replies and preserve the entire mutex; true stop skips the count read, and the real zero-count branch releases ownership and registers the worker as sleeping. The other branch releases the worker to recheck stop. Every ambient history and the composed idle branch expand to the actual shared scheduler protocol. This constructive endpoint starts with an available mutex and ends at sleeping registration or release; no wakeup, fairness or complete worker termination is asserted. Wake/reacquisition and stop-notification handshake, whole worker/commit placement, cursor/counter/publication/commit-wait integration, counter eligibility and buffer lifecycle, contended progress/drain, native primitives, remaining HOL semantics, actual x64 whole-file/native acceptance and final integrated fresh recursive audits remain open. Primitive laws and metatheory remain explicit; full_port_complete remains false.\n"
     }
   },
   "latest_source_sha256": {
     ".gitignore": "3825cfb3882e456a024b27ef8b7ae3db89a92ee9a13c1acaa6f24dbb42c3b810",
-    "rocq/verify.sh": "bd3d3d7aa84ee22a6af41c22bf250b543457253b953029fb59303c045d4f9893",
-    "rocq/_CoqProject": "b40339bded3e12739db5a87061b392f6eb23b6a34577388ce9e356ddb50c9728",
+    "rocq/verify.sh": "eb896f7b1e779099a4d2d63d3f7b6f95a7a3bbd71c22c348200df5aa316ed387",
+    "rocq/_CoqProject": "9b8b20866fb565050d16551bbd3e6c68057fb1782d236329ed61b737b342e99b",
     "hol-light/build_foundation.sh": "e5243ecd343c6bfec2736918a9c5a7112302cc3e21e96c2b4a2dd22ef595acdd",
     "hol-light/verify.sh": "daf07f234e5d5e19c1d0fb819818c3e4fe4d93b42b0b0f1d04b38aecdcd78a61",
     "hol-light/core_audit.ml": "ff48110179e5731ae4a56aaac6aca230e27392e08b39463342a40e8dca1ea925",
@@ -15133,7 +15140,12 @@
     "rocq/AguaLInductiveContains.v": "8018d5bb5f901ed0e7655dd3a187f0ffba9b11c199795087ae2789ee507e9793",
     "rocq/AguaLInductiveNodup.v": "f271b7625b33d1c47978d1972e49be1ffabb08d372dd72df366233990c6ecb96",
     "verification/x64/checker-front-inductive-validator-duplicates-checkpoint.json": "652df07e0031a0b974062dd8b374a6263041c70ac96cab0e61eeaf946309fd27",
-    "verification/logs/checker-front-inductive-validator-duplicates-target-kernel.log": "d063ee715098b0a859a72528620b93c92ee2cded552d59ab01514b049a4838a9"
+    "verification/logs/checker-front-inductive-validator-duplicates-target-kernel.log": "d063ee715098b0a859a72528620b93c92ee2cded552d59ab01514b049a4838a9",
+    "rocq/SourceSchedulerIdleMutexFacts.v": "188706719b0a15da20a76e9b8fa8fd9e4ed5b6aea012436e4914c29da58774df",
+    "rocq/SourceSchedulerQueueActorIdleEntry.v": "e7fc62dc8dfb0b95edacb13c9fa87fb53a7f04e30f389989d910992317a5bdd1",
+    "rocq/SourceSchedulerQueueActorIdleExit.v": "11f8b98042652484ee9d30b1e6953f4f59d71204fdfe8535973118f30071e74d",
+    "rocq/SourceSchedulerQueueActorAmbientProjection.v": "425e22fe16b9a0e09fa29e7f22451a623d78bf762f75a696f9ce0e62c467bc01",
+    "rocq/SourceSchedulerQueueActorIdlePath.v": "7e81df78057fe84842e14e37bbb23b5c40c9c0843dc52a56a6f414ee2d2701f2"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -18660,8 +18672,13 @@
     "rocq/SourceSchedulerStopProgress.v": "3f1d545eb406fcf6de700274ade13a1c22041cc0707495a7e41baf906222b462",
     "rocq/SourceSchedulerNextReadyControl.v": "ef708011d2492a9a2b6622827810bdf15381726ffa5f3bec6ce626ddd4bc9a5e",
     "rocq/SourceSchedulerQueueActorIdleDecision.v": "072f56fb02c03cba73a141cbec8624962ecdbd7ecede476f882c4a3b049a95b7",
-    "rocq/verify.sh": "bd3d3d7aa84ee22a6af41c22bf250b543457253b953029fb59303c045d4f9893",
-    "rocq/_CoqProject": "b40339bded3e12739db5a87061b392f6eb23b6a34577388ce9e356ddb50c9728"
+    "rocq/SourceSchedulerIdleMutexFacts.v": "188706719b0a15da20a76e9b8fa8fd9e4ed5b6aea012436e4914c29da58774df",
+    "rocq/SourceSchedulerQueueActorIdleEntry.v": "e7fc62dc8dfb0b95edacb13c9fa87fb53a7f04e30f389989d910992317a5bdd1",
+    "rocq/SourceSchedulerQueueActorIdleExit.v": "11f8b98042652484ee9d30b1e6953f4f59d71204fdfe8535973118f30071e74d",
+    "rocq/SourceSchedulerQueueActorAmbientProjection.v": "425e22fe16b9a0e09fa29e7f22451a623d78bf762f75a696f9ce0e62c467bc01",
+    "rocq/SourceSchedulerQueueActorIdlePath.v": "7e81df78057fe84842e14e37bbb23b5c40c9c0843dc52a56a6f414ee2d2701f2",
+    "rocq/verify.sh": "eb896f7b1e779099a4d2d63d3f7b6f95a7a3bbd71c22c348200df5aa316ed387",
+    "rocq/_CoqProject": "9b8b20866fb565050d16551bbd3e6c68057fb1782d236329ed61b737b342e99b"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",
@@ -20661,7 +20678,7 @@
     "kernel_log_sha256": "f738b5fd4b6396170b63760aa457c2adbc91673c2d656fd543117822bf4eb6e1"
   },
   "current_checked_boundaries": {
-    "rocq_main": "logs/rocq-stop-idle-decision-closure-checkpoint.json",
+    "rocq_main": "logs/rocq-complete-idle-path-closure-checkpoint.json",
     "hol_generated_semantics": "logs/hol-named-recursor-full-checkpoint.json",
     "hol_corrected_prelude": "logs/hol-corrected-foundation-prelude-checkpoint.json",
     "x64_generic": "x64/front-line-rec-checkpoint.json",
