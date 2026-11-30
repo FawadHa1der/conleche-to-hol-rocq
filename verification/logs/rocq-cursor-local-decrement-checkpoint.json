@@ -1,0 +1,35 @@
+{
+  "recorded_utc": "2026-11-30T17:14:28.502667+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceSchedulerQueueActorCounterCursorTicks",
+    "SourceSchedulerQueueActorCursorReply",
+    "SourceSchedulerQueueActorCursorCount",
+    "SourceSchedulerQueueActorCursorEntry",
+    "SourceSchedulerQueueActorCursorConsume",
+    "SourceSchedulerQueueActorCursorLocal"
+  ],
+  "files": {
+    "rocq/SourceSchedulerQueueActorCounterCursorTicks.v": "a630777a347c88987e1aa26b808a5a582ae3aca579fb7afabb1377f1fc954d31",
+    "rocq/SourceSchedulerQueueActorCursorReply.v": "c6d56cbf690550bc3af629b84bf6d579f267fb64c8e632a876e695a9240771b9",
+    "rocq/SourceSchedulerQueueActorCursorCount.v": "cce6add1f215a5861380f39611ee187fdaeefa2afa1ea9e1344b8099e73d7173",
+    "rocq/SourceSchedulerQueueActorCursorEntry.v": "356098d4fad0e6eaa6ce6815a096b809519206e61307dbf681414b15672b6bfa",
+    "rocq/SourceSchedulerQueueActorCursorConsume.v": "91cb4ad3adfd9991ac07331839fd30702e4ab9d5400ed4b41d7a0ca4f5ced3bb",
+    "rocq/SourceSchedulerQueueActorCursorLocal.v": "18b73c937518314c2ebe889fa5d7aa9c96dc155c4f3e69996c99d182bd219447"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-cursor-local-decrement-local-build.log",
+  "local_build_log_sha256": "9ee507477233212d5e74eb2af009d18376c8271400af7565640d98fdd0392ad7",
+  "scope": "The existing-local-block branch of nextReady now runs inside the ambient shared queue/scheduler execution. Actual cursor consumption determines the record, initialized shared invariants derive its count-array bounds, and its real indexed decrement returns the readiness used by the literal source control. The reply is delivered directly to the worker; all release buffers are preserved. Counter completion preserves the consumed cursor and restores the caller counter eligibility. The exact updated lo/hi, source SelectLocal/Decremented decisions, private queue return control and free mutex phase are derived. The separately audited concrete stop/wait handshake excludes sleeping after notification. Fresh cursor claim and saturated branches, enclosing full nextReady/worker/commit placement, publication/commit-wait integration, initial and cross-call counter eligibility and buffer lifecycle, contended progress, optional unresolved-promise walk and task drain, native primitives, remaining HOL semantics, actual x64 whole-file/native acceptance and final fresh integrated recursive audits remain open. Primitive laws and metatheory remain explicit; full_port_complete remains false.",
+  "audit": "All6 new modules independently kernel-checked with exact3543-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3549,
+    "new_targets": 6,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-cursor-local-decrement-closure-checkpoint.json"
+  }
+}

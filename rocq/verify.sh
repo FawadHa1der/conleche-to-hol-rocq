@@ -3601,6 +3601,12 @@ coqc -R . ConLeche SourceSchedulerStopWaitMutexSound.v
 coqc -R . ConLeche SourceSchedulerStopWaitSleeping.v
 coqc -R . ConLeche SourceSchedulerStopWaitExecution.v
 coqc -R . ConLeche SourceSchedulerStopWaitPrimitiveTraces.v
+coqc -R . ConLeche SourceSchedulerQueueActorCounterCursorTicks.v
+coqc -R . ConLeche SourceSchedulerQueueActorCursorReply.v
+coqc -R . ConLeche SourceSchedulerQueueActorCursorCount.v
+coqc -R . ConLeche SourceSchedulerQueueActorCursorEntry.v
+coqc -R . ConLeche SourceSchedulerQueueActorCursorConsume.v
+coqc -R . ConLeche SourceSchedulerQueueActorCursorLocal.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7145,6 +7151,12 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceSchedulerStopWaitMutexSound \
   ConLeche.SourceSchedulerStopWaitSleeping \
   ConLeche.SourceSchedulerStopWaitExecution \
-  ConLeche.SourceSchedulerStopWaitPrimitiveTraces
+  ConLeche.SourceSchedulerStopWaitPrimitiveTraces \
+  ConLeche.SourceSchedulerQueueActorCounterCursorTicks \
+  ConLeche.SourceSchedulerQueueActorCursorReply \
+  ConLeche.SourceSchedulerQueueActorCursorCount \
+  ConLeche.SourceSchedulerQueueActorCursorEntry \
+  ConLeche.SourceSchedulerQueueActorCursorConsume \
+  ConLeche.SourceSchedulerQueueActorCursorLocal
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

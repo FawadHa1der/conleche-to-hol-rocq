@@ -1,0 +1,50 @@
+(** A pending nextReady decCount completes with its actual boolean reply
+    delivered directly to its caller; every release buffer is preserved. All counter validity is
+    derived from initialized scheduler history; no value/reply oracle is
+    assumed. Other queue actors keep their private continuations. *)
+From Stdlib Require Import Lists.List Arith.PeanoNat.
+From ConLeche Require Import SourceTypedRefProtocol SourceSchedulerCounterCells SourceSchedulerCounterTickProgress
+ SourceSchedulerQueueActorCounterCursorTicks SourceSchedulerQueueActorCursorReply SourceSchedulerQueueActorCounterTicks SourceSchedulerReachableCounter SourceSchedulerGlobalState
+ SourceSchedulerQueueActorState SourceSchedulerQueueActorExecution SourceSchedulerQueueActorPaths
+ SourceSchedulerRawDeferredState SourceSchedulerRoutedState SourceSchedulerCountCalls.
+Import ListNotations.
+Unset Implicit Arguments.
+Module SourceSchedulerQueueActorCursorCount.
+Section Payload.
+Context(V:Type).
+Theorem pending hash base gate ds jobs s key cell who:
+ SourceSchedulerQueueActorState.Valid V hash base gate ds jobs s->SourceSchedulerQueueActorState.Quiet V s->
+ nth_error(SourceSchedulerGlobalState.counts V(SourceSchedulerQueueActorCounterTicks.scheduler V s))key=Some cell->
+ SourceTypedRefProtocol.threads(SourceSchedulerCounterTickProgress.reference cell)who=SourceTypedRefProtocol.WaitingModify SourceSchedulerCountCalls.decrement->exists out actual,
+ SourceSchedulerQueueActorExecution.Runs V hash base gate ds jobs s out /\ SourceSchedulerQueueActorState.Valid V hash base gate ds jobs out /\ SourceSchedulerQueueActorState.Quiet V out /\
+ SourceSchedulerQueueActorCounterTicks.Frames V s out /\
+ SourceSchedulerRoutedState.buffers V(SourceSchedulerQueueActorCounterTicks.routing V out)=SourceSchedulerRoutedState.buffers V(SourceSchedulerQueueActorCounterTicks.routing V s) /\
+ SourceSchedulerQueueActorCounterTicks.Locals V s out /\ SourceSchedulerQueueActorCounterTicks.Physical V s out /\ SourceSchedulerQueueActorCounterTicks.OtherCounts V key s out /\
+ (exists final,nth_error(SourceSchedulerGlobalState.counts V(SourceSchedulerQueueActorCounterTicks.scheduler V out))key=Some final /\ SourceTypedRefProtocol.threads(SourceSchedulerCounterTickProgress.reference final)who=SourceTypedRefProtocol.Returned(inr(actual-1))) /\
+ (exists index,SourceSchedulerQueueActorCounterTicks.receipts V out=SourceSchedulerQueueActorCounterTicks.receipts V s++[(key,(index,(actual-1)=?0))]) /\ SourceSchedulerGlobalState.cursor V(SourceSchedulerQueueActorCounterTicks.scheduler V out)=SourceSchedulerGlobalState.cursor V(SourceSchedulerQueueActorCounterTicks.scheduler V s).
+Proof.
+ intros Valid Quiet At Waiting.
+ pose proof(proj1(proj1(SourceSchedulerQueueActorState.shared_valid V hash base gate ds jobs s Valid)))as History.
+ destruct(SourceSchedulerReachableCounter.good V hash base gate ds jobs _ _ _ key cell History At)as[CellValid[value Good]].
+ destruct(SourceSchedulerCounterTickProgress.pending cell who value CellValid Good Waiting)as[prefix[actual[index[final[[returned[Ticks Delivered]][Bound[FinalValid Reply]]]]]]].
+ destruct(SourceSchedulerQueueActorCounterCursorTicks.ticks V hash base gate ds jobs cell _ returned Ticks s key At)as[mid[Run[MidAt[Frames1[Buffers1[Locals1[Physical1[Others1[Receipts1 Cursor1]]]]]]]]].
+ destruct(SourceSchedulerQueueActorCursorReply.receive V hash base gate ds jobs mid key returned who final index((actual-1)=?0)MidAt Delivered)
+ as[out[Last[LastAt[Frames2[Buffers2[Locals2[Physical2[Others2[Receipts2 Cursor2]]]]]]]]].
+ assert(Execution:SourceSchedulerQueueActorExecution.Runs V hash base gate ds jobs s out).
+ { eapply SourceSchedulerQueueActorPaths.append;[exact Run|eapply SourceSchedulerQueueActorExecution.more;[exact Last|constructor]]. }
+ destruct(SourceSchedulerQueueActorExecution.history V hash base gate ds jobs s out Execution Valid Quiet)as[After[Ready Raw]].
+ exists out,actual;split;[exact Execution|split;[exact After|split;[exact Ready|split]]].
+ - unfold SourceSchedulerQueueActorCounterTicks.Frames in *;rewrite Frames2;exact Frames1.
+ - change(SourceSchedulerRoutedState.buffers V(SourceSchedulerQueueActorCounterTicks.routing V mid)=SourceSchedulerRoutedState.buffers V(SourceSchedulerQueueActorCounterTicks.routing V s))in Buffers1.
+   change(SourceSchedulerQueueActorCounterTicks.receipts V mid=SourceSchedulerQueueActorCounterTicks.receipts V s)in Receipts1.
+   split;[rewrite Buffers2,Buffers1;reflexivity|split].
+   + intro actor;rewrite Locals2;apply Locals1.
+   + split.
+     * destruct Physical1 as[Raw1 Tx1];destruct Physical2 as[Raw2 Tx2];split;[rewrite Raw2;exact Raw1|rewrite Tx2;exact Tx1].
+     * split;[intros other Different;rewrite Others2 by exact Different;apply Others1;exact Different|split].
+       -- exists final;split;assumption.
+       -- split;[exists index;rewrite Receipts2,Receipts1;reflexivity|rewrite Cursor2;exact Cursor1].
+Qed.
+End Payload.
+End SourceSchedulerQueueActorCursorCount.
+Print Assumptions SourceSchedulerQueueActorCursorCount.pending.
