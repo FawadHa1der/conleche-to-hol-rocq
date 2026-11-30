@@ -1,0 +1,34 @@
+{
+  "recorded_utc": "2026-11-30T22:19:06.407997+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceTypedRefAvailableFrames",
+    "SourceInstallPublishObservers",
+    "SourceSchedulerQueueActorPublishObservers",
+    "SourceDiagnosticPublicationObservers",
+    "SourceParallelPublicationHandoff"
+  ],
+  "files": {
+    "rocq/SourceTypedRefAvailableFrames.v": "2a11a4d0e62732f30bbd9d7f79fa04775aaf0a1dfbcde2f6b8048d9d73e1404f",
+    "rocq/SourceInstallPublishObservers.v": "95eb2e2527cdd2c945c9d62aee19e69d901a46f199ccdb600927dfc40ff59a91",
+    "rocq/SourceSchedulerQueueActorPublishObservers.v": "78ecb179ec3fed7320543c678a351c35b896840743642044f73f2f6a0625c3a5",
+    "rocq/SourceDiagnosticPublicationObservers.v": "8151ceca3370c759dcc3078772e187e5625e1a479f99411b028c17ae81d9ef08",
+    "rocq/SourceParallelPublicationHandoff.v": "87da54cbc4b3be125bae44d6cc10daa9018fd8200a044a99e58f3fa01672fc77"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-publication-wait-handoff-local-build.log",
+  "local_build_log_sha256": "24f8b0fec54abf7e790d0e8db6e72b1f1763ec9445118f4546f3e233d1dff832",
+  "scope": "Actual typed-reference ticks preserve every previously idle/returned observer; foreign invocation preserves their availability as well. The concrete set(done) execution and its indexed shared-scheduler lift now retain all previously available record readers. Computed promise/packet publication therefore derives the sleeping commit reader resources from its pre-publication state and exact shared frames. The actual publication-to-notification/reacquisition/waitDone-return composition returns the exact expected computed packet, preserves checked shared history and derives reusable commit/reference resources. No reader-readiness or packet-correctness premise is supplied at the intermediate published state. Existing initial claim/fresh-promise and logical-prefix eligibility, caller references/mutex availability and clock replies remain explicit inputs. The installer dependency-release tail after this interleaving, arbitrary source-control interleavings and repeated worker/commit control, logical view-prefix/read-support and abandonment invariants, persistent marking, stop/task drain, native primitive/compiler/runtime/artifact acceptance, remaining HOL graph/service/declaration closure and final fresh recursive audits remain open. This is an actual finite execution theorem; no fairness, universal termination or full-port completion is asserted.",
+  "local_compiler_note": "All five targets passed with explicit o=5,4.25GiB RSS ceiling and2GiB available-memory floor; local log retains repaired dependency-name and proof-syntax failures.",
+  "audit": "All5 new modules independently kernel-checked with exact3725-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3730,
+    "new_targets": 5,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-publication-wait-handoff-closure-checkpoint.json"
+  }
+}

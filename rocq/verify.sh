@@ -3783,6 +3783,11 @@ coqc -R . ConLeche SourceParallelWaitWake.v
 coqc -R . ConLeche SourceParallelWaitAnnouncement.v
 coqc -R . ConLeche SourceParallelWaitResume.v
 coqc -R . ConLeche SourceParallelWaitStart.v
+coqc -R . ConLeche SourceTypedRefAvailableFrames.v
+coqc -R . ConLeche SourceInstallPublishObservers.v
+coqc -R . ConLeche SourceSchedulerQueueActorPublishObservers.v
+coqc -R . ConLeche SourceDiagnosticPublicationObservers.v
+coqc -R . ConLeche SourceParallelPublicationHandoff.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7509,6 +7514,11 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceParallelWaitWake \
   ConLeche.SourceParallelWaitAnnouncement \
   ConLeche.SourceParallelWaitResume \
-  ConLeche.SourceParallelWaitStart
+  ConLeche.SourceParallelWaitStart \
+  ConLeche.SourceTypedRefAvailableFrames \
+  ConLeche.SourceInstallPublishObservers \
+  ConLeche.SourceSchedulerQueueActorPublishObservers \
+  ConLeche.SourceDiagnosticPublicationObservers \
+  ConLeche.SourceParallelPublicationHandoff
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
