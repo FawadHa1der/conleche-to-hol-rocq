@@ -3813,6 +3813,12 @@ coqc -R . ConLeche SourceTypedRefHistoryReply.v
 coqc -R . ConLeche SourceInstallReplyOrigin.v
 coqc -R . ConLeche SourceInstallArrayPacketOrigin.v
 coqc -R . ConLeche SourceSchedulerQueueActorPacketOrigin.v
+coqc -R . ConLeche SourceInstallExpectedPacket.v
+coqc -R . ConLeche SourceInstallComputedControl.v
+coqc -R . ConLeche SourceInstallComputedArray.v
+coqc -R . ConLeche SourceInstallComputedCalls.v
+coqc -R . ConLeche SourceDiagnosticComputedPublication.v
+coqc -R . ConLeche SourceSchedulerComputedPacketRead.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7569,6 +7575,12 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceTypedRefHistoryReply \
   ConLeche.SourceInstallReplyOrigin \
   ConLeche.SourceInstallArrayPacketOrigin \
-  ConLeche.SourceSchedulerQueueActorPacketOrigin
+  ConLeche.SourceSchedulerQueueActorPacketOrigin \
+  ConLeche.SourceInstallExpectedPacket \
+  ConLeche.SourceInstallComputedControl \
+  ConLeche.SourceInstallComputedArray \
+  ConLeche.SourceInstallComputedCalls \
+  ConLeche.SourceDiagnosticComputedPublication \
+  ConLeche.SourceSchedulerComputedPacketRead
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
