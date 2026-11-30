@@ -3607,6 +3607,13 @@ coqc -R . ConLeche SourceSchedulerQueueActorCursorCount.v
 coqc -R . ConLeche SourceSchedulerQueueActorCursorEntry.v
 coqc -R . ConLeche SourceSchedulerQueueActorCursorConsume.v
 coqc -R . ConLeche SourceSchedulerQueueActorCursorLocal.v
+coqc -R . ConLeche SourceSchedulerQueueActorCursorTicks.v
+coqc -R . ConLeche SourceSchedulerQueueActorCursorPending.v
+coqc -R . ConLeche SourceSchedulerQueueActorCursorClaim.v
+coqc -R . ConLeche SourceSchedulerQueueActorCursorSaturated.v
+coqc -R . ConLeche SourceSchedulerQueueActorCursorFrames.v
+coqc -R . ConLeche SourceSchedulerQueueActorCursorSelect.v
+coqc -R . ConLeche SourceSchedulerQueueActorCursorFresh.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7157,6 +7164,13 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceSchedulerQueueActorCursorCount \
   ConLeche.SourceSchedulerQueueActorCursorEntry \
   ConLeche.SourceSchedulerQueueActorCursorConsume \
-  ConLeche.SourceSchedulerQueueActorCursorLocal
+  ConLeche.SourceSchedulerQueueActorCursorLocal \
+  ConLeche.SourceSchedulerQueueActorCursorTicks \
+  ConLeche.SourceSchedulerQueueActorCursorPending \
+  ConLeche.SourceSchedulerQueueActorCursorClaim \
+  ConLeche.SourceSchedulerQueueActorCursorSaturated \
+  ConLeche.SourceSchedulerQueueActorCursorFrames \
+  ConLeche.SourceSchedulerQueueActorCursorSelect \
+  ConLeche.SourceSchedulerQueueActorCursorFresh
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
