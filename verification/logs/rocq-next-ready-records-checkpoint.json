@@ -1,0 +1,54 @@
+{
+  "recorded_utc": "2026-11-30T20:03:51.876611+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceSchedulerCounterRecordFrames",
+    "SourceSchedulerCursorRecordReply",
+    "SourceSchedulerCursorRecordEntry",
+    "SourceSchedulerCursorRecordCount",
+    "SourceSchedulerCursorRecordConsume",
+    "SourceSchedulerCursorRecordTicks",
+    "SourceSchedulerCursorRecordPending",
+    "SourceSchedulerCursorRecordClaim",
+    "SourceSchedulerCursorRecordSaturated",
+    "SourceSchedulerCursorRecordLocal",
+    "SourceSchedulerCursorRecordSelect",
+    "SourceSchedulerCursorRecordFresh",
+    "SourceSchedulerNextReadyRecordCursor",
+    "SourceSchedulerNextReadyRecordIteration",
+    "SourceSchedulerWorkerNextReadyRecords"
+  ],
+  "files": {
+    "rocq/SourceSchedulerCounterRecordFrames.v": "5dbd3a71bc200db703520972f661cc522d127a3ec356525b29dfe96bada335f9",
+    "rocq/SourceSchedulerCursorRecordReply.v": "b0275076fd370808c9caecaa5b00382dea78e1f682a1199b90885e1323fdf0df",
+    "rocq/SourceSchedulerCursorRecordEntry.v": "fd2ed122a4f02301355d60a924d557bb00a5e8c49ea4933e12772f6a9f428831",
+    "rocq/SourceSchedulerCursorRecordCount.v": "c229c8dc3ef7b4805cbd2ef14d9a212c574efedd11933b7380facc53d2b3bc5d",
+    "rocq/SourceSchedulerCursorRecordConsume.v": "098b93ed6ee903da3fe3c50b5f1863220785fdfa8f5e2802f115d8c214f8d82b",
+    "rocq/SourceSchedulerCursorRecordTicks.v": "f5ef357e023b71b398e6d41da8600b487febb2db33978f7e02db05bd9793b316",
+    "rocq/SourceSchedulerCursorRecordPending.v": "517ad59fcfe366dc2bd54d9be113bbcea8e76de59c80fb10272b21f64d136704",
+    "rocq/SourceSchedulerCursorRecordClaim.v": "07eb0d1e95fadda9d1862b4f7f3b3e80e2be1a97469454386d0a978461b5b529",
+    "rocq/SourceSchedulerCursorRecordSaturated.v": "ecec7e999ac2b20a5529c495db3ce2077387b05f4f3b709e26c140ba180cab1d",
+    "rocq/SourceSchedulerCursorRecordLocal.v": "8c87097de9a18d2eb6e17ee2ba91837b5ccada1caf8ece8c6ea1b76642e49a5d",
+    "rocq/SourceSchedulerCursorRecordSelect.v": "8c1ea00ba0704fbdfb764379e4455cf350d95df8bd9d37879f6face23883c8e0",
+    "rocq/SourceSchedulerCursorRecordFresh.v": "344f44784ed9c95224ee627fa0893dfec06d463733f946aec5133193ea702e4d",
+    "rocq/SourceSchedulerNextReadyRecordCursor.v": "cd840807d9c730732033298ac86b55565c8c2861712c51c4c5cceaa783f3e9eb",
+    "rocq/SourceSchedulerNextReadyRecordIteration.v": "c221b1d03c93e9fa4d9beae46e6bb937ab77cc4d9a423e39af64ebc514b89bf2",
+    "rocq/SourceSchedulerWorkerNextReadyRecords.v": "588f2116fa680a8bce2c07db98336da5345610999e117b8c1d19d35567cae3d4"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-next-ready-records-local-build.log",
+  "local_build_log_sha256": "1d91e921f1e60857e53389e106b3caa0923b1aeea2145adf8d2fb3dc995d01f1",
+  "scope": "The complete finite literal nextReady iteration now preserves the entire record array through the actual stop read/deferred pop, existing or freshly claimed cursor block, indexed count decrement and reply, saturated cursor and idle/wait path. The strengthened cursor proofs retain real control traces, bounds, readiness receipts and physical queue/mutex frames. The worker call-site theorem derives incoming record availability from initialized shared worker call control and proves outgoing availability from the actual record frame; no per-call RecordReady premise is assumed. It retains the real scheduler/stop histories, exact worker nextReady event trace and returned/sleeping/retry endpoint. This closes the earlier missing nextReady record-frame/availability link at that call boundary. Complete repeated worker/commit execution, all source effects and caller-state updates across the other macro boundaries, out-of-order promise/prefix invariants, noMark=false persistent marking, release buffer reuse, full waitDone/stop/task drain, native primitives, remaining HOL graph/service/declaration closure, complete actual x64 equivalence/validator/install/native acceptance and fresh integrated recursive audits remain open. Primitive laws and metatheory remain explicit; no fairness or native-runtime theorem is asserted and full_port_complete remains false.",
+  "local_compiler_note": "All fifteen targets passed bounded compilation with explicit o=20; registered build retains3.5GiB ceiling and2GiB available-memory floor. Avoided aliases of large composed modules. Earlier proof-script alias repair is retained in local evidence.",
+  "audit": "All15 new modules independently kernel-checked with exact3624-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3639,
+    "new_targets": 15,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-next-ready-records-closure-checkpoint.json"
+  }
+}

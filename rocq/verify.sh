@@ -3682,6 +3682,21 @@ coqc -R . ConLeche SourceInstallCallerControl.v
 coqc -R . ConLeche SourceSchedulerWorkerRecordControl.v
 coqc -R . ConLeche SourceSchedulerWorkerRecordProjection.v
 coqc -R . ConLeche SourceSchedulerWorkerSharedRecords.v
+coqc -R . ConLeche SourceSchedulerCounterRecordFrames.v
+coqc -R . ConLeche SourceSchedulerCursorRecordReply.v
+coqc -R . ConLeche SourceSchedulerCursorRecordEntry.v
+coqc -R . ConLeche SourceSchedulerCursorRecordCount.v
+coqc -R . ConLeche SourceSchedulerCursorRecordConsume.v
+coqc -R . ConLeche SourceSchedulerCursorRecordTicks.v
+coqc -R . ConLeche SourceSchedulerCursorRecordPending.v
+coqc -R . ConLeche SourceSchedulerCursorRecordClaim.v
+coqc -R . ConLeche SourceSchedulerCursorRecordSaturated.v
+coqc -R . ConLeche SourceSchedulerCursorRecordLocal.v
+coqc -R . ConLeche SourceSchedulerCursorRecordSelect.v
+coqc -R . ConLeche SourceSchedulerCursorRecordFresh.v
+coqc -R . ConLeche SourceSchedulerNextReadyRecordCursor.v
+coqc -R . ConLeche SourceSchedulerNextReadyRecordIteration.v
+coqc -R . ConLeche SourceSchedulerWorkerNextReadyRecords.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7307,6 +7322,21 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceInstallCallerControl \
   ConLeche.SourceSchedulerWorkerRecordControl \
   ConLeche.SourceSchedulerWorkerRecordProjection \
-  ConLeche.SourceSchedulerWorkerSharedRecords
+  ConLeche.SourceSchedulerWorkerSharedRecords \
+  ConLeche.SourceSchedulerCounterRecordFrames \
+  ConLeche.SourceSchedulerCursorRecordReply \
+  ConLeche.SourceSchedulerCursorRecordEntry \
+  ConLeche.SourceSchedulerCursorRecordCount \
+  ConLeche.SourceSchedulerCursorRecordConsume \
+  ConLeche.SourceSchedulerCursorRecordTicks \
+  ConLeche.SourceSchedulerCursorRecordPending \
+  ConLeche.SourceSchedulerCursorRecordClaim \
+  ConLeche.SourceSchedulerCursorRecordSaturated \
+  ConLeche.SourceSchedulerCursorRecordLocal \
+  ConLeche.SourceSchedulerCursorRecordSelect \
+  ConLeche.SourceSchedulerCursorRecordFresh \
+  ConLeche.SourceSchedulerNextReadyRecordCursor \
+  ConLeche.SourceSchedulerNextReadyRecordIteration \
+  ConLeche.SourceSchedulerWorkerNextReadyRecords
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

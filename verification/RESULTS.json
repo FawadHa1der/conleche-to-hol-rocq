@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-30T20:02:46.202239+00:00",
+  "recorded_utc": "2026-11-30T20:09:45.597369+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -5028,12 +5028,19 @@
       "log": "logs/rocq-worker-record-control-closure-target-kernel.log",
       "manifest": "logs/rocq-worker-record-control-closure-checkpoint.json",
       "scope": "Every actual ambient shared-scheduler execution now projects to indexed record invocations identifying each calling thread; queue/cursor/counter/mutex actions preserve records. Actual call/return control allows only one pending record per caller and proves that all other record references remain available under arbitrary foreign invocations and ticks. Source worker phases restrict claim to Take and publication to Install; a successful or failed Taken event uses the actual returned bool, and the missing-record branch returns false. Non-worker callers may invoke and return independently. This worker record control is constructively lifted, one step and whole history, into the existing shared scheduler, with record-array alignment and a NextReady availability theorem derived from initialized reachable control rather than supplied availability. The remaining literal nextReady/release queue and cursor trace lowering into this coupled discipline is still required; the broad older Segment contract alone does not imply this discipline. Install control events still need the full computed promise/timing/commit/release effects; noMark=true body correspondence is separately checked, while noMark=false persistent marking, buffer reuse, full commit/stop/task drain, native primitives, remaining HOL graph/service/declaration closure, complete actual x64 comparison/validator/install/native acceptance and fresh integrated recursive audits remain open. Primitive laws and metatheory remain explicit; full_port_complete remains false.\n"
+    },
+    "rocq_next_ready_records_closure": {
+      "command": "Verify3624 prior source/object pairs and703 libraries, compile15 additions and kernel-check every new target; combined closure3639",
+      "exit_code": 0,
+      "log": "logs/rocq-next-ready-records-closure-target-kernel.log",
+      "manifest": "logs/rocq-next-ready-records-closure-checkpoint.json",
+      "scope": "The complete finite literal nextReady iteration now preserves the entire record array through the actual stop read/deferred pop, existing or freshly claimed cursor block, indexed count decrement and reply, saturated cursor and idle/wait path. The strengthened cursor proofs retain real control traces, bounds, readiness receipts and physical queue/mutex frames. The worker call-site theorem derives incoming record availability from initialized shared worker call control and proves outgoing availability from the actual record frame; no per-call RecordReady premise is assumed. It retains the real scheduler/stop histories, exact worker nextReady event trace and returned/sleeping/retry endpoint. This closes the earlier missing nextReady record-frame/availability link at that call boundary. Complete repeated worker/commit execution, all source effects and caller-state updates across the other macro boundaries, out-of-order promise/prefix invariants, noMark=false persistent marking, release buffer reuse, full waitDone/stop/task drain, native primitives, remaining HOL graph/service/declaration closure, complete actual x64 equivalence/validator/install/native acceptance and fresh integrated recursive audits remain open. Primitive laws and metatheory remain explicit; no fairness or native-runtime theorem is asserted and full_port_complete remains false.\n"
     }
   },
   "latest_source_sha256": {
     ".gitignore": "3825cfb3882e456a024b27ef8b7ae3db89a92ee9a13c1acaa6f24dbb42c3b810",
-    "rocq/verify.sh": "7999a91cb03c290efcfb047382931bb75f21705279062ec1ca823562a458e539",
-    "rocq/_CoqProject": "b0f0e06bbeeda4af149b4a142aa7f45897b01758dba869605760b87ef0b2fdfd",
+    "rocq/verify.sh": "c9d7696a77850394fb398d97420f3ae6ff3ec3f76c96781a4b08063ce6e6074b",
+    "rocq/_CoqProject": "825c5e3aab7a4c958d3b5bed1a76c90b5443fc9ad318ad6c141f6ce2f087085d",
     "hol-light/build_foundation.sh": "e5243ecd343c6bfec2736918a9c5a7112302cc3e21e96c2b4a2dd22ef595acdd",
     "hol-light/verify.sh": "daf07f234e5d5e19c1d0fb819818c3e4fe4d93b42b0b0f1d04b38aecdcd78a61",
     "hol-light/core_audit.ml": "ff48110179e5731ae4a56aaac6aca230e27392e08b39463342a40e8dca1ea925",
@@ -15523,7 +15530,22 @@
     "rocq/AguaLLevelLeqBody.v": "1178a7c04dfa280a14383c1e732555b331d72c1a3611b4fb23ef1724ef20e4b5",
     "rocq/AguaLLevelLeqZero.v": "102308e60f77d3084d5f4318260673923ebf5c71a49039b11e1e25eba5334467",
     "verification/x64/checker-front-inductive-validator-level-leq-zero-checkpoint.json": "8551e3a16b23ba2da9df59e94e366433e3419c81fdc603e4421cafc8c19cf859",
-    "verification/logs/checker-front-inductive-validator-level-leq-zero-target-kernel.log": "230ae4f0d1ac6972972f4678faf27a92bf61c573f9f9baf23174bf4a98278db4"
+    "verification/logs/checker-front-inductive-validator-level-leq-zero-target-kernel.log": "230ae4f0d1ac6972972f4678faf27a92bf61c573f9f9baf23174bf4a98278db4",
+    "rocq/SourceSchedulerCounterRecordFrames.v": "5dbd3a71bc200db703520972f661cc522d127a3ec356525b29dfe96bada335f9",
+    "rocq/SourceSchedulerCursorRecordReply.v": "b0275076fd370808c9caecaa5b00382dea78e1f682a1199b90885e1323fdf0df",
+    "rocq/SourceSchedulerCursorRecordEntry.v": "fd2ed122a4f02301355d60a924d557bb00a5e8c49ea4933e12772f6a9f428831",
+    "rocq/SourceSchedulerCursorRecordCount.v": "c229c8dc3ef7b4805cbd2ef14d9a212c574efedd11933b7380facc53d2b3bc5d",
+    "rocq/SourceSchedulerCursorRecordConsume.v": "098b93ed6ee903da3fe3c50b5f1863220785fdfa8f5e2802f115d8c214f8d82b",
+    "rocq/SourceSchedulerCursorRecordTicks.v": "f5ef357e023b71b398e6d41da8600b487febb2db33978f7e02db05bd9793b316",
+    "rocq/SourceSchedulerCursorRecordPending.v": "517ad59fcfe366dc2bd54d9be113bbcea8e76de59c80fb10272b21f64d136704",
+    "rocq/SourceSchedulerCursorRecordClaim.v": "07eb0d1e95fadda9d1862b4f7f3b3e80e2be1a97469454386d0a978461b5b529",
+    "rocq/SourceSchedulerCursorRecordSaturated.v": "ecec7e999ac2b20a5529c495db3ce2077387b05f4f3b709e26c140ba180cab1d",
+    "rocq/SourceSchedulerCursorRecordLocal.v": "8c87097de9a18d2eb6e17ee2ba91837b5ccada1caf8ece8c6ea1b76642e49a5d",
+    "rocq/SourceSchedulerCursorRecordSelect.v": "8c1ea00ba0704fbdfb764379e4455cf350d95df8bd9d37879f6face23883c8e0",
+    "rocq/SourceSchedulerCursorRecordFresh.v": "344f44784ed9c95224ee627fa0893dfec06d463733f946aec5133193ea702e4d",
+    "rocq/SourceSchedulerNextReadyRecordCursor.v": "cd840807d9c730732033298ac86b55565c8c2861712c51c4c5cceaa783f3e9eb",
+    "rocq/SourceSchedulerNextReadyRecordIteration.v": "c221b1d03c93e9fa4d9beae46e6bb937ab77cc4d9a423e39af64ebc514b89bf2",
+    "rocq/SourceSchedulerWorkerNextReadyRecords.v": "588f2116fa680a8bce2c07db98336da5345610999e117b8c1d19d35567cae3d4"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -19150,8 +19172,23 @@
     "rocq/SourceSchedulerWorkerRecordControl.v": "dbea2a09b9daa2f2b8f3682196955fd9bc5463a3c9ff645d453f18f11e222426",
     "rocq/SourceSchedulerWorkerRecordProjection.v": "3d3ca63d8b0675f793f7c115b39ecc802592a9d5d13fc9ba8cdfcf9c5c088410",
     "rocq/SourceSchedulerWorkerSharedRecords.v": "0b6b068b0934a960f0be337eaf232ea58f03d5cbe63c903306149e4848e277eb",
-    "rocq/verify.sh": "7999a91cb03c290efcfb047382931bb75f21705279062ec1ca823562a458e539",
-    "rocq/_CoqProject": "b0f0e06bbeeda4af149b4a142aa7f45897b01758dba869605760b87ef0b2fdfd"
+    "rocq/SourceSchedulerCounterRecordFrames.v": "5dbd3a71bc200db703520972f661cc522d127a3ec356525b29dfe96bada335f9",
+    "rocq/SourceSchedulerCursorRecordReply.v": "b0275076fd370808c9caecaa5b00382dea78e1f682a1199b90885e1323fdf0df",
+    "rocq/SourceSchedulerCursorRecordEntry.v": "fd2ed122a4f02301355d60a924d557bb00a5e8c49ea4933e12772f6a9f428831",
+    "rocq/SourceSchedulerCursorRecordCount.v": "c229c8dc3ef7b4805cbd2ef14d9a212c574efedd11933b7380facc53d2b3bc5d",
+    "rocq/SourceSchedulerCursorRecordConsume.v": "098b93ed6ee903da3fe3c50b5f1863220785fdfa8f5e2802f115d8c214f8d82b",
+    "rocq/SourceSchedulerCursorRecordTicks.v": "f5ef357e023b71b398e6d41da8600b487febb2db33978f7e02db05bd9793b316",
+    "rocq/SourceSchedulerCursorRecordPending.v": "517ad59fcfe366dc2bd54d9be113bbcea8e76de59c80fb10272b21f64d136704",
+    "rocq/SourceSchedulerCursorRecordClaim.v": "07eb0d1e95fadda9d1862b4f7f3b3e80e2be1a97469454386d0a978461b5b529",
+    "rocq/SourceSchedulerCursorRecordSaturated.v": "ecec7e999ac2b20a5529c495db3ce2077387b05f4f3b709e26c140ba180cab1d",
+    "rocq/SourceSchedulerCursorRecordLocal.v": "8c87097de9a18d2eb6e17ee2ba91837b5ccada1caf8ece8c6ea1b76642e49a5d",
+    "rocq/SourceSchedulerCursorRecordSelect.v": "8c1ea00ba0704fbdfb764379e4455cf350d95df8bd9d37879f6face23883c8e0",
+    "rocq/SourceSchedulerCursorRecordFresh.v": "344f44784ed9c95224ee627fa0893dfec06d463733f946aec5133193ea702e4d",
+    "rocq/SourceSchedulerNextReadyRecordCursor.v": "cd840807d9c730732033298ac86b55565c8c2861712c51c4c5cceaa783f3e9eb",
+    "rocq/SourceSchedulerNextReadyRecordIteration.v": "c221b1d03c93e9fa4d9beae46e6bb937ab77cc4d9a423e39af64ebc514b89bf2",
+    "rocq/SourceSchedulerWorkerNextReadyRecords.v": "588f2116fa680a8bce2c07db98336da5345610999e117b8c1d19d35567cae3d4",
+    "rocq/verify.sh": "c9d7696a77850394fb398d97420f3ae6ff3ec3f76c96781a4b08063ce6e6074b",
+    "rocq/_CoqProject": "825c5e3aab7a4c958d3b5bed1a76c90b5443fc9ad318ad6c141f6ce2f087085d"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",
@@ -21151,7 +21188,7 @@
     "kernel_log_sha256": "f738b5fd4b6396170b63760aa457c2adbc91673c2d656fd543117822bf4eb6e1"
   },
   "current_checked_boundaries": {
-    "rocq_main": "logs/rocq-worker-record-control-closure-checkpoint.json",
+    "rocq_main": "logs/rocq-next-ready-records-closure-checkpoint.json",
     "hol_generated_semantics": "logs/hol-named-recursor-full-checkpoint.json",
     "hol_corrected_prelude": "logs/hol-corrected-foundation-prelude-checkpoint.json",
     "x64_generic": "x64/front-line-rec-checkpoint.json",
