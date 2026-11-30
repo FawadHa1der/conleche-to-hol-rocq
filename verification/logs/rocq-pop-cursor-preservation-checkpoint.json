@@ -1,0 +1,38 @@
+{
+  "recorded_utc": "2026-11-30T17:35:05.269714+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceSchedulerQueueActorPopFrames",
+    "SourceSchedulerQueueActorPopEntryFrame",
+    "SourceSchedulerQueueActorPopTailFrame",
+    "SourceSchedulerQueueActorPopTreeFrame",
+    "SourceSchedulerQueueActorPopCriticalFrame",
+    "SourceSchedulerQueueActorPopCompleteFrame",
+    "SourceSchedulerQueueActorPopPreserved"
+  ],
+  "files": {
+    "rocq/SourceSchedulerQueueActorPopFrames.v": "a487bfdd96f6116811ff0e7e2423dfd10eef84127369ae393c6770dcd4b3161b",
+    "rocq/SourceSchedulerQueueActorPopEntryFrame.v": "f10dd1de1f61b1743742e10a50858315ff5795319ea09cc8593d5225a489a43e",
+    "rocq/SourceSchedulerQueueActorPopTailFrame.v": "c88ffb30d7a5c7b4e70608db332cd803bdb4981cd05d99e43418f96b424f4665",
+    "rocq/SourceSchedulerQueueActorPopTreeFrame.v": "e1271a781f571fe03dd2f3f9a3b443803c01c3de14896ec2a808848170b36809",
+    "rocq/SourceSchedulerQueueActorPopCriticalFrame.v": "686ffbd2dc9c8501f72b2c384d91444838d22ec546c967bb92c97550ea0b0e27",
+    "rocq/SourceSchedulerQueueActorPopCompleteFrame.v": "d23b8597ffb01ef90ef1c91b8e25cf4fce6b269cf6f4c291849c6c595951fa45",
+    "rocq/SourceSchedulerQueueActorPopPreserved.v": "e663bfe5ab0ad9098b6e8dea64039397db04aff85afb44ca8db6f7b4b22c5d2d"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-pop-cursor-preservation-local-build.log",
+  "local_build_log_sha256": "4be93e5684b805adee4ce9f298514bda78cc80d4330be24042eac453c772df21",
+  "scope": "The complete literal popDeferred execution now exposes preservation of the entire dependency/cursor scheduler, every release buffer and the counter receipt history. These frames are derived through actual transaction entry, tree removal, optional deferred-count decrement, unlock and the initial count-read/lock path. The ambient call returns with its selected caller free; counter-array eligibility and cursor-reference availability are transported from the actual preserved state. These stronger endpoints allow the separately checked existing-local and fresh/saturated nextReady branches to follow pop without fresh endpoint assumptions. The concrete stop/wait handshake is separately audited. Initial stop/pop/cursor/idle composition, full nextReady/worker/commit placement, publication/commit-wait integration, initial and cross-call eligibility, buffer lifecycle, contended progress, unresolved-promise walk and task drain, native primitives, remaining HOL semantics, actual x64 whole-file/native acceptance and final fresh integrated recursive audits remain open. Primitive laws and metatheory remain explicit; full_port_complete remains false.",
+  "audit": "All7 new modules independently kernel-checked with exact3556-module audited dependency reuse; all four assumption categories empty.",
+  "local_build_runtime": "First five modules default; last two explicitly OCAMLRUNPARAM=o=20; unchanged 3 GiB RSS cap and 2 GiB available-memory floor.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3563,
+    "new_targets": 7,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-pop-cursor-preservation-closure-checkpoint.json"
+  }
+}

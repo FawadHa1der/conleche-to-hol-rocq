@@ -1,0 +1,53 @@
+(** Complete actual pop critical section with dependency/cursor framing. *)
+From Stdlib Require Import Lists.List.
+From ConLeche Require Import SourceSchedulerQueueActorState SourceSchedulerQueueActorExecution SourceSchedulerQueueActorPaths
+ SourceSchedulerQueueActorPhysicalHistory SourceSchedulerQueueActorEntryProgress SourceSchedulerQueueActorTreeCalls
+ SourceSchedulerQueueActorTreeTicks SourceSchedulerQueueActorWriteProgress SourceSchedulerQueueActorTailProgress
+ SourceSchedulerQueueCriticalComplete SourceSchedulerCountModifyCaller SourceSchedulerTreeModifyCaller SourceSchedulerTreeFramedComplete
+ SourceSchedulerRawDeferredState SourceSchedulerRoutedState SourceDeferredTreeModifyOnly SourceDeferredRawFrames
+ SourceDeferredCriticalAdvance SourceDeferredStageCallbacks SourceDeferredCriticalStages SourceSchedulerDeferredLock SourceSchedulerMutex
+ SourceSchedulerMutexFinite SourceDeferredCallerProgram SourceDeferredRefCalls.
+From ConLeche Require Import SourceSchedulerQueueActorPopFrames SourceSchedulerQueueActorPopEntryFrame SourceSchedulerQueueActorPopTreeFrame SourceSchedulerQueueActorPopTailFrame.
+Unset Implicit Arguments.
+Module SourceSchedulerQueueActorPopCriticalFrame.
+Section Payload.
+Context(V:Type)(who:nat).
+Theorem popped hash base gate ds jobs s:
+ SourceSchedulerQueueActorState.Valid V hash base gate ds jobs s->SourceSchedulerQueueActorState.Quiet V s->SourceDeferredTreeModifyOnly.Only(SourceSchedulerQueueActorExecution.raw V s)->
+ SourceSchedulerQueueActorState.actors V s who=SourceSchedulerQueueActorState.Ready SourceSchedulerQueueCriticalComplete.pop->SourceSchedulerRawDeferredState.transaction V(SourceSchedulerQueueActorState.shared V s)=None->SourceSchedulerMutex.owner(SourceSchedulerDeferredLock.mutex(SourceSchedulerQueueActorTreeTicks.stage V s))=Some who->exists out,
+ SourceSchedulerQueueActorExecution.Runs V hash base gate ds jobs s out /\ SourceSchedulerQueueActorState.Valid V hash base gate ds jobs out /\ SourceSchedulerQueueActorState.Quiet V out /\
+ SourceSchedulerQueueActorState.actors V out who=SourceSchedulerQueueActorState.Ready(SourceDeferredCallerProgram.Return(SourceSchedulerTreeFramedComplete.selected V(SourceSchedulerQueueActorState.shared V s))) /\ SourceSchedulerQueueActorPopFrames.Frame V s out.
+Proof.
+ intros Valid Quiet Only At Idle Own.
+ destruct(SourceSchedulerQueueActorPopEntryFrame.pop V who hash base gate ds jobs s SourceSchedulerQueueCriticalComplete.pop_next Valid Quiet At Idle Own)
+ as[beg[Enter[Begin[BeginQuiet[BeginAt[ActiveB[PhaseB[Selected Frame1]]]]]]]].
+ pose proof(SourceSchedulerQueueActorPhysicalHistory.only V hash base gate ds jobs s beg Enter Valid Quiet Only)as BeginOnly.
+ assert(TreePermit:SourceDeferredStageCallbacks.tree_permit(SourceSchedulerQueueActorTreeTicks.stage V beg)=Some(who,SourceDeferredRefCalls.popTree)).
+ { unfold SourceDeferredStageCallbacks.tree_permit;rewrite ActiveB,PhaseB;reflexivity. }
+ destruct(SourceSchedulerQueueActorPopTreeFrame.remove V who hash base gate ds jobs beg SourceSchedulerQueueCriticalComplete.pop_next Begin BeginQuiet BeginOnly BeginAt TreePermit)
+ as[tree[TreeRun[TreeValid[TreeQuiet[TreeAt[TreeAdvance Frame2]]]]]].
+ assert(ActiveT:SourceSchedulerDeferredLock.active(SourceSchedulerQueueActorTreeTicks.stage V tree)=Some who)by(rewrite(SourceDeferredRawFrames.advanced who _ _ TreeAdvance);exact ActiveB).
+ pose proof(SourceDeferredCriticalAdvance.removed who _ _ TreeAdvance PhaseB)as PhaseT.
+ change(SourceDeferredCriticalStages.phase(SourceSchedulerDeferredLock.queue(SourceSchedulerQueueActorTreeTicks.stage V tree))=match SourceSchedulerTreeFramedComplete.selected V(SourceSchedulerQueueActorState.shared V beg)with None=>SourceDeferredCriticalStages.Finished None|Some key=>SourceDeferredCriticalStages.PopCount key end)in PhaseT.
+ rewrite Selected in TreeAt,PhaseT.
+ destruct(SourceSchedulerTreeFramedComplete.selected V(SourceSchedulerQueueActorState.shared V s))as[key|]eqn:Pick.
+ - assert(CountPermit:SourceDeferredStageCallbacks.count_permit(SourceSchedulerQueueActorTreeTicks.stage V tree)=Some(who,SourceSchedulerCountModifyCaller.callback SourceSchedulerCountModifyCaller.Subtract)).
+   { unfold SourceDeferredStageCallbacks.count_permit;rewrite ActiveT,PhaseT;reflexivity. }
+   destruct(SourceSchedulerQueueActorWriteProgress.complete V who hash base gate ds jobs tree SourceSchedulerCountModifyCaller.Subtract(SourceDeferredCallerProgram.Unlock(SourceDeferredCallerProgram.Return(Some key)))TreeValid TreeQuiet TreeAt CountPermit)
+   as[count[CountRun[CountValid[CountQuiet[CountAt[CountOthers[CountStable CountAdvance]]]]]]].
+   assert(Frame3:SourceSchedulerQueueActorPopFrames.Frame V tree count)by(apply SourceSchedulerQueueActorPopFrames.routing;exact(proj1(proj2 CountStable))).
+   change(SourceSchedulerDeferredLock.advance who(SourceSchedulerQueueActorTreeTicks.stage V tree)=Some(SourceSchedulerQueueActorTreeTicks.stage V count))in CountAdvance.
+   assert(ActiveC:SourceSchedulerDeferredLock.active(SourceSchedulerQueueActorTreeTicks.stage V count)=Some who)by(rewrite(SourceDeferredRawFrames.advanced who _ _ CountAdvance);exact ActiveT).
+   pose proof(SourceDeferredCriticalAdvance.subtracted who _ _ key CountAdvance PhaseT)as PhaseC.
+   destruct(SourceSchedulerQueueActorPopTailFrame.unlock V who hash base gate ds jobs count(Some key)(SourceDeferredCallerProgram.Return(Some key))CountValid CountQuiet CountAt ActiveC PhaseC)
+   as[out[UnlockRun[After[Ready[OutAt[OutIdle Frame4]]]]]].
+   exists out;split;[eapply SourceSchedulerQueueActorPaths.append;[exact Enter|eapply SourceSchedulerQueueActorPaths.append;[exact TreeRun|eapply SourceSchedulerQueueActorPaths.append;[exact CountRun|exact UnlockRun]]]|split;[exact After|split;[exact Ready|split;[exact OutAt|]]]].
+   eapply SourceSchedulerQueueActorPopFrames.trans;[exact Frame1|eapply SourceSchedulerQueueActorPopFrames.trans;[exact Frame2|eapply SourceSchedulerQueueActorPopFrames.trans;[exact Frame3|exact Frame4]]].
+ - destruct(SourceSchedulerQueueActorPopTailFrame.unlock V who hash base gate ds jobs tree None(SourceDeferredCallerProgram.Return None)TreeValid TreeQuiet TreeAt ActiveT PhaseT)
+   as[out[UnlockRun[After[Ready[OutAt[OutIdle Frame4]]]]]].
+   exists out;split;[eapply SourceSchedulerQueueActorPaths.append;[exact Enter|eapply SourceSchedulerQueueActorPaths.append;[exact TreeRun|exact UnlockRun]]|split;[exact After|split;[exact Ready|split;[exact OutAt|]]]].
+   eapply SourceSchedulerQueueActorPopFrames.trans;[exact Frame1|eapply SourceSchedulerQueueActorPopFrames.trans;[exact Frame2|exact Frame4]].
+Qed.
+End Payload.
+End SourceSchedulerQueueActorPopCriticalFrame.
+Print Assumptions SourceSchedulerQueueActorPopCriticalFrame.popped.

@@ -3614,6 +3614,13 @@ coqc -R . ConLeche SourceSchedulerQueueActorCursorSaturated.v
 coqc -R . ConLeche SourceSchedulerQueueActorCursorFrames.v
 coqc -R . ConLeche SourceSchedulerQueueActorCursorSelect.v
 coqc -R . ConLeche SourceSchedulerQueueActorCursorFresh.v
+coqc -R . ConLeche SourceSchedulerQueueActorPopFrames.v
+coqc -R . ConLeche SourceSchedulerQueueActorPopEntryFrame.v
+coqc -R . ConLeche SourceSchedulerQueueActorPopTailFrame.v
+coqc -R . ConLeche SourceSchedulerQueueActorPopTreeFrame.v
+coqc -R . ConLeche SourceSchedulerQueueActorPopCriticalFrame.v
+coqc -R . ConLeche SourceSchedulerQueueActorPopCompleteFrame.v
+coqc -R . ConLeche SourceSchedulerQueueActorPopPreserved.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7171,6 +7178,13 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceSchedulerQueueActorCursorSaturated \
   ConLeche.SourceSchedulerQueueActorCursorFrames \
   ConLeche.SourceSchedulerQueueActorCursorSelect \
-  ConLeche.SourceSchedulerQueueActorCursorFresh
+  ConLeche.SourceSchedulerQueueActorCursorFresh \
+  ConLeche.SourceSchedulerQueueActorPopFrames \
+  ConLeche.SourceSchedulerQueueActorPopEntryFrame \
+  ConLeche.SourceSchedulerQueueActorPopTailFrame \
+  ConLeche.SourceSchedulerQueueActorPopTreeFrame \
+  ConLeche.SourceSchedulerQueueActorPopCriticalFrame \
+  ConLeche.SourceSchedulerQueueActorPopCompleteFrame \
+  ConLeche.SourceSchedulerQueueActorPopPreserved
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
