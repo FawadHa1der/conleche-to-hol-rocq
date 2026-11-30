@@ -1,0 +1,43 @@
+{
+  "recorded_utc": "2026-11-30T21:15:23.558814+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceSchedulerQueueActorDeferFrame",
+    "SourceSchedulerPublicationRetained",
+    "SourceDiagnosticSharedInstallRetained",
+    "SourceSchedulerQueueActorCommitDefer",
+    "SourceParallelInstallRetained",
+    "SourceParallelCommitDefer",
+    "SourceTypedRefModifyCall",
+    "SourceParallelCommitCounters",
+    "SourceParallelCommitSelfTimed"
+  ],
+  "files": {
+    "rocq/SourceSchedulerQueueActorDeferFrame.v": "f44fde8b537141076eadf81789a5d1917512e3d86af003d39aada8c326e13fb6",
+    "rocq/SourceSchedulerPublicationRetained.v": "ec010bcd52817c0c70904b91c0b2e64653f8488548b00f4f261a398da565689d",
+    "rocq/SourceDiagnosticSharedInstallRetained.v": "2f432bb0cba68b56904bb33a237b00ebb3a2973d3106f6590ee94722fb119255",
+    "rocq/SourceSchedulerQueueActorCommitDefer.v": "5117f4b75658f8cbba86c2405ed48b63af42e3f81f29c420828858e8a36a03bd",
+    "rocq/SourceParallelInstallRetained.v": "ff501de85bffd4eea2c79a510e000dd4129ea6bace33a632039ec286747f7c21",
+    "rocq/SourceParallelCommitDefer.v": "ca8ef77182c8c92648ae2d2ccd49b630d9739a0340f2550b4d57440ac44b6074",
+    "rocq/SourceTypedRefModifyCall.v": "b17831cb172bf06b21d271cbc31e119d1d7a93f6041293a1811ba52ea813579f",
+    "rocq/SourceParallelCommitCounters.v": "b9d5c7e3c22c0220103c60dbd578f8386d5d167bf9ccbdf631a6d69673dde04c",
+    "rocq/SourceParallelCommitSelfTimed.v": "e58d4263aa9c9e0806b5f241df1ba4056b10ac7ffa793eccb7d75fd2cd7bec06"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787",
+    "upstream-con-leche/ConLeche/Driver/Stats.lean": "1142d636a799e79f3fd3fba415c49b1c9593bcdcf3fd22308aa809f2e01fdc6b"
+  },
+  "local_build_log": "verification/logs/rocq-commit-self-timed-local-build.log",
+  "local_build_log_sha256": "fa11cbc13b208abf3a5f41db194cea58696cfd72f0ac23a7292b399812f91bcc",
+  "scope": "The literal successful commitLoop self-install branch now executes the actual outer clock read, selfStats.get, installTimed, selfStats.set, optional deferRecord, outer clock read and cst.modify in source order. The caller index is computed from the actual live.cur length minus one, including the disabled zero-length lane. Installation retains exactly the optional ready head; Some transfers the singleton through actual enqueue/unlock/notification, while None performs no queue action. The complete path derives reusable installer resources, logical prefix advancement, cursor preservation, live-model/reference availability and actual updated statistics references. A general actual modifyGet call completes even when a reader or modifier holds the cell, retaining the exact observed callback event and acquired input; cst uses the exact source indexed updates with saturating clock subtraction. Actual publication, commit-wait signaling and release are composed, without consuming the head through the worker continuation path. The held claim, logical prefix/fresh-promise eligibility, shared reference availability and external clock replies remain explicit inputs. Whole peekDone/tryTake/waitDone acquisition, arbitrary out-of-order promise waiting/abandonment, persistent marking, stop/task drain, native primitive/compiler/runtime/artifact acceptance, remaining HOL graph/service/declaration closure and final fresh recursive audits remain open. No fairness theorem or full-port completion is asserted.",
+  "local_compiler_note": "All nine targets passed with explicit o=5,4.25GiB RSS ceiling and2GiB available-memory floor; local proof repair retained.",
+  "audit": "All9 new modules independently kernel-checked with exact3676-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3685,
+    "new_targets": 9,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-commit-self-timed-closure-checkpoint.json"
+  }
+}

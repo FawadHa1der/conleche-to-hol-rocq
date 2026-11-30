@@ -3734,6 +3734,15 @@ coqc -R . ConLeche SourceParallelWorkerInitial.v
 coqc -R . ConLeche SourceParallelWorkerSelect.v
 coqc -R . ConLeche SourceParallelWorkerInstallReady.v
 coqc -R . ConLeche SourceParallelWorkerContinuation.v
+coqc -R . ConLeche SourceSchedulerQueueActorDeferFrame.v
+coqc -R . ConLeche SourceSchedulerPublicationRetained.v
+coqc -R . ConLeche SourceDiagnosticSharedInstallRetained.v
+coqc -R . ConLeche SourceSchedulerQueueActorCommitDefer.v
+coqc -R . ConLeche SourceParallelInstallRetained.v
+coqc -R . ConLeche SourceParallelCommitDefer.v
+coqc -R . ConLeche SourceTypedRefModifyCall.v
+coqc -R . ConLeche SourceParallelCommitCounters.v
+coqc -R . ConLeche SourceParallelCommitSelfTimed.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7411,6 +7420,15 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceParallelWorkerInitial \
   ConLeche.SourceParallelWorkerSelect \
   ConLeche.SourceParallelWorkerInstallReady \
-  ConLeche.SourceParallelWorkerContinuation
+  ConLeche.SourceParallelWorkerContinuation \
+  ConLeche.SourceSchedulerQueueActorDeferFrame \
+  ConLeche.SourceSchedulerPublicationRetained \
+  ConLeche.SourceDiagnosticSharedInstallRetained \
+  ConLeche.SourceSchedulerQueueActorCommitDefer \
+  ConLeche.SourceParallelInstallRetained \
+  ConLeche.SourceParallelCommitDefer \
+  ConLeche.SourceTypedRefModifyCall \
+  ConLeche.SourceParallelCommitCounters \
+  ConLeche.SourceParallelCommitSelfTimed
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
