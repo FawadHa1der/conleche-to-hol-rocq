@@ -3627,6 +3627,18 @@ coqc -R . ConLeche SourceSchedulerQueueActorPopCriticalFree.v
 coqc -R . ConLeche SourceSchedulerQueueActorPopCompleteFree.v
 coqc -R . ConLeche SourceSchedulerQueueActorPopFree.v
 coqc -R . ConLeche SourceSchedulerNextReadyPrelude.v
+coqc -R . ConLeche SourceSchedulerQueueActorCursorSelectPhysical.v
+coqc -R . ConLeche SourceSchedulerQueueActorCursorFreshPhysical.v
+coqc -R . ConLeche SourceSchedulerQueueActorCursorLocalPhysical.v
+coqc -R . ConLeche SourceSchedulerNextReadyTrace.v
+coqc -R . ConLeche SourceSchedulerNextReadyCursor.v
+coqc -R . ConLeche SourceSchedulerQueueActorIdleEntryFramed.v
+coqc -R . ConLeche SourceSchedulerQueueActorIdleExitFramed.v
+coqc -R . ConLeche SourceSchedulerQueueActorIdlePathFramed.v
+coqc -R . ConLeche SourceSchedulerNextReadyIdleTrace.v
+coqc -R . ConLeche SourceSchedulerNextReadyIdle.v
+coqc -R . ConLeche SourceSchedulerNextReadySegment.v
+coqc -R . ConLeche SourceSchedulerNextReadyIteration.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7197,6 +7209,18 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceSchedulerQueueActorPopCriticalFree \
   ConLeche.SourceSchedulerQueueActorPopCompleteFree \
   ConLeche.SourceSchedulerQueueActorPopFree \
-  ConLeche.SourceSchedulerNextReadyPrelude
+  ConLeche.SourceSchedulerNextReadyPrelude \
+  ConLeche.SourceSchedulerQueueActorCursorSelectPhysical \
+  ConLeche.SourceSchedulerQueueActorCursorFreshPhysical \
+  ConLeche.SourceSchedulerQueueActorCursorLocalPhysical \
+  ConLeche.SourceSchedulerNextReadyTrace \
+  ConLeche.SourceSchedulerNextReadyCursor \
+  ConLeche.SourceSchedulerQueueActorIdleEntryFramed \
+  ConLeche.SourceSchedulerQueueActorIdleExitFramed \
+  ConLeche.SourceSchedulerQueueActorIdlePathFramed \
+  ConLeche.SourceSchedulerNextReadyIdleTrace \
+  ConLeche.SourceSchedulerNextReadyIdle \
+  ConLeche.SourceSchedulerNextReadySegment \
+  ConLeche.SourceSchedulerNextReadyIteration
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

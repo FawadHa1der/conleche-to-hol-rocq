@@ -1,0 +1,148 @@
+BUILD SourceSchedulerQueueActorCursorSelectPhysical
+Closed under the global context
+EXIT 0 seconds 4.78 peakKiB 1697248
+BUILD SourceSchedulerQueueActorCursorFreshPhysical
+Closed under the global context
+EXIT 0 seconds 5.28 peakKiB 1836772
+BUILD SourceSchedulerQueueActorCursorLocalPhysical
+Closed under the global context
+EXIT 0 seconds 4.02 peakKiB 1836772
+BUILD SourceSchedulerNextReadyTrace
+Closed under the global context
+EXIT 0 seconds 4.02 peakKiB 1836772
+BUILD SourceSchedulerNextReadyCursor
+File "./SourceSchedulerNextReadyCursor.v", line 61, characters 73-79:
+Error:
+In environment
+V : Type
+hash : Syntax.Name -> nat
+base : SourceDeferredBase.SourceDeferredBase.BaseIdx
+gate : nat
+ds : list Syntax.Declaration
+jobs : nat
+s : SourceSchedulerQueueActorState.State V
+who : nat
+answer : option nat
+low, high : nat
+Valid : AM.Valid V hash base gate ds jobs s
+Ready : RE.Ready V who s
+Available : Claim.Available V who s
+At : AS.actors V s who = AS.Ready (SourceDeferredCallerProgram.Return answer)
+Free : AC.Free V who s
+Block : W.blocks (CE.cursor V s) who = (low, high)
+Unowned : M.owner (MP.mutex V (AS.shared V s)) = None
+Empty : high <= low
+out : SourceSchedulerQueueActorState.State V
+key, actual : nat
+Run :
+  SourceSchedulerQueueActorCursorFreshPhysical.AM.Runs V hash base gate ds
+    jobs s out
+After :
+  SourceSchedulerQueueActorCursorFreshPhysical.AM.Valid V hash base gate ds
+    jobs out
+OutReady : SourceSchedulerQueueActorCursorFreshPhysical.RE.Ready V who out
+OutAvailable :
+  SourceSchedulerQueueActorCursorFreshPhysical.Claim.Available V who out
+OutAt :
+  SourceSchedulerQueueActorCursorFreshPhysical.AS.actors V out who =
+  SourceSchedulerQueueActorCursorFreshPhysical.AS.Ready
+    (SourceDeferredCallerProgram.Return answer)
+OutFree : SourceSchedulerQueueActorCursorFreshPhysical.AC.Free V who out
+OutBlock :
+  SourceSchedulerQueueActorCursorFreshPhysical.W.blocks
+    (SourceSchedulerQueueActorCursorFreshPhysical.CE.cursor V out) who =
+  (S key, SourceSchedulerQueueActorCursorFreshPhysical.C.next (length ds) key)
+First :
+  SourceSchedulerQueueActorCursorFreshPhysical.N.advance 
+    (length ds)
+    {|
+      Select.N.lo := low;
+      Select.N.hi := high;
+      Select.N.phase := SourceSchedulerQueueActorCursorFreshPhysical.N.Cursor
+    |} SourceSchedulerQueueActorCursorFreshPhysical.N.StartClaim =
+  Some
+    {|
+      Select.N.lo := low;
+      Select.N.hi := high;
+      Select.N.phase := SourceSchedulerQueueActorCursorFreshPhysical.N.Claim
+    |}
+Chosen :
+  SourceSchedulerQueueActorCursorFreshPhysical.Select.Chosen 
+    (length ds) key (Some actual)
+Receipt :
+  SourceSchedulerQueueActorCursorFreshPhysical.Select.Receipt V s out key
+    (Some actual)
+Buffers :
+  SourceSchedulerRoutedState.SourceSchedulerRoutedState.buffers V
+    (SourceSchedulerQueueActorCursorFreshPhysical.CT.routing V out) =
+  SourceSchedulerRoutedState.SourceSchedulerRoutedState.buffers V
+    (SourceSchedulerQueueActorCursorFreshPhysical.CT.routing V s)
+Physical : SourceSchedulerQueueActorCursorFreshPhysical.CT.Physical V s out
+Claimed :
+  Select.N.advance (length ds)
+    {|
+      Select.N.lo := low;
+      Select.N.hi := high;
+      Select.N.phase := Select.N.Claim
+    |} (Select.N.Claimed key) =
+  Some
+    (Select.N.selected (length ds) key (S key)
+       (Select.C.next (length ds) key))
+Last :
+  Select.N.advance (length ds)
+    (Select.N.selected (length ds) key (S key)
+       (Select.C.next (length ds) key))
+    (Select.N.Decremented true) =
+  Some
+    {|
+      Select.N.lo := S key;
+      Select.N.hi := Select.C.next (length ds) key;
+      Select.N.phase := Select.phase key (Some actual)
+    |}
+The term "Chosen" has type
+ "SourceSchedulerQueueActorCursorFreshPhysical.Select.Chosen 
+    (length ds) key (Some actual)"
+while it is expected to have type
+ "Outcome (length ds)
+    {|
+      Select.N.lo := S key;
+      Select.N.hi := C.next (length ds) key;
+      Select.N.phase := Select.phase key (Some actual)
+    |}".
+
+EXIT 1 seconds 5.29 peakKiB 1849188
+BUILD SourceSchedulerNextReadyCursor
+Closed under the global context
+EXIT 0 seconds 6.06 peakKiB 1966028
+BUILD SourceSchedulerNextReadyCursor
+File "./SourceSchedulerNextReadyCursor.v", line 60, characters 43-66:
+Error: Found no subterm matching "actual - 1 =? 0" in Receipt.
+
+EXIT 1 seconds 5.3 peakKiB 1820828
+BUILD SourceSchedulerNextReadyCursor
+Closed under the global context
+EXIT 0 seconds 5.81 peakKiB 1972780
+BUILD SourceSchedulerQueueActorIdleEntryFramed
+Closed under the global context
+EXIT 0 seconds 3.77 peakKiB 1972780
+BUILD SourceSchedulerQueueActorIdleExitFramed
+Closed under the global context
+EXIT 0 seconds 4.27 peakKiB 1972780
+BUILD SourceSchedulerQueueActorIdlePathFramed
+Closed under the global context
+EXIT 0 seconds 4.02 peakKiB 1972780
+BUILD SourceSchedulerNextReadyIdleTrace
+Closed under the global context
+EXIT 0 seconds 4.03 peakKiB 1621656
+BUILD SourceSchedulerNextReadyIdle
+Closed under the global context
+EXIT 0 seconds 5.31 peakKiB 1867852
+BUILD SourceSchedulerNextReadySegment
+Closed under the global context
+EXIT 0 seconds 8.82 peakKiB 2535668
+BUILD SourceSchedulerNextReadyIteration
+RESOURCE STOP rssKiB 3148040 availableKiB 3493000
+EXIT -15 seconds 13.04 peakKiB 3148040
+BUILD SourceSchedulerNextReadyIteration
+Closed under the global context
+EXIT 0 seconds 19.44 peakKiB 3307916
