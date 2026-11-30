@@ -1,0 +1,36 @@
+{
+  "recorded_utc": "2026-11-30T18:24:58.709416+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceSchedulerQueueActorIdleResumeFramed",
+    "SourceSchedulerQueueActorNotifyAllFramed",
+    "SourceSchedulerNextReadyResume",
+    "SourceSchedulerStoppedRead",
+    "SourceSchedulerNextReadyStopped",
+    "SourceSchedulerNextReadyProgress"
+  ],
+  "files": {
+    "rocq/SourceSchedulerQueueActorIdleResumeFramed.v": "baeaf22b89977b8c68274038e5492bef47e853c824723e797248d545f5733fd9",
+    "rocq/SourceSchedulerQueueActorNotifyAllFramed.v": "4cb3dfb3af998f5907856978100e10b4fcb0caa09f5a73b110e43eba89fcc3b7",
+    "rocq/SourceSchedulerNextReadyResume.v": "a018aaaeb7b2fba05e028796f57fee9d7f8f979e60a046e788c1ea9a7e3646a0",
+    "rocq/SourceSchedulerStoppedRead.v": "37ddfe33c400c2358b00aa6fae28d66246c80f063201a45713b2fa4017eb609e",
+    "rocq/SourceSchedulerNextReadyStopped.v": "d0861f4eb16c460d4e65622e0b995bef644d4dbbcff4197922e9dd5cf9351bb8",
+    "rocq/SourceSchedulerNextReadyProgress.v": "1280124ef18faf97ec263d056eeca826b1c8b2e4b932561eba0561bf76facd01"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-next-ready-continuation-local-build.log",
+  "local_build_log_sha256": "0630e17245b82d505e0b55f1c47db81a40308fcc0182323403cc07718d9ef872",
+  "scope": "The actual nextReady wait continuation now connects an executed notifyAll wake, real reacquisition and unlock to the literal source control, retaining counter/cursor eligibility, local bounds, buffers and both actual histories. Notification does not grant ownership. A fresh stop get after a monotone true store returns true even when another reader first releases the reference; nextReady then returns none without touching the shared queue/cursor/counters. Initial iteration eligibility is derived from actual initialized arrays, and recursive retry endpoints can extend the accumulated source and primitive execution. The selected resume requires a genuinely reacquiring thread and an available mutex; notifyAll placement after the full stopWorkers prefix, contention/fairness and global worker scheduling are not assumed proved. Full worker/commit placement, full-worker stop/wait projection including outside-idle ownership, publication/commit-wait integration, buffer lifecycle, promise resolution/task drain, native primitives, remaining HOL graph/service/declaration semantics, actual x64 expected-K/full validator/install/native acceptance and fresh integrated recursive audits remain open. Primitive laws and metatheory remain explicit; full_port_complete remains false.",
+  "local_compiler_note": "The initial/retry wrapper hit the3GiB and3.5GiB guards during import/module-alias elaboration. Removing large copied module aliases resolved it under the3.5GiB ceiling; unchanged theorem statements all passed. Registered compilation uses explicit o=20.",
+  "audit": "All6 new modules independently kernel-checked with exact3581-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3587,
+    "new_targets": 6,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-next-ready-continuation-closure-checkpoint.json"
+  }
+}

@@ -3639,6 +3639,12 @@ coqc -R . ConLeche SourceSchedulerNextReadyIdleTrace.v
 coqc -R . ConLeche SourceSchedulerNextReadyIdle.v
 coqc -R . ConLeche SourceSchedulerNextReadySegment.v
 coqc -R . ConLeche SourceSchedulerNextReadyIteration.v
+coqc -R . ConLeche SourceSchedulerQueueActorIdleResumeFramed.v
+coqc -R . ConLeche SourceSchedulerQueueActorNotifyAllFramed.v
+coqc -R . ConLeche SourceSchedulerNextReadyResume.v
+coqc -R . ConLeche SourceSchedulerStoppedRead.v
+coqc -R . ConLeche SourceSchedulerNextReadyStopped.v
+coqc -R . ConLeche SourceSchedulerNextReadyProgress.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7221,6 +7227,12 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceSchedulerNextReadyIdleTrace \
   ConLeche.SourceSchedulerNextReadyIdle \
   ConLeche.SourceSchedulerNextReadySegment \
-  ConLeche.SourceSchedulerNextReadyIteration
+  ConLeche.SourceSchedulerNextReadyIteration \
+  ConLeche.SourceSchedulerQueueActorIdleResumeFramed \
+  ConLeche.SourceSchedulerQueueActorNotifyAllFramed \
+  ConLeche.SourceSchedulerNextReadyResume \
+  ConLeche.SourceSchedulerStoppedRead \
+  ConLeche.SourceSchedulerNextReadyStopped \
+  ConLeche.SourceSchedulerNextReadyProgress
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
