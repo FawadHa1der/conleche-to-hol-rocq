@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-30T17:38:37.706947+00:00",
+  "recorded_utc": "2026-11-30T17:47:18.726937+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -4972,12 +4972,19 @@
       "log": "logs/rocq-pop-cursor-preservation-closure-target-kernel.log",
       "manifest": "logs/rocq-pop-cursor-preservation-closure-checkpoint.json",
       "scope": "The complete literal popDeferred execution now exposes preservation of the entire dependency/cursor scheduler, every release buffer and the counter receipt history. These frames are derived through actual transaction entry, tree removal, optional deferred-count decrement, unlock and the initial count-read/lock path. The ambient call returns with its selected caller free; counter-array eligibility and cursor-reference availability are transported from the actual preserved state. These stronger endpoints allow the separately checked existing-local and fresh/saturated nextReady branches to follow pop without fresh endpoint assumptions. The concrete stop/wait handshake is separately audited. Initial stop/pop/cursor/idle composition, full nextReady/worker/commit placement, publication/commit-wait integration, initial and cross-call eligibility, buffer lifecycle, contended progress, unresolved-promise walk and task drain, native primitives, remaining HOL semantics, actual x64 whole-file/native acceptance and final fresh integrated recursive audits remain open. Primitive laws and metatheory remain explicit; full_port_complete remains false.\n"
+    },
+    "rocq_next_ready_prelude_closure": {
+      "command": "Verify3563 prior source/object pairs and703 libraries, compile6 additions and kernel-check every new target; combined closure3569",
+      "exit_code": 0,
+      "log": "logs/rocq-next-ready-prelude-closure-target-kernel.log",
+      "manifest": "logs/rocq-next-ready-prelude-closure-checkpoint.json",
+      "scope": "The initial nextReady stop test now executes the actual stop-reference get. Its retained true reply skips popDeferred; its false reply runs the full actual pop and passes the real result to the exact source continuation. The resulting queue caller is free and the shared mutex is actually unowned, with full dependency/cursor scheduler, release buffers and receipt history preserved. The global mutex-free endpoint is derived from actual unlock or the count-read frame. Initial counter-array and cursor-reference call availability, empty local blocks, free caller phases and ambient validity are derived from the real initialized scheduler arrays. Existing-local and fresh/saturated cursor branches and the concrete stop/wait handshake are separately audited. Final cursor/idle composition, full nextReady/worker/commit placement, publication/commit-wait integration, cross-call eligibility and buffer lifecycle, contended progress, unresolved-promise walk and task drain, native primitives, remaining HOL semantics, actual x64 whole-file/native acceptance and final fresh integrated recursive audits remain open. Primitive laws and metatheory remain explicit; full_port_complete remains false.\n"
     }
   },
   "latest_source_sha256": {
     ".gitignore": "3825cfb3882e456a024b27ef8b7ae3db89a92ee9a13c1acaa6f24dbb42c3b810",
-    "rocq/verify.sh": "e8884d556d09577789d2bbf65fac7f051c78389f9d5fc249f44520bb4d412271",
-    "rocq/_CoqProject": "1e0460ddf9a1c58762dee9cab410d8e502441612a7f1ac5a8c9760b27d6ba9c4",
+    "rocq/verify.sh": "56b09aee30e4668a476135fa6560da992ff91816edabf7707fc6dc416bd35d80",
+    "rocq/_CoqProject": "1d0dc659273f7cb654a250611269f6c5db23ddb81987e892dac7f2b741f20ee1",
     "hol-light/build_foundation.sh": "e5243ecd343c6bfec2736918a9c5a7112302cc3e21e96c2b4a2dd22ef595acdd",
     "hol-light/verify.sh": "daf07f234e5d5e19c1d0fb819818c3e4fe4d93b42b0b0f1d04b38aecdcd78a61",
     "hol-light/core_audit.ml": "ff48110179e5731ae4a56aaac6aca230e27392e08b39463342a40e8dca1ea925",
@@ -15262,7 +15269,13 @@
     "rocq/SourceSchedulerQueueActorPopTreeFrame.v": "e1271a781f571fe03dd2f3f9a3b443803c01c3de14896ec2a808848170b36809",
     "rocq/SourceSchedulerQueueActorPopCriticalFrame.v": "686ffbd2dc9c8501f72b2c384d91444838d22ec546c967bb92c97550ea0b0e27",
     "rocq/SourceSchedulerQueueActorPopCompleteFrame.v": "d23b8597ffb01ef90ef1c91b8e25cf4fce6b269cf6f4c291849c6c595951fa45",
-    "rocq/SourceSchedulerQueueActorPopPreserved.v": "e663bfe5ab0ad9098b6e8dea64039397db04aff85afb44ca8db6f7b4b22c5d2d"
+    "rocq/SourceSchedulerQueueActorPopPreserved.v": "e663bfe5ab0ad9098b6e8dea64039397db04aff85afb44ca8db6f7b4b22c5d2d",
+    "rocq/SourceSchedulerNextReadyInitial.v": "59452bdf7258fb8355696b799bb3b71e71ad576bf1fdf07f6f6a4d0deecfffa6",
+    "rocq/SourceSchedulerQueueActorPopTailFree.v": "ac9149fdf8c4aab9266432ddeb17fa213ed513fb1951ba95560f748b71544247",
+    "rocq/SourceSchedulerQueueActorPopCriticalFree.v": "cdf271657f8764f243b50eb40afe3b1cea3dd37cfccb5ddee5e918b56b687344",
+    "rocq/SourceSchedulerQueueActorPopCompleteFree.v": "83c7ca15200e200b53e432f5026caa61479f6943454f363043ec08f103c2ae01",
+    "rocq/SourceSchedulerQueueActorPopFree.v": "8473e47b3adf93aee67f87c9e51d9fb81792dc750641ef86ceac4db7645b89f7",
+    "rocq/SourceSchedulerNextReadyPrelude.v": "196679b8910118dcb1f8d22fa42c22071c387512ea57fccec6c5842d7e4a0415"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -18828,8 +18841,14 @@
     "rocq/SourceSchedulerQueueActorPopCriticalFrame.v": "686ffbd2dc9c8501f72b2c384d91444838d22ec546c967bb92c97550ea0b0e27",
     "rocq/SourceSchedulerQueueActorPopCompleteFrame.v": "d23b8597ffb01ef90ef1c91b8e25cf4fce6b269cf6f4c291849c6c595951fa45",
     "rocq/SourceSchedulerQueueActorPopPreserved.v": "e663bfe5ab0ad9098b6e8dea64039397db04aff85afb44ca8db6f7b4b22c5d2d",
-    "rocq/verify.sh": "e8884d556d09577789d2bbf65fac7f051c78389f9d5fc249f44520bb4d412271",
-    "rocq/_CoqProject": "1e0460ddf9a1c58762dee9cab410d8e502441612a7f1ac5a8c9760b27d6ba9c4"
+    "rocq/SourceSchedulerNextReadyInitial.v": "59452bdf7258fb8355696b799bb3b71e71ad576bf1fdf07f6f6a4d0deecfffa6",
+    "rocq/SourceSchedulerQueueActorPopTailFree.v": "ac9149fdf8c4aab9266432ddeb17fa213ed513fb1951ba95560f748b71544247",
+    "rocq/SourceSchedulerQueueActorPopCriticalFree.v": "cdf271657f8764f243b50eb40afe3b1cea3dd37cfccb5ddee5e918b56b687344",
+    "rocq/SourceSchedulerQueueActorPopCompleteFree.v": "83c7ca15200e200b53e432f5026caa61479f6943454f363043ec08f103c2ae01",
+    "rocq/SourceSchedulerQueueActorPopFree.v": "8473e47b3adf93aee67f87c9e51d9fb81792dc750641ef86ceac4db7645b89f7",
+    "rocq/SourceSchedulerNextReadyPrelude.v": "196679b8910118dcb1f8d22fa42c22071c387512ea57fccec6c5842d7e4a0415",
+    "rocq/verify.sh": "56b09aee30e4668a476135fa6560da992ff91816edabf7707fc6dc416bd35d80",
+    "rocq/_CoqProject": "1d0dc659273f7cb654a250611269f6c5db23ddb81987e892dac7f2b741f20ee1"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",
@@ -20829,7 +20848,7 @@
     "kernel_log_sha256": "f738b5fd4b6396170b63760aa457c2adbc91673c2d656fd543117822bf4eb6e1"
   },
   "current_checked_boundaries": {
-    "rocq_main": "logs/rocq-pop-cursor-preservation-closure-checkpoint.json",
+    "rocq_main": "logs/rocq-next-ready-prelude-closure-checkpoint.json",
     "hol_generated_semantics": "logs/hol-named-recursor-full-checkpoint.json",
     "hol_corrected_prelude": "logs/hol-corrected-foundation-prelude-checkpoint.json",
     "x64_generic": "x64/front-line-rec-checkpoint.json",

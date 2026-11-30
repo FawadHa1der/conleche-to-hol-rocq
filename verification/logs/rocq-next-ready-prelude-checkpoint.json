@@ -1,0 +1,35 @@
+{
+  "recorded_utc": "2026-11-30T17:42:42.244237+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceSchedulerNextReadyInitial",
+    "SourceSchedulerQueueActorPopTailFree",
+    "SourceSchedulerQueueActorPopCriticalFree",
+    "SourceSchedulerQueueActorPopCompleteFree",
+    "SourceSchedulerQueueActorPopFree",
+    "SourceSchedulerNextReadyPrelude"
+  ],
+  "files": {
+    "rocq/SourceSchedulerNextReadyInitial.v": "59452bdf7258fb8355696b799bb3b71e71ad576bf1fdf07f6f6a4d0deecfffa6",
+    "rocq/SourceSchedulerQueueActorPopTailFree.v": "ac9149fdf8c4aab9266432ddeb17fa213ed513fb1951ba95560f748b71544247",
+    "rocq/SourceSchedulerQueueActorPopCriticalFree.v": "cdf271657f8764f243b50eb40afe3b1cea3dd37cfccb5ddee5e918b56b687344",
+    "rocq/SourceSchedulerQueueActorPopCompleteFree.v": "83c7ca15200e200b53e432f5026caa61479f6943454f363043ec08f103c2ae01",
+    "rocq/SourceSchedulerQueueActorPopFree.v": "8473e47b3adf93aee67f87c9e51d9fb81792dc750641ef86ceac4db7645b89f7",
+    "rocq/SourceSchedulerNextReadyPrelude.v": "196679b8910118dcb1f8d22fa42c22071c387512ea57fccec6c5842d7e4a0415"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-next-ready-prelude-local-build.log",
+  "local_build_log_sha256": "21e4ed4f8a0b3d8f34af24bec05cb107f4cd105c73dca4e4d4ae24c9bbd38966",
+  "scope": "The initial nextReady stop test now executes the actual stop-reference get. Its retained true reply skips popDeferred; its false reply runs the full actual pop and passes the real result to the exact source continuation. The resulting queue caller is free and the shared mutex is actually unowned, with full dependency/cursor scheduler, release buffers and receipt history preserved. The global mutex-free endpoint is derived from actual unlock or the count-read frame. Initial counter-array and cursor-reference call availability, empty local blocks, free caller phases and ambient validity are derived from the real initialized scheduler arrays. Existing-local and fresh/saturated cursor branches and the concrete stop/wait handshake are separately audited. Final cursor/idle composition, full nextReady/worker/commit placement, publication/commit-wait integration, cross-call eligibility and buffer lifecycle, contended progress, unresolved-promise walk and task drain, native primitives, remaining HOL semantics, actual x64 whole-file/native acceptance and final fresh integrated recursive audits remain open. Primitive laws and metatheory remain explicit; full_port_complete remains false.",
+  "audit": "All6 new modules independently kernel-checked with exact3563-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3569,
+    "new_targets": 6,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-next-ready-prelude-closure-checkpoint.json"
+  }
+}
