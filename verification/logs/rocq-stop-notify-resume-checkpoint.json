@@ -1,0 +1,29 @@
+{
+  "recorded_utc": "2026-11-30T16:35:14.843306+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceSchedulerQueueActorIdleResume",
+    "SourceSchedulerQueueActorNotifyAll",
+    "SourceSchedulerQueueActorStopNotify"
+  ],
+  "files": {
+    "rocq/SourceSchedulerQueueActorIdleResume.v": "17d974d3cbd12583c35ade234db50c13e851d6f7c5fe2ac9e37a325fd12f161a",
+    "rocq/SourceSchedulerQueueActorNotifyAll.v": "e6ad2db9d37d6a71b76401c6ac18470622f786dc73d5bfdfcbf815dc4fd07a7a",
+    "rocq/SourceSchedulerQueueActorStopNotify.v": "ed78cae466d9418a85603bde4845d4d4cabdbbc1dee2318d52f217ec81c68768"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-stop-notify-resume-local-build.log",
+  "local_build_log_sha256": "313223c85fe13ef3ff0aa3d6da488afc50aa6779916f7c0747f2e376198cb7da",
+  "scope": "A worker already made reacquiring by a real wake now executes the actual mutex reacquisition and following unlock when ownership is available, returning to a free caller phase. Actual notifyAll makes every sleeper reacquiring and grants no ownership; its complete phase mapping, private-control frame and shared invariants are checked. The stopWorkers synchronization prefix now composes the actual stop-reference exchange to true, mutex acquire/release and notifyAll, yielding a true stop reference and no sleeping thread at the notification endpoint. It expands to the actual shared scheduler protocol and supports arbitrary overlapping reference calls. The constructive path assumes an available mutex and does not assert fairness or exclude late waits without whole worker control. Late-worker/no-lost-wakeup integration, complete worker/commit placement, cursor/counter/publication/commit-wait integration, counter eligibility and buffer lifecycle, contended progress, optional unresolved-promise walk and task drain, native primitives, remaining HOL semantics, actual x64 whole-file/native acceptance and final integrated fresh recursive audits remain open. Primitive laws and metatheory remain explicit; full_port_complete remains false.",
+  "audit": "All3 new modules independently kernel-checked with exact3529-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3532,
+    "new_targets": 3,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-stop-notify-resume-closure-checkpoint.json"
+  }
+}

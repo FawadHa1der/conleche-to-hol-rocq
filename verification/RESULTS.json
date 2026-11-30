@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-30T16:39:10.985138+00:00",
+  "recorded_utc": "2026-11-30T16:45:12.181598+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -4937,12 +4937,19 @@
       "log": "logs/rocq-complete-idle-path-closure-target-kernel.log",
       "manifest": "logs/rocq-complete-idle-path-closure-checkpoint.json",
       "scope": "The complete finite nextReady idle branch now connects actual mutex request/acquisition, the real stop get, optional deferredN get, and atomic wait or unlock. Successful acquisition derives no active queue transaction from the actual free owner, rather than adding a source guard. Both reads retain their actual replies and preserve the entire mutex; true stop skips the count read, and the real zero-count branch releases ownership and registers the worker as sleeping. The other branch releases the worker to recheck stop. Every ambient history and the composed idle branch expand to the actual shared scheduler protocol. This constructive endpoint starts with an available mutex and ends at sleeping registration or release; no wakeup, fairness or complete worker termination is asserted. Wake/reacquisition and stop-notification handshake, whole worker/commit placement, cursor/counter/publication/commit-wait integration, counter eligibility and buffer lifecycle, contended progress/drain, native primitives, remaining HOL semantics, actual x64 whole-file/native acceptance and final integrated fresh recursive audits remain open. Primitive laws and metatheory remain explicit; full_port_complete remains false.\n"
+    },
+    "rocq_stop_notify_resume_closure": {
+      "command": "Verify3529 prior source/object pairs and703 libraries, compile3 additions and kernel-check every new target; combined closure3532",
+      "exit_code": 0,
+      "log": "logs/rocq-stop-notify-resume-closure-target-kernel.log",
+      "manifest": "logs/rocq-stop-notify-resume-closure-checkpoint.json",
+      "scope": "A worker already made reacquiring by a real wake now executes the actual mutex reacquisition and following unlock when ownership is available, returning to a free caller phase. Actual notifyAll makes every sleeper reacquiring and grants no ownership; its complete phase mapping, private-control frame and shared invariants are checked. The stopWorkers synchronization prefix now composes the actual stop-reference exchange to true, mutex acquire/release and notifyAll, yielding a true stop reference and no sleeping thread at the notification endpoint. It expands to the actual shared scheduler protocol and supports arbitrary overlapping reference calls. The constructive path assumes an available mutex and does not assert fairness or exclude late waits without whole worker control. Late-worker/no-lost-wakeup integration, complete worker/commit placement, cursor/counter/publication/commit-wait integration, counter eligibility and buffer lifecycle, contended progress, optional unresolved-promise walk and task drain, native primitives, remaining HOL semantics, actual x64 whole-file/native acceptance and final integrated fresh recursive audits remain open. Primitive laws and metatheory remain explicit; full_port_complete remains false.\n"
     }
   },
   "latest_source_sha256": {
     ".gitignore": "3825cfb3882e456a024b27ef8b7ae3db89a92ee9a13c1acaa6f24dbb42c3b810",
-    "rocq/verify.sh": "eb896f7b1e779099a4d2d63d3f7b6f95a7a3bbd71c22c348200df5aa316ed387",
-    "rocq/_CoqProject": "9b8b20866fb565050d16551bbd3e6c68057fb1782d236329ed61b737b342e99b",
+    "rocq/verify.sh": "bda9fd977dfa3ec23e7837356b5480fccafc75127a2ac5e472434a22a1f257fe",
+    "rocq/_CoqProject": "9a9442d175fa10fda9891ea6e7b388247299b2084e3658cfb9d7e2570acf48f4",
     "hol-light/build_foundation.sh": "e5243ecd343c6bfec2736918a9c5a7112302cc3e21e96c2b4a2dd22ef595acdd",
     "hol-light/verify.sh": "daf07f234e5d5e19c1d0fb819818c3e4fe4d93b42b0b0f1d04b38aecdcd78a61",
     "hol-light/core_audit.ml": "ff48110179e5731ae4a56aaac6aca230e27392e08b39463342a40e8dca1ea925",
@@ -15160,7 +15167,10 @@
     "rocq/AguaLFrontInductiveMapState.v": "ed0103f0a59b0baac7a5291590b5bd5c4706b26bb560d4e34dd68bf155e01401",
     "rocq/AguaLFrontInductiveMapColumns.v": "543bc5f16e06ff6a38f23b4c993a51ce7a40d5d8506373d662128a777651ec1c",
     "verification/x64/checker-front-inductive-validator-map-checkpoint.json": "2ecbee83fedb897f296fd3bf1495fa3f7abb3c5d630c8d8840f477aaa8e297d5",
-    "verification/logs/checker-front-inductive-validator-map-target-kernel.log": "077d51801f6610ef3e7c9c03fb435ff20ec884eca9a5331bd5f480d1d5d7420b"
+    "verification/logs/checker-front-inductive-validator-map-target-kernel.log": "077d51801f6610ef3e7c9c03fb435ff20ec884eca9a5331bd5f480d1d5d7420b",
+    "rocq/SourceSchedulerQueueActorIdleResume.v": "17d974d3cbd12583c35ade234db50c13e851d6f7c5fe2ac9e37a325fd12f161a",
+    "rocq/SourceSchedulerQueueActorNotifyAll.v": "e6ad2db9d37d6a71b76401c6ac18470622f786dc73d5bfdfcbf815dc4fd07a7a",
+    "rocq/SourceSchedulerQueueActorStopNotify.v": "ed78cae466d9418a85603bde4845d4d4cabdbbc1dee2318d52f217ec81c68768"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -18692,8 +18702,11 @@
     "rocq/SourceSchedulerQueueActorIdleExit.v": "11f8b98042652484ee9d30b1e6953f4f59d71204fdfe8535973118f30071e74d",
     "rocq/SourceSchedulerQueueActorAmbientProjection.v": "425e22fe16b9a0e09fa29e7f22451a623d78bf762f75a696f9ce0e62c467bc01",
     "rocq/SourceSchedulerQueueActorIdlePath.v": "7e81df78057fe84842e14e37bbb23b5c40c9c0843dc52a56a6f414ee2d2701f2",
-    "rocq/verify.sh": "eb896f7b1e779099a4d2d63d3f7b6f95a7a3bbd71c22c348200df5aa316ed387",
-    "rocq/_CoqProject": "9b8b20866fb565050d16551bbd3e6c68057fb1782d236329ed61b737b342e99b"
+    "rocq/SourceSchedulerQueueActorIdleResume.v": "17d974d3cbd12583c35ade234db50c13e851d6f7c5fe2ac9e37a325fd12f161a",
+    "rocq/SourceSchedulerQueueActorNotifyAll.v": "e6ad2db9d37d6a71b76401c6ac18470622f786dc73d5bfdfcbf815dc4fd07a7a",
+    "rocq/SourceSchedulerQueueActorStopNotify.v": "ed78cae466d9418a85603bde4845d4d4cabdbbc1dee2318d52f217ec81c68768",
+    "rocq/verify.sh": "bda9fd977dfa3ec23e7837356b5480fccafc75127a2ac5e472434a22a1f257fe",
+    "rocq/_CoqProject": "9a9442d175fa10fda9891ea6e7b388247299b2084e3658cfb9d7e2570acf48f4"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",
@@ -20693,7 +20706,7 @@
     "kernel_log_sha256": "f738b5fd4b6396170b63760aa457c2adbc91673c2d656fd543117822bf4eb6e1"
   },
   "current_checked_boundaries": {
-    "rocq_main": "logs/rocq-complete-idle-path-closure-checkpoint.json",
+    "rocq_main": "logs/rocq-stop-notify-resume-closure-checkpoint.json",
     "hol_generated_semantics": "logs/hol-named-recursor-full-checkpoint.json",
     "hol_corrected_prelude": "logs/hol-corrected-foundation-prelude-checkpoint.json",
     "x64_generic": "x64/front-line-rec-checkpoint.json",
