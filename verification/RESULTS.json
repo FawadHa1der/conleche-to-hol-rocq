@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-30T15:30:11.465503+00:00",
+  "recorded_utc": "2026-11-30T15:38:05.983055+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -4895,12 +4895,19 @@
       "log": "logs/rocq-complete-release-calls-closure-target-kernel.log",
       "manifest": "logs/rocq-complete-release-calls-closure-checkpoint.json",
       "scope": "Complete source release now composes the actual finite dependency-count collection with the literal queue call and its return. The collection appends exact delivered counter receipts in dependency order; its actual buffer determines the empty, singleton or tail-enqueue branch, and tail enqueue performs every count update, unlock and notification before returning the first ready dependency. A new pure call-entry transition follows an actor return, reads the actual release buffer, preserves the shared state and every other actor, and maintains initialized queue-resource and mutex invariants across repeated literal calls. The initialized-history release endpoint no longer assumes intermediate queue programs, callback invocations or caller frames. An active freshly initialized release frame, empty caller buffer, dependency-counter eligibility and a free queue mutex remain explicit source-stage entry conditions. Publication/worker placement must still derive these conditions. The repeated queue-call model does not yet include condition-wait worker states; whole worker/commit control and phase-specific invariants, contended queue-holder progress, cursor/idle/stop/drain, native primitives, remaining HOL semantics, actual x64 validator/install/whole-file/native acceptance and final integrated fresh audits remain open. The constructed executions establish existence, not termination under unfair schedules. Primitive laws and metatheory remain explicit; full_port_complete remains false.\n"
+    },
+    "rocq_publication_local_pop_closure": {
+      "command": "Verify3510 prior source/object pairs and703 libraries, compile2 additions and kernel-check every new target; combined closure3512",
+      "exit_code": 0,
+      "log": "logs/rocq-publication-local-pop-closure-target-kernel.log",
+      "manifest": "logs/rocq-publication-local-pop-closure-checkpoint.json",
+      "scope": "The actual indexed set(done q) publication step now constructs its release frame from the pinned dependency graph, deriving the row and frame-array bounds from initialized scheduler history instead of assuming an activation witness. This concrete routing step preserves dependency counters, release buffers, private queue controls and deferred physical state. Pop completion now requires the selected caller mutex protocol only; it retains the actual count read and complete empty/successful removal paths without imposing the queue mutex grammar on every other actor. This removes that all-actor premise from the local call endpoint; it does not by itself add condition-wait transitions or prove whole-worker invariants. Publication computation and the intervening commit-wait handshake, whole worker/commit placement and phase-specific invariants, dependency-counter call eligibility, buffer lifecycle, contended progress, cursor/idle/stop/drain, native primitives, remaining HOL semantics, actual x64 validator/install/whole-file/native acceptance and final integrated fresh audits remain open. A free mutex is still the local pop progress condition. Primitive laws and metatheory remain explicit; full_port_complete remains false.\n"
     }
   },
   "latest_source_sha256": {
     ".gitignore": "3825cfb3882e456a024b27ef8b7ae3db89a92ee9a13c1acaa6f24dbb42c3b810",
-    "rocq/verify.sh": "8dd294b2ee4eee212bdffb41925ca3d6a9172392bc4df1308801b73ff331497e",
-    "rocq/_CoqProject": "2aa5e190d2b8bc860eb290e18f99d81181857a42e44238acab02965384bf7e8e",
+    "rocq/verify.sh": "febe4f64d8b89aa6252d6166a6d6a4f246dd98513cf349a09425e2b69955e0bf",
+    "rocq/_CoqProject": "eb3c1e73f872fd3e65d8b5343604874b5b1bae97476690defccd847d78eafbab",
     "hol-light/build_foundation.sh": "e5243ecd343c6bfec2736918a9c5a7112302cc3e21e96c2b4a2dd22ef595acdd",
     "hol-light/verify.sh": "daf07f234e5d5e19c1d0fb819818c3e4fe4d93b42b0b0f1d04b38aecdcd78a61",
     "hol-light/core_audit.ml": "ff48110179e5731ae4a56aaac6aca230e27392e08b39463342a40e8dca1ea925",
@@ -15023,7 +15030,9 @@
     "rocq/SourceSchedulerQueueActorCallEntry.v": "82a872dc3df07604c8ee33160ab90faecf9688c14bb227c8443d03da2de05518",
     "rocq/SourceSchedulerQueueActorRepeatedExecution.v": "ca4391d4a5631f52ba05e0b4a56607eae6d4d25680251e11ad2f72e8fc6c693e",
     "rocq/SourceSchedulerQueueActorCollectedRelease.v": "1794a62ca0417cde2b26ea05247a206537f74feaa2acda401c4661fd47682398",
-    "rocq/SourceSchedulerQueueActorReleaseComplete.v": "153ed0d43287c8025741458d796e3d75b1e11c8b15c126f766156f7e2ca56e52"
+    "rocq/SourceSchedulerQueueActorReleaseComplete.v": "153ed0d43287c8025741458d796e3d75b1e11c8b15c126f766156f7e2ca56e52",
+    "rocq/SourceSchedulerQueueActorPublishedRelease.v": "d9f6cf4a278bc733948f48508d469ff8006a328458175fa29b71079663ca53fa",
+    "rocq/SourceSchedulerQueueActorPopLocal.v": "b204b84dc06c44d91ded9f7a0468b00e5e3ed7e817089ebabcda1d4eb8e49d5a"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -18536,8 +18545,10 @@
     "rocq/SourceSchedulerQueueActorRepeatedExecution.v": "ca4391d4a5631f52ba05e0b4a56607eae6d4d25680251e11ad2f72e8fc6c693e",
     "rocq/SourceSchedulerQueueActorCollectedRelease.v": "1794a62ca0417cde2b26ea05247a206537f74feaa2acda401c4661fd47682398",
     "rocq/SourceSchedulerQueueActorReleaseComplete.v": "153ed0d43287c8025741458d796e3d75b1e11c8b15c126f766156f7e2ca56e52",
-    "rocq/verify.sh": "8dd294b2ee4eee212bdffb41925ca3d6a9172392bc4df1308801b73ff331497e",
-    "rocq/_CoqProject": "2aa5e190d2b8bc860eb290e18f99d81181857a42e44238acab02965384bf7e8e"
+    "rocq/SourceSchedulerQueueActorPublishedRelease.v": "d9f6cf4a278bc733948f48508d469ff8006a328458175fa29b71079663ca53fa",
+    "rocq/SourceSchedulerQueueActorPopLocal.v": "b204b84dc06c44d91ded9f7a0468b00e5e3ed7e817089ebabcda1d4eb8e49d5a",
+    "rocq/verify.sh": "febe4f64d8b89aa6252d6166a6d6a4f246dd98513cf349a09425e2b69955e0bf",
+    "rocq/_CoqProject": "eb3c1e73f872fd3e65d8b5343604874b5b1bae97476690defccd847d78eafbab"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",
@@ -20537,7 +20548,7 @@
     "kernel_log_sha256": "f738b5fd4b6396170b63760aa457c2adbc91673c2d656fd543117822bf4eb6e1"
   },
   "current_checked_boundaries": {
-    "rocq_main": "logs/rocq-complete-release-calls-closure-checkpoint.json",
+    "rocq_main": "logs/rocq-publication-local-pop-closure-checkpoint.json",
     "hol_generated_semantics": "logs/hol-named-recursor-full-checkpoint.json",
     "hol_corrected_prelude": "logs/hol-corrected-foundation-prelude-checkpoint.json",
     "x64_generic": "x64/front-line-rec-checkpoint.json",
