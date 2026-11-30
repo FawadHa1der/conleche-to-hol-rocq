@@ -1,0 +1,374 @@
+CHECK AguaLFrontInductiveTypeLimits
+Chars 191 - 282 [From~Stdlib~Require~Import~Lis...] 0.131 secs (0.111u,0.019s)
+Chars 283 - 361 [From~ConLeche~Require~Import~X...] 0.057 secs (0.047u,0.009s)
+Chars 362 - 432 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 433 - 452 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 453 - 478 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 479 - 516 [Module~AguaLFrontInductiveType...] 0. secs (0.u,0.s)
+Chars 517 - 629 [Definition~TypeLimitValue~valu...] 0.001 secs (0.001u,0.s)
+Chars 630 - 773 [Definition~TypeLimitsSeen~seen...] 0. secs (0.u,0.s)
+Chars 774 - 879 [Definition~TypeLimits~typeord~...] 0. secs (0.u,0.s)
+Chars 880 - 939 [Theorem~type_limits_empty~type...] 0. secs (0.u,0.s)
+Chars 940 - 946 [Proof.] 0. secs (0.u,0.s)
+Chars 947 - 1009 [intros~index~Bound~Bit;~rewrit...] 0. secs (0.u,0.s)
+Chars 1010 - 1014 [Qed.] 0. secs (0.u,0.s)
+Chars 1015 - 1134 [Theorem~type_limits_required~s...] 0.014 secs (0.014u,0.s)
+Chars 1135 - 1141 [Proof.] 0. secs (0.u,0.s)
+Chars 1143 - 1213 [intros~Seen~Complete~index~Bou...] 0. secs (0.u,0.s)
+Chars 1215 - 1241 [apply~Seen;~[~exact~Bound~|~~].] 0. secs (0.u,0.s)
+Chars 1243 - 1363 [pose~proof~(f_equal~(fun~n~=>~...] 0.019 secs (0.019u,0.s)
+Chars 1365 - 1419 [assert~(Mask~:~Nat.testbit~204...] 0.011 secs (0.011u,0.s)
+Chars 1421 - 1422 [{] 0. secs (0.u,0.s)
+Chars 1423 - 1475 [do~10~(destruct~index~as~[|~in...] 0.325 secs (0.317u,0.007s)
+Chars 1476 - 1477 [}] 0. secs (0.u,0.s)
+Chars 1479 - 1526 [rewrite~Mask,~Bool.andb_true_r...] 0.01 secs (0.009u,0.s)
+Chars 1527 - 1531 [Qed.] 0.114 secs (0.113u,0.s)
+Chars 1532 - 1820 [Theorem~type_limits_update~see...] 0. secs (0.u,0.s)
+Chars 1821 - 1827 [Proof.] 0. secs (0.u,0.s)
+Chars 1829 - 1939 [intros~Index~Seen~Value~Other~...] 0. secs (0.u,0.s)
+Chars 1941 - 1997 [rewrite~Nat.lor_spec,~type_mas...] 0. secs (0.u,0.s)
+Chars 1999 - 2078 [assert~(DiffBit~:~Nat.eqb~inde...] 0. secs (0.u,0.s)
+Chars 2080 - 2170 [rewrite~DiffBit,~Bool.orb_fals...] 0. secs (0.u,0.s)
+Chars 2171 - 2175 [Qed.] 0. secs (0.u,0.s)
+Chars 2176 - 2395 [Theorem~type_limits_arithmetic...] 0.001 secs (0.001u,0.s)
+Chars 2396 - 2402 [Proof.] 0. secs (0.u,0.s)
+Chars 2403 - 2524 [intro~Limits;~repeat~split;~~[...] 0.001 secs (0.001u,0.s)
+Chars 2525 - 2529 [Qed.] 0. secs (0.u,0.s)
+Chars 2530 - 2564 [End~AguaLFrontInductiveTypeLim...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 2565 - 2634 [Print~Assumptions~AguaLFrontIn...] 0.185 secs (0.183u,0.s)
+EXIT AguaLFrontInductiveTypeLimits 0; seconds 0.98; peakKiB 252880; minAvailableKiB 6500280
+COMPILED AguaLFrontInductiveTypeLimits SOURCE 4ecb7d2ff2e22a1bbb753f09c94914d3fc74174438603418a5602810429bde5a OBJECT dd3fd590a1462ee9d5e0ac7f42521ef48fb434c0e466cdab15cb6eefd1e7452d
+CHECK AguaLFrontInductiveTypeNaturalBound
+Chars 142 - 209 [From~Stdlib~Require~Import~Lis...] 0.136 secs (0.111u,0.025s)
+Chars 210 - 527 [From~ConLeche~Require~Import~X...] 0.042 secs (0.032u,0.009s)
+Chars 528 - 813 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 814 - 838 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 839 - 858 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 859 - 884 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 885 - 928 [Module~AguaLFrontInductiveType...] 0. secs (0.u,0.s)
+Chars 929 - 1447 [Theorem~ind_type_natural_bound...] 0.002 secs (0.002u,0.s)
+Chars 1448 - 1454 [Proof.] 0. secs (0.u,0.s)
+Chars 1456 - 1545 [intros~[Member~Slot~Numeric~Sl...] 0. secs (0.u,0.s)
+Chars 1547 - 1618 [destruct~(type_natural_dispatc...] 0.001 secs (0.001u,0.s)
+Chars 1620 - 1890 [destruct~~(ind_member_leaf_cal...] 23.445 secs (23.418u,0.008s)
+File "/tmp/conagua-front-put-corrected/AguaLFrontInductiveTypeNaturalBound.v", line 25, characters 85-92:
+Error:
+In environment
+p : program
+fuel : nat
+s : state
+base : word
+position : nat
+key : ScanTypes.ScanTypes.Key
+start, index, value, ending : nat
+returned : list word
+final : state
+Member :
+  lookup p "ind_member" =
+  Some
+    AguaLFrontInductiveMemberCode.AguaLFrontInductiveMemberCode.exactIndMember
+Slot :
+  lookup p "ind_slot" =
+  Some AguaLFrontInductiveSlotCode.AguaLFrontInductiveSlotCode.exactIndSlot
+Numeric : lookup p "ind_num" = Some exactIndNum
+SlotNatural :
+  lookup p "slot_nat" =
+  Some (AguaLFrontSlotNatCode.AguaLFrontSlotNatCode.exactSlotNat "num_end")
+Number :
+  lookup p "num_end" =
+  Some (AguaLFrontNumEndCode.AguaLFrontNumEndCode.exactNumEnd "skip_digits")
+Digits :
+  lookup p "skip_digits" =
+  Some
+    (AguaLFrontSkipCode.AguaLFrontSkipCode.exactSkip
+       AguaLFrontSkipCode.AguaLFrontSkipCode.decimalClasses)
+Read :
+  lookup p "read_nat" =
+  Some AguaLFrontReadNatCode.AguaLFrontReadNatCode.exactReadNat
+Put :
+  lookup p "fld_put" =
+  Some
+    AguaLFrontInductiveFieldPutCode.AguaLFrontInductiveFieldPutCode.exactIndFieldPut
+Key : typeNaturalIndex key = Some index
+Size : Z.of_nat (Datatypes.length (bytes (heap s) 243)) < wordModulus
+Bounds : (position < start <= Datatypes.length (frontInput (heap s)))%nat
+Parsed :
+  ScanCursorObjectReaders.natural (frontInput (heap s)) start =
+  Success value ending
+Run :
+  invoke p (exec p fuel) "ind_member"
+    [W 0; base; W (Z.of_nat position); W (Z.of_nat (keyCode key));
+     W (Z.of_nat start)]
+    s =
+  Ok (returned, final)
+Index : TypeNaturalIndex index
+Offset : (typeNaturalOffset index < 11)%nat
+Meaning :
+  AguaLFrontInductiveSlotCode.AguaLFrontInductiveSlotCode.indSlotValues 
+    (W 0) (W (Z.of_nat (keyCode key))) =
+  [W 1; W (Z.of_nat (typeNaturalOffset index)); W 0]
+The term "Meaning" has type
+ "AguaLFrontInductiveSlotCode.AguaLFrontInductiveSlotCode.indSlotValues 
+    (W 0) (W (Z.of_nat (keyCode key))) =
+  [W 1; W (Z.of_nat (typeNaturalOffset index)); W 0]"
+while it is expected to have type
+ "AguaLFrontInductiveSlotCode.AguaLFrontInductiveSlotCode.indSlotValues 
+    (W 2) (W (Z.of_nat (keyCode key))) =
+  [indLeafCode IndLeafNatural; W (Z.of_nat (typeNaturalOffset index)); W 0]".
+
+EXIT AguaLFrontInductiveTypeNaturalBound 1; seconds 23.70; peakKiB 238984; minAvailableKiB 6417028
+CHECK AguaLFrontInductiveTypeNaturalBound
+Chars 142 - 209 [From~Stdlib~Require~Import~Lis...] 0.14 secs (0.101u,0.038s)
+Chars 210 - 527 [From~ConLeche~Require~Import~X...] 0.042 secs (0.034u,0.008s)
+Chars 528 - 813 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 814 - 838 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 839 - 858 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 859 - 884 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 885 - 928 [Module~AguaLFrontInductiveType...] 0. secs (0.u,0.s)
+Chars 929 - 1447 [Theorem~ind_type_natural_bound...] 0.002 secs (0.002u,0.s)
+Chars 1448 - 1454 [Proof.] 0. secs (0.u,0.s)
+Chars 1456 - 1545 [intros~[Member~Slot~Numeric~Sl...] 0. secs (0.u,0.s)
+Chars 1547 - 1618 [destruct~(type_natural_dispatc...] 0.001 secs (0.001u,0.s)
+Chars 1620 - 1890 [destruct~~(ind_member_leaf_cal...] 0.001 secs (0.u,0.001s)
+Chars 1892 - 1940 [cbn[indLeafName~indLeafArgs~in...] 0. secs (0.u,0.s)
+Chars 1942 - 2046 [destruct~remaining~as~[|~remai...] 0.001 secs (0.001u,0.s)
+Chars 2048 - 2198 [eapply~ind_num_bound;~~[~exact...] 0.001 secs (0.001u,0.s)
+Chars 2199 - 2203 [Qed.] 0.007 secs (0.006u,0.s)
+Chars 2204 - 2244 [End~AguaLFrontInductiveTypeNat...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 2245 - 2322 [Print~Assumptions~AguaLFrontIn...] 0.529 secs (0.521u,0.007s)
+EXIT AguaLFrontInductiveTypeNaturalBound 0; seconds 0.85; peakKiB 236568; minAvailableKiB 6296820
+COMPILED AguaLFrontInductiveTypeNaturalBound SOURCE efc6b387dd4f35972df514a8edf9db7ff98afa87adf7bd59821de3e085051836 OBJECT 79c338b7fdc35380ccbbd4bae3e7ce4df20a6e23ba6748b0ff8c50b697b2c745
+CHECK AguaLFrontInductiveCtorNaturalBound
+Chars 149 - 216 [From~Stdlib~Require~Import~Lis...] 0.147 secs (0.122u,0.025s)
+Chars 217 - 534 [From~ConLeche~Require~Import~X...] 0.046 secs (0.038u,0.007s)
+Chars 535 - 820 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 821 - 845 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 846 - 865 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 866 - 891 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 892 - 935 [Module~AguaLFrontInductiveCtor...] 0. secs (0.u,0.s)
+Chars 936 - 1454 [Theorem~ind_ctor_natural_bound...] 0.002 secs (0.002u,0.s)
+Chars 1455 - 1461 [Proof.] 0. secs (0.u,0.s)
+Chars 1463 - 1552 [intros~[Member~Slot~Numeric~Sl...] 0. secs (0.u,0.s)
+Chars 1554 - 1625 [destruct~(ctor_natural_dispatc...] 0.001 secs (0.001u,0.s)
+Chars 1627 - 1897 [destruct~~(ind_member_leaf_cal...] 0.001 secs (0.u,0.001s)
+Chars 1899 - 1947 [cbn[indLeafName~indLeafArgs~in...] 0. secs (0.u,0.s)
+Chars 1949 - 2053 [destruct~remaining~as~[|~remai...] 0.001 secs (0.001u,0.s)
+Chars 2055 - 2205 [eapply~ind_num_bound;~~[~exact...] 0.001 secs (0.001u,0.s)
+Chars 2206 - 2210 [Qed.] 0.007 secs (0.007u,0.s)
+Chars 2211 - 2731 [Theorem~ind_ctor_optional_boun...] 0.005 secs (0.005u,0.s)
+Chars 2732 - 2738 [Proof.] 0. secs (0.u,0.s)
+Chars 2740 - 2829 [intros~[Member~Slot~Numeric~Sl...] 0.001 secs (0.001u,0.s)
+Chars 2831 - 2895 [destruct~(ctor_optional_dispat...] 0.001 secs (0.001u,0.s)
+Chars 2897 - 3169 [destruct~~(ind_member_leaf_cal...] 0.001 secs (0.001u,0.s)
+Chars 3171 - 3219 [cbn[indLeafName~indLeafArgs~in...] 0. secs (0.u,0.s)
+Chars 3221 - 3325 [destruct~remaining~as~[|~remai...] 0.001 secs (0.001u,0.s)
+Chars 3327 - 3477 [eapply~ind_num_bound;~~[~exact...] 0.001 secs (0.001u,0.s)
+Chars 3478 - 3482 [Qed.] 0.01 secs (0.01u,0.s)
+Chars 3483 - 3523 [End~AguaLFrontInductiveCtorNat...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 3524 - 3601 [Print~Assumptions~AguaLFrontIn...] 0.509 secs (0.504u,0.002s)
+EXIT AguaLFrontInductiveCtorNaturalBound 0; seconds 0.85; peakKiB 236540; minAvailableKiB 6516916
+COMPILED AguaLFrontInductiveCtorNaturalBound SOURCE 75c72f717986298fa9d9129cf567bc71a31434c9fe50a6cf5cc152d28c8715a8 OBJECT f90a316a40ba373d640cb4a3e83f00641e424a66f158751fd3a62ce176334673
+CHECK AguaLFrontInductiveCtorLimits
+Chars 145 - 236 [From~Stdlib~Require~Import~Lis...] 0.122 secs (0.096u,0.026s)
+Chars 237 - 315 [From~ConLeche~Require~Import~X...] 0.049 secs (0.039u,0.01s)
+Chars 316 - 386 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 387 - 406 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 407 - 432 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 433 - 470 [Module~AguaLFrontInductiveCtor...] 0. secs (0.u,0.s)
+Chars 471 - 604 [Definition~CtorLimitValue~valu...] 0.001 secs (0.001u,0.s)
+Chars 605 - 764 [Definition~CtorLimitsSeen~seen...] 0. secs (0.u,0.s)
+Chars 765 - 867 [Definition~CtorLimits~record~:...] 0. secs (0.u,0.s)
+Chars 868 - 971 [Theorem~ctor_limits_empty~reco...] 0. secs (0.u,0.s)
+Chars 972 - 978 [Proof.] 0. secs (0.u,0.s)
+Chars 980 - 1025 [intros~Cidx~Induct~index~Bound...] 0. secs (0.u,0.s)
+Chars 1027 - 1028 [-] 0. secs (0.u,0.s)
+Chars 1029 - 1148 [destruct~index~as~[|~[|~index]...] 0.001 secs (0.u,0.001s)
+Chars 1150 - 1151 [-] 0. secs (0.u,0.s)
+Chars 1152 - 1191 [rewrite~Nat.bits_0~in~Bit;~dis...] 0. secs (0.u,0.s)
+Chars 1192 - 1196 [Qed.] 0. secs (0.u,0.s)
+Chars 1197 - 1311 [Theorem~ctor_limits_required~s...] 0. secs (0.u,0.s)
+Chars 1312 - 1318 [Proof.] 0. secs (0.u,0.s)
+Chars 1320 - 1379 [intros~Seen~Complete~index~Bou...] 0. secs (0.u,0.s)
+Chars 1381 - 1464 [destruct~(Nat.lt_ge_cases~inde...] 0. secs (0.u,0.s)
+Chars 1466 - 1573 [pose~proof~(f_equal~(fun~n~=>~...] 0.001 secs (0.001u,0.s)
+Chars 1575 - 1615 [assert~(Mask~:~Nat.testbit~252...] 0. secs (0.u,0.s)
+Chars 1617 - 1618 [{] 0. secs (0.u,0.s)
+Chars 1619 - 1678 [do~8~(destruct~index~as~[|~ind...] 0.048 secs (0.046u,0.s)
+Chars 1679 - 1680 [}] 0. secs (0.u,0.s)
+Chars 1682 - 1729 [rewrite~Mask,~Bool.andb_true_r...] 0. secs (0.u,0.s)
+Chars 1730 - 1734 [Qed.] 0.009 secs (0.009u,0.s)
+Chars 1735 - 2003 [Theorem~ctor_limits_update~see...] 0. secs (0.u,0.s)
+Chars 2004 - 2010 [Proof.] 0. secs (0.u,0.s)
+Chars 2012 - 2121 [intros~Seen~Value~Other~field~...] 0. secs (0.u,0.s)
+Chars 2123 - 2177 [rewrite~Other~by~assumption;~a...] 0. secs (0.u,0.s)
+Chars 2179 - 2242 [destruct~Selected~as~[Optional...] 0. secs (0.u,0.s)
+Chars 2244 - 2286 [rewrite~Nat.lor_spec,~ctor_mas...] 0. secs (0.u,0.s)
+Chars 2288 - 2367 [assert~(DiffBit~:~Nat.eqb~inde...] 0. secs (0.u,0.s)
+Chars 2369 - 2419 [rewrite~DiffBit,~Bool.orb_fals...] 0. secs (0.u,0.s)
+Chars 2420 - 2424 [Qed.] 0. secs (0.u,0.s)
+Chars 2425 - 2589 [Theorem~ctor_limits_arithmetic...] 0. secs (0.u,0.s)
+Chars 2590 - 2596 [Proof.] 0. secs (0.u,0.s)
+Chars 2597 - 2680 [intro~Limits;~split;~~[~exact~...] 0. secs (0.u,0.s)
+Chars 2681 - 2685 [Qed.] 0. secs (0.u,0.s)
+Chars 2686 - 2720 [End~AguaLFrontInductiveCtorLim...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 2721 - 2790 [Print~Assumptions~AguaLFrontIn...] 0.178 secs (0.171u,0.005s)
+EXIT AguaLFrontInductiveCtorLimits 0; seconds 0.50; peakKiB 237784; minAvailableKiB 6629584
+COMPILED AguaLFrontInductiveCtorLimits SOURCE 59a8c7185c589566450b46a8306882cb0f925bda863428786163d51e9d7b4f1f OBJECT df7a3f0fc373a05cb44b454c231f511bb048998b7d629725c073d5a11441cc6f
+CHECK AguaLFrontInductiveCtorLimitsSetters
+Chars 135 - 216 [From~Stdlib~Require~Import~Lis...] 0.121 secs (0.095u,0.025s)
+Chars 217 - 458 [From~ConLeche~Require~Import~S...] 0.051 secs (0.034u,0.017s)
+Chars 459 - 687 [Import~ListNotations~ScanTypes...] 0. secs (0.u,0.s)
+Chars 688 - 707 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 708 - 733 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 734 - 778 [Module~AguaLFrontInductiveCtor...] 0. secs (0.u,0.s)
+Chars 779 - 996 [Theorem~ctor_limits_natural~se...] 0.001 secs (0.001u,0.s)
+Chars 997 - 1003 [Proof.] 0. secs (0.u,0.s)
+Chars 1005 - 1149 [intros~Index~Seen~Bound;~apply...] 0. secs (0.u,0.s)
+Chars 1151 - 1222 [intros~other~Limit~Different;~...] 0. secs (0.u,0.s)
+Chars 1223 - 1227 [Qed.] 0. secs (0.u,0.s)
+Chars 1228 - 1438 [Theorem~ctor_limits_optional~s...] 0. secs (0.u,0.s)
+Chars 1439 - 1445 [Proof.] 0. secs (0.u,0.s)
+Chars 1447 - 1592 [intros~Index~Seen~Bound;~apply...] 0. secs (0.u,0.s)
+Chars 1594 - 1666 [intros~other~Limit~Different;~...] 0. secs (0.u,0.s)
+Chars 1667 - 1671 [Qed.] 0. secs (0.u,0.s)
+Chars 1672 - 1813 [Theorem~ctor_limits_boolean~se...] 0. secs (0.u,0.s)
+Chars 1814 - 1820 [Proof.] 0. secs (0.u,0.s)
+Chars 1822 - 1910 [intro~Seen;~~change~~~~(CtorLi...] 0. secs (0.u,0.s)
+Chars 1912 - 2021 [apply~ctor_limits_update~with~...] 0.004 secs (0.003u,0.s)
+Chars 2022 - 2026 [Qed.] 0. secs (0.u,0.s)
+Chars 2027 - 2171 [Theorem~ctor_limits_parameters...] 0. secs (0.u,0.s)
+Chars 2172 - 2178 [Proof.] 0. secs (0.u,0.s)
+Chars 2180 - 2266 [intro~Seen;~~change~~~~(CtorLi...] 0. secs (0.u,0.s)
+Chars 2268 - 2380 [apply~ctor_limits_update~with~...] 0. secs (0.u,0.s)
+Chars 2381 - 2385 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 2386 - 2427 [End~AguaLFrontInductiveCtorLim...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 2428 - 2504 [Print~Assumptions~AguaLFrontIn...] 0.207 secs (0.198u,0.008s)
+EXIT AguaLFrontInductiveCtorLimitsSetters 0; seconds 0.45; peakKiB 232212; minAvailableKiB 6648036
+COMPILED AguaLFrontInductiveCtorLimitsSetters SOURCE d57954f4c096592d14c630621c57e1d78ecff27e5f600d9ac0c6ac7700b54439 OBJECT 639d6e4489ef0d9c98cccee274d7e16ac17e40b4cf91e1eb998a8e47901875d8
+CHECK AguaLFrontInductiveTypeLimitsSetters
+Chars 151 - 232 [From~Stdlib~Require~Import~Lis...] 0.12 secs (0.082u,0.037s)
+Chars 233 - 482 [From~ConLeche~Require~Import~X...] 0.05 secs (0.038u,0.011s)
+Chars 483 - 719 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 720 - 739 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 740 - 765 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 766 - 810 [Module~AguaLFrontInductiveType...] 0. secs (0.u,0.s)
+Chars 811 - 1031 [Theorem~type_limits_natural~se...] 0.001 secs (0.u,0.s)
+Chars 1032 - 1038 [Proof.] 0. secs (0.u,0.s)
+Chars 1040 - 1231 [intros~Index~Seen~Bound;~apply...] 0.003 secs (0.003u,0.s)
+Chars 1233 - 1304 [intros~other~Limit~Different;~...] 0. secs (0.u,0.s)
+Chars 1305 - 1309 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1310 - 1509 [Theorem~type_limits_boolean~se...] 0. secs (0.u,0.s)
+Chars 1510 - 1516 [Proof.] 0. secs (0.u,0.s)
+Chars 1518 - 1689 [intros~Index~Seen;~apply~type_...] 0.001 secs (0.001u,0.s)
+Chars 1691 - 1762 [intros~other~Limit~Different;~...] 0. secs (0.u,0.s)
+Chars 1763 - 1767 [Qed.] 0. secs (0.u,0.s)
+Chars 1768 - 1916 [Theorem~type_limits_parameters...] 0. secs (0.u,0.s)
+Chars 1917 - 1923 [Proof.] 0. secs (0.u,0.s)
+Chars 1925 - 2012 [intro~Seen;~~change~~~~(TypeLi...] 0. secs (0.u,0.s)
+Chars 2014 - 2132 [apply~type_limits_update~with~...] 0.004 secs (0.003u,0.s)
+Chars 2133 - 2137 [Qed.] 0.003 secs (0.003u,0.s)
+Chars 2138 - 2248 [Theorem~type_limits_ignored~se...] 0. secs (0.u,0.s)
+Chars 2249 - 2255 [Proof.] 0. secs (0.u,0.s)
+Chars 2256 - 2408 [intro~Seen;~change~(TypeLimits...] 0.001 secs (0.001u,0.s)
+Chars 2409 - 2413 [Qed.] 0. secs (0.u,0.s)
+Chars 2414 - 2552 [Theorem~type_limits_ids~seen~r...] 0. secs (0.u,0.s)
+Chars 2553 - 2559 [Proof.] 0. secs (0.u,0.s)
+Chars 2561 - 2648 [intro~Seen;~~change~~~~(TypeLi...] 0. secs (0.u,0.s)
+Chars 2650 - 2759 [apply~type_limits_update~with~...] 0. secs (0.u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLFrontInductiveTypeLimitsSetters.v", line 37, characters 7-46:
+Error: No such bound variable record (possible names are: seen, typeord,
+next and index).
+
+EXIT AguaLFrontInductiveTypeLimitsSetters 1; seconds 0.28; peakKiB 207764; minAvailableKiB 6666696
+CHECK AguaLFrontInductiveTypeLimits
+Chars 191 - 282 [From~Stdlib~Require~Import~Lis...] 0.123 secs (0.102u,0.021s)
+Chars 283 - 361 [From~ConLeche~Require~Import~X...] 0.052 secs (0.042u,0.009s)
+Chars 362 - 432 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 433 - 452 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 453 - 478 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 479 - 516 [Module~AguaLFrontInductiveType...] 0. secs (0.u,0.s)
+Chars 517 - 629 [Definition~TypeLimitValue~valu...] 0.001 secs (0.001u,0.s)
+Chars 630 - 771 [Definition~TypeLimitsSeen~seen...] 0. secs (0.u,0.s)
+Chars 772 - 875 [Definition~TypeLimits~record~:...] 0. secs (0.u,0.s)
+Chars 876 - 933 [Theorem~type_limits_empty~reco...] 0. secs (0.u,0.s)
+Chars 934 - 940 [Proof.] 0. secs (0.u,0.s)
+Chars 941 - 1003 [intros~index~Bound~Bit;~rewrit...] 0. secs (0.u,0.s)
+Chars 1004 - 1008 [Qed.] 0. secs (0.u,0.s)
+Chars 1009 - 1125 [Theorem~type_limits_required~s...] 0.014 secs (0.014u,0.s)
+Chars 1126 - 1132 [Proof.] 0. secs (0.u,0.s)
+Chars 1134 - 1204 [intros~Seen~Complete~index~Bou...] 0. secs (0.u,0.s)
+Chars 1206 - 1232 [apply~Seen;~[~exact~Bound~|~~].] 0. secs (0.u,0.s)
+Chars 1234 - 1354 [pose~proof~(f_equal~(fun~n~=>~...] 0.019 secs (0.019u,0.s)
+Chars 1356 - 1410 [assert~(Mask~:~Nat.testbit~204...] 0.009 secs (0.009u,0.s)
+Chars 1412 - 1413 [{] 0. secs (0.u,0.s)
+Chars 1414 - 1466 [do~10~(destruct~index~as~[|~in...] 0.31 secs (0.301u,0.007s)
+Chars 1467 - 1468 [}] 0. secs (0.u,0.s)
+Chars 1470 - 1517 [rewrite~Mask,~Bool.andb_true_r...] 0.009 secs (0.009u,0.s)
+Chars 1518 - 1522 [Qed.] 0.107 secs (0.107u,0.s)
+Chars 1523 - 1808 [Theorem~type_limits_update~see...] 0. secs (0.u,0.s)
+Chars 1809 - 1815 [Proof.] 0. secs (0.u,0.s)
+Chars 1817 - 1927 [intros~Index~Seen~Value~Other~...] 0. secs (0.u,0.s)
+Chars 1929 - 1985 [rewrite~Nat.lor_spec,~type_mas...] 0. secs (0.u,0.s)
+Chars 1987 - 2066 [assert~(DiffBit~:~Nat.eqb~inde...] 0. secs (0.u,0.s)
+Chars 2068 - 2158 [rewrite~DiffBit,~Bool.orb_fals...] 0. secs (0.u,0.s)
+Chars 2159 - 2163 [Qed.] 0. secs (0.u,0.s)
+Chars 2164 - 2383 [Theorem~type_limits_arithmetic...] 0.001 secs (0.001u,0.s)
+Chars 2384 - 2390 [Proof.] 0. secs (0.u,0.s)
+Chars 2391 - 2512 [intro~Limits;~repeat~split;~~[...] 0.001 secs (0.001u,0.s)
+Chars 2513 - 2517 [Qed.] 0. secs (0.u,0.s)
+Chars 2518 - 2552 [End~AguaLFrontInductiveTypeLim...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 2553 - 2622 [Print~Assumptions~AguaLFrontIn...] 0.178 secs (0.176u,0.001s)
+EXIT AguaLFrontInductiveTypeLimits 0; seconds 0.94; peakKiB 254100; minAvailableKiB 6463324
+COMPILED AguaLFrontInductiveTypeLimits SOURCE 72794ea8fa96e27504627c7ab16ce804792084cacfc7eb6507917a2a5ea32257 OBJECT 5bc0ac41bf0ff0e3c8ac024eb962d4834319f8ec583903df2daed7ce7f1b9efc
+CHECK AguaLFrontInductiveTypeLimitsSetters
+Chars 151 - 232 [From~Stdlib~Require~Import~Lis...] 0.127 secs (0.103u,0.024s)
+Chars 233 - 482 [From~ConLeche~Require~Import~X...] 0.054 secs (0.044u,0.009s)
+Chars 483 - 719 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 720 - 739 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 740 - 765 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 766 - 810 [Module~AguaLFrontInductiveType...] 0. secs (0.u,0.s)
+Chars 811 - 1028 [Theorem~type_limits_natural~se...] 0.001 secs (0.u,0.s)
+Chars 1029 - 1035 [Proof.] 0. secs (0.u,0.s)
+Chars 1037 - 1226 [intros~Index~Seen~Bound;~apply...] 0.003 secs (0.003u,0.s)
+Chars 1228 - 1299 [intros~other~Limit~Different;~...] 0. secs (0.u,0.s)
+Chars 1300 - 1304 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1305 - 1501 [Theorem~type_limits_boolean~se...] 0. secs (0.u,0.s)
+Chars 1502 - 1508 [Proof.] 0. secs (0.u,0.s)
+Chars 1510 - 1679 [intros~Index~Seen;~apply~type_...] 0.001 secs (0.001u,0.s)
+Chars 1681 - 1752 [intros~other~Limit~Different;~...] 0. secs (0.u,0.s)
+Chars 1753 - 1757 [Qed.] 0. secs (0.u,0.s)
+Chars 1758 - 1903 [Theorem~type_limits_parameters...] 0. secs (0.u,0.s)
+Chars 1904 - 1910 [Proof.] 0. secs (0.u,0.s)
+Chars 1912 - 1998 [intro~Seen;~~change~~~~(TypeLi...] 0. secs (0.u,0.s)
+Chars 2000 - 2116 [apply~type_limits_update~with~...] 0.005 secs (0.004u,0.s)
+Chars 2117 - 2121 [Qed.] 0.003 secs (0.003u,0.s)
+Chars 2122 - 2229 [Theorem~type_limits_ignored~se...] 0. secs (0.u,0.s)
+Chars 2230 - 2236 [Proof.] 0. secs (0.u,0.s)
+Chars 2237 - 2386 [intro~Seen;~change~(TypeLimits...] 0.001 secs (0.001u,0.s)
+Chars 2387 - 2391 [Qed.] 0. secs (0.u,0.s)
+Chars 2392 - 2530 [Theorem~type_limits_ids~seen~r...] 0. secs (0.u,0.s)
+Chars 2531 - 2537 [Proof.] 0. secs (0.u,0.s)
+Chars 2539 - 2626 [intro~Seen;~~change~~~~(TypeLi...] 0. secs (0.u,0.s)
+Chars 2628 - 2737 [apply~type_limits_update~with~...] 0.002 secs (0.002u,0.s)
+Chars 2738 - 2742 [Qed.] 0.002 secs (0.002u,0.s)
+Chars 2743 - 2784 [End~AguaLFrontInductiveTypeLim...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 2785 - 2860 [Print~Assumptions~AguaLFrontIn...] 0.216 secs (0.21u,0.005s)
+EXIT AguaLFrontInductiveTypeLimitsSetters 0; seconds 0.52; peakKiB 238816; minAvailableKiB 6527180
+COMPILED AguaLFrontInductiveTypeLimitsSetters SOURCE ed1c35f2885e43f18f87b9b8a83f11c7a6fdcc50e8a2bf8e6cbe222cc1d7e37a OBJECT 28d9afd42d9e77a022358474777b24001dd1ccb62ad35afa0deb8c6354313641
+CHECK AguaLFrontInductiveBlockAllLimits
+Chars 153 - 191 [From~Stdlib~Require~Import~Lis...] 0.041 secs (0.038u,0.003s)
+Chars 192 - 342 [From~ConLeche~Require~Import~A...] 0.118 secs (0.095u,0.021s)
+Chars 343 - 471 [Import~AguaLFrontInductiveBloc...] 0. secs (0.u,0.s)
+Chars 472 - 497 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 498 - 539 [Module~AguaLFrontInductiveBloc...] 0. secs (0.u,0.s)
+Chars 540 - 693 [Definition~BlockAllLimits~(rec...] 0. secs (0.u,0.s)
+Chars 694 - 732 [End~AguaLFrontInductiveBlockAl...] 0. secs (0.u,0.s)
+EXIT AguaLFrontInductiveBlockAllLimits 0; seconds 0.21; peakKiB 168184; minAvailableKiB 6853096
+COMPILED AguaLFrontInductiveBlockAllLimits SOURCE 29505532ed0505e25808c144a2389d1ad3f71ea2fbeb66ee6c7e92ecd2603875 OBJECT e243f7c30e0a2831774a7306ccf572ffad9b2943cea81888ef5f6b22e6ad2317
