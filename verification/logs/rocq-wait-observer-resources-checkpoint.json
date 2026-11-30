@@ -1,0 +1,38 @@
+{
+  "recorded_utc": "2026-11-30T22:28:45.997322+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceTypedRefGetObservers",
+    "SourceTypedRefSwapObservers",
+    "SourceSchedulerQueueActorPeekObservers",
+    "SourceParallelWaitReadObservers",
+    "SourceParallelWaitFinishObservers",
+    "SourceParallelWaitCompletedObservers",
+    "SourceParallelWaitWorkerResources"
+  ],
+  "files": {
+    "rocq/SourceTypedRefGetObservers.v": "6312bd532e5152f7d4a97f6576616382fde4f40f9a5164c73b2f02c3d196b7e8",
+    "rocq/SourceTypedRefSwapObservers.v": "ac9826581f4151b392681542b9f6752f6c8536d14950607abc47e8428777d3af",
+    "rocq/SourceSchedulerQueueActorPeekObservers.v": "5f22c5baa823375119680f8a48818df7f62798ae5039c66ddf70e76a64cb0636",
+    "rocq/SourceParallelWaitReadObservers.v": "05f427c2e852a9f3324dc9c37fdbf55c64dfa1a3ebde509230c7bf0b8a2c3751",
+    "rocq/SourceParallelWaitFinishObservers.v": "cc49166e43801cc2f36c0289dd533e8c9058968c2a154ab84209ef989762a746",
+    "rocq/SourceParallelWaitCompletedObservers.v": "71a2e2e4a6020a954f00914f953a04b94a55ab8e85dd3d453e02491cae1bf01b",
+    "rocq/SourceParallelWaitWorkerResources.v": "3920f4d22039befb218c3abe53c405cb1e80aba2a2340395ff992bc6fb338f11"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-wait-observer-resources-local-build.log",
+  "local_build_log_sha256": "664e53b165c06d67dcbafc91d577047695092aecf22f7aa57ab197682524a1e5",
+  "scope": "Actual completed get/swap calls now retain every previously available observer. The indexed shared peek derives that preservation for all previously available record readers. A completed held-lock waitDone read/finish retains its exact shared counter/cursor/queue/actor frame and preserves other callers through the commitWait reset and mutex unlock. The installer-side reusable resources are consequently derived from those exact frames and its pre-read eligibility; they are not supplied anew after the reader returns. The active per-record dependency-release frame still needs its own preservation proof before composing the installer release tail after this interleaving. Initial claim/fresh-promise and logical-prefix eligibility, other caller availability and clock replies remain explicit. Whole source interleavings and repeated worker/commit control, logical view-prefix/read-support and abandonment invariants, persistent marking, stop/task drain, native primitive/compiler/runtime/artifact acceptance, remaining HOL graph/service/declaration closure and final fresh recursive audits remain open. No fairness, universal termination or full-port completion is asserted.",
+  "local_compiler_note": "All seven targets passed with explicit o=5,4.25GiB RSS ceiling and2GiB available-memory floor; local log retains repaired accessor and qualified-reference failures.",
+  "audit": "All7 new modules independently kernel-checked with exact3730-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3737,
+    "new_targets": 7,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-wait-observer-resources-closure-checkpoint.json"
+  }
+}

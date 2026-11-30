@@ -3788,6 +3788,13 @@ coqc -R . ConLeche SourceInstallPublishObservers.v
 coqc -R . ConLeche SourceSchedulerQueueActorPublishObservers.v
 coqc -R . ConLeche SourceDiagnosticPublicationObservers.v
 coqc -R . ConLeche SourceParallelPublicationHandoff.v
+coqc -R . ConLeche SourceTypedRefGetObservers.v
+coqc -R . ConLeche SourceTypedRefSwapObservers.v
+coqc -R . ConLeche SourceSchedulerQueueActorPeekObservers.v
+coqc -R . ConLeche SourceParallelWaitReadObservers.v
+coqc -R . ConLeche SourceParallelWaitFinishObservers.v
+coqc -R . ConLeche SourceParallelWaitCompletedObservers.v
+coqc -R . ConLeche SourceParallelWaitWorkerResources.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7519,6 +7526,13 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceInstallPublishObservers \
   ConLeche.SourceSchedulerQueueActorPublishObservers \
   ConLeche.SourceDiagnosticPublicationObservers \
-  ConLeche.SourceParallelPublicationHandoff
+  ConLeche.SourceParallelPublicationHandoff \
+  ConLeche.SourceTypedRefGetObservers \
+  ConLeche.SourceTypedRefSwapObservers \
+  ConLeche.SourceSchedulerQueueActorPeekObservers \
+  ConLeche.SourceParallelWaitReadObservers \
+  ConLeche.SourceParallelWaitFinishObservers \
+  ConLeche.SourceParallelWaitCompletedObservers \
+  ConLeche.SourceParallelWaitWorkerResources
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
