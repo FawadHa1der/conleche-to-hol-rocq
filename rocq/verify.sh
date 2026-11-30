@@ -3806,6 +3806,13 @@ coqc -R . ConLeche SourceParallelWaitResumeExecution.v
 coqc -R . ConLeche SourceParallelPublicationWaitReady.v
 coqc -R . ConLeche SourceParallelReleaseAfterWait.v
 coqc -R . ConLeche SourceParallelInstallWaitInterleaved.v
+coqc -R . ConLeche SourceTypedRefValueUnique.v
+coqc -R . ConLeche SourceInstallDoneOrigin.v
+coqc -R . ConLeche SourceInstallReadOrigin.v
+coqc -R . ConLeche SourceTypedRefHistoryReply.v
+coqc -R . ConLeche SourceInstallReplyOrigin.v
+coqc -R . ConLeche SourceInstallArrayPacketOrigin.v
+coqc -R . ConLeche SourceSchedulerQueueActorPacketOrigin.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7555,6 +7562,13 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceParallelWaitResumeExecution \
   ConLeche.SourceParallelPublicationWaitReady \
   ConLeche.SourceParallelReleaseAfterWait \
-  ConLeche.SourceParallelInstallWaitInterleaved
+  ConLeche.SourceParallelInstallWaitInterleaved \
+  ConLeche.SourceTypedRefValueUnique \
+  ConLeche.SourceInstallDoneOrigin \
+  ConLeche.SourceInstallReadOrigin \
+  ConLeche.SourceTypedRefHistoryReply \
+  ConLeche.SourceInstallReplyOrigin \
+  ConLeche.SourceInstallArrayPacketOrigin \
+  ConLeche.SourceSchedulerQueueActorPacketOrigin
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

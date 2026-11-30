@@ -1,0 +1,38 @@
+{
+  "recorded_utc": "2026-11-30T22:54:03.732299+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceTypedRefValueUnique",
+    "SourceInstallDoneOrigin",
+    "SourceInstallReadOrigin",
+    "SourceTypedRefHistoryReply",
+    "SourceInstallReplyOrigin",
+    "SourceInstallArrayPacketOrigin",
+    "SourceSchedulerQueueActorPacketOrigin"
+  ],
+  "files": {
+    "rocq/SourceTypedRefValueUnique.v": "711eae458fb04aa1d2fb85565216ec1fdac01404aa6135275f5ed708f547a2f3",
+    "rocq/SourceInstallDoneOrigin.v": "02bc1efece728058debe2332f4ad9e2fa9056c6ab74e88085471278dd416991b",
+    "rocq/SourceInstallReadOrigin.v": "a9665bc8b8885b81c0b00f3bb59422a02cbb15c89823e3bf002bbd75187490ae",
+    "rocq/SourceTypedRefHistoryReply.v": "d5265741cf881a0f7a06b6065126c233481f4284ae9c2317a87871688cb27696",
+    "rocq/SourceInstallReplyOrigin.v": "a3dc91e827a7be88409a733315fb4cf9aec72ba7988343f23e140d4329e98526",
+    "rocq/SourceInstallArrayPacketOrigin.v": "4ef545f6f4a2ba3d12f3ec0d27a8ebb170db55d8000e9a1ec9c4ee2e2449d1e4",
+    "rocq/SourceSchedulerQueueActorPacketOrigin.v": "47f54c7072273e1776f85aa0cd98fa0982daa95dc92ea3b34c47a15baafd4d50"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-shared-packet-provenance-local-build.log",
+  "local_build_log_sha256": "f6f71084b1b662b4f0ec11564767e7ade995fb7d645ce7594bd834eb3b0bf511",
+  "scope": "A good typed reference has a unique logical value. In initialized actual record control, every completed value and every value observed by a read/modify/swap originates in a real set(done) release; get and tryTake cannot fabricate completed packets. Retained returned replies are traced through actual invocation/tick histories to their original read/swap event, so the origin theorem requires neither a current-cell-value premise nor a fresh reply. This lifts through the actual initialized indexed array and shared scheduler history: every successful actual peekDone returns a packet appearing in a real indexed publication event. The whole-source invariant establishing that every such publisher used its computed expected packet remains to be composed with worker control; provenance alone does not assert canonical packet correctness. Initial claim/fresh-promise and logical-prefix eligibility, arbitrary source-control interleavings/repeated worker/commit control, logical read-support and abandonment, persistent marking, stop/task drain, native primitive/compiler/runtime/artifact acceptance, remaining HOL graph/service/declaration closure and final fresh recursive audits remain open. Full-port completion remains false.",
+  "local_compiler_note": "All seven targets passed with explicit o=5,4.25GiB RSS ceiling and2GiB available-memory floor; local log retains the repaired event-result type inference failure.",
+  "audit": "All7 new modules independently kernel-checked with exact3748-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3755,
+    "new_targets": 7,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-shared-packet-provenance-closure-checkpoint.json"
+  }
+}
