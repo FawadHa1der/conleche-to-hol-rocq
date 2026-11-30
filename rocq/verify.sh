@@ -3667,6 +3667,14 @@ coqc -R . ConLeche SourceInstallPublicationSplit.v
 coqc -R . ConLeche SourceSchedulerQueueActorPublishedCursor.v
 coqc -R . ConLeche SourceSchedulerQueueActorPublish.v
 coqc -R . ConLeche SourceInstallHeldTicket.v
+coqc -R . ConLeche SourceInstallHeldArray.v
+coqc -R . ConLeche SourceDiagnosticClaimedPacket.v
+coqc -R . ConLeche SourceTypedRefGetCall.v
+coqc -R . ConLeche SourceCommitSignalMutex.v
+coqc -R . ConLeche SourceCommitWaitSignal.v
+coqc -R . ConLeche SourceSchedulerPublicationReleaseReady.v
+coqc -R . ConLeche SourceDiagnosticSharedPublication.v
+coqc -R . ConLeche SourceDiagnosticSharedInstallNoMark.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7277,6 +7285,14 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceInstallPublicationSplit \
   ConLeche.SourceSchedulerQueueActorPublishedCursor \
   ConLeche.SourceSchedulerQueueActorPublish \
-  ConLeche.SourceInstallHeldTicket
+  ConLeche.SourceInstallHeldTicket \
+  ConLeche.SourceInstallHeldArray \
+  ConLeche.SourceDiagnosticClaimedPacket \
+  ConLeche.SourceTypedRefGetCall \
+  ConLeche.SourceCommitSignalMutex \
+  ConLeche.SourceCommitWaitSignal \
+  ConLeche.SourceSchedulerPublicationReleaseReady \
+  ConLeche.SourceDiagnosticSharedPublication \
+  ConLeche.SourceDiagnosticSharedInstallNoMark
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

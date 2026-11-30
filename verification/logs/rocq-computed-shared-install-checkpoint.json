@@ -1,0 +1,40 @@
+{
+  "recorded_utc": "2026-11-30T19:23:37.774334+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceInstallHeldArray",
+    "SourceDiagnosticClaimedPacket",
+    "SourceTypedRefGetCall",
+    "SourceCommitSignalMutex",
+    "SourceCommitWaitSignal",
+    "SourceSchedulerPublicationReleaseReady",
+    "SourceDiagnosticSharedPublication",
+    "SourceDiagnosticSharedInstallNoMark"
+  ],
+  "files": {
+    "rocq/SourceInstallHeldArray.v": "c8a0d7cabc4de873afc47778e3e967e8f3af471eac211ba457f3ffdf4ca30e85",
+    "rocq/SourceDiagnosticClaimedPacket.v": "5f8fddf5ee2c6d6283173584d28b12b642be84132326f3942af3e92fba2e8d8b",
+    "rocq/SourceTypedRefGetCall.v": "d8f2870dca73b439303b539e72d92a1a50ba95ecd170de4d87f0d63263ad003f",
+    "rocq/SourceCommitSignalMutex.v": "e2e81c81996e3bfa09f732101f9259f5cfb066d54b28520d06fb284e94073b2c",
+    "rocq/SourceCommitWaitSignal.v": "296bbf7d4c62f6655f65a5e0e9f4ad72af67da346fa621c51891b8a61d8805a1",
+    "rocq/SourceSchedulerPublicationReleaseReady.v": "f99e7f2789968b2d8ac83676efba3479b15118dcd97c302034e116525d3a44e4",
+    "rocq/SourceDiagnosticSharedPublication.v": "af77b77fbc237e743dc24d6cd2b9f858ecb24a662408d570c48187943272fe13",
+    "rocq/SourceDiagnosticSharedInstallNoMark.v": "78edd8309d1cee8f72d814cf59d3d53491d6d01c1bcce94b7524ca5fc1361a93"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-computed-shared-install-local-build.log",
+  "local_build_log_sha256": "8fcdf30320c7670639e39ae1df375323b19ec18253588176322d8b876f9520c5",
+  "scope": "The actual noMark=true installer body is connected from an already successful shared claim: compute the rich worker from its promise view, resolve its own promise, compute goodB using the resolved snapshot, store that exact packet through its held ticket, read the actual commitWait reference, conditionally execute real lock/unlock/notifyOne, then collect actual dependent decrements and perform the literal release queue/return. The read may first finish another reference holder and branches on its retained reply. NotifyOne wakes an actual sleeper or has a proved empty wait set. Shared publication preserves the release prerequisites, and indexed foreign record calls preserve held tickets and record-call availability. The incoming logical prefix, unresolved own promise, counter/record availability, empty release buffer and available mutexes remain explicit. The commit mutex construction does not claim fairness under a competing holder. The noMark=false persistent marking path, full source-PC control and interleaving invariants, nextReady/release record-availability transport, buffer reuse, whole commit/stop/task drain, native primitives, remaining HOL graph/service/declaration closure, complete actual x64 validator/install/native acceptance and fresh integrated recursive audits remain open. Primitive laws and metatheory remain explicit; full_port_complete remains false.",
+  "local_compiler_note": "All eight targets passed bounded compilation with explicit o=20; registered build retains3.5GiB ceiling and2GiB available-memory floor. Earlier proof-script errors are retained in local build evidence.",
+  "audit": "All8 new modules independently kernel-checked with exact3609-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3617,
+    "new_targets": 8,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-computed-shared-install-closure-checkpoint.json"
+  }
+}
