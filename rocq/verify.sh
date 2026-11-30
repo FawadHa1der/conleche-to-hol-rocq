@@ -3550,6 +3550,12 @@ coqc -R . ConLeche SourceSchedulerQueueActorPhysicalHistory.v
 coqc -R . ConLeche SourceSchedulerQueueActorTreeTicks.v
 coqc -R . ConLeche SourceSchedulerQueueActorTreeInstruction.v
 coqc -R . ConLeche SourceSchedulerQueueActorTreeProgress.v
+coqc -R . ConLeche SourceSchedulerQueueActorEntryProgress.v
+coqc -R . ConLeche SourceSchedulerQueueActorTailProgress.v
+coqc -R . ConLeche SourceSchedulerQueueActorTreeCalls.v
+coqc -R . ConLeche SourceSchedulerQueueActorCriticalComplete.v
+coqc -R . ConLeche SourceSchedulerQueueActorCallsComplete.v
+coqc -R . ConLeche SourceSchedulerQueueActorReachableCalls.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7043,6 +7049,12 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceSchedulerQueueActorPhysicalHistory \
   ConLeche.SourceSchedulerQueueActorTreeTicks \
   ConLeche.SourceSchedulerQueueActorTreeInstruction \
-  ConLeche.SourceSchedulerQueueActorTreeProgress
+  ConLeche.SourceSchedulerQueueActorTreeProgress \
+  ConLeche.SourceSchedulerQueueActorEntryProgress \
+  ConLeche.SourceSchedulerQueueActorTailProgress \
+  ConLeche.SourceSchedulerQueueActorTreeCalls \
+  ConLeche.SourceSchedulerQueueActorCriticalComplete \
+  ConLeche.SourceSchedulerQueueActorCallsComplete \
+  ConLeche.SourceSchedulerQueueActorReachableCalls
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
