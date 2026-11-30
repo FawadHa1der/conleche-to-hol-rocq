@@ -1,0 +1,309 @@
+CHECK AguaLFrontInductiveUtf8Shape
+Chars 158 - 196 [From~Stdlib~Require~Import~Lis...] 0.046 secs (0.035u,0.011s)
+Chars 197 - 262 [From~ConLeche~Require~Import~S...] 0.094 secs (0.071u,0.022s)
+Chars 263 - 305 [Import~ListNotations~AguaLFron...] 0. secs (0.u,0.s)
+Chars 306 - 331 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 332 - 368 [Module~AguaLFrontInductiveUtf8...] 0. secs (0.u,0.s)
+Chars 369 - 463 [Definition~indResultSort~e~:=~...] 0.001 secs (0.001u,0.s)
+Chars 464 - 677 [Theorem~decode_inductive_shape...] 0. secs (0.u,0.s)
+Chars 678 - 684 [Proof.] 0. secs (0.u,0.s)
+Chars 686 - 756 [revert~rich;~induction~raw;~in...] 0.001 secs (0.001u,0.s)
+Chars 758 - 896 [all:~~try~~~match~type~of~Deco...] 0. secs (0.u,0.s)
+Chars 898 - 1148 [all:~~repeat~~~match~type~of~D...] 0.005 secs (0.005u,0.s)
+Chars 1150 - 1190 [all:~injection~Decode~as~Same;...] 0.001 secs (0.001u,0.s)
+Chars 1192 - 1275 [all:~~cbn[ExportC.indPiTeleLen...] 0. secs (0.u,0.s)
+Chars 1277 - 1324 [all:~try~(split;~[~reflexivity...] 0.002 secs (0.002u,0.s)
+Chars 1326 - 1620 [match~goal~with~|~IH:forall~de...] 0. secs (0.u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLFrontInductiveUtf8Shape.v", line 22, characters 1-295:
+Error: No matching clauses for match.
+
+EXIT AguaLFrontInductiveUtf8Shape 1; seconds 0.22; peakKiB 159292; minAvailableKiB 6516208
+CHECK AguaLFrontInductiveUtf8Shape
+Chars 158 - 196 [From~Stdlib~Require~Import~Lis...] 0.045 secs (0.035u,0.009s)
+Chars 197 - 262 [From~ConLeche~Require~Import~S...] 0.089 secs (0.069u,0.02s)
+Chars 263 - 305 [Import~ListNotations~AguaLFron...] 0. secs (0.u,0.s)
+Chars 306 - 331 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 332 - 368 [Module~AguaLFrontInductiveUtf8...] 0. secs (0.u,0.s)
+Chars 369 - 463 [Definition~indResultSort~e~:=~...] 0.001 secs (0.001u,0.s)
+Chars 464 - 677 [Theorem~decode_inductive_shape...] 0. secs (0.u,0.s)
+Chars 678 - 684 [Proof.] 0. secs (0.u,0.s)
+Chars 686 - 756 [revert~rich;~induction~raw;~in...] 0.001 secs (0.001u,0.s)
+Chars 758 - 896 [all:~~try~~~match~type~of~Deco...] 0. secs (0.u,0.s)
+Chars 898 - 1148 [all:~~repeat~~~match~type~of~D...] 0.005 secs (0.005u,0.s)
+Chars 1150 - 1190 [all:~injection~Decode~as~Same;...] 0.001 secs (0.001u,0.s)
+Chars 1192 - 1275 [all:~~cbn[ExportC.indPiTeleLen...] 0. secs (0.u,0.s)
+Chars 1277 - 1324 [all:~try~(split;~[~reflexivity...] 0.002 secs (0.002u,0.s)
+1 goal
+  
+  raw1, raw2, e : Expr
+  Heqo : decodeExpr raw1 = Some e
+  IHraw1 :
+    forall rich : Expr,
+    Some e = Some rich ->
+    ExportC.indPiTeleLen raw1 = ExportC.indPiTeleLen rich /\
+    ExportC.piSortTeleLen raw1 = ExportC.piSortTeleLen rich /\
+    indResultSort raw1 = indResultSort rich
+  e0 : Expr
+  Heqo0 : decodeExpr raw2 = Some e0
+  IHraw2 :
+    forall rich : Expr,
+    Some e0 = Some rich ->
+    ExportC.indPiTeleLen raw2 = ExportC.indPiTeleLen rich /\
+    ExportC.piSortTeleLen raw2 = ExportC.piSortTeleLen rich /\
+    indResultSort raw2 = indResultSort rich
+  ============================
+  S (ExportC.indPiTeleLen raw2) = S (ExportC.indPiTeleLen e0) /\
+  option_map S (ExportC.piSortTeleLen raw2) =
+  option_map S (ExportC.piSortTeleLen e0) /\
+  indResultSort (EForall raw1 raw2) = indResultSort (EForall e e0)
+Chars 1326 - 1331 [Show.] 0. secs (0.u,0.s)
+Chars 1333 - 1627 [match~goal~with~|~IH:forall~de...] 0. secs (0.u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLFrontInductiveUtf8Shape.v", line 23, characters 1-295:
+Error: No matching clauses for match.
+
+EXIT AguaLFrontInductiveUtf8Shape 1; seconds 0.22; peakKiB 155944; minAvailableKiB 6516104
+EXIT AguaLFrontInductiveUtf8Shape 1; seconds 0.22; peakKiB 155944; minAvailableKiB 6516104
+Traceback (most recent call last):
+  File "/tmp/x64-source-check.py", line 6, in <module>
+    subprocess.run(['docker','exec','conleche-fidelity-audit','python3','/tmp/x64-decl-check.py',name+'@'+hashlib.sha256(path.read_bytes()).hexdigest()],check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 579, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['docker', 'exec', 'conleche-fidelity-audit', 'python3', '/tmp/x64-decl-check.py', 'AguaLFrontInductiveUtf8Shape@1f87764222044ecacd7aeb602490adfe767bf60c310e7b33449de9bf08b5cbf5']' returned non-zero exit status 1.
+CHECK AguaLFrontInductiveUtf8Shape
+Chars 158 - 196 [From~Stdlib~Require~Import~Lis...] 0.043 secs (0.034u,0.009s)
+Chars 197 - 262 [From~ConLeche~Require~Import~S...] 0.086 secs (0.074u,0.012s)
+Chars 263 - 305 [Import~ListNotations~AguaLFron...] 0. secs (0.u,0.s)
+Chars 306 - 331 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 332 - 368 [Module~AguaLFrontInductiveUtf8...] 0. secs (0.u,0.s)
+Chars 369 - 463 [Definition~indResultSort~e~:=~...] 0.001 secs (0.001u,0.s)
+Chars 464 - 677 [Theorem~decode_inductive_shape...] 0. secs (0.u,0.s)
+Chars 678 - 684 [Proof.] 0. secs (0.u,0.s)
+Chars 686 - 756 [revert~rich;~induction~raw;~in...] 0.001 secs (0.001u,0.s)
+Chars 758 - 896 [all:~~try~~~match~type~of~Deco...] 0. secs (0.u,0.s)
+Chars 898 - 1148 [all:~~repeat~~~match~type~of~D...] 0.005 secs (0.005u,0.s)
+Chars 1150 - 1190 [all:~injection~Decode~as~Same;...] 0.001 secs (0.001u,0.s)
+Chars 1192 - 1275 [all:~~cbn[ExportC.indPiTeleLen...] 0. secs (0.u,0.s)
+Chars 1277 - 1324 [all:~try~(split;~[~reflexivity...] 0.002 secs (0.002u,0.s)
+Chars 1326 - 1377 [destruct~(IHraw2~e0~eq_refl)~a...] 0. secs (0.u,0.s)
+Chars 1379 - 1432 [split;~[~now~rewrite~Length~|~...] 0. secs (0.u,0.s)
+Chars 1434 - 1495 [unfold~indResultSort~in~*;~cbn...] 0. secs (0.u,0.s)
+Chars 1496 - 1500 [Qed.] 0.008 secs (0.007u,0.s)
+Chars 1501 - 1534 [End~AguaLFrontInductiveUtf8Shape.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 1535 - 1605 [Print~Assumptions~AguaLFrontIn...] 0.006 secs (0.006u,0.s)
+EXIT AguaLFrontInductiveUtf8Shape 0; seconds 0.27; peakKiB 176412; minAvailableKiB 6493228
+COMPILED AguaLFrontInductiveUtf8Shape SOURCE 0cac5a764b64427f7121ebfa8f6eac0612e101766d92feccc42c2e97d20984e8 OBJECT 598fb466ec737bb9ecee8e19f52e9ec9513d4387109f0dd7d07f0a985f24e8e8
+EXIT AguaLFrontInductiveUtf8Shape 0; seconds 0.27; peakKiB 176412; minAvailableKiB 6493228
+CHECK AguaLFrontInductiveUtf8Lookup
+Chars 134 - 172 [From~Stdlib~Require~Import~Lis...] 0.047 secs (0.029u,0.018s)
+Chars 173 - 296 [From~ConLeche~Require~Import~S...] 0.1 secs (0.073u,0.026s)
+Chars 297 - 388 [Import~ListNotations~AguaLFron...] 0. secs (0.u,0.s)
+Chars 389 - 414 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 415 - 452 [Module~AguaLFrontInductiveUtf8...] 0. secs (0.u,0.s)
+Chars 453 - 611 [Definition~ExprShape~a~b~:=~~~...] 0. secs (0.u,0.s)
+Chars 612 - 782 [Definition~ResultShape~{A}~{B}...] 0. secs (0.u,0.s)
+Chars 783 - 974 [Theorem~table_lookup_shapes~ra...] 0. secs (0.u,0.s)
+Chars 975 - 981 [Proof.] 0. secs (0.u,0.s)
+Chars 983 - 1071 [intro~Related;~~induction~Rela...] 0.001 secs (0.001u,0.s)
+Chars 1073 - 1074 [-] 0. secs (0.u,0.s)
+Chars 1075 - 1087 [reflexivity.] 0. secs (0.u,0.s)
+Chars 1089 - 1090 [-] 0. secs (0.u,0.s)
+Chars 1091 - 1163 [cbn[fst~snd]~in~Same,~Decode;~...] 0. secs (0.u,0.s)
+Chars 1167 - 1246 [destruct~(Nat.eqb~i~index);~~[...] 0. secs (0.u,0.s)
+Chars 1247 - 1251 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1252 - 1448 [Theorem~mapM_shapes~{A}~{B}~{C...] 0. secs (0.u,0.s)
+Chars 1449 - 1455 [Proof.] 0. secs (0.u,0.s)
+Chars 1457 - 1516 [intros~Related~xs;~induction~x...] 0. secs (0.u,0.s)
+Chars 1518 - 1565 [cbn[ExportC.mapM];~pose~proof~...] 0. secs (0.u,0.s)
+Chars 1567 - 1689 [destruct~(f~x)~as~[e|~v],~(g~x...] 0.001 secs (0.001u,0.s)
+Chars 1691 - 1861 [destruct~(ExportC.mapM~f~xs)~a...] 0.001 secs (0.001u,0.s)
+Chars 1862 - 1866 [Qed.] 0.001 secs (0.u,0.001s)
+Chars 1867 - 1984 [Theorem~mapM_equal~{A}~{B}~(f~...] 0. secs (0.u,0.s)
+Chars 1985 - 1991 [Proof.] 0. secs (0.u,0.s)
+Chars 1992 - 2074 [intros~Same~xs;~induction~xs;~...] 0. secs (0.u,0.s)
+Chars 2075 - 2079 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 2080 - 2330 [Theorem~state_lookup_shapes~ra...] 0. secs (0.u,0.s)
+Chars 2331 - 2337 [Proof.] 0. secs (0.u,0.s)
+Chars 2339 - 2359 [intro~Related;~split.] 0. secs (0.u,0.s)
+Chars 2361 - 2362 [-] 0. secs (0.u,0.s)
+Chars 2363 - 2446 [intro~i;~cbn[ExportC.stateLk~E...] 0. secs (0.u,0.s)
+Chars 2448 - 2449 [-] 0. secs (0.u,0.s)
+Chars 2450 - 2519 [intro~i;~apply~table_lookup_sh...] 0. secs (0.u,0.s)
+Chars 2520 - 2524 [Qed.] 0. secs (0.u,0.s)
+Chars 2525 - 2559 [End~AguaLFrontInductiveUtf8Loo...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 2560 - 2628 [Print~Assumptions~AguaLFrontIn...] 0.004 secs (0.004u,0.s)
+EXIT AguaLFrontInductiveUtf8Lookup 0; seconds 0.27; peakKiB 175312; minAvailableKiB 6596412
+COMPILED AguaLFrontInductiveUtf8Lookup SOURCE 08319af6b554377898ef0fd3ce3b041a0999c41455811dc0fe79d3467be27eef OBJECT 5dec3c2c986f8a2b94d258861809196269d1f8cb6e0b005a2e8056851b3c9afb
+EXIT AguaLFrontInductiveUtf8Lookup 0; seconds 0.27; peakKiB 175312; minAvailableKiB 6596412
+CHECK AguaLFrontInductiveUtf8Order
+Chars 129 - 182 [From~Stdlib~Require~Import~Lis...] 0.05 secs (0.038u,0.011s)
+Chars 183 - 267 [From~ConLeche~Require~Import~S...] 0.105 secs (0.082u,0.022s)
+Chars 268 - 329 [Import~ListNotations~ScanTypes...] 0. secs (0.u,0.s)
+Chars 330 - 355 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 356 - 392 [Module~AguaLFrontInductiveUtf8...] 0. secs (0.u,0.s)
+Chars 393 - 409 [Section~Related.] 0. secs (0.u,0.s)
+Chars 410 - 442 [Variables~(left~right~:~Export...] 0. secs (0.u,0.s)
+Chars 443 - 510 [Hypothesis~(Names~:~forall~i,~...] 0. secs (0.u,0.s)
+Chars 511 - 602 [Hypothesis~~~(Exprs~:~~~~~~for...] 0. secs (0.u,0.s)
+Chars 603 - 825 [Theorem~order_type_shape~param...] 0. secs (0.u,0.s)
+Chars 826 - 832 [Proof.] 0. secs (0.u,0.s)
+Chars 834 - 924 [induction~names~as~[|~name~nam...] 0.001 secs (0.001u,0.s)
+Chars 926 - 1001 [destruct~(ExportC.findLastCtor...] 0. secs (0.u,0.s)
+Chars 1003 - 1111 [destruct~(ctorCidx~c)~as~[ci|~...] 0.001 secs (0.001u,0.s)
+Chars 1113 - 1165 [all:~destruct~(ctorInduct~c)~a...] 0.001 secs (0.001u,0.s)
+Chars 1167 - 1330 [all:~~try~~~(rewrite~Names;~de...] 0.002 secs (0.002u,0.s)
+Chars 1332 - 1562 [all:~~pose~proof~(Exprs~(cvTyp...] 0.006 secs (0.006u,0.s)
+Chars 1564 - 1585 [all:~try~(now~subst~f).] 0.001 secs (0.001u,0.s)
+Chars 1587 - 1738 [all:~~destruct~Related~as~[Len...] 0.006 secs (0.006u,0.s)
+Chars 1739 - 1743 [Qed.] 0.014 secs (0.014u,0.s)
+Chars 1744 - 1942 [Theorem~order_shapes~params~al...] 0. secs (0.u,0.s)
+Chars 1943 - 1949 [Proof.] 0. secs (0.u,0.s)
+Chars 1951 - 2051 [induction~owners~as~[|~owner~o...] 0.002 secs (0.002u,0.s)
+Chars 2053 - 2203 [rewrite~order_type_shape;~~des...] 0.001 secs (0.001u,0.s)
+Chars 2204 - 2208 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 2209 - 2221 [End~Related.] 0. secs (0.u,0.s)
+Chars 2222 - 2255 [End~AguaLFrontInductiveUtf8Order.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 2256 - 2316 [Print~Assumptions~AguaLFrontIn...] 0.003 secs (0.003u,0.s)
+EXIT AguaLFrontInductiveUtf8Order 0; seconds 0.26; peakKiB 175812; minAvailableKiB 6585248
+COMPILED AguaLFrontInductiveUtf8Order SOURCE d480505194f7bf341ce7928aaf2d535c87843c15fed34e170350d4d1d8fdeb7a OBJECT 3ccc264f155a9ad88be9e82cd978c5fc72b6b4fba4a253e909d389890d15e1bb
+EXIT AguaLFrontInductiveUtf8Order 0; seconds 0.26; peakKiB 175812; minAvailableKiB 6585248
+CHECK AguaLFrontInductiveUtf8Recursors
+Chars 80 - 143 [From~Stdlib~Require~Import~Lis...] 0.049 secs (0.036u,0.012s)
+Chars 144 - 257 [From~ConLeche~Require~Import~S...] 0.103 secs (0.089u,0.014s)
+Chars 258 - 348 [Import~ListNotations~ScanTypes...] 0. secs (0.u,0.s)
+Chars 349 - 374 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 375 - 415 [Module~AguaLFrontInductiveUtf8...] 0. secs (0.u,0.s)
+Chars 416 - 572 [Theorem~expected_k_shapes~raw~...] 0. secs (0.u,0.s)
+Chars 573 - 579 [Proof.] 0. secs (0.u,0.s)
+Chars 581 - 676 [intro~Related;~destruct~Relate...] 0. secs (0.u,0.s)
+Chars 678 - 737 [destruct~Rest~as~[|~a'~b'~raw~...] 0. secs (0.u,0.s)
+Chars 739 - 798 [destruct~listed~as~[|~names~[|...] 0. secs (0.u,0.s)
+Chars 800 - 855 [destruct~names~as~[|~name~[|~n...] 0. secs (0.u,0.s)
+Chars 857 - 912 [destruct~ctors~as~[|~ctor~[|~c...] 0. secs (0.u,0.s)
+Chars 914 - 1009 [destruct~Shape~as~[Length~[Sor...] 0. secs (0.u,0.s)
+Chars 1011 - 1095 [destruct~(ExportC.piResult~a),...] 0.026 secs (0.025u,0.s)
+Chars 1097 - 1132 [injection~Result~as~Same;~(now...] 0. secs (0.u,0.s)
+Chars 1133 - 1137 [Qed.] 0.007 secs (0.007u,0.s)
+Chars 1138 - 1354 [Theorem~index_shapes~raw~rich~...] 0. secs (0.u,0.s)
+Chars 1355 - 1361 [Proof.] 0. secs (0.u,0.s)
+Chars 1363 - 1518 [intro~Related;~induction~Relat...] 0.001 secs (0.001u,0.s)
+Chars 1520 - 1595 [destruct~Shape~as~[Length~[Sor...] 0.001 secs (0.001u,0.s)
+Chars 1596 - 1600 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1601 - 1937 [Theorem~recursor_shapes~left~r...] 0.001 secs (0.001u,0.s)
+Chars 1938 - 1944 [Proof.] 0. secs (0.u,0.s)
+Chars 1946 - 2019 [intros~Names~raw~rich~Related~...] 0.001 secs (0.001u,0.s)
+Chars 2021 - 2062 [unfold~ExportC.validateRec;~re...] 0. secs (0.u,0.s)
+Chars 2064 - 2158 [destruct~(ExportC.name~right~(...] 0.001 secs (0.001u,0.s)
+Chars 2160 - 2226 [destruct~(negb~(Nat.eqb~(recNu...] 0.001 secs (0.001u,0.s)
+Chars 2228 - 2295 [destruct~(negb~(Nat.eqb~(recNu...] 0. secs (0.u,0.s)
+Chars 2297 - 2363 [destruct~(negb~(Nat.eqb~(recNu...] 0. secs (0.u,0.s)
+Chars 2365 - 2541 [assert~~(Indices~:~~~forall~ow...] 0. secs (0.u,0.s)
+Chars 2543 - 2544 [{] 0. secs (0.u,0.s)
+Chars 2545 - 2590 [intro~owner;~apply~index_shape...] 0. secs (0.u,0.s)
+Chars 2591 - 2592 [}] 0. secs (0.u,0.s)
+Chars 2594 - 2640 [destruct~rn;~cbn[ExportC.bind]...] 0. secs (0.u,0.s)
+Chars 2642 - 2670 [rewrite~Indices;~reflexivity.] 0. secs (0.u,0.s)
+Chars 2671 - 2675 [Qed.] 0.002 secs (0.002u,0.s)
+Chars 2676 - 2713 [End~AguaLFrontInductiveUtf8Rec...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 2714 - 2781 [Print~Assumptions~AguaLFrontIn...] 0. secs (0.u,0.s)
+EXIT AguaLFrontInductiveUtf8Recursors 0; seconds 0.32; peakKiB 176320; minAvailableKiB 6588968
+COMPILED AguaLFrontInductiveUtf8Recursors SOURCE c22e1aa27358f5e1f8c6f97cd7ae6f4722896d71ef1024d064ec33f26542c74b OBJECT 1acb724e6bb911d699a60a6130c8f50fed07f205ef5bf173ed02efe508720625
+EXIT AguaLFrontInductiveUtf8Recursors 0; seconds 0.32; peakKiB 176320; minAvailableKiB 6588968
+CHECK AguaLFrontInductiveUtf8Validation
+Chars 142 - 205 [From~Stdlib~Require~Import~Lis...] 0.048 secs (0.04u,0.007s)
+Chars 206 - 382 [From~ConLeche~Require~Import~S...] 0.098 secs (0.072u,0.026s)
+Chars 383 - 527 [Import~ListNotations~ScanTypes...] 0. secs (0.u,0.s)
+Chars 528 - 553 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 554 - 595 [Module~AguaLFrontInductiveUtf8...] 0. secs (0.u,0.s)
+Chars 596 - 863 [Theorem~validation_shapes~left...] 0. secs (0.u,0.s)
+Chars 864 - 870 [Proof.] 0. secs (0.u,0.s)
+Chars 872 - 930 [intros~Names~Exprs~tys~cts~rcs...] 0. secs (0.u,0.s)
+Chars 932 - 982 [destruct~(existsb~typeIsUnsafe...] 0.001 secs (0.001u,0.s)
+Chars 984 - 1084 [destruct~~(negb~~~~~(forallb~(...] 0.001 secs (0.001u,0.s)
+Chars 1086 - 1147 [rewrite~(mapM_equal~_~_~(fun~t...] 0. secs (0.u,0.s)
+Chars 1149 - 1268 [destruct~(ExportC.mapM~(fun~t~...] 0.001 secs (0.001u,0.s)
+Chars 1270 - 1351 [pose~proof~~(mapM_shapes~_~_~E...] 0. secs (0.u,0.s)
+Chars 1353 - 1587 [destruct~(ExportC.mapM~(fun~t~...] 0.004 secs (0.004u,0.s)
+Chars 1589 - 1747 [assert~~(Listed~:~~~ExportC.ma...] 0. secs (0.u,0.s)
+Chars 1749 - 1750 [{] 0. secs (0.u,0.s)
+Chars 1751 - 1805 [apply~mapM_equal;~intro~t;~app...] 0. secs (0.u,0.s)
+Chars 1806 - 1807 [}] 0. secs (0.u,0.s)
+Chars 1809 - 1951 [rewrite~Listed;~~destruct~~~(E...] 0.001 secs (0.001u,0.s)
+Chars 1953 - 2014 [rewrite~(mapM_equal~_~_~(fun~c...] 0. secs (0.u,0.s)
+Chars 2016 - 2137 [destruct~(ExportC.mapM~(fun~c~...] 0. secs (0.u,0.s)
+Chars 2139 - 2201 [destruct~(negb~(Name_nodup~(Li...] 0. secs (0.u,0.s)
+Chars 2203 - 2292 [destruct~~(negb~(Nat.eqb~(List...] 0. secs (0.u,0.s)
+Chars 2294 - 2339 [rewrite~(order_shapes~left~rig...] 0. secs (0.u,0.s)
+Chars 2341 - 2481 [destruct~~(ExportC.orderCtors~...] 0. secs (0.u,0.s)
+Chars 2483 - 2525 [rewrite~(expected_k_shapes~raw...] 0. secs (0.u,0.s)
+Chars 2527 - 2880 [assert~~(Recs~:~~~forall~rs,~~...] 0. secs (0.u,0.s)
+Chars 2882 - 2883 [{] 0. secs (0.u,0.s)
+Chars 2884 - 2947 [apply~mapM_equal;~intro~record...] 0. secs (0.u,0.s)
+Chars 2948 - 2949 [}] 0. secs (0.u,0.s)
+Chars 2951 - 2976 [rewrite~Recs;~reflexivity.] 0. secs (0.u,0.s)
+Chars 2977 - 2981 [Qed.] 0.013 secs (0.013u,0.s)
+Chars 2982 - 3161 [Theorem~utf8_validation~raw~ri...] 0. secs (0.u,0.s)
+Chars 3162 - 3168 [Proof.] 0. secs (0.u,0.s)
+Chars 3169 - 3280 [intro~Related;~~destruct~(stat...] 0.001 secs (0.001u,0.s)
+Chars 3281 - 3285 [Qed.] 0. secs (0.u,0.s)
+Chars 3286 - 3324 [End~AguaLFrontInductiveUtf8Val...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 3325 - 3393 [Print~Assumptions~AguaLFrontIn...] 0.013 secs (0.012u,0.s)
+EXIT AguaLFrontInductiveUtf8Validation 0; seconds 0.27; peakKiB 176060; minAvailableKiB 6603884
+COMPILED AguaLFrontInductiveUtf8Validation SOURCE 037e2827053581dab8c6c12808b28268f896f386f4945b0206095db916d6a087 OBJECT 09b8f8cfdfe802be43524f2ba94002406d4387278b33f7cd349545a6715cbef3
+EXIT AguaLFrontInductiveUtf8Validation 0; seconds 0.27; peakKiB 176060; minAvailableKiB 6603884
+CHECK AguaLFrontInductiveApplyCode
+Chars 73 - 140 [From~Stdlib~Require~Import~Lis...] 0.127 secs (0.091u,0.035s)
+Chars 141 - 185 [From~ConLeche~Require~Import~X...] 0.01 secs (0.006u,0.004s)
+Chars 186 - 222 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 223 - 247 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 248 - 267 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 268 - 293 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 294 - 330 [Module~AguaLFrontInductiveAppl...] 0. secs (0.u,0.s)
+Chars 331 - 454 [Definition~applyIndInstall~:=~...] 0.001 secs (0.001u,0.s)
+Chars 455 - 575 [Definition~applyIndValidate~:=...] 0. secs (0.u,0.s)
+Chars 576 - 683 [Definition~applyIndBody~:=~~~S...] 0. secs (0.u,0.s)
+Chars 684 - 736 [Definition~exactApplyInd~:=~Fu...] 0. secs (0.u,0.s)
+Chars 737 - 770 [End~AguaLFrontInductiveApplyCode.] 0. secs (0.u,0.s)
+EXIT AguaLFrontInductiveApplyCode 0; seconds 0.21; peakKiB 150060; minAvailableKiB 6562292
+COMPILED AguaLFrontInductiveApplyCode SOURCE 3a5f0bb252f3ac84d7c20114644728ca8353eeb3c9b3dc75830a3676ba89c1ff OBJECT f07a2d123fa8e2ac8df5f02e1fe6e873eacaa738c441fb47f691e70d2937411f
+EXIT AguaLFrontInductiveApplyCode 0; seconds 0.21; peakKiB 150060; minAvailableKiB 6562292
+CHECK AguaLFrontInductiveApplyFrame
+Chars 122 - 174 [From~Stdlib~Require~Import~Lis...] 0.13 secs (0.098u,0.032s)
+Chars 175 - 339 [From~ConLeche~Require~Import~X...] 0.063 secs (0.051u,0.009s)
+Chars 340 - 496 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 497 - 516 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 517 - 542 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 543 - 580 [Module~AguaLFrontInductiveAppl...] 0. secs (0.u,0.s)
+Chars 581 - 658 [Definition~ApplyPrefixFrame~m~...] 0.001 secs (0.001u,0.s)
+Chars 659 - 819 [Theorem~apply_prefix_frame~m~p...] 0.001 secs (0.001u,0.s)
+Chars 820 - 826 [Proof.] 0. secs (0.u,0.s)
+Chars 828 - 876 [intros~Parsed~Validated;~eappl...] 0. secs (0.u,0.s)
+Chars 878 - 879 [-] 0. secs (0.u,0.s)
+Chars 880 - 934 [eapply~word_store_widen;~[~~|~...] 0.005 secs (0.004u,0.s)
+Chars 936 - 937 [-] 0. secs (0.u,0.s)
+Chars 938 - 995 [eapply~word_store_widen;~[~~|~...] 0.008 secs (0.008u,0.s)
+Chars 996 - 1000 [Qed.] 0.002 secs (0.001u,0.s)
+Chars 1001 - 1106 [Theorem~apply_prefix_permanent...] 0. secs (0.u,0.s)
+Chars 1107 - 1113 [Proof.] 0. secs (0.u,0.s)
+Chars 1114 - 1209 [intro~Frame;~apply~(word_store...] 0.005 secs (0.005u,0.s)
+Chars 1210 - 1214 [Qed.] 0.002 secs (0.002u,0.s)
+Chars 1215 - 1323 [Theorem~apply_prefix_declarati...] 0. secs (0.u,0.s)
+Chars 1324 - 1330 [Proof.] 0. secs (0.u,0.s)
+Chars 1331 - 1426 [intro~Frame;~apply~(word_store...] 0.005 secs (0.005u,0.s)
+Chars 1427 - 1431 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1432 - 1524 [Theorem~apply_prefix_ready~m~f...] 0. secs (0.u,0.s)
+Chars 1525 - 1531 [Proof.] 0. secs (0.u,0.s)
+Chars 1532 - 1630 [intros~Frame~Ready;~eapply~par...] 0. secs (0.u,0.s)
+Chars 1631 - 1635 [Qed.] 0. secs (0.u,0.s)
+Chars 1636 - 1670 [End~AguaLFrontInductiveApplyFr...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 1671 - 1738 [Print~Assumptions~AguaLFrontIn...] 0.001 secs (0.u,0.s)
+EXIT AguaLFrontInductiveApplyFrame 0; seconds 0.32; peakKiB 205548; minAvailableKiB 6502448
+COMPILED AguaLFrontInductiveApplyFrame SOURCE 48e4768934dd3ae69915cd15f5edacfe99578eee210183d8f4fbea8b7ed2a62b OBJECT 9c0ca26dbf73ee73012e8e3860cd7636bbbced85a550b693512d415ffae65588
+EXIT AguaLFrontInductiveApplyFrame 0; seconds 0.32; peakKiB 205548; minAvailableKiB 6502448
