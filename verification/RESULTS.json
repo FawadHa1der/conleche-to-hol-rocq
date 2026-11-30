@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-30T21:35:51.405532+00:00",
+  "recorded_utc": "2026-11-30T21:42:05.615364+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -5077,12 +5077,19 @@
       "log": "logs/rocq-promise-claim-invariant-closure-target-kernel.log",
       "manifest": "logs/rocq-promise-claim-invariant-closure-checkpoint.json",
       "scope": "The first commit acquisition read now executes actual shared peekDone, including a fresh get with another reader/modifier in flight, and derives its exact retained record-state reply while preserving shared call resources and cursor. Fresh promises are now connected to actual publication tickets: successful tryTake originates from an unclaimed ticket, unclaimed tickets cannot be recreated by record execution, and their original unresolved promises are preserved through every actual shared scheduler path. The invariant is derived from actual initialization, preserved by computed promise publication and the complete noMark=true installer body, and used by the worker claim/installTimed branch to derive its own fresh promise only when the claim succeeds. Failed claims require no fresh promise. Every resulting branch preserves the invariant for subsequent ordinary installation. This closes the separately supplied per-call fresh-promise premise for ordinary worker calls; the logical view-prefix/read-support invariant remains explicit and is not inferred from dependency readiness. Abandonment cleanup uses a separate cancellation invariant and is not covered. Full commit acquisition/waitDone, repeated worker/commit control, persistent marking, stop/task drain, native primitive/compiler/runtime/artifact acceptance, remaining HOL graph/service/declaration closure and final fresh recursive audits remain open. No fairness theorem or full-port completion is asserted.\n"
+    },
+    "rocq_commit_acquire_dispatch_closure": {
+      "command": "Verify3696 prior source/object pairs and703 libraries, compile6 additions and kernel-check every new target; combined closure3702",
+      "exit_code": 0,
+      "log": "logs/rocq-commit-acquire-dispatch-closure-target-kernel.log",
+      "manifest": "logs/rocq-commit-acquire-dispatch-closure-checkpoint.json",
+      "scope": "The actual commitLoop acquisition dispatch now starts with shared peekDone. A retained completed packet skips claiming and leaves timing/live references unchanged. A none reply performs actual tryTake; true derives its record bound, held ticket and unresolved promise from initialized shared history, then executes the full timed self-install and deferRecord/cst sequence. False reaches the explicit waitDone call site and does not manufacture a completed packet. The exact body is recovered from the literal five-event installTimed trace, its actual shared execution and returned continuation are projected, and the initialized fresh-promise invariant is preserved through timed self-install and optional deferRecord. Every dispatch branch derives reusable shared/reference resources, cursor preservation and fresh-promise preservation. No separate per-call bound, claim ticket or fresh-promise premise is required by this dispatch. Logical view-prefix/read-support eligibility, initial reference availability and actual external clock replies remain explicit. The subsequent actual waitDone mutex loop, arbitrary out-of-order promise reads/abandonment, repeated worker/commit control, persistent marking, stop/task drain, native primitive/compiler/runtime/artifact acceptance, remaining HOL graph/service/declaration closure and final fresh recursive audits remain open. No fairness theorem or full-port completion is asserted.\n"
     }
   },
   "latest_source_sha256": {
     ".gitignore": "3825cfb3882e456a024b27ef8b7ae3db89a92ee9a13c1acaa6f24dbb42c3b810",
-    "rocq/verify.sh": "910e5aa485a306ce1d3f6c679cbd120d00b6c1d9fb2386da22ab22525da98fd1",
-    "rocq/_CoqProject": "5eddd72fe3fd58766deea95ca500f15fb6fe5d04d57d7f0da00376809fb56898",
+    "rocq/verify.sh": "48699b3e35e50c9c318cca60b365cf92e6eebfc38121d4a4dd13aa03ca354bee",
+    "rocq/_CoqProject": "6dff68f1dfcdd7560d701aa4c1640abf02e9669207e769e3121966d00fb23204",
     "hol-light/build_foundation.sh": "e5243ecd343c6bfec2736918a9c5a7112302cc3e21e96c2b4a2dd22ef595acdd",
     "hol-light/verify.sh": "daf07f234e5d5e19c1d0fb819818c3e4fe4d93b42b0b0f1d04b38aecdcd78a61",
     "hol-light/core_audit.ml": "ff48110179e5731ae4a56aaac6aca230e27392e08b39463342a40e8dca1ea925",
@@ -15729,7 +15736,13 @@
     "rocq/AguaLFrontInductiveInstallRange.v": "880b971b43cf0a0fe559293afb05b5b1c899124488d67fd5edbea16b1c3a188b",
     "rocq/AguaLFrontInductiveInstallLoopFrame.v": "c85b480764f630dd1f654594a3be4c70ccca01dd93356a13055764ea2ffe6c36",
     "verification/x64/checker-front-inductive-install-frame-checkpoint.json": "f4a87f4592eb15c676aee1db5f8374fb54e69890f8211aca5c173d7bbbdb5fcd",
-    "verification/logs/checker-front-inductive-install-frame-target-kernel.log": "056c11b55e9c477b9519e6f804411b3280e2ee90aa1d4b438f37be79013bcafe"
+    "verification/logs/checker-front-inductive-install-frame-target-kernel.log": "056c11b55e9c477b9519e6f804411b3280e2ee90aa1d4b438f37be79013bcafe",
+    "rocq/SourceParallelInstallTimingBody.v": "86ca489dc63d14db9b804fa14d437491ee46c45a534d650037241417d9b90996",
+    "rocq/SourceParallelBodyExecution.v": "b2a4687cbd2c600d1cc8007ed1cc0ec679b89836f41766bbc37ddf3a901f5a28",
+    "rocq/SourceParallelCommitDeferFresh.v": "03c683f65a0269a1f6ea05431324ebbd54b8424642ff605c1d4fd845b457b670",
+    "rocq/SourceParallelCommitSelfFresh.v": "b871022e924fb5f85d11f3773c52600ae6dffbf1295e1f35ee60a653c780f625",
+    "rocq/SourceParallelCommitClaim.v": "b89f2b6328bced68585ae539a20ef21dd4ce97cedfd45edf6b03f955a38a0f1f",
+    "rocq/SourceParallelCommitAcquire.v": "6274ec651af16f35f0263bfb8174af1087403f45fd748efd08fa995e7f5326fa"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -19428,8 +19441,14 @@
     "rocq/SourcePromisePublicationFrame.v": "33d56d6b77370768194dc691a1ddeb6c7dd615c8ace98d84fade8e0c62cf6da9",
     "rocq/SourceParallelPromiseInvariant.v": "db6600224a2333d00a941492151d95f86595d9c5f230a99d36cf97c17ab3b6c4",
     "rocq/SourceParallelWorkerFreshInstall.v": "32ab0c0bb802e9b9108d450c349e7f79415475b91feac049fd1a41b1ad7bde7c",
-    "rocq/verify.sh": "910e5aa485a306ce1d3f6c679cbd120d00b6c1d9fb2386da22ab22525da98fd1",
-    "rocq/_CoqProject": "5eddd72fe3fd58766deea95ca500f15fb6fe5d04d57d7f0da00376809fb56898"
+    "rocq/SourceParallelInstallTimingBody.v": "86ca489dc63d14db9b804fa14d437491ee46c45a534d650037241417d9b90996",
+    "rocq/SourceParallelBodyExecution.v": "b2a4687cbd2c600d1cc8007ed1cc0ec679b89836f41766bbc37ddf3a901f5a28",
+    "rocq/SourceParallelCommitDeferFresh.v": "03c683f65a0269a1f6ea05431324ebbd54b8424642ff605c1d4fd845b457b670",
+    "rocq/SourceParallelCommitSelfFresh.v": "b871022e924fb5f85d11f3773c52600ae6dffbf1295e1f35ee60a653c780f625",
+    "rocq/SourceParallelCommitClaim.v": "b89f2b6328bced68585ae539a20ef21dd4ce97cedfd45edf6b03f955a38a0f1f",
+    "rocq/SourceParallelCommitAcquire.v": "6274ec651af16f35f0263bfb8174af1087403f45fd748efd08fa995e7f5326fa",
+    "rocq/verify.sh": "48699b3e35e50c9c318cca60b365cf92e6eebfc38121d4a4dd13aa03ca354bee",
+    "rocq/_CoqProject": "6dff68f1dfcdd7560d701aa4c1640abf02e9669207e769e3121966d00fb23204"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",
@@ -21429,7 +21448,7 @@
     "kernel_log_sha256": "f738b5fd4b6396170b63760aa457c2adbc91673c2d656fd543117822bf4eb6e1"
   },
   "current_checked_boundaries": {
-    "rocq_main": "logs/rocq-promise-claim-invariant-closure-checkpoint.json",
+    "rocq_main": "logs/rocq-commit-acquire-dispatch-closure-checkpoint.json",
     "hol_generated_semantics": "logs/hol-named-recursor-full-checkpoint.json",
     "hol_corrected_prelude": "logs/hol-corrected-foundation-prelude-checkpoint.json",
     "x64_generic": "x64/front-line-rec-checkpoint.json",

@@ -1,0 +1,36 @@
+{
+  "recorded_utc": "2026-11-30T21:37:32.467884+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceParallelInstallTimingBody",
+    "SourceParallelBodyExecution",
+    "SourceParallelCommitDeferFresh",
+    "SourceParallelCommitSelfFresh",
+    "SourceParallelCommitClaim",
+    "SourceParallelCommitAcquire"
+  ],
+  "files": {
+    "rocq/SourceParallelInstallTimingBody.v": "86ca489dc63d14db9b804fa14d437491ee46c45a534d650037241417d9b90996",
+    "rocq/SourceParallelBodyExecution.v": "b2a4687cbd2c600d1cc8007ed1cc0ec679b89836f41766bbc37ddf3a901f5a28",
+    "rocq/SourceParallelCommitDeferFresh.v": "03c683f65a0269a1f6ea05431324ebbd54b8424642ff605c1d4fd845b457b670",
+    "rocq/SourceParallelCommitSelfFresh.v": "b871022e924fb5f85d11f3773c52600ae6dffbf1295e1f35ee60a653c780f625",
+    "rocq/SourceParallelCommitClaim.v": "b89f2b6328bced68585ae539a20ef21dd4ce97cedfd45edf6b03f955a38a0f1f",
+    "rocq/SourceParallelCommitAcquire.v": "6274ec651af16f35f0263bfb8174af1087403f45fd748efd08fa995e7f5326fa"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-commit-acquire-dispatch-local-build.log",
+  "local_build_log_sha256": "eb736a0e9ad579fac181b100e9fbb2028584deae80b4448155c01d8e6cf33377",
+  "scope": "The actual commitLoop acquisition dispatch now starts with shared peekDone. A retained completed packet skips claiming and leaves timing/live references unchanged. A none reply performs actual tryTake; true derives its record bound, held ticket and unresolved promise from initialized shared history, then executes the full timed self-install and deferRecord/cst sequence. False reaches the explicit waitDone call site and does not manufacture a completed packet. The exact body is recovered from the literal five-event installTimed trace, its actual shared execution and returned continuation are projected, and the initialized fresh-promise invariant is preserved through timed self-install and optional deferRecord. Every dispatch branch derives reusable shared/reference resources, cursor preservation and fresh-promise preservation. No separate per-call bound, claim ticket or fresh-promise premise is required by this dispatch. Logical view-prefix/read-support eligibility, initial reference availability and actual external clock replies remain explicit. The subsequent actual waitDone mutex loop, arbitrary out-of-order promise reads/abandonment, repeated worker/commit control, persistent marking, stop/task drain, native primitive/compiler/runtime/artifact acceptance, remaining HOL graph/service/declaration closure and final fresh recursive audits remain open. No fairness theorem or full-port completion is asserted.",
+  "local_compiler_note": "All six targets passed with explicit o=5,4.25GiB RSS ceiling and2GiB available-memory floor.",
+  "audit": "All6 new modules independently kernel-checked with exact3696-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3702,
+    "new_targets": 6,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-commit-acquire-dispatch-closure-checkpoint.json"
+  }
+}

@@ -3754,6 +3754,12 @@ coqc -R . ConLeche SourceSchedulerClaimFreshPromise.v
 coqc -R . ConLeche SourcePromisePublicationFrame.v
 coqc -R . ConLeche SourceParallelPromiseInvariant.v
 coqc -R . ConLeche SourceParallelWorkerFreshInstall.v
+coqc -R . ConLeche SourceParallelInstallTimingBody.v
+coqc -R . ConLeche SourceParallelBodyExecution.v
+coqc -R . ConLeche SourceParallelCommitDeferFresh.v
+coqc -R . ConLeche SourceParallelCommitSelfFresh.v
+coqc -R . ConLeche SourceParallelCommitClaim.v
+coqc -R . ConLeche SourceParallelCommitAcquire.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7451,6 +7457,12 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceSchedulerClaimFreshPromise \
   ConLeche.SourcePromisePublicationFrame \
   ConLeche.SourceParallelPromiseInvariant \
-  ConLeche.SourceParallelWorkerFreshInstall
+  ConLeche.SourceParallelWorkerFreshInstall \
+  ConLeche.SourceParallelInstallTimingBody \
+  ConLeche.SourceParallelBodyExecution \
+  ConLeche.SourceParallelCommitDeferFresh \
+  ConLeche.SourceParallelCommitSelfFresh \
+  ConLeche.SourceParallelCommitClaim \
+  ConLeche.SourceParallelCommitAcquire
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
