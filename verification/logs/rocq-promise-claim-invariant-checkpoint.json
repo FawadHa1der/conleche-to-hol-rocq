@@ -1,0 +1,46 @@
+{
+  "recorded_utc": "2026-11-30T21:27:12.845101+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceInstallPeekProgress",
+    "SourceSchedulerQueueActorPeek",
+    "SourceParallelCommitPeek",
+    "SourceInstallClaimOrigin",
+    "SourceInstallUnclaimed",
+    "SourcePromiseClaimInvariant",
+    "SourceSchedulerClaimPromises",
+    "SourceSchedulerClaimFreshPromise",
+    "SourcePromisePublicationFrame",
+    "SourceParallelPromiseInvariant",
+    "SourceParallelWorkerFreshInstall"
+  ],
+  "files": {
+    "rocq/SourceInstallPeekProgress.v": "a7815fe5fb324453041b71ae9fb114f1a7361a61074afce548a31c80b4e17dfe",
+    "rocq/SourceSchedulerQueueActorPeek.v": "31ae8f1a6dfa7036fea1187cbc1d48a476f981dca5aab14d374f102ab6cc3fbc",
+    "rocq/SourceParallelCommitPeek.v": "0ccc27c1639286532f4f475f9f5eafbf7e83a5ef1e3ec5dac7f1802dbabf73ab",
+    "rocq/SourceInstallClaimOrigin.v": "2a2e635e1cfac7d59bdfb7c3c2f10cf64400d70fdfcbcc870a85d974ea1fc551",
+    "rocq/SourceInstallUnclaimed.v": "b2f6bb8b4388680611fd366e2576cb056da1242da1787409ba2e51104f32fbe5",
+    "rocq/SourcePromiseClaimInvariant.v": "40b51ac52ef81a5a6474645024114c410057569a78a5d6726cb31244ed59510d",
+    "rocq/SourceSchedulerClaimPromises.v": "478a4a1794b31aad588fd46e27a3f900ab85e2c3191f06b9bc7608ad8a027ebe",
+    "rocq/SourceSchedulerClaimFreshPromise.v": "ab7c8dce926b988f55f4259bbc1ca3b0534d44b3edb49c89534b9c149f8d923b",
+    "rocq/SourcePromisePublicationFrame.v": "33d56d6b77370768194dc691a1ddeb6c7dd615c8ace98d84fade8e0c62cf6da9",
+    "rocq/SourceParallelPromiseInvariant.v": "db6600224a2333d00a941492151d95f86595d9c5f230a99d36cf97c17ab3b6c4",
+    "rocq/SourceParallelWorkerFreshInstall.v": "32ab0c0bb802e9b9108d450c349e7f79415475b91feac049fd1a41b1ad7bde7c"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-promise-claim-invariant-local-build.log",
+  "local_build_log_sha256": "10d26f3121bf6ca2f6859b34a42f033b54e2d442d089e3b9524a0048e92807d4",
+  "scope": "The first commit acquisition read now executes actual shared peekDone, including a fresh get with another reader/modifier in flight, and derives its exact retained record-state reply while preserving shared call resources and cursor. Fresh promises are now connected to actual publication tickets: successful tryTake originates from an unclaimed ticket, unclaimed tickets cannot be recreated by record execution, and their original unresolved promises are preserved through every actual shared scheduler path. The invariant is derived from actual initialization, preserved by computed promise publication and the complete noMark=true installer body, and used by the worker claim/installTimed branch to derive its own fresh promise only when the claim succeeds. Failed claims require no fresh promise. Every resulting branch preserves the invariant for subsequent ordinary installation. This closes the separately supplied per-call fresh-promise premise for ordinary worker calls; the logical view-prefix/read-support invariant remains explicit and is not inferred from dependency readiness. Abandonment cleanup uses a separate cancellation invariant and is not covered. Full commit acquisition/waitDone, repeated worker/commit control, persistent marking, stop/task drain, native primitive/compiler/runtime/artifact acceptance, remaining HOL graph/service/declaration closure and final fresh recursive audits remain open. No fairness theorem or full-port completion is asserted.",
+  "local_compiler_note": "All eleven targets passed with explicit o=5,4.25GiB RSS ceiling and2GiB available-memory floor; mutable invariant dependency and affected dependents were rebuilt before freezing.",
+  "audit": "All11 new modules independently kernel-checked with exact3685-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3696,
+    "new_targets": 11,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-promise-claim-invariant-closure-checkpoint.json"
+  }
+}

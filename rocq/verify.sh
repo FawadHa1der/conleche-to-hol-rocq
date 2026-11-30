@@ -3743,6 +3743,17 @@ coqc -R . ConLeche SourceParallelCommitDefer.v
 coqc -R . ConLeche SourceTypedRefModifyCall.v
 coqc -R . ConLeche SourceParallelCommitCounters.v
 coqc -R . ConLeche SourceParallelCommitSelfTimed.v
+coqc -R . ConLeche SourceInstallPeekProgress.v
+coqc -R . ConLeche SourceSchedulerQueueActorPeek.v
+coqc -R . ConLeche SourceParallelCommitPeek.v
+coqc -R . ConLeche SourceInstallClaimOrigin.v
+coqc -R . ConLeche SourceInstallUnclaimed.v
+coqc -R . ConLeche SourcePromiseClaimInvariant.v
+coqc -R . ConLeche SourceSchedulerClaimPromises.v
+coqc -R . ConLeche SourceSchedulerClaimFreshPromise.v
+coqc -R . ConLeche SourcePromisePublicationFrame.v
+coqc -R . ConLeche SourceParallelPromiseInvariant.v
+coqc -R . ConLeche SourceParallelWorkerFreshInstall.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7429,6 +7440,17 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceParallelCommitDefer \
   ConLeche.SourceTypedRefModifyCall \
   ConLeche.SourceParallelCommitCounters \
-  ConLeche.SourceParallelCommitSelfTimed
+  ConLeche.SourceParallelCommitSelfTimed \
+  ConLeche.SourceInstallPeekProgress \
+  ConLeche.SourceSchedulerQueueActorPeek \
+  ConLeche.SourceParallelCommitPeek \
+  ConLeche.SourceInstallClaimOrigin \
+  ConLeche.SourceInstallUnclaimed \
+  ConLeche.SourcePromiseClaimInvariant \
+  ConLeche.SourceSchedulerClaimPromises \
+  ConLeche.SourceSchedulerClaimFreshPromise \
+  ConLeche.SourcePromisePublicationFrame \
+  ConLeche.SourceParallelPromiseInvariant \
+  ConLeche.SourceParallelWorkerFreshInstall
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
