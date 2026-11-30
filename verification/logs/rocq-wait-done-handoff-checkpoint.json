@@ -1,0 +1,36 @@
+{
+  "recorded_utc": "2026-11-30T22:11:39.528777+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceCommitSignalWake",
+    "SourceTypedRefOccupiedGet",
+    "SourceParallelWaitWake",
+    "SourceParallelWaitAnnouncement",
+    "SourceParallelWaitResume",
+    "SourceParallelWaitStart"
+  ],
+  "files": {
+    "rocq/SourceCommitSignalWake.v": "73a5f91e61a69d6cc01d51d41849f928e05a6f4dbf866bda07b91d9ccb4fd14f",
+    "rocq/SourceTypedRefOccupiedGet.v": "5b72709bfd1e060d4c839de901ec08a432d0a46e74030c8a90d52bfaff6491f1",
+    "rocq/SourceParallelWaitWake.v": "528a7a3d96f1be186c79e402fad77198ac1c732ef2dfca8f79b93193b708f1a6",
+    "rocq/SourceParallelWaitAnnouncement.v": "365c7991bfb50df2c3f64fb953d1087c102a2093a3bef8a341fa44157b6f38ec",
+    "rocq/SourceParallelWaitResume.v": "7a298545838e2ea3a62c95171397126865e9bfefc837f89ac275481f449241ee",
+    "rocq/SourceParallelWaitStart.v": "a23f3fd88e801c62a648764eb87d7e7b2d50d9850ff6c097cda75207888bafef"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-wait-done-handoff-local-build.log",
+  "local_build_log_sha256": "fe2082949807da59c1580c3115703dc7779c5338548a7fdadb0fa24e51e69d52",
+  "scope": "The actual waitDone entry now composes its lookup/get/announcement/lock with the first held-lock loop iteration. Missing/completed reads take their literal return branches; an incomplete reply executes actual wait and derives the physically stored key+1 announcement, released mutex and sleeping caller. A concrete actual installer get on that occupied reference preserves every other caller, returns the announced key, and performs real lock/unlock/notifyOne selecting the real sleeping commit caller. Actual reacquisition then composes with the previously checked immutable packet read and unlock/reset/cst accounting, returning the exact published packet. Shared execution, promises and reusable caller/reference resources are derived for these finite paths. Other pending callers are permitted and no fairness or universal termination is claimed. Deriving all enclosing installer/reader role and resource eligibility through publication and arbitrary source interleavings, repeated worker/commit control, logical view-prefix/read-support and abandonment invariants, persistent marking, stop/task drain, native primitive/compiler/runtime/artifact acceptance, remaining HOL graph/service/declaration closure and final fresh recursive audits remain open. Full-port completion remains false.",
+  "local_compiler_note": "All six targets passed with explicit o=5,4.25GiB RSS ceiling and2GiB available-memory floor.",
+  "audit": "All6 new modules independently kernel-checked with exact3719-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3725,
+    "new_targets": 6,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-wait-done-handoff-closure-checkpoint.json"
+  }
+}
