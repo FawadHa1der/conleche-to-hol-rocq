@@ -3769,6 +3769,14 @@ coqc -R . ConLeche SourceParallelWaitFinish.v
 coqc -R . ConLeche SourceParallelWaitMutex.v
 coqc -R . ConLeche SourceParallelWaitPrelude.v
 coqc -R . ConLeche SourceParallelWaitIteration.v
+coqc -R . ConLeche SourceInstallDonePersistence.v
+coqc -R . ConLeche SourceTypedRefReplyEvent.v
+coqc -R . ConLeche SourceInstallDoneRead.v
+coqc -R . ConLeche SourceInstallDoneArray.v
+coqc -R . ConLeche SourceSchedulerDonePackets.v
+coqc -R . ConLeche SourceSchedulerQueueActorDoneRead.v
+coqc -R . ConLeche SourceParallelBodyDonePacket.v
+coqc -R . ConLeche SourceParallelWaitCompleted.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7481,6 +7489,14 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceParallelWaitFinish \
   ConLeche.SourceParallelWaitMutex \
   ConLeche.SourceParallelWaitPrelude \
-  ConLeche.SourceParallelWaitIteration
+  ConLeche.SourceParallelWaitIteration \
+  ConLeche.SourceInstallDonePersistence \
+  ConLeche.SourceTypedRefReplyEvent \
+  ConLeche.SourceInstallDoneRead \
+  ConLeche.SourceInstallDoneArray \
+  ConLeche.SourceSchedulerDonePackets \
+  ConLeche.SourceSchedulerQueueActorDoneRead \
+  ConLeche.SourceParallelBodyDonePacket \
+  ConLeche.SourceParallelWaitCompleted
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

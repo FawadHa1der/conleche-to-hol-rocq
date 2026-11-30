@@ -1,0 +1,40 @@
+{
+  "recorded_utc": "2026-11-30T22:01:33.551734+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceInstallDonePersistence",
+    "SourceTypedRefReplyEvent",
+    "SourceInstallDoneRead",
+    "SourceInstallDoneArray",
+    "SourceSchedulerDonePackets",
+    "SourceSchedulerQueueActorDoneRead",
+    "SourceParallelBodyDonePacket",
+    "SourceParallelWaitCompleted"
+  ],
+  "files": {
+    "rocq/SourceInstallDonePersistence.v": "95547af36cdcabe42a050e23ca7f250bae9baecc07d12e3c5ff55cefe36e447f",
+    "rocq/SourceTypedRefReplyEvent.v": "dcbf4d98ccca7e71af386b34950587fa5ebdb50804056616a3262d1c7ae3c554",
+    "rocq/SourceInstallDoneRead.v": "cb7b0af765be5961224b0d45cbdbe0a635b3a3e3d67107a80903945ae215ddc6",
+    "rocq/SourceInstallDoneArray.v": "9e9424f3d49d488d23fef47e1aba644ba9bbec4a28284be7744bb1d0e65215fc",
+    "rocq/SourceSchedulerDonePackets.v": "2657785a398cc17b919f9ec38d0534339956251a8f7ab75a9eb3245d63806d93",
+    "rocq/SourceSchedulerQueueActorDoneRead.v": "6a60489e10b26d02b864c4398bbb91ceda7916eb2da02c881e18bec4c1ef7e03",
+    "rocq/SourceParallelBodyDonePacket.v": "7f5b6811da99700315c92f934e70289ab8964dc9c7b3f55f97952fba73709907",
+    "rocq/SourceParallelWaitCompleted.v": "1e525cfd0cfa7aa6a0271e88a40a63120956a599b994979e893bbad7df484c6b"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-completed-packet-persistence-local-build.log",
+  "local_build_log_sha256": "3d7d26e8b3bb8775533047c2886b195d6c31e6929620b19770944a042d429f66",
+  "scope": "Completed publication now retains its exact packet through every subsequent legal record read/claim and every actual shared scheduler step. The consumed publication ticket and aligned pending operations rule out a second write. A fresh get reply is proved to originate in a real read/swap release; combined with publication persistence this excludes stale replies and returns the precise stored packet. The actual complete installer body retains its returned packet through dependent collection and queue work. Consequently a held-lock waitDone iteration after that publication returns that exact packet and executes real unlock/reset/cst accounting, with reusable resources and actual shared execution. The installer notification-to-sleeper handoff and its caller resource invariant, repeated waiting/worker/commit control, logical view-prefix/read-support and abandonment invariants, persistent marking, stop/task drain, native primitive/compiler/runtime/artifact acceptance, remaining HOL graph/service/declaration closure and final fresh recursive audits remain open. No fairness, termination or full-port completion is asserted.",
+  "local_compiler_note": "All eight targets passed with explicit o=5,4.25GiB RSS ceiling and2GiB available-memory floor; local log retains repaired lexer and missing import failures.",
+  "audit": "All8 new modules independently kernel-checked with exact3711-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3719,
+    "new_targets": 8,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-completed-packet-persistence-closure-checkpoint.json"
+  }
+}
