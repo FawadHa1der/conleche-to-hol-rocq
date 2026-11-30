@@ -3714,6 +3714,13 @@ coqc -R . ConLeche SourceSchedulerReleaseRecordIteration.v
 coqc -R . ConLeche SourceSchedulerReleaseRecordCollection.v
 coqc -R . ConLeche SourceSchedulerQueueActorRecordRelease.v
 coqc -R . ConLeche SourceSchedulerQueueActorReleaseResources.v
+coqc -R . ConLeche SourceDiagnosticSharedInstallResources.v
+coqc -R . ConLeche SourceTypedRefSwapCall.v
+coqc -R . ConLeche SourceLiveReferenceArray.v
+coqc -R . ConLeche SourceLiveReferenceWrites.v
+coqc -R . ConLeche SourceParallelInstallTiming.v
+coqc -R . ConLeche SourceParallelInstallBody.v
+coqc -R . ConLeche SourceParallelComputedInstallTimed.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7371,6 +7378,13 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceSchedulerReleaseRecordIteration \
   ConLeche.SourceSchedulerReleaseRecordCollection \
   ConLeche.SourceSchedulerQueueActorRecordRelease \
-  ConLeche.SourceSchedulerQueueActorReleaseResources
+  ConLeche.SourceSchedulerQueueActorReleaseResources \
+  ConLeche.SourceDiagnosticSharedInstallResources \
+  ConLeche.SourceTypedRefSwapCall \
+  ConLeche.SourceLiveReferenceArray \
+  ConLeche.SourceLiveReferenceWrites \
+  ConLeche.SourceParallelInstallTiming \
+  ConLeche.SourceParallelInstallBody \
+  ConLeche.SourceParallelComputedInstallTimed
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

@@ -1,0 +1,39 @@
+{
+  "recorded_utc": "2026-11-30T20:31:07.039902+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceDiagnosticSharedInstallResources",
+    "SourceTypedRefSwapCall",
+    "SourceLiveReferenceArray",
+    "SourceLiveReferenceWrites",
+    "SourceParallelInstallTiming",
+    "SourceParallelInstallBody",
+    "SourceParallelComputedInstallTimed"
+  ],
+  "files": {
+    "rocq/SourceDiagnosticSharedInstallResources.v": "48fe555014d038b7765951557da283859b7a7e57e226045739c05a96b06c506a",
+    "rocq/SourceTypedRefSwapCall.v": "4f92048bad94944769db75d7a14375e2e23abbed3c40d0956407c3d02f9d82fc",
+    "rocq/SourceLiveReferenceArray.v": "c58c01d1d5c371239a071bb828841f5a484da90eff4319f4cf5faa98e2d0cc57",
+    "rocq/SourceLiveReferenceWrites.v": "9a0baa1554f940860d412357adef5c6b16170f75630ceddbc9b1dd283d5ae2bc",
+    "rocq/SourceParallelInstallTiming.v": "3637117fd302e16d49783e86147c5666c59bbfe302d0e9d783fc5b9e8c1e71ef",
+    "rocq/SourceParallelInstallBody.v": "c72c8b5676c2cf3b9dd6ebcfb7d54d578d4ce36d3366eb94f44932e924986795",
+    "rocq/SourceParallelComputedInstallTimed.v": "b17f79fcc5a6b9cd5b780c3824a061ece0a2191281eb59269f667b7e04aa920c"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787",
+    "upstream-con-leche/ConLeche/Driver/Stats.lean": "1142d636a799e79f3fd3fba415c49b1c9593bcdcf3fd22308aa809f2e01fdc6b"
+  },
+  "local_build_log": "verification/logs/rocq-computed-timed-install-local-build.log",
+  "local_build_log_sha256": "6dc1e2cb9630e8ad09c468b4062b4ece59c3fb94df6fa5e2632822b0c2e252f5",
+  "scope": "The computed noMark=true installAndPublish body now restores record and release resources after its actual promise publication, record store, commit-wait signaling and exact dependent release/returned-head consumption. Fresh shared-reference swap calls finish with the actual exchanged old value even when another reader or modifier holds the cell. Live.begin and Live.idle execute optional indexed swaps in the pinned source order and refine the live-report arrays. The concrete installTimed wrapper executes its two actual typed clock replies, computes its live guard once, performs the enabled live updates around the exact computed body, updates WStats with those replies, and derives the worker Installed event returning its exact continuation to Choose. No arbitrary installation result or timing-state update is assumed. Input clock replies are explicit external effects; availability and model conditions for live references are inputs. Logical prefix/fresh-promise eligibility and available mutexes remain explicit. Complete repeated worker/commit control lowering, out-of-order waiting/abandonment promise invariants, noMark=false persistent marking, waitDone/stop/task drain, native primitive/compiler/runtime/artifact acceptance, remaining HOL graph/service/declaration closure and final fresh integrated recursive audits remain open. No fairness theorem or full-port completion is asserted.",
+  "local_compiler_note": "All seven targets passed bounded compilation with explicit o=20, 3.5GiB RSS ceiling and 2GiB available-memory floor; local proof repairs retained.",
+  "audit": "All7 new modules independently kernel-checked with exact3656-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3663,
+    "new_targets": 7,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-computed-timed-install-closure-checkpoint.json"
+  }
+}
