@@ -1,0 +1,35 @@
+{
+  "recorded_utc": "2026-11-30T13:51:58.086864+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceSchedulerReferenceCallerLockGrammar",
+    "SourceSchedulerQueueActorMutexProtocol",
+    "SourceSchedulerQueueActorMutexLocalSteps",
+    "SourceSchedulerQueueActorMutexCommands",
+    "SourceSchedulerQueueActorMutexOther",
+    "SourceSchedulerQueueActorMutexExecution"
+  ],
+  "files": {
+    "rocq/SourceSchedulerReferenceCallerLockGrammar.v": "55d55e947069ff50b76ee78c0d6161f79e178f4baaa7f3024f51f1216a2adc15",
+    "rocq/SourceSchedulerQueueActorMutexProtocol.v": "cac5b1f987930e4bbaa938204bbb858f2ef4a54a4c3c6add3628cfc2748c5c94",
+    "rocq/SourceSchedulerQueueActorMutexLocalSteps.v": "63bc628e76d643f765b3d536110a463204b92b74c3b7ab13d32ed7c6c9a2bdeb",
+    "rocq/SourceSchedulerQueueActorMutexCommands.v": "a9757b23092373962010d77dab20e589355e06f90766f79b4499db041683194b",
+    "rocq/SourceSchedulerQueueActorMutexOther.v": "5a237ac88c905565b287f1a9d65150dbe9a0624515d148a2c2da9552e9486272",
+    "rocq/SourceSchedulerQueueActorMutexExecution.v": "6051506a2a3da9877aaf2d103e59ab42e996173f65001d6e2babb4b149c35d74"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-mutex-eligible-actors-local-build.log",
+  "local_build_log_sha256": "47b4235139f6100b88456cc90e00c6e7110fbffb5bb72a66bdd73734825e6283",
+  "scope": "Initialized simultaneous queue actors now preserve an exact correspondence between each private queue program and its physical mutex phase. Reference calls and reply resumption preserve the source lock mode; actual request, acquisition, unlock and notification preserve the local protocol. Commands from other actors preserve every awake observer, and the protocol itself excludes sleeping queue callers. Physical reference ticks and actual scheduler routing preserve this correspondence. Thus reaching a source Lock derives actual request availability without a caller-eligibility hypothesis; a pending request can acquire whenever the mutex owner is absent, and a returned queue call has released the mutex. These results concern the queue subsystem. Contended holder completion, embedding constructive complete-call paths in simultaneous execution, complete worker/commit control and per-dependent release collection, cursor interleavings, idle/stop/drain, native primitive refinement, remaining HOL semantics, and actual compiler/runtime/artifact acceptance remain open. Primitive laws and metatheory remain explicit; no full-port completion or unfair-schedule termination is claimed.",
+  "audit": "All6 new modules independently kernel-checked with exact3475-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3481,
+    "new_targets": 6,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-mutex-eligible-actors-closure-checkpoint.json"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-21T14:12:09.000079+00:00",
+  "recorded_utc": "2026-11-30T13:55:13.105648+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -4846,12 +4846,19 @@
       "log": "logs/rocq-shared-queue-actors-closure-target-kernel.log",
       "manifest": "logs/rocq-shared-queue-actors-closure-checkpoint.json",
       "scope": "A simultaneous queue-actor execution now shares one physical scheduler state while retaining private caller program controls. Concrete selected source commands, physical tree/count ticks and actual scheduler/dependency routing preserve every caller invariant and project to the existing physical history. Other actors cannot overwrite a pending caller reply or disturb its pending mutex acquisition. Inactive-reference phase preservation is derived from concrete operations: an inactive caller cannot itself tick, and other caller invocations preserve its phase. Initialized shared execution therefore derives actual tree/count invocation availability at ready program points without a supplied caller-frame premise. Literal queue lock/unlock grammar is checked separately. This is a queue-subsystem correspondence, not the full worker/commit program: mutex request eligibility, contended progress, embedding the previously constructed complete call paths into this shared execution, per-dependent release collection/buffer placement, complete worker/commit actor control, cursor interleavings, idle/stop/drain, native mutex/atomics/allocation/marking/reference-counting, remaining HOL semantics and compiler/runtime/artifact acceptance remain open. Primitive laws and metatheory remain explicit; no full-port completion or unfair-schedule termination is claimed.\n"
+    },
+    "rocq_mutex_eligible_actors_closure": {
+      "command": "Verify3475 prior source/object pairs and703 libraries, compile6 additions and kernel-check every new target; combined closure3481",
+      "exit_code": 0,
+      "log": "logs/rocq-mutex-eligible-actors-closure-target-kernel.log",
+      "manifest": "logs/rocq-mutex-eligible-actors-closure-checkpoint.json",
+      "scope": "Initialized simultaneous queue actors now preserve an exact correspondence between each private queue program and its physical mutex phase. Reference calls and reply resumption preserve the source lock mode; actual request, acquisition, unlock and notification preserve the local protocol. Commands from other actors preserve every awake observer, and the protocol itself excludes sleeping queue callers. Physical reference ticks and actual scheduler routing preserve this correspondence. Thus reaching a source Lock derives actual request availability without a caller-eligibility hypothesis; a pending request can acquire whenever the mutex owner is absent, and a returned queue call has released the mutex. These results concern the queue subsystem. Contended holder completion, embedding constructive complete-call paths in simultaneous execution, complete worker/commit control and per-dependent release collection, cursor interleavings, idle/stop/drain, native primitive refinement, remaining HOL semantics, and actual compiler/runtime/artifact acceptance remain open. Primitive laws and metatheory remain explicit; no full-port completion or unfair-schedule termination is claimed.\n"
     }
   },
   "latest_source_sha256": {
     ".gitignore": "3825cfb3882e456a024b27ef8b7ae3db89a92ee9a13c1acaa6f24dbb42c3b810",
-    "rocq/verify.sh": "8065f54ffc14ebcf25d9c1d0987821c9f3fdb717652cdf32818369027679debd",
-    "rocq/_CoqProject": "66ce2bc404df15d1d2b209bd554fba83861f5001608bbbbe2145a0614a734e08",
+    "rocq/verify.sh": "d365ca270fec04ccc70b14792934a702a4e8fe3328fbe47f6b63fe4e172efa6c",
+    "rocq/_CoqProject": "4fab3f575af09e364006cf758a1ca2a38e8e16a7f1c6b260a123c8e190730b40",
     "hol-light/build_foundation.sh": "e5243ecd343c6bfec2736918a9c5a7112302cc3e21e96c2b4a2dd22ef595acdd",
     "hol-light/verify.sh": "daf07f234e5d5e19c1d0fb819818c3e4fe4d93b42b0b0f1d04b38aecdcd78a61",
     "hol-light/core_audit.ml": "ff48110179e5731ae4a56aaac6aca230e27392e08b39463342a40e8dca1ea925",
@@ -14852,7 +14859,13 @@
     "rocq/AguaLFrontInductivePermanentRulesAppended.v": "712360662787d44848bed959b4057e4cd458bedda0336126238c64bf347ed15c",
     "rocq/AguaLFrontInductiveRecAppended.v": "502b24cf188cf68079d6e7d7729655f8c10d9b9901d9df7fba610dd4bc374a43",
     "verification/x64/checker-front-inductive-permanent-append-checkpoint.json": "e03eae9f0c09e4a990c09f4919a74727d8f07dcf1fc9ecd3a895772291a12558",
-    "verification/logs/checker-front-inductive-permanent-append-target-kernel.log": "fcf02990c448b6e83bfaddf0f2e64f86dfcb68a9033a6ccad3d028d6a772aab4"
+    "verification/logs/checker-front-inductive-permanent-append-target-kernel.log": "fcf02990c448b6e83bfaddf0f2e64f86dfcb68a9033a6ccad3d028d6a772aab4",
+    "rocq/SourceSchedulerReferenceCallerLockGrammar.v": "55d55e947069ff50b76ee78c0d6161f79e178f4baaa7f3024f51f1216a2adc15",
+    "rocq/SourceSchedulerQueueActorMutexProtocol.v": "cac5b1f987930e4bbaa938204bbb858f2ef4a54a4c3c6add3628cfc2748c5c94",
+    "rocq/SourceSchedulerQueueActorMutexLocalSteps.v": "63bc628e76d643f765b3d536110a463204b92b74c3b7ab13d32ed7c6c9a2bdeb",
+    "rocq/SourceSchedulerQueueActorMutexCommands.v": "a9757b23092373962010d77dab20e589355e06f90766f79b4499db041683194b",
+    "rocq/SourceSchedulerQueueActorMutexOther.v": "5a237ac88c905565b287f1a9d65150dbe9a0624515d148a2c2da9552e9486272",
+    "rocq/SourceSchedulerQueueActorMutexExecution.v": "6051506a2a3da9877aaf2d103e59ab42e996173f65001d6e2babb4b149c35d74"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -18330,8 +18343,14 @@
     "rocq/SourceSchedulerQueueActorTickFrames.v": "f2a7ad575e8e922effbc95c87192c08892d8c65d6279708db7e628e95d1386a0",
     "rocq/SourceSchedulerQueueActorRouting.v": "2ddd71b7a5e6afcd6afebd2e7fce2b2aff0cee85dc7270da31a9e685095a1dbb",
     "rocq/SourceSchedulerQueueActorExecution.v": "e973d2a080fc4512f1c7c982b2d3298eec54f6e2eb128310e64d6fbd4f7f29bd",
-    "rocq/verify.sh": "8065f54ffc14ebcf25d9c1d0987821c9f3fdb717652cdf32818369027679debd",
-    "rocq/_CoqProject": "66ce2bc404df15d1d2b209bd554fba83861f5001608bbbbe2145a0614a734e08"
+    "rocq/SourceSchedulerReferenceCallerLockGrammar.v": "55d55e947069ff50b76ee78c0d6161f79e178f4baaa7f3024f51f1216a2adc15",
+    "rocq/SourceSchedulerQueueActorMutexProtocol.v": "cac5b1f987930e4bbaa938204bbb858f2ef4a54a4c3c6add3628cfc2748c5c94",
+    "rocq/SourceSchedulerQueueActorMutexLocalSteps.v": "63bc628e76d643f765b3d536110a463204b92b74c3b7ab13d32ed7c6c9a2bdeb",
+    "rocq/SourceSchedulerQueueActorMutexCommands.v": "a9757b23092373962010d77dab20e589355e06f90766f79b4499db041683194b",
+    "rocq/SourceSchedulerQueueActorMutexOther.v": "5a237ac88c905565b287f1a9d65150dbe9a0624515d148a2c2da9552e9486272",
+    "rocq/SourceSchedulerQueueActorMutexExecution.v": "6051506a2a3da9877aaf2d103e59ab42e996173f65001d6e2babb4b149c35d74",
+    "rocq/verify.sh": "d365ca270fec04ccc70b14792934a702a4e8fe3328fbe47f6b63fe4e172efa6c",
+    "rocq/_CoqProject": "4fab3f575af09e364006cf758a1ca2a38e8e16a7f1c6b260a123c8e190730b40"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",
@@ -20331,7 +20350,7 @@
     "kernel_log_sha256": "f738b5fd4b6396170b63760aa457c2adbc91673c2d656fd543117822bf4eb6e1"
   },
   "current_checked_boundaries": {
-    "rocq_main": "logs/rocq-shared-queue-actors-closure-checkpoint.json",
+    "rocq_main": "logs/rocq-mutex-eligible-actors-closure-checkpoint.json",
     "hol_generated_semantics": "logs/hol-named-recursor-full-checkpoint.json",
     "hol_corrected_prelude": "logs/hol-corrected-foundation-prelude-checkpoint.json",
     "x64_generic": "x64/front-line-rec-checkpoint.json",

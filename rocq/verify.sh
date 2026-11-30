@@ -3533,6 +3533,12 @@ coqc -R . ConLeche SourceTypedRefQuietTicks.v
 coqc -R . ConLeche SourceSchedulerQueueActorTickFrames.v
 coqc -R . ConLeche SourceSchedulerQueueActorRouting.v
 coqc -R . ConLeche SourceSchedulerQueueActorExecution.v
+coqc -R . ConLeche SourceSchedulerReferenceCallerLockGrammar.v
+coqc -R . ConLeche SourceSchedulerQueueActorMutexProtocol.v
+coqc -R . ConLeche SourceSchedulerQueueActorMutexLocalSteps.v
+coqc -R . ConLeche SourceSchedulerQueueActorMutexCommands.v
+coqc -R . ConLeche SourceSchedulerQueueActorMutexOther.v
+coqc -R . ConLeche SourceSchedulerQueueActorMutexExecution.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7009,6 +7015,12 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceTypedRefQuietTicks \
   ConLeche.SourceSchedulerQueueActorTickFrames \
   ConLeche.SourceSchedulerQueueActorRouting \
-  ConLeche.SourceSchedulerQueueActorExecution
+  ConLeche.SourceSchedulerQueueActorExecution \
+  ConLeche.SourceSchedulerReferenceCallerLockGrammar \
+  ConLeche.SourceSchedulerQueueActorMutexProtocol \
+  ConLeche.SourceSchedulerQueueActorMutexLocalSteps \
+  ConLeche.SourceSchedulerQueueActorMutexCommands \
+  ConLeche.SourceSchedulerQueueActorMutexOther \
+  ConLeche.SourceSchedulerQueueActorMutexExecution
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
