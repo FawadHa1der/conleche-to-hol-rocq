@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-11-30T15:52:29.330638+00:00",
+  "recorded_utc": "2026-11-30T15:58:36.205365+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -4909,12 +4909,19 @@
       "log": "logs/rocq-idle-mutex-actors-closure-target-kernel.log",
       "manifest": "logs/rocq-idle-mutex-actors-closure-checkpoint.json",
       "scope": "Concrete idle worker mutex and condition operations now coexist with simultaneous queue callers. Actual request, acquisition, unlock, atomic wait, wake and notify-all calls lift to the checked shared raw protocol. Waiting/unlocking outside a queue critical section requires no active queue transaction; requests and notifications may overlap queue work. Every private queue continuation and reference phase is preserved, and other active queue callers retain their actual mutex protocol without assuming every worker is awake. The selected idle worker is identified by its returned queue control; its enclosing worker program must still choose each operation in source order. Whole worker/commit control and phase-specific invariants, commit-wait handshake, counter eligibility and buffer lifecycle, contended progress, cursor/idle/stop/drain, native primitives, remaining HOL semantics, actual x64 validator/install/whole-file/native acceptance and final integrated fresh audits remain open. Primitive laws and metatheory remain explicit; full_port_complete remains false.\n"
+    },
+    "rocq_ambient_queue_execution_closure": {
+      "command": "Verify3514 prior source/object pairs and703 libraries, compile2 additions and kernel-check every new target; combined closure3516",
+      "exit_code": 0,
+      "log": "logs/rocq-ambient-queue-execution-closure-target-kernel.log",
+      "manifest": "logs/rocq-ambient-queue-execution-closure-checkpoint.json",
+      "scope": "Active queue callers now retain their source mutex grammar across actual idle worker request, acquire, release, wait, wake and notify-all operations. A checked ambient execution combines these operations, literal call entry after a return with its actual free caller phase, simultaneous queue commands, reference ticks and routing. Initialized finite histories preserve all shared/reference invariants, the modify-only queue tree and finite mutex support, while returned controls may sleep or hold the mutex. This is a resource interleaving theorem; complete worker/commit program placement, commit-wait, counter eligibility and buffer lifecycle, contended progress, cursor/idle/stop/drain, native primitives, remaining HOL semantics, actual x64 whole-file/native acceptance and final integrated fresh recursive audits remain open. Primitive laws and metatheory remain explicit; full_port_complete remains false.\n"
     }
   },
   "latest_source_sha256": {
     ".gitignore": "3825cfb3882e456a024b27ef8b7ae3db89a92ee9a13c1acaa6f24dbb42c3b810",
-    "rocq/verify.sh": "28bf12e808f7cb35822aa1c0d701c09e23b0ec27bf8e4d431f99064e104320b1",
-    "rocq/_CoqProject": "35d869768b88116317cd27cc6aeb1e8c6a5d6e58fb78d3c44528cf8a90d854fc",
+    "rocq/verify.sh": "f0017f46a27d32bf7ea46a0fd40976fa877cb3bd2def4d9154d74a492bcac115",
+    "rocq/_CoqProject": "9f91a1caf87ff9c97692bf3316c037f4cf0b15f28228105a40a83c66c9a5e488",
     "hol-light/build_foundation.sh": "e5243ecd343c6bfec2736918a9c5a7112302cc3e21e96c2b4a2dd22ef595acdd",
     "hol-light/verify.sh": "daf07f234e5d5e19c1d0fb819818c3e4fe4d93b42b0b0f1d04b38aecdcd78a61",
     "hol-light/core_audit.ml": "ff48110179e5731ae4a56aaac6aca230e27392e08b39463342a40e8dca1ea925",
@@ -15066,7 +15073,9 @@
     "rocq/AguaLFrontInductiveRecChecks.v": "019cc51b88acd8357e5baf6897565aa737a472fffc2b506e9cdc43778f58a9f6",
     "rocq/AguaLFrontInductiveRecSource.v": "90edefb7fc3abbb6fc6ac0933bb25d15ff1ddd519c37df92b19ce04d96d33c5f",
     "verification/x64/checker-front-inductive-validator-rec-checkpoint.json": "d32fec83e302272bbbe86c43b3131e2c220cea58c3cf61f1415711177b074a04",
-    "verification/logs/checker-front-inductive-validator-rec-target-kernel.log": "7bb62aa9b19a14abcfc64b9cad31201fc0322f17c07487621748a5ef2bd98443"
+    "verification/logs/checker-front-inductive-validator-rec-target-kernel.log": "7bb62aa9b19a14abcfc64b9cad31201fc0322f17c07487621748a5ef2bd98443",
+    "rocq/SourceSchedulerQueueActorActiveProtocol.v": "b9752af05df4da5eb648c85e134baeda179adea21fd30b2ce257ac608afb1af3",
+    "rocq/SourceSchedulerQueueActorAmbientExecution.v": "3ad2fc3f83d3a079ad9920758edd204139b72373e08a573d7aa7a91721c722c1"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -18583,8 +18592,10 @@
     "rocq/SourceSchedulerQueueActorPopLocal.v": "b204b84dc06c44d91ded9f7a0468b00e5e3ed7e817089ebabcda1d4eb8e49d5a",
     "rocq/SourceSchedulerIdleMutexActions.v": "26e582af14bb42f8fe31f92bab5c16f09b9af86277dcb9b02d73be2c659ba457",
     "rocq/SourceSchedulerQueueActorIdleMutex.v": "6b759ff6762222cc51c8f346344904ea1b9d4bbf532f7d59b08d9ed8e3f5430d",
-    "rocq/verify.sh": "28bf12e808f7cb35822aa1c0d701c09e23b0ec27bf8e4d431f99064e104320b1",
-    "rocq/_CoqProject": "35d869768b88116317cd27cc6aeb1e8c6a5d6e58fb78d3c44528cf8a90d854fc"
+    "rocq/SourceSchedulerQueueActorActiveProtocol.v": "b9752af05df4da5eb648c85e134baeda179adea21fd30b2ce257ac608afb1af3",
+    "rocq/SourceSchedulerQueueActorAmbientExecution.v": "3ad2fc3f83d3a079ad9920758edd204139b72373e08a573d7aa7a91721c722c1",
+    "rocq/verify.sh": "f0017f46a27d32bf7ea46a0fd40976fa877cb3bd2def4d9154d74a492bcac115",
+    "rocq/_CoqProject": "9f91a1caf87ff9c97692bf3316c037f4cf0b15f28228105a40a83c66c9a5e488"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",
@@ -20584,7 +20595,7 @@
     "kernel_log_sha256": "f738b5fd4b6396170b63760aa457c2adbc91673c2d656fd543117822bf4eb6e1"
   },
   "current_checked_boundaries": {
-    "rocq_main": "logs/rocq-idle-mutex-actors-closure-checkpoint.json",
+    "rocq_main": "logs/rocq-ambient-queue-execution-closure-checkpoint.json",
     "hol_generated_semantics": "logs/hol-named-recursor-full-checkpoint.json",
     "hol_corrected_prelude": "logs/hol-corrected-foundation-prelude-checkpoint.json",
     "x64_generic": "x64/front-line-rec-checkpoint.json",
