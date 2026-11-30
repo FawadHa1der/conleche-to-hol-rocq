@@ -1,0 +1,36 @@
+{
+  "recorded_utc": "2026-11-30T23:48:16.695699+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourcePromiseSlotProgram",
+    "SourcePromiseCommitQueries",
+    "SourcePromiseQueryStability",
+    "SourcePromiseOrdinaryStable",
+    "SourcePromiseOrdinaryPacket",
+    "SourcePromiseOrdinaryRecord"
+  ],
+  "files": {
+    "rocq/SourcePromiseSlotProgram.v": "33036f9b13d329e778980dc54ad32c6968090df1c69cb954e14846226a9996fd",
+    "rocq/SourcePromiseCommitQueries.v": "518d9e7fadfaa30382880ff6a0699f472016820b7da68621c843901ca29a2f15",
+    "rocq/SourcePromiseQueryStability.v": "43354e12f20923075dd042a709509fd7f828dbee4f15710824e823ca2ab521e5",
+    "rocq/SourcePromiseOrdinaryStable.v": "ebcdd40d9b5ff7cedca6f7b83baf30eb339efab770779c3e3a470f8949174973",
+    "rocq/SourcePromiseOrdinaryPacket.v": "82eed2c23cc72157fc866adf768672c574a501953fe391c2d358ba8218d81e90",
+    "rocq/SourcePromiseOrdinaryRecord.v": "5994f141579e2f115aa90aa47d0efbcc4253e71bb5cf6d7a7c40f33ce3c52d77"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-ordinary-packet-coherence-local-build.log",
+  "local_build_log_sha256": "858a6b9c404b3bda3a697bf29046dace962c7d58ed80f16dcea36e6721d0e291",
+  "scope": "Actual slot-thunk query evaluation now covers slotIs, slotTablesIs, slotOk, slotsOk, commitOk and goodB in their precise short-circuit order. Missing entries return failure and unresolved present promises block. Completed worker and goodB query evaluations remain correct under every later actual promise history, by first-wins retention of the observed reads. Combining an ordinary worker's executed queries, its actual own-promise resolution and its executed goodB queries derives the complete runtime packet as computed in one common later logical view. The actual set(done packet) invocation then satisfies the shared-record computation discipline. No all-earlier-promises-ready, canonical-prefix or fresh-own-promise premise remains on this ordinary branch, and the common later view need not be the canonical constructed serial snapshot. Immediate native/basis/quotient/inductive evaluator branches, whole worker/commit source control and global delivered-packet collection still require composition. Source cache/exclusivity effects, abandonment/stop/task drain, persistent marking, native compiler/runtime/artifact correspondence, remaining HOL closure and final fresh integrated recursive audits remain open. Full-port completion remains false.",
+  "local_compiler_note": "All six targets passed with explicit o=5,4.25GiB RSS ceiling and2GiB available-memory floor; local log retains the repaired explicit structural-equality import.",
+  "audit": "All6 new modules independently kernel-checked with exact3773-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3779,
+    "new_targets": 6,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-ordinary-packet-coherence-closure-checkpoint.json"
+  }
+}
