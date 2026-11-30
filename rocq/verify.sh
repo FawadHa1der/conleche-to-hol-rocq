@@ -3721,6 +3721,13 @@ coqc -R . ConLeche SourceLiveReferenceWrites.v
 coqc -R . ConLeche SourceParallelInstallTiming.v
 coqc -R . ConLeche SourceParallelInstallBody.v
 coqc -R . ConLeche SourceParallelComputedInstallTimed.v
+coqc -R . ConLeche SourceLiveReferenceInitial.v
+coqc -R . ConLeche SourceSchedulerRecordBounds.v
+coqc -R . ConLeche SourceParallelInstallClaim.v
+coqc -R . ConLeche SourceDiagnosticSharedPublicationCursor.v
+coqc -R . ConLeche SourceDiagnosticSharedInstallCursor.v
+coqc -R . ConLeche SourceParallelInstallCursor.v
+coqc -R . ConLeche SourceParallelWorkerInstallCall.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7385,6 +7392,13 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceLiveReferenceWrites \
   ConLeche.SourceParallelInstallTiming \
   ConLeche.SourceParallelInstallBody \
-  ConLeche.SourceParallelComputedInstallTimed
+  ConLeche.SourceParallelComputedInstallTimed \
+  ConLeche.SourceLiveReferenceInitial \
+  ConLeche.SourceSchedulerRecordBounds \
+  ConLeche.SourceParallelInstallClaim \
+  ConLeche.SourceDiagnosticSharedPublicationCursor \
+  ConLeche.SourceDiagnosticSharedInstallCursor \
+  ConLeche.SourceParallelInstallCursor \
+  ConLeche.SourceParallelWorkerInstallCall
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

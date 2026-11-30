@@ -1,0 +1,39 @@
+{
+  "recorded_utc": "2026-11-30T20:40:46.574049+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceLiveReferenceInitial",
+    "SourceSchedulerRecordBounds",
+    "SourceParallelInstallClaim",
+    "SourceDiagnosticSharedPublicationCursor",
+    "SourceDiagnosticSharedInstallCursor",
+    "SourceParallelInstallCursor",
+    "SourceParallelWorkerInstallCall"
+  ],
+  "files": {
+    "rocq/SourceLiveReferenceInitial.v": "ed3b014bccd3e9f88557cdcdb473e7fd5b5920b52b95562ee778edff10fd4094",
+    "rocq/SourceSchedulerRecordBounds.v": "e39e54e700ab16c4a54a6e46f4d9566de6352b682b98af2f38ba9161e3a010c2",
+    "rocq/SourceParallelInstallClaim.v": "ed91cb47994255fa476fa14d5a2c29b02f66cb7e3df971ec2d9a4bcfd9117dd1",
+    "rocq/SourceDiagnosticSharedPublicationCursor.v": "d45136286c015304117f060b51bfa6b2db87fb4135272f666138489039f11fb6",
+    "rocq/SourceDiagnosticSharedInstallCursor.v": "b79e205f0ff21ef79aede3579854f3685a0ee9fb57d8339ffdaa06db0e062d9c",
+    "rocq/SourceParallelInstallCursor.v": "09e5016e797ab8808da471151e3556226b8db3e67c2f3679502f98a9b2013405",
+    "rocq/SourceParallelWorkerInstallCall.v": "5794e3f2c309e059dd9f9fa1c16a87d80e29bb92ac354f9531293d53205fa445"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787",
+    "upstream-con-leche/ConLeche/Driver/Stats.lean": "1142d636a799e79f3fd3fba415c49b1c9593bcdcf3fd22308aa809f2e01fdc6b"
+  },
+  "local_build_log": "verification/logs/rocq-worker-install-call-local-build.log",
+  "local_build_log_sha256": "126b743c2d3cd9cab5ede5e2cdd120a9eb193debc4dece76923f9236e8a25f85",
+  "scope": "The complete source worker tryTake/installTimed branch now executes the actual shared claim. False claims clear the continuation and skip installation. True claims derive the real held publication ticket and input record bound from initialized scheduler history, then run the computed noMark=true body with actual clock replies, enabled live reference swaps and exact statistics. Both branches derive their literal worker control trace into Choose, restore the caller resources, and preserve the physical cursor and local block bounds. Stronger publication/body proofs export their actual cursor frame; no cursor-preservation premise is assumed. Live.new zero-reference arrays establish the timing wrapper model and every caller availability, including the empty disabled lane. The logical prefix/fresh-promise eligibility, live model/availability and actual external clock replies remain explicit. Full nextReady-to-repeated-worker/commit integration, arbitrary out-of-order waiting and abandonment, noMark=false persistent marking, waitDone/stop/task drain, native primitive/compiler/runtime/artifact acceptance, remaining HOL graph/service/declaration closure and final fresh recursive audits remain open. No fairness theorem or full-port completion is asserted.",
+  "local_compiler_note": "All seven targets passed bounded compilation with explicit o=20, 3.5GiB RSS ceiling and 2GiB available-memory floor; local proof repairs retained.",
+  "audit": "All7 new modules independently kernel-checked with exact3663-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3670,
+    "new_targets": 7,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-worker-install-call-closure-checkpoint.json"
+  }
+}
