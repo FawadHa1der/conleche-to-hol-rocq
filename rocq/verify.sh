@@ -3574,6 +3574,10 @@ coqc -R . ConLeche SourceSchedulerIdleMutexActions.v
 coqc -R . ConLeche SourceSchedulerQueueActorIdleMutex.v
 coqc -R . ConLeche SourceSchedulerQueueActorActiveProtocol.v
 coqc -R . ConLeche SourceSchedulerQueueActorAmbientExecution.v
+coqc -R . ConLeche SourceSchedulerQueueActorCallerProtocol.v
+coqc -R . ConLeche SourceSchedulerQueueActorAmbientCalls.v
+coqc -R . ConLeche SourceSchedulerQueueActorIdleRead.v
+coqc -R . ConLeche SourceSchedulerQueueActorAmbientRelease.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7091,6 +7095,10 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceSchedulerIdleMutexActions \
   ConLeche.SourceSchedulerQueueActorIdleMutex \
   ConLeche.SourceSchedulerQueueActorActiveProtocol \
-  ConLeche.SourceSchedulerQueueActorAmbientExecution
+  ConLeche.SourceSchedulerQueueActorAmbientExecution \
+  ConLeche.SourceSchedulerQueueActorCallerProtocol \
+  ConLeche.SourceSchedulerQueueActorAmbientCalls \
+  ConLeche.SourceSchedulerQueueActorIdleRead \
+  ConLeche.SourceSchedulerQueueActorAmbientRelease
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
