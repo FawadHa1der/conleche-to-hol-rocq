@@ -1,0 +1,37 @@
+{
+  "recorded_utc": "2026-11-30T21:04:46.390530+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceParallelNextReadyCall",
+    "SourceParallelWorkerReady",
+    "SourceParallelWorkerInitial",
+    "SourceParallelWorkerSelect",
+    "SourceParallelWorkerInstallReady",
+    "SourceParallelWorkerContinuation"
+  ],
+  "files": {
+    "rocq/SourceParallelNextReadyCall.v": "d05e472591a585ff12e462d4857cd07a312db0bdcfedb2e2f5ae998d874c6f8a",
+    "rocq/SourceParallelWorkerReady.v": "378809c5e3e685ec74ce6ba04b3c782c1931c5f3ce4e858d2f409f8e7b0b4e04",
+    "rocq/SourceParallelWorkerInitial.v": "06bab149be9f461350e0231dc9a53746d816b8a7a4b7b8c6be484ad4ea79437e",
+    "rocq/SourceParallelWorkerSelect.v": "be029b9229ac1a42e94e1cba1f92fa483946ba8e2aa7889b62540db092b9fd20",
+    "rocq/SourceParallelWorkerInstallReady.v": "0d69eff911bf387c478f9fe30711a5e876ae7224265d8b86c268f61d4b43e237",
+    "rocq/SourceParallelWorkerContinuation.v": "61677892b6cc369c600fa5da4d728cc0c5aee20eb3fee79cb3225ab59580aeab"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787",
+    "upstream-con-leche/ConLeche/Driver/Stats.lean": "1142d636a799e79f3fd3fba415c49b1c9593bcdcf3fd22308aa809f2e01fdc6b"
+  },
+  "local_build_log": "verification/logs/rocq-worker-resources-local-build.log",
+  "local_build_log_sha256": "e8ea570743f34845e8961cb019ba7b37dcba0f157c531915ebc0d92945f9fe7d",
+  "scope": "The actual worker resources are derived from initialized scheduler, unresolved promise array, empty commit-wait reference and mutex. Complete literal nextReady execution is connected to the concrete installer state and worker Choose control, retaining actual stop/reference execution, record access, buffers, cursor bounds and resource availability at nonsleeping endpoints. Sleeping and retry remain explicit outcomes; no fairness or unconditional return is asserted. The actual claim/installTimed branch transports this joined worker invariant and physical cursor block, and a returned continuation executes the literal bypass of nextReady followed by the real claim/install call, including failed claims clearing the continuation. Logical prefix/fresh-promise eligibility and actual external clock replies remain explicit; this does not prove arbitrary out-of-order promise waiting or abandonment. Commit self-install must retain the head for deferRecord and is not covered by the worker consumed-head path. Full repeated worker/commit integration, persistent marking, waitDone/stop/task drain, native primitive/compiler/runtime/artifact acceptance, remaining HOL graph/service/declaration closure and final fresh recursive audits remain open. No full-port completion is asserted.",
+  "local_compiler_note": "All six targets passed with explicit o=5, 4.25GiB RSS ceiling and 2GiB available-memory floor. Earlier 3.5GiB import-memory stops and local proof repairs are retained in the local log; the successful combined import reached approximately4.09GiB peak RSS.",
+  "audit": "All6 new modules independently kernel-checked with exact3670-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3676,
+    "new_targets": 6,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-worker-resources-closure-checkpoint.json"
+  }
+}

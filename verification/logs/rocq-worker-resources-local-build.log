@@ -1,0 +1,164 @@
+BUILD SourceParallelNextReadyCall
+COMPILER OCAMLRUNPARAM=o=20 rss_limit_kib=3670016 available_floor_kib=2097152
+RESOURCE STOP rssKiB 3670704 availableKiB 3153832
+EXIT -15 seconds 6.15 peakKiB 3670704
+BUILD SourceParallelNextReadyCall
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=3670016 available_floor_kib=2097152
+RESOURCE STOP rssKiB 3692936 availableKiB 3188928
+EXIT -15 seconds 5.98 peakKiB 3692936
+BUILD SourceParallelNextReadyCall
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourceParallelNextReadyCall.v", line 46, characters 51-58:
+Error:
+In environment
+ds : list Declaration
+hash : Name -> nat
+base : SourceDeferredBase.SourceDeferredBase.BaseIdx
+gate, jobs, who : nat
+s : SourceParallelInstallBody.State
+stop : SourceSchedulerStopReference.Ref
+timing : SourceStats.WStats
+low, high : nat
+Valid :
+  SourceSchedulerQueueActorAmbientExecution.SourceSchedulerQueueActorAmbientExecution.Valid
+    SourceParallelInstallBody.Packet hash base gate ds jobs
+    (SourceParallelInstallBody.scheduler s)
+Records :
+  SourceSchedulerQueueActorRecordReady.Ready SourceParallelInstallBody.Packet
+    who (SourceParallelInstallBody.scheduler s)
+Counts :
+  SourceSchedulerQueueActorReleaseEntry.SourceSchedulerQueueActorReleaseEntry.Ready
+    SourceParallelInstallBody.Packet who
+    (SourceParallelInstallBody.scheduler s)
+Actor :
+  exists answer : option nat,
+    SourceSchedulerQueueActorState.SourceSchedulerQueueActorState.actors
+      SourceParallelInstallBody.Packet
+      (SourceParallelInstallBody.scheduler s) who =
+    SourceSchedulerQueueActorState.SourceSchedulerQueueActorState.Ready
+      (SourceDeferredCallerProgram.SourceDeferredCallerProgram.Return answer)
+Phase :
+  SourceSchedulerQueueActorAmbientCalls.Free SourceParallelInstallBody.Packet
+    who (SourceParallelInstallBody.scheduler s)
+Empty :
+  SourceSchedulerRoutedState.buffers SourceParallelInstallBody.Packet
+    (SourceSchedulerQueueActorCounterTicks.routing
+       SourceParallelInstallBody.Packet
+       (SourceParallelInstallBody.scheduler s))
+    who =
+  []
+Owner :
+  SourceSchedulerMutex.SourceSchedulerMutex.owner
+    (SourceSchedulerQueueActorMutexProtocol.SourceSchedulerQueueActorMutexProtocol.mutex
+       SourceParallelInstallBody.Packet
+       (SourceSchedulerQueueActorState.SourceSchedulerQueueActorState.shared
+          SourceParallelInstallBody.Packet
+          (SourceParallelInstallBody.scheduler s))) =
+  None
+Rest :
+  SourceTypedRefGetCall.SourceTypedRefGetCall.Available nat unit who
+    (SourceParallelInstallBody.waiting s) /\
+  (exists value : nat,
+     SourceTypedRefProtocol.Good value (SourceParallelInstallBody.waiting s)) /\
+  SourceSchedulerMutex.SourceSchedulerMutex.Valid
+    (SourceParallelInstallBody.mutex s) /\
+  SourceSchedulerMutexFinite.SourceSchedulerMutexFinite.Good
+    (SourceParallelInstallBody.mutex s) /\
+  SourceCommitSignalMutex.SourceCommitSignalMutex.Free who
+    (SourceParallelInstallBody.mutex s) /\
+  SourceSchedulerMutex.SourceSchedulerMutex.owner
+    (SourceParallelInstallBody.mutex s) =
+  None
+CursorReady :
+  SourceSchedulerQueueActorCursorClaim.Available
+    SourceParallelInstallBody.Packet who
+    (SourceParallelInstallBody.scheduler s)
+Safe : SourceSchedulerStopReference.Safe stop
+Good : exists value : bool, SourceTypedRefProtocol.Good value stop
+StopReady : SourceSchedulerStopProgress.Available who stop
+Block :
+  SourceSchedulerLocalCursor.blocks
+    (SourceSchedulerQueueActorCursorEntry.cursor
+       SourceParallelInstallBody.Packet
+       (SourceParallelInstallBody.scheduler s))
+    who =
+  (low, high)
+Before :
+  SourceSchedulerNextReadySegment.Eligible SourceParallelInstallBody.Packet
+    hash base gate ds jobs who (SourceParallelInstallBody.scheduler s) stop
+shared :
+  SourceSchedulerNextReadySegment.AS.State SourceParallelInstallBody.Packet
+stopOut : SourceSchedulerNextReadySegment.Stop.Ref
+choice : SourceSchedulerNextReadySegment.N.State
+control : list SourceSchedulerNextReadySegment.N.Event
+events : list SourceSchedulerNextReadySegment.Stop.Event
+Segment :
+  SourceSchedulerNextReadySegment.Segment SourceParallelInstallBody.Packet
+    hash base gate ds jobs who (SourceParallelInstallBody.scheduler s) shared
+    stop stopOut
+    {|
+      SourceSchedulerNextReadyRecordCursor.SourceSchedulerNextReadyRecordCursor.Select.N.lo :=
+        low;
+      SourceSchedulerNextReadyRecordCursor.SourceSchedulerNextReadyRecordCursor.Select.N.hi :=
+        high;
+      SourceSchedulerNextReadyRecordCursor.SourceSchedulerNextReadyRecordCursor.Select.N.phase :=
+        SourceSchedulerNextReadySegment.N.Stop
+    |} choice control events
+Endpoint :
+  SourceSchedulerNextReadySegment.Endpoint SourceParallelInstallBody.Packet
+    who choice shared
+RecordFrame :
+  SourceSchedulerNextReadyRecordIteration.records
+    SourceParallelInstallBody.Packet shared =
+  SourceSchedulerNextReadyRecordIteration.records
+    SourceParallelInstallBody.Packet (SourceParallelInstallBody.scheduler s)
+out := rebase s shared : SourceParallelInstallBody.State
+OutRecords :
+  SourceSchedulerQueueActorRecordReady.Ready SourceParallelInstallBody.Packet
+    who shared
+The term "Segment" has type
+ "SourceSchedulerNextReadySegment.Segment SourceParallelInstallBody.Packet
+    hash base gate ds jobs who (SourceParallelInstallBody.scheduler s) shared
+    stop stopOut
+    {|
+      SourceSchedulerNextReadyRecordCursor.SourceSchedulerNextReadyRecordCursor.Select.N.lo :=
+        low;
+      SourceSchedulerNextReadyRecordCursor.SourceSchedulerNextReadyRecordCursor.Select.N.hi :=
+        high;
+      SourceSchedulerNextReadyRecordCursor.SourceSchedulerNextReadyRecordCursor.Select.N.phase :=
+        SourceSchedulerNextReadySegment.N.Stop
+    |} choice control events"
+while it is expected to have type "Type".
+
+EXIT 1 seconds 6.91 peakKiB 4089268
+BUILD SourceParallelNextReadyCall
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourceParallelNextReadyCall.v", line 48, characters 140-141:
+Error:
+Syntax error: [ltac_use_default] expected after [tactic] (in [tactic_command]).
+
+EXIT 1 seconds 7.59 peakKiB 4088888
+BUILD SourceParallelNextReadyCall
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 9.59 peakKiB 4161480
+BUILD SourceParallelWorkerReady
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 6.56 peakKiB 4161480
+BUILD SourceParallelWorkerInitial
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 7.09 peakKiB 4161480
+BUILD SourceParallelWorkerSelect
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 9.34 peakKiB 4160944
+BUILD SourceParallelWorkerInstallReady
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 7.09 peakKiB 4160944
+BUILD SourceParallelWorkerContinuation
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 7.11 peakKiB 4160944
