@@ -1,0 +1,143 @@
+CHECK AguaLFrontInductiveValidationCode
+Chars 139 - 206 [From~Stdlib~Require~Import~Lis...] 0.116 secs (0.097u,0.018s)
+Chars 207 - 251 [From~ConLeche~Require~Import~X...] 0.009 secs (0.006u,0.003s)
+Chars 252 - 288 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 289 - 313 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 314 - 333 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 334 - 359 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 360 - 401 [Module~AguaLFrontInductiveVali...] 0. secs (0.u,0.s)
+Chars 402 - 546 [Definition~viValidateTail~:=~~...] 0.001 secs (0.001u,0.s)
+Chars 547 - 649 [Definition~viValidateCount~:=~...] 0. secs (0.u,0.s)
+Chars 650 - 762 [Definition~viValidateDuplicate...] 0. secs (0.u,0.s)
+Chars 763 - 864 [Definition~viValidateNodup~:=~...] 0. secs (0.u,0.s)
+Chars 865 - 988 [Definition~viValidateCtors~:=~...] 0. secs (0.u,0.s)
+Chars 989 - 1081 [Definition~viValidateListed~:=...] 0. secs (0.u,0.s)
+Chars 1082 - 1205 [Definition~viValidateTypes~:=~...] 0. secs (0.u,0.s)
+Chars 1206 - 1328 [Definition~viValidateNames~:=~...] 0. secs (0.u,0.s)
+Chars 1329 - 1415 [Definition~viValidateParams~:=...] 0. secs (0.u,0.s)
+Chars 1416 - 1512 [Definition~viValidateBody~:=~~...] 0. secs (0.u,0.s)
+Chars 1513 - 1570 [Definition~exactValidateInd~:=...] 0. secs (0.u,0.s)
+Chars 1571 - 1609 [End~AguaLFrontInductiveValidat...] 0. secs (0.u,0.s)
+EXIT AguaLFrontInductiveValidationCode 0; seconds 0.23; peakKiB 163540; minAvailableKiB 6660972
+COMPILED AguaLFrontInductiveValidationCode SOURCE 617a8309c364fbee6256a289bb47bf7eb08330a0dedbb288f61a2d661c87c121 OBJECT 62ed0edbbad9e93b159ea1ad3e0626bdd39a1fc29851ff2c58e8b44ee51e9483
+CHECK AguaLFrontInductiveValidationSource
+Chars 143 - 206 [From~Stdlib~Require~Import~Lis...] 0.042 secs (0.036u,0.005s)
+Chars 207 - 337 [From~ConLeche~Require~Import~S...] 0.131 secs (0.104u,0.025s)
+Chars 338 - 436 [Import~ListNotations~ScanTypes...] 0. secs (0.u,0.s)
+Chars 437 - 462 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 463 - 506 [Module~AguaLFrontInductiveVali...] 0. secs (0.u,0.s)
+Chars 507 - 599 [Lemma~first_type_parameters~re...] 0. secs (0.u,0.s)
+Chars 600 - 606 [Proof.] 0. secs (0.u,0.s)
+Chars 607 - 636 [destruct~records;~reflexivity.] 0. secs (0.u,0.s)
+Chars 637 - 641 [Qed.] 0. secs (0.u,0.s)
+Chars 642 - 1904 [Theorem~validation_source~look...] 0.002 secs (0.002u,0.s)
+Chars 1905 - 1911 [Proof.] 0. secs (0.u,0.s)
+Chars 1913 - 1982 [intros~Safe~Params~Names~Types...] 0. secs (0.u,0.s)
+Chars 1984 - 2078 [unfold~ExportC.validateInd;~re...] 0. secs (0.u,0.s)
+Chars 2080 - 2209 [rewrite~Names;~cbn[ExportC.bin...] 0. secs (0.u,0.s)
+Chars 2211 - 2306 [rewrite~Nodup;~cbn[negb];~rewr...] 0. secs (0.u,0.s)
+Chars 2308 - 2333 [rewrite~Recs;~reflexivity.] 0. secs (0.u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLFrontInductiveValidationSource.v", line 27, characters 1-13:
+Error: Found no subterm matching
+"ExportC.mapM
+   (ExportC.validateRec lookup (firstTypeParams typeRecords)
+      (length typeRecords) (length ordered)
+      (ExportC.kExpected types listed ordered) typeNames types)
+   (if existsb nestedType typeRecords then [] else recRecords)"
+in the current goal.
+
+EXIT AguaLFrontInductiveValidationSource 1; seconds 0.27; peakKiB 211996; minAvailableKiB 6652288
+CHECK AguaLFrontInductiveValidationSource
+Chars 143 - 206 [From~Stdlib~Require~Import~Lis...] 0.042 secs (0.032u,0.009s)
+Chars 207 - 337 [From~ConLeche~Require~Import~S...] 0.129 secs (0.11u,0.019s)
+Chars 338 - 436 [Import~ListNotations~ScanTypes...] 0. secs (0.u,0.s)
+Chars 437 - 462 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 463 - 506 [Module~AguaLFrontInductiveVali...] 0. secs (0.u,0.s)
+Chars 507 - 599 [Lemma~first_type_parameters~re...] 0. secs (0.u,0.s)
+Chars 600 - 606 [Proof.] 0. secs (0.u,0.s)
+Chars 607 - 636 [destruct~records;~reflexivity.] 0. secs (0.u,0.s)
+Chars 637 - 641 [Qed.] 0. secs (0.u,0.s)
+Chars 642 - 1904 [Theorem~validation_source~look...] 0.002 secs (0.002u,0.s)
+Chars 1905 - 1911 [Proof.] 0. secs (0.u,0.s)
+Chars 1913 - 1982 [intros~Safe~Params~Names~Types...] 0. secs (0.u,0.s)
+Chars 1984 - 2078 [unfold~ExportC.validateInd;~re...] 0. secs (0.u,0.s)
+Chars 2080 - 2209 [rewrite~Names;~cbn[ExportC.bin...] 0. secs (0.u,0.s)
+Chars 2211 - 2306 [rewrite~Nodup;~cbn[negb];~rewr...] 0. secs (0.u,0.s)
+(ExportC.bind
+   (ExportC.mapM
+      (ExportC.validateRec lookup (firstTypeParams typeRecords)
+         (length typeRecords) (length ordered)
+         (ExportC.kExpected types listed ordered) typeNames types)
+      (if
+        existsb (fun t : IndTypeRec => negb (typeNumNested t =? 0))
+          typeRecords
+       then []
+       else recRecords))
+   (fun _ : list unit => inr (ordered, firstTypeParams typeRecords)) =
+ inr (ordered, firstTypeParams typeRecords))
+Chars 2308 - 2343 [match~goal~with~|~|-~?G~=>~idt...] 0. secs (0.u,0.s)
+Chars 2345 - 2370 [rewrite~Recs;~reflexivity.] 0. secs (0.u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLFrontInductiveValidationSource.v", line 28, characters 1-13:
+Error: Found no subterm matching
+"ExportC.mapM
+   (ExportC.validateRec lookup (firstTypeParams typeRecords)
+      (length typeRecords) (length ordered)
+      (ExportC.kExpected types listed ordered) typeNames types)
+   (if existsb nestedType typeRecords then [] else recRecords)"
+in the current goal.
+
+EXIT AguaLFrontInductiveValidationSource 1; seconds 0.27; peakKiB 206864; minAvailableKiB 6684264
+CHECK AguaLFrontInductiveValidationSource
+Chars 143 - 206 [From~Stdlib~Require~Import~Lis...] 0.05 secs (0.04u,0.01s)
+Chars 207 - 337 [From~ConLeche~Require~Import~S...] 0.142 secs (0.114u,0.027s)
+Chars 338 - 436 [Import~ListNotations~ScanTypes...] 0. secs (0.u,0.s)
+Chars 437 - 462 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 463 - 506 [Module~AguaLFrontInductiveVali...] 0. secs (0.u,0.s)
+Chars 507 - 599 [Lemma~first_type_parameters~re...] 0. secs (0.u,0.s)
+Chars 600 - 606 [Proof.] 0. secs (0.u,0.s)
+Chars 607 - 636 [destruct~records;~reflexivity.] 0. secs (0.u,0.s)
+Chars 637 - 641 [Qed.] 0. secs (0.u,0.s)
+Chars 642 - 1904 [Theorem~validation_source~look...] 0.001 secs (0.001u,0.s)
+Chars 1905 - 1911 [Proof.] 0. secs (0.u,0.s)
+Chars 1913 - 1982 [intros~Safe~Params~Names~Types...] 0. secs (0.u,0.s)
+Chars 1984 - 2078 [unfold~ExportC.validateInd;~re...] 0. secs (0.u,0.s)
+Chars 2080 - 2209 [rewrite~Names;~cbn[ExportC.bin...] 0. secs (0.u,0.s)
+Chars 2211 - 2306 [rewrite~Nodup;~cbn[negb];~rewr...] 0. secs (0.u,0.s)
+Chars 2308 - 2359 [unfold~nestedType~in~Recs;~rew...] 0. secs (0.u,0.s)
+Chars 2360 - 2364 [Qed.] 0.003 secs (0.003u,0.s)
+Chars 2365 - 2405 [End~AguaLFrontInductiveValidat...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 2406 - 2478 [Print~Assumptions~AguaLFrontIn...] 0.006 secs (0.006u,0.s)
+EXIT AguaLFrontInductiveValidationSource 0; seconds 0.29; peakKiB 198448; minAvailableKiB 6692148
+COMPILED AguaLFrontInductiveValidationSource SOURCE bbedd7accf173eb96b60305f0e312f8ca8b929e8053d1f44997af4431eff9f8b OBJECT bbc1bf76b3f805669a16e999687256396fd5f1598efa232eaec1d25508c84764
+CHECK AguaLFrontInductiveValidationGuards
+Chars 152 - 204 [From~Stdlib~Require~Import~Lis...] 0.115 secs (0.099u,0.016s)
+Chars 205 - 329 [From~ConLeche~Require~Import~S...] 0.053 secs (0.043u,0.01s)
+Chars 330 - 439 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 440 - 459 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 460 - 485 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 486 - 529 [Module~AguaLFrontInductiveVali...] 0. secs (0.u,0.s)
+Chars 530 - 564 [#[local]~Opaque~viValidateTail...] 0. secs (0.u,0.s)
+Chars 565 - 855 [Theorem~validation_count~p~k~s...] 0.001 secs (0.001u,0.s)
+Chars 856 - 862 [Proof.] 0. secs (0.u,0.s)
+Chars 864 - 997 [intros~Count~Expected~Bound~Ex...] 0.001 secs (0.001u,0.s)
+Chars 999 - 1099 [destruct~(eqb~(W~(Z.of_nat~cou...] 0.001 secs (0.001u,0.s)
+Chars 1101 - 1182 [split;~~[~apply~eqb_spec~in~Eq...] 0. secs (0.u,0.s)
+Chars 1183 - 1187 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1188 - 1217 [#[local]~Opaque~viValidateCount.] 0. secs (0.u,0.s)
+Chars 1218 - 1459 [Theorem~validation_duplicate~p...] 0. secs (0.u,0.s)
+Chars 1460 - 1466 [Proof.] 0. secs (0.u,0.s)
+Chars 1468 - 1567 [intros~Reply~Run;~~cbn[viValid...] 0.001 secs (0.001u,0.s)
+Chars 1569 - 1612 [destruct~(Syntax.Name_nodup~na...] 0. secs (0.u,0.s)
+Chars 1614 - 1615 [-] 0. secs (0.u,0.s)
+Chars 1616 - 1701 [change~(eqb~(W~1)~(W~0))~with~...] 0. secs (0.u,0.s)
+Chars 1703 - 1704 [-] 0. secs (0.u,0.s)
+Chars 1705 - 1762 [rewrite~eqb_refl~in~Run;~cbn[b...] 0. secs (0.u,0.s)
+Chars 1763 - 1767 [Qed.] 0.032 secs (0.029u,0.002s)
+Chars 1768 - 1808 [End~AguaLFrontInductiveValidat...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 1809 - 1880 [Print~Assumptions~AguaLFrontIn...] 0.202 secs (0.195u,0.007s)
+Closed under the global context
+Chars 1881 - 1956 [Print~Assumptions~AguaLFrontIn...] 0.152 secs (0.147u,0.003s)
+EXIT AguaLFrontInductiveValidationGuards 0; seconds 0.64; peakKiB 247032; minAvailableKiB 6622036
+COMPILED AguaLFrontInductiveValidationGuards SOURCE f749d24214a20373a3938f509dcc083a0a4fddec11d4077849ae91a9f5122ec0 OBJECT 650c6d037b435ff75db0d21a91ea5c01ff882dcbbe155b5bb425d1f7deb0cddf
