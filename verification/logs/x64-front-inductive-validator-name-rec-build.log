@@ -1,0 +1,626 @@
+CHECK AguaLNameRecPrefixCode
+Chars 150 - 202 [From~Stdlib~Require~Import~Lis...] 0.128 secs (0.107u,0.02s)
+Chars 203 - 306 [From~ConLeche~Require~Import~X...] 0.016 secs (0.013u,0.002s)
+Chars 307 - 402 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 403 - 422 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 423 - 448 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 449 - 479 [Module~AguaLNameRecPrefixCode.] 0. secs (0.u,0.s)
+Chars 480 - 596 [Definition~nameRecPool~offset~...] 0.001 secs (0.u,0.001s)
+Chars 597 - 826 [Definition~nameRecBytes~:=~~~C...] 0. secs (0.u,0.s)
+Chars 827 - 1246 [Definition~nameRecString~:=~~~...] 0.001 secs (0.001u,0.s)
+Chars 1247 - 1447 [Definition~nameRecCases~:=~~~S...] 0. secs (0.u,0.s)
+Chars 1448 - 1807 [Definition~nameRecHead~table~t...] 0. secs (0.u,0.s)
+Chars 1808 - 1889 [Definition~exactNameRecPrefix~...] 0. secs (0.u,0.s)
+Chars 1890 - 1917 [End~AguaLNameRecPrefixCode.] 0. secs (0.u,0.s)
+EXIT AguaLNameRecPrefixCode 0; seconds 0.21; peakKiB 152968; minAvailableKiB 6350312
+COMPILED AguaLNameRecPrefixCode SOURCE f3d7ed40d43591e1eeb76203c7794c81264c14b0bf0b15ffecdb1279ea7844b3 OBJECT 66d1df4bedaa5c364082d4ba9614c57ef615ec634577563f3bf91de6ee48d5a7
+CHECK AguaLArenaNameRecProjection
+Chars 138 - 214 [From~Stdlib~Require~Import~Lis...] 0.127 secs (0.11u,0.016s)
+Chars 215 - 519 [From~ConLeche~Require~Import~X...] 0.032 secs (0.024u,0.007s)
+Chars 520 - 816 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 817 - 836 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 837 - 862 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 863 - 898 [Module~AguaLArenaNameRecProjec...] 0. secs (0.u,0.s)
+Chars 899 - 990 [Definition~nameNodeTag~node~:=...] 0. secs (0.u,0.s)
+Chars 991 - 1243 [Definition~NameRecRecordPayloa...] 0.001 secs (0.001u,0.s)
+Chars 1244 - 1595 [Definition~NameRecPayload~m~h~...] 0.001 secs (0.001u,0.s)
+Chars 1596 - 1662 [#[local]~Opaque~U~W~mul~add~eq...] 0. secs (0.u,0.s)
+Chars 1663 - 1797 [Theorem~name_record_projection...] 0. secs (0.u,0.s)
+Chars 1798 - 1804 [Proof.] 0. secs (0.u,0.s)
+Chars 1806 - 1849 [intro~View;~unfold~physicalNam...] 0. secs (0.u,0.s)
+Chars 1851 - 1985 [repeat~~match~type~of~View~wit...] 0.003 secs (0.003u,0.s)
+Chars 1987 - 2031 [all:~injection~View~as~Node;~s...] 0.002 secs (0.002u,0.s)
+Chars 2033 - 2111 [all:~~try~~~match~goal~with~~~...] 0. secs (0.u,0.s)
+Chars 2113 - 2148 [all:~cbn[NameRecRecordPayload]...] 0. secs (0.u,0.s)
+Chars 2149 - 2153 [Qed.] 0.002 secs (0.002u,0.s)
+Chars 2154 - 2178 [#[local]~Transparent~field.] 0. secs (0.u,0.s)
+Chars 2179 - 2325 [Theorem~name_rec_projection~m~...] 0. secs (0.u,0.s)
+Chars 2326 - 2332 [Proof.] 0. secs (0.u,0.s)
+Chars 2334 - 2377 [intro~View;~unfold~physicalNam...] 0. secs (0.u,0.s)
+Chars 2379 - 2447 [destruct~(U~h~<?~hmodulus)~eqn...] 0. secs (0.u,0.s)
+Chars 2449 - 2533 [destruct~(isWide~(@decode~Name...] 0. secs (0.u,0.s)
+Chars 2535 - 2633 [destruct~~((tier~(@decode~Name...] 0. secs (0.u,0.s)
+Chars 2635 - 2705 [destruct~(narrow_decoded_read~...] 0. secs (0.u,0.s)
+Chars 2707 - 2774 [destruct~(name_record_projecti...] 0. secs (0.u,0.s)
+Chars 2776 - 2809 [split;~[~now~rewrite~Tag,~Node...] 0.002 secs (0.002u,0.s)
+Chars 2811 - 2882 [destruct~node;~cbn[NameRecPayl...] 0. secs (0.u,0.s)
+Chars 2884 - 2992 [rewrite~Tier,~Index;~unfold~fi...] 0. secs (0.u,0.s)
+Chars 2994 - 3036 [rewrite~add_zero~in~Payload;~e...] 0. secs (0.u,0.s)
+Chars 3037 - 3041 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 3042 - 3074 [End~AguaLArenaNameRecProjection.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 3075 - 3141 [Print~Assumptions~AguaLArenaNa...] 0.261 secs (0.255u,0.005s)
+EXIT AguaLArenaNameRecProjection 0; seconds 0.52; peakKiB 216352; minAvailableKiB 6303848
+COMPILED AguaLArenaNameRecProjection SOURCE 1fb9f5e8966588106bfb670f6db959011fd3357c500a223fd1495cb7ac882366 OBJECT 6e0ea9602417dacf78a6d8e45cf0232ae529295c52df9c183094fb542cc1d64d
+CHECK AguaLFrontNameReadbackView
+Chars 152 - 375 [From~ConLeche~Require~Import~S...] 0.197 secs (0.175u,0.021s)
+Chars 376 - 570 [Import~X64Words~AguaL~AguaLAre...] 0. secs (0.u,0.s)
+Chars 571 - 596 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 597 - 631 [Module~AguaLFrontNameReadbackV...] 0. secs (0.u,0.s)
+Chars 632 - 926 [Definition~NameSourcePayload~m...] 0.004 secs (0.004u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLFrontNameReadbackView.v", line 12, characters 41-49:
+Error: The reference Z.to_nat was not found in the current environment.
+
+EXIT AguaLFrontNameReadbackView 1; seconds 0.26; peakKiB 179716; minAvailableKiB 6310764
+CHECK AguaLFrontNameReadbackView
+Chars 152 - 193 [From~Stdlib~Require~Import~ZAr...] 0.118 secs (0.096u,0.022s)
+Chars 194 - 417 [From~ConLeche~Require~Import~S...] 0.057 secs (0.053u,0.004s)
+Chars 418 - 612 [Import~X64Words~AguaL~AguaLAre...] 0. secs (0.u,0.s)
+Chars 613 - 638 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 639 - 673 [Module~AguaLFrontNameReadbackV...] 0. secs (0.u,0.s)
+Chars 674 - 968 [Definition~NameSourcePayload~m...] 0.001 secs (0.001u,0.s)
+Chars 969 - 1108 [Theorem~name_readback_view~m~h...] 0. secs (0.u,0.s)
+Chars 1109 - 1115 [Proof.] 0. secs (0.u,0.s)
+Chars 1117 - 1179 [intros~[fuel~Readback];~destru...] 0. secs (0.u,0.s)
+Chars 1181 - 1256 [unfold~denoteMemorySyntaxName~...] 0. secs (0.u,0.s)
+Chars 1258 - 1322 [destruct~(physicalNameView~m~h...] 0. secs (0.u,0.s)
+Chars 1324 - 1356 [exists~node;~split;~[~exact~Vi...] 0. secs (0.u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLFrontNameReadbackView.v", line 21, characters 26-30:
+Error:
+In environment
+m : mem
+h : word
+name : Name
+fuel : nat
+node : nameNode
+View : physicalNameView m h = Some node
+Readback :
+  option_map nameToSyntax
+    match node with
+    | NodeAnon => Some NameAnon
+    | NodeStr p s =>
+        option_map (fun parent : nameTree => NameStr parent s)
+          (denoteMemoryName m fuel p)
+    | NodeNum p n =>
+        option_map (fun parent : nameTree => NameNum parent (Z.to_nat (U n)))
+          (denoteMemoryName m fuel p)
+    end =
+  Some name
+The term "View" has type "physicalNameView m h = Some node"
+while it is expected to have type "Some node = Some node".
+
+EXIT AguaLFrontNameReadbackView 1; seconds 0.27; peakKiB 194452; minAvailableKiB 6369196
+CHECK AguaLFrontNameReadbackView
+Chars 152 - 193 [From~Stdlib~Require~Import~ZAr...] 0.121 secs (0.097u,0.023s)
+Chars 194 - 417 [From~ConLeche~Require~Import~S...] 0.058 secs (0.045u,0.011s)
+Chars 418 - 612 [Import~X64Words~AguaL~AguaLAre...] 0. secs (0.u,0.s)
+Chars 613 - 638 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 639 - 673 [Module~AguaLFrontNameReadbackV...] 0. secs (0.u,0.s)
+Chars 674 - 968 [Definition~NameSourcePayload~m...] 0.001 secs (0.001u,0.s)
+Chars 969 - 1108 [Theorem~name_readback_view~m~h...] 0. secs (0.u,0.s)
+Chars 1109 - 1115 [Proof.] 0. secs (0.u,0.s)
+Chars 1117 - 1179 [intros~[fuel~Readback];~destru...] 0. secs (0.u,0.s)
+Chars 1181 - 1256 [unfold~denoteMemorySyntaxName~...] 0. secs (0.u,0.s)
+Chars 1258 - 1322 [destruct~(physicalNameView~m~h...] 0. secs (0.u,0.s)
+Chars 1324 - 1357 [exists~node;~split;~[~reflexiv...] 0. secs (0.u,0.s)
+Chars 1359 - 1395 [destruct~node~as~[|~p~bytes|~p...] 0. secs (0.u,0.s)
+Chars 1397 - 1398 [-] 0. secs (0.u,0.s)
+Chars 1399 - 1445 [injection~Readback~as~Name;~su...] 0. secs (0.u,0.s)
+Chars 1447 - 1448 [-] 0. secs (0.u,0.s)
+Chars 1449 - 1522 [destruct~(denoteMemoryName~m~f...] 0. secs (0.u,0.s)
+Chars 1526 - 1625 [cbn[option_map~nameToSyntax]~i...] 0. secs (0.u,0.s)
+Chars 1629 - 1698 [exists~fuel;~unfold~denoteMemo...] 0. secs (0.u,0.s)
+Chars 1700 - 1701 [-] 0. secs (0.u,0.s)
+Chars 1702 - 1775 [destruct~(denoteMemoryName~m~f...] 0. secs (0.u,0.s)
+Chars 1779 - 1878 [cbn[option_map~nameToSyntax]~i...] 0. secs (0.u,0.s)
+Chars 1882 - 1951 [exists~fuel;~unfold~denoteMemo...] 0. secs (0.u,0.s)
+Chars 1952 - 1956 [Qed.] 0.034 secs (0.032u,0.001s)
+Chars 1957 - 1988 [End~AguaLFrontNameReadbackView.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 1989 - 2053 [Print~Assumptions~AguaLFrontNa...] 0.001 secs (0.001u,0.s)
+EXIT AguaLFrontNameReadbackView 0; seconds 0.31; peakKiB 207540; minAvailableKiB 6370012
+COMPILED AguaLFrontNameReadbackView SOURCE abbc3c9348217be21d67fdb429388313809578d7eaaf0b394ec89837b1f9e389 OBJECT 884043378eb39d2fb1a48af15f9de631801b9591cb419744c06224bf2a090ad9
+CHECK AguaLNameRecPool
+Chars 136 - 227 [From~Stdlib~Require~Import~Lis...] 0.141 secs (0.121u,0.019s)
+Chars 228 - 318 [From~ConLeche~Require~Import~S...] 0.036 secs (0.027u,0.009s)
+Chars 319 - 394 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 395 - 414 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 415 - 440 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 441 - 465 [Module~AguaLNameRecPool.] 0. secs (0.u,0.s)
+Chars 466 - 617 [Definition~recPoolBytes~m~offs...] 0.001 secs (0.001u,0.s)
+Chars 618 - 715 [Definition~recPoolMatch~m~offs...] 0. secs (0.u,0.s)
+Chars 716 - 750 [#[local]~Opaque~U~W~add~eqb~po...] 0. secs (0.u,0.s)
+Chars 751 - 868 [Lemma~word_natural_comparison~...] 0. secs (0.u,0.s)
+Chars 869 - 875 [Proof.] 0. secs (0.u,0.s)
+Chars 877 - 949 [intro~Bound;~apply~Bool.eq_tru...] 0.002 secs (0.002u,0.s)
+Chars 951 - 952 [-] 0. secs (0.u,0.s)
+Chars 953 - 1023 [intro~Equal;~subst~value;~rewr...] 0.001 secs (0.001u,0.s)
+Chars 1025 - 1026 [-] 0. secs (0.u,0.s)
+Chars 1027 - 1118 [intro~Equal;~apply~U_injective...] 0.006 secs (0.005u,0.s)
+Chars 1119 - 1123 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1124 - 1274 [Theorem~rec_pool_match~m~offse...] 0.001 secs (0.001u,0.s)
+Chars 1275 - 1281 [Proof.] 0. secs (0.u,0.s)
+Chars 1283 - 1339 [unfold~recPoolMatch;~destruct~...] 0.001 secs (0.001u,0.s)
+Chars 1341 - 1342 [-] 0. secs (0.u,0.s)
+Chars 1343 - 1381 [apply~eqb_spec~in~Length;~subs...] 0. secs (0.u,0.s)
+Chars 1385 - 1479 [unfold~namePoolBytes;~change~(...] 0. secs (0.u,0.s)
+Chars 1483 - 1520 [rewrite~add_zero;~unfold~recPo...] 0. secs (0.u,0.s)
+Chars 1524 - 1757 [rewrite~(word_natural_comparis...] 0.012 secs (0.012u,0.s)
+Chars 1759 - 1760 [-] 0. secs (0.u,0.s)
+Chars 1761 - 1809 [apply~Bool.eq_true_iff_eq;~spl...] 0. secs (0.u,0.s)
+Chars 1813 - 1868 [intro~Match;~apply~Syntax.Name...] 0. secs (0.u,0.s)
+Chars 1872 - 1974 [apply~(f_equal~(@List.length~n...] 0. secs (0.u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLNameRecPool.v", line 33, characters 85-104:
+Error: Cannot coerce length to an evaluable reference.
+
+EXIT AguaLNameRecPool 1; seconds 0.28; peakKiB 184140; minAvailableKiB 6416936
+CHECK AguaLNameRecPool
+Chars 136 - 227 [From~Stdlib~Require~Import~Lis...] 0.12 secs (0.098u,0.022s)
+Chars 228 - 318 [From~ConLeche~Require~Import~S...] 0.031 secs (0.026u,0.004s)
+Chars 319 - 394 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 395 - 414 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 415 - 440 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 441 - 465 [Module~AguaLNameRecPool.] 0. secs (0.u,0.s)
+Chars 466 - 617 [Definition~recPoolBytes~m~offs...] 0.001 secs (0.001u,0.s)
+Chars 618 - 715 [Definition~recPoolMatch~m~offs...] 0. secs (0.u,0.s)
+Chars 716 - 750 [#[local]~Opaque~U~W~add~eqb~po...] 0. secs (0.u,0.s)
+Chars 751 - 868 [Lemma~word_natural_comparison~...] 0. secs (0.u,0.s)
+Chars 869 - 875 [Proof.] 0. secs (0.u,0.s)
+Chars 877 - 949 [intro~Bound;~apply~Bool.eq_tru...] 0.002 secs (0.001u,0.s)
+Chars 951 - 952 [-] 0. secs (0.u,0.s)
+Chars 953 - 1023 [intro~Equal;~subst~value;~rewr...] 0.001 secs (0.001u,0.s)
+Chars 1025 - 1026 [-] 0. secs (0.u,0.s)
+Chars 1027 - 1118 [intro~Equal;~apply~U_injective...] 0.004 secs (0.002u,0.001s)
+Chars 1119 - 1123 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1124 - 1274 [Theorem~rec_pool_match~m~offse...] 0. secs (0.u,0.s)
+Chars 1275 - 1281 [Proof.] 0. secs (0.u,0.s)
+Chars 1283 - 1339 [unfold~recPoolMatch;~destruct~...] 0.001 secs (0.001u,0.s)
+Chars 1341 - 1342 [-] 0. secs (0.u,0.s)
+Chars 1343 - 1381 [apply~eqb_spec~in~Length;~subs...] 0. secs (0.u,0.s)
+Chars 1385 - 1479 [unfold~namePoolBytes;~change~(...] 0. secs (0.u,0.s)
+Chars 1483 - 1520 [rewrite~add_zero;~unfold~recPo...] 0. secs (0.u,0.s)
+Chars 1524 - 1757 [rewrite~(word_natural_comparis...] 0.011 secs (0.011u,0.s)
+Chars 1759 - 1760 [-] 0. secs (0.u,0.s)
+Chars 1761 - 1809 [apply~Bool.eq_true_iff_eq;~spl...] 0. secs (0.u,0.s)
+Chars 1813 - 1868 [intro~Match;~apply~Syntax.Name...] 0. secs (0.u,0.s)
+Chars 1872 - 1979 [apply~(f_equal~(@List.length~n...] 0. secs (0.u,0.s)
+Chars 1983 - 2073 [assert~(length~=~W~3)~by~~(app...] 0.001 secs (0.001u,0.s)
+Chars 2077 - 2139 [subst~length;~rewrite~X64Words...] 0. secs (0.u,0.s)
+Chars 2140 - 2144 [Qed.] 0.005 secs (0.005u,0.s)
+Chars 2145 - 2166 [End~AguaLNameRecPool.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 2167 - 2217 [Print~Assumptions~AguaLNameRec...] 0.201 secs (0.195u,0.005s)
+EXIT AguaLNameRecPool 0; seconds 0.48; peakKiB 217596; minAvailableKiB 6392888
+COMPILED AguaLNameRecPool SOURCE e00654acb400a7e48cee0d3a12e81059a24a005449520deeccf66936469f62e3 OBJECT 11f64ff28f185cf170115bad0621624fa7b25967e484b6bfafd5bdb7ccf1932e
+CHECK AguaLNameRecHead
+Chars 151 - 203 [From~Stdlib~Require~Import~Lis...] 0.126 secs (0.101u,0.024s)
+Chars 204 - 330 [From~ConLeche~Require~Import~X...] 0.015 secs (0.012u,0.002s)
+Chars 331 - 449 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 450 - 469 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 470 - 495 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 496 - 520 [Module~AguaLNameRecHead.] 0. secs (0.u,0.s)
+Chars 521 - 555 [#[local]~Opaque~U~W~evalBin~ld...] 0. secs (0.u,0.s)
+Chars 556 - 716 [Theorem~name_rec_head~p~k~tabl...] 0.001 secs (0.001u,0.s)
+Chars 717 - 723 [Proof.] 0. secs (0.u,0.s)
+Chars 725 - 851 [unfold~nameRecHead;~~cbn[step~...] 0.008 secs (0.008u,0.s)
+Chars 853 - 920 [destruct~(U~(W~4294967295)~<?~...] 0.001 secs (0.001u,0.s)
+Chars 922 - 951 [unfold~ldc,~checked,~mapResult.] 0. secs (0.u,0.s)
+Chars 953 - 1047 [change~(evalBin~BAnd~(evalBin~...] 0. secs (0.u,0.s)
+Chars 1049 - 1170 [destruct~(getZ~table~(U~(handl...] 0.001 secs (0.001u,0.s)
+Chars 1172 - 1285 [destruct~~(negb~(eqb~(evalBin~...] 0. secs (0.u,0.s)
+Chars 1287 - 1288 [-] 0. secs (0.u,0.s)
+Chars 1289 - 1395 [destruct~(ld64~(heap~s)~(tier0...] 0. secs (0.u,0.s)
+Chars 1399 - 1478 [destruct~(eqb~opened~(W~0));~c...] 0. secs (0.u,0.s)
+Chars 1482 - 1554 [intro~Run;~unfold~exprViewStat...] 0. secs (0.u,0.s)
+Chars 1556 - 1557 [-] 0. secs (0.u,0.s)
+Chars 1558 - 1630 [intro~Run;~unfold~exprViewStat...] 0. secs (0.u,0.s)
+Chars 1631 - 1635 [Qed.] 0.003 secs (0.003u,0.s)
+Chars 1636 - 1657 [End~AguaLNameRecHead.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 1658 - 1707 [Print~Assumptions~AguaLNameRec...] 0.001 secs (0.001u,0.s)
+EXIT AguaLNameRecHead 0; seconds 0.27; peakKiB 175732; minAvailableKiB 6320260
+COMPILED AguaLNameRecHead SOURCE 07fcbec7c14765938b7c596633b693843a30ef1d5115323081eb2bfc9f8c70c8 OBJECT 6edded0252df56e24c7e7e3e87eaf6db976c22d01f3d7243f7db771b3bc1c948
+CHECK AguaLNameRecBytes
+Chars 147 - 209 [From~Stdlib~Require~Import~Lis...] 0.117 secs (0.1u,0.017s)
+Chars 210 - 358 [From~ConLeche~Require~Import~X...] 0.031 secs (0.025u,0.005s)
+Chars 359 - 499 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 500 - 519 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 520 - 545 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 546 - 571 [Module~AguaLNameRecBytes.] 0. secs (0.u,0.s)
+Chars 572 - 606 [#[local]~Opaque~U~W~evalBin~eq...] 0. secs (0.u,0.s)
+Chars 607 - 708 [Theorem~name_rec_bytes~s~value...] 0. secs (0.u,0.s)
+Chars 709 - 715 [Proof.] 0. secs (0.u,0.s)
+Chars 717 - 802 [intro~Run;~unfold~nameRecBytes...] 0.004 secs (0.003u,0.s)
+Chars 804 - 1094 [repeat~~match~type~of~Run~with...] 0.005 secs (0.005u,0.s)
+Chars 1096 - 1183 [all:~~injection~Run~as~Value;~...] 0.001 secs (0.001u,0.s)
+Chars 1185 - 1326 [all:~~repeat~~~match~goal~with...] 0.002 secs (0.002u,0.s)
+Chars 1328 - 1407 [all:~~repeat~match~goal~with~~...] 0.003 secs (0.002u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLNameRecBytes.v", line 22, characters 68-79:
+Error:
+In environment
+s : state
+w, w0 : word
+Read0 :
+  ld64 (heap s)
+    (tierA 0 (evalBin BShr (evalBin BAdd (locals s 4) (W 1)) (W 40)))
+    (evalBin BAnd (evalBin BAdd (locals s 4) (W 1)) (W 1099511627775)) =
+  Ok w0
+Test0 : eqb w0 (W 101) = true
+w1 : word
+Read1 :
+  ld64 (heap s)
+    (tierA 0 (evalBin BShr (evalBin BAdd (locals s 4) (W 2)) (W 40)))
+    (evalBin BAnd (evalBin BAdd (locals s 4) (W 2)) (W 1099511627775)) =
+  Ok w1
+Value :
+  readWord (heap s) (tierA 0 (evalBin BShr (locals s 4) (W 40)))
+    (evalBin BAnd (locals s 4) (W 1099511627775)) =
+  w
+Unable to unify
+ "true &&
+  (eqb
+     (readWord (heap s)
+        (tierA 0 (evalBin BShr (add (locals s 4) (W 1)) (W 40)))
+        (evalBin BAnd (add (locals s 4) (W 1)) (W 1099511627775)))
+     (W 101) &&
+   eqb
+     (readWord (heap s)
+        (tierA 0 (evalBin BShr (add (locals s 4) (W 2)) (W 40)))
+        (evalBin BAnd (add (locals s 4) (W 2)) (W 1099511627775)))
+     (W 99))"
+with "eqb w1 (W 99)".
+
+EXIT AguaLNameRecBytes 1; seconds 0.26; peakKiB 187124; minAvailableKiB 6301332
+CHECK AguaLNameRecBytes
+Chars 147 - 209 [From~Stdlib~Require~Import~Lis...] 0.127 secs (0.098u,0.029s)
+Chars 210 - 358 [From~ConLeche~Require~Import~X...] 0.031 secs (0.024u,0.007s)
+Chars 359 - 499 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 500 - 519 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 520 - 545 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 546 - 571 [Module~AguaLNameRecBytes.] 0. secs (0.u,0.s)
+Chars 572 - 606 [#[local]~Opaque~U~W~evalBin~eq...] 0. secs (0.u,0.s)
+Chars 607 - 708 [Theorem~name_rec_bytes~s~value...] 0. secs (0.u,0.s)
+Chars 709 - 715 [Proof.] 0. secs (0.u,0.s)
+Chars 717 - 802 [intro~Run;~unfold~nameRecBytes...] 0.004 secs (0.004u,0.s)
+Chars 804 - 874 [change~(evalBin~BAdd~(locals~s...] 0. secs (0.u,0.s)
+Chars 876 - 946 [change~(evalBin~BAdd~(locals~s...] 0. secs (0.u,0.s)
+Chars 948 - 1238 [repeat~~match~type~of~Run~with...] 0.005 secs (0.005u,0.s)
+Chars 1240 - 1327 [all:~~injection~Run~as~Value;~...] 0.001 secs (0.001u,0.s)
+Chars 1329 - 1470 [all:~~repeat~~~match~goal~with...] 0.001 secs (0.001u,0.s)
+Chars 1472 - 1551 [all:~~repeat~match~goal~with~~...] 0. secs (0.u,0.s)
+Chars 1552 - 1556 [Qed.] 0.007 secs (0.007u,0.s)
+Chars 1557 - 1579 [End~AguaLNameRecBytes.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 1580 - 1631 [Print~Assumptions~AguaLNameRec...] 0.001 secs (0.001u,0.s)
+EXIT AguaLNameRecBytes 0; seconds 0.26; peakKiB 184452; minAvailableKiB 6339572
+COMPILED AguaLNameRecBytes SOURCE 80fd19104eaae027e2ea14743c6b947e5401855a248176b8791da2dc7f09b320 OBJECT a6dddeca204921a360a020e68b0f036ec1a0171cf87a70e39d6190833ae5e9a8
+CHECK AguaLNameRecString
+Chars 126 - 188 [From~Stdlib~Require~Import~Lis...] 0.121 secs (0.108u,0.013s)
+Chars 189 - 358 [From~ConLeche~Require~Import~X...] 0.031 secs (0.024u,0.007s)
+Chars 359 - 520 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 521 - 540 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 541 - 566 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 567 - 593 [Module~AguaLNameRecString.] 0. secs (0.u,0.s)
+Chars 594 - 799 [Definition~nameRecReply~m~t~i~...] 0.001 secs (0.001u,0.s)
+Chars 800 - 847 [#[local]~Opaque~U~W~add~mul~eq...] 0. secs (0.u,0.s)
+Chars 848 - 1017 [Theorem~name_rec_string~p~k~s~...] 0. secs (0.u,0.s)
+Chars 1018 - 1024 [Proof.] 0. secs (0.u,0.s)
+Chars 1026 - 1136 [intro~Run;~unfold~nameRecStrin...] 0.007 secs (0.007u,0.s)
+Chars 1138 - 1253 [destruct~(ld64~(heap~s)~(tier0...] 0.002 secs (0.002u,0.s)
+Chars 1255 - 1321 [destruct~(U~count~<=?~U~(local...] 0.001 secs (0.001u,0.s)
+Chars 1323 - 1462 [destruct~~(ld64~(heap~s)~(tier...] 0.001 secs (0.001u,0.s)
+Chars 1464 - 1518 [pose~proof~(front_id_ld64~_~_~...] 0. secs (0.u,0.s)
+Chars 1520 - 1568 [unfold~nameRecReply,~recPoolMa...] 0. secs (0.u,0.s)
+Chars 1570 - 1621 [destruct~(eqb~length~(W~3))~eq...] 0.001 secs (0.001u,0.s)
+Chars 1623 - 1624 [-] 0. secs (0.u,0.s)
+Chars 1625 - 1764 [destruct~~(ld64~(heap~s)~(tier...] 0.001 secs (0.001u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLNameRecString.v", line 26, characters 128-140:
+Error: No primitive equality found.
+
+EXIT AguaLNameRecString 1; seconds 0.27; peakKiB 187368; minAvailableKiB 6351728
+CHECK AguaLNameRecString
+Chars 126 - 188 [From~Stdlib~Require~Import~Lis...] 0.114 secs (0.095u,0.018s)
+Chars 189 - 358 [From~ConLeche~Require~Import~X...] 0.03 secs (0.024u,0.006s)
+Chars 359 - 520 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 521 - 540 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 541 - 566 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 567 - 593 [Module~AguaLNameRecString.] 0. secs (0.u,0.s)
+Chars 594 - 799 [Definition~nameRecReply~m~t~i~...] 0.001 secs (0.001u,0.s)
+Chars 800 - 847 [#[local]~Opaque~U~W~add~mul~eq...] 0. secs (0.u,0.s)
+Chars 848 - 1017 [Theorem~name_rec_string~p~k~s~...] 0. secs (0.u,0.s)
+Chars 1018 - 1024 [Proof.] 0. secs (0.u,0.s)
+Chars 1026 - 1136 [intro~Run;~unfold~nameRecStrin...] 0.007 secs (0.007u,0.s)
+Chars 1138 - 1253 [destruct~(ld64~(heap~s)~(tier0...] 0.002 secs (0.002u,0.s)
+Chars 1255 - 1321 [destruct~(U~count~<=?~U~(local...] 0.001 secs (0.001u,0.s)
+Chars 1323 - 1462 [destruct~~(ld64~(heap~s)~(tier...] 0.001 secs (0.001u,0.s)
+Chars 1464 - 1518 [pose~proof~(front_id_ld64~_~_~...] 0. secs (0.u,0.s)
+Chars 1520 - 1568 [unfold~nameRecReply,~recPoolMa...] 0. secs (0.u,0.s)
+Chars 1570 - 1649 [destruct~(eqb~length~(W~3))~eq...] 0.001 secs (0.001u,0.s)
+Chars 1651 - 1652 [-] 0. secs (0.u,0.s)
+Chars 1653 - 1792 [destruct~~(ld64~(heap~s)~(tier...] 0.001 secs (0.001u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLNameRecString.v", line 26, characters 128-140:
+Error: No primitive equality found.
+
+EXIT AguaLNameRecString 1; seconds 0.26; peakKiB 186248; minAvailableKiB 6380768
+CHECK AguaLNameRecString
+Chars 126 - 188 [From~Stdlib~Require~Import~Lis...] 0.119 secs (0.096u,0.022s)
+Chars 189 - 358 [From~ConLeche~Require~Import~X...] 0.031 secs (0.026u,0.004s)
+Chars 359 - 520 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 521 - 540 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 541 - 566 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 567 - 593 [Module~AguaLNameRecString.] 0. secs (0.u,0.s)
+Chars 594 - 799 [Definition~nameRecReply~m~t~i~...] 0.001 secs (0.u,0.s)
+Chars 800 - 847 [#[local]~Opaque~U~W~add~mul~eq...] 0. secs (0.u,0.s)
+Chars 848 - 1017 [Theorem~name_rec_string~p~k~s~...] 0. secs (0.u,0.s)
+Chars 1018 - 1024 [Proof.] 0. secs (0.u,0.s)
+Chars 1026 - 1136 [intro~Run;~unfold~nameRecStrin...] 0.007 secs (0.006u,0.s)
+Chars 1138 - 1253 [destruct~(ld64~(heap~s)~(tier0...] 0.002 secs (0.002u,0.s)
+Chars 1255 - 1321 [destruct~(U~count~<=?~U~(local...] 0.001 secs (0.001u,0.s)
+Chars 1323 - 1462 [destruct~~(ld64~(heap~s)~(tier...] 0.001 secs (0.001u,0.s)
+Chars 1464 - 1518 [pose~proof~(front_id_ld64~_~_~...] 0. secs (0.u,0.s)
+Chars 1520 - 1568 [unfold~nameRecReply,~recPoolMa...] 0. secs (0.u,0.s)
+Chars 1570 - 1649 [destruct~(eqb~length~(W~3))~eq...] 0.001 secs (0.001u,0.s)
+Chars 1651 - 1652 [-] 0. secs (0.u,0.s)
+((r <- (if negb true then Ok (Returned [W 0; W 0], s) else Ok (Normal, s));;
+  match r with
+  | (Normal, t) =>
+      r1 <-
+      (v <-
+       ld64 (heap t) (tierA 35 (locals t 2))
+         (add (mul (locals t 3) (W 4)) (W 1));;
+       Ok (Normal, setLoc t 4 v));;
+      match r1 with
+      | (Normal, t0) =>
+          r3 <-
+          (v <- evalC nameRecBytes t0;;
+           (if v
+            then
+             vs <-
+             (vs <-
+              (v0 <-
+               ld64 (heap t0) (tierA 35 (locals t0 2))
+                 (mul (locals t0 3) (W 4));;
+               Ok [v0]);;
+              Ok (W 1 :: vs));;
+             Ok (Returned vs, t0)
+            else Ok (Normal, t0)));;
+          match r3 with
+          | (Normal, t1) => Ok (Returned [W 0; W 0], t1)
+          | (Broke as r4, t1) | (Returned _ as r4, t1) => Ok (r4, t1)
+          end
+      | (Broke as r2, t0) | (Returned _ as r2, t0) => Ok (r2, t0)
+      end
+  | (Broke as r0, t) | (Returned _ as r0, t) => Ok (r0, t)
+  end) =
+ Ok (signal, final))
+Chars 1653 - 1692 [match~type~of~Run~with~|~?T~=>...] 0.001 secs (0.001u,0.s)
+Chars 1696 - 1835 [destruct~~(ld64~(heap~s)~(tier...] 0.001 secs (0.001u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLNameRecString.v", line 27, characters 128-140:
+Error: No primitive equality found.
+
+EXIT AguaLNameRecString 1; seconds 0.26; peakKiB 186796; minAvailableKiB 6382016
+CHECK AguaLNameRecString
+Chars 126 - 188 [From~Stdlib~Require~Import~Lis...] 0.116 secs (0.093u,0.023s)
+Chars 189 - 358 [From~ConLeche~Require~Import~X...] 0.031 secs (0.024u,0.006s)
+Chars 359 - 520 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 521 - 540 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 541 - 566 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 567 - 593 [Module~AguaLNameRecString.] 0. secs (0.u,0.s)
+Chars 594 - 799 [Definition~nameRecReply~m~t~i~...] 0.001 secs (0.001u,0.s)
+Chars 800 - 847 [#[local]~Opaque~U~W~add~mul~eq...] 0. secs (0.u,0.s)
+Chars 848 - 1017 [Theorem~name_rec_string~p~k~s~...] 0. secs (0.u,0.s)
+Chars 1018 - 1024 [Proof.] 0. secs (0.u,0.s)
+Chars 1026 - 1136 [intro~Run;~unfold~nameRecStrin...] 0.007 secs (0.007u,0.s)
+Chars 1138 - 1258 [destruct~(ld64~(heap~s)~(tier0...] 0.002 secs (0.002u,0.s)
+Chars 1260 - 1331 [destruct~(U~count~<=?~U~(local...] 0.001 secs (0.001u,0.s)
+Chars 1333 - 1477 [destruct~~(ld64~(heap~s)~(tier...] 0.001 secs (0.001u,0.s)
+Chars 1479 - 1533 [pose~proof~(front_id_ld64~_~_~...] 0. secs (0.u,0.s)
+Chars 1535 - 1583 [unfold~nameRecReply,~recPoolMa...] 0. secs (0.u,0.s)
+Chars 1585 - 1669 [destruct~(eqb~length~(W~3))~eq...] 0.001 secs (0.001u,0.s)
+Chars 1671 - 1672 [-] 0. secs (0.u,0.s)
+Chars 1673 - 1817 [destruct~~(ld64~(heap~s)~(tier...] 0.002 secs (0.002u,0.s)
+Chars 1821 - 1890 [pose~proof~(front_id_ld64~_~_~...] 0. secs (0.u,0.s)
+Chars 1894 - 2005 [destruct~(evalC~nameRecBytes~(...] 0.001 secs (0.001u,0.s)
+Chars 2009 - 2132 [pose~proof~(name_rec_bytes~(se...] 0. secs (0.u,0.s)
+Chars 2136 - 2224 [destruct~matched;~~cbn[step~ev...] 0. secs (0.u,0.s)
+Chars 2228 - 2229 [+] 0. secs (0.u,0.s)
+Chars 2230 - 2364 [destruct~(ld64~(heap~s)~(tierA...] 0.001 secs (0.001u,0.s)
+Chars 2370 - 2439 [pose~proof~(front_id_ld64~_~_~...] 0. secs (0.u,0.s)
+Chars 2445 - 2512 [injection~Run~as~Signal~Final;...] 0. secs (0.u,0.s)
+Chars 2516 - 2517 [+] 0. secs (0.u,0.s)
+Chars 2518 - 2585 [injection~Run~as~Signal~Final;...] 0. secs (0.u,0.s)
+Chars 2587 - 2588 [-] 0. secs (0.u,0.s)
+Chars 2589 - 2656 [injection~Run~as~Signal~Final;...] 0. secs (0.u,0.s)
+Chars 2657 - 2661 [Qed.] 0.005 secs (0.005u,0.s)
+Chars 2662 - 2685 [End~AguaLNameRecString.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 2686 - 2739 [Print~Assumptions~AguaLNameRec...] 0.002 secs (0.002u,0.s)
+EXIT AguaLNameRecString 0; seconds 0.26; peakKiB 187228; minAvailableKiB 6209000
+COMPILED AguaLNameRecString SOURCE 01f9f6723be1a225b8fdb778d9f164e2772c57890f825fc6ae4d8c97787d5af3 OBJECT 18bd268322ae5fcf805502d5d4d1f3688bc12d30171e352bec44dbdb5ae9bfcf
+CHECK AguaLNameRecCases
+Chars 149 - 211 [From~Stdlib~Require~Import~Lis...] 0.116 secs (0.102u,0.014s)
+Chars 212 - 380 [From~ConLeche~Require~Import~X...] 0.034 secs (0.029u,0.005s)
+Chars 381 - 541 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 542 - 561 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 562 - 587 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 588 - 613 [Module~AguaLNameRecCases.] 0. secs (0.u,0.s)
+Chars 614 - 658 [#[local]~Opaque~U~W~add~eqb~ld...] 0. secs (0.u,0.s)
+Chars 659 - 910 [Theorem~name_rec_cases~p~k~s~n...] 0.001 secs (0.001u,0.s)
+Chars 911 - 917 [Proof.] 0. secs (0.u,0.s)
+Chars 919 - 988 [intros~Tag~Run;~unfold~nameRec...] 0. secs (0.u,0.s)
+Chars 990 - 1067 [cbn[step~evalC~evalCmp~evalE~e...] 0.006 secs (0.006u,0.s)
+Chars 1069 - 1257 [destruct~node;~cbn[nameNodeTag...] 0.005 secs (0.004u,0.s)
+Chars 1259 - 1260 [-] 0. secs (0.u,0.s)
+Chars 1261 - 1368 [destruct~(ld64~(heap~s)~(tier0...] 0.001 secs (0.001u,0.s)
+Chars 1372 - 1443 [destruct~(U~count~<=?~U~(local...] 0.001 secs (0.001u,0.s)
+Chars 1447 - 1514 [injection~Run~as~Signal~Final;...] 0. secs (0.u,0.s)
+Chars 1516 - 1517 [-] 0. secs (0.u,0.s)
+Chars 1518 - 1611 [change~(eqb~(W~1)~(W~2))~with~...] 0. secs (0.u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLNameRecCases.v", line 24, characters 42-74:
+Error: Found no subterm matching "eqb ?M1555 ?M1555" in Run.
+
+EXIT AguaLNameRecCases 1; seconds 0.26; peakKiB 188116; minAvailableKiB 6239392
+CHECK AguaLNameRecCases
+Chars 149 - 211 [From~Stdlib~Require~Import~Lis...] 0.124 secs (0.106u,0.017s)
+Chars 212 - 380 [From~ConLeche~Require~Import~X...] 0.037 secs (0.03u,0.007s)
+Chars 381 - 541 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 542 - 561 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 562 - 587 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 588 - 613 [Module~AguaLNameRecCases.] 0. secs (0.u,0.s)
+Chars 614 - 658 [#[local]~Opaque~U~W~add~eqb~ld...] 0. secs (0.u,0.s)
+Chars 659 - 910 [Theorem~name_rec_cases~p~k~s~n...] 0.001 secs (0.001u,0.s)
+Chars 911 - 917 [Proof.] 0. secs (0.u,0.s)
+Chars 919 - 988 [intros~Tag~Run;~unfold~nameRec...] 0. secs (0.u,0.s)
+Chars 990 - 1067 [cbn[step~evalC~evalCmp~evalE~e...] 0.007 secs (0.006u,0.s)
+Chars 1069 - 1257 [destruct~node;~cbn[nameNodeTag...] 0.005 secs (0.002u,0.003s)
+Chars 1259 - 1260 [-] 0. secs (0.u,0.s)
+Chars 1261 - 1368 [destruct~(ld64~(heap~s)~(tier0...] 0.001 secs (0.001u,0.s)
+Chars 1372 - 1443 [destruct~(U~count~<=?~U~(local...] 0.001 secs (0.001u,0.s)
+Chars 1447 - 1514 [injection~Run~as~Signal~Final;...] 0. secs (0.u,0.s)
+Chars 1516 - 1517 [-] 0. secs (0.u,0.s)
+Chars 1518 - 1615 [change~(eqb~(W~1)~(W~2))~with~...] 0. secs (0.u,0.s)
+Chars 1619 - 1665 [exact~(name_rec_string~p~k~s~s...] 0.001 secs (0.001u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLNameRecCases.v", line 25, characters 44-47:
+Error:
+In environment
+p : program
+k : stmt -> state -> result (AguaL.signal * state)
+s : state
+parent : word
+component : list nat
+signal : AguaL.signal
+final : state
+Tag : locals s 1 = W (nameNodeTag (NodeStr parent component))
+Run :
+  (r <-
+   (if eqb (locals s 1) (W 2)
+    then
+     r <-
+     (v <-
+      (x <- ld64 (heap s) (tier0 1) (add (W 38) (locals s 2));;
+       Ok (U x <=? U (locals s 3)));;
+      (if v then Error (Aborted (W 0)) else Ok (Normal, s)));;
+     match r with
+     | (Normal, t) => Ok (Returned [W 0; W 0], t)
+     | (Broke as r0, t) | (Returned _ as r0, t) => Ok (r0, t)
+     end
+    else Ok (Normal, s));;
+   match r with
+   | (Normal, t) =>
+       r1 <-
+       (if negb (eqb (locals t 1) (W 1))
+        then Error (Aborted (W 0))
+        else Ok (Normal, t));;
+       match r1 with
+       | (Normal, t0) => step p k nameRecString t0
+       | (Broke as r2, t0) | (Returned _ as r2, t0) => Ok (r2, t0)
+       end
+   | (Broke as r0, t) | (Returned _ as r0, t) => Ok (r0, t)
+   end) =
+  Ok (signal, final)
+The term "Run" has type
+ "(r <-
+   (if eqb (locals s 1) (W 2)
+    then
+     r <-
+     (v <-
+      (x <- ld64 (heap s) (tier0 1) (add (W 38) (locals s 2));;
+       Ok (U x <=? U (locals s 3)));;
+      (if v then Error (Aborted (W 0)) else Ok (Normal, s)));;
+     match r with
+     | (Normal, t) => Ok (Returned [W 0; W 0], t)
+     | (Broke as r0, t) | (Returned _ as r0, t) => Ok (r0, t)
+     end
+    else Ok (Normal, s));;
+   match r with
+   | (Normal, t) =>
+       r1 <-
+       (if negb (eqb (locals t 1) (W 1))
+        then Error (Aborted (W 0))
+        else Ok (Normal, t));;
+       match r1 with
+       | (Normal, t0) => step p k nameRecString t0
+       | (Broke as r2, t0) | (Returned _ as r2, t0) => Ok (r2, t0)
+       end
+   | (Broke as r0, t) | (Returned _ as r0, t) => Ok (r0, t)
+   end) =
+  Ok (signal, final)"
+while it is expected to have type
+ "step p k nameRecString s = Ok (signal, final)".
+
+EXIT AguaLNameRecCases 1; seconds 0.26; peakKiB 188120; minAvailableKiB 6254548
+CHECK AguaLNameRecCases
+Chars 149 - 211 [From~Stdlib~Require~Import~Lis...] 0.135 secs (0.109u,0.025s)
+Chars 212 - 380 [From~ConLeche~Require~Import~X...] 0.036 secs (0.031u,0.004s)
+Chars 381 - 541 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 542 - 561 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 562 - 587 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 588 - 613 [Module~AguaLNameRecCases.] 0. secs (0.u,0.s)
+Chars 614 - 658 [#[local]~Opaque~U~W~add~eqb~ld...] 0. secs (0.u,0.s)
+Chars 659 - 910 [Theorem~name_rec_cases~p~k~s~n...] 0.001 secs (0.u,0.s)
+Chars 911 - 917 [Proof.] 0. secs (0.u,0.s)
+Chars 919 - 988 [intros~Tag~Run;~unfold~nameRec...] 0. secs (0.u,0.s)
+Chars 990 - 1067 [cbn[step~evalC~evalCmp~evalE~e...] 0.006 secs (0.006u,0.s)
+Chars 1069 - 1257 [destruct~node;~cbn[nameNodeTag...] 0.004 secs (0.004u,0.s)
+Chars 1259 - 1260 [-] 0. secs (0.u,0.s)
+Chars 1261 - 1368 [destruct~(ld64~(heap~s)~(tier0...] 0.001 secs (0.001u,0.s)
+Chars 1372 - 1443 [destruct~(U~count~<=?~U~(local...] 0.001 secs (0.001u,0.s)
+Chars 1447 - 1514 [injection~Run~as~Signal~Final;...] 0. secs (0.u,0.s)
+Chars 1516 - 1517 [-] 0. secs (0.u,0.s)
+Chars 1518 - 1620 [rewrite~Tag~in~Run;~cbn[nameNo...] 0. secs (0.u,0.s)
+Chars 1624 - 1720 [rewrite~Tag~in~Run;~cbn[nameNo...] 0. secs (0.u,0.s)
+Chars 1724 - 1770 [exact~(name_rec_string~p~k~s~s...] 0. secs (0.u,0.s)
+Chars 1772 - 1773 [-] 0. secs (0.u,0.s)
+Chars 1774 - 1870 [rewrite~Tag~in~Run;~cbn[nameNo...] 0. secs (0.u,0.s)
+Chars 1874 - 1981 [destruct~(ld64~(heap~s)~(tier0...] 0. secs (0.u,0.s)
+Chars 1985 - 2056 [destruct~(U~count~<=?~U~(local...] 0. secs (0.u,0.s)
+Chars 2060 - 2127 [injection~Run~as~Signal~Final;...] 0. secs (0.u,0.s)
+Chars 2128 - 2132 [Qed.] 0.131 secs (0.131u,0.s)
+Chars 2133 - 2155 [End~AguaLNameRecCases.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 2156 - 2207 [Print~Assumptions~AguaLNameRec...] 0.195 secs (0.192u,0.002s)
+EXIT AguaLNameRecCases 0; seconds 0.62; peakKiB 220356; minAvailableKiB 6238440
+COMPILED AguaLNameRecCases SOURCE e9e58fa3e4564d7c7c674def695624ed2f417faf732027c7f433b8356f8b4ec9 OBJECT d7d948d1dd0afb39b9e60552c75eceecb1a61ee032930de08791205abb9c9c27
+CHECK AguaLNameRecPrefix
+Chars 144 - 211 [From~Stdlib~Require~Import~Lis...] 0.127 secs (0.1u,0.026s)
+Chars 212 - 560 [From~ConLeche~Require~Import~S...] 0.062 secs (0.053u,0.008s)
+Chars 561 - 894 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 895 - 919 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 920 - 939 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 940 - 965 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 966 - 992 [Module~AguaLNameRecPrefix.] 0. secs (0.u,0.s)
+Chars 993 - 1271 [Definition~NameRecResult~m~nam...] 0.002 secs (0.001u,0.s)
+Chars 1272 - 1301 [#[local]~Opaque~U~W~exec~invoke.] 0. secs (0.u,0.s)
+Chars 1302 - 1561 [Theorem~name_rec_prefix~p~fuel...] 0.001 secs (0.001u,0.s)
+Chars 1562 - 1568 [Proof.] 0. secs (0.u,0.s)
+Chars 1570 - 1675 [intros~Lookup~Meaning~Run;~des...] 0. secs (0.u,0.s)
+Chars 1677 - 1760 [apply~invoke_body~with~(fd~:=~...] 0. secs (0.u,0.s)
+Chars 1762 - 1814 [destruct~Run~as~[signal~[last~...] 0. secs (0.u,0.s)
+Chars 1816 - 1937 [change~~~(step~p~(exec~p~fuel)...] 0. secs (0.u,0.s)
+Chars 1939 - 1967 [apply~name_rec_head~in~Body.] 0. secs (0.u,0.s)
+Chars 1969 - 2041 [destruct~(name_readback_view~(...] 0. secs (0.u,0.s)
+Chars 2043 - 2107 [destruct~(name_rec_projection~...] 0. secs (0.u,0.s)
+Chars 2109 - 2323 [destruct~~(name_rec_cases~p~(e...] 0. secs (0.u,0.s)
+Chars 2325 - 2382 [subst~final;~rewrite~Heap;~spl...] 0. secs (0.u,0.s)
+Chars 2384 - 2490 [rewrite~Signal~in~Returned;~~c...] 0. secs (0.u,0.s)
+Chars 2492 - 2673 [destruct~node~as~[|~parent~byt...] 0.001 secs (0.001u,0.s)
+Chars 2675 - 2783 [destruct~Source~as~[Bytes~Pare...] 0. secs (0.u,0.s)
+Chars 2785 - 2868 [unfold~nameRecReply~in~Returne...] 0.001 secs (0.001u,0.s)
+Chars 2870 - 2966 [destruct~(Syntax.NameComponent...] 0.002 secs (0.002u,0.s)
+Chars 2968 - 3052 [rewrite~Parent~in~Returned;~ex...] 0. secs (0.u,0.s)
+Chars 3053 - 3057 [Qed.] 0.062 secs (0.062u,0.s)
+Chars 3058 - 3081 [End~AguaLNameRecPrefix.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 3082 - 3135 [Print~Assumptions~AguaLNameRec...] 0.264 secs (0.257u,0.006s)
+EXIT AguaLNameRecPrefix 0; seconds 0.62; peakKiB 238468; minAvailableKiB 6204760
+COMPILED AguaLNameRecPrefix SOURCE 2253dd3de6126741157dd1ab498c8e1d43ca568f160739f1329ce58f4a73d6c3 OBJECT 9dcc4c0cef2947bf5ef41d5b76d3f1193b39ce9ab915b193af3dc16d207e9c33
