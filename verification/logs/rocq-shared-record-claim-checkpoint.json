@@ -1,0 +1,44 @@
+{
+  "recorded_utc": "2026-11-30T18:35:22.245234+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceTypedRefAnyModifyProgress",
+    "SourceInstallPublicationTicks",
+    "SourceInstallTakeProgress",
+    "SourceInstallPublicationArrayLift",
+    "SourceInstallPublicationArrayValid",
+    "SourceSchedulerPublicationActivation",
+    "SourceSchedulerQueueActorPublicationStep",
+    "SourceSchedulerQueueActorPublicationHistory",
+    "SourceSchedulerQueueActorRecordReady",
+    "SourceSchedulerQueueActorTake"
+  ],
+  "files": {
+    "rocq/SourceTypedRefAnyModifyProgress.v": "8714eba99281bc1096b3f23763cd59089da53e61265b1f04adb55e42d340b146",
+    "rocq/SourceInstallPublicationTicks.v": "0586d6b00f848ab320fdd56d3b76afbee08e3db512d51f333533f11bab3ae3bc",
+    "rocq/SourceInstallTakeProgress.v": "f23d9eb66ede6e9ce908adb88d267cc8bfd3ce7493638c7af0b91fdffddd6783",
+    "rocq/SourceInstallPublicationArrayLift.v": "7e52e2fb7a362fbe46a24fc51a15df6bd477910d4c9003d71b93948c2e821674",
+    "rocq/SourceInstallPublicationArrayValid.v": "5ad1690781b22a047d90c0ba5fe671d3fe5929e7394db1df353cefb8f8437b6c",
+    "rocq/SourceSchedulerPublicationActivation.v": "938f031f2e774130d2c26bc69b73fd6e23807fb2bf77873d1680c34be448609e",
+    "rocq/SourceSchedulerQueueActorPublicationStep.v": "fd0db8823486280b69b8fc19040e40b9c4837a256d7e356bf776be29257a6200",
+    "rocq/SourceSchedulerQueueActorPublicationHistory.v": "ba4c48fc82cb75c8fc3b09a630e5e35d4896191605448aae19720e0a58feec38",
+    "rocq/SourceSchedulerQueueActorRecordReady.v": "39ef275bcbc1d70c6f99dd6c781df639c8f82eef5e5a38c350d53368e598df83",
+    "rocq/SourceSchedulerQueueActorTake.v": "e60aebffbe37f2b3c94e2535f939e71a129b0f717795293e7828bc0d6279a7ab"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-shared-record-claim-local-build.log",
+  "local_build_log_sha256": "f62cb205b33062f5a603ac51b168998354e6d2c62b476cdff2fdcf5a4d168cd2",
+  "scope": "Actual tryTake now completes inside the shared scheduler without a globally quiescent record-reference premise. A held reader or modifier first releases its real value, the selected caller acquires that resulting value, and its real modifyGet reply controls the boolean outcome. A true reply supplies that caller actual publication ticket; a missing array slot returns false. Typed reference ticks lift into publication control, the exact indexed state-array history, and the same shared execution used by nextReady/release. Record validity and initial caller availability are derived from initialized shared history. Each completed claim restores selected-caller record availability and preserves counter arrays, local cursor, release buffers, receipt history, all private queue controls and physical queue/mutex state; publication-frame activation follows actual array events and derived bounds. Incoming record-call availability remains an explicit caller invariant. Transporting that invariant through the complete nextReady/worker control, full worker/commit placement, global stop/wait projection, computation/promise publication/commit-wait/release order, buffer lifecycle, task drain, native primitives, remaining HOL graph/service/declaration semantics, actual x64 expected-K/full validator/install/native acceptance and fresh integrated recursive audits remain open. Primitive laws and metatheory remain explicit; full_port_complete remains false.",
+  "local_compiler_note": "All ten targets passed bounded local compilation with explicit o=20; registered build uses the same3.5GiB ceiling and2GiB available-memory floor.",
+  "audit": "All10 new modules independently kernel-checked with exact3587-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3597,
+    "new_targets": 10,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-shared-record-claim-closure-checkpoint.json"
+  }
+}

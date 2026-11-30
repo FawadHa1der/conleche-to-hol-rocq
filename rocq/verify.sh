@@ -3645,6 +3645,16 @@ coqc -R . ConLeche SourceSchedulerNextReadyResume.v
 coqc -R . ConLeche SourceSchedulerStoppedRead.v
 coqc -R . ConLeche SourceSchedulerNextReadyStopped.v
 coqc -R . ConLeche SourceSchedulerNextReadyProgress.v
+coqc -R . ConLeche SourceTypedRefAnyModifyProgress.v
+coqc -R . ConLeche SourceInstallPublicationTicks.v
+coqc -R . ConLeche SourceInstallTakeProgress.v
+coqc -R . ConLeche SourceInstallPublicationArrayLift.v
+coqc -R . ConLeche SourceInstallPublicationArrayValid.v
+coqc -R . ConLeche SourceSchedulerPublicationActivation.v
+coqc -R . ConLeche SourceSchedulerQueueActorPublicationStep.v
+coqc -R . ConLeche SourceSchedulerQueueActorPublicationHistory.v
+coqc -R . ConLeche SourceSchedulerQueueActorRecordReady.v
+coqc -R . ConLeche SourceSchedulerQueueActorTake.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7233,6 +7243,16 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceSchedulerNextReadyResume \
   ConLeche.SourceSchedulerStoppedRead \
   ConLeche.SourceSchedulerNextReadyStopped \
-  ConLeche.SourceSchedulerNextReadyProgress
+  ConLeche.SourceSchedulerNextReadyProgress \
+  ConLeche.SourceTypedRefAnyModifyProgress \
+  ConLeche.SourceInstallPublicationTicks \
+  ConLeche.SourceInstallTakeProgress \
+  ConLeche.SourceInstallPublicationArrayLift \
+  ConLeche.SourceInstallPublicationArrayValid \
+  ConLeche.SourceSchedulerPublicationActivation \
+  ConLeche.SourceSchedulerQueueActorPublicationStep \
+  ConLeche.SourceSchedulerQueueActorPublicationHistory \
+  ConLeche.SourceSchedulerQueueActorRecordReady \
+  ConLeche.SourceSchedulerQueueActorTake
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
