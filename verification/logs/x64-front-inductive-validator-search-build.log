@@ -1,0 +1,547 @@
+CHECK AguaLFrontInductiveFindLastCode
+Chars 140 - 207 [From~Stdlib~Require~Import~Lis...] 0.123 secs (0.1u,0.022s)
+Chars 208 - 284 [From~ConLeche~Require~Import~X...] 0.014 secs (0.009u,0.004s)
+Chars 285 - 353 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 354 - 378 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 379 - 398 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 399 - 424 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 425 - 464 [Module~AguaLFrontInductiveFind...] 0. secs (0.u,0.s)
+Chars 465 - 825 [Definition~indFindLastBody~:=~...] 0.002 secs (0.002u,0.s)
+Chars 826 - 883 [Definition~exactIndFindLast~:=...] 0. secs (0.u,0.s)
+Chars 884 - 1418 [Inductive~FindLast~(m~:~mem)~(...] 0.165 secs (0.16u,0.004s)
+Chars 1419 - 1455 [End~AguaLFrontInductiveFindLas...] 0. secs (0.u,0.s)
+EXIT AguaLFrontInductiveFindLastCode 0; seconds 0.42; peakKiB 188060; minAvailableKiB 6810952
+COMPILED AguaLFrontInductiveFindLastCode SOURCE dd17e065b85997b7db3a93b72fa58eaf55c9e1b11342cb37c48b08e74658b2b4 OBJECT 7384b619a6ce3cb42cc1bf974e50d13b9c94adaae2a78fa49193692df053d7a1
+CHECK AguaLFrontInductiveFindLastExecution
+Chars 159 - 226 [From~Stdlib~Require~Import~Lis...] 0.129 secs (0.108u,0.02s)
+Chars 227 - 363 [From~ConLeche~Require~Import~X...] 0.018 secs (0.014u,0.003s)
+Chars 364 - 492 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 493 - 517 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 518 - 537 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 538 - 563 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 564 - 608 [Module~AguaLFrontInductiveFind...] 0. secs (0.u,0.s)
+Chars 609 - 655 [#[local]~Opaque~U~W~add~sub~eq...] 0. secs (0.u,0.s)
+Chars 656 - 955 [Theorem~ind_find_last~p~fuel~:...] 0.002 secs (0.001u,0.s)
+Chars 956 - 962 [Proof.] 0. secs (0.u,0.s)
+Chars 964 - 1051 [intro~Lookup;~induction~fuel~a...] 0. secs (0.u,0.s)
+Chars 1053 - 1054 [-] 0. secs (0.u,0.s)
+Chars 1055 - 1111 [unfold~invoke~in~Run;~rewrite~...] 0. secs (0.u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLFrontInductiveFindLastExecution.v", line 19, characters 3-23:
+Error: invoke is opaque.
+
+EXIT AguaLFrontInductiveFindLastExecution 1; seconds 0.21; peakKiB 155260; minAvailableKiB 6833232
+CHECK AguaLFrontInductiveFindLastExecution
+Chars 159 - 226 [From~Stdlib~Require~Import~Lis...] 0.134 secs (0.109u,0.025s)
+Chars 227 - 386 [From~ConLeche~Require~Import~X...] 0.021 secs (0.02u,0.001s)
+Chars 387 - 538 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 539 - 563 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 564 - 583 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 584 - 609 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 610 - 654 [Module~AguaLFrontInductiveFind...] 0. secs (0.u,0.s)
+Chars 655 - 701 [#[local]~Opaque~U~W~add~sub~eq...] 0. secs (0.u,0.s)
+Chars 702 - 1001 [Theorem~ind_find_last~p~fuel~:...] 0.002 secs (0.002u,0.s)
+Chars 1002 - 1008 [Proof.] 0. secs (0.u,0.s)
+Chars 1010 - 1097 [intro~Lookup;~induction~fuel~a...] 0. secs (0.u,0.s)
+Chars 1099 - 1100 [-] 0. secs (0.u,0.s)
+Chars 1101 - 1153 [exfalso;~exact~(invoke_zero_re...] 0. secs (0.u,0.s)
+Chars 1155 - 1156 [-] 0. secs (0.u,0.s)
+Chars 1157 - 1224 [apply~invoke_body~with~(fd~:=~...] 0. secs (0.u,0.s)
+Chars 1228 - 1280 [destruct~Run~as~[signal~[last~...] 0. secs (0.u,0.s)
+Chars 1284 - 1396 [change~~~(step~p~(exec~p~fuel)...] 0. secs (0.u,0.s)
+Chars 1400 - 1517 [unfold~indFindLastBody~in~Body...] 0.005 secs (0.005u,0.s)
+Chars 1521 - 1571 [destruct~(eqb~count~(W~0))~eqn...] 0.002 secs (0.002u,0.s)
+Chars 1575 - 1576 [+] 0. secs (0.u,0.s)
+Chars 1577 - 1668 [injection~Body~as~<-~<-;~subst...] 0.002 secs (0.002u,0.s)
+Chars 1674 - 1738 [exists~(W~0),(W~0);~split;~[~e...] 0. secs (0.u,0.s)
+Chars 1742 - 1743 [+] 0. secs (0.u,0.s)
+Chars 1744 - 1859 [destruct~(ld64~(heap~s)~(tier0...] 0.002 secs (0.002u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLFrontInductiveFindLastExecution.v", line 27, characters 106-118:
+Error: No primitive equality found.
+
+EXIT AguaLFrontInductiveFindLastExecution 1; seconds 0.28; peakKiB 177108; minAvailableKiB 6609956
+CHECK AguaLFrontInductiveFindLastExecution
+Chars 159 - 226 [From~Stdlib~Require~Import~Lis...] 0.121 secs (0.102u,0.018s)
+Chars 227 - 386 [From~ConLeche~Require~Import~X...] 0.018 secs (0.013u,0.005s)
+Chars 387 - 538 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 539 - 563 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 564 - 583 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 584 - 609 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 610 - 654 [Module~AguaLFrontInductiveFind...] 0. secs (0.u,0.s)
+Chars 655 - 701 [#[local]~Opaque~U~W~add~sub~eq...] 0. secs (0.u,0.s)
+Chars 702 - 1001 [Theorem~ind_find_last~p~fuel~:...] 0.002 secs (0.001u,0.s)
+Chars 1002 - 1008 [Proof.] 0. secs (0.u,0.s)
+Chars 1010 - 1097 [intro~Lookup;~induction~fuel~a...] 0. secs (0.u,0.s)
+Chars 1099 - 1100 [-] 0. secs (0.u,0.s)
+Chars 1101 - 1153 [exfalso;~exact~(invoke_zero_re...] 0. secs (0.u,0.s)
+Chars 1155 - 1156 [-] 0. secs (0.u,0.s)
+Chars 1157 - 1224 [apply~invoke_body~with~(fd~:=~...] 0. secs (0.u,0.s)
+Chars 1228 - 1280 [destruct~Run~as~[signal~[last~...] 0. secs (0.u,0.s)
+Chars 1284 - 1396 [change~~~(step~p~(exec~p~fuel)...] 0. secs (0.u,0.s)
+Chars 1400 - 1517 [unfold~indFindLastBody~in~Body...] 0.005 secs (0.005u,0.s)
+Chars 1521 - 1571 [destruct~(eqb~count~(W~0))~eqn...] 0.001 secs (0.001u,0.s)
+Chars 1575 - 1576 [+] 0. secs (0.u,0.s)
+Chars 1577 - 1668 [injection~Body~as~<-~<-;~subst...] 0.001 secs (0.001u,0.s)
+Chars 1674 - 1738 [exists~(W~0),(W~0);~split;~[~e...] 0. secs (0.u,0.s)
+Chars 1742 - 1743 [+] 0. secs (0.u,0.s)
+((r <-
+  (v <-
+   (x <-
+    ld64
+      (heap {| heap := heap s; locals := localsInit [base; target; count] |})
+      (tier0 71)
+      (sub
+         (add
+            (locals
+               {|
+                 heap := heap s; locals := localsInit [base; target; count]
+               |} 0)
+            (locals
+               {|
+                 heap := heap s; locals := localsInit [base; target; count]
+               |} 2))
+         (W 1));;
+    Ok
+      (eqb x
+         (locals
+            {| heap := heap s; locals := localsInit [base; target; count] |}
+            1)));;
+   (if v
+    then
+     Ok
+       (AguaL.Returned
+          [W 1;
+           sub
+             (locals
+                {|
+                  heap := heap s; locals := localsInit [base; target; count]
+                |} 2)
+             (W 1)],
+        {| heap := heap s; locals := localsInit [base; target; count] |})
+    else
+     Ok
+       (Normal,
+        {| heap := heap s; locals := localsInit [base; target; count] |})));;
+  match r with
+  | (Normal, t) =>
+      r1 <-
+      (r1 <-
+       invoke p (exec p fuel) "ifl_find_last"
+         [locals t 0; locals t 1; sub (locals t 2) (W 1)] t;;
+       (let '(rs, t0) := r1 in Ok (Normal, setLocs t0 [3%nat; 4%nat] rs)));;
+      match r1 with
+      | (Normal, t0) => Ok (AguaL.Returned [locals t0 3; locals t0 4], t0)
+      | (Broke as r2, t0) | (AguaL.Returned _ as r2, t0) => Ok (r2, t0)
+      end
+  | (Broke as r0, t) | (AguaL.Returned _ as r0, t) => Ok (r0, t)
+  end) =
+ Ok (signal, last))
+Chars 1744 - 1784 [match~type~of~Body~with~|~?T~=...] 0.002 secs (0.002u,0.s)
+Chars 1790 - 1905 [destruct~(ld64~(heap~s)~(tier0...] 0.002 secs (0.002u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLFrontInductiveFindLastExecution.v", line 28, characters 106-118:
+Error: No primitive equality found.
+
+EXIT AguaLFrontInductiveFindLastExecution 1; seconds 0.21; peakKiB 164252; minAvailableKiB 6621376
+CHECK AguaLFrontInductiveFindLastExecution
+Chars 159 - 226 [From~Stdlib~Require~Import~Lis...] 0.127 secs (0.101u,0.026s)
+Chars 227 - 386 [From~ConLeche~Require~Import~X...] 0.019 secs (0.018u,0.001s)
+Chars 387 - 538 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 539 - 563 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 564 - 583 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 584 - 609 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 610 - 654 [Module~AguaLFrontInductiveFind...] 0. secs (0.u,0.s)
+Chars 655 - 701 [#[local]~Opaque~U~W~add~sub~eq...] 0. secs (0.u,0.s)
+Chars 702 - 1001 [Theorem~ind_find_last~p~fuel~:...] 0.002 secs (0.002u,0.s)
+Chars 1002 - 1008 [Proof.] 0. secs (0.u,0.s)
+Chars 1010 - 1097 [intro~Lookup;~induction~fuel~a...] 0. secs (0.u,0.s)
+Chars 1099 - 1100 [-] 0. secs (0.u,0.s)
+Chars 1101 - 1153 [exfalso;~exact~(invoke_zero_re...] 0. secs (0.u,0.s)
+Chars 1155 - 1156 [-] 0. secs (0.u,0.s)
+Chars 1157 - 1224 [apply~invoke_body~with~(fd~:=~...] 0. secs (0.u,0.s)
+Chars 1228 - 1280 [destruct~Run~as~[signal~[last~...] 0. secs (0.u,0.s)
+Chars 1284 - 1396 [change~~~(step~p~(exec~p~fuel)...] 0. secs (0.u,0.s)
+Chars 1400 - 1517 [unfold~indFindLastBody~in~Body...] 0.005 secs (0.005u,0.s)
+Chars 1521 - 1598 [destruct~(eqb~count~(W~0))~eqn...] 0.002 secs (0.002u,0.s)
+Chars 1602 - 1603 [+] 0. secs (0.u,0.s)
+Chars 1604 - 1695 [injection~Body~as~<-~<-;~subst...] 0.001 secs (0.001u,0.s)
+Chars 1701 - 1765 [exists~(W~0),(W~0);~split;~[~e...] 0. secs (0.u,0.s)
+Chars 1769 - 1770 [+] 0. secs (0.u,0.s)
+Chars 1771 - 1913 [destruct~(ld64~(heap~s)~(tier0...] 0.003 secs (0.003u,0.s)
+Chars 1919 - 1966 [pose~proof~(front_id_ld64~_~_~...] 0. secs (0.u,0.s)
+Chars 1972 - 2052 [destruct~(eqb~value~target)~eq...] 0.002 secs (0.002u,0.s)
+Chars 2058 - 2059 [*] 0. secs (0.u,0.s)
+Chars 2060 - 2151 [injection~Body~as~<-~<-;~subst...] 0.001 secs (0.001u,0.s)
+Chars 2159 - 2262 [exists~(W~1),(sub~count~(W~1))...] 0.001 secs (0.001u,0.s)
+Chars 2268 - 2269 [*] 0. secs (0.u,0.s)
+Chars 2270 - 2483 [destruct~~(invoke~p~(exec~p~fu...] 0.003 secs (0.003u,0.s)
+Chars 2491 - 2558 [destruct~(IH~_~_~_~_~_~_~Call)...] 0.001 secs (0.001u,0.s)
+Chars 2566 - 2633 [subst~after~values;~cbn[setLoc...] 0.002 secs (0.002u,0.s)
+Chars 2641 - 2732 [injection~Body~as~<-~<-;~subst...] 0.002 secs (0.002u,0.s)
+Chars 2740 - 2848 [exists~flag,index;~split;~~[~e...] 0.001 secs (0.001u,0.s)
+Chars 2849 - 2853 [Qed.] 0.049 secs (0.048u,0.s)
+Chars 2854 - 2895 [End~AguaLFrontInductiveFindLas...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 2896 - 2965 [Print~Assumptions~AguaLFrontIn...] 0.002 secs (0.002u,0.s)
+EXIT AguaLFrontInductiveFindLastExecution 0; seconds 0.33; peakKiB 184724; minAvailableKiB 6597980
+COMPILED AguaLFrontInductiveFindLastExecution SOURCE fbbebb8fa8cff8f94a9021a760b5454514ae101a6dc19b8cdbc44147e54071f2 OBJECT b57da78998e117da2e809e1c1bf9c8f5eea961f30fd3aef0e3b2629466da338b
+CHECK AguaLFrontInductiveFindLastIndex
+Chars 215 - 296 [From~Stdlib~Require~Import~Lis...] 0.12 secs (0.105u,0.014s)
+Chars 297 - 390 [From~ConLeche~Require~Import~X...] 0.014 secs (0.01u,0.003s)
+Chars 391 - 462 [Import~X64Words~AguaL~AguaLAre...] 0. secs (0.u,0.s)
+Chars 463 - 482 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 483 - 508 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 509 - 549 [Module~AguaLFrontInductiveFind...] 0. secs (0.u,0.s)
+Chars 550 - 772 [Fixpoint~lastIndex~m~base~targ...] 0.001 secs (0.u,0.s)
+Chars 773 - 906 [Definition~Reply~answer~flag~i...] 0. secs (0.u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLFrontInductiveFindLastIndex.v", line 16, characters 7-12:
+Error: The constructor found (in type FindLast) is expected to be applied to
+6 arguments while it is actually applied to no arguments.
+
+EXIT AguaLFrontInductiveFindLastIndex 1; seconds 0.22; peakKiB 165380; minAvailableKiB 6595348
+CHECK AguaLFrontInductiveFindLastIndex
+Chars 215 - 296 [From~Stdlib~Require~Import~Lis...] 0.123 secs (0.097u,0.026s)
+Chars 297 - 390 [From~ConLeche~Require~Import~X...] 0.015 secs (0.011u,0.004s)
+Chars 391 - 462 [Import~X64Words~AguaL~AguaLAre...] 0. secs (0.u,0.s)
+Chars 463 - 482 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 483 - 508 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 509 - 549 [Module~AguaLFrontInductiveFind...] 0. secs (0.u,0.s)
+Chars 550 - 772 [Fixpoint~lastIndex~m~base~targ...] 0.001 secs (0.001u,0.s)
+Chars 773 - 908 [Definition~Reply~answer~flag~i...] 0. secs (0.u,0.s)
+Chars 909 - 1019 [Lemma~previous_word~n~:~~~Z.of...] 0. secs (0.u,0.s)
+Chars 1020 - 1026 [Proof.] 0. secs (0.u,0.s)
+Chars 1028 - 1140 [intro~Bound;~unfold~sub;~rewri...] 0.002 secs (0.002u,0.s)
+Chars 1141 - 1145 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1146 - 1286 [Lemma~previous_address~base~n~...] 0. secs (0.u,0.s)
+Chars 1287 - 1293 [Proof.] 0. secs (0.u,0.s)
+Chars 1295 - 1307 [intro~Bound.] 0. secs (0.u,0.s)
+Chars 1309 - 1407 [assert~(Next~:~U~(W~(Z.of_nat~...] 0.002 secs (0.002u,0.s)
+Chars 1409 - 1485 [assert~(Previous~:~U~(W~(Z.of_...] 0.001 secs (0.001u,0.s)
+Chars 1487 - 1655 [apply~U_injective;~rewrite~sub...] 0.003 secs (0.003u,0.s)
+Chars 1656 - 1660 [Qed.] 0.003 secs (0.003u,0.s)
+Chars 1661 - 1848 [Theorem~natural~m~base~target~...] 0. secs (0.u,0.s)
+Chars 1849 - 1855 [Proof.] 0. secs (0.u,0.s)
+Chars 1857 - 1983 [intro~Search;~~induction~Searc...] 0.001 secs (0.001u,0.s)
+Chars 1985 - 1986 [-] 0. secs (0.u,0.s)
+Chars 1987 - 2095 [apply~eqb_spec~in~Zero;~rewrit...] 0.001 secs (0.001u,0.s)
+Chars 2099 - 2176 [change~(U~(W~0))~with~0~in~Zer...] 0.001 secs (0.001u,0.s)
+Chars 2178 - 2179 [-] 0. secs (0.u,0.s)
+Chars 2180 - 2257 [destruct~n~as~[|~n];~~[~rewrit...] 0.001 secs (0.001u,0.s)
+Chars 2261 - 2345 [rewrite~Count,~previous_addres...] 0.001 secs (0.001u,0.s)
+Chars 2349 - 2415 [split;~[~reflexivity~|~rewrite...] 0. secs (0.u,0.s)
+Chars 2417 - 2418 [-] 0. secs (0.u,0.s)
+Chars 2419 - 2496 [destruct~n~as~[|~n];~~[~rewrit...] 0. secs (0.u,0.s)
+Chars 2500 - 2582 [rewrite~Count,~previous_addres...] 0.001 secs (0.001u,0.s)
+Chars 2586 - 2679 [apply~IH;~~[~rewrite~Count;~ap...] 0. secs (0.u,0.s)
+Chars 2680 - 2684 [Qed.] 0.004 secs (0.004u,0.s)
+Chars 2685 - 3040 [Definition~Last~m~base~target~...] 0.003 secs (0.003u,0.s)
+Chars 3041 - 3134 [Theorem~greatest~m~base~target...] 0. secs (0.u,0.s)
+Chars 3135 - 3141 [Proof.] 0. secs (0.u,0.s)
+Chars 3143 - 3204 [induction~count~as~[|~count~IH...] 0. secs (0.u,0.s)
+Chars 3206 - 3303 [cbn[lastIndex];~~destruct~~~(e...] 0.001 secs (0.001u,0.s)
+Chars 3305 - 3306 [-] 0. secs (0.u,0.s)
+Chars 3307 - 3395 [apply~eqb_spec~in~Current;~spl...] 0.002 secs (0.002u,0.s)
+Chars 3397 - 3398 [-] 0. secs (0.u,0.s)
+Chars 3399 - 3506 [apply~eqb_false~in~Current;~~d...] 0.001 secs (0.001u,0.s)
+Chars 3510 - 3511 [+] 0. secs (0.u,0.s)
+Chars 3512 - 3582 [destruct~IH~as~[Bound~[Value~M...] 0.002 secs (0.002u,0.s)
+Chars 3588 - 3690 [intros~later~Range;~destruct~(...] 0.001 secs (0.001u,0.s)
+Chars 3694 - 3695 [+] 0. secs (0.u,0.s)
+Chars 3696 - 3793 [intros~index~Bound;~destruct~(...] 0.001 secs (0.001u,0.s)
+Chars 3794 - 3798 [Qed.] 0.003 secs (0.003u,0.s)
+Chars 3799 - 3836 [End~AguaLFrontInductiveFindLas...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 3837 - 3896 [Print~Assumptions~AguaLFrontIn...] 0.214 secs (0.209u,0.003s)
+Closed under the global context
+Chars 3897 - 3957 [Print~Assumptions~AguaLFrontIn...] 0.152 secs (0.151u,0.001s)
+EXIT AguaLFrontInductiveFindLastIndex 0; seconds 0.66; peakKiB 214816; minAvailableKiB 6535212
+COMPILED AguaLFrontInductiveFindLastIndex SOURCE 48ea06ccf534507a4a8011e18a1814ff9c95aa7302a9ec0dfdf11d2f32225400 OBJECT afd9d330014f99db4c0e9a0b4fbf09393e4187c32978a7ec59ec4b7fd8a76e0d
+CHECK AguaLArenaPersistentNameCanonical
+Chars 218 - 294 [From~Stdlib~Require~Import~Lis...] 0.143 secs (0.119u,0.024s)
+Chars 295 - 697 [From~ConLeche~Require~Import~X...] 0.054 secs (0.041u,0.012s)
+Chars 698 - 1078 [Import~X64Words~AguaL~AguaLAre...] 0. secs (0.u,0.s)
+Chars 1079 - 1098 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 1099 - 1124 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 1125 - 1166 [Module~AguaLArenaPersistentNam...] 0. secs (0.u,0.s)
+Chars 1167 - 1415 [Definition~nodeLookup~rows~nod...] 0.001 secs (0.001u,0.s)
+Chars 1416 - 1433 [#[local]~Opaque~U~W.] 0. secs (0.u,0.s)
+Chars 1434 - 1601 [Theorem~node_lookup~graph~m~h~...] 0. secs (0.u,0.s)
+Chars 1602 - 1608 [Proof.] 0. secs (0.u,0.s)
+Chars 1610 - 1653 [intros~[Observed~[Anon~[Str~Nu...] 0. secs (0.u,0.s)
+Chars 1655 - 1747 [unfold~nameView~in~View;~destr...] 0.001 secs (0.001u,0.s)
+Chars 1749 - 1872 [destruct~~(negb~(isWide~(@deco...] 0. secs (0.u,0.s)
+Chars 1874 - 1976 [rewrite~Closed,~Bool.orb_false...] 0. secs (0.u,0.s)
+Chars 1978 - 2035 [apply~Bool.negb_true_iff~in~Sh...] 0. secs (0.u,0.s)
+Chars 2037 - 2095 [unfold~nameRowsAt~in~View;~rew...] 0. secs (0.u,0.s)
+Chars 2097 - 2172 [pose~proof~(narrow_word_eta~Na...] 0. secs (0.u,0.s)
+Chars 2174 - 2272 [destruct~(narrow_field_bounds~...] 0. secs (0.u,0.s)
+Chars 2274 - 2350 [assert~~(IndexWord~:~~~U~(W~(i...] 0. secs (0.u,0.s)
+Chars 2352 - 2353 [{] 0. secs (0.u,0.s)
+Chars 2354 - 2415 [rewrite~U_W,~Z.mod_small;~[~re...] 0.001 secs (0.001u,0.s)
+Chars 2416 - 2417 [}] 0. secs (0.u,0.s)
+Chars 2419 - 2493 [unfold~nameNodeAt~in~View;~~de...] 0.001 secs (0.001u,0.s)
+Chars 2495 - 2496 [-] 0. secs (0.u,0.s)
+Chars 2497 - 2546 [apply~Z.eqb_eq~in~AnonTag;~rew...] 0. secs (0.u,0.s)
+Chars 2550 - 2677 [destruct~~(nth_error~(nodes~(a...] 0.001 secs (0.001u,0.s)
+Chars 2681 - 2741 [cbn[option_map]~in~View;~injec...] 0. secs (0.u,0.s)
+Chars 2745 - 2824 [unfold~NullaryStore,~StoreRela...] 0. secs (0.u,0.s)
+Chars 2828 - 2908 [unfold~TierRelation~in~Persist...] 0.002 secs (0.002u,0.s)
+Chars 2912 - 2993 [specialize~(Forward~(W~(index~...] 0. secs (0.u,0.s)
+Chars 2997 - 3165 [specialize~(Forward~Row);~~cha...] 0.001 secs (0.001u,0.s)
+Chars 3169 - 3206 [rewrite~Eta~in~Forward;~exact~...] 0. secs (0.u,0.s)
+Chars 3208 - 3209 [-] 0. secs (0.u,0.s)
+Chars 3210 - 3257 [destruct~(tag~(@decode~NameKin...] 0.001 secs (0.001u,0.s)
+Chars 3261 - 3262 [+] 0. secs (0.u,0.s)
+Chars 3263 - 3310 [apply~Z.eqb_eq~in~StrTag;~rewr...] 0. secs (0.u,0.s)
+Chars 3316 - 3458 [destruct~~(nth_error~(nodes~(s...] 0.002 secs (0.002u,0.s)
+Chars 3464 - 3532 [cbn[option_map~fst~snd]~in~Vie...] 0. secs (0.u,0.s)
+Chars 3538 - 3635 [unfold~NameStringStore,~Finger...] 0. secs (0.u,0.s)
+Chars 3641 - 3721 [unfold~TierRelation~in~Persist...] 0.002 secs (0.002u,0.s)
+Chars 3727 - 3824 [specialize~(Forward~(W~(index~...] 0.001 secs (0.001u,0.s)
+Chars 3830 - 4002 [specialize~(Forward~Row);~~cha...] 0.001 secs (0.001u,0.s)
+Chars 4008 - 4045 [rewrite~Eta~in~Forward;~exact~...] 0. secs (0.u,0.s)
+Chars 4049 - 4050 [+] 0. secs (0.u,0.s)
+Chars 4051 - 4114 [destruct~(tag~(@decode~NameKin...] 0.001 secs (0.001u,0.s)
+Chars 4120 - 4167 [apply~Z.eqb_eq~in~NumTag;~rewr...] 0. secs (0.u,0.s)
+Chars 4173 - 4312 [destruct~~(nth_error~(nodes~(n...] 0.002 secs (0.002u,0.s)
+Chars 4318 - 4386 [cbn[option_map~fst~snd]~in~Vie...] 0. secs (0.u,0.s)
+Chars 4392 - 4489 [unfold~NameNumberStore,~Finger...] 0. secs (0.u,0.s)
+Chars 4495 - 4575 [unfold~TierRelation~in~Persist...] 0.002 secs (0.002u,0.s)
+Chars 4581 - 4675 [specialize~(Forward~(W~(index~...] 0. secs (0.u,0.s)
+Chars 4681 - 4847 [specialize~(Forward~Row);~~cha...] 0.001 secs (0.001u,0.s)
+Chars 4853 - 4890 [rewrite~Eta~in~Forward;~exact~...] 0. secs (0.u,0.s)
+Chars 4891 - 4895 [Qed.] 0.109 secs (0.107u,0.001s)
+Chars 4896 - 5047 [Theorem~view_injective~graph~m...] 0. secs (0.u,0.s)
+Chars 5048 - 5054 [Proof.] 0. secs (0.u,0.s)
+Chars 5056 - 5210 [intros~Stores~Closed~X~Y;~~pos...] 0.001 secs (0.001u,0.s)
+Chars 5212 - 5320 [apply~(decode_injective~NameKi...] 0.001 secs (0.001u,0.s)
+Chars 5321 - 5325 [Qed.] 0. secs (0.u,0.s)
+Chars 5326 - 5364 [End~AguaLArenaPersistentNameCa...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 5365 - 5432 [Print~Assumptions~AguaLArenaPe...] 0.23 secs (0.228u,0.001s)
+EXIT AguaLArenaPersistentNameCanonical 0; seconds 0.66; peakKiB 236332; minAvailableKiB 6509604
+COMPILED AguaLArenaPersistentNameCanonical SOURCE 2df0f0569805ee7db40bdb85192ff86d571dd752fd1c854f73f688c24efb345c OBJECT 8b26219336f9cd0edfd7f55876fbce94d8f2ae77ba451d99cd8648d2e5ad6fdc
+CHECK AguaLFrontPersistentNameEquality
+Chars 156 - 211 [From~Stdlib~Require~Import~ZAr...] 0.123 secs (0.102u,0.02s)
+Chars 212 - 465 [From~ConLeche~Require~Import~S...] 0.06 secs (0.045u,0.012s)
+Chars 466 - 690 [Import~X64Words~AguaL~AguaLAre...] 0. secs (0.u,0.s)
+Chars 691 - 710 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 711 - 736 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 737 - 777 [Module~AguaLFrontPersistentNam...] 0. secs (0.u,0.s)
+Chars 778 - 935 [Theorem~denotes_injective~grap...] 0. secs (0.u,0.s)
+Chars 936 - 942 [Proof.] 0. secs (0.u,0.s)
+Chars 944 - 1069 [intros~Stores~Closed;~~inducti...] 0.014 secs (0.013u,0.s)
+Chars 1071 - 1072 [-] 0. secs (0.u,0.s)
+Chars 1073 - 1107 [eapply~view_injective;~eassump...] 0. secs (0.u,0.s)
+Chars 1109 - 1110 [-] 0. secs (0.u,0.s)
+Chars 1111 - 1254 [match~goal~with~|~A:NameDenote...] 0. secs (0.u,0.s)
+Chars 1258 - 1292 [eapply~view_injective;~eassump...] 0. secs (0.u,0.s)
+Chars 1294 - 1295 [-] 0. secs (0.u,0.s)
+Chars 1296 - 1439 [match~goal~with~|~A:NameDenote...] 0. secs (0.u,0.s)
+Chars 1443 - 1648 [match~goal~with~|~A:nameView~g...] 0.014 secs (0.011u,0.001s)
+Chars 1652 - 1686 [eapply~view_injective;~eassump...] 0. secs (0.u,0.s)
+Chars 1687 - 1691 [Qed.] 0.011 secs (0.01u,0.s)
+Chars 1692 - 1840 [Theorem~handles_equal~graph~m~...] 0.001 secs (0.001u,0.s)
+Chars 1841 - 1847 [Proof.] 0. secs (0.u,0.s)
+Chars 1849 - 2045 [intros~Stores~Closed~[xf~X]~[y...] 0.001 secs (0.001u,0.s)
+Chars 2046 - 2050 [Qed.] 0. secs (0.u,0.s)
+Chars 2051 - 2234 [Theorem~comparison~graph~m~x~y...] 0. secs (0.u,0.s)
+Chars 2235 - 2241 [Proof.] 0. secs (0.u,0.s)
+Chars 2243 - 2295 [intros~Stores~Closed~X~Y;~dest...] 0. secs (0.u,0.s)
+Chars 2297 - 2298 [-] 0. secs (0.u,0.s)
+Chars 2299 - 2365 [apply~eqb_spec~in~Equal;~subst...] 0. secs (0.u,0.s)
+Chars 2369 - 2400 [destruct~X~as~[xf~X],~Y~as~[yf...] 0. secs (0.u,0.s)
+Chars 2404 - 2603 [pose~proof~~(name_denotes_uniq...] 0. secs (0.u,0.s)
+Chars 2607 - 2692 [apply~(f_equal~nameToSyntax)~i...] 0. secs (0.u,0.s)
+Chars 2694 - 2695 [-] 0. secs (0.u,0.s)
+Chars 2696 - 2754 [symmetry;~apply~Syntax.Name_eq...] 0. secs (0.u,0.s)
+Chars 2758 - 2885 [pose~proof~(handles_equal~grap...] 0. secs (0.u,0.s)
+Chars 2886 - 2890 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 2891 - 2928 [End~AguaLFrontPersistentNameEq...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 2929 - 2991 [Print~Assumptions~AguaLFrontPe...] 0.226 secs (0.221u,0.004s)
+EXIT AguaLFrontPersistentNameEquality 0; seconds 0.55; peakKiB 233780; minAvailableKiB 6444504
+COMPILED AguaLFrontPersistentNameEquality SOURCE 1d0d9f04fa42214784a099c1b34772f9efd74981b61bb1d605d0cbe52397b850 OBJECT dbb7eba44469244c890ee821784b3ecdd44aa8034bf08aa50f7fd0460029c1a2
+CHECK AguaLFrontInductiveConstructorSearch
+Chars 140 - 207 [From~Stdlib~Require~Import~Lis...] 0.103 secs (0.085u,0.017s)
+Chars 208 - 262 [From~ConLeche~Require~Import~S...] 0.036 secs (0.027u,0.009s)
+Chars 263 - 301 [Import~ListNotations~Syntax~Sc...] 0. secs (0.u,0.s)
+Chars 302 - 327 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 328 - 372 [Module~AguaLFrontInductiveCons...] 0. secs (0.u,0.s)
+Chars 373 - 428 [Lemma~name_eqb_symmetric~a~b~:...] 0. secs (0.u,0.s)
+Chars 429 - 435 [Proof.] 0. secs (0.u,0.s)
+Chars 437 - 537 [destruct~(Name_eqb~a~b)~eqn:Sa...] 0.001 secs (0.001u,0.s)
+Chars 539 - 605 [apply~Name_eqb_neq~in~Same;~sy...] 0. secs (0.u,0.s)
+Chars 606 - 610 [Qed.] 0. secs (0.u,0.s)
+Chars 611 - 825 [Fixpoint~sourceLastIndex~targe...] 0. secs (0.u,0.s)
+Chars 826 - 932 [Theorem~source_index_bound~tar...] 0. secs (0.u,0.s)
+Chars 933 - 939 [Proof.] 0. secs (0.u,0.s)
+Chars 941 - 1023 [revert~index;~induction~names~...] 0. secs (0.u,0.s)
+Chars 1025 - 1111 [cbn[sourceLastIndex]~in~Found;...] 0. secs (0.u,0.s)
+Chars 1113 - 1114 [-] 0. secs (0.u,0.s)
+Chars 1115 - 1183 [injection~Found~as~<-;~cbn[len...] 0.001 secs (0.001u,0.s)
+Chars 1185 - 1186 [-] 0. secs (0.u,0.s)
+Chars 1187 - 1271 [destruct~(Name_eqb~name~target...] 0. secs (0.u,0.s)
+Chars 1272 - 1276 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1277 - 1442 [Theorem~source_index_snoc~targ...] 0. secs (0.u,0.s)
+Chars 1443 - 1449 [Proof.] 0. secs (0.u,0.s)
+Chars 1451 - 1564 [induction~names~as~[|~first~re...] 0.001 secs (0.001u,0.s)
+Chars 1566 - 1672 [rewrite~IH;~destruct~(Name_eqb...] 0.001 secs (0.001u,0.s)
+Chars 1673 - 1677 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1678 - 1773 [Definition~selected~index~reco...] 0.002 secs (0.002u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLFrontInductiveConstructorSearch.v", line 31, characters 0-95:
+Error:
+The following term contains unresolved implicit arguments:
+  (fun (index : option nat) (records : list ?A) =>
+   match index as index0 return option ?T@{i0:=index0} with
+   | Some i => nth_error records i
+   | None => None
+   end)
+More precisely: 
+- ?A: Cannot infer the implicit parameter A of nth_error whose type is 
+  "Type" in environment:
+  index : option nat
+- ?T: Cannot infer ?T in the partial instance
+  "option ?T@{index:=index; i0:=index}" found for the type of this
+  pattern-matching problem in environment:
+  index, i0 : option nat
+
+EXIT AguaLFrontInductiveConstructorSearch 1; seconds 0.21; peakKiB 156456; minAvailableKiB 6628692
+CHECK AguaLFrontInductiveConstructorSearch
+Chars 140 - 207 [From~Stdlib~Require~Import~Lis...] 0.097 secs (0.077u,0.019s)
+Chars 208 - 262 [From~ConLeche~Require~Import~S...] 0.034 secs (0.029u,0.004s)
+Chars 263 - 301 [Import~ListNotations~Syntax~Sc...] 0. secs (0.u,0.s)
+Chars 302 - 327 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 328 - 372 [Module~AguaLFrontInductiveCons...] 0. secs (0.u,0.s)
+Chars 373 - 428 [Lemma~name_eqb_symmetric~a~b~:...] 0. secs (0.u,0.s)
+Chars 429 - 435 [Proof.] 0. secs (0.u,0.s)
+Chars 437 - 537 [destruct~(Name_eqb~a~b)~eqn:Sa...] 0.001 secs (0.001u,0.s)
+Chars 539 - 605 [apply~Name_eqb_neq~in~Same;~sy...] 0. secs (0.u,0.s)
+Chars 606 - 610 [Qed.] 0. secs (0.u,0.s)
+Chars 611 - 825 [Fixpoint~sourceLastIndex~targe...] 0. secs (0.u,0.s)
+Chars 826 - 932 [Theorem~source_index_bound~tar...] 0. secs (0.u,0.s)
+Chars 933 - 939 [Proof.] 0. secs (0.u,0.s)
+Chars 941 - 1023 [revert~index;~induction~names~...] 0. secs (0.u,0.s)
+Chars 1025 - 1111 [cbn[sourceLastIndex]~in~Found;...] 0. secs (0.u,0.s)
+Chars 1113 - 1114 [-] 0. secs (0.u,0.s)
+Chars 1115 - 1183 [injection~Found~as~<-;~cbn[len...] 0.001 secs (0.001u,0.s)
+Chars 1185 - 1186 [-] 0. secs (0.u,0.s)
+Chars 1187 - 1271 [destruct~(Name_eqb~name~target...] 0. secs (0.u,0.s)
+Chars 1272 - 1276 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1277 - 1442 [Theorem~source_index_snoc~targ...] 0. secs (0.u,0.s)
+Chars 1443 - 1449 [Proof.] 0. secs (0.u,0.s)
+Chars 1451 - 1564 [induction~names~as~[|~first~re...] 0.001 secs (0.001u,0.s)
+Chars 1566 - 1672 [rewrite~IH;~destruct~(Name_eqb...] 0.001 secs (0.001u,0.s)
+Chars 1673 - 1677 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1678 - 1789 [Definition~selected~{A~:~Type}...] 0. secs (0.u,0.s)
+Chars 1790 - 1957 [Theorem~source_constructor~tar...] 0. secs (0.u,0.s)
+Chars 1958 - 1964 [Proof.] 0. secs (0.u,0.s)
+Chars 1966 - 2106 [revert~records;~induction~name...] 0.001 secs (0.001u,0.s)
+Chars 2108 - 2156 [cbn[length]~in~Length;~injecti...] 0. secs (0.u,0.s)
+Chars 2158 - 2227 [cbn[ExportC.findLastCtor~sourc...] 0. secs (0.u,0.s)
+Chars 2229 - 2300 [destruct~(sourceLastIndex~targ...] 0. secs (0.u,0.s)
+Chars 2302 - 2303 [-] 0. secs (0.u,0.s)
+Chars 2304 - 2371 [destruct~(nth_error~records~in...] 0. secs (0.u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLFrontInductiveConstructorSearch.v", line 39, characters 56-67:
+Error:
+In environment
+target, name : Name
+rest : list Name
+index : nat
+Found : sourceLastIndex target rest = Some index
+IH :
+  forall records : list IndCtorRec,
+  length rest = length records ->
+  ExportC.findLastCtor target rest records = selected (Some index) records
+record : IndCtorRec
+records : list IndCtorRec
+Length : length rest = length records
+value : IndCtorRec
+Read : nth_error records index = Some value
+Unable to unify "nth_error (record :: records) (S index)" with 
+"Some value".
+
+EXIT AguaLFrontInductiveConstructorSearch 1; seconds 0.21; peakKiB 159736; minAvailableKiB 6632128
+CHECK AguaLFrontInductiveConstructorSearch
+Chars 140 - 207 [From~Stdlib~Require~Import~Lis...] 0.095 secs (0.077u,0.017s)
+Chars 208 - 262 [From~ConLeche~Require~Import~S...] 0.034 secs (0.032u,0.002s)
+Chars 263 - 301 [Import~ListNotations~Syntax~Sc...] 0. secs (0.u,0.s)
+Chars 302 - 327 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 328 - 372 [Module~AguaLFrontInductiveCons...] 0. secs (0.u,0.s)
+Chars 373 - 428 [Lemma~name_eqb_symmetric~a~b~:...] 0. secs (0.u,0.s)
+Chars 429 - 435 [Proof.] 0. secs (0.u,0.s)
+Chars 437 - 537 [destruct~(Name_eqb~a~b)~eqn:Sa...] 0.001 secs (0.001u,0.s)
+Chars 539 - 605 [apply~Name_eqb_neq~in~Same;~sy...] 0. secs (0.u,0.s)
+Chars 606 - 610 [Qed.] 0. secs (0.u,0.s)
+Chars 611 - 825 [Fixpoint~sourceLastIndex~targe...] 0. secs (0.u,0.s)
+Chars 826 - 932 [Theorem~source_index_bound~tar...] 0. secs (0.u,0.s)
+Chars 933 - 939 [Proof.] 0. secs (0.u,0.s)
+Chars 941 - 1023 [revert~index;~induction~names~...] 0. secs (0.u,0.s)
+Chars 1025 - 1111 [cbn[sourceLastIndex]~in~Found;...] 0. secs (0.u,0.s)
+Chars 1113 - 1114 [-] 0. secs (0.u,0.s)
+Chars 1115 - 1183 [injection~Found~as~<-;~cbn[len...] 0.001 secs (0.001u,0.s)
+Chars 1185 - 1186 [-] 0. secs (0.u,0.s)
+Chars 1187 - 1271 [destruct~(Name_eqb~name~target...] 0. secs (0.u,0.s)
+Chars 1272 - 1276 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1277 - 1442 [Theorem~source_index_snoc~targ...] 0. secs (0.u,0.s)
+Chars 1443 - 1449 [Proof.] 0. secs (0.u,0.s)
+Chars 1451 - 1564 [induction~names~as~[|~first~re...] 0.001 secs (0.001u,0.s)
+Chars 1566 - 1672 [rewrite~IH;~destruct~(Name_eqb...] 0.001 secs (0.001u,0.s)
+Chars 1673 - 1677 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1678 - 1789 [Definition~selected~{A~:~Type}...] 0. secs (0.u,0.s)
+Chars 1790 - 1957 [Theorem~source_constructor~tar...] 0. secs (0.u,0.s)
+Chars 1958 - 1964 [Proof.] 0. secs (0.u,0.s)
+Chars 1966 - 2106 [revert~records;~induction~name...] 0.001 secs (0.001u,0.s)
+Chars 2108 - 2156 [cbn[length]~in~Length;~injecti...] 0. secs (0.u,0.s)
+Chars 2158 - 2227 [cbn[ExportC.findLastCtor~sourc...] 0. secs (0.u,0.s)
+Chars 2229 - 2300 [destruct~(sourceLastIndex~targ...] 0. secs (0.u,0.s)
+Chars 2302 - 2303 [-] 0. secs (0.u,0.s)
+Chars 2304 - 2399 [destruct~(nth_error~records~in...] 0. secs (0.u,0.s)
+Chars 2403 - 2466 [pose~proof~(source_index_bound...] 0. secs (0.u,0.s)
+Chars 2470 - 2503 [apply~nth_error_None~in~Read;~...] 0.007 secs (0.006u,0.s)
+Chars 2505 - 2506 [-] 0. secs (0.u,0.s)
+Chars 2507 - 2590 [rewrite~(name_eqb_symmetric~na...] 0.002 secs (0.002u,0.s)
+Chars 2591 - 2595 [Qed.] 0.003 secs (0.003u,0.s)
+Chars 2596 - 2637 [End~AguaLFrontInductiveConstru...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 2638 - 2712 [Print~Assumptions~AguaLFrontIn...] 0.186 secs (0.179u,0.004s)
+EXIT AguaLFrontInductiveConstructorSearch 0; seconds 0.44; peakKiB 202740; minAvailableKiB 6592312
+COMPILED AguaLFrontInductiveConstructorSearch SOURCE 14c60c0db7f1a8f7d9c0db4e836f35b363fd875abeb51334cff7d0e42eb959df OBJECT 068bf6c02a62fb954dc44b5273ca314b0ea125957886921010f1746245c34e62
+CHECK AguaLFrontInductiveNameVectorSearch
+Chars 148 - 229 [From~Stdlib~Require~Import~Lis...] 0.124 secs (0.109u,0.015s)
+Chars 230 - 465 [From~ConLeche~Require~Import~S...] 0.065 secs (0.051u,0.014s)
+Chars 466 - 686 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 687 - 706 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 707 - 732 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 733 - 776 [Module~AguaLFrontInductiveName...] 0. secs (0.u,0.s)
+Chars 777 - 940 [Definition~NameVector~m~base~n...] 0.001 secs (0.001u,0.s)
+Chars 941 - 1039 [Theorem~vector_prefix~m~base~n...] 0. secs (0.u,0.s)
+Chars 1040 - 1046 [Proof.] 0. secs (0.u,0.s)
+Chars 1048 - 1178 [intros~Vector~index~value~Foun...] 0.001 secs (0.001u,0.s)
+Chars 1179 - 1183 [Qed.] 0. secs (0.u,0.s)
+Chars 1184 - 1414 [Theorem~physical_source~graph~...] 0. secs (0.u,0.s)
+Chars 1415 - 1421 [Proof.] 0. secs (0.u,0.s)
+Chars 1423 - 1509 [intros~Stores~Closed~Target;~i...] 0. secs (0.u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLFrontInductiveNameVectorSearch.v", line 22, characters 9-19:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "/tmp/conagua-front-put-corrected/AguaLFrontInductiveNameVectorSearch.v", line 22, characters 9-19:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "/tmp/conagua-front-put-corrected/AguaLFrontInductiveNameVectorSearch.v", line 22, characters 9-19:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+Chars 1511 - 1577 [rewrite~app_length;~cbn[length...] 0. secs (0.u,0.s)
+Chars 1579 - 1675 [assert~~(Current~:~~~FrontName...] 0. secs (0.u,0.s)
+Chars 1677 - 1678 [{] 0. secs (0.u,0.s)
+Chars 1679 - 1755 [apply~Vector;~rewrite~nth_erro...] 0.001 secs (0.001u,0.s)
+Chars 1756 - 1757 [}] 0. secs (0.u,0.s)
+Chars 1759 - 1850 [rewrite~(comparison~graph~m~_~...] 0. secs (0.u,0.s)
+Chars 1852 - 1947 [destruct~(Syntax.Name_eqb~x~na...] 0. secs (0.u,0.s)
+Chars 1948 - 1952 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1953 - 1993 [End~AguaLFrontInductiveNameVec...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 1994 - 2064 [Print~Assumptions~AguaLFrontIn...] 0.205 secs (0.198u,0.006s)
+EXIT AguaLFrontInductiveNameVectorSearch 0; seconds 0.49; peakKiB 242960; minAvailableKiB 6523176
+COMPILED AguaLFrontInductiveNameVectorSearch SOURCE 02256ea98de65771f83b3f373357f0e1dfb40758fbacfcb4369b850f078da387 OBJECT b3e0e3c3817a7d02f01d6e2d98ebb39b38d0debaf51c22336d750cc3ec8fd642

@@ -1,0 +1,115 @@
+CHECK AguaCheckerFrontInductiveFindLast
+Chars 1 - 68 [From~Stdlib~Require~Import~Lis...] 0.12 secs (0.106u,0.013s)
+Chars 69 - 266 [From~ConLeche~Require~Import~X...] 0.041 secs (0.03u,0.01s)
+Chars 267 - 405 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 406 - 430 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 431 - 450 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 451 - 476 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 477 - 565 [Theorem~checker_inductive_find...] 0. secs (0.u,0.s)
+Chars 566 - 572 [Proof.] 0. secs (0.u,0.s)
+Chars 573 - 596 [vm_compute;~reflexivity.] 0.028 secs (0.028u,0.s)
+Chars 597 - 601 [Qed.] 0.005 secs (0.005u,0.s)
+Chars 602 - 715 [Theorem~checker_inductive_find...] 0.001 secs (0.001u,0.s)
+Chars 716 - 722 [Proof.] 0. secs (0.u,0.s)
+Chars 723 - 795 [rewrite~<-~checker_inductive_f...] 1.027 secs (1.018u,0.008s)
+Chars 796 - 800 [Qed.] 0.004 secs (0.004u,0.s)
+Chars 801 - 863 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 864 - 1299 [Theorem~checker_inductive_find...] 0.001 secs (0.u,0.s)
+Chars 1300 - 1306 [Proof.] 0. secs (0.u,0.s)
+Chars 1308 - 1534 [intros~Bound~Run;~~destruct~~~...] 0. secs (0.u,0.s)
+Chars 1536 - 1603 [pose~proof~(natural~_~_~_~_~_~...] 0. secs (0.u,0.s)
+Chars 1605 - 1712 [destruct~(lastIndex~(heap~s)~b...] 0.001 secs (0.001u,0.s)
+Chars 1713 - 1717 [Qed.] 0.001 secs (0.001u,0.s)
+Closed under the global context
+Chars 1718 - 1764 [Print~Assumptions~checker_indu...] 0.516 secs (0.508u,0.007s)
+EXIT AguaCheckerFrontInductiveFindLast 0; seconds 1.80; peakKiB 297044; minAvailableKiB 6424472
+COMPILED AguaCheckerFrontInductiveFindLast SOURCE 00b2759eebfaf424fda776e751a5a731ef2110f37ad779943c8cabe242976696 OBJECT 96580782749a42d66f493056c9b023e0a0d2ec4e21bb8fe71fe33e41f7b60231
+CHECK AguaCheckerFrontInductiveConstructorLookup
+Chars 1 - 82 [From~Stdlib~Require~Import~Lis...] 0.118 secs (0.1u,0.017s)
+Chars 83 - 478 [From~ConLeche~Require~Import~S...] 0.098 secs (0.08u,0.016s)
+Chars 479 - 781 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 782 - 806 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 807 - 826 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 827 - 852 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 853 - 915 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 916 - 1770 [Theorem~checker_inductive_cons...] 0.002 secs (0.002u,0.s)
+Chars 1771 - 1777 [Proof.] 0. secs (0.u,0.s)
+Chars 1779 - 1838 [intros~Stores~Closed~Target~Na...] 0. secs (0.u,0.s)
+Chars 1840 - 1968 [destruct~~(checker_inductive_f...] 0. secs (0.u,0.s)
+Chars 1970 - 2069 [rewrite~~(physical_source~grap...] 0. secs (0.u,0.s)
+Chars 2071 - 2139 [pose~proof~(source_constructor...] 0. secs (0.u,0.s)
+Chars 2141 - 2217 [split;~~[~exact~Final~~|~destr...] 0.001 secs (0.u,0.s)
+Chars 2219 - 2220 [-] 0. secs (0.u,0.s)
+Chars 2221 - 2276 [destruct~(nth_error~records~in...] 0. secs (0.u,0.s)
+Chars 2280 - 2281 [+] 0. secs (0.u,0.s)
+Chars 2282 - 2376 [right;~exists~index,record;~sp...] 0. secs (0.u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaCheckerFrontInductiveConstructorLookup.v", line 30, characters 86-94:
+Error:
+In environment
+graph : nameGraph
+fuel : nat
+s : state
+base, target : word
+name : Name
+names : list Name
+ctorBase : word
+records : list ScanTypes.IndCtorRec
+returned : list word
+final : state
+Stores : NameStores graph (heap s)
+Closed : nameScratchOpen graph = false
+Target : FrontNameMeaning (heap s) target name
+Names : NameVector (heap s) base names
+Records : CtorVector (heap s) ctorBase records
+Length : Datatypes.length names = Datatypes.length records
+Bound : Z.of_nat (Datatypes.length names) < wordModulus
+Run :
+  invoke AguaCheckerSourceProgram (exec AguaCheckerSourceProgram fuel)
+    "ifl_find_last" [base; target; W (Z.of_nat (Datatypes.length names))] s =
+  Ok (returned, final)
+Final : final = s
+index : nat
+Found : sourceLastIndex name names = Some index
+Returned : returned = [W 1; W (Z.of_nat index)]
+Greatest :
+  Last (heap s) base target (Datatypes.length names)
+    (lastIndex (heap s) base target (Datatypes.length names))
+Selected :
+  ExportC.findLastCtor name names records = selected (Some index) records
+record : ScanTypes.IndCtorRec
+Record : nth_error records index = Some record
+The term "Selected" has type
+ "ExportC.findLastCtor name names records = selected (Some index) records"
+while it is expected to have type
+ "ExportC.findLastCtor name names records = Some record".
+
+EXIT AguaCheckerFrontInductiveConstructorLookup 1; seconds 0.30; peakKiB 232524; minAvailableKiB 6505652
+CHECK AguaCheckerFrontInductiveConstructorLookup
+Chars 1 - 82 [From~Stdlib~Require~Import~Lis...] 0.118 secs (0.111u,0.007s)
+Chars 83 - 478 [From~ConLeche~Require~Import~S...] 0.096 secs (0.087u,0.008s)
+Chars 479 - 781 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 782 - 806 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 807 - 826 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 827 - 852 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 853 - 915 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 916 - 1770 [Theorem~checker_inductive_cons...] 0.002 secs (0.002u,0.s)
+Chars 1771 - 1777 [Proof.] 0. secs (0.u,0.s)
+Chars 1779 - 1838 [intros~Stores~Closed~Target~Na...] 0. secs (0.u,0.s)
+Chars 1840 - 1968 [destruct~~(checker_inductive_f...] 0. secs (0.u,0.s)
+Chars 1970 - 2069 [rewrite~~(physical_source~grap...] 0. secs (0.u,0.s)
+Chars 2071 - 2139 [pose~proof~(source_constructor...] 0. secs (0.u,0.s)
+Chars 2141 - 2217 [split;~~[~exact~Final~~|~destr...] 0.001 secs (0.001u,0.s)
+Chars 2219 - 2220 [-] 0. secs (0.u,0.s)
+Chars 2221 - 2276 [destruct~(nth_error~records~in...] 0. secs (0.u,0.s)
+Chars 2280 - 2281 [+] 0. secs (0.u,0.s)
+Chars 2282 - 2428 [cbn[selected]~in~Selected;~rew...] 0. secs (0.u,0.s)
+Chars 2434 - 2483 [rewrite~Final;~exact~(Records~...] 0. secs (0.u,0.s)
+Chars 2487 - 2488 [+] 0. secs (0.u,0.s)
+Chars 2489 - 2587 [pose~proof~(source_index_bound...] 0.004 secs (0.003u,0.s)
+Chars 2589 - 2590 [-] 0. secs (0.u,0.s)
+Chars 2591 - 2634 [left;~split;~[~exact~Returned~...] 0. secs (0.u,0.s)
+Chars 2635 - 2639 [Qed.] 0.002 secs (0.002u,0.s)
+Closed under the global context
+Chars 2640 - 2695 [Print~Assumptions~checker_indu...] 0.5 secs (0.492u,0.008s)
+EXIT AguaCheckerFrontInductiveConstructorLookup 0; seconds 0.81; peakKiB 289080; minAvailableKiB 6456568
+COMPILED AguaCheckerFrontInductiveConstructorLookup SOURCE 01fc4c26092887d6262e31c6bdd72a7fa146f4dd18b37938707bca6fcf6786f7 OBJECT 1599d8df8178b03a7889bf93084786303ce582b3b83db0018e8e6318a0c6077b
