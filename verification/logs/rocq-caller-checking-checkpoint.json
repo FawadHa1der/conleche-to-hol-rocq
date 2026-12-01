@@ -1,0 +1,34 @@
+{
+  "recorded_utc": "2026-12-01T23:03:08.162166+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourcePromiseCheckingInstruction",
+    "SourcePromiseCallerForeign",
+    "SourcePromiseCallerChecking",
+    "SourcePromiseTakeResumed",
+    "SourcePromiseCallerResolverTicks",
+    "SourcePromiseCallerResolverFinish"
+  ],
+  "files": {
+    "rocq/SourcePromiseCheckingInstruction.v": "cd35d401522c46e7a2980d11837354d38a55d86d705327d98c0b1ba6d4973114",
+    "rocq/SourcePromiseCallerForeign.v": "8c1b83ab6a35b641b441a409ddbebd76343f2810264fc1517f9814a10363c2cc",
+    "rocq/SourcePromiseCallerChecking.v": "621dd4e53fc7432a1efd2c0d7c21435be295845b8d7d4c67cf7fbb70440e8fc1",
+    "rocq/SourcePromiseTakeResumed.v": "3bbcf587ff1abcaa4a15990de1d052f40a3f45b5d150a20fe522670c7ef19531",
+    "rocq/SourcePromiseCallerResolverTicks.v": "3e3250ce27574c762baaea4bb1fa393e1f54f8c29dbf6b48fe85bd57015b66ab",
+    "rocq/SourcePromiseCallerResolverFinish.v": "e4f5cd815ce5db16046107016449492175ab04f2312e989fd9d7ce40af9d858f"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "scope": "Literal worker checking and the actual own-promise resolver are now connected in one initialized caller execution after a true tryTake return. Foreign caller instructions carry their actual invoke/tick/return updates and preserve the suspended caller pending state. Actual constant/table query replies drive the worker program; claim ownership and original promise freshness are derived through their interleaving. Successful claim consumption clears the pending call, every real resolver tick retains the complete caller pending function, and completed resolution enters goodB with its computed payload while deriving availability for subsequent record publication from initialized history. No assumed call availability, fresh final promise, expected reply or independently selected shared trace is required at this endpoint. Constructive finite resolver progress does not assert fairness. Actual goodB completion, publication/commit handshake/release, persistent marking, whole worker/commit/task control, corrected live reporting integration, cleanup/drain/native effects and final recursive audit remain open; full_port_complete remains false.",
+  "acceptance": "Separate kernel audit of all6 additions with exact4034 prior pairs and703 libraries required; final recursive audit remains.",
+  "audit": "All6 new modules independently kernel-checked with exact4034-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4040,
+    "new_targets": 6,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-caller-checking-closure-checkpoint.json"
+  }
+}
