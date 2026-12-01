@@ -1,0 +1,51 @@
+{
+  "recorded_utc": "2026-12-01T15:23:32.803214+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourcePromiseWaitPreludeReceipt",
+    "SourcePromiseWaitDone",
+    "SourcePromiseWaitDoneReceipt",
+    "SourcePromiseFullAcquire",
+    "SourcePromiseFullCaller",
+    "SourcePromiseFullFoundation",
+    "SourcePromiseCommitState",
+    "SourcePromiseAcceptedCommit",
+    "SourcePromiseSchedulerTraceJoin",
+    "SourcePromiseAcceptedTrace",
+    "SourcePromiseAcceptedFold",
+    "SourcePromiseAcceptedDelivered",
+    "SourcePromiseAcceptedFoundation"
+  ],
+  "files": {
+    "rocq/SourcePromiseWaitPreludeReceipt.v": "8c42287c1c9fab95d913202c1b6c1f954152c201c4f916b62e11298a16cee500",
+    "rocq/SourcePromiseWaitDone.v": "9079eda2698e107fe28b317c0c45ac3618b1afdcfd90ce5534eecda088724bca",
+    "rocq/SourcePromiseWaitDoneReceipt.v": "4769e77f00afa2d7098700e67863667d38ecd7976cc967faa215d15c5b2f0512",
+    "rocq/SourcePromiseFullAcquire.v": "07c0403443b209e849ec7a0ea434bd67c7075e20483e40acef2c5b4a6186a32a",
+    "rocq/SourcePromiseFullCaller.v": "a244cd23d896f6facadc90e0253aba3692ca6397c9eb727c05a50eaa807edb32",
+    "rocq/SourcePromiseFullFoundation.v": "40e3a69666be972cd6e3d919a8dbf43054e9afd472d8a7d513d7477d0014f410",
+    "rocq/SourcePromiseCommitState.v": "6e48a88f49a390443ea1d4641171f09fc10e5169e7d178368f89f650639a5e27",
+    "rocq/SourcePromiseAcceptedCommit.v": "20f1737b9ccad92eddfc026f5a56009ab5601308c46bc3a8e8251c5eaace28bf",
+    "rocq/SourcePromiseSchedulerTraceJoin.v": "5776af115c4c87e8e4eb00f8b2bbf8c735aab1401af9987df83dc38f8bd61dc1",
+    "rocq/SourcePromiseAcceptedTrace.v": "dd031f78482f15eefbf1e978e3dc93d5213561e47f707fa1e0f1db3c14909d83",
+    "rocq/SourcePromiseAcceptedFold.v": "5614876e3a6abd70138fa9cb47a70b1f050e8ed940272b6f23a6717010fe3a15",
+    "rocq/SourcePromiseAcceptedDelivered.v": "46f04c83cb5e9828b41c25c7544940a64aea7e65639407dfc9dd4d7182c4b864",
+    "rocq/SourcePromiseAcceptedFoundation.v": "cdb68ff5b5a2fbb1e950d7a8dce4b5531d8086732a9e5ea215170147d99a797b"
+  },
+  "transcription_files": {},
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-ordered-commit-foundation-local-build.log",
+  "local_build_log_sha256": "e009d17b1199a8e2210ee0bf5f0107137be892a24fe4cf53cd74a11708f06fc1",
+  "scope": "Complete literal acquisition now follows first peek/claim/self-install or the complete waitDone prefix and any finite number of actual sleep/reacquire iterations. Immediate waitDone returns and final iteration returns derive their packets from the actual initialized record history; no wakeup, fairness or termination premise is added. Successive commit acquisitions thread the actual shared state, live references, self statistics and commit counters. The accepting source value path checks each predicted counter, delivered index, good flag and successful worker result in order. It constructs its packet vector and one shared effect trace; exact delivery and equality with the packet-consuming commit fold are derived rather than separate caller premises. Together with final monitored checks, this actual initialized accepting path reaches the constructed primitive foundation under the explicit upstream primitive-core/metatheory parameters. The operational acquisition relation still includes its actual shared effect trace; lowering complete source worker/commit control into those effects, all rejection/reporting/cleanup paths, prediction/task initialization, arbitrary fine-grained promise resolver interleaving, cancellation/stop/drain/abandonment, cache/exclusivity/marking/native effects, actual artifact correspondence, remaining HOL closure and fresh integrated recursive audits remain required. Full-port completion remains false.",
+  "local_compiler_note": "All13 new targets locally compiled using pinned native Rocq9.2/OCaml5.4.1 with byte-identical retained Linux proof libraries;12GiB RSS threshold/20% host free-memory floor/o=1. Independent kernel audit and exact controlled rebuild remain required.",
+  "audit": "All13 new modules independently kernel-checked with exact3933-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3946,
+    "new_targets": 13,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-ordered-commit-foundation-closure-checkpoint.json"
+  }
+}

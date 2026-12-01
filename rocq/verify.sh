@@ -3991,6 +3991,19 @@ coqc -R . ConLeche SourcePromiseSchedulerTrace.v
 coqc -R . ConLeche SourcePromiseSchedulerCaller.v
 coqc -R . ConLeche SourcePromiseSchedulerFoundation.v
 coqc -R . ConLeche SourcePromiseSchedulerInvariant.v
+coqc -R . ConLeche SourcePromiseWaitPreludeReceipt.v
+coqc -R . ConLeche SourcePromiseWaitDone.v
+coqc -R . ConLeche SourcePromiseWaitDoneReceipt.v
+coqc -R . ConLeche SourcePromiseFullAcquire.v
+coqc -R . ConLeche SourcePromiseFullCaller.v
+coqc -R . ConLeche SourcePromiseFullFoundation.v
+coqc -R . ConLeche SourcePromiseCommitState.v
+coqc -R . ConLeche SourcePromiseAcceptedCommit.v
+coqc -R . ConLeche SourcePromiseSchedulerTraceJoin.v
+coqc -R . ConLeche SourcePromiseAcceptedTrace.v
+coqc -R . ConLeche SourcePromiseAcceptedFold.v
+coqc -R . ConLeche SourcePromiseAcceptedDelivered.v
+coqc -R . ConLeche SourcePromiseAcceptedFoundation.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7925,6 +7938,19 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePromiseSchedulerTrace \
   ConLeche.SourcePromiseSchedulerCaller \
   ConLeche.SourcePromiseSchedulerFoundation \
-  ConLeche.SourcePromiseSchedulerInvariant
+  ConLeche.SourcePromiseSchedulerInvariant \
+  ConLeche.SourcePromiseWaitPreludeReceipt \
+  ConLeche.SourcePromiseWaitDone \
+  ConLeche.SourcePromiseWaitDoneReceipt \
+  ConLeche.SourcePromiseFullAcquire \
+  ConLeche.SourcePromiseFullCaller \
+  ConLeche.SourcePromiseFullFoundation \
+  ConLeche.SourcePromiseCommitState \
+  ConLeche.SourcePromiseAcceptedCommit \
+  ConLeche.SourcePromiseSchedulerTraceJoin \
+  ConLeche.SourcePromiseAcceptedTrace \
+  ConLeche.SourcePromiseAcceptedFold \
+  ConLeche.SourcePromiseAcceptedDelivered \
+  ConLeche.SourcePromiseAcceptedFoundation
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
