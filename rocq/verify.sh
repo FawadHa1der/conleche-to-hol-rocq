@@ -4004,6 +4004,15 @@ coqc -R . ConLeche SourcePromiseAcceptedTrace.v
 coqc -R . ConLeche SourcePromiseAcceptedFold.v
 coqc -R . ConLeche SourcePromiseAcceptedDelivered.v
 coqc -R . ConLeche SourcePromiseAcceptedFoundation.v
+coqc -R . ConLeche SourcePromiseCommitInitial.v
+coqc -R . ConLeche SourcePromiseCommitProgram.v
+coqc -R . ConLeche SourcePromiseCommitInterpreter.v
+coqc -R . ConLeche SourcePromiseCommitProgramFold.v
+coqc -R . ConLeche SourcePromiseCommitInterpreted.v
+coqc -R . ConLeche SourcePromiseInterpretedFoundation.v
+coqc -R . ConLeche SourceLiveReferenceReads.v
+coqc -R . ConLeche SourceLiveReferenceReport.v
+coqc -R . ConLeche SourceParallelInstallHeartbeat.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7951,6 +7960,15 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePromiseAcceptedTrace \
   ConLeche.SourcePromiseAcceptedFold \
   ConLeche.SourcePromiseAcceptedDelivered \
-  ConLeche.SourcePromiseAcceptedFoundation
+  ConLeche.SourcePromiseAcceptedFoundation \
+  ConLeche.SourcePromiseCommitInitial \
+  ConLeche.SourcePromiseCommitProgram \
+  ConLeche.SourcePromiseCommitInterpreter \
+  ConLeche.SourcePromiseCommitProgramFold \
+  ConLeche.SourcePromiseCommitInterpreted \
+  ConLeche.SourcePromiseInterpretedFoundation \
+  ConLeche.SourceLiveReferenceReads \
+  ConLeche.SourceLiveReferenceReport \
+  ConLeche.SourceParallelInstallHeartbeat
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
