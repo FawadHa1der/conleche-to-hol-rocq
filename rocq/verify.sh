@@ -4026,6 +4026,36 @@ coqc -R . ConLeche SourcePromiseArrayProjection.v
 coqc -R . ConLeche SourcePromiseConcurrentWorker.v
 coqc -R . ConLeche SourcePromiseFinePhase.v
 coqc -R . ConLeche SourcePromiseFineInvariant.v
+coqc -R . ConLeche SourcePromiseFineHistory.v
+coqc -R . ConLeche SourcePromiseFineHistoryLater.v
+coqc -R . ConLeche SourcePromiseFineGlobalExecution.v
+coqc -R . ConLeche SourcePromiseFineGlobalInvariant.v
+coqc -R . ConLeche SourcePromiseFineGlobalTrace.v
+coqc -R . ConLeche SourcePromiseFineRecordAction.v
+coqc -R . ConLeche SourcePromiseFineSchedulerExecution.v
+coqc -R . ConLeche SourcePromiseFineSchedulerProjection.v
+coqc -R . ConLeche SourcePromiseFineSchedulerTrace.v
+coqc -R . ConLeche SourcePromiseFineSchedulerTraceJoin.v
+coqc -R . ConLeche SourcePromiseFinePacketReceipt.v
+coqc -R . ConLeche SourcePromiseFineSelfReceipt.v
+coqc -R . ConLeche SourcePromiseFineAcquireReceipt.v
+coqc -R . ConLeche SourcePromiseFineWaitReceipt.v
+coqc -R . ConLeche SourcePromiseFineWaitPreludeReceipt.v
+coqc -R . ConLeche SourcePromiseFineWaitDone.v
+coqc -R . ConLeche SourcePromiseFineWaitDoneReceipt.v
+coqc -R . ConLeche SourcePromiseFineFullAcquire.v
+coqc -R . ConLeche SourcePromiseFineFullCaller.v
+coqc -R . ConLeche SourcePromiseFinePacketCommit.v
+coqc -R . ConLeche SourcePromiseFinePacketFoundation.v
+coqc -R . ConLeche SourcePromiseFineFullFoundation.v
+coqc -R . ConLeche SourcePromiseFineCommitState.v
+coqc -R . ConLeche SourcePromiseFineCommitInitial.v
+coqc -R . ConLeche SourcePromiseFineCommitInterpreter.v
+coqc -R . ConLeche SourcePromiseFineCallReceipt.v
+coqc -R . ConLeche SourcePromiseFineReportedInterpreter.v
+coqc -R . ConLeche SourcePromiseFineReportedHistory.v
+coqc -R . ConLeche SourcePromiseFineReportedAccepted.v
+coqc -R . ConLeche SourcePromiseFineReportedFoundation.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7995,6 +8025,36 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePromiseArrayProjection \
   ConLeche.SourcePromiseConcurrentWorker \
   ConLeche.SourcePromiseFinePhase \
-  ConLeche.SourcePromiseFineInvariant
+  ConLeche.SourcePromiseFineInvariant \
+  ConLeche.SourcePromiseFineHistory \
+  ConLeche.SourcePromiseFineHistoryLater \
+  ConLeche.SourcePromiseFineGlobalExecution \
+  ConLeche.SourcePromiseFineGlobalInvariant \
+  ConLeche.SourcePromiseFineGlobalTrace \
+  ConLeche.SourcePromiseFineRecordAction \
+  ConLeche.SourcePromiseFineSchedulerExecution \
+  ConLeche.SourcePromiseFineSchedulerProjection \
+  ConLeche.SourcePromiseFineSchedulerTrace \
+  ConLeche.SourcePromiseFineSchedulerTraceJoin \
+  ConLeche.SourcePromiseFinePacketReceipt \
+  ConLeche.SourcePromiseFineSelfReceipt \
+  ConLeche.SourcePromiseFineAcquireReceipt \
+  ConLeche.SourcePromiseFineWaitReceipt \
+  ConLeche.SourcePromiseFineWaitPreludeReceipt \
+  ConLeche.SourcePromiseFineWaitDone \
+  ConLeche.SourcePromiseFineWaitDoneReceipt \
+  ConLeche.SourcePromiseFineFullAcquire \
+  ConLeche.SourcePromiseFineFullCaller \
+  ConLeche.SourcePromiseFinePacketCommit \
+  ConLeche.SourcePromiseFinePacketFoundation \
+  ConLeche.SourcePromiseFineFullFoundation \
+  ConLeche.SourcePromiseFineCommitState \
+  ConLeche.SourcePromiseFineCommitInitial \
+  ConLeche.SourcePromiseFineCommitInterpreter \
+  ConLeche.SourcePromiseFineCallReceipt \
+  ConLeche.SourcePromiseFineReportedInterpreter \
+  ConLeche.SourcePromiseFineReportedHistory \
+  ConLeche.SourcePromiseFineReportedAccepted \
+  ConLeche.SourcePromiseFineReportedFoundation
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
