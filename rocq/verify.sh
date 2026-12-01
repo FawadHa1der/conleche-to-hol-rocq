@@ -3892,6 +3892,17 @@ coqc -R . ConLeche SourcePromiseMappedRun.v
 coqc -R . ConLeche SourcePromiseAxiomWorker.v
 coqc -R . ConLeche SourcePromiseAxiomPacket.v
 coqc -R . ConLeche SourcePromiseAxiomRecord.v
+coqc -R . ConLeche SourcePromiseQueryGuard.v
+coqc -R . ConLeche SourcePromiseNatQueries.v
+coqc -R . ConLeche SourcePromiseWfQueries.v
+coqc -R . ConLeche SourcePromiseWf.v
+coqc -R . ConLeche SourcePromiseNat.v
+coqc -R . ConLeche SourcePromiseReduce.v
+coqc -R . ConLeche SourcePromiseBelowRun.v
+coqc -R . ConLeche SourcePromiseNativeInstall.v
+coqc -R . ConLeche SourcePromiseNativeWorker.v
+coqc -R . ConLeche SourcePromiseNativePacket.v
+coqc -R . ConLeche SourcePromiseNativeRecord.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7727,6 +7738,17 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePromiseMappedRun \
   ConLeche.SourcePromiseAxiomWorker \
   ConLeche.SourcePromiseAxiomPacket \
-  ConLeche.SourcePromiseAxiomRecord
+  ConLeche.SourcePromiseAxiomRecord \
+  ConLeche.SourcePromiseQueryGuard \
+  ConLeche.SourcePromiseNatQueries \
+  ConLeche.SourcePromiseWfQueries \
+  ConLeche.SourcePromiseWf \
+  ConLeche.SourcePromiseNat \
+  ConLeche.SourcePromiseReduce \
+  ConLeche.SourcePromiseBelowRun \
+  ConLeche.SourcePromiseNativeInstall \
+  ConLeche.SourcePromiseNativeWorker \
+  ConLeche.SourcePromiseNativePacket \
+  ConLeche.SourcePromiseNativeRecord
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
