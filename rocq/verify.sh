@@ -3865,6 +3865,22 @@ coqc -R . ConLeche SourcePromiseIotaChecks.v
 coqc -R . ConLeche SourcePromiseEqualityBasics.v
 coqc -R . ConLeche SourcePromiseQuick.v
 coqc -R . ConLeche SourcePromiseReadBind.v
+coqc -R . ConLeche SourcePromiseQuerySubstitution.v
+coqc -R . ConLeche SourcePromiseLocalQueries.v
+coqc -R . ConLeche SourcePromiseDelta.v
+coqc -R . ConLeche SourcePromiseRescueCalls.v
+coqc -R . ConLeche SourcePromiseReductionQueries.v
+coqc -R . ConLeche SourcePromiseFire.v
+coqc -R . ConLeche SourcePromiseMajor.v
+coqc -R . ConLeche SourcePromiseHeadReduction.v
+coqc -R . ConLeche SourcePromiseCoreLoop.v
+coqc -R . ConLeche SourcePromiseLazy.v
+coqc -R . ConLeche SourcePromisePropRead.v
+coqc -R . ConLeche SourcePromiseStructures.v
+coqc -R . ConLeche SourcePromiseStuck.v
+coqc -R . ConLeche SourcePromiseEquality.v
+coqc -R . ConLeche SourcePromiseExecutable.v
+coqc -R . ConLeche SourcePromiseCoreRun.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7673,6 +7689,22 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePromiseIotaChecks \
   ConLeche.SourcePromiseEqualityBasics \
   ConLeche.SourcePromiseQuick \
-  ConLeche.SourcePromiseReadBind
+  ConLeche.SourcePromiseReadBind \
+  ConLeche.SourcePromiseQuerySubstitution \
+  ConLeche.SourcePromiseLocalQueries \
+  ConLeche.SourcePromiseDelta \
+  ConLeche.SourcePromiseRescueCalls \
+  ConLeche.SourcePromiseReductionQueries \
+  ConLeche.SourcePromiseFire \
+  ConLeche.SourcePromiseMajor \
+  ConLeche.SourcePromiseHeadReduction \
+  ConLeche.SourcePromiseCoreLoop \
+  ConLeche.SourcePromiseLazy \
+  ConLeche.SourcePromisePropRead \
+  ConLeche.SourcePromiseStructures \
+  ConLeche.SourcePromiseStuck \
+  ConLeche.SourcePromiseEquality \
+  ConLeche.SourcePromiseExecutable \
+  ConLeche.SourcePromiseCoreRun
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

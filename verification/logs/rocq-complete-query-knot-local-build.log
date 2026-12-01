@@ -1,0 +1,222 @@
+BUILD SourcePromiseQuerySubstitution
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 170276
+BUILD SourcePromiseLocalQueries
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseLocalQueries.v", line 30, characters 74-85:
+Error:
+In environment
+A : Type
+fe : SourceIndex.Indexed
+item : ProjTable
+program : Q.Program A
+name : Name
+Unable to unify "SourceIndex.rawTable (SourceIndex.pushTable fe item) name"
+with
+ "SourcePromiseQuerySubstitution.Q.interpret (option ProjTable)
+    (Q.ret (option ProjTable) (Some item)) (SourceIndex.find fe)
+    (SourceIndex.rawTable fe)".
+
+EXIT 1 seconds 0.76 peakKiB 183832
+BUILD SourcePromiseLocalQueries
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 1.28 peakKiB 217540
+BUILD SourcePromiseDelta
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 5.61 peakKiB 500196
+BUILD SourcePromiseRescueCalls
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseRescueCalls.v", line 65, characters 7-15:
+Error:
+In environment
+fe : SourceIndex.SourceIndex.Indexed
+n : nat
+cache : CachedState.CachedState.CState
+Unable to unify
+ "B.S.interpret ?fe (B.choose ?test ?yes ?no) cache =
+  (if ?condition as condition return B.S.D.CheckCM ?A@{cache:=condition}
+   then ?sourceYes
+   else ?sourceNo) cache"
+with
+ "S.interpret fe
+    (B.choose G.natSupport (S.ret (natLitToConstructor n))
+       (S.ret (ELit (LitNat n))))
+    cache =
+  SourceDiagnosticRescueCalls.litToCtorIfNatI fe (ELit (LitNat n)) cache".
+
+EXIT 1 seconds 1.78 peakKiB 500196
+BUILD SourcePromiseRescueCalls
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 2.02 peakKiB 278196
+BUILD SourcePromiseReductionQueries
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseReductionQueries.v", line 19, characters 62-70:
+Error: The reference piResult was not found in the current environment.
+Did you mean Result?
+
+EXIT 1 seconds 1.0 peakKiB 278196
+BUILD SourcePromiseReductionQueries
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseReductionQueries.v", line 28, characters 0-263:
+Error:
+The following term contains unresolved implicit arguments:
+  (forall (verified : bool) (name : Name), list ?A -> Q.Program bool)
+More precisely: 
+- ?A: Cannot infer the implicit parameter A of length whose type is 
+  "Type" in environment:
+  verified : bool
+  name : Name
+
+EXIT 1 seconds 1.03 peakKiB 216236
+BUILD SourcePromiseReductionQueries
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 1.28 peakKiB 235492
+BUILD SourcePromiseFire
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 4.08 peakKiB 378896
+BUILD SourcePromiseMajor
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseMajor.v", line 22, characters 0-363:
+Error:
+The following term contains unresolved implicit arguments:
+  (fun (T other : Name) (formerVal : ConstantVal) 
+     (caps : IndCaps) (levels : list Level) (typeArgs : list ?A) =>
+   G.andThen
+     (Q.ret bool
+        (Name_eqb other T && (length typeArgs =? caps_etaParams caps) &&
+         (length levels =? length (cv_lparams formerVal)) &&
+         capsNeverZero (cv_lparams formerVal) levels caps &&
+         negb (Name_mem T reservedBasisNames) &&
+         negb (Name_mem (caps_etaCtor caps) reservedBasisNames)))
+     (J.tower T (caps_etaFields caps)))
+More precisely: 
+- ?A: Cannot infer the implicit parameter A of length whose type is 
+  "Type" in
+  environment:
+  T, other : Name
+  formerVal : ConstantVal
+  caps : IndCaps
+  levels : list Level
+
+EXIT 1 seconds 4.08 peakKiB 378896
+BUILD SourcePromiseMajor
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 5.11 peakKiB 421636
+BUILD SourcePromiseHeadReduction
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.06 peakKiB 579560
+BUILD SourcePromiseCoreLoop
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseCoreLoop.v", line 40, characters 28-58:
+Error:
+In environment
+fe : SourceIndex.SourceIndex.Indexed
+mode : CheckMode
+r : C.CoreFns
+q : C.D.CoreFns
+cheap : bool
+d : nat
+n : Name
+n0 : nat
+e : Expr
+Same : C.Related fe r q
+cache : CachedState.CachedState.CState
+Unable to unify
+ "SourcePromiseSyntax.S.interpret ?fe (SourcePromiseSyntax.inst1 ?e ?v ?d)
+    cache =
+  SourcePromiseSyntax.D.inst1 ?e ?v ?d cache"
+with
+ "S.interpret fe (scrutineeI r cheap d e) cache =
+  SourceDiagnosticCoreLoop.scrutineeI q cheap d e cache".
+
+EXIT 1 seconds 3.04 peakKiB 609268
+BUILD SourcePromiseCoreLoop
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseCoreLoop.v", line 42, characters 1-2:
+Error: [Focus] Wrong bullet -: No more goals.
+
+EXIT 1 seconds 3.04 peakKiB 609032
+BUILD SourcePromiseCoreLoop
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 3.57 peakKiB 627964
+BUILD SourcePromiseLazy
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 12.24 peakKiB 1082136
+BUILD SourcePromisePropRead
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 1.03 peakKiB 1082136
+BUILD SourcePromiseStructures
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseStructures.v", line 28, characters 0-377:
+Error:
+The following term contains unresolved implicit arguments:
+  (fun (c : Name) (cvc : ConstantVal) (T : Name) (cvT : ConstantVal)
+     (caps : IndCaps) (us' : list ?A) (typeArgs : list Expr) =>
+   G.andThen
+     (Q.ret bool
+        (caps_eta caps && Name_eqb (caps_etaCtor caps) c &&
+         negb (Name_mem T reservedBasisNames) &&
+         negb (Name_mem c reservedBasisNames) &&
+         (length typeArgs =? caps_etaParams caps) &&
+         (length us' =? length (cv_lparams cvT)) &&
+         CoreCertificates.namesEq (cv_lparams cvc) (cv_lparams cvT)))
+     (J.tower T (caps_etaFields caps)))
+More precisely: 
+- ?A: Cannot infer the implicit parameter A of length whose type is 
+  "Type" in
+  environment:
+  c : Name
+  cvc : ConstantVal
+  T : Name
+  cvT : ConstantVal
+  caps : IndCaps
+
+EXIT 1 seconds 6.14 peakKiB 1082136
+BUILD SourcePromiseStructures
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 7.65 peakKiB 593044
+BUILD SourcePromiseStuck
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseStuck.v", line 57, characters 27-29:
+Error: The reference fe was not found in the current environment.
+
+EXIT 1 seconds 9.2 peakKiB 752992
+BUILD SourcePromiseStuck
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 14.39 peakKiB 855144
+BUILD SourcePromiseEquality
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 23.5 peakKiB 2030532
+BUILD SourcePromiseExecutable
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 4.83 peakKiB 2160180
+BUILD SourcePromiseCoreRun
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 6.89 peakKiB 2160180
