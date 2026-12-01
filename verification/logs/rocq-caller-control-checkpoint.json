@@ -1,0 +1,35 @@
+{
+  "recorded_utc": "2026-12-01T21:55:56.078083+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourcePromiseRecordInvocation",
+    "SourcePromiseCallerScheduler",
+    "SourcePromiseCallerReply",
+    "SourcePromiseRecordCall",
+    "SourcePromisePeekExecuted"
+  ],
+  "files": {
+    "rocq/SourcePromiseRecordInvocation.v": "6d385fb028f8485152fe53ec4eaf809be74d75e23a7e8263b23f0fb92f3387b8",
+    "rocq/SourcePromiseCallerScheduler.v": "969a855423da5437b3b3b1c297ff59d3dfb938e5b64811dbae51969678ff8262",
+    "rocq/SourcePromiseCallerReply.v": "0c6f345c96971b62fa58cb94b0f289fb642dae6bb71b52413c90efebd1528c19",
+    "rocq/SourcePromiseRecordCall.v": "cd29b357c1738c9a1e22a99ab39a37c801dd3894d5a9682f334d2d2b433fa5d7",
+    "rocq/SourcePromisePeekExecuted.v": "4e3b1a1cf11b4eab6664039ddbaacf468be0d98e7f26284f53ea2c2fa08b507c"
+  },
+  "transcription_files": {},
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-caller-control-local-build.log",
+  "local_build_log_sha256": "5d0e72cea4c15403150235d412b4e9407a378be46b12db4a516d423a1858ec1a",
+  "scope": "The shared claimed scheduler now tracks each caller's outstanding record invocation and consumes actual returned replies separately. Record availability is derived from initialized execution whenever that caller has no outstanding invocation, with no per-call availability assumption. Initialized shared histories also determine each returned packet in the promise view reached by subsequent execution. The literal peekDone and tryTake control separates missing-entry, invocation, interleaving and actual reply branches; the successful peekDone result is derived from its actual reference reply and the same surrounding shared execution. No expected packet or independently supplied record history is used. The full source task/worker/commit interpreter still needs complete self-install and waitDone lowering, publication/handshake/release, corrected concurrent heartbeat, task/prediction initialization, exception cleanup/stop/drain, cache/exclusivity/marking/native effects and actual artifact correspondence. HOL graphkit/constructor/full declaration fold and fresh integrated recursive audits remain required. Explicit upstream primitive-core/metatheory parameters remain. Full-port completion remains false.\n",
+  "local_compiler_note": "All5 locally compiled against exact4015 audited modules and703 pinned Linux libraries; nativeRocq9.2/OCaml5.4.1,12GiB RSS/20%hostfree/o=1. Controlled rebuild and independent kernel audit remain required.",
+  "audit": "All5 new modules independently kernel-checked with exact4015-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4020,
+    "new_targets": 5,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-caller-control-closure-checkpoint.json"
+  }
+}
