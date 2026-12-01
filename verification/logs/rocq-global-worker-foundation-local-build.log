@@ -1,0 +1,96 @@
+NATIVE TOOLCHAIN The Rocq Prover, version 9.2 compiled with OCaml 5.4.1 
+PRIOR3911 source/object identities and703 exact library identities verified.
+BUILD SourcePromiseQueryPrefix
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourcePromiseQueryPrefix.v"]
+EXIT 0 seconds 1.02 peakKiB 84080 native_min_free_percentage 80
+BUILD SourcePromiseSlotPrefix
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourcePromiseSlotPrefix.v"]
+EXIT 0 seconds 1.03 peakKiB 86832 native_min_free_percentage 78
+BUILD SourcePromiseWorkerPhase
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourcePromiseWorkerPhase.v"]
+EXIT 0 seconds 8.17 peakKiB 4381120 native_min_free_percentage 75
+BUILD SourcePromiseWorkerPhaseInvariant
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourcePromiseWorkerPhaseInvariant.v"]
+EXIT 0 seconds 10.18 peakKiB 4548512 native_min_free_percentage 75
+NATIVE TOOLCHAIN The Rocq Prover, version 9.2 compiled with OCaml 5.4.1 
+PRIOR3911 source/object identities and703 exact library identities verified.
+BUILD SourcePromiseWorkerHistoryLater
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourcePromiseWorkerHistoryLater.v"]
+EXIT 0 seconds 7.66 peakKiB 3463136 native_min_free_percentage 75
+BUILD SourcePromiseGlobalExecution
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourcePromiseGlobalExecution.v"]
+EXIT 0 seconds 9.15 peakKiB 4440544 native_min_free_percentage 75
+NATIVE TOOLCHAIN The Rocq Prover, version 9.2 compiled with OCaml 5.4.1 
+PRIOR3911 source/object identities and703 exact library identities verified.
+BUILD SourcePromiseGlobalInvariant
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourcePromiseGlobalInvariant.v"]
+File "./SourcePromiseGlobalInvariant.v", line 35, characters 63-67:
+Error:
+In environment
+mode : CheckMode
+fuel : nat
+pins : list NatWfChecks.NatWfChecks.PinSet
+ds : list Declaration
+hash : Name -> nat
+parts, n : nat
+s : G.State
+owner : nat
+out :
+  list
+    (SourcePromiseProtocol.SourcePromiseProtocol.State
+       SourceDeferredPromiseLookup.Slot)
+phase : W.Phase
+Good : H.Good SourceDeferredPromiseLookup.Slot (G.promises s)
+Workers :
+  forall owner : nat,
+  I.Valid mode fuel pins ds hash parts (G.promises s) owner
+    (G.workers s owner)
+events :
+  list
+    (SourceInstallPublicationArray.Event SourcePromiseWorkerHistory.Packet)
+History :
+  SourcePromiseWorkerHistory.Runs mode fuel pins ds hash parts 
+    (G.promises s) (SourceInstallPublicationArray.initial W.Packet n) events
+    (G.records s)
+Step :
+  W.Step mode fuel pins ds hash parts owner (G.promises s)
+    (G.workers s owner) out phase
+Progress :
+  SourcePromiseArrayHistory.Runs SourceDeferredPromiseLookup.Slot
+    (G.promises s) out
+The term "Step" has type
+ "W.Step mode fuel pins ds hash parts owner (G.promises s)
+    (G.workers s owner) out phase"
+while it is expected to have type
+ "I.W.Step mode fuel pins ds hash parts owner (G.promises s)
+    (G.workers s owner) out (G.replace (G.workers s) owner phase owner)"
+(cannot unify "phase" and "G.replace (G.workers s) owner phase owner").
+
+EXIT 1 seconds 14.28 peakKiB 4590848 native_min_free_percentage 75
+NATIVE TOOLCHAIN The Rocq Prover, version 9.2 compiled with OCaml 5.4.1 
+PRIOR3911 source/object identities and703 exact library identities verified.
+BUILD SourcePromiseGlobalInvariant
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourcePromiseGlobalInvariant.v"]
+EXIT 0 seconds 15.8 peakKiB 4592608 native_min_free_percentage 74
+BUILD SourcePromiseGlobalTrace
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourcePromiseGlobalTrace.v"]
+EXIT 0 seconds 19.85 peakKiB 4644272 native_min_free_percentage 73
+NATIVE TOOLCHAIN The Rocq Prover, version 9.2 compiled with OCaml 5.4.1 
+PRIOR3911 source/object identities and703 exact library identities verified.
+BUILD SourcePromiseGlobalCaller
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourcePromiseGlobalCaller.v"]
+EXIT 0 seconds 17.35 peakKiB 8493888 native_min_free_percentage 63
+BUILD SourcePromiseGlobalFoundation
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourcePromiseGlobalFoundation.v"]
+EXIT 0 seconds 15.79 peakKiB 8610144 native_min_free_percentage 63

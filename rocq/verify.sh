@@ -3969,6 +3969,16 @@ coqc -R . ConLeche SourcePromiseSelfReceipt.v
 coqc -R . ConLeche SourcePromiseWaitReceipt.v
 coqc -R . ConLeche SourcePromiseAcquireReceipt.v
 coqc -R . ConLeche SourcePromiseCallerFoundation.v
+coqc -R . ConLeche SourcePromiseQueryPrefix.v
+coqc -R . ConLeche SourcePromiseSlotPrefix.v
+coqc -R . ConLeche SourcePromiseWorkerPhase.v
+coqc -R . ConLeche SourcePromiseWorkerPhaseInvariant.v
+coqc -R . ConLeche SourcePromiseWorkerHistoryLater.v
+coqc -R . ConLeche SourcePromiseGlobalExecution.v
+coqc -R . ConLeche SourcePromiseGlobalInvariant.v
+coqc -R . ConLeche SourcePromiseGlobalTrace.v
+coqc -R . ConLeche SourcePromiseGlobalCaller.v
+coqc -R . ConLeche SourcePromiseGlobalFoundation.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7881,6 +7891,16 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePromiseSelfReceipt \
   ConLeche.SourcePromiseWaitReceipt \
   ConLeche.SourcePromiseAcquireReceipt \
-  ConLeche.SourcePromiseCallerFoundation
+  ConLeche.SourcePromiseCallerFoundation \
+  ConLeche.SourcePromiseQueryPrefix \
+  ConLeche.SourcePromiseSlotPrefix \
+  ConLeche.SourcePromiseWorkerPhase \
+  ConLeche.SourcePromiseWorkerPhaseInvariant \
+  ConLeche.SourcePromiseWorkerHistoryLater \
+  ConLeche.SourcePromiseGlobalExecution \
+  ConLeche.SourcePromiseGlobalInvariant \
+  ConLeche.SourcePromiseGlobalTrace \
+  ConLeche.SourcePromiseGlobalCaller \
+  ConLeche.SourcePromiseGlobalFoundation
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
