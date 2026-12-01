@@ -1,0 +1,46 @@
+{
+  "recorded_utc": "2026-12-01T16:47:49.525500+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceLiveCommands",
+    "SourceLiveMachine",
+    "SourceLiveMachineInvariant",
+    "SourceLiveCommandHistory",
+    "SourceLiveCommandReport",
+    "SourceParallelHeartbeatLabel",
+    "SourceParallelInstallHeartbeatExact",
+    "SourceParallelEffectMachine",
+    "SourceParallelEffectProjection",
+    "SourceParallelEffectInitial"
+  ],
+  "files": {
+    "rocq/SourceLiveCommands.v": "1125415f2ea425565c8b6f2c9f4592697ff7ab074a1f2062b0f77f4618450881",
+    "rocq/SourceLiveMachine.v": "0e45575856db9f69c66bfc4008227170ca4738127e586d7503193e5256861123",
+    "rocq/SourceLiveMachineInvariant.v": "d097508b1d66664148027ac6625d7d6308f67423c3f10c604bca904c1490ed1f",
+    "rocq/SourceLiveCommandHistory.v": "2a655e6b7a3a81a67ea62903b3c126993b6a0fdc433ed1278376793d81a2d630",
+    "rocq/SourceLiveCommandReport.v": "0c954f47caea5bf8d808e9d135be3033f6b45477af50c4de6f7a29200c13e84e",
+    "rocq/SourceParallelHeartbeatLabel.v": "c8cfb1c91b68c61cec0d8ad681dbd7c32c82c060347cb887105b7070577f0d0b",
+    "rocq/SourceParallelInstallHeartbeatExact.v": "68e4bf55527af35a6f547f6872af35d8ead33e7d52687830e1cee1a50de9a2d8",
+    "rocq/SourceParallelEffectMachine.v": "f740c7be32cf71b1591b725b47e0d47d3ea1e975aec3663628b8ac36b1b8be50",
+    "rocq/SourceParallelEffectProjection.v": "fdd0ef293703b62463d010810ce0712ab9298030c9791c43052695fbaed9d2e3",
+    "rocq/SourceParallelEffectInitial.v": "2bd3f98ef9c9a9ff261d45a8f95a9413f10ae672677f383b806d1e4d0cd92de7"
+  },
+  "transcription_files": {},
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787",
+    "upstream-con-leche/ConLeche/Driver/Stats.lean": "1142d636a799e79f3fd3fba415c49b1c9593bcdcf3fd22308aa809f2e01fdc6b"
+  },
+  "local_build_log": "verification/logs/rocq-common-effect-machine-local-build.log",
+  "local_build_log_sha256": "6dba590a78c88741f5b0ba097dfdf6140810457e69d3b4b18035e11b942cef7a",
+  "scope": "A common primitive-effect machine now carries the shared scheduler/promises, all live-reference actors, stop, self statistics and commit counters in one execution. Its projections derive actual fine-scheduler and live-reference traces while retaining every endpoint. The literal Live.begin, idle and report commands execute through separate invocation/tick/returned phases; arbitrary other live actors may interleave, and the read continuations receive only actual protocol answers. Source current reads are required indexed loads and optional start reads retain the exact missing-start fallback. Every finite completed report yields precisely the source summary/render of those separately observed answers; no coherent snapshot is assumed. Reference models and both array lengths are invariant, and initialized common executions retain the exact source helper identity. The present-declaration heartbeat label is corrected to include the literal record-index suffix and its concrete heartbeat call is checked. The saved reported-commit foundation path still uses the earlier heartbeat module; replacing that path with the concurrent report and corrected output remains required. The common machine is a primitive effect layer: complete source task/worker/commit instruction selection and command-to-effect lowering, helper own-slot exclusivity, task/prediction initialization, outer exception cleanup/stop/drain, cache/exclusivity/marking/native effects, actual artifact correspondence, remaining HOL closure and fresh integrated recursive audits remain required. Explicit upstream primitive-core/metatheory parameters remain. Full-port completion remains false.\n",
+  "local_compiler_note": "All10 locally compiled against exact3998 previously audited modules and703 pinned Linux libraries; nativeRocq9.2/OCaml5.4.1,12GiB RSS/20% hostfree/o=1. Controlled rebuild and independent target audit remain required.",
+  "audit": "All10 new modules independently kernel-checked with exact3998-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4008,
+    "new_targets": 10,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-common-effect-machine-closure-checkpoint.json"
+  }
+}

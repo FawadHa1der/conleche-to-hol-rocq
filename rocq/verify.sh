@@ -4056,6 +4056,16 @@ coqc -R . ConLeche SourcePromiseFineReportedInterpreter.v
 coqc -R . ConLeche SourcePromiseFineReportedHistory.v
 coqc -R . ConLeche SourcePromiseFineReportedAccepted.v
 coqc -R . ConLeche SourcePromiseFineReportedFoundation.v
+coqc -R . ConLeche SourceLiveCommands.v
+coqc -R . ConLeche SourceLiveMachine.v
+coqc -R . ConLeche SourceLiveMachineInvariant.v
+coqc -R . ConLeche SourceLiveCommandHistory.v
+coqc -R . ConLeche SourceLiveCommandReport.v
+coqc -R . ConLeche SourceParallelHeartbeatLabel.v
+coqc -R . ConLeche SourceParallelInstallHeartbeatExact.v
+coqc -R . ConLeche SourceParallelEffectMachine.v
+coqc -R . ConLeche SourceParallelEffectProjection.v
+coqc -R . ConLeche SourceParallelEffectInitial.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8055,6 +8065,16 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePromiseFineReportedInterpreter \
   ConLeche.SourcePromiseFineReportedHistory \
   ConLeche.SourcePromiseFineReportedAccepted \
-  ConLeche.SourcePromiseFineReportedFoundation
+  ConLeche.SourcePromiseFineReportedFoundation \
+  ConLeche.SourceLiveCommands \
+  ConLeche.SourceLiveMachine \
+  ConLeche.SourceLiveMachineInvariant \
+  ConLeche.SourceLiveCommandHistory \
+  ConLeche.SourceLiveCommandReport \
+  ConLeche.SourceParallelHeartbeatLabel \
+  ConLeche.SourceParallelInstallHeartbeatExact \
+  ConLeche.SourceParallelEffectMachine \
+  ConLeche.SourceParallelEffectProjection \
+  ConLeche.SourceParallelEffectInitial
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
