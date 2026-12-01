@@ -1,0 +1,1410 @@
+BUILD SourcePromiseMappedBind
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseMappedBind.v", line 20, characters 38-60:
+Error: Found no subterm matching "source cache" in the current goal.
+
+EXIT 1 seconds 1.28 peakKiB 224624
+BUILD SourcePromiseMappedBind
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 1.27 peakKiB 243924
+BUILD SourcePromiseCoreViews
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 4.82 peakKiB 2108384
+BUILD SourcePromiseBlockOps
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 4.29 peakKiB 2061224
+BUILD SourcePromiseBlockLists
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.76 peakKiB 2061224
+BUILD SourcePromiseBlockFormers
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseBlockFormers.v", line 115, characters 93-96:
+Error:
+In environment
+fe : SourceIndex.Indexed
+r : O.Ops
+q : SourceDiagnosticBlockOps.Ops
+Same : O.Related fe r q
+n : nat
+kind : ErrorKind
+indexText : list nat
+mismatchText : list nat
+off : nat
+fvs : list Expr
+doms : list Expr
+The term "off" has type "nat" while it is expected to have type "list nat".
+
+EXIT 1 seconds 4.55 peakKiB 2138508
+BUILD SourcePromiseBlockFormers
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseBlockFormers.v", line 144, characters 5-40:
+Error: The reference SourcePromiseQueryProgram.interpret was not found
+in the current environment.
+
+EXIT 1 seconds 4.3 peakKiB 2138064
+BUILD SourcePromiseBlockFormers
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseBlockFormers.v", line 146, characters 3-48:
+Error: Found no subterm matching
+"SourcePromiseBlockLists.L.extend ?M1550
+   (SourcePromiseBlockLists.formers ?M1545 ?M1546 ?M1547 ?M1548 ?M1549)"
+in the current goal.
+
+EXIT 1 seconds 4.58 peakKiB 2139240
+BUILD SourcePromiseBlockFormers
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 5.31 peakKiB 2140832
+BUILD SourcePromiseBlockConstructors
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 5.86 peakKiB 2165920
+BUILD SourcePromiseBlockContext
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseBlockContext.v", line 54, characters 54-65:
+Error:
+In environment
+ctx : Context
+find : Name -> option ConstantInfo
+css : list (list (ConstantVal * nat))
+Unable to unify
+ "match
+    (fix firstBadGroup
+       (ctx : SourceDiagnosticBlockData.P.NestCtx)
+       (css : list (list (ConstantVal * nat))) {struct css} :
+         option (ConstantVal * nat) :=
+       match css with
+       | [] => None
+       | cs :: rest =>
+           match
+             (fix firstBad
+                (ctx0 : SourceDiagnosticBlockData.P.NestCtx)
+                (cs0 : list (ConstantVal * nat)) {struct cs0} :
+                  option (ConstantVal * nat) :=
+                match cs0 with
+                | [] => None
+                | c :: rest0 =>
+                    if
+                     (negb
+                        (SourceDiagnosticBlockData.P.piDomsOcc
+                           (SourceDiagnosticBlockData.P.ctxNames ctx0)
+                           (SourceDiagnosticBlockData.P.ctxNumParams ctx0)
+                           (SourceDiagnosticBlockData.P.ctxNumParams ctx0 +
+                            length
+                              (SourceDiagnosticBlockData.P.ctxNames ctx0) +
+                            0)
+                           (SourceDiagnosticBlockData.P.ctxNumParams ctx0)
+                           (cv_type (fst c))) &&
+                      match
+                        SourceDiagnosticBlockData.P.nestCanonCrest
+                          (SourceDiagnosticBlockData.P.ctxNames ctx0)
+                          (map LParam
+                             (SourceDiagnosticBlockData.P.ctxLps ctx0))
+                          (SourceDiagnosticBlockData.P.ctxNumParams ctx0)
+                          (BlockInstall.BlockInstallation.instantiateLevels
+                             (cv_lparams (fst c))
+                             (map LParam
+                                (SourceDiagnosticBlockData.P.ctxLps ctx0))
+                             (cv_type (fst c)))
+                      with
+                      | Some crest =>
+                          negb
+                            (SourceDiagnosticBlockData.P.nestOcc
+                               (SourceDiagnosticBlockData.P.ctxNames ctx0) 0
+                               0 crest)
+                      | None => false
+                      end)%bool
+                    then firstBad ctx0 rest0
+                    else Some c
+                end)
+               ctx cs
+           with
+           | Some c => Some c
+           | None => firstBadGroup ctx rest
+           end
+       end)
+      (realize ctx (fun _ : Name => None)) css
+  with
+  | Some c =>
+      SourceDiagnosticBlockData.R.fail BlockInstall.BlockInstallation.Invalid
+        BlockInstall.BlockInstallation.UniformOccurrence
+        (SourceDiagnosticBlockData.text
+           (String.String
+              (Ascii.Ascii true false false true false true true false)
+              (String.String
+                 (Ascii.Ascii false true true true false true true false)
+                 (String.String
+                    (Ascii.Ascii false true true false true true true false)
+                    (String.String
+                       (Ascii.Ascii true false false false false true true
+                          false)
+                       (String.String
+                          (Ascii.Ascii false false true true false true true
+                             false)
+                          (String.String
+                             (Ascii.Ascii true false false true false true
+                                true false)
+                             (String.String
+                                (Ascii.Ascii false false true false false
+                                   true true false)
+                                (String.String
+                                   (Ascii.Ascii false false false false false
+                                      true false false)
+                                   (String.String
+                                      (Ascii.Ascii true true true true false
+                                         true true false)
+                                      (String.String
+                                         (Ascii.Ascii true true false false
+                                            false true true false)
+                                         (String.String
+                                            (Ascii.Ascii true true false
+                                               false false true true false)
+                                            (String.String
+                                               (Ascii.Ascii true false true
+                                                 false true true true false)
+                                               (String.String
+                                                 (Ascii.Ascii false true
+                                                 false false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false true
+                                                 false false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false true true
+                                                 true false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii true true false
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true true true
+                                                 true false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false true true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false
+                                                 false false false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true false false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false
+                                                 false false false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false
+                                                 false false false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false
+                                                 false true true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false true
+                                                 false false false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false
+                                                 false true false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false true true
+                                                 true false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii true true true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true false false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii true true false
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true true false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false
+                                                 false false false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false true
+                                                 false false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true false false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false
+                                                 false true false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false true true
+                                                 true false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false true false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false
+                                                 false true true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true true true
+                                                 true false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false true true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false) String.EmptyString))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) ++
+         DisplayName.DisplayName.render (cv_name (fst c)) ++
+         SourceDiagnosticBlockData.text
+           (String.String
+              (Ascii.Ascii false true false true true true false false)
+              (String.String
+                 (Ascii.Ascii false false false false false true false false)
+                 (String.String
+                    (Ascii.Ascii true false false true false true true false)
+                    (String.String
+                       (Ascii.Ascii false false true false true true true
+                          false)
+                       (String.String
+                          (Ascii.Ascii false false false false false true
+                             false false)
+                          (String.String
+                             (Ascii.Ascii true false true true false true
+                                true false)
+                             (String.String
+                                (Ascii.Ascii true false true false true true
+                                   true false)
+                                (String.String
+                                   (Ascii.Ascii true true false false true
+                                      true true false)
+                                   (String.String
+                                      (Ascii.Ascii false false true false
+                                         true true true false)
+                                      (String.String
+                                         (Ascii.Ascii false false false false
+                                            false true false false)
+                                         (String.String
+                                            (Ascii.Ascii false true false
+                                               false false true true false)
+                                            (String.String
+                                               (Ascii.Ascii true false true
+                                                 false false true true false)
+                                               (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false
+                                                 false false false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true true false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false
+                                                 false true false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true false false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true true true
+                                                 true false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false true false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false
+                                                 false false false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false true
+                                                 false false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false
+                                                 false false false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 true false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false true
+                                                 false false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true true false
+                                                 false true true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false
+                                                 false false false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false true true
+                                                 true false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true false false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false true true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false true true
+                                                 true false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false
+                                                 false true false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false true true
+                                                 false true true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false true
+                                                 false false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true true false
+                                                 false true true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true true false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false true true
+                                                 false true true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true true false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true true false
+                                                 false true true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true true true
+                                                 true false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false true true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false true false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 true false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false true true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false true true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false
+                                                 false false false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true true false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true false false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii true true false
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true true false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false
+                                                 false false false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false true
+                                                 false false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false
+                                                 false false false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false
+                                                 false true false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true true true
+                                                 true false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false true true
+                                                 true false true true false)
+                                                 String.EmptyString)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+  | None => SourceDiagnosticBlockData.R.ret tt
+  end"
+with
+ "match
+    (fix firstBadGroup
+       (ctx : SourceDiagnosticBlockData.P.NestCtx)
+       (css : list (list (ConstantVal * nat))) {struct css} :
+         option (ConstantVal * nat) :=
+       match css with
+       | [] => None
+       | cs :: rest =>
+           match
+             (fix firstBad
+                (ctx0 : SourceDiagnosticBlockData.P.NestCtx)
+                (cs0 : list (ConstantVal * nat)) {struct cs0} :
+                  option (ConstantVal * nat) :=
+                match cs0 with
+                | [] => None
+                | c :: rest0 =>
+                    if
+                     (negb
+                        (SourceDiagnosticBlockData.P.piDomsOcc
+                           (SourceDiagnosticBlockData.P.ctxNames ctx0)
+                           (SourceDiagnosticBlockData.P.ctxNumParams ctx0)
+                           (SourceDiagnosticBlockData.P.ctxNumParams ctx0 +
+                            length
+                              (SourceDiagnosticBlockData.P.ctxNames ctx0) +
+                            0)
+                           (SourceDiagnosticBlockData.P.ctxNumParams ctx0)
+                           (cv_type (fst c))) &&
+                      match
+                        SourceDiagnosticBlockData.P.nestCanonCrest
+                          (SourceDiagnosticBlockData.P.ctxNames ctx0)
+                          (map LParam
+                             (SourceDiagnosticBlockData.P.ctxLps ctx0))
+                          (SourceDiagnosticBlockData.P.ctxNumParams ctx0)
+                          (BlockInstall.BlockInstallation.instantiateLevels
+                             (cv_lparams (fst c))
+                             (map LParam
+                                (SourceDiagnosticBlockData.P.ctxLps ctx0))
+                             (cv_type (fst c)))
+                      with
+                      | Some crest =>
+                          negb
+                            (SourceDiagnosticBlockData.P.nestOcc
+                               (SourceDiagnosticBlockData.P.ctxNames ctx0) 0
+                               0 crest)
+                      | None => false
+                      end)%bool
+                    then firstBad ctx0 rest0
+                    else Some c
+                end)
+               ctx cs
+           with
+           | Some c => Some c
+           | None => firstBadGroup ctx rest
+           end
+       end)
+      {|
+        P.ctxNames := ctxNames ctx;
+        P.ctxLps := ctxLps ctx;
+        P.ctxNumParams := ctxNumParams ctx;
+        P.ctxNumIndices := ctxNumIndices ctx;
+        P.ctxParams := ctxParams ctx;
+        P.ctxSort := ctxSort ctx;
+        P.ctxFind := find
+      |} css
+  with
+  | Some c =>
+      SourceDiagnosticBlockData.R.fail BlockInstall.BlockInstallation.Invalid
+        BlockInstall.BlockInstallation.UniformOccurrence
+        (SourceDiagnosticBlockData.text
+           (String.String
+              (Ascii.Ascii true false false true false true true false)
+              (String.String
+                 (Ascii.Ascii false true true true false true true false)
+                 (String.String
+                    (Ascii.Ascii false true true false true true true false)
+                    (String.String
+                       (Ascii.Ascii true false false false false true true
+                          false)
+                       (String.String
+                          (Ascii.Ascii false false true true false true true
+                             false)
+                          (String.String
+                             (Ascii.Ascii true false false true false true
+                                true false)
+                             (String.String
+                                (Ascii.Ascii false false true false false
+                                   true true false)
+                                (String.String
+                                   (Ascii.Ascii false false false false false
+                                      true false false)
+                                   (String.String
+                                      (Ascii.Ascii true true true true false
+                                         true true false)
+                                      (String.String
+                                         (Ascii.Ascii true true false false
+                                            false true true false)
+                                         (String.String
+                                            (Ascii.Ascii true true false
+                                               false false true true false)
+                                            (String.String
+                                               (Ascii.Ascii true false true
+                                                 false true true true false)
+                                               (String.String
+                                                 (Ascii.Ascii false true
+                                                 false false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false true
+                                                 false false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false true true
+                                                 true false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii true true false
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true true true
+                                                 true false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false true true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false
+                                                 false false false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true false false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false
+                                                 false false false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false
+                                                 false false false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false
+                                                 false true true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false true
+                                                 false false false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false
+                                                 false true false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false true true
+                                                 true false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii true true true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true false false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii true true false
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true true false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false
+                                                 false false false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false true
+                                                 false false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true false false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false
+                                                 false true false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false true true
+                                                 true false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false true false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false
+                                                 false true true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true true true
+                                                 true false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false true true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false) String.EmptyString))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) ++
+         DisplayName.DisplayName.render (cv_name (fst c)) ++
+         SourceDiagnosticBlockData.text
+           (String.String
+              (Ascii.Ascii false true false true true true false false)
+              (String.String
+                 (Ascii.Ascii false false false false false true false false)
+                 (String.String
+                    (Ascii.Ascii true false false true false true true false)
+                    (String.String
+                       (Ascii.Ascii false false true false true true true
+                          false)
+                       (String.String
+                          (Ascii.Ascii false false false false false true
+                             false false)
+                          (String.String
+                             (Ascii.Ascii true false true true false true
+                                true false)
+                             (String.String
+                                (Ascii.Ascii true false true false true true
+                                   true false)
+                                (String.String
+                                   (Ascii.Ascii true true false false true
+                                      true true false)
+                                   (String.String
+                                      (Ascii.Ascii false false true false
+                                         true true true false)
+                                      (String.String
+                                         (Ascii.Ascii false false false false
+                                            false true false false)
+                                         (String.String
+                                            (Ascii.Ascii false true false
+                                               false false true true false)
+                                            (String.String
+                                               (Ascii.Ascii true false true
+                                                 false false true true false)
+                                               (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false
+                                                 false false false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true true false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false
+                                                 false true false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true false false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true true true
+                                                 true false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false true false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false
+                                                 false false false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false true
+                                                 false false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false
+                                                 false false false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 true false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false true
+                                                 false false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true true false
+                                                 false true true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false
+                                                 false false false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false true true
+                                                 true false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true false false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false true true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false true true
+                                                 true false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false
+                                                 false true false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false true true
+                                                 false true true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false true
+                                                 false false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true true false
+                                                 false true true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true true false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false true true
+                                                 false true true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true true false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true true false
+                                                 false true true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true true true
+                                                 true false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false true true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false true false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 true false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false true true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false true true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false
+                                                 false false false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true true false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 false false false true false
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true false false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false true
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii true true false
+                                                 false false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true true false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false
+                                                 false false false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false true
+                                                 false false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false
+                                                 false false false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii false false
+                                                 true false true true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true false
+                                                 false true false true true
+                                                 false)
+                                                 (String.String
+                                                 (Ascii.Ascii true true true
+                                                 true false true true false)
+                                                 (String.String
+                                                 (Ascii.Ascii false true true
+                                                 true false true true false)
+                                                 String.EmptyString)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+  | None => SourceDiagnosticBlockData.R.ret tt
+  end".
+
+EXIT 1 seconds 0.51 peakKiB 184108
+BUILD SourcePromiseBlockContext
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 182272
+BUILD SourcePromiseContainerQueries
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.77 peakKiB 202028
+BUILD SourcePromiseResult
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 1.53 peakKiB 284400
+BUILD SourcePromiseBlockData
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseBlockData.v", line 21, characters 0-116:
+Error: The level of the leftmost non-terminal cannot be changed.
+
+EXIT 1 seconds 2.02 peakKiB 312064
+BUILD SourcePromiseBlockData
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 2.3 peakKiB 331288
+BUILD SourcePromiseMappedBind
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 1.28 peakKiB 241416
+BUILD SourcePromisePositivity
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromisePositivity.v", line 43, characters 0-1744:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./SourcePromisePositivity.v", line 161, characters 13-77:
+Error: Found no subterm matching "BD.D.unwrap kind site msg found"
+in the current goal.
+
+EXIT 1 seconds 7.42 peakKiB 2363220
+BUILD SourcePromisePositivity
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromisePositivity.v", line 43, characters 0-1744:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./SourcePromisePositivity.v", line 206, characters 7-33:
+Error:
+In environment
+fe : SourceIndex.Indexed
+r : O.Ops
+q : SourceDiagnosticBlockOps.Ops
+Same : O.Related fe r q
+ctx : C.Context
+a : Walk
+b : D.Walk
+H : Walks a b
+prog : list C.P.NestHole
+kb : nat
+n : Name
+us : list Level
+ds : list Expr
+np : nat
+cty : Expr
+st : NestState
+cache : CachedState.CachedState.CState
+Unable to unify
+ "SourcePromiseReadBind.S.interpret ?fe
+    (x <- SourcePromiseReadBind.S.reads ?program;; ?next x) cache =
+  ?source
+    (SourcePromiseReadBind.Q.interpret ?A ?program 
+       (SourceIndex.find ?fe) (SourceIndex.rawTable ?fe))
+    cache"
+with
+ "S.interpret fe
+    (mates <- S.reads (N.frameMates n);;
+     grp <-
+     nestGrowGroup ctx
+       (C.hiAt ctx (Datatypes.length (C.nestWalkStack ctx prog ds))) us ds
+       mates [(n, cty)];;
+     st0 <-
+     nestFrame ctx r a (C.nestWalkStack ctx prog ds)
+       (C.hiAt ctx (Datatypes.length (C.nestWalkStack ctx prog ds))) us ds np
+       grp
+       {|
+         BD.D.P.stateKeys := stateKeys st;
+         BD.D.P.stateActive :=
+           map
+             (fun p : Name * Expr =>
+              {|
+                BD.D.P.keyName := fst p;
+                BD.D.P.keyLevels := us;
+                BD.D.P.keyArgs := ds
+              |})
+             grp ++
+           stateActive st;
+         BD.D.P.stateCtorNfs := stateCtorNfs st
+       |};;
+     ret
+       (Nested (negb (kb =? 0)),
+        {|
+          BD.D.P.stateKeys :=
+            if C.rootParams ctx ds
+            then nestAcceptGroup us ds grp (stateKeys st0)
+            else stateKeys st0;
+          BD.D.P.stateActive := stateActive st;
+          BD.D.P.stateCtorNfs := stateCtorNfs st0
+        |}))
+    cache =
+  SourceDiagnosticBlockOps.S.bind
+    (D.nestGrowGroup (C.realize ctx (SourceIndex.find fe))
+       (C.hiAt ctx (Datatypes.length (C.nestWalkStack ctx prog ds))) us ds
+       (N.Q.interpret (list Name) (N.frameMates n) 
+          (SourceIndex.find fe) (SourceIndex.rawTable fe))
+       [(n, cty)])
+    (fun grp : list (Name * Expr) =>
+     SourceDiagnosticBlockOps.S.bind
+       (D.nestFrame (C.realize ctx (SourceIndex.find fe)) q fe b
+          (C.nestWalkStack ctx prog ds)
+          (C.hiAt ctx (Datatypes.length (C.nestWalkStack ctx prog ds))) us ds
+          np grp
+          {|
+            BD.D.P.stateKeys := stateKeys st;
+            BD.D.P.stateActive :=
+              map
+                (fun p : Name * Expr =>
+                 {|
+                   BD.D.P.keyName := fst p;
+                   BD.D.P.keyLevels := us;
+                   BD.D.P.keyArgs := ds
+                 |})
+                grp ++
+              stateActive st;
+            BD.D.P.stateCtorNfs := stateCtorNfs st
+          |})
+       (fun st0 : NestState =>
+        SourceDiagnosticBlockOps.ret
+          (Nested (negb (kb =? 0)),
+           {|
+             BD.D.P.stateKeys :=
+               if C.rootParams ctx ds
+               then nestAcceptGroup us ds grp (stateKeys st0)
+               else stateKeys st0;
+             BD.D.P.stateActive := stateActive st;
+             BD.D.P.stateCtorNfs := stateCtorNfs st0
+           |})))
+    cache".
+
+EXIT 1 seconds 8.58 peakKiB 2363188
+BUILD SourcePromisePositivity
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromisePositivity.v", line 43, characters 0-1744:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+File "./SourcePromisePositivity.v", line 233, characters 10-11:
+Error: The variable a was not found in the current environment.
+
+EXIT 1 seconds 10.73 peakKiB 2409744
+BUILD SourcePromisePositivity
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromisePositivity.v", line 43, characters 0-1744:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 12.53 peakKiB 2419012

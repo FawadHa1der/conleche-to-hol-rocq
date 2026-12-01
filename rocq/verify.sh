@@ -3903,6 +3903,17 @@ coqc -R . ConLeche SourcePromiseNativeInstall.v
 coqc -R . ConLeche SourcePromiseNativeWorker.v
 coqc -R . ConLeche SourcePromiseNativePacket.v
 coqc -R . ConLeche SourcePromiseNativeRecord.v
+coqc -R . ConLeche SourcePromiseMappedBind.v
+coqc -R . ConLeche SourcePromiseCoreViews.v
+coqc -R . ConLeche SourcePromiseBlockOps.v
+coqc -R . ConLeche SourcePromiseBlockLists.v
+coqc -R . ConLeche SourcePromiseBlockFormers.v
+coqc -R . ConLeche SourcePromiseBlockConstructors.v
+coqc -R . ConLeche SourcePromiseBlockContext.v
+coqc -R . ConLeche SourcePromiseContainerQueries.v
+coqc -R . ConLeche SourcePromiseResult.v
+coqc -R . ConLeche SourcePromiseBlockData.v
+coqc -R . ConLeche SourcePromisePositivity.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7749,6 +7760,17 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePromiseNativeInstall \
   ConLeche.SourcePromiseNativeWorker \
   ConLeche.SourcePromiseNativePacket \
-  ConLeche.SourcePromiseNativeRecord
+  ConLeche.SourcePromiseNativeRecord \
+  ConLeche.SourcePromiseMappedBind \
+  ConLeche.SourcePromiseCoreViews \
+  ConLeche.SourcePromiseBlockOps \
+  ConLeche.SourcePromiseBlockLists \
+  ConLeche.SourcePromiseBlockFormers \
+  ConLeche.SourcePromiseBlockConstructors \
+  ConLeche.SourcePromiseBlockContext \
+  ConLeche.SourcePromiseContainerQueries \
+  ConLeche.SourcePromiseResult \
+  ConLeche.SourcePromiseBlockData \
+  ConLeche.SourcePromisePositivity
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
