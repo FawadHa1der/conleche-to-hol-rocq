@@ -3844,6 +3844,19 @@ coqc -R . ConLeche SourcePromiseBasisInstall.v
 coqc -R . ConLeche SourcePromiseBasisWorker.v
 coqc -R . ConLeche SourcePromiseBasisPacket.v
 coqc -R . ConLeche SourcePromiseBasisRecord.v
+coqc -R . ConLeche SourcePromiseState.v
+coqc -R . ConLeche SourcePromiseCore.v
+coqc -R . ConLeche SourcePromiseMemo.v
+coqc -R . ConLeche SourcePromiseStored.v
+coqc -R . ConLeche SourcePromiseFuel.v
+coqc -R . ConLeche SourcePromiseSyntax.v
+coqc -R . ConLeche SourcePromiseSpine.v
+coqc -R . ConLeche SourcePromiseBinders.v
+coqc -R . ConLeche SourcePromiseIndexQueries.v
+coqc -R . ConLeche SourcePromiseProjection.v
+coqc -R . ConLeche SourcePromiseInference.v
+coqc -R . ConLeche SourcePromiseEffects.v
+coqc -R . ConLeche SourcePromiseUnfold.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7631,6 +7644,19 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePromiseBasisInstall \
   ConLeche.SourcePromiseBasisWorker \
   ConLeche.SourcePromiseBasisPacket \
-  ConLeche.SourcePromiseBasisRecord
+  ConLeche.SourcePromiseBasisRecord \
+  ConLeche.SourcePromiseState \
+  ConLeche.SourcePromiseCore \
+  ConLeche.SourcePromiseMemo \
+  ConLeche.SourcePromiseStored \
+  ConLeche.SourcePromiseFuel \
+  ConLeche.SourcePromiseSyntax \
+  ConLeche.SourcePromiseSpine \
+  ConLeche.SourcePromiseBinders \
+  ConLeche.SourcePromiseIndexQueries \
+  ConLeche.SourcePromiseProjection \
+  ConLeche.SourcePromiseInference \
+  ConLeche.SourcePromiseEffects \
+  ConLeche.SourcePromiseUnfold
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

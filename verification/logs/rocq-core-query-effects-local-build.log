@@ -1,0 +1,133 @@
+BUILD SourcePromiseState
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseState.v", line 38, characters 1-149:
+Error: Not convertible.
+
+EXIT 1 seconds 0.5 peakKiB 187160
+BUILD SourcePromiseState
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseState.v", line 64, characters 62-73:
+Error:
+In environment
+fe : SourceIndex.Indexed
+name : Name
+c : ConstantInfo
+Equal :
+  Same fe
+    (bind (constant name)
+       (fun found : option ConstantInfo =>
+        match found with
+        | Some _ => rawTable name
+        | None => ret None
+        end))
+    (D.bind (D.ret (Some c))
+       (fun found : option ConstantInfo =>
+        match found with
+        | Some _ => D.ret (SourceIndex.rawTable fe name)
+        | None => D.ret None
+        end))
+cache : CachedState.CState
+Unable to unify "D.ret (SourceIndex.findTable fe name) cache" with
+ "D.bind (D.ret (Some c))
+    (fun found : option ConstantInfo =>
+     match found with
+     | Some _ => D.ret (SourceIndex.rawTable fe name)
+     | None => D.ret None
+     end)
+    cache".
+
+EXIT 1 seconds 0.77 peakKiB 187388
+BUILD SourcePromiseState
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.76 peakKiB 190192
+BUILD SourcePromiseCore
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 0.76 peakKiB 207388
+BUILD SourcePromiseMemo
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 1.01 peakKiB 215584
+BUILD SourcePromiseStored
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 1.02 peakKiB 215860
+BUILD SourcePromiseFuel
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 1.02 peakKiB 244536
+BUILD SourcePromiseSyntax
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 0.78 peakKiB 244536
+BUILD SourcePromiseSpine
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 1.52 peakKiB 248136
+BUILD SourcePromiseBinders
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 1.52 peakKiB 248136
+BUILD SourcePromiseIndexQueries
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseIndexQueries.v", line 22, characters 80-91:
+Error:
+In environment
+fe : SourceIndex.Indexed
+name : Name
+c : ConstantInfo
+Unable to unify "SourceIndex.findTable fe name" with
+ "Q.interpret (option ProjTable)
+    match
+      Q.interpret (option ConstantInfo) (constant name) 
+        (SourceIndex.find fe) (SourceIndex.rawTable fe)
+    with
+    | Some _ => raw name
+    | None => Q.ret (option ProjTable) None
+    end (SourceIndex.find fe) (SourceIndex.rawTable fe)".
+
+EXIT 1 seconds 0.51 peakKiB 248136
+BUILD SourcePromiseIndexQueries
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.51 peakKiB 190940
+BUILD SourcePromiseProjection
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseProjection.v", line 15, characters 66-74:
+Error: Cannot infer a type for this expression.
+
+EXIT 1 seconds 1.01 peakKiB 212484
+BUILD SourcePromiseProjection
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 1.27 peakKiB 233220
+BUILD SourcePromiseInference
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseInference.v", line 123, characters 79-114:
+Error: The reference SourcePromiseQueryProgram.interpret was not found
+in the current environment.
+
+EXIT 1 seconds 1.27 peakKiB 311888
+BUILD SourcePromiseInference
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 1.52 peakKiB 328996
+BUILD SourcePromiseEffects
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 0.77 peakKiB 328996
+BUILD SourcePromiseUnfold
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 0.76 peakKiB 328996
