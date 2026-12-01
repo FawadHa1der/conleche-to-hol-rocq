@@ -4066,6 +4066,9 @@ coqc -R . ConLeche SourceParallelInstallHeartbeatExact.v
 coqc -R . ConLeche SourceParallelEffectMachine.v
 coqc -R . ConLeche SourceParallelEffectProjection.v
 coqc -R . ConLeche SourceParallelEffectInitial.v
+coqc -R . ConLeche SourcePromiseClaimedPhase.v
+coqc -R . ConLeche SourceInstallClaimFresh.v
+coqc -R . ConLeche SourcePromiseClaimedScheduler.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8075,6 +8078,9 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceParallelInstallHeartbeatExact \
   ConLeche.SourceParallelEffectMachine \
   ConLeche.SourceParallelEffectProjection \
-  ConLeche.SourceParallelEffectInitial
+  ConLeche.SourceParallelEffectInitial \
+  ConLeche.SourcePromiseClaimedPhase \
+  ConLeche.SourceInstallClaimFresh \
+  ConLeche.SourcePromiseClaimedScheduler
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

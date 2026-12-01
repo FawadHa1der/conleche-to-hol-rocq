@@ -1,0 +1,32 @@
+{
+  "recorded_utc": "2026-12-01T21:06:09.879196+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourcePromiseClaimedPhase",
+    "SourceInstallClaimFresh",
+    "SourcePromiseClaimedScheduler"
+  ],
+  "files": {
+    "rocq/SourcePromiseClaimedPhase.v": "13594529cd2546b4907538787e0db3da8875393a0437dd672b343de6b6e5ef7c",
+    "rocq/SourceInstallClaimFresh.v": "04db53f6fc2d6d30326ca9be8dd08d181bf404e574deef971895d544cce80a93",
+    "rocq/SourcePromiseClaimedScheduler.v": "556c8af3b5df30dfb6045856639afbab746dec86f5ced16605ea68872749f4fb"
+  },
+  "transcription_files": {},
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787",
+    "upstream-con-leche/ConLeche/Driver/Stats.lean": "1142d636a799e79f3fd3fba415c49b1c9593bcdcf3fd22308aa809f2e01fdc6b"
+  },
+  "local_build_log": "verification/logs/rocq-claimed-worker-local-build.log",
+  "local_build_log_sha256": "84971fdaa88c90fc6cc47b7f4175b9ffa6ac21827a17edb5e059811e04d1ca95",
+  "scope": "Fine worker start and own resolver instructions now require the actual held record claim. This guarded scheduler embeds into the checked fine scheduler, preserves every unclaimed record's original unresolved promise through arbitrary shared record calls, and derives publication-reference validity from initialization. A true tryTake event is proved to arise from an unclaimed ticket using the actual typed-reference event and allowed source callback. Consequently every actual successful claim at its linearization step in an initialized guarded execution finds the original unresolved promise, without a supplied freshness premise. This is the pre-cleanup claim-guarded effect layer, not yet the full source task/worker/commit control interpreter. The helper's complete self-install call still needs its source control/actor exclusivity and fine execution integration; actual intervening source effects must be derived from the common machine. Corrected concurrent heartbeat integration, task/prediction initialization, exception cleanup/stop/drain, cache/exclusivity/marking/native effects, actual artifact correspondence, remaining HOL closure and final integrated recursive audits remain required. Explicit upstream primitive-core/metatheory parameters remain. Full-port completion remains false.\n",
+  "local_compiler_note": "All3 locally compiled against exact4008 previously audited modules and703 pinned Linux libraries; nativeRocq9.2/OCaml5.4.1,12GiB RSS/20% hostfree/o=1. Controlled rebuild and independent target audit remain required.",
+  "audit": "All3 new modules independently kernel-checked with exact4008-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4011,
+    "new_targets": 3,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-claimed-worker-closure-checkpoint.json"
+  }
+}
