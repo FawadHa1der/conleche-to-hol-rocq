@@ -4013,6 +4013,11 @@ coqc -R . ConLeche SourcePromiseInterpretedFoundation.v
 coqc -R . ConLeche SourceLiveReferenceReads.v
 coqc -R . ConLeche SourceLiveReferenceReport.v
 coqc -R . ConLeche SourceParallelInstallHeartbeat.v
+coqc -R . ConLeche SourcePromiseReportedProgram.v
+coqc -R . ConLeche SourcePromiseReportedInterpreter.v
+coqc -R . ConLeche SourcePromiseReportedHistory.v
+coqc -R . ConLeche SourcePromiseReportedAccepted.v
+coqc -R . ConLeche SourcePromiseReportedFoundation.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7969,6 +7974,11 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePromiseInterpretedFoundation \
   ConLeche.SourceLiveReferenceReads \
   ConLeche.SourceLiveReferenceReport \
-  ConLeche.SourceParallelInstallHeartbeat
+  ConLeche.SourceParallelInstallHeartbeat \
+  ConLeche.SourcePromiseReportedProgram \
+  ConLeche.SourcePromiseReportedInterpreter \
+  ConLeche.SourcePromiseReportedHistory \
+  ConLeche.SourcePromiseReportedAccepted \
+  ConLeche.SourcePromiseReportedFoundation
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
