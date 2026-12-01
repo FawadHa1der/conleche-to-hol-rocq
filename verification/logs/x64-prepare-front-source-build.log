@@ -1,0 +1,837 @@
+CHECK AguaLPrepFrontOutputFrame
+Chars 133 - 209 [From~Stdlib~Require~Import~Lis...] 0.142 secs (0.121u,0.021s)
+Chars 210 - 346 [From~ConLeche~Require~Import~X...] 0.039 secs (0.027u,0.012s)
+Chars 347 - 475 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 476 - 495 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 496 - 521 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 522 - 555 [Module~AguaLPrepFrontOutputFrame.] 0. secs (0.u,0.s)
+Chars 556 - 611 [#[local]~Opaque~U~W~add~sub~se...] 0. secs (0.u,0.s)
+Chars 612 - 781 [Theorem~preparation_output_dis...] 0.001 secs (0.001u,0.s)
+Chars 782 - 788 [Proof.] 0. secs (0.u,0.s)
+Chars 790 - 861 [intros~[Separate~[Small~Room]]...] 0.001 secs (0.001u,0.s)
+Chars 863 - 949 [rewrite~!(preparation_address~...] 0.01 secs (0.008u,0.s)
+Chars 950 - 954 [Qed.] 0.002 secs (0.002u,0.s)
+Chars 955 - 1262 [Theorem~prep_front_found_befor...] 0.001 secs (0.001u,0.s)
+Chars 1263 - 1269 [Proof.] 0. secs (0.u,0.s)
+Chars 1271 - 1367 [intros~Geometry~Before~Inside~...] 0.001 secs (0.001u,0.s)
+Chars 1369 - 1472 [rewrite~read_word_set64_index~...] 0.001 secs (0.001u,0.s)
+Chars 1474 - 1618 [apply~read_word_set64_index;~i...] 0.003 secs (0.002u,0.s)
+Chars 1619 - 1623 [Qed.] 0.005 secs (0.005u,0.s)
+Chars 1624 - 1874 [Theorem~prep_front_missing_bef...] 0.001 secs (0.001u,0.s)
+Chars 1875 - 1881 [Proof.] 0. secs (0.u,0.s)
+Chars 1883 - 1989 [intros~Geometry~Before~Inside;...] 0.001 secs (0.001u,0.s)
+Chars 1991 - 2061 [exact~(preparation_output_dist...] 0. secs (0.u,0.s)
+Chars 2062 - 2066 [Qed.] 0.003 secs (0.003u,0.s)
+Chars 2067 - 2390 [Theorem~prep_front_search_befo...] 0.004 secs (0.004u,0.s)
+Chars 2391 - 2397 [Proof.] 0. secs (0.u,0.s)
+Chars 2399 - 2436 [intros~Geometry~Prefix~Before~...] 0. secs (0.u,0.s)
+Chars 2438 - 2531 [assert~(Count~:~U~pre~+~Z.of_n...] 0.002 secs (0.002u,0.s)
+Chars 2533 - 2644 [assert~(Small~:~U~pre~+~Z.of_n...] 0.001 secs (0.001u,0.s)
+Chars 2646 - 2763 [destruct~(prep_find_first~(Z.t...] 0.005 secs (0.005u,0.s)
+Chars 2765 - 2766 [-] 0. secs (0.u,0.s)
+Chars 2767 - 2872 [rewrite~Missing;~~exact~~~~(pr...] 0.005 secs (0.005u,0.s)
+Chars 2874 - 2875 [-] 0. secs (0.u,0.s)
+Chars 2876 - 3014 [rewrite~Found;~~apply~~~(prep_...] 0.006 secs (0.006u,0.s)
+Chars 3018 - 3091 [exact~~~(prep_found_nonzero~(Z...] 0. secs (0.u,0.s)
+Chars 3092 - 3096 [Qed.] 0.007 secs (0.007u,0.s)
+Chars 3097 - 3127 [End~AguaLPrepFrontOutputFrame.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 3128 - 3197 [Print~Assumptions~AguaLPrepFro...] 0.228 secs (0.228u,0.s)
+EXIT AguaLPrepFrontOutputFrame 0; seconds 0.61; peakKiB 216552; minAvailableKiB 6448224
+COMPILED AguaLPrepFrontOutputFrame SOURCE 9197504cbc7db80e2aed7bf658eb47b7c5a036efb438c3d248cd25f605054d58 OBJECT 5291e2e119cdc32fcdcd6cb97f25a50813d6183ae068d8501dc77ae1c8e9e239
+CHECK AguaLPrepareOutput
+Chars 78 - 154 [From~Stdlib~Require~Import~Lis...] 0.136 secs (0.113u,0.023s)
+Chars 155 - 324 [From~ConLeche~Require~Import~S...] 0.17 secs (0.136u,0.033s)
+Chars 325 - 479 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 480 - 499 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 500 - 525 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 526 - 552 [Module~AguaLPrepareOutput.] 0. secs (0.u,0.s)
+Chars 553 - 844 [Fixpoint~PreparationOutput~m~o...] 0.002 secs (0.002u,0.s)
+Chars 845 - 1067 [Theorem~preparation_remaining_...] 0.001 secs (0.001u,0.s)
+Chars 1068 - 1074 [Proof.] 0. secs (0.u,0.s)
+Chars 1076 - 1120 [intros~End~Zero;~unfold~prepar...] 0. secs (0.u,0.s)
+Chars 1122 - 1215 [assert~~(Unused~:~~~unusedRows...] 0. secs (0.u,0.s)
+Chars 1217 - 1218 [{] 0. secs (0.u,0.s)
+Chars 1219 - 1292 [unfold~unusedRows;~apply~filte...] 0. secs (0.u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLPrepareOutput.v", line 22, characters 27-36:
+Error: The variable filter_id was not found in the current environment.
+
+EXIT AguaLPrepareOutput 1; seconds 0.39; peakKiB 246148; minAvailableKiB 6416996
+CHECK AguaLPrepareOutput
+Chars 78 - 154 [From~Stdlib~Require~Import~Lis...] 0.131 secs (0.112u,0.018s)
+Chars 155 - 324 [From~ConLeche~Require~Import~S...] 0.171 secs (0.134u,0.031s)
+Chars 325 - 479 [Import~ListNotations~X64Words~...] 0.001 secs (0.u,0.s)
+Chars 480 - 499 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 500 - 525 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 526 - 552 [Module~AguaLPrepareOutput.] 0. secs (0.u,0.s)
+Chars 553 - 844 [Fixpoint~PreparationOutput~m~o...] 0.004 secs (0.004u,0.s)
+Chars 845 - 1067 [Theorem~preparation_remaining_...] 0.001 secs (0.001u,0.s)
+Chars 1068 - 1074 [Proof.] 0. secs (0.u,0.s)
+Chars 1076 - 1120 [intros~End~Zero;~unfold~prepar...] 0. secs (0.u,0.s)
+Chars 1122 - 1215 [assert~~(Unused~:~~~unusedRows...] 0. secs (0.u,0.s)
+Chars 1217 - 1218 [{] 0. secs (0.u,0.s)
+Chars 1219 - 1315 [assert~~(All~:~~~Forall~(fun~i...] 0. secs (0.u,0.s)
+Chars 1319 - 1320 [{] 0. secs (0.u,0.s)
+Chars 1321 - 1360 [apply~Forall_forall;~intros~it...] 0. secs (0.u,0.s)
+Chars 1364 - 1454 [pose~proof~~(proj1~(Forall_for...] 0.001 secs (0.u,0.s)
+Chars 1458 - 1560 [unfold~preparationUsed;~~rewri...] 0.01 secs (0.004u,0.003s)
+Chars 1564 - 1602 [rewrite~X64Words.eqb_refl;~ref...] 0.001 secs (0.u,0.s)
+Chars 1603 - 1604 [}] 0. secs (0.u,0.s)
+Chars 1608 - 1722 [unfold~unusedRows;~induction~A...] 0. secs (0.u,0.s)
+Chars 1723 - 1724 [}] 0. secs (0.u,0.s)
+Chars 1726 - 1766 [rewrite~Unused;~apply~indexed_...] 0. secs (0.u,0.s)
+Chars 1767 - 1771 [Qed.] 0.004 secs (0.001u,0.001s)
+Chars 1772 - 1795 [End~AguaLPrepareOutput.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 1796 - 1863 [Print~Assumptions~AguaLPrepare...] 0.251 secs (0.243u,0.004s)
+EXIT AguaLPrepareOutput 0; seconds 0.67; peakKiB 294508; minAvailableKiB 6334852
+COMPILED AguaLPrepareOutput SOURCE fa5cce0808961656cffe0f615db2d1b7b0dddf41481c4644aba0e34e79539db3 OBJECT 08c8a1c17e14744e820f97b7dd545c7de621feafc6d18f9856b2977eb81dda57
+CHECK AguaLPrepareCopy
+Chars 140 - 216 [From~Stdlib~Require~Import~Lis...] 0.145 secs (0.116u,0.029s)
+Chars 217 - 424 [From~ConLeche~Require~Import~X...] 0.268 secs (0.149u,0.023s)
+Chars 425 - 624 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 625 - 644 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 645 - 670 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 671 - 695 [Module~AguaLPrepareCopy.] 0. secs (0.u,0.s)
+Chars 696 - 768 [Definition~copy~m~out~next~ind...] 0.001 secs (0.001u,0.s)
+Chars 769 - 913 [Theorem~geometry~m~out~used~to...] 0. secs (0.u,0.s)
+Chars 914 - 920 [Proof.] 0. secs (0.u,0.s)
+Chars 921 - 1035 [intros~[Separate~[Small~Room]]...] 0.003 secs (0.002u,0.s)
+Chars 1036 - 1040 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1041 - 1265 [Theorem~used_frame~m~out~used~...] 0.001 secs (0.u,0.s)
+Chars 1266 - 1272 [Proof.] 0. secs (0.u,0.s)
+Chars 1273 - 1417 [intros~Geometry~Next~Query;~un...] 0. secs (0.u,0.s)
+Chars 1418 - 1422 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1423 - 1672 [Theorem~remaining~m~out~used~t...] 0. secs (0.u,0.s)
+Chars 1673 - 1679 [Proof.] 0. secs (0.u,0.s)
+Chars 1681 - 1783 [intros~Geometry~Next~End;~unfo...] 0.001 secs (0.001u,0.s)
+Chars 1785 - 1875 [pose~proof~~(proj1~(Forall_for...] 0. secs (0.u,0.s)
+Chars 1877 - 1984 [unfold~preparationUsed;~~rewri...] 0.001 secs (0.001u,0.s)
+Chars 1986 - 1987 [-] 0. secs (0.u,0.s)
+Chars 1988 - 2000 [reflexivity.] 0. secs (0.u,0.s)
+Chars 2002 - 2003 [-] 0. secs (0.u,0.s)
+Chars 2004 - 2066 [rewrite~(preparation_index_uns...] 0.007 secs (0.006u,0.s)
+Chars 2067 - 2071 [Qed.] 0.002 secs (0.002u,0.s)
+Chars 2072 - 2235 [Theorem~output~m~out~used~tota...] 0.001 secs (0.001u,0.s)
+Chars 2236 - 2242 [Proof.] 0. secs (0.u,0.s)
+Chars 2243 - 2364 [intros~Geometry~Next;~unfold~c...] 0. secs (0.u,0.s)
+Chars 2365 - 2369 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 2370 - 2391 [End~AguaLPrepareCopy.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 2392 - 2437 [Print~Assumptions~AguaLPrepare...] 0.269 secs (0.257u,0.011s)
+EXIT AguaLPrepareCopy 0; seconds 0.83; peakKiB 291672; minAvailableKiB 5799504
+COMPILED AguaLPrepareCopy SOURCE 18243e83082c996cc71ff583934c4cf054a030864169848a140bc4bd077644b8 OBJECT 040f429688b1eb9023c551dad09f4b3033f0845dadec3bf2046b58da5790182b
+CHECK AguaLPrepareRemaining
+Chars 72 - 148 [From~Stdlib~Require~Import~Lis...] 0.139 secs (0.116u,0.022s)
+Chars 149 - 318 [From~ConLeche~Require~Import~S...] 0.164 secs (0.132u,0.032s)
+Chars 319 - 473 [Import~ListNotations~X64Words~...] 0.001 secs (0.001u,0.s)
+Chars 474 - 493 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 494 - 519 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 520 - 549 [Module~AguaLPrepareRemaining.] 0. secs (0.u,0.s)
+Chars 550 - 630 [Theorem~nil~m~used~first~:~~~p...] 0. secs (0.u,0.s)
+Chars 631 - 637 [Proof.] 0. secs (0.u,0.s)
+Chars 638 - 650 [reflexivity.] 0. secs (0.u,0.s)
+Chars 651 - 655 [Qed.] 0. secs (0.u,0.s)
+Chars 656 - 873 [Theorem~cons~m~used~first~head...] 0. secs (0.u,0.s)
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepareRemaining.v", line 14, characters 68-73:
+Error:
+In environment
+m : mem
+used : word
+first : nat
+head : Declaration
+rest : list Declaration
+The term "first" has type "nat" while it is expected to have type "word".
+
+EXIT AguaLPrepareRemaining 1; seconds 0.47; peakKiB 240688; minAvailableKiB 5810352
+CHECK AguaLPrepareRemaining
+Chars 72 - 148 [From~Stdlib~Require~Import~Lis...] 0.189 secs (0.157u,0.026s)
+Chars 149 - 318 [From~ConLeche~Require~Import~S...] 0.222 secs (0.172u,0.031s)
+Chars 319 - 473 [Import~ListNotations~X64Words~...] 0.001 secs (0.001u,0.s)
+Chars 474 - 493 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 494 - 519 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 520 - 549 [Module~AguaLPrepareRemaining.] 0. secs (0.u,0.s)
+Chars 550 - 630 [Theorem~nil~m~used~first~:~~~p...] 0. secs (0.u,0.s)
+Chars 631 - 637 [Proof.] 0. secs (0.u,0.s)
+Chars 638 - 650 [reflexivity.] 0. secs (0.u,0.s)
+Chars 651 - 655 [Qed.] 0. secs (0.u,0.s)
+Chars 656 - 893 [Theorem~cons~m~used~first~head...] 0.001 secs (0.001u,0.s)
+Chars 894 - 900 [Proof.] 0. secs (0.u,0.s)
+Chars 901 - 1027 [unfold~preparationRemaining,~u...] 0.001 secs (0.001u,0.s)
+Chars 1028 - 1032 [Qed.] 0. secs (0.u,0.s)
+Chars 1033 - 1112 [Theorem~index_word~index~first...] 0. secs (0.u,0.s)
+Chars 1113 - 1119 [Proof.] 0. secs (0.u,0.s)
+Chars 1120 - 1157 [intro~Index;~rewrite~<-~Index;...] 0. secs (0.u,0.s)
+Chars 1158 - 1162 [Qed.] 0. secs (0.u,0.s)
+Chars 1163 - 1302 [Theorem~keep~m~used~index~firs...] 0.001 secs (0.001u,0.s)
+Chars 1303 - 1309 [Proof.] 0. secs (0.u,0.s)
+Chars 1310 - 1431 [intro~Index;~unfold~preparatio...] 0.002 secs (0.002u,0.s)
+Chars 1432 - 1436 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1437 - 1463 [End~AguaLPrepareRemaining.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 1464 - 1509 [Print~Assumptions~AguaLPrepare...] 0.231 secs (0.222u,0.005s)
+EXIT AguaLPrepareRemaining 0; seconds 0.77; peakKiB 291292; minAvailableKiB 5548424
+COMPILED AguaLPrepareRemaining SOURCE 6687e95e502556b29bcacab41ab6bf48ce85d18e76027428e463b77af55cf9a7 OBJECT 6e10e30a7bbe9c4fa02a59528450df4dd55d3fe2d3316763870353195ec65c46
+CHECK AguaLPrepRestUsed
+Chars 149 - 215 [From~Stdlib~Require~Import~Lis...] 0.147 secs (0.115u,0.032s)
+Chars 216 - 415 [From~ConLeche~Require~Import~X...] 0.166 secs (0.136u,0.028s)
+Chars 416 - 607 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 608 - 627 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 628 - 653 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 654 - 679 [Module~AguaLPrepRestUsed.] 0. secs (0.u,0.s)
+Chars 680 - 960 [Theorem~used_frame~n~m~out~use...] 0.002 secs (0.001u,0.s)
+Chars 961 - 967 [Proof.] 0. secs (0.u,0.s)
+Chars 969 - 1044 [intros~Geometry~End~Order~Quer...] 0.001 secs (0.001u,0.s)
+Chars 1046 - 1120 [apply~prep_rest_outside;~~[~po...] 0.006 secs (0.005u,0.s)
+Chars 1122 - 1210 [rewrite~(preparation_address~u...] 0.001 secs (0.001u,0.s)
+Chars 1211 - 1215 [Qed.] 0.003 secs (0.003u,0.s)
+Chars 1216 - 1521 [Theorem~remaining~n~m~out~used...] 0. secs (0.u,0.s)
+Chars 1522 - 1528 [Proof.] 0. secs (0.u,0.s)
+Chars 1530 - 1639 [intros~Geometry~End~Order~Boun...] 0.001 secs (0.001u,0.s)
+Chars 1641 - 1731 [pose~proof~~(proj1~(Forall_for...] 0. secs (0.u,0.s)
+Chars 1733 - 1847 [unfold~preparationUsed;~~rewri...] 0.001 secs (0.001u,0.s)
+Chars 1849 - 1850 [-] 0. secs (0.u,0.s)
+Chars 1851 - 1863 [reflexivity.] 0. secs (0.u,0.s)
+Chars 1865 - 1866 [-] 0. secs (0.u,0.s)
+Chars 1867 - 1929 [rewrite~(preparation_index_uns...] 0.001 secs (0.001u,0.s)
+Chars 1930 - 1934 [Qed.] 0.002 secs (0.002u,0.s)
+Chars 1935 - 1957 [End~AguaLPrepRestUsed.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 1958 - 2004 [Print~Assumptions~AguaLPrepRes...] 0.269 secs (0.264u,0.003s)
+EXIT AguaLPrepRestUsed 0; seconds 0.72; peakKiB 294972; minAvailableKiB 5091760
+COMPILED AguaLPrepRestUsed SOURCE e6ac1b4d341702abc1c929b4e05965daa5df32a454822b31918ad56694d0ddd4 OBJECT 963996c63eae8b3e557fae2d41662c4124376de1f484eda4b34455b2d1c6b8ae
+CHECK AguaLPrepRestSource
+Chars 138 - 214 [From~Stdlib~Require~Import~Lis...] 0.147 secs (0.122u,0.024s)
+Chars 215 - 475 [From~ConLeche~Require~Import~S...] 0.175 secs (0.137u,0.038s)
+Chars 476 - 682 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 683 - 702 [Open~Scope~Z_scope.] 0.001 secs (0.u,0.s)
+Chars 703 - 725 [Open~Scope~list_scope.] 0. secs (0.u,0.s)
+Chars 726 - 751 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 752 - 779 [Module~AguaLPrepRestSource.] 0. secs (0.u,0.s)
+Chars 780 - 816 [#[local]~Opaque~U~W~add~set64~...] 0. secs (0.u,0.s)
+Chars 817 - 1341 [Theorem~source~pending~:~~~for...] 0.004 secs (0.001u,0.001s)
+Chars 1342 - 1348 [Proof.] 0. secs (0.u,0.s)
+Chars 1350 - 1472 [induction~pending~as~[|~head~r...] 0.001 secs (0.u,0.001s)
+Chars 1474 - 1475 [-] 0.001 secs (0.u,0.s)
+Chars 1476 - 1588 [rewrite~AguaLPrepareRemaining....] 0.002 secs (0.001u,0.001s)
+Chars 1590 - 1591 [-] 0. secs (0.u,0.s)
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 22, characters 56-66:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 22, characters 56-66:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 22, characters 56-66:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+Chars 1592 - 1715 [assert~(Inside~:~U~index~<~U~t...] 0.016 secs (0.005u,0.003s)
+Chars 1719 - 1824 [assert~(IndexNext~:~U~(add~ind...] 0.01 secs (0.u,0.005s)
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 24, characters 86-96:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 24, characters 86-96:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 24, characters 86-96:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+Chars 1828 - 1944 [assert~~(DoneSize~:~List.lengt...] 0.002 secs (0.001u,0.s)
+Chars 1948 - 2034 [assert~(SplitNext~:~declaratio...] 0.001 secs (0.u,0.s)
+Chars 2038 - 2149 [assert~~(IndexDone~:~U~(add~in...] 0.004 secs (0.u,0.002s)
+Chars 2153 - 2222 [assert~~(TailEnd~:~U~(add~inde...] 0.001 secs (0.u,0.s)
+Chars 2226 - 2227 [{] 0. secs (0.u,0.s)
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 28, characters 25-35:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 28, characters 25-35:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 28, characters 25-35:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+Chars 2228 - 2317 [rewrite~Total,~Split,~app_leng...] 0.009 secs (0.002u,0.002s)
+Chars 2318 - 2319 [}] 0.001 secs (0.u,0.s)
+Chars 2323 - 2442 [assert~(OutSmall~:~U~out~+~U~t...] 0.003 secs (0.002u,0.s)
+Chars 2446 - 2513 [rewrite~AguaLPrepareRemaining....] 0. secs (0.u,0.s)
+Chars 2517 - 2579 [destruct~(U~(readWord~m~(tier0...] 0.008 secs (0.004u,0.s)
+Chars 2583 - 2584 [+] 0. secs (0.u,0.s)
+Chars 2585 - 2647 [assert~(Unused~:~preparationUs...] 0.001 secs (0.u,0.s)
+Chars 2653 - 2654 [{] 0.001 secs (0.u,0.s)
+Chars 2655 - 2836 [pose~proof~(AguaLPrepareRemain...] 0.001 secs (0.001u,0.s)
+Chars 2837 - 2838 [}] 0. secs (0.u,0.s)
+Chars 2844 - 2876 [rewrite~Unused;~cbn[List.length].] 0.009 secs (0.002u,0.002s)
+Chars 2882 - 2985 [assert~(NextValue~:~U~(add~nex...] 0.006 secs (0.001u,0.002s)
+Chars 2991 - 3044 [set~(changed~:=~AguaLPrepareCo...] 0.001 secs (0.001u,0.s)
+Chars 3050 - 3168 [assert~(ChangedGeometry~:~Prep...] 0.003 secs (0.u,0.s)
+Chars 3174 - 3343 [destruct~~(IH~(done~++~[head])...] 0.013 secs (0.004u,0.003s)
+Chars 3349 - 3382 [rewrite~DoneSize~in~Count,~Out...] 0.003 secs (0.u,0.001s)
+Chars 3388 - 3546 [assert~~(Remaining~:~~~prepara...] 0.002 secs (0.u,0.001s)
+Chars 3552 - 3553 [{] 0. secs (0.u,0.s)
+Chars 3554 - 3671 [apply~~(AguaLPrepareCopy.remai...] 0.011 secs (0.u,0.005s)
+Chars 3679 - 3720 [rewrite~Nat2Z.inj_add,~Nat2Z.i...] 0.002 secs (0.002u,0.s)
+Chars 3721 - 3722 [}] 0. secs (0.u,0.s)
+Chars 3728 - 3775 [rewrite~Remaining~in~Count,~Ou...] 0.003 secs (0.u,0.001s)
+Chars 3781 - 3787 [split.] 0. secs (0.u,0.s)
+Chars 3793 - 3794 [*] 0. secs (0.u,0.s)
+Chars 3795 - 3838 [rewrite~Count,~NextValue,~Nat2...] 0. secs (0.u,0.s)
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 47, characters 7-45:
+Error: Found no subterm matching
+"U
+   (fst
+      (prepRestResult (length rest) changed out used 
+         (add next (W 1)) (add index (W 1))))"
+in the current goal.
+
+EXIT AguaLPrepRestSource 1; seconds 0.56; peakKiB 265424; minAvailableKiB 5647996
+CHECK AguaLPrepRestSource
+Chars 138 - 214 [From~Stdlib~Require~Import~Lis...] 0.167 secs (0.127u,0.036s)
+Chars 215 - 475 [From~ConLeche~Require~Import~S...] 0.267 secs (0.165u,0.05s)
+Chars 476 - 682 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 683 - 702 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 703 - 725 [Open~Scope~list_scope.] 0. secs (0.u,0.s)
+Chars 726 - 751 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 752 - 779 [Module~AguaLPrepRestSource.] 0. secs (0.u,0.s)
+Chars 780 - 816 [#[local]~Opaque~U~W~add~set64~...] 0. secs (0.u,0.s)
+Chars 817 - 1341 [Theorem~source~pending~:~~~for...] 0.002 secs (0.002u,0.s)
+Chars 1342 - 1348 [Proof.] 0. secs (0.u,0.s)
+Chars 1350 - 1472 [induction~pending~as~[|~head~r...] 0.001 secs (0.001u,0.s)
+Chars 1474 - 1475 [-] 0. secs (0.u,0.s)
+Chars 1476 - 1588 [rewrite~AguaLPrepareRemaining....] 0.003 secs (0.003u,0.s)
+Chars 1590 - 1591 [-] 0. secs (0.u,0.s)
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 22, characters 56-66:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 22, characters 56-66:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 22, characters 56-66:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+Chars 1592 - 1715 [assert~(Inside~:~U~index~<~U~t...] 0.007 secs (0.005u,0.s)
+Chars 1719 - 1824 [assert~(IndexNext~:~U~(add~ind...] 0.001 secs (0.001u,0.s)
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 24, characters 86-96:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 24, characters 86-96:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 24, characters 86-96:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+Chars 1828 - 1944 [assert~~(DoneSize~:~List.lengt...] 0.005 secs (0.001u,0.s)
+Chars 1948 - 2034 [assert~(SplitNext~:~declaratio...] 0. secs (0.u,0.s)
+Chars 2038 - 2149 [assert~~(IndexDone~:~U~(add~in...] 0.002 secs (0.001u,0.s)
+Chars 2153 - 2222 [assert~~(TailEnd~:~U~(add~inde...] 0. secs (0.u,0.s)
+Chars 2226 - 2227 [{] 0. secs (0.u,0.s)
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 28, characters 25-35:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 28, characters 25-35:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 28, characters 25-35:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+Chars 2228 - 2317 [rewrite~Total,~Split,~app_leng...] 0.002 secs (0.001u,0.s)
+Chars 2318 - 2319 [}] 0. secs (0.u,0.s)
+Chars 2323 - 2442 [assert~(OutSmall~:~U~out~+~U~t...] 0.002 secs (0.001u,0.s)
+Chars 2446 - 2513 [rewrite~AguaLPrepareRemaining....] 0.001 secs (0.001u,0.s)
+Chars 2517 - 2579 [destruct~(U~(readWord~m~(tier0...] 0.003 secs (0.003u,0.s)
+Chars 2583 - 2584 [+] 0. secs (0.u,0.s)
+Chars 2585 - 2647 [assert~(Unused~:~preparationUs...] 0. secs (0.u,0.s)
+Chars 2653 - 2654 [{] 0. secs (0.u,0.s)
+Chars 2655 - 2836 [pose~proof~(AguaLPrepareRemain...] 0.001 secs (0.001u,0.s)
+Chars 2837 - 2838 [}] 0. secs (0.u,0.s)
+Chars 2844 - 2876 [rewrite~Unused;~cbn[List.length].] 0.001 secs (0.001u,0.s)
+Chars 2882 - 2985 [assert~(NextValue~:~U~(add~nex...] 0.002 secs (0.001u,0.s)
+Chars 2991 - 3044 [set~(changed~:=~AguaLPrepareCo...] 0.001 secs (0.u,0.s)
+Chars 3050 - 3168 [assert~(ChangedGeometry~:~Prep...] 0. secs (0.u,0.s)
+Chars 3174 - 3343 [destruct~~(IH~(done~++~[head])...] 0.003 secs (0.003u,0.s)
+Chars 3349 - 3382 [rewrite~DoneSize~in~Count,~Out...] 0. secs (0.u,0.s)
+Chars 3388 - 3546 [assert~~(Remaining~:~~~prepara...] 0. secs (0.u,0.s)
+Chars 3552 - 3553 [{] 0. secs (0.u,0.s)
+Chars 3554 - 3671 [apply~~(AguaLPrepareCopy.remai...] 0.002 secs (0.001u,0.s)
+Chars 3679 - 3720 [rewrite~Nat2Z.inj_add,~Nat2Z.i...] 0.002 secs (0.001u,0.s)
+Chars 3721 - 3722 [}] 0. secs (0.u,0.s)
+Chars 3728 - 3802 [rewrite~Remaining~in~Count,~Ou...] 0.001 secs (0.001u,0.s)
+Chars 3808 - 3814 [split.] 0. secs (0.u,0.s)
+Chars 3820 - 3821 [*] 0. secs (0.u,0.s)
+Chars 3822 - 3865 [rewrite~Count,~NextValue,~Nat2...] 0. secs (0.u,0.s)
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 47, characters 7-45:
+Error: Found no subterm matching
+"U
+   (fst
+      (prepRestResult (length rest) changed out used 
+         (add next (W 1)) (add index (W 1))))"
+in the current goal.
+
+EXIT AguaLPrepRestSource 1; seconds 0.66; peakKiB 264980; minAvailableKiB 5523264
+CHECK AguaLPrepRestSource
+Chars 138 - 214 [From~Stdlib~Require~Import~Lis...] 0.162 secs (0.13u,0.031s)
+Chars 215 - 475 [From~ConLeche~Require~Import~S...] 0.199 secs (0.157u,0.041s)
+Chars 476 - 682 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 683 - 702 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 703 - 725 [Open~Scope~list_scope.] 0. secs (0.u,0.s)
+Chars 726 - 751 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 752 - 779 [Module~AguaLPrepRestSource.] 0. secs (0.u,0.s)
+Chars 780 - 816 [#[local]~Opaque~U~W~add~set64~...] 0. secs (0.u,0.s)
+Chars 817 - 1341 [Theorem~source~pending~:~~~for...] 0.001 secs (0.001u,0.s)
+Chars 1342 - 1348 [Proof.] 0. secs (0.u,0.s)
+Chars 1350 - 1472 [induction~pending~as~[|~head~r...] 0.001 secs (0.001u,0.s)
+Chars 1474 - 1475 [-] 0. secs (0.u,0.s)
+Chars 1476 - 1588 [rewrite~AguaLPrepareRemaining....] 0.002 secs (0.002u,0.s)
+Chars 1590 - 1591 [-] 0. secs (0.u,0.s)
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 22, characters 56-66:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 22, characters 56-66:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 22, characters 56-66:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+Chars 1592 - 1715 [assert~(Inside~:~U~index~<~U~t...] 0.006 secs (0.004u,0.s)
+Chars 1719 - 1824 [assert~(IndexNext~:~U~(add~ind...] 0.002 secs (0.001u,0.s)
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 24, characters 86-96:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 24, characters 86-96:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 24, characters 86-96:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+Chars 1828 - 1944 [assert~~(DoneSize~:~List.lengt...] 0.001 secs (0.001u,0.s)
+Chars 1948 - 2034 [assert~(SplitNext~:~declaratio...] 0. secs (0.u,0.s)
+Chars 2038 - 2149 [assert~~(IndexDone~:~U~(add~in...] 0.001 secs (0.001u,0.s)
+Chars 2153 - 2222 [assert~~(TailEnd~:~U~(add~inde...] 0. secs (0.u,0.s)
+Chars 2226 - 2227 [{] 0. secs (0.u,0.s)
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 28, characters 25-35:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 28, characters 25-35:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 28, characters 25-35:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+Chars 2228 - 2317 [rewrite~Total,~Split,~app_leng...] 0.003 secs (0.002u,0.s)
+Chars 2318 - 2319 [}] 0. secs (0.u,0.s)
+Chars 2323 - 2442 [assert~(OutSmall~:~U~out~+~U~t...] 0.002 secs (0.002u,0.s)
+Chars 2446 - 2513 [rewrite~AguaLPrepareRemaining....] 0. secs (0.u,0.s)
+Chars 2517 - 2579 [destruct~(U~(readWord~m~(tier0...] 0.003 secs (0.003u,0.s)
+Chars 2583 - 2584 [+] 0. secs (0.u,0.s)
+Chars 2585 - 2647 [assert~(Unused~:~preparationUs...] 0. secs (0.u,0.s)
+Chars 2653 - 2654 [{] 0. secs (0.u,0.s)
+Chars 2655 - 2836 [pose~proof~(AguaLPrepareRemain...] 0.001 secs (0.001u,0.s)
+Chars 2837 - 2838 [}] 0. secs (0.u,0.s)
+Chars 2844 - 2876 [rewrite~Unused;~cbn[List.length].] 0.001 secs (0.001u,0.s)
+Chars 2882 - 2985 [assert~(NextValue~:~U~(add~nex...] 0.002 secs (0.001u,0.s)
+Chars 2991 - 3044 [set~(changed~:=~AguaLPrepareCo...] 0.001 secs (0.001u,0.s)
+Chars 3050 - 3168 [assert~(ChangedGeometry~:~Prep...] 0. secs (0.u,0.s)
+Chars 3174 - 3343 [destruct~~(IH~(done~++~[head])...] 0.003 secs (0.003u,0.s)
+Chars 3349 - 3382 [rewrite~DoneSize~in~Count,~Out...] 0. secs (0.u,0.s)
+Chars 3388 - 3546 [assert~~(Remaining~:~~~prepara...] 0. secs (0.u,0.s)
+Chars 3552 - 3553 [{] 0. secs (0.u,0.s)
+Chars 3554 - 3671 [apply~~(AguaLPrepareCopy.remai...] 0.001 secs (0.001u,0.s)
+Chars 3679 - 3720 [rewrite~Nat2Z.inj_add,~Nat2Z.i...] 0.001 secs (0.001u,0.s)
+Chars 3721 - 3722 [}] 0. secs (0.u,0.s)
+Chars 3728 - 3802 [rewrite~Remaining~in~Count,~Ou...] 0.001 secs (0.001u,0.s)
+Chars 3808 - 3814 [split.] 0. secs (0.u,0.s)
+Chars 3820 - 3821 [*] 0. secs (0.u,0.s)
+1 goal
+  
+  head : Declaration
+  rest : list Declaration
+  IH :
+    forall (done declarations : list Declaration) 
+      (m : mem) (out used total next index : word),
+    declarations = done ++ rest ->
+    U index = Z.of_nat (length done) ->
+    U total = Z.of_nat (length declarations) ->
+    PreparationWorkspace m out used total ->
+    U next <= U index ->
+    let result := prepRestResult (length rest) m out used next index in
+    U (fst result) =
+    U next +
+    Z.of_nat (length (preparationRemaining m used (length done) rest)) /\
+    PreparationOutput (snd result) out next declarations
+      (preparationRemaining m used (length done) rest)
+  done, declarations : list Declaration
+  m : mem
+  out, used, total, next, index : word
+  Split : declarations = done ++ head :: rest
+  Index : U index = Z.of_nat (length done)
+  Total : U total = Z.of_nat (length declarations)
+  Geometry : PreparationWorkspace m out used total
+  Order : U next <= U index
+  Inside : U index < U total
+  IndexNext : U (add index (W 1)) = U index + 1
+  DoneSize : length (done ++ [head]) = Datatypes.S (length done)
+  SplitNext : declarations = (done ++ [head]) ++ rest
+  IndexDone : U (add index (W 1)) = Z.of_nat (length (done ++ [head]))
+  TailEnd : U (add index (W 1)) + Z.of_nat (length rest) = U total
+  OutSmall : U out + U total < wordModulus
+  Keep : (U (readWord m (tier0 200) (add used index)) =? 0) = true
+  Unused : preparationUsed m used (length done) = false
+  NextValue : U (add next (W 1)) = U next + 1
+  changed := AguaLPrepareCopy.copy m out next index : mem
+  ChangedGeometry : PreparationWorkspace changed out used total
+  Count :
+    U
+      (fst
+         (prepRestResult (length rest) changed out used 
+            (add next (W 1)) (add index (W 1)))) =
+    U (add next (W 1)) +
+    Z.of_nat
+      (length (preparationRemaining m used (Datatypes.S (length done)) rest))
+  Output :
+    PreparationOutput
+      (snd
+         (prepRestResult (length rest) changed out used 
+            (add next (W 1)) (add index (W 1))))
+      out (add next (W 1)) declarations
+      (preparationRemaining m used (Datatypes.S (length done)) rest)
+  Remaining :
+    preparationRemaining changed used (Datatypes.S (length done)) rest =
+    preparationRemaining m used (Datatypes.S (length done)) rest
+  ============================
+  U
+    (fst
+       (prepRestResult (length rest)
+          (set64 m (tier0 200) (add out next) index) out used
+          (add next (W 1)) (add index (W 1)))) =
+  U next +
+  Z.of_nat
+    (Datatypes.S
+       (length (preparationRemaining m used (Datatypes.S (length done)) rest)))
+Chars 3822 - 3827 [Show.] 0.002 secs (0.002u,0.s)
+Chars 3828 - 3871 [rewrite~Count,~NextValue,~Nat2...] 0. secs (0.u,0.s)
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 47, characters 13-51:
+Error: Found no subterm matching
+"U
+   (fst
+      (prepRestResult (length rest) changed out used 
+         (add next (W 1)) (add index (W 1))))"
+in the current goal.
+
+EXIT AguaLPrepRestSource 1; seconds 0.51; peakKiB 264924; minAvailableKiB 5567804
+CHECK AguaLPrepRestSource
+Chars 138 - 214 [From~Stdlib~Require~Import~Lis...] 0.159 secs (0.122u,0.037s)
+Chars 215 - 475 [From~ConLeche~Require~Import~S...] 0.192 secs (0.153u,0.039s)
+Chars 476 - 682 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 683 - 702 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 703 - 725 [Open~Scope~list_scope.] 0. secs (0.u,0.s)
+Chars 726 - 751 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 752 - 779 [Module~AguaLPrepRestSource.] 0. secs (0.u,0.s)
+Chars 780 - 816 [#[local]~Opaque~U~W~add~set64~...] 0. secs (0.u,0.s)
+Chars 817 - 1341 [Theorem~source~pending~:~~~for...] 0.002 secs (0.002u,0.s)
+Chars 1342 - 1348 [Proof.] 0. secs (0.u,0.s)
+Chars 1350 - 1472 [induction~pending~as~[|~head~r...] 0.001 secs (0.u,0.s)
+Chars 1474 - 1475 [-] 0. secs (0.u,0.s)
+Chars 1476 - 1588 [rewrite~AguaLPrepareRemaining....] 0.002 secs (0.u,0.002s)
+Chars 1590 - 1591 [-] 0. secs (0.u,0.s)
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 22, characters 56-66:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 22, characters 56-66:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 22, characters 56-66:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+Chars 1592 - 1715 [assert~(Inside~:~U~index~<~U~t...] 0.006 secs (0.005u,0.s)
+Chars 1719 - 1824 [assert~(IndexNext~:~U~(add~ind...] 0.002 secs (0.001u,0.s)
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 24, characters 86-96:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 24, characters 86-96:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 24, characters 86-96:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+Chars 1828 - 1944 [assert~~(DoneSize~:~List.lengt...] 0.001 secs (0.u,0.s)
+Chars 1948 - 2034 [assert~(SplitNext~:~declaratio...] 0. secs (0.u,0.s)
+Chars 2038 - 2149 [assert~~(IndexDone~:~U~(add~in...] 0.003 secs (0.001u,0.s)
+Chars 2153 - 2222 [assert~~(TailEnd~:~U~(add~inde...] 0. secs (0.u,0.s)
+Chars 2226 - 2227 [{] 0. secs (0.u,0.s)
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 28, characters 25-35:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 28, characters 25-35:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 28, characters 25-35:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+Chars 2228 - 2317 [rewrite~Total,~Split,~app_leng...] 0.002 secs (0.001u,0.s)
+Chars 2318 - 2319 [}] 0. secs (0.u,0.s)
+Chars 2323 - 2442 [assert~(OutSmall~:~U~out~+~U~t...] 0.002 secs (0.002u,0.s)
+Chars 2446 - 2513 [rewrite~AguaLPrepareRemaining....] 0. secs (0.u,0.s)
+Chars 2517 - 2579 [destruct~(U~(readWord~m~(tier0...] 0.003 secs (0.003u,0.s)
+Chars 2583 - 2584 [+] 0. secs (0.u,0.s)
+Chars 2585 - 2647 [assert~(Unused~:~preparationUs...] 0. secs (0.u,0.s)
+Chars 2653 - 2654 [{] 0. secs (0.u,0.s)
+Chars 2655 - 2836 [pose~proof~(AguaLPrepareRemain...] 0.001 secs (0.001u,0.s)
+Chars 2837 - 2838 [}] 0. secs (0.u,0.s)
+Chars 2844 - 2876 [rewrite~Unused;~cbn[List.length].] 0.001 secs (0.001u,0.s)
+Chars 2882 - 2985 [assert~(NextValue~:~U~(add~nex...] 0.002 secs (0.001u,0.s)
+Chars 2991 - 3043 [set~(changed~:=~set64~m~(tier0...] 0. secs (0.u,0.s)
+Chars 3049 - 3167 [assert~(ChangedGeometry~:~Prep...] 0. secs (0.u,0.s)
+Chars 3173 - 3342 [destruct~~(IH~(done~++~[head])...] 0.002 secs (0.002u,0.s)
+Chars 3348 - 3381 [rewrite~DoneSize~in~Count,~Out...] 0. secs (0.u,0.s)
+Chars 3387 - 3545 [assert~~(Remaining~:~~~prepara...] 0. secs (0.u,0.s)
+Chars 3551 - 3552 [{] 0. secs (0.u,0.s)
+Chars 3553 - 3670 [apply~~(AguaLPrepareCopy.remai...] 0.002 secs (0.001u,0.s)
+Chars 3678 - 3719 [rewrite~Nat2Z.inj_add,~Nat2Z.i...] 0.001 secs (0.001u,0.s)
+Chars 3720 - 3721 [}] 0. secs (0.u,0.s)
+Chars 3727 - 3774 [rewrite~Remaining~in~Count,~Ou...] 0. secs (0.u,0.s)
+Chars 3780 - 3786 [split.] 0. secs (0.u,0.s)
+Chars 3792 - 3793 [*] 0. secs (0.u,0.s)
+Chars 3794 - 3837 [rewrite~Count,~NextValue,~Nat2...] 0.001 secs (0.001u,0.s)
+Chars 3843 - 3844 [*] 0. secs (0.u,0.s)
+Chars 3845 - 3890 [cbn[PreparationOutput];~split;...] 0. secs (0.u,0.s)
+Chars 3898 - 4113 [rewrite~~(prep_rest_outside~(L...] 0.017 secs (0.016u,0.s)
+Chars 4121 - 4217 [unfold~changed;~~rewrite~~~(Ag...] 0.007 secs (0.007u,0.s)
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 51, characters 22-102:
+Error: Found no subterm matching
+"readWord (AguaLPrepareCopy.copy m out next index) (tier0 200) (add out next)"
+in the current goal.
+
+EXIT AguaLPrepRestSource 1; seconds 0.56; peakKiB 267856; minAvailableKiB 5529964
+CHECK AguaLPrepRestSource
+Chars 138 - 214 [From~Stdlib~Require~Import~Lis...] 0.156 secs (0.124u,0.032s)
+Chars 215 - 475 [From~ConLeche~Require~Import~S...] 0.182 secs (0.14u,0.041s)
+Chars 476 - 682 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 683 - 702 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 703 - 725 [Open~Scope~list_scope.] 0. secs (0.u,0.s)
+Chars 726 - 751 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 752 - 779 [Module~AguaLPrepRestSource.] 0. secs (0.u,0.s)
+Chars 780 - 816 [#[local]~Opaque~U~W~add~set64~...] 0. secs (0.u,0.s)
+Chars 817 - 1341 [Theorem~source~pending~:~~~for...] 0.001 secs (0.001u,0.s)
+Chars 1342 - 1348 [Proof.] 0. secs (0.u,0.s)
+Chars 1350 - 1472 [induction~pending~as~[|~head~r...] 0.001 secs (0.001u,0.s)
+Chars 1474 - 1475 [-] 0. secs (0.u,0.s)
+Chars 1476 - 1588 [rewrite~AguaLPrepareRemaining....] 0.002 secs (0.002u,0.s)
+Chars 1590 - 1591 [-] 0. secs (0.u,0.s)
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 22, characters 56-66:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 22, characters 56-66:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 22, characters 56-66:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+Chars 1592 - 1715 [assert~(Inside~:~U~index~<~U~t...] 0.006 secs (0.003u,0.001s)
+Chars 1719 - 1824 [assert~(IndexNext~:~U~(add~ind...] 0.001 secs (0.001u,0.s)
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 24, characters 86-96:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 24, characters 86-96:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 24, characters 86-96:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+Chars 1828 - 1944 [assert~~(DoneSize~:~List.lengt...] 0.001 secs (0.001u,0.s)
+Chars 1948 - 2034 [assert~(SplitNext~:~declaratio...] 0. secs (0.u,0.s)
+Chars 2038 - 2149 [assert~~(IndexDone~:~U~(add~in...] 0.001 secs (0.001u,0.s)
+Chars 2153 - 2222 [assert~~(TailEnd~:~U~(add~inde...] 0. secs (0.u,0.s)
+Chars 2226 - 2227 [{] 0. secs (0.u,0.s)
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 28, characters 25-35:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 28, characters 25-35:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepRestSource.v", line 28, characters 25-35:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+Chars 2228 - 2317 [rewrite~Total,~Split,~app_leng...] 0.002 secs (0.001u,0.s)
+Chars 2318 - 2319 [}] 0. secs (0.u,0.s)
+Chars 2323 - 2442 [assert~(OutSmall~:~U~out~+~U~t...] 0.002 secs (0.001u,0.001s)
+Chars 2446 - 2513 [rewrite~AguaLPrepareRemaining....] 0. secs (0.u,0.s)
+Chars 2517 - 2579 [destruct~(U~(readWord~m~(tier0...] 0.003 secs (0.003u,0.s)
+Chars 2583 - 2584 [+] 0. secs (0.u,0.s)
+Chars 2585 - 2647 [assert~(Unused~:~preparationUs...] 0. secs (0.u,0.s)
+Chars 2653 - 2654 [{] 0. secs (0.u,0.s)
+Chars 2655 - 2836 [pose~proof~(AguaLPrepareRemain...] 0.001 secs (0.001u,0.s)
+Chars 2837 - 2838 [}] 0. secs (0.u,0.s)
+Chars 2844 - 2876 [rewrite~Unused;~cbn[List.length].] 0.001 secs (0.001u,0.s)
+Chars 2882 - 2985 [assert~(NextValue~:~U~(add~nex...] 0.001 secs (0.001u,0.s)
+Chars 2991 - 3043 [set~(changed~:=~set64~m~(tier0...] 0. secs (0.u,0.s)
+Chars 3049 - 3167 [assert~(ChangedGeometry~:~Prep...] 0. secs (0.u,0.s)
+Chars 3173 - 3342 [destruct~~(IH~(done~++~[head])...] 0.002 secs (0.001u,0.s)
+Chars 3348 - 3381 [rewrite~DoneSize~in~Count,~Out...] 0. secs (0.u,0.s)
+Chars 3387 - 3545 [assert~~(Remaining~:~~~prepara...] 0. secs (0.u,0.s)
+Chars 3551 - 3552 [{] 0. secs (0.u,0.s)
+Chars 3553 - 3670 [apply~~(AguaLPrepareCopy.remai...] 0.002 secs (0.u,0.s)
+Chars 3678 - 3719 [rewrite~Nat2Z.inj_add,~Nat2Z.i...] 0.001 secs (0.001u,0.s)
+Chars 3720 - 3721 [}] 0. secs (0.u,0.s)
+Chars 3727 - 3774 [rewrite~Remaining~in~Count,~Ou...] 0. secs (0.u,0.s)
+Chars 3780 - 3786 [split.] 0. secs (0.u,0.s)
+Chars 3792 - 3793 [*] 0. secs (0.u,0.s)
+Chars 3794 - 3837 [rewrite~Count,~NextValue,~Nat2...] 0.001 secs (0.u,0.s)
+Chars 3843 - 3844 [*] 0. secs (0.u,0.s)
+Chars 3845 - 3890 [cbn[PreparationOutput];~split;...] 0. secs (0.u,0.s)
+Chars 3898 - 4113 [rewrite~~(prep_rest_outside~(L...] 0.014 secs (0.013u,0.s)
+Chars 4121 - 4215 [pose~proof~~(AguaLPrepareCopy....] 0.002 secs (0.002u,0.s)
+Chars 4223 - 4294 [unfold~AguaLPrepareCopy.copy~i...] 0.001 secs (0.001u,0.s)
+Chars 4302 - 4386 [rewrite~Index,~Nat2Z.id,~Split...] 0.003 secs (0.003u,0.s)
+Chars 4390 - 4391 [+] 0. secs (0.u,0.s)
+Chars 4392 - 4451 [assert~(Used~:~preparationUsed...] 0. secs (0.u,0.s)
+Chars 4457 - 4458 [{] 0. secs (0.u,0.s)
+Chars 4459 - 4640 [pose~proof~(AguaLPrepareRemain...] 0.002 secs (0.002u,0.s)
+Chars 4641 - 4642 [}] 0. secs (0.u,0.s)
+Chars 4648 - 4661 [rewrite~Used.] 0. secs (0.u,0.s)
+Chars 4667 - 4800 [pose~proof~~(IH~(done~++~[head...] 0.003 secs (0.003u,0.s)
+Chars 4806 - 4846 [rewrite~DoneSize~in~Result;~ex...] 0. secs (0.u,0.s)
+Chars 4847 - 4851 [Qed.] 0.029 secs (0.027u,0.002s)
+Chars 4852 - 4876 [End~AguaLPrepRestSource.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 4877 - 4922 [Print~Assumptions~AguaLPrepRes...] 0.269 secs (0.25u,0.015s)
+EXIT AguaLPrepRestSource 0; seconds 0.82; peakKiB 300376; minAvailableKiB 5981632
+COMPILED AguaLPrepRestSource SOURCE f89b99550809c50a8eaa866554f0a33bb82f44642d85c321aae2de9137b79729 OBJECT 2a6fa8834e2dba9439de1948f5a56212ddea410a99f1ba9fe43e31534aea031c
+CHECK AguaLPrepareOutputJoin
+Chars 151 - 217 [From~Stdlib~Require~Import~Lis...] 0.162 secs (0.123u,0.038s)
+Chars 218 - 358 [From~ConLeche~Require~Import~S...] 0.195 secs (0.146u,0.049s)
+Chars 359 - 484 [Import~ListNotations~X64Words~...] 0.001 secs (0.u,0.001s)
+Chars 485 - 504 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 505 - 527 [Open~Scope~list_scope.] 0. secs (0.u,0.s)
+Chars 528 - 553 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 554 - 584 [Module~AguaLPrepareOutputJoin.] 0. secs (0.u,0.s)
+Chars 585 - 615 [#[local]~Opaque~U~W~add~readWord.] 0. secs (0.u,0.s)
+Chars 616 - 708 [Fixpoint~advance~index~n~:=~~~...] 0.001 secs (0.001u,0.s)
+Chars 709 - 816 [Theorem~advance_value~n~:~~~fo...] 0. secs (0.u,0.s)
+Chars 817 - 823 [Proof.] 0. secs (0.u,0.s)
+Chars 825 - 886 [induction~n~as~[|~n~IH];~intro...] 0.002 secs (0.001u,0.s)
+Chars 888 - 933 [cbn[advance];~rewrite~Nat2Z.in...] 0. secs (0.u,0.s)
+Chars 935 - 1009 [assert~(Next~:~U~(add~index~(W...] 0.006 secs (0.003u,0.001s)
+Chars 1011 - 1075 [rewrite~IH~by~(rewrite~Next;~l...] 0.001 secs (0.001u,0.s)
+Chars 1076 - 1080 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1081 - 1150 [Theorem~advance_zero~n~bound~:...] 0. secs (0.u,0.s)
+Chars 1151 - 1157 [Proof.] 0. secs (0.u,0.s)
+Chars 1158 - 1243 [intro~Bound;~apply~U_injective...] 0. secs (0.u,0.s)
+File "/tmp/conagua-prepare-front-source-work-resume2/AguaLPrepareOutputJoin.v", line 20, characters 59-87:
+Error: Not convertible.
+
+EXIT AguaLPrepareOutputJoin 1; seconds 0.52; peakKiB 250120; minAvailableKiB 6043644
+CHECK AguaLPrepareOutputJoin
+Chars 151 - 217 [From~Stdlib~Require~Import~Lis...] 0.152 secs (0.12u,0.031s)
+Chars 218 - 358 [From~ConLeche~Require~Import~S...] 0.183 secs (0.136u,0.046s)
+Chars 359 - 484 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 485 - 504 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 505 - 527 [Open~Scope~list_scope.] 0. secs (0.u,0.s)
+Chars 528 - 553 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 554 - 584 [Module~AguaLPrepareOutputJoin.] 0. secs (0.u,0.s)
+Chars 585 - 615 [#[local]~Opaque~U~W~add~readWord.] 0. secs (0.u,0.s)
+Chars 616 - 708 [Fixpoint~advance~index~n~:=~~~...] 0.001 secs (0.001u,0.s)
+Chars 709 - 816 [Theorem~advance_value~n~:~~~fo...] 0. secs (0.u,0.s)
+Chars 817 - 823 [Proof.] 0. secs (0.u,0.s)
+Chars 825 - 886 [induction~n~as~[|~n~IH];~intro...] 0.002 secs (0.001u,0.s)
+Chars 888 - 933 [cbn[advance];~rewrite~Nat2Z.in...] 0. secs (0.u,0.s)
+Chars 935 - 1009 [assert~(Next~:~U~(add~index~(W...] 0.004 secs (0.004u,0.s)
+Chars 1011 - 1075 [rewrite~IH~by~(rewrite~Next;~l...] 0.001 secs (0.001u,0.s)
+Chars 1076 - 1080 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1081 - 1150 [Theorem~advance_zero~n~bound~:...] 0. secs (0.u,0.s)
+Chars 1151 - 1157 [Proof.] 0. secs (0.u,0.s)
+Chars 1158 - 1219 [intro~Bound;~assert~(Zero~:~U~...] 0. secs (0.u,0.s)
+Chars 1220 - 1303 [apply~U_injective;~rewrite~adv...] 0.002 secs (0.001u,0.s)
+Chars 1304 - 1308 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1309 - 1562 [Theorem~append_output~front~:~...] 0. secs (0.u,0.s)
+Chars 1563 - 1569 [Proof.] 0. secs (0.u,0.s)
+Chars 1571 - 1668 [induction~front~as~[|~head~fro...] 0. secs (0.u,0.s)
+Chars 1670 - 1777 [cbn[PreparationOutput]~in~Firs...] 0. secs (0.u,0.s)
+Chars 1779 - 1844 [apply~(IH~m~out~(add~index~(W~...] 0. secs (0.u,0.s)
+Chars 1845 - 1849 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1850 - 2184 [Theorem~frame~output~:~~~foral...] 0.001 secs (0.001u,0.s)
+Chars 2185 - 2191 [Proof.] 0. secs (0.u,0.s)
+Chars 2193 - 2301 [induction~output~as~[|~head~ou...] 0.001 secs (0.001u,0.s)
+Chars 2303 - 2374 [cbn[PreparationOutput]~in~Befo...] 0. secs (0.u,0.s)
+Chars 2376 - 2377 [-] 0. secs (0.u,0.s)
+Chars 2378 - 2463 [rewrite~Same~by~(cbn[List.leng...] 0.002 secs (0.002u,0.s)
+Chars 2465 - 2466 [-] 0. secs (0.u,0.s)
+Chars 2467 - 2538 [apply~(IH~m~final~out~(add~ind...] 0. secs (0.u,0.s)
+Chars 2542 - 2595 [cbn[List.length]~in~End;~rewri...] 0. secs (0.u,0.s)
+Chars 2599 - 2665 [rewrite~prep_rest_increment~by...] 0.001 secs (0.001u,0.s)
+Chars 2666 - 2670 [Qed.] 0.003 secs (0.003u,0.s)
+Chars 2671 - 2991 [Theorem~rest_prefix~n~m~out~us...] 0. secs (0.u,0.s)
+Chars 2992 - 2998 [Proof.] 0. secs (0.u,0.s)
+Chars 3000 - 3117 [intros~Small~Order~End~Before;...] 0. secs (0.u,0.s)
+Chars 3119 - 3174 [apply~prep_rest_outside;~[~exa...] 0. secs (0.u,0.s)
+Chars 3176 - 3223 [assert~(Address~:~U~(add~out~q...] 0. secs (0.u,0.s)
+Chars 3225 - 3226 [{] 0. secs (0.u,0.s)
+Chars 3227 - 3320 [rewrite~add_unsigned;~apply~Z....] 0.001 secs (0.u,0.s)
+Chars 3321 - 3322 [}] 0. secs (0.u,0.s)
+Chars 3324 - 3344 [rewrite~Address;~lia.] 0. secs (0.u,0.s)
+Chars 3345 - 3349 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 3350 - 3377 [End~AguaLPrepareOutputJoin.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 3378 - 3431 [Print~Assumptions~AguaLPrepare...] 0.283 secs (0.274u,0.008s)
+EXIT AguaLPrepareOutputJoin 0; seconds 0.78; peakKiB 294184; minAvailableKiB 5331280
+COMPILED AguaLPrepareOutputJoin SOURCE 1f01eb442925ac186fef8a350d099ba5a5a9f365350502b373402c9a69b1d517 OBJECT 79b713b542c2ca8c24566a6f210715ebe7b9efe3be1ec6ad701de05eb92f2cdb
+CHECK SourcePrepareFrontLength
+Chars 78 - 116 [From~Stdlib~Require~Import~Lis...] 0.05 secs (0.04u,0.009s)
+Chars 117 - 172 [From~ConLeche~Require~Import~S...] 0.084 secs (0.07u,0.013s)
+Chars 173 - 194 [Import~ListNotations.] 0. secs (0.u,0.s)
+Chars 195 - 220 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 221 - 253 [Module~SourcePrepareFrontLength.] 0. secs (0.u,0.s)
+Chars 254 - 355 [Theorem~length_front~:~~~foral...] 0. secs (0.u,0.s)
+Chars 356 - 362 [Proof.] 0. secs (0.u,0.s)
+Chars 364 - 419 [induction~pre~as~[|~head~pre~I...] 0. secs (0.u,0.s)
+Chars 421 - 536 [cbn[SourcePrepareFront.front];...] 0. secs (0.u,0.s)
+Chars 538 - 643 [specialize~(IH~remaining);~~de...] 0. secs (0.u,0.s)
+Chars 645 - 685 [cbn[List.length];~rewrite~IH;~...] 0. secs (0.u,0.s)
+Chars 686 - 690 [Qed.] 0. secs (0.u,0.s)
+Chars 691 - 720 [End~SourcePrepareFrontLength.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 721 - 777 [Print~Assumptions~SourcePrepar...] 0. secs (0.u,0.s)
+EXIT SourcePrepareFrontLength 0; seconds 0.26; peakKiB 131932; minAvailableKiB 5605628
+COMPILED SourcePrepareFrontLength SOURCE 5f9c790b53fccc426932d17fa087b122bd63c8b49b170b324e0dd5557d12c532 OBJECT 6f57621b82c28a4a78cb42c5cab761b0599220a25dd454266724f95eaa5f5c41
