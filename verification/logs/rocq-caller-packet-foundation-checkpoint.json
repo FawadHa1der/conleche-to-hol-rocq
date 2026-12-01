@@ -1,0 +1,49 @@
+{
+  "recorded_utc": "2026-12-01T14:30:37.606094+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourcePromiseInstallBody",
+    "SourcePromiseSharedCursor",
+    "SourcePromiseSharedRetained",
+    "SourcePromiseInstallRetained",
+    "SourcePromiseSelfTimed",
+    "SourcePromiseCommitClaim",
+    "SourcePromiseCommitAcquire",
+    "SourcePromiseSelfReceipt",
+    "SourcePromiseWaitReceipt",
+    "SourcePromiseAcquireReceipt",
+    "SourcePromiseCallerFoundation"
+  ],
+  "files": {
+    "rocq/SourcePromiseInstallBody.v": "34e448aa83ba2ac0f1625f2125b17b678ecdd138d1aa8a3153f05f09553f483c",
+    "rocq/SourcePromiseSharedCursor.v": "7ac565918bd6608134d802c00a92c8ef7a3389bc50093d0df3d9bdbc6ae23a4f",
+    "rocq/SourcePromiseSharedRetained.v": "7cc52c5827a231d686e86741d21822ac2958d1dbaca8605e4edc5da66f9f6080",
+    "rocq/SourcePromiseInstallRetained.v": "a7f0bb12b1e7183ed4d3e46685b9ac258d3d9ff6a21d39cd5b5e3b0fc3034fcb",
+    "rocq/SourcePromiseSelfTimed.v": "946467896811434f79a6bdc502db952e64285595d9d2f5e7e38caab500bc96d4",
+    "rocq/SourcePromiseCommitClaim.v": "b67b8ab99d556df916ba02bb54411d3d4fe62fd63320457102571e7b2f830463",
+    "rocq/SourcePromiseCommitAcquire.v": "19339776009baede1807bb46f89f41c15373bc12f138e4b999b03110c40db3bf",
+    "rocq/SourcePromiseSelfReceipt.v": "8aa700b6889c26e140635de35ad21927664a98c2181447382352089f1ffe93f4",
+    "rocq/SourcePromiseWaitReceipt.v": "28a0cec5e05aef818860ff835d3a3d1a4cbb006a89d39b5170a4660b9dc5c21a",
+    "rocq/SourcePromiseAcquireReceipt.v": "122b52dcd3149afd1aae9b2944604cba8e1799136eabf00d7c3fbff74ef58bf4",
+    "rocq/SourcePromiseCallerFoundation.v": "258105cbe356037cf4aa03c6ba594d43a3fd011f804251a93c490b86b7aea9e9"
+  },
+  "transcription_files": {
+    "verification/compile_rocq_native_increment.py": "167a1fe30dd81ca0b0636054e8b1b8edf9c27ebc0ed67d06a3e9cb26d233cc0a"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-caller-packet-foundation-local-build.log",
+  "local_build_log_sha256": "9c2729d211302be1e54ae62a31f78fd52fcc6c0f0692d184e5d0542fd464c491",
+  "scope": "The whole-worker execution now feeds the literal shared caller state and retained dependency-release head. Actual self-install runs the source clock/live/statistics calls, keeps the installer result through deferRecord, and preserves caller resources. First peekDone and tryTake dispatch, timed self-install return and returning held-lock waitDone iteration produce commit receipts using actual indexed worker histories and later promise histories. These source-call receipts reach commit and the constructed foundation after final monitored checks. Primitive-core and metatheory parameters remain explicit as upstream. A single initialized global worker/promise/record execution establishing all supplied histories, full sleep/progress/control orchestration, persistent marking and native cache/exclusivity/runtime/artifact correspondence, stop/drain/abandonment, remaining HOL closure and fresh integrated recursive audits remain open. Full-port completion remains false.",
+  "local_compiler_note": "All11 new targets locally compiled using the pinned native Rocq9.2/OCaml5.4.1 toolchain and byte-identical retained Linux proof libraries;12GiB RSS threshold/20% host free-memory floor/o=1. Final dependency identity checks and independent kernel audit remain required.",
+  "audit": "All11 new modules independently kernel-checked with exact3900-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3911,
+    "new_targets": 11,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-caller-packet-foundation-closure-checkpoint.json"
+  }
+}

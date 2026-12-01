@@ -3958,6 +3958,17 @@ coqc -R . ConLeche SourcePromiseSharedNoMark.v
 coqc -R . ConLeche SourcePromisePacketReceipt.v
 coqc -R . ConLeche SourcePromisePacketCommit.v
 coqc -R . ConLeche SourcePromisePacketFoundation.v
+coqc -R . ConLeche SourcePromiseInstallBody.v
+coqc -R . ConLeche SourcePromiseSharedCursor.v
+coqc -R . ConLeche SourcePromiseSharedRetained.v
+coqc -R . ConLeche SourcePromiseInstallRetained.v
+coqc -R . ConLeche SourcePromiseSelfTimed.v
+coqc -R . ConLeche SourcePromiseCommitClaim.v
+coqc -R . ConLeche SourcePromiseCommitAcquire.v
+coqc -R . ConLeche SourcePromiseSelfReceipt.v
+coqc -R . ConLeche SourcePromiseWaitReceipt.v
+coqc -R . ConLeche SourcePromiseAcquireReceipt.v
+coqc -R . ConLeche SourcePromiseCallerFoundation.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7859,6 +7870,17 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePromiseSharedNoMark \
   ConLeche.SourcePromisePacketReceipt \
   ConLeche.SourcePromisePacketCommit \
-  ConLeche.SourcePromisePacketFoundation
+  ConLeche.SourcePromisePacketFoundation \
+  ConLeche.SourcePromiseInstallBody \
+  ConLeche.SourcePromiseSharedCursor \
+  ConLeche.SourcePromiseSharedRetained \
+  ConLeche.SourcePromiseInstallRetained \
+  ConLeche.SourcePromiseSelfTimed \
+  ConLeche.SourcePromiseCommitClaim \
+  ConLeche.SourcePromiseCommitAcquire \
+  ConLeche.SourcePromiseSelfReceipt \
+  ConLeche.SourcePromiseWaitReceipt \
+  ConLeche.SourcePromiseAcquireReceipt \
+  ConLeche.SourcePromiseCallerFoundation
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
