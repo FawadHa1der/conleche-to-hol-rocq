@@ -1,0 +1,167 @@
+BUILD SourcePromiseLocalIndex
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 1.01 peakKiB 185640
+BUILD SourcePromiseBasisQueries
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseBasisQueries.v", line 51, characters 38-58:
+Error: Found no subterm matching
+"G.Q.interpret (G.R.Result ?M1509) (G.bind ?M1508 ?M1509 ?M1510 ?M1511)
+   ?M1512 ?M1513"
+in the current goal.
+
+EXIT 1 seconds 2.29 peakKiB 967604
+BUILD SourcePromiseBasisQueries
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseBasisQueries.v", line 54, characters 1-21:
+Error: Found no subterm matching
+"G.Q.interpret (G.R.Result ?M1509) (G.bind ?M1508 ?M1509 ?M1510 ?M1511)
+   ?M1512 ?M1513"
+in the current goal.
+
+EXIT 1 seconds 2.31 peakKiB 967628
+BUILD SourcePromiseBasisQueries
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseBasisQueries.v", line 54, characters 1-148:
+Error: Found no subterm matching
+"G.Q.interpret (G.R.Result (list ConstantInfo))
+   (G.bind (list ConstantInfo) (list ConstantInfo) 
+      (one added ci) (fun next : list ConstantInfo => many next rest))
+   (SourceIndex.find fe) (SourceIndex.rawTable fe)"
+in the current goal.
+
+EXIT 1 seconds 2.28 peakKiB 968300
+BUILD SourcePromiseBasisQueries
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+(S.bind (SourceDiagnosticBasis.one (L.extend fe added) ci)
+   (fun next : SourceIndex.Indexed => SourceDiagnosticBasis.many next rest)
+   state =
+ finish fe state
+   (Q.interpret Result
+      (G.bind (list ConstantInfo) (list ConstantInfo) 
+         (one added ci) (fun next : list ConstantInfo => many next rest))
+      (SourceIndex.find fe) (SourceIndex.rawTable fe)))
+File "./SourcePromiseBasisQueries.v", line 55, characters 1-148:
+Error: Found no subterm matching
+"G.Q.interpret (G.R.Result (list ConstantInfo))
+   (G.bind (list ConstantInfo) (list ConstantInfo) 
+      (one added ci) (fun next : list ConstantInfo => many next rest))
+   (SourceIndex.find fe) (SourceIndex.rawTable fe)"
+in the current goal.
+
+EXIT 1 seconds 2.3 peakKiB 967744
+BUILD SourcePromiseBasisQueries
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseBasisQueries.v", line 58, characters 29-40:
+Error:
+In environment
+ci : ConstantInfo
+rest : list ConstantInfo
+fe : SourceIndex.Indexed
+Good : SourceIndexBelow.Below fe
+IH :
+  forall (added : list ConstantInfo) (state : CachedState.CState),
+  SourceDiagnosticBasis.many (L.extend fe added) rest state =
+  finish fe state
+    (Q.interpret Result (many added rest) (SourceIndex.find fe)
+       (SourceIndex.rawTable fe))
+added : list ConstantInfo
+state : CachedState.CState
+error : R.Error
+Unable to unify
+ "finish fe state
+    (G.R.bind
+       (G.Q.interpret (G.R.Result (list ConstantInfo)) 
+          (one added ci) (SourceIndex.find fe) (SourceIndex.rawTable fe))
+       (fun x : list ConstantInfo =>
+        G.Q.interpret (G.R.Result (list ConstantInfo)) 
+          (many x rest) (SourceIndex.find fe) (SourceIndex.rawTable fe)))"
+with "inl error".
+
+EXIT 1 seconds 2.29 peakKiB 970084
+BUILD SourcePromiseBasisQueries
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseBasisQueries.v", line 71, characters 1-21:
+Error: Found no subterm matching
+"G.Q.interpret (G.R.Result ?M1524) (G.bind ?M1523 ?M1524 ?M1525 ?M1526)
+   ?M1527 ?M1528"
+in the current goal.
+
+EXIT 1 seconds 2.29 peakKiB 968776
+BUILD SourcePromiseBasisQueries
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseBasisQueries.v", line 79, characters 1-267:
+Error: Not convertible.
+
+EXIT 1 seconds 2.54 peakKiB 968760
+BUILD SourcePromiseBasisQueries
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.07 peakKiB 984364
+BUILD SourcePromiseBasisRun
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseBasisRun.v", line 28, characters 122-123:
+Error: Cannot infer this placeholder of type
+"SourceDiagnosticBasis.S.R.Result
+   (SourceIndex.Indexed * CachedState.CachedState.CState)"
+in
+environment:
+hash : Name -> nat
+base : SourceDeferredBase.BaseIdx
+below : nat
+kind : BasisKind
+states : list (Q.P.State Q.L.Slot)
+events : list Q.T.Observation
+result : B.Result
+out : list (Q.P.State Q.L.Slot)
+cache : CachedState.CachedState.CState
+Run :
+  Q.Runs hash base below B.Result (B.check [] kind) states events result out
+Good : SourcePromiseArrayHistory.Good SourceDeferredPromiseLookup.Slot states
+
+EXIT 1 seconds 2.54 peakKiB 991412
+BUILD SourcePromiseLocalIndex
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 1.02 peakKiB 186984
+BUILD SourcePromiseBasisQueries
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.06 peakKiB 985544
+BUILD SourcePromiseBasisRun
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.82 peakKiB 1021156
+BUILD SourcePromiseBasisInstall
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseBasisInstall.v", line 68, characters 29-30:
+Error: The variable c was not found in the current environment.
+
+EXIT 1 seconds 3.07 peakKiB 1208916
+BUILD SourcePromiseBasisInstall
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 4.05 peakKiB 1225224
+BUILD SourcePromiseBasisWorker
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 6.08 peakKiB 1368076
+BUILD SourcePromiseBasisPacket
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseBasisPacket.v", line 22, characters 17-31:
+Error: The reference resultcomputed was not found in the current environment.
+
+EXIT 1 seconds 2.29 peakKiB 1383320
+BUILD SourcePromiseBasisPacket
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 3.02 peakKiB 1420360
+BUILD SourcePromiseBasisRecord
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 3.03 peakKiB 1442588
