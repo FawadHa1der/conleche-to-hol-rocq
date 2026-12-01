@@ -1,0 +1,34 @@
+{
+  "recorded_utc": "2026-12-01T23:19:25.247378+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceInstallReadTicket",
+    "SourcePromiseRecordOwnership",
+    "SourcePromiseWorkerOwnership",
+    "SourcePromiseGoodBInstruction",
+    "SourcePromiseCallerReady",
+    "SourcePromiseCallerGoodB"
+  ],
+  "files": {
+    "rocq/SourceInstallReadTicket.v": "7028cbb825c5563cfb07f27a5936efba4966d221f8c86d4d5d696305fb1f5d61",
+    "rocq/SourcePromiseRecordOwnership.v": "f5ad709a0eb087e4782c22b05c40ebc17d1abfb59f4fd6e7c666d46e19a37b7d",
+    "rocq/SourcePromiseWorkerOwnership.v": "87cbd5901888aeda60cb164be6c512201f5e2dbce61a040c470cfb5289d23503",
+    "rocq/SourcePromiseGoodBInstruction.v": "59aee62788cd4ed64164e1f7d2117cb3b210e8e7de7b9b547ffd71e5d88f54c0",
+    "rocq/SourcePromiseCallerReady.v": "b30a7699ac4dd9a7e0ebb20fa30db3ffe0264947c15a0d196c58fd382fb4ca4c",
+    "rocq/SourcePromiseCallerGoodB.v": "1854deb410eccd2552c55776627f029fd31d6b4792877c45ae1fd7f97cc6cc18"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "scope": "Initialized actual caller execution now derives held installation ownership for every non-idle worker phase, including goodB and Ready. Actual reads/claims and every reference tick retain live claims; publication resets its own worker to idle while preserving other workers claims. Literal goodB slot reads and packet formation execute in the same caller state with foreign caller interleaving. The reached Ready packet is proved equal to the computed worker result in any later actual promise state. From the actual resumed-caller boundary (already produced by the checked resolver endpoint), goodB execution retains pending-call freedom and derives the held ticket and record availability for publication. No assumed held final ticket, supplied expected packet or independently selected record history is required. The enclosing whole install/source-PC composition, persistent marking, actual publication/commit handshake/release, whole worker/commit/task control, corrected live reporting, cleanup/drain/native effects and final recursive audit remain open; full_port_complete remains false.",
+  "acceptance": "Separate kernel audit of all6 additions with exact4040 prior pairs and703 libraries required; final recursive audit remains.",
+  "audit": "All6 new modules independently kernel-checked with exact4040-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4046,
+    "new_targets": 6,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-worker-ownership-closure-checkpoint.json"
+  }
+}

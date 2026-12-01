@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-12-01T23:19:41.532363+00:00",
+  "recorded_utc": "2026-12-01T23:26:22.477945+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -5336,12 +5336,19 @@
       "log": "logs/rocq-caller-checking-closure-target-kernel.log",
       "manifest": "logs/rocq-caller-checking-closure-checkpoint.json",
       "scope": "Literal worker checking and the actual own-promise resolver are now connected in one initialized caller execution after a true tryTake return. Foreign caller instructions carry their actual invoke/tick/return updates and preserve the suspended caller pending state. Actual constant/table query replies drive the worker program; claim ownership and original promise freshness are derived through their interleaving. Successful claim consumption clears the pending call, every real resolver tick retains the complete caller pending function, and completed resolution enters goodB with its computed payload while deriving availability for subsequent record publication from initialized history. No assumed call availability, fresh final promise, expected reply or independently selected shared trace is required at this endpoint. Constructive finite resolver progress does not assert fairness. Actual goodB completion, publication/commit handshake/release, persistent marking, whole worker/commit/task control, corrected live reporting integration, cleanup/drain/native effects and final recursive audit remain open; full_port_complete remains false.\n"
+    },
+    "rocq_worker_ownership_closure": {
+      "command": "Verify4040 prior source/object pairs and703 libraries, compile6 additions and kernel-check every new target; combined closure4046",
+      "exit_code": 0,
+      "log": "logs/rocq-worker-ownership-closure-target-kernel.log",
+      "manifest": "logs/rocq-worker-ownership-closure-checkpoint.json",
+      "scope": "Initialized actual caller execution now derives held installation ownership for every non-idle worker phase, including goodB and Ready. Actual reads/claims and every reference tick retain live claims; publication resets its own worker to idle while preserving other workers claims. Literal goodB slot reads and packet formation execute in the same caller state with foreign caller interleaving. The reached Ready packet is proved equal to the computed worker result in any later actual promise state. From the actual resumed-caller boundary (already produced by the checked resolver endpoint), goodB execution retains pending-call freedom and derives the held ticket and record availability for publication. No assumed held final ticket, supplied expected packet or independently selected record history is required. The enclosing whole install/source-PC composition, persistent marking, actual publication/commit handshake/release, whole worker/commit/task control, corrected live reporting, cleanup/drain/native effects and final recursive audit remain open; full_port_complete remains false.\n"
     }
   },
   "latest_source_sha256": {
     ".gitignore": "3825cfb3882e456a024b27ef8b7ae3db89a92ee9a13c1acaa6f24dbb42c3b810",
-    "rocq/verify.sh": "763b2d386d36cc2e6a0c73eb235a8d49b44877a2cf2918bffe98a79b28ca363f",
-    "rocq/_CoqProject": "b50731e117a367e511987fe0ec876a37161a1848ce7e66feedf295811660d4c1",
+    "rocq/verify.sh": "bd09f62b0faadd455b754851963adffa431afc03738e8ef74cf044b8534f7851",
+    "rocq/_CoqProject": "6576bc3221ad94e63d822f52fdd45a0a236cea1a4d822f951f7c9dae46c277c8",
     "hol-light/build_foundation.sh": "e5243ecd343c6bfec2736918a9c5a7112302cc3e21e96c2b4a2dd22ef595acdd",
     "hol-light/verify.sh": "daf07f234e5d5e19c1d0fb819818c3e4fe4d93b42b0b0f1d04b38aecdcd78a61",
     "hol-light/core_audit.ml": "ff48110179e5731ae4a56aaac6aca230e27392e08b39463342a40e8dca1ea925",
@@ -16890,7 +16897,13 @@
     "rocq/AguaLHoistTargetMark.v": "a866451d7601bce9b11fcb402a572b3c67d2bb82aff8fe70bb17149ad6533e9c",
     "rocq/AguaLHoistStackArray.v": "90b76639ec4c2d187a591477c917529e4c57a07119e0ffda75713c69287e8826",
     "verification/x64/checker-hoist-note-checkpoint.json": "0991426613f83df9ced5ee92ed869f3545211f10702f6b1bc8d4f15aa0503f10",
-    "verification/logs/checker-hoist-note-target-kernel.log": "2f5493cb7369c0a6a6a89e01040fec5b76021c564f85af19f5b668cf51d3630b"
+    "verification/logs/checker-hoist-note-target-kernel.log": "2f5493cb7369c0a6a6a89e01040fec5b76021c564f85af19f5b668cf51d3630b",
+    "rocq/SourceInstallReadTicket.v": "7028cbb825c5563cfb07f27a5936efba4966d221f8c86d4d5d696305fb1f5d61",
+    "rocq/SourcePromiseRecordOwnership.v": "f5ad709a0eb087e4782c22b05c40ebc17d1abfb59f4fd6e7c666d46e19a37b7d",
+    "rocq/SourcePromiseWorkerOwnership.v": "87cbd5901888aeda60cb164be6c512201f5e2dbce61a040c470cfb5289d23503",
+    "rocq/SourcePromiseGoodBInstruction.v": "59aee62788cd4ed64164e1f7d2117cb3b210e8e7de7b9b547ffd71e5d88f54c0",
+    "rocq/SourcePromiseCallerReady.v": "b30a7699ac4dd9a7e0ebb20fa30db3ffe0264947c15a0d196c58fd382fb4ca4c",
+    "rocq/SourcePromiseCallerGoodB.v": "1854deb410eccd2552c55776627f029fd31d6b4792877c45ae1fd7f97cc6cc18"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -20933,8 +20946,14 @@
     "rocq/SourcePromiseTakeResumed.v": "3bbcf587ff1abcaa4a15990de1d052f40a3f45b5d150a20fe522670c7ef19531",
     "rocq/SourcePromiseCallerResolverTicks.v": "3e3250ce27574c762baaea4bb1fa393e1f54f8c29dbf6b48fe85bd57015b66ab",
     "rocq/SourcePromiseCallerResolverFinish.v": "e4f5cd815ce5db16046107016449492175ab04f2312e989fd9d7ce40af9d858f",
-    "rocq/verify.sh": "763b2d386d36cc2e6a0c73eb235a8d49b44877a2cf2918bffe98a79b28ca363f",
-    "rocq/_CoqProject": "b50731e117a367e511987fe0ec876a37161a1848ce7e66feedf295811660d4c1"
+    "rocq/SourceInstallReadTicket.v": "7028cbb825c5563cfb07f27a5936efba4966d221f8c86d4d5d696305fb1f5d61",
+    "rocq/SourcePromiseRecordOwnership.v": "f5ad709a0eb087e4782c22b05c40ebc17d1abfb59f4fd6e7c666d46e19a37b7d",
+    "rocq/SourcePromiseWorkerOwnership.v": "87cbd5901888aeda60cb164be6c512201f5e2dbce61a040c470cfb5289d23503",
+    "rocq/SourcePromiseGoodBInstruction.v": "59aee62788cd4ed64164e1f7d2117cb3b210e8e7de7b9b547ffd71e5d88f54c0",
+    "rocq/SourcePromiseCallerReady.v": "b30a7699ac4dd9a7e0ebb20fa30db3ffe0264947c15a0d196c58fd382fb4ca4c",
+    "rocq/SourcePromiseCallerGoodB.v": "1854deb410eccd2552c55776627f029fd31d6b4792877c45ae1fd7f97cc6cc18",
+    "rocq/verify.sh": "bd09f62b0faadd455b754851963adffa431afc03738e8ef74cf044b8534f7851",
+    "rocq/_CoqProject": "6576bc3221ad94e63d822f52fdd45a0a236cea1a4d822f951f7c9dae46c277c8"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",
@@ -22934,7 +22953,7 @@
     "kernel_log_sha256": "f738b5fd4b6396170b63760aa457c2adbc91673c2d656fd543117822bf4eb6e1"
   },
   "current_checked_boundaries": {
-    "rocq_main": "logs/rocq-caller-checking-closure-checkpoint.json",
+    "rocq_main": "logs/rocq-worker-ownership-closure-checkpoint.json",
     "hol_generated_semantics": "logs/hol-named-recursor-full-checkpoint.json",
     "hol_corrected_prelude": "logs/hol-corrected-foundation-prelude-checkpoint.json",
     "x64_generic": "x64/front-line-rec-checkpoint.json",
