@@ -1,0 +1,34 @@
+{
+  "recorded_utc": "2026-12-01T21:26:25.540226+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourcePromiseClaimedFrame",
+    "SourcePromiseForeignScheduler",
+    "SourcePromiseClaimedInterleave",
+    "SourcePromiseHelperClaim"
+  ],
+  "files": {
+    "rocq/SourcePromiseClaimedFrame.v": "74b6329b5ba57d1feea81b7dbcf9ed1ae96090d41e2085880b3266723a7f9ca5",
+    "rocq/SourcePromiseForeignScheduler.v": "a187117d8bdfcf3159a416d94a34d9e4c43736685889a0332a05f57be02dcfe0",
+    "rocq/SourcePromiseClaimedInterleave.v": "872f0f18eef1f9773fdf4795efb231b2268b7cd99488ef9b18c0310f4e99058e",
+    "rocq/SourcePromiseHelperClaim.v": "262c5e84d2b48c21b196005f0d3ee625b7c77975a968e4251c7d87d0496bff1d"
+  },
+  "transcription_files": {},
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787",
+    "upstream-con-leche/ConLeche/Driver/Stats.lean": "1142d636a799e79f3fd3fba415c49b1c9593bcdcf3fd22308aa809f2e01fdc6b"
+  },
+  "local_build_log": "verification/logs/rocq-helper-claim-frame-local-build.log",
+  "local_build_log_sha256": "6a40e6aae120d8a270b79a6aae96ef6ec18f08d4441433216de41d16d291eea3",
+  "scope": "Distinct actual held record tickets force different resolver indices. Thus another guarded worker instruction cannot change the promise at the claimed helper index. The concrete foreign scheduler retains the held ticket, reference validity and exact promise cell through other callers' real record calls, arbitrary actual reference ticks, scheduler/wait/mutex effects and guarded worker instructions. The claiming actor may also execute its actual local nonresolving query steps; these compose in the same guarded scheduler and preserve the same frame. Combined with initialized successful-claim freshness, the resulting theorem derives the helper's untouched unresolved own promise after these interleavings, without global quiescence or an assumed freshness condition. This remains the pre-cleanup guarded effect layer. The literal source task/worker/commit interpreter must still select these steps and lower complete self-install, publication/handshake/release, corrected concurrent heartbeat, task/prediction initialization, exception cleanup/stop/drain, cache/exclusivity/marking/native effects and actual artifact correspondence. Remaining HOL graphkit/constructor/fullfold closure and final integrated recursive audits are required. Explicit upstream primitive-core/metatheory parameters remain. Full-port completion remains false.\n",
+  "local_compiler_note": "All4 locally compiled against exact4011 previously audited modules and703 pinned Linux libraries; nativeRocq9.2/OCaml5.4.1,12GiB RSS/20% hostfree/o=1. Controlled rebuild and independent target audit remain required.",
+  "audit": "All4 new modules independently kernel-checked with exact4011-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4015,
+    "new_targets": 4,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-helper-claim-frame-closure-checkpoint.json"
+  }
+}

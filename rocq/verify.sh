@@ -4069,6 +4069,10 @@ coqc -R . ConLeche SourceParallelEffectInitial.v
 coqc -R . ConLeche SourcePromiseClaimedPhase.v
 coqc -R . ConLeche SourceInstallClaimFresh.v
 coqc -R . ConLeche SourcePromiseClaimedScheduler.v
+coqc -R . ConLeche SourcePromiseClaimedFrame.v
+coqc -R . ConLeche SourcePromiseForeignScheduler.v
+coqc -R . ConLeche SourcePromiseClaimedInterleave.v
+coqc -R . ConLeche SourcePromiseHelperClaim.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8081,6 +8085,10 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceParallelEffectInitial \
   ConLeche.SourcePromiseClaimedPhase \
   ConLeche.SourceInstallClaimFresh \
-  ConLeche.SourcePromiseClaimedScheduler
+  ConLeche.SourcePromiseClaimedScheduler \
+  ConLeche.SourcePromiseClaimedFrame \
+  ConLeche.SourcePromiseForeignScheduler \
+  ConLeche.SourcePromiseClaimedInterleave \
+  ConLeche.SourcePromiseHelperClaim
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
