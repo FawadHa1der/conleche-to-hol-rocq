@@ -3857,6 +3857,14 @@ coqc -R . ConLeche SourcePromiseProjection.v
 coqc -R . ConLeche SourcePromiseInference.v
 coqc -R . ConLeche SourcePromiseEffects.v
 coqc -R . ConLeche SourcePromiseUnfold.v
+coqc -R . ConLeche SourcePromiseBranch.v
+coqc -R . ConLeche SourcePromiseNative.v
+coqc -R . ConLeche SourcePromiseHeadQueries.v
+coqc -R . ConLeche SourcePromiseNormalLoop.v
+coqc -R . ConLeche SourcePromiseIotaChecks.v
+coqc -R . ConLeche SourcePromiseEqualityBasics.v
+coqc -R . ConLeche SourcePromiseQuick.v
+coqc -R . ConLeche SourcePromiseReadBind.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7657,6 +7665,14 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePromiseProjection \
   ConLeche.SourcePromiseInference \
   ConLeche.SourcePromiseEffects \
-  ConLeche.SourcePromiseUnfold
+  ConLeche.SourcePromiseUnfold \
+  ConLeche.SourcePromiseBranch \
+  ConLeche.SourcePromiseNative \
+  ConLeche.SourcePromiseHeadQueries \
+  ConLeche.SourcePromiseNormalLoop \
+  ConLeche.SourcePromiseIotaChecks \
+  ConLeche.SourcePromiseEqualityBasics \
+  ConLeche.SourcePromiseQuick \
+  ConLeche.SourcePromiseReadBind
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
