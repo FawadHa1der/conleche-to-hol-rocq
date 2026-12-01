@@ -3979,6 +3979,18 @@ coqc -R . ConLeche SourcePromiseGlobalInvariant.v
 coqc -R . ConLeche SourcePromiseGlobalTrace.v
 coqc -R . ConLeche SourcePromiseGlobalCaller.v
 coqc -R . ConLeche SourcePromiseGlobalFoundation.v
+coqc -R . ConLeche SourcePromiseInstallConsumed.v
+coqc -R . ConLeche SourcePromiseWorkerInstallCall.v
+coqc -R . ConLeche SourcePromiseWorkerInstallReady.v
+coqc -R . ConLeche SourcePromiseWorkerContinuation.v
+coqc -R . ConLeche SourcePromiseRecordAction.v
+coqc -R . ConLeche SourcePromiseSchedulerExecution.v
+coqc -R . ConLeche SourcePromiseSchedulerProjection.v
+coqc -R . ConLeche SourcePromiseSchedulerRecord.v
+coqc -R . ConLeche SourcePromiseSchedulerTrace.v
+coqc -R . ConLeche SourcePromiseSchedulerCaller.v
+coqc -R . ConLeche SourcePromiseSchedulerFoundation.v
+coqc -R . ConLeche SourcePromiseSchedulerInvariant.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7901,6 +7913,18 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePromiseGlobalInvariant \
   ConLeche.SourcePromiseGlobalTrace \
   ConLeche.SourcePromiseGlobalCaller \
-  ConLeche.SourcePromiseGlobalFoundation
+  ConLeche.SourcePromiseGlobalFoundation \
+  ConLeche.SourcePromiseInstallConsumed \
+  ConLeche.SourcePromiseWorkerInstallCall \
+  ConLeche.SourcePromiseWorkerInstallReady \
+  ConLeche.SourcePromiseWorkerContinuation \
+  ConLeche.SourcePromiseRecordAction \
+  ConLeche.SourcePromiseSchedulerExecution \
+  ConLeche.SourcePromiseSchedulerProjection \
+  ConLeche.SourcePromiseSchedulerRecord \
+  ConLeche.SourcePromiseSchedulerTrace \
+  ConLeche.SourcePromiseSchedulerCaller \
+  ConLeche.SourcePromiseSchedulerFoundation \
+  ConLeche.SourcePromiseSchedulerInvariant
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

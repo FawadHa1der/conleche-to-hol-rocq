@@ -1,0 +1,49 @@
+{
+  "recorded_utc": "2026-12-01T15:03:56.057451+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourcePromiseInstallConsumed",
+    "SourcePromiseWorkerInstallCall",
+    "SourcePromiseWorkerInstallReady",
+    "SourcePromiseWorkerContinuation",
+    "SourcePromiseRecordAction",
+    "SourcePromiseSchedulerExecution",
+    "SourcePromiseSchedulerProjection",
+    "SourcePromiseSchedulerRecord",
+    "SourcePromiseSchedulerTrace",
+    "SourcePromiseSchedulerCaller",
+    "SourcePromiseSchedulerFoundation",
+    "SourcePromiseSchedulerInvariant"
+  ],
+  "files": {
+    "rocq/SourcePromiseInstallConsumed.v": "babbf5e0ac6ce1cd7a2ea1c299d6f87c23b4cff944f389043488d31e5e43b948",
+    "rocq/SourcePromiseWorkerInstallCall.v": "d0baabbbac03083d08b35fccef4288a849639cb3c5ec1fcb9b0431290abb717e",
+    "rocq/SourcePromiseWorkerInstallReady.v": "582f393a3f27a7c50003a33b6d6351dddff65e2eab460cbea49f0806d61bffc6",
+    "rocq/SourcePromiseWorkerContinuation.v": "91a9fb0207abbeeaa531203bf2bda41ac99d833174bd8b7528673861e29a16a2",
+    "rocq/SourcePromiseRecordAction.v": "4335a5523362aac633af3068e22f5d53dc2597dac707ad599eeb11c4719284f4",
+    "rocq/SourcePromiseSchedulerExecution.v": "d8e6e95dec10688021b04a70c73f8286e457c1edd979996ee6db2756378dc629",
+    "rocq/SourcePromiseSchedulerProjection.v": "ce2190549da97c2e0fca74555662e40053b8a6d63cd66d5acf08084a6a77f98e",
+    "rocq/SourcePromiseSchedulerRecord.v": "15c6029ca7ad97de7e26472e1fd3d5298747e4612644437ded487c712b835be6",
+    "rocq/SourcePromiseSchedulerTrace.v": "c416b6f007b62c4a6f5f533c3218b3347e82171f662a5c437a808dee86620d3e",
+    "rocq/SourcePromiseSchedulerCaller.v": "8b12d6fbbd8afac7c715ba94318c329d015b4bf9b7d0df6e7b1ef4ba4f9fb0a3",
+    "rocq/SourcePromiseSchedulerFoundation.v": "b941e2314b2a3489af9a3e504a3762a19262ccef113e54efe38bd514c49c0658",
+    "rocq/SourcePromiseSchedulerInvariant.v": "8eee11eba5e42aac2ad93ba6487477d0a2bc6427a4e394a491a58b279240e766"
+  },
+  "transcription_files": {},
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-scheduler-worker-foundation-local-build.log",
+  "local_build_log_sha256": "d89da3b35df6193e43f441d958e010d4d812eb8842e59c14fa519285700723e8",
+  "scope": "The real worker tryTake/installTimed branch and returned-continuation branch now use actual whole-worker query/resolve/goodB execution without canonical source-prefix or cross-record freshness assumptions. Consuming the exact returned ready head restores reusable caller resources and preserves the physical cursor. One initialized shared effect execution now combines residual worker evaluation with actual scheduler record operations, record-preserving queue transitions, commit-wait reference operations and mutex steps. Every permitted record operation has a constructive shared scheduler step. Its global projection preserves every visited endpoint through stuttering, derives caller endpoint matching and all indexed worker histories, and reaches commit/final checks/the constructed primitive foundation. Initialized worker provenance, scheduler validity, commit-wait reference validity and finite mutex resources are preserved. The complete literal worker/commit loop control-order embedding of these effects and returned calls remains open, including full sleeping/progress orchestration, arbitrary fine-grained promise resolver interleaving, cancellation/stop/drain/abandonment, cache/exclusivity/marking/native effects and actual artifact correspondence. Remaining HOL closure and fresh integrated recursive audits are required. Explicit upstream primitive-core/metatheory parameters are retained. Full-port completion remains false.",
+  "local_compiler_note": "All12 new targets locally compiled using pinned native Rocq9.2/OCaml5.4.1 with byte-identical retained Linux proof libraries;12GiB RSS threshold/20% host free-memory floor/o=1. Independent kernel audit and exact controlled rebuild remain required.",
+  "audit": "All12 new modules independently kernel-checked with exact3921-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 3933,
+    "new_targets": 12,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-scheduler-worker-foundation-closure-checkpoint.json"
+  }
+}
