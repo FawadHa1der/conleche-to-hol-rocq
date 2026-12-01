@@ -4089,6 +4089,9 @@ coqc -R . ConLeche SourcePromiseForeignClaimReply.v
 coqc -R . ConLeche SourceInstallTakeWaiting.v
 coqc -R . ConLeche SourcePromiseForeignFreshClaim.v
 coqc -R . ConLeche SourcePromiseTakeFreshReturned.v
+coqc -R . ConLeche SourcePromiseClaimedResolverEntry.v
+coqc -R . ConLeche SourcePromiseClaimedResolverTicks.v
+coqc -R . ConLeche SourcePromiseClaimedResolverFinish.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8121,6 +8124,9 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePromiseForeignClaimReply \
   ConLeche.SourceInstallTakeWaiting \
   ConLeche.SourcePromiseForeignFreshClaim \
-  ConLeche.SourcePromiseTakeFreshReturned
+  ConLeche.SourcePromiseTakeFreshReturned \
+  ConLeche.SourcePromiseClaimedResolverEntry \
+  ConLeche.SourcePromiseClaimedResolverTicks \
+  ConLeche.SourcePromiseClaimedResolverFinish
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
