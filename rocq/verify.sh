@@ -3914,6 +3914,25 @@ coqc -R . ConLeche SourcePromiseContainerQueries.v
 coqc -R . ConLeche SourcePromiseResult.v
 coqc -R . ConLeche SourcePromiseBlockData.v
 coqc -R . ConLeche SourcePromisePositivity.v
+coqc -R . ConLeche SourcePromiseOption.v
+coqc -R . ConLeche SourcePromiseClassRead.v
+coqc -R . ConLeche SourcePromiseRecTargets.v
+coqc -R . ConLeche SourcePromiseRecConstructors.v
+coqc -R . ConLeche SourcePromiseBlockViews.v
+coqc -R . ConLeche SourcePromiseRecTypes.v
+coqc -R . ConLeche SourcePromiseRecRules.v
+coqc -R . ConLeche SourcePromiseGeneration.v
+coqc -R . ConLeche SourcePromiseStateViews.v
+coqc -R . ConLeche SourcePromiseBlockPass.v
+coqc -R . ConLeche SourcePromiseMappedOutput.v
+coqc -R . ConLeche SourcePromiseRecRecords.v
+coqc -R . ConLeche SourcePromiseBlockTables.v
+coqc -R . ConLeche SourcePromiseMappedRead.v
+coqc -R . ConLeche SourcePromiseBlockInstall.v
+coqc -R . ConLeche SourcePromiseInductiveInstall.v
+coqc -R . ConLeche SourcePromiseInductiveWorker.v
+coqc -R . ConLeche SourcePromiseInductivePacket.v
+coqc -R . ConLeche SourcePromiseInductiveRecord.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7771,6 +7790,25 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePromiseContainerQueries \
   ConLeche.SourcePromiseResult \
   ConLeche.SourcePromiseBlockData \
-  ConLeche.SourcePromisePositivity
+  ConLeche.SourcePromisePositivity \
+  ConLeche.SourcePromiseOption \
+  ConLeche.SourcePromiseClassRead \
+  ConLeche.SourcePromiseRecTargets \
+  ConLeche.SourcePromiseRecConstructors \
+  ConLeche.SourcePromiseBlockViews \
+  ConLeche.SourcePromiseRecTypes \
+  ConLeche.SourcePromiseRecRules \
+  ConLeche.SourcePromiseGeneration \
+  ConLeche.SourcePromiseStateViews \
+  ConLeche.SourcePromiseBlockPass \
+  ConLeche.SourcePromiseMappedOutput \
+  ConLeche.SourcePromiseRecRecords \
+  ConLeche.SourcePromiseBlockTables \
+  ConLeche.SourcePromiseMappedRead \
+  ConLeche.SourcePromiseBlockInstall \
+  ConLeche.SourcePromiseInductiveInstall \
+  ConLeche.SourcePromiseInductiveWorker \
+  ConLeche.SourcePromiseInductivePacket \
+  ConLeche.SourcePromiseInductiveRecord
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
