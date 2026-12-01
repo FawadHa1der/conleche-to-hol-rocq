@@ -1,0 +1,47 @@
+{
+  "recorded_utc": "2026-12-01T22:28:49.139120+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceTypedRefModifyReplyEvent",
+    "SourceInstallClaimReply",
+    "SourceInstallClaimReplyArray",
+    "SourcePromiseTakeReturned",
+    "SourcePromiseCallerRecordHistory",
+    "SourcePromiseClaimAcquired"
+  ],
+  "files": {
+    "rocq/SourceTypedRefModifyReplyEvent.v": "98baecdbf68626c2d4a59b27290246fb6a6272e23dd9e0e5acf998a8fd4445b0",
+    "rocq/SourceInstallClaimReply.v": "96ea9fb5a0dfa9a5bf205c207a61df0af1861a88feb0c0fec2749e8c86691abd",
+    "rocq/SourceInstallClaimReplyArray.v": "dfc71c20a067202317a75cb4b0e1186293e02f9f3e2b109a626f5e247a8de17c",
+    "rocq/SourcePromiseTakeReturned.v": "c768b0d25b4c96d9232eee01645a531880d51d80e5490cfa1090392d330c685a",
+    "rocq/SourcePromiseCallerRecordHistory.v": "bae3b7e3227dac882830878db1ab50a7c46e10a20d0e7e668958d944ed1fe1f9",
+    "rocq/SourcePromiseClaimAcquired.v": "18b13ce547589f2e5941393da29940bee0bf85b210a1e7182596eac474c05ca6"
+  },
+  "transcription_files": {},
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-claim-reply-local-build.log",
+  "local_build_log_sha256": "f6e57c7cfecae68dd9b1f9ac252b7c1e0a0895cdab62125915fd5b5d1999b92d",
+  "diagnostic_evidence": {
+    "verification/logs/rocq-claim-acquired-unsplit.v": "e8d23d242a8073098461088a15aed0d8cca521420c0f08e9291b46710d327d6d",
+    "verification/logs/rocq-claim-acquired-timeout.log": "5c19cf2fdf38d718f50d15fd618547129159d2f0845e64e958a2bb90d1707fd5",
+    "verification/logs/rocq-claim-acquired-timeout.json": "6d131ca7f406d88b0a71f75789283ec852293865587245e050029c1dbf5e1591",
+    "verification/logs/rocq-claim-record-history-aliases.v": "b25eebfac93dd8acfc78e2cae5f7e735ec18538bb494410120bdd2599f6fe107",
+    "verification/logs/rocq-claim-acquired-split-aliases.v": "1f195aa1f3d50a8446d0958c6133d915742285cb45c424f63fdc4e20858b3b74",
+    "verification/logs/rocq-take-returned-aliases.v": "380c8b8f66643c17ae3542a45a1bdf097c7ac2d0ee147d167bbc44e70c01ead5",
+    "verification/logs/rocq-claim-alias-timing.log": "05aa11c82f3e033269f4bddf58f9b6ba30452101ab526d4dce90789c0e60da25",
+    "verification/logs/rocq-claim-alias-qualification.json": "6794723596461b364653a5f90467bf53d115d38b96af2268390eb26a667295a8"
+  },
+  "scope": "Actual typed-reference modify replies identify either a retained earlier reply or the concrete modify release that produced them. The publication-control invariant proves that every retained true tryTake reply owns that caller's still-held ticket; invoking publication consumes the reply before the ticket changes. The property is lifted through initialized interleaved record arrays. The literal tryTake state machine returns true only from its actual modify reply, and its initialized caller-scheduler execution derives the installation permission without a supplied held-ticket or expected-answer premise. This does not yet derive unresolved promise freshness at the returned source call or complete source self-install/worker/commit/task control. Corrected concurrent heartbeat, task/prediction initialization, exception cleanup/stop/drain, cache/exclusivity/marking/native effects, HOL graphkit/constructor/fullfold, con-agua preparation/rawinput/ISA/artifact connection and fresh integrated recursive audits remain required. Explicit upstream primitive-core/metatheory parameters remain. Full-port completion remains false.\n",
+  "local_compiler_note": "All6 locally compiled against exact4020 audited modules/703 libraries. Unsplit source timedout300.83s; equivalent qualified references avoid measured expensive module alias expansion, with unchanged final theorem premises/conclusions. Controlled rebuild and independent kernel audit pending.",
+  "audit": "All6 new modules independently kernel-checked with exact4020-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4026,
+    "new_targets": 6,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-claim-reply-closure-checkpoint.json"
+  }
+}

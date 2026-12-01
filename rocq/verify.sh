@@ -4078,6 +4078,12 @@ coqc -R . ConLeche SourcePromiseCallerScheduler.v
 coqc -R . ConLeche SourcePromiseCallerReply.v
 coqc -R . ConLeche SourcePromiseRecordCall.v
 coqc -R . ConLeche SourcePromisePeekExecuted.v
+coqc -R . ConLeche SourceTypedRefModifyReplyEvent.v
+coqc -R . ConLeche SourceInstallClaimReply.v
+coqc -R . ConLeche SourceInstallClaimReplyArray.v
+coqc -R . ConLeche SourcePromiseTakeReturned.v
+coqc -R . ConLeche SourcePromiseCallerRecordHistory.v
+coqc -R . ConLeche SourcePromiseClaimAcquired.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8099,6 +8105,12 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePromiseCallerScheduler \
   ConLeche.SourcePromiseCallerReply \
   ConLeche.SourcePromiseRecordCall \
-  ConLeche.SourcePromisePeekExecuted
+  ConLeche.SourcePromisePeekExecuted \
+  ConLeche.SourceTypedRefModifyReplyEvent \
+  ConLeche.SourceInstallClaimReply \
+  ConLeche.SourceInstallClaimReplyArray \
+  ConLeche.SourcePromiseTakeReturned \
+  ConLeche.SourcePromiseCallerRecordHistory \
+  ConLeche.SourcePromiseClaimAcquired
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

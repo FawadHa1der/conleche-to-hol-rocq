@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-12-01T22:27:49.930497+00:00",
+  "recorded_utc": "2026-12-01T22:36:48.260444+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -5308,12 +5308,19 @@
       "log": "logs/rocq-caller-control-closure-target-kernel.log",
       "manifest": "logs/rocq-caller-control-closure-checkpoint.json",
       "scope": "The shared claimed scheduler now tracks each caller's outstanding record invocation and consumes actual returned replies separately. Record availability is derived from initialized execution whenever that caller has no outstanding invocation, with no per-call availability assumption. Initialized shared histories also determine each returned packet in the promise view reached by subsequent execution. The literal peekDone and tryTake control separates missing-entry, invocation, interleaving and actual reply branches; the successful peekDone result is derived from its actual reference reply and the same surrounding shared execution. No expected packet or independently supplied record history is used. The full source task/worker/commit interpreter still needs complete self-install and waitDone lowering, publication/handshake/release, corrected concurrent heartbeat, task/prediction initialization, exception cleanup/stop/drain, cache/exclusivity/marking/native effects and actual artifact correspondence. HOL graphkit/constructor/full declaration fold and fresh integrated recursive audits remain required. Explicit upstream primitive-core/metatheory parameters remain. Full-port completion remains false.\n"
+    },
+    "rocq_claim_reply_closure": {
+      "command": "Verify4020 prior source/object pairs and703 libraries, compile6 additions and kernel-check every new target; combined closure4026",
+      "exit_code": 0,
+      "log": "logs/rocq-claim-reply-closure-target-kernel.log",
+      "manifest": "logs/rocq-claim-reply-closure-checkpoint.json",
+      "scope": "Actual typed-reference modify replies identify either a retained earlier reply or the concrete modify release that produced them. The publication-control invariant proves that every retained true tryTake reply owns that caller's still-held ticket; invoking publication consumes the reply before the ticket changes. The property is lifted through initialized interleaved record arrays. The literal tryTake state machine returns true only from its actual modify reply, and its initialized caller-scheduler execution derives the installation permission without a supplied held-ticket or expected-answer premise. This does not yet derive unresolved promise freshness at the returned source call or complete source self-install/worker/commit/task control. Corrected concurrent heartbeat, task/prediction initialization, exception cleanup/stop/drain, cache/exclusivity/marking/native effects, HOL graphkit/constructor/fullfold, con-agua preparation/rawinput/ISA/artifact connection and fresh integrated recursive audits remain required. Explicit upstream primitive-core/metatheory parameters remain. Full-port completion remains false.\n"
     }
   },
   "latest_source_sha256": {
     ".gitignore": "3825cfb3882e456a024b27ef8b7ae3db89a92ee9a13c1acaa6f24dbb42c3b810",
-    "rocq/verify.sh": "aade7c38951d3220f3a0b3c08be5a14bcdf1e79308edb1269231e81e0b233fcc",
-    "rocq/_CoqProject": "c9821962f88708eef538a8210fdf472a596fb5f676cf6319bc799a587df2fbeb",
+    "rocq/verify.sh": "4847fd40266bce90b8ce402f6c0e3cd2b2468ecfb067b4951eecc71e0dc6d29f",
+    "rocq/_CoqProject": "4b397dd0f1ac316e6788fb1d229bd4329d3c79a8606674c5873abdcf7a16548e",
     "hol-light/build_foundation.sh": "e5243ecd343c6bfec2736918a9c5a7112302cc3e21e96c2b4a2dd22ef595acdd",
     "hol-light/verify.sh": "daf07f234e5d5e19c1d0fb819818c3e4fe4d93b42b0b0f1d04b38aecdcd78a61",
     "hol-light/core_audit.ml": "ff48110179e5731ae4a56aaac6aca230e27392e08b39463342a40e8dca1ea925",
@@ -16779,7 +16786,13 @@
     "rocq/SourceHoistTargetBounds.v": "fa0c6febfa06e0ed3728aa5abb771952735f754cefdc3df119bc6c7c4ba4b4a9",
     "rocq/AguaLHoistTargetZero.v": "75a334c9a08eb701389ae416a7dee35fdc3b1de7d2566f983c38151fa27abca8",
     "verification/x64/checker-hoist-scan-checkpoint.json": "fad2e1e66be90f1694dbb2fcd1211d7c84d586fe78076ff653648560a46f729d",
-    "verification/logs/checker-hoist-scan-target-kernel.log": "7cc72f651fe9f41a700189da98d202732eb2a163c320ccce742981b815b80a60"
+    "verification/logs/checker-hoist-scan-target-kernel.log": "7cc72f651fe9f41a700189da98d202732eb2a163c320ccce742981b815b80a60",
+    "rocq/SourceTypedRefModifyReplyEvent.v": "98baecdbf68626c2d4a59b27290246fb6a6272e23dd9e0e5acf998a8fd4445b0",
+    "rocq/SourceInstallClaimReply.v": "96ea9fb5a0dfa9a5bf205c207a61df0af1861a88feb0c0fec2749e8c86691abd",
+    "rocq/SourceInstallClaimReplyArray.v": "dfc71c20a067202317a75cb4b0e1186293e02f9f3e2b109a626f5e247a8de17c",
+    "rocq/SourcePromiseTakeReturned.v": "c768b0d25b4c96d9232eee01645a531880d51d80e5490cfa1090392d330c685a",
+    "rocq/SourcePromiseCallerRecordHistory.v": "bae3b7e3227dac882830878db1ab50a7c46e10a20d0e7e668958d944ed1fe1f9",
+    "rocq/SourcePromiseClaimAcquired.v": "18b13ce547589f2e5941393da29940bee0bf85b210a1e7182596eac474c05ca6"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -20802,8 +20815,14 @@
     "rocq/SourcePromiseCallerReply.v": "0c6f345c96971b62fa58cb94b0f289fb642dae6bb71b52413c90efebd1528c19",
     "rocq/SourcePromiseRecordCall.v": "cd29b357c1738c9a1e22a99ab39a37c801dd3894d5a9682f334d2d2b433fa5d7",
     "rocq/SourcePromisePeekExecuted.v": "4e3b1a1cf11b4eab6664039ddbaacf468be0d98e7f26284f53ea2c2fa08b507c",
-    "rocq/verify.sh": "aade7c38951d3220f3a0b3c08be5a14bcdf1e79308edb1269231e81e0b233fcc",
-    "rocq/_CoqProject": "c9821962f88708eef538a8210fdf472a596fb5f676cf6319bc799a587df2fbeb"
+    "rocq/SourceTypedRefModifyReplyEvent.v": "98baecdbf68626c2d4a59b27290246fb6a6272e23dd9e0e5acf998a8fd4445b0",
+    "rocq/SourceInstallClaimReply.v": "96ea9fb5a0dfa9a5bf205c207a61df0af1861a88feb0c0fec2749e8c86691abd",
+    "rocq/SourceInstallClaimReplyArray.v": "dfc71c20a067202317a75cb4b0e1186293e02f9f3e2b109a626f5e247a8de17c",
+    "rocq/SourcePromiseTakeReturned.v": "c768b0d25b4c96d9232eee01645a531880d51d80e5490cfa1090392d330c685a",
+    "rocq/SourcePromiseCallerRecordHistory.v": "bae3b7e3227dac882830878db1ab50a7c46e10a20d0e7e668958d944ed1fe1f9",
+    "rocq/SourcePromiseClaimAcquired.v": "18b13ce547589f2e5941393da29940bee0bf85b210a1e7182596eac474c05ca6",
+    "rocq/verify.sh": "4847fd40266bce90b8ce402f6c0e3cd2b2468ecfb067b4951eecc71e0dc6d29f",
+    "rocq/_CoqProject": "4b397dd0f1ac316e6788fb1d229bd4329d3c79a8606674c5873abdcf7a16548e"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",
@@ -22803,7 +22822,7 @@
     "kernel_log_sha256": "f738b5fd4b6396170b63760aa457c2adbc91673c2d656fd543117822bf4eb6e1"
   },
   "current_checked_boundaries": {
-    "rocq_main": "logs/rocq-caller-control-closure-checkpoint.json",
+    "rocq_main": "logs/rocq-claim-reply-closure-checkpoint.json",
     "hol_generated_semantics": "logs/hol-named-recursor-full-checkpoint.json",
     "hol_corrected_prelude": "logs/hol-corrected-foundation-prelude-checkpoint.json",
     "x64_generic": "x64/front-line-rec-checkpoint.json",
