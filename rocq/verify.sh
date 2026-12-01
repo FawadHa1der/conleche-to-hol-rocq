@@ -4104,6 +4104,12 @@ coqc -R . ConLeche SourcePromiseWorkerOwnership.v
 coqc -R . ConLeche SourcePromiseGoodBInstruction.v
 coqc -R . ConLeche SourcePromiseCallerReady.v
 coqc -R . ConLeche SourcePromiseCallerGoodB.v
+coqc -R . ConLeche SourcePromisePublishCall.v
+coqc -R . ConLeche SourcePromiseCallerPhysical.v
+coqc -R . ConLeche SourcePromisePublishTicks.v
+coqc -R . ConLeche SourcePromisePublishInvoke.v
+coqc -R . ConLeche SourcePromisePublishSwap.v
+coqc -R . ConLeche SourcePromisePublishFinish.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8151,6 +8157,12 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePromiseWorkerOwnership \
   ConLeche.SourcePromiseGoodBInstruction \
   ConLeche.SourcePromiseCallerReady \
-  ConLeche.SourcePromiseCallerGoodB
+  ConLeche.SourcePromiseCallerGoodB \
+  ConLeche.SourcePromisePublishCall \
+  ConLeche.SourcePromiseCallerPhysical \
+  ConLeche.SourcePromisePublishTicks \
+  ConLeche.SourcePromisePublishInvoke \
+  ConLeche.SourcePromisePublishSwap \
+  ConLeche.SourcePromisePublishFinish
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
