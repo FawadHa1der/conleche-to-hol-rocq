@@ -1,0 +1,302 @@
+CHECK AguaCheckerEntryAfterFrontend
+Chars 0 - 77 [From~Stdlib~Require~Import~Lis...] 0.13 secs (0.108u,0.022s)
+Chars 78 - 219 [From~ConLeche~Require~Import~X...] 0.062 secs (0.043u,0.018s)
+Chars 220 - 298 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 299 - 323 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 324 - 349 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 350 - 850 [Definition~checkerAfterPrepara...] 0.003 secs (0.003u,0.s)
+Chars 851 - 1042 [Theorem~checker_after_frontend...] 0. secs (0.u,0.s)
+Chars 1043 - 1049 [Proof.] 0. secs (0.u,0.s)
+Chars 1050 - 1073 [vm_compute;~reflexivity.] 0.018 secs (0.018u,0.s)
+Chars 1074 - 1078 [Qed.] 0.004 secs (0.004u,0.s)
+Chars 1079 - 1157 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 1158 - 1640 [Theorem~checker_after_frontend...] 0.001 secs (0.001u,0.s)
+Chars 1641 - 1647 [Proof.] 0. secs (0.u,0.s)
+Chars 1649 - 1718 [intros~Accepted~Run;~rewrite~c...] 0. secs (0.u,0.s)
+Chars 1720 - 1761 [cbn[step~evalC~evalE~evalCmp~b...] 0.001 secs (0.001u,0.s)
+Chars 1763 - 1843 [destruct~(eqb~(locals~s~1)~(W~...] 0.001 secs (0.001u,0.s)
+Chars 1845 - 1846 [-] 0. secs (0.u,0.s)
+Chars 1847 - 1890 [apply~eqb_spec~in~Zero;~split;...] 0. secs (0.u,0.s)
+Chars 1894 - 2063 [destruct~~(invoke~AguaCheckerS...] 0.001 secs (0.001u,0.s)
+Chars 2067 - 2114 [exists~values,prepared;~exact~...] 0. secs (0.u,0.s)
+Chars 2116 - 2117 [-] 0. secs (0.u,0.s)
+Chars 2118 - 2196 [injection~Run~as~Signal~Final;...] 0. secs (0.u,0.s)
+Chars 2197 - 2201 [Qed.] 0.027 secs (0.026u,0.s)
+Closed under the global context
+Chars 2202 - 2251 [Print~Assumptions~checker_afte...] 0.506 secs (0.498u,0.006s)
+EXIT AguaCheckerEntryAfterFrontend 0; seconds 0.88; peakKiB 241524; minAvailableKiB 6328664
+COMPILED AguaCheckerEntryAfterFrontend SOURCE 16497ea9ae42f24984c49b16d133d7dbb9aae0287f852d7eaee4935f0f795fb0 OBJECT 4d3893c8476998998495d066c9b09af49074a671cbaaa84445017c91bad6af85
+CHECK AguaCheckerEntryPreparation
+Chars 1 - 68 [From~Stdlib~Require~Import~Lis...] 0.13 secs (0.11u,0.019s)
+Chars 69 - 282 [From~ConLeche~Require~Import~X...] 0.706 secs (0.386u,0.085s)
+Chars 283 - 356 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 357 - 381 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 382 - 401 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 402 - 427 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 428 - 547 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 548 - 1634 [Theorem~checker_entry_preparat...] 0.005 secs (0.005u,0.s)
+Chars 1635 - 1641 [Proof.] 0. secs (0.u,0.s)
+Chars 1643 - 1853 [intros~Accepted~Run;~~destruct...] 0.003 secs (0.003u,0.s)
+Chars 1855 - 1934 [assert~(SignalAccepted~:~retVa...] 0. secs (0.u,0.s)
+Chars 1936 - 2111 [destruct~~(checker_after_front...] 0.002 secs (0.002u,0.s)
+Chars 2113 - 2384 [destruct~~(checker_prepare_pre...] 0.005 secs (0.005u,0.s)
+Chars 2386 - 2504 [change~(preludeCount~=~readWor...] 0.001 secs (0.001u,0.s)
+Chars 2506 - 2621 [exists~entryFuel,prepareFuel,s...] 0.003 secs (0.002u,0.s)
+Chars 2623 - 2767 [exact~~~(conj~Fuel~~~~~~(conj~...] 0.001 secs (0.001u,0.s)
+Chars 2768 - 2772 [Qed.] 0.016 secs (0.015u,0.s)
+Closed under the global context
+Chars 2773 - 2817 [Print~Assumptions~checker_entr...] 24.654 secs (24.354u,0.239s)
+EXIT AguaCheckerEntryPreparation 0; seconds 25.66; peakKiB 840684; minAvailableKiB 5823388
+COMPILED AguaCheckerEntryPreparation SOURCE cb653f9238a0d2d7b1c9dc79ff3f91338a7d300c36fe8f0bbddacda167e32579 OBJECT 7ef02b04bc553a0ff70baf44637aad5531dc53056419866fe4e7bf3d17db5567
+CHECK AguaCheckerHoistZero
+Chars 0 - 81 [From~Stdlib~Require~Import~Lis...] 0.124 secs (0.104u,0.02s)
+Chars 82 - 274 [From~ConLeche~Require~Import~X...] 0.071 secs (0.049u,0.022s)
+Chars 275 - 408 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 409 - 433 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 434 - 453 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 454 - 479 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 480 - 570 [Theorem~checker_hoist_zero_def...] 0. secs (0.u,0.s)
+Chars 571 - 577 [Proof.] 0. secs (0.u,0.s)
+Chars 578 - 601 [vm_compute;~reflexivity.] 0.007 secs (0.006u,0.s)
+Chars 602 - 606 [Qed.] 0.002 secs (0.002u,0.s)
+Chars 607 - 720 [Theorem~checker_hoist_zero_loo...] 0. secs (0.u,0.s)
+Chars 721 - 727 [Proof.] 0. secs (0.u,0.s)
+Chars 728 - 791 [rewrite~<-~checker_hoist_zero_...] 0.925 secs (0.915u,0.007s)
+Chars 792 - 796 [Qed.] 0.002 secs (0.002u,0.s)
+Chars 797 - 867 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 868 - 1539 [Theorem~checker_hoist_zero~fue...] 0.002 secs (0.002u,0.s)
+Chars 1540 - 1546 [Proof.] 0. secs (0.u,0.s)
+Chars 1548 - 1570 [intros~Small~Room~Run.] 0. secs (0.u,0.s)
+Chars 1572 - 1767 [destruct~~(hoist_zero_executio...] 0.005 secs (0.005u,0.s)
+Chars 1769 - 1807 [replace~(U~count~-~0)~with~(U~...] 0.001 secs (0.001u,0.s)
+Chars 1809 - 1907 [assert~(Count~:~Z.of_nat~(Z.to...] 0. secs (0.u,0.s)
+Chars 1909 - 1972 [split;~[~exact~Values~|~split;...] 0.001 secs (0.001u,0.s)
+Chars 1974 - 1975 [-] 0. secs (0.u,0.s)
+Chars 1976 - 2045 [intros~offset~Inside;~change~(...] 0. secs (0.u,0.s)
+Chars 2049 - 2130 [replace~(U~base~+~U~offset)~wi...] 0.001 secs (0.001u,0.s)
+Chars 2134 - 2233 [apply~hoist_zero_memory_writte...] 0.007 secs (0.007u,0.s)
+Chars 2235 - 2236 [-] 0. secs (0.u,0.s)
+Chars 2237 - 2243 [split.] 0. secs (0.u,0.s)
+Chars 2247 - 2248 [+] 0. secs (0.u,0.s)
+Chars 2249 - 2343 [intros~address~Outside;~apply~...] 0.004 secs (0.004u,0.s)
+Chars 2347 - 2348 [+] 0. secs (0.u,0.s)
+Chars 2349 - 2419 [split;~[~intro~a;~apply~hoist_...] 0. secs (0.u,0.s)
+Chars 2420 - 2424 [Qed.] 0.013 secs (0.013u,0.s)
+Closed under the global context
+Chars 2425 - 2462 [Print~Assumptions~checker_hois...] 0.498 secs (0.489u,0.007s)
+EXIT AguaCheckerHoistZero 0; seconds 1.77; peakKiB 324920; minAvailableKiB 6411252
+COMPILED AguaCheckerHoistZero SOURCE 2675872979a7540c4e09f11c8ef2e0b0ff1710820614af9d071d216895e0a732 OBJECT 77293434d71d3b0220569c2651003913f43c8d3b58f0dcfe7a2eea9264fbead0
+CHECK AguaCheckerPrepareWorkspace
+Chars 0 - 81 [From~Stdlib~Require~Import~Lis...] 0.152 secs (0.108u,0.044s)
+Chars 82 - 360 [From~ConLeche~Require~Import~X...] 0.099 secs (0.062u,0.035s)
+Chars 361 - 535 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 536 - 560 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 561 - 580 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 581 - 606 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 607 - 1475 [Definition~checkerPrepareAfter...] 0.004 secs (0.004u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaCheckerPrepareWorkspace.v", line 10, characters 462-481:
+Error: The reference X64CompilerBin.BMul was not found in the current
+environment.
+
+EXIT AguaCheckerPrepareWorkspace 1; seconds 0.36; peakKiB 218032; minAvailableKiB 6362340
+CHECK AguaCheckerPrepareWorkspace
+Chars 0 - 81 [From~Stdlib~Require~Import~Lis...] 0.133 secs (0.103u,0.03s)
+Chars 82 - 375 [From~ConLeche~Require~Import~X...] 0.079 secs (0.06u,0.018s)
+Chars 376 - 550 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 551 - 575 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 576 - 595 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 596 - 621 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 622 - 1490 [Definition~checkerPrepareAfter...] 0.004 secs (0.003u,0.001s)
+Chars 1491 - 1712 [Theorem~checker_prepare_worksp...] 0.001 secs (0.001u,0.s)
+Chars 1713 - 1719 [Proof.] 0. secs (0.u,0.s)
+Chars 1720 - 1743 [vm_compute;~reflexivity.] 0.02 secs (0.019u,0.s)
+Chars 1744 - 1748 [Qed.] 0.005 secs (0.005u,0.s)
+Chars 1749 - 1841 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 1842 - 3231 [Theorem~checker_prepare_worksp...] 0.008 secs (0.008u,0.s)
+Chars 3232 - 3238 [Proof.] 0. secs (0.u,0.s)
+Chars 3240 - 3309 [intros~Count~Run;~rewrite~chec...] 0. secs (0.u,0.s)
+Chars 3311 - 3468 [destruct~~(runtime_call_sequen...] 0. secs (0.u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaCheckerPrepareWorkspace.v", line 34, characters 89-102:
+Error: Found no subterm matching "locals s 1" in the current goal.
+
+EXIT AguaCheckerPrepareWorkspace 1; seconds 0.31; peakKiB 215780; minAvailableKiB 6362088
+CHECK AguaCheckerPrepareWorkspace
+Chars 0 - 81 [From~Stdlib~Require~Import~Lis...] 0.144 secs (0.115u,0.029s)
+Chars 82 - 375 [From~ConLeche~Require~Import~X...] 0.092 secs (0.071u,0.02s)
+Chars 376 - 550 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 551 - 575 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 576 - 595 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 596 - 621 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 622 - 1490 [Definition~checkerPrepareAfter...] 0.004 secs (0.003u,0.s)
+Chars 1491 - 1712 [Theorem~checker_prepare_worksp...] 0.001 secs (0.001u,0.s)
+Chars 1713 - 1719 [Proof.] 0. secs (0.u,0.s)
+Chars 1720 - 1743 [vm_compute;~reflexivity.] 0.019 secs (0.019u,0.s)
+Chars 1744 - 1748 [Qed.] 0.005 secs (0.005u,0.s)
+Chars 1749 - 1841 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 1842 - 3231 [Theorem~checker_prepare_worksp...] 0.008 secs (0.008u,0.s)
+Chars 3232 - 3238 [Proof.] 0. secs (0.u,0.s)
+Chars 3240 - 3309 [intros~Count~Run;~rewrite~chec...] 0. secs (0.u,0.s)
+Chars 3311 - 3552 [destruct~~(runtime_call_sequen...] 0.009 secs (0.009u,0.s)
+Chars 3554 - 3698 [destruct~(checker_iw_alloc~fue...] 0.02 secs (0.018u,0.s)
+Chars 3700 - 3735 [subst~values1;~cbn[setLocs]~in...] 0.004 secs (0.004u,0.s)
+Chars 3737 - 3804 [assert~(Locals1~:~locals~first...] 0. secs (0.u,0.s)
+Chars 3806 - 4092 [destruct~~(runtime_call_sequen...] 0.009 secs (0.008u,0.s)
+Chars 4094 - 4265 [destruct~~(checker_iw_alloc~fu...] 0.019 secs (0.019u,0.s)
+Chars 4267 - 4302 [subst~values2;~cbn[setLocs]~in...] 0.004 secs (0.003u,0.s)
+Chars 4304 - 4397 [assert~(Locals2~:~locals~alloc...] 0.001 secs (0.001u,0.s)
+Chars 4399 - 4752 [destruct~~(runtime_call_sequen...] 0.01 secs (0.01u,0.s)
+Chars 4754 - 4802 [cbn[heap~setLoc]~in~Room2,~Fra...] 0. secs (0.u,0.s)
+Chars 4804 - 4874 [assert~(Adjacent~:~U~used~=~U~...] 0.001 secs (0.001u,0.s)
+Chars 4876 - 5084 [destruct~~(checker_hoist_zero~...] 0.014 secs (0.014u,0.s)
+Chars 5086 - 5121 [subst~values3;~cbn[setLocs]~in...] 0.003 secs (0.003u,0.s)
+Chars 5123 - 5222 [assert~(Locals3~:~locals~clear...] 0.001 secs (0.001u,0.s)
+Chars 5224 - 5264 [exists~out,used,first,allocate...] 0.006 secs (0.005u,0.s)
+Chars 5266 - 5389 [split;~~[~exact~Call1~~|~split...] 0.004 secs (0.004u,0.s)
+Chars 5391 - 5522 [split;~~[~rewrite~Workspace1~i...] 0.004 secs (0.004u,0.s)
+Chars 5524 - 5530 [split.] 0. secs (0.u,0.s)
+Chars 5532 - 5533 [-] 0. secs (0.u,0.s)
+Chars 5534 - 5659 [intros~address~Away;~rewrite~(...] 0.002 secs (0.002u,0.s)
+Chars 5661 - 5662 [-] 0. secs (0.u,0.s)
+Chars 5663 - 5755 [rewrite~Locals3;~cbn[setLoc~lo...] 0. secs (0.u,0.s)
+Chars 5759 - 5827 [exact~(conj~eq_refl~(conj~eq_r...] 0. secs (0.u,0.s)
+Chars 5828 - 5832 [Qed.] 0.041 secs (0.04u,0.s)
+Closed under the global context
+Chars 5833 - 5877 [Print~Assumptions~checker_prep...] 0.576 secs (0.56u,0.014s)
+EXIT AguaCheckerPrepareWorkspace 0; seconds 1.10; peakKiB 261800; minAvailableKiB 6305816
+COMPILED AguaCheckerPrepareWorkspace SOURCE be6b82b7462ff41a88501b3afdb9b3a7baab577a86fc539adc70df02245fc7eb OBJECT 3788a964df527b927c5ab36fff5074540dd32ac79e7d2048d48b1a2eadb11432
+CHECK AguaCheckerPrepRest
+Chars 0 - 81 [From~Stdlib~Require~Import~Lis...] 0.175 secs (0.134u,0.04s)
+Chars 82 - 271 [From~ConLeche~Require~Import~X...] 0.127 secs (0.079u,0.038s)
+Chars 272 - 402 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 403 - 427 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 428 - 447 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 448 - 473 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 474 - 561 [Theorem~checker_prep_rest_defi...] 0. secs (0.u,0.s)
+Chars 562 - 568 [Proof.] 0. secs (0.u,0.s)
+Chars 569 - 592 [vm_compute;~reflexivity.] 0.012 secs (0.011u,0.s)
+Chars 593 - 597 [Qed.] 0.003 secs (0.003u,0.s)
+Chars 598 - 707 [Theorem~checker_prep_rest_look...] 0. secs (0.u,0.s)
+Chars 708 - 714 [Proof.] 0. secs (0.u,0.s)
+Chars 715 - 777 [rewrite~<-~checker_prep_rest_d...] 1.064 secs (1.035u,0.027s)
+Chars 778 - 782 [Qed.] 0.003 secs (0.003u,0.s)
+Chars 783 - 852 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 853 - 1578 [Theorem~checker_prep_rest~fuel...] 0.002 secs (0.002u,0.s)
+Chars 1579 - 1585 [Proof.] 0. secs (0.u,0.s)
+Chars 1587 - 1615 [intros~Index~Next~Small~Run.] 0. secs (0.u,0.s)
+Chars 1617 - 1799 [destruct~~(prep_rest_execution...] 0.003 secs (0.003u,0.s)
+Chars 1801 - 1898 [assert~(Count~:~U~index~+~Z.of...] 0.002 secs (0.002u,0.s)
+Chars 1900 - 1982 [exists~~~~~(fst~~~~~~~(prepRes...] 0. secs (0.u,0.s)
+Chars 1984 - 2011 [split;~[~exact~Values~|~split~].] 0. secs (0.u,0.s)
+Chars 2013 - 2014 [-] 0. secs (0.u,0.s)
+Chars 2015 - 2159 [pose~proof~~(prep_rest_bounds~...] 0. secs (0.u,0.s)
+Chars 2163 - 2198 [rewrite~Count~in~Bound;~exact~...] 0. secs (0.u,0.s)
+Chars 2200 - 2201 [-] 0. secs (0.u,0.s)
+Chars 2202 - 2243 [split;~[~apply~prep_rest_low_a...] 0. secs (0.u,0.s)
+Chars 2247 - 2248 [+] 0. secs (0.u,0.s)
+Chars 2249 - 2311 [intros~address~Outside;~apply~...] 0.001 secs (0.001u,0.s)
+Chars 2317 - 2318 [*] 0. secs (0.u,0.s)
+Chars 2319 - 2415 [replace~(U~out~+~U~index~+~Z.o...] 0.009 secs (0.008u,0.s)
+Chars 2421 - 2422 [*] 0. secs (0.u,0.s)
+Chars 2423 - 2521 [replace~(U~out~+~U~index~+~Z.o...] 0.003 secs (0.003u,0.s)
+Chars 2525 - 2526 [+] 0. secs (0.u,0.s)
+Chars 2527 - 2628 [split;~~[~intro~a;~apply~prep_...] 0.001 secs (0.001u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaCheckerPrepRest.v", line 36, characters 85-103:
+Error:
+In environment
+fuel : nat
+s : state
+count, out, used, next, index : word
+values : list word
+Index : U index <= U count
+Next : U next <= U index
+Small : U out + U count < wordModulus
+Run :
+  invoke AguaCheckerSourceProgram (exec AguaCheckerSourceProgram fuel)
+    "prep_rest" [count; out; used; next; index] s =
+  Ok
+    (values,
+     {|
+       heap :=
+         snd
+           (prepRestResult (Z.to_nat (U count - U index)) 
+              (heap s) out used next index);
+       locals := locals s
+     |})
+Values :
+  values =
+  [fst
+     (prepRestResult (Z.to_nat (U count - U index)) 
+        (heap s) out used next index)]
+Count : U index + Z.of_nat (Z.to_nat (U count - U index)) = U count
+Unable to unify "?p = (fst ?p, snd ?p)" with
+ "(fst
+     (prepRestResult (Z.to_nat (U count - U index)) 
+        (heap s) out used next index),
+   snd
+     (prepRestResult (Z.to_nat (U count - U index)) 
+        (heap s) out used next index)) =
+  prepRestResult (Z.to_nat (U count - U index)) (heap s) out used next index".
+
+EXIT AguaCheckerPrepRest 1; seconds 1.52; peakKiB 283112; minAvailableKiB 6098704
+CHECK AguaCheckerEntryWorkspace
+Chars 1 - 68 [From~Stdlib~Require~Import~Lis...] 0.187 secs (0.126u,0.061s)
+Chars 69 - 330 [From~ConLeche~Require~Import~X...] 1.019 secs (0.402u,0.146s)
+Chars 331 - 455 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 456 - 480 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 481 - 500 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 501 - 526 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 527 - 646 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 647 - 2371 [Theorem~checker_entry_workspac...] 0.007 secs (0.006u,0.s)
+Chars 2372 - 2378 [Proof.] 0. secs (0.u,0.s)
+Chars 2380 - 2400 [intros~Accepted~Run.] 0. secs (0.u,0.s)
+Chars 2402 - 2731 [destruct~~(checker_entry_prepa...] 0.021 secs (0.017u,0.003s)
+Chars 2733 - 3077 [destruct~~(checker_prepare_wor...] 0.039 secs (0.038u,0.s)
+Chars 3079 - 3136 [cbn[heap~setLoc~locals]~in~Out...] 0. secs (0.u,0.s)
+Chars 3138 - 3286 [exists~entryFuel,prepareFuel,s...] 0.03 secs (0.03u,0.s)
+Chars 3288 - 3319 [repeat~(first~[~assumption~|~s...] 0.024 secs (0.024u,0.s)
+Chars 3320 - 3324 [Qed.] 0.068 secs (0.067u,0.001s)
+Closed under the global context
+Chars 3325 - 3367 [Print~Assumptions~checker_entr...] 23.528 secs (22.997u,0.225s)
+EXIT AguaCheckerEntryWorkspace 0; seconds 25.02; peakKiB 849852; minAvailableKiB 5734344
+COMPILED AguaCheckerEntryWorkspace SOURCE b00d9963fd08c0fa4944ca2ccd22157de0acf3e5f6f9a6f0a4f91804e7215550 OBJECT 08d47a0836ca0e865ed68c7e8cd4e39a58b87c4dfbe368d8d9d18028cca5159e
+CHECK AguaCheckerPrepRest
+Chars 0 - 81 [From~Stdlib~Require~Import~Lis...] 0.155 secs (0.114u,0.04s)
+Chars 82 - 271 [From~ConLeche~Require~Import~X...] 0.091 secs (0.069u,0.021s)
+Chars 272 - 402 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 403 - 427 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 428 - 447 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 448 - 473 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 474 - 561 [Theorem~checker_prep_rest_defi...] 0. secs (0.u,0.s)
+Chars 562 - 568 [Proof.] 0. secs (0.u,0.s)
+Chars 569 - 592 [vm_compute;~reflexivity.] 0.009 secs (0.009u,0.s)
+Chars 593 - 597 [Qed.] 0.003 secs (0.003u,0.s)
+Chars 598 - 707 [Theorem~checker_prep_rest_look...] 0. secs (0.u,0.s)
+Chars 708 - 714 [Proof.] 0. secs (0.u,0.s)
+Chars 715 - 777 [rewrite~<-~checker_prep_rest_d...] 1.048 secs (1.029u,0.018s)
+Chars 778 - 782 [Qed.] 0.003 secs (0.003u,0.s)
+Chars 783 - 852 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 853 - 1578 [Theorem~checker_prep_rest~fuel...] 0.003 secs (0.003u,0.s)
+Chars 1579 - 1585 [Proof.] 0. secs (0.u,0.s)
+Chars 1587 - 1615 [intros~Index~Next~Small~Run.] 0. secs (0.u,0.s)
+Chars 1617 - 1799 [destruct~~(prep_rest_execution...] 0.003 secs (0.003u,0.s)
+Chars 1801 - 1898 [assert~(Count~:~U~index~+~Z.of...] 0.002 secs (0.002u,0.s)
+Chars 1900 - 1982 [exists~~~~~(fst~~~~~~~(prepRes...] 0. secs (0.u,0.s)
+Chars 1984 - 2011 [split;~[~exact~Values~|~split~].] 0. secs (0.u,0.s)
+Chars 2013 - 2014 [-] 0. secs (0.u,0.s)
+Chars 2015 - 2159 [pose~proof~~(prep_rest_bounds~...] 0. secs (0.u,0.s)
+Chars 2163 - 2198 [rewrite~Count~in~Bound;~exact~...] 0. secs (0.u,0.s)
+Chars 2200 - 2201 [-] 0. secs (0.u,0.s)
+Chars 2202 - 2243 [split;~[~apply~prep_rest_low_a...] 0. secs (0.u,0.s)
+Chars 2247 - 2248 [+] 0. secs (0.u,0.s)
+Chars 2249 - 2311 [intros~address~Outside;~apply~...] 0. secs (0.u,0.s)
+Chars 2317 - 2318 [*] 0. secs (0.u,0.s)
+Chars 2319 - 2415 [replace~(U~out~+~U~index~+~Z.o...] 0.009 secs (0.007u,0.001s)
+Chars 2421 - 2422 [*] 0. secs (0.u,0.s)
+Chars 2423 - 2521 [replace~(U~out~+~U~index~+~Z.o...] 0.003 secs (0.003u,0.s)
+Chars 2525 - 2526 [+] 0. secs (0.u,0.s)
+Chars 2527 - 2637 [split;~~[~intro~a;~apply~prep_...] 0. secs (0.u,0.s)
+Chars 2638 - 2642 [Qed.] 0.008 secs (0.007u,0.s)
+Closed under the global context
+Chars 2643 - 2679 [Print~Assumptions~checker_prep...] 0.566 secs (0.538u,0.027s)
+EXIT AguaCheckerPrepRest 0; seconds 2.00; peakKiB 319588; minAvailableKiB 6301396
+COMPILED AguaCheckerPrepRest SOURCE 17ad14370eb6ff61d8459415c933b3a188280233d2984114f67a1caf466b3fc6 OBJECT e3815db1f986652f0cf82a59e5cdff23cc71590e76997502815026f52eb25205
