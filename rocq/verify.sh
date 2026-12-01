@@ -3881,6 +3881,17 @@ coqc -R . ConLeche SourcePromiseStuck.v
 coqc -R . ConLeche SourcePromiseEquality.v
 coqc -R . ConLeche SourcePromiseExecutable.v
 coqc -R . ConLeche SourcePromiseCoreRun.v
+coqc -R . ConLeche SourcePromiseValues.v
+coqc -R . ConLeche SourcePromiseDeclarationValues.v
+coqc -R . ConLeche SourcePromiseOverlayQueries.v
+coqc -R . ConLeche SourcePromiseAxiomQueries.v
+coqc -R . ConLeche SourcePromiseValueRun.v
+coqc -R . ConLeche SourcePromiseMappedState.v
+coqc -R . ConLeche SourcePromiseAxiom.v
+coqc -R . ConLeche SourcePromiseMappedRun.v
+coqc -R . ConLeche SourcePromiseAxiomWorker.v
+coqc -R . ConLeche SourcePromiseAxiomPacket.v
+coqc -R . ConLeche SourcePromiseAxiomRecord.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7705,6 +7716,17 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePromiseStuck \
   ConLeche.SourcePromiseEquality \
   ConLeche.SourcePromiseExecutable \
-  ConLeche.SourcePromiseCoreRun
+  ConLeche.SourcePromiseCoreRun \
+  ConLeche.SourcePromiseValues \
+  ConLeche.SourcePromiseDeclarationValues \
+  ConLeche.SourcePromiseOverlayQueries \
+  ConLeche.SourcePromiseAxiomQueries \
+  ConLeche.SourcePromiseValueRun \
+  ConLeche.SourcePromiseMappedState \
+  ConLeche.SourcePromiseAxiom \
+  ConLeche.SourcePromiseMappedRun \
+  ConLeche.SourcePromiseAxiomWorker \
+  ConLeche.SourcePromiseAxiomPacket \
+  ConLeche.SourcePromiseAxiomRecord
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

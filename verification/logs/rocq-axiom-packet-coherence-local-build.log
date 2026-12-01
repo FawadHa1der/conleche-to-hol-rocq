@@ -1,0 +1,174 @@
+BUILD SourcePromiseValues
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseValues.v", line 36, characters 44-79:
+Error: Found no subterm matching
+"G.Q.interpret (G.R.Result unit) (G.value ?M1526 ?M1527)
+   (SourceIndex.find ?M1525) (SourceIndex.rawTable ?M1525)"
+in the current goal.
+
+EXIT 1 seconds 1.54 peakKiB 259452
+BUILD SourcePromiseValues
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseValues.v", line 39, characters 5-25:
+Error: Found no subterm matching
+"G.Q.interpret (G.R.Result ?M1522) (G.bind ?M1521 ?M1522 ?M1523 ?M1524)
+   ?M1525 ?M1526"
+in the current goal.
+
+EXIT 1 seconds 1.52 peakKiB 260912
+BUILD SourcePromiseValues
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseValues.v", line 38, characters 1-48:
+Error: Found no subterm matching
+"G.Q.interpret (G.R.Result ?M1514) (G.bind ?M1513 ?M1514 ?M1515 ?M1516)
+   ?M1517 ?M1518"
+in the current goal.
+
+EXIT 1 seconds 1.53 peakKiB 259236
+BUILD SourcePromiseValues
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+THEOREM_QUERY_GOAL
+(G.R.bind
+   (G.Q.interpret (G.R.Result bool)
+      (G.pure bool (D.levelComparison (UniverseCompare.isEquiv u LZero)))
+      (SourceIndex.find fe) (SourceIndex.rawTable fe))
+   (fun x : bool =>
+    G.Q.interpret (G.R.Result unit)
+      (G.bind unit unit
+         (G.guard x Invalid UniverseMismatch
+            (D.text "type of theorem " ++
+             DisplayName.render (cv_name cv) ++
+             D.text " is not a proposition"))
+         (fun _ : unit => G.value cv val))
+      (SourceIndex.find fe) (SourceIndex.rawTable fe)) =
+ D.R.bind (D.levelComparison (UniverseCompare.isEquiv u LZero))
+   (fun ok : bool =>
+    D.R.bind
+      (D.R.guard ok Invalid UniverseMismatch
+         (D.text "type of theorem " ++
+          DisplayName.render (cv_name cv) ++ D.text " is not a proposition"))
+      (fun _ : unit => SourceDiagnosticGuards.value fe cv val)))
+File "./SourcePromiseValues.v", line 40, characters 1-12:
+Error:
+In environment
+fe : SourceIndex.Indexed
+cv : ConstantVal
+val : Expr
+u : Level
+Unable to unify
+ "D.R.bind (D.levelComparison (UniverseCompare.isEquiv u LZero))
+    (fun ok : bool =>
+     D.R.bind
+       (D.R.guard ok Invalid UniverseMismatch
+          (D.text "type of theorem " ++
+           DisplayName.render (cv_name cv) ++ D.text " is not a proposition"))
+       (fun _ : unit => SourceDiagnosticGuards.value fe cv val))"
+with
+ "G.R.bind
+    (G.Q.interpret (G.R.Result bool)
+       (G.pure bool (D.levelComparison (UniverseCompare.isEquiv u LZero)))
+       (SourceIndex.find fe) (SourceIndex.rawTable fe))
+    (fun x : bool =>
+     G.Q.interpret (G.R.Result unit)
+       (G.bind unit unit
+          (G.guard x Invalid UniverseMismatch
+             (D.text "type of theorem " ++
+              DisplayName.render (cv_name cv) ++
+              D.text " is not a proposition"))
+          (fun _ : unit => G.value cv val))
+       (SourceIndex.find fe) (SourceIndex.rawTable fe))".
+
+EXIT 1 seconds 1.52 peakKiB 261248
+BUILD SourcePromiseValues
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseValues.v", line 42, characters 73-74:
+Error: Cannot infer this placeholder of type "R.Result unit" in
+environment:
+fe : SourceIndex.Indexed
+cv : ConstantVal
+val : Expr
+u : Level
+
+EXIT 1 seconds 1.53 peakKiB 260028
+BUILD SourcePromiseValues
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 1.8 peakKiB 277672
+BUILD SourcePromiseDeclarationValues
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.07 peakKiB 327060
+BUILD SourcePromiseOverlayQueries
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseOverlayQueries.v", line 21, characters 88-99:
+Error:
+In environment
+fe : SourceIndex.Indexed
+ci : ConstantInfo
+rest : list ConstantInfo
+name : Name
+Empty : SourceIndex.ovl fe = []
+Bounded :
+  forall (n : Name) (c : nat) (ci : ConstantInfo),
+  SourceIndex.getIndex (SourceIndex.index fe) n = Some (c, ci) ->
+  c < SourceIndex.visibleBelow fe
+Found : SourceIndex.getIndex (SourceIndex.index fe) name = None
+Unable to unify
+ "SourceIndex.indexedFind fe name (SourceIndex.visibleBelow fe)"
+with
+ "SourceIndex.indexedFind
+    {|
+      SourceIndex.environment :=
+        {|
+          env_consts :=
+            (ci :: rest) ++ env_consts (SourceIndex.environment fe);
+          env_tables := env_tables (SourceIndex.environment fe)
+        |};
+      SourceIndex.index := SourceIndex.index fe;
+      SourceIndex.visibleBelow := SourceIndex.visibleBelow fe;
+      SourceIndex.ovl := ci :: rest;
+      SourceIndex.tableIndex := SourceIndex.tableIndex fe
+    |} name (SourceIndex.visibleBelow fe + length (ci :: rest))".
+
+EXIT 1 seconds 0.76 peakKiB 327060
+BUILD SourcePromiseOverlayQueries
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 1.51 peakKiB 230048
+BUILD SourcePromiseAxiomQueries
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 1.01 peakKiB 230048
+BUILD SourcePromiseValueRun
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 4.54 peakKiB 2174680
+BUILD SourcePromiseMappedState
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 1.01 peakKiB 2174680
+BUILD SourcePromiseAxiom
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 4.33 peakKiB 2174680
+BUILD SourcePromiseMappedRun
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 4.82 peakKiB 2174680
+BUILD SourcePromiseAxiomWorker
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 8.14 peakKiB 3423248
+BUILD SourcePromiseAxiomPacket
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 6.35 peakKiB 3423248
+BUILD SourcePromiseAxiomRecord
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+EXIT 0 seconds 6.13 peakKiB 3423248
