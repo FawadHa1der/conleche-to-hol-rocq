@@ -3933,6 +3933,31 @@ coqc -R . ConLeche SourcePromiseInductiveInstall.v
 coqc -R . ConLeche SourcePromiseInductiveWorker.v
 coqc -R . ConLeche SourcePromiseInductivePacket.v
 coqc -R . ConLeche SourcePromiseInductiveRecord.v
+coqc -R . ConLeche SourcePromiseChange.v
+coqc -R . ConLeche SourcePromiseBasisState.v
+coqc -R . ConLeche SourcePromiseThinNat.v
+coqc -R . ConLeche SourcePromiseThinReduce.v
+coqc -R . ConLeche SourcePromiseThinAxiom.v
+coqc -R . ConLeche SourcePromiseThinBlockFormers.v
+coqc -R . ConLeche SourcePromiseThinBlockConstructors.v
+coqc -R . ConLeche SourcePromiseThinPositivity.v
+coqc -R . ConLeche SourcePromiseThinRecTypes.v
+coqc -R . ConLeche SourcePromiseThinGeneration.v
+coqc -R . ConLeche SourcePromiseThinBlockPass.v
+coqc -R . ConLeche SourcePromiseThinBlockInstall.v
+coqc -R . ConLeche SourcePromiseThinInductiveInstall.v
+coqc -R . ConLeche SourcePromiseImmediate.v
+coqc -R . ConLeche SourcePromiseWorkerProgram.v
+coqc -R . ConLeche SourcePromiseWorker.v
+coqc -R . ConLeche SourcePromiseWorkerPacket.v
+coqc -R . ConLeche SourcePromiseWorkerRecord.v
+coqc -R . ConLeche SourcePromiseWorkerExecution.v
+coqc -R . ConLeche SourcePromiseWorkerHistory.v
+coqc -R . ConLeche SourcePromiseSharedPublication.v
+coqc -R . ConLeche SourcePromiseSharedNoMark.v
+coqc -R . ConLeche SourcePromisePacketReceipt.v
+coqc -R . ConLeche SourcePromisePacketCommit.v
+coqc -R . ConLeche SourcePromisePacketFoundation.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7809,6 +7834,31 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePromiseInductiveInstall \
   ConLeche.SourcePromiseInductiveWorker \
   ConLeche.SourcePromiseInductivePacket \
-  ConLeche.SourcePromiseInductiveRecord
+  ConLeche.SourcePromiseInductiveRecord \
+  ConLeche.SourcePromiseChange \
+  ConLeche.SourcePromiseBasisState \
+  ConLeche.SourcePromiseThinNat \
+  ConLeche.SourcePromiseThinReduce \
+  ConLeche.SourcePromiseThinAxiom \
+  ConLeche.SourcePromiseThinBlockFormers \
+  ConLeche.SourcePromiseThinBlockConstructors \
+  ConLeche.SourcePromiseThinPositivity \
+  ConLeche.SourcePromiseThinRecTypes \
+  ConLeche.SourcePromiseThinGeneration \
+  ConLeche.SourcePromiseThinBlockPass \
+  ConLeche.SourcePromiseThinBlockInstall \
+  ConLeche.SourcePromiseThinInductiveInstall \
+  ConLeche.SourcePromiseImmediate \
+  ConLeche.SourcePromiseWorkerProgram \
+  ConLeche.SourcePromiseWorker \
+  ConLeche.SourcePromiseWorkerPacket \
+  ConLeche.SourcePromiseWorkerRecord \
+  ConLeche.SourcePromiseWorkerExecution \
+  ConLeche.SourcePromiseWorkerHistory \
+  ConLeche.SourcePromiseSharedPublication \
+  ConLeche.SourcePromiseSharedNoMark \
+  ConLeche.SourcePromisePacketReceipt \
+  ConLeche.SourcePromisePacketCommit \
+  ConLeche.SourcePromisePacketFoundation
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

@@ -1,0 +1,398 @@
+BUILD SourcePromiseChange
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 2.79 peakKiB 1026452
+BUILD SourcePromiseBasisState
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseBasisState.v", line 21, characters 110-121:
+Error:
+In environment
+fe : SourceIndex.Indexed
+program : Q.Program SourcePromiseBasisQueries.Result
+source :
+  CachedState.CState ->
+  SourcePromiseBasisQueries.R.Result
+    (SourceIndex.Indexed * CachedState.CState)
+e : SourcePromiseBasisQueries.R.Error
+Exact :
+  forall cache : CachedState.CState,
+  source cache = SourcePromiseBasisQueries.finish fe cache (inl e)
+cache : CachedState.CState
+Unable to unify "SourcePromiseBasisQueries.finish fe cache (inl e)" with
+ "M.R.bind
+    (S.D.lift
+       (S.Q.interpret (S.R.Result (list ConstantInfo)) program
+          (SourceIndex.find fe) (SourceIndex.rawTable fe))
+       cache)
+    (fun p : list ConstantInfo * CachedState.CState =>
+     M.R.ret (L.extend fe (fst p), snd p))".
+
+EXIT 1 seconds 2.78 peakKiB 1026452
+BUILD SourcePromiseBasisState
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 3.58 peakKiB 1040380
+BUILD SourcePromiseImmediate
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+RESOURCE STOP rssKiB 4492152 availableKiB 2185576
+EXIT -15 seconds 8.22 peakKiB 4492152
+BUILD SourcePromiseImmediate
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+Chars 212 - 265 [From~Stdlib~Require~Import~Lis...] 0.064 secs (0.051u,0.013s)
+Chars 266 - 777 [From~ConLeche~Require~Import~S...] 8.026 secs (6.993u,1.027s)
+Chars 778 - 817 [Import~ListNotations~BlockInst...] 0. secs (0.u,0.s)
+Chars 818 - 843 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 844 - 874 [Module~SourcePromiseImmediate.] 0. secs (0.u,0.s)
+Chars 875 - 904 [Module~S:=~~SourcePromiseState.] 0.095 secs (0.091u,0.003s)
+Chars 905 - 938 [Module~R:=~~SourceDiagnosticRe...] 0.002 secs (0.002u,0.s)
+Chars 939 - 974 [Module~M:=~~SourcePromiseMappe...] 0.155 secs (0.149u,0.005s)
+Chars 975 - 2007 [Definition~body~mode~fuel~pins...] 0.004 secs (0.004u,0.s)
+Chars 2008 - 2087 [Definition~step~mode~fuel~pins...] 0. secs (0.u,0.s)
+Chars 2088 - 2323 [Theorem~body_same~mode~fuel~pi...] 0. secs (0.u,0.s)
+Chars 2324 - 2330 [Proof.] 0. secs (0.u,0.s)
+Chars 2332 - 2428 [intro~Below;~destruct~d;~~cbn[...] 0. secs (0.u,0.s)
+Chars 2430 - 2431 [-] 0. secs (0.u,0.s)
+Chars 2432 - 2552 [apply~SourcePromiseChange.cons...] 0. secs (0.u,0.s)
+Chars 2554 - 2555 [-] 0. secs (0.u,0.s)
+Chars 2556 - 2688 [apply~SourcePromiseChange.cons...] 0. secs (0.u,0.s)
+Chars 2690 - 2691 [-] 0. secs (0.u,0.s)
+Chars 2692 - 2716 [intro~cache;~reflexivity.] 0. secs (0.u,0.s)
+Chars 2718 - 2719 [-] 0. secs (0.u,0.s)
+Chars 2720 - 2855 [apply~SourcePromiseChange.cons...] 0. secs (0.u,0.s)
+Chars 2857 - 2858 [-] 0. secs (0.u,0.s)
+Chars 2859 - 2948 [apply~SourcePromiseChange.cons...] 0. secs (0.u,0.s)
+Chars 2950 - 2951 [-] 0. secs (0.u,0.s)
+Chars 2952 - 3034 [unfold~SourceDiagnosticImmedia...] 0. secs (0.u,0.s)
+Chars 3038 - 3039 [+] 0. secs (0.u,0.s)
+Chars 3040 - 3129 [apply~SourcePromiseChange.cons...] 0. secs (0.u,0.s)
+Chars 3133 - 3134 [+] 0. secs (0.u,0.s)
+Chars 3135 - 3221 [unfold~SourcePromiseInductiveI...] 0. secs (0.u,0.s)
+Chars 3227 - 3280 [destruct~(InductiveBlocks.bloc...] 0. secs (0.u,0.s)
+Chars 3286 - 3287 [*] 0. secs (0.u,0.s)
+Chars 3288 - 3337 [apply~SourcePromiseBlockInstal...] 0. secs (0.u,0.s)
+Chars 3343 - 3344 [*] 0. secs (0.u,0.s)
+Chars 3345 - 3439 [apply~SourcePromiseInductiveIn...] 0. secs (0.u,0.s)
+Chars 3441 - 3442 [-] 0. secs (0.u,0.s)
+Chars 3443 - 3535 [apply~SourcePromiseChange.cons...] 0. secs (0.u,0.s)
+Chars 3536 - 3540 [Qed.] 0.002 secs (0.001u,0.s)
+Chars 3541 - 3770 [Theorem~same~mode~fuel~pins~fe...] 0. secs (0.u,0.s)
+Chars 3771 - 3777 [Proof.] 0. secs (0.u,0.s)
+Chars 3779 - 3908 [intro~Below;~unfold~step,~Sour...] 0. secs (0.u,0.s)
+Chars 3909 - 3913 [Qed.] 0. secs (0.u,0.s)
+Chars 3914 - 3941 [End~SourcePromiseImmediate.] 0.052 secs (0.049u,0.002s)
+RESOURCE STOP rssKiB 4491356 availableKiB 2086272
+EXIT -15 seconds 8.68 peakKiB 4491356
+BUILD SourcePromiseImmediate
+COMPILER OCAMLRUNPARAM=o=5 rss_limit_kib=4456448 available_floor_kib=2097152
+RESOURCE STOP rssKiB 4452024 availableKiB 2078128
+EXIT -15 seconds 8.03 peakKiB 4452024
+BUILD SourcePromiseImmediate
+COMPILER OCAMLRUNPARAM=o=1 rss_limit_kib=4456448 available_floor_kib=2097152
+RESOURCE STOP rssKiB 4430504 availableKiB 2086472
+EXIT -15 seconds 8.4 peakKiB 4430504
+BUILD SourcePromiseThinNat
+COMPILER OCAMLRUNPARAM=o=1 rss_limit_kib=4456448 available_floor_kib=2097152
+EXIT 0 seconds 7.64 peakKiB 1380388
+BUILD SourcePromiseThinReduce
+COMPILER OCAMLRUNPARAM=o=1 rss_limit_kib=4456448 available_floor_kib=2097152
+EXIT 0 seconds 6.39 peakKiB 1380388
+BUILD SourcePromiseThinAxiom
+COMPILER OCAMLRUNPARAM=o=1 rss_limit_kib=4456448 available_floor_kib=2097152
+EXIT 0 seconds 7.11 peakKiB 1380388
+BUILD SourcePromiseImmediate
+COMPILER OCAMLRUNPARAM=o=1 rss_limit_kib=4456448 available_floor_kib=2097152
+EXIT 0 seconds 10.71 peakKiB 4280748
+BUILD SourcePromiseWorkerProgram
+COMPILER OCAMLRUNPARAM=o=1 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseWorkerProgram.v", line 27, characters 10-48:
+Error: The reference SourceDiagnosticValueInstall.valueStep was not found
+in the current environment. Did you mean
+SourceDiagnosticRecordInstall.accepted or
+SourceDiagnosticRecordInstall.installStep?
+
+EXIT 1 seconds 7.89 peakKiB 4280748
+BUILD SourcePromiseWorkerProgram
+COMPILER OCAMLRUNPARAM=o=1 rss_limit_kib=4456448 available_floor_kib=2097152
+EXIT 0 seconds 8.42 peakKiB 4263536
+BUILD SourcePromiseWorker
+COMPILER OCAMLRUNPARAM=o=1 rss_limit_kib=4456448 available_floor_kib=2097152
+EXIT 0 seconds 8.66 peakKiB 4407060
+BUILD SourcePromiseWorkerPacket
+COMPILER OCAMLRUNPARAM=o=1 rss_limit_kib=4456448 available_floor_kib=2097152
+EXIT 0 seconds 7.67 peakKiB 4407060
+BUILD SourcePromiseWorkerRecord
+COMPILER OCAMLRUNPARAM=o=1 rss_limit_kib=4456448 available_floor_kib=2097152
+EXIT 0 seconds 7.91 peakKiB 4412832
+BUILD SourcePromiseWorkerExecution
+COMPILER OCAMLRUNPARAM=o=1 rss_limit_kib=4456448 available_floor_kib=2097152
+EXIT 0 seconds 8.17 peakKiB 4412832
+BUILD SourcePromiseWorkerHistory
+COMPILER OCAMLRUNPARAM=o=1 rss_limit_kib=4456448 available_floor_kib=2097152
+RESOURCE STOP rssKiB 4400100 availableKiB 2069396
+EXIT -15 seconds 7.78 peakKiB 4412832
+BUILD SourcePromiseWorkerHistory
+COMPILER OCAMLRUNPARAM=o=1 rss_limit_kib=4456448 available_floor_kib=2097152
+EXIT 0 seconds 8.16 peakKiB 4463252
+BUILD SourcePromiseSharedPublication
+COMPILER OCAMLRUNPARAM=o=1 rss_limit_kib=4456448 available_floor_kib=2097152
+RESOURCE STOP rssKiB 4560328 availableKiB 2086336
+EXIT -15 seconds 7.46 peakKiB 4560328
+BUILD SourcePromiseThinPositivity
+COMPILER OCAMLRUNPARAM=o=1 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseThinPositivity.v", line 38, characters 0-1816:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+EXIT 0 seconds 18.63 peakKiB 2309264
+BUILD SourcePromiseThinBlockPass
+COMPILER OCAMLRUNPARAM=o=1 rss_limit_kib=4456448 available_floor_kib=2097152
+EXIT 0 seconds 8.96 peakKiB 2673808
+BUILD SourcePromiseThinBlockInstall
+COMPILER OCAMLRUNPARAM=o=1 rss_limit_kib=4456448 available_floor_kib=2097152
+EXIT 0 seconds 9.22 peakKiB 2895472
+BUILD SourcePromiseThinInductiveInstall
+COMPILER OCAMLRUNPARAM=o=1 rss_limit_kib=4456448 available_floor_kib=2097152
+EXIT 0 seconds 9.71 peakKiB 3792432
+BUILD SourcePromiseThinBlockFormers
+COMPILER OCAMLRUNPARAM=o=1 rss_limit_kib=4456448 available_floor_kib=2097152
+EXIT 0 seconds 6.07 peakKiB 2089744
+BUILD SourcePromiseThinBlockConstructors
+COMPILER OCAMLRUNPARAM=o=1 rss_limit_kib=4456448 available_floor_kib=2097152
+EXIT 0 seconds 6.81 peakKiB 2097088
+BUILD SourcePromiseThinPositivity
+COMPILER OCAMLRUNPARAM=o=1 rss_limit_kib=4456448 available_floor_kib=2097152
+File "./SourcePromiseThinPositivity.v", line 38, characters 0-1816:
+Warning: To avoid stack overflow, large numbers in nat are interpreted as
+applications of Init.Nat.of_num_uint. [abstract-large-number,numbers,default]
+EXIT 0 seconds 17.75 peakKiB 2242396
+BUILD SourcePromiseThinRecTypes
+COMPILER OCAMLRUNPARAM=o=1 rss_limit_kib=4456448 available_floor_kib=2097152
+EXIT 0 seconds 5.62 peakKiB 2242396
+BUILD SourcePromiseThinGeneration
+COMPILER OCAMLRUNPARAM=o=1 rss_limit_kib=4456448 available_floor_kib=2097152
+EXIT 0 seconds 6.64 peakKiB 2605244
+BUILD SourcePromiseThinBlockPass
+COMPILER OCAMLRUNPARAM=o=1 rss_limit_kib=4456448 available_floor_kib=2097152
+EXIT 0 seconds 8.92 peakKiB 2680452
+BUILD SourcePromiseThinBlockInstall
+COMPILER OCAMLRUNPARAM=o=1 rss_limit_kib=4456448 available_floor_kib=2097152
+EXIT 0 seconds 8.99 peakKiB 2908256
+BUILD SourcePromiseThinInductiveInstall
+COMPILER OCAMLRUNPARAM=o=1 rss_limit_kib=4456448 available_floor_kib=2097152
+EXIT 0 seconds 9.91 peakKiB 3813336
+BUILD SourcePromiseImmediate
+COMPILER OCAMLRUNPARAM=o=1 rss_limit_kib=4456448 available_floor_kib=2097152
+EXIT 0 seconds 10.47 peakKiB 4277432
+BUILD SourcePromiseWorkerProgram
+COMPILER OCAMLRUNPARAM=o=1 rss_limit_kib=4456448 available_floor_kib=2097152
+EXIT 0 seconds 8.63 peakKiB 4277432
+BUILD SourcePromiseWorker
+COMPILER OCAMLRUNPARAM=o=1 rss_limit_kib=4456448 available_floor_kib=2097152
+EXIT 0 seconds 8.64 peakKiB 4408540
+BUILD SourcePromiseWorkerPacket
+COMPILER OCAMLRUNPARAM=o=1 rss_limit_kib=4456448 available_floor_kib=2097152
+EXIT 0 seconds 7.91 peakKiB 4408540
+BUILD SourcePromiseWorkerRecord
+COMPILER OCAMLRUNPARAM=o=1 rss_limit_kib=4456448 available_floor_kib=2097152
+EXIT 0 seconds 8.16 peakKiB 4415788
+BUILD SourcePromiseWorkerExecution
+COMPILER OCAMLRUNPARAM=o=1 rss_limit_kib=4456448 available_floor_kib=2097152
+EXIT 0 seconds 8.13 peakKiB 4415788
+BUILD SourcePromiseWorkerHistory
+COMPILER OCAMLRUNPARAM=o=1 rss_limit_kib=4456448 available_floor_kib=2097152
+RESOURCE STOP rssKiB 4465388 availableKiB 2084528
+EXIT -15 seconds 7.96 peakKiB 4465388
+BUILD SourcePromiseWorkerHistory
+COMPILER OCAMLRUNPARAM=o=1 rss_limit_kib=4718592 available_floor_kib=2097152
+EXIT 0 seconds 7.91 peakKiB 4465816
+BUILD SourcePromiseSharedPublication
+COMPILER OCAMLRUNPARAM=o=1 rss_limit_kib=4718592 available_floor_kib=2097152
+RESOURCE STOP rssKiB 4818656 availableKiB 2030132
+EXIT -15 seconds 8.49 peakKiB 4818656
+BUILD SourcePromiseSharedPublication
+COMPILER OCAMLRUNPARAM=o=1 rss_limit_kib=5767168 available_floor_kib=1310720
+RESOURCE STOP rssKiB 5635668 availableKiB 1226496
+EXIT -15 seconds 9.76 peakKiB 5635668
+NATIVE TOOLCHAIN The Rocq Prover, version 9.2 compiled with OCaml 5.4.1 
+PRIOR3875 source/object identities and703 exact library identities verified.
+BUILD SourcePromiseSharedPublication
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "-time", "SourcePromiseSharedPublication.v"]
+Chars 207 - 245 [From~Stdlib~Require~Import~Lis...] 0.235 secs (0.229u,0.005s)
+Chars 246 - 889 [From~ConLeche~Require~Import~S...] 9.475 secs (8.654u,0.739s)
+Chars 890 - 915 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 916 - 954 [Module~SourcePromiseSharedPubl...] 0. secs (0.u,0.s)
+Chars 955 - 971 [Section~Program.] 0. secs (0.u,0.s)
+Chars 972 - 1167 [Variables~(mode~:~CheckMode)~(...] 0.001 secs (0.u,0.s)
+Chars 1168 - 1224 [Definition~Packet~:=~SourceDia...] 0. secs (0.u,0.s)
+Chars 1225 - 2115 [Record~Run~states~s~who~key~ne...] 0.074 secs (0.033u,0.036s)
+Chars 2116 - 2901 [Theorem~complete~states~s~who~...] 0.007 secs (0.002u,0.003s)
+Chars 2902 - 2908 [Proof.] 0. secs (0.u,0.s)
+Chars 2910 - 2960 [intros~Computed~Valid~Availabl...] 0.007 secs (0.001u,0.005s)
+Chars 2962 - 3237 [destruct~~(SourceSchedulerQueu...] 0.013 secs (0.007u,0.005s)
+Chars 3239 - 3261 [exists~out,deps;~split.] 0. secs (0.u,0.s)
+Chars 3263 - 3264 [-] 0. secs (0.u,0.s)
+Chars 3265 - 3386 [constructor;~~[~exact~Computed...] 0.001 secs (0.001u,0.s)
+Chars 3388 - 3389 [-] 0. secs (0.u,0.s)
+Chars 3390 - 3522 [split;~~[~exact~OutValid~~|~sp...] 0. secs (0.u,0.s)
+Chars 3523 - 3527 [Qed.] 0.044 secs (0.018u,0.021s)
+Chars 3528 - 3927 [Theorem~exact~states~s~who~key...] 0.008 secs (0.002u,0.005s)
+Chars 3928 - 3934 [Proof.] 0. secs (0.u,0.s)
+Chars 3936 - 4091 [intros~Parts~Run~Later;~eapply...] 0.003 secs (0.001u,0.001s)
+Chars 4092 - 4096 [Qed.] 0. secs (0.u,0.s)
+Chars 4097 - 4109 [End~Program.] 0.006 secs (0.003u,0.003s)
+Chars 4110 - 4145 [End~SourcePromiseSharedPublica...] 0. secs (0.u,0.s)
+EXIT 0 seconds 10.19 peakKiB 5184560 native_min_free_percentage 66
+BUILD SourcePromiseSharedNoMark
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "-time", "SourcePromiseSharedNoMark.v"]
+Chars 262 - 300 [From~Stdlib~Require~Import~Lis...] 0.228 secs (0.223u,0.004s)
+Chars 301 - 1021 [From~ConLeche~Require~Import~S...] 9.106 secs (8.545u,0.526s)
+Chars 1022 - 1357 [From~ConLeche~Require~Import~S...] 0.024 secs (0.017u,0.003s)
+Chars 1358 - 1383 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 1384 - 1417 [Module~SourcePromiseSharedNoMark.] 0. secs (0.u,0.s)
+Chars 1418 - 1434 [Section~Program.] 0. secs (0.u,0.s)
+Chars 1435 - 1630 [Variables~(mode~:~CheckMode)~(...] 0. secs (0.u,0.s)
+Chars 1631 - 1687 [Definition~Packet~:=~SourceDia...] 0.009 secs (0.007u,0.002s)
+Chars 1688 - 2895 [Inductive~Run~states~s~waiting...] 0.053 secs (0.045u,0.007s)
+Chars 2896 - 4467 [Theorem~complete~states~s~wait...] 0.008 secs (0.006u,0.002s)
+Chars 4468 - 4474 [Proof.] 0. secs (0.u,0.s)
+Chars 4476 - 4599 [intros~Computation~Valid~Recor...] 0. secs (0.u,0.s)
+Chars 4601 - 4881 [destruct~~(SourcePromiseShared...] 0.004 secs (0.004u,0.s)
+Chars 4883 - 5127 [destruct~~(SourceCommitWaitSig...] 0.002 secs (0.002u,0.s)
+Chars 5129 - 5205 [destruct~PublishedReleaseReady...] 0.001 secs (0.001u,0.s)
+Chars 5207 - 5721 [destruct~~(SourceSchedulerQueu...] 0.006 secs (0.005u,0.s)
+Chars 5723 - 5941 [assert~~(Head~:~~~SourceSchedu...] 0. secs (0.u,0.s)
+Chars 5943 - 5944 [{] 0. secs (0.u,0.s)
+Chars 5945 - 6014 [rewrite~Kept;~apply~SourceSche...] 0. secs (0.u,0.s)
+Chars 6015 - 6016 [}] 0. secs (0.u,0.s)
+Chars 6018 - 6183 [destruct~~(SourceSchedulerQueu...] 0.001 secs (0.001u,0.s)
+Chars 6185 - 6262 [set~~(out~:=~SourceSchedulerQu...] 0. secs (0.u,0.s)
+Chars 6264 - 6400 [pose~proof~(SourceSchedulerQue...] 0. secs (0.u,0.s)
+Chars 6402 - 6526 [change~~~(SourceSchedulerQueue...] 0. secs (0.u,0.s)
+Chars 6528 - 6675 [change~~~(SourceSchedulerQueue...] 0. secs (0.u,0.s)
+Chars 6677 - 6915 [assert~~(OutActor~:~~~SourceSc...] 0.001 secs (0.001u,0.s)
+Chars 6917 - 7065 [assert~(OutPhase~:~SourceSched...] 0. secs (0.u,0.s)
+Chars 7067 - 7175 [assert~~(QueueOut~:~~~SourceSc...] 0. secs (0.u,0.s)
+Chars 7177 - 7178 [{] 0. secs (0.u,0.s)
+Chars 7179 - 7332 [eapply~SourceSchedulerQueueAct...] 0.001 secs (0.001u,0.s)
+Chars 7333 - 7334 [}] 0. secs (0.u,0.s)
+Chars 7336 - 7446 [assert~~(ReleaseOut~:~~~Source...] 0. secs (0.u,0.s)
+Chars 7448 - 7449 [{] 0. secs (0.u,0.s)
+Chars 7450 - 7606 [eapply~SourceSchedulerQueueAct...] 0. secs (0.u,0.s)
+Chars 7607 - 7608 [}] 0. secs (0.u,0.s)
+Chars 7610 - 7701 [exists~out,waitingOut,mutexOut...] 0.001 secs (0.001u,0.s)
+Chars 7703 - 7704 [-] 0. secs (0.u,0.s)
+Chars 7705 - 7846 [eapply~body;~~[~exact~Publishe...] 0.001 secs (0.001u,0.s)
+Chars 7848 - 7849 [-] 0. secs (0.u,0.s)
+Chars 7850 - 7856 [split.] 0. secs (0.u,0.s)
+Chars 7860 - 7861 [+] 0. secs (0.u,0.s)
+Chars 7862 - 8088 [eapply~SourceSchedulerQueueAct...] 0. secs (0.u,0.s)
+Chars 8092 - 8093 [+] 0. secs (0.u,0.s)
+Chars 8094 - 8118 [split;~[~exact~OutValid~|~~].] 0. secs (0.u,0.s)
+Chars 8124 - 8148 [split;~[~exact~OutPhase~|~~].] 0. secs (0.u,0.s)
+Chars 8154 - 8179 [split;~[~exact~WaitAfter~|~~].] 0. secs (0.u,0.s)
+Chars 8185 - 8209 [split;~[~exact~WaitLast~|~~].] 0. secs (0.u,0.s)
+Chars 8215 - 8241 [split;~[~exact~MutexAfter~|~~].] 0. secs (0.u,0.s)
+Chars 8247 - 8274 [split;~[~exact~FiniteAfter~|~~].] 0. secs (0.u,0.s)
+Chars 8280 - 8305 [split;~[~exact~FreeAfter~|~~].] 0. secs (0.u,0.s)
+Chars 8311 - 8337 [split;~[~exact~OwnerAfter~|~~].] 0. secs (0.u,0.s)
+Chars 8343 - 8349 [split.] 0. secs (0.u,0.s)
+Chars 8355 - 8356 [*] 0. secs (0.u,0.s)
+Chars 8357 - 8429 [unfold~SourceSchedulerQueueAct...] 0. secs (0.u,0.s)
+Chars 8437 - 8472 [destruct~Cursor~as~[Cursor~Rec...] 0. secs (0.u,0.s)
+Chars 8480 - 8713 [change~~~(SourceSchedulerGloba...] 0. secs (0.u,0.s)
+Chars 8721 - 8764 [rewrite~Records;~exact~Publish...] 0. secs (0.u,0.s)
+Chars 8770 - 8771 [*] 0. secs (0.u,0.s)
+Chars 8772 - 8784 [constructor.] 0. secs (0.u,0.s)
+Chars 8792 - 8794 [--] 0. secs (0.u,0.s)
+Chars 8795 - 8886 [unfold~SourceSchedulerQueueAct...] 0. secs (0.u,0.s)
+Chars 8894 - 8896 [--] 0. secs (0.u,0.s)
+Chars 8897 - 8920 [eexists;~exact~OutActor.] 0. secs (0.u,0.s)
+Chars 8928 - 8930 [--] 0. secs (0.u,0.s)
+Chars 8931 - 8946 [exact~OutPhase.] 0. secs (0.u,0.s)
+Chars 8954 - 8956 [--] 0. secs (0.u,0.s)
+Chars 8957 - 8969 [exact~Empty.] 0. secs (0.u,0.s)
+Chars 8977 - 8979 [--] 0. secs (0.u,0.s)
+Chars 8980 - 8996 [exact~OwnerDone.] 0. secs (0.u,0.s)
+Chars 8997 - 9001 [Qed.] 0.045 secs (0.037u,0.007s)
+Chars 9002 - 9487 [Theorem~exact~states~s~waiting...] 0.003 secs (0.002u,0.s)
+Chars 9488 - 9494 [Proof.] 0. secs (0.u,0.s)
+Chars 9496 - 9542 [intros~Parts~Executed~Later;~d...] 0.001 secs (0.001u,0.s)
+Chars 9544 - 9622 [eapply~SourcePromiseSharedPubl...] 0. secs (0.u,0.s)
+Chars 9623 - 9627 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 9628 - 9640 [End~Program.] 0.001 secs (0.001u,0.s)
+Chars 9641 - 9671 [End~SourcePromiseSharedNoMark.] 0. secs (0.u,0.s)
+EXIT 0 seconds 10.17 peakKiB 6259968 native_min_free_percentage 65
+BUILD SourcePromisePacketReceipt
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "-time", "SourcePromisePacketReceipt.v"]
+Chars 208 - 246 [From~Stdlib~Require~Import~Lis...] 0.239 secs (0.232u,0.005s)
+Chars 247 - 628 [From~ConLeche~Require~Import~S...] 9.32 secs (8.762u,0.527s)
+Chars 629 - 650 [Import~ListNotations.] 0. secs (0.u,0.s)
+Chars 651 - 676 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 677 - 711 [Module~SourcePromisePacketRece...] 0. secs (0.u,0.s)
+Chars 712 - 728 [Section~Program.] 0. secs (0.u,0.s)
+Chars 729 - 924 [Variables~(mode~:~CheckMode)~(...] 0.017 secs (0.017u,0.s)
+Chars 925 - 981 [Definition~Packet~:=~SourceDia...] 0. secs (0.u,0.s)
+Chars 982 - 1709 [Inductive~Receipt~final~key~pa...] 0.039 secs (0.033u,0.005s)
+Chars 1710 - 1860 [Theorem~exact~final~key~packet...] 0. secs (0.u,0.s)
+Chars 1861 - 1867 [Proof.] 0. secs (0.u,0.s)
+Chars 1869 - 2032 [intros~Parts~Received;~~destru...] 0.002 secs (0.001u,0.s)
+Chars 2034 - 2035 [-] 0. secs (0.u,0.s)
+Chars 2036 - 2082 [eapply~SourceSchedulerComputed...] 0. secs (0.u,0.s)
+Chars 2086 - 2087 [+] 0. secs (0.u,0.s)
+Chars 2088 - 2158 [eapply~SourcePromiseWorkerHist...] 0. secs (0.u,0.s)
+Chars 2162 - 2163 [+] 0. secs (0.u,0.s)
+Chars 2164 - 2175 [exact~Read.] 0. secs (0.u,0.s)
+Chars 2177 - 2178 [-] 0. secs (0.u,0.s)
+Chars 2179 - 2255 [eapply~SourcePromiseSharedNoMa...] 0.003 secs (0.003u,0.s)
+Chars 2256 - 2260 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 2261 - 2428 [Definition~Delivered~final~(pa...] 0.001 secs (0.001u,0.s)
+Chars 2429 - 2765 [Theorem~packets_exact~final~pa...] 0.001 secs (0.u,0.s)
+Chars 2766 - 2772 [Proof.] 0. secs (0.u,0.s)
+Chars 2774 - 2860 [intros~Parts~Receipts~key~Insi...] 0. secs (0.u,0.s)
+Chars 2862 - 2923 [rewrite~(exact~final~key~packe...] 0.001 secs (0.u,0.s)
+Chars 2924 - 2928 [Qed.] 0. secs (0.u,0.s)
+Chars 2929 - 2941 [End~Program.] 0.001 secs (0.001u,0.s)
+Chars 2942 - 2973 [End~SourcePromisePacketReceipt.] 0. secs (0.u,0.s)
+EXIT 0 seconds 10.18 peakKiB 6268272 native_min_free_percentage 64
+BUILD SourcePromisePacketCommit
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "-time", "SourcePromisePacketCommit.v"]
+Chars 207 - 430 [From~ConLeche~Require~Import~S...] 9.037 secs (8.521u,0.504s)
+Chars 431 - 456 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 457 - 490 [Module~SourcePromisePacketCommit.] 0. secs (0.u,0.s)
+Chars 491 - 1011 [Theorem~exact~mode~fuel~pins~d...] 0.005 secs (0.004u,0.s)
+Chars 1012 - 1018 [Proof.] 0. secs (0.u,0.s)
+Chars 1020 - 1083 [intros~Parts~Receipts;~apply~S...] 0. secs (0.u,0.s)
+Chars 1085 - 1206 [exact~~~(SourcePromisePacketRe...] 0. secs (0.u,0.s)
+Chars 1207 - 1211 [Qed.] 0.035 secs (0.035u,0.s)
+Chars 1212 - 1242 [End~SourcePromisePacketCommit.] 0. secs (0.u,0.s)
+EXIT 0 seconds 9.68 peakKiB 6272048 native_min_free_percentage 65
+BUILD SourcePromisePacketFoundation
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "-time", "SourcePromisePacketFoundation.v"]
+Chars 210 - 248 [From~Stdlib~Require~Import~Lis...] 0.227 secs (0.222u,0.004s)
+Chars 249 - 680 [From~ConLeche~Require~Import~P...] 12.658 secs (11.4u,0.948s)
+Chars 681 - 718 [Import~ListNotations~SourceIOE...] 0. secs (0.u,0.s)
+Chars 719 - 744 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 745 - 782 [Module~SourcePromisePacketFoun...] 0. secs (0.u,0.s)
+Chars 783 - 848 [#[local]~Opaque~SourcePoolMoni...] 0.001 secs (0.u,0.s)
+Chars 849 - 868 [Section~Foundation.] 0. secs (0.u,0.s)
+Chars 869 - 920 [Context~{V~:~Type}~(C~:~P.Ops~...] 0.002 secs (0.u,0.s)
+Chars 921 - 956 [Let~ST~:~SetTheory~V~:=~fromCo...] 0. secs (0.u,0.s)
+Chars 957 - 984 [#[local]~Existing~Instance~ST.] 0. secs (0.u,0.s)
+Chars 985 - 1053 [Variables~(mode~:~CheckMode)~(...] 0. secs (0.u,0.s)
+Chars 1054 - 1099 [Hypothesis~(verified~:~verifie...] 0. secs (0.u,0.s)
+Chars 1100 - 1246 [Context~(OccChoice~:~P.Meta~(V...] 0.039 secs (0.007u,0.02s)
+Chars 1247 - 2109 [Theorem~accepted~ds~hash~parts...] 0.024 secs (0.005u,0.013s)
+Chars 2110 - 2116 [Proof.] 0. secs (0.u,0.s)
+Chars 2118 - 2158 [intros~Parts~Receipts~Installe...] 0. secs (0.u,0.s)
+Chars 2160 - 2307 [rewrite~~(SourcePromisePacketC...] 0. secs (0.u,0.s)
+Chars 2309 - 2495 [exact~~~(SourceDiagnosticParal...] 0.005 secs (0.003u,0.002s)
+Chars 2496 - 2500 [Qed.] 0.007 secs (0.001u,0.002s)
+Chars 2501 - 2516 [End~Foundation.] 0. secs (0.u,0.s)
+Chars 2517 - 2551 [End~SourcePromisePacketFoundat...] 0. secs (0.u,0.s)
+EXIT 0 seconds 13.74 peakKiB 6602976 native_min_free_percentage 63

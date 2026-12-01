@@ -1,0 +1,43 @@
+{
+  "recorded_utc": "2026-12-01T13:57:07.843531+00:00",
+  "reason": "Whole worker plus scheduler composition exceeded the8GiB Docker VM guarded budget. Native compilation now uses host memory with the exact copied proof libraries; independent kernel verification remains in the original Linux environment under its unchanged2GiB cap/floor. No Docker settings or restart occurred.",
+  "observed_vm_total_kib": 8024876,
+  "kernel": {
+    "rss_stop_threshold_kib": 2097152,
+    "available_memory_stop_threshold_kib": 2097152,
+    "ocamlrunparam": "o=20",
+    "exclusive": true,
+    "assumption_requirements": "all four categories empty; unchanged"
+  },
+  "earlier_compiler_thresholds": {
+    "rss_kib": [
+      4456448,
+      4718592
+    ],
+    "available_memory_kib": 2097152
+  },
+  "proof_requirements_changed": false,
+  "earlier_container_compiler": {
+    "ocamlrunparam": "o=1",
+    "sample_interval_seconds": 0.25,
+    "rss_stop_threshold_kib": 5767168,
+    "available_memory_stop_threshold_kib": 1310720,
+    "strictly_serialized": true,
+    "other_rocq_compilers": 0,
+    "active_hol_proof_children": 0,
+    "stop_action": "terminate the compiler when a sample exceeds its RSS threshold or falls below the available-memory threshold; never record that attempt as passed"
+  },
+  "compiler": {
+    "platform": "native macOS arm64, Rocq9.2/OCaml5.4.1",
+    "ocamlrunparam": "o=1",
+    "sample_interval_seconds": 0.5,
+    "rss_stop_threshold_kib": 12582912,
+    "system_memory_free_percentage_floor": 20,
+    "timeout_seconds_per_module": 300,
+    "one_native_rocq_compiler_at_a_time": true,
+    "proof_inputs": "Exact3875 previously audited source/object pairs and703 installed Linux library objects",
+    "stop_action": "terminate on observed RSS threshold, host free-memory percentage floor, or timeout; do not accept stopped attempts"
+  },
+  "native_toolchain_manifest": "verification/logs/rocq-native-toolchain-checkpoint.json",
+  "native_toolchain_manifest_sha256": "ed6731824795a69cc9aa684fd8aabb12a67aad855e0f83551a50248cea80fe3c"
+}
