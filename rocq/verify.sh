@@ -4018,6 +4018,14 @@ coqc -R . ConLeche SourcePromiseReportedInterpreter.v
 coqc -R . ConLeche SourcePromiseReportedHistory.v
 coqc -R . ConLeche SourcePromiseReportedAccepted.v
 coqc -R . ConLeche SourcePromiseReportedFoundation.v
+coqc -R . ConLeche SourcePromiseResolverProgress.v
+coqc -R . ConLeche SourcePromiseConcurrentCleanup.v
+coqc -R . ConLeche SourceParallelActorIdentity.v
+coqc -R . ConLeche SourcePromiseResolverArray.v
+coqc -R . ConLeche SourcePromiseArrayProjection.v
+coqc -R . ConLeche SourcePromiseConcurrentWorker.v
+coqc -R . ConLeche SourcePromiseFinePhase.v
+coqc -R . ConLeche SourcePromiseFineInvariant.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -7979,6 +7987,14 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePromiseReportedInterpreter \
   ConLeche.SourcePromiseReportedHistory \
   ConLeche.SourcePromiseReportedAccepted \
-  ConLeche.SourcePromiseReportedFoundation
+  ConLeche.SourcePromiseReportedFoundation \
+  ConLeche.SourcePromiseResolverProgress \
+  ConLeche.SourcePromiseConcurrentCleanup \
+  ConLeche.SourceParallelActorIdentity \
+  ConLeche.SourcePromiseResolverArray \
+  ConLeche.SourcePromiseArrayProjection \
+  ConLeche.SourcePromiseConcurrentWorker \
+  ConLeche.SourcePromiseFinePhase \
+  ConLeche.SourcePromiseFineInvariant
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
