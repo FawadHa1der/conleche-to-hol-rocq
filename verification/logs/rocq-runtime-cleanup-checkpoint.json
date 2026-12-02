@@ -1,0 +1,46 @@
+{
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceParallelRuntimeCleanupState",
+    "SourceParallelRuntimeCleanupTrace",
+    "SourceParallelRuntimeCleanupLift",
+    "SourceParallelRuntimeCleanupWalk",
+    "SourceParallelRuntimeControlledStopWorkers"
+  ],
+  "files": {
+    "rocq/SourceParallelRuntimeCleanupState.v": "63a2f1706dbd1974cc59d2b15d6e7fbaa4dbd81cc75aa967f558e44e6149807a",
+    "rocq/SourceParallelRuntimeCleanupTrace.v": "27b0afb8ad7dd1ecf58b1ee82f78d1ca75c7626ebc7c4ca7d5ffd131412b7c6d",
+    "rocq/SourceParallelRuntimeCleanupLift.v": "d600364ae39078e4f6aec187b360dbba12f251621fee66314257f1041cfd822d",
+    "rocq/SourceParallelRuntimeCleanupWalk.v": "9282aae024633d77c1c3316410a2efb7947daa8fc615e7db9c24fcb2f5715b71",
+    "rocq/SourceParallelRuntimeControlledStopWorkers.v": "5636da3b08488ffa4a5fe74a55ae908290080bea20f5379490063151a1bcac29",
+    "verification/logs/rocq-runtime-cleanup-native-kernel.py": "922a988d2261dc334e0eeee9e31e5c1b3c7336dd3079df8a0ede7f34681bc338",
+    "verification/logs/rocq-runtime-cleanup-attempt01.json": "34a84befd148a146db8a87bde74cc7fb3666aa897fd47c696a4f7d90cca6e178",
+    "verification/logs/rocq-runtime-cleanup-attempt02.json": "7e862cd5d32007121f3aa738ba390165cdbd5ea021e1d493fcd5e90235ebe9bb",
+    "verification/logs/rocq-runtime-cleanup-attempt03.json": "bfc89259a19737c0ece4d0e439c66d35e92695bde90ac619282518bbcea8e652",
+    "verification/logs/rocq-runtime-cleanup-attempt04.json": "bd67913277df48fcba7ba1b275fc3dfe515801bc14d52b2df82204f1681cfe22",
+    "verification/logs/rocq-runtime-cleanup-freeze-attempt01.json": "4f9e9b29a1168d5c78359df1cb44dec9ff3a986c7dc710fd65b6b9c35b29a25e"
+  },
+  "scope": "The literal stopWorkers control now performs its checked stop/synchronization prefix, then walks every promise in array order exactly when resolveAll is true; the false branch skips the walk. Actual resolver invoke/tick instructions attach to the same common runtime state, with all records, caller pending controls, scheduler state, live/stop/self/counter references and worker residual phases framed. A resolver may advance an existing promise-mutex holder before completing its own call. Promise validity is derived from initialized runtime history; constructive finite cleanup requires the cleanup caller to be available at every slot. Earlier readable values and array size are preserved, and the constructed resolve-all endpoint makes every promise readable. Empty error cleanup has a separate post-stop phase and is not treated as a successful checker publication. This is a finite execution path, not arbitrary-schedule progress: contended scheduler synchronization, derivation of cleanup-caller availability from full task PCs, background-worker interleaving throughout cleanup, normal/error/exception placement around the commit loop, worker draining, initialization/phase-B integration and native effects remain open. HOL semantic joins, con-agua compiler/ISA/native artifact correspondence and final fresh recursive audits also remain open. Original foundation hypotheses are unchanged; full_port_complete remains false.\n",
+  "full_port_complete": false,
+  "local_check_logs": {
+    "rocq-runtime-cleanup-firstchecks.log": "6703d602f0d0617fa60d8e1315e282667a8be51425d0aabee95d9cd66d1fb6e5",
+    "rocq-runtime-cleanup-diagnostic02.log": "aa874b327e3e7e2e3388fb7cad5c6ccc992af75fac1d5a27120f34bf2277016c",
+    "rocq-runtime-cleanup-attempt03.log": "17105628d6e6ad13ca1a89aea3f445ed3a2c01558c1fcec2f155b0c3e4684651",
+    "rocq-runtime-cleanup-attempt04.log": "6878434b4138c9b60856890c546a425f25b1bdd383a36e777d29327fcf7f920e",
+    "rocq-runtime-cleanup-attempt05.log": "cc03e29008ece5d531e7bf5425f2714340dc3fcaaec91316c5e2c9bb32949fe6",
+    "rocq-runtime-cleanup-retains-firstcheck.log": "9efad6a5990c3c2eadf943f7ae9f374e5abcaa55d81c9fe2ef5162f4894be73f"
+  },
+  "failures_preserved": [
+    "Four ordinary local elaboration/proof failures including a diagnostic replay: exact failed sources/logs retained; statements unchanged."
+  ],
+  "prelaunch_helper_correction": "verification/logs/rocq-runtime-cleanup-freeze-attempt01.json",
+  "audit": "All5 new modules independently kernel-checked with exact4256-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4261,
+    "new_targets": 5,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-runtime-cleanup-closure-checkpoint.json"
+  }
+}
