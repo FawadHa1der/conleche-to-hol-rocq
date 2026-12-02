@@ -1,0 +1,32 @@
+{
+  "recorded_utc": "2026-12-02T13:40:48.155377+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceSchedulerControlledCursorTicks",
+    "SourceSchedulerControlledCursorTail",
+    "SourceSchedulerControlledCursorClaim",
+    "SourceParallelRuntimeControlledCursor"
+  ],
+  "files": {
+    "rocq/SourceSchedulerControlledCursorTicks.v": "6d659b7ae3fe989695b16e02aaf73e1ff153575e2061074a7bf18015b2cea4c3",
+    "rocq/SourceSchedulerControlledCursorTail.v": "57b9a82d2c4c4894a165b41dd2fc208969978e8db6e99fc390f2da2909026b9b",
+    "rocq/SourceSchedulerControlledCursorClaim.v": "006b957b0694a5aa86ae202c6090a9369eaaf0c98aaf98bf3eaed01941638688",
+    "rocq/SourceParallelRuntimeControlledCursor.v": "2fffea82e3bcdb66e76c8eab7482efcc03dbea44061b92b7a9ddf1e7d98f0610",
+    "verification/logs/rocq-controlled-cursor-claim-native-kernel.py": "9a8f83dce4d5d057d0495c97550f0c8083455e2bff7374bab7486b2a428ec44e"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-controlled-cursor-firstcheck.log",
+  "scope": "Four modules connect the literal cursor.modifyGet callback to the common parallel runtime. Every physical cursor tick is retained, including ticks by an existing foreign reference holder; there are no arbitrary routing or task instructions inside the call. The final actual modify release derives the returned old cursor and exact (old,min n (old+64)) block. The old cursor bound follows from the initialized scheduler invariant before that final release. Each intermediate record array is framed, and actual common-runtime history is derived from the invocation and tick path. Constructive completion assumes actual caller reference availability and initialized runtime history; arbitrary interleavings, counter consumption, the rest of nextReady, complete worker PCs, normal epilogue/drain, parser/cached production linkage, and native ISA correspondence remain open. Target-only checking with exact dependency reuse; a final fresh recursive audit is required. full_port_complete remains false.\n",
+  "full_port_complete": false,
+  "audit": "All4 new modules independently kernel-checked with exact4293-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4297,
+    "new_targets": 4,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-controlled-cursor-claim-closure-checkpoint.json"
+  }
+}

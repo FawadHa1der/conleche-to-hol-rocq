@@ -4351,6 +4351,10 @@ coqc -R . ConLeche SourceSchedulerControlledPop.v
 coqc -R . ConLeche SourceParallelRuntimeControlledPop.v
 coqc -R . ConLeche SourceParallelRuntimeControlledStopRead.v
 coqc -R . ConLeche SourceParallelRuntimeNextReadyPrelude.v
+coqc -R . ConLeche SourceSchedulerControlledCursorTicks.v
+coqc -R . ConLeche SourceSchedulerControlledCursorTail.v
+coqc -R . ConLeche SourceSchedulerControlledCursorClaim.v
+coqc -R . ConLeche SourceParallelRuntimeControlledCursor.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8645,6 +8649,10 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceSchedulerControlledPop \
   ConLeche.SourceParallelRuntimeControlledPop \
   ConLeche.SourceParallelRuntimeControlledStopRead \
-  ConLeche.SourceParallelRuntimeNextReadyPrelude
+  ConLeche.SourceParallelRuntimeNextReadyPrelude \
+  ConLeche.SourceSchedulerControlledCursorTicks \
+  ConLeche.SourceSchedulerControlledCursorTail \
+  ConLeche.SourceSchedulerControlledCursorClaim \
+  ConLeche.SourceParallelRuntimeControlledCursor
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
