@@ -4468,6 +4468,14 @@ coqc -R . ConLeche SourceParallelTaskEffects.v
 coqc -R . ConLeche SourceParallelTaskReport.v
 coqc -R . ConLeche SourceParallelTaskReportFacts.v
 coqc -R . ConLeche SourceParallelTaskRegistration.v
+coqc -R . ConLeche SourceParallelPostCommitIO.v
+coqc -R . ConLeche SourceParallelPostCommitCounterGet.v
+coqc -R . ConLeche SourceParallelPostCommitControl.v
+coqc -R . ConLeche SourceParallelPostCommitFoundation.v
+coqc -R . ConLeche SourceParallelPostCommitProgram.v
+coqc -R . ConLeche SourceParallelPostCommitExecution.v
+coqc -R . ConLeche SourceParallelPostCommitProgramRefinement.v
+coqc -R . ConLeche SourceParallelPostCommitProgramFoundation.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8879,6 +8887,14 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceParallelTaskEffects \
   ConLeche.SourceParallelTaskReport \
   ConLeche.SourceParallelTaskReportFacts \
-  ConLeche.SourceParallelTaskRegistration
+  ConLeche.SourceParallelTaskRegistration \
+  ConLeche.SourceParallelPostCommitIO \
+  ConLeche.SourceParallelPostCommitCounterGet \
+  ConLeche.SourceParallelPostCommitControl \
+  ConLeche.SourceParallelPostCommitFoundation \
+  ConLeche.SourceParallelPostCommitProgram \
+  ConLeche.SourceParallelPostCommitExecution \
+  ConLeche.SourceParallelPostCommitProgramRefinement \
+  ConLeche.SourceParallelPostCommitProgramFoundation
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

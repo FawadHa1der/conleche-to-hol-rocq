@@ -1,0 +1,80 @@
+{
+  "recorded_utc": "2026-12-02T21:52:15.754208+00:00",
+  "status": "scoped_memory_changes_checked_original_proof_guards_retained",
+  "user_constraint": "Lower requirements only if safe and sensible; preserve correctness and proof checks.",
+  "controls": {
+    "scope": "Only the two lightweight three-control OCaml builds",
+    "prelaunch_free_kib_before": 6291456,
+    "prelaunch_free_kib_after": 3145728,
+    "unchanged": {
+      "group_rss_cap_kib": 1048576,
+      "live_free_floor_kib": 2097152,
+      "live_free_percent_floor": 20,
+      "seconds_per_command": 30
+    },
+    "observations": [
+      {
+        "receipt": "verification/logs/hol-native-promise-protocol-controls-v2-build-attempt1-checkpoint.json",
+        "maximum_sampled_group_rss_kib": 3264,
+        "commands": 3
+      },
+      {
+        "receipt": "verification/logs/hol-native-table-model-controls-v2-build-attempt1-checkpoint.json",
+        "maximum_sampled_group_rss_kib": 4432,
+        "commands": 3
+      }
+    ],
+    "reason": "3GiB admission retains1GiB allowed group RSS plus2GiB live reserve;6 analogous prior controls sampled at most4976KiB. Both revised builds passed.",
+    "limitation": "Admission is a launch condition, not a measured reduction in actual memory consumption or a hard allocation bound."
+  },
+  "rocq": {
+    "scope": "Eight new parallel postcommit modules; two large foundation imports split in unchanged order",
+    "proof_statements_premises_bodies_unchanged": true,
+    "compile_rss_cap_kib": 12582912,
+    "compile_pressure_floor_percent": 20,
+    "compile_seconds": 300,
+    "foundation_success_sampled_peak_kib": 10207760,
+    "largest_new_module_sampled_peak_kib": 12467520,
+    "independent_kernel": {
+      "new_targets": 8,
+      "exact_previously_audited_dependencies": 4410,
+      "seconds": 31.77,
+      "peak_rss_kib": 4993664,
+      "all_four_categories_empty": true,
+      "unchanged_guards": {
+        "seconds": 600,
+        "rss_kib": 12582912,
+        "host_memory_free_percentage_floor": 20,
+        "sampling_seconds": 0.5
+      }
+    },
+    "limitations": [
+      "Successful single execution does not establish a repeatable bound for all port modules.",
+      "Print Assumptions removal alone did not solve the import peak; earlier failures remain preserved.",
+      "Largest compilation remains close to12GiB; no lower Rocq cap is justified."
+    ]
+  },
+  "hol_proof_limits_unchanged": {
+    "prelaunch_free_kib": 6291456,
+    "group_rss_kib": 1048576,
+    "live_free_kib": 2097152,
+    "live_free_percent": 20,
+    "seconds": 180
+  },
+  "scheduling": "One compiler/proof process group at a time; read-only reviews may run independently.",
+  "evidence": {
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-controls-3gib-resource-evidence-v1.json": "1b627c7b5a472c25aee267e7a08d35fa0b560cfbb8bd272456e78d23438310d1",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-controls-3gib-review-package-v2.json": "4279b8293eecde15e5febe9715131190a025ad8fa8a530ad6d762e807bb85e11",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-controls-v2-build-attempt1-checkpoint.json": "f12a5e2f62c8d967ee9359b9e70ab5fbac4ef5eb2804b21c85fa8f9317f37adf",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table-model-controls-v2-build-attempt1-checkpoint.json": "b01e48448f9b56e6200c3c2fe23c52dbe064c2c2c1a85bd4ecfd2896d8f4f1fb",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-post-commit-import-granularity-experiment.json": "23b97271bcb00eff1888d131c13d5fe9e81ed091f7ccccc6a29839375299d96a",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-post-commit-import-order-independent-review-v1.json": "e3e378468266892f5c223dccbd387fec85b0e47e96e7d8cd8dc67d8e2ac1e975",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-post-commit-firstcheck-attempt04.json": "d2990ecbfb3bc40af13496f6cca2237af06b529d530c845fdaa8114ebcf14490",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-post-commit-firstcheck-attempt05.json": "684a962ad385667ff67c934ee68d857a902d0766cdc67485d8f4693a3139aed8",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-post-commit-root-preaudit-review.json": "f2c12cb310ef37422cd19da0edad376192b8388d16e8bc6177248cfbd0940f14",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-post-commit-closure-target-kernel.log": "e0984e311fa7b7c44fa9bde98a74ff695ff4706040f89e1b01955540f173e3a9",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/main4418-native-kernel-receipt.json": "85f32cf30abbba4ce1d0da9acde45cdb633fffbfd3cbc9458b2841fbc52b6343"
+  },
+  "full_port_complete": false,
+  "final_recursive_audits_required": true
+}

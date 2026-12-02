@@ -1,0 +1,43 @@
+{
+  "recorded_utc": "2026-12-02T22:05:54.800451+00:00",
+  "status": "recorded_host_state_exactly_matches_independent_review_via_existing_workspace_bind_mount",
+  "mounts": [
+    {
+      "Type": "bind",
+      "Source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight",
+      "Destination": "/work",
+      "Mode": "",
+      "RW": true,
+      "Propagation": "rprivate"
+    }
+  ],
+  "mount_observation_command": [
+    "docker",
+    "inspect",
+    "conleche-fidelity-audit",
+    "--format",
+    "{{json .Mounts}}"
+  ],
+  "review_report_sha256": "eee4c417ba2356317788f31af7dd58872e124af64a0057a95b170597779aee3b",
+  "checkpoint": "verification/logs/rocq-parallel-post-commit-closure-checkpoint.json",
+  "checkpoint_sha256": "b718a160f357edcee84e03e0bc3f3c0427d4984d1950b8839693347fb828b8cd",
+  "all_current_file_hashes_verified": 4561,
+  "mismatches": [],
+  "native_export_helper_exit": 0,
+  "container_record_helper_exit": 0,
+  "independent_container_review_helper_exit": 0,
+  "host_promotion_attempt": {
+    "helper": "/tmp/conleche-main4418-promote-host.py",
+    "sha256": "be18759a659b472e85518d40b0879cc9746c394069de46ef46a7d306ce32d000",
+    "exit_code": 1,
+    "stopped_before_any_copy_or_write": true,
+    "error": "AssertionError: ('host baseline changed', 'verification/RESULTS.json')",
+    "cause": "The existing /work bind mount exposes recorder writes directly to the authoritative host workspace; a second promotion is unnecessary.",
+    "retry_or_overwrite_performed": false
+  },
+  "baseline_archive_retained": ".proof-native/main4418-export.tar",
+  "exact_shared_metadata_delta_already_independently_checked": true,
+  "all_proof_inputs_and_kernel_receipts_unchanged": true,
+  "full_port_complete": false,
+  "final_recursive_audit_required": true
+}
