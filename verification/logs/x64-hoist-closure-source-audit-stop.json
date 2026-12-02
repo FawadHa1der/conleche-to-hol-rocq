@@ -1,0 +1,74 @@
+{
+  "status": "Resource-guard stop; no proof success claimed for this attempt.",
+  "candidate_directory": "/tmp/conagua-hoist-closure-source5089",
+  "preserved_directory": "/tmp/conagua-hoist-closure-source5089-stopped1",
+  "candidate_manifest": "/tmp/conagua-hoist-closure-source5089-stopped1/checkpoint.json",
+  "candidate_manifest_sha256": "dc23611fa16c331524f63802e15fde2be38d8582c126f0ba3aab9fdd3d4ea53c",
+  "kernel_log": "verification/logs/x64-hoist-closure-source-audit-stop-kernel.log",
+  "kernel_log_sha256": "c2713adffafa5e6a4f65b23c28ec349d22a5b8672c0bad9ac6445d722dd437ac",
+  "audit": {
+    "exit_code": -15,
+    "seconds": 3.69,
+    "peak_rss_kib": 672796,
+    "minimum_available_kib": 2080480,
+    "command": [
+      "coqchk",
+      "-silent",
+      "-o",
+      "-R",
+      "/tmp/conagua-hoist-closure-source5089",
+      "ConLeche",
+      "Stdlib.Arith.PeanoNat",
+      "Corelib.ssr.ssrunder",
+      "-norec",
+      "ConLeche.AguaLHoistClosureEntry",
+      "-norec",
+      "ConLeche.AguaLHoistClosureInit",
+      "-norec",
+      "ConLeche.AguaCheckerHoistClosureEntry",
+      "-norec",
+      "ConLeche.AguaCheckerHoistClosureSource"
+    ],
+    "kernel_log_sha256": "c2713adffafa5e6a4f65b23c28ec349d22a5b8672c0bad9ac6445d722dd437ac",
+    "all_four_assumption_categories_empty": false
+  },
+  "rss_limit_kib": 1258291,
+  "available_floor_kib": 2097152,
+  "failed_attempt_environment": "Inherited default OCaml GC; no explicit OCAMLRUNPARAM was set by the audit launcher.",
+  "authorized_retry_environment": {
+    "OCAMLRUNPARAM": "o=20"
+  },
+  "retry_scope": "Only OCaml GC configuration changes; same checker binary, exact frozen inputs and proof objects, standard library inventory, and original memory guards. No warm parent changes or Docker restart.",
+  "retry_status": "Successful audit with the exact authorized environment.",
+  "coqchk_path": "/usr/bin/coqchk",
+  "coqchk_sha256": "5e5c44a38b5076823829c78ba731abf8ccb5781fa4734e9a2f282c317bacb2ad",
+  "retry_environment": {
+    "OCAMLRUNPARAM": "o=20"
+  },
+  "successful_retry": {
+    "exit_code": 0,
+    "seconds": 7.45,
+    "peak_rss_kib": 490228,
+    "minimum_available_kib": 2159944,
+    "command": [
+      "coqchk",
+      "-silent",
+      "-o",
+      "-R",
+      "/tmp/conagua-hoist-closure-source5089",
+      "ConLeche",
+      "Stdlib.Arith.PeanoNat",
+      "Corelib.ssr.ssrunder",
+      "-norec",
+      "ConLeche.AguaLHoistClosureEntry",
+      "-norec",
+      "ConLeche.AguaLHoistClosureInit",
+      "-norec",
+      "ConLeche.AguaCheckerHoistClosureEntry",
+      "-norec",
+      "ConLeche.AguaCheckerHoistClosureSource"
+    ],
+    "kernel_log_sha256": "b7623fa255dc70b20469eba5bd7858e64fcb0961269d3abd6176a98e5fb9616a",
+    "all_four_assumption_categories_empty": true
+  }
+}
