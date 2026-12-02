@@ -1,0 +1,52 @@
+{
+  "recorded_utc": "2026-12-02T14:21:59.883356+00:00",
+  "status": "Independent root endpoint review passed; target-only audit, full port incomplete",
+  "checkpoint": "verification/x64/checker-hoist-bucket-order-checkpoint.json",
+  "checkpoint_sha256": "e5416734b4aee0d893d01ebda7f0d4f20e959d9c8d57ad3e66614f660c9d3e04",
+  "prior_commit": "c17077f9",
+  "prior_committed_hashes_verified": 6136,
+  "current_live_hashes_verified": 6152,
+  "source_object_pairs": 5188,
+  "installed_libraries": 703,
+  "runtime_artifacts": 3705,
+  "kernel_log_sha256": "feea482f89ad00f77ab3fcfe3f862d39d8544930aaffa92cd96e9e4f4e186ec5",
+  "native_raw_receipt_sha256": "cb7403d80d266943f86d53c3371fdd8a1ab348a037b0151b8540a4cb47a7a2e1",
+  "audit": {
+    "exit_code": 0,
+    "seconds": 7.57,
+    "peak_rss_kib": 532656,
+    "minimum_host_actually_free_kib": 5907104,
+    "minimum_host_memory_free_percentage": 77,
+    "all_four_assumption_categories_empty": true,
+    "resource_stop": null,
+    "monitor_error": null,
+    "command": [
+      "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqchk",
+      "-silent",
+      "-o",
+      "-coqlib",
+      "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib",
+      "-R",
+      "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-hoist-bucket-order5188",
+      "ConLeche",
+      "Stdlib.Arith.PeanoNat",
+      "Corelib.ssr.ssrunder",
+      "-norec",
+      "ConLeche.SourceHoistBuckets",
+      "-norec",
+      "ConLeche.SourceHoistBucketPermutation",
+      "-norec",
+      "ConLeche.SourceHoistBucketSort",
+      "-norec",
+      "ConLeche.AguaCheckerHoistDecision"
+    ],
+    "kernel_log": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-hoist-bucket-order5188/native-kernel-attempt01.log",
+    "kernel_log_sha256": "feea482f89ad00f77ab3fcfe3f862d39d8544930aaffa92cd96e9e4f4e186ec5"
+  },
+  "review_helpers": {
+    "/tmp/conleche-x645188-review.py": "da90cb64453fcfc2c772be90655836e9489268abf14df0e14d93d39559e081d5",
+    "/tmp/conleche-x645188-review-host.py": "c7d7573654af8acb9322f4434bb250f388e8f72b55c7608adae988facb3dac06"
+  },
+  "scope": "Target-only audit with exact audited dependency reuse. Three source lemmas prove that increasing-position bucket emission contains each input position exactly once and equals the unique lexicographic SourceHoistSort.order under TargetBelow. A fourth target proves the actual original post-scan decision: hoist_any selects either an unchanged-heap return of the original order when exact source targets are empty, or the actual hoist_apply invocation with its eventual result restoration. Retained source/physical target state and local bindings remain explicit inputs from the checked entry chain. The physical head/tail/next bucket implementation and emission loops are not yet connected to this source schedule; their drafts are excluded. Whole hoist result, enclosing source preparation, raw UTF8 reconstruction, compiler/ISA/native artifact correspondence and final full recursive release audit remain open. Four ordinary parser/proof-control failures and all eight raw prelaunch observations are preserved. No resource/monitor stops occurred. full_port_complete remains false.",
+  "full_port_complete": false
+}
