@@ -1,0 +1,32 @@
+{
+  "recorded_utc": "2026-12-02T06:55:11.968279+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourcePromiseResolverStored",
+    "SourcePromiseConcurrentWorkerAvailable",
+    "SourceInstallPacketPredicate",
+    "SourcePromiseFineAvailableHistory",
+    "SourcePromiseCallerAvailable"
+  ],
+  "files": {
+    "rocq/SourcePromiseResolverStored.v": "1f0192c8b8dbc07926836b759ab51f10bee1d240cddf3b3ef179e10049f3f48a",
+    "rocq/SourcePromiseConcurrentWorkerAvailable.v": "0881a7491135745cb8577ad7d22724147ca4f9277064a51a4a699fe4fbd8ff0c",
+    "rocq/SourceInstallPacketPredicate.v": "15037ec37edf2888f27a31d73b97f0bb2525dc6183ced4ac80b5c207642c96e4",
+    "rocq/SourcePromiseFineAvailableHistory.v": "fc5e8ddfe3f6b538697bacc3c36970b766749d6056f773662cb58b32cc8823c8",
+    "rocq/SourcePromiseCallerAvailable.v": "abd60269b096f1445c761313cac006f6ee132585f5f54507765ff478e7aec896"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "scope": "The literal acquisition branch that returns an already installed packet now derives availability of its own promise from the initialized caller execution. An invoked resolver reaching Done implies an occupied result cell; an actual completed worker therefore supplies its own slot, with the common runtime array length ruling out the real missing-index resolver branch. A generic publication-property invariant carries that availability through actual pending swaps, reference releases, indexed record histories and retained Done replies. The actual peek/control history then extends the earlier resolved-slot prefix by one for the next sequential commit. No independent worker-execution, publication-origin or own-slot-availability certificate is supplied to this caller theorem. Existing theorem statements and primitive protocols remain unchanged. This closes the availability transfer for the successful peek branch, not full source task execution: waitDone/report/rejecting branches, worker nextReady and full task PCs, marking/native heap effects, initialization/stop/exception/cleanup/drain, remaining HOL joins, con-agua actual artifact refinement and final fresh recursive audits remain open. Existing foundation hypotheses remain unchanged and full_port_complete remains false.",
+  "acceptance": "Independent audit of all five additions with exact4173 prior pairs and703 library objects required; final fresh recursive audit remains.",
+  "audit": "All5 new modules independently kernel-checked with exact4173-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4178,
+    "new_targets": 5,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-available-acquisition-closure-checkpoint.json"
+  }
+}
