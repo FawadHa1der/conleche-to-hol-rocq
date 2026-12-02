@@ -1,0 +1,167 @@
+CHECK AguaLHoistDepsCounted
+PRELAUNCH availableKiB 5165040
+Chars 138 - 219 [From~Stdlib~Require~Import~Lis...] 0.161 secs (0.128u,0.032s)
+Chars 220 - 406 [From~ConLeche~Require~Import~X...] 0.069 secs (0.054u,0.015s)
+Chars 407 - 542 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 543 - 567 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 568 - 587 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 588 - 613 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 614 - 643 [Module~AguaLHoistDepsCounted.] 0. secs (0.u,0.s)
+Chars 644 - 684 [#[local]~Opaque~U~W~add~readWo...] 0. secs (0.u,0.s)
+Chars 685 - 1173 [Theorem~one~p~fuel~s~signal~fi...] 0.002 secs (0.001u,0.s)
+Chars 1174 - 1180 [Proof.] 0. secs (0.u,0.s)
+Chars 1182 - 1242 [intros~Frame~Run;~unfold~oneBo...] 0. secs (0.u,0.s)
+Chars 1244 - 1365 [destruct~(step~p~(exec~p~fuel)...] 0.002 secs (0.002u,0.s)
+Chars 1367 - 1495 [destruct~~(AguaLHoistDepsField...] 0.001 secs (0.001u,0.s)
+Chars 1497 - 1580 [subst~kind~middle;~~cbn[step~e...] 0.001 secs (0.001u,0.s)
+Chars 1582 - 1684 [injection~Run~as~Signal~Final;...] 0.001 secs (0.001u,0.s)
+Chars 1686 - 1687 [-] 0. secs (0.u,0.s)
+Chars 1688 - 1751 [eapply~AguaLHoistCountedCalls....] 0.003 secs (0.003u,0.s)
+File "/tmp/conagua-hoist-deps-notes-work-resume2/AguaLHoistDepsCounted.v", line 25, characters 61-65:
+Error:
+In environment
+p : list (string * fundecl)
+fuel : nat
+s : state
+Frame :
+  forall (args : list word) (start : state) (values : list word)
+    (last : state),
+  invoke p (exec p fuel) "hoist_walk" args start = Ok (values, last) ->
+  HoistFrame (heap start) (heap last)
+returned : list word
+after : state
+First :
+  step p (exec p fuel) (fieldCall "hoist_walk" 4) s =
+  Ok (Normal, setLoc after 5 (walkCount returned))
+Call :
+  invoke p (exec p fuel) "hoist_walk"
+    [readWord (heap s) (tier0 67) (add (locals s 2) (W 4)); 
+     locals s 1; locals s 0; locals s 3; locals s 4; 
+     locals s 5; W 4000000000]
+    s =
+  Ok (returned, after)
+Locals : locals after = locals s
+The term "Call" has type
+ "invoke p (exec p fuel) "hoist_walk"
+    [readWord (heap s) (tier0 67) (add (locals s 2) (W 4)); 
+     locals s 1; locals s 0; locals s 3; locals s 4; 
+     locals s 5; W 4000000000]
+    s =
+  Ok (returned, after)"
+while it is expected to have type
+ "invoke p (exec p fuel) "hoist_walk"
+    [readWord (heap s) (tier0 67) (add (locals s 2) (W 4)); 
+     locals s 1; locals s 0; locals s 3; locals s 4; 
+     locals s 5; W 4000000000]
+    s =
+  Ok (returned, setLoc after 5 (walkCount returned))".
+
+EXIT AguaLHoistDepsCounted 1; seconds 0.32; peakKiB 189796; minAvailableKiB 5012168
+CHECK AguaLHoistDepsCounted
+PRELAUNCH availableKiB 5195052
+Chars 138 - 219 [From~Stdlib~Require~Import~Lis...] 0.165 secs (0.111u,0.054s)
+Chars 220 - 406 [From~ConLeche~Require~Import~X...] 0.078 secs (0.057u,0.02s)
+Chars 407 - 542 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 543 - 567 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 568 - 587 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 588 - 613 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 614 - 643 [Module~AguaLHoistDepsCounted.] 0. secs (0.u,0.s)
+Chars 644 - 684 [#[local]~Opaque~U~W~add~readWo...] 0. secs (0.u,0.s)
+Chars 685 - 1173 [Theorem~one~p~fuel~s~signal~fi...] 0.002 secs (0.002u,0.s)
+Chars 1174 - 1180 [Proof.] 0. secs (0.u,0.s)
+Chars 1182 - 1242 [intros~Frame~Run;~unfold~oneBo...] 0. secs (0.u,0.s)
+Chars 1244 - 1365 [destruct~(step~p~(exec~p~fuel)...] 0.003 secs (0.003u,0.s)
+Chars 1367 - 1495 [destruct~~(AguaLHoistDepsField...] 0.002 secs (0.002u,0.s)
+Chars 1497 - 1580 [subst~kind~middle;~~cbn[step~e...] 0.001 secs (0.001u,0.s)
+Chars 1582 - 1684 [injection~Run~as~Signal~Final;...] 0.001 secs (0.001u,0.s)
+Chars 1686 - 1687 [-] 0. secs (0.u,0.s)
+Chars 1688 - 1765 [eapply~AguaLHoistCountedCalls....] 0. secs (0.u,0.s)
+Chars 1767 - 1768 [-] 0. secs (0.u,0.s)
+Chars 1769 - 1795 [exact~(Frame~_~_~_~_~Call).] 0. secs (0.u,0.s)
+Chars 1796 - 1800 [Qed.] 0.005 secs (0.004u,0.s)
+Chars 1801 - 2340 [Theorem~two~p~fuel~s~signal~fi...] 0.002 secs (0.001u,0.s)
+Chars 2341 - 2347 [Proof.] 0. secs (0.u,0.s)
+Chars 2349 - 2409 [intros~Frame~Run;~unfold~twoBo...] 0. secs (0.u,0.s)
+Chars 2411 - 2532 [destruct~(step~p~(exec~p~fuel)...] 0.003 secs (0.002u,0.s)
+Chars 2534 - 2662 [destruct~~(AguaLHoistDepsField...] 0.002 secs (0.002u,0.s)
+Chars 2664 - 2703 [subst~kind~middle;~cbn[step~bi...] 0.001 secs (0.001u,0.s)
+Chars 2705 - 2862 [destruct~~(step~p~(exec~p~fuel...] 0.004 secs (0.004u,0.s)
+Chars 2864 - 3033 [destruct~~(AguaLHoistDepsField...] 0.003 secs (0.003u,0.s)
+Chars 3035 - 3116 [subst~kind~last;~~cbn[step~eva...] 0.002 secs (0.002u,0.s)
+Chars 3118 - 3167 [injection~Run~as~Signal~Final;...] 0.001 secs (0.001u,0.s)
+Chars 3169 - 3213 [pose~proof~(Frame~_~_~_~_~Call...] 0. secs (0.u,0.s)
+Chars 3215 - 3262 [pose~proof~(Frame~_~_~_~_~Next...] 0. secs (0.u,0.s)
+Chars 3264 - 3291 [#[local]~Transparent~readWord.] 0. secs (0.u,0.s)
+Chars 3293 - 3409 [assert~~(Field~:~~~readWord~(h...] 0. secs (0.u,0.s)
+Chars 3411 - 3412 [{] 0. secs (0.u,0.s)
+Chars 3413 - 3538 [unfold~readWord;~~rewrite~~~(h...] 0.004 secs (0.004u,0.s)
+Chars 3539 - 3540 [}] 0. secs (0.u,0.s)
+Chars 3542 - 3564 [#[local]~Opaque~readWord.] 0. secs (0.u,0.s)
+Chars 3566 - 3642 [cbn[heap~setLoc~locals~Nat.eqb...] 0.001 secs (0.001u,0.s)
+Chars 3644 - 3699 [exists~(walkCount~nextValues);...] 0. secs (0.u,0.s)
+Chars 3701 - 3702 [-] 0. secs (0.u,0.s)
+Chars 3703 - 3767 [eapply~AguaLHoistCountedCalls....] 0. secs (0.u,0.s)
+Chars 3771 - 3884 [eapply~AguaLHoistCountedCalls....] 0. secs (0.u,0.s)
+Chars 3886 - 3887 [-] 0. secs (0.u,0.s)
+Chars 3888 - 3944 [exact~(AguaLHoistFrame.trans~_...] 0. secs (0.u,0.s)
+Chars 3945 - 3949 [Qed.] 0.019 secs (0.018u,0.s)
+Chars 3950 - 3976 [End~AguaLHoistDepsCounted.] 0.001 secs (0.001u,0.s)
+Closed under the global context
+Chars 3977 - 4021 [Print~Assumptions~AguaLHoistDe...] 0.218 secs (0.203u,0.013s)
+EXIT AguaLHoistDepsCounted 0; seconds 0.67; peakKiB 235032; minAvailableKiB 4979504
+COMPILED AguaLHoistDepsCounted SOURCE e10ca2805ecdf18edf657e3ee6e2d7d4a7534f3a47f4fa4d03ecc0fb27f923cf OBJECT 3f011519a8992dde2a161e5ae8e05b9e331de50f4760b5d483e5cbf05e1b09bb
+CHECK AguaLHoistDepsChoiceCounted
+PRELAUNCH availableKiB 5185008
+Chars 143 - 220 [From~Stdlib~Require~Import~Lis...] 0.137 secs (0.111u,0.025s)
+Chars 221 - 453 [From~ConLeche~Require~Import~X...] 0.161 secs (0.122u,0.038s)
+Chars 454 - 612 [Import~ListNotations~X64Words~...] 0.002 secs (0.002u,0.s)
+Chars 613 - 637 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 638 - 657 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 658 - 683 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 684 - 719 [Module~AguaLHoistDepsChoiceCou...] 0. secs (0.u,0.s)
+Chars 720 - 804 [#[local]~Opaque~U~W~add~readWo...] 0. secs (0.u,0.s)
+Chars 805 - 1736 [Theorem~execution~p~fuel~s~sig...] 0.01 secs (0.01u,0.s)
+Chars 1737 - 1743 [Proof.] 0. secs (0.u,0.s)
+Chars 1745 - 1834 [intros~Frame~Tag~Run;~unfold~d...] 0.008 secs (0.008u,0.s)
+Chars 1836 - 1904 [destruct~(X64Words.eqb~(locals...] 0.009 secs (0.009u,0.s)
+Chars 1906 - 1907 [-] 0. secs (0.u,0.s)
+Chars 1908 - 2023 [destruct~(step~p~(exec~p~fuel)...] 0.013 secs (0.013u,0.s)
+Chars 2027 - 2126 [destruct~(AguaLHoistDepsCounte...] 0.008 secs (0.008u,0.s)
+Chars 2130 - 2234 [subst~kind;~injection~Run~as~S...] 0.004 secs (0.004u,0.s)
+Chars 2238 - 2239 [+] 0. secs (0.u,0.s)
+Chars 2240 - 2286 [apply~eqb_spec~in~One;~rewrite...] 0.001 secs (0.001u,0.s)
+Chars 2290 - 2291 [+] 0. secs (0.u,0.s)
+Chars 2292 - 2375 [split;~~[~unfold~ordinaryKeys,...] 0.001 secs (0.001u,0.s)
+Chars 2377 - 2378 [-] 0. secs (0.u,0.s)
+Chars 2379 - 2444 [rewrite~value_eval~in~Run;~cbn...] 0. secs (0.u,0.s)
+Chars 2448 - 2582 [destruct~~(X64Words.eqb~(local...] 0.004 secs (0.004u,0.s)
+Chars 2586 - 2587 [+] 0. secs (0.u,0.s)
+Chars 2588 - 2703 [destruct~(step~p~(exec~p~fuel)...] 0.005 secs (0.005u,0.s)
+Chars 2709 - 2808 [destruct~(AguaLHoistDepsCounte...] 0.002 secs (0.002u,0.s)
+Chars 2814 - 2918 [subst~kind;~injection~Run~as~S...] 0.003 secs (0.003u,0.s)
+Chars 2924 - 2925 [*] 0. secs (0.u,0.s)
+Chars 2926 - 3031 [apply~orb_true_iff~in~Value;~d...] 0.001 secs (0.001u,0.s)
+Chars 3039 - 3204 [apply~orb_true_iff~in~Rest;~de...] 0.001 secs (0.001u,0.s)
+Chars 3210 - 3211 [*] 0. secs (0.u,0.s)
+Chars 3212 - 3237 [split;~[~~|~exact~Preserved~].] 0. secs (0.u,0.s)
+Chars 3245 - 3292 [unfold~ordinaryKeys,~selected;...] 0.001 secs (0.001u,0.s)
+Chars 3300 - 3449 [destruct~(X64Words.eqb~(locals...] 0.032 secs (0.03u,0.001s)
+Chars 3453 - 3454 [+] 0. secs (0.u,0.s)
+Chars 3455 - 3545 [destruct~(X64Words.eqb~(locals...] 0.005 secs (0.005u,0.s)
+Chars 3551 - 3552 [*] 0. secs (0.u,0.s)
+Chars 3553 - 3683 [destruct~~(AguaLHoistDepsBlock...] 0.004 secs (0.004u,0.s)
+Chars 3691 - 3781 [exists~(walkCount~returned);~s...] 0.003 secs (0.003u,0.s)
+Chars 3789 - 3862 [exists~returned,after;~split;~...] 0.001 secs (0.001u,0.s)
+Chars 3868 - 3869 [*] 0. secs (0.u,0.s)
+Chars 3870 - 3989 [injection~Run~as~Signal~Final;...] 0.005 secs (0.004u,0.s)
+Chars 3997 - 3999 [--] 0. secs (0.u,0.s)
+Chars 4000 - 4047 [unfold~ordinaryKeys,~selected;...] 0.001 secs (0.001u,0.s)
+Chars 4058 - 4207 [destruct~(X64Words.eqb~(locals...] 0.027 secs (0.027u,0.s)
+Chars 4215 - 4217 [--] 0. secs (0.u,0.s)
+Chars 4218 - 4245 [apply~AguaLHoistFrame.refl.] 0. secs (0.u,0.s)
+Chars 4246 - 4250 [Qed.] 0.042 secs (0.039u,0.002s)
+Chars 4251 - 4283 [End~AguaLHoistDepsChoiceCounted.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 4284 - 4340 [Print~Assumptions~AguaLHoistDe...] 0.213 secs (0.203u,0.009s)
+EXIT AguaLHoistDepsChoiceCounted 0; seconds 0.80; peakKiB 296832; minAvailableKiB 4906756
+COMPILED AguaLHoistDepsChoiceCounted SOURCE ad9942460ed5246bab36cc6ebc188831bac2b3983662fdc33ac7044049478783 OBJECT 0960fcba01978b529ef8196845b585421e7cddeb057d2e51a8e3fc3f52ce2bb9
