@@ -1,0 +1,26 @@
+{
+  "status": "independently_reviewed_5235_audit_inputs",
+  "proposal_sha256": "c711984f4d7fa8a4f9c1a778e1b3189c58b240b8a63901fec13c7854861f0a11",
+  "candidate_sha256": "1643609fa792ecbf65b49cb749541c648abbf6717949411026c782820d6774e9",
+  "helper_sha256": "5e5dc5155db0ca11da9032929ddfc6b3d2fda096d104af6e968415d60d2a4812",
+  "prior_saved_commit": "e80a5738",
+  "exact_prior_pairs": 5230,
+  "new_targets": 5,
+  "frozen_inputs": 4096,
+  "library_objects": 703,
+  "runtime_artifacts": 3705,
+  "preserved_attempts": 5,
+  "preserved_ordinary_failures": 0,
+  "preserved_no_launch_memory_stops": 2,
+  "raw_prelaunch_observations": 7,
+  "audit_monitor_reap_ast_unchanged": true,
+  "guards": {
+    "rss_limit_kib": 1258291,
+    "host_actually_free_kib_floor": 2097152,
+    "host_memory_free_percentage_floor": 20,
+    "sampling_seconds": 0.2,
+    "additional_time_limit_seconds": 600
+  },
+  "scope": "Target-only audit with exact audited dependency reuse. Five targets finish the actual original hoist_nat_op_ground invocation through memo clearing, name indexing, target allocation and zeroing, the complete operation scan, and the literal empty/nonempty decision. The nonempty branch invokes the exact hoist_apply implementation and derives its returned workspace ownership from actual allocation/frontier writes; the empty branch retains the original order. Exact source target bounds are derived from SourceHoistTargetBounds.targets_bounded, not the weaker intermediate scan bound. The complete theorem derives restored caller locals, the concrete HoistFrame, returned output ownership and OrderedRows for fst(SourcePreparation.hoist output), while permitting equal structural records at distinct handles. Explicit incoming premises remain the ten-part frontend state, closed name scratch, parameters, full physical declaration arena, original preparation order, valid hoist memos and seen meaning, reserved primary pins, and original order ownership. Publication/copyback, whole source preparation, discharge of frontend entry resources, UTF8 reconstruction, compiler/ISA/native artifact correspondence and final full recursive release audit remain open. All five unchanged sources passed their first compiler attempts; two authoritative prelaunch memory stops and all seven raw samples are retained separately. No compiler resource or monitor stop occurred. full_port_complete remains false.",
+  "full_port_complete": false
+}

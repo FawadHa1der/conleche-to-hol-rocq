@@ -1,0 +1,87 @@
+{
+  "status": "Prelaunch memory guard stopped; helper exited1; no compiler Popen reached",
+  "compiler_launched": false,
+  "guard_unchanged": true,
+  "helper": "/private/tmp/x64-hoist-complete-native-firstcheck.py",
+  "helper_sha256": "7677e9379269f0e928c98d7e646246150a7cddc7c960d0ecdba70c2cd7e371d2",
+  "proposal": "/tmp/x64-hoist-complete-native-firstcheck-proposal.json",
+  "proposal_sha256": "293e8940100d0f45e696d6dff5f1d2659aabbbe227a53c2dbbb4b0c6d61ec613",
+  "raw_observation": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-hoist-complete-firstchecks/prelaunch-observations/AguaLHoistEmissionArrays-sample001.json",
+  "raw_observation_sha256": "13ccad71cb631cb84a0ef25cd2b9b201936becbd4752dfc8623fc879c1dd1a63",
+  "observation": {
+    "scope": "Observation before unchanged prelaunch assertions. No compiler has been launched.",
+    "module": "AguaLHoistEmissionArrays",
+    "source_sha256": "5a70b71dc14e2f70e077864e53aebec94e7a502047afbf76dc012f270adff988",
+    "helper_path": "/private/tmp/x64-hoist-complete-native-firstcheck.py",
+    "helper_sha256": "7677e9379269f0e928c98d7e646246150a7cddc7c960d0ecdba70c2cd7e371d2",
+    "helper_pid": 16423,
+    "memory_sample": {
+      "vm_stat_command": [
+        "/usr/bin/vm_stat"
+      ],
+      "vm_stat_raw": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4638.\nPages active:                                 477553.\nPages inactive:                              1047394.\nPages speculative:                            138638.\nPages throttled:                                   0.\nPages wired down:                             230016.\nPages purgeable:                               52909.\n\"Translation faults\":                     4201151918.\nPages copy-on-write:                       220010065.\nPages zero filled:                        2354588796.\nPages reactivated:                         338095097.\nPages purged:                                8987494.\nFile-backed pages:                            901886.\nAnonymous pages:                              761699.\nPages stored in compressor:                   991369.\nPages occupied by compressor:                 400929.\nDecompressions:                            189946628.\nCompressions:                              223096363.\nPageins:                                   164628012.\nPageouts:                                     332288.\nSwapins:                                       48697.\nSwapouts:                                      86248.\n",
+      "vm_stat_started": {
+        "unix_seconds": 1796230124.866935,
+        "monotonic_seconds": 184078.315964
+      },
+      "vm_stat_finished": {
+        "unix_seconds": 1796230124.869442,
+        "monotonic_seconds": 184078.318469666
+      },
+      "page_size_bytes": 16384,
+      "free_pages": 4638,
+      "host_actually_free_kib": 74208,
+      "memory_pressure_command": [
+        "/usr/bin/memory_pressure",
+        "-Q"
+      ],
+      "memory_pressure_raw": "The system has 38654705664 (2359296 pages with a page size of 16384).\nSystem-wide memory free percentage: 72%\n",
+      "memory_pressure_started": {
+        "unix_seconds": 1796230124.869591,
+        "monotonic_seconds": 184078.318619166
+      },
+      "memory_pressure_finished": {
+        "unix_seconds": 1796230124.871624,
+        "monotonic_seconds": 184078.320651708
+      },
+      "host_memory_free_percentage": 72,
+      "timing_scope": "Command start/end brackets, not atomic snapshots; vm_stat is sampled first."
+    },
+    "self_rss_command": [
+      "/bin/ps",
+      "-o",
+      "rss=",
+      "-p",
+      "16423"
+    ],
+    "self_rss_started": {
+      "unix_seconds": 1796230124.871708,
+      "monotonic_seconds": 184078.320735916
+    },
+    "self_rss_finished": {
+      "unix_seconds": 1796230124.874211,
+      "monotonic_seconds": 184078.323238875
+    },
+    "self_rss_exit": 0,
+    "self_rss_raw_stdout": " 35360\n",
+    "self_rss_raw_stderr": "",
+    "self_current_rss_kib": 35360,
+    "self_peak_rss_kib": 35360,
+    "rss_scope": "Darwin ps current helper RSS and getrusage peak helper RSS; neither is compiler RSS.",
+    "unchanged_limits": {
+      "seconds": 45,
+      "rss_kib": 1258291,
+      "host_actually_free_kib": 2097152,
+      "host_memory_free_percentage": 20,
+      "sampling_seconds": 0.05
+    },
+    "required_prelaunch_actually_free_kib": 3355443,
+    "captured_free_meets_floor": false,
+    "captured_percentage_meets_floor": true
+  },
+  "helper_exit_code": 1,
+  "tool_session_id": 20695,
+  "tool_completion_chunk": "321447",
+  "attempt_log_exists": false,
+  "scope": "All five sources remain unattempted. The source snapshot is preserved before the failed prelaunch assertion. No automatic retry and no proof success claimed."
+}

@@ -1,0 +1,200 @@
+{
+  "status": "Fourth-target prelaunch guard stopped; helper exited1/reaped; Result Popen not reached. Three earlier compilers passed and were reaped.",
+  "compiler_launched_for_stopped_target": false,
+  "batch_prior_compilers_launched": 3,
+  "guard_unchanged": true,
+  "helper": "/private/tmp/x64-hoist-complete-native-firstcheck.py",
+  "helper_sha256": "7677e9379269f0e928c98d7e646246150a7cddc7c960d0ecdba70c2cd7e371d2",
+  "proposal": "/tmp/x64-hoist-complete-native-firstcheck-proposal.json",
+  "proposal_sha256": "293e8940100d0f45e696d6dff5f1d2659aabbbe227a53c2dbbb4b0c6d61ec613",
+  "raw_observation": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-hoist-complete-firstchecks/prelaunch-observations/AguaCheckerHoistResult-sample001.json",
+  "raw_observation_sha256": "905fbc08439215c4778c631a80daaea02ce67af606cd105708bbe1477578c0dc",
+  "observation": {
+    "scope": "Observation before unchanged prelaunch assertions. No compiler has been launched.",
+    "module": "AguaCheckerHoistResult",
+    "source_sha256": "52f9f537d756f6d0c1e7d2ca507b8ddc2f7c639d42ccab221e872fc87e79c913",
+    "helper_path": "/private/tmp/x64-hoist-complete-native-firstcheck.py",
+    "helper_sha256": "7677e9379269f0e928c98d7e646246150a7cddc7c960d0ecdba70c2cd7e371d2",
+    "helper_pid": 26957,
+    "memory_sample": {
+      "vm_stat_command": [
+        "/usr/bin/vm_stat"
+      ],
+      "vm_stat_raw": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   197590.\nPages active:                                 674113.\nPages inactive:                               653906.\nPages speculative:                             97611.\nPages throttled:                                   0.\nPages wired down:                             260522.\nPages purgeable:                              104394.\n\"Translation faults\":                     4223134216.\nPages copy-on-write:                       221524528.\nPages zero filled:                        2372104446.\nPages reactivated:                         342110120.\nPages purged:                                9115627.\nFile-backed pages:                            473804.\nAnonymous pages:                              951826.\nPages stored in compressor:                  1030098.\nPages occupied by compressor:                 414806.\nDecompressions:                            191510804.\nCompressions:                              224931524.\nPageins:                                   166683577.\nPageouts:                                     334168.\nSwapins:                                       48725.\nSwapouts:                                      86248.\n",
+      "vm_stat_started": {
+        "unix_seconds": 1796231163.285114,
+        "monotonic_seconds": 185116.724895791
+      },
+      "vm_stat_finished": {
+        "unix_seconds": 1796231163.287442,
+        "monotonic_seconds": 185116.727224291
+      },
+      "page_size_bytes": 16384,
+      "free_pages": 197590,
+      "host_actually_free_kib": 3161440,
+      "memory_pressure_command": [
+        "/usr/bin/memory_pressure",
+        "-Q"
+      ],
+      "memory_pressure_raw": "The system has 38654705664 (2359296 pages with a page size of 16384).\nSystem-wide memory free percentage: 70%\n",
+      "memory_pressure_started": {
+        "unix_seconds": 1796231163.2874691,
+        "monotonic_seconds": 185116.727250583
+      },
+      "memory_pressure_finished": {
+        "unix_seconds": 1796231163.289472,
+        "monotonic_seconds": 185116.729254958
+      },
+      "host_memory_free_percentage": 70,
+      "timing_scope": "Command start/end brackets, not atomic snapshots; vm_stat is sampled first."
+    },
+    "self_rss_command": [
+      "/bin/ps",
+      "-o",
+      "rss=",
+      "-p",
+      "26957"
+    ],
+    "self_rss_started": {
+      "unix_seconds": 1796231163.289494,
+      "monotonic_seconds": 185116.729276083
+    },
+    "self_rss_finished": {
+      "unix_seconds": 1796231163.291639,
+      "monotonic_seconds": 185116.731421333
+    },
+    "self_rss_exit": 0,
+    "self_rss_raw_stdout": " 35696\n",
+    "self_rss_raw_stderr": "",
+    "self_current_rss_kib": 35696,
+    "self_peak_rss_kib": 35696,
+    "rss_scope": "Darwin ps current helper RSS and getrusage peak helper RSS; neither is compiler RSS.",
+    "unchanged_limits": {
+      "seconds": 45,
+      "rss_kib": 1258291,
+      "host_actually_free_kib": 2097152,
+      "host_memory_free_percentage": 20,
+      "sampling_seconds": 0.05
+    },
+    "required_prelaunch_actually_free_kib": 3355443,
+    "captured_free_meets_floor": false,
+    "captured_percentage_meets_floor": true
+  },
+  "helper_exit_code": 1,
+  "tool_session_id": 30986,
+  "tool_completion_chunk": "0df15e",
+  "prior_successful_attempts": {
+    "AguaLHoistApplyTop-attempt01": {
+      "module": "AguaLHoistApplyTop",
+      "source_sha256": "51f1193c4d4b214e39f13a93a5e55a6de5e9818f2119a705d9d6a9bd1ea057ee",
+      "compiler_sha256": "603d85dfdba8006a0966e00b68a6dc1a3825a11049335fa4492cc31f091953c7",
+      "exit_code": 0,
+      "seconds": 0.56,
+      "peak_rss_kib": 243632,
+      "minimum_host_actually_free_kib": 3237376,
+      "minimum_host_memory_free_percentage": 71,
+      "resource_stop": null,
+      "monitor_error": null,
+      "guards": {
+        "seconds": 45,
+        "rss_kib": 1258291,
+        "host_actually_free_kib": 2097152,
+        "host_memory_free_percentage": 20,
+        "sampling_seconds": 0.05
+      },
+      "command": [
+        "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc",
+        "-coqlib",
+        "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib",
+        "-R",
+        ".",
+        "ConLeche",
+        "AguaLHoistApplyTop.v"
+      ],
+      "environment": {
+        "ROCQRUNTIMELIB": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/lib/rocq-runtime",
+        "OCAMLPATH": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/lib",
+        "CAML_LD_LIBRARY_PATH": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/lib/stublibs",
+        "PATH": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin:/opt/homebrew/Cellar/pyenv/2.6.11/libexec:/opt/homebrew/Cellar/pyenv/2.6.11/plugins/python-build/bin:/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path:/opt/homebrew/Cellar/pyenv-virtualenv/1.2.4/shims:/Users/fawadhaider/.pyenv/shims:/Users/fawadhaider/code/google-cloud-sdk/bin:/Users/fawadhaider/.cargo/bin:/Users/fawadhaider/.elan/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/Users/fawadhaider/.codex/tmp/arg0-macos/codex-arg0BTjvS1:/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path:/Users/fawadhaider/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/Users/fawadhaider/.local/bin:/opt/homebrew/Cellar/pyenv-virtualenv/1.2.4/shims:/Users/fawadhaider/code/google-cloud-sdk/bin:/Users/fawadhaider/.cargo/bin:/Users/fawadhaider/.elan/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/fawadhaider/.foundry/bin:/Users/fawadhaider/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/Applications/ChatGPT.app/Contents/Resources:/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS:/Users/fawadhaider/.foundry/bin:/Users/fawadhaider/.foundry/bin",
+        "OCAMLRUNPARAM": "o=20"
+      },
+      "object_sha256": "d15713ac246a3d4048a3ec7d93ac32a41d42c748ff7f65ae3cc3f00a1c77c3c3",
+      "log_sha256": "fb941de1a0bf99be1b9b662c6425a16ffde433808def7eb57ef9e7e6b6360bc6"
+    },
+    "AguaCheckerHoistApplyOwned-attempt01": {
+      "module": "AguaCheckerHoistApplyOwned",
+      "source_sha256": "92b3249a4f577ef401ab04e1a1f4dc508c5c6371babc28a69a6d67caa76e355a",
+      "compiler_sha256": "603d85dfdba8006a0966e00b68a6dc1a3825a11049335fa4492cc31f091953c7",
+      "exit_code": 0,
+      "seconds": 0.92,
+      "peak_rss_kib": 271056,
+      "minimum_host_actually_free_kib": 2834880,
+      "minimum_host_memory_free_percentage": 69,
+      "resource_stop": null,
+      "monitor_error": null,
+      "guards": {
+        "seconds": 45,
+        "rss_kib": 1258291,
+        "host_actually_free_kib": 2097152,
+        "host_memory_free_percentage": 20,
+        "sampling_seconds": 0.05
+      },
+      "command": [
+        "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc",
+        "-coqlib",
+        "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib",
+        "-R",
+        ".",
+        "ConLeche",
+        "AguaCheckerHoistApplyOwned.v"
+      ],
+      "environment": {
+        "ROCQRUNTIMELIB": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/lib/rocq-runtime",
+        "OCAMLPATH": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/lib",
+        "CAML_LD_LIBRARY_PATH": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/lib/stublibs",
+        "PATH": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin:/opt/homebrew/Cellar/pyenv/2.6.11/libexec:/opt/homebrew/Cellar/pyenv/2.6.11/plugins/python-build/bin:/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path:/opt/homebrew/Cellar/pyenv-virtualenv/1.2.4/shims:/Users/fawadhaider/.pyenv/shims:/Users/fawadhaider/code/google-cloud-sdk/bin:/Users/fawadhaider/.cargo/bin:/Users/fawadhaider/.elan/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/Users/fawadhaider/.codex/tmp/arg0-macos/codex-arg0BTjvS1:/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path:/Users/fawadhaider/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/Users/fawadhaider/.local/bin:/opt/homebrew/Cellar/pyenv-virtualenv/1.2.4/shims:/Users/fawadhaider/code/google-cloud-sdk/bin:/Users/fawadhaider/.cargo/bin:/Users/fawadhaider/.elan/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/fawadhaider/.foundry/bin:/Users/fawadhaider/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/Applications/ChatGPT.app/Contents/Resources:/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS:/Users/fawadhaider/.foundry/bin:/Users/fawadhaider/.foundry/bin",
+        "OCAMLRUNPARAM": "o=20"
+      },
+      "object_sha256": "11b9c60f885bdb12cf63f7b92bf9a9ac7685af2f6c526a425017624141aef4cc",
+      "log_sha256": "9f6a4c1d20859fe8edbe1a7e8c37e904c5703a6d4bbe80bab02bf861724f7a15"
+    },
+    "AguaLHoistEmissionArrays-attempt01": {
+      "module": "AguaLHoistEmissionArrays",
+      "source_sha256": "5a70b71dc14e2f70e077864e53aebec94e7a502047afbf76dc012f270adff988",
+      "compiler_sha256": "603d85dfdba8006a0966e00b68a6dc1a3825a11049335fa4492cc31f091953c7",
+      "exit_code": 0,
+      "seconds": 0.31,
+      "peak_rss_kib": 161808,
+      "minimum_host_actually_free_kib": 3698112,
+      "minimum_host_memory_free_percentage": 71,
+      "resource_stop": null,
+      "monitor_error": null,
+      "guards": {
+        "seconds": 45,
+        "rss_kib": 1258291,
+        "host_actually_free_kib": 2097152,
+        "host_memory_free_percentage": 20,
+        "sampling_seconds": 0.05
+      },
+      "command": [
+        "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc",
+        "-coqlib",
+        "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib",
+        "-R",
+        ".",
+        "ConLeche",
+        "AguaLHoistEmissionArrays.v"
+      ],
+      "environment": {
+        "ROCQRUNTIMELIB": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/lib/rocq-runtime",
+        "OCAMLPATH": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/lib",
+        "CAML_LD_LIBRARY_PATH": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/lib/stublibs",
+        "PATH": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin:/opt/homebrew/Cellar/pyenv/2.6.11/libexec:/opt/homebrew/Cellar/pyenv/2.6.11/plugins/python-build/bin:/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path:/opt/homebrew/Cellar/pyenv-virtualenv/1.2.4/shims:/Users/fawadhaider/.pyenv/shims:/Users/fawadhaider/code/google-cloud-sdk/bin:/Users/fawadhaider/.cargo/bin:/Users/fawadhaider/.elan/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/Users/fawadhaider/.codex/tmp/arg0-macos/codex-arg0BTjvS1:/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path:/Users/fawadhaider/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/Users/fawadhaider/.local/bin:/opt/homebrew/Cellar/pyenv-virtualenv/1.2.4/shims:/Users/fawadhaider/code/google-cloud-sdk/bin:/Users/fawadhaider/.cargo/bin:/Users/fawadhaider/.elan/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/fawadhaider/.foundry/bin:/Users/fawadhaider/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/Applications/ChatGPT.app/Contents/Resources:/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS:/Users/fawadhaider/.foundry/bin:/Users/fawadhaider/.foundry/bin",
+        "OCAMLRUNPARAM": "o=20"
+      },
+      "object_sha256": "5609de6844d04ef103da8c078c85f45f40a0ac6523dc6d3d7ff2ba8df929f7ad",
+      "log_sha256": "5483505b92f6bda7d06328c9b319b6a776ac9cf59ac813b0ae4346fab43cce99"
+    }
+  },
+  "scope": "Result and Complete remain unattempted; first three successful objects retained. No automatic retry."
+}
