@@ -949,3 +949,161 @@ parents. Root endpoint review is pending at this boundary. No further proof
 request has been sent. The inherited active controller exclusions now include
 Native_session_entry, Native_checker5_server and Native_base32_server. All
 48 Linux parents and native parents 79117, 27106 and 76030 remain preserved.
+
+
+Root independently accepted and saved the base32 endpoint in local commit
+`2a1eff6d` (35 exact paths), review SHA256
+`ccf84f2bae68541b1877c59ecab9dc5b61f992b39d19ce7df8b4501c272cb8b9`.
+The current native parent is 76030 with 118 units. The next source-only tranche
+is the contiguous original units 55–118, Source_projection through
+Source_type_application: 64 modules, 192 original artifacts and 419 export
+names. The isolated runtime for this different tranche remains unmeasured.
+
+Its first three-command control/auditor build passed admission, then rejected
+the auditor ordinarily: source extraction had incorrectly associated the six
+Source_quot_execution exports with an earlier theorem-only rewrite list joined
+by `@`. No proof/FIFO occurred. Failed receipt
+`hol-native-base64-build-attempt1-checkpoint.json` SHA256
+`061cef65523c590d8f15b43e32ed07fe4fa5ff59ab28901a31efa74a9f6928b5`
+and v1 metadata/source remain intact. The corrected source changes exactly one
+identifier to source_quot_execution_theorems. Re-extraction requires a literal
+beginning with a quoted export name and checks the actual List.iter consumer;
+all 419 names, other 63 module bindings and 192 original artifacts are unchanged.
+Exact marker suffixes also follow the original printf formats: Nat_iota and
+Nat_plain_rules use colon-plus-space, the other 62 modules use newline.
+
+Root reviewed the two-command follow-up, reusing the exact passed admission.
+The corrected auditor and previously unattempted server compiled successfully
+in 0.186/0.197 seconds, peak sampled RSS 2,848 KiB, minimum actual free
+3,494,096 KiB. Receipt `hol-native-base64-build-attempt2-checkpoint.json`
+SHA256 `4610363cc33f9131f275ad509ad8cf8d1f9d79700dab4b0437fd878b0d10a857`
+records no proof execution. The auditor uses the previously reviewed original
+Camlp5 for Source_universes' two explicit uppercase theorem values; the other
+63 modules provide recorded theorem arrays.
+
+The separately prepared warm proposal is
+`hol-native-base64-warm-proposal-v1.json` SHA256
+`9482f3258242d91f8476a08c5ebc362d8174ae67bddd5006834b32aada3c1e9a`;
+runner SHA256
+`10af696edbb4c863b831336e25f43dcec4a06932d4ddc21ecd9a687065926e74`.
+It pins 1,564 inputs and requires 67 objects, 419 ordered closed exports and a
+185-unit new idle parent. The accepted presence/cleanup implementation and all
+180-second/1-GiB/2-GiB-plus-20% proof guards are unchanged. No FIFO request has
+been sent at this boundary. The complete baseline, accepted-pass fifth law,
+actual graph kit and final fold remain open.
+
+The first base64 warm attempt failed before framing a request: its single
+nonblocking FIFO write returned fewer than the 9,348 requested bytes. The
+assertion retained no returned count. Every possible short prefix lacks the
+sole terminal newline, so no child or proof object was loaded; parent 76030
+retains an unknown unterminated input prefix. **Its queue is not accepted clean.**
+The ordinary no-child idle verifier is insufficient to establish queue
+cleanliness here. Receipt `hol-native-base64-warm-attempt1-checkpoint.json`
+SHA256 `605befac21a29e30026f8e4e24a05756c5a4869ae55570b9f4e9ad58e8d452c9`,
+exact request SHA256
+`a0fa76505db499ee40418554b80ac4aab2a7c84c3d877e1a52c8c49abf125b37`,
+and empty target log are preserved. Receipt request_sent=false means that the
+full write did not finish, not that no bytes reached the FIFO. No partial
+baseline or new native endpoint is accepted.
+
+A separately prepared no-proof recovery exhaustively checks all 9,348 possible
+prefix lengths. Appending the pinned 74-byte absolute, slash-terminated suffix
+and newline leaves every parsed tab path absolute/nonempty. Its first object
+is either the exact admission module, which blocks before any proof until an
+ACK that recovery never writes, or an incomplete first path ending slash,
+which cannot be a regular CMO. The helper authenticates only the new child,
+handles its fork-before-setsid transition, never signals a retained parent or
+inherited parent group, and requires old failure/signal, READY and actual child
+absence. Original recovery v1 is retained; v2 proposal SHA256
+`a178ca3b7ff8dfe64bb2eda950792f26ed278a835adcb0afcb71b60dc2e2979b`
+and helper SHA256
+`b58167c2217b9ef78a22a573837873d4d1ecb09d5427d05ee73c0027739a33d3`
+remain unexecuted pending independent review and explicit shared-slot release.
+The recovery has a 30-second bound, unchanged 1-GiB/2-GiB-plus-20% limits and
+3-GiB prelaunch margin. No ACK, recovery write, compiler or proof was launched
+while preparing this evidence. All native and Linux parents remain retained.
+
+The separately reviewed no-proof recovery completed normally in 0.332 seconds:
+exactly 74 suffix bytes were written once, child 38202 was authenticated and
+terminated without ACK, and old parent 76030 recorded only CHILD SIGNAL -11
+then READY. Its 118-unit baseline remained unchanged. Peak temporary-child
+RSS was 4,064 KiB; minimum actually free memory 5,514,800 KiB / 68% pressure-free.
+Receipt `hol-native-base64-queue-recovery-attempt1-checkpoint.json` SHA256
+`cf74cdd06375ef4e18a6e995add249ae131c745179ebea80ae4a1e0d3de608c9`
+and root endpoint review SHA256
+`b5057b5d0b6ad1a113a06f415a956779b57de6dd147cb4f352d6f751fac50e5c`
+verify actual child reaping, all three native parents idle, and no proof load.
+Queue cleanliness is accepted at this new recovery boundary; the failed
+replay remains a failure and has not enlarged the proof baseline.
+
+Two fresh nonce/path control sources compiled under separate review in
+0.205/0.204 seconds, with unchanged compiler/interface/global/CRC gates and
+2,912 KiB peak sampled RSS. The successful 419-export auditor is reused.
+Build3 receipt SHA256
+`17615034a6d8b3065167c7d3e6d1e64e681b97600b2df9ae57941df14491c0e5`
+records compilation only. The new complete writer splits nonblocking writes
+at PIPE_BUF, retries short writes/EINTR/EAGAIN and accounts completed bytes
+before a pending timeout/termination handler can raise. Ten pure simulated-I/O
+regressions include stops before the first byte, after a partial prefix and
+immediately after the terminal newline. No real FIFO is used by those tests.
+The 1,609-pin warm-v2 proposal SHA256
+`c480e7ddb196b2fae652e994f0661040e0572f29333a1b27fd53279f4fb61424`
+and runner SHA256
+`597b9f84f578f620e3efaa1b9f57439b24367dbaaae9f75f74dabd57b4413254`
+remain unlaunched pending independent review and slot release. The proof cohort,
+419 ordered names, 185-unit target, original presence checks and all proof
+resource guards are unchanged. A future partial-frame stop explicitly leaves
+queue cleanliness unaccepted instead of silently retrying.
+
+The reviewed warm-v2 request was delivered completely: 9,348 bytes in 19
+recorded PIPE_BUF-bounded writes, with no EAGAIN/EINTR. Its authenticated child
+42041 was acknowledged, then stopped at the unchanged host free-memory floor.
+Initial actual free memory was 4,899,200 KiB; it fell to 2,066,192 KiB at 6.228
+seconds while sampled child RSS was only 36,048 KiB. The external cause is not
+established. Cleanup reaped exactly that child; no new parent was created.
+The helper exited at 8.422 seconds. Failed receipt
+`hol-native-base64-warm-attempt2-checkpoint.json` SHA256
+`8e701bce99049ac2a20e0e4d821f35d80b5561521d5430ac315239fce7b40981`
+retains the complete write ledger and all 44 memory samples. Read-only stop
+review SHA256 `5b2a7911770985154dfd3cca374becd55723a752065cdb0973ba7ac498b5bb25`
+verifies exact parent 76030 identity/118-unit baseline and complete-frame
+failure followed by READY. Sixty-four original VERIFIED markers from the first
+eight modules were observed, but **zero new modules or exports are accepted**:
+the final 419-export audit was not reached. The complete writer fixed framing;
+it does not establish sufficient host memory for the replay.
+
+Root requested a separately reviewed retry with a stricter 6-GiB actually-free
+prelaunch check after all metadata/endpoint reads. Runtime limits remain
+180 seconds, 1 GiB and 2 GiB plus 20%; no purge, restart, parent retirement or
+runtime-floor relaxation occurred. Fresh nonce/path control build4 is prepared
+only, proposal SHA256
+`9f18169630a2355ce96d22a00e04b0f3d4ded4b9fb152257ffa2d8fdec472e79`
+and builder SHA256
+`d3a7802ec39548153c6823ac214ae79206fd17501e90e5fd3ba75ee7833e74ad`.
+Both 64-proof attempts and every original source/object/interface/auditor
+remain preserved; the accepted original prefix is still 54 modules.
+
+The stricter warm-v3 attempt passed in 37.192 seconds under the unchanged
+runtime limits. All 9,348 request bytes were accounted in 19 writes; target
+45472 actually exited/reaped, old parent 76030 returned PASS/EXIT0/READY, and
+new parent 47285 / PGID 47285 / birth `Wed Dec  2 07:51:24 2026` was verified
+idle with the exact 185-unit baseline, all 419 ordered closed exports and
+unchanged three axioms. Peak sampled new-group RSS was 90,336 KiB; minimum
+actually free memory 8,213,456 KiB and 70% pressure-free. No cleanup, guard stop
+or exception occurred. Successful receipt
+`hol-native-base64-warm-attempt3-checkpoint.json` SHA256
+`b6d8b1b2a02de8c1c3cf387f6a512169a2659662aa6faa68b44d8c3b706038be`,
+log SHA256 `7d7eabee9260b6e618f7215ca937f6e5b40943c61448007820fc8300bb5546e8`,
+and ledger SHA256
+`c48da7e71add7bac8d38185992ec400e91e463920deeb7ad86634b7784d22f84`
+are archived separately from both failed attempts and the no-proof recovery.
+
+Read-only endpoint review is pending at this boundary. Its helper checks all
+1,644 pins, 192 original proof source/object/interface artifacts and current
+source identity, 67 object CRC/global dependencies, the closed export ledger,
+complete-write accounting and all four retained native parents. The original
+118-module prefix is now replayed (185 runtime units), but this does not close
+the remaining corrected-base restoration or accepted-pass graph-kit/final-fold
+proofs. The active uninitialized controller exclusions additionally include
+Native_base64_server. All 48 Linux parents and native 79117/27106/76030/47285
+remain preserved. No subsequent proof/compiler request has been made.

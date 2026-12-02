@@ -1,0 +1,113 @@
+{
+  "status": "simulated_complete_write_regression_passed",
+  "source_sha256": "a408115b08708587f012ed8ec230750c7d9f680d926e7beb67f813b465ef1b14",
+  "cases": [
+    {
+      "name": "normal_chunked_request",
+      "error": null,
+      "bytes_accounted": 9348,
+      "write_calls": 19,
+      "events": [],
+      "complete": true
+    },
+    {
+      "name": "short_writes",
+      "error": null,
+      "bytes_accounted": 9348,
+      "write_calls": 23,
+      "events": [],
+      "complete": true
+    },
+    {
+      "name": "EINTR_then_success",
+      "error": null,
+      "bytes_accounted": 9348,
+      "write_calls": 19,
+      "events": [
+        {
+          "offset": 0,
+          "event": "EINTR"
+        },
+        {
+          "offset": 0,
+          "event": "EINTR"
+        }
+      ],
+      "complete": true
+    },
+    {
+      "name": "EAGAIN_then_success",
+      "error": null,
+      "bytes_accounted": 9348,
+      "write_calls": 19,
+      "events": [
+        {
+          "offset": 0,
+          "event": "EAGAIN"
+        },
+        {
+          "offset": 0,
+          "event": "EAGAIN"
+        }
+      ],
+      "complete": true
+    },
+    {
+      "name": "mixed_short_interrupted",
+      "error": null,
+      "bytes_accounted": 9348,
+      "write_calls": 22,
+      "events": [
+        {
+          "offset": 17,
+          "event": "EINTR"
+        },
+        {
+          "offset": 17,
+          "event": "EAGAIN"
+        }
+      ],
+      "complete": true
+    },
+    {
+      "name": "stop_before_first_write",
+      "error": "RuntimeError",
+      "bytes_accounted": 0,
+      "write_calls": 0,
+      "events": [],
+      "complete": false
+    },
+    {
+      "name": "stop_after_partial_prefix",
+      "error": "RuntimeError",
+      "bytes_accounted": 1024,
+      "write_calls": 2,
+      "events": [],
+      "complete": false
+    },
+    {
+      "name": "pending_stop_after_first_write",
+      "error": "TimeoutError",
+      "bytes_accounted": 512,
+      "write_calls": 1,
+      "events": [],
+      "complete": false
+    },
+    {
+      "name": "pending_stop_after_terminal_newline",
+      "error": "TimeoutError",
+      "bytes_accounted": 9348,
+      "write_calls": 19,
+      "events": [],
+      "complete": true
+    },
+    {
+      "name": "write_error_preserves_prefix",
+      "error": "OSError",
+      "bytes_accounted": 50,
+      "write_calls": 1,
+      "events": [],
+      "complete": false
+    }
+  ]
+}
