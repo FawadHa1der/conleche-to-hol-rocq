@@ -1,0 +1,32 @@
+{
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceParallelRuntimeControlledStopFlag",
+    "SourceSchedulerControlledStopNotify",
+    "SourceParallelRuntimeControlledStopNotify",
+    "SourceParallelRuntimeControlledStopSync"
+  ],
+  "files": {
+    "rocq/SourceParallelRuntimeControlledStopFlag.v": "98c810594ecda63aa62e813aa7d77d0d13e77cdbb8f1d5c29c659865b4274f8c",
+    "rocq/SourceSchedulerControlledStopNotify.v": "3462a5378819042a27867e80b79a03ddd6fdc7389db098447d048c97087ffbea",
+    "rocq/SourceParallelRuntimeControlledStopNotify.v": "85cb1dcd9f678efc23a31631bef12d3baf24c6b4ba3fc072eef2c471505a513d",
+    "rocq/SourceParallelRuntimeControlledStopSync.v": "81472869fb3ba44657befb048382d828a1669f2f1d90c4ff101d0478d38375a1",
+    "verification/logs/rocq-controlled-stop-sync-native-kernel.py": "a02c1060f118864c37af972df28f1d6ce5a465252318dddef9031294a8b76fcb"
+  },
+  "scope": "The stopWorkers synchronization prefix now executes an actual set-true atomic exchange, followed by literal scheduler mutex request/acquire/unlock and notifyAll on the uncontended path. Generic runtime traces and per-step record frames are derived from these controls; queue-transaction inactivity is derived from acquisition and the existing invariant. The endpoint stores true, grants no mutex owner, and leaves no scheduler actor sleeping. Constructive completion derives the stop reference Good invariant from initialized runtime history, while caller availability and an available scheduler mutex remain explicit entry resources. This is neither contended-wait completion nor a proof that sleepers cannot reappear later. The optional empty-promise resolution walk, placement after every normal/error/exception branch, full task PCs, worker progress and draining, initialization/phase-B integration, native effects, HOL semantic joins, con-agua compiler/ISA/native artifact correspondence and final fresh recursive audits remain open. Original foundation hypotheses are unchanged; full_port_complete remains false.\n",
+  "full_port_complete": false,
+  "local_check_logs": {
+    "rocq-controlled-stop-sync-firstchecks.log": "117f7df7248b95ed5199506e386149cac58c9a3dd0892a10b393696774b3b666",
+    "rocq-controlled-stop-sync-complete-firstcheck.log": "e7190ee523219717c25f2bf16d47d6c778963e3c11e78c9b76be476fa42f9cea"
+  },
+  "failures_preserved": [],
+  "audit": "All4 new modules independently kernel-checked with exact4252-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4256,
+    "new_targets": 4,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-controlled-stop-sync-closure-checkpoint.json"
+  }
+}

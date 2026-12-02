@@ -4310,6 +4310,10 @@ coqc -R . ConLeche SourceParallelRuntimeControlledLoopAccepted.v
 coqc -R . ConLeche SourceParallelRuntimeControlledLoopHistory.v
 coqc -R . ConLeche SourceParallelRuntimeControlledLoopCommit.v
 coqc -R . ConLeche SourceParallelRuntimeControlledLoopFoundation.v
+coqc -R . ConLeche SourceParallelRuntimeControlledStopFlag.v
+coqc -R . ConLeche SourceSchedulerControlledStopNotify.v
+coqc -R . ConLeche SourceParallelRuntimeControlledStopNotify.v
+coqc -R . ConLeche SourceParallelRuntimeControlledStopSync.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8563,6 +8567,10 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceParallelRuntimeControlledLoopAccepted \
   ConLeche.SourceParallelRuntimeControlledLoopHistory \
   ConLeche.SourceParallelRuntimeControlledLoopCommit \
-  ConLeche.SourceParallelRuntimeControlledLoopFoundation
+  ConLeche.SourceParallelRuntimeControlledLoopFoundation \
+  ConLeche.SourceParallelRuntimeControlledStopFlag \
+  ConLeche.SourceSchedulerControlledStopNotify \
+  ConLeche.SourceParallelRuntimeControlledStopNotify \
+  ConLeche.SourceParallelRuntimeControlledStopSync
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
