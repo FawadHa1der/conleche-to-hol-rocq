@@ -1,0 +1,31 @@
+{
+  "status": "external_read_only_observation_not_helper_admission",
+  "recorded_utc": "2026-12-02T14:35:35.947734+00:00",
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/vm_stat"
+      ],
+      "started_utc": "2026-12-02T14:35:35.943500+00:00",
+      "seconds": 0.002386,
+      "exit_code": 0,
+      "stdout": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   441330.\nPages active:                                 638550.\nPages inactive:                               654642.\nPages speculative:                             33824.\nPages throttled:                                   0.\nPages wired down:                             216175.\nPages purgeable:                                 888.\n\"Translation faults\":                     4108797820.\nPages copy-on-write:                       215389899.\nPages zero filled:                        2271944882.\nPages reactivated:                         332210600.\nPages purged:                                8443149.\nFile-backed pages:                            683952.\nAnonymous pages:                              643064.\nPages stored in compressor:                   845453.\nPages occupied by compressor:                 315091.\nDecompressions:                            186203051.\nCompressions:                              218552916.\nPageins:                                   158722668.\nPageouts:                                     324435.\nSwapins:                                       47979.\nSwapouts:                                      86248.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/memory_pressure",
+        "-Q"
+      ],
+      "started_utc": "2026-12-02T14:35:35.945995+00:00",
+      "seconds": 0.001619,
+      "exit_code": 0,
+      "stdout": "The system has 38654705664 (2359296 pages with a page size of 16384).\nSystem-wide memory free percentage: 76%\n",
+      "stderr": ""
+    }
+  ],
+  "derived_actual_free_kib": 7061280,
+  "derived_pressure_free_percent": 76,
+  "scope": "Separate earlier raw observation only. No build decision or memory guard result is inferred; the unchanged v3 helper performs its own later checks after hashing all pinned inputs.",
+  "compiler_proof_or_queue_action": false
+}

@@ -1272,3 +1272,75 @@ is asserted. The replay restores only the first five Forward17 roots; remaining
 22 roots, accepted-pass graph law, actual GraphRecKit and declaration fold remain
 open. Table21 is a source/receipt candidate only (21 modules / 122 exports),
 with no live snapshot, current CRC admission, native replay or runtime bound.
+
+Root independently accepted relational11 (endpoint review
+`cd061f1080a6a47fce22229533e03f776de87c09de9010b73512f60118ffa24d`)
+and saved its exact package locally as `2e05f09d`. Parent77581/199 units is the
+canonical native restoration endpoint; all five native and 48 Linux parents
+remain retained. This is not completion of the accepted-pass graph or fold.
+
+Next Table21 metadata is prepared only: selection SHA256
+`2e07f6f78913ae6273521ab67a42bd5ff5de22df197068e94f944c8f000212dc`,
+exact 63-artifact snapshot SHA256
+`4128e7d161a6a944a4b5498273d09ef6ae7cbc6e0f588709404fb623b392a48f`,
+and 16,102 self/import CRC comparisons with zero conflicts and zero new
+interface-only constraints against the accepted relational11 map. The
+Source_table_field_laws interface was recorded separately in the original
+common-resume receipt's `rebuilt` entry, despite the earlier catalog projection
+omitting it. Both retained copies match that exact
+`4a5376edc40d9e672808eb56ffbf0ab5e3897a914d05d0600875bf8d0f07f051`
+interface hash and the recorded old/new self-CRC. No frozen catalog was changed.
+Source-open and historical compiler-open dependencies are retained in load order.
+
+Table21 build-only proposal SHA256
+`be06e121cad934848c298b100bc374cb6126d9d4b3e7feaeb0e5d1d2f469120c`
+and helper SHA256
+`1667e34174e28b488b15bd379f5a02946d55b7c57cf5bf0a55bcc9bd61e37a71`
+pin 1,737 inputs for three fresh controls/auditor, no proof recompilation.
+The auditor explicitly checks both hypotheses and free conclusion variables
+for all 122 exports. It uses unchanged accepted run/preflight/cleanup functions,
+30 seconds / 1 GiB / 2 GiB plus 20% runtime floors, and 6-GiB admission after
+metadata and before every command. No build or proof has launched. Any later
+24-object / 223-unit replay still needs separate review and release. The endpoint
+would supply Source_table_type_laws only; available-history entry/table targets
+remain uncompiled and the full native GraphRecKit/declaration fold remains open.
+
+The first authorized Table21 build admission stopped before any compiler at
+5,530,096 KiB actually free / 76%, below the unchanged 6-GiB floor. Its exact
+stderr and no-launch report are preserved. After a substantive root proof batch,
+a separate external raw observation reported 7,061,280 KiB / 76%; this earlier
+observation is not substituted for the helper's later authoritative checks.
+The unchanged builder then completed its three control-only compiles with actual
+exit 0 and empty/reaped process groups, in 0.200 / 0.197 / 0.198 seconds. Their
+peaks were 1,840 / 2,640 / 2,736 KiB and minimum actually free memory was
+6,796,496 KiB. Build receipt SHA256
+`f50d488a8f1b96666b7b55583bdd7feca514e0e619e3cddc0b94b417f6a80bad`
+and all raw output/object metadata are archived.
+
+Root independently reviewed and released the separate Table21 warm proposal
+SHA256 `21972bb22e3c33580c5f3716847e1003c582ed019f8b7b2fd5294acc42506125`,
+runner `041005fe94490097b4b0d27488505423f1c98428a16fea51f9d942ec6b90e8e0`.
+The replay passed in 16.578 seconds with 45,840-KiB peak new-group RSS and
+minimum 6,665,808 KiB actually free / 76%. Its complete 3,428-byte request used
+seven bounded writes. Target87004 actually exited/reaped and helper exited 0;
+old parent77581 returned READY and new parent87910 (birth Wed Dec 2 09:45:52
+2026) is verified idle with 223 units. All 122 exports passed explicit empty
+hypothesis and free-conclusion-variable checks, with exactly three source axioms.
+No cleanup signal, guard stop or exception occurred. Exact receipt SHA256
+`d15f8fcc246707dbfce20e314968913469e9fa4dc2ff58cabf0c2ea88fe64243`
+is archived with its target log, structural ledger, request, child identity,
+baseline, origin and initial new-session log.
+
+Read-only endpoint review SHA256
+`7131f6e1a6627a2ed72e704b7f5f689f9f22218280138a42b1ec73199f030a33`
+rechecks all 1,772 proposal pins, 63 original artifacts, 24 loaded objects,
+17,940 self/import CRC comparisons, direct-frees auditor, complete writer ledger,
+resource extrema and six native idle parents. A separate raw structural decoder
+rechecks all 122 exact conclusions with eleven pure regression cases and finds
+no free variables; its report SHA256 is
+`6076357c2835bf2e586de8f26641821fcdc6bdf978419410eeff3d75dcad7ceb`.
+This does not compare new structural conclusions to historical encoded conclusions.
+Independent root endpoint acceptance and exact package save remain pending.
+All six native and 48 Linux parents are retained. Only the sealed table-law
+dependency slice has been replayed; fresh available-history entry/table, the
+accepted-pass graph law, actual GraphRecKit and declaration fold remain open.
