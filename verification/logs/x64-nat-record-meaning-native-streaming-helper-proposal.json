@@ -1,0 +1,94 @@
+{
+  "status": "Proposed only; this new helper has not executed in any mode and no compiler launched. Independent review/release required.",
+  "original_helper": "/tmp/x64-nat-record-meaning-native-firstcheck.py",
+  "original_helper_sha256": "6bd22048b0c01c618fde7c628b5d5a631a73eeadaa7e97a8acb992d1a7de5529",
+  "proposed_helper": "/tmp/x64-nat-record-meaning-native-firstcheck-streaming.py",
+  "proposed_helper_sha256": "716f61a6cf5a22fcb99232b6d1781dd65871b51ec9d96acaa7d1d6024c935c5c",
+  "original_proposal": "/tmp/x64-nat-record-meaning-native-firstcheck-proposal.json",
+  "original_proposal_sha256": "27748140730479eb51efbfe0d08858713f3a223a56a14802637c6ae54e256b78",
+  "exact_diff": "--- x64-nat-record-meaning-native-firstcheck.py\n+++ x64-nat-record-meaning-native-firstcheck-streaming.py\n@@ -11,7 +11,9 @@\n MODULES = ['AguaLNamedVectorPrefix', 'AguaCheckerNatOpNamesNamed', 'AguaCheckerNatDivModNamesNamed', 'AguaCheckerSliceHas', 'AguaLNatRecordTail', 'AguaCheckerNatRecordEntry', 'AguaCheckerNatRecordSource']\n LIMITS = {'seconds': 45, 'rss_kib': 1258291, 'host_actually_free_kib': 2097152,\n           'host_memory_free_percentage': 20, 'sampling_seconds': 0.05}\n-sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()\n+def sha(path):\n+    with path.open('rb') as stream:\n+        return hashlib.file_digest(stream, 'sha256').hexdigest()\n \n def memory():\n     text = subprocess.check_output(['/usr/bin/vm_stat'], text=True)\n",
+  "unchanged_fields": [
+    "verify input sets and each SHA256 comparison",
+    "source theorem statements",
+    "compiler/runtime/environment",
+    "preflight cap+floor and percentage",
+    "per-module45s/1258291KiB/2097152KiB/20%monitor",
+    "strictps sampling and finally terminate/reap",
+    "attempt preservation and stop-on-failure"
+  ],
+  "remaining_targets": [
+    "AguaCheckerNatRecordEntry",
+    "AguaCheckerNatRecordSource"
+  ],
+  "current_remaining_source_hashes": {
+    "AguaCheckerNatRecordEntry": "cf7e754aaf46493aeec85af2d79be0b64a3f9d8315463554839a86f308595220",
+    "AguaCheckerNatRecordSource": "2de5a201666e3744642284d618df7fb40bb8aad908eba9e6ddc826bdfea1a581"
+  },
+  "metadata_inventory": {
+    "scope": "Read-only metadata/stat inventory of current unchanged firstcheck verify inputs; file contents were not hashed again and no compiler launched.",
+    "input_count_with_duplicates": 18536,
+    "unique_path_count": 18533,
+    "total_bytes_with_duplicates": 1389990784,
+    "largest_read_bytes_allocation": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/lib/rocq-runtime/rocqworker_with_drop",
+      "bytes": 72925519
+    },
+    "largest_inputs": [
+      {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/lib/rocq-runtime/rocqworker_with_drop",
+        "bytes": 72925519
+      },
+      {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/lib/rocq-runtime/rocqworker.byte",
+        "bytes": 43484440
+      },
+      {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocaml",
+        "bytes": 25726917
+      },
+      {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/dune",
+        "bytes": 22364280
+      },
+      {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/lib/rocq-runtime/rocqworker",
+        "bytes": 20449472
+      },
+      {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlopt",
+        "bytes": 14180592
+      },
+      {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlopt.opt",
+        "bytes": 14180592
+      },
+      {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamldoc.opt",
+        "bytes": 13354272
+      },
+      {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlobjinfo",
+        "bytes": 11791968
+      },
+      {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlobjinfo.opt",
+        "bytes": 11791968
+      },
+      {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlc",
+        "bytes": 11282120
+      },
+      {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlc.opt",
+        "bytes": 11282120
+      }
+    ],
+    "metadata_process_peak_rss_kib": 48944,
+    "prior_checkpoint_sha256": "e743471a3627e953eff435631f6a7149eea1ed65f5cdd3dd71b937882da412fd",
+    "fixed_prelaunch_required_actually_free_kib": 3355443,
+    "prior_measurement": "verification/logs/x64-nat-pins-meaning-native-review-memory-investigation.json"
+  },
+  "file_digest_local_signature": "(fileobj, digest, /, *, _bufsize=262144)",
+  "file_digest_implementation_sha256": "0a39aeee101bac9581a8baa130cbc357d1ffb38580ce5e4fca39b51c3617844c",
+  "claim_limit": "Streaming bounds the temporary Python hash buffer; it still reads the same files and is not an established remedy for the host actual-free-pages drop. The earlier measured255008KiB Python peak and current largest72925519-byte input do not explain a roughly4GiB free-page change by themselves. No fresh full verification pass or retained-cache manipulation was performed during root proof work."
+}
