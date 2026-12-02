@@ -1,0 +1,33 @@
+{
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceSchedulerControlledLockedRead",
+    "SourcePromiseCallerLockedRead",
+    "SourceParallelRuntimeReadMachine",
+    "SourceParallelReadClaims",
+    "SourceParallelReadReferences"
+  ],
+  "files": {
+    "rocq/SourceSchedulerControlledLockedRead.v": "2df3ddc19e2f23f4cdfe4e3b5d030b89b048a775105b07779e78617f89f5e968",
+    "rocq/SourcePromiseCallerLockedRead.v": "d61cf9e0966b47368f274c8d4298da7a02e1bad18e37b6ec775542b70e9bf90d",
+    "rocq/SourceParallelRuntimeReadMachine.v": "c8d68ffe768d95d920c67c354f8cc0e84c071b29ba2567533c14f24962e2ad9a",
+    "rocq/SourceParallelReadClaims.v": "b72f9e9cc1158c0ecdcead4f01927d61305a4783108ee9f5d7f3e280041bd738",
+    "rocq/SourceParallelReadReferences.v": "9f19599737a46a8dd90d3722d73d8ccf6988a44cc14ad9cebd12044cc82a4cce",
+    "verification/logs/rocq-controlled-locked-read-native-kernel.py": "746a8f613c8ce1338e09dd0307fe9daf3353ba670b6b8e8184ab6ec9fe9b384c"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-controlled-locked-read-firstcheck.log",
+  "scope": "Five modules extend the common parallel runtime with the actual selected locked deferred-count read, including its explicit pure program-entry boundary. The new completed read derives physical scheduler validity, preserves pending record-call ownership and publication records, and preserves promise-claim and typed stop/statistics invariants. Every previous runtime trace embeds into the extension; the read is not asserted to be a trace of the older queue grammar, whose active protocol admits ReadCount only in free-mutex mode. A held-mutex guard selects the new runtime step. Source nextReady idle selection, wait/reacquire composition, full worker task PCs, initialization and epilogue/drain, parser/cached production linkage and ISA/native artifact correspondence remain open. This target-only audit reuses exact prior audited dependencies; a final fresh recursive audit is required. full_port_complete remains false.\n",
+  "full_port_complete": false,
+  "audit": "All5 new modules independently kernel-checked with exact4313-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4318,
+    "new_targets": 5,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-controlled-locked-read-closure-checkpoint.json"
+  }
+}
