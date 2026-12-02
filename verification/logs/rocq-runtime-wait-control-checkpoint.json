@@ -1,0 +1,38 @@
+{
+  "recorded_utc": "2026-12-02T08:01:49.679368+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceParallelRuntimeWaitPrimitives",
+    "SourceParallelRuntimeWaitControl",
+    "SourceParallelRuntimeWaitReceipt",
+    "SourceParallelRuntimeTraceCut",
+    "SourceParallelRuntimeWaitState"
+  ],
+  "files": {
+    "rocq/SourceParallelRuntimeWaitPrimitives.v": "60b2087019ab239afa9cf712aab071ccc76b7f9fb01899a6ee3531b51c6b9b3e",
+    "rocq/SourceParallelRuntimeWaitControl.v": "69c1650a24e073cc440fd09a707053ed6064f15102bf06c8357f7d0b7c87b29d",
+    "rocq/SourceParallelRuntimeWaitReceipt.v": "6698bd941082753f5e69521dc5975e6987f848ffabcf18771834947fe32ef68c",
+    "rocq/SourceParallelRuntimeTraceCut.v": "b002eae93886cea69188755d029ed73d701f7b7ca8c73ed558d7ba359d1b2460",
+    "rocq/SourceParallelRuntimeWaitState.v": "cf4cb321e148a3655be093cf189407e81029bef6bb5866e6b7996ccf3fb282d2"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "scope": "Literal waitDone now executes its array test, first read, clock, waiting-reference write, mutex acquisition, repeated read/sleep/reacquire, unlock/reset, final clock and exact counter callback in the same dynamic runtime as installation. Every returning packet is traced to an actual returned record read in that execution, which gives the existing checker receipt and exact worker result from an initialized history. The publishing worker behind that read also supplies own-slot availability, retained through return accounting, so a returning wait advances the resolved prefix without an independent publication certificate. Actual environmental shared steps while blocked remain explicit and must be selected by the enclosing source task PCs; no fairness, termination or successful wakeup is assumed. Full commit/report and worker nextReady/task loops, marking/native heap effects, initialization/stop/exception/cleanup/drain, remaining HOL joins, con-agua actual artifact refinement and final fresh recursive audits remain open. Original foundation hypotheses are unchanged; full_port_complete remains false.",
+  "transcription_files": {
+    "verification/logs/rocq-runtime-wait-state-stopped-attempt01.v": "3eca094d932c19784516b18327710bd1472faf8824fb71155aa3086da46be7b5",
+    "verification/logs/rocq-runtime-wait-state-stopped-attempt01.log": "6c14977d72380bc761eddc558fedfc52825cf8b56bdccad069de04d9f1783ce4",
+    "verification/logs/rocq-runtime-wait-state-stopped-attempt01.json": "d20f9d8dd347781f2aec7d68c1e9ad0b4c46f0cd5da63cf054990ac2493996a9",
+    "verification/logs/rocq-runtime-wait-control-alias-refinement.json": "d29008d6a6d6dafc8a0db96f0197c3785740c95b19a4f93ada430fc780436b48"
+  },
+  "acceptance": "Independent audit of all five targets with exact4179 prior pairs and703 Linux libraries required; final fresh recursive audit remains.",
+  "audit": "All5 new modules independently kernel-checked with exact4179-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4184,
+    "new_targets": 5,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-runtime-wait-control-closure-checkpoint.json"
+  }
+}
