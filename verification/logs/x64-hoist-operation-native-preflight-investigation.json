@@ -1,0 +1,127 @@
+{
+  "scope": "Read-only JSON/stat/static-source inspection. No full identity rehash, compiler, checker, or memory/cache manipulation performed. This does not reproduce or establish the cause of past low-free readings.",
+  "helper_sha256": "c45639a428dfebc02cd5875cc62d948973462f9588bd0f6337654860e4a64370",
+  "prior_checkpoint_sha256": "c0cee171eedbe4ddd680829e33937187cbcd8c7ba4aaaeaaeaf1006e8e7aa891",
+  "read_groups_in_execution_order": {
+    "prior_json": {
+      "reads": 1,
+      "bytes": 2076993
+    },
+    "prior_source_object_pairs": {
+      "reads": 10320,
+      "bytes": 251887422
+    },
+    "frozen_prior_inputs": {
+      "reads": 3879,
+      "bytes": 500632751
+    },
+    "runtime_json": {
+      "reads": 1,
+      "bytes": 809935
+    },
+    "runtime_hashes": {
+      "reads": 3705,
+      "bytes": 592045431
+    },
+    "linux_library_hashes": {
+      "reads": 703,
+      "bytes": 45298237
+    },
+    "configuration": {
+      "reads": 2,
+      "bytes": 2374650
+    },
+    "current_source": {
+      "reads": 1,
+      "bytes": 4042
+    }
+  },
+  "total_bytes_with_duplicates": 1395129461,
+  "read_count_with_duplicates": 18612,
+  "unique_paths": 18609,
+  "largest_inputs": [
+    {
+      "group": "runtime_hashes",
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/lib/rocq-runtime/rocqworker_with_drop",
+      "bytes": 72925519
+    },
+    {
+      "group": "runtime_hashes",
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/lib/rocq-runtime/rocqworker.byte",
+      "bytes": 43484440
+    },
+    {
+      "group": "runtime_hashes",
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocaml",
+      "bytes": 25726917
+    },
+    {
+      "group": "runtime_hashes",
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/dune",
+      "bytes": 22364280
+    },
+    {
+      "group": "runtime_hashes",
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/lib/rocq-runtime/rocqworker",
+      "bytes": 20449472
+    },
+    {
+      "group": "runtime_hashes",
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlopt",
+      "bytes": 14180592
+    },
+    {
+      "group": "runtime_hashes",
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlopt.opt",
+      "bytes": 14180592
+    },
+    {
+      "group": "runtime_hashes",
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamldoc.opt",
+      "bytes": 13354272
+    },
+    {
+      "group": "runtime_hashes",
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlobjinfo",
+      "bytes": 11791968
+    },
+    {
+      "group": "runtime_hashes",
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlobjinfo.opt",
+      "bytes": 11791968
+    },
+    {
+      "group": "runtime_hashes",
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlc",
+      "bytes": 11282120
+    },
+    {
+      "group": "runtime_hashes",
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlc.opt",
+      "bytes": 11282120
+    }
+  ],
+  "streaming_hash_buffer_bytes": 262144,
+  "metadata_json_allocations_bytes": {
+    "prior": 2076993,
+    "provenance": 809935,
+    "configuration": 5082
+  },
+  "inventory_process_peak_rss_kib": 48976,
+  "prelaunch_order": [
+    "verify prior JSON, 5160 source/object pairs, frozen inputs, provenance/runtime hashes and 703 library objects",
+    "configuration reads 5082-byte saved environment proposal and rehashes native compiler",
+    "sha of current proof source, copy source to unique attempt snapshot and mutable work source",
+    "memory(): vm_stat captured first, then memory_pressure -Q captured, then pair returned",
+    "assert actually-free>=3355443KiB, then percentage>=20",
+    "ps monitor self-preflight, log open, then compiler Popen"
+  ],
+  "evidence_limitations": [
+    "The failed guard value itself was not recorded by the unchanged helper; its assertion proves only that the captured vm_stat-derived free value was below3355443KiB.",
+    "The percentage sample comes after the actual-free sample; neither pair nor post-exit snapshot is atomic.",
+    "Post-exit diagnostics ran in separate processes later. Their8-9GiB readings cannot establish which intervening operation caused the change.",
+    "Python streaming hashes use a262144-byte buffer; the full1.4GB read volume can affect OS caching, but no cache causality is established by these stat observations.",
+    "No live RSS measurement of either stopped helper was captured. Current stat-process RSS cannot be substituted for it."
+  ],
+  "possible_next_observation": "In a separately reviewed helper, persist raw preflight vm_stat/pressure values and self RSS before the unchanged assertions, under unique nonoverwriting filenames. This improves observation only, does not change admission/limits or guarantee success."
+}
