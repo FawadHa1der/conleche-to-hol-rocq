@@ -4249,6 +4249,23 @@ coqc -R . ConLeche SourceSchedulerReleaseControlCounter.v
 coqc -R . ConLeche SourceSchedulerReleaseControlReply.v
 coqc -R . ConLeche SourceSchedulerReleaseControlIteration.v
 coqc -R . ConLeche SourceSchedulerReleaseControlCollection.v
+coqc -R . ConLeche SourceSchedulerReleaseQueueTrace.v
+coqc -R . ConLeche SourceSchedulerReleaseQueueCountTicks.v
+coqc -R . ConLeche SourceSchedulerReleaseQueueLock.v
+coqc -R . ConLeche SourceSchedulerReleaseQueueNotify.v
+coqc -R . ConLeche SourceSchedulerReleaseQueueTreeTicks.v
+coqc -R . ConLeche SourceSchedulerReleaseQueueCountProgress.v
+coqc -R . ConLeche SourceSchedulerReleaseQueueEntry.v
+coqc -R . ConLeche SourceSchedulerReleaseQueueTreeProgress.v
+coqc -R . ConLeche SourceSchedulerReleaseQueueUnlock.v
+coqc -R . ConLeche SourceSchedulerReleaseQueueTree.v
+coqc -R . ConLeche SourceSchedulerReleaseQueueWrite.v
+coqc -R . ConLeche SourceSchedulerReleaseQueueCritical.v
+coqc -R . ConLeche SourceSchedulerReleaseQueueEnqueue.v
+coqc -R . ConLeche SourceSchedulerReleaseQueueCollected.v
+coqc -R . ConLeche SourceSchedulerReleaseControlComplete.v
+coqc -R . ConLeche SourcePromiseCallerReleaseControlled.v
+coqc -R . ConLeche SourcePromiseInstallerControlledTail.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8441,6 +8458,23 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceSchedulerReleaseControlCounter \
   ConLeche.SourceSchedulerReleaseControlReply \
   ConLeche.SourceSchedulerReleaseControlIteration \
-  ConLeche.SourceSchedulerReleaseControlCollection
+  ConLeche.SourceSchedulerReleaseControlCollection \
+  ConLeche.SourceSchedulerReleaseQueueTrace \
+  ConLeche.SourceSchedulerReleaseQueueCountTicks \
+  ConLeche.SourceSchedulerReleaseQueueLock \
+  ConLeche.SourceSchedulerReleaseQueueNotify \
+  ConLeche.SourceSchedulerReleaseQueueTreeTicks \
+  ConLeche.SourceSchedulerReleaseQueueCountProgress \
+  ConLeche.SourceSchedulerReleaseQueueEntry \
+  ConLeche.SourceSchedulerReleaseQueueTreeProgress \
+  ConLeche.SourceSchedulerReleaseQueueUnlock \
+  ConLeche.SourceSchedulerReleaseQueueTree \
+  ConLeche.SourceSchedulerReleaseQueueWrite \
+  ConLeche.SourceSchedulerReleaseQueueCritical \
+  ConLeche.SourceSchedulerReleaseQueueEnqueue \
+  ConLeche.SourceSchedulerReleaseQueueCollected \
+  ConLeche.SourceSchedulerReleaseControlComplete \
+  ConLeche.SourcePromiseCallerReleaseControlled \
+  ConLeche.SourcePromiseInstallerControlledTail
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
