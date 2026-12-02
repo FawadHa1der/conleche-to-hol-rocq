@@ -1,0 +1,97 @@
+{
+  "status": "Prelaunch memory guard stopped; helper exited1; no compiler Popen reached",
+  "compiler_launched": false,
+  "guard_unchanged": true,
+  "helper": "/private/tmp/x64-frontend-prepare-entry-native-firstcheck.py",
+  "helper_sha256": "e85e7aefb1b7ee475da40c23d4910178bc7bf772c4f5e847a405762d1247ee87",
+  "proposal": "/tmp/x64-frontend-prepare-entry-native-firstcheck-proposal.json",
+  "proposal_sha256": "ac18cade1bb16aba9b518e608a089a9f80c20cd1f8dbb2acfac24d919d944bcf",
+  "raw_observation": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-frontend-prepare-entry-firstchecks/prelaunch-observations/AguaCheckerFrontendHoistFrame-sample001.json",
+  "raw_observation_sha256": "8d9edce31bbf60e0de9c1b622341679b20b5758d549ab4beec3de79b070de9fb",
+  "observation": {
+    "scope": "Observation before unchanged prelaunch assertions. No compiler has been launched.",
+    "module": "AguaCheckerFrontendHoistFrame",
+    "source_sha256": "db6d670b7bb8a037a07f7379ddafe2b98acf34ecf6bea9c7a7b4e907a97fbbc7",
+    "helper_path": "/private/tmp/x64-frontend-prepare-entry-native-firstcheck.py",
+    "helper_sha256": "e85e7aefb1b7ee475da40c23d4910178bc7bf772c4f5e847a405762d1247ee87",
+    "helper_pid": 77664,
+    "memory_sample": {
+      "vm_stat_command": [
+        "/usr/bin/vm_stat"
+      ],
+      "vm_stat_raw": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4164.\nPages active:                                 391907.\nPages inactive:                               704549.\nPages speculative:                            293356.\nPages throttled:                                   0.\nPages wired down:                             226956.\nPages purgeable:                                1509.\n\"Translation faults\":                     4344955531.\nPages copy-on-write:                       228688496.\nPages zero filled:                        2440577184.\nPages reactivated:                         371711946.\nPages purged:                                9440484.\nFile-backed pages:                           1080035.\nAnonymous pages:                              309777.\nPages stored in compressor:                  1508642.\nPages occupied by compressor:                 678358.\nDecompressions:                            208157148.\nCompressions:                              243043401.\nPageins:                                   172305429.\nPageouts:                                     338898.\nSwapins:                                       48733.\nSwapouts:                                      86248.\n",
+      "vm_stat_started": {
+        "unix_seconds": 1796237730.334311,
+        "monotonic_seconds": 191683.77781675
+      },
+      "vm_stat_finished": {
+        "unix_seconds": 1796237730.33713,
+        "monotonic_seconds": 191683.780635041
+      },
+      "page_size_bytes": 16384,
+      "free_pages": 4164,
+      "host_actually_free_kib": 66624,
+      "memory_pressure_command": [
+        "/usr/bin/memory_pressure",
+        "-Q"
+      ],
+      "memory_pressure_raw": "The system has 38654705664 (2359296 pages with a page size of 16384).\nSystem-wide memory free percentage: 60%\n",
+      "memory_pressure_started": {
+        "unix_seconds": 1796237730.3372748,
+        "monotonic_seconds": 191683.780779875
+      },
+      "memory_pressure_finished": {
+        "unix_seconds": 1796237730.3394392,
+        "monotonic_seconds": 191683.78294425
+      },
+      "host_memory_free_percentage": 60,
+      "timing_scope": "Command start/end brackets, not atomic snapshots; vm_stat is sampled first."
+    },
+    "self_rss_command": [
+      "/bin/ps",
+      "-o",
+      "rss=",
+      "-p",
+      "77664"
+    ],
+    "self_rss_started": {
+      "unix_seconds": 1796237730.339521,
+      "monotonic_seconds": 191683.783026541
+    },
+    "self_rss_finished": {
+      "unix_seconds": 1796237730.341884,
+      "monotonic_seconds": 191683.785389125
+    },
+    "self_rss_exit": 0,
+    "self_rss_raw_stdout": " 35584\n",
+    "self_rss_raw_stderr": "",
+    "self_current_rss_kib": 35584,
+    "self_peak_rss_kib": 35584,
+    "rss_scope": "Darwin ps current helper RSS and getrusage peak helper RSS; neither is compiler RSS.",
+    "unchanged_limits": {
+      "seconds": 45,
+      "rss_kib": 1258291,
+      "host_actually_free_kib": 2097152,
+      "host_memory_free_percentage": 20,
+      "sampling_seconds": 0.05
+    },
+    "required_prelaunch_actually_free_kib": 3355443,
+    "captured_free_meets_floor": false,
+    "captured_percentage_meets_floor": true
+  },
+  "unlaunched_source_snapshot": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-frontend-prepare-entry-firstchecks/AguaCheckerFrontendHoistFrame-attempt01.v",
+  "unlaunched_source_snapshot_sha256": "db6d670b7bb8a037a07f7379ddafe2b98acf34ecf6bea9c7a7b4e907a97fbbc7",
+  "helper_exit_code": 1,
+  "actual_exit_evidence": "exec session14689 returned exit_code1 at unchanged prelaunch cap plus floor assertion, line120 before Popen",
+  "no_process_check": {
+    "command": [
+      "/bin/ps",
+      "-axo",
+      "pid=,ppid=,stat=,command="
+    ],
+    "match_scope": "Exact ten candidate module filenames in coqc/rocqworker commands or this helper; unrelated root proof processes excluded.",
+    "matching_compiler_or_helper_commands": [],
+    "unix_seconds": 1796237782.485905
+  },
+  "full_port_complete": false
+}

@@ -1,0 +1,53 @@
+{
+  "status": "Proposed direct AguaLArenaMemory Require/Import repair; source statement and proof bodies unchanged; no retry launched.",
+  "module": "AguaCheckerLoadedFrontendPrepareResources",
+  "helper_sha256": "e85e7aefb1b7ee475da40c23d4910178bc7bf772c4f5e847a405762d1247ee87",
+  "original_proposal_sha256": "ac18cade1bb16aba9b518e608a089a9f80c20cd1f8dbb2acfac24d919d944bcf",
+  "original_source_sha256": "3179d3624ba2fdf12aa9a3e629547d6d063185a2f830243229fa4ef2c01c3eac",
+  "repaired_source_sha256": "bc66e32d355545c1db186e745694095e80b1413eea00ee0fd35c1fbd0ed362df",
+  "source_diff": "--- AguaCheckerLoadedFrontendPrepareResources-attempt01.v\n+++ AguaCheckerLoadedFrontendPrepareResources.v\n@@ -1,5 +1,5 @@\n From Stdlib Require Import Lists.List Strings.String ZArith.ZArith.\n-From ConLeche Require Import Frontend X64Words AguaL AguaLAbiInitialHeap AguaLCapacityStage AguaLPresizeTables\n+From ConLeche Require Import Frontend X64Words AguaL AguaLArenaMemory AguaLAbiInitialHeap AguaLCapacityStage AguaLPresizeTables\n  AguaLArenaMemoLayout AguaLArenaMemoRelation AguaLArenaProtectedMemos AguaLArenaNameLevelState AguaLArenaNameGraphExtension\n  AguaLHoistInitialMemos AguaLHoistMemoRelation AguaLHoistSeenMeaning AguaLPrepareHoistFrame AguaLRomNamesPins\n  AguaLFrontEightSourceState AguaLFrontTenSourceState AguaLFrontInitialLiteralGraph AguaLFrontResetState\n@@ -8,7 +8,7 @@\n  AguaCheckerTable AguaCheckerCapacityStage AguaCheckerPinStage AguaCheckerReservedNameValues\n  AguaCheckerSourceProgram AguaCheckerReservedLoadedFrontendPins AguaCheckerReservedHoistMemoFrame AguaCheckerFrontendHoistFrame\n  AguaCheckerBuiltinUserFrontendMarked.\n-Import ListNotations X64Words AguaL AguaLAbiInitialHeap AguaLCapacityStage AguaLPresizeTables\n+Import ListNotations X64Words AguaL AguaLArenaMemory AguaLAbiInitialHeap AguaLCapacityStage AguaLPresizeTables\n  AguaLArenaMemoLayout AguaLArenaMemoRelation AguaLArenaProtectedMemos AguaLArenaNameLevelState AguaLArenaNameGraphExtension\n  AguaLHoistInitialMemos AguaLHoistMemoRelation AguaLHoistSeenMeaning AguaLRomNamesPins\n  AguaLFrontEightSourceState AguaLFrontTenSourceState AguaLFrontInitialLiteralGraph AguaLFrontResetState\n",
+  "generator": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/x64/frontend_preparation_resources_checker.py",
+  "original_generator_sha256": "f0051f33b4d92eaaf861886bba50282089f5578f5aafb5d3ef7114f1ef718f49",
+  "repaired_generator_sha256": "ecccd996bb374988bb67d97292ddff8beffc65fcfd0e0a8e95116959b85d15b5",
+  "generator_diff": "--- proposed-generator.py\n+++ frontend_preparation_resources_checker.py\n@@ -15,7 +15,7 @@\n   'split;[rewrite Bytes;exact(PBytes 243%nat)|rewrite(checker_frontend_marker userFuel ready values final User);exact Count].')\n \n TEXT=r'''From Stdlib Require Import Lists.List Strings.String ZArith.ZArith.\n-From ConLeche Require Import Frontend X64Words AguaL AguaLAbiInitialHeap AguaLCapacityStage AguaLPresizeTables\n+From ConLeche Require Import Frontend X64Words AguaL AguaLArenaMemory AguaLAbiInitialHeap AguaLCapacityStage AguaLPresizeTables\n  AguaLArenaMemoLayout AguaLArenaMemoRelation AguaLArenaProtectedMemos AguaLArenaNameLevelState AguaLArenaNameGraphExtension\n  AguaLHoistInitialMemos AguaLHoistMemoRelation AguaLHoistSeenMeaning AguaLPrepareHoistFrame AguaLRomNamesPins\n  AguaLFrontEightSourceState AguaLFrontTenSourceState AguaLFrontInitialLiteralGraph AguaLFrontResetState\n@@ -24,7 +24,7 @@\n  AguaCheckerTable AguaCheckerCapacityStage AguaCheckerPinStage AguaCheckerReservedNameValues\n  AguaCheckerSourceProgram AguaCheckerReservedLoadedFrontendPins AguaCheckerReservedHoistMemoFrame AguaCheckerFrontendHoistFrame\n  AguaCheckerBuiltinUserFrontendMarked.\n-Import ListNotations X64Words AguaL AguaLAbiInitialHeap AguaLCapacityStage AguaLPresizeTables\n+Import ListNotations X64Words AguaL AguaLArenaMemory AguaLAbiInitialHeap AguaLCapacityStage AguaLPresizeTables\n  AguaLArenaMemoLayout AguaLArenaMemoRelation AguaLArenaProtectedMemos AguaLArenaNameLevelState AguaLArenaNameGraphExtension\n  AguaLHoistInitialMemos AguaLHoistMemoRelation AguaLHoistSeenMeaning AguaLRomNamesPins\n  AguaLFrontEightSourceState AguaLFrontTenSourceState AguaLFrontInitialLiteralGraph AguaLFrontResetState\n",
+  "retained_failed_attempts": {
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-frontend-prepare-entry-firstchecks/AguaCheckerLoadedFrontendPrepareResources-attempt01.v": "3179d3624ba2fdf12aa9a3e629547d6d063185a2f830243229fa4ef2c01c3eac",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-frontend-prepare-entry-firstchecks/AguaCheckerLoadedFrontendPrepareResources-attempt01.log": "cdae7527d715b356774f6a22e79fd0176e5a444a6a4a977503181d9456aa0874",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-frontend-prepare-entry-firstchecks/AguaCheckerLoadedFrontendPrepareResources-attempt01.json": "533254cf6f46be6c42d25ecb05e125fe3b7fac91ced77ef0e0614e5d58901555"
+  },
+  "seven_successful_pairs": {
+    "AguaCheckerBuiltinUserFrontendMarked": {
+      "source_sha256": "a40310554e8673a5112ff29db0bf1dd536ed2b40bd067b146111fb6779175190",
+      "object_sha256": "f9d080bd8846082add523328db9a078c304bdf6ef82f91eec3188b3d1e87934c"
+    },
+    "AguaCheckerFrontendHoistFrame": {
+      "source_sha256": "db6d670b7bb8a037a07f7379ddafe2b98acf34ecf6bea9c7a7b4e907a97fbbc7",
+      "object_sha256": "4088c6616928f055ea636f88831543bf58f5fb271b5c7fd1d7f959253f894ef0"
+    },
+    "AguaCheckerFrontendPreludeMarker": {
+      "source_sha256": "b4e4410aa7a2406ee7611266b8c7b4d70b52c9ab4cf27ed972451cd960f1e186",
+      "object_sha256": "3a605f32d169548e27f0d484c366be3bbf266db3bf4339f375261b69348f15df"
+    },
+    "AguaCheckerReservedFrontendReadyPins": {
+      "source_sha256": "110ee2af26d290a432a664bd027b7cc75690937141b598f524ea574388cf59e2",
+      "object_sha256": "558fca40f67920017b611feca2c290222457d91a6c6f0ad68d72e3b3e338574f"
+    },
+    "AguaCheckerReservedHoistMemoFrame": {
+      "source_sha256": "95822cef663acea23735cbbb14cdf064e584b89a4e0f6c7a246646cb48e13d76",
+      "object_sha256": "9b349f4bb4b4cc125f47b21c6f1b827d02ba5f6bbc6794af3113f14db135b4f5"
+    },
+    "AguaCheckerReservedLoadedFrontendPins": {
+      "source_sha256": "9e335dc71378d63fdbcd173e5b0aabf7575a700cf1977e6caf812e72ac347eab",
+      "object_sha256": "1bc8e873b066f1e9be3b709642c2cd351dfdf25192560e2c46f7140afea6c039"
+    },
+    "AguaLHoistInitialMemos": {
+      "source_sha256": "54ffa270a96dcb4243618152569826383fcddbdde9b62c2cc31dda2e9b48634a",
+      "object_sha256": "f0a329aa2f0654678485d4d96262152bd16bc41bd8b4f6c5443db97bc81a7055"
+    }
+  },
+  "two_unattempted_sources_unchanged": {
+    "AguaCheckerEntryFrontendPrepareResources": "77f2e237b94f851fa7d9d214e894281af8590fc09a383741cec89c462352977f",
+    "AguaCheckerEntryPreparedSource": "cb7152b004f55fbcba7afcaed1862500fb068b45a1c6f1b752499f54b8945d5b"
+  },
+  "full_port_complete": false
+}

@@ -1,0 +1,37 @@
+{
+  "status": "Proposed direct ZArith import repair only; no retry launched. All theorem statements/proofs and other nine sources unchanged.",
+  "helper_sha256": "e85e7aefb1b7ee475da40c23d4910178bc7bf772c4f5e847a405762d1247ee87",
+  "proposal_sha256": "ac18cade1bb16aba9b518e608a089a9f80c20cd1f8dbb2acfac24d919d944bcf",
+  "module": "AguaCheckerFrontendPreludeMarker",
+  "original_source_sha256": "0ca55f4ceeb2a09ea049c39ee7d3af35c16cc2e1ba996072c11699bd650b49a1",
+  "repaired_source_sha256": "b4e4410aa7a2406ee7611266b8c7b4d70b52c9ab4cf27ed972451cd960f1e186",
+  "source_diff": "--- attempt01.v\n+++ AguaCheckerFrontendPreludeMarker.v\n@@ -1,4 +1,4 @@\n-From Stdlib Require Import Lists.List Strings.String Bool.Bool.\n+From Stdlib Require Import Lists.List Strings.String Bool.Bool ZArith.ZArith.\n From ConLeche Require Import X64Words AguaL AguaLArenaMemory AguaLProtectedControlCell AguaCheckerSourceProgram.\n Import ListNotations X64Words AguaL AguaLArenaMemory.\n Open Scope string_scope.\n",
+  "generator": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/x64/frontend_hoist_frame_checker.py",
+  "original_generator_sha256": "69d8985bc9a02fa6148efcb0adc4b108fafacb48dcf622fdd529ed1fde04ae79",
+  "repaired_generator_sha256": "672e80d671cb0926610c85bfca8ec0200770edb93c5a60d387dc9dc4b09c72aa",
+  "generator_diff": "--- proposed-generator.py\n+++ frontend_hoist_frame_checker.py\n@@ -68,7 +68,7 @@\n   for n in children(bodies[pending.pop()]):\n    if n not in selected:selected.add(n);pending.append(n)\n  names=';'.join('\"'+n+'\"'for n in sorted(selected))\n- return f'''From Stdlib Require Import Lists.List Strings.String Bool.Bool.\n+ return f'''From Stdlib Require Import Lists.List Strings.String Bool.Bool ZArith.ZArith.\n From ConLeche Require Import X64Words AguaL AguaLArenaMemory AguaLProtectedControlCell AguaCheckerSourceProgram.\n Import ListNotations X64Words AguaL AguaLArenaMemory.\n Open Scope string_scope.\n",
+  "retained_attempt_artifacts": {
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-frontend-prepare-entry-firstchecks/AguaCheckerFrontendPreludeMarker-attempt01.v": "0ca55f4ceeb2a09ea049c39ee7d3af35c16cc2e1ba996072c11699bd650b49a1",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-frontend-prepare-entry-firstchecks/AguaCheckerFrontendPreludeMarker-attempt01.log": "9d9b9e8630a5a053ea572c83bbc31bd53f22caed5047accc38a5c350026c6d12",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-frontend-prepare-entry-firstchecks/AguaCheckerFrontendPreludeMarker-attempt01.json": "15ce9045f40416cc7b19141f1a460259f481f5b16ec2be8ca1ac8ef83e6422bb"
+  },
+  "successful_pair": {
+    "AguaCheckerFrontendHoistFrame": {
+      "source_sha256": "db6d670b7bb8a037a07f7379ddafe2b98acf34ecf6bea9c7a7b4e907a97fbbc7",
+      "object_sha256": "4088c6616928f055ea636f88831543bf58f5fb271b5c7fd1d7f959253f894ef0",
+      "attempt_json_sha256": "081bdb326a0736e9c4b15d514eedb2b7cb3898f3cba86665cdd71a4d61e7a932"
+    }
+  },
+  "unchanged_other_sources": {
+    "AguaCheckerFrontendHoistFrame": "db6d670b7bb8a037a07f7379ddafe2b98acf34ecf6bea9c7a7b4e907a97fbbc7",
+    "AguaCheckerReservedFrontendReadyPins": "110ee2af26d290a432a664bd027b7cc75690937141b598f524ea574388cf59e2",
+    "AguaCheckerReservedHoistMemoFrame": "95822cef663acea23735cbbb14cdf064e584b89a4e0f6c7a246646cb48e13d76",
+    "AguaLHoistInitialMemos": "54ffa270a96dcb4243618152569826383fcddbdde9b62c2cc31dda2e9b48634a",
+    "AguaCheckerReservedLoadedFrontendPins": "9e335dc71378d63fdbcd173e5b0aabf7575a700cf1977e6caf812e72ac347eab",
+    "AguaCheckerBuiltinUserFrontendMarked": "a40310554e8673a5112ff29db0bf1dd536ed2b40bd067b146111fb6779175190",
+    "AguaCheckerLoadedFrontendPrepareResources": "3179d3624ba2fdf12aa9a3e629547d6d063185a2f830243229fa4ef2c01c3eac",
+    "AguaCheckerEntryFrontendPrepareResources": "77f2e237b94f851fa7d9d214e894281af8590fc09a383741cec89c462352977f",
+    "AguaCheckerEntryPreparedSource": "cb7152b004f55fbcba7afcaed1862500fb068b45a1c6f1b752499f54b8945d5b"
+  },
+  "full_port_complete": false
+}
