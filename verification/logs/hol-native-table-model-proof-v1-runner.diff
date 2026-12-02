@@ -1,0 +1,125 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-fresh-table-inputs-proof-v1.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table-model-proof-v1.py
+@@ -1,10 +1,10 @@
+-"""Review-gated first fresh table-input theorem execution. Never signals the retained parent.
++"""Review-gated first three table-model theorem executions. Never signals the retained parent.
+ The request child must publish its identity and block until host acknowledgment.
+ Both target child PGID and any newly forked warm-parent PGID are monitored;
+ failed attempts terminate only authenticated newly created processes.
+ """
+ from pathlib import Path
+-import argparse,hashlib,json,os,re,signal,stat,subprocess,time,traceback
++import argparse,hashlib,json,os,re,signal,stat,subprocess,time,traceback,tempfile
+ R=Path(__file__).resolve().parents[3];L=R/'port/verification/logs'
+ def sha(p):
+  h=hashlib.sha256()
+@@ -12,7 +12,7 @@
+   for chunk in iter(lambda:f.read(1048576),b''):h.update(chunk)
+  return h.hexdigest()
+ ap=argparse.ArgumentParser();ap.add_argument('--proposal-sha256',required=True);ap.add_argument('--run-reviewed',action='store_true');a=ap.parse_args()
+-P=L/'hol-native-fresh-table-inputs-proof-proposal-v1.json';assert sha(P)==a.proposal_sha256;d=json.loads(P.read_text());assert sha(__file__)==d['runner_sha256']
++P=L/'hol-native-table-model-proof-proposal-v1.json';assert sha(P)==a.proposal_sha256;d=json.loads(P.read_text());assert sha(__file__)==d['runner_sha256']
+ assert d['limits']==dict(seconds=180,group_rss_kib=1048576,host_free_kib=2097152,host_free_percent=20,prelaunch_free_kib=6291456)
+ for p,h in d['pinned_files'].items():assert sha(p)==h,('changed pin',p)
+ 
+@@ -86,6 +86,22 @@
+ assert identity(opid)==old
+ subprocess.run([d['python'],d['old_idle_verifier'],'--checkpoint',d['old_checkpoint'],'--checkpoint-sha256',d['old_checkpoint_sha256']],check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30)
+ subprocess.run([d['python'],d['queue_boundary_verifier']],check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30)
++# Explicit approved13-native/48-terminal preservation gate, after all artifact/endpoint reads.
++# No old61-live observation is substituted for this current readback.
++preservation=d['active_preservation']
++preservation_dir=Path(tempfile.mkdtemp(prefix='conleche-table-model-proof-preservation-'))
++preservation_output=preservation_dir/'readback.json'
++preservation_run=subprocess.run([d['python'],preservation['reviewer'],'--output',str(preservation_output)],
++    stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=240)
++(preservation_dir/'stdoutstderr.log').write_text(preservation_run.stdout)
++print('PRESERVATION READBACK '+json.dumps(dict(exit_code=preservation_run.returncode,
++    report=str(preservation_output),log=str(preservation_dir/'stdoutstderr.log'))),flush=True)
++assert preservation_run.returncode==0,preservation_run.stdout
++assert sha(preservation_output)==preservation['expected_report_sha256']
++preservation_readback=json.loads(preservation_output.read_text())
++assert preservation_readback['native_count']==13 and preservation_readback['linux_terminal_count']==48
++assert preservation_readback['linux_live_count_claimed']==0
++assert any(x['identity']==old and x['baseline_units']==434 for x in preservation_readback['native_parents'])
+ initial=host();assert initial['actual_free_kib']>=6291456 and initial['pressure_free_percent']>=20,initial
+ assert any(x['pgid']==os.getpgrp()for x in rows()),'monitor invisible'
+ if not a.run_reviewed:
+@@ -95,7 +111,9 @@
+ request='\t'.join(d['load_objects'])+'\n';assert hashlib.sha256(request.encode()).hexdigest()==d['request_sha256']
+ (Q/'request.txt').write_text(request)
+ report=dict(status='not_passed',proposal_sha256=a.proposal_sha256,old_parent_identity=old,old_log_offset=offset,request_sha256=d['request_sha256'],
+- limits=d['limits'],old_parent_never_signalled=True,linux_parents_untouched=True,initial_host_sample=initial)
++ limits=d['limits'],old_parent_never_signalled=True,linux_parents_untouched=True,initial_host_sample=initial,
++ preservation_readback=str(preservation_output),preservation_readback_sha256=sha(preservation_output),
++ native_retained_before_request=13,linux_terminal_historical=48,linux_liveness_or_restoration_claim=False)
+ write_state=dict(offset=0,calls=[],events=[]);pipe_buf=os.pathconf(OD/'queue','PC_PIPE_BUF');assert pipe_buf>0
+ child=None;newparent=None;observed={};cleanup=[];discovery_errors=[];samples=[];stop=None;error=None;keep=False;acked=False;sent=False;peak=0;minfree=initial['actual_free_kib'];minpct=initial['pressure_free_percent'];start=time.monotonic()
+ 
+@@ -124,7 +142,7 @@
+    child=record_new(pid,opid);report['child_identity']=child
+  if child is not None and newparent is None:
+   tail=oldlog.read_bytes()[offset:].decode()
+-  started=re.findall(r'^\[NATIVE FRESH TABLE INPUTS SERVER STARTED\] (\d+)\n',tail,re.M)
++  started=re.findall(r'^\[NATIVE TABLE MODEL SERVER STARTED\] (\d+)\n',tail,re.M)
+   assert len(started)<=1
+   pid=None
+   newpidlines=complete_lines(ND/'server.pid',1)
+@@ -200,23 +218,23 @@
+    # File removal and exit/READY publication are distinct source operations.
+    # Absence alone never accepts a replay: wait for the complete old-parent
+    # success boundary and new-parent READY under the same running deadline.
+-   completed=(tail.count('[NATIVE STATIC FOURTH32 CHILD EXIT] 0')==1 and
+-              tail.count('[NATIVE STATIC FOURTH32 PASS]')==1 and
+-              tail.count('[NATIVE STATIC FOURTH32 READY]')==1)
+-   if completed and newparent is not None and (ND/'session.log').exists()and '[NATIVE FRESH TABLE INPUTS READY]'in (ND/'session.log').read_text():break
++   completed=(tail.count('[NATIVE FRESH TABLE INPUTS CHILD EXIT] 0')==1 and
++              tail.count('[NATIVE FRESH TABLE INPUTS PASS]')==1 and
++              tail.count('[NATIVE FRESH TABLE INPUTS READY]')==1)
++   if completed and newparent is not None and (ND/'session.log').exists()and '[NATIVE TABLE MODEL READY]'in (ND/'session.log').read_text():break
+   time.sleep(.1)
+  assert child is not None and newparent is not None and acked
+  tail=oldlog.read_bytes()[offset:].decode();newtext=(ND/'session.log').read_text()
+- assert tail.count('[NATIVE STATIC FOURTH32 READY]')==1 and tail.count('[NATIVE FRESH TABLE INPUTS SERVER STARTED] '+str(newparent['pid']))==1
+- assert tail.count('[NATIVE FRESH TABLE INPUTS ADMITTED] '+str(child['pid'])+' '+d['nonce'])==1
++ assert tail.count('[NATIVE FRESH TABLE INPUTS READY]')==1 and tail.count('[NATIVE TABLE MODEL SERVER STARTED] '+str(newparent['pid']))==1
++ assert tail.count('[NATIVE TABLE MODEL ADMITTED] '+str(child['pid'])+' '+d['nonce'])==1
+  for marker in d['required_fresh_log_markers']:assert tail.count(marker)==1,(marker,tail.count(marker))
+- assert tail.index('[NATIVE FRESH TABLE INPUTS ADMITTED]')<tail.index('[NATIVE FRESH TABLE INPUTS EXPORT AUDIT PASS]')<tail.index('[NATIVE FRESH TABLE INPUTS SERVER STARTED]')<tail.index('[NATIVE STATIC FOURTH32 PASS]')<tail.index('[NATIVE STATIC FOURTH32 CHILD EXIT] 0')<tail.index('[NATIVE STATIC FOURTH32 READY]')
+- exports=re.findall(r'^\[NATIVE FRESH TABLE INPUTS EXPORT\] (\S+) ([0-9a-f]+)$',tail,re.M);assert[n for n,_ in exports]==d['expected_exports']
++ assert tail.index('[NATIVE TABLE MODEL ADMITTED]')<tail.index('[NATIVE TABLE MODEL EXPORT AUDIT PASS]')<tail.index('[NATIVE TABLE MODEL SERVER STARTED]')<tail.index('[NATIVE FRESH TABLE INPUTS PASS]')<tail.index('[NATIVE FRESH TABLE INPUTS CHILD EXIT] 0')<tail.index('[NATIVE FRESH TABLE INPUTS READY]')
++ exports=re.findall(r'^\[NATIVE TABLE MODEL EXPORT\] (\S+) ([0-9a-f]+)$',tail,re.M);assert[n for n,_ in exports]==d['expected_exports']
+  ledger=[]
+  for name,value in exports:
+   b=bytes.fromhex(value);assert b and b.decode();ledger.append(dict(name=name,hypotheses=[],conclusion_hex=value,conclusion_sha256=hashlib.sha256(b).hexdigest(),encoding='native_export_term-v1'))
+- assert newtext.count('[NATIVE FRESH TABLE INPUTS BASELINE] units='+str(len(d['expected_baseline_units']))+' nonce='+d['nonce'])==1
+- assert newtext.count('[NATIVE FRESH TABLE INPUTS READY]')==1
++ assert newtext.count('[NATIVE TABLE MODEL BASELINE] units='+str(len(d['expected_baseline_units']))+' nonce='+d['nonce'])==1
++ assert newtext.count('[NATIVE TABLE MODEL READY]')==1
+  assert (ND/'baseline-units.txt').read_text().splitlines()==d['expected_baseline_units']
+  assert stat.S_ISFIFO((ND/'queue').stat().st_mode)and not(ND/'active.pid').exists()
+  assert (ND/'origin.txt').read_text().splitlines()==[str(child['pid']),str(newparent['pid']),str(newparent['pgid']),d['nonce']]
+@@ -228,12 +246,12 @@
+   assert not any(r['ppid']==ident['pid']for r in rr)
+  assert not(OD/'active.pid').exists()
+  (Q/'target.log').write_text(tail);(Q/'export-ledger.json').write_text(json.dumps(ledger,indent=2)+'\n')
+- report.update(status='native_fresh_table_inputs_proof_ready_pending_independent_review',new_parent_retained=True,child_actual_exit_verified=True,
++ report.update(status='native_table_model_proof_ready_pending_independent_review',new_parent_retained=True,child_actual_exit_verified=True,
+    request_write_state=write_state,request_bytes=len(request.encode()),pipe_buf=pipe_buf,request_frame_complete=True,
+    new_parent_identity=newparent,old_parent_identity=old,new_baseline_units=d['expected_baseline_units'],
+    baseline_sha256=sha(ND/'baseline-units.txt'),new_session_log=str(ND/'session.log'),new_session_log_bytes=(ND/'session.log').stat().st_size,
+    new_session_log_sha256=sha(ND/'session.log'),target_log=str(Q/'target.log'),target_log_sha256=sha(Q/'target.log'),
+-   export_ledger=str(Q/'export-ledger.json'),export_ledger_sha256=sha(Q/'export-ledger.json'),closed_exports=1,
++   export_ledger=str(Q/'export-ledger.json'),export_ledger_sha256=sha(Q/'export-ledger.json'),closed_exports=3,
+    source_axioms=3,new_groups=observed,elapsed_seconds=round(time.monotonic()-start,3),samples=samples,
+    peak_new_groups_rss_kib=peak,minimum_actual_free_kib=minfree,minimum_pressure_free_percent=minpct,
+    cleanup=[],guard_stop=None,exception=None)
+@@ -291,7 +309,7 @@
+    time.sleep(.1)
+   end=time.monotonic()+5
+   while (OD/'active.pid').exists()and time.monotonic()<end:time.sleep(.1)
+-  report.update(status='native_fresh_table_inputs_proof_failed_or_guarded',new_parent_retained=False,request_sent=sent,
++  report.update(status='native_table_model_proof_failed_or_guarded',new_parent_retained=False,request_sent=sent,
+     request_write_state=write_state,request_bytes=len(request.encode()),pipe_buf=pipe_buf,
+     queue_cleanliness='unaccepted_partial_request'if 0<write_state['offset']<len(request.encode())else'failure_boundary_requires_review',
+     child_acknowledged=acked,new_groups=observed,guard_stop=stop,exception=error,cleanup=cleanup,discovery_errors=discovery_errors,samples=samples,

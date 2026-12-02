@@ -1,0 +1,20 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table-model-proof-v2.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table-model-proof-v3.py
+@@ -12,7 +12,7 @@
+   for chunk in iter(lambda:f.read(1048576),b''):h.update(chunk)
+  return h.hexdigest()
+ ap=argparse.ArgumentParser();ap.add_argument('--proposal-sha256',required=True);ap.add_argument('--run-reviewed',action='store_true');a=ap.parse_args()
+-P=L/'hol-native-table-model-proof-proposal-v2.json';assert sha(P)==a.proposal_sha256;d=json.loads(P.read_text());assert sha(__file__)==d['runner_sha256']
++P=L/'hol-native-table-model-proof-proposal-v3.json';assert sha(P)==a.proposal_sha256;d=json.loads(P.read_text());assert sha(__file__)==d['runner_sha256']
+ assert d['limits']==dict(seconds=180,group_rss_kib=1048576,host_free_kib=2097152,host_free_percent=20,prelaunch_free_kib=6291456)
+ for p,h in d['pinned_files'].items():assert sha(p)==h,('changed pin',p)
+ 
+@@ -88,7 +88,7 @@
+ subprocess.run([d['python'],d['queue_boundary_verifier']],check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30)
+ # Explicit approved13-native/48-terminal preservation gate, after all artifact/endpoint reads.
+ # No old61-live observation is substituted for this current readback.
+-preservation=d['active_preservation']
++preservation=d['current_preservation']
+ preservation_dir=Path(tempfile.mkdtemp(prefix='conleche-table-model-proof-preservation-'))
+ preservation_output=preservation_dir/'readback.json'
+ preservation_run=subprocess.run([d['python'],preservation['reviewer'],'--output',str(preservation_output)],

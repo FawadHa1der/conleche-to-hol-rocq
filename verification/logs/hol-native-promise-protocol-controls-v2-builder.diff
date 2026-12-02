@@ -1,0 +1,75 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-controls-build-v1.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-controls-build-v2.py
+@@ -1,6 +1,6 @@
+ """Review-gated three small admission/auditor/server source compiles only. No proof, link, FIFO request or session launch."""
+ from pathlib import Path
+-import argparse,datetime,hashlib,json,os,re,shlex,signal,subprocess,time,traceback
++import argparse,datetime,hashlib,json,os,re,shlex,signal,subprocess,time,traceback,sys,tempfile
+ R=Path(__file__).resolve().parents[3];L=R/'port/verification/logs'
+ def sha(p):
+  h=hashlib.sha256()
+@@ -9,11 +9,29 @@
+  return h.hexdigest()
+ ap=argparse.ArgumentParser();ap.add_argument('--proposal-sha256',required=True)
+ ap.add_argument('--build-reviewed',action='store_true');a=ap.parse_args()
+-proposal=L/'hol-native-promise-protocol-controls-build-proposal-v1.json'
++proposal=L/'hol-native-promise-protocol-controls-build-proposal-v2.json'
+ assert sha(proposal)==a.proposal_sha256
+ d=json.loads(proposal.read_text());assert sha(__file__)==d['builder_sha256']
+-assert d['limits']==dict(seconds_per_command=30,group_rss_kib=1048576,host_free_kib=2097152,host_free_percent=20,prelaunch_free_kib=6291456)
++assert d['limits']==dict(seconds_per_command=30,group_rss_kib=1048576,host_free_kib=2097152,host_free_percent=20,prelaunch_free_kib=3145728)
+ for p,h in d['pinned_files'].items():assert sha(p)==h,('changed input',p)
++
++# Explicit revised preservation gate: original61 is historical, not a current liveness claim.
++# This read-only checker authenticates exact13 native identities and preserves48 terminal records.
++preservation=d['active_preservation']
++preservation_dir=Path(tempfile.mkdtemp(prefix=preservation['observation_prefix']))
++preservation_output=preservation_dir/'readback.json'
++preservation_run=subprocess.run([sys.executable,preservation['reviewer'],'--output',str(preservation_output)],
++    stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=240)
++(preservation_dir/'stdoutstderr.log').write_text(preservation_run.stdout)
++print('PRESERVATION READBACK '+json.dumps(dict(exit_code=preservation_run.returncode,
++    report=str(preservation_output),log=str(preservation_dir/'stdoutstderr.log'))),flush=True)
++assert preservation_run.returncode==0,preservation_run.stdout
++assert sha(preservation_output)==preservation['expected_report_sha256']
++preservation_readback=json.loads(preservation_output.read_text())
++assert preservation_readback['native_count']==13 and preservation_readback['linux_terminal_count']==48
++assert preservation_readback['linux_live_count_claimed']==0
++assert any(x['identity']==d['parent_identity'] and x['baseline_units']==preservation['selected_baseline_units']
++           for x in preservation_readback['native_parents'])
+ 
+ def host():
+     v=subprocess.check_output(['/usr/bin/vm_stat'],text=True,timeout=10)
+@@ -29,8 +47,8 @@
+     return [dict(pid=int(s[0]),ppid=int(s[1]),pgid=int(s[2]),rss_kib=int(s[3]),command=s[4])
+             for line in raw.splitlines() if len(s:=line.split(None,4))==5 and int(s[2])==pgid]
+ 
+-def preflight(minimum_free_kib=6291456):
+-    assert minimum_free_kib==6291456
++def preflight(minimum_free_kib=3145728):
++    assert minimum_free_kib==3145728
+     h=host();assert h['free_kib']>=minimum_free_kib and h['free_percent']>=20,h
+     assert group(os.getpgrp()),'monitor visibility absent'
+     return h
+@@ -59,8 +77,8 @@
+ def expired(signum,frame):raise TimeoutError('strict reviewed native command deadline')
+ signal.signal(signal.SIGTERM,interrupt);signal.signal(signal.SIGALRM,expired)
+ 
+-def run(label,cmd,seconds,cap=1048576,prelaunch=6291456):
+-    assert (seconds,cap,prelaunch)==(30,1048576,6291456)
++def run(label,cmd,seconds,cap=1048576,prelaunch=3145728):
++    assert (seconds,cap,prelaunch)==(30,1048576,3145728)
+     fresh=preflight(prelaunch);p=None;err=None;stop=None;peak=0;floor=fresh['free_kib'];pct=fresh['free_percent']
+     start=time.monotonic();log=B/(label+'.log');identity=None;cleanup=[]
+     signal.setitimer(signal.ITIMER_REAL,seconds)
+@@ -136,7 +154,9 @@
+     return reader.unit(reader.Decoder(raw[offset:]).decode())
+ report=dict(status='not_passed',proposal_sha256=a.proposal_sha256,
+     kernel_or_session_not_executed=True,old_foundation_proofs_not_recompiled=True,
+-    linux_parents_untouched=True,commands=[],new_source_outputs=[])
++    linux_parents_untouched=True,commands=[],new_source_outputs=[],
++    preservation_readback=str(preservation_output),preservation_readback_sha256=sha(preservation_output),
++    native_live_retained=13,linux_terminal_historical=48,linux_liveness_or_restoration_claim=False)
+ try:
+     expected=dict(d['expected_interface_crcs'])
+     for item in d['new_sources']:

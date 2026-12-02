@@ -1,0 +1,44 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table-model-proof-v1.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table-model-proof-v2.py
+@@ -12,7 +12,7 @@
+   for chunk in iter(lambda:f.read(1048576),b''):h.update(chunk)
+  return h.hexdigest()
+ ap=argparse.ArgumentParser();ap.add_argument('--proposal-sha256',required=True);ap.add_argument('--run-reviewed',action='store_true');a=ap.parse_args()
+-P=L/'hol-native-table-model-proof-proposal-v1.json';assert sha(P)==a.proposal_sha256;d=json.loads(P.read_text());assert sha(__file__)==d['runner_sha256']
++P=L/'hol-native-table-model-proof-proposal-v2.json';assert sha(P)==a.proposal_sha256;d=json.loads(P.read_text());assert sha(__file__)==d['runner_sha256']
+ assert d['limits']==dict(seconds=180,group_rss_kib=1048576,host_free_kib=2097152,host_free_percent=20,prelaunch_free_kib=6291456)
+ for p,h in d['pinned_files'].items():assert sha(p)==h,('changed pin',p)
+ 
+@@ -102,6 +102,22 @@
+ assert preservation_readback['native_count']==13 and preservation_readback['linux_terminal_count']==48
+ assert preservation_readback['linux_live_count_claimed']==0
+ assert any(x['identity']==old and x['baseline_units']==434 for x in preservation_readback['native_parents'])
++# Additive current boundary: the separately reviewed failed promise request on3731.
++# Original13 preservation alone does not authenticate this appended chronological suffix.
++failed_boundary=d['failure_suffix_revision']
++failed_boundary_output=preservation_dir/'failed-promise-boundary.json'
++failed_boundary_run=subprocess.run([d['python'],failed_boundary['reviewer'],'--output',str(failed_boundary_output)],
++    stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=240)
++(preservation_dir/'failed-promise-stdoutstderr.log').write_text(failed_boundary_run.stdout)
++print('FAILED REQUEST BOUNDARY '+json.dumps(dict(exit_code=failed_boundary_run.returncode,
++    report=str(failed_boundary_output))),flush=True)
++assert failed_boundary_run.returncode==0,failed_boundary_run.stdout
++assert sha(failed_boundary_output)==failed_boundary['expected_report_sha256']
++failed_boundary_readback=json.loads(failed_boundary_output.read_text())
++assert failed_boundary_readback['native_count']==13 and failed_boundary_readback['linux_terminal_count']==48
++assert failed_boundary_readback['old_parent_ready'] and failed_boundary_readback['authenticated_child_group_absent']
++assert failed_boundary_readback['child_actual_exit_code']==1 and not failed_boundary_readback['new_parent_created']
++assert failed_boundary_readback['no_partial_queue_frame'] and failed_boundary_readback['accepted_exports']==0
+ initial=host();assert initial['actual_free_kib']>=6291456 and initial['pressure_free_percent']>=20,initial
+ assert any(x['pgid']==os.getpgrp()for x in rows()),'monitor invisible'
+ if not a.run_reviewed:
+@@ -113,7 +129,8 @@
+ report=dict(status='not_passed',proposal_sha256=a.proposal_sha256,old_parent_identity=old,old_log_offset=offset,request_sha256=d['request_sha256'],
+  limits=d['limits'],old_parent_never_signalled=True,linux_parents_untouched=True,initial_host_sample=initial,
+  preservation_readback=str(preservation_output),preservation_readback_sha256=sha(preservation_output),
+- native_retained_before_request=13,linux_terminal_historical=48,linux_liveness_or_restoration_claim=False)
++ native_retained_before_request=13,linux_terminal_historical=48,linux_liveness_or_restoration_claim=False,
++ failed_promise_boundary_readback=str(failed_boundary_output),failed_promise_boundary_sha256=sha(failed_boundary_output))
+ write_state=dict(offset=0,calls=[],events=[]);pipe_buf=os.pathconf(OD/'queue','PC_PIPE_BUF');assert pipe_buf>0
+ child=None;newparent=None;observed={};cleanup=[];discovery_errors=[];samples=[];stop=None;error=None;keep=False;acked=False;sent=False;peak=0;minfree=initial['actual_free_kib'];minpct=initial['pressure_free_percent'];start=time.monotonic()
+ 

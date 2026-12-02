@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table-model-controls-artifact-review-v2.py", line 109, in <module>
+    (T/'preservation-stdoutstderr.log').write_text(r.stdout);assert r.returncode==0,r.stdout
+                                                                    ^^^^^^^^^^^^^^^
+AssertionError: Traceback (most recent call last):
+  File "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-parent-preservation-after-container-exit-review-v1.py", line 65, in <module>
+    for key in ['request_directory','new_session_directory']:assert not Path(controlplan[key]).exists()
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Traceback (most recent call last):
+  File "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table-model-proof-static-review-v1.py", line 51, in <module>
+    T=Path(tempfile.mkdtemp(prefix='conleche-table-model-proof-static-'));arfile=T/'control-input-review.json';readcmd([p['python'],str(A),'--output',str(arfile)],300);ar=load(arfile);assert ar['pinned_files']==3267 and ar['native_exact_live_idle_count']==13 and ar['terminal_historical_linux_count']==48
+                                                                                                               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table-model-proof-static-review-v1.py", line 13, in readcmd
+    def readcmd(cmd,timeout=120):return subprocess.check_output(cmd,text=True,timeout=timeout)
+                                        ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 474, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 579, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/opt/homebrew/opt/python@3.13/bin/python3.13', '/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table-model-controls-artifact-review-v2.py', '--output', '/var/folders/77/61ny5zfs0kn045n4nv9pcqy00000gn/T/conleche-table-model-proof-static-h1kdjz3l/control-input-review.json']' returned non-zero exit status 1.

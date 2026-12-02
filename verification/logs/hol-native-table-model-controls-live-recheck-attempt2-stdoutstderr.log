@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-fresh-table-inputs-retained-parents-review-v1.py", line 68, in <module>
+    cp=subprocess.run(['/usr/local/bin/docker','exec','-i',j['container'],'python3','-'],input=linux_code,check=True,capture_output=True,text=True,timeout=60)
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 579, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/usr/local/bin/docker', 'exec', '-i', '4486e19922cb', 'python3', '-']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table-model-controls-prebuild-review-v1.py", line 63, in <module>
+    parents=json.loads(checked([sys.executable,str(L/'hol-native-fresh-table-inputs-retained-parents-review-v1.py')]));assert parents==load(L/'hol-native-fresh-table-inputs-retained-parents-review-v1.json')
+                       ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table-model-controls-prebuild-review-v1.py", line 11, in checked
+    def checked(cmd,timeout=120):return subprocess.check_output(cmd,text=True,timeout=timeout)
+                                        ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 474, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 579, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/opt/homebrew/opt/python@3.13/bin/python3.13', '/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-fresh-table-inputs-retained-parents-review-v1.py']' returned non-zero exit status 1.

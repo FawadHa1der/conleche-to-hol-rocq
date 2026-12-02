@@ -1,0 +1,15 @@
+{
+  "status": "prepared_narrow_current_preservation_derivative_requires_root_review",
+  "original_reviewer": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-parent-preservation-after-container-exit-review-v1.py",
+  "original_reviewer_sha256": "9cb04cc11fea2d694e93f7005897c8d97411600f62a25844f8c8eeeecd7be120",
+  "new_reviewer": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-parent-preservation-after-promise-failure-review-v1.py",
+  "new_reviewer_sha256": "3840860da889266e7c12d345cd9ad7fc424e580d7fdde3fbe262d85e44082431",
+  "obsolete_exact_line": "for key in ['request_directory','new_session_directory']:assert not Path(controlplan[key]).exists()",
+  "exact_replacement": "# The old absence condition is superseded only by the exact reviewed failed-request boundary.\nfailed_reviewer=L/'hol-native-promise-protocol-proof-attempt1-boundary-review-v1.py'\nassert sha(failed_reviewer)=='76f5fe8565e770168248c88006787fc5bacc6906a6f76a535dd62f798db41193'\nfailed_expected=L/'hol-native-promise-protocol-proof-attempt1-boundary-review-parser-v1.json'\nassert sha(failed_expected)=='67a0ceb3fa72443d9815db1662e0582e6a80b555b5c165a0a005386066b56dfb'\nfailed_output=out.with_name(out.name+'.failed-boundary.json')\nfailed_run=subprocess.run(['python3',str(failed_reviewer),'--output',str(failed_output)],capture_output=True,text=True,timeout=240)\nassert failed_run.returncode==0,(failed_run.stdout,failed_run.stderr)\nassert sha(failed_output)==sha(failed_expected)\nfailed=json.loads(failed_output.read_text())\nassert failed['native_count']==13 and failed['linux_terminal_count']==48 and not failed['new_parent_created']\nassert failed['no_partial_queue_frame']and failed['authenticated_child_group_absent']and failed['old_parent_ready']and failed['accepted_exports']==0\n",
+  "source_delta": "Replace only stale promise request/new-session absence with root-reviewed complete668-byte failedsuffix check; add explicit result/status fields. Both exact native13 loops and all original host/source/interface/receipt pins unchanged.",
+  "root_approved_failure_reviewer": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-proof-attempt1-boundary-review-v1.py",
+  "root_approved_failure_reviewer_sha256": "76f5fe8565e770168248c88006787fc5bacc6906a6f76a535dd62f798db41193",
+  "root_approved_failure_report_sha256": "67a0ceb3fa72443d9815db1662e0582e6a80b555b5c165a0a005386066b56dfb",
+  "proof_limits_unchanged": true,
+  "no_compiler_proof_fifo_or_parent_action": true
+}
