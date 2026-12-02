@@ -1,0 +1,35 @@
+{
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceParallelRuntimeSchedulerFrame",
+    "SourceParallelRuntimePopFramed",
+    "SourceParallelRuntimePreludeFramed",
+    "SourceParallelRuntimeNextReadyCursor",
+    "SourceSchedulerControlledIdleMutex",
+    "SourceParallelRuntimeIdleMutex"
+  ],
+  "files": {
+    "rocq/SourceParallelRuntimeSchedulerFrame.v": "5b62a96704658dca2eb86fddab722da114143d9291f8355153df5553306fd810",
+    "rocq/SourceParallelRuntimePopFramed.v": "34f2979efb58bd85cc367e3749d0cf8ab54cd0908f1fe6977b0c7edb77f76fb5",
+    "rocq/SourceParallelRuntimePreludeFramed.v": "e15ca95fbfae1a420c2ef4d906cee4eaad6268c37b7bf012361357d0f6e8ff3d",
+    "rocq/SourceParallelRuntimeNextReadyCursor.v": "829fd8401fc47e311b13a5e566ce60bf93f67b9c12fb91811e724d42b6d33a6d",
+    "rocq/SourceSchedulerControlledIdleMutex.v": "a92d6048a43732d6aff89b3cfb40fc4fba58b6e6d244f936b8bb91386cb33e5b",
+    "rocq/SourceParallelRuntimeIdleMutex.v": "b7fd1e99437c5df2fc86d8016916f0b7c09bb640ead27bc5dec1355048a1e632",
+    "verification/logs/rocq-controlled-next-ready-join-native-kernel.py": "a8fb0c91ddd8adeab9c9db7757b6ae3f2e275f4d6036b26738a2e8159bad8f4e"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-controlled-next-ready-join-firstcheck.log",
+  "scope": "Six modules connect the actual nextReady stop/pop prelude to its old/fresh/saturated cursor branch in one common runtime. Constructive queue-pop completion derives the unchanged dependency scheduler, transporting counter availability, cursor availability and the actual local block to the selected branch. A real stop or successful deferred pop returns immediately; only the empty-pop result enters cursor selection. Source control traces and actual runtime traces are derived from these called operations, with initialized state and explicit entry availability/queue/mutex conditions. Concrete selected idle-mutex operations also retain their actual primitive result and derive record frames and common runtime execution. The locked deferredN read still needs its actual entry admitted into the common runtime: the older idle-read theorem begins after that control entry and is not sufficient to close it. Full idle/wait/reacquire composition, worker task PCs, initialization and epilogue/drain, parser/cached production linkage, ISA/native artifact correspondence and a final fresh recursive audit remain open. full_port_complete remains false.\n",
+  "full_port_complete": false,
+  "audit": "All6 new modules independently kernel-checked with exact4307-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4313,
+    "new_targets": 6,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-controlled-next-ready-join-closure-checkpoint.json"
+  }
+}
