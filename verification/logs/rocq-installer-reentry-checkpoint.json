@@ -1,0 +1,32 @@
+{
+  "recorded_utc": "2026-12-02T05:39:24.324012+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourcePromiseCallerPhaseFrame",
+    "SourcePromisePublishPhase",
+    "SourcePromiseCallerReleaseState",
+    "SourcePromiseInstallerRetainedTailState",
+    "SourcePromiseInstallerRetainedState"
+  ],
+  "files": {
+    "rocq/SourcePromiseCallerPhaseFrame.v": "136851e33c2c34999aa703d37d2deb95ec644a82433c58ee4c801cc79b4d44c0",
+    "rocq/SourcePromisePublishPhase.v": "7e26642a966cf47b425db6a5595a398fe51151f1e36a5f25f560cd1ad235ea8a",
+    "rocq/SourcePromiseCallerReleaseState.v": "aaa5bc2d5fa81c473d7f44207dd7942451f568d9c22fbf7d50ece29c2e73c99c",
+    "rocq/SourcePromiseInstallerRetainedTailState.v": "a8ad6991d29f6f6c347037cf7fc69932454db8514fdcde22ec6a301f9a353ba9",
+    "rocq/SourcePromiseInstallerRetainedState.v": "9f19ea7b4df35d9e432ed5a578561cc5e5b104d7bb18376ee25354440bc08cf9"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "scope": "The concrete retained installer now exports the source state required by task re-entry: the selected fine worker is Idle after actual publication, signal and release, and promise availability extends through the installed record. Foreign caller instructions preserve the suspended actor phase; the literal signal handshake preserves every fine-worker phase. Publication derives record existence from the initialized ownership invariant and resets the selected worker to Idle. The same physical retained-release instructions lift directly while preserving the entire worker and pending-caller maps, without an extra normalization step or consuming the retained continuation. The stronger tail and computed installer construct the unchanged previously checked Executed relations and additionally derive Idle and Before(S key) from that concrete execution. Earlier-slot availability propagates through the actual promise history and successful resolution; no expected value or re-entry callback is supplied. This is still the marking-free installer path conditional on its prior initialized claim and entry resources. Runtime timing/private-reference/commit wrappers must carry these stronger outputs, and complete worker/commit/task control must derive acquisition, selection and delivery placement. Marking/native heap effects, initialization/stop/exception/cleanup/drain, remaining HOL joins, con-agua actual artifact refinement and final fresh recursive audits remain open. full_port_complete remains false.",
+  "acceptance": "Independent audit of all5 additions with exact4156 prior pairs and703 library objects required; final fresh recursive audit remains.",
+  "audit": "All5 new modules independently kernel-checked with exact4156-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4161,
+    "new_targets": 5,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-installer-reentry-closure-checkpoint.json"
+  }
+}
