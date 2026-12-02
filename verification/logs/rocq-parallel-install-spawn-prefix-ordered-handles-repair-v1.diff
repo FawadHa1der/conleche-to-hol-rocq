@@ -1,0 +1,11 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-install-spawn-prefix-attempt1-SourceParallelInstallTaskOrigins.v
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelInstallTaskOrigins.v
+@@ -23,7 +23,7 @@
+    ordered sharedId marking(S first)rest end.
+ Lemma ordered_handles sharedId marking first tasks:
+  handles(ordered sharedId marking first tasks)=tasks.
+-Proof. revert first;induction tasks;intro first;cbn[ordered handles];[reflexivity|rewrite IHtasks;reflexivity]. Qed.
++Proof. revert first;induction tasks;intro first;cbn[ordered handles]in *;[reflexivity|rewrite IHtasks;reflexivity]. Qed.
+ Lemma ordered_snoc sharedId marking first tasks h:
+  ordered sharedId marking first(tasks++[h])=
+  ordered sharedId marking first tasks++[origin h Dedicated(worker sharedId marking(first+length tasks))].

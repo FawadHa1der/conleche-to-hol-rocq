@@ -4476,6 +4476,8 @@ coqc -R . ConLeche SourceParallelPostCommitProgram.v
 coqc -R . ConLeche SourceParallelPostCommitExecution.v
 coqc -R . ConLeche SourceParallelPostCommitProgramRefinement.v
 coqc -R . ConLeche SourceParallelPostCommitProgramFoundation.v
+coqc -R . ConLeche SourceParallelInstallTaskOrigins.v
+coqc -R . ConLeche SourceParallelInstallSpawnPrefix.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8895,6 +8897,8 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceParallelPostCommitProgram \
   ConLeche.SourceParallelPostCommitExecution \
   ConLeche.SourceParallelPostCommitProgramRefinement \
-  ConLeche.SourceParallelPostCommitProgramFoundation
+  ConLeche.SourceParallelPostCommitProgramFoundation \
+  ConLeche.SourceParallelInstallTaskOrigins \
+  ConLeche.SourceParallelInstallSpawnPrefix
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
