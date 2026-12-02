@@ -4193,6 +4193,11 @@ coqc -R . ConLeche SourceLiveProgramFrames.v
 coqc -R . ConLeche SourceParallelRuntimeFramedLive.v
 coqc -R . ConLeche SourceParallelRuntimeMixedLive.v
 coqc -R . ConLeche SourceParallelRuntimeAppend.v
+coqc -R . ConLeche SourceParallelRuntimeTakeInstall.v
+coqc -R . ConLeche SourceParallelRuntimeTimedLive.v
+coqc -R . ConLeche SourceParallelRuntimeReceiptTransport.v
+coqc -R . ConLeche SourceParallelRuntimeTimedControl.v
+coqc -R . ConLeche SourceParallelRuntimeTimedComplete.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8329,6 +8334,11 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceLiveProgramFrames \
   ConLeche.SourceParallelRuntimeFramedLive \
   ConLeche.SourceParallelRuntimeMixedLive \
-  ConLeche.SourceParallelRuntimeAppend
+  ConLeche.SourceParallelRuntimeAppend \
+  ConLeche.SourceParallelRuntimeTakeInstall \
+  ConLeche.SourceParallelRuntimeTimedLive \
+  ConLeche.SourceParallelRuntimeReceiptTransport \
+  ConLeche.SourceParallelRuntimeTimedControl \
+  ConLeche.SourceParallelRuntimeTimedComplete
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

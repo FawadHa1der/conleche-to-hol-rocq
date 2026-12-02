@@ -1,0 +1,33 @@
+{
+  "recorded_utc": "2026-12-02T04:29:25.992683+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceParallelRuntimeTakeInstall",
+    "SourceParallelRuntimeTimedLive",
+    "SourceParallelRuntimeReceiptTransport",
+    "SourceParallelRuntimeTimedControl",
+    "SourceParallelRuntimeTimedComplete"
+  ],
+  "files": {
+    "rocq/SourceParallelRuntimeTakeInstall.v": "ca319fcd82f6d8053d7a53eeeef57b3c71534c67c2ddd061884f78d464f55c63",
+    "rocq/SourceParallelRuntimeTimedLive.v": "1796fbbd09b817f0e80cf02013ddf4fc890d770909b2930ca1ca14fe75b8a783",
+    "rocq/SourceParallelRuntimeReceiptTransport.v": "742a82eae3735686b4edbb23ce3a26684f5a985a0d462a70783c3713d91bcec2",
+    "rocq/SourceParallelRuntimeTimedControl.v": "eca1f5d6876692e531a3811600f572a1070b5139ddca4b23afce2def3318b00d",
+    "rocq/SourceParallelRuntimeTimedComplete.v": "dbbe838a33ee6bf4d29776f0d70e1d34f78666d8a5be7cd3fa9e4142b94a814b"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/Stats.lean": "1142d636a799e79f3fd3fba415c49b1c9593bcdcf3fd22308aa809f2e01fdc6b",
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "scope": "The actual successful tryTake worker branch now constructs the marking-free installer body without requiring a preceding peek. Its initialized caller history comes from the common runtime, and the existing selected body computes, resolves, publishes, signals and releases with an actual stored packet receipt. Source installTimed control is now explicit over that runtime: the first typed clock reply precedes the once-computed live guard and optional actual begin call, then the concrete installer executes, then the second typed clock reply precedes optional idle and pure WStats.add. Actor identity and display lane remain distinct. A complete constructor derives that exact five-event control execution and one primitive runtime trace, preserves the actual receipt endpoints through both trace joins, returns the installer continuation and resource readiness, and retains stop/selfStats/counters while computing worker statistics as a separate local value. Enabled and disabled live branches both execute as written; no body-result or read-answer callback is an input. Clock values remain explicit external observations rather than a native clock proof. The constructor still assumes actual initialized acquisition histories, an available returned live actor, idle installer phase, earlier-slot availability and entry resources; complete worker/commit/task PCs must derive those conditions, re-entry and call placement. Commit selfStats get/set, defer and counters placement, wait/report integration, noMark=false persistent marking/native heap effects, full initialization/stop/exception/cleanup/drain, HOL joins, complete x64 artifact refinement and final fresh recursive audit remain open; full_port_complete remains false.",
+  "acceptance": "Independent audit of all5 additions with exact4135 prior pairs and703 library objects required; final fresh recursive audit remains.",
+  "audit": "All5 new modules independently kernel-checked with exact4135-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4140,
+    "new_targets": 5,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-runtime-timing-body-closure-checkpoint.json"
+  }
+}
