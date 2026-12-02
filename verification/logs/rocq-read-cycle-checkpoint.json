@@ -1,0 +1,31 @@
+{
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceSchedulerControlledCounterAvailability",
+    "SourceParallelReadCursorAvailability",
+    "SourceParallelReadNextReadyReady",
+    "SourceParallelReadNextReadyCycle"
+  ],
+  "files": {
+    "rocq/SourceSchedulerControlledCounterAvailability.v": "adfd2c54cd009fd21877c797386fb1957d714a978f1d0fe5992b11493a20872a",
+    "rocq/SourceParallelReadCursorAvailability.v": "f478671a6c531c7eed4cd8e2aa9becdd58087c7723917793481b01742565d5fb",
+    "rocq/SourceParallelReadNextReadyReady.v": "d5d817a086a56390073d30780553486432767437bd39d912ccefb7e1f1ad9e7e",
+    "rocq/SourceParallelReadNextReadyCycle.v": "713522b6b514e846a8e3bca5620deddf11f4a91006c1fdc32dc2ba64fc890ad2",
+    "verification/logs/rocq-read-cycle-native-kernel.py": "6ab47f49983bfa1513821ca731792fea6b06c70dd96d97370eaea5ba287b8e34"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-read-cycle-availability-firstcheck.log",
+  "scope": "Four modules derive the worker's count-reference availability after the actual selected decrement, preserving every other count cell, and derive cursor availability through actual claim, local-consume and saturation operations. The constructive stop/pop/cursor completion now retains those facts as well as the stop reference, real queue-caller return, mutex freedom/unownedness and updated local block. One literal nextReady iteration composes that prefix with the source-selected idle request/acquire/stop/optional-count/wait-or-unlock branch, deriving both the common extended-runtime trace and source control trace. Its possible endpoints are a return, another stop test, or actual sleeping; this is not whole-worker termination or fairness. Availability through idle/resume, repeated worker PCs, initialization/epilogue/drain, parser/cached production linkage, full inductive/quotient integration, ISA/native artifact correspondence and a final fresh recursive audit remain open. All prior objects are unchanged; full_port_complete remains false.\n",
+  "full_port_complete": false,
+  "audit": "All4 new modules independently kernel-checked with exact4335-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4339,
+    "new_targets": 4,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-read-cycle-closure-checkpoint.json"
+  }
+}

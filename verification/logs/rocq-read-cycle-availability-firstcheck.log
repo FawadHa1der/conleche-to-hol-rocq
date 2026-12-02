@@ -1,0 +1,148 @@
+NATIVE TOOLCHAIN The Rocq Prover, version 9.2 compiled with OCaml 5.4.1 
+PRIOR4335 source/object identities and703 exact library identities verified.
+BUILD SourceSchedulerControlledCounterAvailability
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceSchedulerControlledCounterAvailability.v"]
+File "./SourceSchedulerControlledCounterAvailability.v", line 63, characters 11-48:
+Error: Unable to find an instance for the variable old.
+
+EXIT 1 seconds 4.07 peakKiB 1914992 native_min_free_percentage 65
+NATIVE TOOLCHAIN The Rocq Prover, version 9.2 compiled with OCaml 5.4.1 
+PRIOR4335 source/object identities and703 exact library identities verified.
+BUILD SourceSchedulerControlledCounterAvailability
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceSchedulerControlledCounterAvailability.v"]
+Closed under the global context
+EXIT 0 seconds 7.65 peakKiB 1916976 native_min_free_percentage 64
+NATIVE TOOLCHAIN The Rocq Prover, version 9.2 compiled with OCaml 5.4.1 
+PRIOR4335 source/object identities and703 exact library identities verified.
+BUILD SourceParallelReadCursorAvailability
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceParallelReadCursorAvailability.v"]
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 18.85 peakKiB 7676288 native_min_free_percentage 65
+NATIVE TOOLCHAIN The Rocq Prover, version 9.2 compiled with OCaml 5.4.1 
+PRIOR4335 source/object identities and703 exact library identities verified.
+BUILD SourceParallelReadNextReadyReady
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceParallelReadNextReadyReady.v"]
+File "./SourceParallelReadNextReadyReady.v", line 79, characters 65-76:
+Error:
+In environment
+T : Type
+mode : CheckMode
+fuel : nat
+pins : list NatWfChecks.NatWfChecks.PinSet
+ds : list Declaration
+hash : Name -> nat
+parts : nat
+base : SourceDeferredBase.SourceDeferredBase.BaseIdx
+gate, jobs, stride : nat
+programs : nat -> SourceLiveCommands.SourceLiveCommands.Program T
+prefix : list (SourceParallelCallerMachine.State T)
+owner, low, high : nat
+before : SourceParallelCallerMachine.State T
+previous : option nat
+Prefix :
+  R.Trace T mode fuel pins ds hash parts base gate jobs
+    (C.initial T ds hash base gate jobs stride programs) prefix before
+Stop : SourceTypedRefGetCall.Available bool unit owner (C.stop T before)
+At :
+  AS.actors SourceParallelInstallBody.Packet (Q.scheduler T before) owner =
+  AS.Ready (SourceDeferredCallerProgram.Return previous)
+Free :
+  SourceSchedulerQueueActorAmbientCalls.Free SourceParallelInstallBody.Packet
+    owner (Q.scheduler T before)
+Unowned :
+  SourceSchedulerMutex.owner
+    (SourceSchedulerQueueActorMutexProtocol.mutex
+       SourceParallelInstallBody.Packet (Q.shared T before)) =
+  None
+Count :
+  SourceSchedulerQueueActorReleaseEntry.Ready
+    SourceParallelInstallBody.Packet owner (Q.scheduler T before)
+Cursor :
+  SourceTypedRefGetCall.Available nat nat owner
+    (SourceSchedulerCursorRecordTicks.reference
+       SourceParallelInstallBody.Packet (Q.scheduler T before))
+Block :
+  SourceSchedulerLocalCursor.blocks
+    (SourceParallelRuntimeCursorBranch.cursor T before) owner =
+  (low, high)
+middle : SourceParallelCallerMachine.State T
+first : list SourceSchedulerNextReadyControl.Event
+answer : option nat
+Prelude :
+  SourceParallelRuntimeNextReadyPrelude.Executed T ds hash base gate jobs
+    owner low high before middle first
+    {| N.lo := low; N.hi := high; N.phase := N.Cursor |}
+Frame : SourceParallelRuntimeSchedulerFrame.Frame T before middle
+MiddleStop :
+  SourceTypedRefGetCall.Available bool unit owner
+    (SourceParallelReadPreludeReady.C.stop T middle)
+MiddleAt :
+  SourceParallelReadPreludeReady.AS.actors SourceParallelInstallBody.Packet
+    (SourceParallelReadPreludeReady.Q.scheduler T middle) owner =
+  SourceParallelReadPreludeReady.AS.Ready
+    (SourceDeferredCallerProgram.Return answer)
+MiddleFree :
+  SourceSchedulerQueueActorAmbientCalls.Free SourceParallelInstallBody.Packet
+    owner (SourceParallelReadPreludeReady.Q.scheduler T middle)
+MiddleOwner :
+  SourceSchedulerMutex.owner
+    (SourceSchedulerQueueActorMutexProtocol.mutex
+       SourceParallelInstallBody.Packet
+       (SourceParallelReadPreludeReady.Q.shared T middle)) =
+  None
+MiddleCount :
+  SourceSchedulerQueueActorReleaseEntry.Ready
+    SourceParallelInstallBody.Packet owner (Q.scheduler T middle)
+MiddleCursor :
+  SourceTypedRefGetCall.Available nat nat owner
+    (SourceSchedulerCursorRecordTicks.reference
+       SourceParallelInstallBody.Packet (Q.scheduler T middle))
+MiddleBlock :
+  SourceSchedulerLocalCursor.blocks
+    (SourceParallelRuntimeCursorBranch.cursor T middle) owner =
+  (low, high)
+visits : list (SourceParallelCallerMachine.State T)
+Actual :
+  SourceParallelRuntimeMachine.SourceParallelRuntimeMachine.Trace T mode fuel
+    pins ds hash parts base gate jobs before visits middle
+MiddleValid : R.Valid T ds hash base gate jobs middle
+after : SourceParallelCallerMachine.State T
+last : list SourceParallelRuntimeCursorBranch.N.Event
+out : SourceParallelRuntimeCursorBranch.N.State
+Selected :
+  SourceParallelRuntimeCursorBranch.Executed T ds owner low high middle after
+    last out
+Locals :
+  forall observer : nat,
+  F.AS.actors SourceParallelInstallBody.Packet (F.Q.scheduler T after)
+    observer =
+  F.AS.actors SourceParallelInstallBody.Packet (F.Q.scheduler T middle)
+    observer
+Raw :
+  F.S.raw SourceParallelInstallBody.Packet (F.Q.shared T after) =
+  F.S.raw SourceParallelInstallBody.Packet (F.Q.shared T middle)
+StopFrame : F.C.stop T after = F.C.stop T middle
+Framed : F.Frame T middle after
+The term "MiddleValid" has type "R.Valid T ds hash base gate jobs middle"
+while it is expected to have type "CheckMode".
+
+EXIT 1 seconds 11.21 peakKiB 7642880 native_min_free_percentage 65
+NATIVE TOOLCHAIN The Rocq Prover, version 9.2 compiled with OCaml 5.4.1 
+PRIOR4335 source/object identities and703 exact library identities verified.
+BUILD SourceParallelReadNextReadyReady
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceParallelReadNextReadyReady.v"]
+Closed under the global context
+EXIT 0 seconds 14.76 peakKiB 7686592 native_min_free_percentage 65
+BUILD SourceParallelReadNextReadyCycle
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceParallelReadNextReadyCycle.v"]
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 20.87 peakKiB 7762224 native_min_free_percentage 65
