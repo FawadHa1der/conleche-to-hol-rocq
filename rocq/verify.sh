@@ -4467,6 +4467,7 @@ coqc -R . ConLeche SourceParallelReadPostCommitFoundation.v
 coqc -R . ConLeche SourceParallelTaskEffects.v
 coqc -R . ConLeche SourceParallelTaskReport.v
 coqc -R . ConLeche SourceParallelTaskReportFacts.v
+coqc -R . ConLeche SourceParallelTaskRegistration.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8877,6 +8878,7 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceParallelReadPostCommitFoundation \
   ConLeche.SourceParallelTaskEffects \
   ConLeche.SourceParallelTaskReport \
-  ConLeche.SourceParallelTaskReportFacts
+  ConLeche.SourceParallelTaskReportFacts \
+  ConLeche.SourceParallelTaskRegistration
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
