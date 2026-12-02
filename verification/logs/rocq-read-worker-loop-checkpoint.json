@@ -1,0 +1,40 @@
+{
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceParallelReadWorkerSelection",
+    "SourceParallelReadWorkerProgram",
+    "SourceParallelReadWorkerHistory",
+    "SourceParallelReadWorkerControl",
+    "SourceParallelReadInstallerBodyResult",
+    "SourceParallelReadTimedResult"
+  ],
+  "files": {
+    "rocq/SourceParallelReadWorkerSelection.v": "e7b6791437f94dcc63bf63c8c5de8d308b7d946a4bd72bfeb4cbbe687c19469e",
+    "rocq/SourceParallelReadWorkerProgram.v": "094a8fd4fce7ba05af951bf9a71d4d83a9fa4257455c49d2fd58a848ce3e3ed4",
+    "rocq/SourceParallelReadWorkerHistory.v": "64e24478de28ce5befd30fff9d971da660cd8d3cbc8055f2d70041db8611d1d5",
+    "rocq/SourceParallelReadWorkerControl.v": "61c488ce4297f1ad83b954a0510eaa796aaa877fc31c3f4fec65bfc11f065336",
+    "rocq/SourceParallelReadInstallerBodyResult.v": "c11f0e0b087e902ed748d8a46dd8324208f4a1f0efe13a56c77bf9762241fa7d",
+    "rocq/SourceParallelReadTimedResult.v": "54b22e19e5055da57d87410175e49d0535c4a391f6c372270d11242cfcda373e",
+    "verification/logs/rocq-read-worker-loop-native-kernel.py": "1508c6eeebcbce6ee2f4651fb51a8c0e8760fc239f1d0a82a0a9c30d475309ca"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_logs": [
+    "rocq-read-worker-loop-firstcheck-attempt01.log",
+    "rocq-read-worker-loop-firstcheck-originals.json",
+    "rocq-read-timed-result-firstcheck-attempt01.log",
+    "rocq-read-timed-result-firstcheck-originals.json"
+  ],
+  "scope": "Six modules connect completed literal marking-free workerLoop executions to actual extended-runtime traces and the original worker control trace through returned statistics. Retained continuations bypass nextReady; otherwise actual nextReady calls select the next record. Actual tryTake results select the failed-claim recursion or literal timed-install recursion. Each later iteration receives an initialized prefix derived from prior calls. Separate packet theorems derive the completed installer and timed result meaning at every later runtime endpoint, including actual live begin/idle updates; successful claims derive index bounds and maintain ownership. No generic runtime/body-result certificate or all-earlier-slot availability assumption is used. These are safety/composition theorems for completed calls, not termination or fairness. Actual blocking lookup completion, concurrent task selection beyond the admitted control relations, persistent marking, full commit/lifecycle/native shared initialization, parser/inductive/quotient integration, actual compiler/ISA/native artifact correspondence and a final fresh recursive audit remain open. All prior objects remain unchanged and full_port_complete remains false.\n",
+  "full_port_complete": false,
+  "audit": "All6 new modules independently kernel-checked with exact4368-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4374,
+    "new_targets": 6,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-read-worker-loop-closure-checkpoint.json"
+  }
+}
