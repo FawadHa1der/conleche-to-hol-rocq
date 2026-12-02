@@ -1,0 +1,34 @@
+{
+  "status": "Reviewed removal of module aliases in two unaccepted new sources; only fully qualified references substituted",
+  "entries": [
+    {
+      "module": "SourcePromiseAvailableInstallerHistory",
+      "aliases_replaced": {
+        "C": "SourcePromiseCallerScheduler",
+        "V": "SourcePromiseClaimReadyInvariant"
+      },
+      "before_sha256": "b280634a58d9e4999dcc49555f94b6f2b7df2274ff8227522c4ec5605e6e0601",
+      "source_sha256": "ad020be2aa314d701b0783c6cbaef72736744ad150e40f49b09e9e92bd77c1ed",
+      "archive_sha256": "ad020be2aa314d701b0783c6cbaef72736744ad150e40f49b09e9e92bd77c1ed"
+    },
+    {
+      "module": "SourceParallelReadInstallerResult",
+      "aliases_replaced": {
+        "R": "SourceParallelRuntimeReadMachine",
+        "M": "SourceParallelCallerMachine",
+        "C": "SourcePromiseCallerScheduler"
+      },
+      "before_sha256": "314123d1e04f9d15399be659deee1f002be1c848e3be1593eed2cac644f6478d",
+      "source_sha256": "2e275cab9b5bba57a852bd08a60c9b2b12e7e6277a02b06a0b5f15a7bd316071",
+      "archive_sha256": "2e275cab9b5bba57a852bd08a60c9b2b12e7e6277a02b06a0b5f15a7bd316071"
+    }
+  ],
+  "source_sha256": {
+    "port/rocq/SourcePromiseAvailableInstallerHistory.v": "ad020be2aa314d701b0783c6cbaef72736744ad150e40f49b09e9e92bd77c1ed",
+    "port/rocq/SourceParallelReadInstallerResult.v": "2e275cab9b5bba57a852bd08a60c9b2b12e7e6277a02b06a0b5f15a7bd316071"
+  },
+  "change": "Delete each Module alias and replace its exact qualified uses by the original provider module name. The same imported definitions, theorem statements and proof steps are retained. No dependency is omitted and no premise/guard is changed.",
+  "reason": "The successful caller helper object was33.26MiB despite a short proof. Its module aliases re-export large provider module bodies; references can use their existing names directly.",
+  "guards_unchanged": true,
+  "full_port_complete": false
+}
