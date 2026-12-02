@@ -1,0 +1,35 @@
+{
+  "recorded_utc": "2026-12-02T13:54:22.501398+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceSchedulerControlledCounterTicks",
+    "SourceSchedulerControlledCursorConsume",
+    "SourceSchedulerControlledCounterFrames",
+    "SourceParallelRuntimeControlledConsume",
+    "SourceParallelRuntimeCursorLocal"
+  ],
+  "files": {
+    "rocq/SourceSchedulerControlledCounterTicks.v": "1f22d28f17122fd347034fe649722dfa8e8a1facafbb6736ea04b304ea3fa149",
+    "rocq/SourceSchedulerControlledCursorConsume.v": "a44cad4553eee2958462ad8e1c40247dc82a8b67f748316f654bbe37ce22da68",
+    "rocq/SourceSchedulerControlledCounterFrames.v": "5acb352cc4a4d6bbf2fbf1607be9a98bdb5e25c735073cd6da93e03132f96267",
+    "rocq/SourceParallelRuntimeControlledConsume.v": "323b4bcbe97c7f21b570d239eff9e1a49918ff16ea13ba58aa7fbde726db1370",
+    "rocq/SourceParallelRuntimeCursorLocal.v": "412be0080d91bde615841e912aebf718b719b5744d7c5f94d18b2e4a83ead385",
+    "verification/logs/rocq-controlled-local-count-native-kernel.py": "c999a25415730c7297bcdbdc95a1d55ffed4356c3ec9ae5f72f45a5d117937eb",
+    "verification/logs/rocq-controlled-count-inference-failure-attempt01.json": "508a32fa928a0ca359ecb021d75bdf7bd61434c8a326d867a90027d3c799eb4b"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-controlled-count-firstcheck.log",
+  "scope": "Five modules connect nextReady local-block selection and its actual dependency decrement to the common parallel runtime. The selected cursor consume, indexed counter request, each physical counter tick, and the actual mailbox delivery are retained explicitly. The real boolean reply selects Returned(Some key) or Stop in the exact source-control trace. Cursor advancement, record preservation at every step, unchanged release buffers, queue continuations and physical queue state are derived from those operations. The selected key bound follows from initialized scheduler state; call completion retains explicit counter-caller availability. One ordinary existential-event-list inference failure and its exact source/log are preserved. Fresh-claim composition, saturation, the wait/reacquire branch, full worker task PCs, initialization and normal epilogue/drain, parser/cached production linkage, and native ISA correspondence remain open. Target-only audit with exact prior dependency reuse; final fresh recursive audit required and full_port_complete remains false.\n",
+  "full_port_complete": false,
+  "audit": "All5 new modules independently kernel-checked with exact4297-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4302,
+    "new_targets": 5,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-controlled-local-count-closure-checkpoint.json"
+  }
+}

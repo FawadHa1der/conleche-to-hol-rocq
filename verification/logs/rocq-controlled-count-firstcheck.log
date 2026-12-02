@@ -1,0 +1,152 @@
+NATIVE TOOLCHAIN The Rocq Prover, version 9.2 compiled with OCaml 5.4.1 
+PRIOR4297 source/object identities and703 exact library identities verified.
+BUILD SourceSchedulerControlledCounterTicks
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceSchedulerControlledCounterTicks.v"]
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 4.63 peakKiB 1903424 native_min_free_percentage 77
+BUILD SourceSchedulerControlledCursorConsume
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceSchedulerControlledCursorConsume.v"]
+File "./SourceSchedulerControlledCursorConsume.v", line 93, characters 36-37:
+Error: Cannot infer this placeholder of type "list (nat * Q.P.Event nat nat)"
+in
+environment:
+V : Type
+hash : Syntax.Name -> nat
+base : SourceDeferredBase.SourceDeferredBase.BaseIdx
+gate : nat
+ds : list Syntax.Declaration
+jobs, who : nat
+before : AS.State V
+local : W.State
+key : nat
+Valid : AS.Valid V hash base gate ds jobs before
+Quiet : AS.Quiet V before
+Available : RE.Ready V who before
+Take : W.consume who (CE.cursor V before) = Some (local, key)
+Publications :
+  SourcePublicationFrameHistory.SourcePublicationFrameHistory.Valid V
+    (SourceDependencyGraph.SourceDependencyGraph.run hash base gate ds jobs)
+    (CE.G.publications V (CE.CT.scheduler V before))
+    (CE.G.records V (CE.CT.scheduler V before))
+    (CE.G.frames V (CE.CT.scheduler V before))
+    (CE.G.issues V (CE.CT.scheduler V before))
+Cursor :
+  SourceSchedulerLocalCursor.Valid (length ds)
+    (CE.G.cursor V (CE.CT.scheduler V before))
+Cells :
+  SourceSchedulerCounterArrayCalls.Valid
+    (CE.G.counts V (CE.CT.scheduler V before))
+Size : length (CE.G.counts V (CE.CT.scheduler V before)) = length ds
+Local : W.Valid (length ds) local
+Inside : key < length ds
+Fresh : ~ In key (W.used (CE.cursor V before))
+Used : W.used local = key :: W.used (CE.cursor V before)
+Bound : key < length (G.counts V (CT.scheduler V before))
+cell : SourceSchedulerCounterCells.Cell
+At : nth_error (G.counts V (CT.scheduler V before)) key = Some cell
+CellValid : SourceSchedulerCounterCells.Valid cell
+requested : SourceSchedulerCounterCells.Cell
+Request :
+  SourceSchedulerCounterCells.request who (Some key) cell = Some requested
+Waiting :
+  SourceTypedRefProtocol.threads
+    (SourceSchedulerCounterTickProgress.reference requested) who =
+  SourceTypedRefProtocol.WaitingModify
+    SourceSchedulerCountCalls.SourceSchedulerCountCalls.decrement
+start := entry before local key requested
+  : SourceSchedulerQueueActorState.State V
+First : AX.Step V hash base gate ds jobs before start
+StartValid :
+  SourceSchedulerQueueActorState.Valid V hash base gate ds jobs start
+StartQuiet : SourceSchedulerQueueActorState.Quiet V start
+Physical :
+  SourceSchedulerRawDeferredExecution.SourceSchedulerRawDeferredExecution.Runs
+    V hash base gate ds jobs (SourceSchedulerQueueActorState.shared V before)
+    (SourceSchedulerQueueActorState.shared V start)
+StartAt : nth_error (G.counts V (CT.scheduler V start)) key = Some requested
+History :
+  SourceSchedulerGlobalSteps.Runs V
+    (SourceDependencyGraph.SourceDependencyGraph.run hash base gate ds jobs)
+    (length ds)
+    (SourceSchedulerGlobalReady.SourceSchedulerGlobalReady.initial V hash
+       base gate ds jobs)
+    (SourceSchedulerRoutedState.SourceSchedulerRoutedState.events V
+       (SourceSchedulerRawDeferredState.SourceSchedulerRawDeferredState.routing
+          V (AS.shared V start)))
+    (SourceSchedulerRoutedState.SourceSchedulerRoutedState.receipts V
+       (SourceSchedulerRawDeferredState.SourceSchedulerRawDeferredState.routing
+          V (AS.shared V start)))
+    (SourceSchedulerRoutedState.SourceSchedulerRoutedState.scheduler V
+       (SourceSchedulerRawDeferredState.SourceSchedulerRawDeferredState.routing
+          V (AS.shared V start)))
+RequestedValid : SourceSchedulerCounterCells.Valid requested
+value : nat
+Good :
+  SourceTypedRefProtocol.Good value
+    (SourceSchedulerCounterTickProgress.reference requested)
+prefix : list (nat * SourceTypedRefProtocol.Event nat nat)
+actual, index : nat
+final, returned : SourceSchedulerCounterCells.Cell
+Ticks :
+  SourceSchedulerCounterTickProgress.Runs requested
+    (prefix ++
+     [(who, SourceTypedRefProtocol.Silent);
+      (who,
+       SourceTypedRefProtocol.Modify who actual (actual - 1) (actual - 1))])
+    returned
+Reply :
+  SourceSchedulerCounterCells.deliver who returned =
+  Some (final, (index, actual - 1 =? 0))
+Length : length prefix <= 2
+FinalValid : SourceSchedulerCounterCells.Valid final
+Returned :
+  SourceTypedRefProtocol.threads
+    (SourceSchedulerCounterTickProgress.reference final) who =
+  SourceTypedRefProtocol.Returned (inr (actual - 1))
+middle : SourceSchedulerQueueActorState.State V
+Run :
+  Q.Runs V key start
+    (prefix ++
+     [(who, SourceTypedRefProtocol.Silent);
+      (who,
+       SourceTypedRefProtocol.Modify who actual (actual - 1) (actual - 1))])
+    middle
+Last : nth_error (Q.G.counts V (Q.CT.scheduler V middle)) key = Some returned
+
+EXIT 1 seconds 4.12 peakKiB 1911920 native_min_free_percentage 77
+NATIVE TOOLCHAIN The Rocq Prover, version 9.2 compiled with OCaml 5.4.1 
+PRIOR4297 source/object identities and703 exact library identities verified.
+BUILD SourceSchedulerControlledCursorConsume
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceSchedulerControlledCursorConsume.v"]
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 7.2 peakKiB 1914928 native_min_free_percentage 77
+NATIVE TOOLCHAIN The Rocq Prover, version 9.2 compiled with OCaml 5.4.1 
+PRIOR4297 source/object identities and703 exact library identities verified.
+BUILD SourceSchedulerControlledCounterFrames
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceSchedulerControlledCounterFrames.v"]
+Closed under the global context
+EXIT 0 seconds 4.64 peakKiB 1920192 native_min_free_percentage 77
+NATIVE TOOLCHAIN The Rocq Prover, version 9.2 compiled with OCaml 5.4.1 
+PRIOR4297 source/object identities and703 exact library identities verified.
+BUILD SourceParallelRuntimeControlledConsume
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceParallelRuntimeControlledConsume.v"]
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 16.98 peakKiB 7479680 native_min_free_percentage 76
+NATIVE TOOLCHAIN The Rocq Prover, version 9.2 compiled with OCaml 5.4.1 
+PRIOR4297 source/object identities and703 exact library identities verified.
+BUILD SourceParallelRuntimeCursorLocal
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceParallelRuntimeCursorLocal.v"]
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 15.44 peakKiB 7565136 native_min_free_percentage 77
