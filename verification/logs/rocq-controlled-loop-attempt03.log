@@ -1,0 +1,48 @@
+NATIVE TOOLCHAIN The Rocq Prover, version 9.2 compiled with OCaml 5.4.1 
+PRIOR4244 source/object identities and703 exact library identities verified.
+BUILD SourceParallelRuntimeControlledHeartbeat
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceParallelRuntimeControlledHeartbeat.v"]
+File "./SourceParallelRuntimeControlledHeartbeat.v", line 41, characters 21-22:
+Error: Cannot infer this placeholder of type "Trace" in
+environment:
+mode : CheckMode
+fuel : nat
+pins : list NatWfChecks.NatWfChecks.PinSet
+ds : list Declaration
+hash : Name -> nat
+parts : nat
+base : SourceDeferredBase.SourceDeferredBase.BaseIdx
+gate, jobs, owner, installStride : nat
+programs :
+  nat -> SourceLiveCommands.Program SourceParallelRuntimeMixedLive.Value
+prefix :
+  list
+    (SourceParallelCallerMachine.State SourceParallelRuntimeMixedLive.Value)
+before :
+  SourceParallelCallerMachine.State SourceParallelRuntimeMixedLive.Value
+previous : SourceParallelRuntimeMixedLive.Value
+stride, position, total : nat
+d : Declaration
+t0, ms, ns : nat
+Prefix :
+  SourceParallelRuntimeMachine.Trace SourceParallelRuntimeMixedLive.Value
+    mode fuel pins ds hash parts base gate jobs
+    (SourceParallelCallerMachine.initial SourceParallelRuntimeMixedLive.Value
+       ds hash base gate jobs installStride programs)
+    prefix before
+Previous :
+  SourceLiveMachine.actors SourceParallelRuntimeMixedLive.Value
+    (SourceParallelCallerMachine.live SourceParallelRuntimeMixedLive.Value
+       before)
+    owner =
+  SourceLiveMachine.Running SourceParallelRuntimeMixedLive.Value
+    (SourceLiveCommands.Return previous)
+after :
+  SourceParallelCallerMachine.State SourceParallelRuntimeMixedLive.Value
+text : list nat
+Report :
+  SourceParallelRuntimeControlledReport.Call owner ns
+    (SourceParallelInstallHeartbeat.label ds) before after text
+
+EXIT 1 seconds 11.81 peakKiB 7413936 native_min_free_percentage 69

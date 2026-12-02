@@ -1,0 +1,54 @@
+{
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceParallelRuntimeControlledGetLater",
+    "SourceParallelRuntimeControlledReport",
+    "SourceParallelRuntimeControlledHeartbeat",
+    "SourceParallelRuntimeControlledLoop",
+    "SourceParallelRuntimeControlledLoopAccepted",
+    "SourceParallelRuntimeControlledLoopHistory",
+    "SourceParallelRuntimeControlledLoopCommit",
+    "SourceParallelRuntimeControlledLoopFoundation"
+  ],
+  "files": {
+    "rocq/SourceParallelRuntimeControlledGetLater.v": "93232285ff31c4fcd633996a1f37694ce819ba35d9be1cd2db565bdd7fcd3417",
+    "rocq/SourceParallelRuntimeControlledReport.v": "7edfeed4502b94b710d38c3c73b019937f394b819a64ed5cf7e11441a0cf920b",
+    "rocq/SourceParallelRuntimeControlledHeartbeat.v": "b89db0b5ab34b924f69c43236ca74268fe451435b5b80d45937a2da41c49cabf",
+    "rocq/SourceParallelRuntimeControlledLoop.v": "f804c849e84e1daf405e033c19e3eaffec2e11c184cba52473553776b88a061d",
+    "rocq/SourceParallelRuntimeControlledLoopAccepted.v": "8ed930177652f0f65b601b943c9f009b35a0a0fea24921a9b0f1a78f1fe40899",
+    "rocq/SourceParallelRuntimeControlledLoopHistory.v": "a9afab691b0d34118ad133d0a217df042fa49d4af4030689182fb8ac8ac70f31",
+    "rocq/SourceParallelRuntimeControlledLoopCommit.v": "064d439e44923942a6e324e13c66adf4b01c0965dbb98a53e613bee478e293a0",
+    "rocq/SourceParallelRuntimeControlledLoopFoundation.v": "a0a2ff4c930447d47eac0adbd03491b0ed067d0ebbd971abb547ef472575f20b",
+    "verification/logs/rocq-controlled-loop-attempt01.json": "4bd3d13afad6f57bebd966ddab942a1513851f68beea516db25314d440ac1000",
+    "verification/logs/rocq-controlled-loop-attempt02.json": "4befb7fc8109683056c24205f39cab088ee9d902fa70f27c781461f2a66ba6dd",
+    "verification/logs/rocq-controlled-loop-attempt03.json": "77d0392a3dbc8255aaffe8e4b2b84ed7ae334fa4c26a6192a3afcffbc6264633",
+    "verification/logs/rocq-controlled-loop-attempt04.json": "551a8f942b5027fb8bf6bc9f664b25724f63c7fd6e458f1f4854a7b4502ed147",
+    "verification/logs/rocq-controlled-loop-native-kernel.py": "a125c46a78003ed5406aa36cb633902579768e6757b3ea2149e30082d177ab07"
+  },
+  "scope": "Literal ordered commit now executes the exact Report/Acquire program: heartbeat occurs before each predicted-counter guard, performs the two clocks, literal live-report reference reads, exact stderr line and flush, and retains IO-failure prefixes. Every acquisition follows its actual observed/self-install/wait branch. An accepting loop constructs its consumed packet vector, and every packet is proved to have the exact computation at the same later runtime endpoint. The primitive foundation now follows this loop execution plus monitored pending checks, without an independent generic runtime trace or delivered-packet certificate for the commit. Original primitive laws and metatheoretic hypotheses remain explicit. Full task-PC selection of other-thread interference, constructive whole-loop progress/re-entry invariants, initial preparation, worker loop, placement of phase B, stop/exception/cleanup/drain, native marking/heap effects, HOL semantic joins, con-agua compiler/ISA/native artifact refinement and fresh final recursive audits remain open. full_port_complete remains false.\n",
+  "full_port_complete": false,
+  "local_check_logs": {
+    "rocq-controlled-get-later-firstcheck.log": "ff0c896a73f12a5653663597efa7d5eb6d688742f587a57374f6875abec38a02",
+    "rocq-controlled-loop-firstchecks.log": "1fe57adc77a998788be6aac090c4b474d04e4c183a4ad7ba47689cc80a09c19a",
+    "rocq-controlled-loop-attempt02.log": "44fefcf6e8a65a02c630f5e416741c8ebe039603137bbbb34193eaaa2124a922",
+    "rocq-controlled-loop-attempt03.log": "8b5d3d4e99bf7e2e2bb05c7788785096779ae1b1a526d0447717deef088b9a04",
+    "rocq-controlled-loop-attempt04.log": "38ffc41f01707ad61b1514a0900daf1d958ef202243259a08b1db83b156fac72",
+    "rocq-controlled-loop-attempt05.log": "070986c75f3712c7176dcade1b13cf75702d07c52bf18676c641ab45e1d86704"
+  },
+  "failures_preserved": [
+    "Explicit clock binder types, direct process-effect import, existential trace elaboration and bound-variable collision; exact failed sources/logs retained before repairs"
+  ],
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "source_correspondence": "commitLoop lines749-846: Report precedes vis guard and acquisition; original first-peek/claim/self-install/wait order and all packet branches reused from SourcePromiseReportedProgram. Live.report literal command reads are derived, with normal/error stderr writeFlush prefixes. This still excludes whole-task initialization, worker interference selection and cleanup.",
+  "audit": "All8 new modules independently kernel-checked with exact4244-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4252,
+    "new_targets": 8,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-controlled-loop-closure-checkpoint.json"
+  }
+}

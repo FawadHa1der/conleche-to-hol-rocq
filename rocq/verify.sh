@@ -4302,6 +4302,14 @@ coqc -R . ConLeche SourceParallelRuntimeControlledWaitState.v
 coqc -R . ConLeche SourceParallelRuntimeControlledAcquire.v
 coqc -R . ConLeche SourceParallelRuntimeControlledAcquireReceipt.v
 coqc -R . ConLeche SourceParallelRuntimeControlledGet.v
+coqc -R . ConLeche SourceParallelRuntimeControlledGetLater.v
+coqc -R . ConLeche SourceParallelRuntimeControlledReport.v
+coqc -R . ConLeche SourceParallelRuntimeControlledHeartbeat.v
+coqc -R . ConLeche SourceParallelRuntimeControlledLoop.v
+coqc -R . ConLeche SourceParallelRuntimeControlledLoopAccepted.v
+coqc -R . ConLeche SourceParallelRuntimeControlledLoopHistory.v
+coqc -R . ConLeche SourceParallelRuntimeControlledLoopCommit.v
+coqc -R . ConLeche SourceParallelRuntimeControlledLoopFoundation.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8547,6 +8555,14 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceParallelRuntimeControlledWaitState \
   ConLeche.SourceParallelRuntimeControlledAcquire \
   ConLeche.SourceParallelRuntimeControlledAcquireReceipt \
-  ConLeche.SourceParallelRuntimeControlledGet
+  ConLeche.SourceParallelRuntimeControlledGet \
+  ConLeche.SourceParallelRuntimeControlledGetLater \
+  ConLeche.SourceParallelRuntimeControlledReport \
+  ConLeche.SourceParallelRuntimeControlledHeartbeat \
+  ConLeche.SourceParallelRuntimeControlledLoop \
+  ConLeche.SourceParallelRuntimeControlledLoopAccepted \
+  ConLeche.SourceParallelRuntimeControlledLoopHistory \
+  ConLeche.SourceParallelRuntimeControlledLoopCommit \
+  ConLeche.SourceParallelRuntimeControlledLoopFoundation
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
