@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-12-02T16:30:55.345132+00:00",
+  "recorded_utc": "2026-12-02T16:32:40.828640+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -5715,12 +5715,19 @@
       "log": "logs/rocq-idle-return-closure-target-kernel.log",
       "manifest": "logs/rocq-idle-return-closure-checkpoint.json",
       "scope": "Five modules derive a complete dependency-scheduler frame from actual queue commands and reference ticks, including setup/completion, then lift it through literal pop, locked count read, idle wait and real notifications. This transports all dependency-count and cursor availability and worker block values through the concrete idle path. Every represented nextReady cycle preserves the caller's count/cursor availability. Constructive idle completion additionally derives a returned queue caller and an unowned mutex from its actual final wait/unlock. Constructive nextReady completion now proves that every Stop retry endpoint restores all next-iteration entry conditions: stop availability, actual queue return, free/unowned mutex, count/cursor availability and matching local block. Sleeping remains a distinct suspended outcome; no notification, fairness or whole-worker termination is assumed. Repeated source worker PCs, initialization/epilogue/drain, parser/cached production linkage, full inductive/quotient integration, ISA/native artifact correspondence and a final fresh recursive audit remain open. All prior objects are unchanged; full_port_complete remains false.\n"
+    },
+    "rocq_next_ready_iterations_closure": {
+      "command": "Verify4344 prior source/object pairs and703 libraries, compile2 additions and kernel-check every new target; combined closure4346",
+      "exit_code": 0,
+      "log": "logs/rocq-next-ready-iterations-closure-target-kernel.log",
+      "manifest": "logs/rocq-next-ready-iterations-closure-checkpoint.json",
+      "scope": "Two modules derive every first nextReady entry condition from the initialized common runtime: actual returned queue caller, stop/count/cursor availability, free/unowned mutex and initial local block. The nextReady prefix relation then repeats only actual complete iterations that return to the Stop control state, using the preceding iteration's proved continuation conditions. Every finite prefix has a common-runtime trace and the exact source nextReady control trace; existence is constructed from the initialized state for any requested number of retry iterations, with early return or sleeping endpoints. The iteration budget is proof bookkeeping, not a source termination bound. This does not prove whole-worker termination, fairness, the native shared-allocation/initialization correspondence, completed sleeping resumption, installer/epilogue/drain PCs, parser/cached production linkage, full inductive/quotient integration or ISA/native artifact correspondence. A final fresh recursive audit is still required; all prior objects are unchanged and full_port_complete remains false.\n"
     }
   },
   "latest_source_sha256": {
     ".gitignore": "3825cfb3882e456a024b27ef8b7ae3db89a92ee9a13c1acaa6f24dbb42c3b810",
-    "rocq/verify.sh": "a816218f29b8726844655981a553cc8d47a8da24bd2b4791d1fa6f2025a68393",
-    "rocq/_CoqProject": "fbc678f0e914dcdb67c8f791398ecb9dcf3d4f06d3bc6c5df4d7e13c27218485",
+    "rocq/verify.sh": "3380a3ed02e2ce93175e37ebac330e8944707d31a60bd7cade55939812e4d611",
+    "rocq/_CoqProject": "c30663e152e343f68ad6d9564cd9a554fce40b0ce9e6acfdb1a22d1dfa9eef86",
     "hol-light/build_foundation.sh": "e5243ecd343c6bfec2736918a9c5a7112302cc3e21e96c2b4a2dd22ef595acdd",
     "hol-light/verify.sh": "daf07f234e5d5e19c1d0fb819818c3e4fe4d93b42b0b0f1d04b38aecdcd78a61",
     "hol-light/core_audit.ml": "ff48110179e5731ae4a56aaac6aca230e27392e08b39463342a40e8dca1ea925",
@@ -18439,7 +18446,10 @@
     "verification/logs/x64-hoist-output-source-audit-root-review.json": "f50658b5f5b848b4a9b9158602b80269c10bf8dab65d512f1cc6ba89c5cb07fe",
     "verification/x64/checker-hoist-output-source-checkpoint.json": "dd92ce2a29338c13ff6e2fc5e953abb72f73dff73fefbca92eb1d5fe086ae4fe",
     "verification/logs/checker-hoist-output-source-target-kernel.log": "de39f9aaca47e71be10875de656bc2836133cd8916e2084f274e225d30896ad2",
-    "verification/logs/x64-hoist-output-source-root-endpoint-review.json": "8fba5c669044cb633e0dd066038816bf4698d49a19e90685be1d0ef301a4927a"
+    "verification/logs/x64-hoist-output-source-root-endpoint-review.json": "8fba5c669044cb633e0dd066038816bf4698d49a19e90685be1d0ef301a4927a",
+    "rocq/SourceParallelReadNextReadyInitial.v": "2a0e05333bd045860543898826e4d5a33206bc568e84157b409b7b0a877fdfc3",
+    "rocq/SourceParallelReadNextReadyIterations.v": "69a373002d7ccb0ad9781b4eb632a261e5f54c453cb8bec77b65bfc9a804b116",
+    "verification/logs/rocq-next-ready-iterations-native-kernel.py": "ecd2b27c910d43a89c4901cf3b61af0682a08425807379587e89fd886590237e"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -22786,8 +22796,10 @@
     "rocq/SourceParallelReadCycleAvailability.v": "3f3840ecee9ecd37ae21c7a02c547d7475b6f7a013b654c15c7315838d2e4fa6",
     "rocq/SourceParallelReadIdleReady.v": "3c4f8ae1245db8469b657ee5a8b983df9810a5f8f867c9f16591af512cfb7067",
     "rocq/SourceParallelReadNextReadyReturn.v": "ef0abbcab2fa20097ab8ca9764c6d987235367d37128315170b28a5effbf33e5",
-    "rocq/verify.sh": "a816218f29b8726844655981a553cc8d47a8da24bd2b4791d1fa6f2025a68393",
-    "rocq/_CoqProject": "fbc678f0e914dcdb67c8f791398ecb9dcf3d4f06d3bc6c5df4d7e13c27218485"
+    "rocq/SourceParallelReadNextReadyInitial.v": "2a0e05333bd045860543898826e4d5a33206bc568e84157b409b7b0a877fdfc3",
+    "rocq/SourceParallelReadNextReadyIterations.v": "69a373002d7ccb0ad9781b4eb632a261e5f54c453cb8bec77b65bfc9a804b116",
+    "rocq/verify.sh": "3380a3ed02e2ce93175e37ebac330e8944707d31a60bd7cade55939812e4d611",
+    "rocq/_CoqProject": "c30663e152e343f68ad6d9564cd9a554fce40b0ce9e6acfdb1a22d1dfa9eef86"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",
@@ -25007,7 +25019,7 @@
     "kernel_log_sha256": "f738b5fd4b6396170b63760aa457c2adbc91673c2d656fd543117822bf4eb6e1"
   },
   "current_checked_boundaries": {
-    "rocq_main": "logs/rocq-idle-return-closure-checkpoint.json",
+    "rocq_main": "logs/rocq-next-ready-iterations-closure-checkpoint.json",
     "hol_generated_semantics": "logs/hol-named-recursor-full-checkpoint.json",
     "hol_corrected_prelude": "logs/hol-corrected-foundation-prelude-checkpoint.json",
     "x64_generic": "x64/front-line-rec-checkpoint.json",

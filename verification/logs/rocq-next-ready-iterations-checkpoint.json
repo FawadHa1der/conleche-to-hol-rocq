@@ -1,0 +1,27 @@
+{
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceParallelReadNextReadyInitial",
+    "SourceParallelReadNextReadyIterations"
+  ],
+  "files": {
+    "rocq/SourceParallelReadNextReadyInitial.v": "2a0e05333bd045860543898826e4d5a33206bc568e84157b409b7b0a877fdfc3",
+    "rocq/SourceParallelReadNextReadyIterations.v": "69a373002d7ccb0ad9781b4eb632a261e5f54c453cb8bec77b65bfc9a804b116",
+    "verification/logs/rocq-next-ready-iterations-native-kernel.py": "ecd2b27c910d43a89c4901cf3b61af0682a08425807379587e89fd886590237e"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-next-ready-iterations-firstcheck.log",
+  "scope": "Two modules derive every first nextReady entry condition from the initialized common runtime: actual returned queue caller, stop/count/cursor availability, free/unowned mutex and initial local block. The nextReady prefix relation then repeats only actual complete iterations that return to the Stop control state, using the preceding iteration's proved continuation conditions. Every finite prefix has a common-runtime trace and the exact source nextReady control trace; existence is constructed from the initialized state for any requested number of retry iterations, with early return or sleeping endpoints. The iteration budget is proof bookkeeping, not a source termination bound. This does not prove whole-worker termination, fairness, the native shared-allocation/initialization correspondence, completed sleeping resumption, installer/epilogue/drain PCs, parser/cached production linkage, full inductive/quotient integration or ISA/native artifact correspondence. A final fresh recursive audit is still required; all prior objects are unchanged and full_port_complete remains false.\n",
+  "full_port_complete": false,
+  "audit": "All2 new modules independently kernel-checked with exact4344-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4346,
+    "new_targets": 2,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-next-ready-iterations-closure-checkpoint.json"
+  }
+}

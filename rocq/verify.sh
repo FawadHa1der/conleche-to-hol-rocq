@@ -4402,6 +4402,8 @@ coqc -R . ConLeche SourceParallelReadIdleGlobalFrame.v
 coqc -R . ConLeche SourceParallelReadCycleAvailability.v
 coqc -R . ConLeche SourceParallelReadIdleReady.v
 coqc -R . ConLeche SourceParallelReadNextReadyReturn.v
+coqc -R . ConLeche SourceParallelReadNextReadyInitial.v
+coqc -R . ConLeche SourceParallelReadNextReadyIterations.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8747,6 +8749,8 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceParallelReadIdleGlobalFrame \
   ConLeche.SourceParallelReadCycleAvailability \
   ConLeche.SourceParallelReadIdleReady \
-  ConLeche.SourceParallelReadNextReadyReturn
+  ConLeche.SourceParallelReadNextReadyReturn \
+  ConLeche.SourceParallelReadNextReadyInitial \
+  ConLeche.SourceParallelReadNextReadyIterations
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
