@@ -1,0 +1,16 @@
+{
+  "status": "independently_verified_5134_target_audit",
+  "checkpoint_sha256": "f43978b4fabab7fb847c9363b03423e354c9e965303ca6a081548858ef316ae3",
+  "native_raw_receipt_sha256": "9c3676f7dd44512f0efe18bcebfe73e26d0a841dadeed343f684f4c44a842760",
+  "kernel_log_sha256": "a1beb43ee60598e75492562889cdf64b51032e8e710fa8b20f633f4f40128c8e",
+  "prior_committed_hashes_verified": 5994,
+  "current_live_hashes_verified": 6006,
+  "source_object_pairs": 5134,
+  "exact_reused_dependencies": 5130,
+  "new_kernel_targets": 4,
+  "installed_libraries": 703,
+  "all_four_assumption_categories_empty": true,
+  "resource_guards_unchanged": true,
+  "scope": "Target-only audit with exact audited dependency reuse. Four original nat_op_deps invocation wrappers connect the actual source interpreter call, the original 21-pin allocation and fifteen loads, physical first-match dispatch, exact allocated dependency stores, and return to NatOperationChecks.natOpDeps. A successful call returns the ordered source dependency vector and exact source count while restoring caller locals, preserving the name stores and reserved pins, and maintaining HoistFrame. The original empty default is retained as (0,0); no above-stack vector claim is made for that default. For a nonempty source dependency list and the incoming stack/frontier bound, the actual allocation frontier and nonwrapping bounds derive GroundVector for the returned slice. Actual nat_op_record membership must still derive recognition in the enclosing checker. Operation-name allocators and recursive slice_has meanings are later uncompiled drafts. Memo initialization, stable physical output ordering, whole source preparation, raw UTF8 reconstruction, compiler/ISA/native artifact correspondence and final full recursive release audit remain open. full_port_complete remains false.",
+  "full_port_complete": false
+}
