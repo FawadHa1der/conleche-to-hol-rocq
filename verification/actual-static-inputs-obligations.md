@@ -888,3 +888,64 @@ baseline. All 48 Linux parents and both accepted native parents remain intact.
 The restored modules are reduced-checker prerequisites. The remaining original
 baseline, direct accepted-pass fifth law, complete graph kit and final fold
 are still outstanding.
+
+
+Root independently accepted the checker5 endpoint: review
+`hol-native-checker5-endpoint-root-review.json` SHA256
+`a48a5639f8f4eaeee9d063fcbb87bbc0d6373ea383f9a8eaa0e2ae730d4b429b`.
+The exact source/evidence package was saved locally as `170678ca` (76 paths).
+The current accepted native extension is parent 27106 with 83 units; the
+original foundation parent 79117 and all 48 Linux ancestors remain retained.
+
+The next restoration is the exact original contiguous base units 23–54:
+32 modules from Level_compare through Source_proof_irrel. Their 96 sealed
+source/object/interface artifacts, self/import CRCs, dependency order and 440
+source-derived original export markers are authenticated. All 32 archived
+source bodies also match the current repository files. Metadata
+`hol-native-base32-metadata-v1.json` SHA256
+`9028150a10af76e53b306e24ea9fa76de1cb3c7c6eaf69c8f9a73167c093f967`
+is admission preparation, not proof replay evidence.
+
+Root reviewed and released only the three control/auditor compiles. All passed
+in 0.204/0.200/0.206 seconds under unchanged limits, peak sampled RSS 4,432 KiB,
+minimum actual free 6,719,232 KiB. Control receipt
+`hol-native-base32-control-build-attempt1-checkpoint.json` SHA256
+`1ba825447f0a5c52acda132cc90d1611eadbccc68d76f3a8c9032bf1c1d88175`
+and auditor receipt `hol-native-base32-audit-build-attempt1-checkpoint.json`
+SHA256 `f626ae0590618aa1c786e496645fe01f4af65aebbea2a423402e8a49117cb7b3`
+record exact output interfaces/imports and no proof execution. The auditor
+references the original theorem arrays using standard OCaml, without Camlp5.
+
+The separate warm proposal is
+`hol-native-base32-warm-proposal-v1.json` SHA256
+`94dff264ce79919f8539cc8aa46218b4b2d8fa8e1876f16d44e47590a84d29e9`;
+runner SHA256
+`a0c9ef59f3758f32b9099660a5dd46d26057039a6298d1fc575f3bdbbed0b43b`.
+It contains 1,197 pinned inputs, 35 load objects, the 440 ordered exports and
+expected 118-unit new baseline. The accepted race-safe presence function and
+180-second/1-GiB/2-GiB-plus-20% limits are unchanged. Isolated runtime for this
+32-proof cohort is unmeasured. No FIFO request has been sent at this boundary.
+
+
+The reviewed base32 replay passed in 28.752 seconds. Target 71610 actually
+exited/reaped; old parent 27106 returned READY and was verified idle. New
+parent 76030 / PGID 76030 / start `Wed Dec  2 06:45:51 2026` remains deliberately
+idle with the exact 118-unit inventory, 440 closed exports and unchanged three
+source axioms. Peak sampled new-group RSS was 50,864 KiB, minimum actual free
+memory 5,210,208 KiB and 70% pressure-free. No cleanup, exception or guard stop
+occurred. Archived successful receipt
+`hol-native-base32-warm-attempt1-checkpoint.json` SHA256
+`eeb3c95aef092990ffe5d4acce347fe442458c3e8e4a16aac66c8d541fe99617`
+and structural ledger `hol-native-base32-export-ledger-v1.json` SHA256
+`9a22d86365c026feb3c38de5167c68148c8f3f2e8edc5959cdabf58cf858e8ae`
+record this new native replay; the ledger is not compared to historical
+encoded conclusions. The original source/object/interface and original export
+markers remain the cross-platform correspondence evidence.
+
+The read-only endpoint helper rechecks all 1,197 pins, 96 original proof
+artifacts/current source identity, 35 objects' self/import CRCs and required
+global order, the 440 ordered closed exports, and all three retained native
+parents. Root endpoint review is pending at this boundary. No further proof
+request has been sent. The inherited active controller exclusions now include
+Native_session_entry, Native_checker5_server and Native_base32_server. All
+48 Linux parents and native parents 79117, 27106 and 76030 remain preserved.
