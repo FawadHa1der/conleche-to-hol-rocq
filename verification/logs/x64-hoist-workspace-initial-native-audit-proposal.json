@@ -1,0 +1,77 @@
+{
+  "status": "prepared for independent review; no checker launched",
+  "source_object_pairs": 5179,
+  "prior_pairs": 5174,
+  "new_targets": [
+    "AguaLHoistZeroPreserve",
+    "AguaLHoistZeroInitial",
+    "AguaLIwAllocStrong",
+    "AguaCheckerHoistZeroInitial",
+    "AguaCheckerHoistWorkspaceInitial"
+  ],
+  "frozen_input_count": 3936,
+  "candidate_manifest_sha256": "1da7b3da583ce518810a570846481640a5418791e7647c4b48c8c33fa80f3523",
+  "module_inventory_sha256": "c8f53875881f0e1abc2e006405f6306b01aa6ac8a37ed2981efb7d614d3249f9",
+  "native_object_directory": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-hoist-workspace-initial5179",
+  "linux_mirror_directory": "/tmp/conagua-hoist-workspace-initial5179",
+  "native_checker": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqchk",
+    "sha256": "91d4fd8690f95144a2fadc67ce930ef1f865c7a928ba0786809218c364b4ca15"
+  },
+  "native_environment": {
+    "ROCQRUNTIMELIB": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/lib/rocq-runtime",
+    "OCAMLPATH": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/lib",
+    "CAML_LD_LIBRARY_PATH": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/lib/stublibs",
+    "PATH": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin:/opt/homebrew/Cellar/pyenv/2.6.11/libexec:/opt/homebrew/Cellar/pyenv/2.6.11/plugins/python-build/bin:/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path:/opt/homebrew/Cellar/pyenv-virtualenv/1.2.4/shims:/Users/fawadhaider/.pyenv/shims:/Users/fawadhaider/code/google-cloud-sdk/bin:/Users/fawadhaider/.cargo/bin:/Users/fawadhaider/.elan/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/Users/fawadhaider/.codex/tmp/arg0-macos/codex-arg0BTjvS1:/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path:/Users/fawadhaider/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/Users/fawadhaider/.local/bin:/opt/homebrew/Cellar/pyenv-virtualenv/1.2.4/shims:/Users/fawadhaider/code/google-cloud-sdk/bin:/Users/fawadhaider/.cargo/bin:/Users/fawadhaider/.elan/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/fawadhaider/.foundry/bin:/Users/fawadhaider/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/Applications/ChatGPT.app/Contents/Resources:/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS:/Users/fawadhaider/.foundry/bin:/Users/fawadhaider/.foundry/bin",
+    "OCAMLRUNPARAM": "o=20"
+  },
+  "command": [
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqchk",
+    "-silent",
+    "-o",
+    "-coqlib",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib",
+    "-R",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-hoist-workspace-initial5179",
+    "ConLeche",
+    "Stdlib.Arith.PeanoNat",
+    "Corelib.ssr.ssrunder",
+    "-norec",
+    "ConLeche.AguaLHoistZeroPreserve",
+    "-norec",
+    "ConLeche.AguaLHoistZeroInitial",
+    "-norec",
+    "ConLeche.AguaLIwAllocStrong",
+    "-norec",
+    "ConLeche.AguaCheckerHoistZeroInitial",
+    "-norec",
+    "ConLeche.AguaCheckerHoistWorkspaceInitial"
+  ],
+  "guards": {
+    "rss_limit_kib": 1258291,
+    "host_actually_free_kib_floor": 2097152,
+    "host_memory_free_percentage_floor": 20,
+    "sampling_seconds": 0.2,
+    "additional_time_limit_seconds": 600
+  },
+  "native_provenance": "verification/logs/rocq-native-toolchain-checkpoint.json",
+  "native_provenance_sha256": "ed6731824795a69cc9aa684fd8aabb12a67aad855e0f83551a50248cea80fe3c",
+  "native_runtime_artifacts_verified": 3705,
+  "byte_identical_linux_libraries": 703,
+  "platform": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "macos": "26.6.2",
+    "rocq": "9.2.0",
+    "ocaml": "5.4.1"
+  },
+  "helper_path": "verification/x64/verify_checker_hoist_workspace_initial_native.py",
+  "helper_sha256": "68a458d515e47ced8e0128ce71955266eadf32d0754a0cd80e607044a382479b",
+  "scope": "Target-only audit with exact audited dependency reuse. Five targets prove exact zeroing retains both hoist memos, pinned names, source stores and frontier; derive the full initial Retained state from the zeroed target slice and empty work stack; strengthen actual successful iw_alloc to its allocation frame; and compose the original two iw_alloc calls, their literal local slots3/4, actual hoist_zero and actual hoist_targets_go with SourceHoistTargets.targets. Target/stack geometry, nonwrapping ranges and initial repeat-None targets are derived from the actual calls, not separately assumed by the final composition. Initial Environment, Ready and pinned-name relations are still explicit preconditions. The literal parent-function prefix, initial name-index/seen-memo join, stable physical bucket/emission ordering, whole source preparation, raw UTF8 reconstruction, compiler/ISA/native artifact correspondence and final full recursive release audit remain open. Two ordinary proof-control failures and all seven raw prelaunch observations are preserved, together with the original unattempted IwAllocStrong source before its opacity-only repair. No resource/monitor stops occurred. full_port_complete remains false.",
+  "preparation_host_memory": {
+    "host_free_pages": 343969,
+    "host_page_size_bytes": 16384,
+    "host_actually_free_kib": 5503504,
+    "host_memory_free_percentage": 77
+  }
+}

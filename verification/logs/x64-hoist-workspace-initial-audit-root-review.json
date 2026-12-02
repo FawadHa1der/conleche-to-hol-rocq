@@ -1,0 +1,26 @@
+{
+  "status": "independently_reviewed_5179_audit_inputs",
+  "proposal_sha256": "d08fc08dd0bf2832c1a95ae57427fcf745bf2c110d9a63a1d87e9849038ca9b7",
+  "candidate_sha256": "1da7b3da583ce518810a570846481640a5418791e7647c4b48c8c33fa80f3523",
+  "helper_sha256": "68a458d515e47ced8e0128ce71955266eadf32d0754a0cd80e607044a382479b",
+  "prior_saved_commit": "a961bc6b",
+  "exact_prior_pairs": 5174,
+  "new_targets": 5,
+  "frozen_inputs": 3936,
+  "library_objects": 703,
+  "runtime_artifacts": 3705,
+  "preserved_attempts": 7,
+  "preserved_ordinary_failures": 2,
+  "preserved_no_launch_memory_stops": 0,
+  "raw_prelaunch_observations": 7,
+  "audit_monitor_reap_ast_unchanged": true,
+  "guards": {
+    "rss_limit_kib": 1258291,
+    "host_actually_free_kib_floor": 2097152,
+    "host_memory_free_percentage_floor": 20,
+    "sampling_seconds": 0.2,
+    "additional_time_limit_seconds": 600
+  },
+  "scope": "Target-only audit with exact audited dependency reuse. Five targets prove exact zeroing retains both hoist memos, pinned names, source stores and frontier; derive the full initial Retained state from the zeroed target slice and empty work stack; strengthen actual successful iw_alloc to its allocation frame; and compose the original two iw_alloc calls, their literal local slots3/4, actual hoist_zero and actual hoist_targets_go with SourceHoistTargets.targets. Target/stack geometry, nonwrapping ranges and initial repeat-None targets are derived from the actual calls, not separately assumed by the final composition. Initial Environment, Ready and pinned-name relations are still explicit preconditions. The literal parent-function prefix, initial name-index/seen-memo join, stable physical bucket/emission ordering, whole source preparation, raw UTF8 reconstruction, compiler/ISA/native artifact correspondence and final full recursive release audit remain open. Two ordinary proof-control failures and all seven raw prelaunch observations are preserved, together with the original unattempted IwAllocStrong source before its opacity-only repair. No resource/monitor stops occurred. full_port_complete remains false.",
+  "full_port_complete": false
+}
