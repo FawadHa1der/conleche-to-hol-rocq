@@ -1,0 +1,58 @@
+{
+  "status": "source_statements_and_actual_three_export_closure_reviewed_pending_root_acceptance",
+  "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_projection_table_model.ml",
+  "source_sha256": "73f9e37aeaca332b59653a57165e8630d14e38fc981b04bec87a47348b50ea68",
+  "auditor": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table-model-export-audit-v1.ml",
+  "auditor_sha256": "5fbb842541ca914969159c4e6debef2c3422adea7f6c7e5354c4838fc0e0c0a6",
+  "statements": [
+    {
+      "name": "SOURCE_WELLDENOTED_TABLE_GROWTH",
+      "quoted_statement": "!e S cval env out phi rho.\n   env_consts out=env_consts env /\\\n   (!tn i. (?entry. Env_findProj env tn i=SOME entry) ==>\n            ?entry. Env_findProj out tn i=SOME entry) /\\\n   WellDenoted S cval env e phi rho ==>\n   WellDenoted S cval out e phi rho",
+      "statement_sha256": "c8be9fac14273f5d1b61d6e17ae8be91b3d045b0cf065c42cd7457dcbed1a56b"
+    },
+    {
+      "name": "SOURCE_ENV_MODEL_TABLE_GROWTH",
+      "quoted_statement": "!S cval env out.\n   env_consts out=env_consts env /\\\n   (!tn i. (?entry. Env_findProj env tn i=SOME entry) ==>\n            ?entry. Env_findProj out tn i=SOME entry) /\\\n   EnvModel_pred S env cval ==> EnvModel_pred S out cval",
+      "statement_sha256": "693af50decfe30e57157782470c0e8139989d24afd7887eeda08abf34e20bf94"
+    },
+    {
+      "name": "SOURCE_GRADED_MODEL_TABLE_GROWTH",
+      "quoted_statement": "!S cval env out.\n   env_consts out=env_consts env /\\\n   (!tn i. (?entry. Env_findProj env tn i=SOME entry) ==>\n            ?entry. Env_findProj out tn i=SOME entry) /\\\n   GradedEnvModel S env cval ==> GradedEnvModel S out cval",
+      "statement_sha256": "e2d1b42c177f6588ef475346d9fbe356b631ff0a3880096cddbc1188be6ae349"
+    }
+  ],
+  "actual_endpoint_report_sha256": "8f0a855364a4ca12e2d4802dc25647d25c0fc1bbd7ff95826815ed03fca462ca",
+  "raw_closed_exports": [
+    {
+      "name": "Source_projection_table_model.SOURCE_WELLDENOTED_TABLE_GROWTH",
+      "conclusion_sha256": "3ae560db190d0048c29331ead473059bd6090aa43c631ff9f7ba128204ee3a06",
+      "free_variables": []
+    },
+    {
+      "name": "Source_projection_table_model.SOURCE_ENV_MODEL_TABLE_GROWTH",
+      "conclusion_sha256": "83ab0d253f29b3c188aadbec4feb415a0100a11719bcda6f7a6c1d2c80e93314",
+      "free_variables": []
+    },
+    {
+      "name": "Source_projection_table_model.SOURCE_GRADED_MODEL_TABLE_GROWTH",
+      "conclusion_sha256": "56466e96157a455586bca03337295fab98d89f16cada3d28c7edef08adcb148c",
+      "free_variables": []
+    }
+  ],
+  "source_hyp_and_frees_guard": "hyp th<>[] || frees(concl th)<>[]",
+  "auditor_hyp_and_frees_guard": "hyp th <> [] || frees (concl th) <> []",
+  "source_uses_prove_not_new_axiom": true,
+  "exact_existing_axiom_audit": "Actual axioms length3, hyp=[] for each, aconv membership of each Native_core_audit.native_core_expected_axioms; all definitions and basic rewrites have hyp=[].",
+  "proof_dependency_boundary": [
+    "Con_leche",
+    "Graded_kernel",
+    "Source_table_graded_transfer"
+  ],
+  "semantic_premises": "Each theorem retains its explicit unchanged-constants condition and preservation of availability of earlier projection names. Theorems transfer WellDenoted, EnvModel_pred, and GradedEnvModel respectively; they do not derive these conditions from checker acceptance.",
+  "assume_context": "SOURCE_ENV_MODEL_TABLE_GROWTH assumes its antecedent EnvModel_pred after STRIP_TAC; SOURCE_GRADED_MODEL_TABLE_GROWTH assumes its antecedent GradedEnvModel after STRIP_TAC. Actual executed exports independently have no free hypotheses or free term variables.",
+  "not_claimed": [
+    "Concrete available-history or constructor acceptance has established the growth premises.",
+    "Full GraphRecKit, declaration fold, arbitrary-fuel production soundness or full-port completion."
+  ],
+  "no_source_changes": true
+}

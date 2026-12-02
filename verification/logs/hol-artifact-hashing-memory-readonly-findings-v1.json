@@ -1,0 +1,216 @@
+{
+  "status": "read_only_memory_findings_no_helper_change_or_benchmark",
+  "primary_local_evidence": [
+    {
+      "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h",
+      "sha256": "805fd8c695f8e5e1c327b6852382cc5533738bbfd8f18bc11f850531166e4fe8",
+      "relevant_lines": [
+        "#define F_NOCACHE       48              /* turn data caching off/on for this fd */",
+        "#define F_NODIRECT      62              /* used in conjunction with F_NOCACHE to indicate that DIRECT, synchonous writes */",
+        "#define F_NOCACHE_EXT           112      /* turn data caching off/on for this fd and relax size and alignment restrictions for write */"
+      ]
+    },
+    {
+      "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/share/man/man2/fcntl.2",
+      "sha256": "75f4c8574c1778d501de61708cf08b785dd6adca432b9162c23ea042ba4ab644",
+      "excerpt": ".It Dv F_NOCACHE\nTurns data caching off/on. A non-zero value in\n.Fa arg\nturns data caching off.\nA value of zero in\n.Fa arg\nturns data caching on.\n"
+    }
+  ],
+  "primary_web_sources": [
+    {
+      "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/fcntl.2.html",
+      "scope": "Archived Apple fcntl reference; nonzero F_NOCACHE disables data caching."
+    },
+    {
+      "url": "https://developer.apple.com/library/archive/documentation/Performance/Conceptual/FileSystem/Articles/FilePerformance.html",
+      "scope": "Retired Apple performance guide; suggests selective no-cache for streaming and notes caching helps repeated access; not a guarantee for current OS."
+    }
+  ],
+  "python": {
+    "version": "3.13.2",
+    "runtime_fcntl_F_NOCACHE": 48,
+    "path_read_bytes_source": "    def read_bytes(self):\n        \"\"\"\n        Open the file in bytes mode, read it, and close the file.\n        \"\"\"\n        with self.open(mode='rb') as f:\n            return f.read()\n"
+  },
+  "artifact_size_observations": {
+    "method": "stat only; no content benchmark or cache occupancy measurement; counts refer to inspected immutable selection, not all installed artifacts",
+    "table_proposal_sha256": "cc5a9dfae0a3b0a89840b3cf815d4c89442fe01a6bab3f7ddac129cd92a7dfb4",
+    "table": {
+      "path_count": 3318,
+      "sum_path_sizes_bytes": 192593638,
+      "distinct_inode_count": 3318,
+      "sum_distinct_inode_sizes_bytes": 192593638,
+      "largest_paths": [
+        {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlobjinfo",
+          "size_bytes": 11791968,
+          "device": 16777232,
+          "inode": 217372741
+        },
+        {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlc",
+          "size_bytes": 11282120,
+          "device": 16777232,
+          "inode": 217374725
+        },
+        {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/lib/ocaml/compiler-libs/ocamlcommon.cma",
+          "size_bytes": 9875486,
+          "device": 16777232,
+          "inode": 217373381
+        },
+        {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/download-cache/sha256/d4/d4528517aaa1a44b8e2b1bc109a1ed0a5e0014f3ddc4feb8906b11a7e063e89a",
+          "size_bytes": 6458799,
+          "device": 16777232,
+          "inode": 217234457
+        },
+        {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-preprocessor-v1/original/usr/bin/camlp5r",
+          "size_bytes": 4691424,
+          "device": 16777232,
+          "inode": 220442453
+        },
+        {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/session-build-v1/kernel",
+          "size_bytes": 4421128,
+          "device": 16777232,
+          "inode": 220526151
+        },
+        {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-semantic-closure-v2.json",
+          "size_bytes": 4417420,
+          "device": 16777232,
+          "inode": 220765141
+        },
+        {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-small-prefix-v1/link-v1/kernel",
+          "size_bytes": 4406387,
+          "device": 16777232,
+          "inode": 220490532
+        },
+        {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-small-prefix-v1/inputs/usr/lib/aarch64-linux-gnu/ocaml/5.4.1/stdlib.cma",
+          "size_bytes": 3955183,
+          "device": 16777232,
+          "inode": 220406029
+        },
+        {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/lib/ocaml/compiler-libs/ocamloptcomp.cma",
+          "size_bytes": 3372956,
+          "device": 16777232,
+          "inode": 217373383
+        }
+      ],
+      "files_at_least_16mib": 0,
+      "files_at_least_64mib": 0
+    },
+    "rocq_checkpoint_sha256": "b718a160f357edcee84e03e0bc3f3c0427d4984d1950b8839693347fb828b8cd",
+    "rocq_modules": 4418,
+    "rocq_vo": {
+      "path_count": 4418,
+      "sum_path_sizes_bytes": 1351665719,
+      "distinct_inode_count": 4418,
+      "sum_distinct_inode_sizes_bytes": 1351665719,
+      "largest_paths": [
+        {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourcePromiseHelperClaim.vo",
+          "size_bytes": 36884508,
+          "device": 16777232,
+          "inode": 218766848
+        },
+        {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceParallelReadInstallerHistory.vo",
+          "size_bytes": 34897904,
+          "device": 16777232,
+          "inode": 220923067
+        },
+        {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourcePromisePeekExecuted.vo",
+          "size_bytes": 27533424,
+          "device": 16777232,
+          "inode": 218807634
+        },
+        {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceSchedulerNextReadyIteration.vo",
+          "size_bytes": 26108004,
+          "device": 16777232,
+          "inode": 217263400
+        },
+        {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceParallelReadClaimReady.vo",
+          "size_bytes": 24579141,
+          "device": 16777232,
+          "inode": 220905894
+        },
+        {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceSchedulerCursorReady.vo",
+          "size_bytes": 24352388,
+          "device": 16777232,
+          "inode": 217263230
+        },
+        {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourcePromiseClaimReadyInvariant.vo",
+          "size_bytes": 23883669,
+          "device": 16777232,
+          "inode": 220905324
+        },
+        {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourcePromiseEquality.vo",
+          "size_bytes": 18970406,
+          "device": 16777232,
+          "inode": 217262503
+        },
+        {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourcePromiseCallerReply.vo",
+          "size_bytes": 18245429,
+          "device": 16777232,
+          "inode": 218803770
+        },
+        {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourcePromiseClaimedInterleave.vo",
+          "size_bytes": 17518456,
+          "device": 16777232,
+          "inode": 218769873
+        }
+      ],
+      "files_at_least_16mib": 10,
+      "files_at_least_64mib": 0
+    }
+  },
+  "code_findings": [
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table-model-proof-v3.py",
+      "sha256": "b1d634b0ea7fd09ede415963c20dfa8c29688cd2997462675e7fb13d79221efc",
+      "finding": "sha already incrementally hashes1MiB reads; entire artifact does not reside in Python merely for hashing."
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/compile_rocq_native_increment_strict.py",
+      "sha256": "5d5f4fc2fa0cb9830101d0e866c76fe90a46bf6a2cc88de13fc1774aae88d5cb",
+      "finding": "sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest() creates whole-file Python bytes, in addition to possible OS file cache. hashlib does not imply another full-size input copy."
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table-model-proof-static-review-v3.py",
+      "sha256": "3f043b2a140efd6fda6573cdfa6943166782fa50475fcb311fb82e3978f1944e",
+      "finding": "CMO descriptor parsing reads whole bytes and slices the descriptor suffix; raw buffer and slice may coexist. This is separate from the already streaming hash function."
+    }
+  ],
+  "concrete_future_proposal": {
+    "scope": "Separately reviewed derivative only; no frozen helper edits.",
+    "algorithm": [
+      "Open each input with a fresh private read-only close-on-exec descriptor; never use a parent or duplicated descriptor.",
+      "Enable Darwin F_NOCACHE nonzero on that descriptor before reading, fail closed on unsupported/error; preserve every expected SHA256 comparison.",
+      "Hash ordered readinto chunks using one bounded1MiB bytearray and memoryviews, handling short reads until EOF and closing the descriptor in finally.",
+      "Compare fstat identity/size/time before and after and final path identity; reject changes. This is extra checking, not a stat-only digest cache.",
+      "Require separate review and an authorized bounded comparison before adopting; no benchmark is authorized or performed here."
+    ],
+    "unchanged": "Proof/compiler RSS caps, actual-free and percentage floors, deadlines, admission order, expected hashes, full artifact coverage, monitors and cleanup."
+  },
+  "limitations": [
+    "F_NOCACHE is a per-descriptor data caching setting, not a global cache purge; it does not guarantee eviction of pages already cached or reclamation of retained anonymous heaps.",
+    "Repeated reads can reuse the same cache pages; sum of file sizes times number of passes is not a valid memory-growth estimate.",
+    "No observed free-memory fall has been causally attributed to hashing. Current stat totals do not measure residency, filesystem cache or peak allocation.",
+    "Disabling caching can increase I/O and slow repeated checks. The archived performance guidance is not a measured prediction for this machine.",
+    "A buffered read loop can transiently hold previous and next chunks; readinto provides a stricter bounded user-space buffer, but kernel/filesystem metadata and decompression still allocate memory.",
+    "No F_NOCACHE syscall, global cache action, new hashing helper, benchmark, compiler, proof, FIFO or settings mutation was performed in this investigation."
+  ]
+}

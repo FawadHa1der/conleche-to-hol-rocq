@@ -1,0 +1,205 @@
+{
+  "status": "prepared_read_only_endpoint_derivatives_not_root_acceptance",
+  "checkpoint": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/table-model-request-v1/checkpoint.json",
+  "checkpoint_sha256": "1edd94ed85caf177241b3c85be71883a30683d4e98d1378e275b99bf7c5b3c50",
+  "archive": {
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table-model-proof-attempt1-checkpoint.json": {
+      "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/table-model-request-v1/checkpoint.json",
+      "sha256": "1edd94ed85caf177241b3c85be71883a30683d4e98d1378e275b99bf7c5b3c50"
+    },
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table-model-proof-attempt1-target.log": {
+      "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/table-model-request-v1/target.log",
+      "sha256": "1bd69a187e40026b8fbc13295ca7938949c4f631cd0129dfa1867915d0b7786c"
+    },
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table-model-proof-attempt1-export-ledger.json": {
+      "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/table-model-request-v1/export-ledger.json",
+      "sha256": "06729baeeff59ffb3e1b3b7443db46a7ded8f203e80904e15c42bdc8d6953d9a"
+    },
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table-model-proof-attempt1-request.txt": {
+      "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/table-model-request-v1/request.txt",
+      "sha256": "2f498466a3b6c3ad941fac5a0f6ebb164403b387c8b1002efd4278c6b2cb601d"
+    },
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table-model-proof-attempt1-new-session.log": {
+      "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/table-model-session-v1/session.log",
+      "sha256": "bf444ce3fa78ce356b8bc5b84a6e28abf4de471d9d12fb853989ba557f12963f"
+    },
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table-model-proof-attempt1-baseline-units.txt": {
+      "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/table-model-session-v1/baseline-units.txt",
+      "sha256": "d1914544cd3d740411145ffc44c4b9adfadee37ec9985e1e215eb8d145dfac51"
+    },
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table-model-proof-attempt1-origin.txt": {
+      "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/table-model-session-v1/origin.txt",
+      "sha256": "9d2ce9851235fbf7aaea1606d892850def449423101f9984e946cb9c7322d63e"
+    },
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table-model-proof-attempt1-preservation.json": {
+      "source": "/var/folders/77/61ny5zfs0kn045n4nv9pcqy00000gn/T/conleche-table-model-proof-preservation-pxkiouct/readback.json",
+      "sha256": "b0016da22853439b9eddb578b75db2600afc639987d3552d789d3078ab57877e"
+    },
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table-model-proof-attempt1-failed-promise-boundary.json": {
+      "source": "/var/folders/77/61ny5zfs0kn045n4nv9pcqy00000gn/T/conleche-table-model-proof-preservation-pxkiouct/failed-promise-boundary.json",
+      "sha256": "67a0ceb3fa72443d9815db1662e0582e6a80b555b5c165a0a005386066b56dfb"
+    }
+  },
+  "derivatives": [
+    {
+      "original": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table-model-controls-prebuild-review-v1.py",
+      "original_sha256": "7fa4e3c890a30f5b723fd2f7af22803567a05e08e2ac534f424470bbf98952f9",
+      "derived": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table-model-controls-prior-artifact-endpoint-v1.py",
+      "derived_sha256": "214fa55ee5ba5593fe1ba3e70db4c59caf539a50352deea96208e9f1a85d17dd",
+      "replacements": [
+        {
+          "before": "for d in [p['build_directory'],cp['request_directory'],cp['new_session_directory']]:assert not Path(d).exists()",
+          "after": "assert not Path(p['build_directory']).exists()\n# Actual table request/session presence is verified by the separate endpoint verifier.",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "original": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table-model-controls-current-artifact-review-v3.py",
+      "original_sha256": "8e41d99c1c799b6185198d7c38e663d64f497e5da1a6df3c6c02ddd4ae4c944f",
+      "derived": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table-model-controls-endpoint-artifact-review-v1.py",
+      "derived_sha256": "a98bcb9147e31237ba199e8f6ebb13cd5ce1e2e5d1c3de5253d5bf8e281a6127",
+      "replacements": [
+        {
+          "before": "args=[sys.executable,str(OR),'--output',str(origout)]",
+          "after": "OR=L/'hol-native-table-model-controls-prior-artifact-endpoint-v1.py';assert sha(OR)=='214fa55ee5ba5593fe1ba3e70db4c59caf539a50352deea96208e9f1a85d17dd'\nargs=[sys.executable,str(OR),'--output',str(origout)]",
+          "count": 1
+        },
+        {
+          "before": "for path in [old['build_directory'],cp['request_directory'],cp['new_session_directory']]:assert not Path(path).exists(),path",
+          "after": "assert not Path(old['build_directory']).exists()\n# Actual table request/session presence is verified by the separate endpoint verifier.",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "original": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table-model-old-accepted-boundary-v1.py",
+      "original_sha256": "b93faa46f593149fbf96a0bb8a8e1f32ab8a234c70fd424ef205f41bfd07cd48",
+      "derived": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table-model-old-accepted-prefix-endpoint-v1.py",
+      "derived_sha256": "a62fd1e36d4c278f9ffa15bca498fff8c7111ac50cd5ed38ac1a251bab1ee9ea",
+      "replacements": [
+        {
+          "before": "assert len(current)==c['new_session_log_bytes'] and hashlib.sha256(current).hexdigest()==c['new_session_log_sha256']",
+          "after": "assert len(current)>=c['new_session_log_bytes'] and hashlib.sha256(current[:c['new_session_log_bytes']]).hexdigest()==c['new_session_log_sha256']\n# The appended table proof request is checked independently against its actual receipt.",
+          "count": 1
+        },
+        {
+          "before": "current_parent_birth_log_unchanged_and_no_later_queue_request",
+          "after": "accepted_parent_birth_log_prefix_unchanged",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "original": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table-model-proof-static-review-v3.py",
+      "original_sha256": "3f043b2a140efd6fda6573cdfa6943166782fa50475fcb311fb82e3978f1944e",
+      "derived": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table-model-proof-artifact-review-v1.py",
+      "derived_sha256": "2c7a884e6b7e0fe6814f9d48226254e54e6d0eaf3ea9a474ea11e18d33810134",
+      "replacements": [
+        {
+          "before": "assert A.read_text()==artifact_expected",
+          "after": "assert A.read_text()==artifact_expected\nA=L/'hol-native-table-model-controls-endpoint-artifact-review-v1.py';assert sha(A)=='a98bcb9147e31237ba199e8f6ebb13cd5ce1e2e5d1c3de5253d5bf8e281a6127'",
+          "count": 1
+        },
+        {
+          "before": "endpoint=json.loads(readcmd([p['python'],str(Q)],300))",
+          "after": "Q=L/'hol-native-table-model-old-accepted-prefix-endpoint-v1.py';assert sha(Q)=='a62fd1e36d4c278f9ffa15bca498fff8c7111ac50cd5ed38ac1a251bab1ee9ea'\nendpoint=json.loads(readcmd([p['python'],str(Q)],300))",
+          "count": 1
+        },
+        {
+          "before": "endpoint['current_parent_birth_log_unchanged_and_no_later_queue_request']",
+          "after": "endpoint['accepted_parent_birth_log_prefix_unchanged']",
+          "count": 1
+        },
+        {
+          "before": "for path in [p['request_directory'],p['new_session_directory']]:assert not Path(path).exists()",
+          "after": "for path in [p['request_directory'],p['new_session_directory']]:assert Path(path).is_dir()\n# Exact actual contents, queue completion and current14 identities checked by endpoint.",
+          "count": 1
+        },
+        {
+          "before": "three_fresh_table_model_proofs_current_failed_boundary_metadata_passed_no_request",
+          "after": "three_fresh_table_model_proof_inputs_retrospectively_rechecked",
+          "count": 1
+        },
+        {
+          "before": "proof_execution_not_yet_performed=True",
+          "after": "proof_execution_evidence_checked_separately=True",
+          "count": 1
+        },
+        {
+          "before": "failed3731_suffix_authenticated=True,no14thparent_created=True",
+          "after": "failed3731_suffix_authenticated=True,historical_promise_failure_created_no_parent=True",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "original": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-fresh-table-inputs-export-free-variable-review-v1.py",
+      "original_sha256": "5f2e941176e65b72c514ad6a4ff09e761453e5f04cab33b7a1fb3206f63c1703",
+      "derived": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table-model-export-free-variable-review-v1.py",
+      "derived_sha256": "043332b07845f36c97689da39f14d5e37d3c7b50eb4f370a9eaec0ab9019259a",
+      "replacements": [
+        {
+          "before": "len(data)==1",
+          "after": "len(data)==3",
+          "count": 1
+        },
+        {
+          "before": "'export_count':1",
+          "after": "'export_count':3",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "original": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-fresh-table-inputs-idle-v1.py",
+      "original_sha256": "eca55e1ee9abb06b102899d51463736c43c6b3f32af94ddd7988c077fc0cb612",
+      "derived": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table-model-idle-v1.py",
+      "derived_sha256": "5f4c3fdc289fa7d8dee22a6f61db944ac74e238930f21255cd24b2eedce14941",
+      "replacements": [
+        {
+          "before": "fresh table-input proof",
+          "after": "table-model proof",
+          "count": 1
+        },
+        {
+          "before": "native_fresh_table_inputs",
+          "after": "native_table_model",
+          "count": 2
+        },
+        {
+          "before": "closed_exports']==1",
+          "after": "closed_exports']==3",
+          "count": 1
+        },
+        {
+          "before": "hol-native-fresh-table-inputs-proof-proposal-v1.json",
+          "after": "hol-native-table-model-proof-proposal-v3.json",
+          "count": 1
+        },
+        {
+          "before": "==434",
+          "after": "==438",
+          "count": 1
+        },
+        {
+          "before": "baseline_units=434,closed_exports=1",
+          "after": "baseline_units=438,closed_exports=3",
+          "count": 1
+        },
+        {
+          "before": "FRESH TABLE INPUTS",
+          "after": "TABLE MODEL",
+          "count": 4
+        },
+        {
+          "before": "STATIC FOURTH32",
+          "after": "FRESH TABLE INPUTS",
+          "count": 6
+        }
+      ]
+    }
+  ],
+  "source_authoring_diagnostic": "First metadata generator stopped on expected substring count: no14thparent_created=True occurs twice including historical checker reconstruction. Narrowed only result annotation; no proof action or original file edit.",
+  "scope": "No compiler, proof, FIFO or parent mutation. Original preparation helpers and save-path97 manifest unchanged. Existing13 plus new40878 require current14 check; Linux48 terminal historical only."
+}
