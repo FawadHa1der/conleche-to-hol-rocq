@@ -1,0 +1,38 @@
+{
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceParallelReadResumeReady",
+    "SourcePromiseRecordReadyInvariant",
+    "SourcePromiseAvailableRecordEntry",
+    "SourcePromiseAvailableRecordProgress",
+    "SourceParallelReadWorkerClaim"
+  ],
+  "files": {
+    "rocq/SourceParallelReadResumeReady.v": "57898e11198ec55e41dc68dc14942806452ecaa096b42f96b080d5f369431da1",
+    "rocq/SourcePromiseRecordReadyInvariant.v": "47c9edf35351c45429fcb7b15ca4512776cde45bb6d1e402d1d44a1ca69cbb11",
+    "rocq/SourcePromiseAvailableRecordEntry.v": "7fbeb7aec92d229023e79593e49012522b00bc4ea1492b81357bb1f259c68118",
+    "rocq/SourcePromiseAvailableRecordProgress.v": "119c307c7c198f95a29bf9569019618b2fcd108a5fa003268ac2d6929cc6cb7e",
+    "rocq/SourceParallelReadWorkerClaim.v": "7abc6b3393fba3a3674b4592687a4cb720aabecea21cbba537b6b38e81d3c40f",
+    "verification/logs/rocq-read-worker-entry-native-kernel.py": "d6fef477ce6d044e0ae6484e95d736da3fa386634f800f185addf6ee12ef6384"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_logs": [
+    "rocq-wake-continuation-firstcheck.log",
+    "rocq-read-record-calls-firstcheck.log",
+    "rocq-read-record-progress-firstcheck.log",
+    "rocq-read-worker-claim-firstcheck.log"
+  ],
+  "scope": "Five modules connect actual scheduler wake and record acquisition to the extended common runtime. Prepared sleeping or reacquiring states retain stop, queue, block and cursor/count facts; an actual wake followed by available mutex reacquisition restores nextReady entry. Record call entry and finite protocol progress are constructed from the proved physical/pending invariants, including after locked count reads, without requiring an execution history of the older restricted grammar. The actual worker tryTake call therefore follows any initialized extended-runtime prefix satisfying its pending/worker/resource entry conditions, and its returned boolean selects the literal worker control branch. Entry resources are still explicit; this does not close the installer continuation, whole worker PC/lifecycle, native shared allocation initialization, contended wake interleavings, parser/inductive/quotient integration or actual ISA/native artifact correspondence. All prior objects remain unchanged. A final fresh recursive audit is still required and full_port_complete remains false.\n",
+  "full_port_complete": false,
+  "audit": "All5 new modules independently kernel-checked with exact4346-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4351,
+    "new_targets": 5,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-read-worker-entry-closure-checkpoint.json"
+  }
+}
