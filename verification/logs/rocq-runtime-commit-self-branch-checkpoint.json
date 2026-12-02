@@ -1,0 +1,33 @@
+{
+  "recorded_utc": "2026-12-02T05:21:44.936544+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceSchedulerQueueActorTraceDefer",
+    "SourcePromiseCallerDefer",
+    "SourceParallelRuntimeDefer",
+    "SourceParallelRuntimeCommitInstallControl",
+    "SourceParallelRuntimeCommitInstallComplete"
+  ],
+  "files": {
+    "rocq/SourceSchedulerQueueActorTraceDefer.v": "285c099d6a490a5d69517fd4aa35abf048193ce459da3985638a51c5bd66df41",
+    "rocq/SourcePromiseCallerDefer.v": "284258762ccc8c9522c596d88a4ddd9afb29fd3ba1f8aa6e9d664c3487e48985",
+    "rocq/SourceParallelRuntimeDefer.v": "b498848fdd243e77cdb9562d2a49e1ee29da93d741c454b73d1800f3708820e6",
+    "rocq/SourceParallelRuntimeCommitInstallControl.v": "ff2aabd900346f8fca214b6d4788d92ae61a809ef07ffe5337276cd6b3bd67a9",
+    "rocq/SourceParallelRuntimeCommitInstallComplete.v": "e22d0d2283d0119db11e71c1745734b0772f2925e3356453f7dbee1cf7675812"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/Stats.lean": "1142d636a799e79f3fd3fba415c49b1c9593bcdcf3fd22308aa809f2e01fdc6b",
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "scope": "The successful commit self-install branch now executes its literal source order in the same shared runtime: outer clock reply, selfStats.get, installTimed with computed retained-head installation and inner clock/live operations, selfStats.set, optional deferRecord, outer clock reply, and the exact cst.modify callback on entries2 and3. The retained ready item is transferred into the queue by the actual singleton insertion/unlock/notification sequence; None performs no queue instruction. Per-instruction record preservation is derived from that execution and its unchanged publication ledger, enabling the real pending-caller lift without an independently supplied scheduler trace. Empty-buffer installer resources are restored after deferral. The whole branch constructs a common runtime trace and retains its computed packet receipt across deferral and counter modification. Actual private statistics read values feed WStats.add; actual counter read values feed the literal array.modify callback, with source out-of-bounds no-op behavior. Outer time replies occur on the correct sides of all installation/deferral effects. No expected packet, statistics, counter result or body callback is an input. This is a marking-free existence construction after an actual successful claim, conditional on initialized origin/acquired histories, earlier-slot availability, idle fine-worker phase, returned live actor, installer entry resources and private-reference availability. Complete worker/commit/task PCs must still derive those conditions, re-entry and selection/delivery placement across the full source loop. Other acquisition/wait/report branches, marking/native heap effects, complete initialization/stop/exception/cleanup/drain, HOL joins, con-agua actual artifact refinement and final fresh recursive audits remain open. full_port_complete remains false.",
+  "acceptance": "Independent audit of all5 additions with exact4151 prior pairs and703 library objects required; final fresh recursive audit remains.",
+  "audit": "All5 new modules independently kernel-checked with exact4151-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4156,
+    "new_targets": 5,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-runtime-commit-self-branch-closure-checkpoint.json"
+  }
+}
