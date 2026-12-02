@@ -4319,6 +4319,11 @@ coqc -R . ConLeche SourceParallelRuntimeCleanupTrace.v
 coqc -R . ConLeche SourceParallelRuntimeCleanupLift.v
 coqc -R . ConLeche SourceParallelRuntimeCleanupWalk.v
 coqc -R . ConLeche SourceParallelRuntimeControlledStopWorkers.v
+coqc -R . ConLeche SourcePromiseCompletedValue.v
+coqc -R . ConLeche SourcePromiseCleanupObserved.v
+coqc -R . ConLeche SourceParallelRuntimeStopObserved.v
+coqc -R . ConLeche SourceParallelRuntimeCommitCatch.v
+coqc -R . ConLeche SourceParallelRuntimeCommitFault.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8581,6 +8586,11 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceParallelRuntimeCleanupTrace \
   ConLeche.SourceParallelRuntimeCleanupLift \
   ConLeche.SourceParallelRuntimeCleanupWalk \
-  ConLeche.SourceParallelRuntimeControlledStopWorkers
+  ConLeche.SourceParallelRuntimeControlledStopWorkers \
+  ConLeche.SourcePromiseCompletedValue \
+  ConLeche.SourcePromiseCleanupObserved \
+  ConLeche.SourceParallelRuntimeStopObserved \
+  ConLeche.SourceParallelRuntimeCommitCatch \
+  ConLeche.SourceParallelRuntimeCommitFault
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
