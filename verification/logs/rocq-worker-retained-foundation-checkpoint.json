@@ -1,0 +1,32 @@
+{
+  "recorded_utc": "2026-12-02T06:04:13.019547+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourcePromiseCallerContinue",
+    "SourceParallelRuntimeContinue",
+    "SourceParallelRuntimeWorkerClaim",
+    "SourceParallelRetainedCommit",
+    "SourceParallelRetainedFoundation"
+  ],
+  "files": {
+    "rocq/SourcePromiseCallerContinue.v": "55fa921cf7dc609584363ef3b59059e603b40aaa1243225f798a0cff0e1ed466",
+    "rocq/SourceParallelRuntimeContinue.v": "78e0202b99e699d3172dcb58e091a5ba37591ec344b8c2394e4c9ae7c1bdd3de",
+    "rocq/SourceParallelRuntimeWorkerClaim.v": "2338c0f415cd204f67f909b08e8bff522b7ac0fa64ae5248c6f7bade422902dc",
+    "rocq/SourceParallelRetainedCommit.v": "49052422cca7d22ebffea8c2201c091abfa6d3f30d8a826a4fc2f77d20397364",
+    "rocq/SourceParallelRetainedFoundation.v": "9ca5a5a87846fa73201f2a92330fc5063b73284f40aab0b25b8057c187989fbb"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "scope": "Worker continuation selection now consumes only the exact optional head retained after the literal installer return, deriving empty-buffer installer resources and preserving caller phases, pending slots, promises and all private/live references in the common runtime. A literal worker tryTake constructor executes the actual record call and selects its source true/false control transition using the returned boolean; failure clears the continuation and both branches retain timing, worker Idle and installer entry resources, including the missing-record branch. No earlier-slot availability premise is needed for this claim constructor. Actual retained-install receipts in the dynamic runtime now feed the existing ordered packet-consuming checker and its primitive-foundation acceptance theorem. Their expected packet values are derived from one initialized execution; an independently selected scheduler history or expected-result equality is not supplied. The original verified-mode, primitive operations/laws, metatheoretic choice and tuple-extensionality hypotheses remain explicit and unchanged. Enclosing source task control must still establish full delivery and the final checking call in the correct order; the foundation theorem does not discharge those inputs. This remains the marking-free path. Full worker selection/nextReady and commit/wait/report loops, marking/native heap effects, initialization/stop/exception/cleanup/drain, remaining HOL joins, con-agua actual artifact refinement and final fresh recursive audits remain open. full_port_complete remains false.",
+  "acceptance": "Independent audit of all5 additions with exact4166 prior pairs and703 library objects required; final fresh recursive audit remains.",
+  "audit": "All5 new modules independently kernel-checked with exact4166-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4171,
+    "new_targets": 5,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-worker-retained-foundation-closure-checkpoint.json"
+  }
+}
