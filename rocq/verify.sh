@@ -4432,6 +4432,19 @@ coqc -R . ConLeche SourceParallelReadWorkerHistory.v
 coqc -R . ConLeche SourceParallelReadWorkerControl.v
 coqc -R . ConLeche SourceParallelReadInstallerBodyResult.v
 coqc -R . ConLeche SourceParallelReadTimedResult.v
+coqc -R . ConLeche SourceParallelReadTrace.v
+coqc -R . ConLeche SourceParallelReadPacketHistory.v
+coqc -R . ConLeche SourceParallelReadReceipt.v
+coqc -R . ConLeche SourceParallelReadAcquireOrigin.v
+coqc -R . ConLeche SourceParallelReadAcquireReceipt.v
+coqc -R . ConLeche SourceParallelReadWaitReceipt.v
+coqc -R . ConLeche SourceParallelReadSelfTiming.v
+coqc -R . ConLeche SourceParallelReadSelfTimedResult.v
+coqc -R . ConLeche SourceParallelReadCommit.v
+coqc -R . ConLeche SourceParallelReadCommitResult.v
+coqc -R . ConLeche SourceParallelReadLaterReceipt.v
+coqc -R . ConLeche SourceParallelReadGetHistory.v
+coqc -R . ConLeche SourceParallelReadGetResult.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8807,6 +8820,19 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceParallelReadWorkerHistory \
   ConLeche.SourceParallelReadWorkerControl \
   ConLeche.SourceParallelReadInstallerBodyResult \
-  ConLeche.SourceParallelReadTimedResult
+  ConLeche.SourceParallelReadTimedResult \
+  ConLeche.SourceParallelReadTrace \
+  ConLeche.SourceParallelReadPacketHistory \
+  ConLeche.SourceParallelReadReceipt \
+  ConLeche.SourceParallelReadAcquireOrigin \
+  ConLeche.SourceParallelReadAcquireReceipt \
+  ConLeche.SourceParallelReadWaitReceipt \
+  ConLeche.SourceParallelReadSelfTiming \
+  ConLeche.SourceParallelReadSelfTimedResult \
+  ConLeche.SourceParallelReadCommit \
+  ConLeche.SourceParallelReadCommitResult \
+  ConLeche.SourceParallelReadLaterReceipt \
+  ConLeche.SourceParallelReadGetHistory \
+  ConLeche.SourceParallelReadGetResult
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

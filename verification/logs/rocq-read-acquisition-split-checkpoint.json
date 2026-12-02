@@ -1,0 +1,67 @@
+{
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceParallelReadTrace",
+    "SourceParallelReadPacketHistory",
+    "SourceParallelReadReceipt",
+    "SourceParallelReadAcquireOrigin",
+    "SourceParallelReadAcquireReceipt",
+    "SourceParallelReadWaitReceipt",
+    "SourceParallelReadSelfTiming",
+    "SourceParallelReadSelfTimedResult",
+    "SourceParallelReadCommit",
+    "SourceParallelReadCommitResult",
+    "SourceParallelReadLaterReceipt",
+    "SourceParallelReadGetHistory",
+    "SourceParallelReadGetResult"
+  ],
+  "files": {
+    "rocq/SourceParallelReadTrace.v": "9deb984e44f52374c5ac4392764b73adc609ecf0fd7c6597a249b8e6c4010d2e",
+    "rocq/SourceParallelReadPacketHistory.v": "33835f1f1122b1039f259895e1317ae970b9275c97de475885de8cf2c620f8b1",
+    "rocq/SourceParallelReadReceipt.v": "2aed8a2d6e03c73d2a3befdc0a08c0ecf4de478a162aa1db0838728571699b5a",
+    "rocq/SourceParallelReadAcquireOrigin.v": "7d6d55217f373878bd7dbbecab42ee37d077836c94a3532a5764a6f23b2113e2",
+    "rocq/SourceParallelReadAcquireReceipt.v": "84c29afea60df35a6cf5cacfc917fe2cc342834ede7c00de305944aff407200c",
+    "rocq/SourceParallelReadWaitReceipt.v": "5e69eff516a44fdba490bce81253a88d70dc4af5d95d803c724965bda471bfe5",
+    "rocq/SourceParallelReadSelfTiming.v": "ca26994a7b936b2c902ff4d16a80c4f9e7769ba53c4c3003cd89766a1844ca43",
+    "rocq/SourceParallelReadSelfTimedResult.v": "4309f745cbf9b87a17ef3fa0d867c7feac0f9f328609808097b7ee6ed67fda55",
+    "rocq/SourceParallelReadCommit.v": "f0b1c0ca9845ad5789290839104c44d4144d222cf7124f2f54d001ae489e3077",
+    "rocq/SourceParallelReadCommitResult.v": "92d9738e4f90d60568fcbce1e3fd6b2439394ef38b23df763a8ccc424201de72",
+    "rocq/SourceParallelReadLaterReceipt.v": "f58385fbc2c915a17ebd28474fcadfa2375ea1c00f4ff7bc806d1c9c889aac20",
+    "rocq/SourceParallelReadGetHistory.v": "60dc79ce1ce1cb88fb316a99e29c0ac8db81a88e1dd8264a34ef95cf42d2044e",
+    "rocq/SourceParallelReadGetResult.v": "3cdc5477e9f8517e559e9f8f24424b7901cc0a4f782c495676d703bd0e4c82e0",
+    "verification/logs/rocq-read-acquisition-split-native-kernel.py": "9b40174960ea56b4dcf02167da2cdc2cbf2d4e0da755d47d07c4742d41745a2d"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_logs": [
+    "rocq-read-acquisition-firstcheck-attempt01.log",
+    "rocq-read-acquisition-firstcheck-originals.json",
+    "rocq-read-self-commit-firstcheck-attempt01.log",
+    "rocq-read-self-commit-firstcheck-originals.json",
+    "rocq-read-get-firstcheck-attempt01.log",
+    "rocq-read-get-firstcheck-originals.json",
+    "rocq-read-acquisition-closure-resource-stop01.log",
+    "rocq-read-acquisition-closure-resource-stop01.json",
+    "rocq-read-acquisition-self-split-root-review.json",
+    "rocq-read-self-split-firstcheck-attempt01.log",
+    "rocq-read-self-split-firstcheck-originals.json",
+    "rocq-read-acquisition-checkpoint.json",
+    "rocq-read-self-split-resource-stop02.json",
+    "rocq-read-acquisition-commit-split-root-review.json",
+    "rocq-read-commit-split-firstcheck-attempt01.log",
+    "rocq-read-commit-split-firstcheck-originals.json",
+    "rocq-read-acquisition-native-kernel.py"
+  ],
+  "scope": "Thirteen modules connect completed literal marking-free result acquisition to the extended runtime that permits locked worker reads. Actual getResult executions derive runtime traces and returned packet meaning in all three branches: published-result peek, successful local claim followed by timed self-install and commit, and waitDone after a failed claim. The proofs derive initialized claim origins, transport actual publication receipts through later runtime steps, and derive record bounds from successful claims. They require neither all-earlier-slots availability nor a separate expected-result certificate. Two guarded resource stops are retained; the timing and commit history and semantic-result theorem bodies were split without changes to statements, premises or proof bodies, under unchanged guards. These are safety/composition theorems for completed calls, not termination or fairness. Whole commit-loop integration, concurrent task selection beyond admitted control relations, persistent marking, lifecycle/native shared initialization, HOL replacement foundation integration, actual compiler/ISA/native artifact correspondence and a final fresh recursive audit remain open. All prior objects remain unchanged and full_port_complete remains false.\n",
+  "full_port_complete": false,
+  "audit": "All13 new modules independently kernel-checked with exact4374-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4387,
+    "new_targets": 13,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-read-acquisition-split-closure-checkpoint.json"
+  }
+}
