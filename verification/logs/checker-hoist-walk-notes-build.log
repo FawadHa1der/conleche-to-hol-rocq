@@ -1,0 +1,197 @@
+CHECK AguaCheckerHoistNoteFold
+PRELAUNCH availableKiB 5353800
+Chars 0 - 67 [From~Stdlib~Require~Import~Lis...] 0.15 secs (0.124u,0.025s)
+Chars 68 - 312 [From~ConLeche~Require~Import~X...] 0.135 secs (0.086u,0.023s)
+Chars 313 - 452 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 453 - 477 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 478 - 497 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 498 - 523 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 524 - 578 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 579 - 1058 [Theorem~checker_hoist_note_fol...] 0.003 secs (0.002u,0.s)
+Chars 1059 - 1065 [Proof.] 0. secs (0.u,0.s)
+Chars 1067 - 1096 [intros~Relation~Allowed~Call.] 0. secs (0.u,0.s)
+Chars 1098 - 1388 [destruct~~(AguaLHoistNote.exec...] 0.002 secs (0.002u,0.s)
+Chars 1390 - 1474 [subst~final;~cbn[notes~fst~snd...] 0. secs (0.u,0.s)
+Chars 1475 - 1479 [Qed.] 0.002 secs (0.002u,0.s)
+Closed under the global context
+Chars 1480 - 1522 [Print~Assumptions~checker_hois...] 0.612 secs (0.601u,0.011s)
+EXIT AguaCheckerHoistNoteFold 0; seconds 0.97; peakKiB 272108; minAvailableKiB 5060220
+COMPILED AguaCheckerHoistNoteFold SOURCE 504b3010b56411b9f8df0862ecb52ca93a5eebb6bd271603e8589fbda5e89dee OBJECT b762abbbbca4623a9d347f24738307010f2a621804d27bb3af5f53113e87bf72
+CHECK AguaCheckerHoistBranchNoteEffects
+PRELAUNCH availableKiB 5269992
+Chars 0 - 67 [From~Stdlib~Require~Import~Lis...] 0.15 secs (0.123u,0.027s)
+Chars 68 - 405 [From~ConLeche~Require~Import~X...] 0.3 secs (0.168u,0.038s)
+Chars 406 - 612 [Import~ListNotations~X64Words~...] 0.001 secs (0.u,0.001s)
+Chars 613 - 637 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 638 - 657 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 658 - 683 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 684 - 738 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 739 - 865 [Definition~checkerNoteStart~ta...] 0.001 secs (0.001u,0.s)
+Chars 866 - 1438 [Theorem~checker_hoist_const_no...] 0.001 secs (0.001u,0.s)
+Chars 1439 - 1445 [Proof.] 0. secs (0.u,0.s)
+Chars 1447 - 1530 [intros~Relation~View~~[start~[...] 0.001 secs (0.001u,0.s)
+Chars 1532 - 1770 [destruct~~(checker_hoist_note_...] 0.001 secs (0.001u,0.s)
+Chars 1772 - 1802 [rewrite~Memory~in~Values,~Last.] 0. secs (0.u,0.s)
+Chars 1804 - 1894 [exists~(fst~(checkerNoteStart~...] 0. secs (0.u,0.s)
+Chars 1896 - 1950 [subst~final;~cbn[heap~setLoc];...] 0. secs (0.u,0.s)
+Chars 1951 - 1955 [Qed.] 0.004 secs (0.004u,0.s)
+Chars 1956 - 2549 [Theorem~checker_hoist_proj_not...] 0.002 secs (0.002u,0.s)
+Chars 2550 - 2556 [Proof.] 0. secs (0.u,0.s)
+Chars 2558 - 2641 [intros~Relation~View~~[start~[...] 0.001 secs (0.u,0.001s)
+Chars 2643 - 2763 [assert~~(StartView~:~~~physica...] 0. secs (0.u,0.s)
+Chars 2765 - 3007 [destruct~~(checker_hoist_proj_...] 0.002 secs (0.002u,0.s)
+Chars 3009 - 3161 [pose~~(pairStart~:=~~~pairStat...] 0. secs (0.u,0.s)
+Chars 3163 - 3492 [destruct~~(checker_hoist_note_...] 0.001 secs (0.001u,0.s)
+Chars 3494 - 3615 [change~~~(v1~=~~~~[fst~~~~~~~(...] 0. secs (0.u,0.s)
+Chars 3617 - 3741 [change~~~(heap~a1~=~~~~snd~~~~...] 0. secs (0.u,0.s)
+Chars 3743 - 3783 [rewrite~Memory~in~NoteValues,~...] 0. secs (0.u,0.s)
+Chars 3785 - 3885 [assert~(NoteCount~:~walkCount~...] 0. secs (0.u,0.s)
+Chars 3887 - 3955 [exists~(walkCount~v2);~split;~...] 0. secs (0.u,0.s)
+Chars 3957 - 4036 [subst~final~last;~cbn[heap~set...] 0.001 secs (0.001u,0.s)
+Chars 4038 - 4264 [change~~~(AguaLHoistCountedCal...] 0. secs (0.u,0.s)
+Chars 4266 - 4374 [rewrite~<-~NoteCount;~~eapply~...] 0. secs (0.u,0.s)
+Chars 4375 - 4379 [Qed.] 0.011 secs (0.011u,0.s)
+Closed under the global context
+Chars 4380 - 4430 [Print~Assumptions~checker_hois...] 0.65 secs (0.638u,0.011s)
+Closed under the global context
+Chars 4431 - 4480 [Print~Assumptions~checker_hois...] 0.709 secs (0.708u,0.s)
+EXIT AguaCheckerHoistBranchNoteEffects 0; seconds 1.94; peakKiB 344584; minAvailableKiB 4883532
+COMPILED AguaCheckerHoistBranchNoteEffects SOURCE a0ed6890af24036048903df3964d68fdc445ad2289650460bb7f548de4496495 OBJECT fcdc0199de37e94eba68a3e819fb57e54efbbacdd24f65f83f992b973e5ae56a
+CHECK AguaCheckerHoistBranchEffects
+PRELAUNCH availableKiB 5153532
+Chars 0 - 67 [From~Stdlib~Require~Import~Lis...] 0.153 secs (0.126u,0.027s)
+Chars 68 - 400 [From~ConLeche~Require~Import~X...] 0.203 secs (0.177u,0.025s)
+Chars 401 - 590 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 591 - 615 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 616 - 635 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 636 - 661 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 662 - 716 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 717 - 1436 [Theorem~checker_hoist_branch_e...] 0.002 secs (0.002u,0.s)
+Chars 1437 - 1443 [Proof.] 0. secs (0.u,0.s)
+Chars 1445 - 1576 [intros~Relation~View~Branch;~d...] 0.002 secs (0.002u,0.s)
+Chars 1578 - 1694 [all:~~try~(solve~~~[~destruct~...] 0.004 secs (0.004u,0.s)
+Chars 1696 - 1901 [all:~~try~(solve~~~[~(first~~~...] 0.002 secs (0.002u,0.s)
+Chars 1903 - 1904 [-] 0. secs (0.u,0.s)
+Chars 1905 - 1995 [exact~~~(checker_hoist_const_n...] 0. secs (0.u,0.s)
+Chars 1997 - 1998 [-] 0. secs (0.u,0.s)
+Chars 1999 - 2090 [exact~~~(checker_hoist_proj_no...] 0. secs (0.u,0.s)
+File "/tmp/conagua-hoist-walk-notes-work-resume2/AguaCheckerHoistBranchEffects.v", line 26, characters 81-85:
+Error:
+In environment
+fuel : nat
+s : state
+ty, body0 : word
+signal : AguaL.signal
+final : state
+table : word -> option word
+Relation :
+  HoistSparseRelation {| memoArray := 76; memoControl := W 75 |} 
+    (heap s) table
+View : physicalExprView (heap s) (locals s 0) = Some (NodeLam ty body0)
+Branch :
+  branchCall AguaCheckerSourceProgram (exec AguaCheckerSourceProgram fuel)
+    "hoist_lam" s signal final
+The term "View" has type
+ "physicalExprView (heap s) (locals s 0) = Some (NodeLam ty body0)"
+while it is expected to have type
+ "physicalExprView (heap s) (locals s 0) =
+  Some (NodeProj ?name ?field ?child)".
+
+EXIT AguaCheckerHoistBranchEffects 1; seconds 0.46; peakKiB 283016; minAvailableKiB 4890016
+CHECK AguaCheckerHoistBranchEffects
+PRELAUNCH availableKiB 5070172
+Chars 0 - 67 [From~Stdlib~Require~Import~Lis...] 0.214 secs (0.116u,0.042s)
+Chars 68 - 400 [From~ConLeche~Require~Import~X...] 0.407 secs (0.155u,0.056s)
+Chars 401 - 590 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 591 - 615 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 616 - 635 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 636 - 661 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 662 - 716 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 717 - 1436 [Theorem~checker_hoist_branch_e...] 0.002 secs (0.001u,0.s)
+Chars 1437 - 1443 [Proof.] 0. secs (0.u,0.s)
+Chars 1445 - 1576 [intros~Relation~View~Branch;~d...] 0.002 secs (0.002u,0.s)
+Chars 1578 - 1694 [all:~~try~(solve~~~[~destruct~...] 0.003 secs (0.003u,0.s)
+Chars 1696 - 1984 [all:~~try~(solve~~~[~first~~~[...] 0.002 secs (0.002u,0.s)
+Chars 1986 - 1987 [-] 0. secs (0.u,0.s)
+Chars 1988 - 2078 [exact~~~(checker_hoist_const_n...] 0. secs (0.u,0.s)
+Chars 2080 - 2081 [-] 0. secs (0.u,0.s)
+Chars 2082 - 2173 [exact~~~(checker_hoist_proj_no...] 0. secs (0.u,0.s)
+Chars 2174 - 2178 [Qed.] 0.002 secs (0.002u,0.s)
+Closed under the global context
+Chars 2179 - 2226 [Print~Assumptions~checker_hois...] 0.694 secs (0.687u,0.006s)
+EXIT AguaCheckerHoistBranchEffects 0; seconds 1.53; peakKiB 334208; minAvailableKiB 4697556
+COMPILED AguaCheckerHoistBranchEffects SOURCE 13836ef357e4eef09849f5b292c608a97a16af9f092825cf62f2f43972e21c5c OBJECT 911288bf7ce2c3eed3c44f4565f8e6f601f734508abb7c744e9c6f9d6971349b
+CHECK AguaCheckerHoistWalkNotes
+PRELAUNCH availableKiB 5015968
+Chars 0 - 94 [From~Stdlib~Require~Import~Lis...] 0.127 secs (0.105u,0.021s)
+Chars 95 - 789 [From~ConLeche~Require~Import~S...] 0.195 secs (0.157u,0.033s)
+Chars 790 - 1201 [Import~ListNotations~X64Words~...] 0.001 secs (0.001u,0.s)
+Chars 1202 - 1226 [Open~Scope~string_scope.] 0. secs (0.u,0.s)
+Chars 1227 - 1249 [Open~Scope~list_scope.] 0. secs (0.u,0.s)
+Chars 1250 - 1269 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 1270 - 1295 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 1296 - 1338 [#[local]~Opaque~AguaCheckerSou...] 0. secs (0.u,0.s)
+Chars 1339 - 1494 [Theorem~checker_hoist_walk_not...] 0. secs (0.u,0.s)
+Chars 1495 - 1501 [Proof.] 0. secs (0.u,0.s)
+Chars 1503 - 1556 [induction~fuel~using~lt_wf_ind...] 0. secs (0.u,0.s)
+Chars 1558 - 1679 [intros~key~expression~s~index~...] 0. secs (0.u,0.s)
+Chars 1681 - 1705 [destruct~fuel~as~[|~fuel].] 0. secs (0.u,0.s)
+Chars 1707 - 1708 [{] 0. secs (0.u,0.s)
+Chars 1709 - 1799 [unfold~invoke~in~Call;~~destru...] 0.001 secs (0.001u,0.s)
+Chars 1800 - 1801 [}] 0. secs (0.u,0.s)
+Chars 1803 - 1852 [destruct~State~as~[Seen~[Meani...] 0. secs (0.u,0.s)
+Chars 1854 - 2028 [destruct~~(AguaLHoistSourceVie...] 0.001 secs (0.001u,0.s)
+Chars 2030 - 2153 [assert~(Physical~:~physicalExp...] 0. secs (0.u,0.s)
+Chars 2155 - 2502 [destruct~~(checker_hoist_walk_...] 0.002 secs (0.001u,0.s)
+Chars 2504 - 2505 [-] 0. secs (0.u,0.s)
+Chars 2506 - 2556 [destruct~Hit~as~[Member~[Value...] 0. secs (0.u,0.s)
+Chars 2560 - 2668 [exists~table,seen,[],[];~rewri...] 0. secs (0.u,0.s)
+Chars 2672 - 2673 [+] 0. secs (0.u,0.s)
+Chars 2674 - 2754 [apply~AguaLHoistHandleModel.hi...] 0. secs (0.u,0.s)
+Chars 2758 - 2759 [+] 0. secs (0.u,0.s)
+Chars 2760 - 2831 [split;~~[~constructor~|~split;...] 0. secs (0.u,0.s)
+Chars 2833 - 2834 [-] 0. secs (0.u,0.s)
+Chars 2835 - 2923 [assert~~(NextReady~:~~~Ready~g...] 0. secs (0.u,0.s)
+Chars 2927 - 2928 [{] 0. secs (0.u,0.s)
+Chars 2929 - 3039 [exact~~~(conj~NextSeen~~~~~~(c...] 0. secs (0.u,0.s)
+Chars 3040 - 3041 [}] 0. secs (0.u,0.s)
+Chars 3045 - 3119 [assert~~(NextPhysical~:~physic...] 0. secs (0.u,0.s)
+Chars 3123 - 3124 [{] 0. secs (0.u,0.s)
+Chars 3125 - 3211 [rewrite~(NextLocals~0%nat~ltac...] 0.002 secs (0.002u,0.s)
+Chars 3217 - 3286 [rewrite~(AguaLHoistExprFrame.p...] 0. secs (0.u,0.s)
+Chars 3287 - 3288 [}] 0. secs (0.u,0.s)
+Chars 3292 - 3382 [pose~proof~~(checker_hoist_wal...] 0. secs (0.u,0.s)
+Chars 3386 - 3524 [destruct~~(checker_hoist_branc...] 0. secs (0.u,0.s)
+Chars 3528 - 3728 [rewrite~(NextLocals~1%nat~ltac...] 0.008 secs (0.008u,0.s)
+Chars 3732 - 3760 [cbn[localsInit~nth]~in~Trace.] 0. secs (0.u,0.s)
+Chars 3764 - 3945 [pose~proof~~(AguaLHoistNotesRe...] 0. secs (0.u,0.s)
+Chars 3949 - 4409 [destruct~~(AguaLHoistCountedNo...] 0.011 secs (0.004u,0.002s)
+Chars 4413 - 4536 [assert~~(CountNext~:~~~finalCo...] 0. secs (0.u,0.s)
+Chars 4540 - 4541 [{] 0. secs (0.u,0.s)
+Chars 4542 - 4589 [rewrite~AguaLHoistNotesFold.ap...] 0. secs (0.u,0.s)
+Chars 4590 - 4591 [}] 0. secs (0.u,0.s)
+Chars 4595 - 4728 [assert~~(FrameNext~:~~~SeenOnl...] 0. secs (0.u,0.s)
+Chars 4732 - 4733 [{] 0. secs (0.u,0.s)
+Chars 4734 - 4785 [rewrite~AguaLHoistNotesFold.ap...] 0. secs (0.u,0.s)
+Chars 4786 - 4787 [}] 0. secs (0.u,0.s)
+Chars 4791 - 4962 [destruct~~(AguaLHoistNotesCong...] 0. secs (0.u,0.s)
+Chars 4966 - 5012 [rewrite~Signal~in~Values;~cbn[...] 0. secs (0.u,0.s)
+Chars 5016 - 5107 [exists~finalTable,finalSeen,(d...] 0. secs (0.u,0.s)
+Chars 5111 - 5112 [+] 0. secs (0.u,0.s)
+Chars 5113 - 5141 [subst~final;~exact~LastReady.] 0. secs (0.u,0.s)
+Chars 5145 - 5146 [+] 0. secs (0.u,0.s)
+Chars 5147 - 5153 [split.] 0. secs (0.u,0.s)
+Chars 5159 - 5160 [*] 0. secs (0.u,0.s)
+Chars 5161 - 5252 [rewrite~app_assoc;~eapply~Agua...] 0. secs (0.u,0.s)
+Chars 5260 - 5357 [intro~Member;~apply~AguaLHoist...] 0.071 secs (0.063u,0.001s)
+Chars 5363 - 5364 [*] 0. secs (0.u,0.s)
+Chars 5365 - 5485 [split;~~[~apply~AguaLHoistKeyG...] 0. secs (0.u,0.s)
+Chars 5493 - 5495 [--] 0. secs (0.u,0.s)
+Chars 5496 - 5541 [rewrite~<-~SameCount,~<-~Count...] 0. secs (0.u,0.s)
+Chars 5549 - 5551 [--] 0. secs (0.u,0.s)
+Chars 5552 - 5623 [subst~final;~exact~(AguaLHoist...] 0. secs (0.u,0.s)
+Chars 5624 - 5628 [Qed.] 0.065 secs (0.044u,0.006s)
+Closed under the global context
+Chars 5629 - 5672 [Print~Assumptions~checker_hois...] 1.016 secs (0.948u,0.032s)
+EXIT AguaCheckerHoistWalkNotes 0; seconds 1.63; peakKiB 348912; minAvailableKiB 4627740
+COMPILED AguaCheckerHoistWalkNotes SOURCE 958f3d74c5b1d7b50a6a937958d0b051daf1f30c269626f19190e0f9a5a7aae3 OBJECT cb29cb5e6b10f350ae938a6288b21ce94fd110b495eeb3c6b623ba54c82492f5
