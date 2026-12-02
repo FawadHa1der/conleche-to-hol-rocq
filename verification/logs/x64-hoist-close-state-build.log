@@ -1,0 +1,217 @@
+CHECK AguaLHoistStackPop
+PRELAUNCH availableKiB 3886996
+Chars 157 - 223 [From~Stdlib~Require~Import~Lis...] 0.116 secs (0.098u,0.017s)
+Chars 224 - 481 [From~ConLeche~Require~Import~X...] 0.134 secs (0.062u,0.016s)
+Chars 482 - 686 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 687 - 706 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 707 - 732 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 733 - 759 [Module~AguaLHoistStackPop.] 0. secs (0.u,0.s)
+Chars 760 - 794 [#[local]~Opaque~U~W~add~sub~re...] 0. secs (0.u,0.s)
+Chars 795 - 875 [Theorem~count_word~count~n~:~~...] 0. secs (0.u,0.s)
+File "/tmp/conagua-hoist-close-twin-work-resume2/AguaLHoistStackPop.v", line 13, characters 44-47:
+Error:
+In environment
+count : word
+n : word
+The term "S n" has type "Z" while it is expected to have type "nat".
+
+EXIT AguaLHoistStackPop 1; seconds 0.32; peakKiB 190728; minAvailableKiB 3707428
+CHECK AguaLHoistStackPop
+PRELAUNCH availableKiB 3748828
+Chars 157 - 223 [From~Stdlib~Require~Import~Lis...] 0.122 secs (0.096u,0.025s)
+Chars 224 - 481 [From~ConLeche~Require~Import~X...] 0.128 secs (0.058u,0.018s)
+Chars 482 - 686 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 687 - 706 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 707 - 732 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 733 - 759 [Module~AguaLHoistStackPop.] 0. secs (0.u,0.s)
+Chars 760 - 794 [#[local]~Opaque~U~W~add~sub~re...] 0. secs (0.u,0.s)
+Chars 795 - 885 [Theorem~count_word~count~n~:~~...] 0. secs (0.u,0.s)
+Chars 886 - 892 [Proof.] 0. secs (0.u,0.s)
+Chars 893 - 958 [intro~Count;~rewrite~add_word_...] 0. secs (0.u,0.s)
+Chars 959 - 963 [Qed.] 0. secs (0.u,0.s)
+Chars 964 - 1052 [Theorem~count_pop~count~n~:~~~...] 0. secs (0.u,0.s)
+Chars 1053 - 1059 [Proof.] 0. secs (0.u,0.s)
+Chars 1060 - 1134 [intro~Count;~rewrite~(count_wo...] 0. secs (0.u,0.s)
+Chars 1135 - 1139 [Qed.] 0. secs (0.u,0.s)
+Chars 1140 - 1254 [Theorem~address~stack~count~n~...] 0. secs (0.u,0.s)
+Chars 1255 - 1261 [Proof.] 0. secs (0.u,0.s)
+Chars 1262 - 1348 [intro~Count;~~rewrite~(count_w...] 0.01 secs (0.009u,0.001s)
+Chars 1349 - 1353 [Qed.] 0. secs (0.u,0.s)
+Chars 1354 - 1470 [Theorem~empty~m~target~stack~t...] 0. secs (0.u,0.s)
+Chars 1471 - 1477 [Proof.] 0. secs (0.u,0.s)
+Chars 1479 - 1567 [intros~[Geometry~Total~Targets...] 0. secs (0.u,0.s)
+Chars 1569 - 1644 [destruct~entries~as~[|~head~ta...] 0.007 secs (0.004u,0.s)
+Chars 1645 - 1649 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1650 - 1742 [Lemma~last_entry~(entries~:~li...] 0. secs (0.u,0.s)
+Chars 1743 - 1749 [Proof.] 0. secs (0.u,0.s)
+Chars 1751 - 1819 [induction~entries~as~[|~head~t...] 0. secs (0.u,0.s)
+Chars 1821 - 1879 [destruct~tail~as~[|~next~tail]...] 0. secs (0.u,0.s)
+Chars 1881 - 1993 [destruct~(IH~ltac:(discriminat...] 0. secs (0.u,0.s)
+Chars 1994 - 1998 [Qed.] 0. secs (0.u,0.s)
+Chars 1999 - 2170 [Theorem~nonzero~m~target~stack...] 0. secs (0.u,0.s)
+Chars 2171 - 2177 [Proof.] 0. secs (0.u,0.s)
+Chars 2179 - 2288 [intros~Nonzero~[Geometry~Total...] 0. secs (0.u,0.s)
+Chars 2290 - 2349 [apply~Nonzero,~U_injective;~ch...] 0. secs (0.u,0.s)
+Chars 2350 - 2354 [Qed.] 0. secs (0.u,0.s)
+Chars 2355 - 2663 [Theorem~pop~m~target~stack~tot...] 0. secs (0.u,0.s)
+Chars 2664 - 2670 [Proof.] 0. secs (0.u,0.s)
+Chars 2672 - 2730 [intros~[Geometry~Total~Targets...] 0. secs (0.u,0.s)
+File "/tmp/conagua-hoist-close-twin-work-resume2/AguaLHoistStackPop.v", line 43, characters 93-103:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "/tmp/conagua-hoist-close-twin-work-resume2/AguaLHoistStackPop.v", line 43, characters 93-103:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "/tmp/conagua-hoist-close-twin-work-resume2/AguaLHoistStackPop.v", line 43, characters 93-103:
+Warning: Notation app_length is deprecated since 8.20.
+Use length_app instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+Chars 2732 - 2857 [replace~(List.length~(rest~++~...] 0.001 secs (0.u,0.s)
+Chars 2859 - 2944 [assert~(Member~:~In~current~(r...] 0. secs (0.u,0.s)
+Chars 2946 - 3069 [assert~(Bound~:~(current~<~Lis...] 0. secs (0.u,0.s)
+Chars 3071 - 3077 [split.] 0. secs (0.u,0.s)
+Chars 3079 - 3080 [-] 0. secs (0.u,0.s)
+Chars 3081 - 3149 [unfold~stackKey;~rewrite~(addr...] 0. secs (0.u,0.s)
+Chars 3153 - 3254 [apply~(Stack~(List.length~rest...] 0. secs (0.u,0.s)
+Chars 3256 - 3257 [-] 0. secs (0.u,0.s)
+Chars 3258 - 3264 [split.] 0. secs (0.u,0.s)
+Chars 3268 - 3269 [+] 0. secs (0.u,0.s)
+Chars 3270 - 3336 [apply~(preparation_index_unsig...] 0. secs (0.u,0.s)
+Chars 3340 - 3341 [+] 0. secs (0.u,0.s)
+Chars 3342 - 3389 [split;~[~exact~Bound~|~constru...] 0. secs (0.u,0.s)
+Chars 3395 - 3396 [*] 0. secs (0.u,0.s)
+Chars 3397 - 3522 [intros~position~value~Found;~a...] 0. secs (0.u,0.s)
+Chars 3528 - 3529 [*] 0. secs (0.u,0.s)
+Chars 3530 - 3661 [rewrite~(count_pop~count~(List...] 0. secs (0.u,0.s)
+Chars 3667 - 3668 [*] 0. secs (0.u,0.s)
+Chars 3669 - 3736 [intros~position~Found;~apply~M...] 0. secs (0.u,0.s)
+Chars 3742 - 3743 [*] 0. secs (0.u,0.s)
+Chars 3744 - 3792 [exact~(NoDup_app_remove_r~rest...] 0. secs (0.u,0.s)
+Chars 3793 - 3797 [Qed.] 0.004 secs (0.004u,0.s)
+Chars 3798 - 3821 [End~AguaLHoistStackPop.] 0.001 secs (0.001u,0.s)
+Closed under the global context
+Chars 3822 - 3863 [Print~Assumptions~AguaLHoistSt...] 0.213 secs (0.203u,0.01s)
+EXIT AguaLHoistStackPop 0; seconds 0.61; peakKiB 246680; minAvailableKiB 3517556
+COMPILED AguaLHoistStackPop SOURCE a0d9fd8b65d38afd74d0265c336b06e1e009e3f51c8afe0620501bec00465498 OBJECT b81af46dd8ffe151554122400b1a940b6909bd2cad3cfc230036c6b37a341c7c
+CHECK AguaLHoistOrderedRows
+PRELAUNCH availableKiB 3703896
+Chars 147 - 213 [From~Stdlib~Require~Import~Lis...] 0.119 secs (0.097u,0.022s)
+Chars 214 - 537 [From~ConLeche~Require~Import~X...] 0.213 secs (0.112u,0.034s)
+Chars 538 - 825 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 826 - 845 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 846 - 871 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 872 - 901 [Module~AguaLHoistOrderedRows.] 0. secs (0.u,0.s)
+Chars 902 - 1151 [Definition~OrderedRows~levels~...] 0.001 secs (0.u,0.s)
+Chars 1152 - 1584 [Theorem~frame~names~levels~lis...] 0. secs (0.u,0.s)
+Chars 1585 - 1591 [Proof.] 0. secs (0.u,0.s)
+Chars 1593 - 1690 [intros~Frame~Outside~Names~Lis...] 0. secs (0.u,0.s)
+Chars 1692 - 1772 [destruct~(Rows~position~declar...] 0.001 secs (0.001u,0.s)
+Chars 1774 - 1775 [-] 0. secs (0.u,0.s)
+Chars 1776 - 1881 [assert~(Bound~:~(position~<~Li...] 0. secs (0.u,0.s)
+Chars 1885 - 2000 [rewrite~~(AguaLHoistNoteOutsid...] 0. secs (0.u,0.s)
+Chars 2004 - 2005 [+] 0. secs (0.u,0.s)
+Chars 2006 - 2017 [exact~Read.] 0. secs (0.u,0.s)
+Chars 2021 - 2022 [+] 0. secs (0.u,0.s)
+Chars 2023 - 2113 [rewrite~(preparation_index_uns...] 0.001 secs (0.001u,0.s)
+Chars 2115 - 2116 [-] 0. secs (0.u,0.s)
+Chars 2117 - 2255 [exact~~~(AguaLHoistDeclaration...] 0. secs (0.u,0.s)
+Chars 2256 - 2260 [Qed.] 0.002 secs (0.002u,0.s)
+Chars 2261 - 2557 [Theorem~selected~levels~m~orde...] 0. secs (0.u,0.s)
+Chars 2558 - 2564 [Proof.] 0. secs (0.u,0.s)
+Chars 2566 - 2689 [intros~Rows~Current~Found;~~de...] 0. secs (0.u,0.s)
+Chars 2691 - 2773 [assert~(Word~:~current~=~W~(Z....] 0. secs (0.u,0.s)
+Chars 2775 - 2834 [unfold~sourceRow,~declRowBase;...] 0.03 secs (0.029u,0.s)
+File "/tmp/conagua-hoist-close-twin-work-resume2/AguaLHoistOrderedRows.v", line 35, characters 48-59:
+Error:
+In environment
+levels : AguaLArenaLevelGraph.AguaLArenaLevelGraph.levelGraph
+m : mem
+order : word
+declarations : list Syntax.Declaration
+current : word
+position : nat
+declaration : Syntax.Declaration
+Rows : OrderedRows levels m order declarations
+Current : U current = Z.of_nat position
+Found : nth_error declarations position = Some declaration
+row : word
+Read : readWord m (tier0 200) (add order (W (Z.of_nat position))) = row
+Meaning : FullDeclarationRow levels m row declaration
+Word : current = W (Z.of_nat position)
+Unable to unify "add (W 1) (mul row (W 8))" with "add (W 1) (mul (W 8) row)".
+
+EXIT AguaLHoistOrderedRows 1; seconds 0.44; peakKiB 265236; minAvailableKiB 3486072
+CHECK AguaLHoistOrderedRows
+PRELAUNCH availableKiB 3480884
+Chars 147 - 213 [From~Stdlib~Require~Import~Lis...] 0.13 secs (0.097u,0.03s)
+Chars 214 - 537 [From~ConLeche~Require~Import~X...] 0.233 secs (0.13u,0.028s)
+Chars 538 - 825 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 826 - 845 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 846 - 871 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 872 - 901 [Module~AguaLHoistOrderedRows.] 0. secs (0.u,0.s)
+Chars 902 - 1151 [Definition~OrderedRows~levels~...] 0.001 secs (0.001u,0.s)
+Chars 1152 - 1584 [Theorem~frame~names~levels~lis...] 0. secs (0.u,0.s)
+Chars 1585 - 1591 [Proof.] 0. secs (0.u,0.s)
+Chars 1593 - 1690 [intros~Frame~Outside~Names~Lis...] 0. secs (0.u,0.s)
+Chars 1692 - 1772 [destruct~(Rows~position~declar...] 0.002 secs (0.002u,0.s)
+Chars 1774 - 1775 [-] 0. secs (0.u,0.s)
+Chars 1776 - 1881 [assert~(Bound~:~(position~<~Li...] 0. secs (0.u,0.s)
+Chars 1885 - 2000 [rewrite~~(AguaLHoistNoteOutsid...] 0. secs (0.u,0.s)
+Chars 2004 - 2005 [+] 0. secs (0.u,0.s)
+Chars 2006 - 2017 [exact~Read.] 0. secs (0.u,0.s)
+Chars 2021 - 2022 [+] 0. secs (0.u,0.s)
+Chars 2023 - 2113 [rewrite~(preparation_index_uns...] 0.002 secs (0.002u,0.s)
+Chars 2115 - 2116 [-] 0. secs (0.u,0.s)
+Chars 2117 - 2255 [exact~~~(AguaLHoistDeclaration...] 0. secs (0.u,0.s)
+Chars 2256 - 2260 [Qed.] 0.002 secs (0.002u,0.s)
+Chars 2261 - 2557 [Theorem~selected~levels~m~orde...] 0. secs (0.u,0.s)
+Chars 2558 - 2564 [Proof.] 0. secs (0.u,0.s)
+Chars 2566 - 2689 [intros~Rows~Current~Found;~~de...] 0. secs (0.u,0.s)
+Chars 2691 - 2773 [assert~(Word~:~current~=~W~(Z....] 0. secs (0.u,0.s)
+Chars 2775 - 2893 [unfold~sourceRow,~declRowBase;...] 0.014 secs (0.014u,0.s)
+Chars 2894 - 2898 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 2899 - 2925 [End~AguaLHoistOrderedRows.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 2926 - 2972 [Print~Assumptions~AguaLHoistOr...] 0.261 secs (0.254u,0.005s)
+Closed under the global context
+Chars 2973 - 3022 [Print~Assumptions~AguaLHoistOr...] 0.16 secs (0.154u,0.005s)
+EXIT AguaLHoistOrderedRows 0; seconds 0.97; peakKiB 314708; minAvailableKiB 3168020
+COMPILED AguaLHoistOrderedRows SOURCE fbeec29674aeed5eb541ec8585b3084ac666a403aac0ad8c13030077ec79a141 OBJECT 0631b3647c243b8166d1ddcf638c6305071e9d288f20c8f6c1be4a9043cac3b3
+CHECK AguaLHoistEnvironment
+PRELAUNCH availableKiB 3457876
+Chars 153 - 205 [From~Stdlib~Require~Import~Lis...] 0.119 secs (0.103u,0.016s)
+Chars 206 - 544 [From~ConLeche~Require~Import~X...] 0.156 secs (0.117u,0.025s)
+Chars 545 - 751 [Import~X64Words~AguaL~AguaLAre...] 0. secs (0.u,0.s)
+Chars 752 - 771 [Open~Scope~Z_scope.] 0. secs (0.u,0.s)
+Chars 772 - 797 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 798 - 827 [Module~AguaLHoistEnvironment.] 0. secs (0.u,0.s)
+Chars 828 - 1395 [Record~Environment~names~level...] 0.002 secs (0.002u,0.s)
+Chars 1396 - 1761 [Theorem~frame~names~levels~lis...] 0. secs (0.u,0.s)
+Chars 1762 - 1768 [Proof.] 0. secs (0.u,0.s)
+Chars 1770 - 1859 [intros~[Names~Lists~Exprs~Para...] 0. secs (0.u,0.s)
+Chars 1861 - 1862 [-] 0. secs (0.u,0.s)
+Chars 1863 - 1929 [exact~(AguaLHoistNamesFrame.st...] 0. secs (0.u,0.s)
+Chars 1931 - 1932 [-] 0. secs (0.u,0.s)
+Chars 1933 - 2004 [exact~(AguaLHoistUniverseFrame...] 0. secs (0.u,0.s)
+Chars 2006 - 2007 [-] 0. secs (0.u,0.s)
+Chars 2008 - 2075 [exact~(AguaLHoistExprFrame.obs...] 0. secs (0.u,0.s)
+Chars 2077 - 2078 [-] 0. secs (0.u,0.s)
+Chars 2079 - 2150 [exact~(AguaLHoistDeclarationFr...] 0. secs (0.u,0.s)
+Chars 2152 - 2153 [-] 0. secs (0.u,0.s)
+Chars 2154 - 2242 [exact~~~(AguaLHoistNamesFrame....] 0. secs (0.u,0.s)
+Chars 2244 - 2245 [-] 0. secs (0.u,0.s)
+Chars 2246 - 2260 [exact~Bounded.] 0. secs (0.u,0.s)
+Chars 2262 - 2263 [-] 0. secs (0.u,0.s)
+Chars 2264 - 2431 [exact~~~(AguaLHoistOrderedRows...] 0. secs (0.u,0.s)
+Chars 2433 - 2434 [-] 0. secs (0.u,0.s)
+Chars 2435 - 2447 [exact~Total.] 0. secs (0.u,0.s)
+Chars 2449 - 2450 [-] 0. secs (0.u,0.s)
+Chars 2451 - 2463 [exact~Order.] 0. secs (0.u,0.s)
+Chars 2464 - 2468 [Qed.] 0. secs (0.u,0.s)
+Chars 2469 - 2495 [End~AguaLHoistEnvironment.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 2496 - 2542 [Print~Assumptions~AguaLHoistEn...] 0.244 secs (0.234u,0.01s)
+EXIT AguaLHoistEnvironment 0; seconds 0.61; peakKiB 295600; minAvailableKiB 3186604
+COMPILED AguaLHoistEnvironment SOURCE a402027230c4165365af7fb1356761dceb67c4fbb948b099093cca0785c66cde OBJECT 531d7f2a8d09e3b29deb70382e66f64ce135b264c215703609ca2dbb1e4b973d
