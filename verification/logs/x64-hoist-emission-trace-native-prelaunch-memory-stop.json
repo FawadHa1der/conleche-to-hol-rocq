@@ -1,0 +1,94 @@
+{
+  "status": "Prelaunch memory guard stopped; helper exited1; no compiler Popen reached",
+  "compiler_launched": false,
+  "guard_unchanged": true,
+  "helper": "/private/tmp/x64-hoist-emission-trace-native-firstcheck.py",
+  "helper_sha256": "da6a5d9e5510e3b41fa1ed7b0536a28f2f9f84570cd5ed982b759a58a367f657",
+  "proposal": "/tmp/x64-hoist-emission-trace-native-firstcheck-proposal.json",
+  "proposal_sha256": "53d27dc2b4981110434e709eda863b94e3b0023e57d4f425dc46947a4d678d33",
+  "raw_observation": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-hoist-emission-trace-firstchecks/prelaunch-observations/SourceHoistBucketChain-sample001.json",
+  "raw_observation_sha256": "a72c12168aa67787dd2d43a6218f284528eff7bd8c56c58b42268faef23a86df",
+  "observation": {
+    "scope": "Observation before unchanged prelaunch assertions. No compiler has been launched.",
+    "module": "SourceHoistBucketChain",
+    "source_sha256": "82a43b0c6b5e5d957375cac0d36bc6bd4315811ee3fd9c06d7345e705e47a047",
+    "helper_path": "/private/tmp/x64-hoist-emission-trace-native-firstcheck.py",
+    "helper_sha256": "da6a5d9e5510e3b41fa1ed7b0536a28f2f9f84570cd5ed982b759a58a367f657",
+    "helper_pid": 94565,
+    "memory_sample": {
+      "vm_stat_command": [
+        "/usr/bin/vm_stat"
+      ],
+      "vm_stat_raw": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    18893.\nPages active:                                 707164.\nPages inactive:                               656605.\nPages speculative:                            185774.\nPages throttled:                                   0.\nPages wired down:                             255088.\nPages purgeable:                               45700.\n\"Translation faults\":                     4131448692.\nPages copy-on-write:                       216757238.\nPages zero filled:                        2288392224.\nPages reactivated:                         333372283.\nPages purged:                                8525948.\nFile-backed pages:                            964413.\nAnonymous pages:                              585130.\nPages stored in compressor:                  1066693.\nPages occupied by compressor:                 475671.\nDecompressions:                            186801896.\nCompressions:                              219499781.\nPageins:                                   160629470.\nPageouts:                                     327409.\nSwapins:                                       48605.\nSwapouts:                                      86248.\n",
+      "vm_stat_started": {
+        "unix_seconds": 1796224410.8481789,
+        "monotonic_seconds": 178364.236665833
+      },
+      "vm_stat_finished": {
+        "unix_seconds": 1796224410.8507469,
+        "monotonic_seconds": 178364.239233541
+      },
+      "page_size_bytes": 16384,
+      "free_pages": 18893,
+      "host_actually_free_kib": 302288,
+      "memory_pressure_command": [
+        "/usr/bin/memory_pressure",
+        "-Q"
+      ],
+      "memory_pressure_raw": "The system has 38654705664 (2359296 pages with a page size of 16384).\nSystem-wide memory free percentage: 68%\n",
+      "memory_pressure_started": {
+        "unix_seconds": 1796224410.850914,
+        "monotonic_seconds": 178364.239400208
+      },
+      "memory_pressure_finished": {
+        "unix_seconds": 1796224410.852857,
+        "monotonic_seconds": 178364.241342791
+      },
+      "host_memory_free_percentage": 68,
+      "timing_scope": "Command start/end brackets, not atomic snapshots; vm_stat is sampled first."
+    },
+    "self_rss_command": [
+      "/bin/ps",
+      "-o",
+      "rss=",
+      "-p",
+      "94565"
+    ],
+    "self_rss_started": {
+      "unix_seconds": 1796224410.85295,
+      "monotonic_seconds": 178364.241436125
+    },
+    "self_rss_finished": {
+      "unix_seconds": 1796224410.854988,
+      "monotonic_seconds": 178364.243473958
+    },
+    "self_rss_exit": 0,
+    "self_rss_raw_stdout": " 35216\n",
+    "self_rss_raw_stderr": "",
+    "self_current_rss_kib": 35216,
+    "self_peak_rss_kib": 35216,
+    "rss_scope": "Darwin ps current helper RSS and getrusage peak helper RSS; neither is compiler RSS.",
+    "unchanged_limits": {
+      "seconds": 45,
+      "rss_kib": 1258291,
+      "host_actually_free_kib": 2097152,
+      "host_memory_free_percentage": 20,
+      "sampling_seconds": 0.05
+    },
+    "required_prelaunch_actually_free_kib": 3355443,
+    "captured_free_meets_floor": false,
+    "captured_percentage_meets_floor": true
+  },
+  "helper_exit_code": 1,
+  "actual_exit_evidence": "exec session43550 returned exit_code1 at unchanged prelaunch cap plus floor assertion, line120 before Popen",
+  "no_process_check": {
+    "command": [
+      "/bin/ps",
+      "-axo",
+      "pid=,ppid=,stat=,command="
+    ],
+    "matching_compiler_or_helper_commands": [],
+    "unix_seconds": 1796224447.9489532
+  },
+  "full_port_complete": false
+}
