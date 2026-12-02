@@ -1,0 +1,48 @@
+{
+  "recorded_utc": "2026-12-02T13:23:04.590281+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceSchedulerQueueSelectedCountReadTicks",
+    "SourceSchedulerQueueSelectedRead",
+    "SourceSchedulerQueueSelectedPopEntry",
+    "SourceSchedulerQueueSelectedPopTree",
+    "SourceSchedulerQueueSelectedPopCritical",
+    "SourceSchedulerQueueSelectedPopComplete",
+    "SourceSchedulerControlledPop",
+    "SourceParallelRuntimeControlledPop",
+    "SourceParallelRuntimeControlledStopRead",
+    "SourceParallelRuntimeNextReadyPrelude"
+  ],
+  "files": {
+    "rocq/SourceSchedulerQueueSelectedCountReadTicks.v": "9627eed7aaca9e9a9c9a61bb29c78c9ce0a6b6cff73f992aef4c2058e5516272",
+    "rocq/SourceSchedulerQueueSelectedRead.v": "653032033d6a3101ab4079995a47110b661f1b9bbf40242a862e09284b5447c7",
+    "rocq/SourceSchedulerQueueSelectedPopEntry.v": "3d7a3226168a3e5c2cc3e6a9aac3154bd2e4db370c3d0d01faec872ae498935e",
+    "rocq/SourceSchedulerQueueSelectedPopTree.v": "ffa4991c1ec8c0cfedfa60cbd55ab4129cfce00c4aa7d0baa82b2ed71d34255c",
+    "rocq/SourceSchedulerQueueSelectedPopCritical.v": "71d76894df0e154fcab7a21c87db21ec278a31b012fa6aeb9e7a54b3fb8bd7a5",
+    "rocq/SourceSchedulerQueueSelectedPopComplete.v": "f3e70ae0dce01b497051d9a90750ed0fdd97510dd485734792549d7ccd6ac976",
+    "rocq/SourceSchedulerControlledPop.v": "ae832d42d8126adcdabcd8833b354c9c20260ffd8ddaf10cd6fdeb9c43e63504",
+    "rocq/SourceParallelRuntimeControlledPop.v": "81d0d2db6003c2878dfe7ac7ac1c0d0945c8af9c01dcd3825e53cbe1d31e3727",
+    "rocq/SourceParallelRuntimeControlledStopRead.v": "f883eb36a886cc903bb7d47c9015a818bf2aa8e1a201d9533a148e0fb8bb1163",
+    "rocq/SourceParallelRuntimeNextReadyPrelude.v": "118397f2a427f7211bad8117d40f354e27ce06b8669de97b81961378859f8d08",
+    "verification/logs/rocq-controlled-next-ready-prefix-native-kernel.py": "41cffd6d390952c3aeeac860621a3216ec0eb7cf6a40f5b6029cc818d1cb3e8f",
+    "verification/logs/rocq-controlled-next-ready-prefix-preparation-name-collision.json": "805d795cb897d5c16cff73d96196369d7e6699f17bc63d237b020731c4c4bb4c"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_logs": [
+    "verification/logs/rocq-selected-pop-firstcheck.log",
+    "verification/logs/rocq-next-ready-prelude-firstcheck.log"
+  ],
+  "scope": "Ten modules connect the literal nextReady stop.get and conditional popDeferred prefix to the common worker runtime. Queue count reads, lock acquisition, pop transaction entry, tree removal, optional count subtraction and unlock now retain the selected caller at every command and every physical reference tick. These controls derive a record-preserving ambient history; they do not accept a generic scheduler history as an instruction premise. The returned queue option follows the actual source program. The real stop reader reply selects the true branch, which returns no work, or the false branch, which executes that exact pop and returns its result or advances to Cursor. Both branches derive the literal nextReady source-control trace and actual common runtime history. Constructive completion retains explicit stop-reference availability, returned queue actor, free caller phase and an uncontended queue mutex. The cursor/count/wait remainder of nextReady, full worker task PCs and arbitrary scheduling, initialization/phaseB, normal epilogue and drain, background-worker cleanup, parser/cached production linkage and native refinement remain open. Target-only audit with exact prior dependency reuse; final fresh recursive audit is required and full_port_complete remains false.\n",
+  "full_port_complete": false,
+  "audit": "All10 new modules independently kernel-checked with exact4283-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4293,
+    "new_targets": 10,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-controlled-next-ready-prefix-closure-checkpoint.json"
+  }
+}

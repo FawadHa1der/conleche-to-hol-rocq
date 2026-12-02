@@ -4341,6 +4341,16 @@ coqc -R . ConLeche SourceSchedulerStopControlProgress.v
 coqc -R . ConLeche SourceParallelRuntimeStopControl.v
 coqc -R . ConLeche SourceParallelRuntimeStopControlCleanup.v
 coqc -R . ConLeche SourceParallelRuntimeCommitStopControl.v
+coqc -R . ConLeche SourceSchedulerQueueSelectedCountReadTicks.v
+coqc -R . ConLeche SourceSchedulerQueueSelectedRead.v
+coqc -R . ConLeche SourceSchedulerQueueSelectedPopEntry.v
+coqc -R . ConLeche SourceSchedulerQueueSelectedPopTree.v
+coqc -R . ConLeche SourceSchedulerQueueSelectedPopCritical.v
+coqc -R . ConLeche SourceSchedulerQueueSelectedPopComplete.v
+coqc -R . ConLeche SourceSchedulerControlledPop.v
+coqc -R . ConLeche SourceParallelRuntimeControlledPop.v
+coqc -R . ConLeche SourceParallelRuntimeControlledStopRead.v
+coqc -R . ConLeche SourceParallelRuntimeNextReadyPrelude.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8625,6 +8635,16 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceSchedulerStopControlProgress \
   ConLeche.SourceParallelRuntimeStopControl \
   ConLeche.SourceParallelRuntimeStopControlCleanup \
-  ConLeche.SourceParallelRuntimeCommitStopControl
+  ConLeche.SourceParallelRuntimeCommitStopControl \
+  ConLeche.SourceSchedulerQueueSelectedCountReadTicks \
+  ConLeche.SourceSchedulerQueueSelectedRead \
+  ConLeche.SourceSchedulerQueueSelectedPopEntry \
+  ConLeche.SourceSchedulerQueueSelectedPopTree \
+  ConLeche.SourceSchedulerQueueSelectedPopCritical \
+  ConLeche.SourceSchedulerQueueSelectedPopComplete \
+  ConLeche.SourceSchedulerControlledPop \
+  ConLeche.SourceParallelRuntimeControlledPop \
+  ConLeche.SourceParallelRuntimeControlledStopRead \
+  ConLeche.SourceParallelRuntimeNextReadyPrelude
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
