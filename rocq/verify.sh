@@ -4328,6 +4328,14 @@ coqc -R . ConLeche SourcePromisePhaseAvailability.v
 coqc -R . ConLeche SourcePromiseSchedulerAvailability.v
 coqc -R . ConLeche SourceParallelRuntimeResolverAvailable.v
 coqc -R . ConLeche SourceParallelRuntimeStopAvailable.v
+coqc -R . ConLeche SourcePromiseAcquirePhase.v
+coqc -R . ConLeche SourceParallelRuntimeWaitPhase.v
+coqc -R . ConLeche SourcePromiseCallerRecordLength.v
+coqc -R . ConLeche SourcePromiseInstallerReturnedIdle.v
+coqc -R . ConLeche SourceParallelRuntimeCommitIdle.v
+coqc -R . ConLeche SourceParallelRuntimeGetIdle.v
+coqc -R . ConLeche SourceParallelRuntimeLoopIdle.v
+coqc -R . ConLeche SourceParallelRuntimeCommitFaultReady.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8599,6 +8607,14 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePromisePhaseAvailability \
   ConLeche.SourcePromiseSchedulerAvailability \
   ConLeche.SourceParallelRuntimeResolverAvailable \
-  ConLeche.SourceParallelRuntimeStopAvailable
+  ConLeche.SourceParallelRuntimeStopAvailable \
+  ConLeche.SourcePromiseAcquirePhase \
+  ConLeche.SourceParallelRuntimeWaitPhase \
+  ConLeche.SourcePromiseCallerRecordLength \
+  ConLeche.SourcePromiseInstallerReturnedIdle \
+  ConLeche.SourceParallelRuntimeCommitIdle \
+  ConLeche.SourceParallelRuntimeGetIdle \
+  ConLeche.SourceParallelRuntimeLoopIdle \
+  ConLeche.SourceParallelRuntimeCommitFaultReady
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

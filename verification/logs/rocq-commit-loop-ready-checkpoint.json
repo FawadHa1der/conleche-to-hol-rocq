@@ -1,0 +1,47 @@
+{
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourcePromiseAcquirePhase",
+    "SourceParallelRuntimeWaitPhase",
+    "SourcePromiseCallerRecordLength",
+    "SourcePromiseInstallerReturnedIdle",
+    "SourceParallelRuntimeCommitIdle",
+    "SourceParallelRuntimeGetIdle",
+    "SourceParallelRuntimeLoopIdle",
+    "SourceParallelRuntimeCommitFaultReady"
+  ],
+  "files": {
+    "rocq/SourcePromiseAcquirePhase.v": "0e6f28f54d5e85b2d3a0e69705cd0cafa834c79317246f6780c4e3c14e94efeb",
+    "rocq/SourceParallelRuntimeWaitPhase.v": "b6b8233b3b43d1d66dc163b16eb1eacd9ab51de3310d4facebc20285cf975360",
+    "rocq/SourcePromiseCallerRecordLength.v": "dc0bcb055c2d5408eca0bc363decb238fe5bc9a69df302f32b6923b5533b2286",
+    "rocq/SourcePromiseInstallerReturnedIdle.v": "d5609ca7a04a943f2f7428f426df15635f63a829460f42d40771ea21ebe9f95e",
+    "rocq/SourceParallelRuntimeCommitIdle.v": "09db1a8fa530f78dd2ca98376d251eb8d5c9045bc7a24fb2ae9a954c64d4f8b4",
+    "rocq/SourceParallelRuntimeGetIdle.v": "8b5d19a4f9493a0da2a5359d4b215eddecdfa511ae9068f6f6c237fae35ce3a7",
+    "rocq/SourceParallelRuntimeLoopIdle.v": "d6464e0c98e1f0eceb38ef4f7f9ff5676dae8fed32ead6b471a4e6077fe5875c",
+    "rocq/SourceParallelRuntimeCommitFaultReady.v": "6841b8f6fb152867a57a137a4f899b0ea89c3db1e81942e1fb254c96f7afc35f",
+    "verification/logs/rocq-commit-loop-ready-native-kernel.py": "2ce2f8d895468db2eb3c1238af196b4e6e29e1e2dd8e4f99d695e6dfc001acea",
+    "verification/logs/rocq-get-loop-idle-attempt01.json": "f5811744211e76511c478c50db3f7e7df93e0e7252a2ef967f311f2179a0733d",
+    "verification/logs/rocq-commit-loop-ready-freeze-attempt01.json": "289f1385f6eee7ef1a9d7bab243ab11940138c1acd4a484ab532be94c970442a"
+  },
+  "scope": "Eight modules remove the separate cleanup readiness premise at the commit exception endpoint. Actual peek/claim and waitDone preserve the caller worker phase, including permitted foreign worker interference. Every successful claimed installer retains a present publication index, and the literal publish/signal/release tail returns its worker to Idle. Timed self-install, private statistics, optional deferral and counter update preserve that result. All three acquisition branches and heartbeat output preserve Idle, so induction over the actual controlled commit loop proves it on normal and exceptional return. Combining that result with initialized resolver availability constructs exception cleanup with all promise slots readable; only the real loop entry Idle and actual stop synchronization remain. Full enclosing source task PCs, initialization/phaseB, contended stop synchronization, arbitrary background workers during cleanup, task draining, parser/cached production linkage and native refinement remain open. Target-only audit with exact prior dependency reuse; a fresh final recursive audit is still required and full_port_complete remains false.\n",
+  "full_port_complete": false,
+  "local_check_logs": {
+    "rocq-commit-loop-phase-firstcheck.log": "e08537558e0bf72b200bcd8399b5344ceb430b8bc4bab3df78ff9564dcf7701c",
+    "rocq-installer-returned-idle-firstcheck.log": "49d86f2185e924a1cccce23124c1a6ca7997aefbadc074ee4bbbe993e24148a2",
+    "rocq-commit-returned-idle-firstcheck.log": "2e924d56d02ab5a1bd45f888ae57bafc866db669a7032278d42a5373a662ff34",
+    "rocq-get-loop-idle-firstcheck.log": "88651c70cc19adb6ab212a138fb2fd61a64f4b16f577432dd4d12cac4b57ee03",
+    "rocq-get-loop-idle-attempt02.log": "5e53e75914de6f0363874765721b87d007de29a05efff8887dfcb01cea2d9b07"
+  },
+  "failures_preserved": [
+    "One ordinary folded-definition rewrite failure; exact source/log retained before equality-transitivity repair."
+  ],
+  "audit": "All8 new modules independently kernel-checked with exact4270-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4278,
+    "new_targets": 8,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-commit-loop-ready-closure-checkpoint.json"
+  }
+}
