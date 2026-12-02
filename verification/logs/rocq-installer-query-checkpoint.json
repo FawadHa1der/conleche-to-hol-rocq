@@ -1,0 +1,50 @@
+{
+  "recorded_utc": "2026-12-02T00:55:23.643757+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourcePromiseLookupAvailable",
+    "SourcePromiseCheckingProgress",
+    "SourceInstallResultWidth",
+    "SourcePromiseSlotBounds",
+    "SourcePromiseCommitReadBounds",
+    "SourcePromiseCallerEvaluation",
+    "SourcePromiseGoodBProgress",
+    "SourcePromiseCallerPromiseHistory",
+    "SourcePromiseResolverFootprint",
+    "SourcePromiseResolverEntryFrame",
+    "SourcePromiseResolverTickFrame",
+    "SourcePromiseResolverDriveFrame",
+    "SourcePromiseResolverFinishFrame",
+    "SourcePromiseInstallerComputed"
+  ],
+  "files": {
+    "rocq/SourcePromiseLookupAvailable.v": "334aa04e3f67765eae3d6ba3c9a9034dbbbac3bc0773c1ef019f76c626ea54b5",
+    "rocq/SourcePromiseCheckingProgress.v": "ec21787e5e81f79322de3869ee84151b5c845ca1bffe7bbed3f202ed9a77524f",
+    "rocq/SourceInstallResultWidth.v": "2dbd3e10c989a503e5e9d163336bcbca7a60e6d6767d76612f5572c28613f555",
+    "rocq/SourcePromiseSlotBounds.v": "7b022bc021c9f92d33b5d09911be223b4d51665db26cb1bdbcf6af066e85fe8b",
+    "rocq/SourcePromiseCommitReadBounds.v": "b203ab192cb64ddb26185953fcfdb37e2b55ced6c98905be516209fdf14ad92f",
+    "rocq/SourcePromiseCallerEvaluation.v": "7b090a603abfd62d5f8b9e63005471bc73cb62372944a313b96fae882cedf477",
+    "rocq/SourcePromiseGoodBProgress.v": "e941a8771df326182d92eebf844abf5b2fded42d8dee192c752f7dc8b455c073",
+    "rocq/SourcePromiseCallerPromiseHistory.v": "64273fe13d4df4f1b64274bcd16c3139707522688cb596bb866bfc6d092d8629",
+    "rocq/SourcePromiseResolverFootprint.v": "b05275ec8711ffc9f7811bdcb1628f741ddc2df80d0cff8a744d0cc9042bb334",
+    "rocq/SourcePromiseResolverEntryFrame.v": "0d320a682c652ca63d05678c244399d4347e4c6397f9943bc5668a4a7a827938",
+    "rocq/SourcePromiseResolverTickFrame.v": "877cc397026a0188e58042e46def06b25d83aa15bf031114bdcee8e3d5ec5561",
+    "rocq/SourcePromiseResolverDriveFrame.v": "dafa708e2317cae163aeeda82b5f1f87fa41f066fa19e3eeae7ac6471883d495",
+    "rocq/SourcePromiseResolverFinishFrame.v": "36d1527bf1b3a454d7ef379dd5d7cbec70cff34260e234419be7607afb5b8627",
+    "rocq/SourcePromiseInstallerComputed.v": "dcdcc281a88bc974543f9a345c1f80eb63ae867b61c0ad5a1e74d1c53847ef31"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "scope": "After an actual successful tryTake, the marking-free install body is now constructed in one initialized caller execution: every workerRes query, own promise invocation and real resolver ticks, bounded goodB slot reads, ready packet formation, state publication, commit-wait handshake and dependency release. The declaration bound and fresh own promise are derived from the actual claim history. Worker query progress needs only actual earlier-slot availability, using the checked prediction visibility bound, including duplicate names and zero-width records. The actual all-declaration checker output has exactly its predicted constant count; that executed-result fact bounds every goodB slot read through the current record. Actual resolver publication extends slot availability, and stronger per-instruction footprints carry reusable scheduler and handshake resources into the checked tail. No checker result, expected packet, fresh-promise assumption, independent completed query trace or activated release frame is supplied as a premise. The theorem derives the returned continuation, stored Done packet, packet meaning in the final promise view, actual caller history and restored resources. Entry conditions remain actual successful claim, idle selected worker, earlier readable slots and caller resource readiness; literal enclosing worker/commit/task source PCs must establish and preserve them. Persistent marking and native heap effects, source task initialization, corrected live reporting integration, stop/exception cleanup/drain, HOL general joins, actual x64 completion and final fresh recursive audit remain open; full_port_complete remains false.",
+  "acceptance": "Independent audit of all14 additions with exact4079 prior pairs and703 library objects required; final fresh recursive audit remains.",
+  "audit": "All14 new modules independently kernel-checked with exact4079-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4093,
+    "new_targets": 14,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-installer-query-closure-checkpoint.json"
+  }
+}

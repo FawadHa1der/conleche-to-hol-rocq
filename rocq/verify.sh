@@ -4137,6 +4137,20 @@ coqc -R . ConLeche SourcePromiseSignalFinish.v
 coqc -R . ConLeche SourcePromiseInstallerResources.v
 coqc -R . ConLeche SourcePromiseCallerReleaseFrame.v
 coqc -R . ConLeche SourcePromiseInstallerTail.v
+coqc -R . ConLeche SourcePromiseLookupAvailable.v
+coqc -R . ConLeche SourcePromiseCheckingProgress.v
+coqc -R . ConLeche SourceInstallResultWidth.v
+coqc -R . ConLeche SourcePromiseSlotBounds.v
+coqc -R . ConLeche SourcePromiseCommitReadBounds.v
+coqc -R . ConLeche SourcePromiseCallerEvaluation.v
+coqc -R . ConLeche SourcePromiseGoodBProgress.v
+coqc -R . ConLeche SourcePromiseCallerPromiseHistory.v
+coqc -R . ConLeche SourcePromiseResolverFootprint.v
+coqc -R . ConLeche SourcePromiseResolverEntryFrame.v
+coqc -R . ConLeche SourcePromiseResolverTickFrame.v
+coqc -R . ConLeche SourcePromiseResolverDriveFrame.v
+coqc -R . ConLeche SourcePromiseResolverFinishFrame.v
+coqc -R . ConLeche SourcePromiseInstallerComputed.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8217,6 +8231,20 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePromiseSignalFinish \
   ConLeche.SourcePromiseInstallerResources \
   ConLeche.SourcePromiseCallerReleaseFrame \
-  ConLeche.SourcePromiseInstallerTail
+  ConLeche.SourcePromiseInstallerTail \
+  ConLeche.SourcePromiseLookupAvailable \
+  ConLeche.SourcePromiseCheckingProgress \
+  ConLeche.SourceInstallResultWidth \
+  ConLeche.SourcePromiseSlotBounds \
+  ConLeche.SourcePromiseCommitReadBounds \
+  ConLeche.SourcePromiseCallerEvaluation \
+  ConLeche.SourcePromiseGoodBProgress \
+  ConLeche.SourcePromiseCallerPromiseHistory \
+  ConLeche.SourcePromiseResolverFootprint \
+  ConLeche.SourcePromiseResolverEntryFrame \
+  ConLeche.SourcePromiseResolverTickFrame \
+  ConLeche.SourcePromiseResolverDriveFrame \
+  ConLeche.SourcePromiseResolverFinishFrame \
+  ConLeche.SourcePromiseInstallerComputed
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
