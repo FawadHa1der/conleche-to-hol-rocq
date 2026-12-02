@@ -1,0 +1,34 @@
+{
+  "recorded_utc": "2026-12-02T00:09:28.073299+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceSchedulerRecordTrace",
+    "SourcePromiseCallerAmbient",
+    "SourceSchedulerCounterRecordTrace",
+    "SourceSchedulerReleaseTraceCount",
+    "SourceSchedulerReleaseTraceIteration",
+    "SourceSchedulerReleaseTraceCollection"
+  ],
+  "files": {
+    "rocq/SourceSchedulerRecordTrace.v": "437695c6ddfe657024f7e4c07911825742eacd30e72bf87f533e745dbe1679ae",
+    "rocq/SourcePromiseCallerAmbient.v": "3c7b848db7343a3072e402772e82edd48d8fdad0cf2eb543f049d000b63d85c1",
+    "rocq/SourceSchedulerCounterRecordTrace.v": "7d43b31dc2795003182670ef5b4f24257c65054b3b9fbd23818f5cb4609fe56f",
+    "rocq/SourceSchedulerReleaseTraceCount.v": "6f6cbb8ed1be64bc90448ec82026e6bf1ebd73f52b793bc67238b9ff90066d80",
+    "rocq/SourceSchedulerReleaseTraceIteration.v": "80d872addbf70cdbbfd63a603f3462b3a9879f33c95fc6798be415cbc7fbb4fa",
+    "rocq/SourceSchedulerReleaseTraceCollection.v": "ab8b393d94c8c662d80548067cc727602eebab12be6ade4b3cd88f82cbd1236c"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "scope": "Actual dependency-release collection now has record-array preservation at every intermediate scheduler instruction. The strengthened trace is derived for all real decrement ticks, delivery of the returned boolean, each release-frame iteration and the complete finite collection loop in source order. Existing actual counter replies, receipt order, frame advancement and collected ready buffer are retained. A checked bridge lifts every record-preserving physical scheduler step into the same pending-caller K machine, preserving its other state. An equal record array only at the final endpoint is not used to infer this stronger property. Literal tail enqueue/notify/return still needs the same per-step strengthening before the entire release call is lifted; publication/handshake/release source-PC composition and the complete installer remain open. Persistent marking, competing-holder source progress, worker/commit/task control, corrected live reporting integration, cleanup/drain/native effects, HOL general joins, actual x64 completion and final fresh recursive audit remain open; full_port_complete remains false.",
+  "acceptance": "Independent audit of all6 additions with exact4058 prior pairs and703 library objects required; final fresh recursive audit remains.",
+  "audit": "All6 new modules independently kernel-checked with exact4058-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4064,
+    "new_targets": 6,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-release-record-trace-closure-checkpoint.json"
+  }
+}
