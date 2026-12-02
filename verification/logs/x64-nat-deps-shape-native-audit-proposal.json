@@ -1,0 +1,77 @@
+{
+  "status": "prepared for independent review; no checker launched",
+  "source_object_pairs": 5123,
+  "prior_pairs": 5118,
+  "new_targets": [
+    "AguaLIndexedPinStores",
+    "AguaLNatDepsBranch",
+    "AguaLNatDepsDispatch",
+    "AguaLNatDepsReads",
+    "AguaCheckerNatDepsShape"
+  ],
+  "frozen_input_count": 3787,
+  "candidate_manifest_sha256": "c95eca833057111a59b3384018b55b6a1ad0d4614edfe2aa78ebcf89379f5749",
+  "module_inventory_sha256": "2b9e00b09dc92c3cb11ee733b825bafad55fe0b29ca167bf7c82d6fbe50999d0",
+  "native_object_directory": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-nat-deps-shape5123",
+  "linux_mirror_directory": "/tmp/conagua-nat-deps-shape5123",
+  "native_checker": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqchk",
+    "sha256": "91d4fd8690f95144a2fadc67ce930ef1f865c7a928ba0786809218c364b4ca15"
+  },
+  "native_environment": {
+    "ROCQRUNTIMELIB": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/lib/rocq-runtime",
+    "OCAMLPATH": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/lib",
+    "CAML_LD_LIBRARY_PATH": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/lib/stublibs",
+    "PATH": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin:/opt/homebrew/Cellar/pyenv/2.6.11/libexec:/opt/homebrew/Cellar/pyenv/2.6.11/plugins/python-build/bin:/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path:/opt/homebrew/Cellar/pyenv-virtualenv/1.2.4/shims:/Users/fawadhaider/.pyenv/shims:/Users/fawadhaider/code/google-cloud-sdk/bin:/Users/fawadhaider/.cargo/bin:/Users/fawadhaider/.elan/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/Users/fawadhaider/.codex/tmp/arg0-macos/codex-arg0BTjvS1:/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path:/Users/fawadhaider/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/Users/fawadhaider/.local/bin:/opt/homebrew/Cellar/pyenv-virtualenv/1.2.4/shims:/Users/fawadhaider/code/google-cloud-sdk/bin:/Users/fawadhaider/.cargo/bin:/Users/fawadhaider/.elan/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/fawadhaider/.foundry/bin:/Users/fawadhaider/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/Applications/ChatGPT.app/Contents/Resources:/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS:/Users/fawadhaider/.foundry/bin:/Users/fawadhaider/.foundry/bin",
+    "OCAMLRUNPARAM": "o=20"
+  },
+  "command": [
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqchk",
+    "-silent",
+    "-o",
+    "-coqlib",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib",
+    "-R",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-nat-deps-shape5123",
+    "ConLeche",
+    "Stdlib.Arith.PeanoNat",
+    "Corelib.ssr.ssrunder",
+    "-norec",
+    "ConLeche.AguaLIndexedPinStores",
+    "-norec",
+    "ConLeche.AguaLNatDepsBranch",
+    "-norec",
+    "ConLeche.AguaLNatDepsDispatch",
+    "-norec",
+    "ConLeche.AguaLNatDepsReads",
+    "-norec",
+    "ConLeche.AguaCheckerNatDepsShape"
+  ],
+  "guards": {
+    "rss_limit_kib": 1258291,
+    "host_actually_free_kib_floor": 2097152,
+    "host_memory_free_percentage_floor": 20,
+    "sampling_seconds": 0.2,
+    "additional_time_limit_seconds": 600
+  },
+  "native_provenance": "verification/logs/rocq-native-toolchain-checkpoint.json",
+  "native_provenance_sha256": "ed6731824795a69cc9aa684fd8aabb12a67aad855e0f83551a50248cea80fe3c",
+  "native_runtime_artifacts_verified": 3705,
+  "byte_identical_linux_libraries": 703,
+  "platform": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "macos": "26.6.2",
+    "rocq": "9.2.0",
+    "ocaml": "5.4.1"
+  },
+  "helper_path": "verification/x64/verify_checker_nat_deps_shape_native.py",
+  "helper_sha256": "39bb56923608a0a8cc2f48a359d5dc69d914ec78799ba6d43db14880473ba356",
+  "scope": "Target-only audit with exact audited dependency reuse. The original nat_op_deps function is definitionally bound to its actual nat_op_pins call, fifteen consecutive workspace loads and fifteen ordered physical comparisons. Successful indexed stores derive their actual bounds, and each selected branch derives the original iw_alloc capacity/nonwrapping checks, ordered writes and returned pointer/count. The actual dispatch chooses the first matching physical pin and preserves the exact empty result (0,0); the read prefix yields the actual loaded state and preserves untouched locals and heap. The semantic pin-meaning-to-source dependency-list connection is still a separate pending cohort, not assumed here. The positive GroundVector boundary must be derived only in the enclosing recognized/nonempty operation path; the empty result does not satisfy its above-stack condition. Actual nat_op_record membership scans, memo initialization, stable physical output ordering, whole source preparation, raw UTF8 reconstruction, compiler/ISA/native artifact correspondence and final full recursive release audit remain open. full_port_complete remains false.",
+  "preparation_host_memory": {
+    "host_free_pages": 5193,
+    "host_page_size_bytes": 16384,
+    "host_actually_free_kib": 83088,
+    "host_memory_free_percentage": 71
+  }
+}
