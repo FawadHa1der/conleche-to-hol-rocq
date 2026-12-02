@@ -1,0 +1,22 @@
+{
+  "status": "Source-only dependency reduction after retained import-stage RSS stop; no retry launched.",
+  "stopped_source_sha256": "914ecf82f90b947113d3d3ebb3a58af8bfba410e8f877c9dbcb69cbd2ebcb394",
+  "revised_source_sha256": "1217858a2b79a2dddc9ad5681a5c778133413626cf302e3c293f25cd556ece74",
+  "theorem_statement_byte_identical": true,
+  "statement_sha256": "90ad78adf46fa659538815b719119314db9dd61a58fb29c7b5b73146f293f36e",
+  "direct_imports_removed": [
+    "SourceParallelReadPostCommit",
+    "SourceParallelReadLoopFoundation"
+  ],
+  "transitive_modules_no_longer_needed": [
+    "SourceParallelReadLoopFoundation",
+    "SourceParallelReadPostCommit",
+    "SourceParallelReadPromiseState",
+    "SourceParallelReadStopCleanup",
+    "SourceParallelReadStopControl"
+  ],
+  "proof_change": "Extract the original normal loop by inversion of its catch execution, apply the already checked ReadLoopCommit.exact and DiagnosticParallelFoundation.accepted directly. Stop theorem unchanged. No extra assumptions.",
+  "resource_guards_unchanged": true,
+  "independent_kernel_all_four_categories_required": true,
+  "full_port_complete": false
+}

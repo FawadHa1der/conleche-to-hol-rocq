@@ -4460,6 +4460,10 @@ coqc -R . ConLeche SourceParallelReadGetIdle.v
 coqc -R . ConLeche SourceParallelReadLoopIdle.v
 coqc -R . ConLeche SourceParallelReadStopFinish.v
 coqc -R . ConLeche SourceParallelReadCommitStopControl.v
+coqc -R . ConLeche SourceParallelReadPostCommit.v
+coqc -R . ConLeche SourceParallelCommitCatchProgram.v
+coqc -R . ConLeche SourceParallelCommitCatchEquivalence.v
+coqc -R . ConLeche SourceParallelReadPostCommitFoundation.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8863,6 +8867,10 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceParallelReadGetIdle \
   ConLeche.SourceParallelReadLoopIdle \
   ConLeche.SourceParallelReadStopFinish \
-  ConLeche.SourceParallelReadCommitStopControl
+  ConLeche.SourceParallelReadCommitStopControl \
+  ConLeche.SourceParallelReadPostCommit \
+  ConLeche.SourceParallelCommitCatchProgram \
+  ConLeche.SourceParallelCommitCatchEquivalence \
+  ConLeche.SourceParallelReadPostCommitFoundation
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
