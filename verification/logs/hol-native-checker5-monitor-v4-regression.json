@@ -1,0 +1,65 @@
+{
+  "status": "monitor_present_race_cases_passed_no_process_or_proof_launched",
+  "runner": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-checker5-warm-v4.py",
+  "runner_sha256": "5dbcce90a3f410285a1f4089f1806eaca14508aeb378a96cdf9e048fd92c2d75",
+  "method": "Parse only present function from exact proposed runner; inject bounded process/identity snapshots for original race and mismatch/reuse cases. No runner top-level, process command, FIFO or proof is executed.",
+  "cases": [
+    {
+      "case": "stable_authenticated_process",
+      "expected": true,
+      "observed": true,
+      "process_samples": 1,
+      "passed": true
+    },
+    {
+      "case": "absent_twice",
+      "expected": false,
+      "observed": false,
+      "process_samples": 2,
+      "passed": true
+    },
+    {
+      "case": "original_exit_between_process_and_identity_samples",
+      "expected": false,
+      "observed": false,
+      "process_samples": 3,
+      "passed": true
+    },
+    {
+      "case": "ps_identity_exit_race",
+      "expected": false,
+      "observed": false,
+      "process_samples": 3,
+      "passed": true
+    },
+    {
+      "case": "identity_mismatch_never_reclassified",
+      "expected": "reject",
+      "observed": "reject",
+      "process_samples": 1,
+      "passed": true
+    },
+    {
+      "case": "PID_reappears_after_first_absence",
+      "expected": "reject",
+      "observed": "reject",
+      "process_samples": 2,
+      "passed": true
+    },
+    {
+      "case": "PID_reappears_after_identity_disappearance",
+      "expected": "reject",
+      "observed": "reject",
+      "process_samples": 3,
+      "passed": true
+    },
+    {
+      "case": "identity_failure_while_PID_still_present",
+      "expected": "reject",
+      "observed": "reject",
+      "process_samples": 2,
+      "passed": true
+    }
+  ],
+  "old_success_gate": "Every accepted replay additionally requires old child EXIT0, PASS, READY, no active file and new READY; original strict final identity/baseline/export checks remain."
+}

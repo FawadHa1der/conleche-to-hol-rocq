@@ -5580,6 +5580,12 @@
       "log": "logs/rocq-controlled-stop-sync-closure-target-kernel.log",
       "manifest": "logs/rocq-controlled-stop-sync-closure-checkpoint.json",
       "scope": "The stopWorkers synchronization prefix now executes an actual set-true atomic exchange, followed by literal scheduler mutex request/acquire/unlock and notifyAll on the uncontended path. Generic runtime traces and per-step record frames are derived from these controls; queue-transaction inactivity is derived from acquisition and the existing invariant. The endpoint stores true, grants no mutex owner, and leaves no scheduler actor sleeping. Constructive completion derives the stop reference Good invariant from initialized runtime history, while caller availability and an available scheduler mutex remain explicit entry resources. This is neither contended-wait completion nor a proof that sleepers cannot reappear later. The optional empty-promise resolution walk, placement after every normal/error/exception branch, full task PCs, worker progress and draining, initialization/phase-B integration, native effects, HOL semantic joins, con-agua compiler/ISA/native artifact correspondence and final fresh recursive audits remain open. Original foundation hypotheses are unchanged; full_port_complete remains false.\n"
+    },
+    "hol_native_checker5": {
+      "exit_code": 0,
+      "manifest": "logs/hol-native-checker5-endpoint-root-review.json",
+      "log": "logs/hol-native-checker5-warm-attempt3.log",
+      "scope": "Five exact original reduced-checker units replayed:40 ordered closed exports,83 baseline units,3 HOL axioms. Both old and new native parents retained idle; independent identity/object/export review passed. Full parser/inductive/fold semantic endpoint remains open."
     }
   },
   "latest_source_sha256": {

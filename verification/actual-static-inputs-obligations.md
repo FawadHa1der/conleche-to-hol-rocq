@@ -785,3 +785,106 @@ bodies, source/interface hashes and ordered export names are the cross-platform
 provenance. No FIFO target request was sent. This first native restoration
 awaits independent root endpoint review; the remaining baseline and direct
 accepted-pass fifth law still remain open.
+
+
+Root independently accepted the native foundation17 endpoint: review
+`hol-native-foundation17-endpoint-root-review-v1.json`, SHA256
+`b5d8c27117009c89c20506de69cde22f29a13bdb32de925fbf55f9ae476f7f3e`.
+The session/foundation source and evidence package was saved in local commit
+`beec807d`. This does not restore the remaining proof baseline.
+
+The first reviewed FIFO request attempted only the five original checker
+prerequisites (Nat_install, Zero_install, Eq_install, Quot_install, Con_leche)
+plus new admission/export-audit/warm controls. It failed ordinarily before
+admission or proof replay: Dynlink reported `Uninitialized_global
+"Native_session_entry"`. That module's queue loop runs within its initializer;
+its inventory presence therefore does not make its globals available to a
+later loaded module. The old child exited 1, the old parent returned READY,
+and the independent verifier again found PID 79117 idle with the unchanged
+75-unit/416-export baseline. No new parent was accepted and no guard fired.
+The preserved attempt receipt is
+`hol-native-checker5-warm-attempt1-checkpoint.json`, SHA256
+`22a1124bf1551b0319aef8722a72b7b7b9356faf489e721147e2b2f2d1214342`;
+its target log is `hol-native-checker5-warm-attempt1.log`, SHA256
+`81d41e2b31bad1eda58d5e5d4aeb52e51c9a8f35f490ac62b48d285cf5923871`.
+
+A separate build-only v3 proposal now copies the exact accepted pure helpers
+into each of the three new control/audit sources and explicitly forbids any
+Native_session_entry import or required initialized global. Fresh nonce and
+request/session paths preserve the failed attempt. Original proof objects,
+interfaces, axiom checks, compile and replay guards are unchanged. Proposal
+`hol-native-checker5-build-proposal-v3.json` SHA256
+`ac71be28404e6f01dbe888666229f73dc63622a3e4fb65de54f1776b3841c3ec`
+and builder SHA256
+`a1e29c58b0829701dbc8800886364160fd815df0e385f357875a689438ad0c14`
+are prepared only at this boundary; 929 pinned inputs rehash exactly.
+
+Read-only restoration feasibility additionally authenticated all 774 original
+base proof source/object/interface triples against the corrected foundation
+receipt, with zero mismatches. Their required external globals are already
+present in the new source-built core; no larger native library closure is
+needed for those original objects. Inventory
+`hol-native-base774-feasibility-v1.json` SHA256
+`dcc72fa0eab8fa7729fec89445d05416e90ccf4268fe0b417e062e205e1f243c`
+is metadata evidence only. Exact staged CRC admission and actual replay/export
+checks remain necessary. The reduced checker prerequisites do not establish
+the final faithful port, accepted-pass fifth law, full graph kit or final fold.
+
+
+The self-contained control build v3 passed all three source compiles in
+0.201/0.196/0.207 seconds, with maximum sampled RSS 3,216 KiB and minimum
+actual free memory 7,198,224 KiB. Receipt
+`hol-native-checker5-build-attempt3-checkpoint.json`, SHA256
+`80c20549b9ad71e765f06fe01df77779e0b2ba2753e6f47a7ca5ddb78f01cbf3`,
+records exact imports/global gates excluding the uninitialized session entry.
+Root independently reviewed those outputs and the new replay proposal.
+
+The second replay executed all five unchanged prerequisite proof modules and
+passed all 40 closed-export checks and the three-source-axiom audit. Its target
+child exited 0 and the old parent returned READY; the forked new parent also
+reported the exact 83-unit baseline and READY. However, a race between process
+snapshots caused the monitor to reject the result: the target disappeared
+between its first presence check and its identity check. The failure cleanup
+terminated only the authenticated new parent, leaving the original parent
+79117 independently verified idle. This is a failed extension, not an accepted
+native endpoint. Receipt `hol-native-checker5-warm-attempt2-checkpoint.json`
+SHA256 `4bae08eb3d01de4706c28f39eeadd23ee005e968f26e22df9f6cf4ae9e8d6ade`
+and both target/new-session logs are retained. Elapsed time including cleanup
+was 14.741 seconds, sampled peak new-group RSS 33,856 KiB, minimum actual free
+6,872,432 KiB, with no resource guard stop.
+
+A separate two-command build v4 is prepared for fresh nonce and request/session
+paths, reusing the exact passed export-audit object. The proposed replay monitor
+confirms disappearance with two fresh absence samples; any observed identity
+mismatch or PID reappearance remains a hard error. It waits for the complete
+old EXIT0/PASS/READY boundary plus new READY before acceptance. Eight targeted
+snapshot-race/reuse checks reproduce from the exact runner function without
+executing the runner, a process command, FIFO or proof. These derivatives are
+unlaunched at this boundary; the 180-second/1-GiB/2-GiB-plus-20% proof limits
+remain unchanged.
+
+
+The reviewed v4 retry passed. The helper exited 0 after 12.952 seconds; target
+child 25719 actually exited/reaped and old parent 79117 was idle. New native
+parent 27106 / PGID 27106 / start `Wed Dec  2 06:29:40 2026` is deliberately
+retained idle with 83 exact units, 40 newly restored closed exports and the
+unchanged three source axioms. Peak sampled new-group RSS was 33,824 KiB,
+minimum actual free memory 5,883,424 KiB and 71% pressure-free. No cleanup,
+exception or resource guard occurred. Successful archived receipt
+`hol-native-checker5-warm-attempt3-checkpoint.json` SHA256
+`5f64eb3c49e71937f377551fb3144a9bf3ad9c86e09c9fe542f1eb526b14d8ef`
+is distinct from both preserved failed extensions. New structural ledger
+`hol-native-checker5-export-ledger-v1.json` SHA256
+`b0f133b7196b25cc4c6184cda357afd69ee104c91bbe9674d025e23f5cbf33fd`
+is native observation, not a comparison to historical encoded conclusions.
+
+The standalone read-only endpoint helper rechecked all 999 pins, 15 original
+proof artifacts, 836 self/import CRC comparisons across the eight loaded
+objects, exact ordered exports and both current idle identities. Root endpoint
+review is still pending at this boundary. Both Native_session_entry and the
+active Native_checker5_server initializer remain unfinished; future controls
+must not import their globals merely because those units appear in the
+baseline. All 48 Linux parents and both accepted native parents remain intact.
+The restored modules are reduced-checker prerequisites. The remaining original
+baseline, direct accepted-pass fifth law, complete graph kit and final fold
+are still outstanding.
