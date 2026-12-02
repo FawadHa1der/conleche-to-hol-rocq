@@ -1,0 +1,32 @@
+{
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceParallelReadPromiseState",
+    "SourceParallelReadStopControl",
+    "SourceParallelReadStopCleanup"
+  ],
+  "files": {
+    "rocq/SourceParallelReadPromiseState.v": "c39248e7bc37a0deb270c76f69d29764cce59074c1998c36ce3f8442ee9ade9f",
+    "rocq/SourceParallelReadStopControl.v": "38d7e05a944860d071eafd81906670da6c2d67669c32b374b5d505eb088aee21",
+    "rocq/SourceParallelReadStopCleanup.v": "b4bcf08823a576cd699a16796ba3aed0ab261cc956d3cafea857069e1589cbc3",
+    "verification/logs/rocq-read-stop-cleanup-native-kernel.py": "bb4099acfc9d0305031ad73d73f25c8a2484df34dc8a8119da99de98cb3cc613"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_logs": [
+    "rocq-read-stop-cleanup-firstcheck-attempt01.log",
+    "rocq-read-stop-cleanup-source-originals.json"
+  ],
+  "scope": "Three modules derive promise validity and promise history from initialized extended-runtime executions, including locked worker reads. The original literal stop flag and finite contended scheduler notification are lifted into this same runtime using its physical invariants. A completed optional cleanup walk then follows as an actual post-stop promise trace; the resolveAll branch yields readable final slots. No prefix of the older runtime or separately supplied promise-validity certificate is assumed. These are safety/composition results for completed synchronization and cleanup calls, not termination under arbitrary schedules. Full commit-catch/lifecycle placement, all-task program counters, native shared initialization, persistent marking, joins and shutdown, HOL production/foundation integration, actual compiler/ISA/native artifact correspondence and final fresh recursive audit remain open. All prior objects remain unchanged and full_port_complete remains false.\n",
+  "full_port_complete": false,
+  "audit": "All3 new modules independently kernel-checked with exact4391-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4394,
+    "new_targets": 3,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-read-stop-cleanup-closure-checkpoint.json"
+  }
+}
