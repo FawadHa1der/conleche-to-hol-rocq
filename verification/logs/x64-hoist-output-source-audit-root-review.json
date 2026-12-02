@@ -1,0 +1,26 @@
+{
+  "status": "independently_reviewed_5227_audit_inputs",
+  "proposal_sha256": "e1b4eae315fd8aee4708b1b4b878a0c564c0aa39250a7c1ddee8d12fffb1e548",
+  "candidate_sha256": "8eac33c2cca316114a0d81f7bb85802c735a42c19d6b56d6915c287cadb28e7e",
+  "helper_sha256": "f6820242e219947f5d1f6a85273671f875bc55638956443348eeab100d90a1bc",
+  "prior_saved_commit": "50be3327",
+  "exact_prior_pairs": 5214,
+  "new_targets": 13,
+  "frozen_inputs": 4064,
+  "library_objects": 703,
+  "runtime_artifacts": 3705,
+  "preserved_attempts": 14,
+  "preserved_ordinary_failures": 1,
+  "preserved_no_launch_memory_stops": 0,
+  "raw_prelaunch_observations": 14,
+  "audit_monitor_reap_ast_unchanged": true,
+  "guards": {
+    "rss_limit_kib": 1258291,
+    "host_actually_free_kib_floor": 2097152,
+    "host_memory_free_percentage_floor": 20,
+    "sampling_seconds": 0.2,
+    "additional_time_limit_seconds": 600
+  },
+  "scope": "Target-only audit with exact audited dependency reuse. Thirteen targets derive exact source cursor bounds and prove that the actual linked-list emission writes precisely the original row handles in SourceHoistSort.order, with the source bucket permutation supplying all cursor and row bounds. Next pointers are read from the actual post-write memory, and their meaning is preserved by the proved input/output slice separation. Complete actual EmitRun traces imply ordered physical Writes for the source stable permutation. Those Writes retain complete declaration-row meanings, including a caller-lifetime form that does not require distinct structural declarations at distinct handles. Actual bucket construction and the four allocation/two zero calls preserve the original order-vector prefix; unused tail cells remain unconstrained. These are generic semantic/lifetime results using audited actual interpreter traces and stated exact bucket/input representations. The final literal hoist_apply composition of these output/lifetime results, enclosing operation/hoist/source preparation, raw UTF8 reconstruction, compiler/ISA/native artifact correspondence and final full recursive release audit remain open. One ordinary reflexive proof-control failure, its original source and all fourteen admitted raw prelaunch observations are retained; no resource or monitor stop occurred. full_port_complete remains false.",
+  "full_port_complete": false
+}
