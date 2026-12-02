@@ -1,0 +1,33 @@
+{
+  "recorded_utc": "2026-12-02T04:06:11.758636+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceLiveCommandBind",
+    "SourceLiveProgramFrames",
+    "SourceParallelRuntimeFramedLive",
+    "SourceParallelRuntimeMixedLive",
+    "SourceParallelRuntimeAppend"
+  ],
+  "files": {
+    "rocq/SourceLiveCommandBind.v": "89e63dc9ab6c75735c9d421f11c7b2c77b0489b7c7f17d72c601df0da51c3d93",
+    "rocq/SourceLiveProgramFrames.v": "33abd2956ab10a27aa5a3a49977b00781dce803b05dead64698d4080e073e275",
+    "rocq/SourceParallelRuntimeFramedLive.v": "04e6904d334c7eabd3b7f114a797b78fbc243e6a4bef9021dacdee9792b937bb",
+    "rocq/SourceParallelRuntimeMixedLive.v": "038a5388efff54a2557fc7aad4836530b3524d5adae50fde71ef70168499d37d",
+    "rocq/SourceParallelRuntimeAppend.v": "f524a14f25dca37b3cac5deb9bc0bf05fb95f575e471ea4b47218fb894092076"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/Stats.lean": "1142d636a799e79f3fd3fba415c49b1c9593bcdcf3fd22308aa809f2e01fdc6b",
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "scope": "Worker begin/idle and reporting now use one common live-runtime result type, so their actual executions inhabit the same initialized runtime. A command-bind decomposition recovers the exact original source command history and return value after the pure result embedding; no reference instruction or returned-read assumption is added. Finite live programs additionally preserve every other actor residual program, including foreign holders whose reference ticks complete while their source return instruction remains pending. Constructed complete live calls retain the actual caller scheduler, stop reference, private commit statistics and counters and every other actor control. Those equalities are derived from the chosen actual execution, not assumed for arbitrary runtime traces. Reporting yields its actual separately read summary and text in this same result type. Runtime trace composition retains every visited endpoint for provenance and receipt transport. The source task PCs must still select these calls in the literal timing/worker/commit/report order; clocks remain explicit external effects, worker private statistics remain distinct from the commit selfStats reference, actor identity remains distinct from the live display lane, and earlier-slot/resource/re-entry conditions still require a complete task invariant. Persistent marking/native heap effects, full initialization/stop/exception/cleanup/drain, HOL joins, complete x64 artifact refinement and final fresh recursive audit remain open; full_port_complete remains false.",
+  "acceptance": "Independent audit of all5 additions with exact4130 prior pairs and703 library objects required; final fresh recursive audit remains.",
+  "audit": "All5 new modules independently kernel-checked with exact4130-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4135,
+    "new_targets": 5,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-mixed-live-frames-closure-checkpoint.json"
+  }
+}

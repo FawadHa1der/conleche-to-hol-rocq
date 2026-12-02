@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-12-02T03:59:45.853574+00:00",
+  "recorded_utc": "2026-12-02T04:11:08.065746+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -5427,12 +5427,19 @@
       "log": "logs/rocq-live-coherent-progress-closure-target-kernel.log",
       "manifest": "logs/rocq-live-coherent-progress-closure-checkpoint.json",
       "scope": "Pending reference phases now imply the owning actor is waiting on that exact live-array field and index. All actual live instructions and dynamically entered common-runtime calls preserve this invariant from initialized arrays. A running actor is therefore available in every referenced cell. Actual selected and foreign-holder ticks lift into one live-machine trace, so Get/Load/Store finish without an all-cells-full assumption; Get retains its explicit acquisition, duplication and release ticks, and Store retains the actual atomic exchange and returned reply. Every bounded literal live program now has a constructed finite execution, with optional missing Get/Store branches and mandatory in-bounds Load. Its invariant and model derive from the same initialized runtime history. Concrete begin/idle calls and reporting are constructed, and returned report text is derived from the actual separate read replies. This is existence of a finite schedule, not a fairness theorem. The general call theorem is polymorphic in return type; the concrete unit-return and text-return corollaries are separate instantiations, while a single task driver with mixed return values still needs its uniform result encoding. External clock replies, full literal worker/commit/task PCs, source call placement, private statistics/defer/wait, resource and installer re-entry invariants, persistent marking/native heap effects, initialization/stop/exception/cleanup/drain, HOL joins, complete x64 artifact refinement and final fresh recursive audit remain open; full_port_complete remains false."
+    },
+    "rocq_mixed_live_frames_closure": {
+      "command": "Verify4130 prior source/object pairs and703 libraries, compile5 additions and kernel-check every new target; combined closure4135",
+      "exit_code": 0,
+      "log": "logs/rocq-mixed-live-frames-closure-target-kernel.log",
+      "manifest": "logs/rocq-mixed-live-frames-closure-checkpoint.json",
+      "scope": "Worker begin/idle and reporting now use one common live-runtime result type, so their actual executions inhabit the same initialized runtime. A command-bind decomposition recovers the exact original source command history and return value after the pure result embedding; no reference instruction or returned-read assumption is added. Finite live programs additionally preserve every other actor residual program, including foreign holders whose reference ticks complete while their source return instruction remains pending. Constructed complete live calls retain the actual caller scheduler, stop reference, private commit statistics and counters and every other actor control. Those equalities are derived from the chosen actual execution, not assumed for arbitrary runtime traces. Reporting yields its actual separately read summary and text in this same result type. Runtime trace composition retains every visited endpoint for provenance and receipt transport. The source task PCs must still select these calls in the literal timing/worker/commit/report order; clocks remain explicit external effects, worker private statistics remain distinct from the commit selfStats reference, actor identity remains distinct from the live display lane, and earlier-slot/resource/re-entry conditions still require a complete task invariant. Persistent marking/native heap effects, full initialization/stop/exception/cleanup/drain, HOL joins, complete x64 artifact refinement and final fresh recursive audit remain open; full_port_complete remains false."
     }
   },
   "latest_source_sha256": {
     ".gitignore": "3825cfb3882e456a024b27ef8b7ae3db89a92ee9a13c1acaa6f24dbb42c3b810",
-    "rocq/verify.sh": "80944b14408cd67012729bef58e34ac5f53a779e855b8283aa27caa99b5e541f",
-    "rocq/_CoqProject": "9257fec1401f1ac15c2c19bb82e7503bad83488e2738b68b42d4a41231a4ea0f",
+    "rocq/verify.sh": "d23036781e03e4acf5b93e34ab1134353193f958fbab352063b25ec17281ece0",
+    "rocq/_CoqProject": "71fae5b40a2d87552734e7a65d8590ba8eb3adb963512717f1c9acb74305ff46",
     "hol-light/build_foundation.sh": "e5243ecd343c6bfec2736918a9c5a7112302cc3e21e96c2b4a2dd22ef595acdd",
     "hol-light/verify.sh": "daf07f234e5d5e19c1d0fb819818c3e4fe4d93b42b0b0f1d04b38aecdcd78a61",
     "hol-light/core_audit.ml": "ff48110179e5731ae4a56aaac6aca230e27392e08b39463342a40e8dca1ea925",
@@ -17255,7 +17262,12 @@
     "rocq/AguaLHoistDepsCounted.v": "e10ca2805ecdf18edf657e3ee6e2d7d4a7534f3a47f4fa4d03ecc0fb27f923cf",
     "rocq/AguaLHoistDepsChoiceCounted.v": "ad9942460ed5246bab36cc6ebc188831bac2b3983662fdc33ac7044049478783",
     "verification/x64/checker-hoist-deps-notes-checkpoint.json": "16a296e5e47c1296c9a66f3ceecb544e199493f36ee2855a8eddedff94836746",
-    "verification/logs/checker-hoist-deps-notes-target-kernel.log": "1cb611d7581e9c55444e998ae8cd39a3208d4212219fb6634a016d27f2c9be4a"
+    "verification/logs/checker-hoist-deps-notes-target-kernel.log": "1cb611d7581e9c55444e998ae8cd39a3208d4212219fb6634a016d27f2c9be4a",
+    "rocq/SourceLiveCommandBind.v": "89e63dc9ab6c75735c9d421f11c7b2c77b0489b7c7f17d72c601df0da51c3d93",
+    "rocq/SourceLiveProgramFrames.v": "33abd2956ab10a27aa5a3a49977b00781dce803b05dead64698d4080e073e275",
+    "rocq/SourceParallelRuntimeFramedLive.v": "04e6904d334c7eabd3b7f114a797b78fbc243e6a4bef9021dacdee9792b937bb",
+    "rocq/SourceParallelRuntimeMixedLive.v": "038a5388efff54a2557fc7aad4836530b3524d5adae50fde71ef70168499d37d",
+    "rocq/SourceParallelRuntimeAppend.v": "f524a14f25dca37b3cac5deb9bc0bf05fb95f575e471ea4b47218fb894092076"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -21388,8 +21400,13 @@
     "rocq/SourceLiveProgramProgress.v": "346b73e95a45a361f402ad035d0084306f89efbdb4ee75c5d54bf97b3a62636e",
     "rocq/SourceParallelRuntimeLiveProgress.v": "2280ef82b802eff51242e6c97f99040b4b010baf6f87bd6e634077472c07ad43",
     "rocq/SourceParallelRuntimeLiteralLive.v": "5559a455c07ebbccd1fc22a9eb25ee8c464eee9e688e131714db7e155f1302e3",
-    "rocq/verify.sh": "80944b14408cd67012729bef58e34ac5f53a779e855b8283aa27caa99b5e541f",
-    "rocq/_CoqProject": "9257fec1401f1ac15c2c19bb82e7503bad83488e2738b68b42d4a41231a4ea0f"
+    "rocq/SourceLiveCommandBind.v": "89e63dc9ab6c75735c9d421f11c7b2c77b0489b7c7f17d72c601df0da51c3d93",
+    "rocq/SourceLiveProgramFrames.v": "33abd2956ab10a27aa5a3a49977b00781dce803b05dead64698d4080e073e275",
+    "rocq/SourceParallelRuntimeFramedLive.v": "04e6904d334c7eabd3b7f114a797b78fbc243e6a4bef9021dacdee9792b937bb",
+    "rocq/SourceParallelRuntimeMixedLive.v": "038a5388efff54a2557fc7aad4836530b3524d5adae50fde71ef70168499d37d",
+    "rocq/SourceParallelRuntimeAppend.v": "f524a14f25dca37b3cac5deb9bc0bf05fb95f575e471ea4b47218fb894092076",
+    "rocq/verify.sh": "d23036781e03e4acf5b93e34ab1134353193f958fbab352063b25ec17281ece0",
+    "rocq/_CoqProject": "71fae5b40a2d87552734e7a65d8590ba8eb3adb963512717f1c9acb74305ff46"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",
@@ -23389,7 +23406,7 @@
     "kernel_log_sha256": "f738b5fd4b6396170b63760aa457c2adbc91673c2d656fd543117822bf4eb6e1"
   },
   "current_checked_boundaries": {
-    "rocq_main": "logs/rocq-live-coherent-progress-closure-checkpoint.json",
+    "rocq_main": "logs/rocq-mixed-live-frames-closure-checkpoint.json",
     "hol_generated_semantics": "logs/hol-named-recursor-full-checkpoint.json",
     "hol_corrected_prelude": "logs/hol-corrected-foundation-prelude-checkpoint.json",
     "x64_generic": "x64/front-line-rec-checkpoint.json",

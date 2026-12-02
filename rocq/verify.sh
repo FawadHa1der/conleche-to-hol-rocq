@@ -4188,6 +4188,11 @@ coqc -R . ConLeche SourceLiveProgramBounds.v
 coqc -R . ConLeche SourceLiveProgramProgress.v
 coqc -R . ConLeche SourceParallelRuntimeLiveProgress.v
 coqc -R . ConLeche SourceParallelRuntimeLiteralLive.v
+coqc -R . ConLeche SourceLiveCommandBind.v
+coqc -R . ConLeche SourceLiveProgramFrames.v
+coqc -R . ConLeche SourceParallelRuntimeFramedLive.v
+coqc -R . ConLeche SourceParallelRuntimeMixedLive.v
+coqc -R . ConLeche SourceParallelRuntimeAppend.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8319,6 +8324,11 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceLiveProgramBounds \
   ConLeche.SourceLiveProgramProgress \
   ConLeche.SourceParallelRuntimeLiveProgress \
-  ConLeche.SourceParallelRuntimeLiteralLive
+  ConLeche.SourceParallelRuntimeLiteralLive \
+  ConLeche.SourceLiveCommandBind \
+  ConLeche.SourceLiveProgramFrames \
+  ConLeche.SourceParallelRuntimeFramedLive \
+  ConLeche.SourceParallelRuntimeMixedLive \
+  ConLeche.SourceParallelRuntimeAppend
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
