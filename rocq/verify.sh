@@ -4151,6 +4151,14 @@ coqc -R . ConLeche SourcePromiseResolverTickFrame.v
 coqc -R . ConLeche SourcePromiseResolverDriveFrame.v
 coqc -R . ConLeche SourcePromiseResolverFinishFrame.v
 coqc -R . ConLeche SourcePromiseInstallerComputed.v
+coqc -R . ConLeche SourceParallelCallerMachine.v
+coqc -R . ConLeche SourceParallelCallerTrace.v
+coqc -R . ConLeche SourceParallelCallerProjection.v
+coqc -R . ConLeche SourceParallelCallerHistory.v
+coqc -R . ConLeche SourceParallelCallerReceipt.v
+coqc -R . ConLeche SourceParallelCallerInstall.v
+coqc -R . ConLeche SourceParallelCallerCommit.v
+coqc -R . ConLeche SourceParallelCallerFoundation.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8245,6 +8253,14 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePromiseResolverTickFrame \
   ConLeche.SourcePromiseResolverDriveFrame \
   ConLeche.SourcePromiseResolverFinishFrame \
-  ConLeche.SourcePromiseInstallerComputed
+  ConLeche.SourcePromiseInstallerComputed \
+  ConLeche.SourceParallelCallerMachine \
+  ConLeche.SourceParallelCallerTrace \
+  ConLeche.SourceParallelCallerProjection \
+  ConLeche.SourceParallelCallerHistory \
+  ConLeche.SourceParallelCallerReceipt \
+  ConLeche.SourceParallelCallerInstall \
+  ConLeche.SourceParallelCallerCommit \
+  ConLeche.SourceParallelCallerFoundation
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

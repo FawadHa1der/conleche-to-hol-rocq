@@ -1,0 +1,128 @@
+NATIVE TOOLCHAIN The Rocq Prover, version 9.2 compiled with OCaml 5.4.1 
+PRIOR4093 source/object identities and703 exact library identities verified.
+BUILD SourceParallelCallerMachine
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceParallelCallerMachine.v"]
+EXIT 0 seconds 12.32 peakKiB 7526032 native_min_free_percentage 73
+BUILD SourceParallelCallerTrace
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceParallelCallerTrace.v"]
+EXIT 0 seconds 11.82 peakKiB 7404160 native_min_free_percentage 74
+BUILD SourceParallelCallerProjection
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceParallelCallerProjection.v"]
+EXIT 0 seconds 14.4 peakKiB 5664432 native_min_free_percentage 57
+BUILD SourceParallelCallerHistory
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceParallelCallerHistory.v"]
+File "./SourceParallelCallerHistory.v", line 29, characters 82-98:
+Error:
+In environment
+T : Type
+mode : CheckMode
+fuel : nat
+pins : list NatWfChecks.NatWfChecks.PinSet
+ds : list Declaration
+hash : Name -> nat
+parts : nat
+base : SourceDeferredBase.SourceDeferredBase.BaseIdx
+gate, jobs, stride : nat
+programs : nat -> SourceLiveCommands.SourceLiveCommands.Program T
+visits : list (SourceParallelCallerMachine.State T)
+after : SourceParallelCallerMachine.State T
+Run :
+  SourceParallelCallerMachine.Trace T mode fuel pins ds hash parts base gate
+    jobs
+    (SourceParallelCallerMachine.initial T ds hash base gate jobs stride
+       programs)
+    visits after
+effects : list (SourceParallelEffectMachine.State T)
+Effects :
+  SourceParallelEffectMachine.Trace T mode fuel pins ds hash parts base gate
+    jobs
+    (SourceParallelCallerMachine.effect T
+       (SourceParallelCallerMachine.initial T ds hash base gate jobs stride
+          programs))
+    effects (SourceParallelCallerMachine.effect T after)
+EffectMembers :
+  forall endpoint : SourceParallelCallerMachine.State T,
+  In endpoint visits ->
+  In (SourceParallelCallerMachine.effect T endpoint) effects
+schedulers : list SourceParallelEffectProjection.S.State
+Schedulers :
+  SourceParallelEffectProjection.S.Trace mode fuel pins ds hash parts base
+    gate jobs
+    (SourceParallelEffectProjection.M.shared T
+       (SourceParallelCallerMachine.effect T
+          (SourceParallelCallerMachine.initial T ds hash base gate jobs
+             stride programs)))
+    schedulers
+    (SourceParallelEffectProjection.M.shared T
+       (SourceParallelCallerMachine.effect T after))
+SchedulerMembers :
+  forall endpoint : SourceParallelEffectProjection.M.State T,
+  In endpoint effects ->
+  In (SourceParallelEffectProjection.M.shared T endpoint) schedulers
+projected : list SourcePromiseFineSchedulerTrace.G.State
+Global :
+  SourcePromiseFineSchedulerTrace.G.Trace mode fuel pins ds hash parts
+    (SourcePromiseFineSchedulerTrace.G.initial (length ds)) projected
+    (SourcePromiseFineSchedulerTrace.S.project (shared after))
+GlobalMembers :
+  forall endpoint : SourcePromiseFineSchedulerTrace.S.State,
+  In endpoint schedulers ->
+  In (SourcePromiseFineSchedulerTrace.S.project endpoint) projected
+endpoint : SourceParallelCallerMachine.State T
+Member : In endpoint visits
+Unable to unify
+ "(fix In
+     (a : SourceParallelEffectProjection.M.S.State)
+     (l : list SourceParallelEffectProjection.M.S.State) {struct l} : Prop :=
+     match l with
+     | [] => False
+     | b :: l' => b = a \/ In a l'
+     end)
+    (SourceParallelEffectProjection.M.shared T ?endpoint) schedulers"
+with
+ "(fix In
+     (a : SourcePromiseFineSchedulerTrace.S.State)
+     (l : list SourcePromiseFineSchedulerTrace.S.State) {struct l} : Prop :=
+     match l with
+     | [] => False
+     | b :: l' => b = a \/ In a l'
+     end)
+    (shared endpoint) schedulers".
+
+EXIT 1 seconds 14.91 peakKiB 7143360 native_min_free_percentage 56
+NATIVE TOOLCHAIN The Rocq Prover, version 9.2 compiled with OCaml 5.4.1 
+PRIOR4093 source/object identities and703 exact library identities verified.
+BUILD SourceParallelCallerHistory
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceParallelCallerHistory.v"]
+EXIT 0 seconds 13.36 peakKiB 5705680 native_min_free_percentage 51
+BUILD SourceParallelCallerReceipt
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceParallelCallerReceipt.v"]
+EXIT 0 seconds 15.92 peakKiB 7732240 native_min_free_percentage 45
+BUILD SourceParallelCallerInstall
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceParallelCallerInstall.v"]
+File "./SourceParallelCallerInstall.v", line 52, characters 145-146:
+Error:
+Syntax error: [ltac_use_default] expected after [tactic] (in [tactic_command]).
+
+EXIT 1 seconds 14.85 peakKiB 8749120 native_min_free_percentage 57
+NATIVE TOOLCHAIN The Rocq Prover, version 9.2 compiled with OCaml 5.4.1 
+PRIOR4093 source/object identities and703 exact library identities verified.
+BUILD SourceParallelCallerInstall
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceParallelCallerInstall.v"]
+EXIT 0 seconds 14.38 peakKiB 8833664 native_min_free_percentage 61
+BUILD SourceParallelCallerCommit
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceParallelCallerCommit.v"]
+EXIT 0 seconds 14.39 peakKiB 8563280 native_min_free_percentage 61
+BUILD SourceParallelCallerFoundation
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceParallelCallerFoundation.v"]
+EXIT 0 seconds 19.51 peakKiB 7757024 native_min_free_percentage 53
