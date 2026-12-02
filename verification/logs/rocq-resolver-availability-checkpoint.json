@@ -1,0 +1,38 @@
+{
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourcePromisePhaseAvailability",
+    "SourcePromiseSchedulerAvailability",
+    "SourceParallelRuntimeResolverAvailable",
+    "SourceParallelRuntimeStopAvailable"
+  ],
+  "files": {
+    "rocq/SourcePromisePhaseAvailability.v": "728b2b33107c002b77a862f9c27abbf732ecfc57a98d3d46c95af1a7c9576969",
+    "rocq/SourcePromiseSchedulerAvailability.v": "7a613ddaed9bc3b2fa5bb17d2f23672e53c9900eee65fbdce17fb1a3c5cb1464",
+    "rocq/SourceParallelRuntimeResolverAvailable.v": "41b944cfede38901caca43249149be41563a962e2ea34111019073fc6f46705f",
+    "rocq/SourceParallelRuntimeStopAvailable.v": "8ee9d93149797ab120607bf581bd24dda9d697eab912dba497fc2c9db6df5b9b",
+    "verification/logs/rocq-resolver-availability-native-kernel.py": "52ff04557df8cb40f390bc5f3efbc031c9cb9b26f816297fc97276e1f7ba0da5",
+    "verification/logs/rocq-resolver-availability-attempt01.json": "2fda3cca2cd3e20d919bb8a2c9fcc70577163d2c2b3162919cf6e1e058d50a04",
+    "verification/logs/rocq-resolver-availability-attempt02.json": "5c8876cfe793036b89141ffdc5079c76f26393b2dc434537d1485b45665f2077"
+  },
+  "scope": "Four modules derive resolver availability from actual initialized primitive worker execution. A worker can have an unfinished resolver only at its current Active key; own invoke/tick/return and every foreign worker step preserve this invariant. Actual scheduler publication returns only a Ready worker to Idle, preserving availability. The common runtime inherits the invariant through its checked caller/scheduler projection. stopWorkers cleanup now constructs a readable final promise array from the reached quiet worker phase and actual stop synchronization, without assuming availability separately for every promise. Full enclosing task PCs must still establish that quiet phase and select every command; contended stop synchronization, arbitrary background workers during cleanup, full initialization/phaseB, task draining, parser/cached production linkage and native refinement remain open. This is target-only checking with exact audited dependencies, not final full recursive acceptance; full_port_complete remains false.\n",
+  "full_port_complete": false,
+  "local_check_logs": {
+    "rocq-resolver-availability-firstcheck.log": "487b0c0bcf5b60dd1201e612f5ff7cb6839725bd9c6c70728c34ee7aad516d47",
+    "rocq-resolver-availability-attempt02.log": "6bbc9259d7535ea6a3b7a9a20f428271db6f21972f488772fe346861f1e84fa0",
+    "rocq-resolver-availability-attempt03.log": "1357a1524afe1e97ff614809ed7ef3d8a00af986cb2db440bdc0a5a41d2d621b",
+    "rocq-runtime-resolver-available-firstcheck.log": "cb06f7b6bb0736cee3dab53825af715cda39b160d0890864c0bd978290f08d15"
+  },
+  "failures_preserved": [
+    "Two ordinary alias-sensitive equality tactic failures; exact source/log retained before equality-transitivity repair."
+  ],
+  "audit": "All4 new modules independently kernel-checked with exact4266-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4270,
+    "new_targets": 4,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-resolver-availability-closure-checkpoint.json"
+  }
+}
