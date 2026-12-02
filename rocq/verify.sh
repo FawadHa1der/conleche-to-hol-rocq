@@ -4198,6 +4198,17 @@ coqc -R . ConLeche SourceParallelRuntimeTimedLive.v
 coqc -R . ConLeche SourceParallelRuntimeReceiptTransport.v
 coqc -R . ConLeche SourceParallelRuntimeTimedControl.v
 coqc -R . ConLeche SourceParallelRuntimeTimedComplete.v
+coqc -R . ConLeche SourceSchedulerQueueActorTraceRetained.v
+coqc -R . ConLeche SourcePromiseCallerReleaseRetained.v
+coqc -R . ConLeche SourcePromiseInstallerRetainedResources.v
+coqc -R . ConLeche SourcePromiseInstallerRetainedTail.v
+coqc -R . ConLeche SourcePromiseInstallerRetained.v
+coqc -R . ConLeche SourceParallelRetainedReceipt.v
+coqc -R . ConLeche SourceParallelRuntimeRetainedInstall.v
+coqc -R . ConLeche SourceParallelRuntimeRetainedTimedControl.v
+coqc -R . ConLeche SourceParallelRuntimeRetainedTimed.v
+coqc -R . ConLeche SourceParallelRuntimeSelfTiming.v
+coqc -R . ConLeche SourceParallelRuntimeSelfTimedComplete.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8339,6 +8350,17 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceParallelRuntimeTimedLive \
   ConLeche.SourceParallelRuntimeReceiptTransport \
   ConLeche.SourceParallelRuntimeTimedControl \
-  ConLeche.SourceParallelRuntimeTimedComplete
+  ConLeche.SourceParallelRuntimeTimedComplete \
+  ConLeche.SourceSchedulerQueueActorTraceRetained \
+  ConLeche.SourcePromiseCallerReleaseRetained \
+  ConLeche.SourcePromiseInstallerRetainedResources \
+  ConLeche.SourcePromiseInstallerRetainedTail \
+  ConLeche.SourcePromiseInstallerRetained \
+  ConLeche.SourceParallelRetainedReceipt \
+  ConLeche.SourceParallelRuntimeRetainedInstall \
+  ConLeche.SourceParallelRuntimeRetainedTimedControl \
+  ConLeche.SourceParallelRuntimeRetainedTimed \
+  ConLeche.SourceParallelRuntimeSelfTiming \
+  ConLeche.SourceParallelRuntimeSelfTimedComplete
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
