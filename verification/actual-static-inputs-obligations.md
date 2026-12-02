@@ -1107,3 +1107,168 @@ the remaining corrected-base restoration or accepted-pass graph-kit/final-fold
 proofs. The active uninitialized controller exclusions additionally include
 Native_base64_server. All 48 Linux parents and native 79117/27106/76030/47285
 remain preserved. No subsequent proof/compiler request has been made.
+
+Root independently accepted and saved the base64 endpoint as local commit
+`8b7d900f`, review SHA256
+`6388a0071b9af4aa3df5c2dd30f9001a9b83f6bd18c9c2aa9de5962fccf95c8d`.
+The next restoration is selected by actual dependencies, not contiguous module
+position. The exact catalog contains 2,790 units from corrected-base metadata,
+32 authenticated Parser lineage receipts and the sealed union, with no duplicate
+object-identity conflicts. A runtime-global-only analysis is retained as v1;
+it is insufficient for HOL quotation initialization. V2 additionally checks
+exact source-open dependencies and current source/object hashes. It orders
+nested_clause before nested_data before nested_kit and has no missing globals.
+The larger V2 closures require 1,593 missing units for all Forward17 roots,
+2,367 sealed predecessors for the fresh actual-pass endpoint, and 1,405 for
+Parser's source-selected available-entry providers. Those Parser variants are
+uncompiled, so their provider selection is conservative source evidence, not
+an alleged compiled required-global list.
+
+The minimal next slice is eleven sealed Set_model_nested* modules, 33 original
+artifacts and 22 exports, ending at C_NEST_REL_INDUCTION. It restores the first
+five Forward17 relational-model units only; the remaining 22 roots and final
+accepted-source graph/Parser proofs remain open. Selection SHA256
+`08122e49830e07cceb2c4e9f1eb32266e9aa8b2be319c80110e6eb11c8385347`
+and snapshot SHA256
+`5dce4ff16d5efcac375d7b240030357a833095dfb0461dd7d23a13afe4316a4e`
+retain exact source/object/interface and original successful theorem-marker
+provenance. The three historical whole-cohort timings are 2.55, 10.04 and 9.96
+seconds; they are references, not a measured bound for this native slice.
+
+These old objects also carry 410 interface-only CRC imports beyond the current
+expected map. Fifty-five names were never initialized in the old selected
+baseline and have no sealed object in the catalog. They are not new proof
+premises or implementations. Exact OCaml 5.4.1 primary source distinguishes
+interface CRC registration from implementation initialization; its bytecode
+implementation requirements match required-compunit and relocation globals.
+Boundary manifest SHA256
+`229090c439891d012355f616c5f736327402f0848dddfe453902f9523f3b89e6`
+records all constraints directly from the eleven sealed CMO/CMI import tables,
+checks consistency with the existing expected CRCs, and forbids every extra
+interface-only name as an initializer dependency. No draft implementation or
+CMI is imported to satisfy those names. Source-open quotation dependencies
+remain additionally enforced.
+
+Fresh admission/auditor/server sources are prepared, not compiled. Build-only
+proposal-v2 SHA256
+`5af31826ca03e7163efc9e4c544ab9d3c88ddfe6badbd71fd539eda508e45680`
+and builder SHA256
+`a1515295aa3779bd91d33d101bcec5ac594878f74aa1db73c345c5d227c49698`
+pin 1,570 inputs and require a stricter 6-GiB prelaunch after metadata reads,
+including each compiler command; runtime limits remain 30 seconds / 1 GiB /
+2 GiB plus 20%. V1 is preserved unlaunched: its limits declared 6 GiB but an
+inherited preflight default still used 3 GiB; v2 corrects the enforcement before
+any launch. All 48 Linux and four native parents remain retained. The later
+14-object/199-unit proof replay still requires a separate reviewed proposal.
+
+Follow-up metadata correction: the v2 assertion above was incomplete. Root's
+review found that its `run` default/assertion still supplied 3 GiB to the newly
+6-GiB `preflight`; it would fail before `Popen`. Both v1 and v2 remain preserved
+and unlaunched. V3 proposal SHA256
+`93bdcec2bdb81ff78e1d7bcca0a1ce889b4ee8079bb9bf4aa37537eab9b69f7b`
+and builder SHA256
+`8a855159cad4f133e0aa9755cee7043b45590d8ef4f048e80d5ab335285f8510`
+make both defaults/assertions and the sole command call site consistent at
+6 GiB, with no source, interface, proof, or runtime-guard changes. Root's
+independent static review passed 1,572 pins, all 33 original artifact identities,
+26,932 CRC comparisons, 11 modules and 22 exports. Its first explicitly granted
+execution exited before creating the build directory or any compiler: observed
+actually-free memory was 5,382,944 KiB (77% pressure free), below 6,291,456 KiB.
+The exact prelaunch observation is preserved in
+`verification/logs/hol-native-relational11-build-v3-prelaunch-stop-v1.json`
+(SHA256 `704a9f300a1ecb5a50432e40b34c83a672f0b9faee3824e2159a2db65c3ece21`).
+No proof attempt, FIFO write, or parent mutation occurred; no automatic retry.
+
+The four prerequisite modules Kit/Calls/Step/Depth are recorded in their chosen
+original receipts' `target_objects`, with exact source theorem arrays and
+successful executed log markers; they are absent from those receipts' fresh
+`module_exports` and from `bootstrap_objects`. Their existing selection flags
+were already false. Original bootstrap fields identify the retained historical
+kernel lineage, not those four units. A separate corroboration manifest checks
+all 11 modules without modifying the frozen selection:
+`verification/logs/hol-native-relational11-provenance-corroboration-v1.json`
+(SHA256 `5a0eed30a50346f01594592119e7540e3cd831fc778617c0583ade2258ff64a8`).
+The 14-object/199-unit warm runner is source-prepared only; its proposal awaits
+successful control-build outputs and separate review. Remaining Forward17 roots,
+accepted-pass graph law, native GraphRecKit, and actual declaration fold are open.
+
+The separately authorized second admission window stopped at its external
+read-only observation before invoking v3: 5,328,848 KiB actually free / 77%
+pressure free. Raw `vm_stat` and `memory_pressure -Q` output, command exit codes,
+and timestamps are saved in
+`verification/logs/hol-native-relational11-external-observation-before-v3-admission2.json`
+(SHA256 `0f20ff36dfa9a849a547d583b887a00e79c614744e89fdee4a3a16291a281d75`).
+This is explicitly an earlier external measurement, not a helper guard sample.
+No build helper, compiler, proof, or queue request was started in that window.
+
+Closure wording review: all 22 proposed relational11 exports are guarded in
+all 11 original source initializers by both `hyp th=[]` and
+`frees(concl th)=[]`, before their required unique VERIFIED markers. The frozen
+new ledger auditor checks hypotheses only; its prospective closed-export claim
+therefore additionally relies on those exact executed source guards. Source
+review `hol-native-relational11-export-closure-source-review-v1.json` SHA256
+`2a5d12a334c9a9be67a6e7290db84798bfa8b4be9d73688da56bb9dd51b0f44b`
+records every source hash, array and guard line. No relational11 replay has run.
+
+A separate read-only review parsed the exact native structural conclusion
+ledgers using the pinned serializer's byte grammar, exact typed-variable
+identity and abstraction binding. All 1,315 previously accepted native export
+conclusions (416 + 40 + 440 + 419) have no free term variables. Eleven pure
+positive/rejection decoder cases passed. Review
+`hol-native-export-free-variable-review-v2.json` SHA256
+`ceec207c699a09170eabcf2a4f2268cd87c13844bf0ca102f3cbf0ac82b66609`
+is new metadata, pending root review, not a fresh kernel replay or comparison
+with historical encoded conclusions. V1's ordinary Foundation ledger-schema
+mismatch is preserved; v2 recognizes that exact `conclusion_encoding` field
+and the later ledgers' `encoding` field. Future cohorts with weaker original
+source guards must explicitly check free variables in fresh native auditors.
+
+After a substantive native proof batch, admission window 4 observed
+7,321,520 KiB / 77% in its separate raw capture. The unchanged v3 helper then
+passed its own later admission and all three control-only compiles: 0.199,
+0.198 and 0.200 seconds, peak groups 1,504 / 3,072 / 3,232 KiB, minimum
+7,126,368 KiB. All compiler groups were empty and reaped, with no guard stop,
+cleanup signal or exception; the helper exited 0. Exact build receipt
+`hol-native-relational11-build-attempt1-checkpoint.json` SHA256
+`131df2372a9f3f480ed09242f9c2c5c3d910db5f9bb49bbad11ed7585a8afb84`
+and raw helper stdout/stderr are archived. This is a control/auditor build,
+not a proof replay or accepted relational11 endpoint.
+
+Warm proposal `hol-native-relational11-warm-proposal-v1.json` SHA256
+`b87d74c9033981cfdf4ccc4fad3e59f011b8ee287296d1e0a309a733b6be5853`
+and runner SHA256
+`e75b6a647a365c270a73f00fb800672b5907b7783a5e310214fc34a655af54f9`
+pin 1,602 inputs, 14 objects, 22 exports and the prospective 199-unit baseline.
+The request is 2,116 bytes. Complete-write, process-presence, group identity,
+cleanup and runtime guards derive unchanged from the accepted Base64 runner;
+only exact cohort/nonce/path/marker/parent substitutions differ. The old selected
+Base64 parent is 47285. The 6-GiB admission occurs after all metadata/endpoint
+reads; runtime remains 180 seconds / 1 GiB / 2 GiB actually free plus 20%.
+All 48 Linux and four prior native parents remain retained. Replay is held
+until separate independent review and explicit slot release.
+
+The reviewed relational11 replay then passed in 4.159 seconds with a 43,088-KiB
+peak and minimum 6,770,112 KiB actually free / 77% pressure free. Its complete
+2,116-byte request used five writes. The target actually exited/reaped, old
+Base64 parent47285 returned READY, and new parent77581 (birth Wed Dec 2 08:58:21
+2026) is independently verified idle at 199 units. All 22 exports and exactly
+three source axioms passed; no exception, cleanup or guard stop occurred.
+Receipt `hol-native-relational11-warm-attempt1-checkpoint.json` SHA256
+`9e1c4cc10906c83167f93ae6a16e61735b3c1369472b260db0d74b60c51aca35`
+is archived with the raw log, ledger, request, initial session, baseline and
+origin. Own read-only endpoint review SHA256
+`7b917da402ba293046b6e19b67ed919a14273c785ccf28270b039e810d08ac0c`
+checks 1,602 pins, 33 original artifacts, 14 objects, 29,564 self/import CRC
+comparisons, source-open order and all five native idle parents. Root independent
+endpoint acceptance remains pending; all 48 Linux parents remain retained.
+
+A separate structural check of this exact new 22-conclusion raw ledger also
+found zero free variables, using the same typed-binder decoder and eleven pure
+regression cases. Report `hol-native-relational11-export-free-variable-review-v1.json`
+SHA256 `8828a00e2dd6f4649c404fd18977a633f15ad8f5b02e251cd0acb51d9286cac1`
+complements the original source hyp/frees guards; the older 1,315-conclusion
+review is separate corroboration. No historical encoded-conclusion comparison
+is asserted. The replay restores only the first five Forward17 roots; remaining
+22 roots, accepted-pass graph law, actual GraphRecKit and declaration fold remain
+open. Table21 is a source/receipt candidate only (21 modules / 122 exports),
+with no live snapshot, current CRC admission, native replay or runtime bound.
