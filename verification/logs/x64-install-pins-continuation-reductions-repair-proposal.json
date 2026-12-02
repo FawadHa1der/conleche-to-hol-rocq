@@ -1,0 +1,128 @@
+{
+  "recorded_utc": "2026-12-02T22:33:24.320962+00:00",
+  "status": "source-only coherent continuation reduction repair; uncompiled",
+  "source": "rocq/AguaLPinInMeaning.v",
+  "before_source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins-firstchecks/AguaLPinInMeaning-attempt02.v",
+  "before_sha256": "0322a9bb83cf9601e75e59748bbd2fca4b71ed59cf679d67063377131e784d00",
+  "after_sha256": "9317a6681d0683d3cacf0e25a1ef34037748c6a9b490985f624a8ca24cfbc4fc",
+  "diff": "--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins-firstchecks/AguaLPinInMeaning-attempt02.v\n+++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLPinInMeaning.v\n@@ -37,13 +37,13 @@\n      rewrite Done in Body;cbn[bind]in Body;injection Body as Signal Last;subst signal last final.\n      cbn[retVal]in Returned;split;[destruct s;reflexivity|exact Returned].\n    + assert(More:Z.leb(U limit)(U base)=false)by(apply Z.leb_gt;cbn[List.length]in Range;rewrite Nat2Z.inj_succ in Range;lia).\n-     rewrite More in Body;cbn[bind]in Body;destruct Pins as[Current Rest].\n-     destruct(ld64(heap s)(tier0 128)base)as[value|error]eqn:Read;cbn[bind]in Body;[|discriminate].\n+     rewrite More in Body;cbn[step evalC evalCmp evalE evalBin evalArgs bind initial heap locals localsInit nth]in Body;destruct Pins as[Current Rest].\n+     destruct(ld64(heap s)(tier0 128)base)as[value|error]eqn:Read;cbn[step evalC evalCmp evalE evalBin evalArgs bind initial heap locals localsInit nth]in Body;[|discriminate].\n      pose proof(front_id_ld64 _ _ _ _ Read)as Value;subst value;unfold NamePinAt in Current.\n      rewrite(PinReads base)in Body.\n      rewrite(comparison graph before _ key current name Stores Closed Current Key)in Body.\n      rewrite(name_comparison_symmetric current name)in Body.\n-     cbn[Syntax.Name_mem];destruct(Syntax.Name_eqb name current)eqn:Equal;cbn[orb bind]in Body|-*.\n+     cbn[Syntax.Name_mem];destruct(Syntax.Name_eqb name current)eqn:Equal;cbn[orb step evalC evalCmp evalE evalBin evalArgs bind initial heap locals localsInit nth]in Body|-*.\n      * injection Body as Signal Last;subst signal last final;cbn[retVal]in Returned.\n        split;[destruct s;reflexivity|exact Returned].\n      * assert(Advance:U(add base(W 1))=U base+1).\n@@ -55,7 +55,7 @@\n        assert(Remaining:U limit=U(add base(W 1))+Z.of_nat(List.length rest)).\n        { rewrite Advance;cbn[List.length]in Range;rewrite Nat2Z.inj_succ in Range;lia. }\n        destruct(IH before graph initial key name(add base(W 1))limit rest returned after Stores Closed Key Rest PinReads Remaining Call)\n-         as[After Values];subst after returned;cbn[setLocs setLoc heap locals Nat.eqb hd tl]in Body.\n+         as[After Values];subst after returned;cbn[step evalC evalCmp evalE evalBin evalArgs bind initial heap locals localsInit nth setLocs setLoc Nat.eqb hd tl]in Body.\n        injection Body as Signal Last;subst signal last final;cbn[retVal]in Returned.\n        split;[destruct s;reflexivity|exact Returned].\n Qed.\n",
+  "outside_proof_blocks_byte_identical": true,
+  "all_statements_premises_definitions_and_code_bindings_unchanged": true,
+  "diagnosis": "Attempt02 passed the initialized/range-empty path, then failed at the nonempty load-error elimination because the next source Seq/Ite continuation remained unreduced. Explicitly reduce the same fixed interpreter operations after the nonempty-range decision, after the physical load result, after the source-name match decision, and after the recursive return/local update. U/W/add/eqb/ld64/exec/invoke remain opaque. This source-only analysis is not a checked proof.",
+  "generator_change": "None: AguaLPinInMeaning is a manually authored generic proof. All7 generated bindings/generators are unchanged.",
+  "unchanged_other_sources": {
+    "AguaLPinInCode": "1e2dd3c8f96385931222c621535ed8e0d7d7c756585a6cd739987c1e61fff8c3",
+    "AguaLRomNamesRange": "241c3030e5a8dbc0849ce9190fa2dc3956a0697a634631bd0dd4a4459863c3ea",
+    "AguaCheckerPinInMeaning": "2603b215755115bcfee35eedb0039c63cd2f75af55d73a329dd2120457269371",
+    "AguaLInstallNameMask": "156113ebdfc64be9447e65405b69421a319d5a04cbeed2ce25810297e905fe8b",
+    "AguaCheckerInstallEntryArrayFrame": "861a5c5d624955a77d8af5a6468945d8d147d6d7114cb302d69c3a70f2e09a4d",
+    "AguaCheckerPrepareReservedFrame": "f6eda44f447b71a16beba60c79e70c1ec7d15993797dd2612f20f0dcb37ee550",
+    "AguaLRomNamesReadFrame": "20893d971648c4d1b04c0ec95c419c64c3470e8a3cb9d353ed04e9296326eaa7",
+    "AguaCheckerPrepareCompletePins": "045e1c751a459e1b5531a51b94dcfce1533b362fc4bab318fc025b61239a1b02",
+    "AguaCheckerInstallStepPrefixFrame": "861a624ef51bc1b6481553047262f965060228000db7fa9132df6215c838cd49",
+    "AguaLInstallRowName": "33f8d70969345516b35d0e7f7750cbb6123f5acef58b2213f72df1665248389a",
+    "AguaCheckerEntryPreparedPins": "9b856118f6c8442c9dfaf8f42364c8fc793ae6d443a8745353077233b2d72205",
+    "AguaCheckerEntryPreparedAcceptedPins": "317cdae7c6327d75fe5be94ec3df27051db521c269507c43edfc64a3f3485c90"
+  },
+  "unchanged_generators": {
+    "pin_in_meaning_checker.py": "46feb1ef819db66059e637a44e97843bc4103844e44aacf99078d00e79c4c33b",
+    "install_entry_array_frame_checker.py": "b1af13b006a2bc41d5df18b13e4122587ef594003f08f6bd3bc59073d6ea2d1b",
+    "prepare_reserved_frame_checker.py": "edebd91f26371878238fcad51d7281401d80373d6716edf12d934fceb6c7324f",
+    "prepare_complete_pins_checker.py": "2ba3528ebb01f110b973495925d3622ebae69c156819d553529c48ceb84bda77",
+    "install_step_prefix_frame_checker.py": "28d8db91a22d1208110943568047bf3d6bf5902a2b3629d51dbb710cc84036d1",
+    "entry_prepared_pins_checker.py": "bf5877c80a60b892791810d7d7b2394f8f230da106220a6007a48cb3375c658f",
+    "entry_prepared_accepted_pins_checker.py": "cbabb5027d691aeeaa1475d6636f851d3d807cc4c63ee85c59d897b2851587af"
+  },
+  "preserved_failure_artifacts": {
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins-firstchecks/AguaLPinInMeaning-attempt01.v": "4e4bbbf9c3dbb3f7cf1c782658b63e189e5bf82bc9ba8a41afa412ae8c3348f5",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins-firstchecks/AguaLPinInMeaning-attempt01.log": "7523971d42e15c5903264efc3234f1b18c35c17458d8fd4922019c4209c2ce1c",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins-firstchecks/AguaLPinInMeaning-attempt01.json": "599b8b9160b9b338185f8fa299944fb1491492242b2380cb093b2c9c206fca1a",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins-firstchecks/prelaunch-observations/AguaLPinInMeaning-sample001.json": "61d94a0115996e5d9e4df867a5d40b60980781f7af20615347715365e3fa14ac",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins-firstchecks/AguaLPinInMeaning-attempt02.v": "0322a9bb83cf9601e75e59748bbd2fca4b71ed59cf679d67063377131e784d00",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins-firstchecks/AguaLPinInMeaning-attempt02.log": "69fcb6a47679221744f96ab61c1603eccd7f266c9c243a7fe5db90490aff4788",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins-firstchecks/AguaLPinInMeaning-attempt02.json": "9c5bfb5595006a533c433828fa28680e4c5704d5bb94283241fe8a55ae53a0b9",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins-firstchecks/prelaunch-observations/AguaLPinInMeaning-sample002.json": "6591f561dc240755ef3dc7ff06a2dfa85b74982675a9ea51203e49d4e383ab90"
+  },
+  "successful_prior_target": {
+    "module": "AguaLPinInCode",
+    "source_sha256": "1e2dd3c8f96385931222c621535ed8e0d7d7c756585a6cd739987c1e61fff8c3",
+    "object_sha256": "da6a4bfb088328a9d9581462771a4ae82fa939531f8d6dc88389a59eb1ecd5f3",
+    "receipt_sha256": "6157d7d9251187a1939eed5ac389eefee345fa250ecb8f9431817188861d7c53",
+    "preserved_pair_directory": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins-firstchecks/passed-AguaLPinInCode-attempt01"
+  },
+  "original_source_plan": "/tmp/x64-install-pins-firstcheck-source-plan.json",
+  "original_source_plan_sha256": "6a2fff85b2e993f46f5c2ae1fa0db52a698c346ef313f773d938e8d309e37581",
+  "original_firstcheck_proposal": "/tmp/x64-install-pins-native-firstcheck-proposal.json",
+  "original_firstcheck_proposal_sha256": "b2b694a1b12820fda6f19c6d6be570ab5a951d975a93f2468a629bfb8b0ee6b4",
+  "helper": "/tmp/x64-install-pins-native-firstcheck.py",
+  "helper_sha256": "8f63e14ac91e67622e4b2996c8de27da57ef9ec56b572761ff10b4037eb69026",
+  "unchanged_guards": {
+    "seconds": 45,
+    "rss_kib": 1258291,
+    "host_actually_free_kib": 2097152,
+    "host_memory_free_percentage": 20,
+    "sampling_seconds": 0.05
+  },
+  "remaining_targets": [
+    "AguaLPinInMeaning",
+    "AguaLRomNamesRange",
+    "AguaCheckerPinInMeaning",
+    "AguaLInstallNameMask",
+    "AguaCheckerInstallEntryArrayFrame",
+    "AguaCheckerPrepareReservedFrame",
+    "AguaLRomNamesReadFrame",
+    "AguaCheckerPrepareCompletePins",
+    "AguaCheckerInstallStepPrefixFrame",
+    "AguaLInstallRowName",
+    "AguaCheckerEntryPreparedPins",
+    "AguaCheckerEntryPreparedAcceptedPins"
+  ],
+  "command": [
+    "python3",
+    "/tmp/x64-install-pins-native-firstcheck.py",
+    "--compile",
+    "AguaLPinInMeaning",
+    "AguaLRomNamesRange",
+    "AguaCheckerPinInMeaning",
+    "AguaLInstallNameMask",
+    "AguaCheckerInstallEntryArrayFrame",
+    "AguaCheckerPrepareReservedFrame",
+    "AguaLRomNamesReadFrame",
+    "AguaCheckerPrepareCompletePins",
+    "AguaCheckerInstallStepPrefixFrame",
+    "AguaLInstallRowName",
+    "AguaCheckerEntryPreparedPins",
+    "AguaCheckerEntryPreparedAcceptedPins"
+  ],
+  "fresh_admission_required": {
+    "actually_free_kib": 3355443,
+    "memory_free_percentage": 20
+  },
+  "next_failed_target_attempt": 3,
+  "next_failed_target_admission_sample": 3,
+  "stop_on_first_failure": true,
+  "automatic_retry": false,
+  "no_Docker_action": true,
+  "compiler_launched_for_repair": false,
+  "full_port_complete": false,
+  "supersedes_repair_proposal": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-install-pins-loop-guard-reduction-repair-proposal.json",
+  "supersedes_repair_proposal_sha256": "bfe454d08b92af8cb84eaaba16705cfaa40f8576e1710112dfa73e7bfb820b2c",
+  "exact_replacements": [
+    {
+      "before": "rewrite More in Body;cbn[bind]in Body;destruct Pins",
+      "after": "rewrite More in Body;cbn[step evalC evalCmp evalE evalBin evalArgs bind initial heap locals localsInit nth]in Body;destruct Pins"
+    },
+    {
+      "before": "eqn:Read;cbn[bind]in Body;[|discriminate].",
+      "after": "eqn:Read;cbn[step evalC evalCmp evalE evalBin evalArgs bind initial heap locals localsInit nth]in Body;[|discriminate]."
+    },
+    {
+      "before": "eqn:Equal;cbn[orb bind]in Body|-*.",
+      "after": "eqn:Equal;cbn[orb step evalC evalCmp evalE evalBin evalArgs bind initial heap locals localsInit nth]in Body|-*."
+    },
+    {
+      "before": "as[After Values];subst after returned;cbn[setLocs setLoc heap locals Nat.eqb hd tl]in Body.",
+      "after": "as[After Values];subst after returned;cbn[step evalC evalCmp evalE evalBin evalArgs bind initial heap locals localsInit nth setLocs setLoc Nat.eqb hd tl]in Body."
+    }
+  ]
+}

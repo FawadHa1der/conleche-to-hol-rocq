@@ -1,0 +1,134 @@
+{
+  "recorded_utc": "2026-12-02T22:36:20.488068+00:00",
+  "status": "source/generator list-append qualification repair; uncompiled",
+  "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins-generated/AguaCheckerPinInMeaning.v",
+  "source_before": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins-firstchecks/list-append-repair-original/AguaCheckerPinInMeaning.v",
+  "source_before_sha256": "2603b215755115bcfee35eedb0039c63cd2f75af55d73a329dd2120457269371",
+  "source_after_sha256": "ee4f8d738efaba0658feb759a090648a79d91211ed4bead537b44d99ab7e9a5c",
+  "generator": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/x64/pin_in_meaning_checker.py",
+  "generator_before": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins-firstchecks/list-append-repair-original/pin_in_meaning_checker.py",
+  "generator_before_sha256": "46feb1ef819db66059e637a44e97843bc4103844e44aacf99078d00e79c4c33b",
+  "generator_after_sha256": "8484b4a0bd2f96d591757df2b7f181a4000ecaf6eb8e93abcbaf0932d0819b19",
+  "exact_old": "CoreNative.CoreNative.natOpNames++CoreNative.CoreNative.natDivModNames",
+  "exact_new": "List.app CoreNative.CoreNative.natOpNames CoreNative.CoreNative.natDivModNames",
+  "replacement_count_per_file": 3,
+  "source_diff": "--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins-firstchecks/list-append-repair-original/AguaCheckerPinInMeaning.v\n+++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins-generated/AguaCheckerPinInMeaning.v\n@@ -13,7 +13,7 @@\n Theorem checker_pin_in_lookup:lookup AguaCheckerSourceProgram \"pin_in\"=Some exactPinIn.\n Proof. rewrite <-checker_pin_in_definition;vm_compute;reflexivity. Qed.\n Theorem checker_nat_install_pin_names:\n- firstn 15(skipn 14 checkerReservedPrimaryNames)=CoreNative.CoreNative.natOpNames++CoreNative.CoreNative.natDivModNames.\n+ firstn 15(skipn 14 checkerReservedPrimaryNames)=List.app CoreNative.CoreNative.natOpNames CoreNative.CoreNative.natDivModNames.\n Proof. vm_compute;reflexivity. Qed.\n Theorem checker_reduce_install_pin_names:\n  firstn 2(skipn 43 checkerReservedPrimaryNames)=SourceTrustStage.SourceTrustStage.reduceOpNames.\n@@ -30,9 +30,9 @@\n  intros Stores Closed Key Pins PinReads Run.\n  pose proof(AguaLRomNamesRange.slice before(W 1)checkerReservedPrimaryNames 14 15 Pins)as Slice.\n  rewrite checker_nat_install_pin_names in Slice.\n- change(NamesPinned before(W 15)(CoreNative.CoreNative.natOpNames++CoreNative.CoreNative.natDivModNames))in Slice.\n+ change(NamesPinned before(W 15)(List.app CoreNative.CoreNative.natOpNames CoreNative.CoreNative.natDivModNames))in Slice.\n  destruct(AguaLPinInMeaning.execution_from AguaCheckerSourceProgram fuel checker_pin_in_lookup before graph s key name(W 15)(W 30)\n-  (CoreNative.CoreNative.natOpNames++CoreNative.CoreNative.natDivModNames)values final Stores Closed Key Slice PinReads\n+  (List.app CoreNative.CoreNative.natOpNames CoreNative.CoreNative.natDivModNames)values final Stores Closed Key Slice PinReads\n   ltac:(vm_compute;reflexivity)Run)as[Final Values].\n  rewrite AguaLRomNamesRange.member_append in Values;split;assumption.\n Qed.\n",
+  "generator_diff": "--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins-firstchecks/list-append-repair-original/pin_in_meaning_checker.py\n+++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/x64/pin_in_meaning_checker.py\n@@ -31,7 +31,7 @@\n Theorem checker_pin_in_lookup:lookup AguaCheckerSourceProgram \"pin_in\"=Some exactPinIn.\n Proof. rewrite <-checker_pin_in_definition;vm_compute;reflexivity. Qed.\n Theorem checker_nat_install_pin_names:\n- firstn 15(skipn 14 checkerReservedPrimaryNames)=CoreNative.CoreNative.natOpNames++CoreNative.CoreNative.natDivModNames.\n+ firstn 15(skipn 14 checkerReservedPrimaryNames)=List.app CoreNative.CoreNative.natOpNames CoreNative.CoreNative.natDivModNames.\n Proof. vm_compute;reflexivity. Qed.\n Theorem checker_reduce_install_pin_names:\n  firstn 2(skipn 43 checkerReservedPrimaryNames)=SourceTrustStage.SourceTrustStage.reduceOpNames.\n@@ -48,9 +48,9 @@\n  intros Stores Closed Key Pins PinReads Run.\n  pose proof(AguaLRomNamesRange.slice before(W 1)checkerReservedPrimaryNames 14 15 Pins)as Slice.\n  rewrite checker_nat_install_pin_names in Slice.\n- change(NamesPinned before(W 15)(CoreNative.CoreNative.natOpNames++CoreNative.CoreNative.natDivModNames))in Slice.\n+ change(NamesPinned before(W 15)(List.app CoreNative.CoreNative.natOpNames CoreNative.CoreNative.natDivModNames))in Slice.\n  destruct(AguaLPinInMeaning.execution_from AguaCheckerSourceProgram fuel checker_pin_in_lookup before graph s key name(W 15)(W 30)\n-  (CoreNative.CoreNative.natOpNames++CoreNative.CoreNative.natDivModNames)values final Stores Closed Key Slice PinReads\n+  (List.app CoreNative.CoreNative.natOpNames CoreNative.CoreNative.natDivModNames)values final Stores Closed Key Slice PinReads\n   ltac:(vm_compute;reflexivity)Run)as[Final Values].\n  rewrite AguaLRomNamesRange.member_append in Values;split;assumption.\n Qed.\n",
+  "generated_command": [
+    "python3",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/x64/pin_in_meaning_checker.py",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins-list-append-repair-generated"
+  ],
+  "generated_output": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins-list-append-repair-generated/AguaCheckerPinInMeaning.v",
+  "generated_output_sha256": "ee4f8d738efaba0658feb759a090648a79d91211ed4bead537b44d99ab7e9a5c",
+  "typed_intent": "Concatenate the list Name values CoreNative.natOpNames and CoreNative.natDivModNames, preserving their order. Original ++ resolves to string append under the latest string_scope and was ill-typed; List.app explicitly selects the intended list operation. No names, ranges, premises, code binding or proof tactics changed.",
+  "same_cohort_append_review": {
+    "AguaCheckerPrepareCompletePins": "Existing explicit Open Scope list_scope after string_scope; prefix/suffix list Declaration typed. No edit.",
+    "AguaCheckerEntryPreparedPins": "Existing explicit Open Scope list_scope after string_scope; st_decls lists typed. No edit.",
+    "other_modules": "No other unqualified ++ in remaining/manual cohort."
+  },
+  "unchanged_other_sources": {
+    "AguaLPinInCode": "1e2dd3c8f96385931222c621535ed8e0d7d7c756585a6cd739987c1e61fff8c3",
+    "AguaLPinInMeaning": "9317a6681d0683d3cacf0e25a1ef34037748c6a9b490985f624a8ca24cfbc4fc",
+    "AguaLRomNamesRange": "241c3030e5a8dbc0849ce9190fa2dc3956a0697a634631bd0dd4a4459863c3ea",
+    "AguaLInstallNameMask": "156113ebdfc64be9447e65405b69421a319d5a04cbeed2ce25810297e905fe8b",
+    "AguaCheckerInstallEntryArrayFrame": "861a5c5d624955a77d8af5a6468945d8d147d6d7114cb302d69c3a70f2e09a4d",
+    "AguaCheckerPrepareReservedFrame": "f6eda44f447b71a16beba60c79e70c1ec7d15993797dd2612f20f0dcb37ee550",
+    "AguaLRomNamesReadFrame": "20893d971648c4d1b04c0ec95c419c64c3470e8a3cb9d353ed04e9296326eaa7",
+    "AguaCheckerPrepareCompletePins": "045e1c751a459e1b5531a51b94dcfce1533b362fc4bab318fc025b61239a1b02",
+    "AguaCheckerInstallStepPrefixFrame": "861a624ef51bc1b6481553047262f965060228000db7fa9132df6215c838cd49",
+    "AguaLInstallRowName": "33f8d70969345516b35d0e7f7750cbb6123f5acef58b2213f72df1665248389a",
+    "AguaCheckerEntryPreparedPins": "9b856118f6c8442c9dfaf8f42364c8fc793ae6d443a8745353077233b2d72205",
+    "AguaCheckerEntryPreparedAcceptedPins": "317cdae7c6327d75fe5be94ec3df27051db521c269507c43edfc64a3f3485c90"
+  },
+  "unchanged_other_generators": {
+    "install_entry_array_frame_checker.py": "b1af13b006a2bc41d5df18b13e4122587ef594003f08f6bd3bc59073d6ea2d1b",
+    "prepare_reserved_frame_checker.py": "edebd91f26371878238fcad51d7281401d80373d6716edf12d934fceb6c7324f",
+    "prepare_complete_pins_checker.py": "2ba3528ebb01f110b973495925d3622ebae69c156819d553529c48ceb84bda77",
+    "install_step_prefix_frame_checker.py": "28d8db91a22d1208110943568047bf3d6bf5902a2b3629d51dbb710cc84036d1",
+    "entry_prepared_pins_checker.py": "bf5877c80a60b892791810d7d7b2394f8f230da106220a6007a48cb3375c658f",
+    "entry_prepared_accepted_pins_checker.py": "cbabb5027d691aeeaa1475d6636f851d3d807cc4c63ee85c59d897b2851587af"
+  },
+  "successful_prior_targets": {
+    "AguaLPinInCode": {
+      "source_sha256": "1e2dd3c8f96385931222c621535ed8e0d7d7c756585a6cd739987c1e61fff8c3",
+      "object_sha256": "da6a4bfb088328a9d9581462771a4ae82fa939531f8d6dc88389a59eb1ecd5f3",
+      "receipt": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins-firstchecks/AguaLPinInCode-attempt01.json",
+      "receipt_sha256": "6157d7d9251187a1939eed5ac389eefee345fa250ecb8f9431817188861d7c53",
+      "preserved_pair_directory": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins-firstchecks/passed-AguaLPinInCode-attempt01"
+    },
+    "AguaLPinInMeaning": {
+      "source_sha256": "9317a6681d0683d3cacf0e25a1ef34037748c6a9b490985f624a8ca24cfbc4fc",
+      "object_sha256": "70dd38ce471585ce324d58713cafae31b112bea4cea6b46b07556bc72265a5db",
+      "receipt": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins-firstchecks/AguaLPinInMeaning-attempt03.json",
+      "receipt_sha256": "1b6e7d9bb3a1a780ccc87664cb7582d860695a0100ad408aa484d0763821f6e6",
+      "preserved_pair_directory": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins-firstchecks/passed-AguaLPinInMeaning-attempt03"
+    },
+    "AguaLRomNamesRange": {
+      "source_sha256": "241c3030e5a8dbc0849ce9190fa2dc3956a0697a634631bd0dd4a4459863c3ea",
+      "object_sha256": "7f978d5433f08013b2ef3f3a72e9daf8c8404b7827122dfafabd9366f6d39a86",
+      "receipt": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins-firstchecks/AguaLRomNamesRange-attempt01.json",
+      "receipt_sha256": "b90820ab6bf0c52b7d9b0159b85b1339c77f767fcd2d23a4af493c16a00756a3",
+      "preserved_pair_directory": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins-firstchecks/passed-AguaLRomNamesRange-attempt01"
+    }
+  },
+  "preserved_failure_artifacts": {
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins-firstchecks/AguaCheckerPinInMeaning-attempt01.v": "2603b215755115bcfee35eedb0039c63cd2f75af55d73a329dd2120457269371",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins-firstchecks/AguaCheckerPinInMeaning-attempt01.log": "dc532bf5543b0ee49ac5bca067e5fa7d216372a8789b647947cd20f46bf753dc",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins-firstchecks/AguaCheckerPinInMeaning-attempt01.json": "0b1c73b06cff77be6614fdf8c1b39b166c0d213b9577cc910e7c2254778191ee",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins-firstchecks/prelaunch-observations/AguaCheckerPinInMeaning-sample001.json": "0b7ee608eaa14ba8df52f496f2f62256aad9961d75a0f95cd02b6aa2b2135445"
+  },
+  "prior_proof_repair_proposal": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-install-pins-continuation-reductions-repair-proposal.json",
+  "prior_proof_repair_proposal_sha256": "f15520f20f1c96f70c77f25b680b98269685f68e651ebf0b666879e49277862d",
+  "original_source_plan": "/tmp/x64-install-pins-firstcheck-source-plan.json",
+  "original_source_plan_sha256": "6a2fff85b2e993f46f5c2ae1fa0db52a698c346ef313f773d938e8d309e37581",
+  "original_firstcheck_proposal": "/tmp/x64-install-pins-native-firstcheck-proposal.json",
+  "original_firstcheck_proposal_sha256": "b2b694a1b12820fda6f19c6d6be570ab5a951d975a93f2468a629bfb8b0ee6b4",
+  "helper": "/tmp/x64-install-pins-native-firstcheck.py",
+  "helper_sha256": "8f63e14ac91e67622e4b2996c8de27da57ef9ec56b572761ff10b4037eb69026",
+  "unchanged_guards": {
+    "seconds": 45,
+    "rss_kib": 1258291,
+    "host_actually_free_kib": 2097152,
+    "host_memory_free_percentage": 20,
+    "sampling_seconds": 0.05
+  },
+  "remaining_targets": [
+    "AguaCheckerPinInMeaning",
+    "AguaLInstallNameMask",
+    "AguaCheckerInstallEntryArrayFrame",
+    "AguaCheckerPrepareReservedFrame",
+    "AguaLRomNamesReadFrame",
+    "AguaCheckerPrepareCompletePins",
+    "AguaCheckerInstallStepPrefixFrame",
+    "AguaLInstallRowName",
+    "AguaCheckerEntryPreparedPins",
+    "AguaCheckerEntryPreparedAcceptedPins"
+  ],
+  "command": [
+    "python3",
+    "/tmp/x64-install-pins-native-firstcheck.py",
+    "--compile",
+    "AguaCheckerPinInMeaning",
+    "AguaLInstallNameMask",
+    "AguaCheckerInstallEntryArrayFrame",
+    "AguaCheckerPrepareReservedFrame",
+    "AguaLRomNamesReadFrame",
+    "AguaCheckerPrepareCompletePins",
+    "AguaCheckerInstallStepPrefixFrame",
+    "AguaLInstallRowName",
+    "AguaCheckerEntryPreparedPins",
+    "AguaCheckerEntryPreparedAcceptedPins"
+  ],
+  "fresh_admission_required": {
+    "actually_free_kib": 3355443,
+    "memory_free_percentage": 20
+  },
+  "next_failed_target_attempt": 2,
+  "next_failed_target_admission_sample": 2,
+  "stop_on_first_failure": true,
+  "automatic_retry": false,
+  "no_Docker_action": true,
+  "compiler_launched_for_repair": false,
+  "full_port_complete": false
+}

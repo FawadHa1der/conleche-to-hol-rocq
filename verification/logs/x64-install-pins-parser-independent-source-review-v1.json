@@ -1,0 +1,642 @@
+{
+  "status": "independent read-only source review complete; no source-level fidelity blocker found; no compiler/proof acceptance",
+  "reviewer_agent": "parser_port_resume2",
+  "source_plan": {
+    "path": "/tmp/x64-install-pins-firstcheck-source-plan.json",
+    "sha256": "6a2fff85b2e993f46f5c2ae1fa0db52a698c346ef313f773d938e8d309e37581"
+  },
+  "proposal": {
+    "path": "/tmp/x64-install-pins-native-firstcheck-proposal.json",
+    "sha256": "b2b694a1b12820fda6f19c6d6be570ab5a951d975a93f2468a629bfb8b0ee6b4"
+  },
+  "reproduction_script": {
+    "path": "/tmp/x64-install-pins-parser-source-review-v1.py",
+    "sha256": "73b350d6e98a95dc8e0f0375b5a6b1a0565a0ea7ee75dec1d25a51fb836929d9",
+    "source_text": "from pathlib import Path\nimport hashlib, json, re, subprocess, sys, tempfile\n\nsys.dont_write_bytecode = True\nR = Path('/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port')\nN = R.parent / '.proof-native'\nG = R / 'verification/x64'\nsys.path.insert(0, str(G))\nfrom embed_checker import read_program\nfrom front_parameter_frame_checker import children\n\ndef sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()\nplan = Path('/tmp/x64-install-pins-firstcheck-source-plan.json')\nproposal = Path('/tmp/x64-install-pins-native-firstcheck-proposal.json')\nassert sha(plan) == '6a2fff85b2e993f46f5c2ae1fa0db52a698c346ef313f773d938e8d309e37581'\nassert sha(proposal) == 'b2b694a1b12820fda6f19c6d6be570ab5a951d975a93f2468a629bfb8b0ee6b4'\ns = json.loads(plan.read_text())\nsource = R / 'con-agua-hol-light/artifact/staged/checker.prog'\nassert sha(source) == '80d245634197fc34ed64228ed34f90619e3df50cd3133399542fff8a8a80c789'\nfor name, h in s['source_hashes'].items():\n    assert sha(Path(s['original_sources']) / (name + '.v')) == h\n    selected = Path(s['generated']) if name.startswith('AguaChecker') else R / 'rocq'\n    assert sha(selected / (name + '.v')) == h\nfor name, h in s['generator_hashes'].items(): assert sha(G / name) == h\nreproduction = {}\nwith tempfile.TemporaryDirectory(prefix='x64-install-pins-parser-review-', dir='/tmp') as tmp:\n    for gen in s['generators']:\n        r = subprocess.run([sys.executable, '-B', str(G / gen), tmp], capture_output=True, text=True, check=True)\n        reproduction[gen] = {'exit_code': r.returncode, 'stdout': r.stdout, 'stderr': r.stderr}\n    for name, h in s['source_hashes'].items():\n        if name.startswith('AguaChecker'): assert sha(Path(tmp) / (name + '.v')) == h\n_, functions = read_program(source)\nbodies = {x[0]: x[3] for x in functions}\nassert len(bodies) == len(functions)\nindices = {name: next(i for i, f in enumerate(functions) if f[0] == name)\n           for name in ['pin_in', 'install_step', 'install_step_go', 'prepare_prelude', 'check_a', 'and_pin_ok']}\nassert indices['pin_in'] == 1295 and indices['install_step'] == 804\n\ndef walk(x):\n    if isinstance(x, list) and x:\n        yield x\n        for a in x[1:]: yield from walk(a)\n\ndef closure(roots):\n    seen, pending = set(roots), list(roots)\n    while pending:\n        for name in children(bodies[pending.pop()]):\n            assert name in bodies\n            if name not in seen:\n                seen.add(name)\n                pending.append(name)\n    return sorted(seen)\n\ndef dest_array(x):\n    if x[0] in ['s64', 's64t', 's32t']: return int(x[1])\n    if x[0] in ['cp64', 'cp8w']:\n        assert x[1][0] in ['wp', 'wt']\n        return int(x[1][1])\n    return None\n\nentry = closure(['tbl_cnt', 'flush_caches', 'scratch_enter', 'iw_reset'])\nprep = closure(['prepare_prelude'])\nfor filename, label, expected in [\n    ('AguaCheckerInstallEntryArrayFrame.v', 'checkerInstallEntryFrameNames', entry),\n    ('AguaCheckerPrepareReservedFrame.v', 'checkerPrepareReservedFrameNames', prep)]:\n    text = (Path(s['generated']) / filename).read_text()\n    actual = re.findall(r'\"([^\"]*)\"', re.search(r'Definition ' + label + r':=\\[(.*?)\\]\\.', text).group(1))\n    assert actual == expected\nentrywrites = [{'function': n, 'operation': x[0], 'array': dest_array(x)}\n               for n in entry for x in walk(bodies[n]) if dest_array(x) is not None]\nprepwrites = [{'function': n, 'operation': x[0], 'array': dest_array(x)}\n              for n in prep for x in walk(bodies[n]) if dest_array(x) is not None]\nassert not any(x['array'] in [67, 128] for x in entrywrites)\nassert not any(x['array'] == 128 for x in prepwrites)\ncontrolwrites = [{'function': n, 'operation': x[0], 'index': x[2]}\n                 for n in prep for x in walk(bodies[n]) if dest_array(x) == 1]\n\ndef safe_index(x):\n    if x[0] == 'c': return int(x[1]) != 1\n    if x[:2] == ['b', 'add'] and x[2][0] == 'c' and x[3][:2] == ['b', 'and'] and x[3][3] == ['c', '1']:\n        b = int(x[2][1])\n        return (1 < b or b + 1 < 1) and b + 1 < 2**64\n    return False\n\nassert all(x['operation'] == 's64' and safe_index(x['index']) for x in controlwrites)\ninstall = bodies['install_step_go']\npincalls = [x for x in walk(install) if x[0] == 'call' and x[2] == 'pin_in']\nassert [x[3] for x in pincalls] == [[['v', '3'], ['c', '15'], ['c', '30']], [['v', '3'], ['c', '44'], ['c', '46']]]\nmask = [x for x in walk(install) if x[:2] == ['b', 'and']]\nassert len(mask) == 1 and mask[0][3] == ['c', '4294967295']\ntext = (N / 'x64-ground-loop-work/AguaCheckerReservedNameValues.v').read_text()\nsegment = text.split('Definition checkerReservedPrimaryNames:list Syntax.Name:=[', 1)[1].split('].\\n', 1)[0]\nterms, depth, start = [], 0, 0\nfor i, c in enumerate(segment):\n    if c in '([': depth += 1\n    elif c in ')]': depth -= 1\n    elif c == ';' and depth == 0:\n        terms.append(segment[start:i])\n        start = i + 1\nterms.append(segment[start:])\nnames = ['.'.join(''.join(chr(int(n)) for n in re.findall(r'(\\d+)%nat', chunk))\n                  for chunk in re.findall(r'\\[([^\\]]*)\\]', term)) for term in terms]\nexpectednat = ['Nat.' + x for x in ['pred', 'add', 'sub', 'mul', 'pow', 'beq', 'ble', 'div', 'mod', 'gcd', 'land', 'lor', 'xor', 'shiftLeft', 'shiftRight']]\nassert len(names) == 51 and names[14:29] == expectednat\nassert names[43:45] == ['Lean.reduceNat', 'Lean.reduceBool']\nassert [names[i - 1] for i in [12, 49, 50]] == ['And', 'And.intro', 'And.rec']\nraw = {\n    'status': 'independent source observations and exact reproduction only; no compiler or proof executed',\n    'review_script_sha256': sha(__file__), 'plan_sha256': sha(plan), 'proposal_sha256': sha(proposal),\n    'source_program_sha256': sha(source), 'source_hashes': s['source_hashes'], 'generator_hashes': s['generator_hashes'],\n    'reproduction': reproduction, 'function_indices': indices, 'entry_call_closure': entry, 'prepare_call_closure': prep,\n    'entry_written_arrays': sorted({x['array'] for x in entrywrites}), 'prepare_written_arrays': sorted({x['array'] for x in prepwrites}),\n    'prepare_control_write_sites': controlwrites, 'primary_names': names, 'pin_call_arguments': pincalls, 'install_name_mask_ast': mask,\n    'limitation': 'Python source checks are independent review evidence, not Rocq kernel checks or a native-x64 refinement certificate.'}\nout = Path('/tmp/x64-install-pins-parser-source-review-observations-v1.json')\nassert not out.exists()\nout.write_text(json.dumps(raw, indent=2) + '\\n')\nprint(json.dumps({'observations': str(out), 'sha256': sha(out), 'reproduced': len(reproduction),\n                  'entry_closure': len(entry), 'prepare_closure': len(prep), 'control_write_sites': len(controlwrites),\n                  'nat_pins': names[14:29], 'reduce_pins': names[43:45]}, indent=2))\n"
+  },
+  "observations": {
+    "status": "independent source observations and exact reproduction only; no compiler or proof executed",
+    "review_script_sha256": "73b350d6e98a95dc8e0f0375b5a6b1a0565a0ea7ee75dec1d25a51fb836929d9",
+    "plan_sha256": "6a2fff85b2e993f46f5c2ae1fa0db52a698c346ef313f773d938e8d309e37581",
+    "proposal_sha256": "b2b694a1b12820fda6f19c6d6be570ab5a951d975a93f2468a629bfb8b0ee6b4",
+    "source_program_sha256": "80d245634197fc34ed64228ed34f90619e3df50cd3133399542fff8a8a80c789",
+    "source_hashes": {
+      "AguaLPinInCode": "1e2dd3c8f96385931222c621535ed8e0d7d7c756585a6cd739987c1e61fff8c3",
+      "AguaLPinInMeaning": "4e4bbbf9c3dbb3f7cf1c782658b63e189e5bf82bc9ba8a41afa412ae8c3348f5",
+      "AguaLRomNamesRange": "241c3030e5a8dbc0849ce9190fa2dc3956a0697a634631bd0dd4a4459863c3ea",
+      "AguaCheckerPinInMeaning": "2603b215755115bcfee35eedb0039c63cd2f75af55d73a329dd2120457269371",
+      "AguaLInstallNameMask": "156113ebdfc64be9447e65405b69421a319d5a04cbeed2ce25810297e905fe8b",
+      "AguaCheckerInstallEntryArrayFrame": "861a5c5d624955a77d8af5a6468945d8d147d6d7114cb302d69c3a70f2e09a4d",
+      "AguaCheckerPrepareReservedFrame": "f6eda44f447b71a16beba60c79e70c1ec7d15993797dd2612f20f0dcb37ee550",
+      "AguaLRomNamesReadFrame": "20893d971648c4d1b04c0ec95c419c64c3470e8a3cb9d353ed04e9296326eaa7",
+      "AguaCheckerPrepareCompletePins": "045e1c751a459e1b5531a51b94dcfce1533b362fc4bab318fc025b61239a1b02",
+      "AguaCheckerInstallStepPrefixFrame": "861a624ef51bc1b6481553047262f965060228000db7fa9132df6215c838cd49",
+      "AguaLInstallRowName": "33f8d70969345516b35d0e7f7750cbb6123f5acef58b2213f72df1665248389a",
+      "AguaCheckerEntryPreparedPins": "9b856118f6c8442c9dfaf8f42364c8fc793ae6d443a8745353077233b2d72205",
+      "AguaCheckerEntryPreparedAcceptedPins": "317cdae7c6327d75fe5be94ec3df27051db521c269507c43edfc64a3f3485c90"
+    },
+    "generator_hashes": {
+      "pin_in_meaning_checker.py": "46feb1ef819db66059e637a44e97843bc4103844e44aacf99078d00e79c4c33b",
+      "install_entry_array_frame_checker.py": "b1af13b006a2bc41d5df18b13e4122587ef594003f08f6bd3bc59073d6ea2d1b",
+      "prepare_reserved_frame_checker.py": "edebd91f26371878238fcad51d7281401d80373d6716edf12d934fceb6c7324f",
+      "prepare_complete_pins_checker.py": "2ba3528ebb01f110b973495925d3622ebae69c156819d553529c48ceb84bda77",
+      "install_step_prefix_frame_checker.py": "28d8db91a22d1208110943568047bf3d6bf5902a2b3629d51dbb710cc84036d1",
+      "entry_prepared_pins_checker.py": "bf5877c80a60b892791810d7d7b2394f8f230da106220a6007a48cb3375c658f",
+      "entry_prepared_accepted_pins_checker.py": "cbabb5027d691aeeaa1475d6636f851d3d807cc4c63ee85c59d897b2851587af"
+    },
+    "reproduction": {
+      "pin_in_meaning_checker.py": {
+        "exit_code": 0,
+        "stdout": "Generated exact pin_in and literal Nat/reduce name ranges; not compiled.\n",
+        "stderr": ""
+      },
+      "install_entry_array_frame_checker.py": {
+        "exit_code": 0,
+        "stdout": "Generated exact installation-entry frame over 20 original functions; not compiled.\n",
+        "stderr": ""
+      },
+      "prepare_reserved_frame_checker.py": {
+        "exit_code": 0,
+        "stdout": "Generated complete preparation frame over 58 original functions; not compiled.\n",
+        "stderr": ""
+      },
+      "prepare_complete_pins_checker.py": {
+        "exit_code": 0,
+        "stdout": "Generated retained-pin preparation wrapper; not compiled.\n",
+        "stderr": ""
+      },
+      "install_step_prefix_frame_checker.py": {
+        "exit_code": 0,
+        "stdout": "Generated actual installer prefix frame; source-only, not compiled.\n",
+        "stderr": ""
+      },
+      "entry_prepared_pins_checker.py": {
+        "exit_code": 0,
+        "stdout": "Generated actual entry preparation with retained pins and scratch closure; not compiled.\n",
+        "stderr": ""
+      },
+      "entry_prepared_accepted_pins_checker.py": {
+        "exit_code": 0,
+        "stdout": "Generated accepted raw input to prepared declarations and pins; not compiled.\n",
+        "stderr": ""
+      }
+    },
+    "function_indices": {
+      "pin_in": 1295,
+      "install_step": 804,
+      "install_step_go": 805,
+      "prepare_prelude": 1325,
+      "check_a": 174,
+      "and_pin_ok": 20
+    },
+    "entry_call_closure": [
+      "bm_clear",
+      "ct_clear",
+      "cv_clear",
+      "de_clear",
+      "flush_caches",
+      "fm_clear",
+      "if_clear",
+      "in_clear",
+      "io_clear",
+      "iw_reset",
+      "lf_clear",
+      "lq_clear",
+      "lsq_clear",
+      "rr_clear",
+      "scratch_enter",
+      "scratch_reset",
+      "tbl_cnt",
+      "wc_clear",
+      "wh_clear",
+      "wk_clear"
+    ],
+    "prepare_call_closure": [
+      "decl_declares",
+      "decl_declares_go",
+      "decl_key",
+      "hn_clear",
+      "hn_find",
+      "hn_put",
+      "hoist_any",
+      "hoist_app",
+      "hoist_apply",
+      "hoist_block_go",
+      "hoist_bucket",
+      "hoist_chain",
+      "hoist_close_go",
+      "hoist_closure",
+      "hoist_deps",
+      "hoist_deps_of",
+      "hoist_emit",
+      "hoist_forall",
+      "hoist_fvar",
+      "hoist_index_go",
+      "hoist_ins",
+      "hoist_ix",
+      "hoist_lam",
+      "hoist_let",
+      "hoist_names",
+      "hoist_names_go",
+      "hoist_nat_op_ground",
+      "hoist_note",
+      "hoist_proj",
+      "hoist_rules_go",
+      "hoist_targets_go",
+      "hoist_walk",
+      "hoist_zero",
+      "hs_clear",
+      "hs_find",
+      "hs_put",
+      "intern_nanon",
+      "iw_alloc",
+      "nanon_find",
+      "nanon_push",
+      "nat_div_mod_names",
+      "nat_op_deps",
+      "nat_op_names",
+      "nat_op_pins",
+      "nat_op_pins_a",
+      "nat_op_pins_b",
+      "nat_op_pins_c",
+      "nat_op_record",
+      "pin_at",
+      "prep_back",
+      "prep_back_rec",
+      "prep_copy",
+      "prep_copy_rec",
+      "prep_find",
+      "prep_front",
+      "prep_rest",
+      "prepare_prelude",
+      "slice_has"
+    ],
+    "entry_written_arrays": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17,
+      19,
+      21,
+      23,
+      26,
+      28,
+      30,
+      32,
+      34,
+      36,
+      38,
+      40,
+      62
+    ],
+    "prepare_written_arrays": [
+      1,
+      33,
+      34,
+      67,
+      75,
+      76,
+      200
+    ],
+    "prepare_control_write_sites": [
+      {
+        "function": "hn_clear",
+        "operation": "s64",
+        "index": [
+          "c",
+          "75"
+        ]
+      },
+      {
+        "function": "hn_clear",
+        "operation": "s64",
+        "index": [
+          "c",
+          "76"
+        ]
+      },
+      {
+        "function": "hn_put",
+        "operation": "s64",
+        "index": [
+          "c",
+          "76"
+        ]
+      },
+      {
+        "function": "hn_put",
+        "operation": "s64",
+        "index": [
+          "c",
+          "76"
+        ]
+      },
+      {
+        "function": "hs_clear",
+        "operation": "s64",
+        "index": [
+          "c",
+          "73"
+        ]
+      },
+      {
+        "function": "hs_clear",
+        "operation": "s64",
+        "index": [
+          "c",
+          "74"
+        ]
+      },
+      {
+        "function": "hs_put",
+        "operation": "s64",
+        "index": [
+          "c",
+          "74"
+        ]
+      },
+      {
+        "function": "hs_put",
+        "operation": "s64",
+        "index": [
+          "c",
+          "74"
+        ]
+      },
+      {
+        "function": "iw_alloc",
+        "operation": "s64",
+        "index": [
+          "c",
+          "200"
+        ]
+      },
+      {
+        "function": "nanon_push",
+        "operation": "s64",
+        "index": [
+          "b",
+          "add",
+          [
+            "c",
+            "34"
+          ],
+          [
+            "b",
+            "and",
+            [
+              "v",
+              "0"
+            ],
+            [
+              "c",
+              "1"
+            ]
+          ]
+        ]
+      }
+    ],
+    "primary_names": [
+      "Eq",
+      "Nat",
+      "Nat.zero",
+      "Nat.succ",
+      "Quot.sound",
+      "String",
+      "String.ofList",
+      "List",
+      "List.nil",
+      "List.cons",
+      "Char",
+      "And",
+      "Char.ofNat",
+      "sorryAx",
+      "Nat.pred",
+      "Nat.add",
+      "Nat.sub",
+      "Nat.mul",
+      "Nat.pow",
+      "Nat.beq",
+      "Nat.ble",
+      "Nat.div",
+      "Nat.mod",
+      "Nat.gcd",
+      "Nat.land",
+      "Nat.lor",
+      "Nat.xor",
+      "Nat.shiftLeft",
+      "Nat.shiftRight",
+      "Bool",
+      "Bool.true",
+      "Bool.false",
+      "propext",
+      "Classical.choice",
+      "Iff",
+      "Iff.intro",
+      "Iff.rec",
+      "Nonempty",
+      "Nonempty.intro",
+      "Nonempty.rec",
+      "True",
+      "True.intro",
+      "Lean.trustCompiler",
+      "Lean.reduceNat",
+      "Lean.reduceBool",
+      "Lean.ofReduceNat",
+      "Lean.ofReduceBool",
+      "Quot",
+      "And.intro",
+      "And.rec",
+      "eagerReduce"
+    ],
+    "pin_call_arguments": [
+      [
+        "call",
+        [
+          "4"
+        ],
+        "pin_in",
+        [
+          [
+            "v",
+            "3"
+          ],
+          [
+            "c",
+            "15"
+          ],
+          [
+            "c",
+            "30"
+          ]
+        ]
+      ],
+      [
+        "call",
+        [
+          "4"
+        ],
+        "pin_in",
+        [
+          [
+            "v",
+            "3"
+          ],
+          [
+            "c",
+            "44"
+          ],
+          [
+            "c",
+            "46"
+          ]
+        ]
+      ]
+    ],
+    "install_name_mask_ast": [
+      [
+        "b",
+        "and",
+        [
+          "l64",
+          "67",
+          [
+            "b",
+            "add",
+            [
+              "c",
+              "2"
+            ],
+            [
+              "b",
+              "mul",
+              [
+                "c",
+                "8"
+              ],
+              [
+                "v",
+                "0"
+              ]
+            ]
+          ]
+        ],
+        [
+          "c",
+          "4294967295"
+        ]
+      ]
+    ],
+    "limitation": "Python source checks are independent review evidence, not Rocq kernel checks or a native-x64 refinement certificate."
+  },
+  "observations_original_path": "/tmp/x64-install-pins-parser-source-review-observations-v1.json",
+  "observations_sha256": "407d88689a5e2a7e56a768461cf69c25c9951566da8e441c7c1b83324b9e2fea",
+  "reviewed_generated_sources": {
+    "AguaCheckerPinInMeaning": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins-generated/AguaCheckerPinInMeaning.v",
+      "sha256": "2603b215755115bcfee35eedb0039c63cd2f75af55d73a329dd2120457269371",
+      "statements": [
+        "Theorem checker_pin_in_definition:AguaCheckerSourceFn1295=exactPinIn.",
+        "Theorem checker_pin_in_lookup:lookup AguaCheckerSourceProgram \"pin_in\"=Some exactPinIn.",
+        "Theorem checker_nat_install_pin_names:\n firstn 15(skipn 14 checkerReservedPrimaryNames)=CoreNative.CoreNative.natOpNames++CoreNative.CoreNative.natDivModNames.",
+        "Theorem checker_reduce_install_pin_names:\n firstn 2(skipn 43 checkerReservedPrimaryNames)=SourceTrustStage.SourceTrustStage.reduceOpNames.",
+        "Theorem checker_pin_in_nat before graph fuel s key name values final:\n NameStores graph before->nameScratchOpen graph=false->FrontNameMeaning before key name->\n NamesPinned before(W 1)checkerReservedPrimaryNames->\n (forall index,AguaLArenaMemory.AguaLArenaMemory.readWord(heap s)(tier0 128)index=AguaLArenaMemory.AguaLArenaMemory.readWord before(tier0 128)index)->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)\"pin_in\"[key;W 15;W 30]s=Ok(values,final)->\n final=s/\\values=[if orb(Syntax.Name_mem name CoreNative.CoreNative.natOpNames)\n   (Syntax.Name_mem name CoreNative.CoreNative.natDivModNames)then W 1 else W 0].",
+        "Theorem checker_pin_in_reduce before graph fuel s key name values final:\n NameStores graph before->nameScratchOpen graph=false->FrontNameMeaning before key name->\n NamesPinned before(W 1)checkerReservedPrimaryNames->\n (forall index,AguaLArenaMemory.AguaLArenaMemory.readWord(heap s)(tier0 128)index=AguaLArenaMemory.AguaLArenaMemory.readWord before(tier0 128)index)->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)\"pin_in\"[key;W 44;W 46]s=Ok(values,final)->\n final=s/\\values=[if Syntax.Name_mem name SourceTrustStage.SourceTrustStage.reduceOpNames then W 1 else W 0]."
+      ],
+      "source_text": "From Stdlib Require Import Lists.List Strings.String ZArith.ZArith Bool.Bool.\nFrom ConLeche Require Import Syntax CoreNative SourceTrustStage X64Words AguaL AguaLArenaMemory\n AguaLArenaNameGraph AguaLArenaNameStores AguaLFrontNameMeaning AguaLRomNamesPins\n AguaLRomNamesRange AguaLPinInCode AguaLPinInMeaning AguaCheckerReservedNameValues\n AguaCheckerSourceProgram AguaCheckerSourcePart040.\nImport ListNotations X64Words AguaL AguaLArenaNameGraph AguaLArenaNameStores\n AguaLFrontNameMeaning AguaLRomNamesPins AguaLPinInCode.\nOpen Scope string_scope.\nOpen Scope Z_scope.\nUnset Implicit Arguments.\nTheorem checker_pin_in_definition:AguaCheckerSourceFn1295=exactPinIn.\nProof. vm_compute;reflexivity. Qed.\nTheorem checker_pin_in_lookup:lookup AguaCheckerSourceProgram \"pin_in\"=Some exactPinIn.\nProof. rewrite <-checker_pin_in_definition;vm_compute;reflexivity. Qed.\nTheorem checker_nat_install_pin_names:\n firstn 15(skipn 14 checkerReservedPrimaryNames)=CoreNative.CoreNative.natOpNames++CoreNative.CoreNative.natDivModNames.\nProof. vm_compute;reflexivity. Qed.\nTheorem checker_reduce_install_pin_names:\n firstn 2(skipn 43 checkerReservedPrimaryNames)=SourceTrustStage.SourceTrustStage.reduceOpNames.\nProof. vm_compute;reflexivity. Qed.\nLocal Opaque AguaCheckerSourceProgram exec invoke U W.\nTheorem checker_pin_in_nat before graph fuel s key name values final:\n NameStores graph before->nameScratchOpen graph=false->FrontNameMeaning before key name->\n NamesPinned before(W 1)checkerReservedPrimaryNames->\n (forall index,AguaLArenaMemory.AguaLArenaMemory.readWord(heap s)(tier0 128)index=AguaLArenaMemory.AguaLArenaMemory.readWord before(tier0 128)index)->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)\"pin_in\"[key;W 15;W 30]s=Ok(values,final)->\n final=s/\\values=[if orb(Syntax.Name_mem name CoreNative.CoreNative.natOpNames)\n   (Syntax.Name_mem name CoreNative.CoreNative.natDivModNames)then W 1 else W 0].\nProof.\n intros Stores Closed Key Pins PinReads Run.\n pose proof(AguaLRomNamesRange.slice before(W 1)checkerReservedPrimaryNames 14 15 Pins)as Slice.\n rewrite checker_nat_install_pin_names in Slice.\n change(NamesPinned before(W 15)(CoreNative.CoreNative.natOpNames++CoreNative.CoreNative.natDivModNames))in Slice.\n destruct(AguaLPinInMeaning.execution_from AguaCheckerSourceProgram fuel checker_pin_in_lookup before graph s key name(W 15)(W 30)\n  (CoreNative.CoreNative.natOpNames++CoreNative.CoreNative.natDivModNames)values final Stores Closed Key Slice PinReads\n  ltac:(vm_compute;reflexivity)Run)as[Final Values].\n rewrite AguaLRomNamesRange.member_append in Values;split;assumption.\nQed.\nTheorem checker_pin_in_reduce before graph fuel s key name values final:\n NameStores graph before->nameScratchOpen graph=false->FrontNameMeaning before key name->\n NamesPinned before(W 1)checkerReservedPrimaryNames->\n (forall index,AguaLArenaMemory.AguaLArenaMemory.readWord(heap s)(tier0 128)index=AguaLArenaMemory.AguaLArenaMemory.readWord before(tier0 128)index)->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)\"pin_in\"[key;W 44;W 46]s=Ok(values,final)->\n final=s/\\values=[if Syntax.Name_mem name SourceTrustStage.SourceTrustStage.reduceOpNames then W 1 else W 0].\nProof.\n intros Stores Closed Key Pins PinReads Run.\n pose proof(AguaLRomNamesRange.slice before(W 1)checkerReservedPrimaryNames 43 2 Pins)as Slice.\n rewrite checker_reduce_install_pin_names in Slice.\n change(NamesPinned before(W 44)SourceTrustStage.SourceTrustStage.reduceOpNames)in Slice.\n exact(AguaLPinInMeaning.execution_from AguaCheckerSourceProgram fuel checker_pin_in_lookup before graph s key name(W 44)(W 46)\n  SourceTrustStage.SourceTrustStage.reduceOpNames values final Stores Closed Key Slice PinReads ltac:(vm_compute;reflexivity)Run).\nQed.\nPrint Assumptions checker_pin_in_nat.\nPrint Assumptions checker_pin_in_reduce.\n"
+    },
+    "AguaCheckerInstallEntryArrayFrame": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins-generated/AguaCheckerInstallEntryArrayFrame.v",
+      "sha256": "861a5c5d624955a77d8af5a6468945d8d147d6d7114cb302d69c3a70f2e09a4d",
+      "statements": [
+        "Theorem checker_install_entry_array67_safe:\n arrayProgramSafeb 67 checkerInstallEntryFrameCalls AguaCheckerSourceProgram=true.",
+        "Theorem checker_install_entry_array128_safe:\n arrayProgramSafeb 128 checkerInstallEntryFrameCalls AguaCheckerSourceProgram=true.",
+        "Theorem checker_install_entry_arrays name fuel arguments s values final:\n In name [\"tbl_cnt\";\"flush_caches\";\"scratch_enter\";\"iw_reset\"]->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)name arguments s=Ok(values,final)->\n words(heap final)(tier0 67)=words(heap s)(tier0 67)/\\\n words(heap final)(tier0 128)=words(heap s)(tier0 128).",
+        "Theorem checker_install_entry_pin_reads name fuel arguments s values final:\n In name [\"tbl_cnt\";\"flush_caches\";\"scratch_enter\";\"iw_reset\"]->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)name arguments s=Ok(values,final)->\n forall index,readWord(heap final)(tier0 128)index=readWord(heap s)(tier0 128)index."
+      ],
+      "source_text": "From Stdlib Require Import Lists.List Strings.String ZArith.ZArith Bool.Bool.\nFrom ConLeche Require Import X64Words AguaL AguaLArenaMemory AguaLProtectedArray AguaCheckerSourceProgram.\nImport ListNotations X64Words AguaL AguaLArenaMemory AguaLProtectedArray.\nOpen Scope string_scope.\nUnset Implicit Arguments.\nDefinition checkerInstallEntryFrameNames:=[\"bm_clear\";\"ct_clear\";\"cv_clear\";\"de_clear\";\"flush_caches\";\"fm_clear\";\"if_clear\";\"in_clear\";\"io_clear\";\"iw_reset\";\"lf_clear\";\"lq_clear\";\"lsq_clear\";\"rr_clear\";\"scratch_enter\";\"scratch_reset\";\"tbl_cnt\";\"wc_clear\";\"wh_clear\";\"wk_clear\"].\nDefinition checkerInstallEntryFrameCalls name:=existsb(String.eqb name)checkerInstallEntryFrameNames.\nTheorem checker_install_entry_array67_safe:\n arrayProgramSafeb 67 checkerInstallEntryFrameCalls AguaCheckerSourceProgram=true.\nProof. vm_compute;reflexivity. Qed.\nTheorem checker_install_entry_array128_safe:\n arrayProgramSafeb 128 checkerInstallEntryFrameCalls AguaCheckerSourceProgram=true.\nProof. vm_compute;reflexivity. Qed.\nLocal Opaque AguaCheckerSourceProgram exec invoke.\nTheorem checker_install_entry_arrays name fuel arguments s values final:\n In name [\"tbl_cnt\";\"flush_caches\";\"scratch_enter\";\"iw_reset\"]->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)name arguments s=Ok(values,final)->\n words(heap final)(tier0 67)=words(heap s)(tier0 67)/\\\n words(heap final)(tier0 128)=words(heap s)(tier0 128).\nProof.\n intros Selected Run;assert(Allowed:checkerInstallEntryFrameCalls name=true).\n { destruct Selected as[<-|[<-|[<-|[<-|Impossible]]]];try contradiction;vm_compute;reflexivity. }\n split.\n - exact(call_array_preserved 67 checkerInstallEntryFrameCalls AguaCheckerSourceProgram fuel name arguments s values final\n   (array_program_closed 67 checkerInstallEntryFrameCalls AguaCheckerSourceProgram checker_install_entry_array67_safe)\n   Allowed Run(tier0 67)eq_refl).\n - exact(call_array_preserved 128 checkerInstallEntryFrameCalls AguaCheckerSourceProgram fuel name arguments s values final\n   (array_program_closed 128 checkerInstallEntryFrameCalls AguaCheckerSourceProgram checker_install_entry_array128_safe)\n   Allowed Run(tier0 128)eq_refl).\nQed.\nTheorem checker_install_entry_pin_reads name fuel arguments s values final:\n In name [\"tbl_cnt\";\"flush_caches\";\"scratch_enter\";\"iw_reset\"]->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)name arguments s=Ok(values,final)->\n forall index,readWord(heap final)(tier0 128)index=readWord(heap s)(tier0 128)index.\nProof.\n intros Selected Run index;unfold readWord;rewrite(proj2(checker_install_entry_arrays name fuel arguments s values final Selected Run));reflexivity.\nQed.\nPrint Assumptions checker_install_entry_arrays.\nPrint Assumptions checker_install_entry_pin_reads.\n"
+    },
+    "AguaCheckerPrepareReservedFrame": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins-generated/AguaCheckerPrepareReservedFrame.v",
+      "sha256": "f6eda44f447b71a16beba60c79e70c1ec7d15993797dd2612f20f0dcb37ee550",
+      "statements": [
+        "Theorem checker_prepare_reserved_array_safe:\n arrayProgramSafeb 128 checkerPrepareReservedFrameCalls AguaCheckerSourceProgram=true.",
+        "Theorem checker_prepare_reserved_flag_safe:\n AguaLProtectedControlCell.controlProgramSafeb(W 1)checkerPrepareReservedFrameCalls AguaCheckerSourceProgram=true.",
+        "Theorem checker_prepare_reserved_allowed:checkerPrepareReservedFrameCalls \"prepare_prelude\"=true.",
+        "Theorem checker_prepare_reserved_frame fuel s values final:\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)\"prepare_prelude\"[]s=Ok(values,final)->\n words(heap final)(tier0 128)=words(heap s)(tier0 128)/\\\n readWord(heap final)(tier0 1)(W 1)=readWord(heap s)(tier0 1)(W 1)."
+      ],
+      "source_text": "From Stdlib Require Import Lists.List Strings.String ZArith.ZArith Bool.Bool.\nFrom ConLeche Require Import X64Words AguaL AguaLArenaMemory AguaLProtectedArray AguaLProtectedControlCell AguaCheckerSourceProgram.\nImport ListNotations X64Words AguaL AguaLArenaMemory AguaLProtectedArray.\nOpen Scope string_scope.\nUnset Implicit Arguments.\nDefinition checkerPrepareReservedFrameNames:=[\"decl_declares\";\"decl_declares_go\";\"decl_key\";\"hn_clear\";\"hn_find\";\"hn_put\";\"hoist_any\";\"hoist_app\";\"hoist_apply\";\"hoist_block_go\";\"hoist_bucket\";\"hoist_chain\";\"hoist_close_go\";\"hoist_closure\";\"hoist_deps\";\"hoist_deps_of\";\"hoist_emit\";\"hoist_forall\";\"hoist_fvar\";\"hoist_index_go\";\"hoist_ins\";\"hoist_ix\";\"hoist_lam\";\"hoist_let\";\"hoist_names\";\"hoist_names_go\";\"hoist_nat_op_ground\";\"hoist_note\";\"hoist_proj\";\"hoist_rules_go\";\"hoist_targets_go\";\"hoist_walk\";\"hoist_zero\";\"hs_clear\";\"hs_find\";\"hs_put\";\"intern_nanon\";\"iw_alloc\";\"nanon_find\";\"nanon_push\";\"nat_div_mod_names\";\"nat_op_deps\";\"nat_op_names\";\"nat_op_pins\";\"nat_op_pins_a\";\"nat_op_pins_b\";\"nat_op_pins_c\";\"nat_op_record\";\"pin_at\";\"prep_back\";\"prep_back_rec\";\"prep_copy\";\"prep_copy_rec\";\"prep_find\";\"prep_front\";\"prep_rest\";\"prepare_prelude\";\"slice_has\"].\nDefinition checkerPrepareReservedFrameCalls name:=existsb(String.eqb name)checkerPrepareReservedFrameNames.\nTheorem checker_prepare_reserved_array_safe:\n arrayProgramSafeb 128 checkerPrepareReservedFrameCalls AguaCheckerSourceProgram=true.\nProof. vm_compute;reflexivity. Qed.\nTheorem checker_prepare_reserved_flag_safe:\n AguaLProtectedControlCell.controlProgramSafeb(W 1)checkerPrepareReservedFrameCalls AguaCheckerSourceProgram=true.\nProof. vm_compute;reflexivity. Qed.\nTheorem checker_prepare_reserved_allowed:checkerPrepareReservedFrameCalls \"prepare_prelude\"=true.\nProof. vm_compute;reflexivity. Qed.\nLocal Opaque AguaCheckerSourceProgram exec invoke.\nTheorem checker_prepare_reserved_frame fuel s values final:\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)\"prepare_prelude\"[]s=Ok(values,final)->\n words(heap final)(tier0 128)=words(heap s)(tier0 128)/\\\n readWord(heap final)(tier0 1)(W 1)=readWord(heap s)(tier0 1)(W 1).\nProof.\n intro Run;split.\n - exact(call_array_preserved 128 checkerPrepareReservedFrameCalls AguaCheckerSourceProgram fuel \"prepare_prelude\"[]s values final\n   (array_program_closed 128 checkerPrepareReservedFrameCalls AguaCheckerSourceProgram checker_prepare_reserved_array_safe)\n   checker_prepare_reserved_allowed Run(tier0 128)eq_refl).\n - exact(AguaLProtectedControlCell.call_control_preserved(W 1)checkerPrepareReservedFrameCalls AguaCheckerSourceProgram fuel\n   \"prepare_prelude\"[]s values final(AguaLProtectedControlCell.control_program_closed(W 1)checkerPrepareReservedFrameCalls\n    AguaCheckerSourceProgram checker_prepare_reserved_flag_safe)checker_prepare_reserved_allowed Run).\nQed.\nPrint Assumptions checker_prepare_reserved_frame.\n"
+    },
+    "AguaCheckerPrepareCompletePins": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins-generated/AguaCheckerPrepareCompletePins.v",
+      "sha256": "045e1c751a459e1b5531a51b94dcfce1533b362fc4bab318fc025b61239a1b02",
+      "statements": [
+        "Theorem checker_prepare_complete_pins names levels lists graph persistent scratch handles nameHandles levelHandles raw\n (prefix suffix:list Declaration) oldNameTable table seen fuel s values final:\n TenSourceState names levels lists graph persistent scratch(heap s)handles nameHandles levelHandles raw->ParamReady(heap s)->\n FullDeclarationArena levels(heap s)(prefix++suffix)->readWord(heap s)(tier0 1)(W 1)=W 0->\n U(readWord(heap s)(tier0 1)(W 240))=Z.of_nat(List.length prefix)->\n HoistSparseRelation(MemoSchema 76(W 75))(heap s)oldNameTable->\n HoistSparseRelation(MemoSchema 75(W 73))(heap s)table->SeenMeaning table seen->\n NamesPinned(heap s)(W 1)checkerReservedPrimaryNames->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)\"prepare_prelude\"[]s=Ok(values,final)->\n values=[W 0]/\\locals final=locals s/\\exists names',NameViewsExtend names names'/\\\n TenSourceState names' levels lists graph persistent scratch(heap final)handles nameHandles levelHandles raw/\\\n ParamReady(heap final)/\\FullDeclarationArena levels(heap final)(SourcePreparation.prepare prefix suffix)/\\\n readWord(heap final)(tier0 1)(W 1)=W 0/\\NamesPinned(heap final)(W 1)checkerReservedPrimaryNames."
+      ],
+      "source_text": "From Stdlib Require Import Lists.List Strings.String ZArith.ZArith micromega.Lia.\nFrom ConLeche Require Import Syntax SourcePreparation X64Words AguaL AguaLArenaMemory AguaLArenaNameGraphExtension\n AguaLArenaNameLevelState AguaLFrontEightSourceState AguaLFrontTenSourceState AguaLFrontParamPutRoom AguaLFrontFullDeclarationArena\n AguaLPrepareInitialState AguaLPrepareHoistFrame AguaLPrepFrontWriteMeaning AguaLArenaMemoLayout AguaLHoistMemoRelation\n AguaLHoistSeenMeaning AguaLRomNamesPins AguaLAllocationFrame AguaCheckerReservedNameValues AguaCheckerPreparePreludeHead\n AguaCheckerPrepareWorkspaceRetained AguaCheckerPrepareFrontRestPublished AguaCheckerSourceProgram.\nImport ListNotations X64Words AguaL AguaLArenaMemory AguaLArenaNameGraphExtension AguaLArenaNameLevelState AguaLFrontEightSourceState\n AguaLFrontTenSourceState AguaLFrontParamPutRoom AguaLFrontFullDeclarationArena AguaLPrepFrontWriteMeaning AguaLArenaMemoLayout\n AguaLHoistMemoRelation AguaLHoistSeenMeaning AguaLRomNamesPins AguaLAllocationFrame.\nOpen Scope string_scope.\nOpen Scope Z_scope.\nOpen Scope list_scope.\nUnset Implicit Arguments.\nLocal Opaque AguaCheckerSourceProgram exec invoke U W.\nFrom ConLeche Require Import AguaLRomNamesReadFrame AguaCheckerPrepareReservedFrame AguaCheckerPrepareCompleteSource.\nTheorem checker_prepare_complete_pins names levels lists graph persistent scratch handles nameHandles levelHandles raw\n (prefix suffix:list Declaration) oldNameTable table seen fuel s values final:\n TenSourceState names levels lists graph persistent scratch(heap s)handles nameHandles levelHandles raw->ParamReady(heap s)->\n FullDeclarationArena levels(heap s)(prefix++suffix)->readWord(heap s)(tier0 1)(W 1)=W 0->\n U(readWord(heap s)(tier0 1)(W 240))=Z.of_nat(List.length prefix)->\n HoistSparseRelation(MemoSchema 76(W 75))(heap s)oldNameTable->\n HoistSparseRelation(MemoSchema 75(W 73))(heap s)table->SeenMeaning table seen->\n NamesPinned(heap s)(W 1)checkerReservedPrimaryNames->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)\"prepare_prelude\"[]s=Ok(values,final)->\n values=[W 0]/\\locals final=locals s/\\exists names',NameViewsExtend names names'/\\\n TenSourceState names' levels lists graph persistent scratch(heap final)handles nameHandles levelHandles raw/\\\n ParamReady(heap final)/\\FullDeclarationArena levels(heap final)(SourcePreparation.prepare prefix suffix)/\\\n readWord(heap final)(tier0 1)(W 1)=W 0/\\NamesPinned(heap final)(W 1)checkerReservedPrimaryNames.\nProof.\n intros SourceState Params Arena Flag Prefix NameTable SeenTable SeenMean Pins Run.\n destruct(checker_prepare_complete_source names levels lists graph persistent scratch handles nameHandles levelHandles raw prefix suffix\n  oldNameTable table seen fuel s values final SourceState Params Arena Flag Prefix NameTable SeenTable SeenMean Pins Run)\n  as[Values[Locals[names'[Views[State[Ready Rows]]]]]].\n destruct(checker_prepare_reserved_frame fuel s values final Run)as[PinWords FlagRead].\n split;[exact Values|split;[exact Locals|]].\n exists names';split;[exact Views|split;[exact State|split;[exact Ready|split;[exact Rows|split]]]]].\n - rewrite FlagRead;exact Flag.\n - exact(AguaLRomNamesReadFrame.ordered names names' levels levels(heap s)(heap final)(W 1)checkerReservedPrimaryNames\n   (eight_shared _ _ _ _ _ _ _ _ _(ten_earlier _ _ _ _ _ _ _ _ _ _ _ SourceState))\n   (eight_shared _ _ _ _ _ _ _ _ _(ten_earlier _ _ _ _ _ _ _ _ _ _ _ State))Views PinWords Pins).\nQed.\nPrint Assumptions checker_prepare_complete_pins.\n"
+    },
+    "AguaCheckerInstallStepPrefixFrame": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins-generated/AguaCheckerInstallStepPrefixFrame.v",
+      "sha256": "861a624ef51bc1b6481553047262f965060228000db7fa9132df6215c838cd49",
+      "statements": [
+        "Theorem checker_install_step_dispatch_frame fuel index accumulator s values final:\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)\"install_step\"[index;accumulator]s=Ok(values,final)->\n exists k dispatch returned actionFinal,\n fuel=Datatypes.S k/\\\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram k)\"install_step_go\"[index;accumulator]dispatch=Ok(returned,actionFinal)/\\\n words(heap dispatch)(tier0 67)=words(heap s)(tier0 67)/\\\n words(heap dispatch)(tier0 128)=words(heap s)(tier0 128).",
+        "Theorem checker_install_step_dispatch_pin_reads fuel index accumulator s values final:\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)\"install_step\"[index;accumulator]s=Ok(values,final)->\n exists k dispatch returned actionFinal,\n fuel=Datatypes.S k/\\\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram k)\"install_step_go\"[index;accumulator]dispatch=Ok(returned,actionFinal)/\\\n (forall address,readWord(heap dispatch)(tier0 67)address=readWord(heap s)(tier0 67)address)/\\\n (forall address,readWord(heap dispatch)(tier0 128)address=readWord(heap s)(tier0 128)address)."
+      ],
+      "source_text": "From Stdlib Require Import Lists.List Strings.String ZArith.ZArith.\nFrom ConLeche Require Import X64Words AguaL AguaLArenaMemory\n AguaCheckerSourceProgram AguaCheckerInstallStepPrefix AguaCheckerInstallEntryArrayFrame.\nImport ListNotations X64Words AguaL AguaLArenaMemory.\nOpen Scope string_scope.\nUnset Implicit Arguments.\nLocal Opaque AguaCheckerSourceProgram exec invoke.\nTheorem checker_install_step_dispatch_frame fuel index accumulator s values final:\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)\"install_step\"[index;accumulator]s=Ok(values,final)->\n exists k dispatch returned actionFinal,\n fuel=Datatypes.S k/\\\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram k)\"install_step_go\"[index;accumulator]dispatch=Ok(returned,actionFinal)/\\\n words(heap dispatch)(tier0 67)=words(heap s)(tier0 67)/\\\n words(heap dispatch)(tier0 128)=words(heap s)(tier0 128).\nProof.\n intro Run.\n destruct(checker_install_step_prefix fuel index accumulator s values final Run)\n as(k & countedValues & counted & flushedValues & flushed & scratchValues & opened & actionValues & actionFinal &\n    Fuel & Count & Flush & Scratch & Action).\n destruct(checker_install_entry_arrays \"tbl_cnt\" k[](State(heap s)(localsInit[index;accumulator]))countedValues counted\n  ltac:(left;reflexivity)Count)as[CountDecl CountPins].\n destruct(checker_install_entry_arrays \"flush_caches\" k[](setLocs counted[2%nat]countedValues)flushedValues flushed\n  ltac:(right;left;reflexivity)Flush)as[FlushDecl FlushPins].\n destruct(checker_install_entry_arrays \"scratch_enter\" k[](setLocs flushed[6%nat]flushedValues)scratchValues opened\n  ltac:(right;right;left;reflexivity)Scratch)as[ScratchDecl ScratchPins].\n cbn[heap setLocs setLoc]in CountDecl,CountPins,FlushDecl,FlushPins,ScratchDecl,ScratchPins.\n exists k,(setLocs opened[6%nat]scratchValues),actionValues,actionFinal.\n split;[exact Fuel|split;[exact Action|split]];cbn[heap setLocs setLoc].\n - rewrite ScratchDecl,FlushDecl;exact CountDecl.\n - rewrite ScratchPins,FlushPins;exact CountPins.\nQed.\nTheorem checker_install_step_dispatch_pin_reads fuel index accumulator s values final:\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)\"install_step\"[index;accumulator]s=Ok(values,final)->\n exists k dispatch returned actionFinal,\n fuel=Datatypes.S k/\\\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram k)\"install_step_go\"[index;accumulator]dispatch=Ok(returned,actionFinal)/\\\n (forall address,readWord(heap dispatch)(tier0 67)address=readWord(heap s)(tier0 67)address)/\\\n (forall address,readWord(heap dispatch)(tier0 128)address=readWord(heap s)(tier0 128)address).\nProof.\n intro Run;destruct(checker_install_step_dispatch_frame fuel index accumulator s values final Run)\n as[k[dispatch[returned[actionFinal[Fuel[Action[Decl Pins]]]]]]].\n exists k,dispatch,returned,actionFinal;split;[exact Fuel|split;[exact Action|split]];\n intro address;unfold readWord;[rewrite Decl|rewrite Pins];reflexivity.\nQed.\nPrint Assumptions checker_install_step_dispatch_frame.\nPrint Assumptions checker_install_step_dispatch_pin_reads.\n"
+    },
+    "AguaCheckerEntryPreparedPins": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins-generated/AguaCheckerEntryPreparedPins.v",
+      "sha256": "9b856118f6c8442c9dfaf8f42364c8fc793ae6d443a8745353077233b2d72205",
+      "statements": [
+        "Theorem checker_entry_prepared_pins input pins mode value records fuel arguments values final:\n values<>[W 1]->Z.of_nat(List.length input)+4<wordModulus->\n AllFileInputLines(frontInput(initialHeap checkerTable input pins))0 records->\n run AguaCheckerSourceProgram fuel \"check_a\" arguments(setGlobal(initialHeap checkerTable input pins)mode value)=Ok(values,final)->\n exists k signal last prepared names levels lists graph persistent scratch handles nameHandles levelHandles raw user declarations,\n fuel=Datatypes.S k/\\values=retVal signal/\\final=heap last/\\applyAllFileLines StateD_init records=inr user/\\\n Related declarations(SourcePreparation.prepare(st_decls SourcePreludeParse.state)(st_decls user))/\\\n TenSourceState names levels lists graph persistent scratch(heap prepared)handles nameHandles levelHandles raw/\\\n ParamReady(heap prepared)/\\FullDeclarationArena levels(heap prepared)declarations/\\\n readWord(heap prepared)(tier0 1)(W 1)=W 0/\\\n NamesPinned(heap prepared)(W 1)checkerReservedPrimaryNames/\\\n step AguaCheckerSourceProgram(exec AguaCheckerSourceProgram k)checkerAfterPreparation(setLocs prepared[2%nat][W 0])=Ok(signal,last)."
+      ],
+      "source_text": "From Stdlib Require Import Lists.List Strings.String ZArith.ZArith.\nFrom ConLeche Require Import Syntax Frontend SourcePreludeParse SourcePreparation SourceHoistDecodedIndex\n SourcePreparationUtf8 SourcePreparationUtf8Prefix X64Words AguaL AguaLAbiInitialHeap AguaLArenaMemory\n AguaLFrontTenSourceState AguaLFrontUtf8State AguaLFrontPreludePrefix AguaLFrontParamPutRoom AguaLFrontFullDeclarationArena\n AguaLFrontInputList AguaLFrontAllFileInput AguaLFrontAllFileRecord\n AguaCheckerSourceProgram AguaCheckerTable AguaCheckerEntryFrontendPrepareResources\n AguaCheckerEntryAfterFrontend AguaCheckerPrepareCompletePins\n AguaLRomNamesPins AguaCheckerReservedNameValues.\nImport ListNotations X64Words AguaL AguaLAbiInitialHeap AguaLArenaMemory AguaLFrontTenSourceState\n AguaLFrontUtf8State AguaLFrontPreludePrefix AguaLFrontParamPutRoom AguaLFrontFullDeclarationArena\n AguaLFrontInputList AguaLFrontAllFileInput AguaLFrontAllFileRecord SourceHoistDecodedIndex AguaLRomNamesPins.\nOpen Scope string_scope.\nOpen Scope list_scope.\nOpen Scope Z_scope.\nUnset Implicit Arguments.\nLocal Opaque AguaCheckerSourceProgram exec invoke run checkerTable checkerAfterPreparation SourcePreludeParse.state U W.\nTheorem checker_entry_prepared_pins input pins mode value records fuel arguments values final:\n values<>[W 1]->Z.of_nat(List.length input)+4<wordModulus->\n AllFileInputLines(frontInput(initialHeap checkerTable input pins))0 records->\n run AguaCheckerSourceProgram fuel \"check_a\" arguments(setGlobal(initialHeap checkerTable input pins)mode value)=Ok(values,final)->\n exists k signal last prepared names levels lists graph persistent scratch handles nameHandles levelHandles raw user declarations,\n fuel=Datatypes.S k/\\values=retVal signal/\\final=heap last/\\applyAllFileLines StateD_init records=inr user/\\\n Related declarations(SourcePreparation.prepare(st_decls SourcePreludeParse.state)(st_decls user))/\\\n TenSourceState names levels lists graph persistent scratch(heap prepared)handles nameHandles levelHandles raw/\\\n ParamReady(heap prepared)/\\FullDeclarationArena levels(heap prepared)declarations/\\\n readWord(heap prepared)(tier0 1)(W 1)=W 0/\\\n NamesPinned(heap prepared)(W 1)checkerReservedPrimaryNames/\\\n step AguaCheckerSourceProgram(exec AguaCheckerSourceProgram k)checkerAfterPreparation(setLocs prepared[2%nat][W 0])=Ok(signal,last).\nProof.\n intros Accepted Size Parsed Run.\n destruct(checker_entry_frontend_prepare_resources input pins mode value records fuel arguments values final Size Parsed Run)\n as(k & signal & last & front & names & levels & lists & graph & persistent & scratch & handles & nameHandles & levelHandles & raw & user & Fuel & Values & Final & Fold & Utf8 & SourceState & Params & Arena & Flag & Marker & NameMemo & SeenMemo & Seen & Pins & Rest).\n assert(SignalAccepted:retVal signal<>[W 1])by(rewrite <-Values;exact Accepted).\n destruct(checker_after_frontend_success k(setLocs front[1%nat][W 0])signal last SignalAccepted Rest)\n as(FrontZero & preparedValues & prepared & Prepare & Tail).\n pose proof(utf8_decls _ _ Utf8)as Decoded.\n change(Related(st_decls raw)(st_decls SourcePreludeParse.state++st_decls user))in Decoded.\n destruct(SourcePreparationUtf8Prefix.split_rows(st_decls SourcePreludeParse.state)(st_decls raw)(st_decls user)Decoded)\n as[prefix[suffix[Rows[Length[Prefix Suffix]]]]].\n assert(Count:U(readWord(heap front)(tier0 1)(W 240))=Z.of_nat(List.length prefix)).\n { rewrite Marker,Length;change(U(W 11)=Z.of_nat(List.length SourcePreludeParse.declarations)).\n   rewrite SourcePreludeParse.eleven_declarations,U_W;vm_compute;reflexivity. }\n destruct(checker_prepare_complete_pins names levels lists graph persistent scratch handles nameHandles levelHandles raw prefix suffix\n (fun _=>None)(fun _=>None)[]k(setLocs front[1%nat][W 0])preparedValues prepared SourceState Params\n ltac:(rewrite <-Rows;exact Arena)Flag Count NameMemo SeenMemo Seen Pins Prepare)\n as[PreparedValues[Locals[names'[Views[PreparedState[PreparedParams[PreparedArena[PreparedFlag PreparedPins]]]]]]]].\n subst preparedValues.\n exists k,signal,last,prepared,names',levels,lists,graph,persistent,scratch,handles,nameHandles,levelHandles,raw,user,(SourcePreparation.prepare prefix suffix).\n split;[exact Fuel|split;[exact Values|split;[exact Final|split;[exact Fold|split]]]].\n - apply SourcePreparationUtf8.prepare;assumption.\n - exact(conj PreparedState(conj PreparedParams(conj PreparedArena(conj PreparedFlag(conj PreparedPins Tail))))).\nQed.\nPrint Assumptions checker_entry_prepared_pins.\n"
+    },
+    "AguaCheckerEntryPreparedAcceptedPins": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins-generated/AguaCheckerEntryPreparedAcceptedPins.v",
+      "sha256": "317cdae7c6327d75fe5be94ec3df27051db521c269507c43edfc64a3f3485c90",
+      "statements": [
+        "Theorem checker_entry_prepared_accepted_pins input pins mode value fuel arguments values final:\n values<>[W 1]->Z.of_nat(List.length input)+4<wordModulus->\n run AguaCheckerSourceProgram fuel \"check_a\" arguments(setGlobal(initialHeap checkerTable input pins)mode value)=Ok(values,final)->\n exists records k signal last prepared names levels lists graph persistent scratch handles nameHandles levelHandles raw user declarations,\n AllFileInputLines(frontInput(initialHeap checkerTable input pins))0 records/\\\n fuel=Datatypes.S k/\\values=retVal signal/\\final=heap last/\\applyAllFileLines StateD_init records=inr user/\\\n Related declarations(SourcePreparation.prepare(st_decls SourcePreludeParse.state)(st_decls user))/\\\n TenSourceState names levels lists graph persistent scratch(heap prepared)handles nameHandles levelHandles raw/\\\n ParamReady(heap prepared)/\\FullDeclarationArena levels(heap prepared)declarations/\\\n readWord(heap prepared)(tier0 1)(W 1)=W 0/\\\n NamesPinned(heap prepared)(W 1)checkerReservedPrimaryNames/\\\n step AguaCheckerSourceProgram(exec AguaCheckerSourceProgram k)checkerAfterPreparation(setLocs prepared[2%nat][W 0])=Ok(signal,last)."
+      ],
+      "source_text": "From Stdlib Require Import Lists.List Strings.String ZArith.ZArith.\nFrom ConLeche Require Import Syntax Frontend SourcePreludeParse SourcePreparation SourceHoistDecodedIndex\n SourcePreparationUtf8 SourcePreparationUtf8Prefix X64Words AguaL AguaLAbiInitialHeap AguaLArenaMemory\n AguaLFrontTenSourceState AguaLFrontUtf8State AguaLFrontPreludePrefix AguaLFrontParamPutRoom AguaLFrontFullDeclarationArena\n AguaLFrontInputList AguaLFrontAllFileInput AguaLFrontAllFileRecord\n AguaCheckerSourceProgram AguaCheckerTable AguaCheckerEntryFrontendPrepareResources\n AguaCheckerEntryAfterFrontend AguaCheckerPrepareCompletePins\n AguaLRomNamesPins AguaCheckerReservedNameValues.\nImport ListNotations X64Words AguaL AguaLAbiInitialHeap AguaLArenaMemory AguaLFrontTenSourceState\n AguaLFrontUtf8State AguaLFrontPreludePrefix AguaLFrontParamPutRoom AguaLFrontFullDeclarationArena\n AguaLFrontInputList AguaLFrontAllFileInput AguaLFrontAllFileRecord SourceHoistDecodedIndex AguaLRomNamesPins.\nOpen Scope string_scope.\nOpen Scope list_scope.\nOpen Scope Z_scope.\nUnset Implicit Arguments.\nLocal Opaque AguaCheckerSourceProgram exec invoke run checkerTable checkerAfterPreparation SourcePreludeParse.state U W.\n\nFrom ConLeche Require Import AguaCheckerEntryPreparedPins AguaCheckerEntryAcceptedInput.\nTheorem checker_entry_prepared_accepted_pins input pins mode value fuel arguments values final:\n values<>[W 1]->Z.of_nat(List.length input)+4<wordModulus->\n run AguaCheckerSourceProgram fuel \"check_a\" arguments(setGlobal(initialHeap checkerTable input pins)mode value)=Ok(values,final)->\n exists records k signal last prepared names levels lists graph persistent scratch handles nameHandles levelHandles raw user declarations,\n AllFileInputLines(frontInput(initialHeap checkerTable input pins))0 records/\\\n fuel=Datatypes.S k/\\values=retVal signal/\\final=heap last/\\applyAllFileLines StateD_init records=inr user/\\\n Related declarations(SourcePreparation.prepare(st_decls SourcePreludeParse.state)(st_decls user))/\\\n TenSourceState names levels lists graph persistent scratch(heap prepared)handles nameHandles levelHandles raw/\\\n ParamReady(heap prepared)/\\FullDeclarationArena levels(heap prepared)declarations/\\\n readWord(heap prepared)(tier0 1)(W 1)=W 0/\\\n NamesPinned(heap prepared)(W 1)checkerReservedPrimaryNames/\\\n step AguaCheckerSourceProgram(exec AguaCheckerSourceProgram k)checkerAfterPreparation(setLocs prepared[2%nat][W 0])=Ok(signal,last).\nProof.\n intros Accepted Size Run.\n destruct(checker_entry_accepted_input input pins mode value fuel arguments values final Accepted Size Run)as[records Parsed].\n destruct(checker_entry_prepared_pins input pins mode value records fuel arguments values final Accepted Size Parsed Run)\n as(k & signal & last & prepared & names & levels & lists & graph & persistent & scratch & handles & nameHandles & levelHandles & raw & user & declarations & Post).\n exists records,k,signal,last,prepared,names,levels,lists,graph,persistent,scratch,handles,nameHandles,levelHandles,raw,user,declarations.\n exact(conj Parsed Post).\nQed.\nPrint Assumptions checker_entry_prepared_accepted_pins.\n"
+    }
+  },
+  "supporting_source_pins": {
+    "AguaLProtectedArray": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-ground-loop-work/AguaLProtectedArray.v",
+      "sha256": "6ffab014d7d40df14aa36a3fabfae9875e5b84dc43e331ec4ff954728368b38f"
+    },
+    "AguaLProtectedControlCell": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-ground-loop-work/AguaLProtectedControlCell.v",
+      "sha256": "add73b8308d532b8ef49aea42cd13ee499b15e3711634feab8abc1c8341ed7af"
+    },
+    "AguaLProtectedControlIndex": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-ground-loop-work/AguaLProtectedControlIndex.v",
+      "sha256": "d0ef6a5d1b070771f2fbad1f5cf8e975b52819040ab9827a8194aacc54f9e57f"
+    },
+    "AguaCheckerReservedNameValues": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-ground-loop-work/AguaCheckerReservedNameValues.v",
+      "sha256": "f1cf95fa5fe88b40c7b5d63eb1111711329b031bfa453835d69a0f38cc51605b"
+    },
+    "AguaCheckerInstallStepPrefix": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-ground-loop-work/AguaCheckerInstallStepPrefix.v",
+      "sha256": "25664cbd37d3d5fe36cce8e5fd50836c495e476ed8a320d2650f8d4bf9e36832"
+    },
+    "AguaCheckerEntryAcceptedInput": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-ground-loop-work/AguaCheckerEntryAcceptedInput.v",
+      "sha256": "3de20e5d32e559996c505580fdedb0443ae0c19ba86215c94245561c3f466a9f"
+    },
+    "AguaCheckerPrepareCompleteSource": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-ground-loop-work/AguaCheckerPrepareCompleteSource.v",
+      "sha256": "2f80a485de5f4ea8c4a074b798ed98a8d94101381313e49544d7f169bb37b9af"
+    },
+    "AguaCheckerEntryAfterFrontend": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-ground-loop-work/AguaCheckerEntryAfterFrontend.v",
+      "sha256": "16497ea9ae42f24984c49b16d133d7dbb9aae0287f852d7eaee4935f0f795fb0"
+    },
+    "AguaLFrontDeclRowMeaning": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-ground-loop-work/AguaLFrontDeclRowMeaning.v",
+      "sha256": "7fe33b01a043fc3ca0adcd37f8509017a878751a80285a768b3ff77d6b40b726"
+    },
+    "AguaLDeclRowNames": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-ground-loop-work/AguaLDeclRowNames.v",
+      "sha256": "f9f04985892e94846f90f68f5839250dcbfb98151d3bdfb1e1b776b21092db41"
+    },
+    "AguaLFrontFullDeclarationArena": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-ground-loop-work/AguaLFrontFullDeclarationArena.v",
+      "sha256": "57d508f5882d0e9641b2b8cdc80f0ffa1dfc1f15dcc7a00c575f246f53590b76"
+    },
+    "AguaLFrontDeclRichAssembly": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-ground-loop-work/AguaLFrontDeclRichAssembly.v",
+      "sha256": "a73c948cdcb0f707dab2f4cf10a86509b418ef12ed0111a7023854706081b019"
+    },
+    "AguaLFrontFullDeclarationRow": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-ground-loop-work/AguaLFrontFullDeclarationRow.v",
+      "sha256": "0e0681e558fda3a6ebc9ee674a0033cf1bfdb9485d27213dc6693267719061a6"
+    },
+    "AguaLFrontPersistentNameEquality": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-ground-loop-work/AguaLFrontPersistentNameEquality.v",
+      "sha256": "1d0d9f04fa42214784a099c1b34772f9efd74981b61bb1d605d0cbe52397b850"
+    },
+    "AguaLArenaHandle": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-ground-loop-work/AguaLArenaHandle.v",
+      "sha256": "3b4a7f3531e81f470c372578c7ea27806cbbd3639f182d1c07f5bde6f8ca3729"
+    },
+    "CoreNative": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/CoreNative.v",
+      "sha256": "8e4ba5d570a25da2f6728da6543baac7a23be30a2a726c3e744a76ebbcdcbc6f"
+    },
+    "SourceTrustStage": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceTrustStage.v",
+      "sha256": "d0f1b885dfd68eb3b07eba95e4e86baff5a3dcbef35e97d882a8011f04a1c1de"
+    },
+    "prepare_complete_source_checker.py": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/x64/prepare_complete_source_checker.py",
+      "sha256": "1202c067fb8b4f840167de1472670b4e0fbb13c1414aa21cba40f7c42de378db"
+    },
+    "entry_prepared_source_checker.py": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/x64/entry_prepared_source_checker.py",
+      "sha256": "82219a9c0f1d36d6d310a927fb57569dceed3046d22aa4fb6703cc8852e73b80"
+    },
+    "embed_checker.py": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/x64/embed_checker.py",
+      "sha256": "005f051966dce8bab95f61bc822a28d00ac026658b04b161f5d28bcdda6cf307"
+    },
+    "grow_clear_checker.py": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/x64/grow_clear_checker.py",
+      "sha256": "d8aa3bae218e524d18db04fc5bda30e34961c9280bd4d6380128dff06f607d6b"
+    },
+    "front_parameter_frame_checker.py": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/x64/front_parameter_frame_checker.py",
+      "sha256": "e22ebcbaa83dd48d7fc1ccfa2443508b3e02d44e53d60ea4c5a269117d3f63e3"
+    }
+  },
+  "findings": [
+    {
+      "topic": "literal pin_in and ranges",
+      "result": "No mismatch found",
+      "detail": "Exact source function1295/part040 has arity3/locals4, reserved initialization abort588, unsigned exclusive limit, physical equality and recursion. Generated Nat call [key,15,30] covers primary indices14..28; reduce [key,44,46] covers43..44. These are precisely the seven natOpNames plus eight natDivModNames, and Lean.reduceNat/Lean.reduceBool respectively."
+    },
+    {
+      "topic": "physical handle and mask",
+      "result": "No mismatch found",
+      "detail": "The actual install_step_go masks row field1 by4294967295. Generic meaning_bound derives the 32-bit handle bound from NameStores+FrontNameMeaning; identity does not assume that desired mask equality. execution_from uses a closed canonical name graph in the before state plus unchanged physical pin reads in the current state, so it does not incorrectly require post-scratch closure."
+    },
+    {
+      "topic": "installation entry frames",
+      "result": "No new callee-success oracle",
+      "detail": "The20-function transitive closure for tbl_cnt/flush_caches/scratch_enter/iw_reset is exact and has no word writes/copies to arrays67 or128. The generated preservation lemmas consume a successful actual invoke. The install_step wrapper derives counted/flushed/opened/action states from the existing literal prefix theorem, preserves the original fuel k and argument values, and composes only the three actual calls before install_step_go."
+    },
+    {
+      "topic": "complete preparation frame",
+      "result": "No additional semantic premise",
+      "detail": "The58-function prepare_prelude closure is exact; no word writes/copies to128 and every one of10 control-array write sites syntactically excludes cell1 under the existing admitted index classes. PrepareCompletePins has exactly the inherited complete-source antecedents; it derives output closed-scratch and physical reserved-pin meaning using flag/array retention and name-view extension."
+    },
+    {
+      "topic": "accepted raw entry",
+      "result": "No new parsed-input callback",
+      "detail": "EntryPreparedPins consumes the same parsed-record witness as its inherited source theorem and retains it through the concrete frontend/preparation run. EntryPreparedAcceptedPins removes that premise using checker_entry_accepted_input and preserves the existential records. Its only hypotheses are actual successful check_a, non-error values, and the original finite word-size bound; all intermediate graph/state/pin properties occur as conclusions."
+    },
+    {
+      "topic": "ordinary versus inductive scope",
+      "result": "Scope is explicit and appropriate",
+      "detail": "AguaLInstallRowName.ordinary requires DeclarationRowMeaning, whose DeclarationForm covers Axiom/Definition/Theorem/Opaque/Quotient, not tag6 inductives. FullDeclarationArena in both preparation wrappers still carries the disjunctive FullDeclarationRow for ordinary and complete inductive rows. No generated source applies the ordinary lemma universally. The separate and_pin_ok ordinary masked comparisons target primary slots12/49/50 (And/And.intro/And.rec); proving that guard, especially its tag6 canonical-block path, is outside these13 targets."
+    }
+  ],
+  "remaining_boundaries": [
+    "All13 targets remain uncompiled/unaccepted in this review. Exact generator reproduction and static scans do not establish tactic success or a new kernel theorem.",
+    "The prefix frame concludes at dispatch and deliberately does not preserve arrays through install_step_go or its action/tail. No whole installation semantics follows from this cohort alone.",
+    "The entry endpoint is immediately after prepare_prelude and before the literal intern_all_pins, declaration-count read, install_fold_go and par_compact. It retains the entire actual remaining step as a conclusion; those later semantics remain required.",
+    "The before-state NameStores, closed canonical graph and actual ordinary row meanings still require concrete instantiation at installation use sites. Physical pin/read retention alone is not full current graph preservation.",
+    "This review covers the pinned L program export and source wrappers. Compiler/ABI, physical x64 machine execution, final installer/source-checker and replacement-foundation composition remain independent obligations."
+  ],
+  "no_checked_source_or_generator_edited": true,
+  "no_compiler_proof_parent_fifo_or_process_action": true,
+  "no_checkpoint_promotion": true,
+  "full_port_complete": false
+}
