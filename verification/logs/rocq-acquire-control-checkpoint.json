@@ -1,0 +1,32 @@
+{
+  "recorded_utc": "2026-12-02T02:35:58.665404+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourcePromiseAcquirePrelude",
+    "SourceParallelInstallActorTiming",
+    "SourcePromiseAcquireEntry",
+    "SourceParallelAcquireProgress",
+    "SourceParallelAcquiredInstall"
+  ],
+  "files": {
+    "rocq/SourcePromiseAcquirePrelude.v": "e3a96d25ee6b4dc69c9b279c9c09e88bbdbccdb395f1b33b1289ae01d16d312a",
+    "rocq/SourceParallelInstallActorTiming.v": "b01f18e6a0c1654f355bcc31c5a6e1538711a5fa2c417d4360863827ef48bd85",
+    "rocq/SourcePromiseAcquireEntry.v": "b6c6cabe34b11c81fa1039fa7302ad0c9d68376d35bde13587bf50fc8e9d4b48",
+    "rocq/SourceParallelAcquireProgress.v": "25c36d0efdf948bd9eceecf246a04c341a38dd7c788f841d9c6d80494ff62546",
+    "rocq/SourceParallelAcquiredInstall.v": "2cdb5411aa9c47773c11592485638297ad2832184a4fec8392e3c03015ba633c"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "scope": "The literal commit acquisition prefix now executes peekDone first and invokes tryTake only after the actual None reply. Branch provenance is derived from source control, including Available, SelfInstall and WaitDone. The constructed prefix retains the selected worker phase, earlier actual slot availability, the free pending slot and reusable installer resources; a true claim derives its ownership from the initialized record history. The common caller/live execution constructs this whole prefix, carries an actual endpoint read receipt for Available, and transfers the acquired branch directly to the previously checked actual installer without issuing a second claim. No completed acquisition, expected answer or ownership certificate is an input to prefix construction; installer completion still requires the enclosing control to establish the retained entry conditions. A separate literal installTimed model now distinguishes runtime protocol actor from heartbeat display lane, including the disabled-reporting helper lane zero, while its body relation remains an explicit integration boundary. These results do not yet connect all timing/live instructions into the common execution. Full source worker/commit/task PCs, the complete wait path, corrected reporting placement, installer re-entry invariants, initialization of earlier-slot/resource conditions, persistent marking/native heap effects, stop/exception/cleanup/drain, HOL joins, actual x64 completion and final fresh recursive audit remain open; full_port_complete remains false.",
+  "acceptance": "Independent audit of all5 additions with exact4108 prior pairs and703 library objects required; final fresh recursive audit remains.",
+  "audit": "All5 new modules independently kernel-checked with exact4108-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4113,
+    "new_targets": 5,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-acquire-control-closure-checkpoint.json"
+  }
+}

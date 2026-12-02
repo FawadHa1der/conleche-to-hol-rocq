@@ -1,0 +1,94 @@
+NATIVE TOOLCHAIN The Rocq Prover, version 9.2 compiled with OCaml 5.4.1 
+PRIOR4108 source/object identities and703 exact library identities verified.
+BUILD SourcePromiseAcquirePrelude
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourcePromiseAcquirePrelude.v"]
+File "./SourcePromiseAcquirePrelude.v", line 79, characters 27-36:
+Error:
+In environment
+mode : CheckMode
+fuel : nat
+pins : list NatWfChecks.NatWfChecks.PinSet
+ds : list Declaration
+hash : Name -> nat
+parts : nat
+base : SourceDeferredBase.SourceDeferredBase.BaseIdx
+gate, jobs, owner, key : nat
+before : SourcePromiseCallerScheduler.State
+Prefix :
+  SourcePromiseCallerScheduler.Runs mode fuel pins ds hash parts base gate
+    jobs (SourcePromiseCallerScheduler.initial ds hash base gate jobs) before
+Free : SourcePromiseCallerScheduler.pending before owner = None
+observed : SourcePromiseRecordCall.K.State
+packet : SourcePromiseRecordCall.B.Packet
+Read :
+  SourcePromiseRecordCall.Runs mode fuel pins ds hash parts base gate jobs
+    owner key
+    {|
+      SourcePromiseRecordCall.machine := before;
+      SourcePromiseRecordCall.control :=
+        SourcePromiseRecordCall.Begin SourcePromiseRecordCall.Peek
+    |}
+    {|
+      SourcePromiseRecordCall.machine := observed;
+      SourcePromiseRecordCall.control :=
+        SourcePromiseRecordCall.Done
+          (SourcePromiseRecordCall.Peeked (Some packet))
+    |}
+ReadPrefix :
+  SourcePromiseCallerScheduler.Runs mode fuel pins ds hash parts base gate
+    jobs (SourcePromiseCallerScheduler.initial ds hash base gate jobs)
+    observed
+ReadFree : SourcePromiseCallerScheduler.pending observed owner = None
+ReadFrame : SourcePromisePublishFootprint.Frame before observed
+Unable to unify "Runs (reading ?before) (reading ?after)" with
+ "Runs
+    {|
+      machine := before;
+      control :=
+        Reading (SourcePromiseRecordCall.Begin SourcePromiseRecordCall.Peek)
+    |} ?middle".
+
+EXIT 1 seconds 15.91 peakKiB 6758912 native_min_free_percentage 68
+NATIVE TOOLCHAIN The Rocq Prover, version 9.2 compiled with OCaml 5.4.1 
+PRIOR4108 source/object identities and703 exact library identities verified.
+BUILD SourcePromiseAcquirePrelude
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourcePromiseAcquirePrelude.v"]
+EXIT 0 seconds 14.82 peakKiB 5767200 native_min_free_percentage 71
+BUILD SourceParallelInstallActorTiming
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceParallelInstallActorTiming.v"]
+EXIT 0 seconds 1.53 peakKiB 159248 native_min_free_percentage 73
+BUILD SourcePromiseAcquireEntry
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourcePromiseAcquireEntry.v"]
+File "./SourcePromiseAcquireEntry.v", line 21, characters 3-111:
+Error: Found no subterm matching
+"SourcePromiseFineSchedulerExecution.workers
+   (SourcePromiseCallerScheduler.shared
+      (SourcePromiseRecordCall.machine
+         {|
+           SourcePromiseRecordCall.machine := after;
+           SourcePromiseRecordCall.control :=
+             SourcePromiseRecordCall.Done
+               (SourcePromiseRecordCall.Taken true)
+         |}))
+   owner"
+in the current goal.
+
+EXIT 1 seconds 14.82 peakKiB 7390464 native_min_free_percentage 72
+NATIVE TOOLCHAIN The Rocq Prover, version 9.2 compiled with OCaml 5.4.1 
+PRIOR4108 source/object identities and703 exact library identities verified.
+BUILD SourcePromiseAcquireEntry
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourcePromiseAcquireEntry.v"]
+EXIT 0 seconds 14.86 peakKiB 5767456 native_min_free_percentage 70
+BUILD SourceParallelAcquireProgress
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceParallelAcquireProgress.v"]
+EXIT 0 seconds 16.91 peakKiB 7554864 native_min_free_percentage 69
+BUILD SourceParallelAcquiredInstall
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceParallelAcquiredInstall.v"]
+EXIT 0 seconds 16.88 peakKiB 7494048 native_min_free_percentage 69

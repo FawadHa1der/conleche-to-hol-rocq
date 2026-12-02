@@ -4166,6 +4166,11 @@ coqc -R . ConLeche SourcePromiseRecordProtocol.v
 coqc -R . ConLeche SourcePromiseRecordProgress.v
 coqc -R . ConLeche SourcePromiseRecordCallerState.v
 coqc -R . ConLeche SourceParallelRecordProgress.v
+coqc -R . ConLeche SourcePromiseAcquirePrelude.v
+coqc -R . ConLeche SourceParallelInstallActorTiming.v
+coqc -R . ConLeche SourcePromiseAcquireEntry.v
+coqc -R . ConLeche SourceParallelAcquireProgress.v
+coqc -R . ConLeche SourceParallelAcquiredInstall.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8275,6 +8280,11 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePromiseRecordProtocol \
   ConLeche.SourcePromiseRecordProgress \
   ConLeche.SourcePromiseRecordCallerState \
-  ConLeche.SourceParallelRecordProgress
+  ConLeche.SourceParallelRecordProgress \
+  ConLeche.SourcePromiseAcquirePrelude \
+  ConLeche.SourceParallelInstallActorTiming \
+  ConLeche.SourcePromiseAcquireEntry \
+  ConLeche.SourceParallelAcquireProgress \
+  ConLeche.SourceParallelAcquiredInstall
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
