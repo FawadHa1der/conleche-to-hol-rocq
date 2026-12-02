@@ -1,0 +1,787 @@
+# Concrete accepted-run inputs for the fifth graph law
+
+The actual fifth graph law is sealed in
+`logs/hol-fitted-actual-graph-induction-checkpoint.json`, SHA256
+`356beab8b7c7aa5aba96d939d381cdeeae7037471ad473e9c9207fa891036dfe`.
+Its explicit static premises still require construction from an accepted run.
+The separate frozen fifth-law audit manifest is
+`logs/hol-actual-fifth-law-audit-v1.json`, SHA256
+`77453c9df5f2d0ff375fa5d9a9a7e7655862c40340a8d9992adec767aa67cf7b`.
+Root independently authenticated its sources, original logs and object/interface
+identities. Neither this seal nor the following parameter components establishes
+full GraphRecKit assembly, final declaration-fold correctness or the complete port.
+
+Five accepted-run static-input components are now closed:
+
+- `SOURCE_ACTUAL_PARAMETER_PREFIX_FIT` derives the fitted actual parameter
+  segment, exact readings and dropped frame. Receipt
+  `logs/hol-fitted-actual-parameter-prefix-checkpoint.json`, SHA256
+  `9eb06224d02b21b53a9af39705c986554d9fc76fba393d1228dd48039cd5e8bd`;
+  1.05 seconds, one sealed prerequisite and one fresh source.
+- `SOURCE_ACTUAL_PASS_PARAMETER_SHAPE` derives the exact stored parameter
+  telescope from the accepted pass and actual context opener. Receipt
+  `logs/hol-fitted-actual-pass-parameter-shape-checkpoint.json`, SHA256
+  `90587880e8940fc70c98762e19a3fe0ee307e1d99e3ea78e8ed8080d92b4f430`;
+  2.23 seconds, one fresh source.
+- `SOURCE_ACTUAL_PASS_FITTED_PARAMETERS` composes those components with the
+  actual selected former and retained frozen readings. It derives frozen
+  parameter fit at the declared valuation, parameter satisfaction, and the
+  concrete root sort-level equality. Receipt
+  `logs/hol-fitted-actual-pass-parameter-fit-checkpoint.json`, SHA256
+  `aebd1e26d46394d75fcec25231a28940b1f7291f9d0f76ab08e84e48ed95dafc`;
+  27.17 seconds, 153508 KiB peak RSS, 4907616 KiB minimum available memory,
+  five sealed prerequisites plus one fresh source. Actual exit and exact
+  retained-parent idle identity were independently verified.
+
+- `SOURCE_ACTUAL_ROOT_READBACK_VALUES`, `SOURCE_ACTUAL_ROOT_READBACK_RETAINED`
+  and `SOURCE_ACTUAL_ROOT_READBACK_FITTED` compute arbitrary-depth restoration,
+  transfer it through retained readings, and identify the installed carrier
+  frame while preserving the exact caller tail. Receipt
+  `logs/hol-fitted-actual-root-readback-checkpoint.json`, SHA256
+  `ec417ce9fc71e4a6aee51bcb80409ec13be1ed3c9bb0254f64e5df1b9f395513`;
+  2.95 seconds / 135912 KiB peak RSS / 5170104 KiB minimum available memory,
+  all three closed exports. Actual exit and exact idle independently verified.
+  The five failed diagnostic attempts are preserved. The final proof routes
+  the existing fit premise directly and eta-normalizes the carrier function.
+
+- `SOURCE_ACTUAL_PASS_ROOT_INPUTS` is now closed on its first runtime check.
+  Actual accepted history/pass, concrete native constructor state and the fitted
+  generated prefix derive parameter satisfaction, concrete root sort-level
+  equality, the exact arbitrary-tail carrier restoration, ambient root GSat
+  and parameter-prefix GSat. Bound context variables and resolved member names
+  are extracted internally. No readback, fit or GSat callback is supplied.
+  Receipt `logs/hol-fitted-actual-pass-root-inputs-checkpoint.json`, SHA256
+  `8fa07b6c256079c196b950472daf083f6fe7580b4c50b9d6ddf6738640723f67`;
+  56.18 seconds / 162236 KiB peak RSS / 4935572 KiB minimum available memory,
+  seven sealed prerequisites and one fresh source. Exact actual exit/idle was
+  independently verified before handing the HOL slot to Parser.
+
+Their frozen index is `logs/hol-actual-static-extraction-seals-v4.json`, SHA256
+`99778cd172f4e8b0523a288fe146020c98d12657c91ef62631700bcec0db73f7`. All earlier indices are retained.
+All five source/object/interface identities are frozen by their receipts.
+
+The next obligation is full accepted-source static-input assembly and direct
+instantiation of `SOURCE_FITTED_ACTUAL_GRAPH_INDUCTION`. Native constructor,
+former and static-state clauses must be extracted from the accepted block's
+actual generated state; forest/rows and class metadata must come from their
+literal checked runs. Parser owns the remaining native state joins and final
+GraphRecKit/declaration-fold composition. These five components do not yet
+close those endpoints or establish the whole port.
+
+The failed first parameter-fit attempt is retained under
+`logs/hol-actual-pass-parameter-fit-accepted-frozen-parameter-fit*`; it reached
+all semantic intermediate facts but failed at broad final conjunct rewriting.
+The sealed source uses explicit conjunct routing and exact reading/frame
+identities. Its runner `hol_actual_pass_parameter_fit_target_v1.py` has SHA256
+`7d1ed2e47300306b0abfa5d51fb06809731ca80488eef39dd9f60bb0eda83ac6`.
+
+All fresh checks use exact RelKit parent 84844/start12678763, kernel/server3/
+baseline pins from `logs/hol-forward-relkit-warm-checkpoint.json` (SHA256
+`f3f77dc5c7ecec133f2ac3977e87b3b6861d3699aae133df729c361f365deae2`).
+The unchanged limits are 90 seconds, 1 GiB child RSS and 2 GiB available-memory
+admission/runtime floor. Every failed attempt is retained and actual exit is
+verified before handoff. All earlier warm parents remain retained.
+
+After these components, construct the full accepted-source static package using
+`SOURCE_BLOCK_PASS_SUPPORTED_FOREST`, native installed/former states, accepted
+FullFitMono and concrete constructor preservation. Parser owns block state and
+projection closure, native graph-choice, GraphRecKit assembly and final history
+integration. Existing `SOURCE_PASS_AMBIENT_CANDIDATE_CONTEXT` supplies ambient
+root GSat after the exact parameter fit and restored carrier frame are derived.
+
+The now-checked concrete root-input join is:
+
+1. Accepted-pass telescope identity plus fitted generated prefix yields the
+   frozen current parameter fit at the declared level assignment.
+2. Compute root restoration in the constructor environment from installed
+   member prefixes, then transport it back through retained former names.
+3. Apply `SOURCE_PASS_AMBIENT_CANDIDATE_CONTEXT` with the actual typed LFP
+   carrier to obtain GSat for the complete restored root context.
+4. Apply `SOURCE_VARIABLE_CONTEXT_PREFIX_GSAT` to drop the member holes.
+   The exact member-hole length and `SOURCE_DROP_FRAME_CONS` recover the initial
+   parameter frame; the checked parameter-prefix decomposition identifies it
+   with the actual caller frame dropped by the generated slot count.
+
+This derives both opaque root-frame and parameter-GSat inputs. It preserves
+arbitrary caller tails and all declared-level/Prop cases. Parser has acknowledged
+this boundary for direct use in final recursive graph input/GraphRecKit closure.
+
+
+Direct endpoint work after v4 review:
+
+`hol-light/source_fitted_actual_pass_graph_induction.ml` is a syntax-compiled,
+unsealed draft. Its contract has exactly the actual history/pass/genRecCheck
+premises of `SOURCE_CONTAINER_HISTORY_RECURSIVE_BLOCK_GRAPH_INPUTS`, returns
+the same existential context/generator and native state outputs, and adds the
+fifth graph law for every fitted generated prefix. Parser will consume those
+same witnesses when joining the native first four laws. No 90-conjunct static
+package occurs in the endpoint contract.
+
+The draft now contains explicit native prior/current services, accepted former
+state, full-fit monotonicity, constructor transfer and retention, current record
+selection, concrete root inputs, and accepted forest/rows extraction. It also
+contains the host-authored prior-record/companion retention, literal
+class/table/context/name metadata, selected former universe-list uniqueness,
+and final exact conjunct assembly. These new proof steps have not yet executed.
+The 503-line draft passed its first OCaml syntax/type compile in 0.54 seconds,
+with actual compiler exit 0. This is not a HOL proof. Its current SHA256 is
+`4d2e00ae3d26778a99bca8e0b14a396670e12a3ad4e793525d68b90602f535ab`.
+Parser has separately sealed the native first-four-law composition
+`SOURCE_CONTAINER_HISTORY_GRAPH_RECURSOR_LAWS`, checkpoint
+`hol-container-history-graph-laws-checkpoint.json`, SHA256
+`20ed097ef804e986aa0f03689c59717bf078985e7a201e79b88d3ba07103489e`
+(55.47 seconds on GraphChoice 7771). It uses the same generated domain,
+decoder and predecessor expressions. That new unit is outside the already frozen
+531-unit union inventory and must be admitted separately for the eventual
+same-witness graph-kit composition. Neither that composition nor the accepted-pass
+fifth-law endpoint is sealed yet.
+
+The accepted-pass draft ends with strict diagnostic matching of the sealed fifth law's conjuncts,
+so missing premises cannot silently become assumptions or admitted results.
+A separate host comparison confirmed that the complete statement prefix equals
+the sealed native graph-input statement after only `cval` to `priorval` bound-variable
+renaming and whitespace normalization. Only the fitted-prefix fifth-law conclusion
+is appended. This comparison is not a HOL proof.
+
+Parser has now sealed the native recursive graph-input source: receipt
+`logs/hol-container-history-recursive-inputs-checkpoint.json`, SHA256
+`05a7fb41afe0771eb78d71411b7461b04de79141ebdb750a9fe0b293416d6a96`.
+The transitive comparison shows that CtorComplete 94536 requires 531 sealed
+additions plus the fresh endpoint, versus 583 additions on RelKit 84844.
+The latter inventory has three unresolved legacy receipt matches and is not
+the proposed execution base.
+
+Frozen CtorComplete evidence is
+`logs/hol-pass-graph-ctor-complete-discovery-v1.json`, SHA256
+`9bbf7cebe09f6ce88dfe73b97643a07bedcc39d2f21615c96b867a120220bbda`.
+All 531 additions have exact successful receipt matches. The separate
+`logs/hol-pass-graph-branch-compatibility-v1.json`, SHA256
+`ef4d2b67dacf05dcd576972a21978c157eedcec6011a7c7dbc9d1db2b7768c9e`,
+authenticates 1,451 inherited source/object pairs and 2,313 inherited interface
+digests. All 532 queued pairs have matching interfaces; there are zero
+artifact, self-interface or cross-import conflicts and no unresolved imported
+baseline interface. Historical CMI-byte limitations remain explicit.
+
+The unapproved plan `logs/hol-pass-graph-lineage-stage-plan-v1.json`, SHA256
+`f06b465605ef378bf4515dabb139c8423fd7213e2693d65639f7a67df43ff702`,
+orders the sealed additions into 18 stages. Original 181.44-second and
+188.64-second cohorts, and the near-limit 175.59-second cohort, are split.
+Every original timing is only a scheduling reference, not a measurement or
+upper bound for an exact new subset. Union stage 01 has now passed. Parser's separately reviewed six-unit GraphChoice
+warm is sealed, with exact parent 7771 / start 13663469 / 2,350 units and receipt
+`f6954cebcfd73129a99c36d2f533491772bece60f9b449f478a639cd37616889`.
+Root independently verified that endpoint. The first executable stage was independently reviewed and is frozen as `hol-decoder-graph-union01-preflight.json`
+(`32753dfbff4c918c960a918e612b4a363c99a5aa1bc0fd78009bc8821f1d5da4`)
+and `hol-decoder-graph-union01-warm-v1.py`
+(`52f4e8fd6d3872d3551f7f1b984f93859255d477e71350577d5679345fc2d7aa`).
+It contains exactly four previously sealed native constructor/generation input
+units and five exports. Its actual replay passed in 29.95 seconds, peak
+167,032 KiB, minimum available 5,097,968 KiB. Checkpoint
+`hol-decoder-graph-union01-warm-checkpoint.json`, SHA256
+`f2302d59ce07ab8e40effe45da82091dc67c1c28d03d8747d9387e3778e78e06`,
+records parent 10037 / start 13709676 / 2,355 units. The old child exit and new
+READY, identity and idle checks passed, including an independent saved verifier. Source/CMO/CMI and original receipt/log checks, dependency
+order, and inherited/self/cross-interface checks passed. Its earlier exact cohort
+took 29.47 seconds on CtorComplete. Stage 02 was independently reviewed and passed with 45 sealed units /
+114 exports in 105.64 seconds, peak 180,616 KiB, minimum available
+4,965,900 KiB. Its checkpoint is
+`hol-decoder-graph-union02-warm-checkpoint.json`, SHA256
+`9d8519e9e27ab611953b26b792847d856722c65364ee2d20f531c59c1968d4a7`.
+New parent 13645 / start 13779089 / 2,401 units and old parent 10037 both
+passed independent exact identity/READY/idle checks. Stage 03 then passed its
+independently reviewed exact 45-unit / 88-export replay in 102.25 seconds, peak
+183,852 KiB, minimum available 4,846,168 KiB. Receipt
+`hol-decoder-graph-union03-warm-checkpoint.json` has SHA256
+`97d7dd6cad02fbe3d5965c82e43246a93f5de44897dc417194745d4d006af28c`;
+new parent 18454 / start 13825990 / 2,447 units and old parent 13645 both
+passed independent exact identity/READY/idle checks. The approved 32-unit stage 04
+then hit the unchanged 180-second guard: 180.04 seconds, peak 187,076 KiB,
+minimum available 4,717,680 KiB. The stopped attempt is preserved as
+`hol-decoder-graph-union04-stopped-attempt-v1.json`, SHA256
+`f209bc21e36ff9702b128283c5bfd822b660406b87c61013a6c1da1a97cb4390`.
+Exactly 27 modules / 51 exports completed before `Source_positivity_hole_transport`;
+this is not an accepted warm endpoint. Retained parent 18454 and old 13645 both
+passed the independent actual-exit/idle check.
+
+The unchanged 32 sources are partitioned into 27 and 5 in
+`hol-pass-graph-union04-split-plan-v1.json`, SHA256
+`65d56861fa0f8a4f82a5f74daf7fcf48c50ebf32d8f73a292673f66266f995fb`.
+Concrete first subset 04a metadata passed on 18454 and is frozen for root review:
+preflight `e348bcd8ac249b75c58e67a5ea0548dde9a7f170293caf5aaccddb27880605ee`,
+warm helper `6e8754c54d80ab3b413a59fb3641902907f5f8f683bac62fd61f6ffde5e27a17`.
+Root independently approved the exact 04a proposal, and it passed in 95.24
+seconds, peak 187,076 KiB, minimum available 4,716,288 KiB. The new checkpoint
+`hol-decoder-graph-union04a-warm-checkpoint.json` has SHA256
+`dddb5a98f8376891b1dd89c2bd4872672c2617436be3c6ea4c71d7fe102e751f`.
+New parent 24831 / start 13909812 / 2,475 units and old parent 18454 passed
+independent exact identity/READY/idle checks. The remaining five-unit 04b
+proposal was separately reviewed and approved on this endpoint. Its guarded
+replay passed in 136.08 seconds, peak 175,020 KiB, minimum available
+4,615,852 KiB. Checkpoint `hol-decoder-graph-union04b-warm-checkpoint.json`
+has SHA256 `cca59987cf307f11ef08cbd9ad2a6174dcb0e99c0f6c0f35c5f7e5bc246e97d5`.
+New parent 28657 / start 13963208 / 2,481 units and old parent 24831 passed
+independent exact identity/READY/idle checks. This covers the original unchanged
+32 units across two accepted endpoints; the original stopped attempt remains
+a failure. The exact 04b
+preflight SHA256 is `e4436bffa38a7c20586f40ff69ab2a7ab5a8189e905427912ff8a0ddd50c46d5`,
+and the warm helper SHA256 is `3f6c018d885df49f0d2027bffb940bd910e7965a75f753b77f661a538b41465c`. Stage 05 was independently reviewed and passed: exact 41 sealed units /
+101 exports on 28657, in 74.63 seconds, peak 189,004 KiB, minimum available
+4,471,864 KiB. Receipt `hol-decoder-graph-union05-warm-checkpoint.json` has
+SHA256 `1a7f35f108fcc4960f6c5f76ad0c207fe8f3c2d542be4efe5b193587d4f8c19d`.
+New parent 33205 / start 14023419 / 2,523 units and old parent 28657 passed
+independent exact identity/READY/idle checks.
+Preflight SHA256 `a4ee525445585b8bbeb936dd38d60ed93556e00095a05c06b2dd01ca8d0d4d4c`,
+verifier v2 `3d4f5e42453dd71660a2efcc52678f7975d999c583fbe850f9c3798da8346bf4`,
+and warm helper `c69505786035d3b0e7d0a03a7b74c075ab396b4be0fd7c9815c67ad8dee44e3f`
+remain frozen. Metadata v1 stopped before any proof at a
+lowercase split-parent READY marker; v1 and its diagnostic note are retained.
+V2 changes that expected suffix to uppercase `04B`; source/object/interface
+checks and all cross-import checks passed.
+
+Root requested a conservative 53/52 partition of the unchanged 105-unit
+stage 06. `hol-pass-graph-union06-split-plan-v1.json` has SHA256
+`1f51c6c1dbf8ea6425e9dea3e9db24a2faade9740fd1e8de470aafb88ba125ff`.
+The first subset has 111 exports and the second has 85. The 112.5-second
+original cohort reference is not a bound for either subset. The first subset passed metadata checks against accepted parent 33205
+and is frozen for independent review: preflight
+`ac3418c624ae4dc9a2f819b330cad42d08c0f5486777d13eeafef80f4f31ddfe`,
+verifier `3adeea95c740010b617ab29e4828565032f3a09018def215f5017b9a035786a0`,
+warm helper `aaad5a08bf7991be12ab5efca943e9a86cb58af2313fed1c17b5f20254d71c03`.
+Root independently approved the exact 06a proposal. Its replay passed in
+104.78 seconds, peak 193,412 KiB, minimum available 4,343,828 KiB.
+Checkpoint `hol-decoder-graph-union06a-warm-checkpoint.json` has SHA256
+`b1d98c15f8fb08830806af105f897f4aa47181f5feeabfa1e6a59f906e4b5fa5`.
+New parent 40137 / start 14087147 / 2,577 units and old parent 33205 passed
+the independent exact identity/READY/idle checks. Root independently reviewed
+and accepted this endpoint.
+
+The remaining 52 units / 85 exports passed metadata preflight on that exact
+accepted endpoint and are frozen for separate root review. Preflight
+`hol-decoder-graph-union06b-preflight.json` has SHA256
+`7a32de64916ef1cc4a39580b6d8b1644c38f3ed0ce861201824ae48be67dfb07`,
+verifier `e4f7ac850c4c73b8a6225e1222e404b392e5283513233d63b8f1f7132f0a746a`,
+warm helper `cfd2a2ab1c1c8e1fae93185ca96eeca8949e0f15986eb0546dfa499fd244d63a`,
+and server `47b92946861e9cf3c993d1f1bc1b307c665d577bba1f590459ff07b0220a0163`.
+Root independently approved the exact 06b proposal after checking all 52
+units / 85 exports, six original receipts, four verifiers, the remaining
+contiguous partition, and the accepted parent identity. Its guarded replay passed in 80.99 seconds, peak 196,816 KiB,
+minimum available 4,203,120 KiB. Checkpoint
+`hol-decoder-graph-union06b-warm-checkpoint.json` has SHA256
+`dfe8765e949a71d73be0a50f13803d16d4290c8e0cafdc2abc73d73d973dfe25`.
+New parent 44838 / start 14143181 / 2,630 units and old parent 40137 passed
+the saved independent exact identity/READY/idle verifier. The original unchanged
+105 units are now replayed across accepted 06a and 06b endpoints. Every earlier
+parent remains retained.
+
+Stage 07 metadata passed on that exact accepted 06b endpoint and is frozen
+for root review: 15 sealed units / 24 exports. Preflight SHA256
+`48c42edf757f05715320f5f64429f0ddc60df51dfed35471c977045caf995977`,
+verifier `b0fa30e711cce9e8198239aeaf6902df94cc974e83404fa6c82049cf5c9b170a`,
+warm helper `5c868434e27979703a679cd58f3d7b2311645e69e9e8fe61cb7dc7fd356ea729`,
+and server `353069ff1a7920ad19897fc5cc52977e290314fcfc7c59c53a7dc9be3a677cc3`
+are immutable. The 15.74-second historical classification bootstrap and the
+original receipt replay timings are references, not a runtime bound for this
+unmeasured subset. Root independently approved this exact proposal. Stage 07 passed in 10.14
+seconds, peak 174,864 KiB, minimum available 4,133,140 KiB. Checkpoint
+`hol-decoder-graph-union07-warm-checkpoint.json` has SHA256
+`3f4463f85838bc55619d5a3c7bba5f144d3aff811b591aee6fa36641cd44a642`.
+New parent 49640 / start 14206416 / 2,646 units and old parent 44838 passed
+the saved independent exact identity/READY/idle verifier. Stage 08 metadata passed on this accepted endpoint: exact 35 sealed units /
+69 exports, preflight `8275d17dc647fe72b208deca08c30774204a89dd903236e53e0395df87e33966`,
+verifier `07813d6b43b17a3815bc84e40abdb1b36a4453c191bda2c1f548cecfdfc7aabb`,
+warm helper `ee9e1313f06e45ecfe91f2a9477e5f09e63cf696db43595fbe403a023119f1cf`,
+and server `7a3753c44959d98d1205fe649f29d6dd1644e2e1db24012272973522aac49289`.
+Root independently reviewed the accepted stage 07 endpoint and approved the
+exact stage 08 proposal (13 original receipts / 3 verifiers, all artifact and
+interface identities). Stage 08 passed in 39.48 seconds, peak 207,604 KiB, minimum available
+3,941,648 KiB. Checkpoint `hol-decoder-graph-union08-warm-checkpoint.json`
+has SHA256 `4724857611359b6ae7f4fab00b77dd5a9e7e87344d7ea83a7943488827b1d460`.
+New parent 54553 / start 14269248 / 2,682 units and old parent 49640 passed
+the saved independent exact identity/READY/idle verifier. The measured subset
+runtime is distinct from the original 24.72-second installed-bootstrap reference.
+Stage 09 metadata passed on the accepted endpoint: 29 sealed units / 42
+exports, preflight `7dc928ff9937ac32d154c321929bdf99f7e0e76a39660b66830c53f8ac0e13f8`,
+verifier `c806c2223b4a20e02e4c1adc6f2617dec49b4b89f4fa12b58d9075fbedbc2bc1`,
+warm helper `58eac8d3d2c54b711b031b2c64030307fe9ebe7433d1ff75f8cf110bf4e94429`,
+and server `d563ee91e524233722569aef28012358fcde8c261b8c8cf40d1d61f191aea5c8`.
+Root independently approved the exact stage 09 proposal, and its guarded
+replay passed in 64.17 seconds, peak 206,364 KiB, minimum available 3,796,900 KiB.
+Checkpoint `hol-decoder-graph-union09-warm-checkpoint.json` has SHA256
+`729dbd65c5951bed06f176dd02b3fca0ca3cd88884286c742dcc80f69d464281`.
+New parent 59011 / start 14307144 / 2,712 units and old parent 54553 passed
+the saved independent exact identity/READY/idle verifier. This measurement is
+distinct from the original 42.17-second expansion-bootstrap reference.
+Stage 10 metadata passed on the accepted endpoint: 35 sealed units / 72
+exports, preflight `bee5d3e9b7507572ff94fc6972d9c810cd86ceed77ec617992e79efb402ac9c0`,
+verifier `4f3d6b417ed9f0ff3bdffb80fc952f6635defd799c881ab959e9b7de914dc36d`,
+warm helper `d2b9c2bc3b11e3fbf77744da7ff39cf0613774cafc9dad3becaf9b8470614ef8`,
+and server `399f11bf720c0658f07481dbc1c866ea32d713e4fe47ebf712ffc0ba6dd4451a`.
+Root independently reviewed and approved this exact proposal. Stage 10 passed
+in 47.37 seconds, peak 204,248 KiB, minimum available 3,696,816 KiB. Checkpoint
+`hol-decoder-graph-union10-warm-checkpoint.json` has SHA256
+`526a67298ece0b1229c3d41cfb348f0ae9f125b3ec269b9b38b1c61b6bbae652`.
+New parent 63700 / start 14358396 / 2,748 units and old parent 59011 passed
+the saved independent exact identity/READY/idle verifier. The original
+188.64-second forest bootstrap is split between stages 10 and 11; it is a
+reference, not an upper bound. Stage 11 metadata passed on this endpoint:
+34 sealed units / 53 exports, preflight
+`7cf058e0f85877c84161de5633c50f57dced560f2460bdb58c0b7201a14f4a01`,
+verifier `d517986c32c585e71f7e3f3f54a80f48148a48163b1fa9de10bc357e3c932a71`,
+warm helper `df00ff0e4ffc318bffcff79a788c27e350c0712106f24221634d1fce66d3edc2`,
+and server `a3837ac59755996053f490e03f4ad71da03c8e743cf60a0d5be090dd8d69deec`.
+Root independently reviewed and approved the unchanged stage 11 proposal,
+including ten original receipts and three verifiers, all artifact and interface
+identities, the exact idle parent and retained lineage. Stage 11 passed in 106.15 seconds, peak 214,600 KiB, minimum available
+3,386,092 KiB. Checkpoint `hol-decoder-graph-union11-warm-checkpoint.json`
+has SHA256 `89b6d72c34bc968883e2dc67c0b57b3f7e56251fdf66b6b5e20adb9e2de86500`.
+New parent 68952 / start 14417571 / 2,783 units and old parent 63700 passed
+the saved independent exact identity/READY/idle verifier. The original forest
+bootstrap split is now replayed across accepted stages 10 and 11. Stage 12
+metadata passed on this endpoint: one sealed unit / two exports, preflight
+`ca496587d7b6692afa124e41118aea16d587becba52567405eaf1a32604710f4`,
+verifier `792d82275aab84d00ca423fb57c76fdd11bd7248e96903c5f9351ff7c9e2ed04`,
+warm helper `ebe0b15584bd067d02faa5935323c65d06010382e7c51caf68ea412e2c611fd6`,
+and server `0cc91252c0e1e57c2cede17158602d092d175be41849b8b20bfcabe9fd1c3bba`.
+Root independently accepted the stage 11 endpoint and approved this exact
+stage 12 proposal, including its original receipt and three verifiers. Stage 12 passed in 0.53 seconds, peak 170,912 KiB, minimum available
+3,469,836 KiB. Checkpoint `hol-decoder-graph-union12-warm-checkpoint.json`
+has SHA256 `421c381f52e9b9b9c59943ba567b0eee4d6557dcd14646b389877fdda55e16c9`.
+New parent 74268 / start 14454470 / 2,785 units and old parent 68952 passed
+the saved independent exact identity/READY/idle verifier. The original
+single-unit reference was 0.46 seconds, distinct from this measured replay
+and the larger historical 106.55-second bootstrap. Stage 13 metadata passed
+on the accepted endpoint: 18 sealed units / 23 exports, preflight
+`cf197e1955c44173c2b81cd27a9b43156d92198af7fe9531ef4b28eaabc8ac6c`,
+verifier `91e08579de1ebfab4b336c7f5e82872de725738d2ea8dca2a9a77e347c0e5a13`,
+warm helper `b41871f3dd83517c6ae2d950ee712bae4bd5fbd5e6fac83c9a5ed3922e060879`,
+and server `e2d2b3ceefb7f4751ed6468a2d9c86f69925558d4cc4c21a661a32534ed8259b`.
+Root independently approved the exact stage 13 proposal. Its replay passed
+in 21.53 seconds, peak 196,556 KiB, minimum available 3,169,476 KiB. Checkpoint
+`hol-decoder-graph-union13-warm-checkpoint.json` has SHA256
+`ba4f99c4fbbd6bebd13dd3230c7459e1e03f6c31732cdbff80ed2d35ab112aeb`.
+New parent 78514 / start 14500680 / 2,804 units and old parent 74268 passed
+the saved independent exact identity/READY/idle verifier. The historical
+175.59-second lineage cohort is split across stages 13 and 14; it is not an
+upper bound. Stage 14 metadata passed on this accepted endpoint: 17 sealed
+units / 19 exports, preflight
+`bf8426c437f9bd45470dc621a29c067d7121a2eb9588d1e821a13d3ee5a50445`,
+verifier `a092f9177bc3233f880ee546ea16faeaf280f6628444e188a198956dbcdc7d99`,
+warm helper `282fe0bdfc52c99918d8d313f1378c0c334d903e14fa5e25e8bf3357fd7a3569`,
+and server `0d65fca241defac6b68f225a37e40169119aff6d468fea2fed05d083e70c7c62`.
+Root independently accepted the stage 13 endpoint and approved the exact
+stage 14 proposal (six receipts / three verifiers, all artifact and interface
+identities, retained lineage). Stage 14 then hit the unchanged 180-second guard: 180.01 seconds, peak
+215,192 KiB, minimum available 2,969,204 KiB. The immutable failure receipt is
+`hol-decoder-graph-union14-stopped-attempt-v1.json`, SHA256
+`6766cdecc0e5561831ee37d1f910d088521b106613664488dc60f743c7a4814d`.
+The first 13 source units / 15 exports completed; the first unfinished unit
+was `Source_positivity_ambient_supported_named`. This is not an accepted
+endpoint, and no stage 14 checkpoint exists. Retained parent 78514 and old
+74268 passed the saved independent exact identity/READY/idle verifier after
+actual child exit.
+
+Root requested exact contiguous 13/4 subdivisions of the unchanged 17-unit
+cohort. `hol-pass-graph-union14-split-plan-v1.json` has SHA256
+`e4d01ce7d682128cb5ff979f1c7d699eccdf0b76f744880a7071874b82e76d8b`.
+The original stopped helper, preflight, server and log remain frozen; the
+unfinished named-predecessor source is unchanged in the suffix. First subset
+14a passed metadata preflight on accepted parent 78514 and is frozen for
+review: preflight `ff37ccd57c25b1d3bffa320888a4fe548fc1797963d6f1fb2bea3c2571572b43`,
+verifier `1b8bdee6a122884e7dd22b4a80ed60f4538b2121233f5879ef858bb38ef06319`,
+warm helper `34cca0dca0ff8c453f4394af8dd232cdbc631fc069d300cec891b47b6d4c2eba`,
+and server `e62ce27307f9a0156b0d28007d8164df93ee2510b2590f2f0f0c654f9fe96a16`.
+The preflight also authenticates the original stopped receipt/log/helper and
+preflight. Both subsets require separate review and an actual accepted
+predecessor; no partial endpoint is accepted. Root independently approved exact
+14a. Its replay passed in 71.43 seconds, peak 211,480 KiB, minimum available
+2,983,500 KiB. Checkpoint `hol-decoder-graph-union14a-warm-checkpoint.json`
+has SHA256 `afa1b76ce1e8cbe3b0303fc1b3f6f8bd1aaab300473f5ccee3480da9e5a2a42c`.
+New parent 89238 / start 14620222 / 2,818 units and old parent 78514 passed
+the saved independent exact identity/READY/idle verifier. The exact unchanged
+four-unit / four-export suffix 14b passed metadata preflight on this accepted
+endpoint and is frozen for review: preflight
+`2b1fcf23111e75b1d0888277d4edf28922be711ebf53d779dc455d3051d10457`,
+verifier `da6313479adb179761734af207b4ebb45b36a0a94b7fd5e97759e546381531b0`,
+warm helper `52a1ba019431c8cfae56dfcf14b821c9352e42a843af0f43637148a3748eb6ef`,
+and server `716adfabf46fa00619c0829eb266a329e7b8884eb793cedb9ffde7ea6727dfd6`.
+Root independently approved the exact suffix. It also hit the unchanged
+180-second guard: 180.10 seconds, peak 220,216 KiB, minimum available
+2,839,764 KiB. Failure receipt `hol-decoder-graph-union14b-stopped-attempt-v1.json`
+has SHA256 `798f27cf0654a211847739216e9bf4df0c546bc087d83360f4e72477a60eb1cb`.
+Exactly the first three source units / three exports completed; the unfinished
+unit is `Source_positivity_ambient_supported_nonroot`. There is no accepted
+14b endpoint. Retained 89238 and old 78514 passed independent exact
+identity/READY/idle verification after actual child exit. Both original stopped
+attempts and their immutable artifacts remain failures.
+
+Root requested a further unchanged 3/1 suffix refinement. The separate plan
+`hol-pass-graph-union14b-split-plan-v1.json` has SHA256
+`5ff2e54c32d4bac854a7b657036795e246d6876c152c812c9f8054f3e6a863b4`.
+It preserves the full original 17-unit order and previous 13/4 plan, with the
+suffix divided into 14b1 and 14b2. The exact three-unit / three-export 14b1
+metadata passed on accepted 14a and is frozen for review: preflight
+`e76a74525140911dcb266fb468d1c33e144d312afed96c5c36f1e8a71bd6851e`,
+verifier `d403c3b8d025eb74aa78059fb9c874cc45cdea5b57e362519980b00bebfda181`,
+warm helper `e3fde59c15e4c4870ec96f21db5e7f20a60723df85db3c8677aa8ce1586ed58d`,
+and server `5b43db98393bbc5721ff5fedf73fb809a3c56f87f4d90b215ca5576784d5cb8f`.
+Both failed receipts/logs/helpers/preflights and the original partition are
+explicitly rechecked. Root independently approved this exact proposal. Its
+replay passed in 117.13 seconds, peak 219,192 KiB, minimum available
+2,841,924 KiB. Checkpoint `hol-decoder-graph-union14b1-warm-checkpoint.json`
+has SHA256 `1304d97762ab2149a4e063d8b801409035183920f402d48ad5a09689cc0aa41c`.
+New parent 1117 / start 14740126 / 2,822 units and old parent 89238 passed
+the saved independent exact identity/READY/idle verifier. The final unchanged
+one-unit / one-export refinement 14b2 passed metadata preflight on this
+accepted endpoint and is frozen for review: preflight
+`e600716cfcd2f96be8e8fd48fd9c8a7f27210a5d342673980c3875ce5e6553f8`,
+verifier `a3a45901f9f10c05489596d683b929fc7146bd6cdee1deb2fb6b1a7aa8ffff5c`,
+warm helper `350f694d03bfa7a8155f7bccf8037cd94c786dea70102af1258549a0bc3c99e2`,
+and server `1c28fb9aa63d264a6e9a994ef7cf05a8d1c83ad7ebaeca0975997997b3111007`.
+Both partitions and both stopped attempts are rechecked. Root independently
+approved the final unit, and its replay passed in 66.13 seconds, peak
+218,976 KiB, minimum available 2,705,324 KiB. Checkpoint
+`hol-decoder-graph-union14b2-warm-checkpoint.json` has SHA256
+`d4eb05709917141a23077c474c883eec09c32ce765dd3268f235dfbe2e4509ae`.
+New parent 7162 / start 14787857 / 2,824 units and old parent 1117 passed
+the saved independent exact identity/READY/idle verifier. The original unchanged
+17 sources now have accepted 13/3/1 replay endpoints. Both stopped attempts
+remain failures; no guard was raised. Stage 15 metadata passed on accepted
+14b2: exact 18 sealed units / 24 exports, preflight
+`ff5a6c061ba393d3a34ef6e6fc190fca3b3569c0f5b5587e2c55e2042c7187ff`,
+verifier `9dc5314683a01a62b188fabaa315973afe3368b7c09bdd74737a3be94fb955b5`,
+warm helper `baf932aa61c84e958fc980aa554a77c4f3c488439567f1f20e15fc8a2a28df24`,
+and server `a0360914bad616103b3340c6ff7550b530363d53ff3ef2a26c00ebca30182804`.
+Root independently accepted 14b2 and approved the exact stage 15 proposal.
+Its replay passed in 31.44 seconds, peak 224,928 KiB, minimum available
+2,461,204 KiB. Checkpoint `hol-decoder-graph-union15-warm-checkpoint.json`
+has SHA256 `d544d3a85e98160548858d4554d7d475c516973182114f64d64ed648e2af5320`.
+New parent 12103 / start 14836459 / 2,843 units and old parent 7162 passed
+the saved independent exact identity/READY/idle verifier. The historical
+74.9-second root-fields cohort is a distinct reference. Stage 16 metadata
+passed on the accepted endpoint: 18 sealed units / 21 exports, preflight
+`79ae1d7c80dd5786dcf7073ad85910123b3a99b67ae3ce91cdcb65d9af0e5219`,
+verifier `81f1781ee308f8a7d165f1778f38f9c6633d6ddd993dc91bda08f74d3eee9794`,
+warm helper `e72b29a83f21a4dd3019fc013d4b419bafa7f882974f29778ef289e0d53adfc1`,
+and server `6bd0cafb7345f9091128a0c7c54dff829a88b0b0e1aa634fb4bac42dac27ef57`.
+Root independently accepted stage 15 and approved this exact proposal.
+Stage 16 passed in 90.38 seconds, peak 241,344 KiB, minimum available
+2,263,872 KiB. Checkpoint `hol-decoder-graph-union16-warm-checkpoint.json`
+has SHA256 `08dee2a0bc5b592f09ceefecf677a4cbd9c75dab6b8f7e54686b40f8d1772e68`.
+New parent 18869 / start 14901589 / 2,862 units and old parent 12103 passed
+the saved independent exact identity/READY/idle verifier. The historical
+56.02-second hPred cohort is a distinct reference. Available memory approached
+the unchanged 2-GiB floor; later launches retain the same live prelaunch and
+runtime checks. Stage 17 metadata passed on the accepted endpoint: 27 sealed
+units / 38 exports, preflight
+`4e30e4e95b0eb30dd89f173122e4be3d759fe3e7ab3ad63e59597f4642815f6e`,
+verifier `0d8e6e583ad93103c23b3eef73da38f877df8afa12cf4fdc7eb345ee65717bd4`,
+warm helper `0a2407e0718f084ea595bfec6cd12c9cd56ad66d75511cd01be06bdb1317afce`,
+and server `380f5a77de4d3eb31f2bad713cd7498bc25ea58e43335b27bc2d3351f3d664f7`.
+Root independently reviewed and approved this immutable proposal; its launch
+remains held for Linux memory headroom. Its
+historical 84.69-second relational-kit cohort is a reference only; exact new
+subset runtime is unmeasured. No stage 17 proof is loaded.
+
+No stopped attempt or frozen
+source/helper/log was overwritten, and no guard was raised. All previous
+parents, 180-second/1-GiB/2-GiB warm guards, and the 90-second fresh-target
+guard remain unchanged. The fresh endpoint is excluded from every warm stage.
+
+Useful existing structural sources for the remaining extraction are
+`SOURCE_BLOCK_PASS_BINDING_INPUTS` (source_positivity_pass_binding_inputs.ml),
+`SOURCE_BLOCK_PASS_DECLARATION_SCOPE` (source_normal_pass_scope.ml),
+`SOURCE_BLOCK_PASS_RANGE_TABLE` (source_range_pass_state.ml),
+`SOURCE_PASS_CLASSES_OPENERS` (source_pass_major_openers.ml),
+`SOURCE_BLOCK_NEST_PARAMETER_BOUNDS` (source_block_parameter_frames.ml),
+`SOURCE_BLOCK_CONTEXT_PARAMETER_COUNT` (source_block_range_context.ml), and
+`SOURCE_BLOCK_INDS_LEVELS` (source_projected_member_metadata.ml). Native
+prior-record retention can use actual former retained names, constructor-domain
+coverage extension, native former-record coverage, and static-state retention;
+current constructor syntax must stay in the constructor environment.
+
+### Native recovery boundary (2026-12-02)
+
+All 48 retained Linux parents remain alive and unchanged; no retirement,
+restart, parent GC command, or resource-limit change was performed. The exact
+stage-16 parent above remains the accepted Forward proof base. Stage 17 and
+stage 18, the fresh accepted-pass fifth-law endpoint, the assembled native
+GraphRecKit, and the final declaration fold are still open.
+
+Both attempts to run the unchanged full Linux bytecode kernel under the
+matching native OCaml 5.4.1 runtime stopped at the unchanged 180-second guard
+before READY. Their receipts are
+`hol-native-bootstrap-attempt1-checkpoint.json`
+(`55da423d50971f41db07985db71dad74a6a91e9a4ebe1f93a97ee75d81ee9b65`)
+and `hol-native-bootstrap-attempt2-checkpoint.json`
+(`04d611cac8d405891979a75d9c2d0c69bd970eb981be4220799b389f8c0fe160`).
+The second changed only the GC overhead parameter from 20 to 200. Neither is
+an accepted native endpoint; partial VERIFIED lines are not counted as one.
+
+The smaller-kernel route now requires fresh trusted-core source compilation,
+not reuse of old HOL core CMOs with unproved source correspondence. The exact
+1,316,725-byte inlined HOL source was independently reconstructed as text from
+the recorded package sources. Original Linux interfaces stay isolated because
+all 78 compared native library-interface digests differ. The source and parser
+boundaries are recorded in `hol-native-core-source-provenance-v1.json` and
+`hol-native-preprocessor-snapshot-v1.json`; old source/object/interface artifacts
+and earlier unlaunched proposals remain preserved.
+
+The missing native PCRE2 binding stub was built from exact Debian
+pcre2-ocaml 8.0.4-1 upstream source, with no Debian patches. Root independently
+reviewed both the derivative build proposal and the resulting artifact.
+`hol-native-pcre2-build-attempt1-checkpoint.json` has SHA256
+`8b1fda6222068a4fb3550629bce5ca7b529eb8f7489683302c94d3dd84f1f586`;
+the new stub hash is
+`c47ccc19bf85dff746110acf71efd529c45846535cae8432c15252d4483df05a`.
+Guarded pre-discovery, compilation, and rediscovery all exited zero with empty
+process groups; their times were 0.201, 0.333, and 0.206 seconds. All 143 actual
+source/header dependencies matched before, during, and after compilation;
+40 exports and the 25 required Camlp5 binding primitives were checked.
+Minimum actual free host memory was 3,735,136 KiB and pressure-free percentage
+73%. The stub was not loaded by this check. Native PCRE2 10.47 differs from the
+original Linux 10.49-1 library; no identical-version claim is made.
+
+The subsequent five-source compile/link proposal is prepared but unlaunched:
+`hol-native-core-source-build-proposal-v1.json`, SHA256
+`968ca628e25cb854059a156882fded1108833fc7d6f7454c725b8a9ebde1ae7c`,
+and helper `hol-native-core-source-build-v1.py`, SHA256
+`9ea9cd1bef96f0a0b7184920e357540602666617467535f3ed1c94f0c3f76626`.
+It pins 611 inputs, freshly compiles Bignum, Hol_loader, Hol_fast,
+Native_core_audit, and Debug_field, and links the exact 56-unit core closure.
+Each fresh old-unit self/interface CRC and every import must equal the original
+Linux identity; a mismatch is a preserved failure requiring review. Hol_fast
+has a 90-second compile guard; the other four compiles and link have 30-second
+guards, with the same 1-GiB process-group cap, 2-GiB actual-free and 20% host
+floors, and 3-GiB prelaunch margin. This proposal does not boot the new kernel.
+Independent artifact review and a separately reviewed bounded core audit must
+precede any claim of an accepted native HOL base or restoration of proof units.
+Before launch, a preserved v2 derivative adds explicit removal of ambient
+OCaml option-injection and DYLD fallback/frame variables. Its proposal is
+`hol-native-core-source-build-proposal-v2.json`, SHA256
+`d95b720bdc2ea14bbd007bcf0f8a2f932965bf6af3d2f45f7a6e0e99fbe873a8`;
+helper `hol-native-core-source-build-v2.py`, SHA256
+`b624fc970dac69e5a06b8f125735085983fdcb2010512d52af4c2ce550934c9a`.
+All source commands, link command, CRC gates, and resource guards are unchanged.
+The 613 pins include the preserved v1 proposal/helper pair. Root independently
+reviewed v2 and released one guarded build. Bignum compilation exited zero in
+0.207 seconds, but its freshly inferred self-interface CRC differed from the
+original, so the exact gate stopped before any other source compile or link.
+Receipt `hol-native-core-source-build-attempt1-checkpoint.json` has SHA256
+`e6f68587c9349820fea2f8cef73ae968c7232d35c28385f033a88f72c9261688`.
+All outputs remain preserved; no accepted core endpoint resulted.
+
+Read-only inspection of the audited OCaml 5.4.1 source archive identified that
+the native compiler emits compressed interface signatures while the original
+Linux interface is uncompressed; compression also changes sharing-reference
+encoding. The new source argument additionally records an absolute filename.
+The supported `-cmi-file` option provides the appropriate distinct build path:
+`Typemod.type_implementation` reads the specified existing signature and applies
+`Includemod.compunit` to check the freshly inferred implementation against it.
+This retains an original interface explicitly; it does not claim regenerated
+interface bytes are identical. Source evidence and exact locations are recorded
+in `hol-native-interface-build-evidence-v1.json`, SHA256
+`ed1d2016d2ecbf0ecbc49a0dcf8628d51ee92f466ea040f800b8fabebd2c9048`.
+
+The separate retained-interface proposal is prepared and unlaunched:
+`hol-native-core-interface-build-proposal-v1.json`, SHA256
+`0fe4b298a64f40074f41eb31d53c11966f45ab28b51c454ab81588c44d9adb85`,
+and helper `hol-native-core-interface-build-v1.py`, SHA256
+`cf6ea7ab3a270ec743320ec310a3a9b1e6032f172c0ec0b8036627159660c8b3`.
+Its 633 pins include the failed inferred-interface build and exact compiler
+sources. It compiles the four old implementations against their unchanged
+original CMIs, infers only the new audit CMI, and retains every original
+CMO self/import CRC and required-global check. It rejects a regenerated old
+CMI, uses no fabricated `.mli`, patches no digest, reuses no old HOL core CMO,
+and does not boot the linked kernel. All resource guards are unchanged.
+Root independently approved this retained-interface build. Bignum and
+Hol_loader compiled and passed their exact original self/import CRC checks,
+including self CRCs `65ac5e3ac2b7856047e30c9ed38c550e` and
+`2015a73d2869c42a1fbef5bd7be9cd87`. Hol_fast then reached the unchanged
+1-GiB group RSS cap at 5.882 seconds (1,054,464 KiB); its group was terminated
+and reaped. No core object, linked kernel, or accepted endpoint resulted.
+The preserved receipt `hol-native-core-interface-build-attempt1-checkpoint.json`
+has SHA256 `60dff1b09933de8f560051aa858803066a88b536428925177c0494566dd510b4`.
+
+A separately frozen retry changes only `OCAMLRUNPARAM=o=200` to `o=20`, uses
+a new output directory, and pins the complete stopped attempt. Proposal
+`hol-native-core-interface-build-proposal-v2.json` has SHA256
+`b6a286a92f58c40770ceb66179e1747d6bbd6417f9fcbc618ecf824201ac10b9`;
+helper `hol-native-core-interface-build-v2.py` has SHA256
+`0e42d7317231573f2bb90ea9694479bce62595e975ec1a74a3639f73a8a56c7a`.
+Its 651 pins retain every source/interface/CRC gate and the original
+90-second/30-second, 1-GiB, 2-GiB-plus-20%, and 3-GiB prelaunch limits.
+Root independently reviewed and released the GC-only derivative. It also
+stopped at the unchanged 1-GiB cap while compiling Hol_fast: 8.93 seconds,
+1,056,656 KiB sampled peak, minimum actual free 6,585,680 KiB. Bignum and the
+loader again passed exact original-interface checks. Receipt
+`hol-native-core-interface-build-attempt2-checkpoint.json` has SHA256
+`425ac47021480eb32f66cb2776a249235ebb9c53f6cddb6f07abb3c9433c6936`.
+Its cleanup snapshot identifies only the native compiler at the stop; the
+preprocessor had exited. All processes were reaped; no kernel was linked.
+
+Based on both measured compiler stops with ample host free memory, root
+requested a separately reviewed resource-sizing proposal. This deliberately
+changes the Hol_fast compiler cap to 2 GiB and its prelaunch actual-free floor
+to 5 GiB; it does not alter or relabel either stopped attempt. All other
+commands retain 1 GiB and 3 GiB prelaunch; the 2-GiB-plus-20% runtime floors,
+90-second/30-second deadlines, GC setting, and all proof/interface gates remain
+unchanged. Proposal `hol-native-core-interface-sized-proposal-v1.json` has
+SHA256 `fa931fc618f5eb1da16a067648763d8dbf86adc182b0d16e0d7698b7f902a73e`;
+helper `hol-native-core-interface-sized-v1.py` has SHA256
+`f236f87c837ac64df7082c41bf7885d0dc2bf28bead521d246df8d468b085aa2`.
+The 669 pins preserve both failures. Root reviewed and released the separately
+sized build, which also stopped: Hol_fast reached 2,115,664 KiB at 17.392
+seconds, minimum actual free 5,778,960 KiB. Receipt
+`hol-native-core-interface-sized-attempt1-checkpoint.json` has SHA256
+`7032d2ea8b342b482d47d31a8f3236eefec805162f2ad4ccd6a44af3ccebf0b4`.
+The exact group was terminated/reaped; no kernel was linked. No further cap
+increase was made.
+
+Primary compiler-source and artifact inspection narrows the stops to the
+native compiler after preprocessing but before bytecode emission. It does
+not yet distinguish typechecking from lambda translation/simplification or
+bytecode generation. Exact evidence is
+`hol-native-compiler-memory-diagnosis-v1.json`, SHA256
+`442a780b7fd08fd20e85611ebeac25464b2339410c756615612de52b748b31b9`.
+Since `-g` adds debug events carrying source/type/environment information, a
+separate root-requested candidate removes that flag only from Hol_fast.
+Proposal `hol-native-core-interface-nodebug-proposal-v1.json` has SHA256
+`eb3c279db7b6845848c5244aac83383b39737ac169f415c6652ccf7b8d7077af`;
+helper `hol-native-core-interface-nodebug-v1.py` has SHA256
+`3ec4af8e4b1f6b7bcf000a08854a8fa57f356b2663631e175facfb5241d51819`.
+All 693 pins, prior failures, source/interfaces, CRC/global gates, and sized
+limits remain explicit. Root independently reviewed and released this build
+after host headroom recovered. All five source compiles and their exact
+source/interface/import/global checks passed. Hol_fast took 4.338 seconds with
+374,064 KiB sampled peak and minimum actual free 8,738,320 KiB, resolving the
+compiler memory issue by removing only debug-event generation. Its fresh CMO
+hash is `e5572623c7885ddb2e0d53b118e9393af16078bbe4477550094a80e6a2fa9d7f`;
+the original interface CRC remains `242928f7143abc64039c808b6ec45fdd`.
+The subsequent link exited ordinarily because `runtime-launch-info` was absent
+from the isolated lookup paths. No kernel was booted. Receipt
+`hol-native-core-interface-nodebug-attempt1-checkpoint.json` has SHA256
+`2ece144a6467ff10e6587eb7e1e85aa24814c0536ce64da2ae6233fcd0847c76`;
+the five successful source objects and failed link remain preserved.
+
+The minimal repair is link-only, with no repeated source compilation. It adds
+an otherwise-empty directory containing the exact native installed
+`runtime-launch-info` (newly inventoried, not falsely attributed to the earlier
+toolchain hash list). Exact OCaml `bytelink.ml` source explains why this file
+is required even with an explicit runtime option. No native CMI or archive is
+added to the original-Linux lookup paths. Proposal
+`hol-native-core-link-proposal-v1.json` has SHA256
+`f698121560bba05e6cfdac26f941feccd60ecdc48fb44b7c95bdcdba40f849f7`;
+helper `hol-native-core-link-v1.py` has SHA256
+`03600cedca18b6696ba106d25a1c72c1fece09388bb896deb08e200706a60723`.
+The 726 pins recheck all five source/object/interface identities before one
+30-second/1-GiB link, with 3-GiB prelaunch and 2-GiB-plus-20% runtime floors.
+The exact 56-unit/CRC gate remains. This proposal is prepared only and does not
+boot the new kernel.
+
+
+The reviewed link-only command exited 0 in 0.197 seconds and produced kernel
+`8a4003a5b7436c00ab30b4bcb8f7b22999485a9a7ed39791fb1dac691fdc4e2e`.
+Its initial 56-unit assertion correctly prevented acceptance because the
+actual executable defines 57 units. The preserved failed-gate receipt is
+`hol-native-core-link-attempt1-checkpoint.json`, SHA256
+`3c70fceee18d93af7828fd1f7151c672a650de82322e4bd930605e871934966b`.
+No compilation, relinking, or boot followed that failure.
+
+Read-only diagnosis found that the old inventory parser looked for lowercase
+`Force link: yes`, whereas the original archive descriptor and `ocamlobjinfo`
+report `Force link: YES`. This omitted the forced `UnixLabels` unit from the
+prediction. A separate generic closure audit now derives all 57 units from
+original archive relocations, initializer dependencies and forced-unit bits;
+it cross-checks raw OCaml Marshal descriptors with all 11 objinfo artifacts
+and includes a case-sensitive parser regression. All 594 selected-object
+self/import checks and all 61 linked-kernel interface CRCs match the exact
+original identities or the new audit unit. The old assertion, parser,
+proposal and failed receipt remain unchanged.
+
+Independent root review passed this corrected metadata acceptance, without
+relinking or executing the kernel: `hol-native-core-link-audit-root-review-v1.json`,
+SHA256 `2ee280f678f3efc4a84a3b43ea594b1727586deeb742414cc69079f6719d5131`.
+The new trusted HOL implementation therefore has a checked fresh-source
+compilation and link chain, but remains unbooted at this boundary.
+
+A separate quit-only bootstrap proposal is prepared:
+`hol-native-fresh-core-bootstrap-proposal-v1.json`, SHA256
+`47a2b64bcbc26301b54f0d2d5681ae669001055f22e3d1e42bd8ea9e1f940df0`;
+runner `hol-native-fresh-core-bootstrap-v1.py`, SHA256
+`701b84dba682c534c006c6d628651c41bc465f0748f740d8721bc22e742ae01b`.
+Its 746 pins bind the reviewed 57-unit kernel and its source/build lineage.
+It permits only exact `quit\n` input, with no compilation, Dynlink, proof
+restoration, persistent native parent or Linux parent mutation. Acceptance
+requires the exact core audit (three source axioms, closed definitions and
+rewrites, and an actual closed reflexivity rewrite) before one READY marker,
+ordinary exit 0, unchanged artifacts and an empty process group. The
+180-second/1-GiB/2-GiB-plus-20% proof guards and 3-GiB prelaunch floor remain.
+This proposal awaits independent review and explicit slot release; it does
+not establish the direct accepted-pass fifth law, full graph kit, or fold.
+
+Root independently reviewed and released the exact fresh bootstrap. It passed
+in 4.322 seconds, sampled peak 15,568 KiB, minimum actual free 7,438,608 KiB
+and 72% pressure-free. The audit found exactly the three source axioms,
+112 closed definitions and 34 closed basic rewrites, including the closed
+reflexivity rewrite; its marker preceded the single READY. The child exited
+0 ordinarily, with no cleanup, exception, guard stop or remaining group.
+Archived receipt `hol-native-fresh-core-bootstrap-attempt1-checkpoint.json`
+has SHA256 `6a654eb06d59ba0c268a8f7e43436d1acdac5ea2d50202f0c45f5cc4c5fe6e2a`;
+log SHA256 is `f1a6c890d1c73145f9b8774a94ce718d9f92036993ea7f089740e275575bae6f`.
+This accepts only the fresh core bootstrap. No native persistent parent or
+port-proof baseline exists yet. Next is a separately reviewed restoration
+with exact sealed source/object/interface and export ledgers, preserving all
+48 Linux parents and the original proof guards.
+
+
+The next native control/audit build passed all three guarded commands (two
+small source compiles and one link), each in 0.203 seconds, with peak sampled
+RSS 4,144 KiB and minimum actual free 7,607,264 KiB. It reuses the four accepted
+fresh core/audit objects and original libraries, replacing only Debug_field
+with the isolated native session entry. The exact 57-unit closure and all
+self/import CRC checks passed. The dynamic foundation audit was compiled but
+not linked or executed. Build receipt
+`hol-native-session-build-attempt1-checkpoint.json` has SHA256
+`ef8a0cfae7aacaaf242dab8fabff3a79869b285f86c19e394aa0893093f74abb`;
+new kernel SHA256 is
+`565cfbeb56701d764a7b07980bc376d0b7fd1b50b0303f384d3e20b54cd5f006`.
+
+Initial proof restoration is deliberately bounded to the first 17 unchanged
+foundation modules. Their 51 source/object/interface artifacts match the
+original sealed corrected-foundation receipt. All required globals are
+available in load order and every import CRC matches the retained original
+interfaces. Original executed logs contain 342 closed foundation exports and
+74 closed checker-foundation exports. The new audit additionally serializes
+all 416 actual conclusions using explicit length-delimited HOL constructors;
+ordered source-derived export names are frozen separately. Exact metadata is
+`hol-native-foundation17-metadata-v1.json` SHA256
+`bee94a2dec8be1041a65542876fe00c304e0e474f53615af5483b596685c8977`.
+
+The prepared startup proposal is
+`hol-native-foundation17-start-proposal-v1.json` SHA256
+`ee3bc5b0071ef7f25370b51e4d39b658990ee46eafdefb5039df4da85da0c5a0`;
+runner SHA256 is
+`d0d89701098d8b34ec62e46972ba018f41cfcc2deb3821b6da1d126875ce9783`.
+It replays only those 17 sealed modules plus the new audit, requires the exact
+75-unit inventory and one idle native process, and preserves the original
+180-second/1-GiB/2-GiB-plus-20% limits with 3-GiB prelaunch headroom. Success
+would retain a new native parent; it is explicitly not a process-exit claim.
+No FIFO target is sent. Future forked target children use their own setsid
+process group and will require independent active-PID/start/group monitoring.
+The proposal has not run at this boundary. All 48 Linux parents remain intact.
+
+Root reviewed and released exactly the foundation17 startup. The initial proof
+phase passed and the helper exited 0 in 18.222 seconds, sampled peak 23,296 KiB,
+minimum actual free 6,704,224 KiB and 71% pressure-free. One new native parent
+PID 79117 / PGID 79117 / start `Wed Dec  2 05:42:43 2026` remains deliberately
+idle with 75 exact units, 342+74 closed named exports and exactly the three
+source axioms. The independent read-only idle verifier passed: no child or
+active-PID file, exact command, baseline, export ledger and startup log prefix.
+Receipt `hol-native-foundation17-start-attempt1-checkpoint.json` has SHA256
+`7535e1c96f4638a0805a7b0582f595f753a8e067a3192c59cabecc7db7a62510`.
+The structural conclusion ledger is newly observed native evidence, not a
+comparison against historical encoded conclusions. Original compiled proof
+bodies, source/interface hashes and ordered export names are the cross-platform
+provenance. No FIFO target request was sent. This first native restoration
+awaits independent root endpoint review; the remaining baseline and direct
+accepted-pass fifth law still remain open.
