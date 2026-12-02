@@ -4122,6 +4122,12 @@ coqc -R . ConLeche SourceSchedulerCounterRecordTrace.v
 coqc -R . ConLeche SourceSchedulerReleaseTraceCount.v
 coqc -R . ConLeche SourceSchedulerReleaseTraceIteration.v
 coqc -R . ConLeche SourceSchedulerReleaseTraceCollection.v
+coqc -R . ConLeche SourceSchedulerPublicationMeasure.v
+coqc -R . ConLeche SourceSchedulerRawPublicationMeasure.v
+coqc -R . ConLeche SourceSchedulerQueuePublicationMeasure.v
+coqc -R . ConLeche SourceSchedulerQueueActorTraceRelease.v
+coqc -R . ConLeche SourceSchedulerQueueActorTraceResources.v
+coqc -R . ConLeche SourcePromiseCallerRelease.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8187,6 +8193,12 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceSchedulerCounterRecordTrace \
   ConLeche.SourceSchedulerReleaseTraceCount \
   ConLeche.SourceSchedulerReleaseTraceIteration \
-  ConLeche.SourceSchedulerReleaseTraceCollection
+  ConLeche.SourceSchedulerReleaseTraceCollection \
+  ConLeche.SourceSchedulerPublicationMeasure \
+  ConLeche.SourceSchedulerRawPublicationMeasure \
+  ConLeche.SourceSchedulerQueuePublicationMeasure \
+  ConLeche.SourceSchedulerQueueActorTraceRelease \
+  ConLeche.SourceSchedulerQueueActorTraceResources \
+  ConLeche.SourcePromiseCallerRelease
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

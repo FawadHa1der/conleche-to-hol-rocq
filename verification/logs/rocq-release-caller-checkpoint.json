@@ -1,0 +1,34 @@
+{
+  "recorded_utc": "2026-12-02T00:26:46.355147+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceSchedulerPublicationMeasure",
+    "SourceSchedulerRawPublicationMeasure",
+    "SourceSchedulerQueuePublicationMeasure",
+    "SourceSchedulerQueueActorTraceRelease",
+    "SourceSchedulerQueueActorTraceResources",
+    "SourcePromiseCallerRelease"
+  ],
+  "files": {
+    "rocq/SourceSchedulerPublicationMeasure.v": "3b27afcb0faceca3c8a2e416b6ed639455c0f7dbc71800c40b45c95bcc4d445c",
+    "rocq/SourceSchedulerRawPublicationMeasure.v": "89336c061c67b1578c0f45819f719b3b9c5043a7b1fdd22dad0b31a95e321ebd",
+    "rocq/SourceSchedulerQueuePublicationMeasure.v": "92284c57d5743c1f00b73464cc44979e430cb72cf20e3be2917d9c0186a4ccba",
+    "rocq/SourceSchedulerQueueActorTraceRelease.v": "f936aae1423df8123cbd9a4eda8052ec2c42e7be595c2272d264389da8ff8d33",
+    "rocq/SourceSchedulerQueueActorTraceResources.v": "54f8c7ea7e0820615ae5780349c9f07098424455e6550898742ef22df9144da5",
+    "rocq/SourcePromiseCallerRelease.v": "f8a3b1fdff0dbeb11b32cfd164ee05baf4fa5e8a9e2cbc4aa478a45904b88e10"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "scope": "The complete literal release call now runs in the same initialized pending-caller K execution: actual dependent-count collection, source-order receipt accumulation, ready-record enqueue, worker notification, continuation return and consumption of the real returned head. Every intermediate scheduler instruction preserves the records. This stronger trace is derived using the append-only publication ledger: every record operation, including Silent publication, grows it, and unchanged length across an actual queue history forces each step to frame records. Caller initialization derives physical scheduler validity and record availability. The result retains actual receipt/dependency order, empty caller buffer, counter/record/queue availability, unowned scheduler mutex, and unchanged promises/wait reference/commit mutex. Pending-owner freedom, counter availability, returned/free queue phase, activated source release frame, empty buffer and unowned queue mutex remain explicit source-control preconditions; full installer composition must derive them. Publication/handshake/release source-PC composition, persistent marking, competing-holder source progress, worker/commit/task control, corrected live reporting integration, cleanup/drain/native effects, HOL general joins, actual x64 completion and final fresh recursive audit remain open; full_port_complete remains false.",
+  "acceptance": "Independent audit of all6 additions with exact4064 prior pairs and703 library objects required; final fresh recursive audit remains.",
+  "audit": "All6 new modules independently kernel-checked with exact4064-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4070,
+    "new_targets": 6,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-release-caller-closure-checkpoint.json"
+  }
+}
