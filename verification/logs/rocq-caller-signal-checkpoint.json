@@ -1,0 +1,34 @@
+{
+  "recorded_utc": "2026-12-01T23:56:04.305105+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourcePromiseCallerResources",
+    "SourcePromiseSignalInstruction",
+    "SourcePromiseSignalGet",
+    "SourcePromiseSignalMutex",
+    "SourcePromiseSignalForeign",
+    "SourcePromiseSignalCall"
+  ],
+  "files": {
+    "rocq/SourcePromiseCallerResources.v": "7a6c07ba539a2bba50144bac28fd4e30c3f822896c2dc03d2e04f88586b2b832",
+    "rocq/SourcePromiseSignalInstruction.v": "1ce2a409a75bb49a982481dbc17b805b060c6278d07c418aabfeb96f8665690d",
+    "rocq/SourcePromiseSignalGet.v": "a5e6b877d602150ed929870cb30b1131fd20c405bbe7a9536b8e78b3c751e21e",
+    "rocq/SourcePromiseSignalMutex.v": "b48fc975903245f69e731f6048e590d50794a04c5f1c6cdeab87f5296d708037",
+    "rocq/SourcePromiseSignalForeign.v": "1b2e1c6339eeb132a81154938907fa289017db4949d16e5217a3358721b14a2a",
+    "rocq/SourcePromiseSignalCall.v": "425fe4b5392127c973544711a03489f34edde274a2def0574988d6f1beed1e0f"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "scope": "Initialized actual caller execution now derives validity of the shared commit-wait reference and commit mutex. Literal installer handshake instructions invoke a fresh commitWait.get, execute actual reference ticks, consume the real reply, compare it with key+1 and execute separate request/acquire/unlock/notify instructions on the matching branch. The caller relation admits foreign record and worker effects, other actors wait-cell invocations and mutex operations, and actual ticks/wake notifications; it projects to the same actual K execution and preserves its own pending-record control. The checked finite progress theorem derives the get result and signal primitives from initialized invariants when the wait caller is available and the mutex is free/unowned; those two source-control availability conditions remain explicit and are not claimed for every arbitrary interleaving. The finite construction preserves the physical scheduler, retaining the just-published release frame. No independently supplied scheduler trace or expected reply is required. Publication-to-handshake-to-release and complete installer source-PC composition, persistent marking, competing-holder source progress, worker/commit/task control, corrected live reporting integration, cleanup/drain/native effects and final fresh recursive audit remain open; full_port_complete remains false.",
+  "acceptance": "Independent audit of all6 additions with exact4052 prior pairs and703 library objects required; final fresh recursive audit remains.",
+  "audit": "All6 new modules independently kernel-checked with exact4052-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4058,
+    "new_targets": 6,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-caller-signal-closure-checkpoint.json"
+  }
+}
