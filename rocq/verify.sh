@@ -4278,6 +4278,14 @@ coqc -R . ConLeche SourceParallelRuntimeLiveControlHistory.v
 coqc -R . ConLeche SourceParallelRuntimeControlledLive.v
 coqc -R . ConLeche SourceParallelRuntimeControlledTiming.v
 coqc -R . ConLeche SourceParallelRuntimeControlledTimingComplete.v
+coqc -R . ConLeche SourceTypedRefSwapControl.v
+coqc -R . ConLeche SourceParallelRuntimeSelfControl.v
+coqc -R . ConLeche SourceParallelRuntimeControlledSelfTiming.v
+coqc -R . ConLeche SourcePromiseInstallerControlledIdle.v
+coqc -R . ConLeche SourcePromiseInstallerControlledReentry.v
+coqc -R . ConLeche SourceParallelRuntimeControlledInstallReentry.v
+coqc -R . ConLeche SourceParallelRuntimeControlledTimingReentry.v
+coqc -R . ConLeche SourceParallelRuntimeControlledSelfComplete.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8499,6 +8507,14 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceParallelRuntimeLiveControlHistory \
   ConLeche.SourceParallelRuntimeControlledLive \
   ConLeche.SourceParallelRuntimeControlledTiming \
-  ConLeche.SourceParallelRuntimeControlledTimingComplete
+  ConLeche.SourceParallelRuntimeControlledTimingComplete \
+  ConLeche.SourceTypedRefSwapControl \
+  ConLeche.SourceParallelRuntimeSelfControl \
+  ConLeche.SourceParallelRuntimeControlledSelfTiming \
+  ConLeche.SourcePromiseInstallerControlledIdle \
+  ConLeche.SourcePromiseInstallerControlledReentry \
+  ConLeche.SourceParallelRuntimeControlledInstallReentry \
+  ConLeche.SourceParallelRuntimeControlledTimingReentry \
+  ConLeche.SourceParallelRuntimeControlledSelfComplete
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

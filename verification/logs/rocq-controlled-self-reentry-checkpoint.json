@@ -1,0 +1,42 @@
+{
+  "recorded_utc": "2026-12-02T10:00:12.953645+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceTypedRefSwapControl",
+    "SourceParallelRuntimeSelfControl",
+    "SourceParallelRuntimeControlledSelfTiming",
+    "SourcePromiseInstallerControlledIdle",
+    "SourcePromiseInstallerControlledReentry",
+    "SourceParallelRuntimeControlledInstallReentry",
+    "SourceParallelRuntimeControlledTimingReentry",
+    "SourceParallelRuntimeControlledSelfComplete"
+  ],
+  "files": {
+    "rocq/SourceTypedRefSwapControl.v": "cdb6ec519f169e79e58df27e656bfb6e28124ea70dde82cafdd8a956846f486c",
+    "rocq/SourceParallelRuntimeSelfControl.v": "1136545d4f45ee24cc9ab82089beb469b5d902812d87a19c4c060452697df522",
+    "rocq/SourceParallelRuntimeControlledSelfTiming.v": "9e5cb41abadf0121ff4e2c3c87f9c39effd92629cb50e3dfc93efdde9ca703aa",
+    "rocq/SourcePromiseInstallerControlledIdle.v": "bf8d24323c07f05fdde2c6d236ac0a37fe4a218ac05525f43ccedf96949061f2",
+    "rocq/SourcePromiseInstallerControlledReentry.v": "6862b818e3fdcbc4f4667d9be7ff2ce9e33b9bafbf0d22c9749f09cd101c07a2",
+    "rocq/SourceParallelRuntimeControlledInstallReentry.v": "7de746f38126d93c5f7135890fedcfddb438f67cdb32b740fc7fc8b78d4d10fb",
+    "rocq/SourceParallelRuntimeControlledTimingReentry.v": "1883cd089e0f37c55a24af03c8fdb0e9983bfb030eb4ef22a6564a5f66de5c79",
+    "rocq/SourceParallelRuntimeControlledSelfComplete.v": "f3d5a317e3d2867359bcf59ac7de2abfd806f4ee6aa420d6a37561839c4be058"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "scope": "The private statistics get and swap now retain actual reference invocation, ticks and returned replies with exact runtime attachment; a stored replacement certificate or generic runtime trace is not part of the swap/read/write control. The self-install sequence reads the actual statistics, executes the previously controlled installTimed at the literal last live-array lane, and swaps precisely its returned statistics. Initialized successful claims derive the full shared runtime history and persistent packet meaning at valid indices. Constructive completion derives the written statistics, returned ready head, reference/caller availability, worker Idle phase and promise availability through the completed record, supporting the next task iteration. Earlier-slot availability, installer entry resources, live-return state and private-reference availability remain explicit enclosing-task obligations. Full commit defer/counter control and task-loop integration/interleaving, marking/native heap effects, initialization/stop/exception/cleanup/drain, remaining HOL joins, con-agua compiler/ISA/native artifact refinement and final fresh recursive audits remain open. No whole-program termination or complete-port claim is made; original foundation hypotheses are unchanged and full_port_complete remains false.",
+  "transcription_files": {
+    "verification/logs/rocq-controlled-self-complete-attempt01.json": "a6ca39da4ddcfcca09e1e04404cdf743ceef7e4ec3d0b1bf165788a172b88da6",
+    "verification/logs/rocq-controlled-self-reentry-native-kernel.py": "5323e1adb847a43b687b3c9b2458ed857e5f2e5b134ce41844138e2ed94df789"
+  },
+  "acceptance": "Independent audit of all eight targets with exact4220 prior pairs and703 Linux libraries required; final fresh recursive audit remains.",
+  "audit": "All8 new modules independently kernel-checked with exact4220-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4228,
+    "new_targets": 8,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-controlled-self-reentry-closure-checkpoint.json"
+  }
+}
