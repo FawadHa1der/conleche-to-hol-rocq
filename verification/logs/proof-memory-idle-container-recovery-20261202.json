@@ -1,0 +1,51 @@
+{
+  "status": "observed_memory_recovery_after_stopping_idle_task_owned_container",
+  "scope": "Host resource use only; no theorem, premise, proof acceptance rule, or proof resource guard changed.",
+  "stop_record": {
+    "path": "verification/logs/docker-idle-verification-container-stop-20261202.json",
+    "sha256": "daaa5765d2f164d8c39c3122cff03f7bc4d34f3ebf3495b93f2decf91ea88f51",
+    "only_container_process_before_stop": "sleep",
+    "original_native_proof_parents_verified_before_and_after": 13,
+    "container_removed": false,
+    "docker_desktop_shutdown": false,
+    "native_proof_parent_signalled": false
+  },
+  "observation_record": {
+    "path": "verification/logs/root-idle-memory-observation-20261202.json",
+    "sha256": "476577a99cedbccdfd08ed2a64a08b3f272a93c741108df750333e58a03082d1",
+    "observer_exit_code": 0,
+    "observer_reaped": true,
+    "initial_actual_free_kib": 1642848,
+    "final_actual_free_kib": 9721488,
+    "final_pressure_free_percent": 80,
+    "former_virtual_machine_pid_absent_in_final_sample": true,
+    "compiler_or_proof_launched_by_observer": false
+  },
+  "retained_policy": {
+    "one_compiler_or_proof_batch_at_a_time": true,
+    "fresh_admission_required_after_input_verification": true,
+    "hol_proof_and_source_build_admission_kib": 6291456,
+    "hol_small_control_build_admission_kib": 3145728,
+    "hol_small_control_group_cap_kib": 1048576,
+    "hol_live_free_reserve_kib": 2097152,
+    "rocq_compiler_and_kernel_group_cap_kib": 12582912,
+    "x64_firstcheck_group_cap_kib": 1258291,
+    "x64_firstcheck_live_free_reserve_kib": 2097152,
+    "x64_firstcheck_admission_kib": 3355443,
+    "minimum_pressure_free_percent": 20
+  },
+  "prior_scoped_changes": {
+    "path": "verification/logs/proof-memory-review-20261202.json",
+    "sha256": "412111d03375280db5d7f47a4264105176bbbeea77befdc366d69ce1fc939cbe",
+    "scope": "Small control-build admission adjustment and same-order Rocq import splitting, with measured runs and independent kernel checking. Proof/source-build admission remains unchanged."
+  },
+  "operational_choice": "Keep the task-owned container stopped while native verification suffices; restart it only when a later task actually needs it. Retain native proof sessions and all container files.",
+  "not_claimed": [
+    "a repeatable or universal reduction in prover memory requirements",
+    "an exact causal attribution of every byte of host memory recovery",
+    "that a past memory sample authorizes a future launch",
+    "completion of the full port"
+  ],
+  "cache_purge_or_os_setting_change": false,
+  "full_port_complete": false
+}
