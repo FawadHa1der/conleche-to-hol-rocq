@@ -1,0 +1,26 @@
+{
+  "status": "independently_reviewed_5214_audit_inputs",
+  "proposal_sha256": "3a7956f5c7a7a87ed6f7268554d603ce0371088f2af3906fe615cc94b649d203",
+  "candidate_sha256": "1ab9507740564b662c9402134f08f48a62a9fcd4de0c6e65146f97249277f7ad",
+  "helper_sha256": "8e67b60e6a5104072540c06c4a39e259bb2ea597c8a2e36fa4cd93d10c7e2d36",
+  "prior_saved_commit": "40bbd78b",
+  "exact_prior_pairs": 5209,
+  "new_targets": 5,
+  "frozen_inputs": 4040,
+  "library_objects": 703,
+  "runtime_artifacts": 3705,
+  "preserved_attempts": 5,
+  "preserved_ordinary_failures": 0,
+  "preserved_no_launch_memory_stops": 1,
+  "raw_prelaunch_observations": 6,
+  "audit_monitor_reap_ast_unchanged": true,
+  "guards": {
+    "rss_limit_kib": 1258291,
+    "host_actually_free_kib_floor": 2097152,
+    "host_memory_free_percentage_floor": 20,
+    "sampling_seconds": 0.2,
+    "additional_time_limit_seconds": 600
+  },
+  "scope": "Target-only audit with exact audited dependency reuse. Five targets connect the literal original hoist_apply allocation and clearing prefix to its initial bounded source bucket representation. Each successful original iw_alloc call derives the fresh base, capacity, nonwrapping frontier growth and exact workspace-content preservation; four calls derive target/head/tail/next separation and the output slice capacity. The two original hoist_zero calls establish exact zero heads and next cells while leaving unused tails unconstrained, preserving the target vector. The literal checker prefix extracts all six actual invocations and supplies these results; the complete actual hoist_apply wrapper composes its bucket and emission invocations, deriving complete source buckets, exact physical EmitRun, the actual returned output pointer and restored caller locals. Besides the exact original program lookups and successful invocation premises, this cohort assumes the incoming exact target vector/count and its ownership below the incoming allocator frontier; it no longer assumes an initialized BucketState for the enclosing apply call. It does not yet identify the emitted physical output list with the source stable permutation or retain original order-vector source meaning across all stages. Those source-output/lifetime joins, enclosing preparation, raw UTF8 reconstruction, compiler/ISA/native artifact correspondence and final full recursive release audit remain open. All five original sources passed first compilation; six raw prelaunch samples and one memory-admission failure before Popen are retained; no launched compiler resource or monitor stop occurred. full_port_complete remains false.",
+  "full_port_complete": false
+}
