@@ -1,0 +1,41 @@
+{
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceTypedRefSwapFinishControl",
+    "SourceParallelRuntimeControlledWait",
+    "SourceParallelRuntimeControlledWaitReceipt",
+    "SourceParallelRuntimeControlledWaitState",
+    "SourceParallelRuntimeControlledAcquire",
+    "SourceParallelRuntimeControlledAcquireReceipt",
+    "SourceParallelRuntimeControlledGet"
+  ],
+  "files": {
+    "rocq/SourceTypedRefSwapFinishControl.v": "e2717cdbaec17b6c47318db0b59a5041e42ac7ee13429cc29153718ef4f1ae54",
+    "rocq/SourceParallelRuntimeControlledWait.v": "61e7342265862ef9d20b6b5e68c4a1bd93fb75b651f5e2a92184c15f8d393830",
+    "rocq/SourceParallelRuntimeControlledWaitReceipt.v": "79ba85797594579683a8d5e49f8b3a487dedcdea5e689a8ff2f9e60b87ab44b9",
+    "rocq/SourceParallelRuntimeControlledWaitState.v": "32c79e8177f1aca969651ab9ec60a394f896e1db6b2eefe670996fcbe0ab8d2c",
+    "rocq/SourceParallelRuntimeControlledAcquire.v": "2fa84e46409787a423055e28bad4fcda0930b4bfd693edeb5d3c572a3453a56a",
+    "rocq/SourceParallelRuntimeControlledAcquireReceipt.v": "767c6e35448faa61ebd3feda7f75c2bfdf5f9ea537dc1e19e123df9578ae0012",
+    "rocq/SourceParallelRuntimeControlledGet.v": "85a7759987ce5366afa6ec8450e915f6dcccb9f277de2283af6c7ee576157036",
+    "verification/logs/rocq-controlled-wait-acquire-attempt01.json": "6bca972995fe664a095fbfe55b52fb80cc6e94693ee9e4a6dc55edf9a54f0a75",
+    "verification/logs/rocq-controlled-acquisition-native-kernel.py": "3e15d63f2802327a0833d96852c43827b54fa005991f508ff5406c3d10ad7ff4"
+  },
+  "scope": "The complete commit result-acquisition expression now selects all three literal branches from the actual first-peek and conditional-claim protocol: return the observed packet, execute the controlled self-install commit branch, or run the literal waitDone state machine. Exact runtime attachment replaces an independent ambient trace premise in acquisition. Wait-reference set/reset calls retain actual invocation, tick prefix and selected atomic exchange; their stored values and replies are derived. Wait accounting uses the actual selected modifyGet release. Every finite returned wait packet has an actual record-read witness, and its own available promise slot is derived from publication history. The joined acquisition expression derives its common runtime trace and exact packet computation from initialized execution; it contains no correctness-receipt premise. No wait termination or fairness is assumed. Shared-machine interference during lock/wakeup remains explicit and must still be selected by the enclosing actual worker/task PCs. Ordered commit/report loop control, complete re-entry invariants, worker loop, initialization/stop/exception/cleanup/drain, native marking/heap effects, HOL proof restoration/semantic joins, con-agua compiler/ISA/native artifact refinement and final fresh recursive audits remain open. Original foundation hypotheses are unchanged and full_port_complete remains false.\n",
+  "full_port_complete": false,
+  "local_check_logs": {
+    "rocq-controlled-wait-acquire-firstchecks.log": "043fdefb923ac253cd505cde0c1e99cdbcb8ae7262f95992ae9083214531fdf5",
+    "rocq-controlled-wait-acquire-attempt02.log": "ba29d9d6bce6f26988cc16e099850bf636b58cb68f72f81b64587c40c1bc0fb8"
+  },
+  "failures_preserved": [
+    "ordinary proof identifier collision; repaired before final local pass"
+  ],
+  "audit": "All7 new modules independently kernel-checked with exact4237-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4244,
+    "new_targets": 7,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-controlled-acquisition-closure-checkpoint.json"
+  }
+}

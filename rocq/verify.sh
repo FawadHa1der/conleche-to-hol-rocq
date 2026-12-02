@@ -4295,6 +4295,13 @@ coqc -R . ConLeche SourceParallelRuntimeCounterControl.v
 coqc -R . ConLeche SourceParallelRuntimeControlledCommit.v
 coqc -R . ConLeche SourceParallelRuntimeControlledCommitComplete.v
 coqc -R . ConLeche SourceParallelRuntimeControlledAcquireSelf.v
+coqc -R . ConLeche SourceTypedRefSwapFinishControl.v
+coqc -R . ConLeche SourceParallelRuntimeControlledWait.v
+coqc -R . ConLeche SourceParallelRuntimeControlledWaitReceipt.v
+coqc -R . ConLeche SourceParallelRuntimeControlledWaitState.v
+coqc -R . ConLeche SourceParallelRuntimeControlledAcquire.v
+coqc -R . ConLeche SourceParallelRuntimeControlledAcquireReceipt.v
+coqc -R . ConLeche SourceParallelRuntimeControlledGet.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8533,6 +8540,13 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceParallelRuntimeCounterControl \
   ConLeche.SourceParallelRuntimeControlledCommit \
   ConLeche.SourceParallelRuntimeControlledCommitComplete \
-  ConLeche.SourceParallelRuntimeControlledAcquireSelf
+  ConLeche.SourceParallelRuntimeControlledAcquireSelf \
+  ConLeche.SourceTypedRefSwapFinishControl \
+  ConLeche.SourceParallelRuntimeControlledWait \
+  ConLeche.SourceParallelRuntimeControlledWaitReceipt \
+  ConLeche.SourceParallelRuntimeControlledWaitState \
+  ConLeche.SourceParallelRuntimeControlledAcquire \
+  ConLeche.SourceParallelRuntimeControlledAcquireReceipt \
+  ConLeche.SourceParallelRuntimeControlledGet
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
