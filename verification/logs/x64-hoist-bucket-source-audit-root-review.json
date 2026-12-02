@@ -1,0 +1,26 @@
+{
+  "status": "independently_reviewed_5203_audit_inputs",
+  "proposal_sha256": "b6c66e2e16c796e7a13a8054e087dcfe936fb518325bdaa73c29fdd71904b566",
+  "candidate_sha256": "c936dbc2370d896731435eebec9ea482eb767f36f6ba9e3a8322bc1751e0368a",
+  "helper_sha256": "8aef32127a5edd2d7d8d59881af78c06755113ba53da98e8004814bcf4a97ec4",
+  "prior_saved_commit": "8a9c7744",
+  "exact_prior_pairs": 5195,
+  "new_targets": 8,
+  "frozen_inputs": 4004,
+  "library_objects": 703,
+  "runtime_artifacts": 3705,
+  "preserved_attempts": 15,
+  "preserved_ordinary_failures": 7,
+  "preserved_no_launch_memory_stops": 0,
+  "raw_prelaunch_observations": 15,
+  "audit_monitor_reap_ast_unchanged": true,
+  "guards": {
+    "rss_limit_kib": 1258291,
+    "host_actually_free_kib_floor": 2097152,
+    "host_memory_free_percentage_floor": 20,
+    "sampling_seconds": 0.2,
+    "additional_time_limit_seconds": 600
+  },
+  "scope": "Target-only audit with exact audited dependency reuse. Eight targets connect the actual original hoist_bucket invocation to the complete stable source-bucket representation. Allocated vector bounds and disjointness derive exact target/head/tail/next readbacks for both first and subsequent appends; the invariant preserves every target and tracks exact source-prefix heads, nonempty tails, and next links. Empty tails remain unconstrained, matching original hoist_apply which zeros only heads and next. The whole physical bucket trace advances that invariant to the full source count, and the original checker invocation supplies the trace with return/caller locals and memory frame. An initial bounded BucketState with zero heads/next and exact source target vector remains an explicit premise; the original enclosing four allocations and two zero calls have not yet been composed to supply it. Actual chain/emission, complete hoist_apply, enclosing source preparation, raw UTF8 reconstruction, compiler/ISA/native artifact correspondence and final full recursive release audit remain open. Seven ordinary import/annotation/proof-control failures and all fifteen raw prelaunch observations are preserved; no resource or monitor stop occurred. full_port_complete remains false.",
+  "full_port_complete": false
+}
