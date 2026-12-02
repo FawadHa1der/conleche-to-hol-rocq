@@ -1,0 +1,92 @@
+{
+  "status": "Proposed source/generator qualification-only repairs; no compiler retry. Two actual failing wrapper projections, three identical prospective physical projections in RunAcceptedLine, and one prospective physical projection in LoadedFrontendAcceptedInput. No other source text changes.",
+  "changes": {
+    "AguaCheckerFrontLineAcceptedSource": {
+      "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-accepted-input-generated/AguaCheckerFrontLineAcceptedSource.v",
+      "original_sha256": "325d330d42f4cff3292b3af64979ad9970004982e97a9bb3cef0dbe7d8316cb9",
+      "repaired_sha256": "0c3c0ea2610f0412cf0f61a2f321808d0a5a1e1f500a8eb72c742a0919d558ce",
+      "generator_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/x64/front_line_accepted_source_checker.py",
+      "original_generator_sha256": "9a6b0a167e8fd2037e63e6b2f644798f058553eb8a0dbf532e22bf7673c50260",
+      "generator_sha256": "9496550203c218a373f5d2442f910ab74826d615372944b8507a3a7b9318ade1",
+      "source_diff": "--- AguaCheckerFrontLineAcceptedSource-original.v\n+++ AguaCheckerFrontLineAcceptedSource.v\n@@ -14,7 +14,7 @@\n Unset Implicit Arguments.\n Local Opaque AguaCheckerSourceProgram exec invoke checkerLineReaders sourceLineReaders lineRecValue checkerLineRecBudget.\n Theorem checker_front_line_source_failure fuel index s tag position:\n- Z.of_nat(List.length(bytes(heap s)243))+4<wordModulus->\n+ Z.of_nat(List.length(AguaL.bytes(heap s)243))+4<wordModulus->\n  (checkerLineRecBudget(heap s)<=Datatypes.S fuel)%nat->\n  ScanFastLineNatural.scanLineFwd(frontInput(heap s))(Z.to_nat(U index))=Failure tag position->\n  invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram(Datatypes.S(Datatypes.S fuel)))\"front_line\"[index]s=\n@@ -24,7 +24,7 @@\n  rewrite checker_line_readers_source;apply source_line_failure_rejects_actual_front_line with(tag:=tag)(position:=position);[lia|exact Failure].\n Qed.\n Theorem checker_front_line_nonreject_source fuel index s values after:\n- Z.of_nat(List.length(bytes(heap s)243))+4<wordModulus->\n+ Z.of_nat(List.length(AguaL.bytes(heap s)243))+4<wordModulus->\n  values<>[W 0;W 0]->\n  invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)\"front_line\"[index]s=Ok(values,after)->\n  exists record ending,\n"
+    },
+    "AguaCheckerFrontRunAcceptedLine": {
+      "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-accepted-input-generated/AguaCheckerFrontRunAcceptedLine.v",
+      "original_sha256": "a2845ef693ab3f950c75346b0f1ca7f1517ff6a92e6808dddcdf0f5fa93998c9",
+      "repaired_sha256": "2947cfdb2cf937eda57cd51e6f3b6fa91fdc50acd809fd38b679df005e2a362d",
+      "generator_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/x64/front_run_accepted_line_checker.py",
+      "original_generator_sha256": "f46031a26d3730208493d60ba874d518cc7856fdb7f477e4259c65433e96b4ee",
+      "generator_sha256": "4ea91ed8c48c85fe8000dd983e9fe6345230064ea5a2f135ff94b39818e0bc95",
+      "source_diff": "--- AguaCheckerFrontRunAcceptedLine-original.v\n+++ AguaCheckerFrontRunAcceptedLine.v\n@@ -14,9 +14,9 @@\n Unset Implicit Arguments.\n Local Opaque AguaCheckerSourceProgram exec invoke U W add checkerLineRecBudget frontRunIteration.\n Theorem checker_front_run_iteration_source fuel s signal final:\n- Z.of_nat(List.length(bytes(heap s)243))+4<wordModulus->\n+ Z.of_nat(List.length(AguaL.bytes(heap s)243))+4<wordModulus->\n  (checkerLineRecBudget(heap s)<=Datatypes.S fuel)%nat->\n- U(locals s 3)<=U(locals s 0)->U(locals s 0)<Z.of_nat(List.length(bytes(heap s)243))->\n+ U(locals s 3)<=U(locals s 0)->U(locals s 0)<Z.of_nat(List.length(AguaL.bytes(heap s)243))->\n  exec AguaCheckerSourceProgram(Datatypes.S(Datatypes.S(Datatypes.S fuel)))(frontRunLoop \"front_line\")s=Ok(signal,final)->\n  (signal=Normal\\/signal=Returned[W 0])->\n  exists record ending,ScanFastLineNatural.scanLineFwd(frontInput(heap s))(Z.to_nat(U(locals s 0)))=\n@@ -31,7 +31,7 @@\n    rewrite word_constant_value in Run by lia;rewrite(proj2(Z.ltb_lt _ _)Inside)in Run.\n    rewrite Body in Run;cbn[bind]in Run.\n    injection Run as Signal Final;subst signal.\n-   destruct(increment_bounded(locals s 3)(locals s 0)(Z.of_nat(List.length(bytes(heap s)243)))Counter Inside ltac:(lia))as[_ Nonzero].\n+   destruct(increment_bounded(locals s 3)(locals s 0)(Z.of_nat(List.length(AguaL.bytes(heap s)243)))Counter Inside ltac:(lia))as[_ Nonzero].\n    destruct Accepted as[Impossible|Zero];[discriminate|].\n    injection Zero as Zero;contradiction.\n Qed.\n"
+    },
+    "AguaCheckerLoadedFrontendAcceptedInput": {
+      "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-accepted-input-generated/AguaCheckerLoadedFrontendAcceptedInput.v",
+      "original_sha256": "379e99ea1f9056dc13268b863e1d7f0197cd436e2ef121ec51162f559fa06eb0",
+      "repaired_sha256": "1783db19a4a13c4508ed558c969c40b09cdeb2f6a6c72a0bf0c3d423059b641d",
+      "generator_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/x64/loaded_frontend_accepted_input_checker.py",
+      "original_generator_sha256": "12fa59d76878881631e430d119e8904a1c11e3b58f606c32121a01a594cacb3b",
+      "generator_sha256": "c0604c8ab94040acc5b3e605e4a76985e291b4d9333f4ee8d2b4d79ce672dcfe",
+      "source_diff": "--- AguaCheckerLoadedFrontendAcceptedInput-original.v\n+++ AguaCheckerLoadedFrontendAcceptedInput.v\n@@ -37,7 +37,7 @@\n  destruct(checker_builtin_prelude_source_views rnames rlevels rlists rgraph emptyLiteralRaw emptyLiteralRaw preludeFuel reserved preludeValues ready\n  RState RParams RArena RFlag RSmall70 RSmall71 Prelude)\n  as(PreludeValues & PreludeLocals & pnames & plevels & plists & pgraph & ppersistent & pscratch & praw & PUtf8 & PViews & PState & PReady & PArena & PFlag & PSmall70 & PSmall71 & Eleven & Count & PBytes).\n- assert(PSize:Z.of_nat(List.length(bytes(heap ready)243))+4<wordModulus).\n+ assert(PSize:Z.of_nat(List.length(AguaL.bytes(heap ready)243))+4<wordModulus).\n  { rewrite(PBytes 243%nat),RInput;exact Size. }\n  destruct(checker_front_retained_accepted_input pnames plevels plists pgraph ppersistent pscratch praw SourcePreludeParse.state userFuel ready final\n  PState PUtf8 PReady PArena PFlag PSmall70 PSmall71 PSize User)as[records[Parsed Bound]].\n"
+    }
+  },
+  "failed_artifacts": {
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-accepted-input-firstchecks/AguaCheckerFrontLineAcceptedSource-attempt01.json": "82c8f49dd90e0e126e59aeb223025236d7631efd77b1c9b5860717fb55f23258",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-accepted-input-firstchecks/AguaCheckerFrontLineAcceptedSource-attempt01.v": "325d330d42f4cff3292b3af64979ad9970004982e97a9bb3cef0dbe7d8316cb9",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-accepted-input-firstchecks/AguaCheckerFrontLineAcceptedSource-attempt01.log": "b890eb6208694ae8ef8bc8cca60389119270309688449448871f93ff17a1dfb0"
+  },
+  "seven_successful_pairs": {
+    "AguaLFrontAllFileTotal": {
+      "source_sha256": "67eabd7bdad1bb2862bf8bc15318b3aca14ccac730e88bbff8af0ccb7ecd0cde",
+      "object_sha256": "f0c5ffc7ec1feac0dafda3bd9b850efd237fa327bd3c3d7e6b83d5d11239147c",
+      "attempt_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-accepted-input-firstchecks/AguaLFrontAllFileTotal-attempt01.json",
+      "attempt_sha256": "d09d10b7eaf6b65fc1de11212a4356766bd40c02fc6cc5c30277af57988dc9ef"
+    },
+    "AguaLFrontLineRejectModel": {
+      "source_sha256": "3a52c650d427c4417bda74ab0be14e92fa9036506c98e0df39e3cb96be606349",
+      "object_sha256": "d7837fa68d6f6b6b6ce4daab3699c2836c9aa4b2ac5e544a421dd61edc318812",
+      "attempt_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-accepted-input-firstchecks/AguaLFrontLineRejectModel-attempt01.json",
+      "attempt_sha256": "49f2152775b3826ab20488131941979050ff7f89e469a3e1f73628cd271fae08"
+    },
+    "AguaLFrontLineRejectWhole": {
+      "source_sha256": "998b2fcc744c2b8b80b6b6e48f76812325a23c37ddbbbc85ff681816b8bc3269",
+      "object_sha256": "811d0bd504f864ebdac4c071e715fb2c8461f4f8907b22a3b8aba6b594901cc2",
+      "attempt_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-accepted-input-firstchecks/AguaLFrontLineRejectWhole-attempt01.json",
+      "attempt_sha256": "21c9da933e113342f886119cad58abb717fcfa307d93455a89d233fbef044632"
+    },
+    "AguaLFrontRunCounterBound": {
+      "source_sha256": "c49c9ae974a1b1d280100007b55d33ac459cc2f7c8aff6dbb469edf9054cac08",
+      "object_sha256": "260e59fc25acd594805c8923765b749656596c9112e252b05cdc036b6898ddbc",
+      "attempt_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-accepted-input-firstchecks/AguaLFrontRunCounterBound-attempt01.json",
+      "attempt_sha256": "3e2da63584b205f407b8029c1fb419c5353659cc54b7b880d502e53f5132cafb"
+    },
+    "AguaLFrontRunResultShape": {
+      "source_sha256": "8c789db346400840eccff1826bb2ce2675f76962d1a1cd2ca9757509111b5a43",
+      "object_sha256": "14b3425ba9d82c2db12e98bdc25868f9df5915c2615e36f4cc55598b04cf03cd",
+      "attempt_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-accepted-input-firstchecks/AguaLFrontRunResultShape-attempt01.json",
+      "attempt_sha256": "786166b6d8fb5e6306f5cf78c0799f3669d6b74aca99f3377347356f81e8daf5"
+    },
+    "AguaLFrontSourceLineFailure": {
+      "source_sha256": "bce2e7176456a50d9947f6a952176e5310d137ec7f568173a2e57b452d01063c",
+      "object_sha256": "6817e080b44f692e558401162bfb0a0ada6533b4bcca5984eff394b4d2e0f0f1",
+      "attempt_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-accepted-input-firstchecks/AguaLFrontSourceLineFailure-attempt01.json",
+      "attempt_sha256": "73ee3f079ec947b45797eaafddb9c230a5410f1c04a530a334cde68df319d09a"
+    },
+    "AguaLFrontSourceLineReject": {
+      "source_sha256": "88fab3f7f369ae1196eca919658f9afe799e681b1f07900f8e6a167137765414",
+      "object_sha256": "f5d019dbad78c7f08f7db3666afe25312103aa87e37a78daeb504c43a1f0e68e",
+      "attempt_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-accepted-input-firstchecks/AguaLFrontSourceLineReject-attempt02.json",
+      "attempt_sha256": "6119166d9f732116f8f8680993c4781479e6a04b956c4bf82ec8cb46f59353da"
+    }
+  },
+  "five_other_unattempted_source_hashes": {
+    "AguaCheckerFrontRunAcceptedInput": "e4179df40a46bf9fe60d4476bc67584c7fd60683967221c243f684a15352e11e",
+    "AguaCheckerFrontRunAcceptedTail": "ada8dfe392c6a564495c01a1a49e5f7475dad04861d1ff9ad33aa35382a4396f",
+    "AguaCheckerFrontRetainedAcceptedInput": "de91eae32611a29fcd6c263cff11c0246563ee8dd8aa8d2b13f46228a9f2b927",
+    "AguaCheckerEntryAcceptedInput": "3de20e5d32e559996c505580fdedb0443ae0c19ba86215c94245561c3f466a9f",
+    "AguaCheckerEntryPreparedAccepted": "76d9e9ce88dce35ddf489c662c5eaef5508331dd632887572eff2485a4c83293"
+  },
+  "helper_sha256": "65fa49e414075f1c6d6f292d614bea112e680c7f2993a60e6b20eb2cf38e2db4",
+  "proposal_v2_sha256": "62e0741f5511aecab9ed811f7d315bb73564346a0df4323a2d1cf64057b46d5a",
+  "original_snapshot_root": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-accepted-input-proposed-sources-v2",
+  "full_port_complete": false
+}

@@ -1,0 +1,57 @@
+{
+  "status": "Proposed qualification-only repair at the two physical bytes projections; one in the helper proof and one in the size premise. Intended physical heap projection explicit; all other proof and statement text unchanged. No retry launched.",
+  "module": "AguaLFrontSourceLineReject",
+  "original_source_sha256": "e9b9b6014e8165717bedbd215b5459b1caa3fa8703c6d5eb8a64f7b51f33e780",
+  "repaired_source_sha256": "88fab3f7f369ae1196eca919658f9afe799e681b1f07900f8e6a167137765414",
+  "source_diff": "--- AguaLFrontSourceLineReject-attempt01.v\n+++ AguaLFrontSourceLineReject.v\n@@ -19,10 +19,10 @@\n  U(W(Z.of_nat(ScanCursor.byteAt(frontInput m)i)))=Z.of_nat(ScanCursor.byteAt(frontInput m)i).\n Proof.\n  apply word_constant_value;unfold ScanCursor.byteAt;rewrite front_input_nth.\n- pose proof(UB_range(getD(B 0)(bytes m 243)(Z.of_nat i)));unfold wordModulus;lia.\n+ pose proof(UB_range(getD(B 0)(AguaL.bytes m 243)(Z.of_nat i)));unfold wordModulus;lia.\n Qed.\n Theorem source_line_failure_rejects_actual_front_line p k declName recName exprName cursor s tag position:\n- Z.of_nat(List.length(bytes(heap s)243))+1<wordModulus->\n+ Z.of_nat(List.length(AguaL.bytes(heap s)243))+1<wordModulus->\n  ScanFastLineNatural.scanLineFwd(frontInput(heap s))(Z.to_nat(U cursor))=Failure tag position->\n  frontLineRun(lineRecValue sourceLineReaders)p k declName recName exprName cursor s=Ok([W 0;W 0],s).\n Proof.\n",
+  "helper_sha256": "65fa49e414075f1c6d6f292d614bea112e680c7f2993a60e6b20eb2cf38e2db4",
+  "proposal_v2_sha256": "62e0741f5511aecab9ed811f7d315bb73564346a0df4323a2d1cf64057b46d5a",
+  "failed_artifacts": {
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-accepted-input-firstchecks/AguaLFrontSourceLineReject-attempt01.v": "e9b9b6014e8165717bedbd215b5459b1caa3fa8703c6d5eb8a64f7b51f33e780",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-accepted-input-firstchecks/AguaLFrontSourceLineReject-attempt01.log": "f7bcb979df437ae770581e0b3d6badd61b50e6eaf131edeb49ae80012df68da8",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-accepted-input-firstchecks/AguaLFrontSourceLineReject-attempt01.json": "7a5e19417b9beed868dc8b573a49853d53b8856fed477f2856b9e2228486a5c1"
+  },
+  "six_successful_pairs": {
+    "AguaLFrontSourceLineFailure": {
+      "source_sha256": "bce2e7176456a50d9947f6a952176e5310d137ec7f568173a2e57b452d01063c",
+      "object_sha256": "6817e080b44f692e558401162bfb0a0ada6533b4bcca5984eff394b4d2e0f0f1"
+    },
+    "AguaLFrontRunResultShape": {
+      "source_sha256": "8c789db346400840eccff1826bb2ce2675f76962d1a1cd2ca9757509111b5a43",
+      "object_sha256": "14b3425ba9d82c2db12e98bdc25868f9df5915c2615e36f4cc55598b04cf03cd"
+    },
+    "AguaLFrontAllFileTotal": {
+      "source_sha256": "67eabd7bdad1bb2862bf8bc15318b3aca14ccac730e88bbff8af0ccb7ecd0cde",
+      "object_sha256": "f0c5ffc7ec1feac0dafda3bd9b850efd237fa327bd3c3d7e6b83d5d11239147c"
+    },
+    "AguaLFrontRunCounterBound": {
+      "source_sha256": "c49c9ae974a1b1d280100007b55d33ac459cc2f7c8aff6dbb469edf9054cac08",
+      "object_sha256": "260e59fc25acd594805c8923765b749656596c9112e252b05cdc036b6898ddbc"
+    },
+    "AguaLFrontLineRejectWhole": {
+      "source_sha256": "998b2fcc744c2b8b80b6b6e48f76812325a23c37ddbbbc85ff681816b8bc3269",
+      "object_sha256": "811d0bd504f864ebdac4c071e715fb2c8461f4f8907b22a3b8aba6b594901cc2"
+    },
+    "AguaLFrontLineRejectModel": {
+      "source_sha256": "3a52c650d427c4417bda74ab0be14e92fa9036506c98e0df39e3cb96be606349",
+      "object_sha256": "d7837fa68d6f6b6b6ce4daab3699c2836c9aa4b2ac5e544a421dd61edc318812"
+    }
+  },
+  "eight_unattempted_sources": {
+    "AguaCheckerFrontLineAcceptedSource": "325d330d42f4cff3292b3af64979ad9970004982e97a9bb3cef0dbe7d8316cb9",
+    "AguaCheckerFrontRunAcceptedLine": "a2845ef693ab3f950c75346b0f1ca7f1517ff6a92e6808dddcdf0f5fa93998c9",
+    "AguaCheckerFrontRunAcceptedInput": "e4179df40a46bf9fe60d4476bc67584c7fd60683967221c243f684a15352e11e",
+    "AguaCheckerFrontRunAcceptedTail": "ada8dfe392c6a564495c01a1a49e5f7475dad04861d1ff9ad33aa35382a4396f",
+    "AguaCheckerFrontRetainedAcceptedInput": "de91eae32611a29fcd6c263cff11c0246563ee8dd8aa8d2b13f46228a9f2b927",
+    "AguaCheckerLoadedFrontendAcceptedInput": "379e99ea1f9056dc13268b863e1d7f0197cd436e2ef121ec51162f559fa06eb0",
+    "AguaCheckerEntryAcceptedInput": "3de20e5d32e559996c505580fdedb0443ae0c19ba86215c94245561c3f466a9f",
+    "AguaCheckerEntryPreparedAccepted": "76d9e9ce88dce35ddf489c662c5eaef5508331dd632887572eff2485a4c83293"
+  },
+  "full_port_complete": false,
+  "preserved_uncompiled_import_variant": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-accepted-input-source-repairs/AguaLFrontSourceLineReject-import-order-uncompiled.v",
+    "sha256": "2e70f1e6374ba3152b6af7984857030003b74fca967ab78e3a6b8ae7b4a4e3bf",
+    "proposal": "verification/logs/x64-accepted-input-bytes-import-repair-proposal.json",
+    "proposal_sha256": "19268c9daf4b71bc680486cb66749f8cb12d143b6882ba79bc49a99c71566edc"
+  }
+}
