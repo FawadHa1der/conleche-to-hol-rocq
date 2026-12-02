@@ -1344,3 +1344,364 @@ Independent root endpoint acceptance and exact package save remain pending.
 All six native and 48 Linux parents are retained. Only the sealed table-law
 dependency slice has been replayed; fresh available-history entry/table, the
 accepted-pass graph law, actual GraphRecKit and declaration fold remain open.
+
+Root subsequently independently accepted Table21 with endpoint review
+`925b1edcd471b6b689262274ac4ea865ce1522b54721327c2f217a3a1a9c6018`
+and saved its exact 56-path package as `604d1205`. Parent87910 / 223 units is now
+the canonical native restoration endpoint; all six native and 48 Linux parents
+remain retained.
+
+The next exact dependency prefix is prepared as metadata only: 56 sealed
+modules / 250 original exports, ending at Source_ctor_parameter_fit. Selection
+`hol-native-checked-parts56-selection-v1.json` SHA256
+`0e9b817b13f1498e4a5dbea58f5734803526faf937eb478c7b27623d6ca6a817`
+binds all 168 source/object/interface hashes to the original corrected-prelude
+receipt and successful log markers. Exact snapshot SHA256
+`c335f14925ef00b5ef8b4f77af64a878c60d267e4fb9c435004490097cbdbfe1`
+retains those artifacts and 112 original objinfo records. Native comparison
+checked 44,076 self/import CRCs with zero new interface constraints against the
+accepted Table21 map. Source-open and required-runtime-global order closes from
+the accepted 223-unit baseline. Isolated 56-module replay time is unmeasured.
+
+Its separate three-control build proposal SHA256
+`3f4282c38d3ec52750b2e8acdf13ab2d465964de3ceb8a391dc4b5ac257b651f`
+and builder `c55b50966132daaa9c9ed654c098f0602649432c67fbbc86eba8424d3abf0033`
+are prepared and unlaunched. They pin 2,107 inputs, retain the accepted builder
+guards and explicit hyp/frees auditor, and exclude all six active controller
+globals. Read-only prebuild review v2 passed with report SHA256
+`8d9cdd7b3ae8657e80ede66c6c7e57f892168b699720a6d8d69c8cb4e889da8a`.
+Reviewer v1's metadata-only missing `python` key is preserved; v2 selects the
+already accepted Table21 warm proposal's Python path for its idle verifier.
+No compiler, preprocessor, proof or FIFO request was launched for this prefix.
+
+Three later units remain separate: Source_large_prop_runs,
+Source_field_recovery_checks and Source_sum_ctor_field_checks. Their old source
+and CMO bytes are sealed, but their original interface byte hashes were not
+recorded. Current interfaces match the prior cold inventory and the sealed
+objects' self CRCs, as recorded in observation SHA256
+`38da0d08e45fbdefaf91cff7d92de59dc52c9a4c4f30441b9267b35056a20670`.
+This establishes current ABI consistency only, not historical-byte identity.
+A future separately reviewed exact-source compile and replay may establish a
+fresh source-to-object chain; no such compilation or acceptance is claimed.
+The final Source_projection_checked_parts provider and fresh available-history
+entry/table remain outside this 56-module prefix and unclosed natively.
+
+Root independently approved the exact 56-prefix control build. Its first
+authorized helper admission then exited 1 before creating the build directory
+or starting any compiler: the authoritative sample was 277,136 KiB actually
+free / 75%, below the unchanged 6-GiB admission floor. Exact stderr and report
+`hol-native-checked-parts56-build-attempt1-prelaunch-stop.json` SHA256
+`236367ad0d07933ac2c6cdb1a446ffd9a480b792683ce0473a88b731c141445f`
+are preserved. No compiler, proof or FIFO request occurred; no retry or guard
+change followed. All 54 parents remain retained.
+
+The later three units now have a separate source-build proposal, still
+unlaunched: `hol-native-checked-parts3-source-build-proposal-v1.json` SHA256
+`8060ddeb77e075a44a16e2dde7fc6a7332606d90185ad97d09110f0db8dbecae`,
+builder `8414c0fa3d9adacce1a07326910f57eb578a1bcce9cef163d7b99ed3b08ff4b2`.
+It would compile the exact original theorem source text using the reviewed
+native compiler/original grammar and supported `-cmi-file` full signature
+inclusion against explicitly current, hashed ABI interfaces. Old CMOs are
+evidence only, excluded from compiler arguments and future fresh-object claims.
+Copied interface outputs are labelled current ABI inputs, not compiler-inferred
+or historically recorded bytes. New CMOs must match the frozen self/import
+CRCs and the sealed objects' required-global sets. No theorem initializer,
+kernel or proof replay is included in the build proposal.
+
+Read-only review of that proposal passed 2,125 input pins and 9,126 original
+versus native object/interface CRC comparisons; report SHA256
+`1f3eefc0be841c27331a839aed3cfa6d5a6fbaba28bac2b296f89ca98acf5ca2`.
+All 617 additional interface constraints are explicit and are not admitted
+implementations. Newly frozen provider opens are corroborated by source and
+sealed required-global evidence, but are not asserted to be recovered
+historical compiler flags. Actual new binding equality remains an unexecuted
+compiler gate. Its availability set is prospective after the separately
+accepted 56-prefix and preceding fresh units, not a claim about current parent
+initialization. The same 30-second / 1-GiB / 2-GiB plus 20% runtime and 6-GiB
+admission guards apply. Even successful compilation would still require a
+separate reviewed replay of eight exports with direct hyp/frees and exact
+three-axiom checks before any native theorem acceptance.
+
+The second explicitly authorized exact56 build admission also exited before
+compiler creation: 5,163,216 KiB actually free / 72%, below the unchanged
+6,291,456-KiB floor. Its distinct stdout/stderr and prelaunch-stop report
+`hol-native-checked-parts56-build-attempt2-prelaunch-stop.json` SHA256
+`3b9350b8f593341dab6e1edf6680470389fe9f35f0a451b9d3c4e3c8de59cc77`
+are preserved. The build directory remains absent. No automatic retry,
+proof request or parent change followed.
+
+Source-only graph/fold review is recorded in
+`hol-forward-graph-fold-source-review-v1.json` SHA256
+`07d3d45f39b25c6729f0dc064e2a2845ae92cd576efbe81c5cdd6d80504ee4eb`.
+After 56 + the three fresh-source units + checked_parts, the available-history
+entry still needs separately admitted provider closures for history services,
+native witness, checked body and native static metadata. Their exact current
+sources match the original successful Linux receipts. The installed native
+Table21 endpoint contains the table-law provider, not those four providers.
+Original Linux cohort timings are recorded as such; no native replay timing
+or complete future compiled dependency closure is claimed.
+
+The actual GraphRecKit draft's final assembly lacked the `st_univ` and `st_app`
+normalization bridges between the concrete first-four laws and `c_graphRecKit`.
+Two new, separately named source files supply an explicit five-clause
+equivalence and an actual kit adapter with the byte-identical theorem statement
+(SHA256 `c03a269c82252b1becd58b3780939eda370bd7f0c323724c82fb3d91692efb22`).
+The equivalence normalizes membership, universe and application on both sides.
+No new model, carrier, field or graph callback is an input to the actual adapter.
+These are drafted proof bodies, not executed theorems.
+
+`hol-forward-graph-fold-clauses-chain-v1.json` SHA256
+`014befb5dbbf3c6a3e82f9883dab992d8bc99f84b5822321ef0e4d9028ffd4eb`
+records seven separately named downstream compositions consuming that adapter:
+recursor state, literal block tail, full inductive/declaration cases, full fold,
+initial model/services/no-False consequences, and a prefix witness certificate.
+All 15 downstream HOL theorem quotations are byte-identical to their preserved
+inputs; only OCaml module/theorem bindings and export labels change. The new
+prefix certificate keeps one reading shared by installed history, the graded
+model, projection laws and all finite pure-knot services, together with the
+actual intermediate prefix environment and remaining suffix run.
+
+The fixed-core source chain still needs the actual accepted-pass fifth-law
+proof, available-history entry/table proofs, native final model/rules/static
+joins, exact dependency admission, and HOL execution of each composition.
+The full-fold after/prefix run is a syntactic name/scope fact, not a semantic
+fold conclusion assumed by the block proof. Parser-owned arbitrary-fuel and
+cached production refinement is a further separate obligation. The preserved
+14-source archive v2 accounts for the earlier explicit pinned-branch SPECL
+repair; all its current source hashes match, and v1 remains intact. No new
+source in this review has been compiled or loaded; all 54 parents are retained.
+
+### Concrete static-premise and available-table proof bodies (source only)
+
+The separate source packet `verification/logs/hol-forward-static-proof-bodies-source-review-v1.json`
+contains six new proof bodies, rather than only an integration plan. None has
+been compiled, loaded, replayed, or sealed. Its bounded reviewer checks source
+text and statement correspondence only.
+
+`source_fitted_prior_records_at_roots.ml` explicitly transports old constructor
+coverage, retained frozen readings, and static companions into the temporary
+former environment, restricting the actual appended former records to the old
+blocks. It does not infer empty-root scope or a full history state for that
+environment. The actual accepted-former expansion-scope theorem is still applied
+separately with the current root names.
+
+`source_fitted_actual_pass_graph_inputs.ml` extracts all 100 concrete premises of
+`SOURCE_FITTED_ACTUAL_GRAPH_INDUCTION` from the original accepted pass and
+`source_genRecCheck` assumptions. It preserves the same seven witnesses and all
+original execution metadata. The forest is existentially extracted from the
+actual positivity run; parameter satisfaction, root-level identity and readback
+come from the already sealed actual-root input theorem. No static-input callback
+is added to the accepted-pass contract. The exact simultaneous instantiation of
+all 100 premises is archived in `hol-forward-static-premise-correspondence-v1.json`.
+
+`source_fitted_actual_pass_graph_induction_from_inputs.ml` applies the sealed
+generic induction theorem to that extraction. Its HOL statement is byte-identical
+to the original actual-pass fifth-law draft. The new
+`source_container_history_actual_graph_kit_from_inputs.ml` composes that theorem
+with the existing first four laws using the same seven witnesses and the explicit
+five-clause GraphRecKit equivalence. Its statement is likewise unchanged.
+
+`source_projection_accepted_table_entries.ml` derives each installed entry's
+metadata, parameter scope and exact earlier-field lookup from the successful
+literal table checker. The lookup proof is syntactic presence of the installed
+table; it assumes no typing law for the new fields. The separate
+`source_projection_available_table_types_inputs.ml` uses those facts, the native
+record transfer and the unchanged available-history entry draft to establish the
+original table-typing conclusion. Its statement is byte-identical to the archived
+available-table statement, including recursive/erased cases and zero-field tables.
+
+The reviewer reports six source bodies, 100 exact premise instantiations, three
+unchanged endpoint statements and preserved originals. It explicitly does not
+establish parsing, typing, tactic success, closure, or a full declaration-fold
+endpoint. All 54 retained parents and the two exact56 prelaunch-stop records are
+unchanged; exact56 and fresh-three compilation remain held for explicit scheduling.
+
+### Exact56 control build attempt 3 and frozen replay proposal
+
+Root executed the unchanged reviewed three-control build after its explicit
+slot release. Attempt 3 passed all three plain OCaml compilations, with actual
+exit 0 and empty process groups; the exact receipt is archived as
+`verification/logs/hol-native-checked-parts56-build-attempt3-checkpoint.json`
+(SHA256 `308d1d96270f44d448a3038e68e9c18310d4545f76bf196017906f1ff2b634d2`).
+Attempts 1 and 2 remain distinct prelaunch stops. No original proof was
+recompiled or loaded by this build.
+
+The separately frozen warm proposal is
+`hol-native-checked-parts56-warm-proposal-v1.json`
+(`5aa49ae14ee62f73f61bfb6f902d8e968208506f096e2391ec7ef21b6120dec2`),
+with runner `hol-native-checked-parts56-warm-v1.py`
+(`da880344faed45ff49a921ba41c2abe651450b2a1c37b31037626cfaaacfcb38`).
+Its bounded read-only static review passed 2,135 pinned inputs, 168 original
+source/object/interface artifacts, all three control outputs, 45,788 import/self
+CRC comparisons, 59 ordered objects, 250 expected exports and a prospective
+282-unit baseline. The 8,929-byte request uses the unchanged accepted complete
+writer and authenticated admission/fork/cleanup protocol. Direct hypothesis and
+free-variable checks are present in the fresh auditor; no exports are claimed
+replayed by the static review.
+
+The review is `hol-native-checked-parts56-warm-static-review-v1.json`
+(`3a6020b8dc7d15f89533f694596df12ceebc5cb9296e622c16f3dc2ec7d58a01`).
+It authenticated the six retained native parents and exact Table21 queue boundary.
+The canonical parent remains 87910/223 units, all 54 prior parents are retained,
+and no warm preflight, FIFO request or proof run has occurred. Root independent
+review and explicit runtime release are still required. Fresh admission remains
+6 GiB after all reads; runtime limits remain 180 seconds, 1 GiB new-group RSS,
+2 GiB actual free memory and 20 percent pressure-free memory.
+
+The root-run exact56 warm attempt 1 stopped before request-directory creation at
+the unchanged fresh 6 GiB admission: 4,857,232 KiB actually free, 74 percent
+pressure-free. The helper exited 1; raw stderr is immutable at
+`hol-native-checked-parts56-warm-attempt1-stdoutstderr.log` (SHA256
+`06098abae8947f91796d88fcf8715afee61d57d5f131ba0fd3aadd6487206357`).
+The independent stop receipt is `hol-native-checked-parts56-warm-attempt1-prelaunch-stop.json`
+(`1855bb754452d65c9e748025c9809bd85fbd3a2a1a48edfa2ef8fe98af6eefeb`).
+It verifies both new directories absent, old active-child file absent, exact
+87910/223 parent/queue idle and helper absent. Zero proof exports were replayed,
+no new parent exists, and no retry was authorized. Prepared success endpoint,
+idle and raw-closure verifier sources are skeletons only; none has accepted a
+successful exact56 endpoint. All 54 parents remain retained.
+
+The concrete source packet is connected through the existing end-model path by
+`hol-forward-model-table-inputs-chain-v1.json`
+(`e318a35dd716c73b3a97b4a005bd0074a8ec52d1b0b093a01b78d6295e3a92a9`).
+Ten separately named source derivatives rebind 18 existing theorem bodies to the
+new graph-kit and table inputs; all 383 HOL quotations remain unchanged. These
+are binding-only integrations, distinct from the six new substantive bodies in
+the preceding packet. They route available pass/table/history, actual recursor
+state and block tail through full inductive/declaration/fold, initial-model and
+prefix-witness endpoints. All literal Source_* provider paths exist, all original
+hashes remain exact, and every derivative retains both hyp/frees export guards.
+No parsing, compilation, proof closure, or end-to-end theorem acceptance is
+claimed. The native baseline remains 223 while exact56 warm admission is held.
+
+The source-context audit found a substantive failure in the six-body draft:
+`ABBREV_TAC` adds `expression = variable`, whereas several consumers used bare
+`ASSUME` for `variable = expression`. The original packet and its statements are
+preserved. The separate exact-context repairs derive the reverse equations by
+symmetry and retrieve each explicit premise from the actual goal context.
+`hol-forward-exact-context-repair-v1.json` records the original six repairs
+(SHA256 `a4e50a4a8af6b16e4f8adb7611ad2edff6a014d0843bb2f729dbc6c34ca5f887`).
+This repairs proof-source logic; it is not a successful kernel replay.
+
+The concrete available-history linkage now has a separately named proof body,
+`source_projection_available_checked_witness.ml`: actual constructor checking
+supplies the raw telescope and exact field-sort run, native target records supply
+one literal carrier witness, and available checking history supplies the core
+service at the same substituted levels. The caller's existing graded transfer
+connects checking and target environments. The consumer
+`source_projection_available_entry_checked.ml` preserves the original entry
+statement exactly and supplies those concrete facts to the sealed checked-body
+provider. `source_projection_installed_datum_exact.ml` extracts its seven native
+facts by direct coverage specialization at the actual recorded datum; it does
+not impose a positive-parameter condition. The separate checked-input table
+consumer and ten checked-context integration sources route these bodies and the
+corrected fifth-law kit through recursor state, block tail, full declaration
+fold, initial model and prefix witness. No callback or scope restriction was
+added; all original statements remain preserved.
+
+The review packet is `hol-forward-context-availability-review-v1.json`
+(SHA256 `a45c22793ec0b9ac554884a057050ef1a5ed0eddb9fec390e0059bd4858c70a6`),
+with read-only reviewer `hol-forward-context-availability-review-v1.py`
+(`de9d35bb2dc1368f2466f5631432acef73066283f594ffbfa2be57594c1b24b4`).
+It records 21 source files / 28 theorem bodies, 92 original explicit premise
+accesses traced to local antecedents or concrete provider conclusions, 20 new
+context accesses, and 40 derived reverse abbreviation equations. It checks all
+source hashes, original HOL quotations, zero bare ASSUME calls, and the presence
+of both hypothesis and free-variable export guards. These are static source
+checks: actual context availability after tactic execution and final closedness
+remain unobserved until compilation and kernel checking.
+
+The execution frontier remains exact56 warm, the three separately source-built
+interface-limited dependencies, then checked_parts. Available-entry additionally
+needs exact native admission of history-services, native-static, native-witness
+and checked-body provider closures. The checked-body historical 122.91-second
+Linux cohort is not a native timing guarantee. The actual 100-input extraction,
+fifth law, GraphRecKit, available table and full-fold sources remain uncompiled
+and unsealed. Production cached/finite-fuel refinement remains a separate Parser
+obligation. The later root external observation was below 6 GiB, so no second
+warm56 helper ran; all 54 retained parents and the 223-unit canonical baseline
+remain unchanged.
+
+The next table/history seam now has explicit source proof bodies in
+`source_projection_available_table_invariant.ml`: one literal table-step theorem
+and one list induction preserve eleven components together (native datum facts,
+actual constructor-reading retention, checking-to-current graded transfer,
+projection typing and projection field equations). Intermediate target installed
+history is not assumed. A read-only comparison checks that each new antecedent
+is exactly the union of the existing typing and field-law antecedents, with the
+lookup-growth premise removed because the proof derives it from retained names:
+23 conjuncts in each theorem, no added callback or scope premise.
+
+`source_projection_available_block_history_joined.ml` preserves the previous
+history theorem statement exactly, extracts the initial native facts from actual
+installed state, consumes both output projection laws from that single table
+induction, and obtains final name/scope facts from the accepted full fold. Six
+separate downstream sources connect it through block, inductive, declaration,
+fold, initial-model and prefix-witness endpoints. These binding derivatives are
+separate from the new step/induction/history bodies.
+
+The packet is `hol-forward-table-invariant-source-review-v1.json`
+(SHA256 `82b44627177508ba80870a10fbec8058ad2f8428194fa099c7c9286959f39543`),
+with read-only reviewer `hol-forward-table-invariant-source-review-v1.py`
+(`73cf6a166318debd5f7c60164847a5d3dd7df7745fdbcaedee3699b86ddf033b`).
+It preserves the preceding context packet and records 8 new files / 17 theorem
+bodies, exact original history/downstream statements, context provenance and
+hyp/frees guards. All remain uncompiled/unsealed.
+
+Static OCaml provider analysis also found concrete fresh-compile requirements
+in the frozen context packet: prior-records needs an explicit
+`-open Source_declaration_checks` for SOURCE_RESOLVED; accepted-table-entry inputs
+need `-open Source_inference` for five SOURCE_PE_* projections; either prefix
+witness variant needs `-open Source_lambda` for SOURCE_BIND_SUCCESS. These are
+recorded future command requirements, not executed commands or alterations to
+frozen source bytes. They are separate from proof-premise correctness.
+
+No additional semantic antecedent was found at the available-history/checked-body
+boundary. Executable proof obligations remain at the actual row metadata and
+field equations, exact table-step/native transfer, the new combined induction,
+and actual fifth-law/GraphRecKit/recursor installation. The full source fold still
+requires those proof checks, and production cached refinement remains separate.
+The latest root post-4351 observation was below 6 GiB; no second warm56 helper
+ran and no proof/compiler/parent action was taken by Forward.
+
+The full-fold source audit now has a separate immutable runtime packet,
+`hol-forward-full-runtime-source-review-v1.json` (SHA256
+`d42381def79948255b366d39b109240cee9309ae7272fbafaabe76e7261d4e0d`).
+Its read-only reviewer (`67fa4802550eef7a0247a650fad87788fa962e3745f8eb6c35dfd536df4bf337`)
+checks 6 sources / 19 theorem bodies, 18 exact original provider clauses, two
+byte-identical quotient/definition history contracts and four unchanged
+downstream quotation sets. The new bodies derive the actual full-declaration
+raw runs and distinguish QType installation from the unchanged-environment
+quotient branches. Native WF certificates are checked in the incoming
+environment, whose services are derived from incoming installed history; their
+semantic clauses use the exact extended output reading. Neither quotient
+availability nor certificate correctness is added as a callback. These sources
+are uncompiled and unsealed; full model/GraphRecKit/fold and production cached
+refinement are still open.
+
+Root executed the unchanged checked-parts56 warm attempt 2 successfully. Its
+receipt is `hol-native-checked-parts56-warm-attempt2-checkpoint.json` (SHA256
+`052d77acd182d932559abcbf8f24467dea85f1f1887ae43c397d423f9fb3f197`).
+The actual target exited and was reaped; retained native parent 25967 has the
+282-unit baseline. The independent endpoint rerun matched root's exact report
+`730d3d2bb2584ea1ba1433f91d3b39ba048d98504f6c82bdd061973fd88efb19`:
+56 unchanged original proof units / 168 source-object-interface artifacts,
+59 ordered loads, 250 raw structural exports with empty hypotheses and free
+variables, exact three axioms, and the complete 8,929-byte / 18-write request.
+Elapsed time was 80.704 seconds, peak new-group RSS 79,616 KiB, minimum actually
+free host pages 5,936,944 KiB / 63 percent. No limit changed.
+
+The separate all-parent rerun matched root's report
+`6b6cacd725914ad684dd1eed9710f1e0cf930732b11c95c60b684d6d5479bbd7`:
+all seven native and 48 Linux parents are retained and idle. Linux PID/start/
+cmdline identities match the preserved inventory; older receipts lacking start
+ticks remain explicitly distinguished. The initial warm no-launch stop and
+both build prelaunch stops are preserved. Package/root acceptance is pending.
+
+The next three source compiles remain held and have not run. Their proposal
+`hol-native-checked-parts3-source-build-proposal-v1.json` has SHA256
+`8060ddeb77e075a44a16e2dde7fc6a7332606d90185ad97d09110f0db8dbecae`;
+three historical interface-byte identities remain unavailable, so the proposal
+requires actual source compilation against the exact preserved interfaces and
+new source/CMO provenance. Compilation would not establish their eight theorems;
+a later independently reviewed replay must use the accepted 282-unit lineage.
