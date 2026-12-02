@@ -4452,6 +4452,14 @@ coqc -R . ConLeche SourceParallelReadLoopFoundation.v
 coqc -R . ConLeche SourceParallelReadPromiseState.v
 coqc -R . ConLeche SourceParallelReadStopControl.v
 coqc -R . ConLeche SourceParallelReadStopCleanup.v
+coqc -R . ConLeche SourceParallelReadCommitCatch.v
+coqc -R . ConLeche SourceParallelReadResolverAvailable.v
+coqc -R . ConLeche SourceParallelReadInstallerIdle.v
+coqc -R . ConLeche SourceParallelReadCommitIdle.v
+coqc -R . ConLeche SourceParallelReadGetIdle.v
+coqc -R . ConLeche SourceParallelReadLoopIdle.v
+coqc -R . ConLeche SourceParallelReadStopFinish.v
+coqc -R . ConLeche SourceParallelReadCommitStopControl.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8847,6 +8855,14 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceParallelReadLoopFoundation \
   ConLeche.SourceParallelReadPromiseState \
   ConLeche.SourceParallelReadStopControl \
-  ConLeche.SourceParallelReadStopCleanup
+  ConLeche.SourceParallelReadStopCleanup \
+  ConLeche.SourceParallelReadCommitCatch \
+  ConLeche.SourceParallelReadResolverAvailable \
+  ConLeche.SourceParallelReadInstallerIdle \
+  ConLeche.SourceParallelReadCommitIdle \
+  ConLeche.SourceParallelReadGetIdle \
+  ConLeche.SourceParallelReadLoopIdle \
+  ConLeche.SourceParallelReadStopFinish \
+  ConLeche.SourceParallelReadCommitStopControl
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

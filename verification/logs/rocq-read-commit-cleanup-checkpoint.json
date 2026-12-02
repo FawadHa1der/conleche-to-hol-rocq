@@ -1,0 +1,47 @@
+{
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceParallelReadCommitCatch",
+    "SourceParallelReadResolverAvailable",
+    "SourceParallelReadInstallerIdle",
+    "SourceParallelReadCommitIdle",
+    "SourceParallelReadGetIdle",
+    "SourceParallelReadLoopIdle",
+    "SourceParallelReadStopFinish",
+    "SourceParallelReadCommitStopControl"
+  ],
+  "files": {
+    "rocq/SourceParallelReadCommitCatch.v": "3af95bd0510c366f35baa7e82c850349caa98bdc8f54ebd9a88eb86c11923ed7",
+    "rocq/SourceParallelReadResolverAvailable.v": "c2322b63e126f2f2224e24796cceae0a937c40ac54bd30ae5fa831776418960d",
+    "rocq/SourceParallelReadInstallerIdle.v": "183b046c3690cf623424f833cb6cf1ccadd997532c5be02f76c3513cd94d7b37",
+    "rocq/SourceParallelReadCommitIdle.v": "51688c11f6d1ff71d2feb212dbc50c9fb221e974b41205e8f71403d6c17c66f8",
+    "rocq/SourceParallelReadGetIdle.v": "8bd918b5dc7ec772c31e8f19bf960a587ecc3f0a31f61ef98006c9ffcba9a62e",
+    "rocq/SourceParallelReadLoopIdle.v": "e69f0815994f3b3f5fcff2eb59e336337f33cf04b5fa5198bdacb08f8840e715",
+    "rocq/SourceParallelReadStopFinish.v": "b5574e772ee465902f24bd50e41c07699071e52870adcc7f9f6bfc7b4999d47e",
+    "rocq/SourceParallelReadCommitStopControl.v": "9f8f4e113c1601b5cdbd712ca0619b5c75cf218d248b1b914ec9775ad4b6c56f",
+    "verification/logs/rocq-read-commit-cleanup-native-kernel.py": "87bb2ca163b3f2449df47fcb96c3bcbfb88828a4fef19408ec1b6c39f6b48a3b"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_logs": [
+    "rocq-read-commit-catch-firstcheck-attempt01.log",
+    "rocq-read-commit-catch-source-originals.json",
+    "rocq-read-idle-cleanup-firstcheck-attempt01.log",
+    "rocq-read-idle-cleanup-source-originals.json",
+    "rocq-read-catch-finish-firstcheck-attempt01.log",
+    "rocq-read-catch-finish-source-originals.json",
+    "rocq-read-idle-cleanup-source-setup-failure.json"
+  ],
+  "scope": "Eight modules connect literal commit try/catch to initialized executions containing locked scheduler reads. The same execution derives resolver availability; actual self-install, acquire and commit-loop controls return the caller to its idle worker phase. After an actual finite stop synchronization, the exception path constructs a completed cleanup walk with all promise slots readable and preserves the original fault. No separate old-runtime prefix, promise-validity or per-slot readiness certificate is supplied. Initial caller idleness, completed commit/stop controls, primitive laws and previously documented hypotheses remain explicit; no termination under arbitrary schedules is claimed. All-task program counters, shared initialization, persistent marking, complete joins/shutdown, HOL fresh production/foundation proofs, actual native compiler/ISA/artifact correspondence and final fresh recursive audit remain open. All prior objects unchanged; full_port_complete false.\n",
+  "full_port_complete": false,
+  "audit": "All8 new modules independently kernel-checked with exact4394-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4402,
+    "new_targets": 8,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-read-commit-cleanup-closure-checkpoint.json"
+  }
+}
