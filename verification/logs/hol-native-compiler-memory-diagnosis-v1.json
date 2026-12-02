@@ -1,0 +1,88 @@
+{
+  "status": "metadata_only_phase_bounds",
+  "source_archive": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/download-cache/sha256/d4/d4528517aaa1a44b8e2b1bc109a1ed0a5e0014f3ddc4feb8906b11a7e063e89a",
+  "source_archive_sha256": "d4528517aaa1a44b8e2b1bc109a1ed0a5e0014f3ddc4feb8906b11a7e063e89a",
+  "primary_sources": {
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-compiler-memory-diagnosis-v1/driver/compile.ml": "6774a6e8905eb60fa922f7abcf192628c9252e96c03ee747ab41f6f00a6ecc3d",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-compiler-memory-diagnosis-v1/driver/pparse.ml": "7b2e266e51fd97d4eb4d861bbd8c35b4f3aa8d39120bdb8184fdbfe6cb8e1c93",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-compiler-memory-diagnosis-v1/lambda/translcore.ml": "eb211ede421e7f0ccba1b8787dd856348cd31ed80d8b257ce356a2fd7b06f531",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-compiler-memory-diagnosis-v1/bytecomp/bytegen.ml": "de0d60bde82187500f652a6eb72b143326a132c509c6fb4eed4386dd88f0f6b5",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-compiler-memory-diagnosis-v1/bytecomp/emitcode.ml": "40202cd844b91457fc3828f076be5fdff3f5592169c9443101f3d9d7478aaf29"
+  },
+  "stops": [
+    {
+      "receipt": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-core-interface-build-attempt1-checkpoint.json",
+      "sha256": "60dff1b09933de8f560051aa858803066a88b536428925177c0494566dd510b4",
+      "seconds": 5.882,
+      "peak_kib": 1054464,
+      "minimum_free_kib": 5711728,
+      "cleanup": [
+        {
+          "signal": "SIGTERM",
+          "rows": [
+            {
+              "pid": 80275,
+              "ppid": 80225,
+              "pgid": 80275,
+              "rss_kib": 1059584,
+              "command": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlc"
+            }
+          ]
+        }
+      ],
+      "remaining_group": [],
+      "core_cmo_exists": false
+    },
+    {
+      "receipt": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-core-interface-build-attempt2-checkpoint.json",
+      "sha256": "425ac47021480eb32f66cb2776a249235ebb9c53f6cddb6f07abb3c9433c6936",
+      "seconds": 8.93,
+      "peak_kib": 1056656,
+      "minimum_free_kib": 6585680,
+      "cleanup": [
+        {
+          "signal": "SIGTERM",
+          "rows": [
+            {
+              "pid": 80919,
+              "ppid": 80869,
+              "pgid": 80919,
+              "rss_kib": 1059088,
+              "command": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlc"
+            }
+          ]
+        }
+      ],
+      "remaining_group": [],
+      "core_cmo_exists": false
+    },
+    {
+      "receipt": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-core-interface-sized-attempt1-checkpoint.json",
+      "sha256": "7032d2ea8b342b482d47d31a8f3236eefec805162f2ad4ccd6a44af3ccebf0b4",
+      "seconds": 17.392,
+      "peak_kib": 2115664,
+      "minimum_free_kib": 5778960,
+      "cleanup": [
+        {
+          "signal": "SIGTERM",
+          "rows": [
+            {
+              "pid": 81963,
+              "ppid": 81913,
+              "pgid": 81963,
+              "rss_kib": 2120784,
+              "command": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlc"
+            }
+          ]
+        }
+      ],
+      "remaining_group": [],
+      "core_cmo_exists": false
+    }
+  ],
+  "observed": "All stop snapshots contain only native ocamlc; Camlp5 completed. No hol_fast.cmo exists in any attempted build.",
+  "phase_bound": "driver/compile.ml46-63 opens CMO only after to_bytecode completes translation, lambda simplification and Bytegen generation. Thus failure precedes emission; existing metadata cannot distinguish typing from those preceding backend phases.",
+  "debug_effect": "lambda/translcore.ml event_function and related event constructors retain source/type/environments in debugging events; bytecomp/bytegen.ml adds events under Clflags.debug; emitcode.ml432-440 serializes/compresses debug events only when -g is enabled.",
+  "candidate": "Remove -g only from the Hol_fast source command. No source/interface changes or resource increases. This tests whether debug generation contributes to the live compiler heap; no reduction is guaranteed.",
+  "diagnostic_if_candidate_stops": "A separate future review may authorize supported -stop-after typing to distinguish phases. No automatic diagnostic or additional retry is authorized by this proposal."
+}

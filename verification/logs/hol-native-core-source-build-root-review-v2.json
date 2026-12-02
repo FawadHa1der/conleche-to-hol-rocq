@@ -1,0 +1,33 @@
+{
+  "status": "independent source and runner review passed; not launched",
+  "proposal_sha256": "d95b720bdc2ea14bbd007bcf0f8a2f932965bf6af3d2f45f7a6e0e99fbe873a8",
+  "builder_sha256": "b624fc970dac69e5a06b8f125735085983fdcb2010512d52af4c2ce550934c9a",
+  "pinned_inputs": 613,
+  "fresh_units": [
+    "Bignum",
+    "Hol_loader",
+    "Hol_fast",
+    "Native_core_audit",
+    "Debug_field"
+  ],
+  "expected_linked_units": 56,
+  "limits": {
+    "ordinary_compile_seconds": 30,
+    "core_compile_seconds": 90,
+    "link_seconds": 30,
+    "group_rss_kib": 1048576,
+    "host_free_kib": 2097152,
+    "host_free_percent": 20,
+    "prelaunch_free_kib": 3145728
+  },
+  "checks": [
+    "Exact packaged source snapshots and text reconstruction provenance retained",
+    "Five fresh source compiles; link inputs contain no old trusted-core CMOs",
+    "Isolated original Linux CMIs, exact self/import CRC gates and required-global closure",
+    "Reviewed native PCRE2 stub; 10.47 versus original10.49 explicitly retained",
+    "Strict group monitor and cleanup even after leader exits; cleanup disqualifies success",
+    "OCaml and DYLD option injection sanitized; v1 preserved",
+    "No new-kernel execution or proof loading in build proposal"
+  ],
+  "next_boundary": "Independent output review before separately reviewed bootstrap"
+}

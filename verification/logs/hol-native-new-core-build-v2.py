@@ -1,0 +1,123 @@
+"""Review-gated control-driver compile/link ONLY; never executes the new kernel."""
+from pathlib import Path
+import argparse,datetime,hashlib,json,os,re,signal,subprocess,time,traceback
+R=Path(__file__).resolve().parents[3];L=R/'port/verification/logs'
+sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ap=argparse.ArgumentParser();ap.add_argument('--proposal-sha256',required=True)
+ap.add_argument('--build-reviewed',action='store_true');a=ap.parse_args()
+proposal=L/'hol-native-new-core-proposal-v2.json'
+assert sha(proposal)==a.proposal_sha256
+d=json.loads(proposal.read_text());assert sha(__file__)==d['builder_sha256']
+assert d['limits']==dict(seconds_per_command=30,group_rss_kib=1048576,
+    host_free_kib=2097152,host_free_percent=20,prelaunch_free_kib=3145728)
+for p,h in d['pinned_files'].items():assert sha(p)==h,('changed input',p)
+
+def host():
+    v=subprocess.check_output(['/usr/bin/vm_stat'],text=True,timeout=10)
+    page=int(re.search(r'page size of (\d+) bytes',v).group(1))
+    count=int(re.search(r'^Pages free:\s+(\d+)\.',v,re.M).group(1))
+    pressure=subprocess.check_output(['/usr/bin/memory_pressure','-Q'],text=True,timeout=10)
+    return dict(free_kib=count*page//1024,
+        free_percent=int(re.search(r'free percentage: (\d+)%',pressure).group(1)))
+
+def group(pgid):
+    raw=subprocess.check_output(['/bin/ps','-axo','pid=,ppid=,pgid=,rss=,comm='],
+                                 text=True,timeout=10)
+    return [dict(pid=int(s[0]),ppid=int(s[1]),pgid=int(s[2]),rss_kib=int(s[3]),command=s[4])
+            for line in raw.splitlines() if len(s:=line.split(None,4))==5 and int(s[2])==pgid]
+
+def preflight():
+    h=host();assert h['free_kib']>=3145728 and h['free_percent']>=20,h
+    assert group(os.getpgrp()),'monitor visibility absent'
+    return h
+
+initial=preflight()
+if not a.build_reviewed:
+    print(json.dumps(dict(status='verified_no_compile_link_or_proof',host=initial,
+                          proposal_sha256=a.proposal_sha256)))
+    raise SystemExit(0)
+B=Path(d['build_directory']);assert not B.exists();B.mkdir()
+src=B/'native_core_audit.ml';src.write_bytes(Path(d['audit_source']).read_bytes())
+assert sha(src)==d['audit_source_sha256']
+env=dict(os.environ)
+for k in ['CAML_LD_LIBRARY_PATH','OCAMLLIB','CAMLLIB','OCAMLPATH','OCAMLRUNPARAM',
+          'LD_LIBRARY_PATH','DYLD_LIBRARY_PATH','DYLD_INSERT_LIBRARIES']:
+    env.pop(k,None)
+env.update(d['compile_environment'])
+
+def interrupt(signum,frame):raise RuntimeError('interrupted '+str(signum))
+def expired(signum,frame):raise TimeoutError('strict30second native control compile/link limit')
+signal.signal(signal.SIGTERM,interrupt);signal.signal(signal.SIGALRM,expired)
+
+def run(label,cmd):
+    fresh=preflight();p=None;err=None;stop=None;peak=0;floor=fresh['free_kib'];pct=fresh['free_percent']
+    start=time.monotonic();log=B/(label+'.log');identity=None
+    signal.setitimer(signal.ITIMER_REAL,30)
+    try:
+        with log.open('x') as out:
+            p=subprocess.Popen(cmd,cwd=B,env=env,stdout=out,stderr=subprocess.STDOUT,
+                               start_new_session=True)
+            while p.poll() is None:
+                rows=group(p.pid)
+                if not rows:
+                    if p.poll() is not None:break
+                    raise RuntimeError('active compiler/linker absent from host monitor')
+                if identity is None:identity=rows
+                h=host();rss=sum(x['rss_kib'] for x in rows)
+                peak=max(peak,rss);floor=min(floor,h['free_kib']);pct=min(pct,h['free_percent'])
+                if rss>1048576 or h['free_kib']<2097152 or h['free_percent']<20:
+                    stop=dict(group_rss_kib=rss,host=h);break
+                time.sleep(.1)
+    except BaseException:err=traceback.format_exc()
+    finally:
+        signal.setitimer(signal.ITIMER_REAL,0)
+        if p is not None:
+            if p.poll() is None:
+                try:os.killpg(p.pid,signal.SIGTERM)
+                except ProcessLookupError:pass
+                try:p.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    try:os.killpg(p.pid,signal.SIGKILL)
+                    except ProcessLookupError:pass
+                    p.wait(timeout=5)
+            else:p.wait()
+    remaining=group(p.pid) if p else []
+    r=dict(command=cmd,pid=p.pid if p else None,identity=identity,
+        exit_code=p.returncode if p else None,remaining_group=remaining,
+        seconds=round(time.monotonic()-start,3),peak_group_rss_kib=peak,
+        minimum_free_kib=floor,minimum_free_percent=pct,guard_stop=stop,
+        exception=err,log=str(log),log_sha256=sha(log))
+    r['passed']=p is not None and p.returncode==0 and not remaining and err is None and stop is None
+    print('ACTUAL '+label.upper()+' EXIT '+json.dumps({k:r[k] for k in
+        ['passed','exit_code','seconds','peak_group_rss_kib','minimum_free_kib']}),flush=True)
+    return r
+
+report=dict(status='not_passed',proposal_sha256=a.proposal_sha256,commands=[],
+    new_kernel_not_executed=True,linux_parents_untouched=True)
+try:
+    c=run('compile_audit',d['compile_command']);report['commands'].append(c);assert c['passed']
+    obj=subprocess.check_output([d['ocamlobjinfo'],str(B/'native_core_audit.cmo')],text=True)
+    cmi=subprocess.check_output([d['ocamlobjinfo'],str(B/'native_core_audit.cmi')],text=True)
+    pat=re.compile(r'^\s+([0-9a-f]{32})\s+(\S+)\s*$',re.M)
+    imports={n:h for h,n in pat.findall(obj)};selfcrc=imports.pop('Native_core_audit')
+    assert dict((n,h)for h,n in pat.findall(cmi))['Native_core_audit']==selfcrc
+    for n,h in imports.items():assert d['original_kernel_interface_crcs'][n]==h,(n,h)
+    required=obj.split('Required globals:',1)[1].split('Uses unsafe features:',1)[0].split()
+    assert set(required)<=set(d['original_prefix_units']),required
+    report['audit_imports']=imports;report['audit_self_crc']=selfcrc
+    (B/'audit.objinfo.txt').write_text(obj)
+    c=run('link_new_kernel',d['link_command']);report['commands'].append(c);assert c['passed']
+    info=subprocess.check_output([d['ocamlobjinfo'],str(B/'kernel')],text=True)
+    (B/'kernel.objinfo.txt').write_text(info)
+    units=set(re.findall(r"compilation unit `([^']+)'",info))
+    assert units==set(d['original_prefix_units'])|{'Native_core_audit'},sorted(units)
+    crcs={n:h for h,n in pat.findall(info)}
+    for n in d['original_prefix_units']:assert crcs[n]==d['original_kernel_interface_crcs'][n],n
+    for p,h in d['pinned_files'].items():assert sha(p)==h,('input changed',p)
+    report.update(status='new_core_control_compiled_and_linked_not_booted',
+        defined_units=sorted(units),artifacts={str(p):sha(p) for p in B.iterdir() if p.is_file()},
+        new_kernel_sha256=sha(B/'kernel'))
+except BaseException:report['exception']=traceback.format_exc()
+out=B/'build-checkpoint.json';out.write_text(json.dumps(report,indent=2)+'\n')
+print(json.dumps(dict(status=report['status'],checkpoint=str(out),sha256=sha(out))))
+raise SystemExit(0 if report['status']=='new_core_control_compiled_and_linked_not_booted' else 1)

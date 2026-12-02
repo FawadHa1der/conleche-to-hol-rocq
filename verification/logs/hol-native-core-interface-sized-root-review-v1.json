@@ -1,0 +1,26 @@
+{
+  "status": "independent bounded resource-sizing review passed; not launched",
+  "proposal_sha256": "fa931fc618f5eb1da16a067648763d8dbf86adc182b0d16e0d7698b7f902a73e",
+  "builder_sha256": "f236f87c837ac64df7082c41bf7885d0dc2bf28bead521d246df8d468b085aa2",
+  "pinned_inputs": 669,
+  "limits": {
+    "ordinary_compile_seconds": 30,
+    "core_compile_seconds": 90,
+    "link_seconds": 30,
+    "group_rss_kib": 1048576,
+    "host_free_kib": 2097152,
+    "host_free_percent": 20,
+    "prelaunch_free_kib": 3145728,
+    "hol_fast_group_rss_kib": 2097152,
+    "hol_fast_prelaunch_free_kib": 5242880
+  },
+  "reason": "Both preserved1GiB attempts stopped at the same compiler group ceiling with over5.7GiB actual host free memory. New isolated run sizes only the large core compilation to2GiB, requiring5GiB actual free before that command.",
+  "checks": [
+    "Exact source bytes/flags/retained interfaces and CMO CRC gates unchanged",
+    "All other commands keep1GiB cap/3GiB prelaunch",
+    "Runtime2GiB+20percent floor and90s deadline unchanged",
+    "Strict monitor/group cleanup unchanged; successful result forbids cleanup",
+    "Both previous attempts and original guards retained verbatim",
+    "Build/link only; no kernel execution"
+  ]
+}

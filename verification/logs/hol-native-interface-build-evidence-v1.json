@@ -1,0 +1,55 @@
+{
+  "status": "read_only_diagnosis_no_retry",
+  "exact_ocaml_source_archive": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/download-cache/sha256/d4/d4528517aaa1a44b8e2b1bc109a1ed0a5e0014f3ddc4feb8906b11a7e063e89a",
+  "archive_sha256": "d4528517aaa1a44b8e2b1bc109a1ed0a5e0014f3ddc4feb8906b11a7e063e89a",
+  "extracted_primary_sources": {
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-interface-diagnosis-v1/file_formats/cmi_format.ml": "cbc38757da0461afa1c68075fb995082705edfe61bf842c46020adec6992dfdb",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-interface-diagnosis-v1/utils/compression.ml": "6b41c1b6c9628ff472570c2a23f31f83b439dc7109a73f667d0684e62d05b398",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-interface-diagnosis-v1/runtime/extern.c": "e993ede0b3fcf12a4fd4366fa54bb390b7ee306f85236c7ba1d1ff4ca2d6f08f",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-interface-diagnosis-v1/runtime/zstd.c": "a52d5db3e151d87f5f804d0ee0640a87b7c4e394be8c1b9fa4eb092313a07247",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-interface-diagnosis-v1/runtime/caml/intext.h": "81d0de02df669de5a97c7245691ba1e5a5a46a70cc235c303495e93cfe3121f5",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-interface-diagnosis-v1/configure.ac": "0f64a7dfaed9009ac90d6f744536ed8b6017dbc8ccf0ae4b5e74dfd5785f5bcc",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-interface-diagnosis-v1/driver/main_args.ml": "6e7d752978e9fe470254f056d3f0d994853f1e11064adb33b9719c68b7e7f85b",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-interface-diagnosis-v1/typing/typemod.ml": "5d078fafc1ae9e2800dd3c66c5125060ea106fa6cd14bf8e2a91f7e03a411cb9",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-interface-diagnosis-v1/parsing/unit_info.ml": "9f85b2f2ea71323a0317df1739de84dcb740ef537c59036e32d5380d4336b621"
+  },
+  "original_cmi": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-small-prefix-v1/inputs/usr/share/hol-light/bignum.cmi",
+    "sha256": "c7913c62d503d31982235b30e6e919df65f3818b353175f41d9221642463b36e",
+    "bytes": 16342,
+    "marshal_magic": "8495a6be",
+    "self_crc": "65ac5e3ac2b7856047e30c9ed38c550e"
+  },
+  "fresh_failed_cmi": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-small-prefix-v1/source-build-v1/bignum.cmi",
+    "sha256": "2c24012afbbf59962808d219f3ca44f4572374e727d806d970fd769feec55881",
+    "bytes": 5285,
+    "marshal_magic": "8495a6bd",
+    "self_crc": "30a4975344b7ff47ae8418ee44d0ee11"
+  },
+  "finding": "Native compiler emits compressed signatures; original Linux emits uncompressed signatures. Compression also changes shared-reference encoding. Failed fresh inference additionally records an absolute source filename. No byte-identical inferred interface claim is made.",
+  "compression_control": "utils/compression.ml always requests Compression; runtime/extern.c930-935 uses configure-time HAS_ZSTD. configure.ac622-624 documents --without-zstd. No runtime flag/environment control is used or claimed.",
+  "supported_interface_option": {
+    "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-interface-diagnosis-v1/driver/main_args.ml",
+    "lines": [
+      67,
+      69
+    ],
+    "option": "-cmi-file",
+    "meaning": "Use the <file> interface file to type-check"
+  },
+  "full_inclusion_check": {
+    "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-interface-diagnosis-v1/typing/typemod.ml",
+    "lines": [
+      3178,
+      3205
+    ],
+    "steps": [
+      "Read explicit Clflags.cmi_file with Env.read_signature.",
+      "Check freshly inferred implementation signature using Includemod.compunit.",
+      "Return declared signature; preserve original interface instead of serializing a new one."
+    ]
+  },
+  "build_boundary": "Future fresh source compilation explicitly targets unchanged original interfaces; it does not fabricate an mli, patch a CMI/CRC, or claim freshly inferred CMI equality. Every produced CMO still requires exact original self/import CRCs.",
+  "proof_or_compiler_execution": false
+}
