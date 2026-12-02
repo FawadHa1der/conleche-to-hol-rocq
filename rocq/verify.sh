@@ -4229,6 +4229,8 @@ coqc -R . ConLeche SourceParallelRuntimeContinue.v
 coqc -R . ConLeche SourceParallelRuntimeWorkerClaim.v
 coqc -R . ConLeche SourceParallelRetainedCommit.v
 coqc -R . ConLeche SourceParallelRetainedFoundation.v
+coqc -R . ConLeche SourceParallelRuntimeAcquireOrigin.v
+coqc -R . ConLeche SourceParallelRuntimeCommitAcquireSelf.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8401,6 +8403,8 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceParallelRuntimeContinue \
   ConLeche.SourceParallelRuntimeWorkerClaim \
   ConLeche.SourceParallelRetainedCommit \
-  ConLeche.SourceParallelRetainedFoundation
+  ConLeche.SourceParallelRetainedFoundation \
+  ConLeche.SourceParallelRuntimeAcquireOrigin \
+  ConLeche.SourceParallelRuntimeCommitAcquireSelf
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
