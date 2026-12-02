@@ -60,7 +60,7 @@ echo "=================================================================="
 
 echo ""
 echo "=================================================================="
-echo "ALL CURRENT MODULE PROOFS AND TESTS REPLAYED"
+echo "ALL CONFIGURED MODULE PROOFS AND TESTS REPLAYED"
 echo "=================================================================="
 echo "Full upstream fidelity and end-to-end verification remain UNPROVED."
 if [ "$PROOFS_ONLY" = false ]; then
