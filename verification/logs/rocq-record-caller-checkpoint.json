@@ -1,0 +1,36 @@
+{
+  "recorded_utc": "2026-12-02T01:50:22.700027+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourcePromiseRecordCommand",
+    "SourcePromiseRecordEntry",
+    "SourcePromiseRecordTicks",
+    "SourcePromiseRecordProtocol",
+    "SourcePromiseRecordProgress",
+    "SourcePromiseRecordCallerState",
+    "SourceParallelRecordProgress"
+  ],
+  "files": {
+    "rocq/SourcePromiseRecordCommand.v": "81a66237d47d4361d8ea6ba35bccec9b4d0bd70ad12f59882be8c1cf027cbe11",
+    "rocq/SourcePromiseRecordEntry.v": "750e44543b38a3ce3c9db73e906f3d634ba9c96f4ce7445dbb08bb164c55a383",
+    "rocq/SourcePromiseRecordTicks.v": "02ab25100843189585bd9e05d341f5c91a8781d34825f2c3ee2a3da2e4edda1b",
+    "rocq/SourcePromiseRecordProtocol.v": "142dec3221ecffd9f1e6fb560d4cf849c5d9ca7d3be555fd529e5ecf7299a62e",
+    "rocq/SourcePromiseRecordProgress.v": "2d64c34dbc5b8433636cc5e44397efd4312517bdc8003d107fdee1dacae76fec",
+    "rocq/SourcePromiseRecordCallerState.v": "c2a95bc5cb8af84cf6fa5214bbd02cfb2480f70e1aa061013707f7ed35eee804",
+    "rocq/SourceParallelRecordProgress.v": "fa0485855497a2ce8b2343b313bb6f62b1592952a2488169b5ee3769863df371"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "scope": "Literal peekDone and tryTake calls now have constructed finite executions in the initialized pending-caller machine. An absent array entry takes the actual None/false branch; an existing entry invokes its real typed-reference request, executes actual protocol ticks including release of an existing holder when needed, and consumes only the actual returned reply. No completed read/claim trace or expected answer is an input: the only local call entry requirement is a free pending slot, with record validity and availability derived from the initialized history. The resulting pending slot is free again and the actual instruction footprint preserves reusable installer resources. General literal record calls retain the selected worker phase and return the requested result kind even with permitted foreign interleavings. Constructed calls lift into the same common caller/live execution, and a successful peek constructs its receipt at an actual visited endpoint. The selected finite schedule preserves the attached live/stop/statistics/counter objects; no all-schedule fairness claim is made. The enclosing literal acquisition/commit/worker/task PCs, timed self-install and full wait integration, corrected reporting placement, earlier slot availability and caller-resource entry conditions for the installer, persistent marking/native heap effects, initialization/stop/exception/cleanup/drain, HOL joins, actual x64 completion and final fresh recursive audit remain open; full_port_complete remains false.",
+  "acceptance": "Independent audit of all7 additions with exact4101 prior pairs and703 library objects required; final fresh recursive audit remains.",
+  "audit": "All7 new modules independently kernel-checked with exact4101-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4108,
+    "new_targets": 7,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-record-caller-closure-checkpoint.json"
+  }
+}

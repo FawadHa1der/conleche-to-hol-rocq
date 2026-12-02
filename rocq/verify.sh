@@ -4159,6 +4159,13 @@ coqc -R . ConLeche SourceParallelCallerReceipt.v
 coqc -R . ConLeche SourceParallelCallerInstall.v
 coqc -R . ConLeche SourceParallelCallerCommit.v
 coqc -R . ConLeche SourceParallelCallerFoundation.v
+coqc -R . ConLeche SourcePromiseRecordCommand.v
+coqc -R . ConLeche SourcePromiseRecordEntry.v
+coqc -R . ConLeche SourcePromiseRecordTicks.v
+coqc -R . ConLeche SourcePromiseRecordProtocol.v
+coqc -R . ConLeche SourcePromiseRecordProgress.v
+coqc -R . ConLeche SourcePromiseRecordCallerState.v
+coqc -R . ConLeche SourceParallelRecordProgress.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8261,6 +8268,13 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceParallelCallerReceipt \
   ConLeche.SourceParallelCallerInstall \
   ConLeche.SourceParallelCallerCommit \
-  ConLeche.SourceParallelCallerFoundation
+  ConLeche.SourceParallelCallerFoundation \
+  ConLeche.SourcePromiseRecordCommand \
+  ConLeche.SourcePromiseRecordEntry \
+  ConLeche.SourcePromiseRecordTicks \
+  ConLeche.SourcePromiseRecordProtocol \
+  ConLeche.SourcePromiseRecordProgress \
+  ConLeche.SourcePromiseRecordCallerState \
+  ConLeche.SourceParallelRecordProgress
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
