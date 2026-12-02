@@ -1,0 +1,40 @@
+{
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceSchedulerStopControl",
+    "SourceSchedulerStopControlProgress",
+    "SourceParallelRuntimeStopControl",
+    "SourceParallelRuntimeStopControlCleanup",
+    "SourceParallelRuntimeCommitStopControl"
+  ],
+  "files": {
+    "rocq/SourceSchedulerStopControl.v": "ffcc7499d6b0d494d3a4bd2641e2204757c2a2245f25cdc79d048a4101f8e74d",
+    "rocq/SourceSchedulerStopControlProgress.v": "7b09a8916f136f5caf2f3fa8127ec6a478fdc67d4ff5bb2dbfd3fa64c92f3fe6",
+    "rocq/SourceParallelRuntimeStopControl.v": "c79528613a476312608a902321552ef1fbfd53b2877ea89144266c90ab6f196a",
+    "rocq/SourceParallelRuntimeStopControlCleanup.v": "4549c83f05a3783735771ce194a79fd2e48ef5702ac2cb4bb636d75eb37fa1f7",
+    "rocq/SourceParallelRuntimeCommitStopControl.v": "d4f1a19556f07fb4514da7f3d588ac639fa1bc56e4f259038192b08a39e3f53b",
+    "verification/logs/rocq-stop-control-native-kernel.py": "d4b7abd14392b3c64ce4b9902e4018884d43baf1cbde182274d45f88a2134191",
+    "verification/logs/rocq-stop-control-name-collision-attempt01.json": "3cfb6f5a8426dd58901130f8ec84608beed61cb8dd09130cc80470c155ce7912"
+  },
+  "scope": "Five modules extend the literal stopWorkers scheduler control to finite foreign scheduler interleavings while the caller is acquiring the lock. Successful acquisition derives queue-transaction inactivity from the real mutex invariant; unlock and notifyAll preserve publication records and wake every sleeper. A finite waiting trace can resume once the actual mutex is free, and an actual foreign unlock supplies such a release step. The old uncontended calls embed unchanged. The new synchronization lifts into the common runtime, preserves promise slots, and precedes the literal optional resolve-all walk. The actual commit try/catch uses this control and rethrows the same fault; initialized execution and the loop entry Idle invariant derive readable cleanup without an endpoint per-promise readiness certificate. Completed finite synchronization is still explicit: arbitrary-schedule progress, placement/frames for all other workers, full task PCs, initialization/phaseB, background-worker execution throughout cleanup, normal epilogue, task draining, parser/cached production linkage and native refinement remain open. Target-only audit with exact prior dependency reuse; a fresh final recursive audit remains required and full_port_complete is false.\n",
+  "full_port_complete": false,
+  "local_check_logs": {
+    "rocq-stop-control-firstcheck.log": "08036981735916fc5581f1ebb65b0ceb0d8ebf29d82925938a1d127a3fe889da",
+    "rocq-stop-control-progress-firstcheck.log": "0b978b620759bfb4a3d970d8b99a75ebefb7631f602f52aaebef7c78c320faea",
+    "rocq-runtime-stop-control-firstcheck.log": "6469e9c53dd7f69b101b5095b82c5177a5fddc386180ab7fe1ef86e545a528bd",
+    "rocq-stop-control-cleanup-firstcheck.log": "e69c678c6fc9fc653dbb8b43fca17f4d94d130159599dfc82a5012942a60ac85",
+    "rocq-commit-stop-control-firstcheck.log": "f586c2036d87604a6164dd6638068ed1907dfae0cca4436f6d1230becb4c1904"
+  },
+  "failures_preserved": [
+    "Precompile frozen-source name collision rejected before compiler launch; exact original source restored and new draft renamed."
+  ],
+  "audit": "All5 new modules independently kernel-checked with exact4278-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4283,
+    "new_targets": 5,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-stop-control-closure-checkpoint.json"
+  }
+}
