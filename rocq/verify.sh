@@ -4376,6 +4376,14 @@ coqc -R . ConLeche SourcePromiseCallerLockedRead.v
 coqc -R . ConLeche SourceParallelRuntimeReadMachine.v
 coqc -R . ConLeche SourceParallelReadClaims.v
 coqc -R . ConLeche SourceParallelReadReferences.v
+coqc -R . ConLeche SourceParallelReadCalls.v
+coqc -R . ConLeche SourceParallelReadIdleControl.v
+coqc -R . ConLeche SourceSchedulerControlledIdleEntry.v
+coqc -R . ConLeche SourceSchedulerControlledIdleExit.v
+coqc -R . ConLeche SourceParallelReadIdleMutexCalls.v
+coqc -R . ConLeche SourceParallelReadIdlePath.v
+coqc -R . ConLeche SourceSchedulerControlledIdleResume.v
+coqc -R . ConLeche SourceParallelReadIdleResume.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8695,6 +8703,14 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePromiseCallerLockedRead \
   ConLeche.SourceParallelRuntimeReadMachine \
   ConLeche.SourceParallelReadClaims \
-  ConLeche.SourceParallelReadReferences
+  ConLeche.SourceParallelReadReferences \
+  ConLeche.SourceParallelReadCalls \
+  ConLeche.SourceParallelReadIdleControl \
+  ConLeche.SourceSchedulerControlledIdleEntry \
+  ConLeche.SourceSchedulerControlledIdleExit \
+  ConLeche.SourceParallelReadIdleMutexCalls \
+  ConLeche.SourceParallelReadIdlePath \
+  ConLeche.SourceSchedulerControlledIdleResume \
+  ConLeche.SourceParallelReadIdleResume
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

@@ -1,0 +1,39 @@
+{
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceParallelReadCalls",
+    "SourceParallelReadIdleControl",
+    "SourceSchedulerControlledIdleEntry",
+    "SourceSchedulerControlledIdleExit",
+    "SourceParallelReadIdleMutexCalls",
+    "SourceParallelReadIdlePath",
+    "SourceSchedulerControlledIdleResume",
+    "SourceParallelReadIdleResume"
+  ],
+  "files": {
+    "rocq/SourceParallelReadCalls.v": "aaed77f58a2bc63abd67bb290c83abda855ab42d28a5eabd46ae78f4363a7e51",
+    "rocq/SourceParallelReadIdleControl.v": "5c7bd9fe5dbe3dacf8d4981090aa2e6a7a1270be59bccdd4a552a9f1344428e1",
+    "rocq/SourceSchedulerControlledIdleEntry.v": "72d930a98f20883a450f85b2d6faf938e1e11616b8e8101748b060797ae4ba4e",
+    "rocq/SourceSchedulerControlledIdleExit.v": "4fbbee500de8611c8dc2d55b8f11d32422fbcc92e3bc95e56c9aa26ae4086393",
+    "rocq/SourceParallelReadIdleMutexCalls.v": "603410ca0f14ae002d694edd9d9befb7890da7f7fe980a9045ea5c6a0c9e1cec",
+    "rocq/SourceParallelReadIdlePath.v": "5703adec772df0846f0743261d32f24a2de32706def466f4dd2a81c9b72438ee",
+    "rocq/SourceSchedulerControlledIdleResume.v": "48b7d1c16b300b4f787a0378e4e3e8abeaa3a275335d25b18ba10ba45ab0bd3c",
+    "rocq/SourceParallelReadIdleResume.v": "37706ce52f04bca741d58fc795ae7a9fb7d1d7db51c24263524545e1e12a6564",
+    "verification/logs/rocq-controlled-idle-path-native-kernel.py": "576ab5e67a4311154dc209c7eaa3dee93c3abfd4945cbe473ce2dfd2ec35e244"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-controlled-idle-path-firstcheck.log",
+  "scope": "Eight modules connect the literal nextReady idle path to the extended common runtime. Its concrete mutex request/acquisition derives transaction absence; the actual stop.get reply short-circuits the deferred-count read; a zero count performs the real wait operation and ends Sleeping, while other cases execute unlock and return to the stop test. Constructive completion follows from initialized extended runtime, explicit caller availability and an unowned entry mutex. Real notifyOne/notifyAll operations derive the waking worker phase and unchanged caller ownership; a recorded notification and available mutex then construct reacquisition and unlock. No eventual notification, fairness, completed sleeping wait or whole-worker termination is assumed. Cursor/prelude completion after extended-runtime reads still needs its invariant-based generalization, and full worker task PCs, initialization/epilogue/drain, parser/cached production linkage, ISA/native artifact correspondence and final fresh recursive audit remain open. All prior objects are unchanged; full_port_complete remains false.\n",
+  "full_port_complete": false,
+  "audit": "All8 new modules independently kernel-checked with exact4318-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4326,
+    "new_targets": 8,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-controlled-idle-path-closure-checkpoint.json"
+  }
+}

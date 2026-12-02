@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-12-02T15:07:29.052181+00:00",
+  "recorded_utc": "2026-12-02T15:29:16.537894+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -5687,12 +5687,19 @@
       "log": "logs/rocq-controlled-locked-read-closure-target-kernel.log",
       "manifest": "logs/rocq-controlled-locked-read-closure-checkpoint.json",
       "scope": "Five modules extend the common parallel runtime with the actual selected locked deferred-count read, including its explicit pure program-entry boundary. The new completed read derives physical scheduler validity, preserves pending record-call ownership and publication records, and preserves promise-claim and typed stop/statistics invariants. Every previous runtime trace embeds into the extension; the read is not asserted to be a trace of the older queue grammar, whose active protocol admits ReadCount only in free-mutex mode. A held-mutex guard selects the new runtime step. Source nextReady idle selection, wait/reacquire composition, full worker task PCs, initialization and epilogue/drain, parser/cached production linkage and ISA/native artifact correspondence remain open. This target-only audit reuses exact prior audited dependencies; a final fresh recursive audit is required. full_port_complete remains false.\n"
+    },
+    "rocq_controlled_idle_path_closure": {
+      "command": "Verify4318 prior source/object pairs and703 libraries, compile8 additions and kernel-check every new target; combined closure4326",
+      "exit_code": 0,
+      "log": "logs/rocq-controlled-idle-path-closure-target-kernel.log",
+      "manifest": "logs/rocq-controlled-idle-path-closure-checkpoint.json",
+      "scope": "Eight modules connect the literal nextReady idle path to the extended common runtime. Its concrete mutex request/acquisition derives transaction absence; the actual stop.get reply short-circuits the deferred-count read; a zero count performs the real wait operation and ends Sleeping, while other cases execute unlock and return to the stop test. Constructive completion follows from initialized extended runtime, explicit caller availability and an unowned entry mutex. Real notifyOne/notifyAll operations derive the waking worker phase and unchanged caller ownership; a recorded notification and available mutex then construct reacquisition and unlock. No eventual notification, fairness, completed sleeping wait or whole-worker termination is assumed. Cursor/prelude completion after extended-runtime reads still needs its invariant-based generalization, and full worker task PCs, initialization/epilogue/drain, parser/cached production linkage, ISA/native artifact correspondence and final fresh recursive audit remain open. All prior objects are unchanged; full_port_complete remains false.\n"
     }
   },
   "latest_source_sha256": {
     ".gitignore": "3825cfb3882e456a024b27ef8b7ae3db89a92ee9a13c1acaa6f24dbb42c3b810",
-    "rocq/verify.sh": "bdcfe620b4f15853bafd7be3d172e8ec549707b48705b93096c67ca86f31313b",
-    "rocq/_CoqProject": "6267ae43e211a3a29a330aa2a62b37bd38ae83be6cc3ee62f96fcd3b0870211d",
+    "rocq/verify.sh": "34db19251952698dcd598c606c8be63bb0c766d6e69020c06fc306c749887bfe",
+    "rocq/_CoqProject": "07d834a50d84e1153d20d448cdb3c6f73fbd1510e95bfb581df50e1dc8a18f8a",
     "hol-light/build_foundation.sh": "e5243ecd343c6bfec2736918a9c5a7112302cc3e21e96c2b4a2dd22ef595acdd",
     "hol-light/verify.sh": "daf07f234e5d5e19c1d0fb819818c3e4fe4d93b42b0b0f1d04b38aecdcd78a61",
     "hol-light/core_audit.ml": "ff48110179e5731ae4a56aaac6aca230e27392e08b39463342a40e8dca1ea925",
@@ -18318,7 +18325,16 @@
     "rocq/SourceParallelRuntimeReadMachine.v": "c8d68ffe768d95d920c67c354f8cc0e84c071b29ba2567533c14f24962e2ad9a",
     "rocq/SourceParallelReadClaims.v": "b72f9e9cc1158c0ecdcead4f01927d61305a4783108ee9f5d7f3e280041bd738",
     "rocq/SourceParallelReadReferences.v": "9f19599737a46a8dd90d3722d73d8ccf6988a44cc14ad9cebd12044cc82a4cce",
-    "verification/logs/rocq-controlled-locked-read-native-kernel.py": "746a8f613c8ce1338e09dd0307fe9daf3353ba670b6b8e8184ab6ec9fe9b384c"
+    "verification/logs/rocq-controlled-locked-read-native-kernel.py": "746a8f613c8ce1338e09dd0307fe9daf3353ba670b6b8e8184ab6ec9fe9b384c",
+    "rocq/SourceParallelReadCalls.v": "aaed77f58a2bc63abd67bb290c83abda855ab42d28a5eabd46ae78f4363a7e51",
+    "rocq/SourceParallelReadIdleControl.v": "5c7bd9fe5dbe3dacf8d4981090aa2e6a7a1270be59bccdd4a552a9f1344428e1",
+    "rocq/SourceSchedulerControlledIdleEntry.v": "72d930a98f20883a450f85b2d6faf938e1e11616b8e8101748b060797ae4ba4e",
+    "rocq/SourceSchedulerControlledIdleExit.v": "4fbbee500de8611c8dc2d55b8f11d32422fbcc92e3bc95e56c9aa26ae4086393",
+    "rocq/SourceParallelReadIdleMutexCalls.v": "603410ca0f14ae002d694edd9d9befb7890da7f7fe980a9045ea5c6a0c9e1cec",
+    "rocq/SourceParallelReadIdlePath.v": "5703adec772df0846f0743261d32f24a2de32706def466f4dd2a81c9b72438ee",
+    "rocq/SourceSchedulerControlledIdleResume.v": "48b7d1c16b300b4f787a0378e4e3e8abeaa3a275335d25b18ba10ba45ab0bd3c",
+    "rocq/SourceParallelReadIdleResume.v": "37706ce52f04bca741d58fc795ae7a9fb7d1d7db51c24263524545e1e12a6564",
+    "verification/logs/rocq-controlled-idle-path-native-kernel.py": "576ab5e67a4311154dc209c7eaa3dee93c3abfd4945cbe473ce2dfd2ec35e244"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -22639,8 +22655,16 @@
     "rocq/SourceParallelRuntimeReadMachine.v": "c8d68ffe768d95d920c67c354f8cc0e84c071b29ba2567533c14f24962e2ad9a",
     "rocq/SourceParallelReadClaims.v": "b72f9e9cc1158c0ecdcead4f01927d61305a4783108ee9f5d7f3e280041bd738",
     "rocq/SourceParallelReadReferences.v": "9f19599737a46a8dd90d3722d73d8ccf6988a44cc14ad9cebd12044cc82a4cce",
-    "rocq/verify.sh": "bdcfe620b4f15853bafd7be3d172e8ec549707b48705b93096c67ca86f31313b",
-    "rocq/_CoqProject": "6267ae43e211a3a29a330aa2a62b37bd38ae83be6cc3ee62f96fcd3b0870211d"
+    "rocq/SourceParallelReadCalls.v": "aaed77f58a2bc63abd67bb290c83abda855ab42d28a5eabd46ae78f4363a7e51",
+    "rocq/SourceParallelReadIdleControl.v": "5c7bd9fe5dbe3dacf8d4981090aa2e6a7a1270be59bccdd4a552a9f1344428e1",
+    "rocq/SourceSchedulerControlledIdleEntry.v": "72d930a98f20883a450f85b2d6faf938e1e11616b8e8101748b060797ae4ba4e",
+    "rocq/SourceSchedulerControlledIdleExit.v": "4fbbee500de8611c8dc2d55b8f11d32422fbcc92e3bc95e56c9aa26ae4086393",
+    "rocq/SourceParallelReadIdleMutexCalls.v": "603410ca0f14ae002d694edd9d9befb7890da7f7fe980a9045ea5c6a0c9e1cec",
+    "rocq/SourceParallelReadIdlePath.v": "5703adec772df0846f0743261d32f24a2de32706def466f4dd2a81c9b72438ee",
+    "rocq/SourceSchedulerControlledIdleResume.v": "48b7d1c16b300b4f787a0378e4e3e8abeaa3a275335d25b18ba10ba45ab0bd3c",
+    "rocq/SourceParallelReadIdleResume.v": "37706ce52f04bca741d58fc795ae7a9fb7d1d7db51c24263524545e1e12a6564",
+    "rocq/verify.sh": "34db19251952698dcd598c606c8be63bb0c766d6e69020c06fc306c749887bfe",
+    "rocq/_CoqProject": "07d834a50d84e1153d20d448cdb3c6f73fbd1510e95bfb581df50e1dc8a18f8a"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",
@@ -24860,7 +24884,7 @@
     "kernel_log_sha256": "f738b5fd4b6396170b63760aa457c2adbc91673c2d656fd543117822bf4eb6e1"
   },
   "current_checked_boundaries": {
-    "rocq_main": "logs/rocq-controlled-locked-read-closure-checkpoint.json",
+    "rocq_main": "logs/rocq-controlled-idle-path-closure-checkpoint.json",
     "hol_generated_semantics": "logs/hol-named-recursor-full-checkpoint.json",
     "hol_corrected_prelude": "logs/hol-corrected-foundation-prelude-checkpoint.json",
     "x64_generic": "x64/front-line-rec-checkpoint.json",

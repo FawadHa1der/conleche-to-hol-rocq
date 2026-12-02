@@ -1,0 +1,742 @@
+NATIVE TOOLCHAIN The Rocq Prover, version 9.2 compiled with OCaml 5.4.1 
+PRIOR4318 source/object identities and703 exact library identities verified.
+BUILD SourceParallelReadCalls
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceParallelReadCalls.v"]
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 16.82 peakKiB 7450480 native_min_free_percentage 64
+BUILD SourceParallelReadIdleControl
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceParallelReadIdleControl.v"]
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 12.22 peakKiB 7507280 native_min_free_percentage 64
+BUILD SourceSchedulerControlledIdleEntry
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceSchedulerControlledIdleEntry.v"]
+Closed under the global context
+EXIT 0 seconds 6.63 peakKiB 1910720 native_min_free_percentage 65
+BUILD SourceSchedulerControlledIdleExit
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceSchedulerControlledIdleExit.v"]
+Closed under the global context
+EXIT 0 seconds 6.1 peakKiB 1907568 native_min_free_percentage 65
+NATIVE TOOLCHAIN The Rocq Prover, version 9.2 compiled with OCaml 5.4.1 
+PRIOR4318 source/object identities and703 exact library identities verified.
+BUILD SourceParallelReadIdleMutexCalls
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceParallelReadIdleMutexCalls.v"]
+Closed under the global context
+Closed under the global context
+EXIT 0 seconds 16.31 peakKiB 7464704 native_min_free_percentage 66
+BUILD SourceParallelReadIdlePath
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceParallelReadIdlePath.v"]
+File "./SourceParallelReadIdlePath.v", line 94, characters 28-34:
+Error:
+In environment
+T : Type
+mode : CheckMode
+fuel : nat
+pins : list NatWfChecks.NatWfChecks.PinSet
+ds : list Declaration
+hash : Name -> nat
+parts : nat
+base : SourceDeferredBase.SourceDeferredBase.BaseIdx
+gate, jobs, stride : nat
+programs : nat -> SourceLiveCommands.SourceLiveCommands.Program T
+prefix : list (SourceParallelCallerMachine.State T)
+owner, low, high : nat
+before : SourceParallelCallerMachine.State T
+answer : option nat
+Prefix :
+  R.Trace T mode fuel pins ds hash parts base gate jobs
+    (C.initial T ds hash base gate jobs stride programs) prefix before
+StopAvailable :
+  SourceTypedRefGetCall.Available bool unit owner (C.stop T before)
+At :
+  SourceSchedulerQueueActorState.actors SourceParallelInstallBody.Packet
+    (Q.scheduler T before) owner =
+  SourceSchedulerQueueActorState.Ready
+    (SourceDeferredCallerProgram.Return answer)
+Free :
+  SourceSchedulerQueueActorAmbientCalls.Free SourceParallelInstallBody.Packet
+    owner (Q.scheduler T before)
+Unowned :
+  SourceSchedulerMutex.owner
+    (SourceSchedulerQueueActorMutexProtocol.mutex
+       SourceParallelInstallBody.Packet (Q.shared T before)) =
+  None
+BeforeValid : R.Valid T ds hash base gate jobs before
+waiting, locked : SourceParallelCallerMachine.State T
+Request :
+  SourceParallelRuntimeIdleMutex.Call T
+    SourceSchedulerIdleMutexActions.SourceSchedulerIdleMutexActions.Request
+    owner before waiting
+Acquire :
+  SourceParallelRuntimeIdleMutex.Call T
+    SourceSchedulerIdleMutexActions.SourceSchedulerIdleMutexActions.Acquire
+    owner waiting locked
+Held : SourceParallelReadIdleMutexCalls.R.Held T owner locked
+Transaction :
+  SourceSchedulerRawDeferredState.transaction
+    SourceParallelInstallBody.Packet
+    (SourceParallelReadIdleMutexCalls.Q.shared T locked) =
+  None
+LockedAt :
+  SourceSchedulerQueueActorState.actors SourceParallelInstallBody.Packet
+    (SourceParallelReadIdleMutexCalls.Q.scheduler T locked) owner =
+  SourceSchedulerQueueActorState.Ready
+    (SourceDeferredCallerProgram.Return answer)
+StopSame :
+  SourceParallelReadIdleMutexCalls.C.stop T locked =
+  SourceParallelReadIdleMutexCalls.C.stop T before
+Entry :
+  I.Runs T ds hash base gate jobs owner
+    {|
+      IT.T.P.N.lo := low; IT.T.P.N.hi := high; IT.T.P.N.phase := N.Request
+    |} before [N.Requested; N.Acquired]
+    {|
+      IT.T.P.N.lo := low; IT.T.P.N.hi := high; IT.T.P.N.phase := N.LockedStop
+    |} locked
+entered : list (SourceParallelCallerMachine.State T)
+Entered :
+  R.Trace T mode fuel pins ds hash parts base gate jobs
+    (C.initial T ds hash base gate jobs stride programs) entered locked
+LockedAvailable :
+  SourceTypedRefGetCall.Available bool unit owner (C.stop T locked)
+read : SourceParallelCallerMachine.State T
+Read : SourceParallelRuntimeControlledStopRead.Call T owner locked read false
+ReadAvailable :
+  SourceTypedRefGetCall.Available bool unit owner (Q.C.stop T read)
+StopRun :
+  I.Runs T ds hash base gate jobs owner
+    {|
+      IT.T.P.N.lo := low; IT.T.P.N.hi := high; IT.T.P.N.phase := N.LockedStop
+    |} locked [N.ReadStop false]
+    {|
+      IT.T.P.N.lo := low;
+      IT.T.P.N.hi := high;
+      IT.T.P.N.phase := N.LockedCount
+    |} read
+checked : list (SourceParallelCallerMachine.State T)
+Checked :
+  R.Trace T mode fuel pins ds hash parts base gate jobs
+    (C.initial T ds hash base gate jobs stride programs) checked read
+ReadValid : R.Valid T ds hash base gate jobs read
+CallerSame :
+  SourceParallelCallerMachine.caller T read =
+  SourceParallelCallerMachine.caller T locked
+SharedSame : Q.shared T read = Q.shared T locked
+ReadAt :
+  SourceSchedulerQueueActorState.actors SourceParallelInstallBody.Packet
+    (Q.scheduler T read) owner =
+  SourceSchedulerQueueActorState.Ready
+    (SourceDeferredCallerProgram.Return answer)
+ReadHeld : R.Held T owner read
+ReadTransaction :
+  SourceSchedulerRawDeferredState.transaction
+    SourceParallelInstallBody.Packet (Q.shared T read) =
+  None
+counted : SourceParallelCallerMachine.State T
+value : nat
+Count : Q.R.Read T ds hash base gate jobs owner read counted value
+CountAt :
+  SourceSchedulerQueueActorState.actors SourceParallelInstallBody.Packet
+    (Q.scheduler T counted) owner =
+  SourceSchedulerQueueActorState.Ready
+    (SourceDeferredCallerProgram.Return (Some value))
+Stable :
+  SourceSchedulerReadFramedProgress.Stable SourceParallelInstallBody.Packet
+    (Q.shared T read) (Q.shared T counted)
+CountHeld : R.Held T owner counted
+CountTransaction :
+  SourceSchedulerRawDeferredState.transaction
+    SourceParallelInstallBody.Packet (Q.shared T counted) =
+  None
+CountValid : R.Valid T ds hash base gate jobs counted
+out : SourceParallelCallerMachine.State T
+Zero : (value =? 0) = true
+Leave :
+  SourceParallelRuntimeIdleMutex.Call T
+    (SourceSchedulerControlledIdleExit.operation true) owner counted out
+OutAt :
+  SourceSchedulerQueueActorState.actors SourceParallelInstallBody.Packet
+    (SourceParallelReadIdleMutexCalls.Q.scheduler T out) owner =
+  SourceSchedulerQueueActorState.Ready
+    (SourceDeferredCallerProgram.Return (Some value))
+Phase :
+  SourceSchedulerQueueActorMutexProtocol.phase
+    SourceParallelInstallBody.Packet owner
+    (SourceParallelReadIdleMutexCalls.Q.shared T out) =
+  SourceSchedulerControlledIdleExit.result_phase true
+OutUnowned :
+  SourceSchedulerMutex.owner
+    (SourceSchedulerQueueActorMutexProtocol.mutex
+       SourceParallelInstallBody.Packet
+       (SourceParallelReadIdleMutexCalls.Q.shared T out)) =
+  None
+OutTransaction :
+  SourceSchedulerRawDeferredState.transaction
+    SourceParallelInstallBody.Packet
+    (SourceParallelReadIdleMutexCalls.Q.shared T out) =
+  None
+OutStop :
+  SourceParallelReadIdleMutexCalls.C.stop T out =
+  SourceParallelReadIdleMutexCalls.C.stop T counted
+Unable to unify
+ "I.Step ?T ?ds ?hash ?base ?gate ?jobs ?owner
+    {|
+      IT.T.P.N.lo := ?low; IT.T.P.N.hi := ?high; IT.T.P.N.phase := I.N.Wait
+    |} ?before I.N.Waited
+    {|
+      IT.T.P.N.lo := ?low;
+      IT.T.P.N.hi := ?high;
+      IT.T.P.N.phase := I.N.Sleeping
+    |} ?after"
+with
+ "I.Step T ds hash base gate jobs owner
+    {| IT.T.P.N.lo := low; IT.T.P.N.hi := high; IT.T.P.N.phase := I.N.Wait |}
+    counted
+    (if IT.I.sleeping (Some value) then IT.N.Waited else IT.N.Unlocked) 
+    ?next ?middle".
+
+EXIT 1 seconds 14.25 peakKiB 7562096 native_min_free_percentage 66
+NATIVE TOOLCHAIN The Rocq Prover, version 9.2 compiled with OCaml 5.4.1 
+PRIOR4318 source/object identities and703 exact library identities verified.
+BUILD SourceParallelReadIdlePath
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceParallelReadIdlePath.v"]
+File "./SourceParallelReadIdlePath.v", line 94, characters 79-90:
+Error:
+In environment
+T : Type
+mode : CheckMode
+fuel : nat
+pins : list NatWfChecks.NatWfChecks.PinSet
+ds : list Declaration
+hash : Name -> nat
+parts : nat
+base : SourceDeferredBase.SourceDeferredBase.BaseIdx
+gate, jobs, stride : nat
+programs : nat -> SourceLiveCommands.SourceLiveCommands.Program T
+prefix : list (SourceParallelCallerMachine.State T)
+owner, low, high : nat
+before : SourceParallelCallerMachine.State T
+answer : option nat
+Prefix :
+  R.Trace T mode fuel pins ds hash parts base gate jobs
+    (C.initial T ds hash base gate jobs stride programs) prefix before
+StopAvailable :
+  SourceTypedRefGetCall.Available bool unit owner (C.stop T before)
+At :
+  SourceSchedulerQueueActorState.actors SourceParallelInstallBody.Packet
+    (Q.scheduler T before) owner =
+  SourceSchedulerQueueActorState.Ready
+    (SourceDeferredCallerProgram.Return answer)
+Free :
+  SourceSchedulerQueueActorAmbientCalls.Free SourceParallelInstallBody.Packet
+    owner (Q.scheduler T before)
+Unowned :
+  SourceSchedulerMutex.owner
+    (SourceSchedulerQueueActorMutexProtocol.mutex
+       SourceParallelInstallBody.Packet (Q.shared T before)) =
+  None
+BeforeValid : R.Valid T ds hash base gate jobs before
+waiting, locked : SourceParallelCallerMachine.State T
+Request :
+  SourceParallelRuntimeIdleMutex.Call T
+    SourceSchedulerIdleMutexActions.SourceSchedulerIdleMutexActions.Request
+    owner before waiting
+Acquire :
+  SourceParallelRuntimeIdleMutex.Call T
+    SourceSchedulerIdleMutexActions.SourceSchedulerIdleMutexActions.Acquire
+    owner waiting locked
+Held : SourceParallelReadIdleMutexCalls.R.Held T owner locked
+Transaction :
+  SourceSchedulerRawDeferredState.transaction
+    SourceParallelInstallBody.Packet
+    (SourceParallelReadIdleMutexCalls.Q.shared T locked) =
+  None
+LockedAt :
+  SourceSchedulerQueueActorState.actors SourceParallelInstallBody.Packet
+    (SourceParallelReadIdleMutexCalls.Q.scheduler T locked) owner =
+  SourceSchedulerQueueActorState.Ready
+    (SourceDeferredCallerProgram.Return answer)
+StopSame :
+  SourceParallelReadIdleMutexCalls.C.stop T locked =
+  SourceParallelReadIdleMutexCalls.C.stop T before
+Entry :
+  I.Runs T ds hash base gate jobs owner
+    {|
+      IT.T.P.N.lo := low; IT.T.P.N.hi := high; IT.T.P.N.phase := N.Request
+    |} before [N.Requested; N.Acquired]
+    {|
+      IT.T.P.N.lo := low; IT.T.P.N.hi := high; IT.T.P.N.phase := N.LockedStop
+    |} locked
+entered : list (SourceParallelCallerMachine.State T)
+Entered :
+  R.Trace T mode fuel pins ds hash parts base gate jobs
+    (C.initial T ds hash base gate jobs stride programs) entered locked
+LockedAvailable :
+  SourceTypedRefGetCall.Available bool unit owner (C.stop T locked)
+read : SourceParallelCallerMachine.State T
+Read : SourceParallelRuntimeControlledStopRead.Call T owner locked read false
+ReadAvailable :
+  SourceTypedRefGetCall.Available bool unit owner (Q.C.stop T read)
+StopRun :
+  I.Runs T ds hash base gate jobs owner
+    {|
+      IT.T.P.N.lo := low; IT.T.P.N.hi := high; IT.T.P.N.phase := N.LockedStop
+    |} locked [N.ReadStop false]
+    {|
+      IT.T.P.N.lo := low;
+      IT.T.P.N.hi := high;
+      IT.T.P.N.phase := N.LockedCount
+    |} read
+checked : list (SourceParallelCallerMachine.State T)
+Checked :
+  R.Trace T mode fuel pins ds hash parts base gate jobs
+    (C.initial T ds hash base gate jobs stride programs) checked read
+ReadValid : R.Valid T ds hash base gate jobs read
+CallerSame :
+  SourceParallelCallerMachine.caller T read =
+  SourceParallelCallerMachine.caller T locked
+SharedSame : Q.shared T read = Q.shared T locked
+ReadAt :
+  SourceSchedulerQueueActorState.actors SourceParallelInstallBody.Packet
+    (Q.scheduler T read) owner =
+  SourceSchedulerQueueActorState.Ready
+    (SourceDeferredCallerProgram.Return answer)
+ReadHeld : R.Held T owner read
+ReadTransaction :
+  SourceSchedulerRawDeferredState.transaction
+    SourceParallelInstallBody.Packet (Q.shared T read) =
+  None
+counted : SourceParallelCallerMachine.State T
+value : nat
+Count : Q.R.Read T ds hash base gate jobs owner read counted value
+CountAt :
+  SourceSchedulerQueueActorState.actors SourceParallelInstallBody.Packet
+    (Q.scheduler T counted) owner =
+  SourceSchedulerQueueActorState.Ready
+    (SourceDeferredCallerProgram.Return (Some value))
+Stable :
+  SourceSchedulerReadFramedProgress.Stable SourceParallelInstallBody.Packet
+    (Q.shared T read) (Q.shared T counted)
+CountHeld : R.Held T owner counted
+CountTransaction :
+  SourceSchedulerRawDeferredState.transaction
+    SourceParallelInstallBody.Packet (Q.shared T counted) =
+  None
+CountValid : R.Valid T ds hash base gate jobs counted
+out : SourceParallelCallerMachine.State T
+Zero : (value =? 0) = true
+Leave :
+  SourceParallelRuntimeIdleMutex.Call T
+    (SourceSchedulerControlledIdleExit.operation true) owner counted out
+OutAt :
+  SourceSchedulerQueueActorState.actors SourceParallelInstallBody.Packet
+    (SourceParallelReadIdleMutexCalls.Q.scheduler T out) owner =
+  SourceSchedulerQueueActorState.Ready
+    (SourceDeferredCallerProgram.Return (Some value))
+Phase :
+  SourceSchedulerQueueActorMutexProtocol.phase
+    SourceParallelInstallBody.Packet owner
+    (SourceParallelReadIdleMutexCalls.Q.shared T out) =
+  SourceSchedulerControlledIdleExit.result_phase true
+OutUnowned :
+  SourceSchedulerMutex.owner
+    (SourceSchedulerQueueActorMutexProtocol.mutex
+       SourceParallelInstallBody.Packet
+       (SourceParallelReadIdleMutexCalls.Q.shared T out)) =
+  None
+OutTransaction :
+  SourceSchedulerRawDeferredState.transaction
+    SourceParallelInstallBody.Packet
+    (SourceParallelReadIdleMutexCalls.Q.shared T out) =
+  None
+OutStop :
+  SourceParallelReadIdleMutexCalls.C.stop T out =
+  SourceParallelReadIdleMutexCalls.C.stop T counted
+Unable to unify
+ "I.Runs ?T ?ds ?hash ?base ?gate ?jobs ?owner ?control 
+    ?before (?event :: ?events) ?final ?after"
+with
+ "I.Runs T ds hash base gate jobs owner
+    {|
+      IT.T.P.N.lo := low; IT.T.P.N.hi := high; IT.T.P.N.phase := I.N.Sleeping
+    |} out [] (IT.endpoint low high (Some value)) out".
+
+EXIT 1 seconds 13.76 peakKiB 7563168 native_min_free_percentage 67
+NATIVE TOOLCHAIN The Rocq Prover, version 9.2 compiled with OCaml 5.4.1 
+PRIOR4318 source/object identities and703 exact library identities verified.
+BUILD SourceParallelReadIdlePath
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceParallelReadIdlePath.v"]
+File "./SourceParallelReadIdlePath.v", line 94, characters 91-102:
+Error:
+In environment
+T : Type
+mode : CheckMode
+fuel : nat
+pins : list NatWfChecks.NatWfChecks.PinSet
+ds : list Declaration
+hash : Name -> nat
+parts : nat
+base : SourceDeferredBase.SourceDeferredBase.BaseIdx
+gate, jobs, stride : nat
+programs : nat -> SourceLiveCommands.SourceLiveCommands.Program T
+prefix : list (SourceParallelCallerMachine.State T)
+owner, low, high : nat
+before : SourceParallelCallerMachine.State T
+answer : option nat
+Prefix :
+  R.Trace T mode fuel pins ds hash parts base gate jobs
+    (C.initial T ds hash base gate jobs stride programs) prefix before
+StopAvailable :
+  SourceTypedRefGetCall.Available bool unit owner (C.stop T before)
+At :
+  SourceSchedulerQueueActorState.actors SourceParallelInstallBody.Packet
+    (Q.scheduler T before) owner =
+  SourceSchedulerQueueActorState.Ready
+    (SourceDeferredCallerProgram.Return answer)
+Free :
+  SourceSchedulerQueueActorAmbientCalls.Free SourceParallelInstallBody.Packet
+    owner (Q.scheduler T before)
+Unowned :
+  SourceSchedulerMutex.owner
+    (SourceSchedulerQueueActorMutexProtocol.mutex
+       SourceParallelInstallBody.Packet (Q.shared T before)) =
+  None
+BeforeValid : R.Valid T ds hash base gate jobs before
+waiting, locked : SourceParallelCallerMachine.State T
+Request :
+  SourceParallelRuntimeIdleMutex.Call T
+    SourceSchedulerIdleMutexActions.SourceSchedulerIdleMutexActions.Request
+    owner before waiting
+Acquire :
+  SourceParallelRuntimeIdleMutex.Call T
+    SourceSchedulerIdleMutexActions.SourceSchedulerIdleMutexActions.Acquire
+    owner waiting locked
+Held : SourceParallelReadIdleMutexCalls.R.Held T owner locked
+Transaction :
+  SourceSchedulerRawDeferredState.transaction
+    SourceParallelInstallBody.Packet
+    (SourceParallelReadIdleMutexCalls.Q.shared T locked) =
+  None
+LockedAt :
+  SourceSchedulerQueueActorState.actors SourceParallelInstallBody.Packet
+    (SourceParallelReadIdleMutexCalls.Q.scheduler T locked) owner =
+  SourceSchedulerQueueActorState.Ready
+    (SourceDeferredCallerProgram.Return answer)
+StopSame :
+  SourceParallelReadIdleMutexCalls.C.stop T locked =
+  SourceParallelReadIdleMutexCalls.C.stop T before
+Entry :
+  I.Runs T ds hash base gate jobs owner
+    {|
+      IT.T.P.N.lo := low; IT.T.P.N.hi := high; IT.T.P.N.phase := N.Request
+    |} before [N.Requested; N.Acquired]
+    {|
+      IT.T.P.N.lo := low; IT.T.P.N.hi := high; IT.T.P.N.phase := N.LockedStop
+    |} locked
+entered : list (SourceParallelCallerMachine.State T)
+Entered :
+  R.Trace T mode fuel pins ds hash parts base gate jobs
+    (C.initial T ds hash base gate jobs stride programs) entered locked
+LockedAvailable :
+  SourceTypedRefGetCall.Available bool unit owner (C.stop T locked)
+read : SourceParallelCallerMachine.State T
+Read : SourceParallelRuntimeControlledStopRead.Call T owner locked read false
+ReadAvailable :
+  SourceTypedRefGetCall.Available bool unit owner (Q.C.stop T read)
+StopRun :
+  I.Runs T ds hash base gate jobs owner
+    {|
+      IT.T.P.N.lo := low; IT.T.P.N.hi := high; IT.T.P.N.phase := N.LockedStop
+    |} locked [N.ReadStop false]
+    {|
+      IT.T.P.N.lo := low;
+      IT.T.P.N.hi := high;
+      IT.T.P.N.phase := N.LockedCount
+    |} read
+checked : list (SourceParallelCallerMachine.State T)
+Checked :
+  R.Trace T mode fuel pins ds hash parts base gate jobs
+    (C.initial T ds hash base gate jobs stride programs) checked read
+ReadValid : R.Valid T ds hash base gate jobs read
+CallerSame :
+  SourceParallelCallerMachine.caller T read =
+  SourceParallelCallerMachine.caller T locked
+SharedSame : Q.shared T read = Q.shared T locked
+ReadAt :
+  SourceSchedulerQueueActorState.actors SourceParallelInstallBody.Packet
+    (Q.scheduler T read) owner =
+  SourceSchedulerQueueActorState.Ready
+    (SourceDeferredCallerProgram.Return answer)
+ReadHeld : R.Held T owner read
+ReadTransaction :
+  SourceSchedulerRawDeferredState.transaction
+    SourceParallelInstallBody.Packet (Q.shared T read) =
+  None
+counted : SourceParallelCallerMachine.State T
+value : nat
+Count : Q.R.Read T ds hash base gate jobs owner read counted value
+CountAt :
+  SourceSchedulerQueueActorState.actors SourceParallelInstallBody.Packet
+    (Q.scheduler T counted) owner =
+  SourceSchedulerQueueActorState.Ready
+    (SourceDeferredCallerProgram.Return (Some value))
+Stable :
+  SourceSchedulerReadFramedProgress.Stable SourceParallelInstallBody.Packet
+    (Q.shared T read) (Q.shared T counted)
+CountHeld : R.Held T owner counted
+CountTransaction :
+  SourceSchedulerRawDeferredState.transaction
+    SourceParallelInstallBody.Packet (Q.shared T counted) =
+  None
+CountValid : R.Valid T ds hash base gate jobs counted
+out : SourceParallelCallerMachine.State T
+Zero : (value =? 0) = true
+Leave :
+  SourceParallelRuntimeIdleMutex.Call T
+    (SourceSchedulerControlledIdleExit.operation true) owner counted out
+OutAt :
+  SourceSchedulerQueueActorState.actors SourceParallelInstallBody.Packet
+    (SourceParallelReadIdleMutexCalls.Q.scheduler T out) owner =
+  SourceSchedulerQueueActorState.Ready
+    (SourceDeferredCallerProgram.Return (Some value))
+Phase :
+  SourceSchedulerQueueActorMutexProtocol.phase
+    SourceParallelInstallBody.Packet owner
+    (SourceParallelReadIdleMutexCalls.Q.shared T out) =
+  SourceSchedulerControlledIdleExit.result_phase true
+OutUnowned :
+  SourceSchedulerMutex.owner
+    (SourceSchedulerQueueActorMutexProtocol.mutex
+       SourceParallelInstallBody.Packet
+       (SourceParallelReadIdleMutexCalls.Q.shared T out)) =
+  None
+OutTransaction :
+  SourceSchedulerRawDeferredState.transaction
+    SourceParallelInstallBody.Packet
+    (SourceParallelReadIdleMutexCalls.Q.shared T out) =
+  None
+OutStop :
+  SourceParallelReadIdleMutexCalls.C.stop T out =
+  SourceParallelReadIdleMutexCalls.C.stop T counted
+Unable to unify
+ "I.Runs ?T ?ds ?hash ?base ?gate ?jobs ?owner ?control 
+    ?before (?event :: ?events) ?final ?after"
+with
+ "I.Runs T ds hash base gate jobs owner
+    {|
+      IT.T.P.N.lo := low; IT.T.P.N.hi := high; IT.T.P.N.phase := I.N.Sleeping
+    |} out [] (IT.endpoint low high (Some value)) out".
+
+EXIT 1 seconds 13.72 peakKiB 7564432 native_min_free_percentage 67
+NATIVE TOOLCHAIN The Rocq Prover, version 9.2 compiled with OCaml 5.4.1 
+PRIOR4318 source/object identities and703 exact library identities verified.
+BUILD SourceParallelReadIdlePath
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceParallelReadIdlePath.v"]
+File "./SourceParallelReadIdlePath.v", line 94, characters 136-147:
+Error:
+In environment
+T : Type
+mode : CheckMode
+fuel : nat
+pins : list NatWfChecks.NatWfChecks.PinSet
+ds : list Declaration
+hash : Name -> nat
+parts : nat
+base : SourceDeferredBase.SourceDeferredBase.BaseIdx
+gate, jobs, stride : nat
+programs : nat -> SourceLiveCommands.SourceLiveCommands.Program T
+prefix : list (SourceParallelCallerMachine.State T)
+owner, low, high : nat
+before : SourceParallelCallerMachine.State T
+answer : option nat
+Prefix :
+  R.Trace T mode fuel pins ds hash parts base gate jobs
+    (C.initial T ds hash base gate jobs stride programs) prefix before
+StopAvailable :
+  SourceTypedRefGetCall.Available bool unit owner (C.stop T before)
+At :
+  SourceSchedulerQueueActorState.actors SourceParallelInstallBody.Packet
+    (Q.scheduler T before) owner =
+  SourceSchedulerQueueActorState.Ready
+    (SourceDeferredCallerProgram.Return answer)
+Free :
+  SourceSchedulerQueueActorAmbientCalls.Free SourceParallelInstallBody.Packet
+    owner (Q.scheduler T before)
+Unowned :
+  SourceSchedulerMutex.owner
+    (SourceSchedulerQueueActorMutexProtocol.mutex
+       SourceParallelInstallBody.Packet (Q.shared T before)) =
+  None
+BeforeValid : R.Valid T ds hash base gate jobs before
+waiting, locked : SourceParallelCallerMachine.State T
+Request :
+  SourceParallelRuntimeIdleMutex.Call T
+    SourceSchedulerIdleMutexActions.SourceSchedulerIdleMutexActions.Request
+    owner before waiting
+Acquire :
+  SourceParallelRuntimeIdleMutex.Call T
+    SourceSchedulerIdleMutexActions.SourceSchedulerIdleMutexActions.Acquire
+    owner waiting locked
+Held : SourceParallelReadIdleMutexCalls.R.Held T owner locked
+Transaction :
+  SourceSchedulerRawDeferredState.transaction
+    SourceParallelInstallBody.Packet
+    (SourceParallelReadIdleMutexCalls.Q.shared T locked) =
+  None
+LockedAt :
+  SourceSchedulerQueueActorState.actors SourceParallelInstallBody.Packet
+    (SourceParallelReadIdleMutexCalls.Q.scheduler T locked) owner =
+  SourceSchedulerQueueActorState.Ready
+    (SourceDeferredCallerProgram.Return answer)
+StopSame :
+  SourceParallelReadIdleMutexCalls.C.stop T locked =
+  SourceParallelReadIdleMutexCalls.C.stop T before
+Entry :
+  I.Runs T ds hash base gate jobs owner
+    {|
+      IT.T.P.N.lo := low; IT.T.P.N.hi := high; IT.T.P.N.phase := N.Request
+    |} before [N.Requested; N.Acquired]
+    {|
+      IT.T.P.N.lo := low; IT.T.P.N.hi := high; IT.T.P.N.phase := N.LockedStop
+    |} locked
+entered : list (SourceParallelCallerMachine.State T)
+Entered :
+  R.Trace T mode fuel pins ds hash parts base gate jobs
+    (C.initial T ds hash base gate jobs stride programs) entered locked
+LockedAvailable :
+  SourceTypedRefGetCall.Available bool unit owner (C.stop T locked)
+read : SourceParallelCallerMachine.State T
+Read : SourceParallelRuntimeControlledStopRead.Call T owner locked read false
+ReadAvailable :
+  SourceTypedRefGetCall.Available bool unit owner (Q.C.stop T read)
+StopRun :
+  I.Runs T ds hash base gate jobs owner
+    {|
+      IT.T.P.N.lo := low; IT.T.P.N.hi := high; IT.T.P.N.phase := N.LockedStop
+    |} locked [N.ReadStop false]
+    {|
+      IT.T.P.N.lo := low;
+      IT.T.P.N.hi := high;
+      IT.T.P.N.phase := N.LockedCount
+    |} read
+checked : list (SourceParallelCallerMachine.State T)
+Checked :
+  R.Trace T mode fuel pins ds hash parts base gate jobs
+    (C.initial T ds hash base gate jobs stride programs) checked read
+ReadValid : R.Valid T ds hash base gate jobs read
+CallerSame :
+  SourceParallelCallerMachine.caller T read =
+  SourceParallelCallerMachine.caller T locked
+SharedSame : Q.shared T read = Q.shared T locked
+ReadAt :
+  SourceSchedulerQueueActorState.actors SourceParallelInstallBody.Packet
+    (Q.scheduler T read) owner =
+  SourceSchedulerQueueActorState.Ready
+    (SourceDeferredCallerProgram.Return answer)
+ReadHeld : R.Held T owner read
+ReadTransaction :
+  SourceSchedulerRawDeferredState.transaction
+    SourceParallelInstallBody.Packet (Q.shared T read) =
+  None
+counted : SourceParallelCallerMachine.State T
+value : nat
+Count : Q.R.Read T ds hash base gate jobs owner read counted value
+CountAt :
+  SourceSchedulerQueueActorState.actors SourceParallelInstallBody.Packet
+    (Q.scheduler T counted) owner =
+  SourceSchedulerQueueActorState.Ready
+    (SourceDeferredCallerProgram.Return (Some value))
+Stable :
+  SourceSchedulerReadFramedProgress.Stable SourceParallelInstallBody.Packet
+    (Q.shared T read) (Q.shared T counted)
+CountHeld : R.Held T owner counted
+CountTransaction :
+  SourceSchedulerRawDeferredState.transaction
+    SourceParallelInstallBody.Packet (Q.shared T counted) =
+  None
+CountValid : R.Valid T ds hash base gate jobs counted
+out : SourceParallelCallerMachine.State T
+Zero : (value =? 0) = true
+Leave :
+  SourceParallelRuntimeIdleMutex.Call T
+    (SourceSchedulerControlledIdleExit.operation true) owner counted out
+OutAt :
+  SourceSchedulerQueueActorState.actors SourceParallelInstallBody.Packet
+    (SourceParallelReadIdleMutexCalls.Q.scheduler T out) owner =
+  SourceSchedulerQueueActorState.Ready
+    (SourceDeferredCallerProgram.Return (Some value))
+Phase :
+  SourceSchedulerQueueActorMutexProtocol.phase
+    SourceParallelInstallBody.Packet owner
+    (SourceParallelReadIdleMutexCalls.Q.shared T out) =
+  SourceSchedulerControlledIdleExit.result_phase true
+OutUnowned :
+  SourceSchedulerMutex.owner
+    (SourceSchedulerQueueActorMutexProtocol.mutex
+       SourceParallelInstallBody.Packet
+       (SourceParallelReadIdleMutexCalls.Q.shared T out)) =
+  None
+OutTransaction :
+  SourceSchedulerRawDeferredState.transaction
+    SourceParallelInstallBody.Packet
+    (SourceParallelReadIdleMutexCalls.Q.shared T out) =
+  None
+OutStop :
+  SourceParallelReadIdleMutexCalls.C.stop T out =
+  SourceParallelReadIdleMutexCalls.C.stop T counted
+Unable to unify
+ "I.Runs ?T ?ds ?hash ?base ?gate ?jobs ?owner ?control 
+    ?before (?event :: ?events) ?final ?after"
+with
+ "I.Runs T ds hash base gate jobs owner
+    {|
+      IT.T.P.N.lo := low; IT.T.P.N.hi := high; IT.T.P.N.phase := I.N.Sleeping
+    |} out [] (IT.endpoint low high (Some value)) out".
+
+EXIT 1 seconds 13.72 peakKiB 7555616 native_min_free_percentage 67
+NATIVE TOOLCHAIN The Rocq Prover, version 9.2 compiled with OCaml 5.4.1 
+PRIOR4318 source/object identities and703 exact library identities verified.
+BUILD SourceParallelReadIdlePath
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceParallelReadIdlePath.v"]
+File "./SourceParallelReadIdlePath.v", line 94, characters 38-50:
+Error: Found no subterm matching "value =? 0" in the current goal.
+
+EXIT 1 seconds 13.2 peakKiB 7563472 native_min_free_percentage 67
+NATIVE TOOLCHAIN The Rocq Prover, version 9.2 compiled with OCaml 5.4.1 
+PRIOR4318 source/object identities and703 exact library identities verified.
+BUILD SourceParallelReadIdlePath
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceParallelReadIdlePath.v"]
+File "./SourceParallelReadIdlePath.v", line 98, characters 0-4:
+Error:  (in proof complete): Attempt to save an incomplete proof
+(the proof term is not complete).
+
+EXIT 1 seconds 13.72 peakKiB 7552576 native_min_free_percentage 67
+NATIVE TOOLCHAIN The Rocq Prover, version 9.2 compiled with OCaml 5.4.1 
+PRIOR4318 source/object identities and703 exact library identities verified.
+BUILD SourceParallelReadIdlePath
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceParallelReadIdlePath.v"]
+Closed under the global context
+EXIT 0 seconds 18.79 peakKiB 7563536 native_min_free_percentage 67
+BUILD SourceSchedulerControlledIdleResume
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceSchedulerControlledIdleResume.v"]
+Closed under the global context
+EXIT 0 seconds 6.63 peakKiB 1911504 native_min_free_percentage 68
+BUILD SourceParallelReadIdleResume
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourceParallelReadIdleResume.v"]
+Closed under the global context
+EXIT 0 seconds 15.25 peakKiB 7526960 native_min_free_percentage 70
