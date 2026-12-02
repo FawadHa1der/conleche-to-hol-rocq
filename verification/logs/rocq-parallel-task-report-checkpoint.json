@@ -1,0 +1,30 @@
+{
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceParallelTaskEffects",
+    "SourceParallelTaskReport",
+    "SourceParallelTaskReportFacts"
+  ],
+  "files": {
+    "rocq/SourceParallelTaskEffects.v": "7732b4ff29fe163db6d97c7c342ab43d076d60f369c4f969d4224040044f5592",
+    "rocq/SourceParallelTaskReport.v": "569a7f82072138a03c36d16e489fef2d43889006e7eb95acce7cd4cec0dbfe29",
+    "rocq/SourceParallelTaskReportFacts.v": "e4c1e5c48926b44cc3126b6cadb2bdb29b68aa0dfb9804c386ad55c6b503ed10",
+    "verification/logs/rocq-parallel-task-report-native-kernel.py": "582483a017db7f3d089e6de269f795b32eacc90aceeb19c1aa9fc180cdf68a65"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "scope": "Three modules transcribe the task-observation command layer, literal deferred installation report and exit drain from pinned ParInstall.lean. Every completed report derives its actual ordered task observations, includes only successful finished worker replies, counts false hasFinished observations, appends the actual selfStats reply last and preserves jobs, helper and nanosecond bounds. Its exact event trace pairs each wait with that task's true hasFinished observation. A completed drain waits on every recorded task in order and discards both success and error replies. Registration does not execute either body. This is source command/trace correspondence, not a proof of task result production, termination or native scheduling: actual worker completion, reference/task storage, closure registration, enclosing report/clock placement and full driver integration remain open. Native initialization/marking/ISA, HOL production integration and final recursive audits remain open. No prior checked source changes and full_port_complete remains false.",
+  "ordinary_failures_preserved": 3,
+  "firstcheck_passed_modules": 3,
+  "full_port_complete": false,
+  "audit": "All3 new modules independently kernel-checked with exact4406-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4409,
+    "new_targets": 3,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-parallel-task-report-closure-checkpoint.json"
+  }
+}

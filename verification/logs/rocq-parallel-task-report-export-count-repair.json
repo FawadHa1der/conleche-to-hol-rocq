@@ -1,0 +1,12 @@
+{
+  "status": "metadata_only_export_verification_count_repaired",
+  "original_helper": "from pathlib import Path\nimport json,hashlib,subprocess\nw=Path('/Users/fawadhaider/code/codex-verification-of-con-leche-holight');n=w/'.proof-native';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()\nobjects=json.loads((n/'main4409-native-new-objects.json').read_text());assert len(objects)==3\nfor name,pair in objects.items():\n for ext,key in [('.v','source_sha256'),('.vo','object_sha256')]:assert sha(n/'build'/(name+ext))==pair[key],(name,ext)\n assert sha(w/'port/rocq'/(name+'.v'))==pair['source_sha256'],name\n subprocess.run(['docker','cp',str(n/'build'/(name+'.vo')),'conleche-fidelity-audit:/tmp/conleche-render-corrected-main/'+name+'.vo'],check=True)\nsubprocess.run(['docker','cp',str(n/'main4409-native-new-objects.json'),'conleche-fidelity-audit:/tmp/conleche-main4409-native-new-objects.json'],check=True)\nverify=\"import pathlib,json,hashlib; b=pathlib.Path('/tmp/conleche-render-corrected-main'); d=json.loads(pathlib.Path('/tmp/conleche-main4409-native-new-objects.json').read_text()); assert len(d)==4; assert all(hashlib.sha256((b/(n+e)).read_bytes()).hexdigest()==v[k] for n,v in d.items() for e,k in [('.v','source_sha256'),('.vo','object_sha256')]); print('All3 native objects exported with exact source/object hashes')\"\nsubprocess.run(['docker','exec','conleche-fidelity-audit','python3','-c',verify],check=True)\n",
+  "original_helper_sha256": "6df23c471cce0246baa0e1fb88816843e16f8542a3de853b415cb7ce96962a1f",
+  "repaired_helper_sha256": "69b8b78fa174cf40693cff20618f19d5bdfbafb572129af23e95dfd7d3b74a7c",
+  "observed_helper_exit": 1,
+  "reason": "All three files and inventory were copied, but the final mirror verification retained a four-object assertion from the previous checkpoint. Changed only that assertion to three. Source/object/guard bytes unchanged.",
+  "kernel_launched_after_export_helper_failure": true,
+  "kernel_boundary": "Independent native kernel verifies actual frozen three-object inventory; Linux mirror hash verification is separately rerun before final recording. No earlier successful mirror verification claimed.",
+  "no_compiler_or_kernel_retry": true,
+  "required_followup": "Exact source/object mirror verification, then successful independent native audit and full recording checks."
+}
