@@ -4266,6 +4266,12 @@ coqc -R . ConLeche SourceSchedulerReleaseQueueCollected.v
 coqc -R . ConLeche SourceSchedulerReleaseControlComplete.v
 coqc -R . ConLeche SourcePromiseCallerReleaseControlled.v
 coqc -R . ConLeche SourcePromiseInstallerControlledTail.v
+coqc -R . ConLeche SourcePromiseResolverControl.v
+coqc -R . ConLeche SourcePromiseResolverControlEntry.v
+coqc -R . ConLeche SourcePromiseResolverControlTicks.v
+coqc -R . ConLeche SourcePromiseResolverControlComplete.v
+coqc -R . ConLeche SourcePromiseInstallerControlled.v
+coqc -R . ConLeche SourcePromiseInstallerControlledHistory.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8475,6 +8481,12 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceSchedulerReleaseQueueCollected \
   ConLeche.SourceSchedulerReleaseControlComplete \
   ConLeche.SourcePromiseCallerReleaseControlled \
-  ConLeche.SourcePromiseInstallerControlledTail
+  ConLeche.SourcePromiseInstallerControlledTail \
+  ConLeche.SourcePromiseResolverControl \
+  ConLeche.SourcePromiseResolverControlEntry \
+  ConLeche.SourcePromiseResolverControlTicks \
+  ConLeche.SourcePromiseResolverControlComplete \
+  ConLeche.SourcePromiseInstallerControlled \
+  ConLeche.SourcePromiseInstallerControlledHistory
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
