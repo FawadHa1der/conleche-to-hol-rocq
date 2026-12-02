@@ -1,0 +1,13 @@
+{
+  "status": "open; no end-to-end acceptance claim",
+  "upstream_source_sha256": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787",
+  "scope": "Source workerLoop may select a scheduler-ready record via continuation or nextReady; existing finite installer progress helpers require Before key, meaning every earlier record slot is already resolved. This is a sufficient condition used by those helpers, not a condition established for arbitrary scheduler-ready parallel workers.",
+  "checked_helpers": {
+    "rocq/SourcePromiseLookupAvailable.v": "334aa04e3f67765eae3d6ba3c9a9034dbbbac3bc0773c1ef019f76c626ea54b5",
+    "rocq/SourcePromiseCheckingProgress.v": "ec21787e5e81f79322de3869ee84151b5c845ca1bffe7bbed3f202ed9a77524f",
+    "rocq/SourceParallelRuntimeRetainedInstall.v": "2b8c86e7d79ed182fc3ae41ae40038ffb30f0bb1837e02a6490eb0764b6a8652"
+  },
+  "required_connection": "Use the actual blocking lookup/interleaving trace, or prove availability for the dependencies actually queried; do not assume the all-earlier-slots condition from scheduler readiness. The full worker PC must establish every used entry condition.",
+  "new_claim_ownership_scope": "The new claim history/ownership/freshness proofs establish only their stated actual-runtime invariants; they do not discharge lookup availability.",
+  "full_port_complete": false
+}
