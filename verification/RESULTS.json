@@ -1,5 +1,5 @@
 {
-  "recorded_utc": "2026-12-02T05:58:20.280048+00:00",
+  "recorded_utc": "2026-12-02T05:59:55.155411+00:00",
   "full_port_complete": false,
   "hol_foundation": {
     "connected_to_checker": true,
@@ -5462,12 +5462,19 @@
       "log": "logs/rocq-installer-reentry-closure-target-kernel.log",
       "manifest": "logs/rocq-installer-reentry-closure-checkpoint.json",
       "scope": "The concrete retained installer now exports the source state required by task re-entry: the selected fine worker is Idle after actual publication, signal and release, and promise availability extends through the installed record. Foreign caller instructions preserve the suspended actor phase; the literal signal handshake preserves every fine-worker phase. Publication derives record existence from the initialized ownership invariant and resets the selected worker to Idle. The same physical retained-release instructions lift directly while preserving the entire worker and pending-caller maps, without an extra normalization step or consuming the retained continuation. The stronger tail and computed installer construct the unchanged previously checked Executed relations and additionally derive Idle and Before(S key) from that concrete execution. Earlier-slot availability propagates through the actual promise history and successful resolution; no expected value or re-entry callback is supplied. This is still the marking-free installer path conditional on its prior initialized claim and entry resources. Runtime timing/private-reference/commit wrappers must carry these stronger outputs, and complete worker/commit/task control must derive acquisition, selection and delivery placement. Marking/native heap effects, initialization/stop/exception/cleanup/drain, remaining HOL joins, con-agua actual artifact refinement and final fresh recursive audits remain open. full_port_complete remains false."
+    },
+    "rocq_runtime_reentry_closure": {
+      "command": "Verify4161 prior source/object pairs and703 libraries, compile5 additions and kernel-check every new target; combined closure4166",
+      "exit_code": 0,
+      "log": "logs/rocq-runtime-reentry-closure-target-kernel.log",
+      "manifest": "logs/rocq-runtime-reentry-closure-checkpoint.json",
+      "scope": "The concrete installer re-entry facts now survive its common-runtime lift, literal installTimed clocks/live operations, selfStats get/set, optional deferRecord and exact commit-counter modification. The complete successful commit self-install constructor exports the selected worker Idle, promise availability through the installed record, returned live actor, empty-buffer installer resources, pending-caller availability and the actual private-reference results. All original execution/control/receipt relations are retained; the stronger outputs are derived from the constructed source instructions. Optional deferral preserves promise values and the full worker map, while live and private calls preserve the caller, so no re-entry callback or expected state is supplied. This remains a marking-free construction after an actual successful claim with initialized histories and entry resources; the enclosing commit must supply its prior sequential availability and full task control must enforce acquisition and delivery placement. Worker continuation consumption/selection, other acquisition and wait/report branches, marking/native heap effects, initialization/stop/exception/cleanup/drain, remaining HOL joins, actual con-agua artifact refinement and final fresh recursive audits remain open. full_port_complete remains false."
     }
   },
   "latest_source_sha256": {
     ".gitignore": "3825cfb3882e456a024b27ef8b7ae3db89a92ee9a13c1acaa6f24dbb42c3b810",
-    "rocq/verify.sh": "5a9cc16669e77f46d3401ed92dd21a9a77bddf1c0f7a748ecaa2080d86e2e199",
-    "rocq/_CoqProject": "402053db8db365c9c81511f56c99f226600ee2f5b13f67e6eb7e5e510c62cb33",
+    "rocq/verify.sh": "4e7dc71ba74cc194f749de9f4d53842e9b238d5cfbace1a1d8bfd2961cb80515",
+    "rocq/_CoqProject": "34e608cabef5b755c3c0c88045ce4a48e3e787ac0feba461af05d7582cc3236b",
     "hol-light/build_foundation.sh": "e5243ecd343c6bfec2736918a9c5a7112302cc3e21e96c2b4a2dd22ef595acdd",
     "hol-light/verify.sh": "daf07f234e5d5e19c1d0fb819818c3e4fe4d93b42b0b0f1d04b38aecdcd78a61",
     "hol-light/core_audit.ml": "ff48110179e5731ae4a56aaac6aca230e27392e08b39463342a40e8dca1ea925",
@@ -17382,7 +17389,12 @@
     "rocq/AguaLHoistOrderedRows.v": "fbeec29674aeed5eb541ec8585b3084ac666a403aac0ad8c13030077ec79a141",
     "rocq/AguaLHoistEnvironment.v": "a402027230c4165365af7fb1356761dceb67c4fbb948b099093cca0785c66cde",
     "verification/x64/checker-hoist-close-state-checkpoint.json": "fa4e844fc709a50efa27461f4e1512100404d9fdc87c1f40e4409378d8d67fbe",
-    "verification/logs/checker-hoist-close-state-target-kernel.log": "11fe65179441d032ca5cbd8f1dd1690d48827528f0832151914175ec0f82685f"
+    "verification/logs/checker-hoist-close-state-target-kernel.log": "11fe65179441d032ca5cbd8f1dd1690d48827528f0832151914175ec0f82685f",
+    "rocq/SourceParallelRuntimeRetainedInstallState.v": "b5ac59f2947945201b040a6ce00e4b51b8876111f0814e89fc5d80a3eb668ec5",
+    "rocq/SourceParallelRuntimeRetainedTimedState.v": "ec0e215ac3320e1c3a003a5a8cf675349e0443b85fc257f7e07f66609ec3f80c",
+    "rocq/SourceParallelRuntimeSelfTimedState.v": "9a425707a60fcf227838ce2e3ea4300a2f43f400ecd429baf5befd94c472d2f0",
+    "rocq/SourceParallelRuntimeDeferState.v": "0d29ba6c615e736db128d6d25ff88c5d36f81558544bbad889d7218bcc248aaf",
+    "rocq/SourceParallelRuntimeCommitInstallState.v": "a8aad76185d59a8f9a2cd8148b7f22e9c88b124516f65a51bb927f7e2caae42a"
   },
   "latest_rocq_source_sha256": {
     "rocq/Primitive.v": "4be6ef99e8e247dc37fd4f6f18d8d93588a5005f5123dd505fc4ecc28a41d9fb",
@@ -21546,8 +21558,13 @@
     "rocq/SourcePromiseCallerReleaseState.v": "aaa5bc2d5fa81c473d7f44207dd7942451f568d9c22fbf7d50ece29c2e73c99c",
     "rocq/SourcePromiseInstallerRetainedTailState.v": "a8ad6991d29f6f6c347037cf7fc69932454db8514fdcde22ec6a301f9a353ba9",
     "rocq/SourcePromiseInstallerRetainedState.v": "9f19ea7b4df35d9e432ed5a578561cc5e5b104d7bb18376ee25354440bc08cf9",
-    "rocq/verify.sh": "5a9cc16669e77f46d3401ed92dd21a9a77bddf1c0f7a748ecaa2080d86e2e199",
-    "rocq/_CoqProject": "402053db8db365c9c81511f56c99f226600ee2f5b13f67e6eb7e5e510c62cb33"
+    "rocq/SourceParallelRuntimeRetainedInstallState.v": "b5ac59f2947945201b040a6ce00e4b51b8876111f0814e89fc5d80a3eb668ec5",
+    "rocq/SourceParallelRuntimeRetainedTimedState.v": "ec0e215ac3320e1c3a003a5a8cf675349e0443b85fc257f7e07f66609ec3f80c",
+    "rocq/SourceParallelRuntimeSelfTimedState.v": "9a425707a60fcf227838ce2e3ea4300a2f43f400ecd429baf5befd94c472d2f0",
+    "rocq/SourceParallelRuntimeDeferState.v": "0d29ba6c615e736db128d6d25ff88c5d36f81558544bbad889d7218bcc248aaf",
+    "rocq/SourceParallelRuntimeCommitInstallState.v": "a8aad76185d59a8f9a2cd8148b7f22e9c88b124516f65a51bb927f7e2caae42a",
+    "rocq/verify.sh": "4e7dc71ba74cc194f749de9f4d53842e9b238d5cfbace1a1d8bfd2961cb80515",
+    "rocq/_CoqProject": "34e608cabef5b755c3c0c88045ce4a48e3e787ac0feba461af05d7582cc3236b"
   },
   "latest_hol_source_sha256": {
     "hol-light/build_foundation.sh": "c05f38bf04cc6861f5af3090f68f7db8484d5a9eeade21b7df0b8baba47febd4",
@@ -23547,7 +23564,7 @@
     "kernel_log_sha256": "f738b5fd4b6396170b63760aa457c2adbc91673c2d656fd543117822bf4eb6e1"
   },
   "current_checked_boundaries": {
-    "rocq_main": "logs/rocq-installer-reentry-closure-checkpoint.json",
+    "rocq_main": "logs/rocq-runtime-reentry-closure-checkpoint.json",
     "hol_generated_semantics": "logs/hol-named-recursor-full-checkpoint.json",
     "hol_corrected_prelude": "logs/hol-corrected-foundation-prelude-checkpoint.json",
     "x64_generic": "x64/front-line-rec-checkpoint.json",

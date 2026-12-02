@@ -1,0 +1,33 @@
+{
+  "recorded_utc": "2026-12-02T05:55:25.534764+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceParallelRuntimeRetainedInstallState",
+    "SourceParallelRuntimeRetainedTimedState",
+    "SourceParallelRuntimeSelfTimedState",
+    "SourceParallelRuntimeDeferState",
+    "SourceParallelRuntimeCommitInstallState"
+  ],
+  "files": {
+    "rocq/SourceParallelRuntimeRetainedInstallState.v": "b5ac59f2947945201b040a6ce00e4b51b8876111f0814e89fc5d80a3eb668ec5",
+    "rocq/SourceParallelRuntimeRetainedTimedState.v": "ec0e215ac3320e1c3a003a5a8cf675349e0443b85fc257f7e07f66609ec3f80c",
+    "rocq/SourceParallelRuntimeSelfTimedState.v": "9a425707a60fcf227838ce2e3ea4300a2f43f400ecd429baf5befd94c472d2f0",
+    "rocq/SourceParallelRuntimeDeferState.v": "0d29ba6c615e736db128d6d25ff88c5d36f81558544bbad889d7218bcc248aaf",
+    "rocq/SourceParallelRuntimeCommitInstallState.v": "a8aad76185d59a8f9a2cd8148b7f22e9c88b124516f65a51bb927f7e2caae42a"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787",
+    "upstream-con-leche/ConLeche/Driver/Stats.lean": "1142d636a799e79f3fd3fba415c49b1c9593bcdcf3fd22308aa809f2e01fdc6b"
+  },
+  "scope": "The concrete installer re-entry facts now survive its common-runtime lift, literal installTimed clocks/live operations, selfStats get/set, optional deferRecord and exact commit-counter modification. The complete successful commit self-install constructor exports the selected worker Idle, promise availability through the installed record, returned live actor, empty-buffer installer resources, pending-caller availability and the actual private-reference results. All original execution/control/receipt relations are retained; the stronger outputs are derived from the constructed source instructions. Optional deferral preserves promise values and the full worker map, while live and private calls preserve the caller, so no re-entry callback or expected state is supplied. This remains a marking-free construction after an actual successful claim with initialized histories and entry resources; the enclosing commit must supply its prior sequential availability and full task control must enforce acquisition and delivery placement. Worker continuation consumption/selection, other acquisition and wait/report branches, marking/native heap effects, initialization/stop/exception/cleanup/drain, remaining HOL joins, actual con-agua artifact refinement and final fresh recursive audits remain open. full_port_complete remains false.",
+  "acceptance": "Independent audit of all5 additions with exact4161 prior pairs and703 library objects required; final fresh recursive audit remains.",
+  "audit": "All5 new modules independently kernel-checked with exact4161-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4166,
+    "new_targets": 5,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-runtime-reentry-closure-checkpoint.json"
+  }
+}

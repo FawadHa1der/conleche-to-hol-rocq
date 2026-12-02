@@ -4219,6 +4219,11 @@ coqc -R . ConLeche SourcePromisePublishPhase.v
 coqc -R . ConLeche SourcePromiseCallerReleaseState.v
 coqc -R . ConLeche SourcePromiseInstallerRetainedTailState.v
 coqc -R . ConLeche SourcePromiseInstallerRetainedState.v
+coqc -R . ConLeche SourceParallelRuntimeRetainedInstallState.v
+coqc -R . ConLeche SourceParallelRuntimeRetainedTimedState.v
+coqc -R . ConLeche SourceParallelRuntimeSelfTimedState.v
+coqc -R . ConLeche SourceParallelRuntimeDeferState.v
+coqc -R . ConLeche SourceParallelRuntimeCommitInstallState.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8381,6 +8386,11 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePromisePublishPhase \
   ConLeche.SourcePromiseCallerReleaseState \
   ConLeche.SourcePromiseInstallerRetainedTailState \
-  ConLeche.SourcePromiseInstallerRetainedState
+  ConLeche.SourcePromiseInstallerRetainedState \
+  ConLeche.SourceParallelRuntimeRetainedInstallState \
+  ConLeche.SourceParallelRuntimeRetainedTimedState \
+  ConLeche.SourceParallelRuntimeSelfTimedState \
+  ConLeche.SourceParallelRuntimeDeferState \
+  ConLeche.SourceParallelRuntimeCommitInstallState
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
