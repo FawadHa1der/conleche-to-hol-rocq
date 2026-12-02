@@ -1,0 +1,112 @@
+--- /tmp/x64-install-pins-native-firstcheck.py
++++ /tmp/x64-install-selection-native-firstcheck.py
+@@ -3,14 +3,17 @@
+ 
+ ROOT = Path('/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port')
+ NATIVE = ROOT.parent / '.proof-native'
+-BUILD = NATIVE / 'x64-ground-loop-work'
+-GENERATED = NATIVE / 'x64-install-pins-generated'
+-LOGS = NATIVE / 'x64-install-pins-firstchecks'
+-PRIOR = ROOT / 'verification/x64/checker-install-trace-checkpoint.json'
++BUILD = NATIVE / 'x64-install-selection-work'
++PRIOR_OBJECTS = NATIVE / 'x64-install-pins5377'
++GENERATED = NATIVE / 'x64-install-selection-generated'
++LOGS = NATIVE / 'x64-install-selection-firstchecks'
++PRIOR = ROOT / 'verification/x64/checker-install-pins-checkpoint.json'
+ PROVENANCE = ROOT / 'verification/logs/rocq-native-toolchain-checkpoint.json'
+-IMPORTS = ROOT / 'verification/logs/x64-install-pins-main3070-import-proposal.json'
+-IMPORT_OBJECTS = NATIVE / 'x64-install-pins-main3070-imports'
+-MODULES = ['AguaLPinInCode', 'AguaLPinInMeaning', 'AguaLRomNamesRange', 'AguaCheckerPinInMeaning', 'AguaLInstallNameMask', 'AguaCheckerInstallEntryArrayFrame', 'AguaCheckerPrepareReservedFrame', 'AguaLRomNamesReadFrame', 'AguaCheckerPrepareCompletePins', 'AguaCheckerInstallStepPrefixFrame', 'AguaLInstallRowName', 'AguaCheckerEntryPreparedPins', 'AguaCheckerEntryPreparedAcceptedPins']
++IMPORTS = Path('/tmp/x64-install-selection-main4418-import-proposal.json')
++IMPORT_REVIEW = Path('/tmp/x64-install-selection-main4418-root-import-review.json')
++IMPORT_COPY = Path('/tmp/x64-install-selection-main4418-copy-receipt.json')
++IMPORT_OBJECTS = NATIVE / 'x64-install-selection-main4418-imports'
++MODULES = ['AguaLInstallSourceSelection']
+ LIMITS = {'seconds': 45, 'rss_kib': 1258291, 'host_actually_free_kib': 2097152,
+           'host_memory_free_percentage': 20, 'sampling_seconds': 0.05}
+ def sha(path):
+@@ -77,36 +80,54 @@
+ 
+ 
+ def verify():
++    assert sha(PRIOR) == 'ac7c5aab328fb31d255bdf4d890ba5d28855af539fb7e1154302c6a7dffa2c16'
+     prior = json.loads(PRIOR.read_text())
+     assert not prior['audit_pending'] and prior['audit']['exit_code'] == 0
++    assert prior['audit']['all_four_assumption_categories_empty']
++    assert prior['audit']['resource_stop'] is None and prior['audit']['monitor_error'] is None
++    assert prior['canonical_object_root'] == str(PRIOR_OBJECTS)
+     pairs = {**prior['dependencies'], **prior['targets']}
+-    assert len(pairs) == 5303
++    assert len(pairs) == 5377
+     for name, pair in pairs.items():
+         for suffix, key in [('.v', 'source_sha256'), ('.vo', 'object_sha256')]:
+-            assert sha(BUILD / (name + suffix)) == pair[key], (name, suffix)
+-    assert sha(IMPORTS) == '2246b39073ff90732595905ac361c43d5da15381c940d722d8180a666f358653'
++            assert sha(PRIOR_OBJECTS / (name + suffix)) == pair[key], (name, suffix)
++    assert sha(IMPORTS) == sha(IMPORT_REVIEW) == '2bdd85eed081de1109f59843c08dcb4d5bd100a049c50b68ef2a4eb988ef51ca'
++    assert sha(IMPORT_COPY) == '8b5a52f8a47162a2c03e71d7a7669e1243e23823b6d61d6c7a4230adc1a2026c'
+     imported = json.loads(IMPORTS.read_text())
+-    assert imported['imported_module_count'] == len(imported['new_imported_modules']) == 61
++    copied = json.loads(IMPORT_COPY.read_text())
++    assert copied['directory'] == str(IMPORT_OBJECTS) and copied['files'] == 240
++    assert copied['modules'] == imported['new_imported_modules']
++    assert imported['imported_module_count'] == len(imported['new_imported_modules']) == 120
+     assert not (set(imported['new_imported_modules']) & set(pairs))
+-    audited_path = ROOT / imported['import_checkpoint']
+-    assert sha(audited_path) == imported['import_checkpoint_sha256']
++    provider_path = ROOT / imported['provider_checkpoint']
++    assert sha(provider_path) == imported['provider_checkpoint_sha256']
++    provider = json.loads(provider_path.read_text())
++    assert provider['module_count'] == 4418 and provider['assumption_categories'] == 'all four empty'
++    recursive = imported['fully_recursive_provenance']
++    audited_path = ROOT / recursive['checkpoint']
++    assert sha(audited_path) == recursive['checkpoint_sha256']
+     audited = json.loads(audited_path.read_text())
+     assert audited['module_count'] == 3070 and audited['assumption_categories'] == 'all four empty'
+-    assert sha(ROOT / audited['kernel_log']) == audited['kernel_log_sha256'] == imported['recursive_kernel_log_sha256']
++    assert sha(ROOT / audited['kernel_log']) == audited['kernel_log_sha256'] == recursive['kernel_log_sha256']
+     kernel_text = (ROOT / audited['kernel_log']).read_text()
+     for category in ['Axioms:', 'Constants/Inductives relying on type-in-type:', 'Constants/Inductives relying on unsafe (co)fixpoints:', 'Inductives whose positivity is assumed:']:
+         assert re.search(re.escape(category) + r'\s*<none>', kernel_text)
++    assert len(imported['existing_prior_overlap']) == 76
+     for name, pair in imported['existing_prior_overlap'].items():
+         for key in ['source_sha256', 'object_sha256']:
+-            assert pair[key] == pairs[name][key] == audited['objects'][name][key]
++            assert pair[key] == pairs[name][key] == audited['objects'][name][key] == provider['objects'][name][key]
+     for name, pair in imported['new_imported_modules'].items():
+-        assert pair == audited['objects'][name]
++        assert pair == audited['objects'][name] == provider['objects'][name]
+         for suffix, key in [('.v', 'source_sha256'), ('.vo', 'object_sha256')]:
+             assert sha(IMPORT_OBJECTS / (name + suffix)) == pair[key], (name, suffix)
+         assert sha(ROOT / 'rocq' / (name + '.v')) == pair['source_sha256']
++    assert {p.name for p in IMPORT_OBJECTS.iterdir()} == {name + suffix for name in copied['modules'] for suffix in ['.v', '.vo']}
++    assert not (set(MODULES) & (set(pairs) | set(copied['modules'])))
++    assert BUILD.is_dir() and {p.stem for p in BUILD.glob('*.vo')} <= set(MODULES)
+     for name, expected in {**prior['files'], **prior['supplemental_files']}.items():
+         assert sha(ROOT / name) == expected, name
+     provenance = json.loads(PROVENANCE.read_text())
++    assert len(provenance['native_artifact_sha256']) == 3705
+     for name, expected in provenance['native_artifact_sha256'].items():
+         assert sha(Path(name)) == expected, name
+     prefix = '/usr/lib/aarch64-linux-gnu/ocaml/5.4.1/coq/'
+@@ -136,7 +157,7 @@
+     digest = sha(path)
+     shutil.copyfile(path, stem.with_suffix('.v'))
+     shutil.copyfile(path, BUILD / path.name)
+-    command = [str(compiler), '-coqlib', str(NATIVE / 'linux-coqlib'), '-R', str(IMPORT_OBJECTS), 'ConLeche', '-R', '.', 'ConLeche', path.name]
++    command = [str(compiler), '-coqlib', str(NATIVE / 'linux-coqlib'), '-R', str(PRIOR_OBJECTS), 'ConLeche', '-R', str(IMPORT_OBJECTS), 'ConLeche', '-R', '.', 'ConLeche', path.name]
+     free, percentage = memory()
+     preserve_prelaunch_observation(name, digest, free, percentage)
+     assert free >= LIMITS['host_actually_free_kib'] + LIMITS['rss_kib'], 'prelaunch cap plus floor'
+@@ -199,9 +220,9 @@
+ prior, provenance = verify()
+ compiler, environment = configuration(provenance)
+ if not args.compile:
+-    print(json.dumps({'status': 'metadata only; no compiler launched', 'prior_pairs': 5303, 'prior_checkpoint_sha256': sha(PRIOR),
++    print(json.dumps({'status': 'metadata only; no compiler launched', 'prior_pairs': 5377, 'prior_checkpoint_sha256': sha(PRIOR),
+                      'compiler': str(compiler), 'compiler_sha256': sha(compiler), 'provenance_sha256': sha(PROVENANCE),
+-                     'imported_main3070_pairs': 61, 'import_proposal_sha256': sha(IMPORTS),
++                     'imported_main4418_pairs': 120, 'import_proposal_sha256': sha(IMPORTS),
+                      'imported_modules': json.loads(IMPORTS.read_text())['new_imported_modules'],
+                      'import_object_directory': str(IMPORT_OBJECTS),
+                      'guards': LIMITS, 'source_hashes': {name: sha(source(name)) for name in MODULES},

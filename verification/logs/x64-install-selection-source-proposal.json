@@ -1,0 +1,149 @@
+{
+  "status": "Frozen source-only proposal; uncompiled and not kernel accepted",
+  "full_port_complete": false,
+  "target_modules": [
+    "AguaLInstallSourceSelection"
+  ],
+  "manual_source": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLInstallSourceSelection.v",
+    "sha256": "5421112af0ed61f4785be43c157353f0c214c22165acde1cc311e4d223747d94",
+    "snapshot": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-selection-proposed-source/AguaLInstallSourceSelection.v",
+    "snapshot_sha256": "5421112af0ed61f4785be43c157353f0c214c22165acde1cc311e4d223747d94",
+    "lines": 145
+  },
+  "original_draft": {
+    "path": "/tmp/AguaLInstallSourceSelection.pre-theorem-case.b5d794aa8ee8.v",
+    "sha256": "b5d794aa8ee8261c355443c5eba901d2920cbc2a8c6ea647e6b7a157aae816b7"
+  },
+  "source_delta": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-selection-proposed-source/source-update.diff",
+    "sha256": "7bd8376dfc0c10ed2ba96edb76ccdd7e3a9e2a8712458e890b116ef8988fb5cf",
+    "changes": [
+      "Retain original ConLeche import order using one Require Import per line",
+      "Add direct CachedIndexedValues import for theorem header guard",
+      "Add ordinary-row exclusion of inductive blocks and basis declarations",
+      "Add physical tag3 plus exact DeclThm source valueStep computation",
+      "Add trailing assumption diagnostics for the three added theorems"
+    ]
+  },
+  "source_import_order": [
+    "Syntax",
+    "BlockInstall",
+    "CoreNative",
+    "SourceTrustStage",
+    "SourceCheckerSplit",
+    "SourceValueInstall",
+    "CachedIndexedValues",
+    "X64Words",
+    "AguaL",
+    "AguaLArenaMemory",
+    "AguaLArenaNameGraph",
+    "AguaLArenaNameStores",
+    "AguaLFrontNameMeaning",
+    "AguaLFrontDeclRichAssembly",
+    "AguaLFrontDeclRowMeaning",
+    "AguaLRomNamesPins",
+    "AguaLInstallRowName",
+    "AguaCheckerReservedNameValues",
+    "AguaCheckerPinInMeaning",
+    "AguaCheckerSourceProgram"
+  ],
+  "all_direct_imports_in_exact_saved_or_proposed_closure": true,
+  "import_proposal": {
+    "path": "/tmp/x64-install-selection-main4418-import-proposal.json",
+    "sha256": "2bdd85eed081de1109f59843c08dcb4d5bd100a049c50b68ef2a4eb988ef51ca",
+    "reviewer": "/tmp/x64-install-selection-imports-readonly.py",
+    "reviewer_sha256": "e91d4111b7828e3efe575ff8d35f2933246b8be449bf0df06c227b45fdc54079",
+    "closure_count": 196,
+    "new_inherited_imports": 120,
+    "prior5377_overlaps": 76,
+    "no_copy_performed": true
+  },
+  "prior_checkpoint": {
+    "path": "verification/x64/checker-install-pins-checkpoint.json",
+    "sha256": "ac7c5aab328fb31d255bdf4d890ba5d28855af539fb7e1154302c6a7dffa2c16",
+    "saved_commit": "8fdb70eed6fa6adc27e51eb85f2712af94919f1c"
+  },
+  "provider_sources": {
+    "rocq/SourceCheckerSplit.v": "a31a3aef88e380e7b4d9ce46b142dfcde123fd216e24735b074d73d6a0bd2ace",
+    "rocq/SourceValueInstall.v": "678f02e3278f4d5a762e6ce4ed5792378a05def27cf1992fc22c112c8beff254",
+    "rocq/CachedIndexedValues.v": "1bea0738b5686c24b061ca04fab490bd5f530dd59e9577f898030d877c3308b6",
+    "rocq/AguaLFrontDeclRichAssembly.v": "a73c948cdcb0f707dab2f4cf10a86509b418ef12ed0111a7023854706081b019",
+    "rocq/AguaLFrontDeclRowMeaning.v": "7fe33b01a043fc3ca0adcd37f8509017a878751a80285a768b3ff77d6b40b726",
+    "rocq/AguaLInstallRowName.v": "9663bf6545997129d2ed2db64eece185813de4b37a0718365e16b2d2a877832e"
+  },
+  "upstream_selection": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Arena/DeclStep.lean",
+    "sha256": "2812c09b5cbdade1da701270affa1821732082c86b354bace415636efa7057e9",
+    "range": "installValueL and installStepGoL, lines233-266",
+    "name_range_definition": [
+      15,
+      30
+    ],
+    "name_range_opaque": [
+      44,
+      46
+    ],
+    "theorem_tag": 3,
+    "definition_flags": [
+      1,
+      0
+    ],
+    "theorem_flags": [
+      2,
+      1
+    ],
+    "opaque_flags": [
+      0,
+      2
+    ]
+  },
+  "theorems": [
+    {
+      "name": "physical_tag",
+      "meaning": "Physical declaration tag equals the source constructor tag, derived from actual ordinary row meaning and array67 read preservation."
+    },
+    {
+      "name": "physical_name",
+      "meaning": "Physical masked name retains canonical pre-scratch source name meaning under the row/frame premises."
+    },
+    {
+      "name": "ordinary_excludes_inductive / ordinary_excludes_basis",
+      "meaning": "Ordinary single-name row meaning cannot represent DeclInd or DeclBasis; no correctness assertion for their separate representations."
+    },
+    {
+      "name": "theorem_selection",
+      "meaning": "Tag3 and exact source theorem guard result, with header checking now and deferred proposition/value checks in the TheoremValue group."
+    },
+    {
+      "name": "definition_selection",
+      "meaning": "An actual successful literal checker pin_in invocation at15..30 derives the exact native-name choice for source valueStep, including its unevaluated concrete guard expression, and preserves the execution state."
+    },
+    {
+      "name": "opaque_selection",
+      "meaning": "Analogous exact reduction-name choice at44..46 with concrete guard result and unchanged state."
+    }
+  ],
+  "explicit_premises": [
+    "Ordinary DeclarationRowMeaning at the original physical state",
+    "Physical array67 preservation from original row state to dispatch state",
+    "Canonical NameStores and closed scratch name graph before the pin scan",
+    "NamesPinned at offset1 for exact reserved primary names",
+    "Physical array128 read preservation",
+    "Successful actual checker pin_in execution at the literal bounds for definition/opaque branches"
+  ],
+  "not_assumed": [
+    "No abstract native-name classification callback",
+    "No separate guard-success callback",
+    "No AllFileInputLines premise",
+    "No admitted fact or new axiom"
+  ],
+  "remaining_obligations": [
+    "Actual whole install_step_go execution through the derived branch",
+    "Actual install_value and check_decl callee semantics, guards, allocations, installed environment and pending group",
+    "Ordinary row premises derived at the enclosing call; inductive and basis representations handled separately",
+    "Enclosing physical bounds/ownership/count and complete installation fold",
+    "Actual compiler/ABI/ISA/native artifact and final full recursive audit"
+  ],
+  "planned_compiler_policy": "No compiler or import-copy grant. Any later firstcheck must retain reviewed native helper guards:45s,1258291KiB RSS,2097152KiB actual-free reserve,3355443KiB prelaunch actual-free,20% pressure free,.05s sampling; no automatic retry. Independent exact-object kernel audit remains required."
+}
