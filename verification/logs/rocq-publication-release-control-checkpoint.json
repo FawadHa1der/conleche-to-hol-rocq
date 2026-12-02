@@ -1,0 +1,46 @@
+{
+  "recorded_utc": "2026-12-02T08:42:50.289064+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourcePromisePublishOrigin",
+    "SourceSchedulerQueueCommandRecords",
+    "SourceSchedulerReleaseControl",
+    "SourceSchedulerReleaseControlCounter",
+    "SourceSchedulerReleaseControlReply",
+    "SourceSchedulerReleaseControlIteration",
+    "SourceSchedulerReleaseControlCollection"
+  ],
+  "files": {
+    "rocq/SourcePromisePublishOrigin.v": "60c0f4156727a47bde7e628c60777ad7d26ed047c60e78e176c49df6e404a0f0",
+    "rocq/SourceSchedulerQueueCommandRecords.v": "0f87deaacd886428c182959a7a53c0f089831ef774362993dd2090e027444d58",
+    "rocq/SourceSchedulerReleaseControl.v": "ef9db0d435155ad5ba4ab16e000143a6e1fe0213ed3c7f570f9be294cce6f9d0",
+    "rocq/SourceSchedulerReleaseControlCounter.v": "1e805435fa759d1d1001ea54fd16a1931833c40358c0092fb840001f408a3f5d",
+    "rocq/SourceSchedulerReleaseControlReply.v": "9a5bba3082238fa5b53a3d8ec45594c68fc74c51edbac6c45a64ab7cd23d5e22",
+    "rocq/SourceSchedulerReleaseControlIteration.v": "6eb7fdba12d2ba48c927bc2753128d9ddc7728a47af815c6aeb34ccfb38c77fd",
+    "rocq/SourceSchedulerReleaseControlCollection.v": "a4b3acf6ff5f7101f7cff8f7d00eef573f0db88a0a116041d4d42f20bb700e32"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "scope": "For a valid record index, the actual publication call now derives its reached Ready packet from invocation control; initialized caller history yields the exact worker result without a separate Ready or packet-correctness premise. The new release control sequences dependency reads, indexed decrement invocation, actual counter ticks and reply delivery, followed by literal selected queue commands and physical ticks. Every step derives its record frame. The complete finite dependency collection now returns QueueEntry with each dependency visited once in source order and the exact ready buffer derived from actual replies. Missing dependency-counter cells are excluded by the initialized graph invariant. Construction of the selected tail-enqueue trace, integration with the complete installer and timed/task control, other task interleaving and progress, marking/native heap effects, initialization/stop/exception/cleanup/drain, remaining HOL joins, con-agua actual artifact refinement and final fresh recursive audits remain open. No whole-program termination or complete-port claim is made; original foundation hypotheses are unchanged and full_port_complete remains false.",
+  "transcription_files": {
+    "verification/logs/rocq-publication-origin-attempt01.json": "6fadc76adc66189adf6776fd83868f7089e2e3167e01e1ed6128a73a1c51ef6f",
+    "verification/compile_rocq_native_increment_strict.py": "5d5f4fc2fa0cb9830101d0e866c76fe90a46bf6a2cc88de13fc1774aae88d5cb",
+    "verification/logs/rocq-publication-release-control-native-kernel.py": "28443efa2cbc6af95bdd7957f381612bc6cf93c830aaf058d7243499151a3a9e"
+  },
+  "acceptance": "Independent audit of all seven targets with exact4184 prior pairs and703 Linux libraries required; final fresh recursive audit remains.",
+  "monitor_refinement": {
+    "original_compiler_helper_sha256": "167a1fe30dd81ca0b0636054e8b1b8edf9c27ebc0ed67d06a3e9cb26d233cc0a",
+    "change": "new strict successor and new kernel helper fail closed on live-child sampling errors and always terminate/reap; original helper and all prior evidence untouched",
+    "guards_unchanged": true
+  },
+  "audit": "All7 new modules independently kernel-checked with exact4184-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4191,
+    "new_targets": 7,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-publication-release-control-closure-checkpoint.json"
+  }
+}

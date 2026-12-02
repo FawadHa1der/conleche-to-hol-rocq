@@ -4242,6 +4242,13 @@ coqc -R . ConLeche SourceParallelRuntimeWaitControl.v
 coqc -R . ConLeche SourceParallelRuntimeWaitReceipt.v
 coqc -R . ConLeche SourceParallelRuntimeTraceCut.v
 coqc -R . ConLeche SourceParallelRuntimeWaitState.v
+coqc -R . ConLeche SourcePromisePublishOrigin.v
+coqc -R . ConLeche SourceSchedulerQueueCommandRecords.v
+coqc -R . ConLeche SourceSchedulerReleaseControl.v
+coqc -R . ConLeche SourceSchedulerReleaseControlCounter.v
+coqc -R . ConLeche SourceSchedulerReleaseControlReply.v
+coqc -R . ConLeche SourceSchedulerReleaseControlIteration.v
+coqc -R . ConLeche SourceSchedulerReleaseControlCollection.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8427,6 +8434,13 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceParallelRuntimeWaitControl \
   ConLeche.SourceParallelRuntimeWaitReceipt \
   ConLeche.SourceParallelRuntimeTraceCut \
-  ConLeche.SourceParallelRuntimeWaitState
+  ConLeche.SourceParallelRuntimeWaitState \
+  ConLeche.SourcePromisePublishOrigin \
+  ConLeche.SourceSchedulerQueueCommandRecords \
+  ConLeche.SourceSchedulerReleaseControl \
+  ConLeche.SourceSchedulerReleaseControlCounter \
+  ConLeche.SourceSchedulerReleaseControlReply \
+  ConLeche.SourceSchedulerReleaseControlIteration \
+  ConLeche.SourceSchedulerReleaseControlCollection
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
