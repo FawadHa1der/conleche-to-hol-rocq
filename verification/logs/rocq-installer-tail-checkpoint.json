@@ -1,0 +1,40 @@
+{
+  "recorded_utc": "2026-12-02T00:37:06.991103+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourcePromisePublishFootprint",
+    "SourcePromisePublishInvokeFrame",
+    "SourcePromisePublishTicksFrame",
+    "SourcePromisePublishSwapFrame",
+    "SourcePromisePublishFinishFrame",
+    "SourcePromiseSignalFinish",
+    "SourcePromiseInstallerResources",
+    "SourcePromiseCallerReleaseFrame",
+    "SourcePromiseInstallerTail"
+  ],
+  "files": {
+    "rocq/SourcePromisePublishFootprint.v": "b8d8ea74a54118fe4933adda8425f7ccae5d323aae8ebaff51768bf4680254c2",
+    "rocq/SourcePromisePublishInvokeFrame.v": "e13d734e841c305ed92a57f1a7a59a2dc29e1664379ded8c5a79083f7dde7b9e",
+    "rocq/SourcePromisePublishTicksFrame.v": "912d940e3aae73142de76552a10e50c62280312b6e565350eee476e711b7cf8a",
+    "rocq/SourcePromisePublishSwapFrame.v": "81f25bf696092c89ba1029401e67a4bbaa099b3a0d045755269612fad2bd1d76",
+    "rocq/SourcePromisePublishFinishFrame.v": "98b62ed841b3db93744c7a01a1e2d8d522e65f5031e1404b35c294f6732d462d",
+    "rocq/SourcePromiseSignalFinish.v": "f88b284c5f742426fbb218a2fa73e2dbae4a34a4d9e53767abefa6f4fcca0faa",
+    "rocq/SourcePromiseInstallerResources.v": "14057192a0211b416add14d5820b6b571d1be1617aa5a460a0b669c733048886",
+    "rocq/SourcePromiseCallerReleaseFrame.v": "c96adcf0bce1edf24bc3dd68307898a1207c954917cbd1fa4708822cccdb8856",
+    "rocq/SourcePromiseInstallerTail.v": "bde1bbc75df577155a906e55320f9a4cc812f1cf118cfecb18ab80fcf380a784"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "scope": "The installer tail now composes actual state[k].set(done q), commit-wait read/branch/lock/unlock/notification, and dependency release in source order in the same initialized pending-caller K execution. Every subcall witness is constructed; no expected result or independent effect trace is a premise. Stronger publication lemmas derive preservation of counters, queue buffers, caller phases, physical queue, promise array and commit-handshake objects through invocation, occupied-reference progress, final swap and returned-value consumption. These footprints carry the initial call resources through publication and handshake, so release conditions are derived at their actual use. The tail restores reusable resources, returns the real ready head, retains the published Done packet, proves the packet equals the reached-worker expected meaning in the final promise view, and appends exactly the dependency-ordered receipt list. Initial reusable resources are proved. Remaining call-entry conditions are a reached Ready packet, a free pending owner and source resource readiness; checking/marking/resolve prefix, exact enclosing installer/worker/commit/task PCs and competing-holder source progress still need integration. Persistent marking/native effects, corrected live reporting integration, cleanup/drain, HOL general joins, actual x64 completion and final fresh recursive audit remain open; full_port_complete remains false.",
+  "acceptance": "Independent audit of all9 additions with exact4070 prior pairs and703 library objects required; final fresh recursive audit remains.",
+  "audit": "All9 new modules independently kernel-checked with exact4070-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4079,
+    "new_targets": 9,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-installer-tail-closure-checkpoint.json"
+  }
+}

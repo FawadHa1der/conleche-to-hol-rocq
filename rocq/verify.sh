@@ -4128,6 +4128,15 @@ coqc -R . ConLeche SourceSchedulerQueuePublicationMeasure.v
 coqc -R . ConLeche SourceSchedulerQueueActorTraceRelease.v
 coqc -R . ConLeche SourceSchedulerQueueActorTraceResources.v
 coqc -R . ConLeche SourcePromiseCallerRelease.v
+coqc -R . ConLeche SourcePromisePublishFootprint.v
+coqc -R . ConLeche SourcePromisePublishInvokeFrame.v
+coqc -R . ConLeche SourcePromisePublishTicksFrame.v
+coqc -R . ConLeche SourcePromisePublishSwapFrame.v
+coqc -R . ConLeche SourcePromisePublishFinishFrame.v
+coqc -R . ConLeche SourcePromiseSignalFinish.v
+coqc -R . ConLeche SourcePromiseInstallerResources.v
+coqc -R . ConLeche SourcePromiseCallerReleaseFrame.v
+coqc -R . ConLeche SourcePromiseInstallerTail.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8199,6 +8208,15 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceSchedulerQueuePublicationMeasure \
   ConLeche.SourceSchedulerQueueActorTraceRelease \
   ConLeche.SourceSchedulerQueueActorTraceResources \
-  ConLeche.SourcePromiseCallerRelease
+  ConLeche.SourcePromiseCallerRelease \
+  ConLeche.SourcePromisePublishFootprint \
+  ConLeche.SourcePromisePublishInvokeFrame \
+  ConLeche.SourcePromisePublishTicksFrame \
+  ConLeche.SourcePromisePublishSwapFrame \
+  ConLeche.SourcePromisePublishFinishFrame \
+  ConLeche.SourcePromiseSignalFinish \
+  ConLeche.SourcePromiseInstallerResources \
+  ConLeche.SourcePromiseCallerReleaseFrame \
+  ConLeche.SourcePromiseInstallerTail
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
