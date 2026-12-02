@@ -4409,6 +4409,12 @@ coqc -R . ConLeche SourcePromiseRecordReadyInvariant.v
 coqc -R . ConLeche SourcePromiseAvailableRecordEntry.v
 coqc -R . ConLeche SourcePromiseAvailableRecordProgress.v
 coqc -R . ConLeche SourceParallelReadWorkerClaim.v
+coqc -R . ConLeche SourcePromiseRecordHistoryInvariant.v
+coqc -R . ConLeche SourceParallelReadRecordHistory.v
+coqc -R . ConLeche SourcePromiseClaimReadyInvariant.v
+coqc -R . ConLeche SourcePromiseAvailableFreshClaim.v
+coqc -R . ConLeche SourcePromiseAvailableTakeFresh.v
+coqc -R . ConLeche SourceParallelReadClaimReady.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8761,6 +8767,12 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePromiseRecordReadyInvariant \
   ConLeche.SourcePromiseAvailableRecordEntry \
   ConLeche.SourcePromiseAvailableRecordProgress \
-  ConLeche.SourceParallelReadWorkerClaim
+  ConLeche.SourceParallelReadWorkerClaim \
+  ConLeche.SourcePromiseRecordHistoryInvariant \
+  ConLeche.SourceParallelReadRecordHistory \
+  ConLeche.SourcePromiseClaimReadyInvariant \
+  ConLeche.SourcePromiseAvailableFreshClaim \
+  ConLeche.SourcePromiseAvailableTakeFresh \
+  ConLeche.SourceParallelReadClaimReady
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
