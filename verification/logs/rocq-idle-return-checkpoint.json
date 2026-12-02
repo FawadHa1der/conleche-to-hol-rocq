@@ -1,0 +1,33 @@
+{
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceSchedulerQueueGlobalFrame",
+    "SourceParallelReadIdleGlobalFrame",
+    "SourceParallelReadCycleAvailability",
+    "SourceParallelReadIdleReady",
+    "SourceParallelReadNextReadyReturn"
+  ],
+  "files": {
+    "rocq/SourceSchedulerQueueGlobalFrame.v": "f91fe50307f1b9c628b50156ab516489827a3445e1f5da489cf8b7aa63710312",
+    "rocq/SourceParallelReadIdleGlobalFrame.v": "ea8b20e016b4e56ba8756da48336d545cc7c37817219cd6b7ac300e2d02d32bb",
+    "rocq/SourceParallelReadCycleAvailability.v": "3f3840ecee9ecd37ae21c7a02c547d7475b6f7a013b654c15c7315838d2e4fa6",
+    "rocq/SourceParallelReadIdleReady.v": "3c4f8ae1245db8469b657ee5a8b983df9810a5f8f867c9f16591af512cfb7067",
+    "rocq/SourceParallelReadNextReadyReturn.v": "ef0abbcab2fa20097ab8ca9764c6d987235367d37128315170b28a5effbf33e5",
+    "verification/logs/rocq-idle-return-native-kernel.py": "48729ae5615f7c737a75ffbab43e4855f73f60b0447c1a66918da6a19cc79915"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-idle-return-firstcheck.log",
+  "scope": "Five modules derive a complete dependency-scheduler frame from actual queue commands and reference ticks, including setup/completion, then lift it through literal pop, locked count read, idle wait and real notifications. This transports all dependency-count and cursor availability and worker block values through the concrete idle path. Every represented nextReady cycle preserves the caller's count/cursor availability. Constructive idle completion additionally derives a returned queue caller and an unowned mutex from its actual final wait/unlock. Constructive nextReady completion now proves that every Stop retry endpoint restores all next-iteration entry conditions: stop availability, actual queue return, free/unowned mutex, count/cursor availability and matching local block. Sleeping remains a distinct suspended outcome; no notification, fairness or whole-worker termination is assumed. Repeated source worker PCs, initialization/epilogue/drain, parser/cached production linkage, full inductive/quotient integration, ISA/native artifact correspondence and a final fresh recursive audit remain open. All prior objects are unchanged; full_port_complete remains false.\n",
+  "full_port_complete": false,
+  "audit": "All5 new modules independently kernel-checked with exact4339-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4344,
+    "new_targets": 5,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-idle-return-closure-checkpoint.json"
+  }
+}
