@@ -4179,6 +4179,15 @@ coqc -R . ConLeche SourceParallelRuntimeFoundation.v
 coqc -R . ConLeche SourceParallelRuntimeAcquire.v
 coqc -R . ConLeche SourceParallelRuntimeInstall.v
 coqc -R . ConLeche SourceLiveMachineStore.v
+coqc -R . ConLeche SourceLivePendingCoherence.v
+coqc -R . ConLeche SourceLiveCoherencePreservation.v
+coqc -R . ConLeche SourceLiveCoherentTicks.v
+coqc -R . ConLeche SourceParallelRuntimeCoherence.v
+coqc -R . ConLeche SourceLiveCoherentCalls.v
+coqc -R . ConLeche SourceLiveProgramBounds.v
+coqc -R . ConLeche SourceLiveProgramProgress.v
+coqc -R . ConLeche SourceParallelRuntimeLiveProgress.v
+coqc -R . ConLeche SourceParallelRuntimeLiteralLive.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8301,6 +8310,15 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceParallelRuntimeFoundation \
   ConLeche.SourceParallelRuntimeAcquire \
   ConLeche.SourceParallelRuntimeInstall \
-  ConLeche.SourceLiveMachineStore
+  ConLeche.SourceLiveMachineStore \
+  ConLeche.SourceLivePendingCoherence \
+  ConLeche.SourceLiveCoherencePreservation \
+  ConLeche.SourceLiveCoherentTicks \
+  ConLeche.SourceParallelRuntimeCoherence \
+  ConLeche.SourceLiveCoherentCalls \
+  ConLeche.SourceLiveProgramBounds \
+  ConLeche.SourceLiveProgramProgress \
+  ConLeche.SourceParallelRuntimeLiveProgress \
+  ConLeche.SourceParallelRuntimeLiteralLive
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

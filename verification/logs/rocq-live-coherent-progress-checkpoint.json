@@ -1,0 +1,40 @@
+{
+  "recorded_utc": "2026-12-02T03:52:05.195205+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceLivePendingCoherence",
+    "SourceLiveCoherencePreservation",
+    "SourceLiveCoherentTicks",
+    "SourceParallelRuntimeCoherence",
+    "SourceLiveCoherentCalls",
+    "SourceLiveProgramBounds",
+    "SourceLiveProgramProgress",
+    "SourceParallelRuntimeLiveProgress",
+    "SourceParallelRuntimeLiteralLive"
+  ],
+  "files": {
+    "rocq/SourceLivePendingCoherence.v": "e998fbe283545abd08bdc3a55fe77a9a6c57a9ce8ce7c18ce90e4398a81e5780",
+    "rocq/SourceLiveCoherencePreservation.v": "51121d52a371af3c308698dd04966b83d9f881a86a2b896b60629b28aadcf776",
+    "rocq/SourceLiveCoherentTicks.v": "940c09c4d4b8f4e642a90a99c6a930c8606a8c8149553555b4d9195c4d2ac194",
+    "rocq/SourceParallelRuntimeCoherence.v": "58d23642ca88ce339dc7e643fdc9e52881a2e1b9750f3994d6210157d2f1c262",
+    "rocq/SourceLiveCoherentCalls.v": "7ad93064af4de5b4b15443f22e293c14e7fef4e2a4133584ea50f60e888f2a12",
+    "rocq/SourceLiveProgramBounds.v": "f4556002a630f4c75115f68596ba6ff8d81b3f568f45c3a77def347ce6e5930c",
+    "rocq/SourceLiveProgramProgress.v": "346b73e95a45a361f402ad035d0084306f89efbdb4ee75c5d54bf97b3a62636e",
+    "rocq/SourceParallelRuntimeLiveProgress.v": "2280ef82b802eff51242e6c97f99040b4b010baf6f87bd6e634077472c07ad43",
+    "rocq/SourceParallelRuntimeLiteralLive.v": "5559a455c07ebbccd1fc22a9eb25ee8c464eee9e688e131714db7e155f1302e3"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/Stats.lean": "1142d636a799e79f3fd3fba415c49b1c9593bcdcf3fd22308aa809f2e01fdc6b"
+  },
+  "scope": "Pending reference phases now imply the owning actor is waiting on that exact live-array field and index. All actual live instructions and dynamically entered common-runtime calls preserve this invariant from initialized arrays. A running actor is therefore available in every referenced cell. Actual selected and foreign-holder ticks lift into one live-machine trace, so Get/Load/Store finish without an all-cells-full assumption; Get retains its explicit acquisition, duplication and release ticks, and Store retains the actual atomic exchange and returned reply. Every bounded literal live program now has a constructed finite execution, with optional missing Get/Store branches and mandatory in-bounds Load. Its invariant and model derive from the same initialized runtime history. Concrete begin/idle calls and reporting are constructed, and returned report text is derived from the actual separate read replies. This is existence of a finite schedule, not a fairness theorem. The general call theorem is polymorphic in return type; the concrete unit-return and text-return corollaries are separate instantiations, while a single task driver with mixed return values still needs its uniform result encoding. External clock replies, full literal worker/commit/task PCs, source call placement, private statistics/defer/wait, resource and installer re-entry invariants, persistent marking/native heap effects, initialization/stop/exception/cleanup/drain, HOL joins, complete x64 artifact refinement and final fresh recursive audit remain open; full_port_complete remains false.",
+  "acceptance": "Independent audit of all9 additions with exact4121 prior pairs and703 library objects required; final fresh recursive audit remains.",
+  "audit": "All9 new modules independently kernel-checked with exact4121-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4130,
+    "new_targets": 9,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-live-coherent-progress-closure-checkpoint.json"
+  }
+}
