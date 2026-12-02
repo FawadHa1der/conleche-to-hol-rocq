@@ -4384,6 +4384,15 @@ coqc -R . ConLeche SourceParallelReadIdleMutexCalls.v
 coqc -R . ConLeche SourceParallelReadIdlePath.v
 coqc -R . ConLeche SourceSchedulerControlledIdleResume.v
 coqc -R . ConLeche SourceParallelReadIdleResume.v
+coqc -R . ConLeche SourceParallelReadCursorCalls.v
+coqc -R . ConLeche SourceParallelReadCursorLocal.v
+coqc -R . ConLeche SourceParallelReadCursorFresh.v
+coqc -R . ConLeche SourceParallelReadCursorBranch.v
+coqc -R . ConLeche SourceParallelReadPopFramed.v
+coqc -R . ConLeche SourceParallelReadPreludeFramed.v
+coqc -R . ConLeche SourceParallelReadNextReadyCursor.v
+coqc -R . ConLeche SourceParallelReadCursorQueueFrame.v
+coqc -R . ConLeche SourceParallelReadPreludeReady.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8711,6 +8720,15 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceParallelReadIdleMutexCalls \
   ConLeche.SourceParallelReadIdlePath \
   ConLeche.SourceSchedulerControlledIdleResume \
-  ConLeche.SourceParallelReadIdleResume
+  ConLeche.SourceParallelReadIdleResume \
+  ConLeche.SourceParallelReadCursorCalls \
+  ConLeche.SourceParallelReadCursorLocal \
+  ConLeche.SourceParallelReadCursorFresh \
+  ConLeche.SourceParallelReadCursorBranch \
+  ConLeche.SourceParallelReadPopFramed \
+  ConLeche.SourceParallelReadPreludeFramed \
+  ConLeche.SourceParallelReadNextReadyCursor \
+  ConLeche.SourceParallelReadCursorQueueFrame \
+  ConLeche.SourceParallelReadPreludeReady
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."
