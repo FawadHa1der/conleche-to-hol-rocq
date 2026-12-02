@@ -1,0 +1,22 @@
+{
+  "phase": "prelaunch memory check before Popen",
+  "checker_launched": false,
+  "exit_code": 1,
+  "failure": "Actual host free pages below required RSS cap plus 2 GiB floor",
+  "required_prelaunch_actually_free_kib": 3355443,
+  "post_failure_readonly_snapshot": {
+    "host_free_pages": 3818,
+    "host_page_size_bytes": 16384,
+    "host_actually_free_kib": 61088,
+    "host_memory_free_percentage": 71
+  },
+  "helper_sha256": "6607ce4c14a3dc487b76c95c20bdb34994b66d7f6592297dccdbb0142173b151",
+  "proposal_sha256": "83e4cabb6e2ed994012bace4348753ff2b101fb6eb9ba1238d50d240ccd18709",
+  "guards": {
+    "rss_limit_kib": 1258291,
+    "host_actually_free_kib_floor": 2097152,
+    "host_memory_free_percentage_floor": 20,
+    "sampling_seconds": 0.2,
+    "additional_time_limit_seconds": 600
+  }
+}
