@@ -1,0 +1,41 @@
+{
+  "status": "proof-only repair proposed; not compiled",
+  "module": "AguaLInstallDeclGuard",
+  "old_source_sha256": "f28a534cc3f0ec6473b82bf635d3d48382e280aa3d9eed45998190602bc4dfb8",
+  "new_source_sha256": "dc8e5b9b32ac1e33c2be8f89a55a26adc73205f6ce6ad200e2c1dcc4ae6f0cb1",
+  "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLInstallDeclGuard.v",
+  "exact_replacement": {
+    "old": "destruct(eqb(hd(W 0)checked)(W 0))eqn:Zero;cbn[step evalE bind]in Run;[discriminate|].",
+    "new": "destruct(eqb(hd(W 0)checked)(W 0))eqn:Zero;cbn[step evalE evalArgs setLocs setLoc locals hd tl Nat.eqb bind]in Run;[discriminate|]."
+  },
+  "reason": "After reducing the guard branch, expose the next call argument evaluation and local projections before using invoke_locals. No theorem or semantic definition changes.",
+  "statement_and_definitions_identical": true,
+  "preserved_failure": {
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-trace-firstchecks/AguaLInstallDeclGuard-attempt01.json": "fa3bd892540d435bf9de55afb786b4aa999f1e7b6fd58cdc51083bdfdf00b901",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-trace-firstchecks/AguaLInstallDeclGuard-attempt01.log": "74b5da18776299181eea1e17bff37c00aeb6a9b2a2f60c939736ae72fd7a00cf",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-trace-firstchecks/AguaLInstallDeclGuard-attempt01.v": "f28a534cc3f0ec6473b82bf635d3d48382e280aa3d9eed45998190602bc4dfb8",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-trace-firstchecks/prelaunch-observations/AguaLInstallDeclGuard-sample001.json": "7466508d1c8030926e3ed40b69c0c9ecd6b4bba7eab6619c221be5e23056d2df"
+  },
+  "preserved_successful_pairs": {
+    "AguaLInstallFoldNext": {
+      "v": "4f87cc31ce52b649f757ef54da9026fb9b148a61c055ad9e2d9cef867b49a556",
+      "vo": "b6ca942fe94d7a91c3606284b0a8261a249170d3684829969360205cc552bc74"
+    },
+    "AguaLInstallFoldTrace": {
+      "v": "13f601dbd2981ff88786cf014e74dc884d117ae4d2d1e56a234a7a14729d81cb",
+      "vo": "7e8d248401a78450d08cc933d2b90000f767c81038eb429d24b0d47c356475d2"
+    }
+  },
+  "other_source_hashes": {
+    "AguaLInstallFoldNext": "4f87cc31ce52b649f757ef54da9026fb9b148a61c055ad9e2d9cef867b49a556",
+    "AguaLInstallFoldTrace": "13f601dbd2981ff88786cf014e74dc884d117ae4d2d1e56a234a7a14729d81cb",
+    "AguaLInstallFoldOrdered": "f8930760c9be6c80f5a7623f8c605f65c84e810b45291f6dfe938a0c65a28351",
+    "AguaCheckerInstallFoldTrace": "8234039a8255bf92a6b8558acb215f8177b35b344d8bbbc3311a0eff2d331a6d",
+    "AguaCheckerInstallDeclGuard": "a82605da6b54b85be9ee7f4b7364df152a9df8bc7de9d0bdcecf0f7d96574b54",
+    "AguaLInstallStepPrefix": "b0ba82cf119ddbc2d8323edca4e23f0bc6ce17f29436b0ac0327d08a6bacabaa",
+    "AguaCheckerInstallStepPrefix": "25664cbd37d3d5fe36cce8e5fd50836c495e476ed8a320d2650f8d4bf9e36832"
+  },
+  "helper_sha256": "61c8816a42f68a579adb843a421cdb23e18c0370ac9b8106e20e0a9020864918",
+  "original_proposal_sha256": "5a6d6b56e19c7fe121716f73e571c8a228b6c29534c2ea6d539df29bccb0e39c",
+  "full_port_complete": false
+}
