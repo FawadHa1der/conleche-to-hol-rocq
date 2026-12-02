@@ -1,0 +1,33 @@
+{
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceParallelRuntimeCursorCountReady",
+    "SourceSchedulerControlledCursorSkip",
+    "SourceParallelRuntimeControlledSkip",
+    "SourceParallelRuntimeCursorFresh",
+    "SourceParallelRuntimeCursorBranch"
+  ],
+  "files": {
+    "rocq/SourceParallelRuntimeCursorCountReady.v": "3c78f448fc76a83994c99470ca5a3cc8610077671be89f99116d1bc4c4c049a3",
+    "rocq/SourceSchedulerControlledCursorSkip.v": "5e7f62e71bdaa95fd7d6928966e2cc81296f5ba849a751494ffab9d6888abfc2",
+    "rocq/SourceParallelRuntimeControlledSkip.v": "8d8995a58ad0b92189833686d8315aa07cd7fb579196c6555b3a0d1c5ca7332d",
+    "rocq/SourceParallelRuntimeCursorFresh.v": "b7e240f246d8270d852e1ef05946a9a73c9cb0bd8cead06e3d6518a6b6f43f11",
+    "rocq/SourceParallelRuntimeCursorBranch.v": "040fdaf1301519e6dac50698973d7c30a0af137e66c52ccb3cf8a4a84cc52ecb",
+    "verification/logs/rocq-controlled-cursor-branch-native-kernel.py": "dc88ab1839fd16a53ab013fa20e70f010518ed324315c654ec27efd8b9807b29"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "local_build_log": "verification/logs/rocq-controlled-cursor-fresh-firstcheck.log",
+  "scope": "Five modules connect the actual nextReady cursor branch to the common parallel runtime. The original cursor modifyGet operation preserves every dependency counter and caller readiness. A fresh block is followed by the real indexed decrement when the returned index is below the stream length, or by the literal pure cursor increment without a counter call at saturation. The old-block and fresh-block alternatives follow the actual low<high source test, produce the exact selected key and boolean-dependent choice, and derive the updated block including low=n+1 at exhaustion. Constructive completion retains initialized runtime, counter-caller readiness, cursor availability and matching local block as explicit entry conditions. Stop/pop-to-cursor composition, wait/reacquire, full worker task PCs, initialization and epilogue/drain, parser/cached production linkage, and native ISA correspondence remain open. Target-only audit with exact prior dependency reuse; final fresh recursive audit required and full_port_complete remains false.\n",
+  "full_port_complete": false,
+  "audit": "All5 new modules independently kernel-checked with exact4302-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4307,
+    "new_targets": 5,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-controlled-cursor-branch-closure-checkpoint.json"
+  }
+}
