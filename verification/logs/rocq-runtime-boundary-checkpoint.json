@@ -1,0 +1,32 @@
+{
+  "recorded_utc": "2026-12-02T03:03:12.844476+00:00",
+  "status": "target_kernel_audit_passed",
+  "modules": [
+    "SourceParallelRuntimeMachine",
+    "SourceParallelRuntimeLiveCall",
+    "SourceParallelRuntimeReferences",
+    "SourceParallelRuntimeProjection",
+    "SourceParallelRuntimeFoundation"
+  ],
+  "files": {
+    "rocq/SourceParallelRuntimeMachine.v": "130d64bb19dfa1788261443a0d03188258a5af8d445155f1463465b385429593",
+    "rocq/SourceParallelRuntimeLiveCall.v": "b12bbdd7dafcd2e76801e131c4716494390b48ad7e4d3c2bad96d0eadd11aae9",
+    "rocq/SourceParallelRuntimeReferences.v": "0c50eb6b8518ced9c634998da66d42d92fde310485457dbddbcd55286050d123",
+    "rocq/SourceParallelRuntimeProjection.v": "6c72c5aac654f188f0702b3f86359b3bded864c1c135106855c9a42be7591ca8",
+    "rocq/SourceParallelRuntimeFoundation.v": "92d66b9d9e17792736b3af9f6d8cbdc0977c69900bf37e942a8208aed7d09605"
+  },
+  "reviewed_source_hashes": {
+    "upstream-con-leche/ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+  },
+  "scope": "A common dynamic runtime now permits a new live-reference program only after that actor returned from its previous program, retaining every actual reference and the caller state. During a selected live call only foreign actors may enter new live programs; its actual source read/write command trace and return value are derived from the same shared execution. Live reference models and array lengths persist. Stop, self-statistics and commit-counter protocol histories project from this runtime, and actual get/set/modify calls lift back into it while preserving the other shared objects; initialized reference validity is derived, while caller availability and source request selection remain control obligations. Every actual caller instruction and visited record endpoint also projects into the established checker history. Packet provenance and the explicit primitive foundation consequently hold for receipts delivered in this same runtime, with no independent scheduler trace or expected-checking-result premise. The primitive operations/laws and metatheoretic parameters remain explicit. The enclosing literal worker/commit/task PCs must still construct delivery, select successive live/private-reference requests and place the final monitored check. Actor/lane-correct timing, actual live-program progress, complete waiting, installer re-entry and earlier-slot conditions, persistent marking/native heap effects, task/prediction initialization, stop/exception/cleanup/drain, HOL joins, complete x64 artifact refinement and final fresh recursive audit remain open; full_port_complete remains false.",
+  "acceptance": "Independent audit of all5 additions with exact4113 prior pairs and703 library objects required; final fresh recursive audit remains.",
+  "audit": "All5 new modules independently kernel-checked with exact4113-module audited dependency reuse; all four assumption categories empty.",
+  "main_kernel_audit": {
+    "status": "passed",
+    "audit_kind": "target-only with audited dependency reuse",
+    "module_count": 4118,
+    "new_targets": 5,
+    "recursive_base_modules": 3299,
+    "checkpoint": "verification/logs/rocq-runtime-boundary-closure-checkpoint.json"
+  }
+}
