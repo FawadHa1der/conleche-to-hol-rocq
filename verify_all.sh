@@ -20,12 +20,7 @@ echo "=================================================================="
 echo "1/5: Auditing Repository for Unproved Obligations or Extra Axioms"
 echo "=================================================================="
 
-if grep -rnE '\b(Admitted|Axiom|Parameter)\b' "$ROOT_DIR/rocq/"*.v; then
-  echo "ERROR: Found Admitted/Axiom/Parameter in rocq/*.v"
-  exit 1
-else
-  echo "[PASS] Zero Admitted, Axiom, or Parameter declarations in rocq/*.v"
-fi
+python3 "$ROOT_DIR/verification/check_rocq_tokens.py" "$ROOT_DIR/rocq/"*.v
 
 if grep -rnE '\b(new_axiom|mk_thm|CHEAT_TAC)\b' "$ROOT_DIR/hol-light/"*.ml "$ROOT_DIR/con-agua-hol-light/"*.ml; then
   echo "ERROR: Found new_axiom/mk_thm/CHEAT_TAC in hol-light/*.ml or con-agua-hol-light/*.ml"

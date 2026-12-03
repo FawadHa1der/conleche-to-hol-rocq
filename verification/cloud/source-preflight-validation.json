@@ -1,0 +1,59 @@
+{
+  "recorded_utc": "2026-12-03T21:49:26.212713+00:00",
+  "scope": "lexical preflight regression; no compiler/kernel execution",
+  "tests": [
+    {
+      "command": [
+        "python3",
+        "verification/test_check_rocq_tokens.py"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.076s\n\nOK\n"
+    },
+    {
+      "command": [
+        "python3",
+        "verification/emit_rocq_usage.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "Rocq usage matches pinned Main.lean exactly\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "verification/emit_rocq_nat_pins.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "Checked 24 Rocq pin data modules\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "verification/emit_hol_prelude.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "HOL prelude embedding matches the pinned upstream bytes\n",
+      "stderr": ""
+    },
+    {
+      "command": "python3 verification/check_rocq_tokens.py rocq/*.v",
+      "exit_code": 0,
+      "stdout": "[PASS] No Admitted, Axiom, or Parameter tokens outside comments/strings in 8676 Rocq sources\n",
+      "stderr": "",
+      "observed_via_session": 40785
+    }
+  ],
+  "scanner_sha256": "eb92c10bb2233c5dd36796d3477439803778d0d7ff87203725630e83e33294e0",
+  "rocq_lexer_reference": {
+    "url": "https://raw.githubusercontent.com/rocq-prover/rocq/V9.2.0/parsing/cLexer.ml",
+    "sha256": "8ee33a0a1a6bfc88cbcf71e75769e13d6f327a0db86639c50437fe53021a9510",
+    "relevant_lines": "314-365 strings; 404-441 nested comments"
+  },
+  "full_port_complete": false
+}
