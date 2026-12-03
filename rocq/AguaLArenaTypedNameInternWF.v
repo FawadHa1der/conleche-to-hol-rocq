@@ -56,7 +56,7 @@ Proof.
  { intros h[v View];exists v;apply Mono;exact View. }
  assert(Inv:forall h v,nStoreView after h=Some v ->
   nStoreView st h=Some v \/ (h=fresh /\ v=w)).
- { intros h v View;apply n_append_view_inv;[exact Cap|exact View]. }
+ { intros h v View;apply(n_append_view_inv hashes st w h v);[exact Cap|exact View]. }
  assert(DerOld:forall h,NLive st h -> nStoreDerived after h=nStoreDerived st h).
  { intros h Live;apply n_append_derived_old;
    [exact(n_wf_sized_p hashes st rank WF)|exact(n_wf_sized_s hashes st rank WF)|exact Live]. }

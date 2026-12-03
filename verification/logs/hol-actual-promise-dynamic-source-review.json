@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "recorded_date": "2026-12-03",
+  "reviewer": "/root/arena_operation_review",
+  "status": "Independent source review complete; no new substantive control-flow mismatch found. All thirteen targets remain uncompiled and kernel-unverified in this review.",
+  "independence": "The reviewer did not author these thirteen HOL drafts or their cached HOL operational definitions. This review inspected definitions and theorem statements against local pinned Lean source; author-reported static comparisons were not treated as proof execution.",
+  "owned_output": "verification/logs/hol-actual-promise-dynamic-source-review.json",
+  "execution": {
+    "compiler_or_kernel_jobs_run": false,
+    "frozen_sources_modified": false,
+    "proof_closure_observed": false,
+    "hash_method": "SHA256 with Darwin F_NOCACHE (fcntl command 48, value 1) and 65536-byte streaming reads.",
+    "static_source_checks": "All thirteen source hashes and the top theorem quotation match their three frozen checkpoint records. Static counts are 67 definitions, 77 prove scripts, and one datatype. No new_axiom, mk_thm, admit, or sorry token was found outside comments in the thirteen targets. These checks do not establish parsing, typing, proof success, theorem closure, or kernel acceptance."
+  },
+  "checkpoint_sha256": {
+    "verification/logs/hol-actual-promise-infer-body-source-checkpoint.json": "9efae3467ac77494046a36ff03003686cfe46803b52b63b045dae0975a949e6a",
+    "verification/logs/hol-actual-promise-defeq-body-source-checkpoint.json": "7091bcb8d9eb9ffc2ecc06326723ffad7769a923acf605ed3103762242c93d60",
+    "verification/logs/hol-actual-promise-knot-source-checkpoint.json": "9fe7692c806774d36bf0bea20ff4e6034da49b911c46f805323b2a6d371df6ae"
+  },
+  "source_sha256": {
+    "hol-light/source_actual_promise_infer_body_ops.ml": "f0138f289a32fd06597d6c9843b2ed275bc2442f7f9e98271d044a0f0af79819",
+    "hol-light/source_actual_promise_infer_body_loops.ml": "a09269fb01a0fd8fd173ab4b87abb4fdcf406c00561ec63ed3d89b27a0d8278c",
+    "hol-light/source_actual_promise_infer_body_reads.ml": "c14c362a3de69804fd7419968342586443a19e27de941313b5a08d2b48184068",
+    "hol-light/source_actual_promise_infer_body.ml": "e1b24e0d8bf0b5e2d3d1b0b761a1afd26b89851fa817dce825b50edbe043f60f",
+    "hol-light/source_actual_promise_defeq_body_ops.ml": "7a470d5790456ab4008ddaad594f04ca1904100bcdacd54902dee3ee374cf44f",
+    "hol-light/source_actual_promise_defeq_body_fast_prop.ml": "575560aa6f20735c763cade6c3c01fc386a76cc48716002ad55597d18e273bb2",
+    "hol-light/source_actual_promise_defeq_body_structural.ml": "bd2de838a0413aca39176975e9f47818044ecc93f8c97b4a7ae81690eac0d391",
+    "hol-light/source_actual_promise_defeq_body_delta.ml": "7e23fa6e79e76758450093d504eb60b8d008a88dfa148bac98c2e281b9c34235",
+    "hol-light/source_actual_promise_defeq_body_loops.ml": "906df4830fce6b7236600cabcc63fa220ca8d67a75f6b3a7bced418b4ba06a35",
+    "hol-light/source_actual_promise_defeq_body.ml": "b462316ee6a3321d3404d3c220511b755a55df85b2d71106396e2f6a4ea8d4d9",
+    "hol-light/source_actual_promise_knot_calls.ml": "b1f55f7907edf211badad95b56804da2a5f807f8ef1710e74bf9edbbd5463985",
+    "hol-light/source_actual_promise_knot.ml": "09d07ba3d72623a0069e24759fb5eadcc72e20f2145e668c742888bf27b8e577",
+    "hol-light/source_actual_promise_knot_runs.ml": "ca79e34fce779e4d3186615131dafd8a0593304131fee0c371094300095481a7"
+  },
+  "upstream": {
+    "repository": "upstream-con-leche",
+    "head": "e3fd221f1e43826653e210ff725fb2cc3e0d93f0",
+    "source_sha256": {
+      "ConLeche/Cached/CoreC.lean": "f7bdd72ecebd4e80e20b6069dd2b0ff0e0c12d79d2d7341b76f70827c2deccc8",
+      "ConLeche/Cached/StateC.lean": "3572a3df97e104c5e1d8c474d04a23199bca5b517e1014802911c19c5b0ddb04",
+      "ConLeche/Kernel/PropRead.lean": "55eeef2944b8bfb68ed9739224ff186cdc8a172ea3f703b4a12517552032c0aa",
+      "ConLeche/Kernel/FEnv.lean": "dc6d9caa0d5931ff0f66c773ce29d2e9a8955aa34e60bdc6b99852701c4e6294",
+      "ConLeche/Kernel/Core.lean": "d619e0f34e2356fe7bf52211603b441521304fd6f0bfd65ada93fb25d3518264",
+      "ConLeche/Driver/ParInstall.lean": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+    },
+    "reviewed_control": [
+      "CoreC.CoreFnsI/ioView, coreKnotI, memoEI/memoBI",
+      "CoreC.inferSpineI/inferSpineIOI, inferLamsI/inferPisI and leaf/rebuild control, inferBodyI/inferBodyIOI",
+      "CoreC.defeqArgI, quickDefEqI/defeqLamsI, propIrrelI, etaCertI, structEtaCertWithI/structEtaCertI/structUnitCertI",
+      "CoreC.lazyDeltaStepI/lazyDeltaReductionI/lazyDeltaProjReductionI, defeqStuckI/defeqBodyI",
+      "StateC.CheckCM, pure inst1M/instListRevM/abstract1M/abstractRangeM, peelFuelM, enterEager/leaveEager/withEagerMemos",
+      "Kernel.Core.projIndexedStructLike/projMissError and loop-fuel constants",
+      "Kernel.PropRead identity-wrapper, telescope, type/head/proof readers and fast tests",
+      "Kernel.FEnv FBase/FEnv find, table, projection, tower and literal-support read order",
+      "ParInstall.slotChunk thunk/promise creation, as the native correspondence boundary rather than a proved implementation theorem"
+    ]
+  },
+  "comparison_source_sha256": {
+    "hol-light/source_inference.ml": "9c8d2e352861c89a11027ee76b693c30c1733aeea4602f02464ddc53a1a04801",
+    "hol-light/source_actual_cached_knot.ml": "74c5a4a55d62fb7c0f562c61e50770736fca5de4ffa9e83b3d9767e25e9e1941",
+    "hol-light/source_actual_promise_state_composition.ml": "c681de8f677fafc65308e9a57ef999e2e01973f26f55197d6d7f1d21873a6ea3",
+    "hol-light/source_actual_promise_force.ml": "319df2a117b4c734065796620598ea3afff2ca0f2f6bf84af7a527d8802daf4a",
+    "hol-light/source_actual_promise_base_reads.ml": "2b570aec0b36069785960d953b4793074fb2538d4f8076d2ecd302f38e6dcbf4",
+    "hol-light/source_actual_promise_index_reads.ml": "5600925c069fb8571b6d1af2d73b0415425f20db612d9dd6e4985b9881cd0042",
+    "hol-light/source_actual_promise_cached_reads.ml": "d4edc4b9a612ae1a1093161a7b5940bee5f253d75f9e0785d0e624b3a71b95e6",
+    "hol-light/source_actual_promise_core_loop.ml": "0720f21c3c11c14cbc7a2af01d96cd9608836354918683be212c359633bd5724",
+    "hol-light/source_actual_promise_whnf_reads.ml": "d0472559c8227efca75b2f720e29897504b3a5f2184a7092c1252a2d4f3d68e5",
+    "hol-light/source_actual_promise_core_spine.ml": "20b1abaa0cdd60a25f94f59aa043e098940a7b5755877d40cdecaa2663a18c83",
+    "hol-light/source_actual_promise_projection_reads.ml": "ef50e482f4ae7859821c5962c45e8a1ec083ae46b7757423ea04c3e0262fdbde",
+    "hol-light/source_actual_promise_major_reads.ml": "6eef784c89eed5ef0af58787fa9047c055ca47936318086e3a65c2314a90f9da",
+    "hol-light/source_actual_promise_iota_firing.ml": "a08c96df9efca672b38ef0c610eab7821578e1696544fa1f46c51205145d9092",
+    "hol-light/source_cached_calls.ml": "758855de474624d29c5c85776d113e2d5a0fc444885dd3826ca6a317dad4d704",
+    "hol-light/source_cached_control.ml": "6e91df0be3284bb0a1094cc6d84339d916c0b5e6c156531884ad7a33eb7ded17",
+    "hol-light/source_cached_memo_lanes.ml": "8c7ff2998031d763db6c6a7f961a6d21848e2b45a81d51a50afbc46e91807166",
+    "hol-light/source_cached_memo_wrappers.ml": "adaba94dccc358994cd4372fe6e2526ed628c10fb2200063bee55584871c2799",
+    "hol-light/source_cached_inference_operations.ml": "418f1789844c37a20cf4b9604b661491964cc0de611565ce829e01d4a46c7a6c",
+    "hol-light/source_cached_inference_loops.ml": "c45279fa928b58390c13a18fbd3fba664d3da79988dd92d0d3f6651ccd996f71",
+    "hol-light/source_cached_inference_body.ml": "aa9417f6839463a4f97801f82ec30ba3c96301b27d11b231ac748a10f93f71aa",
+    "hol-light/source_cached_comparison_lists.ml": "bef4bdf339b683dd25e552b6b34ca2208497daa3270baed858519a45b7fc2f86",
+    "hol-light/source_cached_lambda_equality.ml": "02c078cdea9c6739ba8a8b61190a982ca940d5d08ba65be3e83b9cd2518876e0",
+    "hol-light/source_cached_quick_equality.ml": "f7c45ab4cdcfe72824e1e1a3b528919ab4a00a6970519d937ba5b6824a97b771",
+    "hol-light/source_cached_eta_equality.ml": "fa838411161dc342293983d39244228e04717e7efeff5a11f9366a7d2da7f7d5",
+    "hol-light/source_cached_structural_equality.ml": "7cc2ec4eb5564f45c0afa4111bfce45a71c81672ff7ba89d3414caee17ef798d",
+    "hol-light/source_cached_proposition_equality.ml": "df87bfd217f17e0507f5334a3ca5961355b24adf8b3c0c28110322194dcf6a64",
+    "hol-light/source_cached_delta_step.ml": "64e3fc45c89e263091f69f90b98836d5aeb526c2ca63d83cf2adbe6d70b1dd8e",
+    "hol-light/source_cached_delta_loops.ml": "046165f215879e641f943f0bc108936482144ca4cef287e79ae4e483a849441f",
+    "hol-light/source_cached_equality_body.ml": "0e4d33ceb2bcea711cda75a3fad73f57a3d4c23b95f57ecd67fabd726be615ab",
+    "hol-light/source_indexed_fast_prop.ml": "e830fd266afbac3b5877a5b0fb4308895bbe36605c0dd20b2becf131f9863cf8",
+    "hol-light/source_lambda.ml": "1361b3a40bf42f09044eb7d0fc0e40aed569ebbd547233250645f430590bb404",
+    "hol-light/source_defeq_body.ml": "58adc3dcec97d96a5818075de2a0f7189928405f4a63056c1726bef3bde09336",
+    "hol-light/source_whnf_loop.ml": "a078ace2df453f2ace6498b49f8f15be47a371ec85695ba03970c6831a1dc93c"
+  },
+  "findings": [
+    {
+      "area": "Six-slot knot and fuel",
+      "result": "No substantive new mismatch found.",
+      "detail": "SourcePromiseCalls retains whnfCore(cheap), whnf, infer, defeq, eager, IO in the cached record's order. SUC fuel uses only previous-fuel ordinary and toEager records. IOView replaces infer with IO and leaves the other five fields unchanged. Zero fuel returns before any memo probe. The independent loop budgets remain 2^62, binder peel remains 16777216, and the PropRead wrapper counter remains 4. Zero binder peel executes its leaf; zero delta/core/whnf counters throw the existing abstract internal error."
+    },
+    {
+      "area": "Full versus IO inference",
+      "result": "No substantive new mismatch found.",
+      "detail": "Full application inference infers the spine head, checks each argument/domain, selects eager equality by the argument expression, and preserves deferred-instantiation grouping. Full lambda/Pi loops check opened domains in order and retain the exact leaf/rebuild operations. Full let checks the type and value before substitution. IO applications omit argument inference/equality; IO lambda omits the domain-sort check; IO Pi stays chained; IO let only substitutes. Other IO branches use the full branch with IO callbacks. The IO refinement omits equality hypotheses because those callbacks are unreachable in these branches."
+    },
+    {
+      "area": "Environment reads and guards",
+      "result": "No substantive new mismatch found.",
+      "detail": "Constant inference retains the initial find even when the later type cache hits. Projection inference performs findProj first, then node-name/arity/levels/fire guards; a miss performs a separate findTable before the conditional indexed-structure and constructor lookups. Table reads retain visible-constant gating and local-table/base fallback. Literal guards remain ordered and short-circuiting. PropRead preserves identity-wrapper recursion, telescope and binder-domain reads, level substitution, and negative-only projection evidence. propIrrel executes notProof(a), notProof(b), isProof(a), isProof(b) only along their source short-circuit paths before slow IO/whnf calls."
+    },
+    {
+      "area": "Equality and ordered force control",
+      "result": "No substantive new mismatch found.",
+      "detail": "Structural eta keeps its separate shape and certificate constructor reads, capability/name/arity/universe guards, and increasing tower-slot traversal. Lazy delta executes both unfoldable-head queries left then right before dispatch; equal-hint fallback performs both successful option-returning unfold calls before inspecting the pair, including the right read when the left returns NONE. Ordinary checker errors still stop bind immediately. Cheap normalization, offsets, guarded native arithmetic, projection fallback to the original pair, string conversion, and stuck eta/unit/slow-proof fallback match the source order. Spine equality retains reversed arguments where the source uses them."
+    },
+    {
+      "area": "Cache and exception flow",
+      "result": "No substantive new mismatch found at the extensional cache representation.",
+      "detail": "Memo hits perform no body or promise query. Misses store into the body-returned cache, preserving recursive writes. Cheap/full whnfCore, infer/IO, and plain/eager memo lanes remain separate. Eager entry uses the previous eager-mode callbacks and the existing enter/leave swap; nested eager calls do not swap. Errors propagate without a successor cache, matching StateT CState CheckM, while force-state endpoints and already-issued ordered commands remain. Instantiation/abstraction operations lifted by these inference bodies are pure upstream wrappers; instListRevM is explicitly not the persistent instListM memo."
+    },
+    {
+      "area": "Actual knot theorem premise scope",
+      "result": "No assumed whole-checker or recursive-callback correctness premise at the top.",
+      "detail": "SOURCE_ACTUAL_PROMISE_KNOT_REFINES universally quantifies fuel/mode/environment/force parameters and concludes source_promiseCallsRefine. Its proposed induction obtains all callback contracts from the smaller-fuel hypothesis at both mode and toEager mode, then applies the body and memo lemmas. CallsRefine is a proof predicate, absent from the operational definitions. The bodies contain explicit dynamic read relations rather than final-snapshot lookup oracles. This validates the intended proof structure, not execution of its tactic scripts."
+    }
+  ],
+  "top_theorem": {
+    "name": "SOURCE_ACTUAL_PROMISE_KNOT_REFINES",
+    "quotation_sha256": "1831b6a878d40983d43c9ca2eb482b62794994d354c7c82ef6961aa3e33396db",
+    "statement": "!fuel mode fe size sync actor.source_promiseCallsRefine size sync (source_actualPromiseKnot fuel mode fe size sync actor) (\\slots.source_actualCachedKnot fuel mode(source_promiseIndex fe slots))",
+    "expanded_scope": "For an initially source_forceGood state and an already completed operational run, the ordered command list is a valid source_forceRun and the whole abstract result equals the same-fuel cached knot at every later final promise snapshot. This includes abstract INL errors and INR(value,whole successor cache).",
+    "original_source_success_corollaries": "SOURCE_ACTUAL_PROMISE_UNARY_RUN/DEFEQ_RUN/EAGER_RUN additionally assume environment/rule/RHS/projection scoping, final-snapshot find/findProj agreement, initial cache validity and input frames. They conclude cache preservation and a successful original pure-knot run at some existential originalFuel. They do not claim same-fuel equality to the original uncached knot or an original-source error theorem."
+  },
+  "substantive_new_draft_issues": [],
+  "scope_limits_and_remaining": [
+    {
+      "id": "unexecuted_proofs",
+      "detail": "All thirteen drafts and required dependencies need actual HOL loading/proof execution, exact exported-theorem closure checks, and kernel/audit acceptance. Their printing of VERIFIED and hyp/frees checks are code intended to run, not observations from this review."
+    },
+    {
+      "id": "inherited_error_abstraction",
+      "detail": "Exact result equality is relative to the existing source_error kind/site representation, not Lean CheckError diagnostic strings. CoreC.lean:1497-1503 distinguishes zero-fuel whnfCore/whnf/infer/defeq messages; CoreC.lean:1321 and 1347 distinguish defeq-loop and lazy-projection-loop exhaustion. The old cached definitions and these drafts use SourceInternal/SourceCoreWhnfLoopFuel for all of them. Other diagnostic strings are likewise abstracted by source_inference.ml. This is inherited, not a newly introduced mismatch; a claim of exact Lean diagnostic preservation would exceed these statements."
+    },
+    {
+      "id": "completed_run_only",
+      "detail": "source_promiseRefines is a forward partial-correctness statement conditional on a completed run and initial force goodness. Neither it nor the knot corollaries establishes that a blocked/panicked force returns, that workers publish, that the scheduler is fair, or that a completed run exists."
+    },
+    {
+      "id": "native_correspondence",
+      "detail": "The new definitions explicitly preserve the modeled read order, but do not prove that native Lean/OCaml/x64 execution generates these traces. Native thunk/promise ownership, scheduling, thread state, pointer sharing, hash-map representation and driver composition remain separate. Extensional map/cache equalities do not prove memory-layout or reference-count behavior."
+    },
+    {
+      "id": "final_environment_obligations",
+      "detail": "The dynamic-to-cached theorem has no universal environment-agreement premise. The further success theorem to the original pure checker does require the explicit final snapshot's constant/projection lookup agreement and scoping/cache/frame invariants. The installer/driver must discharge those premises; they have not disappeared."
+    },
+    {
+      "id": "full_port",
+      "detail": "This review is confined to the thirteen HOL inference/defeq/knot drafts and the inspected control dependencies. It certifies neither the remaining HOL/native endpoint nor parser, inductive, quotient, Rocq, HOL Light, or actual x64 end-to-end completion."
+    }
+  ],
+  "full_port_complete": false
+}

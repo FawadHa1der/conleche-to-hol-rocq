@@ -1,0 +1,673 @@
+{
+  "schema_version": 1,
+  "review_kind": "independent_source_only_review",
+  "reviewer": "/root/hol_full_endpoint_plan",
+  "recorded_utc": "2026-12-03T16:54:20.449348+00:00",
+  "status": "Source contract appears faithful for this Ls interning component; two proof-script blockers require proof-only fixes and fresh compiler/kernel validation.",
+  "authorization_and_activity": {
+    "owned_output": "verification/logs/x64-typed-ls-intern-wf-source-review.json",
+    "source_files_edited": false,
+    "compiler_or_proof_jobs_run": false,
+    "FIFO_writes": false,
+    "process_control_actions": false,
+    "new_memory_policy_reductions": false,
+    "compiler_acceptance_claimed": false,
+    "kernel_acceptance_claimed": false,
+    "full_port_complete": false
+  },
+  "hash_method": "SHA-256 streamed in 1 MiB chunks with Darwin fcntl(fd,48,1) F_NOCACHE on every hashed source. Pinned git blob identities independently computed from blob header and streamed bytes; git ls-tree reads metadata only.",
+  "upstream_reference": {
+    "repository": "https://github.com/leanprover/con-agua",
+    "commit": "25e131275d8e9df910c725eb770326f10a25a04e",
+    "lock_file": {
+      "path": "UPSTREAM.lock.json",
+      "size_bytes": 566,
+      "sha256": "318c0291965398ab20f27dbb1886cd74955d95f683640cdda3c1badcf2922b0c",
+      "git_blob_sha1": "9d5d37296cf77fc2900eb0f2541ef8fb0df50cf0"
+    },
+    "vendored_con_ron_scope": "Source paths are pinned as tracked files of con-agua; no separate checkout identity is inferred.",
+    "files": [
+      {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/vendor/con-ron/ConRon/Arena/Store.lean",
+        "size_bytes": 70074,
+        "sha256": "50debe5495062a876310838a45951f28235ed38cfb048debb836a23506153656",
+        "git_blob_sha1": "25e8899b71cc31089c7cdeb310e29d51cb534d41",
+        "repository_relative_path": "vendor/con-ron/ConRon/Arena/Store.lean",
+        "pinned_git_blob_sha1": "25e8899b71cc31089c7cdeb310e29d51cb534d41",
+        "matches_pinned_blob": true
+      },
+      {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/vendor/con-ron/ConRon/Arena/WF.lean",
+        "size_bytes": 25866,
+        "sha256": "05bb9b1316f924ceb8fa78273b19d668f873bf234d983c7034be2da8fe2e265d",
+        "git_blob_sha1": "5fb0f45967f23fe5205ad76ae397cdc12e63545e",
+        "repository_relative_path": "vendor/con-ron/ConRon/Arena/WF.lean",
+        "pinned_git_blob_sha1": "5fb0f45967f23fe5205ad76ae397cdc12e63545e",
+        "matches_pinned_blob": true
+      },
+      {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/vendor/con-ron/ConRon/Arena/WFProofs.lean",
+        "size_bytes": 328747,
+        "sha256": "569ba729db56f67f1cf5a56d6c4a2b042f6b7172b10f0e32e0e00551345e57d9",
+        "git_blob_sha1": "5ca3945c7c2a5be75cf0b1dbe73cad0874ead0d4",
+        "repository_relative_path": "vendor/con-ron/ConRon/Arena/WFProofs.lean",
+        "pinned_git_blob_sha1": "5ca3945c7c2a5be75cf0b1dbe73cad0874ead0d4",
+        "matches_pinned_blob": true
+      },
+      {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/vendor/con-ron/ConRon/Arena/Monad.lean",
+        "size_bytes": 37633,
+        "sha256": "f3a88164ac9102cc4d057eba639489c2ed407d9d2e96f1e2eaab592d0340f8ff",
+        "git_blob_sha1": "10ea7b62b1054c9504447e3149df6f95261af8c7",
+        "repository_relative_path": "vendor/con-ron/ConRon/Arena/Monad.lean",
+        "pinned_git_blob_sha1": "10ea7b62b1054c9504447e3149df6f95261af8c7",
+        "matches_pinned_blob": true
+      },
+      {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Arena/StrLit.lean",
+        "size_bytes": 14315,
+        "sha256": "bd1c2cc0a401591097a15d3ea4d8c0be5ceb3cdf726209ed890097a766276fcb",
+        "git_blob_sha1": "373ea497338ea9a475faa6f8320e2e68b35ceada",
+        "repository_relative_path": "ConAgua/Arena/StrLit.lean",
+        "pinned_git_blob_sha1": "373ea497338ea9a475faa6f8320e2e68b35ceada",
+        "matches_pinned_blob": true
+      }
+    ]
+  },
+  "frozen_drafts": [
+    {
+      "path": "rocq/AguaLArenaTypedLsInternWFTables.v",
+      "size_bytes": 12817,
+      "sha256": "2a301e910f9c99167b0c1b0f9a4a8338e668ee13c830bbcc54ed21d61cf124fb",
+      "git_blob_sha1": "9febfa97a02cfbbf7261fa93d267d8023872494d",
+      "expected_sha256": "2a301e910f9c99167b0c1b0f9a4a8338e668ee13c830bbcc54ed21d61cf124fb",
+      "matches_frozen_hash": true,
+      "declarations": [
+        {
+          "name": "lsi_nth_append",
+          "line": 18,
+          "statement_sha256_utf8_exact_rstrip": "42a7e6ef0a5b68d9e47f0e072fb732db1e0c447903fceb947446d7545c7e62cf"
+        },
+        {
+          "name": "lsi_nth_end",
+          "line": 25,
+          "statement_sha256_utf8_exact_rstrip": "0462c5814018939548d99cbe0e1d2bf8d24008cc75a38f1d1aae5dc08e76dfbd"
+        },
+        {
+          "name": "lsi_nth_append_old",
+          "line": 27,
+          "statement_sha256_utf8_exact_rstrip": "11335af0fe0474bfe3211b1dc23fc38108d39641a2d82f9c84964346f2e299d5"
+        },
+        {
+          "name": "lsi_nth_append_new",
+          "line": 33,
+          "statement_sha256_utf8_exact_rstrip": "91dcce167c25696fa620e4135da3a8a93d57d188c8560a54dedccef1f0dbe1b2"
+        },
+        {
+          "name": "lsi_table_push_view",
+          "line": 38,
+          "statement_sha256_utf8_exact_rstrip": "b77c9714d049a9e44d228464dfa536ebcd13820de12261a3a5fff3746cdd4f99"
+        },
+        {
+          "name": "lsi_table_push_inv",
+          "line": 45,
+          "statement_sha256_utf8_exact_rstrip": "22a6cc8ec11ad984b6aa637ae979c32cc835267cc3bd12c263d64d7c01bdca8c"
+        },
+        {
+          "name": "lsi_table_narrow",
+          "line": 53,
+          "statement_sha256_utf8_exact_rstrip": "4e2e98cf1f60f4f78d43c007dee9b8a0537ebf2e8e18d2d9dfe10043eeda3265"
+        },
+        {
+          "name": "lsi_fresh_fields",
+          "line": 59,
+          "statement_sha256_utf8_exact_rstrip": "a7ef2249e2b85693ca0e95559d96a1e2ade570208e77f88ac5fb82d1de4edc6b"
+        },
+        {
+          "name": "lsi_fresh_at_new",
+          "line": 66,
+          "statement_sha256_utf8_exact_rstrip": "8d0f50bdd7e2ac0c34f20756c698d78b29e233c88ec32bb80fafc35188109941"
+        },
+        {
+          "name": "lsi_tier_persistent",
+          "line": 72,
+          "statement_sha256_utf8_exact_rstrip": "a93a8f71a86d3a35b07748076c143dab325dfc3dfe7b6725d99417abd564b0ff"
+        },
+        {
+          "name": "lsi_at_new_handle",
+          "line": 77,
+          "statement_sha256_utf8_exact_rstrip": "975512be4a646e250aa0a73c6d882769334058a43f60a68612a4b6bba1b077a6"
+        },
+        {
+          "name": "lsi_table_derived_old",
+          "line": 93,
+          "statement_sha256_utf8_exact_rstrip": "ea1cf204548f194396765e148cab59e44c7fe39599d8955be16888db1ea9b278"
+        },
+        {
+          "name": "lsi_table_derived_new",
+          "line": 100,
+          "statement_sha256_utf8_exact_rstrip": "9bc1e1cfc27932a424d12e7bb85728a2084ee7396527e1c7e060b6d235d99e77"
+        },
+        {
+          "name": "lsi_table_sized_push",
+          "line": 111,
+          "statement_sha256_utf8_exact_rstrip": "f2f7ecc46cde5c038e4820a1cd8b6b01f8b92711270d4b08eed5ea09bce7e22e"
+        },
+        {
+          "name": "lsi_table_cap_push",
+          "line": 116,
+          "statement_sha256_utf8_exact_rstrip": "e362b9d0721e6a1c2a3273febf18cd1fe6e2bb74df2a063076dce99e779397c8"
+        },
+        {
+          "name": "lsi_intern_find",
+          "line": 132,
+          "statement_sha256_utf8_exact_rstrip": "b5e380781ed16a0701758ce5687aab746a2301dcc63105a10b08f78fd412c56c"
+        },
+        {
+          "name": "lsi_fresh_pers",
+          "line": 139,
+          "statement_sha256_utf8_exact_rstrip": "88bd5772335503c9a4455021f5b5d26d41e6a2040664ce36336a6be2d26fb154"
+        },
+        {
+          "name": "lsi_append_new_view",
+          "line": 145,
+          "statement_sha256_utf8_exact_rstrip": "32dc086f4c2212f33a3d33794d42f5c3b95ab9cfee8e1ac30bb5193e2ea28ee1"
+        },
+        {
+          "name": "lsi_append_mono",
+          "line": 155,
+          "statement_sha256_utf8_exact_rstrip": "cbdaf86abf104fb390edfd47b773c280d37b07efa589f870952f413488216244"
+        },
+        {
+          "name": "lsi_append_inv",
+          "line": 162,
+          "statement_sha256_utf8_exact_rstrip": "9edf2cc7e0b16290442da72ff8d70476bee67f06322297b46d534795ef13357b"
+        },
+        {
+          "name": "lsi_append_derived_old",
+          "line": 186,
+          "statement_sha256_utf8_exact_rstrip": "1fdf25bcaad690582876e8c2e53f5704025610bab1ea5fd46df9968cd1e581a5"
+        },
+        {
+          "name": "lsi_append_derived_new",
+          "line": 194,
+          "statement_sha256_utf8_exact_rstrip": "bc5570453a94cfd098a5fb529106defc2485625da1a6653e65d88b82c77e20f4"
+        },
+        {
+          "name": "lsi_append_der_view",
+          "line": 207,
+          "statement_sha256_utf8_exact_rstrip": "703b74774ab907853bbc3b2fb62cc32ae6027e937348d685a465c26c5efea1c0"
+        },
+        {
+          "name": "lsi_append_find_p",
+          "line": 210,
+          "statement_sha256_utf8_exact_rstrip": "b8c38cee5bdd2b859336693edc71213df88354e049ecd24046aceeae35765e23"
+        },
+        {
+          "name": "lsi_append_find_s",
+          "line": 218,
+          "statement_sha256_utf8_exact_rstrip": "e5d00af99b7f4af1a745f464004160c89a0cddff9bee68eee0a290b549eceaad"
+        }
+      ],
+      "draft_proof_count": 25,
+      "draft_qed_count": 25,
+      "source_hole_scan": {
+        "pattern": "\\b(?:Admitted|admit|Axiom|Parameter|Abort)\\b",
+        "matches": [],
+        "not_an_axiom_audit": true
+      },
+      "reviewed_immutable_snapshot": "verification/logs/x64-typed-ls-intern-wf-originals/AguaLArenaTypedLsInternWFTables.v",
+      "immutable_snapshot_sha256": "2a301e910f9c99167b0c1b0f9a4a8338e668ee13c830bbcc54ed21d61cf124fb"
+    },
+    {
+      "path": "rocq/AguaLArenaTypedLsInternWF.v",
+      "size_bytes": 11760,
+      "sha256": "66640977c694fc46caa439da99109e4f8acbb10397db8a203565b755234d0526",
+      "git_blob_sha1": "79c61419d76efb5c8c6229c9ec0419693f95746f",
+      "expected_sha256": "66640977c694fc46caa439da99109e4f8acbb10397db8a203565b755234d0526",
+      "matches_frozen_hash": true,
+      "declarations": [
+        {
+          "name": "lsi_closed_child_persistent",
+          "line": 29,
+          "statement_sha256_utf8_exact_rstrip": "78e1971e5f826c454795b15f5a0e4e3da9493549b19d0da3890baf1d80419430"
+        },
+        {
+          "name": "lsi_append_wf",
+          "line": 38,
+          "statement_sha256_utf8_exact_rstrip": "037e11d5f1f398130d30661a9165e29e4a51e5437af684b4c4f5725c2ba0d92d"
+        },
+        {
+          "name": "lsi_miss_tables",
+          "line": 129,
+          "statement_sha256_utf8_exact_rstrip": "0262deb7b6e1e498e8d5f6c06fef2c1cddd67ce3b0388ea78b92d2a769e419ea"
+        },
+        {
+          "name": "lsi_intern_wf_view",
+          "line": 139,
+          "statement_sha256_utf8_exact_rstrip": "a36aa1c48992866f179d46e33d8008387f0f5bd6f404e5f33b1784bf51b80b12"
+        },
+        {
+          "name": "lsi_checked_result",
+          "line": 150,
+          "statement_sha256_utf8_exact_rstrip": "d87ff1c8450545cfce7c738257df977136ccfcaccf56498d74f1aafc1672ac29"
+        },
+        {
+          "name": "lsi_checked_spec",
+          "line": 164,
+          "statement_sha256_utf8_exact_rstrip": "fff4568196205229d8a7a4df7c21316b81e9567631419ad25718e610baf522ad"
+        },
+        {
+          "name": "lsi_checked_wf",
+          "line": 189,
+          "statement_sha256_utf8_exact_rstrip": "96e485c74b7466d8071783478ff878780a4c27778605fe7a850488acde2f5bb6"
+        }
+      ],
+      "draft_proof_count": 7,
+      "draft_qed_count": 7,
+      "source_hole_scan": {
+        "pattern": "\\b(?:Admitted|admit|Axiom|Parameter|Abort)\\b",
+        "matches": [],
+        "not_an_axiom_audit": true
+      },
+      "reviewed_immutable_snapshot": "verification/logs/x64-typed-ls-intern-wf-originals/AguaLArenaTypedLsInternWF.v",
+      "immutable_snapshot_sha256": "66640977c694fc46caa439da99109e4f8acbb10397db8a203565b755234d0526"
+    },
+    {
+      "path": "rocq/AguaLArenaTypedLsInternWFState.v",
+      "size_bytes": 6658,
+      "sha256": "4063f2b1a374ffe369d1c2a44ea9c6a8656bc53cb3f4dde198d095690d4e7798",
+      "git_blob_sha1": "dc736c9b058c1815c69f37b1981f0e03b9c42e6e",
+      "expected_sha256": "4063f2b1a374ffe369d1c2a44ea9c6a8656bc53cb3f4dde198d095690d4e7798",
+      "matches_frozen_hash": true,
+      "declarations": [
+        {
+          "name": "intern_ls_node_wf_spec",
+          "line": 34,
+          "statement_sha256_utf8_exact_rstrip": "ab7c3a413cf26b38c1949e48ee77001fc740509926e8bfc117704fd381068c5d"
+        },
+        {
+          "name": "str_ls1_loaded",
+          "line": 50,
+          "statement_sha256_utf8_exact_rstrip": "bce323fee2aeb1de34fea1970964f8e345a15824ffef4c12be8e363c4e0abce6"
+        }
+      ],
+      "draft_proof_count": 2,
+      "draft_qed_count": 2,
+      "source_hole_scan": {
+        "pattern": "\\b(?:Admitted|admit|Axiom|Parameter|Abort)\\b",
+        "matches": [],
+        "not_an_axiom_audit": true
+      },
+      "reviewed_immutable_snapshot": "verification/logs/x64-typed-ls-intern-wf-originals/AguaLArenaTypedLsInternWFState.v",
+      "immutable_snapshot_sha256": "4063f2b1a374ffe369d1c2a44ea9c6a8656bc53cb3f4dde198d095690d4e7798"
+    }
+  ],
+  "inspected_dependency_snapshots": [
+    {
+      "path": "rocq/AguaLArenaHandle.v",
+      "size_bytes": 3170,
+      "sha256": "3b4a7f3531e81f470c372578c7ea27806cbbd3639f182d1c07f5bde6f8ca3729",
+      "git_blob_sha1": "54c555af67b3d3b36c0ecf9e014376ed2fd3de0a"
+    },
+    {
+      "path": "rocq/AguaLArenaHandleFields.v",
+      "size_bytes": 3360,
+      "sha256": "24caaa51a63fe313e09968c5968c8adb37a990d36b0432f943a8f2437e2c0775",
+      "git_blob_sha1": "924ce669d9cec3ee6029c33b2a91815df3f3f448"
+    },
+    {
+      "path": "rocq/AguaLArenaHandleEta.v",
+      "size_bytes": 2303,
+      "sha256": "2e8c6dc006bafd08e97a7c4d607e748618c7a403e390cb2ff408780399837b45",
+      "git_blob_sha1": "d0596994b60154084bcd40af585f94273697adc9"
+    },
+    {
+      "path": "rocq/AguaLArenaTable.v",
+      "size_bytes": 2997,
+      "sha256": "1f403eb3421219edb5ae572b286111b5ef915f0fd242c1a56c1aefb022ef8fbc",
+      "git_blob_sha1": "f49f4fdcf44cd8750d783a789c5a1db10c339c45"
+    },
+    {
+      "path": "rocq/AguaLArenaUniverseListTypedIntern.v",
+      "size_bytes": 5738,
+      "sha256": "f1c2bb6f98f59fd52d664f7afb2abfa46531057eb09d4753f8c1aba7ba83e1c2",
+      "git_blob_sha1": "f0b4803a73d10cda20a488c5557e70cf2f14475b"
+    },
+    {
+      "path": "rocq/AguaLArenaTypedNameLevelStore.v",
+      "size_bytes": 10879,
+      "sha256": "148705f4bbf6c9225417c20fc00a66a1133bce96f1166a6689f09b27ec58f28b",
+      "git_blob_sha1": "cb5d2cbdaf753a1191182d0a6f4c3983c22fdde5"
+    },
+    {
+      "path": "rocq/AguaLArenaTypedNameOperations.v",
+      "size_bytes": 6735,
+      "sha256": "55b7e04258f7d3fe0bcb160da8823f08f81168ee19a1102a93819bf13106aae0",
+      "git_blob_sha1": "a88287308d6d697a0f970486f69de350735d4a75"
+    },
+    {
+      "path": "rocq/AguaLArenaTypedLevelDenotation.v",
+      "size_bytes": 12437,
+      "sha256": "3aaed1f422eb511b7e5d82ce64699054b22a795edbf64ff1c263ad29303e375e",
+      "git_blob_sha1": "9301170b677dd360c3d5d3666f9b65bf7fd420c4"
+    },
+    {
+      "path": "rocq/AguaLArenaTypedLevelRank.v",
+      "size_bytes": 18431,
+      "sha256": "1b85308db3dd831e427be8eeec4406e505df362abcbb965f3e9fa4b17d1263bf",
+      "git_blob_sha1": "d06baac8cc06694e6d448d92ab442fd58e892ac8"
+    },
+    {
+      "path": "rocq/AguaLArenaTypedLevelWF.v",
+      "size_bytes": 12707,
+      "sha256": "f47f0c297aa4eb1e8f43711e3c8766e41569e21b6a8eaf7c199b382f9420435f",
+      "git_blob_sha1": "3b4dd3dceab7305fd8f45e8ee8a1480af212c2f0"
+    },
+    {
+      "path": "rocq/AguaLArenaTypedLevelWFProjection.v",
+      "size_bytes": 9563,
+      "sha256": "1098054b134c707eb903e5a24190613f80ca09e49baca516660b24e2b3a98faa",
+      "git_blob_sha1": "549ffbba650620694b1f159eacbdd4fb2c353d58"
+    },
+    {
+      "path": "rocq/AguaLArenaTypedLsStore.v",
+      "size_bytes": 16381,
+      "sha256": "fc23512f8b15e9865d21f0d69a2098ea5fd85fb38fa9ce5ac27cf56c693f324f",
+      "git_blob_sha1": "a49b35a511d3c7cf8db554375c3bda6ee716e100"
+    },
+    {
+      "path": "rocq/AguaLArenaTypedLsDenotation.v",
+      "size_bytes": 10207,
+      "sha256": "b195df877bc469839c78f20a236e80eada48b1bbaae075e05599919f60e8a7d0",
+      "git_blob_sha1": "2409dcd980b665929c73a74d5b245d685b1eadc3"
+    },
+    {
+      "path": "rocq/AguaLArenaTypedLsRank.v",
+      "size_bytes": 7415,
+      "sha256": "004c267b38770e1135bcd0dbee1e8bbb674cede85c9dbbd89ea4ff23448c5e85",
+      "git_blob_sha1": "be6c1fc0f35525dccd32a0f75d65dc5b253d82e2"
+    },
+    {
+      "path": "rocq/AguaLArenaTypedLsWF.v",
+      "size_bytes": 13823,
+      "sha256": "9f8cbd1ec188ef0f459510a05516a645caf496796daf49dcfd313d69d903f8bc",
+      "git_blob_sha1": "8d142c9760b98029b7bafde5b53898015b7b5515"
+    },
+    {
+      "path": "rocq/AguaLArenaTypedState.v",
+      "size_bytes": 6754,
+      "sha256": "6aae90ee6416a94e2f25247cfa6132c9f7cfb5508e3a45ab52adfbe93229c9ba",
+      "git_blob_sha1": "4c3de72838c3a24a5a806b70cef7751c3de90739"
+    },
+    {
+      "path": "rocq/AguaLStrLs1ConcreteDenotation.v",
+      "size_bytes": 9508,
+      "sha256": "dabc56642159057c62b91504031da81386c8b43666e125bcee1dbcf28cbbdb45",
+      "git_blob_sha1": "76a9f9b0f0d38713279bb718e214aafe5a7b8498"
+    },
+    {
+      "path": "rocq/AguaLStrLs1ArenaState.v",
+      "size_bytes": 7740,
+      "sha256": "f36f2f227674e506e7a2cdd42848d3cb20f15bbaf8541edb34a47c44e4eb1f0c",
+      "git_blob_sha1": "7c16e0d90e151d6b5c27842304b6e02c1013bf1a"
+    },
+    {
+      "path": "rocq/AguaLInternLsPhysicalMeaning.v",
+      "size_bytes": 4517,
+      "sha256": "e657d7806d471d629cb228870b4ae7f1e02933ac442616ada8a1a42fc46cc114",
+      "git_blob_sha1": "4f81dd23597d976aa9ae77db404eae26531cd8be"
+    }
+  ],
+  "findings": [
+    {
+      "id": "LSI-PROOF-001",
+      "severity": "blocking_before_acceptance",
+      "kind": "proof_syntax",
+      "path": "rocq/AguaLArenaTypedLsInternWF.v",
+      "line": 161,
+      "theorem": "lsi_checked_result",
+      "observed_source": "intro _;apply Z.ltb_lt in Room;exact Room.",
+      "analysis": "The singular intro tactic expects an identifier (or no argument), not the anonymous introduction pattern. The draft needs the plural intros form for this discarded miss premise. This is a source-level diagnosis; no compiler failure is claimed to have been observed by this reviewer.",
+      "minimal_proof_only_fix": "intros _;apply Z.ltb_lt in Room;exact Room.",
+      "statement_change_required": false,
+      "discovered_by": "Root reported the site; independently confirmed in frozen source."
+    },
+    {
+      "id": "LSI-PROOF-002",
+      "severity": "blocking_before_acceptance",
+      "kind": "likely_elaboration_failure",
+      "path": "rocq/AguaLArenaTypedLsInternWF.v",
+      "line": 50,
+      "theorem": "lsi_append_wf",
+      "observed_source": "intros h v View;apply lsi_append_inv;[exact Cap|exact View].",
+      "analysis": "lsi_append_inv has an explicit mixHash parameter occurring only in the premises, not in its conclusion. Plain apply cannot infer that parameter from the disjunction goal. The available View already has the required lsiAppend(nameMixHash hashes) state, so the proof can use that exact instance without adding a premise.",
+      "dependency": "rocq/AguaLArenaTypedLsInternWFTables.v:162-164",
+      "minimal_proof_only_fix": "intros h v View;exact(lsi_append_inv(nameMixHash hashes)st key h v Cap View).",
+      "statement_change_required": false,
+      "discovered_by": "Root raised the possible issue; independently checked parameter occurrence and local context."
+    }
+  ],
+  "checked_non_findings": [
+    {
+      "topic": "lDenoteList name visibility",
+      "status": "no_missing_import_found",
+      "evidence": [
+        "rocq/AguaLArenaTypedLsDenotation.v:39 defines lDenoteList inside the imported module.",
+        "rocq/AguaLArenaTypedLsInternWF.v:14,19 directly Require and Import AguaLArenaTypedLsDenotation."
+      ],
+      "analysis": "The suspected LevelDenotation import omission is not a blocker for lDenoteList; that identifier belongs to LsDenotation."
+    },
+    {
+      "topic": "Full invariant",
+      "status": "no_weakened_invariant_found",
+      "analysis": "The goal is the existing 12-field LsWF hashes and not upstream LsWF-prime. Freshness, both directions of both cons/view laws, both caps, full derived equality, scratch emptiness and synchronization remain included."
+    },
+    {
+      "topic": "Semantic oracle or assumed correct returned handle",
+      "status": "none_added_in_reviewed_statements",
+      "analysis": "LsViewOK asks only that input child handles are live. Output view and derived/canonical meaning are derived; neither is a premise of the new checked or AM theorem."
+    },
+    {
+      "topic": "Helper handle lemmas",
+      "status": "signatures_match_source_use",
+      "analysis": "narrow_fields and handle_fields_ext retain shape/tag/tier/index; lsi_at_new_handle also uses index nonnegativity before Z2Nat.id. The capacity bound keeps fresh narrow index below 2^26. No wide/tag-four collision was discarded."
+    }
+  ],
+  "full_invariant_mapping": [
+    {
+      "upstream_field": "ls",
+      "rocq_field": "ls_wf_levels",
+      "definition_line": 45,
+      "proof_site": "WF:63",
+      "review": "Full nested LStoreWF hashes is preserved literally; nested NStoreWF and hash primitives are not replaced."
+    },
+    {
+      "upstream_field": "lchildOK",
+      "rocq_field": "ls_wf_children",
+      "definition_line": 46,
+      "proof_site": "WF:64-68",
+      "review": "Old children use original WF; new children use LsViewOK; persistent lifetime follows from closed nested view and sync."
+    },
+    {
+      "upstream_field": "consP",
+      "rocq_field": "ls_wf_cons_p",
+      "definition_line": 48,
+      "proof_site": "WF:69-86",
+      "review": "Both directions retained; new/old cases use exact append inversion and persistent miss."
+    },
+    {
+      "upstream_field": "consS",
+      "rocq_field": "ls_wf_cons_s",
+      "definition_line": 50,
+      "proof_site": "WF:87-104",
+      "review": "Both directions retained including closed scratch case; selected scratch table uses exact find_push."
+    },
+    {
+      "upstream_field": "fresh",
+      "rocq_field": "ls_wf_fresh",
+      "definition_line": 52,
+      "proof_site": "WF:105-109",
+      "review": "Scratch hits still imply persistent miss; new scratch node uses MissP; closed scratch uses emptiness."
+    },
+    {
+      "upstream_field": "derExact",
+      "rocq_field": "ls_wf_der_exact",
+      "definition_line": 53,
+      "proof_site": "WF:110-115",
+      "review": "Full LDer equality, including hash and hasParam, from aligned old derived columns and exact new derived value."
+    },
+    {
+      "upstream_field": "sizedP",
+      "rocq_field": "ls_wf_sized_p",
+      "definition_line": 55,
+      "proof_site": "WF:116-117",
+      "review": "Push appends both node and derived columns."
+    },
+    {
+      "upstream_field": "sizedS",
+      "rocq_field": "ls_wf_sized_s",
+      "definition_line": 56,
+      "proof_site": "WF:118-119",
+      "review": "Same exact column-length invariant for scratch."
+    },
+    {
+      "upstream_field": "capP",
+      "rocq_field": "ls_wf_cap_p",
+      "definition_line": 57,
+      "proof_site": "WF:120-121",
+      "review": "Strict room before append becomes non-strict cap after append."
+    },
+    {
+      "upstream_field": "capS",
+      "rocq_field": "ls_wf_cap_s",
+      "definition_line": 58,
+      "proof_site": "WF:122-123",
+      "review": "Same bound for scratch."
+    },
+    {
+      "upstream_field": "scrOff",
+      "rocq_field": "ls_wf_scratch_off",
+      "definition_line": 59,
+      "proof_site": "WF:124-125",
+      "review": "Disabled scratch remains the actual empty table."
+    },
+    {
+      "upstream_field": "sync",
+      "rocq_field": "ls_wf_sync",
+      "definition_line": 60,
+      "proof_site": "WF:126",
+      "review": "List and nested-level scratch modes remain equal."
+    }
+  ],
+  "lookup_before_capacity": {
+    "source_sites": [
+      "../upstream-con-agua/vendor/con-ron/ConRon/Arena/Monad.lean:503-518",
+      "rocq/AguaLArenaTypedLsStore.v:98-106",
+      "rocq/AguaLArenaTypedState.v:53-62"
+    ],
+    "cases": [
+      {
+        "case": "persistent_hit",
+        "behavior": "Return existing handle/state before capacity is inspected."
+      },
+      {
+        "case": "scratch_hit_when_enabled",
+        "behavior": "Return existing scratch handle/state before capacity is inspected; persistent tier is probed first."
+      },
+      {
+        "case": "miss_with_room",
+        "behavior": "Append actual key and computed LDer to selected tier; return exact freshListHandle for its old length."
+      },
+      {
+        "case": "miss_without_room",
+        "behavior": "Checked store returns None and actual AM returns Native level-list array full; successful-result theorem does not assert success for this case."
+      },
+      {
+        "case": "scratch_disabled",
+        "behavior": "Scratch is not probed; full WF supplies actual empty scratch and nested-mode synchronization."
+      }
+    ],
+    "capacity_premise": "LsInternCapacity st key := lsStoreFind st key=None -> lsStoreCapOK st key. It is derived from checked success. It does not rule out full-table hits.",
+    "raw_interner_scope": "Raw-intern refinement uses miss-only room; this is sufficient because hit branches preserve state. Upstream raw LsStore.intern_spec uses the stronger unconditional capOK premise."
+  },
+  "real_AM_composition": {
+    "new_theorem": "AguaLArenaTypedLsInternWFState.intern_ls_node_wf_spec",
+    "exact_input_operation": "internLsNode(nameMixHash hashes)key a=ArenaOK(h,a')",
+    "bridge": [
+      "AguaLStrLs1ConcreteDenotation.arena_intern_checked at rocq/AguaLStrLs1ConcreteDenotation.v:71-79",
+      "AguaLArenaTypedState.intern_ls_node_checked at rocq/AguaLArenaTypedState.v:68-73",
+      "AguaLArenaTypedLsInternWF.lsi_checked_spec at rocq/AguaLArenaTypedLsInternWF.v:164-187"
+    ],
+    "state": "arenaLists and arenaLevels are projections from the real AState/EStore. The theorem does not introduce a surrogate state or substitute a separate interner.",
+    "result": "Full post-LsWF, exact view, full derived record, canonical total denotation, all old views/live meanings, unchanged nested levels and list scratch mode."
+  },
+  "physical_singleton_composition": {
+    "new_theorem": "AguaLArenaTypedLsInternWFState.str_ls1_loaded",
+    "input_execution": "invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel) \"str_ls1\" [value] s = Ok(values,final)",
+    "derived_from_full_WF": [
+      "A nested LWFAt witness and LRankAt establish canonical lDenote totality for the live input.",
+      "l_wf_leaf_flags derives LevelLeafFlags.",
+      "l_wf_name_level_invariant combines full nested WF with actual NameStores and LevelStores."
+    ],
+    "same_execution_bridge": "AguaLStrLs1ConcreteDenotation.loaded supplies real AM success, physical singleton, typed view, canonical memory meaning and frame/pool properties from the same Run. The new lsi_checked_spec supplies full post-LsWF and derived record. Its destruct pattern matches the existing theorem conjunct order.",
+    "remaining_explicit_premises": [
+      "Full pre-LsWF",
+      "PoolOK",
+      "NamePoolBounded",
+      "UniverseListPoolBounded",
+      "Actual physical NameStores",
+      "Actual physical LevelStores",
+      "ListStoreColumns",
+      "NStoreNumbersFit",
+      "Input handle-word range",
+      "Input LLive",
+      "Successful pinned L interpreter invocation"
+    ],
+    "retained_conclusions": [
+      "Physical singleton view Some[value]",
+      "Typed singleton view of decode value",
+      "Full post-LsWF",
+      "Exact full LDer",
+      "Canonical lsDenote Some[level]",
+      "Memory readback at canonicalNameFuel/canonicalLevelFuel",
+      "Old live denotation equality",
+      "LsStep and memo/level frame",
+      "Pool/bounds/CoreStackKept"
+    ],
+    "not_claimed": [
+      "Unconditional termination or success",
+      "Establishment of representation premises for every reachable machine state",
+      "Full EStore/CoreS preservation",
+      "Source String/hash primitive realization",
+      "L-to-native/x64 compiler correctness or actual hardware execution"
+    ]
+  },
+  "acceptance_requirements": [
+    "Root may apply only the two proof-script repairs after retaining frozen originals; record fresh source hashes and keep statement hashes unchanged.",
+    "Compile Tables, WF, WFState in order after the preceding dependency batch is accepted, under existing resource guards and serial execution.",
+    "Run fresh kernel checks and assumption audits for the new exported results and retained dependency chain. Print Assumptions commands in drafts are not executed acceptance evidence.",
+    "Any further elaboration failure must be repaired without weakening full LsWF, child liveness, physical representation premises, or original operation semantics."
+  ],
+  "review_limits": [
+    "Source-only independent review cannot certify proof elaboration or kernel acceptance.",
+    "The dependency hashes capture inspected source bytes; this review does not independently kernel-replay those dependencies.",
+    "No native process liveness, accepted checkpoint replay, executable correctness or end-to-end project completeness is inferred."
+  ],
+  "immutability": {
+    "frozen_drafts_unchanged_at_write": true,
+    "historical_review_overwritten": false,
+    "sole_output": "verification/logs/x64-typed-ls-intern-wf-source-review.json",
+    "source_originals_verified_after_parent_announced_repairs": true
+  },
+  "post_review_coordination": {
+    "source": "Parent /root message, not independently executed validation",
+    "root_reported_tables_compile_first_try": true,
+    "root_intends_two_proof_only_repairs": [
+      "WF line 50 explicit inversion arguments",
+      "WF line 161 intros _"
+    ],
+    "new_compile_or_kernel_acceptance_by_reviewer": false,
+    "review_scope": "Findings and statement hashes apply to the immutable original snapshots. Root owns subsequent repaired source and validation receipts."
+  }
+}

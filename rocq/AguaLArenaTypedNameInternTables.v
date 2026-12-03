@@ -27,13 +27,14 @@ Definition nViewEq (v w:NNodeView) : bool := match v,w with
  | _,_=>false end.
 
 Lemma n_unit_eq_law : EqbLaw(fun _ _ : unit=>true).
-Proof. intros [] [];split;intro _;reflexivity. Qed.
+Proof. intros [] [];split;intros _;reflexivity. Qed.
 Lemma n_view_eq_law : EqbLaw nViewEq.
 Proof.
- intros v w;destruct v,w;cbn[nViewEq];try(split;intro Bad;discriminate).
- - split;intro _;reflexivity.
- - rewrite n_string_key_eq_law;split;intro Same;inversion Same;reflexivity.
- - rewrite n_number_key_eq_law;split;intro Same;inversion Same;reflexivity.
+ intros v w;destruct v as[|p s|p n];destruct w as[|q t|q m];
+ cbn[nViewEq];try(split;intro Bad;discriminate).
+ - split;intros _;reflexivity.
+ - rewrite(n_string_key_eq_law(p,s)(q,t));split;intro Same;inversion Same;reflexivity.
+ - rewrite(n_number_key_eq_law(p,n)(q,m));split;intro Same;inversion Same;reflexivity.
 Qed.
 Lemma n_view_eq_refl v : nViewEq v v=true.
 Proof. apply n_view_eq_law;reflexivity. Qed.
@@ -97,7 +98,7 @@ Lemma n_map_nth_bound A B (f:A->B) xs i v :
  option_map f(nth_error xs i)=Some v -> (i<List.length xs)%nat.
 Proof.
  destruct(nth_error xs i)eqn:At;cbn[option_map];[|discriminate].
- intro _;apply nth_error_Some;rewrite At;discriminate.
+ intros _;apply nth_error_Some;rewrite At;discriminate.
 Qed.
 
 Definition nAtNew (tb:NTables) (v:NNodeView) (h:handle NameKind) : bool :=
@@ -215,7 +216,7 @@ Theorem n_table_push_size_cases tb w d fresh v :
   nTableSizeOf tb v=nTableSizeOf tb w).
 Proof.
  destruct w,v;cbn[nTablePush nTableSizeOf nAnons nStrs nNums push nodes];
- try(left;reflexivity);right;rewrite app_length;cbn[List.length];split;[lia|reflexivity].
+ try(left;reflexivity);right;rewrite app_length;cbn[List.length];(split;[lia|reflexivity]).
 Qed.
 Theorem n_table_push_cap tb w d fresh :
  (forall v,Z.of_nat(nTableSizeOf tb v)<=nameIndexCap) ->

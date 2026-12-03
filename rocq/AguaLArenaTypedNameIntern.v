@@ -185,7 +185,7 @@ Proof.
  - rewrite n_intern_find_equation,Find.
    destruct(Z.of_nat(nTableSizeOf(nSelected st)v)<?nameIndexCap)eqn:Room.
    + apply Z.ltb_lt in Room;split;[discriminate|intros[_ Full];lia].
-   + apply Z.ltb_ge in Room;split;[intro _;split;[reflexivity|exact Room]|intro _;reflexivity].
+   + apply Z.ltb_ge in Room;split;[intros _;split;[reflexivity|exact Room]|intros _;reflexivity].
 Qed.
 Theorem n_checked_result hashes st v h st' : nStoreInternChecked hashes st v=Some(h,st') ->
  nStoreIntern hashes st v=(st',h) /\ NInternCapacity st v.
@@ -197,7 +197,7 @@ Proof.
  - destruct(Z.of_nat(nTableSizeOf(nSelected st)v)<?nameIndexCap)eqn:Room;[|discriminate].
    destruct(nStoreIntern hashes st v)as[after returned]eqn:Intern;intro Run.
    injection Run as Same State;subst returned after;split;[reflexivity|].
-   intro _;apply Z.ltb_lt in Room;exact Room.
+   intros _;apply Z.ltb_lt in Room;exact Room.
 Qed.
 Theorem n_checked_spec hashes st rank v h st' :
  NWFAt hashes st rank -> NViewOK st v -> nStoreInternChecked hashes st v=Some(h,st') ->
