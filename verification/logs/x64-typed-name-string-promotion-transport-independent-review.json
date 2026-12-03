@@ -1,0 +1,622 @@
+{
+  "schema_version": 1,
+  "status": "PASS independent source and metadata review; two transport drafts remain uncompiled and kernel-unaccepted",
+  "recorded_utc": "2026-12-03T21:06:48.022511+00:00",
+  "reviewer": "/root/arena_operation_review",
+  "source_author": "/root/typed_arena_cache_state",
+  "self_authorship": "Reviewer did not author these two drafts; some earlier typed-store/rank prerequisites were authored by this reviewer. Source-only review is independent of current draft author, not a compiler execution claim.",
+  "checkpoint": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-promotion-transport-source-checkpoint.json",
+    "sha256": "2def09585cecfb6035f91dc08e8aa05dd4ffd68f57b85d7d7000e93945dbf218"
+  },
+  "sources": {
+    "AguaLArenaPoolGrow0": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaPoolGrow0.v",
+      "sha256": "4706e72d9bb9fd86b31a976ba651d0a8a240b6167500c6c78cfb189fd8cd4919",
+      "bytes": 12844,
+      "original": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-promotion-transport-originals/AguaLArenaPoolGrow0.v",
+        "sha256": "4706e72d9bb9fd86b31a976ba651d0a8a240b6167500c6c78cfb189fd8cd4919",
+        "bytes": 12844
+      },
+      "status": "frozen source-only; uncompiled",
+      "lines": 250,
+      "proof_scripts": 24,
+      "direct_imports": [
+        "X64Words",
+        "AguaL",
+        "AguaLArenaMemory",
+        "AguaLArenaPool",
+        "AguaLArenaPoolAddress",
+        "AguaLArenaPoolPrefix",
+        "AguaLArenaPoolReadback",
+        "AguaLArenaNamePoolBytes",
+        "AguaLArenaHandleBitOps",
+        "AguaLCoreGrowth",
+        "AguaLArenaNameStringSlices",
+        "AguaLFrontStrPutPool"
+      ],
+      "exact_public_statements": [
+        {
+          "kind": "Record",
+          "name": "PoolCopyFrame",
+          "statement": "Record PoolCopyFrame (m final:mem) : Prop := {\n copy_frame_arrays:forall a,a<>tier0 0 -> a<>tier0 62 -> a<>tier0 1 ->\n   words final a=words m a;\n copy_frame_controls:forall i,readWord final(tier0 1)i=readWord m(tier0 1)i;\n copy_frame_sizes:forall a,List.length(words final a)=List.length(words m a)\n}.",
+          "sha256": "143e450aa0460635ca160911a6749e5e5255ad639f17352297ad2b5b7d27933c",
+          "line": 27
+        },
+        {
+          "kind": "Record",
+          "name": "PoolGrow0",
+          "statement": "Record PoolGrow0 (m final:mem) : Prop := {\n grow0_frame:PoolCopyFrame m final;\n grow0_low:forall k,(k<Z.to_nat(U(poolSavedTop m)))%nat ->\n   nth_error(words final(tier0 0))k=nth_error(words m(tier0 0))k;\n grow0_saved_le:U(poolSavedTop m)<=U(poolSavedTop final);\n grow0_saved_cap:U(poolSavedTop final)<=Z.of_nat(List.length(words final(tier0 0)));\n grow0_scratch_top:1099511627776<=U(poolTop m)\n}.",
+          "sha256": "65f2094f0f7f07962a499974d1e83e817d5e61193b925bf14db09df950426790",
+          "line": 33
+        },
+        {
+          "kind": "Definition",
+          "name": "poolVirtualAt",
+          "statement": "Definition poolVirtualAt m (i:nat) : option word :=\n if Z.of_nat i<?2199023255552 then Some(poolRead m(W(Z.of_nat i))) else None.",
+          "sha256": "05fee4311d467960ce77a081c42c69e86ede2df49b518a3b58118eba4e81a812",
+          "line": 41
+        },
+        {
+          "kind": "Definition",
+          "name": "poolVirtualRead",
+          "statement": "Definition poolVirtualRead m i := match poolVirtualAt m i with\n | Some value=>value | None=>W 0 end.",
+          "sha256": "ea1c4d203a222b4302f01b7535f7af2c40c80da35478cdef04f0ce3c786190a6",
+          "line": 43
+        },
+        {
+          "kind": "Record",
+          "name": "PoolSlKeep",
+          "statement": "Record PoolSlKeep (m final:mem) : Prop := {\n slkeep_top:poolTop final=poolTop m;\n slkeep_above:forall x,U(poolTop m)<=Z.of_nat x -> Z.of_nat x<2199023255552 ->\n   (Z.of_nat x<1099511627776 <-> U(poolTop m)<1099511627776) ->\n   poolVirtualAt final x=poolVirtualAt m x;\n slkeep_live:forall o l,PoolSliceLive m o l -> PoolSliceLive final o l /\\\n   forall k,(k<Z.to_nat(U l))%nat ->\n    poolVirtualRead final(Z.to_nat(U o)+k)=poolVirtualRead m(Z.to_nat(U o)+k)\n}.",
+          "sha256": "27915c0e2385c85e3cc9ceef1d661e163ad4073bb4f939e07e809d102eea3900",
+          "line": 45
+        },
+        {
+          "kind": "Theorem",
+          "name": "copy_frame_refl",
+          "statement": "Theorem copy_frame_refl m : PoolCopyFrame m m.",
+          "sha256": "c6586aad516f83926ee91a82457ff830032efbc4ceb22785a1fc81167623ae9b",
+          "line": 56
+        },
+        {
+          "kind": "Theorem",
+          "name": "copy_frame_trans",
+          "statement": "Theorem copy_frame_trans m middle final :\n PoolCopyFrame m middle -> PoolCopyFrame middle final -> PoolCopyFrame m final.",
+          "sha256": "e9ed64b5cfbf9ad2e0549a1b73a618d1b2b717f531cbc3fe2e393f07263775c8",
+          "line": 58
+        },
+        {
+          "kind": "Theorem",
+          "name": "grow0_top",
+          "statement": "Theorem grow0_top m final : PoolGrow0 m final -> poolTop final=poolTop m.",
+          "sha256": "46edc8406b4a8b6e33224fc6dd10f5ac3bd19b27485d0f86d253df72a7051b22",
+          "line": 67
+        },
+        {
+          "kind": "Theorem",
+          "name": "grow0_flag",
+          "statement": "Theorem grow0_flag m final : PoolGrow0 m final -> scratchFlag final=scratchFlag m.",
+          "sha256": "73367334f72686a1b48df96dad601f780c95f6768934a97767f8229c08ca7f6e",
+          "line": 69
+        },
+        {
+          "kind": "Theorem",
+          "name": "grow0_capacity",
+          "statement": "Theorem grow0_capacity m final : PoolGrow0 m final -> poolCapacity final=poolCapacity m.",
+          "sha256": "e7a7c8325d643ec40e7db73db06ed5ec5f2540717ba9d6158fa86f559fb1c819",
+          "line": 71
+        },
+        {
+          "kind": "Theorem",
+          "name": "grow0_high_array",
+          "statement": "Theorem grow0_high_array m final : PoolGrow0 m final ->\n words final(Tiered 0 true)=words m(Tiered 0 true).",
+          "sha256": "599afc98c2beed213140ecb62eb7de0723f71008587a2d7d6659536c38a9f12f",
+          "line": 75
+        },
+        {
+          "kind": "Theorem",
+          "name": "pool_tier_low",
+          "statement": "Theorem pool_tier_low a : U a<1099511627776 -> poolTier a=W 0.",
+          "sha256": "f31cc5af113210da2bdc1e8cd62a1b8403f620a9893fbc7ca86caaad69a83a13",
+          "line": 81
+        },
+        {
+          "kind": "Theorem",
+          "name": "pool_tier_high",
+          "statement": "Theorem pool_tier_high a : 1099511627776<=U a<2199023255552 -> poolTier a=W 1.",
+          "sha256": "c201f3c62d4fb5aea5e3591ce6de286d345c41e8323fda99c2e7254f75f14595",
+          "line": 86
+        },
+        {
+          "kind": "Theorem",
+          "name": "grow0_pool_read",
+          "statement": "Theorem grow0_pool_read m final a : PoolOK m -> PoolGrow0 m final ->\n U a<U(poolTop m) -> (U a<1099511627776 -> U a<U(poolSavedTop m)) ->\n poolRead final a=poolRead m a.",
+          "sha256": "b47849a4f590164b5de7516e2cd168ecce804e9a4b99bc3a6a8a71ce2896d5de",
+          "line": 91
+        },
+        {
+          "kind": "Theorem",
+          "name": "grow0_slice",
+          "statement": "Theorem grow0_slice m final o l : PoolGrow0 m final ->\n PoolSliceLive m o l -> PoolSliceLive final o l.",
+          "sha256": "78d2cbe1748826e292f375cd5bdb8489d7d878c8cf6244feada577683ef17484",
+          "line": 108
+        },
+        {
+          "kind": "Theorem",
+          "name": "grow0_record_slice",
+          "statement": "Theorem grow0_record_slice m final t o l : PoolGrow0 m final ->\n RecordSliceLive m t o l -> RecordSliceLive final t o l.",
+          "sha256": "9b636b8336c2da30e6c1fba1f8b4bca5417b03d736e57cf038c74f3f6e18a582",
+          "line": 115
+        },
+        {
+          "kind": "Theorem",
+          "name": "grow0_live_read",
+          "statement": "Theorem grow0_live_read m final o l k : PoolOK m -> PoolGrow0 m final ->\n PoolSliceLive m o l -> (k<Z.to_nat(U l))%nat ->\n poolRead final(add o(W(Z.of_nat k)))=poolRead m(add o(W(Z.of_nat k))).",
+          "sha256": "0b0b095cf97d51da8bbe01a59eac5098e23c07a01a9680511b77476f6238d9b9",
+          "line": 120
+        },
+        {
+          "kind": "Theorem",
+          "name": "grow0_live_words",
+          "statement": "Theorem grow0_live_words m final o l : PoolOK m -> PoolGrow0 m final ->\n PoolSliceLive m o l -> poolWords final o l=poolWords m o l.",
+          "sha256": "080fe3f719cbb45e0248f6b56c793ec178418f85b608e92ee13c4eb35e0dc2dd",
+          "line": 135
+        },
+        {
+          "kind": "Theorem",
+          "name": "grow0_live_bytes",
+          "statement": "Theorem grow0_live_bytes m final o l : PoolOK m -> PoolGrow0 m final ->\n PoolSliceLive m o l -> namePoolBytes final o l=namePoolBytes m o l.",
+          "sha256": "e0393a55cb51a938e7c49623f363ae55c87d65307626fdb686da689b21e12b06",
+          "line": 143
+        },
+        {
+          "kind": "Theorem",
+          "name": "grow0_pool_ok",
+          "statement": "Theorem grow0_pool_ok m final : PoolOK m -> PoolGrow0 m final -> PoolOK final.",
+          "sha256": "5538ed10d516d03445c81eae7788102a7374a530277a5926215495700a7b9467",
+          "line": 148
+        },
+        {
+          "kind": "Theorem",
+          "name": "pool_virtual_at_inside",
+          "statement": "Theorem pool_virtual_at_inside m i : Z.of_nat i<2199023255552 ->\n poolVirtualAt m i=Some(poolRead m(W(Z.of_nat i))).",
+          "sha256": "15a8f6acff40f4298a7b17a22da7dfd08c667112d6a634c5e1a9f15a6ab9619c",
+          "line": 158
+        },
+        {
+          "kind": "Theorem",
+          "name": "pool_virtual_read_inside",
+          "statement": "Theorem pool_virtual_read_inside m i : Z.of_nat i<2199023255552 ->\n poolVirtualRead m i=poolRead m(W(Z.of_nat i)).",
+          "sha256": "03344efee86b16ae357efe511927a1075eeb33cf6133f8956328856d9bc4cd6a",
+          "line": 161
+        },
+        {
+          "kind": "Theorem",
+          "name": "pool_virtual_read_address",
+          "statement": "Theorem pool_virtual_read_address m o k : U o+Z.of_nat k<2199023255552 ->\n poolVirtualRead m(Z.to_nat(U o)+k)=poolRead m(add o(W(Z.of_nat k))).",
+          "sha256": "2f3ebc7c7955b4ec3cc98517aa683fdb44fbd46aecdab179975bc3df297a25e9",
+          "line": 164
+        },
+        {
+          "kind": "Theorem",
+          "name": "slkeep_refl",
+          "statement": "Theorem slkeep_refl m : PoolSlKeep m m.",
+          "sha256": "d49bf4788ea9bbe48859d59b72e2ea3b2af12a9736538f7c388aaeacc331565d",
+          "line": 174
+        },
+        {
+          "kind": "Theorem",
+          "name": "slkeep_pool_frame",
+          "statement": "Theorem slkeep_pool_frame m final :\n words final(tier0 0)=words m(tier0 0) ->\n words final(Tiered 0 true)=words m(Tiered 0 true) ->\n poolTop final=poolTop m -> poolSavedTop final=poolSavedTop m -> PoolSlKeep m final.",
+          "sha256": "40752c9b8450dc193b796d8f9eccaef114783823a2e1c801363eab4d9f3d4a10",
+          "line": 179
+        },
+        {
+          "kind": "Theorem",
+          "name": "slkeep_trans",
+          "statement": "Theorem slkeep_trans m middle final :\n PoolSlKeep m middle -> PoolSlKeep middle final -> PoolSlKeep m final.",
+          "sha256": "269b6b78a1edbec636b5e8e282bf1d72c304eefa7fb10874bcfe0055e8d13d9c",
+          "line": 192
+        },
+        {
+          "kind": "Theorem",
+          "name": "grow0_slkeep",
+          "statement": "Theorem grow0_slkeep m final : PoolOK m -> PoolGrow0 m final -> PoolSlKeep m final.",
+          "sha256": "59b2560b5792773b6f7b25d1edea96e2d0c74feb8ae853264d9b54060b708bdd",
+          "line": 206
+        },
+        {
+          "kind": "Theorem",
+          "name": "slkeep_live_words",
+          "statement": "Theorem slkeep_live_words m final o l : PoolOK m -> PoolSlKeep m final ->\n PoolSliceLive m o l -> poolWords final o l=poolWords m o l.",
+          "sha256": "d9f5e0298d136092c612b08bd1614722ea1c09235c08bcbefdd16194282596ec",
+          "line": 227
+        },
+        {
+          "kind": "Theorem",
+          "name": "slkeep_live_bytes",
+          "statement": "Theorem slkeep_live_bytes m final o l : PoolOK m -> PoolSlKeep m final ->\n PoolSliceLive m o l -> namePoolBytes final o l=namePoolBytes m o l.",
+          "sha256": "7bd5d27282a5d1475f2d298af9a51e399821e659fd8a7dc13a038f3976c1816d",
+          "line": 239
+        }
+      ],
+      "declaration_count": 29
+    },
+    "AguaLArenaNameLiveSliceFrame": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaNameLiveSliceFrame.v",
+      "sha256": "bccf4d56c8ac60dd1d999ee49ec982baf29b27998cc66a7008d47a109c21dc94",
+      "bytes": 15325,
+      "original": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-promotion-transport-originals/AguaLArenaNameLiveSliceFrame.v",
+        "sha256": "bccf4d56c8ac60dd1d999ee49ec982baf29b27998cc66a7008d47a109c21dc94",
+        "bytes": 15325
+      },
+      "status": "frozen source-only; uncompiled",
+      "lines": 279,
+      "proof_scripts": 19,
+      "direct_imports": [
+        "StringStorage",
+        "X64Words",
+        "AguaL",
+        "AguaLArenaMemory",
+        "AguaLArenaHandle",
+        "AguaLArenaSchema",
+        "AguaLArenaSchemas",
+        "AguaLArenaSchemaArrays",
+        "AguaLArenaSlots",
+        "AguaLArenaTable",
+        "AguaLArenaRelation",
+        "AguaLArenaStoreReadFrame",
+        "AguaLArenaPool",
+        "AguaLArenaPoolPrefix",
+        "AguaLArenaPoolGrow0",
+        "AguaLArenaPoolReadback",
+        "AguaLArenaNameGraph",
+        "AguaLArenaNamePhysical",
+        "AguaLArenaNamePoolBytes",
+        "AguaLArenaNameStringHash",
+        "AguaLArenaNameStringRecord",
+        "AguaLArenaNameStringRelation",
+        "AguaLArenaNameNumberRelation",
+        "AguaLArenaNullaryFind",
+        "AguaLArenaNullaryAppend",
+        "AguaLArenaFingerprintGrowth",
+        "AguaLArenaNameStores",
+        "AguaLArenaNameStringSlices",
+        "AguaLArenaTypedNameLevelStore",
+        "AguaLArenaTypedNameOperations",
+        "AguaLArenaTypedNameProjection",
+        "AguaLArenaTypedNameWF",
+        "AguaLArenaTypedNameStringBytes",
+        "AguaLArenaTypedNameDenotation",
+        "AguaLArenaNameMemorySyntax",
+        "AguaLTypedNameStringQuery"
+      ],
+      "exact_public_statements": [
+        {
+          "kind": "Theorem",
+          "name": "read_framed_tier_live",
+          "statement": "Theorem read_framed_tier_live A D kind schema eq R hash KP m final t tb :\n U t<2 -> StoreReadFrame schema m final ->\n (forall i a,U i<U(count schema m t) -> R m t i a -> R final t i a) ->\n (forall i,hash final t i=hash m t i) ->\n (forall i key,KP m t i key -> KP final t i key) ->\n TierRelation A D kind schema eq R hash KP m t tb ->\n TierRelation A D kind schema eq R hash KP final t tb.",
+          "sha256": "bf45faa27cef66af06422837ba941add34d9619e2e17731f4cf40098f59fe244",
+          "line": 40
+        },
+        {
+          "kind": "Theorem",
+          "name": "read_framed_store_live",
+          "statement": "Theorem read_framed_store_live A D kind schema eq R hash KP m final on persistent scratch :\n StoreReadFrame schema m final ->\n (forall t i a,U t<2 -> U i<U(count schema m t) -> R m t i a -> R final t i a) ->\n (forall t i,hash final t i=hash m t i) ->\n (forall t i key,KP m t i key -> KP final t i key) ->\n StoreRelation A D kind schema eq R hash KP m on persistent scratch ->\n StoreRelation A D kind schema eq R hash KP final on persistent scratch.",
+          "sha256": "80fdff9e5b6749d6e4cebe2186b8bfd9c3d6fb5be1dad49fb3a331a84ff668a3",
+          "line": 66
+        },
+        {
+          "kind": "Theorem",
+          "name": "grow0_store_read_frame",
+          "statement": "Theorem grow0_store_read_frame c m final : PoolGrow0 m final ->\n StoreReadFrame(constructorSchema c)m final.",
+          "sha256": "05870f25eefc795b7083165a219c33e17cf161aa85c40c189aa9d9d015cbcec3",
+          "line": 86
+        },
+        {
+          "kind": "Theorem",
+          "name": "grow0_constructor_field",
+          "statement": "Theorem grow0_constructor_field c m final t i f : PoolGrow0 m final ->\n field(constructorSchema c)final t i f=field(constructorSchema c)m t i f.",
+          "sha256": "73762cbe4e666ab41b7cb01c99e2360ba149139b5deeee94c6cba03c9b7b2058",
+          "line": 97
+        },
+        {
+          "kind": "Theorem",
+          "name": "grow0_name_slices",
+          "statement": "Theorem grow0_name_slices m final : PoolGrow0 m final ->\n NameStringSlices m -> NameStringSlices final.",
+          "sha256": "7b6448cd2cdb5e0ef7c1bdc4d696ce42250ebaa6150b2f157fb1f940f1d4558c",
+          "line": 102
+        },
+        {
+          "kind": "Theorem",
+          "name": "grow0_name_string_record",
+          "statement": "Theorem grow0_name_string_record m final t i key : PoolOK m -> PoolGrow0 m final ->\n PoolSliceLive m(field(constructorSchema CStr)m t i(W 1))\n  (field(constructorSchema CStr)m t i(W 2)) ->\n NameStringRecord m t i key -> NameStringRecord final t i key.",
+          "sha256": "c9fb963b3ecf069eecd4e42fa989fc732d1f9dbde9cbc4884773712135291b85",
+          "line": 111
+        },
+        {
+          "kind": "Theorem",
+          "name": "grow0_name_string_cons_live",
+          "statement": "Theorem grow0_name_string_cons_live m final t i key : PoolOK m -> PoolGrow0 m final ->\n NameStringSlices m -> U t<2 -> U i<U(count(constructorSchema CStr)m t) ->\n NameStringConsRecord m t i key -> NameStringConsRecord final t i key.",
+          "sha256": "417e4d73ac92adcd251b029dd0bea77b4e92b81f8381423f6444851b8e9c5cc6",
+          "line": 120
+        },
+        {
+          "kind": "Theorem",
+          "name": "grow0_source_string_record",
+          "statement": "Theorem grow0_source_string_record m final t i parent payload :\n PoolOK m -> PoolGrow0 m final -> SourceStringRecord m t i parent payload ->\n SourceStringRecord final t i parent payload.",
+          "sha256": "2927ff9d26cb7b409a6169b24576c0bf98b8da132667a5731d0f5ddbea5c43eb",
+          "line": 130
+        },
+        {
+          "kind": "Theorem",
+          "name": "grow0_name_tier_observed",
+          "statement": "Theorem grow0_name_tier_observed rows m final t : U t<2 -> PoolOK m -> PoolGrow0 m final ->\n NameStringSlices m -> NameTierObserved rows m t -> NameTierObserved rows final t.",
+          "sha256": "731602d2d29b9e5b6126496b1aa2e038131ca3d0de1e1e12ee50eeca2c09d46e",
+          "line": 143
+        },
+        {
+          "kind": "Theorem",
+          "name": "grow0_name_observed",
+          "statement": "Theorem grow0_name_observed graph m final : PoolOK m -> PoolGrow0 m final ->\n NameStringSlices m -> NameObserved graph m -> NameObserved graph final.",
+          "sha256": "293420677428f33b50451122eb13ad38afac56048643698b11ba7a6217d0bb3c",
+          "line": 163
+        },
+        {
+          "kind": "Theorem",
+          "name": "grow0_name_string_store",
+          "statement": "Theorem grow0_name_string_store m final on persistent scratch : PoolOK m -> PoolGrow0 m final ->\n NameStringSlices m -> NameStringStore m on persistent scratch ->\n NameStringStore final on persistent scratch.",
+          "sha256": "61e605c7be03d9d7bfb67504e2d0414094d6410a3a17881fbfdef2439ee63c0c",
+          "line": 172
+        },
+        {
+          "kind": "Theorem",
+          "name": "grow0_name_number_store",
+          "statement": "Theorem grow0_name_number_store m final on persistent scratch : PoolGrow0 m final ->\n NameNumberStore m on persistent scratch -> NameNumberStore final on persistent scratch.",
+          "sha256": "adb835b668f0e402079a126247ab77a63bc567bbdaf93b4c36b9c0154fb975e8",
+          "line": 186
+        },
+        {
+          "kind": "Theorem",
+          "name": "grow0_name_anon_store",
+          "statement": "Theorem grow0_name_anon_store m final on persistent scratch : PoolGrow0 m final ->\n NullaryStore unit word NameKind(constructorSchema CAnon)m on persistent scratch ->\n NullaryStore unit word NameKind(constructorSchema CAnon)final on persistent scratch.",
+          "sha256": "08bc61460da999693b8fbf59101f59c73992a15acd5170ef622dcb8610995c03",
+          "line": 199
+        },
+        {
+          "kind": "Theorem",
+          "name": "grow0_name_stores",
+          "statement": "Theorem grow0_name_stores graph m final : PoolOK m -> PoolGrow0 m final ->\n NameStringSlices m -> NameStores graph m -> NameStores graph final /\\ NameStringSlices final.",
+          "sha256": "af7cfa659951026b3d450c23f3340864264464cf9fb53532631fd5d683bdc46c",
+          "line": 211
+        },
+        {
+          "kind": "Theorem",
+          "name": "grow0_string_query",
+          "statement": "Theorem grow0_string_query m final offset length payload : PoolOK m -> PoolGrow0 m final ->\n StringQuery m offset length payload -> StringQuery final offset length payload.",
+          "sha256": "a73c96d3cd7bf701e7dde45599713cdfca690e5847b4932a0550e54d0f388fed",
+          "line": 221
+        },
+        {
+          "kind": "Theorem",
+          "name": "slkeep_string_query",
+          "statement": "Theorem slkeep_string_query m final offset length payload : PoolOK m -> PoolSlKeep m final ->\n StringQuery m offset length payload -> StringQuery final offset length payload.",
+          "sha256": "fe83b4af3d7fbdda4fed971515ef5e036a0bb4b3487ef5d4ab0d9730c737acbb",
+          "line": 228
+        },
+        {
+          "kind": "Theorem",
+          "name": "grow0_name_memory",
+          "statement": "Theorem grow0_name_memory st m final fuel h : NStoreNumbersFit st ->\n PoolOK m -> PoolGrow0 m final -> NameStringSlices m -> NameStores(nStoreGraph st)m ->\n denoteMemorySyntaxName final fuel(encode h)=denoteMemorySyntaxName m fuel(encode h).",
+          "sha256": "ab9ebe65d71d0f15585f0dbeb9aa4cae64ebe9b10b7a9f7a440ddc59476e44a8",
+          "line": 239
+        },
+        {
+          "kind": "Theorem",
+          "name": "grow0_name_memory_canonical",
+          "statement": "Theorem grow0_name_memory_canonical st m final h : NStoreNumbersFit st ->\n PoolOK m -> PoolGrow0 m final -> NameStringSlices m -> NameStores(nStoreGraph st)m ->\n denoteMemorySyntaxName final(Datatypes.S(nNodeCount st))(encode h)=nDenote st h.",
+          "sha256": "b089d1b5f59bbc6c42c08656352ee0adde50b13b1e01fe53a89d329750a63a30",
+          "line": 248
+        },
+        {
+          "kind": "Theorem",
+          "name": "grow0_typed_names",
+          "statement": "Theorem grow0_typed_names hashes st rank m final :\n NWFAt hashes st rank -> NStoreNumbersFit st -> NStoreStringsValid st ->\n PoolOK m -> PoolGrow0 m final -> NameStringSlices m -> NameStores(nStoreGraph st)m ->\n NWFAt hashes st rank /\\ NStoreNumbersFit st /\\ NStoreStringsValid st /\\\n PoolOK final /\\ PoolSlKeep m final /\\ NameStores(nStoreGraph st)final /\\ NameStringSlices final.",
+          "sha256": "5f9edee1bc3f3bf25a2fd5fd8fa07ee0f487a667ca7dbfdbeef40961340d5d47",
+          "line": 260
+        }
+      ],
+      "declaration_count": 19
+    }
+  },
+  "source_counts": {
+    "modules": 2,
+    "lines": 529,
+    "proof_scripts": 43,
+    "public_declarations": 48,
+    "record_fields": {
+      "PoolCopyFrame": [
+        "copy_frame_arrays",
+        "copy_frame_controls",
+        "copy_frame_sizes"
+      ],
+      "PoolGrow0": [
+        "grow0_frame",
+        "grow0_low",
+        "grow0_saved_le",
+        "grow0_saved_cap",
+        "grow0_scratch_top"
+      ],
+      "PoolSlKeep": [
+        "slkeep_top",
+        "slkeep_above",
+        "slkeep_live"
+      ]
+    }
+  },
+  "accepted_baseline": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/x64/checker-typed-name-string-projection-checkpoint.json",
+    "sha256": "29e092855e613083e25bba4efc3be18712504b3565cddda538dd30a835b925b5",
+    "bytes": 4322889
+  },
+  "accepted_baseline_root_review": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-projection-root-endpoint-review.json",
+    "sha256": "d1ddeb72c760d2871be6e0512076a4107726158c6cda302f3749e8097eac6207",
+    "bytes": 7449
+  },
+  "accepted_prerequisite_pairs": 39,
+  "all39_source_canonical_object_pairs_verified": true,
+  "direct_imports_and_internal_order_recomputed": true,
+  "unique_pins_rehashed": 134,
+  "upstream_commit": "25e131275d8e9df910c725eb770326f10a25a04e",
+  "upstream_source_pins": {
+    "ConAgua/Arena/Pool.lean": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Arena/Pool.lean",
+      "sha256": "3929de219781c863e350d51da412736f7f441b8cd28cc837c008210d5e204e35",
+      "bytes": 60562
+    },
+    "ConAgua/Arena/Frame.lean": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Arena/Frame.lean",
+      "sha256": "058ba05988ca099d907a95db9c9946c00cde3fa768102e272260a5a0fb0634bc",
+      "bytes": 12512
+    },
+    "ConAgua/Arena/Promote.lean": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Arena/Promote.lean",
+      "sha256": "74ff2b90042c8274919f974e982e9167be57abe9e74c362355f852484f7367bd",
+      "bytes": 40985
+    },
+    "ConAgua/Arena/PromoteCopy.lean": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Arena/PromoteCopy.lean",
+      "sha256": "8665cc4006bba52fb910ef619538b1661c3070dcd55fa5a78b15847b0c5fe0ac",
+      "bytes": 24908
+    },
+    "ConAgua/Arena/PromoteFlag.lean": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Arena/PromoteFlag.lean",
+      "sha256": "dccc8cb6c95a96de021d9ea193d9791a38dc2884b0f2764c3849716d94f03708",
+      "bytes": 4861
+    },
+    "ConAgua/Arena/PromotePi.lean": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Arena/PromotePi.lean",
+      "sha256": "3a452753dc1e7fc23e20c95852aca8ecef126395db292ebfa4274f436c0e59eb",
+      "bytes": 36843
+    },
+    "ConAgua/Arena/PromoteTwin.lean": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Arena/PromoteTwin.lean",
+      "sha256": "cea6c600f3dac5218fb54e20a37cc1f2598f63536d83005e650bf39610a68a20",
+      "bytes": 12513
+    },
+    "vendor/con-ron/ConRon/Arena/Store.lean": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/vendor/con-ron/ConRon/Arena/Store.lean",
+      "sha256": "50debe5495062a876310838a45951f28235ed38cfb048debb836a23506153656",
+      "bytes": 70074
+    },
+    "vendor/con-ron/ConRon/Arena/Monad.lean": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/vendor/con-ron/ConRon/Arena/Monad.lean",
+      "sha256": "f3a88164ac9102cc4d057eba639489c2ed407d9d2e96f1e2eaab592d0340f8ff",
+      "bytes": 37633
+    },
+    "vendor/con-ron/ConRon/Arena/WF.lean": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/vendor/con-ron/ConRon/Arena/WF.lean",
+      "sha256": "05bb9b1316f924ceb8fa78273b19d668f873bf234d983c7034be2da8fe2e265d",
+      "bytes": 25866
+    }
+  },
+  "review": [
+    {
+      "topic": "Exact structural copy frame and saved-frontier growth",
+      "conclusion": "PoolCopyFrame faithfully expands MemFrame[POOL,PT0][] into equality outside tier0 pool/saved-frontier/CTL, every control read unchanged, and every array size unchanged. PoolGrow0 retains all five Grow0 fields, including optional low-prefix nth equality, saved-top monotonicity/capacity and old top in scratch tier. These are structural equations, not an assumed final store or semantic readback."
+    },
+    {
+      "topic": "Virtual-pool optional and default semantics",
+      "conclusion": "poolVirtualAt has the same fixed2^41 range as upstream Array.ofFn vpool: each in-range cell is Some of a defaulted physical read, even if the backing physical array lacks that cell; outside is None. poolVirtualRead defaults that option. This avoids falsely substituting physical nth_error for the virtual array. Under explicit address bounds, unsigned/nat conversions and word additions retain exact addresses."
+    },
+    {
+      "topic": "All three SlKeep clauses",
+      "conclusion": "PoolSlKeep retains exact top equality, optional virtual observations above the old top in its tier, and every old live slice remaining live with wordwise equality. Reflexivity/transitivity/pool-frame transport preserve all three. grow0_slkeep derives these from the full structural Grow0 plus PoolOK; the same-tier clause is retained even where high-tier growth makes it redundant in that proof."
+    },
+    {
+      "topic": "Lifetime, empty-slice and tier behavior",
+      "conclusion": "PoolSliceLive and RecordSliceLive retain the saved persistent frontier alternative and persistent-record offset restriction. grow0_slice uses monotone saved top and unchanged active top; live read transport rules out low-tier cells beyond the old saved frontier. Empty slices are preserved without inventing a cell read. PoolOK is derived using unchanged capacities and actual new saved-frontier capacity, not assumed after copying."
+    },
+    {
+      "topic": "Complete store relation from live rows",
+      "conclusion": "read_framed_tier_live derives U i<count from actual nth_error and exact pre-count, then requires record transport only there. Count/capacity/room, ordered records, both cons directions, slot bounds, stored key predicates, reachability and layouts all remain. Concrete string record transport gets its full slice from NameStringSlices at that derived live index. All-index stored hash/key equations are obtained from unchanged record fields, not an arbitrary-index semantic record oracle."
+    },
+    {
+      "topic": "Full concrete name and heap transport",
+      "conclusion": "grow0_name_stores retains NameObserved plus complete anonymous/string/number stores and NameStringSlices. StringQuery transports pre-existing exact bytes and validity. Same-fuel heap readback is option-valued for arbitrary typed handles; canonical count+1 uses unchanged typed store and explicit NStoreNumbersFit. No successful decoder or poststore premise is introduced."
+    },
+    {
+      "topic": "Honest full-WF scope",
+      "conclusion": "grow0_typed_names preserves all twelve NWFAt clauses because the exact typed NStore is unchanged during pool-only copying; the physical relation still requires and receives a substantive proof. It does not disable scratch, clear tables or claim internPersistent/temporary flag/full arena correctness. Actual pool_alloc0/copy loop execution, copied output slice, pi_nstr bracket/freshness and dropScratch restoration remain separate obligations."
+    }
+  ],
+  "exact_entry_premises": {
+    "grow0_name_stores": [
+      "PoolOK m",
+      "PoolGrow0 m final (structural, not yet derived from actual pool_copy0)",
+      "NameStringSlices m",
+      "NameStores graph m"
+    ],
+    "grow0_string_query": [
+      "PoolOK m",
+      "PoolGrow0 m final",
+      "StringQuery m offset length payload"
+    ],
+    "slkeep_string_query": [
+      "PoolOK m",
+      "full PoolSlKeep m final",
+      "StringQuery m offset length payload"
+    ],
+    "grow0_name_memory_canonical": [
+      "NStoreNumbersFit st",
+      "PoolOK m",
+      "PoolGrow0 m final",
+      "NameStringSlices m",
+      "NameStores(nStoreGraph st)m"
+    ],
+    "grow0_typed_names": [
+      "NWFAt hashes st rank (all12 clauses)",
+      "NStoreNumbersFit st",
+      "NStoreStringsValid st",
+      "PoolOK m",
+      "PoolGrow0 m final",
+      "NameStringSlices m",
+      "NameStores(nStoreGraph st)m"
+    ]
+  },
+  "substantive_findings": [],
+  "compiler_observations": "No compiler/helper/proof execution performed. Static reading found no definite theorem-scope defect; tactic elaboration and kernel assumptions remain to be checked.",
+  "semantic_limits": [
+    "Structural Grow0 still must be derived from actual pool_alloc0/copy0Loop/pool_copy0 successful execution; capacity is not yet linked to actual checks in this batch.",
+    "No actual promotion call, native x64/termination proof, or global initialization/reachability theorem.",
+    "No arbitrary-index NameStringConsRecord transport premise: only pre-count-bounded actual live rows receive slice preservation.",
+    "Physical stored FNV is preserved by exact field/byte equality; no equality with opaque source NameHashPrimitives is asserted.",
+    "No fresh payload is generated: StringQuery and String validity are pre-existing live data transported exactly.",
+    "Pool-only copy leaves typed store and flag unchanged; all full NWFAt fields retained for this case only.",
+    "pi_nstr transient off flag preserves scratch physical tables and cannot be represented by full NWFAt with nScratchOn false or by dropping scratch.",
+    "internPersistent may transiently break n_wf_fresh; a separately named source-matching invariant and actual promote\u2026dropScratch restoration remain required. Existing fullWF definitions/endpoints are unchanged.",
+    "The companion memory equations are exact option-valued finite/canonical readback; no totality or arbitrary successful-fuel shortening is claimed."
+  ],
+  "additional_scope_notes": [
+    "No concrete byte-array/global frame follows from MemFrame; upstream likewise omits those fields, and actual-operation framing remains separate.",
+    "This batch introduces virtual word-pool transport and name-byte readback; it does not separately expose a full upstream tpool abstraction.",
+    "Physical stored FNV remains distinct from explicit opaque source NameHashPrimitives.",
+    "The conditional growth relation still needs a future actual pool-copy execution proof; no actual promotion success is asserted."
+  ],
+  "execution_claims": {
+    "source_metadata_only": true,
+    "compiler": false,
+    "kernel": false,
+    "HOL": false,
+    "objinfo": false,
+    "host_probe": false,
+    "FIFO": false,
+    "process_control": false
+  },
+  "accepted_boundary_unchanged": 5684,
+  "hash_method": "Darwin F_NOCACHE48 and65536-byte streamingSHA256; all path/hash checkpoint entries and39acceptedpairs rehashed.",
+  "full_port_complete": false
+}

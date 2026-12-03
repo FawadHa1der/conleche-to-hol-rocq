@@ -32,7 +32,7 @@ Proof.
  destruct P as[PC[PB PR]],S as[SC[SB SR]].
  split.
  - apply count_address_bound;[apply constructor_schema_wf|exact Tier|exact Header].
- - destruct(tier_small_cases t Tier)as[->|->];split.
+ - destruct(tier_small_cases t Tier) as [-> | ->];split.
    + rewrite PC;exact PB.
    + exact L0.
    + rewrite SC;exact SB.

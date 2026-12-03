@@ -1,0 +1,649 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-12-03T21:13:46.138561+00:00",
+  "reviewer": "typed_arena_cache_state",
+  "status": "Frozen read-only diagnostic research; no guard change or job admission authorization",
+  "decision": "Keep all existing guards unchanged. Literal free is not host-available memory, but the present evidence does not establish a safe replacement preserving the current reserve.",
+  "scope": "macOS guard semantics and preserved small Rocq compiler observations; no new proof, compiler, kernel-checker, HOL, allocation probe, native probe or pressure generation execution. No process termination, purge, guard edits or accepted-checkpoint edits.",
+  "handoff": "Frozen promptly after parent reported user request to move work to Codex Cloud. No new proof source was started for this diagnostic. Linux/cloud memory accounting needs its own environment-specific policy and resource measurements; macOS conclusions are not transferred as thresholds.",
+  "primary_sources": [
+    {
+      "id": "xnu-target",
+      "url": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/xnu-12377.121.6/osfmk/vm/vm_pageout.c",
+      "locations": [
+        "227-255",
+        "4078-4096"
+      ],
+      "finding": "Published macOS default target/minimum limits are 4000/3500 pages; initialization clamps these counters. At 16 KiB pages these are 62.5/54.6875 MiB. This explains why a small literal free list may coexist with broader available memory; it does not establish the running kernel target or a safe job-admission floor."
+    },
+    {
+      "id": "xnu-target-diagnostic",
+      "url": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/xnu-12377.121.6/bsd/vm/vm_unix.c",
+      "locations": [
+        "2529-2534"
+      ],
+      "finding": "The source explicitly exposes read-only vm.vm_page_free_target so buffer users can estimate free memory beyond the reclaim target. A conservative diagnostic max(0, literal_free_pages - observed_target_pages) times page_size does not count cache as guaranteed available and cannot enlarge headroom at the target."
+    },
+    {
+      "id": "xnu-broad-available",
+      "url": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/xnu-12377.121.6/osfmk/vm/vm_page.h",
+      "locations": [
+        "1589-1609"
+      ],
+      "finding": "The published macOS non-Jetsam available-memory path includes active, inactive, free and speculative pages. Active anonymous memory can therefore contribute to the broad percentage; this is not a count of unused physical RAM."
+    },
+    {
+      "id": "xnu-percentage-update",
+      "url": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/xnu-12377.121.6/osfmk/vm/vm_pageout.c",
+      "locations": [
+        "4884-4889"
+      ],
+      "finding": "The memorystatus percentage is computed from the available-page count relative to total physical pages."
+    },
+    {
+      "id": "xnu-percentage-syscall",
+      "url": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/xnu-12377.121.6/bsd/kern/kern_memorystatus.c",
+      "locations": [
+        "824-835"
+      ],
+      "finding": "memorystatus_get_level copies memorystatus_level; it is not a query for the Dispatch NORMAL/WARN/CRITICAL category."
+    },
+    {
+      "id": "systemcmds-percentage",
+      "url": "https://raw.githubusercontent.com/apple-oss-distributions/system_cmds/system_cmds-1042.120.1/memory_pressure/memory_pressure.c",
+      "locations": [
+        "get_percent_free",
+        "-Q output"
+      ],
+      "finding": "The query percentage comes from memorystatus_get_level. Multiplying this percentage by total physical RAM would not establish an allocatable reserve."
+    },
+    {
+      "id": "mach-free",
+      "url": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/xnu-12377.121.6/osfmk/kern/host.c",
+      "locations": [
+        "HOST_VM_INFO64 free_count assignment"
+      ],
+      "finding": "Raw Mach free_count includes speculative pages."
+    },
+    {
+      "id": "displayed-free",
+      "url": "https://raw.githubusercontent.com/apple-oss-distributions/system_cmds/system_cmds-1042.120.1/vm_stat/vm_stat.c",
+      "locations": [
+        "snapshot free_count printing"
+      ],
+      "finding": "vm_stat subtracts speculative_count when printing Pages free. Displayed free plus displayed speculative reconstructs the broader raw counter, not a guaranteed clean reserve."
+    },
+    {
+      "id": "xnu-pressure-category",
+      "url": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/xnu-12377.121.6/bsd/kern/kern_memorystatus_notify.c",
+      "locations": [
+        "1651-1679",
+        "1753-1778"
+      ],
+      "finding": "Published XNU maps internal pressure to Dispatch category flags and exposes kern.memorystatus_vm_pressure_level. This sysctl is source-supported but is not treated here as a stable public SDK API. Current value was not obtained."
+    },
+    {
+      "id": "apple-dispatch",
+      "url": "https://developer.apple.com/documentation/Dispatch/DISPATCH_SOURCE_TYPE_MEMORYPRESSURE",
+      "finding": "Public system memory-pressure notification source. Local SDK header provides exact NORMAL/WARN/CRITICAL flags. This diagnoses pressure, not byte headroom or a reservation."
+    },
+    {
+      "id": "apple-dispatch-flags",
+      "url": "https://developer.apple.com/documentation/dispatch/dispatch_source_memorypressure_flags_t",
+      "finding": "Public pressure flag API; a monitor would need validated initialization rather than treating no event as observed NORMAL."
+    },
+    {
+      "id": "apple-activity-monitor",
+      "url": "https://support.apple.com/en-qa/guide/activity-monitor/actmntr1004/mac",
+      "finding": "Apple describes cached files as performance use of otherwise unused memory and pressure as depending on several memory factors, not literal free alone."
+    }
+  ],
+  "exact_local_evidence": [
+    {
+      "original_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/proof-memory-speculative-pages-review-20261203.json",
+      "snapshot_path": "port/verification/logs/proof-memory-admission-metric-evidence-20261203/01-proof-memory-speculative-pages-review-20261203.json",
+      "bytes": 7850,
+      "sha256": "2cae2a02be2dac0e13de8aacf5f8c9afc70c1189c81e0ed81317b4966c591df0"
+    },
+    {
+      "original_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/x64/compile_typed_name_string_push_native_v2.py",
+      "snapshot_path": "port/verification/logs/proof-memory-admission-metric-evidence-20261203/02-compile_typed_name_string_push_native_v2.py",
+      "bytes": 56674,
+      "sha256": "5231c40458e960e4737c00594d5d6ab6c106b9fecbebf5f048a5e2e9c86580ef"
+    },
+    {
+      "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/os/proc.h",
+      "snapshot_path": "port/verification/logs/proof-memory-admission-metric-evidence-20261203/03-proc.h",
+      "bytes": 3456,
+      "sha256": "32c76833132f2ed8c9b65da1119fda8edf9cb7de9da331fa50a39a609ad29a01"
+    },
+    {
+      "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/mach/vm_statistics.h",
+      "snapshot_path": "port/verification/logs/proof-memory-admission-metric-evidence-20261203/04-vm_statistics.h",
+      "bytes": 25290,
+      "sha256": "3dcd466ffa164d268b92f5d53357172c26a59e234b488887db164afeb207b132"
+    },
+    {
+      "original_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/dispatch/source.h",
+      "snapshot_path": "port/verification/logs/proof-memory-admission-metric-evidence-20261203/05-source.h",
+      "bytes": 29441,
+      "sha256": "c0a3c34828c40d761b421d1b595ce1da22110410412facc531b1ac16af12d5d2"
+    },
+    {
+      "original_path": "/usr/share/man/man1/vm_stat.1",
+      "snapshot_path": "port/verification/logs/proof-memory-admission-metric-evidence-20261203/06-vm_stat.1",
+      "bytes": 4026,
+      "sha256": "cd1d301c303944b7417e88945e8f1ce0bcfaa9ce739ad24c4493245b01853490"
+    },
+    {
+      "original_path": "/usr/share/man/man1/memory_pressure.1",
+      "snapshot_path": "port/verification/logs/proof-memory-admission-metric-evidence-20261203/07-memory_pressure.1",
+      "bytes": 1333,
+      "sha256": "5f326d6674ae22d87583e00f93ae07ab71e41c7c73c257d654f12f86dd41c654"
+    },
+    {
+      "original_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-typed-name-string-push-firstchecks/AguaLTypedNameStringInternModel-attempt01.json",
+      "snapshot_path": "port/verification/logs/proof-memory-admission-metric-evidence-20261203/08-AguaLTypedNameStringInternModel-attempt01.json",
+      "bytes": 7051,
+      "sha256": "1c5df6873f7f6bd89c9c569c4e078e3fbc8cb04d31e530b17da0965541c5c4cc"
+    },
+    {
+      "original_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-typed-name-string-push-firstchecks/AguaLTypedNameStringInternPush-attempt01.json",
+      "snapshot_path": "port/verification/logs/proof-memory-admission-metric-evidence-20261203/09-AguaLTypedNameStringInternPush-attempt01.json",
+      "bytes": 7099,
+      "sha256": "fc8b3a1a420b6d2552af05cdc63082cd59deda74e235fda3d628a5544a1f3013"
+    },
+    {
+      "original_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-typed-name-string-push-firstchecks/AguaLTypedNameStringInternPush-attempt02.json",
+      "snapshot_path": "port/verification/logs/proof-memory-admission-metric-evidence-20261203/10-AguaLTypedNameStringInternPush-attempt02.json",
+      "bytes": 7048,
+      "sha256": "aa037a5395212608b187c43153202696d730e684736bf5d8e7c7a57476fc554b"
+    },
+    {
+      "original_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-typed-name-string-push-firstchecks/AguaLTypedNameStringInternSlices-attempt01.json",
+      "snapshot_path": "port/verification/logs/proof-memory-admission-metric-evidence-20261203/11-AguaLTypedNameStringInternSlices-attempt01.json",
+      "bytes": 6966,
+      "sha256": "a06eaf97573919d029014e7c5a5f21b6a03987ac18661aee86ff238961f3882f"
+    },
+    {
+      "original_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-typed-name-string-push-firstchecks/prelaunch-observations/AguaLTypedNameStringInternModel-sample001.json",
+      "snapshot_path": "port/verification/logs/proof-memory-admission-metric-evidence-20261203/12-AguaLTypedNameStringInternModel-sample001.json",
+      "bytes": 3688,
+      "sha256": "59b41119a110e65b7f22abe646fd799f58ebe54d849e0b640f89eb375713f552"
+    },
+    {
+      "original_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-typed-name-string-push-firstchecks/prelaunch-observations/AguaLTypedNameStringInternPush-sample001.json",
+      "snapshot_path": "port/verification/logs/proof-memory-admission-metric-evidence-20261203/13-AguaLTypedNameStringInternPush-sample001.json",
+      "bytes": 3689,
+      "sha256": "e91a950def7a7d3353b0a5f56a73ed6261efa68092016a962b17f1b783f6a3c4"
+    },
+    {
+      "original_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-typed-name-string-push-firstchecks/prelaunch-observations/AguaLTypedNameStringInternPush-sample002.json",
+      "snapshot_path": "port/verification/logs/proof-memory-admission-metric-evidence-20261203/14-AguaLTypedNameStringInternPush-sample002.json",
+      "bytes": 3689,
+      "sha256": "9ecf0a0b600de05e7e91f5302e674fff14aa4e6daca488cc40f26c803268e25b"
+    },
+    {
+      "original_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-typed-name-string-push-firstchecks/prelaunch-observations/AguaLTypedNameStringInternSlices-sample001.json",
+      "snapshot_path": "port/verification/logs/proof-memory-admission-metric-evidence-20261203/15-AguaLTypedNameStringInternSlices-sample001.json",
+      "bytes": 3685,
+      "sha256": "409790f9f4135cd068af605333849d1359450bdc2c2645b84cdab87b64d93286"
+    },
+    {
+      "original_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-typed-name-string-push-firstchecks/prelaunch-observations/AguaLTypedNameStringInternSlices-sample002.json",
+      "snapshot_path": "port/verification/logs/proof-memory-admission-metric-evidence-20261203/16-AguaLTypedNameStringInternSlices-sample002.json",
+      "bytes": 3692,
+      "sha256": "84b89655f3f25da14d5f00d884cb23a54f8edf46ad6bc655ccd54d021a0024e8"
+    },
+    {
+      "original_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-install-declaration-small-compiler-memory-review-v3.json",
+      "snapshot_path": "port/verification/logs/proof-memory-admission-metric-evidence-20261203/17-x64-install-declaration-small-compiler-memory-review-v3.json",
+      "bytes": 10681,
+      "sha256": "c9322760f844329e8d23dc112e3fa6f7d80331e4782331cdee1fc39bfea0d72b"
+    },
+    {
+      "original_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/proof-memory-review-20261202.json",
+      "snapshot_path": "port/verification/logs/proof-memory-admission-metric-evidence-20261203/18-proof-memory-review-20261202.json",
+      "bytes": 5145,
+      "sha256": "412111d03375280db5d7f47a4264105176bbbeea77befdc366d69ce1fc939cbe"
+    }
+  ],
+  "local_sdk_findings": [
+    {
+      "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/os/proc.h",
+      "lines": "40-85",
+      "finding": "os_proc_available_memory reports the calling process remaining dirty-memory limit, not host free capacity, and is explicitly API_UNAVAILABLE(macos). It is not an appropriate host-admission metric."
+    },
+    {
+      "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/dispatch/source.h",
+      "lines": "136-146,232-260",
+      "finding": "Public pressure notification is available on macOS with NORMAL 1, WARN 2 and CRITICAL 4. System-wide pressure categories are useful independent diagnostics, but provide no byte reservation."
+    },
+    {
+      "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk/usr/include/mach/vm_statistics.h",
+      "lines": "157-163",
+      "finding": "Header says speculative_count is already included in raw free_count. Do not double-count it."
+    }
+  ],
+  "version_limits": {
+    "previously_recorded_running_kernel": "Darwin 25.6.0; xnu-12377.161.14~5/RELEASE_ARM64_T6041",
+    "published_source_version": "xnu-12377.121.6",
+    "published_command_source_version": "system_cmds-1042.120.1",
+    "exact_source_binary_match_established": false,
+    "local_sdk_version": "MacOSX26.5.sdk",
+    "remote_source_full_byte_sha256": null,
+    "remote_source_pin_scope": "Versioned Apple repository tag URLs and inspected function/line locations; not immutable downloaded-byte SHA or resolved tag commit. Exact newer kernel raw URL was unavailable. Python network requests to GitHub API failed DNS; successful web retrieval was used. Local source and log snapshots have exact byte pins."
+  },
+  "recorded_host": {
+    "physical_GiB": 36,
+    "page_size_bytes": 16384,
+    "provenance": "Earlier preserved research snapshot and these actual prelaunch memory_pressure outputs; not a fresh current measurement."
+  },
+  "current_small_compiler_policy": {
+    "helper": "port/verification/x64/compile_typed_name_string_push_native_v2.py",
+    "limits": {
+      "seconds": 45,
+      "rss_kib": 393216,
+      "host_actually_free_kib": 1048576,
+      "host_memory_free_percentage": 50,
+      "sampling_seconds": 0.05
+    },
+    "prelaunch_literal_free_kib": 1441792,
+    "policy_changed": false,
+    "important_distinction": "The 1 GiB literal-free live floor is an operational reserve, much larger than the published kernel free-list target. Replacing it with a pressure category or cache estimate changes policy rather than merely renaming a counter."
+  },
+  "actual_preserved_attempts": [
+    {
+      "receipt": ".proof-native/x64-typed-name-string-push-firstchecks/AguaLTypedNameStringInternModel-attempt01.json",
+      "module": "AguaLTypedNameStringInternModel",
+      "source_sha256": "8f667ba0f0a87fb8a0d27e5049d997d984d054ee15bd7bb0713832d8cdee5a24",
+      "exit_code": 0,
+      "seconds": 1.17,
+      "peak_rss_kib": 244144,
+      "minimum_host_actually_free_kib": 1722048,
+      "minimum_host_memory_free_percentage": 75,
+      "resource_stop": null,
+      "monitor_error": null,
+      "guards": {
+        "seconds": 45,
+        "rss_kib": 393216,
+        "host_actually_free_kib": 1048576,
+        "host_memory_free_percentage": 50,
+        "sampling_seconds": 0.05
+      }
+    },
+    {
+      "receipt": ".proof-native/x64-typed-name-string-push-firstchecks/AguaLTypedNameStringInternPush-attempt01.json",
+      "module": "AguaLTypedNameStringInternPush",
+      "source_sha256": "1aebe4f0c4b2b5e8a021fcaccb1d7eb1b9a5779e274e1a01484b1b7f749cc030",
+      "exit_code": -15,
+      "seconds": 1.38,
+      "peak_rss_kib": 243856,
+      "minimum_host_actually_free_kib": 1034416,
+      "minimum_host_memory_free_percentage": 74,
+      "resource_stop": {
+        "rss_kib": 243856,
+        "host_actually_free_kib": 1034416,
+        "host_memory_free_percentage": 75,
+        "seconds": 1.371550792013295
+      },
+      "monitor_error": null,
+      "guards": {
+        "seconds": 45,
+        "rss_kib": 393216,
+        "host_actually_free_kib": 1048576,
+        "host_memory_free_percentage": 50,
+        "sampling_seconds": 0.05
+      }
+    },
+    {
+      "receipt": ".proof-native/x64-typed-name-string-push-firstchecks/AguaLTypedNameStringInternPush-attempt02.json",
+      "module": "AguaLTypedNameStringInternPush",
+      "source_sha256": "1aebe4f0c4b2b5e8a021fcaccb1d7eb1b9a5779e274e1a01484b1b7f749cc030",
+      "exit_code": 0,
+      "seconds": 1.9,
+      "peak_rss_kib": 248432,
+      "minimum_host_actually_free_kib": 5417408,
+      "minimum_host_memory_free_percentage": 75,
+      "resource_stop": null,
+      "monitor_error": null,
+      "guards": {
+        "seconds": 45,
+        "rss_kib": 393216,
+        "host_actually_free_kib": 1048576,
+        "host_memory_free_percentage": 50,
+        "sampling_seconds": 0.05
+      }
+    },
+    {
+      "receipt": ".proof-native/x64-typed-name-string-push-firstchecks/AguaLTypedNameStringInternSlices-attempt01.json",
+      "module": "AguaLTypedNameStringInternSlices",
+      "source_sha256": "dc7bde788ef1d4a82b7bc1499fd93b9a55b24302d62e85fd15a99161a2926ca7",
+      "exit_code": 1,
+      "seconds": 0.31,
+      "peak_rss_kib": 186416,
+      "minimum_host_actually_free_kib": 5474320,
+      "minimum_host_memory_free_percentage": 75,
+      "resource_stop": null,
+      "monitor_error": null,
+      "guards": {
+        "seconds": 45,
+        "rss_kib": 393216,
+        "host_actually_free_kib": 1048576,
+        "host_memory_free_percentage": 50,
+        "sampling_seconds": 0.05
+      }
+    }
+  ],
+  "actual_preserved_prelaunch_samples": [
+    {
+      "file": ".proof-native/x64-typed-name-string-push-firstchecks/prelaunch-observations/AguaLTypedNameStringInternModel-sample001.json",
+      "module": "AguaLTypedNameStringInternModel",
+      "sample": "sample001",
+      "vm_stat_started": {
+        "unix_seconds": 1796331031.153163,
+        "monotonic_seconds": 284984.638342541
+      },
+      "page_size_bytes": 16384,
+      "literal_free_kib": 3142896,
+      "percentage": 77,
+      "pages": {
+        "Pages free": 196431,
+        "Pages active": 798795,
+        "Pages inactive": 751377,
+        "Pages speculative": 43104,
+        "Pages throttled": 0,
+        "Pages wired down": 181901,
+        "Pages purgeable": 3146,
+        "\"Translation faults\"": 5020742031,
+        "Pages copy-on-write": 288790103,
+        "Pages zero filled": 3170575605,
+        "Pages reactivated": 389529935,
+        "Pages purged": 12200141,
+        "File-backed pages": 780683,
+        "Anonymous pages": 812593,
+        "Pages stored in compressor": 734022,
+        "Pages occupied by compressor": 328115,
+        "Decompressions": 215163743,
+        "Compressions": 255598395,
+        "Pageins": 200211255,
+        "Pageouts": 350643,
+        "Swapins": 53688,
+        "Swapouts": 89614
+      }
+    },
+    {
+      "file": ".proof-native/x64-typed-name-string-push-firstchecks/prelaunch-observations/AguaLTypedNameStringInternPush-sample001.json",
+      "module": "AguaLTypedNameStringInternPush",
+      "sample": "sample001",
+      "vm_stat_started": {
+        "unix_seconds": 1796331032.341175,
+        "monotonic_seconds": 284985.826351833
+      },
+      "page_size_bytes": 16384,
+      "literal_free_kib": 1694640,
+      "percentage": 75,
+      "pages": {
+        "Pages free": 105915,
+        "Pages active": 794929,
+        "Pages inactive": 760865,
+        "Pages speculative": 67651,
+        "Pages throttled": 0,
+        "Pages wired down": 241632,
+        "Pages purgeable": 1056,
+        "\"Translation faults\"": 5020817364,
+        "Pages copy-on-write": 288799261,
+        "Pages zero filled": 3170666337,
+        "Pages reactivated": 389529935,
+        "Pages purged": 12200141,
+        "File-backed pages": 808375,
+        "Anonymous pages": 815070,
+        "Pages stored in compressor": 734014,
+        "Pages occupied by compressor": 328112,
+        "Decompressions": 215163745,
+        "Compressions": 255598395,
+        "Pageins": 200216894,
+        "Pageouts": 350643,
+        "Swapins": 53688,
+        "Swapouts": 89614
+      }
+    },
+    {
+      "file": ".proof-native/x64-typed-name-string-push-firstchecks/prelaunch-observations/AguaLTypedNameStringInternPush-sample002.json",
+      "module": "AguaLTypedNameStringInternPush",
+      "sample": "sample002",
+      "vm_stat_started": {
+        "unix_seconds": 1796331704.3338912,
+        "monotonic_seconds": 285657.817730458
+      },
+      "page_size_bytes": 16384,
+      "literal_free_kib": 5722976,
+      "percentage": 75,
+      "pages": {
+        "Pages free": 357686,
+        "Pages active": 685927,
+        "Pages inactive": 664163,
+        "Pages speculative": 23915,
+        "Pages throttled": 0,
+        "Pages wired down": 250585,
+        "Pages purgeable": 14198,
+        "\"Translation faults\"": 5077676771,
+        "Pages copy-on-write": 293729499,
+        "Pages zero filled": 3189057055,
+        "Pages reactivated": 389760606,
+        "Pages purged": 12229131,
+        "File-backed pages": 757926,
+        "Anonymous pages": 616079,
+        "Pages stored in compressor": 738947,
+        "Pages occupied by compressor": 316722,
+        "Decompressions": 215217026,
+        "Compressions": 255662146,
+        "Pageins": 202198237,
+        "Pageouts": 351177,
+        "Swapins": 53688,
+        "Swapouts": 89614
+      }
+    },
+    {
+      "file": ".proof-native/x64-typed-name-string-push-firstchecks/prelaunch-observations/AguaLTypedNameStringInternSlices-sample001.json",
+      "module": "AguaLTypedNameStringInternSlices",
+      "sample": "sample001",
+      "vm_stat_started": {
+        "unix_seconds": 1796331706.244391,
+        "monotonic_seconds": 285659.728226
+      },
+      "page_size_bytes": 16384,
+      "literal_free_kib": 5658368,
+      "percentage": 75,
+      "pages": {
+        "Pages free": 353648,
+        "Pages active": 687293,
+        "Pages inactive": 665458,
+        "Pages speculative": 25451,
+        "Pages throttled": 0,
+        "Pages wired down": 250537,
+        "Pages purgeable": 14341,
+        "\"Translation faults\"": 5077920789,
+        "Pages copy-on-write": 293764205,
+        "Pages zero filled": 3189123939,
+        "Pages reactivated": 389760606,
+        "Pages purged": 12229131,
+        "File-backed pages": 761224,
+        "Anonymous pages": 616978,
+        "Pages stored in compressor": 738945,
+        "Pages occupied by compressor": 316722,
+        "Decompressions": 215217028,
+        "Compressions": 255662146,
+        "Pageins": 202202822,
+        "Pageouts": 351177,
+        "Swapins": 53688,
+        "Swapouts": 89614
+      }
+    },
+    {
+      "file": ".proof-native/x64-typed-name-string-push-firstchecks/prelaunch-observations/AguaLTypedNameStringInternSlices-sample002.json",
+      "module": "AguaLTypedNameStringInternSlices",
+      "sample": "sample002",
+      "vm_stat_started": {
+        "unix_seconds": 1796331787.460782,
+        "monotonic_seconds": 285740.944456416
+      },
+      "page_size_bytes": 16384,
+      "literal_free_kib": 418128,
+      "percentage": 74,
+      "pages": {
+        "Pages free": 26133,
+        "Pages active": 849638,
+        "Pages inactive": 839587,
+        "Pages speculative": 8073,
+        "Pages throttled": 0,
+        "Pages wired down": 271177,
+        "Pages purgeable": 27714,
+        "\"Translation faults\"": 5084475073,
+        "Pages copy-on-write": 294390833,
+        "Pages zero filled": 3191751965,
+        "Pages reactivated": 389761075,
+        "Pages purged": 12235466,
+        "File-backed pages": 758626,
+        "Anonymous pages": 938672,
+        "Pages stored in compressor": 698076,
+        "Pages occupied by compressor": 305221,
+        "Decompressions": 215255711,
+        "Compressions": 255662152,
+        "Pageins": 202315659,
+        "Pageouts": 351274,
+        "Swapins": 53712,
+        "Swapouts": 89614
+      }
+    }
+  ],
+  "sample_comparisons": [
+    {
+      "before": ".proof-native/x64-typed-name-string-push-firstchecks/prelaunch-observations/AguaLTypedNameStringInternModel-sample001.json",
+      "after": ".proof-native/x64-typed-name-string-push-firstchecks/prelaunch-observations/AguaLTypedNameStringInternPush-sample001.json",
+      "elapsed_seconds": 1.1880092920036986,
+      "literal_free_delta_kib": -1448256,
+      "percentage_before_after": [
+        77,
+        75
+      ],
+      "counter_deltas_pages": {
+        "Pages active": -3866,
+        "Pages inactive": 9488,
+        "Pages speculative": 24547,
+        "Pages wired down": 59731,
+        "File-backed pages": 27692,
+        "Anonymous pages": 2477,
+        "Pages occupied by compressor": -3,
+        "Swapins": 0,
+        "Swapouts": 0,
+        "Pageouts": 0
+      },
+      "page_size_bytes": 16384
+    },
+    {
+      "before": ".proof-native/x64-typed-name-string-push-firstchecks/prelaunch-observations/AguaLTypedNameStringInternSlices-sample001.json",
+      "after": ".proof-native/x64-typed-name-string-push-firstchecks/prelaunch-observations/AguaLTypedNameStringInternSlices-sample002.json",
+      "elapsed_seconds": 81.21623041603016,
+      "literal_free_delta_kib": -5240240,
+      "percentage_before_after": [
+        75,
+        74
+      ],
+      "counter_deltas_pages": {
+        "Pages active": 162345,
+        "Pages inactive": 174129,
+        "Pages speculative": -17378,
+        "Pages wired down": 20640,
+        "File-backed pages": -2598,
+        "Anonymous pages": 321694,
+        "Pages occupied by compressor": -11501,
+        "Swapins": 24,
+        "Swapouts": 0,
+        "Pageouts": 97
+      },
+      "page_size_bytes": 16384
+    }
+  ],
+  "interpretation": [
+    "Literal vm_stat free excludes filesystem caches and is not a complete system-available-memory estimate. A cache-rich healthy system can have low literal free, so the metric can be restrictive as a pressure-health proxy.",
+    "Do not attribute all actual collapses to filesystem cache. In the roughly 81-second Slices sample pair, literal free decreased 5,240,240 KiB while anonymous pages increased 321,694 pages (5,147,104 KiB, about 4.91 GiB), file-backed pages decreased 2,598, and wired pages increased 20,640 (322.5 MiB). The -Q percentage remained 75 to 74.",
+    "In the roughly 1.19-second Model-to-Push pair, wired pages increased 59,731 (933.3 MiB) while literal free fell 1,448,256 KiB. This is aggregate evidence, not attribution to any process or proof job.",
+    "The actual first Push run stopped for the unchanged host-free floor with compiler sampled RSS 243,856 KiB; the second passed with more literal free. Slices attempt01 was an ordinary compile error with no resource stop. A resource-stop receipt is not proof acceptance.",
+    "Sampled process RSS is not a hard allocation cap or complete accounting of compressed footprint, and 50ms polling cannot reserve memory against arbitrary concurrent consumers. Separate vm_stat and -Q commands are not atomic.",
+    "No authoritative categorical NORMAL/WARN/CRITICAL state was measured in this investigation. High -Q percentage is not evidence of NORMAL and does not establish several GiB of available headroom."
+  ],
+  "unsupported_alternatives": [
+    "Blind sum of free + inactive + speculative + purgeable or file-backed counters: categories can overlap and include dirty, busy, protected or actively used pages.",
+    "Treating all speculative pages as immediately reclaimable clean bytes; prior review explicitly documents aging, dirty and busy handling.",
+    "Using os_proc_available_memory/task dirty-limit headroom as a host-memory reserve.",
+    "Multiplying -Q percentage by physical RAM or interpreting it as the pressure category.",
+    "Deriving a smaller safe operational floor directly from the published 62.5 MiB kernel target, a successful 244 MiB sampled compiler, or lack of swapouts in a brief sample."
+  ],
+  "safe_options": [
+    {
+      "option": "No policy change",
+      "scope": "All compiler, kernel-checker and HOL workloads",
+      "recommendation": "Retain present admission/live guards and serial execution. This is the only operational recommendation justified now."
+    },
+    {
+      "option": "Separately reviewed diagnostics-only sampling",
+      "scope": "Existing read-only counters and a verified pressure-category source",
+      "recommendation": "Record timestamped literal/raw-Mach components, target if available, authoritative pressure category, swap/compression/pageout deltas and process group RSS without changing admission. Missing or unavailable observations must not manufacture safety. No sampler is implemented or run by this report."
+    },
+    {
+      "option": "Potential later 384 MiB compiler-only proposal",
+      "scope": "Exactly the current 45-second serial small compiler workload",
+      "recommendation": "Would require explicit reviewed policy change, validated pressure monitor initialization and failures, independently justified reserve and pilot/rollback design. Keep RSS/time/identity/proof checks. This report supplies no new numeric floor and does not approve a pilot."
+    },
+    {
+      "option": "1 GiB-cap checker/proof or larger HOL workloads",
+      "scope": "Distinct from current small compiler",
+      "recommendation": "Do not extrapolate small-compiler observations or relax their existing larger admission/reserve rules. No measurements of a new proof configuration were taken."
+    }
+  ],
+  "read_only_query_limit": {
+    "command": [
+      "/usr/sbin/sysctl",
+      "vm.vm_page_free_target",
+      "kern.memorystatus_vm_pressure_level",
+      "vm.page_free_wanted",
+      "vm.memory_pressure"
+    ],
+    "exit_code": 1,
+    "output": "sysctl: sysctl fmt -1 1024 1: Operation not permitted",
+    "values_obtained": false,
+    "escalation_attempted": false,
+    "exact_command_start_timestamp_retained": false,
+    "meaning": "Sandbox blocked this read-only query. Current target/category remain unverified; denial is not evidence that the kernel API is absent. No new vm_stat or memory_pressure command was run in this diagnostic; listed measurements are preserved parent-run observations."
+  },
+  "changes": "Only this new report and exact evidence snapshots. No existing source, guard, helper or accepted record changed.",
+  "new_artifacts": [
+    "port/verification/logs/proof-memory-admission-metric-review-20261203.json",
+    "port/verification/logs/proof-memory-admission-metric-evidence-20261203/01-proof-memory-speculative-pages-review-20261203.json",
+    "port/verification/logs/proof-memory-admission-metric-evidence-20261203/02-compile_typed_name_string_push_native_v2.py",
+    "port/verification/logs/proof-memory-admission-metric-evidence-20261203/03-proc.h",
+    "port/verification/logs/proof-memory-admission-metric-evidence-20261203/04-vm_statistics.h",
+    "port/verification/logs/proof-memory-admission-metric-evidence-20261203/05-source.h",
+    "port/verification/logs/proof-memory-admission-metric-evidence-20261203/06-vm_stat.1",
+    "port/verification/logs/proof-memory-admission-metric-evidence-20261203/07-memory_pressure.1",
+    "port/verification/logs/proof-memory-admission-metric-evidence-20261203/08-AguaLTypedNameStringInternModel-attempt01.json",
+    "port/verification/logs/proof-memory-admission-metric-evidence-20261203/09-AguaLTypedNameStringInternPush-attempt01.json",
+    "port/verification/logs/proof-memory-admission-metric-evidence-20261203/10-AguaLTypedNameStringInternPush-attempt02.json",
+    "port/verification/logs/proof-memory-admission-metric-evidence-20261203/11-AguaLTypedNameStringInternSlices-attempt01.json",
+    "port/verification/logs/proof-memory-admission-metric-evidence-20261203/12-AguaLTypedNameStringInternModel-sample001.json",
+    "port/verification/logs/proof-memory-admission-metric-evidence-20261203/13-AguaLTypedNameStringInternPush-sample001.json",
+    "port/verification/logs/proof-memory-admission-metric-evidence-20261203/14-AguaLTypedNameStringInternPush-sample002.json",
+    "port/verification/logs/proof-memory-admission-metric-evidence-20261203/15-AguaLTypedNameStringInternSlices-sample001.json",
+    "port/verification/logs/proof-memory-admission-metric-evidence-20261203/16-AguaLTypedNameStringInternSlices-sample002.json",
+    "port/verification/logs/proof-memory-admission-metric-evidence-20261203/17-x64-install-declaration-small-compiler-memory-review-v3.json",
+    "port/verification/logs/proof-memory-admission-metric-evidence-20261203/18-proof-memory-review-20261202.json"
+  ],
+  "unproved_or_unmeasured": [
+    "Exact running XNU and system_cmds source-to-binary match",
+    "Current categorical pressure and actual free target",
+    "Any conservative clean-cache byte budget or guarantee of immediate allocation",
+    "Safety of any reduced literal reserve",
+    "Linux/Codex Cloud available-memory or cgroup budget and required VM size"
+  ]
+}

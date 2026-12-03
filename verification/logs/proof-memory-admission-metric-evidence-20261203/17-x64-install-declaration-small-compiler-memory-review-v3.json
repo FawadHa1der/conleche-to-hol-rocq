@@ -1,0 +1,186 @@
+{
+  "recorded_utc": "2026-12-03T11:57:46.143894+00:00",
+  "status": "Scoped resource-policy revision before compilation; no compiler result is implied.",
+  "user_authorization": "Lower memory requirements only if safe and sensible; continue locally.",
+  "scope": "Only the two ordinary declaration proof modules. Serial compiler; prior kernel check and all Main/HOL limits unchanged.",
+  "prior_helper": "verification/x64/compile_install_declaration_native_v2.py",
+  "prior_helper_sha256": "3d5e5bc1047e3a018e7e475575c37d7436b228ea73d3fc31e77e122a657b1e7b",
+  "helper": "verification/x64/compile_install_declaration_native_v3.py",
+  "helper_sha256": "d758f1b6a59217c32553b2b8f8280a1439ab131b310dbb056a31b2bf66ec400c",
+  "exact_difference": [
+    "--- compile_install_declaration_native_v2.py",
+    "+++ compile_install_declaration_native_v3.py",
+    "@@ -20,7 +20,7 @@",
+    " RETURN_OBJECTS = NATIVE / 'x64-install-return-records5549'",
+    " RESET_OBJECTS = NATIVE / 'x64-install-reset-trace5556'",
+    " MODULES = ['AguaLErecCiDeclarationMeaning', 'AguaLInstallDeclarationMeaning']",
+    "-LIMITS = {'seconds': 45, 'rss_kib': 524288, 'host_actually_free_kib': 2097152,",
+    "+LIMITS = {'seconds': 45, 'rss_kib': 524288, 'host_actually_free_kib': 1048576,",
+    "           'host_memory_free_percentage': 20, 'sampling_seconds': 0.05}",
+    " def sha(path):",
+    "     with path.open('rb') as stream:"
+  ],
+  "unchanged": {
+    "compiler_rss_cap_kib": 524288,
+    "seconds": 45,
+    "host_memory_free_percentage_floor": 20,
+    "sampling_seconds": 0.05,
+    "identity_checks": "Byte-identical source/object/runtime/dependency checks, before and after successful compilation.",
+    "semantics": "No theorem, axiom, checker option, or proof acceptance criterion changed."
+  },
+  "actual_free_reserve_kib": {
+    "before": 2097152,
+    "after": 1048576
+  },
+  "new_prelaunch_cap_plus_reserve_kib": 1572864,
+  "rationale": "18 closely related compiler attempts peaked at 365840 KiB and all finished within 2.17 seconds. The 512 MiB process cap is retained and the 1 GiB runtime reserve is twice that cap. This is a monitored operational choice, not a guarantee against arbitrary concurrent host allocation. No speculative cache estimate is counted toward admission.",
+  "measured_attempts": [
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-ci-denotation-firstchecks/AguaLErecCiDenotation-attempt01.json",
+      "sha256": "5ef732d3f09157278b0760a52be596642547bf93375a5f564189e7b8fdc43a42",
+      "module": "AguaLErecCiDenotation",
+      "exit_code": 1,
+      "peak_rss_kib": 267168,
+      "seconds": 0.43
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-ci-denotation-firstchecks/AguaLErecCiDenotation-attempt02.json",
+      "sha256": "f36dac57ebb92de9071cc56e794979bbce36bed27c8d104238ff88eb0f680dc4",
+      "module": "AguaLErecCiDenotation",
+      "exit_code": 1,
+      "peak_rss_kib": 267952,
+      "seconds": 0.43
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-ci-denotation-firstchecks/AguaLErecCiDenotation-attempt03.json",
+      "sha256": "9045706a18c029639389e77ddcd0f6538f1122e41e16989d1bc7a32cb37d6e45",
+      "module": "AguaLErecCiDenotation",
+      "exit_code": 1,
+      "peak_rss_kib": 266192,
+      "seconds": 0.42
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-ci-denotation-firstchecks/AguaLErecCiDenotation-attempt04.json",
+      "sha256": "1164dcfd5f56b0164497d2ee7c69147c1968a0e1ce0bd2f2e26dd777c26c7fa4",
+      "module": "AguaLErecCiDenotation",
+      "exit_code": 0,
+      "peak_rss_kib": 306368,
+      "seconds": 1.0
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-ci-denotation-firstchecks/AguaLErecGraphFrame-attempt01.json",
+      "sha256": "2a173700e8b4b98c089f46fe0ec9c8d177ea324bb256daee657986e95a837564",
+      "module": "AguaLErecGraphFrame",
+      "exit_code": 1,
+      "peak_rss_kib": 172032,
+      "seconds": 0.25
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-ci-denotation-firstchecks/AguaLErecGraphFrame-attempt02.json",
+      "sha256": "d08767ef82c2e8571b6718a62dd1ddb2277211f4852d95022f314f6f552cfe95",
+      "module": "AguaLErecGraphFrame",
+      "exit_code": 1,
+      "peak_rss_kib": 242080,
+      "seconds": 1.48
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-ci-denotation-firstchecks/AguaLErecGraphFrame-attempt03.json",
+      "sha256": "61e5d166a0bcc3ccd0106cec8994dd6e8efe365be3333557c18be40ceaa235d2",
+      "module": "AguaLErecGraphFrame",
+      "exit_code": 0,
+      "peak_rss_kib": 246608,
+      "seconds": 2.17
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-ci-denotation-firstchecks/AguaLErecParameterWords-attempt01.json",
+      "sha256": "1fae83dc12b670e6b2305e8efe0577b35f02dd7e7d385a59ad08036259d4c77c",
+      "module": "AguaLErecParameterWords",
+      "exit_code": 1,
+      "peak_rss_kib": 161648,
+      "seconds": 0.3
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-ci-denotation-firstchecks/AguaLErecParameterWords-attempt02.json",
+      "sha256": "f39c64dd8528a8926c0f782a48a0b59a6eb5c3a1b31b8ce919834f70ed525c38",
+      "module": "AguaLErecParameterWords",
+      "exit_code": 1,
+      "peak_rss_kib": 171456,
+      "seconds": 0.24
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-ci-denotation-firstchecks/AguaLErecParameterWords-attempt03.json",
+      "sha256": "c3266487e1eaf34436ac07dd6d67cf057791d86da42da5d804484c7bf604dab8",
+      "module": "AguaLErecParameterWords",
+      "exit_code": 0,
+      "peak_rss_kib": 243104,
+      "seconds": 0.83
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-ci-denotation-firstchecks/AguaLInstallCiDenotation-attempt01.json",
+      "sha256": "7cd6932de728beee433834d46275f4a79f295109fe919051adc91205aabbd138",
+      "module": "AguaLInstallCiDenotation",
+      "exit_code": 0,
+      "peak_rss_kib": 365840,
+      "seconds": 1.48
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-ci-denotation-firstchecks/AguaLInstallExprMask-attempt01.json",
+      "sha256": "efdd98e761900d523e9b62b87f036e9824f4769744c7a20039319f563eab3265",
+      "module": "AguaLInstallExprMask",
+      "exit_code": 0,
+      "peak_rss_kib": 261584,
+      "seconds": 0.53
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-ci-denotation-firstchecks/AguaLIwResetMeaning-attempt01.json",
+      "sha256": "f98d22b6cef96e905be0377ec7f0a545383e628d27c7666f77dd8185d6e6941b",
+      "module": "AguaLIwResetMeaning",
+      "exit_code": 1,
+      "peak_rss_kib": 189376,
+      "seconds": 0.26
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-ci-denotation-firstchecks/AguaLIwResetMeaning-attempt02.json",
+      "sha256": "976cadcd689765fd5d5b302a9f5829f48bd682c5214516de3ba09945e42db095",
+      "module": "AguaLIwResetMeaning",
+      "exit_code": 1,
+      "peak_rss_kib": 225328,
+      "seconds": 0.36
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-ci-denotation-firstchecks/AguaLIwResetMeaning-attempt03.json",
+      "sha256": "a5b88b0a8d500f4240990c69f22066c8368fb6bdc56aaf0252598c65a385a742",
+      "module": "AguaLIwResetMeaning",
+      "exit_code": 0,
+      "peak_rss_kib": 269952,
+      "seconds": 0.6
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-ci-declaration-firstchecks/AguaLErecCiDeclarationMeaning-attempt01.json",
+      "sha256": "8f2e481545f9edff9bfba13eb389a6d418d14d1d0daab29af9561fb3b6fa8740",
+      "module": "AguaLErecCiDeclarationMeaning",
+      "exit_code": 1,
+      "peak_rss_kib": 258080,
+      "seconds": 0.36
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-ci-declaration-firstchecks/AguaLErecCiDeclarationMeaning-attempt02.json",
+      "sha256": "af29370324b439a1bd1aafb5dd2e1334ca0d9ee36a0f6b6d4930ec4aab8d925f",
+      "module": "AguaLErecCiDeclarationMeaning",
+      "exit_code": 1,
+      "peak_rss_kib": 265552,
+      "seconds": 0.48
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-ci-declaration-firstchecks/AguaLErecCiDeclarationMeaning-attempt03.json",
+      "sha256": "3c5dc656abaa7ea30253143ab2cbb9b61f6a10b9a6b6f8e82aaad743975b2d66",
+      "module": "AguaLErecCiDeclarationMeaning",
+      "exit_code": 1,
+      "peak_rss_kib": 264400,
+      "seconds": 0.42
+    }
+  ],
+  "host_vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   126024.\nPages active:                                 873998.\nPages inactive:                               891299.\nPages speculative:                              4009.\nPages throttled:                                   0.\nPages wired down:                             233500.\nPages purgeable:                              157410.\n\"Translation faults\":                     4667259434.\nPages copy-on-write:                       257399294.\nPages zero filled:                        2857715276.\nPages reactivated:                         386913159.\nPages purged:                               11058154.\nFile-backed pages:                            659952.\nAnonymous pages:                             1109354.\nPages stored in compressor:                   461202.\nPages occupied by compressor:                 170485.\nDecompressions:                            214710142.\nCompressions:                              254487919.\nPageins:                                   188913977.\nPageouts:                                     345878.\nSwapins:                                       53509.\nSwapouts:                                      89614.\n",
+  "host_memory_pressure": "The system has 38654705664 (2359296 pages with a page size of 16384).\nSystem-wide memory free percentage: 82%\n",
+  "full_port_complete": false
+}

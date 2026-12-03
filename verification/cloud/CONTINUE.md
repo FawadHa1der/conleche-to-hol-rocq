@@ -1,0 +1,135 @@
+# Continue the full port in Codex Cloud
+
+The user requested moving this ongoing work to Codex Cloud, with the same goal:
+complete a faithful end-to-end port of the pinned con-leche and con-agua in Rocq
+and HOL Light, including the actual upstream x64 execution chain. The user
+authorized managing subagents and wants sustained progress without shortcuts.
+Keep `full_port_complete=false` until every fidelity obligation and final kernel
+audit is closed. A cloud setup, source review, compilation, module count, or
+successful configured replay is not end-to-end completion.
+
+## Checkout and first actions
+
+Repository: https://github.com/FawadHa1der/conleche-to-hol-rocq
+
+Branch: `complete-upstream-port`. Start at the exact commit supplied by the task
+submission. Read `verification/CLOUD_HANDOFF.json`, `verification/STATUS.md`,
+`verification/RESULTS.json`, and `UPSTREAM.lock.json`. The lock's `port.commit`
+identifies the original audited revision, not the continuation branch HEAD.
+
+Use a fresh parent workspace with this repository and the two upstream siblings:
+
+```sh
+python3 verification/cloud/workspace.py --clone-upstreams
+```
+
+That helper inspects tools and clones exact pins; it does not install a toolchain
+or execute proofs. It refuses to overwrite an existing mismatched upstream.
+Preserve standalone con-leche versus the different con-agua vendored revision.
+
+Measure `/proc/meminfo`, the process's actual cgroup memory limit/current usage,
+CPU and disk before expensive work. Host MemTotal can overstate container RAM.
+64 GiB was the local sizing recommendation, not a verified cloud requirement or
+available allocation. The largest recorded compiler peak is about 11.9 GiB;
+the full replay peak is unknown. Report an actual capacity blocker if present.
+Do not provision a paid external VM without a provider/budget authorization.
+
+## Rebuild the proof environment
+
+Recorded working versions are OCaml 5.4.1, Rocq core/runtime/stdlib 9.2.0,
+Camlp5 8.05.03, Zarith 1.14 and camlp-streams 5.0.1. Inspect
+`verification/logs/rocq-native-toolchain-checkpoint.json` for exact source hashes
+and `audit/evidence/toolchain.txt` for the earlier Linux package environment.
+Inspect the HOL bootstrap source/hash records before selecting HOL Light; the
+historical Linux package was `1:3.1.0+git20260619-2+b3`. Do not substitute current
+HEAD or a different proof kernel silently. Bootstrap serially with recorded
+versions, verifying source downloads and reporting dependency availability.
+
+The local `.proof-native` directory, opam prefix, Mach-O executables, stopped
+Docker container and 18 live native HOL parents are absent from Git and cannot
+be assumed available in Cloud. Archived `.vo/.cmi/.cmo` files and receipts are
+historical evidence. Fresh Linux builds and HOL replay are required unless
+exact source/object/toolchain compatibility is independently demonstrated.
+
+Historical helpers contain absolute Mac paths, Darwin `vm_stat`, process-start
+identity checks and `F_NOCACHE`. Preserve them and their immutable manifests.
+Create new, reviewed Linux drivers using portable paths and cgroup-aware memory
+accounting. Do not rewrite historical hashes, fabricate receipts, or weaken
+proof acceptance. Launch one real compiler/kernel/HOL job at a time, preserve
+every failure and admission refusal, and monitor/stop only the job's own group.
+Read the frozen memory review in
+`verification/logs/proof-memory-admission-metric-review-20261203.json` before
+changing resource policy; it does not authorize lowering proof requirements.
+
+## Current accepted boundaries
+
+- Main Rocq: 4,440 cumulative target-checked modules; last full recursive audit
+  covered 3,299. See the Main checkpoint named in `CLOUD_HANDOFF.json`.
+- Con-agua source: 5,684 cumulative target-checked pairs, through exact typed
+  string lookup. Authoritative checkpoint:
+  `verification/x64/checker-typed-name-string-projection-checkpoint.json`,
+  SHA256 `29e092855e613083e25bba4efc3be18712504b3565cddda538dd30a835b925b5`.
+  Last generic x64 recursive audit covered 2,181. Counts are not percentages.
+- HOL: actual local accepted registry 446, with stage1's ten exact closed
+  `Source_success_refinement` exports audited. Cloud must reconstruct its runtime.
+  Stage2's prospective registry 481 has **not** been proved or accepted.
+
+## Immediate pending work
+
+1. Four string push modules: `InternModel` and `InternPush` compiled successfully.
+   `InternSlices` failed on the ambiguous `[->|->]` token pattern; the current
+   proof-only spacing repair `[-> | ->]` has not compiled. Its second source
+   snapshot exists, but admission refused before a second compiler attempt.
+   `InternPushWF` is unattempted. Preserve all four actual attempts and five
+   admission observations in
+   `verification/logs/x64-typed-name-string-push-cloud-freeze-v1/`.
+   Port the reviewed v2 firstcheck recipe, compile, then independently kernel
+   check before advancing the accepted boundary.
+2. Three string writer modules have a reviewed ready Mac recipe, independent
+   of the pending push/intern modules, and remain uncompiled. Five full
+   `intern_nstr` modules and four actual caller companions are source-reviewed,
+   uncompiled, and need their real prerequisite acceptance materialized. Their
+   draft recipes intentionally fail closed. Do not invent a future baseline.
+3. Two promotion transport modules are source-reviewed and uncompiled.
+   `pool_copy0` requires `Grow0/SlKeep`, not global prefix agreement;
+   `copy0Loop` is an embedded statement. `pi_nstr` clears CTL[1] while scratch
+   rows remain. Use a separately named transient invariant and prove actual
+   promote/dropScratch restoration of full NWF; do not weaken full NWF or
+   replace execution by a structural premise. Scratch-hit handling differs
+   in `internPersistent`.
+4. HOL stage2: 33 prerequisite modules and two controllers passed compilation
+   and artifact reviews. The v4 proof recipe passed independent/root review
+   and 28 synthetic regressions, but **no actual proof request ran**. Two
+   memory deferrals are preserved; sample002 reached the runner and refused
+   before request/session creation. Rebuild Linux runtime, then audit all 146
+   exact exports, hypotheses, free variables, axioms, definitions, rewrites,
+   registration witnesses and actual runtime dependencies. The generated
+   definition delta is unknown; do not assume it equals the direct source
+   definition count. Main record:
+   `verification/logs/hol-native-dynamic-restore-stage2-proof-proposal-v4.json`.
+5. HOL stage3 is a 32-source/129-export metadata plan conditional on stage2.
+   Four original interface files were missing locally; recovery metadata exists
+   but no Docker copy ran. Cloud cannot access that local stopped container.
+   Reconstruct exact interfaces or produce a reviewed fresh build and receipts.
+
+## Keep the whole goal
+
+Continue the parser and record/error correspondence, actual checker/declaration
+semantics, replacement primitive foundations, inductive model and recursor
+construction, installed quotient/Nat behavior, Main worker/installation/fairness
+and runtime identity, HOL dynamic recursive promises and GraphRecKit, con-agua
+reachable-state invariants and allocating guard/install/fold composition,
+sufficient fuel/termination, and actual compiler/ABI/instruction encoding/ISA
+execution refinement for the pinned upstream artifact. Finish both systems'
+definition-level correspondence and final recursive kernel audits.
+
+Use the detailed obligation records in STATUS/RESULTS, not this short handoff as
+an exhaustive proof specification. Keep explicit primitive premises and existing
+axiom boundaries; no admissions, fake kernels, weakened statements, assumed
+endpoint equivalences or completion based on differential fixtures alone.
+`verify_all.sh --proofs-only` replays configured checks; it is not the full-port
+completion test. Preserve the failing full-completion gate until justified.
+
+Commit coherent, audited progress on the continuation branch and record actual
+commands/results. If cloud limits prevent a particular replay, keep working on
+independent obligations, preserve the exact blocker, and report it honestly.
