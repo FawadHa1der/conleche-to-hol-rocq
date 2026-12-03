@@ -1,0 +1,147 @@
+{
+  "status": "source_only_conservative_admission_reduction_proposed_not_executed",
+  "old_runner": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-proof-v10.py",
+    "sha256": "af82d5bc2a6730d74a35ef2d6ef6be967af13ad45477817dc0301163c27ba076"
+  },
+  "new_runner": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-proof-v11.py",
+    "sha256": "f393b7ceceb068d5274ea3b9c956033a8b600c00382b8c7248ba7e8b54aaeb5d"
+  },
+  "exact_runner_diff": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-proof-4gib-v11.diff",
+    "sha256": "8f3a7fd5611ea9eb10e04c0e27237ff3a3cbb0eac6a7da2f824f470dc420453d"
+  },
+  "prelaunch_stop_review": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-proof-prelaunch10-parser-review-v1.json",
+    "sha256": "c358484ff64e6482b77c5053519a6ad0e90524d1d2852ff5d4d4bc1fdcfbd083"
+  },
+  "requested_prelaunch_free_kib": 4194304,
+  "budget": {
+    "monitored_new_group_cap_kib": 1048576,
+    "minimum_live_free_kib": 2097152,
+    "additional_admission_margin_kib": 1048576
+  },
+  "unchanged": {
+    "seconds": 180,
+    "group_rss_kib": 1048576,
+    "host_free_kib": 2097152,
+    "host_free_percent": 20
+  },
+  "rationale": "4GiB admission supplies1GiB beyond the1GiB monitored group cap plus2GiB live reserve. It is more conservative than the minimum3GiB arithmetic budget. Actual global free memory and pressure are rechecked during framing and every monitoring iteration; all runtime conditions and cleanup remain byte-identical.",
+  "monitor_scope": [
+    "The admission child blocks before proof work until nonce/PID/start/PGID authentication and acknowledgment.",
+    "The monitor sums all rows in the authenticated request-child and newly forked warm-server PGIDs. Direct children of the request child are also included before setsid, deduplicated by PID.",
+    "The exact loaded source and auditor create no process; the server initializer forks one new warm server after the full source and audit return. Its later queue-loop fork is not triggered by this request.",
+    "On failure the exact authenticated new groups are rechecked by PID/start/command before SIGTERM and bounded SIGKILL escalation. Late warm-server discovery is repeated via its source STARTED/server.pid/origin evidence. Retained parents are excluded and never signalled."
+  ],
+  "limits_of_evidence": [
+    "Polling and process discovery are sampled, not an operating-system hard memory reservation. External allocations and allocation bursts between samples remain possible under either admission floor.",
+    "The unchanged monitor includes process-visibility assertions and fails on readback/identity errors;4GiB retains an extra1GiB admission margin for these intervals and helper overhead.",
+    "Prior executed attempts are incomplete initializers; their44\u201372MiB sampled peaks do not bound the unexecuted final theorem/auditor/warm-fork path. The1GiB live cap remains authoritative."
+  ],
+  "prior_executed_samples": [
+    {
+      "attempt": 1,
+      "checkpoint": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-proof-attempt1-checkpoint.json",
+        "sha256": "6351d23fda1f73b5b953e55fecba95e7b999752a0323fae36574a09927ba0bcc"
+      },
+      "seconds": 3.297,
+      "sampled_peak_new_groups_rss_kib": 44672,
+      "minimum_actual_free_kib": 9693392,
+      "new_parent_retained": false
+    },
+    {
+      "attempt": 2,
+      "checkpoint": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-proof-attempt2-checkpoint.json",
+        "sha256": "90a76c6d1ef1df3df17f92f86061265629a5e343d93a6c12a1f6af599e44c058"
+      },
+      "seconds": 4.039,
+      "sampled_peak_new_groups_rss_kib": 45552,
+      "minimum_actual_free_kib": 7417360,
+      "new_parent_retained": false
+    },
+    {
+      "attempt": 3,
+      "checkpoint": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-proof-attempt3-checkpoint.json",
+        "sha256": "2782465619eba4515d24b57a324a829a637bae750987d1e453f3920bbff4ab1c"
+      },
+      "seconds": 182.145,
+      "sampled_peak_new_groups_rss_kib": 62128,
+      "minimum_actual_free_kib": 8573632,
+      "new_parent_retained": false
+    },
+    {
+      "attempt": 4,
+      "checkpoint": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-proof-attempt4-checkpoint.json",
+        "sha256": "4c4b09d590957ef9e4873dba9b9189e85d8463fecb14bba6ce187418a58acff4"
+      },
+      "seconds": 182.14,
+      "sampled_peak_new_groups_rss_kib": 62080,
+      "minimum_actual_free_kib": 10174784,
+      "new_parent_retained": false
+    },
+    {
+      "attempt": 5,
+      "checkpoint": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-proof-attempt5-checkpoint.json",
+        "sha256": "25b44134c2a1664af97b11c50b8472d88de3a1ba619012a0826243099479e301"
+      },
+      "seconds": 5.573,
+      "sampled_peak_new_groups_rss_kib": 50416,
+      "minimum_actual_free_kib": 11736816,
+      "new_parent_retained": false
+    },
+    {
+      "attempt": 6,
+      "checkpoint": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-proof-attempt6-checkpoint.json",
+        "sha256": "cbc74cc65e77b0dff2347c31fedda0b7c83de7fd864daa0e85acbf3183ebdc21"
+      },
+      "seconds": 5.569,
+      "sampled_peak_new_groups_rss_kib": 50736,
+      "minimum_actual_free_kib": 13125680,
+      "new_parent_retained": false
+    },
+    {
+      "attempt": 7,
+      "checkpoint": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-proof-attempt7-checkpoint.json",
+        "sha256": "57e2ae04e8d3e8cb97124f17dd55be8579e42121cf157b0eed12abd1c5dc6c86"
+      },
+      "seconds": 182.185,
+      "sampled_peak_new_groups_rss_kib": 65008,
+      "minimum_actual_free_kib": 11117536,
+      "new_parent_retained": false
+    },
+    {
+      "attempt": 8,
+      "checkpoint": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-proof-attempt8-checkpoint.json",
+        "sha256": "71dcf30e95ecaf7561b7e469746da5d875f5c6b4ef9ff8c1c4ffa8ce5cc3ce27"
+      },
+      "seconds": 6.744,
+      "sampled_peak_new_groups_rss_kib": 52976,
+      "minimum_actual_free_kib": 11706048,
+      "new_parent_retained": false
+    },
+    {
+      "attempt": 9,
+      "checkpoint": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-proof-attempt9-checkpoint.json",
+        "sha256": "fc6aea11d458c30a2bccc6e7751fb72b84d206c883c4e318d4be58f5333a90de"
+      },
+      "seconds": 7.132,
+      "sampled_peak_new_groups_rss_kib": 71584,
+      "minimum_actual_free_kib": 11257920,
+      "new_parent_retained": false
+    }
+  ],
+  "sole_slot_required": true,
+  "source_controls_and_nonce_request_paths_reused_only_because_prelaunch10_did_not_create_them": true,
+  "no_docker_daemon_parent_retirement_or_runtime_action": true
+}

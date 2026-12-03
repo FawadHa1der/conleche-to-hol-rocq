@@ -1,0 +1,46 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-admission-v8.ml
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-admission-v9.ml
+@@ -28,10 +28,10 @@
+      independently authenticate actual PGID=PID before acknowledgment. *)
+   let expected_pgid = pid in
+   if ppid <> 3731 then failwith "NATIVE ADMISSION: wrong parent";
+-  native_session_write_lines "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/promise-protocol-request-v8/child-identity.txt"
+-    [string_of_int pid; string_of_int ppid; "expected_pgid=" ^ string_of_int expected_pgid; "e06d7544ffffa536607da598b5205f7b44c7fa79bba1c81b"];
+-  let input = open_in "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/promise-protocol-request-v8/ack" in
++  native_session_write_lines "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/promise-protocol-request-v9/child-identity.txt"
++    [string_of_int pid; string_of_int ppid; "expected_pgid=" ^ string_of_int expected_pgid; "8b7cbe1e785b6e9d6f24787c7495315dbf50d89a8056324a"];
++  let input = open_in "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/promise-protocol-request-v9/ack" in
+   let ack = Fun.protect ~finally:(fun () -> close_in_noerr input) (fun () -> input_line input) in
+-  if ack <> "e06d7544ffffa536607da598b5205f7b44c7fa79bba1c81b" ^ ":" ^ string_of_int pid then failwith "NATIVE ADMISSION: bad acknowledgment";
++  if ack <> "8b7cbe1e785b6e9d6f24787c7495315dbf50d89a8056324a" ^ ":" ^ string_of_int pid then failwith "NATIVE ADMISSION: bad acknowledgment";
+   native_session_check_closed_state ();
+-  Printf.printf "[NATIVE PROMISE PROTOCOL ADMITTED] %d %s\n%!" pid "e06d7544ffffa536607da598b5205f7b44c7fa79bba1c81b"
++  Printf.printf "[NATIVE PROMISE PROTOCOL ADMITTED] %d %s\n%!" pid "8b7cbe1e785b6e9d6f24787c7495315dbf50d89a8056324a"
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-server-v8.ml
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-server-v9.ml
+@@ -32,14 +32,14 @@
+  match Unix.fork () with
+  | 0 ->
+     let session_id = Unix.setsid () in
+-    let dir = "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/promise-protocol-session-v8" in
++    let dir = "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/promise-protocol-session-v9" in
+     let file name = Filename.concat dir name in
+     List.iter (fun n -> if Sys.file_exists (file n) then failwith "NATIVE WARM: reused directory")
+       ["server.pid";"queue";"baseline-units.txt";"active.pid";"session.log";"origin.txt"];
+     let fd = Unix.openfile (file "session.log") [Unix.O_WRONLY;Unix.O_CREAT;Unix.O_EXCL] 0o600 in
+     Unix.dup2 fd Unix.stdout;Unix.dup2 fd Unix.stderr;Unix.close fd;
+     native_session_write_lines (file "origin.txt")
+-      [string_of_int origin; string_of_int (Unix.getpid ()); string_of_int session_id; "e06d7544ffffa536607da598b5205f7b44c7fa79bba1c81b"];
++      [string_of_int origin; string_of_int (Unix.getpid ()); string_of_int session_id; "8b7cbe1e785b6e9d6f24787c7495315dbf50d89a8056324a"];
+     native_session_write_lines (file "server.pid") [string_of_int (Unix.getpid ())];
+     native_session_check_closed_state ();
+     let units = List.sort String.compare (Dynlink.all_units ()) in
+@@ -47,7 +47,7 @@
+     Unix.mkfifo (file "queue") 0o600;
+     let input = Unix.in_channel_of_descr (Unix.openfile (file "queue") [Unix.O_RDWR] 0o600) in
+     Gc.compact ();
+-    Printf.printf "[NATIVE PROMISE PROTOCOL BASELINE] units=%d nonce=%s\n%!" (List.length units) "e06d7544ffffa536607da598b5205f7b44c7fa79bba1c81b";
++    Printf.printf "[NATIVE PROMISE PROTOCOL BASELINE] units=%d nonce=%s\n%!" (List.length units) "8b7cbe1e785b6e9d6f24787c7495315dbf50d89a8056324a";
+     let rec loop () =
+       Printf.printf "[NATIVE PROMISE PROTOCOL READY]\n%!";
+       match input_line input with

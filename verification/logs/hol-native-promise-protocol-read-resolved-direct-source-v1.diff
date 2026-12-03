@@ -1,0 +1,14 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_protocol_phase_exact.ml
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_protocol_read_resolved_direct.ml
+@@ -248,9 +248,8 @@
+     value=(match stored with NONE -> ([],[]) | SOME result -> result)`,
+   REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_PROMISE_READ] THEN
+   STRUCT_CASES_TAC(ISPEC `source_promiseCells s k`(cases "option")) THEN
+-  REWRITE_TAC[distinctness "option";injectivity "option"] THEN
+-  STRUCT_CASES_TAC(ISPEC `a:source_promise_payload option`(cases "option")) THEN
+-  REWRITE_TAC[distinctness "option";injectivity "option"] THEN MESON_TAC[]);;
++  REWRITE_TAC[distinctness "option";injectivity "option";UNWIND_THM1] THEN
++  MATCH_ACCEPT_TAC EQ_SYM_EQ);;
+ let () = Printf.printf "[SOURCE PROMISE STAGE] SOURCE_PROMISE_READ_STABLE\n%!";;
+ let SOURCE_PROMISE_READ_STABLE = prove
+  (`!commands before after k value.source_promiseGood before /\ source_promiseRun commands before after /\

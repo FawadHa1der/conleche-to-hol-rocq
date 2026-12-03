@@ -1,0 +1,47 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-parent-preservation-after-promise-failure10-review-v1.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-retained-parents-review-v1.py
+@@ -1,4 +1,4 @@
+-"""Read-only native14 authentication and terminal Linux48 archive/provider review.
++"""Read-only native15 authentication and terminal Linux48 archive/provider review.
+ No Docker, compiler, proof, FIFO access, signal, or parent restoration.
+ The native identity/idle/baseline loop is copied exactly from the sealed prior reviewer.
+ """
+@@ -37,7 +37,14 @@
+ m14=json.loads(manifest.read_text());assert m14['native_parents'][:-1]==j['native_parents']and len(m14['native_parents'])==14
+ assert sha(nplan['prior_reviewer']['path'])==nplan['prior_reviewer']['sha256']=='3840860da889266e7c12d345cd9ad7fc424e580d7fdde3fbe262d85e44082431'
+ for entry in [nplan['historical_prior_current14_report'],nplan['historical_prior_failed_suffix_report'],nplan['preserved_previous_two_failure_plan'],nplan['preserved_previous_two_failure_reviewer'],nplan['preserved_previous_two_failure_report'],nplan['preserved_previous_three_failure_plan'],nplan['preserved_previous_three_failure_reviewer'],nplan['preserved_previous_three_failure_report'],nplan['preserved_previous_four_failure_plan'],nplan['preserved_previous_four_failure_reviewer'],nplan['preserved_previous_four_failure_report'],nplan['preserved_previous_five_failure_plan'],nplan['preserved_previous_five_failure_reviewer'],nplan['preserved_previous_five_failure_report'],nplan['preserved_previous_six_failure_plan'],nplan['preserved_previous_six_failure_reviewer'],nplan['preserved_previous_six_failure_report'],nplan['preserved_previous_seven_failure_plan'],nplan['preserved_previous_seven_failure_reviewer'],nplan['preserved_previous_seven_failure_report'],nplan['preserved_previous_eight_failure_plan'],nplan['preserved_previous_eight_failure_reviewer'],nplan['preserved_previous_eight_failure_report'],nplan['preserved_previous_nine_failure_plan'],nplan['preserved_previous_nine_failure_reviewer'],nplan['preserved_previous_nine_failure_report'],nplan['admission4_policy'],nplan['admission4_plan']]+nplan['prelaunch10_preserved']:assert sha(entry['path'])==entry['sha256']
+-j=dict(j);j['native_parents']=m14['native_parents']
++endpointplan=L/'hol-native-promise-protocol-endpoint-plan-v1.json'
++assert sha(endpointplan)=='23940dbf6fb9e217b0b55ba747571fd3bb45c6034a6660f77f82dc357d2c1bdf';ep=json.loads(endpointplan.read_text())
++m15path=Path(ep['current15_manifest']['path']);assert sha(m15path)==ep['current15_manifest']['sha256']=='a33ba6c01b9f7eb906fa87d5bcf280b13eb01b727f147ef1a0f68cbd81d4dec9'
++m15=json.loads(m15path.read_text());assert m15['native_parents'][:-1]==m14['native_parents']and len(m15['native_parents'])==15
++successref=ep['proof_checkpoint'];assert sha(successref['path'])==successref['sha256'];success=json.loads(Path(successref['path']).read_text())
++assert success['status']=='native_promise_protocol_proof_ready_pending_independent_review'and success['child_actual_exit_verified']and success['new_parent_retained']
++assert m15['native_parents'][-1]['identity']==success['new_parent_identity']==ep['expected_new_parent']and m15['native_parents'][-1]['baseline_units']==433
++j=dict(j);j['native_parents']=m15['native_parents']
+ # EXACT_NATIVE_BODY_BEGIN
+ raw=subprocess.check_output(['/bin/ps','-axo','pid=,ppid=,pgid=,rss=,state=,comm='],text=True,timeout=10)
+ rows=[dict(pid=int(s[0]),ppid=int(s[1]),pgid=int(s[2]),rss_kib=int(s[3]),state=s[4],command=s[5])for line in raw.splitlines()if len(s:=line.split(None,5))==6]
+@@ -184,7 +191,14 @@
+  if alive:assert subprocess.check_output(['/bin/ps','-p',str(child['pid']),'-o','lstart='],text=True,timeout=10).strip()!=child['start_lstart']
+  assert not[x for x in rows if x['pgid']==child['pgid']]
+  failures.append(dict(attempt=failure['attempt'],checkpoint_sha256=failure['checkpoint']['sha256'],child_identity=child,child_exit_code=(None if failure['attempt']in (3,4,7,11)else 1),child_signal_OCaml=(-11 if failure['attempt']in (3,4,7,11)else None),deadline_cleanup=(failure['attempt']in (3,4,7,11)),reaped_by_parent=True,authenticated_group_absent=True,request_bytes=pp['request_bytes'],complete_request=True,old_log_offset=cp['old_log_offset'],target_log_sha256=sha(cp['target_log']),new_session_empty=True,accepted_exports=0))
+-assert expected_offset==len(current),'unreviewed trailing parent log data'
++# Authenticate the single successful suffix after all ten preserved failures.
++assert success['old_log_offset']==expected_offset and success['old_parent_identity']==selected['identity']
++assert sha(success['target_log'])==success['target_log_sha256']
++successbytes=Path(success['target_log']).read_bytes();assert current[expected_offset:]==successbytes
++promise_idle=L/'hol-native-promise-protocol-idle-v1.py';assert sha(promise_idle)=='113ba70b707f669f394627f7e596c2f5f6512894bc6b2a2f0ef12f09e1543a92'
++pr=subprocess.run(['python3',str(promise_idle)],capture_output=True,text=True,timeout=120);assert pr.returncode==0,(pr.stdout,pr.stderr)
++promise_idle_result=json.loads(pr.stdout);assert promise_idle_result['new_parent']==success['new_parent_identity']and promise_idle_result['no_active_child']
++expected_offset+=len(successbytes);assert expected_offset==len(current),'unreviewed trailing parent log data' 
+ # Recheck the accepted table-model child and old20636 parent using its original
+ # artifact/ordered export/queue-boundary verifier, not a stale promise suffix check.
+ table=nplan['table_checkpoint'];idle=nplan['table_idle_reviewer']
+@@ -203,5 +217,5 @@
+  assert subprocess.check_output(['/bin/ps','-p',str(pid),'-o','command='],text=True,timeout=10).strip()==d['command']
+  assert (D/'server.pid').read_text()==str(pid)+'\n' and not(D/'active.pid').exists() and stat.S_ISFIFO((D/'queue').stat().st_mode)
+  assert sha(D/'baseline-units.txt')==e['baseline_sha256']
+-result=dict(status='exact14_native_48_terminal_and_ten_executed_failed_promise_boundaries_passed',plan_sha256=sha(newplan),original_preservation_plan_sha256=sha(P),reviewer_sha256=sha(__file__),historical_archive_sha256=sha(A),incident_sha256=sha(I),native_parents=native,native_count=14,native_second_identity_idle_scan_passed=True,linux_terminal_count=48,linux_live_count_claimed=0,linux_live_count_is_not_a_new_proc_scan=True,old61_manifest_unchanged=True,all3213_host_artifacts_rehashed=True,linux_historical_receipts_rehashed=len(receipts),selected_baseline3731_429_unchanged=True,accepted_native_birth_prefixes_checked=14,accepted_fresh_table_child_prefix_sha256=fresh['target_log_sha256'],accepted_table_model_idle=table_idle,complete_failed_request_chain=failures,current3731_log_sha256=hashlib.sha256(current).hexdigest(),no_unreviewed_trailing_log=True,compile_guards=controls['limits'],proof_guard_reference=proof['limits'],current_proof_guard_reference=dict(proof['limits'],prelaunch_free_kib=4194304),executed_failure_count=10,external_executed_attempts=[1,2,3,4,5,6,7,8,9,11],prelaunch_attempt10_preserved_separately=True,no_live_HOL_state_query_or_new_theorem_claim=True,no_compiler_proof_fifo_signal_daemon_container_or_parent_action=True,review_does_not_grant_compilation=True)
++result=dict(status='exact15_native_48_terminal_and_ten_failures_then_promise_success_boundaries_passed',plan_sha256=sha(newplan),original_preservation_plan_sha256=sha(P),reviewer_sha256=sha(__file__),historical_archive_sha256=sha(A),incident_sha256=sha(I),native_parents=native,native_count=15,native_second_identity_idle_scan_passed=True,linux_terminal_count=48,linux_live_count_claimed=0,linux_live_count_is_not_a_new_proc_scan=True,old61_manifest_unchanged=True,all3213_host_artifacts_rehashed=True,linux_historical_receipts_rehashed=len(receipts),selected_baseline3731_429_unchanged=True,accepted_native_birth_prefixes_checked=15,new_promise_birth_prefix_and_success_checked=promise_idle_result,current15_manifest_sha256=sha(m15path),endpoint_plan_sha256=sha(endpointplan),accepted_fresh_table_child_prefix_sha256=fresh['target_log_sha256'],accepted_table_model_idle=table_idle,complete_failed_request_chain=failures,current3731_log_sha256=hashlib.sha256(current).hexdigest(),no_unreviewed_trailing_log=True,compile_guards=controls['limits'],proof_guard_reference=proof['limits'],current_proof_guard_reference=dict(proof['limits'],prelaunch_free_kib=4194304),executed_failure_count=10,external_executed_attempts=[1,2,3,4,5,6,7,8,9,11],prelaunch_attempt10_preserved_separately=True,no_live_HOL_state_query_or_new_theorem_claim=True,no_compiler_proof_fifo_signal_daemon_container_or_parent_action=True,review_does_not_grant_compilation=True)
+ assert not out.exists();out.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(dict(status=result['status'],report=str(out),sha256=sha(out)),indent=2))

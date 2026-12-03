@@ -1,0 +1,20 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table-model-export-free-variable-review-v1.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-export-free-variable-review-v1.py
+@@ -51,7 +51,7 @@
+  except (AssertionError,ValueError,IndexError):pass
+  else:raise AssertionError('malformed input accepted')
+ ap=argparse.ArgumentParser();ap.add_argument('--ledger',required=True);ap.add_argument('--ledger-sha256',required=True);ap.add_argument('--output');args=ap.parse_args()
+-p=Path(args.ledger);assert sha(p)==args.ledger_sha256;data=json.loads(p.read_text());assert len(data)==3
++p=Path(args.ledger);assert sha(p)==args.ledger_sha256;data=json.loads(p.read_text());assert len(data)==21
+ serializer=L/'hol-native-foundation-export-audit-v1.ml';assert sha(serializer)=='380a49789911c76f99a337f5e5da4264ec67cc7918345f89f7889162059c69ea'
+ exports=[];nonclosed=[]
+ for row in data:
+@@ -60,7 +60,7 @@
+  free=[{'name_hex':n.hex(),'type_encoding_hex':t.hex()}for n,t in sorted(frees(raw))]
+  e={'name':row['name'],'conclusion_sha256':row['conclusion_sha256'],'free_variables':free};exports.append(e)
+  if free:nonclosed.append(e)
+-result={'status':'all_archived_native_conclusions_have_empty_free_variables'if not nonclosed else'free_variables_found_no_closure_acceptance','source_serializer_sha256':sha(serializer),'decoder_sha256':sha(__file__),'ledger_sha256':sha(p),'export_count':3,'exports':exports,'nonclosed_exports':nonclosed,'pure_decoder_regression_cases':len(cases)+len(rejects),'scope':'Independent structural decoding only, no new theorem or historical encoded-conclusion equality claim.'}
++result={'status':'all_archived_native_conclusions_have_empty_free_variables'if not nonclosed else'free_variables_found_no_closure_acceptance','source_serializer_sha256':sha(serializer),'decoder_sha256':sha(__file__),'ledger_sha256':sha(p),'export_count':21,'exports':exports,'nonclosed_exports':nonclosed,'pure_decoder_regression_cases':len(cases)+len(rejects),'scope':'Independent structural decoding only, no new theorem or historical encoded-conclusion equality claim.'}
+ s=json.dumps(result,indent=2)+'\n'
+ if args.output:
+  out=Path(args.output);assert not out.exists();out.write_text(s)

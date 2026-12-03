@@ -1,0 +1,17 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_protocol_read_resolved_direct.ml
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_protocol_drive_history_direct.ml
+@@ -330,10 +330,10 @@
+      [REWRITE_TAC[SOURCE_PROMISE_STEP] THEN DISJ2_TAC THEN
+       MAP_EVERY EXISTS_TAC [`actor:num`;`event:source_promise_event`] THEN ASM_REWRITE_TAC[];
+       REWRITE_TAC[SOURCE_PROMISE_RUN]];
+-    DISCH_TAC THEN
+-    USE_THEN "drive_history_ih" (MP_TAC o SPECL
+-     [`actor:num`;`mid:source_promise_state`;`after:source_promise_state`]) THEN
+-    ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_TAC `commands:source_promise_command list`) THEN
++    USE_THEN "drive_history_ih" (fun ih ->
++     DISCH_THEN(X_CHOOSE_TAC `commands:source_promise_command list` o
++      MATCH_MP (SPECL
++       [`actor:num`;`mid:source_promise_state`;`after:source_promise_state`] ih))) THEN
+     EXISTS_TAC `CONS(SourcePromiseTick actor event)commands` THEN
+     REWRITE_TAC[SOURCE_PROMISE_RUN] THEN EXISTS_TAC `mid:source_promise_state` THEN CONJ_TAC THENL
+      [REWRITE_TAC[SOURCE_PROMISE_STEP] THEN DISJ2_TAC THEN

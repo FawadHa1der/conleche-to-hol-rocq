@@ -1,0 +1,11 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-controls-build-v5.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-controls-build-v6.py
+@@ -9,7 +9,7 @@
+  return h.hexdigest()
+ ap=argparse.ArgumentParser();ap.add_argument('--proposal-sha256',required=True)
+ ap.add_argument('--build-reviewed',action='store_true');a=ap.parse_args()
+-proposal=L/'hol-native-promise-protocol-controls-build-proposal-v5.json'
++proposal=L/'hol-native-promise-protocol-controls-build-proposal-v6.json'
+ assert sha(proposal)==a.proposal_sha256
+ # Additive reference to the reviewed v3 compiler/ABI/resource map; no weakening.
+ q=json.loads(proposal.read_text());assert sha(__file__)==q['builder_sha256']

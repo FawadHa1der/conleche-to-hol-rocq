@@ -1,0 +1,11 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-tick-good-residual-artifact-review-v1.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-tick-good-residual-artifact-review-v2.py
+@@ -40,7 +40,7 @@
+  raw=Path(v['cmo']).read_bytes();desc=reader.unit(reader.Decoder(raw[int.from_bytes(raw[12:16],'big'):]).decode());assert desc==v['descriptor']
+  required=['Hol_fast','Stdlib','Stdlib__List','Stdlib__Printf']if v is v0 else ['Hol_fast','Stdlib','Stdlib__Format','Stdlib__List','Stdlib__Printf']
+  assert desc['required_initializers']==desc['relocation_get_compunits']==required
+- assert set(required)<=set(base['available_initialized_globals'])
++ assert set(required)<=set(base['new_sources'][0]['available_globals'])
+  for kind in ['cmo','cmi']:
+   p=Path(v[kind]);t=subprocess.check_output([base['ocamlobjinfo'],str(p)],text=True,timeout=15);assert t==Path(str(p)+'.objinfo.txt').read_text();imports={n:h for h,n in pat.findall(t)}
+   assert imports[v['unit']]==v['self_crc']

@@ -1,0 +1,93 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-drive-history-recipe-validate-v1.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-call-complete-recipe-validate-v1.py
+@@ -26,12 +26,14 @@
+  return i,s,c,p
+ SL=dict(seconds_per_command=30,group_rss_kib=1048576,host_free_kib=2097152,host_free_percent=20,prelaunch_free_kib=6291456)
+ CL=dict(SL,prelaunch_free_kib=3145728)
+-PL=dict(seconds=180,group_rss_kib=1048576,host_free_kib=2097152,host_free_percent=20,prelaunch_free_kib=6291456)
++PL=dict(seconds=180,group_rss_kib=1048576,host_free_kib=2097152,host_free_percent=20,prelaunch_free_kib=4194304)
+ TERMS=re.compile(r'(?m)^let (SOURCE_\w+) = prove\s*\(\s*`([^`]*)`')
+ CRC=re.compile(r'^\s+([0-9a-f]{32})\s+(\S+)\s*$',re.M)
+ def static(recipe,live=False):
+  i,s,c,p=inputs(recipe);sb=load(ref(s['base_proposal']));cb=load(ref(c['base_proposal']));pb=load(ref(p['base_proposal']))
+- assert s['limits']==sb['limits']==SL and c['limits']==cb['limits']==CL and p['limits']==pb['limits']==PL
++ assert s['limits']==sb['limits']==SL and c['limits']==cb['limits']==CL and p['limits']==PL
++ assert pb['limits']==dict(PL,prelaunch_free_kib=6291456)
++ assert ref(i['proof_admission_policy'])==L/'hol-native-promise-protocol-proof-4gib-plan-v1.json'
+  assert ref(s['base_proposal'])==L/'hol-native-promise-protocol-build-proposal-v4.json'
+  assert ref(c['base_proposal'])==L/'hol-native-promise-protocol-controls-build-proposal-v3.json'
+  assert ref(p['base_proposal'])==L/'hol-native-promise-protocol-proof-proposal-v2.json'
+@@ -42,21 +44,21 @@
+    allpins[f]=h
+  # The source helper retains its entire command/monitor/cleanup body.
+  src=Path(s['builder']);prior=ref(i['source_builder_template']);ast.parse(src.read_text())
+- expected=prior.read_text().replace('hol-native-promise-protocol-build-proposal-v11.json','hol-native-promise-protocol-build-proposal-v12.json').replace('Exact reviewed eight-failure suffix','Exact reviewed nine-failure suffix').replace('conleche-promise-read-resolved-compile-boundary-','conleche-promise-drive-history-compile-boundary-').replace("len(boundary['complete_failed_request_chain'])==8","len(boundary['complete_failed_request_chain'])==9")
++ expected=prior.read_text().replace('hol-native-promise-protocol-build-proposal-v12.json','hol-native-promise-protocol-build-proposal-v13.json').replace('Exact reviewed nine-failure suffix','Exact reviewed ten-executed-failure suffix').replace('conleche-promise-drive-history-compile-boundary-','conleche-promise-call-complete-compile-boundary-').replace("len(boundary['complete_failed_request_chain'])==9","len(boundary['complete_failed_request_chain'])==10")
+  assert src.read_text()==expected and sha(src)==s['builder_sha256']
+  assert src.read_text()[src.read_text().index('initial=preflight()'):]==prior.read_text()[prior.read_text().index('initial=preflight()'):]
+  assert ref(i['source_builder_diff']).read_text()==''.join(difflib.unified_diff(prior.read_text().splitlines(True),expected.splitlines(True),fromfile=str(prior),tofile=str(src)))
+  repair=load(ref(i['source_plan']));old=ref(repair['original_source']).read_text();new=ref(repair['new_source']).read_text()
+  assert s['source']==repair['new_source'] and new==old.replace(repair['old_target_block'],repair['new_target_block'],1)
+  assert repair['old_target_block'].split('`')[1]==repair['new_target_block'].split('`')[1]
+- assert repair['new_target_block'].startswith('let SOURCE_PROMISE_DRIVE_HISTORY = prove')
++ assert repair['new_target_block'].startswith('let SOURCE_PROMISE_CALL_COMPLETE = prove')
+  assert repair['new_target_block']==repair['old_target_block'].replace(repair['old_fragment'],repair['new_fragment'],1)
+- assert repair['new_fragment']=='''    USE_THEN "drive_history_ih" (fun ih ->
+-     DISCH_THEN(X_CHOOSE_TAC `commands:source_promise_command list` o
+-      MATCH_MP (SPECL
+-       [`actor:num`;`mid:source_promise_state`;`after:source_promise_state`] ih))) THEN'''
++ assert repair['new_fragment']=='''  REWRITE_TAC[UNWIND_THM1;UNWIND_THM2] THEN
++  ASM_REWRITE_TAC[SOURCE_PROMISE_CELLS;SOURCE_PROMISE_MUTEX;SOURCE_PROMISE_THREADS;
++    SOURCE_PROMISE_REPLACE] THEN
++  REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[]'''
+  core=ref(repair['retained_core_source']).read_text()
+- assert [e['marker']for e in repair['retained_core_exact_excerpts']]==['let (USE_THEN:','let (ASM :','let (DISCH_TAC:','let mk_rewrites =','let (ASM_REWRITE_TAC:']
++ assert [e['name']for e in repair['retained_core_exact_excerpts']]==['UNWIND_THM1','UNWIND_THM2']
+  for e in repair['retained_core_exact_excerpts']:
+   pos=core.index(e['exact_text']);assert core.count('\n',0,pos)+1==e['start_line'] and core.count('\n',0,pos+len(e['exact_text']))+1==e['end_line']
+  terms=TERMS.findall(new);assert terms==TERMS.findall(old)and len(terms)==21
+@@ -80,17 +82,17 @@
+    assert after==before.replace(op['nonce'],o['nonce']).replace(op['request_directory'],o['request_directory']).replace(op['new_session_directory'],o['new_session_directory'])
+    diffs.append(''.join(difflib.unified_diff(before.splitlines(True),after.splitlines(True),fromfile=oc['source']['path'],tofile=cc['source']['path'])))
+  assert len(c['controls'])==3 and ref(i['controls_source_diff']).read_text()==''.join(diffs)
+- for path,priorref,diffref,oldname,newname,hashkey in [(c['builder'],i['controls_builder_template'],i['controls_builder_diff'],'controls-build-proposal-v10.json','controls-build-proposal-v11.json','builder_sha256'),(p['runner'],i['proof_runner_template'],i['proof_runner_diff'],'proof-proposal-v9.json','proof-proposal-v10.json','runner_sha256')]:
++ for path,priorref,diffref,oldname,newname,hashkey in [(c['builder'],i['controls_builder_template'],i['controls_builder_diff'],'controls-build-proposal-v11.json','controls-build-proposal-v12.json','builder_sha256'),(p['runner'],i['proof_runner_template'],i['proof_runner_diff'],'proof-proposal-v11.json','proof-proposal-v12.json','runner_sha256')]:
+   oldpath=ref(priorref);current=Path(path);before=oldpath.read_text();after=current.read_text();ast.parse(after)
+   assert after==before.replace(oldname,newname)and sha(current)==(c if hashkey=='builder_sha256'else p)[hashkey]
+   assert ref(diffref).read_text()==''.join(difflib.unified_diff(before.splitlines(True),after.splitlines(True),fromfile=str(oldpath),tofile=str(current)))
+  prior=ref(i['proof_boundary_template']);current=Path(o['queue_boundary_verifier']);before=prior.read_text()
+- expected=before.replace('after-promise-failure8-review-v1.py','after-promise-failure9-review-v1.py').replace('b498e1d1536037f381a39208187d4124392e691b6443e61461c5a0c09bd429d3','4ad89ffc91a117688fe27446f90f5301e5e044f9898be43b81a8dc37f491f821').replace('bc382515d7d18b1a511d75dd0954ad4e8280e23d7b347682e5534f5259dfef05','00f2358ab1aa525e270348e5b7a3233510db420b462134afc2e9c0a54ec029ee').replace("len(p['complete_failed_request_chain'])==8","len(p['complete_failed_request_chain'])==9")
++ expected=before.replace('after-promise-failure9-review-v1.py','after-promise-failure10-review-v1.py').replace('4ad89ffc91a117688fe27446f90f5301e5e044f9898be43b81a8dc37f491f821','f3b4673862048a1afd56a3b9f0f6cd3211afee09e25a500c330569d1b810cb1d').replace('00f2358ab1aa525e270348e5b7a3233510db420b462134afc2e9c0a54ec029ee','89aee896420aeeedd9aa0699a1152ae8821fa9fa0dc9fb339ec7504ecd4671a8').replace("len(p['complete_failed_request_chain'])==9","len(p['complete_failed_request_chain'])==10")
+  assert current.read_text()==expected and sha(current)==o['queue_boundary_verifier_sha256'];ast.parse(expected)
+  assert ref(i['proof_boundary_diff']).read_text()==''.join(difflib.unified_diff(before.splitlines(True),expected.splitlines(True),fromfile=str(prior),tofile=str(current)))
+  bc=s['current_boundary'];assert bc['reviewer']['path']==c['active_preservation']['reviewer']==o['retained_parents_verifier']
+  assert ref(bc['reviewer'])and bc['reviewer']['sha256']==c['active_preservation']['reviewer_sha256']==o['retained_parents_verifier_sha256']
+- assert ref(bc['expected_report'])and bc['expected_report']['sha256']==c['active_preservation']['expected_report_sha256']=='00f2358ab1aa525e270348e5b7a3233510db420b462134afc2e9c0a54ec029ee'
++ assert ref(bc['expected_report'])and bc['expected_report']['sha256']==c['active_preservation']['expected_report_sha256']=='89aee896420aeeedd9aa0699a1152ae8821fa9fa0dc9fb339ec7504ecd4671a8'
+  assert sb['parent_identity']==cb['parent_identity']==pb['old_parent_identity']==bc['selected_parent_identity']and sb['parent_identity']['pid']==3731
+  assert bc['selected_baseline_units']==429 and bc['native_live_count']==14 and bc['linux_terminal_historical_count']==48
+  assert set(o)=={'request_directory','new_session_directory','nonce','load_objects','request_sha256','request_bytes','queue_boundary_verifier','queue_boundary_verifier_sha256','retained_parents_verifier','retained_parents_verifier_sha256'}
+@@ -103,7 +105,7 @@
+  expected_paths=[s['build_directory'],c['build_directory'],o['request_directory'],o['new_session_directory'],i['future_control_proposal'],i['future_proof_proposal']]
+  for stage in stages:expected_paths += [stage['receipt'],stage['wrapper'],stage['stdoutstderr']]
+  expected_paths += [recipe[k]for k in ['initial_review','source_artifact_review','controls_artifact_review','preproof_boundary','materialization_report','result']]
+- expected_paths += [str(L/('hol-native-promise-protocol-proof-attempt10-'+name))for name in ['target.log','request.txt','child-identity.txt','export-ledger.json']]
++ expected_paths += [str(L/('hol-native-promise-protocol-proof-attempt12-'+name))for name in ['target.log','request.txt','child-identity.txt','export-ledger.json']]
+  assert recipe['future_exclusive_paths']==expected_paths and len(expected_paths)==len(set(expected_paths))
+  assert all(Path(f).is_absolute()and R in Path(f).parents for f in expected_paths)
+  # Actual selected source CMI providers, using the same original compiler command.
+@@ -115,11 +117,11 @@
+   selected.append(dict(unit=unit,path=str(path),sha256=sha(path),self_crc=imports[unit]))
+  parent=None
+  if live:
+-  t=Path(tempfile.mkdtemp(prefix='conleche-drive-recipe-review-'));out=t/'parents.json';r=subprocess.run([sys.executable,bc['reviewer']['path'],'--output',str(out)],capture_output=True,text=True,timeout=120)
++  t=Path(tempfile.mkdtemp(prefix='conleche-call-complete-recipe-review-'));out=t/'parents.json';r=subprocess.run([sys.executable,bc['reviewer']['path'],'--output',str(out)],capture_output=True,text=True,timeout=120)
+   assert r.returncode==0,(r.stdout,r.stderr);assert sha(out)==bc['expected_report']['sha256'];parent=load(out)
+-  assert parent['native_count']==14 and len(parent['complete_failed_request_chain'])==9
++  assert parent['native_count']==14 and len(parent['complete_failed_request_chain'])==10
+  for f in recipe['future_exclusive_paths']:assert not Path(f).exists(),('already used',f)
+- return dict(status='fixed_drive_recipe_static_review_passed_no_execution',pins=len(allpins),selected_interface_crc_comparisons=count,selected_providers=selected,all21_statements_and_other20_bodies_unchanged=True,only_direct_drive_history_IH_application_changed=True,exact_control_sources_and_auditor21_conclusions=True,guarded_helper_deltas_verified=True,source_limits=SL,controls_limits=CL,proof_limits=PL,one_source_three_controls_one_proof_no_retry=True,current14=parent,live_readback_skipped=not live)
++ return dict(status='fixed_call_complete_recipe_static_review_passed_no_execution',pins=len(allpins),selected_interface_crc_comparisons=count,selected_providers=selected,all21_statements_and_other20_bodies_unchanged=True,only_direct_call_complete_witness_elimination_changed=True,exact_control_sources_and_auditor21_conclusions=True,guarded_helper_deltas_verified=True,source_limits=SL,controls_limits=CL,proof_limits=PL,one_source_three_controls_one_proof_no_retry=True,current14=parent,live_readback_skipped=not live)
+ def compile_receipt(path,wrapper,expected_status,commands,limits,expected_boundary):
+  cp=load(path);w=load(wrapper);assert w['helper_exit_code']==0 and w['helper_reaped']and w['raw_checkpoint_sha256']==w['durable_checkpoint_sha256']==sha(path)
+  assert sha(w['raw_checkpoint'])==sha(path)and sha(w['stdoutstderr'])==w['stdoutstderr_sha256']

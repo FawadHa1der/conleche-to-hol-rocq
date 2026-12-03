@@ -1,0 +1,28 @@
+{
+  "source": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-small-prefix-v1/interface-nodebug-v1/hol_fast_inlined.ml",
+    "sha256": "e35a0b8515039c5ad3787abf4f1c2a4998ddb2ecefd8614acd4c454ecdf6710e"
+  },
+  "excerpts": [
+    {
+      "first_line": 5608,
+      "last_line": 5653,
+      "text": "let (THEN),(THENL),then1_ =\n  let propagate_empty i [] = []\n  and propagate_thm th i [] = INSTANTIATE_ALL i th in\n  let compose_justs n just1 just2 insts2 i ths =\n    let ths1,ths2 = chop_list n ths in\n    (just1 (compose_insts insts2 i) ths1)::(just2 i ths2) in\n  let rec seqapply l1 l2 = match (l1,l2) with\n     ([],[]) -> null_meta,[],propagate_empty\n   | ((tac:tactic)::tacs),((goal:goal)::goals) ->\n            let ((mvs1,insts1),gls1,just1) = tac goal in\n            let goals' = map (inst_goal insts1) goals in\n            let ((mvs2,insts2),gls2,just2) = seqapply tacs goals' in\n            ((union mvs1 mvs2,compose_insts insts1 insts2),\n             (map (inst_goal insts2) gls1)@gls2,compose_justs (length gls1) just1 just2 insts2)\n   | _,_ -> failwith \"seqapply: Length mismatch\" in\n  let justsequence just1 just2 insts2 i ths =\n    just1 (compose_insts insts2 i) (just2 i ths) in\n  let tacsequence ((mvs1,insts1),gls1,just1) tacl =\n    let ((mvs2,insts2),gls2,just2) = seqapply tacl gls1 in\n    let jst = justsequence just1 just2 insts2 in\n    let just = if gls2 = [] then propagate_thm (jst null_inst []) else jst in\n    ((union mvs1 mvs2,compose_insts insts1 insts2),gls2,just) in\n  let (then_: tactic -> tactic -> tactic) =\n    fun tac1 tac2 g ->\n      let _,gls,_ as gstate = tac1 g in\n      tacsequence gstate (replicate tac2 (length gls))\n  and (thenl_: tactic -> tactic list -> tactic) =\n    fun tac1 tac2l g ->\n      let _,gls,_ as gstate = tac1 g in\n      if gls = [] then tacsequence gstate []\n      else tacsequence gstate tac2l in\n  then_,thenl_,(fun tac1 tac2 -> thenl_ tac1 [tac2]);;\n\nlet ((ORELSE): tactic -> tactic -> tactic) =\n  fun tac1 tac2 g ->\n    try tac1 g with Failure _ -> tac2 g;;\n\nlet (FAIL_TAC: string -> tactic) =\n  fun tok g -> failwith tok;;\n\nlet (NO_TAC: tactic) =\n  FAIL_TAC \"NO_TAC\";;\n\nlet (ALL_TAC:tactic) =\n  fun g -> null_meta,[g],fun _ [th] -> th;;\n\n"
+    },
+    {
+      "first_line": 6243,
+      "last_line": 6280,
+      "text": "let (pp_print_goal:Format.formatter->goal->unit),\n    (pp_print_colored_goal:Format.formatter->goal->unit) =\n  let with_color (color_flag:bool) =\n    let string_of_int3 n =\n      if n < 10 then \"  \"^string_of_int n\n      else if n < 100 then \" \"^string_of_int n\n      else string_of_int n in\n    let print_hyp fmt n (s,th) =\n      pp_open_hbox fmt ();\n      Format.pp_print_string fmt (string_of_int3 n);\n      Format.pp_print_string fmt \" [\";\n      pp_open_hvbox fmt 0;\n      let old_max_boxes = pp_get_max_boxes fmt () in\n      (match !print_goal_hyp_max_boxes with\n      | None -> ()\n      | Some hb -> pp_set_max_boxes fmt hb);\n      (if color_flag then pp_print_colored_qterm else pp_print_qterm)\n        fmt (concl th);\n      pp_set_max_boxes fmt old_max_boxes;\n      pp_close_box fmt ();\n      Format.pp_print_string fmt \"]\";\n      (if not (s = \"\") then (Format.pp_print_string fmt (\" (\"^s^\")\")) else ());\n      pp_close_box fmt ();\n      Format.pp_print_newline fmt () in\n    let rec print_hyps fmt n asl =\n      if asl = [] then () else\n      (print_hyp fmt n (hd asl);\n      print_hyps fmt (n + 1) (tl asl)) in\n    fun fmt (asl,w) ->\n      Format.pp_print_newline fmt ();\n      if asl <> []\n      then (print_hyps fmt 0 (rev asl); Format.pp_print_newline fmt ())\n      else ();\n      (if color_flag then pp_print_colored_qterm else pp_print_qterm) fmt w;\n      Format.pp_print_newline fmt () in\n  with_color false, with_color true;;\n\nlet (pp_print_goalstack:Format.formatter->goalstack->unit),\n"
+    },
+    {
+      "first_line": 6307,
+      "last_line": 6308,
+      "text": "let print_goal = pp_print_goal Format.std_formatter;;\nlet print_goalstack = pp_print_goalstack Format.std_formatter;;\n"
+    },
+    {
+      "first_line": 6367,
+      "last_line": 6371,
+      "text": "  fun (g,tac) ->\n    let gstate = mk_goalstate g in\n    let _,sgs,just = by tac gstate in\n    if sgs = [] then just null_inst []\n    else failwith \"TAC_PROOF: Unsolved goals\";;\n"
+    }
+  ]
+}

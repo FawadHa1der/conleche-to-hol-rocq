@@ -1,0 +1,40 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-read-resolved-recipe-run-v1.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-drive-history-recipe-run-v1.py
+@@ -11,7 +11,7 @@
+  with Path(p).open('x')as f:json.dump(d,f,indent=2);f.write('\n')
+ def pin(p):return dict(path=str(p),sha256=sha(p))
+ ap=argparse.ArgumentParser();ap.add_argument('--recipe-sha256',required=True);ap.add_argument('--run-reviewed',action='store_true');args=ap.parse_args()
+-P=L/'hol-native-promise-protocol-read-resolved-recipe-v1.json';assert sha(P)==args.recipe_sha256;recipe=load(P)
++P=L/'hol-native-promise-protocol-drive-history-recipe-v1.json';assert sha(P)==args.recipe_sha256;recipe=load(P)
+ assert sha(__file__)==recipe['orchestrator']['sha256']
+ V=Path(recipe['validator']['path']);assert sha(V)==recipe['validator']['sha256'];spec=importlib.util.spec_from_file_location('recipe_validator',V);v=importlib.util.module_from_spec(spec);spec.loader.exec_module(v)
+ assert args.run_reviewed,'execution requires explicit root-reviewed recipe grant'
+@@ -53,7 +53,7 @@
+     for name in ['target.log','request.txt','child-identity.txt','export-ledger.json']:
+      f=raw.parent/name
+      if f.exists():
+-      dest=L/('hol-native-promise-protocol-proof-attempt9-'+name)
++      dest=L/('hol-native-promise-protocol-proof-attempt10-'+name)
+       with dest.open('xb')as out:out.write(f.read_bytes())
+       result['archived_raw_files'].append(dict(path=str(dest),sha256=sha(dest),original=str(f)))
+   else:result['raw_checkpoint_absent']=True
+@@ -85,7 +85,7 @@
+ result=dict(status='recipe_not_completed',recipe_sha256=sha(P),stages=[],automatic_retry_performed=False,acceptance_promotion_performed=False)
+ try:
+  # This read-only gate authenticates all fixed source/control/template bytes,
+- # all14 retained parents/eight complete failures, and unused exclusive paths.
++ # all14 retained parents/nine complete failures, and unused exclusive paths.
+  initial=v.static(recipe,live=True);put(recipe['initial_review'],initial)
+  i,s,c,p=v.inputs(recipe);stages=recipe['stages']
+  sr,sw=run_helper(stages[0],[sys.executable,s['builder'],'--proposal-sha256',i['source_proposal']['sha256'],'--build-reviewed'])
+@@ -106,8 +106,8 @@
+  boundary=subprocess.run([sys.executable,pq['overrides']['queue_boundary_verifier']],capture_output=True,text=True,timeout=180)
+  put(recipe['preproof_boundary'],dict(exit_code=boundary.returncode,stdout=boundary.stdout,stderr=boundary.stderr))
+  assert boundary.returncode==0,(boundary.stdout,boundary.stderr)
+- b=json.loads(boundary.stdout);assert b['baseline_units']==429 and b['source_axioms']==3 and b['native_count']==14 and b['linux_terminal_count']==48 and len(b['failed_promise_boundaries'])==8
+- assert b['preservation_report_sha256']=='bc382515d7d18b1a511d75dd0954ad4e8280e23d7b347682e5534f5259dfef05'
++ b=json.loads(boundary.stdout);assert b['baseline_units']==429 and b['source_axioms']==3 and b['native_count']==14 and b['linux_terminal_count']==48 and len(b['failed_promise_boundaries'])==9
++ assert b['preservation_report_sha256']=='00f2358ab1aa525e270348e5b7a3233510db420b462134afc2e9c0a54ec029ee'
+  put(recipe['materialization_report'],dict(status='actual_fields_only_templates_verified_before_one_proof',source_receipt=pin(sr),controls_receipt=pin(cr),generated_controls_proposal=pin(i['future_control_proposal']),generated_proof_proposal=pin(i['future_proof_proposal']),source_review=pin(recipe['source_artifact_review']),controls_review=pin(recipe['controls_artifact_review']),proof_limits=pq['limits'],no_proof_run_yet=True))
+  pr,pw=run_helper(stages[2],[sys.executable,pq['runner'],'--proposal-sha256',sha(i['future_proof_proposal']),'--run-reviewed'])
+  result['stages'].append(dict(name='proof',receipt=pin(pr),wrapper=pin(pw)))

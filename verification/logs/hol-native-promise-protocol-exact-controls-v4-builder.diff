@@ -1,0 +1,48 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-controls-build-v3.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-controls-build-v4.py
+@@ -9,9 +9,32 @@
+  return h.hexdigest()
+ ap=argparse.ArgumentParser();ap.add_argument('--proposal-sha256',required=True)
+ ap.add_argument('--build-reviewed',action='store_true');a=ap.parse_args()
+-proposal=L/'hol-native-promise-protocol-controls-build-proposal-v3.json'
++proposal=L/'hol-native-promise-protocol-controls-build-proposal-v4.json'
+ assert sha(proposal)==a.proposal_sha256
+-d=json.loads(proposal.read_text());assert sha(__file__)==d['builder_sha256']
++# Additive reference to the reviewed v3 compiler/ABI/resource map; no weakening.
++q=json.loads(proposal.read_text());assert sha(__file__)==q['builder_sha256']
++base=Path(q['base_proposal']['path']);assert base==L/'hol-native-promise-protocol-controls-build-proposal-v3.json'
++assert sha(base)==q['base_proposal']['sha256']=='968ac7cf54a7a99dbd39dc052a634c5245d180384476097092ee73eec78784d5'
++d=json.loads(base.read_text());assert d['limits']==q['limits']and len(d['new_sources'])==len(q['controls'])==3
++old_directory=d['build_directory'];old_receipt=json.loads(Path(d['actual_fresh_source_build']).read_text())
++old_source_directory=str(Path(old_receipt['new_source_outputs'][0]['cmo']).parent)
++assert sha(q['actual_source_receipt']['path'])==q['actual_source_receipt']['sha256']
++source_receipt=json.loads(Path(q['actual_source_receipt']['path']).read_text());source=source_receipt['new_source_outputs'][0]
++assert source_receipt['status']=='native_promise_protocol_source_built_not_executed'and source_receipt['kernel_or_session_not_executed']
++source_directory=str(Path(source['cmo']).parent)
++items=[]
++for old,control in zip(d['new_sources'],q['controls']):
++ assert old['unit']==control['unit'];item=dict(old)
++ item['source']=control['source']['path'];item['source_sha256']=control['source']['sha256']
++ item['command']=[arg.replace(old_directory,q['build_directory']).replace(old_source_directory,source_directory)for arg in old['command']]
++ items.append(item)
++d['new_sources']=items;d['build_directory']=q['build_directory']
++d['expected_interface_crcs'][source['unit']]=source['self_crc']
++d['active_preservation']=q['active_preservation']
++for path,h in q['additional_pins'].items():
++ if path in d['pinned_files']:assert d['pinned_files'][path]==h,('pin override forbidden',path)
++ d['pinned_files'][path]=h
++for item in items:assert d['pinned_files'][item['source']]==item['source_sha256']
+ assert d['limits']==dict(seconds_per_command=30,group_rss_kib=1048576,host_free_kib=2097152,host_free_percent=20,prelaunch_free_kib=3145728)
+ for p,h in d['pinned_files'].items():assert sha(p)==h,('changed input',p)
+ 
+@@ -28,8 +51,8 @@
+ assert preservation_run.returncode==0,preservation_run.stdout
+ assert sha(preservation_output)==preservation['expected_report_sha256']
+ preservation_readback=json.loads(preservation_output.read_text())
+-assert preservation_readback['native_count']==14 and preservation_readback['linux_terminal_historical_count']==48
+-assert preservation_readback['linux_live_claim'] is False
++assert preservation_readback['native_count']==14 and preservation_readback['linux_terminal_count']==48
++assert preservation_readback['linux_live_count_claimed']==0
+ assert any(x['identity']==d['parent_identity'] and x['baseline_units']==preservation['selected_baseline_units']
+            for x in preservation_readback['native_parents'])
+ 

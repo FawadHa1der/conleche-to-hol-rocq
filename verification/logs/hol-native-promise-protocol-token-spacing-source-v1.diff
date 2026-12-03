@@ -1,0 +1,52 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_protocol_typeapp.ml
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_protocol_token_spacing.ml
+@@ -18,7 +18,7 @@
+ let SOURCE_PROMISE_THREADS = new_recursive_definition source_promise_state_RECURSION
+  `!cells lock threads.source_promiseThreads(SourcePromiseState cells lock threads)=threads`;;
+ let SOURCE_PROMISE_REPLACE = new_definition
+- `source_promiseReplace (xs:num->A) key value=\j.if j=key then value else xs j`;;
++ `source_promiseReplace (xs:num->A) key value= \j.if j=key then value else xs j`;;
+ let SOURCE_PROMISE_CHANGE = new_definition
+  `source_promiseChange s actor phase cells lock=
+    SourcePromiseState cells lock(source_promiseReplace(source_promiseThreads s)actor phase)`;;
+@@ -69,7 +69,7 @@
+  (`!(xs:num->A)k value.source_promiseReplace xs k value k=value`,
+   REWRITE_TAC[SOURCE_PROMISE_REPLACE]);;
+ let SOURCE_PROMISE_REPLACE_OTHER = prove
+- (`!(xs:num->A)k value j.~(j=k) ==> source_promiseReplace xs k value j=xs j`,
++ (`!(xs:num->A)k value j. ~(j=k) ==> source_promiseReplace xs k value j=xs j`,
+   SIMP_TAC[SOURCE_PROMISE_REPLACE]);;
+ let SOURCE_PROMISE_INITIAL_GOOD = prove
+  (`source_promiseGood source_promiseInitial`,
+@@ -77,11 +77,11 @@
+    SOURCE_PROMISE_THREADS;SOURCE_PROMISE_OWNS;distinctness "option";distinctness "source_promise_phase"]);;
+ let SOURCE_PROMISE_OTHER_NOT_OWNER = prove
+  (`!s actor.source_promiseGood s /\ source_promiseMutex s=SOME actor ==>
+-   !other.~(other=actor) ==> ~source_promiseOwns(source_promiseThreads s other)`,
++   !other. ~(other=actor) ==> ~source_promiseOwns(source_promiseThreads s other)`,
+   REWRITE_TAC[SOURCE_PROMISE_GOOD] THEN MESON_TAC[injectivity "option"]);;
+ let SOURCE_PROMISE_QUIET = prove
+  (`!s actor phase.source_promiseGood s /\ ~source_promiseOwns(source_promiseThreads s actor) /\
+-   ~source_promiseOwns phase /\ (!k v.~(phase=SourcePromisePublishing k v)) ==>
++   ~source_promiseOwns phase /\ (!k v. ~(phase=SourcePromisePublishing k v)) ==>
+    source_promiseGood(source_promiseUpdate s actor phase)`,
+   REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_PROMISE_GOOD;SOURCE_PROMISE_UPDATE;SOURCE_PROMISE_CHANGE;
+    SOURCE_PROMISE_CELLS;SOURCE_PROMISE_MUTEX;SOURCE_PROMISE_THREADS;SOURCE_PROMISE_REPLACE] THEN
+@@ -197,7 +197,7 @@
+  (`!s actor out k value.source_promiseGood s /\
+    source_promiseTick actor s=SOME(out,SourcePromisePublished k value) ==>
+    source_promiseCells s k=NONE /\ source_promiseCells out k=SOME value /\
+-   (!j.~(j=k) ==> source_promiseCells out j=source_promiseCells s j)`,
++   (!j. ~(j=k) ==> source_promiseCells out j=source_promiseCells s j)`,
+   REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_PROMISE_TICK] THEN
+   STRUCT_CASES_TAC(ISPEC `source_promiseThreads s actor`(cases "source_promise_phase")) THEN
+   REWRITE_TAC[distinctness "option"] THEN REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[]) THEN
+@@ -242,7 +242,7 @@
+    ?out.source_promiseCall actor k value s=SOME out /\
+     source_promiseCells out k=source_promiseFirst(source_promiseCells s k)value /\
+     source_promiseMutex out=NONE /\ source_promiseThreads out actor=SourcePromiseDone /\
+-    (!j.~(j=k) ==> source_promiseCells out j=source_promiseCells s j)`,
++    (!j. ~(j=k) ==> source_promiseCells out j=source_promiseCells s j)`,
+   REPEAT GEN_TAC THEN STRIP_TAC THEN
+   ASM_CASES_TAC `source_promiseCells s k=NONE` THEN
+   ASM_REWRITE_TAC[SOURCE_PROMISE_CALL;SOURCE_PROMISE_INVOKE;

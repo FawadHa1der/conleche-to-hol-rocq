@@ -1,0 +1,41 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-exact-controls-prebuild-review-v1.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-exact-controls-artifact-review-v1.py
+@@ -106,6 +106,36 @@
+  D=Path(tempfile.mkdtemp(prefix='conleche-promise-exact-controls-review-'));dest=D/'current14.json';run=subprocess.run([sys.executable,pr['reviewer'],'--output',str(dest)],capture_output=True,text=True,timeout=120)
+  assert run.returncode==0,(run.stdout,run.stderr);assert sha(dest)==pr['expected_report_sha256'];parents=load(dest)
+  assert parents['native_count']==14 and len(parents['complete_failed_request_chain'])==2
+-for path in [q['build_directory'],plan['request_directory'],plan['new_session_directory']]:assert not Path(path).exists()
+-result=dict(status='exact_conclusion_three_control_prebuild_passed_no_compile_or_proof',reviewer_sha256=sha(__file__),proposal_sha256=sha(P),control_plan_sha256=sha(QP),actual_source_receipt_sha256=sha(C),source_compile_helper_and_child_exits_reaped=True,actual_source_cmo_sha256=v['cmo_sha256'],actual_source_cmi_sha256=v['cmi_sha256'],source_self_crc=v['self_crc'],pins=len(pins),actual_source_crc_comparisons=source_comparisons,selected_interface_crc_comparisons=interface_comparisons,selected_first_found_interfaces=selected,actual_source_required_globals=needed,expected_conclusions=21,expected_strings_exactly_new_source=True,five_corrected_statement_quotations_not_reused_from_old_source=True,auditor_adds_only_order_and_aconv_checks=True,no_theorem_or_axiom_construction=True,admission_server_only_nonce_path_deltas=True,monitors_environment_abi_resource_and_reaping_unchanged=True,limits=q['limits'],prospective_baseline_units=433,current_native_boundary=parents,live_readback_skipped=not a.live_readback,no_compiler_proof_fifo_signal_or_parent_action=True,exact_compile_commands=commands)
++AC=L/'hol-native-promise-protocol-controls-v4-build-attempt1-checkpoint.json';assert sha(AC)=='282c68a9b99eb4d3b9a58ee0fdf55c31333c41651f896a40919028872162c597';ac=load(AC)
++AW=L/'hol-native-promise-protocol-controls-v4-build-attempt1-wrapper.json';assert sha(AW)=='bfff84f5792555743777394f2782f053f9f3468b429625a4b75cfacc524a90a8';aw=load(AW)
++assert aw['helper_exit_code']==0 and aw['helper_reaped']and aw['raw_checkpoint_sha256']==aw['durable_checkpoint_sha256']==sha(AC)and sha(aw['raw_checkpoint'])==sha(AC)
++assert sha(aw['stdoutstderr'])==aw['stdoutstderr_sha256']
++assert ac['status']=='native_promise_protocol_controls_built_not_executed'and ac['kernel_or_session_not_executed']and ac['proposal_sha256']==sha(P)
++assert ac['native_live_retained']==14 and ac['linux_terminal_historical']==48 and not ac['linux_liveness_or_restoration_claim']
++assert sha(ac['preservation_readback'])==ac['preservation_readback_sha256']=='44e1072d47ccb5abe1c43b882fe39b8fdb76b6db2d9e4730b53e6dd344040236'
++for path,h in ac['artifacts'].items():assert sha(path)==h
++assert len(ac['commands'])==len(ac['new_source_outputs'])==3
++controls_actual=[];control_comparisons=0
++for command,expected_cmd,output,control,item in zip(ac['commands'],commands,ac['new_source_outputs'],q['controls'],b['new_sources']):
++ assert command['command']==expected_cmd and command['passed']and command['exit_code']==0
++ assert command['remaining_group']==command['cleanup']==[]and command['guard_stop']is None and command['exception']is None
++ assert command['prelaunch_free_floor_kib']==3145728 and command['group_rss_cap_kib']==1048576 and command['deadline_seconds']==30
++ assert command['minimum_free_kib']>=2097152 and command['minimum_free_percent']>=20 and command['peak_group_rss_kib']<=1048576 and command['seconds']<30
++ assert sha(command['log'])==command['log_sha256']
++ assert output['unit']==control['unit']and output['source']==control['source']['path']and output['source_sha256']==control['source']['sha256']
++ for kind in ['source','cmo','cmi']:assert sha(output[kind])==output[kind+'_sha256']
++ assert sha(output['compiled_source'])==output['source_sha256']
++ raw=Path(output['cmo']).read_bytes();descriptor=reader.unit(reader.Decoder(raw[int.from_bytes(raw[12:16],'big'):]).decode());assert descriptor==output['descriptor']
++ need=sorted(set(descriptor['required_initializers']+descriptor['relocation_get_compunits']))
++ assert set(need)<=set(item['available_globals'])and not set(need)&set(b['forbidden_required_initialized_globals'])
++ assert output['unit']not in expectedcrc;expectedcrc[output['unit']]=output['self_crc']
++ for kind in ['cmo','cmi']:
++  path=Path(output[kind]);text=subprocess.check_output([b['ocamlobjinfo'],str(path)],text=True,timeout=15);assert text==Path(str(path)+'.objinfo.txt').read_text()
++  imports={n:h for h,n in pat.findall(text)};assert imports[output['unit']]==output['self_crc']
++  if kind=='cmo':assert imports==output['imports']
++  assert not set(imports)&set(b['forbidden_required_initialized_globals'])
++  for name,h in imports.items():assert expectedcrc[name]==h;control_comparisons+=1
++ controls_actual.append(dict(unit=output['unit'],cmo_sha256=output['cmo_sha256'],cmi_sha256=output['cmi_sha256'],self_crc=output['self_crc'],required_globals=need))
++for path in [plan['request_directory'],plan['new_session_directory']]:assert not Path(path).exists()
++result=dict(actual_control_receipt_sha256=sha(AC),actual_control_wrapper_sha256=sha(AW),actual_controls=controls_actual,control_crc_comparisons=control_comparisons,all_control_compiler_and_helper_exits_reaped=True,status='exact_conclusion_actual_three_controls_review_passed_no_proof',reviewer_sha256=sha(__file__),proposal_sha256=sha(P),control_plan_sha256=sha(QP),actual_source_receipt_sha256=sha(C),source_compile_helper_and_child_exits_reaped=True,actual_source_cmo_sha256=v['cmo_sha256'],actual_source_cmi_sha256=v['cmi_sha256'],source_self_crc=v['self_crc'],pins=len(pins),actual_source_crc_comparisons=source_comparisons,selected_interface_crc_comparisons=interface_comparisons,selected_first_found_interfaces=selected,actual_source_required_globals=needed,expected_conclusions=21,expected_strings_exactly_new_source=True,five_corrected_statement_quotations_not_reused_from_old_source=True,auditor_adds_only_order_and_aconv_checks=True,no_theorem_or_axiom_construction=True,admission_server_only_nonce_path_deltas=True,monitors_environment_abi_resource_and_reaping_unchanged=True,limits=q['limits'],prospective_baseline_units=433,current_native_boundary=parents,live_readback_skipped=not a.live_readback,no_compiler_proof_fifo_signal_or_parent_action=True,exact_compile_commands=commands)
+ out.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(dict(status=result['status'],output=str(out),sha256=sha(out)),indent=2))

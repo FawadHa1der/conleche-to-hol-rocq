@@ -1,0 +1,16 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_protocol_tick_good_direct.ml
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_protocol_tick_good_residual.ml
+@@ -167,7 +167,12 @@
+       ASM_REWRITE_TAC[SOURCE_PROMISE_OWNS];ALL_TAC] THEN
+     REWRITE_TAC[injectivity "option";PAIR_EQ] THEN
+     DISCH_THEN(CONJUNCTS_THEN2 (SUBST_ALL_TAC o SYM) (K ALL_TAC)) THEN
+-    MATCH_MP_TAC SOURCE_PROMISE_RELEASE THEN ASM_REWRITE_TAC[]]);;
++    MATCH_MP_TAC SOURCE_PROMISE_RELEASE THEN ASM_REWRITE_TAC[]] THEN
++  (fun g ->
++    Printf.printf "[SOURCE PROMISE TICK_GOOD RESIDUAL]\n%!";
++    print_goal g;
++    Format.pp_print_flush Format.std_formatter ();
++    ALL_TAC g));;
+ let () = Printf.printf "[SOURCE PROMISE STAGE] SOURCE_PROMISE_INVOKE_RETAINS\n%!";;
+ let SOURCE_PROMISE_INVOKE_RETAINS = prove
+  (`!s actor k value out index prior.source_promiseInvoke actor k value s=SOME out /\

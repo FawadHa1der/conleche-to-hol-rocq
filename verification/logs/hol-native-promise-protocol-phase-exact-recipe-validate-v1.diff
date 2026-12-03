@@ -1,0 +1,82 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-key-subst-recipe-validate-v1.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-phase-exact-recipe-validate-v1.py
+@@ -42,20 +42,24 @@
+    allpins[f]=h
+  # The source helper retains its entire command/monitor/cleanup body.
+  src=Path(s['builder']);prior=ref(i['source_builder_template']);ast.parse(src.read_text())
+- expected=prior.read_text().replace('hol-native-promise-protocol-build-proposal-v8.json','hol-native-promise-protocol-build-proposal-v9.json').replace('Exact reviewed five-failure suffix','Exact reviewed six-failure suffix').replace('conleche-promise-tick-good-residual-compile-boundary-','conleche-promise-tick-good-key-subst-compile-boundary-').replace("len(boundary['complete_failed_request_chain'])==5","len(boundary['complete_failed_request_chain'])==6")
++ expected=prior.read_text().replace('hol-native-promise-protocol-build-proposal-v9.json','hol-native-promise-protocol-build-proposal-v10.json').replace('Exact reviewed six-failure suffix','Exact reviewed seven-failure suffix').replace('conleche-promise-tick-good-key-subst-compile-boundary-','conleche-promise-phase-exact-compile-boundary-').replace("len(boundary['complete_failed_request_chain'])==6","len(boundary['complete_failed_request_chain'])==7")
+  assert src.read_text()==expected and sha(src)==s['builder_sha256']
+  assert src.read_text()[src.read_text().index('initial=preflight()'):]==prior.read_text()[prior.read_text().index('initial=preflight()'):]
+  assert ref(i['source_builder_diff']).read_text()==''.join(difflib.unified_diff(prior.read_text().splitlines(True),expected.splitlines(True),fromfile=str(prior),tofile=str(src)))
+  repair=load(ref(i['source_plan']));old=ref(repair['original_source']).read_text();new=ref(repair['new_source']).read_text()
+- assert s['source']==repair['new_source'] and new==old.replace(repair['old_target_block'],repair['new_target_block'],1)
+- assert repair['new_target_block']==repair['old_target_block'].replace(repair['old_fragment'],repair['new_fragment'],1)
+- assert repair['old_fragment']=='      injectivity "source_promise_phase"];'
+- assert repair['new_fragment']=='''      injectivity "source_promise_phase"] THEN
+-    REPEAT GEN_TAC THEN
+-    DISCH_THEN(CONJUNCTS_THEN2 (SUBST1_TAC o SYM) (K ALL_TAC)) THEN
+-    ASM_REWRITE_TAC[];'''
+- terms=TERMS.findall(new);assert terms==TERMS.findall(old)and len(terms)==21
+- assert 'MESON'not in repair['new_target_block']and '[SOURCE PROMISE TICK_GOOD RESIDUAL]'not in new
++ assert s['source']==repair['new_source'] and [x['name']for x in repair['changes']]==['SOURCE_PROMISE_PUBLISHED_FIRST','SOURCE_PROMISE_DRIVE_HISTORY','SOURCE_PROMISE_CALL_HISTORY']
++ reproduced=old
++ for change in repair['changes']:
++  assert reproduced.count(change['old_block'])==1 and 'MESON'not in change['new_block']
++  assert change['old_block'].split('`')[1]==change['new_block'].split('`')[1]
++  reproduced=reproduced.replace(change['old_block'],change['new_block'],1)
++ assert new==reproduced
++ tick=load(ref(repair['prior_direct_tick_retains_plan']));baseline=ref(repair['compiled_baseline_source']).read_text()
++ assert repair['original_source']==tick['new_source'] and repair['compiled_baseline_source']==tick['original_source']
++ assert old==baseline.replace(tick['old_target_block'],tick['new_target_block'],1) and 'MESON'not in tick['new_target_block']
++ assert tick['old_target_block'].split('`')[1]==tick['new_target_block'].split('`')[1]
++ terms=TERMS.findall(new);assert terms==TERMS.findall(old)==TERMS.findall(baseline)and len(terms)==21
++ assert '[SOURCE PROMISE TICK_GOOD RESIDUAL]'not in new
+  assert not re.search(r'\b(new_axiom|mk_thm|CHEAT_TAC|Obj\.magic)\b',new)
+  assert ref(repair['exact_source_diff']).read_text()==''.join(difflib.unified_diff(old.splitlines(True),new.splitlines(True),fromfile=repair['original_source']['path'],tofile=repair['new_source']['path']))
+  # Fresh controls change only fixed nonce/request/session literals; auditor source exact.
+@@ -75,17 +79,17 @@
+    assert after==before.replace(op['nonce'],o['nonce']).replace(op['request_directory'],o['request_directory']).replace(op['new_session_directory'],o['new_session_directory'])
+    diffs.append(''.join(difflib.unified_diff(before.splitlines(True),after.splitlines(True),fromfile=oc['source']['path'],tofile=cc['source']['path'])))
+  assert len(c['controls'])==3 and ref(i['controls_source_diff']).read_text()==''.join(diffs)
+- for path,priorref,diffref,oldname,newname,hashkey in [(c['builder'],i['controls_builder_template'],i['controls_builder_diff'],'controls-build-proposal-v7.json','controls-build-proposal-v8.json','builder_sha256'),(p['runner'],i['proof_runner_template'],i['proof_runner_diff'],'proof-proposal-v6.json','proof-proposal-v7.json','runner_sha256')]:
++ for path,priorref,diffref,oldname,newname,hashkey in [(c['builder'],i['controls_builder_template'],i['controls_builder_diff'],'controls-build-proposal-v8.json','controls-build-proposal-v9.json','builder_sha256'),(p['runner'],i['proof_runner_template'],i['proof_runner_diff'],'proof-proposal-v7.json','proof-proposal-v8.json','runner_sha256')]:
+   oldpath=ref(priorref);current=Path(path);before=oldpath.read_text();after=current.read_text();ast.parse(after)
+   assert after==before.replace(oldname,newname)and sha(current)==(c if hashkey=='builder_sha256'else p)[hashkey]
+   assert ref(diffref).read_text()==''.join(difflib.unified_diff(before.splitlines(True),after.splitlines(True),fromfile=str(oldpath),tofile=str(current)))
+  prior=ref(i['proof_boundary_template']);current=Path(o['queue_boundary_verifier']);before=prior.read_text()
+- expected=before.replace('after-promise-failure5-review-v1.py','after-promise-failure6-review-v1.py').replace('402b4f47c27171ff6da24ec5b4a2ea1f2e756e791ae98a87fb2a713597fe78af','e2b04b6d5701b08f0d32081ee2ee56e9e2bb47206c916ae9a26dbf4d1dfd3ace').replace('e04bfaea60548d9359c468d41cc949c777d51e82624d2826533cb111e394e833','e49f5c253b4c74d65c2ece8d9225c4bcfd0947d70cf97bbdb941d0a9122ce42c').replace("len(p['complete_failed_request_chain'])==5","len(p['complete_failed_request_chain'])==6")
++ expected=before.replace('after-promise-failure6-review-v1.py','after-promise-failure7-review-v1.py').replace('e2b04b6d5701b08f0d32081ee2ee56e9e2bb47206c916ae9a26dbf4d1dfd3ace','f8f358d8fd3dd6ecddcb450a66b955b0342ea1dd0112de63d4683383ca506825').replace('e49f5c253b4c74d65c2ece8d9225c4bcfd0947d70cf97bbdb941d0a9122ce42c','ccc407956a6a076f788b8a056aed05b034152b5048dbd0a0d995d5d761249c2d').replace("len(p['complete_failed_request_chain'])==6","len(p['complete_failed_request_chain'])==7")
+  assert current.read_text()==expected and sha(current)==o['queue_boundary_verifier_sha256'];ast.parse(expected)
+  assert ref(i['proof_boundary_diff']).read_text()==''.join(difflib.unified_diff(before.splitlines(True),expected.splitlines(True),fromfile=str(prior),tofile=str(current)))
+  bc=s['current_boundary'];assert bc['reviewer']['path']==c['active_preservation']['reviewer']==o['retained_parents_verifier']
+  assert ref(bc['reviewer'])and bc['reviewer']['sha256']==c['active_preservation']['reviewer_sha256']==o['retained_parents_verifier_sha256']
+- assert ref(bc['expected_report'])and bc['expected_report']['sha256']==c['active_preservation']['expected_report_sha256']=='e49f5c253b4c74d65c2ece8d9225c4bcfd0947d70cf97bbdb941d0a9122ce42c'
++ assert ref(bc['expected_report'])and bc['expected_report']['sha256']==c['active_preservation']['expected_report_sha256']=='ccc407956a6a076f788b8a056aed05b034152b5048dbd0a0d995d5d761249c2d'
+  assert sb['parent_identity']==cb['parent_identity']==pb['old_parent_identity']==bc['selected_parent_identity']and sb['parent_identity']['pid']==3731
+  assert bc['selected_baseline_units']==429 and bc['native_live_count']==14 and bc['linux_terminal_historical_count']==48
+  assert set(o)=={'request_directory','new_session_directory','nonce','load_objects','request_sha256','request_bytes','queue_boundary_verifier','queue_boundary_verifier_sha256','retained_parents_verifier','retained_parents_verifier_sha256'}
+@@ -98,7 +102,7 @@
+  expected_paths=[s['build_directory'],c['build_directory'],o['request_directory'],o['new_session_directory'],i['future_control_proposal'],i['future_proof_proposal']]
+  for stage in stages:expected_paths += [stage['receipt'],stage['wrapper'],stage['stdoutstderr']]
+  expected_paths += [recipe[k]for k in ['initial_review','source_artifact_review','controls_artifact_review','preproof_boundary','materialization_report','result']]
+- expected_paths += [str(L/('hol-native-promise-protocol-proof-attempt7-'+name))for name in ['target.log','request.txt','child-identity.txt','export-ledger.json']]
++ expected_paths += [str(L/('hol-native-promise-protocol-proof-attempt8-'+name))for name in ['target.log','request.txt','child-identity.txt','export-ledger.json']]
+  assert recipe['future_exclusive_paths']==expected_paths and len(expected_paths)==len(set(expected_paths))
+  assert all(Path(f).is_absolute()and R in Path(f).parents for f in expected_paths)
+  # Actual selected source CMI providers, using the same original compiler command.
+@@ -110,11 +114,11 @@
+   selected.append(dict(unit=unit,path=str(path),sha256=sha(path),self_crc=imports[unit]))
+  parent=None
+  if live:
+-  t=Path(tempfile.mkdtemp(prefix='conleche-key-recipe-review-'));out=t/'parents.json';r=subprocess.run([sys.executable,bc['reviewer']['path'],'--output',str(out)],capture_output=True,text=True,timeout=120)
++  t=Path(tempfile.mkdtemp(prefix='conleche-phase-recipe-review-'));out=t/'parents.json';r=subprocess.run([sys.executable,bc['reviewer']['path'],'--output',str(out)],capture_output=True,text=True,timeout=120)
+   assert r.returncode==0,(r.stdout,r.stderr);assert sha(out)==bc['expected_report']['sha256'];parent=load(out)
+-  assert parent['native_count']==14 and len(parent['complete_failed_request_chain'])==6
++  assert parent['native_count']==14 and len(parent['complete_failed_request_chain'])==7
+  for f in recipe['future_exclusive_paths']:assert not Path(f).exists(),('already used',f)
+- return dict(status='fixed_key_recipe_static_review_passed_no_execution',pins=len(allpins),selected_interface_crc_comparisons=count,selected_providers=selected,all21_statements_and_other20_bodies_unchanged=True,only_observed_key_substitution_added=True,exact_control_sources_and_auditor21_conclusions=True,guarded_helper_deltas_verified=True,source_limits=SL,controls_limits=CL,proof_limits=PL,one_source_three_controls_one_proof_no_retry=True,current14=parent,live_readback_skipped=not live)
++ return dict(status='fixed_phase_recipe_static_review_passed_no_execution',pins=len(allpins),selected_interface_crc_comparisons=count,selected_providers=selected,all21_statements_and_other17_bodies_unchanged=True,four_direct_phase_and_trace_tactics_only=True,exact_control_sources_and_auditor21_conclusions=True,guarded_helper_deltas_verified=True,source_limits=SL,controls_limits=CL,proof_limits=PL,one_source_three_controls_one_proof_no_retry=True,current14=parent,live_readback_skipped=not live)
+ def compile_receipt(path,wrapper,expected_status,commands,limits,expected_boundary):
+  cp=load(path);w=load(wrapper);assert w['helper_exit_code']==0 and w['helper_reaped']and w['raw_checkpoint_sha256']==w['durable_checkpoint_sha256']==sha(path)
+  assert sha(w['raw_checkpoint'])==sha(path)and sha(w['stdoutstderr'])==w['stdoutstderr_sha256']

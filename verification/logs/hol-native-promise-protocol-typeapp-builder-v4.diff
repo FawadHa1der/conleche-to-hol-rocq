@@ -1,0 +1,43 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-build-v3.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-build-v4.py
+@@ -1,6 +1,6 @@
+ """Review-gated one archived promise-protocol source compile only. No proof, link, FIFO request or session launch."""
+ from pathlib import Path
+-import argparse,datetime,hashlib,json,os,re,shlex,signal,subprocess,time,traceback
++import argparse,datetime,hashlib,json,os,re,shlex,signal,subprocess,tempfile,time,traceback
+ R=Path(__file__).resolve().parents[3];L=R/'port/verification/logs'
+ def sha(p):
+  h=hashlib.sha256()
+@@ -9,7 +9,7 @@
+  return h.hexdigest()
+ ap=argparse.ArgumentParser();ap.add_argument('--proposal-sha256',required=True)
+ ap.add_argument('--build-reviewed',action='store_true');a=ap.parse_args()
+-proposal=L/'hol-native-promise-protocol-build-proposal-v3.json'
++proposal=L/'hol-native-promise-protocol-build-proposal-v4.json'
+ assert sha(proposal)==a.proposal_sha256
+ d=json.loads(proposal.read_text());assert sha(__file__)==d['builder_sha256']
+ assert d['limits']==dict(seconds_per_command=30,group_rss_kib=1048576,host_free_kib=2097152,host_free_percent=20,prelaunch_free_kib=6291456)
+@@ -35,6 +35,13 @@
+     assert group(os.getpgrp()),'monitor visibility absent'
+     return h
+ 
++# Exact reviewed failed-request suffix and13-native/48-terminal preservation, before admission.
++boundary_dir=Path(tempfile.mkdtemp(prefix='conleche-promise-typeapp-compile-boundary-'))
++boundary_report=boundary_dir/'readback.json';boundary_log=boundary_dir/'stdoutstderr.log'
++boundary_run=subprocess.run([d['python'],d['current_boundary_verifier'],'--output',str(boundary_report)],capture_output=True,text=True,timeout=60)
++boundary_log.write_text(boundary_run.stdout+boundary_run.stderr)
++assert boundary_run.returncode==0,(boundary_run.returncode,str(boundary_log))
++boundary=json.loads(boundary_report.read_text());assert boundary['native_count']==13 and boundary['linux_terminal_count']==48 and boundary['old_parent_identity']==d['parent_identity']
+ initial=preflight()
+ if not a.build_reviewed:
+     print(json.dumps(dict(status='verified_no_compile_link_or_proof',host=initial,
+@@ -136,7 +143,8 @@
+     return reader.unit(reader.Decoder(raw[offset:]).decode())
+ report=dict(status='not_passed',proposal_sha256=a.proposal_sha256,
+     kernel_or_session_not_executed=True,old_foundation_proofs_not_recompiled=True,
+-    linux_parents_untouched=True,commands=[],new_source_outputs=[])
++    native_live_retained=13,linux_terminal_historical=48,linux_liveness_or_restoration_claim=False,
++    failed_boundary_readback=str(boundary_report),failed_boundary_readback_sha256=sha(boundary_report),commands=[],new_source_outputs=[])
+ try:
+     expected=dict(d['expected_interface_crcs'])
+     for item in d['new_sources']:

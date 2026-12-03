@@ -1,0 +1,39 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-controls-build-v2.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-controls-build-v3.py
+@@ -9,14 +9,14 @@
+  return h.hexdigest()
+ ap=argparse.ArgumentParser();ap.add_argument('--proposal-sha256',required=True)
+ ap.add_argument('--build-reviewed',action='store_true');a=ap.parse_args()
+-proposal=L/'hol-native-promise-protocol-controls-build-proposal-v2.json'
++proposal=L/'hol-native-promise-protocol-controls-build-proposal-v3.json'
+ assert sha(proposal)==a.proposal_sha256
+ d=json.loads(proposal.read_text());assert sha(__file__)==d['builder_sha256']
+ assert d['limits']==dict(seconds_per_command=30,group_rss_kib=1048576,host_free_kib=2097152,host_free_percent=20,prelaunch_free_kib=3145728)
+ for p,h in d['pinned_files'].items():assert sha(p)==h,('changed input',p)
+ 
+ # Explicit revised preservation gate: original61 is historical, not a current liveness claim.
+-# This read-only checker authenticates exact13 native identities and preserves48 terminal records.
++# This read-only checker authenticates exact14 native identities and preserves48 terminal records.
+ preservation=d['active_preservation']
+ preservation_dir=Path(tempfile.mkdtemp(prefix=preservation['observation_prefix']))
+ preservation_output=preservation_dir/'readback.json'
+@@ -28,8 +28,8 @@
+ assert preservation_run.returncode==0,preservation_run.stdout
+ assert sha(preservation_output)==preservation['expected_report_sha256']
+ preservation_readback=json.loads(preservation_output.read_text())
+-assert preservation_readback['native_count']==13 and preservation_readback['linux_terminal_count']==48
+-assert preservation_readback['linux_live_count_claimed']==0
++assert preservation_readback['native_count']==14 and preservation_readback['linux_terminal_historical_count']==48
++assert preservation_readback['linux_live_claim'] is False
+ assert any(x['identity']==d['parent_identity'] and x['baseline_units']==preservation['selected_baseline_units']
+            for x in preservation_readback['native_parents'])
+ 
+@@ -156,7 +156,7 @@
+     kernel_or_session_not_executed=True,old_foundation_proofs_not_recompiled=True,
+     linux_parents_untouched=True,commands=[],new_source_outputs=[],
+     preservation_readback=str(preservation_output),preservation_readback_sha256=sha(preservation_output),
+-    native_live_retained=13,linux_terminal_historical=48,linux_liveness_or_restoration_claim=False)
++    native_live_retained=14,linux_terminal_historical=48,linux_liveness_or_restoration_claim=False)
+ try:
+     expected=dict(d['expected_interface_crcs'])
+     for item in d['new_sources']:

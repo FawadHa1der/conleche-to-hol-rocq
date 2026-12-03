@@ -1,0 +1,163 @@
+{
+  "status": "source_only_direct_drive_history_IH_application_uncompiled",
+  "original_source": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_protocol_read_resolved_direct.ml",
+    "sha256": "d2e5ac36f0d3d459025ca8a0940a86681b0e6e871add216ac4049fb3774b9dab"
+  },
+  "new_source": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_protocol_drive_history_direct.ml",
+    "sha256": "7524511900059e2c1b714fed059187937f60a71f54d1608c7c7ff0344cbf9341"
+  },
+  "exact_source_diff": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-drive-history-direct-source-v1.diff",
+    "sha256": "81fe30605bd4ad98b86179cce35a67da33f57213066f321abc2ea054cc179e7a"
+  },
+  "old_target_block": "let SOURCE_PROMISE_DRIVE_HISTORY = prove\n (`!ticks actor before after.source_promiseDrive ticks actor before=SOME after ==>\n   ?commands.source_promiseRun commands before after`,\n  INDUCT_TAC THENL\n   [REWRITE_TAC[SOURCE_PROMISE_DRIVE;distinctness \"option\"];ALL_TAC] THEN\n  FIRST_X_ASSUM(LABEL_TAC \"drive_history_ih\") THEN\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_PROMISE_DRIVE] THEN\n  STRUCT_CASES_THEN (fun th -> ASSUME_TAC th THEN SUBST1_TAC th)\n   (ISPEC `source_promiseTick actor before`(cases \"option\")) THEN\n  REWRITE_TAC[distinctness \"option\"] THEN\n  MP_TAC(ISPEC `a:source_promise_state#source_promise_event`PAIR_SURJECTIVE) THEN\n  DISCH_THEN(X_CHOOSE_THEN `mid:source_promise_state`\n   (X_CHOOSE_THEN `event:source_promise_event` SUBST_ALL_TAC)) THEN\n  REWRITE_TAC[] THEN COND_CASES_TAC THEN REWRITE_TAC[injectivity \"option\"] THENL\n   [DISCH_THEN(SUBST_ALL_TAC o SYM) THEN\n    EXISTS_TAC `[SourcePromiseTick actor event]` THEN REWRITE_TAC[SOURCE_PROMISE_RUN] THEN\n    EXISTS_TAC `mid:source_promise_state` THEN CONJ_TAC THENL\n     [REWRITE_TAC[SOURCE_PROMISE_STEP] THEN DISJ2_TAC THEN\n      MAP_EVERY EXISTS_TAC [`actor:num`;`event:source_promise_event`] THEN ASM_REWRITE_TAC[];\n      REWRITE_TAC[SOURCE_PROMISE_RUN]];\n    DISCH_TAC THEN\n    USE_THEN \"drive_history_ih\" (MP_TAC o SPECL\n     [`actor:num`;`mid:source_promise_state`;`after:source_promise_state`]) THEN\n    ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_TAC `commands:source_promise_command list`) THEN\n    EXISTS_TAC `CONS(SourcePromiseTick actor event)commands` THEN\n    REWRITE_TAC[SOURCE_PROMISE_RUN] THEN EXISTS_TAC `mid:source_promise_state` THEN CONJ_TAC THENL\n     [REWRITE_TAC[SOURCE_PROMISE_STEP] THEN DISJ2_TAC THEN\n      MAP_EVERY EXISTS_TAC [`actor:num`;`event:source_promise_event`] THEN ASM_REWRITE_TAC[];\n      ASM_REWRITE_TAC[]]]);;",
+  "new_target_block": "let SOURCE_PROMISE_DRIVE_HISTORY = prove\n (`!ticks actor before after.source_promiseDrive ticks actor before=SOME after ==>\n   ?commands.source_promiseRun commands before after`,\n  INDUCT_TAC THENL\n   [REWRITE_TAC[SOURCE_PROMISE_DRIVE;distinctness \"option\"];ALL_TAC] THEN\n  FIRST_X_ASSUM(LABEL_TAC \"drive_history_ih\") THEN\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_PROMISE_DRIVE] THEN\n  STRUCT_CASES_THEN (fun th -> ASSUME_TAC th THEN SUBST1_TAC th)\n   (ISPEC `source_promiseTick actor before`(cases \"option\")) THEN\n  REWRITE_TAC[distinctness \"option\"] THEN\n  MP_TAC(ISPEC `a:source_promise_state#source_promise_event`PAIR_SURJECTIVE) THEN\n  DISCH_THEN(X_CHOOSE_THEN `mid:source_promise_state`\n   (X_CHOOSE_THEN `event:source_promise_event` SUBST_ALL_TAC)) THEN\n  REWRITE_TAC[] THEN COND_CASES_TAC THEN REWRITE_TAC[injectivity \"option\"] THENL\n   [DISCH_THEN(SUBST_ALL_TAC o SYM) THEN\n    EXISTS_TAC `[SourcePromiseTick actor event]` THEN REWRITE_TAC[SOURCE_PROMISE_RUN] THEN\n    EXISTS_TAC `mid:source_promise_state` THEN CONJ_TAC THENL\n     [REWRITE_TAC[SOURCE_PROMISE_STEP] THEN DISJ2_TAC THEN\n      MAP_EVERY EXISTS_TAC [`actor:num`;`event:source_promise_event`] THEN ASM_REWRITE_TAC[];\n      REWRITE_TAC[SOURCE_PROMISE_RUN]];\n    USE_THEN \"drive_history_ih\" (fun ih ->\n     DISCH_THEN(X_CHOOSE_TAC `commands:source_promise_command list` o\n      MATCH_MP (SPECL\n       [`actor:num`;`mid:source_promise_state`;`after:source_promise_state`] ih))) THEN\n    EXISTS_TAC `CONS(SourcePromiseTick actor event)commands` THEN\n    REWRITE_TAC[SOURCE_PROMISE_RUN] THEN EXISTS_TAC `mid:source_promise_state` THEN CONJ_TAC THENL\n     [REWRITE_TAC[SOURCE_PROMISE_STEP] THEN DISJ2_TAC THEN\n      MAP_EVERY EXISTS_TAC [`actor:num`;`event:source_promise_event`] THEN ASM_REWRITE_TAC[];\n      ASM_REWRITE_TAC[]]]);;",
+  "old_fragment": "    DISCH_TAC THEN\n    USE_THEN \"drive_history_ih\" (MP_TAC o SPECL\n     [`actor:num`;`mid:source_promise_state`;`after:source_promise_state`]) THEN\n    ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_TAC `commands:source_promise_command list`) THEN",
+  "new_fragment": "    USE_THEN \"drive_history_ih\" (fun ih ->\n     DISCH_THEN(X_CHOOSE_TAC `commands:source_promise_command list` o\n      MATCH_MP (SPECL\n       [`actor:num`;`mid:source_promise_state`;`after:source_promise_state`] ih))) THEN",
+  "retained_core_source": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-small-prefix-v1/interface-nodebug-v1/hol_fast_inlined.ml",
+    "sha256": "e35a0b8515039c5ad3787abf4f1c2a4998ddb2ecefd8614acd4c454ecdf6710e"
+  },
+  "retained_core_exact_excerpts": [
+    {
+      "marker": "let (USE_THEN:",
+      "exact_text": "let (USE_THEN:string->thm_tactic->tactic) =\n  fun s ttac (asl,w as gl) ->\n    let th = try assoc s asl with Failure _ ->\n             failwith(\"USE_TAC: didn't find assumption \"^s) in\n    ttac th gl;;",
+      "start_line": 5759,
+      "end_line": 5763
+    },
+    {
+      "marker": "let (ASM :",
+      "exact_text": "let (ASM :(thm list -> tactic)->(thm list -> tactic)) =\n  fun tltac ths (asl,w as g) -> tltac (map snd asl @ ths) g;;",
+      "start_line": 5793,
+      "end_line": 5794
+    },
+    {
+      "marker": "let (DISCH_TAC:",
+      "exact_text": "let (DISCH_TAC: tactic) =\n  let f_tm = `F` in\n  fun (asl,w) ->\n    try let ant,c = dest_imp w in\n        let th1 = ASSUME ant in\n        null_meta,[(\"\",th1)::asl,c],\n        fun i [th] -> DISCH (instantiate i ant) th\n    with Failure _ -> try\n        let ant = dest_neg w in\n        let th1 = ASSUME ant in\n        null_meta,[(\"\",th1)::asl,f_tm],\n        fun i [th] -> NOT_INTRO(DISCH (instantiate i ant) th)\n    with Failure _ -> failwith \"DISCH_TAC\";;",
+      "start_line": 5906,
+      "end_line": 5918
+    },
+    {
+      "marker": "let mk_rewrites =",
+      "exact_text": "let mk_rewrites =\n  let IMP_CONJ_CONV = REWR_CONV(ITAUT `p ==> q ==> r <=> p /\\ q ==> r`)\n  and IMP_EXISTS_RULE =\n    let cnv = REWR_CONV(ITAUT `(!x. P x ==> Q) <=> (?x. P x) ==> Q`) in\n    fun v th -> CONV_RULE cnv (GEN v th) in\n  let collect_condition oldhyps th =\n    let conds = subtract (hyp th) oldhyps in\n    if conds = [] then th else\n    let jth = itlist DISCH conds th in\n    let kth = CONV_RULE (REPEATC IMP_CONJ_CONV) jth in\n    let cond,eqn = dest_imp(concl kth) in\n    let fvs = subtract (subtract (frees cond) (frees eqn)) (freesl oldhyps) in\n    itlist IMP_EXISTS_RULE fvs kth in\n  let rec split_rewrites oldhyps cf th sofar =\n    let tm = concl th in\n    if is_forall tm then\n      split_rewrites oldhyps cf (SPEC_ALL th) sofar\n    else if is_conj tm then\n      split_rewrites oldhyps cf (CONJUNCT1 th)\n        (split_rewrites oldhyps cf (CONJUNCT2 th) sofar)\n    else if is_imp tm && cf then\n      split_rewrites oldhyps cf (UNDISCH th) sofar\n    else if is_eq tm then\n      (if cf then collect_condition oldhyps th else th)::sofar\n    else if is_neg tm then\n      let ths = split_rewrites oldhyps cf (EQF_INTRO th) sofar in\n      if is_eq (rand tm)\n      then split_rewrites oldhyps cf (EQF_INTRO (GSYM th)) ths\n      else ths\n    else\n      split_rewrites oldhyps cf (EQT_INTRO th) sofar in\n  fun cf th sofar -> split_rewrites (hyp th) cf th sofar;;",
+      "start_line": 6744,
+      "end_line": 6775
+    },
+    {
+      "marker": "let (ASM_REWRITE_TAC:",
+      "exact_text": "let (ASM_REWRITE_TAC: thm list -> tactic) =\n  ASM REWRITE_TAC;;",
+      "start_line": 7077,
+      "end_line": 7078
+    }
+  ],
+  "failure_checkpoint": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-proof-attempt9-checkpoint.json",
+    "sha256": "fc6aea11d458c30a2bccc6e7751fb72b84d206c883c4e318d4be58f5333a90de"
+  },
+  "failure_target": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-proof-attempt9-target.log",
+    "sha256": "59aeb87c6a46c91ce949dadf5b53eb9ca8fe51c65686e5989a2112f1fcb3b223"
+  },
+  "failure_archive": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-proof-attempt9-failure-archive.json",
+    "sha256": "8ea6d9bc2b8d2e955c969d2c9e9f33c48b8aff8c2025557a5beceaa0dee674a8"
+  },
+  "all21_statements": [
+    {
+      "name": "SOURCE_PROMISE_REPLACE_AT",
+      "statement_sha256": "a1cbb84c96f243299266831b91973fcd77d7ae54b7d0f27da4dba9df8e4d7fb2"
+    },
+    {
+      "name": "SOURCE_PROMISE_REPLACE_OTHER",
+      "statement_sha256": "8701417ff0410f732449e71297c522053d65c5215625be7940c771fbd1ca0baf"
+    },
+    {
+      "name": "SOURCE_PROMISE_INITIAL_GOOD",
+      "statement_sha256": "66389542b27bf319ab773e40b802f5cbdf860f37b99b83f2b40bb5acfa512087"
+    },
+    {
+      "name": "SOURCE_PROMISE_OTHER_NOT_OWNER",
+      "statement_sha256": "9861c40a8de76a228c427df324affec4bb00e0129886149b7d34d00d7570244a"
+    },
+    {
+      "name": "SOURCE_PROMISE_QUIET",
+      "statement_sha256": "cdbf19d4054380ec7a84155074c3e6a68db05f6b4406198914ca40f766d082a0"
+    },
+    {
+      "name": "SOURCE_PROMISE_ACQUIRE",
+      "statement_sha256": "9ac1724d6fd8f0e162109fb75d1310cc222464fa7309328dd02395c532c97b69"
+    },
+    {
+      "name": "SOURCE_PROMISE_HELD",
+      "statement_sha256": "baabd418b59533c052e1d71af691fed8a270108553d3f7bf2a17b208cfe29090"
+    },
+    {
+      "name": "SOURCE_PROMISE_RELEASE",
+      "statement_sha256": "c778bf6c49daf242bab7274dcc9f111ca4e7b099978d814d7cd32985263e08c2"
+    },
+    {
+      "name": "SOURCE_PROMISE_INVOKE_GOOD",
+      "statement_sha256": "cd9aa478d366fa323472620e1368510590570cd6647996da1483fef42948cb58"
+    },
+    {
+      "name": "SOURCE_PROMISE_TICK_GOOD",
+      "statement_sha256": "2fed65b834c55db195eec0aec21671ecb3537020352df7a8f7adbe209d493a3b"
+    },
+    {
+      "name": "SOURCE_PROMISE_INVOKE_RETAINS",
+      "statement_sha256": "4377a6cd42264728269a38782bb8b12a5693d4f1ba4d3cfe7e3336eec8aca7eb"
+    },
+    {
+      "name": "SOURCE_PROMISE_TICK_RETAINS",
+      "statement_sha256": "e5fc74dfd0f817f2f6bb0d847405d48c0fe92fda03418b73c5e9619f692f664a"
+    },
+    {
+      "name": "SOURCE_PROMISE_STEP_GOOD",
+      "statement_sha256": "dde57df9d9758f494e915b36e8f09c398553d5e029d406abeb547d06c512c435"
+    },
+    {
+      "name": "SOURCE_PROMISE_RUN_FIRST_WINS",
+      "statement_sha256": "57eddf09826d081ffcc9ed175385f1f067ea5b88a9a42f6e4f7b112b2e62b06c"
+    },
+    {
+      "name": "SOURCE_PROMISE_READ_RESOLVED",
+      "statement_sha256": "6ff8f19f97a2e2679aa2a7ffd1b4a966de04425e565ad6490e8546e41d6d4715"
+    },
+    {
+      "name": "SOURCE_PROMISE_READ_STABLE",
+      "statement_sha256": "ad9a77318f7ea6817f0cf703be8455d8e05d7f95227c588673409470a3c400b5"
+    },
+    {
+      "name": "SOURCE_PROMISE_READ_FINAL",
+      "statement_sha256": "b5767962e23f3a1ff2fe47bc05871d9820ea79aabad36d91ebc9709106702210"
+    },
+    {
+      "name": "SOURCE_PROMISE_PUBLISHED_FIRST",
+      "statement_sha256": "4f4096aad1cd7f9a1da5ef4aa0b6d418c64b1708603cdbfd0ab41fbb39f03cf9"
+    },
+    {
+      "name": "SOURCE_PROMISE_DRIVE_HISTORY",
+      "statement_sha256": "4e2a1f827ad4390800ee2aa3a3558c8d41676b9d33d729866a0dab034b062b81"
+    },
+    {
+      "name": "SOURCE_PROMISE_CALL_HISTORY",
+      "statement_sha256": "f9b5551ca1163c0153c5147a36aabe7f0f59e47333c4df5bccb324a3eaee64dc"
+    },
+    {
+      "name": "SOURCE_PROMISE_CALL_COMPLETE",
+      "statement_sha256": "d997f7a88c9480778e513775f034276eb6a03c0b1f4c9e894b54a6b4388b5298"
+    }
+  ],
+  "all21_statements_definitions_exports_and_order_unchanged": true,
+  "other20_tactics_and21_stage_labels_unchanged": true,
+  "target_has_no_MESON": true,
+  "no_new_semantic_hypotheses_or_callbacks": true,
+  "diagnosis": "Source-based: the old recursive branch MP_TACs the labelled IH and then ASM_REWRITE_TAC includes that same universally quantified IH. mk_rewrites SPEC_ALL/EQT_INTRO can turn the premise into T, leaving an existential goal where the following DISCH_THEN expects an implication. The failure stack names DRIVE_HISTORY/DISCH_TAC but does not expose the exact subgoal.",
+  "repair": "Retain the same label, actual tick equation, recursive drive premise, and literal command list. Apply the explicitly specialized IH directly to the discharged recursive drive theorem using MATCH_MP; immediately choose its returned command list. No assumption rewrite occurs between IH specialization and witness extraction.",
+  "proof_callsite_not_runtime_confirmed": true,
+  "preserved_warning": "Attempt9 logged an invented-type warning during the earlier PUBLISHED_FIRST initializer; that proof completed, but no full-module acceptance is claimed and this repair does not change it.",
+  "original_guards_unchanged": true,
+  "no_compiler_proof_fifo_or_parent_action": true
+}

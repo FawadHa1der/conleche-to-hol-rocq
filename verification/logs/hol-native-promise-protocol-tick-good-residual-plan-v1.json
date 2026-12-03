@@ -1,0 +1,129 @@
+{
+  "status": "source_only_residual_diagnostic_uncompiled_unexecuted",
+  "original_source": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_protocol_tick_good_direct.ml",
+    "sha256": "b74ee1263aa6b70ae828dd25dc3bab973f069294b2653e62bf3e66bdf9286229"
+  },
+  "new_source": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_protocol_tick_good_residual.ml",
+    "sha256": "ea82ceb35e4f24d5ea7d393966313e0e95c442fff9ac134c55cb50a6a01fe216"
+  },
+  "exact_source_diff": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-tick-good-residual-source-v1.diff",
+    "sha256": "4509e47431eb51b723973d7d3e165b3216b3a9ffc772dab8c018887e399e2cfe"
+  },
+  "core_tactic_excerpts": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-tick-good-residual-core-excerpts-v1.json",
+    "sha256": "05cc672fc32ded2dba09395a69d161becf2243529100a5420e5a773b219f9712"
+  },
+  "failure_receipt": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-proof-attempt5-checkpoint.json",
+    "sha256": "25b44134c2a1664af97b11c50b8472d88de3a1ba619012a0826243099479e301"
+  },
+  "failure_archive": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-proof-attempt5-failure-archive.json",
+    "sha256": "958252784bb35d0e26039fc89ad8a63453b40aff38e4b92eea1b18f1f6c0a99b"
+  },
+  "current_boundary_report": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-parent-preservation-after-promise-failure5-parser-review-v1.json",
+    "sha256": "e04bfaea60548d9359c468d41cc949c777d51e82624d2826533cb111e394e833"
+  },
+  "old_target_block": "let SOURCE_PROMISE_TICK_GOOD = prove\n (`!s actor out event.source_promiseGood s /\\ source_promiseTick actor s=SOME(out,event) ==>\n   source_promiseGood out`,\n  REPEAT GEN_TAC THEN DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN\n  REWRITE_TAC[SOURCE_PROMISE_TICK] THEN\n  STRUCT_CASES_THEN (fun th -> ASSUME_TAC th THEN SUBST1_TAC th)\n   (ISPEC `source_promiseThreads s actor`(cases \"source_promise_phase\")) THEN\n  REWRITE_TAC[distinctness \"option\"] THENL\n   [COND_CASES_TAC THEN ASM_REWRITE_TAC[injectivity \"option\";PAIR_EQ] THEN\n    DISCH_THEN(CONJUNCTS_THEN2 (SUBST_ALL_TAC o SYM) (K ALL_TAC)) THEN\n    MATCH_MP_TAC SOURCE_PROMISE_QUIET THEN\n    ASM_REWRITE_TAC[SOURCE_PROMISE_OWNS;distinctness \"source_promise_phase\"];\n    COND_CASES_TAC THEN ASM_REWRITE_TAC[injectivity \"option\";PAIR_EQ] THEN\n    DISCH_THEN(CONJUNCTS_THEN2 (SUBST_ALL_TAC o SYM) (K ALL_TAC)) THENL\n     [MATCH_MP_TAC SOURCE_PROMISE_ACQUIRE THEN\n      ASM_REWRITE_TAC[SOURCE_PROMISE_OWNS;distinctness \"source_promise_phase\"];\n      ASM_REWRITE_TAC[]];\n    SUBGOAL_THEN `source_promiseMutex s=SOME actor` ASSUME_TAC THENL\n     [UNDISCH_TAC `source_promiseGood s` THEN REWRITE_TAC[SOURCE_PROMISE_GOOD] THEN\n      DISCH_THEN(MP_TAC o SPEC `actor:num` o CONJUNCT1) THEN\n      ASM_REWRITE_TAC[SOURCE_PROMISE_OWNS];ALL_TAC] THEN\n    COND_CASES_TAC THEN ASM_REWRITE_TAC[injectivity \"option\";PAIR_EQ] THEN\n    DISCH_THEN(CONJUNCTS_THEN2 (SUBST_ALL_TAC o SYM) (K ALL_TAC)) THEN\n    REWRITE_TAC[SOURCE_PROMISE_UPDATE] THEN\n    MATCH_MP_TAC SOURCE_PROMISE_HELD THEN\n    ASM_SIMP_TAC[SOURCE_PROMISE_OWNS;distinctness \"source_promise_phase\";\n      injectivity \"source_promise_phase\"];\n    SUBGOAL_THEN `source_promiseMutex s=SOME actor` ASSUME_TAC THENL\n     [UNDISCH_TAC `source_promiseGood s` THEN REWRITE_TAC[SOURCE_PROMISE_GOOD] THEN\n      DISCH_THEN(MP_TAC o SPEC `actor:num` o CONJUNCT1) THEN\n      ASM_REWRITE_TAC[SOURCE_PROMISE_OWNS];ALL_TAC] THEN\n    REWRITE_TAC[injectivity \"option\";PAIR_EQ] THEN\n    DISCH_THEN(CONJUNCTS_THEN2 (SUBST_ALL_TAC o SYM) (K ALL_TAC)) THEN\n    MATCH_MP_TAC SOURCE_PROMISE_HELD THEN\n    ASM_REWRITE_TAC[SOURCE_PROMISE_OWNS;distinctness \"source_promise_phase\"];\n    SUBGOAL_THEN `source_promiseMutex s=SOME actor` ASSUME_TAC THENL\n     [UNDISCH_TAC `source_promiseGood s` THEN REWRITE_TAC[SOURCE_PROMISE_GOOD] THEN\n      DISCH_THEN(MP_TAC o SPEC `actor:num` o CONJUNCT1) THEN\n      ASM_REWRITE_TAC[SOURCE_PROMISE_OWNS];ALL_TAC] THEN\n    REWRITE_TAC[injectivity \"option\";PAIR_EQ] THEN\n    DISCH_THEN(CONJUNCTS_THEN2 (SUBST_ALL_TAC o SYM) (K ALL_TAC)) THEN\n    MATCH_MP_TAC SOURCE_PROMISE_RELEASE THEN ASM_REWRITE_TAC[]]);;",
+  "new_target_block": "let SOURCE_PROMISE_TICK_GOOD = prove\n (`!s actor out event.source_promiseGood s /\\ source_promiseTick actor s=SOME(out,event) ==>\n   source_promiseGood out`,\n  REPEAT GEN_TAC THEN DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN\n  REWRITE_TAC[SOURCE_PROMISE_TICK] THEN\n  STRUCT_CASES_THEN (fun th -> ASSUME_TAC th THEN SUBST1_TAC th)\n   (ISPEC `source_promiseThreads s actor`(cases \"source_promise_phase\")) THEN\n  REWRITE_TAC[distinctness \"option\"] THENL\n   [COND_CASES_TAC THEN ASM_REWRITE_TAC[injectivity \"option\";PAIR_EQ] THEN\n    DISCH_THEN(CONJUNCTS_THEN2 (SUBST_ALL_TAC o SYM) (K ALL_TAC)) THEN\n    MATCH_MP_TAC SOURCE_PROMISE_QUIET THEN\n    ASM_REWRITE_TAC[SOURCE_PROMISE_OWNS;distinctness \"source_promise_phase\"];\n    COND_CASES_TAC THEN ASM_REWRITE_TAC[injectivity \"option\";PAIR_EQ] THEN\n    DISCH_THEN(CONJUNCTS_THEN2 (SUBST_ALL_TAC o SYM) (K ALL_TAC)) THENL\n     [MATCH_MP_TAC SOURCE_PROMISE_ACQUIRE THEN\n      ASM_REWRITE_TAC[SOURCE_PROMISE_OWNS;distinctness \"source_promise_phase\"];\n      ASM_REWRITE_TAC[]];\n    SUBGOAL_THEN `source_promiseMutex s=SOME actor` ASSUME_TAC THENL\n     [UNDISCH_TAC `source_promiseGood s` THEN REWRITE_TAC[SOURCE_PROMISE_GOOD] THEN\n      DISCH_THEN(MP_TAC o SPEC `actor:num` o CONJUNCT1) THEN\n      ASM_REWRITE_TAC[SOURCE_PROMISE_OWNS];ALL_TAC] THEN\n    COND_CASES_TAC THEN ASM_REWRITE_TAC[injectivity \"option\";PAIR_EQ] THEN\n    DISCH_THEN(CONJUNCTS_THEN2 (SUBST_ALL_TAC o SYM) (K ALL_TAC)) THEN\n    REWRITE_TAC[SOURCE_PROMISE_UPDATE] THEN\n    MATCH_MP_TAC SOURCE_PROMISE_HELD THEN\n    ASM_SIMP_TAC[SOURCE_PROMISE_OWNS;distinctness \"source_promise_phase\";\n      injectivity \"source_promise_phase\"];\n    SUBGOAL_THEN `source_promiseMutex s=SOME actor` ASSUME_TAC THENL\n     [UNDISCH_TAC `source_promiseGood s` THEN REWRITE_TAC[SOURCE_PROMISE_GOOD] THEN\n      DISCH_THEN(MP_TAC o SPEC `actor:num` o CONJUNCT1) THEN\n      ASM_REWRITE_TAC[SOURCE_PROMISE_OWNS];ALL_TAC] THEN\n    REWRITE_TAC[injectivity \"option\";PAIR_EQ] THEN\n    DISCH_THEN(CONJUNCTS_THEN2 (SUBST_ALL_TAC o SYM) (K ALL_TAC)) THEN\n    MATCH_MP_TAC SOURCE_PROMISE_HELD THEN\n    ASM_REWRITE_TAC[SOURCE_PROMISE_OWNS;distinctness \"source_promise_phase\"];\n    SUBGOAL_THEN `source_promiseMutex s=SOME actor` ASSUME_TAC THENL\n     [UNDISCH_TAC `source_promiseGood s` THEN REWRITE_TAC[SOURCE_PROMISE_GOOD] THEN\n      DISCH_THEN(MP_TAC o SPEC `actor:num` o CONJUNCT1) THEN\n      ASM_REWRITE_TAC[SOURCE_PROMISE_OWNS];ALL_TAC] THEN\n    REWRITE_TAC[injectivity \"option\";PAIR_EQ] THEN\n    DISCH_THEN(CONJUNCTS_THEN2 (SUBST_ALL_TAC o SYM) (K ALL_TAC)) THEN\n    MATCH_MP_TAC SOURCE_PROMISE_RELEASE THEN ASM_REWRITE_TAC[]] THEN\n  (fun g ->\n    Printf.printf \"[SOURCE PROMISE TICK_GOOD RESIDUAL]\\n%!\";\n    print_goal g;\n    Format.pp_print_flush Format.std_formatter ();\n    ALL_TAC g));;",
+  "inserted_identity_tactic": " THEN\n  (fun g ->\n    Printf.printf \"[SOURCE PROMISE TICK_GOOD RESIDUAL]\\n%!\";\n    print_goal g;\n    Format.pp_print_flush Format.std_formatter ();\n    ALL_TAC g)",
+  "all21_statements": [
+    {
+      "name": "SOURCE_PROMISE_REPLACE_AT",
+      "statement_sha256": "a1cbb84c96f243299266831b91973fcd77d7ae54b7d0f27da4dba9df8e4d7fb2"
+    },
+    {
+      "name": "SOURCE_PROMISE_REPLACE_OTHER",
+      "statement_sha256": "8701417ff0410f732449e71297c522053d65c5215625be7940c771fbd1ca0baf"
+    },
+    {
+      "name": "SOURCE_PROMISE_INITIAL_GOOD",
+      "statement_sha256": "66389542b27bf319ab773e40b802f5cbdf860f37b99b83f2b40bb5acfa512087"
+    },
+    {
+      "name": "SOURCE_PROMISE_OTHER_NOT_OWNER",
+      "statement_sha256": "9861c40a8de76a228c427df324affec4bb00e0129886149b7d34d00d7570244a"
+    },
+    {
+      "name": "SOURCE_PROMISE_QUIET",
+      "statement_sha256": "cdbf19d4054380ec7a84155074c3e6a68db05f6b4406198914ca40f766d082a0"
+    },
+    {
+      "name": "SOURCE_PROMISE_ACQUIRE",
+      "statement_sha256": "9ac1724d6fd8f0e162109fb75d1310cc222464fa7309328dd02395c532c97b69"
+    },
+    {
+      "name": "SOURCE_PROMISE_HELD",
+      "statement_sha256": "baabd418b59533c052e1d71af691fed8a270108553d3f7bf2a17b208cfe29090"
+    },
+    {
+      "name": "SOURCE_PROMISE_RELEASE",
+      "statement_sha256": "c778bf6c49daf242bab7274dcc9f111ca4e7b099978d814d7cd32985263e08c2"
+    },
+    {
+      "name": "SOURCE_PROMISE_INVOKE_GOOD",
+      "statement_sha256": "cd9aa478d366fa323472620e1368510590570cd6647996da1483fef42948cb58"
+    },
+    {
+      "name": "SOURCE_PROMISE_TICK_GOOD",
+      "statement_sha256": "2fed65b834c55db195eec0aec21671ecb3537020352df7a8f7adbe209d493a3b"
+    },
+    {
+      "name": "SOURCE_PROMISE_INVOKE_RETAINS",
+      "statement_sha256": "4377a6cd42264728269a38782bb8b12a5693d4f1ba4d3cfe7e3336eec8aca7eb"
+    },
+    {
+      "name": "SOURCE_PROMISE_TICK_RETAINS",
+      "statement_sha256": "e5fc74dfd0f817f2f6bb0d847405d48c0fe92fda03418b73c5e9619f692f664a"
+    },
+    {
+      "name": "SOURCE_PROMISE_STEP_GOOD",
+      "statement_sha256": "dde57df9d9758f494e915b36e8f09c398553d5e029d406abeb547d06c512c435"
+    },
+    {
+      "name": "SOURCE_PROMISE_RUN_FIRST_WINS",
+      "statement_sha256": "57eddf09826d081ffcc9ed175385f1f067ea5b88a9a42f6e4f7b112b2e62b06c"
+    },
+    {
+      "name": "SOURCE_PROMISE_READ_RESOLVED",
+      "statement_sha256": "6ff8f19f97a2e2679aa2a7ffd1b4a966de04425e565ad6490e8546e41d6d4715"
+    },
+    {
+      "name": "SOURCE_PROMISE_READ_STABLE",
+      "statement_sha256": "ad9a77318f7ea6817f0cf703be8455d8e05d7f95227c588673409470a3c400b5"
+    },
+    {
+      "name": "SOURCE_PROMISE_READ_FINAL",
+      "statement_sha256": "b5767962e23f3a1ff2fe47bc05871d9820ea79aabad36d91ebc9709106702210"
+    },
+    {
+      "name": "SOURCE_PROMISE_PUBLISHED_FIRST",
+      "statement_sha256": "4f4096aad1cd7f9a1da5ef4aa0b6d418c64b1708603cdbfd0ab41fbb39f03cf9"
+    },
+    {
+      "name": "SOURCE_PROMISE_DRIVE_HISTORY",
+      "statement_sha256": "4e2a1f827ad4390800ee2aa3a3558c8d41676b9d33d729866a0dab034b062b81"
+    },
+    {
+      "name": "SOURCE_PROMISE_CALL_HISTORY",
+      "statement_sha256": "f9b5551ca1163c0153c5147a36aabe7f0f59e47333c4df5bccb324a3eaee64dc"
+    },
+    {
+      "name": "SOURCE_PROMISE_CALL_COMPLETE",
+      "statement_sha256": "d997f7a88c9480778e513775f034276eb6a03c0b1f4c9e894b54a6b4388b5298"
+    }
+  ],
+  "all21_literal_statement_strings_unchanged": true,
+  "all_original_tactic_steps_preserved_in_order": true,
+  "other20_tactics_and_definitions_and21_stage_labels_byte_unchanged": true,
+  "only_addition": "THEN prints each residual goal and returns ALL_TAC g; does not solve, delete or assume any goal.",
+  "stage_messages_are_not_theorem_acceptance": true,
+  "source_inspection_hypothesis": "Checking to Publishing may retain the universal cells premise after injectivity; this is not claimed as the observed residual until diagnostic execution.",
+  "expected_marker": "[SOURCE PROMISE TICK_GOOD RESIDUAL]",
+  "guard_changes": false,
+  "no_compiler_proof_fifo_or_parent_action": true
+}

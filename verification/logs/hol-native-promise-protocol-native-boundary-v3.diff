@@ -1,0 +1,26 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-native-boundary-v2.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-native-boundary-v3.py
+@@ -8,19 +8,19 @@
+ sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ assert len(sys.argv)==1
+ old=L/'hol-native-static-fourth32-accepted-boundary-v1.py';assert sha(old)=='01cdc21553ce0bdc6ca128282212b6036515ec5f1d65a5c700ce3dcc9c8fd62a'
+-read=L/'hol-native-table-model-retained-parents-review-v1.py';assert sha(read)=='de156e431f833804f27ad72dedb7ee3b27328de6588458ca8c68e91f4917a225'
++read=L/'hol-native-parent-preservation-after-promise-failure2-review-v1.py';assert sha(read)=='5335f95ceed3dfc5c8a8f6cd539e2f3e8d74c7bcbeb99001ec16b8f734e940c9'
+ oldrun=subprocess.run([sys.executable,str(old)],check=True,capture_output=True,text=True,timeout=120);historic=json.loads(oldrun.stdout)
+ assert historic['baseline_units']==429 and historic['source_axioms']==3 and historic['ordered_closed_exports']==171
+ assert historic['idle']['new_parent']['pid']==3731 and historic['idle']['no_active_child']
+ D=Path(tempfile.mkdtemp(prefix='conleche-promise-proof-preservation-'));out=D/'readback.json'
+ r=subprocess.run([sys.executable,str(read),'--output',str(out)],capture_output=True,text=True,timeout=60)
+ (D/'stdoutstderr.log').write_text(r.stdout+r.stderr);assert r.returncode==0,(r.returncode,r.stdout,r.stderr)
+-assert sha(out)=='e72ad505a5f71b8b09489b152ea92022a03c05d18eb852b864912ff37ef7f8fd'
+-p=json.loads(out.read_text());assert p['native_count']==14 and p['linux_terminal_historical_count']==48 and p['linux_live_claim'] is False
++assert sha(out)=='44e1072d47ccb5abe1c43b882fe39b8fdb76b6db2d9e4730b53e6dd344040236'
++p=json.loads(out.read_text());assert p['native_count']==14 and p['linux_terminal_count']==48 and p['linux_live_count_claimed']==0 and len(p['complete_failed_request_chain'])==2
+ selected=next(e for e in p['native_parents']if e['identity']['pid']==3731)
+ assert selected['identity']==historic['idle']['new_parent']and selected['baseline_units']==429
+ print(json.dumps(dict(status='promise_native429_exact_boundary_and14_live48_terminal_verified',baseline_units=429,source_axioms=3,
+  selected_parent=selected['identity'],historical_endpoint_review=historic,historical_endpoint_retention_label_is_not_current=True,
+  native_count=14,linux_terminal_count=48,preservation=p,preservation_report=str(out),preservation_report_sha256=sha(out),
+- failed_promise_boundary_sha256=p['failed_promise_boundary_sha256'],
++ failed_promise_boundaries=p['complete_failed_request_chain'],
+  no_compiler_proof_fifo_signal_or_restoration=True),sort_keys=True))

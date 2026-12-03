@@ -1,0 +1,14 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_protocol_drive_history_direct.ml
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_protocol_call_complete_direct.ml
+@@ -373,7 +373,10 @@
+    SOURCE_PROMISE_CELLS;SOURCE_PROMISE_MUTEX;SOURCE_PROMISE_THREADS;SOURCE_PROMISE_REPLACE;
+    SOURCE_PROMISE_FIRST;distinctness "source_promise_phase";distinctness "option";
+    injectivity "option"] THEN
+-  MESON_TAC[SOURCE_PROMISE_CELLS;SOURCE_PROMISE_MUTEX;SOURCE_PROMISE_THREADS]);;
++  REWRITE_TAC[UNWIND_THM1;UNWIND_THM2] THEN
++  ASM_REWRITE_TAC[SOURCE_PROMISE_CELLS;SOURCE_PROMISE_MUTEX;SOURCE_PROMISE_THREADS;
++    SOURCE_PROMISE_REPLACE] THEN
++  REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[]);;
+ let source_actual_promise_protocol_theorems=[
+  "SOURCE_PROMISE_REPLACE_AT",SOURCE_PROMISE_REPLACE_AT;
+  "SOURCE_PROMISE_REPLACE_OTHER",SOURCE_PROMISE_REPLACE_OTHER;

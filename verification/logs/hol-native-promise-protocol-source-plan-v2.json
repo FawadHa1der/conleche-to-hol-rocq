@@ -1,0 +1,182 @@
+{
+  "status": "source_only_one_fresh_module_no_compile_or_proof",
+  "actual_parent": {
+    "pid": 3731,
+    "pgid": 3731,
+    "start_lstart": "Wed Dec  2 14:42:47 2026",
+    "command": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlrun /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/session-build-v1/kernel /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/foundation17-session-v1"
+  },
+  "actual_baseline": 429,
+  "saved_commit": "a77c3708",
+  "actual_root_endpoint_sha256": "ea0d434596157fadb4e4102d10790bdc425f144075a467590b5f7d1a669330c6",
+  "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_protocol.ml",
+  "source_sha256": "650c3ac42c26d4c605b033d9b8363832c89558603b3c09893789f0e93f3d9b5d",
+  "source_text": "(* Value/control projection of the pinned task_manager::resolve. A single\n   shared mutex protects all promise keys. The unlocked fast check and\n   locked recheck are separate transitions; publication and deactivation\n   both use them. NONE is unresolved, SOME NONE is resolved abandonment.\n   Native addresses, atomic memory ordering, marking/refcounts and task\n   dependency propagation are additional implementation refinements. *)\nopen Con_leche;;\nopen Source_table_records;;\nnew_type_abbrev(\"source_promise_payload\",`:constant_info list#source_proj_table list`);;\nlet source_promise_phase_INDUCT,source_promise_phase_RECURSION = define_type\n \"source_promise_phase = SourcePromiseIdle | SourcePromiseFast num (source_promise_payload option) | SourcePromiseWaiting num (source_promise_payload option) | SourcePromiseChecking num (source_promise_payload option) | SourcePromisePublishing num (source_promise_payload option) | SourcePromiseUnlocking | SourcePromiseDone\";;\nlet source_promise_state_INDUCT,source_promise_state_RECURSION = define_type\n \"source_promise_state = SourcePromiseState (num->source_promise_payload option option) (num option) (num->source_promise_phase)\";;\nlet SOURCE_PROMISE_CELLS = new_recursive_definition source_promise_state_RECURSION\n `!cells lock threads.source_promiseCells(SourcePromiseState cells lock threads)=cells`;;\nlet SOURCE_PROMISE_MUTEX = new_recursive_definition source_promise_state_RECURSION\n `!cells lock threads.source_promiseMutex(SourcePromiseState cells lock threads)=lock`;;\nlet SOURCE_PROMISE_THREADS = new_recursive_definition source_promise_state_RECURSION\n `!cells lock threads.source_promiseThreads(SourcePromiseState cells lock threads)=threads`;;\nlet SOURCE_PROMISE_REPLACE = new_definition\n `source_promiseReplace (xs:num->A) key value=\\j.if j=key then value else xs j`;;\nlet SOURCE_PROMISE_CHANGE = new_definition\n `source_promiseChange s actor phase cells lock=\n   SourcePromiseState cells lock(source_promiseReplace(source_promiseThreads s)actor phase)`;;\nlet SOURCE_PROMISE_UPDATE = new_definition\n `source_promiseUpdate s actor phase=\n   source_promiseChange s actor phase(source_promiseCells s)(source_promiseMutex s)`;;\nlet SOURCE_PROMISE_INITIAL = new_definition\n `source_promiseInitial=SourcePromiseState(\\k.NONE)NONE(\\w.SourcePromiseIdle)`;;\nlet SOURCE_PROMISE_OWNS = new_recursive_definition source_promise_phase_RECURSION\n `source_promiseOwns SourcePromiseIdle=F /\\\n  (!k v.source_promiseOwns(SourcePromiseFast k v)=F) /\\\n  (!k v.source_promiseOwns(SourcePromiseWaiting k v)=F) /\\\n  (!k v.source_promiseOwns(SourcePromiseChecking k v)=T) /\\\n  (!k v.source_promiseOwns(SourcePromisePublishing k v)=T) /\\\n  source_promiseOwns SourcePromiseUnlocking=T /\\ source_promiseOwns SourcePromiseDone=F`;;\nlet SOURCE_PROMISE_GOOD = new_definition\n `source_promiseGood s <=>\n   (!actor.source_promiseOwns(source_promiseThreads s actor) <=> source_promiseMutex s=SOME actor) /\\\n   (!actor k v.source_promiseThreads s actor=SourcePromisePublishing k v ==> source_promiseCells s k=NONE)`;;\nlet source_promise_event_INDUCT,source_promise_event_RECURSION = define_type\n \"source_promise_event = SourcePromiseSilent | SourcePromisePublished num (source_promise_payload option) | SourcePromiseIgnored num (source_promise_payload option)\";;\nlet SOURCE_PROMISE_INVOKE = new_definition\n `source_promiseInvoke actor k value s=\n   if source_promiseThreads s actor=SourcePromiseIdle \\/ source_promiseThreads s actor=SourcePromiseDone\n   then SOME(source_promiseUpdate s actor(SourcePromiseFast k value)) else NONE`;;\nlet SOURCE_PROMISE_TICK = new_definition\n `source_promiseTick actor s=\n   match source_promiseThreads s actor with\n    SourcePromiseIdle -> NONE | SourcePromiseDone -> NONE\n    | SourcePromiseFast k value ->\n      if source_promiseCells s k=NONE\n      then SOME(source_promiseUpdate s actor(SourcePromiseWaiting k value),SourcePromiseSilent)\n      else SOME(source_promiseUpdate s actor SourcePromiseDone,SourcePromiseIgnored k value)\n    | SourcePromiseWaiting k value ->\n      if source_promiseMutex s=NONE\n      then SOME(source_promiseChange s actor(SourcePromiseChecking k value)(source_promiseCells s)(SOME actor),SourcePromiseSilent)\n      else SOME(s,SourcePromiseSilent)\n    | SourcePromiseChecking k value ->\n      if source_promiseCells s k=NONE\n      then SOME(source_promiseUpdate s actor(SourcePromisePublishing k value),SourcePromiseSilent)\n      else SOME(source_promiseUpdate s actor SourcePromiseUnlocking,SourcePromiseIgnored k value)\n    | SourcePromisePublishing k value ->\n      SOME(source_promiseChange s actor SourcePromiseUnlocking\n       (source_promiseReplace(source_promiseCells s)k(SOME value))(source_promiseMutex s),SourcePromisePublished k value)\n    | SourcePromiseUnlocking ->\n      SOME(source_promiseChange s actor SourcePromiseDone(source_promiseCells s)NONE,SourcePromiseSilent)`;;\nlet SOURCE_PROMISE_REPLACE_AT = prove\n (`!(xs:num->A)k value.source_promiseReplace xs k value k=value`,\n  REWRITE_TAC[SOURCE_PROMISE_REPLACE]);;\nlet SOURCE_PROMISE_REPLACE_OTHER = prove\n (`!(xs:num->A)k value j.~(j=k) ==> source_promiseReplace xs k value j=xs j`,\n  SIMP_TAC[SOURCE_PROMISE_REPLACE]);;\nlet SOURCE_PROMISE_INITIAL_GOOD = prove\n (`source_promiseGood source_promiseInitial`,\n  REWRITE_TAC[SOURCE_PROMISE_GOOD;SOURCE_PROMISE_INITIAL;SOURCE_PROMISE_CELLS;SOURCE_PROMISE_MUTEX;\n   SOURCE_PROMISE_THREADS;SOURCE_PROMISE_OWNS;distinctness \"option\";distinctness \"source_promise_phase\"]);;\nlet SOURCE_PROMISE_OTHER_NOT_OWNER = prove\n (`!s actor.source_promiseGood s /\\ source_promiseMutex s=SOME actor ==>\n   !other.~(other=actor) ==> ~source_promiseOwns(source_promiseThreads s other)`,\n  REWRITE_TAC[SOURCE_PROMISE_GOOD] THEN MESON_TAC[injectivity \"option\"]);;\nlet SOURCE_PROMISE_QUIET = prove\n (`!s actor phase.source_promiseGood s /\\ ~source_promiseOwns(source_promiseThreads s actor) /\\\n   ~source_promiseOwns phase /\\ (!k v.~(phase=SourcePromisePublishing k v)) ==>\n   source_promiseGood(source_promiseUpdate s actor phase)`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_PROMISE_GOOD;SOURCE_PROMISE_UPDATE;SOURCE_PROMISE_CHANGE;\n   SOURCE_PROMISE_CELLS;SOURCE_PROMISE_MUTEX;SOURCE_PROMISE_THREADS;SOURCE_PROMISE_REPLACE] THEN\n  STRIP_TAC THEN CONJ_TAC THEN REPEAT GEN_TAC THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]);;\nlet SOURCE_PROMISE_ACQUIRE = prove\n (`!s actor phase.source_promiseGood s /\\ source_promiseMutex s=NONE /\\ source_promiseOwns phase /\\\n   (!k v.phase=SourcePromisePublishing k v ==> source_promiseCells s k=NONE) ==>\n   source_promiseGood(source_promiseChange s actor phase(source_promiseCells s)(SOME actor))`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_PROMISE_GOOD;SOURCE_PROMISE_CHANGE;SOURCE_PROMISE_CELLS;\n   SOURCE_PROMISE_MUTEX;SOURCE_PROMISE_THREADS;SOURCE_PROMISE_REPLACE] THEN STRIP_TAC THEN\n  CONJ_TAC THEN REPEAT GEN_TAC THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN\n  ASM_MESON_TAC[distinctness \"option\";injectivity \"option\"]);;\nlet SOURCE_PROMISE_HELD = prove\n (`!s actor phase cells.source_promiseGood s /\\ source_promiseMutex s=SOME actor /\\ source_promiseOwns phase /\\\n   (!k v.phase=SourcePromisePublishing k v ==> cells k=NONE) ==>\n   source_promiseGood(source_promiseChange s actor phase cells(source_promiseMutex s))`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN REWRITE_TAC[SOURCE_PROMISE_GOOD;SOURCE_PROMISE_CHANGE;\n   SOURCE_PROMISE_CELLS;SOURCE_PROMISE_MUTEX;SOURCE_PROMISE_THREADS;SOURCE_PROMISE_REPLACE] THEN\n  CONJ_TAC THEN REPEAT GEN_TAC THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN\n  ASM_MESON_TAC[SOURCE_PROMISE_GOOD;SOURCE_PROMISE_OWNS;injectivity \"option\"]);;\nlet SOURCE_PROMISE_RELEASE = prove\n (`!s actor.source_promiseGood s /\\ source_promiseMutex s=SOME actor ==>\n   source_promiseGood(source_promiseChange s actor SourcePromiseDone(source_promiseCells s)NONE)`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN REWRITE_TAC[SOURCE_PROMISE_GOOD;SOURCE_PROMISE_CHANGE;\n   SOURCE_PROMISE_CELLS;SOURCE_PROMISE_MUTEX;SOURCE_PROMISE_THREADS;SOURCE_PROMISE_REPLACE] THEN\n  CONJ_TAC THEN REPEAT GEN_TAC THEN COND_CASES_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_PROMISE_OWNS;distinctness \"source_promise_phase\";distinctness \"option\"] THEN\n  ASM_MESON_TAC[SOURCE_PROMISE_GOOD;SOURCE_PROMISE_OWNS;injectivity \"option\"]);;\nlet SOURCE_PROMISE_INVOKE_GOOD = prove\n (`!s actor k value out.source_promiseGood s /\\ source_promiseInvoke actor k value s=SOME out ==>\n   source_promiseGood out`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_PROMISE_INVOKE] THEN COND_CASES_TAC THEN\n  ASM_REWRITE_TAC[distinctness \"option\";injectivity \"option\"] THEN\n  ASM_MESON_TAC[SOURCE_PROMISE_QUIET;SOURCE_PROMISE_OWNS;distinctness \"source_promise_phase\"]);;\nlet SOURCE_PROMISE_TICK_GOOD = prove\n (`!s actor out event.source_promiseGood s /\\ source_promiseTick actor s=SOME(out,event) ==>\n   source_promiseGood out`,\n  REPEAT GEN_TAC THEN DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN\n  REWRITE_TAC[SOURCE_PROMISE_TICK] THEN\n  STRUCT_CASES_TAC(ISPEC `source_promiseThreads s actor`(cases \"source_promise_phase\")) THEN\n  REWRITE_TAC[distinctness \"option\"] THEN REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[]) THEN\n  REWRITE_TAC[injectivity \"option\";PAIR_EQ] THEN STRIP_TAC THEN\n  ASM_MESON_TAC[SOURCE_PROMISE_QUIET;SOURCE_PROMISE_ACQUIRE;SOURCE_PROMISE_HELD;\n   SOURCE_PROMISE_RELEASE;SOURCE_PROMISE_GOOD;SOURCE_PROMISE_OWNS;SOURCE_PROMISE_UPDATE;\n   distinctness \"source_promise_phase\"]);;\nlet SOURCE_PROMISE_INVOKE_RETAINS = prove\n (`!s actor k value out index prior.source_promiseInvoke actor k value s=SOME out /\\\n   source_promiseCells s index=SOME prior ==> source_promiseCells out index=SOME prior`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_PROMISE_INVOKE;SOURCE_PROMISE_UPDATE;SOURCE_PROMISE_CHANGE;\n   SOURCE_PROMISE_CELLS] THEN COND_CASES_TAC THEN\n  ASM_REWRITE_TAC[distinctness \"option\";injectivity \"option\"] THEN MESON_TAC[SOURCE_PROMISE_CELLS]);;\nlet SOURCE_PROMISE_TICK_RETAINS = prove\n (`!s actor out event index prior.source_promiseGood s /\\ source_promiseTick actor s=SOME(out,event) /\\\n   source_promiseCells s index=SOME prior ==> source_promiseCells out index=SOME prior`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_PROMISE_TICK] THEN\n  STRUCT_CASES_TAC(ISPEC `source_promiseThreads s actor`(cases \"source_promise_phase\")) THEN\n  REWRITE_TAC[distinctness \"option\"] THEN REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[]) THEN\n  REWRITE_TAC[injectivity \"option\";PAIR_EQ;SOURCE_PROMISE_UPDATE;SOURCE_PROMISE_CHANGE;\n   SOURCE_PROMISE_CELLS;SOURCE_PROMISE_REPLACE] THEN STRIP_TAC THEN\n  REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[]) THEN\n  ASM_MESON_TAC[SOURCE_PROMISE_GOOD;distinctness \"option\"]);;\nlet source_promise_command_INDUCT,source_promise_command_RECURSION = define_type\n \"source_promise_command = SourcePromiseInvoke num num (source_promise_payload option) | SourcePromiseTick num source_promise_event\";;\nlet SOURCE_PROMISE_STEP = new_definition\n `source_promiseStep command before after <=>\n   (?actor k value.command=SourcePromiseInvoke actor k value /\\ source_promiseInvoke actor k value before=SOME after) \\/\n   (?actor event.command=SourcePromiseTick actor event /\\ source_promiseTick actor before=SOME(after,event))`;;\nlet SOURCE_PROMISE_RUN = new_recursive_definition list_RECURSION\n `(!before after.source_promiseRun [] before after <=> after=before) /\\\n  (!command rest before after.source_promiseRun(CONS command rest)before after <=>\n    ?mid.source_promiseStep command before mid /\\ source_promiseRun rest mid after)`;;\nlet SOURCE_PROMISE_STEP_GOOD = prove\n (`!command before after.source_promiseGood before /\\ source_promiseStep command before after ==>\n   source_promiseGood after /\\\n   (!key value.source_promiseCells before key=SOME value ==> source_promiseCells after key=SOME value)`,\n  REWRITE_TAC[SOURCE_PROMISE_STEP] THEN\n  MESON_TAC[SOURCE_PROMISE_INVOKE_GOOD;SOURCE_PROMISE_TICK_GOOD;\n   SOURCE_PROMISE_INVOKE_RETAINS;SOURCE_PROMISE_TICK_RETAINS]);;\nlet SOURCE_PROMISE_RUN_FIRST_WINS = prove\n (`!commands before after.source_promiseGood before /\\ source_promiseRun commands before after ==>\n   source_promiseGood after /\\\n   (!key value.source_promiseCells before key=SOME value ==> source_promiseCells after key=SOME value)`,\n  LIST_INDUCT_TAC THEN REWRITE_TAC[SOURCE_PROMISE_RUN] THEN\n  ASM_MESON_TAC[SOURCE_PROMISE_STEP_GOOD]);;\nlet SOURCE_PROMISE_READ = new_definition\n `source_promiseRead s k=match source_promiseCells s k with\n   NONE -> NONE | SOME value -> SOME(match value with NONE -> ([],[]) | SOME result -> result)`;;\nlet SOURCE_PROMISE_READ_RESOLVED = prove\n (`!s k value.source_promiseRead s k=SOME value <=>\n   ?stored.source_promiseCells s k=SOME stored /\\\n    value=(match stored with NONE -> ([],[]) | SOME result -> result)`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_PROMISE_READ] THEN\n  STRUCT_CASES_TAC(ISPEC `source_promiseCells s k`(cases \"option\")) THEN\n  REWRITE_TAC[distinctness \"option\";injectivity \"option\"] THEN\n  STRUCT_CASES_TAC(ISPEC `a:source_promise_payload option`(cases \"option\")) THEN\n  REWRITE_TAC[distinctness \"option\";injectivity \"option\"] THEN MESON_TAC[]);;\nlet SOURCE_PROMISE_READ_STABLE = prove\n (`!commands before after k value.source_promiseGood before /\\ source_promiseRun commands before after /\\\n   source_promiseRead before k=SOME value ==> source_promiseRead after k=SOME value`,\n  REWRITE_TAC[SOURCE_PROMISE_READ_RESOLVED] THEN MESON_TAC[SOURCE_PROMISE_RUN_FIRST_WINS]);;\nlet SOURCE_PROMISE_SNAPSHOT = new_definition\n `source_promiseSnapshot n s=list_of_seq\n   (\\k.match source_promiseRead s k with NONE -> ([],[]) | SOME value -> value)n`;;\nlet SOURCE_PROMISE_READ_FINAL = prove\n (`!commands n before after k value.source_promiseGood before /\\\n   source_promiseRun commands before after /\\ k<n /\\ source_promiseRead before k=SOME value ==>\n   EL k(source_promiseSnapshot n after)=value`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  SUBGOAL_THEN `source_promiseRead after k=SOME value` ASSUME_TAC THENL\n   [ASM_MESON_TAC[SOURCE_PROMISE_READ_STABLE];ALL_TAC] THEN\n  ASM_SIMP_TAC[SOURCE_PROMISE_SNAPSHOT;EL_LIST_OF_SEQ]);;\nlet SOURCE_PROMISE_PUBLISHED_FIRST = prove\n (`!s actor out k value.source_promiseGood s /\\\n   source_promiseTick actor s=SOME(out,SourcePromisePublished k value) ==>\n   source_promiseCells s k=NONE /\\ source_promiseCells out k=SOME value /\\\n   (!j.~(j=k) ==> source_promiseCells out j=source_promiseCells s j)`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_PROMISE_TICK] THEN\n  STRUCT_CASES_TAC(ISPEC `source_promiseThreads s actor`(cases \"source_promise_phase\")) THEN\n  REWRITE_TAC[distinctness \"option\"] THEN REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[]) THEN\n  REWRITE_TAC[injectivity \"option\";PAIR_EQ;distinctness \"source_promise_event\";\n   injectivity \"source_promise_event\";SOURCE_PROMISE_CHANGE;SOURCE_PROMISE_CELLS;SOURCE_PROMISE_REPLACE] THEN\n  STRIP_TAC THEN ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[SOURCE_PROMISE_GOOD]);;\nlet SOURCE_PROMISE_DRIVE = new_recursive_definition num_RECURSION\n `(!actor s.source_promiseDrive 0 actor s=NONE) /\\\n  (!ticks actor s.source_promiseDrive(SUC ticks)actor s=\n   match source_promiseTick actor s with NONE -> NONE | SOME(out,event) ->\n    if source_promiseThreads out actor=SourcePromiseDone then SOME out\n    else source_promiseDrive ticks actor out)`;;\nlet SOURCE_PROMISE_CALL = new_definition\n `source_promiseCall actor key value s=\n   match source_promiseInvoke actor key value s with NONE -> NONE | SOME start ->\n    source_promiseDrive 5 actor start`;;\nlet SOURCE_PROMISE_FIRST = new_definition\n `source_promiseFirst old value=if old=NONE then SOME value else old`;;\nlet SOURCE_PROMISE_DRIVE_HISTORY = prove\n (`!ticks actor before after.source_promiseDrive ticks actor before=SOME after ==>\n   ?commands.source_promiseRun commands before after`,\n  INDUCT_TAC THENL\n   [REWRITE_TAC[SOURCE_PROMISE_DRIVE;distinctness \"option\"];ALL_TAC] THEN\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_PROMISE_DRIVE] THEN\n  STRUCT_CASES_TAC(ISPEC `source_promiseTick actor before`(cases \"option\")) THEN\n  REWRITE_TAC[distinctness \"option\"] THEN\n  MP_TAC(ISPEC `a:source_promise_state#source_promise_event`PAIR_SURJECTIVE) THEN\n  DISCH_THEN(X_CHOOSE_THEN `mid:source_promise_state`\n   (X_CHOOSE_THEN `event:source_promise_event` SUBST_ALL_TAC)) THEN\n  REWRITE_TAC[] THEN COND_CASES_TAC THEN REWRITE_TAC[injectivity \"option\"] THEN\n  ASM_MESON_TAC[SOURCE_PROMISE_RUN;SOURCE_PROMISE_STEP]);;\nlet SOURCE_PROMISE_CALL_HISTORY = prove\n (`!actor k value before after.source_promiseCall actor k value before=SOME after ==>\n   ?commands.source_promiseRun commands before after`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_PROMISE_CALL] THEN\n  STRUCT_CASES_TAC(ISPEC `source_promiseInvoke actor k value before`(cases \"option\")) THEN\n  REWRITE_TAC[distinctness \"option\"] THEN\n  MESON_TAC[SOURCE_PROMISE_DRIVE_HISTORY;SOURCE_PROMISE_RUN;SOURCE_PROMISE_STEP]);;\nlet SOURCE_PROMISE_CALL_COMPLETE = prove\n (`!s actor k value.source_promiseMutex s=NONE /\\\n   (source_promiseThreads s actor=SourcePromiseIdle \\/ source_promiseThreads s actor=SourcePromiseDone) ==>\n   ?out.source_promiseCall actor k value s=SOME out /\\\n    source_promiseCells out k=source_promiseFirst(source_promiseCells s k)value /\\\n    source_promiseMutex out=NONE /\\ source_promiseThreads out actor=SourcePromiseDone /\\\n    (!j.~(j=k) ==> source_promiseCells out j=source_promiseCells s j)`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  ASM_CASES_TAC `source_promiseCells s k=NONE` THEN\n  ASM_REWRITE_TAC[SOURCE_PROMISE_CALL;SOURCE_PROMISE_INVOKE;\n   ARITH_RULE `5=SUC(SUC(SUC(SUC(SUC 0))))`;SOURCE_PROMISE_DRIVE;\n   SOURCE_PROMISE_TICK;SOURCE_PROMISE_UPDATE;SOURCE_PROMISE_CHANGE;\n   SOURCE_PROMISE_CELLS;SOURCE_PROMISE_MUTEX;SOURCE_PROMISE_THREADS;SOURCE_PROMISE_REPLACE;\n   SOURCE_PROMISE_FIRST;distinctness \"source_promise_phase\";distinctness \"option\";\n   injectivity \"option\"] THEN\n  MESON_TAC[SOURCE_PROMISE_CELLS;SOURCE_PROMISE_MUTEX;SOURCE_PROMISE_THREADS]);;\nlet source_actual_promise_protocol_theorems=[\n \"SOURCE_PROMISE_REPLACE_AT\",SOURCE_PROMISE_REPLACE_AT;\n \"SOURCE_PROMISE_REPLACE_OTHER\",SOURCE_PROMISE_REPLACE_OTHER;\n \"SOURCE_PROMISE_INITIAL_GOOD\",SOURCE_PROMISE_INITIAL_GOOD;\n \"SOURCE_PROMISE_OTHER_NOT_OWNER\",SOURCE_PROMISE_OTHER_NOT_OWNER;\n \"SOURCE_PROMISE_QUIET\",SOURCE_PROMISE_QUIET;\n \"SOURCE_PROMISE_ACQUIRE\",SOURCE_PROMISE_ACQUIRE;\n \"SOURCE_PROMISE_HELD\",SOURCE_PROMISE_HELD;\n \"SOURCE_PROMISE_RELEASE\",SOURCE_PROMISE_RELEASE;\n \"SOURCE_PROMISE_INVOKE_GOOD\",SOURCE_PROMISE_INVOKE_GOOD;\n \"SOURCE_PROMISE_TICK_GOOD\",SOURCE_PROMISE_TICK_GOOD;\n \"SOURCE_PROMISE_INVOKE_RETAINS\",SOURCE_PROMISE_INVOKE_RETAINS;\n \"SOURCE_PROMISE_TICK_RETAINS\",SOURCE_PROMISE_TICK_RETAINS;\n \"SOURCE_PROMISE_STEP_GOOD\",SOURCE_PROMISE_STEP_GOOD;\n \"SOURCE_PROMISE_RUN_FIRST_WINS\",SOURCE_PROMISE_RUN_FIRST_WINS;\n \"SOURCE_PROMISE_READ_RESOLVED\",SOURCE_PROMISE_READ_RESOLVED;\n \"SOURCE_PROMISE_READ_STABLE\",SOURCE_PROMISE_READ_STABLE;\n \"SOURCE_PROMISE_READ_FINAL\",SOURCE_PROMISE_READ_FINAL;\n \"SOURCE_PROMISE_PUBLISHED_FIRST\",SOURCE_PROMISE_PUBLISHED_FIRST;\n \"SOURCE_PROMISE_DRIVE_HISTORY\",SOURCE_PROMISE_DRIVE_HISTORY;\n \"SOURCE_PROMISE_CALL_HISTORY\",SOURCE_PROMISE_CALL_HISTORY;\n \"SOURCE_PROMISE_CALL_COMPLETE\",SOURCE_PROMISE_CALL_COMPLETE];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE ACTUAL PROMISE PROTOCOL VERIFIED] %s\\n%!\" name)source_actual_promise_protocol_theorems;;\n",
+  "unit": "Source_actual_promise_protocol",
+  "planned_exports": [
+    "SOURCE_PROMISE_REPLACE_AT",
+    "SOURCE_PROMISE_REPLACE_OTHER",
+    "SOURCE_PROMISE_INITIAL_GOOD",
+    "SOURCE_PROMISE_OTHER_NOT_OWNER",
+    "SOURCE_PROMISE_QUIET",
+    "SOURCE_PROMISE_ACQUIRE",
+    "SOURCE_PROMISE_HELD",
+    "SOURCE_PROMISE_RELEASE",
+    "SOURCE_PROMISE_INVOKE_GOOD",
+    "SOURCE_PROMISE_TICK_GOOD",
+    "SOURCE_PROMISE_INVOKE_RETAINS",
+    "SOURCE_PROMISE_TICK_RETAINS",
+    "SOURCE_PROMISE_STEP_GOOD",
+    "SOURCE_PROMISE_RUN_FIRST_WINS",
+    "SOURCE_PROMISE_READ_RESOLVED",
+    "SOURCE_PROMISE_READ_STABLE",
+    "SOURCE_PROMISE_READ_FINAL",
+    "SOURCE_PROMISE_PUBLISHED_FIRST",
+    "SOURCE_PROMISE_DRIVE_HISTORY",
+    "SOURCE_PROMISE_CALL_HISTORY",
+    "SOURCE_PROMISE_CALL_COMPLETE"
+  ],
+  "source_open_dependencies": [
+    "Con_leche",
+    "Source_table_records"
+  ],
+  "implicit_compiler_open": [
+    "Hol_fast",
+    "Con_leche"
+  ],
+  "direct_initialized_providers": [
+    {
+      "unit": "Con_leche",
+      "accepted_proposal": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-checker5-warm-proposal-v4.json",
+      "proposal_sha256": "e85621d4082cf73e6011134d5885e62c612861b566c83e3e5ec8d76d168309d0",
+      "accepted_receipt": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-checker5-warm-attempt3-checkpoint.json",
+      "receipt_sha256": "5f64eb3c49e71937f377551fb3144a9bf3ad9c86e09c9fe542f1eb526b14d8ef",
+      "root_review": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-checker5-endpoint-root-review.json",
+      "root_review_sha256": "a48a5639f8f4eaeee9d063fcbb87bbc0d6373ea383f9a8eaa0e2ae730d4b429b",
+      "triples": {
+        "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/checker5/con_leche.ml": "b9cd76866cb87125cc2963cae26b5365e8829ddc354e8705e63b73fb490e6258",
+        "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/checker5/con_leche.cmo": "58b07b8be0659322f2007fe7bbc0c0a1d490d653654e6040adb060c3da71803f",
+        "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/checker5/con_leche.cmi": "a0bbd4b1c9101b9847aaa0fc41a0c1b612fe2789c96e7f718f8fe76e05c086a7"
+      },
+      "actual_baseline_presence": true
+    },
+    {
+      "unit": "Source_table_records",
+      "accepted_proposal": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table21-warm-proposal-v1.json",
+      "proposal_sha256": "21972bb22e3c33580c5f3716847e1003c582ed019f8b7b2fd5294acc42506125",
+      "accepted_receipt": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table21-warm-attempt1-checkpoint.json",
+      "receipt_sha256": "d15f8fcc246707dbfce20e314968913469e9fa4dc2ff58cabf0c2ea88fe64243",
+      "root_review": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-table21-root-endpoint-review.json",
+      "root_review_sha256": "925b1edcd471b6b689262274ac4ea865ce1522b54721327c2f217a3a1a9c6018",
+      "triples": {
+        "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/table21-original-v1/source_table_records.cmo": "b9bc3c5af708b177de33734f553230f8e50d6222ad023f3cbf9db3d6f5609abe",
+        "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/table21-original-v1/source_table_records.cmi": "e08f2607f059f6798a7441db8709a83395207e10d128aed4e6c3b7528bf4b8e9",
+        "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/table21-original-v1/source_table_records.ml": "fb5d87f3d3d84df331653bffc2257d07e68e0c2856f022b49387e609362e5f79",
+        "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_table_records.ml": "fb5d87f3d3d84df331653bffc2257d07e68e0c2856f022b49387e609362e5f79"
+      },
+      "actual_baseline_presence": true
+    }
+  ],
+  "missing_original_providers": [],
+  "foundational_source_theorem_lookups": [
+    {
+      "name": "EL_LIST_OF_SEQ",
+      "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-small-prefix-v1/sources/usr/share/hol-light/lists.ml",
+      "line": 665
+    },
+    {
+      "name": "PAIR_SURJECTIVE",
+      "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-small-prefix-v1/sources/usr/share/hol-light/pair.ml",
+      "line": 82
+    }
+  ],
+  "quotation_provider_audit": {
+    "old_nonstandard_types": {
+      "constant_info": "Con_leche",
+      "source_proj_table": "Source_table_records"
+    },
+    "old_constants": "Only HOL standard constructors/types and list_of_seq; all source_promise* types/constants are defined earlier within the same unit.",
+    "limitation": "Source-level dependency inspection only. Compilation must derive required initializers/import CRCs; replay must validate HOL quotation construction and all tactic proof bodies."
+  },
+  "primary_validation_target": "SOURCE_PROMISE_RUN_FIRST_WINS",
+  "related_targets": [
+    "SOURCE_PROMISE_READ_STABLE",
+    "SOURCE_PROMISE_READ_FINAL"
+  ],
+  "semantic_scope": "Value/control projection of actual resolver fast check, one shared mutex, locked recheck, first publication and return. Derives first-resolution stability from operational runs and a reachable initial invariant; no final snapshot or semantic checker callback is a transition premise.",
+  "source_operation_map": [
+    {
+      "source_operation": "task_manager::resolve unlocked fast check",
+      "hol_transition": "SourcePromiseFast",
+      "runtime_lines": [
+        990,
+        995
+      ]
+    },
+    {
+      "source_operation": "take shared task_manager mutex",
+      "hol_transition": "SourcePromiseWaiting",
+      "runtime_lines": [
+        995,
+        996
+      ]
+    },
+    {
+      "source_operation": "locked recheck and ignored resolution",
+      "hol_transition": "SourcePromiseChecking / SourcePromiseUnlocking",
+      "runtime_lines": [
+        996,
+        1000
+      ]
+    },
+    {
+      "source_operation": "resolve_core value publication",
+      "hol_transition": "SourcePromisePublishing",
+      "runtime_lines": [
+        922,
+        925
+      ]
+    },
+    {
+      "source_operation": "scope exit releases lock",
+      "hol_transition": "SourcePromiseUnlocking",
+      "runtime_lines": [
+        1001,
+        1002
+      ]
+    },
+    {
+      "source_operation": "Promise.resolve Some and deactivate None",
+      "hol_transition": "payload option input, distinct from outer unresolved NONE",
+      "runtime_lines": [
+        1329,
+        1353
+      ]
+    }
+  ],
+  "explicit_remaining_limits": [
+    "Native object identity, reference counts, marking, atomics/memory ordering and dependent-task propagation are not realized by this value/control model.",
+    "Full task wait_for/CV/pool and cached six-slot worker execution remain separate uncompiled obligations.",
+    "No fairness, native scheduler termination, checker fuel bound or full-port soundness is claimed.",
+    "The five resolver ticks compute only one uncontended resolver call, not a global progress bound."
+  ],
+  "original_archive": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-parser-promise-primitives-drafts-v1.json",
+  "original_archive_sha256": "4eadd80cda5a7d54631b36c0fdf96b92814e5b95be59fffee66200527e335603",
+  "parent_provider_plan": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-fresh-table-inputs-plan-v2.json",
+  "parent_provider_plan_sha256": "a5c600bb87a6432bc82e0d14b209fcca6d536ec1dc31a167b8788e4834cd6b24",
+  "source_preservation": "Uses the exact archived source unchanged; all 425 draft sources and original evidence remain immutable.",
+  "no_compiler_proof_fifo_or_parent_action": true,
+  "next_gates": [
+    "Independent source/build proposal review",
+    "Explicit sole compiler-slot release",
+    "Fresh inferred CMI and compiled required-global/import CRC review",
+    "Separate reviewed admission/auditor controls",
+    "Explicit proof-slot release and guarded initializer replay",
+    "Direct closed-export/three-axiom checks and exact child exit/parent identity review"
+  ],
+  "preserved_v1": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-source-plan-v1.json",
+    "sha256": "3830b0dd8cf8c899324fe0d11afea45558e25d9786916adc5be8e3d91aa1e8a6",
+    "correction": "Con_leche was restored by checker5, not foundation17. Source/object/interface identity, actual 3731/429 presence, target source, statement, include order and guards are unchanged. This corrects receipt annotation only."
+  }
+}

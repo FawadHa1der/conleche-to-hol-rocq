@@ -1,0 +1,30 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-build-v8.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-build-v9.py
+@@ -9,7 +9,7 @@
+  return h.hexdigest()
+ ap=argparse.ArgumentParser();ap.add_argument('--proposal-sha256',required=True)
+ ap.add_argument('--build-reviewed',action='store_true');a=ap.parse_args()
+-proposal=L/'hol-native-promise-protocol-build-proposal-v8.json'
++proposal=L/'hol-native-promise-protocol-build-proposal-v9.json'
+ assert sha(proposal)==a.proposal_sha256
+ # Compact additive proposal: keep the immutable v4 compiler/ABI/pin map by reference.
+ q=json.loads(proposal.read_text());assert sha(__file__)==q['builder_sha256']
+@@ -50,15 +50,15 @@
+     assert group(os.getpgrp()),'monitor visibility absent'
+     return h
+ 
+-# Exact reviewed five-failure suffix and14-native/48-terminal preservation, before admission.
+-boundary_dir=Path(tempfile.mkdtemp(prefix='conleche-promise-tick-good-residual-compile-boundary-'))
++# Exact reviewed six-failure suffix and14-native/48-terminal preservation, before admission.
++boundary_dir=Path(tempfile.mkdtemp(prefix='conleche-promise-tick-good-key-subst-compile-boundary-'))
+ boundary_report=boundary_dir/'readback.json';boundary_log=boundary_dir/'stdoutstderr.log'
+ boundary_run=subprocess.run([d['python'],d['current_boundary_verifier'],'--output',str(boundary_report)],capture_output=True,text=True,timeout=60)
+ boundary_log.write_text(boundary_run.stdout+boundary_run.stderr)
+ assert boundary_run.returncode==0,(boundary_run.returncode,str(boundary_log))
+ assert sha(boundary_report)==q['current_boundary']['expected_report']['sha256']
+ boundary=json.loads(boundary_report.read_text());assert boundary['native_count']==14 and boundary['linux_terminal_count']==48
+-assert len(boundary['complete_failed_request_chain'])==5 and boundary['no_unreviewed_trailing_log']
++assert len(boundary['complete_failed_request_chain'])==6 and boundary['no_unreviewed_trailing_log']
+ assert any(x['identity']==d['parent_identity']and x['baseline_units']==429 for x in boundary['native_parents'])
+ initial=preflight()
+ if not a.build_reviewed:

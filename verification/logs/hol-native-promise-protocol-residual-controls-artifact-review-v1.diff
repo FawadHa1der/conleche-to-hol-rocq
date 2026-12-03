@@ -1,0 +1,42 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-residual-controls-prebuild-review-v1.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-residual-controls-artifact-review-v1.py
+@@ -80,6 +80,37 @@
+  po=T/'current14.json';r=subprocess.run([sys.executable,bc['reviewer'],'--output',str(po)],capture_output=True,text=True,timeout=120)
+  assert r.returncode==0,(r.stdout,r.stderr);assert sha(po)==bc['expected_report_sha256'];parents=load(po)
+  assert parents['native_count']==14 and parents['linux_terminal_count']==48 and len(parents['complete_failed_request_chain'])==5
+-for directory in [q['build_directory'],plan['request_directory'],plan['new_session_directory']]:assert not Path(directory).exists()
+-result=dict(status='fresh_three_residual_controls_prebuild_review_passed_no_compile',reviewer_sha256=sha(__file__),proposal_sha256=sha(P),plan_sha256=sha(planp),builder_sha256=sha(q['builder']),pins=len(pins),source_artifact_review_sha256=sha(arpath),source_self_crc=v['self_crc'],source_compiler_and_helper_exits_reaped=True,controls_count=3,exact_auditor_source_byte_unchanged=True,expected21_conclusion_strings_equal_stage_source=True,old_auditor_object_not_reused=True,admission_server_only_nonce_path_changes=True,builder_only_proposal_filename_change=True,compiler_environment_monitors_reap_and_guards_unchanged=True,control_limits=limits,future_proof_limits_unchanged='6GiB/180s/1GiB/2GiB/20%',exact_compile_commands=commands,selected_first_found_interfaces=selected,selected_interface_crc_comparisons=comparisons,current_native_boundary=parents,live_readback_skipped=not args.live_readback,all_previous_artifacts_preserved=True,no_compiler_proof_fifo_signal_or_parent_action=True)
++for directory in [plan['request_directory'],plan['new_session_directory']]:assert not Path(directory).exists()
++# The original prebuild checks above are retained; replace only output absence
++# with authentication of the actual three compiler products and their ABIs.
++CP=L/'hol-native-promise-protocol-controls-v7-build-attempt1-checkpoint.json';WP=L/'hol-native-promise-protocol-controls-v7-build-attempt1-wrapper.json'
++assert sha(CP)=='930f279b994866c6b6a36500497f76a00e3006840144b20eee3f9765085f2b5e'and sha(WP)=='138f156a769aaefb9db3703ef3c90b3d70e863338c6d64c4e9e2eeb52924554e'
++cc=load(CP);cw=load(WP)
++assert cw['helper_exit_code']==0 and cw['helper_reaped']and cw['raw_checkpoint_sha256']==cw['durable_checkpoint_sha256']==sha(CP)
++assert sha(cw['raw_checkpoint'])==sha(CP)and sha(cw['stdoutstderr'])==cw['stdoutstderr_sha256']
++assert cc['status']=='native_promise_protocol_controls_built_not_executed'and cc['kernel_or_session_not_executed']and cc['native_live_retained']==14
++assert cc['preservation_readback_sha256']==bc['expected_report_sha256']and sha(cc['preservation_readback'])==bc['expected_report_sha256']
++for f,h in cc['artifacts'].items():assert sha(f)==h
++assert len(cc['commands'])==len(cc['new_source_outputs'])==len(commands)==3
++for item,command in zip(cc['commands'],commands):
++ assert item['command']==command and item['passed']and item['exit_code']==0 and item['remaining_group']==item['cleanup']==[]and item['guard_stop']is None and item['exception']is None
++ assert item['prelaunch_free_floor_kib']==3145728 and item['deadline_seconds']==30 and item['group_rss_cap_kib']==1048576 and item['minimum_free_kib']>=2097152 and item['minimum_free_percent']>=20
++ assert sha(item['log'])==item['log_sha256']
++spec=importlib.util.spec_from_file_location('reader',b['object_reader']);reader=importlib.util.module_from_spec(spec);spec.loader.exec_module(reader)
++control_crcs=dict(expectedcrc);control_crcs.update({x['unit']:x['self_crc']for x in cc['new_source_outputs']});control_comparisons=0;actual=[]
++for item,src in zip(cc['new_source_outputs'],q['controls']):
++ assert item['unit']==src['unit']and dict(path=item['source'],sha256=item['source_sha256'])==src['source']
++ assert Path(item['compiled_source']).read_bytes()==Path(item['source']).read_bytes()
++ raw=Path(item['cmo']).read_bytes();desc=reader.unit(reader.Decoder(raw[int.from_bytes(raw[12:16],'big'):]).decode());assert desc==item['descriptor']
++ assert not set(desc['required_initializers']+desc['relocation_get_compunits'])&set(b['forbidden_required_initialized_globals'])
++ for kind in ['source','cmo','cmi']:assert sha(item[kind])==item[kind+'_sha256']
++ for kind in ['cmo','cmi']:
++  path=Path(item[kind]);text=subprocess.check_output([b['ocamlobjinfo'],str(path)],text=True,timeout=15);assert text==Path(str(path)+'.objinfo.txt').read_text();imports={n:h for h,n in pat.findall(text)}
++  assert imports[item['unit']]==item['self_crc']
++  if kind=='cmo':assert imports==item['imports']
++  for name,h in imports.items():assert control_crcs[name]==h,(item['unit'],name);control_comparisons+=1
++ actual.append(dict(unit=item['unit'],cmo_sha256=item['cmo_sha256'],cmi_sha256=item['cmi_sha256'],self_crc=item['self_crc'],descriptor=desc))
++aud=next(x for x in cc['new_source_outputs']if x['unit']=='Native_promise_protocol_export_audit')
++assert aud['imports']['Source_actual_promise_protocol']==v['self_crc']=='86eaf88775fd683c96ce3b17e795603a'
++result=dict(actual_controls=actual,actual_control_crc_comparisons=control_comparisons,actual_control_receipt_sha256=sha(CP),actual_control_wrapper_sha256=sha(WP),all_three_compilers_and_helper_exits_reaped=True,auditor_imports_actual_source_crc=True,status='actual_three_residual_controls_artifact_review_passed_no_proof',reviewer_sha256=sha(__file__),proposal_sha256=sha(P),plan_sha256=sha(planp),builder_sha256=sha(q['builder']),pins=len(pins),source_artifact_review_sha256=sha(arpath),source_self_crc=v['self_crc'],source_compiler_and_helper_exits_reaped=True,controls_count=3,exact_auditor_source_byte_unchanged=True,expected21_conclusion_strings_equal_stage_source=True,old_auditor_object_not_reused=True,admission_server_only_nonce_path_changes=True,builder_only_proposal_filename_change=True,compiler_environment_monitors_reap_and_guards_unchanged=True,control_limits=limits,future_proof_limits_unchanged='6GiB/180s/1GiB/2GiB/20%',exact_compile_commands=commands,selected_first_found_interfaces=selected,selected_interface_crc_comparisons=comparisons,current_native_boundary=parents,live_readback_skipped=not args.live_readback,all_previous_artifacts_preserved=True,no_compiler_proof_fifo_signal_or_parent_action=True)
+ out.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(dict(status=result['status'],output=str(out),sha256=sha(out)),indent=2))

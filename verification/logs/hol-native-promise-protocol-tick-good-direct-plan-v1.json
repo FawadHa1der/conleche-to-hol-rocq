@@ -1,0 +1,191 @@
+{
+  "status": "source_only_direct_tick_good_phase_proof_uncompiled",
+  "original_source": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_protocol_stage_labels.ml",
+    "sha256": "06a185640753f778f718743b2a89962156c0d2565b5ab0341b4b82e5e38823e0"
+  },
+  "new_source": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_protocol_tick_good_direct.ml",
+    "sha256": "b74ee1263aa6b70ae828dd25dc3bab973f069294b2653e62bf3e66bdf9286229"
+  },
+  "exact_source_diff": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-tick-good-direct-source-v1.diff",
+    "sha256": "fefed470872716a732fc231a40eda90679b645cf6fc6c9f083d62dab5642a139"
+  },
+  "diagnostic_failure": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-proof-attempt4-failure-archive.json",
+    "sha256": "9d559c1aec09b3a7c346213b032d9a9ec367db7b0164b617a3f468d5f287010b"
+  },
+  "old_target_block": "let SOURCE_PROMISE_TICK_GOOD = prove\n (`!s actor out event.source_promiseGood s /\\ source_promiseTick actor s=SOME(out,event) ==>\n   source_promiseGood out`,\n  REPEAT GEN_TAC THEN DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN\n  REWRITE_TAC[SOURCE_PROMISE_TICK] THEN\n  STRUCT_CASES_TAC(ISPEC `source_promiseThreads s actor`(cases \"source_promise_phase\")) THEN\n  REWRITE_TAC[distinctness \"option\"] THEN REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[]) THEN\n  REWRITE_TAC[injectivity \"option\";PAIR_EQ] THEN STRIP_TAC THEN\n  ASM_MESON_TAC[SOURCE_PROMISE_QUIET;SOURCE_PROMISE_ACQUIRE;SOURCE_PROMISE_HELD;\n   SOURCE_PROMISE_RELEASE;SOURCE_PROMISE_GOOD;SOURCE_PROMISE_OWNS;SOURCE_PROMISE_UPDATE;\n   distinctness \"source_promise_phase\"]);;",
+  "new_target_block": "let SOURCE_PROMISE_TICK_GOOD = prove\n (`!s actor out event.source_promiseGood s /\\ source_promiseTick actor s=SOME(out,event) ==>\n   source_promiseGood out`,\n  REPEAT GEN_TAC THEN DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN\n  REWRITE_TAC[SOURCE_PROMISE_TICK] THEN\n  STRUCT_CASES_THEN (fun th -> ASSUME_TAC th THEN SUBST1_TAC th)\n   (ISPEC `source_promiseThreads s actor`(cases \"source_promise_phase\")) THEN\n  REWRITE_TAC[distinctness \"option\"] THENL\n   [COND_CASES_TAC THEN ASM_REWRITE_TAC[injectivity \"option\";PAIR_EQ] THEN\n    DISCH_THEN(CONJUNCTS_THEN2 (SUBST_ALL_TAC o SYM) (K ALL_TAC)) THEN\n    MATCH_MP_TAC SOURCE_PROMISE_QUIET THEN\n    ASM_REWRITE_TAC[SOURCE_PROMISE_OWNS;distinctness \"source_promise_phase\"];\n    COND_CASES_TAC THEN ASM_REWRITE_TAC[injectivity \"option\";PAIR_EQ] THEN\n    DISCH_THEN(CONJUNCTS_THEN2 (SUBST_ALL_TAC o SYM) (K ALL_TAC)) THENL\n     [MATCH_MP_TAC SOURCE_PROMISE_ACQUIRE THEN\n      ASM_REWRITE_TAC[SOURCE_PROMISE_OWNS;distinctness \"source_promise_phase\"];\n      ASM_REWRITE_TAC[]];\n    SUBGOAL_THEN `source_promiseMutex s=SOME actor` ASSUME_TAC THENL\n     [UNDISCH_TAC `source_promiseGood s` THEN REWRITE_TAC[SOURCE_PROMISE_GOOD] THEN\n      DISCH_THEN(MP_TAC o SPEC `actor:num` o CONJUNCT1) THEN\n      ASM_REWRITE_TAC[SOURCE_PROMISE_OWNS];ALL_TAC] THEN\n    COND_CASES_TAC THEN ASM_REWRITE_TAC[injectivity \"option\";PAIR_EQ] THEN\n    DISCH_THEN(CONJUNCTS_THEN2 (SUBST_ALL_TAC o SYM) (K ALL_TAC)) THEN\n    REWRITE_TAC[SOURCE_PROMISE_UPDATE] THEN\n    MATCH_MP_TAC SOURCE_PROMISE_HELD THEN\n    ASM_SIMP_TAC[SOURCE_PROMISE_OWNS;distinctness \"source_promise_phase\";\n      injectivity \"source_promise_phase\"];\n    SUBGOAL_THEN `source_promiseMutex s=SOME actor` ASSUME_TAC THENL\n     [UNDISCH_TAC `source_promiseGood s` THEN REWRITE_TAC[SOURCE_PROMISE_GOOD] THEN\n      DISCH_THEN(MP_TAC o SPEC `actor:num` o CONJUNCT1) THEN\n      ASM_REWRITE_TAC[SOURCE_PROMISE_OWNS];ALL_TAC] THEN\n    REWRITE_TAC[injectivity \"option\";PAIR_EQ] THEN\n    DISCH_THEN(CONJUNCTS_THEN2 (SUBST_ALL_TAC o SYM) (K ALL_TAC)) THEN\n    MATCH_MP_TAC SOURCE_PROMISE_HELD THEN\n    ASM_REWRITE_TAC[SOURCE_PROMISE_OWNS;distinctness \"source_promise_phase\"];\n    SUBGOAL_THEN `source_promiseMutex s=SOME actor` ASSUME_TAC THENL\n     [UNDISCH_TAC `source_promiseGood s` THEN REWRITE_TAC[SOURCE_PROMISE_GOOD] THEN\n      DISCH_THEN(MP_TAC o SPEC `actor:num` o CONJUNCT1) THEN\n      ASM_REWRITE_TAC[SOURCE_PROMISE_OWNS];ALL_TAC] THEN\n    REWRITE_TAC[injectivity \"option\";PAIR_EQ] THEN\n    DISCH_THEN(CONJUNCTS_THEN2 (SUBST_ALL_TAC o SYM) (K ALL_TAC)) THEN\n    MATCH_MP_TAC SOURCE_PROMISE_RELEASE THEN ASM_REWRITE_TAC[]]);;",
+  "all21_statements_exact": [
+    {
+      "name": "SOURCE_PROMISE_REPLACE_AT",
+      "statement_sha256": "a1cbb84c96f243299266831b91973fcd77d7ae54b7d0f27da4dba9df8e4d7fb2",
+      "statement_byte_identical": true,
+      "proof_body_unchanged": true
+    },
+    {
+      "name": "SOURCE_PROMISE_REPLACE_OTHER",
+      "statement_sha256": "8701417ff0410f732449e71297c522053d65c5215625be7940c771fbd1ca0baf",
+      "statement_byte_identical": true,
+      "proof_body_unchanged": true
+    },
+    {
+      "name": "SOURCE_PROMISE_INITIAL_GOOD",
+      "statement_sha256": "66389542b27bf319ab773e40b802f5cbdf860f37b99b83f2b40bb5acfa512087",
+      "statement_byte_identical": true,
+      "proof_body_unchanged": true
+    },
+    {
+      "name": "SOURCE_PROMISE_OTHER_NOT_OWNER",
+      "statement_sha256": "9861c40a8de76a228c427df324affec4bb00e0129886149b7d34d00d7570244a",
+      "statement_byte_identical": true,
+      "proof_body_unchanged": true
+    },
+    {
+      "name": "SOURCE_PROMISE_QUIET",
+      "statement_sha256": "cdbf19d4054380ec7a84155074c3e6a68db05f6b4406198914ca40f766d082a0",
+      "statement_byte_identical": true,
+      "proof_body_unchanged": true
+    },
+    {
+      "name": "SOURCE_PROMISE_ACQUIRE",
+      "statement_sha256": "9ac1724d6fd8f0e162109fb75d1310cc222464fa7309328dd02395c532c97b69",
+      "statement_byte_identical": true,
+      "proof_body_unchanged": true
+    },
+    {
+      "name": "SOURCE_PROMISE_HELD",
+      "statement_sha256": "baabd418b59533c052e1d71af691fed8a270108553d3f7bf2a17b208cfe29090",
+      "statement_byte_identical": true,
+      "proof_body_unchanged": true
+    },
+    {
+      "name": "SOURCE_PROMISE_RELEASE",
+      "statement_sha256": "c778bf6c49daf242bab7274dcc9f111ca4e7b099978d814d7cd32985263e08c2",
+      "statement_byte_identical": true,
+      "proof_body_unchanged": true
+    },
+    {
+      "name": "SOURCE_PROMISE_INVOKE_GOOD",
+      "statement_sha256": "cd9aa478d366fa323472620e1368510590570cd6647996da1483fef42948cb58",
+      "statement_byte_identical": true,
+      "proof_body_unchanged": true
+    },
+    {
+      "name": "SOURCE_PROMISE_TICK_GOOD",
+      "statement_sha256": "2fed65b834c55db195eec0aec21671ecb3537020352df7a8f7adbe209d493a3b",
+      "statement_byte_identical": true,
+      "proof_body_unchanged": false
+    },
+    {
+      "name": "SOURCE_PROMISE_INVOKE_RETAINS",
+      "statement_sha256": "4377a6cd42264728269a38782bb8b12a5693d4f1ba4d3cfe7e3336eec8aca7eb",
+      "statement_byte_identical": true,
+      "proof_body_unchanged": true
+    },
+    {
+      "name": "SOURCE_PROMISE_TICK_RETAINS",
+      "statement_sha256": "e5fc74dfd0f817f2f6bb0d847405d48c0fe92fda03418b73c5e9619f692f664a",
+      "statement_byte_identical": true,
+      "proof_body_unchanged": true
+    },
+    {
+      "name": "SOURCE_PROMISE_STEP_GOOD",
+      "statement_sha256": "dde57df9d9758f494e915b36e8f09c398553d5e029d406abeb547d06c512c435",
+      "statement_byte_identical": true,
+      "proof_body_unchanged": true
+    },
+    {
+      "name": "SOURCE_PROMISE_RUN_FIRST_WINS",
+      "statement_sha256": "57eddf09826d081ffcc9ed175385f1f067ea5b88a9a42f6e4f7b112b2e62b06c",
+      "statement_byte_identical": true,
+      "proof_body_unchanged": true
+    },
+    {
+      "name": "SOURCE_PROMISE_READ_RESOLVED",
+      "statement_sha256": "6ff8f19f97a2e2679aa2a7ffd1b4a966de04425e565ad6490e8546e41d6d4715",
+      "statement_byte_identical": true,
+      "proof_body_unchanged": true
+    },
+    {
+      "name": "SOURCE_PROMISE_READ_STABLE",
+      "statement_sha256": "ad9a77318f7ea6817f0cf703be8455d8e05d7f95227c588673409470a3c400b5",
+      "statement_byte_identical": true,
+      "proof_body_unchanged": true
+    },
+    {
+      "name": "SOURCE_PROMISE_READ_FINAL",
+      "statement_sha256": "b5767962e23f3a1ff2fe47bc05871d9820ea79aabad36d91ebc9709106702210",
+      "statement_byte_identical": true,
+      "proof_body_unchanged": true
+    },
+    {
+      "name": "SOURCE_PROMISE_PUBLISHED_FIRST",
+      "statement_sha256": "4f4096aad1cd7f9a1da5ef4aa0b6d418c64b1708603cdbfd0ab41fbb39f03cf9",
+      "statement_byte_identical": true,
+      "proof_body_unchanged": true
+    },
+    {
+      "name": "SOURCE_PROMISE_DRIVE_HISTORY",
+      "statement_sha256": "4e2a1f827ad4390800ee2aa3a3558c8d41676b9d33d729866a0dab034b062b81",
+      "statement_byte_identical": true,
+      "proof_body_unchanged": true
+    },
+    {
+      "name": "SOURCE_PROMISE_CALL_HISTORY",
+      "statement_sha256": "f9b5551ca1163c0153c5147a36aabe7f0f59e47333c4df5bccb324a3eaee64dc",
+      "statement_byte_identical": true,
+      "proof_body_unchanged": true
+    },
+    {
+      "name": "SOURCE_PROMISE_CALL_COMPLETE",
+      "statement_sha256": "d997f7a88c9480778e513775f034276eb6a03c0b1f4c9e894b54a6b4388b5298",
+      "statement_byte_identical": true,
+      "proof_body_unchanged": true
+    }
+  ],
+  "all_definitions_and_other20_tactics_and21_stage_labels_unchanged": true,
+  "no_new_hypothesis_or_semantic_callback": true,
+  "no_generic_transition_MESON_in_target": true,
+  "phase_mapping": [
+    {
+      "phase": "Idle/Done",
+      "proof": "NONE transition contradiction"
+    },
+    {
+      "phase": "Fast",
+      "proof": "Both guards use QUIET with retained exact phase equality."
+    },
+    {
+      "phase": "Waiting",
+      "proof": "Free mutex uses ACQUIRE; busy mutex returns the identical state."
+    },
+    {
+      "phase": "Checking",
+      "proof": "Derive mutex ownership from GOOD at actor; both guards use HELD. Publishing guard uses actual unresolved cell and constructor injectivity."
+    },
+    {
+      "phase": "Publishing",
+      "proof": "Derive current mutex owner from GOOD; HELD permits the actual single-cell publication update with Unlocking phase."
+    },
+    {
+      "phase": "Unlocking",
+      "proof": "Derive current mutex owner from GOOD; apply RELEASE."
+    }
+  ],
+  "retained_case_equality_reason": "Actual STRUCT_CASES_TAC substitutes the equation without retaining it as a named assumption. The direct proof uses STRUCT_CASES_THEN to retain each exact phase equality before substitution, making later QUIET/ownership side conditions available explicitly.",
+  "core_tactic_source": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-small-prefix-v1/interface-nodebug-v1/hol_fast_inlined.ml",
+    "sha256": "e35a0b8515039c5ad3787abf4f1c2a4998ddb2ecefd8614acd4c454ecdf6710e"
+  },
+  "core_tactic_excerpt": {
+    "first_line": 6147,
+    "last_line": 6151,
+    "text": "let STRUCT_CASES_THEN ttac = REPEAT_TCL STRIP_THM_THEN ttac;;\n\nlet STRUCT_CASES_TAC = STRUCT_CASES_THEN\n     (fun th -> SUBST1_TAC th ORELSE ASSUME_TAC th);;\n\n"
+  },
+  "proof_success_not_claimed": true,
+  "no_compile_or_proof_grant": true,
+  "original_guards_unchanged": true
+}

@@ -1,0 +1,63 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-stage-controls-prebuild-review-v1.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-direct-controls-prebuild-review-v1.py
+@@ -1,4 +1,4 @@
+-"""Read-only fresh diagnostic controls proposal, actual source7 and CRC review.
++"""Read-only fresh direct-phase controls proposal, actual source8 and CRC review.
+ No compilation, theorem initialization, FIFO access, signal or parent mutation.
+ """
+ from pathlib import Path
+@@ -12,10 +12,10 @@
+ def load(p):return json.loads(Path(p).read_text())
+ def ref(v):assert sha(v['path'])==v['sha256'];return Path(v['path'])
+ ap=argparse.ArgumentParser();ap.add_argument('--output',required=True);ap.add_argument('--live-readback',action='store_true');args=ap.parse_args();out=Path(args.output);assert not out.exists()
+-P=L/'hol-native-promise-protocol-controls-build-proposal-v5.json';assert sha(P)=='59b61358846747b65eeedac4df20233b2cafd3ce5b4aed5a47c472bfc2ed489a';q=load(P)
++P=L/'hol-native-promise-protocol-controls-build-proposal-v6.json';assert sha(P)=='cf43c82ade27319fb8ef54ee4393f91dbb0660f94f5d80ada48ed62c82deb13f';q=load(P)
+ B=ref(q['base_proposal']);assert sha(B)=='968ac7cf54a7a99dbd39dc052a634c5245d180384476097092ee73eec78784d5';b=load(B)
+-O=ref(q['previous_controls_proposal']);assert sha(O)=='dfcce5af71d28d0a2d16ed70bb3d5f73dbe9a8ccb470094b9555af984d2cc290';old=load(O)
+-planp=ref(q['control_plan']);assert sha(planp)=='76a5acebc857d4edc312af4695bb98afa888d062610808adfbc752be0a069c35';plan=load(planp)
++O=ref(q['previous_controls_proposal']);assert sha(O)=='59b61358846747b65eeedac4df20233b2cafd3ce5b4aed5a47c472bfc2ed489a';old=load(O)
++planp=ref(q['control_plan']);assert sha(planp)=='187c1a06592f97faca77273f7d0fc6dbee234d21d5e238fa3743583ef4cf23fd';plan=load(planp)
+ assert ref(plan['base_control_plan'])==ref(old['control_plan']);op=load(plan['base_control_plan']['path'])
+ limits=dict(seconds_per_command=30,group_rss_kib=1048576,host_free_kib=2097152,host_free_percent=20,prelaunch_free_kib=3145728)
+ assert q['limits']==old['limits']==b['limits']==limits and not q['control_guard_changes']and not q['semantic_theorem_acceptance_claimed']
+@@ -25,16 +25,16 @@
+  pins[p]=h
+ for p,h in old['additional_pins'].items():assert pins[p]==h
+ for p,h in pins.items():assert sha(p)==h,('changed pin',p)
+-assert sha(q['builder'])==q['builder_sha256']=='6c2bd79c7cbc21c61764783e902234229c2b85d5f1f073e008643c181d757bb5'
++assert sha(q['builder'])==q['builder_sha256']=='dc7a37c57b24acd1457886fdf52b747f7761171870b1551d34005b880ba03fc5'
+ assert ref(q['builder_template'])==Path(old['builder']);prior=Path(old['builder']).read_text();s=Path(q['builder']).read_text();ast.parse(s)
+ assert s==prior.replace(O.name,P.name)
+ assert ref(q['builder_delta']).read_text()==''.join(difflib.unified_diff(prior.splitlines(True),s.splitlines(True),fromfile=old['builder'],tofile=q['builder']))
+-source_receipt=ref(q['actual_source_receipt']);assert sha(source_receipt)=='7505da8e5d646078d733f262a450543b226a8da7e854be07d2610bf78cd9611a';c=load(source_receipt);v=c['new_source_outputs'][0]
+-review=ref(q['actual_source_artifact_reviewer']);assert sha(review)=='0b14f0a2e5618ede8d34f787da4ae15343a22233bc6074a645101a5e62f3cd44'
+-T=Path(tempfile.mkdtemp(prefix='conleche-stage-controls-review-'));arpath=T/'source-artifacts.json';r=subprocess.run([sys.executable,str(review),'--output',str(arpath)],capture_output=True,text=True,timeout=120);assert r.returncode==0,(r.stdout,r.stderr)
+-assert sha(arpath)==q['actual_source_artifact_report']['sha256']=='0f501cf5d426acf45f9b95b63751f4ad3287ac75a4131339bfb77281fefb1b2e';ref(q['actual_source_artifact_report']);ar=load(arpath)
++source_receipt=ref(q['actual_source_receipt']);assert sha(source_receipt)=='74b8c88b4c72f2cf4d433bbf97b85a5fe92838139c8211e4c639e29e1e685787';c=load(source_receipt);v=c['new_source_outputs'][0]
++review=ref(q['actual_source_artifact_reviewer']);assert sha(review)=='a5f163cfdfa57b871db4f0349352a4aad4c54ef28a0a37274d68d2353fff5eae'
++T=Path(tempfile.mkdtemp(prefix='conleche-direct-controls-review-'));arpath=T/'source-artifacts.json';r=subprocess.run([sys.executable,str(review),'--output',str(arpath)],capture_output=True,text=True,timeout=120);assert r.returncode==0,(r.stdout,r.stderr)
++assert sha(arpath)==q['actual_source_artifact_report']['sha256']=='5cbc2f1653114c507d260ad3b46b1053b3f83cc55954da00651ca13affefcd1b';ref(q['actual_source_artifact_report']);ar=load(arpath)
+ assert ar['all_compiler_helper_exits_reaped']and ar['existing_auditor_compatible']is False and ar['no_initializer_or_new_theorem']
+-assert v['unit']=='Source_actual_promise_protocol'and v['self_crc']==q['source_self_crc']==plan['source_self_crc']=='6d5fa8119dd29ff307fc9cb23e97c4dc'
++assert v['unit']=='Source_actual_promise_protocol'and v['self_crc']==q['source_self_crc']==plan['source_self_crc']=='0b1ccc83416e32e8b69d631a330b57b9'
+ assert plan['source_build_receipt']==q['actual_source_receipt']
+ for key,kind in [('source','source'),('source_cmo','cmo'),('source_cmi','cmi')]:assert plan[key]==dict(path=v[kind],sha256=v[kind+'_sha256']);ref(plan[key])
+ assert len(plan['nonce'])==48 and re.fullmatch('[0-9a-f]{48}',plan['nonce'])and plan['nonce']!=op['nonce']
+@@ -73,13 +73,13 @@
+   for name,h in imports.items():assert expectedcrc[name]==h;comparisons+=1
+   e=dict(unit=unit,path=str(path),sha256=sha(path),self_crc=imports[unit],import_count=len(imports))
+   if e not in selected:selected.append(e)
+-bc=q['active_preservation'];assert sha(bc['reviewer'])==bc['reviewer_sha256']=='eac9f7f676e08bd25950bac9b7caab3823792c24a129b598e014afe87c665fad'
+-assert sha(bc['expected_report'])==bc['expected_report_sha256']=='1d43233e220a14f1785d5a9e900a670542bccdd7caa5954cb346caf03586f9e1'
++bc=q['active_preservation'];assert sha(bc['reviewer'])==bc['reviewer_sha256']=='3f64dbfb8c40e6bd3214bece35b07ea4373788f8b45701a3543b5d81439ac86c'
++assert sha(bc['expected_report'])==bc['expected_report_sha256']=='e2f0441c7f2af34902ac6ace8997272d0a1305b3b4d84d2a38c34a51ba22564c'
+ parents=None
+ if args.live_readback:
+  po=T/'current14.json';r=subprocess.run([sys.executable,bc['reviewer'],'--output',str(po)],capture_output=True,text=True,timeout=120)
+  assert r.returncode==0,(r.stdout,r.stderr);assert sha(po)==bc['expected_report_sha256'];parents=load(po)
+- assert parents['native_count']==14 and parents['linux_terminal_count']==48 and len(parents['complete_failed_request_chain'])==3
++ assert parents['native_count']==14 and parents['linux_terminal_count']==48 and len(parents['complete_failed_request_chain'])==4
+ for directory in [q['build_directory'],plan['request_directory'],plan['new_session_directory']]:assert not Path(directory).exists()
+-result=dict(status='fresh_three_stage_controls_prebuild_review_passed_no_compile',reviewer_sha256=sha(__file__),proposal_sha256=sha(P),plan_sha256=sha(planp),builder_sha256=sha(q['builder']),pins=len(pins),source_artifact_review_sha256=sha(arpath),source_self_crc=v['self_crc'],source_compiler_and_helper_exits_reaped=True,controls_count=3,exact_auditor_source_byte_unchanged=True,expected21_conclusion_strings_equal_stage_source=True,old_auditor_object_not_reused=True,admission_server_only_nonce_path_changes=True,builder_only_proposal_filename_change=True,compiler_environment_monitors_reap_and_guards_unchanged=True,control_limits=limits,future_proof_limits_unchanged='6GiB/180s/1GiB/2GiB/20%',exact_compile_commands=commands,selected_first_found_interfaces=selected,selected_interface_crc_comparisons=comparisons,current_native_boundary=parents,live_readback_skipped=not args.live_readback,all_previous_artifacts_preserved=True,no_compiler_proof_fifo_signal_or_parent_action=True)
++result=dict(status='fresh_three_direct_controls_prebuild_review_passed_no_compile',reviewer_sha256=sha(__file__),proposal_sha256=sha(P),plan_sha256=sha(planp),builder_sha256=sha(q['builder']),pins=len(pins),source_artifact_review_sha256=sha(arpath),source_self_crc=v['self_crc'],source_compiler_and_helper_exits_reaped=True,controls_count=3,exact_auditor_source_byte_unchanged=True,expected21_conclusion_strings_equal_stage_source=True,old_auditor_object_not_reused=True,admission_server_only_nonce_path_changes=True,builder_only_proposal_filename_change=True,compiler_environment_monitors_reap_and_guards_unchanged=True,control_limits=limits,future_proof_limits_unchanged='6GiB/180s/1GiB/2GiB/20%',exact_compile_commands=commands,selected_first_found_interfaces=selected,selected_interface_crc_comparisons=comparisons,current_native_boundary=parents,live_readback_skipped=not args.live_readback,all_previous_artifacts_preserved=True,no_compiler_proof_fifo_signal_or_parent_action=True)
+ out.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(dict(status=result['status'],output=str(out),sha256=sha(out)),indent=2))

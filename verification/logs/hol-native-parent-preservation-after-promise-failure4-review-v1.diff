@@ -1,0 +1,74 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-parent-preservation-after-promise-failure3-review-v1.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-parent-preservation-after-promise-failure4-review-v1.py
+@@ -31,12 +31,12 @@
+ oldbody=oldreview.read_text().split('# The stdin program below')[0];oldbody=oldbody[oldbody.index('raw=subprocess.check_output'):]
+ selftext=Path(__file__).read_text();assert selftext.split('# EXACT_NATIVE_BODY_BEGIN\n',1)[1].split('# EXACT_NATIVE_BODY_END\n',1)[0]==oldbody
+ # Original13 manifest/archive stays immutable; append only the already accepted table parent.
+-newplan=L/'hol-native-parent-preservation-after-promise-failure3-plan-v1.json'
+-assert sha(newplan)=='80c9da0e20ad3209097cbaad34424163408566be87997aee975968b3649e9c7f';nplan=json.loads(newplan.read_text())
++newplan=L/'hol-native-parent-preservation-after-promise-failure4-plan-v1.json'
++assert sha(newplan)=='727cc9c61e2157a79d4813b811c74e1fcf8a15173f1949d2e40b7b88ee034e2b';nplan=json.loads(newplan.read_text())
+ manifest=Path(nplan['current14_manifest']['path']);assert sha(manifest)==nplan['current14_manifest']['sha256']=='327df85c3bfae9b1234dc1bbf922b5b18835b1c965a42cffe922b2eeb395b63f'
+ m14=json.loads(manifest.read_text());assert m14['native_parents'][:-1]==j['native_parents']and len(m14['native_parents'])==14
+ assert sha(nplan['prior_reviewer']['path'])==nplan['prior_reviewer']['sha256']=='3840860da889266e7c12d345cd9ad7fc424e580d7fdde3fbe262d85e44082431'
+-for entry in [nplan['historical_prior_current14_report'],nplan['historical_prior_failed_suffix_report'],nplan['preserved_previous_two_failure_plan'],nplan['preserved_previous_two_failure_reviewer'],nplan['preserved_previous_two_failure_report']]:assert sha(entry['path'])==entry['sha256']
++for entry in [nplan['historical_prior_current14_report'],nplan['historical_prior_failed_suffix_report'],nplan['preserved_previous_two_failure_plan'],nplan['preserved_previous_two_failure_reviewer'],nplan['preserved_previous_two_failure_report'],nplan['preserved_previous_three_failure_plan'],nplan['preserved_previous_three_failure_reviewer'],nplan['preserved_previous_three_failure_report']]:assert sha(entry['path'])==entry['sha256']
+ j=dict(j);j['native_parents']=m14['native_parents']
+ # EXACT_NATIVE_BODY_BEGIN
+ raw=subprocess.check_output(['/bin/ps','-axo','pid=,ppid=,pgid=,rss=,state=,comm='],text=True,timeout=10)
+@@ -91,12 +91,12 @@
+ OD=Path(selected['session_directory']);current=(OD/'session.log').read_bytes()
+ assert fresh['old_log_offset']==birth['prefix_bytes']and current[fresh['old_log_offset']:fresh['old_log_offset']+len(ftext)]==ftext
+ expected_offset=fresh['old_log_offset']+len(ftext);failures=[]
+-assert len(nplan['failure_chain'])==3
++assert len(nplan['failure_chain'])==4
+ for failure in nplan['failure_chain']:
+  for key in ['checkpoint','proposal','target_log','archive']:assert sha(failure[key]['path'])==failure[key]['sha256']
+  cp=json.loads(Path(failure['checkpoint']['path']).read_text());pp=json.loads(Path(failure['proposal']['path']).read_text())
+  assert cp['proposal_sha256']==failure['proposal']['sha256']
+- if failure['attempt']==3:
++ if failure['attempt']>=3:
+   compact=pp;bp=compact['base_proposal'];assert sha(bp['path'])==bp['sha256']=='f97fa207e62d92ddc1c968195be3d83ebc824ffe902c23984d56ce516c953e96'
+   pp=json.loads(Path(bp['path']).read_text());assert pp['limits']==compact['limits']==proof['limits']
+   assert set(compact['overrides'])=={'request_directory','new_session_directory','nonce','load_objects','request_sha256','request_bytes','queue_boundary_verifier','queue_boundary_verifier_sha256','retained_parents_verifier','retained_parents_verifier_sha256'}
+@@ -106,7 +106,7 @@
+    pp['pinned_files'][path]=h
+  for path,h in pp['pinned_files'].items():assert sha(path)==h,('changed failed-attempt input',path)
+  assert cp['status']=='native_promise_protocol_proof_failed_or_guarded'and cp['guard_stop']is None and cp['discovery_errors']==[]
+- if failure['attempt']==3:
++ if failure['attempt']>=3:
+   assert cp['limits']==proof['limits']and failure['expected_failure']in cp['exception']
+   assert cp['cleanup']==[dict(identity=cp['child_identity'],signal='SIGTERM')]and cp['old_parent_never_signalled']
+   assert cp['elapsed_seconds']>=180 and cp['peak_new_groups_rss_kib']<1048576 and cp['minimum_actual_free_kib']>=2097152 and cp['minimum_pressure_free_percent']>=20
+@@ -131,7 +131,7 @@
+  target=Path(cp['target_log']).read_bytes();text=target.decode();assert current[expected_offset:expected_offset+len(target)]==target
+  expected_offset+=len(target)
+  child=cp['child_identity'];admit='[NATIVE PROMISE PROTOCOL ADMITTED] '+str(child['pid'])+' '+pp['nonce']
+- if failure['attempt']==3:
++ if failure['attempt']>=3:
+   signal_line=failure['expected_signal_line'];assert text.count(admit)==text.count(signal_line)==text.count('[NATIVE STATIC FOURTH32 READY]')==1
+   assert text.index(admit)<text.index(signal_line)<text.index('[NATIVE STATIC FOURTH32 READY]')and '[NATIVE STATIC FOURTH32 FAIL]'not in text
+   assert '[NATIVE STATIC FOURTH32 CHILD EXIT]'not in text and text.endswith(signal_line+'\n[NATIVE STATIC FOURTH32 READY]\n')
+@@ -140,11 +140,14 @@
+   assert text.index(admit)<text.index('[NATIVE STATIC FOURTH32 FAIL]')<text.index('[NATIVE STATIC FOURTH32 CHILD EXIT] 1')<text.index('[NATIVE STATIC FOURTH32 READY]')
+   assert text.endswith('[NATIVE STATIC FOURTH32 READY]\n')and failure['expected_failure']in text and failure['expected_binding']in text
+  for absent in ['[SOURCE ACTUAL PROMISE PROTOCOL VERIFIED]','[NATIVE PROMISE PROTOCOL EXPORT]','[NATIVE PROMISE PROTOCOL SERVER STARTED]']:assert absent not in text
++ if failure['attempt']==4:
++  import re
++  assert re.findall(r'^\[SOURCE PROMISE STAGE\] (\S+)$',text,re.M)==failure['expected_stage_labels']and failure['expected_stage_labels'][-1]=='SOURCE_PROMISE_TICK_GOOD'
+  assert ND.is_dir()and not list(ND.iterdir())and not(OD/'active.pid').exists()
+  alive=[x for x in rows if x['pid']==child['pid']]
+  if alive:assert subprocess.check_output(['/bin/ps','-p',str(child['pid']),'-o','lstart='],text=True,timeout=10).strip()!=child['start_lstart']
+  assert not[x for x in rows if x['pgid']==child['pgid']]
+- failures.append(dict(attempt=failure['attempt'],checkpoint_sha256=failure['checkpoint']['sha256'],child_identity=child,child_exit_code=(None if failure['attempt']==3 else 1),child_signal_OCaml=(-11 if failure['attempt']==3 else None),deadline_cleanup=(failure['attempt']==3),reaped_by_parent=True,authenticated_group_absent=True,request_bytes=668,complete_request=True,old_log_offset=cp['old_log_offset'],target_log_sha256=sha(cp['target_log']),new_session_empty=True,accepted_exports=0))
++ failures.append(dict(attempt=failure['attempt'],checkpoint_sha256=failure['checkpoint']['sha256'],child_identity=child,child_exit_code=(None if failure['attempt']>=3 else 1),child_signal_OCaml=(-11 if failure['attempt']>=3 else None),deadline_cleanup=(failure['attempt']>=3),reaped_by_parent=True,authenticated_group_absent=True,request_bytes=668,complete_request=True,old_log_offset=cp['old_log_offset'],target_log_sha256=sha(cp['target_log']),new_session_empty=True,accepted_exports=0))
+ assert expected_offset==len(current),'unreviewed trailing parent log data'
+ # Recheck the accepted table-model child and old20636 parent using its original
+ # artifact/ordered export/queue-boundary verifier, not a stale promise suffix check.
+@@ -164,5 +167,5 @@
+  assert subprocess.check_output(['/bin/ps','-p',str(pid),'-o','command='],text=True,timeout=10).strip()==d['command']
+  assert (D/'server.pid').read_text()==str(pid)+'\n' and not(D/'active.pid').exists() and stat.S_ISFIFO((D/'queue').stat().st_mode)
+  assert sha(D/'baseline-units.txt')==e['baseline_sha256']
+-result=dict(status='exact14_native_48_terminal_and_three_failed_promise_boundaries_passed',plan_sha256=sha(newplan),original_preservation_plan_sha256=sha(P),reviewer_sha256=sha(__file__),historical_archive_sha256=sha(A),incident_sha256=sha(I),native_parents=native,native_count=14,native_second_identity_idle_scan_passed=True,linux_terminal_count=48,linux_live_count_claimed=0,linux_live_count_is_not_a_new_proc_scan=True,old61_manifest_unchanged=True,all3213_host_artifacts_rehashed=True,linux_historical_receipts_rehashed=len(receipts),selected_baseline3731_429_unchanged=True,accepted_native_birth_prefixes_checked=14,accepted_fresh_table_child_prefix_sha256=fresh['target_log_sha256'],accepted_table_model_idle=table_idle,complete_failed_request_chain=failures,current3731_log_sha256=hashlib.sha256(current).hexdigest(),no_unreviewed_trailing_log=True,compile_guards=controls['limits'],proof_guard_reference=proof['limits'],no_live_HOL_state_query_or_new_theorem_claim=True,no_compiler_proof_fifo_signal_daemon_container_or_parent_action=True,review_does_not_grant_compilation=True)
++result=dict(status='exact14_native_48_terminal_and_four_failed_promise_boundaries_passed',plan_sha256=sha(newplan),original_preservation_plan_sha256=sha(P),reviewer_sha256=sha(__file__),historical_archive_sha256=sha(A),incident_sha256=sha(I),native_parents=native,native_count=14,native_second_identity_idle_scan_passed=True,linux_terminal_count=48,linux_live_count_claimed=0,linux_live_count_is_not_a_new_proc_scan=True,old61_manifest_unchanged=True,all3213_host_artifacts_rehashed=True,linux_historical_receipts_rehashed=len(receipts),selected_baseline3731_429_unchanged=True,accepted_native_birth_prefixes_checked=14,accepted_fresh_table_child_prefix_sha256=fresh['target_log_sha256'],accepted_table_model_idle=table_idle,complete_failed_request_chain=failures,current3731_log_sha256=hashlib.sha256(current).hexdigest(),no_unreviewed_trailing_log=True,compile_guards=controls['limits'],proof_guard_reference=proof['limits'],no_live_HOL_state_query_or_new_theorem_claim=True,no_compiler_proof_fifo_signal_daemon_container_or_parent_action=True,review_does_not_grant_compilation=True)
+ assert not out.exists();out.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(dict(status=result['status'],report=str(out),sha256=sha(out)),indent=2))

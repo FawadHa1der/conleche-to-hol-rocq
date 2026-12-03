@@ -1,0 +1,14 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_protocol_tick_good_direct.ml
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_protocol_tick_good_key_subst.ml
+@@ -152,7 +152,10 @@
+     REWRITE_TAC[SOURCE_PROMISE_UPDATE] THEN
+     MATCH_MP_TAC SOURCE_PROMISE_HELD THEN
+     ASM_SIMP_TAC[SOURCE_PROMISE_OWNS;distinctness "source_promise_phase";
+-      injectivity "source_promise_phase"];
++      injectivity "source_promise_phase"] THEN
++    REPEAT GEN_TAC THEN
++    DISCH_THEN(CONJUNCTS_THEN2 (SUBST1_TAC o SYM) (K ALL_TAC)) THEN
++    ASM_REWRITE_TAC[];
+     SUBGOAL_THEN `source_promiseMutex s=SOME actor` ASSUME_TAC THENL
+      [UNDISCH_TAC `source_promiseGood s` THEN REWRITE_TAC[SOURCE_PROMISE_GOOD] THEN
+       DISCH_THEN(MP_TAC o SPEC `actor:num` o CONJUNCT1) THEN
