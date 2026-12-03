@@ -24,9 +24,12 @@ Proof.
  destruct Rel as[Count[Capacity[Room[Records[Forward[Back[SlotBounds Rest]]]]]]].
  destruct Layout as[_[Minimum RestLayout]].
  unfold universeListProbe,storeProbe in Hit.
- destruct(probe_hit _ _ _ _ _ _ _ _ _ index slot distance
-  ltac:(apply home_bounded;lia)Hit)
- as[Slot[Distance[Nonzero[Index RestHit]]]].
+ lazymatch type of Hit with
+ | ?probe ?sl ?mt ?ex ?q ?base ?size ?start ?first ?step = _ =>
+   assert(First:U first<U size)by(apply home_bounded;change(8<=U size)in Minimum;lia);
+   pose proof(probe_hit sl mt ex q base size start first step index slot distance First Hit)as Probe
+ end.
+ destruct Probe as[Slot[Distance[Nonzero[Index RestHit]]]].
  rewrite store_probe_value in Nonzero,Index.
  assert(Bound:U index<Z.of_nat(List.length(nodes rows))).
  { rewrite <-Index;apply live_index;[exact Nonzero|apply SlotBounds;exact Slot]. }

@@ -1,0 +1,22 @@
+{
+  "recorded_utc": "2026-12-03T13:25:06.442375+00:00",
+  "upstream_pin": "25e131275d8e9df910c725eb770326f10a25a04e",
+  "upstream_source": "ConAgua/Arena/StrLitBase.lean",
+  "upstream_source_sha256": "5e7900a82e573511f9af4ef999572c77fc536e23d727aebed1800a660f8bcc37",
+  "upstream_theorems": [
+    "ls1_call",
+    "ls1_den"
+  ],
+  "new_compiler_checked_correspondence": {
+    "AguaLStrLs1Bounds": "Derives fresh singleton slice below the new pool top, preserves name/literal/list allocation bounds and complete old triple/constant stores.",
+    "AguaLStrLs1SourceState": "Combines these with earlier graph preservation to retain all Twelve fields of EightSourceState, including concrete ID-table meaning."
+  },
+  "scope_difference": "EightSourceState is the existing Rocq frontend resource interface; it is not the complete upstream CoreS/CoreRef interface. The upstream theorem also carries mode maps, visibility/environment, stack preservation, all-list level denotability and abstract arena operation/run correspondence. These must be connected through the enclosing checker-state invariant before declaring a faithful end-to-end refinement.",
+  "required_next_work": [
+    "Combine returned singleton semantic meaning with the checker core invariant, including mode and all-list denotability.",
+    "Compose every actual allocating header/value guard through the final installed declaration/environment and whole fold.",
+    "Complete remaining native/compiler/ABI/ISA correspondence and final recursive audits."
+  ],
+  "independent_kernel_acceptance": "Pending nineteen-target audit.",
+  "full_port_complete": false
+}

@@ -69,7 +69,8 @@ Proof.
  intros Pool Names Exprs Store Run.
  pose proof(checker_intern_ls_constructor_frame fuel s offset length values final Run)as Frame.
  split.
- - eapply universe_list_storage_pool;[eapply checker_universe_list_storage_frame;[reflexivity|exact Run]|exact Pool].
+ - eapply universe_list_storage_pool;
+   [exact(checker_universe_list_storage_frame fuel "intern_ls"[offset;length]s values final eq_refl Run)|exact Pool].
  - split;[eapply universe_list_extra_name_level_state;eassumption|].
    split;[eapply universe_list_expr_observed;eassumption|].
    split;[eapply universe_list_extra_top;exact Frame|].
