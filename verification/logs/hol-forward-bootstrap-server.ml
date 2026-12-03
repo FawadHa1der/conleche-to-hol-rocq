@@ -1,0 +1,22 @@
+let () = match Unix.fork() with
+| 0 ->
+  ignore(Unix.setsid());
+  let queue="/tmp/conleche-field-debug/forward-queue" in
+  (try Unix.mkfifo queue 0o600 with Unix.Unix_error(Unix.EEXIST,_,_)->());
+  let log=Unix.openfile "/tmp/conleche-field-debug/forward-debug.log" [Unix.O_WRONLY;Unix.O_CREAT;Unix.O_APPEND] 0o600 in
+  Unix.dup2 log Unix.stdout;Unix.dup2 log Unix.stderr;Unix.close log;
+  let input=Unix.in_channel_of_descr(Unix.openfile queue [Unix.O_RDWR] 0o600) in
+  let rec loop()=
+    Printf.printf "[FORWARD DEBUG READY]\n%!";
+    match input_line input with
+    | "quit" -> exit 0
+    | line ->
+       (match Unix.fork() with
+        | 0 -> (try List.iter Dynlink.loadfile(List.filter((<>)"")(String.split_on_char ' ' line));
+             Printf.printf "[FORWARD DEBUG PASS]\n%!";exit 0
+           with e -> Printf.printf "[FORWARD DEBUG FAIL] %s\n%s\n%!" (Printexc.to_string e)(Printexc.get_backtrace());exit 1)
+        | pid -> let ch=open_out "/tmp/conleche-field-debug/forward-active.pid" in output_string ch(string_of_int pid);close_out ch;
+          ignore(Unix.waitpid [] pid);(try Sys.remove "/tmp/conleche-field-debug/forward-active.pid" with _->());loop())
+  in let ch=open_out "/tmp/conleche-field-debug/forward-server.pid" in output_string ch(string_of_int(Unix.getpid()));close_out ch;
+     Printexc.record_backtrace true;Gc.compact();loop()
+| pid -> Printf.printf "[FORWARD SERVER STARTED] %d\n%!" pid

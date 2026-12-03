@@ -1,0 +1,92 @@
+[ACTUAL ROOT READBACK TARGET] elapsed=3.18 peakKiB=285636 minAvailableKiB=5167852
+0..0..1..2..solved at 6
+[ROOT READBACK LIST GOAL] forall n.
+    n < source_ctxNumParams ctx + LENGTH (source_ctxNames ctx)
+    ==> EL n
+        (list_of_seq
+         (\i.
+              interp S cval env
+              (source_readAt dt
+              (source_partialImage (source_nestHoleImg ctx []) i))
+              phi
+              target)
+        (source_ctxNumParams ctx + LENGTH (source_ctxNames ctx))) =
+        EL n
+        (APPEND
+         (list_of_seq (\i. target (dt - 1 - i)) (source_ctxNumParams ctx))
+        (MAP
+         (\n.
+              spine_apps S
+              (interp S cval env (EConst n (MAP LParam (source_ctxLps ctx)))
+               phi
+              target)
+              (list_of_seq (\i. target (dt - 1 - i))
+              (source_ctxNumParams ctx)))
+        (source_ctxNames ctx)))
+0..0..0..solved at 3
+0..0..2..solved at 5
+0..0..2..10..25..54..178..418..1143..2697..6901..15032..solved at 17964
+0..0..1..2..solved at 6
+[ROOT READBACK FITTED RESIDUAL] source_spineFit S (source_lfpFrozenValues D) (source_lfpFrozenEnv D)
+(Level_substFn phi (source_ctxLps ctx) (MAP LParam (source_ctxLps ctx)))
+(source_dropFrame dt target)
+(source_lfpParams D)
+(MAP (\a. interp S cval env (source_readAt dt a) phi target)
+(source_ctxParams ctx))
+[ROOT READBACK FITTED RESIDUAL] spine_apps S
+(interp S cval env
+ (EConst (EL m (source_ctxNames ctx)) (MAP LParam (source_ctxLps ctx)))
+ phi
+target)
+(MAP (\a. interp S cval env (source_readAt dt a) phi target)
+(source_ctxParams ctx)) =
+source_lfpHole S D
+(Level_substFn phi (source_ctxLps ctx) (MAP LParam (source_ctxLps ctx)))
+(source_consValues
+ (MAP (\a. interp S cval env (source_readAt dt a) phi target)
+ (source_ctxParams ctx))
+(source_dropFrame dt target))
+(source_lfpCarrier S D
+ (Level_substFn phi (source_ctxLps ctx) (MAP LParam (source_ctxLps ctx)))
+(source_consValues
+ (MAP (\a. interp S cval env (source_readAt dt a) phi target)
+ (source_ctxParams ctx))
+(source_dropFrame dt target)))
+m
+==> spine_apps S
+    (interp S cval env
+     (EConst (EL m (source_ctxNames ctx)) (MAP LParam (source_ctxLps ctx)))
+     phi
+    target)
+    (MAP (\a. interp S cval env (source_readAt dt a) phi target)
+    (source_ctxParams ctx)) =
+    source_lfpHole S D
+    (Level_substFn phi (source_ctxLps ctx) (MAP LParam (source_ctxLps ctx)))
+    (source_consValues
+     (MAP (\a. interp S cval env (source_readAt dt a) phi target)
+     (source_ctxParams ctx))
+    (source_dropFrame dt target))
+    (\m.
+         source_lfpCarrier S D
+         (Level_substFn phi (source_ctxLps ctx)
+         (MAP LParam (source_ctxLps ctx)))
+         (source_consValues
+          (MAP (\a. interp S cval env (source_readAt dt a) phi target)
+          (source_ctxParams ctx))
+         (source_dropFrame dt target))
+         m)
+    m
+[FORWARD RELKIT FAIL] Dynlink.Error (Dynlink.Library's_module_initializers_failed "Failure(\"TAC_PROOF: Unsolved goals\")")
+Raised at Stdlib.failwith in file "stdlib.ml", line 29, characters 17-33
+Called from unknown location
+Called from Source_fitted_actual_root_readback.SOURCE_ACTUAL_ROOT_READBACK_FITTED in file "/tmp/conleche-fitted-actual-root-readback-debug/source_fitted_actual_root_readback.ml", lines 87-118, characters 41-112
+Called from Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", line 167, characters 16-25
+Re-raised at Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", lines 169-171, characters 6-39
+Called from Dynlink_common.Make.load.(fun) in file "otherlibs/dynlink/dynlink_common.ml", line 356, characters 11-54
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Stdlib__Fun.protect in file "fun.ml", line 34, characters 8-15
+Re-raised at Stdlib__Fun.protect in file "fun.ml", line 39, characters 6-52
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Forward_relkit_server.loop in file "/tmp/conleche-field-debug/forward_relkit_server.ml", line 15, characters 20-98
+
+[FORWARD RELKIT READY]

@@ -1,0 +1,177 @@
+[ACTUAL PASS ROOT INPUTS TARGET] elapsed=56.18 peakKiB=162236 minAvailableKiB=4935572
+0..0..1..2..solved at 6
+0..0..1..2..solved at 6
+0..0..1..2..solved at 6
+[SOURCE BOUND PREFIX VALUES VERIFIED] SOURCE_BOUND_PREFIX_VALUES
+[SOURCE BOUND PREFIX VALUES VERIFIED] SOURCE_TAKE_NESTED_PREFIX
+[SOURCE BOUND PREFIX VALUES VERIFIED] SOURCE_BOUND_PARAMETER_RUNTIME_VALUES
+0..0..1..solved at 4
+0..0..1..solved at 4
+0..0..solved at 2
+0..0..2..4..6..8..10..12..14..16..34..63..solved at 80
+0..0..3..6..9..12..15..18..21..24..51..93..solved at 123
+[SOURCE FITTED ACTUAL PARAMETER PREFIX VERIFIED] SOURCE_ACTUAL_PARAMETER_PREFIX_FIT
+0..0..solved at 2
+0..0..solved at 2
+0..0..1..2..3..7..12..17..solved at 29
+0..0..1..2..3..7..12..17..solved at 29
+0..0..1..solved at 5
+0..0..1..solved at 4
+0..0..1..solved at 4
+0..0..1..solved at 4
+0..0..1..solved at 4
+0..0..1..solved at 4
+0..0..1..2..5..10..20..solved at 31
+0..0..1..2..5..10..20..solved at 31
+0..0..1..solved at 4
+0..0..1..solved at 4
+0..0..solved at 2
+0..0..1..2..5..9..15..24..33..44..solved at 54
+0..0..1..2..5..9..15..24..33..44..solved at 54
+[SOURCE FITTED ACTUAL PASS PARAMETER SHAPE VERIFIED] SOURCE_ACTUAL_PASS_PARAMETER_SHAPE
+0..0..solved at 2
+0..0..solved at 2
+0..0..solved at 2
+0..0..1..2..6..solved at 14
+0..0..1..2..6..solved at 13
+0..0..1..9..25..69..solved at 94
+0..0..1..4..10..24..solved at 31
+0..0..1..9..25..69..solved at 94
+0..0..1..4..10..24..solved at 31
+[SOURCE PASS RECOVERY ENTRY VERIFIED] SOURCE_PASS_MAJOR_FORMER_BEFORE
+[SOURCE PASS RECOVERY ENTRY VERIFIED] SOURCE_PASS_FORMER_ENTRY_BEFORE
+0..0..solved at 2
+0..0..1..2..7..15..solved at 25
+0..0..solved at 2
+[SOURCE RECORDED MAJOR LEVELS VERIFIED] SOURCE_FORMER_ENTRY_LEVEL_IDENTITY
+[SOURCE RECORDED MAJOR LEVELS VERIFIED] SOURCE_RECORDED_OWN_MAJOR_LEVELS
+[ACTUAL PASS PARAMETER FIT STEP] generated-prefix
+[ACTUAL PASS PARAMETER FIT STEP] accepted-shape
+0..0..solved at 2
+0..0..solved at 2
+[ACTUAL PASS PARAMETER FIT STEP] actual-first
+0..0..solved at 2
+0..0..solved at 2
+[ACTUAL PASS PARAMETER FIT STEP] native-entry
+0..0..0..1..2..3..4..5..6..10..14..18..48..86..solved at 131
+0..0..0..1..2..3..4..5..6..10..14..18..48..86..solved at 131
+[ACTUAL PASS PARAMETER FIT STEP] level-identity
+[ACTUAL PASS PARAMETER FIT STEP] parameter-support
+0..0..solved at 2
+0..0..solved at 2
+[ACTUAL PASS PARAMETER FIT STEP] frozen-fit
+0..0..solved at 2
+0..0..3..6..9..12..15..18..21..24..solved at 95
+0..0..solved at 2
+0..0..3..6..9..12..15..18..21..24..solved at 95
+[ACTUAL PASS PARAMETER FIT STEP] declared-fit
+0..0..solved at 2
+0..0..3..6..9..12..15..18..21..24..174..solved at 286
+0..0..solved at 2
+0..0..3..6..9..12..15..18..21..24..174..solved at 286
+[SOURCE FITTED ACTUAL PASS PARAMETER FIT VERIFIED] SOURCE_ACTUAL_PASS_FITTED_PARAMETERS
+0..0..1..2..solved at 6
+[ROOT READBACK LIST GOAL] forall n.
+    n < source_ctxNumParams ctx + LENGTH (source_ctxNames ctx)
+    ==> EL n
+        (list_of_seq
+         (\i.
+              interp S cval env
+              (source_readAt dt
+              (source_partialImage (source_nestHoleImg ctx []) i))
+              phi
+              target)
+        (source_ctxNumParams ctx + LENGTH (source_ctxNames ctx))) =
+        EL n
+        (APPEND
+         (list_of_seq (\i. target (dt - 1 - i)) (source_ctxNumParams ctx))
+        (MAP
+         (\n.
+              spine_apps S
+              (interp S cval env (EConst n (MAP LParam (source_ctxLps ctx)))
+               phi
+              target)
+              (list_of_seq (\i. target (dt - 1 - i))
+              (source_ctxNumParams ctx)))
+        (source_ctxNames ctx)))
+0..0..0..solved at 3
+0..0..2..solved at 5
+0..0..2..10..25..54..178..418..1143..2697..6901..15032..solved at 17964
+0..0..1..2..solved at 6
+[SOURCE FITTED ACTUAL ROOT READBACK VERIFIED] SOURCE_ACTUAL_ROOT_READBACK_VALUES
+[SOURCE FITTED ACTUAL ROOT READBACK VERIFIED] SOURCE_ACTUAL_ROOT_READBACK_RETAINED
+[SOURCE FITTED ACTUAL ROOT READBACK VERIFIED] SOURCE_ACTUAL_ROOT_READBACK_FITTED
+[ACTUAL PASS ROOT INPUT STEP] accepted-metadata
+0..0..solved at 2
+0..0..solved at 2
+[ACTUAL PASS ROOT INPUT STEP] actual-bindings
+0..0..1..solved at 4
+0..0..1..solved at 4
+0..0..1..2..7..13..23..solved at 46
+0..0..1..2..7..13..23..solved at 42
+0..0..solved at 2
+0..0..solved at 2
+[ACTUAL PASS ROOT INPUT STEP] parameter-prefix
+[ACTUAL PASS ROOT INPUT STEP] frozen-fit
+[ACTUAL PASS ROOT INPUT STEP] old-readings
+0..0..1..2..5..10..21..35..57..84..solved at 94
+0..0..1..2..5..10..21..35..57..84..solved at 94
+0..0..1..2..3..4..5..14..29..solved at 49
+0..0..1..2..3..4..5..14..29..solved at 49
+0..0..solved at 2
+0..0..solved at 2
+[ACTUAL PASS ROOT INPUT STEP] root-readback
+[ACTUAL PASS ROOT INPUT RESIDUAL] source_take (LENGTH (source_ctxParams ctx)) prefix =
+MAP
+(\a.
+     interp S next genEnv (source_readAt (LENGTH (source_genPrefix g)) a) phi
+     (source_consValues prefix baseRho))
+(source_ctxParams ctx)
+0..0..1..2..solved at 7
+0..0..1..2..solved at 7
+[ACTUAL PASS ROOT INPUT RESIDUAL] source_spineFit S (source_lfpFrozenValues D) (source_lfpFrozenEnv D)
+(Level_substFn phi (source_ctxLps ctx) (MAP LParam (source_ctxLps ctx)))
+(source_dropFrame (LENGTH (source_genPrefix g))
+(source_consValues prefix baseRho))
+(source_lfpParams D)
+(source_take (LENGTH (source_ctxParams ctx)) prefix)
+0..0..1..2..3..4..5..6..7..8..solved at 21
+0..0..1..2..3..4..5..6..7..8..solved at 21
+0..0..1..2..6..11..20..32..48..66..108..156..250..365..542..748..1060..1419..1922..solved at 2238
+0..0..1..2..6..11..20..32..48..66..108..156..250..365..542..748..1060..1419..1922..solved at 2238
+[ACTUAL PASS ROOT INPUT STEP] root-context
+[ACTUAL PASS ROOT INPUT RESIDUAL] c_inTupleSpace (st_core S) (source_lfpLevel D rootPhi) (source_lfpWidth D)
+(source_lfpIndexSpace S D rootPhi initial)
+(source_lfpCarrier S D rootPhi initial)
+[ACTUAL PASS ROOT INPUT STEP] parameter-context
+[ACTUAL PASS ROOT INPUT RESIDUAL] initial =
+source_consValues
+(MAP
+ (\a.
+      interp S cval (source_flattenEnv (source_passEnv q))
+      (source_readAt (LENGTH (source_genPrefix g)) a)
+      phi
+      (source_consValues prefix baseRho))
+(source_ctxParams ctx))
+(source_dropFrame (LENGTH (source_genPrefix g))
+(source_consValues prefix baseRho))
+0..0..1..2..7..13..solved at 25
+0..0..1..2..7..13..solved at 25
+[ACTUAL PASS ROOT INPUT RESIDUAL] GSat S cval (source_flattenEnv (source_passEnv q))
+(source_variableContext (APPEND (source_ctxParams ctx) holes))
+phi
+(source_posReadback S cval (source_flattenEnv (source_passEnv q)) phi ctx []
+ (LENGTH (source_genPrefix g))
+(source_consValues prefix baseRho))
+0..0..1..2..3..4..5..6..7..15..31..solved at 49
+0..0..1..2..3..4..5..6..7..15..31..solved at 49
+[ACTUAL PASS ROOT INPUT RESIDUAL] GSat S cval (source_flattenEnv (source_passEnv q))
+(source_variableContext (source_ctxParams ctx))
+phi
+(source_dropFrame (LENGTH (source_genSlots g))
+(source_consValues prefix baseRho))
+0..0..1..2..3..4..5..6..7..15..31..solved at 49
+0..0..1..2..3..4..5..6..7..15..31..solved at 49
+[SOURCE FITTED ACTUAL PASS ROOT INPUTS VERIFIED] SOURCE_ACTUAL_PASS_ROOT_INPUTS
+[FORWARD RELKIT PASS]
+[FORWARD RELKIT READY]

@@ -1,0 +1,314 @@
+0..0..2..7..34..71..solved at 104
+CHAIN_AFTER_INDUCTION
+
+  0 [`forall e S cval env phi rho xs.
+          ~source_hasFvar e /\
+          ALL (\a. ~source_hasFvar a /\ GradedDenoted S cval env a phi rho) t
+          ==> interp S cval env (source_projectionArgsLift t (LENGTH xs) e)
+              phi
+              (source_consValues xs rho) =
+              interp S cval env e phi
+              (source_consValues xs
+              (source_consValues (MAP (\a. interp S cval env a phi rho) t)
+              rho)) /\
+              (GradedDenoted S cval env
+               (source_projectionArgsLift t (LENGTH xs) e)
+               phi
+               (source_consValues xs rho) <=>
+               GradedDenoted S cval env e phi
+               (source_consValues xs
+               (source_consValues (MAP (\a. interp S cval env a phi rho) t)
+               rho)))`]
+
+`forall e S cval env phi rho xs.
+     ~source_hasFvar e /\
+     ALL (\a. ~source_hasFvar a /\ GradedDenoted S cval env a phi rho)
+     (CONS h t)
+     ==> interp S cval env
+         (source_projectionArgsLift (CONS h t) (LENGTH xs) e)
+         phi
+         (source_consValues xs rho) =
+         interp S cval env e phi
+         (source_consValues xs
+         (source_consValues
+          (MAP (\a. interp S cval env a phi rho) (CONS h t))
+         rho)) /\
+         (GradedDenoted S cval env
+          (source_projectionArgsLift (CONS h t) (LENGTH xs) e)
+          phi
+          (source_consValues xs rho) <=>
+          GradedDenoted S cval env e phi
+          (source_consValues xs
+          (source_consValues
+           (MAP (\a. interp S cval env a phi rho) (CONS h t))
+          rho)))`
+CHAIN_INPUTS
+
+  0 [`forall e S cval env phi rho xs.
+          ~source_hasFvar e /\
+          ALL (\a. ~source_hasFvar a /\ GradedDenoted S cval env a phi rho) t
+          ==> interp S cval env (source_projectionArgsLift t (LENGTH xs) e)
+              phi
+              (source_consValues xs rho) =
+              interp S cval env e phi
+              (source_consValues xs
+              (source_consValues (MAP (\a. interp S cval env a phi rho) t)
+              rho)) /\
+              (GradedDenoted S cval env
+               (source_projectionArgsLift t (LENGTH xs) e)
+               phi
+               (source_consValues xs rho) <=>
+               GradedDenoted S cval env e phi
+               (source_consValues xs
+               (source_consValues (MAP (\a. interp S cval env a phi rho) t)
+               rho)))`] (projection_chain_ih)
+  1 [`~source_hasFvar e`]
+  2 [`~source_hasFvar h`]
+  3 [`GradedDenoted S cval env h phi rho`]
+  4 [`ALL (\a. ~source_hasFvar a /\ GradedDenoted S cval env a phi rho) t`]
+
+`interp S cval env (source_projectionArgsLift (CONS h t) (LENGTH xs) e) phi
+ (source_consValues xs rho) =
+ interp S cval env e phi
+ (source_consValues xs
+ (source_consValues (MAP (\a. interp S cval env a phi rho) (CONS h t)) rho)) /\
+ (GradedDenoted S cval env
+  (source_projectionArgsLift (CONS h t) (LENGTH xs) e)
+  phi
+  (source_consValues xs rho) <=>
+  GradedDenoted S cval env e phi
+  (source_consValues xs
+  (source_consValues (MAP (\a. interp S cval env a phi rho) (CONS h t)) rho)))`
+CHAIN_BEFORE_IH
+
+  0 [`forall e S cval env phi rho xs.
+          ~source_hasFvar e /\
+          ALL (\a. ~source_hasFvar a /\ GradedDenoted S cval env a phi rho) t
+          ==> interp S cval env (source_projectionArgsLift t (LENGTH xs) e)
+              phi
+              (source_consValues xs rho) =
+              interp S cval env e phi
+              (source_consValues xs
+              (source_consValues (MAP (\a. interp S cval env a phi rho) t)
+              rho)) /\
+              (GradedDenoted S cval env
+               (source_projectionArgsLift t (LENGTH xs) e)
+               phi
+               (source_consValues xs rho) <=>
+               GradedDenoted S cval env e phi
+               (source_consValues xs
+               (source_consValues (MAP (\a. interp S cval env a phi rho) t)
+               rho)))`] (projection_chain_ih)
+  1 [`~source_hasFvar e`]
+  2 [`~source_hasFvar h`]
+  3 [`GradedDenoted S cval env h phi rho`]
+  4 [`ALL (\a. ~source_hasFvar a /\ GradedDenoted S cval env a phi rho) t`]
+  5 [`~source_hasFvar (source_instantiate1Lift e h (LENGTH t + LENGTH xs))`]
+
+`interp S cval env (source_projectionArgsLift (CONS h t) (LENGTH xs) e) phi
+ (source_consValues xs rho) =
+ interp S cval env e phi
+ (source_consValues xs
+ (source_consValues (MAP (\a. interp S cval env a phi rho) (CONS h t)) rho)) /\
+ (GradedDenoted S cval env
+  (source_projectionArgsLift (CONS h t) (LENGTH xs) e)
+  phi
+  (source_consValues xs rho) <=>
+  GradedDenoted S cval env e phi
+  (source_consValues xs
+  (source_consValues (MAP (\a. interp S cval env a phi rho) (CONS h t)) rho)))`
+CHAIN_IH_ANTECEDENT
+
+  0 [`forall e S cval env phi rho xs.
+          ~source_hasFvar e /\
+          ALL (\a. ~source_hasFvar a /\ GradedDenoted S cval env a phi rho) t
+          ==> interp S cval env (source_projectionArgsLift t (LENGTH xs) e)
+              phi
+              (source_consValues xs rho) =
+              interp S cval env e phi
+              (source_consValues xs
+              (source_consValues (MAP (\a. interp S cval env a phi rho) t)
+              rho)) /\
+              (GradedDenoted S cval env
+               (source_projectionArgsLift t (LENGTH xs) e)
+               phi
+               (source_consValues xs rho) <=>
+               GradedDenoted S cval env e phi
+               (source_consValues xs
+               (source_consValues (MAP (\a. interp S cval env a phi rho) t)
+               rho)))`] (projection_chain_ih)
+  1 [`~source_hasFvar e`]
+  2 [`~source_hasFvar h`]
+  3 [`GradedDenoted S cval env h phi rho`]
+  4 [`ALL (\a. ~source_hasFvar a /\ GradedDenoted S cval env a phi rho) t`]
+  5 [`~source_hasFvar (source_instantiate1Lift e h (LENGTH t + LENGTH xs))`]
+
+`interp S cval env (source_projectionArgsLift (CONS h t) (LENGTH xs) e) phi
+ (source_consValues xs rho) =
+ interp S cval env e phi
+ (source_consValues xs
+ (source_consValues (MAP (\a. interp S cval env a phi rho) (CONS h t)) rho)) /\
+ (GradedDenoted S cval env
+  (source_projectionArgsLift (CONS h t) (LENGTH xs) e)
+  phi
+  (source_consValues xs rho) <=>
+  GradedDenoted S cval env e phi
+  (source_consValues xs
+  (source_consValues (MAP (\a. interp S cval env a phi rho) (CONS h t)) rho)))`
+CHAIN_IH_FACTS
+
+  0 [`forall e S cval env phi rho xs.
+          ~source_hasFvar e /\
+          ALL (\a. ~source_hasFvar a /\ GradedDenoted S cval env a phi rho) t
+          ==> interp S cval env (source_projectionArgsLift t (LENGTH xs) e)
+              phi
+              (source_consValues xs rho) =
+              interp S cval env e phi
+              (source_consValues xs
+              (source_consValues (MAP (\a. interp S cval env a phi rho) t)
+              rho)) /\
+              (GradedDenoted S cval env
+               (source_projectionArgsLift t (LENGTH xs) e)
+               phi
+               (source_consValues xs rho) <=>
+               GradedDenoted S cval env e phi
+               (source_consValues xs
+               (source_consValues (MAP (\a. interp S cval env a phi rho) t)
+               rho)))`] (projection_chain_ih)
+  1 [`~source_hasFvar e`]
+  2 [`~source_hasFvar h`]
+  3 [`GradedDenoted S cval env h phi rho`]
+  4 [`ALL (\a. ~source_hasFvar a /\ GradedDenoted S cval env a phi rho) t`]
+  5 [`~source_hasFvar (source_instantiate1Lift e h (LENGTH t + LENGTH xs))`]
+
+`interp S cval env (source_projectionArgsLift (CONS h t) (LENGTH xs) e) phi
+ (source_consValues xs rho) =
+ interp S cval env e phi
+ (source_consValues xs
+ (source_consValues (MAP (\a. interp S cval env a phi rho) (CONS h t)) rho))`
+CHAIN_IH_FACTS
+
+  0 [`forall e S cval env phi rho xs.
+          ~source_hasFvar e /\
+          ALL (\a. ~source_hasFvar a /\ GradedDenoted S cval env a phi rho) t
+          ==> interp S cval env (source_projectionArgsLift t (LENGTH xs) e)
+              phi
+              (source_consValues xs rho) =
+              interp S cval env e phi
+              (source_consValues xs
+              (source_consValues (MAP (\a. interp S cval env a phi rho) t)
+              rho)) /\
+              (GradedDenoted S cval env
+               (source_projectionArgsLift t (LENGTH xs) e)
+               phi
+               (source_consValues xs rho) <=>
+               GradedDenoted S cval env e phi
+               (source_consValues xs
+               (source_consValues (MAP (\a. interp S cval env a phi rho) t)
+               rho)))`] (projection_chain_ih)
+  1 [`~source_hasFvar e`]
+  2 [`~source_hasFvar h`]
+  3 [`GradedDenoted S cval env h phi rho`]
+  4 [`ALL (\a. ~source_hasFvar a /\ GradedDenoted S cval env a phi rho) t`]
+  5 [`~source_hasFvar (source_instantiate1Lift e h (LENGTH t + LENGTH xs))`]
+
+`GradedDenoted S cval env
+ (source_projectionArgsLift (CONS h t) (LENGTH xs) e)
+ phi
+ (source_consValues xs rho) <=>
+ GradedDenoted S cval env e phi
+ (source_consValues xs
+ (source_consValues (MAP (\a. interp S cval env a phi rho) (CONS h t)) rho))`
+CHAIN_NORMALIZED
+
+  0 [`forall e S cval env phi rho xs.
+          ~source_hasFvar e /\
+          ALL (\a. ~source_hasFvar a /\ GradedDenoted S cval env a phi rho) t
+          ==> interp S cval env (source_projectionArgsLift t (LENGTH xs) e)
+              phi
+              (source_consValues xs rho) =
+              interp S cval env e phi
+              (source_consValues xs
+              (source_consValues (MAP (\a. interp S cval env a phi rho) t)
+              rho)) /\
+              (GradedDenoted S cval env
+               (source_projectionArgsLift t (LENGTH xs) e)
+               phi
+               (source_consValues xs rho) <=>
+               GradedDenoted S cval env e phi
+               (source_consValues xs
+               (source_consValues (MAP (\a. interp S cval env a phi rho) t)
+               rho)))`] (projection_chain_ih)
+  1 [`~source_hasFvar e`]
+  2 [`~source_hasFvar h`]
+  3 [`GradedDenoted S cval env h phi rho`]
+  4 [`ALL (\a. ~source_hasFvar a /\ GradedDenoted S cval env a phi rho) t`]
+  5 [`~source_hasFvar (source_instantiate1Lift e h (LENGTH t + LENGTH xs))`]
+
+`interp S cval env
+ (source_projectionArgsLift t (LENGTH xs)
+ (source_instantiate1Lift e h (LENGTH t + LENGTH xs)))
+ phi
+ (source_consValues xs rho) =
+ interp S cval env e phi
+ (source_consValues xs
+ (source_consValues (MAP (\a. interp S cval env a phi rho) t)
+ (vpush (interp S cval env h phi rho) rho)))`
+CHAIN_NORMALIZED
+
+  0 [`forall e S cval env phi rho xs.
+          ~source_hasFvar e /\
+          ALL (\a. ~source_hasFvar a /\ GradedDenoted S cval env a phi rho) t
+          ==> interp S cval env (source_projectionArgsLift t (LENGTH xs) e)
+              phi
+              (source_consValues xs rho) =
+              interp S cval env e phi
+              (source_consValues xs
+              (source_consValues (MAP (\a. interp S cval env a phi rho) t)
+              rho)) /\
+              (GradedDenoted S cval env
+               (source_projectionArgsLift t (LENGTH xs) e)
+               phi
+               (source_consValues xs rho) <=>
+               GradedDenoted S cval env e phi
+               (source_consValues xs
+               (source_consValues (MAP (\a. interp S cval env a phi rho) t)
+               rho)))`] (projection_chain_ih)
+  1 [`~source_hasFvar e`]
+  2 [`~source_hasFvar h`]
+  3 [`GradedDenoted S cval env h phi rho`]
+  4 [`ALL (\a. ~source_hasFvar a /\ GradedDenoted S cval env a phi rho) t`]
+  5 [`~source_hasFvar (source_instantiate1Lift e h (LENGTH t + LENGTH xs))`]
+
+`GradedDenoted S cval env
+ (source_projectionArgsLift t (LENGTH xs)
+ (source_instantiate1Lift e h (LENGTH t + LENGTH xs)))
+ phi
+ (source_consValues xs rho) <=>
+ GradedDenoted S cval env e phi
+ (source_consValues xs
+ (source_consValues (MAP (\a. interp S cval env a phi rho) t)
+ (vpush (interp S cval env h phi rho) rho)))`
+[DECODER TABLE TYPES DEBUG FAIL] Dynlink.Error (Dynlink.Library's_module_initializers_failed "Failure(\"seqapply: Length mismatch\")")
+Raised at Stdlib.failwith in file "stdlib.ml", line 29, characters 17-33
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from Source_projection_substitution_chain.SOURCE_PROJECTION_ARGS_LIFT_READING in file "/tmp/conleche-projection-substitution-chain-debug/source_projection_substitution_chain.ml", lines 26-61, characters 42-124
+Called from Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", line 167, characters 16-25
+Re-raised at Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", lines 169-171, characters 6-39
+Called from Dynlink_common.Make.load.(fun) in file "otherlibs/dynlink/dynlink_common.ml", line 356, characters 11-54
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Stdlib__Fun.protect in file "fun.ml", line 34, characters 8-15
+Re-raised at Stdlib__Fun.protect in file "fun.ml", line 39, characters 6-52
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Decoder_table_types_server.loop in file "/tmp/conleche-decoder-table-types/decoder_table_types_server.ml", line 15, characters 20-98
+
+[DECODER TABLE TYPES DEBUG READY]

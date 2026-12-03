@@ -1,0 +1,73 @@
+{
+  "recorded_utc": "2026-11-14T03:56:44.892803+00:00",
+  "status": "target_kernel_passed_full_audit_pending",
+  "modules": [
+    "Source_recursive_bounds",
+    "Source_recursive_telescope_bounds",
+    "Source_recursive_support_sum",
+    "Source_recursive_telescope_access"
+  ],
+  "theorems": [
+    "SOURCE_GUARD_BOUND_EQ",
+    "SOURCE_GUARD_BOUND_SMALL",
+    "SOURCE_SUPPORT_SUM_MEM",
+    "SOURCE_SUPPORT_SUM_LEFT",
+    "SOURCE_SUPPORT_SUM_RIGHT",
+    "SOURCE_SUPPORT_SUM_SMALL",
+    "SOURCE_SUPPORT_SUM_SUBSET",
+    "SOURCE_TELESCOPE_AGREE_REFL",
+    "SOURCE_TELESCOPE_AGREE_PUSH",
+    "SOURCE_TELESCOPE_AGREE_PUSH_RECURSIVE",
+    "SOURCE_ORDINARY_READINGS_HEAD",
+    "SOURCE_ORDINARY_READINGS_TAIL",
+    "SOURCE_TELESCOPE_BOUND_SMALL",
+    "SOURCE_TELESCOPE_BOUND_AGREE",
+    "SOURCE_SUPPORT_DECODER_LEFT",
+    "SOURCE_SUPPORT_DECODER_RIGHT",
+    "SOURCE_OCC_SUM_SUPPORT",
+    "SOURCE_TELESCOPE_BOUND_CONS_SUPPORT",
+    "SOURCE_TELESCOPE_SUPPORT"
+  ],
+  "new_theorem_count": 19,
+  "source_sha256": {
+    "hol-light/source_recursive_bounds.ml": "527a6c3be0fe6368ced2244efaea2e39b3b1e2a0a04e3763e4d86ba3d7ae8456",
+    "hol-light/source_recursive_telescope_bounds.ml": "a3936df3d7c94ba362705f31956bf2dde218bfe8fddecce5923ac13be64b6bf0",
+    "hol-light/source_recursive_support_sum.ml": "93b6ee19ee150a4d2cc92d27202b6aa39d4fe65bd37bf3c97362362a590aa005",
+    "hol-light/source_recursive_telescope_access.ml": "a01cc988322d7e89c8247791c262a818e03f23addbe43033a9235dc4ceb09f91"
+  },
+  "checked_objects": {
+    "source_recursive_bounds": {
+      ".ml": "527a6c3be0fe6368ced2244efaea2e39b3b1e2a0a04e3763e4d86ba3d7ae8456",
+      ".cmo": "8b402f9415120a7d521578a39c9538b7428ed17c306af96cdf9f1e32fb9a505a"
+    },
+    "source_recursive_telescope_bounds": {
+      ".ml": "a3936df3d7c94ba362705f31956bf2dde218bfe8fddecce5923ac13be64b6bf0",
+      ".cmo": "5453d659d531634187c479c4d51c4aa419cd4e94cd02c1238afa53c639b04775"
+    },
+    "source_recursive_support_sum": {
+      ".ml": "93b6ee19ee150a4d2cc92d27202b6aa39d4fe65bd37bf3c97362362a590aa005",
+      ".cmo": "9c18c6ae9c92fec4d1ee18af22409285c74b0e7615067518b271ad382412c147"
+    },
+    "source_recursive_telescope_access": {
+      ".ml": "a01cc988322d7e89c8247791c262a818e03f23addbe43033a9235dc4ceb09f91",
+      ".cmo": "5a8119c67f471ffaecb345eaa3f649c85b9f1089877070464622c23a16d8f7ca"
+    }
+  },
+  "target_log": "verification/logs/hol-recursive-telescope-support-target.log",
+  "target_log_sha256": "04e986ea645e59bcc4b60562955867cff2446707ffb9f1522a29815ab7df2227",
+  "attempt_log": "verification/logs/hol-recursive-target-build.log",
+  "target_command": "python3 /tmp/hol-recursive-check.py Source_recursive_fields Source_recursive_bounds Source_recursive_telescope_bounds Source_recursive_support_sum Source_recursive_telescope_access",
+  "retained_kernel_cutoff": "audited Source_ctor_eta_state inclusive; isolated FIFO child of /tmp/conleche-field-debug retained kernel",
+  "target_elapsed_seconds": 4.66,
+  "target_sampled_peak_kib": 90712,
+  "resource_guard": {
+    "child_rss_kib": 1048576,
+    "available_memory_floor_kib": 2097152,
+    "child_wall_seconds": 90
+  },
+  "upstream_commit": "e3fd221f1e43826653e210ff725fb2cc3e0d93f0",
+  "upstream_references": {
+    "ConLeche/Semantics/Inductives/TeleAcc.lean": "a0cd87224dc17deb526d6aaf6fc8f14b3aee0cfc55281cd2f4f1f689f94e1aaa"
+  },
+  "scope": "Uniform dependent-telescope occurrence support construction, following upstream TeleAcc. Guarded small bounds, disjoint tagged support unions, ordinary-slot agreement and binder shifts, actual recursive telescope bound always small and invariant under ordinary-slot agreement, and whole SpineFit support transport. Per-field accessibility, bound uniformity and ordinary readings remain explicit intermediate hypotheses that must be constructed from actual accepted positivity/U4. This does not yet establish accepted recursive block closure. No prior sources or runner edits."
+}

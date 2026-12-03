@@ -1,0 +1,44 @@
+{
+  "status": "SOURCE ONLY; uncompiled and unsealed",
+  "source": "hol-light/source_container_history_initial.ml",
+  "sha256": "6a16345d860681cd4d11bc1b4f58a94b925913dcc36a12b4edcba829ba00337d",
+  "planned_exports": [
+    {
+      "name": "SOURCE_CONTAINER_INITIAL_MODEL",
+      "statement_sha256": "0e952362d60a55e0ee81b027aa4f705dfe48d7455f212b0d4a849ab79e40d5c1",
+      "statement": "!ds S mode pins out.\n   SetTheory S /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR out ==>\n   EnvModel S(source_flattenEnv out)"
+    },
+    {
+      "name": "SOURCE_CONTAINER_INITIAL_KNOT",
+      "statement_sha256": "1b4e8aafa2a08597d74233a6ae211b7404f3047f00fb49d731759d09bb1d2388",
+      "statement": "!ds S mode pins out.\n   SetTheory S /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR out ==>\n   ?cval. !phi fuel checks. source_verifiedChecks checks ==>\n    source_callsSound S cval(source_flattenEnv out)phi(source_pureKnot checks fuel)"
+    },
+    {
+      "name": "SOURCE_CONTAINER_INITIAL_NO_FALSE",
+      "statement_sha256": "3d997716646f4d991d8c10d5e89032638ee190823fafba10e798cf205b4d411a",
+      "statement": "!ds S mode pins out ci.\n   SetTheory S /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR out /\\\n   MEM ci(env_consts(source_flattenEnv out)) /\\ cv_type(toConstantVal ci)=EConst falseName[] ==> F"
+    },
+    {
+      "name": "SOURCE_CONTAINER_INITIAL_MODEL_FROM_CORE",
+      "statement_sha256": "0d2fef3c24229703618c66e2b72e291114be718d8258acffb41a9a4568a205de",
+      "statement": "!C ds mode pins out.\n   SetTheoryCore(C:V set_core) /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR out ==>\n   EnvModel(ST_ops C)(source_flattenEnv out)"
+    },
+    {
+      "name": "SOURCE_CONTAINER_INITIAL_KNOT_FROM_CORE",
+      "statement_sha256": "7ec6a68583a66bd66bda602aa1a1a0951854dd595b61758c05ae2264499499d4",
+      "statement": "!C ds mode pins out.\n   SetTheoryCore(C:V set_core) /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR out ==>\n   ?cval. !phi fuel checks. source_verifiedChecks checks ==>\n    source_callsSound(ST_ops C)cval(source_flattenEnv out)phi(source_pureKnot checks fuel)"
+    },
+    {
+      "name": "SOURCE_CONTAINER_INITIAL_NO_FALSE_FROM_CORE",
+      "statement_sha256": "399c1da21aa395cabc1cee5b2d8f2193c33f8e0e1704f89439bd09bdcf8c082b",
+      "statement": "!C ds mode pins out ci.\n   SetTheoryCore(C:V set_core) /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR out /\\\n   MEM ci(env_consts(source_flattenEnv out)) /\\ cv_type(toConstantVal ci)=EConst falseName[] ==> F"
+    }
+  ],
+  "depends_on_new_full_fold_manifest": "verification/logs/hol-parser-actual-block-fold-drafts-v2.json",
+  "depends_on_manifest_sha256": "7e0ead15700ef3077b014eaac5bfcca0af56111f7bd1e7710978c7b633ca56fa",
+  "scope": "Conditional replacement SetTheoryCore interface to the actual sequential source checker model/services/no-False. Does not prove existence of the foundation core or cached/driver/parser refinement.",
+  "previous_manifest": {
+    "path": "verification/logs/hol-parser-replacement-core-fold-endpoints-draft-v1.json",
+    "sha256": "d3c78ae85c8b4f992eb9e779c9015002875ca7c9e8baa85a500ebf6af10806e1"
+  }
+}

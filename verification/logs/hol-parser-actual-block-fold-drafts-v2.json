@@ -1,0 +1,390 @@
+{
+  "recorded_utc": "2026-12-02T09:21:46.014801+00:00",
+  "status": "SOURCE-ONLY PLAN AND DRAFTS, NOT PROOF ACCEPTANCE",
+  "source_count": 14,
+  "planned_export_count": 16,
+  "sources": [
+    {
+      "source": "hol-light/source_rec_container_scope.ml",
+      "sha256": "12be97c428ca4e6cbd1e34f2268a622c38eab6bc7d60d30fca8069f8261d23f3",
+      "bytes": 2277,
+      "planned_exports": [
+        {
+          "theorem": "SOURCE_RECS_CONTAINER_EXPANSION_SCOPE",
+          "statement_sha256": "40889c2f6972eaec61e60ede2ed24ddfd17681f860937537647b0d88300c67a0",
+          "statement": "!rows find p i env blocks roots.\n   source_posExpansionScope env blocks roots /\\\n   source_formersFresh env(MAP FST rows) ==>\n   source_posExpansionScope(source_consBlockRecsT find p i rows env)blocks roots"
+        }
+      ],
+      "imports": [
+        "Con_leche",
+        "Source_noncontainer_retention",
+        "Source_rec_store",
+        "Source_rec_value_model"
+      ],
+      "status": "SOURCE ONLY; uncompiled, unsealed, and excluded from every retained warm parent"
+    },
+    {
+      "source": "hol-light/source_container_history_final_companions.ml",
+      "sha256": "f8d953ff64436f697aa3b4a75ed3b83ab91771329f099f82565db03bfe115731",
+      "bytes": 2803,
+      "planned_exports": [
+        {
+          "theorem": "SOURCE_CONTAINER_RECS_INSTALLED_COMPANIONS",
+          "statement_sha256": "737d618c211e4cfba9f7f65e62cf9e18944f0e7c4b3bf54f29deb90ff324f72f",
+          "statement": "!S env cval blocks rows find p i w.\n   source_lfpContainerSupportedState S env cval blocks /\\\n   source_lfpContainerStaticState S cval env blocks /\\\n   source_formersFresh env(MAP FST rows) /\\\n   GradedTransfer S cval env(source_recReadings rows i w cval)\n    (source_consBlockRecsT find p i rows env) ==>\n   source_lfpContainerSupportedState S(source_consBlockRecsT find p i rows env)\n    (source_recReadings rows i w cval)blocks /\\\n   source_lfpContainerStaticState S(source_recReadings rows i w cval)\n    (source_consBlockRecsT find p i rows env)blocks /\\\n   source_retainedNames cval env(source_recReadings rows i w cval)\n    (source_consBlockRecsT find p i rows env)"
+        }
+      ],
+      "imports": [
+        "Con_leche",
+        "Source_container_lfp_state",
+        "Source_container_static_state",
+        "Source_container_supported_transfer",
+        "Source_former_fold",
+        "Source_former_values",
+        "Source_rec_container_scope",
+        "Source_rec_value_lookup"
+      ],
+      "status": "SOURCE ONLY; uncompiled, unsealed, and excluded from every retained warm parent"
+    },
+    {
+      "source": "hol-light/source_container_history_generated_installed.ml",
+      "sha256": "10acea30eb04abb2653af0759e93425e05473665b3f060c614b248532b26d635",
+      "bytes": 6215,
+      "planned_exports": [
+        {
+          "theorem": "SOURCE_CONTAINER_GENERATED_INSTALLED_STATE",
+          "statement_sha256": "8c91f4527ad060bf8444ef4c75806f8f5b39f30a823cf47a6a5fcbc14a87f52a",
+          "statement": "!S priorval priorBlocks cval env blocks current mode fe p isRec q tys g np incoming gens rows recOf envR nested block find history hcalls hpins.\n   let rd=source_passReading q in let shape=source_passShape q in\n   SetTheory S /\\ source_containerHistoryInstalledState S env cval blocks /\\\n   source_checkFullFold hcalls hpins source_fullEmpty history=INR fe /\\\n   source_verifiedChecks mode /\\\n   env=source_consBlockCtors np(source_passCtors q)(source_flattenEnv(source_passEnv q)) /\\\n   source_lfpContainerReadingState S(source_flattenEnv fe)priorval priorBlocks /\\\n   source_lfpShapeCoverage priorBlocks /\\\n   blocks=APPEND priorBlocks[current] /\\ source_lfpNames current=source_memberNames(source_passShape q) /\\\n   source_checkBlockPass(source_core mode)fe p isRec=INR q /\\\n   source_nameNodup(source_memberNames p) /\\\n   source_blockLevelParams p /\\\n   source_classesNfs(source_core mode)env(source_passShape q)tys(source_passTable q)(source_passClasses q)=INR(source_genClasses g) /\\\n   source_resultMapM(source_classFormerTy env(source_passFormers q))(source_genClasses g)=INR(source_genFormerTys g) /\\\n   source_generationReady g /\\\n   source_genSlots g=source_readSlots(source_passReading q) /\\\n   source_classRecTysOk(source_core mode)env g(source_blockK(source_passShape q))(source_bs_recs(source_passShape q))\n     incoming(source_readClasses(source_passReading q))=INR gens /\\\n   source_classRecsRulesOk(source_core mode)env envR g recOf gens(source_readClasses(source_passReading q))=INR rows /\\\n   source_genRecCheck(source_core mode)env(source_passShape q)nested(source_passParams q)(source_passTable q)\n    (source_passReading q)(source_passClasses q)(source_passFormers q)block=INR rows /\\\n   (!phi prefix. source_goodFields S cval env phi(\\i. st_empty S)(source_readFields 0(source_genPrefix g)) /\\\n     source_spineFit S cval env phi(\\i. st_empty S)(source_readFields 0(source_genPrefix g))prefix ==>\n     source_fittedGraphKit S cval env blocks phi(\\i. st_empty S)g(source_passReading q)prefix) /\\\n   source_classesCtors(source_core mode)env shape tys rd(source_genClasses g)0(source_genClasses g)=INR(source_genCtors g) /\\\n   source_nameNodup(MAP(\\ca. cv_name(FST ca))(source_allCtors p)) /\\\n   find=Env_find env /\\\n   np=source_bs_nP shape /\\\n   recOf=source_classRecOf(source_readClasses rd)gens /\\\n   envR=source_classFeR shape(source_genClasses g)gens(source_readClasses rd)env /\\\n   source_genNumParams g=source_bs_nP shape /\\\n   source_genParams g=source_passParams q ==>\n   source_containerHistoryInstalledState S(source_consBlockRecsT find shape 0 rows env)\n    (source_graphRecReadings S cval env blocks g rd rows)blocks /\\\n   GradedTransfer S cval env(source_graphRecReadings S cval env blocks g rd rows)\n    (source_consBlockRecsT find shape 0 rows env) /\\\n   source_retainedNames cval env(source_graphRecReadings S cval env blocks g rd rows)\n    (source_consBlockRecsT find shape 0 rows env)"
+        }
+      ],
+      "imports": [
+        "Con_leche",
+        "Source_container_history_final_companions",
+        "Source_container_history_final_static",
+        "Source_container_history_installed_state",
+        "Source_container_installed_history_state",
+        "Source_container_static_state",
+        "Source_former_fold",
+        "Source_former_values",
+        "Source_graph_rec_assignment",
+        "Source_rec_names_accepted",
+        "Source_resolution_lookup_growth"
+      ],
+      "status": "SOURCE ONLY; uncompiled, unsealed, and excluded from every retained warm parent"
+    },
+    {
+      "source": "hol-light/source_container_history_pass_checking_transfer.ml",
+      "sha256": "672f8c092cf8f1354d2d2f562dd3de2da47f4585d132688990d3fa5b8f62354e",
+      "bytes": 5243,
+      "planned_exports": [
+        {
+          "theorem": "SOURCE_CONTAINER_PASS_CHECKING_TRANSFER",
+          "statement_sha256": "9bf00bc5fefc649d5438d206519dbc4fd8b80823d183412e422c6a04122fee95",
+          "statement": "!S priorval ds pins base p mode q blocks ctx hs outs st.\n   let normalEnv=source_flattenEnv(source_passEnv q) in\n   let normalval=source_recordedFormerReadings S priorval(source_flattenEnv base)ctx\n     source_positiveIndexLevels(source_passShape q)outs(source_passFormers q) in\n   let genEnv=source_consBlockCtors(source_bs_nP(source_passShape q))(source_passCtors q)normalEnv in\n   let next=source_recordedCtorReadings S priorval(source_flattenEnv base)normalval normalEnv\n     ctx source_positiveIndexLevels(source_passShape q)outs in\n   SetTheory S /\\ source_containerHistoryInstalledState S(source_flattenEnv base)priorval blocks /\\\n   source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR base /\\\n   source_checkBlockPass(source_core mode)base p(source_blockRawRec p)=INR q /\\\n   source_blockLevelParams p /\\ source_nameNodup(source_memberNames p) /\\\n   source_nameNodup(MAP(\\c. cv_name(FST c))(source_allCtors p)) /\\\n   source_blockNestCtx(source_passShape q)(source_passFormers q)(Env_find normalEnv)=INR(ctx,hs) /\\\n   source_nestUniform ctx(source_passCtors q)=INR T /\\\n   source_nestRoot(source_core mode)normalEnv ctx hs(source_passCtors q)source_emptyNestState=INR(outs,st) /\\\n   source_checkAbsCtorSortsAll(source_core mode)normalEnv ctx(source_passCtors q)outs=INR T ==>\n   source_containerAvailableHistoryState S normalval normalEnv /\\\n   GradedTransfer S normalval normalEnv next genEnv"
+        }
+      ],
+      "imports": [
+        "Con_leche",
+        "Source_block_pass_positivity",
+        "Source_container_history_accepted_stored_lfp",
+        "Source_container_history_installed_state",
+        "Source_container_history_recursive_ctor_model",
+        "Source_container_history_recursive_formers",
+        "Source_container_history_services",
+        "Source_container_history_state",
+        "Source_container_static_state",
+        "Source_eta_names_block",
+        "Source_recorded_lfp_signature"
+      ],
+      "status": "SOURCE ONLY; uncompiled, unsealed, and excluded from every retained warm parent"
+    },
+    {
+      "source": "hol-light/source_container_history_actual_recursor_state.ml",
+      "sha256": "a70adbc8097cfaf7a15729396daecfc6269ef76d2a1b7484a8ffccdd77ee6981",
+      "bytes": 13425,
+      "planned_exports": [
+        {
+          "theorem": "SOURCE_CONTAINER_HISTORY_ACTUAL_RECURSOR_STATE",
+          "statement_sha256": "ac209fe77cfee394f33d75030abf369cba391315e2ffefd4f25c3e194524ab63",
+          "statement": "!S priorval ds pins base p mode q blocks nested block generated.\n   source_genRecCheck(source_core mode)(source_consBlockCtors(source_bs_nP(source_passShape q))(source_passCtors q)(source_flattenEnv(source_passEnv q)))(source_passShape q)nested(source_passParams q)(source_passTable q)(source_passReading q)(source_passClasses q)(source_passFormers q)block=INR generated /\\\n   SetTheory S /\\ source_containerHistoryInstalledState S(source_flattenEnv base)priorval blocks /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR base /\\\n   source_checkBlockPass(source_core mode)base p(source_blockRawRec p)=INR q /\\\n   source_blockLevelParams p /\\ source_nameNodup(source_memberNames p) /\\\n   source_nameNodup(MAP(\\c. cv_name(FST c))(source_allCtors p)) ==>\n   ?ctx hs outs st g stream gens.\n    (source_blockRawRec p <=> source_blockRawRec(source_passShape q)) /\\\n    source_blockNestCtx(source_passShape q)(source_passFormers q)(Env_find(source_flattenEnv(source_passEnv q)))=INR(ctx,hs) /\\\n    source_nestUniform ctx(source_passCtors q)=INR T /\\\n    source_nestRoot(source_core mode)(source_flattenEnv(source_passEnv q))ctx hs(source_passCtors q)source_emptyNestState=INR(outs,st) /\\\n    source_checkAbsCtorSortsAll(source_core mode)(source_flattenEnv(source_passEnv q))ctx(source_passCtors q)outs=INR T /\\\n    source_passKinds q=MAP(MAP FST)outs /\\ source_passNormals q=MAP(MAP SND)outs /\\\n    source_containerHistoryInstalledState S\n     (source_consBlockCtors(source_bs_nP(source_passShape q))(source_passCtors q)(source_flattenEnv(source_passEnv q)))\n     (source_recordedCtorReadings S priorval(source_flattenEnv base)\n      (source_recordedFormerReadings S priorval(source_flattenEnv base)ctx source_positiveIndexLevels(source_passShape q)outs(source_passFormers q))\n      (source_flattenEnv(source_passEnv q))ctx source_positiveIndexLevels(source_passShape q)outs)\n     (APPEND blocks[source_recordedLfpData S priorval(source_flattenEnv base)ctx source_positiveIndexLevels(source_passShape q)outs]) /\\\n    source_lfpCtorValueCoverage S(source_recordedCtorReadings S priorval(source_flattenEnv base)(source_recordedFormerReadings S priorval(source_flattenEnv base)ctx source_positiveIndexLevels(source_passShape q)outs(source_passFormers q))(source_flattenEnv(source_passEnv q))ctx source_positiveIndexLevels(source_passShape q)outs)(source_consBlockCtors(source_bs_nP(source_passShape q))(source_passCtors q)(source_flattenEnv(source_passEnv q)))(APPEND blocks[source_recordedLfpData S priorval(source_flattenEnv base)ctx source_positiveIndexLevels(source_passShape q)outs]) /\\\n    source_lfpPositiveIndexCoverage(APPEND blocks[source_recordedLfpData S priorval(source_flattenEnv base)ctx source_positiveIndexLevels(source_passShape q)outs]) /\\ source_lfpInjectionCoverage S(APPEND blocks[source_recordedLfpData S priorval(source_flattenEnv base)ctx source_positiveIndexLevels(source_passShape q)outs]) /\\\n    source_classesNfs (source_core mode) (source_consBlockCtors(source_bs_nP(source_passShape q))(source_passCtors q)(source_flattenEnv(source_passEnv q)))(source_passShape q)(MAP cv_type(source_passFormers q))(source_passTable q)\n     (source_passClasses q)=INR(source_genClasses g) /\\\n    source_classesCtors (source_core mode) (source_consBlockCtors(source_bs_nP(source_passShape q))(source_passCtors q)(source_flattenEnv(source_passEnv q)))(source_passShape q)(MAP cv_type(source_passFormers q))(source_passReading q)\n     (source_genClasses g)0(source_genClasses g)=INR(source_genCtors g) /\\\n    source_resultMapM(source_classFormerTy (source_consBlockCtors(source_bs_nP(source_passShape q))(source_passCtors q)(source_flattenEnv(source_passEnv q)))(source_passFormers q))(source_genClasses g)=INR(source_genFormerTys g) /\\\n    source_generationReady g /\\\n    ALL(source_keyFunctional(\\x. cv_name(source_ctorVal x)))(source_genCtors g) /\\\n    source_genNumParams g=source_bs_nP(source_passShape q) /\\ source_genParams g=source_passParams q /\\\n    source_genSlots g=source_readSlots(source_passReading q) /\\\n    source_genElim g=source_structElimLevel(source_bs_elim(source_passShape q))(source_bs_large(source_passShape q)) /\\\n    source_classRecTysOk (source_core mode) (source_consBlockCtors(source_bs_nP(source_passShape q))(source_passCtors q)(source_flattenEnv(source_passEnv q))) g(source_blockK(source_passShape q))(source_bs_recs(source_passShape q))\n      stream(source_readClasses(source_passReading q))=INR gens /\\\n    source_classRecsRulesOk (source_core mode) (source_consBlockCtors(source_bs_nP(source_passShape q))(source_passCtors q)(source_flattenEnv(source_passEnv q)))(source_classFeR(source_passShape q)(source_genClasses g)gens\n      (source_readClasses(source_passReading q))(source_consBlockCtors(source_bs_nP(source_passShape q))(source_passCtors q)(source_flattenEnv(source_passEnv q))))g\n      (source_classRecOf(source_readClasses(source_passReading q))gens)gens(source_readClasses(source_passReading q))=INR generated\n    /\\ (!phi baseRho prefix.\n      let cval=source_recordedFormerReadings S priorval(source_flattenEnv base)ctx source_positiveIndexLevels(source_passShape q)outs(source_passFormers q) in\n      let next=source_recordedCtorReadings S priorval(source_flattenEnv base)cval(source_flattenEnv(source_passEnv q))ctx source_positiveIndexLevels(source_passShape q)outs in\n      let genEnv=source_consBlockCtors(source_bs_nP(source_passShape q))(source_passCtors q)(source_flattenEnv(source_passEnv q)) in\n      let current=source_recordedLfpData S priorval(source_flattenEnv base)ctx source_positiveIndexLevels(source_passShape q)outs in\n      let rd=source_passReading q in\n      source_goodFields S next genEnv phi baseRho(source_readFields 0(source_genPrefix g)) /\\\n      source_spineFit S next genEnv phi baseRho(source_readFields 0(source_genPrefix g))prefix ==>\n      source_fittedGraphKit S next genEnv(APPEND blocks[current])phi baseRho g rd prefix)\n    /\\ (let normalEnv=source_flattenEnv(source_passEnv q) in\n        let normalval=source_recordedFormerReadings S priorval(source_flattenEnv base)ctx\n          source_positiveIndexLevels(source_passShape q)outs(source_passFormers q) in\n        let next=source_recordedCtorReadings S priorval(source_flattenEnv base)normalval normalEnv\n          ctx source_positiveIndexLevels(source_passShape q)outs in\n        let genEnv=source_consBlockCtors(source_bs_nP(source_passShape q))(source_passCtors q)normalEnv in\n        let current=source_recordedLfpData S priorval(source_flattenEnv base)ctx\n          source_positiveIndexLevels(source_passShape q)outs in\n        let finalEnv=source_consBlockRecsT(Env_find genEnv)(source_passShape q)0 generated genEnv in\n        let finalval=source_graphRecReadings S next genEnv(APPEND blocks[current])g(source_passReading q)generated in\n        source_containerHistoryInstalledState S finalEnv finalval(APPEND blocks[current]) /\\\n        source_containerAvailableHistoryState S normalval normalEnv /\\\n        GradedTransfer S normalval normalEnv finalval finalEnv /\\\n        source_retainedNames next genEnv finalval finalEnv /\\ MEM current(APPEND blocks[current]))"
+        }
+      ],
+      "imports": [
+        "Con_leche",
+        "Source_accepted_candidate",
+        "Source_basis_grading",
+        "Source_container_history_actual_graph_kit",
+        "Source_container_history_generated_installed",
+        "Source_container_history_installed_state",
+        "Source_container_history_pass_checking_transfer",
+        "Source_container_lfp_state",
+        "Source_container_static_state",
+        "Source_declaration_checks",
+        "Source_eta_names_block",
+        "Source_recorded_lfp_data",
+        "Source_stored_lfp_data"
+      ],
+      "status": "SOURCE ONLY; uncompiled, unsealed, and excluded from every retained warm parent"
+    },
+    {
+      "source": "hol-light/source_projection_available_entry.ml",
+      "sha256": "ec608e91dcdad149be9499e27ef5d472001c144784af934bad0b6647ce42c190",
+      "bytes": 6490,
+      "planned_exports": [
+        {
+          "theorem": "SOURCE_AVAILABLE_NATIVE_PROJECTION_ENTRY",
+          "statement_sha256": "0458ba18f440992e660c97f1110d78950524559dc7c18a0cf0847fc52a070d4d",
+          "statement": "!S D checkval checkEnv cval env mode support n lps np ni s prop large cv nf cvTa checked\n    m fcv caps cn entry bodies i.\n   SetTheory S /\\ source_containerAvailableHistoryState S checkval checkEnv /\\ source_verifiedChecks mode /\\\n   GradedTransfer S checkval checkEnv cval env /\\\n   source_checkSumCtor(source_core mode)support checkEnv n lps np ni s prop large cv nf cvTa=INR checked /\\\n   source_lfpFormerRecord S D env cval /\\ source_lfpInjectionLaw S D /\\\n   source_nthOption(source_lfpNames D)m=SOME n /\\ Env_find env n=SOME(CIIndAll fcv caps) /\\\n   caps_ctors caps=[cn] /\\ Env_find env cn=SOME(CICtor cv np nf) /\\\n   source_lfpConstructorDomains S D env /\\ source_lfpTableShape D /\\ source_lfpCtorSyntax D env /\\\n   source_lfpCtorParameters S D cval env /\\\n   source_retainedNames(source_lfpFrozenValues D)(source_lfpFrozenEnv D)cval env /\\\n   source_lfpIndices D m=[] /\\\n   source_pe_levelparams entry=source_lfpLparams D /\\ source_pe_numparams entry=np /\\\n   source_pe_structsort entry=s /\\ (prop <=> uc_equiv s LZero=SOME T) /\\\n   (!psi. source_lfpLevel D psi=Level_eval psi s) /\\\n   source_structProjBodies n np nf(cv_type cv)=SOME bodies /\\ i<nf /\\\n   source_pe_fieldsort entry=source_getDefault(source_structProjGuards(cv_type cv)np nf(SND checked))i LZero /\\\n   source_pe_body entry=source_getDefault bodies i(EBVar 0) /\\\n   source_exprParams(source_pe_levelparams entry)(source_pe_body entry) /\\\n   (!j. j<i ==> ?prior. Env_findProj env n j=SOME prior) ==>\n   source_typeEntryLaw S cval env n i entry"
+        }
+      ],
+      "imports": [
+        "Con_leche",
+        "Source_container_history_services",
+        "Source_projection_checked_body",
+        "Source_projection_checked_parts",
+        "Source_projection_native_static",
+        "Source_projection_native_witness",
+        "Source_table_type_laws"
+      ],
+      "status": "SOURCE ONLY; uncompiled, unsealed, and excluded from every retained warm parent"
+    },
+    {
+      "source": "hol-light/source_projection_available_table_types.ml",
+      "sha256": "11c1d230079343f85793e1e76c6140a966c261b7f3dac22ffc5b95fd1d24137f",
+      "bytes": 5960,
+      "planned_exports": [
+        {
+          "theorem": "SOURCE_AVAILABLE_STRUCT_PROJ_TABLE_TYPES_NATIVE",
+          "statement_sha256": "469c8976b75639393f9e46a39ca1b26f249851219b2117870a3fef4420bce00d",
+          "statement": "!S D checkval checkEnv cval mode support n lps np ni s prop large cv nf cvTa checked\n    m fcv caps cn fe out.\n   SetTheory S /\\ source_containerAvailableHistoryState S checkval checkEnv /\\ source_verifiedChecks mode /\\\n   GradedTransfer S checkval checkEnv cval(source_flattenEnv fe) /\\\n   source_checkSumCtor(source_core mode)support checkEnv n lps np ni s prop large cv nf cvTa=INR checked /\\\n   source_lfpFormerRecord S D(source_flattenEnv fe)cval /\\ source_lfpInjectionLaw S D /\\\n   source_nthOption(source_lfpNames D)m=SOME n /\\\n   Env_find(source_flattenEnv fe)n=SOME(CIIndAll fcv caps) /\\ caps_ctors caps=[cn] /\\\n   Env_find(source_flattenEnv fe)cn=SOME(CICtor cv np nf) /\\\n   source_lfpConstructorDomains S D(source_flattenEnv fe) /\\ source_lfpTableShape D /\\\n   source_lfpCtorSyntax D(source_flattenEnv fe) /\\ source_lfpCtorParameters S D cval(source_flattenEnv fe) /\\\n   source_retainedNames(source_lfpFrozenValues D)(source_lfpFrozenEnv D)cval(source_flattenEnv fe) /\\\n   source_lfpIndices D m=[] /\\ lps=source_lfpLparams D /\\\n   (prop <=> uc_equiv s LZero=SOME T) /\\ (!psi. source_lfpLevel D psi=Level_eval psi s) /\\\n   source_projectionTypes S cval(source_flattenEnv fe) /\\\n   source_checkStructProjTable n cn lps np nf s\n    (source_structProjGuards(cv_type cv)np nf(SND checked))cv fe=INR out ==>\n   source_projectionTypes S cval(source_flattenEnv out)"
+        }
+      ],
+      "imports": [
+        "Con_leche",
+        "Source_basis_grading",
+        "Source_inference",
+        "Source_projection_available_entry",
+        "Source_projection_install",
+        "Source_projection_table_native",
+        "Source_table_field_laws",
+        "Source_table_graded_transfer",
+        "Source_table_records",
+        "Source_table_scope",
+        "Source_table_type_laws"
+      ],
+      "status": "SOURCE ONLY; uncompiled, unsealed, and excluded from every retained warm parent"
+    },
+    {
+      "source": "hol-light/source_projection_available_pass_table_types.ml",
+      "sha256": "100dcb61c0807c355d3bff2429f0cb709b90908cff1aeca8d8b3684828508c1d",
+      "bytes": 4837,
+      "planned_exports": [
+        {
+          "theorem": "SOURCE_AVAILABLE_PASS_TABLE_STEP_TYPES_NATIVE",
+          "statement_sha256": "9b0d1864fef2f813997121d8dc3650e35caf02f1d802937b78bfc3c57122c731",
+          "statement": "!S D priorval base checkval cval mode p isRec q ctx hs iws outs ms ctors sortss fe out.\n   SetTheory S /\\ source_containerAvailableHistoryState S checkval(source_flattenEnv(source_passEnv q)) /\\\n   source_verifiedChecks mode /\\\n   GradedTransfer S checkval(source_flattenEnv(source_passEnv q))cval(source_flattenEnv fe) /\\\n   source_checkBlockPass(source_core mode)base p isRec=INR q /\\ source_nameNodup(source_memberNames p) /\\\n   source_nameNodup(MAP(\\c. cv_name(FST c))(source_allCtors p)) /\\\n   source_blockNestCtx(source_passShape q)(source_passFormers q)\n    (Env_find(source_flattenEnv(source_passEnv q)))=INR(ctx,hs) /\\\n   D=source_recordedLfpData S priorval(source_flattenEnv base)ctx iws(source_passShape q)outs /\\\n   MEM(ms,ctors,sortss)(source_zip(source_bs_members(source_passShape q))\n      (source_zip(source_passCtors q)(source_passSorts q))) /\\\n   source_lfpFormerRecord S D(source_flattenEnv fe)cval /\\ source_lfpInjectionLaw S D /\\\n   source_lfpConstructorDomains S D(source_flattenEnv fe) /\\ source_lfpTableShape D /\\\n   source_lfpCtorSyntax D(source_flattenEnv fe) /\\ source_lfpCtorParameters S D cval(source_flattenEnv fe) /\\\n   source_retainedNames(source_lfpFrozenValues D)(source_lfpFrozenEnv D)cval(source_flattenEnv fe) /\\\n   source_lookupGrowth\n    (source_consBlockCtors(source_bs_nP(source_passShape q))(source_passCtors q)(source_flattenEnv(source_passEnv q)))\n    (source_flattenEnv fe) /\\\n   source_projectionTypes S cval(source_flattenEnv fe) /\\\n   source_tableStep(source_passShape q)ms ctors sortss fe=INR out ==>\n   source_projectionTypes S cval(source_flattenEnv out)"
+        }
+      ],
+      "imports": [
+        "Con_leche",
+        "Source_nat_growth",
+        "Source_projection_available_table_types",
+        "Source_projection_pass_row_metadata",
+        "Source_projection_table_step",
+        "Source_resolution_lookup_growth"
+      ],
+      "status": "SOURCE ONLY; uncompiled, unsealed, and excluded from every retained warm parent"
+    },
+    {
+      "source": "hol-light/source_projection_available_block_table_types.ml",
+      "sha256": "45946c15b64714528156bac069ebe4b59fb440d42235ed81b79772ecdcc1f34c",
+      "bytes": 5885,
+      "planned_exports": [
+        {
+          "theorem": "SOURCE_AVAILABLE_PASS_BLOCK_TABLE_TYPES_NATIVE",
+          "statement_sha256": "38990f9ca4f5635fccbb40eb6ab8f2165a8b2a6cbcd305b98627202052a6e1f7",
+          "statement": "!entries S D priorval base checkval cval mode p isRec q ctx hs iws outs fe out.\n   SetTheory S /\\ source_containerAvailableHistoryState S checkval(source_flattenEnv(source_passEnv q)) /\\\n   source_verifiedChecks mode /\\\n   GradedTransfer S checkval(source_flattenEnv(source_passEnv q))cval(source_flattenEnv fe) /\\\n   source_checkBlockPass(source_core mode)base p isRec=INR q /\\ source_nameNodup(source_memberNames p) /\\\n   source_nameNodup(MAP(\\c. cv_name(FST c))(source_allCtors p)) /\\\n   source_blockNestCtx(source_passShape q)(source_passFormers q)\n    (Env_find(source_flattenEnv(source_passEnv q)))=INR(ctx,hs) /\\\n   D=source_recordedLfpData S priorval(source_flattenEnv base)ctx iws(source_passShape q)outs /\\\n   ALL(\\entry. MEM entry(source_zip(source_bs_members(source_passShape q))\n      (source_zip(source_passCtors q)(source_passSorts q))))entries /\\\n   source_lfpFormerRecord S D(source_flattenEnv fe)cval /\\ source_lfpInjectionLaw S D /\\\n   source_lfpConstructorDomains S D(source_flattenEnv fe) /\\ source_lfpTableShape D /\\\n   source_lfpCtorSyntax D(source_flattenEnv fe) /\\ source_lfpCtorParameters S D cval(source_flattenEnv fe) /\\\n   source_retainedNames(source_lfpFrozenValues D)(source_lfpFrozenEnv D)cval(source_flattenEnv fe) /\\\n   source_lookupGrowth\n    (source_consBlockCtors(source_bs_nP(source_passShape q))(source_passCtors q)(source_flattenEnv(source_passEnv q)))\n    (source_flattenEnv fe) /\\\n   source_projectionTypes S cval(source_flattenEnv fe) /\\\n   source_checkBlockTables(source_passShape q)entries fe=INR out ==>\n   source_projectionTypes S cval(source_flattenEnv out)"
+        }
+      ],
+      "imports": [
+        "Con_leche",
+        "Source_basis_grading",
+        "Source_block_table_invariant",
+        "Source_lambda",
+        "Source_nat_growth",
+        "Source_projection_available_pass_table_types",
+        "Source_projection_install",
+        "Source_projection_table_step",
+        "Source_resolution_lookup_growth"
+      ],
+      "status": "SOURCE ONLY; uncompiled, unsealed, and excluded from every retained warm parent"
+    },
+    {
+      "source": "hol-light/source_projection_available_block_history.ml",
+      "sha256": "c126fb8983f665226cbe36386f86148a46fa8b3cc8ccbb3f05ccf8b0e479f194",
+      "bytes": 5998,
+      "planned_exports": [
+        {
+          "theorem": "SOURCE_AVAILABLE_ACCEPTED_BLOCK_TABLE_HISTORY",
+          "statement_sha256": "724ffd401a8ce8195ec1ff48f94dc3f5be4c57e0154ed5997a5e01590eb65538",
+          "statement": "!S D priorval normalval checkval cval mode pins ds base p isRec q ctx hs iws outs st blocks fe out.\n   SetTheory S /\\ source_containerHistoryInstalledState S(source_flattenEnv fe)cval blocks /\\ MEM D blocks /\\\n   source_containerAvailableHistoryState S checkval(source_flattenEnv(source_passEnv q)) /\\ source_verifiedChecks mode /\\\n   GradedTransfer S checkval(source_flattenEnv(source_passEnv q))cval(source_flattenEnv fe) /\\\n   source_checkBlockPass(source_core mode)base p isRec=INR q /\\\n   source_nameNodup(source_memberNames p) /\\ source_blockLevelParams p /\\\n   source_nameNodup(MAP(\\c. cv_name(FST c))(source_allCtors p)) /\\\n   source_blockNestCtx(source_passShape q)(source_passFormers q)\n    (Env_find(source_flattenEnv(source_passEnv q)))=INR(ctx,hs) /\\\n   source_nestRoot(source_core mode)(source_flattenEnv(source_passEnv q))ctx hs(source_passCtors q)\n    source_emptyNestState=INR(outs,st) /\\\n   D=source_recordedLfpData S priorval(source_flattenEnv base)ctx iws(source_passShape q)outs /\\\n   source_retainedNames\n    (source_recordedCtorReadings S priorval(source_flattenEnv base)normalval\n      (source_flattenEnv(source_passEnv q))ctx iws(source_passShape q)outs)\n    (source_consBlockCtors(source_bs_nP(source_passShape q))(source_passCtors q)\n      (source_flattenEnv(source_passEnv q)))cval(source_flattenEnv fe) /\\\n   source_checkBlockTables(source_passShape q)\n    (source_zip(source_bs_members(source_passShape q))(source_zip(source_passCtors q)(source_passSorts q)))fe=INR out /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR out ==>\n   source_containerHistoryInstalledState S(source_flattenEnv out)cval blocks"
+        }
+      ],
+      "imports": [
+        "Con_leche",
+        "Source_container_history_installed_state",
+        "Source_container_history_state",
+        "Source_declaration_checks",
+        "Source_full_scope",
+        "Source_full_table_names",
+        "Source_nat_growth",
+        "Source_projection_available_block_table_types",
+        "Source_projection_installed_datum",
+        "Source_projection_pass_table_fields",
+        "Source_projection_table_history",
+        "Source_resolution_reading",
+        "Source_structure_invariant"
+      ],
+      "status": "SOURCE ONLY; uncompiled, unsealed, and excluded from every retained warm parent"
+    },
+    {
+      "source": "hol-light/source_container_history_actual_block_tail.ml",
+      "sha256": "9589246dbe6b8fe8b3b0b04c7f884bed1d46d156366c92ad1897468adef1937f",
+      "bytes": 6363,
+      "planned_exports": [
+        {
+          "theorem": "SOURCE_CONTAINER_HISTORY_ACTUAL_BLOCK_TAIL",
+          "statement_sha256": "8d32e201e4a723979c5527e54e543146eb01a524d022e103c5fefe1cf41fecc0",
+          "statement": "!S priorval ds after pins base p mode q blocks block np out.\n   SetTheory S /\\ source_containerHistoryInstalledState S(source_flattenEnv base)priorval blocks /\\\n   source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR base /\\\n   source_blockShape np block=SOME p /\\\n   source_checkBlockPass(source_core mode)base p(source_blockRawRec p)=INR q /\\\n   source_nameNodup(source_memberNames p) /\\\n   source_nameNodup(MAP(\\c. cv_name(FST c))(source_allCtors p)) /\\\n   source_checkBlockTail(source_core mode)block q=INR out /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty after=INR out ==>\n   ?next nextBlocks. source_containerHistoryInstalledState S(source_flattenEnv out)next nextBlocks"
+        },
+        {
+          "theorem": "SOURCE_CONTAINER_HISTORY_ACTUAL_BLOCK",
+          "statement_sha256": "83ce31bd7a2764ff588c5c10600646841d1b41939ec7fa3514ec972f1e55929d",
+          "statement": "!S priorval ds after pins base p mode blocks block np out.\n   SetTheory S /\\ source_containerHistoryInstalledState S(source_flattenEnv base)priorval blocks /\\\n   source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR base /\\\n   source_blockShape np block=SOME p /\\ source_checkBlock(source_core mode)base block p=INR out /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty after=INR out ==>\n   ?next nextBlocks. source_containerHistoryInstalledState S(source_flattenEnv out)next nextBlocks"
+        }
+      ],
+      "imports": [
+        "Con_leche",
+        "Source_block_metadata",
+        "Source_block_tail",
+        "Source_container_history_actual_recursor_state",
+        "Source_full_dispatch",
+        "Source_projection_available_block_history",
+        "Source_rec_store",
+        "Source_recognized_levels",
+        "Source_table_records"
+      ],
+      "status": "SOURCE ONLY; uncompiled, unsealed, and excluded from every retained warm parent"
+    },
+    {
+      "source": "hol-light/source_container_history_full_inductive.ml",
+      "sha256": "c22baea74bd4ccaee0dd12e996a11fbe1bcf2735bce59c5754bb974adebb594f",
+      "bytes": 2776,
+      "planned_exports": [
+        {
+          "theorem": "SOURCE_CONTAINER_HISTORY_FULL_INDUCTIVE",
+          "statement_sha256": "2b35b7c0cdb6c024a5299b1f2fa8e6430eab1978f8fbb4a15e0055f18806efa8",
+          "statement": "!S cval fe out mode pins block np ds blocks.\n   SetTheory S /\\ source_containerHistoryInstalledState S(source_flattenEnv fe)cval blocks /\\\n   source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR fe /\\\n   source_checkFullDecl(source_core mode)pins fe(DeclInd block np)=INR out ==>\n   ?next nextBlocks. source_containerHistoryInstalledState S(source_flattenEnv out)next nextBlocks"
+        }
+      ],
+      "imports": [
+        "Con_leche",
+        "Source_container_history_actual_block_tail",
+        "Source_container_history_full_basis",
+        "Source_full_dispatch",
+        "Source_inference"
+      ],
+      "status": "SOURCE ONLY; uncompiled, unsealed, and excluded from every retained warm parent"
+    },
+    {
+      "source": "hol-light/source_container_history_full_declaration.ml",
+      "sha256": "c4636e96220f289f86a48009653451927d490246e49cb87a45b98fea5a152284",
+      "bytes": 1692,
+      "planned_exports": [
+        {
+          "theorem": "SOURCE_CONTAINER_HISTORY_FULL_DECLARATION",
+          "statement_sha256": "54ab15394b5d05f46b847b8fd8e92e5bc79356edfaf46b4ea717d74c0a0d930e",
+          "statement": "!decl S cval fe out mode pins ds blocks.\n   SetTheory S /\\ source_containerHistoryInstalledState S(source_flattenEnv fe)cval blocks /\\\n   source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR fe /\\\n   source_checkFullDecl(source_core mode)pins fe decl=INR out ==>\n   ?next nextBlocks. source_containerHistoryInstalledState S(source_flattenEnv out)next nextBlocks"
+        }
+      ],
+      "imports": [
+        "Con_leche",
+        "Source_container_history_full_axiom",
+        "Source_container_history_full_basis",
+        "Source_container_history_full_inductive",
+        "Source_container_history_full_values"
+      ],
+      "status": "SOURCE ONLY; uncompiled, unsealed, and excluded from every retained warm parent"
+    },
+    {
+      "source": "hol-light/source_container_history_full_fold.ml",
+      "sha256": "877af940f4a9803157677801124e361ef558d36d8bc2c14ea32697cdd213b0d4",
+      "bytes": 3641,
+      "planned_exports": [
+        {
+          "theorem": "SOURCE_CONTAINER_HISTORY_FULL_FOLD_EXTENSION",
+          "statement_sha256": "1c2be5529d9790dff509a90be9070e4642346bfb3e8e53d3b7263407011b21aa",
+          "statement": "!tail S mode pins prefix fe cval blocks out.\n   SetTheory S /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty prefix=INR fe /\\\n   source_containerHistoryInstalledState S(source_flattenEnv fe)cval blocks /\\\n   source_checkFullFold(source_core mode)pins fe tail=INR out ==>\n   ?next nextBlocks. source_containerHistoryInstalledState S(source_flattenEnv out)next nextBlocks"
+        },
+        {
+          "theorem": "SOURCE_CONTAINER_HISTORY_FULL_FOLD",
+          "statement_sha256": "bc4a8ed75d15a9a839105212e152fc5fe359039a3f3e80a0333ce0b83e523be5",
+          "statement": "!S mode pins ds out.\n   SetTheory S /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR out ==>\n   ?cval blocks. source_containerHistoryInstalledState S(source_flattenEnv out)cval blocks"
+        }
+      ],
+      "imports": [
+        "Con_leche",
+        "Source_builtin_initial",
+        "Source_container_history_full_declaration",
+        "Source_container_history_installed_state",
+        "Source_full_dispatch",
+        "Source_inference",
+        "Source_lambda",
+        "Source_table_records"
+      ],
+      "status": "SOURCE ONLY; uncompiled, unsealed, and excluded from every retained warm parent"
+    }
+  ],
+  "checks": [
+    "All direct named SOURCE theorem/definition references resolve to explicitly opened modules or this module (text inspection only).",
+    "Balanced source parentheses, brackets and quotation delimiters (text inspection only).",
+    "No axiom, theorem fabrication or admission syntax found.",
+    "No compiler, HOL child, parent mutation or resource guard change performed."
+  ],
+  "available_history_mismatch": {
+    "finding": "Actual temporary former installation produces source_containerAvailableHistoryState. The old table entry chain requires the stronger full history state, which has not been derived there.",
+    "repair": "Five separately named variants consume available history and derive the same core callsSound service internally. The actual pass-checking transfer draft derives available history and concrete normal-to-constructor GradedTransfer.",
+    "originals_preserved": "Original sealed native entry, reviewed table-types repair, sixteen older table/history drafts, and both earlier semantic/repair reviews remain byte-identical.",
+    "variant_manifest": "hol-parser-projection-available-variants-draft-v1.json",
+    "variant_manifest_sha256": "7cace6824c5cfef244d5256aff2ca07edc260aff85f7ec326075e52220dfbf67"
+  },
+  "integration": {
+    "recursor_scope": "Literal fresh CIRec fold preserves expansion scope, including native nullary lookup.",
+    "recursor_state": "Constructed graph model/history plus retained companions produce complete pretable installed state; actual graph-kit theorem discharges the abstract kit premise using the same seven witnesses.",
+    "block_tail": "Literal source_checkBlockTail exposes generated rows and the real fullSetConsts/table fold. Available-history table composition returns complete installed history.",
+    "full_fold": "Seven actual declaration branches feed induction carrying both accepted prefix and installed state; no generated-block callback or built-in-only restriction in the draft final theorem."
+  },
+  "remaining_required_checks": [
+    "Forward direct accepted-pass fifth-law adapter and the actual graph-kit join remain unsealed.",
+    "Native final01/final02, installed generated record/state, and the fourteen new modules must be compiled and checked under original guards.",
+    "Reviewed whole-table repair has not passed; available variants and the remaining table/history prerequisites are also uncompiled/unsealed.",
+    "All exact environment-equality and specialization steps in these new compositions await HOL checking; text review is not tactic validation.",
+    "Full parser/foundation-to-checker endpoint integration and final fresh original-name replay still remain."
+  ],
+  "preserved_boundary_snapshot": "verification/logs/hol-parser-live-boundary-before-actual-fold-drafts-20261202.json",
+  "preserved_boundary_sha256": "a8ca614d6fc16dbbe5d38fc72885540c037f88d5586326cfcc19b0dab02506ad",
+  "previous_manifest": {
+    "path": "verification/logs/hol-parser-actual-block-fold-drafts-v1.json",
+    "sha256": "37e0bad55cb8a4a41c60c4d99def4ca40a40cd0bec882bd5ec3ad6e05dfbde14"
+  },
+  "source_only_repairs": [
+    {
+      "source": "hol-light/source_container_history_full_inductive.ml",
+      "before_sha256": "190a68aa790a2fa17c435e8830f5646710563bef2f53e9b5fbc3bce3b1943a8a",
+      "after_sha256": "c22baea74bd4ccaee0dd12e996a11fbe1bcf2735bce59c5754bb974adebb594f",
+      "statements_unchanged": true,
+      "change": "Pinned branch uses an explicit full SPECL application instead of inferred existential order. No hypothesis or conclusion changed."
+    }
+  ],
+  "preserved_source_snapshot": "verification/logs/hol-parser-actual-block-fold-drafts-source-v1"
+}

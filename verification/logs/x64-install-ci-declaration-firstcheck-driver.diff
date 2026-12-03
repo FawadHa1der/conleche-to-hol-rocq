@@ -1,0 +1,61 @@
+--- verification/x64/compile_install_ci_denotation_native.py
++++ verification/x64/compile_install_ci_declaration_native.py
+@@ -3,10 +3,11 @@
+ 
+ ROOT = Path('/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port')
+ NATIVE = ROOT.parent / '.proof-native'
+-BUILD = NATIVE / 'x64-install-ci-denotation-work'
++BUILD = NATIVE / 'x64-install-ci-declaration-work'
+ PRIOR_OBJECTS = NATIVE / 'x64-install-pins5377'
+-GENERATED = NATIVE / 'x64-install-ci-denotation-generated'
+-LOGS = NATIVE / 'x64-install-ci-denotation-firstchecks'
++GENERATED = NATIVE / 'x64-install-ci-declaration-generated'
++LOGS = NATIVE / 'x64-install-ci-declaration-firstchecks'
++LOCAL_CI_OBJECTS = NATIVE / 'x64-install-ci-denotation5562'
+ PRIOR = ROOT / 'verification/x64/checker-install-reset-trace-checkpoint.json'
+ PROVENANCE = ROOT / 'verification/logs/rocq-native-toolchain-checkpoint.json'
+ IMPORT_OBJECTS = NATIVE / 'x64-install-selection-main4418-imports'
+@@ -18,7 +19,7 @@
+ VALUE_OBJECTS = NATIVE / 'x64-install-value-protection5541'
+ RETURN_OBJECTS = NATIVE / 'x64-install-return-records5549'
+ RESET_OBJECTS = NATIVE / 'x64-install-reset-trace5556'
+-MODULES = ['AguaLIwResetMeaning', 'AguaLInstallExprMask', 'AguaLErecGraphFrame', 'AguaLErecParameterWords', 'AguaLErecCiDenotation', 'AguaLInstallCiDenotation']
++MODULES = ['AguaLErecCiDeclarationMeaning']
+ LIMITS = {'seconds': 45, 'rss_kib': 524288, 'host_actually_free_kib': 2097152,
+           'host_memory_free_percentage': 20, 'sampling_seconds': 0.05}
+ def sha(path):
+@@ -117,6 +118,16 @@
+     for path, expected in prior['installed_library_inventory'].items():
+         assert path.startswith(prefix)
+         assert sha(NATIVE / 'linux-coqlib' / path[len(prefix):]) == expected, path
++    pending = LOCAL_CI_OBJECTS / 'checkpoint.json'
++    assert sha(pending) == '04d91ea01866ee8c9c0e0c20f0cecb0d8cb151481ca9833c1bb727671c37dda0'
++    candidate = json.loads(pending.read_text())
++    assert candidate['audit_pending'] and 'audit' not in candidate
++    assert len(candidate['targets']) == 6 and candidate['dependencies'] == pairs
++    assert {p.stem for p in LOCAL_CI_OBJECTS.glob('*.vo')} == set(candidate['targets'])
++    for name, pair in candidate['targets'].items():
++        assert sha(ROOT / 'rocq' / (name + '.v')) == pair['source_sha256']
++        for suffix, key in [('.v','source_sha256'),('.vo','object_sha256')]:
++            assert sha(LOCAL_CI_OBJECTS / (name + suffix)) == pair[key]
+     return prior, provenance
+ 
+ def configuration(provenance):
+@@ -139,7 +150,7 @@
+     digest = sha(path)
+     shutil.copyfile(path, stem.with_suffix('.v'))
+     shutil.copyfile(path, BUILD / path.name)
+-    command = [str(compiler), '-coqlib', str(NATIVE / 'linux-coqlib'), '-R', str(PRIOR_OBJECTS), 'ConLeche', '-R', str(IMPORT_OBJECTS), 'ConLeche', '-R', str(SELECTION_OBJECTS), 'ConLeche', '-R', str(CALL_OBJECTS), 'ConLeche', '-R', str(CALLEE_OBJECTS), 'ConLeche', '-R', str(ENCLOSING_OBJECTS), 'ConLeche', '-R', str(FIELDS_OBJECTS), 'ConLeche', '-R', str(VALUE_OBJECTS), 'ConLeche', '-R', str(RETURN_OBJECTS), 'ConLeche', '-R', str(RESET_OBJECTS), 'ConLeche', '-R', '.', 'ConLeche', path.name]
++    command = [str(compiler), '-coqlib', str(NATIVE / 'linux-coqlib'), '-R', str(PRIOR_OBJECTS), 'ConLeche', '-R', str(IMPORT_OBJECTS), 'ConLeche', '-R', str(SELECTION_OBJECTS), 'ConLeche', '-R', str(CALL_OBJECTS), 'ConLeche', '-R', str(CALLEE_OBJECTS), 'ConLeche', '-R', str(ENCLOSING_OBJECTS), 'ConLeche', '-R', str(FIELDS_OBJECTS), 'ConLeche', '-R', str(VALUE_OBJECTS), 'ConLeche', '-R', str(RETURN_OBJECTS), 'ConLeche', '-R', str(RESET_OBJECTS), 'ConLeche', '-R', str(LOCAL_CI_OBJECTS), 'ConLeche', '-R', '.', 'ConLeche', path.name]
+     free, percentage = memory()
+     preserve_prelaunch_observation(name, digest, free, percentage)
+     assert free >= LIMITS['host_actually_free_kib'] + LIMITS['rss_kib'], 'prelaunch cap plus floor'
+@@ -204,7 +215,7 @@
+ if not args.compile:
+     print(json.dumps({'status': 'metadata only; no compiler launched', 'prior_pairs': 5556, 'prior_checkpoint_sha256': sha(PRIOR),
+                      'compiler': str(compiler), 'compiler_sha256': sha(compiler), 'provenance_sha256': sha(PROVENANCE),
+-                     'additional_imports': 0, 'prior_object_stores': [{'directory':store['directory'],'pair_count':len(store['pairs'])} for store in prior['canonical_object_stores']],
++                     'additional_imports': 0, 'local_not_kernel_accepted_pairs': 6, 'prior_object_stores': [{'directory':store['directory'],'pair_count':len(store['pairs'])} for store in prior['canonical_object_stores']],
+                      'guards': LIMITS, 'source_hashes': {name: sha(source(name)) for name in MODULES},
+                      'environment': environment, 'host_memory': memory()}, indent=2))
+ else:

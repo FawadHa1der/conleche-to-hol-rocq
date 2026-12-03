@@ -1,0 +1,224 @@
+{
+  "recorded_utc": "2026-12-02T07:59:00.597629+00:00",
+  "state": "HOST DRAFTS ONLY; no new closed theorem or compiler result",
+  "current_parent_checkpoint": "verification/logs/hol-decoder-projection-typing-warm-checkpoint.json",
+  "current_parent_sha256": "f18e4c9dae50bce5cec92baf0ac3bb8131767ebf8d273a728cd8e31f9fa8088e",
+  "prerequisite_scope": [
+    "Source_projection_table_native and Source_projection_native_entry are sealed but not warm",
+    "Source_projection_table_types_native is reviewed repaired source, uncompiled/unsealed after memory stop"
+  ],
+  "fresh_sources": 16,
+  "planned_exports": 33,
+  "ordered_units": [
+    "Source_projection_checked_rows",
+    "Source_projection_field_retained",
+    "Source_projection_installed_datum",
+    "Source_projection_table_growth",
+    "Source_projection_table_model",
+    "Source_projection_table_row_members",
+    "Source_projection_table_static",
+    "Source_projection_table_step",
+    "Source_projection_pass_field_entry",
+    "Source_projection_pass_row_metadata",
+    "Source_projection_table_history_records",
+    "Source_projection_pass_table_fields",
+    "Source_projection_pass_table_types",
+    "Source_projection_table_history",
+    "Source_projection_block_table_types",
+    "Source_projection_accepted_block_history"
+  ],
+  "units": {
+    "Source_projection_checked_rows": {
+      "source": "hol-light/source_projection_checked_rows.ml",
+      "sha256": "6994805c8f6d9d4b15d5842330f8ffac01aa90fcaa507b6fb9ebf965e994932c",
+      "exports": [
+        "SOURCE_SUM_CTORS_SINGLETON_CHECK",
+        "SOURCE_BLOCK_CTORS_TABLE_ROWS",
+        "SOURCE_BLOCK_PASS_TABLE_ROW_CHECK"
+      ],
+      "direct_imports_not_in_baseline": [],
+      "state": "Host-authored only; no compiler or proof launch"
+    },
+    "Source_projection_table_step": {
+      "source": "hol-light/source_projection_table_step.ml",
+      "sha256": "6363cb190ee194915391f29236a30f6582b4f6c04834b16a06f3f613894ebc1b",
+      "exports": [
+        "SOURCE_TABLE_STEP_EXACT_EFFECT",
+        "SOURCE_TABLE_STEP_NATIVE_TRANSFER"
+      ],
+      "direct_imports_not_in_baseline": [
+        "Source_projection_table_native"
+      ],
+      "state": "Host-authored only; no compiler or proof launch"
+    },
+    "Source_projection_pass_row_metadata": {
+      "source": "hol-light/source_projection_pass_row_metadata.ml",
+      "sha256": "b8cf2da1930894bb09c330acc3f4221ece9a2dd1ecec83189c8674b095c2c876",
+      "exports": [
+        "SOURCE_PASS_TABLE_ROW_METADATA"
+      ],
+      "direct_imports_not_in_baseline": [
+        "Source_projection_checked_rows"
+      ],
+      "state": "Host-authored only; no compiler or proof launch"
+    },
+    "Source_projection_pass_table_types": {
+      "source": "hol-light/source_projection_pass_table_types.ml",
+      "sha256": "113e5e96c6e8fcc8e8e7744f00f4928b4729f2575be4acabe81fc936e6e332ae",
+      "exports": [
+        "SOURCE_PASS_TABLE_STEP_TYPES_NATIVE"
+      ],
+      "direct_imports_not_in_baseline": [
+        "Source_projection_pass_row_metadata",
+        "Source_projection_table_step",
+        "Source_projection_table_types_native"
+      ],
+      "state": "Host-authored only; no compiler or proof launch"
+    },
+    "Source_projection_block_table_types": {
+      "source": "hol-light/source_projection_block_table_types.ml",
+      "sha256": "b1a43cf302b5596e7acb4bf5e8b18848a744f5847d644864f25fdf30b653f1db",
+      "exports": [
+        "SOURCE_PASS_BLOCK_TABLE_TYPES_NATIVE"
+      ],
+      "direct_imports_not_in_baseline": [
+        "Source_projection_pass_table_types",
+        "Source_projection_table_step"
+      ],
+      "state": "Host-authored only; no compiler or proof launch"
+    },
+    "Source_projection_table_model": {
+      "source": "hol-light/source_projection_table_model.ml",
+      "sha256": "73f9e37aeaca332b59653a57165e8630d14e38fc981b04bec87a47348b50ea68",
+      "exports": [
+        "SOURCE_WELLDENOTED_TABLE_GROWTH",
+        "SOURCE_ENV_MODEL_TABLE_GROWTH",
+        "SOURCE_GRADED_MODEL_TABLE_GROWTH"
+      ],
+      "direct_imports_not_in_baseline": [],
+      "state": "Host-authored only; no compiler or proof launch"
+    },
+    "Source_projection_field_retained": {
+      "source": "hol-light/source_projection_field_retained.ml",
+      "sha256": "ce562837f080e5b6daa3f4a5c2344ca23b278fd51f3cbf72dc372aca4f196695",
+      "exports": [
+        "SOURCE_PROJECTION_HEAD_RETAINED",
+        "SOURCE_FIELD_ENTRY_RETAINED"
+      ],
+      "direct_imports_not_in_baseline": [],
+      "state": "Host-authored only; no compiler or proof launch"
+    },
+    "Source_projection_table_growth": {
+      "source": "hol-light/source_projection_table_growth.ml",
+      "sha256": "2f59893eccb5b5d6b70a52e2fa6ead6441441f0bf195d7f856c8d5b9d885415b",
+      "exports": [
+        "SOURCE_TABLE_STEP_GROWTH",
+        "SOURCE_BLOCK_TABLES_GROWTH",
+        "SOURCE_BLOCK_TABLES_RETAINED"
+      ],
+      "direct_imports_not_in_baseline": [],
+      "state": "Host-authored only; no compiler or proof launch"
+    },
+    "Source_projection_table_row_members": {
+      "source": "hol-light/source_projection_table_row_members.ml",
+      "sha256": "325b9fccef4a19c4b63cc1ca772576b2293e67de7861912e915569384f468649",
+      "exports": [
+        "SOURCE_ZIP_MEMBER_COMPONENTS",
+        "SOURCE_TABLE_ROW_CTOR_MEMBER"
+      ],
+      "direct_imports_not_in_baseline": [],
+      "state": "Host-authored only; no compiler or proof launch"
+    },
+    "Source_projection_pass_field_entry": {
+      "source": "hol-light/source_projection_pass_field_entry.ml",
+      "sha256": "9535d5a606e9690b711097cfccf9ef32baa69b978cc7705d787a0ece33e72b5d",
+      "exports": [
+        "SOURCE_PASS_TABLE_FIELD_ENTRY"
+      ],
+      "direct_imports_not_in_baseline": [
+        "Source_projection_field_retained",
+        "Source_projection_table_row_members"
+      ],
+      "state": "Host-authored only; no compiler or proof launch"
+    },
+    "Source_projection_table_history_records": {
+      "source": "hol-light/source_projection_table_history_records.ml",
+      "sha256": "791e3e94897a1ed45055674e158fd4ab4a85d48d99c689550a44054e80ccaa23",
+      "exports": [
+        "SOURCE_POS_EXPANSION_SAME_CONSTANTS",
+        "SOURCE_CONTAINER_RECURSOR_HISTORY_TABLE_GROWTH",
+        "SOURCE_CONTAINER_SUPPORTED_TABLE_GROWTH",
+        "SOURCE_CONTAINER_STATIC_TABLE_CONSTANTS",
+        "SOURCE_BLOCK_TABLES_HISTORY_RECORDS"
+      ],
+      "direct_imports_not_in_baseline": [
+        "Source_projection_table_growth"
+      ],
+      "state": "Host-authored only; no compiler or proof launch"
+    },
+    "Source_projection_pass_table_fields": {
+      "source": "hol-light/source_projection_pass_table_fields.ml",
+      "sha256": "5722bd64fd6b55c2965f3a15e0432021f2fbb17203e45192bc20987a41ba4cea",
+      "exports": [
+        "SOURCE_PASS_TABLE_STEP_FIELDS",
+        "SOURCE_PASS_BLOCK_TABLE_FIELDS"
+      ],
+      "direct_imports_not_in_baseline": [
+        "Source_projection_pass_field_entry",
+        "Source_projection_table_growth",
+        "Source_projection_table_step"
+      ],
+      "state": "Host-authored only; no compiler or proof launch"
+    },
+    "Source_projection_table_static": {
+      "source": "hol-light/source_projection_table_static.ml",
+      "sha256": "8c1c5b51e5c6435ea13238c7e8dd973c51ca11c41d6121a7d1b40f21cdcae479",
+      "exports": [
+        "SOURCE_TABLE_STATIC_VALUES",
+        "SOURCE_RUNTIME_IOTA_SAME_CONSTANTS",
+        "SOURCE_TABLE_CERTIFICATES"
+      ],
+      "direct_imports_not_in_baseline": [],
+      "state": "Host-authored only; no compiler or proof launch"
+    },
+    "Source_projection_table_history": {
+      "source": "hol-light/source_projection_table_history.ml",
+      "sha256": "1e39b7c22424637fe1c44536e06ca26aa5b2b0075f2331abddf9efda882ee28a",
+      "exports": [
+        "SOURCE_BLOCK_TABLES_HISTORY",
+        "SOURCE_BLOCK_TABLES_HISTORY_INSTALLED"
+      ],
+      "direct_imports_not_in_baseline": [
+        "Source_projection_table_growth",
+        "Source_projection_table_history_records",
+        "Source_projection_table_model",
+        "Source_projection_table_static"
+      ],
+      "state": "Host-authored only; no compiler or proof launch"
+    },
+    "Source_projection_installed_datum": {
+      "source": "hol-light/source_projection_installed_datum.ml",
+      "sha256": "4f59db088e05560178de10ca60ad6dde9c36f94389dd6c1a9612bc1e733c9034",
+      "exports": [
+        "SOURCE_INSTALLED_PROJECTION_DATUM"
+      ],
+      "direct_imports_not_in_baseline": [],
+      "state": "Host-authored only; no compiler or proof launch"
+    },
+    "Source_projection_accepted_block_history": {
+      "source": "hol-light/source_projection_accepted_block_history.ml",
+      "sha256": "7ed048932f77ee308f466b8d95217dd70e9efd89f4d53d82812c63e450615cc8",
+      "exports": [
+        "SOURCE_ACCEPTED_BLOCK_TABLE_HISTORY"
+      ],
+      "direct_imports_not_in_baseline": [
+        "Source_projection_block_table_types",
+        "Source_projection_installed_datum",
+        "Source_projection_pass_table_fields",
+        "Source_projection_table_history"
+      ],
+      "state": "Host-authored only; no compiler or proof launch"
+    }
+  },
+  "guards": "No compiler/proof launch authorized by this manifest; existing root hold and guards remain."
+}

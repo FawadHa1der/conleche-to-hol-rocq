@@ -1,0 +1,189 @@
+CHECK AguaLFrontInductiveValidationOverflowSource
+Chars 204 - 285 [From~Stdlib~Require~Import~Lis...] 0.14 secs (0.113u,0.026s)
+Chars 286 - 349 [From~ConLeche~Require~Import~X...] 0.022 secs (0.016u,0.003s)
+Chars 350 - 405 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 406 - 457 [Module~AguaLFrontInductiveVali...] 0. secs (0.u,0.s)
+Chars 458 - 560 [Definition~sourceOverflowName~...] 0. secs (0.u,0.s)
+Chars 561 - 669 [Definition~sourceOverflowLooku...] 0. secs (0.u,0.s)
+Chars 670 - 768 [Definition~sourceOverflowType~...] 0. secs (0.u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLFrontInductiveValidationOverflowSource.v", line 10, characters 64-69:
+Error:
+In environment
+params : ?T
+The term "[1; 2]" has type "list Z" while it is expected to have type
+ "list nat".
+
+EXIT AguaLFrontInductiveValidationOverflowSource 1; seconds 0.26; peakKiB 173748; minAvailableKiB 6447528
+CHECK AguaLFrontInductiveValidationOverflowSource
+Chars 204 - 285 [From~Stdlib~Require~Import~Lis...] 0.132 secs (0.097u,0.034s)
+Chars 286 - 349 [From~ConLeche~Require~Import~X...] 0.019 secs (0.013u,0.006s)
+Chars 350 - 405 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 406 - 457 [Module~AguaLFrontInductiveVali...] 0. secs (0.u,0.s)
+Chars 458 - 479 [Open~Scope~nat_scope.] 0. secs (0.u,0.s)
+Chars 480 - 582 [Definition~sourceOverflowName~...] 0. secs (0.u,0.s)
+Chars 583 - 691 [Definition~sourceOverflowLooku...] 0. secs (0.u,0.s)
+Chars 692 - 790 [Definition~sourceOverflowType~...] 0. secs (0.u,0.s)
+Chars 791 - 888 [Definition~sourceOverflowCtor~...] 0. secs (0.u,0.s)
+Chars 889 - 1119 [Theorem~source_validation_reje...] 0. secs (0.u,0.s)
+Chars 1120 - 1126 [Proof.] 0. secs (0.u,0.s)
+Chars 1128 - 1155 [unfold~ExportC.validateInd.] 0. secs (0.u,0.s)
+Chars 1157 - 1394 [cbn[sourceOverflowType~sourceO...] 0. secs (0.u,0.s)
+Chars 1396 - 1417 [rewrite~Nat.eqb_refl.] 0. secs (0.u,0.s)
+Chars 1419 - 1626 [cbn[ExportC.mapM~ExportC.bind~...] 0. secs (0.u,0.s)
+1 goal
+  
+  params : nat
+  ============================
+  (if (false || false)%bool
+   then inl (Declined UnsafeInductive)
+   else
+    if negb (true && true)
+    then inl (Declined DisagreeingParameters)
+    else
+     if
+      negb
+        (Name_nodup
+           [if 1 =? 0 then NAnon else NNum NAnon 1;
+            if 2 =? 0 then NAnon else NNum NAnon 2])
+     then inl (Invalid DuplicateConstructor)
+     else
+      if negb (2 =? 2)
+      then inl (Invalid (ConstructorCount 2 2))
+      else
+       ordered <-
+       orderCtors sourceOverflowLookup params
+         [if 1 =? 0 then NAnon else NNum NAnon 1;
+          if 2 =? 0 then NAnon else NNum NAnon 2]
+         [sourceOverflowCtor params 1; sourceOverflowCtor params 2]
+         [if 0 =? 0 then NAnon else NNum NAnon 0]
+         [[if 1 =? 0 then NAnon else NNum NAnon 1;
+           if 2 =? 0 then NAnon else NNum NAnon 2]];;
+       mapM
+         (validateRec sourceOverflowLookup params 1 
+            (length ordered)
+            (kExpected [ESort LZero]
+               [[if 1 =? 0 then NAnon else NNum NAnon 1;
+                 if 2 =? 0 then NAnon else NNum NAnon 2]]
+               ordered)
+            [if 0 =? 0 then NAnon else NNum NAnon 0] [
+            ESort LZero])
+         (if
+           (negb (typeNumNested (sourceOverflowType params) =? 0) || false)%bool
+          then []
+          else []);;_
+       inr (ordered, params)) =
+  inl (Invalid (ConstructorFields (NNum NAnon 1) 1 params 0))
+Chars 1628 - 1633 [Show.] 0.001 secs (0.u,0.s)
+Chars 1634 - 1638 [Qed.] 0. secs (0.u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLFrontInductiveValidationOverflowSource.v", line 25, characters 0-4:
+Error:
+ (in proof source_validation_rejects): Attempt to save an incomplete proof
+(there are remaining open goals).
+
+EXIT AguaLFrontInductiveValidationOverflowSource 1; seconds 0.26; peakKiB 175148; minAvailableKiB 6531664
+CHECK AguaLFrontInductiveValidationOverflowSource
+Chars 204 - 285 [From~Stdlib~Require~Import~Lis...] 0.129 secs (0.101u,0.027s)
+Chars 286 - 349 [From~ConLeche~Require~Import~X...] 0.017 secs (0.013u,0.003s)
+Chars 350 - 405 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 406 - 457 [Module~AguaLFrontInductiveVali...] 0. secs (0.u,0.s)
+Chars 458 - 479 [Open~Scope~nat_scope.] 0. secs (0.u,0.s)
+Chars 480 - 582 [Definition~sourceOverflowName~...] 0. secs (0.u,0.s)
+Chars 583 - 691 [Definition~sourceOverflowLooku...] 0. secs (0.u,0.s)
+Chars 692 - 790 [Definition~sourceOverflowType~...] 0. secs (0.u,0.s)
+Chars 791 - 888 [Definition~sourceOverflowCtor~...] 0. secs (0.u,0.s)
+Chars 889 - 1119 [Theorem~source_validation_reje...] 0. secs (0.u,0.s)
+Chars 1120 - 1126 [Proof.] 0. secs (0.u,0.s)
+Chars 1128 - 1155 [unfold~ExportC.validateInd.] 0. secs (0.u,0.s)
+Chars 1157 - 1394 [cbn[sourceOverflowType~sourceO...] 0. secs (0.u,0.s)
+Chars 1396 - 1417 [rewrite~Nat.eqb_refl.] 0. secs (0.u,0.s)
+Chars 1419 - 1626 [cbn[ExportC.mapM~ExportC.bind~...] 0. secs (0.u,0.s)
+Chars 1628 - 1890 [cbn[Bool.orb~Bool.andb~Bool.ne...] 0.001 secs (0.001u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLFrontInductiveValidationOverflowSource.v", line 24, characters 5-13:
+Error: The reference Bool.orb was not found in the current environment.
+Did you mean Bool.ifb or Bool.eqb?
+
+EXIT AguaLFrontInductiveValidationOverflowSource 1; seconds 0.21; peakKiB 154244; minAvailableKiB 6608668
+CHECK AguaLFrontInductiveValidationOverflowSource
+Chars 204 - 285 [From~Stdlib~Require~Import~Lis...] 0.141 secs (0.109u,0.031s)
+Chars 286 - 349 [From~ConLeche~Require~Import~X...] 0.018 secs (0.015u,0.003s)
+Chars 350 - 405 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 406 - 457 [Module~AguaLFrontInductiveVali...] 0. secs (0.u,0.s)
+Chars 458 - 479 [Open~Scope~nat_scope.] 0. secs (0.u,0.s)
+Chars 480 - 582 [Definition~sourceOverflowName~...] 0. secs (0.u,0.s)
+Chars 583 - 691 [Definition~sourceOverflowLooku...] 0. secs (0.u,0.s)
+Chars 692 - 790 [Definition~sourceOverflowType~...] 0. secs (0.u,0.s)
+Chars 791 - 888 [Definition~sourceOverflowCtor~...] 0. secs (0.u,0.s)
+Chars 889 - 1119 [Theorem~source_validation_reje...] 0. secs (0.u,0.s)
+Chars 1120 - 1126 [Proof.] 0. secs (0.u,0.s)
+Chars 1128 - 1155 [unfold~ExportC.validateInd.] 0. secs (0.u,0.s)
+Chars 1157 - 1394 [cbn[sourceOverflowType~sourceO...] 0. secs (0.u,0.s)
+Chars 1396 - 1417 [rewrite~Nat.eqb_refl.] 0. secs (0.u,0.s)
+Chars 1419 - 1626 [cbn[ExportC.mapM~ExportC.bind~...] 0. secs (0.u,0.s)
+Chars 1628 - 1884 [cbn[orb~andb~negb~Nat.eqb~Name...] 0. secs (0.u,0.s)
+1 goal
+  
+  params : nat
+  ============================
+  (ordered <-
+   (cs <-
+    (if params + 1 =? 0
+     then
+      cs <-
+      (if params + 1 =? 0
+       then inr [sourceOverflowCtor params 2]
+       else inl (Invalid (ConstructorFields (NNum NAnon 2) 1 params 0)));;
+      inr (sourceOverflowCtor params 1 :: cs)
+     else inl (Invalid (ConstructorFields (NNum NAnon 1) 1 params 0)));;
+    inr (cs ++ []));;
+   mapM
+     (validateRec sourceOverflowLookup params 1 (length ordered)
+        (kExpected [ESort LZero] [[NNum NAnon 1; NNum NAnon 2]] ordered)
+        [NAnon] [ESort LZero])
+     (if
+       (negb (typeNumNested (sourceOverflowType params) =? 0) || false)%bool
+      then []
+      else []);;_
+   inr (ordered, params)) =
+  inl (Invalid (ConstructorFields (NNum NAnon 1) 1 params 0))
+Chars 1886 - 1891 [Show.] 0. secs (0.u,0.s)
+Chars 1892 - 1896 [Qed.] 0. secs (0.u,0.s)
+File "/tmp/conagua-front-put-corrected/AguaLFrontInductiveValidationOverflowSource.v", line 28, characters 0-4:
+Error:
+ (in proof source_validation_rejects): Attempt to save an incomplete proof
+(there are remaining open goals).
+
+EXIT AguaLFrontInductiveValidationOverflowSource 1; seconds 0.27; peakKiB 176460; minAvailableKiB 6652104
+CHECK AguaLFrontInductiveValidationOverflowSource
+Chars 204 - 285 [From~Stdlib~Require~Import~Lis...] 0.145 secs (0.108u,0.036s)
+Chars 286 - 349 [From~ConLeche~Require~Import~X...] 0.018 secs (0.014u,0.003s)
+Chars 350 - 405 [Import~ListNotations~X64Words~...] 0. secs (0.u,0.s)
+Chars 406 - 457 [Module~AguaLFrontInductiveVali...] 0. secs (0.u,0.s)
+Chars 458 - 479 [Open~Scope~nat_scope.] 0. secs (0.u,0.s)
+Chars 480 - 582 [Definition~sourceOverflowName~...] 0. secs (0.u,0.s)
+Chars 583 - 691 [Definition~sourceOverflowLooku...] 0. secs (0.u,0.s)
+Chars 692 - 790 [Definition~sourceOverflowType~...] 0. secs (0.u,0.s)
+Chars 791 - 888 [Definition~sourceOverflowCtor~...] 0. secs (0.u,0.s)
+Chars 889 - 1119 [Theorem~source_validation_reje...] 0. secs (0.u,0.s)
+Chars 1120 - 1126 [Proof.] 0. secs (0.u,0.s)
+Chars 1128 - 1155 [unfold~ExportC.validateInd.] 0. secs (0.u,0.s)
+Chars 1157 - 1394 [cbn[sourceOverflowType~sourceO...] 0. secs (0.u,0.s)
+Chars 1396 - 1417 [rewrite~Nat.eqb_refl.] 0. secs (0.u,0.s)
+Chars 1419 - 1626 [cbn[ExportC.mapM~ExportC.bind~...] 0. secs (0.u,0.s)
+Chars 1628 - 1884 [cbn[orb~andb~negb~Nat.eqb~Name...] 0.001 secs (0.001u,0.s)
+Chars 1886 - 1946 [assert~(Fields~:~(params~+~1~=...] 0.001 secs (0.001u,0.s)
+Chars 1948 - 1975 [rewrite~Fields;~reflexivity.] 0. secs (0.u,0.s)
+Chars 1976 - 1980 [Qed.] 0.002 secs (0.002u,0.s)
+Chars 1981 - 2036 [Definition~overflowParams~:~na...] 0. secs (0.u,0.s)
+Chars 2037 - 2300 [Corollary~exact_source_validat...] 0. secs (0.u,0.s)
+Chars 2301 - 2307 [Proof.] 0. secs (0.u,0.s)
+Chars 2308 - 2340 [apply~source_validation_rejects.] 0. secs (0.u,0.s)
+Chars 2341 - 2345 [Qed.] 0. secs (0.u,0.s)
+Chars 2346 - 2612 [Corollary~exact_source_declara...] 0. secs (0.u,0.s)
+Chars 2613 - 2619 [Proof.] 0. secs (0.u,0.s)
+Chars 2620 - 2694 [unfold~ExportC.declOf;~rewrite...] 0. secs (0.u,0.s)
+Chars 2695 - 2699 [Qed.] 0. secs (0.u,0.s)
+Chars 2700 - 2748 [End~AguaLFrontInductiveValidat...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 2749 - 2844 [Print~Assumptions~AguaLFrontIn...] 0.197 secs (0.19u,0.006s)
+EXIT AguaLFrontInductiveValidationOverflowSource 0; seconds 0.47; peakKiB 202784; minAvailableKiB 6618728
+COMPILED AguaLFrontInductiveValidationOverflowSource SOURCE fe29ce0bdae57cab3717a2d8d5b253665fc6387eaf996f7a059ec383ce41823f OBJECT b202d174b493f0f5a63e344adf992c22b2c703add9ba1dce37c09e99f3f17352

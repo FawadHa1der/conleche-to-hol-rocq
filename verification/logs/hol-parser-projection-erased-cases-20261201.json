@@ -1,0 +1,58 @@
+{
+  "recorded_utc": "2026-12-01T23:49:49.342890+00:00",
+  "scope": "Semantic closure map, not a new proof receipt.",
+  "references": {
+    "actual_field_sort_loop": {
+      "path": "hol-light/source_block_constructors.ml",
+      "sha256": "6150d9b5feaff4a0ea7047fbe765718785bd261e2ae681dd7e42d3e92c787f85"
+    },
+    "actual_projection_guard": {
+      "path": "hol-light/source_projection_syntax.ml",
+      "sha256": "1dced8c479ddc616a5ca413d558faff36281149e127cb9bd4230011e5c95ae73"
+    },
+    "actual_entry_fire_guard": {
+      "path": "hol-light/source_inference.ml",
+      "sha256": "9c8d2e352861c89a11027ee76b693c30c1733aeea4602f02464ddc53a1a04801"
+    },
+    "recursive_carrier_decomposition": {
+      "path": "hol-light/source_stored_lfp_access.ml",
+      "sha256": "2571f2d1bcd3bb08878bdeb8e98e23f84d66a2addf042b1faa8998e9c6f95a95"
+    },
+    "actual_recursive_core": {
+      "path": "hol-light/source_container_history_accepted_recursive_lfp_core.ml",
+      "sha256": "8089dc4587c9a2a6cf70f493684111eff88c3b4aa7cdb9dc47dbc04bee5cef7b"
+    },
+    "field_sort_semantics": {
+      "path": "hol-light/source_field_sort_semantics.ml",
+      "sha256": "17fcc5a51e57c943578dfe22e46965d94ccff87429a141c074159dbbeb6d0380"
+    },
+    "used_field_independence": {
+      "path": "hol-light/source_recursive_unused_fields.ml",
+      "sha256": "f3c689676d679a34102536e7545fea08cf50c480b468e7ed62571235351fa612"
+    }
+  },
+  "cases": [
+    {
+      "case": "Nonpoint major",
+      "route": "Exact typed constructor parameter/body traversal at actual projected slots. Nonrecursive eta-build and actual recursive LFP carrier decomposition must each derive those slots.",
+      "status": "Typed substitution step sealed; loop traversals compiled but unproved; actual recursive projected slots not yet joined."
+    },
+    {
+      "case": "Source structure sort provably Prop",
+      "route": "source_entryFireOk implies substituted generated field guard evaluates to zero. source_projGuardFold forces selected field and every earlier used field sort to zero. Use actual carrier witness, proof irrelevance for these fields, and source_structUsedLater independence for ignored earlier fields.",
+      "status": "Guard fold compiled, clean induction-routing repair awaiting check; complete erased-body argument open."
+    },
+    {
+      "case": "Source structure not provably Prop, but evaluated structure sort zero",
+      "route": "SOURCE_FIELD_SORTS_EVAL_BOUND forces every recorded field sort to zero at this valuation. Derive raw field typing and proof-value equality from the actual checked output.",
+      "status": "Existing evaluated-bound theorem available; erased body/type installation not yet composed."
+    }
+  ],
+  "additional_obligations": [
+    "Connect each stored field-sort list index to the exact inference/sort witness from source_checkStructFieldSortsI; existing component theorem omits equality with the stored sort index.",
+    "Translate normalized carrier field fits to actual raw constructor telescopes in the installed environment.",
+    "Combine generated entry types with sealed SOURCE_FULL_ADD_TABLE_TYPES for every actual table insertion.",
+    "Preserve recursive single-constructor zero-index and erased cases; do not restrict accepted blocks to caps_eta."
+  ],
+  "forbidden_shortcut": "No new arbitrary projectionTypes, field-typing callback, or eta-enabled-only restriction in final accepted-block/full-fold theorem."
+}

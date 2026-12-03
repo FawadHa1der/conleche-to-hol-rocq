@@ -1,0 +1,527 @@
+{
+  "original_sha256": "4d2e00ae3d26778a99bca8e0b14a396670e12a3ad4e793525d68b90602f535ab",
+  "generic_sha256": "4ae942dd4829bc2313307f6b1e3511856d23e24dfde256d4f40352b5b7261264",
+  "statement_sha256": "fe17bd18fac5b325cec16ecf3b4c8ba4284778279e0e4368e90b1927d7210e99",
+  "premise_count": 100,
+  "simultaneous_token_substitution": {
+    "declarations": "ds",
+    "oldCalls": "(source_core mode)",
+    "fe": "base",
+    "inputShape": "p",
+    "isRec": "(source_blockRawRec p)",
+    "pass": "q",
+    "native": "cval",
+    "holes": "hs",
+    "base": "(APPEND(source_ctxParams ctx)hs)",
+    "initialBase": "baseRho",
+    "delta": "(LENGTH(source_genSlots g))",
+    "np": "(source_bs_nP(source_passShape q))",
+    "recK": "(source_blockK(source_passShape q))",
+    "iws": "source_positiveIndexLevels",
+    "envR": "(source_classFeR(source_passShape q)(source_genClasses g)gens(source_readClasses rd)genEnv)",
+    "rules": "generated"
+  },
+  "premises": [
+    {
+      "index": 1,
+      "original": "source_retainedNames cval normalEnv next genEnv",
+      "instantiated": "source_retainedNames cval normalEnv next genEnv"
+    },
+    {
+      "index": 2,
+      "original": "normalEnv=source_flattenEnv(source_passEnv pass)",
+      "instantiated": "normalEnv=source_flattenEnv(source_passEnv q)"
+    },
+    {
+      "index": 3,
+      "original": "rd=source_passReading pass",
+      "instantiated": "rd=source_passReading q"
+    },
+    {
+      "index": 4,
+      "original": "source_checkFullFold oldCalls pins source_fullEmpty declarations=INR fe",
+      "instantiated": "source_checkFullFold (source_core mode) pins source_fullEmpty ds=INR base"
+    },
+    {
+      "index": 5,
+      "original": "source_checkBlockPass(source_core mode)fe inputShape isRec=INR pass",
+      "instantiated": "source_checkBlockPass(source_core mode)base p (source_blockRawRec p)=INR q"
+    },
+    {
+      "index": 6,
+      "original": "source_natCertified S native normalEnv",
+      "instantiated": "source_natCertified S cval normalEnv"
+    },
+    {
+      "index": 7,
+      "original": "source_wfCertified S native normalEnv",
+      "instantiated": "source_wfCertified S cval normalEnv"
+    },
+    {
+      "index": 8,
+      "original": "source_classesNfs(source_core mode)genEnv(source_passShape pass)(MAP cv_type(source_passFormers pass))(source_passTable pass)(source_passClasses pass)=INR (source_genClasses g)",
+      "instantiated": "source_classesNfs(source_core mode)genEnv(source_passShape q)(MAP cv_type(source_passFormers q))(source_passTable q)(source_passClasses q)=INR (source_genClasses g)"
+    },
+    {
+      "index": 9,
+      "original": "SetTheory S",
+      "instantiated": "SetTheory S"
+    },
+    {
+      "index": 10,
+      "original": "source_callsSound S cval normalEnv phi(source_core mode)",
+      "instantiated": "source_callsSound S cval normalEnv phi(source_core mode)"
+    },
+    {
+      "index": 11,
+      "original": "source_whnfFrames(source_core mode)normalEnv",
+      "instantiated": "source_whnfFrames(source_core mode)normalEnv"
+    },
+    {
+      "index": 12,
+      "original": "(!t. LENGTH(source_majorOpeners(source_getDefault (source_genClasses g) t source_defaultMajor))<=\n    source_bs_nP(source_passShape pass)+source_blockK(source_passShape pass))",
+      "instantiated": "(!t. LENGTH(source_majorOpeners(source_getDefault (source_genClasses g) t source_defaultMajor))<=\n    source_bs_nP(source_passShape q)+source_blockK(source_passShape q))"
+    },
+    {
+      "index": 13,
+      "original": "ALL(\\e. source_bvarBound e=0 /\\ source_fvarRange e<=source_ctxNumParams ctx)(source_ctxParams ctx)",
+      "instantiated": "ALL(\\e. source_bvarBound e=0 /\\ source_fvarRange e<=source_ctxNumParams ctx)(source_ctxParams ctx)"
+    },
+    {
+      "index": 14,
+      "original": "source_ctxNumParams ctx<=LENGTH(source_genPrefix g)",
+      "instantiated": "source_ctxNumParams ctx<=LENGTH(source_genPrefix g)"
+    },
+    {
+      "index": 15,
+      "original": "source_memberNames(source_passShape pass)=source_ctxNames ctx",
+      "instantiated": "source_memberNames(source_passShape q)=source_ctxNames ctx"
+    },
+    {
+      "index": 16,
+      "original": "source_retainedNames(source_lfpFrozenValues current)(source_lfpFrozenEnv current)cval normalEnv",
+      "instantiated": "source_retainedNames(source_lfpFrozenValues current)(source_lfpFrozenEnv current)cval normalEnv"
+    },
+    {
+      "index": 17,
+      "original": "source_nameNodup(source_lfpLparams current)",
+      "instantiated": "source_nameNodup(source_lfpLparams current)"
+    },
+    {
+      "index": 18,
+      "original": "source_lfpNames current=source_ctxNames ctx",
+      "instantiated": "source_lfpNames current=source_ctxNames ctx"
+    },
+    {
+      "index": 19,
+      "original": "source_lfpLparams current=source_ctxLps ctx",
+      "instantiated": "source_lfpLparams current=source_ctxLps ctx"
+    },
+    {
+      "index": 20,
+      "original": "LENGTH(source_lfpParams current)=LENGTH(source_ctxParams ctx)",
+      "instantiated": "LENGTH(source_lfpParams current)=LENGTH(source_ctxParams ctx)"
+    },
+    {
+      "index": 21,
+      "original": "rootPhi=Level_substFn phi(source_lfpLparams current)(MAP LParam(source_lfpLparams current))",
+      "instantiated": "rootPhi=Level_substFn phi(source_lfpLparams current)(MAP LParam(source_lfpLparams current))"
+    },
+    {
+      "index": 22,
+      "original": "source_lfpParamSat S current rootPhi initial",
+      "instantiated": "source_lfpParamSat S current rootPhi initial"
+    },
+    {
+      "index": 23,
+      "original": "source_ctxNames ctx=source_memberNames (source_passShape pass)",
+      "instantiated": "source_ctxNames ctx=source_memberNames (source_passShape q)"
+    },
+    {
+      "index": 24,
+      "original": "LENGTH(source_ctxNames ctx)=LENGTH(holes:kexpr list)",
+      "instantiated": "LENGTH(source_ctxNames ctx)=LENGTH(hs:kexpr list)"
+    },
+    {
+      "index": 25,
+      "original": "source_hiAt ctx 0=LENGTH(APPEND(source_ctxParams ctx)holes)",
+      "instantiated": "source_hiAt ctx 0=LENGTH(APPEND(source_ctxParams ctx)hs)"
+    },
+    {
+      "index": 26,
+      "original": "source_boundVariables(APPEND(source_ctxParams ctx)holes)",
+      "instantiated": "source_boundVariables(APPEND(source_ctxParams ctx)hs)"
+    },
+    {
+      "index": 27,
+      "original": "GradedEnvModel S(source_flattenEnv fe)priorval",
+      "instantiated": "GradedEnvModel S(source_flattenEnv base)priorval"
+    },
+    {
+      "index": 28,
+      "original": "(!psi. source_callsSound S priorval(source_flattenEnv fe)psi(source_core mode))",
+      "instantiated": "(!psi. source_callsSound S priorval(source_flattenEnv base)psi(source_core mode))"
+    },
+    {
+      "index": 29,
+      "original": "source_blockLevelParams inputShape",
+      "instantiated": "source_blockLevelParams p"
+    },
+    {
+      "index": 30,
+      "original": "source_nameNodup(source_memberNames inputShape)",
+      "instantiated": "source_nameNodup(source_memberNames p)"
+    },
+    {
+      "index": 31,
+      "original": "source_blockNestCtx(source_passShape pass)(source_passFormers pass)(Env_find normalEnv)=INR(ctx,holes)",
+      "instantiated": "source_blockNestCtx(source_passShape q)(source_passFormers q)(Env_find normalEnv)=INR(ctx,hs)"
+    },
+    {
+      "index": 32,
+      "original": "cval=source_recordedFormerReadings S priorval(source_flattenEnv fe)ctx iws\n    (source_passShape pass)outs(source_passFormers pass)",
+      "instantiated": "cval=source_recordedFormerReadings S priorval(source_flattenEnv base)ctx source_positiveIndexLevels\n    (source_passShape q)outs(source_passFormers q)"
+    },
+    {
+      "index": 33,
+      "original": "current=source_recordedLfpData S priorval(source_flattenEnv fe)ctx iws(source_passShape pass)outs",
+      "instantiated": "current=source_recordedLfpData S priorval(source_flattenEnv base)ctx source_positiveIndexLevels(source_passShape q)outs"
+    },
+    {
+      "index": 34,
+      "original": "ALL(\\e. source_fvarRange(source_nfType e)<=source_bs_nP(source_passShape pass)+source_blockK(source_passShape pass))(source_passTable pass)",
+      "instantiated": "ALL(\\e. source_fvarRange(source_nfType e)<=source_bs_nP(source_passShape q)+source_blockK(source_passShape q))(source_passTable q)"
+    },
+    {
+      "index": 35,
+      "original": "ALL(\\cv. source_fvarRange(cv_type cv)=0 /\\ source_bvarBound(cv_type cv)=0)(source_passFormers pass)",
+      "instantiated": "ALL(\\cv. source_fvarRange(cv_type cv)=0 /\\ source_bvarBound(cv_type cv)=0)(source_passFormers q)"
+    },
+    {
+      "index": 36,
+      "original": "source_lfpLparams current=source_blockLps (source_passShape pass)",
+      "instantiated": "source_lfpLparams current=source_blockLps (source_passShape q)"
+    },
+    {
+      "index": 37,
+      "original": "LENGTH(source_lfpParams current)=source_bs_nP (source_passShape pass)",
+      "instantiated": "LENGTH(source_lfpParams current)=source_bs_nP (source_passShape q)"
+    },
+    {
+      "index": 38,
+      "original": "rootPhi=Level_substFn phi(source_blockLps (source_passShape pass))(MAP LParam(source_blockLps (source_passShape pass)))",
+      "instantiated": "rootPhi=Level_substFn phi(source_blockLps (source_passShape q))(MAP LParam(source_blockLps (source_passShape q)))"
+    },
+    {
+      "index": 39,
+      "original": "initial=source_consValues(MAP(\\a. interp S cval normalEnv(source_readAt(LENGTH(source_genPrefix g))a)phi\n     (source_consValues prefix baseRho))(source_ctxParams ctx))initialBase",
+      "instantiated": "initial=source_consValues(MAP(\\a. interp S cval normalEnv(source_readAt(LENGTH(source_genPrefix g))a)phi\n     (source_consValues prefix baseRho))(source_ctxParams ctx))baseRho"
+    },
+    {
+      "index": 40,
+      "original": "source_lfpFormerRecords S (source_flattenEnv fe) priorval blocks",
+      "instantiated": "source_lfpFormerRecords S (source_flattenEnv base) priorval blocks"
+    },
+    {
+      "index": 41,
+      "original": "ALL(\\name. Env_find (source_flattenEnv fe) name=NONE)(source_ctxNames ctx)",
+      "instantiated": "ALL(\\name. Env_find (source_flattenEnv base) name=NONE)(source_ctxNames ctx)"
+    },
+    {
+      "index": 42,
+      "original": "GradedTransfer S cval normalEnv next genEnv",
+      "instantiated": "GradedTransfer S cval normalEnv next genEnv"
+    },
+    {
+      "index": 43,
+      "original": "GradedEnvModel S genEnv next",
+      "instantiated": "GradedEnvModel S genEnv next"
+    },
+    {
+      "index": 44,
+      "original": "source_callsSound S next genEnv phi(source_core mode)",
+      "instantiated": "source_callsSound S next genEnv phi(source_core mode)"
+    },
+    {
+      "index": 45,
+      "original": "ALL(\\cv. cv_lparams cv=source_blockLps (source_passShape pass) /\\ source_closedWithParams(source_blockLps (source_passShape pass))(cv_type cv) /\\\n    ?caps. Env_find genEnv(cv_name cv)=SOME(CIIndAll cv caps))(source_passFormers pass)",
+      "instantiated": "ALL(\\cv. cv_lparams cv=source_blockLps (source_passShape q) /\\ source_closedWithParams(source_blockLps (source_passShape q))(cv_type cv) /\\\n    ?caps. Env_find genEnv(cv_name cv)=SOME(CIIndAll cv caps))(source_passFormers q)"
+    },
+    {
+      "index": 46,
+      "original": "ALL(source_resolved normalEnv)(source_ctxNames ctx)",
+      "instantiated": "ALL(source_resolved normalEnv)(source_ctxNames ctx)"
+    },
+    {
+      "index": 47,
+      "original": "ALL(source_constsResolve normalEnv)(source_ctxParams ctx)",
+      "instantiated": "ALL(source_constsResolve normalEnv)(source_ctxParams ctx)"
+    },
+    {
+      "index": 48,
+      "original": "source_posForestSupport normalEnv ctx forest",
+      "instantiated": "source_posForestSupport normalEnv ctx forest"
+    },
+    {
+      "index": 49,
+      "original": "source_bs_nP (source_passShape pass)=LENGTH (source_ctxParams ctx)",
+      "instantiated": "source_bs_nP (source_passShape q)=LENGTH (source_ctxParams ctx)"
+    },
+    {
+      "index": 50,
+      "original": "source_checkBlockClasses(source_core mode)normalEnv (source_passShape pass) (source_ctxParams ctx) (source_passCtors pass)=INR(rd,(source_passClasses pass))",
+      "instantiated": "source_checkBlockClasses(source_core mode)normalEnv (source_passShape q) (source_ctxParams ctx) (source_passCtors q)=INR(rd,(source_passClasses q))"
+    },
+    {
+      "index": 51,
+      "original": "LENGTH(source_genPrefix g)=LENGTH (source_ctxParams ctx)+delta",
+      "instantiated": "LENGTH(source_genPrefix g)=LENGTH (source_ctxParams ctx)+(LENGTH(source_genSlots g))"
+    },
+    {
+      "index": 52,
+      "original": "GSat S cval normalEnv(source_variableContext (source_ctxParams ctx))phi(source_dropFrame delta(source_consValues prefix baseRho))",
+      "instantiated": "GSat S cval normalEnv(source_variableContext (source_ctxParams ctx))phi(source_dropFrame (LENGTH(source_genSlots g))(source_consValues prefix baseRho))"
+    },
+    {
+      "index": 53,
+      "original": "GradedEnvModel S normalEnv cval",
+      "instantiated": "GradedEnvModel S normalEnv cval"
+    },
+    {
+      "index": 54,
+      "original": "source_envScoped normalEnv",
+      "instantiated": "source_envScoped normalEnv"
+    },
+    {
+      "index": 55,
+      "original": "(!k. source_callsSound S cval normalEnv phi(source_pureKnot mode k))",
+      "instantiated": "(!k. source_callsSound S cval normalEnv phi(source_pureKnot mode k))"
+    },
+    {
+      "index": 56,
+      "original": "source_lfpFormerRecords S normalEnv cval(APPEND blocks[current])",
+      "instantiated": "source_lfpFormerRecords S normalEnv cval(APPEND blocks[current])"
+    },
+    {
+      "index": 57,
+      "original": "source_lfpStoredRecords S normalEnv cval blocks",
+      "instantiated": "source_lfpStoredRecords S normalEnv cval blocks"
+    },
+    {
+      "index": 58,
+      "original": "source_posExpansionScope normalEnv blocks(source_ctxNames ctx)",
+      "instantiated": "source_posExpansionScope normalEnv blocks(source_ctxNames ctx)"
+    },
+    {
+      "index": 59,
+      "original": "source_lfpCtorReturnGuardCoverage normalEnv blocks",
+      "instantiated": "source_lfpCtorReturnGuardCoverage normalEnv blocks"
+    },
+    {
+      "index": 60,
+      "original": "source_lfpConstructorCoverage S normalEnv blocks",
+      "instantiated": "source_lfpConstructorCoverage S normalEnv blocks"
+    },
+    {
+      "index": 61,
+      "original": "source_lfpShapeCoverage blocks",
+      "instantiated": "source_lfpShapeCoverage blocks"
+    },
+    {
+      "index": 62,
+      "original": "source_lfpNameCoverage normalEnv cval blocks",
+      "instantiated": "source_lfpNameCoverage normalEnv cval blocks"
+    },
+    {
+      "index": 63,
+      "original": "source_lfpCtorSyntaxCoverage normalEnv blocks",
+      "instantiated": "source_lfpCtorSyntaxCoverage normalEnv blocks"
+    },
+    {
+      "index": 64,
+      "original": "source_lfpCtorResultCoverage normalEnv blocks",
+      "instantiated": "source_lfpCtorResultCoverage normalEnv blocks"
+    },
+    {
+      "index": 65,
+      "original": "source_ctxFind ctx=Env_find normalEnv",
+      "instantiated": "source_ctxFind ctx=Env_find normalEnv"
+    },
+    {
+      "index": 66,
+      "original": "LENGTH base=source_hiAt ctx 0",
+      "instantiated": "LENGTH (APPEND(source_ctxParams ctx)hs)=source_hiAt ctx 0"
+    },
+    {
+      "index": 67,
+      "original": "source_posBoundCertifiedForest(source_core mode)normalEnv ctx (source_passTable pass) base forest",
+      "instantiated": "source_posBoundCertifiedForest(source_core mode)normalEnv ctx (source_passTable q) (APPEND(source_ctxParams ctx)hs) forest"
+    },
+    {
+      "index": 68,
+      "original": "ALL(source_posLeafKey ctx)(source_posForest forest)",
+      "instantiated": "ALL(source_posLeafKey ctx)(source_posForest forest)"
+    },
+    {
+      "index": 69,
+      "original": "rows=source_posAnnotateForest forest 1 0",
+      "instantiated": "rows=source_posAnnotateForest forest 1 0"
+    },
+    {
+      "index": 70,
+      "original": "source_lfpTableShape current",
+      "instantiated": "source_lfpTableShape current"
+    },
+    {
+      "index": 71,
+      "original": "source_lfpWidth current=source_lfpMembers current",
+      "instantiated": "source_lfpWidth current=source_lfpMembers current"
+    },
+    {
+      "index": 72,
+      "original": "source_posReadback S cval normalEnv phi ctx[](LENGTH(source_genPrefix g)) (source_consValues prefix baseRho)=\n    source_lfpFrame S current rootPhi initial(source_lfpCarrier S current rootPhi initial)",
+      "instantiated": "source_posReadback S cval normalEnv phi ctx[](LENGTH(source_genPrefix g)) (source_consValues prefix baseRho)=\n    source_lfpFrame S current rootPhi initial(source_lfpCarrier S current rootPhi initial)"
+    },
+    {
+      "index": 73,
+      "original": "GSat S cval normalEnv(source_variableContext base)phi(source_posReadback S cval normalEnv phi ctx[](LENGTH(source_genPrefix g)) (source_consValues prefix baseRho))",
+      "instantiated": "GSat S cval normalEnv(source_variableContext (APPEND(source_ctxParams ctx)hs))phi(source_posReadback S cval normalEnv phi ctx[](LENGTH(source_genPrefix g)) (source_consValues prefix baseRho))"
+    },
+    {
+      "index": 74,
+      "original": "source_boundVariables (source_ctxParams ctx)",
+      "instantiated": "source_boundVariables (source_ctxParams ctx)"
+    },
+    {
+      "index": 75,
+      "original": "source_memberNames (source_passShape pass)=MAP cv_name (source_passFormers pass)",
+      "instantiated": "source_memberNames (source_passShape q)=MAP cv_name (source_passFormers q)"
+    },
+    {
+      "index": 76,
+      "original": "ALL(\\cv. cv_lparams cv=source_blockLps (source_passShape pass) /\\ source_closedWithParams(source_blockLps (source_passShape pass))(cv_type cv) /\\\n     ?caps. Env_find normalEnv(cv_name cv)=SOME(CIIndAll cv caps))(source_passFormers pass)",
+      "instantiated": "ALL(\\cv. cv_lparams cv=source_blockLps (source_passShape q) /\\ source_closedWithParams(source_blockLps (source_passShape q))(cv_type cv) /\\\n     ?caps. Env_find normalEnv(cv_name cv)=SOME(CIIndAll cv caps))(source_passFormers q)"
+    },
+    {
+      "index": 77,
+      "original": "source_generationReady g",
+      "instantiated": "source_generationReady g"
+    },
+    {
+      "index": 78,
+      "original": "ALL(\\a. source_bvarBound a=0 /\\ source_fvarRange a<=source_ctxNumParams ctx)(source_ctxParams ctx)",
+      "instantiated": "ALL(\\a. source_bvarBound a=0 /\\ source_fvarRange a<=source_ctxNumParams ctx)(source_ctxParams ctx)"
+    },
+    {
+      "index": 79,
+      "original": "source_ctxNumParams ctx<=(LENGTH(source_genPrefix g))",
+      "instantiated": "source_ctxNumParams ctx<=(LENGTH(source_genPrefix g))"
+    },
+    {
+      "index": 80,
+      "original": "base=APPEND(source_ctxParams ctx)holes",
+      "instantiated": "(APPEND(source_ctxParams ctx)hs)=APPEND(source_ctxParams ctx)hs"
+    },
+    {
+      "index": 81,
+      "original": "forest=source_posAcceptedForest(source_core mode)pass ctx holes forests",
+      "instantiated": "forest=source_posAcceptedForest(source_core mode)q ctx hs forests"
+    },
+    {
+      "index": 82,
+      "original": "source_passParams pass=source_ctxParams ctx",
+      "instantiated": "source_passParams q=source_ctxParams ctx"
+    },
+    {
+      "index": 83,
+      "original": "genEnv=source_consBlockCtors np(source_passCtors pass)(source_flattenEnv(source_passEnv pass))",
+      "instantiated": "genEnv=source_consBlockCtors (source_bs_nP(source_passShape q))(source_passCtors q)(source_flattenEnv(source_passEnv q))"
+    },
+    {
+      "index": 84,
+      "original": "source_lfpContainerReadingState S(source_flattenEnv fe)priorval blocks",
+      "instantiated": "source_lfpContainerReadingState S(source_flattenEnv base)priorval blocks"
+    },
+    {
+      "index": 85,
+      "original": "source_lfpContainerSupportedState S genEnv next(APPEND blocks[current])",
+      "instantiated": "source_lfpContainerSupportedState S genEnv next(APPEND blocks[current])"
+    },
+    {
+      "index": 86,
+      "original": "source_lfpShapeCoverage(APPEND blocks[current])",
+      "instantiated": "source_lfpShapeCoverage(APPEND blocks[current])"
+    },
+    {
+      "index": 87,
+      "original": "source_resultMapM(source_classFormerTy genEnv(source_passFormers pass))(source_genClasses g)=INR(source_genFormerTys g)",
+      "instantiated": "source_resultMapM(source_classFormerTy genEnv(source_passFormers q))(source_genClasses g)=INR(source_genFormerTys g)"
+    },
+    {
+      "index": 88,
+      "original": "source_classRecTysOk(source_core mode)genEnv g recK(source_bs_recs(source_passShape pass))stream(source_readClasses rd)=INR gens",
+      "instantiated": "source_classRecTysOk(source_core mode)genEnv g (source_blockK(source_passShape q))(source_bs_recs(source_passShape q))stream(source_readClasses rd)=INR gens"
+    },
+    {
+      "index": 89,
+      "original": "source_boundVariables base",
+      "instantiated": "source_boundVariables (APPEND(source_ctxParams ctx)hs)"
+    },
+    {
+      "index": 90,
+      "original": "source_genNumParams g=source_bs_nP(source_passShape pass)",
+      "instantiated": "source_genNumParams g=source_bs_nP(source_passShape q)"
+    },
+    {
+      "index": 91,
+      "original": "source_nameNodup(MAP(\\ca. cv_name(FST ca))(source_allCtors inputShape))",
+      "instantiated": "source_nameNodup(MAP(\\ca. cv_name(FST ca))(source_allCtors p))"
+    },
+    {
+      "index": 92,
+      "original": "source_classesCtors(source_core mode)genEnv(source_passShape pass)(MAP cv_type(source_passFormers pass))rd(source_genClasses g)0(source_genClasses g)=INR(source_genCtors g)",
+      "instantiated": "source_classesCtors(source_core mode)genEnv(source_passShape q)(MAP cv_type(source_passFormers q))rd(source_genClasses g)0(source_genClasses g)=INR(source_genCtors g)"
+    },
+    {
+      "index": 93,
+      "original": "source_classRecsRulesOk(source_core mode)genEnv envR g(source_classRecOf(source_readClasses rd)gens)gens(source_readClasses rd)=INR rules",
+      "instantiated": "source_classRecsRulesOk(source_core mode)genEnv (source_classFeR(source_passShape q)(source_genClasses g)gens(source_readClasses rd)genEnv) g(source_classRecOf(source_readClasses rd)gens)gens(source_readClasses rd)=INR generated"
+    },
+    {
+      "index": 94,
+      "original": "source_lfpCtorSyntaxCoverage genEnv(APPEND blocks[current])",
+      "instantiated": "source_lfpCtorSyntaxCoverage genEnv(APPEND blocks[current])"
+    },
+    {
+      "index": 95,
+      "original": "source_lfpCtorReturnGuardCoverage genEnv(APPEND blocks[current])",
+      "instantiated": "source_lfpCtorReturnGuardCoverage genEnv(APPEND blocks[current])"
+    },
+    {
+      "index": 96,
+      "original": "source_lfpCtorResultCoverage genEnv(APPEND blocks[current])",
+      "instantiated": "source_lfpCtorResultCoverage genEnv(APPEND blocks[current])"
+    },
+    {
+      "index": 97,
+      "original": "ALL2(\\cs ts. source_posInstDeriv(source_core mode)normalEnv ctx(SourcePosCtors[](source_hiAt ctx 0)(MAP LParam(source_ctxLps ctx))(source_ctxParams ctx)(source_ctxNames ctx)holes cs)ts)(source_passCtors pass)forests",
+      "instantiated": "ALL2(\\cs ts. source_posInstDeriv(source_core mode)normalEnv ctx(SourcePosCtors[](source_hiAt ctx 0)(MAP LParam(source_ctxLps ctx))(source_ctxParams ctx)(source_ctxNames ctx)hs cs)ts)(source_passCtors q)forests"
+    },
+    {
+      "index": 98,
+      "original": "ALL(source_posPositiveContainerKey ctx)(source_posForest forest)",
+      "instantiated": "ALL(source_posPositiveContainerKey ctx)(source_posForest forest)"
+    },
+    {
+      "index": 99,
+      "original": "source_lfpFullFitMono S current",
+      "instantiated": "source_lfpFullFitMono S current"
+    },
+    {
+      "index": 100,
+      "original": "source_lfpLevel current rootPhi=Level_eval phi(source_ctxSort ctx)",
+      "instantiated": "source_lfpLevel current rootPhi=Level_eval phi(source_ctxSort ctx)"
+    }
+  ],
+  "status": "Source-text correspondence only; no compiler or HOL execution"
+}

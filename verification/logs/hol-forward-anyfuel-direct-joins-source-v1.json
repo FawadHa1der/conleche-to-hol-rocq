@@ -1,0 +1,99 @@
+{
+  "status": "four_source_proof_bodies_authored_and_source_reviewed_uncompiled_unsealed",
+  "new_sources": {
+    "port/hol-light/source_anyfuel_container_history_actual_graph_kit_direct.ml": "2690e7e118794287a994b721069b8cdb688f03b849263ea52b37b381ea0e78e8",
+    "port/hol-light/source_anyfuel_projection_available_checked_witness.ml": "eae286664cd7bf7ba8c0a4cc34e939244b3d9db46c5c04146649c482cdcc02eb",
+    "port/hol-light/source_anyfuel_projection_available_entry_checked.ml": "78447de44ed0c0b20858b1cb0ac3452cad4648a52fa43c5989a2b4d37766971a",
+    "port/hol-light/source_anyfuel_projection_available_table_types_direct.ml": "286a0ccc1de8c8cd2f756fd9c5dc43c347c42f3582b60237b60eed7e10622c52"
+  },
+  "source_pins": {
+    "port/hol-light/source_anyfuel_container_history_actual_graph_kit.ml": "189f502eb3d9873fb07ba6a1fc7ef94b985d6d0f7b5fae1e7abace519028ecf5",
+    "port/hol-light/source_anyfuel_container_history_actual_graph_kit_direct.ml": "2690e7e118794287a994b721069b8cdb688f03b849263ea52b37b381ea0e78e8",
+    "port/hol-light/source_anyfuel_fitted_actual_pass_graph_induction.ml": "50969508815532d3ffe1d2c42f4cffca59bd912dec5d12358def164d38de1a3a",
+    "port/hol-light/source_anyfuel_container_history_graph_laws.ml": "59f8cdd5c35b50e4df0e1edcef7e750547ff1bf4591206b3c2f8b08f86666d87",
+    "port/hol-light/source_fitted_graph_kit_clauses.ml": "379ee0fe4be5927bdd04a33f6e9c92114fc5f7a1b0b42d7fc71281604ac81dc6",
+    "port/hol-light/source_anyfuel_projection_available_checked_witness.ml": "eae286664cd7bf7ba8c0a4cc34e939244b3d9db46c5c04146649c482cdcc02eb",
+    "port/hol-light/source_anyfuel_projection_available_entry_checked.ml": "78447de44ed0c0b20858b1cb0ac3452cad4648a52fa43c5989a2b4d37766971a",
+    "port/hol-light/source_anyfuel_projection_available_table_types_direct.ml": "286a0ccc1de8c8cd2f756fd9c5dc43c347c42f3582b60237b60eed7e10622c52",
+    "port/hol-light/source_anyfuel_projection_available_entry.ml": "f53ec8e04b6f0c1968b04a9a85aedfaa79034571de9fa69e12c28d237d7621b4",
+    "port/hol-light/source_anyfuel_projection_available_table_types.ml": "5ca2327ca62d18c2de94826f2f197d9f104684c381ce9c47a21be4bd2e5b7ff6",
+    "port/hol-light/source_projection_checked_parts.ml": "9186d28a2b534e5ff21738f750ac5eec10bc011de6cf0e2818481040d19f3fda",
+    "port/hol-light/source_projection_native_static.ml": "ec4c836f1f67017ff54b362a30349de4b037f0305514b62fcad800c09a0c4c20",
+    "port/hol-light/source_projection_native_witness.ml": "801c1158b9eeb4462712ce09814bf447b2bcb7e09567b9d3436f6dff602e8c4a",
+    "port/hol-light/source_projection_checked_body.ml": "884f2cc12918239879696ad7a19db326cdaa8dd325cf9fe4ce882b5aee1d6046",
+    "port/hol-light/source_container_history_services.ml": "2a4e50b96d16c8d475c439f8a687f0d36d779c74fc554574e54b554c528a3257",
+    "port/hol-light/source_table_type_laws.ml": "3c5c250711545d97c6b6b8cf12e155c47b680c958366c8bce56fab0b49821494",
+    "port/hol-light/source_projection_available_table_types_direct.ml": "cb89d58152308871cf304db9c2a3457706c402fa64d47d7e0a6c77aafe4f6501",
+    "port/hol-light/source_projection_accepted_table_entries_exact.ml": "b3d1824d49c811367890acb7dda939ef3c5564e2336b9d352f9fe312e304e65e"
+  },
+  "source_reviews": [
+    {
+      "reviewer": "port/verification/logs/hol-forward-anyfuel-graphkit-direct-source-review-v1.py",
+      "reviewer_sha256": "0fb1c118ab4312577290dae043e22f3567c4c70b33e81bbbf063e12a23aa127b",
+      "report": "port/verification/logs/hol-forward-anyfuel-graphkit-direct-source-review-v1.json",
+      "report_sha256": "97dda842db3559c45626f977cc61ec2a153435215b5dace4e045fa9dc48b8560"
+    },
+    {
+      "reviewer": "port/verification/logs/hol-forward-anyfuel-available-direct-source-review-v1.py",
+      "reviewer_sha256": "5882810311f162b1442d65bb1de4ce8bed1a4bee5dd40e007c734f35f2c9e174",
+      "report": "port/verification/logs/hol-forward-anyfuel-available-direct-source-review-v1.json",
+      "report_sha256": "8d5c56a1c9f37c582a054fc1518604af9f17e3a9fa2762ebfd2d8f7d9cb1462b"
+    }
+  ],
+  "semantic_changes": [
+    "The anyfuel GraphRecKit consumer uses the explicit five-clause equivalence, which unfolds st_univ/st_app as well as membership and type-universe operations.",
+    "The graph consumer uses literal recorded constructor readings, installed environment, current datum and reading. All 33 four-law premises match actual outer/witness/prefix facts or reflexivity; all five clauses match after sequential-let and alpha normalization.",
+    "Available history supplies arbitrary current-fuel checker soundness directly through the original all-fuel KNOT service. It is only used at the checking environment; original GradedTransfer connects it to target native witness/body interpretation.",
+    "The table body carries the literal installed table and derives previous-entry lookup from accepted table-entry metadata; no abbreviation equation or extra projection-types callback is introduced."
+  ],
+  "preserved_scope": [
+    "Original anyfuel graph-kit, available-entry and available-table theorem statements are byte-identical in the corresponding new consumers.",
+    "All seven graph witnesses are shared; prior mixed-fuel prefix is not replaced by fixed-core acceptance or a common fuel.",
+    "Arbitrary caller tails, recursive singleton carriers, erased projection fields and zero-parameter cases remain within the original provider contracts."
+  ],
+  "actual_validation": "Python source-expression comparison and explicit SPECL/provider argument audit only; no OCaml compiler, HOL theorem initializer, FIFO, proof child or parent mutation.",
+  "future_export_guards": "All four new sources check both hyp=[] and frees(concl)=[] if their theorem initializers later execute. No successful runtime closure is claimed now.",
+  "first_fresh_available_cohort": [
+    "Source_context_exact",
+    "Source_anyfuel_projection_available_checked_witness",
+    "Source_anyfuel_projection_available_entry_checked"
+  ],
+  "same_six_original_providers": [
+    "Source_container_history_services",
+    "Source_projection_checked_body",
+    "Source_projection_checked_parts",
+    "Source_projection_native_static",
+    "Source_projection_native_witness",
+    "Source_table_type_laws"
+  ],
+  "later_table_inputs": [
+    "Source_projection_accepted_table_entries_exact",
+    "Source_projection_table_native",
+    "Source_table_graded_transfer",
+    "Source_table_type_laws",
+    "Source_table_records"
+  ],
+  "remaining_obligations": [
+    {
+      "provider": "SOURCE_ANYFUEL_ACTUAL_PASS_GRAPH_INDUCTION",
+      "status": "uncompiled/unsealed; archived body still uses ABBREV_TAC followed by reverse-orientation bare ASSUME. Its actual context and final closure must be repaired/checked before admission; this packet does not assume its proof succeeded."
+    },
+    {
+      "provider": "SOURCE_ANYFUEL_CONTAINER_HISTORY_GRAPH_RECURSOR_LAWS",
+      "status": "uncompiled/unsealed; exact 33-input contract is matched, but four-law provider tactic execution and all upstream anyfuel history/execution proofs remain pending."
+    },
+    {
+      "provider": "SOURCE_FITTED_GRAPH_KIT_CLAUSES",
+      "status": "uncompiled/unsealed definitional bridge; original source retained and included as a pinned dependency."
+    },
+    {
+      "provider": "SOURCE_ANYFUEL_CONTAINER_HISTORY_ACTUAL_RECURSOR_STATE / actual block-tail / table-history consumers",
+      "status": "original source contracts connect generated installed history to available checking history and final table state. Their bodies still need exact-context review/admission and later binding to the separately accepted direct consumers; no mere renaming chain created here."
+    },
+    {
+      "provider": "SOURCE_ANYFUEL_DECLARATION_WITNESS / production cached InstallRun",
+      "status": "Parser-owned arbitrary-fuel declaration induction and cached-to-pure execution refinement remain uncompiled/open; fixed-core full-fold success is not substituted for this boundary."
+    }
+  ],
+  "review_development_note": "The first temporary available-context reviewer attempted to rename the bound ps before removing its universal binder and correctly failed its premise assertion. The corrected source reviewer strips that binder first; no proof body or statement changed for this reviewer repair."
+}

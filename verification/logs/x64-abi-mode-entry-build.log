@@ -1,0 +1,503 @@
+CHECK AguaLAbiHeadOwned
+Closed under the global context
+EXIT AguaLAbiHeadOwned 0 seconds 0.27 peakKiB 288084
+CHECK AguaLAbiExecute
+Closed under the global context
+EXIT AguaLAbiExecute 0 seconds 0.68 peakKiB 449552
+CHECK AguaLAbiModeCode
+File "/tmp/conagua-abi810/AguaLAbiModeCode.v", line 26, characters 28-43:
+Error: The variable immediate_exact was not found in the current environment.
+
+EXIT AguaLAbiModeCode 1 seconds 0.21 peakKiB 313264
+CHECK AguaLModeDispatch
+File "/tmp/conagua-abi810/AguaLModeDispatch.v", line 24, characters 50-61:
+Error:
+In environment
+p : list (string * AguaL.fundecl)
+g : nat
+entry : string
+fuel : nat
+m : AguaL.mem
+Lookup :
+  AguaL.lookup p entry =
+  Some
+    {|
+      AguaL.nparams := 0; AguaL.nlocals := 1; AguaL.body := modeDispatch g
+    |}
+Unable to unify
+ "AguaL.mapResult firstResult
+    (AguaL.bind (AguaL.Error (AguaL.NoFunction "check_a"))
+       (fun '(vs, s) => AguaL.Ok (vs, AguaL.heap s)))"
+with
+ "AguaL.bind
+    (AguaL.bind
+       (AguaL.bind
+          (if eqb (W 3) (W 1)
+           then
+            AguaL.bind
+              (AguaL.bind
+                 (AguaL.bind
+                    (AguaL.evalE (AguaL.Const (W 1))
+                       {|
+                         AguaL.heap := AguaL.setGlobal m g (W 3);
+                         AguaL.locals := AguaL.localsInit []
+                       |})
+                    (fun v : word => AguaL.Ok [v]))
+                 (fun vs : list word =>
+                  AguaL.bind
+                    (AguaL.invoke p (AguaL.exec p fuel) "check_a" vs
+                       {|
+                         AguaL.heap := AguaL.setGlobal m g (W 3);
+                         AguaL.locals := AguaL.localsInit []
+                       |})
+                    (fun '(rs, t) =>
+                     AguaL.Ok (AguaL.Normal, AguaL.setLoc t 0 (hd (W 0) rs)))))
+              (fun r : AguaL.signal * AguaL.state =>
+               match r with
+               | (AguaL.Normal, t) =>
+                   AguaL.bind
+                     (AguaL.bind (AguaL.evalE (AguaL.Var 0) t)
+                        (fun v : word => AguaL.Ok [v]))
+                     (fun vs : list word => AguaL.Ok (AguaL.Returned vs, t))
+               | (AguaL.Broke as r0, t) | (AguaL.Returned _ as r0, t) =>
+                   AguaL.Ok (r0, t)
+               end)
+           else
+            AguaL.Ok
+              (AguaL.Normal,
+               {|
+                 AguaL.heap := AguaL.setGlobal m g (W 3);
+                 AguaL.locals := AguaL.localsInit []
+               |}))
+          (fun r : AguaL.signal * AguaL.state =>
+           match r with
+           | (AguaL.Normal, t) =>
+               AguaL.bind
+                 (if eqb (AguaL.globals (AguaL.heap t) g) (W 3)
+                  then
+                   AguaL.bind
+                     (AguaL.bind
+                        (AguaL.bind (AguaL.evalE (AguaL.Const (W 0)) t)
+                           (fun v : word => AguaL.Ok [v]))
+                        (fun vs : list word =>
+                         AguaL.bind
+                           (AguaL.invoke p (AguaL.exec p fuel) "check_a" vs t)
+                           (fun '(rs, t0) =>
+                            AguaL.Ok
+                              (AguaL.Normal, AguaL.setLoc t0 0 (hd (W 0) rs)))))
+                     (fun r1 : AguaL.signal * AguaL.state =>
+                      match r1 with
+                      | (AguaL.Normal, t0) =>
+                          AguaL.bind
+                            (AguaL.bind (AguaL.evalE (AguaL.Var 0) t0)
+                               (fun v : word => AguaL.Ok [v]))
+                            (fun vs : list word =>
+                             AguaL.Ok (AguaL.Returned vs, t0))
+                      | (AguaL.Broke as r2, t0) |
+                        (AguaL.Returned _ as r2, t0) => 
+                          AguaL.Ok (r2, t0)
+                      end)
+                  else AguaL.Ok (AguaL.Normal, t))
+                 (fun r1 : AguaL.signal * AguaL.state =>
+                  match r1 with
+                  | (AguaL.Normal, t0) =>
+                      AguaL.bind
+                        (if eqb (AguaL.globals (AguaL.heap t0) g) (W 2)
+                         then
+                          AguaL.bind
+                            (AguaL.bind
+                               (AguaL.invoke p (AguaL.exec p fuel) "check_b"
+                                  [] t0)
+                               (fun '(rs, t1) =>
+                                AguaL.Ok
+                                  (AguaL.Normal,
+                                   AguaL.setLoc t1 0 (hd (W 0) rs))))
+                            (fun r3 : AguaL.signal * AguaL.state =>
+                             match r3 with
+                             | (AguaL.Normal, t1) =>
+                                 AguaL.bind
+                                   (AguaL.bind (AguaL.evalE (AguaL.Var 0) t1)
+                                      (fun v : word => AguaL.Ok [v]))
+                                   (fun vs : list word =>
+                                    AguaL.Ok (AguaL.Returned vs, t1))
+                             | (AguaL.Broke as r4, t1) |
+                               (AguaL.Returned _ as r4, t1) =>
+                                 AguaL.Ok (r4, t1)
+                             end)
+                         else AguaL.Ok (AguaL.Normal, t0))
+                        (fun r3 : AguaL.signal * AguaL.state =>
+                         match r3 with
+                         | (AguaL.Normal, _) =>
+                             AguaL.Error (AguaL.Aborted (W 0))
+                         | (AguaL.Broke as r4, t1) |
+                           (AguaL.Returned _ as r4, t1) => 
+                             AguaL.Ok (r4, t1)
+                         end)
+                  | (AguaL.Broke as r2, t0) | (AguaL.Returned _ as r2, t0) =>
+                      AguaL.Ok (r2, t0)
+                  end)
+           | (AguaL.Broke as r0, t) | (AguaL.Returned _ as r0, t) =>
+               AguaL.Ok (r0, t)
+           end))
+       (fun '(r0, t) =>
+        AguaL.Ok
+          (AguaL.retVal r0,
+           {|
+             AguaL.heap := AguaL.heap t; AguaL.locals := AguaL.localsInit []
+           |})))
+    (fun '(vs, s) => AguaL.Ok (vs, AguaL.heap s))".
+
+EXIT AguaLModeDispatch 1 seconds 0.36 peakKiB 168572
+CHECK AguaLModeDispatch
+File "/tmp/conagua-abi810/AguaLModeDispatch.v", line 30, characters 50-61:
+Error:
+In environment
+p : list (string * AguaL.fundecl)
+g : nat
+entry : string
+fuel : nat
+m : AguaL.mem
+Lookup :
+  AguaL.lookup p entry =
+  Some
+    {|
+      AguaL.nparams := 0; AguaL.nlocals := 1; AguaL.body := modeDispatch g
+    |}
+One :
+  AguaL.evalC (AguaL.Compare AguaL.Eq (AguaL.Glob g) (AguaL.Const (W 1)))
+    {|
+      AguaL.heap := AguaL.setGlobal m g (W 3);
+      AguaL.locals := AguaL.localsInit []
+    |} =
+  AguaL.Ok false
+Three :
+  AguaL.evalC (AguaL.Compare AguaL.Eq (AguaL.Glob g) (AguaL.Const (W 3)))
+    {|
+      AguaL.heap := AguaL.setGlobal m g (W 3);
+      AguaL.locals := AguaL.localsInit []
+    |} =
+  AguaL.Ok true
+Unable to unify
+ "AguaL.mapResult firstResult
+    (AguaL.bind (AguaL.Error (AguaL.NoFunction "check_a"))
+       (fun '(vs, s) => AguaL.Ok (vs, AguaL.heap s)))"
+with
+ "AguaL.bind
+    (AguaL.bind
+       (AguaL.bind
+          (AguaL.bind
+             (AguaL.bind
+                (AguaL.invoke p (AguaL.exec p fuel) "check_a" [
+                   W 0]
+                   {|
+                     AguaL.heap := AguaL.setGlobal m g (W 3);
+                     AguaL.locals := AguaL.localsInit []
+                   |})
+                (fun '(rs, t) =>
+                 AguaL.Ok (AguaL.Normal, AguaL.setLocs t [0%nat] rs)))
+             (fun r : AguaL.signal * AguaL.state =>
+              match r with
+              | (AguaL.Normal, t) =>
+                  AguaL.Ok (AguaL.Returned [AguaL.locals t 0], t)
+              | (AguaL.Broke as r0, t) | (AguaL.Returned _ as r0, t) =>
+                  AguaL.Ok (r0, t)
+              end))
+          (fun r : AguaL.signal * AguaL.state =>
+           match r with
+           | (AguaL.Normal, t) =>
+               AguaL.bind
+                 (AguaL.bind
+                    (AguaL.evalC
+                       (AguaL.Compare AguaL.Eq (AguaL.Glob g)
+                          (AguaL.Const (W 2)))
+                       t)
+                    (fun v : bool =>
+                     if v
+                     then
+                      AguaL.bind
+                        (AguaL.bind
+                           (AguaL.invoke p (AguaL.exec p fuel) "check_b" [] t)
+                           (fun '(rs, t0) =>
+                            AguaL.Ok
+                              (AguaL.Normal, AguaL.setLocs t0 [0%nat] rs)))
+                        (fun r1 : AguaL.signal * AguaL.state =>
+                         match r1 with
+                         | (AguaL.Normal, t0) =>
+                             AguaL.Ok
+                               (AguaL.Returned [AguaL.locals t0 0], t0)
+                         | (AguaL.Broke as r2, t0) |
+                           (AguaL.Returned _ as r2, t0) => 
+                             AguaL.Ok (r2, t0)
+                         end)
+                     else AguaL.Ok (AguaL.Normal, t)))
+                 (fun r1 : AguaL.signal * AguaL.state =>
+                  match r1 with
+                  | (AguaL.Normal, _) => AguaL.Error (AguaL.Aborted (W 0))
+                  | (AguaL.Broke as r2, t0) | (AguaL.Returned _ as r2, t0) =>
+                      AguaL.Ok (r2, t0)
+                  end)
+           | (AguaL.Broke as r0, t) | (AguaL.Returned _ as r0, t) =>
+               AguaL.Ok (r0, t)
+           end))
+       (fun '(r0, t) =>
+        AguaL.Ok
+          (AguaL.retVal r0,
+           {|
+             AguaL.heap := AguaL.heap t;
+             AguaL.locals :=
+               AguaL.locals
+                 {|
+                   AguaL.heap := AguaL.setGlobal m g (W 3);
+                   AguaL.locals := AguaL.localsInit []
+                 |}
+           |})))
+    (fun '(vs, s) => AguaL.Ok (vs, AguaL.heap s))".
+
+EXIT AguaLModeDispatch 1 seconds 0.26 peakKiB 168804
+CHECK AguaLModeDispatch
+File "/tmp/conagua-abi810/AguaLModeDispatch.v", line 33, characters 116-127:
+Error:
+In environment
+p : list (string * AguaL.fundecl)
+g : nat
+entry : string
+fuel : nat
+m : AguaL.mem
+Lookup :
+  AguaL.lookup p entry =
+  Some
+    {|
+      AguaL.nparams := 0; AguaL.nlocals := 1; AguaL.body := modeDispatch g
+    |}
+One :
+  AguaL.evalC (AguaL.Compare AguaL.Eq (AguaL.Glob g) (AguaL.Const (W 1)))
+    {|
+      AguaL.heap := AguaL.setGlobal m g (W 3);
+      AguaL.locals := AguaL.localsInit []
+    |} =
+  AguaL.Ok false
+Three :
+  AguaL.evalC (AguaL.Compare AguaL.Eq (AguaL.Glob g) (AguaL.Const (W 3)))
+    {|
+      AguaL.heap := AguaL.setGlobal m g (W 3);
+      AguaL.locals := AguaL.localsInit []
+    |} =
+  AguaL.Ok true
+fd : AguaL.fundecl
+state : AguaL.state
+Unable to unify
+ "AguaL.Ok ([hd (W 0) (AguaL.retVal AguaL.Normal)], AguaL.heap state)"
+with
+ "AguaL.bind
+    (AguaL.bind
+       (AguaL.bind
+          (AguaL.bind
+             (AguaL.bind
+                (AguaL.bind
+                   (AguaL.exec p fuel (AguaL.body fd)
+                      {|
+                        AguaL.heap := AguaL.setGlobal m g (W 3);
+                        AguaL.locals := AguaL.localsInit [W 0]
+                      |})
+                   (fun '(r0, t) =>
+                    AguaL.Ok
+                      (AguaL.retVal r0,
+                       {|
+                         AguaL.heap := AguaL.heap t;
+                         AguaL.locals := AguaL.localsInit []
+                       |})))
+                (fun '(rs, t) =>
+                 AguaL.Ok (AguaL.Normal, AguaL.setLoc t 0 (hd (W 0) rs))))
+             (fun r : AguaL.signal * AguaL.state =>
+              match r with
+              | (AguaL.Normal, t) =>
+                  AguaL.Ok (AguaL.Returned [AguaL.locals t 0], t)
+              | (AguaL.Broke as r0, t) | (AguaL.Returned _ as r0, t) =>
+                  AguaL.Ok (r0, t)
+              end))
+          (fun r : AguaL.signal * AguaL.state =>
+           match r with
+           | (AguaL.Normal, t) =>
+               AguaL.bind
+                 (AguaL.bind
+                    (AguaL.evalC
+                       (AguaL.Compare AguaL.Eq (AguaL.Glob g)
+                          (AguaL.Const (W 2)))
+                       t)
+                    (fun v : bool =>
+                     if v
+                     then
+                      AguaL.bind
+                        (AguaL.bind
+                           match AguaL.lookup p "check_b" with
+                           | Some fd =>
+                               AguaL.bind
+                                 (AguaL.exec p fuel 
+                                    (AguaL.body fd)
+                                    {|
+                                      AguaL.heap := AguaL.heap t;
+                                      AguaL.locals := AguaL.localsInit []
+                                    |})
+                                 (fun '(r2, t0) =>
+                                  AguaL.Ok
+                                    (AguaL.retVal r2,
+                                     {|
+                                       AguaL.heap := AguaL.heap t0;
+                                       AguaL.locals := AguaL.locals t
+                                     |}))
+                           | None => AguaL.Error (AguaL.NoFunction "check_b")
+                           end
+                           (fun '(rs, t0) =>
+                            AguaL.Ok
+                              (AguaL.Normal, AguaL.setLoc t0 0 (hd (W 0) rs))))
+                        (fun r1 : AguaL.signal * AguaL.state =>
+                         match r1 with
+                         | (AguaL.Normal, t0) =>
+                             AguaL.Ok
+                               (AguaL.Returned [AguaL.locals t0 0], t0)
+                         | (AguaL.Broke as r2, t0) |
+                           (AguaL.Returned _ as r2, t0) => 
+                             AguaL.Ok (r2, t0)
+                         end)
+                     else AguaL.Ok (AguaL.Normal, t)))
+                 (fun r1 : AguaL.signal * AguaL.state =>
+                  match r1 with
+                  | (AguaL.Normal, _) => AguaL.Error (AguaL.Aborted (W 0))
+                  | (AguaL.Broke as r2, t0) | (AguaL.Returned _ as r2, t0) =>
+                      AguaL.Ok (r2, t0)
+                  end)
+           | (AguaL.Broke as r0, t) | (AguaL.Returned _ as r0, t) =>
+               AguaL.Ok (r0, t)
+           end))
+       (fun '(r0, t) =>
+        AguaL.Ok
+          (AguaL.retVal r0,
+           {|
+             AguaL.heap := AguaL.heap t; AguaL.locals := AguaL.localsInit []
+           |})))
+    (fun '(vs, s) => AguaL.Ok (vs, AguaL.heap s))".
+
+EXIT AguaLModeDispatch 1 seconds 0.26 peakKiB 170792
+CHECK AguaLModeDispatch
+Closed under the global context
+EXIT AguaLModeDispatch 0 seconds 0.26 peakKiB 169444
+CHECK AguaLAbiModeCode
+File "/tmp/conagua-abi810/AguaLAbiModeCode.v", line 28, characters 10-28:
+Error: The variable cmp_unsigned_below was not found in the current
+environment.
+
+EXIT AguaLAbiModeCode 1 seconds 0.26 peakKiB 180096
+CHECK AguaLAbiModeCode
+Closed under the global context
+EXIT AguaLAbiModeCode 0 seconds 0.72 peakKiB 212620
+CHECK AguaLAbiGlobalCell
+File "/tmp/conagua-abi810/AguaLAbiGlobalCell.v", line 19, characters 68-69:
+Error: Cannot infer this placeholder of type "word" in
+environment:
+t : descriptorTable
+d : data
+base, input, n, pins, np, g : nat
+Base : regs d R8 = address base
+
+EXIT AguaLAbiGlobalCell 1 seconds 0.26 peakKiB 179572
+CHECK AguaLAbiGlobalCell
+File "/tmp/conagua-abi810/AguaLAbiGlobalCell.v", line 20, characters 12-30:
+Error: The variable setup_cell_natural was not found in the current
+environment.
+
+EXIT AguaLAbiGlobalCell 1 seconds 0.26 peakKiB 182620
+CHECK AguaLModeDispatch
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT AguaLModeDispatch 0 seconds 0.26 peakKiB 171404
+CHECK AguaLAbiGlobalCell
+File "/tmp/conagua-abi810/AguaLAbiGlobalCell.v", line 26, characters 40-54:
+Error: The variable address_offset was not found in the current environment.
+
+EXIT AguaLAbiGlobalCell 1 seconds 0.26 peakKiB 182184
+CHECK AguaLAbiGlobalCell
+Closed under the global context
+EXIT AguaLAbiGlobalCell 0 seconds 0.52 peakKiB 213928
+CHECK AguaLAbiModeSetup
+Closed under the global context
+EXIT AguaLAbiModeSetup 0 seconds 0.26 peakKiB 182560
+CHECK AguaLAbiModeEntry
+Closed under the global context
+EXIT AguaLAbiModeEntry 0 seconds 0.67 peakKiB 215832
+CHECK AguaLAbiModeMemory
+File "/tmp/conagua-abi810/AguaLAbiModeMemory.v", line 39, characters 2-107:
+Error: User interrupt.
+
+EXIT AguaLAbiModeMemory 1 seconds 56.13 peakKiB 225736
+CHECK AguaLAbiModeMemory
+Closed under the global context
+EXIT AguaLAbiModeMemory 0 seconds 0.57 peakKiB 217392
+CHECK AguaLAbiModeTrampoline
+Closed under the global context
+EXIT AguaLAbiModeTrampoline 0 seconds 0.53 peakKiB 218900
+CHECK AguaLAbiModeReturned
+Closed under the global context
+EXIT AguaLAbiModeReturned 0 seconds 0.26 peakKiB 189692
+CHECK AguaLAbiModeProgram
+Closed under the global context
+EXIT AguaLAbiModeProgram 0 seconds 1.5 peakKiB 291900
+CHECK X64BranchReturn
+File "/tmp/conagua-abi810/X64BranchReturn.v", line 13, characters 51-55:
+Error:
+In environment
+code, gap : list directive
+label : string
+tail : list directive
+target : X64Words.X64Words.word
+P, Q, R : data -> Prop
+Branch : BranchTriple code label true P Q
+Return : ReturnTriple (Label label :: tail) target Q R
+p : list directive
+h : Host p
+k : nat
+d : data
+K : state -> Prop
+Code : Segment p k (code ++ gap ++ Label label :: tail)
+Initial : P d
+Next :
+  forall t : data,
+  R t -> Eventually (hostExecutable h) K {| machine := t; pc := target |}
+The term "Code" has type "Segment p k (code ++ gap ++ Label label :: tail)"
+while it is expected to have type "list directive".
+
+EXIT X64BranchReturn 1 seconds 0.21 peakKiB 159744
+CHECK X64BranchReturn
+File "/tmp/conagua-abi810/X64BranchReturn.v", line 15, characters 92-104:
+Error: Unable to find an instance for the variable ds.
+
+EXIT X64BranchReturn 1 seconds 0.21 peakKiB 158108
+CHECK X64BranchReturn
+Closed under the global context
+EXIT X64BranchReturn 0 seconds 0.41 peakKiB 191624
+CHECK AguaLAbiHeadDecline
+File "/tmp/conagua-abi810/AguaLAbiHeadDecline.v", line 52, characters 51-62:
+Error: Cannot find a relation to rewrite.
+
+EXIT AguaLAbiHeadDecline 1 seconds 0.26 peakKiB 182488
+CHECK AguaLAbiHeadDecline
+File "/tmp/conagua-abi810/AguaLAbiHeadDecline.v", line 52, characters 149-159:
+Error: No such assumption.
+
+EXIT AguaLAbiHeadDecline 1 seconds 0.26 peakKiB 181580
+CHECK AguaLAbiHeadDecline
+Closed under the global context
+EXIT AguaLAbiHeadDecline 0 seconds 0.52 peakKiB 212324
+CHECK AguaLAbiDecline
+Closed under the global context
+EXIT AguaLAbiDecline 0 seconds 0.5 peakKiB 211856
+CHECK AguaLAbiDeclineReturn
+Closed under the global context
+EXIT AguaLAbiDeclineReturn 0 seconds 0.52 peakKiB 227372
+CHECK AguaLAbiCallBounds
+Closed under the global context
+EXIT AguaLAbiCallBounds 0 seconds 0.52 peakKiB 215208
+CHECK AguaLAbiTotal
+Closed under the global context
+EXIT AguaLAbiTotal 0 seconds 1.51 peakKiB 292840
+PASS selected incoming ABI/caller bridge modules.

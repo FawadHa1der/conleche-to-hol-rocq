@@ -1,0 +1,206 @@
+{
+  "status": "source_only_concrete_outer_whnf_read_bodies_uncompiled_unsealed",
+  "source": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_whnf_reads.ml",
+    "sha256": "d0472559c8227efca75b2f720e29897504b3a5f2184a7092c1252a2d4f3d68e5",
+    "text": "(* Ordered dynamic reads in CoreC.unfoldDefinitionI and reduceNatI,\n   followed by the literal outer weak-head loop. The whole StateT result,\n   including errors and cache writes, is compared at the final promise\n   snapshot. Recursive core/whnf hypotheses belong to the later knot\n   induction; none is an operational guard. *)\nopen Con_leche;;\nopen Source_inference;;\nopen Source_refinement_inference;;\nopen Source_native;;\nopen Source_literal_ops;;\nopen Source_cached_calls;;\nopen Source_cached_constant_reads;;\nopen Source_cached_leaf_refinement;;\nopen Source_cached_native_reduction;;\nopen Source_cached_whnf_loop;;\nopen Source_actual_promise_state_composition;;\nopen Source_actual_promise_core_spine;;\nopen Source_actual_promise_projection_reads;;\n\nlet SOURCE_PROMISE_QUERY_BIND_REFINES = prove\n (`!size sync fetch query next tail.\n   source_promiseRefines size sync fetch\n    (\\slots.source_cachedPure(query slots:A)) /\\\n   (!answer:A.source_promiseRefines size sync(next answer)(tail answer)) ==>\n   source_promiseRefines size sync(source_promiseBind fetch next)\n    (\\slots.tail(query slots)slots)`,\n  REPEAT GEN_TAC THEN\n  DISCH_THEN(MP_TAC o MATCH_MP SOURCE_PROMISE_BIND_REFINES) THEN\n  REWRITE_TAC[SOURCE_CACHED_BIND;SOURCE_CACHED_PURE;SOURCE_BIND_INR;FST;SND]);;\n\nlet SOURCE_PROMISE_UNFOLD_DEFINITION = new_definition\n `source_promiseUnfoldDefinition fe size sync actor e=\n   match getAppFn e with\n    EConst n us -> source_promiseBind(source_promiseFindCached fe size sync actor n)\n     (\\info.match info with SOME(CIDefn cv body hint) ->\n       if LENGTH us=LENGTH(cv_lparams cv) then\n        source_promiseBind(source_promiseValueRun fe size sync actor n us)\n         (\\value.source_promiseLift(source_cachedPure(SOME(mkAppN value(getAppArgs e)))))\n       else source_promiseLift(source_cachedPure NONE)\n      | _ -> source_promiseLift(source_cachedPure NONE))\n   | _ -> source_promiseLift(source_cachedPure NONE)`;;\n\nlet SOURCE_PROMISE_UNFOLD_DEFINITION_REFINES = prove\n (`!fe size sync actor e.source_promiseRefines size sync\n   (source_promiseUnfoldDefinition fe size sync actor e)\n   (\\slots.source_cachedUnfoldDefinition(source_promiseIndex fe slots)e)`,\n  REPEAT GEN_TAC THEN\n  STRUCT_CASES_TAC(ISPEC `getAppFn(e:kexpr)`(cases \"kexpr\")) THEN\n  REWRITE_TAC[SOURCE_PROMISE_UNFOLD_DEFINITION;SOURCE_CACHED_UNFOLD_DEFINITION] THEN\n  TRY(REWRITE_TAC[SOURCE_PROMISE_LIFT_REFINES]) THEN\n  MATCH_MP_TAC SOURCE_PROMISE_QUERY_BIND_REFINES THEN CONJ_TAC THENL\n   [REWRITE_TAC[SOURCE_PROMISE_FIND_CACHED_REFINES];\n    X_GEN_TAC `info:constant_info option` THEN\n    DISJ_CASES_THEN2 ASSUME_TAC\n     (X_CHOOSE_THEN `ci:constant_info` ASSUME_TAC)\n     (ISPEC `info:constant_info option`(cases \"option\")) THEN\n    ASM_REWRITE_TAC[SOURCE_PROMISE_LIFT_REFINES] THEN\n    STRUCT_CASES_TAC(ISPEC `ci:constant_info`(cases \"constant_info\")) THEN\n    ASM_REWRITE_TAC[SOURCE_PROMISE_LIFT_REFINES] THEN\n    COND_CASES_TAC THEN REWRITE_TAC[SOURCE_PROMISE_LIFT_REFINES] THEN\n    MATCH_MP_TAC SOURCE_PROMISE_BIND_REFINES THEN\n    REWRITE_TAC[SOURCE_PROMISE_VALUE_REFINES;SOURCE_PROMISE_LIFT_REFINES]]);;\n\nlet SOURCE_PROMISE_NAT_PAIR = new_definition\n `source_promiseNatPair wh d c failOnLits a b=\n   source_promiseBind(wh d a)(\\wa.\n    match source_rawNatLit wa with NONE -> source_promiseLift(source_cachedPure NONE)\n    | SOME n1 -> source_promiseBind(wh d b)(\\wb.\n      match source_rawNatLit wb with NONE -> source_promiseLift(source_cachedPure NONE)\n      | SOME n2 -> if failOnLits then\n         source_promiseLift(source_cachedThrow(MK_source_error SourceUnsupported SourceNativeNatUnsupported))\n        else source_promiseLift(source_cachedPure(source_natOpResult c n1 n2))))`;;\n\nlet SOURCE_PROMISE_NAT_PAIR_REFINES = prove\n (`!size sync wh r.\n   (!d e.source_promiseRefines size sync(wh d e)\n    (\\slots.source_cachedCallWhnf(r slots)d e)) ==>\n   !d c failOnLits a b.source_promiseRefines size sync\n    (source_promiseNatPair wh d c failOnLits a b)\n    (\\slots.source_cachedNatPair(r slots)d c failOnLits a b)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REPEAT GEN_TAC THEN\n  REWRITE_TAC[SOURCE_PROMISE_NAT_PAIR;SOURCE_CACHED_NAT_PAIR] THEN\n  MATCH_MP_TAC SOURCE_PROMISE_BIND_REFINES THEN ASM_REWRITE_TAC[] THEN\n  X_GEN_TAC `wa:kexpr` THEN\n  STRUCT_CASES_TAC(ISPEC `source_rawNatLit wa`(cases \"option\")) THEN\n  REWRITE_TAC[SOURCE_PROMISE_LIFT_REFINES] THEN\n  MATCH_MP_TAC SOURCE_PROMISE_BIND_REFINES THEN ASM_REWRITE_TAC[] THEN\n  X_GEN_TAC `wb:kexpr` THEN\n  STRUCT_CASES_TAC(ISPEC `source_rawNatLit wb`(cases \"option\")) THEN\n  REWRITE_TAC[SOURCE_PROMISE_LIFT_REFINES] THEN\n  COND_CASES_TAC THEN REWRITE_TAC[SOURCE_PROMISE_LIFT_REFINES]);;\n\nlet SOURCE_PROMISE_NAT_FALLBACK = new_definition\n `source_promiseNatFallback fe size sync actor wh d c a b=\n   if MEM c source_natWfNames then\n    source_promiseBind(source_promiseGuardList source_promiseNatGuards fe size sync actor)\n     (\\supported.if supported then source_promiseNatPair wh d c T a b\n      else source_promiseLift(source_cachedPure NONE))\n   else source_promiseLift(source_cachedPure NONE)`;;\n\nlet SOURCE_PROMISE_NAT_FALLBACK_REFINES = prove\n (`!fe size sync actor wh r.\n   (!d e.source_promiseRefines size sync(wh d e)\n    (\\slots.source_cachedCallWhnf(r slots)d e)) ==>\n   !d c a b.source_promiseRefines size sync\n    (source_promiseNatFallback fe size sync actor wh d c a b)\n    (\\slots.if MEM c source_natWfNames /\\ source_indexedNatSupported(source_promiseIndex fe slots)\n      then source_cachedNatPair(r slots)d c T a b else source_cachedPure NONE)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REPEAT GEN_TAC THEN\n  REWRITE_TAC[SOURCE_PROMISE_NAT_FALLBACK] THEN\n  ASM_CASES_TAC `MEM (c:kname) source_natWfNames` THEN\n  ASM_REWRITE_TAC[SOURCE_PROMISE_LIFT_REFINES] THEN\n  MATCH_MP_TAC SOURCE_PROMISE_QUERY_BIND_REFINES THEN CONJ_TAC THENL\n   [REWRITE_TAC[SOURCE_PROMISE_NAT_SUPPORTED_REFINES];\n    X_GEN_TAC `supported:bool` THEN BOOL_CASES_TAC `supported:bool` THEN\n    ASM_REWRITE_TAC[SOURCE_PROMISE_LIFT_REFINES] THEN\n    MATCH_MP_TAC SOURCE_PROMISE_NAT_PAIR_REFINES THEN ASM_REWRITE_TAC[]]);;\n\nlet SOURCE_PROMISE_REDUCE_NAT = new_definition\n `source_promiseReduceNat fe size sync actor wh d e=match e with\n   EApp(EConst c [])a -> if c=natSuccName then\n    source_promiseBind(source_promiseGuardList source_promiseNatGuards fe size sync actor)\n     (\\supported.if supported then source_promiseBind(wh d a)\n       (\\wa.source_promiseLift(source_cachedPure(match source_rawNatLit wa with\n         SOME n -> SOME(ELit(LitNat(n+1))) | NONE -> NONE)))\n      else source_promiseLift(source_cachedPure NONE))\n    else source_promiseLift(source_cachedPure NONE)\n  | EApp(EApp(EConst c [])a)b -> if MEM c source_natBinaryNames then\n    source_promiseBind(source_promiseFindCached fe size sync actor c)\n     (\\info.if (match info with SOME(CIDefn cv value hint) -> T | _ -> F)\n       then source_promiseNatPair wh d c F a b\n       else source_promiseNatFallback fe size sync actor wh d c a b)\n    else source_promiseNatFallback fe size sync actor wh d c a b\n  | _ -> source_promiseLift(source_cachedPure NONE)`;;\n\nlet SOURCE_PROMISE_REDUCE_NAT_REFINES = prove\n (`!fe size sync actor wh r.\n   (!d e.source_promiseRefines size sync(wh d e)\n    (\\slots.source_cachedCallWhnf(r slots)d e)) ==>\n   !d e.source_promiseRefines size sync\n    (source_promiseReduceNat fe size sync actor wh d e)\n    (\\slots.source_cachedReduceNat(r slots)(source_promiseIndex fe slots)d e)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REPEAT GEN_TAC THEN\n  REWRITE_TAC[SOURCE_PROMISE_REDUCE_NAT;SOURCE_CACHED_REDUCE_NAT;\n    SOURCE_INDEXED_NAT_OP_STORED] THEN\n  REPEAT(source_refinement_match_case_tac THEN ASM_REWRITE_TAC[]) THEN\n  TRY(REWRITE_TAC[SOURCE_PROMISE_LIFT_REFINES]) THEN\n  REPEAT(source_refinement_cond_tac THEN ASM_REWRITE_TAC[]) THEN\n  TRY(MATCH_MP_TAC SOURCE_PROMISE_NAT_FALLBACK_REFINES THEN ASM_REWRITE_TAC[]) THEN\n  TRY(REWRITE_TAC[SOURCE_PROMISE_LIFT_REFINES]) THEN\n  MATCH_MP_TAC SOURCE_PROMISE_QUERY_BIND_REFINES THEN CONJ_TAC THENL\n   [REWRITE_TAC[SOURCE_PROMISE_NAT_SUPPORTED_REFINES;SOURCE_PROMISE_FIND_CACHED_REFINES];\n    REPEAT GEN_TAC THEN REPEAT(source_refinement_match_case_tac THEN ASM_REWRITE_TAC[]) THEN\n    REPEAT(source_refinement_cond_tac THEN ASM_REWRITE_TAC[]) THEN\n    TRY(REWRITE_TAC[SOURCE_PROMISE_LIFT_REFINES]) THEN\n    TRY(MATCH_MP_TAC SOURCE_PROMISE_NAT_PAIR_REFINES THEN ASM_REWRITE_TAC[]) THEN\n    TRY(MATCH_MP_TAC SOURCE_PROMISE_NAT_FALLBACK_REFINES THEN ASM_REWRITE_TAC[]) THEN\n    MATCH_MP_TAC SOURCE_PROMISE_BIND_REFINES THEN ASM_REWRITE_TAC[] THEN\n    GEN_TAC THEN REWRITE_TAC[SOURCE_PROMISE_LIFT_REFINES]]);;\n\nlet SOURCE_PROMISE_WHNF_STEP = new_definition\n `source_promiseWhnfStep fe size sync actor core wh d k e=\n   source_promiseBind(core F d e)(\\e1.\n    source_promiseBind(source_promiseReduceNat fe size sync actor wh d e1)(\\native.\n     match native with SOME e2 -> k e2 | NONE ->\n      source_promiseBind(source_promiseUnfoldDefinition fe size sync actor e1)(\\delta.\n       match delta with SOME e2 -> k e2 | NONE -> source_promiseLift(source_cachedPure e1))))`;;\n\nlet SOURCE_PROMISE_WHNF_STEP_REFINES = prove\n (`!fe size sync actor core wh r d k tail.\n   (!cheap d e.source_promiseRefines size sync(core cheap d e)\n    (\\slots.source_cachedCallWhnfCore(r slots)cheap d e)) /\\\n   (!d e.source_promiseRefines size sync(wh d e)\n    (\\slots.source_cachedCallWhnf(r slots)d e)) /\\\n   (!e.source_promiseRefines size sync(k e)(\\slots.tail slots e)) ==>\n   !e.source_promiseRefines size sync(source_promiseWhnfStep fe size sync actor core wh d k e)\n    (\\slots.source_cachedWhnfStep(r slots)(source_promiseIndex fe slots)d(tail slots)e)`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN GEN_TAC THEN\n  REWRITE_TAC[SOURCE_PROMISE_WHNF_STEP;SOURCE_CACHED_WHNF_STEP] THEN\n  MATCH_MP_TAC SOURCE_PROMISE_BIND_REFINES THEN ASM_REWRITE_TAC[] THEN\n  X_GEN_TAC `e1:kexpr` THEN MATCH_MP_TAC SOURCE_PROMISE_BIND_REFINES THEN CONJ_TAC THENL\n   [MATCH_MP_TAC SOURCE_PROMISE_REDUCE_NAT_REFINES THEN ASM_REWRITE_TAC[];\n    X_GEN_TAC `native:kexpr option`] THEN\n  STRUCT_CASES_TAC(ISPEC `native:kexpr option`(cases \"option\")) THEN ASM_REWRITE_TAC[] THEN\n  MATCH_MP_TAC SOURCE_PROMISE_BIND_REFINES THEN CONJ_TAC THENL\n   [REWRITE_TAC[SOURCE_PROMISE_UNFOLD_DEFINITION_REFINES];\n    X_GEN_TAC `delta:kexpr option` THEN\n    STRUCT_CASES_TAC(ISPEC `delta:kexpr option`(cases \"option\")) THEN\n    ASM_REWRITE_TAC[SOURCE_PROMISE_LIFT_REFINES]]);;\n\nlet SOURCE_PROMISE_WHNF_LOOP = new_recursive_definition num_RECURSION\n `(!fe size sync actor core wh d e.source_promiseWhnfLoop 0 fe size sync actor core wh d e=\n    source_promiseLift(source_cachedThrow(MK_source_error SourceInternal SourceCoreWhnfLoopFuel))) /\\\n  (!n fe size sync actor core wh d e.source_promiseWhnfLoop(SUC n)fe size sync actor core wh d e=\n    source_promiseWhnfStep fe size sync actor core wh d\n     (source_promiseWhnfLoop n fe size sync actor core wh d)e)`;;\n\nlet SOURCE_PROMISE_WHNF_LOOP_REFINES = prove\n (`!n fe size sync actor core wh r.\n   (!cheap d e.source_promiseRefines size sync(core cheap d e)\n    (\\slots.source_cachedCallWhnfCore(r slots)cheap d e)) /\\\n   (!d e.source_promiseRefines size sync(wh d e)\n    (\\slots.source_cachedCallWhnf(r slots)d e)) ==>\n   !d e.source_promiseRefines size sync(source_promiseWhnfLoop n fe size sync actor core wh d e)\n    (\\slots.source_cachedWhnfLoop n(r slots)(source_promiseIndex fe slots)d e)`,\n  INDUCT_TAC THENL\n   [REPEAT GEN_TAC THEN DISCH_TAC THEN REPEAT GEN_TAC THEN\n    REWRITE_TAC[SOURCE_PROMISE_WHNF_LOOP;SOURCE_CACHED_WHNF_LOOP;SOURCE_PROMISE_LIFT_REFINES];\n    REPEAT GEN_TAC THEN STRIP_TAC THEN REPEAT GEN_TAC THEN\n    REWRITE_TAC[SOURCE_PROMISE_WHNF_LOOP;SOURCE_CACHED_WHNF_LOOP] THEN\n    MATCH_MP_TAC SOURCE_PROMISE_WHNF_STEP_REFINES THEN ASM_REWRITE_TAC[] THEN\n    X_GEN_TAC `next:kexpr` THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]]);;\n\nlet SOURCE_PROMISE_WHNF_BODY = new_definition\n `source_promiseWhnfBody fe size sync actor core wh d e=\n   source_promiseWhnfLoop source_whnfLoopFuel fe size sync actor core wh d e`;;\n\nlet SOURCE_PROMISE_WHNF_BODY_REFINES = prove\n (`!fe size sync actor core wh r.\n   (!cheap d e.source_promiseRefines size sync(core cheap d e)\n    (\\slots.source_cachedCallWhnfCore(r slots)cheap d e)) /\\\n   (!d e.source_promiseRefines size sync(wh d e)\n    (\\slots.source_cachedCallWhnf(r slots)d e)) ==>\n   !d e.source_promiseRefines size sync(source_promiseWhnfBody fe size sync actor core wh d e)\n    (\\slots.source_cachedWhnfBody(r slots)(source_promiseIndex fe slots)d e)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REPEAT GEN_TAC THEN\n  REWRITE_TAC[SOURCE_PROMISE_WHNF_BODY;SOURCE_CACHED_WHNF_BODY] THEN\n  MATCH_MP_TAC SOURCE_PROMISE_WHNF_LOOP_REFINES THEN ASM_REWRITE_TAC[]);;\n\nlet SOURCE_PROMISE_MEMO_WHNF_REFINES = prove\n (`!fe size sync actor core wh r.\n   (!cheap d e.source_promiseRefines size sync(core cheap d e)\n    (\\slots.source_cachedCallWhnfCore(r slots)cheap d e)) /\\\n   (!d e.source_promiseRefines size sync(wh d e)\n    (\\slots.source_cachedCallWhnf(r slots)d e)) ==>\n   !d e.source_promiseRefines size sync\n    (source_promiseMemoUnary SourceMemoWhnf(source_promiseWhnfBody fe size sync actor core wh)d e)\n    (\\slots.source_cachedMemoUnary SourceMemoWhnf\n      (source_cachedWhnfBody(r slots)(source_promiseIndex fe slots))d e)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REPEAT GEN_TAC THEN\n  MATCH_MP_TAC SOURCE_PROMISE_MEMO_UNARY_REFINES THEN\n  MATCH_MP_TAC SOURCE_PROMISE_WHNF_BODY_REFINES THEN ASM_REWRITE_TAC[]);;\n\nlet source_actual_promise_whnf_reads_theorems=[\n \"SOURCE_PROMISE_QUERY_BIND_REFINES\",SOURCE_PROMISE_QUERY_BIND_REFINES;\n \"SOURCE_PROMISE_UNFOLD_DEFINITION_REFINES\",SOURCE_PROMISE_UNFOLD_DEFINITION_REFINES;\n \"SOURCE_PROMISE_NAT_PAIR_REFINES\",SOURCE_PROMISE_NAT_PAIR_REFINES;\n \"SOURCE_PROMISE_NAT_FALLBACK_REFINES\",SOURCE_PROMISE_NAT_FALLBACK_REFINES;\n \"SOURCE_PROMISE_REDUCE_NAT_REFINES\",SOURCE_PROMISE_REDUCE_NAT_REFINES;\n \"SOURCE_PROMISE_WHNF_STEP_REFINES\",SOURCE_PROMISE_WHNF_STEP_REFINES;\n \"SOURCE_PROMISE_WHNF_LOOP_REFINES\",SOURCE_PROMISE_WHNF_LOOP_REFINES;\n \"SOURCE_PROMISE_WHNF_BODY_REFINES\",SOURCE_PROMISE_WHNF_BODY_REFINES;\n \"SOURCE_PROMISE_MEMO_WHNF_REFINES\",SOURCE_PROMISE_MEMO_WHNF_REFINES];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE ACTUAL PROMISE WHNF READS VERIFIED] %s\\n%!\" name)source_actual_promise_whnf_reads_theorems;;\n"
+  },
+  "direct_source_dependencies": [
+    {
+      "unit": "Con_leche",
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/con_leche.ml",
+      "sha256": "b9cd76866cb87125cc2963cae26b5365e8829ddc354e8705e63b73fb490e6258"
+    },
+    {
+      "unit": "Source_inference",
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_inference.ml",
+      "sha256": "9c8d2e352861c89a11027ee76b693c30c1733aeea4602f02464ddc53a1a04801"
+    },
+    {
+      "unit": "Source_refinement_inference",
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_refinement_inference.ml",
+      "sha256": "40c38df0d3542ac7f85951bffd180651f8a62c24a78135a3d4df38d516d158eb"
+    },
+    {
+      "unit": "Source_native",
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_native.ml",
+      "sha256": "2840274e607002e62bdc5757e9ffbfaec7b28c75089a08f289d1bb4a2dd8fe33"
+    },
+    {
+      "unit": "Source_literal_ops",
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_literal_ops.ml",
+      "sha256": "cd5e97dcf25bcf7a4a23f669015d23a9ab596974472415038d17311433c223cb"
+    },
+    {
+      "unit": "Source_cached_calls",
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_cached_calls.ml",
+      "sha256": "758855de474624d29c5c85776d113e2d5a0fc444885dd3826ca6a317dad4d704"
+    },
+    {
+      "unit": "Source_cached_constant_reads",
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_cached_constant_reads.ml",
+      "sha256": "c71f8d4fcf296e58f6a84aa616d67190d51981bd840b9a62b6f7cebe1d4d70cd"
+    },
+    {
+      "unit": "Source_cached_leaf_refinement",
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_cached_leaf_refinement.ml",
+      "sha256": "0785359c966bcb73d47be59799bd45072a57f11ddfe5ff3a0c641e82df1e68bd"
+    },
+    {
+      "unit": "Source_cached_native_reduction",
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_cached_native_reduction.ml",
+      "sha256": "13e9251d54cce700cc0e60a57be387db7f19c9d4b558c1281b7bf161b7cc5828"
+    },
+    {
+      "unit": "Source_cached_whnf_loop",
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_cached_whnf_loop.ml",
+      "sha256": "25b086850a46bf39b17c03ce793658942b171a0811d8db74bb1ba843bf5a7c2d"
+    },
+    {
+      "unit": "Source_actual_promise_state_composition",
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_state_composition.ml",
+      "sha256": "c681de8f677fafc65308e9a57ef999e2e01973f26f55197d6d7f1d21873a6ea3"
+    },
+    {
+      "unit": "Source_actual_promise_core_spine",
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_core_spine.ml",
+      "sha256": "20b1abaa0cdd60a25f94f59aa043e098940a7b5755877d40cdecaa2663a18c83"
+    },
+    {
+      "unit": "Source_actual_promise_projection_reads",
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_projection_reads.ml",
+      "sha256": "ef50e482f4ae7859821c5962c45e8a1ec083ae46b7757423ea04c3e0262fdbde"
+    }
+  ],
+  "textual_provider_audit": {
+    "SOURCE_BIND_INR": "Source_inference",
+    "SOURCE_CACHED_BIND": "Source_cached_calls",
+    "SOURCE_CACHED_NAT_PAIR": "Source_cached_native_reduction",
+    "SOURCE_CACHED_PURE": "Source_cached_calls",
+    "SOURCE_CACHED_REDUCE_NAT": "Source_cached_native_reduction",
+    "SOURCE_CACHED_UNFOLD_DEFINITION": "Source_cached_leaf_refinement",
+    "SOURCE_CACHED_WHNF_BODY": "Source_cached_whnf_loop",
+    "SOURCE_CACHED_WHNF_LOOP": "Source_cached_whnf_loop",
+    "SOURCE_CACHED_WHNF_STEP": "Source_cached_whnf_loop",
+    "SOURCE_INDEXED_NAT_OP_STORED": "Source_cached_native_reduction",
+    "SOURCE_PROMISE_BIND_REFINES": "Source_actual_promise_state_composition",
+    "SOURCE_PROMISE_FIND_CACHED_REFINES": "Source_actual_promise_core_spine",
+    "SOURCE_PROMISE_LIFT_REFINES": "Source_actual_promise_state_composition",
+    "SOURCE_PROMISE_MEMO_UNARY_REFINES": "Source_actual_promise_state_composition",
+    "SOURCE_PROMISE_NAT_SUPPORTED_REFINES": "Source_actual_promise_projection_reads",
+    "SOURCE_PROMISE_VALUE_REFINES": "Source_actual_promise_state_composition",
+    "source_refinement_cond_tac": "Source_refinement_inference",
+    "source_refinement_match_case_tac": "Source_refinement_inference"
+  },
+  "upstream_excerpts": [
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/ConLeche/Cached/CoreC.lean",
+      "source_sha256": "f7bdd72ecebd4e80e20b6069dd2b0ff0e0c12d79d2d7341b76f70827c2deccc8",
+      "start_line": 61,
+      "end_line": 77,
+      "text": "/-- Twin of `unfoldDefinition` (monadic: the unfolded value is read\nthrough the `(name, levels)` cache).  Like the spec, a theorem never\nunfolds. -/\ndef unfoldDefinitionI (fe : FEnv) (e : Expr) : CheckCM (Option Expr) := do\n  match Expr.getAppFn e with\n  | .const n us => do\n    let nm \u2190 pure n\n    match fe.find? nm with\n    | some (.defnInfo cv _ _) =>\n      if us.length = cv.levelParams.length then do\n        let v \u2190 constValAtM fe n nm us\n        let args \u2190 pure (Expr.getAppArgsC e)\n        let r \u2190 mkAppNM v args\n        pure (some r)\n      else pure none\n    | _ => pure none\n  | _ => pure none\n",
+      "text_sha256": "ab23136c0c872e24a9e98b96430ae6256f683cb4eaf27e9415b3158632c2c027"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/ConLeche/Cached/CoreC.lean",
+      "source_sha256": "f7bdd72ecebd4e80e20b6069dd2b0ff0e0c12d79d2d7341b76f70827c2deccc8",
+      "start_line": 87,
+      "end_line": 150,
+      "text": "/-- Twin of `reduceNat`. -/\ndef reduceNatI (r : CoreFnsI) (fe : FEnv) (depth : Nat) (e : Expr) :\n    CheckCM (Option Expr) := do\n  match e with\n  | .app f\u2081 b =>\n    match f\u2081 with\n    | .const c us =>\n      match us with\n      | _ :: _ => pure none\n      | [] => do\n        let cn \u2190 pure c\n        if cn = natSuccName \u2227 natLitSupportedF fe then do\n          let w \u2190 r.whnf depth b\n          match \u2190 pure (rawNatLitC? w) with\n          | some n => do\n            let r \u2190 pure (Expr.lit (.natVal (n + 1)))\n            pure (some r)\n          | none => pure none\n        else pure none\n    | .app f\u2082 a =>\n      match f\u2082 with\n      | .const c us =>\n        match us with\n        | _ :: _ => pure none\n        | [] => do\n          let cn \u2190 pure c\n          if (cn = natAddName \u2228 cn = natSubName \u2228 cn = natMulName \u2228\n              cn = natPowName \u2228 cn = natBeqName \u2228 cn = natBleName \u2228\n              cn = natDivName \u2228 cn = natModName \u2228 cn = natGcdName \u2228\n              cn = natLandName \u2228 cn = natLorName \u2228 cn = natXorName \u2228\n              cn = natShiftLeftName \u2228 cn = natShiftRightName) \u2227\n              natOpStoredF fe cn = true then do\n            -- first argument first; the second only behind a literal\n            -- (official `reduce_bin_nat_op`; the spec's D15 note)\n            let w\u2081 \u2190 r.whnf depth a\n            match \u2190 pure (rawNatLitC? w\u2081) with\n            | some n\u2081 => do\n              let w\u2082 \u2190 r.whnf depth b\n              match \u2190 pure (rawNatLitC? w\u2082) with\n              | some n\u2082 =>\n                match natOpResult cn n\u2081 n\u2082 with\n                | some x => do\n                  let r \u2190 pure x\n                  pure (some r)\n                | none => pure none\n              | none => pure none\n            | none => pure none\n          else if natOpWfNames.contains cn \u2227 natLitSupportedF fe then do\n            let w\u2081 \u2190 r.whnf depth a\n            match \u2190 pure (rawNatLitC? w\u2081) with\n            | some _ => do\n              let w\u2082 \u2190 r.whnf depth b\n              match \u2190 pure (rawNatLitC? w\u2082) with\n              | some _ => throw (.notImplemented\n                  s!\"native Nat computation on literals ({cn})\")\n              | none => pure none\n            | none => pure none\n          else pure none\n      | _ => pure none\n    | _ => pure none\n  | _ => pure none\n\n/-- Twin of `iotaCertsFull` (task #342 L10, \u03b9's case 3), in bulk form:\nthe consumed arguments are kept in an accumulator and substituted into\n",
+      "text_sha256": "2fa4db8309fd50560bd97571bc74658b2a3f20c8bd07f55bde780f7fb0fccdfa"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/ConLeche/Cached/CoreC.lean",
+      "source_sha256": "f7bdd72ecebd4e80e20b6069dd2b0ff0e0c12d79d2d7341b76f70827c2deccc8",
+      "start_line": 892,
+      "end_line": 910,
+      "text": "@[inline] def whnfStepI (r : CoreFnsI) (fe : FEnv) (depth : Nat)\n    (k : Expr \u2192 CheckCM Expr) (e : Expr) : CheckCM Expr := do\n  let e\u2081 \u2190 r.whnfCore false depth e\n  match \u2190 reduceNatI r fe depth e\u2081 with\n  | some e\u2082 => k e\u2082\n  | none =>\n    match \u2190 unfoldDefinitionI fe e\u2081 with\n    | some e\u2082 => k e\u2082\n    | none => pure e\u2081\n\n/-- Twin of `whnfLoop`. -/\ndef whnfLoopI (r : CoreFnsI) (fe : FEnv) (depth : Nat) :\n    Nat \u2192 Expr \u2192 CheckCM Expr\n  | 0, _ => throw (.internal \"fuel exhausted: whnf loop\")\n  | n + 1, e => whnfStepI r fe depth (whnfLoopI r fe depth n) e\n\n/-- Twin of `whnfBody`. -/\ndef whnfBodyI (r : CoreFnsI) (fe : FEnv) : Nat \u2192 Expr \u2192 CheckCM Expr :=\n  fun depth e => whnfLoopI r fe depth whnfLoopFuel e\n",
+      "text_sha256": "058ba467e6a7aa62f5a72c76f823b40bcd5ce8fd19fa88f3f5b33ce67f8a2dd0"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/ConLeche/Cached/StateC.lean",
+      "source_sha256": "3572a3df97e104c5e1d8c474d04a23199bca5b517e1014802911c19c5b0ddb04",
+      "start_line": 198,
+      "end_line": 206,
+      "text": "  pure (Expr.abstract1C e d)\n\n@[inline] def abstractRangeM (e : Expr) (d k : Nat) : CheckCM Expr :=\n  pure (Expr.abstractRangeC e d k)\n\n@[inline] def mkAppNM (f : Expr) (args : List Expr) : CheckCM Expr :=\n  pure (Expr.mkAppN f args)\n\n@[inline] def instSpineM (args : List Expr) (t : Nat) (e : Expr) :\n",
+      "text_sha256": "4829aa962abd6ae1b3833795315abf6823c1ac4b065f6ddc4e49bf49dff1e9fe"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/ConLeche/Cached/StateC.lean",
+      "source_sha256": "3572a3df97e104c5e1d8c474d04a23199bca5b517e1014802911c19c5b0ddb04",
+      "start_line": 298,
+      "end_line": 315,
+      "text": "/-- The level-instantiated *value* of the stored definition `n`. -/\ndef constValAtM (fe : FEnv) (_nI : Name) (n : Name) (us : List Level) :\n    CheckCM Expr := do\n  let hit? \u2190 modifyGet fun s => (s.constValAt[(n, us)]?, s)\n  match hit? with\n  | some i => pure i\n  | none =>\n    match fe.find? n with\n    | some (.defnInfo cv v _) =>\n      let i \u2190 instLevelParamsM cv.levelParams us v\n      modify fun s =>\n        let mp := s.constValAt\n        let s := { s with constValAt := \u2205 }\n        { s with constValAt := mp.insert (n, us) i }\n      pure i\n    | _ => throw (.internal \"constValAtM: not a stored definition\")\n\n/-- The level-instantiated right-hand side of the rule for constructor\n",
+      "text_sha256": "5c902ecbd999089197766a166fa2bbe7b015bc8e8dfbc5dbfcbf27680863c07c"
+    }
+  ],
+  "statements": [
+    {
+      "name": "SOURCE_PROMISE_QUERY_BIND_REFINES",
+      "text": "!size sync fetch query next tail.\n   source_promiseRefines size sync fetch\n    (\\slots.source_cachedPure(query slots:A)) /\\\n   (!answer:A.source_promiseRefines size sync(next answer)(tail answer)) ==>\n   source_promiseRefines size sync(source_promiseBind fetch next)\n    (\\slots.tail(query slots)slots)",
+      "sha256": "86f332ec1e28a7ef52d29280800e21600d98f4321433cd8e39c8aadc948496e9"
+    },
+    {
+      "name": "SOURCE_PROMISE_UNFOLD_DEFINITION_REFINES",
+      "text": "!fe size sync actor e.source_promiseRefines size sync\n   (source_promiseUnfoldDefinition fe size sync actor e)\n   (\\slots.source_cachedUnfoldDefinition(source_promiseIndex fe slots)e)",
+      "sha256": "584e10e6b0b80c6f7a9cf109eaf09334431dd21194229438a7aa8a51db5a56dd"
+    },
+    {
+      "name": "SOURCE_PROMISE_NAT_PAIR_REFINES",
+      "text": "!size sync wh r.\n   (!d e.source_promiseRefines size sync(wh d e)\n    (\\slots.source_cachedCallWhnf(r slots)d e)) ==>\n   !d c failOnLits a b.source_promiseRefines size sync\n    (source_promiseNatPair wh d c failOnLits a b)\n    (\\slots.source_cachedNatPair(r slots)d c failOnLits a b)",
+      "sha256": "33cab0e3d6f847fb73037081f6299e8b741db8e07126981fa964c1b7835319bc"
+    },
+    {
+      "name": "SOURCE_PROMISE_NAT_FALLBACK_REFINES",
+      "text": "!fe size sync actor wh r.\n   (!d e.source_promiseRefines size sync(wh d e)\n    (\\slots.source_cachedCallWhnf(r slots)d e)) ==>\n   !d c a b.source_promiseRefines size sync\n    (source_promiseNatFallback fe size sync actor wh d c a b)\n    (\\slots.if MEM c source_natWfNames /\\ source_indexedNatSupported(source_promiseIndex fe slots)\n      then source_cachedNatPair(r slots)d c T a b else source_cachedPure NONE)",
+      "sha256": "64cd70490c80779056636d5226d34a0edf15fac5f9d3ce0c5b809a5ac12d8d31"
+    },
+    {
+      "name": "SOURCE_PROMISE_REDUCE_NAT_REFINES",
+      "text": "!fe size sync actor wh r.\n   (!d e.source_promiseRefines size sync(wh d e)\n    (\\slots.source_cachedCallWhnf(r slots)d e)) ==>\n   !d e.source_promiseRefines size sync\n    (source_promiseReduceNat fe size sync actor wh d e)\n    (\\slots.source_cachedReduceNat(r slots)(source_promiseIndex fe slots)d e)",
+      "sha256": "2f49c01b30d86828f0c97c25d4a1a72c51ad2e1d3e2bb4f2599292e4e2443a97"
+    },
+    {
+      "name": "SOURCE_PROMISE_WHNF_STEP_REFINES",
+      "text": "!fe size sync actor core wh r d k tail.\n   (!cheap d e.source_promiseRefines size sync(core cheap d e)\n    (\\slots.source_cachedCallWhnfCore(r slots)cheap d e)) /\\\n   (!d e.source_promiseRefines size sync(wh d e)\n    (\\slots.source_cachedCallWhnf(r slots)d e)) /\\\n   (!e.source_promiseRefines size sync(k e)(\\slots.tail slots e)) ==>\n   !e.source_promiseRefines size sync(source_promiseWhnfStep fe size sync actor core wh d k e)\n    (\\slots.source_cachedWhnfStep(r slots)(source_promiseIndex fe slots)d(tail slots)e)",
+      "sha256": "395c98c4a21d56e958c098db1785c7375f36d68698d0935261f80bfd4af8c49a"
+    },
+    {
+      "name": "SOURCE_PROMISE_WHNF_LOOP_REFINES",
+      "text": "!n fe size sync actor core wh r.\n   (!cheap d e.source_promiseRefines size sync(core cheap d e)\n    (\\slots.source_cachedCallWhnfCore(r slots)cheap d e)) /\\\n   (!d e.source_promiseRefines size sync(wh d e)\n    (\\slots.source_cachedCallWhnf(r slots)d e)) ==>\n   !d e.source_promiseRefines size sync(source_promiseWhnfLoop n fe size sync actor core wh d e)\n    (\\slots.source_cachedWhnfLoop n(r slots)(source_promiseIndex fe slots)d e)",
+      "sha256": "757300f728450f1601353f7b72961363d1aa8959ccafeff019773805396033f8"
+    },
+    {
+      "name": "SOURCE_PROMISE_WHNF_BODY_REFINES",
+      "text": "!fe size sync actor core wh r.\n   (!cheap d e.source_promiseRefines size sync(core cheap d e)\n    (\\slots.source_cachedCallWhnfCore(r slots)cheap d e)) /\\\n   (!d e.source_promiseRefines size sync(wh d e)\n    (\\slots.source_cachedCallWhnf(r slots)d e)) ==>\n   !d e.source_promiseRefines size sync(source_promiseWhnfBody fe size sync actor core wh d e)\n    (\\slots.source_cachedWhnfBody(r slots)(source_promiseIndex fe slots)d e)",
+      "sha256": "41eb6ece7b0c7df0f97cfddb4ce92ee7bb76d951a33eba8877a49673b7ae62e9"
+    },
+    {
+      "name": "SOURCE_PROMISE_MEMO_WHNF_REFINES",
+      "text": "!fe size sync actor core wh r.\n   (!cheap d e.source_promiseRefines size sync(core cheap d e)\n    (\\slots.source_cachedCallWhnfCore(r slots)cheap d e)) /\\\n   (!d e.source_promiseRefines size sync(wh d e)\n    (\\slots.source_cachedCallWhnf(r slots)d e)) ==>\n   !d e.source_promiseRefines size sync\n    (source_promiseMemoUnary SourceMemoWhnf(source_promiseWhnfBody fe size sync actor core wh)d e)\n    (\\slots.source_cachedMemoUnary SourceMemoWhnf\n      (source_cachedWhnfBody(r slots)(source_promiseIndex fe slots))d e)",
+      "sha256": "ac77688e83eb6a84ca4015bcb3b761a2b3c4efa2e7c3957458b965a6e1ab419b"
+    }
+  ],
+  "semantic_correspondence": [
+    "unfoldDefinition first performs the indexed find even when the value cache will hit; it never unfolds a theorem or wrong-arity definition.",
+    "On the eligible definition branch the existing dynamic value read preserves cache-hit/no-second-query and cache-miss/second-query behavior and the whole result/cache.",
+    "Natural reduction checks name/membership before the actual ordered support reads. The binary fallback remains reachable when the first stored-definition test is false; no disjoint-name assumption is introduced.",
+    "The first operand is normalized before the second; a non-literal first result skips the second. The unsupported-native exception remains after both literal tests.",
+    "Outer weak-head execution sequences core(false), native reduction, definition unfolding, and tail continuation in source order. The loop counter is separate from the knot counter.",
+    "The only local recursive refinement hypotheses at the loop/body/memo endpoint are core and whnf at the smaller knot; these are pending induction obligations, not final worker assumptions."
+  ],
+  "new_final_semantic_callbacks": false,
+  "new_fuel_monotonicity_or_bound_assumption": false,
+  "full_state_and_error_result_retained": true,
+  "preserved_force_compile_proposal": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-build-proposal-v1.json",
+    "sha256": "91f30974d279e7c0c0582622f59d5b357d1cba85cf3ac488f942cdbe37cde8cc"
+  },
+  "remaining": [
+    "All new definitions/proof bodies are uncompiled and their actual parser/tactic/type-checking remains pending.",
+    "Existing force reads/state-composition/projection-support providers are uncompiled beyond the saved21-export protocol.",
+    "Dynamic full/infer-only inference and equality/eager body definitions, the six-slot fuel induction, and actual finite-execution-to-fuel witnesses remain.",
+    "Native task/force ownership/progress and concrete worker/commit/pending callback execution must still produce the operational jointRun/pubControl/fueledRun premises."
+  ],
+  "compiler_or_proof_or_fifo_or_parent_action": false
+}

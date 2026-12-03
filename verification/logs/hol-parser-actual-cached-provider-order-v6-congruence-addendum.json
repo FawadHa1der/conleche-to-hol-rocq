@@ -1,0 +1,130 @@
+{
+  "status": "SOURCE-ONLY order; no compiled-global or runtime admission claim",
+  "created_utc": "2026-12-02T18:30:32.930879+00:00",
+  "base_plans": [
+    {
+      "path": "verification/logs/hol-parser-actual-cached-provider-order-v6.json",
+      "sha256": "abfdec99cba7c602674e6f9c37f2739a6c2901c363bddae9179d0574e44f33d8"
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-provider-order-v6-bytes-addendum.json",
+      "sha256": "030b78ce503261b945c5ea328e88dbe7a79809eb13f73e1dfff02a7b53fe4868"
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-provider-order-v6-collection-addendum.json",
+      "sha256": "dfbf11ff6651779163e1870c32d8c2debd05554a4ed18c2697f717f5a618bba5"
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-provider-order-v6-frozen-addendum.json",
+      "sha256": "565a515238a1f84ee13bfcbc397d5950c3408dea29fc73fff6695ed0082c688c"
+    }
+  ],
+  "archives": [
+    {
+      "path": "verification/logs/hol-parser-cached-separable-twins-drafts-v1.json",
+      "sha256": "3cf02e9283d59397ca9a2e939d292fe7b1edfe9314ef8928957b87fc64a43539"
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-knot-congruence-drafts-v1.json",
+      "sha256": "9b27f058eb827c2f81fb614b1b1634d6989f963befb5c9e222892545c70b9eec"
+    }
+  ],
+  "archived_draft_count": 396,
+  "combined_source_provider_count": 2957,
+  "ordered_additional_providers": [
+    {
+      "module": "Source_cached_index_congruence",
+      "path": "hol-light/source_cached_index_congruence.ml",
+      "sha256": "a43afe76e540275f706aad3a6d6e9d0b5dbbb49107cb5b1cb1057678a81940d3",
+      "opens": [
+        "Con_leche",
+        "Source_indexed_env",
+        "Source_indexed_literal_guards",
+        "Source_cached_resolution_walk",
+        "Source_cached_install_guards",
+        "Source_cached_constant_reads"
+      ],
+      "provider_kind": "uncompiled immutable draft"
+    },
+    {
+      "module": "Source_cached_separable_twins",
+      "path": "hol-light/source_cached_separable_twins.ml",
+      "sha256": "c964ce44adc0cae459a3bd1f601239891a213eb3b08faba4ade0898b4cca009c",
+      "opens": [
+        "Con_leche",
+        "Source_indexed_env",
+        "Source_indexed_worker_twins",
+        "Source_cached_index_congruence",
+        "Source_cached_separable_install",
+        "Source_cached_install_guards",
+        "Source_cached_control",
+        "Source_inference"
+      ],
+      "provider_kind": "uncompiled immutable draft"
+    },
+    {
+      "module": "Source_cached_shape_congruence",
+      "path": "hol-light/source_cached_shape_congruence.ml",
+      "sha256": "b5f587251a2e579437cab3b337821a8934a6606934779f9cb7c4fa656f9eb9ac",
+      "opens": [
+        "Con_leche",
+        "Source_indexed_env",
+        "Source_indexed_fast_prop",
+        "Source_cached_structural_equality",
+        "Source_cached_major_rescue",
+        "Source_cached_delta_step",
+        "Source_cached_iota_fire",
+        "Source_cached_native_reduction",
+        "Source_cached_projection_reduction",
+        "Source_refinement_inference"
+      ],
+      "provider_kind": "uncompiled immutable draft"
+    },
+    {
+      "module": "Source_cached_core_congruence",
+      "path": "hol-light/source_cached_core_congruence.ml",
+      "sha256": "ef56346df8c1dad9c89602289cffa3718e6735af2337dc8085a1024e3f7d8e96",
+      "opens": [
+        "Con_leche",
+        "Source_indexed_env",
+        "Source_cached_index_congruence",
+        "Source_cached_shape_congruence",
+        "Source_cached_core_loop",
+        "Source_cached_core_spine",
+        "Source_cached_delta_loops",
+        "Source_cached_delta_step",
+        "Source_cached_equality_body",
+        "Source_cached_inference_body",
+        "Source_cached_iota_fire",
+        "Source_cached_iota_run",
+        "Source_cached_iota_selected",
+        "Source_cached_leaf_refinement",
+        "Source_cached_major_rescue",
+        "Source_cached_native_reduction",
+        "Source_cached_projection_reduction",
+        "Source_cached_proposition_equality",
+        "Source_cached_structural_equality",
+        "Source_cached_whnf_loop"
+      ],
+      "provider_kind": "uncompiled immutable draft"
+    },
+    {
+      "module": "Source_actual_cached_knot_congruence",
+      "path": "hol-light/source_actual_cached_knot_congruence.ml",
+      "sha256": "874aedddb159ee3c417fa2c28ef727897bc0d1f89c04934335f7b88fb523d269",
+      "opens": [
+        "Con_leche",
+        "Source_actual_cached_knot",
+        "Source_cached_core_congruence",
+        "Source_indexed_worker_twins"
+      ],
+      "provider_kind": "uncompiled immutable draft"
+    }
+  ],
+  "additional_existing_provider_count": 0,
+  "admission_obligations": [
+    "Authenticate source/CMO/CMI, required globals, self/import CRC and quotation-time bindings independently before compiling or replaying.",
+    "The accepted native 282-unit baseline does not establish restoration of this source catalog.",
+    "The 54-export knot congruence proof bodies have not executed. Whole ordinary declaration TwinOut and actual commit-loop provenance remain open."
+  ]
+}

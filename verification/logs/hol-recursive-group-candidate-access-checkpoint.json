@@ -1,0 +1,73 @@
+{
+  "recorded_utc": "2026-11-14T06:14:32.893457+00:00",
+  "status": "target_kernel_passed_full_audit_pending",
+  "modules": [
+    "Source_recursive_stack_occurrences",
+    "Source_recursive_group_occurrences",
+    "Source_recursive_candidate_relation"
+  ],
+  "theorems": [
+    "SOURCE_REVERSE_NTH",
+    "SOURCE_CLOSED_LIST_POSITION",
+    "SOURCE_CLOSED_OCCURRENCE_STACK",
+    "SOURCE_NTH_APPEND_SPLIT",
+    "SOURCE_REVERSE_NTH_SOME",
+    "SOURCE_GROUP_OCCURRENCE",
+    "SOURCE_FAMILY_POINT_FREE",
+    "SOURCE_CANDIDATE_HOLE_POINT_FREE",
+    "SOURCE_CANDIDATE_REL_SYMM",
+    "SOURCE_CANDIDATE_REL_LEFT_REFL",
+    "SOURCE_CANDIDATE_REL_AGREE",
+    "SOURCE_CANDIDATE_REL_POINT_FREE"
+  ],
+  "new_theorem_count": 12,
+  "source_sha256": {
+    "hol-light/source_recursive_stack_occurrences.ml": "fa6612a1cc18e04ddc2baf744a0e7c7bfe490c285c61f8440e92913aa2b01d8e",
+    "hol-light/source_recursive_group_occurrences.ml": "883fa0dc8cd78c4c512727a20e12ca9e4b5c71858c9a24e37723a1126bd044d4",
+    "hol-light/source_recursive_candidate_relation.ml": "c2993bd7fcee8e55191e4b9f5358f29e05fe5200a8bcbfded28bad4e39d929af"
+  },
+  "checked_objects": {
+    "source_recursive_stack_occurrences": {
+      ".ml": "fa6612a1cc18e04ddc2baf744a0e7c7bfe490c285c61f8440e92913aa2b01d8e",
+      ".cmo": "2aa2285427fdc7cf9fa9187e54116c3fcac9971c881de008c488d38dc91ecd20"
+    },
+    "source_recursive_group_occurrences": {
+      ".ml": "883fa0dc8cd78c4c512727a20e12ca9e4b5c71858c9a24e37723a1126bd044d4",
+      ".cmo": "e2cc1dc6287606fe889c87e57e5f8c49db550f26ac66debf725dcca6fbcaa241"
+    },
+    "source_recursive_candidate_relation": {
+      ".ml": "c2993bd7fcee8e55191e4b9f5358f29e05fe5200a8bcbfded28bad4e39d929af",
+      ".cmo": "6a013d5df94d7aaadda93bdc6bb68e5fb449bb2404df936d0d1114ab7567611c"
+    }
+  },
+  "dependency_sha256": {
+    "hol-light/source_recursive_fields.ml": "029cf36e8f15140d1829238e3ddf9c81aa9805b7312099c7d8ef34c1e7dc659f",
+    "hol-light/source_recursive_holes.ml": "d0d047ae2cf743dad371cf874c94cb0fe1185d44c86f54582ad8e4b2a6115f33",
+    "hol-light/source_recursive_coordinates.ml": "2d7315cf00cfd58f3633d7d63e54113bd87de318423f7c64b774905420fef6d4",
+    "hol-light/source_recursive_candidate_frames.ml": "ec9844964299271bb8ff0d3ab305d83dbf5616beb3b669930adda5b134691464",
+    "hol-light/source_recursive_telescope_bounds.ml": "a3936df3d7c94ba362705f31956bf2dde218bfe8fddecce5923ac13be64b6bf0",
+    "hol-light/source_recursive_occurrence_slots.ml": "3f530c910ffe37bfde676cef3d9b2e9e39411ea3c92ac23442c48f7b9ce0bb88",
+    "hol-light/source_hole_total.ml": "f1fb0599253ba21ba65f6a3b67543afd29a30e7b6d6850d1e56828d1d49b8bb4",
+    "hol-light/source_member_holes.ml": "b8606f602a9d8546769bf8cb4a22c464b673ffbe6042076d11809f219a32f8b1",
+    "hol-light/source_nest_context.ml": "4ae2684b8cb4799b69018d34b73549c099c99feca48c65e847030bd5277ee807",
+    "hol-light/source_known_variables.ml": "4832a6b728af4a973684cb521b422d0db5386ed190f207072d33c0de2fe8cdfd"
+  },
+  "target_log": "verification/logs/hol-recursive-group-candidate-access-target.log",
+  "target_log_sha256": "d8527492447c44b20629149ffb8016cf4e78792e283b231b1815f92cf346f309",
+  "attempt_log": "verification/logs/hol-recursive-target-build.log",
+  "target_command": "python3 /tmp/hol-recursive-check.py Source_recursive_fields Source_recursive_products Source_recursive_holes Source_recursive_bounds Source_recursive_telescope_bounds Source_recursive_coordinates Source_recursive_candidate_frames Source_recursive_occurrence_slots Source_recursive_stack_occurrences Source_recursive_group_occurrences Source_recursive_candidate_relation",
+  "retained_kernel_cutoff": "audited Source_ctor_eta_state inclusive; isolated FIFO child of /tmp/conleche-field-debug retained kernel",
+  "target_elapsed_seconds": 6.39,
+  "target_sampled_peak_kib": 90664,
+  "resource_guard": {
+    "child_rss_kib": 1048576,
+    "available_memory_floor_kib": 2097152,
+    "child_wall_seconds": 90
+  },
+  "upstream_commit": "e3fd221f1e43826653e210ff725fb2cc3e0d93f0",
+  "upstream_references": {
+    "ConLeche/Model/Inductives/ContAccRel.lean": "2f2776d1ec14ddfeac30dc9aef687bd51ee9a6cacf8b3f845452caf6ab42e3a2",
+    "ConLeche/Model/Env/LfpAcc.lean": "6ee3c1612b8d17c6c3fcb414f9b206ba6ea0b66be1e19d1e0bec4d11b807bf87"
+  },
+  "scope": "Exact source closed-occurrence lookup is characterized by the actual reversed stack; extending a mutual group partitions every occurrence into a new member or a shifted enclosing occurrence. Concrete candidate frames form a symmetric, left-reflexive relation with fixed outer parameters. Every admissible full-arity positive candidate hole excludes the point, including ill-fitting arguments whose actual application is empty or point. This is a structural accessibility component, not yet a constructed stored-LFP coverage invariant or completed acceptance-to-recursiveRows proof. No prior sources or runner changed."
+}

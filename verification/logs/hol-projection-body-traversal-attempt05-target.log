@@ -1,0 +1,158 @@
+0..0..3..6..solved at 27
+0..0..3..6..solved at 15
+0..0..3..6..solved at 27
+0..0..3..6..solved at 15
+0..0..3..6..solved at 27
+0..0..3..6..solved at 15
+0..0..4..8..solved at 48
+0..0..4..8..solved at 33
+0..0..4..8..solved at 18
+[SOURCE PROJECTION LIFT SCOPE VERIFIED] SOURCE_LIFT_LOOSE_HAS_FVAR
+[SOURCE PROJECTION LIFT SCOPE VERIFIED] SOURCE_INSTANTIATE1_LIFT_CLOSED_FVARS
+0..0..1..solved at 6
+0..0..3..solved at 8
+0..0..solved at 2
+0..0..solved at 2
+0..0..solved at 3
+0..0..3..7..solved at 19
+0..0..solved at 2
+0..0..solved at 2
+0..0..solved at 3
+0..0..3..7..solved at 19
+0..0..solved at 2
+0..0..solved at 2
+0..0..solved at 3
+0..0..3..7..solved at 19
+0..0..solved at 2
+0..0..solved at 2
+0..0..solved at 2
+0..0..solved at 2
+0..0..solved at 3
+0..0..solved at 3
+0..0..solved at 4
+0..0..4..9..22..solved at 39
+0..0..solved at 2
+0..0..4..13..solved at 19
+0..0..6..17..41..solved at 68
+0..0..5..12..52..98..271..620..solved at 813
+0..0..5..12..52..98..272..628..solved at 821
+0..0..5..12..52..98..272..628..solved at 821
+0..0..6..14..76..145..353..1100..2203..4788..12229..25050..55893..solved at 95354
+[SOURCE PROJECTION LIFT READING VERIFIED] SOURCE_LIFT_LOOSE_NO_FVAR
+[SOURCE PROJECTION LIFT READING VERIFIED] SOURCE_INSTANTIATE1_LIFT_NO_FVAR
+[SOURCE PROJECTION LIFT READING VERIFIED] SOURCE_INSTANTIATE1_LIFT_READING
+[SOURCE PROJECTION LIFT READING VERIFIED] SOURCE_INSTANTIATE1_LIFT_GRADING
+0..0..2..4..solved at 10
+[SOURCE PROJECTION TELESCOPE STEP VERIFIED] SOURCE_PROJECTION_SUBSTITUTED_TYPE
+[SOURCE PROJECTION TELESCOPE STEP VERIFIED] SOURCE_PROJECTION_TYPED_SPINE_STEP
+[SOURCE PROJECTION TELESCOPE STEP VERIFIED] SOURCE_STRUCT_PROJECTION_ARGUMENT
+0..0..0..0..0..solved at 5
+0..0..0..solved at 3
+0..0..2..4..9..18..30..45..solved at 64
+0..0..solved at 2
+0..0..solved at 2
+0..0..solved at 2
+0..0..5..10..17..solved at 22
+0..0..4..8..14..31..58..87..solved at 109
+0..0..solved at 2
+0..0..solved at 2
+
+  0 [`SetTheory S`]
+  1 [`[] = bodies`]
+  2 [`~source_hasFvar e`]
+  3 [`GradedDenoted S cval env e phi rho`]
+  4 [`st_mem S f (interp S cval env e phi rho)`]
+  5 [`spine_slots S f (source_projectionSpineValues S i 0 (rho 0))`]
+  6 [`~(spine_apps S f (source_projectionSpineValues S i 0 (rho 0)) =
+        st_pt S)`]
+  7 [`forall j.
+          j < 0 ==> (exists entry. Env_findProj env t (i + j) = SOME entry)`]
+
+`ALL2
+ (\body field.
+      GradedDenoted S cval env body phi rho /\
+      st_IsTy S (interp S cval env body phi rho) /\
+      st_mem S field (interp S cval env body phi rho))
+ bodies
+ []`
+
+  0 [`forall t i e bodies S cval env phi rho f.
+          SetTheory S /\
+          source_structProjBodiesGo t n i e = SOME bodies /\
+          ~source_hasFvar e /\
+          GradedDenoted S cval env e phi rho /\
+          st_mem S f (interp S cval env e phi rho) /\
+          spine_slots S f (source_projectionSpineValues S i n (rho 0)) /\
+          ~(spine_apps S f (source_projectionSpineValues S i n (rho 0)) =
+            st_pt S) /\
+          (forall j.
+               j < n
+               ==> (exists entry. Env_findProj env t (i + j) = SOME entry))
+          ==> ALL2
+              (\body field.
+                   GradedDenoted S cval env body phi rho /\
+                   st_IsTy S (interp S cval env body phi rho) /\
+                   st_mem S field (interp S cval env body phi rho))
+              bodies
+              (source_projectionSpineValues S i n (rho 0))`] (body_ih)
+  1 [`SetTheory S`]
+  2 [`source_structProjBodiesGo t (SUC n) i e = SOME bodies`]
+  3 [`~source_hasFvar e`]
+  4 [`GradedDenoted S cval env e phi rho`]
+  5 [`st_mem S f (interp S cval env e phi rho)`]
+  6 [`spine_slots S f (source_projectionSpineValues S i (SUC n) (rho 0))`]
+  7 [`~(spine_apps S f (source_projectionSpineValues S i (SUC n) (rho 0)) =
+        st_pt S)`]
+  8 [`forall j.
+          j < SUC n
+          ==> (exists entry. Env_findProj env t (i + j) = SOME entry)`]
+  9 [`e = EForall dom body`]
+ 10 [`source_structProjBodiesGo t n (SUC i)
+      (source_instantiate1Lift body (source_structProjArgP t i) 0) =
+      SOME tail`]
+ 11 [`bodies = CONS dom tail`]
+ 12 [`exists entry. Env_findProj env t i = SOME entry`]
+ 13 [`~source_hasFvar (source_structProjArgP t i)`]
+ 14 [`GradedDenoted S cval env (source_structProjArgP t i) phi rho`]
+ 15 [`true`]
+ 16 [`~source_hasFvar body`]
+ 17 [`st_mem S (st_field S (SUC i) (rho 0)) (interp S cval env dom phi rho)`]
+ 18 [`~source_hasFvar
+       (source_instantiate1Lift body (source_structProjArgP t i) 0)`]
+ 19 [`GradedDenoted S cval env
+      (source_instantiate1Lift body (source_structProjArgP t i) 0)
+      phi
+      rho`]
+ 20 [`st_IsTy S
+      (interp S cval env
+       (source_instantiate1Lift body (source_structProjArgP t i) 0)
+       phi
+      rho)`]
+ 21 [`st_mem S (st_app S f (st_field S (SUC i) (rho 0)))
+      (interp S cval env
+       (source_instantiate1Lift body (source_structProjArgP t i) 0)
+       phi
+      rho)`]
+ 22 [`spine_slots S (st_app S f (st_field S (SUC i) (rho 0)))
+      (source_projectionSpineValues S (SUC i) n (rho 0))`]
+ 23 [`~(spine_apps S (st_app S f (st_field S (SUC i) (rho 0)))
+        (source_projectionSpineValues S (SUC i) n (rho 0)) =
+        st_pt S)`]
+ 24 [`j < n`]
+ 25 [`SUC j < SUC n`]
+
+`exists entry. Env_findProj env t (i + SUC j) = SOME entry`
+[DECODER ORDINARY DEBUG FAIL] Dynlink.Error (Dynlink.Library's_module_initializers_failed "Failure(\"TAC_PROOF: Unsolved goals\")")
+Raised at Stdlib.failwith in file "stdlib.ml", line 29, characters 17-33
+Called from unknown location
+Called from Source_projection_body_traversal.SOURCE_PROJ_BODIES_GO_TYPED in file "/tmp/conleche-projection-body-traversal-debug/source_projection_body_traversal.ml", lines 23-77, characters 34-66
+Called from Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", line 167, characters 16-25
+Re-raised at Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", lines 169-171, characters 6-39
+Called from Dynlink_common.Make.load.(fun) in file "otherlibs/dynlink/dynlink_common.ml", line 356, characters 11-54
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Stdlib__Fun.protect in file "fun.ml", line 34, characters 8-15
+Re-raised at Stdlib__Fun.protect in file "fun.ml", line 39, characters 6-52
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Decoder_ordinary_server.loop in file "/tmp/conleche-decoder-ordinary/decoder_ordinary_server.ml", line 15, characters 20-98
+
+[DECODER ORDINARY DEBUG READY]

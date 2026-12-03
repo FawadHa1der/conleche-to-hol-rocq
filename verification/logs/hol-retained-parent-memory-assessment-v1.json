@@ -1,0 +1,73 @@
+{
+  "recorded_utc": "2026-12-02T07:31:32.728006+00:00",
+  "status": "read_only_analysis_no_process_or_server_changes",
+  "inventory": "verification/logs/hol-retained-parent-memory-inventory-v3.json",
+  "inventory_sha256": "3197ba5f726b1e673bfa2525063198ae93d18767abaf72307ba1ddd23310849f",
+  "remaining_two_authenticated_protocols": [
+    {
+      "pid": 3431,
+      "accepted_receipt": "verification/logs/hol-common-resume-checkpoint.json",
+      "accepted_receipt_sha256": "2f8eb82c3d5a9aaa401e4d980eb0f473cd5635a7138949008150c2248b4af886",
+      "source": "verification/logs/hol-common-resume-server.ml",
+      "source_sha256": "1b0d7246ba86440c626c7630f25b28d8a3e221c07ac9e093f80b1915efc01122",
+      "literal_commands": [
+        "quit"
+      ],
+      "default_forks_child_and_dynlinks": true,
+      "gc_operations_in_source": [
+        "Gc.compact"
+      ],
+      "read_only_gc_stats_command": false
+    },
+    {
+      "pid": 4646,
+      "accepted_receipt": "verification/logs/hol-decoder-clean-resume-checkpoint.json",
+      "accepted_receipt_sha256": "1dce7fab42fabfacbed0cba7df09bb72a7946bfcd1517ae00497c2d61a1a499b",
+      "source": "verification/logs/hol-decoder-clean-resume-server.ml",
+      "source_sha256": "388bdbc79eb0fcc924d0cd9911b91170efddd212d7258a2b328c6b038c3a4125",
+      "literal_commands": [
+        "quit"
+      ],
+      "default_forks_child_and_dynlinks": true,
+      "gc_operations_in_source": [
+        "Gc.compact"
+      ],
+      "read_only_gc_stats_command": false
+    }
+  ],
+  "gc_stats_finding": "All 48 authenticated retained server sources expose only the quit literal or module paths loaded into a forked child. No read-only parent GC live/heap statistics command exists. Gc.compact occurs at server startup in existing source; no GC was requested or executed during this inspection.",
+  "fresh_memory_samples_kib": [
+    2384732,
+    2384716,
+    2384468
+  ],
+  "resource_floor_kib": 2097152,
+  "stage16_measured_child_peak_kib": 241344,
+  "child_cap_kib": 1048576,
+  "minimum_margin_above_floor_kib": 287316,
+  "minimum_margin_after_subtracting_prior_full_peak_kib": 45972,
+  "shortfall_vs_floor_plus_full_cap_kib": 761260,
+  "current_queued_proof_bases": [
+    18869,
+    11540
+  ],
+  "current_immediate_predecessor_verifier_pids": [
+    12103,
+    68392
+  ],
+  "shared_graph_origin_pid": 7771,
+  "parser_verifier_required_ancestor_pids": [
+    65087,
+    63839,
+    57422,
+    56082,
+    69332,
+    76218,
+    81422,
+    88678,
+    94536,
+    7771,
+    68392
+  ],
+  "operational_limit": "Current approved helpers/verifiers impose ancestor liveness requirements independently of sealed artifact lineage. Any future retirement or derivative helper change requires separate root review/authorization. No process termination, restart, GC command, or new server command was performed."
+}

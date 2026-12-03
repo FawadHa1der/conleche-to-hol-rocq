@@ -1,0 +1,264 @@
+{
+  "status": "source_only_composition_uncompiled_unsealed",
+  "recorded_utc": "2026-12-02T15:43:30.998386+00:00",
+  "scope": "Explicitly consume the separately named graph-kit normalization repair through recursor installation, literal block tail, all declaration cases, full fold and same-reading/model consequences.",
+  "original_review": {
+    "path": "verification/logs/hol-forward-graph-fold-source-review-v1.json",
+    "sha256": "07d3d45f39b25c6729f0dc064e2a2845ae92cd576efbe81c5cdd6d80504ee4eb"
+  },
+  "new_graph_kit": {
+    "source": "hol-light/source_container_history_actual_graph_kit_clauses.ml",
+    "sha256": "f5d07affde532090faa540332d201c03fc35badf0aa4212ab8fcb7581c8bf9ff"
+  },
+  "module_rebindings": {
+    "Source_container_history_actual_recursor_state": "Source_container_history_actual_recursor_state_clauses",
+    "Source_container_history_actual_block_tail": "Source_container_history_actual_block_tail_clauses",
+    "Source_container_history_full_inductive": "Source_container_history_full_inductive_clauses",
+    "Source_container_history_full_declaration": "Source_container_history_full_declaration_clauses",
+    "Source_container_history_full_fold": "Source_container_history_full_fold_clauses",
+    "Source_container_history_initial": "Source_container_history_initial_clauses",
+    "Source_container_history_prefix_witness": "Source_container_history_prefix_witness_clauses",
+    "Source_container_history_actual_graph_kit": "Source_container_history_actual_graph_kit_clauses"
+  },
+  "theorem_rebindings": {
+    "SOURCE_CONTAINER_HISTORY_ACTUAL_GRAPH_KIT": "SOURCE_CONTAINER_HISTORY_ACTUAL_GRAPH_KIT_CLAUSES",
+    "SOURCE_CONTAINER_HISTORY_ACTUAL_RECURSOR_STATE": "SOURCE_CONTAINER_HISTORY_ACTUAL_RECURSOR_STATE_CLAUSES",
+    "SOURCE_CONTAINER_HISTORY_ACTUAL_BLOCK_TAIL": "SOURCE_CONTAINER_HISTORY_ACTUAL_BLOCK_TAIL_CLAUSES",
+    "SOURCE_CONTAINER_HISTORY_ACTUAL_BLOCK": "SOURCE_CONTAINER_HISTORY_ACTUAL_BLOCK_CLAUSES",
+    "SOURCE_CONTAINER_HISTORY_FULL_INDUCTIVE": "SOURCE_CONTAINER_HISTORY_FULL_INDUCTIVE_CLAUSES",
+    "SOURCE_CONTAINER_HISTORY_FULL_DECLARATION": "SOURCE_CONTAINER_HISTORY_FULL_DECLARATION_CLAUSES",
+    "SOURCE_CONTAINER_HISTORY_FULL_FOLD_EXTENSION": "SOURCE_CONTAINER_HISTORY_FULL_FOLD_EXTENSION_CLAUSES",
+    "SOURCE_CONTAINER_HISTORY_FULL_FOLD": "SOURCE_CONTAINER_HISTORY_FULL_FOLD_CLAUSES",
+    "SOURCE_CONTAINER_INITIAL_MODEL": "SOURCE_CONTAINER_INITIAL_MODEL_CLAUSES",
+    "SOURCE_CONTAINER_INITIAL_KNOT": "SOURCE_CONTAINER_INITIAL_KNOT_CLAUSES",
+    "SOURCE_CONTAINER_INITIAL_NO_FALSE": "SOURCE_CONTAINER_INITIAL_NO_FALSE_CLAUSES",
+    "SOURCE_CONTAINER_INITIAL_MODEL_FROM_CORE": "SOURCE_CONTAINER_INITIAL_MODEL_FROM_CORE_CLAUSES",
+    "SOURCE_CONTAINER_INITIAL_KNOT_FROM_CORE": "SOURCE_CONTAINER_INITIAL_KNOT_FROM_CORE_CLAUSES",
+    "SOURCE_CONTAINER_INITIAL_NO_FALSE_FROM_CORE": "SOURCE_CONTAINER_INITIAL_NO_FALSE_FROM_CORE_CLAUSES",
+    "SOURCE_CONTAINER_FULL_FOLD_WITNESS": "SOURCE_CONTAINER_FULL_FOLD_WITNESS_CLAUSES",
+    "SOURCE_CONTAINER_FULL_FOLD_PREFIX_WITNESS": "SOURCE_CONTAINER_FULL_FOLD_PREFIX_WITNESS_CLAUSES"
+  },
+  "derivatives": [
+    {
+      "original": "hol-light/source_container_history_actual_recursor_state.ml",
+      "original_sha256": "a70adbc8097cfaf7a15729396daecfc6269ef76d2a1b7484a8ffccdd77ee6981",
+      "derivative": "hol-light/source_container_history_actual_recursor_state_clauses.ml",
+      "derivative_sha256": "86f26b3bb5dac21f82ef7c229f4055c751c9a96f53316319341761a6fefe2979",
+      "source_text": "(* Source-only separately named composition through the explicit graph-kit\n   clauses adapter. Original archived source and every HOL statement remain\n   unchanged; only OCaml provider/theorem bindings and export labels differ.\n   This file has not been compiled or executed. *)\n(* Actual generation and its derived graph kit construct the full pretable\n   native state. The same witnesses expose the temporary available checker\n   state and its transfer, so table installation needs no semantic callback. *)\nopen Con_leche;;\nopen Source_container_history_actual_graph_kit_clauses;;\nopen Source_container_history_generated_installed;;\nopen Source_container_history_pass_checking_transfer;;\nopen Source_container_history_installed_state;;\nopen Source_container_lfp_state;;\nopen Source_container_static_state;;\nopen Source_recorded_lfp_data;;\nopen Source_stored_lfp_data;;\nopen Source_accepted_candidate;;\nopen Source_eta_names_block;;\nopen Source_declaration_checks;;\nopen Source_basis_grading;;\nlet source_actual_recursor_state_clauses_spec th bindings =\n ISPECL(List.map(fun v->try List.assoc(fst(dest_var v))bindings with Not_found->v)\n  (fst(strip_forall(concl th))))th;;\nlet SOURCE_CONTAINER_HISTORY_ACTUAL_RECURSOR_STATE_CLAUSES = prove\n (`!S priorval ds pins base p mode q blocks nested block generated.\n   source_genRecCheck(source_core mode)(source_consBlockCtors(source_bs_nP(source_passShape q))(source_passCtors q)(source_flattenEnv(source_passEnv q)))(source_passShape q)nested(source_passParams q)(source_passTable q)(source_passReading q)(source_passClasses q)(source_passFormers q)block=INR generated /\\\n   SetTheory S /\\ source_containerHistoryInstalledState S(source_flattenEnv base)priorval blocks /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR base /\\\n   source_checkBlockPass(source_core mode)base p(source_blockRawRec p)=INR q /\\\n   source_blockLevelParams p /\\ source_nameNodup(source_memberNames p) /\\\n   source_nameNodup(MAP(\\c. cv_name(FST c))(source_allCtors p)) ==>\n   ?ctx hs outs st g stream gens.\n    (source_blockRawRec p <=> source_blockRawRec(source_passShape q)) /\\\n    source_blockNestCtx(source_passShape q)(source_passFormers q)(Env_find(source_flattenEnv(source_passEnv q)))=INR(ctx,hs) /\\\n    source_nestUniform ctx(source_passCtors q)=INR T /\\\n    source_nestRoot(source_core mode)(source_flattenEnv(source_passEnv q))ctx hs(source_passCtors q)source_emptyNestState=INR(outs,st) /\\\n    source_checkAbsCtorSortsAll(source_core mode)(source_flattenEnv(source_passEnv q))ctx(source_passCtors q)outs=INR T /\\\n    source_passKinds q=MAP(MAP FST)outs /\\ source_passNormals q=MAP(MAP SND)outs /\\\n    source_containerHistoryInstalledState S\n     (source_consBlockCtors(source_bs_nP(source_passShape q))(source_passCtors q)(source_flattenEnv(source_passEnv q)))\n     (source_recordedCtorReadings S priorval(source_flattenEnv base)\n      (source_recordedFormerReadings S priorval(source_flattenEnv base)ctx source_positiveIndexLevels(source_passShape q)outs(source_passFormers q))\n      (source_flattenEnv(source_passEnv q))ctx source_positiveIndexLevels(source_passShape q)outs)\n     (APPEND blocks[source_recordedLfpData S priorval(source_flattenEnv base)ctx source_positiveIndexLevels(source_passShape q)outs]) /\\\n    source_lfpCtorValueCoverage S(source_recordedCtorReadings S priorval(source_flattenEnv base)(source_recordedFormerReadings S priorval(source_flattenEnv base)ctx source_positiveIndexLevels(source_passShape q)outs(source_passFormers q))(source_flattenEnv(source_passEnv q))ctx source_positiveIndexLevels(source_passShape q)outs)(source_consBlockCtors(source_bs_nP(source_passShape q))(source_passCtors q)(source_flattenEnv(source_passEnv q)))(APPEND blocks[source_recordedLfpData S priorval(source_flattenEnv base)ctx source_positiveIndexLevels(source_passShape q)outs]) /\\\n    source_lfpPositiveIndexCoverage(APPEND blocks[source_recordedLfpData S priorval(source_flattenEnv base)ctx source_positiveIndexLevels(source_passShape q)outs]) /\\ source_lfpInjectionCoverage S(APPEND blocks[source_recordedLfpData S priorval(source_flattenEnv base)ctx source_positiveIndexLevels(source_passShape q)outs]) /\\\n    source_classesNfs (source_core mode) (source_consBlockCtors(source_bs_nP(source_passShape q))(source_passCtors q)(source_flattenEnv(source_passEnv q)))(source_passShape q)(MAP cv_type(source_passFormers q))(source_passTable q)\n     (source_passClasses q)=INR(source_genClasses g) /\\\n    source_classesCtors (source_core mode) (source_consBlockCtors(source_bs_nP(source_passShape q))(source_passCtors q)(source_flattenEnv(source_passEnv q)))(source_passShape q)(MAP cv_type(source_passFormers q))(source_passReading q)\n     (source_genClasses g)0(source_genClasses g)=INR(source_genCtors g) /\\\n    source_resultMapM(source_classFormerTy (source_consBlockCtors(source_bs_nP(source_passShape q))(source_passCtors q)(source_flattenEnv(source_passEnv q)))(source_passFormers q))(source_genClasses g)=INR(source_genFormerTys g) /\\\n    source_generationReady g /\\\n    ALL(source_keyFunctional(\\x. cv_name(source_ctorVal x)))(source_genCtors g) /\\\n    source_genNumParams g=source_bs_nP(source_passShape q) /\\ source_genParams g=source_passParams q /\\\n    source_genSlots g=source_readSlots(source_passReading q) /\\\n    source_genElim g=source_structElimLevel(source_bs_elim(source_passShape q))(source_bs_large(source_passShape q)) /\\\n    source_classRecTysOk (source_core mode) (source_consBlockCtors(source_bs_nP(source_passShape q))(source_passCtors q)(source_flattenEnv(source_passEnv q))) g(source_blockK(source_passShape q))(source_bs_recs(source_passShape q))\n      stream(source_readClasses(source_passReading q))=INR gens /\\\n    source_classRecsRulesOk (source_core mode) (source_consBlockCtors(source_bs_nP(source_passShape q))(source_passCtors q)(source_flattenEnv(source_passEnv q)))(source_classFeR(source_passShape q)(source_genClasses g)gens\n      (source_readClasses(source_passReading q))(source_consBlockCtors(source_bs_nP(source_passShape q))(source_passCtors q)(source_flattenEnv(source_passEnv q))))g\n      (source_classRecOf(source_readClasses(source_passReading q))gens)gens(source_readClasses(source_passReading q))=INR generated\n    /\\ (!phi baseRho prefix.\n      let cval=source_recordedFormerReadings S priorval(source_flattenEnv base)ctx source_positiveIndexLevels(source_passShape q)outs(source_passFormers q) in\n      let next=source_recordedCtorReadings S priorval(source_flattenEnv base)cval(source_flattenEnv(source_passEnv q))ctx source_positiveIndexLevels(source_passShape q)outs in\n      let genEnv=source_consBlockCtors(source_bs_nP(source_passShape q))(source_passCtors q)(source_flattenEnv(source_passEnv q)) in\n      let current=source_recordedLfpData S priorval(source_flattenEnv base)ctx source_positiveIndexLevels(source_passShape q)outs in\n      let rd=source_passReading q in\n      source_goodFields S next genEnv phi baseRho(source_readFields 0(source_genPrefix g)) /\\\n      source_spineFit S next genEnv phi baseRho(source_readFields 0(source_genPrefix g))prefix ==>\n      source_fittedGraphKit S next genEnv(APPEND blocks[current])phi baseRho g rd prefix)\n    /\\ (let normalEnv=source_flattenEnv(source_passEnv q) in\n        let normalval=source_recordedFormerReadings S priorval(source_flattenEnv base)ctx\n          source_positiveIndexLevels(source_passShape q)outs(source_passFormers q) in\n        let next=source_recordedCtorReadings S priorval(source_flattenEnv base)normalval normalEnv\n          ctx source_positiveIndexLevels(source_passShape q)outs in\n        let genEnv=source_consBlockCtors(source_bs_nP(source_passShape q))(source_passCtors q)normalEnv in\n        let current=source_recordedLfpData S priorval(source_flattenEnv base)ctx\n          source_positiveIndexLevels(source_passShape q)outs in\n        let finalEnv=source_consBlockRecsT(Env_find genEnv)(source_passShape q)0 generated genEnv in\n        let finalval=source_graphRecReadings S next genEnv(APPEND blocks[current])g(source_passReading q)generated in\n        source_containerHistoryInstalledState S finalEnv finalval(APPEND blocks[current]) /\\\n        source_containerAvailableHistoryState S normalval normalEnv /\\\n        GradedTransfer S normalval normalEnv finalval finalEnv /\\\n        source_retainedNames next genEnv finalval finalEnv /\\ MEM current(APPEND blocks[current]))`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  MP_TAC(SPEC_ALL SOURCE_CONTAINER_HISTORY_ACTUAL_GRAPH_KIT_CLAUSES) THEN\n  ANTS_TAC THENL [ASM_REWRITE_TAC[];ALL_TAC] THEN\n  DISCH_THEN(X_CHOOSE_THEN `ctx:source_nest_ctx`(X_CHOOSE_THEN `hs:kexpr list`\n   (X_CHOOSE_THEN `outs:((source_nest_kind list#kexpr)list)list`(X_CHOOSE_THEN `st:source_nest_state`\n    (X_CHOOSE_THEN `g:source_class_gen`(X_CHOOSE_THEN `stream:constant_val list`\n     (X_CHOOSE_THEN `gens:constant_val list` STRIP_ASSUME_TAC))))))) THEN\n  FIRST_X_ASSUM(fun th ->\n   if List.map(fun v->fst(dest_var v))(fst(strip_forall(concl th)))=[\"phi\";\"baseRho\";\"prefix\"]\n   then LABEL_TAC \"actual_prefix_kit\" th else failwith \"Expected actual fitted prefix kit\") THEN\n  ABBREV_TAC `normalEnv=source_flattenEnv(source_passEnv q)` THEN\n  ABBREV_TAC `normalval=source_recordedFormerReadings S priorval(source_flattenEnv base)ctx\n    source_positiveIndexLevels(source_passShape q)outs(source_passFormers q)` THEN\n  ABBREV_TAC `next=source_recordedCtorReadings S priorval(source_flattenEnv base)normalval normalEnv\n    ctx source_positiveIndexLevels(source_passShape q)outs` THEN\n  ABBREV_TAC `genEnv=source_consBlockCtors(source_bs_nP(source_passShape q))(source_passCtors q)normalEnv` THEN\n  ABBREV_TAC `current=source_recordedLfpData S priorval(source_flattenEnv base)ctx\n    source_positiveIndexLevels(source_passShape q)outs` THEN\n  SUBGOAL_THEN `source_lfpContainerReadingState S(source_flattenEnv base)priorval blocks /\\\n    source_lfpShapeCoverage blocks` STRIP_ASSUME_TAC THENL\n   [ASM_MESON_TAC[SOURCE_CONTAINER_HISTORY_INSTALLED_STATE;SOURCE_LFP_CONTAINER_SUPPORTED_STATE;\n      SOURCE_LFP_CONTAINER_STATIC_STATE];ALL_TAC] THEN\n  SUBGOAL_THEN `source_lfpNames current=source_memberNames(source_passShape q)` ASSUME_TAC THENL\n   [EXPAND_TAC \"current\" THEN REWRITE_TAC[SOURCE_RECORDED_LFP_DATA;SOURCE_LFP_NAMES] THEN\n    MP_TAC(SPECL[`source_core mode`;`base:source_full_env`;`p:source_block_shape`;\n      `source_blockRawRec p`;`q:source_block_pass`]SOURCE_BLOCK_PASS_CTOR_RUN) THEN\n    ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_THEN `before:kenv` STRIP_ASSUME_TAC) THEN\n    MP_TAC(SPECL[`source_core mode`;`source_flattenEnv base`;`p:source_block_shape`;\n      `source_blockRawRec p`;`before:kenv`;`source_passFormers q`;`source_passShape q`;\n      `ctx:source_nest_ctx`;`hs:kexpr list`]SOURCE_ACCEPTED_CONTEXT_LAYOUT) THEN\n    ANTS_TAC THENL [ASM_REWRITE_TAC[];MESON_TAC[]];ALL_TAC] THEN\n  SUBGOAL_THEN `!phi prefix.\n    source_goodFields S next genEnv phi(\\i. st_empty S)(source_readFields 0(source_genPrefix g)) /\\\n    source_spineFit S next genEnv phi(\\i. st_empty S)(source_readFields 0(source_genPrefix g))prefix ==>\n    source_fittedGraphKit S next genEnv(APPEND blocks[current])phi(\\i. st_empty S)g(source_passReading q)prefix`\n    ASSUME_TAC THENL\n   [MAP_EVERY X_GEN_TAC[`phi:kname->num`;`prefix:V list`] THEN STRIP_TAC THEN\n    USE_THEN \"actual_prefix_kit\"(MP_TAC o SPECL[`phi:kname->num`;`\\i:num. st_empty S`;`prefix:V list`]) THEN\n    REWRITE_TAC[LET_DEF;LET_END_DEF] THEN ASM_REWRITE_TAC[];ALL_TAC] THEN\n  MP_TAC(source_actual_recursor_state_clauses_spec SOURCE_CONTAINER_GENERATED_INSTALLED_STATE\n   [\"priorBlocks\",`blocks:source_lfp_datum list`;\"cval\",`next:kname->(kname->num)->V`;\n    \"env\",`genEnv:kenv`;\"blocks\",`APPEND(blocks:source_lfp_datum list)[current]`;\n    \"fe\",`base:source_full_env`;\"isRec\",`source_blockRawRec p`;\n    \"tys\",`MAP cv_type(source_passFormers q)`;\"np\",`source_bs_nP(source_passShape q)`;\n    \"incoming\",`stream:constant_val list`;\"rows\",`generated:(constant_val#source_target_major#kexpr list)list`;\n    \"recOf\",`source_classRecOf(source_readClasses(source_passReading q))gens`;\n    \"envR\",`source_classFeR(source_passShape q)(source_genClasses g)gens(source_readClasses(source_passReading q))genEnv`;\n    \"find\",`Env_find genEnv`;\"history\",`ds:kdeclaration list`;\n    \"hcalls\",`source_core mode`;\"hpins\",`pins:nat_pin_set list`]) THEN\n  REWRITE_TAC[LET_DEF;LET_END_DEF] THEN\n  ANTS_TAC THENL [REPEAT CONJ_TAC THEN ASM_REWRITE_TAC[];STRIP_TAC] THEN\n  MP_TAC(SPEC_ALL SOURCE_CONTAINER_PASS_CHECKING_TRANSFER) THEN\n  REWRITE_TAC[LET_DEF;LET_END_DEF] THEN\n  ANTS_TAC THENL [REPEAT CONJ_TAC THEN ASM_REWRITE_TAC[];STRIP_TAC] THEN\n  SUBGOAL_THEN `GradedTransfer S normalval normalEnv\n    (source_graphRecReadings S next genEnv(APPEND blocks[current])g(source_passReading q)generated)\n    (source_consBlockRecsT(Env_find genEnv)(source_passShape q)0 generated genEnv)` ASSUME_TAC THENL\n   [MATCH_MP_TAC SOURCE_GRADED_TRANSFER_TRANS THEN\n    MAP_EVERY EXISTS_TAC[`next:kname->(kname->num)->V`;`genEnv:kenv`] THEN\n    CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC;ALL_TAC] THEN\n  MAP_EVERY EXISTS_TAC[`ctx:source_nest_ctx`;`hs:kexpr list`;`outs:((source_nest_kind list#kexpr)list)list`;\n    `st:source_nest_state`;`g:source_class_gen`;`stream:constant_val list`;`gens:constant_val list`] THEN\n  ASM_REWRITE_TAC[LET_DEF;LET_END_DEF;MEM_APPEND;MEM]);;\nlet source_container_history_actual_recursor_state_clauses_theorems=[\n \"SOURCE_CONTAINER_HISTORY_ACTUAL_RECURSOR_STATE_CLAUSES\",SOURCE_CONTAINER_HISTORY_ACTUAL_RECURSOR_STATE_CLAUSES];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE ACTUAL RECURSOR STATE CLAUSES VERIFIED] %s\\n%!\" name)source_container_history_actual_recursor_state_clauses_theorems;;\n",
+      "unchanged_statements": [
+        {
+          "original_name": "SOURCE_CONTAINER_HISTORY_ACTUAL_RECURSOR_STATE",
+          "derivative_name": "SOURCE_CONTAINER_HISTORY_ACTUAL_RECURSOR_STATE_CLAUSES",
+          "statement_sha256": "ac209fe77cfee394f33d75030abf369cba391315e2ffefd4f25c3e194524ab63"
+        }
+      ],
+      "imports": [
+        "Con_leche",
+        "Source_container_history_actual_graph_kit_clauses",
+        "Source_container_history_generated_installed",
+        "Source_container_history_pass_checking_transfer",
+        "Source_container_history_installed_state",
+        "Source_container_lfp_state",
+        "Source_container_static_state",
+        "Source_recorded_lfp_data",
+        "Source_stored_lfp_data",
+        "Source_accepted_candidate",
+        "Source_eta_names_block",
+        "Source_declaration_checks",
+        "Source_basis_grading"
+      ]
+    },
+    {
+      "original": "hol-light/source_container_history_actual_block_tail.ml",
+      "original_sha256": "9589246dbe6b8fe8b3b0b04c7f884bed1d46d156366c92ad1897468adef1937f",
+      "derivative": "hol-light/source_container_history_actual_block_tail_clauses.ml",
+      "derivative_sha256": "6122b8d69b14d5e0b59ddb503ea4aeaadcde2eec9ea9cf62f2e1742e5ce3be1f",
+      "source_text": "(* Source-only separately named composition through the explicit graph-kit\n   clauses adapter. Original archived source and every HOL statement remain\n   unchanged; only OCaml provider/theorem bindings and export labels differ.\n   This file has not been compiled or executed. *)\n(* Literal block-tail completion: generated recursor installation produces\n   the native pretable state, then the actual table fold derives all new\n   projection laws.  The returned readings are the constructed graph\n   readings, not a semantic oracle supplied by the caller. *)\nopen Con_leche;;\nopen Source_container_history_actual_recursor_state_clauses;;\nopen Source_projection_available_block_history;;\nopen Source_block_tail;;\nopen Source_block_metadata;;\nopen Source_rec_store;;\nopen Source_full_dispatch;;\nopen Source_table_records;;\nopen Source_recognized_levels;;\nlet SOURCE_CONTAINER_HISTORY_ACTUAL_BLOCK_TAIL_CLAUSES = prove\n (`!S priorval ds after pins base p mode q blocks block np out.\n   SetTheory S /\\ source_containerHistoryInstalledState S(source_flattenEnv base)priorval blocks /\\\n   source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR base /\\\n   source_blockShape np block=SOME p /\\\n   source_checkBlockPass(source_core mode)base p(source_blockRawRec p)=INR q /\\\n   source_nameNodup(source_memberNames p) /\\\n   source_nameNodup(MAP(\\c. cv_name(FST c))(source_allCtors p)) /\\\n   source_checkBlockTail(source_core mode)block q=INR out /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty after=INR out ==>\n   ?next nextBlocks. source_containerHistoryInstalledState S(source_flattenEnv out)next nextBlocks`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  SUBGOAL_THEN `source_blockLevelParams p` ASSUME_TAC THENL\n   [ASM_MESON_TAC[SOURCE_RECOGNIZED_BLOCK_LEVEL_PARAMS];ALL_TAC] THEN\n  MP_TAC(ASSUME `source_checkBlockTail(source_core mode)block q=INR out`) THEN\n  REWRITE_TAC[SOURCE_BLOCK_TAIL_RUN;LET_DEF;LET_END_DEF] THEN\n  DISCH_THEN(X_CHOOSE_THEN `isorts:(klevel list)list`\n    (X_CHOOSE_THEN `generated:(constant_val#source_target_major#kexpr list)list` STRIP_ASSUME_TAC)) THEN\n  MP_TAC(SPECL[`S:st_ops`;`priorval:kname->(kname->num)->V`;`ds:kdeclaration list`;\n    `pins:nat_pin_set list`;`base:source_full_env`;`p:source_block_shape`;`mode:source_mode`;\n    `q:source_block_pass`;`blocks:source_lfp_datum list`;\n    `source_blockNestedBit(source_passShape q)(source_passKinds q)`;`block:constant_info list`;\n    `generated:(constant_val#source_target_major#kexpr list)list`]\n    SOURCE_CONTAINER_HISTORY_ACTUAL_RECURSOR_STATE_CLAUSES) THEN\n  ANTS_TAC THENL [REPEAT CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC;ALL_TAC] THEN\n  DISCH_THEN(X_CHOOSE_THEN `ctx:source_nest_ctx`(X_CHOOSE_THEN `hs:kexpr list`\n   (X_CHOOSE_THEN `outs:((source_nest_kind list#kexpr)list)list`(X_CHOOSE_THEN `st:source_nest_state`\n    (X_CHOOSE_THEN `g:source_class_gen`(X_CHOOSE_THEN `stream:constant_val list`\n     (X_CHOOSE_THEN `gens:constant_val list` (STRIP_ASSUME_TAC o REWRITE_RULE[LET_DEF;LET_END_DEF])))))))) THEN\n  ABBREV_TAC `normalEnv=source_flattenEnv(source_passEnv q)` THEN\n  ABBREV_TAC `normalval=source_recordedFormerReadings S priorval(source_flattenEnv base)ctx\n    source_positiveIndexLevels(source_passShape q)outs(source_passFormers q)` THEN\n  ABBREV_TAC `ctorval=source_recordedCtorReadings S priorval(source_flattenEnv base)normalval normalEnv\n    ctx source_positiveIndexLevels(source_passShape q)outs` THEN\n  ABBREV_TAC `ctorEnv=source_consBlockCtors(source_bs_nP(source_passShape q))(source_passCtors q)normalEnv` THEN\n  ABBREV_TAC `current=source_recordedLfpData S priorval(source_flattenEnv base)ctx\n    source_positiveIndexLevels(source_passShape q)outs` THEN\n  ABBREV_TAC `preEnv=source_consBlockRecsT(Env_find ctorEnv)(source_passShape q)0 generated ctorEnv` THEN\n  ABBREV_TAC `preFull=source_fullSetConsts(env_consts preEnv)(source_passEnv q)` THEN\n  ABBREV_TAC `finalval=source_graphRecReadings S ctorval ctorEnv(APPEND blocks[current])g(source_passReading q)generated` THEN\n  SUBGOAL_THEN `source_flattenEnv preFull=preEnv` ASSUME_TAC THENL\n   [EXPAND_TAC \"preFull\" THEN MATCH_MP_TAC SOURCE_FULL_LIFT_REFINEMENT THEN\n    EXPAND_TAC \"preEnv\" THEN EXPAND_TAC \"ctorEnv\" THEN\n    ASM_REWRITE_TAC[SOURCE_CONS_BLOCK_RECS_T_TABLES;SOURCE_CONS_BLOCK_CTORS_TABLES];ALL_TAC] THEN\n  MAP_EVERY EXISTS_TAC[`finalval:kname->(kname->num)->V`;`APPEND(blocks:source_lfp_datum list)[current]`] THEN\n  MP_TAC(SPECL[`S:st_ops`;`current:source_lfp_datum`;`priorval:kname->(kname->num)->V`;\n    `normalval:kname->(kname->num)->V`;`normalval:kname->(kname->num)->V`;\n    `finalval:kname->(kname->num)->V`;`mode:source_mode`;`pins:nat_pin_set list`;\n    `after:kdeclaration list`;`base:source_full_env`;`p:source_block_shape`;`source_blockRawRec p`;\n    `q:source_block_pass`;`ctx:source_nest_ctx`;`hs:kexpr list`;`source_positiveIndexLevels`;\n    `outs:((source_nest_kind list#kexpr)list)list`;`st:source_nest_state`;\n    `APPEND(blocks:source_lfp_datum list)[current]`;`preFull:source_full_env`;`out:source_full_env`]\n    SOURCE_AVAILABLE_ACCEPTED_BLOCK_TABLE_HISTORY) THEN\n  ANTS_TAC THENL [REPEAT CONJ_TAC THEN ASM_REWRITE_TAC[];REWRITE_TAC[]]);;\nlet SOURCE_CONTAINER_HISTORY_ACTUAL_BLOCK_CLAUSES = prove\n (`!S priorval ds after pins base p mode blocks block np out.\n   SetTheory S /\\ source_containerHistoryInstalledState S(source_flattenEnv base)priorval blocks /\\\n   source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR base /\\\n   source_blockShape np block=SOME p /\\ source_checkBlock(source_core mode)base block p=INR out /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty after=INR out ==>\n   ?next nextBlocks. source_containerHistoryInstalledState S(source_flattenEnv out)next nextBlocks`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  MP_TAC(ASSUME `source_checkBlock(source_core mode)base block p=INR out`) THEN\n  REWRITE_TAC[SOURCE_CHECK_BLOCK_RUN] THEN\n  DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC(CONJUNCTS_THEN2 ASSUME_TAC\n    (X_CHOOSE_THEN `q:source_block_pass` STRIP_ASSUME_TAC))) THEN\n  MATCH_MP_TAC(SPEC_ALL SOURCE_CONTAINER_HISTORY_ACTUAL_BLOCK_TAIL_CLAUSES) THEN\n  REPEAT CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC);;\nlet source_container_history_actual_block_tail_clauses_theorems=[\n \"SOURCE_CONTAINER_HISTORY_ACTUAL_BLOCK_TAIL_CLAUSES\",SOURCE_CONTAINER_HISTORY_ACTUAL_BLOCK_TAIL_CLAUSES;\n \"SOURCE_CONTAINER_HISTORY_ACTUAL_BLOCK_CLAUSES\",SOURCE_CONTAINER_HISTORY_ACTUAL_BLOCK_CLAUSES];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE ACTUAL BLOCK HISTORY CLAUSES VERIFIED] %s\\n%!\" name)source_container_history_actual_block_tail_clauses_theorems;;\n",
+      "unchanged_statements": [
+        {
+          "original_name": "SOURCE_CONTAINER_HISTORY_ACTUAL_BLOCK_TAIL",
+          "derivative_name": "SOURCE_CONTAINER_HISTORY_ACTUAL_BLOCK_TAIL_CLAUSES",
+          "statement_sha256": "8d32e201e4a723979c5527e54e543146eb01a524d022e103c5fefe1cf41fecc0"
+        },
+        {
+          "original_name": "SOURCE_CONTAINER_HISTORY_ACTUAL_BLOCK",
+          "derivative_name": "SOURCE_CONTAINER_HISTORY_ACTUAL_BLOCK_CLAUSES",
+          "statement_sha256": "83ce31bd7a2764ff588c5c10600646841d1b41939ec7fa3514ec972f1e55929d"
+        }
+      ],
+      "imports": [
+        "Con_leche",
+        "Source_container_history_actual_recursor_state_clauses",
+        "Source_projection_available_block_history",
+        "Source_block_tail",
+        "Source_block_metadata",
+        "Source_rec_store",
+        "Source_full_dispatch",
+        "Source_table_records",
+        "Source_recognized_levels"
+      ]
+    },
+    {
+      "original": "hol-light/source_container_history_full_inductive.ml",
+      "original_sha256": "c22baea74bd4ccaee0dd12e996a11fbe1bcf2735bce59c5754bb974adebb594f",
+      "derivative": "hol-light/source_container_history_full_inductive_clauses.ml",
+      "derivative_sha256": "037c1dd6223f00c9946cad38617363e75506ddf64a24de66dc77ae43d7c53e1d",
+      "source_text": "(* Source-only separately named composition through the explicit graph-kit\n   clauses adapter. Original archived source and every HOL statement remain\n   unchanged; only OCaml provider/theorem bindings and export labels differ.\n   This file has not been compiled or executed. *)\n(* Both literal full-inductive branches preserve an installed native\n   history: pinned basis dispatch, or the actual recognized block run. *)\nopen Con_leche;;\nopen Source_container_history_actual_block_tail_clauses;;\nopen Source_container_history_full_basis;;\nopen Source_full_dispatch;;\nopen Source_inference;;\nlet SOURCE_CONTAINER_HISTORY_FULL_INDUCTIVE_CLAUSES = prove\n (`!S cval fe out mode pins block np ds blocks.\n   SetTheory S /\\ source_containerHistoryInstalledState S(source_flattenEnv fe)cval blocks /\\\n   source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR fe /\\\n   source_checkFullDecl(source_core mode)pins fe(DeclInd block np)=INR out ==>\n   ?next nextBlocks. source_containerHistoryInstalledState S(source_flattenEnv out)next nextBlocks`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  SUBGOAL_THEN `source_checkFullFold(source_core mode)pins source_fullEmpty\n    (APPEND ds[DeclInd block np])=INR out` ASSUME_TAC THENL\n   [ASM_REWRITE_TAC[SOURCE_FULL_FOLD_APPEND;SOURCE_CHECK_FULL_FOLD;SOURCE_BIND_INR];ALL_TAC] THEN\n  MP_TAC(ASSUME `source_checkFullDecl(source_core mode)pins fe(DeclInd block np)=INR out`) THEN\n  REWRITE_TAC[SOURCE_CHECK_FULL_DECL;SOURCE_FULL_INDUCTIVE_RUN] THEN\n  DISCH_THEN(DISJ_CASES_THEN2\n    (X_CHOOSE_THEN `kind:basis_kind` STRIP_ASSUME_TAC)\n    (CONJUNCTS_THEN2 ASSUME_TAC(CONJUNCTS_THEN2 ASSUME_TAC\n      (X_CHOOSE_THEN `p:source_block_shape` STRIP_ASSUME_TAC)))) THENL\n   [MAP_EVERY EXISTS_TAC[`source_basisReading kind S cval`;\n      `source_basisContainerData kind S cval(source_flattenEnv fe)blocks`] THEN\n    MP_TAC(SPECL[`kind:basis_kind`;`S:st_ops`;`cval:kname->(kname->num)->V`;\n      `fe:source_full_env`;`out:source_full_env`;`source_core mode`;`pins:nat_pin_set list`;\n      `block:constant_info list`;`np:num`;`blocks:source_lfp_datum list`]\n      SOURCE_CONTAINER_HISTORY_FULL_PINNED_INDUCTIVE) THEN\n    ANTS_TAC THENL [REPEAT CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC;REWRITE_TAC[]];\n    MP_TAC(SPECL[`S:st_ops`;`cval:kname->(kname->num)->V`;`ds:kdeclaration list`;\n      `APPEND ds[DeclInd block np]`;`pins:nat_pin_set list`;`fe:source_full_env`;\n      `p:source_block_shape`;`mode:source_mode`;`blocks:source_lfp_datum list`;\n      `block:constant_info list`;`np:num`;`out:source_full_env`]\n      SOURCE_CONTAINER_HISTORY_ACTUAL_BLOCK_CLAUSES) THEN\n    ANTS_TAC THENL [REPEAT CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC;REWRITE_TAC[]]]);;\nlet source_container_history_full_inductive_clauses_theorems=[\n \"SOURCE_CONTAINER_HISTORY_FULL_INDUCTIVE_CLAUSES\",SOURCE_CONTAINER_HISTORY_FULL_INDUCTIVE_CLAUSES];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE FULL INDUCTIVE HISTORY CLAUSES VERIFIED] %s\\n%!\" name)source_container_history_full_inductive_clauses_theorems;;\n",
+      "unchanged_statements": [
+        {
+          "original_name": "SOURCE_CONTAINER_HISTORY_FULL_INDUCTIVE",
+          "derivative_name": "SOURCE_CONTAINER_HISTORY_FULL_INDUCTIVE_CLAUSES",
+          "statement_sha256": "2b35b7c0cdb6c024a5299b1f2fa8e6430eab1978f8fbb4a15e0055f18806efa8"
+        }
+      ],
+      "imports": [
+        "Con_leche",
+        "Source_container_history_actual_block_tail_clauses",
+        "Source_container_history_full_basis",
+        "Source_full_dispatch",
+        "Source_inference"
+      ]
+    },
+    {
+      "original": "hol-light/source_container_history_full_declaration.ml",
+      "original_sha256": "c4636e96220f289f86a48009653451927d490246e49cb87a45b98fea5a152284",
+      "derivative": "hol-light/source_container_history_full_declaration_clauses.ml",
+      "derivative_sha256": "27c8f45ba947ea44ffb1423141c400eca4d1b125bbd5d87994c9776682c0cc29",
+      "source_text": "(* Source-only separately named composition through the explicit graph-kit\n   clauses adapter. Original archived source and every HOL statement remain\n   unchanged; only OCaml provider/theorem bindings and export labels differ.\n   This file has not been compiled or executed. *)\n(* Every literal declaration constructor preserves some concretely\n   constructed reading and stored native data, using its actual branch. *)\nopen Con_leche;;\nopen Source_container_history_full_axiom;;\nopen Source_container_history_full_values;;\nopen Source_container_history_full_basis;;\nopen Source_container_history_full_inductive_clauses;;\nlet SOURCE_CONTAINER_HISTORY_FULL_DECLARATION_CLAUSES = prove\n (`!decl S cval fe out mode pins ds blocks.\n   SetTheory S /\\ source_containerHistoryInstalledState S(source_flattenEnv fe)cval blocks /\\\n   source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR fe /\\\n   source_checkFullDecl(source_core mode)pins fe decl=INR out ==>\n   ?next nextBlocks. source_containerHistoryInstalledState S(source_flattenEnv out)next nextBlocks`,\n  MATCH_MP_TAC declaration_INDUCT THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THEN STRIP_TAC THENL\n   [ASM_MESON_TAC[SOURCE_CONTAINER_HISTORY_FULL_AXIOM];\n    ASM_MESON_TAC[SOURCE_CONTAINER_HISTORY_FULL_DEFINITION];\n    ASM_MESON_TAC[SOURCE_CONTAINER_HISTORY_FULL_THEOREM];\n    ASM_MESON_TAC[SOURCE_CONTAINER_HISTORY_FULL_OPAQUE];\n    ASM_MESON_TAC[SOURCE_CONTAINER_HISTORY_FULL_BASIS];\n    ASM_MESON_TAC[SOURCE_CONTAINER_HISTORY_FULL_INDUCTIVE_CLAUSES];\n    ASM_MESON_TAC[SOURCE_CONTAINER_HISTORY_FULL_QUOTIENT]]);;\nlet source_container_history_full_declaration_clauses_theorems=[\n \"SOURCE_CONTAINER_HISTORY_FULL_DECLARATION_CLAUSES\",SOURCE_CONTAINER_HISTORY_FULL_DECLARATION_CLAUSES];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE FULL DECLARATION HISTORY CLAUSES VERIFIED] %s\\n%!\" name)source_container_history_full_declaration_clauses_theorems;;\n",
+      "unchanged_statements": [
+        {
+          "original_name": "SOURCE_CONTAINER_HISTORY_FULL_DECLARATION",
+          "derivative_name": "SOURCE_CONTAINER_HISTORY_FULL_DECLARATION_CLAUSES",
+          "statement_sha256": "54ab15394b5d05f46b847b8fd8e92e5bc79356edfaf46b4ea717d74c0a0d930e"
+        }
+      ],
+      "imports": [
+        "Con_leche",
+        "Source_container_history_full_axiom",
+        "Source_container_history_full_values",
+        "Source_container_history_full_basis",
+        "Source_container_history_full_inductive_clauses"
+      ]
+    },
+    {
+      "original": "hol-light/source_container_history_full_fold.ml",
+      "original_sha256": "877af940f4a9803157677801124e361ef558d36d8bc2c14ea32697cdd213b0d4",
+      "derivative": "hol-light/source_container_history_full_fold_clauses.ml",
+      "derivative_sha256": "42c4eb9beab69435289406667659c13bbe3ae96ec97b6de242162284c7c56219",
+      "source_text": "(* Source-only separately named composition through the explicit graph-kit\n   clauses adapter. Original archived source and every HOL statement remain\n   unchanged; only OCaml provider/theorem bindings and export labels differ.\n   This file has not been compiled or executed. *)\n(* The actual source fold carries its accepted prefix and constructed\n   native history together. The induction has no declaration callback. *)\nopen Con_leche;;\nopen Source_container_history_full_declaration_clauses;;\nopen Source_container_history_installed_state;;\nopen Source_full_dispatch;;\nopen Source_table_records;;\nopen Source_inference;;\nopen Source_lambda;;\nopen Source_builtin_initial;;\nlet SOURCE_CONTAINER_HISTORY_FULL_FOLD_EXTENSION_CLAUSES = prove\n (`!tail S mode pins prefix fe cval blocks out.\n   SetTheory S /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty prefix=INR fe /\\\n   source_containerHistoryInstalledState S(source_flattenEnv fe)cval blocks /\\\n   source_checkFullFold(source_core mode)pins fe tail=INR out ==>\n   ?next nextBlocks. source_containerHistoryInstalledState S(source_flattenEnv out)next nextBlocks`,\n  LIST_INDUCT_TAC THENL\n   [REWRITE_TAC[SOURCE_CHECK_FULL_FOLD;injectivity \"sum\"] THEN MESON_TAC[];ALL_TAC] THEN\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  MP_TAC(ASSUME `source_checkFullFold(source_core mode)pins fe(CONS h t)=INR out`) THEN\n  REWRITE_TAC[SOURCE_CHECK_FULL_FOLD;SOURCE_BIND_SUCCESS] THEN\n  DISCH_THEN(X_CHOOSE_THEN `mid:source_full_env` STRIP_ASSUME_TAC) THEN\n  MP_TAC(SPECL[`h:kdeclaration`;`S:st_ops`;`cval:kname->(kname->num)->V`;\n    `fe:source_full_env`;`mid:source_full_env`;`mode:source_mode`;`pins:nat_pin_set list`;\n    `prefix:kdeclaration list`;`blocks:source_lfp_datum list`]SOURCE_CONTAINER_HISTORY_FULL_DECLARATION_CLAUSES) THEN\n  ANTS_TAC THENL [REPEAT CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC;ALL_TAC] THEN\n  DISCH_THEN(X_CHOOSE_THEN `midval:kname->(kname->num)->V`\n    (X_CHOOSE_THEN `midBlocks:source_lfp_datum list` ASSUME_TAC)) THEN\n  SUBGOAL_THEN `source_checkFullFold(source_core mode)pins source_fullEmpty(APPEND prefix[h])=INR mid`\n    ASSUME_TAC THENL\n   [ASM_REWRITE_TAC[SOURCE_FULL_FOLD_APPEND;SOURCE_CHECK_FULL_FOLD;SOURCE_BIND_INR];ALL_TAC] THEN\n  FIRST_X_ASSUM(MP_TAC o SPECL[`S:st_ops`;`mode:source_mode`;`pins:nat_pin_set list`;\n    `APPEND(prefix:kdeclaration list)[h]`;`mid:source_full_env`;\n    `midval:kname->(kname->num)->V`;`midBlocks:source_lfp_datum list`;`out:source_full_env`]) THEN\n  ANTS_TAC THENL [REPEAT CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC;REWRITE_TAC[]]);;\nlet SOURCE_CONTAINER_HISTORY_FULL_FOLD_CLAUSES = prove\n (`!S mode pins ds out.\n   SetTheory S /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR out ==>\n   ?cval blocks. source_containerHistoryInstalledState S(source_flattenEnv out)cval blocks`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  SUBGOAL_THEN `source_flattenEnv source_fullEmpty=Env_empty` ASSUME_TAC THENL\n   [MATCH_ACCEPT_TAC SOURCE_FLATTEN_FULL_EMPTY;ALL_TAC] THEN\n  MP_TAC(SPECL[`ds:kdeclaration list`;`S:st_ops`;`mode:source_mode`;`pins:nat_pin_set list`;\n    `[]:kdeclaration list`;`source_fullEmpty`;`\\n:kname. \\phi:kname->num. st_empty S`;\n    `[]:source_lfp_datum list`;`out:source_full_env`]SOURCE_CONTAINER_HISTORY_FULL_FOLD_EXTENSION_CLAUSES) THEN\n  ANTS_TAC THENL\n   [ASM_REWRITE_TAC[SOURCE_CHECK_FULL_FOLD] THEN\n    MATCH_MP_TAC SOURCE_CONTAINER_HISTORY_INSTALLED_EMPTY THEN FIRST_ASSUM ACCEPT_TAC;\n    REWRITE_TAC[]]);;\nlet source_container_history_full_fold_clauses_theorems=[\n \"SOURCE_CONTAINER_HISTORY_FULL_FOLD_EXTENSION_CLAUSES\",SOURCE_CONTAINER_HISTORY_FULL_FOLD_EXTENSION_CLAUSES;\n \"SOURCE_CONTAINER_HISTORY_FULL_FOLD_CLAUSES\",SOURCE_CONTAINER_HISTORY_FULL_FOLD_CLAUSES];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE FULL FOLD HISTORY CLAUSES VERIFIED] %s\\n%!\" name)source_container_history_full_fold_clauses_theorems;;\n",
+      "unchanged_statements": [
+        {
+          "original_name": "SOURCE_CONTAINER_HISTORY_FULL_FOLD_EXTENSION",
+          "derivative_name": "SOURCE_CONTAINER_HISTORY_FULL_FOLD_EXTENSION_CLAUSES",
+          "statement_sha256": "1c2be5529d9790dff509a90be9070e4642346bfb3e8e53d3b7263407011b21aa"
+        },
+        {
+          "original_name": "SOURCE_CONTAINER_HISTORY_FULL_FOLD",
+          "derivative_name": "SOURCE_CONTAINER_HISTORY_FULL_FOLD_CLAUSES",
+          "statement_sha256": "bc4a8ed75d15a9a839105212e152fc5fe359039a3f3e80a0333ce0b83e523be5"
+        }
+      ],
+      "imports": [
+        "Con_leche",
+        "Source_container_history_full_declaration_clauses",
+        "Source_container_history_installed_state",
+        "Source_full_dispatch",
+        "Source_table_records",
+        "Source_inference",
+        "Source_lambda",
+        "Source_builtin_initial"
+      ]
+    },
+    {
+      "original": "hol-light/source_container_history_initial.ml",
+      "original_sha256": "6a16345d860681cd4d11bc1b4f58a94b925913dcc36a12b4edcba829ba00337d",
+      "derivative": "hol-light/source_container_history_initial_clauses.ml",
+      "derivative_sha256": "10438d68a8ce5e583019ace6e4ba30d01160e1368acb384d28591d7b6ab95970",
+      "source_text": "(* Source-only separately named composition through the explicit graph-kit\n   clauses adapter. Original archived source and every HOL statement remain\n   unchanged; only OCaml provider/theorem bindings and export labels differ.\n   This file has not been compiled or executed. *)\n(* The replacement set-theory core reaches the actual unrestricted source\n   declaration fold through its constructed native history. These results\n   do not impose the old primitive-only declaration predicate. *)\nopen Con_leche;;\nopen Checker_foundation;;\nopen Graded_kernel;;\nopen Source_container_history_full_fold_clauses;;\nopen Source_container_history_installed_state;;\nopen Source_container_history_state;;\nopen Source_container_history_services;;\nlet SOURCE_CONTAINER_INITIAL_MODEL_CLAUSES = prove\n (`!ds S mode pins out.\n   SetTheory S /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR out ==>\n   EnvModel S(source_flattenEnv out)`,\n  REWRITE_TAC[ENVMODEL_DEF] THEN\n  MESON_TAC[SOURCE_CONTAINER_HISTORY_FULL_FOLD_CLAUSES;SOURCE_CONTAINER_HISTORY_INSTALLED_STATE;\n    SOURCE_CONTAINER_HISTORY_STATE;GEM_LEGACY]);;\nlet SOURCE_CONTAINER_INITIAL_KNOT_CLAUSES = prove\n (`!ds S mode pins out.\n   SetTheory S /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR out ==>\n   ?cval. !phi fuel checks. source_verifiedChecks checks ==>\n    source_callsSound S cval(source_flattenEnv out)phi(source_pureKnot checks fuel)`,\n  MESON_TAC[SOURCE_CONTAINER_HISTORY_FULL_FOLD_CLAUSES;SOURCE_CONTAINER_HISTORY_INSTALLED_STATE;\n    SOURCE_CONTAINER_HISTORY_STATE_KNOT]);;\nlet SOURCE_CONTAINER_INITIAL_NO_FALSE_CLAUSES = prove\n (`!ds S mode pins out ci.\n   SetTheory S /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR out /\\\n   MEM ci(env_consts(source_flattenEnv out)) /\\ cv_type(toConstantVal ci)=EConst falseName[] ==> F`,\n  MESON_TAC[SOURCE_CONTAINER_INITIAL_MODEL_CLAUSES;MODEL_OF_ENVMODEL;NO_CONSTANT_OF_FALSE]);;\nlet SOURCE_CONTAINER_INITIAL_MODEL_FROM_CORE_CLAUSES = prove\n (`!C ds mode pins out.\n   SetTheoryCore(C:V set_core) /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR out ==>\n   EnvModel(ST_ops C)(source_flattenEnv out)`,\n  MESON_TAC[ST_FROM_CORE;SOURCE_CONTAINER_INITIAL_MODEL_CLAUSES]);;\nlet SOURCE_CONTAINER_INITIAL_KNOT_FROM_CORE_CLAUSES = prove\n (`!C ds mode pins out.\n   SetTheoryCore(C:V set_core) /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR out ==>\n   ?cval. !phi fuel checks. source_verifiedChecks checks ==>\n    source_callsSound(ST_ops C)cval(source_flattenEnv out)phi(source_pureKnot checks fuel)`,\n  MESON_TAC[ST_FROM_CORE;SOURCE_CONTAINER_INITIAL_KNOT_CLAUSES]);;\nlet SOURCE_CONTAINER_INITIAL_NO_FALSE_FROM_CORE_CLAUSES = prove\n (`!C ds mode pins out ci.\n   SetTheoryCore(C:V set_core) /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR out /\\\n   MEM ci(env_consts(source_flattenEnv out)) /\\ cv_type(toConstantVal ci)=EConst falseName[] ==> F`,\n  MESON_TAC[ST_FROM_CORE;SOURCE_CONTAINER_INITIAL_NO_FALSE_CLAUSES]);;\nlet source_container_history_initial_clauses_theorems=[\n \"SOURCE_CONTAINER_INITIAL_MODEL_CLAUSES\",SOURCE_CONTAINER_INITIAL_MODEL_CLAUSES;\n \"SOURCE_CONTAINER_INITIAL_KNOT_CLAUSES\",SOURCE_CONTAINER_INITIAL_KNOT_CLAUSES;\n \"SOURCE_CONTAINER_INITIAL_NO_FALSE_CLAUSES\",SOURCE_CONTAINER_INITIAL_NO_FALSE_CLAUSES;\n \"SOURCE_CONTAINER_INITIAL_MODEL_FROM_CORE_CLAUSES\",SOURCE_CONTAINER_INITIAL_MODEL_FROM_CORE_CLAUSES;\n \"SOURCE_CONTAINER_INITIAL_KNOT_FROM_CORE_CLAUSES\",SOURCE_CONTAINER_INITIAL_KNOT_FROM_CORE_CLAUSES;\n \"SOURCE_CONTAINER_INITIAL_NO_FALSE_FROM_CORE_CLAUSES\",SOURCE_CONTAINER_INITIAL_NO_FALSE_FROM_CORE_CLAUSES];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE CONTAINER INITIAL HISTORY CLAUSES VERIFIED] %s\\n%!\" name)source_container_history_initial_clauses_theorems;;\n",
+      "unchanged_statements": [
+        {
+          "original_name": "SOURCE_CONTAINER_INITIAL_MODEL",
+          "derivative_name": "SOURCE_CONTAINER_INITIAL_MODEL_CLAUSES",
+          "statement_sha256": "0e952362d60a55e0ee81b027aa4f705dfe48d7455f212b0d4a849ab79e40d5c1"
+        },
+        {
+          "original_name": "SOURCE_CONTAINER_INITIAL_KNOT",
+          "derivative_name": "SOURCE_CONTAINER_INITIAL_KNOT_CLAUSES",
+          "statement_sha256": "1b4e8aafa2a08597d74233a6ae211b7404f3047f00fb49d731759d09bb1d2388"
+        },
+        {
+          "original_name": "SOURCE_CONTAINER_INITIAL_NO_FALSE",
+          "derivative_name": "SOURCE_CONTAINER_INITIAL_NO_FALSE_CLAUSES",
+          "statement_sha256": "3d997716646f4d991d8c10d5e89032638ee190823fafba10e798cf205b4d411a"
+        },
+        {
+          "original_name": "SOURCE_CONTAINER_INITIAL_MODEL_FROM_CORE",
+          "derivative_name": "SOURCE_CONTAINER_INITIAL_MODEL_FROM_CORE_CLAUSES",
+          "statement_sha256": "0d2fef3c24229703618c66e2b72e291114be718d8258acffb41a9a4568a205de"
+        },
+        {
+          "original_name": "SOURCE_CONTAINER_INITIAL_KNOT_FROM_CORE",
+          "derivative_name": "SOURCE_CONTAINER_INITIAL_KNOT_FROM_CORE_CLAUSES",
+          "statement_sha256": "7ec6a68583a66bd66bda602aa1a1a0951854dd595b61758c05ae2264499499d4"
+        },
+        {
+          "original_name": "SOURCE_CONTAINER_INITIAL_NO_FALSE_FROM_CORE",
+          "derivative_name": "SOURCE_CONTAINER_INITIAL_NO_FALSE_FROM_CORE_CLAUSES",
+          "statement_sha256": "399c1da21aa395cabc1cee5b2d8f2193c33f8e0e1704f89439bd09bdcf8c082b"
+        }
+      ],
+      "imports": [
+        "Con_leche",
+        "Checker_foundation",
+        "Graded_kernel",
+        "Source_container_history_full_fold_clauses",
+        "Source_container_history_installed_state",
+        "Source_container_history_state",
+        "Source_container_history_services"
+      ]
+    },
+    {
+      "original": "hol-light/source_container_history_prefix_witness.ml",
+      "original_sha256": "cb26a4675fbeb174cd485efc5c37989d1262d8fc45bb08c4656ab80869aecc71",
+      "derivative": "hol-light/source_container_history_prefix_witness_clauses.ml",
+      "derivative_sha256": "6882d6e40414b5e4385ebdac812cc8c9aa67601aaa24e9c2872cc8f42bb45817",
+      "source_text": "(* Source-only separately named composition through the explicit graph-kit\n   clauses adapter. Original archived source and every HOL statement remain\n   unchanged; only OCaml provider/theorem bindings and export labels differ.\n   This file has not been compiled or executed. *)\n(* Source-only draft. A successful fixed-core declaration fold supplies\n   one reading for its installed history, graded model, projection laws,\n   and every finite pure-knot service. The prefix theorem keeps the exact\n   intermediate source environment and remaining run together.\n   This does not assert refinement of the production cached checker. *)\nopen Con_leche;;\nopen Graded_kernel;;\nopen Source_container_history_full_fold_clauses;;\nopen Source_container_history_installed_state;;\nopen Source_container_history_state;;\nopen Source_container_history_services;;\nopen Source_structure_invariant;;\nopen Source_full_dispatch;;\nopen Source_inference;;\nlet SOURCE_CONTAINER_FULL_FOLD_WITNESS_CLAUSES = prove\n (`!S mode pins ds out.\n   SetTheory S /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR out ==>\n   ?cval blocks.\n    source_containerHistoryInstalledState S(source_flattenEnv out)cval blocks /\\\n    GradedEnvModel S(source_flattenEnv out)cval /\\\n    source_projectionTypes S cval(source_flattenEnv out) /\\\n    source_projectionFields S cval(source_flattenEnv out) /\\\n    (!phi fuel checks. source_verifiedChecks checks ==>\n      source_callsSound S cval(source_flattenEnv out)phi(source_pureKnot checks fuel))`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  MP_TAC(SPEC_ALL SOURCE_CONTAINER_HISTORY_FULL_FOLD_CLAUSES) THEN\n  ANTS_TAC THENL [REPEAT CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC;ALL_TAC] THEN\n  DISCH_THEN(X_CHOOSE_THEN `cval:kname->(kname->num)->V`\n    (X_CHOOSE_THEN `blocks:source_lfp_datum list` ASSUME_TAC)) THEN\n  MAP_EVERY EXISTS_TAC[`cval:kname->(kname->num)->V`;`blocks:source_lfp_datum list`] THEN\n  CONJ_TAC THENL [FIRST_ASSUM ACCEPT_TAC;ALL_TAC] THEN\n  STRIP_ASSUME_TAC(REWRITE_RULE[SOURCE_CONTAINER_HISTORY_INSTALLED_STATE]\n    (ASSUME `source_containerHistoryInstalledState S(source_flattenEnv out)cval blocks`)) THEN\n  STRIP_ASSUME_TAC(REWRITE_RULE[SOURCE_CONTAINER_HISTORY_STATE;SOURCE_STRUCTURE_LAWS]\n    (ASSUME `source_containerHistoryState S cval(source_flattenEnv out)`)) THEN\n  REPEAT CONJ_TAC THEN TRY(FIRST_ASSUM ACCEPT_TAC) THEN\n  MAP_EVERY X_GEN_TAC[`phi:kname->num`;`fuel:num`;`checks:source_mode`] THEN DISCH_TAC THEN\n  MP_TAC(SPECL[`S:st_ops`;`cval:kname->(kname->num)->V`;\n    `source_flattenEnv out`;`phi:kname->num`]SOURCE_CONTAINER_HISTORY_STATE_KNOT) THEN\n  ANTS_TAC THENL [CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC;ALL_TAC] THEN\n  DISCH_THEN(MP_TAC o SPECL[`fuel:num`;`checks:source_mode`]) THEN\n  ASM_REWRITE_TAC[]);;\nlet SOURCE_CONTAINER_FULL_FOLD_PREFIX_WITNESS_CLAUSES = prove\n (`!S mode pins prefix suffix out.\n   SetTheory S /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty(APPEND prefix suffix)=INR out ==>\n   ?mid cval blocks.\n    source_checkFullFold(source_core mode)pins source_fullEmpty prefix=INR mid /\\\n    source_containerHistoryInstalledState S(source_flattenEnv mid)cval blocks /\\\n    GradedEnvModel S(source_flattenEnv mid)cval /\\\n    source_projectionTypes S cval(source_flattenEnv mid) /\\\n    source_projectionFields S cval(source_flattenEnv mid) /\\\n    (!phi fuel checks. source_verifiedChecks checks ==>\n      source_callsSound S cval(source_flattenEnv mid)phi(source_pureKnot checks fuel)) /\\\n    source_checkFullFold(source_core mode)pins mid suffix=INR out`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  MP_TAC(ASSUME `source_checkFullFold(source_core mode)pins source_fullEmpty\n    (APPEND prefix suffix)=INR out`) THEN\n  REWRITE_TAC[SOURCE_FULL_FOLD_APPEND;SOURCE_BIND_SUCCESS] THEN\n  DISCH_THEN(X_CHOOSE_THEN `mid:source_full_env` STRIP_ASSUME_TAC) THEN\n  MP_TAC(SPECL[`S:st_ops`;`mode:source_mode`;`pins:nat_pin_set list`;\n    `prefix:kdeclaration list`;`mid:source_full_env`]SOURCE_CONTAINER_FULL_FOLD_WITNESS_CLAUSES) THEN\n  ANTS_TAC THENL [REPEAT CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC;ALL_TAC] THEN\n  DISCH_THEN(X_CHOOSE_THEN `cval:kname->(kname->num)->V`\n    (X_CHOOSE_THEN `blocks:source_lfp_datum list` STRIP_ASSUME_TAC)) THEN\n  MAP_EVERY EXISTS_TAC[`mid:source_full_env`;`cval:kname->(kname->num)->V`;\n    `blocks:source_lfp_datum list`] THEN\n  REPEAT CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC);;\nlet source_container_history_prefix_witness_clauses_theorems=[\n \"SOURCE_CONTAINER_FULL_FOLD_WITNESS_CLAUSES\",SOURCE_CONTAINER_FULL_FOLD_WITNESS_CLAUSES;\n \"SOURCE_CONTAINER_FULL_FOLD_PREFIX_WITNESS_CLAUSES\",SOURCE_CONTAINER_FULL_FOLD_PREFIX_WITNESS_CLAUSES];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then\n failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE CONTAINER PREFIX WITNESS CLAUSES VERIFIED] %s\\n%!\" name)\n source_container_history_prefix_witness_clauses_theorems;;\n",
+      "unchanged_statements": [
+        {
+          "original_name": "SOURCE_CONTAINER_FULL_FOLD_WITNESS",
+          "derivative_name": "SOURCE_CONTAINER_FULL_FOLD_WITNESS_CLAUSES",
+          "statement_sha256": "66d94b8f3e943b8f3249afccdb84440d0480b54f0063b46e2ce57c852f343aff"
+        },
+        {
+          "original_name": "SOURCE_CONTAINER_FULL_FOLD_PREFIX_WITNESS",
+          "derivative_name": "SOURCE_CONTAINER_FULL_FOLD_PREFIX_WITNESS_CLAUSES",
+          "statement_sha256": "4d35cdabb77fc0b3a8a3bb5e00e9249c94db62893452a1c300f499de036ce492"
+        }
+      ],
+      "imports": [
+        "Con_leche",
+        "Graded_kernel",
+        "Source_container_history_full_fold_clauses",
+        "Source_container_history_installed_state",
+        "Source_container_history_state",
+        "Source_container_history_services",
+        "Source_structure_invariant",
+        "Source_full_dispatch",
+        "Source_inference"
+      ]
+    }
+  ],
+  "checks": [
+    "Every HOL theorem quotation byte-identical to its preserved input.",
+    "Original files untouched.",
+    "No dependent module in this suffix imports the obsolete graph-kit/recursor/block/fold provider binding.",
+    "No new input premise or semantic callback added."
+  ],
+  "limitations": [
+    "No OCaml/Camlp5/HOL execution or new proof seal.",
+    "The available-history entry/table/row/field/provider chain still needs exact restoration and proof.",
+    "Actual pass fifth law remains unproved.",
+    "Production cached and arbitrary-fuel refinement remains Parser-owned separate work.",
+    "All54 parents retained; no compiler or proof action."
+  ]
+}

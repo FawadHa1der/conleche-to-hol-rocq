@@ -1,0 +1,76 @@
+[ACTUAL AMBIENT HPRED TARGET] elapsed=13.21 peakKiB=350896 minAvailableKiB=5382940
+[ACTUAL NODE HPRED STEP] start
+0..0..0..solved at 3
+0..0..0..solved at 3
+[ACTUAL NODE HPRED STEP] execution
+[ACTUAL NODE HPRED STEP] fixed-indices
+0..0..1..solved at 4
+[ACTUAL NODE HPRED STEP] indexed-context
+[ACTUAL NODE HPRED STEP] admissible-sigma
+[ACTUAL NODE HPRED STEP] candidate-context
+[ACTUAL NODE HPRED STEP] caller-row-bounds
+[ACTUAL NODE HPRED STEP] coverage
+[ACTUAL NODE HPRED STEP] node-execution
+[ACTUAL NODE HPRED STEP] stack-range
+0..0..1..solved at 4
+0..0..1..solved at 4
+[ACTUAL NODE HPRED STEP] group-agreement
+0..0..2..5..10..solved at 16
+0..0..1..2..3..8..solved at 14
+[ACTUAL NODE HPRED STEP] all-fields
+[SOURCE FITTED ACTUAL NODE HPREDECESSOR VERIFIED] SOURCE_FITTED_ACTUAL_NODE_HPREDECESSOR
+[AMBIENT HPRED STEP] root-inputs
+[AMBIENT HPRED STEP] root-output
+[AMBIENT HPRED RESIDUAL] root-origin: tryfind
+owner = 0 /\ st_mem S calleeValue (st_app S (X calleeMember) calleeIdx) \/
+source_posDepth forest rows 0 < source_posDepth forest rows owner /\
+(exists frame.
+     source_posAmbientNodeAdmissible S cval normalEnv phi rootPhi ctx base
+     blocks
+     current
+     rows
+     initial
+     (LENGTH (source_genPrefix g))
+     (source_consValues prefix baseRho)
+     owner
+     (c_nestAddOwn (st_core S) G 0 (source_lfpWidth current)
+      (source_lfpIndexSpace S current rootPhi
+      (source_posTrueFrame S cval normalEnv phi ctx rows initial
+       (LENGTH (source_genPrefix g))
+       (source_consValues prefix baseRho)
+      0))
+     X)
+     frame /\
+     st_mem S calleeValue
+     (st_app S
+      (source_lfpCarrier S (source_posDatum blocks current rows owner)
+       (source_posAmbientLevels blocks current rows phi rootPhi owner)
+       frame
+      calleeMember)
+     calleeIdx))
+[FORWARD HPRED FAIL] Dynlink.Error (Dynlink.Library's_module_initializers_failed "Failure(\"tryfind\")")
+Raised at Stdlib.failwith in file "stdlib.ml", line 29, characters 17-33
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from Source_fitted_actual_ambient_hpredecessor.SOURCE_FITTED_ACTUAL_AMBIENT_HPREDECESSOR in file "/tmp/conleche-fitted-actual-ambient-hpredecessor-debug/source_fitted_actual_ambient_hpredecessor.ml", lines 15-183, characters 48-132
+Called from Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", line 167, characters 16-25
+Re-raised at Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", lines 169-171, characters 6-39
+Called from Dynlink_common.Make.load.(fun) in file "otherlibs/dynlink/dynlink_common.ml", line 356, characters 11-54
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Stdlib__Fun.protect in file "fun.ml", line 34, characters 8-15
+Re-raised at Stdlib__Fun.protect in file "fun.ml", line 39, characters 6-52
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Forward_hpred_server.loop in file "/tmp/conleche-field-debug/forward_hpred_server.ml", line 15, characters 20-98
+
+[FORWARD HPRED READY]

@@ -1,0 +1,97 @@
+{
+  "status": "SOURCE-ONLY mismatch and correction review. All proposed HOL proofs are UNCOMPILED / UNSEALED.",
+  "created_utc": "2026-12-02T18:45:40.299211+00:00",
+  "original_source": {
+    "path": "hol-light/source_actual_cached_classes.ml",
+    "sha256": "f1a041c19bf4c1ac235ad77df3b551959c3c51854bd9b260ebc1d7000dd5572b",
+    "preserved": true,
+    "affected_definitions": [
+      {
+        "definition": "SOURCE_ACTUAL_CACHED_CLASS_MAJORS",
+        "line": 198,
+        "text": "let SOURCE_ACTUAL_CACHED_CLASS_MAJORS = new_recursive_definition list_RECURSION\n `(!fuel mode fe p ctors params.source_actualCachedClassMajors [] fuel mode fe p ctors params=source_cachedPure []) /\\\n  (!key keys fuel mode fe p ctors params.source_actualCachedClassMajors(CONS key keys)fuel mode fe p ctors params=\n   source_cachedBind(source_cachedLift(source_targetMajorOf(source_flattenEnv(source_indexedEnv fe))p ctors params params\n    (mkAppN(EConst(source_classInd key)(source_classLevels key))(source_classArgs key))))(\\m.\n   source_cachedBind(source_actualCachedMajorPins fuel mode fe(source_bs_nP p)m)(\\unused.\n   source_cachedBind(source_actualCachedClassMajors keys fuel mode fe p ctors params)(\\ms.\n    source_cachedPure(CONS m ms)))))`;;"
+      },
+      {
+        "definition": "SOURCE_ACTUAL_CACHED_CHECK_BLOCK_CLASSES",
+        "line": 252,
+        "text": "let SOURCE_ACTUAL_CACHED_CHECK_BLOCK_CLASSES = new_definition\n `source_actualCachedCheckBlockClasses fuel mode fe p params ctors=\n  source_cachedBind(source_cachedLift(source_unwrap SourceInvalid SourceFormerTelescope\n    (source_classRead(source_bs_nP p)(source_classNPcOf p(source_flattenEnv(source_indexedEnv fe)))(source_bs_recs p))))(\\rd.\n  source_cachedBind(source_cachedLift(source_resultMapM(source_classKeyOf(source_bs_nP p)params)(source_classes rd)))(\\keys.\n  source_cachedBind(source_actualCachedClassMajors keys fuel mode fe p ctors params)(\\ms.\n  source_cachedBind(source_cachedLift(source_guard\n    (ALL(\\t.LENGTH(FILTER(\\m.source_majorMember m=SOME t)ms)=1)(list_of_seq I(source_blockK p)))\n    SourceInvalid SourceNonValidOccurrence))(\\unused.source_cachedPure(rd,ms)))))`;;"
+      }
+    ]
+  },
+  "counterexample": {
+    "scope": "One actual frozen worker reader; not a claim about an entire accepted block or a kernel-checked counterexample.",
+    "name": "i is outside the current block member names",
+    "constant": "ci = CIIndAll (MK_constant_val i [] (ESort LZero)) (MK_ind_caps F NAnon 0 0 F 0 F (SOME []) [] 1 [])",
+    "base": "B n = if n=i then SOME(0,0,0) else NONE",
+    "slots": "[([ci],[])]",
+    "worker": "source_indexedWorkerView B slots 1",
+    "derivation": [
+      "Its local full environment is source_fullEmpty, hence local Env_find i = NONE.",
+      "The frozen base selects counter 0 < visible 1, slot 0 < length 1, and element 0 < constant-list length 1; the indexed lookup returns SOME ci.",
+      "The local-env classNPcOf branch returns 0; the actual FEnv.find?-based branch reads caps_nparams ci = 1."
+    ],
+    "proposed_theorem": "SOURCE_INDEXED_FROZEN_CLASS_READER_COUNTEREXAMPLE"
+  },
+  "repair": {
+    "new_sources": [
+      "hol-light/source_indexed_class_readers.ml",
+      "hol-light/source_actual_cached_indexed_classes.ml",
+      "hol-light/source_actual_cached_indexed_blocks.ml"
+    ],
+    "new_entry": "source_actualCachedIndexedCheckDeclStep",
+    "canonical_agreement": "Only source_indexedMake before, proved using actual former/constructor-prefix construction. No claimed equality for arbitrary frozen workers.",
+    "state_effects": "Same memoized core calls, ordering, errors, flushes, returned cache and generated metadata; only the two class lookup providers are corrected.",
+    "no_added_preconditions": [
+      "No local-environment equality",
+      "No semantic callback",
+      "No restriction to nonrecursive or non-Prop blocks"
+    ]
+  },
+  "dependent_work": [
+    {
+      "scope": "Existing canonical serial declaration/fueled-run drafts",
+      "effect": "Preserved unchanged. Corrected dispatcher must refine these at actual canonical indices before reusing their consumers."
+    },
+    {
+      "scope": "Ordinary inductive/block TwinOut and worker installStep commit",
+      "effect": "Must target source_actualCachedIndexedCheckBlock/IndexedCheckDeclStep. Cannot derive general worker congruence through the two legacy local-env reads."
+    },
+    {
+      "scope": "Separable, axiom/basis/quotient and native-definition TwinOut packets",
+      "effect": "No use of the two affected class readers; remain uncompiled/unsealed, with unchanged statements."
+    }
+  ],
+  "upstream_anchors": [
+    {
+      "path": "upstream-con-leche/ConLeche/Kernel/Inductives/RecCheck.lean",
+      "sha256": "2fd444c4503f80c708118accd83926549e894942fceefabc073ef4c9ce1e6329",
+      "first_line": 367,
+      "last_line": 449,
+      "text": "looked up by the names its stored record lists (`nestContainer`'s\nreading). -/\ndef targetCtorsOf (fe : FEnv) (I : Name) : Option (Nat \u00d7 List (ConstantVal \u00d7 Nat)) :=\n  nestContainer \u27e8[], [], 0, [], [], .zero, fe.find?\u27e9 I\n\n/-- The instantiated type former of an OUTSIDE major `I.{us} ds`: its\nindex count and its result sort (a syntactic telescope, as\n`nestInstType` reads it). -/\ndef targetOutsideInst (fe : FEnv) (I : Name) (us : List Level) (ds : List Expr) :\n    m (Nat \u00d7 Level) := do\n  let some (.indInfo cvI _) := fe.find? I\n    | throw (.invalid \"target rec: the recursor's major is not a stored inductive\")\n  let some ty := instPisWith ds (cvI.type.instantiateLevelParams cvI.levelParams us)\n    | throw (.invalid \"target rec: the major's type former does not bind its parameters \\\n        (official: ill-formed inductive type)\")\n  let (ibs, s) := ty.piBinders\n  let .sort s := s\n    | throw (.invalid \"target rec: the major's type former is not a telescope ending in a \\\n        sort (official: type expected)\")\n  pure (ibs.length, s)\n\n/-! ## A recursor's class, resolved -/\n\n/-- **A recursor's major, resolved** from its opened type `mty`\n(`fvs` the recursor type's openers): a MEMBER of the block at the\nblock's levels and parameters, or \u2014 a nested block's container \u2014 any\nother stored inductive at one of the block's auxiliary types. -/\ndef targetMajorOf (fe : FEnv) (p : BlockShape)\n    (ctorsAs : List (List (ConstantVal \u00d7 Nat))) (pfvs fvs : List Expr)\n    (mty : Expr) : m TargetMajor := do\n  let args := mty.getAppArgs\n  match mty.getAppFn with\n  | .const I us =>\n    match p.memberNames.findIdx? (\u00b7 == I) with\n    | some t => do\n      -- a MEMBER: at the block's levels and parameters\n      let ms \u2190 unwrapOr p.members[t]? (.internal \"target rec: member\")\n      let ctorsA \u2190 unwrapOr ctorsAs[t]? (.internal \"target rec: member constructors\")\n      unless us == p.lps.map .param && args.take p.nP == fvs.take p.nP do\n        throw (.invalid \"target rec: the recursor's major premise is not the member at its \\\n          parameters and its index binders\")\n      pure { ind := I, lvls := us, ds := fvs.take p.nP, nPc := p.nP, nIdx := ms.nIdx,\n             ctors := ctorsA, member := some t, pfvs := pfvs : TargetMajor }\n    | none => do\n      -- an OUTSIDE inductive (a nested block's container)\n      if I == quotName then\n        throw (.invalid \"target rec: the recursor's major is Quot, which is no inductive\")\n      let some (nPc, ctors) := targetCtorsOf fe I\n        | throw (.invalid \"target rec: the recursor's major is not a stored inductive\")\n      let ds := args.take nPc\n      unless ds.length == nPc &&\n          ds.all (fun x => x.bvarB == 0 && x.fvarB \u2264 p.nP) do\n        throw (.invalid \"target rec: the major's parameters mention more than the \\\n          recursor's parameters\")\n      -- **An auxiliary type of the block**, official's `is_nested`: some\n      -- parameter `D\u1d62` names a member of the block (`inductive.cpp` v4.34.0\n      -- :1033\u20131049: `find` over each of the `nparams` arguments for a\n      -- constant of `m_new_types`; every auxiliary type is such an\n      -- application, restored verbatim by `restore_nested`, and official\n      -- accepts an auxiliary recursor exactly at an auxiliary type).  The\n      -- calls' proof reads it: a call on a field whose walked type names no\n      -- member and no hole targets no class.  Read without whnf and without\n      -- entering a free variable's annotation (`nestOcc` at an empty hole\n      -- range).  Every class resolved here SEEDS the positivity walk\n      -- (`classSeeds`, `GenRec.lean`), so it is a node of the walk by\n      -- construction: nothing ties it to a node here.\n      unless ds.any (fun x => x.nestOcc p.memberNames 0 0) do\n        throw (.invalid \"target rec: the recursor's major is an outside inductive at an \\\n          instantiation that is no auxiliary type of the block (official generates no such \\\n          auxiliary recursor: `elim_nested_inductive`, `is_nested`)\")\n      let (nIdx, sI) \u2190 targetOutsideInst fe I us ds\n      -- **Q1**: an outside major in ANOTHER\n      -- universe than the block (a Type block's family eliminating a\n      -- Prop inductive, or the converse) is refused here: the\n      -- elimination guard is the BLOCK's (`blockLargeElimAllowed`),\n      -- and it says nothing about another universe's inductive\n      unless \u2190 liftFueled \"level comparison\" (Level.isEquiv sI p.resSort) do\n        throw (.invalid \"target rec: the recursor's major lives in another universe than \\\n          the block (Q1)\")\n      pure { ind := I, lvls := us, ds := ds, nPc := nPc, nIdx := nIdx, ctors := ctors,\n             member := none, pfvs := pfvs }\n  | _ => throw (.invalid \"target rec: the recursor's major premise is not an inductive's \\\n      application\")\n",
+      "agua_path": "upstream-con-agua/vendor/con-leche/ConLeche/Kernel/Inductives/RecCheck.lean",
+      "agua_sha256": "2fd444c4503f80c708118accd83926549e894942fceefabc073ef4c9ce1e6329",
+      "vendor_byte_identical": true
+    },
+    {
+      "path": "upstream-con-leche/ConLeche/Kernel/Inductives/GenRec.lean",
+      "sha256": "b67443bab9e89e935ae093e21d5525bad55a8b2e41e4095ce787f73865330943",
+      "first_line": 475,
+      "last_line": 518,
+      "text": "def classNPcOf (p : BlockShape) (fe : FEnv) (I : Name) : Nat :=\n  if p.memberNames.contains I then p.nP else\n    match fe.find? I with\n    | some (.indInfo _ caps) => caps.nparams\n    | _ => 0\n\n/-- The seeds: every OUTSIDE class in the positivity check's\nrepresentation (`nestSeedOf`), in order. -/\ndef classSeeds (ctx : NestCtx) (holes : List Expr) (Ms : List TargetMajor) :\n    List (NestKey \u00d7 Nat) :=\n  Ms.filterMap fun M =>\n    if M.member.isNone then some (nestSeedOf ctx holes M.ind M.lvls M.ds M.nPc) else none\n\n/-- **A class key, made checkable** (the pre-pass reads it off the\nstream's RAW recursor types): moved to the block's canonical parameter\nvariables `params` (`classKeyCanon`), its parameters closed over them\n(no loose bound variable, no free variable past the parameters \u2014 the\nguard `targetMajorOf` repeats at an outside class). -/\ndef classKeyOf (nP : Nat) (params : List Expr)\n    (k : ClassKey) : m ClassKey := do\n  let k := classKeyCanon params k\n  unless k.ds.all (fun x => x.bvarB == 0 && x.fvarB \u2264 nP) do\n    throw (.invalid \"target rec: the major's parameters mention more than the \\\n      recursor's parameters\")\n  pure k\n\n/-- **The classes, read and checked** (before the positivity check, at the\nformers' environment `fe\u2081`/`env\u2081`): the UNVERIFIED pre-pass on the\nstream's raw recursor types (`classRead`), every class key made checkable\n(`classKeyOf`), every class checked as a major over the block's canonical\nparameters `params` (`classMajors`), exactly one class per member.\nReturns the pre-pass's reading and the classes. -/\ndef checkBlockClasses (ops : CheckerOps m) (fe\u2081 : FEnv) (p : BlockShape)\n    (params : List Expr) (ctorsAs : List (List (ConstantVal \u00d7 Nat))) :\n    m (ClassRead \u00d7 List TargetMajor) := do\n  -- [UNVERIFIED] the pre-pass: the classes, the layout, each recursor's class\n  let rd \u2190 unwrapOr (classRead p.nP (classNPcOf p fe\u2081) p.recs)\n    (.invalid \"generated recursor: the recursor family is not of the generated shape \\\n      (official: invalid recursor)\")\n  let keys \u2190 rd.classes.mapM (classKeyOf (m := m) p.nP params)\n  let Ms \u2190 classMajors ops fe\u2081 p ctorsAs params keys\n  unless (List.range p.k).all (fun t => (Ms.filter (\u00b7.member == some t)).length == 1) do\n    throw (.invalid \"generated recursor: the recursor family does not have exactly one class \\\n      per member (official: invalid recursor)\")\n",
+      "agua_path": "upstream-con-agua/vendor/con-leche/ConLeche/Kernel/Inductives/GenRec.lean",
+      "agua_sha256": "b67443bab9e89e935ae093e21d5525bad55a8b2e41e4095ce787f73865330943",
+      "vendor_byte_identical": true
+    },
+    {
+      "path": "upstream-con-leche/ConLeche/Verify/Cached/ViewCongr.lean",
+      "sha256": "479dbf03a98c636fcb995c9ea39fad81323ba459a1aff7d00d740923c820df06",
+      "first_line": 714,
+      "last_line": 742,
+      "text": "theorem targetMajorOf_congr {fe\u2081 fe\u2082 : FEnv} (hfe : fe\u2081.find? = fe\u2082.find?) (p : BlockShape)\n    (ctorsAs : List (List (ConstantVal \u00d7 Nat))) (pfvs fvs : List Expr) (mty : Expr) :\n    (targetMajorOf fe\u2081 p ctorsAs pfvs fvs mty : m TargetMajor) =\n      targetMajorOf fe\u2082 p ctorsAs pfvs fvs mty := by\n  unfold targetMajorOf\n  simp only [targetCtorsOf_congr hfe, targetOutsideInst_congr hfe]\n\ntheorem classMajors_congr (h : EnvFree ops) {fe\u2081 fe\u2082 : FEnv} (hfe : fe\u2081.find? = fe\u2082.find?)\n    (p : BlockShape) (ctorsAs : List (List (ConstantVal \u00d7 Nat))) (pfvs : List Expr) :\n    \u2200 keys, classMajors ops fe\u2081 p ctorsAs pfvs keys = classMajors ops fe\u2082 p ctorsAs pfvs keys\n  | [] => rfl\n  | key :: keys => by\n    have ih := classMajors_congr h hfe p ctorsAs pfvs keys\n    unfold classMajors\n    simp only [targetMajorOf_congr hfe, targetMajorPins_env h fe\u2081.env,\n      targetMajorPins_env h fe\u2082.env, ih]\n\ntheorem classNPcOf_congr {fe\u2081 fe\u2082 : FEnv} (hfe : fe\u2081.find? = fe\u2082.find?) (p : BlockShape) :\n    classNPcOf p fe\u2081 = classNPcOf p fe\u2082 := by\n  funext I\n  simp only [classNPcOf, hfe]\n\ntheorem checkBlockClasses_congr (h : EnvFree ops) {fe\u2081 fe\u2082 : FEnv}\n    (hfe : fe\u2081.find? = fe\u2082.find?) (p : BlockShape) (params : List Expr)\n    (ctorsAs : List (List (ConstantVal \u00d7 Nat))) :\n    checkBlockClasses ops fe\u2081 p params ctorsAs =\n      checkBlockClasses ops fe\u2082 p params ctorsAs := by\n  unfold checkBlockClasses\n  simp only [classNPcOf_congr hfe, classMajors_congr h hfe]\n",
+      "agua_path": "upstream-con-agua/vendor/con-leche/ConLeche/Verify/Cached/ViewCongr.lean",
+      "agua_sha256": "479dbf03a98c636fcb995c9ea39fad81323ba459a1aff7d00d740923c820df06",
+      "vendor_byte_identical": true
+    }
+  ],
+  "no_process_action": true
+}

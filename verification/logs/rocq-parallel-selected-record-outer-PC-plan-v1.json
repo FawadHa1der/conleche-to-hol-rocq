@@ -1,0 +1,93 @@
+{
+  "status": "source_only_next_outer_PC_design_no_compiler_or_new_acceptance",
+  "current_firstcheck_proposal": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-selected-record-call-firstcheck-proposal-v1.json",
+    "sha256": "d17a5900bed684ca32dd0fba41a4edc6c0c96caafc270e66a920e896bcbb1cc8"
+  },
+  "exact_source_providers": {
+    "SourceParallelSpawnTaskState": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelSpawnTaskState.v",
+      "sha256": "1e34e33ccd405a0943d8c84283187671b380edd98605b845629e415e8baac351"
+    },
+    "SourceParallelSpawnTaskOrder": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelSpawnTaskOrder.v",
+      "sha256": "ea94ae48382f6b6c809ad6183342dd9c1f8090a9f8a6980290d1baa69bea0f15"
+    },
+    "SourceParallelWorkerTaskStore": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelWorkerTaskStore.v",
+      "sha256": "fb84e22e3be2399699fd8b7ed70eea159fd61f6488826f2358ec43968bdf6c96"
+    },
+    "SourceParallelReadWorkerProgram": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelReadWorkerProgram.v",
+      "sha256": "094a8fd4fce7ba05af951bf9a71d4d83a9fa4257455c49d2fd58a848ce3e3ed4"
+    },
+    "SourceParallelReadWorkerSelection": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelReadWorkerSelection.v",
+      "sha256": "e7b6791437f94dcc63bf63c8c5de8d308b7d946a4bd72bfeb4cbbe687c19469e"
+    },
+    "SourceParallelCallerMachine": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelCallerMachine.v",
+      "sha256": "bf28a34575655d65677538bc7dc709c7cbec6a2b7a27e5f7268de0716d3cb508"
+    },
+    "SourceParallelRuntimeReadMachine": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelRuntimeReadMachine.v",
+      "sha256": "c8d68ffe768d95d920c67c354f8cc0e84c071b29ba2567533c14f24962e2ad9a"
+    },
+    "SourcePromiseSelectedRecordInstructions": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourcePromiseSelectedRecordInstructions.v",
+      "sha256": "f863c1390073d25ef283d80c9b76d4a454aab3d2fce3af6004f73c5b74f2c32f"
+    },
+    "SourcePromiseRecordCall": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourcePromiseRecordCall.v",
+      "sha256": "cd29b357c1738c9a1e22a99ab39a37c801dd3894d5a9682f334d2d2b433fa5d7"
+    }
+  },
+  "literal_worker": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/ConLeche/Driver/ParInstall.lean",
+    "sha256": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787",
+    "first_line": 670,
+    "last_line": 686,
+    "text": "/-- One worker (number `w`): install the record its last install made\nready, else the next ready one, repeat until stopped; returns its\ntiming.  `lo hi` is its claimed block (`nextReady`). -/\npartial def workerLoop (sh : Shared mode ds B S vis) (w : Nat) (st : WStats)\n    (cont : Option Nat) (lo hi : Nat) : IO WStats := do\n  let (k?, lo, hi) \u2190 match cont with\n    | some k => pure (some k, lo, hi)\n    | none => nextReady sh.sched ds.size lo hi\n  match k? with\n  | none => return st\n  | some k =>\n    if \u2190 tryTake sh k then\n      let (_, next, st) \u2190 installTimed sh w k st\n      workerLoop sh w st next lo hi\n    else\n      workerLoop sh w st none lo hi\n\n"
+  },
+  "next_concrete_steps": [
+    {
+      "source": "workerLoop match cont / nextReady result, then tryTake",
+      "construction": "A stored outer worker PC retains timing, continuation and bounds. Its continuation-Some branch selects that exact key directly; continuation-None must consume the real nextReady return. A None selection enters Returning; Some enters the claim subcall PC. No selected key is supplied by a semantic callback.",
+      "required_proof": "Derive the Invoke ClaimRecord key entry used by completed/worker_claim from this actual outer PC. Do not assume a preinitialized inner Invoke control."
+    },
+    {
+      "source": "tryTake indexed record lookup and modifyGet",
+      "construction": "Missing index returns false directly. Present index invokes the existing computed Concrete run, installs Waiting, and allows only selected actors/PCs to take subsequent ticks or foreign invocations.",
+      "required_proof": "Use ReplyShape and SelectedRecordCall to derive typed answer/history for the actual entered subcall; then consume Replied to choose lost-claim recursion or installation."
+    },
+    {
+      "source": "workerLoop false / true claim branches",
+      "construction": "False stores Loop with continuation None and the returned bounds. True enters installTimed with the same actual key/lane/current statistics. The installer Ready packet remains produced by the concrete preceding evaluation/resolve/goodB path, not a field chosen by the environment.",
+      "required_proof": "Derive claim result branch and matching worker control events. Keep noMark=true restriction of existing installed branch; a marked branch needs its separate real refinement."
+    },
+    {
+      "source": "spawn allocation and same task/worker PC state",
+      "construction": "Use one combined state for runtime, origins/ledger, task cells, drain reference and fine PCs. Allocate a main actor and injective fresh worker actors explicitly (e.g. main0, handle h mapped to S h), installing matching origin/cell/control in the same transition.",
+      "required_proof": "Reachable allocation proves actor separation and PC/table synchronization. Distinct abstract handles do not by themselves prove native thread identity; the later native-to-actor simulation remains open."
+    }
+  ],
+  "noncaller_frame_obstruction": {
+    "exact_definition": "SourceParallelReadWorkerProgram.Claim includes after = SourceParallelCallerMachine.scheduled Value before (caller Value after).",
+    "consequence": "The current worker_claim theorem constructs that exact scheduled lift for a record-only interval. Arbitrary interleaved progress/stop/self/counter steps can change other fields, so actual full-driver after need not equal scheduled before. That equality must not be asserted as a global invariant.",
+    "constructive_options": [
+      "Prove a field-level permutation/serialization of disjoint CallerMachine primitives, while separately showing real stored-PC guards permit the resulting outer-level simulation; do not assume guard independence.",
+      "Keep the exact caller RecordCall projection while carrying noncaller fields in a combined runtime relation, and derive the relevant old history conclusions through an explicit observational refinement instead of claiming equality of physical endpoints."
+    ],
+    "chosen_next_focus": "Start with actual outer claim entry/return over the same record-only component and explicit PC allocation; preserve the above mixed-runtime obligation until it is solved. Do not weaken existing Claim, ControlledWait, or accepted worker statements."
+  },
+  "remaining_premises": [
+    "Current completed assumes an actually occurring owner invocation, finite Waiting-PC interval and actual owner reply consumption; outer execution must produce them. It does not ensure progress/fairness/termination.",
+    "Current operation fragments assume the enclosing runtime is initialized and the needed reference/protocol validity can be supplied; the next global initial state must derive these from its constructors.",
+    "Full worker selection with no continuation needs nextReady/pop/block/deferred/stop PCs, and full commit/main paths need actual armed/reset wait, cleanup and drain sequencing.",
+    "Foreign primitive provenance must be selected from real stored actor PCs; an arbitrary AmbientExecution or desired-output callback is not acceptable.",
+    "Task creation/publication/storage, all IO error branches, marked install, native identities and final full recursive audit remain open."
+  ],
+  "no_new_source_bodies_in_this_design": true,
+  "no_compiler_proof_FIFO_parent_Docker_Git_shared_metadata_action": true,
+  "full_port_complete": false
+}

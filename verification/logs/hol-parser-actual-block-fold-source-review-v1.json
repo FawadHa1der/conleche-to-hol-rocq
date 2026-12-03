@@ -1,0 +1,125 @@
+{
+  "recorded_utc": "2026-12-02T09:20:00.463431+00:00",
+  "state": "SOURCE-ONLY CORRESPONDENCE AND PREMISE REVIEW; NOT PROOF VALIDATION",
+  "upstream_sources": [
+    {
+      "source": "upstream-con-leche/ConLeche/Kernel/Inductives/BlockTail.lean",
+      "sha256": "e1471c6fab3db20a891a2943e64973e3bf3fafe96207906a0bdcb8df4392c1e1",
+      "con_agua_vendor": "upstream-con-agua/vendor/con-leche/ConLeche/Kernel/Inductives/BlockTail.lean",
+      "vendor_sha256": "e1471c6fab3db20a891a2943e64973e3bf3fafe96207906a0bdcb8df4392c1e1",
+      "byte_equal": true
+    },
+    {
+      "source": "upstream-con-leche/ConLeche/Kernel/CheckDecl.lean",
+      "sha256": "3b79df47a500b7c87dd8c1faadf3ffd8c231470e1402dde99c00c52a7af0505d",
+      "con_agua_vendor": "upstream-con-agua/vendor/con-leche/ConLeche/Kernel/CheckDecl.lean",
+      "vendor_sha256": "3b79df47a500b7c87dd8c1faadf3ffd8c231470e1402dde99c00c52a7af0505d",
+      "byte_equal": true
+    },
+    {
+      "source": "upstream-con-leche/ConLeche/Cached/Installed.lean",
+      "sha256": "865db57afba8bc168d14b1653c5e1edfc0404f97ee5d21595f8216b3a3cf64f6",
+      "con_agua_vendor": "upstream-con-agua/vendor/con-leche/ConLeche/Cached/Installed.lean",
+      "vendor_sha256": "865db57afba8bc168d14b1653c5e1edfc0404f97ee5d21595f8216b3a3cf64f6",
+      "byte_equal": true
+    },
+    {
+      "source": "upstream-con-leche/ConLeche/Verify/Cached/MainC.lean",
+      "sha256": "bef1af9432f6f06660748d145cd29d424652e881e27d06e591465a78c26ee1b1",
+      "con_agua_vendor": "upstream-con-agua/vendor/con-leche/ConLeche/Verify/Cached/MainC.lean",
+      "vendor_sha256": "bef1af9432f6f06660748d145cd29d424652e881e27d06e591465a78c26ee1b1",
+      "byte_equal": true
+    }
+  ],
+  "available_variants": [
+    {
+      "original": "SOURCE_NATIVE_PROJECTION_ENTRY",
+      "available": "SOURCE_AVAILABLE_NATIVE_PROJECTION_ENTRY",
+      "only_statement_change": "full checking history premise replaced by available checking history",
+      "conclusion_unchanged": true
+    },
+    {
+      "original": "SOURCE_STRUCT_PROJ_TABLE_TYPES_NATIVE",
+      "available": "SOURCE_AVAILABLE_STRUCT_PROJ_TABLE_TYPES_NATIVE",
+      "only_statement_change": "full checking history premise replaced by available checking history",
+      "conclusion_unchanged": true
+    },
+    {
+      "original": "SOURCE_PASS_TABLE_STEP_TYPES_NATIVE",
+      "available": "SOURCE_AVAILABLE_PASS_TABLE_STEP_TYPES_NATIVE",
+      "only_statement_change": "full checking history premise replaced by available checking history",
+      "conclusion_unchanged": true
+    },
+    {
+      "original": "SOURCE_PASS_BLOCK_TABLE_TYPES_NATIVE",
+      "available": "SOURCE_AVAILABLE_PASS_BLOCK_TABLE_TYPES_NATIVE",
+      "only_statement_change": "full checking history premise replaced by available checking history",
+      "conclusion_unchanged": true
+    },
+    {
+      "original": "SOURCE_ACCEPTED_BLOCK_TABLE_HISTORY",
+      "available": "SOURCE_AVAILABLE_ACCEPTED_BLOCK_TABLE_HISTORY",
+      "only_statement_change": "full checking history premise replaced by available checking history",
+      "conclusion_unchanged": true
+    }
+  ],
+  "literal_route": [
+    {
+      "upstream": "BlockTail.checkBlockTail",
+      "port": "SOURCE_BLOCK_TAIL_RUN",
+      "preserved_order": [
+        "index-sort checks",
+        "constructor cons fold",
+        "actual genRecCheck with blockNestedBit",
+        "recursor cons fold with ctorEnv.find and row-specific major/prefix/rules",
+        "complete projection-table fold"
+      ]
+    },
+    {
+      "upstream": "BlockTail.checkBlockTables",
+      "preserved_selector": "one constructor row + one sort row + zero indices; no recursive/Prop/eta or positive-parameter restriction introduced"
+    },
+    {
+      "upstream": "CheckDecl.checkDecl.indDecl",
+      "port": "SOURCE_FULL_INDUCTIVE_RUN",
+      "preserved_branches": "Pinned basis first; otherwise parameter-count guard, recognized block shape and real checkBlock; successful shapeless path impossible."
+    },
+    {
+      "upstream": "CheckDecl.checkDeclsPure",
+      "port": "SOURCE_CHECK_FULL_FOLD",
+      "preserved_iteration": "List order with each accepted prefix and actual intermediate environment retained. All seven declaration constructors handled."
+    }
+  ],
+  "premise_provenance": {
+    "initial": "SetTheory plus verified mode plus successful actual source fold only. Replacement-core wrappers derive SetTheory by ST_FROM_CORE.",
+    "temporary_checker": "Available history derived from actual former pass; only existing available-history core service consumed. No full temporary history assumed by the new variants.",
+    "graph": "Generic graph kit obligation is discharged in the actual recursor-state draft by same-witness actual graph-kit theorem; that theorem and Forward direct source adapter remain unsealed.",
+    "post_prefix": "Actual block table names/scopes use syntactic accepted-full-prefix facts. The inductive declaration draft derives that successful post-prefix as APPEND prior [actual DeclInd]; it does not assume a semantic model for the poststate.",
+    "zero_parameter": "Native expansion scope preserves exact filtered constructor lookup, so nullary datums are not forced through positive-container coverage."
+  },
+  "production_boundary": {
+    "sequential_fold": "This draft reaches Kernel.CheckDecl.checkDeclsPure.",
+    "production_fold": "Cached.Installed.checkDecls installs all declarations, records PendingCheck visibility, then validates each stored record at its prefix view. That refinement is not supplied by this new sequential history proof.",
+    "frontend": "The parser/record decoding bridge to these literal declarations remains separate.",
+    "machine": "No x64 proof is included in this HOL review; actual x64 work remains independently audited by its owner."
+  },
+  "sequencing": [
+    "Check Forward actual accepted-pass fifth-law extraction and same-witness actual GraphKit.",
+    "Check native final01/final02 and installed generated-history record/state prerequisites.",
+    "Check the small literal recursor-scope/companion fold and actual temporary-state transfer.",
+    "Check available native entry, whole-table typing, checked row metadata and remaining table/history prerequisites.",
+    "Check actual recursor-installed state and literal block-tail composition.",
+    "Check seven-arm declaration and accepted-prefix full-fold induction.",
+    "Check the six replacement-core model/services/no-False endpoints.",
+    "Integrate parser and production cached/driver refinement; perform final fresh original-name replay."
+  ],
+  "invariants": "All existing sealed originals, both reviewed table repair/semantic reports, failed attempts and all48 retained HOL parents unchanged. No compiler/proof launched, no guard changes.",
+  "actual_fold_manifest": {
+    "path": "verification/logs/hol-parser-actual-block-fold-drafts-v1.json",
+    "sha256": "37e0bad55cb8a4a41c60c4d99def4ca40a40cd0bec882bd5ec3ad6e05dfbde14"
+  },
+  "core_endpoints_manifest": {
+    "path": "verification/logs/hol-parser-replacement-core-fold-endpoints-draft-v1.json",
+    "sha256": "d3c78ae85c8b4f992eb9e779c9015002875ca7c9e8baa85a500ebf6af10806e1"
+  }
+}

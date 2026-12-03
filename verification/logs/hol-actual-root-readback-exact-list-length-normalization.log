@@ -1,0 +1,42 @@
+[ACTUAL ROOT READBACK TARGET] elapsed=2.55 peakKiB=282500 minAvailableKiB=5195164
+[ROOT READBACK LIST GOAL] forall n.
+    n < source_ctxNumParams ctx + LENGTH (source_ctxNames ctx)
+    ==> EL n
+        (list_of_seq
+         (\i.
+              interp S cval env
+              (source_readAt dt
+              (source_partialImage (source_nestHoleImg ctx []) i))
+              phi
+              target)
+        (source_ctxNumParams ctx + LENGTH (source_ctxNames ctx))) =
+        EL n
+        (APPEND
+         (MAP (\a. interp S cval env (source_readAt dt a) phi target)
+         (source_ctxParams ctx))
+        (MAP
+         (\n.
+              spine_apps S
+              (interp S cval env (EConst n (MAP LParam (source_ctxLps ctx)))
+               phi
+              target)
+              (MAP (\a. interp S cval env (source_readAt dt a) phi target)
+              (source_ctxParams ctx)))
+        (source_ctxNames ctx)))
+0..0..0..solved at 3
+0..0..2..solved at 5
+0..0..2..10..25..54..178..418..1143..2697..6901..15032..solved at 17964
+[FORWARD RELKIT FAIL] Dynlink.Error (Dynlink.Library's_module_initializers_failed "Failure(\"TAC_PROOF: Unsolved goals\")")
+Raised at Stdlib.failwith in file "stdlib.ml", line 29, characters 17-33
+Called from unknown location
+Called from Source_fitted_actual_root_readback.SOURCE_ACTUAL_ROOT_READBACK_VALUES in file "/tmp/conleche-fitted-actual-root-readback-debug/source_fitted_actual_root_readback.ml", lines 22-52, characters 41-23
+Called from Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", line 167, characters 16-25
+Re-raised at Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", lines 169-171, characters 6-39
+Called from Dynlink_common.Make.load.(fun) in file "otherlibs/dynlink/dynlink_common.ml", line 356, characters 11-54
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Stdlib__Fun.protect in file "fun.ml", line 34, characters 8-15
+Re-raised at Stdlib__Fun.protect in file "fun.ml", line 39, characters 6-52
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Forward_relkit_server.loop in file "/tmp/conleche-field-debug/forward_relkit_server.ml", line 15, characters 20-98
+
+[FORWARD RELKIT READY]

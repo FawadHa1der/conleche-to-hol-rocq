@@ -1,0 +1,205 @@
+{
+  "status": "READ-ONLY SOURCE AUDIT; no compiler, evaluation, theorem replay, parent action or Rocq source edit",
+  "created_utc": "2026-12-02T19:10:03.803412+00:00",
+  "question": "Does the HOL local-environment versus indexed targetMajorOf/classNPcOf mismatch also occur in the corresponding Rocq implementation?",
+  "finding": "The inspected cached and diagnostic Rocq definitions already use SourceIndex.find, and the promise-query counterparts issue actual constant/container queries. The exact HOL local-environment substitution was not found in these definitions. This finding is narrower than full worker/refinement/kernel acceptance.",
+  "evidence": [
+    "CachedBlockRecCheck.targetCtorsOf builds the container context with SourceIndex.find env; targetOutsideInst directly matches SourceIndex.find env i. targetMajorOf calls those two functions in its outside-major branch. classNPcOf directly matches SourceIndex.find env i.",
+    "SourceDiagnosticRecTargets repeats the same indexed reads rather than Env_find(SourceIndex.environment env). Its diagnostics do not change lookup selection.",
+    "CachedViewClassReads and SourceDiagnosticViewClassReads prove source-level major/parameters congruence under pointwise SourceIndex.find equality, with no local-environment equality premise. These are existing source proof bodies, not newly executed checks in this audit.",
+    "SourcePromiseRecTargets.targetMajorOf uses SourcePromiseContainerQueries.container (constant queries including constructor entries), and targetOutsideInst uses SourcePromiseState.constant. SourcePromiseClassRead.parameterCount uses Q.constant for outside names; count_same interprets that at SourceIndex.find.",
+    "SourcePromiseState.constant and QueryProgram.Runs route constant requests through SourceDeferredPromiseLookup.constant; exact_view interprets completed runs through SourceDeferredBase.find. No canonical-serial substitution is used to justify the above source lookup choice.",
+    "BlockRecCheck is the separately typed pure Env checker and legitimately uses Env_find. SourceIndex.Indexed itself is the sequential index without a frozen-base field; the deferred worker layer is represented separately by promise queries and SourceDeferredBase. Thus the source-only finding does not establish that every runtime caller has the required view agreement or completed-query trace."
+  ],
+  "sources": [
+    {
+      "path": "rocq/CachedBlockRecCheck.v",
+      "sha256": "078c50f415fba711ef6f85c3744f5910be3788f6a2a10b13ea6c4f16b5d7599a",
+      "excerpts": [
+        {
+          "first_line": 39,
+          "last_line": 64,
+          "text": "Definition targetCtorsOf env i := nestContainer (mkNestCtx [] [] 0 [] [] LZero (SourceIndex.find env)) i.\nDefinition targetOutsideInst env i us ds : CheckCM (nat*Level) :=\n  match SourceIndex.find env i with Some (CIInd cv _) =>\n    ty <- unwrap Invalid ContainerParameters (instPisWith ds (instantiateLevels (cv_lparams cv) us (cv_type cv))) ;;\n    match B.piBinders ty with (bs,ESort s) => ret (length bs,s) | _ => fail Invalid ContainerSort end\n  | _ => fail Invalid MissingContainer end.\nDefinition targetMajorOf env p ctors pfvs fvs mty : CheckCM TargetMajor :=\n  let args := getAppArgs mty in\n  match getAppFn mty with EConst i us =>\n    match B.findNameIdx (B.memberNames p) i with\n    | Some t =>\n      ms <- unwrap Internal MissingHole (nth_error (B.bs_members p) t) ;;\n      cs <- unwrap Internal CtorTelescope (nth_error ctors t) ;;\n      guard (B.levelListEq us (map LParam (B.blockLps p)) && exprListEq (firstn (B.bs_nP p) args) (firstn (B.bs_nP p) fvs)) Invalid ParameterMismatch ;;\n      ret (mkTargetMajor i us (firstn (B.bs_nP p) fvs) (B.bs_nP p) (B.ms_nIdx ms) cs (Some t) [] pfvs)\n    | None =>\n      guard (negb (Name_eqb i quotName)) Invalid NonValidOccurrence ;;\n      q <- unwrap Invalid MissingContainer (targetCtorsOf env i) ;;\n      let ds := firstn (fst q) args in\n      guard ((length ds =? fst q) && forallb (fun x => (bvarBound x =? 0) && (fvarRange x <=? B.bs_nP p)) ds) Invalid ContainerLocalVariable ;;\n      guard (existsb (nestOcc (B.memberNames p) 0 0) ds) Invalid NonValidOccurrence ;;\n      r <- targetOutsideInst env i us ds ;;\n      ok <- liftFueled UniverseMismatch (UniverseCompare.isEquiv (snd r) (B.bs_resSort p)) ;;\n      guard ok Invalid UniverseMismatch ;;\n      ret (mkTargetMajor i us ds (fst q) (fst r) (snd q) None [] pfvs) end\n  | _ => fail Invalid MissingContainer end.\n"
+        },
+        {
+          "first_line": 166,
+          "last_line": 173,
+          "text": "Definition classNPcOf p env i := if Name_mem i (B.memberNames p) then B.bs_nP p\n  else match SourceIndex.find env i with Some (CIInd _ caps) => caps_nparams caps | _ => 0 end.\nDefinition checkBlockClasses ops env p params ctors : CheckCM (ClassRead*list TargetMajor) :=\n  rd <- unwrap Invalid FormerTelescope (classRead (B.bs_nP p) (classNPcOf p env) (B.bs_recs p)) ;;\n  keys <- resultMapM (classKeyOf (B.bs_nP p) params) (classes rd) ;;\n  ms <- classMajors ops env p ctors params keys ;;\n  guard (forallb (fun t => length (filter (fun m => B.optionNatEq (majorMember m) (Some t)) ms) =? 1) (seq 0 (B.blockK p))) Invalid NonValidOccurrence ;;\n  ret (rd,ms).\n"
+        }
+      ]
+    },
+    {
+      "path": "rocq/SourceDiagnosticRecTargets.v",
+      "sha256": "9a3e7c33cf6bc97230c93cdfa1d4a6a7fad12c0a1fb1b90be423b6c35b7e7827",
+      "excerpts": [
+        {
+          "first_line": 41,
+          "last_line": 65,
+          "text": "Definition targetCtorsOf env i := nestContainer (mkNestCtx [] [] 0 [] [] LZero (SourceIndex.find env)) i.\nDefinition targetOutsideInst env i us ds : S.CheckCM (nat*Level) :=\n  match SourceIndex.find env i with Some (CIInd cv _) =>\n    ty <- unwrap Invalid ContainerParameters(text(\"target rec: the major's type former does not bind its parameters (official: ill-formed inductive type)\"%string)) (instPisWith ds (instantiateLevels (cv_lparams cv) us (cv_type cv))) ;;\n    match B.piBinders ty with (bs,ESort s) => ret (List.length bs,s) | _ => fail Invalid ContainerSort(text(\"target rec: the major's type former is not a telescope ending in a sort (official: type expected)\"%string)) end\n  | _ => fail Invalid MissingContainer(text(\"target rec: the recursor's major is not a stored inductive\"%string)) end.\nDefinition targetMajorOf env p ctors pfvs fvs mty : S.CheckCM TargetMajor :=\n  let args := getAppArgs mty in\n  match getAppFn mty with EConst i us =>\n    match B.findNameIdx (B.memberNames p) i with\n    | Some t =>\n      ms <- unwrap Internal MissingHole(text(\"target rec: member\"%string)) (nth_error (B.bs_members p) t) ;;\n      cs <- unwrap Internal CtorTelescope(text(\"target rec: member constructors\"%string)) (nth_error ctors t) ;;\n      guard (B.levelListEq us (map LParam (B.blockLps p)) && exprListEq (firstn (B.bs_nP p) args) (firstn (B.bs_nP p) fvs)) Invalid ParameterMismatch(text(\"target rec: the recursor's major premise is not the member at its parameters and its index binders\"%string)) ;;\n      ret (mkTargetMajor i us (firstn (B.bs_nP p) fvs) (B.bs_nP p) (B.ms_nIdx ms) cs (Some t) [] pfvs)\n    | None =>\n      guard (negb (Name_eqb i quotName)) Invalid NonValidOccurrence(text(\"target rec: the recursor's major is Quot, which is no inductive\"%string)) ;;\n      q <- unwrap Invalid MissingContainer(text(\"target rec: the recursor's major is not a stored inductive\"%string)) (targetCtorsOf env i) ;;\n      let ds := firstn (fst q) args in\n      guard ((List.length ds =? fst q) && forallb (fun x => (bvarBound x =? 0) && (fvarRange x <=? B.bs_nP p)) ds) Invalid ContainerLocalVariable(text(\"target rec: the major's parameters mention more than the recursor's parameters\"%string)) ;;\n      guard (existsb (nestOcc (B.memberNames p) 0 0) ds) Invalid NonValidOccurrence(text(\"target rec: the recursor's major is an outside inductive at an instantiation that is no auxiliary type of the block (official generates no such auxiliary recursor: `elim_nested_inductive`, `is_nested`)\"%string)) ;;\n      r <- targetOutsideInst env i us ds ;;\n      ok <- liftFueled UniverseMismatch (UniverseCompare.isEquiv (snd r) (B.bs_resSort p)) ;;\n      guard ok Invalid UniverseMismatch(text(\"target rec: the recursor's major lives in another universe than the block (Q1)\"%string)) ;;\n      ret (mkTargetMajor i us ds (fst q) (fst r) (snd q) None [] pfvs) end\n"
+        },
+        {
+          "first_line": 93,
+          "last_line": 101,
+          "text": "Definition classNPcOf p env i := if Name_mem i (B.memberNames p) then B.bs_nP p\n  else match SourceIndex.find env i with Some (CIInd _ caps) => caps_nparams caps | _ => 0 end.\nDefinition checkBlockClasses ops env p params ctors : S.CheckCM (ClassRead*list TargetMajor) :=\n  rd <- unwrap Invalid FormerTelescope(text(\"generated recursor: the recursor family is not of the generated shape (official: invalid recursor)\"%string)) (classRead (B.bs_nP p) (classNPcOf p env) (B.bs_recs p)) ;;\n  keys <- resultMapM (classKeyOf (B.bs_nP p) params) (classes rd) ;;\n  ms <- classMajors ops env p ctors params keys ;;\n  guard (forallb (fun t => List.length (filter (fun m => B.optionNatEq (majorMember m) (Some t)) ms) =? 1) (seq 0 (B.blockK p))) Invalid NonValidOccurrence(text(\"generated recursor: the recursor family does not have exactly one class per member (official: invalid recursor)\"%string)) ;;\n  ret (rd,ms).\n\n"
+        }
+      ]
+    },
+    {
+      "path": "rocq/CachedViewClassReads.v",
+      "sha256": "eb015af39abae997fb56560f1fb5a1a7edb25f999a686888db248145e34db17c",
+      "excerpts": [
+        {
+          "first_line": 8,
+          "last_line": 42,
+          "text": "Import CachedBlockRecCheck CachedPointwise.\nSection Reads.\nVariables(a b:SourceIndex.Indexed).\nHypothesis Read:forall n,SourceIndex.find a n=SourceIndex.find b n.\nTheorem ctors i:targetCtorsOf a i=targetCtorsOf b i.\nProof. unfold targetCtorsOf;apply BlockLookupCongruence.container;exact Read. Qed.\nTheorem outside i us ds:Same(targetOutsideInst a i us ds)(targetOutsideInst b i us ds).\nProof. unfold targetOutsideInst;rewrite Read;apply reflexive. Qed.\nTheorem major shape cs pfvs fvs mty:Same(targetMajorOf a shape cs pfvs fvs mty)(targetMajorOf b shape cs pfvs fvs mty).\nProof.\n unfold targetMajorOf;destruct(getAppFn mty);try apply reflexive.\n destruct(BlockParts.InductiveBlocks.findNameIdx _ _);[apply reflexive|].\n apply bind_same;[apply reflexive|intro].\n rewrite ctors;apply bind_same;[apply reflexive|intro].\n do 2(apply bind_same;[apply reflexive|intro]).\n apply bind_same;[apply outside|intro;apply reflexive].\nQed.\nTheorem parameters shape i:classNPcOf shape a i=classNPcOf shape b i.\nProof. unfold classNPcOf;rewrite Read;reflexivity. Qed.\nTheorem former cvs m:Same(classFormerTy a cvs m)(classFormerTy b cvs m).\nProof. unfold classFormerTy;rewrite Read;apply reflexive. Qed.\nVariables(p q:CachedBlockOps.CachedBlockOps.Ops).\nHypothesis Ops:CachedViewBlockOps.Equal p q.\nTheorem majors shape cs pfvs keys:Same(classMajors p a shape cs pfvs keys)(classMajors q b shape cs pfvs keys).\nProof.\n induction keys;[apply reflexive|].\n cbn[classMajors];apply bind_same;[apply major|intro].\n apply bind_same;[apply CachedViewClassComparison.pins;exact Ops|intro].\n apply bind_same;[exact IHkeys|intro;apply reflexive].\nQed.\nTheorem classes shape params cs:Same(checkBlockClasses p a shape params cs)(checkBlockClasses q b shape params cs).\nProof.\n unfold checkBlockClasses;rewrite(BlockLookupCongruence.reader _ _(parameters shape)).\n do 2(apply bind_same;[apply reflexive|intro]).\n apply bind_same;[apply majors|intro;apply reflexive].\n"
+        }
+      ]
+    },
+    {
+      "path": "rocq/SourceDiagnosticViewClassReads.v",
+      "sha256": "2140129e9837ca838f307762efe7a7e808b2c7f22104c651b9857748e918963f",
+      "excerpts": [
+        {
+          "first_line": 8,
+          "last_line": 42,
+          "text": "Import SourceDiagnosticRecTargets SourceDiagnosticRecChecks SourceDiagnosticPointwise.\nSection Reads.\nVariables(a b:SourceIndex.Indexed).\nHypothesis Read:forall n,SourceIndex.find a n=SourceIndex.find b n.\nTheorem ctors i:targetCtorsOf a i=targetCtorsOf b i.\nProof. unfold targetCtorsOf;apply BlockLookupCongruence.container;exact Read. Qed.\nTheorem outside i us ds:Same(targetOutsideInst a i us ds)(targetOutsideInst b i us ds).\nProof. unfold targetOutsideInst;rewrite Read;apply reflexive. Qed.\nTheorem major shape cs pfvs fvs mty:Same(targetMajorOf a shape cs pfvs fvs mty)(targetMajorOf b shape cs pfvs fvs mty).\nProof.\n unfold targetMajorOf;destruct(getAppFn mty);try apply reflexive.\n destruct(BlockParts.InductiveBlocks.findNameIdx _ _);[apply reflexive|].\n apply bind_same;[apply reflexive|intro].\n rewrite ctors;apply bind_same;[apply reflexive|intro].\n do 2(apply bind_same;[apply reflexive|intro]).\n apply bind_same;[apply outside|intro;apply reflexive].\nQed.\nTheorem parameters shape i:classNPcOf shape a i=classNPcOf shape b i.\nProof. unfold classNPcOf;rewrite Read;reflexivity. Qed.\nTheorem former cvs m:Same(classFormerTy a cvs m)(classFormerTy b cvs m).\nProof. unfold classFormerTy;rewrite Read;apply reflexive. Qed.\nVariables(p q:SourceDiagnosticBlockOps.SourceDiagnosticBlockOps.Ops).\nHypothesis Ops:SourceDiagnosticViewBlockOps.Equal p q.\nTheorem majors shape cs pfvs keys:Same(classMajors p a shape cs pfvs keys)(classMajors q b shape cs pfvs keys).\nProof.\n induction keys;[apply reflexive|].\n cbn[classMajors];apply bind_same;[apply major|intro].\n apply bind_same;[apply SourceDiagnosticViewClassComparison.pins;exact Ops|intro].\n apply bind_same;[exact IHkeys|intro;apply reflexive].\nQed.\nTheorem classes shape params cs:Same(checkBlockClasses p a shape params cs)(checkBlockClasses q b shape params cs).\nProof.\n unfold checkBlockClasses;rewrite(BlockLookupCongruence.reader _ _(parameters shape)).\n do 2(apply bind_same;[apply reflexive|intro]).\n apply bind_same;[apply majors|intro;apply reflexive].\n"
+        }
+      ]
+    },
+    {
+      "path": "rocq/SourcePromiseRecTargets.v",
+      "sha256": "b81cb092d5dce2df9335b51e76df97170aed97af9bd647f545e1c5e34703163e",
+      "excerpts": [
+        {
+          "first_line": 41,
+          "last_line": 70,
+          "text": "      ok <- targetClassMatch ops p formerTys pfvs us ds (nfLevels e) (nfArgs e) ;;\n      ret (if ok then e::rest else rest)\n    else ret rest end.\nDefinition outsideBody(found:option ConstantInfo)us ds:SourceDiagnosticState.CheckCM(nat*Level):=\n match found with Some(CIInd cv _)=>SourceDiagnosticState.bind\n (SourceDiagnosticBlockOps.unwrap Invalid ContainerParameters(text(\"target rec: the major's type former does not bind its parameters (official: ill-formed inductive type)\"%string))\n (instPisWith ds(instantiateLevels(cv_lparams cv)us(cv_type cv))))(fun ty=>\n match B.piBinders ty with(bs,ESort s)=>SourceDiagnosticBlockOps.ret(List.length bs,s)\n |_=>SourceDiagnosticBlockOps.fail Invalid ContainerSort(text(\"target rec: the major's type former is not a telescope ending in a sort (official: type expected)\"%string))end)\n |_=>SourceDiagnosticBlockOps.fail Invalid MissingContainer(text(\"target rec: the recursor's major is not a stored inductive\"%string))end.\nDefinition targetOutsideInst i us ds:=S.bind(S.constant i)(fun found=>S.pure(outsideBody found us ds)).\nDefinition targetMajorOf p ctors pfvs fvs mty : S.CheckCM TargetMajor :=\n  let args := getAppArgs mty in\n  match getAppFn mty with EConst i us =>\n    match B.findNameIdx (B.memberNames p) i with\n    | Some t =>\n      ms <- unwrap Internal MissingHole(text(\"target rec: member\"%string)) (nth_error (B.bs_members p) t) ;;\n      cs <- unwrap Internal CtorTelescope(text(\"target rec: member constructors\"%string)) (nth_error ctors t) ;;\n      guard (B.levelListEq us (map LParam (B.blockLps p)) && exprListEq (firstn (B.bs_nP p) args) (firstn (B.bs_nP p) fvs)) Invalid ParameterMismatch(text(\"target rec: the recursor's major premise is not the member at its parameters and its index binders\"%string)) ;;\n      ret (mkTargetMajor i us (firstn (B.bs_nP p) fvs) (B.bs_nP p) (B.ms_nIdx ms) cs (Some t) [] pfvs)\n    | None =>\n      guard (negb (Name_eqb i quotName)) Invalid NonValidOccurrence(text(\"target rec: the recursor's major is Quot, which is no inductive\"%string)) ;;\n      q <- S.query(BD.unwrap Invalid MissingContainer(text(\"target rec: the recursor's major is not a stored inductive\"%string))(N.container i)) ;;\n      let ds := firstn (fst q) args in\n      guard ((List.length ds =? fst q) && forallb (fun x => (bvarBound x =? 0) && (fvarRange x <=? B.bs_nP p)) ds) Invalid ContainerLocalVariable(text(\"target rec: the major's parameters mention more than the recursor's parameters\"%string)) ;;\n      guard (existsb (nestOcc (B.memberNames p) 0 0) ds) Invalid NonValidOccurrence(text(\"target rec: the recursor's major is an outside inductive at an instantiation that is no auxiliary type of the block (official generates no such auxiliary recursor: `elim_nested_inductive`, `is_nested`)\"%string)) ;;\n      r <- targetOutsideInst i us ds ;;\n      ok <- liftFueled UniverseMismatch (UniverseCompare.isEquiv (snd r) (B.bs_resSort p)) ;;\n      guard ok Invalid UniverseMismatch(text(\"target rec: the recursor's major lives in another universe than the block (Q1)\"%string)) ;;\n      ret (mkTargetMajor i us ds (fst q) (fst r) (snd q) None [] pfvs) end\n"
+        }
+      ]
+    },
+    {
+      "path": "rocq/SourcePromiseClassRead.v",
+      "sha256": "44f2ca612ea69026664a417de3955148f2dd9492081f05ce6a92b611063a0cd7",
+      "excerpts": [
+        {
+          "first_line": 14,
+          "last_line": 15,
+          "text": "Definition parameterCount p i:Q.Program nat:=if Name_mem i(B.memberNames p)then Q.ret _ (B.bs_nP p)\n else Q.constant _ i(fun found=>Q.ret _ (match found with Some(CIInd _ caps)=>caps_nparams caps|_=>0 end)).\n"
+        },
+        {
+          "first_line": 38,
+          "last_line": 40,
+          "text": "Theorem count_same fe p i:Q.interpret _ (parameterCount p i)(SourceIndex.find fe)(SourceIndex.rawTable fe)=\n SourceDiagnosticRecTargets.classNPcOf p fe i.\nProof. unfold parameterCount,SourceDiagnosticRecTargets.classNPcOf;destruct(Name_mem i(B.memberNames p));reflexivity. Qed.\n"
+        }
+      ]
+    },
+    {
+      "path": "rocq/SourcePromiseContainerQueries.v",
+      "sha256": "a828108eedc4b45c7a0bf487a7b5140ee8a9ed2eb95ccb5b9aec0ec08693fa94",
+      "excerpts": [
+        {
+          "first_line": 13,
+          "last_line": 25,
+          "text": "Fixpoint entries c names:Q.Program(list B.RawCtor):=match names with\n |[]=>Q.ret(list B.RawCtor)[]\n |n::rest=>Q.constant(list B.RawCtor)n(fun found=>\n   Q.bind(list B.RawCtor)(list B.RawCtor)(entries c rest)(fun tail=>\n   Q.ret(list B.RawCtor)(match P.optionBind found(P.nestCtorEntry c)with Some value=>value::tail|None=>tail end)))end.\nDefinition container c:Q.Program(option(nat*list(ConstantVal*nat))):=\n Q.constant _ c(fun found=>match found with\n |Some(CIInd _ caps)=>Q.bind(list B.RawCtor)_(entries c(caps_ctors caps))(fun cs=>Q.ret _\n   (match cs with []=>Some(caps_nparams caps,[])|(_, (np,_))::_=>Some(np,map(fun c=>(fst c,snd(snd c)))cs)end))\n |_=>Q.ret _ None end).\nDefinition frameMates c:Q.Program(list Name):=Q.constant _ c(fun found=>Q.ret _\n (filter(fun n=>negb(Name_eqb n c))(P.eraseNameDups(match found with Some(CIInd _ caps)=>caps_all caps|_=>[]end)))).\nDefinition arity c:Q.Program nat:=Q.constant _ c(fun found=>Q.ret _\n"
+        },
+        {
+          "first_line": 39,
+          "last_line": 44,
+          "text": "Theorem container_exact ctx constants tables c:Q.interpret _ (container c)constants tables=P.nestContainer(C.realize ctx constants)c.\nProof.\n unfold container,P.nestContainer;cbn[Q.interpret C.realize P.ctxFind].\n destruct(constants c)as[ci|];[destruct ci|];try reflexivity.\n rewrite Q.bind_interpret,entries_exact;reflexivity.\nQed.\n"
+        }
+      ]
+    },
+    {
+      "path": "rocq/SourcePromiseState.v",
+      "sha256": "b08286bed014936497be0fc444302933762e33a3ec076a065be2dd7f207db069",
+      "excerpts": [
+        {
+          "first_line": 25,
+          "last_line": 27,
+          "text": "Definition interpret{A}fe(check:CheckCM A):D.CheckCM A:=fun cache=>\n Q.interpret(R.Result(A*CachedState.CState))(check cache)(SourceIndex.find fe)(SourceIndex.rawTable fe).\nDefinition Same{A}fe(check:CheckCM A)(source:D.CheckCM A):Prop:=forall cache,interpret fe check cache=source cache.\n"
+        },
+        {
+          "first_line": 52,
+          "last_line": 56,
+          "text": "Definition constant name:CheckCM(option ConstantInfo):=reads(Q.constant(option ConstantInfo)name(fun answer=>Q.ret(option ConstantInfo)answer)).\nDefinition rawTable name:CheckCM(option ProjTable):=reads(Q.table(option ProjTable)name(fun answer=>Q.ret(option ProjTable)answer)).\nDefinition table name:CheckCM(option ProjTable):=bind(constant name)(fun found=>match found with Some _=>rawTable name|None=>ret None end).\nTheorem constant_same fe name:Same fe(constant name)(D.ret(SourceIndex.find fe name)).\nProof. apply reads_same. Qed.\n"
+        }
+      ]
+    },
+    {
+      "path": "rocq/SourcePromiseQueryProgram.v",
+      "sha256": "53e11021c59f71b35d06cb81c4e30d5b0356c77a8c2a199933a02ab46d90883c",
+      "excerpts": [
+        {
+          "first_line": 16,
+          "last_line": 28,
+          "text": "Inductive Program(A:Type):Type:=\n |ret:A->Program A\n |constant:Name->(option ConstantInfo->Program A)->Program A\n |table:Name->(option ProjTable->Program A)->Program A.\nFixpoint bind A B(program:Program A)(next:A->Program B):Program B:=match program with\n |ret _ value=>next value\n |constant _ name continuation=>constant B name(fun answer=>bind A B(continuation answer)next)\n |table _ name continuation=>table B name(fun answer=>bind A B(continuation answer)next)end.\nFixpoint interpret A(program:Program A)(constants:Name->option ConstantInfo)(tables:Name->option ProjTable):A:=\n match program with\n |ret _ value=>value\n |constant _ name continuation=>interpret A(continuation(constants name))constants tables\n |table _ name continuation=>interpret A(continuation(tables name))constants tables end.\n"
+        },
+        {
+          "first_line": 44,
+          "last_line": 82,
+          "text": "Section Execution.\nVariables(hash:Name->nat)(base:SourceDeferredBase.BaseIdx)(below:nat)(A:Type).\nInductive Runs:Program A->list(P.State L.Slot)->list T.Observation->A->list(P.State L.Slot)->Prop:=\n |returned:forall states value,Runs(ret A value)states[]value states\n |read_constant:forall states name continuation answer events value out,\n   L.constant hash base states below name=Some answer->Runs(continuation answer)states events value out->\n   Runs(constant A name continuation)states(T.Constant below name answer::events)value out\n |read_table:forall states name continuation answer events value out,\n   L.table hash base states below name=Some answer->Runs(continuation answer)states events value out->\n   Runs(table A name continuation)states(T.Table below name answer::events)value out\n |progress:forall states mid program events value out,H.Step L.Slot states mid->Runs program mid events value out->\n   Runs program states events value out.\nTheorem trace program states events value out:Runs program states events value out->T.Trace hash base states events out.\nProof.\n intro Run;induction Run as[states value|states name continuation answer events value out Read Rest IH|\n states name continuation answer events value out Read Rest IH|states mid program events value out First Rest IH].\n - apply T.done.\n - eapply T.observe;[exact Read|exact IH].\n - eapply T.observe;[exact Read|exact IH].\n - eapply T.advance;[exact First|exact IH].\nQed.\nTheorem exact_view program states events value out:Runs program states events value out->\n H.Good L.Slot states->forall slots,L.Agrees out slots->\n interpret A program(SourceDeferredBase.find hash base slots below)(SourceDeferredBase.findTable hash base slots below)=value.\nProof.\n intro Run;induction Run as[states value|states name continuation answer events value out Read Rest IH|\n states name continuation answer events value out Read Rest IH|states mid program events value out First Rest IH];intros Good slots Agreement.\n - reflexivity.\n - pose proof(T.earlier states out slots(T.progress hash base states events out(trace _ _ _ _ _ Rest))Good Agreement)as Before.\n   pose proof(L.constant_sound hash base states slots below name answer Before Read)as Exact.\n   cbn[interpret];rewrite Exact;exact(IH Good slots Agreement).\n - pose proof(T.earlier states out slots(T.progress hash base states events out(trace _ _ _ _ _ Rest))Good Agreement)as Before.\n   pose proof(L.table_sound hash base states slots below name answer Before Read)as Exact.\n   cbn[interpret];rewrite Exact;exact(IH Good slots Agreement).\n - apply IH;[exact(proj1(H.one L.Slot states mid First Good))|exact Agreement].\nQed.\nTheorem completed program states events value out:Runs program states events value out->H.Good L.Slot states->\n interpret A program(SourceDeferredBase.find hash base(T.snapshot out)below)(SourceDeferredBase.findTable hash base(T.snapshot out)below)=value.\nProof. intros Run Good;eapply exact_view;[exact Run|exact Good|apply T.agrees]. Qed.\n"
+        }
+      ]
+    },
+    {
+      "path": "rocq/SourceDeferredPromiseLookup.v",
+      "sha256": "0adeefb8e4eda9b033f62afcc93dba1714d4a983460a66072ec55666d6cec5c8",
+      "excerpts": [
+        {
+          "first_line": 19,
+          "last_line": 31,
+          "text": " |Some state=>option_map(@Some Slot)(SourcePromiseSlots.read Slot empty state)\n end.\nDefinition constant hash base states below name:option(option ConstantInfo):=\n match D.baseGet hash base name with\n |None=>Some None\n |Some(c,(key,index))=>if c<?below then\n   option_map(fun answer=>match answer with Some(cs,_)=>nth_error cs index|None=>None end)(slot states key)\n   else Some None\n end.\nDefinition table hash base states below name:option(option ProjTable):=\n match D.baseGet hash base name with\n |None=>Some None\n |Some(c,(key,_))=>if c<?below then\n"
+        },
+        {
+          "first_line": 46,
+          "last_line": 57,
+          "text": "Theorem constant_sound hash base states slots below name answer:Agrees states slots->\n constant hash base states below name=Some answer->D.find hash base slots below name=answer.\nProof.\n intros Agreement;unfold constant,D.find;destruct(D.baseGet hash base name)as[[c[key index]]|];[|intro Equal;injection Equal;auto].\n destruct(c<?below);[|intro Equal;injection Equal;auto].\n destruct(slot states key)as[value|]eqn:Read;[|discriminate].\n intro Equal;injection Equal as Answer;subst answer;unfold D.slotGet.\n rewrite(slot_sound states slots key value Agreement Read);destruct value as[[cs tables]|];reflexivity.\nQed.\nTheorem table_sound hash base states slots below name answer:Agrees states slots->\n table hash base states below name=Some answer->D.findTable hash base slots below name=answer.\nProof.\n"
+        }
+      ]
+    },
+    {
+      "path": "rocq/SourceDeferredBase.v",
+      "sha256": "27e4c4db53b75a4eee650e0e045e93d8d53ba52f4e157479a7db66f886b82768",
+      "excerpts": [
+        {
+          "first_line": 12,
+          "last_line": 29,
+          "text": "Definition shard(hash:Name->nat)n m:=Nat.modulo(Nat.shiftr(hash n)32)m.\nFixpoint get(entries:list(Name*Entry))n:=match entries with\n |[]=>None|(key,v)::rest=>if Name_eqb key n then Some v else get rest n end.\nDefinition baseGet hash(B:BaseIdx)n:=match nth_error B(shard hash n(length B))with\n |None=>None|Some entries=>get entries n end.\nDefinition slotGet(S:Slots)k j:=match nth_error S k with None=>None|Some(cs,_)=>nth_error cs j end.\nDefinition slotTables(S:Slots)k:=option_map snd(nth_error S k).\nFixpoint lastTable n(ts:list ProjTable):=match ts with\n |[]=>None|t::rest=>match lastTable n rest with\n   |Some out=>Some out|None=>if Name_eqb(pt_structName t)n then Some t else None end end.\nDefinition find hash B S below n:=match baseGet hash B n with\n |None=>None|Some(c,(k,j))=>if c<?below then slotGet S k j else None end.\nDefinition findTable hash B S below n:=match baseGet hash B n with\n |None=>None|Some(c,(k,_))=>if c<?below then\n   match slotTables S k with None=>None|Some ts=>lastTable n ts end else None end.\nDefinition BaseInj hash B:=forall n m c x y,baseGet hash B n=Some(c,x)->baseGet hash B m=Some(c,y)->n=m.\nTheorem slot_get_source S k j:slotGet S k j=\n if k<?length S then nth_error(fst(nth k S([],[])))j else None.\n"
+        }
+      ]
+    },
+    {
+      "path": "rocq/SourceIndex.v",
+      "sha256": "3e1865c75017ea70283025c8595687508280772c22f8b54a2d0131665d178c8b",
+      "excerpts": [
+        {
+          "first_line": 31,
+          "last_line": 52,
+          "text": "Record Indexed:=mkIndexed{\n  environment:Env;index:Index;visibleBelow:nat;ovl:list ConstantInfo;tableIndex:list ProjTable\n}.\nDefinition make env:=let '(counter,idx):=build(env_consts env)in\n  mkIndexed env idx counter[](env_tables env).\nDefinition indexedFind fe n bound:=match getIndex(index fe)n with\n  | Some(counter,ci)=>if Nat.ltb counter bound then Some ci else None|None=>None end.\nDefinition find fe n:=match ovl fe with\n  | []=>indexedFind fe n(visibleBelow fe)\n  | xs=>match find_const xs n with Some ci=>Some ci|None=>indexedFind fe n(visibleBelow fe+length xs)end end.\nDefinition restrictTo fe k:=mkIndexed(environment fe)(index fe)k(ovl fe)(tableIndex fe).\nDefinition push fe ci:=mkIndexed(mkEnv(ci::env_consts(environment fe))(env_tables(environment fe)))\n  ((ci_name ci,(visibleBelow fe,ci))::index fe)(S(visibleBelow fe))(ovl fe)(tableIndex fe).\nDefinition pushTable fe t:=mkIndexed(mkEnv(env_consts(environment fe))(t::env_tables(environment fe)))\n  (index fe)(visibleBelow fe)(ovl fe)(t::tableIndex fe).\nFixpoint pushTables ts fe:=match ts with[]=>fe|t::rest=>pushTables rest(pushTable fe t)end.\nDefinition overlay fe new:=mkIndexed(mkEnv(new++env_consts(environment fe))(env_tables(environment fe)))\n  (index fe)(visibleBelow fe)(new++ovl fe)(tableIndex fe).\nDefinition rawTable fe n:=find_table(tableIndex fe)n.\nDefinition findTable fe n:=match find fe n with Some _=>rawTable fe n|None=>None end.\nDefinition findProj fe n i:=match findTable fe n with\n  | Some t=>if Nat.ltb i(pt_numFields t)then Some(ProjTable_entry t i)else None|None=>None end.\n"
+        }
+      ]
+    },
+    {
+      "path": "rocq/BlockRecCheck.v",
+      "sha256": "160449013980d15c6a46f7dee2145ffd34da72e52b5308ff4c1f4b7827dd72dc",
+      "excerpts": [
+        {
+          "first_line": 34,
+          "last_line": 65,
+          "text": "    else ret false | _,_ => ret false end.\nDefinition targetClassMatch ops env p formerTys pfvs us ds lvls eds : Result bool :=\n  match UniverseCompare.isEquivList us lvls with Some true =>\n    targetParamsDefEq ops env (length pfvs+length formerTys)\n      (targetAbs (B.memberNames p) (map LParam (B.blockLps p)) (targetHoles formerTys (length pfvs))) pfvs ds eds\n  | _ => ret false end.\nFixpoint targetMajorNfs ops env p formerTys pfvs us ds (ctors : list (ConstantVal*nat)) es : Result (list NestCtorNf) :=\n  match es with [] => ret [] | e::es =>\n    rest <- targetMajorNfs ops env p formerTys pfvs us ds ctors es ;;\n    if existsb (fun c => Name_eqb (cv_name (fst c)) (nfCtor e)) ctors then\n      ok <- targetClassMatch ops env p formerTys pfvs us ds (nfLevels e) (nfArgs e) ;;\n      ret (if ok then e::rest else rest)\n    else ret rest end.\nDefinition targetCtorsOf env i := nestContainer (mkNestCtx [] [] 0 [] [] LZero (Env_find env)) i.\nDefinition targetOutsideInst env i us ds : Result (nat*Level) :=\n  match Env_find env i with Some (CIInd cv _) =>\n    ty <- unwrap Invalid ContainerParameters (instPisWith ds (instantiateLevels (cv_lparams cv) us (cv_type cv))) ;;\n    match B.piBinders ty with (bs,ESort s) => ret (length bs,s) | _ => fail Invalid ContainerSort end\n  | _ => fail Invalid MissingContainer end.\nDefinition targetMajorOf env p ctors pfvs fvs mty : Result TargetMajor :=\n  let args := getAppArgs mty in\n  match getAppFn mty with EConst i us =>\n    match B.findNameIdx (B.memberNames p) i with\n    | Some t =>\n      ms <- unwrap Internal MissingHole (nth_error (B.bs_members p) t) ;;\n      cs <- unwrap Internal CtorTelescope (nth_error ctors t) ;;\n      guard (B.levelListEq us (map LParam (B.blockLps p)) && exprListEq (firstn (B.bs_nP p) args) (firstn (B.bs_nP p) fvs)) Invalid ParameterMismatch ;;\n      ret (mkTargetMajor i us (firstn (B.bs_nP p) fvs) (B.bs_nP p) (B.ms_nIdx ms) cs (Some t) [] pfvs)\n    | None =>\n      guard (negb (Name_eqb i quotName)) Invalid NonValidOccurrence ;;\n      q <- unwrap Invalid MissingContainer (targetCtorsOf env i) ;;\n      let ds := firstn (fst q) args in\n"
+        },
+        {
+          "first_line": 216,
+          "last_line": 226,
+          "text": "Definition classNPcOf p env i := if Name_mem i (B.memberNames p) then B.bs_nP p\n  else match Env_find env i with Some (CIInd _ caps) => caps_nparams caps | _ => 0 end.\nDefinition classSeeds ctx holes ms := filterMap (fun m => match majorMember m with Some _ => None\n  | None => Some (nestSeedOf ctx holes (majorInd m) (majorLevels m) (majorArgs m) (majorNumParams m)) end) ms.\nDefinition classKeyOf np params k : Result ClassKey :=\n  let k := classKeyCanon params k in\n  guard (forallb (fun x => (bvarBound x =? 0) && (fvarRange x <=? np)) (classArgs k)) Invalid ContainerLocalVariable ;; ret k.\nDefinition checkBlockClasses ops env p params ctors : Result (ClassRead*list TargetMajor) :=\n  rd <- unwrap Invalid FormerTelescope (classRead (B.bs_nP p) (classNPcOf p env) (B.bs_recs p)) ;;\n  keys <- resultMapM (classKeyOf (B.bs_nP p) params) (classes rd) ;;\n  ms <- classMajors ops env p ctors params keys ;;\n"
+        }
+      ]
+    }
+  ],
+  "worker_counterexample_scope": "The HOL frozen worker can have an empty local Env and a successful indexed lookup. In these Rocq cached/diagnostic definitions classNPcOf and outside-major lookup inspect the index, so their code does not select the empty local Env. No new complete accepted-block counterexample or proof has been evaluated.",
+  "process_limitations": [
+    "No compiler/checker was launched.",
+    "No assumption about current compiled artifact identity or kernel certification was inferred from the source review.",
+    "The broader deferred lookup/executable-driver connection remains subject to its actual trace and agreement proofs."
+  ]
+}

@@ -1,0 +1,439 @@
+1/92 ResolvedBlockValues
+Closed under the global context
+2/92 FrozenBlockParameters
+Closed under the global context
+3/92 FrozenConstructorApplications
+Closed under the global context
+4/92 GeneratedMinorResolution
+Closed under the global context
+5/92 MinorDeclarationSupport
+File "./MinorDeclarationSupport.v", line 15, characters 40-71:
+Error: Found no subterm matching
+"ReadNameSupport.resolves ?M1534 (closeN 0 0 e1)" in the current goal.
+
+5/92 MinorDeclarationSupport
+Closed under the global context
+6/92 InstalledMinorConstructor
+Closed under the global context
+7/92 AcceptedPrefixParameters
+Closed under the global context
+Closed under the global context
+8/92 AssignedFormerApplications
+Closed under the global context
+9/92 InstalledFormerReading
+Closed under the global context
+10/92 AcceptedMotiveRange
+Closed under the global context
+Closed under the global context
+11/92 AcceptedMotiveModel
+Closed under the global context
+Closed under the global context
+12/92 AcceptedPrefixApplications
+Closed under the global context
+13/92 AcceptedMinorFrames
+Closed under the global context
+Closed under the global context
+14/92 GrowingMinorIndices
+Closed under the global context
+15/92 GrowingMinorTypeReading
+Closed under the global context
+16/92 GrowingMinorModel
+Closed under the global context
+Closed under the global context
+17/92 RecordedMinorResolution
+File "./RecordedMinorResolution.v", line 15, characters 37-46:
+Error:
+In environment
+n : nat
+e : Expr
+IHe :
+  forall (env : Env) (f : nat -> option Expr),
+  ReadNameSupport.resolves env (closeN 0 0 e) = true ->
+  (forall (i : nat) (h : Expr),
+   f i = Some h -> ReadNameSupport.resolves env (closeN 0 0 h) = true) ->
+  ReadNameSupport.resolves env (closeN 0 0 (replaceFVars f e)) = true
+env : Env
+f : nat -> option Expr
+he : true = true
+hf :
+  forall (i : nat) (h : Expr),
+  f i = Some h -> ReadNameSupport.resolves env (closeN 0 0 h) = true
+h : Expr
+hh : f n = Some h
+The term "hf n h hh" has type
+ "ReadNameSupport.resolves env (closeN 0 0 h) = true"
+while it is expected to have type "ReadNameSupport.resolves env h = true".
+
+4/92 GeneratedMinorResolution
+Closed under the global context
+5/92 MinorDeclarationSupport
+Closed under the global context
+6/92 InstalledMinorConstructor
+Closed under the global context
+7/92 AcceptedPrefixParameters
+Closed under the global context
+Closed under the global context
+8/92 AssignedFormerApplications
+Closed under the global context
+9/92 InstalledFormerReading
+Closed under the global context
+10/92 AcceptedMotiveRange
+Closed under the global context
+Closed under the global context
+11/92 AcceptedMotiveModel
+Closed under the global context
+Closed under the global context
+12/92 AcceptedPrefixApplications
+Closed under the global context
+13/92 AcceptedMinorFrames
+Closed under the global context
+Closed under the global context
+14/92 GrowingMinorIndices
+Closed under the global context
+15/92 GrowingMinorTypeReading
+Closed under the global context
+16/92 GrowingMinorModel
+Closed under the global context
+Closed under the global context
+17/92 RecordedMinorResolution
+Closed under the global context
+18/92 AcceptedSelectedMinor
+Closed under the global context
+Closed under the global context
+19/92 AcceptedMinorModel
+Closed under the global context
+Closed under the global context
+Closed under the global context
+20/92 AcceptedGraphRule
+Closed under the global context
+21/92 RecursivePathSupport
+Closed under the global context
+Closed under the global context
+22/92 RecursorReadingInvariance
+Closed under the global context
+Closed under the global context
+23/92 FrozenRecursorInvariance
+Closed under the global context
+Closed under the global context
+24/92 InstalledRecursorEntry
+Closed under the global context
+25/92 GrowingTelescopeFunction
+File "./GrowingTelescopeFunction.v", line 29, characters 7-57:
+Error:
+In environment
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+cval, cval' : Name -> (Name -> nat) -> V
+env, env' : Env
+phi : Name -> nat
+growth : EnvironmentGrowth.Grows env cval env' cval'
+a : Expr
+fs : list Expr
+ih :
+  forall (ws : list Expr) (ds dt : nat) (source target : nat -> V),
+  DomainsRead cval env phi ds dt source target fs ws ->
+  Forall (GeneratedMinorResolution.Resolves env) ws ->
+  forall g h : list V -> V,
+  (forall xs : list V,
+   HoleMonotonicity.SpineFit cval env phi source
+     (FlatTelescopeAccessibility.readFields ds fs) xs ->
+   h xs = g xs) ->
+  MemberHoleFrames.holeFam C M H cval' env' phi target
+    (FlatTelescopeAccessibility.readFields dt ws) h =
+  MemberHoleFrames.holeFam C M H cval env phi source
+    (FlatTelescopeAccessibility.readFields ds fs) g
+b : Expr
+ws : list Expr
+ds, dt : nat
+source, target : nat -> V
+hd :
+  interp cval env phi target (readAt dt b) =
+  interp cval env phi source (readAt ds a)
+hr :
+  forall v : V,
+  DomainsRead cval env phi (S ds) (S dt) (push v source) 
+    (push v target) fs ws
+hs : Forall (GeneratedMinorResolution.Resolves env) (b :: ws)
+g, h : list V -> V
+he :
+  forall xs : list V,
+  HoleMonotonicity.SpineFit cval env phi source
+    (FlatTelescopeAccessibility.readFields ds (a :: fs)) xs ->
+  h xs = g xs
+hb : GeneratedMinorResolution.Resolves env b
+hws : Forall (GeneratedMinorResolution.Resolves env) ws
+The term "GeneratedMinorResolution.read_resolves env b dt hb" has type
+ "ReadNameSupport.resolves env (readAt dt b) = true"
+while it is expected to have type "constsResolve env (readAt dt b) = true".
+
+25/92 GrowingTelescopeFunction
+Closed under the global context
+26/92 GrowingIHValueReading
+File "./GrowingIHValueReading.v", line 62, characters 12-50:
+Error:
+In environment
+V : Type
+C : P.Ops V
+M : P.Meta V
+H : P.Laws C
+ST := fromCore C M H : SetTheory V
+cval, cval' : Name -> (Name -> nat) -> V
+env, env' : Env
+phi : Name -> nat
+growth : EnvironmentGrowth.Grows env cval env' cval'
+ctx : NestCtx
+ids : nat -> list Expr
+ds : nat
+nf : Expr
+fields : list Expr
+leaf : Expr
+member : nat
+hp : TelescopeRecursiveCalls.LeafPath ctx ids ds nf fields leaf member
+hroot : ctxNumParams ctx + member < ds
+f : nat -> option Expr
+dt : nat
+source, target : nat -> V
+name : Name
+us : list Level
+params : list Expr
+recPrefix, field : Expr
+hc : ClosedImages f
+hs : SafeImages ds dt f
+hl :
+  FreeVariableReplacementReading.FreeImageLaw cval env phi f ds dt source
+    target
+hresolved : GeneratedMinorResolution.Resolves env (replaceFVars f nf)
+hf : f (ctxNumParams ctx + member) = Some (mkAppN (EConst name us) params)
+hm : Scoped dt recPrefix
+hfield : Scoped dt field
+ho :
+  let vs := restoredVars f ds dt fields in
+  openPisAtFvars (length fields) (replaceFVars f nf) dt =
+  Some (vs, replaceFVars (imagesAfter f ds vs) leaf)
+hlen : length (restoredVars f ds dt fields) = length fields
+hfields :
+  U4Slots.ConstructorU4Slots.FieldsScoped dt
+    (map fvarTypeD (restoredVars f ds dt fields))
+hopened :
+  Scoped (dt + length fields)
+    (replaceFVars (imagesAfter f ds (restoredVars f ds dt fields)) leaf)
+hbody :
+  fvarRange
+    (mkAppN recPrefix
+       (skipn (length params)
+          (getAppArgs
+             (replaceFVars (imagesAfter f ds (restoredVars f ds dt fields))
+                leaf)) ++
+        [mkAppN field (restoredVars f ds dt fields)])) <=
+  dt + length fields
+hbodyb :
+  bvarBound
+    (mkAppN recPrefix
+       (skipn (length params)
+          (getAppArgs
+             (replaceFVars (imagesAfter f ds (restoredVars f ds dt fields))
+                leaf)) ++
+        [mkAppN field (restoredVars f ds dt fields)])) =
+  0
+hdomains :
+  Forall (GeneratedMinorResolution.Resolves env)
+    (map fvarTypeD (restoredVars f ds dt fields))
+hleaf :
+  GeneratedMinorResolution.Resolves env
+    (replaceFVars (imagesAfter f ds (restoredVars f ds dt fields)) leaf)
+ys : list V
+hy :
+  HoleMonotonicity.SpineFit cval env phi source
+    (FlatTelescopeAccessibility.readFields ds fields) ys
+hylen : length ys = length fields
+hvars :
+  map
+    (fun a : Expr =>
+     interp cval' env' phi (HoleMonotonicity.consList ys target)
+       (closeN (dt + length fields) 0 a))
+    (restoredVars f ds dt fields) =
+  ys
+hmread :
+  interp cval' env' phi (HoleMonotonicity.consList ys target)
+    (closeN (dt + length fields) 0 recPrefix) =
+  interp cval' env' phi target (closeN dt 0 recPrefix)
+hfread :
+  interp cval' env' phi (HoleMonotonicity.consList ys target)
+    (closeN (dt + length fields) 0 field) =
+  interp cval' env' phi target (closeN dt 0 field)
+hidx :
+  map
+    (fun a : Expr =>
+     interp cval env phi (HoleMonotonicity.consList ys target)
+       (closeN (dt + length fields) 0 a))
+    (skipn (length params)
+       (getAppArgs
+          (replaceFVars (imagesAfter f ds (restoredVars f ds dt fields)) leaf))) =
+  map
+    (fun a : Expr =>
+     interp cval env phi (HoleMonotonicity.consList ys source)
+       (closeN (ds + length fields) 0 a))
+    (getAppArgs leaf)
+a : Expr
+ha :
+  In a
+    (skipn (length params)
+       (getAppArgs
+          (replaceFVars (imagesAfter f ds (restoredVars f ds dt fields)) leaf)))
+Unable to unify "ReadNameSupport.resolves ?env (readAt ?d ?e) = true" with
+ "constsResolve env (closeN (dt + length fields) 0 a) = true".
+
+26/92 GrowingIHValueReading
+Closed under the global context
+27/92 GrowingSlotReading
+Closed under the global context
+28/92 GeneratedRuleSlotReading
+Closed under the global context
+29/92 GeneratedRuleScopes
+Closed under the global context
+30/92 GeneratedRuleApplication
+Closed under the global context
+31/92 GeneratedRuleDomains
+Closed under the global context
+32/92 GeneratedRuleRuntime
+Closed under the global context
+33/92 InstalledRecursorReading
+Closed under the global context
+Closed under the global context
+34/92 InstalledRuleHypotheses
+Closed under the global context
+35/92 InstalledRuleRHS
+Closed under the global context
+36/92 AcceptedInstalledRule
+Closed under the global context
+37/92 AcceptedSpinalRule
+Closed under the global context
+38/92 AcceptedConstructorRule
+Closed under the global context
+39/92 AcceptedHoleContext
+Closed under the global context
+40/92 AcceptedCrestGrading
+Closed under the global context
+41/92 AcceptedCrestContext
+Closed under the global context
+42/92 AcceptedFieldBounds
+Closed under the global context
+43/92 AcceptedIndexBounds
+Closed under the global context
+44/92 GeneratedRuleSpine
+Closed under the global context
+45/92 InstalledRuleSpine
+Closed under the global context
+46/92 AcceptedRuleSpine
+Closed under the global context
+47/92 AcceptedInstanceRule
+Closed under the global context
+48/92 AcceptedPropRecursor
+Closed under the global context
+49/92 AcceptedUniverseRule
+Closed under the global context
+50/92 AcceptedUniverseReduction
+Closed under the global context
+51/92 AcceptedRegimeReduction
+Closed under the global context
+52/92 AcceptedRuleLayout
+Closed under the global context
+53/92 AcceptedMetadataReduction
+Closed under the global context
+54/92 AcceptedSelectedReduction
+Closed under the global context
+55/92 AcceptedMajorLaw
+Closed under the global context
+56/92 AcceptedPersistentRule
+Closed under the global context
+57/92 AcceptedIotaInstance
+Closed under the global context
+Closed under the global context
+58/92 AcceptedSingletonPrefix
+Closed under the global context
+59/92 AcceptedLargeGraph
+Closed under the global context
+Closed under the global context
+Closed under the global context
+60/92 AcceptedParameterCoherence
+Closed under the global context
+61/92 AcceptedPreparedReduction
+Closed under the global context
+62/92 AcceptedRuleContract
+Closed under the global context
+63/92 AcceptedRuleReduction
+Closed under the global context
+64/92 AcceptedSourceRule
+Closed under the global context
+65/92 AcceptedSourcePrepared
+Closed under the global context
+66/92 AcceptedSourceIota
+Closed under the global context
+67/92 AssignedConstructorApplications
+Closed under the global context
+68/92 AssignedFrozenRecursorReading
+Closed under the global context
+Closed under the global context
+69/92 AssignedRecursorReading
+Closed under the global context
+Closed under the global context
+70/92 CheckedConstructorConditions
+Closed under the global context
+Closed under the global context
+71/92 CheckedLargeGraph
+Closed under the global context
+Closed under the global context
+Closed under the global context
+72/92 ConstructedBlockRecursor
+Closed under the global context
+Closed under the global context
+73/92 NamedLargeRecursor
+Closed under the global context
+Closed under the global context
+Closed under the global context
+74/92 LargeRecursorBatch
+Closed under the global context
+75/92 ConstructedCheckedBatch
+Closed under the global context
+76/92 ParameterHoleContext
+Closed under the global context
+77/92 ConstructorHoleContext
+Closed under the global context
+78/92 ParameterCrestConditions
+Closed under the global context
+79/92 ConstructorStageConditions
+Closed under the global context
+Closed under the global context
+80/92 ConstructedConstructorBatch
+Closed under the global context
+81/92 ConstructedFormerStage
+Closed under the global context
+82/92 SupportedConstructorBatch
+Closed under the global context
+83/92 ConstructedConstructorStage
+Closed under the global context
+84/92 ConstructedIndexedBatch
+Closed under the global context
+85/92 ConstructedLargeBatch
+Closed under the global context
+86/92 NamedBlockRecursor
+Closed under the global context
+Closed under the global context
+Closed under the global context
+87/92 ConstructedNamedRecursor
+Closed under the global context
+88/92 RecursorBatchInstall
+Closed under the global context
+89/92 ConstructedRecursorBatch
+Closed under the global context
+90/92 RecognizedConstructorBatch
+Closed under the global context
+91/92 RecursorValueLevels
+Closed under the global context
+92/92 SourceIndexedGraph
+Closed under the global context
+Closed under the global context
+Closed under the global context

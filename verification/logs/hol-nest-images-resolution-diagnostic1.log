@@ -1,0 +1,58 @@
+[FORWARD CLASSIFICATION TARGETS] Source_nest_images_resolution elapsed=0.48 peakKiB=250780
+0..0..solved at 2
+0..0..solved at 2
+0..0..solved at 2
+[IMAGE DIAG] replace MATCH_MP_TAC: No match
+
+  0 [`forall ctx env.
+          ALL (source_resolved env) (source_ctxNames ctx) /\
+          ALL (source_constsResolve env) (source_ctxParams ctx) /\
+          ALL
+          (\h.
+               source_resolved env (source_keyName (source_holeKey h)) /\
+               ALL (source_constsResolve env)
+               (source_keyArgs (source_holeKey h)))
+          t
+          ==> (forall i v.
+                   source_nestHoleImg ctx t i = SOME v
+                   ==> source_constsResolve env v)`]
+  1 [`ALL (source_resolved env) (source_ctxNames ctx)`]
+  2 [`ALL (source_constsResolve env) (source_ctxParams ctx)`]
+  3 [`source_resolved env (source_keyName (source_holeKey h))`]
+  4 [`ALL
+      (\h.
+           source_resolved env (source_keyName (source_holeKey h)) /\
+           ALL (source_constsResolve env) (source_keyArgs (source_holeKey h)))
+      t`]
+  5 [`forall i v.
+          source_nestHoleImg ctx t i = SOME v ==> source_constsResolve env v`]
+  6 [`i = source_hiAt ctx (LENGTH t)`]
+  7 [`source_constsResolve env e`]
+
+`(\x.
+      source_constsResolve env
+      (source_replaceFVars (source_nestHoleImg ctx t) x))
+ e`
+[FORWARD CLASSIFICATION FAIL] Dynlink.Error (Dynlink.Library's_module_initializers_failed "Failure(\"MATCH_MP_TAC: No match\")")
+Raised at Stdlib.failwith in file "stdlib.ml", line 29, characters 17-33
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from Source_nest_images_resolution.SOURCE_NEST_HOLE_IMAGES_RESOLVED in file "/tmp/conleche-field-debug/source_nest_images_resolution.ml", lines 30-55, characters 39-67
+Called from Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", line 167, characters 16-25
+Re-raised at Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", lines 169-171, characters 6-39
+Called from Dynlink_common.Make.load.(fun) in file "otherlibs/dynlink/dynlink_common.ml", line 356, characters 11-54
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Stdlib__Fun.protect in file "fun.ml", line 34, characters 8-15
+Re-raised at Stdlib__Fun.protect in file "fun.ml", line 39, characters 6-52
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Forward_classification_server.loop in file "/tmp/conleche-field-debug/forward_classification_server.ml", line 15, characters 20-98
+
+[FORWARD CLASSIFICATION READY]
+

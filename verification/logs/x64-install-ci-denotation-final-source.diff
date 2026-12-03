@@ -1,0 +1,126 @@
+--- original/AguaLIwResetMeaning.v
++++ rocq/AguaLIwResetMeaning.v
+@@ -44,7 +44,7 @@
+  pose proof(AguaLIwResetGraph.expression_graph graph m Expressions)as ExpressionsAfter.
+  pose proof(full_memory_expr_readback levels graph m nf lf ef handle value Expressions Read)as Meaning.
+  pose proof(full_memory_expr_meaning_extend names levels lists lists graph graph m(iwResetMemory m)
+-  nf lf nf lf Names NamesAfter Lists ListsAfter ltac:(intros;assumption)ltac:(intros;assumption)
++  nf lf nf lf Names NamesAfter Lists ListsAfter (fun _ _ At=>At)(fun _ _ At=>At)
+   (Nat.le_refl nf)(Nat.le_refl lf)handle value Meaning)as MeaningAfter.
+  exists nf,lf,(exprDepth Syntax.Name Syntax.Level(syntaxToExpr value)).
+  unfold denoteFullMemoryExpr;rewrite(expr_memory_readback _ _ _ _ _ graph _ ExpressionsAfter).
+@@ -58,11 +58,11 @@
+  NameStores names m->UniverseListsObserved lists m->ExprObserved graph m->
+  ConstantWordsMeaning levels m values cv->ConstantWordsMeaning levels(iwResetMemory m)values cv.
+ Proof.
+- intros Names Lists Expressions[Name[Parameters Type]];split.
++ intros Names Lists Expressions[Name[Parameters Ty]];split.
+  - apply(name names m);assumption.
+  - split.
+    + rewrite parameters;induction Parameters;constructor;[apply(name names m);assumption|exact IHParameters].
+-   + exact(expression names levels lists graph m _ _ Names Lists Expressions Type).
++   + exact(expression names levels lists graph m _ _ Names Lists Expressions Ty).
+ Qed.
+ Theorem declaration names levels lists graph m values value:
+  NameStores names m->UniverseListsObserved lists m->ExprObserved graph m->
+--- original/AguaLErecGraphFrame.v
++++ rocq/AguaLErecGraphFrame.v
+@@ -29,6 +29,7 @@
+ From ConLeche Require Import AguaLErecCiCode.
+ From ConLeche Require Import AguaLErecCiWrites.
+ From ConLeche Require Import AguaLErecCiPool.
++Import ListNotations.
+ Import X64Words AguaL AguaLBceState AguaLArenaMemory AguaLArenaWriteRecord
+  AguaLArenaSchema AguaLArenaSchemas AguaLArenaSchemaArrays AguaLArenaStoreReadFrame
+  AguaLArenaReadFrameStores AguaLArenaNameStores AguaLArenaNameLevelState AguaLArenaNameMemorySyntax
+@@ -124,7 +125,8 @@
+ Qed.
+ Lemma pool before after:Frame before after->forall address,poolRead after address=poolRead before address.
+ Proof.
+- intros Effect address;unfold poolRead,readWord;rewrite(arrays _ _ Effect);[reflexivity| |];
++ intros Effect address;unfold poolRead;rewrite !read_word_nat;
++ rewrite(arrays _ _ Effect);[reflexivity| |];
+  intro Same;apply(f_equal arr)in Same;discriminate.
+ Qed.
+ Lemma pool_words count before after base index:Frame before after->
+--- original/AguaLErecParameterWords.v
++++ rocq/AguaLErecParameterWords.v
+@@ -35,8 +35,8 @@
+ Local Opaque U W add readWord set64.
+ Lemma successor_word n:add(W 1)(W(Z.of_nat n))=W(Z.of_nat(Datatypes.S n)).
+ Proof.
+- unfold add;rewrite !U_W;change(W(1+(Z.of_nat n mod wordModulus))=W(Z.of_nat(Datatypes.S n))).
+- rewrite Z.add_comm,W_add_mod,Nat2Z.inj_succ;f_equal;lia.
++ apply U_injective;rewrite add_unsigned,!U_W.
++ rewrite <-Z.add_mod by discriminate;rewrite Nat2Z.inj_succ;f_equal;lia.
+ Qed.
+ Lemma successor_address base n:
+  add(add base(W 1))(W(Z.of_nat n))=add base(W(Z.of_nat(Datatypes.S n))).
+@@ -47,7 +47,7 @@
+ Proof.
+  revert base;induction count as[|count IH];intro base;[reflexivity|].
+  cbn[sourceWords seq map];rewrite add_zero,IH,<-seq_shift,map_map.
+- f_equal;apply map_ext;intro n;cbn[Datatypes.S];rewrite successor_address;reflexivity.
++ f_equal;apply map_ext;intro n;cbn;rewrite successor_address;reflexivity.
+ Qed.
+ Theorem source_parameters m base count:
+  sourceWords m(add(W 1)base)(Z.to_nat(U count))=map mask32(paramWords m base count).
+--- original/AguaLErecCiDenotation.v
++++ rocq/AguaLErecCiDenotation.v
+@@ -55,8 +55,8 @@
+ Proof.
+  unfold declField;rewrite <-decl_lookup_base;rewrite(X64CompilerBin.add_comm
+   (add(W 1)(mul(W 8)index))(W field)),<-add_assoc.
+- f_equal;unfold add;rewrite !U_W;change(W(1+field)=W((field mod wordModulus)+1)).
+- rewrite W_add_mod;f_equal;lia.
++ f_equal;apply U_injective;rewrite add_unsigned,!U_W.
++ rewrite <-Z.add_mod by discriminate;f_equal;lia.
+ Qed.
+ Lemma row_words m index:declarationRow m index=
+  [declWord m index 1;declWord m index 2;declWord m index 3;declWord m index 4;
+@@ -83,7 +83,7 @@
+  pose proof(AguaLErecGraphFrame.expression_graph graph before after Frame Expressions)as ExpressionsAfter.
+  pose proof(full_memory_expr_readback levels graph before nf lf ef handle value Expressions Read)as Meaning.
+  pose proof(full_memory_expr_meaning_extend names levels lists lists graph graph before after
+-  nf lf nf lf Names NamesAfter Lists ListsAfter ltac:(intros;assumption)ltac:(intros;assumption)
++  nf lf nf lf Names NamesAfter Lists ListsAfter (fun _ _ At=>At)(fun _ _ At=>At)
+   (Nat.le_refl nf)(Nat.le_refl lf)handle value Meaning)as MeaningAfter.
+  exists nf,lf,(exprDepth Syntax.Name Syntax.Level(syntaxToExpr value)).
+  unfold denoteFullMemoryExpr;rewrite(expr_memory_readback _ _ _ _ _ graph _ ExpressionsAfter).
+@@ -100,7 +100,7 @@
+  U(readWord(heap final)(tier0 1)(W 129))=U pointer+8.
+ Proof.
+  intros Small Names Lists Expressions Constant Lookup AllocLookup CopyLookup Run.
+- rewrite row_words in Constant;destruct Constant as[Name[Params Type]];cbn[nth]in Name,Params,Type.
++ rewrite row_words in Constant;destruct Constant as[Name[Params Ty]];cbn[nth]in Name,Params,Ty.
+  pose proof(AguaLErecGraphFrame.invocation p fuel name allocName copyName index kind s values final
+   Small Lookup AllocLookup CopyLookup Run)as Frame.
+  destruct(AguaLErecCiReadback.pool p fuel name allocName copyName index kind s values final
+@@ -114,19 +114,23 @@
+  subst lo' amount' base' pointer'.
+  change(amount=declWord(heap s)index 4)in Amount.
+  change(lo=declWord(heap s)index 3)in Lo.
++ assert(ParameterSlice:recordWords(heap final)base(Z.to_nat(U amount))=
++  map mask32(paramWords(heap s)lo amount)).
++ { rewrite Base,Lo,Amount;exact Parameters. }
+  assert(Unmasked:map mask32(paramWords(heap s)lo amount)=paramWords(heap s)lo amount).
+  { rewrite <-(AguaLErecParameterWords.source_parameters(heap s)lo amount).
+-   apply(AguaLErecParameterWords.named_parameters names);[exact Names|rewrite Lo,Amount;exact Params]. }
++   apply(AguaLErecParameterWords.named_parameters names(heap s)lo amount(cv_lparams cv));
++   [exact Names|rewrite Lo,Amount;exact Params]. }
+  exists pointer;split;[exact Values|split].
+  - unfold ConstantRecordMeaning;rewrite Fields;cbn[constantFields nth].
+    split.
+    + unfold mask32;rewrite(AguaLInstallNameMask.identity names(heap s)_ _ Names Name).
+      exact(name_frame names(heap s)(heap final)_ _ Frame Names Name).
+    + split.
+-     * rewrite <-Amount,Parameters,Unmasked,Lo,Amount.
++     * rewrite ParameterSlice,Unmasked,Lo,Amount.
+        induction Params;constructor;[exact(name_frame names(heap s)(heap final)_ _ Frame Names H)|exact IHParams].
+-     * unfold mask32;rewrite(AguaLInstallExprMask.identity levels(heap s)_ _ Type).
+-       exact(expression_frame names levels lists graph(heap s)(heap final)_ _ Frame Names Lists Expressions Type).
++     * unfold mask32;rewrite(AguaLInstallExprMask.identity levels(heap s)_ _ Ty).
++       exact(expression_frame names levels lists graph(heap s)(heap final)_ _ Frame Names Lists Expressions Ty).
+  - split;[rewrite Fields;reflexivity|exact Top].
+ Qed.
+ End AguaLErecCiDenotation.

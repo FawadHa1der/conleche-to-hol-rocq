@@ -1,0 +1,255 @@
+0..0..solved at 2
+0..0..1..2..solved at 6
+0..0..2..solved at 6
+0..0..1..solved at 4
+FIELDS_INITIAL
+
+  0 [`SetTheory S`]
+  1 [`source_lfpInjectionLaw S D`]
+  2 [`LENGTH xs = n`]
+  3 [`source_callsSound S cval env
+      (Level_substFn phi (source_pe_levelparams entry) us)
+      r`]
+  4 [`source_framedTypeAt S cval env
+      (Level_substFn phi (source_pe_levelparams entry) us)
+      rho
+      d
+      e`]
+  5 [`source_openPisAtFvars n e d = SOME (fvs,body)`]
+  6 [`source_spineFit S cval env
+      (Level_substFn phi (source_pe_levelparams entry) us)
+      rho
+      (source_readFields d (MAP source_fvarTypeD fvs))
+      xs`]
+  7 [`source_checkStructFieldSortsI r env prop large s d fvs idxs n =
+      INR sorts`]
+  8 [`i < n`]
+  9 [`source_pe_fieldsort entry =
+      source_getDefault (source_structProjGuards cty d n sorts) i LZero`]
+ 10 [`source_pe_structsort entry = s`]
+ 11 [`prop <=> uc_equiv s LZero = SOME true`]
+ 12 [`source_lfpLevel D (Level_substFn phi (source_pe_levelparams entry) us) =
+      Level_eval (Level_substFn phi (source_pe_levelparams entry) us) s`]
+ 13 [`source_entryFireOk entry us`]
+
+`st_field S (SUC i)
+ (source_lfpInjection D (Level_substFn phi (source_pe_levelparams entry) us)
+  m
+  0
+ xs) =
+ EL i xs /\
+ (forall j.
+      j < i /\ source_structUsedLater cty d j
+      ==> st_field S (SUC j)
+          (source_lfpInjection D
+           (Level_substFn phi (source_pe_levelparams entry) us)
+           m
+           0
+          xs) =
+          EL j xs)`
+0..0..solved at 2
+0..0..1..2..solved at 6
+0..0..solved at 2
+0..0..2..4..solved at 8
+0..0..solved at 2
+0..0..2..4..solved at 8
+0..0..1..solved at 4
+0..0..1..solved at 4
+FIELDS_POINTS_DERIVED
+
+  0 [`SetTheory S`]
+  1 [`source_lfpInjectionLaw S D`]
+  2 [`LENGTH xs = n`]
+  3 [`source_callsSound S cval env
+      (Level_substFn phi (source_pe_levelparams entry) us)
+      r`]
+  4 [`source_framedTypeAt S cval env
+      (Level_substFn phi (source_pe_levelparams entry) us)
+      rho
+      d
+      e`]
+  5 [`source_openPisAtFvars n e d = SOME (fvs,body)`]
+  6 [`source_spineFit S cval env
+      (Level_substFn phi (source_pe_levelparams entry) us)
+      rho
+      (source_readFields d (MAP source_fvarTypeD fvs))
+      xs`]
+  7 [`source_checkStructFieldSortsI r env prop large s d fvs idxs n =
+      INR sorts`]
+  8 [`i < n`]
+  9 [`source_pe_fieldsort entry =
+      source_getDefault (source_structProjGuards cty d n sorts) i LZero`]
+ 10 [`source_pe_structsort entry = s`]
+ 11 [`prop <=> uc_equiv s LZero = SOME true`]
+ 12 [`source_lfpLevel D (Level_substFn phi (source_pe_levelparams entry) us) =
+      Level_eval (Level_substFn phi (source_pe_levelparams entry) us) s`]
+ 13 [`source_entryFireOk entry us`]
+ 14 [`source_lfpLevel D (Level_substFn phi (source_pe_levelparams entry) us) =
+      0`]
+ 15 [`prop`]
+
+`source_checkStructFieldSortsI r env true large s d fvs idxs n = INR sorts /\
+ uc_equiv s LZero = SOME true`
+FIELDS_POINTS_DERIVED
+
+  0 [`SetTheory S`]
+  1 [`source_lfpInjectionLaw S D`]
+  2 [`LENGTH xs = n`]
+  3 [`source_callsSound S cval env
+      (Level_substFn phi (source_pe_levelparams entry) us)
+      r`]
+  4 [`source_framedTypeAt S cval env
+      (Level_substFn phi (source_pe_levelparams entry) us)
+      rho
+      d
+      e`]
+  5 [`source_openPisAtFvars n e d = SOME (fvs,body)`]
+  6 [`source_spineFit S cval env
+      (Level_substFn phi (source_pe_levelparams entry) us)
+      rho
+      (source_readFields d (MAP source_fvarTypeD fvs))
+      xs`]
+  7 [`source_checkStructFieldSortsI r env prop large s d fvs idxs n =
+      INR sorts`]
+  8 [`i < n`]
+  9 [`source_pe_fieldsort entry =
+      source_getDefault (source_structProjGuards cty d n sorts) i LZero`]
+ 10 [`source_pe_structsort entry = s`]
+ 11 [`prop <=> uc_equiv s LZero = SOME true`]
+ 12 [`source_lfpLevel D (Level_substFn phi (source_pe_levelparams entry) us) =
+      Level_eval (Level_substFn phi (source_pe_levelparams entry) us) s`]
+ 13 [`source_entryFireOk entry us`]
+ 14 [`forall j.
+          j < n /\ (j = i \/ j < i /\ source_structUsedLater cty d j)
+          ==> ~(source_lfpLevel D
+                (Level_substFn phi (source_pe_levelparams entry) us) =
+                0) \/
+              EL j xs = st_pt S`]
+
+`st_field S (SUC i)
+ (source_lfpInjection D (Level_substFn phi (source_pe_levelparams entry) us)
+  m
+  0
+ xs) =
+ EL i xs /\
+ (forall j.
+      j < i /\ source_structUsedLater cty d j
+      ==> st_field S (SUC j)
+          (source_lfpInjection D
+           (Level_substFn phi (source_pe_levelparams entry) us)
+           m
+           0
+          xs) =
+          EL j xs)`
+FIELDS_BEFORE_ANTS
+
+  0 [`SetTheory S`]
+  1 [`source_lfpInjectionLaw S D`]
+  2 [`LENGTH xs = n`]
+  3 [`source_callsSound S cval env
+      (Level_substFn phi (source_pe_levelparams entry) us)
+      r`]
+  4 [`source_framedTypeAt S cval env
+      (Level_substFn phi (source_pe_levelparams entry) us)
+      rho
+      d
+      e`]
+  5 [`source_openPisAtFvars n e d = SOME (fvs,body)`]
+  6 [`source_spineFit S cval env
+      (Level_substFn phi (source_pe_levelparams entry) us)
+      rho
+      (source_readFields d (MAP source_fvarTypeD fvs))
+      xs`]
+  7 [`source_checkStructFieldSortsI r env prop large s d fvs idxs n =
+      INR sorts`]
+  8 [`i < n`]
+  9 [`source_pe_fieldsort entry =
+      source_getDefault (source_structProjGuards cty d n sorts) i LZero`]
+ 10 [`source_pe_structsort entry = s`]
+ 11 [`prop <=> uc_equiv s LZero = SOME true`]
+ 12 [`source_lfpLevel D (Level_substFn phi (source_pe_levelparams entry) us) =
+      Level_eval (Level_substFn phi (source_pe_levelparams entry) us) s`]
+ 13 [`source_entryFireOk entry us`]
+ 14 [`source_lfpLevel D (Level_substFn phi (source_pe_levelparams entry) us) =
+      0`]
+ 15 [`prop`]
+ 16 [`j < n /\ (j = i \/ j < i /\ source_structUsedLater cty d j)`]
+
+`(j < n /\ (j = i \/ j < i /\ source_structUsedLater cty d j)
+  ==> ~(source_lfpLevel D
+        (Level_substFn phi (source_pe_levelparams entry) us) =
+        0) \/
+      EL j xs = st_pt S)
+ ==> st_field S (SUC j)
+     (source_lfpInjection D
+      (Level_substFn phi (source_pe_levelparams entry) us)
+      m
+      0
+     xs) =
+     EL j xs`
+FIELDS_BEFORE_LAW
+
+  0 [`SetTheory S`]
+  1 [`source_lfpInjectionLaw S D`]
+  2 [`LENGTH xs = n`]
+  3 [`source_callsSound S cval env
+      (Level_substFn phi (source_pe_levelparams entry) us)
+      r`]
+  4 [`source_framedTypeAt S cval env
+      (Level_substFn phi (source_pe_levelparams entry) us)
+      rho
+      d
+      e`]
+  5 [`source_openPisAtFvars n e d = SOME (fvs,body)`]
+  6 [`source_spineFit S cval env
+      (Level_substFn phi (source_pe_levelparams entry) us)
+      rho
+      (source_readFields d (MAP source_fvarTypeD fvs))
+      xs`]
+  7 [`source_checkStructFieldSortsI r env prop large s d fvs idxs n =
+      INR sorts`]
+  8 [`i < n`]
+  9 [`source_pe_fieldsort entry =
+      source_getDefault (source_structProjGuards cty d n sorts) i LZero`]
+ 10 [`source_pe_structsort entry = s`]
+ 11 [`prop <=> uc_equiv s LZero = SOME true`]
+ 12 [`source_lfpLevel D (Level_substFn phi (source_pe_levelparams entry) us) =
+      Level_eval (Level_substFn phi (source_pe_levelparams entry) us) s`]
+ 13 [`source_entryFireOk entry us`]
+ 14 [`source_lfpLevel D (Level_substFn phi (source_pe_levelparams entry) us) =
+      0`]
+ 15 [`prop`]
+ 16 [`j < n /\ (j = i \/ j < i /\ source_structUsedLater cty d j)`]
+ 17 [`~(source_lfpLevel D
+        (Level_substFn phi (source_pe_levelparams entry) us) =
+        0) \/
+      EL j xs = st_pt S`]
+
+`st_field S (SUC j)
+ (source_lfpInjection D (Level_substFn phi (source_pe_levelparams entry) us)
+  m
+  0
+ xs) =
+ EL j xs`
+[DECODER PROJECTION INPUTS DEBUG FAIL] Dynlink.Error (Dynlink.Library's_module_initializers_failed "Failure(\"seqapply: Length mismatch\")")
+Raised at Stdlib.failwith in file "stdlib.ml", line 29, characters 17-33
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from Source_projection_injection_fields.SOURCE_LFP_PROJECTION_CHECKED_FIELDS in file "/tmp/conleche-projection-injection-fields-debug/source_projection_injection_fields.ml", lines 27-84, characters 43-83
+Called from Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", line 167, characters 16-25
+Re-raised at Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", lines 169-171, characters 6-39
+Called from Dynlink_common.Make.load.(fun) in file "otherlibs/dynlink/dynlink_common.ml", line 356, characters 11-54
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Stdlib__Fun.protect in file "fun.ml", line 34, characters 8-15
+Re-raised at Stdlib__Fun.protect in file "fun.ml", line 39, characters 6-52
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Decoder_projection_inputs_server.loop in file "/tmp/conleche-decoder-projection-inputs/decoder_projection_inputs_server.ml", line 15, characters 20-98
+
+[DECODER PROJECTION INPUTS DEBUG READY]

@@ -1,0 +1,57 @@
+0..0..0..0..0..0..solved at 6
+0..0..0..0..0..0..solved at 6
+0..0..0..0..0..0..solved at 6
+0..0..0..0..0..0..solved at 6
+0..0..0..0..0..0..solved at 6
+0..0..0..0..0..0..solved at 6
+0..0..0..0..0..0..solved at 6
+0..0..0..0..0..0..solved at 6
+0..0..1..solved at 5
+0..0..1..solved at 7
+0..0..1..solved at 4
+0..0..1..solved at 6
+0..0..3..6..solved at 12
+0..0..3..6..solved at 12
+0..0..3..6..solved at 12
+0..0..3..6..solved at 12
+
+  0 [`forall r env prop large s np fvs idxArgs us j.
+          source_checkStructFieldSortsI r env prop large s np fvs idxArgs n =
+          INR us /\
+          j < n
+          ==> (exists fv ty.
+                   source_nthOption fvs j = SOME fv /\
+                   source_call_infer r env (np + j) (source_fvarTypeD fv) =
+                   INR ty /\
+                   source_ensureSort r env (np + j) ty = INR (EL j us))`] (recorded_sort_ih)
+  1 [`source_checkStructFieldSortsI r env prop large s np fvs idxArgs (SUC n) =
+      INR us`]
+  2 [`j < SUC n`]
+  3 [`source_nthOption fvs n = SOME fv`]
+  4 [`source_call_infer r env (np + n) (source_fvarTypeD fv) = INR ty`]
+  5 [`source_ensureSort r env (np + n) ty = INR u`]
+  6 [`source_checkStructFieldSortsI r env prop large s np fvs idxArgs n =
+      INR rest`]
+  7 [`us = APPEND rest [u]`]
+  8 [`LENGTH rest = n`]
+  9 [`~(j = n)`]
+ 10 [`j < n`]
+
+`exists fv ty.
+     source_nthOption fvs j = SOME fv /\
+     source_call_infer r env (np + j) (source_fvarTypeD fv) = INR ty /\
+     source_ensureSort r env (np + j) ty = INR (EL j rest)`
+[DECODER ORDINARY DEBUG FAIL] Dynlink.Error (Dynlink.Library's_module_initializers_failed "Failure(\"TAC_PROOF: Unsolved goals\")")
+Raised at Stdlib.failwith in file "stdlib.ml", line 29, characters 17-33
+Called from unknown location
+Called from Source_projection_recorded_sorts.SOURCE_RECORDED_FIELD_SORT_COMPONENT in file "/tmp/conleche-projection-recorded-sorts-debug/source_projection_recorded_sorts.ml", lines 22-45, characters 43-120
+Called from Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", line 167, characters 16-25
+Re-raised at Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", lines 169-171, characters 6-39
+Called from Dynlink_common.Make.load.(fun) in file "otherlibs/dynlink/dynlink_common.ml", line 356, characters 11-54
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Stdlib__Fun.protect in file "fun.ml", line 34, characters 8-15
+Re-raised at Stdlib__Fun.protect in file "fun.ml", line 39, characters 6-52
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Decoder_ordinary_server.loop in file "/tmp/conleche-decoder-ordinary/decoder_ordinary_server.ml", line 15, characters 20-98
+
+[DECODER ORDINARY DEBUG READY]

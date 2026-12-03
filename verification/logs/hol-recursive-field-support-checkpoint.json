@@ -1,0 +1,71 @@
+{
+  "recorded_utc": "2026-11-14T03:35:41.013983+00:00",
+  "status": "target_kernel_passed_full_audit_pending",
+  "modules": [
+    "Source_recursive_fields",
+    "Source_recursive_products",
+    "Source_recursive_holes"
+  ],
+  "theorems": [
+    "SOURCE_OCC_PUSH_DOWN",
+    "SOURCE_OCC_SHIFT_DOWN",
+    "SOURCE_OCC_PT_FREE_UNDER",
+    "SOURCE_SMALL_PT",
+    "SOURCE_FIELD_ACC_CONST",
+    "SOURCE_FIELD_ACC_EQUAL",
+    "SOURCE_FIELD_ACC_HOLE",
+    "SOURCE_FIELD_PT_CONST",
+    "SOURCE_FIELD_PT_HOLE",
+    "SOURCE_MEM_PIV_OF_APP",
+    "SOURCE_PT_MEM_PIV",
+    "SOURCE_FIELD_PT_PI",
+    "SOURCE_SMALL_PISET",
+    "SOURCE_SMALL_PIV",
+    "SOURCE_SMALL_PIV_APP",
+    "SOURCE_FIELD_SIZE_PI",
+    "SOURCE_OCC_PRODUCT_SUPPORT",
+    "SOURCE_FIELD_ACC_PI",
+    "SOURCE_HOLE_FAMILY_MONOTONE",
+    "SOURCE_FAMILY_NONPOINT",
+    "SOURCE_CANDIDATE_HOLE_MONOTONE",
+    "SOURCE_MEMBER_HOLE_MONOTONE"
+  ],
+  "new_theorem_count": 22,
+  "source_sha256": {
+    "hol-light/source_recursive_fields.ml": "029cf36e8f15140d1829238e3ddf9c81aa9805b7312099c7d8ef34c1e7dc659f",
+    "hol-light/source_recursive_products.ml": "cfadd195ae123ed5c3984c915c3a7bb05780092a3d5539c4fc4a93ed1c1fb06c",
+    "hol-light/source_recursive_holes.ml": "d0d047ae2cf743dad371cf874c94cb0fe1185d44c86f54582ad8e4b2a6115f33"
+  },
+  "checked_objects": {
+    "source_recursive_fields": {
+      ".ml": "029cf36e8f15140d1829238e3ddf9c81aa9805b7312099c7d8ef34c1e7dc659f",
+      ".cmo": "a08e02cc7e11ef633038742061d0da64a80aa0e30e7b587843a112cdd89451c1"
+    },
+    "source_recursive_products": {
+      ".ml": "cfadd195ae123ed5c3984c915c3a7bb05780092a3d5539c4fc4a93ed1c1fb06c",
+      ".cmo": "ad33c4df1dab3f02dc32213133a0bac782fb5ed7e40d72b28a2f1bbe74d99b50"
+    },
+    "source_recursive_holes": {
+      ".ml": "d0d047ae2cf743dad371cf874c94cb0fe1185d44c86f54582ad8e4b2a6115f33",
+      ".cmo": "2bad10a75b799b18cd0288135bb74e3516a08afc8a2904479c3a89fd18aba669"
+    }
+  },
+  "target_log": "verification/logs/hol-recursive-field-support-target.log",
+  "target_log_sha256": "e03e5798df15524a39cd828c43a0cb4f2ef311da0dc7f4d49b8c4332bcf630a8",
+  "attempt_log": "verification/logs/hol-recursive-target-build.log",
+  "target_command": "python3 /tmp/hol-recursive-check.py Source_recursive_fields Source_recursive_products Source_recursive_holes",
+  "retained_kernel_cutoff": "audited Source_ctor_eta_state inclusive; isolated FIFO child of /tmp/conleche-field-debug retained kernel",
+  "target_elapsed_seconds": 3.18,
+  "target_sampled_peak_kib": 90072,
+  "resource_guard": {
+    "child_rss_kib": 1048576,
+    "available_memory_floor_kib": 2097152,
+    "child_wall_seconds": 90
+  },
+  "upstream_commit": "e3fd221f1e43826653e210ff725fb2cc3e0d93f0",
+  "upstream_references": {
+    "ConLeche/Semantics/Inductives/HoleAcc.lean": "0d2a973eb41f74f33ba47a2db4c0a62fdbeabc5f50412bd40bc3d801e994f67b",
+    "ConLeche/Semantics/Inductives/HoleMono.lean": "51714a36e82d308b341568b592411a26657d6433091d5581554b45ef3eaf2c7e"
+  },
+  "scope": "Concrete occurrence supports: ordinary empty support, recursive-hole singleton support, binder down transport, proof-point stability, graph-derived product domain/value smallness, guarded dependent product bound and actual accessibility at every universe including Prop. Actual curried candidate/member hole monotonicity covers fitting and ill-fitting full-length index spines, preserving their empty/point behavior. These are semantic induction prerequisites, not an accepted recursive-block theorem. Full positivity induction, uniform telescope supports, mapsTuple, closed tuple witness, accepted recorded operator assembly and persistent stored-container presentations remain open. No existing sources, verifier runner, status or results edited."
+}

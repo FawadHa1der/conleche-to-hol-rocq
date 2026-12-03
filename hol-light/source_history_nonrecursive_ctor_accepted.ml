@@ -1,0 +1,52 @@
+(* The preceding accepted environment may contain earlier generated recursors.
+   Its actual historical checker services are used throughout this proof. *)
+(* Whole accepted nonrecursive stages, with all selected calls recovered from
+   their actual loops, yield each named constructor's raw-signature member. *)
+open Con_leche;;
+open Source_accepted_candidate;;
+open Source_history_accepted_operator_bounds;;
+open Source_root_ctor_origins;;
+open Source_history_state;;
+open Source_available_history_state;;
+open Source_ctor_history_install;;
+open Source_history_nonrecursive_ctor_member;;
+open Source_ctor_accepted_calls;;
+let SOURCE_HISTORY_NONRECURSIVE_ACCEPTED_CONSTRUCTOR = prove
+ (`!S cval ds pins base p isRec out cvs p1 ctx hs css sorts mode allouts rootst iws first cv nf j ks closed m.
+   SetTheory S /\ source_historyState S cval(source_flattenEnv base) /\ source_verifiedChecks mode /\
+   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR base /\
+   source_checkBlockInds(source_core mode)(source_flattenEnv base)p isRec=INR(out,cvs,p1) /\
+   source_blockLevelParams p /\ source_nameNodup(source_memberNames p) /\
+   source_blockNestCtx p1 cvs(Env_find out)=INR(ctx,hs) /\ ~source_blockRawRec p1 /\
+   source_checkBlockCtors(source_core mode)out out p1(source_zip(source_bs_members p1)cvs)=INR(css,sorts) /\
+   source_nestRoot(source_core mode)out ctx hs css source_emptyNestState=INR(allouts,rootst) /\
+   source_checkAbsCtorSortsAll(source_core mode)out ctx css allouts=INR T /\ source_nthOption cvs 0=SOME first /\
+   m<LENGTH(source_ctxNames ctx) /\ source_nthOption(source_ms_ctors(source_blockMemberAt p1 m))j=SOME(cv,nf) /\
+   source_nthOption(source_getDefault allouts m[])j=SOME(ks,closed) ==>
+   !phi rho. st_mem S(source_namedRecordedCtor S cval(source_flattenEnv base)
+      (source_recordedFormerReadings S cval(source_flattenEnv base)ctx iws p1 allouts cvs)out ctx iws p1 allouts cv nf j closed phi)
+     (interp S(source_recordedFormerReadings S cval(source_flattenEnv base)ctx iws p1 allouts cvs)out(cv_type cv)phi rho)`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  MP_TAC(SPECL[`source_core mode`;`source_flattenEnv base`;`p:source_block_shape`;`isRec:bool`;`out:kenv`;
+    `cvs:constant_val list`;`p1:source_block_shape`;`ctx:source_nest_ctx`;`hs:kexpr list`;
+    `css:((constant_val#num)list)list`;`sorts:((klevel list)list)list`;`m:num`;`j:num`;`cv:constant_val`;`nf:num`]
+    SOURCE_ACCEPTED_CTOR_CALL) THEN ASM_REWRITE_TAC[] THEN
+  DISCH_THEN(X_CHOOSE_THEN `cvTa:constant_val`(X_CHOOSE_THEN `checked:constant_val#klevel list` STRIP_ASSUME_TAC)) THEN
+  SUBGOAL_THEN `source_recordedCtorCall(source_core mode)out ctx hs(cv,nf)(ks,closed)` MP_TAC THENL
+   [MATCH_MP_TAC SOURCE_ROOT_INDEXED_CTOR_CALL THEN
+    MAP_EVERY EXISTS_TAC[`css:((constant_val#num)list)list`;`allouts:((source_nest_kind list#kexpr)list)list`;
+      `source_emptyNestState`;`rootst:source_nest_state`;`p1:source_block_shape`;`m:num`;`j:num`] THEN
+    ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
+     [ASM_MESON_TAC[SOURCE_HISTORY_ACCEPTED_CTOR_ROWS_EXACT];ASM_MESON_TAC[SOURCE_ACCEPTED_CONTEXT_LAYOUT]];ALL_TAC] THEN
+  REWRITE_TAC[SOURCE_RECORDED_CTOR_CALL] THEN
+  DISCH_THEN(X_CHOOSE_THEN `cs:(constant_val#num)list`(X_CHOOSE_THEN `st:source_nest_state`
+    (X_CHOOSE_THEN `os:(source_nest_kind list#kexpr)list`(X_CHOOSE_THEN `st':source_nest_state` ASSUME_TAC)))) THEN
+  MATCH_MP_TAC SOURCE_HISTORY_NONRECURSIVE_NAMED_CONSTRUCTOR THEN
+  MAP_EVERY EXISTS_TAC[`ds:kdeclaration list`;`pins:nat_pin_set list`;`p:source_block_shape`;`isRec:bool`;`hs:kexpr list`;
+    `css:((constant_val#num)list)list`;`sorts:((klevel list)list)list`;`mode:source_mode`;`rootst:source_nest_state`;
+    `first:constant_val`;`cvTa:constant_val`;`ks:source_nest_kind list`;`cv_name(source_ms_cvT(source_blockMemberAt p1 m))`;`m:num`;
+    `cs:(constant_val#num)list`;`st:source_nest_state`;`os:(source_nest_kind list#kexpr)list`;`st':source_nest_state`;
+    `checked:constant_val#klevel list`;`source_bs_resSort p1`;`source_bs_isProp p1`;`source_bs_large p1`] THEN ASM_REWRITE_TAC[]);;
+let source_history_nonrecursive_ctor_accepted_theorems=["SOURCE_HISTORY_NONRECURSIVE_ACCEPTED_CONSTRUCTOR",SOURCE_HISTORY_NONRECURSIVE_ACCEPTED_CONSTRUCTOR];;
+let ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith("Nonclosed theorem "^name);
+ Printf.printf "[SOURCE NONRECURSIVE CTOR ACCEPTED VERIFIED] %s\n%!" name)source_history_nonrecursive_ctor_accepted_theorems;;

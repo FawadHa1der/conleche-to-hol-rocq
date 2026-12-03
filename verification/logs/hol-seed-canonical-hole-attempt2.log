@@ -1,0 +1,60 @@
+[FORWARD SELECTION TARGETS] Source_seed_prefix_shape Source_seed_canonical_hole elapsed=0.76 peakKiB=204736
+0..0..solved at 2
+[SOURCE SEED PREFIX SHAPE VERIFIED] SOURCE_PH_APP_ERASED_PREFIX
+[CANONICAL HOLE CHOICE]
+
+  0 [`source_phApp 0 e (source_ctxNumParams ctx) = SOME q`]
+  1 [`source_nestCanonSub (source_ctxNames ctx)
+      (MAP LParam (source_ctxLps ctx))
+      (source_ctxNumParams ctx)
+      (FST q)
+      (SND q) =
+      SOME h`]
+  2 [`MAP source_eraseFVarTys (source_ctxParams ctx) =
+      source_openPhs (source_ctxNumParams ctx) 0`]
+  3 [`SND q = MAP LParam (source_ctxLps ctx)`]
+  4 [`source_findIndex (FST q) (source_ctxNames ctx) = SOME i`]
+  5 [`h = EFVar (source_ctxNumParams ctx + i) (ESort LZero)`]
+
+`source_eraseFVarTys (source_replaceFVars (source_nestHoleImg ctx []) h) =
+ source_eraseFVarTys e`
+[CANONICAL HOLE NTH]
+
+  0 [`source_phApp 0 e (source_ctxNumParams ctx) = SOME q`]
+  1 [`source_nestCanonSub (source_ctxNames ctx)
+      (MAP LParam (source_ctxLps ctx))
+      (source_ctxNumParams ctx)
+      (FST q)
+      (SND q) =
+      SOME (EFVar (source_ctxNumParams ctx + i) (ESort LZero))`]
+  2 [`MAP source_eraseFVarTys (source_ctxParams ctx) =
+      source_openPhs (source_ctxNumParams ctx) 0`]
+  3 [`SND q = MAP LParam (source_ctxLps ctx)`]
+  4 [`source_findIndex (FST q) (source_ctxNames ctx) = SOME i`]
+  5 [`EFVar (source_ctxNumParams ctx + i) (ESort LZero) =
+      EFVar (source_ctxNumParams ctx + i) (ESort LZero)`]
+
+`source_nthOption (source_ctxNames ctx) i = SOME (FST q)`
+0..0..1..solved at 4
+[FORWARD SELECTION FAIL] Dynlink.Error (Dynlink.Library's_module_initializers_failed "Failure(\"seqapply: Length mismatch\")")
+Raised at Stdlib.failwith in file "stdlib.ml", line 29, characters 17-33
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from Source_seed_canonical_hole.SOURCE_SEED_CANONICAL_HOLE_READBACK in file "/tmp/conleche-field-debug/source_seed_canonical_hole.ml", lines 14-43, characters 42-58
+Called from Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", line 167, characters 16-25
+Re-raised at Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", lines 169-171, characters 6-39
+Called from Dynlink_common.Make.load.(fun) in file "otherlibs/dynlink/dynlink_common.ml", line 356, characters 11-54
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Stdlib__Fun.protect in file "fun.ml", line 34, characters 8-15
+Re-raised at Stdlib__Fun.protect in file "fun.ml", line 39, characters 6-52
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Forward_selection_server.loop in file "/tmp/conleche-field-debug/forward_selection_server.ml", line 15, characters 20-98
+
+[FORWARD SELECTION READY]
+

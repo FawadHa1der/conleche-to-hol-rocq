@@ -1,0 +1,16 @@
+from pathlib import Path
+import re
+r=Path('port/hol-light')
+m={'Source_history_retained_entry':'Source_container_history_retained_entry','Source_recursor_history_services':'Source_container_recursor_history','Source_history_basis_records':'Source_container_history_basis_records','Source_history_state':'Source_container_history_state','Source_history_static_state':'Source_container_history_static_bridge'}
+t={'SOURCE_RECURSOR_HISTORY_STATE':'SOURCE_CONTAINER_RECURSOR_HISTORY_STATE','SOURCE_RECURSOR_HISTORY_RETAINED_ENTRY':'SOURCE_CONTAINER_RECURSOR_HISTORY_RETAINED_ENTRY','SOURCE_RECURSOR_HISTORY_BASIS':'SOURCE_CONTAINER_RECURSOR_HISTORY_BASIS','SOURCE_HISTORY_STORED_RECS':'SOURCE_CONTAINER_HISTORY_STORED_RECS','SOURCE_HISTORY_STATE':'SOURCE_CONTAINER_HISTORY_STATE','SOURCE_HISTORY_STATIC':'SOURCE_CONTAINER_HISTORY_STATIC','SOURCE_HISTORY_FROM_STATIC':'SOURCE_CONTAINER_HISTORY_FROM_STATIC','SOURCE_HISTORY_STATE_BASIS':'SOURCE_CONTAINER_HISTORY_STATE_BASIS','SOURCE_HISTORY_STATE_QUOTIENT':'SOURCE_CONTAINER_HISTORY_STATE_QUOTIENT','SOURCE_HISTORY_STATE_PINNED_INDUCTIVE':'SOURCE_CONTAINER_HISTORY_STATE_PINNED_INDUCTIVE'}
+def change(s):
+ for a,b in m.items():s=re.sub(r'\b'+a+r'\b',b,s)
+ s=re.sub(r'\b(?:'+'|'.join(t)+r')\b',lambda z:t[z.group()],s)
+ return s.replace('source_recursorHistoryState','source_containerRecursorHistoryState').replace('source_generatedRecursorHistory','source_containerGeneratedHistory').replace('source_historyState','source_containerHistoryState')
+def write(n,s,ths):
+ p=r/(n+'.ml');assert not p.exists();s+='\nlet '+n+'_theorems=[\n'+';\n'.join(' "'+th+'",'+th for th in ths)+'];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith("Nonclosed theorem "^name);\n Printf.printf "[SOURCE CONTAINER HISTORY PRESERVATION VERIFIED] %s\\n%!" name)'+n+'_theorems;;\n';p.write_text(s)
+s=(r/'source_history_static_state.ml').read_text();s=s[s.index('let SOURCE_HISTORY_STATIC ='):s.index('let SOURCE_HISTORY_STATIC_REC_HEAD')];write('source_container_history_static_bridge','(* The static checker contract is unchanged; only exact recursor history is narrowed. *)\nopen Con_leche;;\nopen Source_history_static_state;;\nopen Source_container_history_state;;\n'+change(s),['SOURCE_CONTAINER_HISTORY_STATIC','SOURCE_CONTAINER_HISTORY_FROM_STATIC'])
+s=(r/'source_history_stored_fold.ml').read_text();s=s[:s.index('let source_history_stored_fold_theorems')];write('source_container_history_stored_fold',change(s),['SOURCE_CONTAINER_HISTORY_STORED_RECS'])
+s=(r/'source_history_basis_records.ml').read_text();a=s.index('let SOURCE_BASIS_RETAINED_NAMES');b=s.index('let SOURCE_RECURSOR_HISTORY_BASIS');s=s[:a]+'open Source_history_basis_records;;\n'+s[b:s.index('let source_history_basis_records_theorems')];write('source_container_history_basis_records',change(s).replace('open Source_container_history_basis_records;;','open Source_history_basis_records;;'),['SOURCE_CONTAINER_RECURSOR_HISTORY_BASIS'])
+s=(r/'source_history_basis_state.ml').read_text();s=s[:s.index('let source_history_basis_state_theorems')];write('source_container_history_basis_state',change(s),['SOURCE_CONTAINER_HISTORY_STATE_BASIS','SOURCE_CONTAINER_HISTORY_STATE_QUOTIENT','SOURCE_CONTAINER_HISTORY_STATE_PINNED_INDUCTIVE'])
+print('STAGED four native-safe static/store/basis preservation sources; no proof verdict')

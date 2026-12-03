@@ -1,0 +1,51 @@
+{
+  "recorded_utc": "2026-12-02T01:20:33.329898+00:00",
+  "scope": "Exact raw generator correspondence drafts; no proof success or completion claimed.",
+  "previous_map": "verification/logs/hol-parser-native-block02-closed-20261202.json",
+  "previous_map_sha256": "cfadd1c2ab10c19362e3f099b71a2d3f860818c1431942164d9ca5440914b20c",
+  "drafts": [
+    {
+      "cohort": "projection-substitution-chain",
+      "source": "hol-light/source_projection_substitution_chain.ml",
+      "source_sha256": "bc2b09dec61b1106d60f0d6a172582e91985d7a8894ae3f78e009ae5fa86ae48",
+      "state": "syntax-compiled; unproved",
+      "preflight": "passed"
+    },
+    {
+      "cohort": "projection-generator-prefix",
+      "source": "hol-light/source_projection_generator_prefix.ml",
+      "source_sha256": "460403a66e364075f466bb96753422881ef15d0f64ab9fcc2719ea54595e3554",
+      "state": "syntax-compiled; unproved",
+      "preflight": "passed"
+    },
+    {
+      "cohort": "projection-raw-bodies",
+      "source": "hol-light/source_projection_raw_bodies.ml",
+      "source_sha256": "c7ebe55a5f4ea4a61bcd5c0be3eec114fc5af6e85dd4e4f23899ade219c3a77f",
+      "state": "syntax-compiled; unproved",
+      "preflight": "requires predecessor proof seals"
+    },
+    {
+      "cohort": "projection-raw-reading",
+      "source": "hol-light/source_projection_raw_reading.ml",
+      "source_sha256": "9b7ef374c83aa88545bf726d23226815e124ba1e39cb39b31d2bc3c68e0b2f7f",
+      "state": "syntax-compiled; unproved",
+      "preflight": "requires predecessor proof seals"
+    },
+    {
+      "cohort": "projection-used-prefix",
+      "source": "hol-light/source_projection_used_prefix.ml",
+      "source_sha256": "2a09151e98508ca38cb443962612157d19c70df8825be88fadf9f8a584d972d3",
+      "state": "syntax-compiled; unproved",
+      "preflight": "passed"
+    }
+  ],
+  "planned_connection": "Actual selected body prefix -> raw lifted substitution -> exact raw interpretation/grading; actual used-later guards then transport from typed witness values across ignored slots. This handles erased carriers without assuming all projected pt values are typed.",
+  "root_level_reuse": {
+    "source": "hol-light/source_recorded_major_levels.ml",
+    "theorem": "SOURCE_FORMER_ENTRY_LEVEL_IDENTITY",
+    "source_sha256": "c6f72dfbed55f7cc865865a31d9acf8e9cdb5497a3dffbe323ed5a291a3eded0",
+    "next": "Extract actual former metadata and combine with sealed SOURCE_CONTAINER_HISTORY_RECORDED_LFP_HEADER; do not duplicate the generic level lemma."
+  },
+  "next": "After Forward induction/coverage actual-clear, check substitution-chain and generator-prefix first, then block03. All unchanged one-child/resource guards."
+}

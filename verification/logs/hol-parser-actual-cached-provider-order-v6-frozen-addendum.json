@@ -1,0 +1,83 @@
+{
+  "status": "SOURCE-ONLY order; no compiled-global or runtime admission claim",
+  "created_utc": "2026-12-02T18:16:12.558720+00:00",
+  "base_plans": [
+    {
+      "path": "verification/logs/hol-parser-actual-cached-provider-order-v6.json",
+      "sha256": "abfdec99cba7c602674e6f9c37f2739a6c2901c363bddae9179d0574e44f33d8"
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-provider-order-v6-bytes-addendum.json",
+      "sha256": "030b78ce503261b945c5ea328e88dbe7a79809eb13f73e1dfff02a7b53fe4868"
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-provider-order-v6-collection-addendum.json",
+      "sha256": "dfbf11ff6651779163e1870c32d8c2debd05554a4ed18c2697f717f5a618bba5"
+    }
+  ],
+  "archive": {
+    "path": "verification/logs/hol-parser-indexed-frozen-commit-drafts-v1.json",
+    "sha256": "613c3ccffd6179f6e3949040c73db628c465435f13f97734b6b9ab0c1687d8ee"
+  },
+  "archived_draft_count": 391,
+  "combined_source_provider_count": 2952,
+  "ordered_additional_providers": [
+    {
+      "module": "Source_indexed_worker_twins",
+      "path": "hol-light/source_indexed_worker_twins.ml",
+      "sha256": "36b5a9a065779131e1f198bdb1c0e684291f3b8f065dcdbb9f41583ff3d9bc41",
+      "opens": [
+        "Con_leche",
+        "Source_indexed_env",
+        "Source_table_records"
+      ],
+      "provider_kind": "uncompiled immutable draft"
+    },
+    {
+      "module": "Source_indexed_frozen_slots",
+      "path": "hol-light/source_indexed_frozen_slots.ml",
+      "sha256": "9588c6c7a185fadebcf11a93f4117a389abac08a11af487d5cff59b6223e6140",
+      "opens": [
+        "Con_leche",
+        "Source_indexed_env",
+        "Source_indexed_worker_twins",
+        "Source_table_records",
+        "Source_block_shape",
+        "Source_nest_syntax"
+      ],
+      "provider_kind": "uncompiled immutable draft"
+    },
+    {
+      "module": "Source_indexed_frozen_commit",
+      "path": "hol-light/source_indexed_frozen_commit.ml",
+      "sha256": "9f923e678055c6b15c1d4e9ec8677b655ca2f6c93e602ed4afedc02b072eace9",
+      "opens": [
+        "Con_leche",
+        "Source_indexed_env",
+        "Source_indexed_worker_twins",
+        "Source_indexed_frozen_slots",
+        "Source_table_records",
+        "Source_nest_syntax"
+      ],
+      "provider_kind": "uncompiled immutable draft"
+    },
+    {
+      "module": "Source_indexed_frozen_builder",
+      "path": "hol-light/source_indexed_frozen_builder.ml",
+      "sha256": "5fdf5a83abdd30a9d68005ddd4c64268017232e98af6f6b8586099cfa674cc00",
+      "opens": [
+        "Con_leche",
+        "Source_indexed_frozen_slots",
+        "Source_indexed_frozen_commit",
+        "Source_indexed_worker_twins"
+      ],
+      "provider_kind": "uncompiled immutable draft"
+    }
+  ],
+  "additional_existing_provider_count": 0,
+  "admission_obligations": [
+    "Authenticate source/CMO/CMI, required globals, self/import CRC and quotation-time bindings separately before compilation/replay.",
+    "The native accepted baseline does not imply this entire source catalog is restored.",
+    "Exact cached declaration TwinOut congruence, executed goodB/commit provenance and final semantic consumer remain pending."
+  ]
+}

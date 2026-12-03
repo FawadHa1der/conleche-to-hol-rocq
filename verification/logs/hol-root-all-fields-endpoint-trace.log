@@ -1,0 +1,84 @@
+[ROOT ALL FIELDS TARGET] elapsed=2.75 peakKiB=304840 minAvailableKiB=5849108
+0..0..1..solved at 4
+[ROOT FIELDS MISSING result]
+owner = 0 /\
+st_mem S (spine_apps S (EL (FST q) fields) args)
+(st_app S
+ (X
+ (source_storedClassMember (APPEND blocks [D]) g rd
+ (source_callRecursor rd (FST (SND q)))))
+(source_classPoint S (source_storedClassData (APPEND blocks [D]) g rd)
+ (source_storedClassLevels (APPEND blocks [D]) g rd phi)
+ (source_storedClassMember (APPEND blocks [D]) g rd)
+ (source_callRecursor rd (FST (SND q)))
+(MAP
+ (\a.
+      interp S cval normalEnv
+      (source_readAt
+       ((LENGTH (source_genPrefix g) + LENGTH fields) + LENGTH args)
+      a)
+      phi
+      (source_consValues args
+      (source_consValues fields (source_consValues prefix baseRho))))
+indices))) \/
+source_posDepth forest rows 0 < source_posDepth forest rows owner /\
+(exists frame.
+     source_posAmbientNodeAdmissible S cval normalEnv phi rootPhi ctx base
+     blocks
+     D
+     rows
+     initial
+     (LENGTH (source_genPrefix g))
+     (source_consValues prefix baseRho)
+     owner
+     (c_nestAddOwn (st_core S) G 0 (source_lfpWidth D)
+      (source_lfpIndexSpace S D rootPhi initial)
+     X)
+     frame /\
+     st_mem S (spine_apps S (EL (FST q) fields) args)
+     (st_app S
+      (source_lfpCarrier S (source_posDatum blocks D rows owner)
+       (source_posAmbientLevels blocks D rows phi rootPhi owner)
+       frame
+      (source_storedClassMember (APPEND blocks [D]) g rd
+      (source_callRecursor rd (FST (SND q)))))
+     (source_classPoint S (source_storedClassData (APPEND blocks [D]) g rd)
+      (source_storedClassLevels (APPEND blocks [D]) g rd phi)
+      (source_storedClassMember (APPEND blocks [D]) g rd)
+      (source_callRecursor rd (FST (SND q)))
+     (MAP
+      (\a.
+           interp S cval normalEnv
+           (source_readAt
+            ((LENGTH (source_genPrefix g) + LENGTH fields) + LENGTH args)
+           a)
+           phi
+           (source_consValues args
+           (source_consValues fields (source_consValues prefix baseRho))))
+     indices))))
+[FORWARD ROOT FIELDS FAIL] Dynlink.Error (Dynlink.Library's_module_initializers_failed "Failure(\"tryfind\")")
+Raised at Stdlib.failwith in file "stdlib.ml", line 29, characters 17-33
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from Source_fitted_root_all_fields_predecessor.SOURCE_FITTED_ROOT_ALL_FIELDS_PREDECESSOR in file "/tmp/conleche-fitted-root-all-fields-predecessor-debug/source_fitted_root_all_fields_predecessor.ml", lines 23-292, characters 48-1
+Called from Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", line 167, characters 16-25
+Re-raised at Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", lines 169-171, characters 6-39
+Called from Dynlink_common.Make.load.(fun) in file "otherlibs/dynlink/dynlink_common.ml", line 356, characters 11-54
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Stdlib__Fun.protect in file "fun.ml", line 34, characters 8-15
+Re-raised at Stdlib__Fun.protect in file "fun.ml", line 39, characters 6-52
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Forward_root_fields_server.loop in file "/tmp/conleche-field-debug/forward_root_fields_server.ml", line 15, characters 20-98
+
+[FORWARD ROOT FIELDS READY]

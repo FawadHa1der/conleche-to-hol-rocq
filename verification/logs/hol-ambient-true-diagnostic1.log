@@ -1,0 +1,671 @@
+[FORWARD FOREST TARGETS] Source_positivity_ambient_root_carrier Source_positivity_ambient_values Source_positivity_expansion_inherited_carrier Source_positivity_ambient_true_admissible elapsed=9.1 peakKiB=245220
+0..0..1..solved at 4
+0..0..1..2..5..solved at 11
+0..0..1..2..5..solved at 11
+0..0..1..solved at 4
+[SOURCE POSITIVITY AMBIENT ROOT CARRIER VERIFIED] SOURCE_POS_AMBIENT_ROOT_CARRIER
+0..0..1..solved at 4
+0..0..1..solved at 4
+0..0..solved at 2
+0..0..0..1..3..9..20..33..solved at 41
+[SOURCE POSITIVITY AMBIENT VALUES VERIFIED] SOURCE_POS_AMBIENT_LEVELS_NONROOT
+[SOURCE POSITIVITY AMBIENT VALUES VERIFIED] SOURCE_POS_AMBIENT_ADMISSIBLE_VALUES_MONO
+[SOURCE POSITIVITY AMBIENT VALUES VERIFIED] SOURCE_POS_AMBIENT_NODE_ADMISSIBLE_MONO
+0..0..solved at 2
+0..0..solved at 2
+0..0..1..3..5..13..solved at 24
+0..0..0..3..solved at 10
+0..0..1..solved at 4
+0..0..1..solved at 4
+0..0..2..4..solved at 8
+0..0..2..4..solved at 8
+0..0..2..4..solved at 8
+0..0..2..4..solved at 8
+[SOURCE POSITIVITY EXPANSION INHERITED CARRIER VERIFIED] SOURCE_POS_EXPANSION_INHERITED_CARRIER
+0..0..2..solved at 6
+0..0..2..solved at 6
+0..0..solved at 2
+0..0..solved at 2
+0..0..solved at 2
+[AMBIENT TRUE HOLE]
+
+  0 [`SetTheory S`]
+  1 [`GradedEnvModel S env cval`]
+  2 [`source_envScoped env`]
+  3 [`forall k. source_callsSound S cval env phi (source_pureKnot mode k)`]
+  4 [`source_lfpFormerRecords S env cval (APPEND blocks [current])`]
+  5 [`source_lfpStoredRecords S env cval blocks`]
+  6 [`source_posExpansionScope env blocks (source_ctxNames ctx)`]
+  7 [`source_lfpCtorSyntaxCoverage env blocks`]
+  8 [`source_lfpCtorReturnGuardCoverage env blocks`]
+  9 [`source_lfpCtorResultCoverage env blocks`]
+ 10 [`ALL (source_posPositiveContainerKey ctx) (source_posForest roots)`]
+ 11 [`source_lfpTableShape current`]
+ 12 [`source_lfpConstructorCoverage S env blocks`]
+ 13 [`source_lfpShapeCoverage blocks`]
+ 14 [`source_lfpNameCoverage env cval blocks`]
+ 15 [`source_ctxFind ctx = Env_find env`]
+ 16 [`source_lfpNames current = source_ctxNames ctx`]
+ 17 [`LENGTH base = source_hiAt ctx 0`]
+ 18 [`source_posBoundCertifiedForest (source_core mode) env ctx tbl base
+      roots`]
+ 19 [`ALL (source_posLeafKey ctx) (source_posForest roots)`]
+ 20 [`ALL (\e. source_bvarBound e = 0) (source_ctxParams ctx)`]
+ 21 [`GSat S cval env (source_variableContext base) phi
+      (source_lfpFrame S current rootPhi params
+      (source_lfpCarrier S current rootPhi params))`]
+ 22 [`true`]
+ 23 [`true`]
+ 24 [`b < 1 + LENGTH (source_posForest roots)`]
+ 25 [`forall owner m idx y.
+          owner < 1 + LENGTH (source_posForest roots) /\
+          source_posDepth roots (source_posAnnotateForest roots 1 0) owner <
+          source_posDepth roots (source_posAnnotateForest roots 1 0) b /\
+          m <
+          source_lfpWidth
+          (source_posDatum blocks current
+           (source_posAnnotateForest roots 1 0)
+          owner) /\
+          st_mem S idx
+          (source_lfpIndexSpace S
+           (source_posDatum blocks current
+            (source_posAnnotateForest roots 1 0)
+           owner)
+           (source_posAmbientLevels blocks current
+            (source_posAnnotateForest roots 1 0)
+            phi
+            rootPhi
+           owner)
+           (source_posTrueFrame S cval env phi ctx
+            (source_posAnnotateForest roots 1 0)
+            params
+            dt
+            target
+           owner)
+          m) /\
+          st_mem S y
+          (st_app S
+           (source_lfpCarrier S
+            (source_posDatum blocks current
+             (source_posAnnotateForest roots 1 0)
+            owner)
+            (source_posAmbientLevels blocks current
+             (source_posAnnotateForest roots 1 0)
+             phi
+             rootPhi
+            owner)
+            (source_posTrueFrame S cval env phi ctx
+             (source_posAnnotateForest roots 1 0)
+             params
+             dt
+             target
+            owner)
+           m)
+          idx)
+          ==> G owner m idx y`]
+ 26 [`rows = source_posAnnotateForest roots 1 0`]
+ 27 [`source_posReadback S cval env phi ctx [] dt target =
+      source_lfpFrame S current rootPhi params
+      (source_lfpCarrier S current rootPhi params)`]
+ 28 [`~(b = 0)`]
+ 29 [`1 <= b`]
+ 30 [`MEM (source_posIndexedNode rows b) (source_posForest roots)`]
+ 31 [`MEM
+      (source_storedDatum (APPEND blocks [current])
+      (source_keyName
+      (source_posKey
+      (source_posIndexedNode (source_posAnnotateForest roots 1 0) b))))
+      blocks`]
+ 32 [`source_lfpFormerRecord S
+      (source_storedDatum (APPEND blocks [current])
+      (source_keyName
+      (source_posKey
+      (source_posIndexedNode (source_posAnnotateForest roots 1 0) b))))
+      env
+      cval`]
+ 33 [`forall name.
+          MEM name
+          (MAP FST
+          (source_posGroup
+          (source_posIndexedNode (source_posAnnotateForest roots 1 0) b))) <=>
+          MEM name
+          (source_lfpNames
+          (source_storedDatum (APPEND blocks [current])
+          (source_keyName
+          (source_posKey
+          (source_posIndexedNode (source_posAnnotateForest roots 1 0) b)))))`]
+ 34 [`source_nestStackClosed
+      (source_posAnc
+      (source_posIndexedNode (source_posAnnotateForest roots 1 0) b))`]
+ 35 [`GSat S cval env
+      (source_variableContext
+      (source_posStackVariables ctx
+       (source_posAnc
+       (source_posIndexedNode (source_posAnnotateForest roots 1 0) b))
+      base))
+      phi
+      (source_posReadback S cval env phi ctx
+       (source_posAnc
+       (source_posIndexedNode (source_posAnnotateForest roots 1 0) b))
+       dt
+      target)`]
+ 36 [`source_lfpKeyContextAt S
+      (source_storedDatum (APPEND blocks [current])
+      (source_keyName
+      (source_posKey
+      (source_posIndexedNode (source_posAnnotateForest roots 1 0) b))))
+      env
+      cval
+      phi
+      (source_keyLevels
+      (source_posKey
+      (source_posIndexedNode (source_posAnnotateForest roots 1 0) b)))
+      (source_keyArgs
+      (source_posKey
+      (source_posIndexedNode (source_posAnnotateForest roots 1 0) b)))
+      (source_hiAt ctx
+      (LENGTH
+      (source_posAnc
+      (source_posIndexedNode (source_posAnnotateForest roots 1 0) b))))
+      (source_posStackVariables ctx
+       (source_posAnc
+       (source_posIndexedNode (source_posAnnotateForest roots 1 0) b))
+      base)
+      (source_posReadback S cval env phi ctx
+       (source_posAnc
+       (source_posIndexedNode (source_posAnnotateForest roots 1 0) b))
+       dt
+      target)`]
+ 37 [`source_nestHoleAt ctx
+      (source_posAnc
+      (source_posIndexedNode (source_posAnnotateForest roots 1 0) b))
+      slot =
+      SOME h`]
+ 38 [`slot < source_hiAt ctx 0`]
+ 39 [`source_lfpWidth current = source_lfpMembers current`]
+ 40 [`source_lfpMember current (source_keyName (source_holeKey h)) <
+      source_lfpWidth current`]
+
+`source_lfpHoleAdmissible S current rootPhi params 0
+ (source_lfpMember current (source_keyName (source_holeKey h)))
+ G
+ (source_lfpHole S current rootPhi params
+  (source_lfpCarrier S current rootPhi params)
+ (source_lfpMember current (source_keyName (source_holeKey h))))`
+[AMBIENT TRUE IH]
+
+  0 [`SetTheory S`]
+  1 [`GradedEnvModel S env cval`]
+  2 [`source_envScoped env`]
+  3 [`forall k. source_callsSound S cval env phi (source_pureKnot mode k)`]
+  4 [`source_lfpFormerRecords S env cval (APPEND blocks [current])`]
+  5 [`source_lfpStoredRecords S env cval blocks`]
+  6 [`source_posExpansionScope env blocks (source_ctxNames ctx)`]
+  7 [`source_lfpCtorSyntaxCoverage env blocks`]
+  8 [`source_lfpCtorReturnGuardCoverage env blocks`]
+  9 [`source_lfpCtorResultCoverage env blocks`]
+ 10 [`ALL (source_posPositiveContainerKey ctx) (source_posForest roots)`]
+ 11 [`source_lfpTableShape current`]
+ 12 [`source_lfpConstructorCoverage S env blocks`]
+ 13 [`source_lfpShapeCoverage blocks`]
+ 14 [`source_lfpNameCoverage env cval blocks`]
+ 15 [`source_ctxFind ctx = Env_find env`]
+ 16 [`source_lfpNames current = source_ctxNames ctx`]
+ 17 [`LENGTH base = source_hiAt ctx 0`]
+ 18 [`source_posBoundCertifiedForest (source_core mode) env ctx tbl base
+      roots`]
+ 19 [`ALL (source_posLeafKey ctx) (source_posForest roots)`]
+ 20 [`ALL (\e. source_bvarBound e = 0) (source_ctxParams ctx)`]
+ 21 [`GSat S cval env (source_variableContext base) phi
+      (source_lfpFrame S current rootPhi params
+      (source_lfpCarrier S current rootPhi params))`]
+ 22 [`true`]
+ 23 [`true`]
+ 24 [`b < 1 + LENGTH (source_posForest roots)`]
+ 25 [`forall owner m idx y.
+          owner < 1 + LENGTH (source_posForest roots) /\
+          source_posDepth roots (source_posAnnotateForest roots 1 0) owner <
+          source_posDepth roots (source_posAnnotateForest roots 1 0) b /\
+          m <
+          source_lfpWidth
+          (source_posDatum blocks current
+           (source_posAnnotateForest roots 1 0)
+          owner) /\
+          st_mem S idx
+          (source_lfpIndexSpace S
+           (source_posDatum blocks current
+            (source_posAnnotateForest roots 1 0)
+           owner)
+           (source_posAmbientLevels blocks current
+            (source_posAnnotateForest roots 1 0)
+            phi
+            rootPhi
+           owner)
+           (source_posTrueFrame S cval env phi ctx
+            (source_posAnnotateForest roots 1 0)
+            params
+            dt
+            target
+           owner)
+          m) /\
+          st_mem S y
+          (st_app S
+           (source_lfpCarrier S
+            (source_posDatum blocks current
+             (source_posAnnotateForest roots 1 0)
+            owner)
+            (source_posAmbientLevels blocks current
+             (source_posAnnotateForest roots 1 0)
+             phi
+             rootPhi
+            owner)
+            (source_posTrueFrame S cval env phi ctx
+             (source_posAnnotateForest roots 1 0)
+             params
+             dt
+             target
+            owner)
+           m)
+          idx)
+          ==> G owner m idx y`]
+ 26 [`rows = source_posAnnotateForest roots 1 0`]
+ 27 [`source_posReadback S cval env phi ctx [] dt target =
+      source_lfpFrame S current rootPhi params
+      (source_lfpCarrier S current rootPhi params)`]
+ 28 [`~(b = 0)`]
+ 29 [`1 <= b`]
+ 30 [`MEM (source_posIndexedNode rows b) (source_posForest roots)`]
+ 31 [`MEM
+      (source_storedDatum (APPEND blocks [current])
+      (source_keyName
+      (source_posKey
+      (source_posIndexedNode (source_posAnnotateForest roots 1 0) b))))
+      blocks`]
+ 32 [`source_lfpFormerRecord S
+      (source_storedDatum (APPEND blocks [current])
+      (source_keyName
+      (source_posKey
+      (source_posIndexedNode (source_posAnnotateForest roots 1 0) b))))
+      env
+      cval`]
+ 33 [`forall name.
+          MEM name
+          (MAP FST
+          (source_posGroup
+          (source_posIndexedNode (source_posAnnotateForest roots 1 0) b))) <=>
+          MEM name
+          (source_lfpNames
+          (source_storedDatum (APPEND blocks [current])
+          (source_keyName
+          (source_posKey
+          (source_posIndexedNode (source_posAnnotateForest roots 1 0) b)))))`]
+ 34 [`source_nestStackClosed
+      (source_posAnc
+      (source_posIndexedNode (source_posAnnotateForest roots 1 0) b))`]
+ 35 [`GSat S cval env
+      (source_variableContext
+      (source_posStackVariables ctx
+       (source_posAnc
+       (source_posIndexedNode (source_posAnnotateForest roots 1 0) b))
+      base))
+      phi
+      (source_posReadback S cval env phi ctx
+       (source_posAnc
+       (source_posIndexedNode (source_posAnnotateForest roots 1 0) b))
+       dt
+      target)`]
+ 36 [`source_lfpKeyContextAt S
+      (source_storedDatum (APPEND blocks [current])
+      (source_keyName
+      (source_posKey
+      (source_posIndexedNode (source_posAnnotateForest roots 1 0) b))))
+      env
+      cval
+      phi
+      (source_keyLevels
+      (source_posKey
+      (source_posIndexedNode (source_posAnnotateForest roots 1 0) b)))
+      (source_keyArgs
+      (source_posKey
+      (source_posIndexedNode (source_posAnnotateForest roots 1 0) b)))
+      (source_hiAt ctx
+      (LENGTH
+      (source_posAnc
+      (source_posIndexedNode (source_posAnnotateForest roots 1 0) b))))
+      (source_posStackVariables ctx
+       (source_posAnc
+       (source_posIndexedNode (source_posAnnotateForest roots 1 0) b))
+      base)
+      (source_posReadback S cval env phi ctx
+       (source_posAnc
+       (source_posIndexedNode (source_posAnnotateForest roots 1 0) b))
+       dt
+      target)`]
+ 37 [`source_nestHoleAt ctx
+      (source_posAnc
+      (source_posIndexedNode (source_posAnnotateForest roots 1 0) b))
+      slot =
+      SOME h`]
+ 38 [`slot < source_hiAt ctx 0`]
+ 39 [`source_lfpWidth current = source_lfpMembers current`]
+ 40 [`source_lfpMember current (source_keyName (source_holeKey h)) <
+      source_lfpWidth current`]
+ 41 [`st_mem S idx
+      (source_lfpIndexSpace S current rootPhi params
+      (source_lfpMember current (source_keyName (source_holeKey h))))`]
+ 42 [`st_mem S y
+      (st_app S
+       (source_lfpCarrier S current rootPhi params
+       (source_lfpMember current (source_keyName (source_holeKey h))))
+      idx)`]
+
+`G 0 (source_lfpMember current (source_keyName (source_holeKey h))) idx y`
+0..0..2..4..8..solved at 13
+0..0..3..9..24..49..solved at 55
+0..0..3..6..14..32..61..102..170..solved at 200
+0..0..2..10..solved at 26
+[AMBIENT TRUE HOLE]
+
+  0 [`SetTheory S`]
+  1 [`GradedEnvModel S env cval`]
+  2 [`source_envScoped env`]
+  3 [`forall k. source_callsSound S cval env phi (source_pureKnot mode k)`]
+  4 [`source_lfpFormerRecords S env cval (APPEND blocks [current])`]
+  5 [`source_lfpStoredRecords S env cval blocks`]
+  6 [`source_posExpansionScope env blocks (source_ctxNames ctx)`]
+  7 [`source_lfpCtorSyntaxCoverage env blocks`]
+  8 [`source_lfpCtorReturnGuardCoverage env blocks`]
+  9 [`source_lfpCtorResultCoverage env blocks`]
+ 10 [`ALL (source_posPositiveContainerKey ctx) (source_posForest roots)`]
+ 11 [`source_lfpTableShape current`]
+ 12 [`source_lfpConstructorCoverage S env blocks`]
+ 13 [`source_lfpShapeCoverage blocks`]
+ 14 [`source_lfpNameCoverage env cval blocks`]
+ 15 [`source_ctxFind ctx = Env_find env`]
+ 16 [`source_lfpNames current = source_ctxNames ctx`]
+ 17 [`LENGTH base = source_hiAt ctx 0`]
+ 18 [`source_posBoundCertifiedForest (source_core mode) env ctx tbl base
+      roots`]
+ 19 [`ALL (source_posLeafKey ctx) (source_posForest roots)`]
+ 20 [`ALL (\e. source_bvarBound e = 0) (source_ctxParams ctx)`]
+ 21 [`GSat S cval env (source_variableContext base) phi
+      (source_lfpFrame S current rootPhi params
+      (source_lfpCarrier S current rootPhi params))`]
+ 22 [`true`]
+ 23 [`true`]
+ 24 [`b < 1 + LENGTH (source_posForest roots)`]
+ 25 [`forall owner m idx y.
+          owner < 1 + LENGTH (source_posForest roots) /\
+          source_posDepth roots (source_posAnnotateForest roots 1 0) owner <
+          source_posDepth roots (source_posAnnotateForest roots 1 0) b /\
+          m <
+          source_lfpWidth
+          (source_posDatum blocks current
+           (source_posAnnotateForest roots 1 0)
+          owner) /\
+          st_mem S idx
+          (source_lfpIndexSpace S
+           (source_posDatum blocks current
+            (source_posAnnotateForest roots 1 0)
+           owner)
+           (source_posAmbientLevels blocks current
+            (source_posAnnotateForest roots 1 0)
+            phi
+            rootPhi
+           owner)
+           (source_posTrueFrame S cval env phi ctx
+            (source_posAnnotateForest roots 1 0)
+            params
+            dt
+            target
+           owner)
+          m) /\
+          st_mem S y
+          (st_app S
+           (source_lfpCarrier S
+            (source_posDatum blocks current
+             (source_posAnnotateForest roots 1 0)
+            owner)
+            (source_posAmbientLevels blocks current
+             (source_posAnnotateForest roots 1 0)
+             phi
+             rootPhi
+            owner)
+            (source_posTrueFrame S cval env phi ctx
+             (source_posAnnotateForest roots 1 0)
+             params
+             dt
+             target
+            owner)
+           m)
+          idx)
+          ==> G owner m idx y`]
+ 26 [`rows = source_posAnnotateForest roots 1 0`]
+ 27 [`source_posReadback S cval env phi ctx [] dt target =
+      source_lfpFrame S current rootPhi params
+      (source_lfpCarrier S current rootPhi params)`]
+ 28 [`~(b = 0)`]
+ 29 [`1 <= b`]
+ 30 [`MEM (source_posIndexedNode rows b) (source_posForest roots)`]
+ 31 [`MEM
+      (source_storedDatum (APPEND blocks [current])
+      (source_keyName
+      (source_posKey
+      (source_posIndexedNode (source_posAnnotateForest roots 1 0) b))))
+      blocks`]
+ 32 [`source_lfpFormerRecord S
+      (source_storedDatum (APPEND blocks [current])
+      (source_keyName
+      (source_posKey
+      (source_posIndexedNode (source_posAnnotateForest roots 1 0) b))))
+      env
+      cval`]
+ 33 [`forall name.
+          MEM name
+          (MAP FST
+          (source_posGroup
+          (source_posIndexedNode (source_posAnnotateForest roots 1 0) b))) <=>
+          MEM name
+          (source_lfpNames
+          (source_storedDatum (APPEND blocks [current])
+          (source_keyName
+          (source_posKey
+          (source_posIndexedNode (source_posAnnotateForest roots 1 0) b)))))`]
+ 34 [`source_nestStackClosed
+      (source_posAnc
+      (source_posIndexedNode (source_posAnnotateForest roots 1 0) b))`]
+ 35 [`GSat S cval env
+      (source_variableContext
+      (source_posStackVariables ctx
+       (source_posAnc
+       (source_posIndexedNode (source_posAnnotateForest roots 1 0) b))
+      base))
+      phi
+      (source_posReadback S cval env phi ctx
+       (source_posAnc
+       (source_posIndexedNode (source_posAnnotateForest roots 1 0) b))
+       dt
+      target)`]
+ 36 [`source_lfpKeyContextAt S
+      (source_storedDatum (APPEND blocks [current])
+      (source_keyName
+      (source_posKey
+      (source_posIndexedNode (source_posAnnotateForest roots 1 0) b))))
+      env
+      cval
+      phi
+      (source_keyLevels
+      (source_posKey
+      (source_posIndexedNode (source_posAnnotateForest roots 1 0) b)))
+      (source_keyArgs
+      (source_posKey
+      (source_posIndexedNode (source_posAnnotateForest roots 1 0) b)))
+      (source_hiAt ctx
+      (LENGTH
+      (source_posAnc
+      (source_posIndexedNode (source_posAnnotateForest roots 1 0) b))))
+      (source_posStackVariables ctx
+       (source_posAnc
+       (source_posIndexedNode (source_posAnnotateForest roots 1 0) b))
+      base)
+      (source_posReadback S cval env phi ctx
+       (source_posAnc
+       (source_posIndexedNode (source_posAnnotateForest roots 1 0) b))
+       dt
+      target)`]
+ 37 [`source_nestHoleAt ctx
+      (source_posAnc
+      (source_posIndexedNode (source_posAnnotateForest roots 1 0) b))
+      slot =
+      SOME h`]
+ 38 [`~(slot < source_hiAt ctx 0)`]
+ 39 [`source_hiAt ctx 0 + slot - source_hiAt ctx 0 = slot`]
+ 40 [`source_nthOption
+      (REVERSE (source_posAnc (source_posIndexedNode rows b)))
+      (slot - source_hiAt ctx 0) =
+      SOME h`]
+ 41 [`source_posOwnerOrigin roots ctx (source_posAnnotateForest roots 1 0) b
+      (slot - source_hiAt ctx 0)
+      (source_posOwner (source_posAnnotateForest roots 1 0) b
+      (slot - source_hiAt ctx 0))`]
+ 42 [`source_lfpMember
+      (source_posDatum blocks current (source_posAnnotateForest roots 1 0)
+      (source_posOwner (source_posAnnotateForest roots 1 0) b
+      (slot - source_hiAt ctx 0)))
+      (source_keyName (source_holeKey h)) <
+      source_lfpWidth
+      (source_posDatum blocks current (source_posAnnotateForest roots 1 0)
+      (source_posOwner (source_posAnnotateForest roots 1 0) b
+      (slot - source_hiAt ctx 0)))`]
+ 43 [`source_posReadback S cval env phi ctx
+      (source_posAnc
+      (source_posIndexedNode (source_posAnnotateForest roots 1 0) b))
+      dt
+      target
+      (source_hiAt ctx
+       (LENGTH
+       (source_posAnc
+       (source_posIndexedNode (source_posAnnotateForest roots 1 0) b))) -
+       1 -
+       slot) =
+      source_lfpHole S
+      (source_posDatum blocks current (source_posAnnotateForest roots 1 0)
+      (source_posOwner (source_posAnnotateForest roots 1 0) b
+      (slot - source_hiAt ctx 0)))
+      (source_posLevels blocks current (source_posAnnotateForest roots 1 0)
+       phi
+      (source_posOwner (source_posAnnotateForest roots 1 0) b
+      (slot - source_hiAt ctx 0)))
+      (source_posTrueFrame S cval env phi ctx
+       (source_posAnnotateForest roots 1 0)
+       params
+       dt
+       target
+      (source_posOwner (source_posAnnotateForest roots 1 0) b
+      (slot - source_hiAt ctx 0)))
+      (source_lfpCarrier S
+       (source_posDatum blocks current (source_posAnnotateForest roots 1 0)
+       (source_posOwner (source_posAnnotateForest roots 1 0) b
+       (slot - source_hiAt ctx 0)))
+       (source_posLevels blocks current (source_posAnnotateForest roots 1 0)
+        phi
+       (source_posOwner (source_posAnnotateForest roots 1 0) b
+       (slot - source_hiAt ctx 0)))
+      (source_posTrueFrame S cval env phi ctx
+       (source_posAnnotateForest roots 1 0)
+       params
+       dt
+       target
+      (source_posOwner (source_posAnnotateForest roots 1 0) b
+      (slot - source_hiAt ctx 0))))
+      (source_lfpMember
+       (source_posDatum blocks current (source_posAnnotateForest roots 1 0)
+       (source_posOwner (source_posAnnotateForest roots 1 0) b
+       (slot - source_hiAt ctx 0)))
+      (source_keyName (source_holeKey h)))`]
+ 44 [`~(source_posOwner rows b (slot - source_hiAt ctx 0) = 0)`]
+
+`source_lfpHoleAdmissible S
+ (source_posDatum blocks current (source_posAnnotateForest roots 1 0)
+ (source_posOwner (source_posAnnotateForest roots 1 0) b
+ (slot - source_hiAt ctx 0)))
+ (source_posAmbientLevels blocks current (source_posAnnotateForest roots 1 0)
+  phi
+  rootPhi
+ (source_posOwner (source_posAnnotateForest roots 1 0) b
+ (slot - source_hiAt ctx 0)))
+ (source_posTrueFrame S cval env phi ctx (source_posAnnotateForest roots 1 0)
+  params
+  dt
+  target
+ (source_posOwner (source_posAnnotateForest roots 1 0) b
+ (slot - source_hiAt ctx 0)))
+ (source_posOwner (source_posAnnotateForest roots 1 0) b
+ (slot - source_hiAt ctx 0))
+ (source_lfpMember
+  (source_posDatum blocks current (source_posAnnotateForest roots 1 0)
+  (source_posOwner (source_posAnnotateForest roots 1 0) b
+  (slot - source_hiAt ctx 0)))
+ (source_keyName (source_holeKey h)))
+ G
+ (source_lfpHole S
+  (source_posDatum blocks current (source_posAnnotateForest roots 1 0)
+  (source_posOwner (source_posAnnotateForest roots 1 0) b
+  (slot - source_hiAt ctx 0)))
+  (source_posLevels blocks current (source_posAnnotateForest roots 1 0) phi
+  (source_posOwner (source_posAnnotateForest roots 1 0) b
+  (slot - source_hiAt ctx 0)))
+  (source_posTrueFrame S cval env phi ctx
+   (source_posAnnotateForest roots 1 0)
+   params
+   dt
+   target
+  (source_posOwner (source_posAnnotateForest roots 1 0) b
+  (slot - source_hiAt ctx 0)))
+  (source_lfpCarrier S
+   (source_posDatum blocks current (source_posAnnotateForest roots 1 0)
+   (source_posOwner (source_posAnnotateForest roots 1 0) b
+   (slot - source_hiAt ctx 0)))
+   (source_posLevels blocks current (source_posAnnotateForest roots 1 0) phi
+   (source_posOwner (source_posAnnotateForest roots 1 0) b
+   (slot - source_hiAt ctx 0)))
+  (source_posTrueFrame S cval env phi ctx
+   (source_posAnnotateForest roots 1 0)
+   params
+   dt
+   target
+  (source_posOwner (source_posAnnotateForest roots 1 0) b
+  (slot - source_hiAt ctx 0))))
+ (source_lfpMember
+  (source_posDatum blocks current (source_posAnnotateForest roots 1 0)
+  (source_posOwner (source_posAnnotateForest roots 1 0) b
+  (slot - source_hiAt ctx 0)))
+ (source_keyName (source_holeKey h))))`
+[FORWARD FOREST FAIL] Dynlink.Error (Dynlink.Library's_module_initializers_failed "Failure(\"MATCH_MP_TAC: No match\")")
+Raised at Stdlib.failwith in file "stdlib.ml", line 29, characters 17-33
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from Source_positivity_ambient_true_admissible.SOURCE_POS_AMBIENT_TRUE_ADMISSIBLE in file "/tmp/conleche-field-debug/source_positivity_ambient_true_admissible.ml", lines 27-101, characters 41-114
+Called from Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", line 167, characters 16-25
+Re-raised at Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", lines 169-171, characters 6-39
+Called from Dynlink_common.Make.load.(fun) in file "otherlibs/dynlink/dynlink_common.ml", line 356, characters 11-54
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Stdlib__Fun.protect in file "fun.ml", line 34, characters 8-15
+Re-raised at Stdlib__Fun.protect in file "fun.ml", line 39, characters 6-52
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Forward_forest_server.loop in file "/tmp/conleche-field-debug/forward_forest_server.ml", line 15, characters 20-98
+
+[FORWARD FOREST READY]
+

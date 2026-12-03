@@ -1,0 +1,99 @@
+VALUES_HEAD_RESULT
+
+  0 [`forall t i S cval env phi rho.
+          (forall j.
+               j < n
+               ==> (exists entry. Env_findProj env t (i + j) = SOME entry))
+          ==> MAP (\a. interp S cval env a phi rho)
+              (source_projectionArguments t i n) =
+              source_projectionSpineValues S i n (rho 0) /\
+              ALL
+              (\a. ~source_hasFvar a /\ GradedDenoted S cval env a phi rho)
+              (source_projectionArguments t i n)`] (projection_values_ih)
+  1 [`forall j.
+          j < SUC n
+          ==> (exists entry. Env_findProj env t (i + j) = SOME entry)`]
+  2 [`exists entry. Env_findProj env t i = SOME entry`]
+
+`~source_hasFvar (source_structProjArgP t i) /\
+ GradedDenoted S cval env (source_structProjArgP t i) phi rho /\
+ interp S cval env (source_structProjArgP t i) phi rho =
+ st_field S (SUC i) (rho 0)
+ ==> MAP (\a. interp S cval env a phi rho)
+     (source_projectionArguments t i (SUC n)) =
+     source_projectionSpineValues S i (SUC n) (rho 0) /\
+     ALL (\a. ~source_hasFvar a /\ GradedDenoted S cval env a phi rho)
+     (source_projectionArguments t i (SUC n))`
+VALUES_IH_RESULT
+
+  0 [`forall t i S cval env phi rho.
+          (forall j.
+               j < n
+               ==> (exists entry. Env_findProj env t (i + j) = SOME entry))
+          ==> MAP (\a. interp S cval env a phi rho)
+              (source_projectionArguments t i n) =
+              source_projectionSpineValues S i n (rho 0) /\
+              ALL
+              (\a. ~source_hasFvar a /\ GradedDenoted S cval env a phi rho)
+              (source_projectionArguments t i n)`] (projection_values_ih)
+  1 [`forall j.
+          j < SUC n
+          ==> (exists entry. Env_findProj env t (i + j) = SOME entry)`]
+  2 [`exists entry. Env_findProj env t i = SOME entry`]
+  3 [`~source_hasFvar (source_structProjArgP t i)`]
+  4 [`GradedDenoted S cval env (source_structProjArgP t i) phi rho`]
+  5 [`interp S cval env (source_structProjArgP t i) phi rho =
+      st_field S (SUC i) (rho 0)`]
+  6 [`j < n`]
+
+`exists entry. Env_findProj env t (SUC (i + j)) = SOME entry`
+VALUES_IH_RESULT
+
+  0 [`forall t i S cval env phi rho.
+          (forall j.
+               j < n
+               ==> (exists entry. Env_findProj env t (i + j) = SOME entry))
+          ==> MAP (\a. interp S cval env a phi rho)
+              (source_projectionArguments t i n) =
+              source_projectionSpineValues S i n (rho 0) /\
+              ALL
+              (\a. ~source_hasFvar a /\ GradedDenoted S cval env a phi rho)
+              (source_projectionArguments t i n)`] (projection_values_ih)
+  1 [`forall j.
+          j < SUC n
+          ==> (exists entry. Env_findProj env t (i + j) = SOME entry)`]
+  2 [`exists entry. Env_findProj env t i = SOME entry`]
+  3 [`~source_hasFvar (source_structProjArgP t i)`]
+  4 [`GradedDenoted S cval env (source_structProjArgP t i) phi rho`]
+  5 [`interp S cval env (source_structProjArgP t i) phi rho =
+      st_field S (SUC i) (rho 0)`]
+
+`MAP (\a. interp S cval env a phi rho)
+ (source_projectionArguments t (SUC i) n) =
+ source_projectionSpineValues S (SUC i) n (rho 0) /\
+ ALL (\a. ~source_hasFvar a /\ GradedDenoted S cval env a phi rho)
+ (source_projectionArguments t (SUC i) n)
+ ==> MAP (\a. interp S cval env a phi rho)
+     (source_projectionArguments t i (SUC n)) =
+     source_projectionSpineValues S i (SUC n) (rho 0) /\
+     ALL (\a. ~source_hasFvar a /\ GradedDenoted S cval env a phi rho)
+     (source_projectionArguments t i (SUC n))`
+[DECODER TABLE TYPES DEBUG FAIL] Dynlink.Error (Dynlink.Library's_module_initializers_failed "Failure(\"STRIP_TAC\")")
+Raised at Stdlib.failwith in file "stdlib.ml", line 29, characters 17-33
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from Source_projection_generator_prefix.SOURCE_PROJECTION_ARGUMENTS_VALUES in file "/tmp/conleche-projection-generator-prefix-debug/source_projection_generator_prefix.ml", lines 54-73, characters 41-149
+Called from Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", line 167, characters 16-25
+Re-raised at Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", lines 169-171, characters 6-39
+Called from Dynlink_common.Make.load.(fun) in file "otherlibs/dynlink/dynlink_common.ml", line 356, characters 11-54
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Stdlib__Fun.protect in file "fun.ml", line 34, characters 8-15
+Re-raised at Stdlib__Fun.protect in file "fun.ml", line 39, characters 6-52
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Decoder_table_types_server.loop in file "/tmp/conleche-decoder-table-types/decoder_table_types_server.ml", line 15, characters 20-98
+
+[DECODER TABLE TYPES DEBUG READY]

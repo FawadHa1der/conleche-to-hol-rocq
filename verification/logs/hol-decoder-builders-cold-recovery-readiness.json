@@ -1,0 +1,32 @@
+{
+  "status": "read_only_recovery_preflight_passed_not_executed",
+  "recorded_utc": "2026-12-01T03:28:41.857472+00:00",
+  "artifacts": {
+    "verification/hol_decoder_builders_recovery_inventory.py": "ae8ed57c90356ef32aca18d770cf136a3246d020fbec324b1df810bd254baa4b",
+    "verification/hol_decoder_builders_cold_recovery.py": "b66af0b1c48472aea5ab500f96785ca1d49515d66b8159968566137f7069a9d7",
+    "verification/logs/hol-decoder-builders-cold-recovery-inventory.json": "e171ec053d9913d62038884dc2920eea802993fb4edc5268731f62ee82cd5cc0",
+    "verification/logs/hol-decoder-builders-cold-recovery-loader.ml": "da27cca35f6e2f638d6a2aa204b762228f3b6c6d0c263adc5bfcb2787884e992"
+  },
+  "checks": [
+    "1208 exact proof objects and their source/interface files verified",
+    "862 linked units pinned by exact kernel hash",
+    "Required-global dependency order verified for every object",
+    "Old 2084-unit inventory differs only by 14 obsolete server/loader units",
+    "Launcher syntax parsed; verification-only mode passed against 4806 pinned artifacts",
+    "Current Builders43093 identity and no-active-child condition verified; parent left running"
+  ],
+  "estimated_minutes": [
+    50,
+    65
+  ],
+  "observed_prior_stage_seconds": 2561.98,
+  "run_after_approved_restart": "python3 /work/port/verification/hol_decoder_builders_cold_recovery.py --run-after-approved-restart",
+  "limits": {
+    "seconds": 5400,
+    "rss_kib": 1048576,
+    "available_kib": 2097152
+  },
+  "snapshot_required": "Preserve the entire persistent container filesystem including /tmp and installed tools; preserve /work bind mount separately. No container writes remain pending from Parser.",
+  "post_recovery": "Fresh runtime queue/log/PID paths and new parent ID are recorded in a new receipt; only unsealed runners/preflights should be pointed to it. Expected inventory has the same 2070 proof/runtime-linked units plus 2 new control units (2072 total), rather than the old 14 control units (2084 total).",
+  "limitations": "Cold recovery itself has not run. Historical missing interface limitations persist. Final fresh original-name all-source integrated replay is still mandatory."
+}

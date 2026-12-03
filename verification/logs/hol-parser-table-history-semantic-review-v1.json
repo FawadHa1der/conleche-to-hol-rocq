@@ -1,0 +1,454 @@
+{
+  "recorded_utc": "2026-12-02T08:32:23.767214+00:00",
+  "state": "HOST-ONLY SEMANTIC REVIEW; no compile, proof execution, or theorem seal",
+  "reviewed_manifest": "verification/logs/hol-parser-projection-block-history-drafts-20261202.json",
+  "reviewed_manifest_sha256": "2b8bc3b109535cc8b6f0d84a7f5b37a90f87f8b54bc80b8aee74127f4b0a6c11",
+  "upstream_revisions": {
+    "con-leche": "e3fd221f1e43826653e210ff725fb2cc3e0d93f0",
+    "con-agua": "25e131275d8e9df910c725eb770326f10a25a04e"
+  },
+  "source_scope": [
+    {
+      "source": "upstream-con-leche/ConLeche/Kernel/Inductives/BlockTail.lean",
+      "sha256": "e1471c6fab3db20a891a2943e64973e3bf3fafe96207906a0bdcb8df4392c1e1",
+      "con_agua_vendored_source": "upstream-con-agua/vendor/con-leche/ConLeche/Kernel/Inductives/BlockTail.lean",
+      "byte_equal": true
+    },
+    {
+      "source": "upstream-con-leche/ConLeche/Kernel/Inductives/StructInstall.lean",
+      "sha256": "0749bd1528f906a9ef247579310c576aedf3066e9a3781525ef1140cfab881fa",
+      "con_agua_vendored_source": "upstream-con-agua/vendor/con-leche/ConLeche/Kernel/Inductives/StructInstall.lean",
+      "byte_equal": true
+    },
+    {
+      "source": "upstream-con-leche/ConLeche/Kernel/Inductives/StructParts.lean",
+      "sha256": "ff31a5d916863074768f055d24ec70b2e9435668fbca22d0be0d9af62d14bb4d",
+      "con_agua_vendored_source": "upstream-con-agua/vendor/con-leche/ConLeche/Kernel/Inductives/StructParts.lean",
+      "byte_equal": true
+    },
+    {
+      "source": "upstream-con-leche/ConLeche/Kernel/Inductives/SumInstall.lean",
+      "sha256": "c844611d4ed29886c0a87f2bcbca7fc4624cf2af608b4dffcacc0a2c43dfdf5a",
+      "con_agua_vendored_source": "upstream-con-agua/vendor/con-leche/ConLeche/Kernel/Inductives/SumInstall.lean",
+      "byte_equal": true
+    },
+    {
+      "source": "upstream-con-leche/ConLeche/Kernel/Inductives/BlockInstall.lean",
+      "sha256": "97351469bbb1cdab20159555395c112ec4e6856822a9efc98a069cfc5aae8537",
+      "con_agua_vendored_source": "upstream-con-agua/vendor/con-leche/ConLeche/Kernel/Inductives/BlockInstall.lean",
+      "byte_equal": true
+    },
+    {
+      "source": "upstream-con-agua/vendor/con-ron/ConRon/Arena/Inductives/BlockTail.lean",
+      "sha256": "9b319c448628a3ddc0dc728c7d7d963d1dfa82c549c0c137679b2d74e0891a54"
+    },
+    {
+      "source": "upstream-con-agua/vendor/con-ron/ConRon/Arena/Inductives/StructInstall.lean",
+      "sha256": "ebb824a0a656177e02ed42d9ea58f42f383f844cdc477abd334866e76fe0e2b7"
+    },
+    {
+      "source": "upstream-con-agua/ConAgua/Arena/IndSum.lean",
+      "sha256": "c0949c53ded0d0033a903952d152c86f37601a62fcf5369803dcc66d63f93884"
+    }
+  ],
+  "result": "No hidden new-table typing/field-law premise or recursive/Prop/eta/positive-parameter restriction found in the strongest draft. The endpoint is a conditional table-phase composition, not a closed declaration-fold soundness theorem.",
+  "findings": [
+    {
+      "id": "actual_dispatch",
+      "status": "MATCHES_SOURCE",
+      "evidence": [
+        "upstream-con-leche/ConLeche/Kernel/Inductives/BlockTail.lean:109",
+        "upstream-con-agua/vendor/con-ron/ConRon/Arena/Inductives/BlockTail.lean:94",
+        "hol-light/source_projection_table_step.ml:10"
+      ],
+      "detail": "The actual installer selects exactly one constructor, exactly one recorded sort row, and zero indices. Other rows preserve the environment. The draft carries these same branch tests and the same zipped pass member/constructor/sort rows."
+    },
+    {
+      "id": "recursion_eta",
+      "status": "NO_ACCEPTED_CASE_EXCLUSION",
+      "evidence": [
+        "upstream-con-leche/ConLeche/Kernel/Inductives/BlockInstall.lean:67",
+        "upstream-con-leche/ConLeche/Kernel/Inductives/BlockTail.lean:109",
+        "hol-light/source_projection_accepted_block_history.ml:18"
+      ],
+      "detail": "Upstream eta/unitlike capability gates depend on !isRec (and eta on !isProp), but projection-table dispatch does not. The draft quantifies arbitrary isRec and uses neither eta capability nor nonrecursive status to derive new entry typing."
+    },
+    {
+      "id": "erased_prop",
+      "status": "BOTH_ERASED_CASES_COVERED_BY_EXISTING_PREREQUISITES",
+      "evidence": [
+        "upstream-con-leche/ConLeche/Kernel/Inductives/StructParts.lean:395",
+        "hol-light/source_projection_pass_row_metadata.ml:27",
+        "hol-light/source_projection_injection_fields.ml:26",
+        "hol-light/source_projection_erased_fields.ml:31",
+        "hol-light/source_projection_erased_fields.ml:57"
+      ],
+      "detail": "The source Prop classification is derived from the accepted normalized block sort. Native entry typing uses the actual source guard joining the selected field sort and used-earlier sorts. Its sealed predecessors handle both declared Prop and non-Prop-declared universes instantiated to semantic level zero. No nonzero carrier assumption is added."
+    },
+    {
+      "id": "zero_parameters",
+      "status": "NO_ACCEPTED_CASE_EXCLUSION",
+      "evidence": [
+        "hol-light/source_projection_installed_datum.ml:16",
+        "hol-light/source_stored_lfp_state.ml:16",
+        "hol-light/source_stored_lfp_domain_state.ml:7"
+      ],
+      "detail": "The current datum is extracted by MEM D blocks from records universally covering all stored datums. It does not depend on positive-container lookup or assume a positive parameter count. Final integration must establish membership of the actual appended current datum."
+    },
+    {
+      "id": "checked_sort_provenance",
+      "status": "EXACT_EXECUTION_INPUT",
+      "evidence": [
+        "upstream-con-leche/ConLeche/Kernel/Inductives/SumInstall.lean:153",
+        "hol-light/source_projection_checked_rows.ml:10",
+        "hol-light/source_projection_pass_row_metadata.ml:27"
+      ],
+      "detail": "The actual constructor loop returns cv and its exact field-sort row. The draft derives INR(cv,sorts) for the selected singleton and computes guards from that same sort row; it does not assume an arbitrary successful constructor check with unrelated sorts."
+    },
+    {
+      "id": "new_semantics",
+      "status": "DERIVED_NOT_ASSUMED_IN_STRONGEST_ENDPOINT",
+      "evidence": [
+        "hol-light/source_projection_accepted_block_history.ml:18",
+        "hol-light/source_projection_pass_table_types.ml:10",
+        "hol-light/source_projection_pass_table_fields.ml:15",
+        "hol-light/source_projection_table_history.ml:15"
+      ],
+      "detail": "The intermediate assembly theorem explicitly takes output names/scope/types/fields. The strongest endpoint discharges all four: types from actual checked rows/native carrier, fields from executed constructor equations and retained actual readings, names/scope from already sealed syntactic successful-fold theorems. It assumes only old pretable projection laws through pretable history."
+    },
+    {
+      "id": "remaining_semantic_inputs",
+      "status": "EXPLICIT_OPEN_INTEGRATION_OBLIGATIONS",
+      "evidence": [
+        "hol-light/source_projection_accepted_block_history.ml:18"
+      ],
+      "detail": "The strongest endpoint still requires the constructed pretable installed history, checking-environment history, GradedTransfer to the pretable environment, MEM of the actual current datum, and retainedNames from exact recorded constructor readings to the final recursor reading. These must be derived from the actual constructor/recursor installation and eventual graph-kit integration. This review does not claim they are completed."
+    },
+    {
+      "id": "accepted_fold_input",
+      "status": "EXPLICIT_SYNTACTIC_INPUT_NOT_SEMANTIC_CIRCULARITY",
+      "evidence": [
+        "hol-light/source_projection_accepted_block_history.ml:39",
+        "hol-light/source_full_table_names.ml:42",
+        "hol-light/source_full_scope.ml:49"
+      ],
+      "detail": "The successful source_checkFullFold(...)=INR out premise provides only output projection-name/scope facts. It is not an output semantic model assumption, but it must be supplied by an actual accepted prefix in the eventual fold induction. This table-phase theorem alone is not an end-to-end parser/checker theorem."
+    },
+    {
+      "id": "preservation_scope",
+      "status": "OLD_RECORDS_ONLY",
+      "evidence": [
+        "hol-light/source_projection_table_model.ml:8",
+        "hol-light/source_projection_table_history_records.ml:18",
+        "hol-light/source_projection_table_static.ml:25"
+      ],
+      "detail": "Same constant lookup plus preservation of earlier projection availability transports old models, primitive certificates, recursor history and native records. These preservation lemmas are not used as a substitute for new table entry typing."
+    }
+  ],
+  "formal_status": {
+    "fresh_sources": 16,
+    "planned_exports": 33,
+    "compiled": false,
+    "kernel_checked": false,
+    "all_manifest_hashes_match": true,
+    "forbidden_shortcut_tokens_absent": true,
+    "source_repairs_made": false,
+    "reason_no_repair": "No semantic-premise or accepted-case exclusion defect identified in this review; tactic correctness is still untested."
+  },
+  "other_unsealed_dependency": {
+    "source": "hol-light/source_projection_table_types_native.ml",
+    "sha256": "859e4951ea1a349a5b9d1f6bc97d363ee1afbd08c3147e69a87139427c7832e4",
+    "state": "Previously reviewed three-annotation repair; unchanged by this review and still uncompiled/unsealed after memory-floor stop."
+  },
+  "process_policy": {
+    "compiler_launched": false,
+    "proof_child_launched": false,
+    "parent_or_helper_mutated": false,
+    "retained_parents": 48,
+    "root_hold": "remains active"
+  },
+  "units": [
+    {
+      "unit": "Source_projection_checked_rows",
+      "source": "hol-light/source_projection_checked_rows.ml",
+      "sha256": "6994805c8f6d9d4b15d5842330f8ffac01aa90fcaa507b6fb9ebf965e994932c",
+      "planned_exports": [
+        {
+          "name": "SOURCE_SUM_CTORS_SINGLETON_CHECK",
+          "line": 10,
+          "statement_sha256": "fa6969039c4ce395fad01755e5153e08179213bbf7b4c9da66f00d7a8d892d9f"
+        },
+        {
+          "name": "SOURCE_BLOCK_CTORS_TABLE_ROWS",
+          "line": 24,
+          "statement_sha256": "ed591b61ee8f44f30f322d88d4f2c98c08cd1fdc3f1781a134bd0e0915dc4a1f"
+        },
+        {
+          "name": "SOURCE_BLOCK_PASS_TABLE_ROW_CHECK",
+          "line": 51,
+          "statement_sha256": "3ab432c1c560ff4f79448e8e79b84f9132498a115a4649c98070ff615e247dff"
+        }
+      ]
+    },
+    {
+      "unit": "Source_projection_table_step",
+      "source": "hol-light/source_projection_table_step.ml",
+      "sha256": "6363cb190ee194915391f29236a30f6582b4f6c04834b16a06f3f613894ebc1b",
+      "planned_exports": [
+        {
+          "name": "SOURCE_TABLE_STEP_EXACT_EFFECT",
+          "line": 10,
+          "statement_sha256": "7ab24d915a6781de455c08fe54b3fe006f435af703cf01a3c0c7e3ac2120062f"
+        },
+        {
+          "name": "SOURCE_TABLE_STEP_NATIVE_TRANSFER",
+          "line": 27,
+          "statement_sha256": "e2de7fbdbadbbd7959877fcd6195b435f22a3b13ad18f043fab8e9d9944f1b47"
+        }
+      ]
+    },
+    {
+      "unit": "Source_projection_pass_row_metadata",
+      "source": "hol-light/source_projection_pass_row_metadata.ml",
+      "sha256": "b8cf2da1930894bb09c330acc3f4221ece9a2dd1ecec83189c8674b095c2c876",
+      "planned_exports": [
+        {
+          "name": "SOURCE_PASS_TABLE_ROW_METADATA",
+          "line": 26,
+          "statement_sha256": "bd87f77fc23defab9adbdd5328838f2b08d611bf550f4af8c98e2bb0b4e80bec"
+        }
+      ]
+    },
+    {
+      "unit": "Source_projection_pass_table_types",
+      "source": "hol-light/source_projection_pass_table_types.ml",
+      "sha256": "113e5e96c6e8fcc8e8e7744f00f4928b4729f2575be4acabe81fc936e6e332ae",
+      "planned_exports": [
+        {
+          "name": "SOURCE_PASS_TABLE_STEP_TYPES_NATIVE",
+          "line": 9,
+          "statement_sha256": "3488267275972a46f042a0e889ea2c4108555fb0fb270ccc4f4713eef6b5f652"
+        }
+      ]
+    },
+    {
+      "unit": "Source_projection_block_table_types",
+      "source": "hol-light/source_projection_block_table_types.ml",
+      "sha256": "b1a43cf302b5596e7acb4bf5e8b18848a744f5847d644864f25fdf30b653f1db",
+      "planned_exports": [
+        {
+          "name": "SOURCE_PASS_BLOCK_TABLE_TYPES_NATIVE",
+          "line": 13,
+          "statement_sha256": "aa171fc7b75148f487e7627da60656661f45ac381d642f2456d8966c696ac915"
+        }
+      ]
+    },
+    {
+      "unit": "Source_projection_table_model",
+      "source": "hol-light/source_projection_table_model.ml",
+      "sha256": "73f9e37aeaca332b59653a57165e8630d14e38fc981b04bec87a47348b50ea68",
+      "planned_exports": [
+        {
+          "name": "SOURCE_WELLDENOTED_TABLE_GROWTH",
+          "line": 7,
+          "statement_sha256": "c8be9fac14273f5d1b61d6e17ae8be91b3d045b0cf065c42cd7457dcbed1a56b"
+        },
+        {
+          "name": "SOURCE_ENV_MODEL_TABLE_GROWTH",
+          "line": 24,
+          "statement_sha256": "693af50decfe30e57157782470c0e8139989d24afd7887eeda08abf34e20bf94"
+        },
+        {
+          "name": "SOURCE_GRADED_MODEL_TABLE_GROWTH",
+          "line": 36,
+          "statement_sha256": "e2d1b42c177f6588ef475346d9fbe356b631ff0a3880096cddbc1188be6ae349"
+        }
+      ]
+    },
+    {
+      "unit": "Source_projection_field_retained",
+      "source": "hol-light/source_projection_field_retained.ml",
+      "sha256": "ce562837f080e5b6daa3f4a5c2344ca23b278fd51f3cbf72dc372aca4f196695",
+      "planned_exports": [
+        {
+          "name": "SOURCE_PROJECTION_HEAD_RETAINED",
+          "line": 8,
+          "statement_sha256": "195c156db66ab8339d9e7a91df7cdc30f88b93fbe2bb1c31afaaf2dc3545d9bb"
+        },
+        {
+          "name": "SOURCE_FIELD_ENTRY_RETAINED",
+          "line": 14,
+          "statement_sha256": "b070d99889bc5fc0e36537639e659f7c63684863fb1e1ac0fd6287e1448b58e2"
+        }
+      ]
+    },
+    {
+      "unit": "Source_projection_table_growth",
+      "source": "hol-light/source_projection_table_growth.ml",
+      "sha256": "2f59893eccb5b5d6b70a52e2fa6ead6441441f0bf195d7f856c8d5b9d885415b",
+      "planned_exports": [
+        {
+          "name": "SOURCE_TABLE_STEP_GROWTH",
+          "line": 14,
+          "statement_sha256": "a91154df4da237bcc2da87f6410bad59e4a677f14570c96dfa451d87e291973d"
+        },
+        {
+          "name": "SOURCE_BLOCK_TABLES_GROWTH",
+          "line": 35,
+          "statement_sha256": "ca9a264f818db128328e4ac34293593c629c9319cdc2299688d774904586550f"
+        },
+        {
+          "name": "SOURCE_BLOCK_TABLES_RETAINED",
+          "line": 47,
+          "statement_sha256": "19611c84d1582f0ee7edc3c231a36292a90167cbe7a9f4dd20f1486d3b6ec34b"
+        }
+      ]
+    },
+    {
+      "unit": "Source_projection_table_row_members",
+      "source": "hol-light/source_projection_table_row_members.ml",
+      "sha256": "325b9fccef4a19c4b63cc1ca772576b2293e67de7861912e915569384f468649",
+      "planned_exports": [
+        {
+          "name": "SOURCE_ZIP_MEMBER_COMPONENTS",
+          "line": 6,
+          "statement_sha256": "583cb8737a231d054f59785a3228a9bad354f8068f611a4520677f133ac92422"
+        },
+        {
+          "name": "SOURCE_TABLE_ROW_CTOR_MEMBER",
+          "line": 12,
+          "statement_sha256": "c22e201524aeb9a5633ca1e9934bfd2bbcdc308593e779b72cc4012465d5a9c6"
+        }
+      ]
+    },
+    {
+      "unit": "Source_projection_pass_field_entry",
+      "source": "hol-light/source_projection_pass_field_entry.ml",
+      "sha256": "9535d5a606e9690b711097cfccf9ef32baa69b978cc7705d787a0ece33e72b5d",
+      "planned_exports": [
+        {
+          "name": "SOURCE_PASS_TABLE_FIELD_ENTRY",
+          "line": 19,
+          "statement_sha256": "becd995e72b76e048bad3b86144dc08a1e2f233c5ec8e872161bca0799a75b18"
+        }
+      ]
+    },
+    {
+      "unit": "Source_projection_table_history_records",
+      "source": "hol-light/source_projection_table_history_records.ml",
+      "sha256": "791e3e94897a1ed45055674e158fd4ab4a85d48d99c689550a44054e80ccaa23",
+      "planned_exports": [
+        {
+          "name": "SOURCE_POS_EXPANSION_SAME_CONSTANTS",
+          "line": 17,
+          "statement_sha256": "069a0c7b4b1de150c4b866b221c2fc544c151e65f49a673b100c783b20e5b241"
+        },
+        {
+          "name": "SOURCE_CONTAINER_RECURSOR_HISTORY_TABLE_GROWTH",
+          "line": 23,
+          "statement_sha256": "ca389e03066b3004b9b90c33fa841e5fe0809e3bd2a830fc7870086e00b6a161"
+        },
+        {
+          "name": "SOURCE_CONTAINER_SUPPORTED_TABLE_GROWTH",
+          "line": 42,
+          "statement_sha256": "9ffe41f0a7540753fba1a10429d5065426b5a36632aa32626d0279726d237555"
+        },
+        {
+          "name": "SOURCE_CONTAINER_STATIC_TABLE_CONSTANTS",
+          "line": 58,
+          "statement_sha256": "03e8528aa1d28674b2a349df4d10573c6055687ce50bc3968b9223c8e50be686"
+        },
+        {
+          "name": "SOURCE_BLOCK_TABLES_HISTORY_RECORDS",
+          "line": 66,
+          "statement_sha256": "3a049d1ee89093bf87a75fbe29b9717b65511ba2050d38548de848ae83d565d0"
+        }
+      ]
+    },
+    {
+      "unit": "Source_projection_pass_table_fields",
+      "source": "hol-light/source_projection_pass_table_fields.ml",
+      "sha256": "5722bd64fd6b55c2965f3a15e0432021f2fbb17203e45192bc20987a41ba4cea",
+      "planned_exports": [
+        {
+          "name": "SOURCE_PASS_TABLE_STEP_FIELDS",
+          "line": 14,
+          "statement_sha256": "99807485d105efb6f1f77f8c70f93c3e8cda8f49a91084254c06b517cb4c9ab7"
+        },
+        {
+          "name": "SOURCE_PASS_BLOCK_TABLE_FIELDS",
+          "line": 59,
+          "statement_sha256": "1c73c8f8a4a3ff977951824e753cb9baf4016ef41e6284144f02446dafb68ab7"
+        }
+      ]
+    },
+    {
+      "unit": "Source_projection_table_static",
+      "source": "hol-light/source_projection_table_static.ml",
+      "sha256": "8c1c5b51e5c6435ea13238c7e8dd973c51ca11c41d6121a7d1b40f21cdcae479",
+      "planned_exports": [
+        {
+          "name": "SOURCE_TABLE_STATIC_VALUES",
+          "line": 24,
+          "statement_sha256": "b57ff1a1cf22d8a4e37bfe0050803549124b0a1ae76c4bb30788f6096c7baac6"
+        },
+        {
+          "name": "SOURCE_RUNTIME_IOTA_SAME_CONSTANTS",
+          "line": 35,
+          "statement_sha256": "1531d9227a47e441a5a4424c15cd97e512139bc4a11084a740e0117f06c8003c"
+        },
+        {
+          "name": "SOURCE_TABLE_CERTIFICATES",
+          "line": 44,
+          "statement_sha256": "5a2b709aa5a7dabd2bb1edaf592b85affb6b85c9f6ebbc8fa2a03a770f457ad2"
+        }
+      ]
+    },
+    {
+      "unit": "Source_projection_table_history",
+      "source": "hol-light/source_projection_table_history.ml",
+      "sha256": "1e39b7c22424637fe1c44536e06ca26aa5b2b0075f2331abddf9efda882ee28a",
+      "planned_exports": [
+        {
+          "name": "SOURCE_BLOCK_TABLES_HISTORY",
+          "line": 13,
+          "statement_sha256": "d64a1bb45a8adb0d0714fe2bba5960a54d7c3bdf01dc56942336ae37f19c2761"
+        },
+        {
+          "name": "SOURCE_BLOCK_TABLES_HISTORY_INSTALLED",
+          "line": 40,
+          "statement_sha256": "4b246e9dfbbc9d593fa38f403b6a7027449510e0fe78105dd3c6aa2d0aa86d23"
+        }
+      ]
+    },
+    {
+      "unit": "Source_projection_installed_datum",
+      "source": "hol-light/source_projection_installed_datum.ml",
+      "sha256": "4f59db088e05560178de10ca60ad6dde9c36f94389dd6c1a9612bc1e733c9034",
+      "planned_exports": [
+        {
+          "name": "SOURCE_INSTALLED_PROJECTION_DATUM",
+          "line": 15,
+          "statement_sha256": "17a2a46f686ad9732f6324d7fc5d2f900550da26b64ea49c4112f5916a5b5fab"
+        }
+      ]
+    },
+    {
+      "unit": "Source_projection_accepted_block_history",
+      "source": "hol-light/source_projection_accepted_block_history.ml",
+      "sha256": "7ed048932f77ee308f466b8d95217dd70e9efd89f4d53d82812c63e450615cc8",
+      "planned_exports": [
+        {
+          "name": "SOURCE_ACCEPTED_BLOCK_TABLE_HISTORY",
+          "line": 18,
+          "statement_sha256": "7204fd635ea4bfa6ced647b87bdcd66ffdea57060efcfd641210004c52d76287"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Read-only semantic/source inspection is not a HOL kernel proof.",
+    "No x64 code-refinement or Rocq endpoint is established by this HOL review.",
+    "Historical interface lineage limits and final fresh original-name integrated replay remain."
+  ]
+}

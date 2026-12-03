@@ -1,0 +1,151 @@
+{
+  "state": "SOURCE ONLY, UNCOMPILED; root proof/compiler hold preserved",
+  "file_count": 14,
+  "planned_theorems": 35,
+  "load_order": [
+    "SourceSchedulerReleaseQueueTrace",
+    "SourceSchedulerReleaseQueueCountTicks",
+    "SourceSchedulerReleaseQueueLock",
+    "SourceSchedulerReleaseQueueNotify",
+    "SourceSchedulerReleaseQueueTreeTicks",
+    "SourceSchedulerReleaseQueueCountProgress",
+    "SourceSchedulerReleaseQueueEntry",
+    "SourceSchedulerReleaseQueueTreeProgress",
+    "SourceSchedulerReleaseQueueUnlock",
+    "SourceSchedulerReleaseQueueTree",
+    "SourceSchedulerReleaseQueueWrite",
+    "SourceSchedulerReleaseQueueCritical",
+    "SourceSchedulerReleaseQueueEnqueue",
+    "SourceSchedulerReleaseQueueCollected"
+  ],
+  "sources": [
+    {
+      "file": "port/rocq/SourceSchedulerReleaseQueueTrace.v",
+      "sha256": "5d7049631f6669bf65fe81c08611d63474bc6ddf9dd9ce7513dcadfce219e2c3",
+      "new_dependencies": []
+    },
+    {
+      "file": "port/rocq/SourceSchedulerReleaseQueueCountTicks.v",
+      "sha256": "9d436898c025059a1c60cc368d7d1d7509ba1a133cdc7ef321eeb8a3838e5c65",
+      "new_dependencies": [
+        "SourceSchedulerReleaseQueueTrace"
+      ]
+    },
+    {
+      "file": "port/rocq/SourceSchedulerReleaseQueueLock.v",
+      "sha256": "85c38814427f17cf9d75e2bcf0752b402a5ff7455baf62ec7557ef353bde91ab",
+      "new_dependencies": [
+        "SourceSchedulerReleaseQueueTrace"
+      ]
+    },
+    {
+      "file": "port/rocq/SourceSchedulerReleaseQueueNotify.v",
+      "sha256": "5e49ac18c3c8fb8d2fd715f55dc82113b9d28efec0da9dbc5158149a915f1a4e",
+      "new_dependencies": [
+        "SourceSchedulerReleaseQueueTrace"
+      ]
+    },
+    {
+      "file": "port/rocq/SourceSchedulerReleaseQueueTreeTicks.v",
+      "sha256": "b495fefc14d0707c761833d8566a0efaa52f408e5860fb74c46e8ebf20fa7199",
+      "new_dependencies": [
+        "SourceSchedulerReleaseQueueTrace"
+      ]
+    },
+    {
+      "file": "port/rocq/SourceSchedulerReleaseQueueCountProgress.v",
+      "sha256": "f02a26f48a7854b51464f99cfa6306e7928d50cffb6365da25b134bf18549153",
+      "new_dependencies": [
+        "SourceSchedulerReleaseQueueCountTicks",
+        "SourceSchedulerReleaseQueueTrace"
+      ]
+    },
+    {
+      "file": "port/rocq/SourceSchedulerReleaseQueueEntry.v",
+      "sha256": "84f6e48f2f128c14804218754d6fd4a6cbf7939b45b4497325781dd632ef3ba6",
+      "new_dependencies": [
+        "SourceSchedulerReleaseQueueTrace",
+        "SourceSchedulerReleaseQueueTreeTicks"
+      ]
+    },
+    {
+      "file": "port/rocq/SourceSchedulerReleaseQueueTreeProgress.v",
+      "sha256": "06fa5ad3c026a51a95af7278faabaa6e526694e9e3c5eced497701195f2655ea",
+      "new_dependencies": [
+        "SourceSchedulerReleaseQueueTrace",
+        "SourceSchedulerReleaseQueueTreeTicks"
+      ]
+    },
+    {
+      "file": "port/rocq/SourceSchedulerReleaseQueueUnlock.v",
+      "sha256": "f7e8724bcf8de392fafe246de7d9f5ccbf7ea2e2f0942e08d14155d15dd043ec",
+      "new_dependencies": [
+        "SourceSchedulerReleaseQueueTrace",
+        "SourceSchedulerReleaseQueueTreeTicks"
+      ]
+    },
+    {
+      "file": "port/rocq/SourceSchedulerReleaseQueueTree.v",
+      "sha256": "76618f8f1eee47e814a59f6088a755b320cc92383f70d3367f5932deaf12221f",
+      "new_dependencies": [
+        "SourceSchedulerReleaseQueueTrace",
+        "SourceSchedulerReleaseQueueTreeProgress",
+        "SourceSchedulerReleaseQueueTreeTicks"
+      ]
+    },
+    {
+      "file": "port/rocq/SourceSchedulerReleaseQueueWrite.v",
+      "sha256": "6cbfa27ac4b9f13ee5dc4223fc7098c811767ee51a86e4ce7c9c82a6881ec078",
+      "new_dependencies": [
+        "SourceSchedulerReleaseQueueCountProgress",
+        "SourceSchedulerReleaseQueueCountTicks",
+        "SourceSchedulerReleaseQueueTrace"
+      ]
+    },
+    {
+      "file": "port/rocq/SourceSchedulerReleaseQueueCritical.v",
+      "sha256": "5ed881512daf5eb7d1b203c025ecfc23774cc896c16a18c01b7209f33ad4e862",
+      "new_dependencies": [
+        "SourceSchedulerReleaseQueueEntry",
+        "SourceSchedulerReleaseQueueNotify",
+        "SourceSchedulerReleaseQueueTrace",
+        "SourceSchedulerReleaseQueueTree",
+        "SourceSchedulerReleaseQueueTreeTicks",
+        "SourceSchedulerReleaseQueueUnlock",
+        "SourceSchedulerReleaseQueueWrite"
+      ]
+    },
+    {
+      "file": "port/rocq/SourceSchedulerReleaseQueueEnqueue.v",
+      "sha256": "f3beb53d88ca8547a9dfa0f6e1002cb0a18fec05cab5a1508a6eb9cd0a7a3762",
+      "new_dependencies": [
+        "SourceSchedulerReleaseQueueCritical",
+        "SourceSchedulerReleaseQueueLock",
+        "SourceSchedulerReleaseQueueTrace",
+        "SourceSchedulerReleaseQueueTreeTicks"
+      ]
+    },
+    {
+      "file": "port/rocq/SourceSchedulerReleaseQueueCollected.v",
+      "sha256": "2a33b3866995f6e2ad556fde4aed98efb6b578e05deee4a69c1310d7fd5842e6",
+      "new_dependencies": [
+        "SourceSchedulerReleaseQueueEnqueue",
+        "SourceSchedulerReleaseQueueTrace"
+      ]
+    }
+  ],
+  "checks": {
+    "matching_module_names": true,
+    "proof_terminators_balanced": true,
+    "no_admission_axiom_or_module_alias": true,
+    "all_new_imports_resolved": true,
+    "constructive_builders_have_no_generic_trace_leftovers": true,
+    "compiler_or_kernel_checks": false
+  },
+  "previous_manifest": {
+    "path": "/tmp/release-selected-queue-source-manifest.json",
+    "sha256": "7ab4c80a3b96c939d5c709b23ce21c1d4e6e7fe46cc20141815611005a3fa70f",
+    "source_snapshot": "/tmp/release-selected-queue-source-proposal-v1"
+  },
+  "change": "Removed temporary compile-status comments only; noncomment source byte-identical to proposal v1."
+}

@@ -1,0 +1,107 @@
+BUILD SourceGrowingSlotReading
+EXIT -9 seconds=2.19 peakKiB=1322316
+BUILD NestedClause
+Closed under the global context
+EXIT 0 seconds=0.16 peakKiB=224492
+BUILD NestedRec
+File "./NestedRec.v", line 136, characters 6-7:
+Error: Cannot infer this placeholder of type
+"forall (b'' c : nat) (t y : V),
+ addOwn C M G b (N.width (clause K b)) (N.indices (clause K b)) Y b'' c t y ->
+ Good P b'' c t y"
+in
+environment:
+V : Type
+F : Type
+C : P.Ops V
+M : P.Meta V
+K : Kit
+H : P.Laws C
+P : V -> Prop
+step :
+  forall u : V,
+  u ∈ universe ->
+  (exists d : Decoding V,
+     Dec u d /\ (forall j : V, j ∈ predecessors K d -> P j)) ->
+  P u
+b : nat
+hb : b < classCount K
+ih :
+  forall b' : nat,
+  b' < classCount K ->
+  depth K b < depth K b' ->
+  forall G : nat -> nat -> V -> V -> Prop,
+  (forall (b'' c : nat) (t y : V), G b'' c t y -> Good P b'' c t y) ->
+  forall rho : F,
+  admissible K b' G rho ->
+  forall c : nat,
+  c < N.width (clause K b') ->
+  forall t : V,
+  t ∈ N.indices (clause K b') c ->
+  forall y : V,
+  y ∈ P.app C M (N.carrier C M (clause K b') rho c) t -> Good P b' c t y
+G : nat -> nat -> V -> V -> Prop
+hG : forall (b' c : nat) (t y : V), G b' c t y -> Good P b' c t y
+rho : F
+hrho : admissible K b G rho
+hok : N.OkAt C M (clause K b) rho
+c : nat
+hc : c < N.width (clause K b)
+t : V
+ht : t ∈ N.indices (clause K b) c
+j : nat
+fs : list V
+hf :
+  N.fits (clause K b) rho
+    (Tuples.sepTuple C M (N.level (clause K b)) (N.width (clause K b))
+       (N.indices (clause K b)) (N.operator (clause K b) rho) 
+       (Good P b))
+    t c j fs
+Y :=
+  Tuples.sepTuple C M (N.level (clause K b)) (N.width (clause K b))
+    (N.indices (clause K b)) (N.operator (clause K b) rho) 
+    (Good P b)
+  : nat -> V
+hY :
+  Tuples.InTupleSpace C M (N.level (clause K b)) (N.width (clause K b))
+    (N.indices (clause K b)) Y
+hgood :
+  forall c' : nat,
+  c' < N.width (clause K b) ->
+  forall t' : V,
+  t' ∈ N.indices (clause K b) c' ->
+  forall y : V, y ∈ P.app C M (Y c') t' -> Good P b c' t' y
+hle :
+  Tuples.TupleLe C M (N.width (clause K b)) (N.indices (clause K b)) Y
+    (trueCarrier b)
+hfit : N.fits (clause K b) (trueFrame K b) (trueCarrier b) t c j fs
+hmem : N.injection (clause K b) c j fs ∈ P.app C M (trueCarrier b c) t
+b', c' : nat
+t', y : V
+hu :
+  tagged C M b' c' t' y
+  ∈ predecessors K
+      {|
+        decClass := b;
+        decMember := c;
+        decIndex := t;
+        decCtor := j;
+        decFields := fs
+      |}
+hb' : b' < classCount K
+hc' : c' < N.width (clause K b')
+ht' : t' ∈ N.indices (clause K b') c'
+hd : depth K b < depth K b'
+rho' : F
+hr' :
+  admissible K b'
+    (addOwn C M G b (N.width (clause K b)) (N.indices (clause K b)) Y) rho'
+hy : y ∈ P.app C M (N.carrier C M (clause K b') rho' c') t'
+
+EXIT 1 seconds=0.26 peakKiB=410004
+BUILD NestedRec
+Closed under the global context
+EXIT 0 seconds=0.46 peakKiB=426344
+BUILD IndexedClause
+Closed under the global context
+EXIT 0 seconds=0.47 peakKiB=448152

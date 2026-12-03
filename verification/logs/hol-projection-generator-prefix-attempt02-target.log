@@ -1,0 +1,127 @@
+PREFIX_ZERO
+
+  0 [`forall t i e bodies j.
+          source_structProjBodiesGo t n i e = SOME bodies /\ j < n
+          ==> (exists tail.
+                   source_instPisAtLift (source_projectionArguments t i j) e =
+                   SOME (EForall (EL j bodies) tail))`] (projection_prefix_ih)
+
+`source_structProjBodiesGo t (SUC n) i e = SOME bodies /\ 0 < SUC n
+ ==> (exists tail.
+          source_instPisAtLift (source_projectionArguments t i 0) e =
+          SOME (EForall (EL 0 bodies) tail))`
+PREFIX_ZERO_REWRITE
+
+  0 [`forall t i e bodies j.
+          source_structProjBodiesGo t n i e = SOME bodies /\ j < n
+          ==> (exists tail.
+                   source_instPisAtLift (source_projectionArguments t i j) e =
+                   SOME (EForall (EL j bodies) tail))`] (projection_prefix_ih)
+
+`source_structProjBodiesGo t (SUC n) i e = SOME bodies
+ ==> (exists tail.
+          source_instPisAtLift (source_projectionArguments t i 0) e =
+          SOME (EForall (EL 0 bodies) tail))`
+PREFIX_EXTRACT
+
+  0 [`forall t i e bodies j.
+          source_structProjBodiesGo t n i e = SOME bodies /\ j < n
+          ==> (exists tail.
+                   source_instPisAtLift (source_projectionArguments t i j) e =
+                   SOME (EForall (EL j bodies) tail))`] (projection_prefix_ih)
+  1 [`source_structProjBodiesGo t (SUC n) i e = SOME bodies`]
+
+`(exists dom body tail.
+      e = EForall dom body /\
+      source_structProjBodiesGo t n (SUC i)
+      (source_instantiate1Lift body (source_structProjArgP t i) 0) =
+      SOME tail /\
+      bodies = CONS dom tail)
+ ==> (exists tail.
+          source_instPisAtLift (source_projectionArguments t i 0) e =
+          SOME (EForall (EL 0 bodies) tail))`
+PREFIX_SUCCESSOR
+
+  0 [`forall t i e bodies j.
+          source_structProjBodiesGo t n i e = SOME bodies /\ j < n
+          ==> (exists tail.
+                   source_instPisAtLift (source_projectionArguments t i j) e =
+                   SOME (EForall (EL j bodies) tail))`] (projection_prefix_ih)
+  1 [`source_structProjBodiesGo t (SUC n) i e = SOME bodies /\ j < SUC n
+      ==> (exists tail.
+               source_instPisAtLift (source_projectionArguments t i j) e =
+               SOME (EForall (EL j bodies) tail))`]
+
+`source_structProjBodiesGo t (SUC n) i e = SOME bodies /\ SUC j < SUC n
+ ==> (exists tail.
+          source_instPisAtLift (source_projectionArguments t i (SUC j)) e =
+          SOME (EForall (EL (SUC j) bodies) tail))`
+PREFIX_EXTRACT
+
+  0 [`forall t i e bodies j.
+          source_structProjBodiesGo t n i e = SOME bodies /\ j < n
+          ==> (exists tail.
+                   source_instPisAtLift (source_projectionArguments t i j) e =
+                   SOME (EForall (EL j bodies) tail))`] (projection_prefix_ih)
+  1 [`source_structProjBodiesGo t (SUC n) i e = SOME bodies /\ j < SUC n
+      ==> (exists tail.
+               source_instPisAtLift (source_projectionArguments t i j) e =
+               SOME (EForall (EL j bodies) tail))`]
+  2 [`source_structProjBodiesGo t (SUC n) i e = SOME bodies`]
+  3 [`j < n`]
+
+`(exists dom body tail.
+      e = EForall dom body /\
+      source_structProjBodiesGo t n (SUC i)
+      (source_instantiate1Lift body (source_structProjArgP t i) 0) =
+      SOME tail /\
+      bodies = CONS dom tail)
+ ==> (exists tail.
+          source_instPisAtLift (source_projectionArguments t i (SUC j)) e =
+          SOME (EForall (EL (SUC j) bodies) tail))`
+PREFIX_BEFORE_IH
+
+  0 [`forall t i e bodies j.
+          source_structProjBodiesGo t n i e = SOME bodies /\ j < n
+          ==> (exists tail.
+                   source_instPisAtLift (source_projectionArguments t i j) e =
+                   SOME (EForall (EL j bodies) tail))`] (projection_prefix_ih)
+  1 [`source_structProjBodiesGo t (SUC n) i e = SOME bodies /\ j < SUC n
+      ==> (exists tail.
+               source_instPisAtLift (source_projectionArguments t i j) e =
+               SOME (EForall (EL j bodies) tail))`]
+  2 [`source_structProjBodiesGo t (SUC n) i e = SOME bodies`]
+  3 [`j < n`]
+  4 [`e = EForall dom body`]
+  5 [`source_structProjBodiesGo t n (SUC i)
+      (source_instantiate1Lift body (source_structProjArgP t i) 0) =
+      SOME tail`]
+  6 [`bodies = CONS dom tail`]
+
+`exists tail.
+     source_instPisAtLift (source_projectionArguments t i (SUC j)) e =
+     SOME (EForall (EL (SUC j) bodies) tail)`
+[DECODER TABLE TYPES DEBUG FAIL] Dynlink.Error (Dynlink.Library's_module_initializers_failed "Failure(\"DISCH_TAC\")")
+Raised at Stdlib.failwith in file "stdlib.ml", line 29, characters 17-33
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from Source_projection_generator_prefix.SOURCE_PROJ_BODIES_GO_PREFIX in file "/tmp/conleche-projection-generator-prefix-debug/source_projection_generator_prefix.ml", lines 25-45, characters 35-80
+Called from Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", line 167, characters 16-25
+Re-raised at Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", lines 169-171, characters 6-39
+Called from Dynlink_common.Make.load.(fun) in file "otherlibs/dynlink/dynlink_common.ml", line 356, characters 11-54
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Stdlib__Fun.protect in file "fun.ml", line 34, characters 8-15
+Re-raised at Stdlib__Fun.protect in file "fun.ml", line 39, characters 6-52
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Decoder_table_types_server.loop in file "/tmp/conleche-decoder-table-types/decoder_table_types_server.ml", line 15, characters 20-98
+
+[DECODER TABLE TYPES DEBUG READY]

@@ -1,0 +1,46 @@
+{
+  "status": "first_available_cohort_source_tactic_context_review_passed_uncompiled_unsealed",
+  "reviewer_sha256": "72ced1610e620558f7eeaefa2c3f4e5f9777e07662bfddf68f11a692701309f5",
+  "source_pins": {
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_context_exact.ml": "4fdf1726933058979d667241d03f726f27941801e2b14c2a863494760ce9521d",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_projection_available_checked_witness.ml": "69d0f906a11432ee512c853de9cece73df1b70668701bc29b5bfeed7b560f9ba",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_projection_available_entry_checked.ml": "2ef15e5775703ab8ac92c083d47f5d0b306884953c6e0168b6c8399abdd805b8",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_projection_available_entry.ml": "ec608e91dcdad149be9499e27ef5d472001c144784af934bad0b6647ce42c190"
+  },
+  "upstream_exact_context_review_sha256": "90400bdada0e991674fdd44792a1856d895eaf58714da624eab4a55c180fe661",
+  "actual_core_source_sha256": "e35a0b8515039c5ad3787abf4f1c2a4998ddb2ecefd8614acd4c454ecdf6710e",
+  "cohort_units": [
+    "Source_context_exact",
+    "Source_projection_available_checked_witness",
+    "Source_projection_available_entry_checked"
+  ],
+  "theorem_exports": 2,
+  "context_helper_definitions": 3,
+  "actual_context_reads": [
+    "source_pe_levelparams entry=source_lfpLparams D",
+    "source_spineFit S cval env(Level_substFn phi(source_lfpLparams D)us)\n       (\\k. st_empty S)(APPEND ps fs)(APPEND(values:V list)xs)",
+    "source_pe_levelparams entry=source_lfpLparams D",
+    "major=source_lfpInjection D(Level_substFn phi(source_lfpLparams D)us)m 0 xs",
+    "!psi. source_lfpLevel D psi=Level_eval psi s"
+  ],
+  "existential_types_and_order_checked": true,
+  "entry_type_law_five_introduction_types_checked": true,
+  "entry_statement_identical_to_original": true,
+  "source_target_environment_seam": "AvailableHistory/checkval/checkEnv supplies only source_core callsSound; carrier and raw fit remain target cval/env; GradedTransfer is the existing explicit bridge.",
+  "tactic_findings": [
+    "FIRST_ASSUM ACCEPT_TAC is used only after conjunct assumptions/producer outputs are introduced.",
+    "Two GSYM rewrites use the actual local level-parameter equality; the raw fit and major equalities come from the instantiated native-witness output.",
+    "SPEC for level equality uses the actual quantified antecedent at the same Level_substFn.",
+    "The one ASM_MESON_TAC[] derives two length equalities from existing entry metadata; no semantic callback is supplied.",
+    "source_context_abbrev is unused by these two proofs; its general function-abbreviation behavior is not certified by this cohort."
+  ],
+  "new_semantic_premises": [],
+  "known_source_typing_or_context_failure_found": false,
+  "unobserved": [
+    "OCaml and HOL quotation type inference",
+    "HOL tactic execution including local equality search",
+    "final kernel theorem hyp/frees checks"
+  ],
+  "required_compile_environment": "Retain original Hol_loader/Hol_fast compiler opens, source source-open dependencies, and exact six restored providers; static import lists do not replace actual compiled required-global/CRC admission.",
+  "no_compiler_proof_fifo_or_parent_action": true
+}

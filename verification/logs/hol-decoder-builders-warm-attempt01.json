@@ -1,0 +1,19 @@
+{
+  "recorded_utc": "2026-12-01T02:55:29.307909+00:00",
+  "status": "resource_guard_stopped_before_new_parent",
+  "scope": "Failed first attempt at the approved eight-sealed-unit Constructors extension. No new proof checkpoint was created. Existing Constructors40244 and all sealed sources, objects, interfaces and logs remain intact.",
+  "limits": {
+    "deadline_seconds": 180,
+    "rss_ceiling_kib": 1048576,
+    "available_floor_kib": 2097152
+  },
+  "guard_evidence": "The initial inherited helper emitted only a generic resource-stop marker, so its instantaneous counters were not retained. The root independently reported that the simultaneous native-module compiler stopped at the 2 GiB available-memory floor. Later inspection found neither an active Constructors child nor a Builders server; available memory had recovered to 6499548 KiB. No proof failure was reported.",
+  "preserved_parent_pid": 40244,
+  "new_parent_created": false,
+  "files": {
+    "verification/logs/hol-decoder-builders-warm-attempt01.log": "2febd82e602f4ad58e744cff7c05acf0046572bcf9b9e11488a0ace20b71f911",
+    "verification/logs/hol-decoder-builders-preflight-attempt01.py": "7f408b2ddbb3062a4438dd9d8338eccc214a28228d399a5383383a061f801c02",
+    "verification/logs/hol-decoder-builders-warm-attempt01.py": "945f24663a49a7495bc90e97f50f7e2b4438f6985193a85ee41f78b018fdea47"
+  },
+  "retry_note": "Unsealed retry helper now emits all instantaneous guard counters. Limits are unchanged; retry awaits the coordinated root release."
+}

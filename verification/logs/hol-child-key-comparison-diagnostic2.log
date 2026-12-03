@@ -1,0 +1,51 @@
+[FORWARD SELECTION TARGETS] Source_positivity_child_key_comparison elapsed=0.6 peakKiB=255656
+0..0..solved at 3
+0..0..solved at 2
+0..0..solved at 2
+0..0..solved at 2
+
+  0 [`source_posNodeFrame r env ctx u`]
+  1 [`source_posOcc u = prog`]
+  2 [`forall i.
+          i < source_hiAt ctx (LENGTH prog)
+          ==> f i = source_nestHoleImg ctx prog i`]
+  3 [`source_posAnc u = prog \/ source_posAnc u = []`]
+  4 [`ALL
+      (\a.
+           source_bvarBound a = 0 /\
+           source_fvarRange a <= source_hiAt ctx (LENGTH (source_posAnc u)))
+      (source_keyArgs (source_posKey u))`]
+  5 [`MEM a (source_keyArgs (source_posKey u))`]
+  6 [`i < source_hiAt ctx (LENGTH (source_posAnc u))`]
+  7 [`source_posAnc u = []`]
+  8 [`i < source_hiAt ctx 0`]
+
+`i < source_hiAt ctx (LENGTH prog)`
+[FORWARD SELECTION FAIL] Dynlink.Error (Dynlink.Library's_module_initializers_failed "Failure(\"CHILD accept\")")
+Raised at Stdlib.failwith in file "stdlib.ml", line 29, characters 17-33
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from Source_positivity_child_key_comparison.SOURCE_POS_NODE_KEY_RESTORATION in file "/tmp/conleche-field-debug/source_positivity_child_key_comparison.ml", lines 9-41, characters 38-111
+Called from Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", line 167, characters 16-25
+Re-raised at Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", lines 169-171, characters 6-39
+Called from Dynlink_common.Make.load.(fun) in file "otherlibs/dynlink/dynlink_common.ml", line 356, characters 11-54
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Stdlib__Fun.protect in file "fun.ml", line 34, characters 8-15
+Re-raised at Stdlib__Fun.protect in file "fun.ml", line 39, characters 6-52
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Forward_selection_server.loop in file "/tmp/conleche-field-debug/forward_selection_server.ml", line 15, characters 20-98
+
+[FORWARD SELECTION READY]
+

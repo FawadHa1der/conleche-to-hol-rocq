@@ -1,0 +1,38 @@
+(* Actual accepted constructor installation preserves and appends the exact
+   checked return arities. This is an independent persistent syntax companion. *)
+open Con_leche;;
+open Source_accepted_ctor_return_arities;;
+open Source_resolution_lookup_growth;;
+let SOURCE_ACCEPTED_LFP_CTOR_RETURN_ARITY_COVERAGE = prove
+ (`!S cval ds pins base p isRec out cvs p1 ctx hs css sorts mode outs st iws blocks.
+   source_lfpCtorReturnArityCoverage(source_flattenEnv base)blocks /\
+   SetTheory S /\ source_builtinState S cval(source_flattenEnv base) /\ source_verifiedChecks mode /\
+   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR base /\
+   source_checkBlockInds(source_core mode)(source_flattenEnv base)p isRec=INR(out,cvs,p1) /\
+   source_nameNodup(source_memberNames p) /\ source_blockLevelParams p1 /\
+   source_nameNodup(MAP(\c. cv_name(FST c))(source_allCtors p)) /\
+   source_blockNestCtx p1 cvs(Env_find out)=INR(ctx,hs) /\ (isRec <=> source_blockRawRec p1) /\
+   source_checkBlockCtors(source_core mode)out out p1(source_zip(source_bs_members p1)cvs)=INR(css,sorts) /\
+   source_nestUniform ctx css=INR T /\
+   source_nestRoot(source_core mode)out ctx hs css source_emptyNestState=INR(outs,st) ==>
+   source_lfpCtorReturnArityCoverage(source_consBlockCtors(source_bs_nP p1)css out)
+    (APPEND blocks[source_recordedLfpData S cval(source_flattenEnv base)ctx iws p1 outs])`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN MATCH_MP_TAC SOURCE_LFP_CTOR_RETURN_ARITY_COVERAGE_APPEND THEN CONJ_TAC THENL
+   [MATCH_MP_TAC SOURCE_LFP_CTOR_RETURN_ARITY_COVERAGE_EXTEND THEN EXISTS_TAC `source_flattenEnv base` THEN
+    ASM_REWRITE_TAC[] THEN REWRITE_TAC[GSYM SOURCE_LOOKUP_GROWTH] THEN
+    MATCH_MP_TAC SOURCE_LOOKUP_GROWTH_TRANS THEN EXISTS_TAC `out:kenv` THEN CONJ_TAC THENL
+     [ASM_MESON_TAC[SOURCE_ACCEPTED_FORMERS_LOOKUP_GROWTH];
+      MP_TAC(SPECL[`source_core mode`;`out:kenv`;`out:kenv`;`p1:source_block_shape`;
+        `source_zip(source_bs_members p1)(cvs:constant_val list)`;
+        `(css:((constant_val#num)list)list,sorts:((klevel list)list)list)`;`source_bs_nP p1`]
+        SOURCE_ACCEPTED_CTORS_LOOKUP_GROWTH) THEN ASM_REWRITE_TAC[FST]];
+    MP_TAC(SPECL[`S:st_ops`;`cval:kname->(kname->num)->V`;`ds:kdeclaration list`;`pins:nat_pin_set list`;
+      `base:source_full_env`;`p:source_block_shape`;`isRec:bool`;`out:kenv`;`cvs:constant_val list`;
+      `p1:source_block_shape`;`ctx:source_nest_ctx`;`hs:kexpr list`;`css:((constant_val#num)list)list`;
+      `sorts:((klevel list)list)list`;`mode:source_mode`;`outs:((source_nest_kind list#kexpr)list)list`;
+      `st:source_nest_state`;`iws:(kname->num)->num->num`]SOURCE_ACCEPTED_LFP_CTOR_RETURN_ARITIES) THEN
+    ASM_REWRITE_TAC[]]);;
+let source_accepted_ctor_return_arity_coverage_theorems=[
+ "SOURCE_ACCEPTED_LFP_CTOR_RETURN_ARITY_COVERAGE",SOURCE_ACCEPTED_LFP_CTOR_RETURN_ARITY_COVERAGE];;
+let ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith("Nonclosed theorem "^name);
+ Printf.printf "[SOURCE ACCEPTED CTOR RETURN ARITY COVERAGE VERIFIED] %s\n%!" name)source_accepted_ctor_return_arity_coverage_theorems;;

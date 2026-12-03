@@ -1,0 +1,64 @@
+{
+  "recorded_utc": "2026-12-01T03:01:36.059602+00:00",
+  "scope": "Approved retirement of the superseded Containers parent after exact Builders extension. No source/object/interface/export/log evidence is deleted or modified. This lifecycle receipt is not new proof evidence.",
+  "old_receipt": "verification/logs/hol-decoder-containers-warm-checkpoint.json",
+  "old_receipt_sha256": "be95957c96fab3988831e5bc3d306a628d885fcdbadcbf22a3dda6e95966957a",
+  "current_receipt": "verification/logs/hol-decoder-builders-warm-checkpoint.json",
+  "current_receipt_sha256": "06ea3d23621162723e329b0ab05236f2acc19d9dd206b2f78fbf5248dc0ee780",
+  "old_inventory_count": 2057,
+  "inventory_retained_in_current": true,
+  "before": {
+    "pid": 32113,
+    "state": "S",
+    "start_ticks": 3883872,
+    "children": [],
+    "rss_kib": 115380,
+    "command": "ocamlrun /tmp/conleche-field-debug/kernel ",
+    "executable": "/usr/bin/ocamlrun",
+    "memory_kib": {
+      "Rss": 115192,
+      "Pss": 108233,
+      "Private_Clean": 0,
+      "Private_Dirty": 105580
+    }
+  },
+  "memory_before_kib": {
+    "MemAvailable": 6420260,
+    "MemFree": 4230344,
+    "Buffers": 68976,
+    "Cached": 1402268
+  },
+  "status": "retired_preserved_parents_live",
+  "after": {
+    "pid": 32113,
+    "state": "Z",
+    "start_ticks": 3883872,
+    "children": [],
+    "rss_kib": 0
+  },
+  "signal": "SIGTERM",
+  "preserved_after": [
+    {
+      "pid": 43093,
+      "state": "S",
+      "start_ticks": 4781131,
+      "children": []
+    },
+    {
+      "pid": 40244,
+      "state": "S",
+      "start_ticks": 4535383,
+      "children": []
+    }
+  ],
+  "memory_after_kib": {
+    "MemAvailable": 6548968,
+    "MemFree": 4359036,
+    "Buffers": 68996,
+    "Cached": 1402264
+  },
+  "available_gain_kib": 128708,
+  "retired_private_memory_kib": 105580,
+  "termination_note": "Initial post-SIGTERM inspection raced the process exit between stat and exe reads. Subsequent exact-start-time inspection confirmed a zero-resident-memory zombie without children awaiting PID 1 reaping.",
+  "completed_utc": "2026-12-01T03:02:05.686003+00:00"
+}

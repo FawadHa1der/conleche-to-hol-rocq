@@ -1,0 +1,434 @@
+{
+  "status": "UNCOMPILED / UNSEALED: source audit only. No HOL term parsing, OCaml type check, tactics or kernel replay.",
+  "source_count": 1,
+  "planned_export_count": 3,
+  "issues": [],
+  "explicit_arity_checks": [],
+  "load_order": [
+    "Source_actual_cached_native_definition"
+  ],
+  "sources": [
+    {
+      "path": "hol-light/source_actual_cached_native_definition.ml",
+      "sha256": "f99d0423c529c7f90d51ee9ac1ee39d7ccfa5f905a7f50fe4a67d0a898af5e39",
+      "text": "(* The ordinary native-definition arm: check the header and value before\n   insertion, read the proposed record through the actual overlay, run\n   structural then WF certification, and push only after both succeed. *)\nopen Con_leche;;\nopen Source_actual_cached_knot;;\nopen Source_actual_cached_decl_common;;\nopen Source_actual_cached_nat_equations;;\nopen Source_actual_cached_wf_variants;;\nopen Source_actual_cached_reduce_pin;;\nopen Source_cached_calls;;\nopen Source_cached_invariant;;\nopen Source_cached_memo_lanes;;\nopen Source_indexed_env;;\nopen Source_indexed_lookup_v2;;\nopen Source_fueled_scopes;;\nopen Source_fuel_run_composition;;\nopen Source_knot_fuel_monotone;;\nopen Source_table_records;;\nopen Source_table_flatten;;\nopen Source_full_dispatch;;\nopen Source_declaration_checks;;\nopen Source_trust_stage;;\nopen Source_nat_pins;;\nopen Source_nat_structural;;\nopen Source_nat_definition_stage;;\nopen Source_nat_wf_checks;;\nopen Source_inference;;\nopen Source_lambda;;\nlet SOURCE_ORIGINAL_STORED_WF_PIN_MONOTONE = prove\n (`!mode pins env env2 c cv value hint.\n   Env_find env2 c=SOME(CIDefn cv value hint) ==>\n   source_fuelMonotone(\\fuel.source_checkDivModPin(source_pureKnot mode fuel)pins env env2 c)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_WF_CHECK_PIN] THEN\n  COND_CASES_TAC THEN ASM_REWRITE_TAC[SOURCE_ORIGINAL_WF_PIN_LOOP_MONOTONE;\n   SOURCE_FAIL;SOURCE_FUEL_MONOTONE_THROW]);;\nlet SOURCE_ACTUAL_NATIVE_DEFN_COMMON_FUEL = prove\n (`!f1 f2 f3 f4 mode pins env env2 cv value hint.\n   Env_find env2(cv_name cv)=SOME(CIDefn cv value hint) /\\\n   source_checkConstantVal(source_pureKnot mode f1)env cv=INR T /\\\n   source_checkValue(source_pureKnot mode f2)env cv value=INR T /\\\n   source_checkStructural(source_pureKnot mode f3)env env2(cv_name cv)=INR T /\\\n   (if MEM(cv_name cv)source_natWfNames then\n     source_checkDivModPin(source_pureKnot mode f4)pins env env2(cv_name cv) else INR T)=INR T ==>\n   ?fuel.source_checkConstantVal(source_pureKnot mode fuel)env cv=INR T /\\\n    source_checkValue(source_pureKnot mode fuel)env cv value=INR T /\\\n    source_checkStructural(source_pureKnot mode fuel)env env2(cv_name cv)=INR T /\\\n    (if MEM(cv_name cv)source_natWfNames then\n      source_checkDivModPin(source_pureKnot mode fuel)pins env env2(cv_name cv) else INR T)=INR T`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  EXISTS_TAC `f1+f2+f3+f4:num` THEN REPEAT CONJ_TAC THENL\n   [REWRITE_TAC[SOURCE_CHECK_CONSTANT_RUN] THEN\n    ASM_MESON_TAC[SOURCE_CHECK_CONSTANT_RUN;\n     REWRITE_RULE[SOURCE_CACHED_UNARY_PURE](SPEC `SourceMemoInfer` SOURCE_KNOT_UNARY_FUEL_MONO);\n     SOURCE_KNOT_ENSURE_SORT_FUEL_MONO;ARITH_RULE `f1<=f1+f2+f3+f4`];\n    REWRITE_TAC[SOURCE_CHECK_VALUE_RUN] THEN\n    ASM_MESON_TAC[SOURCE_CHECK_VALUE_RUN;\n     REWRITE_RULE[SOURCE_CACHED_UNARY_PURE](SPEC `SourceMemoInfer` SOURCE_KNOT_UNARY_FUEL_MONO);\n     SOURCE_KNOT_BINARY_FUEL_MONO;ARITH_RULE `f2<=f1+f2+f3+f4`];\n    REWRITE_TAC[SOURCE_STRUCTURAL_RUN;GSYM ALL_MEM] THEN\n    ASM_MESON_TAC[SOURCE_STRUCTURAL_RUN;GSYM ALL_MEM;SOURCE_KNOT_BINARY_FUEL_MONO;\n     ARITH_RULE `f3<=f1+f2+f3+f4`];\n    ASM_CASES_TAC `MEM(cv_name cv)source_natWfNames` THEN ASM_REWRITE_TAC[] THEN\n    ASM_MESON_TAC[SOURCE_ORIGINAL_STORED_WF_PIN_MONOTONE;SOURCE_FUEL_MONOTONE;\n     ARITH_RULE `f4<=f1+f2+f3+f4`]]);;\nlet SOURCE_ACTUAL_CACHED_CHECK_NATIVE_DEFN = new_definition\n `source_actualCachedCheckNativeDefn fuel mode exclusive key pins fe cv value hint=\n   source_cachedBind(source_actualCachedCheckConstant fuel mode exclusive key fe cv)(\\unused.\n   if MEM(cv_name cv)source_natOpNames \\/ MEM(cv_name cv)source_natWfNames then\n    source_cachedBind(source_actualCachedCheckDefnCI fuel mode exclusive key fe cv value hint)(\\ci.\n    source_cachedBind(source_actualCachedStructuralNat fuel mode fe\n      (source_indexedOverlayWith fe[ci])(cv_name cv))(\\unused.\n    source_cachedBind(if MEM(cv_name cv)source_natWfNames then\n      source_actualCachedWfPin fuel mode pins fe(source_indexedOverlayWith fe[ci])(cv_name cv)\n      else source_cachedPure T)(\\unused.source_cachedPure(source_indexedPush fe ci))))\n   else source_cachedThrow(MK_source_error SourceInternal SourceNativeNatUnsupported))`;;\nlet SOURCE_ACTUAL_CACHED_NATIVE_DEFN_SIMULATION = prove\n (`!fuel mode exclusive key pins before cv value hint st out next.\n   source_fueledPrefixShape before /\\ source_cachedOK mode(source_flattenEnv before)st /\\\n   source_actualCachedCheckNativeDefn fuel mode exclusive key pins(source_indexedMake before)\n    cv value hint st=INR(out,next) ==>\n   out=source_indexedMake(source_fullAddConst(CIDefn cv value hint)before) /\\\n   source_cachedOK mode(source_flattenEnv before)next /\\ source_cachedResidue next /\\\n   ?originalFuel.source_checkFullDecl(source_pureKnot mode originalFuel)pins before(DeclDefn cv value hint)=\n    INR(source_fullAddConst(CIDefn cv value hint)before)`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_ACTUAL_CACHED_CHECK_NATIVE_DEFN;SOURCE_CACHED_BIND_RUN] THEN\n  ASM_CASES_TAC `MEM(cv_name cv)source_natOpNames \\/ MEM(cv_name cv)source_natWfNames` THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_THROW_NO_RUN;SOURCE_CACHED_BIND_RUN;SOURCE_CACHED_PURE_RUN] THEN\n  STRIP_TAC THEN\n  SUBGOAL_THEN `?header s1 ci s2 structural s3 wf.\n   source_actualCachedCheckConstant fuel mode exclusive key(source_indexedMake before)cv st=INR(header,s1) /\\\n   source_actualCachedCheckDefnCI fuel mode exclusive key(source_indexedMake before)cv value hint s1=INR(ci,s2) /\\\n   source_actualCachedStructuralNat fuel mode(source_indexedMake before)\n    (source_indexedOverlayWith(source_indexedMake before)[ci])(cv_name cv)s2=INR(structural,s3) /\\\n   (if MEM(cv_name cv)source_natWfNames then\n     source_actualCachedWfPin fuel mode pins(source_indexedMake before)\n      (source_indexedOverlayWith(source_indexedMake before)[ci])(cv_name cv)\n     else source_cachedPure T)s3=INR(wf,next) /\\\n   out=source_indexedPush(source_indexedMake before)ci`\n   (X_CHOOSE_THEN `header:bool`(X_CHOOSE_THEN `s1:source_cached_state`\n    (X_CHOOSE_THEN `ci:constant_info`(X_CHOOSE_THEN `s2:source_cached_state`\n     (X_CHOOSE_THEN `structural:bool`(X_CHOOSE_THEN `s3:source_cached_state`\n      (X_CHOOSE_THEN `wf:bool` STRIP_ASSUME_TAC))))))) THENL [ASM_MESON_TAC[];ALL_TAC] THEN\n  SUBGOAL_THEN `source_envScoped(source_flattenEnv before) /\\ source_rulesScoped(source_flattenEnv before) /\\\n   source_ruleRhsScoped(source_flattenEnv before) /\\ source_projectionScoped(source_flattenEnv before) /\\\n   (!name.source_indexedFind(source_indexedMake before)name=Env_find(source_flattenEnv before)name) /\\\n   (!name field.source_indexedFindProj(source_indexedMake before)name field=\n     Env_findProj(source_flattenEnv before)name field)` STRIP_ASSUME_TAC THENL\n   [REWRITE_TAC[SOURCE_INDEXED_MAKE_FIND;SOURCE_FLATTEN_FIND;SOURCE_INDEXED_FIND_PROJ;\n      SOURCE_INDEXED_MAKE_TABLE;GSYM SOURCE_FULL_FIND_PROJ] THEN\n    ASM_MESON_TAC[SOURCE_FUELED_PREFIX_SCOPES;SOURCE_FUELED_PREFIX_SHAPE;\n      SOURCE_FULL_PROJECTION_REFINEMENT];ALL_TAC] THEN\n  SUBGOAL_THEN `source_cachedOK mode(source_flattenEnv before)s1 /\\ source_frame 0(cv_type cv) /\\\n   source_fuelRuns(\\f.source_checkConstantVal(source_pureKnot mode f)(source_flattenEnv before)cv)T`\n   STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[SOURCE_ACTUAL_CACHED_CONSTANT_SIMULATION];ALL_TAC] THEN\n  SUBGOAL_THEN `ci=CIDefn cv value hint /\\ source_cachedOK mode(source_flattenEnv before)s2 /\\\n   source_frame 0 value /\\ source_fuelRuns\n    (\\f.source_checkValue(source_pureKnot mode f)(source_flattenEnv before)cv value)T`\n   STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[SOURCE_ACTUAL_CACHED_DEFN_CI_SIMULATION];ALL_TAC] THEN\n  SUBGOAL_THEN `(!name.source_indexedFind(source_indexedOverlayWith(source_indexedMake before)[ci])name=\n     Env_find(source_flattenEnv(source_fullAddConst(CIDefn cv value hint)before))name) /\\\n   source_indexedFind(source_indexedOverlayWith(source_indexedMake before)[ci])(cv_name cv)=\n    SOME(CIDefn cv value hint) /\\\n   Env_find(source_flattenEnv(source_fullAddConst(CIDefn cv value hint)before))(cv_name cv)=\n    SOME(CIDefn cv value hint)` STRIP_ASSUME_TAC THENL\n   [ASM_REWRITE_TAC[SOURCE_INDEXED_ONE_OVERLAY_FIND;SOURCE_FLATTEN_ADD_CONST;\n     ENV_FIND;env_consts;find_const;toConstantVal];ALL_TAC] THEN\n  SUBGOAL_THEN `source_cachedOK mode(source_flattenEnv before)s3 /\\ source_fuelRuns\n   (\\f.source_checkStructural(source_pureKnot mode f)(source_flattenEnv before)\n     (source_flattenEnv(source_fullAddConst(CIDefn cv value hint)before))(cv_name cv))T`\n   STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[SOURCE_ACTUAL_CACHED_STRUCTURAL_NAT_SIMULATION];ALL_TAC] THEN\n  SUBGOAL_THEN `source_cachedOK mode(source_flattenEnv before)next /\\ source_fuelRuns\n   (\\f.if MEM(cv_name cv)source_natWfNames then\n     source_checkDivModPin(source_pureKnot mode f)pins(source_flattenEnv before)\n      (source_flattenEnv(source_fullAddConst(CIDefn cv value hint)before))(cv_name cv) else INR T)T`\n   STRIP_ASSUME_TAC THENL\n   [ASM_CASES_TAC `MEM(cv_name cv)source_natWfNames` THENL\n     [ASM_MESON_TAC[SOURCE_ACTUAL_CACHED_WF_PIN_SIMULATION];\n      ASM_REWRITE_TAC[SOURCE_FUEL_RUNS_PURE] THEN ASM_MESON_TAC[SOURCE_CACHED_PURE_RUN]];ALL_TAC] THEN\n  ASM_REWRITE_TAC[SOURCE_INDEXED_PUSH_MAKE] THEN CONJ_TAC THENL\n   [ASM_MESON_TAC[SOURCE_CACHED_OK_RESIDUE];ALL_TAC] THEN\n  SUBGOAL_THEN `?f.\n   source_checkConstantVal(source_pureKnot mode f)(source_flattenEnv before)cv=INR T /\\\n   source_checkValue(source_pureKnot mode f)(source_flattenEnv before)cv value=INR T /\\\n   source_checkStructural(source_pureKnot mode f)(source_flattenEnv before)\n    (source_flattenEnv(source_fullAddConst(CIDefn cv value hint)before))(cv_name cv)=INR T /\\\n   (if MEM(cv_name cv)source_natWfNames then\n     source_checkDivModPin(source_pureKnot mode f)pins(source_flattenEnv before)\n      (source_flattenEnv(source_fullAddConst(CIDefn cv value hint)before))(cv_name cv) else INR T)=INR T`\n   (X_CHOOSE_TAC `f:num`) THENL\n   [ASM_MESON_TAC[SOURCE_FUEL_RUNS;SOURCE_ACTUAL_NATIVE_DEFN_COMMON_FUEL];ALL_TAC] THEN\n  EXISTS_TAC `f:num` THEN\n  ASM_REWRITE_TAC[SOURCE_CHECK_FULL_DECL;SOURCE_CHECK_DEFN_NATIVE;SOURCE_CHECK_DEFN_STRUCTURAL;\n    SOURCE_CHECK_DEFN_VALUE;SOURCE_FULL_LIFT;SOURCE_BIND_INR;\n    GSYM SOURCE_FLATTEN_ADD_CONST;SOURCE_FULL_SET_CONSTS;SOURCE_FLATTEN_ENV;\n    env_consts;SOURCE_FULL_ADD_CONST;SOURCE_FULL_CONSTS;SOURCE_FULL_TABLES]);;\nlet source_actual_cached_native_definition_theorems=[\n \"SOURCE_ORIGINAL_STORED_WF_PIN_MONOTONE\",SOURCE_ORIGINAL_STORED_WF_PIN_MONOTONE;\n \"SOURCE_ACTUAL_NATIVE_DEFN_COMMON_FUEL\",SOURCE_ACTUAL_NATIVE_DEFN_COMMON_FUEL;\n \"SOURCE_ACTUAL_CACHED_NATIVE_DEFN_SIMULATION\",SOURCE_ACTUAL_CACHED_NATIVE_DEFN_SIMULATION];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE ACTUAL CACHED NATIVE DEFINITION VERIFIED] %s\\n%!\" name)source_actual_cached_native_definition_theorems;;\n",
+      "exports": [
+        "SOURCE_ORIGINAL_STORED_WF_PIN_MONOTONE",
+        "SOURCE_ACTUAL_NATIVE_DEFN_COMMON_FUEL",
+        "SOURCE_ACTUAL_CACHED_NATIVE_DEFN_SIMULATION"
+      ],
+      "opens": [
+        "Con_leche",
+        "Source_actual_cached_knot",
+        "Source_actual_cached_decl_common",
+        "Source_actual_cached_nat_equations",
+        "Source_actual_cached_wf_variants",
+        "Source_actual_cached_reduce_pin",
+        "Source_cached_calls",
+        "Source_cached_invariant",
+        "Source_cached_memo_lanes",
+        "Source_indexed_env",
+        "Source_indexed_lookup_v2",
+        "Source_fueled_scopes",
+        "Source_fuel_run_composition",
+        "Source_knot_fuel_monotone",
+        "Source_table_records",
+        "Source_table_flatten",
+        "Source_full_dispatch",
+        "Source_declaration_checks",
+        "Source_trust_stage",
+        "Source_nat_pins",
+        "Source_nat_structural",
+        "Source_nat_definition_stage",
+        "Source_nat_wf_checks",
+        "Source_inference",
+        "Source_lambda"
+      ]
+    }
+  ],
+  "preserved_337_sources": [
+    {
+      "path": "verification/logs/hol-parser-arbitrary-fuel-indexed-drafts-v1.json",
+      "sha256": "39a0d85ffbeea4a59d22b8eae7a61967fe97460bd0c0c6422194ce46a7c73269",
+      "source_count": 25,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-anyfuel-constructor-drafts-v1.json",
+      "sha256": "ccab952ea4e6ff776b75762a9d84985069e275e652e749080a43bc996bc94545",
+      "source_count": 103,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-anyfuel-block-drafts-v1.json",
+      "sha256": "43a1367099146b4e94acd5ac90a1d271b884f2286dd8154997ada8eb105184e6",
+      "source_count": 106,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-anyfuel-history-endpoints-drafts-v1.json",
+      "sha256": "35eab64c56323b503ceb6835d212ad2f27f1683513de187feafd99dd546f29ea",
+      "source_count": 6,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-indexed-push-chain-drafts-v1.json",
+      "sha256": "f073f8f1c43de4fbc0b7261a57db3776b31a21838a81c18b8388b40be3a8759b",
+      "source_count": 4,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-fresh-chain-drafts-v1.json",
+      "sha256": "e7f9a39585ecacf921dfe0fb3076fe7d18ea9b63a906d3b0a44dd5ad6d3934c1",
+      "source_count": 9,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-installer-guards-drafts-v1.json",
+      "sha256": "c2c085c25eccb4bc0b0eaefee869757ff1bcbab0df144f70497a625cde51bb48",
+      "source_count": 10,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-memo-depth-drafts-v1.json",
+      "sha256": "7b498a6e6fd1c8f6fe85006942a906598756b6c7a770488593df6273a487a402",
+      "source_count": 5,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-fuel-monotonicity-drafts-v1.json",
+      "sha256": "272d5c1a548af88b6dff0214b0fcefd40ba7861a1beb45dd895cc1100d562ae0",
+      "source_count": 10,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-bodies-production-drafts-v1.json",
+      "sha256": "ef41b4a77f1063ec778e1becee3fbb4f472108ce1b25440b2d617c1ddba02bc1",
+      "source_count": 12,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-bulk-leaves-drafts-v1.json",
+      "sha256": "94e17968ef7b818835089699be0b9dc2290a40da2ea92eecd6b80e1f3d5f42cc",
+      "source_count": 3,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-bulk-loops-drafts-v1.json",
+      "sha256": "72f5d5f755c931cc6ad53b44bf8977859bc27eed4528b67c717fe013d4542bca",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-spine-chained-drafts-v1.json",
+      "sha256": "6ef2fc651f71a050181d4f7e61cb2df3c88c3832d62c7b9f88fc3f2eb5a809b3",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-binder-chained-drafts-v1.json",
+      "sha256": "222880587212065a8324577f4970205a377940bcbec8eea630484932d083e687",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-inference-drafts-v1.json",
+      "sha256": "004da1fb5c2f2dd38f4d856cccd48f008c47155bcfaed507684e855549ff3ea6",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-whnf-drafts-v1.json",
+      "sha256": "a1e36d7e9e72cd2e3c12021eebaf58273607b3fba2f310021845f15acc8c30f0",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-inst-beta-drafts-v1.json",
+      "sha256": "749840c32a875e37e23342a0cc2dc87807fba5fbd80cc903c52b5c511e426f5f",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-beta-core-drafts-v1.json",
+      "sha256": "6be8143d8c8c63cc5127b3861f20d768d4174e9d2c7cbb36b3acf0a0fa144720",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-projection-iota-drafts-v1.json",
+      "sha256": "9eeb36a9d7884fc8a7e5fb0b54d39fb0365b9b02c993174ea8b6390e78791436",
+      "source_count": 3,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-iota-fire-drafts-v1.json",
+      "sha256": "c2b72764123d969db63ccb51cad4627658b9e6e02483d8824a4202805a6e9763",
+      "source_count": 3,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-major-iota-drafts-v1.json",
+      "sha256": "07a4c95447f3fd49e9afd68880d7ff54e007f1d0b2b98f737ae436472c2b4a5c",
+      "source_count": 4,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-core-loop-drafts-v1.json",
+      "sha256": "e4a014e8af244153281b8fdb0b78d05818d81654bf44c48201d4ecb04a5279ad",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-equality-dispatch-drafts-v1.json",
+      "sha256": "abc242523c50e5af8c9069415b3cd1eb0e68191d4b30db32a8695d03af817b0e",
+      "source_count": 3,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-delta-loops-drafts-v1.json",
+      "sha256": "9eb0e3cdccbd66d44538ff2834492614d45b95a004e1b70fc831f50843f013f4",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-eta-equality-drafts-v1.json",
+      "sha256": "15ef80b11d53400a2ab301dd1af246501b80ce3b7fce9814b999967127e2528f",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-proposition-equality-drafts-v1.json",
+      "sha256": "07bcc925874ba016c0103071b14dcc8f4659f08fb5019fa0fc4bd0d27609d597",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-knot-drafts-v1.json",
+      "sha256": "9f856a06d66cf64487928fc894a4382f3f2d72101fc3cc21dbdb923582327650",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-pending-drafts-v1.json",
+      "sha256": "91d1d5ae48e1fe92834e40457ff7a16247b6890555b49e107b718fbb20c082db",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-decl-common-drafts-v1.json",
+      "sha256": "3d13daf98db49bec3f3e0c275dda8a849cf186924f8c17265711e3873443fd54",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-basis-quotient-drafts-v1.json",
+      "sha256": "769ac02e6a4c10a113713a0f4ca7da05253e0fdcdff4f7acd355eabcf5229859",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-reduce-drafts-v1.json",
+      "sha256": "9afcbce853a2cd309043cd2d041654eb34ed6425af27a415c0835aee6a85e2b4",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-nat-equations-drafts-v1.json",
+      "sha256": "fd5c7d6fd87435dc4396945c852a3d21728bd3dea887f264bae5de182558ffae",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-wf-types-drafts-v1.json",
+      "sha256": "1e6945a735cca571b94a3fd04780cb0a13ad21ec93bd9c3b2302f139574e18ef",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-wf-certificates-drafts-v1.json",
+      "sha256": "189075a3b3031977b3e62dae11b74661e2961e90aa4907a9a1b83ed0fe62b6ae",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-wf-variants-drafts-v1.json",
+      "sha256": "699902e23d989bc4338763a0aaf61d0f37d8f3e8dbd36d4c7c85bdbbbd9521bd",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    }
+  ],
+  "audit_script": {
+    "path": "/tmp/conleche-audit-actual-native-definition.py",
+    "sha256": "f0632a13c83e48cd0c58d2ce0c3671b60e19c02a46b183d055b65ffaa9fa4fef",
+    "text": "from pathlib import Path\nimport ast, hashlib, json, re\n\nroot = Path('/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port')\nbase = root / 'hol-light'\nlogs = root / 'verification/logs'\nnames = ['source_actual_cached_native_definition']\nfiles = [base / (n + '.ml') for n in names]\nsha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()\naudit_source = Path('/tmp/conleche-audit-anyfuel-block.py')\ntree = ast.parse(audit_source.read_text())\nexec(compile(ast.Module(body=[x for x in tree.body if isinstance(x, ast.FunctionDef)\n    and x.name in ['arity', 'applications', 'lexical']], type_ignores=[]),\n    'source-audit-functions', 'exec'))\nmodules, providers, statements = {}, {}, {}\nfor path in base.glob('*.ml'):\n    source = path.read_text()\n    module = path.stem[0].upper() + path.stem[1:]\n    modules[module] = set(re.findall(r'(?m)^let(?:\\s+rec)?\\s+(\\w+)', source))\n    for name in modules[module]:\n        providers.setdefault(name, []).append(module)\n    for match in re.finditer(r'(?m)^let ((?:SOURCE|UC)_\\w+) = prove\\s*\\(\\s*`([^`]*)`', source):\n        statements[match[1]] = match[2]\n\nissues, sources, exports, arities, graph = [], [], [], [], {}\nfor path in files:\n    source = path.read_text()\n    code = re.sub(r'\\(\\*[\\s\\S]*?\\*\\)', '', source)\n    module = path.stem[0].upper() + path.stem[1:]\n    opens = re.findall(r'(?m)^open (\\w+);;', code)\n    have = modules[module].copy()\n    for opened in opens:\n        have |= modules.get(opened, set())\n    for name in set(re.findall(r'\\b(?:SOURCE|UC)_[A-Z0-9_]+\\b', code)) - have:\n        issues.append([path.name, 'missing direct theorem import', name, providers.get(name, [])])\n    try:\n        lexical(source)\n    except Exception:\n        issues.append([path.name, 'lexical delimiter/quote error'])\n    if any(ord(c) < 32 and c != '\\n' for c in source):\n        issues.append([path.name, 'unexpected control character'])\n    for bad in [r'\\bnew_axiom\\b', r'\\bmk_thm\\b', r'\\bCHEAT_TAC\\b',\n                r'\\bsource_checkFuel\\b', r'\\bsource_core\\b']:\n        if re.search(bad, code):\n            issues.append([path.name, 'forbidden shortcut', bad])\n    own = re.findall(r'(?m)^let ((?:SOURCE|UC)_[A-Z0-9_]+) = prove', code)\n    exports += own\n    for name, count, args in applications(source):\n        if name in statements:\n            bound = len(arity(statements[name]))\n            arities.append({'file': path.name, 'target': name, 'arguments': count,\n                            'leading_quantifiers': bound})\n            if count > bound:\n                issues.append([path.name, 'explicit arity exceeds quantifiers', name, count, bound])\n    sources.append({'path': str(path.relative_to(root)), 'sha256': sha(path),\n                    'text': source, 'exports': own, 'opens': opens})\n    graph[module] = [m for m in opens if m[0].lower() + m[1:] in names]\n\nseen, pending, order = set(), set(), []\ndef visit(module):\n    assert module not in pending, ('cycle', module)\n    if module in seen:\n        return\n    pending.add(module)\n    for dep in graph[module]:\n        visit(dep)\n    pending.remove(module)\n    seen.add(module)\n    order.append(module)\nfor module in graph:\n    visit(module)\n\nold = json.loads((logs / 'hol-parser-anyfuel-indexed-source-handoff-v1.json').read_text())\npreserved, count = [], 0\nfor entry in old['archives']:\n    archive = logs / entry['archive']\n    assert sha(archive) == entry['sha256']\n    data = json.loads(archive.read_text())\n    for row in data['sources']:\n        assert sha(root / row['path']) == row['sha256'], row['path']\n    count += len(data['sources'])\n    preserved.append({'path': str(archive.relative_to(root)), 'sha256': sha(archive),\n                      'source_count': len(data['sources']), 'all_live_sources_unchanged': True})\nassert count == 244\nnew_archive = logs / 'hol-parser-cached-fresh-chain-drafts-v1.json'\nassert sha(new_archive) == 'e7f9a39585ecacf921dfe0fb3076fe7d18ea9b63a906d3b0a44dd5ad6d3934c1'\nnew_prior = json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(new_prior['sources'])\nassert count == 253\npreserved.append({'path': str(new_archive.relative_to(root)), 'sha256': sha(new_archive), 'source_count': 9, 'all_live_sources_unchanged': True})\nextra_archive = logs / 'hol-parser-cached-installer-guards-drafts-v1.json'\nassert sha(extra_archive) == 'c2c085c25eccb4bc0b0eaefee869757ff1bcbab0df144f70497a625cde51bb48'\nextra_prior = json.loads(extra_archive.read_text())\nfor row in extra_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(extra_prior['sources'])\nassert count == 263\npreserved.append({'path': str(extra_archive.relative_to(root)), 'sha256': sha(extra_archive), 'source_count': 10, 'all_live_sources_unchanged': True})\nmemo_archive = logs / 'hol-parser-cached-memo-depth-drafts-v1.json'\nassert sha(memo_archive) == '7b498a6e6fd1c8f6fe85006942a906598756b6c7a770488593df6273a487a402'\nmemo_prior = json.loads(memo_archive.read_text())\nfor row in memo_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(memo_prior['sources'])\nassert count == 268\npreserved.append({'path': str(memo_archive.relative_to(root)), 'sha256': sha(memo_archive), 'source_count': 5, 'all_live_sources_unchanged': True})\nfuel_archive = logs / 'hol-parser-fuel-monotonicity-drafts-v1.json'\nassert sha(fuel_archive) == '272d5c1a548af88b6dff0214b0fcefd40ba7861a1beb45dd895cc1100d562ae0'\nfuel_prior = json.loads(fuel_archive.read_text())\nfor row in fuel_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(fuel_prior['sources'])\nassert count == 278\npreserved.append({'path': str(fuel_archive.relative_to(root)), 'sha256': sha(fuel_archive), 'source_count': 10, 'all_live_sources_unchanged': True})\nbody_archive = logs / 'hol-parser-cached-bodies-production-drafts-v1.json'\nassert sha(body_archive) == 'ef41b4a77f1063ec778e1becee3fbb4f472108ce1b25440b2d617c1ddba02bc1'\nbody_prior=json.loads(body_archive.read_text())\nfor row in body_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(body_prior['sources']);assert count==290\npreserved.append({'path':str(body_archive.relative_to(root)),'sha256':sha(body_archive),'source_count':12,'all_live_sources_unchanged':True})\nleaves_archive=logs/'hol-parser-cached-bulk-leaves-drafts-v1.json'\nassert sha(leaves_archive)=='94e17968ef7b818835089699be0b9dc2290a40da2ea92eecd6b80e1f3d5f42cc'\nleaves_prior=json.loads(leaves_archive.read_text())\nfor row in leaves_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(leaves_prior['sources']);assert count==293\npreserved.append({'path':str(leaves_archive.relative_to(root)),'sha256':sha(leaves_archive),'source_count':3,'all_live_sources_unchanged':True})\nloops_archive=logs/'hol-parser-cached-bulk-loops-drafts-v1.json'\nassert sha(loops_archive)=='72f5d5f755c931cc6ad53b44bf8977859bc27eed4528b67c717fe013d4542bca'\nloops_prior=json.loads(loops_archive.read_text())\nfor row in loops_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(loops_prior['sources']);assert count==295\npreserved.append({'path':str(loops_archive.relative_to(root)),'sha256':sha(loops_archive),'source_count':2,'all_live_sources_unchanged':True})\nspine_archive=logs/'hol-parser-spine-chained-drafts-v1.json'\nassert sha(spine_archive)=='6ef2fc651f71a050181d4f7e61cb2df3c88c3832d62c7b9f88fc3f2eb5a809b3'\nspine_prior=json.loads(spine_archive.read_text())\nfor row in spine_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(spine_prior['sources']);assert count==297\npreserved.append({'path':str(spine_archive.relative_to(root)),'sha256':sha(spine_archive),'source_count':2,'all_live_sources_unchanged':True})\nbinder_archive=logs/'hol-parser-binder-chained-drafts-v1.json'\nassert sha(binder_archive)=='222880587212065a8324577f4970205a377940bcbec8eea630484932d083e687'\nbinder_prior=json.loads(binder_archive.read_text())\nfor row in binder_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(binder_prior['sources']);assert count==299\npreserved.append({'path':str(binder_archive.relative_to(root)),'sha256':sha(binder_archive),'source_count':2,'all_live_sources_unchanged':True})\ninference_archive=logs/'hol-parser-cached-inference-drafts-v1.json'\nassert sha(inference_archive)=='004da1fb5c2f2dd38f4d856cccd48f008c47155bcfaed507684e855549ff3ea6'\ninference_prior=json.loads(inference_archive.read_text())\nfor row in inference_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(inference_prior['sources']);assert count==300\npreserved.append({'path':str(inference_archive.relative_to(root)),'sha256':sha(inference_archive),'source_count':1,'all_live_sources_unchanged':True})\nwhnf_archive=logs/'hol-parser-cached-whnf-drafts-v1.json'\nassert sha(whnf_archive)=='a1e36d7e9e72cd2e3c12021eebaf58273607b3fba2f310021845f15acc8c30f0'\nwhnf_prior=json.loads(whnf_archive.read_text())\nfor row in whnf_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(whnf_prior['sources']);assert count==302\npreserved.append({'path':str(whnf_archive.relative_to(root)),'sha256':sha(whnf_archive),'source_count':2,'all_live_sources_unchanged':True})\ninst_archive=logs/'hol-parser-cached-inst-beta-drafts-v1.json'\nassert sha(inst_archive)=='749840c32a875e37e23342a0cc2dc87807fba5fbd80cc903c52b5c511e426f5f'\ninst_prior=json.loads(inst_archive.read_text())\nfor row in inst_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(inst_prior['sources']);assert count==304\npreserved.append({'path':str(inst_archive.relative_to(root)),'sha256':sha(inst_archive),'source_count':2,'all_live_sources_unchanged':True})\nbeta_archive=logs/'hol-parser-beta-core-drafts-v1.json'\nassert sha(beta_archive)=='6be8143d8c8c63cc5127b3861f20d768d4174e9d2c7cbb36b3acf0a0fa144720'\nbeta_prior=json.loads(beta_archive.read_text())\nfor row in beta_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(beta_prior['sources']);assert count==305\npreserved.append({'path':str(beta_archive.relative_to(root)),'sha256':sha(beta_archive),'source_count':1,'all_live_sources_unchanged':True})\nprojection_archive=logs/'hol-parser-cached-projection-iota-drafts-v1.json'\nassert sha(projection_archive)=='9eeb36a9d7884fc8a7e5fb0b54d39fb0365b9b02c993174ea8b6390e78791436'\nprojection_prior=json.loads(projection_archive.read_text())\nfor row in projection_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(projection_prior['sources']);assert count==308\npreserved.append({'path':str(projection_archive.relative_to(root)),'sha256':sha(projection_archive),'source_count':3,'all_live_sources_unchanged':True})\nfire_archive=logs/'hol-parser-cached-iota-fire-drafts-v1.json'\nassert sha(fire_archive)=='c2b72764123d969db63ccb51cad4627658b9e6e02483d8824a4202805a6e9763'\nfire_prior=json.loads(fire_archive.read_text())\nfor row in fire_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(fire_prior['sources']);assert count==311\npreserved.append({'path':str(fire_archive.relative_to(root)),'sha256':sha(fire_archive),'source_count':3,'all_live_sources_unchanged':True})\nmajor_archive=logs/'hol-parser-cached-major-iota-drafts-v1.json'\nassert sha(major_archive)=='07a4c95447f3fd49e9afd68880d7ff54e007f1d0b2b98f737ae436472c2b4a5c'\nmajor_prior=json.loads(major_archive.read_text())\nfor row in major_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(major_prior['sources']);assert count==315\npreserved.append({'path':str(major_archive.relative_to(root)),'sha256':sha(major_archive),'source_count':4,'all_live_sources_unchanged':True})\ncore_archive=logs/'hol-parser-cached-core-loop-drafts-v1.json'\nassert sha(core_archive)=='e4a014e8af244153281b8fdb0b78d05818d81654bf44c48201d4ecb04a5279ad'\ncore_prior=json.loads(core_archive.read_text())\nfor row in core_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(core_prior['sources']);assert count==317\npreserved.append({'path':str(core_archive.relative_to(root)),'sha256':sha(core_archive),'source_count':2,'all_live_sources_unchanged':True})\nequality_archive=logs/'hol-parser-cached-equality-dispatch-drafts-v1.json'\nassert sha(equality_archive)=='abc242523c50e5af8c9069415b3cd1eb0e68191d4b30db32a8695d03af817b0e'\nequality_prior=json.loads(equality_archive.read_text())\nfor row in equality_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(equality_prior['sources']);assert count==320\npreserved.append({'path':str(equality_archive.relative_to(root)),'sha256':sha(equality_archive),'source_count':3,'all_live_sources_unchanged':True})\nloops_archive=logs/'hol-parser-cached-delta-loops-drafts-v1.json'\nassert sha(loops_archive)=='9eb0e3cdccbd66d44538ff2834492614d45b95a004e1b70fc831f50843f013f4'\nloops_prior=json.loads(loops_archive.read_text())\nfor row in loops_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(loops_prior['sources']);assert count==321\npreserved.append({'path':str(loops_archive.relative_to(root)),'sha256':sha(loops_archive),'source_count':1,'all_live_sources_unchanged':True})\neta_archive=logs/'hol-parser-cached-eta-equality-drafts-v1.json'\nassert sha(eta_archive)=='15ef80b11d53400a2ab301dd1af246501b80ce3b7fce9814b999967127e2528f'\neta_prior=json.loads(eta_archive.read_text())\nfor row in eta_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(eta_prior['sources']);assert count==323\npreserved.append({'path':str(eta_archive.relative_to(root)),'sha256':sha(eta_archive),'source_count':2,'all_live_sources_unchanged':True})\nprop_archive=logs/'hol-parser-cached-proposition-equality-drafts-v1.json'\nassert sha(prop_archive)=='07bcc925874ba016c0103071b14dcc8f4659f08fb5019fa0fc4bd0d27609d597'\nprop_prior=json.loads(prop_archive.read_text())\nfor row in prop_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(prop_prior['sources']);assert count==325\npreserved.append({'path':str(prop_archive.relative_to(root)),'sha256':sha(prop_archive),'source_count':2,'all_live_sources_unchanged':True})\nknot_archive=logs/'hol-parser-actual-cached-knot-drafts-v1.json'\nassert sha(knot_archive)=='9f856a06d66cf64487928fc894a4382f3f2d72101fc3cc21dbdb923582327650'\nknot_prior=json.loads(knot_archive.read_text())\nfor row in knot_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(knot_prior['sources']);assert count==327\npreserved.append({'path':str(knot_archive.relative_to(root)),'sha256':sha(knot_archive),'source_count':2,'all_live_sources_unchanged':True})\npending_archive=logs/'hol-parser-actual-cached-pending-drafts-v1.json'\nassert sha(pending_archive)=='91d1d5ae48e1fe92834e40457ff7a16247b6890555b49e107b718fbb20c082db'\npending_prior=json.loads(pending_archive.read_text())\nfor row in pending_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(pending_prior['sources']);assert count==329\npreserved.append({'path':str(pending_archive.relative_to(root)),'sha256':sha(pending_archive),'source_count':2,'all_live_sources_unchanged':True})\ndecl_archive=logs/'hol-parser-actual-cached-decl-common-drafts-v1.json'\nassert sha(decl_archive)=='3d13daf98db49bec3f3e0c275dda8a849cf186924f8c17265711e3873443fd54'\ndecl_prior=json.loads(decl_archive.read_text())\nfor row in decl_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(decl_prior['sources']);assert count==331\npreserved.append({'path':str(decl_archive.relative_to(root)),'sha256':sha(decl_archive),'source_count':2,'all_live_sources_unchanged':True})\nbasis_archive=logs/'hol-parser-actual-cached-basis-quotient-drafts-v1.json'\nassert sha(basis_archive)=='769ac02e6a4c10a113713a0f4ca7da05253e0fdcdff4f7acd355eabcf5229859'\nbasis_prior=json.loads(basis_archive.read_text())\nfor row in basis_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(basis_prior['sources']);assert count==332\npreserved.append({'path':str(basis_archive.relative_to(root)),'sha256':sha(basis_archive),'source_count':1,'all_live_sources_unchanged':True})\nreduce_archive=logs/'hol-parser-actual-cached-reduce-drafts-v1.json'\nassert sha(reduce_archive)=='9afcbce853a2cd309043cd2d041654eb34ed6425af27a415c0835aee6a85e2b4'\nreduce_prior=json.loads(reduce_archive.read_text())\nfor row in reduce_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(reduce_prior['sources']);assert count==333\npreserved.append({'path':str(reduce_archive.relative_to(root)),'sha256':sha(reduce_archive),'source_count':1,'all_live_sources_unchanged':True})\nnat_archive=logs/'hol-parser-actual-cached-nat-equations-drafts-v1.json'\nassert sha(nat_archive)=='fd5c7d6fd87435dc4396945c852a3d21728bd3dea887f264bae5de182558ffae'\nnat_prior=json.loads(nat_archive.read_text())\nfor row in nat_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(nat_prior['sources']);assert count==334\npreserved.append({'path':str(nat_archive.relative_to(root)),'sha256':sha(nat_archive),'source_count':1,'all_live_sources_unchanged':True})\nwf_archive=logs/'hol-parser-actual-cached-wf-types-drafts-v1.json'\nassert sha(wf_archive)=='1e6945a735cca571b94a3fd04780cb0a13ad21ec93bd9c3b2302f139574e18ef'\nwf_prior=json.loads(wf_archive.read_text())\nfor row in wf_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(wf_prior['sources']);assert count==335\npreserved.append({'path':str(wf_archive.relative_to(root)),'sha256':sha(wf_archive),'source_count':1,'all_live_sources_unchanged':True})\ncerts_archive=logs/'hol-parser-actual-cached-wf-certificates-drafts-v1.json'\nassert sha(certs_archive)=='189075a3b3031977b3e62dae11b74661e2961e90aa4907a9a1b83ed0fe62b6ae'\ncerts_prior=json.loads(certs_archive.read_text())\nfor row in certs_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(certs_prior['sources']);assert count==336\npreserved.append({'path':str(certs_archive.relative_to(root)),'sha256':sha(certs_archive),'source_count':1,'all_live_sources_unchanged':True})\nvariants_archive=logs/'hol-parser-actual-cached-wf-variants-drafts-v1.json'\nassert sha(variants_archive)=='699902e23d989bc4338763a0aaf61d0f37d8f3e8dbd36d4c7c85bdbbbd9521bd'\nvariants_prior=json.loads(variants_archive.read_text())\nfor row in variants_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(variants_prior['sources']);assert count==337\npreserved.append({'path':str(variants_archive.relative_to(root)),'sha256':sha(variants_archive),'source_count':1,'all_live_sources_unchanged':True})\nreport = {\n    'status': 'UNCOMPILED / UNSEALED: source audit only. No HOL term parsing, OCaml type check, tactics or kernel replay.',\n    'source_count': len(files), 'planned_export_count': len(exports), 'issues': issues,\n    'explicit_arity_checks': arities, 'load_order': order, 'sources': sources,\n    'preserved_337_sources': preserved,\n    'audit_script': {'path': str(Path(__file__)), 'sha256': sha(Path(__file__)), 'text': Path(__file__).read_text()},\n    'lexical_arity_helpers': {'path': str(audit_source), 'sha256': sha(audit_source),\n        'functions': ast.unparse(ast.Module(body=[x for x in tree.body if isinstance(x, ast.FunctionDef)\n            and x.name in ['arity', 'applications', 'lexical']], type_ignores=[]))},\n}\nPath('/tmp/conleche-actual-native-definition-source-audit.json').write_text(json.dumps(report, indent=2) + '\\n')\nprint(json.dumps({'source_count': len(files), 'planned_exports': len(exports),\n    'issues': issues, 'explicit_arities': len(arities), 'preserved_sources': count}, indent=2))\nassert not issues\n"
+  },
+  "lexical_arity_helpers": {
+    "path": "/tmp/conleche-audit-anyfuel-block.py",
+    "sha256": "15f6f863ac09fff06a056dac778159b5b2e6efb67283c6352508fae6f89012ba",
+    "functions": "def arity(s):\n    ns = []\n    while s.lstrip().startswith('!'):\n        a, s = s.lstrip()[1:].split('.', 1)\n        ns += a.split(':')[0].split()\n    return ns\n\ndef applications(s):\n    for m in re.finditer('\\\\b(I?SPECL)\\\\s*\\\\[', s):\n        a = m.end() - 1\n        i = a + 1\n        depth = 1\n        quote = string = False\n        seps = 0\n        while i < len(s):\n            c = s[i]\n            if c == '`' and (not string):\n                quote = not quote\n            elif c == '\"' and (not quote) and (i == 0 or s[i - 1] != '\\\\'):\n                string = not string\n            elif not quote and (not string):\n                if c == '[':\n                    depth += 1\n                elif c == ']':\n                    depth -= 1\n                    if depth == 0:\n                        break\n                elif c == ';' and depth == 1:\n                    seps += 1\n            i += 1\n        assert depth == 0\n        target = re.match('\\\\s*(?:[A-Za-z0-9_]+\\\\.)?(SOURCE_[A-Z0-9_]+)', s[i + 1:])\n        if target:\n            yield (target[1], seps + 1, s[a + 1:i])\n\ndef lexical(t):\n    stack = []\n    i = 0\n    state = 'code'\n    comment = 0\n    while i < len(t):\n        c = t[i]\n        pair = t[i:i + 2]\n        if state == 'comment':\n            if pair == '(*':\n                comment += 1\n                i += 2\n                continue\n            if pair == '*)':\n                comment -= 1\n                i += 2\n                state = 'code' if comment == 0 else 'comment'\n                continue\n        elif state == 'quote':\n            if c == '`':\n                state = 'code'\n        elif state == 'string':\n            if c == '\\\\':\n                i += 2\n                continue\n            if c == '\"':\n                state = 'code'\n        else:\n            if pair == '(*':\n                state = 'comment'\n                comment = 1\n                i += 2\n                continue\n            if c == '`':\n                state = 'quote'\n            elif c == '\"':\n                state = 'string'\n            elif c in '([{':\n                stack.append(c)\n            elif c in ')]}':\n                assert stack and stack.pop() == '({['[')}]'.index(c)]\n        i += 1\n    assert state == 'code' and (not stack)"
+  },
+  "created_utc": "2026-12-02T15:33:21.727339+00:00",
+  "upstream_anchors": [
+    {
+      "path": "upstream-con-leche/ConLeche/Kernel/DeclCheck.lean",
+      "sha256": "14b75f6185dc85576c68ae44c4fc1b193f6d297f6b1908a446e2b8346fc16762",
+      "agua_vendor_path": "upstream-con-agua/vendor/con-leche/ConLeche/Kernel/DeclCheck.lean",
+      "agua_vendor_sha256": "14b75f6185dc85576c68ae44c4fc1b193f6d297f6b1908a446e2b8346fc16762",
+      "agua_vendor_byte_identical": true,
+      "agua_vendor_diff": "",
+      "excerpts": [
+        {
+          "first_line": 388,
+          "last_line": 452,
+          "text": "def checkDivModCertsF (ops : CheckerOps m) (fe : FEnv) (c : Name)\n    (annVal : Expr) : List (List Expr \u00d7 Expr) \u2192 List Expr \u2192 m Bool\n  | [], [] => pure true\n  | (hyps, eqE) :: srest, proof :: prest => do\n    if divModCertGuardF fe c annVal hyps eqE proof then\n      let appliedA :=\n        (divModCertApplied (Expr.substConstAll c annVal proof)\n          (hyps.map (Expr.substConst0 c annVal)))\n      let tp \u2190 ops.inferType fe.env 4 appliedA\n      if \u2190 ops.isDefEq fe.env 4 tp (Expr.substConst0 c annVal eqE) then\n        checkDivModCertsF ops fe c annVal srest prest\n      else pure false\n    else pure false\n  | _, _ => pure false\n\n/-- `checkTypePins` through the index. -/\ndef checkTypePinsF (ops : CheckerOps m) (fe : FEnv) :\n    List (Name \u00d7 Expr) \u2192 m Bool\n  | [] => pure true\n  | p :: rest => do\n    if \u2190 ops.isDefEq fe.env 0 (typePinStoredF fe p.1) p.2 then\n      checkTypePinsF ops fe rest\n    else pure false\n\n/-- `checkDivModPinAt` through the index. -/\ndef checkDivModPinAtF (ops : CheckerOps m) (fe : FEnv) (c : Name)\n    (value' : Expr) (ps : NatOpPinSet) : m Bool := do\n  if \u2190 checkTypePinsF ops fe (divModTypePins ps c) then\n    let pinA := (divModDeclPin ps c)\n    let okPin \u2190 ops.isDefEq fe.env 0 value' pinA\n    if okPin then\n      checkDivModCertsF ops fe c value' (divModCertStmts c)\n        (divModCertProofs ps c)\n    else pure false\n  else pure false\n\n/-- `checkDivModPinLoop` through the index. -/\ndef checkDivModPinLoopF (ops : CheckerOps m) (fe : FEnv) (c : Name)\n    (value' : Expr) : List NatOpPinSet \u2192 List String \u2192 m Unit\n  | [], tried =>\n    throw (.notImplemented s!\"unsupported Nat.div/mod spelling ({c}: no \\\n      pin variant matched \u2014 {String.intercalate \"; \" tried})\")\n  | ps :: rest, tried =>\n    if divModPinGuardF ps fe c && divModCertsGuardF ps fe c value' then do\n      if \u2190 checkDivModPinAtF ops fe c value' ps then pure ()\n      else\n        checkDivModPinLoopF ops fe c value' rest\n          (tried ++ [divModAttemptReason ps])\n    else\n      checkDivModPinLoopF ops fe c value' rest\n        (tried ++ [s!\"{ps.toolchain}: pin or certificate ground constants \\\n          absent\"])\n\n/-- `checkDivModPin` through the index \u2014 the variant list is its\nparameter too (task #304). -/\ndef checkDivModPinF (ops : CheckerOps m) (pins : List NatOpPinSet)\n    (fe fe2 : FEnv) (c : Name) : m Unit := do\n  if divModEnvGuardF fe2 c then\n    match fe2.find? c with\n    | some (.defnInfo _ value' _) =>\n      checkDivModPinLoopF ops fe c value' pins []\n    | _ => throw (.internal s!\"Nat.div/mod operation not stored ({c})\")\n  else throw (.notImplemented\n    s!\"unsupported Nat.div/mod environment ({c})\")\n\n"
+        }
+      ]
+    },
+    {
+      "path": "upstream-con-leche/ConLeche/Cached/ParsedC.lean",
+      "sha256": "d0cf86da2630b3843e422c71cb4426d24bec06532f309971576d94e656335d9f",
+      "agua_vendor_path": "upstream-con-agua/vendor/con-leche/ConLeche/Cached/ParsedC.lean",
+      "agua_vendor_sha256": "d0cf86da2630b3843e422c71cb4426d24bec06532f309971576d94e656335d9f",
+      "agua_vendor_byte_identical": true,
+      "agua_vendor_diff": "",
+      "excerpts": [
+        {
+          "first_line": 147,
+          "last_line": 178,
+          "text": "def checkDeclC (pins : List NatOpPinSet) (fe : FEnv) (pd : Declaration) :\n    CheckCM FEnv :=\n  match pd with\n  | .defnDecl cv value hint => do\n    checkConstantValC mode fe cv\n    if natOpNames.contains cv.name || natDivModNames.contains cv.name then\n      let ci \u2190 checkDefnValCI mode fe cv value hint\n      let fe2 := fe.overlay [ci]\n      if natOpNames.contains cv.name then\n        unless natOpGuardF fe2 cv.name &&\n            (natOpDeps cv.name).all (natOpStoredOkF fe2) do\n          throw (.notImplemented\n            s!\"nonstandard structural Nat operation environment ({cv.name})\")\n        match fe2.find? cv.name with\n        | some (.defnInfo _ value' _) =>\n          let ok \u2190 certifyNatEqs (sharedOpsC mode fe) fe.env\n            ((natOpEquations 0 cv.name).map fun eq =>\n              (Expr.substConst0 cv.name value' eq.1,\n               Expr.substConst0 cv.name value' eq.2))\n          unless ok do\n            throw (.notImplemented\n              s!\"nonstandard structural Nat operation ({cv.name})\")\n        | _ => throw (.internal\n            s!\"structural Nat operation not stored ({cv.name})\")\n      if natDivModNames.contains cv.name then\n        checkDivModPinF (sharedOpsC mode fe) pins fe fe2 cv.name\n      pure (fe.push ci)\n    else\n      throw (.internal s!\"definition {cv.name} reached the ordinary step\")\n  | .thmDecl cv _ =>\n    throw (.internal s!\"theorem {cv.name} reached the ordinary step\")\n  | .opaqueDecl cv value => do\n"
+        }
+      ]
+    }
+  ],
+  "direct_source_dependencies": {
+    "Con_leche": {
+      "path": "hol-light/con_leche.ml",
+      "sha256": "b9cd76866cb87125cc2963cae26b5365e8829ddc354e8705e63b73fb490e6258"
+    },
+    "Source_actual_cached_knot": {
+      "path": "hol-light/source_actual_cached_knot.ml",
+      "sha256": "74c5a4a55d62fb7c0f562c61e50770736fca5de4ffa9e83b3d9767e25e9e1941"
+    },
+    "Source_actual_cached_decl_common": {
+      "path": "hol-light/source_actual_cached_decl_common.ml",
+      "sha256": "cdb357ab656845738e5b4316f9942e55a647409820d49b79cda3528d73241b12"
+    },
+    "Source_actual_cached_nat_equations": {
+      "path": "hol-light/source_actual_cached_nat_equations.ml",
+      "sha256": "b4adf112637c1a568a52e0766a2f1bf5e0f6a8e67d2ad77fb26b7e84b5b890d5"
+    },
+    "Source_actual_cached_wf_variants": {
+      "path": "hol-light/source_actual_cached_wf_variants.ml",
+      "sha256": "164e35cc4dee78c223af5b3fbf50fbfc9f6b3b6c62d4be941075465a2eda01ba"
+    },
+    "Source_actual_cached_reduce_pin": {
+      "path": "hol-light/source_actual_cached_reduce_pin.ml",
+      "sha256": "63754fb4ad8fc811567867b01eaedae718b82df21519d4c7c12a6783b07f413c"
+    },
+    "Source_cached_calls": {
+      "path": "hol-light/source_cached_calls.ml",
+      "sha256": "758855de474624d29c5c85776d113e2d5a0fc444885dd3826ca6a317dad4d704"
+    },
+    "Source_cached_invariant": {
+      "path": "hol-light/source_cached_invariant.ml",
+      "sha256": "d9bbe4d75df05589d29bfdbff2a7d072e99860b7d3720556afa4fdc590fa6268"
+    },
+    "Source_cached_memo_lanes": {
+      "path": "hol-light/source_cached_memo_lanes.ml",
+      "sha256": "8c7ff2998031d763db6c6a7f961a6d21848e2b45a81d51a50afbc46e91807166"
+    },
+    "Source_indexed_env": {
+      "path": "hol-light/source_indexed_env.ml",
+      "sha256": "5d2ce016edfb14312141f43ea6e4390fb2fc5b52926a5f1ea3fa495a8f1a84fe"
+    },
+    "Source_indexed_lookup_v2": {
+      "path": "hol-light/source_indexed_lookup_v2.ml",
+      "sha256": "3ff846bc70668165f1e8657387e7c2a91b5f2a5e288af7042918618003644a4f"
+    },
+    "Source_fueled_scopes": {
+      "path": "hol-light/source_fueled_scopes.ml",
+      "sha256": "00710baa7601388466683d7c2c7621d249a7e24f406dbafd474c506b4325bd9e"
+    },
+    "Source_fuel_run_composition": {
+      "path": "hol-light/source_fuel_run_composition.ml",
+      "sha256": "f92c53c26bc22d0e6b8482787b99e01f9d06a8df05c431b66351ee9eec3205d1"
+    },
+    "Source_knot_fuel_monotone": {
+      "path": "hol-light/source_knot_fuel_monotone.ml",
+      "sha256": "eaebeb863590700bb945589f03e587bb6b31a15ee8ce88f87d1dbf637e39c989"
+    },
+    "Source_table_records": {
+      "path": "hol-light/source_table_records.ml",
+      "sha256": "fb5d87f3d3d84df331653bffc2257d07e68e0c2856f022b49387e609362e5f79"
+    },
+    "Source_table_flatten": {
+      "path": "hol-light/source_table_flatten.ml",
+      "sha256": "acc360b53ad01ff98e4d2538a1030c120f9d4df7fd05683ed4e232b071c9956e"
+    },
+    "Source_full_dispatch": {
+      "path": "hol-light/source_full_dispatch.ml",
+      "sha256": "303d01b4af7f48e1a6cde2d371eaedabb5c030f3f775f36c71f36a72da04f612"
+    },
+    "Source_declaration_checks": {
+      "path": "hol-light/source_declaration_checks.ml",
+      "sha256": "429df67978a53a8c1c9452f0c85c0e997ffd626417e574efd61c7dfe85c51d38"
+    },
+    "Source_trust_stage": {
+      "path": "hol-light/source_trust_stage.ml",
+      "sha256": "ba382eb864bf460b7d1a3756cd4d338bf0e63c869df91559676223da84a28c24"
+    },
+    "Source_nat_pins": {
+      "path": "hol-light/source_nat_pins.ml",
+      "sha256": "3770cb4ff1ed2adea8591481b8c8379dde5cc423c142dfe1ef661c080839264f"
+    },
+    "Source_nat_structural": {
+      "path": "hol-light/source_nat_structural.ml",
+      "sha256": "e46394a073a2a044b1cc2300127019b5d9aa5187fe5f6fb21585e9edb3069f66"
+    },
+    "Source_nat_definition_stage": {
+      "path": "hol-light/source_nat_definition_stage.ml",
+      "sha256": "2a03555bb2e61264d2331a8734448966da76964129c5a4e8806c4fb97b04c0bb"
+    },
+    "Source_nat_wf_checks": {
+      "path": "hol-light/source_nat_wf_checks.ml",
+      "sha256": "862018c3295bd1442375172e64f12cbbd9840a324e9912e8812f9b7fc3285eaf"
+    },
+    "Source_inference": {
+      "path": "hol-light/source_inference.ml",
+      "sha256": "9c8d2e352861c89a11027ee76b693c30c1733aeea4602f02464ddc53a1a04801"
+    },
+    "Source_lambda": {
+      "path": "hol-light/source_lambda.ml",
+      "sha256": "1361b3a40bf42f09044eb7d0fc0e40aed569ebbd547233250645f430590bb404"
+    }
+  },
+  "quotation_delimiters": {
+    "quotations": 31,
+    "balanced": true,
+    "not_a_HOL_parser": true
+  },
+  "scope": [
+    "Concrete native-definition checker matches the source order: common header, native-name selection, checked unpushed definition record, one-record overlay, structural Nat certificate, conditional div/mod pin variants, final index push.",
+    "The exact overlay lookup and stored definition are derived from canonical index/overlay equations. The definition value frame comes from the actual value checker; no stored-record or value-frame premise remains in the final declaration theorem.",
+    "The final theorem derives pre-environment scopes and both lookup congruences from the existing full-prefix shape. It returns the exact full-environment push, CSOK for the pre-push core, actual cache residue, and an existential original full-declaration fuel witness.",
+    "Common header/value/structural/WF fuel is constructed by addition and genuine original monotonicity. No fixed default fuel, fuel bound, generic cached simulation callback, or completed InstallRun premise is assumed."
+  ],
+  "limitations": [
+    "One source and three proposed exports are UNCOMPILED/UNSEALED. Host lexical/import/arity and quotation checks are not HOL parsing, compilation, tactics or kernel acceptance.",
+    "This is the actual native definition arm. The ordinary cached general inductive block, all-arm dispatch, and actual phase-A InstallRun linkage remain open.",
+    "Post-push cache validity is deliberately not asserted: the source flush boundary must justify the next environment. The endpoint records its pre-push CSOK and cache residue exactly.",
+    "Runtime representation and final production parser/driver/foundation connection still require proof; error categories/sites retain the existing abstraction of diagnostic strings.",
+    "All 337 preceding archived sources and production handoff v4 remain byte-identical. All retained parents are untouched."
+  ],
+  "process_retention": "Source-only: no compiler/proof/linker/runtime/parent-control launch, retirement, restart or guard change.",
+  "source_audit_receipt": {
+    "path": "/tmp/conleche-actual-native-definition-source-audit.json",
+    "sha256": "b3e423f76a9f3c9cbfb50c4151c038cfc2c67e8a800bb510c99499df85759ea6"
+  },
+  "archive_script": {
+    "path": "/tmp/conleche-archive-actual-native-definition.py",
+    "sha256": "71905029806066649be080ee167b5e9a71ca1d0f9759fab94464f61ed19b26c0",
+    "text": "from pathlib import Path\nimport json, hashlib, re, datetime, difflib\nroot=Path('/Users/fawadhaider/code/codex-verification-of-con-leche-holight');port=root/'port'\nsha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()\naudit=Path('/tmp/conleche-actual-native-definition-source-audit.json');x=json.loads(audit.read_text());assert not x['issues']\ndeps={};quotations=0\nfor row in x['sources']:\n assert sha(port/row['path'])==row['sha256']\n for module in row['opens']:\n  p=port/'hol-light'/(module[0].lower()+module[1:]+'.ml')\n  if p.exists():deps[module]={'path':str(p.relative_to(port)),'sha256':sha(p)}\n for q in re.findall(r'`([^`]*)`',row['text']):\n  stack=[]\n  for c in q:\n   if c in '([{':stack.append(c)\n   elif c in ')]}':assert stack and stack.pop()=={')':'(',']':'[','}':'{'}[c],row['path']\n  assert not stack,row['path'];quotations+=1\nanchors=[]\nrefs={'ConLeche/Kernel/DeclCheck.lean':[(388,452)],'ConLeche/Cached/ParsedC.lean':[(147,178)]}\nfor name,ranges in refs.items():\n p=root/'upstream-con-leche'/name;v=root/'upstream-con-agua/vendor/con-leche'/name\n lines=p.read_text().splitlines(True);same=p.read_bytes()==v.read_bytes()\n anchors.append({'path':str(p.relative_to(root)),'sha256':sha(p),'agua_vendor_path':str(v.relative_to(root)),'agua_vendor_sha256':sha(v),'agua_vendor_byte_identical':same,'agua_vendor_diff':''.join(difflib.unified_diff(lines,v.read_text().splitlines(True))) if not same else '', 'excerpts':[{'first_line':a,'last_line':b,'text':''.join(lines[a-1:b])} for a,b in ranges]})\nx.update({'created_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'upstream_anchors':anchors,'direct_source_dependencies':deps,'quotation_delimiters':{'quotations':quotations,'balanced':True,'not_a_HOL_parser':True},\n 'scope':[\n 'Concrete native-definition checker matches the source order: common header, native-name selection, checked unpushed definition record, one-record overlay, structural Nat certificate, conditional div/mod pin variants, final index push.',\n 'The exact overlay lookup and stored definition are derived from canonical index/overlay equations. The definition value frame comes from the actual value checker; no stored-record or value-frame premise remains in the final declaration theorem.',\n 'The final theorem derives pre-environment scopes and both lookup congruences from the existing full-prefix shape. It returns the exact full-environment push, CSOK for the pre-push core, actual cache residue, and an existential original full-declaration fuel witness.',\n 'Common header/value/structural/WF fuel is constructed by addition and genuine original monotonicity. No fixed default fuel, fuel bound, generic cached simulation callback, or completed InstallRun premise is assumed.'\n ],\n 'limitations':[\n 'One source and three proposed exports are UNCOMPILED/UNSEALED. Host lexical/import/arity and quotation checks are not HOL parsing, compilation, tactics or kernel acceptance.',\n 'This is the actual native definition arm. The ordinary cached general inductive block, all-arm dispatch, and actual phase-A InstallRun linkage remain open.',\n 'Post-push cache validity is deliberately not asserted: the source flush boundary must justify the next environment. The endpoint records its pre-push CSOK and cache residue exactly.',\n 'Runtime representation and final production parser/driver/foundation connection still require proof; error categories/sites retain the existing abstraction of diagnostic strings.',\n 'All 337 preceding archived sources and production handoff v4 remain byte-identical. All retained parents are untouched.'\n ],'process_retention':'Source-only: no compiler/proof/linker/runtime/parent-control launch, retirement, restart or guard change.','source_audit_receipt':{'path':str(audit),'sha256':sha(audit)},'archive_script':{'path':str(Path(__file__)),'sha256':sha(Path(__file__)),'text':Path(__file__).read_text()}})\nout=port/'verification/logs/hol-parser-actual-cached-native-definition-drafts-v1.json';assert not out.exists();out.write_text(json.dumps(x,indent=2)+'\\n')\nprint(json.dumps({'path':str(out),'sha256':sha(out),'source_count':x['source_count'],'planned_exports':x['planned_export_count'],'preserved_prior_sources':337,'quotations':quotations}))\n"
+  }
+}

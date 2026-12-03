@@ -1,0 +1,34 @@
+[ACTUAL ROOT READBACK TARGET] elapsed=2.95 peakKiB=135912 minAvailableKiB=5170104
+0..0..1..2..solved at 6
+[ROOT READBACK LIST GOAL] forall n.
+    n < source_ctxNumParams ctx + LENGTH (source_ctxNames ctx)
+    ==> EL n
+        (list_of_seq
+         (\i.
+              interp S cval env
+              (source_readAt dt
+              (source_partialImage (source_nestHoleImg ctx []) i))
+              phi
+              target)
+        (source_ctxNumParams ctx + LENGTH (source_ctxNames ctx))) =
+        EL n
+        (APPEND
+         (list_of_seq (\i. target (dt - 1 - i)) (source_ctxNumParams ctx))
+        (MAP
+         (\n.
+              spine_apps S
+              (interp S cval env (EConst n (MAP LParam (source_ctxLps ctx)))
+               phi
+              target)
+              (list_of_seq (\i. target (dt - 1 - i))
+              (source_ctxNumParams ctx)))
+        (source_ctxNames ctx)))
+0..0..0..solved at 3
+0..0..2..solved at 5
+0..0..2..10..25..54..178..418..1143..2697..6901..15032..solved at 17964
+0..0..1..2..solved at 6
+[SOURCE FITTED ACTUAL ROOT READBACK VERIFIED] SOURCE_ACTUAL_ROOT_READBACK_VALUES
+[SOURCE FITTED ACTUAL ROOT READBACK VERIFIED] SOURCE_ACTUAL_ROOT_READBACK_RETAINED
+[SOURCE FITTED ACTUAL ROOT READBACK VERIFIED] SOURCE_ACTUAL_ROOT_READBACK_FITTED
+[FORWARD RELKIT PASS]
+[FORWARD RELKIT READY]

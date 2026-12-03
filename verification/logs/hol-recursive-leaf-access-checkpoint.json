@@ -1,0 +1,70 @@
+{
+  "recorded_utc": "2026-11-14T05:01:10.870605+00:00",
+  "status": "target_kernel_passed_full_audit_pending",
+  "modules": [
+    "Source_recursive_occurrence_slots",
+    "Source_recursive_hole_run",
+    "Source_recursive_leaf_access"
+  ],
+  "theorems": [
+    "SOURCE_NEST_HOLE_RANGE",
+    "SOURCE_CLOSED_OCCURRENCE_GUARD",
+    "SOURCE_CLOSED_OCCURRENCE_MASK",
+    "SOURCE_CLOSED_OCCURRENCE_SHIFT",
+    "SOURCE_NEST_POS_HOLE_RUN",
+    "SOURCE_NEST_POS_HOLE_COORDINATE",
+    "SOURCE_FIELD_SIZE_EMPTY",
+    "SOURCE_FIELD_SIZE_UNIT",
+    "SOURCE_FRAMED_ARGUMENTS_CONSTANT",
+    "SOURCE_CHECKED_ORDINARY_ACCESS",
+    "SOURCE_CHECKED_HOLE_ACCESS"
+  ],
+  "new_theorem_count": 11,
+  "source_sha256": {
+    "hol-light/source_recursive_occurrence_slots.ml": "3f530c910ffe37bfde676cef3d9b2e9e39411ea3c92ac23442c48f7b9ce0bb88",
+    "hol-light/source_recursive_hole_run.ml": "16dfd791bb0a8b6bbf9d36c3c09a06689800a059a70188333cdd98f3a25e5adc",
+    "hol-light/source_recursive_leaf_access.ml": "ced6b4693bb97020a831e1c7822e2bb447845462b0bc58113ded801a69f1b555"
+  },
+  "checked_objects": {
+    "source_recursive_occurrence_slots": {
+      ".ml": "3f530c910ffe37bfde676cef3d9b2e9e39411ea3c92ac23442c48f7b9ce0bb88",
+      ".cmo": "e761256032ae7ee70dd3561e0e1cb00b60dd7824ff0b12cc8130c2ba55d01dc3"
+    },
+    "source_recursive_hole_run": {
+      ".ml": "16dfd791bb0a8b6bbf9d36c3c09a06689800a059a70188333cdd98f3a25e5adc",
+      ".cmo": "345f10f612f4907d47585d638fff773e3aca32d8e1a9f74450795e02564d109f"
+    },
+    "source_recursive_leaf_access": {
+      ".ml": "ced6b4693bb97020a831e1c7822e2bb447845462b0bc58113ded801a69f1b555",
+      ".cmo": "0181bbfbf8c47217539b330d263163f71e8f6f44f91e99b1d87ff9e5faaf7c28"
+    }
+  },
+  "dependency_sha256": {
+    "hol-light/source_recursive_fields.ml": "029cf36e8f15140d1829238e3ddf9c81aa9805b7312099c7d8ef34c1e7dc659f",
+    "hol-light/source_nest_walk.ml": "c0df4a05a36b6b3c8a3225a5325aec4b03a03336cc93b34e73ba66d57c062be5",
+    "hol-light/source_nest_context.ml": "4ae2684b8cb4799b69018d34b73549c099c99feca48c65e847030bd5277ee807",
+    "hol-light/source_nest_frames.ml": "b2476f6d0f078f63f638b46fb57d144100de54890a793a447fbbedbdf34cf73c",
+    "hol-light/source_hole_closing.ml": "dcbfdabdfd4922ff345941c658bfca2a88385b01651e6452e3011dfe92ad146f",
+    "hol-light/source_positivity_frames.ml": "a441ad8e3dcac2d56fdba065780649a3de1f9913f74ba3cd62fd10b3a892c9c1",
+    "hol-light/source_ordinary_ctor.ml": "13c0560eb3715b841c97c3745e1486758070369e0ae2b8a89e1ba720d0563c03",
+    "hol-light/source_nat_reduction.ml": "33cecb4c494b7089bedd10087cca3f30c6f0c01a1b9cd9acd063e9788e934257"
+  },
+  "target_log": "verification/logs/hol-recursive-leaf-access-target.log",
+  "target_log_sha256": "e8ee1f0edce64112c5b3f92ae43690d379782a358f28b1e5f637cc85c10f5aec",
+  "attempt_log": "verification/logs/hol-recursive-target-build.log",
+  "target_command": "python3 /tmp/hol-recursive-check.py Source_recursive_fields Source_recursive_occurrence_slots Source_recursive_hole_run Source_recursive_leaf_access",
+  "retained_kernel_cutoff": "audited Source_ctor_eta_state inclusive; isolated FIFO child of /tmp/conleche-field-debug retained kernel",
+  "target_elapsed_seconds": 2.52,
+  "target_sampled_peak_kib": 85288,
+  "resource_guard": {
+    "child_rss_kib": 1048576,
+    "available_memory_floor_kib": 2097152,
+    "child_wall_seconds": 90
+  },
+  "upstream_commit": "e3fd221f1e43826653e210ff725fb2cc3e0d93f0",
+  "upstream_references": {
+    "ConLeche/Semantics/Inductives/HoleAcc.lean": "0d2a973eb41f74f33ba47a2db4c0a62fdbeabc5f50412bd40bc3d801e994f67b",
+    "ConLeche/Kernel/Inductives/Positivity.lean": "4bb6a0d0ce6f233dc81c7b542f65901d13709aa1b6e840a2676d0867344900f6"
+  },
+  "scope": "Exact executed positivity free-hole lookup and arity guards, reversed closing coordinates, binder shift, and actual ordinary/hole normalized-field accessibility, small support and proof-point stability. Ancestor holes and full proof-valued argument lists are retained. Semantic frame relations and point-freedom are explicit intermediate induction invariants. Product and stored-container cases, construction of these induction invariants from actual accepted blocks, and the final recursive carrier remain open. No prior source or runner changes."
+}

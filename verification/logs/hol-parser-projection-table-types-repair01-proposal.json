@@ -1,0 +1,67 @@
+{
+  "state": "Exact host-only repair; uncompiled/unsealed; no launch authorized by this metadata",
+  "source": "hol-light/source_projection_table_types_native.ml",
+  "source_sha256": "859e4951ea1a349a5b9d1f6bc97d363ee1afbd08c3147e69a87139427c7832e4",
+  "original_proposal": "verification/logs/hol-parser-projection-table-types-target-proposal.json",
+  "original_proposal_sha256": "5a7af498ee850ca9278752ef84bc7ba2d14eb767aececc40242bd50307433630",
+  "preserved_attempt_manifest": "verification/logs/hol-projection-table-types-native-attempt01-artifacts.json",
+  "preserved_attempt_manifest_sha256": "1db923491f89bd8a3d73284724f7a315aa94822a353c832f4f67fadfaa4b8c71",
+  "original_source_sha256": "8b7dac08002a6b45a76be0f59437f6104a63e8a962275df7ef1b690ec9fb399c",
+  "statement_name": "SOURCE_STRUCT_PROJ_TABLE_TYPES_NATIVE",
+  "statement_sha256": "db36adf1069b9cf7fac2c8ca5846c171530eecd1d1fff516abe848c2796998e4",
+  "statement_unchanged": true,
+  "repair": "Exactly three isolated tactic quotations now type checked as constant_val#klevel list before applying SND. No theorem statement, import, runner, guard, or prerequisite change.",
+  "edits": [
+    {
+      "location": "UNDISCH_TAC actual table run",
+      "old": "SND checked",
+      "new": "SND(checked:constant_val#klevel list)"
+    },
+    {
+      "location": "ABBREV_TAC actual table value",
+      "old": "SND checked",
+      "new": "SND(checked:constant_val#klevel list)"
+    },
+    {
+      "location": "EXISTS_TAC prior installed entry witness",
+      "old": "SND checked",
+      "new": "SND(checked:constant_val#klevel list)"
+    }
+  ],
+  "compiler": "/tmp/hol-projection-table-types-native-compile.py",
+  "compiler_sha256": "0e60990c09895589d7efc312ff50e4544cb97a0be638486fd16dc27f7555e05b",
+  "runner": "/tmp/hol-projection-table-types-native-run.py",
+  "runner_sha256": "7efb06c7cc562b6a4403953c041f339ceb74e7d8c83a7edf75b55e1cbd30eed3",
+  "parent_checkpoint_sha256": "f18e4c9dae50bce5cec92baf0ac3bb8131767ebf8d273a728cd8e31f9fa8088e",
+  "prerequisites": [
+    {
+      "checkpoint": "verification/logs/hol-projection-native-entry-checkpoint.json",
+      "sha256": "ee80a5ba2e5a2e388f7813fa2ccede8ff090fe869e160f6a7537eeb4b353fd96",
+      "new_sources": 1,
+      "new_exports": 1,
+      "elapsed_seconds": 9.24,
+      "peak_kib": 152532,
+      "minimum_available_kib": 2477148,
+      "scope": "Actual accepted constructor execution plus installed native records establishes new projection entry typing in the enlarged target environment. No target history, projection typing, or field-context callback is assumed."
+    },
+    {
+      "checkpoint": "verification/logs/hol-projection-table-native-checkpoint.json",
+      "sha256": "ea6558d87b002edae3192ef3f1a2ef85e69543da0c5ef18d0d7492aeb16a7708",
+      "new_sources": 1,
+      "new_exports": 2,
+      "elapsed_seconds": 0.2,
+      "peak_kib": 145832,
+      "minimum_available_kib": 2498404,
+      "scope": "Whole-table insertion retains native former, constructor-domain, syntax, parameter and frozen-reading records. This theorem supplies no new projection typing."
+    }
+  ],
+  "guards": "Unchanged 180 s / 1 GiB / 2 GiB; actual exit/idle after check; no warm.",
+  "scope": "Actual successful source table installation concludes all projection types in its enlarged environment, deriving every new entry from native constructor records and accepted source checks. Recursive singleton and erased carriers retained.",
+  "previous_stop": {
+    "elapsed_seconds": 9.72,
+    "peak_kib": 303764,
+    "minimum_available_kib": 2093496,
+    "reason": "Unchanged 2 GiB MemAvailable floor; both prerequisites replayed successfully; no fresh proof result",
+    "actual_exit_independently_verified": true
+  }
+}

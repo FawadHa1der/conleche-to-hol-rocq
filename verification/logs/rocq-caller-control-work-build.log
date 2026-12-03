@@ -1,0 +1,155 @@
+NATIVE TOOLCHAIN The Rocq Prover, version 9.2 compiled with OCaml 5.4.1 
+PRIOR4015 source/object identities and703 exact library identities verified.
+BUILD SourcePromiseRecordInvocation
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourcePromiseRecordInvocation.v"]
+EXIT 0 seconds 17.88 peakKiB 6216864 native_min_free_percentage 64
+BUILD SourcePromiseCallerScheduler
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourcePromiseCallerScheduler.v"]
+File "./SourcePromiseCallerScheduler.v", line 64, characters 87-102:
+Error: Found no subterm matching
+"SourceSchedulerQueueActorPacketOrigin.records B.Packet scheduler"
+in the current goal.
+
+EXIT 1 seconds 54.54 peakKiB 6482368 native_min_free_percentage 61
+NATIVE TOOLCHAIN The Rocq Prover, version 9.2 compiled with OCaml 5.4.1 
+PRIOR4015 source/object identities and703 exact library identities verified.
+BUILD SourcePromiseCallerScheduler
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourcePromiseCallerScheduler.v"]
+File "./SourcePromiseCallerScheduler.v", line 66, characters 10-19:
+Error:
+In environment
+mode : CheckMode
+fuel : nat
+pins : list NatWfChecks.NatWfChecks.PinSet
+ds : list Declaration
+hash : Name -> nat
+parts : nat
+base : SourceDeferredBase.SourceDeferredBase.BaseIdx
+gate, jobs : nat
+s : State
+owner, key : nat
+cell : SourceInstallPublicationControl.State S.B.Packet
+action : I.R.Action
+next : R.R.State R.W.Packet
+event : SourceTypedRefProtocol.Event (R.R.R.RecordState R.W.Packet) bool
+scheduler :
+  SourceSchedulerQueueActorState.SourceSchedulerQueueActorState.State
+    B.Packet
+Calls : I.callers action = [owner]
+Free : pending s owner = None
+At : nth_error (S.records (shared s)) key = Some cell
+Allowed : R.Allowed (S.workers (shared s)) key action
+Call : R.run action cell = Some (next, event)
+Actual :
+  SourceSchedulerQueueActorAmbientExecution.Step B.Packet hash base gate ds
+    jobs (B.scheduler (S.body (shared s))) scheduler
+Records :
+  SourceSchedulerQueueActorPacketOrigin.records B.Packet scheduler =
+  ExportRoundsSet.set (SourceInstallPublicationControl.State B.Packet)
+    (S.records (shared s)) key next
+Before : K.Valid B.Packet (project s)
+who : nat
+key0 : nat
+cell0 : SourceInstallPublicationControl.State ?M1573
+e :
+  nth_error
+    (K.refs ?M1573
+       {|
+         K.refs := ?M1578;
+         K.pending :=
+           K.replace (K.pending ?M1573 ?M1574) ?M1575 (Some ?M1576)
+       |})
+    key0 =
+  Some cell0
+Unable to unify
+ "K.pending ?V@{key0:=key; cell0:=cell; key:=key0; cell:=cell0}
+    {|
+      K.refs := ?out@{key0:=key; cell0:=cell; key:=key0; cell:=cell0};
+      K.pending :=
+        K.replace
+          (K.pending ?V@{key0:=key; cell0:=cell; key:=key0; cell:=cell0}
+             ?s@{key0:=key; cell0:=cell; key:=key0; cell:=cell0})
+          ?owner@{key0:=key; cell0:=cell; key:=key0; cell:=cell0}
+          (Some ?key@{key0:=key; cell0:=cell; key:=key0; cell:=cell0})
+    |} who =
+  Some key0"
+with
+ "K.pending B.Packet
+    {|
+      K.refs :=
+        ExportRoundsSet.set (SourceInstallPublicationControl.State B.Packet)
+          (S.records (shared s)) key next;
+      K.pending := K.replace (pending s) owner (Some key)
+    |} who =
+  Some key0".
+
+EXIT 1 seconds 53.08 peakKiB 6492608 native_min_free_percentage 63
+NATIVE TOOLCHAIN The Rocq Prover, version 9.2 compiled with OCaml 5.4.1 
+PRIOR4015 source/object identities and703 exact library identities verified.
+BUILD SourcePromiseCallerScheduler
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourcePromiseCallerScheduler.v"]
+File "./SourcePromiseCallerScheduler.v", line 72, characters 63-71:
+Error:
+In environment
+mode : CheckMode
+fuel : nat
+pins : list NatWfChecks.NatWfChecks.PinSet
+ds : list Declaration
+hash : Name -> nat
+parts : nat
+base : SourceDeferredBase.SourceDeferredBase.BaseIdx
+gate, jobs : nat
+s : State
+owner, key : nat
+cell : SourceInstallPublicationControl.State S.B.Packet
+next : R.R.State R.W.Packet
+event : SourceTypedRefProtocol.Event (R.R.R.RecordState R.W.Packet) bool
+scheduler :
+  SourceSchedulerQueueActorState.SourceSchedulerQueueActorState.State
+    B.Packet
+At : nth_error (S.records (shared s)) key = Some cell
+Call : R.run (R.Tick owner) cell = Some (next, event)
+Actual :
+  SourceSchedulerQueueActorAmbientExecution.Step B.Packet hash base gate ds
+    jobs (B.scheduler (S.body (shared s))) scheduler
+Records :
+  SourceSchedulerQueueActorPacketOrigin.records B.Packet scheduler =
+  ExportRoundsSet.set (SourceInstallPublicationControl.State B.Packet)
+    (S.records (shared s)) key next
+Before : K.Valid B.Packet (project s)
+Unable to unify
+ "I.I.RefStep I.R.W.Packet ?cell (I.callers ?action) ?event ?out"
+with "SourceInstallInvocationTrace.RefStep B.Packet cell [] ?event next".
+
+EXIT 1 seconds 57.18 peakKiB 6482992 native_min_free_percentage 58
+NATIVE TOOLCHAIN The Rocq Prover, version 9.2 compiled with OCaml 5.4.1 
+PRIOR4015 source/object identities and703 exact library identities verified.
+BUILD SourcePromiseCallerScheduler
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourcePromiseCallerScheduler.v"]
+File "./SourcePromiseCallerScheduler.v", line 95, characters 51-63:
+Error: Found no subterm matching "pending out owner" in the current goal.
+
+EXIT 1 seconds 56.21 peakKiB 6490112 native_min_free_percentage 55
+NATIVE TOOLCHAIN The Rocq Prover, version 9.2 compiled with OCaml 5.4.1 
+PRIOR4015 source/object identities and703 exact library identities verified.
+BUILD SourcePromiseCallerScheduler
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourcePromiseCallerScheduler.v"]
+EXIT 0 seconds 62.27 peakKiB 6528624 native_min_free_percentage 64
+BUILD SourcePromiseCallerReply
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourcePromiseCallerReply.v"]
+EXIT 0 seconds 110.72 peakKiB 7181120 native_min_free_percentage 63
+BUILD SourcePromiseRecordCall
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourcePromiseRecordCall.v"]
+EXIT 0 seconds 85.84 peakKiB 7030928 native_min_free_percentage 63
+BUILD SourcePromisePeekExecuted
+NATIVE COMPILER OCAMLRUNPARAM=o=1 rss_stop_threshold_kib=12582912 system_memory_free_percentage_floor=20
+COMMAND ["/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc", "-coqlib", "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/linux-coqlib", "-R", ".", "ConLeche", "SourcePromisePeekExecuted.v"]
+EXIT 0 seconds 159.06 peakKiB 8663648 native_min_free_percentage 68

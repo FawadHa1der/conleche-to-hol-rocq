@@ -1,0 +1,161 @@
+0..0..solved at 2
+0..0..solved at 2
+0..0..solved at 2
+0..0..0..solved at 3
+0..0..0..solved at 3
+0..0..1..4..7..10..solved at 16
+[SOURCE PROJECTION CARRIER WITNESS VERIFIED] SOURCE_LFP_PROJECTION_PARAMETER_SPINE
+[SOURCE PROJECTION CARRIER WITNESS VERIFIED] SOURCE_LFP_PROJECTION_CARRIER_CASE
+0..0..1..solved at 4
+0..0..1..solved at 4
+0..0..solved at 2
+0..0..1..solved at 4
+0..0..1..solved at 4
+0..0..1..2..3..7..12..17..40..64..92..solved at 117
+[SOURCE PROJECTION HEAD CARRIER VERIFIED] SOURCE_LFP_PROJECTION_HEAD
+[SOURCE PROJECTION HEAD CARRIER VERIFIED] SOURCE_LFP_PROJECTION_HEAD_CARRIER
+0..0..1..solved at 4
+0..0..solved at 2
+0..0..solved at 2
+0..0..1..2..5..solved at 11
+0..0..1..2..3..7..12..17..solved at 34
+0..0..solved at 2
+0..0..1..solved at 4
+[SOURCE PROJECTION SINGLETON ROW VERIFIED] SOURCE_LFP_PROJECTION_SINGLETON_ROW
+0..0..1..solved at 4
+0..0..1..3..7..12..26..solved at 33
+0..0..1..3..7..12..26..solved at 33
+0..0..1..3..5..14..35..solved at 42
+[SOURCE PROJECTION RAW CARRIER FIT VERIFIED] SOURCE_LFP_PROJECTION_LITERAL_FIT
+0..0..1..solved at 4
+0..0..solved at 2
+0..0..solved at 2
+0..0..1..2..5..9..15..26..37..52..89..136..207..solved at 316
+WITNESS_HEAD_RETURN
+
+  0 [`SetTheory S`]
+  1 [`source_lfpFormerRecord S D env cval`]
+  2 [`source_nthOption (source_lfpNames D) m = SOME n`]
+  3 [`Env_find env n = SOME (CIIndAll fcv caps)`]
+  4 [`caps_ctors caps = [cn]`]
+  5 [`Env_find env cn = SOME (CICtor cv np nf)`]
+  6 [`source_lfpConstructorDomains S D env`]
+  7 [`source_lfpCtorRawSyntax cv`]
+  8 [`source_lfpCtorUniform D cv`]
+  9 [`source_lfpCtorCanonicalSupport D cv`]
+ 10 [`source_lfpCtorParamLaw S D cv cval env`]
+ 11 [`source_retainedNames (source_lfpFrozenValues D) (source_lfpFrozenEnv D)
+      cval
+      env`]
+ 12 [`source_nameNodup (source_lfpLparams D)`]
+ 13 [`LENGTH us = LENGTH (source_lfpLparams D)`]
+ 14 [`np = LENGTH (source_lfpParams D)`]
+ 15 [`source_lfpIndices D m = []`]
+ 16 [`LENGTH values = np`]
+ 17 [`cv_type cv = source_mkPis (APPEND rawps rawfs) result`]
+ 18 [`LENGTH rawps = np`]
+ 19 [`LENGTH rawfs = nf`]
+ 20 [`spine_slots S (source_projectionHead S cval env phi n us) values`]
+ 21 [`st_IsTy S
+      (spine_apps S (source_projectionHead S cval env phi n us) values)`]
+ 22 [`st_mem S major
+      (spine_apps S (source_projectionHead S cval env phi n us) values)`]
+ 23 [`source_lfpFormerEntry D env m n fcv caps`]
+ 24 [`LENGTH values = LENGTH (source_lfpOwnParams D m)`]
+
+`LENGTH (source_lfpParams D) = LENGTH (source_lfpOwnParams D m)`
+WITNESS_HEAD_RETURN
+
+  0 [`SetTheory S`]
+  1 [`source_lfpFormerRecord S D env cval`]
+  2 [`source_nthOption (source_lfpNames D) m = SOME n`]
+  3 [`Env_find env n = SOME (CIIndAll fcv caps)`]
+  4 [`caps_ctors caps = [cn]`]
+  5 [`Env_find env cn = SOME (CICtor cv np nf)`]
+  6 [`source_lfpConstructorDomains S D env`]
+  7 [`source_lfpCtorRawSyntax cv`]
+  8 [`source_lfpCtorUniform D cv`]
+  9 [`source_lfpCtorCanonicalSupport D cv`]
+ 10 [`source_lfpCtorParamLaw S D cv cval env`]
+ 11 [`source_retainedNames (source_lfpFrozenValues D) (source_lfpFrozenEnv D)
+      cval
+      env`]
+ 12 [`source_nameNodup (source_lfpLparams D)`]
+ 13 [`LENGTH us = LENGTH (source_lfpLparams D)`]
+ 14 [`np = LENGTH (source_lfpParams D)`]
+ 15 [`source_lfpIndices D m = []`]
+ 16 [`LENGTH values = np`]
+ 17 [`cv_type cv = source_mkPis (APPEND rawps rawfs) result`]
+ 18 [`LENGTH rawps = np`]
+ 19 [`LENGTH rawfs = nf`]
+ 20 [`spine_slots S (source_projectionHead S cval env phi n us) values`]
+ 21 [`st_IsTy S
+      (spine_apps S (source_projectionHead S cval env phi n us) values)`]
+ 22 [`st_mem S major
+      (spine_apps S (source_projectionHead S cval env phi n us) values)`]
+ 23 [`source_lfpFormerEntry D env m n fcv caps`]
+ 24 [`LENGTH values = LENGTH (source_lfpOwnParams D m)`]
+
+`source_spineFit S (source_lfpFrozenValues D) (source_lfpFrozenEnv D)
+ (Level_substFn phi (source_lfpLparams D) us)
+ (\i. st_empty S)
+ (source_lfpParams D)
+ values /\
+ source_lfpParamSat S D (Level_substFn phi (source_lfpLparams D) us)
+ (source_consValues values (\i. st_empty S)) /\
+ (exists j xs.
+      source_lfpFit S D (Level_substFn phi (source_lfpLparams D) us)
+      (source_consValues values (\i. st_empty S))
+      (source_lfpCarrier S D (Level_substFn phi (source_lfpLparams D) us)
+      (source_consValues values (\i. st_empty S)))
+      m
+      (source_tupW S
+       (source_lfpIndexLevel D (Level_substFn phi (source_lfpLparams D) us)
+       m)
+      [])
+      j
+      xs /\
+      major =
+      source_lfpInjection D (Level_substFn phi (source_lfpLparams D) us) m j
+      xs)
+ ==> (exists xs.
+          LENGTH xs = nf /\
+          source_spineFit S cval env
+          (Level_substFn phi (source_lfpLparams D) us)
+          (\k. st_empty S)
+          (APPEND rawps rawfs)
+          (APPEND values xs) /\
+          major =
+          source_lfpInjection D (Level_substFn phi (source_lfpLparams D) us)
+          m
+          0
+          xs)`
+[DECODER PROJECTION INPUTS DEBUG FAIL] Dynlink.Error (Dynlink.Library's_module_initializers_failed "Failure(\"DISCH_TAC\")")
+Raised at Stdlib.failwith in file "stdlib.ml", line 29, characters 17-33
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from Source_projection_native_witness.SOURCE_LFP_PROJECTION_NATIVE_WITNESS in file "/tmp/conleche-projection-native-witness-debug/source_projection_native_witness.ml", lines 12-57, characters 43-20
+Called from Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", line 167, characters 16-25
+Re-raised at Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", lines 169-171, characters 6-39
+Called from Dynlink_common.Make.load.(fun) in file "otherlibs/dynlink/dynlink_common.ml", line 356, characters 11-54
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Stdlib__Fun.protect in file "fun.ml", line 34, characters 8-15
+Re-raised at Stdlib__Fun.protect in file "fun.ml", line 39, characters 6-52
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Decoder_projection_inputs_server.loop in file "/tmp/conleche-decoder-projection-inputs/decoder_projection_inputs_server.ml", line 15, characters 20-98
+
+[DECODER PROJECTION INPUTS DEBUG READY]

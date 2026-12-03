@@ -1,0 +1,26 @@
+(* Every literal declaration constructor preserves some concretely
+   constructed reading and stored native data, using its actual branch. *)
+open Con_leche;;
+open Source_container_history_full_axiom;;
+open Source_container_history_full_values;;
+open Source_container_history_full_basis;;
+open Source_container_history_full_inductive;;
+let SOURCE_CONTAINER_HISTORY_FULL_DECLARATION = prove
+ (`!decl S cval fe out mode pins ds blocks.
+   SetTheory S /\ source_containerHistoryInstalledState S(source_flattenEnv fe)cval blocks /\
+   source_verifiedChecks mode /\
+   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR fe /\
+   source_checkFullDecl(source_core mode)pins fe decl=INR out ==>
+   ?next nextBlocks. source_containerHistoryInstalledState S(source_flattenEnv out)next nextBlocks`,
+  MATCH_MP_TAC declaration_INDUCT THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THEN STRIP_TAC THENL
+   [ASM_MESON_TAC[SOURCE_CONTAINER_HISTORY_FULL_AXIOM];
+    ASM_MESON_TAC[SOURCE_CONTAINER_HISTORY_FULL_DEFINITION];
+    ASM_MESON_TAC[SOURCE_CONTAINER_HISTORY_FULL_THEOREM];
+    ASM_MESON_TAC[SOURCE_CONTAINER_HISTORY_FULL_OPAQUE];
+    ASM_MESON_TAC[SOURCE_CONTAINER_HISTORY_FULL_BASIS];
+    ASM_MESON_TAC[SOURCE_CONTAINER_HISTORY_FULL_INDUCTIVE];
+    ASM_MESON_TAC[SOURCE_CONTAINER_HISTORY_FULL_QUOTIENT]]);;
+let source_container_history_full_declaration_theorems=[
+ "SOURCE_CONTAINER_HISTORY_FULL_DECLARATION",SOURCE_CONTAINER_HISTORY_FULL_DECLARATION];;
+let ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith("Nonclosed theorem "^name);
+ Printf.printf "[SOURCE FULL DECLARATION HISTORY VERIFIED] %s\n%!" name)source_container_history_full_declaration_theorems;;

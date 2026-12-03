@@ -1,0 +1,96 @@
+{
+  "status": "Read-only source addendum; final corollary uncompiled/unsealed",
+  "recorded_utc": "2026-12-02T21:01:08.181355+00:00",
+  "eight_source_plan": {
+    "path": "verification/logs/rocq-parallel-post-commit-eight-source-plan.json",
+    "sha256": "0c6d00ed9cd45a3d12012f364348fac14f606e84fa4357d0c0570422965eb570"
+  },
+  "all_eight_current_source_hashes": {
+    "SourceParallelPostCommitIO": {
+      "path": "rocq/SourceParallelPostCommitIO.v",
+      "sha256": "e734f1193a8e71b03b90cab70007d1fb83e0b6c544f0814f13f7cd67af6ac804"
+    },
+    "SourceParallelPostCommitCounterGet": {
+      "path": "rocq/SourceParallelPostCommitCounterGet.v",
+      "sha256": "0682afc44c7cc8894736c1b3c153cfea1b87455a9ac75f407f03b1d6eccea030"
+    },
+    "SourceParallelPostCommitControl": {
+      "path": "rocq/SourceParallelPostCommitControl.v",
+      "sha256": "f6d97903f19824354af6f40c693efde1de4da631269be28d9f492a2ba52619f2"
+    },
+    "SourceParallelPostCommitFoundation": {
+      "path": "rocq/SourceParallelPostCommitFoundation.v",
+      "sha256": "4ca0b7182507be3b6a7cd64cbefa252a5d8d4ebf4002e420f6564128f90bd7f0"
+    },
+    "SourceParallelPostCommitProgram": {
+      "path": "rocq/SourceParallelPostCommitProgram.v",
+      "sha256": "350926221d832eaa5e9fd39cc877dc2e7be9731e789c6c125c2ac868617c559f"
+    },
+    "SourceParallelPostCommitExecution": {
+      "path": "rocq/SourceParallelPostCommitExecution.v",
+      "sha256": "58ab9f9df1cca477df9fd64e3fe9116c501fdb21670da472eec1390880c13a53"
+    },
+    "SourceParallelPostCommitProgramRefinement": {
+      "path": "rocq/SourceParallelPostCommitProgramRefinement.v",
+      "sha256": "f33304d570982118d006b51cbb1897828d6ad136e82e1e6599baf00ef4e8a4e2"
+    },
+    "SourceParallelPostCommitProgramFoundation": {
+      "path": "rocq/SourceParallelPostCommitProgramFoundation.v",
+      "sha256": "2ca2b427e893fb2901951182b5a0fd146ed54de1ba479687eb2277cbe2b535d9"
+    }
+  },
+  "new_source": {
+    "path": "rocq/SourceParallelPostCommitProgramFoundation.v",
+    "sha256": "2ca2b427e893fb2901951182b5a0fd146ed54de1ba479687eb2277cbe2b535d9",
+    "source": "(** The primitive foundation consumes execution of the literal mixed\n    postcommit program. The macro-control certificate is derived by\n    refinement, rather than supplied as an additional premise. *)\nFrom Stdlib Require Import Lists.List.\nFrom ConLeche Require Import Primitive SetTheory CoreBridge Access Syntax Denotes Semantics EnvExtend HoleAcc NatWfChecks\n CoreKnot SourceIndex CachedInstallDriver SourceParallelCallerMachine SourceParallelRuntimeReadMachine\n SourceParallelRuntimeMixedLive SourceParallelRuntimeCleanupTrace SourcePromiseReportedProgram SourcePublishedCommit\n SourceParallelPostCommitIO SourceParallelPostCommitProgram SourceParallelPostCommitProgramRefinement\n SourceParallelPostCommitFoundation SourcePoolMonitoredResults SourceCapableFoundation SourceIOEffects.\nImport ListNotations SourceIOEffects.\nUnset Implicit Arguments.\nModule SourceParallelPostCommitProgramFoundation.\nLocal Opaque SourcePoolMonitoredResults.check CoreKnot.checkFuel.\nSection Foundation.\nContext{V:Type}(C:P.Ops V)(M:P.Meta V)(H:P.Laws C).\nLet ST:SetTheory V:=fromCore C M H.\nLocal Existing Instance ST.\nVariables(mode:CheckMode)(pins:list NatWfChecks.NatWfChecks.PinSet).\nHypothesis verified:verifiedChecks mode=true.\nContext(OccChoice:P.Meta(V->@HoleAccessibility.Occ V))\n (TupleExt:forall f g:nat->V,(forall n,f n=g n)->f=g)(TreeMeta:P.Meta(Accessibility.BT V)).\nTheorem accepted ds hash parts base gate installJobs owner installStride total times tStart tasks\n programs prefix before reportBefore events after reportAfter calls installed jobs stride t0 choices trace rep:\n 0<parts->SourceParallelRuntimeReadMachine.Trace SourceParallelRuntimeMixedLive.Value mode CoreKnot.checkFuel pins ds hash parts base gate installJobs\n (SourceParallelCallerMachine.initial SourceParallelRuntimeMixedLive.Value ds hash base gate installJobs installStride programs)prefix before->\n SourceParallelPostCommitProgram.Run mode CoreKnot.checkFuel pins ds hash parts base gate installJobs owner installStride total(SourceParallelPostCommitIO.t0 times)\n (SourceParallelPostCommitProgram.whole times gate installJobs installStride tStart tasks\n  (SourcePromiseReportedProgram.run mode CoreKnot.checkFuel pins(SourcePublishedCommit.counters ds hash parts)ds))\n before reportBefore events after reportAfter calls(Normal(inr installed))->\n Runs(SourcePoolMonitoredResults.check mode(CachedInstallDriver.environment installed)(CachedInstallDriver.pendingChecks installed)\n jobs stride t0 choices)trace(Normal(Some(rep,inr tt)))->\n let env:=SourceIndex.environment(CachedInstallDriver.environment installed)in\n SourceParallelRuntimeCleanupTrace.stopped SourceParallelRuntimeMixedLive.Value after /\\\n (exists model:EnvModel env,inhabited(SourceCapableFoundation.State C M H env model)) /\\\n (forall ci,In ci(env_consts env)->cv_type(toConstantVal ci)=EConst falseName[]->False).\nProof.\n intros Parts Prefix Actual Checked.\n pose proof(SourceParallelPostCommitProgramRefinement.actual mode CoreKnot.checkFuel pins ds hash parts base gate installJobs owner installStride total times tStart tasks\n  _ before reportBefore events after reportAfter calls(Normal(inr installed))Actual)as Control.\n exact(SourceParallelPostCommitFoundation.accepted C M H mode pins verified OccChoice TupleExt TreeMeta\n  ds hash parts base gate installJobs owner installStride total times tStart tasks programs prefix before reportBefore\n  (SourceParallelPostCommitProgram.io events)after reportAfter calls installed jobs stride t0 choices trace rep\n  Parts Prefix Control Checked).\nQed.\nEnd Foundation.\nEnd SourceParallelPostCommitProgramFoundation.\nPrint Assumptions SourceParallelPostCommitProgramFoundation.accepted.\n",
+    "direct_local_imports": [
+      "Primitive",
+      "SetTheory",
+      "CoreBridge",
+      "Access",
+      "Syntax",
+      "Denotes",
+      "Semantics",
+      "EnvExtend",
+      "HoleAcc",
+      "NatWfChecks",
+      "CoreKnot",
+      "SourceIndex",
+      "CachedInstallDriver",
+      "SourceParallelCallerMachine",
+      "SourceParallelRuntimeReadMachine",
+      "SourceParallelRuntimeMixedLive",
+      "SourceParallelRuntimeCleanupTrace",
+      "SourcePromiseReportedProgram",
+      "SourcePublishedCommit",
+      "SourceParallelPostCommitIO",
+      "SourceParallelPostCommitProgram",
+      "SourceParallelPostCommitProgramRefinement",
+      "SourceParallelPostCommitFoundation",
+      "SourcePoolMonitoredResults",
+      "SourceCapableFoundation",
+      "SourceIOEffects"
+    ]
+  },
+  "prior_mixed_review": {
+    "path": "verification/logs/rocq-parallel-postcommit-mixed-source-review-parser-v1.json",
+    "sha256": "3adad9f2c3f25b655b33a060db91d78fabc84db61d56d229cdcd8185559c2ccf"
+  },
+  "conclusion": "No argument-order, assumption or source-consumer defect found by inspection. It derives Control from literal program execution and applies the unchanged macro foundation.",
+  "checks": [
+    "The primitive/metatheory/verified-mode section context is byte-identical to SourceParallelPostCommitFoundation. The full stopped/model/no-False conclusion is byte-identical.",
+    "Refinement.actual receives the same mode, exact CoreKnot.checkFuel, pins, declaration stream, hash, parts, base, gate, installJobs, owner, installStride, total, Times, tStart and tasks. Its inferred program is fixed by the Actual premise to the exact SourcePromiseReportedProgram.run with SourcePublishedCommit.counters ds hash parts.",
+    "The projected macro input is SourceParallelPostCommitProgram.io events. Before/after states, report states, calls and installed accumulator are carried unchanged. No independent control certificate, successful commit, stop choice or delivered packet vector is added.",
+    "Foundation.accepted receives the same positive-parts and initialized-prefix hypotheses; Control is the derived theorem, and Checked is exactly the original monitored pending-check execution.",
+    "Install jobs/stride remain distinct from pending-check jobs/stride. SourceParallelPostCommitIO.t0 times is used only for the commit program execution; pending-check t0 remains its separate input. No argument swap or accidental identification was found.",
+    "No new Axiom, Parameter or admitted proof occurs in the consumer. There is no new assumption compared with the inherited foundation except replacing its macro Run premise by the concrete mixed-program Run that implies it."
+  ],
+  "remaining_boundaries": [
+    "This is source inspection, not Rocq parsing, typechecking, tactic execution or kernel acceptance. All eight sources remain pending the memory admission/compiler/proof schedule.",
+    "Primitive laws, occurrence/tree metadata, tuple extensionality, verified mode, actual initialized prefix and monitored-check success remain explicit inherited premises; the corollary does not remove them.",
+    "Whole-task preparation, actual task/reference identities, worker termination, arbitrary native interleavings, clock provenance and final recursive audits remain open as in the earlier reviews."
+  ],
+  "definite_issues_found": [],
+  "source_edits": false,
+  "compiler_proof_fifo_or_parent_actions": false
+}

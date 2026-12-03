@@ -1,0 +1,290 @@
+0..0..1..solved at 4
+0..0..solved at 2
+0..0..solved at 2
+0..0..1..2..5..solved at 11
+0..0..1..2..3..7..12..17..solved at 34
+SINGLETON_BEFORE_ZERO
+
+  0 [`source_lfpFormerRecord S D env cval`]
+  1 [`source_nthOption (source_lfpNames D) m = SOME n`]
+  2 [`Env_find env n = SOME (CIIndAll fcv caps)`]
+  3 [`caps_ctors caps = [cn]`]
+  4 [`Env_find env cn = SOME (CICtor cv np nf)`]
+  5 [`source_lfpConstructorDomains S D env`]
+  6 [`source_lfpCtorRawSyntax cv`]
+  7 [`source_lfpParamSat S D phi params`]
+  8 [`c_inTupleSpace (st_core S) (source_lfpLevel D phi) (source_lfpWidth D)
+      (source_lfpIndexSpace S D phi params)
+      X`]
+  9 [`source_lfpFormerEntry D env m n fcv caps`]
+ 10 [`source_lfpCtorNames D m = [cn]`]
+ 11 [`m < source_lfpMembers D`]
+ 12 [`source_nthOption (source_lfpFields D m) j = SOME fs`]
+ 13 [`source_spineFit S (source_lfpFrozenValues D) (source_lfpFrozenEnv D)
+      phi
+      (source_lfpFrame S D phi params X)
+      fs
+      xs`]
+ 14 [`source_indexValue S (source_lfpFrozenValues D) (source_lfpFrozenEnv D)
+      phi
+      (source_lfpIndexLevel D phi m)
+      (source_consValues xs (source_lfpFrame S D phi params X))
+      (source_getDefault (source_lfpResults D m) j []) =
+      idx`]
+ 15 [`source_nthOption (source_lfpCtorNames D m) j = SOME (cv_name actual)`]
+ 16 [`Env_find env (cv_name actual) =
+      SOME (CICtor actual (LENGTH (source_lfpParams D)) fields)`]
+ 17 [`source_lfpCtorDomain S D m j actual fields`]
+
+`j = 0 /\
+ cv_name cv = cn /\
+ np = LENGTH (source_lfpParams D) /\
+ (exists fs.
+      source_nthOption (source_lfpFields D m) 0 = SOME fs /\
+      source_lfpCtorDomain S D m 0 cv nf /\
+      LENGTH fs = nf /\
+      LENGTH xs = nf /\
+      source_spineFit S (source_lfpFrozenValues D) (source_lfpFrozenEnv D)
+      phi
+      (source_lfpFrame S D phi params X)
+      fs
+      xs)`
+0..0..solved at 2
+SINGLETON_AFTER_ZERO
+
+  0 [`source_lfpFormerRecord S D env cval`]
+  1 [`source_nthOption (source_lfpNames D) m = SOME n`]
+  2 [`Env_find env n = SOME (CIIndAll fcv caps)`]
+  3 [`caps_ctors caps = [cn]`]
+  4 [`Env_find env cn = SOME (CICtor cv np nf)`]
+  5 [`source_lfpConstructorDomains S D env`]
+  6 [`source_lfpCtorRawSyntax cv`]
+  7 [`source_lfpParamSat S D phi params`]
+  8 [`c_inTupleSpace (st_core S) (source_lfpLevel D phi) (source_lfpWidth D)
+      (source_lfpIndexSpace S D phi params)
+      X`]
+  9 [`source_lfpFormerEntry D env m n fcv caps`]
+ 10 [`source_lfpCtorNames D m = [cn]`]
+ 11 [`m < source_lfpMembers D`]
+ 12 [`source_nthOption (source_lfpFields D m) 0 = SOME fs`]
+ 13 [`source_spineFit S (source_lfpFrozenValues D) (source_lfpFrozenEnv D)
+      phi
+      (source_lfpFrame S D phi params X)
+      fs
+      xs`]
+ 14 [`source_indexValue S (source_lfpFrozenValues D) (source_lfpFrozenEnv D)
+      phi
+      (source_lfpIndexLevel D phi m)
+      (source_consValues xs (source_lfpFrame S D phi params X))
+      (source_getDefault (source_lfpResults D m) 0 []) =
+      idx`]
+ 15 [`source_nthOption (source_lfpCtorNames D m) 0 = SOME (cv_name actual)`]
+ 16 [`Env_find env (cv_name actual) =
+      SOME (CICtor actual (LENGTH (source_lfpParams D)) fields)`]
+ 17 [`source_lfpCtorDomain S D m 0 actual fields`]
+
+`0 = 0 /\
+ cv_name cv = cn /\
+ np = LENGTH (source_lfpParams D) /\
+ (exists fs.
+      source_nthOption (source_lfpFields D m) 0 = SOME fs /\
+      source_lfpCtorDomain S D m 0 cv nf /\
+      LENGTH fs = nf /\
+      LENGTH xs = nf /\
+      source_spineFit S (source_lfpFrozenValues D) (source_lfpFrozenEnv D)
+      phi
+      (source_lfpFrame S D phi params X)
+      fs
+      xs)`
+SINGLETON_BEFORE_LOOKUP
+
+  0 [`source_lfpFormerRecord S D env cval`]
+  1 [`source_nthOption (source_lfpNames D) m = SOME n`]
+  2 [`Env_find env n = SOME (CIIndAll fcv caps)`]
+  3 [`caps_ctors caps = [cn]`]
+  4 [`Env_find env cn = SOME (CICtor cv np nf)`]
+  5 [`source_lfpConstructorDomains S D env`]
+  6 [`source_lfpCtorRawSyntax cv`]
+  7 [`source_lfpParamSat S D phi params`]
+  8 [`c_inTupleSpace (st_core S) (source_lfpLevel D phi) (source_lfpWidth D)
+      (source_lfpIndexSpace S D phi params)
+      X`]
+  9 [`source_lfpFormerEntry D env m n fcv caps`]
+ 10 [`source_lfpCtorNames D m = [cn]`]
+ 11 [`m < source_lfpMembers D`]
+ 12 [`source_nthOption (source_lfpFields D m) 0 = SOME fs`]
+ 13 [`source_spineFit S (source_lfpFrozenValues D) (source_lfpFrozenEnv D)
+      phi
+      (source_lfpFrame S D phi params X)
+      fs
+      xs`]
+ 14 [`source_indexValue S (source_lfpFrozenValues D) (source_lfpFrozenEnv D)
+      phi
+      (source_lfpIndexLevel D phi m)
+      (source_consValues xs (source_lfpFrame S D phi params X))
+      (source_getDefault (source_lfpResults D m) 0 []) =
+      idx`]
+ 15 [`source_nthOption (source_lfpCtorNames D m) 0 = SOME (cv_name actual)`]
+ 16 [`Env_find env (cv_name actual) =
+      SOME (CICtor actual (LENGTH (source_lfpParams D)) fields)`]
+ 17 [`source_lfpCtorDomain S D m 0 actual fields`]
+
+`SOME (cv_name actual) = SOME cn`
+SINGLETON_BEFORE_LOOKUP
+
+  0 [`source_lfpFormerRecord S D env cval`]
+  1 [`source_nthOption (source_lfpNames D) m = SOME n`]
+  2 [`Env_find env n = SOME (CIIndAll fcv caps)`]
+  3 [`caps_ctors caps = [cn]`]
+  4 [`Env_find env cn = SOME (CICtor cv np nf)`]
+  5 [`source_lfpConstructorDomains S D env`]
+  6 [`source_lfpCtorRawSyntax cv`]
+  7 [`source_lfpParamSat S D phi params`]
+  8 [`c_inTupleSpace (st_core S) (source_lfpLevel D phi) (source_lfpWidth D)
+      (source_lfpIndexSpace S D phi params)
+      X`]
+  9 [`source_lfpFormerEntry D env m n fcv caps`]
+ 10 [`source_lfpCtorNames D m = [cn]`]
+ 11 [`m < source_lfpMembers D`]
+ 12 [`source_nthOption (source_lfpFields D m) 0 = SOME fs`]
+ 13 [`source_spineFit S (source_lfpFrozenValues D) (source_lfpFrozenEnv D)
+      phi
+      (source_lfpFrame S D phi params X)
+      fs
+      xs`]
+ 14 [`source_indexValue S (source_lfpFrozenValues D) (source_lfpFrozenEnv D)
+      phi
+      (source_lfpIndexLevel D phi m)
+      (source_consValues xs (source_lfpFrame S D phi params X))
+      (source_getDefault (source_lfpResults D m) 0 []) =
+      idx`]
+ 15 [`source_nthOption (source_lfpCtorNames D m) 0 = SOME (cv_name actual)`]
+ 16 [`Env_find env (cv_name actual) =
+      SOME (CICtor actual (LENGTH (source_lfpParams D)) fields)`]
+ 17 [`source_lfpCtorDomain S D m 0 actual fields`]
+ 18 [`source_nthOption (source_lfpCtorNames D m) 0 = SOME cn`]
+
+`0 = 0 /\
+ cv_name cv = cn /\
+ np = LENGTH (source_lfpParams D) /\
+ (exists fs.
+      source_nthOption (source_lfpFields D m) 0 = SOME fs /\
+      source_lfpCtorDomain S D m 0 cv nf /\
+      LENGTH fs = nf /\
+      LENGTH xs = nf /\
+      source_spineFit S (source_lfpFrozenValues D) (source_lfpFrozenEnv D)
+      phi
+      (source_lfpFrame S D phi params X)
+      fs
+      xs)`
+SINGLETON_BEFORE_LENGTH
+
+  0 [`source_lfpFormerRecord S D env cval`]
+  1 [`source_nthOption (source_lfpNames D) m = SOME n`]
+  2 [`Env_find env n = SOME (CIIndAll fcv caps)`]
+  3 [`caps_ctors caps = [cn]`]
+  4 [`Env_find env cn = SOME (CICtor cv np nf)`]
+  5 [`source_lfpConstructorDomains S D env`]
+  6 [`source_lfpCtorRawSyntax cv`]
+  7 [`source_lfpParamSat S D phi params`]
+  8 [`c_inTupleSpace (st_core S) (source_lfpLevel D phi) (source_lfpWidth D)
+      (source_lfpIndexSpace S D phi params)
+      X`]
+  9 [`source_lfpFormerEntry D env m n fcv caps`]
+ 10 [`source_lfpCtorNames D m = [cn]`]
+ 11 [`m < source_lfpMembers D`]
+ 12 [`source_nthOption (source_lfpFields D m) 0 = SOME fs`]
+ 13 [`source_spineFit S (source_lfpFrozenValues D) (source_lfpFrozenEnv D)
+      phi
+      (source_lfpFrame S D phi params X)
+      fs
+      xs`]
+ 14 [`source_indexValue S (source_lfpFrozenValues D) (source_lfpFrozenEnv D)
+      phi
+      (source_lfpIndexLevel D phi m)
+      (source_consValues xs (source_lfpFrame S D phi params X))
+      (source_getDefault (source_lfpResults D m) 0 []) =
+      idx`]
+ 15 [`source_nthOption (source_lfpCtorNames D m) 0 = SOME (cv_name actual)`]
+ 16 [`Env_find env (cv_name actual) =
+      SOME (CICtor actual (LENGTH (source_lfpParams D)) fields)`]
+ 17 [`source_lfpCtorDomain S D m 0 actual fields`]
+ 18 [`SOME (cv_name actual) = SOME cn
+      ==> cv_name cv = cn /\
+          np = LENGTH (source_lfpParams D) /\
+          source_lfpCtorDomain S D m 0 cv nf`]
+
+`SOME (cv_name actual) = SOME cn`
+SINGLETON_BEFORE_LENGTH
+
+  0 [`source_lfpFormerRecord S D env cval`]
+  1 [`source_nthOption (source_lfpNames D) m = SOME n`]
+  2 [`Env_find env n = SOME (CIIndAll fcv caps)`]
+  3 [`caps_ctors caps = [cn]`]
+  4 [`Env_find env cn = SOME (CICtor cv np nf)`]
+  5 [`source_lfpConstructorDomains S D env`]
+  6 [`source_lfpCtorRawSyntax cv`]
+  7 [`source_lfpParamSat S D phi params`]
+  8 [`c_inTupleSpace (st_core S) (source_lfpLevel D phi) (source_lfpWidth D)
+      (source_lfpIndexSpace S D phi params)
+      X`]
+  9 [`source_lfpFormerEntry D env m n fcv caps`]
+ 10 [`source_lfpCtorNames D m = [cn]`]
+ 11 [`m < source_lfpMembers D`]
+ 12 [`source_nthOption (source_lfpFields D m) 0 = SOME fs`]
+ 13 [`source_spineFit S (source_lfpFrozenValues D) (source_lfpFrozenEnv D)
+      phi
+      (source_lfpFrame S D phi params X)
+      fs
+      xs`]
+ 14 [`source_indexValue S (source_lfpFrozenValues D) (source_lfpFrozenEnv D)
+      phi
+      (source_lfpIndexLevel D phi m)
+      (source_consValues xs (source_lfpFrame S D phi params X))
+      (source_getDefault (source_lfpResults D m) 0 []) =
+      idx`]
+ 15 [`source_nthOption (source_lfpCtorNames D m) 0 = SOME (cv_name actual)`]
+ 16 [`Env_find env (cv_name actual) =
+      SOME (CICtor actual (LENGTH (source_lfpParams D)) fields)`]
+ 17 [`source_lfpCtorDomain S D m 0 actual fields`]
+ 18 [`source_nthOption (source_lfpCtorNames D m) 0 = SOME cn`]
+ 19 [`SOME (cv_name actual) = SOME cn
+      ==> cv_name cv = cn /\
+          np = LENGTH (source_lfpParams D) /\
+          source_lfpCtorDomain S D m 0 cv nf`]
+
+`cv_name cv = cn /\
+ np = LENGTH (source_lfpParams D) /\
+ (exists fs'.
+      SOME fs = SOME fs' /\
+      source_lfpCtorDomain S D m 0 cv nf /\
+      LENGTH fs' = nf /\
+      LENGTH xs = nf /\
+      source_spineFit S (source_lfpFrozenValues D) (source_lfpFrozenEnv D)
+      phi
+      (source_lfpFrame S D phi params X)
+      fs'
+      xs)`
+[DECODER GRAPH CHOICE DEBUG FAIL] Dynlink.Error (Dynlink.Library's_module_initializers_failed "Failure(\"seqapply: Length mismatch\")")
+Raised at Stdlib.failwith in file "stdlib.ml", line 29, characters 17-33
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from Source_projection_singleton_row.SOURCE_LFP_PROJECTION_SINGLETON_ROW in file "/tmp/conleche-projection-singleton-row-debug/source_projection_singleton_row.ml", lines 14-59, characters 42-41
+Called from Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", line 167, characters 16-25
+Re-raised at Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", lines 169-171, characters 6-39
+Called from Dynlink_common.Make.load.(fun) in file "otherlibs/dynlink/dynlink_common.ml", line 356, characters 11-54
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Stdlib__Fun.protect in file "fun.ml", line 34, characters 8-15
+Re-raised at Stdlib__Fun.protect in file "fun.ml", line 39, characters 6-52
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Decoder_graph_choice_server.loop in file "/tmp/conleche-decoder-graph-choice/decoder_graph_choice_server.ml", line 15, characters 20-98
+
+[DECODER GRAPH CHOICE DEBUG READY]

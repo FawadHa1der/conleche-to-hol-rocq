@@ -1,0 +1,172 @@
+{
+  "status": "source_only_design_no_executable_execution_relation_or_proof_claim",
+  "accepted_checkpoint_sha256": "809b6b6f7e6d398274303fb229d64e7286142ab737e56587764acfc457969602",
+  "ordered_phase_packet": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-spawn-task-order-source-proposal-v1.json",
+  "ordered_phase_packet_sha256": "d900354429b9d41fa78d00b881075ea67eab09944f17ad9f2e85f156fca45f94",
+  "providers": {
+    "SourcePromiseRecordCall": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourcePromiseRecordCall.v",
+      "source_sha256": "cd29b357c1738c9a1e22a99ab39a37c801dd3894d5a9682f334d2d2b433fa5d7",
+      "object_sha256": "e8124539210d57b3aa0b98edd12695ee7369fdf81728f1880e5e30c42805bdca",
+      "reviewed_role": "Waiting interleave accepts a K.Step with owner-pending and foreign/shared frame evidence; its other clauses expose exact invoke/returned PCs."
+    },
+    "SourcePromiseCallerScheduler": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourcePromiseCallerScheduler.v",
+      "source_sha256": "969a855423da5437b3b3b1c297ff59d3dfb938e5b64811dbae51969678ff8262",
+      "object_sha256": "ddf4e3d550f19fd5499d030373af855deb71b445d29083badb198df4b608eb4c",
+      "reviewed_role": "Four low-level scheduler constructors; unchanged permits a claimed-scheduler transition, tick has a chosen actor, and invoke/returned have explicit actor/key. No enclosing worker PC."
+    },
+    "SourceParallelRuntimeControlledWait": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelRuntimeControlledWait.v",
+      "source_sha256": "61e7342265862ef9d20b6b5e68c4a1bd93fb75b651f5e2a92184c15f8d393830",
+      "object_sha256": "41692762cc7287b3f76107a3a427d7339b9e7742845b7c856df96efe273d40ad",
+      "reviewed_role": "Blocked interleave permits an arbitrary scheduler step satisfying wait/mutex/owner frames; these frames do not establish task-PC provenance."
+    },
+    "SourceParallelReadNextReadyProgram": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelReadNextReadyProgram.v",
+      "source_sha256": "d0cc3968a557769908372e46e0f772796b360e59fc46cfdcc7a3426e079d7619",
+      "object_sha256": "ee5b0fb96da4dd987353c0d6b2267e29ed4e7753bae0d38884d732728cbdd226",
+      "reviewed_role": "Cursor and idle subcalls selected by nextReady PC; cursor remains a whole executed subcall."
+    },
+    "SourceParallelReadIdleControl": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelReadIdleControl.v",
+      "source_sha256": "5c7bd9fe5dbe3dacf8d4981090aa2e6a7a1270be59bccdd4a552a9f1344428e1",
+      "object_sha256": "5585504407cd46aa6eb79d94df52dd50e5881c84dbdf866b75bdfa7ba175f89e",
+      "reviewed_role": "Sleeping wake_one/wake_all have an explicit notifier actor but no enclosing source-PC premise for that notifier."
+    },
+    "SourceParallelRuntimeControlledTiming": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelRuntimeControlledTiming.v",
+      "source_sha256": "89e854492e7e70a947d9873354254ec0b71ea7069b554d034e521ec7f83bc1e2",
+      "object_sha256": "2eea54174e6a5d904a99cfc27dd9674bfb97d6b434d1e314d1e4c511eca0190b",
+      "reviewed_role": "Executed joins clocks, guarded live calls, controlled installer and stats; nested bodies still contain admitted ambient histories."
+    },
+    "SourceParallelRuntimeControlledLive": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelRuntimeControlledLive.v",
+      "source_sha256": "817c8a212d7c25575add8fc66ef4fc2dc8dcba6195b64bb59ea1bacbb7cd940f",
+      "object_sha256": "9777b8910ab5313129db1faf67cae1af2ee0bb206218acb5de4c69085656a9f9",
+      "reviewed_role": "Guarded live call delegates to an entire live control trace."
+    },
+    "SourceParallelRuntimeLiveControl": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelRuntimeLiveControl.v",
+      "source_sha256": "50b8b2979479c7d9546e34ab3fc0a94be59a522fb1e07a391fd0426cde282e46",
+      "object_sha256": "3c723f61876ea1295bad706f9afa7f4923b52fca1d1f9fc721031afec2c3395f",
+      "reviewed_role": "Call contains SourceLiveMachine.Trace plus exact frame/entry/reply, not a per-worker scheduling provenance proof."
+    },
+    "SourceParallelRuntimeControlledGet": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelRuntimeControlledGet.v",
+      "source_sha256": "85a7759987ce5366afa6ec8450e915f6dcccb9f277de2283af6c7ee576157036",
+      "object_sha256": "7e4f06096eb7a716160a9fdf1fd4b9ed28434ed6e49c06d37a3da4583b1e7493",
+      "reviewed_role": "Available/SelfInstall/WaitDone are actual branch providers; any new joint execution should derive this existing Executed by erasure."
+    },
+    "SourceParallelRuntimeControlledLoop": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelRuntimeControlledLoop.v",
+      "source_sha256": "f804c849e84e1daf405e033c19e3eaffec2e11c184cba52473553776b88a061d",
+      "object_sha256": "4d54d19bc3f4a4fc691bc8ba54571865a175835642de0883bd3f202b64001203",
+      "reviewed_role": "Acquire/Report continuation program derives common runtime trace, but has no task table or drain reference."
+    },
+    "SourceParallelPostCommitProgram": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelPostCommitProgram.v",
+      "source_sha256": "7255fea72c249f932545e58377f8605d57a8df12076c716efa26d7c67984668c",
+      "object_sha256": "5b81583299547d308808ebe2c058d130b042da84869748b97eebb3b8d8473c4e",
+      "reviewed_role": "Literal suffix order includes report, stop, counters and output; wraps complete commit subcall and has no task/drain projection."
+    },
+    "SourceParallelRuntimeStopControlCleanup": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelRuntimeStopControlCleanup.v",
+      "source_sha256": "4549c83f05a3783735771ce194a79fd2e48ef5702ac2cb4bb636d75eb37fa1f7",
+      "object_sha256": "66370f70eae4dbd728def547b6113c1e26e858569f7f66c84a9e742bb8e6d646",
+      "reviewed_role": "Stop sync/cleanup must inherit notifier/foreign-step provenance from the same joint state."
+    }
+  },
+  "literal_source_excerpts": [
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/ConLeche/Driver/ParInstall.lean",
+      "sha256": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787",
+      "first_line": 550,
+      "last_line": 565,
+      "text": "partial def nextReady (sc : Sched) (n : Nat) (lo hi : Nat) :\n    IO (Option Nat \u00d7 Nat \u00d7 Nat) := do\n  if \u2190 sc.stop.get then return (none, lo, hi)\n  if let some d \u2190 popDeferred sc then return (some d, lo, hi)\n  let (k, lo, hi) \u2190 if lo < hi then pure (lo, lo + 1, hi) else\n    let lo' \u2190 sc.cursor.modifyGet fun c => (c, min n (c + cursorBlockSize))\n    pure (lo', lo' + 1, min n (lo' + cursorBlockSize))\n  if k < n then\n    if \u2190 decCount sc k then return (some k, lo, hi)\n    else nextReady sc n lo hi\n  else\n    sc.lock.lock\n    if !(\u2190 sc.stop.get) && (\u2190 sc.deferredN.get) == 0 then\n      sc.cv.wait sc.lock\n    sc.lock.unlock\n    nextReady sc n lo hi\n"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/ConLeche/Driver/ParInstall.lean",
+      "sha256": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787",
+      "first_line": 592,
+      "last_line": 597,
+      "text": "@[inline] def tryTake (sh : Shared mode ds B S vis) (k : Nat) : IO Bool := do\n  match sh.state[k]? with\n  | some r => r.modifyGet fun\n    | .free => (true, .taken)\n    | s => (false, s)\n  | none => return false\n"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/ConLeche/Driver/ParInstall.lean",
+      "sha256": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787",
+      "first_line": 606,
+      "last_line": 646,
+      "text": "    IO (WRes mode ds B S vis \u00d7 Option Nat) := do\n  let r := workerRes mode ds B S vis k\n  let cs := slotOfRes r\n  if !sh.noMark then\n    -- The result is marked persistent although other threads may read it\n    -- concurrently later (the slot's readers, the commit thread).  That is\n    -- safe only while an install result reaches no object that is\n    -- ALREADY multi-threaded and that another thread is still counting:\n    -- the mark would turn such an object persistent (`lean_mark_persistent`\n    -- does not skip a multi-threaded object) while other threads still\n    -- decrement its count \u2014 a data race.  Today a result reaches only\n    -- objects that are persistent already (the records, earlier results)\n    -- or fresh ones of its own.  If a slot, a slot thunk, a promise or an\n    -- `FEnv` (whose base layer holds the slots) ever ends up inside a\n    -- `ConstantInfo` or a `ValueGroup`, this mark must go.\n    let _ \u2190 unsafe Runtime.markPersistent r\n    let _ \u2190 unsafe Runtime.markPersistent cs\n  match sh.slotP[k]? with\n  | some p => p.resolve cs\n  | none => pure ()\n  -- the commit's checks, here: the slot is resolved, its thunk reads it\n  let good := goodB ds B S vis k r\n  let q : WRes mode ds B S vis := \u27e8(k, r, good), rfl, goodB_spec\u27e9\n  match sh.state[k]? with\n  | some st => st.set (.done q)\n  | none => pure ()\n  -- The handshake with `waitDone`: each side STORES (here the state,\n  -- there `commitWait`) and then LOADS the other's.  `IO.Ref`'s get and\n  -- set are sequentially consistent atomic exchanges (the runtime's\n  -- `lean_st_ref_get`/`_set` on a shared ref), so the two stores are\n  -- ordered and at least one side sees the other's: either the commit\n  -- thread sees `.done` and does not sleep, or this thread sees\n  -- `commitWait = k + 1` and signals.  The empty lock/unlock orders the\n  -- signal after the commit thread's own check under the lock, so the\n  -- signal cannot fall between that check and its `wait`.\n  if (\u2190 sh.commitWait.get) == k + 1 then\n    sh.commitLock.lock\n    sh.commitLock.unlock\n    sh.commitCv.notifyOne\n  let next \u2190 release sh.sched k\n  pure (q, next)\n"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/ConLeche/Driver/ParInstall.lean",
+      "sha256": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787",
+      "first_line": 660,
+      "last_line": 684,
+      "text": "@[inline] def installTimed (sh : Shared mode ds B S vis) (w k : Nat) (st : WStats) :\n    IO (WRes mode ds B S vis \u00d7 Option Nat \u00d7 WStats) := do\n  let ts \u2190 IO.monoNanosNow\n  let lv := sh.live.cur.size > 0\n  if lv then sh.live.begin w k ts\n  let (q, next) \u2190 installAndPublish sh k\n  let te \u2190 IO.monoNanosNow\n  if lv then sh.live.idle w\n  return (q, next, st.add k ts te)\n\n/-- One worker (number `w`): install the record its last install made\nready, else the next ready one, repeat until stopped; returns its\ntiming.  `lo hi` is its claimed block (`nextReady`). -/\npartial def workerLoop (sh : Shared mode ds B S vis) (w : Nat) (st : WStats)\n    (cont : Option Nat) (lo hi : Nat) : IO WStats := do\n  let (k?, lo, hi) \u2190 match cont with\n    | some k => pure (some k, lo, hi)\n    | none => nextReady sh.sched ds.size lo hi\n  match k? with\n  | none => return st\n  | some k =>\n    if \u2190 tryTake sh k then\n      let (_, next, st) \u2190 installTimed sh w k st\n      workerLoop sh w st next lo hi\n    else\n"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/ConLeche/Driver/ParInstall.lean",
+      "sha256": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787",
+      "first_line": 691,
+      "last_line": 697,
+      "text": "def stopWorkers (sh : Shared mode ds B S vis) (resolveAll : Bool) : IO Unit := do\n  sh.sched.stop.set true\n  sh.sched.lock.lock\n  sh.sched.lock.unlock\n  sh.sched.cv.notifyAll\n  if resolveAll then\n    for p in sh.slotP do\n"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/ConLeche/Driver/ParInstall.lean",
+      "sha256": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787",
+      "first_line": 701,
+      "last_line": 707,
+      "text": "@[inline] def peekDone (sh : Shared mode ds B S vis) (k : Nat) :\n    IO (Option (WRes mode ds B S vis)) := do\n  match sh.state[k]? with\n  | some st =>\n    if let .done q \u2190 st.get then return some q\n    return none\n  | none => return none\n"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/ConLeche/Driver/ParInstall.lean",
+      "sha256": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787",
+      "first_line": 714,
+      "last_line": 732,
+      "text": "partial def waitDone (sh : Shared mode ds B S vis) (cst : IO.Ref (Array Nat)) (k : Nat) :\n    IO (Option (WRes mode ds B S vis)) := do\n  match sh.state[k]? with\n  | none => return none\n  | some st =>\n    if let .done q \u2190 st.get then return some q\n    let t0 \u2190 IO.monoNanosNow\n    sh.commitWait.set (k + 1)\n    sh.commitLock.lock\n    let rec sleep : IO (WRes mode ds B S vis) := do\n      if let .done q \u2190 st.get then return q\n      sh.commitCv.wait sh.commitLock\n      sleep\n    let q \u2190 sleep\n    sh.commitLock.unlock\n    sh.commitWait.set 0\n    let t1 \u2190 IO.monoNanosNow\n    cst.modify fun a => (a.modify 0 (\u00b7 + 1)).modify 1 (\u00b7 + (t1 - t0))\n    return some q\n"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/ConLeche/Driver/ParInstall.lean",
+      "sha256": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787",
+      "first_line": 749,
+      "last_line": 792,
+      "text": "def commitLoop (err : IO.FS.Stream) (stride total t0 : Nat)\n    (hB : BaseInj B) (sh : Shared mode ds B S vis) (cst : IO.Ref (Array Nat))\n    (p\u2080 : Nat \u00d7 FEnv \u00d7 Array PendingCheck) :\n    (k i c : Nat) \u2192 (fe : FEnv) \u2192 (pend : Array PendingCheck) \u2192\n    fe.visibleBelow = c \u2192\n    InstallRun mode natOpPinSets (ds.toList.take k) p\u2080 (i, fe, pend) \u2192\n    IdxBelow fe \u2192 ViewAgrees B S fe \u2192\n      IO (Except (CheckError \u00d7 Nat)\n        (\u03a3' (p' : Nat \u00d7 FEnv \u00d7 Array PendingCheck),\n          PLift (InstallRun mode natOpPinSets ds.toList p\u2080 p')))\n  | k, i, c, fe, pend, hc, hrun, hidx, hag => do\n    if hk : k < ds.size then\n      let pd := ds[k]\n      have hlist : ds.toList.take (k + 1) = ds.toList.take k ++ [pd] := by\n        rw [List.take_add_one]\n        simp [pd, Array.getElem?_eq_getElem hk]\n      if stride > 0 && i % stride == 0 then\n        let now \u2190 IO.monoMsNow\n        let extra \u2190 sh.live.report fun j =>\n          match ds[j]? with\n          | some d => s!\"{ConLeche.Cached.declCLabel d} (#{j})\"\n          | none => s!\"record {j}\"\n        err.putStr s!\"con-leche: install {i}/{total} \\\n          {ConLeche.Cached.declCLabel pd} \\\n          t={ConLeche.Cached.msSecs (now - t0)}s{extra}\\n\"\n        err.flush\n      if hv : vis[k]? = some c then\n        -- the record's install: the installer's if it is done (read\n        -- first: the common case, and no claim attempt then), here if\n        -- nobody took it, else the installer's, slept for (never spun)\n        let q? : Option (WRes mode ds B S vis) \u2190 do\n          if let some q \u2190 peekDone sh k then pure (some q)\n          else if \u2190 tryTake sh k then\n            let tf0 \u2190 IO.monoNanosNow\n            let (q, next, st) \u2190 installTimed sh (sh.live.cur.size - 1) k (\u2190 sh.selfStats.get)\n            sh.selfStats.set st\n            if let some d := next then deferRecord sh.sched d\n            let tf1 \u2190 IO.monoNanosNow\n            cst.modify fun a => (a.modify 2 (\u00b7 + 1)).modify 3 (\u00b7 + (tf1 - tf0))\n            pure (some q)\n          else waitDone sh cst k\n        match q? with\n        | none => return mispredicted k i \"no install result\"\n        | some \u27e8(k', r, good), hr, hg\u27e9 =>\n"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/ConLeche/Driver/ParInstall.lean",
+      "sha256": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787",
+      "first_line": 992,
+      "last_line": 1001,
+      "text": "  let tStart \u2190 IO.monoNanosNow\n  let mut tasks := #[]\n  for w in [0:jobs] do\n    tasks := tasks.push\n      (\u2190 IO.asTask (prio := .dedicated) (ParInstall.workerLoop sh w {} none 0 0))\n  -- the join of the workers, for the process's exit (see the end)\n  drain.set do\n    for t in tasks do\n      let _ \u2190 IO.wait t\n  let cst \u2190 IO.mkRef (Array.replicate 4 0)\n"
+    }
+  ],
+  "hardest_remaining_gap": "A whole WorkerTaskStore.Round can contain foreign steps inside nextReady, record calls, live operations and installer control. Merely choosing its outer stored worker PC does not select those internal steps. A joint main-state wrapper around accepted ControlledLoop.Run would therefore leave the central provenance premise unproved.",
+  "concrete_refinement_plan": [
+    {
+      "part": "One shared record-state plus suspended caller PCs",
+      "construction": "Refine working cells with explicit Select/NextReady, Claim(Begin/Waiting/Done), Timed(StartClock/LiveBegin/Install/EndClock/LiveIdle), Loop and Returning continuations. Carry the current main Acquire/Report/Wait/Stop control in the same state; each shares the same runtime object. Preserve coarse Loop/Returning through an erasure or a boundary-only simulation, without modifying existing accepted statements."
+    },
+    {
+      "part": "Actor-labelled global primitive transition",
+      "construction": "Every transition selects a current task or main-thread control and applies only its literal own instruction. Owner record ticks require that actor to have the matching waiting operation. Shared scheduler changes must come from an explicit selected install/release/defer/stop instruction. Do not include a generic constructor taking an arbitrary old K.Step or desired output runtime/table."
+    },
+    {
+      "part": "Derive observer interference",
+      "construction": "Prove that a global step selected by a different actor preserves the observing pending/typed-ref/mutex fields, or performs the exact allowed sleeping\u2192reacquiring wake. Use these derived facts to construct RecordCall.interleave and ControlledWait.interleave in the erased observer history. They are conclusions of global-step classification, not premises of the new global step."
+    },
+    {
+      "part": "Derive call and program projections",
+      "construction": "Accumulate the owner/foreign projections to accepted record Runs, nextReady Runs, guarded live Call and controlled installer/timing calls. Only then derive ControlledGet.Executed, ControlledLoop.Run and PostCommitProgram.Run from the concrete joint main trace; retain task table/drain/report references throughout."
+    }
+  ],
+  "must_not_hide_as_assumption": [
+    "The existing coupled spawn accepts arbitrary abstract actor assignments. Distinct task handles do not imply distinct actors or separation from the commit actor. A source-level actor allocator and native mapping proof are needed before owner-frame lemmas can be discharged for all actual spawns. The current reviewed statements remain unchanged.",
+    "The notifier in accepted idle wake constructors is explicit but not yet selected by a stored publication/defer/stop PC. Its source ownership must be derived, not presumed.",
+    "The runtime initialized-prefix hypotheses used by installer packet/trace theorems are not automatically supplied by an arbitrary initial common runtime in SpawnTaskState; construction must reach that initialized runtime or retain the limitation honestly.",
+    "No blanket fair schedule, eventual result, result-vector, resolved prefix, synchronization relation, or successful Main exit may substitute for those operational derivations."
+  ],
+  "scope_boundary": "This design names the missing state/control refinement. It does not claim a new implementation, full primitive-interleaving equivalence, marked/IO-error worker support, native identity or termination proof.",
+  "no_compiler_proof_parent_FIFO_Docker_Git_or_shared_status_action": true
+}

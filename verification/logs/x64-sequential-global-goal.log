@@ -1,0 +1,48 @@
+1 goal
+  
+  G : physicalLayout
+  m : AguaL.mem
+  mode, plo, phi : nat
+  d : data
+  L : LayoutOk G
+  M : MemRel G m (dmem d)
+  Descriptors : AbiDescriptors G (dmem d)
+  Mode : mode < ng (layoutTable G)
+  Lo : plo < ng (layoutTable G)
+  Hi : phi < ng (layoutTable G)
+  Base : regs d R8 = address (tableAddress G)
+  FirstMemory :
+    MemRel G (AguaL.setGlobal m plo (regs d RSI))
+      (dmem (abiWritten G plo (regs d RSI) d))
+  FirstDescriptors :
+    AbiDescriptors G (dmem (abiWritten G plo (regs d RSI) d))
+  SecondMemory :
+    MemRel G
+      (AguaL.setGlobal (AguaL.setGlobal m plo (regs d RSI)) phi
+         (regs (abiWritten G plo (regs d RSI) d) RDX))
+      (dmem
+         (abiWritten G phi (regs (abiWritten G plo (regs d RSI) d) RDX)
+            (abiWritten G plo (regs d RSI) d)))
+  SecondDescriptors :
+    AbiDescriptors G
+      (dmem
+         (abiWritten G phi (regs (abiWritten G plo (regs d RSI) d) RDX)
+            (abiWritten G plo (regs d RSI) d)))
+  ReadyBase :
+    regs
+      (setReg
+         (abiWritten G phi (regs d RDX) (abiWritten G plo (regs d RSI) d))
+         RAX (W 2))
+      R8 =
+    address (tableAddress G)
+  ============================
+  Triple [abiGlobalWrite G mode RAX]
+    (fun t : data =>
+     t =
+     setReg (abiWritten G phi (regs d RDX) (abiWritten G plo (regs d RSI) d))
+       RAX (W 2))
+    (fun u : data =>
+     u = seqGlobalsState G mode plo phi d /\
+     MemRel G (seqGlobalsMem m mode plo phi (regs d RSI) (regs d RDX))
+       (dmem u) /\
+     AbiDescriptors G (dmem u))

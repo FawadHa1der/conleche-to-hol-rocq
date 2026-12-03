@@ -1,0 +1,450 @@
+{
+  "status": "source_only_uncompiled_unsealed",
+  "preserved_table_packet": {
+    "path": "port/verification/logs/hol-forward-table-invariant-source-review-v1.json",
+    "sha256": "82b44627177508ba80870a10fbec8058ad2f8428194fa099c7c9286959f39543"
+  },
+  "preserved_context_packet": {
+    "path": "port/verification/logs/hol-forward-context-availability-review-v1.json",
+    "sha256": "a45c22793ec0b9ac554884a057050ef1a5ed0eddb9fec390e0059bd4858c70a6"
+  },
+  "downstream_chain": {
+    "path": "port/verification/logs/hol-forward-runtime-joined-chain-v1.json",
+    "sha256": "eadfe1c5ca6304184e964d1ad631c95927c660144bcdf6b6059a78f44208f8e9"
+  },
+  "files": [
+    {
+      "path": "port/hol-light/source_container_history_full_runtime_obligations.ml",
+      "sha256": "9a4865753bce51f752bcd44bfaf27fe4706ebb033dc6329655e03c1def56f445",
+      "source": "(* Source-only execution witnesses for the actual full-declaration branches.\n   QType establishes the quotient package; other quotient records are no-ops.\n   Native WF certificate checks use the incoming environment and its derived\n   checker services. No theorem below assumes those services as a callback. *)\nopen Con_leche;;\nopen Source_context_exact;;\nopen Source_full_dispatch;;\nopen Source_full_models;;\nopen Source_result_geometry;;\nopen Source_quotient_stage;;\nopen Source_basis_stage;;\nopen Source_basis_recursors;;\nopen Source_declaration_checks;;\nopen Source_nat_definition_stage;;\nopen Source_nat_structural;;\nopen Source_nat_wf_accepted;;\nopen Source_nat_wf_certified_install;;\nopen Source_container_history_installed_state;;\nopen Source_container_history_state;;\nopen Source_container_history_services;;\n\nlet SOURCE_FULL_QUOTIENT_EXECUTED_RUN = prove\n (`!r pins fe kind cv out.\n   source_checkFullDecl r pins fe(DeclQuot kind cv)=INR out ==>\n   source_checkQuotient(source_flattenEnv fe)kind cv=INR(source_flattenEnv out)`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CHECK_FULL_DECL] THEN DISCH_TAC THEN\n  MATCH_MP_TAC SOURCE_FULL_LIFT_RAW THEN EXISTS_TAC `fe:source_full_env` THEN\n  CONJ_TAC THENL [FIRST_ASSUM ACCEPT_TAC;MESON_TAC[SOURCE_QUOTIENT_RESULT_GEOMETRY]]);;\n\nlet SOURCE_FULL_QUOTIENT_EXECUTED_BRANCHES = prove\n (`!r pins fe kind cv out.\n   source_checkFullDecl r pins fe(DeclQuot kind cv)=INR out ==>\n   source_quotPinHit kind cv /\\\n   ((kind=QType /\\\n     Env_find(source_flattenEnv fe)eqName=SOME eqCI /\\\n     source_checkBasis(source_flattenEnv fe)BasisQuot=INR(source_flattenEnv out)) \\/\n    (~(kind=QType) /\\ source_flattenEnv out=source_flattenEnv fe))`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN\n  MP_TAC(SPEC_ALL SOURCE_FULL_QUOTIENT_EXECUTED_RUN) THEN\n  ANTS_TAC THENL [FIRST_ASSUM ACCEPT_TAC;ALL_TAC] THEN\n  REWRITE_TAC[SOURCE_CHECK_QUOTIENT_RUN] THEN\n  DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC DISJ_CASES_TAC) THENL\n   [CONJ_TAC THENL [FIRST_ASSUM ACCEPT_TAC;DISJ1_TAC] THEN\n    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[SOURCE_CHECK_BASIS_RUN;SOURCE_BASIS_PREREQUISITE];\n    CONJ_TAC THENL [FIRST_ASSUM ACCEPT_TAC;DISJ2_TAC THEN FIRST_ASSUM ACCEPT_TAC]]);;\n\nlet SOURCE_FULL_QUOTIENT_TYPE_INTERPRETATION = prove\n (`!S cval r pins fe kind cv out.\n   source_checkFullDecl r pins fe(DeclQuot kind cv)=INR out /\\ kind=QType ==>\n   QuotInterpretation S(source_flattenEnv out)(source_quotientReading kind S cval) /\\\n   Env_find(source_flattenEnv fe)eqName=SOME eqCI /\\\n   Env_find(source_flattenEnv out)eqName=SOME eqCI`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  MP_TAC(SPECL[`r:source_calls`;`pins:nat_pin_set list`;`fe:source_full_env`;\n    `kind:quot_kind`;`cv:constant_val`;`out:source_full_env`]SOURCE_FULL_QUOTIENT_EXECUTED_BRANCHES) THEN\n  ANTS_TAC THENL [FIRST_ASSUM ACCEPT_TAC;ASM_REWRITE_TAC[] THEN STRIP_TAC] THEN\n  MP_TAC(SPECL[`S:st_ops`;`source_flattenEnv fe`;`cval:kname->(kname->num)->V`;\n    `source_flattenEnv out`]SOURCE_BASIS_OWN_QUOT) THEN\n  ANTS_TAC THENL [FIRST_ASSUM ACCEPT_TAC;STRIP_TAC] THEN\n  ASM_REWRITE_TAC[SOURCE_QUOTIENT_READING]);;\n\nlet SOURCE_FULL_NATIVE_DEFINITION_EXECUTED_RUN = prove\n (`!r pins fe cv value hint out.\n   source_checkFullDecl r pins fe(DeclDefn cv value hint)=INR out ==>\n   source_checkDefnNative r pins(source_flattenEnv fe)cv value hint=INR(source_flattenEnv out) /\\\n   source_checkConstantVal r(source_flattenEnv fe)cv=INR T /\\\n   source_checkDefnVal r(source_flattenEnv fe)cv value hint=INR(source_flattenEnv out) /\\\n   source_checkStructural r(source_flattenEnv fe)(source_flattenEnv out)(cv_name cv)=INR T /\\\n   source_flattenEnv out=MK_env(CONS(CIDefn cv value hint)(env_consts(source_flattenEnv fe)))\n     (env_tables(source_flattenEnv fe)) /\\\n   Env_find(source_flattenEnv fe)(cv_name cv)=NONE /\\\n   (MEM(cv_name cv)source_natWfNames ==>\n     source_checkDivModPin r pins(source_flattenEnv fe)(source_flattenEnv out)(cv_name cv)=INR T)`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CHECK_FULL_DECL] THEN DISCH_TAC THEN\n  SUBGOAL_THEN `source_checkDefnNative r pins(source_flattenEnv fe)cv value hint=INR(source_flattenEnv out)`\n    ASSUME_TAC THENL\n   [MATCH_MP_TAC SOURCE_FULL_LIFT_RAW THEN EXISTS_TAC `fe:source_full_env` THEN\n    CONJ_TAC THENL [FIRST_ASSUM ACCEPT_TAC;MESON_TAC[SOURCE_DEFN_RESULT_GEOMETRY]];ALL_TAC] THEN\n  SUBGOAL_THEN `source_checkConstantVal r(source_flattenEnv fe)cv=INR T /\\\n    source_checkDefnVal r(source_flattenEnv fe)cv value hint=INR(source_flattenEnv out) /\\\n    source_checkStructural r(source_flattenEnv fe)(source_flattenEnv out)(cv_name cv)=INR T /\\\n    (MEM(cv_name cv)source_natWfNames ==>\n     source_checkDivModPin r pins(source_flattenEnv fe)(source_flattenEnv out)(cv_name cv)=INR T)`\n    STRIP_ASSUME_TAC THENL\n   [ASM_MESON_TAC[SOURCE_DEFN_NATIVE_RUN;SOURCE_DEFN_STRUCTURAL_RUN];ALL_TAC] THEN\n  REPEAT CONJ_TAC THEN TRY(FIRST_ASSUM ACCEPT_TAC) THEN\n  ASM_MESON_TAC[SOURCE_CHECK_DEFN_RUN;SOURCE_CHECK_CONSTANT_RUN]);;\n\nlet SOURCE_HISTORY_FULL_NATIVE_DEFINITION_CERTIFICATES = prove\n (`!S cval fe out mode pins cv value hint blocks.\n   SetTheory S /\\ source_containerHistoryInstalledState S(source_flattenEnv fe)cval blocks /\\\n   source_verifiedChecks mode /\\\n   source_checkFullDecl(source_core mode)pins fe(DeclDefn cv value hint)=INR out ==>\n   (!phi. source_callsSound S cval(source_flattenEnv fe)phi(source_core mode)) /\\\n   source_natCertified S\n     (extend_cval(cv_name cv)(source_valueReading S cval(source_flattenEnv fe)value)cval)(source_flattenEnv out) /\\\n   source_wfCertified S\n     (extend_cval(cv_name cv)(source_valueReading S cval(source_flattenEnv fe)value)cval)(source_flattenEnv out) /\\\n   (MEM(cv_name cv)source_natWfNames ==>\n    (?ps. MEM ps pins /\\ source_divModPinGuard ps(source_flattenEnv fe)(cv_name cv) /\\\n     source_divModCertsGuard ps(source_flattenEnv fe)(cv_name cv)value /\\\n     source_checkTypePins(source_core mode)(source_flattenEnv fe)(source_divModTypePins ps(cv_name cv))=INR T /\\\n     source_call_defeq(source_core mode)(source_flattenEnv fe)0 value(source_divModDeclPin ps(cv_name cv))=INR T /\\\n     source_wfCertAccepted(source_core mode)(source_flattenEnv fe)(cv_name cv)value\n       (source_divModCertStmts(cv_name cv))(source_divModCertProofs ps(cv_name cv))) /\\\n    (!phi. ALL(source_wfHolds S\n      (extend_cval(cv_name cv)(source_valueReading S cval(source_flattenEnv fe)value)cval)\n      (source_flattenEnv out)phi)(source_divModCertStmts(cv_name cv))))`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  (source_context_tactic(fun local -> STRIP_ASSUME_TAC(REWRITE_RULE[SOURCE_CONTAINER_HISTORY_INSTALLED_STATE]\n    (local `source_containerHistoryInstalledState S(source_flattenEnv fe)cval blocks`)))) THEN\n  SUBGOAL_THEN `!phi. source_callsSound S cval(source_flattenEnv fe)phi(source_core mode)`\n    ASSUME_TAC THENL\n   [GEN_TAC THEN MATCH_MP_TAC SOURCE_CONTAINER_HISTORY_STATE_CORE THEN\n    REPEAT CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC;ALL_TAC] THEN\n  (source_context_tactic(fun local -> STRIP_ASSUME_TAC(REWRITE_RULE[SOURCE_CONTAINER_HISTORY_STATE]\n    (local `source_containerHistoryState S cval(source_flattenEnv fe)`)))) THEN\n  MP_TAC(SPECL[`source_core mode`;`pins:nat_pin_set list`;`fe:source_full_env`;`cv:constant_val`;\n    `value:kexpr`;`hint:reducibility_hint`;`out:source_full_env`]SOURCE_FULL_NATIVE_DEFINITION_EXECUTED_RUN) THEN\n  ANTS_TAC THENL [FIRST_ASSUM ACCEPT_TAC;STRIP_TAC] THEN\n  SUBGOAL_THEN `source_natCertified S\n     (extend_cval(cv_name cv)(source_valueReading S cval(source_flattenEnv fe)value)cval)(source_flattenEnv out) /\\\n   source_wfCertified S\n     (extend_cval(cv_name cv)(source_valueReading S cval(source_flattenEnv fe)value)cval)(source_flattenEnv out)`\n   STRIP_ASSUME_TAC THENL\n   [MP_TAC(SPECL[`S:st_ops`;`cval:kname->(kname->num)->V`;`source_flattenEnv fe`;`source_core mode`;\n      `pins:nat_pin_set list`;`cv:constant_val`;`value:kexpr`;`hint:reducibility_hint`;\n      `source_flattenEnv out`]SOURCE_NATIVE_CERTIFIED_DEFINITION) THEN\n    ANTS_TAC THENL [REPEAT CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC;REWRITE_TAC[]];ALL_TAC] THEN\n  CONJ_TAC THENL [FIRST_ASSUM ACCEPT_TAC;ALL_TAC] THEN\n  CONJ_TAC THENL [FIRST_ASSUM ACCEPT_TAC;ALL_TAC] THEN\n  CONJ_TAC THENL [FIRST_ASSUM ACCEPT_TAC;ALL_TAC] THEN DISCH_TAC THEN CONJ_TAC THENL\n   [MP_TAC(SPECL[`source_core mode`;`pins:nat_pin_set list`;`source_flattenEnv fe`;`cv:constant_val`;\n      `value:kexpr`;`hint:reducibility_hint`;`source_flattenEnv out`]SOURCE_DEFN_NATIVE_WF_CERTIFICATES) THEN\n    ANTS_TAC THENL [CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC;REWRITE_TAC[]];\n    X_GEN_TAC `phi:kname->num` THEN\n    MP_TAC(SPECL[`S:st_ops`;`cval:kname->(kname->num)->V`;`source_flattenEnv fe`;`source_core mode`;\n      `pins:nat_pin_set list`;`cv:constant_val`;`value:kexpr`;`hint:reducibility_hint`;\n      `source_flattenEnv out`;`phi:kname->num`]SOURCE_WF_ACCEPTED_CLAUSES) THEN\n    ANTS_TAC THENL [REPEAT CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC;REWRITE_TAC[]]]);;\n\nlet source_container_history_full_runtime_obligations_theorems=[\n \"SOURCE_FULL_QUOTIENT_EXECUTED_RUN\",SOURCE_FULL_QUOTIENT_EXECUTED_RUN;\n \"SOURCE_FULL_QUOTIENT_EXECUTED_BRANCHES\",SOURCE_FULL_QUOTIENT_EXECUTED_BRANCHES;\n \"SOURCE_FULL_QUOTIENT_TYPE_INTERPRETATION\",SOURCE_FULL_QUOTIENT_TYPE_INTERPRETATION;\n \"SOURCE_FULL_NATIVE_DEFINITION_EXECUTED_RUN\",SOURCE_FULL_NATIVE_DEFINITION_EXECUTED_RUN;\n \"SOURCE_HISTORY_FULL_NATIVE_DEFINITION_CERTIFICATES\",SOURCE_HISTORY_FULL_NATIVE_DEFINITION_CERTIFICATES];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE FULL RUNTIME OBLIGATIONS VERIFIED] %s\\n%!\" name)\n source_container_history_full_runtime_obligations_theorems;;\n",
+      "theorems": {
+        "SOURCE_FULL_QUOTIENT_EXECUTED_RUN": "!r pins fe kind cv out.\n   source_checkFullDecl r pins fe(DeclQuot kind cv)=INR out ==>\n   source_checkQuotient(source_flattenEnv fe)kind cv=INR(source_flattenEnv out)",
+        "SOURCE_FULL_QUOTIENT_EXECUTED_BRANCHES": "!r pins fe kind cv out.\n   source_checkFullDecl r pins fe(DeclQuot kind cv)=INR out ==>\n   source_quotPinHit kind cv /\\\n   ((kind=QType /\\\n     Env_find(source_flattenEnv fe)eqName=SOME eqCI /\\\n     source_checkBasis(source_flattenEnv fe)BasisQuot=INR(source_flattenEnv out)) \\/\n    (~(kind=QType) /\\ source_flattenEnv out=source_flattenEnv fe))",
+        "SOURCE_FULL_QUOTIENT_TYPE_INTERPRETATION": "!S cval r pins fe kind cv out.\n   source_checkFullDecl r pins fe(DeclQuot kind cv)=INR out /\\ kind=QType ==>\n   QuotInterpretation S(source_flattenEnv out)(source_quotientReading kind S cval) /\\\n   Env_find(source_flattenEnv fe)eqName=SOME eqCI /\\\n   Env_find(source_flattenEnv out)eqName=SOME eqCI",
+        "SOURCE_FULL_NATIVE_DEFINITION_EXECUTED_RUN": "!r pins fe cv value hint out.\n   source_checkFullDecl r pins fe(DeclDefn cv value hint)=INR out ==>\n   source_checkDefnNative r pins(source_flattenEnv fe)cv value hint=INR(source_flattenEnv out) /\\\n   source_checkConstantVal r(source_flattenEnv fe)cv=INR T /\\\n   source_checkDefnVal r(source_flattenEnv fe)cv value hint=INR(source_flattenEnv out) /\\\n   source_checkStructural r(source_flattenEnv fe)(source_flattenEnv out)(cv_name cv)=INR T /\\\n   source_flattenEnv out=MK_env(CONS(CIDefn cv value hint)(env_consts(source_flattenEnv fe)))\n     (env_tables(source_flattenEnv fe)) /\\\n   Env_find(source_flattenEnv fe)(cv_name cv)=NONE /\\\n   (MEM(cv_name cv)source_natWfNames ==>\n     source_checkDivModPin r pins(source_flattenEnv fe)(source_flattenEnv out)(cv_name cv)=INR T)",
+        "SOURCE_HISTORY_FULL_NATIVE_DEFINITION_CERTIFICATES": "!S cval fe out mode pins cv value hint blocks.\n   SetTheory S /\\ source_containerHistoryInstalledState S(source_flattenEnv fe)cval blocks /\\\n   source_verifiedChecks mode /\\\n   source_checkFullDecl(source_core mode)pins fe(DeclDefn cv value hint)=INR out ==>\n   (!phi. source_callsSound S cval(source_flattenEnv fe)phi(source_core mode)) /\\\n   source_natCertified S\n     (extend_cval(cv_name cv)(source_valueReading S cval(source_flattenEnv fe)value)cval)(source_flattenEnv out) /\\\n   source_wfCertified S\n     (extend_cval(cv_name cv)(source_valueReading S cval(source_flattenEnv fe)value)cval)(source_flattenEnv out) /\\\n   (MEM(cv_name cv)source_natWfNames ==>\n    (?ps. MEM ps pins /\\ source_divModPinGuard ps(source_flattenEnv fe)(cv_name cv) /\\\n     source_divModCertsGuard ps(source_flattenEnv fe)(cv_name cv)value /\\\n     source_checkTypePins(source_core mode)(source_flattenEnv fe)(source_divModTypePins ps(cv_name cv))=INR T /\\\n     source_call_defeq(source_core mode)(source_flattenEnv fe)0 value(source_divModDeclPin ps(cv_name cv))=INR T /\\\n     source_wfCertAccepted(source_core mode)(source_flattenEnv fe)(cv_name cv)value\n       (source_divModCertStmts(cv_name cv))(source_divModCertProofs ps(cv_name cv))) /\\\n    (!phi. ALL(source_wfHolds S\n      (extend_cval(cv_name cv)(source_valueReading S cval(source_flattenEnv fe)value)cval)\n      (source_flattenEnv out)phi)(source_divModCertStmts(cv_name cv))))"
+      },
+      "source_open_units": [
+        "Con_leche",
+        "Source_context_exact",
+        "Source_full_dispatch",
+        "Source_full_models",
+        "Source_result_geometry",
+        "Source_quotient_stage",
+        "Source_basis_stage",
+        "Source_basis_recursors",
+        "Source_declaration_checks",
+        "Source_nat_definition_stage",
+        "Source_nat_structural",
+        "Source_nat_wf_accepted",
+        "Source_nat_wf_certified_install",
+        "Source_container_history_installed_state",
+        "Source_container_history_state",
+        "Source_container_history_services"
+      ]
+    },
+    {
+      "path": "port/hol-light/source_container_history_full_runtime_executed.ml",
+      "sha256": "eac3b0cdd27c3f3a359086bed3381a90f9aa06ddb5eff46534dc20691b7b1095",
+      "source": "(* Source-only same-statement consumers of concrete declaration executions.\n   Original contracts and previous drafts are preserved byte-for-byte. *)\nopen Con_leche;;\nopen Source_context_exact;;\nopen Source_container_history_full_runtime_obligations;;\nopen Source_container_history_installed_state;;\nopen Source_container_history_state;;\nopen Source_container_recursor_history;;\nopen Source_container_history_full_values;;\nopen Source_container_history_value_installation;;\nopen Source_basis_container_state;;\nopen Source_quotient_stage;;\nlet SOURCE_CONTAINER_HISTORY_FULL_QUOTIENT_EXECUTED = prove\n (`!kind cv S cval fe out r pins blocks.\n   SetTheory S /\\ source_containerHistoryInstalledState S(source_flattenEnv fe)cval blocks /\\\n   source_checkFullDecl r pins fe(DeclQuot kind cv)=INR out ==>\n   source_containerHistoryInstalledState S(source_flattenEnv out)(source_quotientReading kind S cval)blocks`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  MP_TAC(SPECL[`r:source_calls`;`pins:nat_pin_set list`;`fe:source_full_env`;\n    `kind:quot_kind`;`cv:constant_val`;`out:source_full_env`]SOURCE_FULL_QUOTIENT_EXECUTED_BRANCHES) THEN\n  ANTS_TAC THENL [FIRST_ASSUM ACCEPT_TAC;ALL_TAC] THEN\n  DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC(DISJ_CASES_THEN STRIP_ASSUME_TAC)) THENL\n   [ASM_REWRITE_TAC[SOURCE_QUOTIENT_READING] THEN\n    MP_TAC(SPECL[`BasisQuot`;`S:st_ops`;`cval:kname->(kname->num)->V`;\n      `source_flattenEnv fe`;`source_flattenEnv out`;`blocks:source_lfp_datum list`]\n      SOURCE_CONTAINER_HISTORY_INSTALLED_BASIS) THEN\n    ANTS_TAC THENL [REPEAT CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC;ALL_TAC] THEN\n    REWRITE_TAC[SOURCE_BASIS_CONTAINER_DATA;distinctness \"basis_kind\"];\n    ASM_REWRITE_TAC[SOURCE_QUOTIENT_READING]]);;\nlet SOURCE_CONTAINER_HISTORY_FULL_DEFINITION_EXECUTED = prove\n (`!S cval fe out mode pins cv value hint ds blocks.\n   SetTheory S /\\ source_containerHistoryInstalledState S(source_flattenEnv fe)cval blocks /\\\n   source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR fe /\\\n   source_checkFullDecl(source_core mode)pins fe(DeclDefn cv value hint)=INR out ==>\n   source_containerHistoryInstalledState S(source_flattenEnv out)\n    (extend_cval(cv_name cv)(source_valueReading S cval(source_flattenEnv fe)value)cval)blocks`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  SUBGOAL_THEN `source_runtimeIotaShape(source_flattenEnv out)` ASSUME_TAC THENL\n   [MP_TAC(SPECL[`ds:kdeclaration list`;`pins:nat_pin_set list`;`fe:source_full_env`;\n      `mode:source_mode`;`DeclDefn cv value hint`;`out:source_full_env`]\n      SOURCE_CONTAINER_HISTORY_FULL_DECL_RUNTIME) THEN\n    ANTS_TAC THENL [CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC;REWRITE_TAC[]];ALL_TAC] THEN\n  MP_TAC(SPECL[`source_core mode`;`pins:nat_pin_set list`;`fe:source_full_env`;`cv:constant_val`;\n    `value:kexpr`;`hint:reducibility_hint`;`out:source_full_env`]SOURCE_FULL_NATIVE_DEFINITION_EXECUTED_RUN) THEN\n  ANTS_TAC THENL [FIRST_ASSUM ACCEPT_TAC;STRIP_TAC] THEN\n  MP_TAC(SPECL[`S:st_ops`;`cval:kname->(kname->num)->V`;`source_flattenEnv fe`;`mode:source_mode`;\n    `pins:nat_pin_set list`;`cv:constant_val`;`value:kexpr`;`hint:reducibility_hint`;\n    `source_flattenEnv out`;`blocks:source_lfp_datum list`]SOURCE_CONTAINER_HISTORY_DEFINITION_INSTALLED) THEN\n  ANTS_TAC THENL [REPEAT CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC;REWRITE_TAC[]]);;\nlet SOURCE_FULL_QUOTIENT_RECURSOR_ALTERNATIVES = prove\n (`!kind cv S cval fe out r pins blocks.\n   SetTheory S /\\ source_containerHistoryInstalledState S(source_flattenEnv fe)cval blocks /\\\n   source_checkFullDecl r pins fe(DeclQuot kind cv)=INR out ==>\n   !c rv mi rp rules. Env_find(source_flattenEnv out)c=SOME(CIRec rv mi rp rules) ==>\n   rules=[] \\/\n   (c=natRecName /\\ NatInterpretation S(source_flattenEnv out)(source_quotientReading kind S cval)) \\/\n   (c=eqRecName /\\ EqInterpretation S(source_flattenEnv out)(source_quotientReading kind S cval)) \\/\n   (c=quotLiftName /\\ QuotInterpretation S(source_flattenEnv out)(source_quotientReading kind S cval) /\\\n     Env_find(source_flattenEnv out)eqName=SOME eqCI) \\/\n   (c=quotIndName /\\ QuotInterpretation S(source_flattenEnv out)(source_quotientReading kind S cval)) \\/\n   source_containerGeneratedHistory S(source_quotientReading kind S cval)(source_flattenEnv out)c`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  MP_TAC(SPEC_ALL SOURCE_CONTAINER_HISTORY_FULL_QUOTIENT_EXECUTED) THEN\n  ANTS_TAC THENL [REPEAT CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC;ALL_TAC] THEN\n  REWRITE_TAC[SOURCE_CONTAINER_HISTORY_INSTALLED_STATE;SOURCE_CONTAINER_HISTORY_STATE;\n    SOURCE_CONTAINER_RECURSOR_HISTORY_STATE] THEN MESON_TAC[]);;\nlet source_container_history_full_runtime_executed_theorems=[\n \"SOURCE_CONTAINER_HISTORY_FULL_QUOTIENT_EXECUTED\",SOURCE_CONTAINER_HISTORY_FULL_QUOTIENT_EXECUTED;\n \"SOURCE_CONTAINER_HISTORY_FULL_DEFINITION_EXECUTED\",SOURCE_CONTAINER_HISTORY_FULL_DEFINITION_EXECUTED;\n \"SOURCE_FULL_QUOTIENT_RECURSOR_ALTERNATIVES\",SOURCE_FULL_QUOTIENT_RECURSOR_ALTERNATIVES];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE FULL RUNTIME EXECUTED VERIFIED] %s\\n%!\" name)\n source_container_history_full_runtime_executed_theorems;;\n",
+      "theorems": {
+        "SOURCE_CONTAINER_HISTORY_FULL_QUOTIENT_EXECUTED": "!kind cv S cval fe out r pins blocks.\n   SetTheory S /\\ source_containerHistoryInstalledState S(source_flattenEnv fe)cval blocks /\\\n   source_checkFullDecl r pins fe(DeclQuot kind cv)=INR out ==>\n   source_containerHistoryInstalledState S(source_flattenEnv out)(source_quotientReading kind S cval)blocks",
+        "SOURCE_CONTAINER_HISTORY_FULL_DEFINITION_EXECUTED": "!S cval fe out mode pins cv value hint ds blocks.\n   SetTheory S /\\ source_containerHistoryInstalledState S(source_flattenEnv fe)cval blocks /\\\n   source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR fe /\\\n   source_checkFullDecl(source_core mode)pins fe(DeclDefn cv value hint)=INR out ==>\n   source_containerHistoryInstalledState S(source_flattenEnv out)\n    (extend_cval(cv_name cv)(source_valueReading S cval(source_flattenEnv fe)value)cval)blocks",
+        "SOURCE_FULL_QUOTIENT_RECURSOR_ALTERNATIVES": "!kind cv S cval fe out r pins blocks.\n   SetTheory S /\\ source_containerHistoryInstalledState S(source_flattenEnv fe)cval blocks /\\\n   source_checkFullDecl r pins fe(DeclQuot kind cv)=INR out ==>\n   !c rv mi rp rules. Env_find(source_flattenEnv out)c=SOME(CIRec rv mi rp rules) ==>\n   rules=[] \\/\n   (c=natRecName /\\ NatInterpretation S(source_flattenEnv out)(source_quotientReading kind S cval)) \\/\n   (c=eqRecName /\\ EqInterpretation S(source_flattenEnv out)(source_quotientReading kind S cval)) \\/\n   (c=quotLiftName /\\ QuotInterpretation S(source_flattenEnv out)(source_quotientReading kind S cval) /\\\n     Env_find(source_flattenEnv out)eqName=SOME eqCI) \\/\n   (c=quotIndName /\\ QuotInterpretation S(source_flattenEnv out)(source_quotientReading kind S cval)) \\/\n   source_containerGeneratedHistory S(source_quotientReading kind S cval)(source_flattenEnv out)c"
+      },
+      "source_open_units": [
+        "Con_leche",
+        "Source_context_exact",
+        "Source_container_history_full_runtime_obligations",
+        "Source_container_history_installed_state",
+        "Source_container_history_state",
+        "Source_container_recursor_history",
+        "Source_container_history_full_values",
+        "Source_container_history_value_installation",
+        "Source_basis_container_state",
+        "Source_quotient_stage"
+      ]
+    },
+    {
+      "path": "port/hol-light/source_container_history_full_declaration_runtime_joined.ml",
+      "sha256": "b562d5cf833bb605650aea2f7fcad931329647b08305ae1e5be3dab7546edc40",
+      "source": "(* Source-only connection through concrete quotient/native execution consumers. *)\n(* Source-only downstream connection to the joint concrete table invariant.\n   All original HOL quotations are unchanged; not compiled or kernel checked. *)\n(* Source-only checked-context integration. Original HOL quotations are\n   unchanged; explicit premises come from the actual local context.\n   No compiler/kernel execution or endpoint closure is claimed. *)\n(* Source-only connection through concrete static/table input proofs.\n   All HOL quotations are unchanged. This derivative is uncompiled/unsealed. *)\n(* Source-only separately named composition through the explicit graph-kit\n   clauses adapter. Original archived source and every HOL statement remain\n   unchanged; only OCaml provider/theorem bindings and export labels differ.\n   This file has not been compiled or executed. *)\n(* Every literal declaration constructor preserves some concretely\n   constructed reading and stored native data, using its actual branch. *)\nopen Con_leche;;\nopen Source_context_exact;;\nopen Source_container_history_full_axiom;;\nopen Source_container_history_full_values;;\nopen Source_container_history_full_runtime_executed;;\nopen Source_container_history_full_basis;;\nopen Source_container_history_full_inductive_table_joined;;\nlet SOURCE_CONTAINER_HISTORY_FULL_DECLARATION_RUNTIME_JOINED = prove\n (`!decl S cval fe out mode pins ds blocks.\n   SetTheory S /\\ source_containerHistoryInstalledState S(source_flattenEnv fe)cval blocks /\\\n   source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR fe /\\\n   source_checkFullDecl(source_core mode)pins fe decl=INR out ==>\n   ?next nextBlocks. source_containerHistoryInstalledState S(source_flattenEnv out)next nextBlocks`,\n  MATCH_MP_TAC declaration_INDUCT THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THEN STRIP_TAC THENL\n   [ASM_MESON_TAC[SOURCE_CONTAINER_HISTORY_FULL_AXIOM];\n    ASM_MESON_TAC[SOURCE_CONTAINER_HISTORY_FULL_DEFINITION_EXECUTED];\n    ASM_MESON_TAC[SOURCE_CONTAINER_HISTORY_FULL_THEOREM];\n    ASM_MESON_TAC[SOURCE_CONTAINER_HISTORY_FULL_OPAQUE];\n    ASM_MESON_TAC[SOURCE_CONTAINER_HISTORY_FULL_BASIS];\n    ASM_MESON_TAC[SOURCE_CONTAINER_HISTORY_FULL_INDUCTIVE_TABLE_JOINED];\n    ASM_MESON_TAC[SOURCE_CONTAINER_HISTORY_FULL_QUOTIENT_EXECUTED]]);;\nlet source_container_history_full_declaration_runtime_joined_theorems=[\n \"SOURCE_CONTAINER_HISTORY_FULL_DECLARATION_RUNTIME_JOINED\",SOURCE_CONTAINER_HISTORY_FULL_DECLARATION_RUNTIME_JOINED];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE FULL DECLARATION HISTORY CLAUSES VERIFIED] %s\\n%!\" name)source_container_history_full_declaration_runtime_joined_theorems;;\n",
+      "theorems": {
+        "SOURCE_CONTAINER_HISTORY_FULL_DECLARATION_RUNTIME_JOINED": "!decl S cval fe out mode pins ds blocks.\n   SetTheory S /\\ source_containerHistoryInstalledState S(source_flattenEnv fe)cval blocks /\\\n   source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR fe /\\\n   source_checkFullDecl(source_core mode)pins fe decl=INR out ==>\n   ?next nextBlocks. source_containerHistoryInstalledState S(source_flattenEnv out)next nextBlocks"
+      },
+      "source_open_units": [
+        "Con_leche",
+        "Source_context_exact",
+        "Source_container_history_full_axiom",
+        "Source_container_history_full_values",
+        "Source_container_history_full_runtime_executed",
+        "Source_container_history_full_basis",
+        "Source_container_history_full_inductive_table_joined"
+      ]
+    },
+    {
+      "path": "port/hol-light/source_container_history_full_fold_runtime_joined.ml",
+      "sha256": "6e0d980e4e6c468dcff2dfc8f617b1c7b7b80d90f03fd4f3582e6eb7f15d89ec",
+      "source": "(* Source-only connection through concrete quotient/native execution consumers. *)\n(* Source-only downstream connection to the joint concrete table invariant.\n   All original HOL quotations are unchanged; not compiled or kernel checked. *)\n(* Source-only checked-context integration. Original HOL quotations are\n   unchanged; explicit premises come from the actual local context.\n   No compiler/kernel execution or endpoint closure is claimed. *)\n(* Source-only connection through concrete static/table input proofs.\n   All HOL quotations are unchanged. This derivative is uncompiled/unsealed. *)\n(* Source-only separately named composition through the explicit graph-kit\n   clauses adapter. Original archived source and every HOL statement remain\n   unchanged; only OCaml provider/theorem bindings and export labels differ.\n   This file has not been compiled or executed. *)\n(* The actual source fold carries its accepted prefix and constructed\n   native history together. The induction has no declaration callback. *)\nopen Con_leche;;\nopen Source_context_exact;;\nopen Source_container_history_full_declaration_runtime_joined;;\nopen Source_container_history_installed_state;;\nopen Source_full_dispatch;;\nopen Source_table_records;;\nopen Source_inference;;\nopen Source_lambda;;\nopen Source_builtin_initial;;\nlet SOURCE_CONTAINER_HISTORY_FULL_FOLD_EXTENSION_RUNTIME_JOINED = prove\n (`!tail S mode pins prefix fe cval blocks out.\n   SetTheory S /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty prefix=INR fe /\\\n   source_containerHistoryInstalledState S(source_flattenEnv fe)cval blocks /\\\n   source_checkFullFold(source_core mode)pins fe tail=INR out ==>\n   ?next nextBlocks. source_containerHistoryInstalledState S(source_flattenEnv out)next nextBlocks`,\n  LIST_INDUCT_TAC THENL\n   [REWRITE_TAC[SOURCE_CHECK_FULL_FOLD;injectivity \"sum\"] THEN MESON_TAC[];ALL_TAC] THEN\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  (source_context_tactic(fun source_assumption -> MP_TAC(source_assumption `source_checkFullFold(source_core mode)pins fe(CONS h t)=INR out`))) THEN\n  REWRITE_TAC[SOURCE_CHECK_FULL_FOLD;SOURCE_BIND_SUCCESS] THEN\n  DISCH_THEN(X_CHOOSE_THEN `mid:source_full_env` STRIP_ASSUME_TAC) THEN\n  MP_TAC(SPECL[`h:kdeclaration`;`S:st_ops`;`cval:kname->(kname->num)->V`;\n    `fe:source_full_env`;`mid:source_full_env`;`mode:source_mode`;`pins:nat_pin_set list`;\n    `prefix:kdeclaration list`;`blocks:source_lfp_datum list`]SOURCE_CONTAINER_HISTORY_FULL_DECLARATION_RUNTIME_JOINED) THEN\n  ANTS_TAC THENL [REPEAT CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC;ALL_TAC] THEN\n  DISCH_THEN(X_CHOOSE_THEN `midval:kname->(kname->num)->V`\n    (X_CHOOSE_THEN `midBlocks:source_lfp_datum list` ASSUME_TAC)) THEN\n  SUBGOAL_THEN `source_checkFullFold(source_core mode)pins source_fullEmpty(APPEND prefix[h])=INR mid`\n    ASSUME_TAC THENL\n   [ASM_REWRITE_TAC[SOURCE_FULL_FOLD_APPEND;SOURCE_CHECK_FULL_FOLD;SOURCE_BIND_INR];ALL_TAC] THEN\n  FIRST_X_ASSUM(MP_TAC o SPECL[`S:st_ops`;`mode:source_mode`;`pins:nat_pin_set list`;\n    `APPEND(prefix:kdeclaration list)[h]`;`mid:source_full_env`;\n    `midval:kname->(kname->num)->V`;`midBlocks:source_lfp_datum list`;`out:source_full_env`]) THEN\n  ANTS_TAC THENL [REPEAT CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC;REWRITE_TAC[]]);;\nlet SOURCE_CONTAINER_HISTORY_FULL_FOLD_RUNTIME_JOINED = prove\n (`!S mode pins ds out.\n   SetTheory S /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR out ==>\n   ?cval blocks. source_containerHistoryInstalledState S(source_flattenEnv out)cval blocks`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  SUBGOAL_THEN `source_flattenEnv source_fullEmpty=Env_empty` ASSUME_TAC THENL\n   [MATCH_ACCEPT_TAC SOURCE_FLATTEN_FULL_EMPTY;ALL_TAC] THEN\n  MP_TAC(SPECL[`ds:kdeclaration list`;`S:st_ops`;`mode:source_mode`;`pins:nat_pin_set list`;\n    `[]:kdeclaration list`;`source_fullEmpty`;`\\n:kname. \\phi:kname->num. st_empty S`;\n    `[]:source_lfp_datum list`;`out:source_full_env`]SOURCE_CONTAINER_HISTORY_FULL_FOLD_EXTENSION_RUNTIME_JOINED) THEN\n  ANTS_TAC THENL\n   [ASM_REWRITE_TAC[SOURCE_CHECK_FULL_FOLD] THEN\n    MATCH_MP_TAC SOURCE_CONTAINER_HISTORY_INSTALLED_EMPTY THEN FIRST_ASSUM ACCEPT_TAC;\n    REWRITE_TAC[]]);;\nlet source_container_history_full_fold_runtime_joined_theorems=[\n \"SOURCE_CONTAINER_HISTORY_FULL_FOLD_EXTENSION_RUNTIME_JOINED\",SOURCE_CONTAINER_HISTORY_FULL_FOLD_EXTENSION_RUNTIME_JOINED;\n \"SOURCE_CONTAINER_HISTORY_FULL_FOLD_RUNTIME_JOINED\",SOURCE_CONTAINER_HISTORY_FULL_FOLD_RUNTIME_JOINED];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE FULL FOLD HISTORY CLAUSES VERIFIED] %s\\n%!\" name)source_container_history_full_fold_runtime_joined_theorems;;\n",
+      "theorems": {
+        "SOURCE_CONTAINER_HISTORY_FULL_FOLD_EXTENSION_RUNTIME_JOINED": "!tail S mode pins prefix fe cval blocks out.\n   SetTheory S /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty prefix=INR fe /\\\n   source_containerHistoryInstalledState S(source_flattenEnv fe)cval blocks /\\\n   source_checkFullFold(source_core mode)pins fe tail=INR out ==>\n   ?next nextBlocks. source_containerHistoryInstalledState S(source_flattenEnv out)next nextBlocks",
+        "SOURCE_CONTAINER_HISTORY_FULL_FOLD_RUNTIME_JOINED": "!S mode pins ds out.\n   SetTheory S /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR out ==>\n   ?cval blocks. source_containerHistoryInstalledState S(source_flattenEnv out)cval blocks"
+      },
+      "source_open_units": [
+        "Con_leche",
+        "Source_context_exact",
+        "Source_container_history_full_declaration_runtime_joined",
+        "Source_container_history_installed_state",
+        "Source_full_dispatch",
+        "Source_table_records",
+        "Source_inference",
+        "Source_lambda",
+        "Source_builtin_initial"
+      ]
+    },
+    {
+      "path": "port/hol-light/source_container_history_initial_runtime_joined.ml",
+      "sha256": "a641cb6e9494dfb58e33d9df337f6e5294d92607e3e3b7229f00fe4336d40ed5",
+      "source": "(* Source-only connection through concrete quotient/native execution consumers. *)\n(* Source-only downstream connection to the joint concrete table invariant.\n   All original HOL quotations are unchanged; not compiled or kernel checked. *)\n(* Source-only checked-context integration. Original HOL quotations are\n   unchanged; explicit premises come from the actual local context.\n   No compiler/kernel execution or endpoint closure is claimed. *)\n(* Source-only connection through concrete static/table input proofs.\n   All HOL quotations are unchanged. This derivative is uncompiled/unsealed. *)\n(* Source-only separately named composition through the explicit graph-kit\n   clauses adapter. Original archived source and every HOL statement remain\n   unchanged; only OCaml provider/theorem bindings and export labels differ.\n   This file has not been compiled or executed. *)\n(* The replacement set-theory core reaches the actual unrestricted source\n   declaration fold through its constructed native history. These results\n   do not impose the old primitive-only declaration predicate. *)\nopen Con_leche;;\nopen Source_context_exact;;\nopen Checker_foundation;;\nopen Graded_kernel;;\nopen Source_container_history_full_fold_runtime_joined;;\nopen Source_container_history_installed_state;;\nopen Source_container_history_state;;\nopen Source_container_history_services;;\nlet SOURCE_CONTAINER_INITIAL_MODEL_RUNTIME_JOINED = prove\n (`!ds S mode pins out.\n   SetTheory S /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR out ==>\n   EnvModel S(source_flattenEnv out)`,\n  REWRITE_TAC[ENVMODEL_DEF] THEN\n  MESON_TAC[SOURCE_CONTAINER_HISTORY_FULL_FOLD_RUNTIME_JOINED;SOURCE_CONTAINER_HISTORY_INSTALLED_STATE;\n    SOURCE_CONTAINER_HISTORY_STATE;GEM_LEGACY]);;\nlet SOURCE_CONTAINER_INITIAL_KNOT_RUNTIME_JOINED = prove\n (`!ds S mode pins out.\n   SetTheory S /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR out ==>\n   ?cval. !phi fuel checks. source_verifiedChecks checks ==>\n    source_callsSound S cval(source_flattenEnv out)phi(source_pureKnot checks fuel)`,\n  MESON_TAC[SOURCE_CONTAINER_HISTORY_FULL_FOLD_RUNTIME_JOINED;SOURCE_CONTAINER_HISTORY_INSTALLED_STATE;\n    SOURCE_CONTAINER_HISTORY_STATE_KNOT]);;\nlet SOURCE_CONTAINER_INITIAL_NO_FALSE_RUNTIME_JOINED = prove\n (`!ds S mode pins out ci.\n   SetTheory S /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR out /\\\n   MEM ci(env_consts(source_flattenEnv out)) /\\ cv_type(toConstantVal ci)=EConst falseName[] ==> F`,\n  MESON_TAC[SOURCE_CONTAINER_INITIAL_MODEL_RUNTIME_JOINED;MODEL_OF_ENVMODEL;NO_CONSTANT_OF_FALSE]);;\nlet SOURCE_CONTAINER_INITIAL_MODEL_FROM_CORE_RUNTIME_JOINED = prove\n (`!C ds mode pins out.\n   SetTheoryCore(C:V set_core) /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR out ==>\n   EnvModel(ST_ops C)(source_flattenEnv out)`,\n  MESON_TAC[ST_FROM_CORE;SOURCE_CONTAINER_INITIAL_MODEL_RUNTIME_JOINED]);;\nlet SOURCE_CONTAINER_INITIAL_KNOT_FROM_CORE_RUNTIME_JOINED = prove\n (`!C ds mode pins out.\n   SetTheoryCore(C:V set_core) /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR out ==>\n   ?cval. !phi fuel checks. source_verifiedChecks checks ==>\n    source_callsSound(ST_ops C)cval(source_flattenEnv out)phi(source_pureKnot checks fuel)`,\n  MESON_TAC[ST_FROM_CORE;SOURCE_CONTAINER_INITIAL_KNOT_RUNTIME_JOINED]);;\nlet SOURCE_CONTAINER_INITIAL_NO_FALSE_FROM_CORE_RUNTIME_JOINED = prove\n (`!C ds mode pins out ci.\n   SetTheoryCore(C:V set_core) /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR out /\\\n   MEM ci(env_consts(source_flattenEnv out)) /\\ cv_type(toConstantVal ci)=EConst falseName[] ==> F`,\n  MESON_TAC[ST_FROM_CORE;SOURCE_CONTAINER_INITIAL_NO_FALSE_RUNTIME_JOINED]);;\nlet source_container_history_initial_runtime_joined_theorems=[\n \"SOURCE_CONTAINER_INITIAL_MODEL_RUNTIME_JOINED\",SOURCE_CONTAINER_INITIAL_MODEL_RUNTIME_JOINED;\n \"SOURCE_CONTAINER_INITIAL_KNOT_RUNTIME_JOINED\",SOURCE_CONTAINER_INITIAL_KNOT_RUNTIME_JOINED;\n \"SOURCE_CONTAINER_INITIAL_NO_FALSE_RUNTIME_JOINED\",SOURCE_CONTAINER_INITIAL_NO_FALSE_RUNTIME_JOINED;\n \"SOURCE_CONTAINER_INITIAL_MODEL_FROM_CORE_RUNTIME_JOINED\",SOURCE_CONTAINER_INITIAL_MODEL_FROM_CORE_RUNTIME_JOINED;\n \"SOURCE_CONTAINER_INITIAL_KNOT_FROM_CORE_RUNTIME_JOINED\",SOURCE_CONTAINER_INITIAL_KNOT_FROM_CORE_RUNTIME_JOINED;\n \"SOURCE_CONTAINER_INITIAL_NO_FALSE_FROM_CORE_RUNTIME_JOINED\",SOURCE_CONTAINER_INITIAL_NO_FALSE_FROM_CORE_RUNTIME_JOINED];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE CONTAINER INITIAL HISTORY CLAUSES VERIFIED] %s\\n%!\" name)source_container_history_initial_runtime_joined_theorems;;\n",
+      "theorems": {
+        "SOURCE_CONTAINER_INITIAL_MODEL_RUNTIME_JOINED": "!ds S mode pins out.\n   SetTheory S /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR out ==>\n   EnvModel S(source_flattenEnv out)",
+        "SOURCE_CONTAINER_INITIAL_KNOT_RUNTIME_JOINED": "!ds S mode pins out.\n   SetTheory S /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR out ==>\n   ?cval. !phi fuel checks. source_verifiedChecks checks ==>\n    source_callsSound S cval(source_flattenEnv out)phi(source_pureKnot checks fuel)",
+        "SOURCE_CONTAINER_INITIAL_NO_FALSE_RUNTIME_JOINED": "!ds S mode pins out ci.\n   SetTheory S /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR out /\\\n   MEM ci(env_consts(source_flattenEnv out)) /\\ cv_type(toConstantVal ci)=EConst falseName[] ==> F",
+        "SOURCE_CONTAINER_INITIAL_MODEL_FROM_CORE_RUNTIME_JOINED": "!C ds mode pins out.\n   SetTheoryCore(C:V set_core) /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR out ==>\n   EnvModel(ST_ops C)(source_flattenEnv out)",
+        "SOURCE_CONTAINER_INITIAL_KNOT_FROM_CORE_RUNTIME_JOINED": "!C ds mode pins out.\n   SetTheoryCore(C:V set_core) /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR out ==>\n   ?cval. !phi fuel checks. source_verifiedChecks checks ==>\n    source_callsSound(ST_ops C)cval(source_flattenEnv out)phi(source_pureKnot checks fuel)",
+        "SOURCE_CONTAINER_INITIAL_NO_FALSE_FROM_CORE_RUNTIME_JOINED": "!C ds mode pins out ci.\n   SetTheoryCore(C:V set_core) /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR out /\\\n   MEM ci(env_consts(source_flattenEnv out)) /\\ cv_type(toConstantVal ci)=EConst falseName[] ==> F"
+      },
+      "source_open_units": [
+        "Con_leche",
+        "Source_context_exact",
+        "Checker_foundation",
+        "Graded_kernel",
+        "Source_container_history_full_fold_runtime_joined",
+        "Source_container_history_installed_state",
+        "Source_container_history_state",
+        "Source_container_history_services"
+      ]
+    },
+    {
+      "path": "port/hol-light/source_container_history_prefix_witness_runtime_joined.ml",
+      "sha256": "c641530bab482812808b8e27410d066178f69663b6f2b9e6a9dc5702f70955ff",
+      "source": "(* Source-only connection through concrete quotient/native execution consumers. *)\n(* Source-only downstream connection to the joint concrete table invariant.\n   All original HOL quotations are unchanged; not compiled or kernel checked. *)\n(* Source-only checked-context integration. Original HOL quotations are\n   unchanged; explicit premises come from the actual local context.\n   No compiler/kernel execution or endpoint closure is claimed. *)\n(* Source-only connection through concrete static/table input proofs.\n   All HOL quotations are unchanged. This derivative is uncompiled/unsealed. *)\n(* Source-only separately named composition through the explicit graph-kit\n   clauses adapter. Original archived source and every HOL statement remain\n   unchanged; only OCaml provider/theorem bindings and export labels differ.\n   This file has not been compiled or executed. *)\n(* Source-only draft. A successful fixed-core declaration fold supplies\n   one reading for its installed history, graded model, projection laws,\n   and every finite pure-knot service. The prefix theorem keeps the exact\n   intermediate source environment and remaining run together.\n   This does not assert refinement of the production cached checker. *)\nopen Con_leche;;\nopen Source_context_exact;;\nopen Graded_kernel;;\nopen Source_container_history_full_fold_runtime_joined;;\nopen Source_container_history_installed_state;;\nopen Source_container_history_state;;\nopen Source_container_history_services;;\nopen Source_structure_invariant;;\nopen Source_full_dispatch;;\nopen Source_inference;;\nopen Source_lambda;;\nlet SOURCE_CONTAINER_FULL_FOLD_WITNESS_RUNTIME_JOINED = prove\n (`!S mode pins ds out.\n   SetTheory S /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR out ==>\n   ?cval blocks.\n    source_containerHistoryInstalledState S(source_flattenEnv out)cval blocks /\\\n    GradedEnvModel S(source_flattenEnv out)cval /\\\n    source_projectionTypes S cval(source_flattenEnv out) /\\\n    source_projectionFields S cval(source_flattenEnv out) /\\\n    (!phi fuel checks. source_verifiedChecks checks ==>\n      source_callsSound S cval(source_flattenEnv out)phi(source_pureKnot checks fuel))`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  MP_TAC(SPEC_ALL SOURCE_CONTAINER_HISTORY_FULL_FOLD_RUNTIME_JOINED) THEN\n  ANTS_TAC THENL [REPEAT CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC;ALL_TAC] THEN\n  DISCH_THEN(X_CHOOSE_THEN `cval:kname->(kname->num)->V`\n    (X_CHOOSE_THEN `blocks:source_lfp_datum list` ASSUME_TAC)) THEN\n  MAP_EVERY EXISTS_TAC[`cval:kname->(kname->num)->V`;`blocks:source_lfp_datum list`] THEN\n  CONJ_TAC THENL [FIRST_ASSUM ACCEPT_TAC;ALL_TAC] THEN\n  (source_context_tactic(fun source_assumption -> STRIP_ASSUME_TAC(REWRITE_RULE[SOURCE_CONTAINER_HISTORY_INSTALLED_STATE]\n    (source_assumption `source_containerHistoryInstalledState S(source_flattenEnv out)cval blocks`)))) THEN\n  (source_context_tactic(fun source_assumption -> STRIP_ASSUME_TAC(REWRITE_RULE[SOURCE_CONTAINER_HISTORY_STATE;SOURCE_STRUCTURE_LAWS]\n    (source_assumption `source_containerHistoryState S cval(source_flattenEnv out)`)))) THEN\n  REPEAT CONJ_TAC THEN TRY(FIRST_ASSUM ACCEPT_TAC) THEN\n  MAP_EVERY X_GEN_TAC[`phi:kname->num`;`fuel:num`;`checks:source_mode`] THEN DISCH_TAC THEN\n  MP_TAC(SPECL[`S:st_ops`;`cval:kname->(kname->num)->V`;\n    `source_flattenEnv out`;`phi:kname->num`]SOURCE_CONTAINER_HISTORY_STATE_KNOT) THEN\n  ANTS_TAC THENL [CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC;ALL_TAC] THEN\n  DISCH_THEN(MP_TAC o SPECL[`fuel:num`;`checks:source_mode`]) THEN\n  ASM_REWRITE_TAC[]);;\nlet SOURCE_CONTAINER_FULL_FOLD_PREFIX_WITNESS_RUNTIME_JOINED = prove\n (`!S mode pins prefix suffix out.\n   SetTheory S /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty(APPEND prefix suffix)=INR out ==>\n   ?mid cval blocks.\n    source_checkFullFold(source_core mode)pins source_fullEmpty prefix=INR mid /\\\n    source_containerHistoryInstalledState S(source_flattenEnv mid)cval blocks /\\\n    GradedEnvModel S(source_flattenEnv mid)cval /\\\n    source_projectionTypes S cval(source_flattenEnv mid) /\\\n    source_projectionFields S cval(source_flattenEnv mid) /\\\n    (!phi fuel checks. source_verifiedChecks checks ==>\n      source_callsSound S cval(source_flattenEnv mid)phi(source_pureKnot checks fuel)) /\\\n    source_checkFullFold(source_core mode)pins mid suffix=INR out`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  (source_context_tactic(fun source_assumption -> MP_TAC(source_assumption `source_checkFullFold(source_core mode)pins source_fullEmpty\n    (APPEND prefix suffix)=INR out`))) THEN\n  REWRITE_TAC[SOURCE_FULL_FOLD_APPEND;SOURCE_BIND_SUCCESS] THEN\n  DISCH_THEN(X_CHOOSE_THEN `mid:source_full_env` STRIP_ASSUME_TAC) THEN\n  MP_TAC(SPECL[`S:st_ops`;`mode:source_mode`;`pins:nat_pin_set list`;\n    `prefix:kdeclaration list`;`mid:source_full_env`]SOURCE_CONTAINER_FULL_FOLD_WITNESS_RUNTIME_JOINED) THEN\n  ANTS_TAC THENL [REPEAT CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC;ALL_TAC] THEN\n  DISCH_THEN(X_CHOOSE_THEN `cval:kname->(kname->num)->V`\n    (X_CHOOSE_THEN `blocks:source_lfp_datum list` STRIP_ASSUME_TAC)) THEN\n  MAP_EVERY EXISTS_TAC[`mid:source_full_env`;`cval:kname->(kname->num)->V`;\n    `blocks:source_lfp_datum list`] THEN\n  REPEAT CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC);;\nlet source_container_history_prefix_witness_runtime_joined_theorems=[\n \"SOURCE_CONTAINER_FULL_FOLD_WITNESS_RUNTIME_JOINED\",SOURCE_CONTAINER_FULL_FOLD_WITNESS_RUNTIME_JOINED;\n \"SOURCE_CONTAINER_FULL_FOLD_PREFIX_WITNESS_RUNTIME_JOINED\",SOURCE_CONTAINER_FULL_FOLD_PREFIX_WITNESS_RUNTIME_JOINED];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then\n failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE CONTAINER PREFIX WITNESS CLAUSES VERIFIED] %s\\n%!\" name)\n source_container_history_prefix_witness_runtime_joined_theorems;;\n",
+      "theorems": {
+        "SOURCE_CONTAINER_FULL_FOLD_WITNESS_RUNTIME_JOINED": "!S mode pins ds out.\n   SetTheory S /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR out ==>\n   ?cval blocks.\n    source_containerHistoryInstalledState S(source_flattenEnv out)cval blocks /\\\n    GradedEnvModel S(source_flattenEnv out)cval /\\\n    source_projectionTypes S cval(source_flattenEnv out) /\\\n    source_projectionFields S cval(source_flattenEnv out) /\\\n    (!phi fuel checks. source_verifiedChecks checks ==>\n      source_callsSound S cval(source_flattenEnv out)phi(source_pureKnot checks fuel))",
+        "SOURCE_CONTAINER_FULL_FOLD_PREFIX_WITNESS_RUNTIME_JOINED": "!S mode pins prefix suffix out.\n   SetTheory S /\\ source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty(APPEND prefix suffix)=INR out ==>\n   ?mid cval blocks.\n    source_checkFullFold(source_core mode)pins source_fullEmpty prefix=INR mid /\\\n    source_containerHistoryInstalledState S(source_flattenEnv mid)cval blocks /\\\n    GradedEnvModel S(source_flattenEnv mid)cval /\\\n    source_projectionTypes S cval(source_flattenEnv mid) /\\\n    source_projectionFields S cval(source_flattenEnv mid) /\\\n    (!phi fuel checks. source_verifiedChecks checks ==>\n      source_callsSound S cval(source_flattenEnv mid)phi(source_pureKnot checks fuel)) /\\\n    source_checkFullFold(source_core mode)pins mid suffix=INR out"
+      },
+      "source_open_units": [
+        "Con_leche",
+        "Source_context_exact",
+        "Graded_kernel",
+        "Source_container_history_full_fold_runtime_joined",
+        "Source_container_history_installed_state",
+        "Source_container_history_state",
+        "Source_container_history_services",
+        "Source_structure_invariant",
+        "Source_full_dispatch",
+        "Source_inference",
+        "Source_lambda"
+      ]
+    }
+  ],
+  "same_statement_consumers": [
+    {
+      "original_path": "port/hol-light/source_container_history_full_basis.ml",
+      "original_sha256": "fb4e5523c54706983b2284abd69f84a297d1ffa0dc1f38bb7a220c325a759d44",
+      "original_binding": "SOURCE_CONTAINER_HISTORY_FULL_QUOTIENT",
+      "original_statement": "!kind cv S cval fe out r pins blocks.\n   SetTheory S /\\ source_containerHistoryInstalledState S(source_flattenEnv fe)cval blocks /\\\n   source_checkFullDecl r pins fe(DeclQuot kind cv)=INR out ==>\n   source_containerHistoryInstalledState S(source_flattenEnv out)(source_quotientReading kind S cval)blocks",
+      "new_path": "port/hol-light/source_container_history_full_runtime_executed.ml",
+      "new_binding": "SOURCE_CONTAINER_HISTORY_FULL_QUOTIENT_EXECUTED"
+    },
+    {
+      "original_path": "port/hol-light/source_container_history_full_values.ml",
+      "original_sha256": "322f84cf9ca48c3ea72c2c75352480543363f76744c5983fe09f6dafae0db193",
+      "original_binding": "SOURCE_CONTAINER_HISTORY_FULL_DEFINITION",
+      "original_statement": "!S cval fe out mode pins cv value hint ds blocks.\n   SetTheory S /\\ source_containerHistoryInstalledState S(source_flattenEnv fe)cval blocks /\\\n   source_verifiedChecks mode /\\\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR fe /\\\n   source_checkFullDecl(source_core mode)pins fe(DeclDefn cv value hint)=INR out ==>\n   source_containerHistoryInstalledState S(source_flattenEnv out)\n    (extend_cval(cv_name cv)(source_valueReading S cval(source_flattenEnv fe)value)cval)blocks",
+      "new_path": "port/hol-light/source_container_history_full_runtime_executed.ml",
+      "new_binding": "SOURCE_CONTAINER_HISTORY_FULL_DEFINITION_EXECUTED"
+    }
+  ],
+  "original_provider_clauses": [
+    {
+      "binding": "SOURCE_FULL_LIFT_RAW",
+      "path": "port/hol-light/source_full_models.ml",
+      "sha256": "6af466c2628ea50c3bafba160739a378d7fb0f635d28f08a92205fb82f4a8e39",
+      "original_hol_statement_or_definition": "!fe result out. source_fullLift fe result=INR out /\\\n   (!env. result=INR env ==> env_tables env=env_tables(source_flattenEnv fe)) ==>\n   result=INR(source_flattenEnv out)"
+    },
+    {
+      "binding": "SOURCE_CHECK_FULL_DECL",
+      "path": "port/hol-light/source_full_dispatch.ml",
+      "sha256": "303d01b4af7f48e1a6cde2d371eaedabb5c030f3f775f36c71f36a72da04f612",
+      "original_hol_statement_or_definition": "(!r pins fe cv. source_checkFullDecl r pins fe(DeclAxiom cv)=source_fullLift fe(source_checkAxiomStage r(source_flattenEnv fe)cv)) /\\\n  (!r pins fe cv value hint. source_checkFullDecl r pins fe(DeclDefn cv value hint)=source_fullLift fe(source_checkDefnNative r pins(source_flattenEnv fe)cv value hint)) /\\\n  (!r pins fe cv value. source_checkFullDecl r pins fe(DeclThm cv value)=source_fullLift fe(\n    source_bind(source_checkConstantVal r(source_flattenEnv fe)cv)(\\unused. source_checkThmVal r(source_flattenEnv fe)cv value))) /\\\n  (!r pins fe cv value. source_checkFullDecl r pins fe(DeclOpaque cv value)=source_fullLift fe(source_checkOpaqueStage r(source_flattenEnv fe)cv value)) /\\\n  (!r pins fe kind. source_checkFullDecl r pins fe(DeclBasis kind)=source_fullLift fe(source_checkBasis(source_flattenEnv fe)kind)) /\\\n  (!r pins fe block np. source_checkFullDecl r pins fe(DeclInd block np)=source_checkFullInductive r fe block np) /\\\n  (!r pins fe kind cv. source_checkFullDecl r pins fe(DeclQuot kind cv)=source_fullLift fe(source_checkQuotient(source_flattenEnv fe)kind cv))"
+    },
+    {
+      "binding": "SOURCE_CHECK_QUOTIENT_RUN",
+      "path": "port/hol-light/source_quotient_stage.ml",
+      "sha256": "1ee38fc62edbf3b87518d8f0e4a98e87d69371ca8e3d2cdb601765bd9f92c96f",
+      "original_hol_statement_or_definition": "!env k cv out. source_checkQuotient env k cv=INR out <=> source_quotPinHit k cv /\\\n    ((k=QType /\\ source_checkBasis env BasisQuot=INR out) \\/ (~(k=QType) /\\ out=env))"
+    },
+    {
+      "binding": "SOURCE_BASIS_PREREQUISITE",
+      "path": "port/hol-light/source_basis_stage.ml",
+      "sha256": "0e398f4648eee71671024466caf1516c9f46dbff7be4dc4898b3df96d874ae87",
+      "original_hol_statement_or_definition": "(!env. source_basisPrerequisite env BasisEq <=> T) /\\\n  (!env. source_basisPrerequisite env BasisNat <=> T) /\\\n  (!env. source_basisPrerequisite env BasisEmpty <=> T) /\\\n  (!env. source_basisPrerequisite env BasisFalse <=> T) /\\\n  (!env. source_basisPrerequisite env BasisQuot <=> Env_find env eqName=SOME eqCI)"
+    },
+    {
+      "binding": "SOURCE_CHECK_BASIS_RUN",
+      "path": "port/hol-light/source_basis_stage.ml",
+      "sha256": "0e398f4648eee71671024466caf1516c9f46dbff7be4dc4898b3df96d874ae87",
+      "original_hol_statement_or_definition": "!env kind out. source_checkBasis env kind=INR out <=> source_basisPrerequisite env kind /\\\n    source_basisFresh (source_basisDeclarations kind) env /\\ out=source_basisInstalled (source_basisDeclarations kind) env"
+    },
+    {
+      "binding": "SOURCE_BASIS_OWN_QUOT",
+      "path": "port/hol-light/source_basis_recursors.ml",
+      "sha256": "a7be567cd9c5544cc19a8f7f33cd7ce67fa30eaf55e5e1119b9ce037dd6b6df3",
+      "original_hol_statement_or_definition": "!S env cval out. source_checkBasis env BasisQuot=INR out ==>\n   QuotInterpretation S out(source_basisReading BasisQuot S cval) /\\ Env_find out eqName=SOME eqCI"
+    },
+    {
+      "binding": "SOURCE_CONTAINER_HISTORY_INSTALLED_BASIS",
+      "path": "port/hol-light/source_container_history_installed_state.ml",
+      "sha256": "04771346d4ce0b329d408da3b0317cd6aa73a338dbf068c79fcb76334b25f39d",
+      "original_hol_statement_or_definition": "!kind S cval env out blocks.\n   SetTheory S /\\ source_containerHistoryInstalledState S env cval blocks /\\\n   source_checkBasis env kind=INR out ==>\n   source_containerHistoryInstalledState S out(source_basisReading kind S cval)\n    (source_basisContainerData kind S cval env blocks)"
+    },
+    {
+      "binding": "SOURCE_CONTAINER_RECURSOR_HISTORY_STATE",
+      "path": "port/hol-light/source_container_recursor_history.ml",
+      "sha256": "92d4a80cd45a2e59629d75f40b279afd2a03ab20feb4b2949b614943ee003f89",
+      "original_hol_statement_or_definition": "source_containerRecursorHistoryState S cval env <=> !c cv mi rp rules.\n   Env_find env c=SOME(CIRec cv mi rp rules) ==>\n   rules=[] \\/ (c=natRecName /\\ NatInterpretation S env cval) \\/\n   (c=eqRecName /\\ EqInterpretation S env cval) \\/\n   (c=quotLiftName /\\ QuotInterpretation S env cval /\\ Env_find env eqName=SOME eqCI) \\/\n   (c=quotIndName /\\ QuotInterpretation S env cval) \\/\n   source_containerGeneratedHistory S cval env c"
+    },
+    {
+      "binding": "SOURCE_DEFN_NATIVE_RUN",
+      "path": "port/hol-light/source_nat_definition_stage.ml",
+      "sha256": "2a03555bb2e61264d2331a8734448966da76964129c5a4e8806c4fb97b04c0bb",
+      "original_hol_statement_or_definition": "!r pins env cv value hint out. source_checkDefnNative r pins env cv value hint=INR out <=>\n   source_checkDefnStructural r env cv value hint=INR out /\\\n   (MEM(cv_name cv)source_natWfNames ==> source_checkDivModPin r pins env out(cv_name cv)=INR T)"
+    },
+    {
+      "binding": "SOURCE_DEFN_STRUCTURAL_RUN",
+      "path": "port/hol-light/source_nat_structural.ml",
+      "sha256": "e46394a073a2a044b1cc2300127019b5d9aa5187fe5f6fb21585e9edb3069f66",
+      "original_hol_statement_or_definition": "!r env cv value hint out. source_checkDefnStructural r env cv value hint=INR out <=>\n   source_checkConstantVal r env cv=INR T /\\ source_checkDefnVal r env cv value hint=INR out /\\\n   source_checkStructural r env out(cv_name cv)=INR T"
+    },
+    {
+      "binding": "SOURCE_CHECK_DEFN_RUN",
+      "path": "port/hol-light/source_declaration_checks.ml",
+      "sha256": "429df67978a53a8c1c9452f0c85c0e997ffd626417e574efd61c7dfe85c51d38",
+      "original_hol_statement_or_definition": "!r env cv value hint out. source_checkDefnVal r env cv value hint=INR out <=>\n    source_checkValue r env cv value=INR T /\\ out=MK_env (CONS (CIDefn cv value hint) (env_consts env)) (env_tables env)"
+    },
+    {
+      "binding": "SOURCE_CHECK_CONSTANT_RUN",
+      "path": "port/hol-light/source_declaration_checks.ml",
+      "sha256": "429df67978a53a8c1c9452f0c85c0e997ffd626417e574efd61c7dfe85c51d38",
+      "original_hol_statement_or_definition": "!r env cv. source_checkConstantVal r env cv=INR T <=>\n    Env_find env (cv_name cv)=NONE /\\ ~MEM (cv_name cv) source_reservedBasisNames /\\ source_nameNodup (cv_lparams cv) /\\\n    source_bvarBound (cv_type cv)=0 /\\ ~source_hasFvar (cv_type cv) /\\ source_exprParams (cv_lparams cv) (cv_type cv) /\\\n    source_constsResolve env (cv_type cv) /\\\n    ?st u. source_call_infer r env 0 (cv_type cv)=INR st /\\ source_ensureSort r env 0 st=INR u"
+    },
+    {
+      "binding": "SOURCE_DEFN_NATIVE_WF_CERTIFICATES",
+      "path": "port/hol-light/source_nat_definition_stage.ml",
+      "sha256": "2a03555bb2e61264d2331a8734448966da76964129c5a4e8806c4fb97b04c0bb",
+      "original_hol_statement_or_definition": "!r pins env cv value hint out. source_checkDefnNative r pins env cv value hint=INR out /\\ MEM(cv_name cv)source_natWfNames ==>\n   ?ps. MEM ps pins /\\ source_divModPinGuard ps env(cv_name cv) /\\ source_divModCertsGuard ps env(cv_name cv)value /\\\n    source_checkTypePins r env(source_divModTypePins ps(cv_name cv))=INR T /\\\n    source_call_defeq r env 0 value(source_divModDeclPin ps(cv_name cv))=INR T /\\\n    source_wfCertAccepted r env(cv_name cv)value(source_divModCertStmts(cv_name cv))(source_divModCertProofs ps(cv_name cv))"
+    },
+    {
+      "binding": "SOURCE_NATIVE_CERTIFIED_DEFINITION",
+      "path": "port/hol-light/source_nat_wf_certified_install.ml",
+      "sha256": "816a1f23562006097ba9de15c1e53a79aeb419b72e0262ed1309aeca851ff75e",
+      "original_hol_statement_or_definition": "!S cval env r pins cv value hint out. SetTheory S /\\ GradedEnvModel S env cval /\\\n   (!phi. source_callsSound S cval env phi r) /\\ source_natCertified S cval env /\\ source_wfCertified S cval env /\\\n   source_checkDefnNative r pins env cv value hint=INR out ==>\n   source_natCertified S (extend_cval(cv_name cv)(source_valueReading S cval env value)cval)out /\\\n   source_wfCertified S (extend_cval(cv_name cv)(source_valueReading S cval env value)cval)out"
+    },
+    {
+      "binding": "SOURCE_WF_ACCEPTED_CLAUSES",
+      "path": "port/hol-light/source_nat_wf_accepted.ml",
+      "sha256": "633cad7b8249736b8adb3f115694b115fb64bbf8374cfdb47b5e7e7de7440305",
+      "original_hol_statement_or_definition": "!S cval env r pins cv value hint out phi. SetTheory S /\\ GradedEnvModel S env cval /\\\n   (!phi. source_callsSound S cval env phi r) /\\ MEM(cv_name cv)source_natWfNames /\\\n   source_checkDefnNative r pins env cv value hint=INR out ==>\n   ALL(source_wfHolds S (extend_cval(cv_name cv)(source_valueReading S cval env value)cval)out phi)\n     (source_divModCertStmts(cv_name cv))"
+    },
+    {
+      "binding": "SOURCE_CONTAINER_HISTORY_STATE_CORE",
+      "path": "port/hol-light/source_container_history_services.ml",
+      "sha256": "2a4e50b96d16c8d475c439f8a687f0d36d779c74fc554574e54b554c528a3257",
+      "original_hol_statement_or_definition": "!S cval env phi mode. SetTheory S /\\ source_containerHistoryState S cval env /\\ source_verifiedChecks mode ==>\n   source_callsSound S cval env phi(source_core mode)"
+    },
+    {
+      "binding": "SOURCE_CONTAINER_HISTORY_FULL_DECL_RUNTIME",
+      "path": "port/hol-light/source_container_history_full_values.ml",
+      "sha256": "322f84cf9ca48c3ea72c2c75352480543363f76744c5983fe09f6dafae0db193",
+      "original_hol_statement_or_definition": "!ds pins fe mode decl out.\n   source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR fe /\\\n   source_checkFullDecl(source_core mode)pins fe decl=INR out ==>\n   source_runtimeIotaShape(source_flattenEnv out)"
+    },
+    {
+      "binding": "SOURCE_CONTAINER_HISTORY_DEFINITION_INSTALLED",
+      "path": "port/hol-light/source_container_history_value_installation.ml",
+      "sha256": "d54d60a10122eeebadfa4d9202e35163a7fabb7f2758004de0a9ca19585cc8a9",
+      "original_hol_statement_or_definition": "!S cval env mode pins cv value hint out blocks.\n   SetTheory S /\\ source_containerHistoryInstalledState S env cval blocks /\\ source_verifiedChecks mode /\\\n   source_runtimeIotaShape out /\\ source_checkDefnNative(source_core mode)pins env cv value hint=INR out ==>\n   source_containerHistoryInstalledState S out\n    (extend_cval(cv_name cv)(source_valueReading S cval env value)cval)blocks"
+    }
+  ],
+  "provider_sources": [
+    {
+      "path": "port/hol-light/con_leche.ml",
+      "sha256": "b9cd76866cb87125cc2963cae26b5365e8829ddc354e8705e63b73fb490e6258"
+    },
+    {
+      "path": "port/hol-light/source_context_exact.ml",
+      "sha256": "4fdf1726933058979d667241d03f726f27941801e2b14c2a863494760ce9521d"
+    },
+    {
+      "path": "port/hol-light/source_full_dispatch.ml",
+      "sha256": "303d01b4af7f48e1a6cde2d371eaedabb5c030f3f775f36c71f36a72da04f612"
+    },
+    {
+      "path": "port/hol-light/source_full_models.ml",
+      "sha256": "6af466c2628ea50c3bafba160739a378d7fb0f635d28f08a92205fb82f4a8e39"
+    },
+    {
+      "path": "port/hol-light/source_result_geometry.ml",
+      "sha256": "62ae0a801647d1d71650bb9ff838dcecd94093230da653af601bb35c8613da7f"
+    },
+    {
+      "path": "port/hol-light/source_quotient_stage.ml",
+      "sha256": "1ee38fc62edbf3b87518d8f0e4a98e87d69371ca8e3d2cdb601765bd9f92c96f"
+    },
+    {
+      "path": "port/hol-light/source_basis_stage.ml",
+      "sha256": "0e398f4648eee71671024466caf1516c9f46dbff7be4dc4898b3df96d874ae87"
+    },
+    {
+      "path": "port/hol-light/source_basis_recursors.ml",
+      "sha256": "a7be567cd9c5544cc19a8f7f33cd7ce67fa30eaf55e5e1119b9ce037dd6b6df3"
+    },
+    {
+      "path": "port/hol-light/source_declaration_checks.ml",
+      "sha256": "429df67978a53a8c1c9452f0c85c0e997ffd626417e574efd61c7dfe85c51d38"
+    },
+    {
+      "path": "port/hol-light/source_nat_definition_stage.ml",
+      "sha256": "2a03555bb2e61264d2331a8734448966da76964129c5a4e8806c4fb97b04c0bb"
+    },
+    {
+      "path": "port/hol-light/source_nat_structural.ml",
+      "sha256": "e46394a073a2a044b1cc2300127019b5d9aa5187fe5f6fb21585e9edb3069f66"
+    },
+    {
+      "path": "port/hol-light/source_nat_wf_accepted.ml",
+      "sha256": "633cad7b8249736b8adb3f115694b115fb64bbf8374cfdb47b5e7e7de7440305"
+    },
+    {
+      "path": "port/hol-light/source_nat_wf_certified_install.ml",
+      "sha256": "816a1f23562006097ba9de15c1e53a79aeb419b72e0262ed1309aeca851ff75e"
+    },
+    {
+      "path": "port/hol-light/source_container_history_installed_state.ml",
+      "sha256": "04771346d4ce0b329d408da3b0317cd6aa73a338dbf068c79fcb76334b25f39d"
+    },
+    {
+      "path": "port/hol-light/source_container_history_state.ml",
+      "sha256": "1702b4aa7f25a809e9218deb82dc2d0112ec025450dc4417853400dc6ca0b0ae"
+    },
+    {
+      "path": "port/hol-light/source_container_history_services.ml",
+      "sha256": "2a4e50b96d16c8d475c439f8a687f0d36d779c74fc554574e54b554c528a3257"
+    },
+    {
+      "path": "port/hol-light/source_container_history_full_runtime_obligations.ml",
+      "sha256": "9a4865753bce51f752bcd44bfaf27fe4706ebb033dc6329655e03c1def56f445"
+    },
+    {
+      "path": "port/hol-light/source_container_recursor_history.ml",
+      "sha256": "92d4a80cd45a2e59629d75f40b279afd2a03ab20feb4b2949b614943ee003f89"
+    },
+    {
+      "path": "port/hol-light/source_container_history_full_values.ml",
+      "sha256": "322f84cf9ca48c3ea72c2c75352480543363f76744c5983fe09f6dafae0db193"
+    },
+    {
+      "path": "port/hol-light/source_container_history_value_installation.ml",
+      "sha256": "d54d60a10122eeebadfa4d9202e35163a7fabb7f2758004de0a9ca19585cc8a9"
+    },
+    {
+      "path": "port/hol-light/source_basis_container_state.ml",
+      "sha256": "42fe8489c811c23734e806a6549010f6feef4fd977be696ecda9428f9930d05e"
+    },
+    {
+      "path": "port/hol-light/source_container_history_full_axiom.ml",
+      "sha256": "31848a33ad5067b395b14e7a0b990cb0200f4a382bfd8ba06eb02777f663d903"
+    },
+    {
+      "path": "port/hol-light/source_container_history_full_runtime_executed.ml",
+      "sha256": "eac3b0cdd27c3f3a359086bed3381a90f9aa06ddb5eff46534dc20691b7b1095"
+    },
+    {
+      "path": "port/hol-light/source_container_history_full_basis.ml",
+      "sha256": "fb4e5523c54706983b2284abd69f84a297d1ffa0dc1f38bb7a220c325a759d44"
+    },
+    {
+      "path": "port/hol-light/source_container_history_full_inductive_table_joined.ml",
+      "sha256": "778d5ae4753a9066096bca94a45b082bea898f1b7787addc2e09a28805ed28fe"
+    },
+    {
+      "path": "port/hol-light/source_container_history_full_declaration_runtime_joined.ml",
+      "sha256": "b562d5cf833bb605650aea2f7fcad931329647b08305ae1e5be3dab7546edc40"
+    },
+    {
+      "path": "port/hol-light/source_table_records.ml",
+      "sha256": "fb5d87f3d3d84df331653bffc2257d07e68e0c2856f022b49387e609362e5f79"
+    },
+    {
+      "path": "port/hol-light/source_inference.ml",
+      "sha256": "9c8d2e352861c89a11027ee76b693c30c1733aeea4602f02464ddc53a1a04801"
+    },
+    {
+      "path": "port/hol-light/source_lambda.ml",
+      "sha256": "1361b3a40bf42f09044eb7d0fc0e40aed569ebbd547233250645f430590bb404"
+    },
+    {
+      "path": "port/hol-light/source_builtin_initial.ml",
+      "sha256": "1eff48fec5c6c9a2dddb5778b0c282170a19fe79364bfd377796bcc9926f9056"
+    },
+    {
+      "path": "port/hol-light/checker_foundation.ml",
+      "sha256": "5d43dc97c507106e128b23c374ce467bd7f7ca32519e8431a3ecccf88aae496c"
+    },
+    {
+      "path": "port/hol-light/graded_kernel.ml",
+      "sha256": "4f037d7be1a16a90111aa657548c979a6658a4b89a91586c8cbcb92164e2f5a7"
+    },
+    {
+      "path": "port/hol-light/source_container_history_full_fold_runtime_joined.ml",
+      "sha256": "6e0d980e4e6c468dcff2dfc8f617b1c7b7b80d90f03fd4f3582e6eb7f15d89ec"
+    },
+    {
+      "path": "port/hol-light/source_structure_invariant.ml",
+      "sha256": "8dab84db2f1aeb80bdcb9ce540956d8b7eadf3bc1cb7e9d674db93eeff31b3c0"
+    }
+  ],
+  "source_findings": [
+    "Actual DeclQuot is lifted from source_checkQuotient with table geometry; raw run is derived, never assumed.",
+    "Only QType takes BasisQuot and its prerequisite enforces incoming exact eqCI. Own QuotInterpretation and outgoing exact eqCI are derived from that executed package.",
+    "Every other accepted quotient kind has unchanged flattened environment and reading. No unconditional quotient availability is inferred from this acceptance.",
+    "All six recursor alternatives remain: empty, Nat, Eq, QuotLift with Eq, QuotInd, or actual generated history. No primitive-only restriction is introduced.",
+    "Actual DeclDefn lifts source_checkDefnNative; its structural check, fresh own name, output constant insertion, and conditional div/mod pin gate are extracted with original input/output environments.",
+    "Incoming installed history yields GradedEnvModel, natCertified, wfCertified and callsSound for source_core mode in the incoming environment. Output history or output services are never assumed to validate input certificates.",
+    "For a WF operation, an actual member of the caller pins witnesses the executed type/defeq/certificate checks; SOURCE_WF_ACCEPTED_CLAUSES supplies all semantic characteristic clauses under the exact extended reading.",
+    "Ordinary names retain unconditional native certification without a new membership premise; the WF-specific output remains conditional on membership, preserving accepted scope.",
+    "Original quotient and definition history contracts are byte-identical. The four downstream declaration/fold/model/prefix sources preserve every prior HOL quotation."
+  ],
+  "context_accesses": [
+    {
+      "file": "source_container_history_full_runtime_obligations.ml",
+      "access": "source_containerHistoryInstalledState S(source_flattenEnv fe)cval blocks",
+      "origin": "Exact antecedent after STRIP_TAC; local helper retrieves the actual theorem from goal context."
+    },
+    {
+      "file": "source_container_history_full_runtime_obligations.ml",
+      "access": "source_containerHistoryState S cval(source_flattenEnv fe)",
+      "origin": "Conjunct obtained by rewriting the preceding installed-state theorem; it is retained while deriving input services."
+    }
+  ],
+  "guard_scope": "Every new export has hyp=[] and frees(concl)=[] checks in its source. These checks have not executed; no kernel closure or replay is claimed.",
+  "provider_scope": "The source open/provider list is not compiled required-global evidence. Direct unqualified SOURCE_* providers were checked; no compiler or objinfo ran.",
+  "remaining_gaps": [
+    "New bodies and four downstream consumers require actual compilation and HOL proof checking after admission. Source review is not a proof result.",
+    "The actual fifth-law/static extraction and same-witness GraphRecKit plus generated recursor installation remain uncompiled/unsealed.",
+    "The table invariant and available-history entry require admitted checked-parts/native-static/native-witness/history-services/checked-body closures.",
+    "Native certificate provider theorems, quotient basis/native-recursive providers, ordinary axiom/opaque/theorem paths still require exact restoration/admission and source-to-kernel checking as applicable.",
+    "Production cached/arbitrary-fuel InstallRun refinement is separate Parser work; this endpoint remains the exact fixed-core source_checkFullFold contract."
+  ],
+  "execution": "No compiler, HOL, FIFO, parent or memory action; root owns warm56 attempt2."
+}

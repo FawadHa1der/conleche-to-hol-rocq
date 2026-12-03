@@ -1,0 +1,54 @@
+{
+  "recorded_utc": "2026-12-02T06:56:20.133569+00:00",
+  "parent_checkpoint": "verification/logs/hol-decoder-projection-typing-warm-checkpoint.json",
+  "parent_checkpoint_sha256": "f18e4c9dae50bce5cec92baf0ac3bb8131767ebf8d273a728cd8e31f9fa8088e",
+  "targets": [
+    {
+      "cohort": "projection-native-entry",
+      "source": "hol-light/source_projection_native_entry.ml",
+      "source_sha256": "47e77532d71957a3429c6af7a5d04800ed3fc10ac7aeb8537b480479a6736bad",
+      "exports": [
+        "SOURCE_NATIVE_PROJECTION_ENTRY"
+      ],
+      "statements": [
+        {
+          "name": "SOURCE_NATIVE_PROJECTION_ENTRY",
+          "sha256": "5b3008429d0f1566096dd2b89de3cfb0ac09d637149eb2427307fca24db181ce",
+          "statement": "!S D checkval checkEnv cval env mode support n lps np ni s prop large cv nf cvTa checked\n    m fcv caps cn entry bodies i.\n   SetTheory S /\\ source_containerHistoryState S checkval checkEnv /\\ source_verifiedChecks mode /\\\n   GradedTransfer S checkval checkEnv cval env /\\\n   source_checkSumCtor(source_core mode)support checkEnv n lps np ni s prop large cv nf cvTa=INR checked /\\\n   source_lfpFormerRecord S D env cval /\\ source_lfpInjectionLaw S D /\\\n   source_nthOption(source_lfpNames D)m=SOME n /\\ Env_find env n=SOME(CIIndAll fcv caps) /\\\n   caps_ctors caps=[cn] /\\ Env_find env cn=SOME(CICtor cv np nf) /\\\n   source_lfpConstructorDomains S D env /\\ source_lfpTableShape D /\\ source_lfpCtorSyntax D env /\\\n   source_lfpCtorParameters S D cval env /\\\n   source_retainedNames(source_lfpFrozenValues D)(source_lfpFrozenEnv D)cval env /\\\n   source_lfpIndices D m=[] /\\\n   source_pe_levelparams entry=source_lfpLparams D /\\ source_pe_numparams entry=np /\\\n   source_pe_structsort entry=s /\\ (prop <=> uc_equiv s LZero=SOME T) /\\\n   (!psi. source_lfpLevel D psi=Level_eval psi s) /\\\n   source_structProjBodies n np nf(cv_type cv)=SOME bodies /\\ i<nf /\\\n   source_pe_fieldsort entry=source_getDefault(source_structProjGuards(cv_type cv)np nf(SND checked))i LZero /\\\n   source_pe_body entry=source_getDefault bodies i(EBVar 0) /\\\n   source_exprParams(source_pe_levelparams entry)(source_pe_body entry) /\\\n   (!j. j<i ==> ?prior. Env_findProj env n j=SOME prior) ==>\n   source_typeEntryLaw S cval env n i entry"
+        }
+      ],
+      "compiler": "/tmp/hol-projection-native-entry-compile.py",
+      "compiler_sha256": "a339ff1df8c3071c6be57cf52901a19e23b09c4216719f2de50d9bb0f4dc8501",
+      "runner": "/tmp/hol-projection-native-entry-run.py",
+      "runner_sha256": "a26836b990de5e427786d51a8d06ca74d088ab3ec32c64f77a062ecfc067ab8e",
+      "state": "host-authored and frozen for first check; uncompiled/unsealed"
+    },
+    {
+      "cohort": "projection-table-native",
+      "source": "hol-light/source_projection_table_native.ml",
+      "source_sha256": "b5940872838f2f47fc6dabefb7b7e7484a6d14d786726ccafdbeb85ff5e42bcf",
+      "exports": [
+        "SOURCE_FULL_ADD_TABLE_RETAINED_NAMES",
+        "SOURCE_FULL_ADD_TABLE_NATIVE"
+      ],
+      "statements": [
+        {
+          "name": "SOURCE_FULL_ADD_TABLE_RETAINED_NAMES",
+          "sha256": "335fd4d7a5929d35a5c7b2147899329564d87c599cf00da073e5f3a1734bd47a",
+          "statement": "!cval fe tbl. source_retainedNames cval(source_flattenEnv fe)cval\n   (source_flattenEnv(source_fullAddTable tbl fe))"
+        },
+        {
+          "name": "SOURCE_FULL_ADD_TABLE_NATIVE",
+          "sha256": "5de832f57aaf53d0db1b3c1bff8810d215e67e917762a9ee7b6e24711da1ae5a",
+          "statement": "!S D cval fe tbl.\n   source_lfpFormerRecord S D(source_flattenEnv fe)cval /\\\n   source_lfpConstructorDomains S D(source_flattenEnv fe) /\\\n   source_lfpCtorSyntax D(source_flattenEnv fe) /\\\n   source_lfpCtorParameters S D cval(source_flattenEnv fe) /\\\n   source_retainedNames(source_lfpFrozenValues D)(source_lfpFrozenEnv D)cval(source_flattenEnv fe) ==>\n   source_lfpFormerRecord S D(source_flattenEnv(source_fullAddTable tbl fe))cval /\\\n   source_lfpConstructorDomains S D(source_flattenEnv(source_fullAddTable tbl fe)) /\\\n   source_lfpCtorSyntax D(source_flattenEnv(source_fullAddTable tbl fe)) /\\\n   source_lfpCtorParameters S D cval(source_flattenEnv(source_fullAddTable tbl fe)) /\\\n   source_retainedNames(source_lfpFrozenValues D)(source_lfpFrozenEnv D)cval\n     (source_flattenEnv(source_fullAddTable tbl fe))"
+        }
+      ],
+      "compiler": "/tmp/hol-projection-table-native-compile.py",
+      "compiler_sha256": "ac0d5f3bf2ddc8ad5d3e1ce827eb81491290ea5b575fc5cbd5dacb112599eefb",
+      "runner": "/tmp/hol-projection-table-native-run.py",
+      "runner_sha256": "947c9a21d081f533ca414b41acdc785ff0127e0da4456cbb0f23721d8036c15f",
+      "state": "host-authored and frozen for first check; uncompiled/unsealed"
+    }
+  ],
+  "scope": "One fresh native entry-typing export and two fresh native-record retention exports on the independently reviewed ProjectionTyping parent. No fresh whole-table typing or final-fold claim. Existing guards unchanged; each isolated child exit/idle checked before next launch."
+}

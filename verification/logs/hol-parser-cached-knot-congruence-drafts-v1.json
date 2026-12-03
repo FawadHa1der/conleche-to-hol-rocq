@@ -1,0 +1,1651 @@
+{
+  "status": "UNCOMPILED / UNSEALED: source audit only. No HOL term parsing, OCaml type check, tactics or kernel replay.",
+  "source_count": 3,
+  "planned_export_count": 54,
+  "issues": [],
+  "explicit_arity_checks": [],
+  "load_order": [
+    "Source_cached_shape_congruence",
+    "Source_cached_core_congruence",
+    "Source_actual_cached_knot_congruence"
+  ],
+  "sources": [
+    {
+      "path": "hol-light/source_cached_shape_congruence.ml",
+      "sha256": "b5f587251a2e579437cab3b337821a8934a6606934779f9cb7c4fa656f9eb9ac",
+      "text": "(* Concrete shape readers used by the cached six-slot core. These are\n   observational equalities, retaining every branch including negative\n   proposition evidence, recursive constructors and erased fields. *)\nopen Con_leche;;\nopen Source_indexed_env;;\nopen Source_indexed_fast_prop;;\nopen Source_cached_structural_equality;;\nopen Source_cached_major_rescue;;\nopen Source_cached_delta_step;;\nopen Source_cached_iota_fire;;\nopen Source_cached_native_reduction;;\nopen Source_cached_projection_reduction;;\nopen Source_refinement_inference;;\nlet SOURCE_INDEXED_SIMPLE_READ_CONGRUENCE = prove\n (`!left right.(!n.source_indexedFind left n=source_indexedFind right n) ==>\n   (!a.source_indexedEtaCtorShape left a=source_indexedEtaCtorShape right a) /\\\n   (!e.source_indexedIsCtorApp left e=source_indexedIsCtorApp right e) /\\\n   (!e.source_indexedUnfoldableHead left e=source_indexedUnfoldableHead right e) /\\\n   (!e.source_indexedHeadHint left e=source_indexedHeadHint right e) /\\\n   (!cv us.source_indexedIotaNeverProp left cv us=source_indexedIotaNeverProp right cv us) /\\\n   (!rl cv us.source_indexedIotaCase3 left rl cv us=source_indexedIotaCase3 right rl cv us) /\\\n   (!c.source_indexedNatOpStored left c=source_indexedNatOpStored right c) /\\\n   (!c args.source_indexedProjCert left c args=source_indexedProjCert right c args) /\\\n   (!verified c args.source_indexedProjCertAt left verified c args=source_indexedProjCertAt right verified c args)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_INDEXED_ETA_CTOR_SHAPE;SOURCE_INDEXED_IS_CTOR_APP;\n    SOURCE_INDEXED_UNFOLDABLE_HEAD;SOURCE_INDEXED_HEAD_HINT;SOURCE_INDEXED_IOTA_NEVER_PROP;\n    SOURCE_INDEXED_IOTA_CASE3;SOURCE_INDEXED_NAT_OP_STORED;SOURCE_INDEXED_PROJ_CERT;\n    SOURCE_INDEXED_PROJ_CERT_AT]);;\nlet SOURCE_INDEXED_PROJECTION_READ_CONGRUENCE = prove\n (`!left right.(!n.source_indexedFind left n=source_indexedFind right n) /\\\n   (!n i.source_indexedFindProj left n i=source_indexedFindProj right n i) ==>\n   (!tn nf.source_indexedTowerSlots left tn nf=source_indexedTowerSlots right tn nf) /\\\n   (!ctor np us.source_indexedAndSlots left ctor np us=source_indexedAndSlots right ctor np us) /\\\n   (!mode sn i c.source_indexedProjectionSelect mode left sn i c=source_indexedProjectionSelect mode right sn i c)`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_INDEXED_TOWER_SLOTS;SOURCE_INDEXED_AND_SLOTS;\n    SOURCE_INDEXED_PROJECTION_SELECT;SOURCE_INDEXED_PROJ_CERT_AT;SOURCE_INDEXED_PROJ_CERT]);;\nlet SOURCE_INDEXED_UNWRAP_ID_CONGRUENCE = prove\n (`!fuel left right e.(!n.source_indexedFind left n=source_indexedFind right n) ==>\n   source_indexedUnwrapIdDefs left fuel e=source_indexedUnwrapIdDefs right fuel e`,\n  INDUCT_TAC THEN REPEAT GEN_TAC THEN DISCH_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_INDEXED_UNWRAP_ID_DEFS] THEN\n  REPEAT(FIRST[source_refinement_match_case_tac;source_refinement_cond_tac] THEN ASM_REWRITE_TAC[]) THEN\n  ASM_MESON_TAC[]);;\nlet SOURCE_INDEXED_PEEL_PIS_CONGRUENCE = prove\n (`!count left right e.(!n.source_indexedFind left n=source_indexedFind right n) ==>\n   source_indexedPeelPisW left count e=source_indexedPeelPisW right count e`,\n  INDUCT_TAC THEN REPEAT GEN_TAC THEN DISCH_TAC THEN\n  SUBGOAL_THEN `!a.source_indexedUnwrapIdDefs left 4 a=source_indexedUnwrapIdDefs right 4 a`\n    ASSUME_TAC THENL [ASM_MESON_TAC[SOURCE_INDEXED_UNWRAP_ID_CONGRUENCE];ALL_TAC] THEN\n  ASM_REWRITE_TAC[SOURCE_INDEXED_PEEL_PIS_W] THEN\n  REPEAT(FIRST[source_refinement_match_case_tac;source_refinement_cond_tac] THEN ASM_REWRITE_TAC[]) THEN\n  ASM_MESON_TAC[]);;\nlet SOURCE_INDEXED_HEAD_TYPE_CONGRUENCE = prove\n (`!left right root d e count.(!n.source_indexedFind left n=source_indexedFind right n) ==>\n   source_indexedHeadTypePW left root d e count=source_indexedHeadTypePW right root d e count`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN\n  SUBGOAL_THEN `!a.source_indexedPeelPisW left count a=source_indexedPeelPisW right count a`\n    ASSUME_TAC THENL [ASM_MESON_TAC[SOURCE_INDEXED_PEEL_PIS_CONGRUENCE];ALL_TAC] THEN\n  ASM_REWRITE_TAC[SOURCE_INDEXED_HEAD_TYPE_PW]);;\nlet SOURCE_INDEXED_TYPE_SORT_GO_CONGRUENCE = prove\n (`!e left right root d.(!n.source_indexedFind left n=source_indexedFind right n) ==>\n   source_indexedTypeSortPWGo left root d e=source_indexedTypeSortPWGo right root d e`,\n  MATCH_MP_TAC expr_INDUCT THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THEN DISCH_TAC THEN\n  ASM_SIMP_TAC[SOURCE_INDEXED_TYPE_SORT_PW_GO;SOURCE_INDEXED_HEAD_TYPE_CONGRUENCE]);;\nlet SOURCE_INDEXED_TYPE_SORT_CONGRUENCE = prove\n (`!left right e.(!n.source_indexedFind left n=source_indexedFind right n) ==>\n   source_indexedTypeSortPW left e=source_indexedTypeSortPW right e`,\n  REWRITE_TAC[SOURCE_INDEXED_TYPE_SORT_PW] THEN MESON_TAC[SOURCE_INDEXED_TYPE_SORT_GO_CONGRUENCE]);;\nlet SOURCE_INDEXED_HEAD_PROOF_CONGRUENCE = prove\n (`!left right e.(!n.source_indexedFind left n=source_indexedFind right n) /\\\n   (!n.source_indexedFindTable left n=source_indexedFindTable right n) ==>\n   source_indexedHeadProofPW left e=source_indexedHeadProofPW right e`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  SUBGOAL_THEN `!a.source_indexedTypeSortPW left a=source_indexedTypeSortPW right a`\n    ASSUME_TAC THENL [ASM_MESON_TAC[SOURCE_INDEXED_TYPE_SORT_CONGRUENCE];ALL_TAC] THEN\n  ASM_REWRITE_TAC[SOURCE_INDEXED_HEAD_PROOF_PW]);;\nlet SOURCE_INDEXED_PROOF_PW_CONGRUENCE = prove\n (`!e left right.(!n.source_indexedFind left n=source_indexedFind right n) /\\\n   (!n.source_indexedFindTable left n=source_indexedFindTable right n) ==>\n   source_indexedProofPW left e=source_indexedProofPW right e`,\n  MATCH_MP_TAC expr_INDUCT THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THEN STRIP_TAC THEN\n  ASM_SIMP_TAC[SOURCE_INDEXED_PROOF_PW;SOURCE_INDEXED_HEAD_PROOF_CONGRUENCE]);;\nlet SOURCE_INDEXED_FAST_PROOF_CONGRUENCE = prove\n (`!left right.(!n.source_indexedFind left n=source_indexedFind right n) /\\\n   (!n.source_indexedFindTable left n=source_indexedFindTable right n) ==>\n   (!e.source_indexedNotProofFast left e=source_indexedNotProofFast right e) /\\\n   (!e.source_indexedIsProofFast left e=source_indexedIsProofFast right e)`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  SUBGOAL_THEN `!e.source_indexedProofPW left e=source_indexedProofPW right e`\n    ASSUME_TAC THENL [ASM_MESON_TAC[SOURCE_INDEXED_PROOF_PW_CONGRUENCE];ALL_TAC] THEN\n  ASM_REWRITE_TAC[SOURCE_INDEXED_NOT_PROOF_FAST;SOURCE_INDEXED_IS_PROOF_FAST]);;\nlet source_cached_shape_congruence_theorems=[\n \"SOURCE_INDEXED_SIMPLE_READ_CONGRUENCE\",SOURCE_INDEXED_SIMPLE_READ_CONGRUENCE;\n \"SOURCE_INDEXED_PROJECTION_READ_CONGRUENCE\",SOURCE_INDEXED_PROJECTION_READ_CONGRUENCE;\n \"SOURCE_INDEXED_UNWRAP_ID_CONGRUENCE\",SOURCE_INDEXED_UNWRAP_ID_CONGRUENCE;\n \"SOURCE_INDEXED_PEEL_PIS_CONGRUENCE\",SOURCE_INDEXED_PEEL_PIS_CONGRUENCE;\n \"SOURCE_INDEXED_HEAD_TYPE_CONGRUENCE\",SOURCE_INDEXED_HEAD_TYPE_CONGRUENCE;\n \"SOURCE_INDEXED_TYPE_SORT_GO_CONGRUENCE\",SOURCE_INDEXED_TYPE_SORT_GO_CONGRUENCE;\n \"SOURCE_INDEXED_TYPE_SORT_CONGRUENCE\",SOURCE_INDEXED_TYPE_SORT_CONGRUENCE;\n \"SOURCE_INDEXED_HEAD_PROOF_CONGRUENCE\",SOURCE_INDEXED_HEAD_PROOF_CONGRUENCE;\n \"SOURCE_INDEXED_PROOF_PW_CONGRUENCE\",SOURCE_INDEXED_PROOF_PW_CONGRUENCE;\n \"SOURCE_INDEXED_FAST_PROOF_CONGRUENCE\",SOURCE_INDEXED_FAST_PROOF_CONGRUENCE];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE CACHED SHAPE CONGRUENCE VERIFIED] %s\\n%!\" name)source_cached_shape_congruence_theorems;;\n",
+      "exports": [
+        "SOURCE_INDEXED_SIMPLE_READ_CONGRUENCE",
+        "SOURCE_INDEXED_PROJECTION_READ_CONGRUENCE",
+        "SOURCE_INDEXED_UNWRAP_ID_CONGRUENCE",
+        "SOURCE_INDEXED_PEEL_PIS_CONGRUENCE",
+        "SOURCE_INDEXED_HEAD_TYPE_CONGRUENCE",
+        "SOURCE_INDEXED_TYPE_SORT_GO_CONGRUENCE",
+        "SOURCE_INDEXED_TYPE_SORT_CONGRUENCE",
+        "SOURCE_INDEXED_HEAD_PROOF_CONGRUENCE",
+        "SOURCE_INDEXED_PROOF_PW_CONGRUENCE",
+        "SOURCE_INDEXED_FAST_PROOF_CONGRUENCE"
+      ],
+      "opens": [
+        "Con_leche",
+        "Source_indexed_env",
+        "Source_indexed_fast_prop",
+        "Source_cached_structural_equality",
+        "Source_cached_major_rescue",
+        "Source_cached_delta_step",
+        "Source_cached_iota_fire",
+        "Source_cached_native_reduction",
+        "Source_cached_projection_reduction",
+        "Source_refinement_inference"
+      ]
+    },
+    {
+      "path": "hol-light/source_cached_core_congruence.ml",
+      "sha256": "ef56346df8c1dad9c89602289cffa3718e6735af2337dc8085a1024e3f7d8e96",
+      "text": "(* Exact observational congruence for the actual cached core bodies.\n   Every theorem compares complete StateT results, including errors and\n   returned cache states. The recursive callbacks are the same concrete\n   input record on both sides; no simulation predicate is assumed. *)\nopen Con_leche;;\nopen Source_indexed_env;;\nopen Source_cached_index_congruence;;\nopen Source_cached_shape_congruence;;\nopen Source_cached_core_loop;;\nopen Source_cached_core_spine;;\nopen Source_cached_delta_loops;;\nopen Source_cached_delta_step;;\nopen Source_cached_equality_body;;\nopen Source_cached_inference_body;;\nopen Source_cached_iota_fire;;\nopen Source_cached_iota_run;;\nopen Source_cached_iota_selected;;\nopen Source_cached_leaf_refinement;;\nopen Source_cached_major_rescue;;\nopen Source_cached_native_reduction;;\nopen Source_cached_projection_reduction;;\nopen Source_cached_proposition_equality;;\nopen Source_cached_structural_equality;;\nopen Source_cached_whnf_loop;;\nlet SOURCE_CACHED_READ_EQ = new_definition\n `source_cachedReadEq left right <=>\n   (!n.source_indexedFind left n=source_indexedFind right n) /\\\n   (!n.source_indexedFindTable left n=source_indexedFindTable right n)`;;\nlet source_cached_congr_keep =\n DISCH_THEN(fun fact->STRIP_ASSUME_TAC(REWRITE_RULE[GSYM FUN_EQ_THM]fact));;\nlet source_cached_congr_assume th =\n MP_TAC(ISPECL[`left:source_indexed_env`;`right:source_indexed_env`]th) THEN\n ASM_REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN source_cached_congr_keep;;\nlet source_cached_congr_leaves_tac =\n SUBGOAL_THEN `!n i.source_indexedFindProj left n i=source_indexedFindProj right n i`\n  ASSUME_TAC THENL [ASM_REWRITE_TAC[SOURCE_INDEXED_FIND_PROJ];ALL_TAC] THEN\n EVERY(List.map source_cached_congr_assume\n  [SOURCE_INDEXED_LITERAL_CONGRUENCE;SOURCE_CACHED_STORED_READ_CONGRUENCE;\n   SOURCE_INDEXED_SIMPLE_READ_CONGRUENCE;SOURCE_INDEXED_PROJECTION_READ_CONGRUENCE;\n   SOURCE_INDEXED_FAST_PROOF_CONGRUENCE]);;\nlet SOURCE_CACHED_PROJ_LIT_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !r d e.source_cachedProjLit r left d e=\n    source_cachedProjLit r right d e`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  REPEAT GEN_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_PROJ_LIT]);;\nlet SOURCE_CACHED_REDUCE_PROJECTION_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !mode r d sn i c.source_cachedReduceProjection mode r left d sn i c=\n    source_cachedReduceProjection mode r right d sn i c`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  EVERY(List.map source_cached_congr_assume\n   [SOURCE_CACHED_PROJ_LIT_VIEW_CONGRUENCE]) THEN\n  REPEAT GEN_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_REDUCE_PROJECTION]);;\nlet SOURCE_CACHED_IOTA_ARITY_OK_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !e.source_cachedIotaArityOk left e=\n    source_cachedIotaArityOk right e`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  REPEAT GEN_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_IOTA_ARITY_OK]);;\nlet SOURCE_CACHED_FIRE_TYPED_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !r d cj usj mI rP cnP margs idx.source_cachedFireTyped r left d cj usj mI rP cnP margs idx=\n    source_cachedFireTyped r right d cj usj mI rP cnP margs idx`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  REPEAT GEN_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_FIRE_TYPED]);;\nlet SOURCE_CACHED_FIRE_CHECK_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !mode r d cv mI rP rl cvj cj us usj args margs.source_cachedFireCheck mode r left d cv mI rP rl cvj cj us usj args margs=\n    source_cachedFireCheck mode r right d cv mI rP rl cvj cj us usj args margs`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  EVERY(List.map source_cached_congr_assume\n   [SOURCE_CACHED_FIRE_TYPED_VIEW_CONGRUENCE]) THEN\n  REPEAT GEN_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_FIRE_CHECK]);;\nlet SOURCE_CACHED_IOTA_SELECTED_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !mode r d c cv mI rP rl cj cvj us usj args margs.source_cachedIotaSelected mode r left d c cv mI rP rl cj cvj us usj args margs=\n    source_cachedIotaSelected mode r right d c cv mI rP rl cj cvj us usj args margs`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  EVERY(List.map source_cached_congr_assume\n   [SOURCE_CACHED_FIRE_CHECK_VIEW_CONGRUENCE]) THEN\n  REPEAT GEN_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_IOTA_SELECTED]);;\nlet SOURCE_CACHED_IOTA_PREPARED_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !mode r d c cv mI rP rules us args major.source_cachedIotaPrepared mode r left d c cv mI rP rules us args major=\n    source_cachedIotaPrepared mode r right d c cv mI rP rules us args major`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  EVERY(List.map source_cached_congr_assume\n   [SOURCE_CACHED_IOTA_SELECTED_VIEW_CONGRUENCE]) THEN\n  REPEAT GEN_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_IOTA_PREPARED]);;\nlet SOURCE_CACHED_LIT_MAJOR_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !r d e.source_cachedLitMajor r left d e=\n    source_cachedLitMajor r right d e`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  REPEAT GEN_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_LIT_MAJOR]);;\nlet SOURCE_CACHED_MAJOR_AFTER_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !mode r d branch rl cvj cnP tn cvT caps major tm.source_cachedMajorAfter mode r left d branch rl cvj cnP tn cvT caps major tm=\n    source_cachedMajorAfter mode r right d branch rl cvj cnP tn cvT caps major tm`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  REPEAT GEN_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_MAJOR_AFTER]);;\nlet SOURCE_CACHED_MAJOR_TYPED_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !mode r d branch rl cvj cnP tn cvT caps major.source_cachedMajorTyped mode r left d branch rl cvj cnP tn cvT caps major=\n    source_cachedMajorTyped mode r right d branch rl cvj cnP tn cvT caps major`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  EVERY(List.map source_cached_congr_assume\n   [SOURCE_CACHED_MAJOR_AFTER_VIEW_CONGRUENCE]) THEN\n  REPEAT GEN_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_MAJOR_TYPED]);;\nlet SOURCE_CACHED_MAJOR_TO_CTOR_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !mode r drecNamerules major.source_cachedMajorToCtor mode r left drecNamerules major=\n    source_cachedMajorToCtor mode r right drecNamerules major`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  EVERY(List.map source_cached_congr_assume\n   [SOURCE_CACHED_MAJOR_TYPED_VIEW_CONGRUENCE]) THEN\n  REPEAT GEN_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_MAJOR_TO_CTOR]);;\nlet SOURCE_CACHED_PREPARE_MAJOR_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !mode r d recName rules major.source_cachedPrepareMajor mode r left d recName rules major=\n    source_cachedPrepareMajor mode r right d recName rules major`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  EVERY(List.map source_cached_congr_assume\n   [SOURCE_CACHED_LIT_MAJOR_VIEW_CONGRUENCE;SOURCE_CACHED_MAJOR_TO_CTOR_VIEW_CONGRUENCE]) THEN\n  REPEAT GEN_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_PREPARE_MAJOR]);;\nlet SOURCE_CACHED_RUN_IOTA_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !mode r d e.source_cachedRunIota mode r left d e=\n    source_cachedRunIota mode r right d e`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  EVERY(List.map source_cached_congr_assume\n   [SOURCE_CACHED_IOTA_PREPARED_VIEW_CONGRUENCE;SOURCE_CACHED_PREPARE_MAJOR_VIEW_CONGRUENCE]) THEN\n  REPEAT GEN_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_RUN_IOTA]);;\nlet SOURCE_CACHED_WHNF_APP_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !args mode r d v.source_cachedWhnfApp args mode r left d v=\n    source_cachedWhnfApp args mode r right d v`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  EVERY(List.map source_cached_congr_assume\n   [SOURCE_CACHED_IOTA_ARITY_OK_VIEW_CONGRUENCE;SOURCE_CACHED_RUN_IOTA_VIEW_CONGRUENCE]) THEN\n  LIST_INDUCT_TAC THEN REPEAT GEN_TAC THEN\n  RULE_ASSUM_TAC(REWRITE_RULE[GSYM FUN_EQ_THM]) THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_WHNF_APP]);;\nlet SOURCE_CACHED_CORE_STEP_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !mode r cheap d e.source_cachedCoreStep mode r left cheap d e=\n    source_cachedCoreStep mode r right cheap d e`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  EVERY(List.map source_cached_congr_assume\n   [SOURCE_CACHED_REDUCE_PROJECTION_VIEW_CONGRUENCE;SOURCE_CACHED_WHNF_APP_VIEW_CONGRUENCE]) THEN\n  REPEAT GEN_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_CORE_STEP]);;\nlet SOURCE_CACHED_CORE_LOOP_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !n mode r cheap d e.source_cachedCoreLoop n mode r left cheap d e=\n    source_cachedCoreLoop n mode r right cheap d e`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  EVERY(List.map source_cached_congr_assume\n   [SOURCE_CACHED_CORE_STEP_VIEW_CONGRUENCE]) THEN\n  INDUCT_TAC THEN REPEAT GEN_TAC THEN\n  RULE_ASSUM_TAC(REWRITE_RULE[GSYM FUN_EQ_THM]) THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_CORE_LOOP]);;\nlet SOURCE_CACHED_CORE_BODY_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !mode r cheap d e.source_cachedCoreBody mode r left cheap d e=\n    source_cachedCoreBody mode r right cheap d e`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  EVERY(List.map source_cached_congr_assume\n   [SOURCE_CACHED_CORE_LOOP_VIEW_CONGRUENCE]) THEN\n  REPEAT GEN_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_CORE_BODY]);;\nlet SOURCE_CACHED_REDUCE_NAT_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !r d e.source_cachedReduceNat r left d e=\n    source_cachedReduceNat r right d e`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  REPEAT GEN_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_REDUCE_NAT]);;\nlet SOURCE_CACHED_UNFOLD_DEFINITION_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !e.source_cachedUnfoldDefinition left e=\n    source_cachedUnfoldDefinition right e`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  REPEAT GEN_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_UNFOLD_DEFINITION]);;\nlet SOURCE_CACHED_WHNF_STEP_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !r d k e.source_cachedWhnfStep r left d k e=\n    source_cachedWhnfStep r right d k e`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  EVERY(List.map source_cached_congr_assume\n   [SOURCE_CACHED_REDUCE_NAT_VIEW_CONGRUENCE;SOURCE_CACHED_UNFOLD_DEFINITION_VIEW_CONGRUENCE]) THEN\n  REPEAT GEN_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_WHNF_STEP]);;\nlet SOURCE_CACHED_WHNF_LOOP_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !n r d e.source_cachedWhnfLoop n r left d e=\n    source_cachedWhnfLoop n r right d e`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  EVERY(List.map source_cached_congr_assume\n   [SOURCE_CACHED_WHNF_STEP_VIEW_CONGRUENCE]) THEN\n  INDUCT_TAC THEN REPEAT GEN_TAC THEN\n  RULE_ASSUM_TAC(REWRITE_RULE[GSYM FUN_EQ_THM]) THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_WHNF_LOOP]);;\nlet SOURCE_CACHED_WHNF_BODY_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !r d e.source_cachedWhnfBody r left d e=\n    source_cachedWhnfBody r right d e`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  EVERY(List.map source_cached_congr_assume\n   [SOURCE_CACHED_WHNF_LOOP_VIEW_CONGRUENCE]) THEN\n  REPEAT GEN_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_WHNF_BODY]);;\nlet SOURCE_CACHED_INDEXED_STRUCT_LIKE_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !cn sn i nArgs.source_cachedIndexedStructLike left cn sn i nArgs=\n    source_cachedIndexedStructLike right cn sn i nArgs`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  REPEAT GEN_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_INDEXED_STRUCT_LIKE]);;\nlet SOURCE_CACHED_PROJECTION_MISS_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !cn sn i nArgs.source_cachedProjectionMiss left cn sn i nArgs=\n    source_cachedProjectionMiss right cn sn i nArgs`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  EVERY(List.map source_cached_congr_assume\n   [SOURCE_CACHED_INDEXED_STRUCT_LIKE_VIEW_CONGRUENCE]) THEN\n  REPEAT GEN_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_PROJECTION_MISS]);;\nlet SOURCE_CACHED_INFER_PROJECTION_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !sn i pe te.source_cachedInferProjection left sn i pe te=\n    source_cachedInferProjection right sn i pe te`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  EVERY(List.map source_cached_congr_assume\n   [SOURCE_CACHED_PROJECTION_MISS_VIEW_CONGRUENCE]) THEN\n  REPEAT GEN_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_INFER_PROJECTION]);;\nlet SOURCE_CACHED_INFER_BODY_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !r d e.source_cachedInferBody r left d e=\n    source_cachedInferBody r right d e`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  EVERY(List.map source_cached_congr_assume\n   [SOURCE_CACHED_INFER_PROJECTION_VIEW_CONGRUENCE]) THEN\n  REPEAT GEN_TAC THEN\n  STRUCT_CASES_TAC(ISPEC `e:kexpr`(cases \"kexpr\")) THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_INFER_BODY]);;\nlet SOURCE_CACHED_INFER_IO_BODY_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !r d e.source_cachedInferIOBody r left d e=\n    source_cachedInferIOBody r right d e`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  EVERY(List.map source_cached_congr_assume\n   [SOURCE_CACHED_INFER_BODY_VIEW_CONGRUENCE]) THEN\n  REPEAT GEN_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_INFER_IO_BODY]);;\nlet SOURCE_CACHED_DELTA_BOTH_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !mode r d a b.source_cachedDeltaBoth mode r left d a b=\n    source_cachedDeltaBoth mode r right d a b`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  EVERY(List.map source_cached_congr_assume\n   [SOURCE_CACHED_UNFOLD_DEFINITION_VIEW_CONGRUENCE]) THEN\n  REPEAT GEN_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_DELTA_BOTH]);;\nlet SOURCE_CACHED_DELTA_LEFT_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !mode r d a b.source_cachedDeltaLeft mode r left d a b=\n    source_cachedDeltaLeft mode r right d a b`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  EVERY(List.map source_cached_congr_assume\n   [SOURCE_CACHED_UNFOLD_DEFINITION_VIEW_CONGRUENCE]) THEN\n  REPEAT GEN_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_DELTA_LEFT]);;\nlet SOURCE_CACHED_DELTA_RIGHT_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !mode r d a b.source_cachedDeltaRight mode r left d a b=\n    source_cachedDeltaRight mode r right d a b`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  EVERY(List.map source_cached_congr_assume\n   [SOURCE_CACHED_UNFOLD_DEFINITION_VIEW_CONGRUENCE]) THEN\n  REPEAT GEN_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_DELTA_RIGHT]);;\nlet SOURCE_CACHED_LAZY_DELTA_STEP_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !mode r d a b.source_cachedLazyDeltaStep mode r left d a b=\n    source_cachedLazyDeltaStep mode r right d a b`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  EVERY(List.map source_cached_congr_assume\n   [SOURCE_CACHED_DELTA_BOTH_VIEW_CONGRUENCE;SOURCE_CACHED_DELTA_LEFT_VIEW_CONGRUENCE;SOURCE_CACHED_DELTA_RIGHT_VIEW_CONGRUENCE]) THEN\n  REPEAT GEN_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_LAZY_DELTA_STEP]);;\nlet SOURCE_CACHED_LAZY_DELTA_PROJ_REDUCTION_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !n mode r d sn i a b.source_cachedLazyDeltaProjReduction n mode r left d sn i a b=\n    source_cachedLazyDeltaProjReduction n mode r right d sn i a b`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  EVERY(List.map source_cached_congr_assume\n   [SOURCE_CACHED_LAZY_DELTA_STEP_VIEW_CONGRUENCE;SOURCE_CACHED_REDUCE_PROJECTION_VIEW_CONGRUENCE]) THEN\n  INDUCT_TAC THEN REPEAT GEN_TAC THEN\n  RULE_ASSUM_TAC(REWRITE_RULE[GSYM FUN_EQ_THM]) THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_LAZY_DELTA_PROJ_REDUCTION]);;\nlet SOURCE_CACHED_DEFEQ_PROJ_PAIR_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !mode r d a b.source_cachedDefeqProjPair mode r left d a b=\n    source_cachedDefeqProjPair mode r right d a b`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  EVERY(List.map source_cached_congr_assume\n   [SOURCE_CACHED_LAZY_DELTA_PROJ_REDUCTION_VIEW_CONGRUENCE]) THEN\n  REPEAT GEN_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_DEFEQ_PROJ_PAIR]);;\nlet SOURCE_CACHED_STRUCT_ETA_WITH_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !r d a b wtb.source_cachedStructEtaWith r left d a b wtb=\n    source_cachedStructEtaWith r right d a b wtb`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  REPEAT GEN_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_STRUCT_ETA_WITH]);;\nlet SOURCE_CACHED_STRUCT_ETA_CERT_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !r d a b.source_cachedStructEtaCert r left d a b=\n    source_cachedStructEtaCert r right d a b`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  EVERY(List.map source_cached_congr_assume\n   [SOURCE_CACHED_STRUCT_ETA_WITH_VIEW_CONGRUENCE]) THEN\n  REPEAT GEN_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_STRUCT_ETA_CERT]);;\nlet SOURCE_CACHED_STRUCT_UNIT_CERT_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !r d a b.source_cachedStructUnitCert r left d a b=\n    source_cachedStructUnitCert r right d a b`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  REPEAT GEN_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_STRUCT_UNIT_CERT]);;\nlet SOURCE_CACHED_STUCK_IRREL_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !r d a b.source_cachedStuckIrrel r left d a b=\n    source_cachedStuckIrrel r right d a b`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  EVERY(List.map source_cached_congr_assume\n   [SOURCE_CACHED_STRUCT_ETA_CERT_VIEW_CONGRUENCE;SOURCE_CACHED_STRUCT_UNIT_CERT_VIEW_CONGRUENCE]) THEN\n  REPEAT GEN_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_STUCK_IRREL]);;\nlet SOURCE_CACHED_DEFEQ_STUCK_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !mode r d a b.source_cachedDefeqStuck mode r left d a b=\n    source_cachedDefeqStuck mode r right d a b`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  EVERY(List.map source_cached_congr_assume\n   [SOURCE_CACHED_STUCK_IRREL_VIEW_CONGRUENCE]) THEN\n  REPEAT GEN_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_DEFEQ_STUCK]);;\nlet SOURCE_CACHED_LAZY_DELTA_REDUCTION_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !n mode r d a b.source_cachedLazyDeltaReduction n mode r left d a b=\n    source_cachedLazyDeltaReduction n mode r right d a b`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  EVERY(List.map source_cached_congr_assume\n   [SOURCE_CACHED_LAZY_DELTA_STEP_VIEW_CONGRUENCE;SOURCE_CACHED_REDUCE_NAT_VIEW_CONGRUENCE]) THEN\n  INDUCT_TAC THEN REPEAT GEN_TAC THEN\n  RULE_ASSUM_TAC(REWRITE_RULE[GSYM FUN_EQ_THM]) THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_LAZY_DELTA_REDUCTION]);;\nlet SOURCE_CACHED_PROP_IRREL_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !r d a b.source_cachedPropIrrel r left d a b=\n    source_cachedPropIrrel r right d a b`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  REPEAT GEN_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_PROP_IRREL]);;\nlet SOURCE_CACHED_DEFEQ_BODY_VIEW_CONGRUENCE = prove\n (`!left right.source_cachedReadEq left right ==>\n   !mode r d a b.source_cachedDefeqBody mode r left d a b=\n    source_cachedDefeqBody mode r right d a b`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  source_cached_congr_leaves_tac THEN\n  EVERY(List.map source_cached_congr_assume\n   [SOURCE_CACHED_DEFEQ_PROJ_PAIR_VIEW_CONGRUENCE;SOURCE_CACHED_DEFEQ_STUCK_VIEW_CONGRUENCE;SOURCE_CACHED_LAZY_DELTA_REDUCTION_VIEW_CONGRUENCE;SOURCE_CACHED_PROP_IRREL_VIEW_CONGRUENCE]) THEN\n  REPEAT GEN_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_CACHED_DEFEQ_BODY]);;\nlet source_cached_core_congruence_theorems=[\n \"SOURCE_CACHED_PROJ_LIT_VIEW_CONGRUENCE\",SOURCE_CACHED_PROJ_LIT_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_REDUCE_PROJECTION_VIEW_CONGRUENCE\",SOURCE_CACHED_REDUCE_PROJECTION_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_IOTA_ARITY_OK_VIEW_CONGRUENCE\",SOURCE_CACHED_IOTA_ARITY_OK_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_FIRE_TYPED_VIEW_CONGRUENCE\",SOURCE_CACHED_FIRE_TYPED_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_FIRE_CHECK_VIEW_CONGRUENCE\",SOURCE_CACHED_FIRE_CHECK_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_IOTA_SELECTED_VIEW_CONGRUENCE\",SOURCE_CACHED_IOTA_SELECTED_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_IOTA_PREPARED_VIEW_CONGRUENCE\",SOURCE_CACHED_IOTA_PREPARED_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_LIT_MAJOR_VIEW_CONGRUENCE\",SOURCE_CACHED_LIT_MAJOR_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_MAJOR_AFTER_VIEW_CONGRUENCE\",SOURCE_CACHED_MAJOR_AFTER_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_MAJOR_TYPED_VIEW_CONGRUENCE\",SOURCE_CACHED_MAJOR_TYPED_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_MAJOR_TO_CTOR_VIEW_CONGRUENCE\",SOURCE_CACHED_MAJOR_TO_CTOR_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_PREPARE_MAJOR_VIEW_CONGRUENCE\",SOURCE_CACHED_PREPARE_MAJOR_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_RUN_IOTA_VIEW_CONGRUENCE\",SOURCE_CACHED_RUN_IOTA_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_WHNF_APP_VIEW_CONGRUENCE\",SOURCE_CACHED_WHNF_APP_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_CORE_STEP_VIEW_CONGRUENCE\",SOURCE_CACHED_CORE_STEP_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_CORE_LOOP_VIEW_CONGRUENCE\",SOURCE_CACHED_CORE_LOOP_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_CORE_BODY_VIEW_CONGRUENCE\",SOURCE_CACHED_CORE_BODY_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_REDUCE_NAT_VIEW_CONGRUENCE\",SOURCE_CACHED_REDUCE_NAT_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_UNFOLD_DEFINITION_VIEW_CONGRUENCE\",SOURCE_CACHED_UNFOLD_DEFINITION_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_WHNF_STEP_VIEW_CONGRUENCE\",SOURCE_CACHED_WHNF_STEP_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_WHNF_LOOP_VIEW_CONGRUENCE\",SOURCE_CACHED_WHNF_LOOP_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_WHNF_BODY_VIEW_CONGRUENCE\",SOURCE_CACHED_WHNF_BODY_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_INDEXED_STRUCT_LIKE_VIEW_CONGRUENCE\",SOURCE_CACHED_INDEXED_STRUCT_LIKE_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_PROJECTION_MISS_VIEW_CONGRUENCE\",SOURCE_CACHED_PROJECTION_MISS_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_INFER_PROJECTION_VIEW_CONGRUENCE\",SOURCE_CACHED_INFER_PROJECTION_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_INFER_BODY_VIEW_CONGRUENCE\",SOURCE_CACHED_INFER_BODY_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_INFER_IO_BODY_VIEW_CONGRUENCE\",SOURCE_CACHED_INFER_IO_BODY_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_DELTA_BOTH_VIEW_CONGRUENCE\",SOURCE_CACHED_DELTA_BOTH_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_DELTA_LEFT_VIEW_CONGRUENCE\",SOURCE_CACHED_DELTA_LEFT_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_DELTA_RIGHT_VIEW_CONGRUENCE\",SOURCE_CACHED_DELTA_RIGHT_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_LAZY_DELTA_STEP_VIEW_CONGRUENCE\",SOURCE_CACHED_LAZY_DELTA_STEP_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_LAZY_DELTA_PROJ_REDUCTION_VIEW_CONGRUENCE\",SOURCE_CACHED_LAZY_DELTA_PROJ_REDUCTION_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_DEFEQ_PROJ_PAIR_VIEW_CONGRUENCE\",SOURCE_CACHED_DEFEQ_PROJ_PAIR_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_STRUCT_ETA_WITH_VIEW_CONGRUENCE\",SOURCE_CACHED_STRUCT_ETA_WITH_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_STRUCT_ETA_CERT_VIEW_CONGRUENCE\",SOURCE_CACHED_STRUCT_ETA_CERT_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_STRUCT_UNIT_CERT_VIEW_CONGRUENCE\",SOURCE_CACHED_STRUCT_UNIT_CERT_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_STUCK_IRREL_VIEW_CONGRUENCE\",SOURCE_CACHED_STUCK_IRREL_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_DEFEQ_STUCK_VIEW_CONGRUENCE\",SOURCE_CACHED_DEFEQ_STUCK_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_LAZY_DELTA_REDUCTION_VIEW_CONGRUENCE\",SOURCE_CACHED_LAZY_DELTA_REDUCTION_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_PROP_IRREL_VIEW_CONGRUENCE\",SOURCE_CACHED_PROP_IRREL_VIEW_CONGRUENCE;\n \"SOURCE_CACHED_DEFEQ_BODY_VIEW_CONGRUENCE\",SOURCE_CACHED_DEFEQ_BODY_VIEW_CONGRUENCE];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE CACHED CORE CONGRUENCE VERIFIED] %s\\n%!\" name)source_cached_core_congruence_theorems;;\n",
+      "exports": [
+        "SOURCE_CACHED_PROJ_LIT_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_REDUCE_PROJECTION_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_IOTA_ARITY_OK_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_FIRE_TYPED_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_FIRE_CHECK_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_IOTA_SELECTED_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_IOTA_PREPARED_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_LIT_MAJOR_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_MAJOR_AFTER_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_MAJOR_TYPED_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_MAJOR_TO_CTOR_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_PREPARE_MAJOR_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_RUN_IOTA_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_WHNF_APP_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_CORE_STEP_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_CORE_LOOP_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_CORE_BODY_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_REDUCE_NAT_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_UNFOLD_DEFINITION_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_WHNF_STEP_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_WHNF_LOOP_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_WHNF_BODY_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_INDEXED_STRUCT_LIKE_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_PROJECTION_MISS_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_INFER_PROJECTION_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_INFER_BODY_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_INFER_IO_BODY_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_DELTA_BOTH_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_DELTA_LEFT_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_DELTA_RIGHT_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_LAZY_DELTA_STEP_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_LAZY_DELTA_PROJ_REDUCTION_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_DEFEQ_PROJ_PAIR_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_STRUCT_ETA_WITH_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_STRUCT_ETA_CERT_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_STRUCT_UNIT_CERT_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_STUCK_IRREL_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_DEFEQ_STUCK_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_LAZY_DELTA_REDUCTION_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_PROP_IRREL_VIEW_CONGRUENCE",
+        "SOURCE_CACHED_DEFEQ_BODY_VIEW_CONGRUENCE"
+      ],
+      "opens": [
+        "Con_leche",
+        "Source_indexed_env",
+        "Source_cached_index_congruence",
+        "Source_cached_shape_congruence",
+        "Source_cached_core_loop",
+        "Source_cached_core_spine",
+        "Source_cached_delta_loops",
+        "Source_cached_delta_step",
+        "Source_cached_equality_body",
+        "Source_cached_inference_body",
+        "Source_cached_iota_fire",
+        "Source_cached_iota_run",
+        "Source_cached_iota_selected",
+        "Source_cached_leaf_refinement",
+        "Source_cached_major_rescue",
+        "Source_cached_native_reduction",
+        "Source_cached_projection_reduction",
+        "Source_cached_proposition_equality",
+        "Source_cached_structural_equality",
+        "Source_cached_whnf_loop"
+      ]
+    },
+    {
+      "path": "hol-light/source_actual_cached_knot_congruence.ml",
+      "sha256": "874aedddb159ee3c417fa2c28ef727897bc0d1f89c04934335f7b88fb523d269",
+      "text": "(* Fuel induction for exact CoreC.coreKnotI observation. The two calls\n   execute the same memo wrappers and return identical errors or complete\n   value/state pairs, including the independent eager recursion. *)\nopen Con_leche;;\nopen Source_actual_cached_knot;;\nopen Source_cached_core_congruence;;\nopen Source_indexed_worker_twins;;\nlet SOURCE_ACTUAL_CACHED_KNOT_CONGRUENCE = prove\n (`!fuel left right mode.source_cachedReadEq left right ==>\n   source_actualCachedKnot fuel mode left=source_actualCachedKnot fuel mode right`,\n  INDUCT_TAC THENL\n   [REWRITE_TAC[SOURCE_ACTUAL_CACHED_KNOT];ALL_TAC] THEN\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN\n  SUBGOAL_THEN `!m.source_actualCachedKnot n m left=source_actualCachedKnot n m right`\n    ASSUME_TAC THENL [ASM_MESON_TAC[SOURCE_CACHED_READ_EQ];ALL_TAC] THEN\n  EVERY(List.map source_cached_congr_assume\n   [SOURCE_CACHED_CORE_BODY_VIEW_CONGRUENCE;SOURCE_CACHED_WHNF_BODY_VIEW_CONGRUENCE;\n    SOURCE_CACHED_INFER_BODY_VIEW_CONGRUENCE;SOURCE_CACHED_INFER_IO_BODY_VIEW_CONGRUENCE;\n    SOURCE_CACHED_DEFEQ_BODY_VIEW_CONGRUENCE]) THEN\n  ASM_REWRITE_TAC[SOURCE_ACTUAL_CACHED_KNOT]);;\nlet SOURCE_ACTUAL_CACHED_TWIN_KNOT = prove\n (`!fuel mode left right.source_indexedTwin left right ==>\n   source_actualCachedKnot fuel mode left=source_actualCachedKnot fuel mode right`,\n  MESON_TAC[SOURCE_INDEXED_TWIN;SOURCE_INDEXED_TWIN_TABLE;\n    SOURCE_CACHED_READ_EQ;SOURCE_ACTUAL_CACHED_KNOT_CONGRUENCE]);;\nlet SOURCE_ACTUAL_CACHED_WORKER_KNOT = prove\n (`!fuel mode B slots fe.source_indexedBelow fe /\\ source_indexedViewAgrees B slots fe ==>\n   source_actualCachedKnot fuel mode(source_indexedWorkerView B slots(source_indexedVisible fe))=\n    source_actualCachedKnot fuel mode fe`,\n  MESON_TAC[SOURCE_INDEXED_WORKER_TWIN;SOURCE_ACTUAL_CACHED_TWIN_KNOT]);;\nlet source_actual_cached_knot_congruence_theorems=[\n \"SOURCE_ACTUAL_CACHED_KNOT_CONGRUENCE\",SOURCE_ACTUAL_CACHED_KNOT_CONGRUENCE;\n \"SOURCE_ACTUAL_CACHED_TWIN_KNOT\",SOURCE_ACTUAL_CACHED_TWIN_KNOT;\n \"SOURCE_ACTUAL_CACHED_WORKER_KNOT\",SOURCE_ACTUAL_CACHED_WORKER_KNOT];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE ACTUAL CACHED KNOT CONGRUENCE VERIFIED] %s\\n%!\" name)source_actual_cached_knot_congruence_theorems;;\n",
+      "exports": [
+        "SOURCE_ACTUAL_CACHED_KNOT_CONGRUENCE",
+        "SOURCE_ACTUAL_CACHED_TWIN_KNOT",
+        "SOURCE_ACTUAL_CACHED_WORKER_KNOT"
+      ],
+      "opens": [
+        "Con_leche",
+        "Source_actual_cached_knot",
+        "Source_cached_core_congruence",
+        "Source_indexed_worker_twins"
+      ]
+    }
+  ],
+  "preserved_393_sources": [
+    {
+      "path": "verification/logs/hol-parser-arbitrary-fuel-indexed-drafts-v1.json",
+      "sha256": "39a0d85ffbeea4a59d22b8eae7a61967fe97460bd0c0c6422194ce46a7c73269",
+      "source_count": 25,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-anyfuel-constructor-drafts-v1.json",
+      "sha256": "ccab952ea4e6ff776b75762a9d84985069e275e652e749080a43bc996bc94545",
+      "source_count": 103,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-anyfuel-block-drafts-v1.json",
+      "sha256": "43a1367099146b4e94acd5ac90a1d271b884f2286dd8154997ada8eb105184e6",
+      "source_count": 106,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-anyfuel-history-endpoints-drafts-v1.json",
+      "sha256": "35eab64c56323b503ceb6835d212ad2f27f1683513de187feafd99dd546f29ea",
+      "source_count": 6,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-indexed-push-chain-drafts-v1.json",
+      "sha256": "f073f8f1c43de4fbc0b7261a57db3776b31a21838a81c18b8388b40be3a8759b",
+      "source_count": 4,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-fresh-chain-drafts-v1.json",
+      "sha256": "e7f9a39585ecacf921dfe0fb3076fe7d18ea9b63a906d3b0a44dd5ad6d3934c1",
+      "source_count": 9,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-installer-guards-drafts-v1.json",
+      "sha256": "c2c085c25eccb4bc0b0eaefee869757ff1bcbab0df144f70497a625cde51bb48",
+      "source_count": 10,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-memo-depth-drafts-v1.json",
+      "sha256": "7b498a6e6fd1c8f6fe85006942a906598756b6c7a770488593df6273a487a402",
+      "source_count": 5,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-fuel-monotonicity-drafts-v1.json",
+      "sha256": "272d5c1a548af88b6dff0214b0fcefd40ba7861a1beb45dd895cc1100d562ae0",
+      "source_count": 10,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-bodies-production-drafts-v1.json",
+      "sha256": "ef41b4a77f1063ec778e1becee3fbb4f472108ce1b25440b2d617c1ddba02bc1",
+      "source_count": 12,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-bulk-leaves-drafts-v1.json",
+      "sha256": "94e17968ef7b818835089699be0b9dc2290a40da2ea92eecd6b80e1f3d5f42cc",
+      "source_count": 3,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-bulk-loops-drafts-v1.json",
+      "sha256": "72f5d5f755c931cc6ad53b44bf8977859bc27eed4528b67c717fe013d4542bca",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-spine-chained-drafts-v1.json",
+      "sha256": "6ef2fc651f71a050181d4f7e61cb2df3c88c3832d62c7b9f88fc3f2eb5a809b3",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-binder-chained-drafts-v1.json",
+      "sha256": "222880587212065a8324577f4970205a377940bcbec8eea630484932d083e687",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-inference-drafts-v1.json",
+      "sha256": "004da1fb5c2f2dd38f4d856cccd48f008c47155bcfaed507684e855549ff3ea6",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-whnf-drafts-v1.json",
+      "sha256": "a1e36d7e9e72cd2e3c12021eebaf58273607b3fba2f310021845f15acc8c30f0",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-inst-beta-drafts-v1.json",
+      "sha256": "749840c32a875e37e23342a0cc2dc87807fba5fbd80cc903c52b5c511e426f5f",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-beta-core-drafts-v1.json",
+      "sha256": "6be8143d8c8c63cc5127b3861f20d768d4174e9d2c7cbb36b3acf0a0fa144720",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-projection-iota-drafts-v1.json",
+      "sha256": "9eeb36a9d7884fc8a7e5fb0b54d39fb0365b9b02c993174ea8b6390e78791436",
+      "source_count": 3,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-iota-fire-drafts-v1.json",
+      "sha256": "c2b72764123d969db63ccb51cad4627658b9e6e02483d8824a4202805a6e9763",
+      "source_count": 3,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-major-iota-drafts-v1.json",
+      "sha256": "07a4c95447f3fd49e9afd68880d7ff54e007f1d0b2b98f737ae436472c2b4a5c",
+      "source_count": 4,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-core-loop-drafts-v1.json",
+      "sha256": "e4a014e8af244153281b8fdb0b78d05818d81654bf44c48201d4ecb04a5279ad",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-equality-dispatch-drafts-v1.json",
+      "sha256": "abc242523c50e5af8c9069415b3cd1eb0e68191d4b30db32a8695d03af817b0e",
+      "source_count": 3,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-delta-loops-drafts-v1.json",
+      "sha256": "9eb0e3cdccbd66d44538ff2834492614d45b95a004e1b70fc831f50843f013f4",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-eta-equality-drafts-v1.json",
+      "sha256": "15ef80b11d53400a2ab301dd1af246501b80ce3b7fce9814b999967127e2528f",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-proposition-equality-drafts-v1.json",
+      "sha256": "07bcc925874ba016c0103071b14dcc8f4659f08fb5019fa0fc4bd0d27609d597",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-knot-drafts-v1.json",
+      "sha256": "9f856a06d66cf64487928fc894a4382f3f2d72101fc3cc21dbdb923582327650",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-pending-drafts-v1.json",
+      "sha256": "91d1d5ae48e1fe92834e40457ff7a16247b6890555b49e107b718fbb20c082db",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-decl-common-drafts-v1.json",
+      "sha256": "3d13daf98db49bec3f3e0c275dda8a849cf186924f8c17265711e3873443fd54",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-basis-quotient-drafts-v1.json",
+      "sha256": "769ac02e6a4c10a113713a0f4ca7da05253e0fdcdff4f7acd355eabcf5229859",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-reduce-drafts-v1.json",
+      "sha256": "9afcbce853a2cd309043cd2d041654eb34ed6425af27a415c0835aee6a85e2b4",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-nat-equations-drafts-v1.json",
+      "sha256": "fd5c7d6fd87435dc4396945c852a3d21728bd3dea887f264bae5de182558ffae",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-wf-types-drafts-v1.json",
+      "sha256": "1e6945a735cca571b94a3fd04780cb0a13ad21ec93bd9c3b2302f139574e18ef",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-wf-certificates-drafts-v1.json",
+      "sha256": "189075a3b3031977b3e62dae11b74661e2961e90aa4907a9a1b83ed0fe62b6ae",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-wf-variants-drafts-v1.json",
+      "sha256": "699902e23d989bc4338763a0aaf61d0f37d8f3e8dbd36d4c7c85bdbbbd9521bd",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-native-definition-drafts-v1.json",
+      "sha256": "11557c83e8edd5eead4810bdb8126dfd0006477976e717a6816cbcf7235cc255",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-block-operations-drafts-v1.json",
+      "sha256": "588869eab20db7c6a15613ab68b42aa4db1ca3338529a3adb33444499d044bd2",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-block-former-drafts-v1.json",
+      "sha256": "dd30c26cd4afaa6044f71b0ead8d1536c0cbf068cf23a0adcc4267e9d9efc344",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-former-batch-drafts-v1.json",
+      "sha256": "bf03bf94e627e10f78397ab386168378a6c26103f12ea0e95a1a3efbe96a4171",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-former-install-drafts-v1.json",
+      "sha256": "88b5311231557119d1d48b73495284c41ad1372668146719b1cfaafcc710bbee",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-field-sorts-drafts-v1.json",
+      "sha256": "e063e3dc1cb97927068ac80c9a2736c171d89cb0ac8ff67f6e1ea1726ffbb6b5",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-constructor-drafts-v1.json",
+      "sha256": "de5a3b341b38bd4ef28afb9e0be60a33757899b384d9fe00e37acc1e8f9accf2",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-block-prefix-drafts-v1.json",
+      "sha256": "a1cdc387e07d5ab7f5c4ef239ffbab1460b1a949ffd30a2e28fe0433e86b25ca",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-classes-drafts-v1.json",
+      "sha256": "c24174239f426eac1194a32608697eefb1ef28d50f860d879f53581535c51c61",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-index-sorts-drafts-v1.json",
+      "sha256": "15bcbca9cf8302544d54faed24616e526228a3c2a32a2e45ba225b9b7558690c",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-nest-machine-drafts-v1.json",
+      "sha256": "efe43ff4fc2aff927266aafeaf5a08e9c74f11b966c7674170e2698e54e71fe8",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-nest-core-monotone-drafts-v1.json",
+      "sha256": "f6101b5bedf9543c57b925309fb92f480a82fb306cc37cfa7302588468208366",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-nest-fields-drafts-v1.json",
+      "sha256": "0fc258502f27535fe8edaed1bf4b486a649ef10450d8c0a1204bc2912d93c0e7",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-nest-constructors-drafts-v1.json",
+      "sha256": "f5037b76989ad35ba706436fd75fe59dfe82c561be4c3d45cd6a0c7131b79b02",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-nest-containers-drafts-v1.json",
+      "sha256": "1b262212f1a862b45d8763a2963572afa86219b6af2b698c4b832b6187ac83d8",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-nest-walk-drafts-v1.json",
+      "sha256": "5a7879df4b9327d31a2dcfd91a80dd82dc09a0688f54f7c8bc8c8b9951ed2ea9",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-nest-roots-drafts-v1.json",
+      "sha256": "a1debbc6eedd934fbb014afcef9aaa53e56e6caee0835c9860b0ae8653ae14de",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-abs-sorts-drafts-v1.json",
+      "sha256": "0eab7506dfd900a7130e20b352cdff64ef79da4f34a37127ef7b9baf6d954fda",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-block-positivity-drafts-v1.json",
+      "sha256": "429115ed05ab8ec9587efb9df349da0b04edfe79436102bbbd75387d570f6fa8",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-block-pass-drafts-v1.json",
+      "sha256": "fcb34ec1000b9bee93c4a91ff9e3ea694d40e16b80380f1c2b421174cd4f0c36",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-tail-entry-drafts-v1.json",
+      "sha256": "94194f8e83c5665487956f59f7e81a21c6fb8ebef5b8754b3ab229b2682481d5",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-rule-checks-drafts-v1.json",
+      "sha256": "3c7bd07b14852f998617ebadb372ead108c7ea3c6169667c2c86ec59106e7c3d",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-rec-types-drafts-v1.json",
+      "sha256": "eb1ff647f02c36a77e0f61fae87e0fd27d017fec6a57f31e8499a3157ce7f404",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-rule-overlay-drafts-v1.json",
+      "sha256": "e61b3770958b842cfa9b57eeddfe23e15e0dfff42ef8a91d59ad741f6dee175e",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-target-params-drafts-v1.json",
+      "sha256": "5f26b9b9122356a210a507f42eb4e056d46dc11f35d50a28e9b9b5d0dd36e33f",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-class-nfs-drafts-v1.json",
+      "sha256": "b32f5373ca222a7041484e7d1cd80e44137834c3547b6316a424ab875925ecdf",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-class-fields-drafts-v1.json",
+      "sha256": "9aa11193fa0d2e3e34cc6c46820958e2fd4b917658537106dab5c39c6ae211db",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-class-ctors-drafts-v1.json",
+      "sha256": "24d69691721e153c943233a57d729cd99707ab0f2ea1a1b195536f5a5a26ec03",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-gen-rec-drafts-v1.json",
+      "sha256": "154de09b43526ce8095a0bb74b7f63a06b33512f4ff1f4acd698590a11781cf1",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-pass-generator-drafts-v1.json",
+      "sha256": "02e57bd23e2c733ccb3eb82a3c5c35834de77c68919bdc32ba65152fb96a2664",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-store-walk-drafts-v1.json",
+      "sha256": "bb4f6ecf99b6d1d0cd7928eb37c89b30e494616da2935c3acbc1b126e769df4e",
+      "source_count": 3,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-tables-drafts-v1.json",
+      "sha256": "680048835d9c209ef7fbead51cc28ed647735c47be617e06408bbe911eee0350",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-block-tail-drafts-v1.json",
+      "sha256": "c6017dc797c137bd9e0e2a91787a5a18f44089ea6dfcc8469692aa9774e5b2ea",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-decl-dispatch-drafts-v1.json",
+      "sha256": "4f1e1e261f9daaa576d65941ece397e9a5b413d44203fd4bbe2a8a160ba19344",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-install-step-drafts-v1.json",
+      "sha256": "9f380dee96feebdaedcdb03cbfcd94a11d2d799030f502c7db3ff7f767429485",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-fresh-formers-drafts-v1.json",
+      "sha256": "3f44fe5e2bfb4b2df1dec0479072f5a880dc365777f9a5fee44db95535a88516",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-fresh-constructors-drafts-v1.json",
+      "sha256": "91b592a2f51507cf2f25d75b9f2404cdf595f9d81ca1d91fb670908ffe5c91dd",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-fresh-block-drafts-v1.json",
+      "sha256": "7b91a493d4554db434517a84fe7f2221eaafe2307fbe99e53ee08719d35aff41",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-production-run-drafts-v1.json",
+      "sha256": "dd24b25b787e1e6bba8e17f3fc2a6f9b6615168d6153d0214a07482ab638467b",
+      "source_count": 3,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-bytes-drafts-v1.json",
+      "sha256": "c6c39f9e7b171fec4b184697abebc654dd5aeff519d8f032aaef6667503f32f2",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-result-collection-drafts-v1.json",
+      "sha256": "c8b2407da2b91d0b61829d4914527f463b866271fd9e7cbf275e6cb57213709f",
+      "source_count": 3,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-indexed-frozen-commit-drafts-v1.json",
+      "sha256": "613c3ccffd6179f6e3949040c73db628c465435f13f97734b6b9ab0c1687d8ee",
+      "source_count": 4,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-separable-twins-drafts-v1.json",
+      "sha256": "3cf02e9283d59397ca9a2e939d292fe7b1edfe9314ef8928957b87fc64a43539",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    }
+  ],
+  "audit_script": {
+    "path": "/tmp/conleche-audit-cached-knot-congruence.py",
+    "sha256": "4c9194c8d8c156e00c3e50d26c6b76424aa5fce29c1faa880c683a822f308f6d",
+    "text": "from pathlib import Path\nimport ast, hashlib, json, re\n\nroot = Path('/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port')\nbase = root / 'hol-light'\nlogs = root / 'verification/logs'\nnames = ['source_cached_shape_congruence', 'source_cached_core_congruence', 'source_actual_cached_knot_congruence']\nfiles = [base / (n + '.ml') for n in names]\nsha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()\naudit_source = Path('/tmp/conleche-audit-anyfuel-block.py')\ntree = ast.parse(audit_source.read_text())\nexec(compile(ast.Module(body=[x for x in tree.body if isinstance(x, ast.FunctionDef)\n    and x.name in ['arity', 'applications', 'lexical']], type_ignores=[]),\n    'source-audit-functions', 'exec'))\nmodules, providers, statements = {}, {}, {}\nfor path in base.glob('*.ml'):\n    source = path.read_text()\n    module = path.stem[0].upper() + path.stem[1:]\n    modules[module] = set(re.findall(r'(?m)^let(?:\\s+rec)?\\s+(\\w+)', source))\n    for name in modules[module]:\n        providers.setdefault(name, []).append(module)\n    for match in re.finditer(r'(?m)^let ((?:SOURCE|UC)_\\w+) = prove\\s*\\(\\s*`([^`]*)`', source):\n        statements[match[1]] = match[2]\n\nissues, sources, exports, arities, graph = [], [], [], [], {}\nfor path in files:\n    source = path.read_text()\n    code = re.sub(r'\\(\\*[\\s\\S]*?\\*\\)', '', source)\n    module = path.stem[0].upper() + path.stem[1:]\n    opens = re.findall(r'(?m)^open (\\w+);;', code)\n    for opened in opens:\n        if opened not in modules:\n            issues.append([path.name, 'missing module source', opened])\n    have = modules[module].copy()\n    for opened in opens:\n        have |= modules.get(opened, set())\n    for name in set(re.findall(r'\\b(?:SOURCE|UC)_[A-Z0-9_]+\\b', code)) - have:\n        issues.append([path.name, 'missing direct theorem import', name, providers.get(name, [])])\n    try:\n        lexical(source)\n    except Exception:\n        issues.append([path.name, 'lexical delimiter/quote error'])\n    if any(ord(c) < 32 and c != '\\n' for c in source):\n        issues.append([path.name, 'unexpected control character'])\n    for bad in [r'\\bnew_axiom\\b', r'\\bmk_thm\\b', r'\\bCHEAT_TAC\\b',\n                r'\\bsource_checkFuel\\b', r'\\bsource_core\\b']:\n        if re.search(bad, code):\n            issues.append([path.name, 'forbidden shortcut', bad])\n    own = re.findall(r'(?m)^let ((?:SOURCE|UC)_[A-Z0-9_]+) = prove', code)\n    exports += own\n    for name, count, args in applications(source):\n        if name in statements:\n            bound = len(arity(statements[name]))\n            arities.append({'file': path.name, 'target': name, 'arguments': count,\n                            'leading_quantifiers': bound})\n            if count > bound:\n                issues.append([path.name, 'explicit arity exceeds quantifiers', name, count, bound])\n    sources.append({'path': str(path.relative_to(root)), 'sha256': sha(path),\n                    'text': source, 'exports': own, 'opens': opens})\n    graph[module] = [m for m in opens if m[0].lower() + m[1:] in names]\n\nseen, pending, order = set(), set(), []\ndef visit(module):\n    assert module not in pending, ('cycle', module)\n    if module in seen:\n        return\n    pending.add(module)\n    for dep in graph[module]:\n        visit(dep)\n    pending.remove(module)\n    seen.add(module)\n    order.append(module)\nfor module in graph:\n    visit(module)\n\nold = json.loads((logs / 'hol-parser-anyfuel-indexed-source-handoff-v1.json').read_text())\npreserved, count = [], 0\nfor entry in old['archives']:\n    archive = logs / entry['archive']\n    assert sha(archive) == entry['sha256']\n    data = json.loads(archive.read_text())\n    for row in data['sources']:\n        assert sha(root / row['path']) == row['sha256'], row['path']\n    count += len(data['sources'])\n    preserved.append({'path': str(archive.relative_to(root)), 'sha256': sha(archive),\n                      'source_count': len(data['sources']), 'all_live_sources_unchanged': True})\nassert count == 244\nnew_archive = logs / 'hol-parser-cached-fresh-chain-drafts-v1.json'\nassert sha(new_archive) == 'e7f9a39585ecacf921dfe0fb3076fe7d18ea9b63a906d3b0a44dd5ad6d3934c1'\nnew_prior = json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(new_prior['sources'])\nassert count == 253\npreserved.append({'path': str(new_archive.relative_to(root)), 'sha256': sha(new_archive), 'source_count': 9, 'all_live_sources_unchanged': True})\nextra_archive = logs / 'hol-parser-cached-installer-guards-drafts-v1.json'\nassert sha(extra_archive) == 'c2c085c25eccb4bc0b0eaefee869757ff1bcbab0df144f70497a625cde51bb48'\nextra_prior = json.loads(extra_archive.read_text())\nfor row in extra_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(extra_prior['sources'])\nassert count == 263\npreserved.append({'path': str(extra_archive.relative_to(root)), 'sha256': sha(extra_archive), 'source_count': 10, 'all_live_sources_unchanged': True})\nmemo_archive = logs / 'hol-parser-cached-memo-depth-drafts-v1.json'\nassert sha(memo_archive) == '7b498a6e6fd1c8f6fe85006942a906598756b6c7a770488593df6273a487a402'\nmemo_prior = json.loads(memo_archive.read_text())\nfor row in memo_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(memo_prior['sources'])\nassert count == 268\npreserved.append({'path': str(memo_archive.relative_to(root)), 'sha256': sha(memo_archive), 'source_count': 5, 'all_live_sources_unchanged': True})\nfuel_archive = logs / 'hol-parser-fuel-monotonicity-drafts-v1.json'\nassert sha(fuel_archive) == '272d5c1a548af88b6dff0214b0fcefd40ba7861a1beb45dd895cc1100d562ae0'\nfuel_prior = json.loads(fuel_archive.read_text())\nfor row in fuel_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(fuel_prior['sources'])\nassert count == 278\npreserved.append({'path': str(fuel_archive.relative_to(root)), 'sha256': sha(fuel_archive), 'source_count': 10, 'all_live_sources_unchanged': True})\nbody_archive = logs / 'hol-parser-cached-bodies-production-drafts-v1.json'\nassert sha(body_archive) == 'ef41b4a77f1063ec778e1becee3fbb4f472108ce1b25440b2d617c1ddba02bc1'\nbody_prior=json.loads(body_archive.read_text())\nfor row in body_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(body_prior['sources']);assert count==290\npreserved.append({'path':str(body_archive.relative_to(root)),'sha256':sha(body_archive),'source_count':12,'all_live_sources_unchanged':True})\nleaves_archive=logs/'hol-parser-cached-bulk-leaves-drafts-v1.json'\nassert sha(leaves_archive)=='94e17968ef7b818835089699be0b9dc2290a40da2ea92eecd6b80e1f3d5f42cc'\nleaves_prior=json.loads(leaves_archive.read_text())\nfor row in leaves_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(leaves_prior['sources']);assert count==293\npreserved.append({'path':str(leaves_archive.relative_to(root)),'sha256':sha(leaves_archive),'source_count':3,'all_live_sources_unchanged':True})\nloops_archive=logs/'hol-parser-cached-bulk-loops-drafts-v1.json'\nassert sha(loops_archive)=='72f5d5f755c931cc6ad53b44bf8977859bc27eed4528b67c717fe013d4542bca'\nloops_prior=json.loads(loops_archive.read_text())\nfor row in loops_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(loops_prior['sources']);assert count==295\npreserved.append({'path':str(loops_archive.relative_to(root)),'sha256':sha(loops_archive),'source_count':2,'all_live_sources_unchanged':True})\nspine_archive=logs/'hol-parser-spine-chained-drafts-v1.json'\nassert sha(spine_archive)=='6ef2fc651f71a050181d4f7e61cb2df3c88c3832d62c7b9f88fc3f2eb5a809b3'\nspine_prior=json.loads(spine_archive.read_text())\nfor row in spine_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(spine_prior['sources']);assert count==297\npreserved.append({'path':str(spine_archive.relative_to(root)),'sha256':sha(spine_archive),'source_count':2,'all_live_sources_unchanged':True})\nbinder_archive=logs/'hol-parser-binder-chained-drafts-v1.json'\nassert sha(binder_archive)=='222880587212065a8324577f4970205a377940bcbec8eea630484932d083e687'\nbinder_prior=json.loads(binder_archive.read_text())\nfor row in binder_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(binder_prior['sources']);assert count==299\npreserved.append({'path':str(binder_archive.relative_to(root)),'sha256':sha(binder_archive),'source_count':2,'all_live_sources_unchanged':True})\ninference_archive=logs/'hol-parser-cached-inference-drafts-v1.json'\nassert sha(inference_archive)=='004da1fb5c2f2dd38f4d856cccd48f008c47155bcfaed507684e855549ff3ea6'\ninference_prior=json.loads(inference_archive.read_text())\nfor row in inference_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(inference_prior['sources']);assert count==300\npreserved.append({'path':str(inference_archive.relative_to(root)),'sha256':sha(inference_archive),'source_count':1,'all_live_sources_unchanged':True})\nwhnf_archive=logs/'hol-parser-cached-whnf-drafts-v1.json'\nassert sha(whnf_archive)=='a1e36d7e9e72cd2e3c12021eebaf58273607b3fba2f310021845f15acc8c30f0'\nwhnf_prior=json.loads(whnf_archive.read_text())\nfor row in whnf_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(whnf_prior['sources']);assert count==302\npreserved.append({'path':str(whnf_archive.relative_to(root)),'sha256':sha(whnf_archive),'source_count':2,'all_live_sources_unchanged':True})\ninst_archive=logs/'hol-parser-cached-inst-beta-drafts-v1.json'\nassert sha(inst_archive)=='749840c32a875e37e23342a0cc2dc87807fba5fbd80cc903c52b5c511e426f5f'\ninst_prior=json.loads(inst_archive.read_text())\nfor row in inst_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(inst_prior['sources']);assert count==304\npreserved.append({'path':str(inst_archive.relative_to(root)),'sha256':sha(inst_archive),'source_count':2,'all_live_sources_unchanged':True})\nbeta_archive=logs/'hol-parser-beta-core-drafts-v1.json'\nassert sha(beta_archive)=='6be8143d8c8c63cc5127b3861f20d768d4174e9d2c7cbb36b3acf0a0fa144720'\nbeta_prior=json.loads(beta_archive.read_text())\nfor row in beta_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(beta_prior['sources']);assert count==305\npreserved.append({'path':str(beta_archive.relative_to(root)),'sha256':sha(beta_archive),'source_count':1,'all_live_sources_unchanged':True})\nprojection_archive=logs/'hol-parser-cached-projection-iota-drafts-v1.json'\nassert sha(projection_archive)=='9eeb36a9d7884fc8a7e5fb0b54d39fb0365b9b02c993174ea8b6390e78791436'\nprojection_prior=json.loads(projection_archive.read_text())\nfor row in projection_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(projection_prior['sources']);assert count==308\npreserved.append({'path':str(projection_archive.relative_to(root)),'sha256':sha(projection_archive),'source_count':3,'all_live_sources_unchanged':True})\nfire_archive=logs/'hol-parser-cached-iota-fire-drafts-v1.json'\nassert sha(fire_archive)=='c2b72764123d969db63ccb51cad4627658b9e6e02483d8824a4202805a6e9763'\nfire_prior=json.loads(fire_archive.read_text())\nfor row in fire_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(fire_prior['sources']);assert count==311\npreserved.append({'path':str(fire_archive.relative_to(root)),'sha256':sha(fire_archive),'source_count':3,'all_live_sources_unchanged':True})\nmajor_archive=logs/'hol-parser-cached-major-iota-drafts-v1.json'\nassert sha(major_archive)=='07a4c95447f3fd49e9afd68880d7ff54e007f1d0b2b98f737ae436472c2b4a5c'\nmajor_prior=json.loads(major_archive.read_text())\nfor row in major_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(major_prior['sources']);assert count==315\npreserved.append({'path':str(major_archive.relative_to(root)),'sha256':sha(major_archive),'source_count':4,'all_live_sources_unchanged':True})\ncore_archive=logs/'hol-parser-cached-core-loop-drafts-v1.json'\nassert sha(core_archive)=='e4a014e8af244153281b8fdb0b78d05818d81654bf44c48201d4ecb04a5279ad'\ncore_prior=json.loads(core_archive.read_text())\nfor row in core_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(core_prior['sources']);assert count==317\npreserved.append({'path':str(core_archive.relative_to(root)),'sha256':sha(core_archive),'source_count':2,'all_live_sources_unchanged':True})\nequality_archive=logs/'hol-parser-cached-equality-dispatch-drafts-v1.json'\nassert sha(equality_archive)=='abc242523c50e5af8c9069415b3cd1eb0e68191d4b30db32a8695d03af817b0e'\nequality_prior=json.loads(equality_archive.read_text())\nfor row in equality_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(equality_prior['sources']);assert count==320\npreserved.append({'path':str(equality_archive.relative_to(root)),'sha256':sha(equality_archive),'source_count':3,'all_live_sources_unchanged':True})\nloops_archive=logs/'hol-parser-cached-delta-loops-drafts-v1.json'\nassert sha(loops_archive)=='9eb0e3cdccbd66d44538ff2834492614d45b95a004e1b70fc831f50843f013f4'\nloops_prior=json.loads(loops_archive.read_text())\nfor row in loops_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(loops_prior['sources']);assert count==321\npreserved.append({'path':str(loops_archive.relative_to(root)),'sha256':sha(loops_archive),'source_count':1,'all_live_sources_unchanged':True})\neta_archive=logs/'hol-parser-cached-eta-equality-drafts-v1.json'\nassert sha(eta_archive)=='15ef80b11d53400a2ab301dd1af246501b80ce3b7fce9814b999967127e2528f'\neta_prior=json.loads(eta_archive.read_text())\nfor row in eta_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(eta_prior['sources']);assert count==323\npreserved.append({'path':str(eta_archive.relative_to(root)),'sha256':sha(eta_archive),'source_count':2,'all_live_sources_unchanged':True})\nprop_archive=logs/'hol-parser-cached-proposition-equality-drafts-v1.json'\nassert sha(prop_archive)=='07bcc925874ba016c0103071b14dcc8f4659f08fb5019fa0fc4bd0d27609d597'\nprop_prior=json.loads(prop_archive.read_text())\nfor row in prop_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(prop_prior['sources']);assert count==325\npreserved.append({'path':str(prop_archive.relative_to(root)),'sha256':sha(prop_archive),'source_count':2,'all_live_sources_unchanged':True})\nknot_archive=logs/'hol-parser-actual-cached-knot-drafts-v1.json'\nassert sha(knot_archive)=='9f856a06d66cf64487928fc894a4382f3f2d72101fc3cc21dbdb923582327650'\nknot_prior=json.loads(knot_archive.read_text())\nfor row in knot_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(knot_prior['sources']);assert count==327\npreserved.append({'path':str(knot_archive.relative_to(root)),'sha256':sha(knot_archive),'source_count':2,'all_live_sources_unchanged':True})\npending_archive=logs/'hol-parser-actual-cached-pending-drafts-v1.json'\nassert sha(pending_archive)=='91d1d5ae48e1fe92834e40457ff7a16247b6890555b49e107b718fbb20c082db'\npending_prior=json.loads(pending_archive.read_text())\nfor row in pending_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(pending_prior['sources']);assert count==329\npreserved.append({'path':str(pending_archive.relative_to(root)),'sha256':sha(pending_archive),'source_count':2,'all_live_sources_unchanged':True})\ndecl_archive=logs/'hol-parser-actual-cached-decl-common-drafts-v1.json'\nassert sha(decl_archive)=='3d13daf98db49bec3f3e0c275dda8a849cf186924f8c17265711e3873443fd54'\ndecl_prior=json.loads(decl_archive.read_text())\nfor row in decl_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(decl_prior['sources']);assert count==331\npreserved.append({'path':str(decl_archive.relative_to(root)),'sha256':sha(decl_archive),'source_count':2,'all_live_sources_unchanged':True})\nbasis_archive=logs/'hol-parser-actual-cached-basis-quotient-drafts-v1.json'\nassert sha(basis_archive)=='769ac02e6a4c10a113713a0f4ca7da05253e0fdcdff4f7acd355eabcf5229859'\nbasis_prior=json.loads(basis_archive.read_text())\nfor row in basis_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(basis_prior['sources']);assert count==332\npreserved.append({'path':str(basis_archive.relative_to(root)),'sha256':sha(basis_archive),'source_count':1,'all_live_sources_unchanged':True})\nreduce_archive=logs/'hol-parser-actual-cached-reduce-drafts-v1.json'\nassert sha(reduce_archive)=='9afcbce853a2cd309043cd2d041654eb34ed6425af27a415c0835aee6a85e2b4'\nreduce_prior=json.loads(reduce_archive.read_text())\nfor row in reduce_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(reduce_prior['sources']);assert count==333\npreserved.append({'path':str(reduce_archive.relative_to(root)),'sha256':sha(reduce_archive),'source_count':1,'all_live_sources_unchanged':True})\nnat_archive=logs/'hol-parser-actual-cached-nat-equations-drafts-v1.json'\nassert sha(nat_archive)=='fd5c7d6fd87435dc4396945c852a3d21728bd3dea887f264bae5de182558ffae'\nnat_prior=json.loads(nat_archive.read_text())\nfor row in nat_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(nat_prior['sources']);assert count==334\npreserved.append({'path':str(nat_archive.relative_to(root)),'sha256':sha(nat_archive),'source_count':1,'all_live_sources_unchanged':True})\nwf_archive=logs/'hol-parser-actual-cached-wf-types-drafts-v1.json'\nassert sha(wf_archive)=='1e6945a735cca571b94a3fd04780cb0a13ad21ec93bd9c3b2302f139574e18ef'\nwf_prior=json.loads(wf_archive.read_text())\nfor row in wf_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(wf_prior['sources']);assert count==335\npreserved.append({'path':str(wf_archive.relative_to(root)),'sha256':sha(wf_archive),'source_count':1,'all_live_sources_unchanged':True})\ncerts_archive=logs/'hol-parser-actual-cached-wf-certificates-drafts-v1.json'\nassert sha(certs_archive)=='189075a3b3031977b3e62dae11b74661e2961e90aa4907a9a1b83ed0fe62b6ae'\ncerts_prior=json.loads(certs_archive.read_text())\nfor row in certs_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(certs_prior['sources']);assert count==336\npreserved.append({'path':str(certs_archive.relative_to(root)),'sha256':sha(certs_archive),'source_count':1,'all_live_sources_unchanged':True})\nvariants_archive=logs/'hol-parser-actual-cached-wf-variants-drafts-v1.json'\nassert sha(variants_archive)=='699902e23d989bc4338763a0aaf61d0f37d8f3e8dbd36d4c7c85bdbbbd9521bd'\nvariants_prior=json.loads(variants_archive.read_text())\nfor row in variants_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(variants_prior['sources']);assert count==337\npreserved.append({'path':str(variants_archive.relative_to(root)),'sha256':sha(variants_archive),'source_count':1,'all_live_sources_unchanged':True})\nnative_archive=logs/'hol-parser-actual-cached-native-definition-drafts-v1.json'\nassert sha(native_archive)=='11557c83e8edd5eead4810bdb8126dfd0006477976e717a6816cbcf7235cc255'\nnative_prior=json.loads(native_archive.read_text())\nfor row in native_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(native_prior['sources']);assert count==338\npreserved.append({'path':str(native_archive.relative_to(root)),'sha256':sha(native_archive),'source_count':1,'all_live_sources_unchanged':True})\nblock_ops_archive=logs/'hol-parser-actual-cached-block-operations-drafts-v1.json'\nassert sha(block_ops_archive)=='588869eab20db7c6a15613ab68b42aa4db1ca3338529a3adb33444499d044bd2'\nblock_ops_prior=json.loads(block_ops_archive.read_text())\nfor row in block_ops_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(block_ops_prior['sources']);assert count==340\npreserved.append({'path':str(block_ops_archive.relative_to(root)),'sha256':sha(block_ops_archive),'source_count':2,'all_live_sources_unchanged':True})\nformer_archive=logs/'hol-parser-actual-cached-block-former-drafts-v1.json'\nassert sha(former_archive)=='dd30c26cd4afaa6044f71b0ead8d1536c0cbf068cf23a0adcc4267e9d9efc344'\nformer_prior=json.loads(former_archive.read_text())\nfor row in former_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(former_prior['sources']);assert count==341\npreserved.append({'path':str(former_archive.relative_to(root)),'sha256':sha(former_archive),'source_count':1,'all_live_sources_unchanged':True})\nbatch_archive=logs/'hol-parser-actual-cached-former-batch-drafts-v1.json'\nassert sha(batch_archive)=='bf03bf94e627e10f78397ab386168378a6c26103f12ea0e95a1a3efbe96a4171'\nbatch_prior=json.loads(batch_archive.read_text())\nfor row in batch_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(batch_prior['sources']);assert count==342\npreserved.append({'path':str(batch_archive.relative_to(root)),'sha256':sha(batch_archive),'source_count':1,'all_live_sources_unchanged':True})\ninstall_archive=logs/'hol-parser-actual-cached-former-install-drafts-v1.json'\nassert sha(install_archive)=='88b5311231557119d1d48b73495284c41ad1372668146719b1cfaafcc710bbee'\ninstall_prior=json.loads(install_archive.read_text())\nfor row in install_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(install_prior['sources']);assert count==343\npreserved.append({'path':str(install_archive.relative_to(root)),'sha256':sha(install_archive),'source_count':1,'all_live_sources_unchanged':True})\nfields_archive=logs/'hol-parser-actual-cached-field-sorts-drafts-v1.json'\nassert sha(fields_archive)=='e063e3dc1cb97927068ac80c9a2736c171d89cb0ac8ff67f6e1ea1726ffbb6b5'\nfields_prior=json.loads(fields_archive.read_text())\nfor row in fields_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(fields_prior['sources']);assert count==344\npreserved.append({'path':str(fields_archive.relative_to(root)),'sha256':sha(fields_archive),'source_count':1,'all_live_sources_unchanged':True})\nctor_archive=logs/'hol-parser-actual-cached-constructor-drafts-v1.json'\nassert sha(ctor_archive)=='de5a3b341b38bd4ef28afb9e0be60a33757899b384d9fe00e37acc1e8f9accf2'\nctor_prior=json.loads(ctor_archive.read_text())\nfor row in ctor_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(ctor_prior['sources']);assert count==345\npreserved.append({'path':str(ctor_archive.relative_to(root)),'sha256':sha(ctor_archive),'source_count':1,'all_live_sources_unchanged':True})\nprefix_archive=logs/'hol-parser-actual-cached-block-prefix-drafts-v1.json'\nassert sha(prefix_archive)=='a1cdc387e07d5ab7f5c4ef239ffbab1460b1a949ffd30a2e28fe0433e86b25ca'\nprefix_prior=json.loads(prefix_archive.read_text())\nfor row in prefix_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(prefix_prior['sources']);assert count==346\npreserved.append({'path':str(prefix_archive.relative_to(root)),'sha256':sha(prefix_archive),'source_count':1,'all_live_sources_unchanged':True})\nclasses_archive=logs/'hol-parser-actual-cached-classes-drafts-v1.json'\nassert sha(classes_archive)=='c24174239f426eac1194a32608697eefb1ef28d50f860d879f53581535c51c61'\nclasses_prior=json.loads(classes_archive.read_text())\nfor row in classes_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(classes_prior['sources']);assert count==347\npreserved.append({'path':str(classes_archive.relative_to(root)),'sha256':sha(classes_archive),'source_count':1,'all_live_sources_unchanged':True})\nindex_archive=logs/'hol-parser-actual-cached-index-sorts-drafts-v1.json'\nassert sha(index_archive)=='15bcbca9cf8302544d54faed24616e526228a3c2a32a2e45ba225b9b7558690c'\nindex_prior=json.loads(index_archive.read_text())\nfor row in index_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(index_prior['sources']);assert count==348\npreserved.append({'path':str(index_archive.relative_to(root)),'sha256':sha(index_archive),'source_count':1,'all_live_sources_unchanged':True})\nnest_archive=logs/'hol-parser-actual-cached-nest-machine-drafts-v1.json'\nassert sha(nest_archive)=='efe43ff4fc2aff927266aafeaf5a08e9c74f11b966c7674170e2698e54e71fe8'\nnest_prior=json.loads(nest_archive.read_text())\nfor row in nest_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(nest_prior['sources']);assert count==349\npreserved.append({'path':str(nest_archive.relative_to(root)),'sha256':sha(nest_archive),'source_count':1,'all_live_sources_unchanged':True})\nmono_archive=logs/'hol-parser-actual-nest-core-monotone-drafts-v1.json'\nassert sha(mono_archive)=='f6101b5bedf9543c57b925309fb92f480a82fb306cc37cfa7302588468208366'\nmono_prior=json.loads(mono_archive.read_text())\nfor row in mono_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(mono_prior['sources']);assert count==350\npreserved.append({'path':str(mono_archive.relative_to(root)),'sha256':sha(mono_archive),'source_count':1,'all_live_sources_unchanged':True})\nfield_archive=logs/'hol-parser-actual-cached-nest-fields-drafts-v1.json'\nassert sha(field_archive)=='0fc258502f27535fe8edaed1bf4b486a649ef10450d8c0a1204bc2912d93c0e7'\nfield_prior=json.loads(field_archive.read_text())\nfor row in field_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(field_prior['sources']);assert count==351\npreserved.append({'path':str(field_archive.relative_to(root)),'sha256':sha(field_archive),'source_count':1,'all_live_sources_unchanged':True})\nctor_archive=logs/'hol-parser-actual-cached-nest-constructors-drafts-v1.json'\nassert sha(ctor_archive)=='f5037b76989ad35ba706436fd75fe59dfe82c561be4c3d45cd6a0c7131b79b02'\nctor_prior=json.loads(ctor_archive.read_text())\nfor row in ctor_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(ctor_prior['sources']);assert count==352\npreserved.append({'path':str(ctor_archive.relative_to(root)),'sha256':sha(ctor_archive),'source_count':1,'all_live_sources_unchanged':True})\ncont_archive=logs/'hol-parser-actual-cached-nest-containers-drafts-v1.json'\nassert sha(cont_archive)=='1b262212f1a862b45d8763a2963572afa86219b6af2b698c4b832b6187ac83d8'\ncont_prior=json.loads(cont_archive.read_text())\nfor row in cont_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(cont_prior['sources']);assert count==353\npreserved.append({'path':str(cont_archive.relative_to(root)),'sha256':sha(cont_archive),'source_count':1,'all_live_sources_unchanged':True})\nwalk_archive=logs/'hol-parser-actual-cached-nest-walk-drafts-v1.json'\nassert sha(walk_archive)=='5a7879df4b9327d31a2dcfd91a80dd82dc09a0688f54f7c8bc8c8b9951ed2ea9'\nwalk_prior=json.loads(walk_archive.read_text())\nfor row in walk_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(walk_prior['sources']);assert count==354\npreserved.append({'path':str(walk_archive.relative_to(root)),'sha256':sha(walk_archive),'source_count':1,'all_live_sources_unchanged':True})\nroots_archive=logs/'hol-parser-actual-cached-nest-roots-drafts-v1.json'\nassert sha(roots_archive)=='a1debbc6eedd934fbb014afcef9aaa53e56e6caee0835c9860b0ae8653ae14de'\nroots_prior=json.loads(roots_archive.read_text())\nfor row in roots_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(roots_prior['sources']);assert count==355\npreserved.append({'path':str(roots_archive.relative_to(root)),'sha256':sha(roots_archive),'source_count':1,'all_live_sources_unchanged':True})\nsorts_archive=logs/'hol-parser-actual-cached-abs-sorts-drafts-v1.json'\nassert sha(sorts_archive)=='0eab7506dfd900a7130e20b352cdff64ef79da4f34a37127ef7b9baf6d954fda'\nsorts_prior=json.loads(sorts_archive.read_text())\nfor row in sorts_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(sorts_prior['sources']);assert count==356\npreserved.append({'path':str(sorts_archive.relative_to(root)),'sha256':sha(sorts_archive),'source_count':1,'all_live_sources_unchanged':True})\npos_archive=logs/'hol-parser-actual-cached-block-positivity-drafts-v1.json'\nassert sha(pos_archive)=='429115ed05ab8ec9587efb9df349da0b04edfe79436102bbbd75387d570f6fa8'\npos_prior=json.loads(pos_archive.read_text())\nfor row in pos_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(pos_prior['sources']);assert count==357\npreserved.append({'path':str(pos_archive.relative_to(root)),'sha256':sha(pos_archive),'source_count':1,'all_live_sources_unchanged':True})\npass_archive=logs/'hol-parser-actual-cached-block-pass-drafts-v1.json'\nassert sha(pass_archive)=='fcb34ec1000b9bee93c4a91ff9e3ea694d40e16b80380f1c2b421174cd4f0c36'\npass_prior=json.loads(pass_archive.read_text())\nfor row in pass_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(pass_prior['sources']);assert count==358\npreserved.append({'path':str(pass_archive.relative_to(root)),'sha256':sha(pass_archive),'source_count':1,'all_live_sources_unchanged':True})\ntail_archive=logs/'hol-parser-actual-cached-tail-entry-drafts-v1.json'\nassert sha(tail_archive)=='94194f8e83c5665487956f59f7e81a21c6fb8ebef5b8754b3ab229b2682481d5'\ntail_prior=json.loads(tail_archive.read_text())\nfor row in tail_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(tail_prior['sources']);assert count==359\npreserved.append({'path':str(tail_archive.relative_to(root)),'sha256':sha(tail_archive),'source_count':1,'all_live_sources_unchanged':True})\nrules_archive=logs/'hol-parser-actual-cached-rule-checks-drafts-v1.json'\nassert sha(rules_archive)=='3c7bd07b14852f998617ebadb372ead108c7ea3c6169667c2c86ec59106e7c3d'\nrules_prior=json.loads(rules_archive.read_text())\nfor row in rules_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(rules_prior['sources']);assert count==360\npreserved.append({'path':str(rules_archive.relative_to(root)),'sha256':sha(rules_archive),'source_count':1,'all_live_sources_unchanged':True})\ntypes_archive=logs/'hol-parser-actual-cached-rec-types-drafts-v1.json'\nassert sha(types_archive)=='eb1ff647f02c36a77e0f61fae87e0fd27d017fec6a57f31e8499a3157ce7f404'\ntypes_prior=json.loads(types_archive.read_text())\nfor row in types_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(types_prior['sources']);assert count==361\npreserved.append({'path':str(types_archive.relative_to(root)),'sha256':sha(types_archive),'source_count':1,'all_live_sources_unchanged':True})\noverlay_archive=logs/'hol-parser-actual-cached-rule-overlay-drafts-v1.json'\nassert sha(overlay_archive)=='e61b3770958b842cfa9b57eeddfe23e15e0dfff42ef8a91d59ad741f6dee175e'\noverlay_prior=json.loads(overlay_archive.read_text())\nfor row in overlay_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(overlay_prior['sources']);assert count==362\npreserved.append({'path':str(overlay_archive.relative_to(root)),'sha256':sha(overlay_archive),'source_count':1,'all_live_sources_unchanged':True})\nparams_archive=logs/'hol-parser-actual-cached-target-params-drafts-v1.json'\nassert sha(params_archive)=='5f26b9b9122356a210a507f42eb4e056d46dc11f35d50a28e9b9b5d0dd36e33f'\nparams_prior=json.loads(params_archive.read_text())\nfor row in params_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(params_prior['sources']);assert count==363\npreserved.append({'path':str(params_archive.relative_to(root)),'sha256':sha(params_archive),'source_count':1,'all_live_sources_unchanged':True})\nnfs_archive=logs/'hol-parser-actual-cached-class-nfs-drafts-v1.json'\nassert sha(nfs_archive)=='b32f5373ca222a7041484e7d1cd80e44137834c3547b6316a424ab875925ecdf'\nnfs_prior=json.loads(nfs_archive.read_text())\nfor row in nfs_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(nfs_prior['sources']);assert count==364\npreserved.append({'path':str(nfs_archive.relative_to(root)),'sha256':sha(nfs_archive),'source_count':1,'all_live_sources_unchanged':True})\nfields_archive=logs/'hol-parser-actual-cached-class-fields-drafts-v1.json'\nassert sha(fields_archive)=='9aa11193fa0d2e3e34cc6c46820958e2fd4b917658537106dab5c39c6ae211db'\nfields_prior=json.loads(fields_archive.read_text())\nfor row in fields_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(fields_prior['sources']);assert count==365\npreserved.append({'path':str(fields_archive.relative_to(root)),'sha256':sha(fields_archive),'source_count':1,'all_live_sources_unchanged':True})\nctors_archive=logs/'hol-parser-actual-cached-class-ctors-drafts-v1.json'\nassert sha(ctors_archive)=='24d69691721e153c943233a57d729cd99707ab0f2ea1a1b195536f5a5a26ec03'\nctors_prior=json.loads(ctors_archive.read_text())\nfor row in ctors_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(ctors_prior['sources']);assert count==366\npreserved.append({'path':str(ctors_archive.relative_to(root)),'sha256':sha(ctors_archive),'source_count':1,'all_live_sources_unchanged':True})\ngen_archive=logs/'hol-parser-actual-cached-gen-rec-drafts-v1.json'\nassert sha(gen_archive)=='154de09b43526ce8095a0bb74b7f63a06b33512f4ff1f4acd698590a11781cf1'\ngen_prior=json.loads(gen_archive.read_text())\nfor row in gen_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(gen_prior['sources']);assert count==367\npreserved.append({'path':str(gen_archive.relative_to(root)),'sha256':sha(gen_archive),'source_count':1,'all_live_sources_unchanged':True})\npassgen_archive=logs/'hol-parser-actual-cached-pass-generator-drafts-v1.json'\nassert sha(passgen_archive)=='02e57bd23e2c733ccb3eb82a3c5c35834de77c68919bdc32ba65152fb96a2664'\npassgen_prior=json.loads(passgen_archive.read_text())\nfor row in passgen_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(passgen_prior['sources']);assert count==368\npreserved.append({'path':str(passgen_archive.relative_to(root)),'sha256':sha(passgen_archive),'source_count':1,'all_live_sources_unchanged':True})\nwalk_archive=logs/'hol-parser-actual-cached-store-walk-drafts-v1.json'\nassert sha(walk_archive)=='bb4f6ecf99b6d1d0cd7928eb37c89b30e494616da2935c3acbc1b126e769df4e'\nwalk_prior=json.loads(walk_archive.read_text())\nfor row in walk_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(walk_prior['sources']);assert count==371\npreserved.append({'path':str(walk_archive.relative_to(root)),'sha256':sha(walk_archive),'source_count':3,'all_live_sources_unchanged':True})\ntables_archive=logs/'hol-parser-actual-cached-tables-drafts-v1.json'\nassert sha(tables_archive)=='680048835d9c209ef7fbead51cc28ed647735c47be617e06408bbe911eee0350'\ntables_prior=json.loads(tables_archive.read_text())\nfor row in tables_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(tables_prior['sources']);assert count==372\npreserved.append({'path':str(tables_archive.relative_to(root)),'sha256':sha(tables_archive),'source_count':1,'all_live_sources_unchanged':True})\nnew_archive = logs / 'hol-parser-actual-cached-block-tail-drafts-v1.json'\nassert sha(new_archive) == 'c6017dc797c137bd9e0e2a91787a5a18f44089ea6dfcc8469692aa9774e5b2ea'\nnew_prior = json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(new_prior['sources'])\nassert count == 373\npreserved.append({'path': str(new_archive.relative_to(root)), 'sha256': sha(new_archive), 'source_count': 1, 'all_live_sources_unchanged': True})\n\nnew_archive = logs / 'hol-parser-actual-cached-decl-dispatch-drafts-v1.json'\nassert sha(new_archive) == '4f1e1e261f9daaa576d65941ece397e9a5b413d44203fd4bbe2a8a160ba19344'\nnew_prior = json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(new_prior['sources'])\nassert count == 375\npreserved.append({'path': str(new_archive.relative_to(root)), 'sha256': sha(new_archive), 'source_count': 2, 'all_live_sources_unchanged': True})\n\nnew_archive = logs / 'hol-parser-actual-cached-install-step-drafts-v1.json'\nassert sha(new_archive) == '9f380dee96feebdaedcdb03cbfcd94a11d2d799030f502c7db3ff7f767429485'\nnew_prior = json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(new_prior['sources'])\nassert count == 376\npreserved.append({'path': str(new_archive.relative_to(root)), 'sha256': sha(new_archive), 'source_count': 1, 'all_live_sources_unchanged': True})\n\nnew_archive = logs / 'hol-parser-actual-cached-fresh-formers-drafts-v1.json'\nassert sha(new_archive) == '3f44fe5e2bfb4b2df1dec0479072f5a880dc365777f9a5fee44db95535a88516'\nnew_prior = json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(new_prior['sources'])\nassert count == 377\npreserved.append({'path': str(new_archive.relative_to(root)), 'sha256': sha(new_archive), 'source_count': 1, 'all_live_sources_unchanged': True})\n\nnew_archive = logs / 'hol-parser-actual-cached-fresh-constructors-drafts-v1.json'\nassert sha(new_archive) == '91b592a2f51507cf2f25d75b9f2404cdf595f9d81ca1d91fb670908ffe5c91dd'\nnew_prior = json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(new_prior['sources'])\nassert count == 378\npreserved.append({'path': str(new_archive.relative_to(root)), 'sha256': sha(new_archive), 'source_count': 1, 'all_live_sources_unchanged': True})\n\nnew_archive = logs / 'hol-parser-actual-cached-fresh-block-drafts-v1.json'\nassert sha(new_archive) == '7b91a493d4554db434517a84fe7f2221eaafe2307fbe99e53ee08719d35aff41'\nnew_prior = json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(new_prior['sources'])\nassert count == 380\npreserved.append({'path': str(new_archive.relative_to(root)), 'sha256': sha(new_archive), 'source_count': 2, 'all_live_sources_unchanged': True})\n\nnew_archive = logs / 'hol-parser-actual-cached-production-run-drafts-v1.json'\nassert sha(new_archive) == 'dd24b25b787e1e6bba8e17f3fc2a6f9b6615168d6153d0214a07482ab638467b'\nnew_prior = json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(new_prior['sources'])\nassert count == 383\npreserved.append({'path': str(new_archive.relative_to(root)), 'sha256': sha(new_archive), 'source_count': 3, 'all_live_sources_unchanged': True})\n\nnew_archive = logs / 'hol-parser-actual-cached-bytes-drafts-v1.json'\nassert sha(new_archive) == 'c6c39f9e7b171fec4b184697abebc654dd5aeff519d8f032aaef6667503f32f2'\nnew_prior = json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(new_prior['sources'])\nassert count == 384\npreserved.append({'path': str(new_archive.relative_to(root)), 'sha256': sha(new_archive), 'source_count': 1, 'all_live_sources_unchanged': True})\n\nnew_archive = logs / 'hol-parser-actual-cached-result-collection-drafts-v1.json'\nassert sha(new_archive) == 'c8b2407da2b91d0b61829d4914527f463b866271fd9e7cbf275e6cb57213709f'\nnew_prior = json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(new_prior['sources'])\nassert count == 387\npreserved.append({'path': str(new_archive.relative_to(root)), 'sha256': sha(new_archive), 'source_count': 3, 'all_live_sources_unchanged': True})\n\nnew_archive = logs / 'hol-parser-indexed-frozen-commit-drafts-v1.json'\nassert sha(new_archive) == '613c3ccffd6179f6e3949040c73db628c465435f13f97734b6b9ab0c1687d8ee'\nnew_prior = json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(new_prior['sources'])\nassert count == 391\npreserved.append({'path': str(new_archive.relative_to(root)), 'sha256': sha(new_archive), 'source_count': 4, 'all_live_sources_unchanged': True})\n\nnew_archive = logs / 'hol-parser-cached-separable-twins-drafts-v1.json'\nassert sha(new_archive) == '3cf02e9283d59397ca9a2e939d292fe7b1edfe9314ef8928957b87fc64a43539'\nnew_prior = json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(new_prior['sources'])\nassert count == 393\npreserved.append({'path': str(new_archive.relative_to(root)), 'sha256': sha(new_archive), 'source_count': 2, 'all_live_sources_unchanged': True})\n\nreport = {\n    'status': 'UNCOMPILED / UNSEALED: source audit only. No HOL term parsing, OCaml type check, tactics or kernel replay.',\n    'source_count': len(files), 'planned_export_count': len(exports), 'issues': issues,\n    'explicit_arity_checks': arities, 'load_order': order, 'sources': sources,\n    'preserved_393_sources': preserved,\n    'audit_script': {'path': str(Path(__file__)), 'sha256': sha(Path(__file__)), 'text': Path(__file__).read_text()},\n    'lexical_arity_helpers': {'path': str(audit_source), 'sha256': sha(audit_source),\n        'functions': ast.unparse(ast.Module(body=[x for x in tree.body if isinstance(x, ast.FunctionDef)\n            and x.name in ['arity', 'applications', 'lexical']], type_ignores=[]))},\n}\nPath('/tmp/conleche-cached-knot-congruence-source-audit.json').write_text(json.dumps(report, indent=2) + '\\n')\nprint(json.dumps({'source_count': len(files), 'planned_exports': len(exports),\n    'issues': issues, 'explicit_arities': len(arities), 'preserved_sources': count}, indent=2))\nassert not issues\n"
+  },
+  "lexical_arity_helpers": {
+    "path": "/tmp/conleche-audit-anyfuel-block.py",
+    "sha256": "15f6f863ac09fff06a056dac778159b5b2e6efb67283c6352508fae6f89012ba",
+    "functions": "def arity(s):\n    ns = []\n    while s.lstrip().startswith('!'):\n        a, s = s.lstrip()[1:].split('.', 1)\n        ns += a.split(':')[0].split()\n    return ns\n\ndef applications(s):\n    for m in re.finditer('\\\\b(I?SPECL)\\\\s*\\\\[', s):\n        a = m.end() - 1\n        i = a + 1\n        depth = 1\n        quote = string = False\n        seps = 0\n        while i < len(s):\n            c = s[i]\n            if c == '`' and (not string):\n                quote = not quote\n            elif c == '\"' and (not quote) and (i == 0 or s[i - 1] != '\\\\'):\n                string = not string\n            elif not quote and (not string):\n                if c == '[':\n                    depth += 1\n                elif c == ']':\n                    depth -= 1\n                    if depth == 0:\n                        break\n                elif c == ';' and depth == 1:\n                    seps += 1\n            i += 1\n        assert depth == 0\n        target = re.match('\\\\s*(?:[A-Za-z0-9_]+\\\\.)?(SOURCE_[A-Z0-9_]+)', s[i + 1:])\n        if target:\n            yield (target[1], seps + 1, s[a + 1:i])\n\ndef lexical(t):\n    stack = []\n    i = 0\n    state = 'code'\n    comment = 0\n    while i < len(t):\n        c = t[i]\n        pair = t[i:i + 2]\n        if state == 'comment':\n            if pair == '(*':\n                comment += 1\n                i += 2\n                continue\n            if pair == '*)':\n                comment -= 1\n                i += 2\n                state = 'code' if comment == 0 else 'comment'\n                continue\n        elif state == 'quote':\n            if c == '`':\n                state = 'code'\n        elif state == 'string':\n            if c == '\\\\':\n                i += 2\n                continue\n            if c == '\"':\n                state = 'code'\n        else:\n            if pair == '(*':\n                state = 'comment'\n                comment = 1\n                i += 2\n                continue\n            if c == '`':\n                state = 'quote'\n            elif c == '\"':\n                state = 'string'\n            elif c in '([{':\n                stack.append(c)\n            elif c in ')]}':\n                assert stack and stack.pop() == '({['[')}]'.index(c)]\n        i += 1\n    assert state == 'code' and (not stack)"
+  },
+  "created_utc": "2026-12-02T18:27:27.444529+00:00",
+  "upstream_anchors": [
+    {
+      "path": "upstream-con-leche/ConLeche/Verify/Cached/KnotCongr.lean",
+      "sha256": "4670ef015efd99c636df427f58f32fa59eae6e9e2ae3296c02ae41d64babe1bd",
+      "agua_vendor_path": "upstream-con-agua/vendor/con-leche/ConLeche/Verify/Cached/KnotCongr.lean",
+      "agua_vendor_sha256": "4670ef015efd99c636df427f58f32fa59eae6e9e2ae3296c02ae41d64babe1bd",
+      "agua_vendor_byte_identical": true,
+      "agua_vendor_diff": "",
+      "excerpts": [
+        {
+          "first_line": 1,
+          "last_line": 35,
+          "text": "module\n\npublic import ConLeche.Cached.ParsedC\n\npublic section\n\n/-!\n# The knot reads the index only through `find?` and `findTable?`\n\nThe cached core only ever asks an `FEnv` questions through\n`FEnv.find?` and, at a `.proj` node, `FEnv.findTable?`: every guard,\nevery stored-constant read and every rule lookup below goes through\nthose two functions.  This\nfile proves it, one congruence lemma per `fe`-taking function of\n`ConLeche/Kernel/FEnv.lean` and `ConLeche/Cached/*` reachable from the\nknot's bodies, bottom-up, landing on `coreKnotI_congr`.\n\nThe consumers are the re-check at a task-#108 prefix view \u2014\n`feFinal.restrictTo k` and `mkFEnv env` for the environment `env` of\nthe first `k` constants have the same `find?` and `findTable?`, so\n`coreKnotI_congr` says they run the *same* core, and the simulation\nstated at `mkFEnv env` therefore covers a run at the prefix view \u2014 and\nthe parallel install (task #329, `ConLeche/Verify/Cached/ParInstall.lean`):\na worker installs a record at a view whose lookups are the serial\nindex's, so its result is the serial step's.\n\n**Why this is `Verify/Cached`, not `Cached`.**  The parallel install's\ndriver (`ConLeche/Driver/ParInstall.lean`) carries the serial fold's\naccepting run, and the step it adds for a record a worker installed is\nthis congruence; the driver (`ConLeche/Driver/*`) may import\n`Verify/*` (maintainer's ruling, 2026-10-08), so the file sits where a\nproof about kernel functions that needs no model belongs.  It imports\nonly the cached checker \u2014 nothing from the theory \u2014 and opens a plain\n`public section` (it defines nothing for anyone to unfold).\n-/\n"
+        },
+        {
+          "first_line": 402,
+          "last_line": 532,
+          "text": "    whnfCoreBodyI mode r fe\u2081 = whnfCoreBodyI mode r fe\u2082 := by\n  funext cheap depth e; unfold whnfCoreBodyI; rw [whnfCoreLoopI_congr hfe htb]\n\n/-- `inferSpineI` only threads `fe`. -/\ntheorem inferSpineI_congr (_hfe : fe\u2081.find? = fe\u2082.find?) (r : CoreFnsI) :\n    inferSpineI r fe\u2081 = inferSpineI r fe\u2082 := by\n  funext depth ty acc args\n  induction args generalizing ty acc with\n  | nil => rfl\n  | cons a as ih => simp only [inferSpineI, ih]\n\n/-- `inferSpineIOI` only threads `fe`. -/\ntheorem inferSpineIOI_congr (_hfe : fe\u2081.find? = fe\u2082.find?) (r : CoreFnsI) :\n    inferSpineIOI r fe\u2081 = inferSpineIOI r fe\u2082 := by\n  funext depth ty acc args\n  induction args generalizing ty acc with\n  | nil => rfl\n  | cons a as ih => simp only [inferSpineIOI, ih]\n\n/-- `whnfStepI` reads `fe` only through `find?`. -/\ntheorem whnfStepI_congr (hfe : fe\u2081.find? = fe\u2082.find?) (r : CoreFnsI) :\n    whnfStepI r fe\u2081 = whnfStepI r fe\u2082 := by\n  funext depth k e; unfold whnfStepI\n  simp only [reduceNatI_congr hfe, unfoldDefinitionI_congr hfe]\n\n/-- `whnfLoopI` reads `fe` only through `find?`. -/\ntheorem whnfLoopI_congr (hfe : fe\u2081.find? = fe\u2082.find?) (r : CoreFnsI) :\n    whnfLoopI r fe\u2081 = whnfLoopI r fe\u2082 := by\n  funext depth n\n  induction n with\n  | zero => rfl\n  | succ n ih => funext e; unfold whnfLoopI; rw [ih, whnfStepI_congr hfe]\n\n/-- `whnfBodyI` reads `fe` only through `find?`. -/\ntheorem whnfBodyI_congr (hfe : fe\u2081.find? = fe\u2082.find?) (r : CoreFnsI) :\n    whnfBodyI r fe\u2081 = whnfBodyI r fe\u2082 := by\n  funext depth e; unfold whnfBodyI; rw [whnfLoopI_congr hfe]\n\n/-- `inferBodyI` reads `fe` only through `find?` and `findTable?`. -/\ntheorem inferBodyI_congr (hfe : fe\u2081.find? = fe\u2082.find?)\n    (htb : fe\u2081.findTable? = fe\u2082.findTable?) (r : CoreFnsI) :\n    inferBodyI r fe\u2081 = inferBodyI r fe\u2082 := by\n  funext depth e; unfold inferBodyI\n  simp only [hfe, natLitSupportedF_congr hfe, strLitSupportedF_congr hfe,\n    constTyAtM_congr hfe, inferSpineI_congr hfe, findProj?_congr hfe htb, htb]\n\n/-- `inferBodyIOI` reads `fe` only through `find?` and `findTable?`. -/\ntheorem inferBodyIOI_congr (hfe : fe\u2081.find? = fe\u2082.find?)\n    (htb : fe\u2081.findTable? = fe\u2082.findTable?) (r : CoreFnsI) :\n    inferBodyIOI r fe\u2081 = inferBodyIOI r fe\u2082 := by\n  funext depth e; unfold inferBodyIOI\n  simp only [inferSpineIOI_congr hfe, inferBodyI_congr hfe htb]\n\n/-- `lazyDeltaStepI` reads `fe` only through `find?`. -/\ntheorem lazyDeltaStepI_congr (hfe : fe\u2081.find? = fe\u2082.find?) (r : CoreFnsI) :\n    lazyDeltaStepI mode r fe\u2081 = lazyDeltaStepI mode r fe\u2082 := by\n  funext depth a b; unfold lazyDeltaStepI\n  simp only [unfoldableHeadC_congr hfe, unfoldDefinitionI_congr hfe,\n    headHintC_congr hfe, defeqSpineI_congr hfe]\n\n/-- `lazyDeltaReductionI` reads `fe` only through `find?`. -/\ntheorem lazyDeltaReductionI_congr (hfe : fe\u2081.find? = fe\u2082.find?) (r : CoreFnsI) :\n    lazyDeltaReductionI mode r fe\u2081 = lazyDeltaReductionI mode r fe\u2082 := by\n  funext depth n\n  induction n with\n  | zero => rfl\n  | succ n ih =>\n    funext a b; unfold lazyDeltaReductionI\n    simp only [ih, reduceNatI_congr hfe, lazyDeltaStepI_congr hfe]\n\n/-- `lazyDeltaProjReductionI` reads `fe` only through `find?` and `findTable?`. -/\ntheorem lazyDeltaProjReductionI_congr (hfe : fe\u2081.find? = fe\u2082.find?)\n    (htb : fe\u2081.findTable? = fe\u2082.findTable?) (r : CoreFnsI) :\n    lazyDeltaProjReductionI mode r fe\u2081 = lazyDeltaProjReductionI mode r fe\u2082 := by\n  funext depth sn i n\n  induction n with\n  | zero => rfl\n  | succ n ih =>\n    funext a b; unfold lazyDeltaProjReductionI\n    simp only [ih, lazyDeltaStepI_congr hfe, reduceProjCoreI_congr hfe htb]\n\n/-- `defeqProjPairI` reads `fe` only through `find?` and `findTable?`. -/\ntheorem defeqProjPairI_congr (hfe : fe\u2081.find? = fe\u2082.find?)\n    (htb : fe\u2081.findTable? = fe\u2082.findTable?) (r : CoreFnsI) :\n    defeqProjPairI mode r fe\u2081 = defeqProjPairI mode r fe\u2082 := by\n  funext depth a b; unfold defeqProjPairI\n  simp only [lazyDeltaProjReductionI_congr hfe htb]\n\n/-- `defeqStuckI` reads `fe` only through `find?` and `findTable?`. -/\ntheorem defeqStuckI_congr (hfe : fe\u2081.find? = fe\u2082.find?)\n    (htb : fe\u2081.findTable? = fe\u2082.findTable?) (r : CoreFnsI) :\n    defeqStuckI mode r fe\u2081 = defeqStuckI mode r fe\u2082 := by\n  funext depth a b; unfold defeqStuckI\n  simp only [stuckIrrelI_congr hfe htb, strLitSupportedF_congr hfe,\n    defEqListI_congr hfe, etaCertI_congr hfe]\n\n/-- `defeqBodyI` reads `fe` only through `find?` and `findTable?`. -/\ntheorem defeqBodyI_congr (hfe : fe\u2081.find? = fe\u2082.find?)\n    (htb : fe\u2081.findTable? = fe\u2082.findTable?) (r : CoreFnsI) :\n    defeqBodyI mode r fe\u2081 = defeqBodyI mode r fe\u2082 := by\n  funext depth a b; unfold defeqBodyI\n  simp only [propIrrelI_congr hfe htb, lazyDeltaReductionI_congr hfe,\n    defeqProjPairI_congr hfe htb, defeqStuckI_congr hfe htb]\n\n/-! ## The knot, and the operation records built on it -/\n\n/-- **The knot reads the index only through `find?` and `findTable?`.**  `ensureSortI`\nneeds no lemma of its own: it takes the tied record, not the index. -/\ntheorem coreKnotI_congr (hfe : fe\u2081.find? = fe\u2082.find?)\n    (htb : fe\u2081.findTable? = fe\u2082.findTable?) :\n    \u2200 F, coreKnotI mode fe\u2081 F = coreKnotI mode fe\u2082 F := by\n  intro F\n  -- the eager slot ties the knot at `mode.toEager` (task #353): the\n  -- induction is over every mode at once\n  induction F generalizing mode with\n  | zero => rfl\n  | succ F ih =>\n    unfold coreKnotI\n    simp only [ih, whnfCoreBodyI_congr hfe htb, whnfBodyI_congr hfe,\n      inferBodyI_congr hfe htb, defeqBodyI_congr hfe htb, inferBodyIOI_congr hfe htb]\n\n/-- `opSIxC` reads `fe` only through `find?` and `findTable?`. -/\ntheorem opSIxC_congr (hfe : fe\u2081.find? = fe\u2082.find?)\n    (htb : fe\u2081.findTable? = fe\u2082.findTable?) :\n    opSIxC mode fe\u2081 = opSIxC mode fe\u2082 := by\n  funext d i; unfold opSIxC; rw [coreKnotI_congr hfe htb]\n\nend ConLeche.Cached\n"
+        }
+      ]
+    },
+    {
+      "path": "upstream-con-leche/ConLeche/Cached/CoreC.lean",
+      "sha256": "f7bdd72ecebd4e80e20b6069dd2b0ff0e0c12d79d2d7341b76f70827c2deccc8",
+      "agua_vendor_path": "upstream-con-agua/vendor/con-leche/ConLeche/Cached/CoreC.lean",
+      "agua_vendor_sha256": "f7bdd72ecebd4e80e20b6069dd2b0ff0e0c12d79d2d7341b76f70827c2deccc8",
+      "agua_vendor_byte_identical": true,
+      "agua_vendor_diff": "",
+      "excerpts": [
+        {
+          "first_line": 1480,
+          "last_line": 1530,
+          "text": "      modify fun st =>\n        let mp := st.defeqC\n        let st := { st with defeqC := \u2205 }\n        { st with defeqC := mp.insert (a, b) r }\n      pure r\n\n/-- Tie the bodies at the memoizing state monad (fuel only\nhere, as in `coreKnot`; levels built lazily).\n\n**The knot takes the mode** (task #185; from 2026-09-06 to then it\ntook a configuration record standing in for it).  `coreKnotI .verified`\nis the verified core the capstones are stated about, and\n`coreKnotI .trusted` is the trusted core `--trusted` runs \u2014 the same\nfunction at the other mode.  The mode-parametric simulation tower\n(`ConLeche/Verify/Cached/*`) is stated at `coreKnotI mode` under\n`h\u03bc : mode.verifiedChecks = true`. -/\ndef coreKnotI (mode : CheckMode) (fe : FEnv) : Nat \u2192 CoreFnsI\n  | 0 =>\n    { whnfCore := fun _ _ _ => throw (.internal \"fuel exhausted: whnfCore\")\n      whnf := fun _ _ => throw (.internal \"fuel exhausted: whnf\")\n      infer := fun _ _ => throw (.internal \"fuel exhausted: infer\")\n      defeq := fun _ _ _ => throw (.internal \"fuel exhausted: defeq\")\n      defeqE := fun _ _ _ => throw (.internal \"fuel exhausted: defeq\")\n      inferIO := fun _ _ => throw (.internal \"fuel exhausted: infer\") }\n  | fuel + 1 =>\n    -- **NOT a `Thunk`** (task #179).  The previous fuel level used to be\n    -- `Thunk`-cached (perf-eng E1: built once per record rather than once\n    -- per cache-missing call), and that single word cost 13.8 % of\n    -- `init-full`.  `lean_thunk_get_core` calls `mark_mt` on the forced\n    -- **value** \u2014 the runtime's invariant is that a single-threaded object\n    -- may not be reachable from a multi-threaded one, and a thunk may be\n    -- forced from another thread \u2014 so forcing this thunk marked the whole\n    -- reachable graph of its value multi-threaded, and the value's six\n    -- closures capture `fe`.  Two consequences, both `O(|env|)` per\n    -- *declaration*: (i) the mark itself walks the index's whole bucket\n    -- array, and (ii) an MT object is never `lean_is_exclusive`, so\n    -- `FEnv.push`'s `idx.insert` stopped updating in place and copied the\n    -- bucket array (with an atomic `lean_inc` per slot) at every accepted\n    -- constant \u2014 the two symbols task #177 left unattributed,\n    -- `lean_mark_mt` (7.6 %) and `lean_copy_expand_array` (6.2 %).  The\n    -- copy re-created the array as single-threaded, the next force marked\n    -- it again, and the loop sustained itself.  A plain `Unit`-closure\n    -- forces nothing and marks nothing; it pays E1 back (one record per\n    -- cache-missing call) and that is the smaller number by 5\u00d7.\n    -- `Thunk.get \u27e8f\u27e9` is `f ()` by structure eta, so this is the same\n    -- term: no proof in `ConLeche/Verify/Cached/*` moved.\n    let prev : Unit \u2192 CoreFnsI := fun _ => coreKnotI mode fe fuel\n    -- task #172 B2 / #185: the template's parameter is the mode, an\n    -- enum passed down once per *driver* \u2014 nothing is built per knot\n    -- level or per call (at B2 a record allocation at every\n    -- head-normalization entry cost +0.155 % on `init-prelude`).\n"
+        }
+      ]
+    },
+    {
+      "path": "upstream-con-leche/ConLeche/Verify/Cached/ViewCongr.lean",
+      "sha256": "479dbf03a98c636fcb995c9ea39fad81323ba459a1aff7d00d740923c820df06",
+      "agua_vendor_path": "upstream-con-agua/vendor/con-leche/ConLeche/Verify/Cached/ViewCongr.lean",
+      "agua_vendor_sha256": "479dbf03a98c636fcb995c9ea39fad81323ba459a1aff7d00d740923c820df06",
+      "agua_vendor_byte_identical": true,
+      "agua_vendor_diff": "",
+      "excerpts": [
+        {
+          "first_line": 77,
+          "last_line": 88,
+          "text": "  simp only [coreKnotI_congr hfe htb]\n\n/-! ## Twin indices -/\n\n/-- **Two indices that answer alike and grow alike**: the same\nlookups \u2014 of constants, and of tables before the constant gate\n(`FEnv.rawTable?`) \u2014 the same counter, every entry below it and no\noverlay. -/\nstructure Twin (fe\u2081 fe\u2082 : FEnv) : Prop where\n  find : fe\u2081.find? = fe\u2082.find?\n  raw : fe\u2081.rawTable? = fe\u2082.rawTable?\n  vis : fe\u2081.visibleBelow = fe\u2082.visibleBelow\n"
+        }
+      ]
+    },
+    {
+      "path": "upstream-con-leche/ConLeche/Kernel/PropRead.lean",
+      "sha256": "55eeef2944b8bfb68ed9739224ff186cdc8a172ea3f703b4a12517552032c0aa",
+      "agua_vendor_path": "upstream-con-agua/vendor/con-leche/ConLeche/Kernel/PropRead.lean",
+      "agua_vendor_sha256": "55eeef2944b8bfb68ed9739224ff186cdc8a172ea3f703b4a12517552032c0aa",
+      "agua_vendor_byte_identical": true,
+      "agua_vendor_diff": "",
+      "excerpts": [
+        {
+          "first_line": 1,
+          "last_line": 48,
+          "text": "module\n\npublic import ConLeche.Kernel.Env\npublic import ConLeche.Kernel.ExprOps\n\n@[expose] public section\n\n/-!\n# Fast prop-ness off the head symbol (task #168)\n\nTwo pure readers that answer \"is this type a proposition?\" / \"is this\nterm a proof?\" from the **head symbol, the arity and the residual sorts of stored\ntypes** \u2014 no inference, no reduction, no memo.\n\nProp-ness is invariant under application: `zeronessOf (imax u v) =\nzeronessOf v`, so the zero-ness of the sort of the type of `c a\u20d7` is\nthat of `c`'s *stored* type at every arity, over-application included.\nThe datum a head-symbol reader needs is therefore **one `PropWhen` per\nconstant** \u2014 the zero-ness of the sort of its type, read off the\nresidual sort of its stored type and instantiated at the use's levels\nby `substPW`.\n\nBoth readers are three-valued (`some pw` = the datum, `none` = unknown,\nfall back to inference).  The kernel's verdict on a datum is exactly the\nslow path's `Level.isEquiv u .zero`: `pw == (.ifAllZero [])` \u27fa the\nsort is zero at every valuation.\n\nThe **\"definitely not a proof\" arm** (`notProofFast`) needs no model theorem: refusing the\nproof-irrelevance shortcut is always sound; its obligation is\nkernel-level agreement with the slow path, which the landing census\nrecords (DESIGN.md, task #168).  The **\"definitely a proof\" arm** is\njustified by the squash regime (`prf_of_isProofFast`,\n`ConLeche/Model/Rules/ProofFastSound.lean`).\n-/\n\nnamespace ConLeche\n\nnamespace Expr\n\n/-- The residual after peeling `k` *syntactic* \u2200 binders, whatever\ntheir domains (no substitution \u2014 the residual may mention the peeled\nbinders; the readers only look at its head shape). -/\ndef peelPis : Nat \u2192 Expr \u2192 Option Expr\n  | 0, e => some e\n  | k + 1, .forallE _ b => peelPis k b\n  | _ + 1, _ => none\n\n/-- The domain of the `k`-th syntactic \u2200 binder (`0` = outermost) of a\n"
+        }
+      ]
+    }
+  ],
+  "direct_source_dependencies": {
+    "Con_leche": {
+      "path": "hol-light/con_leche.ml",
+      "sha256": "b9cd76866cb87125cc2963cae26b5365e8829ddc354e8705e63b73fb490e6258"
+    },
+    "Source_indexed_env": {
+      "path": "hol-light/source_indexed_env.ml",
+      "sha256": "5d2ce016edfb14312141f43ea6e4390fb2fc5b52926a5f1ea3fa495a8f1a84fe"
+    },
+    "Source_indexed_fast_prop": {
+      "path": "hol-light/source_indexed_fast_prop.ml",
+      "sha256": "e830fd266afbac3b5877a5b0fb4308895bbe36605c0dd20b2becf131f9863cf8"
+    },
+    "Source_cached_structural_equality": {
+      "path": "hol-light/source_cached_structural_equality.ml",
+      "sha256": "7cc2ec4eb5564f45c0afa4111bfce45a71c81672ff7ba89d3414caee17ef798d"
+    },
+    "Source_cached_major_rescue": {
+      "path": "hol-light/source_cached_major_rescue.ml",
+      "sha256": "8423632af1f1d8174b06ccbdaf2970f6e30b8cd80715a70d3d22448aeb8c60ce"
+    },
+    "Source_cached_delta_step": {
+      "path": "hol-light/source_cached_delta_step.ml",
+      "sha256": "64e3fc45c89e263091f69f90b98836d5aeb526c2ca63d83cf2adbe6d70b1dd8e"
+    },
+    "Source_cached_iota_fire": {
+      "path": "hol-light/source_cached_iota_fire.ml",
+      "sha256": "ebbfc0ea6a50eb03cd8aab57a9f9cc4b59899793c5b1e02adc9c919f80787dc5"
+    },
+    "Source_cached_native_reduction": {
+      "path": "hol-light/source_cached_native_reduction.ml",
+      "sha256": "13e9251d54cce700cc0e60a57be387db7f19c9d4b558c1281b7bf161b7cc5828"
+    },
+    "Source_cached_projection_reduction": {
+      "path": "hol-light/source_cached_projection_reduction.ml",
+      "sha256": "8b887842702a35c95d6773599039798bacf41a0b19c292325812d20b8141dc88"
+    },
+    "Source_refinement_inference": {
+      "path": "hol-light/source_refinement_inference.ml",
+      "sha256": "40c38df0d3542ac7f85951bffd180651f8a62c24a78135a3d4df38d516d158eb"
+    },
+    "Source_cached_index_congruence": {
+      "path": "hol-light/source_cached_index_congruence.ml",
+      "sha256": "a43afe76e540275f706aad3a6d6e9d0b5dbbb49107cb5b1cb1057678a81940d3"
+    },
+    "Source_cached_shape_congruence": {
+      "path": "hol-light/source_cached_shape_congruence.ml",
+      "sha256": "b5f587251a2e579437cab3b337821a8934a6606934779f9cb7c4fa656f9eb9ac"
+    },
+    "Source_cached_core_loop": {
+      "path": "hol-light/source_cached_core_loop.ml",
+      "sha256": "0eeabdeae00c41d48c4ca35d7d62a1270de6f4aba1d9a47fe16c9f37eb6013e5"
+    },
+    "Source_cached_core_spine": {
+      "path": "hol-light/source_cached_core_spine.ml",
+      "sha256": "748a0bf01eae901fc76ec55d7e6198765d3e34078c03054773fee5739bc28ae4"
+    },
+    "Source_cached_delta_loops": {
+      "path": "hol-light/source_cached_delta_loops.ml",
+      "sha256": "046165f215879e641f943f0bc108936482144ca4cef287e79ae4e483a849441f"
+    },
+    "Source_cached_equality_body": {
+      "path": "hol-light/source_cached_equality_body.ml",
+      "sha256": "0e4d33ceb2bcea711cda75a3fad73f57a3d4c23b95f57ecd67fabd726be615ab"
+    },
+    "Source_cached_inference_body": {
+      "path": "hol-light/source_cached_inference_body.ml",
+      "sha256": "aa9417f6839463a4f97801f82ec30ba3c96301b27d11b231ac748a10f93f71aa"
+    },
+    "Source_cached_iota_run": {
+      "path": "hol-light/source_cached_iota_run.ml",
+      "sha256": "e0f95def98c176dce21cc5343a1ddb9842fdff45be14d2ffe8f02a40631b3015"
+    },
+    "Source_cached_iota_selected": {
+      "path": "hol-light/source_cached_iota_selected.ml",
+      "sha256": "c88e9c1f550b31761581685f41a3efa56993070d0fe9e7ed8a877979c9968cea"
+    },
+    "Source_cached_leaf_refinement": {
+      "path": "hol-light/source_cached_leaf_refinement.ml",
+      "sha256": "0785359c966bcb73d47be59799bd45072a57f11ddfe5ff3a0c641e82df1e68bd"
+    },
+    "Source_cached_proposition_equality": {
+      "path": "hol-light/source_cached_proposition_equality.ml",
+      "sha256": "df87bfd217f17e0507f5334a3ca5961355b24adf8b3c0c28110322194dcf6a64"
+    },
+    "Source_cached_whnf_loop": {
+      "path": "hol-light/source_cached_whnf_loop.ml",
+      "sha256": "25b086850a46bf39b17c03ce793658942b171a0811d8db74bb1ba843bf5a7c2d"
+    },
+    "Source_actual_cached_knot": {
+      "path": "hol-light/source_actual_cached_knot.ml",
+      "sha256": "74c5a4a55d62fb7c0f562c61e50770736fca5de4ffa9e83b3d9767e25e9e1941"
+    },
+    "Source_cached_core_congruence": {
+      "path": "hol-light/source_cached_core_congruence.ml",
+      "sha256": "ef56346df8c1dad9c89602289cffa3718e6735af2337dc8085a1024e3f7d8e96"
+    },
+    "Source_indexed_worker_twins": {
+      "path": "hol-light/source_indexed_worker_twins.ml",
+      "sha256": "36b5a9a065779131e1f198bdb1c0e684291f3b8f065dcdbb9f41583ff3d9bc41"
+    }
+  },
+  "quotation_delimiters": {
+    "quotations": 64,
+    "balanced": true,
+    "not_a_HOL_parser": true
+  },
+  "scope": [
+    "Concrete shape/fast-proposition readers retain all branches, including negative projection evidence and independent unwrap/peel budgets.",
+    "Forty-one source-body congruences follow the exact cached reader dependency graph. The application-spine list recursion, independent core/weak-head/equality loop counters and full inference dispatch have explicit induction/case proofs.",
+    "Every body equality compares complete stateful computations, retaining arbitrary input cache state, returned cache state, errors and callback order. Recursive callback records are identical inputs rather than semantic simulation premises.",
+    "SOURCE_ACTUAL_CACHED_KNOT_CONGRUENCE applies fuel induction to the actual memoized six-slot knot and its separately selected eager-mode recursion. The concrete worker-view specialization derives knot equality from the operational frozen-view invariant."
+  ],
+  "limitations": [
+    "Three sources / fifty-four planned exports are UNCOMPILED and UNSEALED. No theorem initializer, compiler, tactic or kernel has executed.",
+    "The source-name closure audit is lexical dependency coverage, not compiled required-global or quotation admission. The generated body statements and tactic bodies require independent actual HOL checks.",
+    "Whole ordinary declaration TwinOut correspondence, including the inductive pass/generator, stored recursors and new projection tables, remains a genuine downstream obligation.",
+    "The physical expression/array/hash representations, pointer fast paths and scheduler publication remain separate refinements. All 393 prior archived sources and all proof parents are unchanged."
+  ],
+  "process_retention": "Source-only: no compiler/proof/linker/runtime/parent-control launch, retirement, restart or guard change.",
+  "source_audit_receipt": {
+    "path": "/tmp/conleche-cached-knot-congruence-source-audit.json",
+    "sha256": "926baffee322034c281843312a15824b9534cded17977cfb1b3dccea116f5056"
+  },
+  "archive_script": {
+    "path": "/tmp/conleche-archive-cached-knot-congruence.py",
+    "sha256": "19899da335ba441bddda4d193c1108ed5264ed1bb9796d22a5e521bd29c4620a",
+    "text": "from pathlib import Path\nimport json, hashlib, re, datetime, difflib\nroot=Path('/Users/fawadhaider/code/codex-verification-of-con-leche-holight');port=root/'port'\nsha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()\naudit=Path('/tmp/conleche-cached-knot-congruence-source-audit.json');x=json.loads(audit.read_text());assert not x['issues']\ndeps={};quotations=0\nfor row in x['sources']:\n assert sha(port/row['path'])==row['sha256']\n for module in row['opens']:\n  p=port/'hol-light'/(module[0].lower()+module[1:]+'.ml')\n  if p.exists():deps[module]={'path':str(p.relative_to(port)),'sha256':sha(p)}\n for q in re.findall(r'`([^`]*)`',row['text']):\n  stack=[]\n  for c in q:\n   if c in '([{':stack.append(c)\n   elif c in ')]}':assert stack and stack.pop()=={')':'(',']':'[','}':'{'}[c],row['path']\n  assert not stack,row['path'];quotations+=1\nanchors=[]\nrefs={'ConLeche/Verify/Cached/KnotCongr.lean':[(1,35),(402,532)],'ConLeche/Cached/CoreC.lean':[(1480,1530)],'ConLeche/Verify/Cached/ViewCongr.lean':[(77,88)],'ConLeche/Kernel/PropRead.lean':[(1,48)]}\nfor name,ranges in refs.items():\n p=root/'upstream-con-leche'/name;v=root/'upstream-con-agua/vendor/con-leche'/name\n lines=p.read_text().splitlines(True);same=p.read_bytes()==v.read_bytes()\n anchors.append({'path':str(p.relative_to(root)),'sha256':sha(p),'agua_vendor_path':str(v.relative_to(root)),'agua_vendor_sha256':sha(v),'agua_vendor_byte_identical':same,'agua_vendor_diff':''.join(difflib.unified_diff(lines,v.read_text().splitlines(True))) if not same else '', 'excerpts':[{'first_line':a,'last_line':b,'text':''.join(lines[a-1:b])} for a,b in ranges]})\nx.update({'created_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'upstream_anchors':anchors,'direct_source_dependencies':deps,'quotation_delimiters':{'quotations':quotations,'balanced':True,'not_a_HOL_parser':True},\n 'scope':[\n 'Concrete shape/fast-proposition readers retain all branches, including negative projection evidence and independent unwrap/peel budgets.',\n 'Forty-one source-body congruences follow the exact cached reader dependency graph. The application-spine list recursion, independent core/weak-head/equality loop counters and full inference dispatch have explicit induction/case proofs.',\n 'Every body equality compares complete stateful computations, retaining arbitrary input cache state, returned cache state, errors and callback order. Recursive callback records are identical inputs rather than semantic simulation premises.',\n 'SOURCE_ACTUAL_CACHED_KNOT_CONGRUENCE applies fuel induction to the actual memoized six-slot knot and its separately selected eager-mode recursion. The concrete worker-view specialization derives knot equality from the operational frozen-view invariant.'\n ],\n 'limitations':[\n 'Three sources / fifty-four planned exports are UNCOMPILED and UNSEALED. No theorem initializer, compiler, tactic or kernel has executed.',\n 'The source-name closure audit is lexical dependency coverage, not compiled required-global or quotation admission. The generated body statements and tactic bodies require independent actual HOL checks.',\n 'Whole ordinary declaration TwinOut correspondence, including the inductive pass/generator, stored recursors and new projection tables, remains a genuine downstream obligation.',\n 'The physical expression/array/hash representations, pointer fast paths and scheduler publication remain separate refinements. All 393 prior archived sources and all proof parents are unchanged.'\n ],'process_retention':'Source-only: no compiler/proof/linker/runtime/parent-control launch, retirement, restart or guard change.','source_audit_receipt':{'path':str(audit),'sha256':sha(audit)},'archive_script':{'path':str(Path(__file__)),'sha256':sha(Path(__file__)),'text':Path(__file__).read_text()}})\nx['source_generator']={'path':'/tmp/conleche-draft-cached-core-congruence.py','sha256':sha(Path('/tmp/conleche-draft-cached-core-congruence.py')),'text':Path('/tmp/conleche-draft-cached-core-congruence.py').read_text()}\nx['body_dependency_review']={'path':'/tmp/conleche-cached-core-congruence-read-closure.json','sha256':sha(Path('/tmp/conleche-cached-core-congruence-read-closure.json')),'contents':json.loads(Path('/tmp/conleche-cached-core-congruence-read-closure.json').read_text())}\nout=port/'verification/logs/hol-parser-cached-knot-congruence-drafts-v1.json';assert not out.exists();out.write_text(json.dumps(x,indent=2)+'\\n')\nprint(json.dumps({'path':str(out),'sha256':sha(out),'source_count':x['source_count'],'planned_exports':x['planned_export_count'],'preserved_prior_sources':393,'quotations':quotations}))\n"
+  },
+  "source_generator": {
+    "path": "/tmp/conleche-draft-cached-core-congruence.py",
+    "sha256": "b25a2cfcae2e196adb64b296259e8424c2e37d0f52ba07e16c4d6adf34e297b4",
+    "text": "from pathlib import Path\nimport re,json\nbase=Path('port/hol-light');D={}\nfor p in base.glob('*.ml'):\n s=p.read_text()\n for m in re.finditer(r'let\\s+(\\w+)\\s*=\\s*(new_definition|new_recursive_definition[^`]+)\\s*`([^`]+)`',s):\n  q=m[3];left=re.split(r'<=>|=',q)[0];names=re.findall(r'\\bsource_[a-zA-Z0-9_]+',left)\n  if names:D[names[-1]]=(p.stem,m[1],q,m[2])\nroots=['source_cachedCoreBody','source_cachedWhnfBody','source_cachedInferBody','source_cachedInferIOBody','source_cachedDefeqBody'];seen=set();todo=roots[:]\nwhile todo:\n n=todo.pop()\n if n in seen:continue\n seen.add(n)\n if n in D and n not in ['source_indexedFind','source_indexedFindProj','source_indexedFindTable']:todo+=list(set(re.findall(r'\\bsource_[a-zA-Z0-9_]+',D[n][2]))-seen)\nskip={'source_cachedTypeAt','source_cachedValueAt','source_cachedRuleAt'}\nnodes={n for n in seen if n in D and n.startswith('source_cached') and re.search(r'\\bfe\\b',D[n][2])}-skip\ndeps={n:sorted(set(re.findall(r'\\bsource_[a-zA-Z0-9_]+',D[n][2]))&nodes-{n})for n in nodes};order=[];active=set();done=set()\ndef visit(n):\n if n in done:return\n assert n not in active,n\n active.add(n)\n for d in deps[n]:visit(d)\n active.remove(n);done.add(n);order.append(n)\nfor n in roots:visit(n)\nassert done==nodes,(nodes-done)\nspecial={'source_cachedCoreLoop':('n mode r fe cheap d e','INDUCT_TAC'),'source_cachedWhnfLoop':('n r fe d e','INDUCT_TAC'),'source_cachedLazyDeltaReduction':('n mode r fe d a b','INDUCT_TAC'),'source_cachedLazyDeltaProjReduction':('n mode r fe d sn i a b','INDUCT_TAC'),'source_cachedWhnfApp':('args mode r fe d v','LIST_INDUCT_TAC'),'source_cachedInferBody':('r fe d e',None)}\nmods=sorted({D[n][0][0].upper()+D[n][0][1:]for n in nodes})\nlines=['(* Exact observational congruence for the actual cached core bodies.\\n   Every theorem compares complete StateT results, including errors and\\n   returned cache states. The recursive callbacks are the same concrete\\n   input record on both sides; no simulation predicate is assumed. *)',\n'open Con_leche;;','open Source_indexed_env;;','open Source_cached_index_congruence;;','open Source_cached_shape_congruence;;']+['open '+m+';;'for m in mods]\nlines+=['''let SOURCE_CACHED_READ_EQ = new_definition\n `source_cachedReadEq left right <=>\n   (!n.source_indexedFind left n=source_indexedFind right n) /\\\\\n   (!n.source_indexedFindTable left n=source_indexedFindTable right n)`;;\nlet source_cached_congr_keep th =\n DISCH_THEN(fun fact->STRIP_ASSUME_TAC(REWRITE_RULE[GSYM FUN_EQ_THM]fact))\n ([],`T`);;''']\n# Keep the helper a tactic, not an executed goal. No theorem or runtime is run by this generator.\nlines[-1]=lines[-1][:lines[-1].index('let source_cached_congr_keep')]+'''let source_cached_congr_keep =\n DISCH_THEN(fun fact->STRIP_ASSUME_TAC(REWRITE_RULE[GSYM FUN_EQ_THM]fact));;\nlet source_cached_congr_assume th =\n MP_TAC(ISPECL[`left:source_indexed_env`;`right:source_indexed_env`]th) THEN\n ASM_REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN source_cached_congr_keep;;\nlet source_cached_congr_leaves_tac =\n SUBGOAL_THEN `!n i.source_indexedFindProj left n i=source_indexedFindProj right n i`\n  ASSUME_TAC THENL [ASM_REWRITE_TAC[SOURCE_INDEXED_FIND_PROJ];ALL_TAC] THEN\n EVERY(List.map source_cached_congr_assume\n  [SOURCE_INDEXED_LITERAL_CONGRUENCE;SOURCE_CACHED_STORED_READ_CONGRUENCE;\n   SOURCE_INDEXED_SIMPLE_READ_CONGRUENCE;SOURCE_INDEXED_PROJECTION_READ_CONGRUENCE;\n   SOURCE_INDEXED_FAST_PROOF_CONGRUENCE]);;'''\nlabels={n:D[n][1]+'_VIEW_CONGRUENCE'for n in nodes}\nmanifest=[]\nfor n in order:\n mod,label,q,kind=D[n]\n if n in special:args,tac=special[n];args=args.split()\n else:\n  assert kind=='new_definition',(n,kind)\n  lhs=re.split(r'<=>|=',q)[0].strip();lhs=re.sub(r'\\((\\w+):[^()]+\\)',r'\\1',lhs)\n  words=lhs.split();assert words[0]==n,(n,words);args=words[1:];tac=None\n assert all(re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*',x)for x in args),(n,args)\n qs=' '.join(a for a in args if a!='fe');l=' '.join('left' if a=='fe' else a for a in args);r=' '.join('right'if a=='fe'else a for a in args)\n proof=['  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CACHED_READ_EQ] THEN STRIP_TAC THEN','  source_cached_congr_leaves_tac THEN']\n if deps[n]:proof+=['  EVERY(List.map source_cached_congr_assume','   ['+';'.join(labels[d]for d in deps[n])+']) THEN']\n if tac:proof+=['  '+tac+' THEN REPEAT GEN_TAC THEN','  RULE_ASSUM_TAC(REWRITE_RULE[GSYM FUN_EQ_THM]) THEN']\n else:proof+=['  REPEAT GEN_TAC THEN']\n if n=='source_cachedInferBody':proof+=['  STRUCT_CASES_TAC(ISPEC `e:kexpr`(cases \"kexpr\")) THEN']\n proof+=['  ASM_REWRITE_TAC['+label+']);;']\n lines+=['let '+labels[n]+' = prove\\n (`!left right.source_cachedReadEq left right ==>\\n   !'+qs+'.'+n+' '+l+'=\\n    '+n+' '+r+'`,\\n'+'\\n'.join(proof)]\n manifest.append({'function':n,'definition':label,'source':mod+'.ml','parameters':args,'induction':tac,'dependencies':deps[n],'planned_export':labels[n]})\nlines+=['let source_cached_core_congruence_theorems=[\\n'+';\\n'.join(' \"'+labels[n]+'\",'+labels[n]for n in order)+'];;', '''let ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE CACHED CORE CONGRUENCE VERIFIED] %s\\\\n%!\" name)source_cached_core_congruence_theorems;;''']\np=base/'source_cached_core_congruence.ml';assert not p.exists();p.write_text('\\n'.join(lines)+'\\n');Path('/tmp/conleche-cached-core-congruence-body-order.json').write_text(json.dumps(manifest,indent=2)+'\\n');print(json.dumps({'path':str(p),'body_count':len(order),'inductive':[n for n in order if n in special],'source_lines':len(p.read_text().splitlines())}))\n"
+  },
+  "body_dependency_review": {
+    "path": "/tmp/conleche-cached-core-congruence-read-closure.json",
+    "sha256": "48937bad76991416e0156e4ba6bf4086fc19dbc951c8e736f55f51a1c0224827",
+    "contents": {
+      "status": "SOURCE lexical read-dependency coverage only; not compiled globals or proof acceptance",
+      "root_functions": [
+        "source_cachedCoreBody",
+        "source_cachedWhnfBody",
+        "source_cachedInferBody",
+        "source_cachedInferIOBody",
+        "source_cachedDefeqBody"
+      ],
+      "primitive_read_boundary": [
+        "source_indexedFind",
+        "source_indexedFindProj",
+        "source_indexedFindTable"
+      ],
+      "transitive_source_name_count": 260,
+      "reader_tainted_source_names": [
+        "source_cachedCoreBody",
+        "source_cachedCoreLoop",
+        "source_cachedCoreStep",
+        "source_cachedDefeqBody",
+        "source_cachedDefeqProjPair",
+        "source_cachedDefeqStuck",
+        "source_cachedDeltaBoth",
+        "source_cachedDeltaLeft",
+        "source_cachedDeltaRight",
+        "source_cachedFireCheck",
+        "source_cachedFireTyped",
+        "source_cachedIndexedStructLike",
+        "source_cachedInferBody",
+        "source_cachedInferIOBody",
+        "source_cachedInferProjection",
+        "source_cachedIotaArityOk",
+        "source_cachedIotaPrepared",
+        "source_cachedIotaSelected",
+        "source_cachedLazyDeltaProjReduction",
+        "source_cachedLazyDeltaReduction",
+        "source_cachedLazyDeltaStep",
+        "source_cachedLitMajor",
+        "source_cachedMajorAfter",
+        "source_cachedMajorToCtor",
+        "source_cachedMajorTyped",
+        "source_cachedPrepareMajor",
+        "source_cachedProjLit",
+        "source_cachedProjectionMiss",
+        "source_cachedPropIrrel",
+        "source_cachedReduceNat",
+        "source_cachedReduceProjection",
+        "source_cachedRuleAt",
+        "source_cachedRunIota",
+        "source_cachedStructEtaCert",
+        "source_cachedStructEtaWith",
+        "source_cachedStructUnitCert",
+        "source_cachedStuckIrrel",
+        "source_cachedTypeAt",
+        "source_cachedUnfoldDefinition",
+        "source_cachedValueAt",
+        "source_cachedWhnfApp",
+        "source_cachedWhnfBody",
+        "source_cachedWhnfLoop",
+        "source_cachedWhnfStep",
+        "source_indexedAndSlots",
+        "source_indexedEtaCtorShape",
+        "source_indexedFind",
+        "source_indexedFindProj",
+        "source_indexedFindTable",
+        "source_indexedHeadHint",
+        "source_indexedHeadProofPW",
+        "source_indexedHeadTypePW",
+        "source_indexedIotaCase3",
+        "source_indexedIotaNeverProp",
+        "source_indexedIsCtorApp",
+        "source_indexedIsProofFast",
+        "source_indexedNatOpStored",
+        "source_indexedNatSupported",
+        "source_indexedNotProofFast",
+        "source_indexedPeelPisW",
+        "source_indexedProjCert",
+        "source_indexedProjCertAt",
+        "source_indexedProjectionSelect",
+        "source_indexedProofPW",
+        "source_indexedStrSupported",
+        "source_indexedTowerSlots",
+        "source_indexedTypeSortPW",
+        "source_indexedTypeSortPWGo",
+        "source_indexedUnfoldableHead",
+        "source_indexedUnwrapIdDefs"
+      ],
+      "uncovered_cached_reader_functions": [],
+      "body_order": [
+        {
+          "function": "source_cachedProjLit",
+          "definition": "SOURCE_CACHED_PROJ_LIT",
+          "source": "source_cached_projection_reduction.ml",
+          "parameters": [
+            "r",
+            "fe",
+            "d",
+            "e"
+          ],
+          "induction": null,
+          "dependencies": [],
+          "planned_export": "SOURCE_CACHED_PROJ_LIT_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedReduceProjection",
+          "definition": "SOURCE_CACHED_REDUCE_PROJECTION",
+          "source": "source_cached_projection_reduction.ml",
+          "parameters": [
+            "mode",
+            "r",
+            "fe",
+            "d",
+            "sn",
+            "i",
+            "c"
+          ],
+          "induction": null,
+          "dependencies": [
+            "source_cachedProjLit"
+          ],
+          "planned_export": "SOURCE_CACHED_REDUCE_PROJECTION_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedIotaArityOk",
+          "definition": "SOURCE_CACHED_IOTA_ARITY_OK",
+          "source": "source_cached_iota_run.ml",
+          "parameters": [
+            "fe",
+            "e"
+          ],
+          "induction": null,
+          "dependencies": [],
+          "planned_export": "SOURCE_CACHED_IOTA_ARITY_OK_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedFireTyped",
+          "definition": "SOURCE_CACHED_FIRE_TYPED",
+          "source": "source_cached_iota_fire.ml",
+          "parameters": [
+            "r",
+            "fe",
+            "d",
+            "cj",
+            "usj",
+            "mI",
+            "rP",
+            "cnP",
+            "margs",
+            "idx"
+          ],
+          "induction": null,
+          "dependencies": [],
+          "planned_export": "SOURCE_CACHED_FIRE_TYPED_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedFireCheck",
+          "definition": "SOURCE_CACHED_FIRE_CHECK",
+          "source": "source_cached_iota_fire.ml",
+          "parameters": [
+            "mode",
+            "r",
+            "fe",
+            "d",
+            "cv",
+            "mI",
+            "rP",
+            "rl",
+            "cvj",
+            "cj",
+            "us",
+            "usj",
+            "args",
+            "margs"
+          ],
+          "induction": null,
+          "dependencies": [
+            "source_cachedFireTyped"
+          ],
+          "planned_export": "SOURCE_CACHED_FIRE_CHECK_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedIotaSelected",
+          "definition": "SOURCE_CACHED_IOTA_SELECTED",
+          "source": "source_cached_iota_selected.ml",
+          "parameters": [
+            "mode",
+            "r",
+            "fe",
+            "d",
+            "c",
+            "cv",
+            "mI",
+            "rP",
+            "rl",
+            "cj",
+            "cvj",
+            "us",
+            "usj",
+            "args",
+            "margs"
+          ],
+          "induction": null,
+          "dependencies": [
+            "source_cachedFireCheck"
+          ],
+          "planned_export": "SOURCE_CACHED_IOTA_SELECTED_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedIotaPrepared",
+          "definition": "SOURCE_CACHED_IOTA_PREPARED",
+          "source": "source_cached_iota_selected.ml",
+          "parameters": [
+            "mode",
+            "r",
+            "fe",
+            "d",
+            "c",
+            "cv",
+            "mI",
+            "rP",
+            "rules",
+            "us",
+            "args",
+            "major"
+          ],
+          "induction": null,
+          "dependencies": [
+            "source_cachedIotaSelected"
+          ],
+          "planned_export": "SOURCE_CACHED_IOTA_PREPARED_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedLitMajor",
+          "definition": "SOURCE_CACHED_LIT_MAJOR",
+          "source": "source_cached_projection_reduction.ml",
+          "parameters": [
+            "r",
+            "fe",
+            "d",
+            "e"
+          ],
+          "induction": null,
+          "dependencies": [],
+          "planned_export": "SOURCE_CACHED_LIT_MAJOR_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedMajorAfter",
+          "definition": "SOURCE_CACHED_MAJOR_AFTER",
+          "source": "source_cached_major_rescue.ml",
+          "parameters": [
+            "mode",
+            "r",
+            "fe",
+            "d",
+            "branch",
+            "rl",
+            "cvj",
+            "cnP",
+            "tn",
+            "cvT",
+            "caps",
+            "major",
+            "tm"
+          ],
+          "induction": null,
+          "dependencies": [],
+          "planned_export": "SOURCE_CACHED_MAJOR_AFTER_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedMajorTyped",
+          "definition": "SOURCE_CACHED_MAJOR_TYPED",
+          "source": "source_cached_major_rescue.ml",
+          "parameters": [
+            "mode",
+            "r",
+            "fe",
+            "d",
+            "branch",
+            "rl",
+            "cvj",
+            "cnP",
+            "tn",
+            "cvT",
+            "caps",
+            "major"
+          ],
+          "induction": null,
+          "dependencies": [
+            "source_cachedMajorAfter"
+          ],
+          "planned_export": "SOURCE_CACHED_MAJOR_TYPED_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedMajorToCtor",
+          "definition": "SOURCE_CACHED_MAJOR_TO_CTOR",
+          "source": "source_cached_major_rescue.ml",
+          "parameters": [
+            "mode",
+            "r",
+            "fe",
+            "drecNamerules",
+            "major"
+          ],
+          "induction": null,
+          "dependencies": [
+            "source_cachedMajorTyped"
+          ],
+          "planned_export": "SOURCE_CACHED_MAJOR_TO_CTOR_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedPrepareMajor",
+          "definition": "SOURCE_CACHED_PREPARE_MAJOR",
+          "source": "source_cached_major_rescue.ml",
+          "parameters": [
+            "mode",
+            "r",
+            "fe",
+            "d",
+            "recName",
+            "rules",
+            "major"
+          ],
+          "induction": null,
+          "dependencies": [
+            "source_cachedLitMajor",
+            "source_cachedMajorToCtor"
+          ],
+          "planned_export": "SOURCE_CACHED_PREPARE_MAJOR_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedRunIota",
+          "definition": "SOURCE_CACHED_RUN_IOTA",
+          "source": "source_cached_iota_run.ml",
+          "parameters": [
+            "mode",
+            "r",
+            "fe",
+            "d",
+            "e"
+          ],
+          "induction": null,
+          "dependencies": [
+            "source_cachedIotaPrepared",
+            "source_cachedPrepareMajor"
+          ],
+          "planned_export": "SOURCE_CACHED_RUN_IOTA_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedWhnfApp",
+          "definition": "SOURCE_CACHED_WHNF_APP",
+          "source": "source_cached_core_spine.ml",
+          "parameters": [
+            "args",
+            "mode",
+            "r",
+            "fe",
+            "d",
+            "v"
+          ],
+          "induction": "LIST_INDUCT_TAC",
+          "dependencies": [
+            "source_cachedIotaArityOk",
+            "source_cachedRunIota"
+          ],
+          "planned_export": "SOURCE_CACHED_WHNF_APP_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedCoreStep",
+          "definition": "SOURCE_CACHED_CORE_STEP",
+          "source": "source_cached_core_loop.ml",
+          "parameters": [
+            "mode",
+            "r",
+            "fe",
+            "cheap",
+            "d",
+            "e"
+          ],
+          "induction": null,
+          "dependencies": [
+            "source_cachedReduceProjection",
+            "source_cachedWhnfApp"
+          ],
+          "planned_export": "SOURCE_CACHED_CORE_STEP_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedCoreLoop",
+          "definition": "SOURCE_CACHED_CORE_LOOP",
+          "source": "source_cached_core_loop.ml",
+          "parameters": [
+            "n",
+            "mode",
+            "r",
+            "fe",
+            "cheap",
+            "d",
+            "e"
+          ],
+          "induction": "INDUCT_TAC",
+          "dependencies": [
+            "source_cachedCoreStep"
+          ],
+          "planned_export": "SOURCE_CACHED_CORE_LOOP_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedCoreBody",
+          "definition": "SOURCE_CACHED_CORE_BODY",
+          "source": "source_cached_core_loop.ml",
+          "parameters": [
+            "mode",
+            "r",
+            "fe",
+            "cheap",
+            "d",
+            "e"
+          ],
+          "induction": null,
+          "dependencies": [
+            "source_cachedCoreLoop"
+          ],
+          "planned_export": "SOURCE_CACHED_CORE_BODY_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedReduceNat",
+          "definition": "SOURCE_CACHED_REDUCE_NAT",
+          "source": "source_cached_native_reduction.ml",
+          "parameters": [
+            "r",
+            "fe",
+            "d",
+            "e"
+          ],
+          "induction": null,
+          "dependencies": [],
+          "planned_export": "SOURCE_CACHED_REDUCE_NAT_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedUnfoldDefinition",
+          "definition": "SOURCE_CACHED_UNFOLD_DEFINITION",
+          "source": "source_cached_leaf_refinement.ml",
+          "parameters": [
+            "fe",
+            "e"
+          ],
+          "induction": null,
+          "dependencies": [],
+          "planned_export": "SOURCE_CACHED_UNFOLD_DEFINITION_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedWhnfStep",
+          "definition": "SOURCE_CACHED_WHNF_STEP",
+          "source": "source_cached_whnf_loop.ml",
+          "parameters": [
+            "r",
+            "fe",
+            "d",
+            "k",
+            "e"
+          ],
+          "induction": null,
+          "dependencies": [
+            "source_cachedReduceNat",
+            "source_cachedUnfoldDefinition"
+          ],
+          "planned_export": "SOURCE_CACHED_WHNF_STEP_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedWhnfLoop",
+          "definition": "SOURCE_CACHED_WHNF_LOOP",
+          "source": "source_cached_whnf_loop.ml",
+          "parameters": [
+            "n",
+            "r",
+            "fe",
+            "d",
+            "e"
+          ],
+          "induction": "INDUCT_TAC",
+          "dependencies": [
+            "source_cachedWhnfStep"
+          ],
+          "planned_export": "SOURCE_CACHED_WHNF_LOOP_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedWhnfBody",
+          "definition": "SOURCE_CACHED_WHNF_BODY",
+          "source": "source_cached_whnf_loop.ml",
+          "parameters": [
+            "r",
+            "fe",
+            "d",
+            "e"
+          ],
+          "induction": null,
+          "dependencies": [
+            "source_cachedWhnfLoop"
+          ],
+          "planned_export": "SOURCE_CACHED_WHNF_BODY_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedIndexedStructLike",
+          "definition": "SOURCE_CACHED_INDEXED_STRUCT_LIKE",
+          "source": "source_cached_inference_body.ml",
+          "parameters": [
+            "fe",
+            "cn",
+            "sn",
+            "i",
+            "nArgs"
+          ],
+          "induction": null,
+          "dependencies": [],
+          "planned_export": "SOURCE_CACHED_INDEXED_STRUCT_LIKE_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedProjectionMiss",
+          "definition": "SOURCE_CACHED_PROJECTION_MISS",
+          "source": "source_cached_inference_body.ml",
+          "parameters": [
+            "fe",
+            "cn",
+            "sn",
+            "i",
+            "nArgs"
+          ],
+          "induction": null,
+          "dependencies": [
+            "source_cachedIndexedStructLike"
+          ],
+          "planned_export": "SOURCE_CACHED_PROJECTION_MISS_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedInferProjection",
+          "definition": "SOURCE_CACHED_INFER_PROJECTION",
+          "source": "source_cached_inference_body.ml",
+          "parameters": [
+            "fe",
+            "sn",
+            "i",
+            "pe",
+            "te"
+          ],
+          "induction": null,
+          "dependencies": [
+            "source_cachedProjectionMiss"
+          ],
+          "planned_export": "SOURCE_CACHED_INFER_PROJECTION_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedInferBody",
+          "definition": "SOURCE_CACHED_INFER_BODY",
+          "source": "source_cached_inference_body.ml",
+          "parameters": [
+            "r",
+            "fe",
+            "d",
+            "e"
+          ],
+          "induction": null,
+          "dependencies": [
+            "source_cachedInferProjection"
+          ],
+          "planned_export": "SOURCE_CACHED_INFER_BODY_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedInferIOBody",
+          "definition": "SOURCE_CACHED_INFER_IO_BODY",
+          "source": "source_cached_inference_body.ml",
+          "parameters": [
+            "r",
+            "fe",
+            "d",
+            "e"
+          ],
+          "induction": null,
+          "dependencies": [
+            "source_cachedInferBody"
+          ],
+          "planned_export": "SOURCE_CACHED_INFER_IO_BODY_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedDeltaBoth",
+          "definition": "SOURCE_CACHED_DELTA_BOTH",
+          "source": "source_cached_delta_step.ml",
+          "parameters": [
+            "mode",
+            "r",
+            "fe",
+            "d",
+            "a",
+            "b"
+          ],
+          "induction": null,
+          "dependencies": [
+            "source_cachedUnfoldDefinition"
+          ],
+          "planned_export": "SOURCE_CACHED_DELTA_BOTH_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedDeltaLeft",
+          "definition": "SOURCE_CACHED_DELTA_LEFT",
+          "source": "source_cached_delta_step.ml",
+          "parameters": [
+            "mode",
+            "r",
+            "fe",
+            "d",
+            "a",
+            "b"
+          ],
+          "induction": null,
+          "dependencies": [
+            "source_cachedUnfoldDefinition"
+          ],
+          "planned_export": "SOURCE_CACHED_DELTA_LEFT_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedDeltaRight",
+          "definition": "SOURCE_CACHED_DELTA_RIGHT",
+          "source": "source_cached_delta_step.ml",
+          "parameters": [
+            "mode",
+            "r",
+            "fe",
+            "d",
+            "a",
+            "b"
+          ],
+          "induction": null,
+          "dependencies": [
+            "source_cachedUnfoldDefinition"
+          ],
+          "planned_export": "SOURCE_CACHED_DELTA_RIGHT_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedLazyDeltaStep",
+          "definition": "SOURCE_CACHED_LAZY_DELTA_STEP",
+          "source": "source_cached_delta_step.ml",
+          "parameters": [
+            "mode",
+            "r",
+            "fe",
+            "d",
+            "a",
+            "b"
+          ],
+          "induction": null,
+          "dependencies": [
+            "source_cachedDeltaBoth",
+            "source_cachedDeltaLeft",
+            "source_cachedDeltaRight"
+          ],
+          "planned_export": "SOURCE_CACHED_LAZY_DELTA_STEP_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedLazyDeltaProjReduction",
+          "definition": "SOURCE_CACHED_LAZY_DELTA_PROJ_REDUCTION",
+          "source": "source_cached_delta_loops.ml",
+          "parameters": [
+            "n",
+            "mode",
+            "r",
+            "fe",
+            "d",
+            "sn",
+            "i",
+            "a",
+            "b"
+          ],
+          "induction": "INDUCT_TAC",
+          "dependencies": [
+            "source_cachedLazyDeltaStep",
+            "source_cachedReduceProjection"
+          ],
+          "planned_export": "SOURCE_CACHED_LAZY_DELTA_PROJ_REDUCTION_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedDefeqProjPair",
+          "definition": "SOURCE_CACHED_DEFEQ_PROJ_PAIR",
+          "source": "source_cached_delta_loops.ml",
+          "parameters": [
+            "mode",
+            "r",
+            "fe",
+            "d",
+            "a",
+            "b"
+          ],
+          "induction": null,
+          "dependencies": [
+            "source_cachedLazyDeltaProjReduction"
+          ],
+          "planned_export": "SOURCE_CACHED_DEFEQ_PROJ_PAIR_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedStructEtaWith",
+          "definition": "SOURCE_CACHED_STRUCT_ETA_WITH",
+          "source": "source_cached_structural_equality.ml",
+          "parameters": [
+            "r",
+            "fe",
+            "d",
+            "a",
+            "b",
+            "wtb"
+          ],
+          "induction": null,
+          "dependencies": [],
+          "planned_export": "SOURCE_CACHED_STRUCT_ETA_WITH_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedStructEtaCert",
+          "definition": "SOURCE_CACHED_STRUCT_ETA_CERT",
+          "source": "source_cached_structural_equality.ml",
+          "parameters": [
+            "r",
+            "fe",
+            "d",
+            "a",
+            "b"
+          ],
+          "induction": null,
+          "dependencies": [
+            "source_cachedStructEtaWith"
+          ],
+          "planned_export": "SOURCE_CACHED_STRUCT_ETA_CERT_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedStructUnitCert",
+          "definition": "SOURCE_CACHED_STRUCT_UNIT_CERT",
+          "source": "source_cached_structural_equality.ml",
+          "parameters": [
+            "r",
+            "fe",
+            "d",
+            "a",
+            "b"
+          ],
+          "induction": null,
+          "dependencies": [],
+          "planned_export": "SOURCE_CACHED_STRUCT_UNIT_CERT_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedStuckIrrel",
+          "definition": "SOURCE_CACHED_STUCK_IRREL",
+          "source": "source_cached_structural_equality.ml",
+          "parameters": [
+            "r",
+            "fe",
+            "d",
+            "a",
+            "b"
+          ],
+          "induction": null,
+          "dependencies": [
+            "source_cachedStructEtaCert",
+            "source_cachedStructUnitCert"
+          ],
+          "planned_export": "SOURCE_CACHED_STUCK_IRREL_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedDefeqStuck",
+          "definition": "SOURCE_CACHED_DEFEQ_STUCK",
+          "source": "source_cached_equality_body.ml",
+          "parameters": [
+            "mode",
+            "r",
+            "fe",
+            "d",
+            "a",
+            "b"
+          ],
+          "induction": null,
+          "dependencies": [
+            "source_cachedStuckIrrel"
+          ],
+          "planned_export": "SOURCE_CACHED_DEFEQ_STUCK_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedLazyDeltaReduction",
+          "definition": "SOURCE_CACHED_LAZY_DELTA_REDUCTION",
+          "source": "source_cached_delta_loops.ml",
+          "parameters": [
+            "n",
+            "mode",
+            "r",
+            "fe",
+            "d",
+            "a",
+            "b"
+          ],
+          "induction": "INDUCT_TAC",
+          "dependencies": [
+            "source_cachedLazyDeltaStep",
+            "source_cachedReduceNat"
+          ],
+          "planned_export": "SOURCE_CACHED_LAZY_DELTA_REDUCTION_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedPropIrrel",
+          "definition": "SOURCE_CACHED_PROP_IRREL",
+          "source": "source_cached_proposition_equality.ml",
+          "parameters": [
+            "r",
+            "fe",
+            "d",
+            "a",
+            "b"
+          ],
+          "induction": null,
+          "dependencies": [],
+          "planned_export": "SOURCE_CACHED_PROP_IRREL_VIEW_CONGRUENCE"
+        },
+        {
+          "function": "source_cachedDefeqBody",
+          "definition": "SOURCE_CACHED_DEFEQ_BODY",
+          "source": "source_cached_equality_body.ml",
+          "parameters": [
+            "mode",
+            "r",
+            "fe",
+            "d",
+            "a",
+            "b"
+          ],
+          "induction": null,
+          "dependencies": [
+            "source_cachedDefeqProjPair",
+            "source_cachedDefeqStuck",
+            "source_cachedLazyDeltaReduction",
+            "source_cachedPropIrrel"
+          ],
+          "planned_export": "SOURCE_CACHED_DEFEQ_BODY_VIEW_CONGRUENCE"
+        }
+      ]
+    }
+  }
+}

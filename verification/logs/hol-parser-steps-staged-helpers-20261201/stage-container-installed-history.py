@@ -1,0 +1,13 @@
+from pathlib import Path
+import re
+r=Path('port/hol-light')
+m={'Source_generated_recursor_history':'Source_container_generated_history','Source_history_state':'Source_container_history_state','Source_history_final_model':'Source_container_history_final_model','Source_history_graph_state':'Source_container_history_graph_state','Source_history_final_static':'Source_container_history_final_static','Source_installed_history_record':'Source_container_installed_history_record','Source_history_stored_fold':'Source_container_history_stored_fold','Source_history_static_state':'Source_container_history_static_bridge'}
+t={'SOURCE_GENERATED_RECURSOR_HISTORY':'SOURCE_CONTAINER_GENERATED_HISTORY','SOURCE_HISTORY_STATE':'SOURCE_CONTAINER_HISTORY_STATE','SOURCE_HISTORY_STATE_CORE':'SOURCE_CONTAINER_HISTORY_STATE_CORE','SOURCE_HISTORY_FINAL_GRAPH_MODEL':'SOURCE_CONTAINER_HISTORY_FINAL_GRAPH_MODEL','SOURCE_HISTORY_BARE_GRAPH_STATE':'SOURCE_CONTAINER_HISTORY_BARE_GRAPH_STATE','SOURCE_HISTORY_FINAL_STATIC_STATE':'SOURCE_CONTAINER_HISTORY_FINAL_STATIC_STATE','SOURCE_INSTALLED_GENERATED_HISTORY_RECORD':'SOURCE_CONTAINER_INSTALLED_GENERATED_HISTORY_RECORD','SOURCE_INSTALLED_HISTORY_STATE':'SOURCE_CONTAINER_INSTALLED_HISTORY_STATE','SOURCE_HISTORY_STORED_RECS':'SOURCE_CONTAINER_HISTORY_STORED_RECS','SOURCE_HISTORY_FROM_STATIC':'SOURCE_CONTAINER_HISTORY_FROM_STATIC'}
+for old,new in [('source_installed_history_record','source_container_installed_history_record'),('source_installed_history_state','source_container_installed_history_state')]:
+ p=r/(new+'.ml');assert not p.exists();s=(r/(old+'.ml')).read_text()
+ for a,b in m.items():s=re.sub(r'\b'+a+r'\b',b,s)
+ s=re.sub(r'\b(?:'+'|'.join(t)+r')\b',lambda z:t[z.group()],s)
+ s=s.replace('source_historyState','source_containerHistoryState').replace('source_generatedRecursorHistory','source_containerGeneratedHistory').replace('source_recursorHistoryState','source_containerRecursorHistoryState').replace('source_lfpReadingState','source_lfpContainerReadingState').replace('source_lfpSupportedState','source_lfpContainerSupportedState').replace('cval env blocks mode fe','cval env blocks current mode fe')
+ s=s.replace('   source_lfpShapeCoverage priorBlocks /\\\n','   source_lfpShapeCoverage priorBlocks /\\\n   blocks=APPEND priorBlocks[current] /\\ source_lfpNames current=source_memberNames(source_passShape q) /\\\n')
+ s=s.replace('open Con_leche;;','open Con_leche;;\nopen Source_container_lfp_state;;\nopen Source_container_history_services;;').replace(old+'_theorems',new+'_theorems');p.write_text(s)
+print('STAGED exact new generated-record creation and full final history-state join; no proof verdict')

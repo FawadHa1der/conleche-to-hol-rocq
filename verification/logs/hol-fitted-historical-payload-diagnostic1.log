@@ -1,0 +1,156 @@
+[FORWARD INSTALLED TARGETS] Source_call_row_resolution Source_executed_ih_retained_readings Source_generated_rule_calls Source_generated_predecessor_execution Source_generated_recursive_payload Source_fitted_predecessor_payload Source_generated_field_resolution Source_fitted_historical_payload elapsed=3.96 peakKiB=263312
+0..0..solved at 2
+0..0..solved at 2
+0..0..1..3..solved at 7
+0..0..1..3..6..solved at 11
+[SOURCE CALL ROW RESOLUTION VERIFIED] SOURCE_IH_PARTS_RESOLVED
+[SOURCE CALL ROW RESOLUTION VERIFIED] SOURCE_CALL_ROW_RESOLVED
+[SOURCE EXECUTED IH RETAINED READINGS VERIFIED] SOURCE_EXECUTED_IH_RETAINED_READINGS
+[SOURCE EXECUTED IH RETAINED READINGS VERIFIED] SOURCE_EXECUTED_CALL_TARGET_RETAINED
+0..0..0..0..solved at 4
+0..0..solved at 2
+0..0..1..2..solved at 6
+0..0..solved at 2
+0..0..solved at 2
+[SOURCE GENERATED RULE CALLS VERIFIED] SOURCE_RULE_CALL_PARTS
+[SOURCE GENERATED RULE CALLS VERIFIED] SOURCE_FILTER_MAPM_INPUT
+[SOURCE GENERATED RULE CALLS VERIFIED] SOURCE_GENERATED_RULE_CALL_ROWS
+[SOURCE GENERATED PREDECESSOR EXECUTION VERIFIED] SOURCE_GENERATED_CALL_EXECUTION
+[SOURCE GENERATED PREDECESSOR EXECUTION VERIFIED] SOURCE_FITTED_PREDECESSOR_EXECUTION
+[SOURCE GENERATED RECURSIVE PAYLOAD VERIFIED] SOURCE_OPENED_RECURSIVE_FIELD_PAYLOAD
+[SOURCE GENERATED RECURSIVE PAYLOAD VERIFIED] SOURCE_GENERATED_CALL_TARGET_PAYLOAD
+0..0..solved at 2
+[SOURCE FITTED PREDECESSOR PAYLOAD VERIFIED] SOURCE_FITTED_PREDECESSOR_PAYLOAD
+0..0..solved at 2
+[SOURCE GENERATED FIELD RESOLUTION VERIFIED] SOURCE_TARGET_PI_DOMS_WITH_RESOLVED
+[SOURCE GENERATED FIELD RESOLUTION VERIFIED] SOURCE_GENERATED_OPENED_FIELDS_RESOLVED
+Warning: inventing type variables
+Warning: inventing type variables
+
+  0 [`source_retainedNames cval env next out`]
+  1 [`source_constsResolve env (source_ctorDeclared x)`]
+  2 [`source_constsResolve env (source_ctorWalked x)`]
+  3 [`SetTheory S`]
+  4 [`source_callCtor g rd c j = x`]
+  5 [`source_classGenRule g recOf us (source_callClass rd c) x = SOME rhs`]
+  6 [`LENGTH fields = source_ctorNumFields x`]
+  7 [`st_mem S target
+      (source_fittedClassPredecessors S count data levels params member
+       (source_generatedCall S next out phi tup rho (source_callData g rd)
+       prefix)
+      (c,j,fields))`]
+  8 [`st_mem S target
+      (source_fittedClassUnion S count data levels params member)`]
+  9 [`source_openPisAtFvars (source_ctorNumFields x) (source_ctorDeclared x)
+      (LENGTH (source_genPrefix g)) =
+      SOME (fvs,rest)`]
+ 10 [`source_targetPiDomsWith fvs (source_ctorWalked x) = SOME ws`]
+ 11 [`MEM q (source_ihRows x)`]
+ 12 [`FST q < source_ctorNumFields x`]
+ 13 [`source_getDefault (source_ctorKinds x) (FST q) SourceFieldOrdinary =
+      SourceFieldRecursive (FST (SND q)) (SND (SND q))`]
+ 14 [`source_ihParts g (FST (SND q)) (SND (SND q))
+      (source_getDefault ws (FST q) (EBVar 0))
+      (LENGTH (source_genPrefix g) + source_ctorNumFields x) =
+      SOME (vs,indices)`]
+ 15 [`source_openPisAtFvars (SND (SND q))
+      (source_getDefault ws (FST q) (EBVar 0))
+      (LENGTH (source_genPrefix g) + source_ctorNumFields x) =
+      SOME (vs,result)`]
+ 16 [`recOf (FST (SND q)) = SOME name`]
+ 17 [`LENGTH args = SND (SND q)`]
+ 18 [`source_spineFit S next out phi
+      (source_consValues (APPEND prefix fields) rho)
+      (source_readFields
+       (LENGTH (source_genPrefix g) + source_ctorNumFields x)
+      (MAP source_fvarTypeD vs))
+      args`]
+ 19 [`target =
+      c_unionTagged (st_core S) (source_callRecursor rd (FST (SND q)))
+      (tup (source_callRecursor rd (FST (SND q)))
+      (MAP
+       (\a.
+            interp S next out
+            (source_readAt
+             (LENGTH (source_genPrefix g) +
+              source_ctorNumFields x +
+              LENGTH vs)
+            a)
+            phi
+            (source_consValues args
+            (source_consValues (APPEND prefix fields) rho)))
+      indices))
+      (spine_apps S (EL (FST q) fields) args)`]
+ 20 [`source_constsResolve env (source_getDefault ws (FST q) (EBVar 0))`]
+ 21 [`source_constsResolve env (source_getDefault fvs (FST q) (EBVar 0))`]
+ 22 [`source_spineFit S cval env phi
+      (source_consValues (APPEND prefix fields) rho)
+      (source_readFields
+       (LENGTH (source_genPrefix g) + source_ctorNumFields x)
+      (MAP source_fvarTypeD vs))
+      args`]
+ 23 [`MAP
+      (\a.
+           interp S next out
+           (source_readAt
+            ((LENGTH (source_genPrefix g) + source_ctorNumFields x) +
+             LENGTH vs)
+           a)
+           phi
+           (source_consValues args
+           (source_consValues (APPEND prefix fields) rho)))
+      indices =
+      MAP
+      (\a.
+           interp S cval env
+           (source_readAt
+            ((LENGTH (source_genPrefix g) + source_ctorNumFields x) +
+             LENGTH vs)
+           a)
+           phi
+           (source_consValues args
+           (source_consValues (APPEND prefix fields) rho)))
+      indices`]
+
+`target =
+ c_unionTagged (st_core S) (source_callRecursor rd (FST (SND q)))
+ (tup (source_callRecursor rd (FST (SND q)))
+ (MAP
+  (\a.
+       interp S cval env
+       (source_readAt
+        (LENGTH (source_genPrefix g) +
+         source_ctorNumFields x +
+         (LENGTH:(?952921)list->num) (vs:(?952921)list))
+       a)
+       phi
+       (source_consValues args
+       (source_consValues (APPEND prefix fields) rho)))
+ indices))
+ (spine_apps S (EL (FST q) fields) args)`
+[FORWARD INSTALLED FAIL] Dynlink.Error (Dynlink.Library's_module_initializers_failed "Failure(\"tryfind\")")
+Raised at Source_fitted_historical_payload.payload_accept in file "/tmp/conleche-field-debug/source_fitted_historical_payload.ml", line 8, characters 92-99
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from Source_fitted_historical_payload.SOURCE_FITTED_HISTORICAL_PAYLOAD in file "/tmp/conleche-field-debug/source_fitted_historical_payload.ml", lines 9-79, characters 39-38
+Called from Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", line 167, characters 16-25
+Re-raised at Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", lines 169-171, characters 6-39
+Called from Dynlink_common.Make.load.(fun) in file "otherlibs/dynlink/dynlink_common.ml", line 356, characters 11-54
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Stdlib__Fun.protect in file "fun.ml", line 34, characters 8-15
+Re-raised at Stdlib__Fun.protect in file "fun.ml", line 39, characters 6-52
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Forward_installed_server.loop in file "/tmp/conleche-field-debug/forward_installed_server.ml", line 15, characters 20-98
+
+[FORWARD INSTALLED READY]
+

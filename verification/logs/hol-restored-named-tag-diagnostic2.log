@@ -1,0 +1,274 @@
+[FORWARD COVERAGE TARGETS] Source_checked_class_tag_point Source_restored_key_checked_tag Source_restored_fitted_key_checked_tag Source_ready_minor_reading Source_ready_result_bounds Source_stored_class_extended_parameters Source_positivity_restored_named_tag Source_positivity_k53_named_checked_tag elapsed=4.85 peakKiB=237244
+[SOURCE CHECKED CLASS TAG POINT VERIFIED] SOURCE_CHECKED_CLASS_TAG_POINT
+[SOURCE CHECKED CLASS TAG POINT VERIFIED] SOURCE_POS_CHECKED_CLASS_TAG_POINT
+[SOURCE RESTORED KEY CHECKED TAG VERIFIED] SOURCE_RESTORED_KEY_CHECKED_TAG
+0..0..1..3..6..solved at 11
+0..0..1..3..solved at 7
+[SOURCE RESTORED FITTED KEY CHECKED TAG VERIFIED] SOURCE_RESTORED_FITTED_KEY_CHECKED_TAG
+0..0..1..2..5..solved at 11
+[SOURCE READY MINOR READING VERIFIED] SOURCE_READY_MINOR_MOTIVE_RANGE
+[SOURCE READY MINOR READING VERIFIED] SOURCE_READY_SELECTED_MINOR_READING
+[SOURCE READY MINOR READING VERIFIED] SOURCE_READY_RULE_MINOR_READING
+0..0..solved at 2
+0..0..1..3..5..solved at 10
+0..0..1..solved at 4
+0..0..1..3..7..solved at 12
+0..0..1..3..5..solved at 10
+0..0..solved at 2
+0..0..1..solved at 4
+0..0..1..solved at 4
+0..0..1..solved at 4
+0..0..solved at 2
+0..0..1..4..8..18..39..74..solved at 82
+0..0..1..3..5..solved at 10
+0..0..1..4..8..19..44..84..solved at 98
+0..0..1..4..8..19..44..84..solved at 92
+[SOURCE READY RESULT BOUNDS VERIFIED] SOURCE_READY_CLASS_ARGUMENT_BOUNDS
+[SOURCE READY RESULT BOUNDS VERIFIED] SOURCE_READY_FOUND_MOTIVE_BOUNDS
+[SOURCE READY RESULT BOUNDS VERIFIED] SOURCE_READY_OPENED_CTOR_BOUNDS
+[SOURCE READY RESULT BOUNDS VERIFIED] SOURCE_READY_ORDINARY_CONCLUSION_BOUNDS
+0..0..1..solved at 4
+0..0..1..solved at 4
+[SOURCE STORED CLASS EXTENDED PARAMETERS VERIFIED] SOURCE_STORED_CLASS_EXTENDED_PARAMETERS
+[SOURCE STORED CLASS EXTENDED PARAMETERS VERIFIED] SOURCE_READY_STORED_EXTENDED_PARAMETERS
+[NAMED TAG STAGE 1]
+
+  0 [`SetTheory S`]
+  1 [`GradedEnvModel S env cval`]
+  2 [`source_callsSound S cval env phi r`]
+  3 [`source_boundVariables pfvs`]
+  4 [`GSat S cval env (source_variableContext pfvs) phi
+      (source_dropFrame extra target)`]
+  5 [`source_memberNames p = MAP cv_name cvs`]
+  6 [`ALL
+      (\cv.
+           cv_lparams cv = source_blockLps p /\
+           source_closedWithParams (source_blockLps p) (cv_type cv) /\
+           (exists caps. Env_find env (cv_name cv) = SOME (CIIndAll cv caps)))
+      cvs`]
+  7 [`~(b = 0)`]
+  8 [`node = source_posIndexedNode rows b`]
+  9 [`D = source_posDatum blocks current rows b`]
+ 10 [`prog = source_posAnc node`]
+ 11 [`ls = source_keyLevels (source_posKey node)`]
+ 12 [`ds = source_keyArgs (source_posKey node)`]
+ 13 [`n = source_keyName (source_posKey node)`]
+ 14 [`m = source_lfpMember D n`]
+ 15 [`hi = source_hiAt ctx (LENGTH prog)`]
+ 16 [`reference = source_posReadback S cval env phi ctx prog dt target0`]
+ 17 [`source_lfpFormerRecord S D env cval`]
+ 18 [`source_lfpFormerEntry D env m n cv caps`]
+ 19 [`source_nthOption (source_lfpNames D) m = SOME n`]
+ 20 [`source_retainedNames (source_lfpFrozenValues D) (source_lfpFrozenEnv D)
+      cval
+      env`]
+ 21 [`source_lfpKeyContextAt S D env cval phi ls ds hi vars reference`]
+ 22 [`source_partialImages S cval env phi (source_nestHoleImg ctx prog) hi
+      (LENGTH pfvs + extra)
+      reference
+      target`]
+ 23 [`source_generationReady g`]
+ 24 [`major = source_storedClassMajor g rd c`]
+ 25 [`source_majorInd major = n`]
+ 26 [`source_majorOpeners major = pfvs`]
+ 27 [`LENGTH (source_majorArgs major) = LENGTH (source_lfpParams D)`]
+ 28 [`target = source_consValues fields (source_consValues prefix rho)`]
+ 29 [`LENGTH pfvs + extra = LENGTH (source_genPrefix g) + LENGTH fields`]
+ 30 [`source_targetClassMatch r env p (MAP cv_type cvs) pfvs
+      (source_majorLevels major)
+      (source_majorArgs major)
+      ls
+      (MAP (source_replaceFVars (source_nestHoleImg ctx prog)) ds) =
+      INR true`]
+ 31 [`st_mem S (c_unionTagged (st_core S) c idx y)
+      (source_fittedClassUnion S (LENGTH (source_readClasses rd))
+       (source_storedClassData (APPEND blocks [current]) g rd)
+       (source_storedClassLevels (APPEND blocks [current]) g rd phi)
+       (source_storedClassParams S cval env phi rho prefix g rd)
+      (source_storedClassMember (APPEND blocks [current]) g rd))`]
+ 32 [`source_storedClassData (APPEND blocks [current]) g rd c = D`]
+
+`source_posCheckedClassTag S cval env phi ctx blocks current rows initial dt
+ target0
+ (LENGTH (source_readClasses rd))
+ (source_storedClassData (APPEND blocks [current]) g rd)
+ (source_storedClassLevels (APPEND blocks [current]) g rd phi)
+ (source_storedClassParams S cval env phi rho prefix g rd)
+ (source_storedClassMember (APPEND blocks [current]) g rd)
+ r
+ env
+ p
+ (MAP cv_type cvs)
+ (source_storedClassMajor g rd)
+ b
+ m
+ idx
+ y
+ (c_unionTagged (st_core S) c idx y)`
+[NAMED TAG STAGE 2]
+
+  0 [`SetTheory S`]
+  1 [`GradedEnvModel S env cval`]
+  2 [`source_callsSound S cval env phi r`]
+  3 [`source_boundVariables pfvs`]
+  4 [`GSat S cval env (source_variableContext pfvs) phi
+      (source_dropFrame extra target)`]
+  5 [`source_memberNames p = MAP cv_name cvs`]
+  6 [`ALL
+      (\cv.
+           cv_lparams cv = source_blockLps p /\
+           source_closedWithParams (source_blockLps p) (cv_type cv) /\
+           (exists caps. Env_find env (cv_name cv) = SOME (CIIndAll cv caps)))
+      cvs`]
+  7 [`~(b = 0)`]
+  8 [`node = source_posIndexedNode rows b`]
+  9 [`D = source_posDatum blocks current rows b`]
+ 10 [`prog = source_posAnc node`]
+ 11 [`ls = source_keyLevels (source_posKey node)`]
+ 12 [`ds = source_keyArgs (source_posKey node)`]
+ 13 [`n = source_keyName (source_posKey node)`]
+ 14 [`m = source_lfpMember D n`]
+ 15 [`hi = source_hiAt ctx (LENGTH prog)`]
+ 16 [`reference = source_posReadback S cval env phi ctx prog dt target0`]
+ 17 [`source_lfpFormerRecord S D env cval`]
+ 18 [`source_lfpFormerEntry D env m n cv caps`]
+ 19 [`source_nthOption (source_lfpNames D) m = SOME n`]
+ 20 [`source_retainedNames (source_lfpFrozenValues D) (source_lfpFrozenEnv D)
+      cval
+      env`]
+ 21 [`source_lfpKeyContextAt S D env cval phi ls ds hi vars reference`]
+ 22 [`source_partialImages S cval env phi (source_nestHoleImg ctx prog) hi
+      (LENGTH pfvs + extra)
+      reference
+      target`]
+ 23 [`source_generationReady g`]
+ 24 [`major = source_storedClassMajor g rd c`]
+ 25 [`source_majorInd major = n`]
+ 26 [`source_majorOpeners major = pfvs`]
+ 27 [`LENGTH (source_majorArgs major) = LENGTH (source_lfpParams D)`]
+ 28 [`target = source_consValues fields (source_consValues prefix rho)`]
+ 29 [`LENGTH pfvs + extra = LENGTH (source_genPrefix g) + LENGTH fields`]
+ 30 [`source_targetClassMatch r env p (MAP cv_type cvs) pfvs
+      (source_majorLevels major)
+      (source_majorArgs major)
+      ls
+      (MAP (source_replaceFVars (source_nestHoleImg ctx prog)) ds) =
+      INR true`]
+ 31 [`st_mem S (c_unionTagged (st_core S) c idx y)
+      (source_fittedClassUnion S (LENGTH (source_readClasses rd))
+       (source_storedClassData (APPEND blocks [current]) g rd)
+       (source_storedClassLevels (APPEND blocks [current]) g rd phi)
+       (source_storedClassParams S cval env phi rho prefix g rd)
+      (source_storedClassMember (APPEND blocks [current]) g rd))`]
+ 32 [`source_storedClassData (APPEND blocks [current]) g rd c = D`]
+
+`source_lfpMember (source_posDatum blocks current rows b)
+ (source_majorInd (source_storedClassMajor g rd c)) =
+ source_lfpMember (source_posDatum blocks current rows b)
+ (source_keyName (source_posKey (source_posIndexedNode rows b)))`
+[NAMED TAG STAGE 2]
+
+  0 [`SetTheory S`]
+  1 [`GradedEnvModel S env cval`]
+  2 [`source_callsSound S cval env phi r`]
+  3 [`source_boundVariables pfvs`]
+  4 [`GSat S cval env (source_variableContext pfvs) phi
+      (source_dropFrame extra target)`]
+  5 [`source_memberNames p = MAP cv_name cvs`]
+  6 [`ALL
+      (\cv.
+           cv_lparams cv = source_blockLps p /\
+           source_closedWithParams (source_blockLps p) (cv_type cv) /\
+           (exists caps. Env_find env (cv_name cv) = SOME (CIIndAll cv caps)))
+      cvs`]
+  7 [`~(b = 0)`]
+  8 [`node = source_posIndexedNode rows b`]
+  9 [`D = source_posDatum blocks current rows b`]
+ 10 [`prog = source_posAnc node`]
+ 11 [`ls = source_keyLevels (source_posKey node)`]
+ 12 [`ds = source_keyArgs (source_posKey node)`]
+ 13 [`n = source_keyName (source_posKey node)`]
+ 14 [`m = source_lfpMember D n`]
+ 15 [`hi = source_hiAt ctx (LENGTH prog)`]
+ 16 [`reference = source_posReadback S cval env phi ctx prog dt target0`]
+ 17 [`source_lfpFormerRecord S D env cval`]
+ 18 [`source_lfpFormerEntry D env m n cv caps`]
+ 19 [`source_nthOption (source_lfpNames D) m = SOME n`]
+ 20 [`source_retainedNames (source_lfpFrozenValues D) (source_lfpFrozenEnv D)
+      cval
+      env`]
+ 21 [`source_lfpKeyContextAt S D env cval phi ls ds hi vars reference`]
+ 22 [`source_partialImages S cval env phi (source_nestHoleImg ctx prog) hi
+      (LENGTH pfvs + extra)
+      reference
+      target`]
+ 23 [`source_generationReady g`]
+ 24 [`major = source_storedClassMajor g rd c`]
+ 25 [`source_majorInd major = n`]
+ 26 [`source_majorOpeners major = pfvs`]
+ 27 [`LENGTH (source_majorArgs major) = LENGTH (source_lfpParams D)`]
+ 28 [`target = source_consValues fields (source_consValues prefix rho)`]
+ 29 [`LENGTH pfvs + extra = LENGTH (source_genPrefix g) + LENGTH fields`]
+ 30 [`source_targetClassMatch r env p (MAP cv_type cvs) pfvs
+      (source_majorLevels major)
+      (source_majorArgs major)
+      ls
+      (MAP (source_replaceFVars (source_nestHoleImg ctx prog)) ds) =
+      INR true`]
+ 31 [`st_mem S (c_unionTagged (st_core S) c idx y)
+      (source_fittedClassUnion S (LENGTH (source_readClasses rd))
+       (source_storedClassData (APPEND blocks [current]) g rd)
+       (source_storedClassLevels (APPEND blocks [current]) g rd phi)
+       (source_storedClassParams S cval env phi rho prefix g rd)
+      (source_storedClassMember (APPEND blocks [current]) g rd))`]
+ 32 [`source_storedClassData (APPEND blocks [current]) g rd c = D`]
+ 33 [`source_storedClassMember (APPEND blocks [current]) g rd c = m`]
+ 34 [`source_storedClassLevels (APPEND blocks [current]) g rd phi c =
+      Level_substFn phi (source_lfpLparams D) (source_majorLevels major)`]
+
+`source_posCheckedClassTag S cval env phi ctx blocks current rows initial dt
+ target0
+ (LENGTH (source_readClasses rd))
+ (source_storedClassData (APPEND blocks [current]) g rd)
+ (source_storedClassLevels (APPEND blocks [current]) g rd phi)
+ (source_storedClassParams S cval env phi rho prefix g rd)
+ (source_storedClassMember (APPEND blocks [current]) g rd)
+ r
+ env
+ p
+ (MAP cv_type cvs)
+ (source_storedClassMajor g rd)
+ b
+ m
+ idx
+ y
+ (c_unionTagged (st_core S) c idx y)`
+[FORWARD COVERAGE FAIL] Dynlink.Error (Dynlink.Library's_module_initializers_failed "Failure(\"seqapply: Length mismatch\")")
+Raised at Stdlib.failwith in file "stdlib.ml", line 29, characters 17-33
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from Source_positivity_restored_named_tag.SOURCE_POS_RESTORED_NAMED_TAG in file "/tmp/conleche-field-debug/source_positivity_restored_named_tag.ml", lines 12-84, characters 36-113
+Called from Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", line 167, characters 16-25
+Re-raised at Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", lines 169-171, characters 6-39
+Called from Dynlink_common.Make.load.(fun) in file "otherlibs/dynlink/dynlink_common.ml", line 356, characters 11-54
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Stdlib__Fun.protect in file "fun.ml", line 34, characters 8-15
+Re-raised at Stdlib__Fun.protect in file "fun.ml", line 39, characters 6-52
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Forward_coverage_server.loop in file "/tmp/conleche-field-debug/forward_coverage_server.ml", line 15, characters 20-98
+
+[FORWARD COVERAGE READY]
+

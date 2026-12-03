@@ -1,0 +1,58 @@
+Chars 263 - 326 [From~Stdlib~Require~Import~Lis...] 0.055 secs (0.04u,0.014s)
+Chars 327 - 465 [From~ConLeche~Require~Import~S...] 0.128 secs (0.1u,0.028s)
+Chars 466 - 487 [Import~ListNotations.] 0. secs (0.u,0.s)
+Chars 488 - 513 [Unset~Implicit~Arguments.] 0. secs (0.u,0.s)
+Chars 514 - 535 [Module~CachedPending.] 0. secs (0.u,0.s)
+Chars 536 - 573 [Import~BlockInstallation~Cache...] 0. secs (0.u,0.s)
+Chars 574 - 606 [#[local]~Opaque~CoreKnot.check...] 0. secs (0.u,0.s)
+Chars 607 - 698 [Record~Pending~:=~~mkPending{~...] 0. secs (0.u,0.s)
+Chars 699 - 893 [Definition~check~mode~fe~pc~:~...] 0. secs (0.u,0.s)
+Chars 894 - 1017 [Inductive~Failure~:=~~~|~Check...] 0. secs (0.u,0.s)
+Chars 1018 - 1056 [Definition~Result~A~:=~(Failur...] 0. secs (0.u,0.s)
+Chars 1057 - 1193 [Definition~fresh~mode~fe~pc~:~...] 0.001 secs (0.u,0.001s)
+Chars 1194 - 1346 [Fixpoint~walk~mode~fe~pcs~:~Re...] 0.001 secs (0.u,0.s)
+Chars 1347 - 1448 [Definition~worker~mode~fe~k~pc...] 0. secs (0.u,0.s)
+Chars 1449 - 1749 [Fixpoint~collect~(pcs~:~list~P...] 0.001 secs (0.001u,0.s)
+Chars 1750 - 1873 [Fixpoint~results~mode~fe~pcs~j...] 0. secs (0.u,0.s)
+Chars 1874 - 2028 [Theorem~fresh_reference~:~~~fo...] 0. secs (0.u,0.s)
+Chars 2029 - 2035 [Proof.] 0. secs (0.u,0.s)
+Chars 2036 - 2048 [reflexivity.] 0. secs (0.u,0.s)
+Chars 2049 - 2053 [Qed.] 0. secs (0.u,0.s)
+Chars 2054 - 2169 [Theorem~fresh_success~:~~~fora...] 0. secs (0.u,0.s)
+Chars 2170 - 2176 [Proof.] 0. secs (0.u,0.s)
+Chars 2179 - 2352 [intros;~unfold~fresh;~~destruc...] 0.001 secs (0.001u,0.s)
+Chars 2353 - 2357 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 2358 - 2492 [Theorem~walk_success~:~~~foral...] 0. secs (0.u,0.s)
+Chars 2493 - 2499 [Proof.] 0. secs (0.u,0.s)
+Chars 2502 - 2593 [induction~pcs~as~[|~pc~pcs~ih]...] 0. secs (0.u,0.s)
+Chars 2596 - 2647 [cbn[walk];~destruct~(fresh~mod...] 0. secs (0.u,0.s)
+Chars 2650 - 2651 [-] 0. secs (0.u,0.s)
+Chars 2652 - 2757 [split;~~[~discriminate~~|~intr...] 0.001 secs (0.u,0.001s)
+Chars 2760 - 2761 [-] 0. secs (0.u,0.s)
+Chars 2762 - 2881 [rewrite~ih;~split;~~[~intro~hs...] 0.049 secs (0.038u,0.011s)
+Chars 2882 - 2886 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 2887 - 2980 [Theorem~collection~:~~~forall~...] 0. secs (0.u,0.s)
+Chars 2981 - 2987 [Proof.] 0. secs (0.u,0.s)
+Chars 2990 - 3051 [induction~pcs~as~[|~pc~pcs~ih]...] 0. secs (0.u,0.s)
+Chars 3054 - 3166 [cbn[results~collect~worker~wal...] 0. secs (0.u,0.s)
+File "./CachedPending.v", line 50, characters 71-82:
+Error:
+In environment
+pc : Pending
+pcs : list Pending
+ih :
+  forall (mode : CheckMode) (fe : SourceIndex.Indexed) (j : nat),
+  collect pcs (results mode fe pcs j) j = walk mode fe pcs
+mode : CheckMode
+fe : SourceIndex.Indexed
+j : nat
+e : Failure
+Unable to unify "inl e" with
+ "match worker mode fe j pc with
+  | inl e => inl e
+  | inr k =>
+      if k =? j
+      then collect pcs (results mode fe pcs (S j)) (S j)
+      else inl (WrongRecord (position pc) j k)
+  end".
+

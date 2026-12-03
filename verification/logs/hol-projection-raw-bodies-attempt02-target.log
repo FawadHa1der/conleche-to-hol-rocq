@@ -1,0 +1,31 @@
+0..0..2..7..34..71..solved at 104
+[SOURCE PROJECTION SUBSTITUTION CHAIN VERIFIED] SOURCE_PROJECTION_ARGS_LIFT_NO_FVAR
+[SOURCE PROJECTION SUBSTITUTION CHAIN VERIFIED] SOURCE_PROJECTION_ARGS_LIFT_FORALL
+[SOURCE PROJECTION SUBSTITUTION CHAIN VERIFIED] SOURCE_PROJECTION_ARGS_LIFT_READING
+RAW_PREFIX_RESIDUAL
+
+  0 [`forall fs body.
+          LENGTH fs = LENGTH t
+          ==> source_instPisAtLift t (source_mkPis fs body) =
+              SOME (source_projectionArgsLift t 0 body)`] (raw_prefix_ih)
+  1 [`LENGTH a1 = LENGTH t`]
+
+`source_instPisAtLift t
+ (source_mkPis (source_projectionInstFields h 0 a1)
+ (source_instantiate1Lift body h (LENGTH t))) =
+ SOME
+ (source_projectionArgsLift t 0 (source_instantiate1Lift body h (LENGTH t)))`
+[DECODER TABLE TYPES DEBUG FAIL] Dynlink.Error (Dynlink.Library's_module_initializers_failed "Failure(\"TAC_PROOF: Unsolved goals\")")
+Raised at Stdlib.failwith in file "stdlib.ml", line 29, characters 17-33
+Called from unknown location
+Called from Source_projection_raw_bodies.SOURCE_INST_PIS_AT_LIFT_MK_PIS in file "/tmp/conleche-projection-raw-bodies-debug/source_projection_raw_bodies.ml", lines 20-36, characters 37-83
+Called from Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", line 167, characters 16-25
+Re-raised at Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", lines 169-171, characters 6-39
+Called from Dynlink_common.Make.load.(fun) in file "otherlibs/dynlink/dynlink_common.ml", line 356, characters 11-54
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Stdlib__Fun.protect in file "fun.ml", line 34, characters 8-15
+Re-raised at Stdlib__Fun.protect in file "fun.ml", line 39, characters 6-52
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Decoder_table_types_server.loop in file "/tmp/conleche-decoder-table-types/decoder_table_types_server.ml", line 15, characters 20-98
+
+[DECODER TABLE TYPES DEBUG READY]

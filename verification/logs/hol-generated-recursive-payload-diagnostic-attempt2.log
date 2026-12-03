@@ -1,0 +1,96 @@
+[FORWARD CLASSIFICATION TARGETS] Source_generated_recursive_payload elapsed=0.47 peakKiB=251036
+[PAYLOAD_LENGTH] interp S cval env
+(source_readAt (d + n + k) (mkAppN (source_getDefault fvs i (EBVar 0)) vs))
+phi
+(source_consValues args (source_consValues fields rho)) =
+spine_apps S (EL i fields) args
+[PAYLOAD_FIELD_VALUES] interp S cval env
+(source_readAt (d + n + k) (mkAppN (source_getDefault fvs i (EBVar 0)) vs))
+phi
+(source_consValues args (source_consValues fields rho)) =
+spine_apps S (EL i fields) args
+[PAYLOAD_FIELD_NTH] interp S cval env
+(source_readAt (d + n + k) (mkAppN (source_getDefault fvs i (EBVar 0)) vs))
+phi
+(source_consValues args (source_consValues fields rho)) =
+spine_apps S (EL i fields) args
+[PAYLOAD_ARGS] interp S cval env
+(source_readAt (d + n + k) (mkAppN (source_getDefault fvs i (EBVar 0)) vs))
+phi
+(source_consValues args (source_consValues fields rho)) =
+spine_apps S (EL i fields) args
+[PAYLOAD_BOUNDS] interp S cval env
+(source_readAt (d + n + k) (mkAppN (source_getDefault fvs i (EBVar 0)) vs))
+phi
+(source_consValues args (source_consValues fields rho)) =
+spine_apps S (EL i fields) args
+[PAYLOAD_BOUND_NTH] interp S cval env
+(source_readAt (d + n + k) (mkAppN (source_getDefault fvs i (EBVar 0)) vs))
+phi
+(source_consValues args (source_consValues fields rho)) =
+spine_apps S (EL i fields) args
+[PAYLOAD_LIFT] interp S cval env
+(source_readAt (d + n + k) (mkAppN (source_getDefault fvs i (EBVar 0)) vs))
+phi
+(source_consValues args (source_consValues fields rho)) =
+spine_apps S (EL i fields) args
+[PAYLOAD_FINAL] interp S cval env
+(source_readAt (d + n + k) (mkAppN (source_getDefault fvs i (EBVar 0)) vs))
+phi
+(source_consValues args (source_consValues fields rho)) =
+spine_apps S (EL i fields) args
+[PAYLOAD_RESIDUAL] spine_apps S
+(interp S cval env
+ (source_readAt (d + n + k) (source_getDefault fvs i (EBVar 0)))
+ phi
+(source_consValues args (source_consValues fields rho)))
+(MAP
+ (\x.
+      interp S cval env (source_readAt (d + n + k) x) phi
+      (source_consValues args (source_consValues fields rho)))
+vs) =
+spine_apps S (EL i fields) args
+[PAYLOAD_ASSUMPTION] interp S cval env
+(source_readAt ((d + n) + k) (source_getDefault fvs i (EBVar 0)))
+phi
+(source_consValues args (source_consValues fields rho)) =
+interp S cval env (source_readAt (d + n) (source_getDefault fvs i (EBVar 0)))
+phi
+(source_consValues fields rho)
+[PAYLOAD_ASSUMPTION] source_bvarBound (source_getDefault fvs i (EBVar 0)) = 0
+[PAYLOAD_ASSUMPTION] source_fvarRange (source_getDefault fvs i (EBVar 0)) <= d + n
+[PAYLOAD_ASSUMPTION] ALL (\v. source_fvarRange v <= d + n /\ source_bvarBound v = 0) fvs
+[PAYLOAD_ASSUMPTION] MAP
+(\v.
+     interp S cval env (source_readAt ((d + n) + k) v) phi
+     (source_consValues args (source_consValues fields rho)))
+vs =
+args
+[PAYLOAD_ASSUMPTION] interp S cval env (source_readAt (d + n) (source_getDefault fvs i (EBVar 0)))
+phi
+(source_consValues fields rho) =
+EL i fields
+[PAYLOAD_ASSUMPTION] interp S cval env (source_readAt (d + n) (EL i fvs)) phi
+(source_consValues fields rho) =
+EL i fields
+[PAYLOAD_ASSUMPTION] LENGTH fvs = n
+[PAYLOAD_ASSUMPTION] i < n
+[PAYLOAD_ASSUMPTION] LENGTH args = k
+[PAYLOAD_ASSUMPTION] LENGTH fields = n
+[PAYLOAD_ASSUMPTION] source_openPisAtFvars k walked (d + n) = SOME (vs,result)
+[PAYLOAD_ASSUMPTION] source_openPisAtFvars n ctor d = SOME (fvs,rest)
+[FORWARD CLASSIFICATION FAIL] Dynlink.Error (Dynlink.Library's_module_initializers_failed "Failure(\"TAC_PROOF: Unsolved goals\")")
+Raised at Stdlib.failwith in file "stdlib.ml", line 29, characters 17-33
+Called from unknown location
+Called from Source_generated_recursive_payload.SOURCE_OPENED_RECURSIVE_FIELD_PAYLOAD in file "/tmp/conleche-field-debug/source_generated_recursive_payload.ml", lines 15-63, characters 44-114
+Called from Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", line 167, characters 16-25
+Re-raised at Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", lines 169-171, characters 6-39
+Called from Dynlink_common.Make.load.(fun) in file "otherlibs/dynlink/dynlink_common.ml", line 356, characters 11-54
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Stdlib__Fun.protect in file "fun.ml", line 34, characters 8-15
+Re-raised at Stdlib__Fun.protect in file "fun.ml", line 39, characters 6-52
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Forward_classification_server.loop in file "/tmp/conleche-field-debug/forward_classification_server.ml", line 15, characters 20-98
+
+[FORWARD CLASSIFICATION READY]
+

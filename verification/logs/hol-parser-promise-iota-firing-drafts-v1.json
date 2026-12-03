@@ -1,0 +1,757 @@
+{
+  "status": "UNCOMPILED / UNSEALED: source audit only. No HOL term parsing, OCaml type check, tactics or kernel replay.",
+  "source_count": 1,
+  "planned_export_count": 10,
+  "issues": [],
+  "explicit_arity_checks": [],
+  "load_order": [
+    "Source_actual_promise_iota_firing"
+  ],
+  "sources": [
+    {
+      "path": "hol-light/source_actual_promise_iota_firing.ml",
+      "sha256": "a08c96df9efca672b38ef0c610eab7821578e1696544fa1f46c51205145d9092",
+      "text": "(* The complete selected iota firing path, including conditional native\n   reads, universe-cache effects, telescope certificates, index comparison\n   and lazy rule RHS lookup. Only actual recursive infer/defeq calls are\n   parameters; their local refinement is the six-slot induction hypothesis. *)\nopen Con_leche;;\nopen Plain_rule;;\nopen Source_inference;;\nopen Source_refinement_inference;;\nopen Source_actual_promise_protocol;;\nopen Source_actual_promise_force;;\nopen Source_actual_promise_index_reads;;\nopen Source_actual_promise_cached_reads;;\nopen Source_actual_promise_state_composition;;\nopen Source_actual_promise_core_spine;;\nopen Source_cached_calls;;\nopen Source_cached_instantiation_cache;;\nopen Source_cached_comparison_lists;;\nopen Source_cached_iota_inputs;;\nopen Source_cached_iota_certificates;;\nopen Source_cached_iota_fire;;\nopen Source_cached_iota_selected;;\nlet SOURCE_PROMISE_DEFEQ_LIST = new_recursive_definition list_RECURSION\n `(!eq d ys.source_promiseDefeqList [] eq d ys=source_promiseLift(source_cachedPure(ys=[]))) /\\\n  (!a rest eq d ys.source_promiseDefeqList(CONS a rest)eq d ys=match ys with\n    [] -> source_promiseLift(source_cachedPure F)\n   | CONS b tail -> source_promiseBind(eq d a b)\n     (\\ok.if ok then source_promiseDefeqList rest eq d tail else source_promiseLift(source_cachedPure F)))`;;\nlet SOURCE_PROMISE_DEFEQ_LIST_REFINES = prove\n (`!xs size sync eq r.\n   (!d a b.source_promiseRefines size sync(eq d a b)(\\slots.source_cachedCallDefeq(r slots)d a b)) ==>\n   !d ys.source_promiseRefines size sync(source_promiseDefeqList xs eq d ys)\n    (\\slots.source_cachedDefeqList xs(r slots)d ys)`,\n  LIST_INDUCT_TAC THEN REPEAT GEN_TAC THEN DISCH_TAC THEN REPEAT GEN_TAC THENL\n   [REWRITE_TAC[SOURCE_PROMISE_DEFEQ_LIST;SOURCE_CACHED_DEFEQ_LIST;SOURCE_PROMISE_LIFT_REFINES];\n    STRUCT_CASES_TAC(ISPEC `ys:kexpr list`(cases \"list\")) THEN\n    REWRITE_TAC[SOURCE_PROMISE_DEFEQ_LIST;SOURCE_CACHED_DEFEQ_LIST] THEN\n    TRY(REWRITE_TAC[SOURCE_PROMISE_LIFT_REFINES]) THEN\n    MATCH_MP_TAC SOURCE_PROMISE_BIND_REFINES THEN\n    ASM_MESON_TAC[SOURCE_PROMISE_LIFT_REFINES]]);;\nlet SOURCE_PROMISE_IOTA_CERT_BINDER = new_definition\n `source_promiseIotaCertBinder tail infer eq d arg dom body acc=\n   source_promiseBind(source_promiseLift(source_cachedInstList dom acc 0))(\\openedDom.\n    source_promiseBind(infer d arg)(\\ta.\n     source_promiseBind(eq d ta openedDom)(\\ok.\n      if ok then tail body(CONS arg acc) else source_promiseLift(source_cachedPure F))))`;;\nlet SOURCE_PROMISE_IOTA_CERT_HEAD = new_definition\n `source_promiseIotaCertHead tail infer eq d arg ty acc=match ty with\n   EForall dom body -> source_promiseIotaCertBinder tail infer eq d arg dom body acc\n  | _ -> source_promiseLift(source_cachedPure F)`;;\nlet SOURCE_PROMISE_IOTA_CERTS = new_recursive_definition list_RECURSION\n `(!infer eq d ty acc.source_promiseIotaCerts [] infer eq d ty acc=source_promiseLift(source_cachedPure T)) /\\\n  (!arg rest infer eq d ty acc.source_promiseIotaCerts(CONS arg rest)infer eq d ty acc=\n   let tail=(\\nextTy nextAcc.source_promiseIotaCerts rest infer eq d nextTy nextAcc) in\n   match ty with\n    EForall dom body -> source_promiseIotaCertBinder tail infer eq d arg dom body acc\n   | EBVar i -> if acc=[] then source_promiseLift(source_cachedPure F) else\n     source_promiseBind(source_promiseLift(source_cachedInstList ty acc 0))\n      (\\opened.source_promiseIotaCertHead tail infer eq d arg opened [])\n   | _ -> source_promiseLift(source_cachedPure F))`;;\nlet SOURCE_PROMISE_IOTA_CERT_BINDER_REFINES = prove\n (`!size sync infer eq r tail pure d arg dom body acc.\n   (!e.source_promiseRefines size sync(infer d e)(\\slots.source_cachedCallInfer(r slots)d e)) /\\\n   (!a b.source_promiseRefines size sync(eq d a b)(\\slots.source_cachedCallDefeq(r slots)d a b)) /\\\n   (!ty vs.source_promiseRefines size sync(tail ty vs)(\\slots.pure slots ty vs)) ==>\n   source_promiseRefines size sync(source_promiseIotaCertBinder tail infer eq d arg dom body acc)\n    (\\slots.source_cachedIotaCertBinder(pure slots)(r slots)d arg dom body acc)`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  REWRITE_TAC[SOURCE_PROMISE_IOTA_CERT_BINDER;SOURCE_CACHED_IOTA_CERT_BINDER] THEN\n  MATCH_MP_TAC SOURCE_PROMISE_BIND_REFINES THEN CONJ_TAC THENL\n   [REWRITE_TAC[SOURCE_PROMISE_LIFT_REFINES];GEN_TAC] THEN\n  MATCH_MP_TAC SOURCE_PROMISE_BIND_REFINES THEN CONJ_TAC THENL\n   [ASM_MESON_TAC[];GEN_TAC] THEN\n  MATCH_MP_TAC SOURCE_PROMISE_BIND_REFINES THEN\n  ASM_MESON_TAC[SOURCE_PROMISE_LIFT_REFINES]);;\nlet SOURCE_PROMISE_IOTA_CERT_HEAD_REFINES = prove\n (`!size sync infer eq r tail pure d arg ty acc.\n   (!e.source_promiseRefines size sync(infer d e)(\\slots.source_cachedCallInfer(r slots)d e)) /\\\n   (!a b.source_promiseRefines size sync(eq d a b)(\\slots.source_cachedCallDefeq(r slots)d a b)) /\\\n   (!nextTy vs.source_promiseRefines size sync(tail nextTy vs)(\\slots.pure slots nextTy vs)) ==>\n   source_promiseRefines size sync(source_promiseIotaCertHead tail infer eq d arg ty acc)\n    (\\slots.source_cachedIotaCertHead(pure slots)(r slots)d arg ty acc)`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN STRUCT_CASES_TAC(ISPEC `ty:kexpr`(cases \"kexpr\")) THEN\n  REWRITE_TAC[SOURCE_PROMISE_IOTA_CERT_HEAD;SOURCE_CACHED_IOTA_CERT_HEAD] THEN\n  ASM_MESON_TAC[SOURCE_PROMISE_IOTA_CERT_BINDER_REFINES;SOURCE_PROMISE_LIFT_REFINES]);;\nlet SOURCE_PROMISE_IOTA_CERTS_REFINES = prove\n (`!args size sync infer eq r.\n   (!d e.source_promiseRefines size sync(infer d e)(\\slots.source_cachedCallInfer(r slots)d e)) /\\\n   (!d a b.source_promiseRefines size sync(eq d a b)(\\slots.source_cachedCallDefeq(r slots)d a b)) ==>\n   !d ty acc.source_promiseRefines size sync(source_promiseIotaCerts args infer eq d ty acc)\n    (\\slots.source_cachedIotaCerts args(r slots)d ty acc)`,\n  LIST_INDUCT_TAC THEN REPEAT GEN_TAC THEN STRIP_TAC THEN REPEAT GEN_TAC THENL\n   [REWRITE_TAC[SOURCE_PROMISE_IOTA_CERTS;SOURCE_CACHED_IOTA_CERTS;SOURCE_PROMISE_LIFT_REFINES];\n    REWRITE_TAC[SOURCE_PROMISE_IOTA_CERTS;SOURCE_CACHED_IOTA_CERTS;LET_DEF;LET_END_DEF] THEN\n    STRUCT_CASES_TAC(ISPEC `ty:kexpr`(cases \"kexpr\")) THEN\n    REWRITE_TAC[] THEN TRY(COND_CASES_TAC THEN REWRITE_TAC[]) THEN\n    ASM_MESON_TAC[SOURCE_PROMISE_IOTA_CERT_BINDER_REFINES;SOURCE_PROMISE_IOTA_CERT_HEAD_REFINES;\n      SOURCE_PROMISE_BIND_REFINES;SOURCE_PROMISE_LIFT_REFINES]]);;\nlet SOURCE_PROMISE_IOTA_INDEX = new_definition\n `source_promiseIotaIndex eq d mI rP cnP ty margs idx=\n   if mI=rP then source_promiseLift(source_cachedPure T) else\n    source_promiseBind(source_promiseLift(source_cachedPiResidual ty margs))(\\residual.\n     match residual with NONE -> source_promiseLift(source_cachedPure F) | SOME result ->\n      source_promiseDefeqList(rule_drop cnP(getAppArgs result))eq d idx)`;;\nlet SOURCE_PROMISE_IOTA_INDEX_REFINES = prove\n (`!size sync eq r.\n   (!d a b.source_promiseRefines size sync(eq d a b)(\\slots.source_cachedCallDefeq(r slots)d a b)) ==>\n   !d mI rP cnP ty margs idx.source_promiseRefines size sync\n    (source_promiseIotaIndex eq d mI rP cnP ty margs idx)\n    (\\slots.source_cachedIotaIndex(r slots)d mI rP cnP ty margs idx)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REPEAT GEN_TAC THEN\n  REWRITE_TAC[SOURCE_PROMISE_IOTA_INDEX;SOURCE_CACHED_IOTA_INDEX] THEN\n  COND_CASES_TAC THEN REWRITE_TAC[SOURCE_PROMISE_LIFT_REFINES] THEN\n  MATCH_MP_TAC SOURCE_PROMISE_BIND_REFINES THEN CONJ_TAC THENL\n   [REWRITE_TAC[SOURCE_PROMISE_LIFT_REFINES];MATCH_MP_TAC option_INDUCT] THEN\n  ASM_MESON_TAC[SOURCE_PROMISE_DEFEQ_LIST_REFINES;SOURCE_PROMISE_LIFT_REFINES]);;\nlet SOURCE_PROMISE_IOTA_CASE3 = new_definition\n `source_promiseIotaCase3 fe size sync actor rl cv us=\n   if rr_k rl then source_promiseLift(source_cachedPure F) else\n    match getAppFn(source_piResult(cv_type cv)) with\n     EConst tn tus -> source_promiseBind(source_promiseFindCached fe size sync actor tn)\n      (\\info.source_promiseLift(source_cachedPure(~(match info with\n        SOME(CIIndAll it caps) -> LENGTH(cv_lparams it)=LENGTH us /\\ source_capsNeverZero(cv_lparams it)us caps\n       | _ -> F))))\n    | _ -> source_promiseLift(source_cachedPure T)`;;\nlet SOURCE_PROMISE_IOTA_CASE3_REFINES = prove\n (`!fe size sync actor rl cv us.source_promiseRefines size sync\n   (source_promiseIotaCase3 fe size sync actor rl cv us)\n   (\\slots.source_cachedPure(source_indexedIotaCase3(source_promiseIndex fe slots)rl cv us))`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_PROMISE_IOTA_CASE3;SOURCE_INDEXED_IOTA_CASE3;\n    SOURCE_INDEXED_IOTA_NEVER_PROP] THEN COND_CASES_TAC THEN\n  REWRITE_TAC[SOURCE_PROMISE_LIFT_REFINES] THEN\n  STRUCT_CASES_TAC(ISPEC `getAppFn(source_piResult(cv_type cv))`(cases \"kexpr\")) THEN\n  REWRITE_TAC[] THEN TRY(REWRITE_TAC[SOURCE_PROMISE_LIFT_REFINES]) THEN\n  REWRITE_TAC[SOURCE_PROMISE_REFINES;SOURCE_PROMISE_BIND;SOURCE_PROMISE_FIND_CACHED;\n    SOURCE_PROMISE_LIFT;SOURCE_CACHED_PURE;distinctness \"sum\";injectivity \"sum\";PAIR_EQ] THEN\n  MESON_TAC[SOURCE_PROMISE_INDEX_FIND_PROGRESS;SOURCE_PROMISE_INDEX_FIND_FINAL;\n    SOURCE_FORCE_RUN;SOURCE_FORCE_RUN_APPEND;SOURCE_FORCE_RUN_GOOD]);;\nlet SOURCE_PROMISE_FIRE_TYPED = new_definition\n `source_promiseFireTyped fe size sync actor infer eq d cj usj mI rP cnP margs idx=\n   source_promiseBind(source_promiseTypeRun fe size sync actor cj usj)(\\ty.\n    source_promiseBind(source_promiseIotaCerts margs infer eq d ty [])(\\certified.\n     if certified then source_promiseIotaIndex eq d mI rP cnP ty margs idx\n     else source_promiseLift(source_cachedPure F)))`;;\nlet SOURCE_PROMISE_FIRE_TYPED_REFINES = prove\n (`!fe size sync actor infer eq r.\n   (!d e.source_promiseRefines size sync(infer d e)(\\slots.source_cachedCallInfer(r slots)d e)) /\\\n   (!d a b.source_promiseRefines size sync(eq d a b)(\\slots.source_cachedCallDefeq(r slots)d a b)) ==>\n   !d cj usj mI rP cnP margs idx.source_promiseRefines size sync\n    (source_promiseFireTyped fe size sync actor infer eq d cj usj mI rP cnP margs idx)\n    (\\slots.source_cachedFireTyped(r slots)(source_promiseIndex fe slots)d cj usj mI rP cnP margs idx)`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN REPEAT GEN_TAC THEN\n  REWRITE_TAC[SOURCE_PROMISE_FIRE_TYPED;SOURCE_CACHED_FIRE_TYPED] THEN\n  MATCH_MP_TAC SOURCE_PROMISE_BIND_REFINES THEN CONJ_TAC THENL\n   [REWRITE_TAC[SOURCE_PROMISE_TYPE_REFINES];GEN_TAC] THEN\n  MATCH_MP_TAC SOURCE_PROMISE_BIND_REFINES THEN\n  ASM_MESON_TAC[SOURCE_PROMISE_IOTA_CERTS_REFINES;SOURCE_PROMISE_IOTA_INDEX_REFINES;SOURCE_PROMISE_LIFT_REFINES]);;\nlet SOURCE_PROMISE_FIRE_CHECK = new_definition\n `source_promiseFireCheck mode fe size sync actor infer eq d cv mI rP rl cvj cj us usj args margs=\n   if source_verifiedChecks mode then\n    source_promiseBind(source_promiseLift(source_cachedFireLevels rl(cv_lparams cv)us(cv_lparams cvj)))(\\cmpLvls.\n     source_promiseBind(source_promiseIotaCase3 fe size sync actor rl cvj cmpLvls)(\\case3.\n      if case3 then source_promiseBind(source_promiseLift(source_cachedEquivList usj cmpLvls))(\\levelResult.\n       source_promiseBind(source_promiseLift(source_cachedLiftFueled SourceUniverseMismatch levelResult))(\\levelOk.\n        if levelOk then\n         source_promiseBind(source_promiseLift(source_cachedFireArgs rl(cv_lparams cv)us args rP))(\\cmpArgs.\n          source_promiseBind(source_promiseDefeqList(rule_take(rr_ctorParams rl)margs)eq d cmpArgs)(\\paramsOk.\n           if paramsOk then source_promiseFireTyped fe size sync actor infer eq d cj usj mI rP\n            (rr_ctorParams rl)margs(rule_drop rP(rule_take mI args)) else source_promiseLift(source_cachedPure F)))\n        else source_promiseLift(source_cachedPure F)))\n      else source_promiseLift(source_cachedPure T)))\n   else source_promiseLift(source_cachedPure T)`;;\nlet SOURCE_PROMISE_FIRE_CHECK_REFINES = prove\n (`!mode fe size sync actor infer eq r.\n   (!d e.source_promiseRefines size sync(infer d e)(\\slots.source_cachedCallInfer(r slots)d e)) /\\\n   (!d a b.source_promiseRefines size sync(eq d a b)(\\slots.source_cachedCallDefeq(r slots)d a b)) ==>\n   !d cv mI rP rl cvj cj us usj args margs.source_promiseRefines size sync\n    (source_promiseFireCheck mode fe size sync actor infer eq d cv mI rP rl cvj cj us usj args margs)\n    (\\slots.source_cachedFireCheck mode(r slots)(source_promiseIndex fe slots)d cv mI rP rl cvj cj us usj args margs)`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN REPEAT GEN_TAC THEN\n  REWRITE_TAC[SOURCE_PROMISE_FIRE_CHECK;SOURCE_CACHED_FIRE_CHECK;SOURCE_CACHED_CERT_AT] THEN\n  COND_CASES_TAC THEN REWRITE_TAC[SOURCE_PROMISE_LIFT_REFINES] THEN\n  REWRITE_TAC[SOURCE_PROMISE_REFINES;SOURCE_PROMISE_BIND;SOURCE_PROMISE_LIFT;\n    SOURCE_CACHED_PURE;SOURCE_CACHED_BIND;SOURCE_BIND_INL;SOURCE_BIND_INR;FST;SND] THEN\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  REPEAT(FIRST_X_ASSUM(DISJ_CASES_THEN STRIP_ASSUME_TAC)) THEN\n  ASM_MESON_TAC[SOURCE_PROMISE_REFINES;SOURCE_PROMISE_IOTA_CASE3_REFINES;\n    SOURCE_PROMISE_DEFEQ_LIST_REFINES;SOURCE_PROMISE_FIRE_TYPED_REFINES;\n    SOURCE_FORCE_RUN;SOURCE_FORCE_RUN_APPEND;SOURCE_FORCE_RUN_GOOD]);;\nlet SOURCE_PROMISE_IOTA_SELECTED = new_definition\n `source_promiseIotaSelected mode fe size sync actor infer eq d c cv mI rP rl cj cvj us usj args margs=\n   source_promiseBind(source_promiseFireCheck mode fe size sync actor infer eq d cv mI rP rl cvj cj us usj args margs)\n    (\\ok.if ok then source_promiseBind(source_promiseRuleRun fe size sync actor c cj us)(\\rhs.\n      source_promiseLift(source_cachedPure(SOME(mkAppN rhs(APPEND(rule_take rP args)(rule_drop(rr_ctorParams rl)margs))))))\n     else source_promiseLift(source_cachedPure NONE))`;;\nlet SOURCE_PROMISE_IOTA_SELECTED_REFINES = prove\n (`!mode fe size sync actor infer eq r.\n   (!d e.source_promiseRefines size sync(infer d e)(\\slots.source_cachedCallInfer(r slots)d e)) /\\\n   (!d a b.source_promiseRefines size sync(eq d a b)(\\slots.source_cachedCallDefeq(r slots)d a b)) ==>\n   !d c cv mI rP rl cj cvj us usj args margs.source_promiseRefines size sync\n    (source_promiseIotaSelected mode fe size sync actor infer eq d c cv mI rP rl cj cvj us usj args margs)\n    (\\slots.source_cachedIotaSelected mode(r slots)(source_promiseIndex fe slots)d c cv mI rP rl cj cvj us usj args margs)`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN REPEAT GEN_TAC THEN\n  REWRITE_TAC[SOURCE_PROMISE_IOTA_SELECTED;SOURCE_CACHED_IOTA_SELECTED] THEN\n  MATCH_MP_TAC SOURCE_PROMISE_BIND_REFINES THEN CONJ_TAC THENL\n   [ASM_MESON_TAC[SOURCE_PROMISE_FIRE_CHECK_REFINES];GEN_TAC] THEN\n  COND_CASES_TAC THEN REWRITE_TAC[SOURCE_PROMISE_LIFT_REFINES] THEN\n  MATCH_MP_TAC SOURCE_PROMISE_BIND_REFINES THEN\n  REWRITE_TAC[SOURCE_PROMISE_RULE_REFINES;SOURCE_PROMISE_LIFT_REFINES]);;\nlet SOURCE_PROMISE_IOTA_PREPARED = new_definition\n `source_promiseIotaPrepared mode fe size sync actor infer eq d c cv mI rP rules us args major=\n   match getAppFn major with EConst cj usj ->\n    source_promiseBind(source_promiseFindCached fe size sync actor cj)(\\info.match info with\n      SOME(CICtor cvj np nf) ->\n       (match source_findRecRule rules cj with SOME rl ->\n         let margs=getAppArgs major in\n         if LENGTH margs=rr_ctorParams rl+rr_nfields rl then\n          source_promiseIotaSelected mode fe size sync actor infer eq d c cv mI rP rl cj cvj us usj args margs\n         else source_promiseLift(source_cachedPure NONE)\n        | NONE -> source_promiseLift(source_cachedPure NONE))\n     | _ -> source_promiseLift(source_cachedPure NONE))\n   | _ -> source_promiseLift(source_cachedPure NONE)`;;\nlet SOURCE_PROMISE_IOTA_PREPARED_REFINES = prove\n (`!mode fe size sync actor infer eq r.\n   (!d e.source_promiseRefines size sync(infer d e)(\\slots.source_cachedCallInfer(r slots)d e)) /\\\n   (!d a b.source_promiseRefines size sync(eq d a b)(\\slots.source_cachedCallDefeq(r slots)d a b)) ==>\n   !d c cv mI rP rules us args major.source_promiseRefines size sync\n    (source_promiseIotaPrepared mode fe size sync actor infer eq d c cv mI rP rules us args major)\n    (\\slots.source_cachedIotaPrepared mode(r slots)(source_promiseIndex fe slots)d c cv mI rP rules us args major)`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN REPEAT GEN_TAC THEN\n  REWRITE_TAC[SOURCE_PROMISE_IOTA_PREPARED;SOURCE_CACHED_IOTA_PREPARED] THEN\n  STRUCT_CASES_TAC(ISPEC `getAppFn major`(cases \"kexpr\")) THEN\n  REWRITE_TAC[] THEN TRY(REWRITE_TAC[SOURCE_PROMISE_LIFT_REFINES]) THEN\n  REWRITE_TAC[SOURCE_PROMISE_REFINES;SOURCE_PROMISE_BIND;SOURCE_PROMISE_FIND_CACHED;\n    SOURCE_PROMISE_LIFT;SOURCE_CACHED_PURE;distinctness \"sum\";injectivity \"sum\";PAIR_EQ] THEN\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  REPEAT(FIRST_X_ASSUM(DISJ_CASES_THEN STRIP_ASSUME_TAC)) THEN\n  ASM_MESON_TAC[SOURCE_PROMISE_REFINES;SOURCE_PROMISE_INDEX_FIND_PROGRESS;\n    SOURCE_PROMISE_INDEX_FIND_FINAL;SOURCE_PROMISE_IOTA_SELECTED_REFINES;\n    SOURCE_FORCE_RUN;SOURCE_FORCE_RUN_APPEND;SOURCE_FORCE_RUN_GOOD;LET_DEF;LET_END_DEF]);;\nlet source_actual_promise_iota_firing_theorems=[\n \"SOURCE_PROMISE_DEFEQ_LIST_REFINES\",SOURCE_PROMISE_DEFEQ_LIST_REFINES;\n \"SOURCE_PROMISE_IOTA_CERT_BINDER_REFINES\",SOURCE_PROMISE_IOTA_CERT_BINDER_REFINES;\n \"SOURCE_PROMISE_IOTA_CERT_HEAD_REFINES\",SOURCE_PROMISE_IOTA_CERT_HEAD_REFINES;\n \"SOURCE_PROMISE_IOTA_CERTS_REFINES\",SOURCE_PROMISE_IOTA_CERTS_REFINES;\n \"SOURCE_PROMISE_IOTA_INDEX_REFINES\",SOURCE_PROMISE_IOTA_INDEX_REFINES;\n \"SOURCE_PROMISE_IOTA_CASE3_REFINES\",SOURCE_PROMISE_IOTA_CASE3_REFINES;\n \"SOURCE_PROMISE_FIRE_TYPED_REFINES\",SOURCE_PROMISE_FIRE_TYPED_REFINES;\n \"SOURCE_PROMISE_FIRE_CHECK_REFINES\",SOURCE_PROMISE_FIRE_CHECK_REFINES;\n \"SOURCE_PROMISE_IOTA_SELECTED_REFINES\",SOURCE_PROMISE_IOTA_SELECTED_REFINES;\n \"SOURCE_PROMISE_IOTA_PREPARED_REFINES\",SOURCE_PROMISE_IOTA_PREPARED_REFINES];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE ACTUAL PROMISE IOTA FIRING VERIFIED] %s\\n%!\" name)source_actual_promise_iota_firing_theorems;;\n",
+      "exports": [
+        "SOURCE_PROMISE_DEFEQ_LIST_REFINES",
+        "SOURCE_PROMISE_IOTA_CERT_BINDER_REFINES",
+        "SOURCE_PROMISE_IOTA_CERT_HEAD_REFINES",
+        "SOURCE_PROMISE_IOTA_CERTS_REFINES",
+        "SOURCE_PROMISE_IOTA_INDEX_REFINES",
+        "SOURCE_PROMISE_IOTA_CASE3_REFINES",
+        "SOURCE_PROMISE_FIRE_TYPED_REFINES",
+        "SOURCE_PROMISE_FIRE_CHECK_REFINES",
+        "SOURCE_PROMISE_IOTA_SELECTED_REFINES",
+        "SOURCE_PROMISE_IOTA_PREPARED_REFINES"
+      ],
+      "opens": [
+        "Con_leche",
+        "Plain_rule",
+        "Source_inference",
+        "Source_refinement_inference",
+        "Source_actual_promise_protocol",
+        "Source_actual_promise_force",
+        "Source_actual_promise_index_reads",
+        "Source_actual_promise_cached_reads",
+        "Source_actual_promise_state_composition",
+        "Source_actual_promise_core_spine",
+        "Source_cached_calls",
+        "Source_cached_instantiation_cache",
+        "Source_cached_comparison_lists",
+        "Source_cached_iota_inputs",
+        "Source_cached_iota_certificates",
+        "Source_cached_iota_fire",
+        "Source_cached_iota_selected"
+      ]
+    }
+  ],
+  "preserved_427_sources": [
+    {
+      "path": "verification/logs/hol-parser-arbitrary-fuel-indexed-drafts-v1.json",
+      "sha256": "39a0d85ffbeea4a59d22b8eae7a61967fe97460bd0c0c6422194ce46a7c73269",
+      "source_count": 25,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-anyfuel-constructor-drafts-v1.json",
+      "sha256": "ccab952ea4e6ff776b75762a9d84985069e275e652e749080a43bc996bc94545",
+      "source_count": 103,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-anyfuel-block-drafts-v1.json",
+      "sha256": "43a1367099146b4e94acd5ac90a1d271b884f2286dd8154997ada8eb105184e6",
+      "source_count": 106,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-anyfuel-history-endpoints-drafts-v1.json",
+      "sha256": "35eab64c56323b503ceb6835d212ad2f27f1683513de187feafd99dd546f29ea",
+      "source_count": 6,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-indexed-push-chain-drafts-v1.json",
+      "sha256": "f073f8f1c43de4fbc0b7261a57db3776b31a21838a81c18b8388b40be3a8759b",
+      "source_count": 4,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-fresh-chain-drafts-v1.json",
+      "sha256": "e7f9a39585ecacf921dfe0fb3076fe7d18ea9b63a906d3b0a44dd5ad6d3934c1",
+      "source_count": 9,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-installer-guards-drafts-v1.json",
+      "sha256": "c2c085c25eccb4bc0b0eaefee869757ff1bcbab0df144f70497a625cde51bb48",
+      "source_count": 10,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-memo-depth-drafts-v1.json",
+      "sha256": "7b498a6e6fd1c8f6fe85006942a906598756b6c7a770488593df6273a487a402",
+      "source_count": 5,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-fuel-monotonicity-drafts-v1.json",
+      "sha256": "272d5c1a548af88b6dff0214b0fcefd40ba7861a1beb45dd895cc1100d562ae0",
+      "source_count": 10,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-bodies-production-drafts-v1.json",
+      "sha256": "ef41b4a77f1063ec778e1becee3fbb4f472108ce1b25440b2d617c1ddba02bc1",
+      "source_count": 12,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-bulk-leaves-drafts-v1.json",
+      "sha256": "94e17968ef7b818835089699be0b9dc2290a40da2ea92eecd6b80e1f3d5f42cc",
+      "source_count": 3,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-bulk-loops-drafts-v1.json",
+      "sha256": "72f5d5f755c931cc6ad53b44bf8977859bc27eed4528b67c717fe013d4542bca",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-spine-chained-drafts-v1.json",
+      "sha256": "6ef2fc651f71a050181d4f7e61cb2df3c88c3832d62c7b9f88fc3f2eb5a809b3",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-binder-chained-drafts-v1.json",
+      "sha256": "222880587212065a8324577f4970205a377940bcbec8eea630484932d083e687",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-inference-drafts-v1.json",
+      "sha256": "004da1fb5c2f2dd38f4d856cccd48f008c47155bcfaed507684e855549ff3ea6",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-whnf-drafts-v1.json",
+      "sha256": "a1e36d7e9e72cd2e3c12021eebaf58273607b3fba2f310021845f15acc8c30f0",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-inst-beta-drafts-v1.json",
+      "sha256": "749840c32a875e37e23342a0cc2dc87807fba5fbd80cc903c52b5c511e426f5f",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-beta-core-drafts-v1.json",
+      "sha256": "6be8143d8c8c63cc5127b3861f20d768d4174e9d2c7cbb36b3acf0a0fa144720",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-projection-iota-drafts-v1.json",
+      "sha256": "9eeb36a9d7884fc8a7e5fb0b54d39fb0365b9b02c993174ea8b6390e78791436",
+      "source_count": 3,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-iota-fire-drafts-v1.json",
+      "sha256": "c2b72764123d969db63ccb51cad4627658b9e6e02483d8824a4202805a6e9763",
+      "source_count": 3,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-major-iota-drafts-v1.json",
+      "sha256": "07a4c95447f3fd49e9afd68880d7ff54e007f1d0b2b98f737ae436472c2b4a5c",
+      "source_count": 4,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-core-loop-drafts-v1.json",
+      "sha256": "e4a014e8af244153281b8fdb0b78d05818d81654bf44c48201d4ecb04a5279ad",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-equality-dispatch-drafts-v1.json",
+      "sha256": "abc242523c50e5af8c9069415b3cd1eb0e68191d4b30db32a8695d03af817b0e",
+      "source_count": 3,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-delta-loops-drafts-v1.json",
+      "sha256": "9eb0e3cdccbd66d44538ff2834492614d45b95a004e1b70fc831f50843f013f4",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-eta-equality-drafts-v1.json",
+      "sha256": "15ef80b11d53400a2ab301dd1af246501b80ce3b7fce9814b999967127e2528f",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-proposition-equality-drafts-v1.json",
+      "sha256": "07bcc925874ba016c0103071b14dcc8f4659f08fb5019fa0fc4bd0d27609d597",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-knot-drafts-v1.json",
+      "sha256": "9f856a06d66cf64487928fc894a4382f3f2d72101fc3cc21dbdb923582327650",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-pending-drafts-v1.json",
+      "sha256": "91d1d5ae48e1fe92834e40457ff7a16247b6890555b49e107b718fbb20c082db",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-decl-common-drafts-v1.json",
+      "sha256": "3d13daf98db49bec3f3e0c275dda8a849cf186924f8c17265711e3873443fd54",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-basis-quotient-drafts-v1.json",
+      "sha256": "769ac02e6a4c10a113713a0f4ca7da05253e0fdcdff4f7acd355eabcf5229859",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-reduce-drafts-v1.json",
+      "sha256": "9afcbce853a2cd309043cd2d041654eb34ed6425af27a415c0835aee6a85e2b4",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-nat-equations-drafts-v1.json",
+      "sha256": "fd5c7d6fd87435dc4396945c852a3d21728bd3dea887f264bae5de182558ffae",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-wf-types-drafts-v1.json",
+      "sha256": "1e6945a735cca571b94a3fd04780cb0a13ad21ec93bd9c3b2302f139574e18ef",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-wf-certificates-drafts-v1.json",
+      "sha256": "189075a3b3031977b3e62dae11b74661e2961e90aa4907a9a1b83ed0fe62b6ae",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-wf-variants-drafts-v1.json",
+      "sha256": "699902e23d989bc4338763a0aaf61d0f37d8f3e8dbd36d4c7c85bdbbbd9521bd",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-native-definition-drafts-v1.json",
+      "sha256": "11557c83e8edd5eead4810bdb8126dfd0006477976e717a6816cbcf7235cc255",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-block-operations-drafts-v1.json",
+      "sha256": "588869eab20db7c6a15613ab68b42aa4db1ca3338529a3adb33444499d044bd2",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-block-former-drafts-v1.json",
+      "sha256": "dd30c26cd4afaa6044f71b0ead8d1536c0cbf068cf23a0adcc4267e9d9efc344",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-former-batch-drafts-v1.json",
+      "sha256": "bf03bf94e627e10f78397ab386168378a6c26103f12ea0e95a1a3efbe96a4171",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-former-install-drafts-v1.json",
+      "sha256": "88b5311231557119d1d48b73495284c41ad1372668146719b1cfaafcc710bbee",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-field-sorts-drafts-v1.json",
+      "sha256": "e063e3dc1cb97927068ac80c9a2736c171d89cb0ac8ff67f6e1ea1726ffbb6b5",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-constructor-drafts-v1.json",
+      "sha256": "de5a3b341b38bd4ef28afb9e0be60a33757899b384d9fe00e37acc1e8f9accf2",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-block-prefix-drafts-v1.json",
+      "sha256": "a1cdc387e07d5ab7f5c4ef239ffbab1460b1a949ffd30a2e28fe0433e86b25ca",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-classes-drafts-v1.json",
+      "sha256": "c24174239f426eac1194a32608697eefb1ef28d50f860d879f53581535c51c61",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-index-sorts-drafts-v1.json",
+      "sha256": "15bcbca9cf8302544d54faed24616e526228a3c2a32a2e45ba225b9b7558690c",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-nest-machine-drafts-v1.json",
+      "sha256": "efe43ff4fc2aff927266aafeaf5a08e9c74f11b966c7674170e2698e54e71fe8",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-nest-core-monotone-drafts-v1.json",
+      "sha256": "f6101b5bedf9543c57b925309fb92f480a82fb306cc37cfa7302588468208366",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-nest-fields-drafts-v1.json",
+      "sha256": "0fc258502f27535fe8edaed1bf4b486a649ef10450d8c0a1204bc2912d93c0e7",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-nest-constructors-drafts-v1.json",
+      "sha256": "f5037b76989ad35ba706436fd75fe59dfe82c561be4c3d45cd6a0c7131b79b02",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-nest-containers-drafts-v1.json",
+      "sha256": "1b262212f1a862b45d8763a2963572afa86219b6af2b698c4b832b6187ac83d8",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-nest-walk-drafts-v1.json",
+      "sha256": "5a7879df4b9327d31a2dcfd91a80dd82dc09a0688f54f7c8bc8c8b9951ed2ea9",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-nest-roots-drafts-v1.json",
+      "sha256": "a1debbc6eedd934fbb014afcef9aaa53e56e6caee0835c9860b0ae8653ae14de",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-abs-sorts-drafts-v1.json",
+      "sha256": "0eab7506dfd900a7130e20b352cdff64ef79da4f34a37127ef7b9baf6d954fda",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-block-positivity-drafts-v1.json",
+      "sha256": "429115ed05ab8ec9587efb9df349da0b04edfe79436102bbbd75387d570f6fa8",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-block-pass-drafts-v1.json",
+      "sha256": "fcb34ec1000b9bee93c4a91ff9e3ea694d40e16b80380f1c2b421174cd4f0c36",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-tail-entry-drafts-v1.json",
+      "sha256": "94194f8e83c5665487956f59f7e81a21c6fb8ebef5b8754b3ab229b2682481d5",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-rule-checks-drafts-v1.json",
+      "sha256": "3c7bd07b14852f998617ebadb372ead108c7ea3c6169667c2c86ec59106e7c3d",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-rec-types-drafts-v1.json",
+      "sha256": "eb1ff647f02c36a77e0f61fae87e0fd27d017fec6a57f31e8499a3157ce7f404",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-rule-overlay-drafts-v1.json",
+      "sha256": "e61b3770958b842cfa9b57eeddfe23e15e0dfff42ef8a91d59ad741f6dee175e",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-target-params-drafts-v1.json",
+      "sha256": "5f26b9b9122356a210a507f42eb4e056d46dc11f35d50a28e9b9b5d0dd36e33f",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-class-nfs-drafts-v1.json",
+      "sha256": "b32f5373ca222a7041484e7d1cd80e44137834c3547b6316a424ab875925ecdf",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-class-fields-drafts-v1.json",
+      "sha256": "9aa11193fa0d2e3e34cc6c46820958e2fd4b917658537106dab5c39c6ae211db",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-class-ctors-drafts-v1.json",
+      "sha256": "24d69691721e153c943233a57d729cd99707ab0f2ea1a1b195536f5a5a26ec03",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-gen-rec-drafts-v1.json",
+      "sha256": "154de09b43526ce8095a0bb74b7f63a06b33512f4ff1f4acd698590a11781cf1",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-pass-generator-drafts-v1.json",
+      "sha256": "02e57bd23e2c733ccb3eb82a3c5c35834de77c68919bdc32ba65152fb96a2664",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-store-walk-drafts-v1.json",
+      "sha256": "bb4f6ecf99b6d1d0cd7928eb37c89b30e494616da2935c3acbc1b126e769df4e",
+      "source_count": 3,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-tables-drafts-v1.json",
+      "sha256": "680048835d9c209ef7fbead51cc28ed647735c47be617e06408bbe911eee0350",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-block-tail-drafts-v1.json",
+      "sha256": "c6017dc797c137bd9e0e2a91787a5a18f44089ea6dfcc8469692aa9774e5b2ea",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-decl-dispatch-drafts-v1.json",
+      "sha256": "4f1e1e261f9daaa576d65941ece397e9a5b413d44203fd4bbe2a8a160ba19344",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-install-step-drafts-v1.json",
+      "sha256": "9f380dee96feebdaedcdb03cbfcd94a11d2d799030f502c7db3ff7f767429485",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-fresh-formers-drafts-v1.json",
+      "sha256": "3f44fe5e2bfb4b2df1dec0479072f5a880dc365777f9a5fee44db95535a88516",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-fresh-constructors-drafts-v1.json",
+      "sha256": "91b592a2f51507cf2f25d75b9f2404cdf595f9d81ca1d91fb670908ffe5c91dd",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-fresh-block-drafts-v1.json",
+      "sha256": "7b91a493d4554db434517a84fe7f2221eaafe2307fbe99e53ee08719d35aff41",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-production-run-drafts-v1.json",
+      "sha256": "dd24b25b787e1e6bba8e17f3fc2a6f9b6615168d6153d0214a07482ab638467b",
+      "source_count": 3,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-bytes-drafts-v1.json",
+      "sha256": "c6c39f9e7b171fec4b184697abebc654dd5aeff519d8f032aaef6667503f32f2",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-result-collection-drafts-v1.json",
+      "sha256": "c8b2407da2b91d0b61829d4914527f463b866271fd9e7cbf275e6cb57213709f",
+      "source_count": 3,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-indexed-frozen-commit-drafts-v1.json",
+      "sha256": "613c3ccffd6179f6e3949040c73db628c465435f13f97734b6b9ab0c1687d8ee",
+      "source_count": 4,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-separable-twins-drafts-v1.json",
+      "sha256": "3cf02e9283d59397ca9a2e939d292fe7b1edfe9314ef8928957b87fc64a43539",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-knot-congruence-drafts-v1.json",
+      "sha256": "9b27f058eb827c2f81fb614b1b1634d6989f963befb5c9e222892545c70b9eec",
+      "source_count": 3,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-declaration-twins-drafts-v1.json",
+      "sha256": "154bc02ce856eb362090a62d2bb4f7fea00bf763705d529c1b3f7f993293f2ff",
+      "source_count": 3,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-native-twins-drafts-v1.json",
+      "sha256": "bf85cbbe33e5d7e8938482bec9268d7b430548dfc15d266f171b8dbc66a9fa15",
+      "source_count": 3,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-indexed-class-repair-drafts-v1.json",
+      "sha256": "0877dd439abb9e4ededbb46abd7e686446699554ab0dd6b38cf99370d76e62ec",
+      "source_count": 3,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-indexed-production-drafts-v1.json",
+      "sha256": "ea75d2db0e2c1cc9a02d792615b4cbee61948940c699b84c3f2c3d21664fb7b8",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-prefix-congruence-drafts-v1.json",
+      "sha256": "f96e5674426a08717129826d98a5ca2e7b1349d4f543a329abb1f4cb87cc3939",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-positivity-pass-twins-drafts-v1.json",
+      "sha256": "b2ac57f6635ba78427969e36b9849b881668f00e2f2ef0d40d5a506587c35085",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-tail-dispatch-twins-drafts-v1.json",
+      "sha256": "1033dc5b3d10cfd794f4e52de264809a59399cce678eb6d3f0e169e810557f25",
+      "source_count": 4,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-worker-commit-drafts-v1.json",
+      "sha256": "b43a0b9813637529cfe0688a654c75b70c8303670ee1951f6f216a9eb96bf31c",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-committed-trace-drafts-v1.json",
+      "sha256": "3fea849390f581067276a16e7c6f2c3bcb36b439693554c05b061ea476a9da46",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-publication-control-drafts-v1.json",
+      "sha256": "8081f65459d615da5bb27ad27148a8dfc7fee3a3e9f54c263dfa5e2217ed9251",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-promise-primitives-drafts-v1.json",
+      "sha256": "4eadd80cda5a7d54631b36c0fdf96b92814e5b95be59fffee66200527e335603",
+      "source_count": 3,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-joint-publication-drafts-v1.json",
+      "sha256": "196e6bdaeb7c12263b261ffc127a8296cc185980e7a7aa4101b32306b2d6ff7c",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-promise-cached-reads-drafts-v1.json",
+      "sha256": "8add97013954df357fa610856a12d420c44d6355316b6fe5a41b53ca86e1ef5d",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-promise-state-composition-drafts-v1.json",
+      "sha256": "f571ace9b5c4ac2935f0fb82dbd1a0312a060c6727843804150312937f7c7392",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-promise-core-spine-drafts-v1.json",
+      "sha256": "1f1bec52a8672a4c4d7df61334b6ada0ab5a91f5acf72b76a62491182a98440a",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-promise-projection-reads-drafts-v1.json",
+      "sha256": "17fe735ada0b49c87b337befde3a0c4de57c024c2f9694e973e5c88d0f213e05",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    }
+  ],
+  "audit_script": {
+    "path": "/tmp/conleche-audit-promise-iota-firing.py",
+    "sha256": "da708bd78b344a684ab4da873a573dcf6e97858e58524bb052dc2a8f3561697b",
+    "text": "from pathlib import Path\nimport ast, hashlib, json, re\n\nroot = Path('/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port')\nbase = root / 'hol-light'\nlogs = root / 'verification/logs'\nnames = ['source_actual_promise_iota_firing']\nfiles = [base / (n + '.ml') for n in names]\nsha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()\naudit_source = Path('/tmp/conleche-audit-anyfuel-block.py')\ntree = ast.parse(audit_source.read_text())\nexec(compile(ast.Module(body=[x for x in tree.body if isinstance(x, ast.FunctionDef)\n    and x.name in ['arity', 'applications', 'lexical']], type_ignores=[]),\n    'source-audit-functions', 'exec'))\nmodules, providers, statements = {}, {}, {}\nfor path in base.glob('*.ml'):\n    source = path.read_text()\n    module = path.stem[0].upper() + path.stem[1:]\n    modules[module] = set(re.findall(r'(?m)^let(?:\\s+rec)?\\s+(\\w+)', source))\n    for name in modules[module]:\n        providers.setdefault(name, []).append(module)\n    for match in re.finditer(r'(?m)^let ((?:SOURCE|UC)_\\w+) = prove\\s*\\(\\s*`([^`]*)`', source):\n        statements[match[1]] = match[2]\n\nissues, sources, exports, arities, graph = [], [], [], [], {}\nfor path in files:\n    source = path.read_text()\n    code = re.sub(r'\\(\\*[\\s\\S]*?\\*\\)', '', source)\n    module = path.stem[0].upper() + path.stem[1:]\n    opens = re.findall(r'(?m)^open (\\w+);;', code)\n    for opened in opens:\n        if opened not in modules:\n            issues.append([path.name, 'missing module source', opened])\n    have = modules[module].copy()\n    for opened in opens:\n        have |= modules.get(opened, set())\n    for name in set(re.findall(r'\\b(?:SOURCE|UC)_[A-Z0-9_]+\\b', code)) - have:\n        issues.append([path.name, 'missing direct theorem import', name, providers.get(name, [])])\n    try:\n        lexical(source)\n    except Exception:\n        issues.append([path.name, 'lexical delimiter/quote error'])\n    if any(ord(c) < 32 and c != '\\n' for c in source):\n        issues.append([path.name, 'unexpected control character'])\n    for bad in [r'\\bnew_axiom\\b', r'\\bmk_thm\\b', r'\\bCHEAT_TAC\\b',\n                r'\\bsource_checkFuel\\b', r'\\bsource_core\\b']:\n        if re.search(bad, code):\n            issues.append([path.name, 'forbidden shortcut', bad])\n    own = re.findall(r'(?m)^let ((?:SOURCE|UC)_[A-Z0-9_]+) = prove', code)\n    exports += own\n    for name, count, args in applications(source):\n        if name in statements:\n            bound = len(arity(statements[name]))\n            arities.append({'file': path.name, 'target': name, 'arguments': count,\n                            'leading_quantifiers': bound})\n            if count > bound:\n                issues.append([path.name, 'explicit arity exceeds quantifiers', name, count, bound])\n    sources.append({'path': str(path.relative_to(root)), 'sha256': sha(path),\n                    'text': source, 'exports': own, 'opens': opens})\n    graph[module] = [m for m in opens if m[0].lower() + m[1:] in names]\n\nseen, pending, order = set(), set(), []\ndef visit(module):\n    assert module not in pending, ('cycle', module)\n    if module in seen:\n        return\n    pending.add(module)\n    for dep in graph[module]:\n        visit(dep)\n    pending.remove(module)\n    seen.add(module)\n    order.append(module)\nfor module in graph:\n    visit(module)\n\nold = json.loads((logs / 'hol-parser-anyfuel-indexed-source-handoff-v1.json').read_text())\npreserved, count = [], 0\nfor entry in old['archives']:\n    archive = logs / entry['archive']\n    assert sha(archive) == entry['sha256']\n    data = json.loads(archive.read_text())\n    for row in data['sources']:\n        assert sha(root / row['path']) == row['sha256'], row['path']\n    count += len(data['sources'])\n    preserved.append({'path': str(archive.relative_to(root)), 'sha256': sha(archive),\n                      'source_count': len(data['sources']), 'all_live_sources_unchanged': True})\nassert count == 244\nnew_archive = logs / 'hol-parser-cached-fresh-chain-drafts-v1.json'\nassert sha(new_archive) == 'e7f9a39585ecacf921dfe0fb3076fe7d18ea9b63a906d3b0a44dd5ad6d3934c1'\nnew_prior = json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(new_prior['sources'])\nassert count == 253\npreserved.append({'path': str(new_archive.relative_to(root)), 'sha256': sha(new_archive), 'source_count': 9, 'all_live_sources_unchanged': True})\nextra_archive = logs / 'hol-parser-cached-installer-guards-drafts-v1.json'\nassert sha(extra_archive) == 'c2c085c25eccb4bc0b0eaefee869757ff1bcbab0df144f70497a625cde51bb48'\nextra_prior = json.loads(extra_archive.read_text())\nfor row in extra_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(extra_prior['sources'])\nassert count == 263\npreserved.append({'path': str(extra_archive.relative_to(root)), 'sha256': sha(extra_archive), 'source_count': 10, 'all_live_sources_unchanged': True})\nmemo_archive = logs / 'hol-parser-cached-memo-depth-drafts-v1.json'\nassert sha(memo_archive) == '7b498a6e6fd1c8f6fe85006942a906598756b6c7a770488593df6273a487a402'\nmemo_prior = json.loads(memo_archive.read_text())\nfor row in memo_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(memo_prior['sources'])\nassert count == 268\npreserved.append({'path': str(memo_archive.relative_to(root)), 'sha256': sha(memo_archive), 'source_count': 5, 'all_live_sources_unchanged': True})\nfuel_archive = logs / 'hol-parser-fuel-monotonicity-drafts-v1.json'\nassert sha(fuel_archive) == '272d5c1a548af88b6dff0214b0fcefd40ba7861a1beb45dd895cc1100d562ae0'\nfuel_prior = json.loads(fuel_archive.read_text())\nfor row in fuel_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(fuel_prior['sources'])\nassert count == 278\npreserved.append({'path': str(fuel_archive.relative_to(root)), 'sha256': sha(fuel_archive), 'source_count': 10, 'all_live_sources_unchanged': True})\nbody_archive = logs / 'hol-parser-cached-bodies-production-drafts-v1.json'\nassert sha(body_archive) == 'ef41b4a77f1063ec778e1becee3fbb4f472108ce1b25440b2d617c1ddba02bc1'\nbody_prior=json.loads(body_archive.read_text())\nfor row in body_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(body_prior['sources']);assert count==290\npreserved.append({'path':str(body_archive.relative_to(root)),'sha256':sha(body_archive),'source_count':12,'all_live_sources_unchanged':True})\nleaves_archive=logs/'hol-parser-cached-bulk-leaves-drafts-v1.json'\nassert sha(leaves_archive)=='94e17968ef7b818835089699be0b9dc2290a40da2ea92eecd6b80e1f3d5f42cc'\nleaves_prior=json.loads(leaves_archive.read_text())\nfor row in leaves_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(leaves_prior['sources']);assert count==293\npreserved.append({'path':str(leaves_archive.relative_to(root)),'sha256':sha(leaves_archive),'source_count':3,'all_live_sources_unchanged':True})\nloops_archive=logs/'hol-parser-cached-bulk-loops-drafts-v1.json'\nassert sha(loops_archive)=='72f5d5f755c931cc6ad53b44bf8977859bc27eed4528b67c717fe013d4542bca'\nloops_prior=json.loads(loops_archive.read_text())\nfor row in loops_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(loops_prior['sources']);assert count==295\npreserved.append({'path':str(loops_archive.relative_to(root)),'sha256':sha(loops_archive),'source_count':2,'all_live_sources_unchanged':True})\nspine_archive=logs/'hol-parser-spine-chained-drafts-v1.json'\nassert sha(spine_archive)=='6ef2fc651f71a050181d4f7e61cb2df3c88c3832d62c7b9f88fc3f2eb5a809b3'\nspine_prior=json.loads(spine_archive.read_text())\nfor row in spine_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(spine_prior['sources']);assert count==297\npreserved.append({'path':str(spine_archive.relative_to(root)),'sha256':sha(spine_archive),'source_count':2,'all_live_sources_unchanged':True})\nbinder_archive=logs/'hol-parser-binder-chained-drafts-v1.json'\nassert sha(binder_archive)=='222880587212065a8324577f4970205a377940bcbec8eea630484932d083e687'\nbinder_prior=json.loads(binder_archive.read_text())\nfor row in binder_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(binder_prior['sources']);assert count==299\npreserved.append({'path':str(binder_archive.relative_to(root)),'sha256':sha(binder_archive),'source_count':2,'all_live_sources_unchanged':True})\ninference_archive=logs/'hol-parser-cached-inference-drafts-v1.json'\nassert sha(inference_archive)=='004da1fb5c2f2dd38f4d856cccd48f008c47155bcfaed507684e855549ff3ea6'\ninference_prior=json.loads(inference_archive.read_text())\nfor row in inference_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(inference_prior['sources']);assert count==300\npreserved.append({'path':str(inference_archive.relative_to(root)),'sha256':sha(inference_archive),'source_count':1,'all_live_sources_unchanged':True})\nwhnf_archive=logs/'hol-parser-cached-whnf-drafts-v1.json'\nassert sha(whnf_archive)=='a1e36d7e9e72cd2e3c12021eebaf58273607b3fba2f310021845f15acc8c30f0'\nwhnf_prior=json.loads(whnf_archive.read_text())\nfor row in whnf_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(whnf_prior['sources']);assert count==302\npreserved.append({'path':str(whnf_archive.relative_to(root)),'sha256':sha(whnf_archive),'source_count':2,'all_live_sources_unchanged':True})\ninst_archive=logs/'hol-parser-cached-inst-beta-drafts-v1.json'\nassert sha(inst_archive)=='749840c32a875e37e23342a0cc2dc87807fba5fbd80cc903c52b5c511e426f5f'\ninst_prior=json.loads(inst_archive.read_text())\nfor row in inst_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(inst_prior['sources']);assert count==304\npreserved.append({'path':str(inst_archive.relative_to(root)),'sha256':sha(inst_archive),'source_count':2,'all_live_sources_unchanged':True})\nbeta_archive=logs/'hol-parser-beta-core-drafts-v1.json'\nassert sha(beta_archive)=='6be8143d8c8c63cc5127b3861f20d768d4174e9d2c7cbb36b3acf0a0fa144720'\nbeta_prior=json.loads(beta_archive.read_text())\nfor row in beta_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(beta_prior['sources']);assert count==305\npreserved.append({'path':str(beta_archive.relative_to(root)),'sha256':sha(beta_archive),'source_count':1,'all_live_sources_unchanged':True})\nprojection_archive=logs/'hol-parser-cached-projection-iota-drafts-v1.json'\nassert sha(projection_archive)=='9eeb36a9d7884fc8a7e5fb0b54d39fb0365b9b02c993174ea8b6390e78791436'\nprojection_prior=json.loads(projection_archive.read_text())\nfor row in projection_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(projection_prior['sources']);assert count==308\npreserved.append({'path':str(projection_archive.relative_to(root)),'sha256':sha(projection_archive),'source_count':3,'all_live_sources_unchanged':True})\nfire_archive=logs/'hol-parser-cached-iota-fire-drafts-v1.json'\nassert sha(fire_archive)=='c2b72764123d969db63ccb51cad4627658b9e6e02483d8824a4202805a6e9763'\nfire_prior=json.loads(fire_archive.read_text())\nfor row in fire_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(fire_prior['sources']);assert count==311\npreserved.append({'path':str(fire_archive.relative_to(root)),'sha256':sha(fire_archive),'source_count':3,'all_live_sources_unchanged':True})\nmajor_archive=logs/'hol-parser-cached-major-iota-drafts-v1.json'\nassert sha(major_archive)=='07a4c95447f3fd49e9afd68880d7ff54e007f1d0b2b98f737ae436472c2b4a5c'\nmajor_prior=json.loads(major_archive.read_text())\nfor row in major_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(major_prior['sources']);assert count==315\npreserved.append({'path':str(major_archive.relative_to(root)),'sha256':sha(major_archive),'source_count':4,'all_live_sources_unchanged':True})\ncore_archive=logs/'hol-parser-cached-core-loop-drafts-v1.json'\nassert sha(core_archive)=='e4a014e8af244153281b8fdb0b78d05818d81654bf44c48201d4ecb04a5279ad'\ncore_prior=json.loads(core_archive.read_text())\nfor row in core_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(core_prior['sources']);assert count==317\npreserved.append({'path':str(core_archive.relative_to(root)),'sha256':sha(core_archive),'source_count':2,'all_live_sources_unchanged':True})\nequality_archive=logs/'hol-parser-cached-equality-dispatch-drafts-v1.json'\nassert sha(equality_archive)=='abc242523c50e5af8c9069415b3cd1eb0e68191d4b30db32a8695d03af817b0e'\nequality_prior=json.loads(equality_archive.read_text())\nfor row in equality_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(equality_prior['sources']);assert count==320\npreserved.append({'path':str(equality_archive.relative_to(root)),'sha256':sha(equality_archive),'source_count':3,'all_live_sources_unchanged':True})\nloops_archive=logs/'hol-parser-cached-delta-loops-drafts-v1.json'\nassert sha(loops_archive)=='9eb0e3cdccbd66d44538ff2834492614d45b95a004e1b70fc831f50843f013f4'\nloops_prior=json.loads(loops_archive.read_text())\nfor row in loops_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(loops_prior['sources']);assert count==321\npreserved.append({'path':str(loops_archive.relative_to(root)),'sha256':sha(loops_archive),'source_count':1,'all_live_sources_unchanged':True})\neta_archive=logs/'hol-parser-cached-eta-equality-drafts-v1.json'\nassert sha(eta_archive)=='15ef80b11d53400a2ab301dd1af246501b80ce3b7fce9814b999967127e2528f'\neta_prior=json.loads(eta_archive.read_text())\nfor row in eta_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(eta_prior['sources']);assert count==323\npreserved.append({'path':str(eta_archive.relative_to(root)),'sha256':sha(eta_archive),'source_count':2,'all_live_sources_unchanged':True})\nprop_archive=logs/'hol-parser-cached-proposition-equality-drafts-v1.json'\nassert sha(prop_archive)=='07bcc925874ba016c0103071b14dcc8f4659f08fb5019fa0fc4bd0d27609d597'\nprop_prior=json.loads(prop_archive.read_text())\nfor row in prop_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(prop_prior['sources']);assert count==325\npreserved.append({'path':str(prop_archive.relative_to(root)),'sha256':sha(prop_archive),'source_count':2,'all_live_sources_unchanged':True})\nknot_archive=logs/'hol-parser-actual-cached-knot-drafts-v1.json'\nassert sha(knot_archive)=='9f856a06d66cf64487928fc894a4382f3f2d72101fc3cc21dbdb923582327650'\nknot_prior=json.loads(knot_archive.read_text())\nfor row in knot_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(knot_prior['sources']);assert count==327\npreserved.append({'path':str(knot_archive.relative_to(root)),'sha256':sha(knot_archive),'source_count':2,'all_live_sources_unchanged':True})\npending_archive=logs/'hol-parser-actual-cached-pending-drafts-v1.json'\nassert sha(pending_archive)=='91d1d5ae48e1fe92834e40457ff7a16247b6890555b49e107b718fbb20c082db'\npending_prior=json.loads(pending_archive.read_text())\nfor row in pending_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(pending_prior['sources']);assert count==329\npreserved.append({'path':str(pending_archive.relative_to(root)),'sha256':sha(pending_archive),'source_count':2,'all_live_sources_unchanged':True})\ndecl_archive=logs/'hol-parser-actual-cached-decl-common-drafts-v1.json'\nassert sha(decl_archive)=='3d13daf98db49bec3f3e0c275dda8a849cf186924f8c17265711e3873443fd54'\ndecl_prior=json.loads(decl_archive.read_text())\nfor row in decl_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(decl_prior['sources']);assert count==331\npreserved.append({'path':str(decl_archive.relative_to(root)),'sha256':sha(decl_archive),'source_count':2,'all_live_sources_unchanged':True})\nbasis_archive=logs/'hol-parser-actual-cached-basis-quotient-drafts-v1.json'\nassert sha(basis_archive)=='769ac02e6a4c10a113713a0f4ca7da05253e0fdcdff4f7acd355eabcf5229859'\nbasis_prior=json.loads(basis_archive.read_text())\nfor row in basis_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(basis_prior['sources']);assert count==332\npreserved.append({'path':str(basis_archive.relative_to(root)),'sha256':sha(basis_archive),'source_count':1,'all_live_sources_unchanged':True})\nreduce_archive=logs/'hol-parser-actual-cached-reduce-drafts-v1.json'\nassert sha(reduce_archive)=='9afcbce853a2cd309043cd2d041654eb34ed6425af27a415c0835aee6a85e2b4'\nreduce_prior=json.loads(reduce_archive.read_text())\nfor row in reduce_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(reduce_prior['sources']);assert count==333\npreserved.append({'path':str(reduce_archive.relative_to(root)),'sha256':sha(reduce_archive),'source_count':1,'all_live_sources_unchanged':True})\nnat_archive=logs/'hol-parser-actual-cached-nat-equations-drafts-v1.json'\nassert sha(nat_archive)=='fd5c7d6fd87435dc4396945c852a3d21728bd3dea887f264bae5de182558ffae'\nnat_prior=json.loads(nat_archive.read_text())\nfor row in nat_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(nat_prior['sources']);assert count==334\npreserved.append({'path':str(nat_archive.relative_to(root)),'sha256':sha(nat_archive),'source_count':1,'all_live_sources_unchanged':True})\nwf_archive=logs/'hol-parser-actual-cached-wf-types-drafts-v1.json'\nassert sha(wf_archive)=='1e6945a735cca571b94a3fd04780cb0a13ad21ec93bd9c3b2302f139574e18ef'\nwf_prior=json.loads(wf_archive.read_text())\nfor row in wf_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(wf_prior['sources']);assert count==335\npreserved.append({'path':str(wf_archive.relative_to(root)),'sha256':sha(wf_archive),'source_count':1,'all_live_sources_unchanged':True})\ncerts_archive=logs/'hol-parser-actual-cached-wf-certificates-drafts-v1.json'\nassert sha(certs_archive)=='189075a3b3031977b3e62dae11b74661e2961e90aa4907a9a1b83ed0fe62b6ae'\ncerts_prior=json.loads(certs_archive.read_text())\nfor row in certs_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(certs_prior['sources']);assert count==336\npreserved.append({'path':str(certs_archive.relative_to(root)),'sha256':sha(certs_archive),'source_count':1,'all_live_sources_unchanged':True})\nvariants_archive=logs/'hol-parser-actual-cached-wf-variants-drafts-v1.json'\nassert sha(variants_archive)=='699902e23d989bc4338763a0aaf61d0f37d8f3e8dbd36d4c7c85bdbbbd9521bd'\nvariants_prior=json.loads(variants_archive.read_text())\nfor row in variants_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(variants_prior['sources']);assert count==337\npreserved.append({'path':str(variants_archive.relative_to(root)),'sha256':sha(variants_archive),'source_count':1,'all_live_sources_unchanged':True})\nnative_archive=logs/'hol-parser-actual-cached-native-definition-drafts-v1.json'\nassert sha(native_archive)=='11557c83e8edd5eead4810bdb8126dfd0006477976e717a6816cbcf7235cc255'\nnative_prior=json.loads(native_archive.read_text())\nfor row in native_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(native_prior['sources']);assert count==338\npreserved.append({'path':str(native_archive.relative_to(root)),'sha256':sha(native_archive),'source_count':1,'all_live_sources_unchanged':True})\nblock_ops_archive=logs/'hol-parser-actual-cached-block-operations-drafts-v1.json'\nassert sha(block_ops_archive)=='588869eab20db7c6a15613ab68b42aa4db1ca3338529a3adb33444499d044bd2'\nblock_ops_prior=json.loads(block_ops_archive.read_text())\nfor row in block_ops_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(block_ops_prior['sources']);assert count==340\npreserved.append({'path':str(block_ops_archive.relative_to(root)),'sha256':sha(block_ops_archive),'source_count':2,'all_live_sources_unchanged':True})\nformer_archive=logs/'hol-parser-actual-cached-block-former-drafts-v1.json'\nassert sha(former_archive)=='dd30c26cd4afaa6044f71b0ead8d1536c0cbf068cf23a0adcc4267e9d9efc344'\nformer_prior=json.loads(former_archive.read_text())\nfor row in former_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(former_prior['sources']);assert count==341\npreserved.append({'path':str(former_archive.relative_to(root)),'sha256':sha(former_archive),'source_count':1,'all_live_sources_unchanged':True})\nbatch_archive=logs/'hol-parser-actual-cached-former-batch-drafts-v1.json'\nassert sha(batch_archive)=='bf03bf94e627e10f78397ab386168378a6c26103f12ea0e95a1a3efbe96a4171'\nbatch_prior=json.loads(batch_archive.read_text())\nfor row in batch_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(batch_prior['sources']);assert count==342\npreserved.append({'path':str(batch_archive.relative_to(root)),'sha256':sha(batch_archive),'source_count':1,'all_live_sources_unchanged':True})\ninstall_archive=logs/'hol-parser-actual-cached-former-install-drafts-v1.json'\nassert sha(install_archive)=='88b5311231557119d1d48b73495284c41ad1372668146719b1cfaafcc710bbee'\ninstall_prior=json.loads(install_archive.read_text())\nfor row in install_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(install_prior['sources']);assert count==343\npreserved.append({'path':str(install_archive.relative_to(root)),'sha256':sha(install_archive),'source_count':1,'all_live_sources_unchanged':True})\nfields_archive=logs/'hol-parser-actual-cached-field-sorts-drafts-v1.json'\nassert sha(fields_archive)=='e063e3dc1cb97927068ac80c9a2736c171d89cb0ac8ff67f6e1ea1726ffbb6b5'\nfields_prior=json.loads(fields_archive.read_text())\nfor row in fields_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(fields_prior['sources']);assert count==344\npreserved.append({'path':str(fields_archive.relative_to(root)),'sha256':sha(fields_archive),'source_count':1,'all_live_sources_unchanged':True})\nctor_archive=logs/'hol-parser-actual-cached-constructor-drafts-v1.json'\nassert sha(ctor_archive)=='de5a3b341b38bd4ef28afb9e0be60a33757899b384d9fe00e37acc1e8f9accf2'\nctor_prior=json.loads(ctor_archive.read_text())\nfor row in ctor_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(ctor_prior['sources']);assert count==345\npreserved.append({'path':str(ctor_archive.relative_to(root)),'sha256':sha(ctor_archive),'source_count':1,'all_live_sources_unchanged':True})\nprefix_archive=logs/'hol-parser-actual-cached-block-prefix-drafts-v1.json'\nassert sha(prefix_archive)=='a1cdc387e07d5ab7f5c4ef239ffbab1460b1a949ffd30a2e28fe0433e86b25ca'\nprefix_prior=json.loads(prefix_archive.read_text())\nfor row in prefix_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(prefix_prior['sources']);assert count==346\npreserved.append({'path':str(prefix_archive.relative_to(root)),'sha256':sha(prefix_archive),'source_count':1,'all_live_sources_unchanged':True})\nclasses_archive=logs/'hol-parser-actual-cached-classes-drafts-v1.json'\nassert sha(classes_archive)=='c24174239f426eac1194a32608697eefb1ef28d50f860d879f53581535c51c61'\nclasses_prior=json.loads(classes_archive.read_text())\nfor row in classes_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(classes_prior['sources']);assert count==347\npreserved.append({'path':str(classes_archive.relative_to(root)),'sha256':sha(classes_archive),'source_count':1,'all_live_sources_unchanged':True})\nindex_archive=logs/'hol-parser-actual-cached-index-sorts-drafts-v1.json'\nassert sha(index_archive)=='15bcbca9cf8302544d54faed24616e526228a3c2a32a2e45ba225b9b7558690c'\nindex_prior=json.loads(index_archive.read_text())\nfor row in index_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(index_prior['sources']);assert count==348\npreserved.append({'path':str(index_archive.relative_to(root)),'sha256':sha(index_archive),'source_count':1,'all_live_sources_unchanged':True})\nnest_archive=logs/'hol-parser-actual-cached-nest-machine-drafts-v1.json'\nassert sha(nest_archive)=='efe43ff4fc2aff927266aafeaf5a08e9c74f11b966c7674170e2698e54e71fe8'\nnest_prior=json.loads(nest_archive.read_text())\nfor row in nest_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(nest_prior['sources']);assert count==349\npreserved.append({'path':str(nest_archive.relative_to(root)),'sha256':sha(nest_archive),'source_count':1,'all_live_sources_unchanged':True})\nmono_archive=logs/'hol-parser-actual-nest-core-monotone-drafts-v1.json'\nassert sha(mono_archive)=='f6101b5bedf9543c57b925309fb92f480a82fb306cc37cfa7302588468208366'\nmono_prior=json.loads(mono_archive.read_text())\nfor row in mono_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(mono_prior['sources']);assert count==350\npreserved.append({'path':str(mono_archive.relative_to(root)),'sha256':sha(mono_archive),'source_count':1,'all_live_sources_unchanged':True})\nfield_archive=logs/'hol-parser-actual-cached-nest-fields-drafts-v1.json'\nassert sha(field_archive)=='0fc258502f27535fe8edaed1bf4b486a649ef10450d8c0a1204bc2912d93c0e7'\nfield_prior=json.loads(field_archive.read_text())\nfor row in field_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(field_prior['sources']);assert count==351\npreserved.append({'path':str(field_archive.relative_to(root)),'sha256':sha(field_archive),'source_count':1,'all_live_sources_unchanged':True})\nctor_archive=logs/'hol-parser-actual-cached-nest-constructors-drafts-v1.json'\nassert sha(ctor_archive)=='f5037b76989ad35ba706436fd75fe59dfe82c561be4c3d45cd6a0c7131b79b02'\nctor_prior=json.loads(ctor_archive.read_text())\nfor row in ctor_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(ctor_prior['sources']);assert count==352\npreserved.append({'path':str(ctor_archive.relative_to(root)),'sha256':sha(ctor_archive),'source_count':1,'all_live_sources_unchanged':True})\ncont_archive=logs/'hol-parser-actual-cached-nest-containers-drafts-v1.json'\nassert sha(cont_archive)=='1b262212f1a862b45d8763a2963572afa86219b6af2b698c4b832b6187ac83d8'\ncont_prior=json.loads(cont_archive.read_text())\nfor row in cont_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(cont_prior['sources']);assert count==353\npreserved.append({'path':str(cont_archive.relative_to(root)),'sha256':sha(cont_archive),'source_count':1,'all_live_sources_unchanged':True})\nwalk_archive=logs/'hol-parser-actual-cached-nest-walk-drafts-v1.json'\nassert sha(walk_archive)=='5a7879df4b9327d31a2dcfd91a80dd82dc09a0688f54f7c8bc8c8b9951ed2ea9'\nwalk_prior=json.loads(walk_archive.read_text())\nfor row in walk_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(walk_prior['sources']);assert count==354\npreserved.append({'path':str(walk_archive.relative_to(root)),'sha256':sha(walk_archive),'source_count':1,'all_live_sources_unchanged':True})\nroots_archive=logs/'hol-parser-actual-cached-nest-roots-drafts-v1.json'\nassert sha(roots_archive)=='a1debbc6eedd934fbb014afcef9aaa53e56e6caee0835c9860b0ae8653ae14de'\nroots_prior=json.loads(roots_archive.read_text())\nfor row in roots_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(roots_prior['sources']);assert count==355\npreserved.append({'path':str(roots_archive.relative_to(root)),'sha256':sha(roots_archive),'source_count':1,'all_live_sources_unchanged':True})\nsorts_archive=logs/'hol-parser-actual-cached-abs-sorts-drafts-v1.json'\nassert sha(sorts_archive)=='0eab7506dfd900a7130e20b352cdff64ef79da4f34a37127ef7b9baf6d954fda'\nsorts_prior=json.loads(sorts_archive.read_text())\nfor row in sorts_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(sorts_prior['sources']);assert count==356\npreserved.append({'path':str(sorts_archive.relative_to(root)),'sha256':sha(sorts_archive),'source_count':1,'all_live_sources_unchanged':True})\npos_archive=logs/'hol-parser-actual-cached-block-positivity-drafts-v1.json'\nassert sha(pos_archive)=='429115ed05ab8ec9587efb9df349da0b04edfe79436102bbbd75387d570f6fa8'\npos_prior=json.loads(pos_archive.read_text())\nfor row in pos_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(pos_prior['sources']);assert count==357\npreserved.append({'path':str(pos_archive.relative_to(root)),'sha256':sha(pos_archive),'source_count':1,'all_live_sources_unchanged':True})\npass_archive=logs/'hol-parser-actual-cached-block-pass-drafts-v1.json'\nassert sha(pass_archive)=='fcb34ec1000b9bee93c4a91ff9e3ea694d40e16b80380f1c2b421174cd4f0c36'\npass_prior=json.loads(pass_archive.read_text())\nfor row in pass_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(pass_prior['sources']);assert count==358\npreserved.append({'path':str(pass_archive.relative_to(root)),'sha256':sha(pass_archive),'source_count':1,'all_live_sources_unchanged':True})\ntail_archive=logs/'hol-parser-actual-cached-tail-entry-drafts-v1.json'\nassert sha(tail_archive)=='94194f8e83c5665487956f59f7e81a21c6fb8ebef5b8754b3ab229b2682481d5'\ntail_prior=json.loads(tail_archive.read_text())\nfor row in tail_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(tail_prior['sources']);assert count==359\npreserved.append({'path':str(tail_archive.relative_to(root)),'sha256':sha(tail_archive),'source_count':1,'all_live_sources_unchanged':True})\nrules_archive=logs/'hol-parser-actual-cached-rule-checks-drafts-v1.json'\nassert sha(rules_archive)=='3c7bd07b14852f998617ebadb372ead108c7ea3c6169667c2c86ec59106e7c3d'\nrules_prior=json.loads(rules_archive.read_text())\nfor row in rules_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(rules_prior['sources']);assert count==360\npreserved.append({'path':str(rules_archive.relative_to(root)),'sha256':sha(rules_archive),'source_count':1,'all_live_sources_unchanged':True})\ntypes_archive=logs/'hol-parser-actual-cached-rec-types-drafts-v1.json'\nassert sha(types_archive)=='eb1ff647f02c36a77e0f61fae87e0fd27d017fec6a57f31e8499a3157ce7f404'\ntypes_prior=json.loads(types_archive.read_text())\nfor row in types_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(types_prior['sources']);assert count==361\npreserved.append({'path':str(types_archive.relative_to(root)),'sha256':sha(types_archive),'source_count':1,'all_live_sources_unchanged':True})\noverlay_archive=logs/'hol-parser-actual-cached-rule-overlay-drafts-v1.json'\nassert sha(overlay_archive)=='e61b3770958b842cfa9b57eeddfe23e15e0dfff42ef8a91d59ad741f6dee175e'\noverlay_prior=json.loads(overlay_archive.read_text())\nfor row in overlay_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(overlay_prior['sources']);assert count==362\npreserved.append({'path':str(overlay_archive.relative_to(root)),'sha256':sha(overlay_archive),'source_count':1,'all_live_sources_unchanged':True})\nparams_archive=logs/'hol-parser-actual-cached-target-params-drafts-v1.json'\nassert sha(params_archive)=='5f26b9b9122356a210a507f42eb4e056d46dc11f35d50a28e9b9b5d0dd36e33f'\nparams_prior=json.loads(params_archive.read_text())\nfor row in params_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(params_prior['sources']);assert count==363\npreserved.append({'path':str(params_archive.relative_to(root)),'sha256':sha(params_archive),'source_count':1,'all_live_sources_unchanged':True})\nnfs_archive=logs/'hol-parser-actual-cached-class-nfs-drafts-v1.json'\nassert sha(nfs_archive)=='b32f5373ca222a7041484e7d1cd80e44137834c3547b6316a424ab875925ecdf'\nnfs_prior=json.loads(nfs_archive.read_text())\nfor row in nfs_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(nfs_prior['sources']);assert count==364\npreserved.append({'path':str(nfs_archive.relative_to(root)),'sha256':sha(nfs_archive),'source_count':1,'all_live_sources_unchanged':True})\nfields_archive=logs/'hol-parser-actual-cached-class-fields-drafts-v1.json'\nassert sha(fields_archive)=='9aa11193fa0d2e3e34cc6c46820958e2fd4b917658537106dab5c39c6ae211db'\nfields_prior=json.loads(fields_archive.read_text())\nfor row in fields_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(fields_prior['sources']);assert count==365\npreserved.append({'path':str(fields_archive.relative_to(root)),'sha256':sha(fields_archive),'source_count':1,'all_live_sources_unchanged':True})\nctors_archive=logs/'hol-parser-actual-cached-class-ctors-drafts-v1.json'\nassert sha(ctors_archive)=='24d69691721e153c943233a57d729cd99707ab0f2ea1a1b195536f5a5a26ec03'\nctors_prior=json.loads(ctors_archive.read_text())\nfor row in ctors_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(ctors_prior['sources']);assert count==366\npreserved.append({'path':str(ctors_archive.relative_to(root)),'sha256':sha(ctors_archive),'source_count':1,'all_live_sources_unchanged':True})\ngen_archive=logs/'hol-parser-actual-cached-gen-rec-drafts-v1.json'\nassert sha(gen_archive)=='154de09b43526ce8095a0bb74b7f63a06b33512f4ff1f4acd698590a11781cf1'\ngen_prior=json.loads(gen_archive.read_text())\nfor row in gen_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(gen_prior['sources']);assert count==367\npreserved.append({'path':str(gen_archive.relative_to(root)),'sha256':sha(gen_archive),'source_count':1,'all_live_sources_unchanged':True})\npassgen_archive=logs/'hol-parser-actual-cached-pass-generator-drafts-v1.json'\nassert sha(passgen_archive)=='02e57bd23e2c733ccb3eb82a3c5c35834de77c68919bdc32ba65152fb96a2664'\npassgen_prior=json.loads(passgen_archive.read_text())\nfor row in passgen_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(passgen_prior['sources']);assert count==368\npreserved.append({'path':str(passgen_archive.relative_to(root)),'sha256':sha(passgen_archive),'source_count':1,'all_live_sources_unchanged':True})\nwalk_archive=logs/'hol-parser-actual-cached-store-walk-drafts-v1.json'\nassert sha(walk_archive)=='bb4f6ecf99b6d1d0cd7928eb37c89b30e494616da2935c3acbc1b126e769df4e'\nwalk_prior=json.loads(walk_archive.read_text())\nfor row in walk_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(walk_prior['sources']);assert count==371\npreserved.append({'path':str(walk_archive.relative_to(root)),'sha256':sha(walk_archive),'source_count':3,'all_live_sources_unchanged':True})\ntables_archive=logs/'hol-parser-actual-cached-tables-drafts-v1.json'\nassert sha(tables_archive)=='680048835d9c209ef7fbead51cc28ed647735c47be617e06408bbe911eee0350'\ntables_prior=json.loads(tables_archive.read_text())\nfor row in tables_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(tables_prior['sources']);assert count==372\npreserved.append({'path':str(tables_archive.relative_to(root)),'sha256':sha(tables_archive),'source_count':1,'all_live_sources_unchanged':True})\nnew_archive = logs / 'hol-parser-actual-cached-block-tail-drafts-v1.json'\nassert sha(new_archive) == 'c6017dc797c137bd9e0e2a91787a5a18f44089ea6dfcc8469692aa9774e5b2ea'\nnew_prior = json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(new_prior['sources'])\nassert count == 373\npreserved.append({'path': str(new_archive.relative_to(root)), 'sha256': sha(new_archive), 'source_count': 1, 'all_live_sources_unchanged': True})\n\nnew_archive = logs / 'hol-parser-actual-cached-decl-dispatch-drafts-v1.json'\nassert sha(new_archive) == '4f1e1e261f9daaa576d65941ece397e9a5b413d44203fd4bbe2a8a160ba19344'\nnew_prior = json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(new_prior['sources'])\nassert count == 375\npreserved.append({'path': str(new_archive.relative_to(root)), 'sha256': sha(new_archive), 'source_count': 2, 'all_live_sources_unchanged': True})\n\nnew_archive = logs / 'hol-parser-actual-cached-install-step-drafts-v1.json'\nassert sha(new_archive) == '9f380dee96feebdaedcdb03cbfcd94a11d2d799030f502c7db3ff7f767429485'\nnew_prior = json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(new_prior['sources'])\nassert count == 376\npreserved.append({'path': str(new_archive.relative_to(root)), 'sha256': sha(new_archive), 'source_count': 1, 'all_live_sources_unchanged': True})\n\nnew_archive = logs / 'hol-parser-actual-cached-fresh-formers-drafts-v1.json'\nassert sha(new_archive) == '3f44fe5e2bfb4b2df1dec0479072f5a880dc365777f9a5fee44db95535a88516'\nnew_prior = json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(new_prior['sources'])\nassert count == 377\npreserved.append({'path': str(new_archive.relative_to(root)), 'sha256': sha(new_archive), 'source_count': 1, 'all_live_sources_unchanged': True})\n\nnew_archive = logs / 'hol-parser-actual-cached-fresh-constructors-drafts-v1.json'\nassert sha(new_archive) == '91b592a2f51507cf2f25d75b9f2404cdf595f9d81ca1d91fb670908ffe5c91dd'\nnew_prior = json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(new_prior['sources'])\nassert count == 378\npreserved.append({'path': str(new_archive.relative_to(root)), 'sha256': sha(new_archive), 'source_count': 1, 'all_live_sources_unchanged': True})\n\nnew_archive = logs / 'hol-parser-actual-cached-fresh-block-drafts-v1.json'\nassert sha(new_archive) == '7b91a493d4554db434517a84fe7f2221eaafe2307fbe99e53ee08719d35aff41'\nnew_prior = json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(new_prior['sources'])\nassert count == 380\npreserved.append({'path': str(new_archive.relative_to(root)), 'sha256': sha(new_archive), 'source_count': 2, 'all_live_sources_unchanged': True})\n\nnew_archive = logs / 'hol-parser-actual-cached-production-run-drafts-v1.json'\nassert sha(new_archive) == 'dd24b25b787e1e6bba8e17f3fc2a6f9b6615168d6153d0214a07482ab638467b'\nnew_prior = json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(new_prior['sources'])\nassert count == 383\npreserved.append({'path': str(new_archive.relative_to(root)), 'sha256': sha(new_archive), 'source_count': 3, 'all_live_sources_unchanged': True})\n\nnew_archive = logs / 'hol-parser-actual-cached-bytes-drafts-v1.json'\nassert sha(new_archive) == 'c6c39f9e7b171fec4b184697abebc654dd5aeff519d8f032aaef6667503f32f2'\nnew_prior = json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(new_prior['sources'])\nassert count == 384\npreserved.append({'path': str(new_archive.relative_to(root)), 'sha256': sha(new_archive), 'source_count': 1, 'all_live_sources_unchanged': True})\n\nnew_archive = logs / 'hol-parser-actual-cached-result-collection-drafts-v1.json'\nassert sha(new_archive) == 'c8b2407da2b91d0b61829d4914527f463b866271fd9e7cbf275e6cb57213709f'\nnew_prior = json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(new_prior['sources'])\nassert count == 387\npreserved.append({'path': str(new_archive.relative_to(root)), 'sha256': sha(new_archive), 'source_count': 3, 'all_live_sources_unchanged': True})\n\nnew_archive = logs / 'hol-parser-indexed-frozen-commit-drafts-v1.json'\nassert sha(new_archive) == '613c3ccffd6179f6e3949040c73db628c465435f13f97734b6b9ab0c1687d8ee'\nnew_prior = json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(new_prior['sources'])\nassert count == 391\npreserved.append({'path': str(new_archive.relative_to(root)), 'sha256': sha(new_archive), 'source_count': 4, 'all_live_sources_unchanged': True})\n\nnew_archive = logs / 'hol-parser-cached-separable-twins-drafts-v1.json'\nassert sha(new_archive) == '3cf02e9283d59397ca9a2e939d292fe7b1edfe9314ef8928957b87fc64a43539'\nnew_prior = json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(new_prior['sources'])\nassert count == 393\npreserved.append({'path': str(new_archive.relative_to(root)), 'sha256': sha(new_archive), 'source_count': 2, 'all_live_sources_unchanged': True})\n\nnew_archive = logs / 'hol-parser-cached-knot-congruence-drafts-v1.json'\nassert sha(new_archive) == '9b27f058eb827c2f81fb614b1b1634d6989f963befb5c9e222892545c70b9eec'\nnew_prior = json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(new_prior['sources'])\npreserved.append({'path': str(new_archive.relative_to(root)), 'sha256': sha(new_archive),\n    'source_count': len(new_prior['sources']), 'all_live_sources_unchanged': True})\nassert count == 396\n\nnew_archive = logs / 'hol-parser-cached-declaration-twins-drafts-v1.json'\nassert sha(new_archive) == '154bc02ce856eb362090a62d2bb4f7fea00bf763705d529c1b3f7f993293f2ff'\nnew_prior = json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(new_prior['sources'])\npreserved.append({'path': str(new_archive.relative_to(root)), 'sha256': sha(new_archive),\n    'source_count': len(new_prior['sources']), 'all_live_sources_unchanged': True})\nassert count == 399\n\nnew_archive = logs / 'hol-parser-cached-native-twins-drafts-v1.json'\nassert sha(new_archive) == 'bf85cbbe33e5d7e8938482bec9268d7b430548dfc15d266f171b8dbc66a9fa15'\nnew_prior = json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(new_prior['sources'])\npreserved.append({'path': str(new_archive.relative_to(root)), 'sha256': sha(new_archive),\n    'source_count': len(new_prior['sources']), 'all_live_sources_unchanged': True})\nassert count == 402\n\nnew_archive = logs / 'hol-parser-cached-indexed-class-repair-drafts-v1.json'\nassert sha(new_archive) == '0877dd439abb9e4ededbb46abd7e686446699554ab0dd6b38cf99370d76e62ec'\nnew_prior = json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(new_prior['sources'])\npreserved.append({'path': str(new_archive.relative_to(root)), 'sha256': sha(new_archive),\n    'source_count': len(new_prior['sources']), 'all_live_sources_unchanged': True})\nassert count == 405\n\nnew_archive = logs / 'hol-parser-cached-indexed-production-drafts-v1.json'\nassert sha(new_archive) == 'ea75d2db0e2c1cc9a02d792615b4cbee61948940c699b84c3f2c3d21664fb7b8'\nnew_prior = json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(new_prior['sources'])\npreserved.append({'path': str(new_archive.relative_to(root)), 'sha256': sha(new_archive),\n    'source_count': len(new_prior['sources']), 'all_live_sources_unchanged': True})\nassert count == 406\n\nnew_archive = logs / 'hol-parser-cached-prefix-congruence-drafts-v1.json'\nassert sha(new_archive) == 'f96e5674426a08717129826d98a5ca2e7b1349d4f543a329abb1f4cb87cc3939'\nnew_prior = json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(new_prior['sources'])\npreserved.append({'path': str(new_archive.relative_to(root)), 'sha256': sha(new_archive),\n    'source_count': len(new_prior['sources']), 'all_live_sources_unchanged': True})\nassert count == 407\n\nnew_archive=logs/'hol-parser-cached-positivity-pass-twins-drafts-v1.json'\nassert sha(new_archive)=='b2ac57f6635ba78427969e36b9849b881668f00e2f2ef0d40d5a506587c35085'\nnew_prior=json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(new_prior['sources']);assert count==409\npreserved.append({'path':str(new_archive.relative_to(root)),'sha256':sha(new_archive),'source_count':2,'all_live_sources_unchanged':True})\n\nnew_archive=logs/'hol-parser-cached-tail-dispatch-twins-drafts-v1.json'\nassert sha(new_archive)=='1033dc5b3d10cfd794f4e52de264809a59399cce678eb6d3f0e169e810557f25'\nnew_prior=json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(new_prior['sources']);assert count==413\npreserved.append({'path':str(new_archive.relative_to(root)),'sha256':sha(new_archive),'source_count':4,'all_live_sources_unchanged':True})\n\nnew_archive=logs/'hol-parser-cached-worker-commit-drafts-v1.json'\nassert sha(new_archive)=='b43a0b9813637529cfe0688a654c75b70c8303670ee1951f6f216a9eb96bf31c'\nnew_prior=json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(new_prior['sources']);assert count==415\npreserved.append({'path':str(new_archive.relative_to(root)),'sha256':sha(new_archive),'source_count':2,'all_live_sources_unchanged':True})\n\nnew_archive=logs/'hol-parser-cached-committed-trace-drafts-v1.json'\nassert sha(new_archive)=='3fea849390f581067276a16e7c6f2c3bcb36b439693554c05b061ea476a9da46'\nnew_prior=json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(new_prior['sources']);assert count==416\npreserved.append({'path':str(new_archive.relative_to(root)),'sha256':sha(new_archive),'source_count':1,'all_live_sources_unchanged':True})\n\nnew_archive=logs/'hol-parser-cached-publication-control-drafts-v1.json'\nassert sha(new_archive)=='8081f65459d615da5bb27ad27148a8dfc7fee3a3e9f54c263dfa5e2217ed9251'\nnew_prior=json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(new_prior['sources']);assert count==418\npreserved.append({'path':str(new_archive.relative_to(root)),'sha256':sha(new_archive),'source_count':2,'all_live_sources_unchanged':True})\n\nnew_archive=logs/'hol-parser-promise-primitives-drafts-v1.json'\nassert sha(new_archive)=='4eadd80cda5a7d54631b36c0fdf96b92814e5b95be59fffee66200527e335603'\nnew_prior=json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(new_prior['sources']);assert count==421\npreserved.append({'path':str(new_archive.relative_to(root)),'sha256':sha(new_archive),'source_count':3,'all_live_sources_unchanged':True})\n\nnew_archive=logs/'hol-parser-joint-publication-drafts-v1.json'\nassert sha(new_archive)=='196e6bdaeb7c12263b261ffc127a8296cc185980e7a7aa4101b32306b2d6ff7c'\nnew_prior=json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(new_prior['sources']);assert count==422\npreserved.append({'path':str(new_archive.relative_to(root)),'sha256':sha(new_archive),'source_count':1,'all_live_sources_unchanged':True})\n\nnew_archive=logs/'hol-parser-promise-cached-reads-drafts-v1.json'\nassert sha(new_archive)=='8add97013954df357fa610856a12d420c44d6355316b6fe5a41b53ca86e1ef5d'\nnew_prior=json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(new_prior['sources']);assert count==424\npreserved.append({'path':str(new_archive.relative_to(root)),'sha256':sha(new_archive),'source_count':2,'all_live_sources_unchanged':True})\n\nnew_archive=logs/'hol-parser-promise-state-composition-drafts-v1.json'\nassert sha(new_archive)=='f571ace9b5c4ac2935f0fb82dbd1a0312a060c6727843804150312937f7c7392'\nnew_prior=json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(new_prior['sources']);assert count==425\npreserved.append({'path':str(new_archive.relative_to(root)),'sha256':sha(new_archive),'source_count':1,'all_live_sources_unchanged':True})\n\nnew_archive=logs/'hol-parser-promise-core-spine-drafts-v1.json'\nassert sha(new_archive)=='1f1bec52a8672a4c4d7df61334b6ada0ab5a91f5acf72b76a62491182a98440a'\nnew_prior=json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(new_prior['sources']);assert count==426\npreserved.append({'path':str(new_archive.relative_to(root)),'sha256':sha(new_archive),'source_count':1,'all_live_sources_unchanged':True})\n\nnew_archive=logs/'hol-parser-promise-projection-reads-drafts-v1.json'\nassert sha(new_archive)=='17fe735ada0b49c87b337befde3a0c4de57c024c2f9694e973e5c88d0f213e05'\nnew_prior=json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(new_prior['sources']);assert count==427\npreserved.append({'path':str(new_archive.relative_to(root)),'sha256':sha(new_archive),'source_count':1,'all_live_sources_unchanged':True})\n\nreport = {\n    'status': 'UNCOMPILED / UNSEALED: source audit only. No HOL term parsing, OCaml type check, tactics or kernel replay.',\n    'source_count': len(files), 'planned_export_count': len(exports), 'issues': issues,\n    'explicit_arity_checks': arities, 'load_order': order, 'sources': sources,\n    'preserved_427_sources': preserved,\n    'audit_script': {'path': str(Path(__file__)), 'sha256': sha(Path(__file__)), 'text': Path(__file__).read_text()},\n    'lexical_arity_helpers': {'path': str(audit_source), 'sha256': sha(audit_source),\n        'functions': ast.unparse(ast.Module(body=[x for x in tree.body if isinstance(x, ast.FunctionDef)\n            and x.name in ['arity', 'applications', 'lexical']], type_ignores=[]))},\n}\nPath('/tmp/conleche-promise-iota-firing-source-audit.json').write_text(json.dumps(report, indent=2) + '\\n')\nprint(json.dumps({'source_count': len(files), 'planned_exports': len(exports),\n    'issues': issues, 'explicit_arities': len(arities), 'preserved_sources': count}, indent=2))\nassert not issues\n"
+  },
+  "lexical_arity_helpers": {
+    "path": "/tmp/conleche-audit-anyfuel-block.py",
+    "sha256": "15f6f863ac09fff06a056dac778159b5b2e6efb67283c6352508fae6f89012ba",
+    "functions": "def arity(s):\n    ns = []\n    while s.lstrip().startswith('!'):\n        a, s = s.lstrip()[1:].split('.', 1)\n        ns += a.split(':')[0].split()\n    return ns\n\ndef applications(s):\n    for m in re.finditer('\\\\b(I?SPECL)\\\\s*\\\\[', s):\n        a = m.end() - 1\n        i = a + 1\n        depth = 1\n        quote = string = False\n        seps = 0\n        while i < len(s):\n            c = s[i]\n            if c == '`' and (not string):\n                quote = not quote\n            elif c == '\"' and (not quote) and (i == 0 or s[i - 1] != '\\\\'):\n                string = not string\n            elif not quote and (not string):\n                if c == '[':\n                    depth += 1\n                elif c == ']':\n                    depth -= 1\n                    if depth == 0:\n                        break\n                elif c == ';' and depth == 1:\n                    seps += 1\n            i += 1\n        assert depth == 0\n        target = re.match('\\\\s*(?:[A-Za-z0-9_]+\\\\.)?(SOURCE_[A-Z0-9_]+)', s[i + 1:])\n        if target:\n            yield (target[1], seps + 1, s[a + 1:i])\n\ndef lexical(t):\n    stack = []\n    i = 0\n    state = 'code'\n    comment = 0\n    while i < len(t):\n        c = t[i]\n        pair = t[i:i + 2]\n        if state == 'comment':\n            if pair == '(*':\n                comment += 1\n                i += 2\n                continue\n            if pair == '*)':\n                comment -= 1\n                i += 2\n                state = 'code' if comment == 0 else 'comment'\n                continue\n        elif state == 'quote':\n            if c == '`':\n                state = 'code'\n        elif state == 'string':\n            if c == '\\\\':\n                i += 2\n                continue\n            if c == '\"':\n                state = 'code'\n        else:\n            if pair == '(*':\n                state = 'comment'\n                comment = 1\n                i += 2\n                continue\n            if c == '`':\n                state = 'quote'\n            elif c == '\"':\n                state = 'string'\n            elif c in '([{':\n                stack.append(c)\n            elif c in ')]}':\n                assert stack and stack.pop() == '({['[')}]'.index(c)]\n        i += 1\n    assert state == 'code' and (not stack)"
+  },
+  "created_utc": "2026-12-02T20:18:30.946525+00:00",
+  "direct_source_dependencies": {
+    "Con_leche": {
+      "path": "hol-light/con_leche.ml",
+      "sha256": "b9cd76866cb87125cc2963cae26b5365e8829ddc354e8705e63b73fb490e6258"
+    },
+    "Plain_rule": {
+      "path": "hol-light/plain_rule.ml",
+      "sha256": "b263828057bd623fcde656a34c342dcc9e3d34e9582891a3c45fc883cad68b76"
+    },
+    "Source_inference": {
+      "path": "hol-light/source_inference.ml",
+      "sha256": "9c8d2e352861c89a11027ee76b693c30c1733aeea4602f02464ddc53a1a04801"
+    },
+    "Source_refinement_inference": {
+      "path": "hol-light/source_refinement_inference.ml",
+      "sha256": "40c38df0d3542ac7f85951bffd180651f8a62c24a78135a3d4df38d516d158eb"
+    },
+    "Source_actual_promise_protocol": {
+      "path": "hol-light/source_actual_promise_protocol.ml",
+      "sha256": "650c3ac42c26d4c605b033d9b8363832c89558603b3c09893789f0e93f3d9b5d"
+    },
+    "Source_actual_promise_force": {
+      "path": "hol-light/source_actual_promise_force.ml",
+      "sha256": "319df2a117b4c734065796620598ea3afff2ca0f2f6bf84af7a527d8802daf4a"
+    },
+    "Source_actual_promise_index_reads": {
+      "path": "hol-light/source_actual_promise_index_reads.ml",
+      "sha256": "5600925c069fb8571b6d1af2d73b0415425f20db612d9dd6e4985b9881cd0042"
+    },
+    "Source_actual_promise_cached_reads": {
+      "path": "hol-light/source_actual_promise_cached_reads.ml",
+      "sha256": "d4edc4b9a612ae1a1093161a7b5940bee5f253d75f9e0785d0e624b3a71b95e6"
+    },
+    "Source_actual_promise_state_composition": {
+      "path": "hol-light/source_actual_promise_state_composition.ml",
+      "sha256": "c681de8f677fafc65308e9a57ef999e2e01973f26f55197d6d7f1d21873a6ea3"
+    },
+    "Source_actual_promise_core_spine": {
+      "path": "hol-light/source_actual_promise_core_spine.ml",
+      "sha256": "20b1abaa0cdd60a25f94f59aa043e098940a7b5755877d40cdecaa2663a18c83"
+    },
+    "Source_cached_calls": {
+      "path": "hol-light/source_cached_calls.ml",
+      "sha256": "758855de474624d29c5c85776d113e2d5a0fc444885dd3826ca6a317dad4d704"
+    },
+    "Source_cached_instantiation_cache": {
+      "path": "hol-light/source_cached_instantiation_cache.ml",
+      "sha256": "d7cd669e153e24e7e6399d55ca1b87b9007d40587c0a1e23c3f0ab3c84fabced"
+    },
+    "Source_cached_comparison_lists": {
+      "path": "hol-light/source_cached_comparison_lists.ml",
+      "sha256": "bef4bdf339b683dd25e552b6b34ca2208497daa3270baed858519a45b7fc2f86"
+    },
+    "Source_cached_iota_inputs": {
+      "path": "hol-light/source_cached_iota_inputs.ml",
+      "sha256": "32d8b8041d39dc53ee3977d1b954ebadd6a6ee350538f165707c9ed6fbfd0126"
+    },
+    "Source_cached_iota_certificates": {
+      "path": "hol-light/source_cached_iota_certificates.ml",
+      "sha256": "05c384882096f84b46fc83fb771eb9f3e2db4add224bb910182548e4f5420d1d"
+    },
+    "Source_cached_iota_fire": {
+      "path": "hol-light/source_cached_iota_fire.ml",
+      "sha256": "ebbfc0ea6a50eb03cd8aab57a9f9cc4b59899793c5b1e02adc9c919f80787dc5"
+    },
+    "Source_cached_iota_selected": {
+      "path": "hol-light/source_cached_iota_selected.ml",
+      "sha256": "c88e9c1f550b31761581685f41a3efa56993070d0fe9e7ed8a877979c9968cea"
+    }
+  },
+  "upstream_anchors": [
+    {
+      "path": "upstream-con-leche/ConLeche/Cached/CoreC.lean",
+      "sha256": "f7bdd72ecebd4e80e20b6069dd2b0ff0e0c12d79d2d7341b76f70827c2deccc8",
+      "agua_vendor_path": "upstream-con-agua/vendor/con-leche/ConLeche/Cached/CoreC.lean",
+      "agua_vendor_sha256": "f7bdd72ecebd4e80e20b6069dd2b0ff0e0c12d79d2d7341b76f70827c2deccc8",
+      "agua_vendor_byte_identical": true,
+      "agua_vendor_diff": "",
+      "excerpts": [
+        {
+          "first_line": 180,
+          "last_line": 250,
+          "text": "    (ty : Expr) (args : List Expr) : CheckCM Bool :=\n  iotaCertsFullIAux r fe depth ty [] args\n\n/-- Twin of `defEqList`. -/\ndef defEqListI (r : CoreFnsI) (fe : FEnv) (depth : Nat) :\n    List Expr \u2192 List Expr \u2192 CheckCM Bool\n  | [], [] => pure true\n  | a :: as, b :: bs => do\n    if \u2190 r.defeq depth a b then\n      defEqListI r fe depth as bs\n    else pure false\n  | _, _ => pure false\n\n/-- Twin of `iotaIndexOk` (the canonical-index comparison, only where\nthe recursor has indices). -/\ndef iotaIndexOkI (r : CoreFnsI) (fe : FEnv) (depth : Nat) (mI rP cnP : Nat)\n    (tyCtor : Expr) (margs idx : List Expr) : CheckCM Bool :=\n  if mI = rP then pure true\n  else do\n    match \u2190 piResidualM tyCtor margs with\n    | some residual => do\n      let resArgs \u2190 pure (Expr.getAppArgsC residual)\n      defEqListI r fe depth (resArgs.drop cnP) idx\n    | none => pure false\n\n/-- Twin of `defeqSpine`. -/\ndef defeqSpineI (r : CoreFnsI) (fe : FEnv) (depth : Nat) (a b : Expr) :\n    CheckCM Bool := do\n  match Expr.getAppFn a with\n  | .const n us =>\n    match Expr.getAppFn b with\n    | .const n' us' => do\n      let aargs \u2190 pure (Expr.getAppArgsC a)\n      let bargs \u2190 pure (Expr.getAppArgsC b)\n      if n = n' \u2227 aargs.length = bargs.length then\n        match \u2190 isEquivListLM us us' with\n        -- last to first, as the spec (official `is_def_eq_args`)\n        | some true => defEqListI r fe depth aargs.reverse bargs.reverse\n        | _ => pure false\n      else pure false\n    | _ => pure false\n  | _ => pure false\n\n/-- Twin of `proofIrrel`. -/\ndef proofIrrelI (r : CoreFnsI) (depth : Nat) (a b : Expr) :\n    CheckCM Bool := do\n  let ta \u2190 r.inferIO depth a\n  let tta \u2190 r.inferIO depth ta\n  let wtta \u2190 r.whnf depth tta\n  match wtta with\n  | .sort uT => do\n    let z \u2190 pure .zero\n    let okA \u2190 liftFueled \"level comparison\" (\u2190 isEquivLM uT z)\n    let tb \u2190 r.inferIO depth b\n    let ttb \u2190 r.inferIO depth tb\n    let wttb \u2190 r.whnf depth ttb\n    match wttb with\n    | .sort vT => do\n      let z \u2190 pure .zero\n      let okB \u2190 liftFueled \"level comparison\" (\u2190 isEquivLM vT z)\n      pure (okA && okB)\n    | _ => pure false\n  | _ => pure false\n\n/- Task #172 batch B2 \u2014 **THE BODY TEMPLATE'S PARAMETER** (the mode\nitself since task #185).  Every configured body below takes\n`mode : CheckMode` and is instantiated at the two named concrete cores\nat the end of this module (`\u2026PC` at `.verified`, `\u2026TC` at `.trusted`;\nthe `\u2026RC` half retired with the R core, 2026-09-05).  Every read below\nis one of the `CheckMode` functions of `ConLeche/Kernel/Env.lean`, each\na `match` on the enum.  The \u03b9 cone (`majorToCtorI` \u2192 `prepareMajorI`\n"
+        },
+        {
+          "first_line": 580,
+          "last_line": 686,
+          "text": "    (t : Nat) : List Expr \u2192 CheckCM (List Expr)\n  | [] => pure []\n  | p :: ps => do\n    let praw \u2190 pure p\n    let pi \u2190 instLevelParamsM lps us praw\n    let r \u2190 instSpineM args t pi\n    let rs \u2190 pinArgsI lps us args t ps\n    pure (r :: rs)\n\n/-- The length of an application spine, without building its argument\nlist. -/\ndef iotaNumArgs : Expr \u2192 Nat \u2192 Nat\n  | .app f _, n => iotaNumArgs f (n + 1)\n  | _, n => n\n\n/-- The arity pre-check of the \u03b9 step: `iotaRecI` returns `none`\nunless the head is a stored recursor applied to exactly `majorIdx + 1`\narguments with the recursor's own number of levels\n(`iotaRecI_of_arityOk_false`).  The whnf spine loop asks this before\nevery \u03b9 attempt, which is allocation-free where the \u03b9 step's own guard\nwould first materialise the argument list. -/\ndef iotaArityOk (fe : FEnv) (e : Expr) : Bool :=\n  match Expr.getAppFn e with\n  | .const c us =>\n    match fe.find? c with\n    | some (.recInfo cv mI _ _) =>\n      iotaNumArgs e 0 == mI + 1 && us.length == cv.levelParams.length\n    | _ => false\n  | _ => false\n\n/-- Twin of `iotaRec`. -/\ndef iotaRecI (r : CoreFnsI) (fe : FEnv) (depth : Nat) (e : Expr) :\n    CheckCM (Option Expr) := do\n  match Expr.getAppFn e with\n  | .const c us => do\n    let cn \u2190 pure c\n    match fe.find? cn with\n    | some (.recInfo cv mI rP rules) => do\n      let args \u2190 pure (Expr.getAppArgsC e)\n      -- checker change #9 (twin of `Core.lean`'s `iotaRec`): guard the\n      -- recursor's level arity before the rule's RHS is instantiated.\n      if args.length = mI + 1 \u2227 us.length = cv.levelParams.length \u2227\n          (Expr.peelPis (mI + 1) cv.type).isSome = true then do\n        let bvar0 \u2190 pure (Expr.mkBvar 0)\n        let major \u2190 prepareMajorI mode r fe depth cn rules (args.getD mI bvar0)\n        match Expr.getAppFn major with\n        | .const cj usj => do\n          let cjn \u2190 pure cj\n          match fe.find? cjn with\n          | some (.ctorInfo cvj _ _) =>\n            match rules.find? (fun r' => r'.ctor == cjn) with\n            | some rl => do\n              let margs \u2190 pure (Expr.getAppArgsC major)\n              if margs.length = rl.ctorParams + rl.nfields then do\n                -- (the \u03b9 batch: the two `stripPis` pins are gone \u2014 see\n                -- the spec's `iotaRec`)\n                --\n                -- ONE certificate family (task #342 L10, S5c; official's\n                -- `inductive_reduce_rec` checks nothing of the major's\n                -- constructor), so the whole block is what `.trusted`\n                -- omits: at a case-3 redex \u2014 not K, the constructor's\n                -- family may be `Prop` at the comparand levels (plain: the\n                -- recursor's levels; nested: the stored major-domain\n                -- instantiation) \u2014 the constructor's levels and parameters\n                -- against the comparands (the parameter comparands, plain:\n                -- the recursor's leading arguments; nested: the stored\n                -- pins at them), the constructor telescope at the FULL\n                -- grade and the canonical-index comparison (which exists\n                -- only where indices do \u2014 the spec's `iotaRec`).  The\n                -- recursor's spine is never certified (task #349); the\n                -- types are looked up only where a certificate consumes\n                -- them (DESIGN.md, \"CORET RETIRED\", inversion 22).\n                if \u2190 certAtI mode (do\n                    let cmpLvls : List Level \u2190\n                      match rl.fire with\n                      | .nested lvls _ => substLevelTreesM cv.levelParams us lvls\n                      | .plain =>\n                        substLevelTreesM cv.levelParams us\n                          (cvj.levelParams.map Level.param)\n                    if iotaCase3 fe.find? rl cvj cmpLvls then do\n                      let oL \u2190 isEquivListLM usj cmpLvls\n                      if \u2190 liftFueled \"level comparison\" oL then do\n                        let cmpArgs : List Expr \u2190\n                          match rl.fire with\n                          | .nested _ pins =>\n                            pinArgsI cv.levelParams us (args.take rP) (rP - 1) pins\n                          | .plain => pure (args.take rl.ctorParams)\n                        if \u2190 defEqListI r fe depth (margs.take rl.ctorParams) cmpArgs then do\n                          let tyCtor \u2190 constTyAtM fe cj cjn usj\n                          if \u2190 iotaCertsFullI r fe depth tyCtor margs then\n                            iotaIndexOkI r fe depth mI rP rl.ctorParams tyCtor\n                              margs ((args.take mI).drop rP)\n                          else pure false\n                        else pure false\n                      else pure false\n                    else pure true) then do\n                  let rhs \u2190 ruleRhsAtM fe c cj cn cjn us\n                  let red \u2190 mkAppNM rhs\n                    (args.take rP ++ margs.drop rl.ctorParams)\n                  pure (some red)\n                else pure none\n              else pure none\n            | none => pure none\n          | _ => pure none\n        | _ => pure none\n      else pure none\n    | _ => pure none\n"
+        }
+      ]
+    }
+  ],
+  "quotation_delimiters": {
+    "balanced": true,
+    "count": 25,
+    "not_a_HOL_parser": true
+  },
+  "scope": [
+    "The selected iota path now executes the actual constructor lookup, rule selection, field-count guard, verified firing certificate and only then the cached rule-RHS read.",
+    "The verified certificate executes actual target-inductive metadata lookup, universe-cache list comparison, exhausted comparison error, nested pin instantiation, parameter comparisons, lazy constructor-type read, telescope certificates and residual-index comparisons in source order.",
+    "The telescope argument traversal preserves the actual nonempty bound-variable accumulator re-entry, instantiation-cache effects, inference and equality effects, and early false/error exits. It introduces no extra recursion cutoff.",
+    "Every read is connected to the completed promise primitive trace and one later snapshot. The remaining local premises are only recursive infer/defeq lane refinements; the former opaque selected-firing body premise has a concrete implementation."
+  ],
+  "limitations": [
+    "One source /10 planned exports remains UNCOMPILED and UNSEALED. Source checks are not HOL parsing, OCaml typechecking, tactic execution or kernel acceptance. All427 prior sources remain unchanged; current draft count428.",
+    "The infer/defeq local hypotheses must be discharged by the actual six-slot knot induction and must not appear as new production worker callbacks.",
+    "Concrete major-rescue preparation, remaining inference/equality/whnf body projections and worker execution are open; native wait_for/CV/pool/ownership/atomic realization remains separate.",
+    "The root-reviewed minimal archived promise source compile is separate. No compiler/proof/parent action ran while authoring this file."
+  ],
+  "process_retention": "No compiler/proof/linker/runtime/parent-control action or guard change.",
+  "source_audit_receipt": {
+    "path": "/tmp/conleche-promise-iota-firing-source-audit.json",
+    "sha256": "ac2d30236109829fd43911992a087b026769e6c753af48b6ad167fd68ca45367"
+  },
+  "source_generators": [
+    {
+      "path": "/tmp/conleche-draft-promise-iota-firing.py",
+      "sha256": "f3327c60bfa9db76be6d4078359a1c19d2d7d1249b76a1f1130b53335f6d4dc1",
+      "text": "from pathlib import Path\np=Path('/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_iota_firing.ml');assert not p.exists()\np.write_text(r'''(* The complete selected iota firing path, including conditional native\n   reads, universe-cache effects, telescope certificates, index comparison\n   and lazy rule RHS lookup. Only actual recursive infer/defeq calls are\n   parameters; their local refinement is the six-slot induction hypothesis. *)\nopen Con_leche;;\nopen Plain_rule;;\nopen Source_inference;;\nopen Source_refinement_inference;;\nopen Source_actual_promise_protocol;;\nopen Source_actual_promise_force;;\nopen Source_actual_promise_index_reads;;\nopen Source_actual_promise_cached_reads;;\nopen Source_actual_promise_state_composition;;\nopen Source_actual_promise_core_spine;;\nopen Source_cached_calls;;\nopen Source_cached_instantiation_cache;;\nopen Source_cached_comparison_lists;;\nopen Source_cached_iota_inputs;;\nopen Source_cached_iota_certificates;;\nopen Source_cached_iota_fire;;\nopen Source_cached_iota_selected;;\nlet SOURCE_PROMISE_DEFEQ_LIST = new_recursive_definition list_RECURSION\n `(!eq d ys.source_promiseDefeqList [] eq d ys=source_promiseLift(source_cachedPure(ys=[]))) /\\\n  (!a rest eq d ys.source_promiseDefeqList(CONS a rest)eq d ys=match ys with\n    [] -> source_promiseLift(source_cachedPure F)\n   | CONS b tail -> source_promiseBind(eq d a b)\n     (\\ok.if ok then source_promiseDefeqList rest eq d tail else source_promiseLift(source_cachedPure F)))`;;\nlet SOURCE_PROMISE_DEFEQ_LIST_REFINES = prove\n (`!xs size sync eq r.\n   (!d a b.source_promiseRefines size sync(eq d a b)(\\slots.source_cachedCallDefeq(r slots)d a b)) ==>\n   !d ys.source_promiseRefines size sync(source_promiseDefeqList xs eq d ys)\n    (\\slots.source_cachedDefeqList xs(r slots)d ys)`,\n  LIST_INDUCT_TAC THEN REPEAT GEN_TAC THEN DISCH_TAC THEN REPEAT GEN_TAC THENL\n   [REWRITE_TAC[SOURCE_PROMISE_DEFEQ_LIST;SOURCE_CACHED_DEFEQ_LIST;SOURCE_PROMISE_LIFT_REFINES];\n    STRUCT_CASES_TAC(ISPEC `ys:kexpr list`(cases \"list\")) THEN\n    REWRITE_TAC[SOURCE_PROMISE_DEFEQ_LIST;SOURCE_CACHED_DEFEQ_LIST] THEN\n    TRY(REWRITE_TAC[SOURCE_PROMISE_LIFT_REFINES]) THEN\n    MATCH_MP_TAC SOURCE_PROMISE_BIND_REFINES THEN\n    ASM_MESON_TAC[SOURCE_PROMISE_LIFT_REFINES]]);;\nlet SOURCE_PROMISE_IOTA_CERT_BINDER = new_definition\n `source_promiseIotaCertBinder tail infer eq d arg dom body acc=\n   source_promiseBind(source_promiseLift(source_cachedInstList dom acc 0))(\\openedDom.\n    source_promiseBind(infer d arg)(\\ta.\n     source_promiseBind(eq d ta openedDom)(\\ok.\n      if ok then tail body(CONS arg acc) else source_promiseLift(source_cachedPure F))))`;;\nlet SOURCE_PROMISE_IOTA_CERT_HEAD = new_definition\n `source_promiseIotaCertHead tail infer eq d arg ty acc=match ty with\n   EForall dom body -> source_promiseIotaCertBinder tail infer eq d arg dom body acc\n  | _ -> source_promiseLift(source_cachedPure F)`;;\nlet SOURCE_PROMISE_IOTA_CERTS = new_recursive_definition list_RECURSION\n `(!infer eq d ty acc.source_promiseIotaCerts [] infer eq d ty acc=source_promiseLift(source_cachedPure T)) /\\\n  (!arg rest infer eq d ty acc.source_promiseIotaCerts(CONS arg rest)infer eq d ty acc=\n   let tail=(\\nextTy nextAcc.source_promiseIotaCerts rest infer eq d nextTy nextAcc) in\n   match ty with\n    EForall dom body -> source_promiseIotaCertBinder tail infer eq d arg dom body acc\n   | EBVar i -> if acc=[] then source_promiseLift(source_cachedPure F) else\n     source_promiseBind(source_promiseLift(source_cachedInstList ty acc 0))\n      (\\opened.source_promiseIotaCertHead tail infer eq d arg opened [])\n   | _ -> source_promiseLift(source_cachedPure F))`;;\nlet SOURCE_PROMISE_IOTA_CERT_BINDER_REFINES = prove\n (`!size sync infer eq r tail pure d arg dom body acc.\n   (!e.source_promiseRefines size sync(infer d e)(\\slots.source_cachedCallInfer(r slots)d e)) /\\\n   (!a b.source_promiseRefines size sync(eq d a b)(\\slots.source_cachedCallDefeq(r slots)d a b)) /\\\n   (!ty vs.source_promiseRefines size sync(tail ty vs)(\\slots.pure slots ty vs)) ==>\n   source_promiseRefines size sync(source_promiseIotaCertBinder tail infer eq d arg dom body acc)\n    (\\slots.source_cachedIotaCertBinder(pure slots)(r slots)d arg dom body acc)`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  REWRITE_TAC[SOURCE_PROMISE_IOTA_CERT_BINDER;SOURCE_CACHED_IOTA_CERT_BINDER] THEN\n  MATCH_MP_TAC SOURCE_PROMISE_BIND_REFINES THEN CONJ_TAC THENL\n   [REWRITE_TAC[SOURCE_PROMISE_LIFT_REFINES];GEN_TAC] THEN\n  MATCH_MP_TAC SOURCE_PROMISE_BIND_REFINES THEN CONJ_TAC THENL\n   [ASM_MESON_TAC[];GEN_TAC] THEN\n  MATCH_MP_TAC SOURCE_PROMISE_BIND_REFINES THEN\n  ASM_MESON_TAC[SOURCE_PROMISE_LIFT_REFINES]);;\nlet SOURCE_PROMISE_IOTA_CERT_HEAD_REFINES = prove\n (`!size sync infer eq r tail pure d arg ty acc.\n   (!e.source_promiseRefines size sync(infer d e)(\\slots.source_cachedCallInfer(r slots)d e)) /\\\n   (!a b.source_promiseRefines size sync(eq d a b)(\\slots.source_cachedCallDefeq(r slots)d a b)) /\\\n   (!nextTy vs.source_promiseRefines size sync(tail nextTy vs)(\\slots.pure slots nextTy vs)) ==>\n   source_promiseRefines size sync(source_promiseIotaCertHead tail infer eq d arg ty acc)\n    (\\slots.source_cachedIotaCertHead(pure slots)(r slots)d arg ty acc)`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN STRUCT_CASES_TAC(ISPEC `ty:kexpr`(cases \"kexpr\")) THEN\n  REWRITE_TAC[SOURCE_PROMISE_IOTA_CERT_HEAD;SOURCE_CACHED_IOTA_CERT_HEAD] THEN\n  ASM_MESON_TAC[SOURCE_PROMISE_IOTA_CERT_BINDER_REFINES;SOURCE_PROMISE_LIFT_REFINES]);;\nlet SOURCE_PROMISE_IOTA_CERTS_REFINES = prove\n (`!args size sync infer eq r.\n   (!d e.source_promiseRefines size sync(infer d e)(\\slots.source_cachedCallInfer(r slots)d e)) /\\\n   (!d a b.source_promiseRefines size sync(eq d a b)(\\slots.source_cachedCallDefeq(r slots)d a b)) ==>\n   !d ty acc.source_promiseRefines size sync(source_promiseIotaCerts args infer eq d ty acc)\n    (\\slots.source_cachedIotaCerts args(r slots)d ty acc)`,\n  LIST_INDUCT_TAC THEN REPEAT GEN_TAC THEN STRIP_TAC THEN REPEAT GEN_TAC THENL\n   [REWRITE_TAC[SOURCE_PROMISE_IOTA_CERTS;SOURCE_CACHED_IOTA_CERTS;SOURCE_PROMISE_LIFT_REFINES];\n    REWRITE_TAC[SOURCE_PROMISE_IOTA_CERTS;SOURCE_CACHED_IOTA_CERTS;LET_DEF;LET_END_DEF] THEN\n    STRUCT_CASES_TAC(ISPEC `ty:kexpr`(cases \"kexpr\")) THEN\n    REWRITE_TAC[] THEN TRY(COND_CASES_TAC THEN REWRITE_TAC[]) THEN\n    ASM_MESON_TAC[SOURCE_PROMISE_IOTA_CERT_BINDER_REFINES;SOURCE_PROMISE_IOTA_CERT_HEAD_REFINES;\n      SOURCE_PROMISE_BIND_REFINES;SOURCE_PROMISE_LIFT_REFINES]]);;\nlet SOURCE_PROMISE_IOTA_INDEX = new_definition\n `source_promiseIotaIndex eq d mI rP cnP ty margs idx=\n   if mI=rP then source_promiseLift(source_cachedPure T) else\n    source_promiseBind(source_promiseLift(source_cachedPiResidual ty margs))(\\residual.\n     match residual with NONE -> source_promiseLift(source_cachedPure F) | SOME result ->\n      source_promiseDefeqList(rule_drop cnP(getAppArgs result))eq d idx)`;;\nlet SOURCE_PROMISE_IOTA_INDEX_REFINES = prove\n (`!size sync eq r.\n   (!d a b.source_promiseRefines size sync(eq d a b)(\\slots.source_cachedCallDefeq(r slots)d a b)) ==>\n   !d mI rP cnP ty margs idx.source_promiseRefines size sync\n    (source_promiseIotaIndex eq d mI rP cnP ty margs idx)\n    (\\slots.source_cachedIotaIndex(r slots)d mI rP cnP ty margs idx)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REPEAT GEN_TAC THEN\n  REWRITE_TAC[SOURCE_PROMISE_IOTA_INDEX;SOURCE_CACHED_IOTA_INDEX] THEN\n  COND_CASES_TAC THEN REWRITE_TAC[SOURCE_PROMISE_LIFT_REFINES] THEN\n  MATCH_MP_TAC SOURCE_PROMISE_BIND_REFINES THEN CONJ_TAC THENL\n   [REWRITE_TAC[SOURCE_PROMISE_LIFT_REFINES];MATCH_MP_TAC option_INDUCT] THEN\n  ASM_MESON_TAC[SOURCE_PROMISE_DEFEQ_LIST_REFINES;SOURCE_PROMISE_LIFT_REFINES]);;\nlet SOURCE_PROMISE_IOTA_CASE3 = new_definition\n `source_promiseIotaCase3 fe size sync actor rl cv us=\n   if rr_k rl then source_promiseLift(source_cachedPure F) else\n    match getAppFn(source_piResult(cv_type cv)) with\n     EConst tn tus -> source_promiseBind(source_promiseFindCached fe size sync actor tn)\n      (\\info.source_promiseLift(source_cachedPure(~(match info with\n        SOME(CIIndAll it caps) -> LENGTH(cv_lparams it)=LENGTH us /\\ source_capsNeverZero(cv_lparams it)us caps\n       | _ -> F))))\n    | _ -> source_promiseLift(source_cachedPure T)`;;\nlet SOURCE_PROMISE_IOTA_CASE3_REFINES = prove\n (`!fe size sync actor rl cv us.source_promiseRefines size sync\n   (source_promiseIotaCase3 fe size sync actor rl cv us)\n   (\\slots.source_cachedPure(source_indexedIotaCase3(source_promiseIndex fe slots)rl cv us))`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_PROMISE_IOTA_CASE3;SOURCE_INDEXED_IOTA_CASE3;\n    SOURCE_INDEXED_IOTA_NEVER_PROP] THEN COND_CASES_TAC THEN\n  REWRITE_TAC[SOURCE_PROMISE_LIFT_REFINES] THEN\n  STRUCT_CASES_TAC(ISPEC `getAppFn(source_piResult(cv_type cv))`(cases \"kexpr\")) THEN\n  REWRITE_TAC[] THEN TRY(REWRITE_TAC[SOURCE_PROMISE_LIFT_REFINES]) THEN\n  REWRITE_TAC[SOURCE_PROMISE_REFINES;SOURCE_PROMISE_BIND;SOURCE_PROMISE_FIND_CACHED;\n    SOURCE_PROMISE_LIFT;SOURCE_CACHED_PURE;distinctness \"sum\";injectivity \"sum\";PAIR_EQ] THEN\n  MESON_TAC[SOURCE_PROMISE_INDEX_FIND_PROGRESS;SOURCE_PROMISE_INDEX_FIND_FINAL;\n    SOURCE_FORCE_RUN;SOURCE_FORCE_RUN_APPEND;SOURCE_FORCE_RUN_GOOD]);;\nlet SOURCE_PROMISE_FIRE_TYPED = new_definition\n `source_promiseFireTyped fe size sync actor infer eq d cj usj mI rP cnP margs idx=\n   source_promiseBind(source_promiseTypeRun fe size sync actor cj usj)(\\ty.\n    source_promiseBind(source_promiseIotaCerts margs infer eq d ty [])(\\certified.\n     if certified then source_promiseIotaIndex eq d mI rP cnP ty margs idx\n     else source_promiseLift(source_cachedPure F)))`;;\nlet SOURCE_PROMISE_FIRE_TYPED_REFINES = prove\n (`!fe size sync actor infer eq r.\n   (!d e.source_promiseRefines size sync(infer d e)(\\slots.source_cachedCallInfer(r slots)d e)) /\\\n   (!d a b.source_promiseRefines size sync(eq d a b)(\\slots.source_cachedCallDefeq(r slots)d a b)) ==>\n   !d cj usj mI rP cnP margs idx.source_promiseRefines size sync\n    (source_promiseFireTyped fe size sync actor infer eq d cj usj mI rP cnP margs idx)\n    (\\slots.source_cachedFireTyped(r slots)(source_promiseIndex fe slots)d cj usj mI rP cnP margs idx)`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN REPEAT GEN_TAC THEN\n  REWRITE_TAC[SOURCE_PROMISE_FIRE_TYPED;SOURCE_CACHED_FIRE_TYPED] THEN\n  MATCH_MP_TAC SOURCE_PROMISE_BIND_REFINES THEN CONJ_TAC THENL\n   [REWRITE_TAC[SOURCE_PROMISE_TYPE_REFINES];GEN_TAC] THEN\n  MATCH_MP_TAC SOURCE_PROMISE_BIND_REFINES THEN\n  ASM_MESON_TAC[SOURCE_PROMISE_IOTA_CERTS_REFINES;SOURCE_PROMISE_IOTA_INDEX_REFINES;SOURCE_PROMISE_LIFT_REFINES]);;\nlet SOURCE_PROMISE_FIRE_CHECK = new_definition\n `source_promiseFireCheck mode fe size sync actor infer eq d cv mI rP rl cvj cj us usj args margs=\n   if source_verifiedChecks mode then\n    source_promiseBind(source_promiseLift(source_cachedFireLevels rl(cv_lparams cv)us(cv_lparams cvj)))(\\cmpLvls.\n     source_promiseBind(source_promiseIotaCase3 fe size sync actor rl cvj cmpLvls)(\\case3.\n      if case3 then source_promiseBind(source_promiseLift(source_cachedEquivList usj cmpLvls))(\\levelResult.\n       source_promiseBind(source_promiseLift(source_cachedLiftFueled SourceUniverseMismatch levelResult))(\\levelOk.\n        if levelOk then\n         source_promiseBind(source_promiseLift(source_cachedFireArgs rl(cv_lparams cv)us args rP))(\\cmpArgs.\n          source_promiseBind(source_promiseDefeqList(rule_take(rr_ctorParams rl)margs)eq d cmpArgs)(\\paramsOk.\n           if paramsOk then source_promiseFireTyped fe size sync actor infer eq d cj usj mI rP\n            (rr_ctorParams rl)margs(rule_drop rP(rule_take mI args)) else source_promiseLift(source_cachedPure F)))\n        else source_promiseLift(source_cachedPure F)))\n      else source_promiseLift(source_cachedPure T)))\n   else source_promiseLift(source_cachedPure T)`;;\nlet SOURCE_PROMISE_FIRE_CHECK_REFINES = prove\n (`!mode fe size sync actor infer eq r.\n   (!d e.source_promiseRefines size sync(infer d e)(\\slots.source_cachedCallInfer(r slots)d e)) /\\\n   (!d a b.source_promiseRefines size sync(eq d a b)(\\slots.source_cachedCallDefeq(r slots)d a b)) ==>\n   !d cv mI rP rl cvj cj us usj args margs.source_promiseRefines size sync\n    (source_promiseFireCheck mode fe size sync actor infer eq d cv mI rP rl cvj cj us usj args margs)\n    (\\slots.source_cachedFireCheck mode(r slots)(source_promiseIndex fe slots)d cv mI rP rl cvj cj us usj args margs)`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN REPEAT GEN_TAC THEN\n  REWRITE_TAC[SOURCE_PROMISE_FIRE_CHECK;SOURCE_CACHED_FIRE_CHECK;SOURCE_CACHED_CERT_AT] THEN\n  COND_CASES_TAC THEN REWRITE_TAC[SOURCE_PROMISE_LIFT_REFINES] THEN\n  REWRITE_TAC[SOURCE_PROMISE_REFINES;SOURCE_PROMISE_BIND;SOURCE_PROMISE_LIFT;\n    SOURCE_CACHED_PURE;SOURCE_CACHED_BIND;SOURCE_BIND_INL;SOURCE_BIND_INR;FST;SND] THEN\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  REPEAT(FIRST_X_ASSUM(DISJ_CASES_THEN STRIP_ASSUME_TAC)) THEN\n  ASM_MESON_TAC[SOURCE_PROMISE_REFINES;SOURCE_PROMISE_IOTA_CASE3_REFINES;\n    SOURCE_PROMISE_DEFEQ_LIST_REFINES;SOURCE_PROMISE_FIRE_TYPED_REFINES;\n    SOURCE_FORCE_RUN;SOURCE_FORCE_RUN_APPEND;SOURCE_FORCE_RUN_GOOD]);;\nlet SOURCE_PROMISE_IOTA_SELECTED = new_definition\n `source_promiseIotaSelected mode fe size sync actor infer eq d c cv mI rP rl cj cvj us usj args margs=\n   source_promiseBind(source_promiseFireCheck mode fe size sync actor infer eq d cv mI rP rl cvj cj us usj args margs)\n    (\\ok.if ok then source_promiseBind(source_promiseRuleRun fe size sync actor c cj us)(\\rhs.\n      source_promiseLift(source_cachedPure(SOME(mkAppN rhs(APPEND(rule_take rP args)(rule_drop(rr_ctorParams rl)margs))))))\n     else source_promiseLift(source_cachedPure NONE))`;;\nlet SOURCE_PROMISE_IOTA_SELECTED_REFINES = prove\n (`!mode fe size sync actor infer eq r.\n   (!d e.source_promiseRefines size sync(infer d e)(\\slots.source_cachedCallInfer(r slots)d e)) /\\\n   (!d a b.source_promiseRefines size sync(eq d a b)(\\slots.source_cachedCallDefeq(r slots)d a b)) ==>\n   !d c cv mI rP rl cj cvj us usj args margs.source_promiseRefines size sync\n    (source_promiseIotaSelected mode fe size sync actor infer eq d c cv mI rP rl cj cvj us usj args margs)\n    (\\slots.source_cachedIotaSelected mode(r slots)(source_promiseIndex fe slots)d c cv mI rP rl cj cvj us usj args margs)`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN REPEAT GEN_TAC THEN\n  REWRITE_TAC[SOURCE_PROMISE_IOTA_SELECTED;SOURCE_CACHED_IOTA_SELECTED] THEN\n  MATCH_MP_TAC SOURCE_PROMISE_BIND_REFINES THEN CONJ_TAC THENL\n   [ASM_MESON_TAC[SOURCE_PROMISE_FIRE_CHECK_REFINES];GEN_TAC] THEN\n  COND_CASES_TAC THEN REWRITE_TAC[SOURCE_PROMISE_LIFT_REFINES] THEN\n  MATCH_MP_TAC SOURCE_PROMISE_BIND_REFINES THEN\n  REWRITE_TAC[SOURCE_PROMISE_RULE_REFINES;SOURCE_PROMISE_LIFT_REFINES]);;\nlet SOURCE_PROMISE_IOTA_PREPARED = new_definition\n `source_promiseIotaPrepared mode fe size sync actor infer eq d c cv mI rP rules us args major=\n   match getAppFn major with EConst cj usj ->\n    source_promiseBind(source_promiseFindCached fe size sync actor cj)(\\info.match info with\n      SOME(CICtor cvj np nf) ->\n       (match source_findRecRule rules cj with SOME rl ->\n         let margs=getAppArgs major in\n         if LENGTH margs=rr_ctorParams rl+rr_nfields rl then\n          source_promiseIotaSelected mode fe size sync actor infer eq d c cv mI rP rl cj cvj us usj args margs\n         else source_promiseLift(source_cachedPure NONE)\n        | NONE -> source_promiseLift(source_cachedPure NONE))\n     | _ -> source_promiseLift(source_cachedPure NONE))\n   | _ -> source_promiseLift(source_cachedPure NONE)`;;\nlet SOURCE_PROMISE_IOTA_PREPARED_REFINES = prove\n (`!mode fe size sync actor infer eq r.\n   (!d e.source_promiseRefines size sync(infer d e)(\\slots.source_cachedCallInfer(r slots)d e)) /\\\n   (!d a b.source_promiseRefines size sync(eq d a b)(\\slots.source_cachedCallDefeq(r slots)d a b)) ==>\n   !d c cv mI rP rules us args major.source_promiseRefines size sync\n    (source_promiseIotaPrepared mode fe size sync actor infer eq d c cv mI rP rules us args major)\n    (\\slots.source_cachedIotaPrepared mode(r slots)(source_promiseIndex fe slots)d c cv mI rP rules us args major)`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN REPEAT GEN_TAC THEN\n  REWRITE_TAC[SOURCE_PROMISE_IOTA_PREPARED;SOURCE_CACHED_IOTA_PREPARED] THEN\n  STRUCT_CASES_TAC(ISPEC `getAppFn major`(cases \"kexpr\")) THEN\n  REWRITE_TAC[] THEN TRY(REWRITE_TAC[SOURCE_PROMISE_LIFT_REFINES]) THEN\n  REWRITE_TAC[SOURCE_PROMISE_REFINES;SOURCE_PROMISE_BIND;SOURCE_PROMISE_FIND_CACHED;\n    SOURCE_PROMISE_LIFT;SOURCE_CACHED_PURE;distinctness \"sum\";injectivity \"sum\";PAIR_EQ] THEN\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  REPEAT(FIRST_X_ASSUM(DISJ_CASES_THEN STRIP_ASSUME_TAC)) THEN\n  ASM_MESON_TAC[SOURCE_PROMISE_REFINES;SOURCE_PROMISE_INDEX_FIND_PROGRESS;\n    SOURCE_PROMISE_INDEX_FIND_FINAL;SOURCE_PROMISE_IOTA_SELECTED_REFINES;\n    SOURCE_FORCE_RUN;SOURCE_FORCE_RUN_APPEND;SOURCE_FORCE_RUN_GOOD;LET_DEF;LET_END_DEF]);;\nlet source_actual_promise_iota_firing_theorems=[\n \"SOURCE_PROMISE_DEFEQ_LIST_REFINES\",SOURCE_PROMISE_DEFEQ_LIST_REFINES;\n \"SOURCE_PROMISE_IOTA_CERT_BINDER_REFINES\",SOURCE_PROMISE_IOTA_CERT_BINDER_REFINES;\n \"SOURCE_PROMISE_IOTA_CERT_HEAD_REFINES\",SOURCE_PROMISE_IOTA_CERT_HEAD_REFINES;\n \"SOURCE_PROMISE_IOTA_CERTS_REFINES\",SOURCE_PROMISE_IOTA_CERTS_REFINES;\n \"SOURCE_PROMISE_IOTA_INDEX_REFINES\",SOURCE_PROMISE_IOTA_INDEX_REFINES;\n \"SOURCE_PROMISE_IOTA_CASE3_REFINES\",SOURCE_PROMISE_IOTA_CASE3_REFINES;\n \"SOURCE_PROMISE_FIRE_TYPED_REFINES\",SOURCE_PROMISE_FIRE_TYPED_REFINES;\n \"SOURCE_PROMISE_FIRE_CHECK_REFINES\",SOURCE_PROMISE_FIRE_CHECK_REFINES;\n \"SOURCE_PROMISE_IOTA_SELECTED_REFINES\",SOURCE_PROMISE_IOTA_SELECTED_REFINES;\n \"SOURCE_PROMISE_IOTA_PREPARED_REFINES\",SOURCE_PROMISE_IOTA_PREPARED_REFINES];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE ACTUAL PROMISE IOTA FIRING VERIFIED] %s\\n%!\" name)source_actual_promise_iota_firing_theorems;;\n''')\nprint(p)\n"
+    }
+  ],
+  "archive_script": {
+    "path": "/tmp/conleche-archive-promise-iota-firing.py",
+    "sha256": "339a122ba73cc79d1a6d5a45d5bf05226aacda2b1d37bf1aeeefd8ec44976823",
+    "text": "from pathlib import Path\nimport json,hashlib,re,datetime,difflib\nroot=Path('/Users/fawadhaider/code/codex-verification-of-con-leche-holight');port=root/'port';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()\naudit=Path('/tmp/conleche-promise-iota-firing-source-audit.json');x=json.loads(audit.read_text());assert not x['issues'];deps={};quotes=0\nfor row in x['sources']:\n assert sha(port/row['path'])==row['sha256']\n for m in row['opens']:\n  p=port/'hol-light'/(m[0].lower()+m[1:]+'.ml');deps[m]={'path':str(p.relative_to(port)),'sha256':sha(p)}\n for q in re.findall(r'`([^`]*)`',row['text']):\n  stack=[]\n  for c in q:\n   if c in '([{':stack.append(c)\n   elif c in ')]}':assert stack and stack.pop()=={')':'(',']':'[','}':'{'}[c],row['path']\n  assert not stack,row['path'];quotes+=1\nanchors=[]\nfor name,ranges in {'ConLeche/Cached/CoreC.lean':[(180,250),(580,686)]}.items():\n p=root/'upstream-con-leche'/name;v=root/'upstream-con-agua/vendor/con-leche'/name;lines=p.read_text().splitlines(True);same=p.read_bytes()==v.read_bytes()\n anchors.append({'path':str(p.relative_to(root)),'sha256':sha(p),'agua_vendor_path':str(v.relative_to(root)),'agua_vendor_sha256':sha(v),'agua_vendor_byte_identical':same,'agua_vendor_diff':''.join(difflib.unified_diff(lines,v.read_text().splitlines(True)))if not same else'', 'excerpts':[{'first_line':a,'last_line':b,'text':''.join(lines[a-1:b])}for a,b in ranges]})\nx.update({'created_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'direct_source_dependencies':deps,'upstream_anchors':anchors,'quotation_delimiters':{'balanced':True,'count':quotes,'not_a_HOL_parser':True},'scope':[\n 'The selected iota path now executes the actual constructor lookup, rule selection, field-count guard, verified firing certificate and only then the cached rule-RHS read.',\n 'The verified certificate executes actual target-inductive metadata lookup, universe-cache list comparison, exhausted comparison error, nested pin instantiation, parameter comparisons, lazy constructor-type read, telescope certificates and residual-index comparisons in source order.',\n 'The telescope argument traversal preserves the actual nonempty bound-variable accumulator re-entry, instantiation-cache effects, inference and equality effects, and early false/error exits. It introduces no extra recursion cutoff.',\n 'Every read is connected to the completed promise primitive trace and one later snapshot. The remaining local premises are only recursive infer/defeq lane refinements; the former opaque selected-firing body premise has a concrete implementation.'\n ],'limitations':[\n 'One source /10 planned exports remains UNCOMPILED and UNSEALED. Source checks are not HOL parsing, OCaml typechecking, tactic execution or kernel acceptance. All427 prior sources remain unchanged; current draft count428.',\n 'The infer/defeq local hypotheses must be discharged by the actual six-slot knot induction and must not appear as new production worker callbacks.',\n 'Concrete major-rescue preparation, remaining inference/equality/whnf body projections and worker execution are open; native wait_for/CV/pool/ownership/atomic realization remains separate.',\n 'The root-reviewed minimal archived promise source compile is separate. No compiler/proof/parent action ran while authoring this file.'\n ],'process_retention':'No compiler/proof/linker/runtime/parent-control action or guard change.','source_audit_receipt':{'path':str(audit),'sha256':sha(audit)}})\np=Path('/tmp/conleche-draft-promise-iota-firing.py');x['source_generators']=[{'path':str(p),'sha256':sha(p),'text':p.read_text()}]\nx['archive_script']={'path':str(Path(__file__)),'sha256':sha(Path(__file__)),'text':Path(__file__).read_text()}\np=port/'verification/logs/hol-parser-promise-iota-firing-drafts-v1.json';assert not p.exists();p.write_text(json.dumps(x,indent=2)+'\\n');print(p,sha(p),x['planned_export_count'])\n"
+  }
+}

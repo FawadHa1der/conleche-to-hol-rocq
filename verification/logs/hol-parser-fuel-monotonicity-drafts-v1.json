@@ -1,0 +1,486 @@
+{
+  "status": "UNCOMPILED / UNSEALED: source audit only. No HOL term parsing, OCaml type check, tactics or kernel replay.",
+  "source_count": 10,
+  "planned_export_count": 71,
+  "issues": [],
+  "explicit_arity_checks": [],
+  "load_order": [
+    "Source_success_refinement",
+    "Source_refinement_inference",
+    "Source_refinement_primitives",
+    "Source_refinement_iota",
+    "Source_refinement_major",
+    "Source_refinement_normalization",
+    "Source_refinement_certificates",
+    "Source_refinement_equality",
+    "Source_knot_fuel_monotone",
+    "Source_fuel_run_composition"
+  ],
+  "sources": [
+    {
+      "path": "hol-light/source_success_refinement.ml",
+      "sha256": "d52ff68524a2eb7d98531bf07a1a2b07677fcc75ec4beb472c8f26ca45e5472a",
+      "text": "(* Mono.lean's success-refinement relation at the existing pure source\n   monad. These rules preserve successful values, not failure messages. *)\nopen Con_leche;;\nopen Source_inference;;\nopen Source_lambda;;\nlet SOURCE_RESULT_REFINES = new_definition\n `source_resultRefines (left:source_error+A) right <=>\n   !value. left=INR value ==> right=INR value`;;\nlet SOURCE_RESULT_REFINES_REFL = prove\n (`!left:source_error+A. source_resultRefines left left`,\n  REWRITE_TAC[SOURCE_RESULT_REFINES]);;\nlet SOURCE_RESULT_REFINES_TRANS = prove\n (`!left middle right:source_error+A.\n   source_resultRefines left middle /\\ source_resultRefines middle right ==>\n   source_resultRefines left right`,\n  REWRITE_TAC[SOURCE_RESULT_REFINES] THEN MESON_TAC[]);;\nlet SOURCE_RESULT_REFINES_THROW = prove\n (`!err:source_error. !right:source_error+A. source_resultRefines(INL err)right`,\n  REWRITE_TAC[SOURCE_RESULT_REFINES;distinctness \"sum\"]);;\nlet SOURCE_RESULT_REFINES_BIND = prove\n (`!left right:source_error+A. !f g:A->source_error+B.\n   source_resultRefines left right /\\\n   (!value. source_resultRefines(f value)(g value)) ==>\n   source_resultRefines(source_bind left f)(source_bind right g)`,\n  REWRITE_TAC[SOURCE_RESULT_REFINES;SOURCE_BIND_SUCCESS] THEN MESON_TAC[]);;\nlet SOURCE_RESULT_REFINES_IF = prove\n (`!condition:bool. !left right other other':source_error+A.\n   (condition ==> source_resultRefines left right) /\\\n   (~condition ==> source_resultRefines other other') ==>\n   source_resultRefines(if condition then left else other)(if condition then right else other')`,\n  REPEAT GEN_TAC THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN MESON_TAC[]);;\nlet SOURCE_CALLS_REFINES = new_definition\n `source_callsRefines env left right <=>\n   (!cheap d e. source_resultRefines(source_call_whnfcore left cheap env d e)\n     (source_call_whnfcore right cheap env d e)) /\\\n   (!d e. source_resultRefines(source_call_whnf left env d e)(source_call_whnf right env d e)) /\\\n   (!d e. source_resultRefines(source_call_infer left env d e)(source_call_infer right env d e)) /\\\n   (!d a b. source_resultRefines(source_call_defeq left env d a b)(source_call_defeq right env d a b)) /\\\n   (!d a b. source_resultRefines(source_call_defeqe left env d a b)(source_call_defeqe right env d a b)) /\\\n   (!d e. source_resultRefines(source_call_inferio left env d e)(source_call_inferio right env d e))`;;\nlet SOURCE_CALLS_REFINES_REFL = prove\n (`!env r. source_callsRefines env r r`,\n  REWRITE_TAC[SOURCE_CALLS_REFINES;SOURCE_RESULT_REFINES_REFL]);;\nlet SOURCE_CALLS_REFINES_TRANS = prove\n (`!env r s t. source_callsRefines env r s /\\ source_callsRefines env s t ==>\n   source_callsRefines env r t`,\n  REWRITE_TAC[SOURCE_CALLS_REFINES] THEN MESON_TAC[SOURCE_RESULT_REFINES_TRANS]);;\nlet SOURCE_CALLS_REFINES_IO = prove\n (`!env left right. source_callsRefines env left right ==>\n   source_callsRefines env(source_ioView left)(source_ioView right)`,\n  REWRITE_TAC[SOURCE_CALLS_REFINES;SOURCE_IO_VIEW;SOURCE_CALL_WHNFCORE;SOURCE_CALL_WHNF;\n    SOURCE_CALL_INFER;SOURCE_CALL_DEFEQ;SOURCE_CALL_DEFEQE;SOURCE_CALL_INFERIO] THEN MESON_TAC[]);;\nlet SOURCE_ENSURE_SORT_REFINES = prove\n (`!env left right d e. source_callsRefines env left right ==>\n   source_resultRefines(source_ensureSort left env d e)(source_ensureSort right env d e)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_ENSURE_SORT] THEN\n  MATCH_MP_TAC SOURCE_RESULT_REFINES_BIND THEN\n  ASM_MESON_TAC[SOURCE_CALLS_REFINES;SOURCE_RESULT_REFINES_REFL]);;\nlet SOURCE_DEFEQ_ARG_REFINES = prove\n (`!env left right d a ta ty. source_callsRefines env left right ==>\n   source_resultRefines(source_defeqArg left env d a ta ty)(source_defeqArg right env d a ta ty)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_DEFEQ_ARG] THEN\n  COND_CASES_TAC THEN ASM_MESON_TAC[SOURCE_CALLS_REFINES]);;\nlet source_success_refinement_theorems=[\n \"SOURCE_RESULT_REFINES_REFL\",SOURCE_RESULT_REFINES_REFL;\n \"SOURCE_RESULT_REFINES_TRANS\",SOURCE_RESULT_REFINES_TRANS;\n \"SOURCE_RESULT_REFINES_THROW\",SOURCE_RESULT_REFINES_THROW;\n \"SOURCE_RESULT_REFINES_BIND\",SOURCE_RESULT_REFINES_BIND;\n \"SOURCE_RESULT_REFINES_IF\",SOURCE_RESULT_REFINES_IF;\n \"SOURCE_CALLS_REFINES_REFL\",SOURCE_CALLS_REFINES_REFL;\n \"SOURCE_CALLS_REFINES_TRANS\",SOURCE_CALLS_REFINES_TRANS;\n \"SOURCE_CALLS_REFINES_IO\",SOURCE_CALLS_REFINES_IO;\n \"SOURCE_ENSURE_SORT_REFINES\",SOURCE_ENSURE_SORT_REFINES;\n \"SOURCE_DEFEQ_ARG_REFINES\",SOURCE_DEFEQ_ARG_REFINES];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE SUCCESS REFINEMENT VERIFIED] %s\\n%!\" name)source_success_refinement_theorems;;\n",
+      "exports": [
+        "SOURCE_RESULT_REFINES_REFL",
+        "SOURCE_RESULT_REFINES_TRANS",
+        "SOURCE_RESULT_REFINES_THROW",
+        "SOURCE_RESULT_REFINES_BIND",
+        "SOURCE_RESULT_REFINES_IF",
+        "SOURCE_CALLS_REFINES_REFL",
+        "SOURCE_CALLS_REFINES_TRANS",
+        "SOURCE_CALLS_REFINES_IO",
+        "SOURCE_ENSURE_SORT_REFINES",
+        "SOURCE_DEFEQ_ARG_REFINES"
+      ],
+      "opens": [
+        "Con_leche",
+        "Source_inference",
+        "Source_lambda"
+      ]
+    },
+    {
+      "path": "hol-light/source_refinement_inference.ml",
+      "sha256": "40c38df0d3542ac7f85951bffd180651f8a62c24a78135a3d4df38d516d158eb",
+      "text": "(* Success refinement of the actual inference bodies. Each bind keeps the\n   same successful intermediate value; case splits inspect only common\n   syntax and never assume that a recursive result is successful. *)\nopen Con_leche;;\nopen Source_inference;;\nopen Source_success_refinement;;\nlet source_refinement_match_case_tac : tactic = fun (asl,w as g) ->\n let allowed=frees w in\n let tm=find_term(fun tm -> let h,args=strip_comb tm in\n   is_const h && fst(dest_const h)=\"_MATCH\" && length args=2 &&\n   subset(frees(hd args))allowed)w in\n let scrutinee=hd(snd(strip_comb tm)) in\n let h,args=strip_comb scrutinee in\n let scrutinee=if is_const h && fst(dest_const h)=\"SOME\" && length args=1\n   then hd args else scrutinee in\n let constructor t=let h,_=strip_comb t in is_const h && mem(fst(dest_const h))\n   [\",\";\"EBVar\";\"EFVar\";\"ESort\";\"EApp\";\"EConst\";\"ELit\";\"ELam\";\"EForall\";\n    \"ELet\";\"EProj\";\"SOME\";\"NONE\";\"CONS\";\"NIL\"] in\n let h,args=strip_comb scrutinee in\n let scrutinee=if is_const h && fst(dest_const h)=\",\" && length args=2 then\n   (try find(fun t -> not(constructor t))args with Failure _ -> scrutinee)\n   else scrutinee in\n let scrutinee=if constructor scrutinee then\n   find(fun v -> let ctor,_=dest_type(type_of v) in\n    mem ctor [\"kexpr\";\"kliteral\";\"list\";\"option\";\"constant_info\"])(frees scrutinee)\n   else scrutinee in\n let ctor,_=dest_type(type_of scrutinee) in\n let th=if ctor=\"prod\" then PAIR_SURJECTIVE else cases ctor in\n STRUCT_CASES_TAC(ISPEC scrutinee th)g;;\nlet source_refinement_cond_tac : tactic = fun (asl,w as g) ->\n let allowed=frees w in\n let tm=find_term(fun tm -> let h,args=strip_comb tm in\n   is_const h && fst(dest_const h)=\"COND\" && length args=3 &&\n   subset(frees(hd args))allowed)w in\n ASM_CASES_TAC(hd(snd(strip_comb tm)))g;;\nlet rec source_refinement_tac facts : tactic = fun g ->\n (FIRST[\n   MATCH_ACCEPT_TAC SOURCE_RESULT_REFINES_REFL;\n   FIRST_ASSUM MATCH_ACCEPT_TAC;\n   FIRST_ASSUM(fun th -> MATCH_MP_TAC th THEN ASM_REWRITE_TAC[]);\n   MATCH_MP_TAC SOURCE_RESULT_REFINES_BIND THEN CONJ_TAC THENL\n    [source_refinement_tac facts;GEN_TAC THEN source_refinement_tac facts];\n   FIRST(List.map(fun th -> MATCH_MP_TAC th THEN ASM_REWRITE_TAC[])facts);\n   source_refinement_cond_tac THEN ASM_REWRITE_TAC[] THEN source_refinement_tac facts;\n   source_refinement_match_case_tac THEN ASM_REWRITE_TAC[] THEN source_refinement_tac facts;\n   ASM_MESON_TAC[SOURCE_CALLS_REFINES]])g;;\nlet SOURCE_INFER_BODY_REFINES = prove\n (`!full env left right d e. source_callsRefines env left right ==>\n   source_resultRefines(source_inferBody full left env d e)(source_inferBody full right env d e)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN STRUCT_CASES_TAC(ISPEC `e:kexpr`(cases \"kexpr\")) THEN\n  REWRITE_TAC[SOURCE_INFER_BODY] THEN\n  source_refinement_tac[SOURCE_ENSURE_SORT_REFINES;SOURCE_DEFEQ_ARG_REFINES]);;\nlet SOURCE_INFER_FULL_REFINES = prove\n (`!env left right d e. source_callsRefines env left right ==>\n   source_resultRefines(source_inferFullBody left env d e)(source_inferFullBody right env d e)`,\n  SIMP_TAC[SOURCE_INFER_FULL_BODY;SOURCE_INFER_BODY_REFINES]);;\nlet SOURCE_INFER_ONLY_REFINES = prove\n (`!env left right d e. source_callsRefines env left right ==>\n   source_resultRefines(source_inferOnlyBody left env d e)(source_inferOnlyBody right env d e)`,\n  SIMP_TAC[SOURCE_INFER_ONLY_BODY;SOURCE_INFER_BODY_REFINES]);;\nlet SOURCE_INFER_IO_BODY_REFINES = prove\n (`!env left right d e. source_callsRefines env left right ==>\n   source_resultRefines(source_inferOnlyBody(source_ioView left)env d e)\n    (source_inferOnlyBody(source_ioView right)env d e)`,\n  MESON_TAC[SOURCE_INFER_ONLY_REFINES;SOURCE_CALLS_REFINES_IO]);;\nlet source_refinement_inference_theorems=[\n \"SOURCE_INFER_BODY_REFINES\",SOURCE_INFER_BODY_REFINES;\n \"SOURCE_INFER_FULL_REFINES\",SOURCE_INFER_FULL_REFINES;\n \"SOURCE_INFER_ONLY_REFINES\",SOURCE_INFER_ONLY_REFINES;\n \"SOURCE_INFER_IO_BODY_REFINES\",SOURCE_INFER_IO_BODY_REFINES];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE REFINEMENT INFERENCE VERIFIED] %s\\n%!\" name)source_refinement_inference_theorems;;\n",
+      "exports": [
+        "SOURCE_INFER_BODY_REFINES",
+        "SOURCE_INFER_FULL_REFINES",
+        "SOURCE_INFER_ONLY_REFINES",
+        "SOURCE_INFER_IO_BODY_REFINES"
+      ],
+      "opens": [
+        "Con_leche",
+        "Source_inference",
+        "Source_success_refinement"
+      ]
+    },
+    {
+      "path": "hol-light/source_refinement_primitives.ml",
+      "sha256": "7bb0507a9ba8a1deef27ec4836fba01e5a2255ec4183674b47393ec3d47e856b",
+      "text": "(* Concrete leaf and list/telescope refinements for the knot monotonicity\n   induction. The original operations and their bounded loops are unchanged. *)\nopen Con_leche;;\nopen Source_inference;;\nopen Source_lambda;;\nopen Source_quick;;\nopen Source_literal_ops;;\nopen Source_native;;\nopen Source_proof_irrel;;\nopen Source_success_refinement;;\nopen Source_refinement_inference;;\nlet SOURCE_LAMS_INNER_REFINES = prove\n (`!mode env left right d b1 b2. source_callsRefines env left right ==>\n   source_resultRefines(source_defeqLamsInner mode left env d b1 b2)(source_defeqLamsInner mode right env d b1 b2)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_DEFEQ_LAMS_INNER;LET_DEF;LET_END_DEF] THEN\n  source_refinement_tac[]);;\nlet SOURCE_LAMS_REFINES = prove\n (`!fuel mode env left right d A1 b1 A2 b2. source_callsRefines env left right ==>\n   source_resultRefines(source_defeqLams mode left env fuel d A1 b1 A2 b2)\n    (source_defeqLams mode right env fuel d A1 b1 A2 b2)`,\n  INDUCT_TAC THEN REPEAT GEN_TAC THEN DISCH_TAC THEN\n  REWRITE_TAC[SOURCE_DEFEQ_LAMS;LET_DEF;LET_END_DEF] THEN\n  source_refinement_tac[SOURCE_LAMS_INNER_REFINES]);;\nlet SOURCE_QUICK_REFINES = prove\n (`!mode env left right d a b. source_callsRefines env left right ==>\n   source_resultRefines(source_quickDefEq mode left env d a b)(source_quickDefEq mode right env d a b)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_QUICK_DEFEQ;LET_DEF;LET_END_DEF] THEN\n  source_refinement_tac[SOURCE_LAMS_REFINES]);;\nlet SOURCE_DEFEQ_LIST_REFINES = prove\n (`!xs env left right d ys. source_callsRefines env left right ==>\n   source_resultRefines(source_defEqList left env d xs ys)(source_defEqList right env d xs ys)`,\n  LIST_INDUCT_TAC THEN REPEAT GEN_TAC THEN DISCH_TAC THEN\n  REWRITE_TAC[SOURCE_DEFEQ_LIST] THEN source_refinement_tac[]);;\nlet SOURCE_DEFEQ_SPINE_REFINES = prove\n (`!env left right d a b. source_callsRefines env left right ==>\n   source_resultRefines(source_defeqSpine left env d a b)(source_defeqSpine right env d a b)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_DEFEQ_SPINE;LET_DEF;LET_END_DEF] THEN\n  source_refinement_tac[SOURCE_DEFEQ_LIST_REFINES]);;\nlet SOURCE_MAJOR_LITERAL_REFINES = prove\n (`!lit env left right d. source_callsRefines env left right ==>\n   source_resultRefines(source_majorLiteral left env d lit)(source_majorLiteral right env d lit)`,\n  MATCH_MP_TAC literal_INDUCT THEN CONJ_TAC THEN REPEAT GEN_TAC THEN DISCH_TAC THEN\n  REWRITE_TAC[SOURCE_MAJOR_LITERAL] THEN source_refinement_tac[]);;\nlet SOURCE_LIT_MAJOR_REFINES = prove\n (`!env left right d e. source_callsRefines env left right ==>\n   source_resultRefines(source_litMajorToCtor left env d e)(source_litMajorToCtor right env d e)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_LIT_MAJOR_TO_CTOR;LET_DEF;LET_END_DEF] THEN\n  source_refinement_tac[SOURCE_MAJOR_LITERAL_REFINES]);;\nlet SOURCE_PROJ_LIT_REFINES = prove\n (`!env left right d e. source_callsRefines env left right ==>\n   source_resultRefines(source_projLitToCtor left env d e)(source_projLitToCtor right env d e)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_PROJ_LIT_TO_CTOR;LET_DEF;LET_END_DEF] THEN\n  source_refinement_tac[]);;\nlet SOURCE_REDUCE_NAT_REFINES = prove\n (`!env left right d e. source_callsRefines env left right ==>\n   source_resultRefines(source_reduceNat left env d e)(source_reduceNat right env d e)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_REDUCE_NAT;LET_DEF;LET_END_DEF] THEN\n  source_refinement_tac[]);;\nlet SOURCE_PROOF_IRREL_REFINES = prove\n (`!env left right d a b. source_callsRefines env left right ==>\n   source_resultRefines(source_proofIrrel left env d a b)(source_proofIrrel right env d a b)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_PROOF_IRREL;LET_DEF;LET_END_DEF] THEN\n  source_refinement_tac[]);;\nlet source_refinement_primitives_theorems=[\n \"SOURCE_LAMS_INNER_REFINES\",SOURCE_LAMS_INNER_REFINES;\n \"SOURCE_LAMS_REFINES\",SOURCE_LAMS_REFINES;\n \"SOURCE_QUICK_REFINES\",SOURCE_QUICK_REFINES;\n \"SOURCE_DEFEQ_LIST_REFINES\",SOURCE_DEFEQ_LIST_REFINES;\n \"SOURCE_DEFEQ_SPINE_REFINES\",SOURCE_DEFEQ_SPINE_REFINES;\n \"SOURCE_MAJOR_LITERAL_REFINES\",SOURCE_MAJOR_LITERAL_REFINES;\n \"SOURCE_LIT_MAJOR_REFINES\",SOURCE_LIT_MAJOR_REFINES;\n \"SOURCE_PROJ_LIT_REFINES\",SOURCE_PROJ_LIT_REFINES;\n \"SOURCE_REDUCE_NAT_REFINES\",SOURCE_REDUCE_NAT_REFINES;\n \"SOURCE_PROOF_IRREL_REFINES\",SOURCE_PROOF_IRREL_REFINES];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE REFINEMENT PRIMITIVES VERIFIED] %s\\n%!\" name)source_refinement_primitives_theorems;;\n\n",
+      "exports": [
+        "SOURCE_LAMS_INNER_REFINES",
+        "SOURCE_LAMS_REFINES",
+        "SOURCE_QUICK_REFINES",
+        "SOURCE_DEFEQ_LIST_REFINES",
+        "SOURCE_DEFEQ_SPINE_REFINES",
+        "SOURCE_MAJOR_LITERAL_REFINES",
+        "SOURCE_LIT_MAJOR_REFINES",
+        "SOURCE_PROJ_LIT_REFINES",
+        "SOURCE_REDUCE_NAT_REFINES",
+        "SOURCE_PROOF_IRREL_REFINES"
+      ],
+      "opens": [
+        "Con_leche",
+        "Source_inference",
+        "Source_lambda",
+        "Source_quick",
+        "Source_literal_ops",
+        "Source_native",
+        "Source_proof_irrel",
+        "Source_success_refinement",
+        "Source_refinement_inference"
+      ]
+    },
+    {
+      "path": "hol-light/source_refinement_iota.ml",
+      "sha256": "65b611610fb0b97cabbf8a109b36c86f965bf5b46cc6413377dfa69eaddfe669",
+      "text": "(* Actual iota firing success refinement, including constructor argument\n   certificates and the selected recursor rule. *)\nopen Con_leche;;\nopen Source_inference;;\nopen Source_iota;;\nopen Source_success_refinement;;\nopen Source_refinement_inference;;\nopen Source_refinement_primitives;;\nlet SOURCE_IOTA_CERTS_REFINES = prove\n (`!args env left right d ty. source_callsRefines env left right ==>\n   source_resultRefines(source_iotaCertsFull args left env d ty)(source_iotaCertsFull args right env d ty)`,\n  LIST_INDUCT_TAC THEN REPEAT GEN_TAC THEN DISCH_TAC THEN\n  REWRITE_TAC[SOURCE_IOTA_CERTS_FULL] THEN source_refinement_tac[]);;\nlet SOURCE_IOTA_INDEX_REFINES = prove\n (`!env left right d mI rP cnP ty margs idx. source_callsRefines env left right ==>\n   source_resultRefines(source_iotaIndexOk left env d mI rP cnP ty margs idx)(source_iotaIndexOk right env d mI rP cnP ty margs idx)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_IOTA_INDEX_OK;LET_DEF;LET_END_DEF] THEN\n  source_refinement_tac[SOURCE_DEFEQ_LIST_REFINES]);;\nlet SOURCE_FIRE_CHECK_REFINES = prove\n (`!mode env left right d cv mI rP rl cvj us usj args margs. source_callsRefines env left right ==>\n   source_resultRefines(source_fireCheck mode left env d cv mI rP rl cvj us usj args margs)(source_fireCheck mode right env d cv mI rP rl cvj us usj args margs)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_FIRE_CHECK;LET_DEF;LET_END_DEF] THEN\n  source_refinement_tac[SOURCE_DEFEQ_LIST_REFINES;SOURCE_IOTA_CERTS_REFINES;SOURCE_IOTA_INDEX_REFINES]);;\nlet SOURCE_IOTA_PREPARED_REFINES = prove\n (`!mode env left right d cv mI rP rules us args major. source_callsRefines env left right ==>\n   source_resultRefines(source_iotaPrepared mode left env d cv mI rP rules us args major)(source_iotaPrepared mode right env d cv mI rP rules us args major)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_IOTA_PREPARED;LET_DEF;LET_END_DEF] THEN\n  source_refinement_tac[SOURCE_FIRE_CHECK_REFINES]);;\nlet SOURCE_IOTA_REC_REFINES = prove\n (`!mode env left right prepare prepare' d e.\n   source_callsRefines env left right /\\\n   (!depth name rules major. source_resultRefines(prepare env depth name rules major)\n      (prepare' env depth name rules major)) ==>\n   source_resultRefines(source_iotaRec mode left prepare env d e)\n    (source_iotaRec mode right prepare' env d e)`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN REWRITE_TAC[SOURCE_IOTA_REC;LET_DEF;LET_END_DEF] THEN\n  source_refinement_tac[SOURCE_IOTA_PREPARED_REFINES]);;\nlet source_refinement_iota_theorems=[\n \"SOURCE_IOTA_CERTS_REFINES\",SOURCE_IOTA_CERTS_REFINES;\n \"SOURCE_IOTA_INDEX_REFINES\",SOURCE_IOTA_INDEX_REFINES;\n \"SOURCE_FIRE_CHECK_REFINES\",SOURCE_FIRE_CHECK_REFINES;\n \"SOURCE_IOTA_PREPARED_REFINES\",SOURCE_IOTA_PREPARED_REFINES;\n \"SOURCE_IOTA_REC_REFINES\",SOURCE_IOTA_REC_REFINES];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE REFINEMENT IOTA VERIFIED] %s\\n%!\" name)source_refinement_iota_theorems;;\n\n",
+      "exports": [
+        "SOURCE_IOTA_CERTS_REFINES",
+        "SOURCE_IOTA_INDEX_REFINES",
+        "SOURCE_FIRE_CHECK_REFINES",
+        "SOURCE_IOTA_PREPARED_REFINES",
+        "SOURCE_IOTA_REC_REFINES"
+      ],
+      "opens": [
+        "Con_leche",
+        "Source_inference",
+        "Source_iota",
+        "Source_success_refinement",
+        "Source_refinement_inference",
+        "Source_refinement_primitives"
+      ]
+    },
+    {
+      "path": "hol-light/source_refinement_major.ml",
+      "sha256": "00d957760e6891f403ecd23e10e40f36c2291f1f1fe1d0a8625de065e3157263",
+      "text": "(* The actual major rescue and preparation chain preserves successes.\n   Rule-k, recursive eta, And rescue and literal conversion remain in their\n   original order, with every stored guard retained. *)\nopen Con_leche;;\nopen Source_inference;;\nopen Source_major;;\nopen Source_success_refinement;;\nopen Source_refinement_inference;;\nopen Source_refinement_primitives;;\nopen Source_refinement_iota;;\nlet SOURCE_CHECKED_FABRICATION_REFINES = prove\n (`!mode env left right d tmaj major fab. source_callsRefines env left right ==>\n   source_resultRefines(source_checkedFabrication mode left env d tmaj major fab)(source_checkedFabrication mode right env d tmaj major fab)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_CHECKED_FABRICATION;LET_DEF;LET_END_DEF] THEN\n  source_refinement_tac[SOURCE_PROOF_IRREL_REFINES]);;\nlet SOURCE_MAJOR_TO_CTOR_REFINES = prove\n (`!mode env left right d recName rules major. source_callsRefines env left right ==>\n   source_resultRefines(source_majorToCtor mode left env d recName rules major)(source_majorToCtor mode right env d recName rules major)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_MAJOR_TO_CTOR;LET_DEF;LET_END_DEF] THEN\n  source_refinement_tac[SOURCE_CHECKED_FABRICATION_REFINES]);;\nlet SOURCE_PREPARE_MAJOR_REFINES = prove\n (`!mode env left right d recName rules major. source_callsRefines env left right ==>\n   source_resultRefines(source_prepareMajor mode left env d recName rules major)(source_prepareMajor mode right env d recName rules major)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_PREPARE_MAJOR;LET_DEF;LET_END_DEF] THEN\n  source_refinement_tac[SOURCE_MAJOR_TO_CTOR_REFINES;SOURCE_LIT_MAJOR_REFINES]);;\nlet SOURCE_RUN_IOTA_REFINES = prove\n (`!mode env left right d e. source_callsRefines env left right ==>\n   source_resultRefines(source_runIota mode left env d e)(source_runIota mode right env d e)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_RUN_IOTA] THEN\n  MATCH_MP_TAC SOURCE_IOTA_REC_REFINES THEN ASM_REWRITE_TAC[] THEN\n  ASM_MESON_TAC[SOURCE_PREPARE_MAJOR_REFINES]);;\nlet source_refinement_major_theorems=[\n \"SOURCE_CHECKED_FABRICATION_REFINES\",SOURCE_CHECKED_FABRICATION_REFINES;\n \"SOURCE_MAJOR_TO_CTOR_REFINES\",SOURCE_MAJOR_TO_CTOR_REFINES;\n \"SOURCE_PREPARE_MAJOR_REFINES\",SOURCE_PREPARE_MAJOR_REFINES;\n \"SOURCE_RUN_IOTA_REFINES\",SOURCE_RUN_IOTA_REFINES];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE REFINEMENT MAJOR VERIFIED] %s\\n%!\" name)source_refinement_major_theorems;;\n\n",
+      "exports": [
+        "SOURCE_CHECKED_FABRICATION_REFINES",
+        "SOURCE_MAJOR_TO_CTOR_REFINES",
+        "SOURCE_PREPARE_MAJOR_REFINES",
+        "SOURCE_RUN_IOTA_REFINES"
+      ],
+      "opens": [
+        "Con_leche",
+        "Source_inference",
+        "Source_major",
+        "Source_success_refinement",
+        "Source_refinement_inference",
+        "Source_refinement_primitives",
+        "Source_refinement_iota"
+      ]
+    },
+    {
+      "path": "hol-light/source_refinement_normalization.ml",
+      "sha256": "2df92c100619b2342819d3d2e028d45984e49fb451d05aea96693a0ee16120e5",
+      "text": "(* Exact weak-head core and outer loop success refinement. The loop's\n   source fuel is unchanged; this transports only the recursive call record. *)\nopen Con_leche;;\nopen Source_inference;;\nopen Source_whnf_core;;\nopen Source_whnf_loop;;\nopen Source_success_refinement;;\nopen Source_refinement_inference;;\nopen Source_refinement_primitives;;\nopen Source_refinement_major;;\nlet SOURCE_REDUCE_PROJ_CORE_REFINES = prove\n (`!mode env left right d sn i e. source_callsRefines env left right ==>\n   source_resultRefines(source_reduceProjCore mode left env d sn i e)(source_reduceProjCore mode right env d sn i e)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_REDUCE_PROJ_CORE;LET_DEF;LET_END_DEF] THEN\n  source_refinement_tac[SOURCE_PROJ_LIT_REFINES]);;\nlet SOURCE_WHNF_CORE_APP_REFINES = prove\n (`!mode env left right cheap d f a. source_callsRefines env left right ==>\n   source_resultRefines(source_whnfCoreApp mode left env cheap d f a)(source_whnfCoreApp mode right env cheap d f a)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_WHNF_CORE_APP;LET_DEF;LET_END_DEF] THEN\n  source_refinement_tac[SOURCE_RUN_IOTA_REFINES]);;\nlet SOURCE_WHNF_CORE_BODY_REFINES = prove\n (`!mode env left right cheap d e. source_callsRefines env left right ==>\n   source_resultRefines(source_whnfCoreBody mode left env cheap d e)\n    (source_whnfCoreBody mode right env cheap d e)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN STRUCT_CASES_TAC(ISPEC `e:kexpr`(cases \"kexpr\")) THEN\n  REWRITE_TAC[SOURCE_WHNF_CORE_BODY] THEN\n  source_refinement_tac[SOURCE_WHNF_CORE_APP_REFINES;SOURCE_REDUCE_PROJ_CORE_REFINES]);;\nlet SOURCE_WHNF_LOOP_REFINES = prove\n (`!fuel env left right d e. source_callsRefines env left right ==>\n   source_resultRefines(source_whnfLoop left env d fuel e)(source_whnfLoop right env d fuel e)`,\n  INDUCT_TAC THEN REPEAT GEN_TAC THEN DISCH_TAC THEN\n  REWRITE_TAC[SOURCE_WHNF_LOOP;SOURCE_WHNF_STEP] THEN\n  source_refinement_tac[SOURCE_REDUCE_NAT_REFINES]);;\nlet SOURCE_WHNF_BODY_REFINES = prove\n (`!env left right d e. source_callsRefines env left right ==>\n   source_resultRefines(source_whnfBody left env d e)(source_whnfBody right env d e)`,\n  SIMP_TAC[SOURCE_WHNF_BODY;SOURCE_WHNF_LOOP_REFINES]);;\nlet source_refinement_normalization_theorems=[\n \"SOURCE_REDUCE_PROJ_CORE_REFINES\",SOURCE_REDUCE_PROJ_CORE_REFINES;\n \"SOURCE_WHNF_CORE_APP_REFINES\",SOURCE_WHNF_CORE_APP_REFINES;\n \"SOURCE_WHNF_CORE_BODY_REFINES\",SOURCE_WHNF_CORE_BODY_REFINES;\n \"SOURCE_WHNF_LOOP_REFINES\",SOURCE_WHNF_LOOP_REFINES;\n \"SOURCE_WHNF_BODY_REFINES\",SOURCE_WHNF_BODY_REFINES];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE REFINEMENT NORMALIZATION VERIFIED] %s\\n%!\" name)source_refinement_normalization_theorems;;\n\n",
+      "exports": [
+        "SOURCE_REDUCE_PROJ_CORE_REFINES",
+        "SOURCE_WHNF_CORE_APP_REFINES",
+        "SOURCE_WHNF_CORE_BODY_REFINES",
+        "SOURCE_WHNF_LOOP_REFINES",
+        "SOURCE_WHNF_BODY_REFINES"
+      ],
+      "opens": [
+        "Con_leche",
+        "Source_inference",
+        "Source_whnf_core",
+        "Source_whnf_loop",
+        "Source_success_refinement",
+        "Source_refinement_inference",
+        "Source_refinement_primitives",
+        "Source_refinement_major"
+      ]
+    },
+    {
+      "path": "hol-light/source_refinement_certificates.ml",
+      "sha256": "011e44094ee5ec90bace5fe966bcab73a69fe3f4cde989bb8b3ac05f00af9ed6",
+      "text": "(* Actual equality certificate branches. No semantic eta or\n   proof-irrelevance claim is required for operational success refinement. *)\nopen Con_leche;;\nopen Source_inference;;\nopen Source_certificates;;\nopen Source_eta;;\nopen Source_success_refinement;;\nopen Source_refinement_inference;;\nopen Source_refinement_primitives;;\nlet SOURCE_PROP_IRREL_REFINES = prove\n (`!env left right d a b. source_callsRefines env left right ==>\n   source_resultRefines(source_propIrrel left env d a b)(source_propIrrel right env d a b)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_PROP_IRREL;LET_DEF;LET_END_DEF] THEN\n  source_refinement_tac[SOURCE_PROOF_IRREL_REFINES]);;\nlet SOURCE_STRUCT_ETA_WITH_REFINES = prove\n (`!env left right d a b wtb. source_callsRefines env left right ==>\n   source_resultRefines(source_structEtaCertWith left env d a b wtb)(source_structEtaCertWith right env d a b wtb)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_STRUCT_ETA_WITH;LET_DEF;LET_END_DEF] THEN\n  source_refinement_tac[SOURCE_DEFEQ_LIST_REFINES]);;\nlet SOURCE_STRUCT_ETA_CERT_REFINES = prove\n (`!env left right d a b. source_callsRefines env left right ==>\n   source_resultRefines(source_structEtaCert left env d a b)(source_structEtaCert right env d a b)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_STRUCT_ETA_CERT;LET_DEF;LET_END_DEF] THEN\n  source_refinement_tac[SOURCE_STRUCT_ETA_WITH_REFINES]);;\nlet SOURCE_STRUCT_UNIT_CERT_REFINES = prove\n (`!env left right d a b. source_callsRefines env left right ==>\n   source_resultRefines(source_structUnitCert left env d a b)(source_structUnitCert right env d a b)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_STRUCT_UNIT_CERT;LET_DEF;LET_END_DEF] THEN\n  source_refinement_tac[]);;\nlet SOURCE_STUCK_IRREL_REFINES = prove\n (`!env left right d a b. source_callsRefines env left right ==>\n   source_resultRefines(source_stuckIrrel left env d a b)(source_stuckIrrel right env d a b)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_STUCK_IRREL;LET_DEF;LET_END_DEF] THEN\n  source_refinement_tac[SOURCE_STRUCT_ETA_CERT_REFINES;SOURCE_STRUCT_UNIT_CERT_REFINES;SOURCE_PROOF_IRREL_REFINES]);;\nlet SOURCE_ETA_CERT_REFINES = prove\n (`!mode env left right d A body b. source_callsRefines env left right ==>\n   source_resultRefines(source_etaCert mode left env d A body b)(source_etaCert mode right env d A body b)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_ETA_CERT;LET_DEF;LET_END_DEF] THEN\n  source_refinement_tac[]);;\nlet source_refinement_certificates_theorems=[\n \"SOURCE_PROP_IRREL_REFINES\",SOURCE_PROP_IRREL_REFINES;\n \"SOURCE_STRUCT_ETA_WITH_REFINES\",SOURCE_STRUCT_ETA_WITH_REFINES;\n \"SOURCE_STRUCT_ETA_CERT_REFINES\",SOURCE_STRUCT_ETA_CERT_REFINES;\n \"SOURCE_STRUCT_UNIT_CERT_REFINES\",SOURCE_STRUCT_UNIT_CERT_REFINES;\n \"SOURCE_STUCK_IRREL_REFINES\",SOURCE_STUCK_IRREL_REFINES;\n \"SOURCE_ETA_CERT_REFINES\",SOURCE_ETA_CERT_REFINES];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE REFINEMENT CERTIFICATES VERIFIED] %s\\n%!\" name)source_refinement_certificates_theorems;;\n\n",
+      "exports": [
+        "SOURCE_PROP_IRREL_REFINES",
+        "SOURCE_STRUCT_ETA_WITH_REFINES",
+        "SOURCE_STRUCT_ETA_CERT_REFINES",
+        "SOURCE_STRUCT_UNIT_CERT_REFINES",
+        "SOURCE_STUCK_IRREL_REFINES",
+        "SOURCE_ETA_CERT_REFINES"
+      ],
+      "opens": [
+        "Con_leche",
+        "Source_inference",
+        "Source_certificates",
+        "Source_eta",
+        "Source_success_refinement",
+        "Source_refinement_inference",
+        "Source_refinement_primitives"
+      ]
+    },
+    {
+      "path": "hol-light/source_refinement_equality.ml",
+      "sha256": "52dde1593d0b65708b997e6b02370809de79e006bae7e0e91c53c31b8e28f3b4",
+      "text": "(* Success refinement through the exact lazy-delta and equality body.\n   Both bounded delta loops are handled by induction on their own fuel. *)\nopen Con_leche;;\nopen Source_inference;;\nopen Source_defeq_body;;\nopen Source_success_refinement;;\nopen Source_refinement_inference;;\nopen Source_refinement_primitives;;\nopen Source_refinement_normalization;;\nopen Source_refinement_certificates;;\nlet SOURCE_BOOL_TRUE_REFINES = prove\n (`!env left right d a. source_callsRefines env left right ==>\n   source_resultRefines(source_boolTrueShortcut left env d a)(source_boolTrueShortcut right env d a)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_BOOL_TRUE_SHORTCUT;LET_DEF;LET_END_DEF] THEN\n  source_refinement_tac[]);;\nlet SOURCE_DEFEQ_OFFSET_REFINES = prove\n (`!env left right d a b. source_callsRefines env left right ==>\n   source_resultRefines(source_defeqOffset left env d a b)(source_defeqOffset right env d a b)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_DEFEQ_OFFSET;LET_DEF;LET_END_DEF] THEN\n  source_refinement_tac[]);;\nlet SOURCE_UNFOLD_PROJ_APP_REFINES = prove\n (`!env left right d e. source_callsRefines env left right ==>\n   source_resultRefines(source_tryUnfoldProjApp left env d e)(source_tryUnfoldProjApp right env d e)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_TRY_UNFOLD_PROJ_APP;LET_DEF;LET_END_DEF] THEN\n  source_refinement_tac[]);;\nlet SOURCE_DELTA_QUICK_REFINES = prove\n (`!mode env left right d a b. source_callsRefines env left right ==>\n   source_resultRefines(source_deltaQuick mode left env d a b)(source_deltaQuick mode right env d a b)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_DELTA_QUICK;LET_DEF;LET_END_DEF] THEN\n  source_refinement_tac[SOURCE_QUICK_REFINES]);;\nlet SOURCE_DELTA_LEFT_REFINES = prove\n (`!mode env left right d a b. source_callsRefines env left right ==>\n   source_resultRefines(source_deltaLeft mode left env d a b)(source_deltaLeft mode right env d a b)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_DELTA_LEFT;LET_DEF;LET_END_DEF] THEN\n  source_refinement_tac[SOURCE_DELTA_QUICK_REFINES]);;\nlet SOURCE_DELTA_RIGHT_REFINES = prove\n (`!mode env left right d a b. source_callsRefines env left right ==>\n   source_resultRefines(source_deltaRight mode left env d a b)(source_deltaRight mode right env d a b)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_DELTA_RIGHT;LET_DEF;LET_END_DEF] THEN\n  source_refinement_tac[SOURCE_DELTA_QUICK_REFINES]);;\nlet SOURCE_DELTA_BOTH_REFINES = prove\n (`!mode env left right d a b. source_callsRefines env left right ==>\n   source_resultRefines(source_deltaBoth mode left env d a b)(source_deltaBoth mode right env d a b)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_DELTA_BOTH;LET_DEF;LET_END_DEF] THEN\n  source_refinement_tac[SOURCE_DELTA_QUICK_REFINES]);;\nlet SOURCE_LAZY_DELTA_STEP_REFINES = prove\n (`!mode env left right d a b. source_callsRefines env left right ==>\n   source_resultRefines(source_lazyDeltaStep mode left env d a b)(source_lazyDeltaStep mode right env d a b)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_LAZY_DELTA_STEP;LET_DEF;LET_END_DEF] THEN\n  source_refinement_tac[SOURCE_DELTA_LEFT_REFINES;SOURCE_DELTA_RIGHT_REFINES;SOURCE_DELTA_BOTH_REFINES;SOURCE_DELTA_QUICK_REFINES;SOURCE_UNFOLD_PROJ_APP_REFINES;SOURCE_DEFEQ_SPINE_REFINES]);;\nlet SOURCE_LAZY_DELTA_REFINES = prove\n (`!fuel mode env left right d a b. source_callsRefines env left right ==>\n   source_resultRefines(source_lazyDeltaReduction mode left env d fuel a b)\n    (source_lazyDeltaReduction mode right env d fuel a b)`,\n  INDUCT_TAC THEN REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_LAZY_DELTA_REDUCTION] THEN\n  source_refinement_tac[SOURCE_DEFEQ_OFFSET_REFINES;SOURCE_REDUCE_NAT_REFINES;SOURCE_LAZY_DELTA_STEP_REFINES]);;\nlet SOURCE_LAZY_DELTA_PROJ_REFINES = prove\n (`!fuel mode env left right d sn i a b. source_callsRefines env left right ==>\n   source_resultRefines(source_lazyDeltaProjReduction mode left env d sn i fuel a b)\n    (source_lazyDeltaProjReduction mode right env d sn i fuel a b)`,\n  INDUCT_TAC THEN REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_LAZY_DELTA_PROJ_REDUCTION] THEN\n  source_refinement_tac[SOURCE_LAZY_DELTA_STEP_REFINES;SOURCE_REDUCE_PROJ_CORE_REFINES]);;\nlet SOURCE_DEFEQ_PROJ_PAIR_REFINES = prove\n (`!mode env left right d a b. source_callsRefines env left right ==>\n   source_resultRefines(source_defeqProjPair mode left env d a b)(source_defeqProjPair mode right env d a b)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_DEFEQ_PROJ_PAIR;LET_DEF;LET_END_DEF] THEN\n  source_refinement_tac[SOURCE_LAZY_DELTA_PROJ_REFINES]);;\nlet SOURCE_DEFEQ_STUCK_REFINES = prove\n (`!mode env left right d a b. source_callsRefines env left right ==>\n   source_resultRefines(source_defeqStuck mode left env d a b)(source_defeqStuck mode right env d a b)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_DEFEQ_STUCK;LET_DEF;LET_END_DEF] THEN\n  source_refinement_tac[SOURCE_STUCK_IRREL_REFINES;SOURCE_DEFEQ_LIST_REFINES;SOURCE_ETA_CERT_REFINES]);;\nlet SOURCE_DEFEQ_BODY_REFINES = prove\n (`!mode env left right d a b. source_callsRefines env left right ==>\n   source_resultRefines(source_defeqBody mode left env d a b)(source_defeqBody mode right env d a b)`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN REWRITE_TAC[SOURCE_DEFEQ_BODY;LET_DEF;LET_END_DEF] THEN\n  source_refinement_tac[SOURCE_BOOL_TRUE_REFINES;SOURCE_QUICK_REFINES;SOURCE_PROP_IRREL_REFINES;SOURCE_LAZY_DELTA_REFINES;SOURCE_DEFEQ_PROJ_PAIR_REFINES;SOURCE_DEFEQ_STUCK_REFINES]);;\nlet source_refinement_equality_theorems=[\n \"SOURCE_BOOL_TRUE_REFINES\",SOURCE_BOOL_TRUE_REFINES;\n \"SOURCE_DEFEQ_OFFSET_REFINES\",SOURCE_DEFEQ_OFFSET_REFINES;\n \"SOURCE_UNFOLD_PROJ_APP_REFINES\",SOURCE_UNFOLD_PROJ_APP_REFINES;\n \"SOURCE_DELTA_QUICK_REFINES\",SOURCE_DELTA_QUICK_REFINES;\n \"SOURCE_DELTA_LEFT_REFINES\",SOURCE_DELTA_LEFT_REFINES;\n \"SOURCE_DELTA_RIGHT_REFINES\",SOURCE_DELTA_RIGHT_REFINES;\n \"SOURCE_DELTA_BOTH_REFINES\",SOURCE_DELTA_BOTH_REFINES;\n \"SOURCE_LAZY_DELTA_STEP_REFINES\",SOURCE_LAZY_DELTA_STEP_REFINES;\n \"SOURCE_LAZY_DELTA_REFINES\",SOURCE_LAZY_DELTA_REFINES;\n \"SOURCE_LAZY_DELTA_PROJ_REFINES\",SOURCE_LAZY_DELTA_PROJ_REFINES;\n \"SOURCE_DEFEQ_PROJ_PAIR_REFINES\",SOURCE_DEFEQ_PROJ_PAIR_REFINES;\n \"SOURCE_DEFEQ_STUCK_REFINES\",SOURCE_DEFEQ_STUCK_REFINES;\n \"SOURCE_DEFEQ_BODY_REFINES\",SOURCE_DEFEQ_BODY_REFINES];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE REFINEMENT EQUALITY VERIFIED] %s\\n%!\" name)source_refinement_equality_theorems;;\n\n",
+      "exports": [
+        "SOURCE_BOOL_TRUE_REFINES",
+        "SOURCE_DEFEQ_OFFSET_REFINES",
+        "SOURCE_UNFOLD_PROJ_APP_REFINES",
+        "SOURCE_DELTA_QUICK_REFINES",
+        "SOURCE_DELTA_LEFT_REFINES",
+        "SOURCE_DELTA_RIGHT_REFINES",
+        "SOURCE_DELTA_BOTH_REFINES",
+        "SOURCE_LAZY_DELTA_STEP_REFINES",
+        "SOURCE_LAZY_DELTA_REFINES",
+        "SOURCE_LAZY_DELTA_PROJ_REFINES",
+        "SOURCE_DEFEQ_PROJ_PAIR_REFINES",
+        "SOURCE_DEFEQ_STUCK_REFINES",
+        "SOURCE_DEFEQ_BODY_REFINES"
+      ],
+      "opens": [
+        "Con_leche",
+        "Source_inference",
+        "Source_defeq_body",
+        "Source_success_refinement",
+        "Source_refinement_inference",
+        "Source_refinement_primitives",
+        "Source_refinement_normalization",
+        "Source_refinement_certificates"
+      ]
+    },
+    {
+      "path": "hol-light/source_knot_fuel_monotone.ml",
+      "sha256": "eaebeb863590700bb945589f03e587bb6b31a15ee8ce88f87d1dbf637e39c989",
+      "text": "(* Genuine knot fuel monotonicity from the literal body refinements.\n   The induction quantifies over every mode so the eager recursive tower\n   uses the same induction hypothesis at source_toEager mode. *)\nopen Con_leche;;\nopen Source_inference;;\nopen Source_knot;;\nopen Source_lambda;;\nopen Source_success_refinement;;\nopen Source_refinement_inference;;\nopen Source_refinement_normalization;;\nopen Source_refinement_equality;;\nopen Source_cached_memo_lanes;;\nlet SOURCE_KNOT_FUEL_REFINES = prove\n (`!fuel larger. fuel<=larger ==> !mode env.\n   source_callsRefines env(source_pureKnot mode fuel)(source_pureKnot mode larger)`,\n  INDUCT_TAC THENL\n   [REPEAT GEN_TAC THEN REWRITE_TAC[LE_0;SOURCE_CALLS_REFINES;SOURCE_PURE_KNOT;\n     SOURCE_CORE_KNOT;SOURCE_CALL_WHNFCORE;SOURCE_CALL_WHNF;SOURCE_CALL_INFER;\n     SOURCE_CALL_DEFEQ;SOURCE_CALL_DEFEQE;SOURCE_CALL_INFERIO;SOURCE_RESULT_REFINES;\n     SOURCE_FAIL;distinctness \"sum\"];ALL_TAC] THEN\n  X_GEN_TAC `larger:num` THEN\n  DISJ_CASES_THEN2 SUBST1_TAC(X_CHOOSE_THEN `next:num` SUBST1_TAC)(SPEC `larger:num` num_CASES) THEN\n  REWRITE_TAC[ARITH_RULE `~(SUC fuel<=0)`;LE_SUC] THEN DISCH_TAC THEN\n  MAP_EVERY X_GEN_TAC[`mode:source_mode`;`env:kenv`] THEN\n  SUBGOAL_THEN\n   `source_callsRefines env(source_pureKnot mode fuel)(source_pureKnot mode next) /\\\n    source_callsRefines env(source_pureKnot(source_toEager mode)fuel)\n      (source_pureKnot(source_toEager mode)next)` STRIP_ASSUME_TAC THENL\n   [ASM_MESON_TAC[];ALL_TAC] THEN\n  REWRITE_TAC[SOURCE_CALLS_REFINES;SOURCE_KNOT_CORE_SLOT;SOURCE_KNOT_WHNF_SLOT;\n    SOURCE_KNOT_INFER_SLOT;SOURCE_KNOT_DEFEQ_SLOT;SOURCE_KNOT_EAGER_SLOT;SOURCE_KNOT_IO_SLOT] THEN\n  ASM_MESON_TAC[SOURCE_WHNF_CORE_BODY_REFINES;SOURCE_WHNF_BODY_REFINES;\n    SOURCE_INFER_FULL_REFINES;SOURCE_DEFEQ_BODY_REFINES;SOURCE_INFER_IO_BODY_REFINES]);;\nlet SOURCE_KNOT_UNARY_FUEL_MONO = prove\n (`!lane mode env fuel larger d e value. fuel<=larger /\\\n   source_cachedUnaryPure lane(source_pureKnot mode fuel)env d e=INR value ==>\n   source_cachedUnaryPure lane(source_pureKnot mode larger)env d e=INR value`,\n  MATCH_MP_TAC source_memo_lane_INDUCT THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THEN\n  REWRITE_TAC[SOURCE_CACHED_UNARY_PURE] THEN\n  MESON_TAC[SOURCE_KNOT_FUEL_REFINES;SOURCE_CALLS_REFINES;SOURCE_RESULT_REFINES]);;\nlet SOURCE_KNOT_BINARY_FUEL_MONO = prove\n (`!mode env fuel larger d a b value. fuel<=larger /\\\n   source_call_defeq(source_pureKnot mode fuel)env d a b=INR value ==>\n   source_call_defeq(source_pureKnot mode larger)env d a b=INR value`,\n  MESON_TAC[SOURCE_KNOT_FUEL_REFINES;SOURCE_CALLS_REFINES;SOURCE_RESULT_REFINES]);;\nlet SOURCE_KNOT_EAGER_FUEL_MONO = prove\n (`!mode env fuel larger d a b value. fuel<=larger /\\\n   source_call_defeqe(source_pureKnot mode fuel)env d a b=INR value ==>\n   source_call_defeqe(source_pureKnot mode larger)env d a b=INR value`,\n  MESON_TAC[SOURCE_KNOT_FUEL_REFINES;SOURCE_CALLS_REFINES;SOURCE_RESULT_REFINES]);;\nlet SOURCE_KNOT_ENSURE_SORT_FUEL_MONO = prove\n (`!mode env fuel larger d e value. fuel<=larger /\\\n   source_ensureSort(source_pureKnot mode fuel)env d e=INR value ==>\n   source_ensureSort(source_pureKnot mode larger)env d e=INR value`,\n  MESON_TAC[SOURCE_KNOT_FUEL_REFINES;SOURCE_ENSURE_SORT_REFINES;SOURCE_RESULT_REFINES]);;\nlet source_knot_fuel_monotone_theorems=[\n \"SOURCE_KNOT_FUEL_REFINES\",SOURCE_KNOT_FUEL_REFINES;\n \"SOURCE_KNOT_UNARY_FUEL_MONO\",SOURCE_KNOT_UNARY_FUEL_MONO;\n \"SOURCE_KNOT_BINARY_FUEL_MONO\",SOURCE_KNOT_BINARY_FUEL_MONO;\n \"SOURCE_KNOT_EAGER_FUEL_MONO\",SOURCE_KNOT_EAGER_FUEL_MONO;\n \"SOURCE_KNOT_ENSURE_SORT_FUEL_MONO\",SOURCE_KNOT_ENSURE_SORT_FUEL_MONO];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE KNOT FUEL MONOTONE VERIFIED] %s\\n%!\" name)source_knot_fuel_monotone_theorems;;\n",
+      "exports": [
+        "SOURCE_KNOT_FUEL_REFINES",
+        "SOURCE_KNOT_UNARY_FUEL_MONO",
+        "SOURCE_KNOT_BINARY_FUEL_MONO",
+        "SOURCE_KNOT_EAGER_FUEL_MONO",
+        "SOURCE_KNOT_ENSURE_SORT_FUEL_MONO"
+      ],
+      "opens": [
+        "Con_leche",
+        "Source_inference",
+        "Source_knot",
+        "Source_lambda",
+        "Source_success_refinement",
+        "Source_refinement_inference",
+        "Source_refinement_normalization",
+        "Source_refinement_equality",
+        "Source_cached_memo_lanes"
+      ]
+    },
+    {
+      "path": "hol-light/source_fuel_run_composition.ml",
+      "sha256": "f92c53c26bc22d0e6b8482787b99e01f9d06a8df05c431b66351ee9eec3205d1",
+      "text": "(* FueledM/Runs at the existing source monad. Common fuel is constructed\n   from two successful witnesses after monotonicity is proved; no global\n   bound, default fuel, or fixed-fuel acceptance premise is assumed. *)\nopen Con_leche;;\nopen Source_inference;;\nopen Source_lambda;;\nopen Source_success_refinement;;\nopen Source_knot_fuel_monotone;;\nlet SOURCE_FUEL_MONOTONE = new_definition\n `source_fuelMonotone(p:num->source_error+A) <=>\n   !fuel larger value. fuel<=larger /\\ p fuel=INR value ==> p larger=INR value`;;\nlet SOURCE_FUEL_RUNS = new_definition\n `source_fuelRuns(p:num->source_error+A)value <=> ?fuel. p fuel=INR value`;;\nlet SOURCE_FUEL_MONOTONE_PURE = prove\n (`!value:A. source_fuelMonotone(\\fuel:num. INR value:source_error+A)`,\n  REWRITE_TAC[SOURCE_FUEL_MONOTONE]);;\nlet SOURCE_FUEL_MONOTONE_THROW = prove\n (`!err:source_error. source_fuelMonotone(\\fuel:num. INL err:source_error+A)`,\n  REWRITE_TAC[SOURCE_FUEL_MONOTONE;distinctness \"sum\"]);;\nlet SOURCE_FUEL_MONOTONE_BIND = prove\n (`!p:num->source_error+A. !k:A->num->source_error+B.\n   source_fuelMonotone p /\\ (!a. source_fuelMonotone(k a)) ==>\n   source_fuelMonotone(\\fuel. source_bind(p fuel)(\\a. k a fuel))`,\n  REWRITE_TAC[SOURCE_FUEL_MONOTONE;SOURCE_BIND_SUCCESS] THEN MESON_TAC[]);;\nlet SOURCE_FUEL_RUNS_PURE = prove\n (`!a b:A. source_fuelRuns(\\fuel:num. INR a:source_error+A)b <=> a=b`,\n  REWRITE_TAC[SOURCE_FUEL_RUNS;injectivity \"sum\"]);;\nlet SOURCE_FUEL_RUNS_COMMON = prove\n (`!p:num->source_error+A. !q:num->source_error+B. !a b.\n   source_fuelMonotone p /\\ source_fuelMonotone q /\\ source_fuelRuns p a /\\ source_fuelRuns q b ==>\n   ?fuel. p fuel=INR a /\\ q fuel=INR b`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_FUEL_RUNS] THEN STRIP_TAC THEN\n  SUBGOAL_THEN `?first. (p:num->source_error+A)first=INR a`\n    (X_CHOOSE_TAC `first:num`) THENL [ASM_MESON_TAC[];ALL_TAC] THEN\n  SUBGOAL_THEN `?second. (q:num->source_error+B)second=INR b`\n    (X_CHOOSE_TAC `second:num`) THENL [ASM_MESON_TAC[];ALL_TAC] THEN\n  EXISTS_TAC `first+second:num` THEN ASM_MESON_TAC[SOURCE_FUEL_MONOTONE;\n    ARITH_RULE `first<=first+second`;ARITH_RULE `second<=first+second`]);;\nlet SOURCE_FUEL_RUNS_BIND = prove\n (`!p:num->source_error+A. !k:A->num->source_error+B. !value.\n   source_fuelMonotone p /\\ (!a. source_fuelMonotone(k a)) ==>\n   (source_fuelRuns(\\fuel. source_bind(p fuel)(\\a. k a fuel))value <=>\n    ?a. source_fuelRuns p a /\\ source_fuelRuns(k a)value)`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN EQ_TAC THENL\n   [REWRITE_TAC[SOURCE_FUEL_RUNS;SOURCE_BIND_SUCCESS] THEN MESON_TAC[];\n    DISCH_THEN(X_CHOOSE_THEN `a:A` STRIP_ASSUME_TAC) THEN\n    SUBGOAL_THEN `?fuel. (p:num->source_error+A)fuel=INR a /\\\n      (k:A->num->source_error+B)a fuel=INR value` MP_TAC THENL\n     [ASM_MESON_TAC[SOURCE_FUEL_RUNS_COMMON];\n      REWRITE_TAC[SOURCE_FUEL_RUNS;SOURCE_BIND_SUCCESS] THEN MESON_TAC[]]]);;\nlet SOURCE_KNOT_UNARY_FAMILY_MONOTONE = prove\n (`!lane mode env d e.\n   source_fuelMonotone(\\fuel. source_cachedUnaryPure lane(source_pureKnot mode fuel)env d e)`,\n  REWRITE_TAC[SOURCE_FUEL_MONOTONE] THEN MESON_TAC[SOURCE_KNOT_UNARY_FUEL_MONO]);;\nlet SOURCE_KNOT_BINARY_FAMILY_MONOTONE = prove\n (`!mode env d a b.\n   source_fuelMonotone(\\fuel. source_call_defeq(source_pureKnot mode fuel)env d a b) /\\\n   source_fuelMonotone(\\fuel. source_call_defeqe(source_pureKnot mode fuel)env d a b)`,\n  REWRITE_TAC[SOURCE_FUEL_MONOTONE] THEN\n  MESON_TAC[SOURCE_KNOT_BINARY_FUEL_MONO;SOURCE_KNOT_EAGER_FUEL_MONO]);;\nlet SOURCE_KNOT_SORT_FAMILY_MONOTONE = prove\n (`!mode env d e.\n   source_fuelMonotone(\\fuel. source_ensureSort(source_pureKnot mode fuel)env d e)`,\n  REWRITE_TAC[SOURCE_FUEL_MONOTONE] THEN MESON_TAC[SOURCE_KNOT_ENSURE_SORT_FUEL_MONO]);;\nlet source_fuel_run_composition_theorems=[\n \"SOURCE_FUEL_MONOTONE_PURE\",SOURCE_FUEL_MONOTONE_PURE;\n \"SOURCE_FUEL_MONOTONE_THROW\",SOURCE_FUEL_MONOTONE_THROW;\n \"SOURCE_FUEL_MONOTONE_BIND\",SOURCE_FUEL_MONOTONE_BIND;\n \"SOURCE_FUEL_RUNS_PURE\",SOURCE_FUEL_RUNS_PURE;\n \"SOURCE_FUEL_RUNS_COMMON\",SOURCE_FUEL_RUNS_COMMON;\n \"SOURCE_FUEL_RUNS_BIND\",SOURCE_FUEL_RUNS_BIND;\n \"SOURCE_KNOT_UNARY_FAMILY_MONOTONE\",SOURCE_KNOT_UNARY_FAMILY_MONOTONE;\n \"SOURCE_KNOT_BINARY_FAMILY_MONOTONE\",SOURCE_KNOT_BINARY_FAMILY_MONOTONE;\n \"SOURCE_KNOT_SORT_FAMILY_MONOTONE\",SOURCE_KNOT_SORT_FAMILY_MONOTONE];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE FUEL RUN COMPOSITION VERIFIED] %s\\n%!\" name)source_fuel_run_composition_theorems;;\n",
+      "exports": [
+        "SOURCE_FUEL_MONOTONE_PURE",
+        "SOURCE_FUEL_MONOTONE_THROW",
+        "SOURCE_FUEL_MONOTONE_BIND",
+        "SOURCE_FUEL_RUNS_PURE",
+        "SOURCE_FUEL_RUNS_COMMON",
+        "SOURCE_FUEL_RUNS_BIND",
+        "SOURCE_KNOT_UNARY_FAMILY_MONOTONE",
+        "SOURCE_KNOT_BINARY_FAMILY_MONOTONE",
+        "SOURCE_KNOT_SORT_FAMILY_MONOTONE"
+      ],
+      "opens": [
+        "Con_leche",
+        "Source_inference",
+        "Source_lambda",
+        "Source_success_refinement",
+        "Source_knot_fuel_monotone"
+      ]
+    }
+  ],
+  "preserved_268_sources": [
+    {
+      "path": "verification/logs/hol-parser-arbitrary-fuel-indexed-drafts-v1.json",
+      "sha256": "39a0d85ffbeea4a59d22b8eae7a61967fe97460bd0c0c6422194ce46a7c73269",
+      "source_count": 25,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-anyfuel-constructor-drafts-v1.json",
+      "sha256": "ccab952ea4e6ff776b75762a9d84985069e275e652e749080a43bc996bc94545",
+      "source_count": 103,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-anyfuel-block-drafts-v1.json",
+      "sha256": "43a1367099146b4e94acd5ac90a1d271b884f2286dd8154997ada8eb105184e6",
+      "source_count": 106,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-anyfuel-history-endpoints-drafts-v1.json",
+      "sha256": "35eab64c56323b503ceb6835d212ad2f27f1683513de187feafd99dd546f29ea",
+      "source_count": 6,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-indexed-push-chain-drafts-v1.json",
+      "sha256": "f073f8f1c43de4fbc0b7261a57db3776b31a21838a81c18b8388b40be3a8759b",
+      "source_count": 4,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-fresh-chain-drafts-v1.json",
+      "sha256": "e7f9a39585ecacf921dfe0fb3076fe7d18ea9b63a906d3b0a44dd5ad6d3934c1",
+      "source_count": 9,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-installer-guards-drafts-v1.json",
+      "sha256": "c2c085c25eccb4bc0b0eaefee869757ff1bcbab0df144f70497a625cde51bb48",
+      "source_count": 10,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-memo-depth-drafts-v1.json",
+      "sha256": "7b498a6e6fd1c8f6fe85006942a906598756b6c7a770488593df6273a487a402",
+      "source_count": 5,
+      "all_live_sources_unchanged": true
+    }
+  ],
+  "audit_script": {
+    "path": "/tmp/conleche-audit-fuel-monotonicity.py",
+    "sha256": "703141ce2531c8be6afcec0fb86f1ffea7ec83864f121dc2492f9258a9cff42b",
+    "text": "from pathlib import Path\nimport ast, hashlib, json, re\n\nroot = Path('/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port')\nbase = root / 'hol-light'\nlogs = root / 'verification/logs'\nnames = ['source_success_refinement','source_refinement_inference','source_refinement_primitives','source_refinement_iota','source_refinement_major','source_refinement_normalization','source_refinement_certificates','source_refinement_equality','source_knot_fuel_monotone','source_fuel_run_composition']\nfiles = [base / (n + '.ml') for n in names]\nsha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()\naudit_source = Path('/tmp/conleche-audit-anyfuel-block.py')\ntree = ast.parse(audit_source.read_text())\nexec(compile(ast.Module(body=[x for x in tree.body if isinstance(x, ast.FunctionDef)\n    and x.name in ['arity', 'applications', 'lexical']], type_ignores=[]),\n    'source-audit-functions', 'exec'))\nmodules, providers, statements = {}, {}, {}\nfor path in base.glob('*.ml'):\n    source = path.read_text()\n    module = path.stem[0].upper() + path.stem[1:]\n    modules[module] = set(re.findall(r'(?m)^let(?:\\s+rec)?\\s+(\\w+)', source))\n    for name in modules[module]:\n        providers.setdefault(name, []).append(module)\n    for match in re.finditer(r'(?m)^let ((?:SOURCE|UC)_\\w+) = prove\\s*\\(\\s*`([^`]*)`', source):\n        statements[match[1]] = match[2]\n\nissues, sources, exports, arities, graph = [], [], [], [], {}\nfor path in files:\n    source = path.read_text()\n    code = re.sub(r'\\(\\*[\\s\\S]*?\\*\\)', '', source)\n    module = path.stem[0].upper() + path.stem[1:]\n    opens = re.findall(r'(?m)^open (\\w+);;', code)\n    have = modules[module].copy()\n    for opened in opens:\n        have |= modules.get(opened, set())\n    for name in set(re.findall(r'\\b(?:SOURCE|UC)_[A-Z0-9_]+\\b', code)) - have:\n        issues.append([path.name, 'missing direct theorem import', name, providers.get(name, [])])\n    try:\n        lexical(source)\n    except Exception:\n        issues.append([path.name, 'lexical delimiter/quote error'])\n    if any(ord(c) < 32 and c != '\\n' for c in source):\n        issues.append([path.name, 'unexpected control character'])\n    for bad in [r'\\bnew_axiom\\b', r'\\bmk_thm\\b', r'\\bCHEAT_TAC\\b',\n                r'\\bsource_checkFuel\\b', r'\\bsource_core\\b']:\n        if re.search(bad, code):\n            issues.append([path.name, 'forbidden shortcut', bad])\n    own = re.findall(r'(?m)^let ((?:SOURCE|UC)_[A-Z0-9_]+) = prove', code)\n    exports += own\n    for name, count, args in applications(source):\n        if name in statements:\n            bound = len(arity(statements[name]))\n            arities.append({'file': path.name, 'target': name, 'arguments': count,\n                            'leading_quantifiers': bound})\n            if count > bound:\n                issues.append([path.name, 'explicit arity exceeds quantifiers', name, count, bound])\n    sources.append({'path': str(path.relative_to(root)), 'sha256': sha(path),\n                    'text': source, 'exports': own, 'opens': opens})\n    graph[module] = [m for m in opens if m[0].lower() + m[1:] in names]\n\nseen, pending, order = set(), set(), []\ndef visit(module):\n    assert module not in pending, ('cycle', module)\n    if module in seen:\n        return\n    pending.add(module)\n    for dep in graph[module]:\n        visit(dep)\n    pending.remove(module)\n    seen.add(module)\n    order.append(module)\nfor module in graph:\n    visit(module)\n\nold = json.loads((logs / 'hol-parser-anyfuel-indexed-source-handoff-v1.json').read_text())\npreserved, count = [], 0\nfor entry in old['archives']:\n    archive = logs / entry['archive']\n    assert sha(archive) == entry['sha256']\n    data = json.loads(archive.read_text())\n    for row in data['sources']:\n        assert sha(root / row['path']) == row['sha256'], row['path']\n    count += len(data['sources'])\n    preserved.append({'path': str(archive.relative_to(root)), 'sha256': sha(archive),\n                      'source_count': len(data['sources']), 'all_live_sources_unchanged': True})\nassert count == 244\nnew_archive = logs / 'hol-parser-cached-fresh-chain-drafts-v1.json'\nassert sha(new_archive) == 'e7f9a39585ecacf921dfe0fb3076fe7d18ea9b63a906d3b0a44dd5ad6d3934c1'\nnew_prior = json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(new_prior['sources'])\nassert count == 253\npreserved.append({'path': str(new_archive.relative_to(root)), 'sha256': sha(new_archive), 'source_count': 9, 'all_live_sources_unchanged': True})\nextra_archive = logs / 'hol-parser-cached-installer-guards-drafts-v1.json'\nassert sha(extra_archive) == 'c2c085c25eccb4bc0b0eaefee869757ff1bcbab0df144f70497a625cde51bb48'\nextra_prior = json.loads(extra_archive.read_text())\nfor row in extra_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(extra_prior['sources'])\nassert count == 263\npreserved.append({'path': str(extra_archive.relative_to(root)), 'sha256': sha(extra_archive), 'source_count': 10, 'all_live_sources_unchanged': True})\nmemo_archive = logs / 'hol-parser-cached-memo-depth-drafts-v1.json'\nassert sha(memo_archive) == '7b498a6e6fd1c8f6fe85006942a906598756b6c7a770488593df6273a487a402'\nmemo_prior = json.loads(memo_archive.read_text())\nfor row in memo_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(memo_prior['sources'])\nassert count == 268\npreserved.append({'path': str(memo_archive.relative_to(root)), 'sha256': sha(memo_archive), 'source_count': 5, 'all_live_sources_unchanged': True})\nreport = {\n    'status': 'UNCOMPILED / UNSEALED: source audit only. No HOL term parsing, OCaml type check, tactics or kernel replay.',\n    'source_count': len(files), 'planned_export_count': len(exports), 'issues': issues,\n    'explicit_arity_checks': arities, 'load_order': order, 'sources': sources,\n    'preserved_268_sources': preserved,\n    'audit_script': {'path': str(Path(__file__)), 'sha256': sha(Path(__file__)), 'text': Path(__file__).read_text()},\n    'lexical_arity_helpers': {'path': str(audit_source), 'sha256': sha(audit_source),\n        'functions': ast.unparse(ast.Module(body=[x for x in tree.body if isinstance(x, ast.FunctionDef)\n            and x.name in ['arity', 'applications', 'lexical']], type_ignores=[]))},\n}\nPath('/tmp/conleche-fuel-monotonicity-source-audit.json').write_text(json.dumps(report, indent=2) + '\\n')\nprint(json.dumps({'source_count': len(files), 'planned_exports': len(exports),\n    'issues': issues, 'explicit_arities': len(arities), 'preserved_sources': count}, indent=2))\nassert not issues\n"
+  },
+  "lexical_arity_helpers": {
+    "path": "/tmp/conleche-audit-anyfuel-block.py",
+    "sha256": "15f6f863ac09fff06a056dac778159b5b2e6efb67283c6352508fae6f89012ba",
+    "functions": "def arity(s):\n    ns = []\n    while s.lstrip().startswith('!'):\n        a, s = s.lstrip()[1:].split('.', 1)\n        ns += a.split(':')[0].split()\n    return ns\n\ndef applications(s):\n    for m in re.finditer('\\\\b(I?SPECL)\\\\s*\\\\[', s):\n        a = m.end() - 1\n        i = a + 1\n        depth = 1\n        quote = string = False\n        seps = 0\n        while i < len(s):\n            c = s[i]\n            if c == '`' and (not string):\n                quote = not quote\n            elif c == '\"' and (not quote) and (i == 0 or s[i - 1] != '\\\\'):\n                string = not string\n            elif not quote and (not string):\n                if c == '[':\n                    depth += 1\n                elif c == ']':\n                    depth -= 1\n                    if depth == 0:\n                        break\n                elif c == ';' and depth == 1:\n                    seps += 1\n            i += 1\n        assert depth == 0\n        target = re.match('\\\\s*(?:[A-Za-z0-9_]+\\\\.)?(SOURCE_[A-Z0-9_]+)', s[i + 1:])\n        if target:\n            yield (target[1], seps + 1, s[a + 1:i])\n\ndef lexical(t):\n    stack = []\n    i = 0\n    state = 'code'\n    comment = 0\n    while i < len(t):\n        c = t[i]\n        pair = t[i:i + 2]\n        if state == 'comment':\n            if pair == '(*':\n                comment += 1\n                i += 2\n                continue\n            if pair == '*)':\n                comment -= 1\n                i += 2\n                state = 'code' if comment == 0 else 'comment'\n                continue\n        elif state == 'quote':\n            if c == '`':\n                state = 'code'\n        elif state == 'string':\n            if c == '\\\\':\n                i += 2\n                continue\n            if c == '\"':\n                state = 'code'\n        else:\n            if pair == '(*':\n                state = 'comment'\n                comment = 1\n                i += 2\n                continue\n            if c == '`':\n                state = 'quote'\n            elif c == '\"':\n                state = 'string'\n            elif c in '([{':\n                stack.append(c)\n            elif c in ')]}':\n                assert stack and stack.pop() == '({['[')}]'.index(c)]\n        i += 1\n    assert state == 'code' and (not stack)"
+  },
+  "created_utc": "2026-12-02T12:08:31.341484+00:00",
+  "upstream_anchors": [
+    {
+      "path": "upstream-con-leche/ConLeche/Verify/Mono.lean",
+      "sha256": "10b6295a473dcacee70dc1463b487df963309155766e18bd9577fac14f7d0abf",
+      "agua_vendor_path": "upstream-con-agua/vendor/con-leche/ConLeche/Verify/Mono.lean",
+      "agua_vendor_sha256": "10b6295a473dcacee70dc1463b487df963309155766e18bd9577fac14f7d0abf",
+      "agua_vendor_byte_identical": true,
+      "agua_vendor_diff": "",
+      "excerpts": [
+        {
+          "first_line": 1,
+          "last_line": 185,
+          "text": "module\n\npublic import ConLeche.Verify.PairM\n\npublic section\n\n/-!\n# Fuel monotonicity, via the relational pair monad\n\nInstantiates `PairM` with success-refinement between two `CheckM`\ncomputations; one induction at the knot yields fuel monotonicity for\nevery fueled entry point.\n-/\n\nnamespace ConLeche\n\nvariable {mode : CheckMode}\n\n/-- `q` succeeds wherever `p` succeeds, with the same value. -/\n@[expose] def MRefines {\u03b1 : Type} (p q : CheckM \u03b1) : Prop :=\n  \u2200 v, p = .ok v \u2192 q = .ok v\n\ntheorem MRefines.rfl {\u03b1 : Type} {p : CheckM \u03b1} : MRefines p p := fun _ h => h\n\n/-- Success refinement as a monad relation. -/\n@[expose] def refinesRel : MonadRel CheckM CheckM where\n  R := MRefines\n  pure_rel _ := MRefines.rfl\n  bind_rel {\u03b1 \u03b2 x\u2081 x\u2082 f\u2081 f\u2082} hx hf := by\n    intro v h\n    cases hx1 : x\u2081 with\n    | error e =>\n      rw [show (x\u2081 >>= f\u2081) = Except.bind x\u2081 f\u2081 from rfl, hx1] at h\n      exact nomatch h\n    | ok a =>\n      rw [show (x\u2081 >>= f\u2081) = Except.bind x\u2081 f\u2081 from rfl, hx1] at h\n      dsimp only [Except.bind] at h\n      rw [show (x\u2082 >>= f\u2082) = Except.bind x\u2082 f\u2082 from rfl, hx a hx1]\n      exact hf a v h\n  throw_rel _ := fun _ h => nomatch h\n\n/-- Componentwise refinement between two pure records. -/\nabbrev FnsRefines (r\u2081 r\u2082 : CoreFns CheckM) : Prop :=\n  FnsRel refinesRel r\u2081 r\u2082\n\nsection Mono\n\nvariable {r\u2081 r\u2082 : CoreFns CheckM} {env : Env}\n\n/-! Per-body monotonicity, extracted from the pair instantiation. -/\n\ntheorem whnfCoreBody_mono (h : FnsRefines r\u2081 r\u2082) (c : Bool) (d : Nat) (e : Expr) :\n    MRefines (whnfCoreBody mode r\u2081 env c d e) (whnfCoreBody mode r\u2082 env c d e) := by\n  have := (whnfCoreBody mode (pairFns r\u2081 r\u2082 h) env c d e).property\n  rwa [whnfCoreBody_fst_proj, whnfCoreBody_snd_proj] at this\n\ntheorem whnfBody_mono (h : FnsRefines r\u2081 r\u2082) (d : Nat) (e : Expr) :\n    MRefines (whnfBody r\u2081 env d e) (whnfBody r\u2082 env d e) := by\n  have := (whnfBody (pairFns r\u2081 r\u2082 h) env d e).property\n  rwa [whnfBody_fst_proj, whnfBody_snd_proj] at this\n\ntheorem inferBody_mono (h : FnsRefines r\u2081 r\u2082) (d : Nat) (e : Expr) :\n    MRefines (inferBody r\u2081 env d e) (inferBody r\u2082 env d e) := by\n  have := (inferBody (pairFns r\u2081 r\u2082 h) env d e).property\n  rwa [inferBody_fst_proj, inferBody_snd_proj] at this\n\ntheorem defeqBody_mono (h : FnsRefines r\u2081 r\u2082) (d : Nat) (a b : Expr) :\n    MRefines (defeqBody mode r\u2081 env d a b) (defeqBody mode r\u2082 env d a b) := by\n  have := (defeqBody mode (pairFns r\u2081 r\u2082 h) env d a b).property\n  rwa [defeqBody_fst_proj, defeqBody_snd_proj] at this\n\ntheorem inferBodyIO_mono (h : FnsRefines r\u2081 r\u2082) (d : Nat) (e : Expr) :\n    MRefines (inferBodyIO r\u2081 env d e) (inferBodyIO r\u2082 env d e) := by\n  have := (inferBodyIO (pairFns r\u2081 r\u2082 h) env d e).property\n  rwa [inferBodyIO_fst_proj, inferBodyIO_snd_proj] at this\n\ntheorem ensureSort_mono (h : FnsRefines r\u2081 r\u2082) (d : Nat) (e : Expr) :\n    MRefines (ensureSort r\u2081 env d e) (ensureSort r\u2082 env d e) := by\n  have := (ensureSort (pairFns r\u2081 r\u2082 h) env d e).property\n  rwa [ensureSort_fst_proj, ensureSort_snd_proj] at this\n\nend Mono\n\n/-! ## Fuel monotonicity at the knot -/\n\n/-- The knot induction, over every mode at once: the eager slot ties the\nknot at `mode.toEager` (task #353). -/\nprivate theorem pureFns_mono_all (env : Env) : \u2200 {f f' : Nat}, f \u2264 f' \u2192\n    \u2200 (mode : CheckMode), FnsRefines (pureFns mode env f) (pureFns mode env f')\n  | 0, f', _, mode => by\n    refine \u27e8?_, ?_, ?_, ?_, ?_, ?_\u27e9\n    \u00b7 intro c d e v hv\n      rw [show (pureFns mode env 0).whnfCore c d e = whnfCore mode env 0 d e c from rfl,\n        whnfCore_zero] at hv\n      simp [throw, throwThe, MonadExceptOf.throw] at hv\n    \u00b7 intro d e v hv\n      rw [show (pureFns mode env 0).whnf d e = whnf mode env 0 d e from rfl,\n        whnf_zero] at hv\n      simp [throw, throwThe, MonadExceptOf.throw] at hv\n    \u00b7 intro d e v hv\n      rw [show (pureFns mode env 0).infer d e = inferTypeCore mode env 0 d e from rfl,\n        inferTypeCore_zero] at hv\n      simp [throw, throwThe, MonadExceptOf.throw] at hv\n    \u00b7 intro d a b v hv\n      rw [show (pureFns mode env 0).defeq d a b = isDefEqCore mode env 0 d a b from rfl,\n        isDefEqCore_zero] at hv\n      simp [throw, throwThe, MonadExceptOf.throw] at hv\n    \u00b7 intro d a b v hv\n      rw [show (pureFns mode env 0).defeqE d a b =\n        throw (.internal \"fuel exhausted: defeq\") from rfl] at hv\n      simp [throw, throwThe, MonadExceptOf.throw] at hv\n    \u00b7 intro d e v hv\n      rw [show (pureFns mode env 0).inferIO d e =\n        throw (.internal \"fuel exhausted: infer\") from rfl] at hv\n      simp [throw, throwThe, MonadExceptOf.throw] at hv\n  | f + 1, f' + 1, hle, mode => by\n    have ih := pureFns_mono_all env (Nat.le_of_succ_le_succ hle) mode\n    have ihE := pureFns_mono_all env (Nat.le_of_succ_le_succ hle) mode.toEager\n    refine \u27e8fun c d e => whnfCoreBody_mono ih c d e,\n      fun d e => whnfBody_mono ih d e,\n      fun d e => inferBody_mono ih d e,\n      fun d a b => defeqBody_mono ih d a b,\n      fun d a b => defeqBody_mono ihE d a b,\n      fun d e => inferBodyIO_mono ih.ioView d e\u27e9\n\ntheorem pureFns_mono (env : Env) {f f' : Nat} (hle : f \u2264 f') :\n    FnsRefines (pureFns mode env f) (pureFns mode env f') :=\n  pureFns_mono_all env hle mode\n\n/-! ## Fueled corollaries -/\n\ntheorem whnfCore_mono {env : Env} {f f' : Nat} (hle : f \u2264 f')\n    {d : Nat} {e r : Expr} {c : Bool} (h : whnfCore mode env f d e c = .ok r) :\n    whnfCore mode env f' d e c = .ok r :=\n  (pureFns_mono env hle).1 c d e r h\n\ntheorem whnf_mono {env : Env} {f f' : Nat} (hle : f \u2264 f')\n    {d : Nat} {e r : Expr} (h : whnf mode env f d e = .ok r) :\n    whnf mode env f' d e = .ok r :=\n  (pureFns_mono env hle).2.1 d e r h\n\ntheorem inferTypeCore_mono {env : Env} {f f' : Nat} (hle : f \u2264 f')\n    {d : Nat} {e r : Expr} (h : inferTypeCore mode env f d e = .ok r) :\n    inferTypeCore mode env f' d e = .ok r :=\n  (pureFns_mono env hle).2.2.1 d e r h\n\ntheorem isDefEqCore_mono {env : Env} {f f' : Nat} (hle : f \u2264 f')\n    {d : Nat} {a b : Expr} {r : Bool} (h : isDefEqCore mode env f d a b = .ok r) :\n    isDefEqCore mode env f' d a b = .ok r :=\n  (pureFns_mono env hle).2.2.2.1 d a b r h\n\n/-- The full-grade argument check at a larger fuel (task #353: at the\nargument's mode, `defeqArg_def`). -/\ntheorem defeqArg_mono {env : Env} {f f' : Nat} (hle : f \u2264 f')\n    {d : Nat} {a ta ty : Expr} {r : Bool}\n    (h : defeqArg (pureFns mode env f) d a ta ty = .ok r) :\n    defeqArg (pureFns mode env f') d a ta ty = .ok r := by\n  rw [defeqArg_def] at h \u22a2\n  exact isDefEqCore_mono hle h\n\ntheorem inferTypeIO_mono {env : Env} {f f' : Nat} (hle : f \u2264 f')\n    {d : Nat} {e r : Expr} (h : inferTypeIO mode env f d e = .ok r) :\n    inferTypeIO mode env f' d e = .ok r :=\n  (pureFns_mono env hle).2.2.2.2.2 d e r h\n\ntheorem ensureSortCore_mono {env : Env} {f f' : Nat} (hle : f \u2264 f')\n    {d : Nat} {e : Expr} {u : Level}\n    (h : ensureSortCore mode env f d e = .ok u) :\n    ensureSortCore mode env f' d e = .ok u := by\n  cases f with\n  | zero =>\n    rw [show ensureSortCore mode env 0 d e =\n      ensureSort (pureFns mode env 0) env d e from rfl] at h\n    revert h\n    unfold ensureSort\n    rw [show (pureFns mode env 0).whnf d e = whnf mode env 0 d e from rfl, whnf_zero]\n    intro h\n    simp [throw, throwThe, MonadExceptOf.throw, Bind.bind, Except.bind] at h\n  | succ f =>\n    cases f' with\n    | zero => exact absurd hle (by omega)\n    | succ f' =>\n      exact ensureSort_mono (pureFns_mono env hle) d e u h\n\nend ConLeche\n"
+        }
+      ]
+    },
+    {
+      "path": "upstream-con-leche/ConLeche/Verify/Fueled.lean",
+      "sha256": "0c6dadcff96bf1e0fba5977c366e491b22d5f3807146bf753f43e2079130672f",
+      "agua_vendor_path": "upstream-con-agua/vendor/con-leche/ConLeche/Verify/Fueled.lean",
+      "agua_vendor_sha256": "0c6dadcff96bf1e0fba5977c366e491b22d5f3807146bf753f43e2079130672f",
+      "agua_vendor_byte_identical": true,
+      "agua_vendor_diff": "",
+      "excerpts": [
+        {
+          "first_line": 1,
+          "last_line": 90,
+          "text": "module\n\nimport ConLeche.Verify.Mono\npublic import ConLeche.Verify.Deep\n\npublic section\n\n/-!\n# The cache-refinement bridge, part A: fueled families\n\n`FueledM` packages a fuel-indexed family of pure computations that is\nmonotone in the fuel (monotonicity of the components is `Mono.lean`'s\nresult, carried pointwise through `bind`).  The `atF` battery relates\nthe core bodies instantiated at `FueledM` (with the fueled record) to\ntheir plain instantiations at `pureFns mode env F` \u2014 the same projection\ngame as `PairM`, one component instead of two.\n-/\n\nset_option linter.unusedSimpArgs false\n\nnamespace ConLeche\n\nvariable {mode : CheckMode}\n/- Task #172 B2: the \u03b9 cone's mode is decoupled from the knot's, so\nthat the `whnfCore` template's \u03b9-cone mode can occupy it while the\nknot stays at the tower's `mode`.  Generalization only \u2014 every landed\ncall site unifies `mi := mode`. -/\nvariable {mi : CheckMode}\n\n/-- Monotone fuel-indexed families of pure computations. -/\n@[expose] def FueledM (\u03b1 : Type) : Type :=\n  {p : Nat \u2192 CheckM \u03b1 //\n    \u2200 {f f' : Nat} {v : \u03b1}, f \u2264 f' \u2192 p f = .ok v \u2192 p f' = .ok v}\n\nnamespace FueledM\n\ninstance : Monad FueledM where\n  pure a := \u27e8fun _ => pure a, fun _ h => h\u27e9\n  bind x f :=\n    \u27e8fun F => x.val F >>= fun a => (f a).val F, by\n      intro F F' v hle h\n      simp only [Bind.bind] at h \u22a2\n      cases hx : x.val F with\n      | error e => rw [hx] at h; exact nomatch h\n      | ok a =>\n        rw [hx] at h\n        dsimp only [Except.bind] at h\n        rw [x.property hle hx]\n        dsimp only [Except.bind]\n        exact (f a).property hle h\u27e9\n\ninstance : MonadExceptOf CheckError FueledM where\n  throw e := \u27e8fun _ => throw e, fun _ h => nomatch h\u27e9\n  tryCatch _ _ :=\n    \u27e8fun _ => throw (.internal \"tryCatch unsupported\"), fun _ h => nomatch h\u27e9\n\n@[simp] theorem atF_bind {\u03b1 \u03b2 : Type} (x : FueledM \u03b1) (f : \u03b1 \u2192 FueledM \u03b2)\n    (F : Nat) :\n    (x >>= f).val F = x.val F >>= fun a => (f a).val F := rfl\n\n@[simp] theorem atF_pure {\u03b1 : Type} (a : \u03b1) (F : Nat) :\n    (pure a : FueledM \u03b1).val F = pure a := rfl\n\n@[simp] theorem atF_throw {\u03b1 : Type} (e : CheckError) (F : Nat) :\n    (throw e : FueledM \u03b1).val F = throw e := rfl\n\n@[simp] theorem atF_ite {\u03b1 : Type} {c : Prop} [Decidable c]\n    (x y : FueledM \u03b1) (F : Nat) :\n    (if c then x else y).val F = if c then x.val F else y.val F := by\n  by_cases hc : c <;> simp [hc]\n\nend FueledM\n\n/-- The fueled record: each entry is the family of its fueled runs,\nmonotone by `Mono.lean`. -/\n@[expose] def fueledFns (mode : CheckMode) (env : Env) : CoreFns FueledM where\n  whnfCore c d e := \u27e8fun F => whnfCore mode env F d e c, fun hle h => whnfCore_mono hle h\u27e9\n  whnf d e := \u27e8fun F => whnf mode env F d e, fun hle h => whnf_mono hle h\u27e9\n  infer d e := \u27e8fun F => inferTypeCore mode env F d e,\n    fun hle h => inferTypeCore_mono hle h\u27e9\n  defeq d a b := \u27e8fun F => isDefEqCore mode env F d a b,\n    fun hle h => isDefEqCore_mono hle h\u27e9\n  defeqE d a b := \u27e8fun F => (pureFns mode env F).defeqE d a b,\n    fun hle h => (pureFns_mono env hle).2.2.2.2.1 d a b _ h\u27e9\n  inferIO d e := \u27e8fun F => inferTypeIO mode env F d e,\n    fun hle h => inferTypeIO_mono hle h\u27e9\n\nsection AtF\n\nvariable {env : Env}\n"
+        }
+      ]
+    },
+    {
+      "path": "upstream-con-leche/ConLeche/Verify/Cached/KnotC.lean",
+      "sha256": "a6e6b43121d870dc848cb2c6913d5f450fefc62cc16325ea80e1816744355d57",
+      "agua_vendor_path": "upstream-con-agua/vendor/con-leche/ConLeche/Verify/Cached/KnotC.lean",
+      "agua_vendor_sha256": "0123d183a31a69fc46536a7ec4454a3b33b2fd771d053fda3656938b364ffb17",
+      "agua_vendor_byte_identical": false,
+      "agua_vendor_diff": "--- \n+++ \n@@ -64,6 +64,14 @@\n   exact \u27e8\u27e8F, hrun\u27e9, whnfCore_WScoped henv F hrun hw\u27e9\n grind_pattern [conleche_grind] CSOK.whnfCore_hit =>\n   CSOK mode env s, s.whnfCoreC[i]?, Runs ((fueledFns mode env).whnfCore false d i) r\n+-- con-agua patch (nightly-2026-10-06+, lean4#15487): `vcgen` now splits the\n+-- postcondition's `\u2227`, so the `WScoped` VC no longer contains the `Runs` term\n+-- that triggers `CSOK.whnfCore_hit`; this conjunct gets its own trigger.\n+theorem CSOK.whnfCore_hit_ws (henv : EnvWF env) {s : CState} {d : Nat} {i r : Expr}\n+    (hs : CSOK mode env s) (hl : s.whnfCoreC[i]? = some r) (hw : Expr.WScoped d i) :\n+    Expr.WScoped d r := (CSOK.whnfCore_hit henv hs hl hw).2\n+grind_pattern [conleche_grind] CSOK.whnfCore_hit_ws =>\n+  CSOK mode env s, s.whnfCoreC[i]?, Expr.WScoped d r\n \n /-- A cheap whnfCore memo hit answers the fueled cheap whnfCore. -/\n theorem CSOK.whnfCoreCheap_hit (henv : EnvWF env) {s : CState} {d : Nat} {i r : Expr}\n@@ -74,6 +82,14 @@\n   exact \u27e8\u27e8F, hrun\u27e9, whnfCore_WScoped henv F hrun hw\u27e9\n grind_pattern [conleche_grind] CSOK.whnfCoreCheap_hit =>\n   CSOK mode env s, s.whnfCoreCheapC[i]?, Runs ((fueledFns mode env).whnfCore true d i) r\n+-- con-agua patch (nightly-2026-10-06+, lean4#15487): `vcgen` now splits the\n+-- postcondition's `\u2227`, so the `WScoped` VC no longer contains the `Runs` term\n+-- that triggers `CSOK.whnfCoreCheap_hit`; this conjunct gets its own trigger.\n+theorem CSOK.whnfCoreCheap_hit_ws (henv : EnvWF env) {s : CState} {d : Nat} {i r : Expr}\n+    (hs : CSOK mode env s) (hl : s.whnfCoreCheapC[i]? = some r) (hw : Expr.WScoped d i) :\n+    Expr.WScoped d r := (CSOK.whnfCoreCheap_hit henv hs hl hw).2\n+grind_pattern [conleche_grind] CSOK.whnfCoreCheap_hit_ws =>\n+  CSOK mode env s, s.whnfCoreCheapC[i]?, Expr.WScoped d r\n \n /-- A body answer is a whnfCore answer one fuel up. -/\n theorem Runs.whnfCore_of_body {c : Bool} {d : Nat} {i r : Expr}\n@@ -140,6 +156,14 @@\n   exact \u27e8\u27e8F, hrun\u27e9, whnf_WScoped henv F hrun hw\u27e9\n grind_pattern [conleche_grind] CSOK.whnf_hit =>\n   CSOK mode env s, s.whnfC[i]?, Runs ((fueledFns mode env).whnf d i) r\n+-- con-agua patch (nightly-2026-10-06+, lean4#15487): `vcgen` now splits the\n+-- postcondition's `\u2227`, so the `WScoped` VC no longer contains the `Runs` term\n+-- that triggers `CSOK.whnf_hit`; this conjunct gets its own trigger.\n+theorem CSOK.whnf_hit_ws (henv : EnvWF env) {s : CState} {d : Nat} {i r : Expr}\n+    (hs : CSOK mode env s) (hl : s.whnfC[i]? = some r) (hw : Expr.WScoped d i) :\n+    Expr.WScoped d r := (CSOK.whnf_hit henv hs hl hw).2\n+grind_pattern [conleche_grind] CSOK.whnf_hit_ws =>\n+  CSOK mode env s, s.whnfC[i]?, Expr.WScoped d r\n \n /-- A body answer is a whnf answer one fuel up. -/\n theorem Runs.whnf_of_body {d : Nat} {i r : Expr}\n@@ -192,6 +216,14 @@\n   exact \u27e8\u27e8F, hrun\u27e9, inferTypeCore_WScoped henv F hrun hw\u27e9\n grind_pattern [conleche_grind] CSOK.infer_hit =>\n   CSOK mode env s, s.inferC[i]?, Runs ((fueledFns mode env).infer d i) r\n+-- con-agua patch (nightly-2026-10-06+, lean4#15487): `vcgen` now splits the\n+-- postcondition's `\u2227`, so the `WScoped` VC no longer contains the `Runs` term\n+-- that triggers `CSOK.infer_hit`; this conjunct gets its own trigger.\n+theorem CSOK.infer_hit_ws (henv : EnvWF env) {s : CState} {d : Nat} {i r : Expr}\n+    (hs : CSOK mode env s) (hl : s.inferC[i]? = some r) (hw : Expr.WScoped d i) :\n+    Expr.WScoped d r := (CSOK.infer_hit henv hs hl hw).2\n+grind_pattern [conleche_grind] CSOK.infer_hit_ws =>\n+  CSOK mode env s, s.inferC[i]?, Expr.WScoped d r\n \n /-- A body answer is an infer answer one fuel up. -/\n theorem Runs.infer_of_body {d : Nat} {i r : Expr}\n@@ -249,6 +281,14 @@\n   exact \u27e8\u27e8F, hrun\u27e9, inferTypeIO_WScoped henv F hrun hw\u27e9\n grind_pattern [conleche_grind] CSOK.inferIO_hit =>\n   CSOK mode env s, s.inferIOC[i]?, Runs ((fueledFns mode env).inferIO d i) r\n+-- con-agua patch (nightly-2026-10-06+, lean4#15487): `vcgen` now splits the\n+-- postcondition's `\u2227`, so the `WScoped` VC no longer contains the `Runs` term\n+-- that triggers `CSOK.inferIO_hit`; this conjunct gets its own trigger.\n+theorem CSOK.inferIO_hit_ws (henv : EnvWF env) {s : CState} {d : Nat} {i r : Expr}\n+    (hs : CSOK mode env s) (hl : s.inferIOC[i]? = some r) (hw : Expr.WScoped d i) :\n+    Expr.WScoped d r := (CSOK.inferIO_hit henv hs hl hw).2\n+grind_pattern [conleche_grind] CSOK.inferIO_hit_ws =>\n+  CSOK mode env s, s.inferIOC[i]?, Expr.WScoped d r\n \n /-- An io body answer is an io-slot answer one fuel up. -/\n theorem Runs.inferIO_of_body {d : Nat} {i r : Expr}\n",
+      "excerpts": [
+        {
+          "first_line": 341,
+          "last_line": 414,
+          "text": "end Wrappers\n\n/-! ## The knot induction -/\n\nprivate theorem ssimC_all (env : Env) (henv : EnvWF env) :\n    \u2200 (f : Nat) (mode : CheckMode), mode.verifiedChecks = true \u2192 SSimC mode env f\n  | 0, _, _ => ssimC_zero env\n  | f + 1, mode, h\u03bc =>\n    { whnfCore := fun hs hden hw => by\n        obtain rfl := hden\n        exact SimC.of_triple relEC_diag (memoEI_whnfCore_spec henv\n          (whnfCoreBodyC_spec h\u03bc (ssimC_all env henv f mode h\u03bc) henv)\n          hs hw)\n      whnf := fun hs hden hw => by\n        obtain rfl := hden\n        exact SimC.of_triple relEC_diag (memoEI_whnf_spec henv\n          (whnfBodyC_spec (ssimC_all env henv f mode h\u03bc) henv) hs hw)\n      infer := fun hs hden hw => by\n        obtain rfl := hden\n        exact SimC.of_triple relEC_diag (memoEI_infer_spec henv\n          (inferBodyC_spec (ssimC_all env henv f mode h\u03bc) henv) hs hw)\n      defeq := fun hs hdena hdenb hwa hwb => by\n        obtain rfl := hdena\n        obtain rfl := hdenb\n        exact SimC.of_tripleVC (memoBI_defeq_spec henv\n          (fun hs hwa hwb => defeqBodyC_spec (ssimC_all env henv f mode h\u03bc) henv hs hwa hwb)\n          hs hwa hwb)\n      -- the eager slot (task #353): the eager tower's memoized `defeq`\n      -- on the eager tower's memos (task #361); its fueled side has the\n      -- eager tower's runs (`defeqE_def`)\n      defeqE := fun {s\u2080 d i j a b} hs hdena hdenb hwa hwb => by\n        have hE : mode.toEager.verifiedChecks = true := by\n          rw [CheckMode.verifiedChecks_toEager]; exact h\u03bc\n        refine SimC.congr_fueled (p := (fueledFns mode.toEager env).defeq d a b)\n          (fun F => defeqE_def env F d a b) ?_\n        show SimC mode env s\u2080 RelVC\n          (withEagerMemos mode ((coreKnotI mode.toEager (mkFEnv env) (f + 1)).defeq d i j)) _\n        obtain rfl := hdena\n        obtain rfl := hdenb\n        exact SimC.eagerMemos hs (fun hs\u2081 => SimC.of_tripleVC (memoBI_defeq_spec henv\n          (fun hs hwa hwb =>\n            defeqBodyC_spec (ssimC_all env henv f mode.toEager hE) henv hs hwa hwb)\n          hs\u2081 hwa hwb))\n      -- the io slot (task #172 B4): the io body at every mode, in both\n      -- knots\n      inferIO := fun hs hden hw => by\n        obtain rfl := hden\n        exact SimC.of_triple relEC_diag (memoEI_inferIO_spec henv\n          (inferBodyIOC_spec (ssimC_all env henv f mode h\u03bc) henv) hs hw) }\n\n/-- The cached knot simulates the fueled families at\nevery fuel.  The wrapper steps tie each entry point at `f + 1` to the\nbody walks at `f`, which consume the simulation at `f` as their\ninduction hypothesis \u2014 at the knot's mode and, for the eager slot, at\nits eager tower's (task #353), so the induction runs over every mode. -/\ntheorem ssimC (h\u03bc : mode.verifiedChecks = true) (env : Env) (henv : EnvWF env) (f : Nat) :\n    SSimC mode env f :=\n  ssimC_all env henv f mode h\u03bc\n\nend ConLeche.Cached\n"
+        }
+      ]
+    }
+  ],
+  "direct_source_dependencies": {
+    "Con_leche": {
+      "path": "hol-light/con_leche.ml",
+      "sha256": "b9cd76866cb87125cc2963cae26b5365e8829ddc354e8705e63b73fb490e6258"
+    },
+    "Source_inference": {
+      "path": "hol-light/source_inference.ml",
+      "sha256": "9c8d2e352861c89a11027ee76b693c30c1733aeea4602f02464ddc53a1a04801"
+    },
+    "Source_lambda": {
+      "path": "hol-light/source_lambda.ml",
+      "sha256": "1361b3a40bf42f09044eb7d0fc0e40aed569ebbd547233250645f430590bb404"
+    },
+    "Source_success_refinement": {
+      "path": "hol-light/source_success_refinement.ml",
+      "sha256": "d52ff68524a2eb7d98531bf07a1a2b07677fcc75ec4beb472c8f26ca45e5472a"
+    },
+    "Source_quick": {
+      "path": "hol-light/source_quick.ml",
+      "sha256": "7b07170447c2b76be8b1104c1c560187031083fcef40df0dcdc85702c56f6c82"
+    },
+    "Source_literal_ops": {
+      "path": "hol-light/source_literal_ops.ml",
+      "sha256": "cd5e97dcf25bcf7a4a23f669015d23a9ab596974472415038d17311433c223cb"
+    },
+    "Source_native": {
+      "path": "hol-light/source_native.ml",
+      "sha256": "2840274e607002e62bdc5757e9ffbfaec7b28c75089a08f289d1bb4a2dd8fe33"
+    },
+    "Source_proof_irrel": {
+      "path": "hol-light/source_proof_irrel.ml",
+      "sha256": "7ea93cfc8a93f84274b43bfab76bbe26703b171cb00a3eba06bf3f5d95f00d6d"
+    },
+    "Source_refinement_inference": {
+      "path": "hol-light/source_refinement_inference.ml",
+      "sha256": "40c38df0d3542ac7f85951bffd180651f8a62c24a78135a3d4df38d516d158eb"
+    },
+    "Source_iota": {
+      "path": "hol-light/source_iota.ml",
+      "sha256": "174e58768c68d931913aba6151a396e6eb285b414de96b2c774f0fd162aff9e1"
+    },
+    "Source_refinement_primitives": {
+      "path": "hol-light/source_refinement_primitives.ml",
+      "sha256": "7bb0507a9ba8a1deef27ec4836fba01e5a2255ec4183674b47393ec3d47e856b"
+    },
+    "Source_major": {
+      "path": "hol-light/source_major.ml",
+      "sha256": "7fc889efcf64cd40b50efb19d5dbb681bfc07fccac23771d705310eac4ee7a04"
+    },
+    "Source_refinement_iota": {
+      "path": "hol-light/source_refinement_iota.ml",
+      "sha256": "65b611610fb0b97cabbf8a109b36c86f965bf5b46cc6413377dfa69eaddfe669"
+    },
+    "Source_whnf_core": {
+      "path": "hol-light/source_whnf_core.ml",
+      "sha256": "cc2f0fc6d5d24cb67b9c6e51b6bc9a626354b8fc438ad9470ec7311064117c24"
+    },
+    "Source_whnf_loop": {
+      "path": "hol-light/source_whnf_loop.ml",
+      "sha256": "a078ace2df453f2ace6498b49f8f15be47a371ec85695ba03970c6831a1dc93c"
+    },
+    "Source_refinement_major": {
+      "path": "hol-light/source_refinement_major.ml",
+      "sha256": "00d957760e6891f403ecd23e10e40f36c2291f1f1fe1d0a8625de065e3157263"
+    },
+    "Source_certificates": {
+      "path": "hol-light/source_certificates.ml",
+      "sha256": "0b2e9b3ffee063a7d0d53d78c350c78d34c0d2918f16205aa3c084ae747a7c7a"
+    },
+    "Source_eta": {
+      "path": "hol-light/source_eta.ml",
+      "sha256": "bfe17a39907c6f3e5d962a63649bbaaa6d8bbc78665e944b43efcdff2fdcde4f"
+    },
+    "Source_defeq_body": {
+      "path": "hol-light/source_defeq_body.ml",
+      "sha256": "58adc3dcec97d96a5818075de2a0f7189928405f4a63056c1726bef3bde09336"
+    },
+    "Source_refinement_normalization": {
+      "path": "hol-light/source_refinement_normalization.ml",
+      "sha256": "2df92c100619b2342819d3d2e028d45984e49fb451d05aea96693a0ee16120e5"
+    },
+    "Source_refinement_certificates": {
+      "path": "hol-light/source_refinement_certificates.ml",
+      "sha256": "011e44094ee5ec90bace5fe966bcab73a69fe3f4cde989bb8b3ac05f00af9ed6"
+    },
+    "Source_knot": {
+      "path": "hol-light/source_knot.ml",
+      "sha256": "5926f8731b5c08dcf02f57b528e978d5d5798d758441c562cfbba9b92a60b1b2"
+    },
+    "Source_refinement_equality": {
+      "path": "hol-light/source_refinement_equality.ml",
+      "sha256": "52dde1593d0b65708b997e6b02370809de79e006bae7e0e91c53c31b8e28f3b4"
+    },
+    "Source_cached_memo_lanes": {
+      "path": "hol-light/source_cached_memo_lanes.ml",
+      "sha256": "8c7ff2998031d763db6c6a7f961a6d21848e2b45a81d51a50afbc46e91807166"
+    },
+    "Source_knot_fuel_monotone": {
+      "path": "hol-light/source_knot_fuel_monotone.ml",
+      "sha256": "eaebeb863590700bb945589f03e587bb6b31a15ee8ce88f87d1dbf637e39c989"
+    }
+  },
+  "quote_delimiters": {
+    "quotations": 93,
+    "balanced": true,
+    "not_a_HOL_parser": true
+  },
+  "scope": [
+    "Success refinement is defined at the existing pure source monad and six-slot record, with exact bind/throw/conditional rules.",
+    "Actual inference, lambda/list comparison, literal/native operations, proof-irrelevance tests, iota firing, K/eta/And rescue, weak-head loops, equality certificates and lazy-delta loops have dedicated refinement proof bodies.",
+    "SOURCE_KNOT_FUEL_REFINES quantifies over all modes and derives monotonicity by actual knot induction; its only condition is fuel<=larger. Eager recursion uses the induction hypothesis at source_toEager mode.",
+    "Generic FueledM/Runs composition constructs common successful fuel as the sum of two witnesses after the actual monotonicity theorem; no default bound or fixed-fuel acceptance condition."
+  ],
+  "limitations": [
+    "All71 proposed exports remain UNCOMPILED/UNSEALED. The new compositional tactic and all source proof bodies have not executed; residual tactic, quotation, type or resource failures may require repairs under the existing guards.",
+    "Direct import/arity/lexical/quotation checks are host-only and are not proof acceptance.",
+    "This closes no final cached-knot endpoint yet. The actual stateful cached bodies, cached recursion simulation, ordinary/special declaration installer branches, checkPending and complete InstallRun/native-history transfer remain to be implemented and checked.",
+    "Per-body source_callsRefines premises are the explicitly proved induction hypothesis at the actual knot, not new callbacks in SOURCE_KNOT_FUEL_REFINES.",
+    "No claimed arbitrary-WScoped depth invariance: the separate memo-depth draft uses actual framed calls and must be threaded through cached-body simulation.",
+    "All268 earlier archived source texts remain byte-identical and all48 Linux parents are retained."
+  ],
+  "process_retention": "No compiler or proof process launched; sole slot remains controlled by root.",
+  "source_audit_receipt": {
+    "path": "/tmp/conleche-fuel-monotonicity-source-audit.json",
+    "sha256": "7fd689f3fe65efb0d919a539819ec9f74331e01e11484ac10546648182b13f73"
+  },
+  "archive_script": {
+    "path": "/tmp/conleche-archive-fuel-monotonicity.py",
+    "sha256": "d1cebe27ca037640843abc4745e108070da6096b8d511d89e4c4b36f840e0028",
+    "text": "from pathlib import Path\nimport json,hashlib,re,datetime,difflib\nroot=Path('/Users/fawadhaider/code/codex-verification-of-con-leche-holight');port=root/'port';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()\naudit=Path('/tmp/conleche-fuel-monotonicity-source-audit.json');x=json.loads(audit.read_text());assert not x['issues']\nquotes=0;deps={}\nfor row in x['sources']:\n assert sha(port/row['path'])==row['sha256']\n for module in row['opens']:\n  p=port/'hol-light'/(module[0].lower()+module[1:]+'.ml')\n  if p.exists():deps[module]={'path':str(p.relative_to(port)),'sha256':sha(p)}\n for q in re.findall(r'`([^`]*)`',row['text']):\n  stack=[]\n  for c in q:\n   if c in '([{':stack.append(c)\n   elif c in ')]}':assert stack and stack.pop()=={')':'(',']':'[','}':'{'}[c],row['path']\n  assert not stack,row['path'];quotes+=1\nanchors=[]\nfor path,rs in {'ConLeche/Verify/Mono.lean':[(1,185)],'ConLeche/Verify/Fueled.lean':[(1,90)],'ConLeche/Verify/Cached/KnotC.lean':[(341,414)]}.items():\n p=root/'upstream-con-leche'/path;v=root/'upstream-con-agua/vendor/con-leche'/path;lines=p.read_text().splitlines(True);same=p.read_bytes()==v.read_bytes()\n anchors.append({'path':str(p.relative_to(root)),'sha256':sha(p),'agua_vendor_path':str(v.relative_to(root)),'agua_vendor_sha256':sha(v),'agua_vendor_byte_identical':same,'agua_vendor_diff':''.join(difflib.unified_diff(lines,v.read_text().splitlines(True))) if not same else '', 'excerpts':[{'first_line':a,'last_line':b,'text':''.join(lines[a-1:b])} for a,b in rs]})\nx.update({'created_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'upstream_anchors':anchors,'direct_source_dependencies':deps,'quote_delimiters':{'quotations':quotes,'balanced':True,'not_a_HOL_parser':True},'scope':['Success refinement is defined at the existing pure source monad and six-slot record, with exact bind/throw/conditional rules.','Actual inference, lambda/list comparison, literal/native operations, proof-irrelevance tests, iota firing, K/eta/And rescue, weak-head loops, equality certificates and lazy-delta loops have dedicated refinement proof bodies.','SOURCE_KNOT_FUEL_REFINES quantifies over all modes and derives monotonicity by actual knot induction; its only condition is fuel<=larger. Eager recursion uses the induction hypothesis at source_toEager mode.','Generic FueledM/Runs composition constructs common successful fuel as the sum of two witnesses after the actual monotonicity theorem; no default bound or fixed-fuel acceptance condition.'],'limitations':['All71 proposed exports remain UNCOMPILED/UNSEALED. The new compositional tactic and all source proof bodies have not executed; residual tactic, quotation, type or resource failures may require repairs under the existing guards.','Direct import/arity/lexical/quotation checks are host-only and are not proof acceptance.','This closes no final cached-knot endpoint yet. The actual stateful cached bodies, cached recursion simulation, ordinary/special declaration installer branches, checkPending and complete InstallRun/native-history transfer remain to be implemented and checked.','Per-body source_callsRefines premises are the explicitly proved induction hypothesis at the actual knot, not new callbacks in SOURCE_KNOT_FUEL_REFINES.','No claimed arbitrary-WScoped depth invariance: the separate memo-depth draft uses actual framed calls and must be threaded through cached-body simulation.','All268 earlier archived source texts remain byte-identical and all48 Linux parents are retained.'],'process_retention':'No compiler or proof process launched; sole slot remains controlled by root.','source_audit_receipt':{'path':str(audit),'sha256':sha(audit)},'archive_script':{'path':str(Path(__file__)),'sha256':sha(Path(__file__)),'text':Path(__file__).read_text()}})\nout=port/'verification/logs/hol-parser-fuel-monotonicity-drafts-v1.json';assert not out.exists();out.write_text(json.dumps(x,indent=2)+'\\n');print(json.dumps({'path':str(out),'sha256':sha(out),'sources':len(x['sources']),'planned_exports':x['planned_export_count'],'quotations':quotes,'direct_source_dependencies':len(deps)}))\n"
+  }
+}

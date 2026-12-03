@@ -1,0 +1,29 @@
+{
+  "status": "unsealed_draft_contract_corrected_not_a_proof",
+  "scope": "The initial node composition omitted two accepted-source prerequisites required by the already sealed callee metadata theorem. The corrected draft explicitly carries the same source guards as the checked root composition. The final actual accepted-block/fold proof must derive both from execution; no semantic predecessor/carrier callback was introduced. Sealed endpoints remain unchanged.",
+  "original_source": "verification/logs/hol-node-all-fields-first.ml",
+  "original_source_sha256": "2b455865e0071aabe062d568ba647e25ba64d24b4ac4aa01968c7f87ee25fcb7",
+  "original_statement_sha256": "b75eafd9db4a89890edc218ad5243f282e613669ec4c50979b89b36ea2125e96",
+  "corrected_statement_sha256": "ac0e2f1266ec3edb8e40234d376007cf6876762027a3e4c828d4403c66b213f6",
+  "only_added_clauses": [
+    "source_blockLevelParams inputShape",
+    "source_nameNodup(source_memberNames inputShape)"
+  ],
+  "provenance": [
+    {
+      "file": "hol-light/source_block_levels.ml",
+      "theorem": "SOURCE_RECOGNIZED_PARTS_LEVEL_PARAMS",
+      "origin": "Actual source_blockShape recognition of the raw block fixes the original member/constructor universe vectors."
+    },
+    {
+      "file": "hol-light/source_block_tail.ml",
+      "theorem": "SOURCE_CHECK_BLOCK_RUN",
+      "origin": "The source_checkBlock name-uniqueness guard executes before the block pass."
+    }
+  ],
+  "required_by": {
+    "file": "hol-light/source_fitted_executed_callee_metadata.ml",
+    "theorem": "SOURCE_FITTED_EXECUTED_CALLEE_METADATA",
+    "checkpoint": "verification/logs/hol-fitted-executed-callee-metadata-checkpoint.json"
+  }
+}

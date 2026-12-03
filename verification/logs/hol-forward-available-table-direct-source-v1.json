@@ -1,0 +1,298 @@
+{
+  "status": "source_only_literal_available_table_proof_derivative_uncompiled_unsealed",
+  "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_projection_available_table_types_direct.ml",
+  "source_sha256": "cb89d58152308871cf304db9c2a3457706c402fa64d47d7e0a6c77aafe4f6501",
+  "source_text": "(* Source-only literal-table proof derivative. The exact original theorem\n   statement is preserved. No abbreviation is introduced, and the prior-field\n   lookup is selected from the exact local theorem, not a searched universal.\n   Uncompiled/unsealed; no source or semantic premise is strengthened. *)\n(* Source-only directed table join. The theorem statement is unchanged;\n   entry metadata and earlier-field lookup come from the actual table run. *)\n(* This variant consumes the available history of the actual temporary\n   former environment. Its core service is derived internally; the sealed\n   full-history predecessor remains unchanged. *)\n(* Actual singleton-table installation types every new entry in the\n   enlarged environment, using checked constructor execution and the native\n   carrier. Recursive and erased carriers are included. *)\nopen Con_leche;;\nopen Source_context_exact;;\nopen Source_basis_grading;;\nopen Source_inference;;\nopen Source_table_records;;\nopen Source_table_field_laws;;\nopen Source_table_graded_transfer;;\nopen Source_projection_install;;\nopen Source_table_type_laws;;\nopen Source_table_scope;;\nopen Source_projection_table_native;;\nopen Source_projection_available_entry_checked;;\nopen Source_projection_accepted_table_entries_exact;;\nlet SOURCE_AVAILABLE_TABLE_TYPES_DIRECT = prove\n (`!S D checkval checkEnv cval mode support n lps np ni s prop large cv nf cvTa checked\n    m fcv caps cn fe out.\n   SetTheory S /\\ source_containerAvailableHistoryState S checkval checkEnv /\\ source_verifiedChecks mode /\\\n   GradedTransfer S checkval checkEnv cval(source_flattenEnv fe) /\\\n   source_checkSumCtor(source_core mode)support checkEnv n lps np ni s prop large cv nf cvTa=INR checked /\\\n   source_lfpFormerRecord S D(source_flattenEnv fe)cval /\\ source_lfpInjectionLaw S D /\\\n   source_nthOption(source_lfpNames D)m=SOME n /\\\n   Env_find(source_flattenEnv fe)n=SOME(CIIndAll fcv caps) /\\ caps_ctors caps=[cn] /\\\n   Env_find(source_flattenEnv fe)cn=SOME(CICtor cv np nf) /\\\n   source_lfpConstructorDomains S D(source_flattenEnv fe) /\\ source_lfpTableShape D /\\\n   source_lfpCtorSyntax D(source_flattenEnv fe) /\\ source_lfpCtorParameters S D cval(source_flattenEnv fe) /\\\n   source_retainedNames(source_lfpFrozenValues D)(source_lfpFrozenEnv D)cval(source_flattenEnv fe) /\\\n   source_lfpIndices D m=[] /\\ lps=source_lfpLparams D /\\\n   (prop <=> uc_equiv s LZero=SOME T) /\\ (!psi. source_lfpLevel D psi=Level_eval psi s) /\\\n   source_projectionTypes S cval(source_flattenEnv fe) /\\\n   source_checkStructProjTable n cn lps np nf s\n    (source_structProjGuards(cv_type cv)np nf(SND checked))cv fe=INR out ==>\n   source_projectionTypes S cval(source_flattenEnv out)`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  MP_TAC(SPECL[`n:kname`;`cn:kname`;`lps:kname list`;`np:num`;`nf:num`;`s:klevel`;\n    `source_structProjGuards(cv_type cv)np nf(SND(checked:constant_val#klevel list))`;\n    `cv:constant_val`;`fe:source_full_env`;`out:source_full_env`]SOURCE_ACCEPTED_TABLE_ENTRY_INPUTS_EXACT) THEN\n  ANTS_TAC THENL [FIRST_ASSUM ACCEPT_TAC;ALL_TAC] THEN\n  DISCH_THEN(X_CHOOSE_THEN `bodies:kexpr list`(CONJUNCTS_THEN2 ASSUME_TAC\n    (CONJUNCTS_THEN2 ASSUME_TAC(CONJUNCTS_THEN2 ASSUME_TAC(LABEL_TAC \"acceptedEntries\"))))) THEN\n  SUBGOAL_THEN `out=source_fullAddTable (SourceProjTable n lps np cn nf s bodies (source_structProjGuards(cv_type cv)np nf(SND(checked:constant_val#klevel list)))) fe` SUBST_ALL_TAC THENL\n   [FIRST_ASSUM ACCEPT_TAC;ALL_TAC] THEN\n  MP_TAC(SPECL[`S:st_ops`;`D:source_lfp_datum`;`cval:kname->(kname->num)->V`;\n    `fe:source_full_env`;`(SourceProjTable n lps np cn nf s bodies (source_structProjGuards(cv_type cv)np nf(SND(checked:constant_val#klevel list)))):source_proj_table`]SOURCE_FULL_ADD_TABLE_NATIVE) THEN\n  ANTS_TAC THENL [REPEAT CONJ_TAC THEN FIRST_ASSUM ACCEPT_TAC;STRIP_TAC] THEN\n  SUBGOAL_THEN `GradedTransfer S checkval checkEnv cval(source_flattenEnv(source_fullAddTable (SourceProjTable n lps np cn nf s bodies (source_structProjGuards(cv_type cv)np nf(SND(checked:constant_val#klevel list)))) fe))`\n    ASSUME_TAC THENL\n   [MATCH_MP_TAC SOURCE_GRADED_TRANSFER_TRANS THEN\n    MAP_EVERY EXISTS_TAC[`cval:kname->(kname->num)->V`;`source_flattenEnv fe`] THEN\n    CONJ_TAC THENL [FIRST_ASSUM ACCEPT_TAC;REWRITE_TAC[SOURCE_FULL_ADD_TABLE_GRADED_TRANSFER]];ALL_TAC] THEN\n  SUBGOAL_THEN `!name. Env_find(source_flattenEnv(source_fullAddTable (SourceProjTable n lps np cn nf s bodies (source_structProjGuards(cv_type cv)np nf(SND(checked:constant_val#klevel list)))) fe))name=\n    Env_find(source_flattenEnv fe)name` ASSUME_TAC THENL\n   [REWRITE_TAC[SOURCE_FLATTEN_ENV;ENV_FIND;env_consts;SOURCE_FULL_ADD_TABLE;SOURCE_FULL_CONSTS];ALL_TAC] THEN\n  MATCH_MP_TAC SOURCE_FULL_ADD_TABLE_TYPES THEN CONJ_TAC THENL\n   [FIRST_ASSUM ACCEPT_TAC;ALL_TAC] THEN\n  X_GEN_TAC `i:num` THEN DISCH_TAC THEN\n  SUBGOAL_THEN `i<nf` ASSUME_TAC THENL\n   [UNDISCH_TAC `i<source_tableNumFields (SourceProjTable n lps np cn nf s bodies (source_structProjGuards(cv_type cv)np nf(SND(checked:constant_val#klevel list))))` THEN REWRITE_TAC[SOURCE_TABLE_NUMFIELDS];ALL_TAC] THEN\n  USE_THEN \"acceptedEntries\"(MP_TAC o SPEC `i:num`) THEN\n  ANTS_TAC THENL [FIRST_ASSUM ACCEPT_TAC;REWRITE_TAC[LET_DEF;LET_END_DEF] THEN STRIP_TAC] THEN\n  SUBGOAL_THEN `!j. j<i ==> ?prior. Env_findProj(source_flattenEnv(source_fullAddTable (SourceProjTable n lps np cn nf s bodies (source_structProjGuards(cv_type cv)np nf(SND(checked:constant_val#klevel list)))) fe))n j=SOME prior`\n    ASSUME_TAC THENL\n   [X_GEN_TAC `j:num` THEN DISCH_TAC THEN EXISTS_TAC `source_tableEntry (SourceProjTable n lps np cn nf s bodies (source_structProjGuards(cv_type cv)np nf(SND(checked:constant_val#klevel list)))) j` THEN\n    (source_context_tactic(fun source_assumption -> MATCH_MP_TAC(SPEC `j:num`\n      (source_assumption `!j. j<i ==> Env_findProj(source_flattenEnv(source_fullAddTable (SourceProjTable n lps np cn nf s bodies (source_structProjGuards(cv_type cv)np nf(SND(checked:constant_val#klevel list)))) fe))n j=\n        SOME(source_tableEntry (SourceProjTable n lps np cn nf s bodies (source_structProjGuards(cv_type cv)np nf(SND(checked:constant_val#klevel list)))) j)`)))) THEN\n    FIRST_ASSUM ACCEPT_TAC;ALL_TAC] THEN\n  MP_TAC(SPECL[`S:st_ops`;`D:source_lfp_datum`;`checkval:kname->(kname->num)->V`;`checkEnv:kenv`;\n    `cval:kname->(kname->num)->V`;`source_flattenEnv(source_fullAddTable (SourceProjTable n lps np cn nf s bodies (source_structProjGuards(cv_type cv)np nf(SND(checked:constant_val#klevel list)))) fe)`;\n    `mode:source_mode`;`support:kenv`;`n:kname`;`lps:kname list`;`np:num`;`ni:num`;`s:klevel`;\n    `prop:bool`;`large:bool`;`cv:constant_val`;`nf:num`;`cvTa:constant_val`;\n    `checked:constant_val#klevel list`;`m:num`;`fcv:constant_val`;`caps:ind_caps`;`cn:kname`;\n    `source_tableEntry (SourceProjTable n lps np cn nf s bodies (source_structProjGuards(cv_type cv)np nf(SND(checked:constant_val#klevel list)))) i`;`bodies:kexpr list`;`i:num`]SOURCE_AVAILABLE_NATIVE_PROJECTION_ENTRY_CHECKED) THEN\n  ANTS_TAC THENL\n   [REPEAT CONJ_TAC THEN FIRST[FIRST_ASSUM ACCEPT_TAC;ASM_REWRITE_TAC[]];\n    REWRITE_TAC[SOURCE_TABLE_STRUCT]]);;\nlet source_projection_available_table_types_direct_theorems=[\n \"SOURCE_AVAILABLE_TABLE_TYPES_DIRECT\",SOURCE_AVAILABLE_TABLE_TYPES_DIRECT];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE AVAILABLE TABLE DIRECT VERIFIED] %s\\n%!\" name)source_projection_available_table_types_direct_theorems;;\n",
+  "original_source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_projection_available_table_types_checked_inputs.ml",
+  "original_source_sha256": "f57fc9c26b24e4b8b0e6d637ce661756d4e5e3e78232e63bd937b6e00d593bf9",
+  "original_statement": "!S D checkval checkEnv cval mode support n lps np ni s prop large cv nf cvTa checked\n    m fcv caps cn fe out.\n   SetTheory S /\\ source_containerAvailableHistoryState S checkval checkEnv /\\ source_verifiedChecks mode /\\\n   GradedTransfer S checkval checkEnv cval(source_flattenEnv fe) /\\\n   source_checkSumCtor(source_core mode)support checkEnv n lps np ni s prop large cv nf cvTa=INR checked /\\\n   source_lfpFormerRecord S D(source_flattenEnv fe)cval /\\ source_lfpInjectionLaw S D /\\\n   source_nthOption(source_lfpNames D)m=SOME n /\\\n   Env_find(source_flattenEnv fe)n=SOME(CIIndAll fcv caps) /\\ caps_ctors caps=[cn] /\\\n   Env_find(source_flattenEnv fe)cn=SOME(CICtor cv np nf) /\\\n   source_lfpConstructorDomains S D(source_flattenEnv fe) /\\ source_lfpTableShape D /\\\n   source_lfpCtorSyntax D(source_flattenEnv fe) /\\ source_lfpCtorParameters S D cval(source_flattenEnv fe) /\\\n   source_retainedNames(source_lfpFrozenValues D)(source_lfpFrozenEnv D)cval(source_flattenEnv fe) /\\\n   source_lfpIndices D m=[] /\\ lps=source_lfpLparams D /\\\n   (prop <=> uc_equiv s LZero=SOME T) /\\ (!psi. source_lfpLevel D psi=Level_eval psi s) /\\\n   source_projectionTypes S cval(source_flattenEnv fe) /\\\n   source_checkStructProjTable n cn lps np nf s\n    (source_structProjGuards(cv_type cv)np nf(SND checked))cv fe=INR out ==>\n   source_projectionTypes S cval(source_flattenEnv out)",
+  "statement_sha256": "469c8976b75639393f9e46a39ca1b26f249851219b2117870a3fef4420bce00d",
+  "same_original_statement": true,
+  "source_pins": {
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_projection_available_table_types_direct.ml": "cb89d58152308871cf304db9c2a3457706c402fa64d47d7e0a6c77aafe4f6501",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_projection_available_table_types_checked_inputs.ml": "f57fc9c26b24e4b8b0e6d637ce661756d4e5e3e78232e63bd937b6e00d593bf9",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_context_exact.ml": "4fdf1726933058979d667241d03f726f27941801e2b14c2a863494760ce9521d",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_projection_available_checked_witness.ml": "69d0f906a11432ee512c853de9cece73df1b70668701bc29b5bfeed7b560f9ba",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_projection_available_entry_checked.ml": "2ef15e5775703ab8ac92c083d47f5d0b306884953c6e0168b6c8399abdd805b8",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_projection_accepted_table_entries_exact.ml": "b3d1824d49c811367890acb7dda939ef3c5564e2336b9d352f9fe312e304e65e",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_projection_table_native.ml": "b5940872838f2f47fc6dabefb7b7e7484a6d14d786726ccafdbeb85ff5e42bcf",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_table_type_laws.ml": "3c5c250711545d97c6b6b8cf12e155c47b680c958366c8bce56fab0b49821494",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_table_graded_transfer.ml": "19e962bf4ef6f215f03e3d01f0cc3eb74bd6e0c737742c183ed35f41c7fce342",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_projection_install.ml": "c8fa25efdb304242989d6094ae54059e88205e5d4c5ab779249a257953bb95aa",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_table_records.ml": "fb5d87f3d3d84df331653bffc2257d07e68e0c2856f022b49387e609362e5f79",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_table_field_laws.ml": "446a0147af10d3cfe74fea19efc42b515a0ef9f8f78d0436764e1f0d74717c7f"
+  },
+  "pure_text_reader": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-forward-available-entry-context-review-v1.py",
+  "pure_text_reader_sha256": "07d7e3b4991565860a71557809cda76132e6e539c0d99516c44b621467d8c069",
+  "providers": [
+    {
+      "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_projection_accepted_table_entries_exact.ml",
+      "source_sha256": "b3d1824d49c811367890acb7dda939ef3c5564e2336b9d352f9fe312e304e65e",
+      "theorem": "SOURCE_ACCEPTED_TABLE_ENTRY_INPUTS_EXACT",
+      "statement": "!n cn lps np nf s guards cv fe out.\n   source_checkStructProjTable n cn lps np nf s guards cv fe=INR out ==>\n   ?bodies. source_structProjBodies n np nf(cv_type cv)=SOME bodies /\\\n    LENGTH(bodies:kexpr list)=nf /\\\n    out=source_fullAddTable(SourceProjTable n lps np cn nf s bodies guards)fe /\\\n    (!i. i<nf ==>\n     let entry=source_tableEntry(SourceProjTable n lps np cn nf s bodies guards)i in\n     source_pe_levelparams entry=lps /\\ source_pe_numparams entry=np /\\\n     source_pe_structsort entry=s /\\ source_pe_fieldsort entry=source_getDefault guards i LZero /\\\n     source_pe_body entry=source_getDefault bodies i(EBVar 0) /\\\n     source_exprParams(source_pe_levelparams entry)(source_pe_body entry) /\\\n     (!j. j<i ==> Env_findProj(source_flattenEnv out)n j=\n       SOME(source_tableEntry(SourceProjTable n lps np cn nf s bodies guards)j)))",
+      "actual_specl": {
+        "theorem": "SOURCE_ACCEPTED_TABLE_ENTRY_INPUTS_EXACT",
+        "argument_count": 10,
+        "actual_arguments": [
+          "n:kname",
+          "cn:kname",
+          "lps:kname list",
+          "np:num",
+          "nf:num",
+          "s:klevel",
+          "source_structProjGuards(cv_type cv)np nf(SND(checked:constant_val#klevel list))",
+          "cv:constant_val",
+          "fe:source_full_env",
+          "out:source_full_env"
+        ],
+        "variables": [
+          "n",
+          "cn",
+          "lps",
+          "np",
+          "nf",
+          "s",
+          "guards",
+          "cv",
+          "fe",
+          "out"
+        ],
+        "simultaneous_substitution": {
+          "guards": "source_structProjGuards(cv_type cv)np nf(SND(checked:constant_val#klevel list))"
+        }
+      }
+    },
+    {
+      "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_projection_table_native.ml",
+      "source_sha256": "b5940872838f2f47fc6dabefb7b7e7484a6d14d786726ccafdbeb85ff5e42bcf",
+      "theorem": "SOURCE_FULL_ADD_TABLE_NATIVE",
+      "statement": "!S D cval fe tbl.\n   source_lfpFormerRecord S D(source_flattenEnv fe)cval /\\\n   source_lfpConstructorDomains S D(source_flattenEnv fe) /\\\n   source_lfpCtorSyntax D(source_flattenEnv fe) /\\\n   source_lfpCtorParameters S D cval(source_flattenEnv fe) /\\\n   source_retainedNames(source_lfpFrozenValues D)(source_lfpFrozenEnv D)cval(source_flattenEnv fe) ==>\n   source_lfpFormerRecord S D(source_flattenEnv(source_fullAddTable tbl fe))cval /\\\n   source_lfpConstructorDomains S D(source_flattenEnv(source_fullAddTable tbl fe)) /\\\n   source_lfpCtorSyntax D(source_flattenEnv(source_fullAddTable tbl fe)) /\\\n   source_lfpCtorParameters S D cval(source_flattenEnv(source_fullAddTable tbl fe)) /\\\n   source_retainedNames(source_lfpFrozenValues D)(source_lfpFrozenEnv D)cval\n     (source_flattenEnv(source_fullAddTable tbl fe))",
+      "actual_specl": {
+        "theorem": "SOURCE_FULL_ADD_TABLE_NATIVE",
+        "argument_count": 5,
+        "actual_arguments": [
+          "S:st_ops",
+          "D:source_lfp_datum",
+          "cval:kname->(kname->num)->V",
+          "fe:source_full_env",
+          "(SourceProjTable n lps np cn nf s bodies (source_structProjGuards(cv_type cv)np nf(SND(checked:constant_val#klevel list)))):source_proj_table"
+        ],
+        "variables": [
+          "S",
+          "D",
+          "cval",
+          "fe",
+          "tbl"
+        ],
+        "simultaneous_substitution": {
+          "tbl": "(SourceProjTable n lps np cn nf s bodies (source_structProjGuards(cv_type cv)np nf(SND(checked:constant_val#klevel list)))):source_proj_table"
+        }
+      }
+    },
+    {
+      "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_projection_available_entry_checked.ml",
+      "source_sha256": "2ef15e5775703ab8ac92c083d47f5d0b306884953c6e0168b6c8399abdd805b8",
+      "theorem": "SOURCE_AVAILABLE_NATIVE_PROJECTION_ENTRY_CHECKED",
+      "statement": "!S D checkval checkEnv cval env mode support n lps np ni s prop large cv nf cvTa checked\n    m fcv caps cn entry bodies i.\n   SetTheory S /\\ source_containerAvailableHistoryState S checkval checkEnv /\\ source_verifiedChecks mode /\\\n   GradedTransfer S checkval checkEnv cval env /\\\n   source_checkSumCtor(source_core mode)support checkEnv n lps np ni s prop large cv nf cvTa=INR checked /\\\n   source_lfpFormerRecord S D env cval /\\ source_lfpInjectionLaw S D /\\\n   source_nthOption(source_lfpNames D)m=SOME n /\\ Env_find env n=SOME(CIIndAll fcv caps) /\\\n   caps_ctors caps=[cn] /\\ Env_find env cn=SOME(CICtor cv np nf) /\\\n   source_lfpConstructorDomains S D env /\\ source_lfpTableShape D /\\ source_lfpCtorSyntax D env /\\\n   source_lfpCtorParameters S D cval env /\\\n   source_retainedNames(source_lfpFrozenValues D)(source_lfpFrozenEnv D)cval env /\\\n   source_lfpIndices D m=[] /\\\n   source_pe_levelparams entry=source_lfpLparams D /\\ source_pe_numparams entry=np /\\\n   source_pe_structsort entry=s /\\ (prop <=> uc_equiv s LZero=SOME T) /\\\n   (!psi. source_lfpLevel D psi=Level_eval psi s) /\\\n   source_structProjBodies n np nf(cv_type cv)=SOME bodies /\\ i<nf /\\\n   source_pe_fieldsort entry=source_getDefault(source_structProjGuards(cv_type cv)np nf(SND checked))i LZero /\\\n   source_pe_body entry=source_getDefault bodies i(EBVar 0) /\\\n   source_exprParams(source_pe_levelparams entry)(source_pe_body entry) /\\\n   (!j. j<i ==> ?prior. Env_findProj env n j=SOME prior) ==>\n   source_typeEntryLaw S cval env n i entry",
+      "actual_specl": {
+        "theorem": "SOURCE_AVAILABLE_NATIVE_PROJECTION_ENTRY_CHECKED",
+        "argument_count": 26,
+        "actual_arguments": [
+          "S:st_ops",
+          "D:source_lfp_datum",
+          "checkval:kname->(kname->num)->V",
+          "checkEnv:kenv",
+          "cval:kname->(kname->num)->V",
+          "source_flattenEnv(source_fullAddTable (SourceProjTable n lps np cn nf s bodies (source_structProjGuards(cv_type cv)np nf(SND(checked:constant_val#klevel list)))) fe)",
+          "mode:source_mode",
+          "support:kenv",
+          "n:kname",
+          "lps:kname list",
+          "np:num",
+          "ni:num",
+          "s:klevel",
+          "prop:bool",
+          "large:bool",
+          "cv:constant_val",
+          "nf:num",
+          "cvTa:constant_val",
+          "checked:constant_val#klevel list",
+          "m:num",
+          "fcv:constant_val",
+          "caps:ind_caps",
+          "cn:kname",
+          "source_tableEntry (SourceProjTable n lps np cn nf s bodies (source_structProjGuards(cv_type cv)np nf(SND(checked:constant_val#klevel list)))) i",
+          "bodies:kexpr list",
+          "i:num"
+        ],
+        "variables": [
+          "S",
+          "D",
+          "checkval",
+          "checkEnv",
+          "cval",
+          "env",
+          "mode",
+          "support",
+          "n",
+          "lps",
+          "np",
+          "ni",
+          "s",
+          "prop",
+          "large",
+          "cv",
+          "nf",
+          "cvTa",
+          "checked",
+          "m",
+          "fcv",
+          "caps",
+          "cn",
+          "entry",
+          "bodies",
+          "i"
+        ],
+        "simultaneous_substitution": {
+          "env": "source_flattenEnv(source_fullAddTable (SourceProjTable n lps np cn nf s bodies (source_structProjGuards(cv_type cv)np nf(SND(checked:constant_val#klevel list)))) fe)",
+          "entry": "source_tableEntry (SourceProjTable n lps np cn nf s bodies (source_structProjGuards(cv_type cv)np nf(SND(checked:constant_val#klevel list)))) i"
+        }
+      }
+    }
+  ],
+  "entry_premise_provenance": [
+    {
+      "premise": "SetTheory S",
+      "origin": "unchanged original theorem antecedent"
+    },
+    {
+      "premise": "source_containerAvailableHistoryState S checkval checkEnv",
+      "origin": "unchanged original theorem antecedent"
+    },
+    {
+      "premise": "source_verifiedChecks mode",
+      "origin": "unchanged original theorem antecedent"
+    },
+    {
+      "premise": "GradedTransfer S checkval checkEnv cval env",
+      "origin": "existing checking-to-old transfer composed with SOURCE_FULL_ADD_TABLE_GRADED_TRANSFER"
+    },
+    {
+      "premise": "source_checkSumCtor(source_core mode)support checkEnv n lps np ni s prop large cv nf cvTa=INR checked",
+      "origin": "unchanged original theorem antecedent"
+    },
+    {
+      "premise": "source_lfpFormerRecord S D env cval",
+      "origin": "SOURCE_FULL_ADD_TABLE_NATIVE from the five original old-environment premises"
+    },
+    {
+      "premise": "source_lfpInjectionLaw S D",
+      "origin": "unchanged original theorem antecedent"
+    },
+    {
+      "premise": "source_nthOption(source_lfpNames D)m=SOME n",
+      "origin": "unchanged original theorem antecedent"
+    },
+    {
+      "premise": "Env_find env n=SOME(CIIndAll fcv caps)",
+      "origin": "literal table installation preserves all constant lookups; rewrite original old-environment lookup"
+    },
+    {
+      "premise": "caps_ctors caps=[cn]",
+      "origin": "unchanged original theorem antecedent"
+    },
+    {
+      "premise": "Env_find env cn=SOME(CICtor cv np nf)",
+      "origin": "literal table installation preserves all constant lookups; rewrite original old-environment lookup"
+    },
+    {
+      "premise": "source_lfpConstructorDomains S D env",
+      "origin": "SOURCE_FULL_ADD_TABLE_NATIVE from the five original old-environment premises"
+    },
+    {
+      "premise": "source_lfpTableShape D",
+      "origin": "unchanged original theorem antecedent"
+    },
+    {
+      "premise": "source_lfpCtorSyntax D env",
+      "origin": "SOURCE_FULL_ADD_TABLE_NATIVE from the five original old-environment premises"
+    },
+    {
+      "premise": "source_lfpCtorParameters S D cval env",
+      "origin": "SOURCE_FULL_ADD_TABLE_NATIVE from the five original old-environment premises"
+    },
+    {
+      "premise": "source_retainedNames(source_lfpFrozenValues D)(source_lfpFrozenEnv D)cval env",
+      "origin": "SOURCE_FULL_ADD_TABLE_NATIVE from the five original old-environment premises"
+    },
+    {
+      "premise": "source_lfpIndices D m=[]",
+      "origin": "unchanged original theorem antecedent"
+    },
+    {
+      "premise": "source_pe_levelparams entry=source_lfpLparams D",
+      "origin": "actual SOURCE_ACCEPTED_TABLE_ENTRY_INPUTS_EXACT at i<nf, including original lps=source_lfpLparams D when needed"
+    },
+    {
+      "premise": "source_pe_numparams entry=np",
+      "origin": "actual SOURCE_ACCEPTED_TABLE_ENTRY_INPUTS_EXACT at i<nf, including original lps=source_lfpLparams D when needed"
+    },
+    {
+      "premise": "source_pe_structsort entry=s",
+      "origin": "actual SOURCE_ACCEPTED_TABLE_ENTRY_INPUTS_EXACT at i<nf, including original lps=source_lfpLparams D when needed"
+    },
+    {
+      "premise": "(prop <=> uc_equiv s LZero=SOME T)",
+      "origin": "unchanged original theorem antecedent"
+    },
+    {
+      "premise": "(!psi. source_lfpLevel D psi=Level_eval psi s)",
+      "origin": "unchanged original theorem antecedent"
+    },
+    {
+      "premise": "source_structProjBodies n np nf(cv_type cv)=SOME bodies",
+      "origin": "actual SOURCE_ACCEPTED_TABLE_ENTRY_INPUTS_EXACT accepted-run output"
+    },
+    {
+      "premise": "i<nf",
+      "origin": "new-entry bound i<source_tableNumFields of the literal table reduces to i<nf"
+    },
+    {
+      "premise": "source_pe_fieldsort entry=source_getDefault(source_structProjGuards(cv_type cv)np nf(SND checked))i LZero",
+      "origin": "actual SOURCE_ACCEPTED_TABLE_ENTRY_INPUTS_EXACT at i<nf, including original lps=source_lfpLparams D when needed"
+    },
+    {
+      "premise": "source_pe_body entry=source_getDefault bodies i(EBVar 0)",
+      "origin": "actual SOURCE_ACCEPTED_TABLE_ENTRY_INPUTS_EXACT at i<nf, including original lps=source_lfpLparams D when needed"
+    },
+    {
+      "premise": "source_exprParams(source_pe_levelparams entry)(source_pe_body entry)",
+      "origin": "actual SOURCE_ACCEPTED_TABLE_ENTRY_INPUTS_EXACT at i<nf, including original lps=source_lfpLparams D when needed"
+    },
+    {
+      "premise": "(!j. j<i ==> ?prior. Env_findProj env n j=SOME prior)",
+      "origin": "exact labelled acceptedEntries prior-field theorem, after actual out equality substitution; no typing premise for earlier entries"
+    }
+  ],
+  "exact_context_reads": [
+    "!j. j<i ==> Env_findProj(source_flattenEnv(source_fullAddTable (SourceProjTable n lps np cn nf s bodies (source_structProjGuards(cv_type cv)np nf(SND(checked:constant_val#klevel list)))) fe))n j=\n        SOME(source_tableEntry (SourceProjTable n lps np cn nf s bodies (source_structProjGuards(cv_type cv)np nf(SND(checked:constant_val#klevel list)))) j)"
+  ],
+  "abbreviation_equalities_required": 0,
+  "new_semantic_premises": [],
+  "proof_body_changes": [
+    "Use literal SourceProjTable directly throughout native transfer, checking-target transfer, previous-field lookup and new-entry theorem application.",
+    "Eliminate the abbreviation introduction/reverse-equality lookup entirely.",
+    "Select earlier projection lookup from its exact local quantified theorem produced by the executed table metadata.",
+    "Retain the original available-history premise only at checkEnv/checkval; target old projectionTypes is the existing preservation premise, not the new table conclusion."
+  ],
+  "accepted_scope": "No restrictions added on parameter count, recursive carrier, erased fields, Prop or singleton table. For nf=0, the new-entry universal obligation is empty under the unchanged insertion theorem.",
+  "source_hyp_frees_guard": true,
+  "scope_limit": "This checks literal source quotations, SPECL arity/substitution and local premise provenance only. OCaml/HOL typing, tactic execution and resulting kernel hyp/frees remain unobserved.",
+  "next_dependency_frontier": [
+    "First restore the still-missing exact native-static, native-witness, checked-body and history-services providers; checked-parts/table-type-law are already accepted.",
+    "First fresh proof cohort remains context_exact + available_checked_witness + available_entry_checked, unchanged.",
+    "Then accepted_table_entries_exact plus this same-statement literal-table proof. It requires restored table-native/graded-transfer/records/field-law providers.",
+    "A separately recorded pass-table consumer can bind this theorem only after its proof is accepted; current checked-context/table-invariant/full-fold archived bodies remain unchanged."
+  ],
+  "no_compiler_proof_fifo_or_parent_action": true
+}

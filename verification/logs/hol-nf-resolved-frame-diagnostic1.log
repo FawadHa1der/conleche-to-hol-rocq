@@ -1,0 +1,91 @@
+[FORWARD INSTALLED TARGETS] Source_record_property Source_nf_resolved_record Source_nf_resolved_group Source_nf_resolved_constructors Source_nf_resolved_frame elapsed=4.47 peakKiB=262984
+0..0..1..2..5..8..11..14..solved at 24
+0..0..solved at 2
+0..0..1..2..solved at 6
+0..0..2..5..11..25..48..104..189..353..632..solved at 705
+0..0..solved at 2
+[SOURCE RECORD PROPERTY VERIFIED] SOURCE_NF_ALL_EMPTY
+[SOURCE RECORD PROPERTY VERIFIED] SOURCE_NF_ALL_REKEY
+[SOURCE RECORD PROPERTY VERIFIED] SOURCE_NF_ALL_RECORD
+[SOURCE RECORD PROPERTY VERIFIED] SOURCE_CTOR_RECORD_RULE_TAIL
+[SOURCE RECORD PROPERTY VERIFIED] SOURCE_NEST_FIELDS_PROPERTY
+0..0..1..solved at 4
+0..0..1..solved at 4
+0..0..1..solved at 4
+0..0..1..3..solved at 8
+[SOURCE NF RESOLVED RECORD VERIFIED] SOURCE_EXECUTED_NF_RESOLVED
+[SOURCE NF RESOLVED RECORD VERIFIED] SOURCE_STACK_RESOLVED_WALK
+[SOURCE NF RESOLVED RECORD VERIFIED] SOURCE_STACK_RESOLVED_GROUP
+0..0..solved at 2
+[SOURCE NF RESOLVED GROUP VERIFIED] SOURCE_NEST_GROW_GROUP_NAMES_RESOLVED
+0..0..1..2..3..9..19..solved at 29
+0..0..1..solved at 4
+[SOURCE NF RESOLVED CONSTRUCTORS VERIFIED] SOURCE_NEST_CTORS_NFS_RESOLVED
+
+  0 [`source_resolutionCalls env env r`]
+  1 [`source_storedResolved env env`]
+  2 [`source_ctxFind ctx = Env_find env`]
+  3 [`ALL (source_resolved env) (source_ctxNames ctx)`]
+  4 [`ALL (source_constsResolve env) (source_ctxParams ctx)`]
+  5 [`source_stackResolved env prog`]
+  6 [`ALL (source_resolved env) (MAP FST grp)`]
+  7 [`ALL (source_constsResolve env) ds`]
+  8 [`ALL (\p. source_constsResolve env (SND p)) grp`]
+  9 [`source_nfAll (source_nfResolved env) st`]
+ 10 [`source_call_infer r env hi
+      (mkAppN (EConst (FST (source_getDefault grp 0 (NAnon,ESort LZero))) us)
+      ds) =
+      INR x`]
+ 11 [`source_nestGroupCtors ctx np (MAP FST grp) = INR x'`]
+ 12 [`source_nestCtors ctx r env (\unused. source_nestPos r env ctx fuel) ext
+      (hi + LENGTH grp)
+      us
+      ds
+      (MAP FST grp)
+      (source_mapIdx (\i p. EFVar (hi + i) (SND p)) grp)
+      x'
+      st =
+      INR x''`]
+ 13 [`APPEND
+      (REVERSE
+      (MAP (\p. SourceNestHole (SourceNestKey (FST p) us ds) hi) grp))
+      prog =
+      ext`]
+ 14 [`source_stackResolved env ext`]
+ 15 [`source_nfAll (source_nfResolved env) before`]
+ 16 [`source_constsResolve env e`]
+ 17 [`source_nestPos r env ctx ((\crest. fuel) crest) ext dep 0 e before =
+      INR q`]
+
+`source_nestPos r env ctx fuel ext dep 0 e before = INR q`
+[FORWARD INSTALLED FAIL] Dynlink.Error (Dynlink.Library's_module_initializers_failed "Failure(\"tryfind\")")
+Raised at Source_nf_resolved_frame.nf_frame_accept in file "/tmp/conleche-field-debug/source_nf_resolved_frame.ml", line 11, characters 93-100
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from unknown location
+Called from Source_nf_resolved_frame.SOURCE_NEST_FRAME_NFS_RESOLVED in file "/tmp/conleche-field-debug/source_nf_resolved_frame.ml", lines 12-52, characters 37-27
+Called from Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", line 167, characters 16-25
+Re-raised at Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", lines 169-171, characters 6-39
+Called from Dynlink_common.Make.load.(fun) in file "otherlibs/dynlink/dynlink_common.ml", line 356, characters 11-54
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Stdlib__Fun.protect in file "fun.ml", line 34, characters 8-15
+Re-raised at Stdlib__Fun.protect in file "fun.ml", line 39, characters 6-52
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Forward_installed_server.loop in file "/tmp/conleche-field-debug/forward_installed_server.ml", line 15, characters 20-98
+
+[FORWARD INSTALLED READY]
+

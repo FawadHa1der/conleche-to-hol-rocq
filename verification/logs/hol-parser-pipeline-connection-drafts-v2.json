@@ -1,0 +1,416 @@
+{
+  "schema": "source-only pipeline connection draft v2",
+  "date": "2026-12-02",
+  "status": "UNCOMPILED / UNSEALED; no runtime or end-to-end acceptance claimed",
+  "source_count": 8,
+  "planned_export_count": 47,
+  "files": [
+    {
+      "path": "hol-light/source_container_history_rejection.ml",
+      "sha256": "a3e24c168cb77d07ee03225578addc01a2969b63d0dfc5cb2a02bcb47c3bc98d",
+      "bytes": 3806,
+      "text": "(* A theorem record is checked at its actual accepted prefix. No later\n   retention or primitive-only declaration restriction is needed. *)\nopen Con_leche;;\nopen Source_inference;;\nopen Source_lambda;;\nopen Source_full_dispatch;;\nopen Source_builtin_rejection;;\nopen Source_container_history_initial;;\nlet SOURCE_FULL_FOLD_MEMBER_STEP = prove\n (`!ds r pins fe out decl.\n   source_checkFullFold r pins fe ds=INR out /\\ MEM decl ds ==>\n   ?prefix before after.\n     source_checkFullFold r pins fe prefix=INR before /\\\n     source_checkFullDecl r pins before decl=INR after`,\n  LIST_INDUCT_TAC THENL [REWRITE_TAC[MEM];ALL_TAC] THEN\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  MP_TAC(ASSUME `source_checkFullFold r pins fe(CONS h t)=INR out`) THEN\n  REWRITE_TAC[SOURCE_CHECK_FULL_FOLD;SOURCE_BIND_SUCCESS] THEN\n  DISCH_THEN(X_CHOOSE_THEN `mid:source_full_env` STRIP_ASSUME_TAC) THEN\n  ASM_CASES_TAC `h:kdeclaration=decl` THENL\n   [MAP_EVERY EXISTS_TAC[`[]:kdeclaration list`;`fe:source_full_env`;`mid:source_full_env`] THEN\n    ASM_REWRITE_TAC[SOURCE_CHECK_FULL_FOLD];ALL_TAC] THEN\n  SUBGOAL_THEN `MEM(decl:kdeclaration)t` ASSUME_TAC THENL\n   [ASM_MESON_TAC[MEM];ALL_TAC] THEN\n  FIRST_X_ASSUM(MP_TAC o SPECL[`r:source_calls`;`pins:nat_pin_set list`;\n    `mid:source_full_env`;`out:source_full_env`;`decl:kdeclaration`]) THEN\n  ANTS_TAC THENL [ASM_REWRITE_TAC[];ALL_TAC] THEN\n  DISCH_THEN(X_CHOOSE_THEN `prefix:kdeclaration list`\n    (X_CHOOSE_THEN `before:source_full_env`(X_CHOOSE_THEN `after:source_full_env` STRIP_ASSUME_TAC))) THEN\n  MAP_EVERY EXISTS_TAC[`CONS(h:kdeclaration)prefix`;`before:source_full_env`;`after:source_full_env`] THEN\n  ASM_REWRITE_TAC[SOURCE_CHECK_FULL_FOLD;SOURCE_BIND_INR]);;\nlet SOURCE_CONTAINER_INITIAL_FALSE_DECL = prove\n (`!S mode pins ds cv value out.\n   SetTheory S /\\ source_verifiedChecks mode /\\\n   MEM(DeclThm cv value)ds /\\ cv_type cv=EConst falseName[] ==>\n   ~(source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR out)`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN DISCH_TAC THEN\n  MP_TAC(SPECL[`ds:kdeclaration list`;`source_core mode`;`pins:nat_pin_set list`;\n    `source_fullEmpty`;`out:source_full_env`;`DeclThm cv value`]SOURCE_FULL_FOLD_MEMBER_STEP) THEN\n  ANTS_TAC THENL [ASM_REWRITE_TAC[];ALL_TAC] THEN\n  DISCH_THEN(X_CHOOSE_THEN `prefix:kdeclaration list`\n    (X_CHOOSE_THEN `before:source_full_env`(X_CHOOSE_THEN `after:source_full_env` STRIP_ASSUME_TAC))) THEN\n  SUBGOAL_THEN `source_checkFullFold(source_core mode)pins source_fullEmpty\n    (APPEND prefix[DeclThm cv value])=INR after` ASSUME_TAC THENL\n   [ASM_REWRITE_TAC[SOURCE_FULL_FOLD_APPEND;SOURCE_CHECK_FULL_FOLD;SOURCE_BIND_INR];ALL_TAC] THEN\n  MP_TAC(SPECL[`APPEND prefix[DeclThm cv value]`;`S:st_ops`;`mode:source_mode`;\n    `pins:nat_pin_set list`;`after:source_full_env`;`CIThm cv`]SOURCE_CONTAINER_INITIAL_NO_FALSE) THEN\n  ASM_REWRITE_TAC[toConstantVal] THEN\n  ASM_MESON_TAC[SOURCE_FULL_THEOREM_INSTALLED]);;\nlet SOURCE_CONTAINER_INITIAL_FALSE_DECL_FROM_CORE = prove\n (`!C mode pins ds cv value out.\n   SetTheoryCore(C:V set_core) /\\ source_verifiedChecks mode /\\\n   MEM(DeclThm cv value)ds /\\ cv_type cv=EConst falseName[] ==>\n   ~(source_checkFullFold(source_core mode)pins source_fullEmpty ds=INR out)`,\n  MESON_TAC[ST_FROM_CORE;SOURCE_CONTAINER_INITIAL_FALSE_DECL]);;\nlet source_container_history_rejection_theorems=[\n \"SOURCE_FULL_FOLD_MEMBER_STEP\",SOURCE_FULL_FOLD_MEMBER_STEP;\n \"SOURCE_CONTAINER_INITIAL_FALSE_DECL\",SOURCE_CONTAINER_INITIAL_FALSE_DECL;\n \"SOURCE_CONTAINER_INITIAL_FALSE_DECL_FROM_CORE\",SOURCE_CONTAINER_INITIAL_FALSE_DECL_FROM_CORE];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE CONTAINER DECLARATION REJECTION VERIFIED] %s\\n%!\" name)source_container_history_rejection_theorems;;\n",
+      "status": "host source draft only; no syntax compiler, HOL load, or kernel replay",
+      "planned_exports": [
+        "SOURCE_FULL_FOLD_MEMBER_STEP",
+        "SOURCE_CONTAINER_INITIAL_FALSE_DECL",
+        "SOURCE_CONTAINER_INITIAL_FALSE_DECL_FROM_CORE"
+      ],
+      "imports": [
+        "Con_leche",
+        "Source_inference",
+        "Source_lambda",
+        "Source_full_dispatch",
+        "Source_builtin_rejection",
+        "Source_container_history_initial"
+      ],
+      "missing_direct_source_identifiers": [],
+      "text_balance": {
+        "parentheses": true,
+        "brackets": true,
+        "backticks_even": true
+      },
+      "unsafe_constructor_tokens": []
+    },
+    {
+      "path": "hol-light/source_container_history_bytes.ml",
+      "sha256": "cf4c3cc4536858a61a1d437fa05a3596eae8b5fa3e227e72d5d0710ec9905e5c",
+      "bytes": 5594,
+      "text": "(* The unrestricted native-history model is connected to the existing\n   byte parser, committed prelude, exact preparation and source fold.\n   No source_builtinByteScope or generated-block callback occurs here. *)\nopen Con_leche;;\nopen Checker_foundation;;\nopen Source_lambda;;\nopen Source_knot;;\nopen Source_byte_pipeline;;\nopen Source_container_history_initial;;\nopen Source_container_history_rejection;;\nlet SOURCE_VERIFIED_BYTE_PIPELINE = new_definition\n `source_verifiedBytePipeline pins chunks=\n   source_pureBytePipeline SourceVerified source_checkFuel pins chunks`;;\nlet SOURCE_CONTAINER_BYTE_STREAM_MODEL = prove\n (`!S pre mode pins chunks out.\n   SetTheory S /\\ source_verifiedChecks mode /\\\n   source_runByteStream pre(source_core mode)pins chunks=INR out ==>\n   EnvModel S(source_flattenEnv out)`,\n  REWRITE_TAC[SOURCE_BYTE_STREAM_SUCCESS] THEN MESON_TAC[SOURCE_CONTAINER_INITIAL_MODEL]);;\nlet SOURCE_CONTAINER_BYTES_MODEL = prove\n (`!S mode pins chunks out.\n   SetTheory S /\\ source_verifiedChecks mode /\\\n   source_pureBytePipeline mode source_checkFuel pins chunks=INR out ==>\n   EnvModel S(source_flattenEnv out)`,\n  REWRITE_TAC[SOURCE_PURE_BYTE_PIPELINE;GSYM SOURCE_CORE;SOURCE_BYTES_SUCCESS] THEN\n  MESON_TAC[SOURCE_CONTAINER_INITIAL_MODEL]);;\nlet SOURCE_CONTAINER_BYTES_KNOT = prove\n (`!S mode pins chunks out.\n   SetTheory S /\\ source_verifiedChecks mode /\\\n   source_pureBytePipeline mode source_checkFuel pins chunks=INR out ==>\n   ?cval. !phi fuel checks. source_verifiedChecks checks ==>\n     source_callsSound S cval(source_flattenEnv out)phi(source_pureKnot checks fuel)`,\n  REWRITE_TAC[SOURCE_PURE_BYTE_PIPELINE;GSYM SOURCE_CORE;SOURCE_BYTES_SUCCESS] THEN\n  MESON_TAC[SOURCE_CONTAINER_INITIAL_KNOT]);;\nlet SOURCE_CONTAINER_BYTE_STREAM_FALSE = prove\n (`!S pre mode pins chunks out.\n   SetTheory S /\\ source_verifiedChecks mode /\\ full_chunksHaveFalseRecords chunks ==>\n   ~(source_runByteStream pre(source_core mode)pins chunks=INR out)`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN DISCH_TAC THEN\n  MP_TAC(SPECL[`pre:kdeclaration list`;`source_core mode`;`pins:nat_pin_set list`;\n    `chunks:(num list)list`;`out:source_full_env`]SOURCE_BYTE_STREAM_FALSE_RECORD) THEN\n  ANTS_TAC THENL [ASM_REWRITE_TAC[];ALL_TAC] THEN\n  DISCH_THEN(X_CHOOSE_THEN `st:state_d`(X_CHOOSE_THEN `n:kname`(X_CHOOSE_THEN `v:kexpr` STRIP_ASSUME_TAC))) THEN\n  MP_TAC(SPECL[`S:st_ops`;`mode:source_mode`;`pins:nat_pin_set list`;\n    `source_prepare pre(st_decls st)`;`MK_constant_val n[](EConst falseName[])`;\n    `v:kexpr`;`out:source_full_env`]SOURCE_CONTAINER_INITIAL_FALSE_DECL) THEN\n  ASM_REWRITE_TAC[cv_type]);;\nlet SOURCE_CONTAINER_BYTES_FALSE = prove\n (`!S mode pins chunks out.\n   SetTheory S /\\ source_verifiedChecks mode /\\ full_chunksHaveFalseRecords chunks ==>\n   ~(source_pureBytePipeline mode source_checkFuel pins chunks=INR out)`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_PURE_BYTE_PIPELINE;GSYM SOURCE_CORE;SOURCE_BYTES_SUCCESS] THEN\n  STRIP_TAC THEN DISCH_THEN(X_CHOOSE_THEN `pre:kdeclaration list`(X_CHOOSE_THEN `st:state_d` STRIP_ASSUME_TAC)) THEN\n  MP_TAC(SPECL[`S:st_ops`;`pre:kdeclaration list`;`mode:source_mode`;`pins:nat_pin_set list`;\n    `chunks:(num list)list`;`out:source_full_env`]SOURCE_CONTAINER_BYTE_STREAM_FALSE) THEN\n  ASM_REWRITE_TAC[SOURCE_BYTE_STREAM_SUCCESS] THEN ASM_MESON_TAC[]);;\nlet SOURCE_CONTAINER_BYTES_MODEL_FROM_CORE = prove\n (`!C mode pins chunks out.\n   SetTheoryCore(C:V set_core) /\\ source_verifiedChecks mode /\\\n   source_pureBytePipeline mode source_checkFuel pins chunks=INR out ==>\n   EnvModel(ST_ops C)(source_flattenEnv out)`,\n  MESON_TAC[ST_FROM_CORE;SOURCE_CONTAINER_BYTES_MODEL]);;\nlet SOURCE_CONTAINER_BYTES_FALSE_FROM_CORE = prove\n (`!C mode pins chunks out.\n   SetTheoryCore(C:V set_core) /\\ source_verifiedChecks mode /\\ full_chunksHaveFalseRecords chunks ==>\n   ~(source_pureBytePipeline mode source_checkFuel pins chunks=INR out)`,\n  MESON_TAC[ST_FROM_CORE;SOURCE_CONTAINER_BYTES_FALSE]);;\nlet SOURCE_CONTAINER_VERIFIED_BYTES_MODEL_FROM_CORE = prove\n (`!C pins chunks out.\n   SetTheoryCore(C:V set_core) /\\ source_verifiedBytePipeline pins chunks=INR out ==>\n   EnvModel(ST_ops C)(source_flattenEnv out)`,\n  REWRITE_TAC[SOURCE_VERIFIED_BYTE_PIPELINE] THEN\n  MESON_TAC[SOURCE_CONTAINER_BYTES_MODEL_FROM_CORE;SOURCE_VERIFIED_CHECKS]);;\nlet SOURCE_CONTAINER_VERIFIED_BYTES_FALSE_FROM_CORE = prove\n (`!C pins chunks out.\n   SetTheoryCore(C:V set_core) /\\ full_chunksHaveFalseRecords chunks ==>\n   ~(source_verifiedBytePipeline pins chunks=INR out)`,\n  REWRITE_TAC[SOURCE_VERIFIED_BYTE_PIPELINE] THEN\n  MESON_TAC[SOURCE_CONTAINER_BYTES_FALSE_FROM_CORE;SOURCE_VERIFIED_CHECKS]);;\nlet source_container_history_bytes_theorems=[\n \"SOURCE_CONTAINER_BYTE_STREAM_MODEL\",SOURCE_CONTAINER_BYTE_STREAM_MODEL;\n \"SOURCE_CONTAINER_BYTES_MODEL\",SOURCE_CONTAINER_BYTES_MODEL;\n \"SOURCE_CONTAINER_BYTES_KNOT\",SOURCE_CONTAINER_BYTES_KNOT;\n \"SOURCE_CONTAINER_BYTE_STREAM_FALSE\",SOURCE_CONTAINER_BYTE_STREAM_FALSE;\n \"SOURCE_CONTAINER_BYTES_FALSE\",SOURCE_CONTAINER_BYTES_FALSE;\n \"SOURCE_CONTAINER_BYTES_MODEL_FROM_CORE\",SOURCE_CONTAINER_BYTES_MODEL_FROM_CORE;\n \"SOURCE_CONTAINER_BYTES_FALSE_FROM_CORE\",SOURCE_CONTAINER_BYTES_FALSE_FROM_CORE;\n \"SOURCE_CONTAINER_VERIFIED_BYTES_MODEL_FROM_CORE\",SOURCE_CONTAINER_VERIFIED_BYTES_MODEL_FROM_CORE;\n \"SOURCE_CONTAINER_VERIFIED_BYTES_FALSE_FROM_CORE\",SOURCE_CONTAINER_VERIFIED_BYTES_FALSE_FROM_CORE];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE CONTAINER BYTES VERIFIED] %s\\n%!\" name)source_container_history_bytes_theorems;;\n",
+      "status": "host source draft only; no syntax compiler, HOL load, or kernel replay",
+      "planned_exports": [
+        "SOURCE_CONTAINER_BYTE_STREAM_MODEL",
+        "SOURCE_CONTAINER_BYTES_MODEL",
+        "SOURCE_CONTAINER_BYTES_KNOT",
+        "SOURCE_CONTAINER_BYTE_STREAM_FALSE",
+        "SOURCE_CONTAINER_BYTES_FALSE",
+        "SOURCE_CONTAINER_BYTES_MODEL_FROM_CORE",
+        "SOURCE_CONTAINER_BYTES_FALSE_FROM_CORE",
+        "SOURCE_CONTAINER_VERIFIED_BYTES_MODEL_FROM_CORE",
+        "SOURCE_CONTAINER_VERIFIED_BYTES_FALSE_FROM_CORE"
+      ],
+      "imports": [
+        "Con_leche",
+        "Checker_foundation",
+        "Source_lambda",
+        "Source_knot",
+        "Source_byte_pipeline",
+        "Source_container_history_initial",
+        "Source_container_history_rejection"
+      ],
+      "missing_direct_source_identifiers": [],
+      "text_balance": {
+        "parentheses": true,
+        "brackets": true,
+        "backticks_even": true
+      },
+      "unsafe_constructor_tokens": []
+    },
+    {
+      "path": "hol-light/source_split_checks.ml",
+      "sha256": "4a9c9e1ff397fb81685aeb24c3d168d3f34b0638540ff170db167a36afde041f",
+      "bytes": 6445,
+      "text": "(* CheckerSplit.lean's pure seam: syntactic installation guards and the\n   ordered inference half. Memo-state refinement is separate from this\n   source_calls interface; phase B never reruns the declaration installer. *)\nopen Con_leche;;\nopen Source_inference;;\nopen Source_lambda;;\nopen Source_quick;;\nopen Source_declaration_checks;;\nlet source_split_kind_INDUCT,source_split_kind_RECURSION = define_type\n \"source_split_kind = SourceSplitDefn | SourceSplitThm | SourceSplitOpaque\";;\nlet source_split_group_INDUCT,source_split_group_RECURSION = define_type\n \"source_split_group = SourceSplitGroup source_split_kind constant_val kexpr\";;\nlet SOURCE_SPLIT_GROUP_KIND = new_recursive_definition source_split_group_RECURSION\n `!k cv v. source_splitGroupKind(SourceSplitGroup k cv v)=k`;;\nlet SOURCE_SPLIT_GROUP_CV = new_recursive_definition source_split_group_RECURSION\n `!k cv v. source_splitGroupCv(SourceSplitGroup k cv v)=cv`;;\nlet SOURCE_SPLIT_GROUP_VALUE = new_recursive_definition source_split_group_RECURSION\n `!k cv v. source_splitGroupValue(SourceSplitGroup k cv v)=v`;;\nlet SOURCE_SPLIT_INSTALL_HEADER = new_definition\n `source_splitInstallHeader env cv=\n   source_bind(source_guard(Env_find env(cv_name cv)=NONE)SourceInvalid SourceDuplicateName)(\\unused.\n   source_bind(source_guard(~MEM(cv_name cv)source_reservedBasisNames)SourceInvalid SourceReservedName)(\\unused.\n   source_bind(source_guard(source_nameNodup(cv_lparams cv))SourceInvalid SourceDuplicateLevels)(\\unused.\n   source_bind(source_guard(source_bvarBound(cv_type cv)=0)SourceInvalid SourceLooseVariable)(\\unused.\n   source_bind(source_guard(~source_hasFvar(cv_type cv))SourceInvalid SourceFreeVariable)(\\unused.\n   source_bind(source_guard(source_exprParams(cv_lparams cv)(cv_type cv))SourceInvalid SourceUndeclaredLevel)(\\unused.\n   source_guard(source_constsResolve env(cv_type cv))(source_unresolvedKind env(cv_type cv))SourceUnresolvedConstant))))))`;;\nlet SOURCE_SPLIT_INSTALL_VALUE = new_definition\n `source_splitInstallValue env cv value=\n   source_bind(source_guard(source_bvarBound value=0)SourceInvalid SourceLooseVariable)(\\unused.\n   source_bind(source_guard(~source_hasFvar value)SourceInvalid SourceFreeVariable)(\\unused.\n   source_bind(source_guard(source_exprParams(cv_lparams cv)value)SourceInvalid SourceUndeclaredLevel)(\\unused.\n   source_guard(source_constsResolve env value)(source_unresolvedKind env value)SourceUnresolvedConstant)))`;;\nlet SOURCE_SPLIT_INSTALL_GUARDS = new_definition\n `source_splitInstallGuards env cv value=source_bind(source_splitInstallHeader env cv)\n   (\\unused. source_splitInstallValue env cv value)`;;\nlet SOURCE_SPLIT_CHECK_GROUP = new_definition\n `source_splitCheckGroup r env group=\n   let cv=source_splitGroupCv group in let value=source_splitGroupValue group in\n   source_bind(source_call_infer r env 0(cv_type cv))(\\st.\n   source_bind(source_ensureSort r env 0 st)(\\u.\n   source_bind(if source_splitGroupKind group=SourceSplitThm then\n     source_bind(source_liftFueled SourceUniverseMismatch(uc_equiv u LZero))(\\ok.\n     source_bind(source_guard ok SourceInvalid SourceUniverseMismatch)(\\unused.\n       source_splitInstallValue env cv value)) else INR T)(\\unused.\n   source_bind(source_call_infer r env 0 value)(\\ty.\n   source_bind(source_call_defeq r env 0 ty(cv_type cv))(\\ok.\n     source_guard ok SourceInvalid SourceCoreReductionUnsupported)))))`;;\nlet SOURCE_SPLIT_HEADER_RUN = prove\n (`!env cv x. source_splitInstallHeader env cv=INR x <=> x=T /\\\n   Env_find env(cv_name cv)=NONE /\\ ~MEM(cv_name cv)source_reservedBasisNames /\\\n   source_nameNodup(cv_lparams cv) /\\ source_bvarBound(cv_type cv)=0 /\\\n   ~source_hasFvar(cv_type cv) /\\ source_exprParams(cv_lparams cv)(cv_type cv) /\\\n   source_constsResolve env(cv_type cv)`,\n  REWRITE_TAC[SOURCE_SPLIT_INSTALL_HEADER;SOURCE_BIND_SUCCESS;SOURCE_GUARD_RUN] THEN MESON_TAC[]);;\nlet SOURCE_SPLIT_VALUE_RUN = prove\n (`!env cv value x. source_splitInstallValue env cv value=INR x <=> x=T /\\\n   source_bvarBound value=0 /\\ ~source_hasFvar value /\\\n   source_exprParams(cv_lparams cv)value /\\ source_constsResolve env value`,\n  REWRITE_TAC[SOURCE_SPLIT_INSTALL_VALUE;SOURCE_BIND_SUCCESS;SOURCE_GUARD_RUN] THEN MESON_TAC[]);;\nlet SOURCE_SPLIT_GROUP_RUN = prove\n (`!r env kind cv value x.\n   source_splitCheckGroup r env(SourceSplitGroup kind cv value)=INR x <=>\n   x=T /\\ ?st u ty.\n     source_call_infer r env 0(cv_type cv)=INR st /\\ source_ensureSort r env 0 st=INR u /\\\n     (kind=SourceSplitThm ==> uc_equiv u LZero=SOME T /\\ source_splitInstallValue env cv value=INR T) /\\\n     source_call_infer r env 0 value=INR ty /\\ source_call_defeq r env 0 ty(cv_type cv)=INR T`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_SPLIT_CHECK_GROUP;SOURCE_SPLIT_GROUP_CV;\n    SOURCE_SPLIT_GROUP_VALUE;SOURCE_SPLIT_GROUP_KIND;LET_DEF;LET_END_DEF;SOURCE_BIND_SUCCESS] THEN\n  ASM_CASES_TAC `kind=SourceSplitThm` THEN ASM_REWRITE_TAC[SOURCE_BIND_SUCCESS;SOURCE_GUARD_RUN;\n    SOURCE_LIFT_FUELED_TRUE;injectivity \"sum\"] THEN\n  MESON_TAC[SOURCE_SPLIT_VALUE_RUN]);;\nlet SOURCE_SPLIT_CHECKED_CALLS = prove\n (`!r env kind cv value.\n   source_splitInstallHeader env cv=INR T /\\\n   (kind=SourceSplitThm \\/ source_splitInstallValue env cv value=INR T) /\\\n   source_splitCheckGroup r env(SourceSplitGroup kind cv value)=INR T ==>\n   source_checkConstantVal r env cv=INR T /\\ source_checkValue r env cv value=INR T /\\\n   (kind=SourceSplitThm ==> ?st u. source_call_infer r env 0(cv_type cv)=INR st /\\\n     source_ensureSort r env 0 st=INR u /\\ uc_equiv u LZero=SOME T)`,\n  REWRITE_TAC[SOURCE_SPLIT_HEADER_RUN;SOURCE_SPLIT_VALUE_RUN;SOURCE_SPLIT_GROUP_RUN;\n    SOURCE_CHECK_CONSTANT_RUN;SOURCE_CHECK_VALUE_RUN] THEN MESON_TAC[]);;\nlet SOURCE_SPLIT_GROUP_UNIT = prove\n (`!r env group x. source_splitCheckGroup r env group=INR x ==> x=T`,\n  REPEAT GEN_TAC THEN STRUCT_CASES_TAC(ISPEC `group:source_split_group`(cases \"source_split_group\")) THEN\n  REWRITE_TAC[SOURCE_SPLIT_GROUP_RUN] THEN MESON_TAC[]);;\nlet source_split_checks_theorems=[\n \"SOURCE_SPLIT_HEADER_RUN\",SOURCE_SPLIT_HEADER_RUN;\n \"SOURCE_SPLIT_VALUE_RUN\",SOURCE_SPLIT_VALUE_RUN;\n \"SOURCE_SPLIT_GROUP_RUN\",SOURCE_SPLIT_GROUP_RUN;\n \"SOURCE_SPLIT_CHECKED_CALLS\",SOURCE_SPLIT_CHECKED_CALLS;\n \"SOURCE_SPLIT_GROUP_UNIT\",SOURCE_SPLIT_GROUP_UNIT];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE SPLIT CHECKS VERIFIED] %s\\n%!\" name)source_split_checks_theorems;;\n",
+      "status": "host source draft only; no syntax compiler, HOL load, or kernel replay",
+      "planned_exports": [
+        "SOURCE_SPLIT_HEADER_RUN",
+        "SOURCE_SPLIT_VALUE_RUN",
+        "SOURCE_SPLIT_GROUP_RUN",
+        "SOURCE_SPLIT_CHECKED_CALLS",
+        "SOURCE_SPLIT_GROUP_UNIT"
+      ],
+      "imports": [
+        "Con_leche",
+        "Source_inference",
+        "Source_lambda",
+        "Source_quick",
+        "Source_declaration_checks"
+      ],
+      "missing_direct_source_identifiers": [],
+      "text_balance": {
+        "parentheses": true,
+        "brackets": true,
+        "backticks_even": true
+      },
+      "unsafe_constructor_tokens": []
+    },
+    {
+      "path": "hol-light/source_split_view.ml",
+      "sha256": "cea6da96d35417f0213aa650b8ff66efcd11758df62d3fd1518b3223838ebc7b",
+      "bytes": 3605,
+      "text": "(* A pure prefix view hides constants by installation counter and hides\n   whole tables with their structure. Filtering is necessary before the\n   legacy per-field flattening, whose lookup is otherwise ungated. *)\nopen Con_leche;;\nopen Source_block_constructors;;\nopen Source_table_records;;\nopen Source_table_flatten;;\nlet SOURCE_SPLIT_VIEW = new_definition\n `source_splitView fe vis=\n   let cs=source_drop(LENGTH(source_fullConsts fe)-vis)(source_fullConsts fe) in\n   SourceFullEnv cs(FILTER(\\tbl. ~(find_const cs(source_tableStruct tbl)=NONE))(source_fullTables fe))`;;\nlet SOURCE_SPLIT_DROP_ZERO = prove\n (`!xs:A list. source_drop 0 xs=xs`,\n  LIST_INDUCT_TAC THEN REWRITE_TAC[SOURCE_DROP]);;\nlet SOURCE_SPLIT_DROP_PREFIX = prove\n (`!xs:A list. !ys. source_drop(LENGTH xs)(APPEND xs ys)=ys`,\n  LIST_INDUCT_TAC THEN ASM_REWRITE_TAC[LENGTH;APPEND;SOURCE_SPLIT_DROP_ZERO;SOURCE_DROP;NOT_SUC;SUC_SUB1]);;\nlet SOURCE_SPLIT_FILTER_TRUE = prove\n (`!xs:A list. !P. ALL P xs ==> FILTER P xs=xs`,\n  LIST_INDUCT_TAC THEN ASM_SIMP_TAC[ALL;FILTER]);;\nlet SOURCE_SPLIT_FILTER_FALSE = prove\n (`!xs:A list. !P. ALL(\\x. ~P x)xs ==> FILTER P xs=[]`,\n  LIST_INDUCT_TAC THEN ASM_SIMP_TAC[ALL;FILTER]);;\nlet SOURCE_SPLIT_PREFIX_CONSTANTS = prove\n (`!before after new.\n   source_fullConsts after=APPEND new(source_fullConsts before) ==>\n   source_fullConsts(source_splitView after(LENGTH(source_fullConsts before)))=source_fullConsts before`,\n  REPEAT GEN_TAC THEN DISCH_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_SPLIT_VIEW;LET_DEF;LET_END_DEF;SOURCE_FULL_CONSTS;LENGTH_APPEND;ADD_SUB;\n    SOURCE_SPLIT_DROP_PREFIX]);;\nlet SOURCE_SPLIT_PREFIX_EXACT = prove\n (`!before after new newTables.\n   source_fullTablesWF before /\\\n   source_fullConsts after=APPEND new(source_fullConsts before) /\\\n   source_fullTables after=APPEND newTables(source_fullTables before) /\\\n   ALL(\\tbl. source_fullFind before(source_tableStruct tbl)=NONE)newTables ==>\n   source_splitView after(LENGTH(source_fullConsts before))=before`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  ASM_REWRITE_TAC[SOURCE_SPLIT_VIEW;LET_DEF;LET_END_DEF;LENGTH_APPEND;ADD_SUB;SOURCE_SPLIT_DROP_PREFIX;\n    FILTER_APPEND] THEN\n  SUBGOAL_THEN `FILTER(\\tbl. ~(find_const(source_fullConsts before)(source_tableStruct tbl)=NONE))newTables=[]`\n    SUBST1_TAC THENL\n   [MATCH_MP_TAC SOURCE_SPLIT_FILTER_FALSE THEN ASM_REWRITE_TAC[GSYM SOURCE_FULL_FIND];ALL_TAC] THEN\n  SUBGOAL_THEN `FILTER(\\tbl. ~(find_const(source_fullConsts before)(source_tableStruct tbl)=NONE))\n    (source_fullTables before)=source_fullTables before` SUBST1_TAC THENL\n   [MATCH_MP_TAC SOURCE_SPLIT_FILTER_TRUE THEN ASM_MESON_TAC[SOURCE_FULL_TABLES_WF;SOURCE_FULL_FIND];ALL_TAC] THEN\n  REWRITE_TAC[APPEND;SOURCE_FULL_ENV_REBUILD]);;\nlet SOURCE_SPLIT_VIEW_FIND = prove\n (`!fe vis n. source_fullFind(source_splitView fe vis)n=\n   find_const(source_drop(LENGTH(source_fullConsts fe)-vis)(source_fullConsts fe))n`,\n  REWRITE_TAC[SOURCE_SPLIT_VIEW;LET_DEF;LET_END_DEF;SOURCE_FULL_FIND;SOURCE_FULL_CONSTS]);;\nlet source_split_view_theorems=[\n \"SOURCE_SPLIT_DROP_ZERO\",SOURCE_SPLIT_DROP_ZERO;\n \"SOURCE_SPLIT_DROP_PREFIX\",SOURCE_SPLIT_DROP_PREFIX;\n \"SOURCE_SPLIT_FILTER_TRUE\",SOURCE_SPLIT_FILTER_TRUE;\n \"SOURCE_SPLIT_FILTER_FALSE\",SOURCE_SPLIT_FILTER_FALSE;\n \"SOURCE_SPLIT_PREFIX_CONSTANTS\",SOURCE_SPLIT_PREFIX_CONSTANTS;\n \"SOURCE_SPLIT_PREFIX_EXACT\",SOURCE_SPLIT_PREFIX_EXACT;\n \"SOURCE_SPLIT_VIEW_FIND\",SOURCE_SPLIT_VIEW_FIND];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE SPLIT VIEW VERIFIED] %s\\n%!\" name)source_split_view_theorems;;\n",
+      "status": "host source draft only; no syntax compiler, HOL load, or kernel replay",
+      "planned_exports": [
+        "SOURCE_SPLIT_DROP_ZERO",
+        "SOURCE_SPLIT_DROP_PREFIX",
+        "SOURCE_SPLIT_FILTER_TRUE",
+        "SOURCE_SPLIT_FILTER_FALSE",
+        "SOURCE_SPLIT_PREFIX_CONSTANTS",
+        "SOURCE_SPLIT_PREFIX_EXACT",
+        "SOURCE_SPLIT_VIEW_FIND"
+      ],
+      "imports": [
+        "Con_leche",
+        "Source_block_constructors",
+        "Source_table_records",
+        "Source_table_flatten"
+      ],
+      "missing_direct_source_identifiers": [],
+      "text_balance": {
+        "parentheses": true,
+        "brackets": true,
+        "backticks_even": true
+      },
+      "unsafe_constructor_tokens": []
+    },
+    {
+      "path": "hol-light/source_split_install.ml",
+      "sha256": "7c2ea111df8d2ae63f439e3c61ea62e7ba2618c1c40fa5c3aa0b6c893fd23177",
+      "bytes": 8430,
+      "text": "(* Cached.Installed's two-phase control, at the pure operation interface.\n   A pending record stores the raw datum and counters, never an endpoint\n   proof or saved before/after environment. Nat/reduce special declarations\n   remain ordinary full checks in phase A; theorem values are untouched. *)\nopen Con_leche;;\nopen Source_inference;;\nopen Source_full_dispatch;;\nopen Source_table_records;;\nopen Source_nat_pins;;\nopen Source_native;;\nopen Source_trust_pins;;\nopen Source_and_pin;;\nopen Source_split_checks;;\nopen Source_split_view;;\nlet source_split_pending_INDUCT,source_split_pending_RECURSION = define_type\n \"source_split_pending = SourceSplitPending source_split_group num num\";;\nlet SOURCE_SPLIT_PENDING_GROUP = new_recursive_definition source_split_pending_RECURSION\n `!g pos vis. source_splitPendingGroup(SourceSplitPending g pos vis)=g`;;\nlet SOURCE_SPLIT_PENDING_POS = new_recursive_definition source_split_pending_RECURSION\n `!g pos vis. source_splitPendingPos(SourceSplitPending g pos vis)=pos`;;\nlet SOURCE_SPLIT_PENDING_VIS = new_recursive_definition source_split_pending_RECURSION\n `!g pos vis. source_splitPendingVis(SourceSplitPending g pos vis)=vis`;;\nlet SOURCE_SPLIT_RECORD = new_definition\n `source_splitRecord kind cv value i fe pend=\n   APPEND pend[SourceSplitPending(SourceSplitGroup kind cv value)i(LENGTH(source_fullConsts fe))]`;;\nlet SOURCE_SPLIT_INSTALL_STEP = new_recursive_definition declaration_RECURSION\n `(!r pins i fe pend cv. source_splitInstallStep r pins i fe pend(DeclAxiom cv)=\n     source_bind(source_checkFullDecl r pins fe(DeclAxiom cv))(\\out. INR(out,pend))) /\\\n  (!r pins i fe pend cv value hint. source_splitInstallStep r pins i fe pend(DeclDefn cv value hint)=\n    if MEM(cv_name cv)source_natOpNames \\/ MEM(cv_name cv)source_natWfNames then\n      source_bind(source_checkFullDecl r pins fe(DeclDefn cv value hint))(\\out. INR(out,pend))\n    else source_bind(source_splitInstallGuards(source_flattenEnv fe)cv value)(\\unused.\n      INR(source_fullAddConst(CIDefn cv value hint)fe,source_splitRecord SourceSplitDefn cv value i fe pend))) /\\\n  (!r pins i fe pend cv value. source_splitInstallStep r pins i fe pend(DeclThm cv value)=\n    source_bind(source_splitInstallHeader(source_flattenEnv fe)cv)(\\unused.\n      INR(source_fullAddConst(CIThm cv)fe,source_splitRecord SourceSplitThm cv value i fe pend))) /\\\n  (!r pins i fe pend cv value. source_splitInstallStep r pins i fe pend(DeclOpaque cv value)=\n    if MEM(cv_name cv)source_reduceOpNames then\n      source_bind(source_checkFullDecl r pins fe(DeclOpaque cv value))(\\out. INR(out,pend))\n    else source_bind(source_splitInstallGuards(source_flattenEnv fe)cv value)(\\unused.\n      INR(source_fullAddConst(CIAxiom cv)fe,source_splitRecord SourceSplitOpaque cv value i fe pend))) /\\\n  (!r pins i fe pend kind. source_splitInstallStep r pins i fe pend(DeclBasis kind)=\n     source_bind(source_checkFullDecl r pins fe(DeclBasis kind))(\\out. INR(out,pend))) /\\\n  (!r pins i fe pend block np. source_splitInstallStep r pins i fe pend(DeclInd block np)=\n     source_bind(source_checkFullDecl r pins fe(DeclInd block np))(\\out. INR(out,pend))) /\\\n  (!r pins i fe pend kind cv. source_splitInstallStep r pins i fe pend(DeclQuot kind cv)=\n     source_bind(source_checkFullDecl r pins fe(DeclQuot kind cv))(\\out. INR(out,pend)))`;;\nlet SOURCE_SPLIT_TAGGED_BIND = new_definition\n `source_splitTaggedBind (result:(source_error#num)+A) (f:A->(source_error#num)+B)=\n   match result with INL err -> INL err | INR x -> f x`;;\nlet SOURCE_SPLIT_INSTALL_DECL = new_definition\n `source_splitInstallDecl r pins p decl=\n   let i=FST p in let fe=FST(SND p) in let pend=SND(SND p) in\n   if source_andPinOk decl then\n     match source_splitInstallStep r pins i fe pend decl with\n       INL err -> INL(err,i) | INR q -> INR(SUC i,q)\n   else INL(MK_source_error SourceInvalid SourceReservedName,i)`;;\nlet SOURCE_SPLIT_INSTALL_FOLD = new_recursive_definition list_RECURSION\n `(!r pins p. source_splitInstallFold r pins p []=INR p) /\\\n  (!decl ds r pins p. source_splitInstallFold r pins p(CONS decl ds)=\n    source_splitTaggedBind(source_splitInstallDecl r pins p decl)(\\next. source_splitInstallFold r pins next ds))`;;\nlet SOURCE_SPLIT_CHECK_PENDING = new_definition\n `source_splitCheckPending r fe pc=\n   source_splitCheckGroup r(source_flattenEnv(source_splitView fe(source_splitPendingVis pc)))(source_splitPendingGroup pc)`;;\nlet SOURCE_SPLIT_CHECK_PENDING_LIST = new_recursive_definition list_RECURSION\n `(!r fe. source_splitCheckPendingList r fe []=INR T) /\\\n  (!pc rest r fe. source_splitCheckPendingList r fe(CONS pc rest)=\n    match source_splitCheckPending r fe pc with\n      INL err -> INL(err,source_splitPendingPos pc)\n      | INR unused -> source_splitCheckPendingList r fe rest)`;;\nlet SOURCE_SPLIT_CHECK_DECLS = new_definition\n `source_splitCheckDecls r pins ds=\n   source_splitTaggedBind(source_splitInstallFold r pins(0,source_fullEmpty,[])ds)(\\p.\n   source_splitTaggedBind(source_splitCheckPendingList r(FST(SND p))(SND(SND p)))(\\unused.\n     INR(FST(SND p))))`;;\nlet SOURCE_SPLIT_TAGGED_SUCCESS = prove\n (`!result f out. source_splitTaggedBind result f=INR out <=>\n   ?x. result=INR x /\\ f x=INR out`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_SPLIT_TAGGED_BIND] THEN\n  STRUCT_CASES_TAC(ISPEC `result:(source_error#num)+A`(cases \"sum\")) THEN\n  REWRITE_TAC[distinctness \"sum\";injectivity \"sum\"] THEN MESON_TAC[]);;\nlet SOURCE_SPLIT_TAGGED_INR = prove\n (`!x f. source_splitTaggedBind(INR x)f=f x`,REWRITE_TAC[SOURCE_SPLIT_TAGGED_BIND]);;\nlet SOURCE_SPLIT_TAGGED_INL = prove\n (`!err f. source_splitTaggedBind(INL err)f=INL err`,REWRITE_TAC[SOURCE_SPLIT_TAGGED_BIND]);;\nlet SOURCE_SPLIT_THEOREM_RAW = prove\n (`!r pins i fe pend cv value.\n   source_splitInstallHeader(source_flattenEnv fe)cv=INR T ==>\n   source_splitInstallStep r pins i fe pend(DeclThm cv value)=\n     INR(source_fullAddConst(CIThm cv)fe,\n       APPEND pend[SourceSplitPending(SourceSplitGroup SourceSplitThm cv value)i(LENGTH(source_fullConsts fe))])`,\n  SIMP_TAC[SOURCE_SPLIT_INSTALL_STEP;SOURCE_SPLIT_RECORD;SOURCE_BIND_INR]);;\nlet SOURCE_SPLIT_PENDING_LIST_UNIT = prove\n (`!pcs r fe x. source_splitCheckPendingList r fe pcs=INR x ==> x=T`,\n  LIST_INDUCT_TAC THENL [REWRITE_TAC[SOURCE_SPLIT_CHECK_PENDING_LIST;injectivity \"sum\"];ALL_TAC] THEN\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_SPLIT_CHECK_PENDING_LIST] THEN\n  STRUCT_CASES_TAC(ISPEC `source_splitCheckPending r fe h`(cases \"sum\")) THEN\n  ASM_REWRITE_TAC[distinctness \"sum\"] THEN ASM_MESON_TAC[]);;\nlet SOURCE_SPLIT_PENDING_LIST_RUN = prove\n (`!pcs r fe. source_splitCheckPendingList r fe pcs=INR T <=>\n   ALL(\\pc. source_splitCheckPending r fe pc=INR T)pcs`,\n  LIST_INDUCT_TAC THENL [REWRITE_TAC[SOURCE_SPLIT_CHECK_PENDING_LIST;ALL];ALL_TAC] THEN\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_SPLIT_CHECK_PENDING_LIST;ALL] THEN\n  STRUCT_CASES_TAC(ISPEC `source_splitCheckPending r fe h`(cases \"sum\")) THEN\n  ASM_REWRITE_TAC[distinctness \"sum\";injectivity \"sum\"] THEN\n  ASM_MESON_TAC[SOURCE_SPLIT_CHECK_PENDING;SOURCE_SPLIT_GROUP_UNIT]);;\nlet SOURCE_SPLIT_CHECK_DECLS_RUN = prove\n (`!r pins ds out. source_splitCheckDecls r pins ds=INR out <=>\n   ?i pend. source_splitInstallFold r pins(0,source_fullEmpty,[])ds=INR(i,out,pend) /\\\n     source_splitCheckPendingList r out pend=INR T`,\n  REWRITE_TAC[SOURCE_SPLIT_CHECK_DECLS;SOURCE_SPLIT_TAGGED_SUCCESS] THEN\n  REPEAT GEN_TAC THEN EQ_TAC THENL\n   [DISCH_THEN(X_CHOOSE_THEN `p:num#source_full_env#source_split_pending list` STRIP_ASSUME_TAC) THEN\n    MAP_EVERY EXISTS_TAC[`FST(p:num#source_full_env#source_split_pending list)`;\n      `SND(SND(p:num#source_full_env#source_split_pending list))`] THEN\n    ASM_MESON_TAC[PAIR;SOURCE_SPLIT_PENDING_LIST_UNIT;injectivity \"sum\"];\n    MESON_TAC[FST;SND;injectivity \"sum\"]]);;\nlet source_split_install_theorems=[\n \"SOURCE_SPLIT_TAGGED_SUCCESS\",SOURCE_SPLIT_TAGGED_SUCCESS;\n \"SOURCE_SPLIT_TAGGED_INR\",SOURCE_SPLIT_TAGGED_INR;\n \"SOURCE_SPLIT_TAGGED_INL\",SOURCE_SPLIT_TAGGED_INL;\n \"SOURCE_SPLIT_THEOREM_RAW\",SOURCE_SPLIT_THEOREM_RAW;\n \"SOURCE_SPLIT_PENDING_LIST_UNIT\",SOURCE_SPLIT_PENDING_LIST_UNIT;\n \"SOURCE_SPLIT_PENDING_LIST_RUN\",SOURCE_SPLIT_PENDING_LIST_RUN;\n \"SOURCE_SPLIT_CHECK_DECLS_RUN\",SOURCE_SPLIT_CHECK_DECLS_RUN];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE SPLIT INSTALL VERIFIED] %s\\n%!\" name)source_split_install_theorems;;\n",
+      "status": "host source draft only; no syntax compiler, HOL load, or kernel replay",
+      "planned_exports": [
+        "SOURCE_SPLIT_TAGGED_SUCCESS",
+        "SOURCE_SPLIT_TAGGED_INR",
+        "SOURCE_SPLIT_TAGGED_INL",
+        "SOURCE_SPLIT_THEOREM_RAW",
+        "SOURCE_SPLIT_PENDING_LIST_UNIT",
+        "SOURCE_SPLIT_PENDING_LIST_RUN",
+        "SOURCE_SPLIT_CHECK_DECLS_RUN"
+      ],
+      "imports": [
+        "Con_leche",
+        "Source_inference",
+        "Source_full_dispatch",
+        "Source_table_records",
+        "Source_nat_pins",
+        "Source_native",
+        "Source_trust_pins",
+        "Source_and_pin",
+        "Source_split_checks",
+        "Source_split_view"
+      ],
+      "missing_direct_source_identifiers": [],
+      "text_balance": {
+        "parentheses": true,
+        "brackets": true,
+        "backticks_even": true
+      },
+      "unsafe_constructor_tokens": []
+    },
+    {
+      "path": "hol-light/source_split_completion.ml",
+      "sha256": "ebbcec61568a42c345840d0713356464f4917063ff7195636cc49072345ea788",
+      "bytes": 5482,
+      "text": "(* The split halves reconstruct the actual ordinary declaration checker.\n   Prefix-view equality is derived from constant/table extension and table\n   freshness, rather than postulated as a semantic checking callback. *)\nopen Con_leche;;\nopen Source_inference;;\nopen Source_lambda;;\nopen Source_declaration_checks;;\nopen Source_nat_structural;;\nopen Source_nat_definition_stage;;\nopen Source_trust_stage;;\nopen Source_full_dispatch;;\nopen Source_table_records;;\nopen Source_split_checks;;\nopen Source_split_view;;\nopen Source_split_install;;\nlet SOURCE_SPLIT_PENDING_PREFIX_CALLS = prove\n (`!r before final new newTables kind cv value pos.\n   source_fullTablesWF before /\\\n   source_fullConsts final=APPEND new(source_fullConsts before) /\\\n   source_fullTables final=APPEND newTables(source_fullTables before) /\\\n   ALL(\\tbl. source_fullFind before(source_tableStruct tbl)=NONE)newTables /\\\n   source_splitInstallHeader(source_flattenEnv before)cv=INR T /\\\n   (kind=SourceSplitThm \\/ source_splitInstallValue(source_flattenEnv before)cv value=INR T) /\\\n   source_splitCheckPending r final\n     (SourceSplitPending(SourceSplitGroup kind cv value)pos(LENGTH(source_fullConsts before)))=INR T ==>\n   source_checkConstantVal r(source_flattenEnv before)cv=INR T /\\\n   source_checkValue r(source_flattenEnv before)cv value=INR T /\\\n   (kind=SourceSplitThm ==> ?st u.\n     source_call_infer r(source_flattenEnv before)0(cv_type cv)=INR st /\\\n     source_ensureSort r(source_flattenEnv before)0 st=INR u /\\ uc_equiv u LZero=SOME T)`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  SUBGOAL_THEN `source_splitView final(LENGTH(source_fullConsts before))=before` ASSUME_TAC THENL\n   [ASM_MESON_TAC[SOURCE_SPLIT_PREFIX_EXACT];ALL_TAC] THEN\n  MATCH_MP_TAC SOURCE_SPLIT_CHECKED_CALLS THEN\n  ASM_REWRITE_TAC[] THEN\n  UNDISCH_TAC `source_splitCheckPending r final\n    (SourceSplitPending(SourceSplitGroup kind cv value)pos(LENGTH(source_fullConsts before)))=INR T` THEN\n  ASM_REWRITE_TAC[SOURCE_SPLIT_CHECK_PENDING;SOURCE_SPLIT_PENDING_GROUP;SOURCE_SPLIT_PENDING_VIS]);;\nlet SOURCE_SPLIT_DEFINITION_COMPLETE = prove\n (`!r pins fe cv value hint.\n   ~MEM(cv_name cv)source_natOpNames /\\ ~MEM(cv_name cv)source_natWfNames /\\\n   source_splitInstallHeader(source_flattenEnv fe)cv=INR T /\\\n   source_splitInstallValue(source_flattenEnv fe)cv value=INR T /\\\n   source_splitCheckGroup r(source_flattenEnv fe)(SourceSplitGroup SourceSplitDefn cv value)=INR T ==>\n   source_checkFullDecl r pins fe(DeclDefn cv value hint)=INR(source_fullAddConst(CIDefn cv value hint)fe)`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  SUBGOAL_THEN `source_checkConstantVal r(source_flattenEnv fe)cv=INR T /\\\n    source_checkValue r(source_flattenEnv fe)cv value=INR T` STRIP_ASSUME_TAC THENL\n   [ASM_MESON_TAC[SOURCE_SPLIT_CHECKED_CALLS];ALL_TAC] THEN\n  ASM_REWRITE_TAC[SOURCE_CHECK_FULL_DECL;SOURCE_FULL_LIFT;SOURCE_CHECK_DEFN_NATIVE;\n    SOURCE_CHECK_DEFN_STRUCTURAL;SOURCE_CHECK_DEFN_VALUE;SOURCE_BIND_INR;SOURCE_CHECK_STRUCTURAL;\n    cv_name;env_consts;SOURCE_FLATTEN_ENV;SOURCE_FULL_ADD_CONST;SOURCE_FULL_SET_CONSTS]);;\nlet SOURCE_SPLIT_OPAQUE_COMPLETE = prove\n (`!r pins fe cv value.\n   ~MEM(cv_name cv)source_reduceOpNames /\\\n   source_splitInstallHeader(source_flattenEnv fe)cv=INR T /\\\n   source_splitInstallValue(source_flattenEnv fe)cv value=INR T /\\\n   source_splitCheckGroup r(source_flattenEnv fe)(SourceSplitGroup SourceSplitOpaque cv value)=INR T ==>\n   source_checkFullDecl r pins fe(DeclOpaque cv value)=INR(source_fullAddConst(CIAxiom cv)fe)`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  SUBGOAL_THEN `source_checkConstantVal r(source_flattenEnv fe)cv=INR T /\\\n    source_checkValue r(source_flattenEnv fe)cv value=INR T` STRIP_ASSUME_TAC THENL\n   [ASM_MESON_TAC[SOURCE_SPLIT_CHECKED_CALLS];ALL_TAC] THEN\n  ASM_REWRITE_TAC[SOURCE_CHECK_FULL_DECL;SOURCE_FULL_LIFT;SOURCE_CHECK_OPAQUE_STAGE;\n    SOURCE_CHECK_OPAQUE_VALUE;SOURCE_BIND_INR;env_consts;SOURCE_FLATTEN_ENV;\n    SOURCE_FULL_ADD_CONST;SOURCE_FULL_SET_CONSTS]);;\nlet SOURCE_SPLIT_THEOREM_COMPLETE = prove\n (`!r pins fe cv value.\n   source_splitInstallHeader(source_flattenEnv fe)cv=INR T /\\\n   source_splitCheckGroup r(source_flattenEnv fe)(SourceSplitGroup SourceSplitThm cv value)=INR T ==>\n   source_checkFullDecl r pins fe(DeclThm cv value)=INR(source_fullAddConst(CIThm cv)fe)`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  MP_TAC(SPECL[`r:source_calls`;`source_flattenEnv fe`;`SourceSplitThm`;\n    `cv:constant_val`;`value:kexpr`]SOURCE_SPLIT_CHECKED_CALLS) THEN\n  ANTS_TAC THENL [ASM_REWRITE_TAC[];ALL_TAC] THEN STRIP_TAC THEN\n  SUBGOAL_THEN `source_checkThmVal r(source_flattenEnv fe)cv value=\n    INR(MK_env(CONS(CIThm cv)(env_consts(source_flattenEnv fe)))(env_tables(source_flattenEnv fe)))`\n    ASSUME_TAC THENL [REWRITE_TAC[SOURCE_CHECK_THEOREM_RUN] THEN ASM_MESON_TAC[];ALL_TAC] THEN\n  ASM_REWRITE_TAC[SOURCE_CHECK_FULL_DECL;SOURCE_FULL_LIFT;SOURCE_BIND_INR;env_consts;\n    SOURCE_FLATTEN_ENV;SOURCE_FULL_ADD_CONST;SOURCE_FULL_SET_CONSTS]);;\nlet source_split_completion_theorems=[\n \"SOURCE_SPLIT_PENDING_PREFIX_CALLS\",SOURCE_SPLIT_PENDING_PREFIX_CALLS;\n \"SOURCE_SPLIT_DEFINITION_COMPLETE\",SOURCE_SPLIT_DEFINITION_COMPLETE;\n \"SOURCE_SPLIT_OPAQUE_COMPLETE\",SOURCE_SPLIT_OPAQUE_COMPLETE;\n \"SOURCE_SPLIT_THEOREM_COMPLETE\",SOURCE_SPLIT_THEOREM_COMPLETE];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE SPLIT COMPLETION VERIFIED] %s\\n%!\" name)source_split_completion_theorems;;\n",
+      "status": "host source draft only; no syntax compiler, HOL load, or kernel replay",
+      "planned_exports": [
+        "SOURCE_SPLIT_PENDING_PREFIX_CALLS",
+        "SOURCE_SPLIT_DEFINITION_COMPLETE",
+        "SOURCE_SPLIT_OPAQUE_COMPLETE",
+        "SOURCE_SPLIT_THEOREM_COMPLETE"
+      ],
+      "imports": [
+        "Con_leche",
+        "Source_inference",
+        "Source_lambda",
+        "Source_declaration_checks",
+        "Source_nat_structural",
+        "Source_nat_definition_stage",
+        "Source_trust_stage",
+        "Source_full_dispatch",
+        "Source_table_records",
+        "Source_split_checks",
+        "Source_split_view",
+        "Source_split_install"
+      ],
+      "missing_direct_source_identifiers": [],
+      "text_balance": {
+        "parentheses": true,
+        "brackets": true,
+        "backticks_even": true
+      },
+      "unsafe_constructor_tokens": []
+    },
+    {
+      "path": "hol-light/source_split_bytes.ml",
+      "sha256": "509ae3ba839ff795d8f643dea9d77146bf07ddab6a7865100a9bf778320da3d0",
+      "bytes": 3326,
+      "text": "(* The two-phase source reference uses the existing parser, committed\n   prelude and preparation unchanged. Checker errors retain fold positions;\n   frontend errors retain the existing full_failure payload. *)\nopen Con_leche;;\nopen Source_lambda;;\nopen Source_knot;;\nopen Source_byte_pipeline;;\nopen Source_split_install;;\nlet source_split_byte_failure_INDUCT,source_split_byte_failure_RECURSION = define_type\n \"source_split_byte_failure = SourceSplitPreludeFailure full_failure | SourceSplitInputFailure full_failure | SourceSplitCheckFailure source_error num\";;\nlet SOURCE_SPLIT_RUN_STREAM = new_definition\n `source_splitRunStream pre r pins chunks=match full_parseChunks chunks with\n   INL err -> INL(SourceSplitInputFailure err)\n   | INR st -> match source_splitCheckDecls r pins(source_prepare pre(st_decls st)) with\n      INL err -> INL(SourceSplitCheckFailure(FST err)(SND err)) | INR out -> INR out`;;\nlet SOURCE_SPLIT_RUN_BYTES = new_definition\n `source_splitRunBytes r pins chunks=match source_builtinPreludeE with\n   INL err -> INL(SourceSplitPreludeFailure err)\n   | INR pre -> source_splitRunStream pre r pins chunks`;;\nlet SOURCE_SPLIT_VERIFIED_BYTES = new_definition\n `source_splitVerifiedBytes pins chunks=source_splitRunBytes(source_core SourceVerified)pins chunks`;;\nlet SOURCE_SPLIT_STREAM_SUCCESS = prove\n (`!pre r pins chunks out. source_splitRunStream pre r pins chunks=INR out <=>\n   ?st. full_parseChunks chunks=INR st /\\\n     source_splitCheckDecls r pins(source_prepare pre(st_decls st))=INR out`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_SPLIT_RUN_STREAM] THEN\n  STRUCT_CASES_TAC(ISPEC `full_parseChunks chunks`(cases \"sum\")) THEN\n  REWRITE_TAC[distinctness \"sum\";injectivity \"sum\";UNWIND_THM1;UNWIND_THM2] THEN\n  STRUCT_CASES_TAC(ISPEC `source_splitCheckDecls r pins(source_prepare pre(st_decls a))`(cases \"sum\")) THEN\n  REWRITE_TAC[distinctness \"sum\";injectivity \"sum\"]);;\nlet SOURCE_SPLIT_BYTES_SUCCESS = prove\n (`!r pins chunks out. source_splitRunBytes r pins chunks=INR out <=>\n   ?pre st. source_builtinPreludeE=INR pre /\\ full_parseChunks chunks=INR st /\\\n     source_splitCheckDecls r pins(source_prepare pre(st_decls st))=INR out`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_SPLIT_RUN_BYTES] THEN\n  STRUCT_CASES_TAC(ISPEC `source_builtinPreludeE`(cases \"sum\")) THEN\n  REWRITE_TAC[distinctness \"sum\";injectivity \"sum\";SOURCE_SPLIT_STREAM_SUCCESS] THEN MESON_TAC[]);;\nlet SOURCE_SPLIT_BYTES_ACTUAL_PHASES = prove\n (`!r pins chunks out. source_splitRunBytes r pins chunks=INR out <=>\n   ?pre st i pend.\n     source_builtinPreludeE=INR pre /\\ full_parseChunks chunks=INR st /\\\n     source_splitInstallFold r pins(0,source_fullEmpty,[])(source_prepare pre(st_decls st))=INR(i,out,pend) /\\\n     ALL(\\pc. source_splitCheckPending r out pc=INR T)pend`,\n  REWRITE_TAC[SOURCE_SPLIT_BYTES_SUCCESS;SOURCE_SPLIT_CHECK_DECLS_RUN;SOURCE_SPLIT_PENDING_LIST_RUN] THEN\n  MESON_TAC[]);;\nlet source_split_bytes_theorems=[\n \"SOURCE_SPLIT_STREAM_SUCCESS\",SOURCE_SPLIT_STREAM_SUCCESS;\n \"SOURCE_SPLIT_BYTES_SUCCESS\",SOURCE_SPLIT_BYTES_SUCCESS;\n \"SOURCE_SPLIT_BYTES_ACTUAL_PHASES\",SOURCE_SPLIT_BYTES_ACTUAL_PHASES];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE SPLIT BYTES VERIFIED] %s\\n%!\" name)source_split_bytes_theorems;;\n",
+      "status": "host source draft only; no syntax compiler, HOL load, or kernel replay",
+      "planned_exports": [
+        "SOURCE_SPLIT_STREAM_SUCCESS",
+        "SOURCE_SPLIT_BYTES_SUCCESS",
+        "SOURCE_SPLIT_BYTES_ACTUAL_PHASES"
+      ],
+      "imports": [
+        "Con_leche",
+        "Source_lambda",
+        "Source_knot",
+        "Source_byte_pipeline",
+        "Source_split_install"
+      ],
+      "missing_direct_source_identifiers": [],
+      "text_balance": {
+        "parentheses": true,
+        "brackets": true,
+        "backticks_even": true
+      },
+      "unsafe_constructor_tokens": []
+    },
+    {
+      "path": "hol-light/source_split_trace.ml",
+      "sha256": "637879836c5dfdf3fde0ed587e0fab9523f9e8206ed655ef745570b8cd056b21",
+      "bytes": 6618,
+      "text": "(* Driver receipts are runs of the literal installer. Only successful\n   operational steps occur in this relation; semantic model facts are not\n   constructor premises. Pending records stay in their original order. *)\nopen Con_leche;;\nopen Source_inference;;\nopen Source_lambda;;\nopen Source_split_install;;\nlet source_split_install_run_rules,source_split_install_run_induct,\n    source_split_install_run_cases = new_inductive_definition\n `(!r pins p. source_splitInstallRun r pins [] p p) /\\\n  (!r pins decl ds p next out.\n    source_splitInstallDecl r pins p decl=INR next /\\\n    source_splitInstallRun r pins ds next out ==>\n    source_splitInstallRun r pins(CONS decl ds)p out)`;;\nlet SOURCE_SPLIT_INSTALL_RUN_FOLD = prove\n (`!ds r pins p out. source_splitInstallRun r pins ds p out <=>\n   source_splitInstallFold r pins p ds=INR out`,\n  LIST_INDUCT_TAC THENL\n   [REWRITE_TAC[source_split_install_run_cases;SOURCE_SPLIT_INSTALL_FOLD;\n      distinctness \"list\";injectivity \"sum\"] THEN MESON_TAC[];\n    REPEAT GEN_TAC THEN GEN_REWRITE_TAC LAND_CONV[source_split_install_run_cases] THEN\n    ASM_REWRITE_TAC[distinctness \"list\";injectivity \"list\";SOURCE_SPLIT_INSTALL_FOLD;\n      SOURCE_SPLIT_TAGGED_SUCCESS] THEN MESON_TAC[]]);;\nlet SOURCE_SPLIT_INSTALL_RUN_APPEND = prove\n (`!xs ys r pins p out. source_splitInstallRun r pins(APPEND xs ys)p out <=>\n   ?mid. source_splitInstallRun r pins xs p mid /\\ source_splitInstallRun r pins ys mid out`,\n  LIST_INDUCT_TAC THENL\n   [REWRITE_TAC[APPEND;SOURCE_SPLIT_INSTALL_RUN_FOLD;SOURCE_SPLIT_INSTALL_FOLD;injectivity \"sum\"] THEN MESON_TAC[];\n    REPEAT GEN_TAC THEN REWRITE_TAC[APPEND] THEN\n    GEN_REWRITE_TAC LAND_CONV[source_split_install_run_cases] THEN\n    ASM_REWRITE_TAC[distinctness \"list\";injectivity \"list\"] THEN\n    GEN_REWRITE_TAC (RAND_CONV o BINDER_CONV o LAND_CONV)[source_split_install_run_cases] THEN\n    REWRITE_TAC[distinctness \"list\";injectivity \"list\"] THEN MESON_TAC[]]);;\nlet SOURCE_SPLIT_PENDING_EXTENDS = new_definition\n `source_splitPendingExtends (before:source_split_pending list) after <=>\n   ?added. after=APPEND before added`;;\nlet SOURCE_SPLIT_PENDING_REFL = prove\n (`!before. source_splitPendingExtends before before`,\n  GEN_TAC THEN REWRITE_TAC[SOURCE_SPLIT_PENDING_EXTENDS] THEN EXISTS_TAC `[]:source_split_pending list` THEN\n  REWRITE_TAC[APPEND_NIL]);;\nlet SOURCE_SPLIT_PENDING_APPEND = prove\n (`!before added. source_splitPendingExtends before(APPEND before added)`,\n  REWRITE_TAC[SOURCE_SPLIT_PENDING_EXTENDS] THEN MESON_TAC[]);;\nlet SOURCE_SPLIT_PENDING_TRANS = prove\n (`!a b c. source_splitPendingExtends a b /\\ source_splitPendingExtends b c ==>\n   source_splitPendingExtends a c`,\n  REWRITE_TAC[SOURCE_SPLIT_PENDING_EXTENDS] THEN REPEAT STRIP_TAC THEN\n  ASM_MESON_TAC[APPEND_ASSOC]);;\nlet SOURCE_SPLIT_STEP_PENDING = prove\n (`!decl r pins i fe pend out pend'.\n   source_splitInstallStep r pins i fe pend decl=INR(out,pend') ==>\n   source_splitPendingExtends pend pend'`,\n  MATCH_MP_TAC declaration_INDUCT THEN REPEAT CONJ_TAC THEN REPEAT GEN_TAC THEN\n  REWRITE_TAC[SOURCE_SPLIT_INSTALL_STEP] THEN REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[]) THEN\n  REWRITE_TAC[SOURCE_BIND_SUCCESS;injectivity \"sum\";PAIR_EQ;SOURCE_SPLIT_RECORD] THEN\n  MESON_TAC[SOURCE_SPLIT_PENDING_REFL;SOURCE_SPLIT_PENDING_APPEND]);;\nlet SOURCE_SPLIT_DECL_PROGRESS = prove\n (`!r pins i fe pend decl j out pend'.\n   source_splitInstallDecl r pins(i,fe,pend)decl=INR(j,out,pend') ==>\n   j=SUC i /\\ source_andPinOk decl /\\ source_splitPendingExtends pend pend'`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_SPLIT_INSTALL_DECL;FST;SND;LET_DEF;LET_END_DEF] THEN\n  COND_CASES_TAC THEN ASM_REWRITE_TAC[distinctness \"sum\"] THEN\n  STRUCT_CASES_TAC(ISPEC `source_splitInstallStep r pins i fe pend decl`(cases \"sum\")) THEN\n  REWRITE_TAC[distinctness \"sum\";injectivity \"sum\";PAIR_EQ] THEN\n  ASM_MESON_TAC[SOURCE_SPLIT_STEP_PENDING;PAIR]);;\nlet SOURCE_SPLIT_RUN_PENDING = prove\n (`!ds r pins i fe pend j out pend'.\n   source_splitInstallRun r pins ds(i,fe,pend)(j,out,pend') ==>\n   source_splitPendingExtends pend pend' /\\ j=i+LENGTH ds /\\ ALL source_andPinOk ds`,\n  LIST_INDUCT_TAC THENL\n   [REWRITE_TAC[SOURCE_SPLIT_INSTALL_RUN_FOLD;SOURCE_SPLIT_INSTALL_FOLD;injectivity \"sum\";\n      PAIR_EQ;LENGTH;ADD_CLAUSES;ALL] THEN MESON_TAC[SOURCE_SPLIT_PENDING_REFL];ALL_TAC] THEN\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_SPLIT_INSTALL_RUN_FOLD;SOURCE_SPLIT_INSTALL_FOLD;\n    SOURCE_SPLIT_TAGGED_SUCCESS] THEN\n  DISCH_THEN(X_CHOOSE_THEN `mid:num#source_full_env#source_split_pending list` STRIP_ASSUME_TAC) THEN\n  MP_TAC(SPECL[`r:source_calls`;`pins:nat_pin_set list`;`i:num`;`fe:source_full_env`;\n    `pend:source_split_pending list`;`h:kdeclaration`;`FST(mid:num#source_full_env#source_split_pending list)`;\n    `FST(SND(mid:num#source_full_env#source_split_pending list))`;\n    `SND(SND(mid:num#source_full_env#source_split_pending list))`]SOURCE_SPLIT_DECL_PROGRESS) THEN\n  ASM_REWRITE_TAC[PAIR] THEN STRIP_TAC THEN\n  FIRST_X_ASSUM(MP_TAC o SPECL[`r:source_calls`;`pins:nat_pin_set list`;\n    `FST(mid:num#source_full_env#source_split_pending list)`;\n    `FST(SND(mid:num#source_full_env#source_split_pending list))`;\n    `SND(SND(mid:num#source_full_env#source_split_pending list))`;\n    `j:num`;`out:source_full_env`;`pend':source_split_pending list`]) THEN\n  ASM_REWRITE_TAC[SOURCE_SPLIT_INSTALL_RUN_FOLD;PAIR;LENGTH;ALL;ADD_CLAUSES] THEN\n  ASM_MESON_TAC[SOURCE_SPLIT_PENDING_TRANS]);;\nlet SOURCE_SPLIT_CHECKED_TRACE = prove\n (`!r pins ds out. source_splitCheckDecls r pins ds=INR out <=>\n   ?pend. source_splitInstallRun r pins ds(0,source_fullEmpty,[])(LENGTH ds,out,pend) /\\\n     ALL(\\pc. source_splitCheckPending r out pc=INR T)pend`,\n  REWRITE_TAC[SOURCE_SPLIT_CHECK_DECLS_RUN;GSYM SOURCE_SPLIT_INSTALL_RUN_FOLD;\n    SOURCE_SPLIT_PENDING_LIST_RUN] THEN\n  MESON_TAC[SOURCE_SPLIT_RUN_PENDING;ADD_CLAUSES]);;\nlet source_split_trace_theorems=[\n \"SOURCE_SPLIT_INSTALL_RUN_FOLD\",SOURCE_SPLIT_INSTALL_RUN_FOLD;\n \"SOURCE_SPLIT_INSTALL_RUN_APPEND\",SOURCE_SPLIT_INSTALL_RUN_APPEND;\n \"SOURCE_SPLIT_PENDING_REFL\",SOURCE_SPLIT_PENDING_REFL;\n \"SOURCE_SPLIT_PENDING_APPEND\",SOURCE_SPLIT_PENDING_APPEND;\n \"SOURCE_SPLIT_PENDING_TRANS\",SOURCE_SPLIT_PENDING_TRANS;\n \"SOURCE_SPLIT_STEP_PENDING\",SOURCE_SPLIT_STEP_PENDING;\n \"SOURCE_SPLIT_DECL_PROGRESS\",SOURCE_SPLIT_DECL_PROGRESS;\n \"SOURCE_SPLIT_RUN_PENDING\",SOURCE_SPLIT_RUN_PENDING;\n \"SOURCE_SPLIT_CHECKED_TRACE\",SOURCE_SPLIT_CHECKED_TRACE];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE SPLIT TRACE VERIFIED] %s\\n%!\" name)source_split_trace_theorems;;\n",
+      "status": "host source draft only; no syntax compiler, HOL load, or kernel replay",
+      "planned_exports": [
+        "SOURCE_SPLIT_INSTALL_RUN_FOLD",
+        "SOURCE_SPLIT_INSTALL_RUN_APPEND",
+        "SOURCE_SPLIT_PENDING_REFL",
+        "SOURCE_SPLIT_PENDING_APPEND",
+        "SOURCE_SPLIT_PENDING_TRANS",
+        "SOURCE_SPLIT_STEP_PENDING",
+        "SOURCE_SPLIT_DECL_PROGRESS",
+        "SOURCE_SPLIT_RUN_PENDING",
+        "SOURCE_SPLIT_CHECKED_TRACE"
+      ],
+      "imports": [
+        "Con_leche",
+        "Source_inference",
+        "Source_lambda",
+        "Source_split_install"
+      ],
+      "missing_direct_source_identifiers": [],
+      "text_balance": {
+        "parentheses": true,
+        "brackets": true,
+        "backticks_even": true
+      },
+      "unsafe_constructor_tokens": []
+    }
+  ],
+  "preserved_checked_sources": [
+    {
+      "path": "hol-light/con_leche.ml",
+      "sha256": "b9cd76866cb87125cc2963cae26b5365e8829ddc354e8705e63b73fb490e6258",
+      "bytes": 348060
+    },
+    {
+      "path": "hol-light/export_c.ml",
+      "sha256": "b9893f0215fd9c1791627def0ca5d192cdafb4e1f49719628a2d66444ae2fe74",
+      "bytes": 23910
+    },
+    {
+      "path": "hol-light/source_byte_pipeline.ml",
+      "sha256": "7e4b2afb2e50dedabb7a2d73b23cd204827fcdfa26489e05685a4e3904d30cc9",
+      "bytes": 5610
+    },
+    {
+      "path": "hol-light/source_preparation.ml",
+      "sha256": "f04d30b00c15dbd69b31a0b15f5d91fe3e0d7cb52790aeedc2745cac9e73f0af",
+      "bytes": 3683
+    },
+    {
+      "path": "hol-light/source_prelude_bytes.ml",
+      "sha256": "f115ce4a4ed1d2f1505cf692fb58c417a7c717b6639a959f9084d070b428bbe4",
+      "bytes": 55245
+    },
+    {
+      "path": "hol-light/source_projection_table_types_native.ml",
+      "sha256": "859e4951ea1a349a5b9d1f6bc97d363ee1afbd08c3147e69a87139427c7832e4",
+      "bytes": 5707
+    }
+  ],
+  "checked_pipeline_git_diff_exit": 0,
+  "upstream_correspondence": [
+    {
+      "source": {
+        "path": "upstream-con-leche/ConLeche/Frontend/Prepare.lean",
+        "sha256": "a9376c984dbf846eb743a95958b7ea7eac8a250e1252e6c165f1dbe0fbc68e90",
+        "bytes": 7958
+      },
+      "agua_vendor": {
+        "path": "upstream-con-agua/vendor/con-leche/ConLeche/Frontend/Prepare.lean",
+        "sha256": "a9376c984dbf846eb743a95958b7ea7eac8a250e1252e6c165f1dbe0fbc68e90",
+        "bytes": 7958
+      },
+      "byte_identical": true
+    },
+    {
+      "source": {
+        "path": "upstream-con-leche/ConLeche/Cached/Installed.lean",
+        "sha256": "865db57afba8bc168d14b1653c5e1edfc0404f97ee5d21595f8216b3a3cf64f6",
+        "bytes": 26105
+      },
+      "agua_vendor": {
+        "path": "upstream-con-agua/vendor/con-leche/ConLeche/Cached/Installed.lean",
+        "sha256": "865db57afba8bc168d14b1653c5e1edfc0404f97ee5d21595f8216b3a3cf64f6",
+        "bytes": 26105
+      },
+      "byte_identical": true
+    },
+    {
+      "source": {
+        "path": "upstream-con-leche/ConLeche/Kernel/CheckerSplit.lean",
+        "sha256": "d6ad4a3f9f90f3ea8ab051ac00791d2a65830c35ce2241067215ae013a1fc80b",
+        "bytes": 4849
+      },
+      "agua_vendor": {
+        "path": "upstream-con-agua/vendor/con-leche/ConLeche/Kernel/CheckerSplit.lean",
+        "sha256": "d6ad4a3f9f90f3ea8ab051ac00791d2a65830c35ce2241067215ae013a1fc80b",
+        "bytes": 4849
+      },
+      "byte_identical": true
+    },
+    {
+      "source": {
+        "path": "upstream-con-leche/ConLeche/Kernel/FEnv.lean",
+        "sha256": "dc6d9caa0d5931ff0f66c773ce29d2e9a8955aa34e60bdc6b99852701c4e6294",
+        "bytes": 13818
+      },
+      "agua_vendor": {
+        "path": "upstream-con-agua/vendor/con-leche/ConLeche/Kernel/FEnv.lean",
+        "sha256": "dc6d9caa0d5931ff0f66c773ce29d2e9a8955aa34e60bdc6b99852701c4e6294",
+        "bytes": 13818
+      },
+      "byte_identical": true
+    },
+    {
+      "source": {
+        "path": "upstream-con-leche/ConLeche/Verify/Cached/InstalledC.lean",
+        "sha256": "ab1f940e6dbbf8ace966a190dbca889440d1667cbdc8ba447a32a7ded22c329d",
+        "bytes": 11758
+      },
+      "agua_vendor": {
+        "path": "upstream-con-agua/vendor/con-leche/ConLeche/Verify/Cached/InstalledC.lean",
+        "sha256": "ab1f940e6dbbf8ace966a190dbca889440d1667cbdc8ba447a32a7ded22c329d",
+        "bytes": 11758
+      },
+      "byte_identical": true
+    },
+    {
+      "source": {
+        "path": "upstream-con-leche/ConLeche/Verify/Cached/MainC.lean",
+        "sha256": "bef1af9432f6f06660748d145cd29d424652e881e27d06e591465a78c26ee1b1",
+        "bytes": 2877
+      },
+      "agua_vendor": {
+        "path": "upstream-con-agua/vendor/con-leche/ConLeche/Verify/Cached/MainC.lean",
+        "sha256": "bef1af9432f6f06660748d145cd29d424652e881e27d06e591465a78c26ee1b1",
+        "bytes": 2877
+      },
+      "byte_identical": true
+    }
+  ],
+  "source_byte_endpoint": {
+    "pipeline": "source_verifiedBytePipeline = source_pureBytePipeline SourceVerified source_checkFuel",
+    "foundation": "SetTheoryCore C -> ST_FROM_CORE -> unrestricted native history full fold -> EnvModel and actual False-record rejection",
+    "input_scope": "all source-accepted declaration constructors; no source_builtinByteScope/ALL builtin restriction; all nat_pin_set lists",
+    "dependencies_not_yet_checked": "all new actual full-fold/projection-available/final history drafts and direct accepted-pass GraphKit dependencies",
+    "existing_parser_preparation_reused": true
+  },
+  "split_driver": {
+    "role": "separately named pure-operation two-phase source reference; not a claim that production cached memo execution is already refined",
+    "pending_record": [
+      "kind",
+      "constant header",
+      "raw value",
+      "fold position",
+      "pre-push visible count"
+    ],
+    "phase_a": "literal And pin gate; theorem header only; ordinary defn/opaque header+value syntax; Nat/reduce/other branches use full declaration checks",
+    "phase_b": "pending-list walk on counter-limited constants and whole tables filtered by visible structure name; exact group inference/Prop/guard order",
+    "error_provenance": "source error kind/site plus fold position; distinct existing full frontend error payloads",
+    "prefix_agreement": "constructive equality from appended constants/tables, old-table wellformedness and freshness of newly added table names; no semantic endpoint premise added to a step",
+    "completion_drafts": [
+      "ordinary definition",
+      "theorem",
+      "ordinary opaque"
+    ],
+    "no_saved_before_after_environment": true,
+    "no_semantic_step_premises": true,
+    "actual_install_trace": "Inductive run contains only the actual operational installer equation; fold equivalence, append, exact positions and append-only pending records are derived. No model premise in relation constructors."
+  },
+  "legacy_mismatches": [
+    "legacy builtinPreludeE is five synthetic basis records and dummy div/mod sort pins; real source prelude is parsed committed bytes",
+    "legacy preparePrelude is append; source_prepare selects own records and performs ground hoist",
+    "legacy checkDeclsPure has simplified inductive/quotient/axiom dispatch and a distinct mode/pin/error representation",
+    "legacy pending check re-executes a whole declaration against saved environments; production stores raw value group/position/visibility instead"
+  ],
+  "remaining_obligations": [
+    "Fresh original-name compilation and closed kernel replay of all seven drafts and complete upstream dependency chain",
+    "Derive constant/table-extension, table freshness and name uniqueness from every actual phase-A source branch and full install trace; current prefix lemma has those structural inputs explicitly",
+    "Prove actual indexed/cached fresh-memo phase-A and phase-B refinements to the source split reference, including visible whole tables and error positions",
+    "Do not identify cached acceptance with fixed source_core by assumption: upstream checkPending_refines yields an existential fueled-operation witness; account for per-operation fuel or use the semantic InstallRun route",
+    "Connect production driver FullyChecked/InstallRun receipts to the accepted split source trace and its semantic model; no such capstone is currently exported",
+    "Verify shipped natOpPinSets concretely when specializing the all-pin-list theorem to the executable",
+    "Switch eventual finalgate to the genuinely connected audited endpoint only after those checks; existing finalgate untouched"
+  ],
+  "runtime": "No compiler/proof process launched; all48 Linux parents preserved; native core recovery remains with Forward/root",
+  "previous_manifest": {
+    "path": "verification/logs/hol-parser-pipeline-connection-drafts-v1.json",
+    "sha256": "8c00570400e9060483915cac7ff88109976d459cba26d51f46be8c642ff6c4e6",
+    "unchanged": true
+  }
+}

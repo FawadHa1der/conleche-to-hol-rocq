@@ -1,0 +1,619 @@
+{
+  "status": "UNCOMPILED / UNSEALED: source audit only. No HOL term parsing, OCaml type check, tactics or kernel replay.",
+  "source_count": 1,
+  "planned_export_count": 5,
+  "issues": [],
+  "explicit_arity_checks": [
+    {
+      "file": "source_actual_cached_tail_entry.ml",
+      "target": "SOURCE_ACTUAL_CACHED_BLOCK_PASS_SIMULATION",
+      "arguments": 11,
+      "leading_quantifiers": 11
+    },
+    {
+      "file": "source_actual_cached_tail_entry.ml",
+      "target": "SOURCE_ZIP_ALL",
+      "arguments": 4,
+      "leading_quantifiers": 4
+    }
+  ],
+  "load_order": [
+    "Source_actual_cached_tail_entry"
+  ],
+  "sources": [
+    {
+      "path": "hol-light/source_actual_cached_tail_entry.ml",
+      "sha256": "328481e3bd2da52f7e06d96bf9e60025ca4b71701721833924b938aa932c9b29",
+      "text": "(* The actual tail entry reads index universes, pushes every constructor\n   into the retained index, then flushes before using the new environment. *)\nopen Con_leche;;\nopen Source_actual_cached_block_pass;;\nopen Source_actual_cached_block_prefix;;\nopen Source_actual_cached_constructor;;\nopen Source_actual_cached_classes;;\nopen Source_actual_cached_block_positivity;;\nopen Source_actual_cached_nest_roots;;\nopen Source_actual_cached_former_batch;;\nopen Source_actual_cached_index_sorts;;\nopen Source_cached_calls;;\nopen Source_cached_control;;\nopen Source_cached_invariant;;\nopen Source_fuel_run_composition;;\nopen Source_fueled_scopes;;\nopen Source_indexed_env;;\nopen Source_indexed_lookup_v2;;\nopen Source_block_pass;;\nopen Source_block_pass_records;;\nopen Source_block_metadata;;\nopen Source_block_level_lists;;\nopen Source_block_decl_scope;;\nopen Source_block_iota_scopes;;\nopen Source_block_retention;;\nopen Source_table_records;;\nopen Source_table_flatten;;\nopen Source_full_dispatch;;\nopen Source_projection_frames;;\nopen Source_inference;;\nopen Source_lambda;;\nlet SOURCE_INDEXED_CONS_SUM_CTORS = new_recursive_definition list_RECURSION\n `(!np fe.source_indexedConsSumCtors [] np fe=fe) /\\\n  (!c cs np fe.source_indexedConsSumCtors(CONS c cs)np fe=\n   source_indexedConsSumCtors cs np(source_indexedPush fe(CICtor(FST c)np(SND c))))`;;\nlet SOURCE_INDEXED_CONS_BLOCK_CTORS = new_recursive_definition list_RECURSION\n `(!np fe.source_indexedConsBlockCtors [] np fe=fe) /\\\n  (!cs css np fe.source_indexedConsBlockCtors(CONS cs css)np fe=\n   source_indexedConsBlockCtors css np(source_indexedConsSumCtors cs np fe))`;;\nlet SOURCE_INDEXED_CONS_SUM_CTORS_CANONICAL = prove\n (`!cs np before.source_indexedConsSumCtors cs np(source_indexedMake before)=\n   source_indexedMake(source_fullSetConsts(env_consts(source_consSumCtors np cs(source_flattenEnv before)))before)`,\n  LIST_INDUCT_TAC THEN REPEAT GEN_TAC THENL\n   [REWRITE_TAC[SOURCE_INDEXED_CONS_SUM_CTORS;SOURCE_CONS_SUM_CTORS;SOURCE_FLATTEN_ENV;env_consts;SOURCE_FULL_SET_CONSTS] THEN\n    STRUCT_CASES_TAC(ISPEC `before:source_full_env`(cases \"source_full_env\")) THEN\n    REWRITE_TAC[SOURCE_FULL_CONSTS;SOURCE_FULL_TABLES];ALL_TAC] THEN\n  ASM_REWRITE_TAC[SOURCE_INDEXED_CONS_SUM_CTORS;SOURCE_INDEXED_PUSH_MAKE;SOURCE_CONS_SUM_CTORS;\n   SOURCE_FLATTEN_ADD_CONST] THEN REWRITE_TAC[SOURCE_FULL_SET_CONSTS;SOURCE_FULL_ADD_CONST;SOURCE_FULL_TABLES]);;\nlet SOURCE_INDEXED_CONS_BLOCK_CTORS_CANONICAL = prove\n (`!css np before.source_indexedConsBlockCtors css np(source_indexedMake before)=\n   source_indexedMake(source_fullSetConsts(env_consts(source_consBlockCtors np css(source_flattenEnv before)))before)`,\n  LIST_INDUCT_TAC THEN REPEAT GEN_TAC THENL\n   [REWRITE_TAC[SOURCE_INDEXED_CONS_BLOCK_CTORS;SOURCE_CONS_BLOCK_CTORS;SOURCE_FLATTEN_ENV;env_consts;SOURCE_FULL_SET_CONSTS] THEN\n    STRUCT_CASES_TAC(ISPEC `before:source_full_env`(cases \"source_full_env\")) THEN\n    REWRITE_TAC[SOURCE_FULL_CONSTS;SOURCE_FULL_TABLES];ALL_TAC] THEN\n  REWRITE_TAC[SOURCE_INDEXED_CONS_BLOCK_CTORS;SOURCE_INDEXED_CONS_SUM_CTORS_CANONICAL] THEN\n  ASM_REWRITE_TAC[SOURCE_CONS_BLOCK_CTORS] THEN\n  ASM_SIMP_TAC[SOURCE_FULL_LIFT_REFINEMENT;SOURCE_CONS_SUM_CTORS_TABLES] THEN\n  REWRITE_TAC[SOURCE_FULL_SET_CONSTS;SOURCE_FULL_TABLES]);;\nlet SOURCE_ORIGINAL_PASS_CTOR_DECLARATIONS = prove\n (`!r before p isRec q.source_checkBlockPass r before p isRec=INR q ==>\n   ALL(ALL(\\c.source_closedWithParams(cv_lparams(FST c))(cv_type(FST c))))(source_passCtors q)`,\n  REWRITE_TAC[SOURCE_CHECK_BLOCK_PASS;LET_DEF;LET_END_DEF;SOURCE_BIND_SUCCESS;injectivity \"sum\"] THEN\n  REPEAT STRIP_TAC THEN POP_ASSUM(SUBST_ALL_TAC o SYM) THEN\n  REWRITE_TAC[SOURCE_PASS_CTORS] THEN ASM_MESON_TAC[SOURCE_BLOCK_CTORS_DECL_SCOPE;PAIR]);;\nlet SOURCE_ACTUAL_CACHED_TAIL_ENTRY = new_definition\n `source_actualCachedTailEntry fuel mode fe q=\n   source_cachedBind(source_actualCachedBlockIdxSorts\n    (source_zip(source_bs_members(source_passShape q))(source_passFormers q))fuel mode fe(source_passShape q))(\\isorts.\n   let fe2=source_indexedConsBlockCtors(source_passCtors q)(source_bs_nP(source_passShape q))fe in\n   source_cachedBind source_cachedFlush(\\unused.source_cachedPure(fe2,isorts)))`;;\nlet SOURCE_ORIGINAL_BLOCK_PASS_MONOTONE = prove\n (`!mode before p isRec.source_fuelMonotone\n   (\\f.source_checkBlockPass(source_pureKnot mode f)before p isRec)`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_CHECK_BLOCK_PASS] THEN\n  MATCH_MP_TAC SOURCE_FUEL_MONOTONE_BIND THEN REWRITE_TAC[SOURCE_ORIGINAL_BLOCK_INDS_MONOTONE] THEN\n  GEN_TAC THEN REWRITE_TAC[LET_DEF;LET_END_DEF] THEN\n  MATCH_MP_TAC SOURCE_FUEL_MONOTONE_BIND THEN REWRITE_TAC[SOURCE_ORIGINAL_BLOCK_CTORS_MONOTONE] THEN\n  GEN_TAC THEN source_actual_constant_fuel_bind_tac THEN REWRITE_TAC[LET_DEF;LET_END_DEF] THEN\n  MATCH_MP_TAC SOURCE_FUEL_MONOTONE_BIND THEN REWRITE_TAC[SOURCE_ORIGINAL_BLOCK_CLASSES_MONOTONE] THEN\n  GEN_TAC THEN MATCH_MP_TAC SOURCE_FUEL_MONOTONE_BIND THEN REWRITE_TAC[SOURCE_ORIGINAL_BLOCK_POSITIVITY_MONOTONE] THEN\n  GEN_TAC THEN MATCH_MP_TAC SOURCE_FUEL_MONOTONE_BIND THEN\n  REWRITE_TAC[SOURCE_ORIGINAL_NEST_SEEDS_MONOTONE;SOURCE_FUEL_MONOTONE_PURE]);;\nlet SOURCE_ACTUAL_CACHED_TAIL_ENTRY_SIMULATION = prove\n (`!fuel mode exclusive key before p isRec initial fe1 q st fe2 isorts next.\n   source_fueledPrefixShape before /\\ source_cachedOK mode(source_flattenEnv before)initial /\\\n   source_actualCachedBlockPass fuel mode exclusive key(source_indexedMake before)p isRec initial=INR((fe1,q),st) /\\\n   source_actualCachedTailEntry fuel mode fe1 q st=INR((fe2,isorts),next) ==>\n   source_indexedEnv fe2=source_fullSetConsts\n    (env_consts(source_consBlockCtors(source_bs_nP(source_passShape q))(source_passCtors q)\n     (source_flattenEnv(source_passEnv q))))(source_passEnv q) /\\\n   fe2=source_indexedMake(source_indexedEnv fe2) /\\\n   source_fullTablesWF(source_indexedEnv fe2) /\\\n   source_fullTables(source_indexedEnv fe2)=source_fullTables before /\\\n   source_envScoped(source_flattenEnv(source_indexedEnv fe2)) /\\\n   source_rulesScoped(source_flattenEnv(source_indexedEnv fe2)) /\\\n   source_ruleRhsScoped(source_flattenEnv(source_indexedEnv fe2)) /\\\n   source_projectionScoped(source_flattenEnv(source_indexedEnv fe2)) /\\\n   source_cachedOK mode(source_flattenEnv(source_indexedEnv fe2))next /\\\n   ?f.source_checkBlockPass(source_pureKnot mode f)before p isRec=INR q /\\\n    source_checkBlockIdxSorts(source_pureKnot mode f)(source_flattenEnv(source_passEnv q))\n     (source_passShape q)(source_zip(source_bs_members(source_passShape q))(source_passFormers q))=INR isorts`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  MP_TAC(SPECL[`fuel:num`;`mode:source_mode`;`exclusive:kexpr->bool`;`key:kexpr->num->num`;\n   `before:source_full_env`;`p:source_block_shape`;`isRec:bool`;`initial:source_cached_state`;\n   `fe1:source_indexed_env`;`q:source_block_pass`;`st:source_cached_state`]SOURCE_ACTUAL_CACHED_BLOCK_PASS_SIMULATION) THEN\n  ASM_REWRITE_TAC[] THEN STRIP_TAC THEN\n  SUBGOAL_THEN `?middle.\n   source_actualCachedBlockIdxSorts(source_zip(source_bs_members(source_passShape q))(source_passFormers q))\n    fuel mode fe1(source_passShape q)st=INR(isorts,middle) /\\\n   fe2=source_indexedConsBlockCtors(source_passCtors q)(source_bs_nP(source_passShape q))fe1 /\\\n   next=source_cachedFlushed middle`(X_CHOOSE_THEN `middle:source_cached_state` STRIP_ASSUME_TAC) THENL\n   [ASM_MESON_TAC[SOURCE_ACTUAL_CACHED_TAIL_ENTRY;SOURCE_CACHED_BIND_RUN;SOURCE_CACHED_FLUSH_RUN;\n     SOURCE_CACHED_PURE_RUN;LET_DEF;LET_END_DEF];ALL_TAC] THEN\n  SUBGOAL_THEN `(!name.source_indexedFind fe1 name=Env_find(source_flattenEnv(source_passEnv q))name) /\\\n   (!name field.source_indexedFindProj fe1 name field=Env_findProj(source_flattenEnv(source_passEnv q))name field)`\n   STRIP_ASSUME_TAC THENL\n   [ONCE_REWRITE_TAC[ASSUME `fe1=source_indexedMake(source_indexedEnv fe1)`] THEN\n    ASM_REWRITE_TAC[SOURCE_INDEXED_MAKE_FIND;GSYM SOURCE_FLATTEN_FIND;SOURCE_INDEXED_FIND_PROJ;\n     SOURCE_INDEXED_MAKE_TABLE;SOURCE_INDEXED_MAKE_ENV;GSYM SOURCE_FULL_FIND_PROJ] THEN\n    ASM_SIMP_TAC[SOURCE_FULL_PROJECTION_REFINEMENT];ALL_TAC] THEN\n  SUBGOAL_THEN `ALL(\\m.source_frame 0(cv_type(SND m)))\n   (source_zip(source_bs_members(source_passShape q))(source_passFormers q))` ASSUME_TAC THENL\n   [MP_TAC(ISPECL[`source_bs_members(source_passShape q)`;`source_passFormers q`;\n     `\\m:source_member_shape.T`;`\\cv.source_frame 0(cv_type cv)`]SOURCE_ZIP_ALL) THEN\n    ASM_REWRITE_TAC[ALL_T];ALL_TAC] THEN\n  SUBGOAL_THEN `source_cachedOK mode(source_flattenEnv(source_passEnv q))middle /\\\n   source_fuelRuns(\\f.source_checkBlockIdxSorts(source_pureKnot mode f)(source_flattenEnv(source_passEnv q))\n    (source_passShape q)(source_zip(source_bs_members(source_passShape q))(source_passFormers q)))isorts`\n   STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[SOURCE_ACTUAL_CACHED_BLOCK_IDX_SORTS_SIMULATION];ALL_TAC] THEN\n  SUBGOAL_THEN `source_indexedEnv fe2=source_fullSetConsts\n    (env_consts(source_consBlockCtors(source_bs_nP(source_passShape q))(source_passCtors q)\n     (source_flattenEnv(source_passEnv q))))(source_passEnv q) /\\\n   fe2=source_indexedMake(source_indexedEnv fe2) /\\\n   source_flattenEnv(source_indexedEnv fe2)=source_consBlockCtors(source_bs_nP(source_passShape q))\n    (source_passCtors q)(source_flattenEnv(source_passEnv q))`\n   STRIP_ASSUME_TAC THENL\n   [ASM_REWRITE_TAC[SOURCE_INDEXED_CONS_BLOCK_CTORS_CANONICAL;SOURCE_INDEXED_MAKE_ENV] THEN\n    MATCH_MP_TAC SOURCE_FULL_LIFT_REFINEMENT THEN REWRITE_TAC[SOURCE_CONS_BLOCK_CTORS_TABLES];ALL_TAC] THEN\n  SUBGOAL_THEN `source_envScoped(source_flattenEnv(source_indexedEnv fe2))` ASSUME_TAC THENL\n   [ASM_REWRITE_TAC[] THEN MATCH_MP_TAC SOURCE_INSTALL_BLOCK_CTORS_DECL_SCOPE THEN\n    ASM_MESON_TAC[SOURCE_ORIGINAL_PASS_CTOR_DECLARATIONS;SOURCE_FUEL_RUNS];ALL_TAC] THEN\n  SUBGOAL_THEN `source_rulesScoped(source_flattenEnv(source_indexedEnv fe2)) /\\\n   source_ruleRhsScoped(source_flattenEnv(source_indexedEnv fe2)) /\\\n   source_projectionScoped(source_flattenEnv(source_indexedEnv fe2))` STRIP_ASSUME_TAC THENL\n   [CONJ_TAC THENL\n     [ASM_MESON_TAC[SOURCE_BLOCK_CTORS_IOTA_SCOPE;SOURCE_IOTA_SCOPED];ALL_TAC] THEN\n    CONJ_TAC THENL\n     [ASM_MESON_TAC[SOURCE_BLOCK_CTORS_IOTA_SCOPE;SOURCE_IOTA_SCOPED];\n      ASM_MESON_TAC[REWRITE_RULE[ENV_FINDPROJ]SOURCE_PROJECTION_SCOPED;SOURCE_CONS_BLOCK_CTORS_TABLES]];ALL_TAC] THEN\n  SUBGOAL_THEN `source_fullTablesWF(source_indexedEnv fe2) /\\\n   source_fullTables(source_indexedEnv fe2)=source_fullTables before` STRIP_ASSUME_TAC THENL\n   [CONJ_TAC THENL\n     [ASM_MESON_TAC[SOURCE_FULL_SET_RESULT_WF;SOURCE_BLOCK_CTORS_PRESENT];\n      ASM_REWRITE_TAC[SOURCE_FULL_SET_CONSTS;SOURCE_FULL_TABLES]];ALL_TAC] THEN\n  ASM_REWRITE_TAC[] THEN CONJ_TAC THENL\n   [ASM_MESON_TAC[SOURCE_CACHED_OK_RESIDUE;SOURCE_CACHED_FLUSH_OK];\n    MATCH_MP_TAC SOURCE_FUEL_RUNS_COMMON THEN\n    ASM_REWRITE_TAC[SOURCE_ORIGINAL_BLOCK_IDX_SORTS_MONOTONE;SOURCE_ORIGINAL_BLOCK_PASS_MONOTONE]]);;\nlet source_actual_cached_tail_entry_theorems=[\n \"SOURCE_INDEXED_CONS_SUM_CTORS_CANONICAL\",SOURCE_INDEXED_CONS_SUM_CTORS_CANONICAL;\n \"SOURCE_INDEXED_CONS_BLOCK_CTORS_CANONICAL\",SOURCE_INDEXED_CONS_BLOCK_CTORS_CANONICAL;\n \"SOURCE_ORIGINAL_PASS_CTOR_DECLARATIONS\",SOURCE_ORIGINAL_PASS_CTOR_DECLARATIONS;\n \"SOURCE_ORIGINAL_BLOCK_PASS_MONOTONE\",SOURCE_ORIGINAL_BLOCK_PASS_MONOTONE;\n \"SOURCE_ACTUAL_CACHED_TAIL_ENTRY_SIMULATION\",SOURCE_ACTUAL_CACHED_TAIL_ENTRY_SIMULATION];;\nlet ()=List.iter(fun(name,th)->if hyp th<>[] || frees(concl th)<>[] then failwith(\"Nonclosed theorem \"^name);\n Printf.printf \"[SOURCE ACTUAL CACHED TAIL ENTRY VERIFIED] %s\\n%!\" name)source_actual_cached_tail_entry_theorems;;\n",
+      "exports": [
+        "SOURCE_INDEXED_CONS_SUM_CTORS_CANONICAL",
+        "SOURCE_INDEXED_CONS_BLOCK_CTORS_CANONICAL",
+        "SOURCE_ORIGINAL_PASS_CTOR_DECLARATIONS",
+        "SOURCE_ORIGINAL_BLOCK_PASS_MONOTONE",
+        "SOURCE_ACTUAL_CACHED_TAIL_ENTRY_SIMULATION"
+      ],
+      "opens": [
+        "Con_leche",
+        "Source_actual_cached_block_pass",
+        "Source_actual_cached_block_prefix",
+        "Source_actual_cached_constructor",
+        "Source_actual_cached_classes",
+        "Source_actual_cached_block_positivity",
+        "Source_actual_cached_nest_roots",
+        "Source_actual_cached_former_batch",
+        "Source_actual_cached_index_sorts",
+        "Source_cached_calls",
+        "Source_cached_control",
+        "Source_cached_invariant",
+        "Source_fuel_run_composition",
+        "Source_fueled_scopes",
+        "Source_indexed_env",
+        "Source_indexed_lookup_v2",
+        "Source_block_pass",
+        "Source_block_pass_records",
+        "Source_block_metadata",
+        "Source_block_level_lists",
+        "Source_block_decl_scope",
+        "Source_block_iota_scopes",
+        "Source_block_retention",
+        "Source_table_records",
+        "Source_table_flatten",
+        "Source_full_dispatch",
+        "Source_projection_frames",
+        "Source_inference",
+        "Source_lambda"
+      ]
+    }
+  ],
+  "preserved_358_sources": [
+    {
+      "path": "verification/logs/hol-parser-arbitrary-fuel-indexed-drafts-v1.json",
+      "sha256": "39a0d85ffbeea4a59d22b8eae7a61967fe97460bd0c0c6422194ce46a7c73269",
+      "source_count": 25,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-anyfuel-constructor-drafts-v1.json",
+      "sha256": "ccab952ea4e6ff776b75762a9d84985069e275e652e749080a43bc996bc94545",
+      "source_count": 103,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-anyfuel-block-drafts-v1.json",
+      "sha256": "43a1367099146b4e94acd5ac90a1d271b884f2286dd8154997ada8eb105184e6",
+      "source_count": 106,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-anyfuel-history-endpoints-drafts-v1.json",
+      "sha256": "35eab64c56323b503ceb6835d212ad2f27f1683513de187feafd99dd546f29ea",
+      "source_count": 6,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-indexed-push-chain-drafts-v1.json",
+      "sha256": "f073f8f1c43de4fbc0b7261a57db3776b31a21838a81c18b8388b40be3a8759b",
+      "source_count": 4,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-fresh-chain-drafts-v1.json",
+      "sha256": "e7f9a39585ecacf921dfe0fb3076fe7d18ea9b63a906d3b0a44dd5ad6d3934c1",
+      "source_count": 9,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-installer-guards-drafts-v1.json",
+      "sha256": "c2c085c25eccb4bc0b0eaefee869757ff1bcbab0df144f70497a625cde51bb48",
+      "source_count": 10,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-memo-depth-drafts-v1.json",
+      "sha256": "7b498a6e6fd1c8f6fe85006942a906598756b6c7a770488593df6273a487a402",
+      "source_count": 5,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-fuel-monotonicity-drafts-v1.json",
+      "sha256": "272d5c1a548af88b6dff0214b0fcefd40ba7861a1beb45dd895cc1100d562ae0",
+      "source_count": 10,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-bodies-production-drafts-v1.json",
+      "sha256": "ef41b4a77f1063ec778e1becee3fbb4f472108ce1b25440b2d617c1ddba02bc1",
+      "source_count": 12,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-bulk-leaves-drafts-v1.json",
+      "sha256": "94e17968ef7b818835089699be0b9dc2290a40da2ea92eecd6b80e1f3d5f42cc",
+      "source_count": 3,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-bulk-loops-drafts-v1.json",
+      "sha256": "72f5d5f755c931cc6ad53b44bf8977859bc27eed4528b67c717fe013d4542bca",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-spine-chained-drafts-v1.json",
+      "sha256": "6ef2fc651f71a050181d4f7e61cb2df3c88c3832d62c7b9f88fc3f2eb5a809b3",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-binder-chained-drafts-v1.json",
+      "sha256": "222880587212065a8324577f4970205a377940bcbec8eea630484932d083e687",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-inference-drafts-v1.json",
+      "sha256": "004da1fb5c2f2dd38f4d856cccd48f008c47155bcfaed507684e855549ff3ea6",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-whnf-drafts-v1.json",
+      "sha256": "a1e36d7e9e72cd2e3c12021eebaf58273607b3fba2f310021845f15acc8c30f0",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-inst-beta-drafts-v1.json",
+      "sha256": "749840c32a875e37e23342a0cc2dc87807fba5fbd80cc903c52b5c511e426f5f",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-beta-core-drafts-v1.json",
+      "sha256": "6be8143d8c8c63cc5127b3861f20d768d4174e9d2c7cbb36b3acf0a0fa144720",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-projection-iota-drafts-v1.json",
+      "sha256": "9eeb36a9d7884fc8a7e5fb0b54d39fb0365b9b02c993174ea8b6390e78791436",
+      "source_count": 3,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-iota-fire-drafts-v1.json",
+      "sha256": "c2b72764123d969db63ccb51cad4627658b9e6e02483d8824a4202805a6e9763",
+      "source_count": 3,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-major-iota-drafts-v1.json",
+      "sha256": "07a4c95447f3fd49e9afd68880d7ff54e007f1d0b2b98f737ae436472c2b4a5c",
+      "source_count": 4,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-core-loop-drafts-v1.json",
+      "sha256": "e4a014e8af244153281b8fdb0b78d05818d81654bf44c48201d4ecb04a5279ad",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-equality-dispatch-drafts-v1.json",
+      "sha256": "abc242523c50e5af8c9069415b3cd1eb0e68191d4b30db32a8695d03af817b0e",
+      "source_count": 3,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-delta-loops-drafts-v1.json",
+      "sha256": "9eb0e3cdccbd66d44538ff2834492614d45b95a004e1b70fc831f50843f013f4",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-eta-equality-drafts-v1.json",
+      "sha256": "15ef80b11d53400a2ab301dd1af246501b80ce3b7fce9814b999967127e2528f",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-cached-proposition-equality-drafts-v1.json",
+      "sha256": "07bcc925874ba016c0103071b14dcc8f4659f08fb5019fa0fc4bd0d27609d597",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-knot-drafts-v1.json",
+      "sha256": "9f856a06d66cf64487928fc894a4382f3f2d72101fc3cc21dbdb923582327650",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-pending-drafts-v1.json",
+      "sha256": "91d1d5ae48e1fe92834e40457ff7a16247b6890555b49e107b718fbb20c082db",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-decl-common-drafts-v1.json",
+      "sha256": "3d13daf98db49bec3f3e0c275dda8a849cf186924f8c17265711e3873443fd54",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-basis-quotient-drafts-v1.json",
+      "sha256": "769ac02e6a4c10a113713a0f4ca7da05253e0fdcdff4f7acd355eabcf5229859",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-reduce-drafts-v1.json",
+      "sha256": "9afcbce853a2cd309043cd2d041654eb34ed6425af27a415c0835aee6a85e2b4",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-nat-equations-drafts-v1.json",
+      "sha256": "fd5c7d6fd87435dc4396945c852a3d21728bd3dea887f264bae5de182558ffae",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-wf-types-drafts-v1.json",
+      "sha256": "1e6945a735cca571b94a3fd04780cb0a13ad21ec93bd9c3b2302f139574e18ef",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-wf-certificates-drafts-v1.json",
+      "sha256": "189075a3b3031977b3e62dae11b74661e2961e90aa4907a9a1b83ed0fe62b6ae",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-wf-variants-drafts-v1.json",
+      "sha256": "699902e23d989bc4338763a0aaf61d0f37d8f3e8dbd36d4c7c85bdbbbd9521bd",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-native-definition-drafts-v1.json",
+      "sha256": "11557c83e8edd5eead4810bdb8126dfd0006477976e717a6816cbcf7235cc255",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-block-operations-drafts-v1.json",
+      "sha256": "588869eab20db7c6a15613ab68b42aa4db1ca3338529a3adb33444499d044bd2",
+      "source_count": 2,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-block-former-drafts-v1.json",
+      "sha256": "dd30c26cd4afaa6044f71b0ead8d1536c0cbf068cf23a0adcc4267e9d9efc344",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-former-batch-drafts-v1.json",
+      "sha256": "bf03bf94e627e10f78397ab386168378a6c26103f12ea0e95a1a3efbe96a4171",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-former-install-drafts-v1.json",
+      "sha256": "88b5311231557119d1d48b73495284c41ad1372668146719b1cfaafcc710bbee",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-field-sorts-drafts-v1.json",
+      "sha256": "e063e3dc1cb97927068ac80c9a2736c171d89cb0ac8ff67f6e1ea1726ffbb6b5",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-constructor-drafts-v1.json",
+      "sha256": "de5a3b341b38bd4ef28afb9e0be60a33757899b384d9fe00e37acc1e8f9accf2",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-block-prefix-drafts-v1.json",
+      "sha256": "a1cdc387e07d5ab7f5c4ef239ffbab1460b1a949ffd30a2e28fe0433e86b25ca",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-classes-drafts-v1.json",
+      "sha256": "c24174239f426eac1194a32608697eefb1ef28d50f860d879f53581535c51c61",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-index-sorts-drafts-v1.json",
+      "sha256": "15bcbca9cf8302544d54faed24616e526228a3c2a32a2e45ba225b9b7558690c",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-nest-machine-drafts-v1.json",
+      "sha256": "efe43ff4fc2aff927266aafeaf5a08e9c74f11b966c7674170e2698e54e71fe8",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-nest-core-monotone-drafts-v1.json",
+      "sha256": "f6101b5bedf9543c57b925309fb92f480a82fb306cc37cfa7302588468208366",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-nest-fields-drafts-v1.json",
+      "sha256": "0fc258502f27535fe8edaed1bf4b486a649ef10450d8c0a1204bc2912d93c0e7",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-nest-constructors-drafts-v1.json",
+      "sha256": "f5037b76989ad35ba706436fd75fe59dfe82c561be4c3d45cd6a0c7131b79b02",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-nest-containers-drafts-v1.json",
+      "sha256": "1b262212f1a862b45d8763a2963572afa86219b6af2b698c4b832b6187ac83d8",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-nest-walk-drafts-v1.json",
+      "sha256": "5a7879df4b9327d31a2dcfd91a80dd82dc09a0688f54f7c8bc8c8b9951ed2ea9",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-nest-roots-drafts-v1.json",
+      "sha256": "a1debbc6eedd934fbb014afcef9aaa53e56e6caee0835c9860b0ae8653ae14de",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-abs-sorts-drafts-v1.json",
+      "sha256": "0eab7506dfd900a7130e20b352cdff64ef79da4f34a37127ef7b9baf6d954fda",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-block-positivity-drafts-v1.json",
+      "sha256": "429115ed05ab8ec9587efb9df349da0b04edfe79436102bbbd75387d570f6fa8",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    },
+    {
+      "path": "verification/logs/hol-parser-actual-cached-block-pass-drafts-v1.json",
+      "sha256": "fcb34ec1000b9bee93c4a91ff9e3ea694d40e16b80380f1c2b421174cd4f0c36",
+      "source_count": 1,
+      "all_live_sources_unchanged": true
+    }
+  ],
+  "audit_script": {
+    "path": "/tmp/conleche-audit-actual-tail-entry.py",
+    "sha256": "7e2bc21b53f872961482ed64f42a94fcba1bf7d4616153c61cc6bc565974c8ff",
+    "text": "from pathlib import Path\nimport ast, hashlib, json, re\n\nroot = Path('/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port')\nbase = root / 'hol-light'\nlogs = root / 'verification/logs'\nnames = ['source_actual_cached_tail_entry']\nfiles = [base / (n + '.ml') for n in names]\nsha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()\naudit_source = Path('/tmp/conleche-audit-anyfuel-block.py')\ntree = ast.parse(audit_source.read_text())\nexec(compile(ast.Module(body=[x for x in tree.body if isinstance(x, ast.FunctionDef)\n    and x.name in ['arity', 'applications', 'lexical']], type_ignores=[]),\n    'source-audit-functions', 'exec'))\nmodules, providers, statements = {}, {}, {}\nfor path in base.glob('*.ml'):\n    source = path.read_text()\n    module = path.stem[0].upper() + path.stem[1:]\n    modules[module] = set(re.findall(r'(?m)^let(?:\\s+rec)?\\s+(\\w+)', source))\n    for name in modules[module]:\n        providers.setdefault(name, []).append(module)\n    for match in re.finditer(r'(?m)^let ((?:SOURCE|UC)_\\w+) = prove\\s*\\(\\s*`([^`]*)`', source):\n        statements[match[1]] = match[2]\n\nissues, sources, exports, arities, graph = [], [], [], [], {}\nfor path in files:\n    source = path.read_text()\n    code = re.sub(r'\\(\\*[\\s\\S]*?\\*\\)', '', source)\n    module = path.stem[0].upper() + path.stem[1:]\n    opens = re.findall(r'(?m)^open (\\w+);;', code)\n    for opened in opens:\n        if opened not in modules:\n            issues.append([path.name, 'missing module source', opened])\n    have = modules[module].copy()\n    for opened in opens:\n        have |= modules.get(opened, set())\n    for name in set(re.findall(r'\\b(?:SOURCE|UC)_[A-Z0-9_]+\\b', code)) - have:\n        issues.append([path.name, 'missing direct theorem import', name, providers.get(name, [])])\n    try:\n        lexical(source)\n    except Exception:\n        issues.append([path.name, 'lexical delimiter/quote error'])\n    if any(ord(c) < 32 and c != '\\n' for c in source):\n        issues.append([path.name, 'unexpected control character'])\n    for bad in [r'\\bnew_axiom\\b', r'\\bmk_thm\\b', r'\\bCHEAT_TAC\\b',\n                r'\\bsource_checkFuel\\b', r'\\bsource_core\\b']:\n        if re.search(bad, code):\n            issues.append([path.name, 'forbidden shortcut', bad])\n    own = re.findall(r'(?m)^let ((?:SOURCE|UC)_[A-Z0-9_]+) = prove', code)\n    exports += own\n    for name, count, args in applications(source):\n        if name in statements:\n            bound = len(arity(statements[name]))\n            arities.append({'file': path.name, 'target': name, 'arguments': count,\n                            'leading_quantifiers': bound})\n            if count > bound:\n                issues.append([path.name, 'explicit arity exceeds quantifiers', name, count, bound])\n    sources.append({'path': str(path.relative_to(root)), 'sha256': sha(path),\n                    'text': source, 'exports': own, 'opens': opens})\n    graph[module] = [m for m in opens if m[0].lower() + m[1:] in names]\n\nseen, pending, order = set(), set(), []\ndef visit(module):\n    assert module not in pending, ('cycle', module)\n    if module in seen:\n        return\n    pending.add(module)\n    for dep in graph[module]:\n        visit(dep)\n    pending.remove(module)\n    seen.add(module)\n    order.append(module)\nfor module in graph:\n    visit(module)\n\nold = json.loads((logs / 'hol-parser-anyfuel-indexed-source-handoff-v1.json').read_text())\npreserved, count = [], 0\nfor entry in old['archives']:\n    archive = logs / entry['archive']\n    assert sha(archive) == entry['sha256']\n    data = json.loads(archive.read_text())\n    for row in data['sources']:\n        assert sha(root / row['path']) == row['sha256'], row['path']\n    count += len(data['sources'])\n    preserved.append({'path': str(archive.relative_to(root)), 'sha256': sha(archive),\n                      'source_count': len(data['sources']), 'all_live_sources_unchanged': True})\nassert count == 244\nnew_archive = logs / 'hol-parser-cached-fresh-chain-drafts-v1.json'\nassert sha(new_archive) == 'e7f9a39585ecacf921dfe0fb3076fe7d18ea9b63a906d3b0a44dd5ad6d3934c1'\nnew_prior = json.loads(new_archive.read_text())\nfor row in new_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(new_prior['sources'])\nassert count == 253\npreserved.append({'path': str(new_archive.relative_to(root)), 'sha256': sha(new_archive), 'source_count': 9, 'all_live_sources_unchanged': True})\nextra_archive = logs / 'hol-parser-cached-installer-guards-drafts-v1.json'\nassert sha(extra_archive) == 'c2c085c25eccb4bc0b0eaefee869757ff1bcbab0df144f70497a625cde51bb48'\nextra_prior = json.loads(extra_archive.read_text())\nfor row in extra_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(extra_prior['sources'])\nassert count == 263\npreserved.append({'path': str(extra_archive.relative_to(root)), 'sha256': sha(extra_archive), 'source_count': 10, 'all_live_sources_unchanged': True})\nmemo_archive = logs / 'hol-parser-cached-memo-depth-drafts-v1.json'\nassert sha(memo_archive) == '7b498a6e6fd1c8f6fe85006942a906598756b6c7a770488593df6273a487a402'\nmemo_prior = json.loads(memo_archive.read_text())\nfor row in memo_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(memo_prior['sources'])\nassert count == 268\npreserved.append({'path': str(memo_archive.relative_to(root)), 'sha256': sha(memo_archive), 'source_count': 5, 'all_live_sources_unchanged': True})\nfuel_archive = logs / 'hol-parser-fuel-monotonicity-drafts-v1.json'\nassert sha(fuel_archive) == '272d5c1a548af88b6dff0214b0fcefd40ba7861a1beb45dd895cc1100d562ae0'\nfuel_prior = json.loads(fuel_archive.read_text())\nfor row in fuel_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(fuel_prior['sources'])\nassert count == 278\npreserved.append({'path': str(fuel_archive.relative_to(root)), 'sha256': sha(fuel_archive), 'source_count': 10, 'all_live_sources_unchanged': True})\nbody_archive = logs / 'hol-parser-cached-bodies-production-drafts-v1.json'\nassert sha(body_archive) == 'ef41b4a77f1063ec778e1becee3fbb4f472108ce1b25440b2d617c1ddba02bc1'\nbody_prior=json.loads(body_archive.read_text())\nfor row in body_prior['sources']:\n    assert sha(root / row['path']) == row['sha256'], row['path']\ncount += len(body_prior['sources']);assert count==290\npreserved.append({'path':str(body_archive.relative_to(root)),'sha256':sha(body_archive),'source_count':12,'all_live_sources_unchanged':True})\nleaves_archive=logs/'hol-parser-cached-bulk-leaves-drafts-v1.json'\nassert sha(leaves_archive)=='94e17968ef7b818835089699be0b9dc2290a40da2ea92eecd6b80e1f3d5f42cc'\nleaves_prior=json.loads(leaves_archive.read_text())\nfor row in leaves_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(leaves_prior['sources']);assert count==293\npreserved.append({'path':str(leaves_archive.relative_to(root)),'sha256':sha(leaves_archive),'source_count':3,'all_live_sources_unchanged':True})\nloops_archive=logs/'hol-parser-cached-bulk-loops-drafts-v1.json'\nassert sha(loops_archive)=='72f5d5f755c931cc6ad53b44bf8977859bc27eed4528b67c717fe013d4542bca'\nloops_prior=json.loads(loops_archive.read_text())\nfor row in loops_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(loops_prior['sources']);assert count==295\npreserved.append({'path':str(loops_archive.relative_to(root)),'sha256':sha(loops_archive),'source_count':2,'all_live_sources_unchanged':True})\nspine_archive=logs/'hol-parser-spine-chained-drafts-v1.json'\nassert sha(spine_archive)=='6ef2fc651f71a050181d4f7e61cb2df3c88c3832d62c7b9f88fc3f2eb5a809b3'\nspine_prior=json.loads(spine_archive.read_text())\nfor row in spine_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(spine_prior['sources']);assert count==297\npreserved.append({'path':str(spine_archive.relative_to(root)),'sha256':sha(spine_archive),'source_count':2,'all_live_sources_unchanged':True})\nbinder_archive=logs/'hol-parser-binder-chained-drafts-v1.json'\nassert sha(binder_archive)=='222880587212065a8324577f4970205a377940bcbec8eea630484932d083e687'\nbinder_prior=json.loads(binder_archive.read_text())\nfor row in binder_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(binder_prior['sources']);assert count==299\npreserved.append({'path':str(binder_archive.relative_to(root)),'sha256':sha(binder_archive),'source_count':2,'all_live_sources_unchanged':True})\ninference_archive=logs/'hol-parser-cached-inference-drafts-v1.json'\nassert sha(inference_archive)=='004da1fb5c2f2dd38f4d856cccd48f008c47155bcfaed507684e855549ff3ea6'\ninference_prior=json.loads(inference_archive.read_text())\nfor row in inference_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(inference_prior['sources']);assert count==300\npreserved.append({'path':str(inference_archive.relative_to(root)),'sha256':sha(inference_archive),'source_count':1,'all_live_sources_unchanged':True})\nwhnf_archive=logs/'hol-parser-cached-whnf-drafts-v1.json'\nassert sha(whnf_archive)=='a1e36d7e9e72cd2e3c12021eebaf58273607b3fba2f310021845f15acc8c30f0'\nwhnf_prior=json.loads(whnf_archive.read_text())\nfor row in whnf_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(whnf_prior['sources']);assert count==302\npreserved.append({'path':str(whnf_archive.relative_to(root)),'sha256':sha(whnf_archive),'source_count':2,'all_live_sources_unchanged':True})\ninst_archive=logs/'hol-parser-cached-inst-beta-drafts-v1.json'\nassert sha(inst_archive)=='749840c32a875e37e23342a0cc2dc87807fba5fbd80cc903c52b5c511e426f5f'\ninst_prior=json.loads(inst_archive.read_text())\nfor row in inst_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(inst_prior['sources']);assert count==304\npreserved.append({'path':str(inst_archive.relative_to(root)),'sha256':sha(inst_archive),'source_count':2,'all_live_sources_unchanged':True})\nbeta_archive=logs/'hol-parser-beta-core-drafts-v1.json'\nassert sha(beta_archive)=='6be8143d8c8c63cc5127b3861f20d768d4174e9d2c7cbb36b3acf0a0fa144720'\nbeta_prior=json.loads(beta_archive.read_text())\nfor row in beta_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(beta_prior['sources']);assert count==305\npreserved.append({'path':str(beta_archive.relative_to(root)),'sha256':sha(beta_archive),'source_count':1,'all_live_sources_unchanged':True})\nprojection_archive=logs/'hol-parser-cached-projection-iota-drafts-v1.json'\nassert sha(projection_archive)=='9eeb36a9d7884fc8a7e5fb0b54d39fb0365b9b02c993174ea8b6390e78791436'\nprojection_prior=json.loads(projection_archive.read_text())\nfor row in projection_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(projection_prior['sources']);assert count==308\npreserved.append({'path':str(projection_archive.relative_to(root)),'sha256':sha(projection_archive),'source_count':3,'all_live_sources_unchanged':True})\nfire_archive=logs/'hol-parser-cached-iota-fire-drafts-v1.json'\nassert sha(fire_archive)=='c2b72764123d969db63ccb51cad4627658b9e6e02483d8824a4202805a6e9763'\nfire_prior=json.loads(fire_archive.read_text())\nfor row in fire_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(fire_prior['sources']);assert count==311\npreserved.append({'path':str(fire_archive.relative_to(root)),'sha256':sha(fire_archive),'source_count':3,'all_live_sources_unchanged':True})\nmajor_archive=logs/'hol-parser-cached-major-iota-drafts-v1.json'\nassert sha(major_archive)=='07a4c95447f3fd49e9afd68880d7ff54e007f1d0b2b98f737ae436472c2b4a5c'\nmajor_prior=json.loads(major_archive.read_text())\nfor row in major_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(major_prior['sources']);assert count==315\npreserved.append({'path':str(major_archive.relative_to(root)),'sha256':sha(major_archive),'source_count':4,'all_live_sources_unchanged':True})\ncore_archive=logs/'hol-parser-cached-core-loop-drafts-v1.json'\nassert sha(core_archive)=='e4a014e8af244153281b8fdb0b78d05818d81654bf44c48201d4ecb04a5279ad'\ncore_prior=json.loads(core_archive.read_text())\nfor row in core_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(core_prior['sources']);assert count==317\npreserved.append({'path':str(core_archive.relative_to(root)),'sha256':sha(core_archive),'source_count':2,'all_live_sources_unchanged':True})\nequality_archive=logs/'hol-parser-cached-equality-dispatch-drafts-v1.json'\nassert sha(equality_archive)=='abc242523c50e5af8c9069415b3cd1eb0e68191d4b30db32a8695d03af817b0e'\nequality_prior=json.loads(equality_archive.read_text())\nfor row in equality_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(equality_prior['sources']);assert count==320\npreserved.append({'path':str(equality_archive.relative_to(root)),'sha256':sha(equality_archive),'source_count':3,'all_live_sources_unchanged':True})\nloops_archive=logs/'hol-parser-cached-delta-loops-drafts-v1.json'\nassert sha(loops_archive)=='9eb0e3cdccbd66d44538ff2834492614d45b95a004e1b70fc831f50843f013f4'\nloops_prior=json.loads(loops_archive.read_text())\nfor row in loops_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(loops_prior['sources']);assert count==321\npreserved.append({'path':str(loops_archive.relative_to(root)),'sha256':sha(loops_archive),'source_count':1,'all_live_sources_unchanged':True})\neta_archive=logs/'hol-parser-cached-eta-equality-drafts-v1.json'\nassert sha(eta_archive)=='15ef80b11d53400a2ab301dd1af246501b80ce3b7fce9814b999967127e2528f'\neta_prior=json.loads(eta_archive.read_text())\nfor row in eta_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(eta_prior['sources']);assert count==323\npreserved.append({'path':str(eta_archive.relative_to(root)),'sha256':sha(eta_archive),'source_count':2,'all_live_sources_unchanged':True})\nprop_archive=logs/'hol-parser-cached-proposition-equality-drafts-v1.json'\nassert sha(prop_archive)=='07bcc925874ba016c0103071b14dcc8f4659f08fb5019fa0fc4bd0d27609d597'\nprop_prior=json.loads(prop_archive.read_text())\nfor row in prop_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(prop_prior['sources']);assert count==325\npreserved.append({'path':str(prop_archive.relative_to(root)),'sha256':sha(prop_archive),'source_count':2,'all_live_sources_unchanged':True})\nknot_archive=logs/'hol-parser-actual-cached-knot-drafts-v1.json'\nassert sha(knot_archive)=='9f856a06d66cf64487928fc894a4382f3f2d72101fc3cc21dbdb923582327650'\nknot_prior=json.loads(knot_archive.read_text())\nfor row in knot_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(knot_prior['sources']);assert count==327\npreserved.append({'path':str(knot_archive.relative_to(root)),'sha256':sha(knot_archive),'source_count':2,'all_live_sources_unchanged':True})\npending_archive=logs/'hol-parser-actual-cached-pending-drafts-v1.json'\nassert sha(pending_archive)=='91d1d5ae48e1fe92834e40457ff7a16247b6890555b49e107b718fbb20c082db'\npending_prior=json.loads(pending_archive.read_text())\nfor row in pending_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(pending_prior['sources']);assert count==329\npreserved.append({'path':str(pending_archive.relative_to(root)),'sha256':sha(pending_archive),'source_count':2,'all_live_sources_unchanged':True})\ndecl_archive=logs/'hol-parser-actual-cached-decl-common-drafts-v1.json'\nassert sha(decl_archive)=='3d13daf98db49bec3f3e0c275dda8a849cf186924f8c17265711e3873443fd54'\ndecl_prior=json.loads(decl_archive.read_text())\nfor row in decl_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(decl_prior['sources']);assert count==331\npreserved.append({'path':str(decl_archive.relative_to(root)),'sha256':sha(decl_archive),'source_count':2,'all_live_sources_unchanged':True})\nbasis_archive=logs/'hol-parser-actual-cached-basis-quotient-drafts-v1.json'\nassert sha(basis_archive)=='769ac02e6a4c10a113713a0f4ca7da05253e0fdcdff4f7acd355eabcf5229859'\nbasis_prior=json.loads(basis_archive.read_text())\nfor row in basis_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(basis_prior['sources']);assert count==332\npreserved.append({'path':str(basis_archive.relative_to(root)),'sha256':sha(basis_archive),'source_count':1,'all_live_sources_unchanged':True})\nreduce_archive=logs/'hol-parser-actual-cached-reduce-drafts-v1.json'\nassert sha(reduce_archive)=='9afcbce853a2cd309043cd2d041654eb34ed6425af27a415c0835aee6a85e2b4'\nreduce_prior=json.loads(reduce_archive.read_text())\nfor row in reduce_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(reduce_prior['sources']);assert count==333\npreserved.append({'path':str(reduce_archive.relative_to(root)),'sha256':sha(reduce_archive),'source_count':1,'all_live_sources_unchanged':True})\nnat_archive=logs/'hol-parser-actual-cached-nat-equations-drafts-v1.json'\nassert sha(nat_archive)=='fd5c7d6fd87435dc4396945c852a3d21728bd3dea887f264bae5de182558ffae'\nnat_prior=json.loads(nat_archive.read_text())\nfor row in nat_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(nat_prior['sources']);assert count==334\npreserved.append({'path':str(nat_archive.relative_to(root)),'sha256':sha(nat_archive),'source_count':1,'all_live_sources_unchanged':True})\nwf_archive=logs/'hol-parser-actual-cached-wf-types-drafts-v1.json'\nassert sha(wf_archive)=='1e6945a735cca571b94a3fd04780cb0a13ad21ec93bd9c3b2302f139574e18ef'\nwf_prior=json.loads(wf_archive.read_text())\nfor row in wf_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(wf_prior['sources']);assert count==335\npreserved.append({'path':str(wf_archive.relative_to(root)),'sha256':sha(wf_archive),'source_count':1,'all_live_sources_unchanged':True})\ncerts_archive=logs/'hol-parser-actual-cached-wf-certificates-drafts-v1.json'\nassert sha(certs_archive)=='189075a3b3031977b3e62dae11b74661e2961e90aa4907a9a1b83ed0fe62b6ae'\ncerts_prior=json.loads(certs_archive.read_text())\nfor row in certs_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(certs_prior['sources']);assert count==336\npreserved.append({'path':str(certs_archive.relative_to(root)),'sha256':sha(certs_archive),'source_count':1,'all_live_sources_unchanged':True})\nvariants_archive=logs/'hol-parser-actual-cached-wf-variants-drafts-v1.json'\nassert sha(variants_archive)=='699902e23d989bc4338763a0aaf61d0f37d8f3e8dbd36d4c7c85bdbbbd9521bd'\nvariants_prior=json.loads(variants_archive.read_text())\nfor row in variants_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(variants_prior['sources']);assert count==337\npreserved.append({'path':str(variants_archive.relative_to(root)),'sha256':sha(variants_archive),'source_count':1,'all_live_sources_unchanged':True})\nnative_archive=logs/'hol-parser-actual-cached-native-definition-drafts-v1.json'\nassert sha(native_archive)=='11557c83e8edd5eead4810bdb8126dfd0006477976e717a6816cbcf7235cc255'\nnative_prior=json.loads(native_archive.read_text())\nfor row in native_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(native_prior['sources']);assert count==338\npreserved.append({'path':str(native_archive.relative_to(root)),'sha256':sha(native_archive),'source_count':1,'all_live_sources_unchanged':True})\nblock_ops_archive=logs/'hol-parser-actual-cached-block-operations-drafts-v1.json'\nassert sha(block_ops_archive)=='588869eab20db7c6a15613ab68b42aa4db1ca3338529a3adb33444499d044bd2'\nblock_ops_prior=json.loads(block_ops_archive.read_text())\nfor row in block_ops_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(block_ops_prior['sources']);assert count==340\npreserved.append({'path':str(block_ops_archive.relative_to(root)),'sha256':sha(block_ops_archive),'source_count':2,'all_live_sources_unchanged':True})\nformer_archive=logs/'hol-parser-actual-cached-block-former-drafts-v1.json'\nassert sha(former_archive)=='dd30c26cd4afaa6044f71b0ead8d1536c0cbf068cf23a0adcc4267e9d9efc344'\nformer_prior=json.loads(former_archive.read_text())\nfor row in former_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(former_prior['sources']);assert count==341\npreserved.append({'path':str(former_archive.relative_to(root)),'sha256':sha(former_archive),'source_count':1,'all_live_sources_unchanged':True})\nbatch_archive=logs/'hol-parser-actual-cached-former-batch-drafts-v1.json'\nassert sha(batch_archive)=='bf03bf94e627e10f78397ab386168378a6c26103f12ea0e95a1a3efbe96a4171'\nbatch_prior=json.loads(batch_archive.read_text())\nfor row in batch_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(batch_prior['sources']);assert count==342\npreserved.append({'path':str(batch_archive.relative_to(root)),'sha256':sha(batch_archive),'source_count':1,'all_live_sources_unchanged':True})\ninstall_archive=logs/'hol-parser-actual-cached-former-install-drafts-v1.json'\nassert sha(install_archive)=='88b5311231557119d1d48b73495284c41ad1372668146719b1cfaafcc710bbee'\ninstall_prior=json.loads(install_archive.read_text())\nfor row in install_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(install_prior['sources']);assert count==343\npreserved.append({'path':str(install_archive.relative_to(root)),'sha256':sha(install_archive),'source_count':1,'all_live_sources_unchanged':True})\nfields_archive=logs/'hol-parser-actual-cached-field-sorts-drafts-v1.json'\nassert sha(fields_archive)=='e063e3dc1cb97927068ac80c9a2736c171d89cb0ac8ff67f6e1ea1726ffbb6b5'\nfields_prior=json.loads(fields_archive.read_text())\nfor row in fields_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(fields_prior['sources']);assert count==344\npreserved.append({'path':str(fields_archive.relative_to(root)),'sha256':sha(fields_archive),'source_count':1,'all_live_sources_unchanged':True})\nctor_archive=logs/'hol-parser-actual-cached-constructor-drafts-v1.json'\nassert sha(ctor_archive)=='de5a3b341b38bd4ef28afb9e0be60a33757899b384d9fe00e37acc1e8f9accf2'\nctor_prior=json.loads(ctor_archive.read_text())\nfor row in ctor_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(ctor_prior['sources']);assert count==345\npreserved.append({'path':str(ctor_archive.relative_to(root)),'sha256':sha(ctor_archive),'source_count':1,'all_live_sources_unchanged':True})\nprefix_archive=logs/'hol-parser-actual-cached-block-prefix-drafts-v1.json'\nassert sha(prefix_archive)=='a1cdc387e07d5ab7f5c4ef239ffbab1460b1a949ffd30a2e28fe0433e86b25ca'\nprefix_prior=json.loads(prefix_archive.read_text())\nfor row in prefix_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(prefix_prior['sources']);assert count==346\npreserved.append({'path':str(prefix_archive.relative_to(root)),'sha256':sha(prefix_archive),'source_count':1,'all_live_sources_unchanged':True})\nclasses_archive=logs/'hol-parser-actual-cached-classes-drafts-v1.json'\nassert sha(classes_archive)=='c24174239f426eac1194a32608697eefb1ef28d50f860d879f53581535c51c61'\nclasses_prior=json.loads(classes_archive.read_text())\nfor row in classes_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(classes_prior['sources']);assert count==347\npreserved.append({'path':str(classes_archive.relative_to(root)),'sha256':sha(classes_archive),'source_count':1,'all_live_sources_unchanged':True})\nindex_archive=logs/'hol-parser-actual-cached-index-sorts-drafts-v1.json'\nassert sha(index_archive)=='15bcbca9cf8302544d54faed24616e526228a3c2a32a2e45ba225b9b7558690c'\nindex_prior=json.loads(index_archive.read_text())\nfor row in index_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(index_prior['sources']);assert count==348\npreserved.append({'path':str(index_archive.relative_to(root)),'sha256':sha(index_archive),'source_count':1,'all_live_sources_unchanged':True})\nnest_archive=logs/'hol-parser-actual-cached-nest-machine-drafts-v1.json'\nassert sha(nest_archive)=='efe43ff4fc2aff927266aafeaf5a08e9c74f11b966c7674170e2698e54e71fe8'\nnest_prior=json.loads(nest_archive.read_text())\nfor row in nest_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(nest_prior['sources']);assert count==349\npreserved.append({'path':str(nest_archive.relative_to(root)),'sha256':sha(nest_archive),'source_count':1,'all_live_sources_unchanged':True})\nmono_archive=logs/'hol-parser-actual-nest-core-monotone-drafts-v1.json'\nassert sha(mono_archive)=='f6101b5bedf9543c57b925309fb92f480a82fb306cc37cfa7302588468208366'\nmono_prior=json.loads(mono_archive.read_text())\nfor row in mono_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(mono_prior['sources']);assert count==350\npreserved.append({'path':str(mono_archive.relative_to(root)),'sha256':sha(mono_archive),'source_count':1,'all_live_sources_unchanged':True})\nfield_archive=logs/'hol-parser-actual-cached-nest-fields-drafts-v1.json'\nassert sha(field_archive)=='0fc258502f27535fe8edaed1bf4b486a649ef10450d8c0a1204bc2912d93c0e7'\nfield_prior=json.loads(field_archive.read_text())\nfor row in field_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(field_prior['sources']);assert count==351\npreserved.append({'path':str(field_archive.relative_to(root)),'sha256':sha(field_archive),'source_count':1,'all_live_sources_unchanged':True})\nctor_archive=logs/'hol-parser-actual-cached-nest-constructors-drafts-v1.json'\nassert sha(ctor_archive)=='f5037b76989ad35ba706436fd75fe59dfe82c561be4c3d45cd6a0c7131b79b02'\nctor_prior=json.loads(ctor_archive.read_text())\nfor row in ctor_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(ctor_prior['sources']);assert count==352\npreserved.append({'path':str(ctor_archive.relative_to(root)),'sha256':sha(ctor_archive),'source_count':1,'all_live_sources_unchanged':True})\ncont_archive=logs/'hol-parser-actual-cached-nest-containers-drafts-v1.json'\nassert sha(cont_archive)=='1b262212f1a862b45d8763a2963572afa86219b6af2b698c4b832b6187ac83d8'\ncont_prior=json.loads(cont_archive.read_text())\nfor row in cont_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(cont_prior['sources']);assert count==353\npreserved.append({'path':str(cont_archive.relative_to(root)),'sha256':sha(cont_archive),'source_count':1,'all_live_sources_unchanged':True})\nwalk_archive=logs/'hol-parser-actual-cached-nest-walk-drafts-v1.json'\nassert sha(walk_archive)=='5a7879df4b9327d31a2dcfd91a80dd82dc09a0688f54f7c8bc8c8b9951ed2ea9'\nwalk_prior=json.loads(walk_archive.read_text())\nfor row in walk_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(walk_prior['sources']);assert count==354\npreserved.append({'path':str(walk_archive.relative_to(root)),'sha256':sha(walk_archive),'source_count':1,'all_live_sources_unchanged':True})\nroots_archive=logs/'hol-parser-actual-cached-nest-roots-drafts-v1.json'\nassert sha(roots_archive)=='a1debbc6eedd934fbb014afcef9aaa53e56e6caee0835c9860b0ae8653ae14de'\nroots_prior=json.loads(roots_archive.read_text())\nfor row in roots_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(roots_prior['sources']);assert count==355\npreserved.append({'path':str(roots_archive.relative_to(root)),'sha256':sha(roots_archive),'source_count':1,'all_live_sources_unchanged':True})\nsorts_archive=logs/'hol-parser-actual-cached-abs-sorts-drafts-v1.json'\nassert sha(sorts_archive)=='0eab7506dfd900a7130e20b352cdff64ef79da4f34a37127ef7b9baf6d954fda'\nsorts_prior=json.loads(sorts_archive.read_text())\nfor row in sorts_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(sorts_prior['sources']);assert count==356\npreserved.append({'path':str(sorts_archive.relative_to(root)),'sha256':sha(sorts_archive),'source_count':1,'all_live_sources_unchanged':True})\npos_archive=logs/'hol-parser-actual-cached-block-positivity-drafts-v1.json'\nassert sha(pos_archive)=='429115ed05ab8ec9587efb9df349da0b04edfe79436102bbbd75387d570f6fa8'\npos_prior=json.loads(pos_archive.read_text())\nfor row in pos_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(pos_prior['sources']);assert count==357\npreserved.append({'path':str(pos_archive.relative_to(root)),'sha256':sha(pos_archive),'source_count':1,'all_live_sources_unchanged':True})\npass_archive=logs/'hol-parser-actual-cached-block-pass-drafts-v1.json'\nassert sha(pass_archive)=='fcb34ec1000b9bee93c4a91ff9e3ea694d40e16b80380f1c2b421174cd4f0c36'\npass_prior=json.loads(pass_archive.read_text())\nfor row in pass_prior['sources']:\n    assert sha(root/row['path'])==row['sha256'],row['path']\ncount+=len(pass_prior['sources']);assert count==358\npreserved.append({'path':str(pass_archive.relative_to(root)),'sha256':sha(pass_archive),'source_count':1,'all_live_sources_unchanged':True})\nreport = {\n    'status': 'UNCOMPILED / UNSEALED: source audit only. No HOL term parsing, OCaml type check, tactics or kernel replay.',\n    'source_count': len(files), 'planned_export_count': len(exports), 'issues': issues,\n    'explicit_arity_checks': arities, 'load_order': order, 'sources': sources,\n    'preserved_358_sources': preserved,\n    'audit_script': {'path': str(Path(__file__)), 'sha256': sha(Path(__file__)), 'text': Path(__file__).read_text()},\n    'lexical_arity_helpers': {'path': str(audit_source), 'sha256': sha(audit_source),\n        'functions': ast.unparse(ast.Module(body=[x for x in tree.body if isinstance(x, ast.FunctionDef)\n            and x.name in ['arity', 'applications', 'lexical']], type_ignores=[]))},\n}\nPath('/tmp/conleche-actual-tail-entry-source-audit.json').write_text(json.dumps(report, indent=2) + '\\n')\nprint(json.dumps({'source_count': len(files), 'planned_exports': len(exports),\n    'issues': issues, 'explicit_arities': len(arities), 'preserved_sources': count}, indent=2))\nassert not issues\n"
+  },
+  "lexical_arity_helpers": {
+    "path": "/tmp/conleche-audit-anyfuel-block.py",
+    "sha256": "15f6f863ac09fff06a056dac778159b5b2e6efb67283c6352508fae6f89012ba",
+    "functions": "def arity(s):\n    ns = []\n    while s.lstrip().startswith('!'):\n        a, s = s.lstrip()[1:].split('.', 1)\n        ns += a.split(':')[0].split()\n    return ns\n\ndef applications(s):\n    for m in re.finditer('\\\\b(I?SPECL)\\\\s*\\\\[', s):\n        a = m.end() - 1\n        i = a + 1\n        depth = 1\n        quote = string = False\n        seps = 0\n        while i < len(s):\n            c = s[i]\n            if c == '`' and (not string):\n                quote = not quote\n            elif c == '\"' and (not quote) and (i == 0 or s[i - 1] != '\\\\'):\n                string = not string\n            elif not quote and (not string):\n                if c == '[':\n                    depth += 1\n                elif c == ']':\n                    depth -= 1\n                    if depth == 0:\n                        break\n                elif c == ';' and depth == 1:\n                    seps += 1\n            i += 1\n        assert depth == 0\n        target = re.match('\\\\s*(?:[A-Za-z0-9_]+\\\\.)?(SOURCE_[A-Z0-9_]+)', s[i + 1:])\n        if target:\n            yield (target[1], seps + 1, s[a + 1:i])\n\ndef lexical(t):\n    stack = []\n    i = 0\n    state = 'code'\n    comment = 0\n    while i < len(t):\n        c = t[i]\n        pair = t[i:i + 2]\n        if state == 'comment':\n            if pair == '(*':\n                comment += 1\n                i += 2\n                continue\n            if pair == '*)':\n                comment -= 1\n                i += 2\n                state = 'code' if comment == 0 else 'comment'\n                continue\n        elif state == 'quote':\n            if c == '`':\n                state = 'code'\n        elif state == 'string':\n            if c == '\\\\':\n                i += 2\n                continue\n            if c == '\"':\n                state = 'code'\n        else:\n            if pair == '(*':\n                state = 'comment'\n                comment = 1\n                i += 2\n                continue\n            if c == '`':\n                state = 'quote'\n            elif c == '\"':\n                state = 'string'\n            elif c in '([{':\n                stack.append(c)\n            elif c in ')]}':\n                assert stack and stack.pop() == '({['[')}]'.index(c)]\n        i += 1\n    assert state == 'code' and (not stack)"
+  },
+  "created_utc": "2026-12-02T16:46:11.694108+00:00",
+  "upstream_anchors": [
+    {
+      "path": "upstream-con-leche/ConLeche/Cached/CheckerC.lean",
+      "sha256": "25e68e1193c43412b549721bd8a510e295e0e31cd3db7f80e19bcac1a2a32e13",
+      "agua_vendor_path": "upstream-con-agua/vendor/con-leche/ConLeche/Cached/CheckerC.lean",
+      "agua_vendor_sha256": "25e68e1193c43412b549721bd8a510e295e0e31cd3db7f80e19bcac1a2a32e13",
+      "agua_vendor_byte_identical": true,
+      "agua_vendor_diff": "",
+      "excerpts": [
+        {
+          "first_line": 150,
+          "last_line": 173,
+          "text": "records read `fe\u2082`).  A push onto `fe\u2082` while it is alive would copy the\nwhole bucket array, once per inductive block, so the rule-less\nrecursors are an overlay sharing the index (`shadowOpsC`'s `ruleEnv`,\n`classFeROvl`), the stored recursors' records are built before the\nfirst push (`blockRecInfosTF`), and the pass record is taken apart up\nfront, so the index is unique at every push. -/\ndef checkBlockTailS (block : List ConstantInfo) (q : BlockPass FEnv) :\n    CheckCM FEnv :=\n  match q with\n  | \u27e8env\u2081, cvTas, p, ctorsAs, sortsss, kinds, _nfs, params, rd, cls, tbl\u27e9 => do\n  let _isorts \u2190 checkBlockIdxSortsF (sharedOpsC mode env\u2081) env\u2081 p.toBlockShape\n    (p.members.zip cvTas)\n  let fe\u2082 := consBlockCtorsF p.nP ctorsAs env\u2081\n  flushC\n  let out \u2190 genRecCheck (shadowOpsC mode) fe\u2082 p.toBlockShape\n    (blockNestedBit p.toBlockShape kinds) params tbl.toList rd cls cvTas block\n  let recs := blockRecInfosTF fe\u2082.find? p.toBlockShape 0 out\n  checkBlockTablesF (m := CheckCM) structWalkersC p.toBlockShape\n    (p.members.zip (ctorsAs.zip sortsss)) (FEnv.pushAll recs fe\u2082)\n\n/-- **`checkBlock` through the index**: the k-ary\nmirror, at any number of members. -/\ndef checkBlockKS (fe : FEnv) (block : List ConstantInfo) (p\u2080 : BlockParts) :\n    CheckCM FEnv := do\n"
+        }
+      ]
+    },
+    {
+      "path": "upstream-con-leche/ConLeche/Kernel/Inductives/BlockInstallF.lean",
+      "sha256": "0de6cd54af8e1faecaf143d5674ae9e72f87197c05729cde7515af625d5de736",
+      "agua_vendor_path": "upstream-con-agua/vendor/con-leche/ConLeche/Kernel/Inductives/BlockInstallF.lean",
+      "agua_vendor_sha256": "0de6cd54af8e1faecaf143d5674ae9e72f87197c05729cde7515af625d5de736",
+      "agua_vendor_byte_identical": true,
+      "agua_vendor_diff": "",
+      "excerpts": [
+        {
+          "first_line": 120,
+          "last_line": 126,
+          "text": "    pure (isorts :: rest)\n\n/-- `consBlockCtors` through the index. -/\ndef consBlockCtorsF (nP : Nat) : List (List (ConstantVal \u00d7 Nat)) \u2192 FEnv \u2192 FEnv\n  | [], fe => fe\n  | ctorsA :: rest, fe => consBlockCtorsF nP rest (consSumCtorsF nP ctorsA fe)\n\n"
+        }
+      ]
+    },
+    {
+      "path": "upstream-con-leche/ConLeche/Kernel/Inductives/SumInstallF.lean",
+      "sha256": "a3f6fdaac5a03a20d6a8e6ff3b76a674c6ed61dfba732c3e50414919f422c352",
+      "agua_vendor_path": "upstream-con-agua/vendor/con-leche/ConLeche/Kernel/Inductives/SumInstallF.lean",
+      "agua_vendor_sha256": "a3f6fdaac5a03a20d6a8e6ff3b76a674c6ed61dfba732c3e50414919f422c352",
+      "agua_vendor_byte_identical": true,
+      "agua_vendor_diff": "",
+      "excerpts": [
+        {
+          "first_line": 114,
+          "last_line": 121,
+          "text": "    pure ((cvCa, c.2) :: rest, sorts :: srest)\n\n/-- `consSumCtors` through the index. -/\ndef consSumCtorsF (nP : Nat) : List (ConstantVal \u00d7 Nat) \u2192 FEnv \u2192 FEnv\n  | [], fe => fe\n  | c :: cs, fe => consSumCtorsF nP cs (fe.push (.ctorInfo c.1 nP c.2))\n\nend Mirrors\n"
+        }
+      ]
+    },
+    {
+      "path": "upstream-con-leche/ConLeche/Verify/Cached/BlockRunC.lean",
+      "sha256": "6582093ea7e94224f44403f4a2840e4954206b420423e42edc2ffc632e44991a",
+      "agua_vendor_path": "upstream-con-agua/vendor/con-leche/ConLeche/Verify/Cached/BlockRunC.lean",
+      "agua_vendor_sha256": "6582093ea7e94224f44403f4a2840e4954206b420423e42edc2ffc632e44991a",
+      "agua_vendor_byte_identical": true,
+      "agua_vendor_diff": "",
+      "excerpts": [
+        {
+          "first_line": 111,
+          "last_line": 127,
+          "text": "    \u2200 l : List (MemberShape \u00d7 ConstantVal),\n      checkBlockIdxSortsF ops (mkFEnv env) p l = checkBlockIdxSorts ops env p l\n  | [] => rfl\n  | (ms, cvTa) :: rest => by\n    simp only [checkBlockIdxSortsF, checkBlockIdxSorts, checkStructFieldSortsIF_eq,\n      checkBlockIdxSortsF_eqC env p rest]\n\nend Mirrors\n\ntheorem consBlockCtorsF_mkFEnv (nP : Nat) :\n    \u2200 (ctorsAs : List (List (ConstantVal \u00d7 Nat))) (env : Env),\n      consBlockCtorsF nP ctorsAs (mkFEnv env) = mkFEnv (consBlockCtors nP ctorsAs env)\n  | [], _ => rfl\n  | ctorsA :: rest, env => by\n    simp only [consBlockCtorsF, consBlockCtors, consSumCtorsF_mkFEnv]\n    exact consBlockCtorsF_mkFEnv nP rest _\n\n"
+        }
+      ]
+    }
+  ],
+  "direct_source_dependencies": {
+    "Con_leche": {
+      "path": "hol-light/con_leche.ml",
+      "sha256": "b9cd76866cb87125cc2963cae26b5365e8829ddc354e8705e63b73fb490e6258"
+    },
+    "Source_actual_cached_block_pass": {
+      "path": "hol-light/source_actual_cached_block_pass.ml",
+      "sha256": "ef58531bf7791f6c4a07b4d0725d46fc3df08522cd43a42a3212ac97508369a8"
+    },
+    "Source_actual_cached_block_prefix": {
+      "path": "hol-light/source_actual_cached_block_prefix.ml",
+      "sha256": "8f4757a1594f1340d0e10e6c51e6ced0b8aee62d8e905e768479fbf9296b05fb"
+    },
+    "Source_actual_cached_constructor": {
+      "path": "hol-light/source_actual_cached_constructor.ml",
+      "sha256": "6e624368a90276bc17ad05df78024b7adb366332338fb17939856668a9edf467"
+    },
+    "Source_actual_cached_classes": {
+      "path": "hol-light/source_actual_cached_classes.ml",
+      "sha256": "f1a041c19bf4c1ac235ad77df3b551959c3c51854bd9b260ebc1d7000dd5572b"
+    },
+    "Source_actual_cached_block_positivity": {
+      "path": "hol-light/source_actual_cached_block_positivity.ml",
+      "sha256": "e620e7fdee50ec5dc622495e52328a891cca54b33e4b9b60b615ddc1c1037e89"
+    },
+    "Source_actual_cached_nest_roots": {
+      "path": "hol-light/source_actual_cached_nest_roots.ml",
+      "sha256": "4364971456560de77c7e1a391dc957e1ede2f372bbf802b84c8289b864f6a7a8"
+    },
+    "Source_actual_cached_former_batch": {
+      "path": "hol-light/source_actual_cached_former_batch.ml",
+      "sha256": "e8318f27b44673162064dbb6e87ea840b5f63433dc193683bab11052870e822a"
+    },
+    "Source_actual_cached_index_sorts": {
+      "path": "hol-light/source_actual_cached_index_sorts.ml",
+      "sha256": "4efc4c15a543034beec262bb8c02c1cb1f7835a648359798728d0ef0ac1371b0"
+    },
+    "Source_cached_calls": {
+      "path": "hol-light/source_cached_calls.ml",
+      "sha256": "758855de474624d29c5c85776d113e2d5a0fc444885dd3826ca6a317dad4d704"
+    },
+    "Source_cached_control": {
+      "path": "hol-light/source_cached_control.ml",
+      "sha256": "6e91df0be3284bb0a1094cc6d84339d916c0b5e6c156531884ad7a33eb7ded17"
+    },
+    "Source_cached_invariant": {
+      "path": "hol-light/source_cached_invariant.ml",
+      "sha256": "d9bbe4d75df05589d29bfdbff2a7d072e99860b7d3720556afa4fdc590fa6268"
+    },
+    "Source_fuel_run_composition": {
+      "path": "hol-light/source_fuel_run_composition.ml",
+      "sha256": "f92c53c26bc22d0e6b8482787b99e01f9d06a8df05c431b66351ee9eec3205d1"
+    },
+    "Source_fueled_scopes": {
+      "path": "hol-light/source_fueled_scopes.ml",
+      "sha256": "00710baa7601388466683d7c2c7621d249a7e24f406dbafd474c506b4325bd9e"
+    },
+    "Source_indexed_env": {
+      "path": "hol-light/source_indexed_env.ml",
+      "sha256": "5d2ce016edfb14312141f43ea6e4390fb2fc5b52926a5f1ea3fa495a8f1a84fe"
+    },
+    "Source_indexed_lookup_v2": {
+      "path": "hol-light/source_indexed_lookup_v2.ml",
+      "sha256": "3ff846bc70668165f1e8657387e7c2a91b5f2a5e288af7042918618003644a4f"
+    },
+    "Source_block_pass": {
+      "path": "hol-light/source_block_pass.ml",
+      "sha256": "bf5f3f0cf869a8cc89d0a26c1ee4c24ce2d9e6de82958ecb3cb33bbe29dad0c3"
+    },
+    "Source_block_pass_records": {
+      "path": "hol-light/source_block_pass_records.ml",
+      "sha256": "90922c21aa8b4c6486a7881f93d67336be79186a1346fbda58306deb06091e72"
+    },
+    "Source_block_metadata": {
+      "path": "hol-light/source_block_metadata.ml",
+      "sha256": "df329738b4a72ac642633fa6281984c09ac2f8560fe181c7c5a1e7733ead3494"
+    },
+    "Source_block_level_lists": {
+      "path": "hol-light/source_block_level_lists.ml",
+      "sha256": "390d996d84135495167096f488f6e1f6d33e0b8e751cad254737952d2328e2ee"
+    },
+    "Source_block_decl_scope": {
+      "path": "hol-light/source_block_decl_scope.ml",
+      "sha256": "4b61582f5c0bbfb56b81fc1b8cdc2ea262b9995868501c90cab3775559829390"
+    },
+    "Source_block_iota_scopes": {
+      "path": "hol-light/source_block_iota_scopes.ml",
+      "sha256": "677b08ab4586f577bd4573a86e3a6271566467a773a9481a1bc53d7cfa9a89f2"
+    },
+    "Source_block_retention": {
+      "path": "hol-light/source_block_retention.ml",
+      "sha256": "c526b3191f12cf66ee2eb22b82920094b47cd2330f598d542a1d89d5d6bf16b1"
+    },
+    "Source_table_records": {
+      "path": "hol-light/source_table_records.ml",
+      "sha256": "fb5d87f3d3d84df331653bffc2257d07e68e0c2856f022b49387e609362e5f79"
+    },
+    "Source_table_flatten": {
+      "path": "hol-light/source_table_flatten.ml",
+      "sha256": "acc360b53ad01ff98e4d2538a1030c120f9d4df7fd05683ed4e232b071c9956e"
+    },
+    "Source_full_dispatch": {
+      "path": "hol-light/source_full_dispatch.ml",
+      "sha256": "303d01b4af7f48e1a6cde2d371eaedabb5c030f3f775f36c71f36a72da04f612"
+    },
+    "Source_projection_frames": {
+      "path": "hol-light/source_projection_frames.ml",
+      "sha256": "0a4810e704056bac0f9925ff02454050b3e93fa0dded0636dd63e6d6c7302d21"
+    },
+    "Source_inference": {
+      "path": "hol-light/source_inference.ml",
+      "sha256": "9c8d2e352861c89a11027ee76b693c30c1733aeea4602f02464ddc53a1a04801"
+    },
+    "Source_lambda": {
+      "path": "hol-light/source_lambda.ml",
+      "sha256": "1361b3a40bf42f09044eb7d0fc0e40aed569ebbd547233250645f430590bb404"
+    }
+  },
+  "quotation_delimiters": {
+    "quotations": 35,
+    "balanced": true,
+    "not_a_HOL_parser": true
+  },
+  "scope": [
+    "The actual tail entry runs the index-universe traversal against the pass environment, then pushes each constructor through the live index in source order and executes the literal cache flush.",
+    "Canonical indexed constructor installation is proved by constructor and member-list induction against the original consSumCtors and consBlockCtors.",
+    "The original successful pass supplies declared-level constructor scope; stored scopes, unchanged tables, projection-read refinement and table well-formedness are derived after the actual pushes.",
+    "CSOK for the new constructor environment is obtained only after the actual flush, from the old environment residue. Old-environment memo validity is never transferred across the push.",
+    "Whole original pass core-fuel monotonicity is structurally derived, then the pass and index-sort successful witnesses are joined at common fuel."
+  ],
+  "limitations": [
+    "One source and five proposed exports are UNCOMPILED/UNSEALED. Lexical/import/module/arity and quotation checks are not HOL parsing, compilation, tactic execution or kernel acceptance.",
+    "Canonical indexes are the current simulated entry domain. Frozen/restricted production index views require the independently pending view/current-witness refinement.",
+    "Recursor generation and its rule-less overlay, stored recursor records, table installation and production InstallRun remain open.",
+    "All 358 preceding archived sources and production handoff v4 remain byte-identical. All retained parents are untouched."
+  ],
+  "process_retention": "Source-only: no compiler/proof/linker/runtime/parent-control launch, retirement, restart or guard change.",
+  "source_audit_receipt": {
+    "path": "/tmp/conleche-actual-tail-entry-source-audit.json",
+    "sha256": "a495830af8803d429d18a4affe33c4cd4109890d4c5d802266bdbeb86e96b84f"
+  },
+  "archive_script": {
+    "path": "/tmp/conleche-archive-actual-tail-entry.py",
+    "sha256": "b3a275f90f0bc3f640224bfc7f406f8dbacba3c14b45fbd75d87e4446e01fa9f",
+    "text": "from pathlib import Path\nimport json, hashlib, re, datetime, difflib\nroot=Path('/Users/fawadhaider/code/codex-verification-of-con-leche-holight');port=root/'port'\nsha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()\naudit=Path('/tmp/conleche-actual-tail-entry-source-audit.json');x=json.loads(audit.read_text());assert not x['issues']\ndeps={};quotations=0\nfor row in x['sources']:\n assert sha(port/row['path'])==row['sha256']\n for module in row['opens']:\n  p=port/'hol-light'/(module[0].lower()+module[1:]+'.ml')\n  if p.exists():deps[module]={'path':str(p.relative_to(port)),'sha256':sha(p)}\n for q in re.findall(r'`([^`]*)`',row['text']):\n  stack=[]\n  for c in q:\n   if c in '([{':stack.append(c)\n   elif c in ')]}':assert stack and stack.pop()=={')':'(',']':'[','}':'{'}[c],row['path']\n  assert not stack,row['path'];quotations+=1\nanchors=[]\nrefs={'ConLeche/Cached/CheckerC.lean':[(150,173)],'ConLeche/Kernel/Inductives/BlockInstallF.lean':[(120,126)],'ConLeche/Kernel/Inductives/SumInstallF.lean':[(114,121)],'ConLeche/Verify/Cached/BlockRunC.lean':[(111,127)]}\nfor name,ranges in refs.items():\n p=root/'upstream-con-leche'/name;v=root/'upstream-con-agua/vendor/con-leche'/name\n lines=p.read_text().splitlines(True);same=p.read_bytes()==v.read_bytes()\n anchors.append({'path':str(p.relative_to(root)),'sha256':sha(p),'agua_vendor_path':str(v.relative_to(root)),'agua_vendor_sha256':sha(v),'agua_vendor_byte_identical':same,'agua_vendor_diff':''.join(difflib.unified_diff(lines,v.read_text().splitlines(True))) if not same else '', 'excerpts':[{'first_line':a,'last_line':b,'text':''.join(lines[a-1:b])} for a,b in ranges]})\nx.update({'created_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'upstream_anchors':anchors,'direct_source_dependencies':deps,'quotation_delimiters':{'quotations':quotations,'balanced':True,'not_a_HOL_parser':True},\n 'scope':[\n 'The actual tail entry runs the index-universe traversal against the pass environment, then pushes each constructor through the live index in source order and executes the literal cache flush.',\n 'Canonical indexed constructor installation is proved by constructor and member-list induction against the original consSumCtors and consBlockCtors.',\n 'The original successful pass supplies declared-level constructor scope; stored scopes, unchanged tables, projection-read refinement and table well-formedness are derived after the actual pushes.',\n 'CSOK for the new constructor environment is obtained only after the actual flush, from the old environment residue. Old-environment memo validity is never transferred across the push.',\n 'Whole original pass core-fuel monotonicity is structurally derived, then the pass and index-sort successful witnesses are joined at common fuel.'\n ],\n 'limitations':[\n 'One source and five proposed exports are UNCOMPILED/UNSEALED. Lexical/import/module/arity and quotation checks are not HOL parsing, compilation, tactic execution or kernel acceptance.',\n 'Canonical indexes are the current simulated entry domain. Frozen/restricted production index views require the independently pending view/current-witness refinement.',\n 'Recursor generation and its rule-less overlay, stored recursor records, table installation and production InstallRun remain open.',\n 'All 358 preceding archived sources and production handoff v4 remain byte-identical. All retained parents are untouched.'\n ],'process_retention':'Source-only: no compiler/proof/linker/runtime/parent-control launch, retirement, restart or guard change.','source_audit_receipt':{'path':str(audit),'sha256':sha(audit)},'archive_script':{'path':str(Path(__file__)),'sha256':sha(Path(__file__)),'text':Path(__file__).read_text()}})\nout=port/'verification/logs/hol-parser-actual-cached-tail-entry-drafts-v1.json';assert not out.exists();out.write_text(json.dumps(x,indent=2)+'\\n')\nprint(json.dumps({'path':str(out),'sha256':sha(out),'source_count':x['source_count'],'planned_exports':x['planned_export_count'],'preserved_prior_sources':358,'quotations':quotations}))\n"
+  }
+}

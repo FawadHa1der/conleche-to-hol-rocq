@@ -1,0 +1,85 @@
+[FORWARD INSTALLED TARGETS] Source_erased_strip Source_k53_erasure_execution Source_renamed_leaf Source_k53_rename_execution Source_case_values Source_relocated_recursive_telescope Source_generated_k53_execution elapsed=1.08 peakKiB=257540
+0..0..1..solved at 4
+0..0..1..solved at 4
+0..0..1..2..solved at 6
+[SOURCE ERASED STRIP VERIFIED] SOURCE_RENAME_FREE_STRIP
+[SOURCE ERASED STRIP VERIFIED] SOURCE_ERASE_STRIP
+[SOURCE ERASED STRIP VERIFIED] SOURCE_STRIP_ERASED_EQ
+0..0..1..2..solved at 6
+0..0..1..3..solved at 8
+0..0..1..2..8..16..solved at 28
+0..0..1..3..9..22..solved at 44
+
+  0 [`MAP source_eraseFVarTys tele = MAP source_eraseFVarTys tele'`]
+  1 [`source_eraseFVarTys major = source_eraseFVarTys major'`]
+  2 [`source_eraseFVarTys field = source_eraseFVarTys field'`]
+  3 [`source_targetK53 r env p tys mc tele major field = INR true`]
+  4 [`source_stripPis (LENGTH tele) field = SOME (ds,leaf)`]
+  5 [`MAP source_eraseFVarTys ds = MAP source_eraseFVarTys tele`]
+  6 [`getAppFn leaf = EConst n usW`]
+  7 [`getAppFn major = EConst n us`]
+  8 [`LENGTH (getAppArgs leaf) = LENGTH (getAppArgs major)`]
+  9 [`MAP source_eraseFVarTys
+      (source_drop (source_majorNumParams mc) (getAppArgs leaf)) =
+      MAP source_eraseFVarTys
+      (source_drop (source_majorNumParams mc) (getAppArgs major))`]
+ 10 [`source_nestOcc (source_memberNames p) 0 0
+      (mkAppN (EConst n usW)
+      (source_take (source_majorNumParams mc) (getAppArgs leaf)))`]
+ 11 [`source_targetClassMatch r env p tys (source_majorOpeners mc)
+      (source_majorLevels mc)
+      (source_majorArgs mc)
+      usW
+      (source_take (source_majorNumParams mc) (getAppArgs leaf)) =
+      INR true`]
+ 12 [`LENGTH tele' = LENGTH tele`]
+ 13 [`source_stripPis (LENGTH tele) field' = SOME (ds',leaf')`]
+ 14 [`MAP source_eraseFVarTys ds = MAP source_eraseFVarTys ds'`]
+ 15 [`source_eraseFVarTys leaf = source_eraseFVarTys leaf'`]
+ 16 [`getAppFn leaf' = EConst n usW`]
+ 17 [`MAP source_eraseFVarTys (getAppArgs leaf) =
+      MAP source_eraseFVarTys (getAppArgs leaf')`]
+ 18 [`getAppFn major' = EConst n us`]
+ 19 [`MAP source_eraseFVarTys (getAppArgs major) =
+      MAP source_eraseFVarTys (getAppArgs major')`]
+ 20 [`MAP source_eraseFVarTys ds' = MAP source_eraseFVarTys tele'`]
+ 21 [`LENGTH (getAppArgs leaf') = LENGTH (getAppArgs major')`]
+ 22 [`MAP source_eraseFVarTys
+      (source_drop (source_majorNumParams mc) (getAppArgs leaf')) =
+      MAP source_eraseFVarTys
+      (source_drop (source_majorNumParams mc) (getAppArgs major'))`]
+ 23 [`MAP source_eraseFVarTys
+      (source_take (source_majorNumParams mc) (getAppArgs leaf)) =
+      MAP source_eraseFVarTys
+      (source_take (source_majorNumParams mc) (getAppArgs leaf'))`]
+ 24 [`source_nestOcc (source_memberNames p) 0 0
+      (mkAppN (EConst n usW)
+      (source_take (source_majorNumParams mc) (getAppArgs leaf')))`]
+
+`INR true =
+ source_targetClassMatch r env p tys (source_majorOpeners mc)
+ (source_majorLevels mc)
+ (source_majorArgs mc)
+ usW
+ (source_take (source_majorNumParams mc) (getAppArgs leaf'))
+ ==> source_targetClassMatch r env p tys (source_majorOpeners mc)
+     (source_majorLevels mc)
+     (source_majorArgs mc)
+     usW
+     (source_take (source_majorNumParams mc) (getAppArgs leaf')) =
+     INR true`
+[FORWARD INSTALLED FAIL] Dynlink.Error (Dynlink.Library's_module_initializers_failed "Failure(\"TAC_PROOF: Unsolved goals\")")
+Raised at Stdlib.failwith in file "stdlib.ml", line 29, characters 17-33
+Called from unknown location
+Called from Source_k53_erasure_execution.SOURCE_TARGET_K53_ERASED_RUN in file "/tmp/conleche-field-debug/source_k53_erasure_execution.ml", lines 25-77, characters 35-74
+Called from Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", line 167, characters 16-25
+Re-raised at Dynlink.Bytecode.run in file "otherlibs/dynlink/byte/dynlink.ml", lines 169-171, characters 6-39
+Called from Dynlink_common.Make.load.(fun) in file "otherlibs/dynlink/dynlink_common.ml", line 356, characters 11-54
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Stdlib__Fun.protect in file "fun.ml", line 34, characters 8-15
+Re-raised at Stdlib__Fun.protect in file "fun.ml", line 39, characters 6-52
+Called from Stdlib__List.iter in file "list.ml", line 114, characters 12-15
+Called from Forward_installed_server.loop in file "/tmp/conleche-field-debug/forward_installed_server.ml", line 15, characters 20-98
+
+[FORWARD INSTALLED READY]
+
