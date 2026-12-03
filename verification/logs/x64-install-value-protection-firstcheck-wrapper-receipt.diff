@@ -1,0 +1,13 @@
+--- /tmp/run-x64-install-value-protection-firstchecks-v2.py
++++ /tmp/run-x64-install-value-protection-firstchecks-v3.py
+@@ -44,7 +44,9 @@
+ record={'command':command,'source_plan_sha256':sha(plan),'proposal_sha256':p['proposal_sha256'],'root_review_sha256':sha(review),
+     'helper_sha256':p['helper_sha256'],'helper_pid':child.pid,'exit_code':code,'actual_wait_completed':True,
+     'started_unix':start,'finished_unix':time.time(),'current_source_hashes':current,'reused_successful_pairs':passed,
+-    'statement_and_definition_bytes_unchanged':True,'log':str(log),'log_sha256':sha(log),'scope':'Firstchecks only; no independent kernel acceptance.'}
++    'statements_definitions_preserved_after_approved_Z_scope_normalization':True,
++    'approved_annotation_packet_sha256':'ac620edb23869c3458c3b1d300dc32ba3f326c7e5d2eec49d1d49b0782e52f82',
++    'log':str(log),'log_sha256':sha(log),'scope':'Firstchecks only; no independent kernel acceptance.'}
+ receipt.write_text(json.dumps(record,indent=2)+'\n')
+ print('FIRSTCHECK_HELPER_ACTUAL_EXIT_REAP',code,flush=True);print('RECEIPT',str(receipt),sha(receipt),flush=True)
+ print(log.read_text()[-5500:],flush=True);raise SystemExit(code)

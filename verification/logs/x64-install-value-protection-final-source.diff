@@ -1,0 +1,116 @@
+--- frozen/AguaLErecPreserved.v
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLErecPreserved.v
+@@ -21,11 +21,15 @@
+ Lemma word m array index value:
+  array<>tier0 136->(array<>tier0 1\/index<>W 129)->ErecPreserved m(set64 m array index value).
+ Proof.
+- intros Other[Control|Index];constructor;try(apply words_set64_other;congruence).
+- - apply read_word_set64_other;congruence.
+- - destruct(tierEq(tier0 1)array)eqn:Same.
+-   + apply AguaLBceFacts.tierEq_eq in Same;subst array;apply read_word_set64_index;congruence.
+-   + apply read_word_set64_other;intro Equal;subst array;cbn[tierEq tier0 arr hi]in Same;discriminate.
++ intros Other Cell;constructor.
++ - cbn[set64 words];destruct(tierEq(tier0 136)array)eqn:Same.
++   + apply AguaLBceFacts.tierEq_eq in Same;congruence.
++   + reflexivity.
++ - destruct Cell as[Control|Index].
++   + apply read_word_set64_other;congruence.
++   + destruct(tierEq(tier0 1)array)eqn:Same.
++     * apply AguaLBceFacts.tierEq_eq in Same;subst array;apply read_word_set64_index;congruence.
++     * apply read_word_set64_other;intro Equal;subst array;cbn[tierEq tier0 arr hi]in Same;discriminate.
+ Qed.
+ Lemma half m array index value:
+  array<>tier0 136->array<>tier0 1->ErecPreserved m(set32 m array index value).
+--- frozen/AguaLErecProtectedIndex.v
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLErecProtectedIndex.v
+@@ -37,13 +37,13 @@
+  - intros Safe Run;apply Bool.negb_true_iff in Safe;apply eqb_false in Safe.
+    cbn[evalE]in Run;injection Run as Same;subst value;exact Safe.
+  - destruct op;try discriminate.
+-   destruct left as[base|local|op left right|a i|a i|a|a|c left right|data i|g|
+-    a tier i|a tier|source i|a tier i|a tier i high];try discriminate.
+-   destruct right as[constant|local|inner argument mask|a i|a i|a|a|c left right|data i|g|
+-    a tier i|a tier|source i|a tier i|a tier i high];try discriminate.
++   destruct left as[base|lx|lop ll lr|la li|la li|la|la|lc ll lr|ld li|lg|
++    la lt li|la lt|ls li|la lt li|la lt li lh];try discriminate.
++   destruct right as[rc|rx|inner argument mask|ra ri|ra ri|ra|ra|rc rl rr|rd ri|rg|
++    ra rt ri|ra rt|rs ri|ra rt ri|ra rt ri rh];try discriminate.
+    destruct inner;try discriminate.
+-   destruct mask as[maskValue|local|op left right|a i|a i|a|a|c left right|data i|g|
+-    a tier i|a tier|source i|a tier i|a tier i high];try discriminate.
++   destruct mask as[maskValue|mx|mop ml mr|ma mi|ma mi|ma|ma|mc ml mr|md mi|mg|
++    ma mt mi|ma mt|ms mi|ma mt mi|ma mt mi mh];try discriminate.
+    intro Safe;apply andb_true_iff in Safe as[Mask Small];apply eqb_spec in Mask;subst maskValue.
+    apply Z.ltb_lt in Small;cbn[evalE bind].
+    destruct(evalE argument state)as[result|error]eqn:Read;cbn[bind];[|discriminate].
+--- frozen/AguaLErecProtection.v
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLErecProtection.v
+@@ -1,6 +1,6 @@
+ (** Source-only draft: a decidable statement footprint protects EREC and
+     CTL[129]. Calls must belong to the same statically checked closure. *)
+-From Stdlib Require Import Lists.List Strings.String Bool.Bool Arith.PeanoNat.
++From Stdlib Require Import Lists.List Strings.String Bool.Bool Arith.PeanoNat ZArith.ZArith.
+ From ConLeche Require Import X64Words.
+ From ConLeche Require Import AguaL.
+ From ConLeche Require Import AguaLErecProtectedIndex.
+@@ -28,7 +28,7 @@
+  - exact(IH Tail selected found Allowed Lookup).
+ Qed.
+ Lemma plain_allowed a index s value:plainSafe a index=true->evalE index s=Ok value->
+- tier0 a<>tier0 136/\(tier0 a<>tier0 1\/value<>W 129).
++ tier0 a<>tier0 136/\(tier0 a<>tier0 1\/value<>W 129%Z).
+ Proof.
+  intros Safe Run;apply andb_true_iff in Safe as[Array Cell].
+  apply Bool.negb_true_iff in Array;apply Nat.eqb_neq in Array.
+--- frozen/AguaLInstallValueGuard.v
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLInstallValueGuard.v
+@@ -29,7 +29,8 @@
+    destruct(invoke p interpreter name[locals s 1%nat;add(locals s 4%nat)(W 1);value]s)
+     as[[values after]|error]eqn:Call;cbn[bind]in Run;[|discriminate].
+    injection Run as Signal Final;subst;split;[reflexivity|].
+-   intros query Other;rewrite setLocs_out.
++   intros query Other;change(locals(setLocs after[5%nat]values)query=locals s query).
++   rewrite setLocs_out.
+    + rewrite(@invoke_locals p interpreter name _ s values after Call);reflexivity.
+    + intros[Equal|[]];congruence.
+ Qed.
+@@ -37,9 +38,9 @@
+  Closed calls p->calls name=true->step p(exec p fuel)(ivGuard name)s=Ok(signal,final)->
+  ErecPreserved(heap s)(heap final).
+ Proof.
+- intros Closure Selected Run;eapply protected_step.
+- - exact Closure.
+- - exact(protected_exec calls p Closure fuel).
++ intros Closure Selected Run.
++ eapply(protected_step calls p(exec p fuel)Closure(protected_exec calls p Closure fuel)
++  (ivGuard name)s signal final).
+  - cbn[ivGuard protects];rewrite Selected;reflexivity.
+  - exact Run.
+ Qed.
+--- frozen/AguaLInstallValueEntry.v
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLInstallValueEntry.v
+@@ -33,8 +33,12 @@
+  - unfold invoke in Run;rewrite Lookup in Run;discriminate.
+  - unfold invoke at 1 in Run;rewrite Lookup in Run.
+    cbn[ivFunction body exec ivBody step evalArgs evalE bind locals localsInit nth heap]in Run.
+-   destruct(invoke p(exec p fuel)ciName[index;ciKind](entry s index view ciKind vgKind))
+-    as[[ciValues first]|error]eqn:CI;cbn[bind]in Run;[|discriminate].
++   match type of Run with context[invoke p ?interpreter ciName ?arguments ?start]=>
++    change interpreter with(exec p fuel)in Run;
++    destruct(invoke p(exec p fuel)ciName arguments start)as[[ciValues first]|error]eqn:CI;
++    cbn[bind]in Run;[|discriminate]
++   end.
++   change(invoke p(exec p fuel)ciName[index;ciKind](entry s index view ciKind vgKind)=Ok(ciValues,first))in CI.
+    pose proof(@invoke_locals p(exec p fuel)ciName _ _ ciValues first CI)as FirstLocals.
+    cbn[setLocs setLoc locals heap hd tl Nat.eqb step evalE evalArgs evalBin bind]in Run.
+    rewrite FirstLocals in Run;cbn[entry locals localsInit nth evalBin bind]in Run.
+--- frozen/AguaLErecVgPool.v
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLErecVgPool.v
+@@ -45,6 +45,7 @@
+   (W 6)allocation allocatedState AllocLookup Small Allocate)as[Locals[base[AllocationValues Allocation]]].
+  rewrite AllocationValues in Writes.
+  destruct Allocation as(Base & Allocated & Room & Top & Pool & Frame & Bytes & Globals).
++ cbn[heap]in Base,Allocated,Room,Top,Pool,Frame,Bytes,Globals.
+  change(U(W 6))with 6 in Room,Top.
+  assert(NoWrap:U base+6<wordModulus)by(unfold PoolSmall in Small;lia).
+  assert(Old:U pointer+8<=U base)by(rewrite Base;exact Owned).

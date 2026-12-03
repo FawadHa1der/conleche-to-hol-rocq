@@ -1,0 +1,11 @@
+--- /tmp/run-x64-install-value-protection-firstchecks-v4.py
++++ /tmp/run-x64-install-value-protection-firstchecks-v5.py
+@@ -4,7 +4,7 @@
+ def sha(p):
+     with Path(p).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+ def statements(s):return re.sub(r'\bProof\.(.*?)\bQed\.', 'Proof. <preserved-statement-proof> Qed.',s,flags=re.S)
+-parser=argparse.ArgumentParser();parser.add_argument('attempt',type=int);parser.add_argument('modules',nargs='+');args=parser.parse_args();assert 1<=args.attempt<=5,'only initial plus four ordinary repairs authorized'
++parser=argparse.ArgumentParser();parser.add_argument('attempt',type=int);parser.add_argument('modules',nargs='+');args=parser.parse_args();assert 1<=args.attempt<=12,'root extended ordinary proof-only development through helper12; compiler guards unchanged'
+ plan=Path('/tmp/x64-install-value-protection-firstcheck-source-plan.json');assert sha(plan)=='00ee5ebff1e51914c4898a7d5e46033f8d0d0a9a104ebc1ef6e28d6006512c17'
+ p=json.loads(plan.read_text());assert sha(p['helper'])==p['helper_sha256']=='46603b7c342a1043ae7148d650f09744b69b6157ee3718b02292c5bfee7fe9e6'
+ assert sha(p['proposal'])==p['proposal_sha256']=='1e70c29bd15db2b0d71ba5860f5475ed7f35ac9c2ee99b365c56726b4ae7fe07'

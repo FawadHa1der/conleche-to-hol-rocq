@@ -1,0 +1,25 @@
+--- /tmp/run-x64-install-value-protection-firstchecks-v3.py
++++ /tmp/run-x64-install-value-protection-firstchecks-v4.py
+@@ -21,6 +21,11 @@
+         annotation=json.loads(repair.read_text());before,after=annotation['exact_replacement']
+         assert current_text.count(after)==1
+         current_text=current_text.replace(after,before)
++        import_repair=Path('/tmp/x64-install-value-protection-standard-integer-import-repair.json')
++        assert sha(import_repair)=='6ec40dc0e9ed56468b5693b5d76d515f30a3bf02652a7f2d1976d42fdda56900'
++        import_packet=json.loads(import_repair.read_text());old_import,new_import=import_packet['exact_replacement']
++        assert current_text.count(new_import)==1
++        current_text=current_text.replace(new_import,old_import)
+     assert statements(current_text)==statements(original.read_text()),('statement/definition changed',name)
+     assert not re.search(r'\b(?:Admitted|admit|Axiom|Parameter|Unsafe|Unset Guard Checking|Unset Positivity Checking)\b',src.read_text())
+     current[name]=sha(src)
+@@ -44,8 +49,9 @@
+ record={'command':command,'source_plan_sha256':sha(plan),'proposal_sha256':p['proposal_sha256'],'root_review_sha256':sha(review),
+     'helper_sha256':p['helper_sha256'],'helper_pid':child.pid,'exit_code':code,'actual_wait_completed':True,
+     'started_unix':start,'finished_unix':time.time(),'current_source_hashes':current,'reused_successful_pairs':passed,
+-    'statements_definitions_preserved_after_approved_Z_scope_normalization':True,
++    'statements_definitions_imports_preserved_after_approved_elaboration_normalization':True,
+     'approved_annotation_packet_sha256':'ac620edb23869c3458c3b1d300dc32ba3f326c7e5d2eec49d1d49b0782e52f82',
++    'approved_standard_integer_import_packet_sha256':'6ec40dc0e9ed56468b5693b5d76d515f30a3bf02652a7f2d1976d42fdda56900',
+     'log':str(log),'log_sha256':sha(log),'scope':'Firstchecks only; no independent kernel acceptance.'}
+ receipt.write_text(json.dumps(record,indent=2)+'\n')
+ print('FIRSTCHECK_HELPER_ACTUAL_EXIT_REAP',code,flush=True);print('RECEIPT',str(receipt),sha(receipt),flush=True)
