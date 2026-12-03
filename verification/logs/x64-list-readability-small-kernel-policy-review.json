@@ -1,0 +1,54 @@
+{
+  "recorded_utc": "2026-12-03T14:01:04.285649+00:00",
+  "scope": "Only the 25-target source checker batch: the prior 23 targets plus two concrete list-readability targets. All guards unchanged from the reviewed 23-target profile.",
+  "authorization": "User explicitly permits lower memory requirements when safe and sensible; local continuation authorized.",
+  "measured_comparisons": [
+    {
+      "path": "verification/x64/checker-install-reset-trace-checkpoint.json",
+      "sha256": "2085f16c442f8a1d75cfd22ca73ca84b283c8fb7c034d2ad5acac13772a671bf",
+      "peak_rss_kib": 540128,
+      "seconds": 8.2
+    },
+    {
+      "path": "verification/x64/checker-install-return-records-checkpoint.json",
+      "sha256": "ffc99a8c0bb5aca719b3eb3c612787429650379f4c4e065635ecbac42c13b6ec",
+      "peak_rss_kib": 526496,
+      "seconds": 7.77
+    },
+    {
+      "path": "verification/x64/checker-install-value-protection-checkpoint.json",
+      "sha256": "12c337189450c6f3dad0a1cb21db864188f9a9fda2e07d69540d0c7d7896e75b",
+      "peak_rss_kib": 201024,
+      "seconds": 7.13
+    }
+  ],
+  "fresh_target_object_bytes": 776029,
+  "previous_guards": {
+    "rss_limit_kib": 1258291,
+    "host_actually_free_kib_floor": 2097152,
+    "host_memory_free_percentage_floor": 20,
+    "sampling_seconds": 0.2,
+    "additional_time_limit_seconds": 600
+  },
+  "guards": {
+    "rss_limit_kib": 786432,
+    "host_actually_free_kib_floor": 1048576,
+    "host_memory_free_percentage_floor": 50,
+    "sampling_seconds": 0.05,
+    "additional_time_limit_seconds": 600
+  },
+  "actual_free_admission_kib": 1835008,
+  "reasoning": "Largest comparable measured kernel RSS is 540128 KiB. A 786432 KiB cap leaves 246304 KiB headroom and lowers maximum allowed checker memory. A 1 GiB actual-free reserve matches the protected local small-compiler reserve; a stricter 50-percent pressure floor and faster sampling terminate the owned checker if pressure or RSS crosses a guard. This is a bounded experiment, not a proven peak estimate for the new batch.",
+  "validation_unchanged": "All 23 fresh targets explicit, exact source/object/toolchain/library hashes, same standard-library recursive checks, all four unsafe-assumption categories empty, actual terminal exit zero and no resource/monitor failure required. No partial run is accepted.",
+  "memory_accounting": "Actual vm_stat free pages only; no inactive, speculative, purgeable or compressed-page credit. Read-only uncached hashing retained.",
+  "on_failure": "Preserve actual failure. Do not accept a partial audit or automatically raise limits.",
+  "host_vm_stat_raw": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   105401.\nPages active:                                 867347.\nPages inactive:                               822098.\nPages speculative:                             67219.\nPages throttled:                                   0.\nPages wired down:                             267352.\nPages purgeable:                              145943.\n\"Translation faults\":                     4685207463.\nPages copy-on-write:                       259557512.\nPages zero filled:                        2967046365.\nPages reactivated:                         387012970.\nPages purged:                               11376026.\nFile-backed pages:                            591338.\nAnonymous pages:                             1165326.\nPages stored in compressor:                   446659.\nPages occupied by compressor:                 169827.\nDecompressions:                            214728864.\nCompressions:                              254503160.\nPageins:                                   189185620.\nPageouts:                                     346624.\nSwapins:                                       53556.\nSwapouts:                                      89614.\n",
+  "host_pressure_raw": "The system has 38654705664 (2359296 pages with a page size of 16384).\nSystem-wide memory free percentage: 80%\n",
+  "full_port_complete": false,
+  "extends_review": {
+    "path": "verification/logs/x64-core-growth-small-kernel-policy-review.json",
+    "sha256": "a2ecd392691edbb689177e59994eaef22c2b3df920cead66690de094a91ba4af"
+  },
+  "additional_target_object_bytes": 44639,
+  "reason_for_scope_extension": "Two additional small modules share the same accepted dependencies and runtime. Same bounded process cap, actual-free reserve and fail-closed acceptance; no peak guarantee is assumed."
+}

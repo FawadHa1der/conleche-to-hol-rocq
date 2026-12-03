@@ -1,0 +1,24 @@
+{
+  "recorded_utc": "2026-12-03T13:44:10.167543+00:00",
+  "upstream_pin": "25e131275d8e9df910c725eb770326f10a25a04e",
+  "source_sha256": {
+    "ConAgua/Arena/WhnfBase.lean": "03d6fe8ee953790dfb649b053f34f20abbae758f78c84486fdc5b0b7b93171b5",
+    "ConAgua/Arena/Pool.lean": "3929de219781c863e350d51da412736f7f441b8cd28cc837c008210d5e204e35",
+    "ConAgua/Arena/StrLitBase.lean": "5e7900a82e573511f9af4ef999572c77fc536e23d727aebed1800a660f8bcc37",
+    "ConAgua/Arena/StoreDen.lean": "9a6ec56f66328ee80263d047b69487ab28afcfc983d61ad49141e6206a5834ea"
+  },
+  "correspondence": {
+    "AguaLCoreGrowth": "Ports physical LvlCnt, PoolGrew, BKept, StackKept and pool ModeOK. Uses the same CTL indices, stack arrays, unsigned-word comparisons, prefix bound, saved top, capacity and no-crossing disjunction. Proves reflexivity/transitivity, mode preservation and live-slice preservation.",
+    "AguaLStrLs1Room": "Extracts the successful actual source function 1549 capacity check; derives selected-tier room and no crossing of the 40-bit pool boundary.",
+    "AguaLInternLsCoreGrowth": "Derives CTL[40]/[41] monotonicity from actual intern_ls storage refinement and logical node lengths. Other level counters and flag are framed; derives the physical stack/pool contract.",
+    "AguaLStrLs1CoreGrowth": "Composes the real append and interner to obtain CoreStackKept and preserve CoreModeOK. Derives exact high-array, non-list control, byte/global and array-size frames from actual execution."
+  },
+  "no_weakened_statements": "All compile-time edits were inside Proof/Qed bodies; frozen imports, definitions and statements unchanged.",
+  "scope_limits": [
+    "These are source-language physical contracts, not actual x64 machine execution proofs.",
+    "Complete semantic CoreS/CoreRef remains open: arena-operation correspondence, cache semantics, visibility/environment and all-list denotability must be connected.",
+    "Whole checker guards, final installation/fold, sufficient fuel/bounds and final recursive replay remain required."
+  ],
+  "next_semantic_obligation": "Derive preservation of upstream LsAll after actual singleton-list insertion, using an input readable level and origin of every post-intern list node.",
+  "full_port_complete": false
+}
