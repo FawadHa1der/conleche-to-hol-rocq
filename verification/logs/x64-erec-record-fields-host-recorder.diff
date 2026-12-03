@@ -1,0 +1,44 @@
+--- port/verification/x64/record_checker_erec_enclosing_host.py
++++ port/verification/x64/record_checker_erec_record_fields_host.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Review or record the already successful native5522 audit on this host.
++"""Review or record the already successful native5530 audit on this host.
+ No proof process, Docker operation, promotion, staging or commit is performed.
+ """
+ import argparse,hashlib,json,os
+@@ -29,9 +29,9 @@
+         if key not in ['audit_pending','supplemental_files']:assert raw[key]==value,key
+     for path,expected in raw['files'].items():assert digest(ROOT/path)==expected,path
+     combined={**raw['dependencies'],**raw['targets']};seen=set()
+-    assert len(combined)==5522 and len(raw['targets'])==8 and raw['imported_module_count']==0
+-    assert len(raw['canonical_object_stores'])==6
+-    for store,count in zip(raw['canonical_object_stores'],[5377,120,1,8,8,8]):
++    assert len(combined)==5530 and len(raw['targets'])==8 and raw['imported_module_count']==0
++    assert len(raw['canonical_object_stores'])==7
++    for store,count in zip(raw['canonical_object_stores'],[5377,120,1,8,8,8,8]):
+         assert len(store['pairs'])==count and not seen.intersection(store['pairs'])
+         seen.update(store['pairs'])
+         for name,pair in store['pairs'].items():
+@@ -67,17 +67,17 @@
+     for key,value in oldresults['current_checked_boundaries'].items():
+         if key!='x64_literal_checker':assert results['current_checked_boundaries'][key]==value,key
+     if args.review_only:
+-        print('HOST5522_RECORD_REVIEW_ONLY_PASS; no output or shared metadata changed');return
++        print('HOST5530_RECORD_REVIEW_ONLY_PASS; no output or shared metadata changed');return
+     for path in proposal['write_order']:
+         value=proposal['outputs'][path];target=ROOT/path
+         if target.exists()and digest(target)==value['sha256']:continue
+         target.parent.mkdir(parents=True,exist_ok=True)
+-        temporary=target.with_name(target.name+'.native5522-record-tmp');assert not temporary.exists()
++        temporary=target.with_name(target.name+'.native5530-record-tmp');assert not temporary.exists()
+         with temporary.open('xb')as output:
+             output.write(Path(value['prepared_path']).read_bytes());output.flush();os.fsync(output.fileno())
+         os.replace(temporary,target)
+     assert all(digest(ROOT/path)==value['sha256']for path,value in proposal['outputs'].items())
+-    receipt={'status':'recorded exact reviewed native5522 outputs directly on host','proposal_sha256':digest(args.proposal),'helper_sha256':digest(Path(__file__)),'raw_receipt_sha256':digest(Path(proposal['raw_receipt'])),'output_sha256':{p:v['sha256']for p,v in proposal['outputs'].items()},'full_port_complete':False,'Docker_operations':0,'proof_launches':0,'git_operations':0}
++    receipt={'status':'recorded exact reviewed native5530 outputs directly on host','proposal_sha256':digest(args.proposal),'helper_sha256':digest(Path(__file__)),'raw_receipt_sha256':digest(Path(proposal['raw_receipt'])),'output_sha256':{p:v['sha256']for p,v in proposal['outputs'].items()},'full_port_complete':False,'Docker_operations':0,'proof_launches':0,'git_operations':0}
+     with receipt_path.open('x')as output:output.write(json.dumps(receipt,indent=2)+'\n')
+-    print('HOST5522_RECORDED',len(proposal['outputs']),'exact outputs; no Docker, proof or Git operation')
++    print('HOST5530_RECORDED',len(proposal['outputs']),'exact outputs; no Docker, proof or Git operation')
+ if __name__=='__main__':main()

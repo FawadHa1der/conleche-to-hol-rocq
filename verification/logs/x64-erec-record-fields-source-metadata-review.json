@@ -1,0 +1,30 @@
+{
+  "status": "metadata-only source/import/generator review passed; no proof checked",
+  "proposal_sha256": "8581efead939743bd969378597d36d24e4a86cca90c030242777eb4893cbf7df",
+  "prior_checkpoint_sha256": "c2c948bb945df2f01b585f49b3fa4bb7d28875040a0561d3a46e9a3ff6bdfe38",
+  "prior_saved_commit": "9a2097815f48d4e56b7cc9ae15a388dc19c7c227",
+  "source_sha256": {
+    "AguaLErecCiWrites": "66827a96abd24aa8aafda56ad25f4b882b8d9e0a6d5ce80ef4a10fec8431a45a",
+    "AguaLErecCiFrame": "a527c7e0079a17a9d8727086864088d0604dd885999b6babc618a91035ad8154",
+    "AguaLErecCiMeaning": "d8c90517d9f2b3b988d35f707b3f19fcc6ada141cc5d3766032cc7597829e7e2",
+    "AguaCheckerErecCiMeaning": "3a7bb7a75822baeb1ded1fbe9a584cdb6c49db45b94f6685746448f5f327cb10",
+    "AguaLErecVgWrites": "4fb0afdcd7897f51b9d6cc4add8239f98d0716cfda77859cc1c9f08d72de8041",
+    "AguaLErecVgReadback": "e900275983f74c474ce3876cbfce596823f1c6b904519e6709657123a2815222",
+    "AguaLErecVgMeaning": "4b7e0b65d4ddaa63c24feef5b52a4b40128fad698b63b4c545b2f8ca52b938fc",
+    "AguaCheckerErecVgMeaning": "b43fc9b1cee55c476bdbea9735c5038e4cd7449e2f81697411ffb4f1a78b48b9"
+  },
+  "generator_sha256": "7258253d54706545361e68918efeddf1ba0da124d53af4a0cdd70d898f7dafd9",
+  "source_count": 8,
+  "direct_prior_imports": 26,
+  "exact_prior_closure_pairs": 274,
+  "new_imports": 0,
+  "scope": "Evaluate all actual erec_ci record writes and derive its returned pointer, full heap, contiguous allocation frontier and retained earlier prefix from checked ABI initialization and successful prefix/enclosing calls. Evaluate erec_vg stores using sequential post-write reads; derive their equality to frozen original reads only under the explicit old-record-below-frontier bound. Generated instantiations reuse accepted exact original-program lookups. This is AguaL source execution, not native ISA execution.",
+  "remaining_obligations": [
+    "Derive VG old-record bound and preserve record fields through actual install_header, value guards and env_push; connect into installed declarations.",
+    "Relate exact record fields to source constant denotation and carry the live-record invariant through the full installation/checker fold.",
+    "Construct sufficient fuel/bounds for total success; successful prefix and enclosing invocation remain explicit.",
+    "Complete compiler/ABI/ISA/native artifact correspondence and final recursive audit."
+  ],
+  "compiler_launches": 0,
+  "full_port_complete": false
+}

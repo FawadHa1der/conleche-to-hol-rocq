@@ -1,0 +1,26 @@
+{
+  "status": "Source-only root semantic review; not compiled or accepted",
+  "source_sha256": {
+    "AguaLErecCiWrites": "66827a96abd24aa8aafda56ad25f4b882b8d9e0a6d5ce80ef4a10fec8431a45a",
+    "AguaLErecCiFrame": "a527c7e0079a17a9d8727086864088d0604dd885999b6babc618a91035ad8154",
+    "AguaLErecCiMeaning": "d8c90517d9f2b3b988d35f707b3f19fcc6ada141cc5d3766032cc7597829e7e2",
+    "AguaLErecVgWrites": "4fb0afdcd7897f51b9d6cc4add8239f98d0716cfda77859cc1c9f08d72de8041",
+    "AguaLErecVgReadback": "e900275983f74c474ce3876cbfce596823f1c6b904519e6709657123a2815222",
+    "AguaLErecVgMeaning": "4b7e0b65d4ddaa63c24feef5b52a4b40128fad698b63b4c545b2f8ca52b938fc"
+  },
+  "upstream": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Arena/DeclStep.lean",
+    "sha256": "2812c09b5cbdade1da701270affa1821732082c86b354bace415636efa7057e9",
+    "lines": "69-104"
+  },
+  "review": "Root read all six modules, accepted CiCode/VgCode/CiEntry/InitializedPool, exact upstream field order and ivc_ref integration. CI retains masked DECL offsets2/5/6, hint1to1/2to0/other2, unmasked offset8, actual copied slice and two reservations. VG retains post-write reads before proving geometric nonalias and prefix retention.",
+  "limits": [
+    "Source-only; no compiler or new kernel acceptance.",
+    "Successful initialization prefix and enclosing source invocations remain explicit.",
+    "VG old-record-below-top is explicit pending actual header/guards/env_push transport.",
+    "Generic function lookup premises require exact generated checker bindings.",
+    "This is AguaL source semantics, not yet the actual compiler/ABI/ISA/native end-to-end result."
+  ],
+  "upstream_integration_observed": "DeclArmT.ivc_ref derives q+8<=erTop after header/guards/env_push from growth and transports decCI/CV with ArrExt; use actual port growth/frame providers.",
+  "full_port_complete": false
+}

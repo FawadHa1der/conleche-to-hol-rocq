@@ -1,0 +1,26 @@
+--- original/AguaLErecCiFrame.v
++++ final/AguaLErecCiFrame.v
+@@ -23,9 +23,9 @@
+  assert(Address:forall offset,0<=offset<=7->U(add pointer(W offset))=U pointer+offset).
+  { intros offset Range;rewrite add_unsigned,U_W.
+    rewrite(Z.mod_small offset wordModulus)by lia;apply Z.mod_small;lia. }
+- unfold ciMemory;repeat rewrite read_word_set64_index.
+- - reflexivity.
+- all:intro Equal;apply(f_equal U)in Equal;try rewrite Address in Equal by lia;lia.
++ unfold ciMemory;repeat rewrite read_word_set64_index by
++  (intro Equal;apply(f_equal U)in Equal;try rewrite Address in Equal by lia;lia).
++ reflexivity.
+ Qed.
+ End AguaLErecCiFrame.
+ Print Assumptions AguaLErecCiFrame.earlier.
+--- original/AguaLErecCiMeaning.v
++++ final/AguaLErecCiMeaning.v
+@@ -116,7 +116,7 @@
+  { rewrite Final;cbn[heap];rewrite LastHeap;unfold suffix;cbn[setLocs setLoc heap];rewrite ThirdHeap;reflexivity. }
+  assert(RecordSmall:U pointer+8<wordModulus).
+  { unfold PoolSmall in Small;rewrite PointerValue;lia. }
+- exists lo,amount,base,pointer,heap second.
++ refine(ex_intro _ lo(ex_intro _ amount(ex_intro _ base(ex_intro _ pointer(ex_intro _ (heap second) _))))).
+  split;[symmetry;exact(front_id_ld64 _ _ _ _ Lo)|].
+  split;[symmetry;exact(front_id_ld64 _ _ _ _ Amount)|].
+  split;[exact Base|split;[rewrite Values,Signal;reflexivity|split;[exact CopiedHeap|split;[exact CompleteHeap|]]]].
