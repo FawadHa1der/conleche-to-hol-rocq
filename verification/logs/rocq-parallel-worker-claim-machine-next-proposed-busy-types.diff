@@ -1,0 +1,11 @@
+--- attempt6/SourceParallelWorkerCounterAvailability.v
++++ proposed/SourceParallelWorkerCounterAvailability.v
+@@ -45,7 +45,7 @@
+ Module SourceParallelWorkerCounterAvailability.
+ Definition expected pc:=match pc with
+  |SourceParallelWorkerClaimMachine.CountWaiting _ _ _ key=>Some key|_=>None end.
+-Definition busy table actor:=match table actor with
++Definition busy(table:nat->option SourceParallelWorkerClaimMachine.Task)(actor:nat):=match table actor with
+  |None=>None|Some task=>expected(SourceParallelWorkerClaimMachine.workerPC task)end.
+ Definition Quiet cells table:=forall actor key cell,nth_error cells key=Some cell->
+  busy table actor<>Some key->SourceSchedulerQueueActorReleaseEntry.Available actor cell.

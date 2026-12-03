@@ -1,0 +1,54 @@
+--- attempt8/SourceParallelWorkerCounterAvailability.v
++++ attempt9/SourceParallelWorkerCounterAvailability.v
+@@ -193,29 +193,29 @@
+  s actor birth timing low high key0 cell next event At Cell Tick|
+  s actor birth timing low high key0 cell next index answer At Cell Reply];intro Before.
+  - exact Before.
+- - eapply(updated_range s);[exact Before|exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|exact I].
+  - exact Before.
+- - eapply(updated_range s);[exact Before|exact I].
+- - eapply(updated_range s);[exact Before|exact I].
+- - eapply(updated_range s);[exact Before|exact I].
+- - eapply(updated_range s);[exact Before|exact I].
+- - eapply(updated_range s);[exact Before|exact I].
+- - eapply(updated_range s);[exact Before|exact I].
+- - eapply(updated_range s);[exact Before|destruct answer;exact I].
+- - eapply(updated_range s);[exact Before|exact I].
+- - eapply(updated_range s);[exact Before|exact I].
+- - eapply(updated_range s);[exact Before|destruct answer;exact I].
+- - eapply(updated_range s);[exact Before|exact I].
+- - eapply(updated_range s);[exact Before|exact I].
+- - eapply(updated_range s);[exact Before|destruct answer;exact I].
+- - eapply(updated_range s);[exact Before|intro Bound;exact Inside].
+- - eapply(updated_range s);[exact Before|exact I].
+- - eapply(updated_range s);[exact Before|exact I].
+- - eapply(updated_range s);[exact Before|exact(SourceSchedulerCursorCalls.advances(length ds)key0)].
+- - eapply(updated_range s);[exact Before|exact I].
+- - eapply(updated_range s);[exact Before|exact I].
+- - eapply(updated_range s);[exact Before|exact I].
+- - eapply(updated_range s);[exact Before|destruct answer;exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|destruct answer;exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|destruct answer;exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|destruct answer;exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|intro Bound;exact Inside].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|exact(SourceSchedulerCursorCalls.advances(length ds)key0)].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|destruct answer;exact I].
+ Qed.
+ Theorem range_reachable stride programs actors after:
+  SourceParallelWorkerClaimMachine.Runs ds hash base gate jobs sharedId noMark

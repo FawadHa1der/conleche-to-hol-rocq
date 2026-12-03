@@ -1,0 +1,1151 @@
+{
+  "exact_source_diffs": [
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-worker-claim-machine-v3-SourcePromiseSelectedQueuePrimitives.diff",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-worker-claim-machine-v3-SourcePromiseSelectedCursorPrimitives.diff",
+      "sha256": "77aa5a523e59ad2e6b422f7fecf52bd18cf6f14a9ce0568d825f4ca27410410f"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-worker-claim-machine-v3-SourceParallelWorkerClaimMachine.diff",
+      "sha256": "0addb3b5788e9863b8a1fa961bfbc7bb7062155fb0f5d402a026cb2f179de036"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-worker-claim-machine-v3-SourceParallelWorkerClaimObservation.diff",
+      "sha256": "88167cd7183e3d22583628be6ffa7da3b7426221104fb9f1bd36537fb0a5cea8"
+    }
+  ],
+  "fresh_dependency_order": {
+    "SourceParallelWorkerClaimAllocation": [
+      "SourceParallelWorkerClaimMachine"
+    ],
+    "SourceParallelWorkerClaimMachine": [
+      "SourcePromiseSelectedQueuePrimitives",
+      "SourcePromiseSelectedCursorPrimitives"
+    ],
+    "SourceParallelWorkerClaimObservation": [
+      "SourceParallelWorkerClaimMachine"
+    ],
+    "SourcePromiseSelectedCursorPrimitives": [],
+    "SourcePromiseSelectedQueuePrimitives": []
+  },
+  "full_port_complete": false,
+  "literal_upstream_excerpts": [
+    {
+      "file": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/ConLeche/Driver/ParInstall.lean",
+        "sha256": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+      },
+      "first_line": 487,
+      "last_line": 492,
+      "text": "@[inline] def decCount (sc : Sched) (d : Nat) : IO Bool := do\n  match sc.counts[d]? with\n  | some r =>\n    let c \u2190 r.modifyGet fun c => (c - 1, c - 1)\n    return c == 0\n  | none => return false\n"
+    },
+    {
+      "file": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/ConLeche/Driver/ParInstall.lean",
+        "sha256": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+      },
+      "first_line": 520,
+      "last_line": 528,
+      "text": "def popDeferred (sc : Sched) : IO (Option Nat) := do\n  if (\u2190 sc.deferredN.get) == 0 then return none\n  sc.lock.lock\n  let k? \u2190 sc.deferred.modifyGet fun t => match t.min? with\n    | some k => (some k, t.erase k)\n    | none => (none, t)\n  if k?.isSome then sc.deferredN.modify (\u00b7 - 1)\n  sc.lock.unlock\n  return k?\n"
+    },
+    {
+      "file": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/ConLeche/Driver/ParInstall.lean",
+        "sha256": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+      },
+      "first_line": 550,
+      "last_line": 565,
+      "text": "partial def nextReady (sc : Sched) (n : Nat) (lo hi : Nat) :\n    IO (Option Nat \u00d7 Nat \u00d7 Nat) := do\n  if \u2190 sc.stop.get then return (none, lo, hi)\n  if let some d \u2190 popDeferred sc then return (some d, lo, hi)\n  let (k, lo, hi) \u2190 if lo < hi then pure (lo, lo + 1, hi) else\n    let lo' \u2190 sc.cursor.modifyGet fun c => (c, min n (c + cursorBlockSize))\n    pure (lo', lo' + 1, min n (lo' + cursorBlockSize))\n  if k < n then\n    if \u2190 decCount sc k then return (some k, lo, hi)\n    else nextReady sc n lo hi\n  else\n    sc.lock.lock\n    if !(\u2190 sc.stop.get) && (\u2190 sc.deferredN.get) == 0 then\n      sc.cv.wait sc.lock\n    sc.lock.unlock\n    nextReady sc n lo hi\n"
+    },
+    {
+      "file": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/ConLeche/Driver/ParInstall.lean",
+        "sha256": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+      },
+      "first_line": 670,
+      "last_line": 686,
+      "text": "/-- One worker (number `w`): install the record its last install made\nready, else the next ready one, repeat until stopped; returns its\ntiming.  `lo hi` is its claimed block (`nextReady`). -/\npartial def workerLoop (sh : Shared mode ds B S vis) (w : Nat) (st : WStats)\n    (cont : Option Nat) (lo hi : Nat) : IO WStats := do\n  let (k?, lo, hi) \u2190 match cont with\n    | some k => pure (some k, lo, hi)\n    | none => nextReady sh.sched ds.size lo hi\n  match k? with\n  | none => return st\n  | some k =>\n    if \u2190 tryTake sh k then\n      let (_, next, st) \u2190 installTimed sh w k st\n      workerLoop sh w st next lo hi\n    else\n      workerLoop sh w st none lo hi\n\n"
+    },
+    {
+      "file": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/ConLeche/Driver/ParInstall.lean",
+        "sha256": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787"
+      },
+      "first_line": 982,
+      "last_line": 1001,
+      "text": "  let sched : ParInstall.Sched :=\n    { counts, dependents, cursor := \u2190 IO.mkRef 0,\n      deferred := \u2190 IO.mkRef \u2205, deferredN := \u2190 IO.mkRef 0,\n      stop := \u2190 IO.mkRef false, lock := \u2190 Std.BaseMutex.new, cv := \u2190 Std.Condvar.new }\n  let selfStats \u2190 IO.mkRef ({} : WStats)\n  let sh : ParInstall.Shared mode ds B S vis :=\n    { slotP, state, sched, noMark, commitWait := \u2190 IO.mkRef 0,\n      commitLock := \u2190 Std.BaseMutex.new, commitCv := \u2190 Std.Condvar.new,\n      selfStats, live := \u2190 Live.new (if stride > 0 then jobs + 1 else 0) }\n  let tD \u2190 IO.monoMsNow\n  let tStart \u2190 IO.monoNanosNow\n  let mut tasks := #[]\n  for w in [0:jobs] do\n    tasks := tasks.push\n      (\u2190 IO.asTask (prio := .dedicated) (ParInstall.workerLoop sh w {} none 0 0))\n  -- the join of the workers, for the process's exit (see the end)\n  drain.set do\n    for t in tasks do\n      let _ \u2190 IO.wait t\n  let cst \u2190 IO.mkRef (Array.replicate 4 0)\n"
+    }
+  ],
+  "new_source_order": [
+    "SourcePromiseSelectedQueuePrimitives",
+    "SourcePromiseSelectedCursorPrimitives",
+    "SourceParallelWorkerClaimMachine",
+    "SourceParallelWorkerClaimAllocation",
+    "SourceParallelWorkerClaimObservation"
+  ],
+  "no_compiler_kernel_FIFO_parent_Docker_Git_or_shared_metadata_action": true,
+  "original_providers_checked_against_saved_4432": {
+    "SourceDeferredBase": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceDeferredBase.vo",
+        "sha256": "2fb881fc128f5513f5b042ff56e3cf30d28c882000d857b67fa6889dbc72d0c7"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceDeferredBase.v",
+        "sha256": "27e4c4db53b75a4eee650e0e045e93d8d53ba52f4e157479a7db66f886b82768"
+      }
+    },
+    "SourceDeferredCallerProgram": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceDeferredCallerProgram.vo",
+        "sha256": "55f9cc062e7d5005f41bdb9572d2af4c76f4e16a6f8e8f9f35701cb76aeff0e2"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceDeferredCallerProgram.v",
+        "sha256": "f544428f0d883f96551ea0509e0f1b4f6b10d507249bd71d3a94be005535f350"
+      }
+    },
+    "SourceDeferredConcurrentRefs": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceDeferredConcurrentRefs.vo",
+        "sha256": "ce0dc649e8f046a3ccb0b3252cf5c203f99dc5f72da043d5c9f44c8baf26a36c"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceDeferredConcurrentRefs.v",
+        "sha256": "7db66185ec04c8196764062dec793d12d6240a5d12cf14252231c0cb7241361d"
+      }
+    },
+    "SourceInstallCallerControl": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceInstallCallerControl.vo",
+        "sha256": "e43eb0eb2af66fcc9576e5c3716a569fefe33398a3fc5609f4127879b4f2fa21"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceInstallCallerControl.v",
+        "sha256": "2039625d8bc6e2b5d0d4e11397d74486369b3305356d78887098e57c2263a10d"
+      }
+    },
+    "SourceInstallPublicationArray": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceInstallPublicationArray.vo",
+        "sha256": "fc0d12544bd3dedccc27ef91bd80c3522bd47ed1444df389ef28555f5dc0c3c7"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceInstallPublicationArray.v",
+        "sha256": "beacd92221849e8c927a89d2cb107c712f50bcdd8677fbbc21f051374a8519ca"
+      }
+    },
+    "SourceInstallPublicationControl": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceInstallPublicationControl.vo",
+        "sha256": "dcfe44526085cbebeab3ff7cf94ce6a082734bfe13766f0f27564491f98a4c79"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceInstallPublicationControl.v",
+        "sha256": "0dfc0301d927aa8185c2e919e8a6deafb0e695d5c4c1cbb2c5f1618554c219cb"
+      }
+    },
+    "SourceParallelCallerMachine": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceParallelCallerMachine.vo",
+        "sha256": "ce5b44ab0bf6b6488169022d7eae85671f699a0e6f6dfc27af90a4a6a1971d5f"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelCallerMachine.v",
+        "sha256": "bf28a34575655d65677538bc7dc709c7cbec6a2b7a27e5f7268de0716d3cb508"
+      }
+    },
+    "SourceParallelInstallBody": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceParallelInstallBody.vo",
+        "sha256": "e0042a23ac4143d6d97aab9b4d62596edb1d3db8616313da0de3e76afce4c0b9"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelInstallBody.v",
+        "sha256": "c72c8b5676c2cf3b9dd6ebcfb7d54d578d4ce36d3366eb94f44932e924986795"
+      }
+    },
+    "SourceParallelInstallSpawnPrefix": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceParallelInstallSpawnPrefix.vo",
+        "sha256": "8e81781b2e23553dd0c53d987461da578652819fc20bda5af1dfae111d05bdf6"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelInstallSpawnPrefix.v",
+        "sha256": "00444cf793a443318ca728ad760799a5fdf5cbfb7d118cb4980399c593acfd43"
+      }
+    },
+    "SourceParallelInstallTaskOrigins": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceParallelInstallTaskOrigins.vo",
+        "sha256": "39e9680efeca9f2235253556454d455f1045386e0fca9211159e3ebd6dd562d1"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelInstallTaskOrigins.v",
+        "sha256": "3c0cbcaf6f461e88402c9291e067d50087d15b68303ae6420469d13e7044b046"
+      }
+    },
+    "SourceParallelReadWorkerProgram": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceParallelReadWorkerProgram.vo",
+        "sha256": "fee7fccf14822c3f22a4c3ce7ac1ce68b3db3b058e6cee56e4c1a562317e79f2"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelReadWorkerProgram.v",
+        "sha256": "094a8fd4fce7ba05af951bf9a71d4d83a9fa4257455c49d2fd58a848ce3e3ed4"
+      }
+    },
+    "SourceParallelTaskEffects": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceParallelTaskEffects.vo",
+        "sha256": "d206254000f7c2163d043f6222679ebf3d495ec3b22dd178e29f8496c2cfa0ae"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelTaskEffects.v",
+        "sha256": "7732b4ff29fe163db6d97c7c342ab43d076d60f369c4f969d4224040044f5592"
+      }
+    },
+    "SourceParallelTaskRegistration": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceParallelTaskRegistration.vo",
+        "sha256": "01606b55abfd2ed349537e0ee3017ffdd8feda33d1703e2cb5d692b74e20113e"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelTaskRegistration.v",
+        "sha256": "7cd1515f3dd9ae924352b0b629d4dc915259c9286ec698d1c52767e3ccd2e8b0"
+      }
+    },
+    "SourcePromiseCallerAmbient": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourcePromiseCallerAmbient.vo",
+        "sha256": "ee0bfe5687c574454f15d28fb06fcfb2aa5fb4d5f50a525c649e908a9bdc817d"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourcePromiseCallerAmbient.v",
+        "sha256": "3c7b848db7343a3072e402772e82edd48d8fdad0cf2eb543f049d000b63d85c1"
+      }
+    },
+    "SourcePromiseCallerForeign": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourcePromiseCallerForeign.vo",
+        "sha256": "706bc6b7ea46d559b911f32d7baad686eeb968a3e8a94c208a6007ef7b944f86"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourcePromiseCallerForeign.v",
+        "sha256": "8c1b83ab6a35b641b441a409ddbebd76343f2810264fc1517f9814a10363c2cc"
+      }
+    },
+    "SourcePromiseCallerPhysical": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourcePromiseCallerPhysical.vo",
+        "sha256": "8f2e91e06289a56cecd60378dc550e15e5d4c0ed6e97cf095d1d5b669003dc20"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourcePromiseCallerPhysical.v",
+        "sha256": "816127ee410426d68feebff52766a861fdcb97b05b3c2ce9c706b32ac2a9b789"
+      }
+    },
+    "SourcePromiseCallerScheduler": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourcePromiseCallerScheduler.vo",
+        "sha256": "ddf4e3d550f19fd5499d030373af855deb71b445d29083badb198df4b608eb4c"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourcePromiseCallerScheduler.v",
+        "sha256": "969a855423da5437b3b3b1c297ff59d3dfb938e5b64811dbae51969678ff8262"
+      }
+    },
+    "SourcePromiseConcreteRecordStep": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourcePromiseConcreteRecordStep.vo",
+        "sha256": "20d80b5ed983e6c4f75c1caea293e961620c8d04c17bc560aac3dc9ec1b53cce"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourcePromiseConcreteRecordStep.v",
+        "sha256": "8b3a5fc34fae3b970a2497961f6e51532e336c847b9b8b2fc51322b10672a21b"
+      }
+    },
+    "SourcePromiseFineRecordAction": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourcePromiseFineRecordAction.vo",
+        "sha256": "5437ec61ed0ad1033859fb86c09cf0fc83c838bb868a6204b4d10fcb90429bd3"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourcePromiseFineRecordAction.v",
+        "sha256": "6aa08b3420f8c3275465ab6b47d97bdf7599ce46cb059c3893c61eb40a8cf460"
+      }
+    },
+    "SourcePromiseFineSchedulerExecution": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourcePromiseFineSchedulerExecution.vo",
+        "sha256": "30db8b2fdab21d8265d79d6e3c864578fb2cb2093e30c3e26f9d9268ac402aa5"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourcePromiseFineSchedulerExecution.v",
+        "sha256": "75429ca47f81421f912ec1dfae3b80c1c338cf37deb5280c54edda5ee64fff0a"
+      }
+    },
+    "SourcePromiseForeignScheduler": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourcePromiseForeignScheduler.vo",
+        "sha256": "3f001637702b65ffa56361b4e532a550e2c40798d2b637a0e5a6fcff0db7026e"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourcePromiseForeignScheduler.v",
+        "sha256": "a187117d8bdfcf3159a416d94a34d9e4c43736685889a0332a05f57be02dcfe0"
+      }
+    },
+    "SourcePromiseRecordCall": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourcePromiseRecordCall.vo",
+        "sha256": "e8124539210d57b3aa0b98edd12695ee7369fdf81728f1880e5e30c42805bdca"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourcePromiseRecordCall.v",
+        "sha256": "cd29b357c1738c9a1e22a99ab39a37c801dd3894d5a9682f334d2d2b433fa5d7"
+      }
+    },
+    "SourcePromiseRecordReplyShape": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourcePromiseRecordReplyShape.vo",
+        "sha256": "2c15eff1ff94a2a6262f236cf10e83b970afc1500b4acea1f7dbb071447999cd"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourcePromiseRecordReplyShape.v",
+        "sha256": "559e17971384fadaac11701ccdbcdf819f62f78cd13b8c5d4df5774a58a583fa"
+      }
+    },
+    "SourceSchedulerCounterArrayCalls": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceSchedulerCounterArrayCalls.vo",
+        "sha256": "12717e8f7f887b5b214a26b65a45fb7bd1d2ba07bc8cfd1c887bb9ac3e69a8ba"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceSchedulerCounterArrayCalls.v",
+        "sha256": "b52cc88a886025a01fd1f57c6783e00361d5fb6ce87365c76d7abb398a920da3"
+      }
+    },
+    "SourceSchedulerCounterCells": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceSchedulerCounterCells.vo",
+        "sha256": "f8dff990a5732b1a893cf6e13e3b61443f096403e0809a5a97dc0df2dc5f5b01"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceSchedulerCounterCells.v",
+        "sha256": "be7018fbcc26f1571dd61a47c4f80d66ed4c34cb3249196bdfa7db55e57b413f"
+      }
+    },
+    "SourceSchedulerCounterTickProgress": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceSchedulerCounterTickProgress.vo",
+        "sha256": "6815d2595b7e6ebfb6b98215c2d449feae308260c192d830fa65df30d36392d6"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceSchedulerCounterTickProgress.v",
+        "sha256": "39889e4a49e01f1bd121f02b77c1c6eb1e0cd25d4d9dcd728b4b4a69c69425ea"
+      }
+    },
+    "SourceSchedulerCursorCalls": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceSchedulerCursorCalls.vo",
+        "sha256": "b4572e5cc9a096c41a1a8eb59e3c9a43ff3122469f99073f0a85cccef5f2c1a7"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceSchedulerCursorCalls.v",
+        "sha256": "66baab6cf0117682f94c440a1960ef5ca78ee8abfe7c18752a0f3152f3d7a5af"
+      }
+    },
+    "SourceSchedulerCursorRecordTicks": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceSchedulerCursorRecordTicks.vo",
+        "sha256": "40193ecde1109b2f28d89fb0454ba909a2004fd164761166104b26a6dc35fdd6"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceSchedulerCursorRecordTicks.v",
+        "sha256": "f5ef357e023b71b398e6d41da8600b487febb2db33978f7e02db05bd9793b316"
+      }
+    },
+    "SourceSchedulerGlobalReady": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceSchedulerGlobalReady.vo",
+        "sha256": "aed9c4398d42f153bc840649108ab72b4164ae03ea347ce4e56a9d17be4968b5"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceSchedulerGlobalReady.v",
+        "sha256": "3fc7456c6554d4e91bba5e0941fbdcb0c61bd99821315be436b79703c0262eec"
+      }
+    },
+    "SourceSchedulerGlobalState": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceSchedulerGlobalState.vo",
+        "sha256": "de3178e0f43729d76efae529a6c71a48b19f414c258005d4c4225cb780ec036f"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceSchedulerGlobalState.v",
+        "sha256": "a0c9a3ad55250335a643ee2aa840dcbce15b2382cd4c82dbbcb4faad605f240a"
+      }
+    },
+    "SourceSchedulerGlobalSteps": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceSchedulerGlobalSteps.vo",
+        "sha256": "c94e36a177678afdf3878ae57777185ceba45da7db4a33e508ebf8c0a1d77a04"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceSchedulerGlobalSteps.v",
+        "sha256": "d0c585f897d5d0c0ae6fe3584a28c0ad8397b418ba6f2b9306b3972560c1d214"
+      }
+    },
+    "SourceSchedulerLabelledRef": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceSchedulerLabelledRef.vo",
+        "sha256": "0169ef480c258e439a3761a51313a5326b1e96777d3df02609a6976a39846508"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceSchedulerLabelledRef.v",
+        "sha256": "cdb8c155033dc2c77a22724e0ff8a3a38fd063611dfdd51ad8d3afcb7d08ab04"
+      }
+    },
+    "SourceSchedulerLocalCursor": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceSchedulerLocalCursor.vo",
+        "sha256": "5528a4d5dc77af39396d9a73088d81d4b38210ba528444e12a2fdf1fe484f8f3"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceSchedulerLocalCursor.v",
+        "sha256": "abd02017d46bb21156266561591c4596de283d10dd444955b4e730790da76ce8"
+      }
+    },
+    "SourceSchedulerQueueActorAmbientCalls": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceSchedulerQueueActorAmbientCalls.vo",
+        "sha256": "cba1f119c07cadcc62d3e9139835818f4d3f7ce70eb8e05c566d5254a5ae054b"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceSchedulerQueueActorAmbientCalls.v",
+        "sha256": "25bb8e0f7c44e9a14ff418aabbd7d2a48a980075bfe47a5ac2b34f512739373b"
+      }
+    },
+    "SourceSchedulerQueueActorAmbientExecution": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceSchedulerQueueActorAmbientExecution.vo",
+        "sha256": "f9bcb6a42042c92240563dce0e44254d6b1f464324c9e0b929b63d63171f9987"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceSchedulerQueueActorAmbientExecution.v",
+        "sha256": "3ad2fc3f83d3a079ad9920758edd204139b72373e08a573d7aa7a91721c722c1"
+      }
+    },
+    "SourceSchedulerQueueActorCallEntry": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceSchedulerQueueActorCallEntry.vo",
+        "sha256": "a46df2343dc4bb75aa7266e873aab3379ecb460d53d9e20136ba995c8589c8ac"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceSchedulerQueueActorCallEntry.v",
+        "sha256": "82a872dc3df07604c8ee33160ab90faecf9688c14bb227c8443d03da2de05518"
+      }
+    },
+    "SourceSchedulerQueueActorCommands": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceSchedulerQueueActorCommands.vo",
+        "sha256": "b4c272a3040ab04f0564d32b4d9c044e423b74f09453d4c624c1f92666bfc001"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceSchedulerQueueActorCommands.v",
+        "sha256": "e6f8d1ae9e6d151c03b18161ef4d99b06bee95c01298cf9ebe82b245e9f8aab5"
+      }
+    },
+    "SourceSchedulerQueueActorCounterTicks": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceSchedulerQueueActorCounterTicks.vo",
+        "sha256": "4484872b1777781beaefc96f27cf006b0303b05c2aea516a4b21e519917de950"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceSchedulerQueueActorCounterTicks.v",
+        "sha256": "6df675cdbb252af1d0c83dc9979cd90e8c101d1f0d2dd09e166922fd2335b852"
+      }
+    },
+    "SourceSchedulerQueueActorCursorEntry": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceSchedulerQueueActorCursorEntry.vo",
+        "sha256": "17badbed66cf82b62007a36973c99f4a2304ccd9b8a6095a002252465a6c7d45"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceSchedulerQueueActorCursorEntry.v",
+        "sha256": "356098d4fad0e6eaa6ce6815a096b809519206e61307dbf681414b15672b6bfa"
+      }
+    },
+    "SourceSchedulerQueueActorExecution": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceSchedulerQueueActorExecution.vo",
+        "sha256": "ea8dc3044b3eef57598ff883c5e7af7cc147f20e06d129ae8b21d05ea967a316"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceSchedulerQueueActorExecution.v",
+        "sha256": "e973d2a080fc4512f1c7c982b2d3298eec54f6e2eb128310e64d6fbd4f7f29bd"
+      }
+    },
+    "SourceSchedulerQueueActorPacketOrigin": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceSchedulerQueueActorPacketOrigin.vo",
+        "sha256": "bd4192e514083fa09ad06a2699768f71ff4e51f8d2c77a82a6b2fc2fa6fada76"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceSchedulerQueueActorPacketOrigin.v",
+        "sha256": "47f54c7072273e1776f85aa0cd98fa0982daa95dc92ea3b34c47a15baafd4d50"
+      }
+    },
+    "SourceSchedulerQueueActorRouting": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceSchedulerQueueActorRouting.vo",
+        "sha256": "399e47df84c394a143407b39d719f2686a98d1319480e946138b9d370a55718d"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceSchedulerQueueActorRouting.v",
+        "sha256": "2ddd71b7a5e6afcd6afebd2e7fce2b2aff0cee85dc7270da31a9e685095a1dbb"
+      }
+    },
+    "SourceSchedulerQueueActorState": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceSchedulerQueueActorState.vo",
+        "sha256": "616f284bfa80fdce37045472dc72a5de34aef6d9c517648b9a4438fd9b989852"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceSchedulerQueueActorState.v",
+        "sha256": "6821360ca7c1be0337afed19c11397ac346db36c36e2cd650b1e950540272ce9"
+      }
+    },
+    "SourceSchedulerQueueCommandRecords": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceSchedulerQueueCommandRecords.vo",
+        "sha256": "144cb20295ad05d71ce1023ca55c10ae2f56a4de3fb08d2e3c8cc0df0b58b6e6"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceSchedulerQueueCommandRecords.v",
+        "sha256": "0f87deaacd886428c182959a7a53c0f089831ef774362993dd2090e027444d58"
+      }
+    },
+    "SourceSchedulerReplyMailbox": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceSchedulerReplyMailbox.vo",
+        "sha256": "a5e7bc2d469152507904ae8e424ead12f02f5bf6f0af84535e9200bf00956219"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceSchedulerReplyMailbox.v",
+        "sha256": "7d88e8b6f829b63124a595e2220d15f214678b39f305678b2cf5fe760ca53f1b"
+      }
+    },
+    "SourceSchedulerReplyMirror": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceSchedulerReplyMirror.vo",
+        "sha256": "1964eadbfb808132ef9a22e8963c6ee87901ab127777398503d042ecae95fbb9"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceSchedulerReplyMirror.v",
+        "sha256": "eca6c144fd90ecba338450b311f58a2fed5a905d319291b9e9e15e31af020b55"
+      }
+    },
+    "SourceSchedulerWorkerControl": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceSchedulerWorkerControl.vo",
+        "sha256": "aead1a6e5dbdc010e6e3a939950c88beaaef1d002a5b7aeefc1343553dbb0a60"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceSchedulerWorkerControl.v",
+        "sha256": "9778e1cc2de73732245c9284253dd1045b052e6e8be911faf0fcfda8b6cd20e4"
+      }
+    },
+    "SourceStats": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceStats.vo",
+        "sha256": "38633926398f45a4488ad78c16b3a6d13ba2e8a7807bb850f8db2e456a72bd07"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceStats.v",
+        "sha256": "7754fb9f385a25309ced9015e5bbf9a8427f44cb23f7d13ccba46e56417a45a1"
+      }
+    },
+    "SourceTypedRefHistory": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceTypedRefHistory.vo",
+        "sha256": "034cf7d7e349d41b9f043fe3ca76c698150bddbaa9993c4f2cc61a0ab1c2d4eb"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceTypedRefHistory.v",
+        "sha256": "b36e1a12003105d0b4508a3018aa41a85a4b9866600b9e94ac46415e9dea059d"
+      }
+    },
+    "SourceTypedRefProtocol": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceTypedRefProtocol.vo",
+        "sha256": "ccbbac21cf047af406bb0846080f209cb0194607186523da37fd21e568ab4064"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceTypedRefProtocol.v",
+        "sha256": "d163c5c5ca174eb2ff9fd89678429854e247448fd429878c5ca0276c8c9a1dbc"
+      }
+    },
+    "Syntax": {
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/Syntax.vo",
+        "sha256": "2765bde6172abb3fc8f5a497bf5d078ea4f666e3e7ae9f573293cb0fdf9ca845"
+      },
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/Syntax.v",
+        "sha256": "9b0ddc0b37bc98869f79ec11c29857c9896fd2150317491b5529e8d9dcc071e7"
+      }
+    }
+  },
+  "per_source_direct_original_provider_tables": {
+    "SourceParallelWorkerClaimAllocation": {
+      "SourceDeferredBase": {
+        "object_sha256": "2fb881fc128f5513f5b042ff56e3cf30d28c882000d857b67fa6889dbc72d0c7",
+        "source_sha256": "27e4c4db53b75a4eee650e0e045e93d8d53ba52f4e157479a7db66f886b82768"
+      },
+      "SourceParallelInstallSpawnPrefix": {
+        "object_sha256": "8e81781b2e23553dd0c53d987461da578652819fc20bda5af1dfae111d05bdf6",
+        "source_sha256": "00444cf793a443318ca728ad760799a5fdf5cbfb7d118cb4980399c593acfd43"
+      },
+      "SourceParallelInstallTaskOrigins": {
+        "object_sha256": "39e9680efeca9f2235253556454d455f1045386e0fca9211159e3ebd6dd562d1",
+        "source_sha256": "3c0cbcaf6f461e88402c9291e067d50087d15b68303ae6420469d13e7044b046"
+      },
+      "Syntax": {
+        "object_sha256": "2765bde6172abb3fc8f5a497bf5d078ea4f666e3e7ae9f573293cb0fdf9ca845",
+        "source_sha256": "9b0ddc0b37bc98869f79ec11c29857c9896fd2150317491b5529e8d9dcc071e7"
+      }
+    },
+    "SourceParallelWorkerClaimMachine": {
+      "SourceDeferredBase": {
+        "object_sha256": "2fb881fc128f5513f5b042ff56e3cf30d28c882000d857b67fa6889dbc72d0c7",
+        "source_sha256": "27e4c4db53b75a4eee650e0e045e93d8d53ba52f4e157479a7db66f886b82768"
+      },
+      "SourceDeferredCallerProgram": {
+        "object_sha256": "55f9cc062e7d5005f41bdb9572d2af4c76f4e16a6f8e8f9f35701cb76aeff0e2",
+        "source_sha256": "f544428f0d883f96551ea0509e0f1b4f6b10d507249bd71d3a94be005535f350"
+      },
+      "SourceInstallCallerControl": {
+        "object_sha256": "e43eb0eb2af66fcc9576e5c3716a569fefe33398a3fc5609f4127879b4f2fa21",
+        "source_sha256": "2039625d8bc6e2b5d0d4e11397d74486369b3305356d78887098e57c2263a10d"
+      },
+      "SourceInstallPublicationControl": {
+        "object_sha256": "dcfe44526085cbebeab3ff7cf94ce6a082734bfe13766f0f27564491f98a4c79",
+        "source_sha256": "0dfc0301d927aa8185c2e919e8a6deafb0e695d5c4c1cbb2c5f1618554c219cb"
+      },
+      "SourceParallelCallerMachine": {
+        "object_sha256": "ce5b44ab0bf6b6488169022d7eae85671f699a0e6f6dfc27af90a4a6a1971d5f",
+        "source_sha256": "bf28a34575655d65677538bc7dc709c7cbec6a2b7a27e5f7268de0716d3cb508"
+      },
+      "SourceParallelInstallBody": {
+        "object_sha256": "e0042a23ac4143d6d97aab9b4d62596edb1d3db8616313da0de3e76afce4c0b9",
+        "source_sha256": "c72c8b5676c2cf3b9dd6ebcfb7d54d578d4ce36d3366eb94f44932e924986795"
+      },
+      "SourceParallelInstallSpawnPrefix": {
+        "object_sha256": "8e81781b2e23553dd0c53d987461da578652819fc20bda5af1dfae111d05bdf6",
+        "source_sha256": "00444cf793a443318ca728ad760799a5fdf5cbfb7d118cb4980399c593acfd43"
+      },
+      "SourceParallelInstallTaskOrigins": {
+        "object_sha256": "39e9680efeca9f2235253556454d455f1045386e0fca9211159e3ebd6dd562d1",
+        "source_sha256": "3c0cbcaf6f461e88402c9291e067d50087d15b68303ae6420469d13e7044b046"
+      },
+      "SourceParallelReadWorkerProgram": {
+        "object_sha256": "fee7fccf14822c3f22a4c3ce7ac1ce68b3db3b058e6cee56e4c1a562317e79f2",
+        "source_sha256": "094a8fd4fce7ba05af951bf9a71d4d83a9fa4257455c49d2fd58a848ce3e3ed4"
+      },
+      "SourceParallelTaskEffects": {
+        "object_sha256": "d206254000f7c2163d043f6222679ebf3d495ec3b22dd178e29f8496c2cfa0ae",
+        "source_sha256": "7732b4ff29fe163db6d97c7c342ab43d076d60f369c4f969d4224040044f5592"
+      },
+      "SourceParallelTaskRegistration": {
+        "object_sha256": "01606b55abfd2ed349537e0ee3017ffdd8feda33d1703e2cb5d692b74e20113e",
+        "source_sha256": "7cd1515f3dd9ae924352b0b629d4dc915259c9286ec698d1c52767e3ccd2e8b0"
+      },
+      "SourcePromiseCallerAmbient": {
+        "object_sha256": "ee0bfe5687c574454f15d28fb06fcfb2aa5fb4d5f50a525c649e908a9bdc817d",
+        "source_sha256": "3c7b848db7343a3072e402772e82edd48d8fdad0cf2eb543f049d000b63d85c1"
+      },
+      "SourcePromiseCallerForeign": {
+        "object_sha256": "706bc6b7ea46d559b911f32d7baad686eeb968a3e8a94c208a6007ef7b944f86",
+        "source_sha256": "8c1b83ab6a35b641b441a409ddbebd76343f2810264fc1517f9814a10363c2cc"
+      },
+      "SourcePromiseCallerPhysical": {
+        "object_sha256": "8f2e91e06289a56cecd60378dc550e15e5d4c0ed6e97cf095d1d5b669003dc20",
+        "source_sha256": "816127ee410426d68feebff52766a861fdcb97b05b3c2ce9c706b32ac2a9b789"
+      },
+      "SourcePromiseCallerScheduler": {
+        "object_sha256": "ddf4e3d550f19fd5499d030373af855deb71b445d29083badb198df4b608eb4c",
+        "source_sha256": "969a855423da5437b3b3b1c297ff59d3dfb938e5b64811dbae51969678ff8262"
+      },
+      "SourcePromiseConcreteRecordStep": {
+        "object_sha256": "20d80b5ed983e6c4f75c1caea293e961620c8d04c17bc560aac3dc9ec1b53cce",
+        "source_sha256": "8b3a5fc34fae3b970a2497961f6e51532e336c847b9b8b2fc51322b10672a21b"
+      },
+      "SourcePromiseFineRecordAction": {
+        "object_sha256": "5437ec61ed0ad1033859fb86c09cf0fc83c838bb868a6204b4d10fcb90429bd3",
+        "source_sha256": "6aa08b3420f8c3275465ab6b47d97bdf7599ce46cb059c3893c61eb40a8cf460"
+      },
+      "SourcePromiseFineSchedulerExecution": {
+        "object_sha256": "30db8b2fdab21d8265d79d6e3c864578fb2cb2093e30c3e26f9d9268ac402aa5",
+        "source_sha256": "75429ca47f81421f912ec1dfae3b80c1c338cf37deb5280c54edda5ee64fff0a"
+      },
+      "SourceSchedulerCounterArrayCalls": {
+        "object_sha256": "12717e8f7f887b5b214a26b65a45fb7bd1d2ba07bc8cfd1c887bb9ac3e69a8ba",
+        "source_sha256": "b52cc88a886025a01fd1f57c6783e00361d5fb6ce87365c76d7abb398a920da3"
+      },
+      "SourceSchedulerCounterCells": {
+        "object_sha256": "f8dff990a5732b1a893cf6e13e3b61443f096403e0809a5a97dc0df2dc5f5b01",
+        "source_sha256": "be7018fbcc26f1571dd61a47c4f80d66ed4c34cb3249196bdfa7db55e57b413f"
+      },
+      "SourceSchedulerCounterTickProgress": {
+        "object_sha256": "6815d2595b7e6ebfb6b98215c2d449feae308260c192d830fa65df30d36392d6",
+        "source_sha256": "39889e4a49e01f1bd121f02b77c1c6eb1e0cd25d4d9dcd728b4b4a69c69425ea"
+      },
+      "SourceSchedulerCursorCalls": {
+        "object_sha256": "b4572e5cc9a096c41a1a8eb59e3c9a43ff3122469f99073f0a85cccef5f2c1a7",
+        "source_sha256": "66baab6cf0117682f94c440a1960ef5ca78ee8abfe7c18752a0f3152f3d7a5af"
+      },
+      "SourceSchedulerCursorRecordTicks": {
+        "object_sha256": "40193ecde1109b2f28d89fb0454ba909a2004fd164761166104b26a6dc35fdd6",
+        "source_sha256": "f5ef357e023b71b398e6d41da8600b487febb2db33978f7e02db05bd9793b316"
+      },
+      "SourceSchedulerGlobalReady": {
+        "object_sha256": "aed9c4398d42f153bc840649108ab72b4164ae03ea347ce4e56a9d17be4968b5",
+        "source_sha256": "3fc7456c6554d4e91bba5e0941fbdcb0c61bd99821315be436b79703c0262eec"
+      },
+      "SourceSchedulerGlobalState": {
+        "object_sha256": "de3178e0f43729d76efae529a6c71a48b19f414c258005d4c4225cb780ec036f",
+        "source_sha256": "a0c9a3ad55250335a643ee2aa840dcbce15b2382cd4c82dbbcb4faad605f240a"
+      },
+      "SourceSchedulerLocalCursor": {
+        "object_sha256": "5528a4d5dc77af39396d9a73088d81d4b38210ba528444e12a2fdf1fe484f8f3",
+        "source_sha256": "abd02017d46bb21156266561591c4596de283d10dd444955b4e730790da76ce8"
+      },
+      "SourceSchedulerQueueActorAmbientCalls": {
+        "object_sha256": "cba1f119c07cadcc62d3e9139835818f4d3f7ce70eb8e05c566d5254a5ae054b",
+        "source_sha256": "25bb8e0f7c44e9a14ff418aabbd7d2a48a980075bfe47a5ac2b34f512739373b"
+      },
+      "SourceSchedulerQueueActorAmbientExecution": {
+        "object_sha256": "f9bcb6a42042c92240563dce0e44254d6b1f464324c9e0b929b63d63171f9987",
+        "source_sha256": "3ad2fc3f83d3a079ad9920758edd204139b72373e08a573d7aa7a91721c722c1"
+      },
+      "SourceSchedulerQueueActorCallEntry": {
+        "object_sha256": "a46df2343dc4bb75aa7266e873aab3379ecb460d53d9e20136ba995c8589c8ac",
+        "source_sha256": "82a872dc3df07604c8ee33160ab90faecf9688c14bb227c8443d03da2de05518"
+      },
+      "SourceSchedulerQueueActorCounterTicks": {
+        "object_sha256": "4484872b1777781beaefc96f27cf006b0303b05c2aea516a4b21e519917de950",
+        "source_sha256": "6df675cdbb252af1d0c83dc9979cd90e8c101d1f0d2dd09e166922fd2335b852"
+      },
+      "SourceSchedulerQueueActorCursorEntry": {
+        "object_sha256": "17badbed66cf82b62007a36973c99f4a2304ccd9b8a6095a002252465a6c7d45",
+        "source_sha256": "356098d4fad0e6eaa6ce6815a096b809519206e61307dbf681414b15672b6bfa"
+      },
+      "SourceSchedulerQueueActorState": {
+        "object_sha256": "616f284bfa80fdce37045472dc72a5de34aef6d9c517648b9a4438fd9b989852",
+        "source_sha256": "6821360ca7c1be0337afed19c11397ac346db36c36e2cd650b1e950540272ce9"
+      },
+      "SourceStats": {
+        "object_sha256": "38633926398f45a4488ad78c16b3a6d13ba2e8a7807bb850f8db2e456a72bd07",
+        "source_sha256": "7754fb9f385a25309ced9015e5bbf9a8427f44cb23f7d13ccba46e56417a45a1"
+      },
+      "SourceTypedRefHistory": {
+        "object_sha256": "034cf7d7e349d41b9f043fe3ca76c698150bddbaa9993c4f2cc61a0ab1c2d4eb",
+        "source_sha256": "b36e1a12003105d0b4508a3018aa41a85a4b9866600b9e94ac46415e9dea059d"
+      },
+      "SourceTypedRefProtocol": {
+        "object_sha256": "ccbbac21cf047af406bb0846080f209cb0194607186523da37fd21e568ab4064",
+        "source_sha256": "d163c5c5ca174eb2ff9fd89678429854e247448fd429878c5ca0276c8c9a1dbc"
+      },
+      "Syntax": {
+        "object_sha256": "2765bde6172abb3fc8f5a497bf5d078ea4f666e3e7ae9f573293cb0fdf9ca845",
+        "source_sha256": "9b0ddc0b37bc98869f79ec11c29857c9896fd2150317491b5529e8d9dcc071e7"
+      }
+    },
+    "SourceParallelWorkerClaimObservation": {
+      "SourceDeferredBase": {
+        "object_sha256": "2fb881fc128f5513f5b042ff56e3cf30d28c882000d857b67fa6889dbc72d0c7",
+        "source_sha256": "27e4c4db53b75a4eee650e0e045e93d8d53ba52f4e157479a7db66f886b82768"
+      },
+      "SourceInstallCallerControl": {
+        "object_sha256": "e43eb0eb2af66fcc9576e5c3716a569fefe33398a3fc5609f4127879b4f2fa21",
+        "source_sha256": "2039625d8bc6e2b5d0d4e11397d74486369b3305356d78887098e57c2263a10d"
+      },
+      "SourceInstallPublicationArray": {
+        "object_sha256": "fc0d12544bd3dedccc27ef91bd80c3522bd47ed1444df389ef28555f5dc0c3c7",
+        "source_sha256": "beacd92221849e8c927a89d2cb107c712f50bcdd8677fbbc21f051374a8519ca"
+      },
+      "SourceParallelCallerMachine": {
+        "object_sha256": "ce5b44ab0bf6b6488169022d7eae85671f699a0e6f6dfc27af90a4a6a1971d5f",
+        "source_sha256": "bf28a34575655d65677538bc7dc709c7cbec6a2b7a27e5f7268de0716d3cb508"
+      },
+      "SourceParallelInstallBody": {
+        "object_sha256": "e0042a23ac4143d6d97aab9b4d62596edb1d3db8616313da0de3e76afce4c0b9",
+        "source_sha256": "c72c8b5676c2cf3b9dd6ebcfb7d54d578d4ce36d3366eb94f44932e924986795"
+      },
+      "SourcePromiseCallerForeign": {
+        "object_sha256": "706bc6b7ea46d559b911f32d7baad686eeb968a3e8a94c208a6007ef7b944f86",
+        "source_sha256": "8c1b83ab6a35b641b441a409ddbebd76343f2810264fc1517f9814a10363c2cc"
+      },
+      "SourcePromiseCallerScheduler": {
+        "object_sha256": "ddf4e3d550f19fd5499d030373af855deb71b445d29083badb198df4b608eb4c",
+        "source_sha256": "969a855423da5437b3b3b1c297ff59d3dfb938e5b64811dbae51969678ff8262"
+      },
+      "SourcePromiseConcreteRecordStep": {
+        "object_sha256": "20d80b5ed983e6c4f75c1caea293e961620c8d04c17bc560aac3dc9ec1b53cce",
+        "source_sha256": "8b3a5fc34fae3b970a2497961f6e51532e336c847b9b8b2fc51322b10672a21b"
+      },
+      "SourcePromiseFineRecordAction": {
+        "object_sha256": "5437ec61ed0ad1033859fb86c09cf0fc83c838bb868a6204b4d10fcb90429bd3",
+        "source_sha256": "6aa08b3420f8c3275465ab6b47d97bdf7599ce46cb059c3893c61eb40a8cf460"
+      },
+      "SourcePromiseFineSchedulerExecution": {
+        "object_sha256": "30db8b2fdab21d8265d79d6e3c864578fb2cb2093e30c3e26f9d9268ac402aa5",
+        "source_sha256": "75429ca47f81421f912ec1dfae3b80c1c338cf37deb5280c54edda5ee64fff0a"
+      },
+      "SourcePromiseRecordCall": {
+        "object_sha256": "e8124539210d57b3aa0b98edd12695ee7369fdf81728f1880e5e30c42805bdca",
+        "source_sha256": "cd29b357c1738c9a1e22a99ab39a37c801dd3894d5a9682f334d2d2b433fa5d7"
+      },
+      "SourcePromiseRecordReplyShape": {
+        "object_sha256": "2c15eff1ff94a2a6262f236cf10e83b970afc1500b4acea1f7dbb071447999cd",
+        "source_sha256": "559e17971384fadaac11701ccdbcdf819f62f78cd13b8c5d4df5774a58a583fa"
+      },
+      "SourceSchedulerQueueActorPacketOrigin": {
+        "object_sha256": "bd4192e514083fa09ad06a2699768f71ff4e51f8d2c77a82a6b2fc2fa6fada76",
+        "source_sha256": "47f54c7072273e1776f85aa0cd98fa0982daa95dc92ea3b34c47a15baafd4d50"
+      },
+      "SourceSchedulerWorkerControl": {
+        "object_sha256": "aead1a6e5dbdc010e6e3a939950c88beaaef1d002a5b7aeefc1343553dbb0a60",
+        "source_sha256": "9778e1cc2de73732245c9284253dd1045b052e6e8be911faf0fcfda8b6cd20e4"
+      },
+      "SourceStats": {
+        "object_sha256": "38633926398f45a4488ad78c16b3a6d13ba2e8a7807bb850f8db2e456a72bd07",
+        "source_sha256": "7754fb9f385a25309ced9015e5bbf9a8427f44cb23f7d13ccba46e56417a45a1"
+      },
+      "Syntax": {
+        "object_sha256": "2765bde6172abb3fc8f5a497bf5d078ea4f666e3e7ae9f573293cb0fdf9ca845",
+        "source_sha256": "9b0ddc0b37bc98869f79ec11c29857c9896fd2150317491b5529e8d9dcc071e7"
+      }
+    },
+    "SourcePromiseSelectedCursorPrimitives": {
+      "SourceDeferredBase": {
+        "object_sha256": "2fb881fc128f5513f5b042ff56e3cf30d28c882000d857b67fa6889dbc72d0c7",
+        "source_sha256": "27e4c4db53b75a4eee650e0e045e93d8d53ba52f4e157479a7db66f886b82768"
+      },
+      "SourceParallelInstallBody": {
+        "object_sha256": "e0042a23ac4143d6d97aab9b4d62596edb1d3db8616313da0de3e76afce4c0b9",
+        "source_sha256": "c72c8b5676c2cf3b9dd6ebcfb7d54d578d4ce36d3366eb94f44932e924986795"
+      },
+      "SourcePromiseCallerAmbient": {
+        "object_sha256": "ee0bfe5687c574454f15d28fb06fcfb2aa5fb4d5f50a525c649e908a9bdc817d",
+        "source_sha256": "3c7b848db7343a3072e402772e82edd48d8fdad0cf2eb543f049d000b63d85c1"
+      },
+      "SourcePromiseCallerForeign": {
+        "object_sha256": "706bc6b7ea46d559b911f32d7baad686eeb968a3e8a94c208a6007ef7b944f86",
+        "source_sha256": "8c1b83ab6a35b641b441a409ddbebd76343f2810264fc1517f9814a10363c2cc"
+      },
+      "SourcePromiseCallerScheduler": {
+        "object_sha256": "ddf4e3d550f19fd5499d030373af855deb71b445d29083badb198df4b608eb4c",
+        "source_sha256": "969a855423da5437b3b3b1c297ff59d3dfb938e5b64811dbae51969678ff8262"
+      },
+      "SourcePromiseFineSchedulerExecution": {
+        "object_sha256": "30db8b2fdab21d8265d79d6e3c864578fb2cb2093e30c3e26f9d9268ac402aa5",
+        "source_sha256": "75429ca47f81421f912ec1dfae3b80c1c338cf37deb5280c54edda5ee64fff0a"
+      },
+      "SourcePromiseForeignScheduler": {
+        "object_sha256": "3f001637702b65ffa56361b4e532a550e2c40798d2b637a0e5a6fcff0db7026e",
+        "source_sha256": "a187117d8bdfcf3159a416d94a34d9e4c43736685889a0332a05f57be02dcfe0"
+      },
+      "SourceSchedulerCounterCells": {
+        "object_sha256": "f8dff990a5732b1a893cf6e13e3b61443f096403e0809a5a97dc0df2dc5f5b01",
+        "source_sha256": "be7018fbcc26f1571dd61a47c4f80d66ed4c34cb3249196bdfa7db55e57b413f"
+      },
+      "SourceSchedulerCounterTickProgress": {
+        "object_sha256": "6815d2595b7e6ebfb6b98215c2d449feae308260c192d830fa65df30d36392d6",
+        "source_sha256": "39889e4a49e01f1bd121f02b77c1c6eb1e0cd25d4d9dcd728b4b4a69c69425ea"
+      },
+      "SourceSchedulerCursorCalls": {
+        "object_sha256": "b4572e5cc9a096c41a1a8eb59e3c9a43ff3122469f99073f0a85cccef5f2c1a7",
+        "source_sha256": "66baab6cf0117682f94c440a1960ef5ca78ee8abfe7c18752a0f3152f3d7a5af"
+      },
+      "SourceSchedulerCursorRecordTicks": {
+        "object_sha256": "40193ecde1109b2f28d89fb0454ba909a2004fd164761166104b26a6dc35fdd6",
+        "source_sha256": "f5ef357e023b71b398e6d41da8600b487febb2db33978f7e02db05bd9793b316"
+      },
+      "SourceSchedulerGlobalState": {
+        "object_sha256": "de3178e0f43729d76efae529a6c71a48b19f414c258005d4c4225cb780ec036f",
+        "source_sha256": "a0c9a3ad55250335a643ee2aa840dcbce15b2382cd4c82dbbcb4faad605f240a"
+      },
+      "SourceSchedulerGlobalSteps": {
+        "object_sha256": "c94e36a177678afdf3878ae57777185ceba45da7db4a33e508ebf8c0a1d77a04",
+        "source_sha256": "d0c585f897d5d0c0ae6fe3584a28c0ad8397b418ba6f2b9306b3972560c1d214"
+      },
+      "SourceSchedulerLabelledRef": {
+        "object_sha256": "0169ef480c258e439a3761a51313a5326b1e96777d3df02609a6976a39846508",
+        "source_sha256": "cdb8c155033dc2c77a22724e0ff8a3a38fd063611dfdd51ad8d3afcb7d08ab04"
+      },
+      "SourceSchedulerLocalCursor": {
+        "object_sha256": "5528a4d5dc77af39396d9a73088d81d4b38210ba528444e12a2fdf1fe484f8f3",
+        "source_sha256": "abd02017d46bb21156266561591c4596de283d10dd444955b4e730790da76ce8"
+      },
+      "SourceSchedulerQueueActorAmbientExecution": {
+        "object_sha256": "f9bcb6a42042c92240563dce0e44254d6b1f464324c9e0b929b63d63171f9987",
+        "source_sha256": "3ad2fc3f83d3a079ad9920758edd204139b72373e08a573d7aa7a91721c722c1"
+      },
+      "SourceSchedulerQueueActorCounterTicks": {
+        "object_sha256": "4484872b1777781beaefc96f27cf006b0303b05c2aea516a4b21e519917de950",
+        "source_sha256": "6df675cdbb252af1d0c83dc9979cd90e8c101d1f0d2dd09e166922fd2335b852"
+      },
+      "SourceSchedulerQueueActorCursorEntry": {
+        "object_sha256": "17badbed66cf82b62007a36973c99f4a2304ccd9b8a6095a002252465a6c7d45",
+        "source_sha256": "356098d4fad0e6eaa6ce6815a096b809519206e61307dbf681414b15672b6bfa"
+      },
+      "SourceSchedulerQueueActorExecution": {
+        "object_sha256": "ea8dc3044b3eef57598ff883c5e7af7cc147f20e06d129ae8b21d05ea967a316",
+        "source_sha256": "e973d2a080fc4512f1c7c982b2d3298eec54f6e2eb128310e64d6fbd4f7f29bd"
+      },
+      "SourceSchedulerQueueActorPacketOrigin": {
+        "object_sha256": "bd4192e514083fa09ad06a2699768f71ff4e51f8d2c77a82a6b2fc2fa6fada76",
+        "source_sha256": "47f54c7072273e1776f85aa0cd98fa0982daa95dc92ea3b34c47a15baafd4d50"
+      },
+      "SourceSchedulerQueueActorRouting": {
+        "object_sha256": "399e47df84c394a143407b39d719f2686a98d1319480e946138b9d370a55718d",
+        "source_sha256": "2ddd71b7a5e6afcd6afebd2e7fce2b2aff0cee85dc7270da31a9e685095a1dbb"
+      },
+      "SourceSchedulerQueueActorState": {
+        "object_sha256": "616f284bfa80fdce37045472dc72a5de34aef6d9c517648b9a4438fd9b989852",
+        "source_sha256": "6821360ca7c1be0337afed19c11397ac346db36c36e2cd650b1e950540272ce9"
+      },
+      "SourceSchedulerReplyMailbox": {
+        "object_sha256": "a5e7bc2d469152507904ae8e424ead12f02f5bf6f0af84535e9200bf00956219",
+        "source_sha256": "7d88e8b6f829b63124a595e2220d15f214678b39f305678b2cf5fe760ca53f1b"
+      },
+      "SourceSchedulerReplyMirror": {
+        "object_sha256": "1964eadbfb808132ef9a22e8963c6ee87901ab127777398503d042ecae95fbb9",
+        "source_sha256": "eca6c144fd90ecba338450b311f58a2fed5a905d319291b9e9e15e31af020b55"
+      },
+      "SourceTypedRefHistory": {
+        "object_sha256": "034cf7d7e349d41b9f043fe3ca76c698150bddbaa9993c4f2cc61a0ab1c2d4eb",
+        "source_sha256": "b36e1a12003105d0b4508a3018aa41a85a4b9866600b9e94ac46415e9dea059d"
+      },
+      "SourceTypedRefProtocol": {
+        "object_sha256": "ccbbac21cf047af406bb0846080f209cb0194607186523da37fd21e568ab4064",
+        "source_sha256": "d163c5c5ca174eb2ff9fd89678429854e247448fd429878c5ca0276c8c9a1dbc"
+      },
+      "Syntax": {
+        "object_sha256": "2765bde6172abb3fc8f5a497bf5d078ea4f666e3e7ae9f573293cb0fdf9ca845",
+        "source_sha256": "9b0ddc0b37bc98869f79ec11c29857c9896fd2150317491b5529e8d9dcc071e7"
+      }
+    },
+    "SourcePromiseSelectedQueuePrimitives": {
+      "SourceDeferredBase": {
+        "object_sha256": "2fb881fc128f5513f5b042ff56e3cf30d28c882000d857b67fa6889dbc72d0c7",
+        "source_sha256": "27e4c4db53b75a4eee650e0e045e93d8d53ba52f4e157479a7db66f886b82768"
+      },
+      "SourceDeferredCallerProgram": {
+        "object_sha256": "55f9cc062e7d5005f41bdb9572d2af4c76f4e16a6f8e8f9f35701cb76aeff0e2",
+        "source_sha256": "f544428f0d883f96551ea0509e0f1b4f6b10d507249bd71d3a94be005535f350"
+      },
+      "SourceDeferredConcurrentRefs": {
+        "object_sha256": "ce0dc649e8f046a3ccb0b3252cf5c203f99dc5f72da043d5c9f44c8baf26a36c",
+        "source_sha256": "7db66185ec04c8196764062dec793d12d6240a5d12cf14252231c0cb7241361d"
+      },
+      "SourceParallelInstallBody": {
+        "object_sha256": "e0042a23ac4143d6d97aab9b4d62596edb1d3db8616313da0de3e76afce4c0b9",
+        "source_sha256": "c72c8b5676c2cf3b9dd6ebcfb7d54d578d4ce36d3366eb94f44932e924986795"
+      },
+      "SourcePromiseCallerAmbient": {
+        "object_sha256": "ee0bfe5687c574454f15d28fb06fcfb2aa5fb4d5f50a525c649e908a9bdc817d",
+        "source_sha256": "3c7b848db7343a3072e402772e82edd48d8fdad0cf2eb543f049d000b63d85c1"
+      },
+      "SourcePromiseCallerForeign": {
+        "object_sha256": "706bc6b7ea46d559b911f32d7baad686eeb968a3e8a94c208a6007ef7b944f86",
+        "source_sha256": "8c1b83ab6a35b641b441a409ddbebd76343f2810264fc1517f9814a10363c2cc"
+      },
+      "SourcePromiseCallerScheduler": {
+        "object_sha256": "ddf4e3d550f19fd5499d030373af855deb71b445d29083badb198df4b608eb4c",
+        "source_sha256": "969a855423da5437b3b3b1c297ff59d3dfb938e5b64811dbae51969678ff8262"
+      },
+      "SourcePromiseFineSchedulerExecution": {
+        "object_sha256": "30db8b2fdab21d8265d79d6e3c864578fb2cb2093e30c3e26f9d9268ac402aa5",
+        "source_sha256": "75429ca47f81421f912ec1dfae3b80c1c338cf37deb5280c54edda5ee64fff0a"
+      },
+      "SourcePromiseForeignScheduler": {
+        "object_sha256": "3f001637702b65ffa56361b4e532a550e2c40798d2b637a0e5a6fcff0db7026e",
+        "source_sha256": "a187117d8bdfcf3159a416d94a34d9e4c43736685889a0332a05f57be02dcfe0"
+      },
+      "SourceSchedulerQueueActorAmbientCalls": {
+        "object_sha256": "cba1f119c07cadcc62d3e9139835818f4d3f7ce70eb8e05c566d5254a5ae054b",
+        "source_sha256": "25bb8e0f7c44e9a14ff418aabbd7d2a48a980075bfe47a5ac2b34f512739373b"
+      },
+      "SourceSchedulerQueueActorAmbientExecution": {
+        "object_sha256": "f9bcb6a42042c92240563dce0e44254d6b1f464324c9e0b929b63d63171f9987",
+        "source_sha256": "3ad2fc3f83d3a079ad9920758edd204139b72373e08a573d7aa7a91721c722c1"
+      },
+      "SourceSchedulerQueueActorCallEntry": {
+        "object_sha256": "a46df2343dc4bb75aa7266e873aab3379ecb460d53d9e20136ba995c8589c8ac",
+        "source_sha256": "82a872dc3df07604c8ee33160ab90faecf9688c14bb227c8443d03da2de05518"
+      },
+      "SourceSchedulerQueueActorCommands": {
+        "object_sha256": "b4c272a3040ab04f0564d32b4d9c044e423b74f09453d4c624c1f92666bfc001",
+        "source_sha256": "e6f8d1ae9e6d151c03b18161ef4d99b06bee95c01298cf9ebe82b245e9f8aab5"
+      },
+      "SourceSchedulerQueueActorExecution": {
+        "object_sha256": "ea8dc3044b3eef57598ff883c5e7af7cc147f20e06d129ae8b21d05ea967a316",
+        "source_sha256": "e973d2a080fc4512f1c7c982b2d3298eec54f6e2eb128310e64d6fbd4f7f29bd"
+      },
+      "SourceSchedulerQueueActorPacketOrigin": {
+        "object_sha256": "bd4192e514083fa09ad06a2699768f71ff4e51f8d2c77a82a6b2fc2fa6fada76",
+        "source_sha256": "47f54c7072273e1776f85aa0cd98fa0982daa95dc92ea3b34c47a15baafd4d50"
+      },
+      "SourceSchedulerQueueActorState": {
+        "object_sha256": "616f284bfa80fdce37045472dc72a5de34aef6d9c517648b9a4438fd9b989852",
+        "source_sha256": "6821360ca7c1be0337afed19c11397ac346db36c36e2cd650b1e950540272ce9"
+      },
+      "SourceSchedulerQueueCommandRecords": {
+        "object_sha256": "144cb20295ad05d71ce1023ca55c10ae2f56a4de3fb08d2e3c8cc0df0b58b6e6",
+        "source_sha256": "0f87deaacd886428c182959a7a53c0f089831ef774362993dd2090e027444d58"
+      },
+      "SourceTypedRefProtocol": {
+        "object_sha256": "ccbbac21cf047af406bb0846080f209cb0194607186523da37fd21e568ab4064",
+        "source_sha256": "d163c5c5ca174eb2ff9fd89678429854e247448fd429878c5ca0276c8c9a1dbc"
+      },
+      "Syntax": {
+        "object_sha256": "2765bde6172abb3fc8f5a497bf5d078ea4f666e3e7ae9f573293cb0fdf9ca845",
+        "source_sha256": "9b0ddc0b37bc98869f79ec11c29857c9896fd2150317491b5529e8d9dcc071e7"
+      }
+    }
+  },
+  "preserved_intermediate_source_snapshots": [
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-worker-claim-machine-pop-draft-v2-SourcePromiseSelectedQueuePrimitives.v",
+      "sha256": "7c258b0d33591d3b31375279ab535936c8a773c4b8dd0eea857080e766b8ffe3"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-worker-claim-machine-pop-draft-v2-SourcePromiseSelectedCursorPrimitives.v",
+      "sha256": "1e1aea055e9cc948b11a62a7f93d9a344c73fe4d65ef4468731461b3767f8dde"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-worker-claim-machine-draft-v1-SourceParallelWorkerClaimMachine.v",
+      "sha256": "5b06339661f0928dd9ce69f74810300898174a691ad301f5fb9f5c92ba346e64"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-worker-claim-machine-draft-v1-SourceParallelWorkerClaimObservation.v",
+      "sha256": "3f30c792a4bc3ccad8e9c046aaa2d05df67947a214e55d0929905ebfefff5885"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-worker-claim-machine-pop-draft-v2-SourceParallelWorkerClaimMachine.v",
+      "sha256": "74952506bac4ebc674e45beed768e3eb952faf00a585fbe5a70f2b4e287e7276"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-worker-claim-machine-pop-draft-v2-SourceParallelWorkerClaimObservation.v",
+      "sha256": "2ff358d2bf35df87bf9518b21eb7c245f736e9771c4a2887f677b2b1e5f816af"
+    }
+  ],
+  "preserved_prefix_packet": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-worker-claim-machine-source-proposal-v1.json",
+    "sha256": "0228c86bcd6a47644a3fa218224bfe147223a3ffdec4de2bda2ddc87fd3b43a6"
+  },
+  "remaining_obligations": [
+    "Every new body is uncompiled/unsealed. Lexical balance/no-admission checks and source/provider hashes are not Rocq checking.",
+    "Phase-sensitive equality of outer low/high and cursor ghost blocks still needs induction from initialization, particularly between physical Modify and CursorWaiting reply consumption. The draft does not claim this from global cursor ownership alone.",
+    "Per-PC reference availability/pending-none and selected decrement request totality still need derived ownership invariants. Existing total ghost/mirror lemmas are available; no new callback may stand in for them.",
+    "Pop entry requires the actual returned queue control and free lock phase. The selected primitive construction is sound-by-source but complete progress/phase availability for initialized workers remains to be proved; no arbitrary queue-history premise is introduced.",
+    "WaitBoundary is terminal at the saturated branch. Actual mutex acquire, locked stop/count reads, release/wake/reacquire and recurse must be selected by outer PCs and contribute justified foreign steps.",
+    "InstallBoundary, Returning result storage, RegisterDrain and Main commit/callback/cleanup PCs remain unintegrated. noMark is preserved in origin and no installation is executed here; marking is not erased.",
+    "The explicit abstract allocator proves actor separation and no overwrite, not native task/thread/shared-reference identity. Actor S lane still needs transport to lane-indexed live reporting and native worker allocation.",
+    "Finite waiting histories do not establish fairness or termination. Final recursive kernel audit and full-port acceptance remain outstanding."
+  ],
+  "saved_base": {
+    "commit_reported_by_root": "93337ca4ee0d2ebcbc012c6bc42ada7d7dc17d10",
+    "module_count": 4432,
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-selected-record-call-closure-checkpoint.json",
+    "sha256": "3a4fc36e6d7d9c6ca8f08adf9a8fc95060df5040152059c6b39628d75b5738f0"
+  },
+  "section_parameter_source_audit": {
+    "SelectedCursorPrimitives.Step": "V ds actor; hash/base/gate/jobs are absent from definition and retained only by actual/foreign theorem conclusions",
+    "SelectedQueuePrimitives.Step": "V hash base gate ds jobs actor; all used through concrete Commands.Step",
+    "WorkerClaimMachine.Step": "ds hash base gate jobs sharedId noMark; mode/fuel/pins/parts retained only in semantic projection conclusions"
+  },
+  "source_binding": {
+    "counter": "CountWaiting selects exact key/actor advance and deliver. The received update uses destination=None, exactly the accepted SourceSchedulerCursorRecordReply.receive shape. No release-buffer insertion is invented.",
+    "cursor": "CursorBoundary chooses local vs fresh based on stored low/high; fresh invokes actual modifyGet(claim length ds), selects that actor's physical ticks and reads its Returned(inr key). CursorSelected invokes the real selected decrement with Some key label, or the actual saturated skip. CursorWaiting is a separate phase because the ghost block changes at Modify before outer reply consumption.",
+    "initialization": "initial_reference_values identifies abstract stop=false, cursor=0, empty blocks, returned queue controls and exact initial dependency counts. initialized_count_slot derives an in-bounds actual count cell and its mirror validity from source initialized history. Native allocation/address/task identity is expressly not proved.",
+    "observation": "The existing waiting interval is extended through actual pop/cursor/count transitions using derived record-array frames. Only caller projection erases real stop-cell steps; full physical common runtime remains separate. Original old Claim statement is untouched.",
+    "pop": "PopBoundary now enters the actual per-actor Pop program after reading its real Returned PC and lock phase. PopRunning can execute only that stored actor's command/count/tree primitive; no arbitrary routing or whole-execution callback.",
+    "reply": "delivered_value extracts the Boolean from actual physical Returned(inr value). Machine.actual_count_answer derives the necessary mirror from initialized selected execution through caller_projection/history and existing physical/global invariant, not from a semantic callback.",
+    "spawn": "Future/Recorded/Owned/Ordered are preserved from actual initial state. next_spawn_fresh derives no actor-slot overwrite, next_spawn_preserves_occupied retains existing cells, reachable_origin ties stored actor S lane to the exact dedicated origin/shared/noMark/initial worker descriptor, and reachable_ordered derives phase-list/ordered-ledger agreement."
+  },
+  "sources": {
+    "SourceParallelWorkerClaimAllocation": {
+      "immutable_archive": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-worker-claim-machine-draft-v3-SourceParallelWorkerClaimAllocation.v",
+        "sha256": "6b8a92401507796ab692d3079a663f5f5cfe9854caf94e9ef56f399e7671939f"
+      },
+      "lines": 202,
+      "no_local_Module_alias": true,
+      "uncompiled_proof_body_count": 15,
+      "working_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelWorkerClaimAllocation.v",
+        "sha256": "6b8a92401507796ab692d3079a663f5f5cfe9854caf94e9ef56f399e7671939f"
+      }
+    },
+    "SourceParallelWorkerClaimMachine": {
+      "immutable_archive": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-worker-claim-machine-draft-v3-SourceParallelWorkerClaimMachine.v",
+        "sha256": "7dfd14f9a230efb82ff6da7b5aaef9203dd72fc4759ab19d3155ba7403b7decd"
+      },
+      "lines": 456,
+      "no_local_Module_alias": true,
+      "uncompiled_proof_body_count": 14,
+      "working_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelWorkerClaimMachine.v",
+        "sha256": "7dfd14f9a230efb82ff6da7b5aaef9203dd72fc4759ab19d3155ba7403b7decd"
+      }
+    },
+    "SourceParallelWorkerClaimObservation": {
+      "immutable_archive": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-worker-claim-machine-draft-v3-SourceParallelWorkerClaimObservation.v",
+        "sha256": "512af7bef050b59e6962ee06e1586ff1a6b1c37b4e98c4c31d4a6d460b0fc17e"
+      },
+      "lines": 136,
+      "no_local_Module_alias": true,
+      "uncompiled_proof_body_count": 3,
+      "working_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelWorkerClaimObservation.v",
+        "sha256": "512af7bef050b59e6962ee06e1586ff1a6b1c37b4e98c4c31d4a6d460b0fc17e"
+      }
+    },
+    "SourcePromiseSelectedCursorPrimitives": {
+      "immutable_archive": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-worker-claim-machine-draft-v3-SourcePromiseSelectedCursorPrimitives.v",
+        "sha256": "5eee8d825649f08293c3ec8f3651221e56996cef1649aabc172f761d673d7753"
+      },
+      "lines": 138,
+      "no_local_Module_alias": true,
+      "uncompiled_proof_body_count": 4,
+      "working_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourcePromiseSelectedCursorPrimitives.v",
+        "sha256": "5eee8d825649f08293c3ec8f3651221e56996cef1649aabc172f761d673d7753"
+      }
+    },
+    "SourcePromiseSelectedQueuePrimitives": {
+      "immutable_archive": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-worker-claim-machine-draft-v3-SourcePromiseSelectedQueuePrimitives.v",
+        "sha256": "7c258b0d33591d3b31375279ab535936c8a773c4b8dd0eea857080e766b8ffe3"
+      },
+      "lines": 93,
+      "no_local_Module_alias": true,
+      "uncompiled_proof_body_count": 4,
+      "working_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourcePromiseSelectedQueuePrimitives.v",
+        "sha256": "7c258b0d33591d3b31375279ab535936c8a773c4b8dd0eea857080e766b8ffe3"
+      }
+    }
+  },
+  "status": "source_only_uncompiled_unsealed_no_firstcheck_requested",
+  "unique_original_provider_count": 51
+}

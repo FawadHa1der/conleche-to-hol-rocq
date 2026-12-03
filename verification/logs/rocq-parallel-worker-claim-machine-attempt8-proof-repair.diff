@@ -1,0 +1,11 @@
+--- attempt7/SourceParallelWorkerCounterAvailability.v
++++ attempt8/SourceParallelWorkerCounterAvailability.v
+@@ -211,7 +211,7 @@
+  - eapply(updated_range s);[exact Before|intro Bound;exact Inside].
+  - eapply(updated_range s);[exact Before|exact I].
+  - eapply(updated_range s);[exact Before|exact I].
+- - eapply(updated_range s);[exact Before|apply SourceSchedulerCursorCalls.advances].
++ - eapply(updated_range s);[exact Before|exact(SourceSchedulerCursorCalls.advances(length ds)key0)].
+  - eapply(updated_range s);[exact Before|exact I].
+  - eapply(updated_range s);[exact Before|exact I].
+  - eapply(updated_range s);[exact Before|exact I].

@@ -1,0 +1,12 @@
+--- attempt3/SourceParallelWorkerClaimAllocation.v
++++ attempt4/SourceParallelWorkerClaimAllocation.v
+@@ -27,7 +27,8 @@
+ Proof.
+  induction amount as[|amount IH];intro first.
+  - cbn[seq app];rewrite Nat.add_0_r;reflexivity.
+- - cbn[seq app];rewrite IH;replace(S first+amount)with(first+S amount)by lia;reflexivity.
++ - change(first::seq(S first)(S amount)=first::(seq(S first)amount++[first+S amount])).
++   f_equal;rewrite IH;replace(S first+amount)with(first+S amount)by lia;reflexivity.
+ Qed.
+ Lemma updated_empty s actor old next runtime observer:
+  SourceParallelWorkerClaimMachine.workers s actor=Some old->

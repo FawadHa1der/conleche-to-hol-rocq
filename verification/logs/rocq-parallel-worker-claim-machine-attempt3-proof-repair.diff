@@ -1,0 +1,12 @@
+--- attempt2/SourceParallelWorkerClaimMachine.v
++++ attempt3/SourceParallelWorkerClaimMachine.v
+@@ -430,8 +430,7 @@
+  Step before actor after->workers before 0=None->workers after 0=None.
+ Proof.
+  intro Run;destruct Run;intro Empty;cbn[workers updated];try exact Empty.
+- - rewrite put_other;[exact Empty|discriminate].
+- all:rewrite put_other;[exact Empty|intro Equal;subst actor;congruence].
++ all:rewrite put_other;[exact Empty|intro Equal;subst;congruence].
+ Qed.
+ Theorem reachable_main_separation stride programs actors after:
+  Runs(initial ds hash base gate jobs stride programs)actors after->workers after 0=None.

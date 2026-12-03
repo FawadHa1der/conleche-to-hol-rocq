@@ -1,0 +1,68 @@
+{
+  "status": "author_source_fidelity_review_no_compiler",
+  "source_proposal": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-worker-claim-machine-source-proposal-v5.json",
+  "source_proposal_sha256": "ab277d6290b48817df7decad0d20b7c9e934dd1ea7e61163ce281d006c13c992",
+  "sources": {
+    "SourcePromiseSelectedQueuePrimitives": "7c258b0d33591d3b31375279ab535936c8a773c4b8dd0eea857080e766b8ffe3",
+    "SourcePromiseSelectedCursorPrimitives": "5eee8d825649f08293c3ec8f3651221e56996cef1649aabc172f761d673d7753",
+    "SourceParallelWorkerClaimMachine": "7dfd14f9a230efb82ff6da7b5aaef9203dd72fc4759ab19d3155ba7403b7decd",
+    "SourceParallelWorkerClaimAllocation": "6b8a92401507796ab692d3079a663f5f5cfe9854caf94e9ef56f399e7671939f",
+    "SourceParallelWorkerClaimObservation": "512af7bef050b59e6962ee06e1586ff1a6b1c37b4e98c4c31d4a6d460b0fc17e",
+    "SourceParallelWorkerCursorAlignment": "8171f9267eee2904fe89b373a80cc901899846d66fbcaf3d51466a28044d7de2",
+    "SourceParallelWorkerRecordAvailability": "89812a4d3dd8df39bdbe492bd8f49144ae57a8df9f5aabc5206af24cd4f25042",
+    "SourceParallelWorkerCounterAvailability": "eb875ca9789776a0f1c520e5698e01830f1e6917733feb33cd90c185e6f84a0e"
+  },
+  "provider_counts": {
+    "SourcePromiseSelectedQueuePrimitives": 19,
+    "SourcePromiseSelectedCursorPrimitives": 27,
+    "SourceParallelWorkerClaimMachine": 36,
+    "SourceParallelWorkerClaimAllocation": 4,
+    "SourceParallelWorkerClaimObservation": 16,
+    "SourceParallelWorkerCursorAlignment": 19,
+    "SourceParallelWorkerRecordAvailability": 17,
+    "SourceParallelWorkerCounterAvailability": 31
+  },
+  "source_binding": {
+    "counter": "CountWaiting selects exact key/actor advance and deliver. The received update uses destination=None, exactly the accepted SourceSchedulerCursorRecordReply.receive shape. No release-buffer insertion is invented.",
+    "cursor": "CursorBoundary chooses local vs fresh based on stored low/high; fresh invokes actual modifyGet(claim length ds), selects that actor's physical ticks and reads its Returned(inr key). CursorSelected invokes the real selected decrement with Some key label, or the actual saturated skip. CursorWaiting is a separate phase because the ghost block changes at Modify before outer reply consumption.",
+    "initialization": "initial_reference_values identifies abstract stop=false, cursor=0, empty blocks, returned queue controls and exact initial dependency counts. initialized_count_slot derives an in-bounds actual count cell and its mirror validity from source initialized history. Native allocation/address/task identity is expressly not proved.",
+    "observation": "The existing waiting interval is extended through actual pop/cursor/count transitions using derived record-array frames. Only caller projection erases real stop-cell steps; full physical common runtime remains separate. Original old Claim statement is untouched.",
+    "pop": "PopBoundary now enters the actual per-actor Pop program after reading its real Returned PC and lock phase. PopRunning can execute only that stored actor's command/count/tree primitive; no arbitrary routing or whole-execution callback.",
+    "reply": "delivered_value extracts the Boolean from actual physical Returned(inr value). Machine.actual_count_answer derives the necessary mirror from initialized selected execution through caller_projection/history and existing physical/global invariant, not from a semantic callback.",
+    "spawn": "Future/Recorded/Owned/Ordered are preserved from actual initial state. next_spawn_fresh derives no actor-slot overwrite, next_spawn_preserves_occupied retains existing cells, reachable_origin ties stored actor S lane to the exact dedicated origin/shared/noMark/initial worker descriptor, and reachable_ordered derives phase-list/ordered-ledger agreement.",
+    "cursor_alignment": "step treats all24 actual constructors. It derives selected queue/record cursor frames, uses actual typed invoke/tick owner and other-actor facts, propagates real consume/skip changes, and uses Allocation.Future to establish the fresh spawn case. reachable carries Future and Tracked from the actual initial machine; selected_bounds derives the nextReady selection alignment.",
+    "record_availability": "Tracked pending equals the stored PC expectation. Reachable TakeBegin derives pending=None; begin_progress derives either actual missing-record branch or real computed Claim invocation using the initialized physical scheduler and actual available cell. No target RecordCall history is assumed.",
+    "counter_availability": "Only the selected CountWaiting key is exempt from that actor's per-cell Available property. All other actor/cell pairs retain real Idle/Returned phases. Request/tick foreign frames and actual delivered return derive the invariant; range_reachable plus cursor alignment remove a new low<high premise. selected_request derives the actual decrement request; selected_saturated derives the actual skip/WaitBoundary from initialized ownership bounds."
+  },
+  "limitations": [
+    "All eight source units and their proof bodies remain uncompiled/unsealed. Metadata admission is not proof checking.",
+    "The saturated branch now derives entry to WaitBoundary, but actual selected mutex acquire/locked stop and deferred-count reads/condition wait/unlock/recurse are still absent.",
+    "InstallBoundary and Returning result publication, RegisterDrain, serial Main commit/cleanup/callback PCs and their combined traces remain unintegrated.",
+    "Origin noMark is retained; no marked installation is simulated or silently erased in this fragment.",
+    "Initial fields and fresh abstract actor allocation are source-model facts, not native allocation/address/shared-object/task/thread identity proofs. Actor-to-live-lane transport remains open.",
+    "Finite observation intervals do not prove fairness or termination. Physical final common runtime is retained separately; the old Claim full-endpoint equality is not asserted for arbitrary mixed driver steps.",
+    "Firstchecks, separate independent kernel audit, final full recursive audit, and full-port completion all remain required."
+  ],
+  "no_claim_that_source_proofs_have_executed": true,
+  "root_independent_prebuild_review_required": true,
+  "proof_body_count": 85,
+  "preserved_v3_v4_source_packets": [
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-worker-claim-machine-source-proposal-v3.json",
+      "sha256": "1e698ab8a593f4594a0b57ddbf5bcd01a61f5ec17b41f0f23bd1e2d32c3095a4"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-worker-claim-machine-source-proposal-v4.json",
+      "sha256": "c204e65d88cd7eba3742ea02809e94b53128e5925ea9abe2c9636864ac234e69"
+    }
+  ],
+  "actual_global_PC_provenance_scope": "One combined runtime with selected worker PCs; derived observer projection, initialized count mirrors/slots, no actor overwrite, cursor phase alignment and record/counter availability. WaitBoundary/install/Main remain terminal boundaries.",
+  "guards": {
+    "per_compiler_seconds": 300,
+    "compiler_rss_kib": 12582912,
+    "system_memory_free_percentage_floor": 20,
+    "actual_free_kib_admission_floor": null,
+    "OCAMLRUNPARAM": "o=1"
+  },
+  "resource_policy_clarification": "Root confirmed its earlier 2GiB reserve phrase was an X64/HOL overgeneralization, not a Main guard change. Exact accepted Main strict builder/admission behavior must remain unchanged."
+}

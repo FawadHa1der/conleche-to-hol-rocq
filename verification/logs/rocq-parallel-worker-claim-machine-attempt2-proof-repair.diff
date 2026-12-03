@@ -1,0 +1,11 @@
+--- attempt1/SourceParallelWorkerClaimMachine.v
++++ attempt2/SourceParallelWorkerClaimMachine.v
+@@ -400,7 +400,7 @@
+  intros History Inside;destruct(initialized_counts stride programs actors s History)as[Cells Size].
+  assert(Bound:key<length(counts s))by(rewrite Size;exact Inside).
+  destruct(nth_error(counts s)key)as[cell|]eqn:At.
+- - exists cell;split;[exact At|eapply SourceSchedulerCounterArrayCalls.member;[exact Cells|exact At]].
++ - exists cell;split;[reflexivity|eapply SourceSchedulerCounterArrayCalls.member;[exact Cells|exact At]].
+  - apply nth_error_Some in Bound;rewrite At in Bound;contradiction.
+ Qed.
+ (** These are values of the explicit abstract initialized references.

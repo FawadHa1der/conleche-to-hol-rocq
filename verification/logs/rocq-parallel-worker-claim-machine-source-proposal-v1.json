@@ -1,0 +1,345 @@
+{
+  "status": "source_only_uncompiled_unsealed_no_firstcheck_requested",
+  "new_source_order": [
+    "SourceParallelWorkerClaimMachine",
+    "SourceParallelWorkerClaimObservation"
+  ],
+  "sources": {
+    "SourceParallelWorkerClaimMachine": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelWorkerClaimMachine.v",
+      "sha256": "5b06339661f0928dd9ce69f74810300898174a691ad301f5fb9f5c92ba346e64",
+      "source_text": "(** Uncompiled source draft. This prefix has one actual common runtime,\n    an actor-indexed task-PC table, origin ledger, and typed drain reference.\n    Spawned workers enter workerLoop with its literal empty statistics,\n    no continuation and zero cursor. Retained keys enter tryTake; absent\n    continuations enter the actual nextReady stop.get primitive sequence.\n    Another worker's stop.get may change the physical stop cell while a\n    claim waits. Only a caller projection can therefore erase that step.\n    Pop, installation, commit, drain and result publication remain boundary\n    PCs, not arbitrary callbacks. Abstract actors are 0 for Main and S lane\n    for workers; this is not a native task/thread/address identity claim. *)\nFrom Stdlib Require Import Lists.List.\nFrom Stdlib Require Import Arith.PeanoNat.\nFrom ConLeche Require Import Syntax.\nFrom ConLeche Require Import SourceStats.\nFrom ConLeche Require Import SourceDeferredBase.\nFrom ConLeche Require Import SourceParallelCallerMachine.\nFrom ConLeche Require Import SourceParallelReadWorkerProgram.\nFrom ConLeche Require Import SourceParallelTaskEffects.\nFrom ConLeche Require Import SourceParallelTaskRegistration.\nFrom ConLeche Require Import SourceParallelInstallTaskOrigins.\nFrom ConLeche Require Import SourceParallelInstallSpawnPrefix.\nFrom ConLeche Require Import SourcePromiseCallerScheduler.\nFrom ConLeche Require Import SourcePromiseCallerForeign.\nFrom ConLeche Require Import SourcePromiseConcreteRecordStep.\nFrom ConLeche Require Import SourcePromiseFineRecordAction.\nFrom ConLeche Require Import SourcePromiseFineSchedulerExecution.\nFrom ConLeche Require Import SourceParallelInstallBody.\nFrom ConLeche Require Import SourceInstallCallerControl.\nFrom ConLeche Require Import SourceInstallPublicationControl.\nFrom ConLeche Require Import SourceTypedRefProtocol.\nFrom ConLeche Require Import SourceTypedRefHistory.\nImport ListNotations.\nUnset Implicit Arguments.\nModule SourceParallelWorkerClaimMachine.\nDefinition Value:=SourceParallelReadWorkerProgram.Value.\nInductive WorkerPC:=\n |Loop(timing:SourceStats.WStats)(cont:option nat)(low high:nat)\n |TakeBegin(timing:SourceStats.WStats)(cont:option nat)(low high key:nat)\n |TakeWaiting(timing:SourceStats.WStats)(cont:option nat)(low high key:nat)\n |TakeReply(timing:SourceStats.WStats)(cont:option nat)(low high key:nat)(answer:bool)\n |StopBegin(timing:SourceStats.WStats)(low high:nat)\n |StopWaiting(timing:SourceStats.WStats)(low high:nat)\n |PopBoundary(timing:SourceStats.WStats)(low high:nat)\n |InstallBoundary(timing:SourceStats.WStats)(cont:option nat)(low high key:nat)\n |Returning(timing:SourceStats.WStats)(low high:nat).\nRecord Task:=task{origin:SourceParallelInstallTaskOrigins.Origin;workerPC:WorkerPC}.\nRecord State:=state{\n common:SourceParallelCallerMachine.State Value;\n workers:nat->option Task;\n origins:SourceParallelInstallTaskOrigins.Ledger;\n drainRef:SourceTypedRefProtocol.State SourceParallelTaskRegistration.Drain unit;\n mainPC:SourceParallelInstallSpawnPrefix.Phase}.\nDefinition caller s:=SourceParallelCallerMachine.caller Value(common s).\nDefinition records s:=SourcePromiseFineSchedulerExecution.records(SourcePromiseCallerScheduler.shared(caller s)).\nDefinition scheduler s:=SourceParallelInstallBody.scheduler\n (SourcePromiseFineSchedulerExecution.body(SourcePromiseCallerScheduler.shared(caller s))).\nDefinition put(table:nat->option Task)(actor:nat)(value:Task):=\n fun observer=>if observer=?actor then Some value else table observer.\nDefinition updated s actor value runtime:=\n state runtime(put(workers s)actor value)(origins s)(drainRef s)(mainPC s).\nDefinition stopped runtime raw:=SourceParallelCallerMachine.state Value\n (SourceParallelCallerMachine.caller Value runtime)(SourceParallelCallerMachine.live Value runtime)\n raw(SourceParallelCallerMachine.self Value runtime)(SourceParallelCallerMachine.counters Value runtime).\nDefinition recorded s actor key action next:=SourceParallelCallerMachine.scheduled Value(common s)\n (SourcePromiseCallerScheduler.recorded(caller s)action next\n  (SourceInstallCallerControl.replace(SourcePromiseCallerScheduler.pending(caller s))actor(Some key))).\nDefinition ticked s actor next:=SourceParallelCallerMachine.scheduled Value(common s)\n (SourcePromiseCallerScheduler.recorded(caller s)(SourcePromiseFineRecordAction.Tick actor)next\n  (SourcePromiseCallerScheduler.pending(caller s))).\nDefinition resumed s actor:=SourceParallelCallerMachine.scheduled Value(common s)\n (SourcePromiseCallerScheduler.resumed(caller s)actor).\nDefinition initial ds hash base gate jobs stride programs:=state\n (SourceParallelCallerMachine.initial Value ds hash base gate jobs stride programs)\n (fun _=>None)[](SourceTypedRefProtocol.initial(SourceParallelTaskEffects.Return tt))\n SourceParallelInstallSpawnPrefix.Start.\nLemma put_same table actor value:put table actor value actor=Some value.\nProof. unfold put;rewrite Nat.eqb_refl;reflexivity. Qed.\nLemma put_other table actor value observer:observer<>actor->\n put table actor value observer=table observer.\nProof. intro Different;unfold put;apply Nat.eqb_neq in Different;rewrite Different;reflexivity. Qed.\nLemma stopped_caller runtime raw:\n SourceParallelCallerMachine.caller Value(stopped runtime raw)=SourceParallelCallerMachine.caller Value runtime.\nProof. reflexivity. Qed.\nDefinition Waiting s observer key:=exists birth timing cont low high,\n workers s observer=Some(task birth(TakeWaiting timing cont low high key)).\nSection Program.\nVariables(mode:CheckMode)(fuel:nat)(pins:list NatWfChecks.NatWfChecks.PinSet)\n (ds:list Declaration)(hash:Name->nat)(parts:nat)(base:SourceDeferredBase.SourceDeferredBase.BaseIdx)\n (gate jobs sharedId:nat)(noMark:bool).\nInductive Step:State->nat->State->Prop:=\n |clock:forall s time,mainPC s=SourceParallelInstallSpawnPrefix.Start->\n Step s 0(state(common s)(workers s)(origins s)(drainRef s)\n  (SourceParallelInstallSpawnPrefix.Spawning time 0[]))\n |spawn:forall s time lane handles,\n mainPC s=SourceParallelInstallSpawnPrefix.Spawning time lane handles->lane<jobs->\n Step s 0(state(common s)\n  (put(workers s)(S lane)(task\n   (SourceParallelInstallTaskOrigins.origin lane SourceParallelInstallTaskOrigins.Dedicated\n    (SourceParallelInstallTaskOrigins.worker sharedId noMark lane))\n   (Loop SourceStats.empty None 0 0)))\n  (SourceParallelInstallTaskOrigins.allocate(origins s)lane sharedId noMark lane)(drainRef s)\n  (SourceParallelInstallSpawnPrefix.Spawning time(S lane)(handles++[lane])))\n |spawn_done:forall s time handles,\n mainPC s=SourceParallelInstallSpawnPrefix.Spawning time jobs handles->\n Step s 0(state(common s)(workers s)(origins s)(drainRef s)\n  (SourceParallelInstallSpawnPrefix.RegisterDrain time handles))\n |retained:forall s actor birth timing key low high,\n workers s actor=Some(task birth(Loop timing(Some key)low high))->\n Step s actor(updated s actor(task birth(TakeBegin timing(Some key)low high key))(common s))\n |search:forall s actor birth timing low high,\n workers s actor=Some(task birth(Loop timing None low high))->\n Step s actor(updated s actor(task birth(StopBegin timing low high))(common s))\n |missing:forall s actor birth timing cont low high key,\n workers s actor=Some(task birth(TakeBegin timing cont low high key))->\n nth_error(records s)key=None->\n Step s actor(updated s actor(task birth(Loop timing None low high))(common s))\n |invoke:forall s actor birth timing cont low high key next,\n workers s actor=Some(task birth(TakeBegin timing cont low high key))->\n SourcePromiseCallerScheduler.pending(caller s)actor=None->\n SourcePromiseConcreteRecordStep.run ds hash base gate jobs key(SourcePromiseFineRecordAction.Claim actor)(scheduler s)=Some next->\n Step s actor(updated s actor(task birth(TakeWaiting timing cont low high key))\n  (recorded s actor key(SourcePromiseFineRecordAction.Claim actor)next))\n |tick:forall s actor birth timing cont low high key next,\n workers s actor=Some(task birth(TakeWaiting timing cont low high key))->\n SourcePromiseCallerScheduler.pending(caller s)actor=Some key->\n SourcePromiseConcreteRecordStep.run ds hash base gate jobs key(SourcePromiseFineRecordAction.Tick actor)(scheduler s)=Some next->\n Step s actor(updated s actor(task birth(TakeWaiting timing cont low high key))(ticked s actor next))\n |reply:forall s actor birth timing cont low high key cell answer,\n workers s actor=Some(task birth(TakeWaiting timing cont low high key))->\n SourcePromiseCallerScheduler.pending(caller s)actor=Some key->nth_error(records s)key=Some cell->\n SourceTypedRefProtocol.threads(SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell)actor=\n  SourceTypedRefProtocol.Returned(inr answer)->\n Step s actor(updated s actor(task birth(TakeReply timing cont low high key answer))(resumed s actor))\n |consume:forall s actor birth timing cont low high key answer,\n workers s actor=Some(task birth(TakeReply timing cont low high key answer))->\n Step s actor(updated s actor(task birth(if answer then InstallBoundary timing cont low high key else Loop timing None low high))(common s))\n |stop_invoke:forall s actor birth timing low high raw,\n workers s actor=Some(task birth(StopBegin timing low high))->\n SourceTypedRefHistory.invoke bool unit actor SourceTypedRefHistory.Get(SourceParallelCallerMachine.stop Value(common s))=Some raw->\n Step s actor(updated s actor(task birth(StopWaiting timing low high))(stopped(common s)raw))\n |stop_tick:forall s actor birth timing low high raw event,\n workers s actor=Some(task birth(StopWaiting timing low high))->\n SourceTypedRefProtocol.tick actor(SourceParallelCallerMachine.stop Value(common s))=Some(raw,event)->\n Step s actor(updated s actor(task birth(StopWaiting timing low high))(stopped(common s)raw))\n |stop_reply:forall s actor birth timing low high answer,\n workers s actor=Some(task birth(StopWaiting timing low high))->\n SourceTypedRefProtocol.threads(SourceParallelCallerMachine.stop Value(common s))actor=SourceTypedRefProtocol.Returned(inl answer)->\n Step s actor(updated s actor(task birth(if answer then Returning timing low high else PopBoundary timing low high))(common s)).\nInductive Runs:State->list nat->State->Prop:=\n |done:forall s,Runs s[]s\n |more:forall before actor mid actors after,Step before actor mid->Runs mid actors after->Runs before(actor::actors)after.\n(** Only these three selected reference cases can change the caller. In\n    particular, all actual stop reference transitions retain the caller,\n    even if their physical stop cell changes while a claim is suspended. *)\nTheorem waiting_projection before actor after observer key:\n Step before actor after->Waiting before observer key->Waiting after observer key->\n caller after=caller before \\/\n SourcePromiseCallerForeign.Step mode fuel pins ds hash parts base gate jobs observer(caller before)(caller after).\nProof.\n intro Run;destruct Run as[s time At|s time lane handles At Inside|s time handles At|\n s actor birth timing key0 low high At|s actor birth timing low high At|\n s actor birth timing cont low high key0 At Missing|\n s actor birth timing cont low high key0 next At Free Physical|\n s actor birth timing cont low high key0 next At Pending Physical|\n s actor birth timing cont low high key0 cell answer At Pending Cell Reply|\n s actor birth timing cont low high key0 answer At|\n s actor birth timing low high raw At Invoke|\n s actor birth timing low high raw event At Tick|\n s actor birth timing low high answer At Reply];intros Before After;try(left;reflexivity).\n - assert(Different:observer<>actor).\n   { intro Equal;subst observer;destruct Before as[b[t[c[l[h Bound]]]]];rewrite At in Bound;discriminate. }\n   right;unfold caller,updated,recorded;cbn[common SourceParallelCallerMachine.caller SourceParallelCallerMachine.scheduled].\n   eapply SourcePromiseConcreteRecordStep.foreign_invoke;[exact Different|reflexivity|exact Free|exact I|exact Physical].\n - right;unfold caller,updated,ticked;cbn[common SourceParallelCallerMachine.caller SourceParallelCallerMachine.scheduled].\n   eapply SourcePromiseConcreteRecordStep.foreign_tick;exact Physical.\n - assert(Different:observer<>actor).\n   { intro Equal;subst observer;destruct After as[b[t[c[l[h Bound]]]]].\n     change(put(workers s)actor(task birth(TakeReply timing cont low high key0 answer))actor=\n      Some(task b(TakeWaiting t c l h key)))in Bound.\n     rewrite put_same in Bound;discriminate. }\n   right;unfold caller,updated,resumed;cbn[common SourceParallelCallerMachine.caller SourceParallelCallerMachine.scheduled].\n   eapply SourcePromiseCallerForeign.returned;[exact Different|exact Pending|exact Cell|exact Reply].\nQed.\nTheorem main_actor_absent before actor after:\n Step before actor after->workers before 0=None->workers after 0=None.\nProof.\n intro Run;destruct Run;intro Empty;cbn[workers updated];try exact Empty.\n - rewrite put_other;[exact Empty|discriminate].\n all:rewrite put_other;[exact Empty|intro Equal;subst actor;congruence].\nQed.\nTheorem reachable_main_separation stride programs actors after:\n Runs(initial ds hash base gate jobs stride programs)actors after->workers after 0=None.\nProof.\n intro Run;assert(Empty:workers(initial ds hash base gate jobs stride programs)0=None)by reflexivity.\n revert Empty;induction Run;intro Empty;[exact Empty|apply IHRun;eapply main_actor_absent;eassumption].\nQed.\n(** The source entry sets the exact workerLoop initial arguments; the\n    actor and handle here are abstract allocated indices, not native IDs. *)\nTheorem spawned_arguments s time lane handles:\n mainPC s=SourceParallelInstallSpawnPrefix.Spawning time lane handles->lane<jobs->\n exists after,Step s 0 after /\\\n workers after(S lane)=Some(task\n  (SourceParallelInstallTaskOrigins.origin lane SourceParallelInstallTaskOrigins.Dedicated\n   (SourceParallelInstallTaskOrigins.worker sharedId noMark lane))(Loop SourceStats.empty None 0 0)) /\\\n common after=common s /\\ drainRef after=drainRef s /\\ S lane<>0.\nProof.\n intros At Inside;eexists;split;[eapply spawn;[exact At|exact Inside]|].\n split;[apply put_same|repeat split;try reflexivity;discriminate].\nQed.\nEnd Program.\nEnd SourceParallelWorkerClaimMachine.\n",
+      "immutable_archive": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-worker-claim-machine-draft-v1-SourceParallelWorkerClaimMachine.v",
+      "archive_sha256": "5b06339661f0928dd9ce69f74810300898174a691ad301f5fb9f5c92ba346e64",
+      "imports": [
+        "Syntax",
+        "SourceStats",
+        "SourceDeferredBase",
+        "SourceParallelCallerMachine",
+        "SourceParallelReadWorkerProgram",
+        "SourceParallelTaskEffects",
+        "SourceParallelTaskRegistration",
+        "SourceParallelInstallTaskOrigins",
+        "SourceParallelInstallSpawnPrefix",
+        "SourcePromiseCallerScheduler",
+        "SourcePromiseCallerForeign",
+        "SourcePromiseConcreteRecordStep",
+        "SourcePromiseFineRecordAction",
+        "SourcePromiseFineSchedulerExecution",
+        "SourceParallelInstallBody",
+        "SourceInstallCallerControl",
+        "SourceInstallPublicationControl",
+        "SourceTypedRefProtocol",
+        "SourceTypedRefHistory"
+      ],
+      "proof_bodies": 7
+    },
+    "SourceParallelWorkerClaimObservation": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelWorkerClaimObservation.v",
+      "sha256": "3f30c792a4bc3ccad8e9c046aaa2d05df67947a214e55d0929905ebfefff5885",
+      "source_text": "(** Uncompiled source draft. The finite waiting interval is a trace of the\n    combined worker-PC machine, including other workers' real stop.get\n    primitive steps. Its old record-call history is derived by projection.\n    The physical final runtime remains the actual combined runtime; no\n    equality with scheduled(initial,final.caller) is claimed for this trace.\n    Pop/cursor and install continuation must still be supplied by concrete\n    selected PCs before this fragment covers initialized complete workers. *)\nFrom Stdlib Require Import Lists.List.\nFrom ConLeche Require Import Syntax.\nFrom ConLeche Require Import SourceStats.\nFrom ConLeche Require Import SourceDeferredBase.\nFrom ConLeche Require Import SourceParallelWorkerClaimMachine.\nFrom ConLeche Require Import SourceParallelCallerMachine.\nFrom ConLeche Require Import SourcePromiseRecordCall.\nFrom ConLeche Require Import SourcePromiseRecordReplyShape.\nFrom ConLeche Require Import SourcePromiseCallerScheduler.\nFrom ConLeche Require Import SourcePromiseCallerForeign.\nFrom ConLeche Require Import SourcePromiseConcreteRecordStep.\nFrom ConLeche Require Import SourcePromiseFineRecordAction.\nFrom ConLeche Require Import SourcePromiseFineSchedulerExecution.\nFrom ConLeche Require Import SourceInstallCallerControl.\nFrom ConLeche Require Import SourceInstallPublicationArray.\nFrom ConLeche Require Import SourceSchedulerQueueActorPacketOrigin.\nFrom ConLeche Require Import SourceSchedulerWorkerControl.\nFrom ConLeche Require Import SourceParallelInstallBody.\nImport ListNotations.\nUnset Implicit Arguments.\nModule SourceParallelWorkerClaimObservation.\nDefinition view s control:=SourcePromiseRecordCall.state\n (SourceParallelWorkerClaimMachine.caller s)control.\nSection Program.\nVariables(mode:CheckMode)(fuel:nat)(pins:list NatWfChecks.NatWfChecks.PinSet)\n (ds:list Declaration)(hash:Name->nat)(parts:nat)(base:SourceDeferredBase.SourceDeferredBase.BaseIdx)\n (gate jobs sharedId:nat)(noMark:bool)(observer key:nat).\nInductive Interval:SourceParallelWorkerClaimMachine.State->SourceParallelWorkerClaimMachine.State->Prop:=\n |done:forall s,SourceParallelWorkerClaimMachine.Waiting s observer key->Interval s s\n |more:forall s actor mid out,\n SourceParallelWorkerClaimMachine.Waiting s observer key->\n SourceParallelWorkerClaimMachine.Step ds hash base gate jobs sharedId noMark s actor mid->\n SourceParallelWorkerClaimMachine.Waiting mid observer key->Interval mid out->Interval s out.\nTheorem interval before after:Interval before after->\n SourcePromiseCallerScheduler.pending(SourceParallelWorkerClaimMachine.caller before)observer=Some key->\n SourcePromiseRecordReplyShape.At SourcePromiseRecordCall.Take observer key(SourceParallelWorkerClaimMachine.records before)->\n SourcePromiseRecordCall.Runs mode fuel pins ds hash parts base gate jobs observer key\n  (view before(SourcePromiseRecordCall.Waiting SourcePromiseRecordCall.Take))\n  (view after(SourcePromiseRecordCall.Waiting SourcePromiseRecordCall.Take)) /\\\n SourceParallelWorkerClaimMachine.Waiting after observer key /\\\n SourcePromiseCallerScheduler.pending(SourceParallelWorkerClaimMachine.caller after)observer=Some key /\\\n SourcePromiseRecordReplyShape.At SourcePromiseRecordCall.Take observer key(SourceParallelWorkerClaimMachine.records after).\nProof.\n intro Run;induction Run as[s Wait|s actor mid out Before Primitive Mid Rest IH];intros Pending Shape.\n - split;[constructor|split;[exact Wait|split;assumption]].\n - destruct(SourceParallelWorkerClaimMachine.waiting_projection mode fuel pins ds hash parts base gate jobs sharedId noMark\n    s actor mid observer key Primitive Before Mid)as[Same|Foreign].\n   + assert(MidPending:SourcePromiseCallerScheduler.pending(SourceParallelWorkerClaimMachine.caller mid)observer=Some key).\n     { rewrite Same;exact Pending. }\n     assert(MidShape:SourcePromiseRecordReplyShape.At SourcePromiseRecordCall.Take observer key(SourceParallelWorkerClaimMachine.records mid)).\n     { unfold SourceParallelWorkerClaimMachine.records;rewrite Same;exact Shape. }\n     destruct(IH MidPending MidShape)as[Tail[Last[EndPending EndShape]]];split.\n     * unfold view in *;rewrite Same in Tail;exact Tail.\n     * split;[exact Last|split;assumption].\n   + assert(MidPending:SourcePromiseCallerScheduler.pending(SourceParallelWorkerClaimMachine.caller mid)observer=Some key).\n     { rewrite(SourcePromiseCallerForeign.pending mode fuel pins ds hash parts base gate jobs observer _ _ Foreign);exact Pending. }\n     assert(MidShape:SourcePromiseRecordReplyShape.At SourcePromiseRecordCall.Take observer key(SourceParallelWorkerClaimMachine.records mid)).\n     { eapply SourcePromiseRecordReplyShape.foreign;[exact Foreign|exact Shape]. }\n     destruct(IH MidPending MidShape)as[Tail[Last[EndPending EndShape]]];split.\n     * eapply SourcePromiseRecordCall.more;[|exact Tail].\n       eapply SourcePromiseRecordCall.interleave.\n       -- eapply SourcePromiseCallerForeign.actual;exact Foreign.\n       -- exact Pending.\n       -- exact MidPending.\n       -- eapply SourcePromiseCallerForeign.shared;exact Foreign.\n     * split;[exact Last|split;assumption].\nQed.\n(** Actual computed invocation, selected by the stored outer worker PC,\n    discharges entry/shape/pending premises of the interval theorem. *)\nTheorem entered s birth timing cont low high next:\n SourceParallelWorkerClaimMachine.workers s observer=Some(SourceParallelWorkerClaimMachine.task birth\n  (SourceParallelWorkerClaimMachine.TakeBegin timing cont low high key))->\n SourcePromiseCallerScheduler.pending(SourceParallelWorkerClaimMachine.caller s)observer=None->\n SourcePromiseConcreteRecordStep.run ds hash base gate jobs key(SourcePromiseFineRecordAction.Claim observer)\n  (SourceParallelWorkerClaimMachine.scheduler s)=Some next->\n let after:=SourceParallelWorkerClaimMachine.updated s observer\n  (SourceParallelWorkerClaimMachine.task birth(SourceParallelWorkerClaimMachine.TakeWaiting timing cont low high key))\n  (SourceParallelWorkerClaimMachine.recorded s observer key(SourcePromiseFineRecordAction.Claim observer)next)in\n SourceParallelWorkerClaimMachine.Step ds hash base gate jobs sharedId noMark s observer after /\\\n SourcePromiseRecordCall.Step mode fuel pins ds hash parts base gate jobs observer key\n  (view s(SourcePromiseRecordCall.Begin SourcePromiseRecordCall.Take))\n  (view after(SourcePromiseRecordCall.Waiting SourcePromiseRecordCall.Take)) /\\\n SourceParallelWorkerClaimMachine.Waiting after observer key /\\\n SourcePromiseCallerScheduler.pending(SourceParallelWorkerClaimMachine.caller after)observer=Some key /\\\n SourcePromiseRecordReplyShape.At SourcePromiseRecordCall.Take observer key(SourceParallelWorkerClaimMachine.records after).\nProof.\n intros At Free Physical after;split;[eapply SourceParallelWorkerClaimMachine.invoke;eassumption|].\n destruct(SourcePromiseConcreteRecordStep.records ds hash base gate jobs key(SourcePromiseFineRecordAction.Claim observer)\n  (SourceParallelWorkerClaimMachine.scheduler s)next Physical)as[cell[out[event[Cell[Call Records]]]]].\n split.\n - unfold after,view,SourceParallelWorkerClaimMachine.caller,SourceParallelWorkerClaimMachine.updated,\n   SourceParallelWorkerClaimMachine.recorded;\n   cbn[SourceParallelWorkerClaimMachine.common SourceParallelCallerMachine.caller SourceParallelCallerMachine.scheduled].\n   eapply SourcePromiseRecordCall.invoke;[exact Free|exact Cell|exact Call|eapply SourcePromiseConcreteRecordStep.actual;exact Physical|exact Records].\n - split.\n   + exists birth,timing,cont,low,high;apply SourceParallelWorkerClaimMachine.put_same.\n   + split;[apply SourceInstallCallerControl.same|].\n     change(SourcePromiseRecordReplyShape.At SourcePromiseRecordCall.Take observer key\n      (SourceSchedulerQueueActorPacketOrigin.records SourceParallelInstallBody.Packet next)).\n     rewrite Records;exists out;split.\n     * eapply SourceInstallPublicationArray.same;exact Cell.\n     * eapply SourcePromiseRecordReplyShape.invoked_kind;exact Call.\nQed.\n(** Decoding consumes the boolean already in this same task's stored PC.\n    Its false branch clears the continuation; true enters the installer.\n    The original worker control therefore follows without desired-output\n    premises. The actual installer execution remains outside this prefix. *)\nTheorem consumed s birth timing cont low high answer:\n SourceParallelWorkerClaimMachine.workers s observer=Some(SourceParallelWorkerClaimMachine.task birth\n  (SourceParallelWorkerClaimMachine.TakeReply timing cont low high key answer))->\n let after:=SourceParallelWorkerClaimMachine.updated s observer\n  (SourceParallelWorkerClaimMachine.task birth(if answer then\n   SourceParallelWorkerClaimMachine.InstallBoundary timing cont low high key else\n   SourceParallelWorkerClaimMachine.Loop timing None low high))\n  (SourceParallelWorkerClaimMachine.common s)in\n SourceParallelWorkerClaimMachine.Step ds hash base gate jobs sharedId noMark s observer after /\\\n SourceSchedulerWorkerControl.advance SourceStats.WStats(length ds)\n  (SourceSchedulerWorkerControl.mkState SourceStats.WStats timing cont low high(SourceSchedulerWorkerControl.Take key))\n  (SourceSchedulerWorkerControl.Taken SourceStats.WStats answer)=Some\n  (if answer then SourceSchedulerWorkerControl.mkState SourceStats.WStats timing cont low high(SourceSchedulerWorkerControl.Install key)\n   else SourceSchedulerWorkerControl.mkState SourceStats.WStats timing None low high SourceSchedulerWorkerControl.Choose) /\\\n SourceParallelWorkerClaimMachine.common after=SourceParallelWorkerClaimMachine.common s.\nProof.\n intros At after;split;[apply SourceParallelWorkerClaimMachine.consume;exact At|].\n split;[destruct answer;reflexivity|reflexivity].\nQed.\nEnd Program.\nEnd SourceParallelWorkerClaimObservation.\n",
+      "immutable_archive": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-worker-claim-machine-draft-v1-SourceParallelWorkerClaimObservation.v",
+      "archive_sha256": "3f30c792a4bc3ccad8e9c046aaa2d05df67947a214e55d0929905ebfefff5885",
+      "imports": [
+        "Syntax",
+        "SourceStats",
+        "SourceDeferredBase",
+        "SourceParallelWorkerClaimMachine",
+        "SourceParallelCallerMachine",
+        "SourcePromiseRecordCall",
+        "SourcePromiseRecordReplyShape",
+        "SourcePromiseCallerScheduler",
+        "SourcePromiseCallerForeign",
+        "SourcePromiseConcreteRecordStep",
+        "SourcePromiseFineRecordAction",
+        "SourcePromiseFineSchedulerExecution",
+        "SourceInstallCallerControl",
+        "SourceInstallPublicationArray",
+        "SourceSchedulerQueueActorPacketOrigin",
+        "SourceSchedulerWorkerControl",
+        "SourceParallelInstallBody"
+      ],
+      "proof_bodies": 3
+    }
+  },
+  "exact_provider_tables": {
+    "SourceParallelWorkerClaimMachine": {
+      "Syntax": {
+        "source_sha256": "9b0ddc0b37bc98869f79ec11c29857c9896fd2150317491b5529e8d9dcc071e7",
+        "object_sha256": "2765bde6172abb3fc8f5a497bf5d078ea4f666e3e7ae9f573293cb0fdf9ca845",
+        "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/Syntax.v",
+        "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/Syntax.vo"
+      },
+      "SourceStats": {
+        "source_sha256": "7754fb9f385a25309ced9015e5bbf9a8427f44cb23f7d13ccba46e56417a45a1",
+        "object_sha256": "38633926398f45a4488ad78c16b3a6d13ba2e8a7807bb850f8db2e456a72bd07",
+        "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceStats.v",
+        "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceStats.vo"
+      },
+      "SourceDeferredBase": {
+        "source_sha256": "27e4c4db53b75a4eee650e0e045e93d8d53ba52f4e157479a7db66f886b82768",
+        "object_sha256": "2fb881fc128f5513f5b042ff56e3cf30d28c882000d857b67fa6889dbc72d0c7",
+        "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceDeferredBase.v",
+        "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceDeferredBase.vo"
+      },
+      "SourceParallelCallerMachine": {
+        "source_sha256": "bf28a34575655d65677538bc7dc709c7cbec6a2b7a27e5f7268de0716d3cb508",
+        "object_sha256": "ce5b44ab0bf6b6488169022d7eae85671f699a0e6f6dfc27af90a4a6a1971d5f",
+        "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelCallerMachine.v",
+        "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceParallelCallerMachine.vo"
+      },
+      "SourceParallelReadWorkerProgram": {
+        "source_sha256": "094a8fd4fce7ba05af951bf9a71d4d83a9fa4257455c49d2fd58a848ce3e3ed4",
+        "object_sha256": "fee7fccf14822c3f22a4c3ce7ac1ce68b3db3b058e6cee56e4c1a562317e79f2",
+        "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelReadWorkerProgram.v",
+        "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceParallelReadWorkerProgram.vo"
+      },
+      "SourceParallelTaskEffects": {
+        "source_sha256": "7732b4ff29fe163db6d97c7c342ab43d076d60f369c4f969d4224040044f5592",
+        "object_sha256": "d206254000f7c2163d043f6222679ebf3d495ec3b22dd178e29f8496c2cfa0ae",
+        "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelTaskEffects.v",
+        "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceParallelTaskEffects.vo"
+      },
+      "SourceParallelTaskRegistration": {
+        "source_sha256": "7cd1515f3dd9ae924352b0b629d4dc915259c9286ec698d1c52767e3ccd2e8b0",
+        "object_sha256": "01606b55abfd2ed349537e0ee3017ffdd8feda33d1703e2cb5d692b74e20113e",
+        "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelTaskRegistration.v",
+        "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceParallelTaskRegistration.vo"
+      },
+      "SourceParallelInstallTaskOrigins": {
+        "source_sha256": "3c0cbcaf6f461e88402c9291e067d50087d15b68303ae6420469d13e7044b046",
+        "object_sha256": "39e9680efeca9f2235253556454d455f1045386e0fca9211159e3ebd6dd562d1",
+        "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelInstallTaskOrigins.v",
+        "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceParallelInstallTaskOrigins.vo"
+      },
+      "SourceParallelInstallSpawnPrefix": {
+        "source_sha256": "00444cf793a443318ca728ad760799a5fdf5cbfb7d118cb4980399c593acfd43",
+        "object_sha256": "8e81781b2e23553dd0c53d987461da578652819fc20bda5af1dfae111d05bdf6",
+        "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelInstallSpawnPrefix.v",
+        "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceParallelInstallSpawnPrefix.vo"
+      },
+      "SourcePromiseCallerScheduler": {
+        "source_sha256": "969a855423da5437b3b3b1c297ff59d3dfb938e5b64811dbae51969678ff8262",
+        "object_sha256": "ddf4e3d550f19fd5499d030373af855deb71b445d29083badb198df4b608eb4c",
+        "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourcePromiseCallerScheduler.v",
+        "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourcePromiseCallerScheduler.vo"
+      },
+      "SourcePromiseCallerForeign": {
+        "source_sha256": "8c1b83ab6a35b641b441a409ddbebd76343f2810264fc1517f9814a10363c2cc",
+        "object_sha256": "706bc6b7ea46d559b911f32d7baad686eeb968a3e8a94c208a6007ef7b944f86",
+        "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourcePromiseCallerForeign.v",
+        "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourcePromiseCallerForeign.vo"
+      },
+      "SourcePromiseConcreteRecordStep": {
+        "source_sha256": "8b3a5fc34fae3b970a2497961f6e51532e336c847b9b8b2fc51322b10672a21b",
+        "object_sha256": "20d80b5ed983e6c4f75c1caea293e961620c8d04c17bc560aac3dc9ec1b53cce",
+        "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourcePromiseConcreteRecordStep.v",
+        "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourcePromiseConcreteRecordStep.vo"
+      },
+      "SourcePromiseFineRecordAction": {
+        "source_sha256": "6aa08b3420f8c3275465ab6b47d97bdf7599ce46cb059c3893c61eb40a8cf460",
+        "object_sha256": "5437ec61ed0ad1033859fb86c09cf0fc83c838bb868a6204b4d10fcb90429bd3",
+        "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourcePromiseFineRecordAction.v",
+        "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourcePromiseFineRecordAction.vo"
+      },
+      "SourcePromiseFineSchedulerExecution": {
+        "source_sha256": "75429ca47f81421f912ec1dfae3b80c1c338cf37deb5280c54edda5ee64fff0a",
+        "object_sha256": "30db8b2fdab21d8265d79d6e3c864578fb2cb2093e30c3e26f9d9268ac402aa5",
+        "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourcePromiseFineSchedulerExecution.v",
+        "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourcePromiseFineSchedulerExecution.vo"
+      },
+      "SourceParallelInstallBody": {
+        "source_sha256": "c72c8b5676c2cf3b9dd6ebcfb7d54d578d4ce36d3366eb94f44932e924986795",
+        "object_sha256": "e0042a23ac4143d6d97aab9b4d62596edb1d3db8616313da0de3e76afce4c0b9",
+        "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelInstallBody.v",
+        "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceParallelInstallBody.vo"
+      },
+      "SourceInstallCallerControl": {
+        "source_sha256": "2039625d8bc6e2b5d0d4e11397d74486369b3305356d78887098e57c2263a10d",
+        "object_sha256": "e43eb0eb2af66fcc9576e5c3716a569fefe33398a3fc5609f4127879b4f2fa21",
+        "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceInstallCallerControl.v",
+        "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceInstallCallerControl.vo"
+      },
+      "SourceInstallPublicationControl": {
+        "source_sha256": "0dfc0301d927aa8185c2e919e8a6deafb0e695d5c4c1cbb2c5f1618554c219cb",
+        "object_sha256": "dcfe44526085cbebeab3ff7cf94ce6a082734bfe13766f0f27564491f98a4c79",
+        "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceInstallPublicationControl.v",
+        "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceInstallPublicationControl.vo"
+      },
+      "SourceTypedRefProtocol": {
+        "source_sha256": "d163c5c5ca174eb2ff9fd89678429854e247448fd429878c5ca0276c8c9a1dbc",
+        "object_sha256": "ccbbac21cf047af406bb0846080f209cb0194607186523da37fd21e568ab4064",
+        "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceTypedRefProtocol.v",
+        "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceTypedRefProtocol.vo"
+      },
+      "SourceTypedRefHistory": {
+        "source_sha256": "b36e1a12003105d0b4508a3018aa41a85a4b9866600b9e94ac46415e9dea059d",
+        "object_sha256": "034cf7d7e349d41b9f043fe3ca76c698150bddbaa9993c4f2cc61a0ab1c2d4eb",
+        "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceTypedRefHistory.v",
+        "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceTypedRefHistory.vo"
+      }
+    },
+    "SourceParallelWorkerClaimObservation": {
+      "Syntax": {
+        "source_sha256": "9b0ddc0b37bc98869f79ec11c29857c9896fd2150317491b5529e8d9dcc071e7",
+        "object_sha256": "2765bde6172abb3fc8f5a497bf5d078ea4f666e3e7ae9f573293cb0fdf9ca845",
+        "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/Syntax.v",
+        "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/Syntax.vo"
+      },
+      "SourceStats": {
+        "source_sha256": "7754fb9f385a25309ced9015e5bbf9a8427f44cb23f7d13ccba46e56417a45a1",
+        "object_sha256": "38633926398f45a4488ad78c16b3a6d13ba2e8a7807bb850f8db2e456a72bd07",
+        "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceStats.v",
+        "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceStats.vo"
+      },
+      "SourceDeferredBase": {
+        "source_sha256": "27e4c4db53b75a4eee650e0e045e93d8d53ba52f4e157479a7db66f886b82768",
+        "object_sha256": "2fb881fc128f5513f5b042ff56e3cf30d28c882000d857b67fa6889dbc72d0c7",
+        "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceDeferredBase.v",
+        "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceDeferredBase.vo"
+      },
+      "SourceParallelCallerMachine": {
+        "source_sha256": "bf28a34575655d65677538bc7dc709c7cbec6a2b7a27e5f7268de0716d3cb508",
+        "object_sha256": "ce5b44ab0bf6b6488169022d7eae85671f699a0e6f6dfc27af90a4a6a1971d5f",
+        "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelCallerMachine.v",
+        "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceParallelCallerMachine.vo"
+      },
+      "SourcePromiseRecordCall": {
+        "source_sha256": "cd29b357c1738c9a1e22a99ab39a37c801dd3894d5a9682f334d2d2b433fa5d7",
+        "object_sha256": "e8124539210d57b3aa0b98edd12695ee7369fdf81728f1880e5e30c42805bdca",
+        "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourcePromiseRecordCall.v",
+        "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourcePromiseRecordCall.vo"
+      },
+      "SourcePromiseRecordReplyShape": {
+        "source_sha256": "559e17971384fadaac11701ccdbcdf819f62f78cd13b8c5d4df5774a58a583fa",
+        "object_sha256": "2c15eff1ff94a2a6262f236cf10e83b970afc1500b4acea1f7dbb071447999cd",
+        "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourcePromiseRecordReplyShape.v",
+        "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourcePromiseRecordReplyShape.vo"
+      },
+      "SourcePromiseCallerScheduler": {
+        "source_sha256": "969a855423da5437b3b3b1c297ff59d3dfb938e5b64811dbae51969678ff8262",
+        "object_sha256": "ddf4e3d550f19fd5499d030373af855deb71b445d29083badb198df4b608eb4c",
+        "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourcePromiseCallerScheduler.v",
+        "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourcePromiseCallerScheduler.vo"
+      },
+      "SourcePromiseCallerForeign": {
+        "source_sha256": "8c1b83ab6a35b641b441a409ddbebd76343f2810264fc1517f9814a10363c2cc",
+        "object_sha256": "706bc6b7ea46d559b911f32d7baad686eeb968a3e8a94c208a6007ef7b944f86",
+        "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourcePromiseCallerForeign.v",
+        "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourcePromiseCallerForeign.vo"
+      },
+      "SourcePromiseConcreteRecordStep": {
+        "source_sha256": "8b3a5fc34fae3b970a2497961f6e51532e336c847b9b8b2fc51322b10672a21b",
+        "object_sha256": "20d80b5ed983e6c4f75c1caea293e961620c8d04c17bc560aac3dc9ec1b53cce",
+        "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourcePromiseConcreteRecordStep.v",
+        "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourcePromiseConcreteRecordStep.vo"
+      },
+      "SourcePromiseFineRecordAction": {
+        "source_sha256": "6aa08b3420f8c3275465ab6b47d97bdf7599ce46cb059c3893c61eb40a8cf460",
+        "object_sha256": "5437ec61ed0ad1033859fb86c09cf0fc83c838bb868a6204b4d10fcb90429bd3",
+        "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourcePromiseFineRecordAction.v",
+        "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourcePromiseFineRecordAction.vo"
+      },
+      "SourcePromiseFineSchedulerExecution": {
+        "source_sha256": "75429ca47f81421f912ec1dfae3b80c1c338cf37deb5280c54edda5ee64fff0a",
+        "object_sha256": "30db8b2fdab21d8265d79d6e3c864578fb2cb2093e30c3e26f9d9268ac402aa5",
+        "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourcePromiseFineSchedulerExecution.v",
+        "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourcePromiseFineSchedulerExecution.vo"
+      },
+      "SourceInstallCallerControl": {
+        "source_sha256": "2039625d8bc6e2b5d0d4e11397d74486369b3305356d78887098e57c2263a10d",
+        "object_sha256": "e43eb0eb2af66fcc9576e5c3716a569fefe33398a3fc5609f4127879b4f2fa21",
+        "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceInstallCallerControl.v",
+        "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceInstallCallerControl.vo"
+      },
+      "SourceInstallPublicationArray": {
+        "source_sha256": "beacd92221849e8c927a89d2cb107c712f50bcdd8677fbbc21f051374a8519ca",
+        "object_sha256": "fc0d12544bd3dedccc27ef91bd80c3522bd47ed1444df389ef28555f5dc0c3c7",
+        "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceInstallPublicationArray.v",
+        "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceInstallPublicationArray.vo"
+      },
+      "SourceSchedulerQueueActorPacketOrigin": {
+        "source_sha256": "47f54c7072273e1776f85aa0cd98fa0982daa95dc92ea3b34c47a15baafd4d50",
+        "object_sha256": "bd4192e514083fa09ad06a2699768f71ff4e51f8d2c77a82a6b2fc2fa6fada76",
+        "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceSchedulerQueueActorPacketOrigin.v",
+        "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceSchedulerQueueActorPacketOrigin.vo"
+      },
+      "SourceSchedulerWorkerControl": {
+        "source_sha256": "9778e1cc2de73732245c9284253dd1045b052e6e8be911faf0fcfda8b6cd20e4",
+        "object_sha256": "aead1a6e5dbdc010e6e3a939950c88beaaef1d002a5b7aeefc1343553dbb0a60",
+        "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceSchedulerWorkerControl.v",
+        "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceSchedulerWorkerControl.vo"
+      },
+      "SourceParallelInstallBody": {
+        "source_sha256": "c72c8b5676c2cf3b9dd6ebcfb7d54d578d4ce36d3366eb94f44932e924986795",
+        "object_sha256": "e0042a23ac4143d6d97aab9b4d62596edb1d3db8616313da0de3e76afce4c0b9",
+        "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelInstallBody.v",
+        "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceParallelInstallBody.vo"
+      }
+    }
+  },
+  "fresh_dependency_order": {
+    "SourceParallelWorkerClaimMachine": [],
+    "SourceParallelWorkerClaimObservation": [
+      "SourceParallelWorkerClaimMachine"
+    ]
+  },
+  "saved_base": {
+    "checkpoint": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-selected-record-call-closure-checkpoint.json",
+    "checkpoint_sha256": "3a4fc36e6d7d9c6ca8f08adf9a8fc95060df5040152059c6b39628d75b5738f0",
+    "module_count": 4432,
+    "commit_reported_by_root": "93337ca4ee0d2ebcbc012c6bc42ada7d7dc17d10"
+  },
+  "literal_upstream_excerpts": [
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/ConLeche/Driver/ParInstall.lean",
+      "file_sha256": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787",
+      "first_line": 550,
+      "last_line": 565,
+      "text": "partial def nextReady (sc : Sched) (n : Nat) (lo hi : Nat) :\n    IO (Option Nat \u00d7 Nat \u00d7 Nat) := do\n  if \u2190 sc.stop.get then return (none, lo, hi)\n  if let some d \u2190 popDeferred sc then return (some d, lo, hi)\n  let (k, lo, hi) \u2190 if lo < hi then pure (lo, lo + 1, hi) else\n    let lo' \u2190 sc.cursor.modifyGet fun c => (c, min n (c + cursorBlockSize))\n    pure (lo', lo' + 1, min n (lo' + cursorBlockSize))\n  if k < n then\n    if \u2190 decCount sc k then return (some k, lo, hi)\n    else nextReady sc n lo hi\n  else\n    sc.lock.lock\n    if !(\u2190 sc.stop.get) && (\u2190 sc.deferredN.get) == 0 then\n      sc.cv.wait sc.lock\n    sc.lock.unlock\n    nextReady sc n lo hi\n"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/ConLeche/Driver/ParInstall.lean",
+      "file_sha256": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787",
+      "first_line": 591,
+      "last_line": 598,
+      "text": "/-- Claim record `k` for installing: `true` for exactly one caller. -/\n@[inline] def tryTake (sh : Shared mode ds B S vis) (k : Nat) : IO Bool := do\n  match sh.state[k]? with\n  | some r => r.modifyGet fun\n    | .free => (true, .taken)\n    | s => (false, s)\n  | none => return false\n\n"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/ConLeche/Driver/ParInstall.lean",
+      "file_sha256": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787",
+      "first_line": 670,
+      "last_line": 686,
+      "text": "/-- One worker (number `w`): install the record its last install made\nready, else the next ready one, repeat until stopped; returns its\ntiming.  `lo hi` is its claimed block (`nextReady`). -/\npartial def workerLoop (sh : Shared mode ds B S vis) (w : Nat) (st : WStats)\n    (cont : Option Nat) (lo hi : Nat) : IO WStats := do\n  let (k?, lo, hi) \u2190 match cont with\n    | some k => pure (some k, lo, hi)\n    | none => nextReady sh.sched ds.size lo hi\n  match k? with\n  | none => return st\n  | some k =>\n    if \u2190 tryTake sh k then\n      let (_, next, st) \u2190 installTimed sh w k st\n      workerLoop sh w st next lo hi\n    else\n      workerLoop sh w st none lo hi\n\n"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/ConLeche/Driver/ParInstall.lean",
+      "file_sha256": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787",
+      "first_line": 982,
+      "last_line": 1001,
+      "text": "  let sched : ParInstall.Sched :=\n    { counts, dependents, cursor := \u2190 IO.mkRef 0,\n      deferred := \u2190 IO.mkRef \u2205, deferredN := \u2190 IO.mkRef 0,\n      stop := \u2190 IO.mkRef false, lock := \u2190 Std.BaseMutex.new, cv := \u2190 Std.Condvar.new }\n  let selfStats \u2190 IO.mkRef ({} : WStats)\n  let sh : ParInstall.Shared mode ds B S vis :=\n    { slotP, state, sched, noMark, commitWait := \u2190 IO.mkRef 0,\n      commitLock := \u2190 Std.BaseMutex.new, commitCv := \u2190 Std.Condvar.new,\n      selfStats, live := \u2190 Live.new (if stride > 0 then jobs + 1 else 0) }\n  let tD \u2190 IO.monoMsNow\n  let tStart \u2190 IO.monoNanosNow\n  let mut tasks := #[]\n  for w in [0:jobs] do\n    tasks := tasks.push\n      (\u2190 IO.asTask (prio := .dedicated) (ParInstall.workerLoop sh w {} none 0 0))\n  -- the join of the workers, for the process's exit (see the end)\n  drain.set do\n    for t in tasks do\n      let _ \u2190 IO.wait t\n  let cst \u2190 IO.mkRef (Array.replicate 4 0)\n"
+    }
+  ],
+  "source_binding": {
+    "clock_spawn": "Literal spawn-loop creates worker origin and exact Loop(empty,None,0,0) cell together. Main uses abstract actor0; worker lane uses actor S lane and abstract handle lane. These are model allocations, not native identities.",
+    "worker_selection": "Loop(Some key) enters TakeBegin; Loop(None) enters StopBegin. The pending/cell/run guards are read from the same common caller runtime.",
+    "record_operations": "Invoke/tick use exact ConcreteRecordStep.run; reply reads Returned(inr answer) from that indexed record; consume reads the same stored TakeReply boolean. No expected reply or ambient-step callback.",
+    "stop_operations": "StopBegin invokes actual typed get on common.stop, StopWaiting selects actual tick and actual Returned(inl answer); only stop field changes. True returns timing, false reaches PopBoundary.",
+    "projection": "waiting_projection derives caller equality or actual CallerForeign.Step from the combined selected transition. Observation.interval derives old typed record history while retaining the physical after runtime separately. No full scheduled endpoint equality is asserted.",
+    "continuation": "consumed derives exact old worker-control Taken branch, preserving continuation for successful install entry and clearing it on false."
+  },
+  "remaining_obligations": [
+    "All new proof bodies are uncompiled and may contain elaboration/tactic errors.",
+    "PopBoundary is intentionally terminal in this draft. With literal initial continuations None, no successful claim is yet reachable from this initial model; actual pop/cursor/count PCs must be integrated next before claiming initialized worker coverage.",
+    "InstallBoundary is terminal. Actual installTimed, resulting continuation/Ready producer, marked branch, task result publication and termination are not connected.",
+    "RegisterDrain is terminal. Existing macro typed registration, counter creation, commit/cleanup/Main driver PCs and ControlledWait foreign-step provenance still need integration.",
+    "Actor0 separation is drafted as a reachable invariant. Full task-handle freshness/origin-ledger coverage and simulation to accepted handle-indexed TaskStore remain to be proved; actor=S lane is not inferred from arbitrary old handles.",
+    "Physical task/thread/reference/shared-object identity and native scheduling correspondence remain open. Initial common runtime construction reuses the accepted abstract initializer, not a new native allocation proof.",
+    "The interval theorem requires a finite observed waiting trace, not scheduler fairness or guaranteed return.",
+    "Other worker stop-reference transitions are concrete, but live/self/counter/deferred/cursor/wait instructions remain excluded until real stored PCs select them.",
+    "Original Claim theorem remains unchanged; no guard permutation or physical endpoint equality assumed."
+  ],
+  "no_Module_aliases": true,
+  "no_compiler_kernel_FIFO_parent_Docker_Git_or_shared_metadata_action": true,
+  "full_port_complete": false
+}

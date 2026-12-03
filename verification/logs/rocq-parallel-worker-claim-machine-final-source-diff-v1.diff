@@ -1,0 +1,130 @@
+--- original-v5/SourceParallelWorkerClaimMachine.v
++++ local-pass/SourceParallelWorkerClaimMachine.v
+@@ -400,7 +400,7 @@
+  intros History Inside;destruct(initialized_counts stride programs actors s History)as[Cells Size].
+  assert(Bound:key<length(counts s))by(rewrite Size;exact Inside).
+  destruct(nth_error(counts s)key)as[cell|]eqn:At.
+- - exists cell;split;[exact At|eapply SourceSchedulerCounterArrayCalls.member;[exact Cells|exact At]].
++ - exists cell;split;[reflexivity|eapply SourceSchedulerCounterArrayCalls.member;[exact Cells|exact At]].
+  - apply nth_error_Some in Bound;rewrite At in Bound;contradiction.
+ Qed.
+ (** These are values of the explicit abstract initialized references.
+@@ -430,8 +430,7 @@
+  Step before actor after->workers before 0=None->workers after 0=None.
+ Proof.
+  intro Run;destruct Run;intro Empty;cbn[workers updated];try exact Empty.
+- - rewrite put_other;[exact Empty|discriminate].
+- all:rewrite put_other;[exact Empty|intro Equal;subst actor;congruence].
++ all:rewrite put_other;[exact Empty|intro Equal;subst;congruence].
+ Qed.
+ Theorem reachable_main_separation stride programs actors after:
+  Runs(initial ds hash base gate jobs stride programs)actors after->workers after 0=None.
+--- original-v5/SourceParallelWorkerClaimAllocation.v
++++ local-pass/SourceParallelWorkerClaimAllocation.v
+@@ -27,7 +27,8 @@
+ Proof.
+  induction amount as[|amount IH];intro first.
+  - cbn[seq app];rewrite Nat.add_0_r;reflexivity.
+- - cbn[seq app];rewrite IH;replace(S first+amount)with(first+S amount)by lia;reflexivity.
++ - change(first::seq(S first)(S amount)=first::(seq(S first)amount++[first+S amount])).
++   f_equal;rewrite IH;replace(S first+amount)with(first+S amount)by lia;reflexivity.
+ Qed.
+ Lemma updated_empty s actor old next runtime observer:
+  SourceParallelWorkerClaimMachine.workers s actor=Some old->
+--- original-v5/SourceParallelWorkerRecordAvailability.v
++++ local-pass/SourceParallelWorkerRecordAvailability.v
+@@ -166,7 +166,9 @@
+    { unfold SourceInstallPublicationControl.take;rewrite Invoke;reflexivity. }
+    assert(Action:SourcePromiseFineRecordAction.run(SourcePromiseFineRecordAction.Claim actor)cell=
+     Some(nextCell,SourceTypedRefProtocol.Silent)).
+-   { cbn[SourcePromiseFineRecordAction.run];rewrite Take;reflexivity. }
++   { change(option_map(fun out=>(out,@SourceTypedRefProtocol.Silent (SourceInstallRecordState.RecordState SourceParallelInstallBody.Packet) bool))
++      (SourceInstallPublicationControl.take SourceParallelInstallBody.Packet actor cell)=Some(nextCell,@SourceTypedRefProtocol.Silent (SourceInstallRecordState.RecordState SourceParallelInstallBody.Packet) bool)).
++     rewrite Take;reflexivity. }
+    pose proof(SourcePromiseCallerPhysical.initialized mode fuel pins ds hash parts base gate jobs
+     (SourceParallelWorkerClaimMachine.caller s)Callers)as Physical.
+    destruct(SourcePromiseConcreteRecordStep.available ds hash base gate jobs(SourceParallelWorkerClaimMachine.scheduler s)
+--- original-v5/SourceParallelWorkerCounterAvailability.v
++++ local-pass/SourceParallelWorkerCounterAvailability.v
+@@ -45,7 +45,7 @@
+ Module SourceParallelWorkerCounterAvailability.
+ Definition expected pc:=match pc with
+  |SourceParallelWorkerClaimMachine.CountWaiting _ _ _ key=>Some key|_=>None end.
+-Definition busy table actor:=match table actor with
++Definition busy(table:nat->option SourceParallelWorkerClaimMachine.Task)(actor:nat):=match table actor with
+  |None=>None|Some task=>expected(SourceParallelWorkerClaimMachine.workerPC task)end.
+ Definition Quiet cells table:=forall actor key cell,nth_error cells key=Some cell->
+  busy table actor<>Some key->SourceSchedulerQueueActorReleaseEntry.Available actor cell.
+@@ -193,29 +193,29 @@
+  s actor birth timing low high key0 cell next event At Cell Tick|
+  s actor birth timing low high key0 cell next index answer At Cell Reply];intro Before.
+  - exact Before.
+- - eapply(updated_range s);[exact Before|exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|exact I].
+  - exact Before.
+- - eapply(updated_range s);[exact Before|exact I].
+- - eapply(updated_range s);[exact Before|exact I].
+- - eapply(updated_range s);[exact Before|exact I].
+- - eapply(updated_range s);[exact Before|exact I].
+- - eapply(updated_range s);[exact Before|exact I].
+- - eapply(updated_range s);[exact Before|exact I].
+- - eapply(updated_range s);[exact Before|destruct answer;exact I].
+- - eapply(updated_range s);[exact Before|exact I].
+- - eapply(updated_range s);[exact Before|exact I].
+- - eapply(updated_range s);[exact Before|destruct answer;exact I].
+- - eapply(updated_range s);[exact Before|exact I].
+- - eapply(updated_range s);[exact Before|exact I].
+- - eapply(updated_range s);[exact Before|destruct answer;exact I].
+- - eapply(updated_range s);[exact Before|intro Bound;exact Inside].
+- - eapply(updated_range s);[exact Before|exact I].
+- - eapply(updated_range s);[exact Before|exact I].
+- - eapply(updated_range s);[exact Before|apply SourceSchedulerCursorCalls.advances].
+- - eapply(updated_range s);[exact Before|exact I].
+- - eapply(updated_range s);[exact Before|exact I].
+- - eapply(updated_range s);[exact Before|exact I].
+- - eapply(updated_range s);[exact Before|destruct answer;exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|destruct answer;exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|destruct answer;exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|destruct answer;exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|intro Bound;exact Inside].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|exact(SourceSchedulerCursorCalls.advances(length ds)key0)].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|exact I].
++ - eapply(updated_range s _ _ (SourceParallelWorkerClaimMachine.common s));[exact Before|destruct answer;exact I].
+ Qed.
+ Theorem range_reachable stride programs actors after:
+  SourceParallelWorkerClaimMachine.Runs ds hash base gate jobs sharedId noMark
+@@ -366,9 +366,10 @@
+  pose proof(SourceSchedulerQueueActorCursorEntry.global SourceParallelInstallBody.Packet hash base gate ds jobs
+   (SourceParallelWorkerClaimMachine.scheduler s)(proj1 PhysicalNow))as Global.
+  destruct(proj2(proj2 Global))as[Cells Size].
++ change(length(SourceParallelWorkerClaimMachine.counts s)=length ds)in Size.
+  assert(Bound:key<length(SourceParallelWorkerClaimMachine.counts s))by(rewrite Size;exact Inside).
+  destruct(nth_error(SourceParallelWorkerClaimMachine.counts s)key)as[cell|]eqn:Cell.
+- 2:{apply nth_error_Some in Bound;rewrite Cell in Bound;contradiction.}
++ 2:{apply nth_error_Some in Bound;rewrite Cell in Bound;contradiction. }
+  pose proof(SourceSchedulerCounterArrayCalls.member _ key cell Cells Cell)as Valid.
+  destruct(SourceSchedulerQueueActorReleaseEntry.request actor key cell Valid
+   (selected_ready stride programs actors s actor birth timing low high key History At key cell Cell))as[next[Request Waiting]].
+@@ -398,7 +399,7 @@
+  assert(Empty:high<=low).
+  { destruct(Nat.le_gt_cases high low)as[Empty|Nonempty];[exact Empty|].
+    assert(Inside:SourceSchedulerBlockOwnership.inside(SourceSchedulerLocalCursor.blocks(SourceParallelWorkerClaimMachine.cursor s)actor)low)
+-    by(rewrite Blocks;split;lia).
++    by(rewrite Blocks;change(low<=low /\ low<high);split;[apply Nat.le_refl|exact Nonempty]).
+    pose proof(proj1(Owned actor low Inside));lia. }
+  exists(SourceParallelWorkerClaimMachine.updated s actor(SourceParallelWorkerClaimMachine.task birth
+   (SourceParallelWorkerClaimMachine.WaitBoundary timing(S low)high))

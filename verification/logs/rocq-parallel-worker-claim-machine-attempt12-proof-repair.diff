@@ -1,0 +1,11 @@
+--- attempt11/SourceParallelWorkerCounterAvailability.v
++++ attempt12/SourceParallelWorkerCounterAvailability.v
+@@ -399,7 +399,7 @@
+  assert(Empty:high<=low).
+  { destruct(Nat.le_gt_cases high low)as[Empty|Nonempty];[exact Empty|].
+    assert(Inside:SourceSchedulerBlockOwnership.inside(SourceSchedulerLocalCursor.blocks(SourceParallelWorkerClaimMachine.cursor s)actor)low)
+-    by(rewrite Blocks;split;lia).
++    by(rewrite Blocks;change(low<=low /\ low<high);split;[apply Nat.le_refl|exact Nonempty]).
+    pose proof(proj1(Owned actor low Inside));lia. }
+  exists(SourceParallelWorkerClaimMachine.updated s actor(SourceParallelWorkerClaimMachine.task birth
+   (SourceParallelWorkerClaimMachine.WaitBoundary timing(S low)high))

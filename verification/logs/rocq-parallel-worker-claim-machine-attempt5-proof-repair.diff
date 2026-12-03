@@ -1,0 +1,13 @@
+--- attempt4/SourceParallelWorkerRecordAvailability.v
++++ attempt5/SourceParallelWorkerRecordAvailability.v
+@@ -166,7 +166,9 @@
+    { unfold SourceInstallPublicationControl.take;rewrite Invoke;reflexivity. }
+    assert(Action:SourcePromiseFineRecordAction.run(SourcePromiseFineRecordAction.Claim actor)cell=
+     Some(nextCell,SourceTypedRefProtocol.Silent)).
+-   { cbn[SourcePromiseFineRecordAction.run];rewrite Take;reflexivity. }
++   { change(option_map(fun out=>(out,SourceTypedRefProtocol.Silent))
++      (SourceInstallPublicationControl.take SourceParallelInstallBody.Packet actor cell)=Some(nextCell,SourceTypedRefProtocol.Silent)).
++     rewrite Take;reflexivity. }
+    pose proof(SourcePromiseCallerPhysical.initialized mode fuel pins ds hash parts base gate jobs
+     (SourceParallelWorkerClaimMachine.caller s)Callers)as Physical.
+    destruct(SourcePromiseConcreteRecordStep.available ds hash base gate jobs(SourceParallelWorkerClaimMachine.scheduler s)

@@ -1,0 +1,11 @@
+--- attempt10/SourceParallelWorkerCounterAvailability.v
++++ attempt11/SourceParallelWorkerCounterAvailability.v
+@@ -369,7 +369,7 @@
+  change(length(SourceParallelWorkerClaimMachine.counts s)=length ds)in Size.
+  assert(Bound:key<length(SourceParallelWorkerClaimMachine.counts s))by(rewrite Size;exact Inside).
+  destruct(nth_error(SourceParallelWorkerClaimMachine.counts s)key)as[cell|]eqn:Cell.
+- 2:{apply nth_error_Some in Bound;rewrite Cell in Bound;contradiction.}
++ 2:{apply nth_error_Some in Bound;rewrite Cell in Bound;contradiction. }
+  pose proof(SourceSchedulerCounterArrayCalls.member _ key cell Cells Cell)as Valid.
+  destruct(SourceSchedulerQueueActorReleaseEntry.request actor key cell Valid
+   (selected_ready stride programs actors s actor birth timing low high key History At key cell Cell))as[next[Request Waiting]].

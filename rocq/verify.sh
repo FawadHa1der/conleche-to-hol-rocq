@@ -4490,6 +4490,14 @@ coqc -R . ConLeche SourcePromiseConcreteRecordStep.v
 coqc -R . ConLeche SourcePromiseSelectedRecordInstructions.v
 coqc -R . ConLeche SourcePromiseRecordReplyShape.v
 coqc -R . ConLeche SourcePromiseSelectedRecordCall.v
+coqc -R . ConLeche SourcePromiseSelectedQueuePrimitives.v
+coqc -R . ConLeche SourcePromiseSelectedCursorPrimitives.v
+coqc -R . ConLeche SourceParallelWorkerClaimMachine.v
+coqc -R . ConLeche SourceParallelWorkerClaimAllocation.v
+coqc -R . ConLeche SourceParallelWorkerClaimObservation.v
+coqc -R . ConLeche SourceParallelWorkerCursorAlignment.v
+coqc -R . ConLeche SourceParallelWorkerRecordAvailability.v
+coqc -R . ConLeche SourceParallelWorkerCounterAvailability.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8923,6 +8931,14 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourcePromiseConcreteRecordStep \
   ConLeche.SourcePromiseSelectedRecordInstructions \
   ConLeche.SourcePromiseRecordReplyShape \
-  ConLeche.SourcePromiseSelectedRecordCall
+  ConLeche.SourcePromiseSelectedRecordCall \
+  ConLeche.SourcePromiseSelectedQueuePrimitives \
+  ConLeche.SourcePromiseSelectedCursorPrimitives \
+  ConLeche.SourceParallelWorkerClaimMachine \
+  ConLeche.SourceParallelWorkerClaimAllocation \
+  ConLeche.SourceParallelWorkerClaimObservation \
+  ConLeche.SourceParallelWorkerCursorAlignment \
+  ConLeche.SourceParallelWorkerRecordAvailability \
+  ConLeche.SourceParallelWorkerCounterAvailability
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

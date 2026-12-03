@@ -1,0 +1,14 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-worker-claim-machine-draft-v1-SourceParallelWorkerClaimObservation.v
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelWorkerClaimObservation.v
+@@ -3,8 +3,9 @@
+     primitive steps. Its old record-call history is derived by projection.
+     The physical final runtime remains the actual combined runtime; no
+     equality with scheduled(initial,final.caller) is claimed for this trace.
+-    Pop/cursor and install continuation must still be supplied by concrete
+-    selected PCs before this fragment covers initialized complete workers. *)
++    Cursor/count primitives are now selected by the same outer machine.
++    Full cursor-bound alignment, saturated wait and install continuation
++    still separate this fragment from complete initialized workers. *)
+ From Stdlib Require Import Lists.List.
+ From ConLeche Require Import Syntax.
+ From ConLeche Require Import SourceStats.

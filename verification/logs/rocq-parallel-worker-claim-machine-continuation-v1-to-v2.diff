@@ -1,0 +1,51 @@
+--- rocq-parallel-worker-claim-machine-continuation-v1.py
++++ rocq-parallel-worker-claim-machine-continuation-v2.py
+@@ -39,8 +39,8 @@
+   a,b=match.span(1);out.append(text[start:a]);out.append('<PROOF-BODY>');start=b
+  out.append(text[start:]);return ''.join(out)
+ ap=argparse.ArgumentParser();ap.add_argument('--run-reviewed',action='store_true');ap.add_argument('--attempt',type=int,required=True);a=ap.parse_args();assert a.run_reviewed
+-Q=L/(S+'-continuation-proposal-v1.json');assert sha(Q)=='c82f343680c0fc6d6e82b570bedbf6ef88b8fdf2944e7676f21791adeb6b8466';q=json.loads(Q.read_text())
+-assert q['attempt_count_total_maximum']==5 and q['first_attempt_already_consumed']==1 and 2<=a.attempt<=5
++Q=L/(S+'-continuation-proposal-v2.json');assert sha(Q)=='5a3a34da5dc745308fb0e7cbffec25e42367a65937c7d01cb7a7704abba7a344';q=json.loads(Q.read_text())
++assert q['attempt_count_total_maximum']==9 and q['prior_attempts_already_consumed']==5 and q['additional_invocations_maximum']==4 and 6<=a.attempt<=9
+ P=Path(q['baseline_firstcheck_proposal']);assert sha(P)==q['baseline_firstcheck_proposal_sha256']=='4aa6ee91a7f042ffc4518970fc4dbe13b1ddc7da3c79294dbb39f6dfe60c86ad';p=json.loads(P.read_text())
+ assert sha(q['baseline_wrapper'])==q['baseline_wrapper_sha256']=='1bbe1259a444cf56afef4fd9135dbd93366696ebc81cd9b3da938fe53ca5ef32'
+ assert p['sources']==q['sources'] and p['new_modules']==q['source_order'] and p['guard_policy']==q['guards']
+@@ -53,22 +53,26 @@
+  assert sha(L/(S+f'-firstcheck-attempt{attempt}.log'))==f['log_sha256']
+  assert 'RESOURCE STOP'not in text and 'MONITOR ERROR'not in text,('prior guard violation forbids retry',attempt)
+  if attempt>1:
+-  assert f['continuation_proposal_sha256']==sha(Q) and f['continuation_helper_sha256']==sha(__file__)
++  expected_proposal=q['prior_continuation_proposal_sha256'] if attempt<=5 else sha(Q)
++  expected_helper=q['prior_continuation_helper_sha256'] if attempt<=5 else sha(__file__)
++  assert f['continuation_proposal_sha256']==expected_proposal and f['continuation_helper_sha256']==expected_helper
+   for snapshot_path,h in f['source_snapshots'].items():assert sha(snapshot_path)==h,snapshot_path
+  for name in f['passed_modules']:
+   assert name in q['source_order']and name not in passed,('no repeated passed compile',name)
+   passed[name]={'source_sha256':f['outputs'][name]['.v'],'object_sha256':f['outputs'][name]['.vo']}
+  prior_attempts[str(attempt)]={'receipt':str(receipt_path),'receipt_sha256':sha(receipt_path),'log_sha256':f['log_sha256']}
+ assert len(passed)<len(q['source_order'])
++for name,pair in q['frozen_six_passed_pairs'].items():assert passed.get(name)==pair,('frozen passed pair changed',name)
+ current={}
+ for name,row in q['sources'].items():
+  text=Path(row['path']).read_text();assert skeleton(text,len(row['planned_theorems']))==skeleton(row['source_text'],len(row['planned_theorems'])),('outside proof edit',name)
+  code=mask(text);assert not re.search(r'\b(?:Axiom|Axioms|Admitted|admit|Admit|Parameter|Abort|Defined|Save)\b',code)
+- if a.attempt==2:assert sha(row['path'])==q['initial_repair_sources'][name]
++ if a.attempt==6:assert sha(row['path'])==q['initial_repair_sources'][name]
+  current[name]={**row,'sha256':sha(row['path']),'source_text':text}
+  if name in passed:assert current[name]['sha256']==passed[name]['source_sha256'],('passed source changed',name)
+  else:assert not(W/'.proof-native/build'/(name+'.vo')).exists(),('unrecorded VO',name)
+ p['new_modules']=[name for name in q['source_order']if name not in passed]
++assert p['new_modules']and set(p['new_modules'])<=set(q['only_remaining_modules'])
+ p['sources']={name:current[name]for name in p['new_modules']}
+ p['retained_local_pairs']={**p['retained_local_pairs'],**passed}
+ p['preserved_evidence']={**p['preserved_evidence'],**q['preserved_evidence']}
+@@ -97,7 +101,7 @@
+ page=int(re.search(r'page size of (\d+) bytes',vm).group(1));free=int(re.search(r'Pages free:\s+(\d+)',vm).group(1))*page//1024
+ percent=int(re.search(r'free percentage:\s+(\d+)',pressure).group(1))
+ d=dict(recorded_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),proposal_sha256=sha(P),builder_sha256=sha(builder),prior_checkpoint_sha256=sha(prior),actual_free_kib_before=free,memory_free_percentage_before=percent,raw_vm_stat=vm,raw_memory_pressure=pressure,prelaunch_free_floor_kib=None,guard_policy=p['guard_policy'],no_Docker_or_HOL_parent_action=True,full_port_complete=False,independent_kernel_audit_required=True)
+-d.update(continuation_proposal_sha256=sha(Q),continuation_helper_sha256=sha(__file__),attempt=a.attempt,attempt_count_total_maximum=5,prior_attempts=prior_attempts,current_source_hashes={name:row['sha256']for name,row in current.items()},source_snapshots={},log=p['log'])
++d.update(continuation_proposal_sha256=sha(Q),continuation_helper_sha256=sha(__file__),attempt=a.attempt,attempt_count_total_maximum=9,prior_attempts=prior_attempts,current_source_hashes={name:row['sha256']for name,row in current.items()},source_snapshots={},log=p['log'])
+ for name,row in current.items():
+  snapshot=L/(S+f'-attempt{a.attempt}-'+name+'.v');assert not snapshot.exists();snapshot.write_text(row['source_text']);d['source_snapshots'][str(snapshot)]=sha(snapshot)
+ 

@@ -1,0 +1,10 @@
+--- attempt9/SourceParallelWorkerCounterAvailability.v
++++ proposed/SourceParallelWorkerCounterAvailability.v
+@@ -366,6 +366,7 @@
+  pose proof(SourceSchedulerQueueActorCursorEntry.global SourceParallelInstallBody.Packet hash base gate ds jobs
+   (SourceParallelWorkerClaimMachine.scheduler s)(proj1 PhysicalNow))as Global.
+  destruct(proj2(proj2 Global))as[Cells Size].
++ change(length(SourceParallelWorkerClaimMachine.counts s)=length ds)in Size.
+  assert(Bound:key<length(SourceParallelWorkerClaimMachine.counts s))by(rewrite Size;exact Inside).
+  destruct(nth_error(SourceParallelWorkerClaimMachine.counts s)key)as[cell|]eqn:Cell.
+  2:{apply nth_error_Some in Bound;rewrite Cell in Bound;contradiction.}

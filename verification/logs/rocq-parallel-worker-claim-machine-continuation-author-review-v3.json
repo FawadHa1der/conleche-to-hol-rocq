@@ -1,0 +1,111 @@
+{
+  "status": "read_only_attempts7_through9_single_annotation_admission_passed_no_compiler",
+  "proposal_sha256": "58ffc74e497e7ed7a737454a79a2999e0e054e610fbdf4addeb1914fe08c0cc0",
+  "helper_sha256": "884ee5fb9115750e44c4f3704616abe582fbbbf1652cb936552529216d8f812f",
+  "reviewer_sha256": "070094a39d5521a8e66c90eb8050e883b9a0105b5e1d875172a7fd3e67069c15",
+  "full_helper_derivative_exact": true,
+  "six_terminal_attempts_preserved": [
+    {
+      "attempt": 1,
+      "receipt_sha256": "3eef7abf782b758d18d15f28401492c301d86df4fb6ea9280b10a053fe4fb4ad",
+      "log_sha256": "4706949dc8798854ddd3b53f1d81f57ac9c2c29b5d94fcbe53a132de26486b0a",
+      "passed_modules": [
+        "SourcePromiseSelectedQueuePrimitives",
+        "SourcePromiseSelectedCursorPrimitives"
+      ]
+    },
+    {
+      "attempt": 2,
+      "receipt_sha256": "171d43867c615343421cea24fd6be0e493358acd7de09c944a5d2c5314d44efe",
+      "log_sha256": "492ab9833f0351733e32c714fa7cf4d32011d979ce0eda02f3fc3b87239bc8ba",
+      "passed_modules": []
+    },
+    {
+      "attempt": 3,
+      "receipt_sha256": "7da9d7aab6167e9907a320ce372f1b8d7b2dbb4501935fb5153db04cbc4a07c8",
+      "log_sha256": "c77b19a3115a6d134c624d45ceff404e06edb4aa3da4794aff7cfb93879cd251",
+      "passed_modules": [
+        "SourceParallelWorkerClaimMachine"
+      ]
+    },
+    {
+      "attempt": 4,
+      "receipt_sha256": "712095dff414beb51d442248d8ba4cd818336903920020a9ad4f1c4a9707299b",
+      "log_sha256": "742f7ca36f654bd284c450849acede27732ada830457bcdc26d984d259e40b6d",
+      "passed_modules": [
+        "SourceParallelWorkerClaimAllocation",
+        "SourceParallelWorkerClaimObservation",
+        "SourceParallelWorkerCursorAlignment"
+      ]
+    },
+    {
+      "attempt": 5,
+      "receipt_sha256": "38d11c3d507268b332b9c24c1db1accf58243172037f109444c5274c1e070957",
+      "log_sha256": "1bc9ee4541370ac97447f3cdc3d43952d4b3ffe1931ed8ae836ee5eaacb81f55",
+      "passed_modules": []
+    },
+    {
+      "attempt": 6,
+      "receipt_sha256": "87f8912f5d5b4f94e02cc3c5338cacca97bcb531775a050b2ee1a2cdb5423ed1",
+      "log_sha256": "249287a578da354e7145464c093101e3030b2eb1cea7c0e571dbbc4cf831b980",
+      "passed_modules": [
+        "SourceParallelWorkerRecordAvailability"
+      ]
+    }
+  ],
+  "seven_passed_pairs_rechecked": {
+    "SourcePromiseSelectedQueuePrimitives": {
+      "source_sha256": "7c258b0d33591d3b31375279ab535936c8a773c4b8dd0eea857080e766b8ffe3",
+      "object_sha256": "ff1f98294608e110166c58806cdd69a7c53d87dbfd4595b23ea63776bf905542"
+    },
+    "SourcePromiseSelectedCursorPrimitives": {
+      "source_sha256": "5eee8d825649f08293c3ec8f3651221e56996cef1649aabc172f761d673d7753",
+      "object_sha256": "e04fe78ffe7dca239ed9df874decb99d8efc33f549720b968e967e60a743ab18"
+    },
+    "SourceParallelWorkerClaimMachine": {
+      "source_sha256": "50a02d9d10d55b6d65f960bfa5bdf2ba3916ca12b615fb59d568cb77fc443669",
+      "object_sha256": "b059955e12dba1b24d385d175bf22720cdf8865a2758e055bfba98c9957874d2"
+    },
+    "SourceParallelWorkerClaimAllocation": {
+      "source_sha256": "afb28486318ab0f7904bc840b7f3965a5a741438ca5647b4579f6af49775528b",
+      "object_sha256": "16e35db17618f30d770df00bd11080938a7d8f871852eaace3390a82cd29381d"
+    },
+    "SourceParallelWorkerClaimObservation": {
+      "source_sha256": "512af7bef050b59e6962ee06e1586ff1a6b1c37b4e98c4c31d4a6d460b0fc17e",
+      "object_sha256": "632b203ef6d16b4d99dd796757bfa69ee88d8af1e6b4d02f1478cd8fda36f63e"
+    },
+    "SourceParallelWorkerCursorAlignment": {
+      "source_sha256": "8171f9267eee2904fe89b373a80cc901899846d66fbcaf3d51466a28044d7de2",
+      "object_sha256": "1f5265c6e2bb60ae8f959895a9d9e8b3374e112a55092c7eb630fae52c81d86b"
+    },
+    "SourceParallelWorkerRecordAvailability": {
+      "source_sha256": "03d1a1911f54768ed4ea8f18c01809d488ff7745a19392db885c69f61b499ee6",
+      "object_sha256": "c1f341d6444614d141884a28ad7c9de26e6c4337b5718c76d166fa248a463d99"
+    }
+  },
+  "prior_4432_pairs_and_703_libraries_rechecked": true,
+  "approved_nonproof_annotation": {
+    "module": "SourceParallelWorkerCounterAvailability",
+    "old": "Definition busy table actor:=match table actor with",
+    "new": "Definition busy(table:nat->option SourceParallelWorkerClaimMachine.Task)(actor:nat):=match table actor with",
+    "review": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-worker-claim-machine-busy-annotation-source-review-v1.json",
+    "review_sha256": "e1d1297593e44d04ea96224b25f79a0e53c657d0c1830b3781c0998fe585b1c9",
+    "candidate_sha256": "7e886783a03c18aef78d5d7992bf063556eedea1d902cd2a148c101978509d82"
+  },
+  "all_other_nonproof_bytes_frozen": true,
+  "remaining_modules": [
+    "SourceParallelWorkerCounterAvailability"
+  ],
+  "max_further_invocations": 3,
+  "attempt7_to9_outputs_absent": true,
+  "strict_driver_and_runtime_guard_code_unchanged": true,
+  "guards": {
+    "per_compiler_seconds": 300,
+    "compiler_rss_kib": 12582912,
+    "system_memory_free_percentage_floor": 20,
+    "actual_free_kib_admission_floor": null,
+    "OCAMLRUNPARAM": "o=1"
+  },
+  "no_compiler_FIFO_parent_Docker_Git_or_shared_acceptance_action": true,
+  "full_port_complete": false
+}

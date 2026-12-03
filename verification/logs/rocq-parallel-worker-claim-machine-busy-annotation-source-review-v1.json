@@ -1,0 +1,79 @@
+{
+  "status": "proposed_one_definition_binder_annotation_no_execution",
+  "actual_attempt6_receipt": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-worker-claim-machine-firstcheck-attempt6-checkpoint.json",
+  "actual_attempt6_receipt_sha256": "87f8912f5d5b4f94e02cc3c5338cacca97bcb531775a050b2ee1a2cdb5423ed1",
+  "new_passed_pair": {
+    "SourceParallelWorkerRecordAvailability": {
+      ".v": "03d1a1911f54768ed4ea8f18c01809d488ff7745a19392db885c69f61b499ee6",
+      ".vo": "c1f341d6444614d141884a28ad7c9de26e6c4337b5718c76d166fa248a463d99"
+    }
+  },
+  "counter_original_source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelWorkerCounterAvailability.v",
+  "counter_original_source_sha256": "eb875ca9789776a0f1c520e5698e01830f1e6917733feb33cd90c185e6f84a0e",
+  "candidate": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-worker-claim-machine-next-proposed-typed-busy-SourceParallelWorkerCounterAvailability.v",
+  "candidate_sha256": "7e886783a03c18aef78d5d7992bf063556eedea1d902cd2a148c101978509d82",
+  "diff": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-worker-claim-machine-next-proposed-busy-types.diff",
+  "diff_sha256": "e402ef1266a7c70c963d0c34564be33549773da729c1ebe5a0813f055f2dbb8c",
+  "exact_old_head": "Definition busy table actor:=match table actor with",
+  "exact_new_head": "Definition busy(table:nat->option SourceParallelWorkerClaimMachine.Task)(actor:nat):=match table actor with",
+  "all_other_bytes_equal": true,
+  "original_definition_body_and_all_statements_proofs_imports_unchanged": true,
+  "type_evidence": {
+    "Machine_source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelWorkerClaimMachine.v",
+    "Machine_source_sha256": "50a02d9d10d55b6d65f960bfa5bdf2ba3916ca12b615fb59d568cb77fc443669",
+    "Machine_workers": "workers:nat->option Task;",
+    "Machine_put": "Definition put(table:nat->option Task)(actor:nat)(value:Task):=",
+    "all_local_uses": [
+      {
+        "line": 48,
+        "text": "Definition busy table actor:=match table actor with"
+      },
+      {
+        "line": 51,
+        "text": " busy table actor<>Some key->SourceSchedulerQueueActorReleaseEntry.Available actor cell."
+      },
+      {
+        "line": 102,
+        "text": " busy(SourceParallelWorkerClaimMachine.put table actor value)actor=expected(SourceParallelWorkerClaimMachine.workerPC value)."
+      },
+      {
+        "line": 103,
+        "text": "Proof. unfold busy;rewrite SourceParallelWorkerClaimMachine.put_same;reflexivity. Qed."
+      },
+      {
+        "line": 105,
+        "text": " busy(SourceParallelWorkerClaimMachine.put table actor value)observer=busy table observer."
+      },
+      {
+        "line": 106,
+        "text": "Proof. intro Different;unfold busy;rewrite SourceParallelWorkerClaimMachine.put_other by exact Different;reflexivity. Qed."
+      },
+      {
+        "line": 114,
+        "text": " change(busy(SourceParallelWorkerClaimMachine.put(SourceParallelWorkerClaimMachine.workers s)actor value)observer<>Some key)in Need."
+      },
+      {
+        "line": 116,
+        "text": " - subst observer;rewrite busy_same in Need;unfold busy;rewrite At,Kind;exact Need."
+      },
+      {
+        "line": 122,
+        "text": " (forall observer,busy(SourceParallelWorkerClaimMachine.put table actor(SourceParallelWorkerClaimMachine.task birth next))observer<>Some key->"
+      },
+      {
+        "line": 133,
+        "text": "   + subst observer;rewrite busy_same in Need;unfold busy;rewrite At;apply Away;[exact Different|exact Need]."
+      },
+      {
+        "line": 346,
+        "text": " unfold busy;rewrite At;discriminate."
+      }
+    ],
+    "use_analysis": "Quiet passes actors to Available, whose actor indexes nat-keyed reference threads; Tracked supplies Machine.workers. busy_same/busy_other/updated_same/changed pass Machine.put, whose domain is explicitly nat. selected_ready unfolds busy at Machine.workers. No external use of this uncompiled new definition was introduced."
+  },
+  "original_v5_preserved": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-worker-claim-machine-draft-v5-SourceParallelWorkerCounterAvailability.v",
+  "working_source_unchanged": true,
+  "nonproof_change_requires_explicit_root_exception": true,
+  "no_compiler_launch_or_guard_change": true,
+  "full_port_complete": false
+}
