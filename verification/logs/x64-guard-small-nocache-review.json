@@ -1,0 +1,16 @@
+{
+  "recorded_utc": "2026-12-03T12:52:11.637244+00:00",
+  "helper": "verification/x64/compile_guard_small_reclaimable_native_v2.py",
+  "helper_sha256": "7773ec822b378a6bc9c6614517991f0bea910d844cdb97e1d6400db0b3a7af79",
+  "base_sha256": "94adf598ba58523c56239dbda9a9fa673d8510cbcdd780c2cff21f0e59c2fa81",
+  "change": "Set Darwin F_NOCACHE on read-only descriptors before streamed SHA256 verification. Preserve every identity check, source byte, compiler option, guard and monitor unchanged. No system-wide purge, memory allocation stress or application termination.",
+  "all_functions_except_sha_ast_identical": true,
+  "readonly_probe_file": "rocq/AguaLUniverseListHandleBounds.v",
+  "fcntl_exit": 0,
+  "probe_digest_matches_original": "f75f63758fc400e077aa0202bf750879a90b1c8d56301036bf0f5b7ab81e9c65",
+  "rationale": "Identity verification reads thousands of proof and runtime artifacts before admission. Avoid filling the data cache with the streaming verification scan; benefit is measured by subsequent actual samples, not assumed.",
+  "primary_doc": "https://developer.apple.com/library/archive/documentation/Performance/Conceptual/FileSystem/Articles/FilePerformance.html",
+  "local_fcntl_header": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h",
+  "local_fcntl_command": 48,
+  "full_port_complete": false
+}

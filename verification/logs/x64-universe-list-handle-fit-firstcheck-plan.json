@@ -1,0 +1,108 @@
+{
+  "recorded_utc": "2026-12-03T12:47:02.402598+00:00",
+  "status": "Three new source drafts frozen; no compiler or independent kernel launched.",
+  "ordered_targets": [
+    "AguaLUniverseListHandleBounds",
+    "AguaLInternLsHandleFit",
+    "AguaLInternLsPhysicalMeaning"
+  ],
+  "sources": {
+    "AguaLUniverseListHandleBounds": {
+      "source_sha256": "f75f63758fc400e077aa0202bf750879a90b1c8d56301036bf0f5b7ab81e9c65",
+      "original": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-universe-list-handle-fit-source/AguaLUniverseListHandleBounds.v",
+      "direct_imports": [
+        "X64Words",
+        "AguaL",
+        "AguaLArenaHandle",
+        "AguaLArenaSchema",
+        "AguaLArenaSchemas",
+        "AguaLArenaTable",
+        "AguaLArenaRelation",
+        "AguaLArenaSlots",
+        "AguaLArenaProbeHit",
+        "AguaLArenaStoreProbe",
+        "AguaLArenaUniverseListRelation"
+      ]
+    },
+    "AguaLInternLsHandleFit": {
+      "source_sha256": "962c7745000e06a69df804093d7056efa89ba27745115938d4a4e422c75de332",
+      "original": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-universe-list-handle-fit-source/AguaLInternLsHandleFit.v",
+      "direct_imports": [
+        "X64Words",
+        "AguaL",
+        "AguaLStage",
+        "AguaLArenaHandle",
+        "AguaLArenaSchema",
+        "AguaLArenaSchemas",
+        "AguaLArenaTable",
+        "AguaLArenaRelation",
+        "AguaLArenaPoolReadback",
+        "AguaLArenaStringReadCode",
+        "AguaLArenaUniverseListRecord",
+        "AguaLArenaUniverseListRelation",
+        "AguaLArenaUniverseListColumnStore",
+        "AguaLArenaUniverseListReadModel",
+        "AguaLArenaUniverseListMatchCode",
+        "AguaLArenaUniverseListFindCode",
+        "AguaLArenaUniverseListPushCode",
+        "AguaLArenaUniverseListInternCode",
+        "AguaLArenaUniverseListInternControl",
+        "AguaLArenaUniverseListInternFind",
+        "AguaLArenaUniverseListInternPush",
+        "AguaLArenaUniverseListInternComplete",
+        "AguaLUniverseListHandleBounds"
+      ]
+    },
+    "AguaLInternLsPhysicalMeaning": {
+      "source_sha256": "e657d7806d471d629cb228870b4ae7f1e02933ac442616ada8a1a42fc46cc114",
+      "original": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-universe-list-handle-fit-source/AguaLInternLsPhysicalMeaning.v",
+      "direct_imports": [
+        "X64Words",
+        "AguaL",
+        "AguaLArenaSchema",
+        "AguaLArenaSchemas",
+        "AguaLArenaPool",
+        "AguaLArenaPoolReadback",
+        "AguaLArenaExtraConstructorFrame",
+        "AguaLArenaUniverseListGraph",
+        "AguaLArenaUniverseListPhysical",
+        "AguaLArenaUniverseListColumnStore",
+        "AguaLArenaUniverseListPoolBounded",
+        "AguaLFrontUniverseListStoreFrame",
+        "AguaLStrLs1Pool",
+        "AguaLStrLs1Execution",
+        "AguaLInternLsHandleFit",
+        "AguaCheckerSourceProgram",
+        "AguaCheckerSourceData",
+        "AguaCheckerStringRead",
+        "AguaCheckerFrontUniverseListMatch",
+        "AguaCheckerFrontUniverseListFind",
+        "AguaCheckerFrontUniverseListPush",
+        "AguaCheckerFrontUniverseListIntern",
+        "AguaCheckerFrontUniverseListArena"
+      ]
+    }
+  },
+  "helper": "verification/x64/compile_universe_list_handle_fit_native.py",
+  "helper_sha256": "f47af0e93d1d14558cac8f84c96e9eae2a92ec8a9426f3a6c0c3304c304bd135",
+  "base_helper": "verification/x64/compile_install_guard_preservation_native_v2.py",
+  "base_helper_sha256": "0777fb85af390c85c2db8dc31b11be6f438640f81c39651c8ea72b0fa8422275",
+  "helper_function_ast_identical": true,
+  "helper_changes": "Only target list and isolated build/log/source paths. Pending pool dependency identity checks remain unchanged.",
+  "compiler_policy": {
+    "rss_cap_kib": 524288,
+    "actual_free_reserve_kib": 1048576,
+    "seconds": 45,
+    "host_memory_percentage_floor": 20,
+    "sampling_seconds": 0.05
+  },
+  "policy_scope": "Same reviewed small-module policy extended to the numeric probe bound, complete interner handle bound, and actual physical returned-list meaning. No resource limit reduction; independent kernel limits unchanged.",
+  "accepted_dependencies": 5556,
+  "pending_dependencies": [
+    "AguaLStrLs1Pool",
+    "AguaLStrLs1Execution"
+  ],
+  "proof_design": "Recover actual probe indices from occupied slots using full TierRelation; incoming store count bound handles insertion returns. Preserve both through original persistent/scratch control flow and invoke. Instantiate exact loaded checker lookups and discharge checker_intern_ls_arena output Fit internally; compose str_ls1 to obtain the physical singleton list.",
+  "remaining": "Compile and independently kernel-check all new modules; preserve repeated-call slice bounds; compose complete guard closure and final installed meaning; remaining full goal obligations stay open.",
+  "full_port_complete": false
+}

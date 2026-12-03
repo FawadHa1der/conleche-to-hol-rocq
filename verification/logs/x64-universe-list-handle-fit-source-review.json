@@ -1,0 +1,36 @@
+{
+  "recorded_utc": "2026-12-03T12:56:58.926954+00:00",
+  "scope": "Source correspondence review, not compilation or kernel acceptance.",
+  "upstream_source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Arena/StrLitBase.lean",
+  "upstream_sha256": "5e7900a82e573511f9af4ef999572c77fc536e23d727aebed1800a660f8bcc37",
+  "port_sources": {
+    "AguaLUniverseListHandleBounds": "f75f63758fc400e077aa0202bf750879a90b1c8d56301036bf0f5b7ab81e9c65",
+    "AguaLInternLsHandleFit": "962c7745000e06a69df804093d7056efa89ba27745115938d4a4e422c75de332",
+    "AguaLInternLsPhysicalMeaning": "e657d7806d471d629cb228870b4ae7f1e02933ac442616ada8a1a42fc46cc114"
+  },
+  "frozen_statements_and_imports_unchanged": true,
+  "correspondence": [
+    {
+      "upstream": "StrLitBase.Grows.push1t and strLs1_spec",
+      "port": "AguaLStrLs1Pool / AguaLStrLs1Execution",
+      "state": "Earlier compiler-passed, independent check pending."
+    },
+    {
+      "upstream": "StrLitBase.ls1_call numeric result bound (consInternM_lt)",
+      "port": "AguaLUniverseListHandleBounds / AguaLInternLsHandleFit",
+      "state": "New uncompiled draft derives slot bound on each successful hit and count bound on insertion; exact original control flow, not decoded-handle injectivity without a fit premise."
+    },
+    {
+      "upstream": "StrLitBase.ls1_call fresh singleton slice and intern result",
+      "port": "AguaLInternLsPhysicalMeaning.str_ls1",
+      "state": "New uncompiled draft composes checked pool append with actual loaded interner and derives physicalUniverseListView = Some [input word]."
+    }
+  ],
+  "remaining_for_full_ls1_refinement": [
+    "Compile and independently check all fresh modules and dependencies.",
+    "Transport a successfully decoded input level to the new returned list, using preserved NameLevelState and universe_list_intern_meaning/memory_level_fuel_frame.",
+    "Preserve full repeated-call allocation slice bounds and constructor store invariants, then connect the complete checker CoreS analogue and installed environment."
+  ],
+  "memory_policy_choice": "Default next check uses read-only uncached hashing, original 1 GiB actual-free reserve, tighter 384 MiB process cap and 50-percent pressure floor. The reclaimable policy was investigated and twice stopped before launch; it has proved no modules.",
+  "full_port_complete": false
+}

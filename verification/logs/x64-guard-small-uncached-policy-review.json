@@ -1,0 +1,23 @@
+{
+  "recorded_utc": "2026-12-03T12:53:41.472221+00:00",
+  "helper": "verification/x64/compile_guard_small_uncached_native.py",
+  "helper_sha256": "66c3856c199a3628011425bfee7acacc692b2e265f34969b096a78d2e1784cdc",
+  "base_helper_sha256": "0777fb85af390c85c2db8dc31b11be6f438640f81c39651c8ea72b0fa8422275",
+  "targets": [
+    "AguaLInternLsPreservation",
+    "AguaLStrLs1Preservation",
+    "AguaLStrLs1Readback",
+    "AguaLUniverseListHandleBounds",
+    "AguaLInternLsHandleFit",
+    "AguaLInternLsPhysicalMeaning"
+  ],
+  "policy": "Original actually-free-only accounting; retain 1 GiB actual-free reserve, lower compiler cap from 512 to 384 MiB, increase pressure-percentage floor from 20 to 50; same 45s deadline and 50ms sampling. No reclaimable/purgeable/inactive credit. Add uncached read-only hashing.",
+  "monitor_and_identity_functions_ast_identical_to_original": true,
+  "hashing_change_only": "F_NOCACHE on the streamed digest file descriptor; no bytes/checks skipped.",
+  "reason": "Prefer the original actual-free accounting where uncached verification can meet it. Both reclaimable-policy attempts stopped before compiler launch and are retained as historical observations; no proof has used that policy.",
+  "reclaimable_attempts": {
+    "63649": "Prelaunch actual-free failure; helper exit1 reaped, no compiler.",
+    "68354": "Prelaunch conservative-reclaimable failure; helper exit1 reaped, no compiler."
+  },
+  "full_port_complete": false
+}

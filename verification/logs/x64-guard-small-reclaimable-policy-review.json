@@ -1,0 +1,54 @@
+{
+  "recorded_utc": "2026-12-03T12:49:49.813201+00:00",
+  "status": "Reviewed scoped compiler policy; no run under this policy yet.",
+  "targets": [
+    "AguaLInternLsPreservation",
+    "AguaLStrLs1Preservation",
+    "AguaLStrLs1Readback",
+    "AguaLUniverseListHandleBounds",
+    "AguaLInternLsHandleFit",
+    "AguaLInternLsPhysicalMeaning"
+  ],
+  "helper": "verification/x64/compile_guard_small_reclaimable_native.py",
+  "helper_sha256": "94adf598ba58523c56239dbda9a9fa673d8510cbcdd780c2cff21f0e59c2fa81",
+  "base_helper": "verification/x64/compile_install_guard_preservation_native_v2.py",
+  "base_helper_sha256": "0777fb85af390c85c2db8dc31b11be6f438640f81c39651c8ea72b0fa8422275",
+  "existing_helpers_and_evidence_unchanged": true,
+  "prior_guard": {
+    "process_cap_kib": 524288,
+    "actual_free_reserve_kib": 1048576,
+    "pressure_percentage_floor": 20
+  },
+  "new_guard": {
+    "process_cap_kib": 393216,
+    "actual_free_reserve_kib": 262144,
+    "conservative_reclaimable_reserve_kib": 2097152,
+    "purgeable_credit_fraction": "1/2",
+    "pressure_percentage_floor": 50,
+    "timeout_seconds": 45,
+    "sampling_seconds": 0.05
+  },
+  "admission": "Require actual free >=256 MiB +384 MiB cap AND (actual free + half resident unwired volatile purgeable) >=2 GiB +384 MiB cap AND pressure percentage >=50. During execution retain each reserve, cap and deadline. Stop and reap the compiler on any violation or monitor error.",
+  "accounting_sources": [
+    {
+      "url": "https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/kern/host.c",
+      "finding": "vm_stats reports purgeable_count from vm_page_purgeable_count."
+    },
+    {
+      "url": "https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/vm/vm_object.c",
+      "finding": "Entering volatile state adds resident_page_count minus wired_page_count to vm_page_purgeable_count; leaving volatile state removes that contribution."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/xcode/analyzing-memory-usage",
+      "finding": "The system may purge volatile resources when free memory is low."
+    }
+  ],
+  "local_header": {
+    "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/mach/vm_statistics.h",
+    "sha256": "3dcd466ffa164d268b92f5d53357172c26a59e234b488887db164afeb207b132"
+  },
+  "excluded_credit": "No credit for inactive pages, all file cache, speculative pages, compressed pages, wired memory, or nonvolatile application memory. No cache purge or application termination is performed.",
+  "risk_assessment": "A bounded serial compiler below 384 MiB has additional headroom from conservatively discounted OS-reclaimable resident pages, stronger pressure admission, a separate actual-free floor, and a 50ms monitor. These are operational safeguards, not a guarantee against arbitrary concurrent host allocations. Policy is explicitly different from historical actual-free-only policy.",
+  "scope_limit": "Only these six small compiler modules. Main compilers, HOL processes and independent kernel-check guards are unchanged. No accepted theorem count or proof assumption changes.",
+  "full_port_complete": false
+}
