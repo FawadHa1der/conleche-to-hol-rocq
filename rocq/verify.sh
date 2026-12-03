@@ -4486,6 +4486,8 @@ coqc -R . ConLeche SourceParallelSpawnTaskState.v
 coqc -R . ConLeche SourceParallelSpawnTaskReference.v
 coqc -R . ConLeche SourceParallelSpawnTaskOrder.v
 coqc -R . ConLeche SourceParallelSignalWaitValue.v
+coqc -R . ConLeche SourcePromiseConcreteRecordStep.v
+coqc -R . ConLeche SourcePromiseSelectedRecordInstructions.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8915,6 +8917,8 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceParallelSpawnTaskState \
   ConLeche.SourceParallelSpawnTaskReference \
   ConLeche.SourceParallelSpawnTaskOrder \
-  ConLeche.SourceParallelSignalWaitValue
+  ConLeche.SourceParallelSignalWaitValue \
+  ConLeche.SourcePromiseConcreteRecordStep \
+  ConLeche.SourcePromiseSelectedRecordInstructions
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

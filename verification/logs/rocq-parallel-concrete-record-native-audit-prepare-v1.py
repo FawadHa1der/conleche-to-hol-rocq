@@ -1,0 +1,43 @@
+"""Freeze passed Concrete/Selected pairs and a prior-monitor derivative; no compiler or kernel."""
+from pathlib import Path
+import json,hashlib,re,difflib,ast
+W=Path(__file__).resolve().parents[3];R=W/'port';L=R/'verification/logs';N=W/'.proof-native';S='rocq-parallel-concrete-record'
+sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+load=lambda p:json.loads(Path(p).read_text())
+def save(p,x):
+ assert not p.exists(),p
+ p.write_text(json.dumps(x,indent=2)+'\n' if isinstance(x,dict) else x)
+OP=L/'rocq-parallel-order-signal-native-audit-proposal-v1.json';OH=L/'rocq-parallel-order-signal-native-kernel-v1.py';op=load(OP)
+assert sha(OP)=='2acfd3db108afff72fb8bdaf0b2e69efee3dff884a009b8917d721d7479b3b72'
+assert sha(OH)=='e724193abb2d8f9c89fe05573bde5c58ec66eb79fbde78ca45e6299309d50679'
+C=L/'rocq-parallel-order-signal-closure-checkpoint.json';c=load(C);assert sha(C)=='feee47d96636b66f334517595776c7ad62563f987f697a40f5599a7322942ea4'
+first=load(L/(S+'-source-proposal-v1.json'));qualified=load(L/(S+'-source-proposal-v2.json'));last=load(L/(S+'-firstcheck-proposal-v3.json'))
+mods=first['new_source_order'];assert mods==['SourcePromiseConcreteRecordStep','SourcePromiseSelectedRecordInstructions']
+sources={mods[0]:qualified['sources'][mods[0]],mods[1]:last['sources'][mods[1]]}
+root=Path('/tmp')/(S+'-qualification-root-review-v2.json');assert sha(root)=='717a680f50bd72004ad2022b15c8022b34e7d29f1bee45dfa61549f3b7d3c465'
+rootcopy=L/root.name;save(rootcopy,root.read_text())
+SP=L/(S+'-final-source-binding-v1.json')
+sp={'status':'both_local_firstchecks_passed_independent_kernel_pending','new_source_order':mods,'sources':sources,'original_binding':str(L/(S+'-source-proposal-v1.json')),'original_binding_sha256':sha(L/(S+'-source-proposal-v1.json')),'qualified_binding':str(L/(S+'-source-proposal-v2.json')),'qualified_binding_sha256':sha(L/(S+'-source-proposal-v2.json')),'selected_annotation_proposal':str(L/(S+'-firstcheck-proposal-v3.json')),'selected_annotation_proposal_sha256':sha(L/(S+'-firstcheck-proposal-v3.json')),'root_qualification_review':str(rootcopy),'root_qualification_review_sha256':sha(rootcopy),'accepted_direct_provider_tables':first['accepted_direct_provider_tables'],'new_source_dependencies':first['new_source_dependencies'],'literal_upstream_excerpts':first['literal_upstream_excerpts'],'explicit_remaining_boundaries':first['explicit_remaining_boundaries'][1:],'exact_corrections':['15 new local module aliases removed; 109 Concrete and55 Selected qualified identifier occurrences expanded token-aware. Only newly introduced alias exports removed; no accepted consumers altered.','10 apply-to-eapply repairs inside existing Proof/Qed bodies, with normalized definitions/statements unchanged.','Selected put explicitly types controls:nat->PC,actor:nat,phase:PC. Its function body and every other qualified source byte remain unchanged.'],'historical_status_note':'Original source plans said uncompiled. Both complete modules now locally compile; independent kernel acceptance is still pending.'}
+save(SP,sp)
+objects={};records={};snapshot=N/'main4430-successful-firstcheck-pairs';assert not snapshot.exists();snapshot.mkdir()
+for name,attempt in zip(mods,[2,3]):
+ receipt=L/(S+f'-firstcheck-attempt{attempt}-checkpoint.json');f=load(receipt);log=L/(S+f'-firstcheck-attempt{attempt}.log');stdout=L/(S+f'-firstcheck-attempt{attempt}-stdoutstderr.log')
+ assert f['helper_exited_and_reaped'] and name in f['passed_modules'] and f['helper_exit_code']==(1 if attempt==2 else 0)
+ pair={'source_sha256':f['outputs'][name]['.v'],'object_sha256':f['outputs'][name]['.vo']};objects[name]=pair
+ for ext,key in [('.v','source_sha256'),('.vo','object_sha256')]:
+  q=N/'build'/(name+ext);assert sha(q)==pair[key];(snapshot/q.name).write_bytes(q.read_bytes())
+ assert sha(R/'rocq'/(name+'.v'))==pair['source_sha256']==sources[name]['sha256']
+ m=re.search(r'^BUILD '+re.escape(name)+r'\n(?:(?!^BUILD ).)*?^EXIT 0 seconds ([0-9.]+) peakKiB (\d+) native_min_free_percentage (\d+)$',log.read_text(),re.M|re.S);assert m
+ records[name]={'receipt':str(receipt),'receipt_sha256':sha(receipt),'log':str(log),'log_sha256':sha(log),'stdoutstderr':str(stdout),'stdoutstderr_sha256':sha(stdout),'overall_helper_exit_code':f['helper_exit_code'],'module_compiler_exit_code':0,'module_seconds':float(m[1]),'module_peak_rss_kib':int(m[2]),'module_minimum_memory_free_percentage':int(m[3])}
+DF=L/(S+'-final-source-diff-v1.diff');save(DF,''.join(''.join(difflib.unified_diff(first['sources'][name]['source_text'].splitlines(True),sources[name]['source_text'].splitlines(True),fromfile='original-v1/'+name+'.v',tofile='local-pass/'+name+'.v'))for name in mods))
+summary={'status':'both_local_firstchecks_passed_no_independent_kernel_yet','new_objects':objects,'records':records,'corrections':sp['exact_corrections'],'final_diff':str(DF),'final_diff_sha256':sha(DF),'all_three_attempts_preserved':True,'passed_Concrete_reused_not_rebuilt':True,'guards_unchanged':True,'measured_comparison':{'original_Concrete_failed_before_end_seconds':57.11,'original_peak_rss_kib':7101568,'qualified_Concrete_complete_seconds':9.76,'qualified_peak_rss_kib':6922992,'original_three_alias_seconds':47.151,'caveat':'Different proof endpoints and apply/eapply repairs accompany alias removal. The completed qualification run was faster and sampled lower RSS, but this is not an isolated memory benchmark or a basis to lower guards.'},'historical_status_note':sp['historical_status_note']};save(L/(S+'-local-firstcheck-summary-v1.json'),summary)
+P=L/(S+'-native-audit-proposal-v1.json');H=L/(S+'-native-kernel-v1.py')
+helper=OH.read_text().replace(str(OP),str(P)).replace('4428','4430').replace('4426','4428').replace("['SourceParallelSpawnTaskOrder', 'SourceParallelSignalWaitValue']",repr(mods));ast.parse(helper);save(H,helper)
+p={k:op[k]for k in ['native_provenance','native_provenance_sha256','native_checker','python_executable','native_environment','inherited_relevant_variables_expected','guards','actual_free_kib_admission_floor','fully_recursive_audited_module_count','final_recursive_audit_required','full_port_complete','registration_mutation','compiler_or_kernel_launched']}
+p.update(status='prepared4430_two_target_kernel_audit_not_run',prior_checkpoint=str(C.relative_to(R)),prior_checkpoint_sha256=sha(C),prior_module_count=4428,module_count=4430,new_modules=mods,new_objects=objects,successful_source_object_snapshot=str(snapshot),firstcheck_records=records,firstcheck_evidence_kind='Concrete passed in overall failed attempt2 and remained unchanged; Selected passed attempt3 after explicit put binder types. No independent kernel result yet.',source_plan=str(SP.relative_to(R)),source_plan_sha256=sha(SP),helper=str(H),helper_sha256=sha(H),predecessor_helper=str(OH),predecessor_helper_sha256=sha(OH),predecessor_proposal=str(OP),predecessor_proposal_sha256=sha(OP),scope='Actual record-operation and release-frame computations derive AmbientExecution and output-record equations. Stored selected record PCs derive caller/foreign steps and take the publication packet from the same shared Ready phase. Outer worker/Main entry and return, initialized full driver, marking, native identities and termination remain open.',explicit_remaining_boundaries=sp['explicit_remaining_boundaries'],historical_status_note=sp['historical_status_note'],metadata_generator=str(Path(__file__).resolve()),metadata_generator_sha256=sha(__file__),final_source_diff=str(DF),final_source_diff_sha256=sha(DF))
+p['command']=op['command'][:10]+[x for m in mods for x in ['-norec','ConLeche.'+m]]
+p.update(kernel_log='verification/logs/'+S+'-native-kernel-attempt1.log',audit_receipt=str(L/(S+'-native-kernel-attempt1-receipt.json')),stdoutstderr=str(L/(S+'-native-kernel-attempt1-stdoutstderr.log')),audited_objects_output=str(L/(S+'-native-kernel-attempt1-objects.json')),expected_checkpoint='verification/logs/'+S+'-closure-checkpoint.json')
+for q in [R/p['kernel_log'],Path(p['audit_receipt']),Path(p['stdoutstderr']),Path(p['audited_objects_output']),R/p['expected_checkpoint']]:assert not q.exists(),q
+evidence=set(q for q in L.glob(S+'-*') if q.is_file()and q not in [P,H]);p['evidence_files']={str(q.relative_to(R)):sha(q)for q in sorted(evidence)}
+p['kernel_invocation']=[p['python_executable']['path'],str(H),'--audit'];p['review_invocation']=[p['python_executable']['path'],str(H),'--review-only'];save(P,p)
+print(json.dumps({'proposal_sha256':sha(P),'helper_sha256':sha(H),'source_plan_sha256':sha(SP),'evidence_files':len(p['evidence_files']),'new_objects':objects,'firstcheck_records':records},indent=2))

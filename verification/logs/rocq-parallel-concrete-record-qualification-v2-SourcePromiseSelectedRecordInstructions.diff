@@ -1,0 +1,137 @@
+--- attempt1/SourcePromiseSelectedRecordInstructions.v
++++ qualified-only/SourcePromiseSelectedRecordInstructions.v
+@@ -23,35 +23,28 @@
+ Import ListNotations.
+ Unset Implicit Arguments.
+ Module SourcePromiseSelectedRecordInstructions.
+-Module K:=SourcePromiseCallerScheduler.
+-Module F:=SourcePromiseFineSchedulerExecution.
+-Module B:=SourceParallelInstallBody.
+-Module R:=SourcePromiseFineRecordAction.
+-Module W:=SourcePromiseFinePhase.
+-Module C:=SourcePromiseConcreteRecordStep.
+-Module P:=SourceTypedRefProtocol.
+ Inductive Operation:=ReadRecord|ClaimRecord|PublishReady.
+-Definition Reply:Type:=(SourceInstallRecordState.RecordState B.Packet+bool)%type.
++Definition Reply:Type:=(SourceInstallRecordState.RecordState SourceParallelInstallBody.Packet+bool)%type.
+ Inductive PC:=Dormant|Invoke(operation:Operation)(key:nat)
+  |Waiting(operation:Operation)(key:nat)|Replied(operation:Operation)(key:nat)(reply:Reply).
+-Record State:=state{machine:K.State;controls:nat->PC}.
++Record State:=state{machine:SourcePromiseCallerScheduler.State;controls:nat->PC}.
+ Definition put controls actor phase:=fun observer=>if observer=?actor then phase else controls observer.
+ Definition advanced s actor phase common:=state common(put(controls s)actor phase).
+ Definition choose s actor operation key:=match operation with
+- |ReadRecord=>Some(R.Read actor)
+- |ClaimRecord=>Some(R.Claim actor)
+- |PublishReady=>match F.workers(K.shared(machine s))actor with
+-  |W.Ready stored packet=>if stored=?key then Some(R.Publish actor packet)else None
++ |ReadRecord=>Some(SourcePromiseFineRecordAction.Read actor)
++ |ClaimRecord=>Some(SourcePromiseFineRecordAction.Claim actor)
++ |PublishReady=>match SourcePromiseFineSchedulerExecution.workers(SourcePromiseCallerScheduler.shared(machine s))actor with
++  |SourcePromiseFinePhase.Ready stored packet=>if stored=?key then Some(SourcePromiseFineRecordAction.Publish actor packet)else None
+   |_=>None end
+  end.
+ Lemma chosen s actor operation key action:choose s actor operation key=Some action->
+  SourcePromiseRecordInvocation.callers action=[actor] /\
+- R.Allowed(F.workers(K.shared(machine s)))key action.
++ SourcePromiseFineRecordAction.Allowed(SourcePromiseFineSchedulerExecution.workers(SourcePromiseCallerScheduler.shared(machine s)))key action.
+ Proof.
+  destruct operation;cbn[choose].
+  - intro Equal;injection Equal as <-;split;[reflexivity|exact I].
+  - intro Equal;injection Equal as <-;split;[reflexivity|exact I].
+- - destruct(F.workers(K.shared(machine s))actor)as
++ - destruct(SourcePromiseFineSchedulerExecution.workers(SourcePromiseCallerScheduler.shared(machine s))actor)as
+     [|stored remaining|stored result|stored result|stored result remaining|stored packet]eqn:Phase;try discriminate.
+    destruct(stored=?key)eqn:Key;[|discriminate].
+    intro Equal;injection Equal as <-;apply Nat.eqb_eq in Key;subst stored.
+@@ -68,30 +61,30 @@
+ Inductive Step:State->nat->State->Prop:=
+  |invoke:forall s actor operation key action scheduler,
+    controls s actor=Invoke operation key->choose s actor operation key=Some action->
+-   K.pending(machine s)actor=None->
+-   C.run ds hash base gate jobs key action(B.scheduler(F.body(K.shared(machine s))))=Some scheduler->
++   SourcePromiseCallerScheduler.pending(machine s)actor=None->
++   SourcePromiseConcreteRecordStep.run ds hash base gate jobs key action(SourceParallelInstallBody.scheduler(SourcePromiseFineSchedulerExecution.body(SourcePromiseCallerScheduler.shared(machine s))))=Some scheduler->
+    Step s actor(advanced s actor(Waiting operation key)
+-    (K.recorded(machine s)action scheduler(SourceInstallCallerControl.replace(K.pending(machine s))actor(Some key))))
++    (SourcePromiseCallerScheduler.recorded(machine s)action scheduler(SourceInstallCallerControl.replace(SourcePromiseCallerScheduler.pending(machine s))actor(Some key))))
+  |tick:forall s actor operation key scheduler,
+-   controls s actor=Waiting operation key->K.pending(machine s)actor=Some key->
+-   C.run ds hash base gate jobs key(R.Tick actor)(B.scheduler(F.body(K.shared(machine s))))=Some scheduler->
++   controls s actor=Waiting operation key->SourcePromiseCallerScheduler.pending(machine s)actor=Some key->
++   SourcePromiseConcreteRecordStep.run ds hash base gate jobs key(SourcePromiseFineRecordAction.Tick actor)(SourceParallelInstallBody.scheduler(SourcePromiseFineSchedulerExecution.body(SourcePromiseCallerScheduler.shared(machine s))))=Some scheduler->
+    Step s actor(advanced s actor(Waiting operation key)
+-    (K.recorded(machine s)(R.Tick actor)scheduler(K.pending(machine s))))
++    (SourcePromiseCallerScheduler.recorded(machine s)(SourcePromiseFineRecordAction.Tick actor)scheduler(SourcePromiseCallerScheduler.pending(machine s))))
+  |returned:forall s actor operation key cell reply,
+-   controls s actor=Waiting operation key->K.pending(machine s)actor=Some key->
+-   nth_error(F.records(K.shared(machine s)))key=Some cell->
+-   P.threads(SourceInstallPublicationControl.reference B.Packet cell)actor=P.Returned reply->
+-   Step s actor(advanced s actor(Replied operation key reply)(K.resumed(machine s)actor)).
++   controls s actor=Waiting operation key->SourcePromiseCallerScheduler.pending(machine s)actor=Some key->
++   nth_error(SourcePromiseFineSchedulerExecution.records(SourcePromiseCallerScheduler.shared(machine s)))key=Some cell->
++   SourceTypedRefProtocol.threads(SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell)actor=SourceTypedRefProtocol.Returned reply->
++   Step s actor(advanced s actor(Replied operation key reply)(SourcePromiseCallerScheduler.resumed(machine s)actor)).
+ Theorem actual before actor after:Step before actor after->
+- K.Step mode fuel pins ds hash parts base gate jobs(machine before)(machine after).
++ SourcePromiseCallerScheduler.Step mode fuel pins ds hash parts base gate jobs(machine before)(machine after).
+ Proof.
+  intro Run;destruct Run as[s actor operation key action scheduler At Select Free Physical|
+   s actor operation key scheduler At Pending Physical|
+   s actor operation key cell reply At Pending Cell Answer];cbn[machine advanced].
+  - destruct(chosen s actor operation key action Select)as[Calls Ready].
+-   eapply C.caller_invoke;[exact Calls|exact Free|exact Ready|exact Physical].
+- - apply C.caller_tick;exact Physical.
+- - eapply K.returned;[exact Pending|exact Cell|exact Answer].
++   eapply SourcePromiseConcreteRecordStep.caller_invoke;[exact Calls|exact Free|exact Ready|exact Physical].
++ - apply SourcePromiseConcreteRecordStep.caller_tick;exact Physical.
++ - eapply SourcePromiseCallerScheduler.returned;[exact Pending|exact Cell|exact Answer].
+ Qed.
+ Theorem foreign before actor after observer:Step before actor after->observer<>actor->
+  SourcePromiseCallerForeign.Step mode fuel pins ds hash parts base gate jobs observer
+@@ -101,14 +94,14 @@
+   s actor operation key scheduler At Pending Physical|
+   s actor operation key cell reply At Pending Cell Answer];intro Different;cbn[machine advanced].
+  - destruct(chosen s actor operation key action Select)as[Calls Ready].
+-   eapply C.foreign_invoke;[exact Different|exact Calls|exact Free|exact Ready|exact Physical].
+- - apply C.foreign_tick;exact Physical.
++   eapply SourcePromiseConcreteRecordStep.foreign_invoke;[exact Different|exact Calls|exact Free|exact Ready|exact Physical].
++ - apply SourcePromiseConcreteRecordStep.foreign_tick;exact Physical.
+  - eapply SourcePromiseCallerForeign.returned;[exact Different|exact Pending|exact Cell|exact Answer].
+ Qed.
+ Theorem observer_frames before actor after observer:Step before actor after->observer<>actor->
+  controls after observer=controls before observer /\
+- K.pending(machine after)observer=K.pending(machine before)observer /\
+- F.workers(K.shared(machine after))observer=F.workers(K.shared(machine before))observer.
++ SourcePromiseCallerScheduler.pending(machine after)observer=SourcePromiseCallerScheduler.pending(machine before)observer /\
++ SourcePromiseFineSchedulerExecution.workers(SourcePromiseCallerScheduler.shared(machine after))observer=SourcePromiseFineSchedulerExecution.workers(SourcePromiseCallerScheduler.shared(machine before))observer.
+ Proof.
+  intros Run Different;pose proof(foreign before actor after observer Run Different)as Foreign.
+  split.
+@@ -118,9 +111,9 @@
+    + eapply SourcePromiseCallerPhaseFrame.caller;exact Foreign.
+ Qed.
+ Theorem valid before actor after:Step before actor after->
+- SourceInstallCallerControl.Valid B.Packet(K.project(machine before))->
+- SourceInstallCallerControl.Valid B.Packet(K.project(machine after)).
+-Proof. intros Run Before;eapply K.valid_step;[apply actual;exact Run|exact Before]. Qed.
++ SourceInstallCallerControl.Valid SourceParallelInstallBody.Packet(SourcePromiseCallerScheduler.project(machine before))->
++ SourceInstallCallerControl.Valid SourceParallelInstallBody.Packet(SourcePromiseCallerScheduler.project(machine after)).
++Proof. intros Run Before;eapply SourcePromiseCallerScheduler.valid_step;[apply actual;exact Run|exact Before]. Qed.
+ Theorem waiting_origin before actor after:Step before actor after->
+  (exists operation key,controls before actor=Invoke operation key /\ controls after actor=Waiting operation key) \/
+  (exists operation key,controls before actor=Waiting operation key /\ controls after actor=Waiting operation key) \/
+@@ -135,11 +128,11 @@
+  |done:forall s,Runs s s
+  |more:forall s actor mid out,Step s actor mid->Runs mid out->Runs s out.
+ Theorem projected before after:Runs before after->
+- K.Runs mode fuel pins ds hash parts base gate jobs(machine before)(machine after).
++ SourcePromiseCallerScheduler.Runs mode fuel pins ds hash parts base gate jobs(machine before)(machine after).
+ Proof.
+  intro Run;induction Run.
+  - constructor.
+- - eapply K.more;[apply actual;exact H|exact IHRun].
++ - eapply SourcePromiseCallerScheduler.more;[apply actual;exact H|exact IHRun].
+ Qed.
+ End Program.
+ End SourcePromiseSelectedRecordInstructions.

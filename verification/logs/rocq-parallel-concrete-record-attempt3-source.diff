@@ -1,0 +1,11 @@
+--- qualified-attempt2
++++ typed-attempt3
+@@ -28,7 +28,7 @@
+ Inductive PC:=Dormant|Invoke(operation:Operation)(key:nat)
+  |Waiting(operation:Operation)(key:nat)|Replied(operation:Operation)(key:nat)(reply:Reply).
+ Record State:=state{machine:SourcePromiseCallerScheduler.State;controls:nat->PC}.
+-Definition put controls actor phase:=fun observer=>if observer=?actor then phase else controls observer.
++Definition put(controls:nat->PC)(actor:nat)(phase:PC):=fun observer=>if observer=?actor then phase else controls observer.
+ Definition advanced s actor phase common:=state common(put(controls s)actor phase).
+ Definition choose s actor operation key:=match operation with
+  |ReadRecord=>Some(SourcePromiseFineRecordAction.Read actor)

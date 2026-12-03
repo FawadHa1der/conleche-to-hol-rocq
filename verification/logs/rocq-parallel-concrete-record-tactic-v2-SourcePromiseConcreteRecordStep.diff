@@ -1,0 +1,55 @@
+--- qualified-only/SourcePromiseConcreteRecordStep.v
++++ qualified-repair/SourcePromiseConcreteRecordStep.v
+@@ -73,7 +73,7 @@
+  intro Call;destruct(decoded key action scheduler out Call)as[cell[next[event[frames[At[Actual[Activate Equal]]]]]]].
+  subst out;apply SourceSchedulerQueueActorAmbientExecution.primitive;apply SourceSchedulerQueueActorExecution.routing.
+  apply SourceSchedulerQueueActorRouting.scheduler;eapply SourceSchedulerGlobalSteps.publication.
+- - eapply SourceInstallPublicationArray.indexed;[exact At|apply SourcePromiseFineRecordAction.actual;exact Actual].
++ - eapply SourceInstallPublicationArray.indexed;[exact At|eapply SourcePromiseFineRecordAction.actual;exact Actual].
+  - exact Activate.
+ Qed.
+ Theorem records key action scheduler out:run key action scheduler=Some out->
+@@ -94,7 +94,7 @@
+  intros Valid At Call.
+  assert(Array:SourceInstallPublicationArray.Step SourceParallelInstallBody.Packet(SourceSchedulerQueueActorPacketOrigin.records SourceParallelInstallBody.Packet scheduler)(key,event)
+   (ExportRoundsSet.set(SourceInstallPublicationControl.State SourceParallelInstallBody.Packet)(SourceSchedulerQueueActorPacketOrigin.records SourceParallelInstallBody.Packet scheduler)key next)).
+- { eapply SourceInstallPublicationArray.indexed;[exact At|apply SourcePromiseFineRecordAction.actual;exact Call]. }
++ { eapply SourceInstallPublicationArray.indexed;[exact At|eapply SourcePromiseFineRecordAction.actual;exact Call]. }
+  destruct(SourceSchedulerPublicationActivation.available SourceParallelInstallBody.Packet hash base gate ds jobs scheduler key event
+   (ExportRoundsSet.set(SourceInstallPublicationControl.State SourceParallelInstallBody.Packet)(SourceSchedulerQueueActorPacketOrigin.records SourceParallelInstallBody.Packet scheduler)key next)
+   Valid Array)as[frames Activate].
+@@ -111,14 +111,14 @@
+ Proof.
+  intros Calls Free Ready Call.
+  destruct(records key action(SourceParallelInstallBody.scheduler(SourcePromiseFineSchedulerExecution.body(SourcePromiseCallerScheduler.shared s)))scheduler Call)as[cell[next[event[At[Actual Records]]]]].
+- eapply SourcePromiseCallerScheduler.invoke;[exact Calls|exact Free|exact At|exact Ready|exact Actual|apply actual;exact Call|exact Records].
++ eapply SourcePromiseCallerScheduler.invoke;[exact Calls|exact Free|exact At|exact Ready|exact Actual|eapply actual;exact Call|exact Records].
+ Qed.
+ Theorem caller_tick s owner key scheduler:
+  run key(SourcePromiseFineRecordAction.Tick owner)(SourceParallelInstallBody.scheduler(SourcePromiseFineSchedulerExecution.body(SourcePromiseCallerScheduler.shared s)))=Some scheduler->
+  SourcePromiseCallerScheduler.Step mode fuel pins ds hash parts base gate jobs s(SourcePromiseCallerScheduler.recorded s(SourcePromiseFineRecordAction.Tick owner)scheduler(SourcePromiseCallerScheduler.pending s)).
+ Proof.
+  intro Call;destruct(records key(SourcePromiseFineRecordAction.Tick owner)(SourceParallelInstallBody.scheduler(SourcePromiseFineSchedulerExecution.body(SourcePromiseCallerScheduler.shared s)))scheduler Call)as[cell[next[event[At[Actual Records]]]]].
+- eapply SourcePromiseCallerScheduler.tick;[exact At|exact Actual|apply actual;exact Call|exact Records].
++ eapply SourcePromiseCallerScheduler.tick;[exact At|exact Actual|eapply actual;exact Call|exact Records].
+ Qed.
+ Theorem foreign_invoke s observer owner key action scheduler:
+  observer<>owner->SourcePromiseRecordInvocation.callers action=[owner]->SourcePromiseCallerScheduler.pending s owner=None->
+@@ -130,7 +130,7 @@
+  intros Different Calls Free Ready Call.
+  destruct(records key action(SourceParallelInstallBody.scheduler(SourcePromiseFineSchedulerExecution.body(SourcePromiseCallerScheduler.shared s)))scheduler Call)as[cell[next[event[At[Actual Records]]]]].
+  eapply SourcePromiseCallerForeign.invoke;
+- [exact Different|exact Calls|exact Free|exact At|exact Ready|exact Actual|apply actual;exact Call|exact Records].
++ [exact Different|exact Calls|exact Free|exact At|exact Ready|exact Actual|eapply actual;exact Call|exact Records].
+ Qed.
+ Theorem foreign_tick s observer owner key scheduler:
+  run key(SourcePromiseFineRecordAction.Tick owner)(SourceParallelInstallBody.scheduler(SourcePromiseFineSchedulerExecution.body(SourcePromiseCallerScheduler.shared s)))=Some scheduler->
+@@ -138,7 +138,7 @@
+   (SourcePromiseCallerScheduler.recorded s(SourcePromiseFineRecordAction.Tick owner)scheduler(SourcePromiseCallerScheduler.pending s)).
+ Proof.
+  intro Call;destruct(records key(SourcePromiseFineRecordAction.Tick owner)(SourceParallelInstallBody.scheduler(SourcePromiseFineSchedulerExecution.body(SourcePromiseCallerScheduler.shared s)))scheduler Call)as[cell[next[event[At[Actual Records]]]]].
+- eapply SourcePromiseCallerForeign.tick;[exact At|exact Actual|apply actual;exact Call|exact Records].
++ eapply SourcePromiseCallerForeign.tick;[exact At|exact Actual|eapply actual;exact Call|exact Records].
+ Qed.
+ End Semantics.
+ End Program.

@@ -1,0 +1,38 @@
+--- qualified-only/SourcePromiseSelectedRecordInstructions.v
++++ qualified-repair/SourcePromiseSelectedRecordInstructions.v
+@@ -83,7 +83,7 @@
+   s actor operation key cell reply At Pending Cell Answer];cbn[machine advanced].
+  - destruct(chosen s actor operation key action Select)as[Calls Ready].
+    eapply SourcePromiseConcreteRecordStep.caller_invoke;[exact Calls|exact Free|exact Ready|exact Physical].
+- - apply SourcePromiseConcreteRecordStep.caller_tick;exact Physical.
++ - eapply SourcePromiseConcreteRecordStep.caller_tick;exact Physical.
+  - eapply SourcePromiseCallerScheduler.returned;[exact Pending|exact Cell|exact Answer].
+ Qed.
+ Theorem foreign before actor after observer:Step before actor after->observer<>actor->
+@@ -95,7 +95,7 @@
+   s actor operation key cell reply At Pending Cell Answer];intro Different;cbn[machine advanced].
+  - destruct(chosen s actor operation key action Select)as[Calls Ready].
+    eapply SourcePromiseConcreteRecordStep.foreign_invoke;[exact Different|exact Calls|exact Free|exact Ready|exact Physical].
+- - apply SourcePromiseConcreteRecordStep.foreign_tick;exact Physical.
++ - eapply SourcePromiseConcreteRecordStep.foreign_tick;exact Physical.
+  - eapply SourcePromiseCallerForeign.returned;[exact Different|exact Pending|exact Cell|exact Answer].
+ Qed.
+ Theorem observer_frames before actor after observer:Step before actor after->observer<>actor->
+@@ -113,7 +113,7 @@
+ Theorem valid before actor after:Step before actor after->
+  SourceInstallCallerControl.Valid SourceParallelInstallBody.Packet(SourcePromiseCallerScheduler.project(machine before))->
+  SourceInstallCallerControl.Valid SourceParallelInstallBody.Packet(SourcePromiseCallerScheduler.project(machine after)).
+-Proof. intros Run Before;eapply SourcePromiseCallerScheduler.valid_step;[apply actual;exact Run|exact Before]. Qed.
++Proof. intros Run Before;eapply SourcePromiseCallerScheduler.valid_step;[eapply actual;exact Run|exact Before]. Qed.
+ Theorem waiting_origin before actor after:Step before actor after->
+  (exists operation key,controls before actor=Invoke operation key /\ controls after actor=Waiting operation key) \/
+  (exists operation key,controls before actor=Waiting operation key /\ controls after actor=Waiting operation key) \/
+@@ -132,7 +132,7 @@
+ Proof.
+  intro Run;induction Run.
+  - constructor.
+- - eapply SourcePromiseCallerScheduler.more;[apply actual;exact H|exact IHRun].
++ - eapply SourcePromiseCallerScheduler.more;[eapply actual;exact H|exact IHRun].
+ Qed.
+ End Program.
+ End SourcePromiseSelectedRecordInstructions.
