@@ -1,0 +1,73 @@
+{
+  "recorded_utc": "2026-12-03T23:02:10.376972+00:00",
+  "reviewer": "/root/obligation_audit",
+  "status": "source_review_cleared_for_exclusive_slot_native_validation",
+  "scope": "Installer/activation/native-smoke worker source review, release archive hash verification and synthetic integrity tests; no compiler/build executed by reviewer",
+  "full_port_complete": false,
+  "project_proof_acceptance": false,
+  "files_sha256": {
+    "verification/cloud/install-native-tools.py": "fd875ed4a8c54c0cb9a473c4b8c79975c8d78e8a381ba8607cac422b57881c6d",
+    "verification/cloud/validate-native-tools.py": "4df0baad031cf7f99b346ee1f37e4e3e4d97553775f0685d67798ab9a05ca6a8",
+    "verification/cloud/activate-native-tools.sh": "647f3b28126b779e5c05bbd957950582fb8420c285e6ca611af133fef1947d39",
+    "verification/cloud/native-workflow-inventory-v1.json": "14a25d797529438149325a0a4f0aece5df5fb549aaf5913d6f0956028d6e2381",
+    "verification/cloud/test_native_toolchain_install.py": "43bcc2c476a33ad902889dac8dc20345c3c2d8e51efd8139fec35826b70cc1cb",
+    "verification/cloud/test_native_toolchain_review.py": "5cab4e86a74b24fb8309194281c6532892ab0797696ca417510804bb2a965131"
+  },
+  "approved_installation_receipt": "/workspace/.proof-native/native-tools/install-20261203T225822Z-np2whd6a/receipt.json",
+  "approved_installation_receipt_sha256": "a93ac4e71adbf647c3e4db794521f5bda5c65bfe02637621cde9f224e769650f",
+  "official_release_metadata": {
+    "v4.35.0": {
+      "metadata_sha256": "4a91576d51d9e1059a77feae865cc723844cceb81f971bf05b0521924bc1167d",
+      "archive_bytes": 594481375,
+      "archive_sha256": "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d",
+      "actual_archive_independently_stream_hashed": true
+    },
+    "nightly-2026-10-20": {
+      "metadata_sha256": "9ece987fd35274f295e46048e9e5cd27831aa294e64565f7a7cd301270eb2e1e",
+      "archive_bytes": 605767847,
+      "archive_sha256": "f599e811953bce1e0fdee5a11dd3dd4e07635ae8db484e898502470667b2db09",
+      "actual_archive_independently_stream_hashed": true
+    }
+  },
+  "installation_manifests_rehashed": {
+    "conleche": {
+      "entries": 17938,
+      "sha256": "52b1a337d30ca4123326a568732a6842c78d31b7eb3168a2478f285eb4d187dd"
+    },
+    "conagua": {
+      "entries": 18290,
+      "sha256": "8d81329c35caa76d7fd13f7f4d0395617c22be8bb0b88d623e429594b40e36eb"
+    }
+  },
+  "synthetic_tests": {
+    "command": "python3 -m unittest verification/cloud/test_native_toolchain_install.py verification/cloud/test_native_toolchain_review.py",
+    "count": 13,
+    "exit_code": 0,
+    "cases": [
+      "clean and repeat verification",
+      "corrupt bytes",
+      "unarchived file or empty directory",
+      "regular member with symlinked ancestor omitted from archive directory entries",
+      "duplicate and escaping archive member",
+      "escaping archive symlink",
+      "symlinked destination parent/leaf",
+      "nondirectory destination ancestor preserved",
+      "incomplete successful-looking installation receipt"
+    ]
+  },
+  "source_findings_resolved": [
+    "Installer rejects extra tree members, duplicate archive paths and symlinked parents.",
+    "Managed cache/install/wrapper destinations reject symlink redirection; existing conflicting wrapper is preserved; new wrapper uses temporary file+atomic publication.",
+    "Validator requires both exact distribution prefixes, original archive hashes, fixed inventory hashes/counts and CLI-pinned successful installation receipt.",
+    "Every installed manifest file/link and compiler wrapper is rechecked before and after native validation.",
+    "Runtime/library/search/build overrides are rejected; Clang receives --no-default-config.",
+    "Native source staging requires exact upstream Git revision and tracked cleanliness, then byte identity and final source/prelude rehash.",
+    "Validation tests actual Lean output4, actual C23 #embed contents, and unchanged upstream make check accepted/malformed exit behavior.",
+    "LD dynamic resolution is inspected during installation; missing libraries and tool --version failures reject installation."
+  ],
+  "scope_limits": [
+    "Full tree file/link revalidation happens in approved worker before/after real execution; this reviewer independently rehashed archives and inventory receipts, not every installed runtime file again.",
+    "make check and Lean smoke are readiness checks, not universal semantic correspondence or actual x64 proof completion.",
+    "Initial native-workflow-inventory-v1 records pre-install absence; its historical blocker label is not overwritten by this review."
+  ]
+}

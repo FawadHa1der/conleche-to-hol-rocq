@@ -1,0 +1,81 @@
+{
+  "recorded_utc": "2026-12-03T23:08:48.044464+00:00",
+  "full_port_complete": false,
+  "formal_native_correspondence_accepted": false,
+  "status": "Exact Lean tools and C23 native compiler installed; actual toolchain and committed-checker smoke passed. Full upstream Lean/native workflow remains pending.",
+  "installer": {
+    "source": "verification/cloud/install-native-tools.py",
+    "sha256": "be3e490cb01f15e25b09b8cbad3e0e9b799f49116a6bf5fcf9c0a5a5d744f50b",
+    "frozen_path": "/workspace/.proof-native/native-tools/frozen/install-native-tools-v5.py",
+    "receipt": "verification/cloud/evidence/native-toolchain-v1/install-20261203T230454Z-ud4m4adg/receipt.json",
+    "receipt_sha256": "c91f3b5a0dc29c4ad13dd0a5e86bcd9ff006d0faacffdd4a0a48e70dee6db009",
+    "tested_scope": "Initial archives downloaded and extracted before reusable installer; frozen installer passes tested verified-resume path, every original distribution byte/link plus exact tree membership rechecked. Full cold path of final reusable script not separately replayed."
+  },
+  "activation": {
+    "source": "verification/cloud/activate-native-tools.sh",
+    "sha256": "647f3b28126b779e5c05bbd957950582fb8420c285e6ca611af133fef1947d39",
+    "selection_required": [
+      "conleche",
+      "conagua"
+    ]
+  },
+  "validation": {
+    "source": "verification/cloud/validate-native-tools.py",
+    "sha256": "4df0baad031cf7f99b346ee1f37e4e3e4d97553775f0685d67798ab9a05ca6a8",
+    "job_receipt": "verification/cloud/evidence/native-toolchain-v1/validation-jobs/20261203T230623-5f88a04aa1e34842babc09a642fa77e5/receipt.json",
+    "detail": "verification/cloud/evidence/native-toolchain-v1/validation-v2/validation.json",
+    "exit_code": 0,
+    "status": "command_passed_not_proof_accepted",
+    "elapsed_seconds": 26.57746208200024,
+    "children_peak_rss_kib": 1615336,
+    "reserve_gib": 7,
+    "rss_cap_gib": 8,
+    "address_space_cap": null,
+    "full_installed_inventory_checked_before_and_after": true,
+    "actual_checks": [
+      "Lean4.35.0 theorem elaboration and #eval",
+      "Lean4.37.0-nightly2026-10-20 theorem elaboration and #eval",
+      "C23 #embed compile plus byte-value executable check",
+      "Exact committed con-agua main.c/checker.s/pins.bin/reasons.h native build",
+      "Upstream Makefile check: pinned prelude accept exit0 and malformed input exit3"
+    ]
+  },
+  "native_artifact": {
+    "sha256": "1f435d5f40e0648523c830f0c00c7e3c788df4f9b315cf17f76f24965f1fa9a6",
+    "path": "/workspace/.proof-native/native-tools/validation-v2/upstream-checker/checker",
+    "archive": "verification/cloud/evidence/native-toolchain-v1/validation-v2/upstream-checker.gz",
+    "compiler": "Bundled nightly Clang23.1.3 with explicit verified include/clang search path; no default config",
+    "source_sha256": {
+      "main.c": "5a2cf3d88c14d7f1e3053eb2b81263b41495c901b762564af752d1e083bddbbf",
+      "checker.s": "87089d5c952182bd43d0347dcf3876c0d722c35400468721f475b0737e783adf",
+      "pins.bin": "31a0fc94735e4b03e64c895ff343960e20b6c80f09967b05c9745c796d771e9d",
+      "reasons.h": "7c3239421a948eda2a952030e50b0401f762751c059c5c122a6e49e77274af55",
+      "Makefile": "d9eff82d4d0aa9c4f6bb9212260e6b792a2ff824618be0758771c9499c6c90ac"
+    },
+    "runtime_libraries_observed_after_run": {
+      "/lib/x86_64-linux-gnu/libc.so.6": "9792e3cbb541c8f44c7acf5f14f4022ea62998ecc787d326bed4d8b6547dfd92",
+      "/lib64/ld-linux-x86-64.so.2": "c8438e4fde1934e61c88311633f00949ff645d5c04cdb8671fa3d78164d2f307"
+    }
+  },
+  "preserved_failures": [
+    {
+      "attempt": "20261203T230155-73415b9a4b4e44bea3e91194e4589223",
+      "failure": "Runner prelaunch executable hash needs absolute Python path; no compiler started."
+    },
+    {
+      "attempt": "20261203T230243-8b66d28de8364d6eb1329ab4623d7853",
+      "failure": "Both Lean smokes passed; C compile failed missing stddef.h because official bundled headers require explicit include/clang. Prior cc wrapper and full failure retained."
+    }
+  ],
+  "still_pending": [
+    "Full standalone con-leche Lean build/test replay",
+    "Full con-agua Lean/kernel build replay and pinned Kraken build",
+    "make regen-check and exact assembly/pin parser cross-check",
+    "Full pinned native fixture differential suites",
+    "Optional exact-source Rust con-ron reference lane (Rust toolchain not installed)",
+    "All formal source/compiler/ABI/instruction/ISA/runtime correspondences and final recursive audits"
+  ],
+  "workflow_guide": "verification/cloud/NATIVE_WORKFLOW.md",
+  "no_proof_prefix_changes": true,
+  "upstream_tracked_sources_unchanged": true
+}

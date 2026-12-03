@@ -1,0 +1,120 @@
+{
+  "full_port_complete": false,
+  "scope": "Read-only prerequisites inventory; no native or Lean proof/build replay yet",
+  "upstreams": {
+    "con-leche": {
+      "commit": "e3fd221f1e43826653e210ff725fb2cc3e0d93f0",
+      "lean_toolchain": "leanprover/lean4:v4.35.0",
+      "files": {
+        "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+        "lakefile.toml": "bdafd35d76fc15e61e06dbdfd6776f120f5389ccd6c33d6ef72288c19a126d40",
+        "lake-manifest.json": "36e38308ab8d5fd21e88911976fbd9b7b6ba6d841e91bdf71e4189a0e1772a3e"
+      }
+    },
+    "con-agua": {
+      "commit": "25e131275d8e9df910c725eb770326f10a25a04e",
+      "lean_toolchain": "leanprover/lean4:nightly-2026-10-20",
+      "files": {
+        "lean-toolchain": "0816e18fa571a1477a94f003204969289f1903622cedc5b39dee12f4376f084a",
+        "lakefile.toml": "45d4f09ea76766fc3907be4930b5f20e441bfb0c9a346d305b55891e7d96fdd2",
+        "lake-manifest.json": "d03137e78b5a2c82e19e8488fbcc100398da6c2e48ceab7d76a92d83e405fe44",
+        "Makefile": "d9eff82d4d0aa9c4f6bb9212260e6b792a2ff824618be0758771c9499c6c90ac",
+        "main.c": "5a2cf3d88c14d7f1e3053eb2b81263b41495c901b762564af752d1e083bddbbf",
+        "vendor/UPSTREAM": "49b247d079f3b1156985264e603aa1bef27cc9e9c935c67b18bd41e37d56c0a1",
+        "scripts/asm_file.py": "96f02438bceb9013bc57ff1f78d37cd05d9d619e901d1d6ae20ab29d1f3a8f59",
+        "scripts/diff-e2e.py": "ead31c3e13acf445643a2ad3b3e04f5a4ca9343720435a87d1e19b2512be3319",
+        "scripts/e2e.py": "87138ee93516d0ea6ec78dc90753c6f534b35f49e0815dd26f5eafbeb7cf6209",
+        "scripts/lake": "3feee0e9c44e4867bd10c64ec872b7ebea6c38f26157a10fcbcd0c988529fff9",
+        "scripts/conleche_tests.py": "188a80e519ebd777b7f3fb426ad73006e3e324ef3778d9c42f27b06520f3c0ff"
+      }
+    }
+  },
+  "availability": {
+    "lean": null,
+    "lake": null,
+    "elan": null,
+    "cc": "/usr/bin/cc",
+    "gcc": "/usr/bin/gcc",
+    "clang": null,
+    "clang-19": null,
+    "as": "/usr/bin/as",
+    "ld": "/usr/bin/ld",
+    "cargo": null,
+    "rustc": null,
+    "perf": null,
+    "python3": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "make": "/usr/bin/make",
+    "timeout": "/usr/bin/timeout"
+  },
+  "compiler_requirement": {
+    "requirement": "C23 #embed; upstream documents GCC >=15 or Clang >=19",
+    "system_gcc": "14.2.0",
+    "current_blocker": true
+  },
+  "required_scopes": [
+    {
+      "scope": "Committed upstream native checker build and smoke",
+      "tools": [
+        "C23 compiler",
+        "x86_64 Linux assembler/linker",
+        "glibc headers/pthread",
+        "make"
+      ],
+      "command": "make checker; make check",
+      "needs_lean": false
+    },
+    {
+      "scope": "Exact assembly/pin regeneration and Kraken assembler parser cross-check",
+      "tools": [
+        "ConAgua pinned Lean/Lake",
+        "Python3",
+        "Kraken exact manifest revision"
+      ],
+      "command": "make regen-check",
+      "needs_lean": true
+    },
+    {
+      "scope": "Pinned expected fixture differential verdicts",
+      "tools": [
+        "native checker",
+        "Python3",
+        "git exact vendored con-leche revision"
+      ],
+      "command": "python3 scripts/diff-e2e.py --parallel 1 --jobs 1",
+      "needs_lean": false
+    },
+    {
+      "scope": "Standalone con-leche build/tests and driver fixture",
+      "tools": [
+        "Lean4.35.0/Lake"
+      ],
+      "command": "lake build; lake test; matching-env driver-label-readback.lean",
+      "needs_lean": true
+    },
+    {
+      "scope": "Cross-reference and intermediate L interpreter differential evidence",
+      "tools": [
+        "ConAgua pinned Lean executables",
+        "native checker",
+        "optional exact con-ron Rust reference"
+      ],
+      "command": "scripts/e2e.py --jobs 1 --no-perf or scripts/diff-e2e.py --refs",
+      "needs_lean": true
+    }
+  ],
+  "optional_for_initial_native_readiness": [
+    "Rust con-ron reference (required if claiming its comparison lane)",
+    "perf/valgrind benchmarking",
+    "con-leche extra toolchain matrix",
+    "lean4lean-model/Mathlib bridge"
+  ],
+  "preservation_constraints": [
+    "Keep full_port_complete false; differential fixtures do not discharge semantic correspondence.",
+    "Use scripts/lake wrapper for ConAgua; preserve pinned manifest; no lake update.",
+    "Use separate exact Lean prefixes, no global elan override; separate cc wrapper.",
+    "Use committed pinned fixtures from vendor/UPSTREAM, not different standalone con-leche revision.",
+    "Native main.c uses huge MAP_NORESERVE virtual regions; measure actual RSS/cgroup; avoid address-space limits that reject legitimate reserved layout.",
+    "ConAgua e2e.py defaults eight jobs and own RSS monitor; force jobs1 and parent exclusive proof lock.",
+    "Root verify_all.sh checks Rocq/HOL sources and intentionally fails completeness; it does not run native/Lean workflow."
+  ]
+}

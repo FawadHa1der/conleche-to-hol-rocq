@@ -1,0 +1,77 @@
+{
+  "children_peak_rss_kib": 1615476,
+  "children_peak_scope": "Linux cumulative child rusage for this runner process",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "/workspace/.proof-native/native-tools/frozen/validate-native-tools-v4.py",
+    "--proof-root",
+    "/workspace/.proof-native",
+    "--upstream",
+    "/workspace/upstream-con-agua",
+    "--output",
+    "/workspace/.proof-native/native-tools/validation-v1",
+    "--installation-receipt",
+    "/workspace/.proof-native/native-tools/install-20261203T225822Z-np2whd6a/receipt.json",
+    "--installation-receipt-sha256",
+    "a93ac4e71adbf647c3e4db794521f5bda5c65bfe02637621cde9f224e769650f"
+  ],
+  "cwd": "/workspace/conleche-to-hol-rocq",
+  "elapsed_seconds": 26.27565752800001,
+  "evidence_files": {
+    "admission.json": "8299fbb987d9ebd8ecbac2d48c048596e533dc26b6127c43dd3d486cbf01ea00",
+    "command.log": "046940a9b3cb2b1602eeec98b5e9e1cb2b607245a26da555d4a52152afd8e9ce",
+    "request.json": "aaf678863c5f6d2802f41e39e3dea39e9f865f1563ad968a850e1a8b2d278ef0",
+    "samples.jsonl": "0a392e0d52ade98f386b3e1a47125e9eb807aab9f5ac63cb81cf8961650b88a4"
+  },
+  "executable": {
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7"
+  },
+  "exit_code": 1,
+  "expected_outputs": [
+    "/workspace/.proof-native/native-tools/validation-v1/validation.json",
+    "/workspace/.proof-native/native-tools/validation-v1/upstream-checker/checker"
+  ],
+  "failure": "RuntimeError: nonzero command exit",
+  "finished_utc": "2026-12-03T23:03:10.008010+00:00",
+  "full_port_complete": false,
+  "inputs": {
+    "/workspace/.proof-native/native-tools/bin/cc": "3d1ac71a14ece705200309afc21b6ef01bfade8b00787fce710b4b1dedbfac7a",
+    "/workspace/.proof-native/native-tools/frozen/validate-native-tools-v4.py": "4df0baad031cf7f99b346ee1f37e4e3e4d97553775f0685d67798ab9a05ca6a8",
+    "/workspace/.proof-native/native-tools/install-20261203T225822Z-np2whd6a/conagua-inventory.json": "8d81329c35caa76d7fd13f7f4d0395617c22be8bb0b88d623e429594b40e36eb",
+    "/workspace/.proof-native/native-tools/install-20261203T225822Z-np2whd6a/conleche-inventory.json": "52b1a337d30ca4123326a568732a6842c78d31b7eb3168a2478f285eb4d187dd",
+    "/workspace/.proof-native/native-tools/install-20261203T225822Z-np2whd6a/receipt.json": "a93ac4e71adbf647c3e4db794521f5bda5c65bfe02637621cde9f224e769650f",
+    "/workspace/upstream-con-agua/Makefile": "d9eff82d4d0aa9c4f6bb9212260e6b792a2ff824618be0758771c9499c6c90ac",
+    "/workspace/upstream-con-agua/checker.s": "87089d5c952182bd43d0347dcf3876c0d722c35400468721f475b0737e783adf",
+    "/workspace/upstream-con-agua/main.c": "5a2cf3d88c14d7f1e3053eb2b81263b41495c901b762564af752d1e083bddbbf",
+    "/workspace/upstream-con-agua/pins.bin": "31a0fc94735e4b03e64c895ff343960e20b6c80f09967b05c9745c796d771e9d",
+    "/workspace/upstream-con-agua/reasons.h": "7c3239421a948eda2a952030e50b0401f762751c059c5c122a6e49e77274af55",
+    "/workspace/upstream-con-agua/vendor/con-leche/pins/leanprover-lean4-v4.35.0.prelude.ndjson": "271aac666fe8b7636bd97fbcb84fb912c0d90095cec0cb8c8fa6c4811b335159"
+  },
+  "leader": {
+    "pgrp": 66339,
+    "pid": 66339,
+    "ppid": 66336,
+    "rss_bytes": 0,
+    "start_ticks": 483408,
+    "state": "R"
+  },
+  "minimum_headroom_bytes": 19090632704,
+  "policy": {
+    "admission": "headroom >= RSS cap + reserve",
+    "live": "headroom >= reserve; summed process-group RSS <= cap",
+    "reserve_bytes": 7516192768,
+    "rss_cap_bytes": 8589934592,
+    "sampling_seconds": 0.1,
+    "timeout_seconds": 600.0,
+    "warning": "sampling is not an allocation reservation or hard cgroup limit"
+  },
+  "proof_acceptance": false,
+  "runner_sha256": "d6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6",
+  "sampled_peak_group_rss_bytes": 1660203008,
+  "schema": 1,
+  "scope": "command execution evidence only",
+  "started_utc": "2026-12-03T23:02:43.731135+00:00",
+  "status": "command_failed"
+}

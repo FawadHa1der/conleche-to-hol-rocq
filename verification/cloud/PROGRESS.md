@@ -1,0 +1,103 @@
+# Cloud continuation progress
+
+This is the current Cloud continuation record. Read it after `CONTINUE.md` and
+`../CLOUD_HANDOFF.json`; those historical handoff records and accepted
+checkpoints remain unchanged. **`full_port_complete=false`.**
+
+The continuation started at `385e64f150e4ddb0a415c9cd060a5988fcdbda72` on
+`complete-upstream-port`. Local progress commits have not been pushed.
+
+## Capacity and setup
+
+The initial machine measurement found approximately 32 GiB available host RAM,
+a 32 GiB cgroup memory limit, no swap, four CPUs of quota, and about 60 GiB free
+disk. Measure current availability before every expensive admission. The serial
+Linux runner uses the shared `/workspace/.proof-linux/proof.lock` and a 7 GiB
+reserve for actual proof jobs. No paid external machine has been provisioned.
+
+The exact OCaml 5.4.1 / Rocq 9.2.0 / Camlp5 8.05.03 / Zarith 1.14 /
+camlp-streams 5.0.1 toolchain is installed at
+`/workspace/.proof-native/opam/conleche-linux`. Its pinned installer passed twice;
+see `linux-toolchain-ready-v1.json` and `toolchain-logs/`. The tested installer and
+startup instructions were saved and read back as environment draft revision 4;
+revision 5 adds the exact native installer and current startup instructions,
+again with exact readback. The combined saved shell has not run as a whole.
+Publication and a new-task restore have not been established. The two exact
+Lean distributions are installed separately. Their compilation/evaluation
+smokes, the C23 `#embed` check, and actual committed native checker build and
+`make check` passed. The final native installer was validated against the
+existing archive/extraction cache; its cold-download path has not run as one
+complete script. See `native-toolchain-ready-v1.json` and `NATIVE_WORKFLOW.md`.
+Full Lean project builds, regeneration, and formal native correspondence remain
+pending. The saved repository mapping still names `main`; unpublished local
+progress is not claimed restored by that mapping.
+
+## Fresh proof evidence
+
+- `X64Words` passed fresh compilation and recursive kernel checking. Its older
+  driver lacks the later dependency-helper pin, as recorded explicitly.
+- The exact assembly artifact's 54-module `X64ArtifactAbi` closure passed fresh
+  compilation and recursive kernel checking. All four unsafe-assumption
+  categories were empty. The independent audit reconstructed all 453 embedded
+  chunks into the exact pinned `checker.s` bytes. This proves assembly parsing
+  certificates and a small-region decline theorem with explicit Host premises;
+  compiler/encoding/ISA and whole-checker correspondence remain open. See
+  `x64-linux-replay-independent-review-v1.md` and `evidence/x64artifact-v1/`.
+  The outer session status was lost on reconnect; the durable kernel child
+  receipt and final result survived, and no outer exit code is inferred.
+- HOL core attempt v1 stopped before compilation because findlib omits the
+  camlp-streams version. The corrected preflight checks exact installed package
+  metadata and artifacts. Attempt v2 stopped at ledger compilation because
+  HOL uppercase values require the pinned parser. These failures are preserved.
+  Fresh core v3 passed all nine commands and two independent receipt/term
+  reviews: three standard axioms, 112 definitions, 34 rewrites, and the closed
+  reflexivity witness. See `hol-core-v3-independent-review-v1.md`.
+- The 17-module HOL foundation passed its actual replay and independent
+  receipt/statement audit: 416 exact ordered exports, no hypotheses or free
+  variables, unchanged three axioms and 34 rewrites, and 163 measured new
+  definitions. See `evidence/hol-foundation-v1-review/`. Raw builds, failed
+  attempts, and successful receipts were archived with full readback checks.
+  This establishes the foundation only; the historical 446-entry runtime and
+  stage2 still need reconstruction and actual auditing.
+
+## Prepared work, not yet accepted
+
+All 4,440 historical Main source hashes and all 5,684 historical con-agua source
+hashes have been reconstructed and checked; the latter required byte-exact
+recovery of 1,128 generated files. This is source recovery, not proof replay.
+
+The reviewed push/writer plan contains 879 modules: 872 prerequisite modules and
+seven pending targets. Its fresh replay is now running at
+`/workspace/.proof-native/linux-push-writer-v1`; inspect durable receipts and
+`/workspace/.proof-native/cloud-bootstrap/push-writer-v1.log` before resuming.
+It uses `push-writer-linux-dependencies-v2.json`, the exact prefix above, and
+`/workspace/.proof-native/linux-generated`. The target caps remain 45 seconds
+and 384 MiB. No pending target has yet gained Cloud kernel acceptance. Full
+intern, callers, promotion, and their composition remain open.
+
+The next HOL cohort is five checker/install modules and 40 exact exports; its
+Linux recipe and source review are ready in `checker5-linux-plan-v1.json`.
+The 342 project units, support namespace recipes, 2,371-export
+catalog, prospective stage2 registry, and stage3 plan are source metadata only.
+
+`rocq/SourceParallelWorkerStopAvailability.v` and
+`rocq/SourceParallelWorkerQueueMutexAvailability.v` are separately named,
+independently reviewed source drafts. Their combined plan
+`worker-wait-prerequisites-linux-dependencies-v1.json` contains 1,714 modules:
+1,712 shared historical prerequisites and the two new targets. Neither new
+module has compiled.
+Full worker wait/count/mutex phases, runtime identity, installation, and fairness
+remain open; accepted invariants have not been weakened.
+
+## Resume discipline
+
+Inspect current processes and durable receipts before launching anything. Run
+one actual compiler, kernel, HOL, or native build at a time; the root coordinator
+owns scheduling. Preserve failed attempts and freeze drivers during execution.
+New successful replays require independent statement, dependency, source/object,
+toolchain, receipt, and kernel audits before changing acceptance boundaries.
+
+Continue all parser/checker/model/recursor/quotient/runtime/fairness and actual
+x64 correspondence obligations in the original handoff and detailed status
+records. Historical cumulative counts are unchanged and are not percentages.
+The configured proof replay is not the full completion gate.

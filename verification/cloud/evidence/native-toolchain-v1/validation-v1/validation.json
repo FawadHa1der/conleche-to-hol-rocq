@@ -1,0 +1,50 @@
+{
+  "full_port_complete": false,
+  "project_proof_acceptance": false,
+  "upstream_revision": "25e131275d8e9df910c725eb770326f10a25a04e",
+  "installation_receipt": "/workspace/.proof-native/native-tools/install-20261203T225822Z-np2whd6a/receipt.json",
+  "installation_receipt_sha256": "a93ac4e71adbf647c3e4db794521f5bda5c65bfe02637621cde9f224e769650f",
+  "cc_wrapper_sha256": "3d1ac71a14ece705200309afc21b6ef01bfade8b00787fce710b4b1dedbfac7a",
+  "worker_sha256": "4df0baad031cf7f99b346ee1f37e4e3e4d97553775f0685d67798ab9a05ca6a8",
+  "commands": [
+    {
+      "argv": [
+        "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/bin/lean",
+        "-o",
+        "/workspace/.proof-native/native-tools/validation-v1/conleche-smoke.olean",
+        "/workspace/.proof-native/native-tools/validation-v1/ToolchainSmoke.lean"
+      ],
+      "cwd": "/workspace/.proof-native/native-tools/validation-v1",
+      "exit_code": 0,
+      "log": "conleche-lean-smoke.log"
+    },
+    {
+      "argv": [
+        "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/bin/lean",
+        "-o",
+        "/workspace/.proof-native/native-tools/validation-v1/conagua-smoke.olean",
+        "/workspace/.proof-native/native-tools/validation-v1/ToolchainSmoke.lean"
+      ],
+      "cwd": "/workspace/.proof-native/native-tools/validation-v1",
+      "exit_code": 0,
+      "log": "conagua-lean-smoke.log"
+    },
+    {
+      "argv": [
+        "/workspace/.proof-native/native-tools/bin/cc",
+        "--no-default-config",
+        "-std=gnu23",
+        "-Werror",
+        "embed.c",
+        "-o",
+        "embed-check"
+      ],
+      "cwd": "/workspace/.proof-native/native-tools/validation-v1",
+      "exit_code": 1,
+      "log": "embed-compile.log"
+    }
+  ],
+  "scope": "toolchain smoke plus committed native checker make check",
+  "status": "failed",
+  "error": "RuntimeError: embed-compile failed with status 1"
+}

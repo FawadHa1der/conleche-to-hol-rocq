@@ -1,0 +1,7 @@
+./checker /workspace/upstream-con-agua/vendor/con-leche/pins/leanprover-lean4-v4.35.0.prelude.ndjson
+accept
+printf 'not json\n' > checker-smoke.ndjson
+./checker checker-smoke.ndjson; test $? = 3
+ok 1
+rm -f checker-smoke.ndjson
+make check: ok

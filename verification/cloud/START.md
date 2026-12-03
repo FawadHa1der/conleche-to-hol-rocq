@@ -10,6 +10,10 @@ started at `385e64f150e4ddb0a415c9cd060a5988fcdbda72` on
 `complete-upstream-port`. Inspect the current branch and changes before work;
 do not reset to that starting revision.
 
+Then read `verification/cloud/PROGRESS.md` for current Cloud receipts, completed
+replays, pending work, and limitations. It supplements the immutable handoff;
+it does not replace the detailed completion obligations or kernel audits.
+
 Measure `/proc/meminfo`, the actual process cgroup memory limits and usage,
 `cpu.max`, and free disk space before builds. The initial Cloud machine had a
 32 GiB memory limit and a four-core CPU quota; future instances must be measured
@@ -29,6 +33,16 @@ Activate with `source verification/cloud/activate-linux.sh`, then check
 the handoff. Do not substitute distro versions or current source HEADs for the
 pinned versions, or reuse historical macOS objects as Linux proof evidence.
 
+The two source projects intentionally need different Lean versions. Read
+`verification/cloud/NATIVE_WORKFLOW.md`; install the isolated native tools with
+`python3 verification/cloud/install-native-tools.py`, then source
+`verification/cloud/activate-native-tools.sh conleche` or `conagua` explicitly.
+The bundled Clang wrapper selects its verified header directory and supports
+C23 `#embed`. The Lean smoke checks and committed native checker `make check`
+have passed; full Lean project builds, regeneration and end-to-end formal
+correspondences remain separate work. Do not run those builds concurrently
+with a compiler, kernel checker, or HOL replay.
+
 Run one real compiler, kernel checker, or HOL job at a time. Use the independently
 reviewed Linux job runner and its shared proof lock; preserve unsuccessful
 attempts and admission refusals. Process exit zero alone is not proof acceptance.
@@ -44,3 +58,8 @@ full-completion gate and `full_port_complete=false` until every required
 definition-level correspondence, actual x64 endpoint, and final recursive audit
 passes. Commit coherent, independently reviewed progress and record remaining
 gaps explicitly.
+
+The saved repository mapping still names `main`; local continuation commits
+have not been pushed. Do not reset this checkout or claim that a fresh clone
+restores unpublished progress. Environment draft saving is distinct from
+publication, and a new-task restore of this configuration has not been tested.

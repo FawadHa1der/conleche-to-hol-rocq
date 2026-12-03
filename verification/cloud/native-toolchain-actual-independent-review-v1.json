@@ -1,0 +1,39 @@
+{
+  "recorded_utc": "2026-12-03T23:10:57.623576+00:00",
+  "reviewer": "/root/obligation_audit",
+  "status": "actual_native_toolchain_smoke_evidence_verified",
+  "full_port_complete": false,
+  "formal_native_correspondence_accepted": false,
+  "reviewer_reran_compilers_or_native_tests": false,
+  "evidence_manifest_sha256": "75f9587d1781221c9305b35e73500f54f57a5ad019ec18692f2d15b9dce13b68",
+  "evidence_files_rehashed": 175,
+  "successful_job_receipt_sha256": "110e0dde82bb255579dc67344e6f560efc7d74eda1fdcc1ec349a54c1071e688",
+  "validation_detail_sha256": "8384d615ed414cbd560edf1dab53ee435d5ec5749ababdf6ab526bbed9fc302f",
+  "installation_receipt_sha256": "c91f3b5a0dc29c4ad13dd0a5e86bcd9ff006d0faacffdd4a0a48e70dee6db009",
+  "worker_sha256": "4df0baad031cf7f99b346ee1f37e4e3e4d97553775f0685d67798ab9a05ca6a8",
+  "cc_wrapper_sha256": "71ef600bf42f516c081a4a80f1d735682047bd5389df4a0ac402f80ce87799b6",
+  "native_checker_sha256": "1f435d5f40e0648523c830f0c00c7e3c788df4f9b315cf17f76f24965f1fa9a6",
+  "checks": [
+    "All 175 preserved evidence files match fixed manifest hashes.",
+    "All 11 recorded source/worker/wrapper/installation input hashes and both output hashes rechecked against current files.",
+    "Job raw evidence hashes and reviewed linux_job.py hash match successful receipt.",
+    "Seven actual commands exit0: both exact-version Lean smokes output4, C23 #embed compile and executable, exact upstream checker build/check, ELF inspection.",
+    "Compressed native ELF decompresses to exact independently receipted output SHA.",
+    "Compressed installation manifests decompress to both pinned original inventory hashes.",
+    "Reviewed worker checks full installed files/links and wrapper before and after; successful immutable worker receipt records those checks completed.",
+    "Visible cgroup OOM counters remain0; successful reviewed runner path requires no live owned workers after leader exit and reaps leader.",
+    "Original prelaunch and missing-stddef failure evidence remains preserved in manifest."
+  ],
+  "resource_outcome": {
+    "elapsed_seconds": 26.57746208200024,
+    "children_peak_rss_kib": 1615336,
+    "sampled_peak_group_rss_bytes": 1650221056,
+    "minimum_headroom_bytes": 19135152128,
+    "reserve_bytes": 7516192768
+  },
+  "limits": [
+    "This confirms actual smoke/readiness only; full standalone Lean workflow, regeneration/differential fixtures and formal source/compiler/ABI/ISA/runtime correspondences remain pending.",
+    "Final reusable installer cold extraction path has not been fully replayed; verified resume and synthetic integrity tests are the exercised paths.",
+    "Reviewer inspected frozen worker/runner and exact result chain, not a second full runtime-library reread or compiler execution."
+  ]
+}
