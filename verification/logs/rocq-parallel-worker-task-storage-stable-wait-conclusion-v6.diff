@@ -1,0 +1,11 @@
+--- attempt4/SourceParallelStoredTaskEffects.v
++++ attempt5/SourceParallelStoredTaskEffects.v
+@@ -101,7 +101,7 @@
+  rewrite Events in All;inversion All as[|head tail Here Remaining];subst.
+  destruct Here as[birth At].
+  assert(Same:answer=reply)by congruence;subst answer.
+- exists rest;split;assumption.
++ exists rest;split;[reflexivity|exact Tail].
+ Qed.
+ Theorem drain_stored handles before events after value:
+  Runs(SourceParallelTaskReport.drain handles)before events after value->exists replies,

@@ -1,0 +1,11 @@
+--- v3/SourceParallelWorkerTaskStore.v
++++ v4/SourceParallelWorkerTaskStore.v
+@@ -159,7 +159,7 @@
+  Step s(Published handle timing)after /\ tasks after handle=Some(Completed origin(inr timing)).
+ Proof.
+  intro At;exists(updated s handle(Completed origin(inr timing))(runtime s));split.
+- - apply publish;exact At.
++ - eapply publish;exact At.
+  - cbn[tasks updated];apply put_same.
+ Qed.
+ Theorem published_requires_return before handle timing after:

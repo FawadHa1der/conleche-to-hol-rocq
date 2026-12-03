@@ -1,0 +1,11 @@
+--- v2/SourceParallelWorkerTaskStore.v
++++ v3/SourceParallelWorkerTaskStore.v
+@@ -135,7 +135,7 @@
+ Inductive Runs:State->list Event->State->Prop:=
+  |done:forall s,Runs s[]s
+  |more:forall s event middle events after,Step s event middle->Runs middle events after->Runs s(event::events)after.
+-Lemma pending_other table key origin reply target:
++Lemma pending_other (table:Table) key origin reply target:
+  table key=Some(Completed origin reply)->
+  (table target=None \/ exists birth owner pc,table target=Some(Working birth owner pc))->key<>target.
+ Proof. intros Stored Pending Same;subst target;destruct Pending as[Absent|[birth[owner[pc Busy]]]];congruence. Qed.
