@@ -15,11 +15,29 @@ import sys
 import uuid
 
 from linux_job import GIB, exclusive_json, run, sha
+# Capture the dependency helper before importing its path/target policy.
+DEPENDENCY_HELPER = Path(__file__).with_name('rocq_dependencies.py').resolve()
+DEPENDENCY_HELPER_SHA256 = sha(DEPENDENCY_HELPER)
 from rocq_dependencies import ROOT, PUSH, WRITER
+if sha(DEPENDENCY_HELPER) != DEPENDENCY_HELPER_SHA256:
+    raise RuntimeError('dependency helper changed during import')
 
 CATEGORIES = ['Axioms:', 'Constants/Inductives relying on type-in-type:',
               'Constants/Inductives relying on unsafe (co)fixpoints:',
               'Inductives whose positivity is assumed:']
+
+
+def verify_dependency_helper(expected, path=DEPENDENCY_HELPER):
+    if sha(path) != expected:
+        raise RuntimeError('dependency helper changed during replay')
+
+
+def run_with_dependency_identity(expected, *args, helper_path=DEPENDENCY_HELPER, **kwargs):
+    verify_dependency_helper(expected, helper_path)
+    try:
+        return run(*args, **kwargs)
+    finally:
+        verify_dependency_helper(expected, helper_path)
 
 
 def libraries(prefix):
@@ -158,6 +176,10 @@ def main():
     parser.add_argument('--audit-rss-gib', type=float, default=16)
     parser.add_argument('--reserve-gib', type=float, default=7)
     args = parser.parse_args()
+    dependency_digest = DEPENDENCY_HELPER_SHA256
+    verify_dependency_helper(dependency_digest)
+    def proof_run(*args, **kwargs):
+        return run_with_dependency_identity(dependency_digest, *args, **kwargs)
     plan_path, prefix, build = args.plan.resolve(), args.prefix.resolve(), args.build.resolve()
     for name in ('COQPATH', 'ROCQPATH', 'OCAMLPARAM', 'OCAMLRUNPARAM'):
         if os.environ.get(name):
@@ -194,7 +216,7 @@ def main():
             raise RuntimeError('source plan is not topological: ' + name)
     identity = {'plan_sha256': sha(plan_path), 'source_provenance': provenance, 'tool_sha256': tool_hashes,
                 'library_sha256': lib_hashes, 'runner_sha256': sha(Path(__file__).with_name('linux_job.py')),
-                'driver_sha256': sha(__file__), 'runtime': runtime, 'full_port_complete': False, 'proof_acceptance': False}
+                'driver_sha256': sha(__file__), 'dependency_helper_sha256': dependency_digest, 'runtime': runtime, 'full_port_complete': False, 'proof_acceptance': False}
     if args.resume:
         recorded = json.loads((build / 'identity.json').read_text())
         if recorded != identity:
@@ -214,7 +236,7 @@ def main():
     for name, option, expected in [('coqc', '--version', r'version 9\.2(?:\.0)?(?:\s|$).*OCaml 5\.4\.1'),
                                    ('ocamlc', '-version', r'^5\.4\.1\s*$'),
                                    ('coqc', '-where', '^' + re.escape(runtime['ROCQLIB']) + r'\s*$')]:
-        attempt, receipt = run([str(tools[name]), option], build, evidence, [], [], 30, GIB, reserve)
+        attempt, receipt = proof_run([str(tools[name]), option], build, evidence, [], [], 30, GIB, reserve)
         text = (attempt / 'command.log').read_text() if (attempt / 'command.log').exists() else ''
         if receipt['status'] != 'command_passed_not_proof_accepted' or not re.search(expected, text, re.S):
             raise RuntimeError('pinned toolchain version/library check failed: ' + str(attempt))
@@ -234,7 +256,7 @@ def main():
             raise RuntimeError('coqdep saved order differs from command output')
         validate_order(sorted_order, entries, order)
     else:
-        attempt, receipt = run(dep_command, build, evidence, dep_inputs, [],
+        attempt, receipt = proof_run(dep_command, build, evidence, dep_inputs, [],
                                120, GIB, reserve)
         if receipt['status'] != 'command_passed_not_proof_accepted':
             raise RuntimeError('coqdep failed; see ' + str(attempt))
@@ -246,7 +268,7 @@ def main():
         exclusive_json(dep_receipt, {'order': sorted_order, 'receipt': str(attempt / 'receipt.json'),
                                     'receipt_sha256': sha(attempt / 'receipt.json')})
     dep_command = [str(tools['coqdep']), '-R', '.', 'ConLeche'] + [n + '.v' for n in order]
-    attempt, receipt = run(dep_command, build, evidence, dep_inputs, [], 120, GIB, reserve)
+    attempt, receipt = proof_run(dep_command, build, evidence, dep_inputs, [], 120, GIB, reserve)
     if receipt['status'] != 'command_passed_not_proof_accepted':
         raise RuntimeError('coqdep dependency analysis failed: ' + str(attempt))
     adjacency = dependency_adjacency((attempt / 'command.log').read_text(), entries, build, prefix)
@@ -266,7 +288,7 @@ def main():
             continue
         if obj.exists():
             raise RuntimeError('unreceipted object in build: ' + name)
-        attempt, receipt = run(command,
+        attempt, receipt = proof_run(command,
                                build, evidence, inputs, [obj],
                                45 if name in PUSH + WRITER else args.compile_seconds,
                                384 * 1024 ** 2 if name in PUSH + WRITER else int(args.compile_rss_gib * GIB), reserve)
@@ -294,7 +316,7 @@ def main():
     if libraries(prefix) != lib_hashes:
         raise RuntimeError('toolchain/library changed before kernel audit')
     inputs = [build / (name + ext) for name in sorted_order for ext in ('.v', '.vo')]
-    attempt, receipt = run([str(tools['coqchk']), '-silent', '-o', '-R', '.', 'ConLeche'] +
+    attempt, receipt = proof_run([str(tools['coqchk']), '-silent', '-o', '-R', '.', 'ConLeche'] +
                            ['ConLeche.' + name for name in targets], build, evidence, inputs, [],
                            args.audit_seconds, int(args.audit_rss_gib * GIB), reserve)
     if receipt['status'] != 'command_passed_not_proof_accepted':
@@ -305,9 +327,10 @@ def main():
     for name in order:
         if sha(ROOT / entries[name]['path']) != entries[name]['sha256']:
             raise RuntimeError('repository source changed during replay: ' + name)
+    verify_dependency_helper(dependency_digest)
     exclusive_json(build / ('kernel-result-' + uuid.uuid4().hex + '.json'),
                    {'targets': targets, 'source_modules_built': len(order),
-                    'recursive_kernel_checked': True, 'assumption_categories': summary,
+                    'recursive_kernel_checked': True, 'dependency_helper_sha256': dependency_digest, 'assumption_categories': summary,
                     'receipt': str(attempt / 'receipt.json'), 'receipt_sha256': sha(attempt / 'receipt.json'),
                     'full_port_complete': False, 'proof_acceptance': False,
                     'scope': 'fresh compilation and recursive kernel check; independent source/correspondence review still required'})

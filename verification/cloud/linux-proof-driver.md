@@ -43,8 +43,10 @@ Current plans are `push-linux-dependencies.json` (621 modules, four pending
 push targets) and `writer-linux-dependencies.json` (842 modules, three pending
 writer targets). Every prerequisite hash matches accepted5684. Six pending
 targets match their historical source checkpoints; InternSlices matches the
-archived, uncompiled second-source spacing repair. No historical object is
-reused. Writer generated prerequisites are recovered under
+archived, uncompiled second-source spacing repair. The combined plan `push-writer-linux-dependencies-v2.json` contains 879 modules
+(872 accepted prerequisites and seven pending targets), sharing 584 prerequisites
+between the two groups. Standalone plans remain available if either group needs
+a separate replay. No historical object is reused. Writer generated prerequisites are recovered under
 `/workspace/.proof-native/linux-generated` with separate source-generation
 receipts.
 
@@ -68,7 +70,8 @@ they cannot silently override historical accepted/pending source identities.
 runtime library variables, rejects unsupported ambient search/OCaml overrides,
 and checks Rocq 9.2/OCaml 5.4.1 plus `coqc -where`. It copies source files into a
 new build directory and compiles serially with `-q`. Resume requires the same
-source plan, driver, runner and complete toolchain/library inventory, plus
+source plan, driver, runner, imported dependency-helper hash and complete
+toolchain/library inventory, plus
 successful receipts linked to each exact command/input/output. Partial failed
 outputs are preserved in separate directories and never reused.
 
@@ -79,7 +82,13 @@ for each of the four unsafe-assumption categories. The final source/toolchain
 inventory is revalidated again. This yields a kernel-check result requiring
 independent source/correspondence review; it is not end-to-end completion.
 
-Synthetic validation: 18 runner tests and 19 fresh-driver guard tests passed.
+The dependency helper is fingerprinted before import, checked after import,
+recorded in build/result identity, and rechecked before and after every command.
+A change refuses execution or the resulting claim and requires a new reviewed
+build identity. The original X64Words pilot and its previous driver snapshot
+remain separate evidence.
+
+Synthetic validation: 18 runner tests and 22 fresh-driver guard tests passed.
 The first runner test run exposed a `/proc` process-disappearance race; its
 failure log is preserved along with the corrected run. Independent review also
 caught a worker-survival bug in the initial implementation; its reproduction and

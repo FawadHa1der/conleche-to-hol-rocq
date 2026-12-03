@@ -70,7 +70,10 @@ def imports(path):
                     raise ValueError(f'qualified local module requires authoritative coqdep: {path}: {name}')
                 dependencies.append(name)
     remaining = re.sub(pattern, '', text)
-    if re.search(r'(?:^|\.)\s*(?:From\s+\S+\s+)?(?:Require|Load)\s+', remaining):
+    # A vernacular terminator has whitespace (or EOF) after its period.
+    # A period inside a qualified identifier, e.g. C.Load or
+    # SourceLiveCommands.Load, does not begin a new command.
+    if re.search(r'(?:^|\.(?=\s|$))\s*(?:From\s+\S+\s+)?(?:Require|Load)\s+', remaining):
         raise ValueError(f'unsupported dependency directive: {path}')
     return sorted(set(dependencies))
 

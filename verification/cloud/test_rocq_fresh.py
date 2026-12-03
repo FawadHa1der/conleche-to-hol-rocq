@@ -6,10 +6,42 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from linux_job import GIB, run, sha
 from rocq_fresh import (CATEGORIES, checked_receipt, dependency_adjacency,
-                        kernel_summary, source_provenance, validate_order)
+                        kernel_summary, source_provenance, validate_order, run_with_dependency_identity)
+
+
+class HelperIdentityTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.helper = Path(self.tmp.name) / 'dependency-helper.py'
+        self.helper.write_text('PUSH = ["OriginalTarget"]\n')
+        self.expected = sha(self.helper)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_unchanged_helper_runs(self):
+        with patch('rocq_fresh.run', return_value='synthetic-result') as runner:
+            self.assertEqual(run_with_dependency_identity(self.expected, helper_path=self.helper), 'synthetic-result')
+            runner.assert_called_once_with()
+
+    def test_changed_helper_refuses_before_launch(self):
+        self.helper.write_text('PUSH = ["ChangedTarget"]\n')
+        with patch('rocq_fresh.run') as runner:
+            with self.assertRaisesRegex(RuntimeError, 'dependency helper changed'):
+                run_with_dependency_identity(self.expected, helper_path=self.helper)
+            runner.assert_not_called()
+
+    def test_changed_helper_during_execution_refuses_result(self):
+        def mutate():
+            self.helper.write_text('PUSH = ["ChangedTarget"]\n')
+            return 'success-shaped-result'
+        with patch('rocq_fresh.run', side_effect=mutate):
+            with self.assertRaisesRegex(RuntimeError, 'dependency helper changed'):
+                run_with_dependency_identity(self.expected, helper_path=self.helper)
 
 
 class SummaryTests(unittest.TestCase):
