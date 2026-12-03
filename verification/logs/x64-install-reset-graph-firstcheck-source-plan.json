@@ -1,0 +1,148 @@
+{
+  "status": "Four source-only selective reset and graph targets proposed for guarded firstchecks; no compiler launched",
+  "modules": [
+    "AguaLIwReset",
+    "AguaCheckerIwReset",
+    "AguaLIwResetGraph",
+    "AguaLInstallResetTrace"
+  ],
+  "source_packet": "/tmp/x64-install-reset-graph-source-proposal.json",
+  "source_packet_sha256": "3d2d8180b2c29533b319ba6f08e71298be0c8c6821d441f612a56db34396594b",
+  "sources": {
+    "AguaLIwReset": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLIwReset.v",
+    "AguaCheckerIwReset": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaCheckerIwReset.v",
+    "AguaLIwResetGraph": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLIwResetGraph.v",
+    "AguaLInstallResetTrace": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLInstallResetTrace.v"
+  },
+  "source_hashes": {
+    "AguaLIwReset": "dcd42db943a4bb2007f49a86ee0a3855883cabd801f7e970165b6587a16006b2",
+    "AguaCheckerIwReset": "cc2ab90d8abb83a57531c126dd626bed95519465bc115d2ce6c4adb87e539004",
+    "AguaLIwResetGraph": "d7ab37b321f89b6848096ca8adc1707ba5271fdcc75c0fd8dcae86c61361120e",
+    "AguaLInstallResetTrace": "cc5a2dda66427eb1510569577d3c140924a45406ac91625e26a817ff9cc48bee"
+  },
+  "snapshot": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-reset-graph-source",
+  "generated_directory": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-reset-graph-generated",
+  "work_directory": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-reset-graph-work",
+  "generators": {},
+  "manual_binding_targets": [
+    "AguaCheckerIwReset"
+  ],
+  "local_firstcheck_dependencies": {
+    "AguaLInstallBranchTrace": {
+      "source_sha256": "2d1797786b2002bd47c8e871bba94e10be7713c0a1f6e15aa0ece19c02e728b2",
+      "object_sha256": "85de215ab3196957bc0f37e13eec6067224fc0e29ea22b579964387a9c6915e3",
+      "successful_receipt": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-retained-trace-firstchecks/AguaLInstallBranchTrace-attempt02.json",
+      "successful_receipt_sha256": "634cedeac7890f2b22ce8f12675fae08b416507a12e0334aa8eabae2bacfc0c8"
+    },
+    "AguaLInstallPinFrame": {
+      "source_sha256": "4e96b4d82378e8e26ac7131db2bd69469cae9b09c1037e09c1a0ebcd7ab2e8e5",
+      "object_sha256": "8271862af98491e5656aae19eceb77f52233c6f89be1bf88ebd8699ba73d4d8d",
+      "successful_receipt": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-retained-trace-firstchecks/AguaLInstallPinFrame-attempt02.json",
+      "successful_receipt_sha256": "a6f0ff78cd8f5c7ce89e462eb616e25bbec0c60fa0c682e7df9237241f609ff8"
+    },
+    "AguaLInstallStepGoTrace": {
+      "source_sha256": "71d75872e5562e156a372820d8378098c51cc08b44f03c861d60310526a726b8",
+      "object_sha256": "6e11d27c191d7dcc466f719bb28609796ad54250916853211bbddbc99d400807",
+      "successful_receipt": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-retained-trace-firstchecks/AguaLInstallStepGoTrace-attempt01.json",
+      "successful_receipt_sha256": "16f74c3a8b5fc66a61b68c1088cc3c52f01207b8cefb0b1fe3d45e89b547c2a7"
+    }
+  },
+  "local_firstcheck_dependency_manifest": "/tmp/x64-install-retained-trace-final-firstchecks.json",
+  "local_firstcheck_dependency_manifest_sha256": "40215fe6505d9858347048494d0796825bb69ed4f8054ef4247105ccf0e31c28",
+  "local_dependencies_independently_audited": false,
+  "originals": {
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLIwReset.v": {
+      "sha256": "dcd42db943a4bb2007f49a86ee0a3855883cabd801f7e970165b6587a16006b2",
+      "raw_text": "(** Source-only selective reset semantics. The original iw_reset writes only\n    CTL[200]; this is not a scratch-epoch reset and not a whole-heap frame. *)\nFrom Stdlib Require Import Lists.List Strings.String ZArith.ZArith.\nFrom ConLeche Require Import X64Words.\nFrom ConLeche Require Import AguaL.\nFrom ConLeche Require Import AguaLStage.\nImport ListNotations X64Words AguaL AguaLStage.\nOpen Scope Z_scope.\nUnset Implicit Arguments.\nModule AguaLIwReset.\nDefinition iwResetBody:=St64 1(Const(W 200))(Const(W 0)).\nDefinition exactIwReset:=FunDecl 0 0 iwResetBody.\nDefinition iwResetMemory m:=set64 m(tier0 1)(W 200)(W 0).\nLocal Opaque U W set64 bound.\nTheorem execution p fuel name s values final:\n lookup p name=Some exactIwReset->\n invoke p(exec p fuel)name[]s=Ok(values,final)->\n values=[]/\\final=State(iwResetMemory(heap s))(locals s)/\\\n bound(W 200)(words(heap s)(tier0 1))=true.\nProof.\n intros Lookup Run.\n destruct(@invoke_body p(exec p fuel)name exactIwReset[]s values final Lookup Run)\n  as(signal & last & Body & Values & Final).\n destruct fuel as[|fuel];[discriminate|].\n change(step p(exec p fuel)iwResetBody(State(heap s)(localsInit[]))=Ok(signal,last))in Body.\n cbn[iwResetBody step evalE bind heap]in Body.\n destruct(bound(W 200)(words(heap s)(tier0 1)))eqn:Bound;[|discriminate].\n injection Body as Signal Last;subst signal last.\n cbn[retVal]in Values;rewrite Final;exact(conj Values(conj eq_refl Bound)).\nQed.\nTheorem complete p fuel name s:\n lookup p name=Some exactIwReset->bound(W 200)(words(heap s)(tier0 1))=true->\n invoke p(exec p(Datatypes.S fuel))name[]s=\n Ok([],State(iwResetMemory(heap s))(locals s)).\nProof.\n intros Lookup Bound;unfold invoke;rewrite Lookup.\n cbn[exactIwReset body exec iwResetBody step evalE bind heap];rewrite Bound;reflexivity.\nQed.\nEnd AguaLIwReset.\nPrint Assumptions AguaLIwReset.execution.\nPrint Assumptions AguaLIwReset.complete.\n"
+    },
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaCheckerIwReset.v": {
+      "sha256": "cc2ab90d8abb83a57531c126dd626bed95519465bc115d2ce6c4adb87e539004",
+      "raw_text": "(** Source-only exact binding of original checker function 868. *)\nFrom Stdlib Require Import Lists.List Strings.String ZArith.ZArith.\nFrom ConLeche Require Import X64Words.\nFrom ConLeche Require Import AguaL.\nFrom ConLeche Require Import AguaLIwReset.\nFrom ConLeche Require Import AguaCheckerSourcePart027.\nFrom ConLeche Require Import AguaCheckerSourceProgram.\nImport ListNotations X64Words AguaL AguaLIwReset.\nOpen Scope string_scope.\nOpen Scope Z_scope.\nUnset Implicit Arguments.\nTheorem checker_iw_reset_definition:AguaCheckerSourceFn0868=exactIwReset.\nProof. vm_compute;reflexivity. Qed.\nTheorem checker_iw_reset_lookup:lookup AguaCheckerSourceProgram \"iw_reset\"=Some exactIwReset.\nProof. rewrite <-checker_iw_reset_definition;vm_compute;reflexivity. Qed.\nLocal Opaque AguaCheckerSourceProgram exec invoke.\nTheorem checker_iw_reset fuel s values final:\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)\"iw_reset\"[]s=Ok(values,final)->\n values=[]/\\final=State(iwResetMemory(heap s))(locals s)/\\\n bound(W 200)(words(heap s)(tier0 1))=true.\nProof. exact(execution AguaCheckerSourceProgram fuel \"iw_reset\" s values final checker_iw_reset_lookup). Qed.\nPrint Assumptions checker_iw_reset.\n"
+    },
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLIwResetGraph.v": {
+      "sha256": "d7ab37b321f89b6848096ca8adc1707ba5271fdcc75c0fd8dcae86c61361120e",
+      "raw_text": "(** Source-only graph preservation derived from the actual selective write.\n    Name/level stores and physical expression observations retain the same\n    logical graphs; later interning calls require genuine graph extensions. *)\nFrom Stdlib Require Import Lists.List ZArith.ZArith.\nFrom ConLeche Require Import X64Words.\nFrom ConLeche Require Import AguaL.\nFrom ConLeche Require Import AguaLBceState.\nFrom ConLeche Require Import AguaLArenaMemory.\nFrom ConLeche Require Import AguaLArenaWriteRecord.\nFrom ConLeche Require Import AguaLArenaSchema.\nFrom ConLeche Require Import AguaLArenaSchemas.\nFrom ConLeche Require Import AguaLArenaSchemaArrays.\nFrom ConLeche Require Import AguaLArenaStoreReadFrame.\nFrom ConLeche Require Import AguaLArenaReadFrameStores.\nFrom ConLeche Require Import AguaLArenaNameStores.\nFrom ConLeche Require Import AguaLArenaNameLevelState.\nFrom ConLeche Require Import AguaLArenaNameMemorySyntax.\nFrom ConLeche Require Import AguaLArenaPool.\nFrom ConLeche Require Import AguaLArenaPoolReadback.\nFrom ConLeche Require Import AguaLArenaUniverseListGraph.\nFrom ConLeche Require Import AguaLArenaUniverseListPhysical.\nFrom ConLeche Require Import AguaLArenaExprObservation.\nFrom ConLeche Require Import AguaLArenaExprReadFrame.\nFrom ConLeche Require Import AguaLIwReset.\nImport X64Words AguaL AguaLBceState AguaLArenaMemory AguaLArenaWriteRecord\n AguaLArenaSchema AguaLArenaSchemas AguaLArenaSchemaArrays AguaLArenaStoreReadFrame\n AguaLArenaReadFrameStores AguaLArenaNameStores AguaLArenaNameLevelState AguaLArenaNameMemorySyntax\n AguaLArenaPool AguaLArenaPoolReadback AguaLArenaUniverseListGraph AguaLArenaUniverseListPhysical\n AguaLArenaExprObservation AguaLArenaExprReadFrame AguaLIwReset.\nOpen Scope Z_scope.\nUnset Implicit Arguments.\nModule AguaLIwResetGraph.\nLocal Opaque U W add.\nLemma arrays m a:a<>tier0 1->words(iwResetMemory m)a=words m a.\nProof. intro Other;unfold iwResetMemory;apply words_set64_other;exact Other. Qed.\nLemma controls m i:W 200<>i->readWord(iwResetMemory m)(tier0 1)i=readWord m(tier0 1)i.\nProof. intro Other;unfold iwResetMemory;apply read_word_set64_index;exact Other. Qed.\nTheorem constructor_reads c m:StoreReadFrame(constructorSchema c)m(iwResetMemory m).\nProof.\n constructor.\n - unfold iwResetMemory;apply size_set64.\n - apply controls;vm_compute;discriminate.\n - apply controls;vm_compute;discriminate.\n - intros t Tier;unfold count;apply controls.\n   destruct(tier_small_cases t Tier)as[Zero|One];subst t;destruct c;vm_compute;discriminate.\n - intro t;split;apply arrays;intro Same;apply(f_equal arr)in Same;\n   cbn[arr tierA tier0]in Same;destruct c;discriminate.\nQed.\nTheorem name_stores graph m:NameStores graph m->NameStores graph(iwResetMemory m).\nProof.\n intro Before;apply(name_stores_read_frame graph m(iwResetMemory m));\n try apply constructor_reads;try(apply arrays;discriminate);exact Before.\nQed.\nTheorem name_level names levels m:\n NameLevelState names levels m->NameLevelState names levels(iwResetMemory m).\nProof.\n intro Before;apply(name_level_state_read_frame names levels m(iwResetMemory m)).\n - apply constructor_reads.\n - apply arrays;discriminate.\n - apply arrays;discriminate.\n - intro t;apply arrays;intro Same;apply(f_equal arr)in Same;discriminate.\n - intro t;apply arrays;intro Same;apply(f_equal arr)in Same;discriminate.\n - intro t;apply arrays;intro Same;apply(f_equal arr)in Same;discriminate.\n - exact Before.\nQed.\nLemma pool m address:poolRead(iwResetMemory m)address=poolRead m address.\nProof.\n unfold poolRead,readWord;rewrite arrays;[reflexivity|].\n intro Same;apply(f_equal arr)in Same;discriminate.\nQed.\nLemma pool_words count m base index:\n poolWordsFrom count(iwResetMemory m)base index=poolWordsFrom count m base index.\nProof.\n revert index;induction count as[|count IH];intro index;[reflexivity|].\n cbn[poolWordsFrom];rewrite pool,IH;reflexivity.\nQed.\nLemma universe_record m tier index:\n universeListRecord(iwResetMemory m)tier index=universeListRecord m tier index.\nProof.\n unfold universeListRecord,poolWords.\n rewrite !(read_framed_field _ _ _ _ _ _ (constructor_reads CLevels m)).\n apply pool_words.\nQed.\nLemma universe_tier rows m tier:U tier<2->\n UniverseListTierObserved rows m tier->UniverseListTierObserved rows(iwResetMemory m)tier.\nProof.\n intros Tier [Count Records];constructor.\n - rewrite(read_frame_count _ _ _ (constructor_reads CLevels m)tier Tier);exact Count.\n - intros index key At;rewrite universe_record;apply Records;exact At.\nQed.\nTheorem universe_graph graph m:\n UniverseListsObserved graph m->UniverseListsObserved graph(iwResetMemory m).\nProof.\n intros[Open[Low High]];split.\n - rewrite controls;[exact Open|vm_compute;discriminate].\n - split;apply universe_tier;try exact Low;try exact High;reflexivity.\nQed.\nTheorem expression_graph graph m:ExprObserved graph m->ExprObserved graph(iwResetMemory m).\nProof.\n intro Before;apply(expr_observed_read_frame graph m(iwResetMemory m));\n [apply constructor_reads|apply pool|exact Before].\nQed.\nTheorem name_decoder graph m fuel handle:NameStores graph m->\n denoteMemorySyntaxName(iwResetMemory m)fuel handle=denoteMemorySyntaxName m fuel handle.\nProof.\n intro Before;rewrite(name_memory_syntax_readback graph(iwResetMemory m)fuel handle(name_stores graph m Before)).\n symmetry;apply name_memory_syntax_readback;exact Before.\nQed.\nEnd AguaLIwResetGraph.\nPrint Assumptions AguaLIwResetGraph.constructor_reads.\nPrint Assumptions AguaLIwResetGraph.name_decoder.\n"
+    },
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLInstallResetTrace.v": {
+      "sha256": "cc5a2dda66427eb1510569577d3c140924a45406ac91625e26a817ff9cc48bee",
+      "raw_text": "(** Source-only consumer of retained actual-call provenance. Reset and pin\n    frames establish graph observations at the exact selected state used by\n    the record theorem; no arbitrary heap or decoder callback is supplied. *)\nFrom Stdlib Require Import Lists.List Strings.String ZArith.ZArith.\nFrom ConLeche Require Import X64Words.\nFrom ConLeche Require Import X64CompilerBin.\nFrom ConLeche Require Import AguaL.\nFrom ConLeche Require Import AguaLArenaNameStores.\nFrom ConLeche Require Import AguaLArenaNameLevelState.\nFrom ConLeche Require Import AguaLArenaNameMemorySyntax.\nFrom ConLeche Require Import AguaLArenaUniverseListPhysical.\nFrom ConLeche Require Import AguaLArenaExprObservation.\nFrom ConLeche Require Import AguaLIwReset.\nFrom ConLeche Require Import AguaCheckerIwReset.\nFrom ConLeche Require Import AguaLIwResetGraph.\nFrom ConLeche Require Import AguaLInstallBranchTrace.\nFrom ConLeche Require Import AguaLInstallSelectedCall.\nFrom ConLeche Require Import AguaLConcreteInstallValueRecords.\nFrom ConLeche Require Import AguaLInstallStepGoTrace.\nFrom ConLeche Require Import AguaCheckerSourceProgram.\nImport ListNotations X64Words X64CompilerBin AguaL AguaLArenaNameStores AguaLArenaNameLevelState\n AguaLArenaNameMemorySyntax AguaLArenaUniverseListPhysical AguaLArenaExprObservation AguaLIwReset\n AguaLInstallBranchTrace AguaLInstallSelectedCall AguaLConcreteInstallValueRecords AguaLInstallStepGoTrace.\nOpen Scope string_scope.\nOpen Scope Z_scope.\nUnset Implicit Arguments.\nModule AguaLInstallResetTrace.\nLocal Opaque AguaCheckerSourceProgram U W exec invoke add mul.\nDefinition GraphTracedReturn names levels lists graph fuel index view s values final:=\n exists k reset tag rawName signal last start ciKind vgKind defer,\n let entry:=setLoc(setLoc(setLocs reset[6%nat][])2 tag)3(evalBin BAnd rawName(W 4294967295))in\n fuel=Datatypes.S k/\\\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram k)\"iw_reset\"[]\n  (State(heap s)(localsInit[index;view]))=Ok([],reset)/\\\n reset=State(iwResetMemory(heap s))(localsInit[index;view])/\\\n ld64(heap reset)(tier0 67)(add(W 1)(mul(W 8)index))=Ok tag/\\\n ld64(heap reset)(tier0 67)(add(W 2)(mul(W 8)index))=Ok rawName/\\\n Branch AguaCheckerSourceProgram k \"pin_in\" entry start ciKind vgKind defer/\\\n heap start=iwResetMemory(heap s)/\\\n NameLevelState names levels(heap start)/\\UniverseListsObserved lists(heap start)/\\ExprObserved graph(heap start)/\\\n (forall nf handle,denoteMemorySyntaxName(heap start)nf handle=denoteMemorySyntaxName(heap s)nf handle)/\\\n locals start 0%nat=index/\\locals start 1%nat=view/\\\n SelectedCall AguaCheckerSourceProgram k \"check_decl\" \"install_value\"\n  ciKind vgKind defer start signal last/\\\n values=retVal signal/\\final=State(heap last)(locals s)/\\\n (defer=true->exists newView groupBase,\n  values=[newView;W 1;groupBase]/\\Records(heap start)(heap final)index ciKind vgKind newView groupBase).\nTheorem retained names levels lists graph fuel index view s values final:\n NameLevelState names levels(heap s)->UniverseListsObserved lists(heap s)->ExprObserved graph(heap s)->\n TracedReturn fuel index view s values final->\n GraphTracedReturn names levels lists graph fuel index view s values final.\nProof.\n intros Names Lists Expressions Trace.\n destruct Trace as(k & resetValues & reset & tag & rawName & signal & last & start & ciKind & vgKind & defer &\n  Fuel & Reset & Tag & Name & Rows & Pins & BranchRun & StartHeap & Index & View & Selected & Values & Final & Records).\n destruct(checker_iw_reset k(State(heap s)(localsInit[index;view]))resetValues reset Reset)\n  as[ResetValues[ResetState Header]].\n subst resetValues.\n assert(Start:heap start=iwResetMemory(heap s)).\n { rewrite StartHeap,ResetState;reflexivity. }\n assert(SelectedNames:NameLevelState names levels(heap start)).\n { rewrite Start;apply AguaLIwResetGraph.name_level;exact Names. }\n assert(SelectedLists:UniverseListsObserved lists(heap start)).\n { rewrite Start;apply AguaLIwResetGraph.universe_graph;exact Lists. }\n assert(SelectedExpressions:ExprObserved graph(heap start)).\n { rewrite Start;apply AguaLIwResetGraph.expression_graph;exact Expressions. }\n assert(NamesRead:forall nf handle,\n  denoteMemorySyntaxName(heap start)nf handle=denoteMemorySyntaxName(heap s)nf handle).\n { intros;rewrite Start;apply(AguaLIwResetGraph.name_decoder names).\n   exact(state_names _ _ _ Names). }\n exists k,reset,tag,rawName,signal,last,start,ciKind,vgKind,defer.\n exact(conj Fuel(conj Reset(conj ResetState(conj Tag(conj Name(conj BranchRun(conj Start\n  (conj SelectedNames(conj SelectedLists(conj SelectedExpressions(conj NamesRead(conj Index\n   (conj View(conj Selected(conj Values(conj Final Records)))))))))))))))).\nQed.\nEnd AguaLInstallResetTrace.\nPrint Assumptions AguaLInstallResetTrace.retained.\n"
+    }
+  },
+  "helper": "/tmp/x64-install-reset-graph-native-firstcheck.py",
+  "helper_sha256": "48487993f8148bca10cef342cc4454d33163efce5e200cfa9c4e327e25fcaa6e",
+  "proposal": "/tmp/x64-install-reset-graph-native-firstcheck-proposal.json",
+  "proposal_sha256": "44cb39d0126b592847193030c8a98007b5c3d46391da5f540a04fd730a2b3cd5",
+  "predecessor_helper": "/tmp/x64-install-retained-trace-native-firstcheck.py",
+  "predecessor_helper_sha256": "0035bf87b959632c2ab6d4f91b1832e468035d6194504b7c6dcf9c46c67e1f32",
+  "helper_diff": "/tmp/x64-install-reset-graph-firstcheck-driver.diff",
+  "helper_diff_sha256": "09bbe32d3ef88175848149785aa7369ae6fbb3f41628834e90632830d0e6ad3f",
+  "exact_driver_replacements": [
+    [
+      "x64-install-retained-trace-work",
+      "x64-install-reset-graph-work"
+    ],
+    [
+      "x64-install-retained-trace-generated",
+      "x64-install-reset-graph-generated"
+    ],
+    [
+      "x64-install-retained-trace-firstchecks",
+      "x64-install-reset-graph-firstchecks"
+    ],
+    [
+      "RETURN_OBJECTS = NATIVE / 'x64-install-return-records5549'",
+      "RETURN_OBJECTS = NATIVE / 'x64-install-return-records5549'\nTRACED_OBJECTS = NATIVE / 'x64-install-retained-trace-work'"
+    ],
+    [
+      "MODULES = ['AguaLInstallBranchTrace', 'AguaLInstallPinFrame', 'AguaLInstallStepGoTrace']",
+      "MODULES = ['AguaLIwReset', 'AguaCheckerIwReset', 'AguaLIwResetGraph', 'AguaLInstallResetTrace']"
+    ],
+    [
+      "'-R', str(RETURN_OBJECTS), 'ConLeche', '-R', '.', 'ConLeche'",
+      "'-R', str(RETURN_OBJECTS), 'ConLeche', '-R', str(TRACED_OBJECTS), 'ConLeche', '-R', '.', 'ConLeche'"
+    ],
+    [
+      "return (GENERATED if name.startswith('AguaChecker') else ROOT / 'rocq') / (name + '.v')",
+      "return ROOT / 'rocq' / (name + '.v')"
+    ],
+    [
+      "    return prior, provenance",
+      "    local_path = Path('/tmp/x64-install-retained-trace-final-firstchecks.json')\n    assert sha(local_path) == '40215fe6505d9858347048494d0796825bb69ed4f8054ef4247105ccf0e31c28'\n    local = json.loads(local_path.read_text())\n    assert len(local['pairs']) == 3 and not set(local['pairs']).intersection(pairs)\n    assert not set(local['pairs']).intersection(MODULES)\n    assert {f.stem for f in TRACED_OBJECTS.glob('*.vo')} == set(local['pairs'])\n    for name, pair in local['pairs'].items():\n        receipt = Path(pair['successful_receipt'])\n        assert sha(receipt) == pair['successful_receipt_sha256']\n        checked = json.loads(receipt.read_text())\n        assert checked['exit_code'] == 0 and checked['resource_stop'] is None and checked['monitor_error'] is None\n        assert sha(receipt.with_suffix('.log')) == checked['log_sha256']\n        for suffix, key in [('.v','source_sha256'),('.vo','object_sha256')]:\n            assert sha(TRACED_OBJECTS / (name + suffix)) == pair[key] == checked[key]\n    # These three locally checked objects are NOT accepted prior kernel inputs.\n    # The later independent audit must cover them together with the four targets.\n    return prior, provenance"
+    ],
+    [
+      "'additional_imports': 0, 'prior_object_stores'",
+      "'additional_imports': 0, 'local_firstcheck_dependencies': 3, 'local_firstcheck_manifest_sha256': '40215fe6505d9858347048494d0796825bb69ed4f8054ef4247105ccf0e31c28', 'local_firstcheck_store': str(TRACED_OBJECTS), 'local_dependencies_independently_audited': False, 'prior_object_stores'"
+    ]
+  ],
+  "deriver": "/tmp/derive-x64-install-reset-graph-firstcheck.py",
+  "deriver_sha256": "3322c2bf62e0d1cb43b4f886bc91e1d41f56b58736d1e3011b5329db8839dd8c",
+  "command": [
+    "python3",
+    "/tmp/x64-install-reset-graph-native-firstcheck.py",
+    "--compile",
+    "AguaLIwReset",
+    "AguaCheckerIwReset",
+    "AguaLIwResetGraph",
+    "AguaLInstallResetTrace"
+  ],
+  "prior_checkpoint": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/x64/checker-install-return-records-checkpoint.json",
+  "prior_checkpoint_sha256": "ffc99a8c0bb5aca719b3eb3c612787429650379f4c4e065635ecbac42c13b6ec",
+  "prior_saved_commit": "cf294b2de584fc415851cc1221573d1d1064b0f5",
+  "resource_guards": {
+    "seconds": 45,
+    "rss_kib": 524288,
+    "host_actually_free_kib": 2097152,
+    "host_memory_free_percentage": 20,
+    "sampling_seconds": 0.05
+  },
+  "prelaunch_actual_free_kib": 2621440,
+  "additional_imports": 0,
+  "scope": "Prove exact iw_reset CTL[200] write from actual execution, plus its direct one-step successful execution when the actual control bound holds. Derive all19 constructor read frames, full name/level stores, universe-list and expression observations, and finite name decoder preservation from that single-cell write. Compose with the retained actual reset and pin provenance into the same selected invocation/CI-VG kinds and physical record return. No whole-memory equality, caller-supplied reset frame or unchanged decoder premise is introduced.",
+  "remaining_obligations": [
+    "Independently check the three trace modules and four reset/graph modules together before acceptance.",
+    "Compose genuine name/level/list/expression graph extensions for subsequent interning and actual record denotation; do not assume old decoders unchanged across allocations.",
+    "Integrate actual install_step and whole installation fold with sufficient fuel and bounds.",
+    "Complete compiler/ABI/ISA/native artifact correspondence and final recursive audit."
+  ],
+  "full_port_complete": false
+}

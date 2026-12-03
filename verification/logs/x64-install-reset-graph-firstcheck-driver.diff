@@ -1,0 +1,76 @@
+--- /tmp/x64-install-retained-trace-native-firstcheck.py
++++ /tmp/x64-install-reset-graph-native-firstcheck.py
+@@ -3,10 +3,10 @@
+ 
+ ROOT = Path('/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port')
+ NATIVE = ROOT.parent / '.proof-native'
+-BUILD = NATIVE / 'x64-install-retained-trace-work'
++BUILD = NATIVE / 'x64-install-reset-graph-work'
+ PRIOR_OBJECTS = NATIVE / 'x64-install-pins5377'
+-GENERATED = NATIVE / 'x64-install-retained-trace-generated'
+-LOGS = NATIVE / 'x64-install-retained-trace-firstchecks'
++GENERATED = NATIVE / 'x64-install-reset-graph-generated'
++LOGS = NATIVE / 'x64-install-reset-graph-firstchecks'
+ PRIOR = ROOT / 'verification/x64/checker-install-return-records-checkpoint.json'
+ PROVENANCE = ROOT / 'verification/logs/rocq-native-toolchain-checkpoint.json'
+ IMPORT_OBJECTS = NATIVE / 'x64-install-selection-main4418-imports'
+@@ -17,7 +17,8 @@
+ FIELDS_OBJECTS = NATIVE / 'x64-erec-record-fields5530'
+ VALUE_OBJECTS = NATIVE / 'x64-install-value-protection5541'
+ RETURN_OBJECTS = NATIVE / 'x64-install-return-records5549'
+-MODULES = ['AguaLInstallBranchTrace', 'AguaLInstallPinFrame', 'AguaLInstallStepGoTrace']
++TRACED_OBJECTS = NATIVE / 'x64-install-retained-trace-work'
++MODULES = ['AguaLIwReset', 'AguaCheckerIwReset', 'AguaLIwResetGraph', 'AguaLInstallResetTrace']
+ LIMITS = {'seconds': 45, 'rss_kib': 524288, 'host_actually_free_kib': 2097152,
+           'host_memory_free_percentage': 20, 'sampling_seconds': 0.05}
+ def sha(path):
+@@ -116,6 +117,22 @@
+     for path, expected in prior['installed_library_inventory'].items():
+         assert path.startswith(prefix)
+         assert sha(NATIVE / 'linux-coqlib' / path[len(prefix):]) == expected, path
++    local_path = Path('/tmp/x64-install-retained-trace-final-firstchecks.json')
++    assert sha(local_path) == '40215fe6505d9858347048494d0796825bb69ed4f8054ef4247105ccf0e31c28'
++    local = json.loads(local_path.read_text())
++    assert len(local['pairs']) == 3 and not set(local['pairs']).intersection(pairs)
++    assert not set(local['pairs']).intersection(MODULES)
++    assert {f.stem for f in TRACED_OBJECTS.glob('*.vo')} == set(local['pairs'])
++    for name, pair in local['pairs'].items():
++        receipt = Path(pair['successful_receipt'])
++        assert sha(receipt) == pair['successful_receipt_sha256']
++        checked = json.loads(receipt.read_text())
++        assert checked['exit_code'] == 0 and checked['resource_stop'] is None and checked['monitor_error'] is None
++        assert sha(receipt.with_suffix('.log')) == checked['log_sha256']
++        for suffix, key in [('.v','source_sha256'),('.vo','object_sha256')]:
++            assert sha(TRACED_OBJECTS / (name + suffix)) == pair[key] == checked[key]
++    # These three locally checked objects are NOT accepted prior kernel inputs.
++    # The later independent audit must cover them together with the four targets.
+     return prior, provenance
+ 
+ def configuration(provenance):
+@@ -125,7 +142,7 @@
+     return compiler, dict(proposal['native_environment'])
+ 
+ def source(name):
+-    return (GENERATED if name.startswith('AguaChecker') else ROOT / 'rocq') / (name + '.v')
++    return ROOT / 'rocq' / (name + '.v')
+ 
+ def check(name, compiler, environment):
+     assert name in MODULES
+@@ -138,7 +155,7 @@
+     digest = sha(path)
+     shutil.copyfile(path, stem.with_suffix('.v'))
+     shutil.copyfile(path, BUILD / path.name)
+-    command = [str(compiler), '-coqlib', str(NATIVE / 'linux-coqlib'), '-R', str(PRIOR_OBJECTS), 'ConLeche', '-R', str(IMPORT_OBJECTS), 'ConLeche', '-R', str(SELECTION_OBJECTS), 'ConLeche', '-R', str(CALL_OBJECTS), 'ConLeche', '-R', str(CALLEE_OBJECTS), 'ConLeche', '-R', str(ENCLOSING_OBJECTS), 'ConLeche', '-R', str(FIELDS_OBJECTS), 'ConLeche', '-R', str(VALUE_OBJECTS), 'ConLeche', '-R', str(RETURN_OBJECTS), 'ConLeche', '-R', '.', 'ConLeche', path.name]
++    command = [str(compiler), '-coqlib', str(NATIVE / 'linux-coqlib'), '-R', str(PRIOR_OBJECTS), 'ConLeche', '-R', str(IMPORT_OBJECTS), 'ConLeche', '-R', str(SELECTION_OBJECTS), 'ConLeche', '-R', str(CALL_OBJECTS), 'ConLeche', '-R', str(CALLEE_OBJECTS), 'ConLeche', '-R', str(ENCLOSING_OBJECTS), 'ConLeche', '-R', str(FIELDS_OBJECTS), 'ConLeche', '-R', str(VALUE_OBJECTS), 'ConLeche', '-R', str(RETURN_OBJECTS), 'ConLeche', '-R', str(TRACED_OBJECTS), 'ConLeche', '-R', '.', 'ConLeche', path.name]
+     free, percentage = memory()
+     preserve_prelaunch_observation(name, digest, free, percentage)
+     assert free >= LIMITS['host_actually_free_kib'] + LIMITS['rss_kib'], 'prelaunch cap plus floor'
+@@ -203,7 +220,7 @@
+ if not args.compile:
+     print(json.dumps({'status': 'metadata only; no compiler launched', 'prior_pairs': 5549, 'prior_checkpoint_sha256': sha(PRIOR),
+                      'compiler': str(compiler), 'compiler_sha256': sha(compiler), 'provenance_sha256': sha(PROVENANCE),
+-                     'additional_imports': 0, 'prior_object_stores': [{'directory':store['directory'],'pair_count':len(store['pairs'])} for store in prior['canonical_object_stores']],
++                     'additional_imports': 0, 'local_firstcheck_dependencies': 3, 'local_firstcheck_manifest_sha256': '40215fe6505d9858347048494d0796825bb69ed4f8054ef4247105ccf0e31c28', 'local_firstcheck_store': str(TRACED_OBJECTS), 'local_dependencies_independently_audited': False, 'prior_object_stores': [{'directory':store['directory'],'pair_count':len(store['pairs'])} for store in prior['canonical_object_stores']],
+                      'guards': LIMITS, 'source_hashes': {name: sha(source(name)) for name in MODULES},
+                      'environment': environment, 'host_memory': memory()}, indent=2))
+ else:

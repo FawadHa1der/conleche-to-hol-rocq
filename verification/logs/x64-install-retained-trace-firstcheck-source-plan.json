@@ -1,0 +1,130 @@
+{
+  "status": "Three source-only retained execution trace targets proposed for guarded firstchecks; no compiler launched",
+  "modules": [
+    "AguaLInstallBranchTrace",
+    "AguaLInstallPinFrame",
+    "AguaLInstallStepGoTrace"
+  ],
+  "source_packet": "/tmp/x64-install-retained-trace-source-proposal.json",
+  "source_packet_sha256": "db919df96d951b4e8d62465eabd22d267528ef0c1d8b740cf3b44ad4904b4b9a",
+  "sources": {
+    "AguaLInstallBranchTrace": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLInstallBranchTrace.v",
+    "AguaLInstallPinFrame": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLInstallPinFrame.v",
+    "AguaLInstallStepGoTrace": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLInstallStepGoTrace.v"
+  },
+  "source_hashes": {
+    "AguaLInstallBranchTrace": "0ff225e89a9e5bfc3df554bcf25c6259405e68ccc956b63c55c575768539b9af",
+    "AguaLInstallPinFrame": "367ffee1dcb4975423d5e1d76f8982511751c35f211f976d5c220137bbae43c1",
+    "AguaLInstallStepGoTrace": "71d75872e5562e156a372820d8378098c51cc08b44f03c861d60310526a726b8"
+  },
+  "snapshot": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-retained-trace-source",
+  "generated_directory": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-retained-trace-generated",
+  "work_directory": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-retained-trace-work",
+  "generators": {},
+  "originals": {
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLInstallBranchTrace.v": {
+      "sha256": "0ff225e89a9e5bfc3df554bcf25c6259405e68ccc956b63c55c575768539b9af",
+      "raw_text": "(** Source-only later bridge, excluded from the frozen eight record-return\n    firstchecks. Retain exact tag/kind and pin-call provenance so a later\n    denotation theorem can relate the selected memory to the entry memory.\n    In particular, no equality of their semantic decoders is assumed. *)\nFrom Stdlib Require Import Lists.List Strings.String ZArith.ZArith Bool.Bool.\nFrom ConLeche Require Import X64Words.\nFrom ConLeche Require Import AguaL.\nFrom ConLeche Require Import AguaLStage.\nFrom ConLeche Require Import AguaLErecAllocMeaning.\nFrom ConLeche Require Import AguaLErecInitializedPool.\nFrom ConLeche Require Import AguaLInstallStepGoCode.\nFrom ConLeche Require Import AguaLInstallResultShape.\nFrom ConLeche Require Import AguaLInstallSelectedCall.\nImport ListNotations X64Words AguaL AguaLStage AguaLErecAllocMeaning AguaLErecInitializedPool\n AguaLInstallStepGoCode AguaLInstallResultShape AguaLInstallSelectedCall.\nOpen Scope Z_scope.\nUnset Implicit Arguments.\nModule AguaLInstallBranchTrace.\nInductive Branch p fuel pinName (s:state):state->word->word->bool->Prop:=\n| definition_pin pinValues called:\n X64Words.eqb(locals s 2%nat)(W 2)=true->\n invoke p(exec p fuel)pinName[locals s 3%nat;W 15;W 30]s=Ok(pinValues,called)->\n Branch p fuel pinName s(setLocs called[4%nat]pinValues)(W 1)(W 0)\n  (X64Words.eqb(hd(W 0)pinValues)(W 0))\n| theorem_direct:\n X64Words.eqb(locals s 2%nat)(W 2)=false->X64Words.eqb(locals s 2%nat)(W 3)=true->\n Branch p fuel pinName s s(W 2)(W 1)true\n| opaque_pin pinValues called:\n X64Words.eqb(locals s 2%nat)(W 2)=false->X64Words.eqb(locals s 2%nat)(W 3)=false->\n X64Words.eqb(locals s 2%nat)(W 4)=true->\n invoke p(exec p fuel)pinName[locals s 3%nat;W 44;W 46]s=Ok(pinValues,called)->\n Branch p fuel pinName s(setLocs called[4%nat]pinValues)(W 0)(W 2)\n  (X64Words.eqb(hd(W 0)pinValues)(W 0))\n| other_immediate:\n X64Words.eqb(locals s 2%nat)(W 2)=false->X64Words.eqb(locals s 2%nat)(W 3)=false->\n X64Words.eqb(locals s 2%nat)(W 4)=false->\n Branch p fuel pinName s s(W 0)(W 0)false.\nLocal Opaque U W invoke exec pinned immediate deferred.\nTheorem execution p fuel pinName checkName valueName s signal final:\n step p(exec p fuel)(dispatch pinName checkName valueName)s=Ok(signal,final)->\n exists start ciKind vgKind defer,\n Branch p fuel pinName s start ciKind vgKind defer/\\\n SelectedCall p fuel checkName valueName ciKind vgKind defer start signal final.\nProof.\n intro Run;unfold dispatch in Run.\n destruct(X64Words.eqb(locals s 2%nat)(W 2))eqn:Two.\n - erewrite guarded_true in Run.\n   + destruct(pinned_execution p fuel pinName checkName valueName(W 15)(W 30)(W 1)(W 0)s signal final Run)\n      as[pinValues[called[Pin Action]]].\n     exists(setLocs called[4%nat]pinValues),(W 1),(W 0),(X64Words.eqb(hd(W 0)pinValues)(W 0)).\n     split;[apply definition_pin;assumption|apply selected_call;exact Action].\n   + cbn[evalC evalE evalCmp bind];rewrite Two;reflexivity.\n   + intros;eapply pinned_shape;eassumption.\n - erewrite guarded_false in Run;[|cbn[evalC evalE evalCmp bind];rewrite Two;reflexivity].\n   destruct(X64Words.eqb(locals s 2%nat)(W 3))eqn:Three.\n   + erewrite guarded_true in Run.\n     * exists s,(W 2),(W 1),true;split;[apply theorem_direct;assumption|].\n       apply selected_call;exact Run.\n     * cbn[evalC evalE evalCmp bind];rewrite Three;reflexivity.\n     * intros;eapply deferred_shape;eassumption.\n   + erewrite guarded_false in Run;[|cbn[evalC evalE evalCmp bind];rewrite Three;reflexivity].\n     destruct(X64Words.eqb(locals s 2%nat)(W 4))eqn:Four.\n     * erewrite guarded_true in Run.\n       -- destruct(pinned_execution p fuel pinName checkName valueName(W 44)(W 46)(W 0)(W 2)s signal final Run)\n           as[pinValues[called[Pin Action]]].\n          exists(setLocs called[4%nat]pinValues),(W 0),(W 2),(X64Words.eqb(hd(W 0)pinValues)(W 0)).\n          split;[apply opaque_pin;assumption|apply selected_call;exact Action].\n       -- cbn[evalC evalE evalCmp bind];rewrite Four;reflexivity.\n       -- intros;eapply pinned_shape;eassumption.\n     * erewrite guarded_false in Run;[|cbn[evalC evalE evalCmp bind];rewrite Four;reflexivity].\n       exists s,(W 0),(W 0),false;split;[apply other_immediate;assumption|].\n       apply selected_call;exact Run.\nQed.\nTheorem branch_arguments p fuel pinName s start ciKind vgKind defer:\n Branch p fuel pinName s start ciKind vgKind defer->\n locals start 0%nat=locals s 0%nat/\\locals start 1%nat=locals s 1%nat.\nProof.\n intro Trace;destruct Trace;try(split;reflexivity).\n all:match goal with\n |Call:invoke p(exec p fuel)pinName ?arguments s=Ok(?values,?called)|-_=>\n  pose proof(@invoke_locals p(exec p fuel)pinName arguments s values called Call)as Locals\n end.\n all:split;cbn[setLocs setLoc locals hd tl Nat.eqb];rewrite Locals;reflexivity.\nQed.\nTheorem branch_pool p fuel pinName s start ciKind vgKind defer:\n Branch p fuel pinName s start ciKind vgKind defer->\n PoolSmall(heap s)->PoolSmall(heap start).\nProof.\n intros Trace Small;destruct Trace;try exact Small.\n all:match goal with\n |Call:invoke p(exec p fuel)pinName ?arguments s=Ok(?values,?called)|-_=>\n  exact(call_pool p fuel pinName arguments s values called Call Small)\n end.\nQed.\nEnd AguaLInstallBranchTrace.\nPrint Assumptions AguaLInstallBranchTrace.execution.\n"
+    },
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLInstallPinFrame.v": {
+      "sha256": "367ffee1dcb4975423d5e1d76f8982511751c35f211f976d5c220137bbae43c1",
+      "raw_text": "(** Source-only successor. The actual pin_in body has a closed read-only\n    footprint containing only its own recursive call. Derive exact state\n    preservation without a name-meaning or callee-correctness premise. *)\nFrom Stdlib Require Import Lists.List Strings.String Bool.Bool ZArith.ZArith.\nFrom ConLeche Require Import X64Words.\nFrom ConLeche Require Import AguaL.\nFrom ConLeche Require Import AguaLReadOnlyCalls.\nFrom ConLeche Require Import AguaLPinInCode.\nFrom ConLeche Require Import AguaCheckerPinInMeaning.\nFrom ConLeche Require Import AguaCheckerSourceProgram.\nFrom ConLeche Require Import AguaLInstallBranchTrace.\nImport ListNotations X64Words AguaL AguaLReadOnlyCalls AguaLPinInCode AguaLInstallBranchTrace.\nOpen Scope string_scope.\nUnset Implicit Arguments.\nModule AguaLInstallPinFrame.\nDefinition pinCalls name:=String.eqb name \"pin_in\".\nLemma closed p:lookup p \"pin_in\"=Some exactPinIn->ReadOnlyClosed pinCalls p.\nProof.\n intros Lookup name fd Allowed Found;unfold pinCalls in Allowed.\n apply String.eqb_eq in Allowed;subst name;rewrite Lookup in Found.\n injection Found as Same;subst fd;vm_compute;reflexivity.\nQed.\nLocal Opaque AguaCheckerSourceProgram exec invoke.\nTheorem execution p fuel arguments s values final:\n lookup p \"pin_in\"=Some exactPinIn->\n invoke p(exec p fuel)\"pin_in\"arguments s=Ok(values,final)->final=s.\nProof.\n intros Lookup Run;exact(read_only_call pinCalls p fuel \"pin_in\" arguments s values final\n  (closed p Lookup)eq_refl Run).\nQed.\nTheorem concrete fuel arguments s values final:\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)\"pin_in\"arguments s=Ok(values,final)->\n final=s.\nProof. exact(execution AguaCheckerSourceProgram fuel arguments s values final checker_pin_in_lookup). Qed.\nTheorem branch_heap fuel s start ciKind vgKind defer:\n Branch AguaCheckerSourceProgram fuel \"pin_in\" s start ciKind vgKind defer->heap start=heap s.\nProof.\n intro Trace;destruct Trace;try reflexivity.\n all:match goal with\n |Call:invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)\"pin_in\" ?arguments s=Ok(?values,?called)|-_=>\n  pose proof(concrete fuel arguments s values called Call)as Same;\n  rewrite Same;reflexivity\n end.\nQed.\nEnd AguaLInstallPinFrame.\nPrint Assumptions AguaLInstallPinFrame.branch_heap.\n"
+    },
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLInstallStepGoTrace.v": {
+      "sha256": "71d75872e5562e156a372820d8378098c51cc08b44f03c861d60310526a726b8",
+      "raw_text": "(** Source-only successor, outside the frozen 5549 physical-readback cohort.\n    Retain the actual entry, reset, loads, pin scan and branch kind together\n    with the record vector from that same selected invocation. This does not\n    assert that graph decoders are unchanged across the calls. *)\nFrom Stdlib Require Import Lists.List Strings.String ZArith.ZArith.\nFrom ConLeche Require Import X64Words.\nFrom ConLeche Require Import X64CompilerBin.\nFrom ConLeche Require Import AguaL.\nFrom ConLeche Require Import AguaLStage.\nFrom ConLeche Require Import AguaLAbiLayout.\nFrom ConLeche Require Import AguaLAbiInitialHeap.\nFrom ConLeche Require Import AguaLErecAllocMeaning.\nFrom ConLeche Require Import AguaLErecInitializedPool.\nFrom ConLeche Require Import AguaLInstallStepGoCode.\nFrom ConLeche Require Import AguaLInstallSelectedCall.\nFrom ConLeche Require Import AguaLInstallBranchTrace.\nFrom ConLeche Require Import AguaLInstallPinFrame.\nFrom ConLeche Require Import AguaLConcreteInstallValueRecords.\nFrom ConLeche Require Import AguaCheckerInstallStepGoEntry.\nFrom ConLeche Require Import AguaCheckerInstallEntryArrayFrame.\nFrom ConLeche Require Import AguaCheckerSourceProgram.\nImport ListNotations X64Words X64CompilerBin AguaL AguaLStage AguaLAbiLayout AguaLAbiInitialHeap\n AguaLErecAllocMeaning AguaLErecInitializedPool AguaLInstallStepGoCode AguaLInstallSelectedCall\n AguaLInstallBranchTrace AguaLConcreteInstallValueRecords.\nOpen Scope string_scope.\nOpen Scope Z_scope.\nUnset Implicit Arguments.\nModule AguaLInstallStepGoTrace.\nLocal Opaque AguaCheckerSourceProgram exec invoke U W add mul.\nDefinition TracedReturn fuel index view s values final:=\n exists k resetValues reset tag rawName signal last start ciKind vgKind defer,\n let entry:=setLoc(setLoc(setLocs reset[6%nat]resetValues)2 tag)3(evalBin BAnd rawName(W 4294967295))in\n fuel=Datatypes.S k/\\\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram k)\"iw_reset\"[]\n  (State(heap s)(localsInit[index;view]))=Ok(resetValues,reset)/\\\n ld64(heap reset)(tier0 67)(add(W 1)(mul(W 8)index))=Ok tag/\\\n ld64(heap reset)(tier0 67)(add(W 2)(mul(W 8)index))=Ok rawName/\\\n words(heap reset)(tier0 67)=words(heap s)(tier0 67)/\\\n words(heap reset)(tier0 128)=words(heap s)(tier0 128)/\\\n Branch AguaCheckerSourceProgram k \"pin_in\" entry start ciKind vgKind defer/\\\n heap start=heap reset/\\\n locals start 0%nat=index/\\locals start 1%nat=view/\\\n SelectedCall AguaCheckerSourceProgram k \"check_decl\" \"install_value\"\n  ciKind vgKind defer start signal last/\\\n values=retVal signal/\\final=State(heap last)(locals s)/\\\n (defer=true->exists newView groupBase,\n  values=[newView;W 1;groupBase]/\\\n  Records(heap start)(heap final)index ciKind vgKind newView groupBase).\n\nLemma selected_records fuel index view start ciKind vgKind defer signal final:\n PoolSmall(heap start)->locals start 0%nat=index->locals start 1%nat=view->\n SelectedCall AguaCheckerSourceProgram fuel \"check_decl\" \"install_value\"\n  ciKind vgKind defer start signal final->\n defer=true->exists newView groupBase,\n retVal signal=[newView;W 1;groupBase]/\\\n Records(heap start)(heap final)index ciKind vgKind newView groupBase.\nProof.\n intros Small Index View Selected Deferred;subst defer.\n destruct Selected as[returned[called[Call[Signal Final]]]].\n rewrite Index,View in Call.\n destruct(AguaLConcreteInstallValueRecords.pool fuel index view ciKind vgKind start returned called Small Call)\n  as[newView[groupBase[Returned Fields]]].\n exists newView,groupBase;split.\n - rewrite Signal,Returned;reflexivity.\n - rewrite Final;exact Fields.\nQed.\n\nTheorem pool fuel index view s values final:\n PoolSmall(heap s)->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)\"install_step_go\"\n  [index;view]s=Ok(values,final)->TracedReturn fuel index view s values final.\nProof.\n intros Small Run.\n destruct(checker_install_step_go_entry fuel index view s values final Run)\n  as(k & resetValues & reset & tag & rawName & signal & last & Fuel & Reset & Tag & Name & Dispatch & Values & Final).\n pose proof(call_pool AguaCheckerSourceProgram k \"iw_reset\"[]\n  (State(heap s)(localsInit[index;view]))resetValues reset Reset Small)as ResetSmall.\n pose proof(@invoke_locals AguaCheckerSourceProgram(exec AguaCheckerSourceProgram k)\"iw_reset\"[]\n  (State(heap s)(localsInit[index;view]))resetValues reset Reset)as ResetLocals.\n destruct(checker_install_entry_arrays \"iw_reset\" k[](State(heap s)(localsInit[index;view]))resetValues reset\n  ltac:(right;right;right;left;reflexivity)Reset)as[Rows Pins].\n set(entry:=setLoc(setLoc(setLocs reset[6%nat]resetValues)2 tag)3(evalBin BAnd rawName(W 4294967295))).\n assert(EntrySmall:PoolSmall(heap entry))by exact ResetSmall.\n assert(EntryIndex:locals entry 0%nat=index).\n { unfold entry;cbn[setLoc setLocs locals hd tl Nat.eqb];rewrite ResetLocals;reflexivity. }\n assert(EntryView:locals entry 1%nat=view).\n { unfold entry;cbn[setLoc setLocs locals hd tl Nat.eqb];rewrite ResetLocals;reflexivity. }\n destruct(AguaLInstallBranchTrace.execution AguaCheckerSourceProgram k \"pin_in\" \"check_decl\" \"install_value\"\n  entry signal last Dispatch)as(start & ciKind & vgKind & defer & BranchRun & Selected).\n destruct(branch_arguments AguaCheckerSourceProgram k \"pin_in\" entry start ciKind vgKind defer BranchRun)\n  as[StartIndex StartView].\n rewrite EntryIndex in StartIndex;rewrite EntryView in StartView.\n pose proof(branch_pool AguaCheckerSourceProgram k \"pin_in\" entry start ciKind vgKind defer BranchRun EntrySmall)\n  as StartSmall.\n assert(StartHeap:heap start=heap reset).\n { exact(AguaLInstallPinFrame.branch_heap k entry start ciKind vgKind defer BranchRun). }\n assert(RecordReturn:defer=true->exists newView groupBase,\n  values=[newView;W 1;groupBase]/\\Records(heap start)(heap final)index ciKind vgKind newView groupBase).\n { intro Deferred.\n   destruct(selected_records k index view start ciKind vgKind defer signal last\n    StartSmall StartIndex StartView Selected Deferred)as[newView[groupBase[Return Fields]]].\n   exists newView,groupBase;split;[rewrite Values;exact Return|rewrite Final;exact Fields]. }\n exists k,resetValues,reset,tag,rawName,signal,last,start,ciKind,vgKind,defer.\n exact(conj Fuel(conj Reset(conj Tag(conj Name(conj Rows(conj Pins(conj BranchRun\n  (conj StartHeap(conj StartIndex(conj StartView(conj Selected(conj Values(conj Final RecordReturn))))))))))))).\nQed.\n\nTheorem loaded initFuel initName initArgs table input pins mode modeValue initialLocals initValues\n fuel index view s values final:\n abiTabOk table=true->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram initFuel)initName initArgs\n  (State(setGlobal(initialHeap table input pins)mode modeValue)initialLocals)=Ok(initValues,s)->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)\"install_step_go\"\n  [index;view]s=Ok(values,final)->TracedReturn fuel index view s values final.\nProof.\n intros Checked Initialized Run;apply(pool fuel index view s values final);[|exact Run].\n exact(loaded_call_pool table input pins mode modeValue AguaCheckerSourceProgram initFuel initName initArgs\n  initialLocals initValues s Checked Initialized).\nQed.\nEnd AguaLInstallStepGoTrace.\nPrint Assumptions AguaLInstallStepGoTrace.loaded.\n"
+    }
+  },
+  "helper": "/tmp/x64-install-retained-trace-native-firstcheck.py",
+  "helper_sha256": "0035bf87b959632c2ab6d4f91b1832e468035d6194504b7c6dcf9c46c67e1f32",
+  "proposal": "/tmp/x64-install-retained-trace-native-firstcheck-proposal.json",
+  "proposal_sha256": "775a098151070fcda22ec87a7af1b67cca91000a958fe4a5c1d498792d6253de",
+  "predecessor_helper": "/tmp/x64-install-return-records-native-firstcheck-512m.py",
+  "predecessor_helper_sha256": "8d1325d15432f0aea4f94a094e25fafd19969f40429926bec7cfef3f19e6aeb4",
+  "helper_diff": "/tmp/x64-install-retained-trace-firstcheck-driver.diff",
+  "helper_diff_sha256": "841593e1b3bed4989e61f778777a0a1b64cc9ce4ed56417cf9ac69f3f1b1dff4",
+  "exact_driver_replacements": [
+    [
+      "x64-install-return-records-work",
+      "x64-install-retained-trace-work"
+    ],
+    [
+      "x64-install-return-records-generated",
+      "x64-install-retained-trace-generated"
+    ],
+    [
+      "x64-install-return-records-firstchecks",
+      "x64-install-retained-trace-firstchecks"
+    ],
+    [
+      "verification/x64/checker-install-value-protection-checkpoint.json",
+      "verification/x64/checker-install-return-records-checkpoint.json"
+    ],
+    [
+      "VALUE_OBJECTS = NATIVE / 'x64-install-value-protection5541'",
+      "VALUE_OBJECTS = NATIVE / 'x64-install-value-protection5541'\nRETURN_OBJECTS = NATIVE / 'x64-install-return-records5549'"
+    ],
+    [
+      "MODULES = ['AguaLErecStoredFields', 'AguaLErecCiPool', 'AguaLErecCiReadback', 'AguaLErecVgRecordReadback', 'AguaLInstallValueRecordReadback', 'AguaLConcreteInstallValueRecords', 'AguaLInstallDispatchRecords', 'AguaLInstallStepGoRecords']",
+      "MODULES = ['AguaLInstallBranchTrace', 'AguaLInstallPinFrame', 'AguaLInstallStepGoTrace']"
+    ],
+    [
+      "12c337189450c6f3dad0a1cb21db864188f9a9fda2e07d69540d0c7d7896e75b",
+      "ffc99a8c0bb5aca719b3eb3c612787429650379f4c4e065635ecbac42c13b6ec"
+    ],
+    [
+      "len(pairs) == 5541",
+      "len(pairs) == 5549"
+    ],
+    [
+      "len(prior['canonical_object_stores']) == 8",
+      "len(prior['canonical_object_stores']) == 9"
+    ],
+    [
+      "str(VALUE_OBJECTS)]",
+      "str(VALUE_OBJECTS),str(RETURN_OBJECTS)]"
+    ],
+    [
+      "FIELDS_OBJECTS,VALUE_OBJECTS], [5377,120,1,8,8,8,8,11]",
+      "FIELDS_OBJECTS,VALUE_OBJECTS,RETURN_OBJECTS], [5377,120,1,8,8,8,8,11,8]"
+    ],
+    [
+      "'-R', str(VALUE_OBJECTS), 'ConLeche', '-R', '.', 'ConLeche'",
+      "'-R', str(VALUE_OBJECTS), 'ConLeche', '-R', str(RETURN_OBJECTS), 'ConLeche', '-R', '.', 'ConLeche'"
+    ],
+    [
+      "'prior_pairs': 5541",
+      "'prior_pairs': 5549"
+    ]
+  ],
+  "deriver": "/tmp/derive-x64-install-retained-trace-firstcheck.py",
+  "deriver_sha256": "b0901a0fe3949ab06502d643a9b4226e54e25f0b3a7aff249a886faec00c3547",
+  "command": [
+    "python3",
+    "/tmp/x64-install-retained-trace-native-firstcheck.py",
+    "--compile",
+    "AguaLInstallBranchTrace",
+    "AguaLInstallPinFrame",
+    "AguaLInstallStepGoTrace"
+  ],
+  "prior_checkpoint": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/x64/checker-install-return-records-checkpoint.json",
+  "prior_checkpoint_sha256": "ffc99a8c0bb5aca719b3eb3c612787429650379f4c4e065635ecbac42c13b6ec",
+  "prior_saved_commit": "cf294b2de584fc415851cc1221573d1d1064b0f5",
+  "resource_guards": {
+    "seconds": 45,
+    "rss_kib": 524288,
+    "host_actually_free_kib": 2097152,
+    "host_memory_free_percentage": 20,
+    "sampling_seconds": 0.05
+  },
+  "prelaunch_actual_free_kib": 2621440,
+  "additional_imports": 0,
+  "scope": "Retain the exact original install_step_go reset call, physical tag/name loads, pin calls, boolean branch and corresponding CI/VG kind values together with the same selected actual call and physical return records. Derive exact heap preservation of actual pin_in from its closed read-only recursive body; retain reset as a separate actual call with existing DECL/PINS frames. Derive selected capacity from existing checked initialization and actual calls. No arbitrary start heap, kind relation, decoder equality, nested success or supplied PoolSmall is added to the final loaded theorem.",
+  "remaining_obligations": [
+    "Bind iw_reset exactly and prove its selective control-cell/store-read frame; it is not an arbitrary whole-memory equality.",
+    "Compose genuine name/level/list/expression graph extensions for subsequent interning and actual record denotation; do not assume old decoders unchanged across allocations.",
+    "Integrate actual install_step and whole installation fold with sufficient fuel and bounds.",
+    "Complete compiler/ABI/ISA/native artifact correspondence and final recursive audit."
+  ],
+  "full_port_complete": false
+}

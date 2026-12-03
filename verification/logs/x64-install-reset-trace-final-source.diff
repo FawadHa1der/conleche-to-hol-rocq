@@ -1,0 +1,68 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-retained-trace-source/AguaLInstallBranchTrace.v
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLInstallBranchTrace.v
+@@ -77,8 +77,8 @@
+ Proof.
+  intro Trace;destruct Trace;try(split;reflexivity).
+  all:match goal with
+- |Call:invoke p(exec p fuel)pinName ?arguments s=Ok(?values,?called)|-_=>
+-  pose proof(@invoke_locals p(exec p fuel)pinName arguments s values called Call)as Locals
++ |Call:invoke ?program(exec ?program ?budget)?pin ?arguments ?entry=Ok(?values,?called)|-_=>
++  pose proof(@invoke_locals program(exec program budget)pin arguments entry values called Call)as Locals
+  end.
+  all:split;cbn[setLocs setLoc locals hd tl Nat.eqb];rewrite Locals;reflexivity.
+ Qed.
+@@ -88,8 +88,8 @@
+ Proof.
+  intros Trace Small;destruct Trace;try exact Small.
+  all:match goal with
+- |Call:invoke p(exec p fuel)pinName ?arguments s=Ok(?values,?called)|-_=>
+-  exact(call_pool p fuel pinName arguments s values called Call Small)
++ |Call:invoke ?program(exec ?program ?budget)?pin ?arguments ?entry=Ok(?values,?called)|-_=>
++  exact(call_pool program budget pin arguments entry values called Call Small)
+  end.
+ Qed.
+ End AguaLInstallBranchTrace.
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-retained-trace-source/AguaLInstallPinFrame.v
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLInstallPinFrame.v
+@@ -37,8 +37,8 @@
+ Proof.
+  intro Trace;destruct Trace;try reflexivity.
+  all:match goal with
+- |Call:invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)"pin_in" ?arguments s=Ok(?values,?called)|-_=>
+-  pose proof(concrete fuel arguments s values called Call)as Same;
++ |Call:invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram ?budget)"pin_in" ?arguments ?entry=Ok(?values,?called)|-_=>
++  pose proof(concrete budget arguments entry values called Call)as Same;
+   rewrite Same;reflexivity
+  end.
+ Qed.
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-reset-graph-source/AguaLIwReset.v
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLIwReset.v
+@@ -26,7 +26,7 @@
+  cbn[iwResetBody step evalE bind heap]in Body.
+  destruct(bound(W 200)(words(heap s)(tier0 1)))eqn:Bound;[|discriminate].
+  injection Body as Signal Last;subst signal last.
+- cbn[retVal]in Values;rewrite Final;exact(conj Values(conj eq_refl Bound)).
++ cbn[retVal]in Values;rewrite Final;split;[exact Values|split;reflexivity].
+ Qed.
+ Theorem complete p fuel name s:
+  lookup p name=Some exactIwReset->bound(W 200)(words(heap s)(tier0 1))=true->
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-reset-graph-source/AguaLIwResetGraph.v
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLIwResetGraph.v
+@@ -55,7 +55,7 @@
+  NameLevelState names levels m->NameLevelState names levels(iwResetMemory m).
+ Proof.
+  intro Before;apply(name_level_state_read_frame names levels m(iwResetMemory m)).
+- - apply constructor_reads.
++ - intro c;apply constructor_reads.
+  - apply arrays;discriminate.
+  - apply arrays;discriminate.
+  - intro t;apply arrays;intro Same;apply(f_equal arr)in Same;discriminate.
+@@ -98,7 +98,7 @@
+ Theorem expression_graph graph m:ExprObserved graph m->ExprObserved graph(iwResetMemory m).
+ Proof.
+  intro Before;apply(expr_observed_read_frame graph m(iwResetMemory m));
+- [apply constructor_reads|apply pool|exact Before].
++ [intro c;apply constructor_reads|apply pool|exact Before].
+ Qed.
+ Theorem name_decoder graph m fuel handle:NameStores graph m->
+  denoteMemorySyntaxName(iwResetMemory m)fuel handle=denoteMemorySyntaxName m fuel handle.
