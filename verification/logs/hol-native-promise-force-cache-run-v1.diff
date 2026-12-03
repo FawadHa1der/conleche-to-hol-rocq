@@ -1,0 +1,44 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-source3gib-run-v1.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-cache-run-v1.py
+@@ -11,7 +11,7 @@
+  with Path(p).open('x')as f:json.dump(d,f,indent=2);f.write('\n')
+ def pin(p):return dict(path=str(p),sha256=sha(p))
+ ap=argparse.ArgumentParser();ap.add_argument('--recipe-sha256',required=True);ap.add_argument('--run-reviewed',action='store_true');args=ap.parse_args()
+-P=L/'hol-native-promise-force-source3gib-recipe-v1.json';assert sha(P)==args.recipe_sha256;recipe=load(P)
++P=L/'hol-native-promise-force-cache-recipe-v1.json';assert sha(P)==args.recipe_sha256;recipe=load(P)
+ assert sha(__file__)==recipe['orchestrator']['sha256']
+ V=Path(recipe['validator']['path']);assert sha(V)==recipe['validator']['sha256'];spec=importlib.util.spec_from_file_location('recipe_validator',V);v=importlib.util.module_from_spec(spec);spec.loader.exec_module(v)
+ assert args.run_reviewed,'execution requires explicit root-reviewed recipe grant'
+@@ -55,7 +55,7 @@
+      f=raw.parent/name
+      if f.exists():
+       assert stat.S_ISREG(f.lstat().st_mode)
+-      dest=L/('hol-native-promise-force-proof-attempt5-'+name)
++      dest=L/('hol-native-promise-force-cache-proof-attempt1-'+name)
+       with dest.open('xb')as out:out.write(f.read_bytes())
+       result['archived_raw_files'].append(dict(path=str(dest),sha256=sha(dest),original=str(f)))
+   else:result['raw_checkpoint_absent']=True
+@@ -105,17 +105,17 @@
+  boundary=subprocess.run([sys.executable,actual['overrides']['queue_boundary_verifier']],capture_output=True,text=True,timeout=180)
+  put(recipe['preproof_boundary'],dict(exit_code=boundary.returncode,stdout=boundary.stdout,stderr=boundary.stderr))
+  assert boundary.returncode==0,(boundary.stdout,boundary.stderr)
+- b=json.loads(boundary.stdout);assert b['baseline_units']==433 and b['source_axioms']==3 and b['native_count']==15 and b['linux_terminal_count']==48
+- assert b['preservation_report_sha256']=='ef41579fff4ec662fc76474fcc9faa887df50fb8c3d718c84d7f552d348468ff'
+- put(recipe['materialization_report'],dict(status='measured_source_controls_ABI_before_one_abandoned_direct_proof',source_receipt=pin(sr),controls_receipt=pin(cr),generated_proof_proposal=pin(recipe['future_proof_proposal']),controls_review=pin(recipe['controls_artifact_review']),proof_limits=actual['limits'],no_proof_run_yet=True))
++ b=json.loads(boundary.stdout);assert b['baseline_units']==437 and b['source_axioms']==3 and b['native_count']==16 and b['linux_terminal_count']==48
++ assert b['preservation_report_sha256']=='0ad5cd9cf3ddb186ce5942c05f38e2a9391ba2df2b249e3bec8c11b8d0ceea8e'
++ put(recipe['materialization_report'],dict(status='measured_source_controls_ABI_before_one_cache_retention_proof',source_receipt=pin(sr),controls_receipt=pin(cr),generated_proof_proposal=pin(recipe['future_proof_proposal']),controls_review=pin(recipe['controls_artifact_review']),proof_limits=actual['limits'],no_proof_run_yet=True))
+  pr,pw=run_helper(stages[2],[sys.executable,actual['runner'],'--proposal-sha256',sha(recipe['future_proof_proposal']),'--run-reviewed'])
+  result['stages'].append(dict(name='proof',receipt=pin(pr),wrapper=pin(pw)))
+- proof=load(pr);assert proof['status']=='native_promise_force_proof_ready_pending_independent_review'and proof['child_actual_exit_verified']and proof['new_parent_retained']and proof['closed_exports']==11 and proof['source_axioms']==3
+- result.update(status='one_force_proof_returned_success_pending_independent_endpoint_review',new_parent_identity=proof['new_parent_identity'],independent_acceptance_not_performed=True)
++ proof=load(pr);assert proof['status']=='native_promise_force_cache_proof_ready_pending_independent_review'and proof['child_actual_exit_verified']and proof['new_parent_retained']and proof['closed_exports']==3 and proof['source_axioms']==3
++ result.update(status='one_cache3_proof_returned_success_pending_independent_endpoint_review',new_parent_identity=proof['new_parent_identity'],independent_acceptance_not_performed=True)
+ except BaseException:result.update(status='recipe_stopped_no_retry',exception=traceback.format_exc())
+ finally:
+  closing=True
+  result['stage_evidence']=[dict(name=x['name'],wrapper=pin(x['wrapper'])if Path(x['wrapper']).exists()else None,receipt=pin(x['receipt'])if Path(x['receipt']).exists()else None)for x in recipe['stages']]
+  put(recipe['result'],result)
+ print(json.dumps(dict(status=result['status'],result=recipe['result'],sha256=sha(recipe['result']))),flush=True)
+-raise SystemExit(0 if result['status']=='one_force_proof_returned_success_pending_independent_endpoint_review'else 1)
++raise SystemExit(0 if result['status']=='one_cache3_proof_returned_success_pending_independent_endpoint_review'else 1)

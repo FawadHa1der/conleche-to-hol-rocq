@@ -1,0 +1,87 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-source3gib-build-v1.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-cache-build-v1.py
+@@ -9,7 +9,7 @@
+  return h.hexdigest()
+ ap=argparse.ArgumentParser();ap.add_argument('--proposal-sha256',required=True)
+ ap.add_argument('--build-reviewed',action='store_true');a=ap.parse_args()
+-proposal=L/'hol-native-promise-force-source3gib-build-proposal-v1.json'
++proposal=L/'hol-native-promise-force-cache-build-proposal-v1.json'
+ assert sha(proposal)==a.proposal_sha256
+ q=json.loads(proposal.read_text());assert sha(__file__)==q['builder_sha256']
+ base=Path(q['base_proposal']['path']);assert base==L/'hol-native-promise-protocol-build-proposal-v4.json'
+@@ -28,16 +28,27 @@
+ assert sha(q['protocol_root_endpoint']['path'])==q['protocol_root_endpoint']['sha256']
+ endpoint=json.loads(Path(q['protocol_root_endpoint']['path']).read_text())
+ assert endpoint['checkpoint_sha256']==q['protocol_proof_receipt']['sha256']and endpoint['baseline_units']==433
+-assert q['selected_parent_identity']==proof['new_parent_identity']and q['selected_baseline_units']==proof['new_baseline_units']and len(q['selected_baseline_units'])==433
+-assert q['forbidden_required_initialized_globals']==d['forbidden_required_initialized_globals']+['Native_promise_protocol_server']
++assert sha(q['force_source_receipt']['path'])==q['force_source_receipt']['sha256']
++forceprovider=json.loads(Path(q['force_source_receipt']['path']).read_text())['new_source_outputs'][0]
++assert forceprovider['unit']=='Source_actual_promise_force'
++for key in ['source','cmo','cmi']:assert sha(forceprovider[key])==forceprovider[key+'_sha256']
++assert sha(q['force_proof_receipt']['path'])==q['force_proof_receipt']['sha256']
++forceproof=json.loads(Path(q['force_proof_receipt']['path']).read_text())
++assert forceproof['new_parent_retained']and forceproof['child_actual_exit_verified']and forceproof['closed_exports']==11 and forceproof['source_axioms']==3
++assert sha(q['force_root_endpoint']['path'])==q['force_root_endpoint']['sha256']
++forceendpoint=json.loads(Path(q['force_root_endpoint']['path']).read_text())
++assert forceendpoint['checkpoint_sha256']==q['force_proof_receipt']['sha256']and forceendpoint['baseline_units']==437
++assert q['selected_parent_identity']==forceproof['new_parent_identity']and q['selected_baseline_units']==forceproof['new_baseline_units']and len(q['selected_baseline_units'])==437
++assert q['forbidden_required_initialized_globals']==d['forbidden_required_initialized_globals']+['Native_promise_protocol_server','Native_promise_force_server']
+ available=sorted(set(q['selected_baseline_units'])-set(q['forbidden_required_initialized_globals']))
+ item=dict(d['new_sources'][0]);old_directory=d['build_directory']
+-item.update(unit='Source_actual_promise_force',source=q['source']['path'],source_sha256=q['source']['sha256'],compiled_name='source_actual_promise_force.ml',available_globals=available)
+-command=[arg.replace(old_directory,q['build_directory']).replace('source_actual_promise_protocol.ml','source_actual_promise_force.ml').replace('source_actual_promise_protocol.cmo','source_actual_promise_force.cmo')for arg in item['command']]
+-item['command']=command[:1]+['-I',str(Path(provider['cmi']).parent)]+command[1:]
+-assert item['command']==q['command']and q['available_globals']==available and len(available)==420
++item.update(unit='Source_actual_promise_force_cache',source=q['source']['path'],source_sha256=q['source']['sha256'],compiled_name='source_actual_promise_force_cache.ml',available_globals=available)
++command=[arg.replace(old_directory,q['build_directory']).replace('source_actual_promise_protocol.ml','source_actual_promise_force_cache.ml').replace('source_actual_promise_protocol.cmo','source_actual_promise_force_cache.cmo')for arg in item['command']]
++item['command']=command[:1]+['-I',str(Path(forceprovider['cmi']).parent),'-I',str(Path(provider['cmi']).parent)]+command[1:]
++assert item['command']==q['command']and q['available_globals']==available and len(available)==423
+ d['new_sources']=[item];d['build_directory']=q['build_directory'];d['parent_identity']=q['selected_parent_identity']
+ d['expected_interface_crcs'][provider['unit']]=provider['self_crc']
++d['expected_interface_crcs'][forceprovider['unit']]=forceprovider['self_crc']
+ d['forbidden_required_initialized_globals']=q['forbidden_required_initialized_globals']
+ d['current_boundary_verifier']=q['current_boundary']['reviewer']['path'];d['current_boundary_verifier_sha256']=q['current_boundary']['reviewer']['sha256']
+ for path,h in q['additional_pins'].items():
+@@ -67,16 +78,16 @@
+     assert group(os.getpgrp()),'monitor visibility absent'
+     return h
+ 
+-# Exact reviewed ten-failure/one-success suffix and15-native/48-terminal preservation, before admission.
++# Exact reviewed ten-failure/one-success protocol plus four-failure/one-success force suffix and16-native/48-terminal preservation, before admission.
+ boundary_dir=Path(tempfile.mkdtemp(prefix='conleche-promise-force-compile-boundary-'))
+ boundary_report=boundary_dir/'readback.json';boundary_log=boundary_dir/'stdoutstderr.log'
+ boundary_run=subprocess.run([d['python'],d['current_boundary_verifier'],'--output',str(boundary_report)],capture_output=True,text=True,timeout=60)
+ boundary_log.write_text(boundary_run.stdout+boundary_run.stderr)
+ assert boundary_run.returncode==0,(boundary_run.returncode,str(boundary_log))
+ assert sha(boundary_report)==q['current_boundary']['expected_report']['sha256']
+-boundary=json.loads(boundary_report.read_text());assert boundary['native_count']==15 and boundary['linux_terminal_count']==48
++boundary=json.loads(boundary_report.read_text());assert boundary['native_count']==16 and boundary['linux_terminal_count']==48
+ assert len(boundary['complete_failed_request_chain'])==10 and boundary['no_unreviewed_trailing_log']
+-assert any(x['identity']==d['parent_identity']and x['baseline_units']==433 for x in boundary['native_parents'])
++assert any(x['identity']==d['parent_identity']and x['baseline_units']==437 for x in boundary['native_parents'])
+ initial=preflight()
+ if not a.build_reviewed:
+     print(json.dumps(dict(status='verified_no_compile_link_or_proof',host=initial,
+@@ -178,7 +189,7 @@
+     return reader.unit(reader.Decoder(raw[offset:]).decode())
+ report=dict(status='not_passed',proposal_sha256=a.proposal_sha256,
+     kernel_or_session_not_executed=True,old_foundation_proofs_not_recompiled=True,
+-    native_live_retained=15,linux_terminal_historical=48,linux_liveness_or_restoration_claim=False,
++    native_live_retained=16,linux_terminal_historical=48,linux_liveness_or_restoration_claim=False,
+     failed_boundary_readback=str(boundary_report),failed_boundary_readback_sha256=sha(boundary_report),commands=[],new_source_outputs=[])
+ try:
+     expected=dict(d['expected_interface_crcs'])
+@@ -206,10 +217,10 @@
+             imports=imports,descriptor=desc))
+     for p,h in d['pinned_files'].items():assert sha(p)==h,('changed input',p)
+     for item in d['new_sources']:assert sha(B/item['compiled_name'])==item['source_sha256']
+-    report.update(status='native_promise_force_source_built_not_executed',
++    report.update(status='native_promise_force_cache_source_built_not_executed',
+         artifacts={str(p):sha(p)for p in B.rglob('*')if p.is_file()})
+ except BaseException:report['exception']=traceback.format_exc()
+ out=B/'build-checkpoint.json'
+ with out.open('x')as f:json.dump(report,f,indent=2);f.write('\n')
+ print(json.dumps(dict(status=report['status'],checkpoint=str(out),sha256=sha(out))),flush=True)
+-raise SystemExit(0 if report['status']=='native_promise_force_source_built_not_executed' else 1)
++raise SystemExit(0 if report['status']=='native_promise_force_cache_source_built_not_executed' else 1)

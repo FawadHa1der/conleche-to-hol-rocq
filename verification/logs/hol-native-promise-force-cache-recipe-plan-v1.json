@@ -1,0 +1,877 @@
+{
+  "status": "source_only_cache3_recipe_assets_unlaunched_validator_pending",
+  "source_proposal": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-cache-build-proposal-v1.json",
+    "sha256": "320f0bd2913bc5ecd9804a5453d0c64f815e8c75c0ae3a5dd227dc93dc13f9e3"
+  },
+  "source_builder_delta": {
+    "template": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-source3gib-build-v1.py",
+      "sha256": "2d1bdfb38cd1da8a3ac7b616e6ce2cd6002401163b84c6496f2e59726cf3068b"
+    },
+    "current": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-cache-build-v1.py",
+      "sha256": "ad6127433d19d67c91d05ef312338bc05ad920d14e344e0ce28bcb2305f4db2f"
+    },
+    "diff": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-cache-build-v1.diff",
+      "sha256": "f73202daecd9559c166e07eaf031f6b343868d6b09169369a005eeacf56266e7"
+    },
+    "replacements": [
+      {
+        "before": "hol-native-promise-force-source3gib-build-proposal-v1.json",
+        "after": "hol-native-promise-force-cache-build-proposal-v1.json"
+      },
+      {
+        "before": "Source_actual_promise_force",
+        "after": "Source_actual_promise_force_cache"
+      },
+      {
+        "before": "source_actual_promise_force.ml",
+        "after": "source_actual_promise_force_cache.ml"
+      },
+      {
+        "before": "source_actual_promise_force.cmo",
+        "after": "source_actual_promise_force_cache.cmo"
+      },
+      {
+        "before": "native_promise_force_source",
+        "after": "native_promise_force_cache_source"
+      },
+      {
+        "before": "assert q['selected_parent_identity']==proof['new_parent_identity']and q['selected_baseline_units']==proof['new_baseline_units']and len(q['selected_baseline_units'])==433",
+        "after": "assert sha(q['force_source_receipt']['path'])==q['force_source_receipt']['sha256']\nforceprovider=json.loads(Path(q['force_source_receipt']['path']).read_text())['new_source_outputs'][0]\nassert forceprovider['unit']=='Source_actual_promise_force'\nfor key in ['source','cmo','cmi']:assert sha(forceprovider[key])==forceprovider[key+'_sha256']\nassert sha(q['force_proof_receipt']['path'])==q['force_proof_receipt']['sha256']\nforceproof=json.loads(Path(q['force_proof_receipt']['path']).read_text())\nassert forceproof['new_parent_retained']and forceproof['child_actual_exit_verified']and forceproof['closed_exports']==11 and forceproof['source_axioms']==3\nassert sha(q['force_root_endpoint']['path'])==q['force_root_endpoint']['sha256']\nforceendpoint=json.loads(Path(q['force_root_endpoint']['path']).read_text())\nassert forceendpoint['checkpoint_sha256']==q['force_proof_receipt']['sha256']and forceendpoint['baseline_units']==437\nassert q['selected_parent_identity']==forceproof['new_parent_identity']and q['selected_baseline_units']==forceproof['new_baseline_units']and len(q['selected_baseline_units'])==437"
+      },
+      {
+        "before": "+['Native_promise_protocol_server']",
+        "after": "+['Native_promise_protocol_server','Native_promise_force_server']"
+      },
+      {
+        "before": "['-I',str(Path(provider['cmi']).parent)]",
+        "after": "['-I',str(Path(forceprovider['cmi']).parent),'-I',str(Path(provider['cmi']).parent)]"
+      },
+      {
+        "before": "len(available)==420",
+        "after": "len(available)==423"
+      },
+      {
+        "before": "d['expected_interface_crcs'][provider['unit']]=provider['self_crc']",
+        "after": "d['expected_interface_crcs'][provider['unit']]=provider['self_crc']\nd['expected_interface_crcs'][forceprovider['unit']]=forceprovider['self_crc']"
+      },
+      {
+        "before": "boundary['native_count']==15",
+        "after": "boundary['native_count']==16"
+      },
+      {
+        "before": "x['baseline_units']==433",
+        "after": "x['baseline_units']==437"
+      },
+      {
+        "before": "native_live_retained=15",
+        "after": "native_live_retained=16"
+      },
+      {
+        "before": "ten-failure/one-success suffix and15-native",
+        "after": "ten-failure/one-success protocol plus four-failure/one-success force suffix and16-native"
+      }
+    ]
+  },
+  "controls_template": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-cache-controls-template-v1.json",
+    "sha256": "a3b78f432c1b20d8135a1b0114466de94846cd0b7bbca123f74021a1beffb557"
+  },
+  "proof_template": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-cache-proof-template-v1.json",
+    "sha256": "2406e1264772a1b129f65eb904955ca90bd1f7ce495cc3a59599e148235d1244"
+  },
+  "control_sources": [
+    {
+      "template": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-admission-v5.ml",
+        "sha256": "30a5ab8364540f3b31f930219a6f135edc37a1ee58b21a4b1a00124cb4394f9a"
+      },
+      "current": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-cache-admission-v1.ml",
+        "sha256": "910d15c1c1370926f9f6588acad181ff5ee62cacf1f77d9b1d485466da85d056"
+      },
+      "diff": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-cache-admission-v1.diff",
+        "sha256": "d4100b832ad77e532eff3eee56790f58677001de0c521a16f975fad33eb4f4ce"
+      },
+      "replacements": [
+        {
+          "before": "NATIVE PROMISE FORCE",
+          "after": "NATIVE PROMISE FORCE CACHE"
+        },
+        {
+          "before": "36025",
+          "after": "71438"
+        },
+        {
+          "before": "480e69d96be5f3fe5110a9586a80484e4b2e65935d1d0e72",
+          "after": "afbbeb0d818fa6e16d287e3d0784e4e5391673ccee247291"
+        },
+        {
+          "before": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/promise-force-request-v5",
+          "after": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/promise-force-cache-request-v1"
+        }
+      ]
+    },
+    {
+      "template": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-export-audit-v5.ml",
+        "sha256": "d740760a3a2bcbcb912a3d442512006b98c1e6c27daaab0d1daf67a7481e71f2"
+      },
+      "current": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-cache-export-audit-v1.ml",
+        "sha256": "f9f53afd0afece34d493305052153325e6e2098d154f252e5adec6792615c67f"
+      },
+      "diff": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-cache-export-audit-v1.diff",
+        "sha256": "d9f989e5af21daebd8c6fa45838677a1d8751c3abe6de8560e2f1bfb8d0127be"
+      },
+      "replacements": [
+        {
+          "before": "native_promise_force_",
+          "after": "native_promise_force_cache_"
+        },
+        {
+          "before": "Source_actual_promise_force.",
+          "after": "Source_actual_promise_force_cache."
+        },
+        {
+          "before": "source_actual_promise_force_theorems",
+          "after": "source_actual_promise_force_cache_theorems"
+        },
+        {
+          "before": "NATIVE PROMISE FORCE",
+          "after": "NATIVE PROMISE FORCE CACHE"
+        },
+        {
+          "before": "let native_promise_force_cache_expected = [\n  (\"Source_actual_promise_force_cache.SOURCE_FORCE_INITIAL_GOOD\", \"source_forceGood source_forceInitial\");\n  (\"Source_actual_promise_force_cache.SOURCE_FORCE_PROMISE_READ_STEP\", \"!pc before after k value.source_promiseGood before /\\\\ source_promiseStep pc before after /\\\\\\n   source_promiseRead before k=SOME value ==> source_promiseRead after k=SOME value\");\n  (\"Source_actual_promise_force_cache.SOURCE_FORCE_STEP_GOOD\", \"!n sync command s out.source_forceGood s /\\\\ source_forceStep n sync command s out ==>\\n   source_forceGood out\");\n  (\"Source_actual_promise_force_cache.SOURCE_FORCE_STEP_READ_STABLE\", \"!n sync command s out k value.source_forceGood s /\\\\ source_forceStep n sync command s out /\\\\\\n   source_promiseRead(source_forcePromises s)k=SOME value ==>\\n   source_promiseRead(source_forcePromises out)k=SOME value\");\n  (\"Source_actual_promise_force_cache.SOURCE_FORCE_RUN_GOOD\", \"!commands n sync s out.source_forceGood s /\\\\ source_forceRun n sync commands s out ==>\\n   source_forceGood out /\\\\\\n   (!k value.source_promiseRead(source_forcePromises s)k=SOME value ==>\\n    source_promiseRead(source_forcePromises out)k=SOME value)\");\n  (\"Source_actual_promise_force_cache.SOURCE_FORCE_RETURN_READ\", \"!n sync s out actor k value.source_forceGood s /\\\\\\n   source_forceStep n sync(SourceForceReturned actor k value)s out ==>\\n   source_promiseRead(source_forcePromises s)k=SOME value\");\n  (\"Source_actual_promise_force_cache.SOURCE_FORCE_RETURN_FINAL\", \"!n sync s mid out actor k value rest.source_forceGood s /\\\\ k<n /\\\\\\n   source_forceStep n sync(SourceForceReturned actor k value)s mid /\\\\\\n   source_forceRun n sync rest mid out ==>\\n   EL k(source_promiseSnapshot n(source_forcePromises out))=value\");\n  (\"Source_actual_promise_force_cache.SOURCE_FORCE_RETURN_TRACE\", \"!prefix n sync mid actor k value rest out.\\n   source_forceRun n sync prefix source_forceInitial mid /\\\\ k<n /\\\\\\n   source_forceRun n sync(CONS(SourceForceReturned actor k value)rest)mid out ==>\\n   EL k(source_promiseSnapshot n(source_forcePromises out))=value\");\n  (\"Source_actual_promise_force_cache.SOURCE_FORCE_UNRESOLVED_NO_GET\", \"!n sync s out actor k value.source_promiseCells(source_forcePromises s)k=NONE ==>\\n   ~source_forceStep n sync(SourceForceGet actor k value)s out\");\n  (\"Source_actual_promise_force_cache.SOURCE_FORCE_ABANDONED_GET\", \"!n sync s actor k.source_forceThreads s actor=SourceForceOwnerWait k /\\\\\\n   source_promiseCells(source_forcePromises s)k=SOME NONE ==>\\n   source_forceStep n sync(SourceForceGet actor k([],[]))s\\n    (source_forceUpdate s actor(SourceForceMark k([],[])))\");\n  (\"Source_actual_promise_force_cache.SOURCE_FORCE_RUN_APPEND\", \"!xs ys n sync s out.source_forceRun n sync(APPEND xs ys)s out <=>\\n   ?mid.source_forceRun n sync xs s mid /\\\\ source_forceRun n sync ys mid out\");\n]",
+          "after": "let native_promise_force_cache_expected = [\n  (\"Source_actual_promise_force_cache.SOURCE_FORCE_STEP_CACHE_RETAINS\", \"!n sync command s out k value.\\n source_forceStep n sync command s out /\\\\ source_forceCache s k=SOME value ==>\\n source_forceCache out k=SOME value\");\n  (\"Source_actual_promise_force_cache.SOURCE_FORCE_RUN_CACHE_RETAINS\", \"!commands n sync s out k value.\\n source_forceRun n sync commands s out /\\\\ source_forceCache s k=SOME value ==>\\n source_forceCache out k=SOME value\");\n  (\"Source_actual_promise_force_cache.SOURCE_FORCE_CACHE_TRACE_FINAL\", \"!prefix n sync before k value rest final.\\n source_forceRun n sync prefix source_forceInitial before /\\\\\\n source_forceCache before k=SOME value /\\\\ k<n /\\\\\\n source_forceRun n sync rest before final ==>\\n source_forceCache final k=SOME value /\\\\\\n EL k(source_promiseSnapshot n(source_forcePromises final))=value\");\n]"
+        },
+        {
+          "before": "exports <> 11",
+          "after": "exports <> 3"
+        },
+        {
+          "before": "String.compare names) <> 11",
+          "after": "String.compare names) <> 3"
+        },
+        {
+          "before": "closed_exports=11",
+          "after": "closed_exports=3"
+        }
+      ]
+    },
+    {
+      "template": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-server-v5.ml",
+        "sha256": "a2ffd72c57c1622856fa59860198f1ba56a6b63607584c434e2618bc0431cc16"
+      },
+      "current": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-cache-server-v1.ml",
+        "sha256": "9b29677688bcc80b46f1f198d133d8862c29a242f9c398fb6f811ac223d2ba83"
+      },
+      "diff": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-cache-server-v1.diff",
+        "sha256": "f35f0ac51fa6f3640cddfcfb0ebfd0ad578b37c02b8da014bf1cc99b8335befd"
+      },
+      "replacements": [
+        {
+          "before": "NATIVE PROMISE FORCE",
+          "after": "NATIVE PROMISE FORCE CACHE"
+        },
+        {
+          "before": "480e69d96be5f3fe5110a9586a80484e4b2e65935d1d0e72",
+          "after": "afbbeb0d818fa6e16d287e3d0784e4e5391673ccee247291"
+        },
+        {
+          "before": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/promise-force-session-v5",
+          "after": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/promise-force-cache-session-v1"
+        }
+      ]
+    }
+  ],
+  "controls_builder_delta": {
+    "template": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-controls-build-v5.py",
+      "sha256": "4218b5f39d3043aa1ad892ff3089c0cac16f5df02712b1a2c7f832808375f373"
+    },
+    "current": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-cache-controls-build-v1.py",
+      "sha256": "a96a153827d1890ccfec0ede831013eef029af90eadfeb24bb23f5b2040382a7"
+    },
+    "diff": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-cache-controls-build-v1.diff",
+      "sha256": "fbe351a99d3eeaa72ec204bda674f9d81a3e1772db5e36763087dde98e583a82"
+    },
+    "replacements": [
+      {
+        "before": "hol-native-promise-force-controls-build-proposal-v5.json",
+        "after": "hol-native-promise-force-cache-controls-build-proposal-v1.json"
+      },
+      {
+        "before": "native_promise_force_source",
+        "after": "native_promise_force_cache_source"
+      },
+      {
+        "before": "replace('promise_protocol','promise_force')",
+        "after": "replace('promise_protocol','promise_force_cache')"
+      },
+      {
+        "before": "replace('native_promise_protocol_','native_promise_force_')",
+        "after": "replace('native_promise_protocol_','native_promise_force_cache_')"
+      },
+      {
+        "before": "['-I',q['accepted_protocol_directory']]",
+        "after": "['-I',q['accepted_force_directory'],'-I',q['accepted_protocol_directory']]"
+      },
+      {
+        "before": "d['expected_interface_crcs']['Source_actual_promise_protocol']=q['accepted_protocol_self_crc']",
+        "after": "d['expected_interface_crcs']['Source_actual_promise_protocol']=q['accepted_protocol_self_crc']\nd['expected_interface_crcs']['Source_actual_promise_force']=q['accepted_force_self_crc']"
+      },
+      {
+        "before": "preservation_readback['native_count']==15",
+        "after": "preservation_readback['native_count']==16"
+      },
+      {
+        "before": "native_live_retained=15",
+        "after": "native_live_retained=16"
+      },
+      {
+        "before": "native_promise_force_controls",
+        "after": "native_promise_force_cache_controls"
+      },
+      {
+        "before": "exact15 native",
+        "after": "exact16 native"
+      }
+    ]
+  },
+  "proof_runner_delta": {
+    "template": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-proof-v5.py",
+      "sha256": "edcad43fa4205c991c96dd66a1d27837ee3fd6a4bc002c902721b292ef5c11be"
+    },
+    "current": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-cache-proof-v1.py",
+      "sha256": "bb3731009967c264a70698091f3b2908e99e1c98801cba25122236a7ec581f04"
+    },
+    "diff": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-cache-proof-v1.diff",
+      "sha256": "8d09b11ca1332ec8633a7dcd9d57f5aae14fb943a00a80a3f2a8ea65b544e646"
+    },
+    "replacements": [
+      {
+        "before": "hol-native-promise-force-proof-proposal-v5.json",
+        "after": "hol-native-promise-force-cache-proof-proposal-v1.json"
+      },
+      {
+        "before": "Review-gated11 fresh promise-force theorem",
+        "after": "Review-gated3 fresh promise-force cache theorem"
+      },
+      {
+        "before": "boundary['native_count']==15",
+        "after": "boundary['native_count']==16"
+      },
+      {
+        "before": "native15_preserved=True",
+        "after": "native16_preserved=True"
+      },
+      {
+        "before": "NATIVE PROMISE FORCE",
+        "after": "NATIVE PROMISE FORCE CACHE"
+      },
+      {
+        "before": "NATIVE PROMISE PROTOCOL",
+        "after": "NATIVE PROMISE FORCE"
+      },
+      {
+        "before": "native_promise_force_proof",
+        "after": "native_promise_force_cache_proof"
+      },
+      {
+        "before": "closed_exports=11",
+        "after": "closed_exports=3"
+      }
+    ]
+  },
+  "native_boundary": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-cache-native-boundary-v1.py",
+    "sha256": "a93387a7e5f714370164f15fee9e71b7f11bcacc1e6e5f6c6d4ea6914d77e8d6"
+  },
+  "native_boundary_delta": {
+    "template": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-native-boundary-v5.py",
+      "sha256": "e55003548ee3853e03321c1904cc4c71caf33dcaffa9aeceb05675b8fb49aa9a"
+    },
+    "current": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-cache-native-boundary-v1.py",
+      "sha256": "a93387a7e5f714370164f15fee9e71b7f11bcacc1e6e5f6c6d4ea6914d77e8d6"
+    },
+    "diff": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-cache-native-boundary-v1.diff",
+      "sha256": "d45d8811fdd27d025f0b962d6dc1355e2d7fa446fa68996514b5ca8185174bba"
+    },
+    "replacements": [
+      {
+        "before": "accepted protocol433/current15",
+        "after": "accepted force437/current16"
+      },
+      {
+        "before": "hol-native-promise-protocol-after-force-failure4-idle-v1.py",
+        "after": "hol-native-promise-force-idle-v1.py"
+      },
+      {
+        "before": "146a855821b744299dc50711798ba897482f837cad6c46676da65defd1583c8f",
+        "after": "fa996c2f44490c1acc95c20bcda96b0207bcba15fc0ad9345112762de1217cc0"
+      },
+      {
+        "before": "hol-native-parent-preservation-after-force-failure4-review-v1.py",
+        "after": "hol-native-promise-force-retained-parents-review-v1.py"
+      },
+      {
+        "before": "59e6af730f68a8a7e10cd87d7b7e3ed6c0fd8e6f0ecb5f72dd7cd9563e50e8b4",
+        "after": "7c284734c414e7c95d8babf87f1d20e8cc7219591baa9fbf4e50289d7d241c86"
+      },
+      {
+        "before": "ef41579fff4ec662fc76474fcc9faa887df50fb8c3d718c84d7f552d348468ff",
+        "after": "0ad5cd9cf3ddb186ce5942c05f38e2a9391ba2df2b249e3bec8c11b8d0ceea8e"
+      },
+      {
+        "before": "current15",
+        "after": "current16"
+      },
+      {
+        "before": "d['native_count']==15",
+        "after": "d['native_count']==16"
+      },
+      {
+        "before": "['pid']==36025",
+        "after": "['pid']==71438"
+      },
+      {
+        "before": "['baseline_units']==433",
+        "after": "['baseline_units']==437"
+      },
+      {
+        "before": "accepted_protocol433_current16",
+        "after": "accepted_force437_current16"
+      },
+      {
+        "before": "baseline_units=433",
+        "after": "baseline_units=437"
+      },
+      {
+        "before": "native_count=15",
+        "after": "native_count=16"
+      }
+    ]
+  },
+  "source_plan": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-cache-source-plan-v2.json",
+    "sha256": "ecd25ddcfa8793a1066140996c84aebfcd3375c86d033a7188ec580ae1879d59"
+  },
+  "accepted_force_endpoint": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-root-endpoint-review.json",
+    "sha256": "a2b8562f4c98d285310270227bf84df0b5c22eff47bb1a77abe37f9ece26f246"
+  },
+  "force_source_receipt": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-build-attempt6-checkpoint.json",
+    "sha256": "7c17f20f013d3abcbb3d0f53736ef18a0f65ed82eff642364c44b5e2b80c5c1e"
+  },
+  "force_proof_receipt": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-proof-attempt5-checkpoint.json",
+    "sha256": "91a201105b8a8651e3bbb0bcb8bf775b2ba0fa151357a8a60193eb245d99261c"
+  },
+  "expected_export_names": [
+    "Source_actual_promise_force_cache.SOURCE_FORCE_STEP_CACHE_RETAINS",
+    "Source_actual_promise_force_cache.SOURCE_FORCE_RUN_CACHE_RETAINS",
+    "Source_actual_promise_force_cache.SOURCE_FORCE_CACHE_TRACE_FINAL"
+  ],
+  "literal_conclusions": [
+    {
+      "name": "Source_actual_promise_force_cache.SOURCE_FORCE_STEP_CACHE_RETAINS",
+      "text": "!n sync command s out k value.\n source_forceStep n sync command s out /\\ source_forceCache s k=SOME value ==>\n source_forceCache out k=SOME value",
+      "sha256": "65ce4dc8cdc6924ad8fc2b8c418d1ddb9e94c2249cf2d40dc2de5d167ee58eaa"
+    },
+    {
+      "name": "Source_actual_promise_force_cache.SOURCE_FORCE_RUN_CACHE_RETAINS",
+      "text": "!commands n sync s out k value.\n source_forceRun n sync commands s out /\\ source_forceCache s k=SOME value ==>\n source_forceCache out k=SOME value",
+      "sha256": "45ae818ad780189f621c5d43f1d3ba41be06a09651ca95e0055bced44029df1b"
+    },
+    {
+      "name": "Source_actual_promise_force_cache.SOURCE_FORCE_CACHE_TRACE_FINAL",
+      "text": "!prefix n sync before k value rest final.\n source_forceRun n sync prefix source_forceInitial before /\\\n source_forceCache before k=SOME value /\\ k<n /\\\n source_forceRun n sync rest before final ==>\n source_forceCache final k=SOME value /\\\n EL k(source_promiseSnapshot n(source_forcePromises final))=value",
+      "sha256": "22f708bb92179a3bdbca2f60b364100238f242ab3a63b32c67b58b76036047f7"
+    }
+  ],
+  "new_units": [
+    "Native_promise_force_cache_admission",
+    "Source_actual_promise_force_cache",
+    "Native_promise_force_cache_export_audit",
+    "Native_promise_force_cache_server"
+  ],
+  "expected_baseline_units": [
+    "Big_int_Z",
+    "Bignum",
+    "CamlinternalFormat",
+    "CamlinternalFormatBasics",
+    "CamlinternalLazy",
+    "Checker_foundation",
+    "Con_leche",
+    "Core_audit",
+    "Dynlink",
+    "Dynlink_common",
+    "Dynlink_config",
+    "Dynlink_symtable",
+    "Dynlink_types",
+    "Eq_install",
+    "Graded_context",
+    "Graded_eta",
+    "Graded_kernel",
+    "Hol_fast",
+    "Hol_loader",
+    "Io_grade",
+    "Level_compare",
+    "Level_zeroness",
+    "Nat_install",
+    "Nat_iota",
+    "Nat_plain_rules",
+    "Native_base32_admission",
+    "Native_base32_export_audit",
+    "Native_base32_server",
+    "Native_base64_admission",
+    "Native_base64_export_audit",
+    "Native_base64_server",
+    "Native_checked_parts4_admission",
+    "Native_checked_parts4_export_audit",
+    "Native_checked_parts4_server",
+    "Native_checked_parts56_admission",
+    "Native_checked_parts56_export_audit",
+    "Native_checked_parts56_server",
+    "Native_checker5_admission",
+    "Native_checker5_export_audit",
+    "Native_checker5_server",
+    "Native_core_audit",
+    "Native_foundation_export_audit",
+    "Native_promise_force_admission",
+    "Native_promise_force_cache_admission",
+    "Native_promise_force_cache_export_audit",
+    "Native_promise_force_cache_server",
+    "Native_promise_force_export_audit",
+    "Native_promise_force_server",
+    "Native_promise_protocol_admission",
+    "Native_promise_protocol_export_audit",
+    "Native_promise_protocol_server",
+    "Native_relational11_admission",
+    "Native_relational11_export_audit",
+    "Native_relational11_server",
+    "Native_session_entry",
+    "Native_static32_admission",
+    "Native_static32_export_audit",
+    "Native_static32_server",
+    "Native_static_fourth32_admission",
+    "Native_static_fourth32_export_audit",
+    "Native_static_fourth32_server",
+    "Native_static_next32_admission",
+    "Native_static_next32_export_audit",
+    "Native_static_next32_server",
+    "Native_static_third32_admission",
+    "Native_static_third32_export_audit",
+    "Native_static_third32_server",
+    "Native_table21_admission",
+    "Native_table21_export_audit",
+    "Native_table21_server",
+    "Plain_rule",
+    "Q",
+    "Quot_install",
+    "Quot_lift_reduction",
+    "Quot_rule_graded",
+    "Quot_rule_values",
+    "Quot_spine_values",
+    "Recursor_transfer",
+    "Set_model_access",
+    "Set_model_eq",
+    "Set_model_graphrec",
+    "Set_model_nat",
+    "Set_model_nested_calls",
+    "Set_model_nested_clause",
+    "Set_model_nested_data",
+    "Set_model_nested_depth",
+    "Set_model_nested_kit",
+    "Set_model_nested_rel_calls",
+    "Set_model_nested_rel_depth",
+    "Set_model_nested_rel_induction",
+    "Set_model_nested_rel_kit",
+    "Set_model_nested_rel_step",
+    "Set_model_nested_step",
+    "Set_model_ops",
+    "Set_model_quot",
+    "Set_model_taggedsum",
+    "Set_theory_core",
+    "Set_theory_family",
+    "Set_theory_omega",
+    "Set_theory_quotient",
+    "Set_theory_sigma",
+    "Set_theory_tuple",
+    "Set_theory_types",
+    "Set_theory_universe",
+    "Source_accepted_candidate",
+    "Source_accepted_context",
+    "Source_accepted_former_model",
+    "Source_accepted_lfp",
+    "Source_accepted_parameters",
+    "Source_actual_promise_force",
+    "Source_actual_promise_force_cache",
+    "Source_actual_promise_protocol",
+    "Source_argument",
+    "Source_axiom_install",
+    "Source_axiom_pins",
+    "Source_axiom_stage",
+    "Source_basis_grading",
+    "Source_basis_iota_scope",
+    "Source_basis_model",
+    "Source_basis_scope",
+    "Source_basis_stage",
+    "Source_basis_syntax",
+    "Source_binder",
+    "Source_binding_context",
+    "Source_block_bindings",
+    "Source_block_constructors",
+    "Source_block_crest",
+    "Source_block_decl_scope",
+    "Source_block_formers",
+    "Source_block_iota_install",
+    "Source_block_iota_scopes",
+    "Source_block_metadata",
+    "Source_block_parameter_fit",
+    "Source_block_parts",
+    "Source_block_pass",
+    "Source_block_pass_records",
+    "Source_block_satisfaction",
+    "Source_block_shape",
+    "Source_block_table_invariant",
+    "Source_block_tail",
+    "Source_block_telescope",
+    "Source_bound_variables",
+    "Source_bulk_grading",
+    "Source_bulk_prefix",
+    "Source_bulk_reading",
+    "Source_bulk_syntax",
+    "Source_canon",
+    "Source_canon_info",
+    "Source_canonical_context",
+    "Source_canonical_erasure",
+    "Source_canonical_parameters",
+    "Source_certificate_sound",
+    "Source_certificates",
+    "Source_checked_former",
+    "Source_claims",
+    "Source_class_fields",
+    "Source_class_generate",
+    "Source_class_read",
+    "Source_class_records",
+    "Source_class_targets",
+    "Source_compare_sound",
+    "Source_constants",
+    "Source_context",
+    "Source_crest_apps",
+    "Source_crest_bindings",
+    "Source_crest_opened",
+    "Source_crest_parameters",
+    "Source_ctor_access",
+    "Source_ctor_levels",
+    "Source_ctor_operator",
+    "Source_ctor_output",
+    "Source_ctor_parameter_fit",
+    "Source_ctor_return",
+    "Source_ctor_return_guards",
+    "Source_ctor_sums",
+    "Source_curried_former",
+    "Source_declaration_checks",
+    "Source_declaration_semantics",
+    "Source_defeq",
+    "Source_defeq_body",
+    "Source_delta",
+    "Source_delta_sound",
+    "Source_depth_frames",
+    "Source_depth_gap",
+    "Source_depth_shift",
+    "Source_domain_gaps",
+    "Source_eq_grading",
+    "Source_eq_recursor",
+    "Source_eq_signatures",
+    "Source_equality_execution",
+    "Source_equality_sound",
+    "Source_eta",
+    "Source_fast_head",
+    "Source_fast_point",
+    "Source_field_checked",
+    "Source_field_frames",
+    "Source_field_recovery_checks",
+    "Source_field_sort_runs",
+    "Source_field_sort_semantics",
+    "Source_field_towers",
+    "Source_former_checked",
+    "Source_former_fold",
+    "Source_former_items",
+    "Source_former_lookup",
+    "Source_former_opening",
+    "Source_former_parameters",
+    "Source_former_positions",
+    "Source_former_results",
+    "Source_former_values",
+    "Source_frame",
+    "Source_full",
+    "Source_gap_operations",
+    "Source_guarded_towers",
+    "Source_guarded_types",
+    "Source_hole_annotations",
+    "Source_hole_assignments",
+    "Source_hole_binding_append",
+    "Source_hole_binding_scope",
+    "Source_hole_bindings",
+    "Source_hole_closing",
+    "Source_hole_frames",
+    "Source_hole_satisfaction",
+    "Source_hole_spines",
+    "Source_hole_telescope",
+    "Source_hole_values",
+    "Source_identity_reduction",
+    "Source_identity_syntax",
+    "Source_identity_unwrap",
+    "Source_inductive_stage",
+    "Source_infer_full_sound",
+    "Source_infer_io_sound",
+    "Source_inference",
+    "Source_io",
+    "Source_io_app",
+    "Source_io_let",
+    "Source_io_pi",
+    "Source_iota",
+    "Source_iota_certificates",
+    "Source_iota_facts",
+    "Source_iota_fit",
+    "Source_iota_nat",
+    "Source_judgments",
+    "Source_knot",
+    "Source_knot_prop",
+    "Source_knot_shapes",
+    "Source_knot_sound",
+    "Source_known_variables",
+    "Source_lambda",
+    "Source_large_prop_runs",
+    "Source_lazy_loop_sound",
+    "Source_lazy_projection_sound",
+    "Source_lazy_step_sound",
+    "Source_level_support",
+    "Source_list_inst",
+    "Source_literal_ops",
+    "Source_literal_sound",
+    "Source_literals",
+    "Source_logic_values",
+    "Source_major",
+    "Source_major_sound",
+    "Source_member_context",
+    "Source_member_holes",
+    "Source_member_satisfaction",
+    "Source_named_former",
+    "Source_nat_arithmetic",
+    "Source_nat_context",
+    "Source_nat_equation_typing",
+    "Source_nat_equations",
+    "Source_nat_execution",
+    "Source_nat_fragment",
+    "Source_nat_grading",
+    "Source_nat_growth",
+    "Source_nat_install_facts",
+    "Source_nat_pins",
+    "Source_nat_reduction",
+    "Source_nat_signatures",
+    "Source_nat_structural",
+    "Source_nat_substitution",
+    "Source_nat_term_typing",
+    "Source_native",
+    "Source_native_execution",
+    "Source_native_sound",
+    "Source_native_values",
+    "Source_nest_context",
+    "Source_nest_fields",
+    "Source_nest_frames",
+    "Source_nest_records",
+    "Source_nest_root",
+    "Source_nest_syntax",
+    "Source_nest_walk",
+    "Source_nested_pins",
+    "Source_nonrecursive_crest",
+    "Source_nonrecursive_fields",
+    "Source_nonrecursive_instantiation",
+    "Source_nonrecursive_replacement",
+    "Source_nonrecursive_syntax",
+    "Source_normal_fields",
+    "Source_normal_telescope",
+    "Source_offset_sound",
+    "Source_open_bindings",
+    "Source_open_fields",
+    "Source_ordinary_fields",
+    "Source_ordinary_positivity",
+    "Source_ordinary_read",
+    "Source_ordinary_walk",
+    "Source_parameter_agreement",
+    "Source_parameter_comparison",
+    "Source_parameter_context",
+    "Source_parameter_context_type",
+    "Source_parameter_domain",
+    "Source_parameter_satisfaction",
+    "Source_parameter_specialization",
+    "Source_parameters",
+    "Source_pins",
+    "Source_positivity_frames",
+    "Source_positivity_output",
+    "Source_positivity_red",
+    "Source_projection",
+    "Source_projection_checked_parts",
+    "Source_projection_fields",
+    "Source_projection_frames",
+    "Source_projection_install",
+    "Source_projection_reading",
+    "Source_projection_run",
+    "Source_projection_syntax",
+    "Source_projection_types",
+    "Source_proof_irrel",
+    "Source_prop_binder",
+    "Source_prop_execution",
+    "Source_prop_inst",
+    "Source_prop_levels",
+    "Source_prop_opening",
+    "Source_prop_point",
+    "Source_prop_read",
+    "Source_prop_wrappers",
+    "Source_propext_values",
+    "Source_quick",
+    "Source_quot_certificates",
+    "Source_quot_execution",
+    "Source_quot_fire",
+    "Source_quot_grading",
+    "Source_quot_ind_signature",
+    "Source_quot_lift",
+    "Source_quot_lift_signature",
+    "Source_quot_reduction",
+    "Source_quot_signatures",
+    "Source_quot_sound_signature",
+    "Source_quotient_stage",
+    "Source_rec_indices",
+    "Source_rec_names",
+    "Source_rec_rulecheck",
+    "Source_rec_stage",
+    "Source_rec_store",
+    "Source_rec_typecheck",
+    "Source_reduction",
+    "Source_reopened_fields",
+    "Source_replacement_known",
+    "Source_rule_rhs_install",
+    "Source_rule_scope",
+    "Source_rule_scope_install",
+    "Source_semantic_services",
+    "Source_shift_calls",
+    "Source_stored_rec_scope",
+    "Source_stuck_cases",
+    "Source_stuck_sound",
+    "Source_sum_ctor_field_checks",
+    "Source_syntax",
+    "Source_table_field_laws",
+    "Source_table_flatten",
+    "Source_table_graded_transfer",
+    "Source_table_invariant",
+    "Source_table_records",
+    "Source_table_scope",
+    "Source_table_type_laws",
+    "Source_target_major",
+    "Source_target_params",
+    "Source_telescope",
+    "Source_telescope_context",
+    "Source_telescope_read",
+    "Source_trust_pins",
+    "Source_trust_stage",
+    "Source_tuple_values",
+    "Source_type_application",
+    "Source_type_context",
+    "Source_type_former",
+    "Source_type_head",
+    "Source_type_reduction",
+    "Source_type_sort",
+    "Source_universes",
+    "Source_value_install",
+    "Source_value_scope",
+    "Source_variable_context",
+    "Source_whnf_core",
+    "Source_whnf_core_sound",
+    "Source_whnf_loop",
+    "Source_whnf_loop_sound",
+    "Source_zero_grading",
+    "Spine_model",
+    "Std_exit",
+    "Stdlib",
+    "Stdlib__Array",
+    "Stdlib__Atomic",
+    "Stdlib__Bigarray",
+    "Stdlib__Buffer",
+    "Stdlib__Bytes",
+    "Stdlib__Callback",
+    "Stdlib__Char",
+    "Stdlib__Condition",
+    "Stdlib__Digest",
+    "Stdlib__Domain",
+    "Stdlib__Filename",
+    "Stdlib__Format",
+    "Stdlib__Fun",
+    "Stdlib__Gc",
+    "Stdlib__Hashtbl",
+    "Stdlib__In_channel",
+    "Stdlib__Int",
+    "Stdlib__Int32",
+    "Stdlib__Int64",
+    "Stdlib__Lazy",
+    "Stdlib__List",
+    "Stdlib__Map",
+    "Stdlib__Mutex",
+    "Stdlib__Nativeint",
+    "Stdlib__Obj",
+    "Stdlib__Option",
+    "Stdlib__Printexc",
+    "Stdlib__Printf",
+    "Stdlib__Queue",
+    "Stdlib__Random",
+    "Stdlib__Seq",
+    "Stdlib__Set",
+    "Stdlib__Stack",
+    "Stdlib__String",
+    "Stdlib__Sys",
+    "Stdlib__Uchar",
+    "Unix",
+    "UnixLabels",
+    "Z",
+    "Zarith_version",
+    "Zero_install"
+  ],
+  "nonce": "afbbeb0d818fa6e16d287e3d0784e4e5391673ccee247291",
+  "request_directory": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/promise-force-cache-request-v1",
+  "new_session_directory": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/promise-force-cache-session-v1",
+  "future_source_receipt": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-cache-build-attempt1-checkpoint.json",
+  "future_source_wrapper": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-cache-build-attempt1-wrapper.json",
+  "future_controls_proposal": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-cache-controls-build-proposal-v1.json",
+  "future_proof_proposal": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-cache-proof-proposal-v1.json",
+  "actual_fields_allowed": [
+    "controls.actual_source_receipt.sha256",
+    "controls.additional_pins additive exact measured files",
+    "proof.additional_pins additive exact measured files"
+  ],
+  "source_unchanged": true,
+  "automatic_retry": false,
+  "acceptance_promotion": false,
+  "force_host_save_required_before_execution": true,
+  "no_execution": true
+}

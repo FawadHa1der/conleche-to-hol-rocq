@@ -1,0 +1,55 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-server-v5.ml
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-cache-server-v1.ml
+@@ -32,14 +32,14 @@
+  match Unix.fork () with
+  | 0 ->
+     let session_id = Unix.setsid () in
+-    let dir = "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/promise-force-session-v5" in
++    let dir = "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/promise-force-cache-session-v1" in
+     let file name = Filename.concat dir name in
+     List.iter (fun n -> if Sys.file_exists (file n) then failwith "NATIVE WARM: reused directory")
+       ["server.pid";"queue";"baseline-units.txt";"active.pid";"session.log";"origin.txt"];
+     let fd = Unix.openfile (file "session.log") [Unix.O_WRONLY;Unix.O_CREAT;Unix.O_EXCL] 0o600 in
+     Unix.dup2 fd Unix.stdout;Unix.dup2 fd Unix.stderr;Unix.close fd;
+     native_session_write_lines (file "origin.txt")
+-      [string_of_int origin; string_of_int (Unix.getpid ()); string_of_int session_id; "480e69d96be5f3fe5110a9586a80484e4b2e65935d1d0e72"];
++      [string_of_int origin; string_of_int (Unix.getpid ()); string_of_int session_id; "afbbeb0d818fa6e16d287e3d0784e4e5391673ccee247291"];
+     native_session_write_lines (file "server.pid") [string_of_int (Unix.getpid ())];
+     native_session_check_closed_state ();
+     let units = List.sort String.compare (Dynlink.all_units ()) in
+@@ -47,9 +47,9 @@
+     Unix.mkfifo (file "queue") 0o600;
+     let input = Unix.in_channel_of_descr (Unix.openfile (file "queue") [Unix.O_RDWR] 0o600) in
+     Gc.compact ();
+-    Printf.printf "[NATIVE PROMISE FORCE BASELINE] units=%d nonce=%s\n%!" (List.length units) "480e69d96be5f3fe5110a9586a80484e4b2e65935d1d0e72";
++    Printf.printf "[NATIVE PROMISE FORCE CACHE BASELINE] units=%d nonce=%s\n%!" (List.length units) "afbbeb0d818fa6e16d287e3d0784e4e5391673ccee247291";
+     let rec loop () =
+-      Printf.printf "[NATIVE PROMISE FORCE READY]\n%!";
++      Printf.printf "[NATIVE PROMISE FORCE CACHE READY]\n%!";
+       match input_line input with
+       | "quit" -> exit 0
+       | line ->
+@@ -58,17 +58,17 @@
+           | 0 ->
+              ignore (Unix.setsid ());
+              (try List.iter (fun p -> Dynlink.loadfile p; native_session_check_closed_state ()) objects;
+-                  Printf.printf "[NATIVE PROMISE FORCE PASS]\n%!"; exit 0
+-              with e -> Printf.printf "[NATIVE PROMISE FORCE FAIL] %s\n%s\n%!"
++                  Printf.printf "[NATIVE PROMISE FORCE CACHE PASS]\n%!"; exit 0
++              with e -> Printf.printf "[NATIVE PROMISE FORCE CACHE FAIL] %s\n%s\n%!"
+                           (Printexc.to_string e) (Printexc.get_backtrace ()); exit 1)
+           | pid ->
+              native_session_write_lines (file "active.pid") [string_of_int pid];
+              let _, status = Unix.waitpid [] pid in Sys.remove (file "active.pid");
+              (match status with
+-              | Unix.WEXITED n -> Printf.printf "[NATIVE PROMISE FORCE CHILD EXIT] %d\n%!" n
+-              | Unix.WSIGNALED n -> Printf.printf "[NATIVE PROMISE FORCE CHILD SIGNAL] %d\n%!" n
+-              | Unix.WSTOPPED n -> Printf.printf "[NATIVE PROMISE FORCE CHILD STOP] %d\n%!" n));
++              | Unix.WEXITED n -> Printf.printf "[NATIVE PROMISE FORCE CACHE CHILD EXIT] %d\n%!" n
++              | Unix.WSIGNALED n -> Printf.printf "[NATIVE PROMISE FORCE CACHE CHILD SIGNAL] %d\n%!" n
++              | Unix.WSTOPPED n -> Printf.printf "[NATIVE PROMISE FORCE CACHE CHILD STOP] %d\n%!" n));
+          loop ()
+       | exception End_of_file -> exit 0
+     in loop ()
+- | pid -> Printf.printf "[NATIVE PROMISE FORCE SERVER STARTED] %d\n%!" pid
++ | pid -> Printf.printf "[NATIVE PROMISE FORCE CACHE SERVER STARTED] %d\n%!" pid

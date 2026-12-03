@@ -1,0 +1,20 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-admission-v5.ml
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-cache-admission-v1.ml
+@@ -27,11 +27,11 @@
+   (* OCaml Unix has no getpgrp in the retained interface. The host must
+      independently authenticate actual PGID=PID before acknowledgment. *)
+   let expected_pgid = pid in
+-  if ppid <> 36025 then failwith "NATIVE ADMISSION: wrong parent";
+-  native_session_write_lines "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/promise-force-request-v5/child-identity.txt"
+-    [string_of_int pid; string_of_int ppid; "expected_pgid=" ^ string_of_int expected_pgid; "480e69d96be5f3fe5110a9586a80484e4b2e65935d1d0e72"];
+-  let input = open_in "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/promise-force-request-v5/ack" in
++  if ppid <> 71438 then failwith "NATIVE ADMISSION: wrong parent";
++  native_session_write_lines "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/promise-force-cache-request-v1/child-identity.txt"
++    [string_of_int pid; string_of_int ppid; "expected_pgid=" ^ string_of_int expected_pgid; "afbbeb0d818fa6e16d287e3d0784e4e5391673ccee247291"];
++  let input = open_in "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/promise-force-cache-request-v1/ack" in
+   let ack = Fun.protect ~finally:(fun () -> close_in_noerr input) (fun () -> input_line input) in
+-  if ack <> "480e69d96be5f3fe5110a9586a80484e4b2e65935d1d0e72" ^ ":" ^ string_of_int pid then failwith "NATIVE ADMISSION: bad acknowledgment";
++  if ack <> "afbbeb0d818fa6e16d287e3d0784e4e5391673ccee247291" ^ ":" ^ string_of_int pid then failwith "NATIVE ADMISSION: bad acknowledgment";
+   native_session_check_closed_state ();
+-  Printf.printf "[NATIVE PROMISE FORCE ADMITTED] %d %s\n%!" pid "480e69d96be5f3fe5110a9586a80484e4b2e65935d1d0e72"
++  Printf.printf "[NATIVE PROMISE FORCE CACHE ADMITTED] %d %s\n%!" pid "afbbeb0d818fa6e16d287e3d0784e4e5391673ccee247291"
