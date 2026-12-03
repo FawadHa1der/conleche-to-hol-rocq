@@ -25,7 +25,10 @@ Proof.
  - unfold scratchFlag;apply(string_frame_control m final Frame);discriminate.
  - intros i Inside.
    assert(Nonzero:i<>W 0).
-   { cbn[levelControls In]in Inside;intuition congruence. }
+   { intro Zero;subst i;cbn[levelControls In]in Inside.
+     repeat destruct Inside as[Equal|Inside];try contradiction;
+      apply(f_equal U)in Equal;rewrite !U_W in Equal;
+      vm_compute in Equal;discriminate. }
    rewrite(string_frame_control m final Frame i Nonzero);lia.
 Qed.
 

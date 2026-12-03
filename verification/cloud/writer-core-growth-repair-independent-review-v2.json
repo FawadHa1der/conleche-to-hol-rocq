@@ -1,0 +1,74 @@
+{
+  "dependency_plan": {
+    "all_dependency_edges_precede_dependents": true,
+    "complete_source_pins_exactly_match_plan": true,
+    "complete_source_pins_path": "verification/cloud/push-writer-repair-linux-source-pins-v2.json",
+    "complete_source_pins_sha256": "735b459ba83e0fdbac933115285d9473ecfd45dfb772e0a3930bc5ac63c2196c",
+    "module_count": 879,
+    "module_set_unchanged": true,
+    "only_changed_entry_field": "sha256",
+    "only_changed_module_entry": "AguaLFrontStringCoreGrowth",
+    "order_unchanged": true,
+    "path": "verification/cloud/push-writer-repair-linux-dependencies-v2.json",
+    "preserved_old_plan_path": "verification/cloud/evidence/push-writer-v1-failure/1-source-plan.json",
+    "preserved_old_plan_sha256": "84c7a7fe49e64c57fc394f3038bd2bda1b6aedae06a76edee5fc1c86a2cd45c4",
+    "sha256": "22497f59626df97c1a188c9ace7a28ec4640a6f14b3275fe7c019378867a7742",
+    "targets_unchanged": true
+  },
+  "full_port_complete": false,
+  "kernel_checked": false,
+  "pending": [
+    "A successful actual closed-583 kernel certificate is required before any prior-success reuse; this review does not attest that it exists.",
+    "The guarded extension must bind the complete reviewed new-source map and explicit old-to-new source relation, and compile the repaired target and remaining closure.",
+    "The complete push/writer closure and downstream interner/caller/promotion obligations still require their actual compiler and kernel evidence. The fresh driver is unchanged by this review."
+  ],
+  "preserved_interface": {
+    "hypotheses_and_conclusions_unchanged": true,
+    "imports_unchanged": true,
+    "local_opaque_declarations_unchanged": true,
+    "no_axiom_or_admission_added": true,
+    "public_statement_count": 4,
+    "public_statement_names": [
+      "string_write_core_levels",
+      "string_append_core_growth",
+      "pool_growth_fresh_slice",
+      "str_put_core_growth"
+    ],
+    "public_statements_unchanged": true
+  },
+  "proof_acceptance": false,
+  "ready": false,
+  "recorded_utc": "2026-12-03T23:31:03.181107+00:00",
+  "reviewed_supporting_sources": [
+    {
+      "matches_new_plan_pin": true,
+      "path": "rocq/AguaLCoreGrowth.v",
+      "sha256": "88eafbc2ff97b7ab1b19e1cf30b7f64c387883870485daf8b4e4481746391794"
+    },
+    {
+      "matches_new_plan_pin": true,
+      "path": "rocq/X64Words.v",
+      "sha256": "afb35a6e27a05570bcd72e4645f0e38c359c3bdc0d0db339d2a0ced74758c12d"
+    }
+  ],
+  "reviewer": "pending_caller_review",
+  "schema": "writer-core-growth-repair-independent-source-review-v2",
+  "scope": "Independent source-only review of the Nonzero proof repair; no compiler, coqdep, kernel checker, native tool, Lake, or shared build lock invoked.",
+  "source_analysis": [
+    "levelControls contains exactly the 13 nonzero literal words W 1, W 6 through W 15, W 40, and W 41. Introducing Zero and substituting i preserves the original arbitrary-member obligation.",
+    "After cbn of levelControls and In, repeat destruct Inside as [Equal|Inside] follows each disjunction right tail. Every left branch contains Equal and has consumed Inside, so repeat stops on that branch. The final False branch is eliminated by destruct or try contradiction.",
+    "For each remaining literal equality, apply (f_equal U) in Equal projects the word equality to unsigned integers. rewrite !U_W removes W and U through the existing theorem even though they remain locally opaque.",
+    "vm_compute in Equal evaluates the resulting concrete Z remainders modulo wordModulus; each reduces to a distinct positive literal equated with zero. discriminate closes it.",
+    "Existing X64Words imports and Stdlib dependencies supply the identifiers and tactics. No source-level syntax or name-resolution hazard was identified; elaboration and kernel acceptance remain untested in this review."
+  ],
+  "source_relation": {
+    "module": "AguaLFrontStringCoreGrowth",
+    "new_path": "rocq/AguaLFrontStringCoreGrowth.v",
+    "new_proof_body": "{ intro Zero;subst i;cbn[levelControls In]in Inside.\n     repeat destruct Inside as[Equal|Inside];try contradiction;\n      apply(f_equal U)in Equal;rewrite !U_W in Equal;\n      vm_compute in Equal;discriminate. }",
+    "new_sha256": "474f628bb1ce52b8516d00ce180870f6f5ab426a4c2ed649797dddaf16d6e20a",
+    "old_path": "verification/cloud/evidence/push-writer-v1-failure/0-AguaLFrontStringCoreGrowth.v",
+    "old_proof_body": "{ cbn[levelControls In]in Inside;intuition congruence. }",
+    "old_sha256": "45acc526fa88aa6b303978c65d4a50da5b13b67bba439e4c6db9dd34d2d6f6f7",
+    "only_change": "The local Nonzero assertion proof body in string_write_core_levels. Exact byte-text replacement reconstructs the whole new source from the preserved old source."
+  }
+}
