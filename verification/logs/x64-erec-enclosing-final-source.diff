@@ -1,0 +1,33 @@
+--- original/AguaLErecInitializedPool.v
++++ final/AguaLErecInitializedPool.v
+@@ -26,14 +26,14 @@
+ Qed.
+ Theorem initial_pool t input pins : abiTabOk t=true -> PoolSmall(initialHeap t input pins).
+ Proof.
+- intro Checked;apply pool_fit.
++ intro Checked;apply (proj1(pool_fit(initialHeap t input pins))).
+  exact(initial_capacity_fit t input pins erecSlots Checked).
+ Qed.
+ Theorem call_pool p fuel name args s values final :
+  invoke p(exec p fuel)name args s=Ok(values,final)->
+  PoolSmall(heap s)->PoolSmall(heap final).
+ Proof.
+- intros Run Small;apply pool_fit.
++ intros Run Small;apply (proj1(pool_fit(heap final))).
+  exact(@capacity_fit_call_preserved erecSlots p fuel name args s values final Run
+   (proj2(pool_fit(heap s))Small)).
+ Qed.
+--- original/AguaLErecCiEntry.v
++++ final/AguaLErecCiEntry.v
+@@ -32,9 +32,9 @@
+    cbn[ciFunction body exec ciBody step evalArgs evalE ciLoad declAddress evalBin
+     bind locals localsInit nth heap]in Run.
+    destruct(ld64(heap s)(tier0 67)(add(W 3)(mul(W 8)index)))as[lo|error]eqn:Lo;
+-    cbn[bind setLoc locals heap Nat.eqb step evalE ciLoad declAddress evalBin]in Run;[|discriminate].
++    cbn[bind setLoc locals localsInit nth heap Nat.eqb step evalE ciLoad declAddress evalBin]in Run;[|discriminate].
+    destruct(ld64(heap s)(tier0 67)(add(W 4)(mul(W 8)index)))as[amount|error]eqn:Amount;
+-    cbn[bind setLoc locals heap Nat.eqb step evalE evalArgs]in Run;[|discriminate].
++    cbn[bind setLoc locals localsInit nth heap Nat.eqb step evalE evalArgs evalBin]in Run;[|discriminate].
+    match type of Run with
+    |context[invoke p ?interpreter allocName[amount]?start]=>
+     change interpreter with(exec p fuel)in Run;

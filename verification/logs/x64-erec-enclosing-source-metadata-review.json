@@ -1,0 +1,30 @@
+{
+  "status": "metadata-only source/import/generator review passed; no proof checked",
+  "proposal_sha256": "edf200b9a927acea2c817d91c87252cd3e324c8bba8152c237c5da45bdb44958",
+  "prior_checkpoint_sha256": "71e542a95f52815b1a9c9056164788ddeaa449c8aa43810622a705832f2ec394",
+  "prior_saved_commit": "ed8744cdac20373261f43650483ee3e65bee7e20",
+  "source_sha256": {
+    "AguaLErecInitializedPool": "03136a42adf5cce973baa7947ac84427333068777e68c562abc5ca6a27b93a70",
+    "AguaLErecCiCode": "a995926d277d3f3c0678c136a7878fdb9baa38131a35491e30647160741db386",
+    "AguaLErecCiEntry": "23e4294aa462435b5bab6c199cef2b37523a6b04e01b8961f41e4d0995c40650",
+    "AguaLErecCiReservations": "3e8b62c543137607c7a2279fe37557002910d05aa78a5b19d3b78ec5751903c7",
+    "AguaCheckerErecCi": "352cd2df054d280d68b3908fbd0a3edaff921672054bb54c297983c41510a9d6",
+    "AguaLErecVgCode": "11f32034bbfe1442e4f20c5e3a31db935c31466387db04230b9bdbb1703b69c5",
+    "AguaLErecVgEntry": "b28cff795196af173ad1af09928979d821fed4f375885397d3dbd1739a59c0a8",
+    "AguaCheckerErecVg": "3616825111747b1b576daea59203c6846746feffadfb81571c7cd29870fd6a6c"
+  },
+  "generator_sha256": "16848ea86e065bb9fca8cfceace4de732db5734e1c58616d96b551b4bed3b570",
+  "source_count": 8,
+  "direct_prior_imports": 26,
+  "exact_prior_closure_pairs": 266,
+  "new_imports": 0,
+  "scope": "Derive PoolSmall from checked ABI initialization and preservation across an actual successful prefix; extract actual erec_ci calls from the enclosing original body; derive exact copied low32 parameter words, contiguous subsequent record reservation/top, and preexisting-prefix retention through that reservation. Extract the actual erec_vg allocator call and initialized bound. Generated bindings instantiate both original functions. No separate nested-callee success or correctness premise; whole prefix/enclosing invocation success and ABI table check remain explicit.",
+  "remaining_obligations": [
+    "Evaluate all eight erec_ci record writes and connect the complete record layout to source constant meaning.",
+    "Evaluate erec_vg post-write reads using a derived old-record-below-top invariant; current vgWrites suffix remains an actual execution conclusion.",
+    "Thread live-record ownership through install_header, value guards and env_push, and construct sufficient fuel/bounds for total success.",
+    "Complete installation/checker fold and compiler/ABI/ISA/native artifact correspondence; final recursive audit still required."
+  ],
+  "compiler_launches": 0,
+  "full_port_complete": false
+}
