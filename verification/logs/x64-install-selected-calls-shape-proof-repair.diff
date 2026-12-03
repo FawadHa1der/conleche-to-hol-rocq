@@ -1,0 +1,31 @@
+--- original/AguaLInstallResultShape.v
++++ repaired/AguaLInstallResultShape.v
+@@ -31,7 +31,7 @@
+ Proof.
+  intros Shape Run;cbn[step]in Run.
+  destruct(step p(exec p fuel)first s)as[[result after]|error]eqn:First;cbn[bind]in Run;[|discriminate].
+- destruct(Shape result after First)as[accumulator[pending[Return|Return]]];subst result;
++ destruct(Shape result after eq_refl)as[accumulator[pending[Return|Return]]];subst result;
+  cbn[bind]in Run;injection Run as Signal Final;subst signal;
+  exists accumulator,pending;[left|right];reflexivity.
+ Qed.
+--- original/AguaLInstallSelectedCall.v
++++ repaired/AguaLInstallSelectedCall.v
+@@ -39,7 +39,7 @@
+ Proof.
+  intro Shape;cbn[step].
+  destruct(step p(exec p fuel)first s)as[[result after]|error]eqn:Run;cbn[bind];[|reflexivity].
+- destruct(Shape result after Run)as[accumulator[pending[Return|Return]]];
++ destruct(Shape result after eq_refl)as[accumulator[pending[Return|Return]]];
+  subst result;reflexivity.
+ Qed.
+ Lemma guarded_true p fuel condition first rest s:
+@@ -107,7 +107,7 @@
+  intro Run;unfold pinned in Run;cbn[step evalArgs evalE bind]in Run.
+  destruct(invoke p(exec p fuel)pinName[locals s 3%nat;first;last]s)
+   as[[values called]|error]eqn:Call;cbn[bind]in Run;[|discriminate].
+- exists values,called;split;[exact Call|].
++ exists values,called;split;[reflexivity|].
+  cbn[step evalC evalCmp evalE setLocs setLoc locals hd tl Nat.eqb bind]in Run.
+  destruct(X64Words.eqb(hd(W 0)values)(W 0));cbn[negb bind step]in Run.
+  - exact Run.

@@ -1,0 +1,11 @@
+--- before/AguaLInstallStepGoEntry.v
++++ after/AguaLInstallStepGoEntry.v
+@@ -51,7 +51,7 @@
+    end.
+    injection Run as Values Final.
+    exists fuel,resetValues,reset,tag,rawName,signal,last.
+-   repeat split;assumption||reflexivity.
++   repeat split;first[assumption|reflexivity|exact(eq_sym Values)|exact(eq_sym Final)].
+ Qed.
+ Local Opaque exec invoke.
+ End AguaLInstallStepGoEntry.

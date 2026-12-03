@@ -1,0 +1,52 @@
+--- before/AguaLInstallResultShape.v
++++ after/AguaLInstallResultShape.v
+@@ -35,6 +35,7 @@
+  cbn[bind]in Run;injection Run as Signal Final;subst signal;
+  exists accumulator,pending;[left|right];reflexivity.
+ Qed.
++Local Transparent pinned.
+ Theorem pinned_shape p fuel pinName checkName valueName first last flag kind s signal final:
+  step p(exec p fuel)(pinned pinName checkName valueName first last flag kind)s=Ok(signal,final)->
+  ReturnedShape signal.
+@@ -47,5 +48,6 @@
+  - eapply deferred_shape;exact Run.
+  - eapply sequence_return_shape;[intros;eapply immediate_shape;eassumption|exact Run].
+ Qed.
++Local Opaque pinned.
+ End AguaLInstallResultShape.
+ Print Assumptions AguaLInstallResultShape.pinned_shape.
+--- before/AguaLInstallSelectedCall.v
++++ after/AguaLInstallSelectedCall.v
+@@ -96,6 +96,7 @@
+  - cbn[evalC evalE evalCmp bind];rewrite Tag,four_not_two;reflexivity.
+ Qed.
+ 
++Local Transparent pinned.
+ Theorem pinned_execution p fuel pinName checkName valueName first last flag kind s signal final:
+  step p(exec p fuel)(pinned pinName checkName valueName first last flag kind)s=Ok(signal,final)->
+  exists values called,
+@@ -115,6 +116,7 @@
+      (setLocs called[4%nat]values)=Ok(signal,final))in Run.
+    rewrite sequence_early_return in Run;[exact Run|intros;eapply immediate_shape;eassumption].
+ Qed.
++Local Opaque pinned.
+ 
+ (** This relation exposes the actual invocation and return instruction. It
+     imposes no source-level correctness contract on either callee. *)
+--- before/AguaLInstallStepGoEntry.v
++++ after/AguaLInstallStepGoEntry.v
+@@ -11,6 +11,7 @@
+ Unset Implicit Arguments.
+ Module AguaLInstallStepGoEntry.
+ Local Opaque U W add mul ld64 exec invoke dispatch.
++Local Transparent exec invoke.
+ Theorem execution p fuel name resetName pinName checkName valueName index accumulator s values final:
+  lookup p name=Some(entryFunction resetName pinName checkName valueName)->
+  invoke p(exec p fuel)name[index;accumulator]s=Ok(values,final)->
+@@ -52,5 +53,6 @@
+    exists fuel,resetValues,reset,tag,rawName,signal,last.
+    repeat split;assumption||reflexivity.
+ Qed.
++Local Opaque exec invoke.
+ End AguaLInstallStepGoEntry.
+ Print Assumptions AguaLInstallStepGoEntry.execution.

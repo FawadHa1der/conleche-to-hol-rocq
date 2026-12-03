@@ -1,0 +1,19 @@
+--- before/AguaLInstallStepGoEntry.v
++++ after/AguaLInstallStepGoEntry.v
+@@ -35,12 +35,12 @@
+      cbn[bind]in Run;[|discriminate];
+      pose proof(@invoke_locals p(exec p fuel)resetName _ start resetValues reset Reset)as ResetLocals
+    end.
+-   cbn[setLocs setLoc locals hd tl Nat.eqb step evalE tagLoad nameLoad evalBin bind]in Run.
+-   rewrite ResetLocals in Run;cbn[locals localsInit nth]in Run.
++   cbn[setLocs setLoc locals heap hd tl Nat.eqb step evalE tagLoad nameLoad evalBin bind]in Run.
++   rewrite ResetLocals in Run;cbn[locals localsInit nth heap evalBin bind]in Run.
+    destruct(ld64(heap reset)(tier0 67)(add(W 1)(mul(W 8)index)))as[tag|error]eqn:Tag;
+      cbn[bind]in Run;[|discriminate].
+-   cbn[setLoc locals Nat.eqb step evalE tagLoad nameLoad evalBin bind]in Run.
+-   rewrite ResetLocals in Run;cbn[locals localsInit nth]in Run.
++   cbn[setLoc locals heap Nat.eqb step evalE tagLoad nameLoad evalBin bind]in Run.
++   rewrite ResetLocals in Run;cbn[locals localsInit nth heap evalBin bind]in Run.
+    destruct(ld64(heap reset)(tier0 67)(add(W 2)(mul(W 8)index)))as[rawName|error]eqn:Name;
+      cbn[bind]in Run;[|discriminate].
+    match type of Run with

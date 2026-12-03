@@ -1,0 +1,11 @@
+--- before/AguaLInstallSelectedCall.v
++++ after/AguaLInstallSelectedCall.v
+@@ -127,7 +127,7 @@
+  else exists values called,
+   invoke p(exec p fuel)checkName[locals s 0%nat;locals s 1%nat]s=Ok(values,called)/\
+   signal=Returned[hd(W 0)values;W 0;W 0]/\final=setLocs called[5%nat]values.
+-Lemma selected_call p fuel checkName valueName flag kind defer s signal final:
++Lemma selected_call p fuel checkName valueName flag kind (defer:bool) s signal final:
+  (if defer then step p(exec p fuel)(deferred valueName flag kind)s=Ok(signal,final)
+   else step p(exec p fuel)(immediate checkName)s=Ok(signal,final))->
+  SelectedCall p fuel checkName valueName flag kind defer s signal final.

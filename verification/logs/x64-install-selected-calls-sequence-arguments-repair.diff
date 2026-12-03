@@ -1,0 +1,13 @@
+--- before/AguaLInstallResultShape.v
++++ after/AguaLInstallResultShape.v
+@@ -46,7 +46,9 @@
+  cbn[step evalC evalCmp evalE setLocs setLoc locals hd tl Nat.eqb bind]in Run.
+  destruct(eqb(hd(W 0)values)(W 0));cbn[negb bind step]in Run.
+  - eapply deferred_shape;exact Run.
+- - eapply sequence_return_shape;[intros;eapply immediate_shape;eassumption|exact Run].
++ - refine(sequence_return_shape p fuel(immediate checkName)(deferred valueName flag kind)
++    (setLocs called[4%nat]values)signal final _ Run).
++   intros result after H;exact(immediate_shape p fuel checkName(setLocs called[4%nat]values)result after H).
+ Qed.
+ Local Opaque pinned.
+ End AguaLInstallResultShape.

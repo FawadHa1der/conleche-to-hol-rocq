@@ -1,0 +1,20 @@
+--- original/AguaLInstallActions.v
++++ repaired/AguaLInstallActions.v
+@@ -22,7 +22,7 @@
+   as[[values called]|error]eqn:Call;cbn[bind]in Run;[|discriminate].
+  cbn[step evalArgs evalE setLocs setLoc locals Nat.eqb hd tl bind]in Run.
+  injection Run as Signal Final;subst signal final.
+- exists values,called;split;[exact Call|split;reflexivity].
++ exists values,called;split;[reflexivity|split;reflexivity].
+ Qed.
+ Theorem deferred_run p fuel valueName flag kind s signal final:
+  step p(exec p fuel)(deferred valueName flag kind)s=Ok(signal,final)->
+@@ -36,7 +36,7 @@
+   as[[values called]|error]eqn:Call;cbn[bind]in Run;[|discriminate].
+  cbn[step evalArgs evalE setLocs setLoc locals Nat.eqb hd tl bind]in Run.
+  injection Run as Signal Final;subst signal final.
+- exists values,called;split;[exact Call|split;reflexivity].
++ exists values,called;split;[reflexivity|split;reflexivity].
+ Qed.
+ End AguaLInstallActions.
+ Print Assumptions AguaLInstallActions.immediate_run.
