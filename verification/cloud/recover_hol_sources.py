@@ -9,6 +9,7 @@ import re
 import tarfile
 
 ARCHIVE_SHA256 = "31414bb6b50fdadb6d56fd011d1bdc9b8eeca360e16885c10e44edee7b98de72"
+PROVENANCE_SHA256 = "53da4ab27fdb6d451c66401ff215d6f46174e6438eb62f6b22444bee73ae9b69"
 ARCHIVE_ROOT = "hol-light-3.1.0+git20260619"
 VIRTUAL_ROOT = Path("/usr/share/hol-light")
 
@@ -20,6 +21,8 @@ def sha(data):
 def recover(archive, destination, receipt):
     repo = Path(__file__).resolve().parents[2]
     provenance_path = repo / "verification/logs/hol-native-core-source-provenance-v1.json"
+    if sha(provenance_path.read_bytes()) != PROVENANCE_SHA256:
+        raise ValueError("historical provenance file hash mismatch")
     provenance = json.loads(provenance_path.read_text())
     archive_hash = sha(archive.read_bytes())
     if archive_hash != ARCHIVE_SHA256:
