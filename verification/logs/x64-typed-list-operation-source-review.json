@@ -1,0 +1,18 @@
+{
+  "recorded_utc": "2026-12-03T14:37:32.827680+00:00",
+  "ordered_targets": [
+    "AguaLArenaTableMap",
+    "AguaLArenaUniverseListTables",
+    "AguaLArenaUniverseListTypedIntern"
+  ],
+  "source_sha256": {
+    "AguaLArenaTableMap": "bf5fda71615ae054c507ba624456795a788accc409d1dcf1469c07af38795859",
+    "AguaLArenaUniverseListTables": "932bcaf0c8dacf46372cdab7399eda3111b0c8d26a3163f69a2e9aa2ca963589",
+    "AguaLArenaUniverseListTypedIntern": "f1c2bb6f98f59fd52d664f7afb2abfa46531057eb09d4753f8c1aba7ba83e1c2"
+  },
+  "scope": "Generic table key/metadata map preserves lookup and push; typed LDer/LIdx list tables project to physical keys and hasParam words; typed persistent-first capacity-checked interning commutes exactly with the physical checked operation, including exhaustion and fresh narrow handles.",
+  "upstream": "ConRon/Arena/Store.lean LDer, LsNodeView, LsTables, LsStore.intern; Monad.internLsNode; ConAgua/Arena/LsRefine.lean internLsNode_run and LpColRel.lean.",
+  "root_review": "No invented AState/CoreRef alias. Abstract mixHash field remains in LDer but is not projected to the unrelated physical FNV fingerprint. Generic derived record d stays explicit, so derOfView computation is still open.",
+  "remaining": "Compile and independently kernel-check the drafts; instantiate actual abstract store derOfView and full state semantics, then allocating guards and complete end-to-end endpoint.",
+  "full_port_complete": false
+}

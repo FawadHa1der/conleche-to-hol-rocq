@@ -12,7 +12,7 @@ Open Scope Z_scope.
 Unset Implicit Arguments.
 Module AguaLArenaUniverseListCheckedModel.
 
-Definition universeListFindModel key on (persistent scratch:universeListRows) :=
+Definition universeListFindModel key (on:bool) (persistent scratch:universeListRows) :=
  match find universeListEq persistent key with
  | Some h=>Some h
  | None=>if on then find universeListEq scratch key else None
@@ -60,11 +60,13 @@ Proof.
  destruct(find universeListEq persistent key)as[h|]eqn:Persistent;[intros _;reflexivity|].
  destruct on;[destruct(find universeListEq scratch key)as[h|]eqn:Scratch;[intros _;reflexivity|]|];
  intros Bounds;unfold UniverseListSizeBounds in Bounds;destruct Bounds as[P S];
- cbn[push nodes]in P,S;rewrite ?app_length in P,S;cbn[List.length]in P,S.
- - assert(Guard:(Z.of_nat(List.length(nodes scratch))<?67108864)=true)by(apply Z.ltb_lt;lia).
-   rewrite Guard;reflexivity.
- - assert(Guard:(Z.of_nat(List.length(nodes persistent))<?67108864)=true)by(apply Z.ltb_lt;lia).
-   rewrite Guard;reflexivity.
+ cbn[push nodes]in P,S.
+ - rewrite List.length_app in S;cbn[List.length]in S.
+   assert(Guard:(Z.of_nat(List.length(nodes scratch))<?67108864)=true)by(apply Z.ltb_lt;lia).
+   rewrite Guard;unfold universeListInternModel;rewrite Persistent,Scratch;reflexivity.
+ - rewrite List.length_app in P;cbn[List.length]in P.
+   assert(Guard:(Z.of_nat(List.length(nodes persistent))<?67108864)=true)by(apply Z.ltb_lt;lia).
+   rewrite Guard;unfold universeListInternModel;rewrite Persistent;reflexivity.
 Qed.
 End AguaLArenaUniverseListCheckedModel.
 Print Assumptions AguaLArenaUniverseListCheckedModel.persistent_hit.
