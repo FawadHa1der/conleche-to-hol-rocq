@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-12-03T19:44:49.772654+00:00",
+  "reviewer": "/root/hol_full_endpoint_plan",
+  "status": "PASS independent root proof-repair/source comparison and actual completed compiler receipt review; kernel audit pending",
+  "original_source_checkpoint": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-bridge-source-checkpoint.json",
+    "sha256": "78e7d71bb26ed0128fc159dfbe0f86e278f7e568eaeee2d3de9672f454cb5c60"
+  },
+  "original_source_independent_review": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-bridge-source-review.json",
+    "sha256": "a450557e96fe48904518769078e0bf5b290daa98587452649e76c614e13e6016"
+  },
+  "firstcheck_helper": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/x64/compile_typed_name_string_bridge_native.py",
+    "sha256": "3b58bebd3d6a2d4e87d617d93700a0d31fb05c75cde08e8fbf14cccf71488190"
+  },
+  "firstcheck_plan": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-bridge-firstcheck-plan.json",
+    "sha256": "f56cc090f3d30cd4bba5a9c3b612947d6b41df22b961e9e7d300ec3df2e453ab"
+  },
+  "firstcheck_root_review": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-bridge-firstcheck-root-review.json",
+    "sha256": "df328908f07e9dd7560ad05edce31bb4ca7fbbc088c2114e63f8020f9dd72445"
+  },
+  "sources": {
+    "AguaLArenaTypedNameStringBytes": {
+      "original": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-bridge-originals/AguaLArenaTypedNameStringBytes.v",
+        "sha256": "2be2db19c5c5fb6248b3da11eada329c5a44356b68b803fdfd2913ce6bd578fe"
+      },
+      "final": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaTypedNameStringBytes.v",
+        "sha256": "4dc02424b556f759848c239e202d0cb0053c697f6c085b7cd490cde90f59439a"
+      },
+      "outside_proof_bodies_identical": true,
+      "proofs": 22,
+      "complete_source_unchanged": false
+    },
+    "AguaLArenaNameStringSlices": {
+      "original": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-bridge-originals/AguaLArenaNameStringSlices.v",
+        "sha256": "9deeeb0d098f9d6bf006fde9896970b81958110674ac5a065f7268b0e6229abb"
+      },
+      "final": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaNameStringSlices.v",
+        "sha256": "9deeeb0d098f9d6bf006fde9896970b81958110674ac5a065f7268b0e6229abb"
+      },
+      "outside_proof_bodies_identical": true,
+      "proofs": 15,
+      "complete_source_unchanged": true
+    },
+    "AguaLArenaNameStringSlicesAppend": {
+      "original": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-bridge-originals/AguaLArenaNameStringSlicesAppend.v",
+        "sha256": "a1afff708c308c83f545603a4a388f6b165fca01a9cb997695f192783e44bf1c"
+      },
+      "final": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaNameStringSlicesAppend.v",
+        "sha256": "a1afff708c308c83f545603a4a388f6b165fca01a9cb997695f192783e44bf1c"
+      },
+      "outside_proof_bodies_identical": true,
+      "proofs": 4,
+      "complete_source_unchanged": true
+    }
+  },
+  "exact_diff": {
+    "AguaLArenaTypedNameStringBytes": "--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-bridge-originals/AguaLArenaTypedNameStringBytes.v\n+++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaTypedNameStringBytes.v\n@@ -55,7 +55,7 @@\n Theorem valid_string_words_roundtrip bytes : StringStorage.Valid bytes ->\n  nameStringWordBytes(nameStringWords bytes)=bytes.\n Proof.\n- intro Valid;pose proof(valid_string_byte_bounds bytes Valid)as Bounds.\n+ intro Valid;pose proof(valid_string_byte_bounds bytes Valid)as Bounds;clear Valid.\n  unfold nameStringWordBytes,nameStringWords;rewrite map_map.\n  induction Bounds as[|b bs Bound Bounds IH];cbn[map];[reflexivity|].\n  rewrite(string_byte_word_roundtrip b Bound),IH;reflexivity.\n"
+  },
+  "repair": {
+    "lemma": "valid_string_words_roundtrip",
+    "change": "Clear Valid after deriving Forall byte bounds and before induction over that bound proof.",
+    "justification": "The result needs only the derived per-byte bounds. Clearing the original bytes-indexed validity hypothesis prevents induction from generalizing an unnecessary validity premise into IH; it neither weakens the public UTF8-validity antecedent nor assumes any byte bound. Bounds still follows from the original strict validity theorem.",
+    "imports_definitions_and_41_statements_unchanged": true
+  },
+  "compiler_attempts": [
+    {
+      "receipt": "verification/logs/x64-typed-name-string-bridge-native-attempts/AguaLArenaNameStringSlices-attempt01.json",
+      "module": "AguaLArenaNameStringSlices",
+      "exit_code": 0,
+      "seconds": 1.26,
+      "peak_rss_kib": 257824,
+      "minimum_host_actually_free_kib": 10878112,
+      "minimum_host_memory_free_percentage": 82,
+      "source_sha256": "9deeeb0d098f9d6bf006fde9896970b81958110674ac5a065f7268b0e6229abb"
+    },
+    {
+      "receipt": "verification/logs/x64-typed-name-string-bridge-native-attempts/AguaLArenaNameStringSlicesAppend-attempt01.json",
+      "module": "AguaLArenaNameStringSlicesAppend",
+      "exit_code": 0,
+      "seconds": 1.98,
+      "peak_rss_kib": 259024,
+      "minimum_host_actually_free_kib": 10886816,
+      "minimum_host_memory_free_percentage": 82,
+      "source_sha256": "a1afff708c308c83f545603a4a388f6b165fca01a9cb997695f192783e44bf1c"
+    },
+    {
+      "receipt": "verification/logs/x64-typed-name-string-bridge-native-attempts/AguaLArenaTypedNameStringBytes-attempt01.json",
+      "module": "AguaLArenaTypedNameStringBytes",
+      "exit_code": 1,
+      "seconds": 0.26,
+      "peak_rss_kib": 179824,
+      "minimum_host_actually_free_kib": 10912672,
+      "minimum_host_memory_free_percentage": 83,
+      "source_sha256": "2be2db19c5c5fb6248b3da11eada329c5a44356b68b803fdfd2913ce6bd578fe"
+    },
+    {
+      "receipt": "verification/logs/x64-typed-name-string-bridge-native-attempts/AguaLArenaTypedNameStringBytes-attempt02.json",
+      "module": "AguaLArenaTypedNameStringBytes",
+      "exit_code": 0,
+      "seconds": 5.59,
+      "peak_rss_kib": 277888,
+      "minimum_host_actually_free_kib": 10843360,
+      "minimum_host_memory_free_percentage": 82,
+      "source_sha256": "4dc02424b556f759848c239e202d0cb0053c697f6c085b7cd490cde90f59439a"
+    }
+  ],
+  "attempt_totals": {
+    "completed": 4,
+    "ordinary_errors": 1,
+    "passes": 3,
+    "deadline_stops": 0,
+    "rss_stops": 0,
+    "host_stops": 0,
+    "monitor_errors": 0,
+    "prelaunch_refusals": 0
+  },
+  "source_only_review_no_new_proof_job": true,
+  "fresh_kernel_acceptance_pending": true,
+  "full_port_complete": false
+}

@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "status": "PASS independent final UTF8 converse proof repair and four-attempt review; kernel acceptance pending",
+  "reviewer": "arena_operation_review",
+  "reviewer_disclosure": "Reviewer authored the compiler/import package, separately independently reviewed at the pinned firstcheck independent review. Reviewer did not author these proof repairs or run the compiler.",
+  "recorded_utc": "2026-12-03T19:26:48.858793+00:00",
+  "archive": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-string-utf8-converse-native-firstcheck-attempts.json",
+    "sha256": "87f011f6d238cc367aea96eee6cc0affa9e1eb192ef4a7405af6ace00c2f9bd9"
+  },
+  "archive_files_verified": 24,
+  "source_checkpoint": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-string-utf8-converse-source-checkpoint.json",
+    "sha256": "ab8da08a53b00accfc26a40da3b2142ac6a16dc1e4c225041b162cc67e4d0e56"
+  },
+  "source_review": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-string-utf8-converse-source-review.json",
+    "sha256": "1dad25979f16f0e56dec7d9f6cae185fc498089af6d02c0f3464d39c720d16bb"
+  },
+  "compiler_plan": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-string-utf8-converse-firstcheck-plan.json",
+    "sha256": "24d6a40c2a4ce19f8155277f12515bc7587744147a2207d9e91cf3ea0d2184ec"
+  },
+  "compiler_independent_review": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-string-utf8-converse-firstcheck-independent-review.json",
+    "sha256": "20641bb711d7863d758face583daddbcd0c65ba40aeb51198f6cad8e5903def6"
+  },
+  "import_manifest": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-string-utf8-converse-native-import-pairs.json",
+    "sha256": "9199b478c9156703990e4da13cb431d1bdb817a8177d94faf7516af0c0d2194e"
+  },
+  "accepted_prior": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/x64/checker-typed-name-number-intern-checkpoint.json",
+    "sha256": "c959b4c7c7a65984918740ad769d364c0229586d508968eaa73b5f8b2fbcdd5d"
+  },
+  "original_source": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-string-utf8-converse-originals/ScanUtf8DecodeEncode.v",
+    "sha256": "f3e1a6c9059b0833ef2d445729ff0518b3b161bb660c6356067f50039d8b568e"
+  },
+  "final_source": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanUtf8DecodeEncode.v",
+    "sha256": "7e1c10dd1c1ebdb6246926d91b2f06f742b19f9d2204dfaf46911ea0c485e676"
+  },
+  "final_object": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-string-utf8-converse-work/ScanUtf8DecodeEncode.vo",
+    "sha256": "011481e36609505e0bc1248317bdb9e9d77e7f4ec13f92d980e1e40a3144c1ea"
+  },
+  "selected_receipt": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-string-utf8-converse-native-attempts/ScanUtf8DecodeEncode-attempt04.json",
+    "sha256": "10b41e11d1b11634d2c2ce997c9cf31b14663ccbd211d0de8e00db7dc0067c93"
+  },
+  "all12_statements_imports_definitions_outside_Proof_Qed_byte_identical": true,
+  "public_statement_pins": [
+    {
+      "name": "range_bounds",
+      "statement": "range_bounds lo hi a : Scan.inRange lo hi a=true -> lo<=a<=hi.",
+      "sha256": "deef546940e26cf2e2403b981481469957718ae1cf07b7821604371400494d7d"
+    },
+    {
+      "name": "encode_one",
+      "statement": "encode_one a : a<128 -> ScanUtf8Encode.encode a=[a].",
+      "sha256": "54d2a51218a9742c0c794e82f48fe58aff4e0b7450f57b360affb232a7b1d649"
+    },
+    {
+      "name": "encode_two",
+      "statement": "encode_two a b : Scan.inRange 194 223 a=true -> Scan.cont b=true ->\n  ScanUtf8Encode.encode((a-192)*64+b-128)=[a;b].",
+      "sha256": "66b3583a7601de74af951b8e49a8bf412790a6dcdf43ea13a2b12298e7763dc5"
+    },
+    {
+      "name": "encode_three",
+      "statement": "encode_three a b c : 224<=a<=239 ->\n  ScanUtf8CheckedRange.second3 a b=true -> Scan.cont c=true ->\n  ScanUtf8Encode.encode((a-224)*4096+(b-128)*64+c-128)=[a;b;c].",
+      "sha256": "4d0285b65b9b79e5422e8812250bf626b786f9811663b801843171ce3acca589"
+    },
+    {
+      "name": "encode_four",
+      "statement": "encode_four a b c d : Scan.inRange 240 244 a=true ->\n  ScanUtf8CheckedRange.second4 a b=true -> Scan.cont c=true -> Scan.cont d=true ->\n  ScanUtf8Encode.encode((a-240)*262144+(b-128)*4096+(c-128)*64+d-128)=[a;b;c;d].",
+      "sha256": "c9e86ebce8fdc410805fb7587e0bc3cb3b08369837f03bdfca8422f6f95c5199"
+    },
+    {
+      "name": "step_prefix",
+      "statement": "step_prefix bytes cp n : Forall(fun b=>b<256)bytes ->\n  ScanUtf8List.step bytes=Some(cp,n) ->\n  ScanUtf8Encode.encode cp=firstn n bytes.",
+      "sha256": "e415eae86378c9437edbbb4a662be323584d4202e66c3441433de07a08b3bbd2"
+    },
+    {
+      "name": "step_split",
+      "statement": "step_split bytes cp n : Forall(fun b=>b<256)bytes ->\n  ScanUtf8List.step bytes=Some(cp,n) ->\n  bytes=ScanUtf8Encode.encode cp++skipn n bytes.",
+      "sha256": "44232e296d6b3320da90b39ce07a3efb2e6a1e6a0f675f622249e4f41435ae76"
+    },
+    {
+      "name": "fuel_reencode",
+      "statement": "fuel_reencode fuel bytes scalars : Forall(fun b=>b<256)bytes ->\n  ScanUtf8List.decodeFuel fuel bytes=Some scalars ->\n  ScanUtf8Encode.encodeList scalars=bytes.",
+      "sha256": "90e8b1768cb61dc0ee89a71d7e812f7ade16bc7f12deded3de2362853300e902"
+    },
+    {
+      "name": "decoded",
+      "statement": "decoded bytes scalars : Scan.decodeUTF8 bytes=Some scalars ->\n  ScanUtf8Encode.encodeList scalars=bytes.",
+      "sha256": "46aa547ca095b2e770a3cee9ba58281a91056383a1c6bdb92acbd4392ce7681b"
+    },
+    {
+      "name": "decoded_iff",
+      "statement": "decoded_iff bytes scalars : Scan.decodeUTF8 bytes=Some scalars <->\n  Forall ScanUtf8Roundtrip.Scalar scalars /\\ bytes=ScanUtf8Encode.encodeList scalars.",
+      "sha256": "d4da3d4e872eee85e49764cd9e1049b60e74c808edb2c46ca3dcf1218ba87f14"
+    },
+    {
+      "name": "decoder_injective",
+      "statement": "decoder_injective left right scalars :\n  Scan.decodeUTF8 left=Some scalars -> Scan.decodeUTF8 right=Some scalars -> left=right.",
+      "sha256": "3d26593d08093161a52ff0a9f88e178b6c12577b2d0c1d4471f657781a045388"
+    },
+    {
+      "name": "valid_iff",
+      "statement": "valid_iff bytes : Scan.validUTF8 bytes=true <-> StringStorage.Valid bytes.",
+      "sha256": "baf7b3dfa45204567616c8207d1ec4a818111fcd0ac4d4af6605375dcfac5d2c"
+    }
+  ],
+  "proof_bodies_changed": [
+    "encode_three",
+    "encode_four"
+  ],
+  "other10_proof_bodies_byte_identical": true,
+  "repair_review": [
+    "encode_three proves the same2048<=n<65536 interval via Z.of_nat n, then explicitly transports the comparison to Nat.ltb. This changes only proof representation, not scalar interval or strict guard.",
+    "encode_four factors262144 as64*4096, definitionally equal at nat, and similarly proves the65536<=n<1114112 interval in Z. The original F0/F4 lead/second-byte restrictions and continuation bounds remain in context.",
+    "The local Recover assertion is universally quantified over total, three quotient variables and three remainder variables. It is proved by lia from exact radix64 equations and remainder bounds, together with already-derived original byte bounds. It is not an axiom, output equality premise, oracle or global helper assumption.",
+    "Recover is instantiated with the actual n/64,n/4096,n/262144 and exact modulo remainders using the accepted digits64 equations. Its result is precisely the four original digits, so byte reconstruction remains exact and no alternate normalizer/decoder/fuel is introduced.",
+    "Only the two local arithmetic proofs changed. step_prefix, step_split, fuel_reencode, decoded, decoded_iff, decoder_injective and valid_iff remain byte-identical; all12 public statements and all imports/definitions are preserved."
+  ],
+  "attempt_counts": {
+    "total": 4,
+    "success": 1,
+    "ordinary_failure": 2,
+    "rss_guard_stop": 1,
+    "deadline_stop": 0,
+    "host_memory_stop": 0,
+    "monitor_error": 0,
+    "superseded_success": 0,
+    "prelaunch_admit": 4,
+    "prelaunch_refuse": 0
+  },
+  "attempts": [
+    {
+      "receipt": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-string-utf8-converse-native-attempts/ScanUtf8DecodeEncode-attempt01.json",
+        "sha256": "bb507bfa2fc020f0e972d8ef61160969ca198b267ef0b6a048ca4404603723fa"
+      },
+      "source_sha256": "f3e1a6c9059b0833ef2d445729ff0518b3b161bb660c6356067f50039d8b568e",
+      "object_sha256": null,
+      "exit_code": 1,
+      "seconds": 2.15,
+      "peak_rss_kib": 231328,
+      "classification": "ordinary_failure",
+      "resource_stop": null
+    },
+    {
+      "receipt": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-string-utf8-converse-native-attempts/ScanUtf8DecodeEncode-attempt02.json",
+        "sha256": "5e7363f8385f99a8171637c2b976a4cfb7a3fb4c1ca6cfd9fec2cb46ae74693f"
+      },
+      "source_sha256": "5298f0744154ba31fad58695e9bced7fe9eb71dc8ccb35c8d6288d114ad0603f",
+      "object_sha256": null,
+      "exit_code": 1,
+      "seconds": 2.24,
+      "peak_rss_kib": 230640,
+      "classification": "ordinary_failure",
+      "resource_stop": null
+    },
+    {
+      "receipt": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-string-utf8-converse-native-attempts/ScanUtf8DecodeEncode-attempt03.json",
+        "sha256": "31b5c5e76c1c7627604af9d73110b27c6fdc8f75ac9ad85c4375d1b9181e170e"
+      },
+      "source_sha256": "f79fcc3170b3aac4f1d46f91cfe4d29378567c73357a37d93d7ad1f017c04762",
+      "object_sha256": null,
+      "exit_code": -15,
+      "seconds": 14.71,
+      "peak_rss_kib": 394416,
+      "classification": "rss_stop",
+      "resource_stop": {
+        "rss_kib": 394416,
+        "host_actually_free_kib": 7918816,
+        "host_memory_free_percentage": 83,
+        "seconds": 14.695267874980345
+      }
+    },
+    {
+      "receipt": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-string-utf8-converse-native-attempts/ScanUtf8DecodeEncode-attempt04.json",
+        "sha256": "10b41e11d1b11634d2c2ce997c9cf31b14663ccbd211d0de8e00db7dc0067c93"
+      },
+      "source_sha256": "7e1c10dd1c1ebdb6246926d91b2f06f742b19f9d2204dfaf46911ea0c485e676",
+      "object_sha256": "011481e36609505e0bc1248317bdb9e9d77e7f4ec13f92d980e1e40a3144c1ea",
+      "exit_code": 0,
+      "seconds": 33.77,
+      "peak_rss_kib": 373648,
+      "classification": "success",
+      "resource_stop": null
+    }
+  ],
+  "all_prelaunch_raw_memory_records_reparsed": true,
+  "admitted_module_source_multiset_matches_actual_attempts": true,
+  "exact_compiler_commands_environment_and_binary_pins_verified": true,
+  "six_accepted_runtime_monitor_function_ASTs_unchanged": [
+    "sha",
+    "memory",
+    "preserve_prelaunch_observation",
+    "configuration",
+    "source",
+    "check"
+  ],
+  "guards": {
+    "seconds": 45,
+    "rss_kib": 393216,
+    "host_actually_free_kib": 1048576,
+    "host_memory_free_percentage": 50,
+    "sampling_seconds": 0.05
+  },
+  "required_prelaunch_actually_free_kib": 1441792,
+  "final_pass_metrics": {
+    "seconds": 33.77,
+    "peak_rss_kib": 373648
+  },
+  "resource_history": "Attempt03 genuinely exceeded unchanged393216KiB compiler RSS cap at394416KiB and was stopped with exit-15; no host or deadline threshold was crossed. Failed/stopped sources/logs remain archived. Final pass remains under original RSS/time bounds; no guard lowering or resource-policy change occurred.",
+  "all13_import_pairs_rehashed": true,
+  "future_kernel_required_explicit_targets": [
+    "ScanDecodedBytes",
+    "ScanUtf8Size",
+    "ScanDecodedScalars",
+    "ScanUtf8Cursor",
+    "ScanUtf8Library",
+    "StringCursorFold",
+    "ScanDecimalRender",
+    "DisplayAccumulator",
+    "DisplayEscape",
+    "DisplayIdentifier",
+    "DisplayName",
+    "DisplayStringCursor",
+    "StringStorage",
+    "ScanUtf8DecodeEncode"
+  ],
+  "future_candidate_pair_count": 5677,
+  "final_diagnostic_or_assumption_markers": false,
+  "findings": [],
+  "scope": "Pure exact UTF8 source-byte representation prerequisite only. All13 Main imports plus newtarget await explicit independent kernel checking. String/RSlice typed bridges, physical interning/promotion/reset, primitive/native realization and complete port remain separate.",
+  "execution_scope": {
+    "source_metadata_only": true,
+    "F_NOCACHE_streaming65536bytes": true,
+    "compiler_kernel_HOL_jobs": 0,
+    "helper_import_execution": false,
+    "process_FIFO_host_probe_operations": false,
+    "source_edits": false,
+    "full_port_complete": false
+  }
+}

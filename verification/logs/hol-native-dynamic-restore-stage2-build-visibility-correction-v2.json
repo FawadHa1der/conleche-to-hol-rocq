@@ -1,0 +1,3340 @@
+{
+  "schema_version": 1,
+  "status": "source_only_visibility_correction_proposed_not_compiled_or_proved",
+  "recorded_utc": "2026-12-03T19:02:31.297461+00:00",
+  "original_proposal": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage2-build-proposal-v1.json",
+    "sha256": "db4b2bc474a479be3daa6d01cb43a21dd421a6b8b70fc213532402a70bbb30df"
+  },
+  "original_builder": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage2-build-v1.py",
+    "sha256": "f6b4c08386c1faca272e6835202d8c716219327af034766567c6fe6b63ab33b1"
+  },
+  "failed_receipt": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/dynamic-restore-stage2-build-v1/build-checkpoint.json",
+    "sha256": "8cb168e25ea8cb11fb7c6a666509802203426b1be62b44276f2255b426c36cb5"
+  },
+  "failed_archive_manifest": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage2-build-attempt1/archive-manifest.json",
+    "sha256": "e170eeada2f1d85264627582814ba9f002e301d4ccfe8066ad1d578971e906dc"
+  },
+  "failed_attempt": {
+    "commands": 145,
+    "successful_commands": 144,
+    "ordinary_compile_failures": 1,
+    "successful_units": [
+      "Native_dynamic_restore_stage2_prestate",
+      "Source_refinement_inference",
+      "Source_cached_control",
+      "Source_cached_invariant",
+      "Source_cached_level_operation"
+    ],
+    "failed_unit": "Source_inference_frame_atoms",
+    "failed_log": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/dynamic-restore-stage2-build-v1/compile_source_inference_frame_atoms.log",
+      "sha256": "5100df4b721da809d01d28396612da26d518b53d9116ea910af87f9ee9a1ff94"
+    },
+    "actual_exit_code": 2,
+    "guard_stops": 0,
+    "monitor_exceptions": 0,
+    "cleanup_events": 0,
+    "remaining_groups_in_receipts": 0,
+    "all_619_archive_files_hash_equal_native_inputs": true,
+    "no_fresh_process_observation": true
+  },
+  "diagnosis": "OCaml open is lexical and does not re-export imported values. The original sources rely on previously opened theorem modules. Restoring only Hol_fast/Con_leche implicit opens omitted the historically required theorem-provider names. SOURCE_LEVELS_RANGE and SOURCE_LEVELS_BOUND exist in Source_projection_run, already in accepted446. No logical premise or theorem statement is missing for this compiler error.",
+  "scope": {
+    "original_source_units": 31,
+    "fresh_compilation_units": 33,
+    "source_files_changed": 0,
+    "source_bytes_and_theorem_quotations_unchanged": true,
+    "cohort_membership_and_order_unchanged": true,
+    "added_compile_open_occurrences": 67,
+    "affected_source_units": 17,
+    "direct_reference_evidence": 121,
+    "distinct_provider_modules": 21,
+    "baseline_provider_modules": 17,
+    "earlier_cohort_provider_modules": 4,
+    "unambiguous_direct_provider_per_reference": true
+  },
+  "fixes": {
+    "Source_inference_frame_atoms": {
+      "original_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_inference_frame_atoms.ml",
+        "sha256": "beb8516d2873a185fe7ba8849bd331062c2f54d167eec28df0da8fba700816f0"
+      },
+      "original_source_open_order": [
+        "Con_leche",
+        "Source_inference",
+        "Source_constants",
+        "Source_value_scope",
+        "Source_shift_calls"
+      ],
+      "original_recorded_compile_opens": [],
+      "additional_compile_opens": [
+        "Source_projection_run",
+        "Source_syntax"
+      ],
+      "referenced_identifiers": [
+        {
+          "identifier": "SOURCE_BVARBOUND",
+          "provider": "Source_syntax",
+          "consumer_lines": [
+            51,
+            56
+          ],
+          "provider_definition_line": 38,
+          "provider_binding_sha256": "d61ca31470b19e13eafba58a4169cd183a51b905b01f75e3a2206b01901b9da3"
+        },
+        {
+          "identifier": "SOURCE_FRAME_FVAR_TYPE",
+          "provider": "Source_syntax",
+          "consumer_lines": [
+            38
+          ],
+          "provider_definition_line": 238,
+          "provider_binding_sha256": "49cac3ea73b91a91dc68ca9beb351e139244d024dab698b59f54bb04505b37e6"
+        },
+        {
+          "identifier": "SOURCE_FVARRANGE",
+          "provider": "Source_syntax",
+          "consumer_lines": [
+            51,
+            56
+          ],
+          "provider_definition_line": 49,
+          "provider_binding_sha256": "42e1a88dfe41130e293fce0551b05cf01b6fc96131c5274ac15e5ae12d95e513"
+        },
+        {
+          "identifier": "SOURCE_LEVELS_BOUND",
+          "provider": "Source_projection_run",
+          "consumer_lines": [
+            32
+          ],
+          "provider_definition_line": 12,
+          "provider_binding_sha256": "c40c5ad9d2425a164e3905116d79768c08cc34041ed49990baa2a4b7f397dc13"
+        },
+        {
+          "identifier": "SOURCE_LEVELS_RANGE",
+          "provider": "Source_projection_run",
+          "consumer_lines": [
+            32
+          ],
+          "provider_definition_line": 8,
+          "provider_binding_sha256": "bc69a4453c338851149f95b0a420da6295de3bebd8d569829e645640f0028127"
+        }
+      ],
+      "providers": {
+        "Source_projection_run": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_projection_run.ml",
+            "sha256": "d2f9816c6ea5fc8dcb13c542e3d4239197bc509c9a6132ec6204c6fc3cf7d04b"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/table21-original-v1/source_projection_run.ml",
+            "sha256": "d2f9816c6ea5fc8dcb13c542e3d4239197bc509c9a6132ec6204c6fc3cf7d04b"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_projection_run.cmi",
+            "unit": "Source_projection_run",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/table21-original-v1/source_projection_run.cmi",
+            "sha256": "c31710debff4f0f99ff617a405c62f4e467bdeec143f9791af14b2b4d335432d",
+            "expected_crc": "7ffba3beb8d5233d70c0f25be19dbd53"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/table21-original-v1/source_projection_run.cmo",
+            "sha256": "62679ef9d6177b128c5ced7a023a6a290783b84efa301c21f656290b96ed462e"
+          },
+          "self_crc": "7ffba3beb8d5233d70c0f25be19dbd53",
+          "current_liveness_claim": false
+        },
+        "Source_syntax": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_syntax.ml",
+            "sha256": "041302bbaef4020fa1741b933a35309e3bb71ee131c6371ca5886e4f7141cf3b"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_syntax.ml",
+            "sha256": "041302bbaef4020fa1741b933a35309e3bb71ee131c6371ca5886e4f7141cf3b"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_syntax.cmi",
+            "unit": "Source_syntax",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_syntax.cmi",
+            "sha256": "280d39f6816d0f99265ec5a79a7c0a441de326dc485faf1dbff649b1dc2824ef",
+            "expected_crc": "e37bc206bcbda96eab12aac5f694647a"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_syntax.cmo",
+            "sha256": "e8c4645e235b2ccc3bd1b5876a2bc65f7ee818a7b894ea59e3fff019ad012e6c"
+          },
+          "self_crc": "e37bc206bcbda96eab12aac5f694647a",
+          "current_liveness_claim": false
+        }
+      },
+      "all_provider_edges_in_original_required_initializers_and_relocation_globals": true,
+      "all_providers_available_before_consumer": true,
+      "ambiguous_referenced_names_between_added_modules": []
+    },
+    "Source_inference_frame_compound": {
+      "original_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_inference_frame_compound.ml",
+        "sha256": "eab84f1540a1a31336de4a1201d90f93dd2f15b26ac8e3d0e79fc0694b977748"
+      },
+      "original_source_open_order": [
+        "Con_leche",
+        "Source_inference",
+        "Source_frame",
+        "Source_io_app",
+        "Source_io_let",
+        "Source_projection_frames",
+        "Source_inference_frame_atoms"
+      ],
+      "original_recorded_compile_opens": [],
+      "additional_compile_opens": [
+        "Source_constants",
+        "Source_io",
+        "Source_projection",
+        "Source_shift_calls",
+        "Source_syntax"
+      ],
+      "referenced_identifiers": [
+        {
+          "identifier": "SOURCE_BVARBOUND",
+          "provider": "Source_syntax",
+          "consumer_lines": [
+            38
+          ],
+          "provider_definition_line": 38,
+          "provider_binding_sha256": "d61ca31470b19e13eafba58a4169cd183a51b905b01f75e3a2206b01901b9da3"
+        },
+        {
+          "identifier": "SOURCE_CALLS_FRAMES",
+          "provider": "Source_shift_calls",
+          "consumer_lines": [
+            27,
+            34,
+            53
+          ],
+          "provider_definition_line": 42,
+          "provider_binding_sha256": "361b48d1f1e4e9a471629980ff87436ed6891cf477183aa1f9e9f278a89b407a"
+        },
+        {
+          "identifier": "SOURCE_CLOSED_FRAME",
+          "provider": "Source_constants",
+          "consumer_lines": [
+            38
+          ],
+          "provider_definition_line": 22,
+          "provider_binding_sha256": "2be44dece0d040659a85e6dda6786b097c094486a90d47ad59f12356230c9195"
+        },
+        {
+          "identifier": "SOURCE_FRAME_APP",
+          "provider": "Source_io",
+          "consumer_lines": [
+            24
+          ],
+          "provider_definition_line": 20,
+          "provider_binding_sha256": "1626c822114346e15ff80915beb48988b05be012d09de71fd8a63d0f8a216250"
+        },
+        {
+          "identifier": "SOURCE_FRAME_INSTANTIATE",
+          "provider": "Source_syntax",
+          "consumer_lines": [
+            20,
+            45
+          ],
+          "provider_definition_line": 182,
+          "provider_binding_sha256": "7f0bd63ce19a3da8d539d28c136e8f75a39d594f478f65ab96ba7bd04198d36d"
+        },
+        {
+          "identifier": "SOURCE_FRAME_LAM",
+          "provider": "Source_io",
+          "consumer_lines": [
+            31
+          ],
+          "provider_definition_line": 15,
+          "provider_binding_sha256": "6db9d1ba798f5ef4bb146e2c1de88d666fdae9cfbe4e151b4b3efeafe097f337"
+        },
+        {
+          "identifier": "SOURCE_FRAME_PROJ",
+          "provider": "Source_projection",
+          "consumer_lines": [
+            49
+          ],
+          "provider_definition_line": 11,
+          "provider_binding_sha256": "ae86b8ca43d3165a412846e06fed559e8753e4b619c9062d73fb7324bb861d91"
+        },
+        {
+          "identifier": "SOURCE_FVARRANGE",
+          "provider": "Source_syntax",
+          "consumer_lines": [
+            38
+          ],
+          "provider_definition_line": 49,
+          "provider_binding_sha256": "42e1a88dfe41130e293fce0551b05cf01b6fc96131c5274ac15e5ae12d95e513"
+        },
+        {
+          "identifier": "SOURCE_UNARY_FRAMES",
+          "provider": "Source_shift_calls",
+          "consumer_lines": [
+            27,
+            34,
+            53
+          ],
+          "provider_definition_line": 33,
+          "provider_binding_sha256": "5757964bd2e8500d3beab2b5fef375987d11c79673326ad20dbd6ace2cebeed9"
+        }
+      ],
+      "providers": {
+        "Source_constants": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_constants.ml",
+            "sha256": "dbcd63ddeaf07bd14dfbd50c11fddea686277a346d933b56100126766a68d018"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_constants.ml",
+            "sha256": "dbcd63ddeaf07bd14dfbd50c11fddea686277a346d933b56100126766a68d018"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_constants.cmi",
+            "unit": "Source_constants",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_constants.cmi",
+            "sha256": "3240d1cdce865babe6b0ca9224807180d9318697d5ea4cf9cb81e575e0fce08b",
+            "expected_crc": "54eb6837897b54d01b737a06bc47b158"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_constants.cmo",
+            "sha256": "ce162958840ddac6c69602f148089116796f3e1f8fe89868cbbd05294ffb7410"
+          },
+          "self_crc": "54eb6837897b54d01b737a06bc47b158",
+          "current_liveness_claim": false
+        },
+        "Source_io": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_io.ml",
+            "sha256": "2de74325e1bb67e4e8f2fba6c94ceb851bd15c490dbf37acd9f30f76a6e610fc"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_io.ml",
+            "sha256": "2de74325e1bb67e4e8f2fba6c94ceb851bd15c490dbf37acd9f30f76a6e610fc"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_io.cmi",
+            "unit": "Source_io",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_io.cmi",
+            "sha256": "82821f6950c4a6de5512a05df7e419a7ca1a7b207f5c82f5ac25526247c34ebe",
+            "expected_crc": "baa62cea8a41226bec1c7090d3a1c636"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_io.cmo",
+            "sha256": "75517252cf61c5e5d36f1ec3ea0d19fe9e70b211677ca287bd1c930499142863"
+          },
+          "self_crc": "baa62cea8a41226bec1c7090d3a1c636",
+          "current_liveness_claim": false
+        },
+        "Source_projection": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_projection.ml",
+            "sha256": "868ac21cfdd337da674f2e49a3a0c76fea5401389025381f092adc151e3e4b6a"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_projection.ml",
+            "sha256": "868ac21cfdd337da674f2e49a3a0c76fea5401389025381f092adc151e3e4b6a"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_projection.cmi",
+            "unit": "Source_projection",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_projection.cmi",
+            "sha256": "246aa435429a1a4bfaee6aa155d3b88b156f02acdd90968823dfbd0f28cf5d81",
+            "expected_crc": "3e634e01f17ff710db8ba9ff90e13709"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_projection.cmo",
+            "sha256": "ec9af2e118c9ea33a8952a970a119712771d5ea9442138e31455fdeda03dc77c"
+          },
+          "self_crc": "3e634e01f17ff710db8ba9ff90e13709",
+          "current_liveness_claim": false
+        },
+        "Source_shift_calls": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_shift_calls.ml",
+            "sha256": "89d1ba17878120a46111e672d72c99b18e6c4f0d6576228e8983ce32a10b5396"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_shift_calls.ml",
+            "sha256": "89d1ba17878120a46111e672d72c99b18e6c4f0d6576228e8983ce32a10b5396"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_shift_calls.cmi",
+            "unit": "Source_shift_calls",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_shift_calls.cmi",
+            "sha256": "ba93701a51a796f339a116ff0bb180fd05bcbf2432d2bb39b7875549549356a1",
+            "expected_crc": "b3cac14cc5673a9b3e74c2d1c79ab7da"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_shift_calls.cmo",
+            "sha256": "5166d9bb174605441203e9f9047cacc9d858238733b3b78787ea1c5b6ae1d5e8"
+          },
+          "self_crc": "b3cac14cc5673a9b3e74c2d1c79ab7da",
+          "current_liveness_claim": false
+        },
+        "Source_syntax": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_syntax.ml",
+            "sha256": "041302bbaef4020fa1741b933a35309e3bb71ee131c6371ca5886e4f7141cf3b"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_syntax.ml",
+            "sha256": "041302bbaef4020fa1741b933a35309e3bb71ee131c6371ca5886e4f7141cf3b"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_syntax.cmi",
+            "unit": "Source_syntax",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_syntax.cmi",
+            "sha256": "280d39f6816d0f99265ec5a79a7c0a441de326dc485faf1dbff649b1dc2824ef",
+            "expected_crc": "e37bc206bcbda96eab12aac5f694647a"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_syntax.cmo",
+            "sha256": "e8c4645e235b2ccc3bd1b5876a2bc65f7ee818a7b894ea59e3fff019ad012e6c"
+          },
+          "self_crc": "e37bc206bcbda96eab12aac5f694647a",
+          "current_liveness_claim": false
+        }
+      },
+      "all_provider_edges_in_original_required_initializers_and_relocation_globals": true,
+      "all_providers_available_before_consumer": true,
+      "ambiguous_referenced_names_between_added_modules": []
+    },
+    "Source_normal_frames": {
+      "original_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_normal_frames.ml",
+        "sha256": "640993997b33fd050eea4104e76c31e059224564d3ea3c708ae928f20cd40788"
+      },
+      "original_source_open_order": [
+        "Con_leche",
+        "Source_native_execution",
+        "Source_delta",
+        "Source_value_scope",
+        "Source_projection_run"
+      ],
+      "original_recorded_compile_opens": [],
+      "additional_compile_opens": [
+        "Source_constants",
+        "Source_nat_reduction",
+        "Source_native_sound",
+        "Source_syntax"
+      ],
+      "referenced_identifiers": [
+        {
+          "identifier": "SOURCE_BVARBOUND",
+          "provider": "Source_syntax",
+          "consumer_lines": [
+            16
+          ],
+          "provider_definition_line": 38,
+          "provider_binding_sha256": "d61ca31470b19e13eafba58a4169cd183a51b905b01f75e3a2206b01901b9da3"
+        },
+        {
+          "identifier": "SOURCE_CLOSED_FRAME",
+          "provider": "Source_constants",
+          "consumer_lines": [
+            20,
+            29
+          ],
+          "provider_definition_line": 22,
+          "provider_binding_sha256": "2be44dece0d040659a85e6dda6786b097c094486a90d47ad59f12356230c9195"
+        },
+        {
+          "identifier": "SOURCE_CLOSED_WITH_PARAMS",
+          "provider": "Source_constants",
+          "consumer_lines": [
+            30
+          ],
+          "provider_definition_line": 34,
+          "provider_binding_sha256": "2d0b79fd938e8f63c47d3f655dc540aaa2d515067c124390874f9c800118089b"
+        },
+        {
+          "identifier": "SOURCE_FRAME_MKAPPN",
+          "provider": "Source_nat_reduction",
+          "consumer_lines": [
+            28,
+            31
+          ],
+          "provider_definition_line": 19,
+          "provider_binding_sha256": "a0285cc466ffde079d6611146c6ad5fab55194dd6e75e72d8ba7f34afc54db34"
+        },
+        {
+          "identifier": "SOURCE_FVARRANGE",
+          "provider": "Source_syntax",
+          "consumer_lines": [
+            16
+          ],
+          "provider_definition_line": 49,
+          "provider_binding_sha256": "42e1a88dfe41130e293fce0551b05cf01b6fc96131c5274ac15e5ae12d95e513"
+        },
+        {
+          "identifier": "SOURCE_NATIVE_RESULT_CLOSED",
+          "provider": "Source_native_sound",
+          "consumer_lines": [
+            17
+          ],
+          "provider_definition_line": 50,
+          "provider_binding_sha256": "01d2e7bd5d2a179b83c730b99ad412bf986df981f7ed54c967a3b48e93fa3dd8"
+        },
+        {
+          "identifier": "SOURCE_NATIVE_UNARY_SUCCESS",
+          "provider": "Source_native_sound",
+          "consumer_lines": [
+            16
+          ],
+          "provider_definition_line": 10,
+          "provider_binding_sha256": "80df54f04a4323fcf6bde14a68f04fe92ebc36ef447dfd60cda0b9679e8879eb"
+        }
+      ],
+      "providers": {
+        "Source_constants": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_constants.ml",
+            "sha256": "dbcd63ddeaf07bd14dfbd50c11fddea686277a346d933b56100126766a68d018"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_constants.ml",
+            "sha256": "dbcd63ddeaf07bd14dfbd50c11fddea686277a346d933b56100126766a68d018"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_constants.cmi",
+            "unit": "Source_constants",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_constants.cmi",
+            "sha256": "3240d1cdce865babe6b0ca9224807180d9318697d5ea4cf9cb81e575e0fce08b",
+            "expected_crc": "54eb6837897b54d01b737a06bc47b158"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_constants.cmo",
+            "sha256": "ce162958840ddac6c69602f148089116796f3e1f8fe89868cbbd05294ffb7410"
+          },
+          "self_crc": "54eb6837897b54d01b737a06bc47b158",
+          "current_liveness_claim": false
+        },
+        "Source_nat_reduction": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_nat_reduction.ml",
+            "sha256": "33cecb4c494b7089bedd10087cca3f30c6f0c01a1b9cd9acd063e9788e934257"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_nat_reduction.ml",
+            "sha256": "33cecb4c494b7089bedd10087cca3f30c6f0c01a1b9cd9acd063e9788e934257"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_nat_reduction.cmi",
+            "unit": "Source_nat_reduction",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_nat_reduction.cmi",
+            "sha256": "c6dc1ab4997c3baa3c39c15fc9e08cfc6fd4b770b9ac29fa54688dc3633eef17",
+            "expected_crc": "074f98928370aa15f1c917a4910e4c8b"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_nat_reduction.cmo",
+            "sha256": "9f3ed91d60d7907c14c937391eb163b7a00db2dc47164dbaf22d7e76a831a3c8"
+          },
+          "self_crc": "074f98928370aa15f1c917a4910e4c8b",
+          "current_liveness_claim": false
+        },
+        "Source_native_sound": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_native_sound.ml",
+            "sha256": "a0c64cb6a66c3df88bf5f1bd25cb3b4d377ec67b293ef148888cb9dafeba0af5"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_native_sound.ml",
+            "sha256": "a0c64cb6a66c3df88bf5f1bd25cb3b4d377ec67b293ef148888cb9dafeba0af5"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_native_sound.cmi",
+            "unit": "Source_native_sound",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_native_sound.cmi",
+            "sha256": "36286b6c7d84bdc0f820e9bdc38ca2eaa12f47e16f10276973b49c7fd50784b1",
+            "expected_crc": "2b6672aa1ec9904a4ea7284f5c23676f"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_native_sound.cmo",
+            "sha256": "0ddbea37d00d59d914092b40b89e971c4dbd32380e9e59b053f53875e198e6b7"
+          },
+          "self_crc": "2b6672aa1ec9904a4ea7284f5c23676f",
+          "current_liveness_claim": false
+        },
+        "Source_syntax": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_syntax.ml",
+            "sha256": "041302bbaef4020fa1741b933a35309e3bb71ee131c6371ca5886e4f7141cf3b"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_syntax.ml",
+            "sha256": "041302bbaef4020fa1741b933a35309e3bb71ee131c6371ca5886e4f7141cf3b"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_syntax.cmi",
+            "unit": "Source_syntax",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_syntax.cmi",
+            "sha256": "280d39f6816d0f99265ec5a79a7c0a441de326dc485faf1dbff649b1dc2824ef",
+            "expected_crc": "e37bc206bcbda96eab12aac5f694647a"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_syntax.cmo",
+            "sha256": "e8c4645e235b2ccc3bd1b5876a2bc65f7ee818a7b894ea59e3fff019ad012e6c"
+          },
+          "self_crc": "e37bc206bcbda96eab12aac5f694647a",
+          "current_liveness_claim": false
+        }
+      },
+      "all_provider_edges_in_original_required_initializers_and_relocation_globals": true,
+      "all_providers_available_before_consumer": true,
+      "ambiguous_referenced_names_between_added_modules": []
+    },
+    "Source_shift_eager": {
+      "original_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_shift_eager.ml",
+        "sha256": "450655105448b974bb5d3f88329ccc8ec15c62f50a143f2a80eda2002f7c4cd0"
+      },
+      "original_source_open_order": [
+        "Con_leche",
+        "Source_inference",
+        "Source_shift_calls"
+      ],
+      "original_recorded_compile_opens": [],
+      "additional_compile_opens": [
+        "Source_depth_shift"
+      ],
+      "referenced_identifiers": [
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            23
+          ],
+          "provider_definition_line": 6,
+          "provider_binding_sha256": "7bcc5dd01eb127f0b37f97c5594e57ab7b427eea92752476c534396ba7739a94"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT_INVERSE",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            20
+          ],
+          "provider_definition_line": 37,
+          "provider_binding_sha256": "b2d058beceff96baaf53c66430da8c4d2850d6427a7a528c0ef2d497b9c43a60"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_UNSHIFT",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            20
+          ],
+          "provider_definition_line": 17,
+          "provider_binding_sha256": "0da4e724504a0f896854cd9e12304d4d0d1846c2b91e942e0324031e01fd29ea"
+        }
+      ],
+      "providers": {
+        "Source_depth_shift": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_depth_shift.ml",
+            "sha256": "ff0ddae684d502c36aa5b64e75a147cdd91b11b282f01ff1ed83aa9ef7a24eb8"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_shift.ml",
+            "sha256": "ff0ddae684d502c36aa5b64e75a147cdd91b11b282f01ff1ed83aa9ef7a24eb8"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_depth_shift.cmi",
+            "unit": "Source_depth_shift",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_shift.cmi",
+            "sha256": "a6e70821827eacf8a72fb556bb8424133400100b70ef4cf9681fe73dcca8c809",
+            "expected_crc": "33a0dcd35979463a8f93f32d70081cbf"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_shift.cmo",
+            "sha256": "b8db1fab8353e5fda043c0371af4847807cf52d69e3b099acad68d65888dc45e"
+          },
+          "self_crc": "33a0dcd35979463a8f93f32d70081cbf",
+          "current_liveness_claim": false
+        }
+      },
+      "all_provider_edges_in_original_required_initializers_and_relocation_globals": true,
+      "all_providers_available_before_consumer": true,
+      "ambiguous_referenced_names_between_added_modules": []
+    },
+    "Source_shift_infer_guards": {
+      "original_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_shift_infer_guards.ml",
+        "sha256": "24b00df3befef642b453a47d0677e1128685a73767b76563853b1f86e1116b70"
+      },
+      "original_source_open_order": [
+        "Con_leche",
+        "Source_inference",
+        "Source_projection_frames",
+        "Source_shift_calls",
+        "Source_shift_leaves",
+        "Source_shift_bulk"
+      ],
+      "original_recorded_compile_opens": [],
+      "additional_compile_opens": [
+        "Source_depth_gap",
+        "Source_depth_shift"
+      ],
+      "referenced_identifiers": [
+        {
+          "identifier": "SOURCE_DEPTH_MAP",
+          "provider": "Source_depth_gap",
+          "consumer_lines": [
+            37,
+            38,
+            40,
+            41
+          ],
+          "provider_definition_line": 46,
+          "provider_binding_sha256": "45b4c270d6017ccfc076bc15d2383f079d4028ea7d0325eb0a8949cfbef44596"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            12,
+            20,
+            37
+          ],
+          "provider_definition_line": 6,
+          "provider_binding_sha256": "7bcc5dd01eb127f0b37f97c5594e57ab7b427eea92752476c534396ba7739a94"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT_ARGS",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            36
+          ],
+          "provider_definition_line": 79,
+          "provider_binding_sha256": "beaa30b8fc86f41d634e126ca540fdade37a6a215234b4c940c0c0eb0033246e"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT_HEAD",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            36
+          ],
+          "provider_definition_line": 74,
+          "provider_binding_sha256": "31fab3abf47a3cf9fb694196c29f3d67a6976be65514813f2db670d237bfe254"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT_INST",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            12
+          ],
+          "provider_definition_line": 63,
+          "provider_binding_sha256": "709390be19acc448bc101e14b8ef32dbef333e1724822da4b43af18ea77f72d7"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT_SELF",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            27
+          ],
+          "provider_definition_line": 51,
+          "provider_binding_sha256": "72c262749d5c59fcf180701dc4b14d5ed15fe7967fa6a0f5cbe6e28fa2c1e8e2"
+        }
+      ],
+      "providers": {
+        "Source_depth_gap": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_depth_gap.ml",
+            "sha256": "69a74b03df9b3f0249e5ca58111b4022e53aa8d04afd2d0344026cca6dc8c605"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_gap.ml",
+            "sha256": "69a74b03df9b3f0249e5ca58111b4022e53aa8d04afd2d0344026cca6dc8c605"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_depth_gap.cmi",
+            "unit": "Source_depth_gap",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_gap.cmi",
+            "sha256": "11346f6c1653983be5247ac448b96f10091bc21f02cac7a1952e76230b902153",
+            "expected_crc": "b128c844793f74397efad711f863962d"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_gap.cmo",
+            "sha256": "774ce37d9497af36d85220a606fab7664e1775ec6bb674d5aa2d6fbc74ac6b1a"
+          },
+          "self_crc": "b128c844793f74397efad711f863962d",
+          "current_liveness_claim": false
+        },
+        "Source_depth_shift": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_depth_shift.ml",
+            "sha256": "ff0ddae684d502c36aa5b64e75a147cdd91b11b282f01ff1ed83aa9ef7a24eb8"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_shift.ml",
+            "sha256": "ff0ddae684d502c36aa5b64e75a147cdd91b11b282f01ff1ed83aa9ef7a24eb8"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_depth_shift.cmi",
+            "unit": "Source_depth_shift",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_shift.cmi",
+            "sha256": "a6e70821827eacf8a72fb556bb8424133400100b70ef4cf9681fe73dcca8c809",
+            "expected_crc": "33a0dcd35979463a8f93f32d70081cbf"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_shift.cmo",
+            "sha256": "b8db1fab8353e5fda043c0371af4847807cf52d69e3b099acad68d65888dc45e"
+          },
+          "self_crc": "33a0dcd35979463a8f93f32d70081cbf",
+          "current_liveness_claim": false
+        }
+      },
+      "all_provider_edges_in_original_required_initializers_and_relocation_globals": true,
+      "all_providers_available_before_consumer": true,
+      "ambiguous_referenced_names_between_added_modules": []
+    },
+    "Source_shift_application": {
+      "original_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_shift_application.ml",
+        "sha256": "f3241472f3eed760384729b909f3f02f2f64ea7b63d0d75de40909f0f9518002"
+      },
+      "original_source_open_order": [
+        "Con_leche",
+        "Source_inference",
+        "Source_io_app",
+        "Source_shift_calls",
+        "Source_shift_infer_checks"
+      ],
+      "original_recorded_compile_opens": [],
+      "additional_compile_opens": [
+        "Source_depth_gap",
+        "Source_depth_shift",
+        "Source_io"
+      ],
+      "referenced_identifiers": [
+        {
+          "identifier": "SOURCE_DEPTH_MAP",
+          "provider": "Source_depth_gap",
+          "consumer_lines": [
+            13,
+            29,
+            30,
+            40
+          ],
+          "provider_definition_line": 46,
+          "provider_binding_sha256": "45b4c270d6017ccfc076bc15d2383f079d4028ea7d0325eb0a8949cfbef44596"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            29,
+            46
+          ],
+          "provider_definition_line": 6,
+          "provider_binding_sha256": "7bcc5dd01eb127f0b37f97c5594e57ab7b427eea92752476c534396ba7739a94"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT_INST",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            40
+          ],
+          "provider_definition_line": 63,
+          "provider_binding_sha256": "709390be19acc448bc101e14b8ef32dbef333e1724822da4b43af18ea77f72d7"
+        },
+        {
+          "identifier": "SOURCE_FRAME_APP",
+          "provider": "Source_io",
+          "consumer_lines": [
+            45
+          ],
+          "provider_definition_line": 20,
+          "provider_binding_sha256": "1626c822114346e15ff80915beb48988b05be012d09de71fd8a63d0f8a216250"
+        }
+      ],
+      "providers": {
+        "Source_depth_gap": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_depth_gap.ml",
+            "sha256": "69a74b03df9b3f0249e5ca58111b4022e53aa8d04afd2d0344026cca6dc8c605"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_gap.ml",
+            "sha256": "69a74b03df9b3f0249e5ca58111b4022e53aa8d04afd2d0344026cca6dc8c605"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_depth_gap.cmi",
+            "unit": "Source_depth_gap",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_gap.cmi",
+            "sha256": "11346f6c1653983be5247ac448b96f10091bc21f02cac7a1952e76230b902153",
+            "expected_crc": "b128c844793f74397efad711f863962d"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_gap.cmo",
+            "sha256": "774ce37d9497af36d85220a606fab7664e1775ec6bb674d5aa2d6fbc74ac6b1a"
+          },
+          "self_crc": "b128c844793f74397efad711f863962d",
+          "current_liveness_claim": false
+        },
+        "Source_depth_shift": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_depth_shift.ml",
+            "sha256": "ff0ddae684d502c36aa5b64e75a147cdd91b11b282f01ff1ed83aa9ef7a24eb8"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_shift.ml",
+            "sha256": "ff0ddae684d502c36aa5b64e75a147cdd91b11b282f01ff1ed83aa9ef7a24eb8"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_depth_shift.cmi",
+            "unit": "Source_depth_shift",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_shift.cmi",
+            "sha256": "a6e70821827eacf8a72fb556bb8424133400100b70ef4cf9681fe73dcca8c809",
+            "expected_crc": "33a0dcd35979463a8f93f32d70081cbf"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_shift.cmo",
+            "sha256": "b8db1fab8353e5fda043c0371af4847807cf52d69e3b099acad68d65888dc45e"
+          },
+          "self_crc": "33a0dcd35979463a8f93f32d70081cbf",
+          "current_liveness_claim": false
+        },
+        "Source_io": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_io.ml",
+            "sha256": "2de74325e1bb67e4e8f2fba6c94ceb851bd15c490dbf37acd9f30f76a6e610fc"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_io.ml",
+            "sha256": "2de74325e1bb67e4e8f2fba6c94ceb851bd15c490dbf37acd9f30f76a6e610fc"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_io.cmi",
+            "unit": "Source_io",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_io.cmi",
+            "sha256": "82821f6950c4a6de5512a05df7e419a7ca1a7b207f5c82f5ac25526247c34ebe",
+            "expected_crc": "baa62cea8a41226bec1c7090d3a1c636"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_io.cmo",
+            "sha256": "75517252cf61c5e5d36f1ec3ea0d19fe9e70b211677ca287bd1c930499142863"
+          },
+          "self_crc": "baa62cea8a41226bec1c7090d3a1c636",
+          "current_liveness_claim": false
+        }
+      },
+      "all_provider_edges_in_original_required_initializers_and_relocation_globals": true,
+      "all_providers_available_before_consumer": true,
+      "ambiguous_referenced_names_between_added_modules": []
+    },
+    "Source_shift_reduction": {
+      "original_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_shift_reduction.ml",
+        "sha256": "98333d8f851c27567543f7d955b2d008e38f2c82d90b55cd4631a5a99a4a5393"
+      },
+      "original_source_open_order": [
+        "Con_leche",
+        "Source_iota",
+        "Source_delta",
+        "Source_value_scope",
+        "Source_shift_leaves"
+      ],
+      "original_recorded_compile_opens": [],
+      "additional_compile_opens": [
+        "Source_block_shape",
+        "Source_constants",
+        "Source_depth_shift",
+        "Source_major"
+      ],
+      "referenced_identifiers": [
+        {
+          "identifier": "SOURCE_CLOSED_WITH_PARAMS",
+          "provider": "Source_constants",
+          "consumer_lines": [
+            43
+          ],
+          "provider_definition_line": 34,
+          "provider_binding_sha256": "2d0b79fd938e8f63c47d3f655dc540aaa2d515067c124390874f9c800118089b"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            17,
+            23,
+            28,
+            33,
+            59
+          ],
+          "provider_definition_line": 6,
+          "provider_binding_sha256": "7bcc5dd01eb127f0b37f97c5594e57ab7b427eea92752476c534396ba7739a94"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT_APPS",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            40
+          ],
+          "provider_definition_line": 84,
+          "provider_binding_sha256": "984aa03c54b51e43a6d031dddafd71ea18d5cb32fbcd5334774ab3c97f4eedee"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT_ARGS",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            57
+          ],
+          "provider_definition_line": 79,
+          "provider_binding_sha256": "beaa30b8fc86f41d634e126ca540fdade37a6a215234b4c940c0c0eb0033246e"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT_HEAD",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            22,
+            27,
+            32,
+            57
+          ],
+          "provider_definition_line": 74,
+          "provider_binding_sha256": "31fab3abf47a3cf9fb694196c29f3d67a6976be65514813f2db670d237bfe254"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT_INST",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            11,
+            19
+          ],
+          "provider_definition_line": 63,
+          "provider_binding_sha256": "709390be19acc448bc101e14b8ef32dbef333e1724822da4b43af18ea77f72d7"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT_SELF",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            45
+          ],
+          "provider_definition_line": 51,
+          "provider_binding_sha256": "72c262749d5c59fcf180701dc4b14d5ed15fe7967fa6a0f5cbe6e28fa2c1e8e2"
+        },
+        {
+          "identifier": "SOURCE_IS_CTOR_APP",
+          "provider": "Source_major",
+          "consumer_lines": [
+            32
+          ],
+          "provider_definition_line": 20,
+          "provider_binding_sha256": "6396290aa9ac07d753c23193ca2f8ecf141a0fd2c44afd1709b4cab2c6540b0b"
+        },
+        {
+          "identifier": "SOURCE_OPTION_MAP",
+          "provider": "Source_block_shape",
+          "consumer_lines": [
+            15,
+            17,
+            18,
+            39,
+            40,
+            51,
+            59,
+            60
+          ],
+          "provider_definition_line": 6,
+          "provider_binding_sha256": "b5023529f09b83143de25fcf7e3fc814649daa1adfa3132444b63c606aad993c"
+        }
+      ],
+      "providers": {
+        "Source_block_shape": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_block_shape.ml",
+            "sha256": "37d71b381d2189787e17b498b9289cad9f3c0e08fe37ace5dc3b5f4fe4067e6b"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/table21-original-v1/source_block_shape.ml",
+            "sha256": "37d71b381d2189787e17b498b9289cad9f3c0e08fe37ace5dc3b5f4fe4067e6b"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_block_shape.cmi",
+            "unit": "Source_block_shape",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/table21-original-v1/source_block_shape.cmi",
+            "sha256": "f586f26c9e61570093723a51e41f83b643b70a0e3fefb1b343d5ef881570a97f",
+            "expected_crc": "a92a4026f748ca7ea5696de750e7ed57"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/table21-original-v1/source_block_shape.cmo",
+            "sha256": "222b20feafc3c2ebbe525f7da6923a01bee6df09c1cb08103c6b6b3e0712a0fc"
+          },
+          "self_crc": "a92a4026f748ca7ea5696de750e7ed57",
+          "current_liveness_claim": false
+        },
+        "Source_constants": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_constants.ml",
+            "sha256": "dbcd63ddeaf07bd14dfbd50c11fddea686277a346d933b56100126766a68d018"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_constants.ml",
+            "sha256": "dbcd63ddeaf07bd14dfbd50c11fddea686277a346d933b56100126766a68d018"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_constants.cmi",
+            "unit": "Source_constants",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_constants.cmi",
+            "sha256": "3240d1cdce865babe6b0ca9224807180d9318697d5ea4cf9cb81e575e0fce08b",
+            "expected_crc": "54eb6837897b54d01b737a06bc47b158"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_constants.cmo",
+            "sha256": "ce162958840ddac6c69602f148089116796f3e1f8fe89868cbbd05294ffb7410"
+          },
+          "self_crc": "54eb6837897b54d01b737a06bc47b158",
+          "current_liveness_claim": false
+        },
+        "Source_depth_shift": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_depth_shift.ml",
+            "sha256": "ff0ddae684d502c36aa5b64e75a147cdd91b11b282f01ff1ed83aa9ef7a24eb8"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_shift.ml",
+            "sha256": "ff0ddae684d502c36aa5b64e75a147cdd91b11b282f01ff1ed83aa9ef7a24eb8"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_depth_shift.cmi",
+            "unit": "Source_depth_shift",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_shift.cmi",
+            "sha256": "a6e70821827eacf8a72fb556bb8424133400100b70ef4cf9681fe73dcca8c809",
+            "expected_crc": "33a0dcd35979463a8f93f32d70081cbf"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_shift.cmo",
+            "sha256": "b8db1fab8353e5fda043c0371af4847807cf52d69e3b099acad68d65888dc45e"
+          },
+          "self_crc": "33a0dcd35979463a8f93f32d70081cbf",
+          "current_liveness_claim": false
+        },
+        "Source_major": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_major.ml",
+            "sha256": "7fc889efcf64cd40b50efb19d5dbb681bfc07fccac23771d705310eac4ee7a04"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_major.ml",
+            "sha256": "7fc889efcf64cd40b50efb19d5dbb681bfc07fccac23771d705310eac4ee7a04"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_major.cmi",
+            "unit": "Source_major",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_major.cmi",
+            "sha256": "a47efac26a4b0ab10ca2fbf5ed9a6b6589ef2eecdc4462e7e39cf77f2ab695b9",
+            "expected_crc": "564688962313bb79759e4e75588a6591"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_major.cmo",
+            "sha256": "1ff94a134517db21ead652061c8fbbb6d302572d783460d58e784b254b358797"
+          },
+          "self_crc": "564688962313bb79759e4e75588a6591",
+          "current_liveness_claim": false
+        }
+      },
+      "all_provider_edges_in_original_required_initializers_and_relocation_globals": true,
+      "all_providers_available_before_consumer": true,
+      "ambiguous_referenced_names_between_added_modules": []
+    },
+    "Source_shift_spine": {
+      "original_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_shift_spine.ml",
+        "sha256": "99c19595973cf84a7b53deff6a4b7753d3b4ece49b5be63bb45251d337f7aef3"
+      },
+      "original_source_open_order": [
+        "Con_leche",
+        "Source_quick",
+        "Source_shift_calls",
+        "Source_hoist_adequacy"
+      ],
+      "original_recorded_compile_opens": [],
+      "additional_compile_opens": [
+        "Source_depth_shift",
+        "Source_nat_reduction"
+      ],
+      "referenced_identifiers": [
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            25
+          ],
+          "provider_definition_line": 6,
+          "provider_binding_sha256": "7bcc5dd01eb127f0b37f97c5594e57ab7b427eea92752476c534396ba7739a94"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT_ARGS",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            23
+          ],
+          "provider_definition_line": 79,
+          "provider_binding_sha256": "beaa30b8fc86f41d634e126ca540fdade37a6a215234b4c940c0c0eb0033246e"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT_HEAD",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            23
+          ],
+          "provider_definition_line": 74,
+          "provider_binding_sha256": "31fab3abf47a3cf9fb694196c29f3d67a6976be65514813f2db670d237bfe254"
+        },
+        {
+          "identifier": "SOURCE_FRAME_MKAPPN",
+          "provider": "Source_nat_reduction",
+          "consumer_lines": [
+            22
+          ],
+          "provider_definition_line": 19,
+          "provider_binding_sha256": "a0285cc466ffde079d6611146c6ad5fab55194dd6e75e72d8ba7f34afc54db34"
+        }
+      ],
+      "providers": {
+        "Source_depth_shift": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_depth_shift.ml",
+            "sha256": "ff0ddae684d502c36aa5b64e75a147cdd91b11b282f01ff1ed83aa9ef7a24eb8"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_shift.ml",
+            "sha256": "ff0ddae684d502c36aa5b64e75a147cdd91b11b282f01ff1ed83aa9ef7a24eb8"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_depth_shift.cmi",
+            "unit": "Source_depth_shift",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_shift.cmi",
+            "sha256": "a6e70821827eacf8a72fb556bb8424133400100b70ef4cf9681fe73dcca8c809",
+            "expected_crc": "33a0dcd35979463a8f93f32d70081cbf"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_shift.cmo",
+            "sha256": "b8db1fab8353e5fda043c0371af4847807cf52d69e3b099acad68d65888dc45e"
+          },
+          "self_crc": "33a0dcd35979463a8f93f32d70081cbf",
+          "current_liveness_claim": false
+        },
+        "Source_nat_reduction": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_nat_reduction.ml",
+            "sha256": "33cecb4c494b7089bedd10087cca3f30c6f0c01a1b9cd9acd063e9788e934257"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_nat_reduction.ml",
+            "sha256": "33cecb4c494b7089bedd10087cca3f30c6f0c01a1b9cd9acd063e9788e934257"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_nat_reduction.cmi",
+            "unit": "Source_nat_reduction",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_nat_reduction.cmi",
+            "sha256": "c6dc1ab4997c3baa3c39c15fc9e08cfc6fd4b770b9ac29fa54688dc3633eef17",
+            "expected_crc": "074f98928370aa15f1c917a4910e4c8b"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_nat_reduction.cmo",
+            "sha256": "9f3ed91d60d7907c14c937391eb163b7a00db2dc47164dbaf22d7e76a831a3c8"
+          },
+          "self_crc": "074f98928370aa15f1c917a4910e4c8b",
+          "current_liveness_claim": false
+        }
+      },
+      "all_provider_edges_in_original_required_initializers_and_relocation_globals": true,
+      "all_providers_available_before_consumer": true,
+      "ambiguous_referenced_names_between_added_modules": []
+    },
+    "Source_shift_iota_lists": {
+      "original_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_shift_iota_lists.ml",
+        "sha256": "64fb8e014e82521fa15e8bed2431942a0f600c5fd3f25a036e683fec316c0bbf"
+      },
+      "original_source_open_order": [
+        "Con_leche",
+        "Source_iota",
+        "Source_shift_calls",
+        "Source_shift_spine",
+        "Source_shift_reduction"
+      ],
+      "original_recorded_compile_opens": [],
+      "additional_compile_opens": [
+        "Plain_rule",
+        "Source_block_shape",
+        "Source_depth_shift",
+        "Source_io_app",
+        "Source_nat_reduction",
+        "Source_shift_leaves",
+        "Source_syntax"
+      ],
+      "referenced_identifiers": [
+        {
+          "identifier": "RULE_ALL_TAKE_DROP",
+          "provider": "Plain_rule",
+          "consumer_lines": [
+            45
+          ],
+          "provider_definition_line": 20,
+          "provider_binding_sha256": "99943f1cd42d185d85f5a687dbe96222458300df173e4e847068ee65e0823429"
+        },
+        {
+          "identifier": "RULE_MAP_DROP",
+          "provider": "Plain_rule",
+          "consumer_lines": [
+            43
+          ],
+          "provider_definition_line": 16,
+          "provider_binding_sha256": "b6d1650c583c7252a3123dbe9d6ce0aa5207ce2084da7857377316351e25ffd7"
+        },
+        {
+          "identifier": "RULE_MAP_TAKE",
+          "provider": "Plain_rule",
+          "consumer_lines": [
+            53,
+            56
+          ],
+          "provider_definition_line": 12,
+          "provider_binding_sha256": "f703083a4aadd9cd78dea30f61ff0559f3f26e435be999468366c3e86278b0b3"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            22
+          ],
+          "provider_definition_line": 6,
+          "provider_binding_sha256": "7bcc5dd01eb127f0b37f97c5594e57ab7b427eea92752476c534396ba7739a94"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT_ARGS",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            43
+          ],
+          "provider_definition_line": 79,
+          "provider_binding_sha256": "beaa30b8fc86f41d634e126ca540fdade37a6a215234b4c940c0c0eb0033246e"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT_INST",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            33
+          ],
+          "provider_definition_line": 63,
+          "provider_binding_sha256": "709390be19acc448bc101e14b8ef32dbef333e1724822da4b43af18ea77f72d7"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT_LEVELS",
+          "provider": "Source_shift_leaves",
+          "consumer_lines": [
+            56
+          ],
+          "provider_definition_line": 25,
+          "provider_binding_sha256": "242750a40fa35a65cee2eaa2196089ca942ff17180585b5e7e920aadd32aa90a"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT_SELF",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            58
+          ],
+          "provider_definition_line": 51,
+          "provider_binding_sha256": "72c262749d5c59fcf180701dc4b14d5ed15fe7967fa6a0f5cbe6e28fa2c1e8e2"
+        },
+        {
+          "identifier": "SOURCE_FRAME_INSTANTIATE",
+          "provider": "Source_syntax",
+          "consumer_lines": [
+            14,
+            34
+          ],
+          "provider_definition_line": 182,
+          "provider_binding_sha256": "7f0bd63ce19a3da8d539d28c136e8f75a39d594f478f65ab96ba7bd04198d36d"
+        },
+        {
+          "identifier": "SOURCE_FRAME_MKAPPN",
+          "provider": "Source_nat_reduction",
+          "consumer_lines": [
+            45
+          ],
+          "provider_definition_line": 19,
+          "provider_binding_sha256": "a0285cc466ffde079d6611146c6ad5fab55194dd6e75e72d8ba7f34afc54db34"
+        },
+        {
+          "identifier": "SOURCE_FRAME_PI_PARTS",
+          "provider": "Source_io_app",
+          "consumer_lines": [
+            13,
+            24
+          ],
+          "provider_definition_line": 13,
+          "provider_binding_sha256": "932bab3b2c74e51465804b80ba42e9fbb4f010a31434069631731c130a5c9eda"
+        },
+        {
+          "identifier": "SOURCE_OPTION_MAP",
+          "provider": "Source_block_shape",
+          "consumer_lines": [
+            43
+          ],
+          "provider_definition_line": 6,
+          "provider_binding_sha256": "b5023529f09b83143de25fcf7e3fc814649daa1adfa3132444b63c606aad993c"
+        }
+      ],
+      "providers": {
+        "Plain_rule": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/plain_rule.ml",
+            "sha256": "b263828057bd623fcde656a34c342dcc9e3d34e9582891a3c45fc883cad68b76"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/plain_rule.ml",
+            "sha256": "b263828057bd623fcde656a34c342dcc9e3d34e9582891a3c45fc883cad68b76"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "plain_rule.cmi",
+            "unit": "Plain_rule",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/plain_rule.cmi",
+            "sha256": "baea3abebfe88f0003ad691c5436d62de92a7b9542eeaaaed08e8dd05f03b67e",
+            "expected_crc": "5a55991614354f15f2a0ec8791821580"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/plain_rule.cmo",
+            "sha256": "54536253048d901445670106c2fb07e7d5749e8aff27d094ccfccc2803c6f6b5"
+          },
+          "self_crc": "5a55991614354f15f2a0ec8791821580",
+          "current_liveness_claim": false
+        },
+        "Source_block_shape": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_block_shape.ml",
+            "sha256": "37d71b381d2189787e17b498b9289cad9f3c0e08fe37ace5dc3b5f4fe4067e6b"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/table21-original-v1/source_block_shape.ml",
+            "sha256": "37d71b381d2189787e17b498b9289cad9f3c0e08fe37ace5dc3b5f4fe4067e6b"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_block_shape.cmi",
+            "unit": "Source_block_shape",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/table21-original-v1/source_block_shape.cmi",
+            "sha256": "f586f26c9e61570093723a51e41f83b643b70a0e3fefb1b343d5ef881570a97f",
+            "expected_crc": "a92a4026f748ca7ea5696de750e7ed57"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/table21-original-v1/source_block_shape.cmo",
+            "sha256": "222b20feafc3c2ebbe525f7da6923a01bee6df09c1cb08103c6b6b3e0712a0fc"
+          },
+          "self_crc": "a92a4026f748ca7ea5696de750e7ed57",
+          "current_liveness_claim": false
+        },
+        "Source_depth_shift": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_depth_shift.ml",
+            "sha256": "ff0ddae684d502c36aa5b64e75a147cdd91b11b282f01ff1ed83aa9ef7a24eb8"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_shift.ml",
+            "sha256": "ff0ddae684d502c36aa5b64e75a147cdd91b11b282f01ff1ed83aa9ef7a24eb8"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_depth_shift.cmi",
+            "unit": "Source_depth_shift",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_shift.cmi",
+            "sha256": "a6e70821827eacf8a72fb556bb8424133400100b70ef4cf9681fe73dcca8c809",
+            "expected_crc": "33a0dcd35979463a8f93f32d70081cbf"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_shift.cmo",
+            "sha256": "b8db1fab8353e5fda043c0371af4847807cf52d69e3b099acad68d65888dc45e"
+          },
+          "self_crc": "33a0dcd35979463a8f93f32d70081cbf",
+          "current_liveness_claim": false
+        },
+        "Source_io_app": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_io_app.ml",
+            "sha256": "8391a1ebb031a7256edbb29100e162832d8a9fdf1b78530091dac7327a91e11a"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_io_app.ml",
+            "sha256": "8391a1ebb031a7256edbb29100e162832d8a9fdf1b78530091dac7327a91e11a"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_io_app.cmi",
+            "unit": "Source_io_app",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_io_app.cmi",
+            "sha256": "7a9b3237e8a09f7bce2d2f755a20f1aef5474b51427475068c7e5f9c6a9069c0",
+            "expected_crc": "075893f24a1c1c31cbde73dd0fda56dc"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_io_app.cmo",
+            "sha256": "fc4234a4b53bc31b837906199ab3de11921ef2583359c0de37661a315c7bf802"
+          },
+          "self_crc": "075893f24a1c1c31cbde73dd0fda56dc",
+          "current_liveness_claim": false
+        },
+        "Source_nat_reduction": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_nat_reduction.ml",
+            "sha256": "33cecb4c494b7089bedd10087cca3f30c6f0c01a1b9cd9acd063e9788e934257"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_nat_reduction.ml",
+            "sha256": "33cecb4c494b7089bedd10087cca3f30c6f0c01a1b9cd9acd063e9788e934257"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_nat_reduction.cmi",
+            "unit": "Source_nat_reduction",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_nat_reduction.cmi",
+            "sha256": "c6dc1ab4997c3baa3c39c15fc9e08cfc6fd4b770b9ac29fa54688dc3633eef17",
+            "expected_crc": "074f98928370aa15f1c917a4910e4c8b"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_nat_reduction.cmo",
+            "sha256": "9f3ed91d60d7907c14c937391eb163b7a00db2dc47164dbaf22d7e76a831a3c8"
+          },
+          "self_crc": "074f98928370aa15f1c917a4910e4c8b",
+          "current_liveness_claim": false
+        },
+        "Source_shift_leaves": {
+          "kind": "earlier_same_original_cohort",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_shift_leaves.ml",
+            "sha256": "49cf3786d6636bf1d614e133749db842c2a13f1ec9982279f4506a79a5d9c51a"
+          },
+          "compile_order_index": 12,
+          "fresh_cmo_sha256": null,
+          "fresh_cmi_sha256": null,
+          "fresh_self_crc": null,
+          "actual_compiler_descriptor_import_checks_required": true
+        },
+        "Source_syntax": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_syntax.ml",
+            "sha256": "041302bbaef4020fa1741b933a35309e3bb71ee131c6371ca5886e4f7141cf3b"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_syntax.ml",
+            "sha256": "041302bbaef4020fa1741b933a35309e3bb71ee131c6371ca5886e4f7141cf3b"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_syntax.cmi",
+            "unit": "Source_syntax",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_syntax.cmi",
+            "sha256": "280d39f6816d0f99265ec5a79a7c0a441de326dc485faf1dbff649b1dc2824ef",
+            "expected_crc": "e37bc206bcbda96eab12aac5f694647a"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_syntax.cmo",
+            "sha256": "e8c4645e235b2ccc3bd1b5876a2bc65f7ee818a7b894ea59e3fff019ad012e6c"
+          },
+          "self_crc": "e37bc206bcbda96eab12aac5f694647a",
+          "current_liveness_claim": false
+        }
+      },
+      "all_provider_edges_in_original_required_initializers_and_relocation_globals": true,
+      "all_providers_available_before_consumer": true,
+      "ambiguous_referenced_names_between_added_modules": []
+    },
+    "Source_shift_fire_check": {
+      "original_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_shift_fire_check.ml",
+        "sha256": "37856a10600162a8244b7420a04e068aeabcb8f967fa61e3ab383c68895363de"
+      },
+      "original_source_open_order": [
+        "Con_leche",
+        "Source_iota",
+        "Source_rule_scope",
+        "Source_shift_iota_lists"
+      ],
+      "original_recorded_compile_opens": [],
+      "additional_compile_opens": [
+        "Plain_rule",
+        "Source_constants",
+        "Source_depth_shift",
+        "Source_projection_run",
+        "Source_shift_spine",
+        "Source_value_scope"
+      ],
+      "referenced_identifiers": [
+        {
+          "identifier": "RULE_ALL_TAKE_DROP",
+          "provider": "Plain_rule",
+          "consumer_lines": [
+            40,
+            48
+          ],
+          "provider_definition_line": 20,
+          "provider_binding_sha256": "99943f1cd42d185d85f5a687dbe96222458300df173e4e847068ee65e0823429"
+        },
+        {
+          "identifier": "RULE_MAP_DROP",
+          "provider": "Plain_rule",
+          "consumer_lines": [
+            47
+          ],
+          "provider_definition_line": 16,
+          "provider_binding_sha256": "b6d1650c583c7252a3123dbe9d6ce0aa5207ce2084da7857377316351e25ffd7"
+        },
+        {
+          "identifier": "RULE_MAP_TAKE",
+          "provider": "Plain_rule",
+          "consumer_lines": [
+            47
+          ],
+          "provider_definition_line": 12,
+          "provider_binding_sha256": "f703083a4aadd9cd78dea30f61ff0559f3f26e435be999468366c3e86278b0b3"
+        },
+        {
+          "identifier": "SOURCE_CLOSED_WITH_PARAMS",
+          "provider": "Source_constants",
+          "consumer_lines": [
+            17
+          ],
+          "provider_definition_line": 34,
+          "provider_binding_sha256": "2d0b79fd938e8f63c47d3f655dc540aaa2d515067c124390874f9c800118089b"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_DEFEQ_LIST",
+          "provider": "Source_shift_spine",
+          "consumer_lines": [
+            48
+          ],
+          "provider_definition_line": 7,
+          "provider_binding_sha256": "b7b3b7cd19ef32e74ed310bddb8ec0229d07d1526996c3c52cc6f01f996a6564"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT_SELF",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            16
+          ],
+          "provider_definition_line": 51,
+          "provider_binding_sha256": "72c262749d5c59fcf180701dc4b14d5ed15fe7967fa6a0f5cbe6e28fa2c1e8e2"
+        },
+        {
+          "identifier": "SOURCE_LEVELS_RANGE",
+          "provider": "Source_projection_run",
+          "consumer_lines": [
+            17
+          ],
+          "provider_definition_line": 8,
+          "provider_binding_sha256": "bc69a4453c338851149f95b0a420da6295de3bebd8d569829e645640f0028127"
+        },
+        {
+          "identifier": "SOURCE_SCOPE_DECLARATION",
+          "provider": "Source_value_scope",
+          "consumer_lines": [
+            17
+          ],
+          "provider_definition_line": 43,
+          "provider_binding_sha256": "7fd6f06fe4acbdd3d16adf40497b14e7ee22ec9fa6fac99808e2e0d1bf15d53f"
+        }
+      ],
+      "providers": {
+        "Plain_rule": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/plain_rule.ml",
+            "sha256": "b263828057bd623fcde656a34c342dcc9e3d34e9582891a3c45fc883cad68b76"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/plain_rule.ml",
+            "sha256": "b263828057bd623fcde656a34c342dcc9e3d34e9582891a3c45fc883cad68b76"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "plain_rule.cmi",
+            "unit": "Plain_rule",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/plain_rule.cmi",
+            "sha256": "baea3abebfe88f0003ad691c5436d62de92a7b9542eeaaaed08e8dd05f03b67e",
+            "expected_crc": "5a55991614354f15f2a0ec8791821580"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/plain_rule.cmo",
+            "sha256": "54536253048d901445670106c2fb07e7d5749e8aff27d094ccfccc2803c6f6b5"
+          },
+          "self_crc": "5a55991614354f15f2a0ec8791821580",
+          "current_liveness_claim": false
+        },
+        "Source_constants": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_constants.ml",
+            "sha256": "dbcd63ddeaf07bd14dfbd50c11fddea686277a346d933b56100126766a68d018"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_constants.ml",
+            "sha256": "dbcd63ddeaf07bd14dfbd50c11fddea686277a346d933b56100126766a68d018"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_constants.cmi",
+            "unit": "Source_constants",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_constants.cmi",
+            "sha256": "3240d1cdce865babe6b0ca9224807180d9318697d5ea4cf9cb81e575e0fce08b",
+            "expected_crc": "54eb6837897b54d01b737a06bc47b158"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_constants.cmo",
+            "sha256": "ce162958840ddac6c69602f148089116796f3e1f8fe89868cbbd05294ffb7410"
+          },
+          "self_crc": "54eb6837897b54d01b737a06bc47b158",
+          "current_liveness_claim": false
+        },
+        "Source_depth_shift": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_depth_shift.ml",
+            "sha256": "ff0ddae684d502c36aa5b64e75a147cdd91b11b282f01ff1ed83aa9ef7a24eb8"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_shift.ml",
+            "sha256": "ff0ddae684d502c36aa5b64e75a147cdd91b11b282f01ff1ed83aa9ef7a24eb8"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_depth_shift.cmi",
+            "unit": "Source_depth_shift",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_shift.cmi",
+            "sha256": "a6e70821827eacf8a72fb556bb8424133400100b70ef4cf9681fe73dcca8c809",
+            "expected_crc": "33a0dcd35979463a8f93f32d70081cbf"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_shift.cmo",
+            "sha256": "b8db1fab8353e5fda043c0371af4847807cf52d69e3b099acad68d65888dc45e"
+          },
+          "self_crc": "33a0dcd35979463a8f93f32d70081cbf",
+          "current_liveness_claim": false
+        },
+        "Source_projection_run": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_projection_run.ml",
+            "sha256": "d2f9816c6ea5fc8dcb13c542e3d4239197bc509c9a6132ec6204c6fc3cf7d04b"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/table21-original-v1/source_projection_run.ml",
+            "sha256": "d2f9816c6ea5fc8dcb13c542e3d4239197bc509c9a6132ec6204c6fc3cf7d04b"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_projection_run.cmi",
+            "unit": "Source_projection_run",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/table21-original-v1/source_projection_run.cmi",
+            "sha256": "c31710debff4f0f99ff617a405c62f4e467bdeec143f9791af14b2b4d335432d",
+            "expected_crc": "7ffba3beb8d5233d70c0f25be19dbd53"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/table21-original-v1/source_projection_run.cmo",
+            "sha256": "62679ef9d6177b128c5ced7a023a6a290783b84efa301c21f656290b96ed462e"
+          },
+          "self_crc": "7ffba3beb8d5233d70c0f25be19dbd53",
+          "current_liveness_claim": false
+        },
+        "Source_shift_spine": {
+          "kind": "earlier_same_original_cohort",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_shift_spine.ml",
+            "sha256": "99c19595973cf84a7b53deff6a4b7753d3b4ece49b5be63bb45251d337f7aef3"
+          },
+          "compile_order_index": 20,
+          "fresh_cmo_sha256": null,
+          "fresh_cmi_sha256": null,
+          "fresh_self_crc": null,
+          "actual_compiler_descriptor_import_checks_required": true
+        },
+        "Source_value_scope": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_value_scope.ml",
+            "sha256": "fb48f6dd184fec16b3c50d58c80c3776237814ef43b2d54e72008cf8519cfa3b"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-third32-original-v1/source_value_scope.ml",
+            "sha256": "fb48f6dd184fec16b3c50d58c80c3776237814ef43b2d54e72008cf8519cfa3b"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_value_scope.cmi",
+            "unit": "Source_value_scope",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-third32-original-v1/source_value_scope.cmi",
+            "sha256": "105befec4ad86d28e358f0e05502fc386ba76321a763d475d02dcf89b1074806",
+            "expected_crc": "104f953ebec4854df7c9c7e5a6363a59"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-third32-original-v1/source_value_scope.cmo",
+            "sha256": "57e75c7982f099a43c5babd2809193f8afd4d3f6ed1598e0c519ab2c34a343da"
+          },
+          "self_crc": "104f953ebec4854df7c9c7e5a6363a59",
+          "current_liveness_claim": false
+        }
+      },
+      "all_provider_edges_in_original_required_initializers_and_relocation_globals": true,
+      "all_providers_available_before_consumer": true,
+      "ambiguous_referenced_names_between_added_modules": []
+    },
+    "Source_shift_iota_prepared": {
+      "original_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_shift_iota_prepared.ml",
+        "sha256": "a4352acd404248b7176da4b35853d1f1a841594f6dd54c7743f6717f0e6e90ec"
+      },
+      "original_source_open_order": [
+        "Con_leche",
+        "Source_iota",
+        "Source_iota_facts",
+        "Source_rule_scope",
+        "Source_shift_fire_check"
+      ],
+      "original_recorded_compile_opens": [],
+      "additional_compile_opens": [
+        "Plain_rule",
+        "Source_block_shape",
+        "Source_depth_gap",
+        "Source_depth_shift",
+        "Source_nat_reduction",
+        "Source_projection_run",
+        "Source_shift_application"
+      ],
+      "referenced_identifiers": [
+        {
+          "identifier": "RULE_ALL_TAKE_DROP",
+          "provider": "Plain_rule",
+          "consumer_lines": [
+            30
+          ],
+          "provider_definition_line": 20,
+          "provider_binding_sha256": "99943f1cd42d185d85f5a687dbe96222458300df173e4e847068ee65e0823429"
+        },
+        {
+          "identifier": "RULE_MAP_DROP",
+          "provider": "Plain_rule",
+          "consumer_lines": [
+            71
+          ],
+          "provider_definition_line": 16,
+          "provider_binding_sha256": "b6d1650c583c7252a3123dbe9d6ce0aa5207ce2084da7857377316351e25ffd7"
+        },
+        {
+          "identifier": "RULE_MAP_TAKE",
+          "provider": "Plain_rule",
+          "consumer_lines": [
+            71
+          ],
+          "provider_definition_line": 12,
+          "provider_binding_sha256": "f703083a4aadd9cd78dea30f61ff0559f3f26e435be999468366c3e86278b0b3"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_BIND_UNCHANGED",
+          "provider": "Source_shift_application",
+          "consumer_lines": [
+            69
+          ],
+          "provider_definition_line": 8,
+          "provider_binding_sha256": "0e0d7217a92060a0ceab25af00cea5f6f6ba6c18874701d6bdbf559c7f5cf841"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_MAP",
+          "provider": "Source_depth_gap",
+          "consumer_lines": [
+            57,
+            58,
+            59,
+            60,
+            70
+          ],
+          "provider_definition_line": 46,
+          "provider_binding_sha256": "45b4c270d6017ccfc076bc15d2383f079d4028ea7d0325eb0a8949cfbef44596"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            57
+          ],
+          "provider_definition_line": 6,
+          "provider_binding_sha256": "7bcc5dd01eb127f0b37f97c5594e57ab7b427eea92752476c534396ba7739a94"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT_APPS",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            70
+          ],
+          "provider_definition_line": 84,
+          "provider_binding_sha256": "984aa03c54b51e43a6d031dddafd71ea18d5cb32fbcd5334774ab3c97f4eedee"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT_ARGS",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            55
+          ],
+          "provider_definition_line": 79,
+          "provider_binding_sha256": "beaa30b8fc86f41d634e126ca540fdade37a6a215234b4c940c0c0eb0033246e"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT_HEAD",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            55
+          ],
+          "provider_definition_line": 74,
+          "provider_binding_sha256": "31fab3abf47a3cf9fb694196c29f3d67a6976be65514813f2db670d237bfe254"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT_SELF",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            19
+          ],
+          "provider_definition_line": 51,
+          "provider_binding_sha256": "72c262749d5c59fcf180701dc4b14d5ed15fe7967fa6a0f5cbe6e28fa2c1e8e2"
+        },
+        {
+          "identifier": "SOURCE_FRAME_MKAPPN",
+          "provider": "Source_nat_reduction",
+          "consumer_lines": [
+            27,
+            30,
+            47
+          ],
+          "provider_definition_line": 19,
+          "provider_binding_sha256": "a0285cc466ffde079d6611146c6ad5fab55194dd6e75e72d8ba7f34afc54db34"
+        },
+        {
+          "identifier": "SOURCE_LEVELS_RANGE",
+          "provider": "Source_projection_run",
+          "consumer_lines": [
+            19
+          ],
+          "provider_definition_line": 8,
+          "provider_binding_sha256": "bc69a4453c338851149f95b0a420da6295de3bebd8d569829e645640f0028127"
+        },
+        {
+          "identifier": "SOURCE_OPTION_MAP",
+          "provider": "Source_block_shape",
+          "consumer_lines": [
+            57,
+            58,
+            59,
+            60,
+            70
+          ],
+          "provider_definition_line": 6,
+          "provider_binding_sha256": "b5023529f09b83143de25fcf7e3fc814649daa1adfa3132444b63c606aad993c"
+        }
+      ],
+      "providers": {
+        "Plain_rule": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/plain_rule.ml",
+            "sha256": "b263828057bd623fcde656a34c342dcc9e3d34e9582891a3c45fc883cad68b76"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/plain_rule.ml",
+            "sha256": "b263828057bd623fcde656a34c342dcc9e3d34e9582891a3c45fc883cad68b76"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "plain_rule.cmi",
+            "unit": "Plain_rule",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/plain_rule.cmi",
+            "sha256": "baea3abebfe88f0003ad691c5436d62de92a7b9542eeaaaed08e8dd05f03b67e",
+            "expected_crc": "5a55991614354f15f2a0ec8791821580"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/plain_rule.cmo",
+            "sha256": "54536253048d901445670106c2fb07e7d5749e8aff27d094ccfccc2803c6f6b5"
+          },
+          "self_crc": "5a55991614354f15f2a0ec8791821580",
+          "current_liveness_claim": false
+        },
+        "Source_block_shape": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_block_shape.ml",
+            "sha256": "37d71b381d2189787e17b498b9289cad9f3c0e08fe37ace5dc3b5f4fe4067e6b"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/table21-original-v1/source_block_shape.ml",
+            "sha256": "37d71b381d2189787e17b498b9289cad9f3c0e08fe37ace5dc3b5f4fe4067e6b"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_block_shape.cmi",
+            "unit": "Source_block_shape",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/table21-original-v1/source_block_shape.cmi",
+            "sha256": "f586f26c9e61570093723a51e41f83b643b70a0e3fefb1b343d5ef881570a97f",
+            "expected_crc": "a92a4026f748ca7ea5696de750e7ed57"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/table21-original-v1/source_block_shape.cmo",
+            "sha256": "222b20feafc3c2ebbe525f7da6923a01bee6df09c1cb08103c6b6b3e0712a0fc"
+          },
+          "self_crc": "a92a4026f748ca7ea5696de750e7ed57",
+          "current_liveness_claim": false
+        },
+        "Source_depth_gap": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_depth_gap.ml",
+            "sha256": "69a74b03df9b3f0249e5ca58111b4022e53aa8d04afd2d0344026cca6dc8c605"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_gap.ml",
+            "sha256": "69a74b03df9b3f0249e5ca58111b4022e53aa8d04afd2d0344026cca6dc8c605"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_depth_gap.cmi",
+            "unit": "Source_depth_gap",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_gap.cmi",
+            "sha256": "11346f6c1653983be5247ac448b96f10091bc21f02cac7a1952e76230b902153",
+            "expected_crc": "b128c844793f74397efad711f863962d"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_gap.cmo",
+            "sha256": "774ce37d9497af36d85220a606fab7664e1775ec6bb674d5aa2d6fbc74ac6b1a"
+          },
+          "self_crc": "b128c844793f74397efad711f863962d",
+          "current_liveness_claim": false
+        },
+        "Source_depth_shift": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_depth_shift.ml",
+            "sha256": "ff0ddae684d502c36aa5b64e75a147cdd91b11b282f01ff1ed83aa9ef7a24eb8"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_shift.ml",
+            "sha256": "ff0ddae684d502c36aa5b64e75a147cdd91b11b282f01ff1ed83aa9ef7a24eb8"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_depth_shift.cmi",
+            "unit": "Source_depth_shift",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_shift.cmi",
+            "sha256": "a6e70821827eacf8a72fb556bb8424133400100b70ef4cf9681fe73dcca8c809",
+            "expected_crc": "33a0dcd35979463a8f93f32d70081cbf"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_shift.cmo",
+            "sha256": "b8db1fab8353e5fda043c0371af4847807cf52d69e3b099acad68d65888dc45e"
+          },
+          "self_crc": "33a0dcd35979463a8f93f32d70081cbf",
+          "current_liveness_claim": false
+        },
+        "Source_nat_reduction": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_nat_reduction.ml",
+            "sha256": "33cecb4c494b7089bedd10087cca3f30c6f0c01a1b9cd9acd063e9788e934257"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_nat_reduction.ml",
+            "sha256": "33cecb4c494b7089bedd10087cca3f30c6f0c01a1b9cd9acd063e9788e934257"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_nat_reduction.cmi",
+            "unit": "Source_nat_reduction",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_nat_reduction.cmi",
+            "sha256": "c6dc1ab4997c3baa3c39c15fc9e08cfc6fd4b770b9ac29fa54688dc3633eef17",
+            "expected_crc": "074f98928370aa15f1c917a4910e4c8b"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_nat_reduction.cmo",
+            "sha256": "9f3ed91d60d7907c14c937391eb163b7a00db2dc47164dbaf22d7e76a831a3c8"
+          },
+          "self_crc": "074f98928370aa15f1c917a4910e4c8b",
+          "current_liveness_claim": false
+        },
+        "Source_projection_run": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_projection_run.ml",
+            "sha256": "d2f9816c6ea5fc8dcb13c542e3d4239197bc509c9a6132ec6204c6fc3cf7d04b"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/table21-original-v1/source_projection_run.ml",
+            "sha256": "d2f9816c6ea5fc8dcb13c542e3d4239197bc509c9a6132ec6204c6fc3cf7d04b"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_projection_run.cmi",
+            "unit": "Source_projection_run",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/table21-original-v1/source_projection_run.cmi",
+            "sha256": "c31710debff4f0f99ff617a405c62f4e467bdeec143f9791af14b2b4d335432d",
+            "expected_crc": "7ffba3beb8d5233d70c0f25be19dbd53"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/table21-original-v1/source_projection_run.cmo",
+            "sha256": "62679ef9d6177b128c5ced7a023a6a290783b84efa301c21f656290b96ed462e"
+          },
+          "self_crc": "7ffba3beb8d5233d70c0f25be19dbd53",
+          "current_liveness_claim": false
+        },
+        "Source_shift_application": {
+          "kind": "earlier_same_original_cohort",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_shift_application.ml",
+            "sha256": "f3241472f3eed760384729b909f3f02f2f64ea7b63d0d75de40909f0f9518002"
+          },
+          "compile_order_index": 15,
+          "fresh_cmo_sha256": null,
+          "fresh_cmi_sha256": null,
+          "fresh_self_crc": null,
+          "actual_compiler_descriptor_import_checks_required": true
+        }
+      },
+      "all_provider_edges_in_original_required_initializers_and_relocation_globals": true,
+      "all_providers_available_before_consumer": true,
+      "ambiguous_referenced_names_between_added_modules": []
+    },
+    "Source_shift_reader_wrappers": {
+      "original_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_shift_reader_wrappers.ml",
+        "sha256": "a6c7054d0d2a0a8ce486888998ebe4d37ef0eca9179393755fdb7d9e3e0ea978"
+      },
+      "original_source_open_order": [
+        "Con_leche",
+        "Source_prop_read",
+        "Source_prop_inst",
+        "Source_prop_wrappers",
+        "Source_depth_shift",
+        "Source_depth_gap"
+      ],
+      "original_recorded_compile_opens": [],
+      "additional_compile_opens": [
+        "Source_block_shape"
+      ],
+      "referenced_identifiers": [
+        {
+          "identifier": "SOURCE_OPTION_MAP",
+          "provider": "Source_block_shape",
+          "consumer_lines": [
+            12,
+            26,
+            27,
+            39,
+            42,
+            43
+          ],
+          "provider_definition_line": 6,
+          "provider_binding_sha256": "b5023529f09b83143de25fcf7e3fc814649daa1adfa3132444b63c606aad993c"
+        }
+      ],
+      "providers": {
+        "Source_block_shape": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_block_shape.ml",
+            "sha256": "37d71b381d2189787e17b498b9289cad9f3c0e08fe37ace5dc3b5f4fe4067e6b"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/table21-original-v1/source_block_shape.ml",
+            "sha256": "37d71b381d2189787e17b498b9289cad9f3c0e08fe37ace5dc3b5f4fe4067e6b"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_block_shape.cmi",
+            "unit": "Source_block_shape",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/table21-original-v1/source_block_shape.cmi",
+            "sha256": "f586f26c9e61570093723a51e41f83b643b70a0e3fefb1b343d5ef881570a97f",
+            "expected_crc": "a92a4026f748ca7ea5696de750e7ed57"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/table21-original-v1/source_block_shape.cmo",
+            "sha256": "222b20feafc3c2ebbe525f7da6923a01bee6df09c1cb08103c6b6b3e0712a0fc"
+          },
+          "self_crc": "a92a4026f748ca7ea5696de750e7ed57",
+          "current_liveness_claim": false
+        }
+      },
+      "all_provider_edges_in_original_required_initializers_and_relocation_globals": true,
+      "all_providers_available_before_consumer": true,
+      "ambiguous_referenced_names_between_added_modules": []
+    },
+    "Source_shift_prop_reader": {
+      "original_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_shift_prop_reader.ml",
+        "sha256": "8e52ddfe350f63ac94a78c4475aef6aaab94ed68971f450523e7a90674a013cf"
+      },
+      "original_source_open_order": [
+        "Con_leche",
+        "Source_prop_read",
+        "Source_shift_reader_wrappers"
+      ],
+      "original_recorded_compile_opens": [],
+      "additional_compile_opens": [
+        "Source_block_shape",
+        "Source_depth_shift"
+      ],
+      "referenced_identifiers": [
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            10,
+            17,
+            24,
+            29,
+            37,
+            42
+          ],
+          "provider_definition_line": 6,
+          "provider_binding_sha256": "7bcc5dd01eb127f0b37f97c5594e57ab7b427eea92752476c534396ba7739a94"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT_HEAD",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            29
+          ],
+          "provider_definition_line": 74,
+          "provider_binding_sha256": "31fab3abf47a3cf9fb694196c29f3d67a6976be65514813f2db670d237bfe254"
+        },
+        {
+          "identifier": "SOURCE_OPTION_MAP",
+          "provider": "Source_block_shape",
+          "consumer_lines": [
+            13
+          ],
+          "provider_definition_line": 6,
+          "provider_binding_sha256": "b5023529f09b83143de25fcf7e3fc814649daa1adfa3132444b63c606aad993c"
+        }
+      ],
+      "providers": {
+        "Source_block_shape": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_block_shape.ml",
+            "sha256": "37d71b381d2189787e17b498b9289cad9f3c0e08fe37ace5dc3b5f4fe4067e6b"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/table21-original-v1/source_block_shape.ml",
+            "sha256": "37d71b381d2189787e17b498b9289cad9f3c0e08fe37ace5dc3b5f4fe4067e6b"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_block_shape.cmi",
+            "unit": "Source_block_shape",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/table21-original-v1/source_block_shape.cmi",
+            "sha256": "f586f26c9e61570093723a51e41f83b643b70a0e3fefb1b343d5ef881570a97f",
+            "expected_crc": "a92a4026f748ca7ea5696de750e7ed57"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/table21-original-v1/source_block_shape.cmo",
+            "sha256": "222b20feafc3c2ebbe525f7da6923a01bee6df09c1cb08103c6b6b3e0712a0fc"
+          },
+          "self_crc": "a92a4026f748ca7ea5696de750e7ed57",
+          "current_liveness_claim": false
+        },
+        "Source_depth_shift": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_depth_shift.ml",
+            "sha256": "ff0ddae684d502c36aa5b64e75a147cdd91b11b282f01ff1ed83aa9ef7a24eb8"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_shift.ml",
+            "sha256": "ff0ddae684d502c36aa5b64e75a147cdd91b11b282f01ff1ed83aa9ef7a24eb8"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_depth_shift.cmi",
+            "unit": "Source_depth_shift",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_shift.cmi",
+            "sha256": "a6e70821827eacf8a72fb556bb8424133400100b70ef4cf9681fe73dcca8c809",
+            "expected_crc": "33a0dcd35979463a8f93f32d70081cbf"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_shift.cmo",
+            "sha256": "b8db1fab8353e5fda043c0371af4847807cf52d69e3b099acad68d65888dc45e"
+          },
+          "self_crc": "33a0dcd35979463a8f93f32d70081cbf",
+          "current_liveness_claim": false
+        }
+      },
+      "all_provider_edges_in_original_required_initializers_and_relocation_globals": true,
+      "all_providers_available_before_consumer": true,
+      "ambiguous_referenced_names_between_added_modules": []
+    },
+    "Source_shift_proof_irrel": {
+      "original_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_shift_proof_irrel.ml",
+        "sha256": "47440c37ef9b405432bb348d21e54ab66a85245726f75208a5594f56fb770e9f"
+      },
+      "original_source_open_order": [
+        "Con_leche",
+        "Source_proof_irrel",
+        "Source_certificates",
+        "Source_shift_calls",
+        "Source_shift_prop_reader"
+      ],
+      "original_recorded_compile_opens": [],
+      "additional_compile_opens": [
+        "Source_depth_shift"
+      ],
+      "referenced_identifiers": [
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            23,
+            40
+          ],
+          "provider_definition_line": 6,
+          "provider_binding_sha256": "7bcc5dd01eb127f0b37f97c5594e57ab7b427eea92752476c534396ba7739a94"
+        }
+      ],
+      "providers": {
+        "Source_depth_shift": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_depth_shift.ml",
+            "sha256": "ff0ddae684d502c36aa5b64e75a147cdd91b11b282f01ff1ed83aa9ef7a24eb8"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_shift.ml",
+            "sha256": "ff0ddae684d502c36aa5b64e75a147cdd91b11b282f01ff1ed83aa9ef7a24eb8"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_depth_shift.cmi",
+            "unit": "Source_depth_shift",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_shift.cmi",
+            "sha256": "a6e70821827eacf8a72fb556bb8424133400100b70ef4cf9681fe73dcca8c809",
+            "expected_crc": "33a0dcd35979463a8f93f32d70081cbf"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_shift.cmo",
+            "sha256": "b8db1fab8353e5fda043c0371af4847807cf52d69e3b099acad68d65888dc45e"
+          },
+          "self_crc": "33a0dcd35979463a8f93f32d70081cbf",
+          "current_liveness_claim": false
+        }
+      },
+      "all_provider_edges_in_original_required_initializers_and_relocation_globals": true,
+      "all_providers_available_before_consumer": true,
+      "ambiguous_referenced_names_between_added_modules": []
+    },
+    "Source_shift_fabrication": {
+      "original_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_shift_fabrication.ml",
+        "sha256": "d8be6551cc784458eabd5fdfbe4dbd3a20337733bd62d36bb48737af49550408"
+      },
+      "original_source_open_order": [
+        "Con_leche",
+        "Source_major",
+        "Source_shift_proof_irrel",
+        "Source_shift_guards"
+      ],
+      "original_recorded_compile_opens": [],
+      "additional_compile_opens": [
+        "Source_depth_gap",
+        "Source_lambda",
+        "Source_shift_application",
+        "Source_shift_calls",
+        "Source_syntax"
+      ],
+      "referenced_identifiers": [
+        {
+          "identifier": "SOURCE_BINARY_SHIFT",
+          "provider": "Source_shift_calls",
+          "consumer_lines": [
+            38
+          ],
+          "provider_definition_line": 29,
+          "provider_binding_sha256": "531ef29495647e3194536de1d15bdbc027028c869f1252dab5a68eb32c7fa7d9"
+        },
+        {
+          "identifier": "SOURCE_BIND_SUCCESS",
+          "provider": "Source_lambda",
+          "consumer_lines": [
+            15,
+            20
+          ],
+          "provider_definition_line": 123,
+          "provider_binding_sha256": "6fa929a1ee4900313ebca6ad645f7d5252611742d72ca90334976c20650ad7ae"
+        },
+        {
+          "identifier": "SOURCE_CALLS_FRAMES",
+          "provider": "Source_shift_calls",
+          "consumer_lines": [
+            36
+          ],
+          "provider_definition_line": 42,
+          "provider_binding_sha256": "361b48d1f1e4e9a471629980ff87436ed6891cf477183aa1f9e9f278a89b407a"
+        },
+        {
+          "identifier": "SOURCE_CALLS_SHIFT",
+          "provider": "Source_shift_calls",
+          "consumer_lines": [
+            33,
+            38
+          ],
+          "provider_definition_line": 36,
+          "provider_binding_sha256": "621b35b617197668f3c37756edfc0d8559375c8abeb8c9249bdcb3a0f4c4cc6e"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_BIND_MAP",
+          "provider": "Source_shift_calls",
+          "consumer_lines": [
+            32
+          ],
+          "provider_definition_line": 7,
+          "provider_binding_sha256": "0fc2203835dcdd6ff7336e3af5bf76eafb9f16a721b64a243c611ae183d3b4d6"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_BIND_UNCHANGED",
+          "provider": "Source_shift_application",
+          "consumer_lines": [
+            39,
+            42
+          ],
+          "provider_definition_line": 8,
+          "provider_binding_sha256": "0e0d7217a92060a0ceab25af00cea5f6f6ba6c18874701d6bdbf559c7f5cf841"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_MAP",
+          "provider": "Source_depth_gap",
+          "consumer_lines": [
+            31,
+            40,
+            43
+          ],
+          "provider_definition_line": 46,
+          "provider_binding_sha256": "45b4c270d6017ccfc076bc15d2383f079d4028ea7d0325eb0a8949cfbef44596"
+        },
+        {
+          "identifier": "SOURCE_FRAME",
+          "provider": "Source_syntax",
+          "consumer_lines": [
+            30
+          ],
+          "provider_definition_line": 108,
+          "provider_binding_sha256": "3cf6e5792774c88fe9f3361d8ecbde3a54d578f6436ca2c32a799c0eb2f98884"
+        },
+        {
+          "identifier": "SOURCE_UNARY_FRAMES",
+          "provider": "Source_shift_calls",
+          "consumer_lines": [
+            36
+          ],
+          "provider_definition_line": 33,
+          "provider_binding_sha256": "5757964bd2e8500d3beab2b5fef375987d11c79673326ad20dbd6ace2cebeed9"
+        },
+        {
+          "identifier": "SOURCE_UNARY_SHIFT",
+          "provider": "Source_shift_calls",
+          "consumer_lines": [
+            33
+          ],
+          "provider_definition_line": 26,
+          "provider_binding_sha256": "cbe5d8b8d0664997fd20844bb1660f7715838ad70aed93ccb4e7bbeb14018e62"
+        }
+      ],
+      "providers": {
+        "Source_depth_gap": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_depth_gap.ml",
+            "sha256": "69a74b03df9b3f0249e5ca58111b4022e53aa8d04afd2d0344026cca6dc8c605"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_gap.ml",
+            "sha256": "69a74b03df9b3f0249e5ca58111b4022e53aa8d04afd2d0344026cca6dc8c605"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_depth_gap.cmi",
+            "unit": "Source_depth_gap",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_gap.cmi",
+            "sha256": "11346f6c1653983be5247ac448b96f10091bc21f02cac7a1952e76230b902153",
+            "expected_crc": "b128c844793f74397efad711f863962d"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_gap.cmo",
+            "sha256": "774ce37d9497af36d85220a606fab7664e1775ec6bb674d5aa2d6fbc74ac6b1a"
+          },
+          "self_crc": "b128c844793f74397efad711f863962d",
+          "current_liveness_claim": false
+        },
+        "Source_lambda": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_lambda.ml",
+            "sha256": "1361b3a40bf42f09044eb7d0fc0e40aed569ebbd547233250645f430590bb404"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_lambda.ml",
+            "sha256": "1361b3a40bf42f09044eb7d0fc0e40aed569ebbd547233250645f430590bb404"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_lambda.cmi",
+            "unit": "Source_lambda",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_lambda.cmi",
+            "sha256": "6d7c1a3ebd09225ebf4aa7aa08f2a5d52c8b9a0c2b1fa68915118c9bb5c4942c",
+            "expected_crc": "94644a59ca560365ae0fc7534948a9b4"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_lambda.cmo",
+            "sha256": "c76ea376fdc11bbd4b49c2633cc4f8d006dc3d83f4c87d4a369e85085e6e0ec4"
+          },
+          "self_crc": "94644a59ca560365ae0fc7534948a9b4",
+          "current_liveness_claim": false
+        },
+        "Source_shift_application": {
+          "kind": "earlier_same_original_cohort",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_shift_application.ml",
+            "sha256": "f3241472f3eed760384729b909f3f02f2f64ea7b63d0d75de40909f0f9518002"
+          },
+          "compile_order_index": 15,
+          "fresh_cmo_sha256": null,
+          "fresh_cmi_sha256": null,
+          "fresh_self_crc": null,
+          "actual_compiler_descriptor_import_checks_required": true
+        },
+        "Source_shift_calls": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_shift_calls.ml",
+            "sha256": "89d1ba17878120a46111e672d72c99b18e6c4f0d6576228e8983ce32a10b5396"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_shift_calls.ml",
+            "sha256": "89d1ba17878120a46111e672d72c99b18e6c4f0d6576228e8983ce32a10b5396"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_shift_calls.cmi",
+            "unit": "Source_shift_calls",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_shift_calls.cmi",
+            "sha256": "ba93701a51a796f339a116ff0bb180fd05bcbf2432d2bb39b7875549549356a1",
+            "expected_crc": "b3cac14cc5673a9b3e74c2d1c79ab7da"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_shift_calls.cmo",
+            "sha256": "5166d9bb174605441203e9f9047cacc9d858238733b3b78787ea1c5b6ae1d5e8"
+          },
+          "self_crc": "b3cac14cc5673a9b3e74c2d1c79ab7da",
+          "current_liveness_claim": false
+        },
+        "Source_syntax": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_syntax.ml",
+            "sha256": "041302bbaef4020fa1741b933a35309e3bb71ee131c6371ca5886e4f7141cf3b"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_syntax.ml",
+            "sha256": "041302bbaef4020fa1741b933a35309e3bb71ee131c6371ca5886e4f7141cf3b"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_syntax.cmi",
+            "unit": "Source_syntax",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_syntax.cmi",
+            "sha256": "280d39f6816d0f99265ec5a79a7c0a441de326dc485faf1dbff649b1dc2824ef",
+            "expected_crc": "e37bc206bcbda96eab12aac5f694647a"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_syntax.cmo",
+            "sha256": "e8c4645e235b2ccc3bd1b5876a2bc65f7ee818a7b894ea59e3fff019ad012e6c"
+          },
+          "self_crc": "e37bc206bcbda96eab12aac5f694647a",
+          "current_liveness_claim": false
+        }
+      },
+      "all_provider_edges_in_original_required_initializers_and_relocation_globals": true,
+      "all_providers_available_before_consumer": true,
+      "ambiguous_referenced_names_between_added_modules": []
+    },
+    "Source_shift_structure": {
+      "original_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_shift_structure.ml",
+        "sha256": "fdb55414446419e61b5a5305ab682069cab613d54f6839bbff6c69ebf9be968b"
+      },
+      "original_source_open_order": [
+        "Con_leche",
+        "Source_certificates",
+        "Source_shift_spine",
+        "Source_shift_calls"
+      ],
+      "original_recorded_compile_opens": [],
+      "additional_compile_opens": [
+        "Plain_rule",
+        "Source_depth_shift",
+        "Source_nat_reduction",
+        "Source_projection",
+        "Source_prop_wrappers",
+        "Source_syntax"
+      ],
+      "referenced_identifiers": [
+        {
+          "identifier": "RULE_ALL_TAKE_DROP",
+          "provider": "Plain_rule",
+          "consumer_lines": [
+            38
+          ],
+          "provider_definition_line": 20,
+          "provider_binding_sha256": "99943f1cd42d185d85f5a687dbe96222458300df173e4e847068ee65e0823429"
+        },
+        {
+          "identifier": "RULE_MAP_DROP",
+          "provider": "Plain_rule",
+          "consumer_lines": [
+            37
+          ],
+          "provider_definition_line": 16,
+          "provider_binding_sha256": "b6d1650c583c7252a3123dbe9d6ce0aa5207ce2084da7857377316351e25ffd7"
+        },
+        {
+          "identifier": "RULE_MAP_TAKE",
+          "provider": "Plain_rule",
+          "consumer_lines": [
+            37
+          ],
+          "provider_definition_line": 12,
+          "provider_binding_sha256": "f703083a4aadd9cd78dea30f61ff0559f3f26e435be999468366c3e86278b0b3"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            10,
+            15,
+            20,
+            33
+          ],
+          "provider_definition_line": 6,
+          "provider_binding_sha256": "7bcc5dd01eb127f0b37f97c5594e57ab7b427eea92752476c534396ba7739a94"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT_ARGS",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            14,
+            31
+          ],
+          "provider_definition_line": 79,
+          "provider_binding_sha256": "beaa30b8fc86f41d634e126ca540fdade37a6a215234b4c940c0c0eb0033246e"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT_HEAD",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            14,
+            31
+          ],
+          "provider_definition_line": 74,
+          "provider_binding_sha256": "31fab3abf47a3cf9fb694196c29f3d67a6976be65514813f2db670d237bfe254"
+        },
+        {
+          "identifier": "SOURCE_FRAME_MKAPPN",
+          "provider": "Source_nat_reduction",
+          "consumer_lines": [
+            30
+          ],
+          "provider_definition_line": 19,
+          "provider_binding_sha256": "a0285cc466ffde079d6611146c6ad5fab55194dd6e75e72d8ba7f34afc54db34"
+        },
+        {
+          "identifier": "SOURCE_FRAME_PROJ",
+          "provider": "Source_projection",
+          "consumer_lines": [
+            23
+          ],
+          "provider_definition_line": 11,
+          "provider_binding_sha256": "ae86b8ca43d3165a412846e06fed559e8753e4b619c9062d73fb7324bb861d91"
+        },
+        {
+          "identifier": "SOURCE_NEUTRAL",
+          "provider": "Source_syntax",
+          "consumer_lines": [
+            10,
+            11
+          ],
+          "provider_definition_line": 82,
+          "provider_binding_sha256": "19c98817aae09521ee912bfcf894f3744a968b595a4f5c3a3f377c802fe7f439"
+        },
+        {
+          "identifier": "source_reader_match_case_tac",
+          "provider": "Source_prop_wrappers",
+          "consumer_lines": [
+            35
+          ],
+          "provider_definition_line": 7,
+          "provider_binding_sha256": "8ed0eba4f968ea4d7319536e6bddfb7022fa5a18a27aa5506d6656736e2c9c24"
+        }
+      ],
+      "providers": {
+        "Plain_rule": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/plain_rule.ml",
+            "sha256": "b263828057bd623fcde656a34c342dcc9e3d34e9582891a3c45fc883cad68b76"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/plain_rule.ml",
+            "sha256": "b263828057bd623fcde656a34c342dcc9e3d34e9582891a3c45fc883cad68b76"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "plain_rule.cmi",
+            "unit": "Plain_rule",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/plain_rule.cmi",
+            "sha256": "baea3abebfe88f0003ad691c5436d62de92a7b9542eeaaaed08e8dd05f03b67e",
+            "expected_crc": "5a55991614354f15f2a0ec8791821580"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/plain_rule.cmo",
+            "sha256": "54536253048d901445670106c2fb07e7d5749e8aff27d094ccfccc2803c6f6b5"
+          },
+          "self_crc": "5a55991614354f15f2a0ec8791821580",
+          "current_liveness_claim": false
+        },
+        "Source_depth_shift": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_depth_shift.ml",
+            "sha256": "ff0ddae684d502c36aa5b64e75a147cdd91b11b282f01ff1ed83aa9ef7a24eb8"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_shift.ml",
+            "sha256": "ff0ddae684d502c36aa5b64e75a147cdd91b11b282f01ff1ed83aa9ef7a24eb8"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_depth_shift.cmi",
+            "unit": "Source_depth_shift",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_shift.cmi",
+            "sha256": "a6e70821827eacf8a72fb556bb8424133400100b70ef4cf9681fe73dcca8c809",
+            "expected_crc": "33a0dcd35979463a8f93f32d70081cbf"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_shift.cmo",
+            "sha256": "b8db1fab8353e5fda043c0371af4847807cf52d69e3b099acad68d65888dc45e"
+          },
+          "self_crc": "33a0dcd35979463a8f93f32d70081cbf",
+          "current_liveness_claim": false
+        },
+        "Source_nat_reduction": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_nat_reduction.ml",
+            "sha256": "33cecb4c494b7089bedd10087cca3f30c6f0c01a1b9cd9acd063e9788e934257"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_nat_reduction.ml",
+            "sha256": "33cecb4c494b7089bedd10087cca3f30c6f0c01a1b9cd9acd063e9788e934257"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_nat_reduction.cmi",
+            "unit": "Source_nat_reduction",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_nat_reduction.cmi",
+            "sha256": "c6dc1ab4997c3baa3c39c15fc9e08cfc6fd4b770b9ac29fa54688dc3633eef17",
+            "expected_crc": "074f98928370aa15f1c917a4910e4c8b"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_nat_reduction.cmo",
+            "sha256": "9f3ed91d60d7907c14c937391eb163b7a00db2dc47164dbaf22d7e76a831a3c8"
+          },
+          "self_crc": "074f98928370aa15f1c917a4910e4c8b",
+          "current_liveness_claim": false
+        },
+        "Source_projection": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_projection.ml",
+            "sha256": "868ac21cfdd337da674f2e49a3a0c76fea5401389025381f092adc151e3e4b6a"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_projection.ml",
+            "sha256": "868ac21cfdd337da674f2e49a3a0c76fea5401389025381f092adc151e3e4b6a"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_projection.cmi",
+            "unit": "Source_projection",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_projection.cmi",
+            "sha256": "246aa435429a1a4bfaee6aa155d3b88b156f02acdd90968823dfbd0f28cf5d81",
+            "expected_crc": "3e634e01f17ff710db8ba9ff90e13709"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_projection.cmo",
+            "sha256": "ec9af2e118c9ea33a8952a970a119712771d5ea9442138e31455fdeda03dc77c"
+          },
+          "self_crc": "3e634e01f17ff710db8ba9ff90e13709",
+          "current_liveness_claim": false
+        },
+        "Source_prop_wrappers": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_prop_wrappers.ml",
+            "sha256": "47ecc5c108c309a24d7d2d4208b0a940cdf17a88058c8428d74c32d0ac1f1893"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_prop_wrappers.ml",
+            "sha256": "47ecc5c108c309a24d7d2d4208b0a940cdf17a88058c8428d74c32d0ac1f1893"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_prop_wrappers.cmi",
+            "unit": "Source_prop_wrappers",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_prop_wrappers.cmi",
+            "sha256": "3558036be073832841165c3d00a20282c8c3ff57197b5beacbf14c702cb2c254",
+            "expected_crc": "c3d0fe331c77551e3fe88980cf92cd88"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_prop_wrappers.cmo",
+            "sha256": "9276fa560d683fbfcab23792f155c1dc231721d08632b569e43f78ad315d684f"
+          },
+          "self_crc": "c3d0fe331c77551e3fe88980cf92cd88",
+          "current_liveness_claim": false
+        },
+        "Source_syntax": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_syntax.ml",
+            "sha256": "041302bbaef4020fa1741b933a35309e3bb71ee131c6371ca5886e4f7141cf3b"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_syntax.ml",
+            "sha256": "041302bbaef4020fa1741b933a35309e3bb71ee131c6371ca5886e4f7141cf3b"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_syntax.cmi",
+            "unit": "Source_syntax",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_syntax.cmi",
+            "sha256": "280d39f6816d0f99265ec5a79a7c0a441de326dc485faf1dbff649b1dc2824ef",
+            "expected_crc": "e37bc206bcbda96eab12aac5f694647a"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_syntax.cmo",
+            "sha256": "e8c4645e235b2ccc3bd1b5876a2bc65f7ee818a7b894ea59e3fff019ad012e6c"
+          },
+          "self_crc": "e37bc206bcbda96eab12aac5f694647a",
+          "current_liveness_claim": false
+        }
+      },
+      "all_provider_edges_in_original_required_initializers_and_relocation_globals": true,
+      "all_providers_available_before_consumer": true,
+      "ambiguous_referenced_names_between_added_modules": []
+    },
+    "Source_shift_major_branches": {
+      "original_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_shift_major_branches.ml",
+        "sha256": "e0309dcba40c9b2eefade6226c6605df7b2df56aebf8d0bea0c92f37179edb0c"
+      },
+      "original_source_open_order": [
+        "Con_leche",
+        "Source_major_branches",
+        "Source_shift_fabrication",
+        "Source_shift_structure"
+      ],
+      "original_recorded_compile_opens": [],
+      "additional_compile_opens": [
+        "Plain_rule",
+        "Source_constants",
+        "Source_depth_gap",
+        "Source_depth_shift",
+        "Source_major",
+        "Source_nat_reduction",
+        "Source_projection",
+        "Source_shift_guards",
+        "Source_syntax"
+      ],
+      "referenced_identifiers": [
+        {
+          "identifier": "RULE_ALL_TAKE_DROP",
+          "provider": "Plain_rule",
+          "consumer_lines": [
+            48
+          ],
+          "provider_definition_line": 20,
+          "provider_binding_sha256": "99943f1cd42d185d85f5a687dbe96222458300df173e4e847068ee65e0823429"
+        },
+        {
+          "identifier": "RULE_MAP_TAKE",
+          "provider": "Plain_rule",
+          "consumer_lines": [
+            46
+          ],
+          "provider_definition_line": 12,
+          "provider_binding_sha256": "f703083a4aadd9cd78dea30f61ff0559f3f26e435be999468366c3e86278b0b3"
+        },
+        {
+          "identifier": "SOURCE_BVARBOUND",
+          "provider": "Source_syntax",
+          "consumer_lines": [
+            13
+          ],
+          "provider_definition_line": 38,
+          "provider_binding_sha256": "d61ca31470b19e13eafba58a4169cd183a51b905b01f75e3a2206b01901b9da3"
+        },
+        {
+          "identifier": "SOURCE_CLOSED_FRAME",
+          "provider": "Source_constants",
+          "consumer_lines": [
+            13
+          ],
+          "provider_definition_line": 22,
+          "provider_binding_sha256": "2be44dece0d040659a85e6dda6786b097c094486a90d47ad59f12356230c9195"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_MAP",
+          "provider": "Source_depth_gap",
+          "consumer_lines": [
+            42,
+            43,
+            45,
+            49,
+            58,
+            59
+          ],
+          "provider_definition_line": 46,
+          "provider_binding_sha256": "45b4c270d6017ccfc076bc15d2383f079d4028ea7d0325eb0a8949cfbef44596"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_SCOPE_ALLOWED",
+          "provider": "Source_shift_guards",
+          "consumer_lines": [
+            57
+          ],
+          "provider_definition_line": 21,
+          "provider_binding_sha256": "425f42f6232a92f9381f8fdd93fb404713bb0c7827a4e3f0e86e6f72428f48be"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            9,
+            17,
+            30,
+            42
+          ],
+          "provider_definition_line": 6,
+          "provider_binding_sha256": "7bcc5dd01eb127f0b37f97c5594e57ab7b427eea92752476c534396ba7739a94"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT_APPS",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            9
+          ],
+          "provider_definition_line": 84,
+          "provider_binding_sha256": "984aa03c54b51e43a6d031dddafd71ea18d5cb32fbcd5334774ab3c97f4eedee"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT_ARGS",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            44
+          ],
+          "provider_definition_line": 79,
+          "provider_binding_sha256": "beaa30b8fc86f41d634e126ca540fdade37a6a215234b4c940c0c0eb0033246e"
+        },
+        {
+          "identifier": "SOURCE_DEPTH_SHIFT_HEAD",
+          "provider": "Source_depth_shift",
+          "consumer_lines": [
+            40
+          ],
+          "provider_definition_line": 74,
+          "provider_binding_sha256": "31fab3abf47a3cf9fb694196c29f3d67a6976be65514813f2db670d237bfe254"
+        },
+        {
+          "identifier": "SOURCE_ETA_FAB_ARGS",
+          "provider": "Source_major",
+          "consumer_lines": [
+            17,
+            22
+          ],
+          "provider_definition_line": 27,
+          "provider_binding_sha256": "e94af6342126ad525b6a233e05fe89db3de2d7add4aa1f59bd7fc7457ef86698"
+        },
+        {
+          "identifier": "SOURCE_FRAME",
+          "provider": "Source_syntax",
+          "consumer_lines": [
+            57
+          ],
+          "provider_definition_line": 108,
+          "provider_binding_sha256": "3cf6e5792774c88fe9f3361d8ecbde3a54d578f6436ca2c32a799c0eb2f98884"
+        },
+        {
+          "identifier": "SOURCE_FRAME_MKAPPN",
+          "provider": "Source_nat_reduction",
+          "consumer_lines": [
+            12,
+            38
+          ],
+          "provider_definition_line": 19,
+          "provider_binding_sha256": "a0285cc466ffde079d6611146c6ad5fab55194dd6e75e72d8ba7f34afc54db34"
+        },
+        {
+          "identifier": "SOURCE_FRAME_PROJ",
+          "provider": "Source_projection",
+          "consumer_lines": [
+            22,
+            26
+          ],
+          "provider_definition_line": 11,
+          "provider_binding_sha256": "ae86b8ca43d3165a412846e06fed559e8753e4b619c9062d73fb7324bb861d91"
+        },
+        {
+          "identifier": "SOURCE_FVARRANGE",
+          "provider": "Source_syntax",
+          "consumer_lines": [
+            13
+          ],
+          "provider_definition_line": 49,
+          "provider_binding_sha256": "42e1a88dfe41130e293fce0551b05cf01b6fc96131c5274ac15e5ae12d95e513"
+        },
+        {
+          "identifier": "SOURCE_SCOPE_ALLOWED_FRAME",
+          "provider": "Source_major",
+          "consumer_lines": [
+            72
+          ],
+          "provider_definition_line": 107,
+          "provider_binding_sha256": "efe0a393dc3d3fadde14c302b61f56a861faa1477016aa73588a2adf85c0f60f"
+        }
+      ],
+      "providers": {
+        "Plain_rule": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/plain_rule.ml",
+            "sha256": "b263828057bd623fcde656a34c342dcc9e3d34e9582891a3c45fc883cad68b76"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/plain_rule.ml",
+            "sha256": "b263828057bd623fcde656a34c342dcc9e3d34e9582891a3c45fc883cad68b76"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "plain_rule.cmi",
+            "unit": "Plain_rule",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/plain_rule.cmi",
+            "sha256": "baea3abebfe88f0003ad691c5436d62de92a7b9542eeaaaed08e8dd05f03b67e",
+            "expected_crc": "5a55991614354f15f2a0ec8791821580"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/plain_rule.cmo",
+            "sha256": "54536253048d901445670106c2fb07e7d5749e8aff27d094ccfccc2803c6f6b5"
+          },
+          "self_crc": "5a55991614354f15f2a0ec8791821580",
+          "current_liveness_claim": false
+        },
+        "Source_constants": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_constants.ml",
+            "sha256": "dbcd63ddeaf07bd14dfbd50c11fddea686277a346d933b56100126766a68d018"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_constants.ml",
+            "sha256": "dbcd63ddeaf07bd14dfbd50c11fddea686277a346d933b56100126766a68d018"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_constants.cmi",
+            "unit": "Source_constants",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_constants.cmi",
+            "sha256": "3240d1cdce865babe6b0ca9224807180d9318697d5ea4cf9cb81e575e0fce08b",
+            "expected_crc": "54eb6837897b54d01b737a06bc47b158"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_constants.cmo",
+            "sha256": "ce162958840ddac6c69602f148089116796f3e1f8fe89868cbbd05294ffb7410"
+          },
+          "self_crc": "54eb6837897b54d01b737a06bc47b158",
+          "current_liveness_claim": false
+        },
+        "Source_depth_gap": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_depth_gap.ml",
+            "sha256": "69a74b03df9b3f0249e5ca58111b4022e53aa8d04afd2d0344026cca6dc8c605"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_gap.ml",
+            "sha256": "69a74b03df9b3f0249e5ca58111b4022e53aa8d04afd2d0344026cca6dc8c605"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_depth_gap.cmi",
+            "unit": "Source_depth_gap",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_gap.cmi",
+            "sha256": "11346f6c1653983be5247ac448b96f10091bc21f02cac7a1952e76230b902153",
+            "expected_crc": "b128c844793f74397efad711f863962d"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_gap.cmo",
+            "sha256": "774ce37d9497af36d85220a606fab7664e1775ec6bb674d5aa2d6fbc74ac6b1a"
+          },
+          "self_crc": "b128c844793f74397efad711f863962d",
+          "current_liveness_claim": false
+        },
+        "Source_depth_shift": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_depth_shift.ml",
+            "sha256": "ff0ddae684d502c36aa5b64e75a147cdd91b11b282f01ff1ed83aa9ef7a24eb8"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_shift.ml",
+            "sha256": "ff0ddae684d502c36aa5b64e75a147cdd91b11b282f01ff1ed83aa9ef7a24eb8"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_depth_shift.cmi",
+            "unit": "Source_depth_shift",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_shift.cmi",
+            "sha256": "a6e70821827eacf8a72fb556bb8424133400100b70ef4cf9681fe73dcca8c809",
+            "expected_crc": "33a0dcd35979463a8f93f32d70081cbf"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/static-next32-original-v1/source_depth_shift.cmo",
+            "sha256": "b8db1fab8353e5fda043c0371af4847807cf52d69e3b099acad68d65888dc45e"
+          },
+          "self_crc": "33a0dcd35979463a8f93f32d70081cbf",
+          "current_liveness_claim": false
+        },
+        "Source_major": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_major.ml",
+            "sha256": "7fc889efcf64cd40b50efb19d5dbb681bfc07fccac23771d705310eac4ee7a04"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_major.ml",
+            "sha256": "7fc889efcf64cd40b50efb19d5dbb681bfc07fccac23771d705310eac4ee7a04"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_major.cmi",
+            "unit": "Source_major",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_major.cmi",
+            "sha256": "a47efac26a4b0ab10ca2fbf5ed9a6b6589ef2eecdc4462e7e39cf77f2ab695b9",
+            "expected_crc": "564688962313bb79759e4e75588a6591"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_major.cmo",
+            "sha256": "1ff94a134517db21ead652061c8fbbb6d302572d783460d58e784b254b358797"
+          },
+          "self_crc": "564688962313bb79759e4e75588a6591",
+          "current_liveness_claim": false
+        },
+        "Source_nat_reduction": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_nat_reduction.ml",
+            "sha256": "33cecb4c494b7089bedd10087cca3f30c6f0c01a1b9cd9acd063e9788e934257"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_nat_reduction.ml",
+            "sha256": "33cecb4c494b7089bedd10087cca3f30c6f0c01a1b9cd9acd063e9788e934257"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_nat_reduction.cmi",
+            "unit": "Source_nat_reduction",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_nat_reduction.cmi",
+            "sha256": "c6dc1ab4997c3baa3c39c15fc9e08cfc6fd4b770b9ac29fa54688dc3633eef17",
+            "expected_crc": "074f98928370aa15f1c917a4910e4c8b"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_nat_reduction.cmo",
+            "sha256": "9f3ed91d60d7907c14c937391eb163b7a00db2dc47164dbaf22d7e76a831a3c8"
+          },
+          "self_crc": "074f98928370aa15f1c917a4910e4c8b",
+          "current_liveness_claim": false
+        },
+        "Source_projection": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_projection.ml",
+            "sha256": "868ac21cfdd337da674f2e49a3a0c76fea5401389025381f092adc151e3e4b6a"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_projection.ml",
+            "sha256": "868ac21cfdd337da674f2e49a3a0c76fea5401389025381f092adc151e3e4b6a"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_projection.cmi",
+            "unit": "Source_projection",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_projection.cmi",
+            "sha256": "246aa435429a1a4bfaee6aa155d3b88b156f02acdd90968823dfbd0f28cf5d81",
+            "expected_crc": "3e634e01f17ff710db8ba9ff90e13709"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base64-original-v1/source_projection.cmo",
+            "sha256": "ec9af2e118c9ea33a8952a970a119712771d5ea9442138e31455fdeda03dc77c"
+          },
+          "self_crc": "3e634e01f17ff710db8ba9ff90e13709",
+          "current_liveness_claim": false
+        },
+        "Source_shift_guards": {
+          "kind": "earlier_same_original_cohort",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_shift_guards.ml",
+            "sha256": "e8d36a1695c34e02449b0bf8bd7475ce835135431ccf3354b2138d77e5c6813c"
+          },
+          "compile_order_index": 25,
+          "fresh_cmo_sha256": null,
+          "fresh_cmi_sha256": null,
+          "fresh_self_crc": null,
+          "actual_compiler_descriptor_import_checks_required": true
+        },
+        "Source_syntax": {
+          "kind": "accepted446_baseline",
+          "source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_syntax.ml",
+            "sha256": "041302bbaef4020fa1741b933a35309e3bb71ee131c6371ca5886e4f7141cf3b"
+          },
+          "retained_compiled_source": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_syntax.ml",
+            "sha256": "041302bbaef4020fa1741b933a35309e3bb71ee131c6371ca5886e4f7141cf3b"
+          },
+          "source_bytes_equal_retained_compiled_source": true,
+          "selected_interface": {
+            "basename": "source_syntax.cmi",
+            "unit": "Source_syntax",
+            "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_syntax.cmi",
+            "sha256": "280d39f6816d0f99265ec5a79a7c0a441de326dc485faf1dbff649b1dc2824ef",
+            "expected_crc": "e37bc206bcbda96eab12aac5f694647a"
+          },
+          "retained_object": {
+            "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/base32-original-v1/source_syntax.cmo",
+            "sha256": "e8c4645e235b2ccc3bd1b5876a2bc65f7ee818a7b894ea59e3fff019ad012e6c"
+          },
+          "self_crc": "e37bc206bcbda96eab12aac5f694647a",
+          "current_liveness_claim": false
+        }
+      },
+      "all_provider_edges_in_original_required_initializers_and_relocation_globals": true,
+      "all_providers_available_before_consumer": true,
+      "ambiguous_referenced_names_between_added_modules": []
+    }
+  },
+  "method": {
+    "scanner": "Offset-preserving source lexer removes nested OCaml comments, OCaml strings and HOL quotations; top-level let names and direct lexical identifiers are compared with existing source/implicit opens and original historical dependency modules.",
+    "dependency_evidence": "Every added module is in both original historical required_initializers and relocation_get_compunits for its consumer, and in the unchanged available_globals at that exact point.",
+    "precedence": "Additional compiler -open flags precede all source-level opens. Existing explicit source opens and local definitions retain precedence. Added modules have no conflicting exported identifier referenced by any affected consumer.",
+    "minimality": "Each added module supplies at least one directly referenced identifier absent from existing lexical opens; no arbitrary global open list is added.",
+    "limitations": [
+      "This is a source-level visibility audit, not a new OCaml compiler run or proof execution.",
+      "Recorded historical compiled dependency edges do not establish a complete original compiler command; this v2 correction records new explicit flags honestly.",
+      "Fresh CMO/CMI import CRCs and actual initializer references remain subject to the unchanged strict build audit.",
+      "No claim that every possible compiler or HOL proof error in the remaining original sources is resolved."
+    ]
+  },
+  "preservation": {
+    "original_v1_sources_helpers_reviews_and_attempt_files_untouched": true,
+    "all_old_1811_pins_revalidated": true,
+    "failed_all_145_command_logs_revalidated": true,
+    "failed_all_five_CMO_CMI_outputs_revalidated": true,
+    "all_original146_expected_theorem_quotations_unchanged": true,
+    "prestate_and_export_auditor_unchanged": true,
+    "compile_limits": {
+      "seconds_per_command": 30,
+      "group_rss_kib": 1048576,
+      "host_free_kib": 2097152,
+      "host_free_percent": 20,
+      "prelaunch_free_kib": 3145728
+    },
+    "proof_limits": {
+      "seconds": 180,
+      "group_rss_kib": 1048576,
+      "host_free_kib": 2097152,
+      "host_free_percent": 20,
+      "prelaunch_free_kib": 6291456
+    },
+    "proof_driver_v1_remains_UNREADY": true
+  },
+  "execution_claims": {
+    "compiler": false,
+    "objinfo": false,
+    "HOL": false,
+    "FIFO": false,
+    "ps": false,
+    "process_control": false,
+    "current_liveness": false,
+    "proof_complete": false,
+    "port_complete": false
+  }
+}

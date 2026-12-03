@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-12-03T19:52:10.681911+00:00",
+  "status": "PASS independent source-only support for declared-CMI route; corrected build and fresh compiled outputs not yet reviewed or accepted",
+  "reviewer": "/root/hol_full_endpoint_plan",
+  "source_review": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage2-declared-interface-source-review-v5.json",
+    "sha256": "e931c7cd38f2e3305ec14a7cb8aff639bfc11ae84dd9feed077444e5b2d230c8"
+  },
+  "primary_archive": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/download-cache/sha256/d4/d4528517aaa1a44b8e2b1bc109a1ed0a5e0014f3ddc4feb8906b11a7e063e89a",
+    "sha256": "d4528517aaa1a44b8e2b1bc109a1ed0a5e0014f3ddc4feb8906b11a7e063e89a"
+  },
+  "all9_primary_sources_rehashed_byte_compared_to_archive": {
+    "configure.ac": {
+      "archive_member": "ocaml-5.4.1/configure.ac",
+      "sha256": "0f64a7dfaed9009ac90d6f744536ed8b6017dbc8ccf0ae4b5e74dfd5785f5bcc",
+      "bytes": 101042
+    },
+    "driver/main_args.ml": {
+      "archive_member": "ocaml-5.4.1/driver/main_args.ml",
+      "sha256": "6e7d752978e9fe470254f056d3f0d994853f1e11064adb33b9719c68b7e7f85b",
+      "bytes": 64988
+    },
+    "file_formats/cmi_format.ml": {
+      "archive_member": "ocaml-5.4.1/file_formats/cmi_format.ml",
+      "sha256": "cbc38757da0461afa1c68075fb995082705edfe61bf842c46020adec6992dfdb",
+      "bytes": 4028
+    },
+    "parsing/unit_info.ml": {
+      "archive_member": "ocaml-5.4.1/parsing/unit_info.ml",
+      "sha256": "9f85b2f2ea71323a0317df1739de84dcb740ef537c59036e32d5380d4336b621",
+      "bytes": 4702
+    },
+    "runtime/caml/intext.h": {
+      "archive_member": "ocaml-5.4.1/runtime/caml/intext.h",
+      "sha256": "81d0de02df669de5a97c7245691ba1e5a5a46a70cc235c303495e93cfe3121f5",
+      "bytes": 8863
+    },
+    "runtime/extern.c": {
+      "archive_member": "ocaml-5.4.1/runtime/extern.c",
+      "sha256": "e993ede0b3fcf12a4fd4366fa54bb390b7ee306f85236c7ba1d1ff4ca2d6f08f",
+      "bytes": 41102
+    },
+    "runtime/zstd.c": {
+      "archive_member": "ocaml-5.4.1/runtime/zstd.c",
+      "sha256": "a52d5db3e151d87f5f804d0ee0640a87b7c4e394be8c1b9fa4eb092313a07247",
+      "bytes": 4066
+    },
+    "typing/typemod.ml": {
+      "archive_member": "ocaml-5.4.1/typing/typemod.ml",
+      "sha256": "5d078fafc1ae9e2800dd3c66c5125060ea106fa6cd14bf8e2a91f7e03a411cb9",
+      "bytes": 134566
+    },
+    "utils/compression.ml": {
+      "archive_member": "ocaml-5.4.1/utils/compression.ml",
+      "sha256": "6b41c1b6c9628ff472570c2a23f31f83b439dc7109a73f667d0684e62d05b398",
+      "bytes": 1732
+    }
+  },
+  "original27_cmis_rehashed_and_uncompressed_magic_confirmed": true,
+  "fresh_failed_sixth_CMI_rehashed_compressed_magic_confirmed": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/dynamic-restore-stage2-build-v4/source_inference_frame_atoms.cmi",
+    "sha256": "16ed65e5f3eba2a2526f1e54e2cf597a3b1ab35eff72eb6cb0c11d3feabe145d",
+    "marshal_magic": "8495a6bd",
+    "recorded_self_crc": "75aa5a92f6139707d992a88d5b219266"
+  },
+  "source_semantics": [
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-interface-diagnosis-v1/driver/main_args.ml",
+      "lines": [
+        67,
+        68,
+        69,
+        1062,
+        1815
+      ],
+      "conclusion": "Supported -cmi-file option sets Clflags.cmi_file to the requested filename in the bytecode compiler option set."
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-interface-diagnosis-v1/typing/typemod.ml",
+      "lines": [
+        3143,
+        3156,
+        3157,
+        3179,
+        3183,
+        3189,
+        3191,
+        3195,
+        3201,
+        3205,
+        3226
+      ],
+      "conclusion": "The actual parsed implementation is still checked by type_structure; the explicit existing CMI is read and checked by Includemod.compunit, then delayed checks run. This branch returns the declared signature and writes annotations with no new CMI; inferred-interface serialization belongs to the other branch."
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-interface-diagnosis-v1/file_formats/cmi_format.ml",
+      "lines": [
+        84,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91
+      ],
+      "conclusion": "The self CRC hashes the serialized magic/name/signature header before appending the import CRC list and flags. Changed compressed versus plain header bytes can therefore change self CRC without proving a source/API change."
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-interface-diagnosis-v1/utils/compression.ml",
+      "lines": [
+        26,
+        29,
+        31
+      ],
+      "conclusion": "CMI signature serialization requests optional compression; normal input_value reads the stored representation."
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-interface-diagnosis-v1/runtime/caml/intext.h",
+      "lines": [
+        29,
+        30,
+        31
+      ],
+      "conclusion": "Small plain, big plain and compressed marshal formats have distinct documented magic values. Original27 and fresh failed sixth output use the observed plain and compressed values respectively."
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-interface-diagnosis-v1/parsing/unit_info.ml",
+      "lines": [
+        89,
+        90,
+        91
+      ],
+      "conclusion": "The explicit CMI path carries its filename-derived module name. Future package must preserve correct unit/basename and fresh CMO self-unit checks; no arbitrary renamed signature is licensed."
+    }
+  ],
+  "trust_boundary": [
+    "The compiler type inclusion check does not execute HOL proofs or establish theorem truth; actual HOL initialization and closed-term/export/axiom/definition/registration audits remain mandatory.",
+    "Preserve exact original CMI bytes and recorded self CRC; check fresh CMO self CRC equals that declaration and strictly account for every fresh import.",
+    "Preserved old CMI is an input and must be reported as preserved, never as freshly inferred. No patched CRC, synthetic interface, unsafe cast, disabled inclusion check or source change is justified.",
+    "All33 fresh outputs must undergo retrospective final selected-CMI/import checks after later declarations become available; no earlier-only compatibility shortcut.",
+    "Signature-only interfaces do not supply initialized runtime values. Required_initializers and relocation_get_compunits must still lie within each unchanged available_globals set; retain all16 forbidden runtime globals."
+  ],
+  "independent_survey_recalculation": {
+    "receipt": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/dynamic-restore-stage2-cohort-signature-survey-v5/signature-survey-checkpoint.json",
+      "sha256": "6772147cac95efd1ccea2415cbbd66ac221356abeeda2ffb388a8a28e663e6d0"
+    },
+    "closure_manifest": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage2-signature-closure-recovery-v6.json",
+      "sha256": "13bc059a6be3dfe99864a88d7bcc01201868dd6f32bfbd0869a68680c0cf4471"
+    },
+    "actual_log_tables": 27,
+    "numeric_rows": 14348,
+    "numeric_units": 590,
+    "absent_alias_rows": 0,
+    "unresolved_edges": 383,
+    "external_edges": 300,
+    "forward_edges": 83,
+    "external_units": 32,
+    "forward_units": 15,
+    "prior_selected": 623,
+    "proposed_selected": 682,
+    "all27_measured_imports_covered": true,
+    "all32_exact_historical_source_and_expected_CMI_pins_matched": true,
+    "new_original32_materialization_not_claimed_here": true
+  },
+  "findings": [],
+  "remaining_requirements": [
+    "Independently review actual32 recovery receipt/artifacts once root completes copying.",
+    "Review corrected immutable helper/proposal/command deltas, isolated include-path precedence and all runtime admissions before any build.",
+    "Actual implementation inclusion, freshCMO/CMI import/initializer audits and final33checks must pass under unchanged3GiB compile admission.",
+    "Separate6GiB proof admission, exact146 exports and actual HOL endpoint audit remain required."
+  ],
+  "execution_claims": {
+    "compiler": false,
+    "objinfo": false,
+    "HOL": false,
+    "Docker": false,
+    "ps": false,
+    "FIFO": false,
+    "process_control": false
+  },
+  "full_port_complete": false,
+  "hash_method": "SHA reads streamed with Darwin F_NOCACHE(fcntl48),65536byte chunks; tar archive compared without extraction or program execution."
+}

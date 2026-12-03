@@ -1,0 +1,164 @@
+{
+  "status": "PASS synthetic pure-parser and readiness-gate regressions",
+  "scope": "Only extracted pure collector and readiness conditional executed with synthetic data/hash lookup. No HOL proof, actual driver, process, memory probe, FIFO or signals. Fixture term bytes are not HOL terms or proof evidence; actual generated counts remain unmeasured.",
+  "runner_sha256": "777ef0d0260efbf2f2af1e5b063399e906972ef0c229ced9460e6b37d030ef94",
+  "proposal_sha256": "4b39dd5fcbd6559b17e5c74d6b99d0cb1f2bb2ed9b8aa35de2982af50a345fc8",
+  "test_source_sha256": "546d3b5a35359be25386639257a55cba30e72bb424c19c35eb3de8c801097ab4",
+  "tests": [
+    {
+      "name": "valid-synthetic-ledger",
+      "expected": "accept",
+      "passed": true
+    },
+    {
+      "name": "nonprotocol-banner-allowed",
+      "expected": "accept",
+      "passed": true
+    },
+    {
+      "name": "unknown-label",
+      "expected": "reject",
+      "passed": true
+    },
+    {
+      "name": "misplaced-prefix",
+      "expected": "reject",
+      "passed": true
+    },
+    {
+      "name": "malformed-prefix",
+      "expected": "reject",
+      "passed": true
+    },
+    {
+      "name": "known-label-malformed-body",
+      "expected": "reject",
+      "passed": true
+    },
+    {
+      "name": "duplicate-pass",
+      "expected": "reject",
+      "passed": true
+    },
+    {
+      "name": "missing-first-axiom",
+      "expected": "reject",
+      "passed": true
+    },
+    {
+      "name": "changed-ordered-axiom",
+      "expected": "reject",
+      "passed": true
+    },
+    {
+      "name": "bad-definition-index",
+      "expected": "reject",
+      "passed": true
+    },
+    {
+      "name": "odd-hex",
+      "expected": "reject",
+      "passed": true
+    },
+    {
+      "name": "uppercase-hex",
+      "expected": "reject",
+      "passed": true
+    },
+    {
+      "name": "unknown-type",
+      "expected": "reject",
+      "passed": true
+    },
+    {
+      "name": "wrong-delta-count",
+      "expected": "reject",
+      "passed": true
+    },
+    {
+      "name": "export-order-changed",
+      "expected": "reject",
+      "passed": true
+    },
+    {
+      "name": "synthetic-complete-gate",
+      "expected": "accept",
+      "passed": true,
+      "synthetic_hash_reads": 76
+    },
+    {
+      "name": "real-unready-proposal-rejected",
+      "expected": "reject",
+      "passed": true,
+      "synthetic_hash_reads": 0
+    },
+    {
+      "name": "missing-compiled_target_receipt",
+      "expected": "reject",
+      "passed": true,
+      "synthetic_hash_reads": 0
+    },
+    {
+      "name": "missing-compiled_target_review",
+      "expected": "reject",
+      "passed": true,
+      "synthetic_hash_reads": 0
+    },
+    {
+      "name": "missing-compiled_target_root_review",
+      "expected": "reject",
+      "passed": true,
+      "synthetic_hash_reads": 0
+    },
+    {
+      "name": "missing-control_build_receipt",
+      "expected": "reject",
+      "passed": true,
+      "synthetic_hash_reads": 0
+    },
+    {
+      "name": "missing-control_compiled_review",
+      "expected": "reject",
+      "passed": true,
+      "synthetic_hash_reads": 0
+    },
+    {
+      "name": "missing-control_compiled_root_review",
+      "expected": "reject",
+      "passed": true,
+      "synthetic_hash_reads": 0
+    },
+    {
+      "name": "review-schema-extra-field",
+      "expected": "reject",
+      "passed": true,
+      "synthetic_hash_reads": 5
+    },
+    {
+      "name": "review-relative-path",
+      "expected": "reject",
+      "passed": true,
+      "synthetic_hash_reads": 5
+    },
+    {
+      "name": "review-not-pinned",
+      "expected": "reject",
+      "passed": true,
+      "synthetic_hash_reads": 5
+    },
+    {
+      "name": "review-bytes-changed",
+      "expected": "reject",
+      "passed": true,
+      "synthetic_hash_reads": 6
+    },
+    {
+      "name": "missing-actual-controller-object",
+      "expected": "reject",
+      "passed": true,
+      "synthetic_hash_reads": 74
+    }
+  ],
+  "test_count": 28,
+  "full_port_complete": false
+}

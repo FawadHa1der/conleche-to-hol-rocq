@@ -56,7 +56,7 @@ Proof.
   pose proof(ScanUtf8Scalar.second3_valid a b Second)as Continuation.
   apply ScanUtf8CheckedRange.cont_bounds in Continuation,Last.
   set(n:=(a-224)*4096+(b-128)*64+c-128).
-  assert(Bounds:2048<=n<65536).
+  assert(Bounds:(2048<=Z.of_nat n<65536)%Z).
   { unfold n;unfold ScanUtf8CheckedRange.second3 in Second.
     destruct(a=?224)eqn:First.
     - apply Nat.eqb_eq in First;apply range_bounds in Second;lia.
@@ -69,7 +69,8 @@ Proof.
   rewrite ScanUtf8Encode.encode_source by lia;unfold Scan.utf8Of.
   assert(Low:(n<?128)=false)by(apply Nat.ltb_ge;lia).
   assert(Mid:(n<?2048)=false)by(apply Nat.ltb_ge;lia).
-  assert(High:(n<?65536)=true)by(apply Nat.ltb_lt;lia).
+  assert(High:(n<?65536)=true).
+  { apply Nat.ltb_lt;apply Nat2Z.inj_lt;change(Z.of_nat n<65536)%Z;lia. }
   rewrite Low,Mid,High,Div,Middle,Mod.
   replace(224+(a-224))with a by lia.
   replace(128+(b-128))with b by lia.
@@ -83,24 +84,30 @@ Proof.
   intros Lead Second Third Last;apply range_bounds in Lead.
   pose proof(ScanUtf8Scalar.second4_valid a b Second)as Continuation.
   apply ScanUtf8CheckedRange.cont_bounds in Continuation,Third,Last.
-  set(n:=(a-240)*262144+(b-128)*4096+(c-128)*64+d-128).
-  assert(Bounds:65536<=n<1114112).
+  set(n:=(a-240)*(64*4096)+(b-128)*4096+(c-128)*64+d-128).
+  assert(Bounds:(65536<=Z.of_nat n<1114112)%Z).
   { unfold n;unfold ScanUtf8CheckedRange.second4 in Second.
     destruct(a=?240)eqn:First.
     - apply Nat.eqb_eq in First;apply range_bounds in Second;lia.
     - apply Nat.eqb_neq in First;destruct(a=?244)eqn:Final.
       + apply Nat.eqb_eq in Final;apply range_bounds in Second;lia.
       + apply Nat.eqb_neq in Final;lia. }
+  assert(Recover:forall total q0 q1 q2 r0 r1 r2,
+    total=(a-240)*(64*4096)+(b-128)*4096+(c-128)*64+d-128 ->
+    total=64*q0+r0 -> q0=64*q1+r1 -> q1=64*q2+r2 ->
+    r0<64 -> r1<64 -> r2<64 ->
+    q2=a-240 /\ r2=b-128 /\ r1=c-128 /\ r0=d-128).
+  { intros;lia. }
   pose proof(ScanUtf8Roundtrip.digits64 n)as[D0[D1[D2[M0[M1 M2]]]]].
-  assert(Div:n/262144=a-240)by(unfold n in *;lia).
-  assert(SecondDigit:(n/4096)mod 64=b-128)by(unfold n in *;lia).
-  assert(ThirdDigit:(n/64)mod 64=c-128)by(unfold n in *;lia).
-  assert(Mod:n mod 64=d-128)by(unfold n in *;lia).
+  destruct(Recover n(n/64)(n/4096)(n/262144)
+    (n mod 64)((n/64)mod 64)((n/4096)mod 64)
+    eq_refl D0 D1 D2 M0 M1 M2)as[Div[SecondDigit[ThirdDigit Mod]]].
   change(ScanUtf8Encode.encode n=[a;b;c;d]).
   rewrite ScanUtf8Encode.encode_source by lia;unfold Scan.utf8Of.
   assert(Low:(n<?128)=false)by(apply Nat.ltb_ge;lia).
   assert(Mid:(n<?2048)=false)by(apply Nat.ltb_ge;lia).
-  assert(High:(n<?65536)=false)by(apply Nat.ltb_ge;lia).
+  assert(High:(n<?65536)=false).
+  { apply Nat.ltb_ge;apply Nat2Z.inj_le;change(65536<=Z.of_nat n)%Z;lia. }
   rewrite Low,Mid,High,Div,SecondDigit,ThirdDigit,Mod.
   replace(240+(a-240))with a by lia.
   replace(128+(b-128))with b by lia.
