@@ -24,7 +24,39 @@ Unset Implicit Arguments.
 Module AguaLArenaTypedLevelFlag.
 
 Lemma bool_word_injective a b : boolWord a=boolWord b -> a=b.
-Proof. destruct a,b;intro Equal;try reflexivity;discriminate. Qed.
+Proof.
+ intro Equal;pose proof(f_equal(@fst bool(bits 63))Equal)as Leading.
+ destruct a,b;exact Leading.
+Qed.
+
+(* Unlike the historical LevelConstructed premise, the structural local
+   equations do not require a closed scratch tier. *)
+Theorem typed_level_denotation_flag_equations N names st w tree :
+ LevelLeafFlags st -> MetadataEquations(lStoreGraph st) ->
+ LevelDenotes N names(lStoreGraph st)w tree ->
+ levelHasParameter(lStoreDerived st(@decode LevelKind w))=treeHasParam N tree.
+Proof.
+ Local Opaque U W.
+ intros Leaves Equations Denotes.
+ destruct(level_denotes_view N names(lStoreGraph st)w tree Denotes)as[node[d View]].
+ pose proof(l_store_view_metadata st w node d Leaves View)as Stored.
+ pose proof(graph_hasparam_semantics N names(lStoreGraph st)w tree Equations Denotes)as Semantic.
+ unfold graphHasParam in Semantic;rewrite View in Semantic;rewrite Stored in Semantic.
+ apply bool_word_injective;exact Semantic.
+Qed.
+
+Theorem typed_level_syntax_flag_equations names st fuel w level :
+ LevelLeafFlags st -> MetadataEquations(lStoreGraph st) ->
+ denoteSyntaxLevel names(lStoreGraph st)fuel w=Some level ->
+ levelHasParameter(lStoreDerived st(@decode LevelKind w))=syntaxHasParam level.
+Proof.
+ intros Leaves Equations Read;unfold denoteSyntaxLevel in Read.
+ destruct(denoteLevel Syntax.Name names(lStoreGraph st)fuel w)as[tree|]eqn:Tree;[|discriminate].
+ cbn[option_map]in Read;injection Read as Level;subst level.
+ rewrite syntax_tree_hasparam.
+ apply(typed_level_denotation_flag_equations Syntax.Name names st w tree Leaves Equations).
+ exact(denote_level_sound Syntax.Name names(lStoreGraph st)fuel w tree Tree).
+Qed.
 
 Theorem typed_level_denotation_flag N names st w tree :
  LevelLeafFlags st -> LevelConstructed(lStoreGraph st) ->
@@ -70,3 +102,5 @@ End AguaLArenaTypedLevelFlag.
 Print Assumptions AguaLArenaTypedLevelFlag.typed_level_denotation_flag.
 Print Assumptions AguaLArenaTypedLevelFlag.typed_level_syntax_flag.
 Print Assumptions AguaLArenaTypedLevelFlag.typed_level_state_flag.
+Print Assumptions AguaLArenaTypedLevelFlag.typed_level_denotation_flag_equations.
+Print Assumptions AguaLArenaTypedLevelFlag.typed_level_syntax_flag_equations.

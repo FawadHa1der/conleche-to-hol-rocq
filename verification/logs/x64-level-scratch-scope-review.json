@@ -1,0 +1,10 @@
+{
+  "recorded_utc": "2026-12-03T15:57:40.435198+00:00",
+  "finding": "Historical LevelConstructed starts closed and appendLevelGraph never changes levelScratchOpen. Thus old NameLevelState endpoints require closed level scratch.",
+  "evidence": "rocq/AguaLArenaLevelScratchInvariant.v: constructed_level_scratch_closed, compiler-passed; independent kernel pending.",
+  "correction": "New NameLevelInvariant uses structural LevelGraphInvariant directly, with actual metadata and singleton-operation proofs for either scratch mode. Scratch enable/drop/append invariants use explicit persistent-child lifetime, not assumed semantic preservation.",
+  "remaining": "Physical scratch-reset execution, name-child lifetime, full WF/ranks/cons/capacity, enclosing CoreS/native endpoint.",
+  "compiler_checked": true,
+  "independent_kernel_checked": false,
+  "full_port_complete": false
+}
