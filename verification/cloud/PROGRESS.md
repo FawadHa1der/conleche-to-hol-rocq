@@ -59,6 +59,11 @@ progress is not claimed restored by that mapping.
   attempts, and successful receipts were archived with full readback checks.
   This establishes the foundation only; the historical 446-entry runtime and
   stage2 still need reconstruction and actual auditing.
+- The next five HOL install/checker units passed all 40 exact exports, followed
+  by the next 32 frontend units and their 440 exact exports. Both actual runs
+  passed independent source/receipt/state audits. The fresh mathematical prefix
+  now has 54 units, three standard axioms, 1,050 definitions and 34 rewrites.
+  This does not recreate the historical 446-entry registry or accept stage2.
 
 ## Prepared work, not yet accepted
 
@@ -74,18 +79,30 @@ identity, log, and command evidence are preserved in
 `evidence/push-writer-v1-failure/`; the original build at
 `/workspace/.proof-native/linux-push-writer-v1` must remain unchanged.
 Do not resume it with an edited source or overwrite its original plan.
-A tactic-only repair and a separately reviewed partial-certification driver
-are being prepared. The 583 compiled modules form a closed dependency set;
-they require an actual recursive kernel check before extension can reuse them.
+A tactic-only repair is prepared at source SHA256
+`474f628bb1ce52b8516d00ce180870f6f5ab426a4c2ed649797dddaf16d6e20a`, with the
+new complete plan/pins in `push-writer-repair-linux-*-v2.json`. It remains
+uncompiled. The 583 completed modules formed a closed dependency set and have
+now passed a separate recursive kernel audit and independent actual review.
+That certificate is `/workspace/.proof-native/linux-push-writer-partial583-v1/partial-result.json`,
+SHA256 `66f46c735d8d13b1565851f8d26a5ce6fa25e976f2dcf450d5b5e37cc2102ec3`.
+All four unsafe categories were empty. Every original pending target is excluded.
+See `evidence/partial583-independent-v1/actual-review-v1.json`.
+The reviewed `rocq_extend.py` accepts complete fresh origins only. A separately
+named `rocq_extend_partial.py` is being prepared and must pass source review
+before using this partial certificate to compile the remaining 296 modules
+and recursively audit all seven repaired push/writer targets.
 It uses `push-writer-linux-dependencies-v2.json`, the exact prefix above, and
 `/workspace/.proof-native/linux-generated`. The target caps remain 45 seconds
 and 384 MiB. No pending target has yet gained Cloud kernel acceptance. Full
 intern, callers, promotion, and their composition remain open.
 
-The next HOL cohort is five checker/install modules and 40 exact exports; its
-Linux recipe and source review are ready in `checker5-linux-plan-v1.json`.
-Its first actual run is active at `/workspace/.proof-native/hol-linux-checker5-v1`
-with evidence at `/workspace/.proof-native/hol-linux-checker5-evidence-v1`.
+The next HOL cohort is 64 modules and 419 exact exports, with an independently
+reviewed 480-second replay limit based on measured prefix runtimes. Its actual
+first run is active at `/workspace/.proof-native/hol-linux-base64-v1`, with
+evidence at `/workspace/.proof-native/hol-linux-base64-evidence-v1` and outer log
+`/workspace/.proof-native/cloud-bootstrap/hol-base64-v1.log`. Inspect its actual
+result before scheduling another proof job.
 The 342 project units, support namespace recipes, 2,371-export
 catalog, prospective stage2 registry, and stage3 plan are source metadata only.
 
@@ -97,6 +114,13 @@ independently reviewed source drafts. Their combined plan
 module has compiled.
 Full worker wait/count/mutex phases, runtime identity, installation, and fairness
 remain open; accepted invariants have not been weakened.
+
+The separately named `AguaLArenaTypedNamePromotionWF.v` draft ports the exact
+upstream eleven-clause transient invariant and proves typed reset/drop
+restoration in source. Its 492-module plan is source-reviewed, not compiled;
+physical promotion, allocation/copy and saved-flag execution remain open.
+The prepared intern/caller/promotion v1 plans still pin the old writer bytes;
+preserve them and prepare new versions for the repaired writer before execution.
 
 ## Resume discipline
 
