@@ -1,0 +1,77 @@
+{
+  "recorded_utc": "2026-12-03T16:38:03.284273+00:00",
+  "status": "Independent source review: no substantive fidelity issue found; not a compiler or kernel acceptance receipt.",
+  "reviewer": "/root/arena_operation_review",
+  "independence": "Reviewer did not author the five reviewed files. Reviewer previously authored the supporting TypedNameRank module, which is disclosed as a dependency rather than independently re-reviewed here.",
+  "method": "Read-only comparison of definitions, theorem premises and proof structure with pinned upstream. Hashes use Darwin F_NOCACHE streaming. No compiler, kernel or build jobs were run by the reviewer; no source files were edited.",
+  "reviewed_frozen_sources": {
+    "rocq/AguaLArenaTypedNameInternTables.v": "bc6516bfb793fa66c15fc44739a47a447aea1986921892a1a6fe6193e2a67b58",
+    "rocq/AguaLArenaTypedNameInternAppend.v": "f910e28047d9712f2c205040da78f650366163609598aaa9d8e4c944ef9de1d0",
+    "rocq/AguaLArenaTypedNameInternWF.v": "60cd3444576ad8bcb8ae32967e1bc20cc0c2ed6aa4023a7f45b3b8abcb694875",
+    "rocq/AguaLArenaTypedNameIntern.v": "379fdeed8feaf0a8789f4c94d89eb0295ffbc8a35b779f17d1442206b7641b49",
+    "rocq/AguaLArenaTypedNameInternState.v": "83f2770eeefc7ebdb58e690c1b30a89e614387d60a061db119d77bec5410bced"
+  },
+  "upstream": {
+    "repository": "https://github.com/leanprover/con-agua",
+    "commit": "25e131275d8e9df910c725eb770326f10a25a04e",
+    "source_root_relative_to_workspace": "upstream-con-agua/vendor/con-ron/ConRon/Arena",
+    "hashes": {
+      "Handle.lean": "9fe1ade61c7455d0fe4a30e67b60b103450397ac4a4f796099f601c9cf2d6437",
+      "Store.lean": "50debe5495062a876310838a45951f28235ed38cfb048debb836a23506153656",
+      "WF.lean": "05bb9b1316f924ceb8fa78273b19d668f873bf234d983c7034be2da8fe2e265d",
+      "WFProofs.lean": "569ba729db56f67f1cf5a56d6c4a2b042f6b7172b10f0e32e0e00551345e57d9",
+      "Monad.lean": "f3a88164ac9102cc4d057eba639489c2ed407d9d2e96f1e2eaab592d0340f8ff"
+    },
+    "references": [
+      "Handle.lean:117-137: tier constants, index capacity and modular additive Idx.mk",
+      "Store.lean:403-436: constructor lookup/size and all three NTables.push branches",
+      "Store.lean:469-519: derived recurrence, persistent-first lookup, pure intern and capOK",
+      "Store.lean:1459-1486: real LStore/LsStore/EStore internName lifting",
+      "WF.lean:123-146 and 253-254: all twelve NWFAt clauses and live-child ViewOK",
+      "WFProofs.lean:3142-3470: scratch/persistent push invariants and absent-handle rank extension",
+      "Monad.lean:122-140 and 378-401: complete AState, viewN and probe-first internNNode"
+    ]
+  },
+  "findings": [
+    {
+      "area": "Checked lookup and exhaustion",
+      "result": "pass",
+      "detail": "nStoreInternChecked and internNNode probe persistent then enabled scratch before testing capacity. n_checked_hit has no capacity premise. n_checked_failure_iff and intern_n_node_failure identify exactly a full selected constructor after a public miss. The AM error is Native with the source message; viewN retains the separate Internal dangling-handle error."
+    },
+    {
+      "area": "Concrete push and handle bounds",
+      "result": "pass",
+      "detail": "nTablePush updates nodes, full derived data and exact cons entries in only the selected constructor. n_fresh_value_uint32_index retains modular Idx.mk arithmetic even beyond capacity. Fresh field/new-view/handle-uniqueness proofs require the actual tier and strict 2^26 insertion bounds, which a checked miss derives. An over-capacity raw push is not certified as fresh."
+    },
+    {
+      "area": "Full invariant and lifetime",
+      "result": "pass",
+      "detail": "n_append_wf_at constructs all twelve NWFAt fields. View inversion and concrete table lookup laws supply both cons equivalences and freshness. Old live ranks remain unchanged; absent handles receive the old total count for scratch insertion or old persistent count for persistent insertion. Strict child ranks follow from old rank bounds. Persistent children follow from actual live views with scratch closed, without an extra lifetime assumption on the inserted view. Closed scratch emptiness supplies the otherwise unnecessary scratch miss."
+    },
+    {
+      "area": "Metadata and canonical fuel",
+      "result": "pass",
+      "detail": "Aligned derived arrays preserve old live hashes and return the newly computed hash. Child liveness proves derOfView stability. Existing successful readback transfers at identical fuel via view monotonicity, then n_denote_aux_success_canonical derives destination canonical readback from the proved destination rank invariant. No arbitrary successful fuel is silently shortened and no decoder oracle is assumed."
+    },
+    {
+      "area": "Natural payloads and key equality",
+      "result": "pass",
+      "detail": "Name numeric payloads remain unbounded nat in nodes, exact equality and nameNatHash inputs. UInt32 reduction concerns the source handle index only, not the numeric component. String keys retain the established parent-handle/byte-list representation."
+    },
+    {
+      "area": "Nested AM state update",
+      "result": "pass",
+      "detail": "withLNames/withLsLevels/withENames/withArenaNames update the actual nested records. Their equations justify removal of temporary detach-and-restore assignments. intern_n_node_fields preserves all memos/caches/pins, expression tables/flag, list tables/flag, level tables/flag, and the name scratch flag. intern_n_node_spec certifies full nested NWFAt and concrete return semantics; it does not claim enclosing level/list/expression WF."
+    }
+  ],
+  "wf_clause_coverage": ["childOK", "rankP", "rankS", "consP", "consS", "fresh", "derExact", "sizedP", "sizedS", "capP", "capS", "scrOff"],
+  "open_limits": [
+    "Compiler elaboration and kernel acceptance of these frozen drafts remain separate; source review is not proof checking.",
+    "No actual physical name-table/pool execution refinement, allocation-bound preservation, numeric-word projection preservation or x64/ABI/native endpoint is established by these five modules.",
+    "NameHashPrimitives remains explicit: realization of mixHash, String hash and unbounded Nat hash is not proved, and abstract hashes are not identified with physical cons fingerprints.",
+    "Arbitrary list nat string components are not proved to encode valid Lean String; the established UTF-8 representation boundary remains open.",
+    "Preservation of enclosing full LStoreWF/LsStoreWF/EStoreWF, reachable-state representation, promotion, CoreS and the complete checker/installer remains outside these name-store theorems."
+  ],
+  "substantive_issues": [],
+  "full_port_complete": false
+}
