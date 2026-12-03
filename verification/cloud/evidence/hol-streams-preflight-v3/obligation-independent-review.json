@@ -1,0 +1,32 @@
+{
+  "recorded_utc": "2026-12-03T22:57:21.351702+00:00",
+  "reviewer": "/root/obligation_audit",
+  "scope": "Narrow camlp-streams version metadata guard and integration; synthetic tests/read-only installed inventory checks only",
+  "status": "passed_after_duplicate_installed_field_fix",
+  "full_port_complete": false,
+  "proof_acceptance": false,
+  "files_sha256": {
+    "verification/cloud/bootstrap_hol.py": "ccc8842406272d72c4252ba8d6c8e3935c8c584321fd9ccfad49d1bf4cb4c9ee",
+    "verification/cloud/rebuild_hol_foundation.py": "5d7ae2f34c637a137812674611032f21c874f94afc7ef75b1de030c940fd41e1",
+    "verification/cloud/hol_evidence.py": "d64aff2e146cdeee8f11af1d85c46eb8d8847d69efbf90264862847a4f12efaa",
+    "verification/cloud/test_hol_streams_preflight.py": "a243fb997af5d47383748f8f16d55a0ec6a61324c9845ecc1056f0ae417a0e48"
+  },
+  "synthetic_tests": {
+    "command": "python3 -m unittest verification/cloud/test_bootstrap_hol.py verification/cloud/test_hol_foundation.py verification/cloud/test_hol_streams_preflight.py verification/cloud/test_hol_evidence.py",
+    "count": 35,
+    "exit_code": 0
+  },
+  "actual_metadata_files_rehashed": 4,
+  "actual_artifacts_rehashed": 19,
+  "all_19_artifacts_match": "verification/cloud/linux-full-toolchain-inventory-v1.json",
+  "checks": [
+    "Raw findlib [unspecified] is retained rather than overwritten with inferred version.",
+    "Only explicit5.0.1 or [unspecified] is permitted; installed package must be uniquely camlp-streams.5.0.1 in selected prefix state.",
+    "Exactly one installed header is required, including detection of malformed duplicate and indented duplicate headers.",
+    "All4 metadata and19 actual package artifacts are recorded and current realpaths stay under selected prefix.",
+    "Shared base input collection includes metadata plus dependency library files; foundation rederives and compares entire streams record.",
+    "Command/request/receipt/artifact/input-chain and HOL ledger acceptance checks are unchanged by the streams guard.",
+    "Original real prelaunch failure remains preserved; no kernel/compile was launched by this review."
+  ],
+  "subsequent_change_note": "Current bootstrapccc88424 also contains separately root/runner-reviewed ledger preprocessing fix; this report specifically reviews the streams delta. Its initial streams-only candidate was4be53983."
+}

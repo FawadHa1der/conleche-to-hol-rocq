@@ -16,7 +16,7 @@ import traceback
 
 import linux_job
 import hol_evidence
-from bootstrap_hol import checked_output, validate_log, bootstrap_recipe, collect_input_paths, CORE_MARKER, CORE_AUDIT_SHA
+from bootstrap_hol import checked_output, validate_log, bootstrap_recipe, collect_input_paths, CORE_MARKER, CORE_AUDIT_SHA, verify_streams_install
 from recover_hol_sources import ARCHIVE_ROOT, ARCHIVE_SHA256, PROVENANCE_SHA256
 
 LEDGER_SHA = "12c85905d1bc4758c409354df10acb7c301f688da595ad69b26d165bba2ea207"
@@ -50,6 +50,12 @@ def verify_core_result(core, prefix=None):
         raise ValueError("incomplete or reordered core command chain")
     prefix = Path(result["prefix"]) if prefix is None else prefix
     verify_core_recipe(result, core, prefix)
+    versions = result["versions"]
+    if versions["camlp5"] != "8.05.03" or versions["zarith"] != "1.14":
+        raise ValueError("core dependency versions differ from required toolchain")
+    streams = verify_streams_install(prefix, Path(result["package_dirs"]["camlp-streams"]), versions["camlp-streams"])
+    if result["camlp_streams_installation"] != streams:
+        raise ValueError("core camlp-streams installation evidence mismatch")
     repo = Path(__file__).resolve().parents[2]
     provenance_path = repo / "verification/logs/hol-native-core-source-provenance-v1.json"
     if linux_job.sha(provenance_path) != PROVENANCE_SHA256 or result["provenance_sha256"] != PROVENANCE_SHA256:

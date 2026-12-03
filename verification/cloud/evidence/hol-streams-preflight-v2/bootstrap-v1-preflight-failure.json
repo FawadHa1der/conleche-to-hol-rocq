@@ -1,0 +1,40 @@
+{
+  "status": "prelaunch_version_metadata_refusal_preserved",
+  "recorded_utc": "2026-12-03T22:27:47.838067+00:00",
+  "observed_from": "root execution report plus copied exact combined stdout/stderr and current output-directory absence check",
+  "argv": [
+    "python3",
+    "verification/cloud/bootstrap_hol.py",
+    "--prefix",
+    "/workspace/.proof-native/opam/conleche-linux",
+    "--core-sources",
+    "/workspace/.proof-native/hol-core-sources-v1",
+    "--archive",
+    "/workspace/.proof-native/hol-source-downloads/hol-light_3.1.0+git20260619.orig.tar.xz",
+    "--build-dir",
+    "/workspace/.proof-native/hol-linux-core-build-v1",
+    "--evidence",
+    "/workspace/.proof-native/hol-linux-core-evidence-v1",
+    "--execute"
+  ],
+  "cwd": "/workspace/conleche-to-hol-rocq",
+  "driver_sha256": "f14b3117267e989ee50f1ecbeb7144335c09fcb1928dfc5bca860f1b293a4259",
+  "driver_git_revision": "aaafd66e",
+  "root_reported_exit_code": 1,
+  "root_reported_elapsed_seconds": 0.68,
+  "original_log": "/workspace/.proof-native/cloud-bootstrap/hol-core-v1.log",
+  "copied_log": "verification/cloud/evidence/hol-streams-preflight-v2/bootstrap-v1-preflight-failure.log",
+  "log_sha256": "69036e928b87f79fb28fc60b4cab1c6c1a1b2eb2dff5804f311c0e3d3f89872c",
+  "build_directory_exists": false,
+  "runner_evidence_directory_exists": false,
+  "findlib_reported_versions": {
+    "camlp5": "8.05.03",
+    "zarith": "1.14",
+    "camlp-streams": "[unspecified]"
+  },
+  "compiler_launched": false,
+  "HOL_executed": false,
+  "proof_acceptance": false,
+  "full_port_complete": false,
+  "diagnosis": "The exact installed camlp-streams5.0.1 package omits a version field in findlib META. The old strict findlib-only check refused before build-directory creation."
+}

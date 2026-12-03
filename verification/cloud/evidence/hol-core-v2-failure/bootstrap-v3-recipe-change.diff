@@ -1,0 +1,11 @@
+--- bootstrap-v2-exact-source.py
++++ bootstrap-v3-reviewed-source.py
+@@ -92,7 +92,7 @@
+                  "-pp", shlex.join(pp), "-c", "pa_j.ml"], [build / "pa_j.cmo", build / "pa_j.cmi"])
+     for source, unit, preprocess in (("bignum_zarith.ml", "bignum", False), ("hol_loader.ml", "hol_loader", False),
+                                      ("hol_fast_inlined.ml", "hol_fast", True), ("native_core_audit.ml", "native_core_audit", False),
+-                                     ("hol_core_ledger.ml", "hol_core_ledger", False)):
++                                     ("hol_core_ledger.ml", "hol_core_ledger", True)):
+         command = [ocamlc, "-w", "-a", *include]
+         if preprocess:
+             command += ["-pp", shlex.join(pp + ["-I", str(build), "pa_j.cmo"])]

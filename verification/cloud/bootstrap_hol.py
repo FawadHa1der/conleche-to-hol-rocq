@@ -31,9 +31,51 @@ def checked_output(argv):
     return subprocess.check_output([str(x) for x in argv], text=True, timeout=15).strip()
 
 
+def streams_metadata_paths(prefix):
+    return [prefix / ".opam-switch/switch-state",
+            prefix / ".opam-switch/packages/camlp-streams.5.0.1/opam",
+            prefix / ".opam-switch/install/camlp-streams.install",
+            prefix / ".opam-switch/install/camlp-streams.changes"]
+
+
+def verify_streams_install(prefix, package_dir, findlib_version):
+    """Use the selected switch's installed state when META omits its version."""
+    prefix = prefix.resolve(strict=True)
+    package_dir = package_dir.resolve(strict=True)
+    if (prefix not in package_dir.parents or
+            package_dir != (prefix / "lib/camlp-streams").resolve(strict=True)):
+        raise ValueError("camlp-streams package is not the selected switch installation")
+    if findlib_version not in ("5.0.1", "[unspecified]"):
+        raise ValueError("unexpected camlp-streams findlib version: " + findlib_version)
+    metadata = streams_metadata_paths(prefix)
+    if any(prefix not in p.resolve(strict=True).parents for p in metadata):
+        raise ValueError("camlp-streams opam metadata escaped selected prefix")
+    state = metadata[0].read_text()
+    if len(re.findall(r"^[ \t]*installed[ \t]*:", state, re.M)) != 1:
+        raise ValueError("missing or duplicate installed opam package field")
+    sections = re.findall(r"^[ \t]*installed[ \t]*:\s*\[([^\]]*)\]", state, re.M)
+    if len(sections) != 1 or not re.fullmatch(r'(?:\s*"[A-Za-z0-9_+.-]+"\s*)*', sections[0]):
+        raise ValueError("malformed or ambiguous installed opam package list")
+    packages = re.findall(r'"([A-Za-z0-9_+.-]+)"', sections[0])
+    if [p for p in packages if p.startswith("camlp-streams.")] != ["camlp-streams.5.0.1"]:
+        raise ValueError("exact installed camlp-streams.5.0.1 required")
+    artifacts = sorted(p.resolve(strict=True) for p in package_dir.rglob("*") if p.is_file())
+    if any(prefix not in p.parents for p in artifacts):
+        raise ValueError("camlp-streams artifact escaped selected prefix")
+    required = {"META", "camlp_streams.cma", "genlex.cmi", "stream.cmi", "opam"}
+    if not required <= {p.name for p in artifacts}:
+        raise ValueError("incomplete camlp-streams installation")
+    return {"findlib_reported_version": findlib_version, "installed_opam_package": "camlp-streams.5.0.1",
+            "version_authority": "selected prefix .opam-switch/switch-state installed package list",
+            "package_directory": str(package_dir),
+            "metadata_sha256": {str(p.resolve()): linux_job.sha(p) for p in metadata},
+            "artifact_sha256": {str(p): linux_job.sha(p) for p in artifacts}}
+
+
 def collect_input_paths(provenance, auditor, archive, build, source_names, prefix, stdlib, dirs):
     paths = [provenance, auditor, Path(__file__), Path(linux_job.__file__), Path(hol_evidence.__file__),
-             Path(recover_hol_sources.__file__), archive, *[build / name for name in source_names]]
+             Path(recover_hol_sources.__file__), archive, *streams_metadata_paths(prefix),
+             *[build / name for name in source_names]]
     paths += [p for base in (prefix / "bin", stdlib, *dirs.values(), prefix / "lib/stublibs")
               for p in base.rglob("*") if p.is_file()]
     return sorted({p.resolve(strict=True) for p in paths})
@@ -50,7 +92,7 @@ def bootstrap_recipe(prefix, stdlib, dirs, build):
                  "-pp", shlex.join(pp), "-c", "pa_j.ml"], [build / "pa_j.cmo", build / "pa_j.cmi"])
     for source, unit, preprocess in (("bignum_zarith.ml", "bignum", False), ("hol_loader.ml", "hol_loader", False),
                                      ("hol_fast_inlined.ml", "hol_fast", True), ("native_core_audit.ml", "native_core_audit", False),
-                                     ("hol_core_ledger.ml", "hol_core_ledger", False)):
+                                     ("hol_core_ledger.ml", "hol_core_ledger", True)):
         command = [ocamlc, "-w", "-a", *include]
         if preprocess:
             command += ["-pp", shlex.join(pp + ["-I", str(build), "pa_j.cmo"])]
@@ -142,12 +184,13 @@ def main():
     if checked_output([ocamlc, "-version"]) != "5.4.1":
         raise ValueError("exact OCaml 5.4.1 required")
     versions = {name: checked_output([findlib, "query", "-format", "%v", name]) for name in ("camlp5", "zarith", "camlp-streams")}
-    if versions != {"camlp5": "8.05.03", "zarith": "1.14", "camlp-streams": "5.0.1"}:
+    if versions["camlp5"] != "8.05.03" or versions["zarith"] != "1.14":
         raise ValueError("exact HOL dependency versions required: " + repr(versions))
     dirs = {name: Path(checked_output([findlib, "query", name])).resolve(strict=True) for name in versions}
     stdlib = Path(checked_output([ocamlc, "-where"])).resolve(strict=True)
     if any(prefix not in path.parents for path in [stdlib, *dirs.values()]):
         raise ValueError("HOL dependency directory outside selected toolchain")
+    streams_install = verify_streams_install(prefix, dirs["camlp-streams"], versions["camlp-streams"])
     build.mkdir(parents=True)
     for name, content in sources.items():
         (build / name).write_bytes(content)
@@ -156,6 +199,7 @@ def main():
     manifest = {"status": "prepared", "created_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
                 "source_sha256": {name: hashlib.sha256(data).hexdigest() for name, data in sources.items()},
                 "inputs": inputs, "versions": versions, "commands": [], "full_port_complete": False,
+                "camlp_streams_installation": streams_install,
                 "port_proof_acceptance": False, "historical_artifacts_reused": False,
                 "prefix": str(prefix), "stdlib": str(stdlib), "package_dirs": {k: str(v) for k,v in dirs.items()},
                 "archive": str(args.archive.resolve()), "provenance_sha256": PROVENANCE_SHA256}
