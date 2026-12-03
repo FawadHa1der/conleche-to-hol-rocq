@@ -1,0 +1,551 @@
+{
+  "status": "source_only_tactic_repair_attempt2_uncompiled_no_statement_definition_change",
+  "baseline_checkpoint": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-worker-task-storage-closure-checkpoint.json",
+    "sha256": "6bbe9c7344b8feba7deae062e2daa1f27c4d9dcc874c7f8006eb7b1088bdbc0a"
+  },
+  "baseline_module_count": 4422,
+  "baseline_local_commit": "98d55c7ef85f7f3be30f86fe100b2fbf2752942f",
+  "new_source_order": [
+    "SourceTypedRefReadOnlyValue",
+    "SourceParallelMainStoredDrain"
+  ],
+  "sources": {
+    "SourceTypedRefReadOnlyValue": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceTypedRefReadOnlyValue.v",
+      "sha256": "b280a901b76203dec77f601e958e3b166fc848175f1069f06c9634ab09652689",
+      "source_text": "(** Uncompiled source draft. Reader invocations and actual reference ticks\n    preserve the registered value. The no-writer condition is derived at\n    registration; the later trace admits fresh readers but no set/modify\n    invocation. This is a typed protocol result, not native pointer identity\n    or termination of a blocked get. *)\nFrom Stdlib Require Import Lists.List.\nFrom ConLeche Require Import SourceTypedRefProtocol.\nFrom ConLeche Require Import SourceTypedRefHistory.\nFrom ConLeche Require Import SourceTypedRefSingleWriter.\nFrom ConLeche Require Import SourceTypedRefTickRuns.\nFrom ConLeche Require Import SourceTypedRefGetCall.\nFrom ConLeche Require Import SourceTypedRefSwapCall.\nFrom ConLeche Require Import SourceTypedRefSwapObservers.\nFrom ConLeche Require Import SourceTypedRefThreadFrames.\nFrom ConLeche Require Import SourceTypedRefReplyEvent.\nFrom ConLeche Require Import SourceTypedRefHistoryReply.\nImport ListNotations.\nUnset Implicit Arguments.\nModule SourceTypedRefReadOnlyValue.\nModule P:=SourceTypedRefProtocol.\nModule H:=SourceTypedRefHistory.\nModule W:=SourceTypedRefSingleWriter.\nSection Values.\nContext(V R:Type).\nDefinition ReadEvent(value:V)(event:P.Event V R):Prop:=match event with\n |P.Silent=>True|P.Read _ answer=>answer=value|_=>False end.\nInductive Step:P.State V R->P.Event V R->P.State V R->Prop:=\n |call:forall s who out,H.invoke V R who H.Get s=Some out->Step s P.Silent out\n |advance:forall s who out event,P.tick who s=Some(out,event)->Step s event out.\nInductive Runs:P.State V R->list(P.Event V R)->P.State V R->Prop:=\n |done:forall s,Runs s[]s\n |more:forall s event mid events out,Step s event mid->Runs mid events out->\n   Runs s(event::events)out.\nTheorem erase s events out:Runs s events out->H.Runs V R s events out.\nProof.\n intro Run;induction Run as[s|s event mid events out First Rest IH].\n - constructor.\n - eapply H.more;[destruct First;[eapply H.call|eapply H.advance];eassumption|exact IH].\nQed.\nLemma tick value s who out event:\n P.Good value s->W.Safe V R None s->P.tick who s=Some(out,event)->\n P.Good value out /\\ W.Safe V R None out /\\ ReadEvent value event.\nProof.\n intros Good Safe Actual.\n pose proof(W.ticked V R None who s out event Safe Actual)as Outcome.\n destruct(P.refinement V R value s who out event Good Actual)as[next[Observed Last]].\n destruct event as[|reader answer|writer old result written|writer old written].\n - cbn[P.Observe]in Observed;subst next;split;[exact Last|split;[exact Outcome|exact I]].\n - cbn[P.Observe]in Observed;destruct Observed as[Answer Next];subst next.\n   split;[exact Last|split;[exact Outcome|exact Answer]].\n - cbn[W.Outcome]in Outcome;destruct Outcome as[f[Impossible Rest]];discriminate.\n - exact(False_rect _ Outcome).\nQed.\nTheorem one value s event out:Step s event out->P.Good value s->W.Safe V R None s->\n P.Good value out /\\ W.Safe V R None out /\\ ReadEvent value event.\nProof.\n intro Actual;destruct Actual as[s who out Invoke|s who out event Tick];intros Good Safe.\n - split;[eapply H.invoke_valid;[exact Good|exact Invoke]|split].\n   + eapply (W.invoked V R None who H.Get s out);[exact Safe|exact I|exact Invoke].\n   + exact I.\n - exact(tick value s who out event Good Safe Tick).\nQed.\nTheorem history value s events out:Runs s events out->P.Good value s->W.Safe V R None s->\n P.Good value out /\\ W.Safe V R None out /\\ Forall(ReadEvent value)events.\nProof.\n intro Run;induction Run as[s|s event mid events out First Rest IH];intros Good Safe.\n - split;[exact Good|split;[exact Safe|constructor]].\n - destruct(one value s event mid First Good Safe)as[Middle[SafeMid Event]].\n   destruct(IH Middle SafeMid)as[Last[SafeOut Events]].\n   split;[exact Last|split;[exact SafeOut|constructor;assumption]].\nQed.\nLemma ticks s events out:SourceTypedRefTickRuns.Runs V R s events out->\n Runs s(map snd events)out.\nProof.\n intro Run;induction Run as[s|s who event mid events out Tick Rest IH].\n - constructor.\n - cbn[map snd];eapply more;[eapply advance;exact Tick|exact IH].\nQed.\n(** Unlike a supplied get-reply value, the result below follows from a\n    fresh invocation, the actual release event and the reader-only trace.\n    New readers may be invoked while this reader holds or awaits the cell. *)\nTheorem fresh_get value who s mid events out answer:\n P.Good value s->W.Safe V R None s->H.invoke V R who H.Get s=Some mid->\n Runs mid events out->P.threads out who=P.Returned(inl answer)->\n answer=value /\\ P.Good value out /\\ W.Safe V R None out.\nProof.\n intros Good Safe Invoke Actual Reply.\n assert(Middle:P.Good value mid)by(eapply H.invoke_valid;[exact Good|exact Invoke]).\n assert(SafeMid:W.Safe V R None mid)by(eapply (W.invoked V R None who H.Get s mid);[exact Safe|exact I|exact Invoke]).\n destruct(history value mid events out Actual Middle SafeMid)as[Last[SafeOut Events]].\n destruct(SourceTypedRefHistoryReply.history V R mid events out(erase mid events out Actual)who answer Reply)\n as[Before|[event[Member Released]]].\n - rewrite(SourceTypedRefThreadFrames.invoke_owner V R s who H.Get mid Invoke)in Before;discriminate.\n - rewrite Forall_forall in Events;pose proof(Events event Member)as Value.\n   destruct Released as[Read|[written Swap]].\n   + subst event;split;[exact Value|split;assumption].\n   + subst event;contradiction.\nQed.\nTheorem get_call value who s events out answer:\n P.Good value s->W.Safe V R None s->SourceTypedRefGetCall.Call V R who s events out answer->\n answer=value /\\ P.Good value out /\\ W.Safe V R None out.\nProof.\n intros Good Safe[mid[Invoke[Ticks Reply]]].\n eapply fresh_get;[exact Good|exact Safe|exact Invoke|apply ticks;exact Ticks|exact Reply].\nQed.\nTheorem available_safe(s:P.State V R):\n (forall who,SourceTypedRefGetCall.Available V R who s)->W.Safe V R None s.\nProof.\n intros Ready who;destruct(Ready who)as[Idle|[answer Returned]];\n unfold W.SafePhase;rewrite Idle||rewrite Returned;exact I.\nQed.\n(** A set on the freshly constructed reference derives both the stored\n    value invariant and absence of pending writer phases. No replacement\n    equality or post-registration invariant is assumed. *)\nTheorem swap_initial initial replacement who events out old:\n SourceTypedRefSwapCall.Call V R who replacement(P.initial initial)events out old->\n P.Good replacement out /\\ (forall observer,SourceTypedRefGetCall.Available V R observer out).\nProof.\n intro Actual.\n pose proof Actual as Parts;destruct Parts as[mid[Invoke[Ticks[Cell Reply]]]].\n destruct(H.initialized V R initial _ out\n (SourceTypedRefSwapCall.actual V R who replacement(P.initial initial)events out old Actual))\n as[last[Observed Last]].\n assert(Equal:replacement=last)by(unfold P.Good in Last;rewrite Cell in Last;exact(proj1 Last)).\n split;[rewrite Equal;exact Last|intro observer].\n eapply SourceTypedRefSwapObservers.complete;[exact Actual|left;reflexivity].\nQed.\nEnd Values.\nEnd SourceTypedRefReadOnlyValue.\n",
+      "lines": 129,
+      "planned_theorems": [
+        "erase",
+        "tick",
+        "one",
+        "history",
+        "ticks",
+        "fresh_get",
+        "get_call",
+        "available_safe",
+        "swap_initial"
+      ],
+      "direct_imports": [
+        "SourceTypedRefProtocol",
+        "SourceTypedRefHistory",
+        "SourceTypedRefSingleWriter",
+        "SourceTypedRefTickRuns",
+        "SourceTypedRefGetCall",
+        "SourceTypedRefSwapCall",
+        "SourceTypedRefSwapObservers",
+        "SourceTypedRefThreadFrames",
+        "SourceTypedRefReplyEvent",
+        "SourceTypedRefHistoryReply"
+      ],
+      "compiled": false,
+      "kernel_checked": false
+    },
+    "SourceParallelMainStoredDrain": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelMainStoredDrain.v",
+      "sha256": "544ac218a3ed2643d69cf483683c2ebf5d7404070aacd85199843d226dea9af2",
+      "source_text": "(** Uncompiled source draft. ParInstall.lean 993--1000 stores a closure;\n    Main.lean 480--487 reads and invokes it after the two flushes. This\n    connects the existing spawn prefix, typed get and concrete task cells.\n    A finite drain execution is an operational input, not a termination\n    claim. Native ref/task identities and the full driver reference frame\n    remain refinements; reader-only intervals explicitly exclude overwrite.\n    Spawn-prefix ambient steps interleave only between prefix macro steps;\n    stored task progress retains its existing noMark=true install guard. *)\nFrom Stdlib Require Import Lists.List.\nFrom ConLeche Require Import Syntax.\nFrom ConLeche Require Import SourceTypedRefProtocol.\nFrom ConLeche Require Import SourceTypedRefSingleWriter.\nFrom ConLeche Require Import SourceTypedRefGetCall.\nFrom ConLeche Require Import SourceTypedRefReadOnlyValue.\nFrom ConLeche Require Import SourceParallelInstallSpawnPrefix.\nFrom ConLeche Require Import SourceParallelTaskEffects.\nFrom ConLeche Require Import SourceParallelTaskReport.\nFrom ConLeche Require Import SourceParallelTaskRegistration.\nFrom ConLeche Require Import SourceParallelWorkerTaskStore.\nFrom ConLeche Require Import SourceParallelStoredTaskEffects.\nFrom ConLeche Require Import SourceProcessEffects.\nFrom ConLeche Require Import SourceProcessMain.\nImport ListNotations.\nUnset Implicit Arguments.\nModule SourceParallelMainStoredDrain.\nModule P:=SourceTypedRefProtocol.\nModule R:=SourceTypedRefReadOnlyValue.\nModule X:=SourceParallelInstallSpawnPrefix.\nModule E:=SourceParallelTaskEffects.\nModule T:=SourceParallelWorkerTaskStore.\nModule S:=SourceParallelStoredTaskEffects.\nDefinition Drain:=SourceParallelTaskRegistration.Drain.\nDefinition emptyDrain:P.State Drain unit:=P.initial(E.Return tt).\nDefinition RefGood(s:X.State):Prop:=match X.pc s with\n |X.Start|X.Spawning _ _ _|X.RegisterDrain _ _=>X.drainRef s=emptyDrain\n |X.AllocateCounters _ tasks|X.CommitReady _ tasks=>\n P.Good(SourceParallelTaskReport.drain tasks)(X.drainRef s) /\\\n (forall who,SourceTypedRefGetCall.Available Drain unit who(X.drainRef s)) end.\nSection Program.\nVariables(mode:CheckMode)(fuel:nat)(pins:list NatWfChecks.NatWfChecks.PinSet)\n (ds:list Declaration)(hash:Name->nat)(parts:nat)(base:SourceDeferredBase.SourceDeferredBase.BaseIdx)\n (gate jobs owner sharedId:nat)(noMark:bool).\nTheorem prefix_one before event after:\n X.Step mode fuel pins ds hash parts base gate jobs owner sharedId noMark before event after->\n RefGood before->RefGood after.\nProof.\n intro Actual;destruct Actual as[common ledger drain t|common ledger drain t w tasks h Inside Fresh|\n common ledger drain t tasks|common ledger drain t tasks ticks written old Stored|\n common ledger drain t tasks|before after Ambient];intro Good;\n unfold RefGood in *;cbn[X.pc X.drainRef X.withRuntime]in *;try exact Good.\n rewrite Good in Stored;unfold SourceParallelTaskRegistration.setDrain,emptyDrain in Stored.\n exact(R.swap_initial Drain unit(E.Return tt)(SourceParallelTaskReport.drain tasks)\n owner ticks written old Stored).\nQed.\nTheorem prefix_history before events after:\n X.Runs mode fuel pins ds hash parts base gate jobs owner sharedId noMark before events after->\n RefGood before->RefGood after.\nProof.\n intro Actual;induction Actual;intro Good;[exact Good|apply IHActual;eapply prefix_one;eassumption].\nQed.\nTheorem entry_reference common ledger events entry:\n X.Runs mode fuel pins ds hash parts base gate jobs owner sharedId noMark\n (X.initial common ledger emptyDrain)events(X.atEntry entry)->\n P.Good(SourceParallelTaskReport.drain(X.entryTasks entry))(X.entryDrain entry) /\\\n SourceTypedRefSingleWriter.Safe Drain unit None(X.entryDrain entry).\nProof.\n intro Prefix.\n assert(Initial:RefGood(X.initial common ledger emptyDrain))by reflexivity.\n destruct(prefix_history _ _ _ Prefix Initial)as[Good Ready].\n split;[exact Good|apply R.available_safe;exact Ready].\nQed.\n(** The cell value conclusion of SpawnPrefix.ready alone did not establish\n    this result. entry_reference additionally derives protocol Good and\n    no pending writers from the actual initial reference and set trace. *)\nTheorem registered_get common ledger prefix entry interval before reader ticks after closure:\n X.Runs mode fuel pins ds hash parts base gate jobs owner sharedId noMark\n (X.initial common ledger emptyDrain)prefix(X.atEntry entry)->\n R.Runs Drain unit(X.entryDrain entry)interval before->\n SourceTypedRefGetCall.Call Drain unit reader before ticks after closure->\n closure=SourceParallelTaskReport.drain(X.entryTasks entry) /\\\n P.Good(SourceParallelTaskReport.drain(X.entryTasks entry))after /\\\n SourceTypedRefSingleWriter.Safe Drain unit None after.\nProof.\n intros Prefix Interval Read.\n destruct(entry_reference common ledger prefix entry Prefix)as[Good Safe].\n destruct(R.history Drain unit _ _ _ _ Interval Good Safe)as[AtRead[SafeRead Events]].\n exact(R.get_call Drain unit _ reader before ticks after closure AtRead SafeRead Read).\nQed.\n(** The invoked program is the actual get reply, not a premise equating\n    that reply to drain. Each wait result is derived from the task table;\n    a task's Except error remains a returned value, not an IO exception.\n    The last conjunct forgets typed/ref/task subevents, preserving Main's\n    successful-flush, successful-call order and UInt8 exit conversion. *)\nTheorem stored_finish common ledger prefix entry interval before reader ticks reference closure\n taskBefore events taskAfter value code:\n X.Runs mode fuel pins ds hash parts base gate jobs owner sharedId noMark\n (X.initial common ledger emptyDrain)prefix(X.atEntry entry)->\n R.Runs Drain unit(X.entryDrain entry)interval before->\n SourceTypedRefGetCall.Call Drain unit reader before ticks reference closure->\n S.Runs mode fuel pins ds hash parts base gate jobs sharedId(X.entryOrigins entry)reader\n closure taskBefore events taskAfter value->\n closure=SourceParallelTaskReport.drain(X.entryTasks entry) /\\ exists replies,\n map fst replies=X.entryTasks entry /\\\n events=map(fun pair=>E.Waited(fst pair)(snd pair))replies /\\ value=tt /\\\n Forall(fun pair=>exists origin,\n T.tasks taskAfter(fst pair)=Some(T.Completed origin(snd pair)))replies /\\\n SourceProcessEffects.Runs(SourceProcessMain.finish code)\n (SourceProcessMain.flushTrace++[(SourceProcessEffects.ReadDrain,inr tt);\n (SourceProcessEffects.CallDrain,inr value)])(SourceProcessEffects.Halted(code mod 256)).\nProof.\n intros Prefix Interval Read Invoke.\n destruct(registered_get common ledger prefix entry interval before reader ticks reference closure\n Prefix Interval Read)as[Closure Rest].\n split;[exact Closure|rewrite Closure in Invoke].\n destruct(S.drain_stored mode fuel pins ds hash parts base gate jobs sharedId(X.entryOrigins entry)reader\n (X.entryTasks entry)taskBefore events taskAfter value Invoke)\n as[replies[Handles[Events[Value Stored]]]].\n exists replies;split;[exact Handles|split;[exact Events|split;[exact Value|split;[exact Stored|]]]].\n apply SourceProcessMain.finish_run.\nQed.\nEnd Program.\n(** Serial/early-return paths that never register workers retain Main's\n    original no-op closure. No parallel-prefix premise is imposed here. *)\nTheorem unregistered_get interval before reader ticks after closure:\n R.Runs Drain unit emptyDrain interval before->\n SourceTypedRefGetCall.Call Drain unit reader before ticks after closure->closure=E.Return tt.\nProof.\n intros Interval Read.\n assert(Good:P.Good(E.Return tt)emptyDrain)by apply P.initial_good.\n assert(Safe:SourceTypedRefSingleWriter.Safe Drain unit None emptyDrain)\n by apply SourceTypedRefSingleWriter.initialized.\n destruct(R.history Drain unit _ _ _ _ Interval Good Safe)as[AtRead[SafeRead Events]].\n exact(proj1(R.get_call Drain unit _ reader before ticks after closure AtRead SafeRead Read)).\nQed.\nEnd SourceParallelMainStoredDrain.\n",
+      "lines": 135,
+      "planned_theorems": [
+        "prefix_one",
+        "prefix_history",
+        "entry_reference",
+        "registered_get",
+        "stored_finish",
+        "unregistered_get"
+      ],
+      "direct_imports": [
+        "Syntax",
+        "SourceTypedRefProtocol",
+        "SourceTypedRefSingleWriter",
+        "SourceTypedRefGetCall",
+        "SourceTypedRefReadOnlyValue",
+        "SourceParallelInstallSpawnPrefix",
+        "SourceParallelTaskEffects",
+        "SourceParallelTaskReport",
+        "SourceParallelTaskRegistration",
+        "SourceParallelWorkerTaskStore",
+        "SourceParallelStoredTaskEffects",
+        "SourceProcessEffects",
+        "SourceProcessMain"
+      ],
+      "compiled": false,
+      "kernel_checked": false
+    }
+  },
+  "accepted_direct_providers": {
+    "SourceTypedRefProtocol": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceTypedRefProtocol.v",
+        "sha256": "d163c5c5ca174eb2ff9fd89678429854e247448fd429878c5ca0276c8c9a1dbc"
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceTypedRefProtocol.vo",
+        "sha256": "ccbbac21cf047af406bb0846080f209cb0194607186523da37fd21e568ab4064"
+      },
+      "accepted_pair": {
+        "source_sha256": "d163c5c5ca174eb2ff9fd89678429854e247448fd429878c5ca0276c8c9a1dbc",
+        "object_sha256": "ccbbac21cf047af406bb0846080f209cb0194607186523da37fd21e568ab4064"
+      }
+    },
+    "SourceTypedRefHistory": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceTypedRefHistory.v",
+        "sha256": "b36e1a12003105d0b4508a3018aa41a85a4b9866600b9e94ac46415e9dea059d"
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceTypedRefHistory.vo",
+        "sha256": "034cf7d7e349d41b9f043fe3ca76c698150bddbaa9993c4f2cc61a0ab1c2d4eb"
+      },
+      "accepted_pair": {
+        "source_sha256": "b36e1a12003105d0b4508a3018aa41a85a4b9866600b9e94ac46415e9dea059d",
+        "object_sha256": "034cf7d7e349d41b9f043fe3ca76c698150bddbaa9993c4f2cc61a0ab1c2d4eb"
+      }
+    },
+    "SourceTypedRefSingleWriter": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceTypedRefSingleWriter.v",
+        "sha256": "91a5c30c61e296e577c5079a73f547179c5b13f54e204f3d065ecfdeb96aa847"
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceTypedRefSingleWriter.vo",
+        "sha256": "0e5d944da33da79d89b7eac70756c901c55e399d304cbdc310fd1e812a1af647"
+      },
+      "accepted_pair": {
+        "source_sha256": "91a5c30c61e296e577c5079a73f547179c5b13f54e204f3d065ecfdeb96aa847",
+        "object_sha256": "0e5d944da33da79d89b7eac70756c901c55e399d304cbdc310fd1e812a1af647"
+      }
+    },
+    "SourceTypedRefTickRuns": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceTypedRefTickRuns.v",
+        "sha256": "8933cf8b048fea8539787371a40bb0c71aa334f2ee1f01ec66998d74c5d28e37"
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceTypedRefTickRuns.vo",
+        "sha256": "0703f1a08a3fea0674ffa2b441a9d59789112339f48b726efb4cd5c9e9432757"
+      },
+      "accepted_pair": {
+        "source_sha256": "8933cf8b048fea8539787371a40bb0c71aa334f2ee1f01ec66998d74c5d28e37",
+        "object_sha256": "0703f1a08a3fea0674ffa2b441a9d59789112339f48b726efb4cd5c9e9432757"
+      }
+    },
+    "SourceTypedRefGetCall": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceTypedRefGetCall.v",
+        "sha256": "d8f2870dca73b439303b539e72d92a1a50ba95ecd170de4d87f0d63263ad003f"
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceTypedRefGetCall.vo",
+        "sha256": "9ab3c798a92d91604ec6306f139b67576ee75a4ca8d2bcb2af26909e39940d3a"
+      },
+      "accepted_pair": {
+        "source_sha256": "d8f2870dca73b439303b539e72d92a1a50ba95ecd170de4d87f0d63263ad003f",
+        "object_sha256": "9ab3c798a92d91604ec6306f139b67576ee75a4ca8d2bcb2af26909e39940d3a"
+      }
+    },
+    "SourceTypedRefSwapCall": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceTypedRefSwapCall.v",
+        "sha256": "4f92048bad94944769db75d7a14375e2e23abbed3c40d0956407c3d02f9d82fc"
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceTypedRefSwapCall.vo",
+        "sha256": "e0f0c26aba2e60b1fb2a9f42a4dd7213ce1f1ee6978c159818d44d62cae190ba"
+      },
+      "accepted_pair": {
+        "source_sha256": "4f92048bad94944769db75d7a14375e2e23abbed3c40d0956407c3d02f9d82fc",
+        "object_sha256": "e0f0c26aba2e60b1fb2a9f42a4dd7213ce1f1ee6978c159818d44d62cae190ba"
+      }
+    },
+    "SourceTypedRefSwapObservers": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceTypedRefSwapObservers.v",
+        "sha256": "ac9826581f4151b392681542b9f6752f6c8536d14950607abc47e8428777d3af"
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceTypedRefSwapObservers.vo",
+        "sha256": "ad49779b87ebdfdcd877afae4ea67a3672b1acb250ce37810a6386f63980dca5"
+      },
+      "accepted_pair": {
+        "source_sha256": "ac9826581f4151b392681542b9f6752f6c8536d14950607abc47e8428777d3af",
+        "object_sha256": "ad49779b87ebdfdcd877afae4ea67a3672b1acb250ce37810a6386f63980dca5"
+      }
+    },
+    "SourceTypedRefThreadFrames": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceTypedRefThreadFrames.v",
+        "sha256": "0515adadda937433f9fef437aa35e94db11ac8a5295f8d1302114cacc0b27594"
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceTypedRefThreadFrames.vo",
+        "sha256": "7c4fdd05d8af5db1836f18ec18498531566ac0b884cc837f39cbb25855e136ef"
+      },
+      "accepted_pair": {
+        "source_sha256": "0515adadda937433f9fef437aa35e94db11ac8a5295f8d1302114cacc0b27594",
+        "object_sha256": "7c4fdd05d8af5db1836f18ec18498531566ac0b884cc837f39cbb25855e136ef"
+      }
+    },
+    "SourceTypedRefReplyEvent": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceTypedRefReplyEvent.v",
+        "sha256": "dcbf4d98ccca7e71af386b34950587fa5ebdb50804056616a3262d1c7ae3c554"
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceTypedRefReplyEvent.vo",
+        "sha256": "7182ef1939da82196f8b062d1bddc524b7265382b296f9e7c9669e4beb3a4b91"
+      },
+      "accepted_pair": {
+        "source_sha256": "dcbf4d98ccca7e71af386b34950587fa5ebdb50804056616a3262d1c7ae3c554",
+        "object_sha256": "7182ef1939da82196f8b062d1bddc524b7265382b296f9e7c9669e4beb3a4b91"
+      }
+    },
+    "SourceTypedRefHistoryReply": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceTypedRefHistoryReply.v",
+        "sha256": "d5265741cf881a0f7a06b6065126c233481f4284ae9c2317a87871688cb27696"
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceTypedRefHistoryReply.vo",
+        "sha256": "086014a64de2e8a48afa07d473d30ad82fd53318762b6bd8f3af51b8ee11f80d"
+      },
+      "accepted_pair": {
+        "source_sha256": "d5265741cf881a0f7a06b6065126c233481f4284ae9c2317a87871688cb27696",
+        "object_sha256": "086014a64de2e8a48afa07d473d30ad82fd53318762b6bd8f3af51b8ee11f80d"
+      }
+    },
+    "Syntax": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/Syntax.v",
+        "sha256": "9b0ddc0b37bc98869f79ec11c29857c9896fd2150317491b5529e8d9dcc071e7"
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/Syntax.vo",
+        "sha256": "2765bde6172abb3fc8f5a497bf5d078ea4f666e3e7ae9f573293cb0fdf9ca845"
+      },
+      "accepted_pair": {
+        "source_sha256": "9b0ddc0b37bc98869f79ec11c29857c9896fd2150317491b5529e8d9dcc071e7",
+        "object_sha256": "2765bde6172abb3fc8f5a497bf5d078ea4f666e3e7ae9f573293cb0fdf9ca845"
+      }
+    },
+    "SourceParallelInstallSpawnPrefix": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelInstallSpawnPrefix.v",
+        "sha256": "00444cf793a443318ca728ad760799a5fdf5cbfb7d118cb4980399c593acfd43"
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceParallelInstallSpawnPrefix.vo",
+        "sha256": "8e81781b2e23553dd0c53d987461da578652819fc20bda5af1dfae111d05bdf6"
+      },
+      "accepted_pair": {
+        "source_sha256": "00444cf793a443318ca728ad760799a5fdf5cbfb7d118cb4980399c593acfd43",
+        "object_sha256": "8e81781b2e23553dd0c53d987461da578652819fc20bda5af1dfae111d05bdf6"
+      }
+    },
+    "SourceParallelTaskEffects": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelTaskEffects.v",
+        "sha256": "7732b4ff29fe163db6d97c7c342ab43d076d60f369c4f969d4224040044f5592"
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceParallelTaskEffects.vo",
+        "sha256": "d206254000f7c2163d043f6222679ebf3d495ec3b22dd178e29f8496c2cfa0ae"
+      },
+      "accepted_pair": {
+        "source_sha256": "7732b4ff29fe163db6d97c7c342ab43d076d60f369c4f969d4224040044f5592",
+        "object_sha256": "d206254000f7c2163d043f6222679ebf3d495ec3b22dd178e29f8496c2cfa0ae"
+      }
+    },
+    "SourceParallelTaskReport": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelTaskReport.v",
+        "sha256": "569a7f82072138a03c36d16e489fef2d43889006e7eb95acce7cd4cec0dbfe29"
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceParallelTaskReport.vo",
+        "sha256": "878d2cd30d666ec3c6ca461e9d0c81e6d62e378eef1e67c52c4e093d2d72a94b"
+      },
+      "accepted_pair": {
+        "source_sha256": "569a7f82072138a03c36d16e489fef2d43889006e7eb95acce7cd4cec0dbfe29",
+        "object_sha256": "878d2cd30d666ec3c6ca461e9d0c81e6d62e378eef1e67c52c4e093d2d72a94b"
+      }
+    },
+    "SourceParallelTaskRegistration": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelTaskRegistration.v",
+        "sha256": "7cd1515f3dd9ae924352b0b629d4dc915259c9286ec698d1c52767e3ccd2e8b0"
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceParallelTaskRegistration.vo",
+        "sha256": "01606b55abfd2ed349537e0ee3017ffdd8feda33d1703e2cb5d692b74e20113e"
+      },
+      "accepted_pair": {
+        "source_sha256": "7cd1515f3dd9ae924352b0b629d4dc915259c9286ec698d1c52767e3ccd2e8b0",
+        "object_sha256": "01606b55abfd2ed349537e0ee3017ffdd8feda33d1703e2cb5d692b74e20113e"
+      }
+    },
+    "SourceParallelWorkerTaskStore": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelWorkerTaskStore.v",
+        "sha256": "fb84e22e3be2399699fd8b7ed70eea159fd61f6488826f2358ec43968bdf6c96"
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceParallelWorkerTaskStore.vo",
+        "sha256": "1ec6d548032a2014034662c59387ef31e0cf37dd56010efabcc130fb128c82e9"
+      },
+      "accepted_pair": {
+        "source_sha256": "fb84e22e3be2399699fd8b7ed70eea159fd61f6488826f2358ec43968bdf6c96",
+        "object_sha256": "1ec6d548032a2014034662c59387ef31e0cf37dd56010efabcc130fb128c82e9"
+      }
+    },
+    "SourceParallelStoredTaskEffects": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelStoredTaskEffects.v",
+        "sha256": "e2b0a20944c18c5a197f7482be15c8d5da4b65ddedc97f3f9b48f560d39b3e30"
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceParallelStoredTaskEffects.vo",
+        "sha256": "c74b4cc46c164e2ba3be70b954b8148324932bf27fe3601b746eb38cb7219c93"
+      },
+      "accepted_pair": {
+        "source_sha256": "e2b0a20944c18c5a197f7482be15c8d5da4b65ddedc97f3f9b48f560d39b3e30",
+        "object_sha256": "c74b4cc46c164e2ba3be70b954b8148324932bf27fe3601b746eb38cb7219c93"
+      }
+    },
+    "SourceProcessEffects": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceProcessEffects.v",
+        "sha256": "41f544fd63754f91cbc3970a135184e2ea3e9a997c05209c36311d21301e08e5"
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceProcessEffects.vo",
+        "sha256": "7e922296401c106779cd9aefedf8801b139fee0f92f44d140870e82450172461"
+      },
+      "accepted_pair": {
+        "source_sha256": "41f544fd63754f91cbc3970a135184e2ea3e9a997c05209c36311d21301e08e5",
+        "object_sha256": "7e922296401c106779cd9aefedf8801b139fee0f92f44d140870e82450172461"
+      }
+    },
+    "SourceProcessMain": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceProcessMain.v",
+        "sha256": "119c6a73aff5824a5d32a700bcce2f8403540a61e83d749b1795ba3e5343076b"
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceProcessMain.vo",
+        "sha256": "a9047ad225cc67a6d24993c000bb1f7b9e20580af12975e9827d206dc1806dfe"
+      },
+      "accepted_pair": {
+        "source_sha256": "119c6a73aff5824a5d32a700bcce2f8403540a61e83d749b1795ba3e5343076b",
+        "object_sha256": "a9047ad225cc67a6d24993c000bb1f7b9e20580af12975e9827d206dc1806dfe"
+      }
+    }
+  },
+  "provider_scope": "Only direct source/object pairs are rehashed here against accepted main4422. No complete transitive compiler-closure, new compiled-interface or proof acceptance is claimed.",
+  "source_fidelity_map": [
+    {
+      "binding": "Fresh reference and retained local variable",
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/Main.lean",
+        "sha256": "24a07e43e1a32b76bc94038942962a8ab055fcd819916e83c74bcea0fcc5909f",
+        "first_line": 479,
+        "last_line": 487,
+        "text": "def main (args : List String) : IO UInt32 := do\n  let drain \u2190 IO.mkRef (pure () : IO Unit)\n  let code \u2190 run args drain\n  (\u2190 IO.getStdout).flush\n  (\u2190 IO.getStderr).flush\n  -- the parallel install's stopped workers, joined after the verdict is\n  -- out (see above); immediate unless a rejection left one in an install\n  try (\u2190 drain.get) catch _ => pure ()\n  IO.Process.exit code.toUInt8\n"
+      },
+      "model": "emptyDrain is P.initial (TaskEffects.Return tt). Prefix entry_reference starts from that exact reference; unregistered_get covers a reader-only path with no registration. The modeled initial reference is a value-level state, not a native address-allocation theorem."
+    },
+    {
+      "binding": "Same source parameter through main.run",
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/Main.lean",
+        "sha256": "24a07e43e1a32b76bc94038942962a8ab055fcd819916e83c74bcea0fcc5909f",
+        "first_line": 363,
+        "last_line": 365,
+        "text": "`drain` is where the parallel install leaves the join of its stopped\nworkers, for `main` to run before the exit. -/\ndef run (args : List String) (drain : IO.Ref (IO Unit)) : IO UInt32 := do\n"
+      },
+      "additional_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/Main.lean",
+        "sha256": "24a07e43e1a32b76bc94038942962a8ab055fcd819916e83c74bcea0fcc5909f",
+        "first_line": 416,
+        "last_line": 422,
+        "text": "      -- `abort()` under the `LEAN_ABORT_ON_PANIC` set above.\n      -- `--jobs=<n>`: the check phase's worker count; without the flag,\n      -- one worker per hardware thread (1 if the runtime cannot tell).\n      let jobs := a.jobs.getD\n        (let hw := (System.Platform.Internal.getHardwareConcurrency ()).toNat\n         if hw = 0 then 1 else hw)\n      checkMain file a.mode a.progress jobs a.noMark drain\n"
+      },
+      "model": "Main calls run args drain and run passes that drain to checkMain. These are literal variable bindings; compiling this call graph to the same native object is still open."
+    },
+    {
+      "binding": "Same parameter through checkMain/checkDeclsIO/parInstall",
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/ConLeche/Driver/Run.lean",
+        "sha256": "60ba6cb9bfb5afe6c10f17f9786370faf50cf25cd5b8281e47e61a0a4a53638d",
+        "first_line": 267,
+        "last_line": 269,
+        "text": "`CheckError.exitCode` whichever step produced it. -/\ndef checkMain (file : String) (mode : CheckMode) (stride jobs : Nat)\n    (noMark : Bool) (drain : IO.Ref (IO Unit)) : IO UInt32 := do\n"
+      },
+      "additional_source": [
+        {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/ConLeche/Driver/Run.lean",
+          "sha256": "60ba6cb9bfb5afe6c10f17f9786370faf50cf25cd5b8281e47e61a0a4a53638d",
+          "first_line": 373,
+          "last_line": 375,
+          "text": "        (\u2190 IO.getStderr).flush\n      let err \u2190 IO.getStderr\n      let verdict \u2190 checkDeclsIO mode err stride decls.size t0 tParse jobs noMark drain decls\n"
+        },
+        {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/ConLeche/Driver/Run.lean",
+          "sha256": "60ba6cb9bfb5afe6c10f17f9786370faf50cf25cd5b8281e47e61a0a4a53638d",
+          "first_line": 107,
+          "last_line": 110,
+          "text": "def checkDeclsIO (mode : ConLeche.CheckMode) (err : IO.FS.Stream) (stride total t0 tParse jobs : Nat)\n    (noMark : Bool) (drain : IO.Ref (IO Unit)) (ds : Array ConLeche.Declaration) :\n    IO (Except (ConLeche.CheckError \u00d7 Nat)\n      { env : ConLeche.Env // ConLeche.Cached.checkDecls mode ConLeche.natOpPinSets ds = .ok env }) := do\n"
+        },
+        {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/ConLeche/Driver/Run.lean",
+          "sha256": "60ba6cb9bfb5afe6c10f17f9786370faf50cf25cd5b8281e47e61a0a4a53638d",
+          "first_line": 122,
+          "last_line": 134,
+          "text": "  let installed \u2190 if jobs \u2264 1 then\n      installLoop mode err stride total t0 serialStats ds\n        (0, ConLeche.mkFEnv ConLeche.Env.empty, #[]) 0\n        -- the install environment's index marked linear (task #331): a\n        -- copy of it panics instead of silently copying (`main` sets\n        -- `LEAN_ABORT_ON_NONLINEAR`).  Marked HERE, on the value the loop\n        -- threads, not on the closed term `mkFEnv Env.empty`, which is\n        -- persistent and copied by its first insert anyway.  (The\n        -- parallel install marks its commit thread's index the same way.)\n        (0, (ConLeche.mkFEnv ConLeche.Env.empty).markLinear, #[])\n        (ConLeche.FEnv.markLinear_eq _ \u25b8 .nil _)\n    else\n      parInstall mode err stride total t0 jobs noMark parRep drain ds\n"
+        }
+      ],
+      "model": "The single-file branch passes drain unchanged; the parallel branch forwards it to parInstall, while the serial installer does not receive it."
+    },
+    {
+      "binding": "Dedicated workers and closure capture",
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/ConLeche/Driver/ParInstall.lean",
+        "sha256": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787",
+        "first_line": 992,
+        "last_line": 1001,
+        "text": "  let tStart \u2190 IO.monoNanosNow\n  let mut tasks := #[]\n  for w in [0:jobs] do\n    tasks := tasks.push\n      (\u2190 IO.asTask (prio := .dedicated) (ParInstall.workerLoop sh w {} none 0 0))\n  -- the join of the workers, for the process's exit (see the end)\n  drain.set do\n    for t in tasks do\n      let _ \u2190 IO.wait t\n  let cst \u2190 IO.mkRef (Array.replicate 4 0)\n"
+      },
+      "model": "SpawnPrefix.register uses TaskRegistration.setDrain on TaskReport.drain of the same ordered entryTasks. prefix_one derives reference Good and availability from its actual swap ticks. No assumed equality of a later get reply is used."
+    },
+    {
+      "binding": "Typed IO.Ref set is swap with discarded old result",
+      "source": {
+        "path": "/Users/fawadhaider/.elan/toolchains/leanprover--lean4---v4.35.0/src/lean/Init/System/ST.lean",
+        "sha256": "4a325615002a1d73094620ace32eef25d812572144e14f55b81a6f18b1ad49b0",
+        "first_line": 186,
+        "last_line": 200,
+        "text": "@[extern \"lean_st_mk_ref\"]\nopaque mkRef {\u03c3 \u03b1} (a : \u03b1) : ST \u03c3 (Ref \u03c3 \u03b1) := pure { ref := Classical.choice RefPointed.property, h := Nonempty.intro a }\n@[extern \"lean_st_ref_get\"]\nopaque Ref.get {\u03c3 \u03b1} (r : @& Ref \u03c3 \u03b1) : ST \u03c3 \u03b1 := inhabitedFromRef r\n@[extern \"lean_st_ref_swap\"]\nopaque Ref.swap {\u03c3 \u03b1} (r : @& Ref \u03c3 \u03b1) (a : \u03b1) : ST \u03c3 \u03b1 := inhabitedFromRef r\n@[extern \"lean_st_ref_take\"]\nunsafe opaque Ref.take {\u03c3 \u03b1} (r : @& Ref \u03c3 \u03b1) : ST \u03c3 \u03b1 := inhabitedFromRef r\n@[extern \"lean_st_ref_put\"]\nunsafe opaque Ref.put {\u03c3 \u03b1} (r : @& Ref \u03c3 \u03b1) (a : \u03b1) : ST \u03c3 Unit\n@[extern \"lean_st_ref_ptr_eq\"]\nopaque Ref.ptrEq {\u03c3 \u03b1} (r1 r2 : @& Ref \u03c3 \u03b1) : ST \u03c3 Bool\n\n@[inline] def Ref.set {\u03c3 \u03b1 : Type} (r : Ref \u03c3 \u03b1) (a : \u03b1) : ST \u03c3 Unit := do\n  discard <| Ref.swap r a\n"
+      },
+      "additional_source": {
+        "path": "/Users/fawadhaider/.elan/toolchains/leanprover--lean4---v4.35.0/src/lean/Init/System/IO.lean",
+        "sha256": "409886ee25dd6ee5455dbb83269edbef98012dd22c5b6c45198b47514aeaca25",
+        "first_line": 1662,
+        "last_line": 1673,
+        "text": "abbrev Ref (\u03b1 : Type) := ST.Ref IO.RealWorld \u03b1\n\ninstance : MonadLift (ST IO.RealWorld) BaseIO where\n  monadLift mx := fun s =>\n    match mx s with\n    | .mk s a => .mk s a\n\n/--\nCreates a new mutable reference cell that contains `a`.\n-/\ndef mkRef (a : \u03b1) : BaseIO (IO.Ref \u03b1) :=\n  ST.mkRef a\n"
+      },
+      "model": "swap_initial uses actual SwapCall and its cell/returned-state evidence. The external mk_ref/get/swap declarations are not replaced by their noncomputable fallback values; native CAS, allocation, memory order and object-identity refinements remain open."
+    },
+    {
+      "binding": "Main reads and then invokes the returned IO Unit",
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/Main.lean",
+        "sha256": "24a07e43e1a32b76bc94038942962a8ab055fcd819916e83c74bcea0fcc5909f",
+        "first_line": 480,
+        "last_line": 487,
+        "text": "  let drain \u2190 IO.mkRef (pure () : IO Unit)\n  let code \u2190 run args drain\n  (\u2190 IO.getStdout).flush\n  (\u2190 IO.getStderr).flush\n  -- the parallel install's stopped workers, joined after the verdict is\n  -- out (see above); immediate unless a rejection left one in an install\n  try (\u2190 drain.get) catch _ => pure ()\n  IO.Process.exit code.toUInt8\n"
+      },
+      "model": "registered_get derives the exact closure for every supplied actual GetCall after a concrete reader-only interval; stored_finish executes that returned closure under StoredTaskEffects.Runs, derives ordered Completed-cell replies, then constructs the successful flush/drain/UInt8-exit erasure. Its taskBefore is an explicit task-model state, not a proved native heap."
+    },
+    {
+      "binding": "Task result as value, including Except error",
+      "source": {
+        "path": "/Users/fawadhaider/.elan/toolchains/leanprover--lean4---v4.35.0/src/lean/Init/System/IO.lean",
+        "sha256": "409886ee25dd6ee5455dbb83269edbef98012dd22c5b6c45198b47514aeaca25",
+        "first_line": 446,
+        "last_line": 451,
+        "text": "reference to the task is dropped. The `act` should explicitly check for cancellation via\n`IO.checkCanceled` if it should be terminated or otherwise react to the last reference being\ndropped.\n-/\n@[inline] def asTask (act : IO \u03b1) (prio := Task.Priority.default) : BaseIO (Task (Except IO.Error \u03b1)) :=\n  EIO.asTask act prio\n"
+      },
+      "additional_source": {
+        "path": "/Users/fawadhaider/.elan/toolchains/leanprover--lean4---v4.35.0/src/lean/Init/System/IO.lean",
+        "sha256": "409886ee25dd6ee5455dbb83269edbef98012dd22c5b6c45198b47514aeaca25",
+        "first_line": 564,
+        "last_line": 568,
+        "text": "/--\nWaits for the task to finish, then returns its result.\n-/\n@[extern \"lean_io_wait\"] opaque wait (t : Task \u03b1) : BaseIO \u03b1 :=\n  return t.get\n"
+      },
+      "model": "IO.asTask returns Task (Except IO.Error WStats); IO.wait is BaseIO of that Except. Drain discards the result. stored_finish therefore derives successful CallDrain from finite task waits even when a stored reply is inl; it does not fabricate an IO-error-producing worker or exception path."
+    }
+  ],
+  "premises_discharged": [
+    "No supplied final closure equality: fresh invocation plus actual release and no-writer preservation derive answer=value.",
+    "No supplied Good or pending-writer exclusion after registration: both follow from SpawnPrefix actual initial reference and SwapCall, through swap_initial and prefix_history.",
+    "No arbitrary Wait reply: accepted StoredTaskEffects.drain_stored derives every observed reply from a Completed cell at that same handle and retains order of entryTasks.",
+    "No guessed CallDrain reply in the successful finish witness: value=tt is derived from the actual invoked drain execution before selecting the process erasure."
+  ],
+  "premise_audit": {
+    "swap_initial": [
+      "actual SwapCall from P.initial initial; cell equality and final reply are fields of this operational provider",
+      "no requested target Good/availability hypothesis"
+    ],
+    "fresh_get": [
+      "Good value and Safe None before the get",
+      "actual fresh invoke, concrete reader-only Runs and actual returned phase",
+      "no answer=value hypothesis; initial stale reply is ruled out by invoke_owner; release membership comes from HistoryReply.history"
+    ],
+    "entry_reference": [
+      "actual SpawnPrefix.Runs from the same modeled Main emptyDrain",
+      "no NoDup needed for this reference-only invariant; existing ready_handles remains the source of handle freshness"
+    ],
+    "registered_get": [
+      "actual prefix",
+      "concrete reader-only reference interval excluding later Swap/Modify invocations",
+      "actual GetCall including its retained reply; no closure equality supplied"
+    ],
+    "stored_finish": [
+      "registered_get operational premises",
+      "finite StoredTaskEffects.Runs of the returned closure from explicit taskBefore",
+      "the resulting equality/reply ordering/storage and unit result are conclusions; no allDone, target erasure or semantic callback premise"
+    ],
+    "unregistered_get": [
+      "reader-only interval from the initial no-op closure and actual GetCall",
+      "no parallel prefix or registered worker-list premise"
+    ]
+  },
+  "explicit_remaining_boundaries": [
+    "All 15 new proof bodies are uncompiled/unsealed. Source-level reasoning and balanced Proof/Qed checks do not establish tactic success, types or assumptions.",
+    "Readonly interval is a concrete operational frame condition: only fresh Get invocations and actual ticks. It is not yet derived from a complete formal driver/run/flush semantics. The literal parameter path and unique drain.set occurrence provide source evidence, not a native alias/whole-program proof.",
+    "Generic fresh_get permits fresh reader invocations during its reader history. The concrete Main consumer intentionally uses existing GetCall, whose execution portion contains ticks only; richer invocation interleavings need that broader provider instantiated in a future consumer.",
+    "SpawnPrefix retains only macro-step ambient interleavings, while setDrain includes its entire typed-reference tick trace. No stronger primitive-level concurrency equivalence is claimed.",
+    "taskBefore is an explicit task-table state. This packet does not identify it with the native task heap or derive a joint spawn/worker-history-to-that-state bridge; the accepted stateful interpreter supplies actual Completed-cell evidence from its own progress/Wait rules.",
+    "No termination, fairness, completed-all-workers or IO-error-producing worker theorem is added. The finite task invocation remains an operational input; an unfinished task has no Wait-return rule.",
+    "Task owner and reference actors remain abstract; same handles and source variable bindings do not prove native task-thread, ref-address or sharedId object identity.",
+    "Stored task installed steps keep the accepted stored noMark=true guard. Marked installation is still open; return/lost-claim rounds admit either flag.",
+    "The finish witness covers successful stdout/stderr flushes and the derived successful drain call. Existing independent Main flush-error/catch statements remain unchanged; this is not unconditional exit/termination.",
+    "Final whole-port recursive audit, full native runtime/compiler correspondence and full-port completion remain open."
+  ],
+  "work_performed": [
+    "read source/provider evidence",
+    "author exactly two separate draft modules",
+    "stream-hash direct accepted providers",
+    "freeze source text and fidelity map"
+  ],
+  "work_not_performed": [
+    "compiler",
+    "theorem initializer",
+    "independent kernel",
+    "parent/process/FIFO changes",
+    "Docker action",
+    "shared status/registration mutation",
+    "Git mutation"
+  ],
+  "no_launch_granted": true,
+  "tactic_repair": {
+    "original_packet_sha256": "1a3a3e4b24e4970b0f7b8764b864a2a7ca584394438c1797f8b3255342a4584a",
+    "diff": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-main-stored-drain-tactic-repair-attempt2.diff",
+    "diff_sha256": "fca7b2174f01885401e5ea342f197947238ecbd3c8d822f6ca7e1a8fa5d16218",
+    "cause": "W.invoked op/who metavariables not constrained before Allowed trivial proof; explicitly instantiate exact existing Get invocation",
+    "all_bytes_outside_Proof_Qed_unchanged": true,
+    "bounded_tactic_repair_authorized_by_root": true,
+    "prior_attempt": {
+      "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-main-stored-drain-firstcheck-proposal-v1.json": "d7a0367e54e3d6da07e923d76c8a2365ca0fd1edb5aa394ea98f91cfd6bdab9b",
+      "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-main-stored-drain-source-proposal-v1.json": "1a3a3e4b24e4970b0f7b8764b864a2a7ca584394438c1797f8b3255342a4584a",
+      "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-main-stored-drain-firstcheck-v1.py": "4e432c3c21ad15c03ecf92882a8b3918739843d521f1c1f54e5c6486c13799e6",
+      "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-main-stored-drain-firstcheck-attempt1-checkpoint.json": "9772aeef826aebb9e3702fec8f82bcbfe578999016c84e247b7a2f3685bcdcdf",
+      "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-main-stored-drain-firstcheck-attempt1.log": "1c605b80c6ddec2192c69ff7223a7e4d769f5c3d2f09543ab1ee5cbad8fc9acb",
+      "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-main-stored-drain-firstcheck-attempt1-stdoutstderr.log": "05bd2ed6d065300315061285334dd74ba86e497c7521a77c672fcb1a70f8fef0",
+      "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-main-stored-drain-attempt1-SourceTypedRefReadOnlyValue.v": "6eea4309b6be3c7f337cf1b78a53615870ca10725e512119c8b3749ee728831f",
+      "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-main-stored-drain-attempt1-SourceParallelMainStoredDrain.v": "544ac218a3ed2643d69cf483683c2ebf5d7404070aacd85199843d226dea9af2",
+      "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-main-stored-drain-tactic-repair-attempt2.diff": "fca7b2174f01885401e5ea342f197947238ecbd3c8d822f6ca7e1a8fa5d16218"
+    }
+  }
+}

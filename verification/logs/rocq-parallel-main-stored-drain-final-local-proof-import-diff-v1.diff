@@ -1,0 +1,30 @@
+--- frozen-v1/SourceTypedRefReadOnlyValue.v
++++ locally-passed/SourceTypedRefReadOnlyValue.v
+@@ -56,7 +56,7 @@
+ Proof.
+  intro Actual;destruct Actual as[s who out Invoke|s who out event Tick];intros Good Safe.
+  - split;[eapply H.invoke_valid;[exact Good|exact Invoke]|split].
+-   + eapply W.invoked;[exact Safe|exact I|exact Invoke].
++   + eapply (W.invoked V R None who H.Get s out);[exact Safe|exact I|exact Invoke].
+    + exact I.
+  - exact(tick value s who out event Good Safe Tick).
+ Qed.
+@@ -86,7 +86,7 @@
+ Proof.
+  intros Good Safe Invoke Actual Reply.
+  assert(Middle:P.Good value mid)by(eapply H.invoke_valid;[exact Good|exact Invoke]).
+- assert(SafeMid:W.Safe V R None mid)by(eapply W.invoked;[exact Safe|exact I|exact Invoke]).
++ assert(SafeMid:W.Safe V R None mid)by(eapply (W.invoked V R None who H.Get s mid);[exact Safe|exact I|exact Invoke]).
+  destruct(history value mid events out Actual Middle SafeMid)as[Last[SafeOut Events]].
+  destruct(SourceTypedRefHistoryReply.history V R mid events out(erase mid events out Actual)who answer Reply)
+  as[Before|[event[Member Released]]].
+--- frozen-v1/SourceParallelMainStoredDrain.v
++++ locally-passed/SourceParallelMainStoredDrain.v
+@@ -7,6 +7,7 @@
+     Spawn-prefix ambient steps interleave only between prefix macro steps;
+     stored task progress retains its existing noMark=true install guard. *)
+ From Stdlib Require Import Lists.List.
++From Stdlib Require Import Arith.PeanoNat.
+ From ConLeche Require Import Syntax.
+ From ConLeche Require Import SourceTypedRefProtocol.
+ From ConLeche Require Import SourceTypedRefSingleWriter.

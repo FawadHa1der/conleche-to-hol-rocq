@@ -1,0 +1,26 @@
+{
+  "status": "Root read both complete drafts and supporting protocol, swap, spawn, stored-task and Main definitions; source-only review passed, not compiled",
+  "proposal_sha256": "1a3a3e4b24e4970b0f7b8764b864a2a7ca584394438c1797f8b3255342a4584a",
+  "source_hashes": {
+    "SourceTypedRefReadOnlyValue": "6eea4309b6be3c7f337cf1b78a53615870ca10725e512119c8b3749ee728831f",
+    "SourceParallelMainStoredDrain": "544ac218a3ed2643d69cf483683c2ebf5d7404070aacd85199843d226dea9af2"
+  },
+  "accepted_direct_providers": 19,
+  "matched_source_excerpts": 13,
+  "prior_checkpoint_sha256": "6bbe9c7344b8feba7deae062e2daa1f27c4d9dcc874c7f8006eb7b1088bdbc0a",
+  "semantic_review": "Reader-only Runs excludes writer invocation; Safe None excludes pending writers. Actual initial-reference SwapCall yields Good and availability, propagated through spawn prefix. Fresh returned read is derived from release event, not assumed. Stored waits derive replies from Completed task cells. Main finish is an erasure witness for successful flushes and drain; not a full driver/heap refinement.",
+  "remaining": [
+    "All 15 new proof bodies are uncompiled/unsealed. Source-level reasoning and balanced Proof/Qed checks do not establish tactic success, types or assumptions.",
+    "Readonly interval is a concrete operational frame condition: only fresh Get invocations and actual ticks. It is not yet derived from a complete formal driver/run/flush semantics. The literal parameter path and unique drain.set occurrence provide source evidence, not a native alias/whole-program proof.",
+    "Generic fresh_get permits fresh reader invocations during its reader history. The concrete Main consumer intentionally uses existing GetCall, whose execution portion contains ticks only; richer invocation interleavings need that broader provider instantiated in a future consumer.",
+    "SpawnPrefix retains only macro-step ambient interleavings, while setDrain includes its entire typed-reference tick trace. No stronger primitive-level concurrency equivalence is claimed.",
+    "taskBefore is an explicit task-table state. This packet does not identify it with the native task heap or derive a joint spawn/worker-history-to-that-state bridge; the accepted stateful interpreter supplies actual Completed-cell evidence from its own progress/Wait rules.",
+    "No termination, fairness, completed-all-workers or IO-error-producing worker theorem is added. The finite task invocation remains an operational input; an unfinished task has no Wait-return rule.",
+    "Task owner and reference actors remain abstract; same handles and source variable bindings do not prove native task-thread, ref-address or sharedId object identity.",
+    "Stored task installed steps keep the accepted stored noMark=true guard. Marked installation is still open; return/lost-claim rounds admit either flag.",
+    "The finish witness covers successful stdout/stderr flushes and the derived successful drain call. Existing independent Main flush-error/catch statements remain unchanged; this is not unconditional exit/termination.",
+    "Final whole-port recursive audit, full native runtime/compiler correspondence and full-port completion remain open."
+  ],
+  "proof_launches": 0,
+  "full_port_complete": false
+}
