@@ -1,0 +1,154 @@
+{
+  "record_kind": "source_only_physical_typed_interner_mapping",
+  "author_review_only": true,
+  "compiler_or_kernel_jobs_run_by_author": false,
+  "source_drafts_frozen": true,
+  "upstream_commit": "25e131275d8e9df910c725eb770326f10a25a04e",
+  "hash_method": "SHA-256, F_NOCACHE file descriptors, 65536-byte streaming blocks",
+  "sources": {
+    "vendor/con-ron/ConRon/Arena/Store.lean": "50debe5495062a876310838a45951f28235ed38cfb048debb836a23506153656",
+    "vendor/con-ron/ConRon/Arena/Monad.lean": "f3a88164ac9102cc4d057eba639489c2ed407d9d2e96f1e2eaab592d0340f8ff",
+    "vendor/con-ron/ConRon/Arena/WF.lean": "05bb9b1316f924ceb8fa78273b19d668f873bf234d983c7034be2da8fe2e265d",
+    "ConAgua/Arena/ConsLibRel.lean": "3e4098b1d330d3e8b46a575c7978394679ced2d10a970c51970f641c844b5f84",
+    "ConAgua/Arena/NAnonRefine.lean": "b44ef4eca7a53b7e8109b305303e005fbcf5a3a77f032a04195369312bfc6789",
+    "ConAgua/Arena/ZeroRefine.lean": "b011bc3fd47688c3df86c30f92c389e7d86616a724adbe8808732a6ffe06fc62",
+    "ConAgua/Arena/NStrRefine.lean": "f7a601ee59b35aa0e91aeedfda2cd0a3f6869cc23bd0b7d28f2b5f128fac42c5",
+    "ConAgua/Arena/Pool.lean": "3929de219781c863e350d51da412736f7f441b8cd28cc837c008210d5e204e35"
+  },
+  "staged_program": {
+    "path": "con-agua-hol-light/artifact/staged/checker.prog",
+    "sha256": "80d245634197fc34ed64228ed34f90619e3df50cd3133399542fff8a8a80c789"
+  },
+  "drafts": {
+    "rocq/AguaLArenaTypedInternProjection.v": {
+      "sha256": "3cd03997fa3111490e97cb43e4a858996b1d185252775505d62aa96d07de089f",
+      "lines": 169,
+      "status": "source draft; compilation and independent kernel audit pending"
+    },
+    "rocq/AguaLArenaTypedInternProjectionNullary.v": {
+      "sha256": "4d266397f7c3bb76c87f10de497268bbf90841227be5cd40f62c76b68399956d",
+      "lines": 193,
+      "status": "source draft; compilation and independent kernel audit pending"
+    },
+    "rocq/AguaLTypedNullaryInternExecution.v": {
+      "sha256": "9def93db3cb7cdd4bf4d0e25db06b829a80cacbf25568f5e0c10102b13eff068",
+      "lines": 176,
+      "status": "source draft; compilation and independent kernel audit pending"
+    },
+    "rocq/AguaLTypedNullaryInternStores.v": {
+      "sha256": "15b8f011a024249c4a89936f9d3e3ab76117b770533098090bc1273dfb51e16a",
+      "lines": 148,
+      "status": "source draft; compilation and independent kernel audit pending"
+    },
+    "rocq/AguaLTypedNullaryIntern.v": {
+      "sha256": "8c1d8acdcdc2ce16d72ea923c03e4c588d6771ee3fc1470620d37585ec85ef9b",
+      "lines": 174,
+      "status": "source draft; compilation and independent kernel audit pending"
+    },
+    "rocq/AguaLTypedNullaryInternLoaded.v": {
+      "sha256": "72d5eec14613093f2533aee91b7ebcdd7434f9307f6bce44598b918dfb53c071",
+      "lines": 82,
+      "status": "source draft; compilation and independent kernel audit pending"
+    }
+  },
+  "compile_order": [
+    "AguaLArenaTypedInternProjection.v",
+    "AguaLArenaTypedInternProjectionNullary.v",
+    "AguaLTypedNullaryInternExecution.v",
+    "AguaLTypedNullaryInternStores.v",
+    "AguaLTypedNullaryIntern.v",
+    "AguaLTypedNullaryInternLoaded.v"
+  ],
+  "apis": {
+    "projection": [
+      "level_find_projection",
+      "level_size_projection",
+      "level_push_projection",
+      "level_fresh_projection",
+      "level_fresh_word",
+      "anonymous_find_projection",
+      "anonymous_push_projection",
+      "anonymous_fresh_projection",
+      "anonymous_fresh_word"
+    ],
+    "checked_connection": [
+      "n_anon_capacity",
+      "l_zero_capacity",
+      "n_anon_model",
+      "l_zero_model"
+    ],
+    "actual_execution": [
+      "typed_nullary_invoke",
+      "typed_nullary_call_frame",
+      "n_anon_actual_store",
+      "l_zero_actual_store"
+    ],
+    "full_source_wf_and_semantics": [
+      "nanon_actual",
+      "zero_actual",
+      "nanon_actual_am",
+      "zero_actual_am"
+    ],
+    "literal_loaded_endpoints": [
+      "AguaLTypedNullaryInternLoaded.intern_nanon",
+      "AguaLTypedNullaryInternLoaded.intern_zero",
+      "AguaLTypedNullaryInternLoaded.intern_nanon_am",
+      "AguaLTypedNullaryInternLoaded.intern_zero_am",
+      "AguaLTypedNullaryInternLoaded.intern_nanon_initial",
+      "AguaLTypedNullaryInternLoaded.intern_zero_initial"
+    ]
+  },
+  "exact_assumptions": {
+    "anonymous": [
+      "Full NWFAt for the concrete input NStore and supplied source hash primitives",
+      "NameStores of exactly nStoreGraph(input) in the actual pre-heap",
+      "Actual successful literal intern_nanon interpreter invocation"
+    ],
+    "zero": [
+      "Full LWFAt (including full nested NStoreWF with the same primitives)",
+      "LevelStores of exactly lStoreGraph(input) in the actual pre-heap",
+      "Actual successful literal intern_zero interpreter invocation"
+    ],
+    "generic_only": [
+      "Exact find/push/intern lookups are explicit in generic lemmas and discharged in the loaded module"
+    ],
+    "initial_calls": [
+      "EmptyArenaStorage of the actual pre-heap",
+      "Successful corresponding literal call; each initial theorem is individual, not a combined CoreS trace"
+    ]
+  },
+  "derived_conclusions": [
+    "Persistent-first/scratch-enabled lookup and checked success; on a nullary miss actual table consistency implies zero rows and hence strict source capacity",
+    "The actual return word equals encode of the typed result; the real probe index bound is retained before decoding",
+    "Exact projected post-stores from actual source find/push/growth execution, not an existential graph supplied by the caller",
+    "Full NWFAt or full LWFAt after the concrete interner; actual source derived metadata and canonical denotation",
+    "Canonical physical leaf readback uses post-store count+1 fuel; zero has the physical parameter bit 0",
+    "Old typed views and live canonical denotations persist; constructor frame preserves the other complete physical store family",
+    "Actual AM equation uses withArenaNames/withArenaLevels; it does not assert enclosing invariants"
+  ],
+  "hash_boundary": {
+    "upstream_counterpart": "ConsLibRel.ConsR / consIntern_correct and constructor *_correct versus *_hp lemmas",
+    "fact": "Physical TierRelation/StoreRelation do not constrain ghost derived hash columns. Their arbitrary dd is instantiated with actual typed derOfView. Full source WF proves hash recurrence separately.",
+    "not_asserted": "No equality between source nameMixHash/nameStringHash/nameNatHash and physical FNV hashes. Level projection keeps hpWord, erasing hash only."
+  },
+  "exact_string_slice_gap": {
+    "source": "ConAgua/Arena/Pool.lean:764 and :953; NStrRefine.lean:98",
+    "SliceOK": "o.toNat + l.toNat <= m.top.toNat AND (m.top.toNat < 2^40 OR 2^40 <= o.toNat OR o.toNat + l.toNat <= m.ptop0.toNat)",
+    "RSlice": "SliceOK m o l AND (t = 0 -> o.toNat < 2^40)",
+    "NsRecRel": "Uses RSlice for every occupied string record, exact strWords encoding and actual stored physical fingerprint",
+    "existing_NamePoolBounded": "Only o+l <= poolTop for occupied string records; it does not imply saved-top restriction or persistent-tier lifetime",
+    "required_next_work": "Establish exact SliceOK/RSlice from real pool allocation and string interning, preserve through scratch reset/promotion, and prove source String/UTF-8 correspondence; do not rename NamePoolBounded as full NsRecRel"
+  },
+  "remaining_boundaries": [
+    "No global injectivity of Nat-to-word numeric keys. Number projection requires bounded support/query lemmas and numeric-fit reachability.",
+    "Full physical/typed bridges for succ/param/max/imax/name-number/name-string remain future composition; this batch provides general level projection helpers only.",
+    "No source String validity or primitive hash realization proof.",
+    "No full enclosing LsStore/EStore/CoreS invariant preservation inferred from node interning.",
+    "No recursive syntax interning, promotion/reset reachability, physical allocation totality, complete checker acceptance or actual native x64 execution theorem."
+  ],
+  "lexical_review": {
+    "balanced_parentheses_and_brackets": true,
+    "admissions_axioms_in_new_sources": false,
+    "meaning": "Source-text check only; not parsing, elaboration or kernel validation"
+  }
+}

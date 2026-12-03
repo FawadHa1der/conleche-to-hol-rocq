@@ -1,0 +1,69 @@
+{
+  "schema": "hol_native_dynamic_restore_stage1_v4_resource_implementation_review_v1",
+  "status": "resource_implementation_and_provenance_passed",
+  "reviewer": "/root/arena_operation_review",
+  "recorded_utc": "2026-12-03T17:20:10.134803+00:00",
+  "hashes": {
+    "v4_helper": "a9fb15359f2aece82c4edbe504a035d25cca7ac7c9146c5d0ecc6ce1dc06a417",
+    "v4_proposal": "ca358178c0acda75571c8175f7f3fde907b3c97a489e6fe17ecf29041cfe31bf",
+    "v3_helper": "cbef66d7516554f01f8dc9031bc0f87106e00c7263b61a1552607c43f25155a9",
+    "v3_proposal": "2d2ca49039e5ccd744ae5beecef9892f88b423fae02aaabe22f9092ec82fb684",
+    "v3_resource_review": "9142c264511ca29c4bb3dcdbdc1ae9776134821170668c9301c8e7c04e6f7d02",
+    "memory_assessment": "56288e3c8b6a5a18063b83211d109f2b42cd9e0ec27f98f8d2b1d7f3cd54bc92",
+    "static_fourth32_template": "3482546d0aba351b30ae1bc0247c6cac2e7acae55b05488ac926a8f626496b23"
+  },
+  "checks": {
+    "resource_function_ASTs_identical_to_v3": {
+      "host": true,
+      "group": true,
+      "preflight": true,
+      "interrupt": true,
+      "expired": true,
+      "run": true
+    },
+    "resource_function_ASTs_identical_to_static_template_after_only_documented_admission_normalization": {
+      "host": true,
+      "group": true,
+      "preflight": true,
+      "interrupt": true,
+      "expired": true,
+      "run": true
+    },
+    "all_subprocess_call_ASTs_unchanged": true,
+    "compile_and_objinfo_limits": {
+      "seconds_per_command": 30,
+      "group_rss_kib": 1048576,
+      "host_free_kib": 2097152,
+      "host_free_percent": 20,
+      "prelaunch_free_kib": 3145728
+    },
+    "proof_limits": {
+      "seconds": 180,
+      "group_rss_kib": 1048576,
+      "host_free_kib": 2097152,
+      "host_free_percent": 20,
+      "prelaunch_free_kib": 6291456
+    },
+    "proof_future_gate_unchanged": true,
+    "three_compile_commands_changed_only_build_directory": true,
+    "stale_literal_AST_claim_removed": true,
+    "stale_no_policy_reduction_claim_replaced": true,
+    "startup_only_reduction_explicit": true,
+    "no_live_guard_reduction_explicit": true
+  },
+  "resolved_issues": [
+    "STAGE1-V3-PROVENANCE-001"
+  ],
+  "issues": [],
+  "scope": "Confirms the exact scoped 3 GiB compile/control/objinfo admission recommendation and the corrected provenance wording. The strict import parser changes are outside this resource recheck and are being reviewed separately; this does not assert full v4 acceptance or compilation/proof success.",
+  "activity": {
+    "new_report_only": true,
+    "frozen_files_modified": false,
+    "compiler_jobs": false,
+    "HOL_jobs": false,
+    "FIFO_operations": false,
+    "process_control": false,
+    "helper_executed": false
+  },
+  "full_port_complete": false
+}

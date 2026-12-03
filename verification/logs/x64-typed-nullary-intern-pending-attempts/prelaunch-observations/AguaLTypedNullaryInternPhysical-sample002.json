@@ -1,0 +1,71 @@
+{
+  "scope": "Observation before unchanged prelaunch assertions. No compiler has been launched.",
+  "module": "AguaLTypedNullaryInternPhysical",
+  "source_sha256": "fba455e583a8ffdf5c4fba0490e30e1bda99590a9c6cb8dfd74f36637404722d",
+  "helper_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/x64/compile_typed_nullary_intern_v2_native.py",
+  "helper_sha256": "a1729a99b94a66feb2135f9f5aa5260f968d8cc0d1d302827c70d05abfefc648",
+  "helper_pid": 40849,
+  "memory_sample": {
+    "vm_stat_command": [
+      "/usr/bin/vm_stat"
+    ],
+    "vm_stat_raw": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   205451.\nPages active:                                 770183.\nPages inactive:                               754576.\nPages speculative:                            138090.\nPages throttled:                                   0.\nPages wired down:                             250289.\nPages purgeable:                               46429.\n\"Translation faults\":                     4747443322.\nPages copy-on-write:                       266861422.\nPages zero filled:                        3019731216.\nPages reactivated:                         388254759.\nPages purged:                               11865483.\nFile-backed pages:                            853323.\nAnonymous pages:                              809526.\nPages stored in compressor:                   500959.\nPages occupied by compressor:                 180427.\nDecompressions:                            214853929.\nCompressions:                              254809019.\nPageins:                                   193449946.\nPageouts:                                     349149.\nSwapins:                                       53632.\nSwapouts:                                      89614.\n",
+    "vm_stat_started": {
+      "unix_seconds": 1796319757.865581,
+      "monotonic_seconds": 273711.338167666
+    },
+    "vm_stat_finished": {
+      "unix_seconds": 1796319757.867876,
+      "monotonic_seconds": 273711.340462666
+    },
+    "page_size_bytes": 16384,
+    "free_pages": 205451,
+    "host_actually_free_kib": 3287216,
+    "memory_pressure_command": [
+      "/usr/bin/memory_pressure",
+      "-Q"
+    ],
+    "memory_pressure_raw": "The system has 38654705664 (2359296 pages with a page size of 16384).\nSystem-wide memory free percentage: 81%\n",
+    "memory_pressure_started": {
+      "unix_seconds": 1796319757.8680131,
+      "monotonic_seconds": 273711.34059875
+    },
+    "memory_pressure_finished": {
+      "unix_seconds": 1796319757.8697548,
+      "monotonic_seconds": 273711.342341333
+    },
+    "host_memory_free_percentage": 81,
+    "timing_scope": "Command start/end brackets, not atomic snapshots; vm_stat is sampled first."
+  },
+  "self_rss_command": [
+    "/bin/ps",
+    "-o",
+    "rss=",
+    "-p",
+    "40849"
+  ],
+  "self_rss_started": {
+    "unix_seconds": 1796319757.8698409,
+    "monotonic_seconds": 273711.342426708
+  },
+  "self_rss_finished": {
+    "unix_seconds": 1796319757.871708,
+    "monotonic_seconds": 273711.344293583
+  },
+  "self_rss_exit": 0,
+  "self_rss_raw_stdout": " 44752\n",
+  "self_rss_raw_stderr": "",
+  "self_current_rss_kib": 44752,
+  "self_peak_rss_kib": 45024,
+  "rss_scope": "Darwin ps current helper RSS and getrusage peak helper RSS; neither is compiler RSS.",
+  "unchanged_limits": {
+    "seconds": 45,
+    "rss_kib": 393216,
+    "host_actually_free_kib": 1048576,
+    "host_memory_free_percentage": 50,
+    "sampling_seconds": 0.05
+  },
+  "required_prelaunch_actually_free_kib": 1441792,
+  "captured_free_meets_floor": true,
+  "captured_percentage_meets_floor": true
+}

@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "review_kind": "independent_semantic_parser_delta_review",
+  "reviewer": "/root/hol_full_endpoint_plan",
+  "recorded_utc": "2026-12-03T17:18:16.918160+00:00",
+  "status": "V2 parser fixes v1 omission of indented dashed entries but requires two further corrections before build/artifact admission. Same parser and audit controls occur unchanged in v3.",
+  "artifacts": [
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage1-build-proposal-v1.json",
+      "sha256": "3013c0e1314f96e948f755d2130cfc5e0b91a2b6ba2b4b70b7b15398a66002c7"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage1-build-v1.py",
+      "sha256": "b1a45c05d9c41f9dc012ee599ac0a2e0344cb36ff2ed08cdc46e7f81288d0b22"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage1-build-proposal-v2.json",
+      "sha256": "c6ee841b555175e36b768d2af7f8d4d148da0a7220deefdf5265b47d0d6499db"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage1-build-v2.py",
+      "sha256": "ff0baac2a156ebdb50c3b759382888bb51edb9132fbe5c6113fbd6a79ed1a5ad"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage1-import-parser-review-v2.json",
+      "sha256": "c37466ad934df5fa23d93eb8ff09fb791dd9b4a293c15d13be7219af86c5902e"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage1-independent-review-v1.json",
+      "sha256": "6388be9fbb8a3bf5e4395dfbc4c4a63f58b348d6739666721175a7aa5f40cfa7"
+    }
+  ],
+  "v2_delta": {
+    "all_pinned_files_verified": 479,
+    "old_pins_preserved": true,
+    "source_control_and_export_bytes_unchanged": true,
+    "selected_interface_and_expected_CRC_maps_unchanged": true,
+    "command_changes_only_new_build_directory": true,
+    "compile_and_proof_limits_unchanged_from_v1": true,
+    "all_nine_existing_function_ASTs_unchanged": true,
+    "new_parser_AST_sha256": "9d532045e008f54c71ae16eff0f6ea2a9033af67ebac52aeb60c67b94a26e606",
+    "selected_CMI_and_expected_ABI_comparisons_retained": true
+  },
+  "pure_parser_checks": {
+    "actual_retained_metadata": [
+      {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/checker5-metadata-v1/con_leche.cmo.objinfo.txt",
+        "sha256": "8786846aea8e54a851049e878b9dd0f6d8f349295d97a9bc4c13208f3ab96aa6",
+        "imports": 57,
+        "independently_rechecked": true
+      },
+      {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/checker5-metadata-v1/con_leche.cmi.objinfo.txt",
+        "sha256": "2bf923920d80ae2ad714f9f8a0c1fe5b87ca772c79d8910c588649ce586990fa",
+        "imports": 57,
+        "independently_rechecked": true
+      }
+    ],
+    "valid_synthetic_case": true,
+    "six_invalid_cases_rejected": [
+      "missing_crc",
+      "malformed_crc",
+      "duplicate_unit",
+      "missing_section",
+      "duplicate_section",
+      "empty_section"
+    ],
+    "unexpected_unindented_row_test": {
+      "input": "Interfaces imported:\n\t00000000000000000000000000000000\tSelf\nmalformed row\n\t11111111111111111111111111111111\tOmitted\n",
+      "actual_accepted_result": {
+        "Self": "00000000000000000000000000000000"
+      },
+      "expected": "reject unknown section boundary and retain every import row"
+    },
+    "selected_stdlib_metadata_test": {
+      "cmi": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-small-prefix-v1/linux-interfaces/usr/lib/aarch64-linux-gnu/ocaml/5.4.1/stdlib.cmi",
+        "sha256": "599c8d080b902222f8bb3db68b0338eaa198e479c217b46443c042ae7e14706b"
+      },
+      "self_CRC_matches_expected": true,
+      "self_CRC": "8d797bdbce78b02196f5124ffdf821f4",
+      "alias_dependencies_without_CRC": [
+        "Stdlib__Weak",
+        "Stdlib__Unit",
+        "Stdlib__Uchar",
+        "Stdlib__Type",
+        "Stdlib__Sys",
+        "Stdlib__StringLabels",
+        "Stdlib__String",
+        "Stdlib__StdLabels",
+        "Stdlib__Stack",
+        "Stdlib__Set",
+        "Stdlib__Seq",
+        "Stdlib__Semaphore",
+        "Stdlib__Scanf",
+        "Stdlib__Result",
+        "Stdlib__Repr",
+        "Stdlib__Random",
+        "Stdlib__Queue",
+        "Stdlib__Printf",
+        "Stdlib__Printexc",
+        "Stdlib__Pqueue",
+        "Stdlib__Parsing",
+        "Stdlib__Pair",
+        "Stdlib__Out_channel",
+        "Stdlib__Option",
+        "Stdlib__Oo",
+        "Stdlib__Obj",
+        "Stdlib__Nativeint",
+        "Stdlib__Mutex",
+        "Stdlib__MoreLabels",
+        "Stdlib__Marshal",
+        "Stdlib__Map",
+        "Stdlib__ListLabels",
+        "Stdlib__List",
+        "Stdlib__Lexing",
+        "Stdlib__Lazy",
+        "Stdlib__Int64",
+        "Stdlib__Int32",
+        "Stdlib__Int",
+        "Stdlib__In_channel",
+        "Stdlib__Iarray",
+        "Stdlib__Hashtbl",
+        "Stdlib__Gc",
+        "Stdlib__Fun",
+        "Stdlib__Format",
+        "Stdlib__Float",
+        "Stdlib__Filename",
+        "Stdlib__Ephemeron",
+        "Stdlib__Either",
+        "Stdlib__Effect",
+        "Stdlib__Dynarray",
+        "Stdlib__Domain",
+        "Stdlib__Digest",
+        "Stdlib__Condition",
+        "Stdlib__Complex",
+        "Stdlib__Char",
+        "Stdlib__Callback",
+        "Stdlib__BytesLabels",
+        "Stdlib__Bytes",
+        "Stdlib__Buffer",
+        "Stdlib__Bool",
+        "Stdlib__Bigarray",
+        "Stdlib__Atomic",
+        "Stdlib__ArrayLabels",
+        "Stdlib__Array",
+        "Stdlib__Arg"
+      ],
+      "case_method": "Standard objinfo-format text rendered from independently decoded actual selected CMI import metadata; no objinfo job run.",
+      "actual_parser_result": "rejected",
+      "failure": "('missing or malformed interface CRC', '\\t--------------------------------\\tStdlib__Weak')"
+    }
+  },
+  "findings": [
+    {
+      "id": "HOL-STAGE1-CRC-002",
+      "severity": "build_blocker_false_rejection",
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage1-build-v2.py",
+      "lines": [
+        180,
+        183
+      ],
+      "title": "Selected Stdlib identity check rejects legitimate absent alias CRCs",
+      "analysis": "validate_import applies the same mandatory-known-CRC parser to every row in the selected CMI. Stdlib has a valid pinned self CRC but optional alias dependencies with absent CRCs. A fresh unit importing Stdlib will therefore fail selected-interface validation despite matching the accepted self identity.",
+      "minimal_remedy": "Parse every selected-CMI row explicitly, representing absent CRCs as None; require the requested self entry to be known and equal to both fresh dependency CRC and expected ABI. Continue rejecting absent CRCs in fresh output dependency admission. Retain and report optional selected-interface aliases instead of dropping them.",
+      "trust_boundary": "An optional alias in an already byte-pinned selected interface is not an admitted fresh dependency. This distinction must be explicit, not a general unknown-CRC whitelist."
+    },
+    {
+      "id": "HOL-STAGE1-CRC-003",
+      "severity": "fail_closed_parser_gap",
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage1-build-v2.py",
+      "line": 146,
+      "title": "Unknown non-indented text silently terminates the import section",
+      "analysis": "Any nonblank non-indented line triggers break. The independent test includes a valid Self row, malformed unindented text, and another import; the function accepts only Self. The six root tests did not cover this case.",
+      "minimal_remedy": "Only permit known exact next-section headings for the pinned tool format (observed CMO Required globals:) or EOF; reject unknown non-indented boundaries and malformed import rows. Keep duplicate/missing-section checks."
+    }
+  ],
+  "v3_applicability": {
+    "helper": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage1-build-v3.py",
+      "sha256": "cbef66d7516554f01f8dc9031bc0f87106e00c7263b61a1552607c43f25155a9"
+    },
+    "proposal": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage1-build-proposal-v3.json",
+      "sha256": "2d2ca49039e5ccd744ae5beecef9892f88b423fae02aaabe22f9092ec82fb684"
+    },
+    "parser_AST_identical_to_v2": true,
+    "controls_and_export_audit_unchanged": true,
+    "selected_interfaces_and_ABI_map_unchanged": true,
+    "both_parser_findings_apply": true,
+    "v3_resource_policy_review": "Owned by separate reviewer; this report does not approve or change v3 admission limits."
+  },
+  "execution_scope": {
+    "only_Python_parser_and_data_checks": true,
+    "compiler_jobs": false,
+    "HOL_jobs": false,
+    "ocamlobjinfo_jobs": false,
+    "FIFO_access": false,
+    "process_control": false,
+    "frozen_files_modified": false,
+    "artifact_or_proof_acceptance": false,
+    "full_port_complete": false,
+    "sole_written_file": "verification/logs/hol-native-dynamic-restore-stage1-independent-review-v2.json"
+  }
+}

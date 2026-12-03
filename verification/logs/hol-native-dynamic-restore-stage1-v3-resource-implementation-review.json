@@ -1,0 +1,85 @@
+{
+  "schema": "hol_native_dynamic_restore_stage1_v3_resource_implementation_review_v1",
+  "status": "resource_implementation_passed_proposal_monitor_provenance_correction_required",
+  "reviewer": "/root/arena_operation_review",
+  "recorded_utc": "2026-12-03T17:16:52.330931+00:00",
+  "hashes": {
+    "v2_helper": "ff0baac2a156ebdb50c3b759382888bb51edb9132fbe5c6113fbd6a79ed1a5ad",
+    "v3_helper": "cbef66d7516554f01f8dc9031bc0f87106e00c7263b61a1552607c43f25155a9",
+    "v2_proposal": "c6ee841b555175e36b768d2af7f8d4d148da0a7220deefdf5265b47d0d6499db",
+    "v3_proposal": "2d2ca49039e5ccd744ae5beecef9892f88b423fae02aaabe22f9092ec82fb684",
+    "memory_review": "56288e3c8b6a5a18063b83211d109f2b42cd9e0ec27f98f8d2b1d7f3cd54bc92"
+  },
+  "implementation": {
+    "exact_v2_source_transformation": "Only proposal filename v2\u2192v3 and startup admission constants 6291456\u21923145728; complete helper text matches this transformation.",
+    "build_limits": {
+      "seconds_per_command": 30,
+      "group_rss_kib": 1048576,
+      "host_free_kib": 2097152,
+      "host_free_percent": 20,
+      "prelaunch_free_kib": 3145728
+    },
+    "proof_limits": {
+      "seconds": 180,
+      "group_rss_kib": 1048576,
+      "host_free_kib": 2097152,
+      "host_free_percent": 20,
+      "prelaunch_free_kib": 6291456
+    },
+    "all_six_monitor_ASTs_match_after_only_admission_normalization": {
+      "host": true,
+      "group": true,
+      "preflight": true,
+      "interrupt": true,
+      "expired": true,
+      "run": true
+    },
+    "strict_v2_parser_and_metadata_functions_unchanged": {
+      "interface_imports": true,
+      "info": true,
+      "descriptor": true,
+      "host": true,
+      "group": true,
+      "interrupt": true,
+      "expired": true
+    },
+    "three_sources_unchanged": true,
+    "commands_changed_only_fresh_build_directory": true,
+    "all_previous_pins_retained": true,
+    "all_pinned_file_hashes_verified": 482,
+    "build_directory_absent": true,
+    "proof_future_gate_unchanged": true
+  },
+  "metadata_only_invocation": {
+    "command": [
+      "python3",
+      "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage1-build-v3.py",
+      "--proposal-sha256",
+      "2d2ca49039e5ccd744ae5beecef9892f88b423fae02aaabe22f9092ec82fb684"
+    ],
+    "exit_code": 0,
+    "status": "verified_pins_no_process_or_compile_or_proof",
+    "build_reviewed_flag": false,
+    "proof_or_compiler_or_process_control_started": false
+  },
+  "issues": [
+    {
+      "id": "STAGE1-V3-PROVENANCE-001",
+      "severity": "provenance_correction_before_clean_approval",
+      "location": "proposal.monitor_review",
+      "finding": "Inherited identical_function_asts names preflight/run against the 6 GiB static-fourth32 template, although their defaults/assertions intentionally changed to 3 GiB. Inherited no_policy_reduction=true also fails to distinguish the startup-only reduction.",
+      "correction": "Qualify AST equality by the sole 6291456\u21923145728 admission normalization or reference an accepted 3 GiB helper; replace the broad no-policy-reduction claim with unchanged live guards and explicit startup-only admission reduction.",
+      "resource_code_change_required": false
+    }
+  ],
+  "recommendation": "The executable resource change implements the approved scoped assessment. Correct only the stale proposal provenance descriptions, preserve this reviewed version and re-pin the corrected proposal/helper before build authorization; no compiler or proof result is inferred.",
+  "activity": {
+    "only_new_report_written": true,
+    "frozen_sources_modified": false,
+    "compiler_jobs": false,
+    "HOL_jobs": false,
+    "FIFO_operations": false,
+    "process_control": false
+  },
+  "full_port_complete": false
+}

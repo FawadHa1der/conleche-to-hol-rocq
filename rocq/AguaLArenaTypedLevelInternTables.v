@@ -170,7 +170,7 @@ Theorem l_table_push_size_cases tb w d fresh v :
  (lTableSizeOf(lTablePush tb w d fresh)v=Datatypes.S(lTableSizeOf tb w) /\ lTableSizeOf tb v=lTableSizeOf tb w).
 Proof.
  destruct w,v;cbn[lTablePush lTableSizeOf lZeros lSuccs lMaxs lIMaxs lParams push nodes];
- try(left;reflexivity);right;rewrite app_length;cbn[List.length];split;[lia|reflexivity].
+ try(left;reflexivity);right;rewrite app_length;cbn[List.length];(split;[lia|reflexivity]).
 Qed.
 Theorem l_table_push_cap tb w d fresh :
  (forall v,Z.of_nat(lTableSizeOf tb v)<=levelIndexCap) -> Z.of_nat(lTableSizeOf tb w)<levelIndexCap ->

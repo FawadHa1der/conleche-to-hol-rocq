@@ -1,0 +1,92 @@
+{
+  "record_kind": "scope_correction_and_heap_readback_companion",
+  "source_only": true,
+  "compiler_or_kernel_jobs_run_by_author": false,
+  "companion_status": "frozen source draft; compiler and independent kernel acceptance pending",
+  "historical_map": {
+    "path": "verification/logs/x64-typed-physical-intern-map.json",
+    "sha256": "57406fdbe979176419fdb6f344a008a3539d3c5ccf0a82a8ee2174b25cdd468c",
+    "preserved_unchanged": true
+  },
+  "correction": {
+    "superseded_scope_claim": "Historical map derived_conclusions: Canonical physical leaf readback uses post-store count+1 fuel; zero has the physical parameter bit 0. The phrase physical leaf readback overstated the zero_memory field.",
+    "exact_original_zero_statement": "ZeroExecution.zero_memory concludes canonicalMemoryLevelReader(postStore)(heap final)(encode result)=Some Syntax.LZero.",
+    "actual_original_reader": "canonicalMemoryLevelReader uses denoteSyntaxLevel over lStoreGraph(postStore); only the parameter-name decoder is heap-based. Its zero branch therefore does not read heap nodes.",
+    "unchanged_valid_original_claims": [
+      "Exact post LevelStores relation is separately derived in zero_stores",
+      "zero_parameter_bit reads the actual physical metadata function",
+      "The original graph-backed canonical denotation theorem is retained as stated"
+    ],
+    "anonymous_scope": "NAnonExecution.nanon_memory already uses denoteMemorySyntaxName, whose recursion uses physicalNameView. No correction is required for its heap-only name interpretation.",
+    "qualified_status_until_acceptance": "The original six-module endpoint alone must not be described as proving heap-only zero denotation. The new companion states and proves the missing implication in source, but no checked-completion claim is made until it and its dependency closure pass the required proof checks."
+  },
+  "companion": {
+    "path": "rocq/AguaLTypedNullaryInternPhysical.v",
+    "sha256": "85eb0da3f18dbc4e0e577ba336e1aa2b82429f9b7c104fbd81987e8710509369",
+    "lines": 109,
+    "apis": [
+      "zero_heap_view",
+      "zero_heap_denotation",
+      "zero_heap_returned",
+      "nanon_heap_view",
+      "nanon_heap_raw_denotation",
+      "nanon_heap_denotation",
+      "nanon_heap_returned"
+    ],
+    "zero_decoder": "denotePhysicalLevel(heap final)(canonicalNameFuel postStore)(canonicalLevelFuel postStore)(encode result)",
+    "zero_proof": "Rewrite physical_level_syntax_readback using the derived zero_stores field, then apply zero_memory. A separate view theorem uses physical_level_view_stores plus the full-WF encoded-view theorem.",
+    "anonymous_proof": "Use derived nanon_stores with name_view_readback and actual nanon_view; evaluate denoteMemoryName at exact post-store count+1 fuel.",
+    "extra_assumptions": [],
+    "no_numeric_fit_or_name_readback_premise": true,
+    "canonical_fuels_preserved": true,
+    "no_graph_argument_in_physical_reader": true
+  },
+  "dependency_source_pins": {
+    "rocq/AguaLArenaPhysicalLevelDenotation.v": "d7473eb9a06467dd3da35b2cb4e2e1892b15207ce8436fd3e8e307c1e4813806",
+    "rocq/AguaLArenaLevelPhysicalNodes.v": "4d9dac0f17854660023f7a13f4082049d1bb616e778f2bf63089721c2ba6871a",
+    "rocq/AguaLArenaNameMemoryReadback.v": "0ab13f7a3c4cffed88eba9a5077939fa1febf4b92bd26b3fe0229275566a5ede",
+    "rocq/AguaLArenaNameMemorySyntax.v": "6922e20ccd34f82f7920e538a1f3ab114234db44a535b5641df9c206fcecaf83",
+    "rocq/AguaLArenaTypedStoreProjection.v": "d55b2c85ce64167f901b672b770ede40d8d285ee28fdcdfe018fb75dc969a7ac"
+  },
+  "original_source_observations": {
+    "rocq/AguaLArenaTypedInternProjection.v": {
+      "original_sha256": "3cd03997fa3111490e97cb43e4a858996b1d185252775505d62aa96d07de089f",
+      "observed_sha256": "3cd03997fa3111490e97cb43e4a858996b1d185252775505d62aa96d07de089f",
+      "matches_original": true
+    },
+    "rocq/AguaLArenaTypedInternProjectionNullary.v": {
+      "original_sha256": "4d266397f7c3bb76c87f10de497268bbf90841227be5cd40f62c76b68399956d",
+      "observed_sha256": "4d266397f7c3bb76c87f10de497268bbf90841227be5cd40f62c76b68399956d",
+      "matches_original": true
+    },
+    "rocq/AguaLTypedNullaryInternExecution.v": {
+      "original_sha256": "9def93db3cb7cdd4bf4d0e25db06b829a80cacbf25568f5e0c10102b13eff068",
+      "observed_sha256": "9def93db3cb7cdd4bf4d0e25db06b829a80cacbf25568f5e0c10102b13eff068",
+      "matches_original": true
+    },
+    "rocq/AguaLTypedNullaryInternStores.v": {
+      "original_sha256": "15b8f011a024249c4a89936f9d3e3ab76117b770533098090bc1273dfb51e16a",
+      "observed_sha256": "15b8f011a024249c4a89936f9d3e3ab76117b770533098090bc1273dfb51e16a",
+      "matches_original": true
+    },
+    "rocq/AguaLTypedNullaryIntern.v": {
+      "original_sha256": "8c1d8acdcdc2ce16d72ea923c03e4c588d6771ee3fc1470620d37585ec85ef9b",
+      "observed_sha256": "8c1d8acdcdc2ce16d72ea923c03e4c588d6771ee3fc1470620d37585ec85ef9b",
+      "matches_original": true
+    },
+    "rocq/AguaLTypedNullaryInternLoaded.v": {
+      "original_sha256": "72d5eec14613093f2533aee91b7ebcdd7434f9307f6bce44598b918dfb53c071",
+      "observed_sha256": "72d5eec14613093f2533aee91b7ebcdd7434f9307f6bce44598b918dfb53c071",
+      "matches_original": true
+    }
+  },
+  "author_edits": "Only the new companion source and this new correction record; all six frozen sources and the historical map were not edited by the author.",
+  "review_coordination": "arena_operation_review confirmed the exact proof strategy and absence of a need for numeric-fit/name-store premises; companion source review was separately requested.",
+  "limits": [
+    "Source-only pending proof checks",
+    "No native x64 decoder execution theorem",
+    "No claim of full enclosing CoreS or whole checker completion"
+  ],
+  "hash_method": "SHA-256 using F_NOCACHE and 65536-byte streaming blocks",
+  "lexical_check": "Balanced parentheses/brackets and no admission/axiom tokens; not parser or kernel validation"
+}

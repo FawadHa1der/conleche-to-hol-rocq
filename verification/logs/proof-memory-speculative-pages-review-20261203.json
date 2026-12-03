@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-12-03T17:55:10.061270+00:00",
+  "reviewer": "arena_operation_review",
+  "status": "Primary-source research completed; no resource policy change",
+  "decision": "no policy change",
+  "scope": "Read-only investigation of whether speculative pages justify a distinct available-memory diagnostic; not admission authorization or a claim of an immediately allocatable reserve.",
+  "primary_sources": [
+    {
+      "url": "https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/kern/host.c",
+      "location": "HOST_VM_INFO64 free_count assignment",
+      "excerpt": "stat->free_count = vm_page_free_count + speculative_count;",
+      "finding": "The Mach free_count includes speculative pages. This is broader than the current literal free-list metric."
+    },
+    {
+      "url": "https://github.com/apple-oss-distributions/system_cmds/blob/main/vm_stat/vm_stat.c",
+      "location": "snapshot(), lines126-129 of retrieved source",
+      "excerpt": "vm_stat.free_count - vm_stat.speculative_count",
+      "finding": "Displayed Pages free subtracts speculative_count, while Pages speculative is printed separately. Adding those displayed fields reconstructs the broader Mach counter; adding speculative again to raw Mach free_count would double-count it."
+    },
+    {
+      "url": "https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/vm/vm_page.h",
+      "location": "Speculative aging queue comment, lines821-848 of retrieved source",
+      "excerpt": "represents a set of aging bins that are 'protected'",
+      "finding": "Speculative pages normally age through protected bins before entering the preferred reclaim queue; the kernel permits earlier reclamation in specified circumstances. The aggregate count does not establish that all pages can immediately become free."
+    },
+    {
+      "url": "https://github.com/apple-oss-distributions/xnu/blob/xnu-12377.121.6/osfmk/vm/vm_pageout.c",
+      "location": "vps_choose_victim_page lines2794-2806; pageout scan lines3567-3582",
+      "excerpts": [
+        "if (!m->vmp_dirty || force_anonymous == FALSE)",
+        "if (m->vmp_busy)"
+      ],
+      "finding": "Published versioned XNU explicitly handles dirty speculative pages and requeues busy victim pages. Therefore the strong premise that every speculative page is immediately reclaimable clean memory is unsupported."
+    },
+    {
+      "url": "https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/vm/vm_resident.c",
+      "location": "vm_page_speculate(), lines5473-5555 of retrieved source",
+      "excerpt": "vm_page_pageable_external_count++;",
+      "finding": "Speculative placement concerns external pages and contributes to external-page accounting. Broad file-backed counts must not be added as disjoint free capacity."
+    },
+    {
+      "url": "https://github.com/apple-oss-distributions/system_cmds/blob/main/memory_pressure/memory_pressure.c",
+      "location": "get_percent_free(), lines117-128; output lines637-638",
+      "excerpt": "error = memorystatus_get_level((user_addr_t) level);",
+      "finding": "The printed system-wide percentage queries memorystatus, not the literal free-list count."
+    },
+    {
+      "url": "https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_memorystatus.c",
+      "location": "memorystatus_get_level(), lines809-820 of retrieved source",
+      "excerpt": "copyout(&memorystatus_level, level, sizeof(memorystatus_level))",
+      "finding": "The syscall returns the kernel memorystatus level. It should not be described as a percentage of unused physical RAM."
+    },
+    {
+      "url": "https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/vm/vm_page.h",
+      "location": "AVAILABLE_NON_COMPRESSED_MEMORY and VM_CHECK_MEMORYSTATUS, lines1418-1438",
+      "finding": "The published macOS non-Jetsam accounting path includes active and inactive memory as well as free and speculative pages in its broader available-memory update. This is not a literal unused-memory definition."
+    },
+    {
+      "url": "https://github.com/apple-oss-distributions/xnu/tags",
+      "finding": "Latest versioned source verified in this research was xnu-12377.121.6; no exact match to the locally running kernel was established."
+    }
+  ],
+  "local_read_only_observation": {
+    "capture_scope": "One earlier research snapshot on 2026-12-03; values are not a current admission sample. Exact command-start timestamp was not retained. vm_stat and memory_pressure were separate sequential commands, not an atomic joint snapshot.",
+    "kernel_release": "25.6.0",
+    "kernel_version": "Darwin Kernel Version 25.6.0: Fri Jul 31 19:17:26 PDT 2026; root:xnu-12377.161.14~5/RELEASE_ARM64_T6041",
+    "total_bytes_reported_by_memory_pressure": 38654705664,
+    "total_GiB": 36.0,
+    "page_size_bytes": 16384,
+    "free_pages": 20055,
+    "speculative_pages": 73883,
+    "active_pages": 796930,
+    "inactive_pages": 995470,
+    "file_backed_pages": 1031230,
+    "anonymous_pages": 835053,
+    "wired_pages": 232641,
+    "purgeable_pages": 54675,
+    "compressor_occupied_pages": 180251,
+    "literal_free_KiB": 320880,
+    "literal_free_MiB": 313.359375,
+    "speculative_MiB": 1154.421875,
+    "free_plus_speculative_GiB": 1.433380126953125,
+    "memory_pressure_system_wide_free_percentage": 81,
+    "percentage_is_not_unused_RAM": true,
+    "hw_memsize_sysctl": "Read-only sysctl attempt was denied by sandbox; no escalation attempted. Physical size was printed by memory_pressure -Q.",
+    "local_manpages": [
+      {
+        "path": "/usr/share/man/man1/vm_stat.1",
+        "sha256": "cd1d301c303944b7417e88945e8f1ce0bcfaa9ce739ad24c4493245b01853490"
+      },
+      {
+        "path": "/usr/share/man/man1/memory_pressure.1",
+        "sha256": "5f326d6674ae22d87583e00f93ae07ab71e41c7c73c257d654f12f86dd41c654"
+      }
+    ]
+  },
+  "version_limitations": [
+    "Published Apple source explains the accounting and refutes the all-clean/immediate claim; it is not a verified source-to-binary match for the running xnu-12377.161.14 kernel.",
+    "Several source URLs use main and are not immutable content pins. The dirty/busy reclamation finding was additionally checked against the explicit xnu-12377.121.6 tag.",
+    "No stress test, allocation probe, compiler, checker, HOL process or memory-pressure generation was run. Only vm_stat, memory_pressure -Q, uname, local manual reads and web source inspection were used."
+  ],
+  "assessment": {
+    "supported_diagnostic": "(displayed Pages free + displayed Pages speculative) * reported page size, separately labeled and separately logged from actual free.",
+    "not_supported": "A claim that this entire total is a guaranteed clean, immediately allocatable reserve, or that 81 percent means 81 percent physically unused.",
+    "tradeoffs": [
+      "Reclamation can involve aging, dirty-page handling, busy pages and concurrent consumers. Aggregate counters do not bound that latency.",
+      "File-backed, inactive, purgeable and other accounting categories are not automatically clean or mutually disjoint.",
+      "A snapshot is not a reservation; successful recent small compiler runs do not prove a universal safe startup threshold.",
+      "Using reclaim potential to admit jobs below the existing literal-free floor would change the policy and needs its own concrete review; it is not a semantics-preserving counter rename."
+    ],
+    "recommendation": "Keep current actual-free admission and live guards unchanged. A separate diagnostic may inform a future proposal, but this research does not authorize replacing any existing reserve or changing proof 6 GiB admission."
+  },
+  "files_or_policies_changed": "Only this new research report. No guard, helper, threshold or accepted checkpoint changed.",
+  "compiler_HOL_or_kernel_jobs_started": false
+}
