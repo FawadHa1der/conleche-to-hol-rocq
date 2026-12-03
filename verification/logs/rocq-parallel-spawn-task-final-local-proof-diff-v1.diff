@@ -1,0 +1,19 @@
+--- frozen-v1/SourceParallelSpawnTaskState.v
++++ locally-passed/SourceParallelSpawnTaskState.v
+@@ -98,13 +98,13 @@
+  workers ledger drain time tasks|workers ledger drain time tasks ticks written old Stored|
+  workers ledger drain time tasks|s handle origin actor workerPC events next common At Round|
+  s handle origin actor timing low high At];intro Good;try exact Good.
+- - eapply updated_known;[exact Good| |reflexivity|].
++ - eapply (updated_known(state workers ledger drain(X.Spawning time lane tasks)));[exact Good| |reflexivity|].
+    + intros birth Member;apply O.allocation_retains;exact Member.
+    + unfold O.allocate;apply in_or_app;right;left;reflexivity.
+  - destruct(Good handle(T.Working origin actor workerPC)At)as[Handle Member].
+-   eapply updated_known;[exact Good|intros birth Present;exact Present|exact Handle|exact Member].
++   eapply (updated_known s);[exact Good|intros birth Present;exact Present|exact Handle|exact Member].
+  - destruct(Good handle(T.Working origin actor(T.Returning timing low high))At)as[Handle Member].
+-   eapply updated_known;[exact Good|intros birth Present;exact Present|exact Handle|exact Member].
++   eapply (updated_known s);[exact Good|intros birth Present;exact Present|exact Handle|exact Member].
+ Qed.
+ Theorem known_history before events after:Runs before events after->Known before->Known after.
+ Proof. intro Actual;induction Actual;intro Good;[exact Good|apply IHActual;eapply known_step;eassumption]. Qed.

@@ -1,0 +1,187 @@
+{
+  "status": "source_only_uncompiled_unsealed_no_compiler_request",
+  "baseline_checkpoint": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-worker-task-storage-closure-checkpoint.json",
+  "baseline_checkpoint_sha256": "6bbe9c7344b8feba7deae062e2daa1f27c4d9dcc874c7f8006eb7b1088bdbc0a",
+  "source": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelSpawnTaskState.v",
+    "sha256": "b3d2c1e67aec0842cbaedd4ab27d620d94d68438124307d929630ea77ac96af8",
+    "source_text": "(** Source-only draft, uncompiled. One state contains the worker-PC table,\n    its single common runtime, the origin ledger, drain reference and spawn\n    PC. A source asTask transition allocates both origin and Working cell.\n    Worker transitions inspect the stored PC; no generic runtime/table\n    synchronization callback is admitted. Actor assignment and handles are\n    still abstract identities. Commit/wait/cleanup transitions are not yet\n    part of this relation: their foreign-step provenance remains open. *)\nFrom Stdlib Require Import Lists.List Arith.PeanoNat.\nFrom ConLeche Require Import Syntax.\nFrom ConLeche Require Import SourceStats.\nFrom ConLeche Require Import SourceTypedRefProtocol.\nFrom ConLeche Require Import SourceParallelTaskEffects.\nFrom ConLeche Require Import SourceParallelTaskRegistration.\nFrom ConLeche Require Import SourceParallelInstallTaskOrigins.\nFrom ConLeche Require Import SourceParallelInstallSpawnPrefix.\nFrom ConLeche Require Import SourceParallelWorkerTaskStore.\nImport ListNotations.\nUnset Implicit Arguments.\nModule SourceParallelSpawnTaskState.\nModule T:=SourceParallelWorkerTaskStore.\nModule O:=SourceParallelInstallTaskOrigins.\nModule X:=SourceParallelInstallSpawnPrefix.\nDefinition Drain:=SourceParallelTaskRegistration.Drain.\nRecord State:=state{pool:T.State;origins:O.Ledger;\n drainRef:SourceTypedRefProtocol.State Drain unit;pc:X.Phase}.\nDefinition runtime s:=T.runtime(pool s).\nDefinition initial common:=state(T.empty common)[]\n (SourceTypedRefProtocol.initial(SourceParallelTaskEffects.Return tt))X.Start.\nDefinition cellOrigin(cell:T.Cell):=match cell with\n |T.Working origin _ _|T.Completed origin _=>origin end.\nDefinition Known(s:State):=forall handle cell,T.tasks(pool s)handle=Some cell->\n O.handle(cellOrigin cell)=handle /\\ In(cellOrigin cell)(origins s).\nLemma initial_known common:Known(initial common).\nProof. intros handle cell At;discriminate. Qed.\nLemma fresh_absent s handle:Known s->O.Fresh handle(origins s)->T.tasks(pool s)handle=None.\nProof.\n intros Good Fresh;destruct(T.tasks(pool s)handle)as[cell|]eqn:At;[|reflexivity].\n destruct(Good handle cell At)as[Handle Member];exfalso;apply Fresh.\n unfold O.handles;apply in_map_iff;exists(cellOrigin cell);split;assumption.\nQed.\nLemma updated_known(s:State)handle cell common ledger drain phase:\n Known s->(forall origin,In origin(origins s)->In origin ledger)->\n O.handle(cellOrigin cell)=handle->In(cellOrigin cell)ledger->\n Known(state(T.updated(pool s)handle cell common)ledger drain phase).\nProof.\n intros Good Retained Handle Member target found At;cbn[pool T.tasks T.updated]in At.\n destruct(Nat.eq_dec target handle)as[Same|Different].\n - subst target;rewrite T.put_same in At;injection At as Equal;subst found;split;assumption.\n - rewrite T.put_other in At by exact Different.\n   destruct(Good target found At)as[OldHandle OldMember];split;[exact OldHandle|apply Retained;exact OldMember].\nQed.\nSection Program.\nVariables(mode:CheckMode)(fuel:nat)(pins:list NatWfChecks.NatWfChecks.PinSet)\n (ds:list Declaration)(hash:Name->nat)(parts:nat)(base:SourceDeferredBase.SourceDeferredBase.BaseIdx)\n (gate jobs owner sharedId:nat)(noMark:bool).\nInductive Event:=Clock(time:nat)|Spawned(handle actor lane:nat)|LoopEnded\n |Registered(tasks:list nat)(ticks:X.DrainTicks)|AllocatedCounters\n |Worker(event:T.Event).\nInductive Step:State->Event->State->Prop:=\n |clock:forall workers ledger drain time,\n Step(state workers ledger drain X.Start)(Clock time)\n (state workers ledger drain(X.Spawning time 0[]))\n |spawn:forall workers ledger drain time lane tasks handle actor,\n lane<jobs->O.Fresh handle ledger->\n Step(state workers ledger drain(X.Spawning time lane tasks))(Spawned handle actor lane)\n (state(T.updated workers handle\n  (T.Working(O.origin handle O.Dedicated(O.worker sharedId noMark lane))actor\n   (T.Loop SourceStats.empty None 0 0))(T.runtime workers))\n  (O.allocate ledger handle sharedId noMark lane)drain(X.Spawning time(S lane)(tasks++[handle])))\n |spawn_done:forall workers ledger drain time tasks,\n Step(state workers ledger drain(X.Spawning time jobs tasks))LoopEnded\n (state workers ledger drain(X.RegisterDrain time tasks))\n |register:forall workers ledger drain time tasks ticks written old,\n SourceParallelTaskRegistration.setDrain owner tasks drain ticks written old->\n Step(state workers ledger drain(X.RegisterDrain time tasks))(Registered tasks ticks)\n (state workers ledger written(X.AllocateCounters time tasks))\n |allocate:forall workers ledger drain time tasks,\n Step(state workers ledger drain(X.AllocateCounters time tasks))AllocatedCounters\n (state(T.state(X.countersNew(T.runtime workers))(T.tasks workers))ledger drain(X.CommitReady time tasks))\n |advance:forall s handle origin actor workerPC events next common,\n T.tasks(pool s)handle=Some(T.Working origin actor workerPC)->\n T.Round mode fuel pins ds hash parts base gate jobs actor(O.lane(O.code origin))(O.noMark(O.code origin))\n workerPC(runtime s)events next common->\n Step s(Worker(T.Advanced handle events))\n (state(T.updated(pool s)handle(T.Working origin actor next)common)(origins s)(drainRef s)(pc s))\n |publish:forall s handle origin actor timing low high,\n T.tasks(pool s)handle=Some(T.Working origin actor(T.Returning timing low high))->\n Step s(Worker(T.Published handle timing))\n (state(T.updated(pool s)handle(T.Completed origin(inr timing))(runtime s))(origins s)(drainRef s)(pc s)).\nInductive Runs:State->list Event->State->Prop:=\n |done:forall s,Runs s[]s\n |more:forall before event mid events after,Step before event mid->Runs mid events after->\n Runs before(event::events)after.\nTheorem known_step before event after:Step before event after->Known before->Known after.\nProof.\n intro Actual;destruct Actual as[workers ledger drain time|\n workers ledger drain time lane tasks handle actor Inside Fresh|\n workers ledger drain time tasks|workers ledger drain time tasks ticks written old Stored|\n workers ledger drain time tasks|s handle origin actor workerPC events next common At Round|\n s handle origin actor timing low high At];intro Good;try exact Good.\n - eapply updated_known;[exact Good| |reflexivity|].\n   + intros birth Member;apply O.allocation_retains;exact Member.\n   + unfold O.allocate;apply in_or_app;right;left;reflexivity.\n - destruct(Good handle(T.Working origin actor workerPC)At)as[Handle Member].\n   eapply updated_known;[exact Good|intros birth Present;exact Present|exact Handle|exact Member].\n - destruct(Good handle(T.Working origin actor(T.Returning timing low high))At)as[Handle Member].\n   eapply updated_known;[exact Good|intros birth Present;exact Present|exact Handle|exact Member].\nQed.\nTheorem known_history before events after:Runs before events after->Known before->Known after.\nProof. intro Actual;induction Actual;intro Good;[exact Good|apply IHActual;eapply known_step;eassumption]. Qed.\n(** The new cell is created by the same source transition as the ledger\n    entry. Its pre-state absence follows from the reachable ledger, rather\n    than an additional assumed task-table synchronization fact. *)\nTheorem spawned_creation workers ledger drain time lane tasks handle actor:\n Known(state workers ledger drain(X.Spawning time lane tasks))->O.Fresh handle ledger->\n T.Step mode fuel pins ds hash parts base gate jobs sharedId\n (O.allocate ledger handle sharedId noMark lane)workers(T.Created handle actor lane)\n (T.updated workers handle\n  (T.Working(O.origin handle O.Dedicated(O.worker sharedId noMark lane))actor\n   (T.Loop SourceStats.empty None 0 0))(T.runtime workers)).\nProof.\n intros Good Fresh;eapply T.create.\n - unfold O.allocate;apply in_or_app;right;left;reflexivity.\n - exact(fresh_absent(state workers ledger drain(X.Spawning time lane tasks))handle Good Fresh).\nQed.\nTheorem worker_selected before event after:Step before(Worker event)after->\n T.Step mode fuel pins ds hash parts base gate jobs sharedId(origins before)(pool before)event(pool after) /\\\n origins after=origins before /\\ drainRef after=drainRef before /\\ pc after=pc before.\nProof.\n intro Actual;inversion Actual;subst;split.\n - eapply T.advance;eassumption.\n - repeat split;reflexivity.\n - eapply T.publish;eassumption.\n - repeat split;reflexivity.\nQed.\nTheorem created_cell workers ledger drain time lane tasks handle actor:\n let after:=state(T.updated workers handle\n  (T.Working(O.origin handle O.Dedicated(O.worker sharedId noMark lane))actor\n   (T.Loop SourceStats.empty None 0 0))(T.runtime workers))\n  (O.allocate ledger handle sharedId noMark lane)drain(X.Spawning time(S lane)(tasks++[handle]))in\n T.tasks(pool after)handle=Some(T.Working(O.origin handle O.Dedicated(O.worker sharedId noMark lane))actor\n  (T.Loop SourceStats.empty None 0 0)) /\\ runtime after=T.runtime workers /\\ drainRef after=drain.\nProof. cbn[pool T.tasks T.updated runtime drainRef];split;[apply T.put_same|split;reflexivity]. Qed.\nTheorem reachable_absence common events s handle:\n Runs(initial common)events s->O.Fresh handle(origins s)->T.tasks(pool s)handle=None.\nProof.\n intros Actual Fresh;apply fresh_absent;[eapply known_history;[exact Actual|apply initial_known]|exact Fresh].\nQed.\nEnd Program.\nEnd SourceParallelSpawnTaskState.\n",
+    "lines": 150,
+    "planned_theorems": [
+      "initial_known",
+      "fresh_absent",
+      "updated_known",
+      "known_step",
+      "known_history",
+      "spawned_creation",
+      "worker_selected",
+      "created_cell",
+      "reachable_absence"
+    ]
+  },
+  "accepted_direct_providers": {
+    "Syntax": {
+      "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/Syntax.v",
+      "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/Syntax.vo",
+      "source_sha256": "9b0ddc0b37bc98869f79ec11c29857c9896fd2150317491b5529e8d9dcc071e7",
+      "object_sha256": "2765bde6172abb3fc8f5a497bf5d078ea4f666e3e7ae9f573293cb0fdf9ca845"
+    },
+    "SourceStats": {
+      "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceStats.v",
+      "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceStats.vo",
+      "source_sha256": "7754fb9f385a25309ced9015e5bbf9a8427f44cb23f7d13ccba46e56417a45a1",
+      "object_sha256": "38633926398f45a4488ad78c16b3a6d13ba2e8a7807bb850f8db2e456a72bd07"
+    },
+    "SourceTypedRefProtocol": {
+      "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceTypedRefProtocol.v",
+      "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceTypedRefProtocol.vo",
+      "source_sha256": "d163c5c5ca174eb2ff9fd89678429854e247448fd429878c5ca0276c8c9a1dbc",
+      "object_sha256": "ccbbac21cf047af406bb0846080f209cb0194607186523da37fd21e568ab4064"
+    },
+    "SourceParallelTaskEffects": {
+      "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelTaskEffects.v",
+      "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceParallelTaskEffects.vo",
+      "source_sha256": "7732b4ff29fe163db6d97c7c342ab43d076d60f369c4f969d4224040044f5592",
+      "object_sha256": "d206254000f7c2163d043f6222679ebf3d495ec3b22dd178e29f8496c2cfa0ae"
+    },
+    "SourceParallelTaskRegistration": {
+      "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelTaskRegistration.v",
+      "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceParallelTaskRegistration.vo",
+      "source_sha256": "7cd1515f3dd9ae924352b0b629d4dc915259c9286ec698d1c52767e3ccd2e8b0",
+      "object_sha256": "01606b55abfd2ed349537e0ee3017ffdd8feda33d1703e2cb5d692b74e20113e"
+    },
+    "SourceParallelInstallTaskOrigins": {
+      "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelInstallTaskOrigins.v",
+      "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceParallelInstallTaskOrigins.vo",
+      "source_sha256": "3c0cbcaf6f461e88402c9291e067d50087d15b68303ae6420469d13e7044b046",
+      "object_sha256": "39e9680efeca9f2235253556454d455f1045386e0fca9211159e3ebd6dd562d1"
+    },
+    "SourceParallelInstallSpawnPrefix": {
+      "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelInstallSpawnPrefix.v",
+      "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceParallelInstallSpawnPrefix.vo",
+      "source_sha256": "00444cf793a443318ca728ad760799a5fdf5cbfb7d118cb4980399c593acfd43",
+      "object_sha256": "8e81781b2e23553dd0c53d987461da578652819fc20bda5af1dfae111d05bdf6"
+    },
+    "SourceParallelWorkerTaskStore": {
+      "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelWorkerTaskStore.v",
+      "object_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/build/SourceParallelWorkerTaskStore.vo",
+      "source_sha256": "fb84e22e3be2399699fd8b7ed70eea159fd61f6488826f2358ec43968bdf6c96",
+      "object_sha256": "1ec6d548032a2014034662c59387ef31e0cf37dd56010efabcc130fb128c82e9"
+    }
+  },
+  "literal_source": [
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/ConLeche/Driver/ParInstall.lean",
+      "sha256": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787",
+      "first_line": 571,
+      "last_line": 588,
+      "text": "structure Shared (mode : CheckMode) (ds : Array Declaration) (B : BaseIdx) (S : Slots)\n    (vis : Array Nat) where\n  /-- record `k`'s published constants (`S` reads them): the one\n  promise per record, so that a lookup (pure code) can wait on it -/\n  slotP : Array (IO.Promise (Array ConstantInfo \u00d7 List ProjTable))\n  /-- record `k`'s state, with its install result once done -/\n  state : Array (IO.Ref (RState (WRes mode ds B S vis)))\n  sched : Sched\n  noMark : Bool\n  /-- `k + 1` while the commit thread sleeps waiting for record `k`,\n  else `0` -/\n  commitWait : IO.Ref Nat\n  commitLock : Std.BaseMutex\n  commitCv : Std.Condvar\n  /-- the commit thread's own installs, timed (performance-only) -/\n  selfStats : IO.Ref WStats\n  /-- on the heartbeat lane, the record each worker is on (worker `w`\n  at `w`, the commit thread last); empty otherwise -/\n"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/ConLeche/Driver/ParInstall.lean",
+      "sha256": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787",
+      "first_line": 673,
+      "last_line": 686,
+      "text": "partial def workerLoop (sh : Shared mode ds B S vis) (w : Nat) (st : WStats)\n    (cont : Option Nat) (lo hi : Nat) : IO WStats := do\n  let (k?, lo, hi) \u2190 match cont with\n    | some k => pure (some k, lo, hi)\n    | none => nextReady sh.sched ds.size lo hi\n  match k? with\n  | none => return st\n  | some k =>\n    if \u2190 tryTake sh k then\n      let (_, next, st) \u2190 installTimed sh w k st\n      workerLoop sh w st next lo hi\n    else\n      workerLoop sh w st none lo hi\n\n"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/ConLeche/Driver/ParInstall.lean",
+      "sha256": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787",
+      "first_line": 992,
+      "last_line": 1001,
+      "text": "  let tStart \u2190 IO.monoNanosNow\n  let mut tasks := #[]\n  for w in [0:jobs] do\n    tasks := tasks.push\n      (\u2190 IO.asTask (prio := .dedicated) (ParInstall.workerLoop sh w {} none 0 0))\n  -- the join of the workers, for the process's exit (see the end)\n  drain.set do\n    for t in tasks do\n      let _ \u2190 IO.wait t\n  let cst \u2190 IO.mkRef (Array.replicate 4 0)\n"
+    }
+  ],
+  "new_concrete_connection": "The source spawn constructor allocates the immutable origin and matching Working(origin,actor,Loop empty None 0 0) cell simultaneously, in one state whose only runtime is pool.runtime. Reachability derives table absence from handle freshness. Worker steps inspect that same table and pass its stored lane/noMark/PC to accepted Round; completed cells arise only from stored Returning.",
+  "internal_invariants": [
+    "Known initially holds for the empty pool/empty ledger.",
+    "known_step/history retain exact origin handle and membership for every occupied cell.",
+    "reachable_absence derives task-table absence from fresh ledger handle; spawn needs no separate table-synchronization premise.",
+    "spawned_creation derives the accepted TaskStore.create step using the same newly extended ledger.",
+    "worker_selected derives the accepted TaskStore.advance/publish operation and exact ledger/drain/driver-PC frame."
+  ],
+  "explicit_limits": [
+    "All nine proof bodies are uncompiled and unsealed; no type/tactic/kernel success is claimed.",
+    "This relation deliberately ends its main-thread prefix at CommitReady. It has no commit, stop, verdict, flush or Main-get transition yet.",
+    "There is one runtime, one table, one ledger and one drainRef by construction. This is a source model, not a native heap, allocation/address or task-thread identity proof.",
+    "Actors and handles remain abstract assignments. Native freshness/identity and mapping actors to actual dedicated tasks remain unproved.",
+    "Only stored-PC worker advance/publish can progress the task table; no generic arbitrary runtime/table replacement constructor is provided. The underlying Round still has its accepted macro/subcall granularity and existing ambient-interleaving limitations.",
+    "Installed rounds inherit the stored noMark=true condition. Marked installation and worker IO-error production remain open.",
+    "No fair schedule, task termination, all-completed or successful Main exit is assumed or concluded.",
+    "The new relation is not claimed to project to all old SpawnPrefix ambient steps; its worker steps are more specifically selected, and the needed prefix projection/invariants are future proof work."
+  ],
+  "next_concrete_consumer": {
+    "suggested_name": "SourceParallelDriverTaskState",
+    "joint_state": "Carry this pool/runtime/table/ledger/drainRef plus reportRef and explicit main-thread PC from spawn through commit and Main finish. Main taskBefore must become the projection of that same state, not an arbitrary argument.",
+    "first_extension": "Use the actual PostCommitProgram syntax and its per-command continuations; clocks/output/reportRef/counters updates retain drainRef structurally. Do not add a constructor accepting an old whole Run plus a free new task table.",
+    "hardest_unresolved_link": "ControlledWait.interleave admits foreign scheduler instructions without origin/stored-worker-PC provenance. LiveControl uses an entire SourceLiveMachine.Trace; stop synchronization uses foreign scheduler transitions. Their choices must be selected by stored worker PCs in the common state and then erase into the old providers, rather than assuming a desired runtime/table synchronization relation.",
+    "remaining_parallel_dispatch_gap": "SourceCliDispatchIO takes a CheckMain callback, while SourceSerialCheckMainIO provides the serial concrete body. Neither supplies a concrete parallel whole-driver reference/task transport. The literal Main\u2192checkMain\u2192checkDeclsIO\u2192parInstall parameter flow is source evidence only until translated."
+  },
+  "reuse_frontier": [
+    {
+      "module": "SourceParallelPostCommitProgram",
+      "entry": "Run constructors committed/registered/stopped/read_counters/output",
+      "discharges": "Source order, concrete report set, stop/cleanup and counter reads; currently carries runtime/report only, so joint state extension is substantive.",
+      "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelPostCommitProgram.v",
+      "source_sha256": "7255fea72c249f932545e58377f8605d57a8df12076c716efa26d7c67984668c",
+      "accepted_source_object_pair": {
+        "source_sha256": "7255fea72c249f932545e58377f8605d57a8df12076c716efa26d7c67984668c",
+        "object_sha256": "5b81583299547d308808ebe2c058d130b042da84869748b97eebb3b8d8473c4e"
+      }
+    },
+    {
+      "module": "SourceParallelRuntimeControlledLoop",
+      "entry": "Run constructors acquired/reported/failed",
+      "discharges": "Literal commit continuations; acquisition/report subcalls must run on the joint state.",
+      "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelRuntimeControlledLoop.v",
+      "source_sha256": "f804c849e84e1daf405e033c19e3eaffec2e11c184cba52473553776b88a061d",
+      "accepted_source_object_pair": {
+        "source_sha256": "f804c849e84e1daf405e033c19e3eaffec2e11c184cba52473553776b88a061d",
+        "object_sha256": "4d54d19bc3f4a4fc691bc8ba54571865a175835642de0883bd3f202b64001203"
+      }
+    },
+    {
+      "module": "SourceParallelRuntimeControlledWait",
+      "entry": "Step.interleave",
+      "discharges": "Existing low-level interference frame on waiting owner; does not identify the foreign step with an enclosing task PC.",
+      "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelRuntimeControlledWait.v",
+      "source_sha256": "61e7342265862ef9d20b6b5e68c4a1bd93fb75b651f5e2a92184c15f8d393830",
+      "accepted_source_object_pair": {
+        "source_sha256": "61e7342265862ef9d20b6b5e68c4a1bd93fb75b651f5e2a92184c15f8d393830",
+        "object_sha256": "41692762cc7287b3f76107a3a427d7339b9e7742845b7c856df96efe273d40ad"
+      }
+    },
+    {
+      "module": "SourceParallelRuntimeLiveControl",
+      "entry": "Call",
+      "discharges": "Actual live-program trace and runtime attachment; does not thread task table/worker PCs through every live step.",
+      "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelRuntimeLiveControl.v",
+      "source_sha256": "50b8b2979479c7d9546e34ab3fc0a94be59a522fb1e07a391fd0426cde282e46",
+      "accepted_source_object_pair": {
+        "source_sha256": "50b8b2979479c7d9546e34ab3fc0a94be59a522fb1e07a391fd0426cde282e46",
+        "object_sha256": "3c723f61876ea1295bad706f9afa7f4923b52fca1d1f9fc721031afec2c3395f"
+      }
+    },
+    {
+      "module": "SourceParallelRuntimeStopControlCleanup",
+      "entry": "Run / actual / stopped",
+      "discharges": "Concrete stop synchronization and optional cleanup; requires joint execution refinement for foreign-step provenance.",
+      "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelRuntimeStopControlCleanup.v",
+      "source_sha256": "4549c83f05a3783735771ce194a79fd2e48ef5702ac2cb4bb636d75eb37fa1f7",
+      "accepted_source_object_pair": {
+        "source_sha256": "4549c83f05a3783735771ce194a79fd2e48ef5702ac2cb4bb636d75eb37fa1f7",
+        "object_sha256": "66370f70eae4dbd728def547b6113c1e26e858569f7f66c84a9e742bb8e6d646"
+      }
+    },
+    {
+      "module": "SourceParallelMainStoredDrain",
+      "entry": "registered_get / stored_finish (local firstchecks only, independent audit pending)",
+      "discharges": "Exact closure retrieval and stored reply order once the joint driver supplies its read-only reference trace and task state; successful finish is an erasure witness, not a full driver trace.",
+      "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelMainStoredDrain.v",
+      "source_sha256": "15252309633c7ef0f9061fed24bacfcd01b2599dd817cd2539cb214ec01a101c"
+    }
+  ],
+  "no_new_callback_equivalent_to_result": true,
+  "no_changes_to_frozen_main_drain_pair": true,
+  "no_compiler_kernel_process_parent_FIFO_Docker_Git_or_shared_status_action": true
+}

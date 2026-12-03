@@ -4482,6 +4482,8 @@ coqc -R . ConLeche SourceParallelWorkerTaskStore.v
 coqc -R . ConLeche SourceParallelStoredTaskEffects.v
 coqc -R . ConLeche SourceTypedRefReadOnlyValue.v
 coqc -R . ConLeche SourceParallelMainStoredDrain.v
+coqc -R . ConLeche SourceParallelSpawnTaskState.v
+coqc -R . ConLeche SourceParallelSpawnTaskReference.v
 
 coqchk -silent -o -R . ConLeche \
   ConLeche.Primitive \
@@ -8907,6 +8909,8 @@ coqchk -silent -o -R . ConLeche \
   ConLeche.SourceParallelWorkerTaskStore \
   ConLeche.SourceParallelStoredTaskEffects \
   ConLeche.SourceTypedRefReadOnlyValue \
-  ConLeche.SourceParallelMainStoredDrain
+  ConLeche.SourceParallelMainStoredDrain \
+  ConLeche.SourceParallelSpawnTaskState \
+  ConLeche.SourceParallelSpawnTaskReference
 
 echo "Rocq modules independently kernel-checked; upstream completion remains a separate obligation."

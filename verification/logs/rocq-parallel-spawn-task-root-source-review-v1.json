@@ -1,0 +1,23 @@
+{
+  "status": "Source-reviewed; both modules uncompiled",
+  "accepted_checkpoint_sha256": "809b6b6f7e6d398274303fb229d64e7286142ab737e56587764acfc457969602",
+  "sources": {
+    "SourceParallelSpawnTaskState": "b3d2c1e67aec0842cbaedd4ab27d620d94d68438124307d929630ea77ac96af8",
+    "SourceParallelSpawnTaskReference": "15e401611a714605c6dfea2e71baa9e064ed5d93e3f5e46a8f873b4e4a8654bd"
+  },
+  "direct_provider_pairs_checked": [
+    8,
+    12
+  ],
+  "literal_upstream_excerpts_checked": 3,
+  "review": "Read both complete sources and accepted WorkerTaskStore, TaskOrigins and ReadOnlyValue providers. Joint spawn creates origin and initial task cell together; Known derives absence for fresh handles; Covered preserves existence and exact origin; RefGood derives registered closure and Safe from the actual initial swap. Worker advance/publish use stored PC and retain reference/ledger. No assumed post-state synchronization callback.",
+  "remaining": [
+    "Commit/driver transport beyond CommitReady",
+    "Ordered task-list/ledger connection",
+    "Foreign primitive steps selected by stored worker PCs",
+    "Initialized runtime, native identities, marking and IO-error production",
+    "Reader-only interval still explicit",
+    "No termination/fairness conclusion"
+  ],
+  "full_port_complete": false
+}
