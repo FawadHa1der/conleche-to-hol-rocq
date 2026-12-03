@@ -65,6 +65,33 @@
       "memory_review": "verification/logs/x64-install-declaration-small-compiler-memory-review-v3.json",
       "attempts": "verification/logs/x64-install-declaration-native-firstcheck-attempts.json",
       "preaudit_review": "verification/logs/x64-install-declaration-root-preaudit-review.json"
+    },
+    {
+      "scope": "Actual str_ls1 pool append",
+      "state": "Both source-bound modules compile with closed global contexts; independent kernel checking pending. No kernel run was launched this turn because observed immediately free memory remained below the unchanged 3355443 KiB admission threshold.",
+      "source_files": [
+        "rocq/AguaLStrLs1Pool.v",
+        "rocq/AguaLStrLs1Execution.v"
+      ],
+      "attempts": "verification/logs/x64-install-guard-pool-native-firstcheck-attempts.json",
+      "attempts_sha256": "c2bd66be2e259b3f014ce73ffcc5e66b2d997d9e51fd798cf9ef6ac31f0a0e0e",
+      "successful_pairs": {
+        "AguaLStrLs1Execution": {
+          "source_sha256": "98425d60aa9926f1ec81896027c60dc1cfcf859df82efc9ae46b83d83387ab31",
+          "object_sha256": "e4e393e23ccb672b9e494c118ca5452974de7d4db878e842b4760d87493e1c3c",
+          "peak_rss_kib": 300464,
+          "seconds": 1.76
+        },
+        "AguaLStrLs1Pool": {
+          "source_sha256": "b44ae7410090d0cf0daf23fec0dca2e4662497a1419266c3839a7372ba0f74f1",
+          "object_sha256": "1e869246825a3a1f85adc67c1cb386721d4de9e8002222f2e1c10cf24426f022",
+          "peak_rss_kib": 208512,
+          "seconds": 0.46
+        }
+      },
+      "imports": "Only the 5556 already accepted source/object pairs; no dependency on the eight pending CI/declaration modules.",
+      "next_work": "Prove graph and existing pool-slice preservation of the actual intern_ls invocation after this append, then compose through the complete header/value-guard closure.",
+      "endpoint_limit": "The actual nested intern_ls entry and pre-interner PoolOK/prefix/new-word facts; later interner and final environment meaning remain open."
     }
   ],
   "remaining_main_work": [
@@ -104,6 +131,7 @@
     "Install the recorded Rocq/OCaml and HOL Light toolchains on the new host; verify versions and source pins before proof reuse.",
     "Set up serial, bounded Linux proof runners with host memory monitoring. Preserve all actual failures and exits.",
     "Independently kernel-check all eight compiler-passed CI/declaration targets against their accepted dependencies; use the eight-target proposal and original kernel resource guards.",
+    "Kernel-check the two compiler-passed str_ls1 pool modules; their independent helper remains to be prepared, using the original kernel guards. Eight earlier CI/declaration modules have a separate prepared audit.",
     "Continue every remaining fidelity obligation. Existing verify_all.sh covers configured replay only; it is not the full end-to-end completion test."
   ],
   "publication_note": "The snapshot preserves source and evidence, including failed and uncompiled drafts. full_port_complete remains false.",
@@ -123,7 +151,7 @@
     "complete_replay_peak": "Not yet measured.",
     "small_compiler_policy": "Reduced reserve scoped to the two small declaration modules; observed successful peaks 307568 and 364416 KiB. One intervening resource stop was preserved; no kernel limit change."
   },
-  "local_continuation_updated_utc": "2026-12-03T12:09:00.504622+00:00",
+  "local_continuation_updated_utc": "2026-12-03T12:25:16.576481+00:00",
   "local_pending_checkpoint": "verification/logs/x64-install-declaration-root-local-checkpoint.json",
   "local_pending_checkpoint_sha256": "135aff57e08f6dfda506f2703e785bc2e517724b80f63c52d9a90db8e9055c5b"
 }
