@@ -1,0 +1,542 @@
+{
+  "schema_version": 1,
+  "status": "PASS independent source and metadata review; four caller drafts remain uncompiled/kernel-unaccepted",
+  "recorded_utc": "2026-12-03T20:56:04.480622+00:00",
+  "reviewer": "/root/arena_operation_review",
+  "source_author": "/root/typed_arena_cache_state",
+  "self_authorship": "Reviewer did not author these four source files; reviewer authored some earlier typed-store/rank prerequisites and compiler metadata. This review is independent of the caller author.",
+  "checkpoint": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-string-caller-source-checkpoint.json",
+    "sha256": "ab3e78a28673a1c414bb65a1a5a4a9a6f85c4731ab03008b45ad17c9b7a2fcec"
+  },
+  "sources": {
+    "AguaLFrontTypedNameFrame": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLFrontTypedNameFrame.v",
+      "sha256": "8973cffbb727c904a1e4a1333c51b7fc711d6d6f444ec7768e837003b0c61cef",
+      "bytes": 7541,
+      "status": "FROZEN UNCOMPILED SOURCE",
+      "lines": 138,
+      "proofs": 9,
+      "direct_imports": [
+        "AguaCheckerFrontGrow",
+        "AguaCheckerFrontIdDecoding",
+        "AguaCheckerFrontIdEffects",
+        "AguaCheckerFrontSparseRead",
+        "AguaCheckerFrontUpdate",
+        "AguaCheckerSourceProgram",
+        "AguaL",
+        "AguaLArenaHandle",
+        "AguaLArenaMemoLayout",
+        "AguaLArenaMemory",
+        "AguaLArenaNameGraph",
+        "AguaLArenaNameGraphExtension",
+        "AguaLArenaNameMemorySyntax",
+        "AguaLArenaNameStores",
+        "AguaLArenaNameStringSlices",
+        "AguaLArenaPool",
+        "AguaLArenaProtectedObservations",
+        "AguaLArenaReadFrameStores",
+        "AguaLArenaSchema",
+        "AguaLArenaSchemas",
+        "AguaLArenaStoreReadFrame",
+        "AguaLArenaTypedNameDenotation",
+        "AguaLArenaTypedNameLevelStore",
+        "AguaLArenaTypedNameProjection",
+        "AguaLArenaTypedNameRank",
+        "AguaLArenaTypedNameWF",
+        "AguaLCoreGrowth",
+        "AguaLFrontDecodedCalls",
+        "AguaLFrontIdFrame",
+        "AguaLFrontNameMeaning",
+        "AguaLFrontNameTable",
+        "AguaLFrontNatIds",
+        "Frontend",
+        "Syntax",
+        "X64Words"
+      ],
+      "public_declarations": [
+        {
+          "kind": "Theorem",
+          "name": "typed_id_name_stores",
+          "line": 29,
+          "statement": "Theorem typed_id_name_stores graph m final :\n FrontIdFrame m final -> NameStores graph m -> NameStores graph final.",
+          "sha256": "eb33af719429b097acc446cac7245158794fdb4512f3fdeb3e7268e030eb61b5"
+        },
+        {
+          "kind": "Theorem",
+          "name": "typed_id_pool_fields",
+          "line": 41,
+          "statement": "Theorem typed_id_pool_fields m final : FrontIdFrame m final ->\n poolTop final=poolTop m /\\ poolSavedTop final=poolSavedTop m /\\ scratchFlag final=scratchFlag m.",
+          "sha256": "c5fd76a8ac9efb6c3b7de0344e96a17b4f20d18f23516b7344ead47fc7499ee7"
+        },
+        {
+          "kind": "Theorem",
+          "name": "typed_id_name_slices",
+          "line": 52,
+          "statement": "Theorem typed_id_name_slices m final :\n FrontIdFrame m final -> NameStringSlices m -> NameStringSlices final.",
+          "sha256": "32be3cc563b5d7cebc8e64e7d7e530bee94223841cedfef9c7ede4f3158a1300"
+        },
+        {
+          "kind": "Theorem",
+          "name": "typed_id_mode",
+          "line": 63,
+          "statement": "Theorem typed_id_mode m final : FrontIdFrame m final -> CoreModeOK m -> CoreModeOK final.",
+          "sha256": "7d4b8b1fe3030875daee8f7b1b121e632ba46c25cc0f1c7e08cc78f716a52796"
+        },
+        {
+          "kind": "Theorem",
+          "name": "typed_constructor_mode",
+          "line": 69,
+          "statement": "Theorem typed_constructor_mode c m final :\n ConstructorFrame c m final -> CoreModeOK m -> CoreModeOK final.",
+          "sha256": "255a3b08e96b1f545d439a516dbb8e0d010bd308386da4da2aa8ff3a59d5f4c5"
+        },
+        {
+          "kind": "Theorem",
+          "name": "typed_id_name_meaning",
+          "line": 76,
+          "statement": "Theorem typed_id_name_meaning graph m final h value :\n FrontIdFrame m final -> NameStores graph m ->\n FrontNameMeaning m h value -> FrontNameMeaning final h value.",
+          "sha256": "0d5a36acb190dd15877e3f75ece3f3b48247bcd96734148a4991345515642d25"
+        },
+        {
+          "kind": "Theorem",
+          "name": "typed_name_views_extend",
+          "line": 85,
+          "statement": "Theorem typed_name_views_extend st ns :\n (forall h v,nStoreView st h=Some v -> nStoreView ns h=Some v) ->\n NameViewsExtend(nStoreGraph st)(nStoreGraph ns).",
+          "sha256": "de668b5b76e5b0c965c1f00c85fbcdcef452a58115f6534f10bd1e864530166a"
+        },
+        {
+          "kind": "Theorem",
+          "name": "typed_parent_from_heap",
+          "line": 98,
+          "statement": "Theorem typed_parent_from_heap hashes st rank m q parent :\n NWFAt hashes st rank -> NStoreNumbersFit st -> NameStores(nStoreGraph st)m ->\n U q<hmodulus -> FrontNameMeaning m q parent ->\n nDenote st(@decode NameKind q)=Some parent /\\ NLive st(@decode NameKind q).",
+          "sha256": "9b5186eb4434e5ef882a36d5732a1c079b38b60605399c4b2577e9ef5a980494"
+        },
+        {
+          "kind": "Theorem",
+          "name": "typed_name_put",
+          "line": 112,
+          "statement": "Theorem typed_name_put graph fuel state i h value returned final handles values :\n NameStores graph(heap state) -> FrontNameTable(heap state)handles values ->\n FrontNameMeaning(heap state)h value -> U h<4294967296 ->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)\"name_put\"[i;h]state=Ok(returned,final) ->\n returned=[W 0] /\\ locals final=locals state /\\ FrontIdFrame(heap state)(heap final) /\\\n FrontNameTable(heap final)((wordId i,h)::handles)((wordId i,value)::values).",
+          "sha256": "94ae8c428c4da5c58cde7acd70b319da1a6b871045459626529faf1d02bea8f8"
+        }
+      ],
+      "original": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-string-caller-originals/AguaLFrontTypedNameFrame.v",
+        "sha256": "8973cffbb727c904a1e4a1333c51b7fc711d6d6f444ec7768e837003b0c61cef",
+        "bytes": 7541
+      }
+    },
+    "AguaLFrontTypedNameResult": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLFrontTypedNameResult.v",
+      "sha256": "8a6d19e85ec07e336447151902b6bf87fd5f609d7f6eb21e887c348b8bd7dc7d",
+      "bytes": 4854,
+      "status": "FROZEN UNCOMPILED SOURCE",
+      "lines": 80,
+      "proofs": 3,
+      "direct_imports": [
+        "AguaL",
+        "AguaLArenaHandle",
+        "AguaLArenaNameMemorySyntax",
+        "AguaLArenaNameStores",
+        "AguaLArenaNameStringSlices",
+        "AguaLArenaTypedNameDenotation",
+        "AguaLArenaTypedNameIntern",
+        "AguaLArenaTypedNameInternAppend",
+        "AguaLArenaTypedNameInternState",
+        "AguaLArenaTypedNameLevelStore",
+        "AguaLArenaTypedNameOperations",
+        "AguaLArenaTypedNameProjection",
+        "AguaLArenaTypedNameRank",
+        "AguaLArenaTypedNameStringBytes",
+        "AguaLArenaTypedNameWF",
+        "AguaLArenaTypedState",
+        "AguaLFrontIdFrame",
+        "AguaLFrontNameMeaning",
+        "AguaLFrontTypedNameFrame",
+        "AguaLTypedNameStringIntern",
+        "Syntax",
+        "X64Words"
+      ],
+      "public_declarations": [
+        {
+          "kind": "Record",
+          "name": "TypedNameApplied",
+          "line": 23,
+          "statement": "Record TypedNameApplied hashes st rank parent payload m h ns : Prop := MakeTypedNameApplied {\n applied_name_intern:nStoreIntern hashes st(NString parent payload)=(ns,h);\n applied_name_checked:nStoreInternChecked hashes st(NString parent payload)=Some(h,ns);\n applied_name_wf:NWFAt hashes ns(nInternRank st rank(NString parent payload));\n applied_name_numbers:NStoreNumbersFit ns;\n applied_name_strings:NStoreStringsValid ns;\n applied_name_stores:NameStores(nStoreGraph ns)m;\n applied_name_slices:NameStringSlices m;\n applied_name_view:nStoreView ns h=Some(NString parent payload);\n applied_name_derived:nStoreDerived ns h=nStoreDerOfView hashes st(NString parent payload);\n applied_name_denotation:nDenote ns h=option_map(fun q=>Syntax.NStr q payload)(nDenote st parent);\n applied_name_heap:denoteMemorySyntaxName m(Datatypes.S(nNodeCount ns))(encode h)=\n  option_map(fun q=>Syntax.NStr q payload)(nDenote st parent);\n applied_name_semantics:exists parentName,nDenote st parent=Some parentName /\\\n  nDenote ns h=Some(Syntax.NStr parentName payload) /\\\n  denoteMemorySyntaxName m(Datatypes.S(nNodeCount ns))(encode h)=\n   Some(Syntax.NStr parentName payload) /\\ SourceNameStringsValid(Syntax.NStr parentName payload);\n applied_name_old_views:forall i v,nStoreView st i=Some v -> nStoreView ns i=Some v;\n applied_name_old_denotation:forall i,NLive st i -> nDenote ns i=nDenote st i;\n applied_name_scratch:nScratchOn ns=nScratchOn st\n}.",
+          "sha256": "97f362be4b932f001b3c6512062b474dd394db8220271dd1d704cda3f490c797"
+        },
+        {
+          "kind": "Theorem",
+          "name": "typed_name_after_id",
+          "line": 45,
+          "statement": "Theorem typed_name_after_id hashes st rank parent payload state values middle h ns final :\n ConcreteStringIntern hashes st rank parent payload state values middle h ns ->\n FrontIdFrame(heap middle)final -> TypedNameApplied hashes st rank parent payload final h ns.",
+          "sha256": "4f5ecd17447def0b2cfebffdfeb13cbaba1580e48c778be0b19f7ca000552d16"
+        },
+        {
+          "kind": "Theorem",
+          "name": "typed_applied_meaning",
+          "line": 61,
+          "statement": "Theorem typed_applied_meaning hashes st rank parent payload m h ns parentName :\n TypedNameApplied hashes st rank parent payload m h ns -> nDenote st parent=Some parentName ->\n FrontNameMeaning m(encode h)(Syntax.NStr parentName payload).",
+          "sha256": "fa0b4b02476a46ea4dc6839902842e75cafc14b88ee004062f6b60215e72c5d8"
+        },
+        {
+          "kind": "Theorem",
+          "name": "typed_applied_am",
+          "line": 69,
+          "statement": "Theorem typed_applied_am hashes a rank parent payload m h ns :\n TypedNameApplied hashes(eNames(arenaStore a))rank parent payload m h ns ->\n internNNode hashes(NString parent payload)a=ArenaOK(h,withArenaNames a ns).",
+          "sha256": "232858cf1c303a0a6af76eb32c1246310e37217f5f20c27dc8729efc913f8226"
+        }
+      ],
+      "original": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-string-caller-originals/AguaLFrontTypedNameResult.v",
+        "sha256": "8a6d19e85ec07e336447151902b6bf87fd5f609d7f6eb21e887c348b8bd7dc7d",
+        "bytes": 4854
+      }
+    },
+    "AguaLFrontTypedApplyNstr": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLFrontTypedApplyNstr.v",
+      "sha256": "59ea9060e8d821e65eb238bc4934cd0e6cc9942b40e61cb4f5cb97b06aab9561",
+      "bytes": 10102,
+      "status": "FROZEN UNCOMPILED SOURCE",
+      "lines": 149,
+      "proofs": 3,
+      "direct_imports": [
+        "AguaCheckerFrontDecoded",
+        "AguaCheckerFrontStringApply",
+        "AguaCheckerSourceProgram",
+        "AguaL",
+        "AguaLArenaHandle",
+        "AguaLArenaNameMemorySyntax",
+        "AguaLArenaNameStores",
+        "AguaLArenaNameStringSlices",
+        "AguaLArenaPool",
+        "AguaLArenaProtectedObservations",
+        "AguaLArenaProtectedPool",
+        "AguaLArenaSchema",
+        "AguaLArenaSchemas",
+        "AguaLArenaTypedNameDenotation",
+        "AguaLArenaTypedNameInternAppend",
+        "AguaLArenaTypedNameInternState",
+        "AguaLArenaTypedNameLevelStore",
+        "AguaLArenaTypedNameProjection",
+        "AguaLArenaTypedNameRank",
+        "AguaLArenaTypedNameStringBytes",
+        "AguaLArenaTypedNameWF",
+        "AguaLArenaTypedState",
+        "AguaLBceState",
+        "AguaLCoreGrowth",
+        "AguaLFrontIdPoolBounded",
+        "AguaLFrontNameMeaning",
+        "AguaLFrontNameTable",
+        "AguaLFrontNameTableFrame",
+        "AguaLFrontNatIds",
+        "AguaLFrontStringCode",
+        "AguaLFrontTableStoreFrame",
+        "AguaLFrontTypedNameFrame",
+        "AguaLFrontTypedNameResult",
+        "AguaLStage",
+        "AguaLTypedNameStringIntern",
+        "AguaLTypedNameStringInternLoaded",
+        "AguaLTypedNameStringQuery",
+        "Frontend",
+        "Syntax",
+        "X64Words"
+      ],
+      "public_declarations": [
+        {
+          "kind": "Record",
+          "name": "TypedNameEntry",
+          "line": 35,
+          "statement": "Record TypedNameEntry hashes st rank payload m i pre handles values q parent h ns : Prop := MakeTypedNameEntry {\n entry_parent_bound:U q<hmodulus;\n entry_parent_lookup:table_get values(wordId pre)=Some parent;\n entry_id_fresh:table_bound values(wordId i)=false;\n entry_parent_canonical:nDenote st(@decode NameKind q)=Some parent;\n entry_applied:TypedNameApplied hashes st rank(@decode NameKind q)payload m h ns;\n entry_table:FrontNameTable m((wordId i,encode h)::handles)((wordId i,Syntax.NStr parent payload)::values);\n entry_pool:PoolOK m;\n entry_mode:CoreModeOK m\n}.",
+          "sha256": "1e360948350cd88edcf7f9c860115fbffb695a5b0f34a61184d714594a6fa219"
+        },
+        {
+          "kind": "Theorem",
+          "name": "apply_nstr_body",
+          "line": 46,
+          "statement": "Theorem apply_nstr_body hashes st rank payload fuel state signal final handles values :\n NWFAt hashes st rank -> NStoreNumbersFit st -> NStoreStringsValid st ->\n NameStores(nStoreGraph st)(heap state) -> NameStringSlices(heap state) ->\n StringQuery(heap state)(locals state 2)(locals state 3)payload ->\n PoolOK(heap state) -> CoreModeOK(heap state) -> FrontNameTable(heap state)handles values ->\n step AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)\n  (frontStringBody \"name_get\" \"name_fresh\" \"intern_nstr\" \"name_put\")state=Ok(signal,final) ->\n signal=Returned[W 0] /\\ exists q parent h ns,\n TypedNameEntry hashes st rank payload(heap final)(locals state 0)(locals state 1)handles values q parent h ns.",
+          "sha256": "c825fe676ff8337c4247370cf54f4a7651bbe94843f7f964208f4fa9d73da05c"
+        },
+        {
+          "kind": "Theorem",
+          "name": "apply_nstr",
+          "line": 116,
+          "statement": "Theorem apply_nstr hashes st rank payload fuel state i pre offset length returned final handles values :\n NWFAt hashes st rank -> NStoreNumbersFit st -> NStoreStringsValid st ->\n NameStores(nStoreGraph st)(heap state) -> NameStringSlices(heap state) ->\n StringQuery(heap state)offset length payload -> PoolOK(heap state) -> CoreModeOK(heap state) ->\n FrontNameTable(heap state)handles values ->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)\"apply_nstr\"\n  [i;pre;offset;length]state=Ok(returned,final) ->\n returned=[W 0] /\\ locals final=locals state /\\ exists q parent h ns,\n TypedNameEntry hashes st rank payload(heap final)i pre handles values q parent h ns.",
+          "sha256": "5384664ac193a43e64efb509d61de4d21f61103af88b5e9d829415a7d73fcee7"
+        },
+        {
+          "kind": "Theorem",
+          "name": "typed_entry_am",
+          "line": 138,
+          "statement": "Theorem typed_entry_am hashes a rank payload m i pre handles values q parent h ns :\n TypedNameEntry hashes(eNames(arenaStore a))rank payload m i pre handles values q parent h ns ->\n internNNode hashes(NString(@decode NameKind q)payload)a=ArenaOK(h,withArenaNames a ns).",
+          "sha256": "cabbebe88a2a28c350d682a77ac29326de91470dc6a91c671b08188212dfc419"
+        }
+      ],
+      "original": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-string-caller-originals/AguaLFrontTypedApplyNstr.v",
+        "sha256": "59ea9060e8d821e65eb238bc4934cd0e6cc9942b40e61cb4f5cb97b06aab9561",
+        "bytes": 10102
+      }
+    },
+    "AguaLFrontTypedApplyStr": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLFrontTypedApplyStr.v",
+      "sha256": "e256db5df55c97ec5af1f5f74a6b1e500f5dae3a3ef27b0f791810eecc978fc4",
+      "bytes": 11464,
+      "status": "FROZEN UNCOMPILED SOURCE",
+      "lines": 164,
+      "proofs": 5,
+      "direct_imports": [
+        "AguaCheckerFrontApplyStr",
+        "AguaCheckerFrontScanString",
+        "AguaCheckerSourceProgram",
+        "AguaL",
+        "AguaLArenaHandle",
+        "AguaLArenaNameStores",
+        "AguaLArenaNameStringSlices",
+        "AguaLArenaPool",
+        "AguaLArenaTypedNameInternState",
+        "AguaLArenaTypedNameLevelStore",
+        "AguaLArenaTypedNameProjection",
+        "AguaLArenaTypedNameStringBytes",
+        "AguaLArenaTypedNameWF",
+        "AguaLArenaTypedState",
+        "AguaLBceState",
+        "AguaLCoreGrowth",
+        "AguaLFrontAllTableFrame",
+        "AguaLFrontApplyStrCode",
+        "AguaLFrontInputList",
+        "AguaLFrontInputSlice",
+        "AguaLFrontNameTable",
+        "AguaLFrontNameTableFrame",
+        "AguaLFrontNatIds",
+        "AguaLFrontSourceScanStringReadout",
+        "AguaLFrontSourceStringInterval",
+        "AguaLFrontStringIdFrame",
+        "AguaLFrontTypedApplyNstr",
+        "AguaLFrontTypedStringLoaded",
+        "AguaLFrontTypedStringQuery",
+        "AguaLStage",
+        "Frontend",
+        "Scan",
+        "ScanTypes",
+        "Syntax",
+        "X64CompilerBin",
+        "X64Words"
+      ],
+      "public_declarations": [
+        {
+          "kind": "Theorem",
+          "name": "apply_str_body",
+          "line": 30,
+          "statement": "Theorem apply_str_body hashes st rank payload fuel state signal final handles values :\n NWFAt hashes st rank -> NStoreNumbersFit st -> NStoreStringsValid st ->\n NameStores(nStoreGraph st)(heap state) -> NameStringSlices(heap state) ->\n PoolOK(heap state) -> CoreModeOK(heap state) -> FrontNameTable(heap state)handles values ->\n Scan.unescape(frontRemaining(heap state)(locals state 3)(locals state 2))=Some payload ->\n Scan.validUTF8 payload=true ->\n step AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)\n  (applyStrBody \"str_put_esc\" \"apply_nstr\")state=Ok(signal,final) ->\n signal=Returned[W 0] /\\ exists q parent h ns,\n TypedNameEntry hashes st rank payload(heap final)(locals state 0)(locals state 1)handles values q parent h ns.",
+          "sha256": "defeb21bcdaa4c42f58df8490d60eafd6d296491d0f7655ca24af6144362630b"
+        },
+        {
+          "kind": "Theorem",
+          "name": "apply_str",
+          "line": 78,
+          "statement": "Theorem apply_str hashes st rank payload fuel state i pre start ending returned final handles values :\n NWFAt hashes st rank -> NStoreNumbersFit st -> NStoreStringsValid st ->\n NameStores(nStoreGraph st)(heap state) -> NameStringSlices(heap state) ->\n PoolOK(heap state) -> CoreModeOK(heap state) -> FrontNameTable(heap state)handles values ->\n Scan.unescape(frontRemaining(heap state)ending start)=Some payload -> Scan.validUTF8 payload=true ->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)\"apply_str\"\n  [i;pre;start;ending]state=Ok(returned,final) ->\n returned=[W 0] /\\ locals final=locals state /\\ exists q parent h ns,\n TypedNameEntry hashes st rank payload(heap final)i pre handles values q parent h ns.",
+          "sha256": "88021378e9991ebcfd87b429e19b2f54eaa46970e1440232fabe54e004851fc0"
+        },
+        {
+          "kind": "Theorem",
+          "name": "validated_apply_str",
+          "line": 98,
+          "statement": "Theorem validated_apply_str hashes st rank scanFuel applyFuel state i pre index cursor checked returned final handles values :\n NWFAt hashes st rank -> NStoreNumbersFit st -> NStoreStringsValid st ->\n NameStores(nStoreGraph st)(heap state) -> NameStringSlices(heap state) ->\n PoolOK(heap state) -> CoreModeOK(heap state) -> FrontNameTable(heap state)handles values ->\n Z.of_nat(List.length(bytes(heap state)243))+4<wordModulus ->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram scanFuel)\"scan_string\"[index]state=Ok([cursor],checked) ->\n cursor<>W 0 ->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram applyFuel)\"apply_str\"\n  [i;pre;add index(W 1);sub cursor(W 1)]checked=Ok(returned,final) ->\n checked=state /\\ returned=[W 0] /\\ locals final=locals state /\\ exists payload q parent h ns,\n Scan.naiveStr(skipn(Z.to_nat(U index))(frontInput(heap state)))=\n  ScanTypes.ok payload(skipn(Z.to_nat(U cursor))(frontInput(heap state))) /\\\n Scan.validUTF8 payload=true /\\\n TypedNameEntry hashes st rank payload(heap final)i pre handles values q parent h ns.",
+          "sha256": "7af0cc03e1041413269244759c60b3771dfdd205a9653329df80f20e9027004a"
+        },
+        {
+          "kind": "Theorem",
+          "name": "typed_entry_source_line",
+          "line": 123,
+          "statement": "Theorem typed_entry_source_line hashes st rank payload m i pre handles front q parent h ns :\n TypedNameEntry hashes st rank payload m i pre handles(st_names front)q parent h ns ->\n applyLine front(LRNameStr(wordId i)(wordId pre)payload)=\n inr(mkStateD((wordId i,Syntax.NStr parent payload)::st_names front)\n  (st_levels front)(st_exprs front)(st_decls front)).",
+          "sha256": "8ea2e38ca00c558da84149a879f84559658aa8137f02f3eb9a3d2be1bc34b963"
+        },
+        {
+          "kind": "Theorem",
+          "name": "validated_apply_str_am",
+          "line": 134,
+          "statement": "Theorem validated_apply_str_am hashes a rank scanFuel applyFuel state i pre index cursor checked returned final handles values :\n NWFAt hashes(eNames(arenaStore a))rank -> NStoreNumbersFit(eNames(arenaStore a)) ->\n NStoreStringsValid(eNames(arenaStore a)) -> NameStores(nStoreGraph(eNames(arenaStore a)))(heap state) ->\n NameStringSlices(heap state) -> PoolOK(heap state) -> CoreModeOK(heap state) ->\n FrontNameTable(heap state)handles values -> Z.of_nat(List.length(bytes(heap state)243))+4<wordModulus ->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram scanFuel)\"scan_string\"[index]state=Ok([cursor],checked) ->\n cursor<>W 0 ->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram applyFuel)\"apply_str\"\n  [i;pre;add index(W 1);sub cursor(W 1)]checked=Ok(returned,final) ->\n checked=state /\\ returned=[W 0] /\\ locals final=locals state /\\ exists payload q parent h ns,\n Scan.naiveStr(skipn(Z.to_nat(U index))(frontInput(heap state)))=\n  ScanTypes.ok payload(skipn(Z.to_nat(U cursor))(frontInput(heap state))) /\\\n Scan.validUTF8 payload=true /\\\n TypedNameEntry hashes(eNames(arenaStore a))rank payload(heap final)i pre handles values q parent h ns /\\\n internNNode hashes(NString(@decode NameKind q)payload)a=ArenaOK(h,withArenaNames a ns).",
+          "sha256": "bcadb888f297cdda9b55e25e12ff9edda396cd53c27c00297369e159d6fff440"
+        }
+      ],
+      "original": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-string-caller-originals/AguaLFrontTypedApplyStr.v",
+        "sha256": "e256db5df55c97ec5af1f5f74a6b1e500f5dae3a3ef27b0f791810eecc978fc4",
+        "bytes": 11464
+      }
+    }
+  },
+  "source_counts": {
+    "modules": 4,
+    "lines": 531,
+    "proof_scripts": 20,
+    "public_declarations": 22,
+    "typed_name_applied_fields": 15,
+    "typed_name_entry_fields": 8
+  },
+  "accepted_baseline": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/x64/checker-typed-name-string-projection-checkpoint.json",
+    "sha256": "29e092855e613083e25bba4efc3be18712504b3565cddda538dd30a835b925b5",
+    "bytes": 4322889
+  },
+  "accepted_baseline_root_review": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-projection-root-endpoint-review.json",
+    "sha256": "d1ddeb72c760d2871be6e0512076a4107726158c6cda302f3749e8097eac6207",
+    "bytes": 7449
+  },
+  "recursive_prerequisite_count": 128,
+  "accepted_prerequisite_pairs": 117,
+  "pending_prerequisites": [
+    "AguaLFrontTypedStringLoaded",
+    "AguaLFrontTypedStringQuery",
+    "AguaLTypedNameStringIntern",
+    "AguaLTypedNameStringInternLoaded",
+    "AguaLFrontStringCoreGrowth",
+    "AguaLTypedNameStringInternActual",
+    "AguaLTypedNameStringInternModel",
+    "AguaLTypedNameStringInternExecution",
+    "AguaLTypedNameStringInternLifetime",
+    "AguaLTypedNameStringInternPush",
+    "AguaLTypedNameStringInternSlices"
+  ],
+  "recursive_import_closure_independently_recomputed": true,
+  "unique_pins_rehashed": 382,
+  "query_namespace_reconciliation": {
+    "module": "AguaLTypedNameStringQuery",
+    "current": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLTypedNameStringQuery.v",
+      "sha256": "88fc6bb3ce15784228c6722fa241f04e46ad6145c45414a86ec6e5e3e163740f",
+      "bytes": 3832
+    },
+    "accepted_pair": {
+      "source_sha256": "88fc6bb3ce15784228c6722fa241f04e46ad6145c45414a86ec6e5e3e163740f",
+      "object_sha256": "a90bcc2e99969e06c65d4add15bf1610cda6ef9fc5f97d31ae820f3802813920"
+    },
+    "exact_required_sha256": "88fc6bb3ce15784228c6722fa241f04e46ad6145c45414a86ec6e5e3e163740f",
+    "status": "Corrected Require+Import source now exactly kernel-accepted in5684; prior pending-status records remain historical and unchanged."
+  },
+  "upstream_commit": "25e131275d8e9df910c725eb770326f10a25a04e",
+  "upstream_source_pins": [
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Front/Apply.lean",
+      "sha256": "7e525b400ed16a73847d0af65683e0ca5e4b645425aee6a2a7b37480d3c35a0b",
+      "bytes": 19444
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Front/Line.lean",
+      "sha256": "8f8758259cd860acaa44269e363dccb566e1b265a3cfe505aebe9633820f5c70",
+      "bytes": 11327
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Front/Unescape.lean",
+      "sha256": "8d3df99554f70cd869a3b2852c4b16eee81f6d87b424201112fbb9f04ef1a490",
+      "bytes": 25824
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Front/UnescapeLink.lean",
+      "sha256": "0679d7a7e28f96faa2b255f8832ccbdee7dabf8d39465b13a7867b9b304f6e1b",
+      "bytes": 37630
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Arena/Pool.lean",
+      "sha256": "3929de219781c863e350d51da412736f7f441b8cd28cc837c008210d5e204e35",
+      "bytes": 60562
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/vendor/con-ron/ConRon/Arena/Frontend/ExportC.lean",
+      "sha256": "af4c8714a1a1ae66d16df29bd6c0058e5dec4c6206ca032e5beedbe070109c28",
+      "bytes": 30794
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/vendor/con-ron/ConRon/Arena/Monad.lean",
+      "sha256": "f3a88164ac9102cc4d057eba639489c2ed407d9d2e96f1e2eaab592d0340f8ff",
+      "bytes": 37633
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/vendor/con-ron/ConRon/Arena/WF.lean",
+      "sha256": "05bb9b1316f924ceb8fa78273b19d668f873bf234d983c7034be2da8fe2e265d",
+      "bytes": 25866
+    }
+  ],
+  "review": [
+    {
+      "topic": "Exact actual caller control",
+      "conclusion": "frontStringBody retains actual name_get, name_fresh, intern_nstr, the2^32 returned-handle guard, name_put and final[0] in upstream Apply.applyNStr order. applyStrBody retains zero-start abort, actual str_put_esc, both tagged-pool length guards and actual apply_nstr. Accepted staged lookup equalities identify the exact literal names; the new endpoints extract all subordinate successful calls from the actual enclosing run."
+    },
+    {
+      "topic": "Canonical parent and liveness are derived",
+      "conclusion": "Actual name_get yields the32-bit handle, real source-ID lookup and finite heap denotation through FrontNameTable. typed_parent_from_heap uses complete NWFAt rank projection plus explicit NStoreNumbersFit and actual NameStores to transfer arbitrary successful fuel to canonical count+1 and derive NLive. This does not assume a canonical readback or a post-interner result, and it does not truncate unbounded numeric names silently."
+    },
+    {
+      "topic": "Freshness and full store preservation",
+      "conclusion": "Actual name_fresh gives source-table freshness. The full typed intern_nstr result supplies checked and unchecked interning equality, all NWFAt fields, numeric fit, valid UTF8, complete NameStores, every existing RSlice, exact view and derived value, canonical typed/heap denotation, old views/readback and scratch flag. The final name_put uses the general sparse-table put/growth theorem, with exact encoded result and derived guard bound, rather than assuming no growth."
+    },
+    {
+      "topic": "Correct framing after frontend writes",
+      "conclusion": "FrontIdFrame preserves all three constructor stores and both pool arrays; separate control equations preserve top/saved frontier/scratch flag and all old string slice lifetimes. TypedNameApplied deliberately drops the interner ConstructorFrame after the frontend ID mutation and recomputes heap readback from final NameStores. The final endpoint does not assume this frame or final store as an oracle."
+    },
+    {
+      "topic": "Writer and scanner discharge query obligations",
+      "conclusion": "Generic apply_str legitimately requires source-unescape equality and UTF8 validity. validated_apply_str instead derives both exact payload and strict validity from actual nonzero scan_string plus input byte length+4<2^64; the actual writer establishes complete StringQuery, no-wrap count and pool/lifetime/mode preservation. No ASCII-only domain, replacement decoding or additional capacity/poststate premise was introduced."
+    },
+    {
+      "topic": "Exact source scope and embedded AM",
+      "conclusion": "typed_entry_source_line derives the successful LRNameStr source-name cons update from actual freshness and parent lookup. validated_apply_str_am derives the exact internNNode equation with withArenaNames from the checked typed result, retaining the concrete enclosing AState fields by that definition. It does not equate the entire frontend StateD interpreter or parseNameEntryD AM operation with this embedded call."
+    },
+    {
+      "topic": "Failure and machine boundaries",
+      "conclusion": "These are implications from successful finite source execution. Source applyLine tests freshness before parent lookup while the actual caller reads the parent first; the successful equation is valid and does not claim ordered error equivalence. No termination/fuel sufficiency, complete failure trace, x64 compiler/ABI/ISA result or global reachability claim follows. Source hash functions remain explicit and separate from the actual physical FNV hashing."
+    }
+  ],
+  "incoming_conditions": {
+    "apply_nstr": "Full pre NWFAt for same hashes; NStoreNumbersFit; NStoreStringsValid; real NameStores; all existing NameStringSlices; pre StringQuery; PoolOK; CoreModeOK; real FrontNameTable; actual successful apply_nstr run. Parent liveness/canonical readback and capacity are derived, not premises.",
+    "apply_str": "Same pre typed/physical/ID invariants, no StringQuery. Generic span endpoint assumes actual source unescape and validUTF8 for supplied payload; actual writer call is extracted from caller run and establishes query/flag0 bound.",
+    "validated_apply_str_and_am": "Same pre invariants, input byte length+4<2^64, actual scan_string and apply_str runs at explicit fuels, and nonzero cursor. No supplied payload, UTF8 success, source decode callback, query, SliceOK, parent liveness/readback, interner capacity, child invocation or output-store assumption.",
+    "nested_levels": "No newly imposed LevelConstructed/LevelStores/frontend level-table premise; task concerns exact name entry and full concrete NStore. It does not assert enclosing L/Ls/E/CoreWF."
+  },
+  "derived_facts": [
+    "Actual returned caller value [W0] and restored locals",
+    "Concrete parent handle fits32bits, canonical source name and NLive obtained from actual name_get",
+    "Actual freshness check and exact source-ID parent lookup",
+    "Full NWFAt after actual interner and final name_put, with same hash primitives",
+    "Exact unbounded source numeric fit and valid UTF8 name component invariants preserved",
+    "Complete NameStores and all saved-frontier/persistent string RSlice overlays retained",
+    "Returned encoded name handle inserted into actual frontend name table with exact source Syntax.NStr meaning",
+    "Canonical heap-only name readback and old typed views/denotations retained",
+    "Pre-existing PoolOK and CoreModeOK preserved",
+    "Actual scanner/writer supplies query and persistent offset bound, with no additional capacity or poststore oracle",
+    "Exact embedded AM result and exact source string-name line update"
+  ],
+  "exact_am_scope": {
+    "theorem": "AguaLFrontTypedApplyStr.validated_apply_str_am",
+    "equation": "internNNode hashes (NString (decode q) payload) a = ArenaOK (h,withArenaNames a ns)",
+    "derived_from": "Actual caller-derived TypedNameEntry.applied_name_checked, through intern_n_node_checked; all original AState fields retained by exact existing withArenaNames definition.",
+    "not_claimed": "No complete ConRon Frontend.StateD/parseNameEntryD AM operation has been newly defined or identified here. Actual physical frontend ID table and source Frontend.applyLine equations are separately proved; whole frontend state/caller dispatch composition remains open."
+  },
+  "source_line_scope": "typed_entry_source_line derives applyLine for LRNameStr and exact st_names cons update; st_levels/st_exprs/st_decls in that source value are unchanged. No new physical frame for all enclosing level/expression/declaration tables is asserted.",
+  "substantive_findings": [],
+  "compiler_observations": "No compilation or proof execution performed. Tactic elaboration and kernel assumptions remain pending; static source review is not proof acceptance.",
+  "remaining_limits": [
+    "Four new sources are uncompiled;20 proof scripts require parent serial compiler and kernel checks",
+    "Frozen writer and full interner prerequisite batches still require their own serial compiler/kernel acceptance",
+    "Actual apply_rec/front_line/front_run integration and global full concrete initialization/reachability remain open",
+    "No promotion pool_copy0/pi_nstr or scratch_reset/epoch-wrap theorem in this batch",
+    "No complete source Frontend.StateD AM parseNameEntryD correspondence or physical frames for every enclosing frontend/kernel record",
+    "No full L/Ls/E/CoreWF, parser/inductive/quotient/checker endpoint completion claim",
+    "Successful finite source interpreter execution only: termination/resource sufficiency/full error correspondence and native compiler/ABI/ISA realization remain open",
+    "Opaque source hash primitives remain separate from actual physical FNV; native String/hash realization is not asserted"
+  ],
+  "current_acceptance_boundary": 5684,
+  "execution_claims": {
+    "source_metadata_only": true,
+    "compiler": false,
+    "kernel": false,
+    "HOL": false,
+    "objinfo": false,
+    "host_probe": false,
+    "FIFO": false,
+    "process_control": false
+  },
+  "hash_method": "DarwinF_NOCACHE48 and65536-byte streamingSHA256; all checkpoint path/hash pairs rechecked.",
+  "full_port_complete": false
+}
