@@ -1,0 +1,66 @@
+{
+  "recorded_utc": "2026-12-03T22:17:25.304126+00:00",
+  "reviewer": "/root/obligation_audit",
+  "scope": "Read-only installer integrity observations; not completed installation or proof acceptance",
+  "full_port_complete": false,
+  "runtime_ready_claimed": false,
+  "frozen_v2_sha256": "959ba1819e43568ebd99ccb2b1576e7dfc84bf5aec682b385555f2a7040864da",
+  "observed_helpers": {
+    "verification/cloud/cache-linux-dependencies.py": "123e337f9f522ec1fe5ce9cb58eab6da182a30816be748eced60b2a785c86609",
+    "verification/cloud/recover_fpath_archive.py": "648ca92da464a5fb04b89a35633e4e6b5688b0766dc90cc15ed2d23e16637e76",
+    "verification/cloud/activate-linux.sh": "e49bf10341a7608d2fc03a8b78341aac0178560d26bce7481986dc8a8e7f3f57"
+  },
+  "checks": {
+    "m4_debian_signature_chain": {
+      "verifier": "sqv --keyring=/usr/share/keyrings/debian-archive-keyring.gpg --cleartext",
+      "signature_verification_exit_code": 0,
+      "inrelease_sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870",
+      "authenticated_packages_sha256": "2efd6103f013081f8118f4c9f228739bc97bff2e4e1de496f80458c7e72a24ac",
+      "actual_decompressed_packages_match": true,
+      "m4_package_sha256": "221b3e224708c1da2a1a88b6824380593579b2254ae7d914afa14cbd5d343334",
+      "m4_executable_sha256": "24066e3ebc4b7a0eeb33b3d50e108afcfd384f1f01dd1797fa0423d5494cce16",
+      "actual_package_and_executable_hashes_match": true,
+      "initial_gpgv_probe": "gpgv unavailable; used supported installed sqv instead"
+    },
+    "opam_binary_sha256": "b533d393a6967150d6ef41cb3d71e147e93ecbabeb59e921aa412c0ae79ebe3d",
+    "opam_repository": {
+      "commit": "775b013138607193262e620c010278492809e35f",
+      "worktree_clean": true,
+      "current_switch_pins": [],
+      "current_switch_overlay_present": false
+    },
+    "historical_archives_rehashed": [
+      "d4528517aaa1a44b8e2b1bc109a1ed0a5e0014f3ddc4feb8906b11a7e063e89a",
+      "a45280ab4fbaac7540b136a6b073b4a6db15739ec1e149bded43fa6f4fc25f20"
+    ],
+    "fpath": {
+      "independent_reconstruction_matches_original_sha256": "12b08ff192d037d9b6d69e9ca19d1d385184f20b3237c27231e437ac81ace70f",
+      "cached_bytes_md5": "0740b530e8fed5b0adc5eee8463cfc2f",
+      "expected_checksums_unchanged": true,
+      "source_receipt": "/workspace/.proof-native/cloud-bootstrap/fpath-recovery-3lt__q7g/receipt.json"
+    },
+    "optimizer_negative_tests": {
+      "PYTHONOPTIMIZE": "1",
+      "observed_optimization_level": 1,
+      "missing_checksum": "RuntimeError before cache creation",
+      "corrupt_download": "RuntimeError before cache creation",
+      "tests_run": 2,
+      "actual_network_used": false
+    },
+    "shell_syntax": "install source, activation and frozenv2 all pass bash -n"
+  },
+  "review_findings": {
+    "fixed_before_v2": [
+      "Replace checksum/source/version asserts by explicit exceptions and Python -I.",
+      "Validate resumed cached opam repository content against exact clean checkout.",
+      "Add official coq-core9.2 compatibility package.",
+      "Keep partial downloads per attempt before verified cache insertion."
+    ],
+    "still_required_at_v2": [
+      "Repeat all exact toolchain constraints on every opam transaction; Camlp5 solver proposed unwanted Rocq9.3 upgrade and was aborted by toolchain agent.",
+      "Reject existing switch pins/overlays on resumed roots."
+    ],
+    "no_v2_reproducible_install_approval": true
+  },
+  "command_scope": "No compiler, kernel or package installer launched by this reviewer. Source archive reproduction and hash checks only."
+}

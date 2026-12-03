@@ -1,0 +1,109 @@
+{
+  "recorded_utc": "2026-12-03T22:24:14.455780+00:00",
+  "scope": "Pinned Linux proof toolchain installation and reusable script validation, not project completion",
+  "full_port_complete": false,
+  "state": "toolchain_installed_and_frozen_installer_repeat_passed",
+  "prefix": "/workspace/.proof-native/opam/conleche-linux",
+  "required_versions": {
+    "ocaml": "5.4.1",
+    "rocq-runtime": "9.2.0",
+    "rocq-core": "9.2.0",
+    "rocq-stdlib": "9.2.0",
+    "coq-core": "9.2.0",
+    "camlp5": "8.05.03",
+    "zarith": "1.14",
+    "camlp-streams": "5.0.1"
+  },
+  "support_versions": {
+    "opam": "2.6.1",
+    "dune": "3.23.1",
+    "ocamlfind": "1.9.8",
+    "camlp5-buildscripts": "0.06",
+    "bos": "0.2.1",
+    "m4": "1.4.19-8"
+  },
+  "opam_repository_commit": "775b013138607193262e620c010278492809e35f",
+  "successful_script": {
+    "path": "/workspace/.proof-native/cloud-bootstrap/install-linux-frozen-v4.sh",
+    "sha256": "b9cade7845594a47d48312708022c652a42a121cea18736fab3b63708656d19a",
+    "initial_exit_status": 0,
+    "repeat_exit_status": 0,
+    "self_contained": true
+  },
+  "attempts": [
+    {
+      "directory": "/workspace/.proof-native/cloud-bootstrap/install-20261203T215401Z-lUZHJe",
+      "evidence_directory": "verification/cloud/toolchain-logs/install-20261203T215401Z-lUZHJe",
+      "exit_status": 2,
+      "files_sha256": {
+        "install.log": "e0751dd7d5e16b17169e12c0429784061e961338abae1168aa318577ab2db6a7",
+        "exit-status": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+      }
+    },
+    {
+      "directory": "/workspace/.proof-native/cloud-bootstrap/install-20261203T221209Z-4G8jFq",
+      "evidence_directory": "verification/cloud/toolchain-logs/install-20261203T221209Z-4G8jFq",
+      "exit_status": 31,
+      "files_sha256": {
+        "install.log": "ae4952b620ca385faf0a1668723a50fdad39a98ea541e0726de1b33a8787513f",
+        "exit-status": "32c2643e0dc65524c9f1f6f9f00937322fd68d59986bc381d9ff2285d23e353d"
+      }
+    },
+    {
+      "directory": "/workspace/.proof-native/cloud-bootstrap/install-20261203T221728Z-UmVrxZ",
+      "evidence_directory": "verification/cloud/toolchain-logs/install-20261203T221728Z-UmVrxZ",
+      "exit_status": 5,
+      "files_sha256": {
+        "install.log": "c287827e3badf31a8ca0e99976b50474e042ff0c769941b01c58e6ef8fa8c631",
+        "exit-status": "f0b5c2c2211c8d67ed15e75e656c7862d086e9245420892a7de62cd9ec582a06"
+      }
+    },
+    {
+      "directory": "/workspace/.proof-native/cloud-bootstrap/install-20261203T221820Z-C0qPBd",
+      "evidence_directory": "verification/cloud/toolchain-logs/install-20261203T221820Z-C0qPBd",
+      "exit_status": 0,
+      "files_sha256": {
+        "install.log": "a80954ab0085bf6ec9f43ff4735e88278d19a725310846d2f9c534a4130e4a3a",
+        "exit-status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "installed-packages.txt": "154b19a4bef7b870b5133ee356e439d108471036100d58f546e9f06d73717b32",
+        "switch.export": "c59efd3eec41482a4a4ae04337deea627cc46ab08e74622f6cab66dfd8d89ed0"
+      }
+    },
+    {
+      "directory": "/workspace/.proof-native/cloud-bootstrap/install-20261203T222302Z-tOahX6",
+      "evidence_directory": "verification/cloud/toolchain-logs/install-20261203T222302Z-tOahX6",
+      "exit_status": 0,
+      "files_sha256": {
+        "install.log": "4046f354074e33c9eb49ff943fe612b268a2d5cf5cedbbd12c24da676ecdda0d",
+        "exit-status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "installed-packages.txt": "154b19a4bef7b870b5133ee356e439d108471036100d58f546e9f06d73717b32",
+        "switch.export": "c59efd3eec41482a4a4ae04337deea627cc46ab08e74622f6cab66dfd8d89ed0"
+      }
+    }
+  ],
+  "failure_explanations": {
+    "diagnostic": "Exit2 after successful Rocq installation: source edited while shell was interpreting it; not a frozen-script replay.",
+    "v1": "Prepared, never executed.",
+    "v2": "Exit31: agent interrupted exact opam transaction when an unconstrained second transaction proposed Rocq9.3/Dune3.25; only five conf-* probes installed. Rocq9.2 binaries remained unchanged and no9.3 proof ran.",
+    "v3": "Exit5 before package mutation: retained user-prefix m4 is absent from dpkg system registry; supported --no-depexts required on both constrained transactions.",
+    "v4": "Both executions succeeded with every installed version frozen and exact required toolchain constraints."
+  },
+  "source_archives_sha256": {
+    "ocaml": "d4528517aaa1a44b8e2b1bc109a1ed0a5e0014f3ddc4feb8906b11a7e063e89a",
+    "rocq": "a45280ab4fbaac7540b136a6b073b4a6db15739ec1e149bded43fa6f4fc25f20"
+  },
+  "inventory": {
+    "path": "verification/cloud/linux-full-toolchain-inventory-v1.json",
+    "files": 9733,
+    "sha256": "d84dda8a18059465e9424b3c8cd5acc0cb32756962ca1260806c7faab7302c25",
+    "pre_camlp_inventory_entries": 8047,
+    "pre_camlp_entries_changed": []
+  },
+  "validation": {
+    "immutable_installer_runs": 2,
+    "negative_archive_tests_under_python_optimization": 2,
+    "project_proof_validation": "Root separately ran fresh X64Words compile and recursive kernel audit; refer to its separate proof receipt."
+  },
+  "network": "All required sources recovered through existing allowed GitHub and Debian hosts with original checksum verification; erratique.ch/opam.ocaml.org additions are unnecessary for this script.",
+  "serial_slot": "Released to root after successful repeat; no further package mutations."
+}
