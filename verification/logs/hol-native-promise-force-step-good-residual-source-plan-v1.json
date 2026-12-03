@@ -1,0 +1,154 @@
+{
+  "status": "source_only_residual_diagnostic_uncompiled_unexecuted",
+  "old_source": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_force_direct.ml",
+    "sha256": "d07cbbbb6fc6103f193affc0b18db157893d7da6b5a7b325d945c84b4443a0ed"
+  },
+  "new_source": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_force_step_good_residual.ml",
+    "sha256": "ff7f9b0751e112d2c0cf12e4acf2514fe16302c7d32beaedacf5da922755fac8"
+  },
+  "diff": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-step-good-residual-source-v1.diff",
+    "sha256": "7f6136c43a8a691effa5d13390f80235bce25009a1d4d01fbd4759decea6eb34"
+  },
+  "failed_receipt": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-proof-attempt1-checkpoint.json",
+    "sha256": "8b6971e9c714e5baab2e4a03830d6872dac57619f4eacc333a0242dff841709b"
+  },
+  "failed_target": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-proof-attempt1-target.log",
+    "sha256": "d3d33bb2dc3ce8593ab08836daa7eff4a52e20eef298da30bbd1ceddb7e78466"
+  },
+  "current_boundary_plan": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-parent-preservation-after-force-failure1-plan-v1.json",
+    "sha256": "034a20fa1004e7110add3a024383b3c3180f6e7220f7f9cd8fad1338ade3edfb"
+  },
+  "current_boundary_reviewer": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-parent-preservation-after-force-failure1-review-v1.py",
+    "sha256": "578242425221ff068493f767b7487379caea64f154ab9e2a8699a283b6f2c8b5"
+  },
+  "current_boundary_report": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-parent-preservation-after-force-failure1-parser-review-v1.json",
+    "sha256": "564bf6ca748a27b505a22c1ff8be4699013ba60b572ab24129cbfbcb24817262"
+  },
+  "old_fragment": "      injectivity \"option\";PAIR_EQ]]);;",
+  "new_fragment": "      injectivity \"option\";PAIR_EQ]] THEN\n  (fun g ->\n    Printf.printf \"[SOURCE FORCE STEP_GOOD RESIDUAL]\\n%!\";\n    print_goal g;\n    Format.pp_print_flush Format.std_formatter ();\n    ALL_TAC g));;",
+  "exact_old_reconstructed_by_reversing_one_insertion": true,
+  "unchanged_statement_count": 11,
+  "unchanged_other_proof_body_count": 10,
+  "statements": [
+    {
+      "name": "SOURCE_FORCE_INITIAL_GOOD",
+      "statement": "source_forceGood source_forceInitial",
+      "sha256": "2f352f14b4424bf19a4be03cbd1f5876628491540c5db1026f2c2f2f16dc1b13"
+    },
+    {
+      "name": "SOURCE_FORCE_PROMISE_READ_STEP",
+      "statement": "!pc before after k value.source_promiseGood before /\\ source_promiseStep pc before after /\\\n   source_promiseRead before k=SOME value ==> source_promiseRead after k=SOME value",
+      "sha256": "08366adca5033f1f9d933f26cec2c74963400fa93002a83d13bd1cab52d83fe8"
+    },
+    {
+      "name": "SOURCE_FORCE_STEP_GOOD",
+      "statement": "!n sync command s out.source_forceGood s /\\ source_forceStep n sync command s out ==>\n   source_forceGood out",
+      "sha256": "e9e686e3556701a878d7a5f5dcb4cfc8f65f1170c79f2c2a4c739799abbb06e7"
+    },
+    {
+      "name": "SOURCE_FORCE_STEP_READ_STABLE",
+      "statement": "!n sync command s out k value.source_forceGood s /\\ source_forceStep n sync command s out /\\\n   source_promiseRead(source_forcePromises s)k=SOME value ==>\n   source_promiseRead(source_forcePromises out)k=SOME value",
+      "sha256": "69f78d0962f59b5d1ae364ad7f4334c5c9a1b70f6907708ef12d80076e02f9cf"
+    },
+    {
+      "name": "SOURCE_FORCE_RUN_GOOD",
+      "statement": "!commands n sync s out.source_forceGood s /\\ source_forceRun n sync commands s out ==>\n   source_forceGood out /\\\n   (!k value.source_promiseRead(source_forcePromises s)k=SOME value ==>\n    source_promiseRead(source_forcePromises out)k=SOME value)",
+      "sha256": "9bb28e8b7e7e9c7922e1ea6bfa7a6f445454813eb51c5b232508f1cbde415eca"
+    },
+    {
+      "name": "SOURCE_FORCE_RETURN_READ",
+      "statement": "!n sync s out actor k value.source_forceGood s /\\\n   source_forceStep n sync(SourceForceReturned actor k value)s out ==>\n   source_promiseRead(source_forcePromises s)k=SOME value",
+      "sha256": "bc6b4c899dba2050c1d89079c57e2f6020ed8605fa6c2fc9ee44cddf98083daa"
+    },
+    {
+      "name": "SOURCE_FORCE_RETURN_FINAL",
+      "statement": "!n sync s mid out actor k value rest.source_forceGood s /\\ k<n /\\\n   source_forceStep n sync(SourceForceReturned actor k value)s mid /\\\n   source_forceRun n sync rest mid out ==>\n   EL k(source_promiseSnapshot n(source_forcePromises out))=value",
+      "sha256": "d995c78ca5d2f982fca36b85399b327b81e27af39e16b405d8b4087c4ecbe37c"
+    },
+    {
+      "name": "SOURCE_FORCE_RETURN_TRACE",
+      "statement": "!prefix n sync mid actor k value rest out.\n   source_forceRun n sync prefix source_forceInitial mid /\\ k<n /\\\n   source_forceRun n sync(CONS(SourceForceReturned actor k value)rest)mid out ==>\n   EL k(source_promiseSnapshot n(source_forcePromises out))=value",
+      "sha256": "01d94c82c89e169ce1ea6a60b0ded8760b00d8eb639bf98c009a2d723d0052fb"
+    },
+    {
+      "name": "SOURCE_FORCE_UNRESOLVED_NO_GET",
+      "statement": "!n sync s out actor k value.source_promiseCells(source_forcePromises s)k=NONE ==>\n   ~source_forceStep n sync(SourceForceGet actor k value)s out",
+      "sha256": "22a558c629c9f3078c6d0e31011b92e288a06393d6e8439bf30d8b419df3d400"
+    },
+    {
+      "name": "SOURCE_FORCE_ABANDONED_GET",
+      "statement": "!n sync s actor k.source_forceThreads s actor=SourceForceOwnerWait k /\\\n   source_promiseCells(source_forcePromises s)k=SOME NONE ==>\n   source_forceStep n sync(SourceForceGet actor k([],[]))s\n    (source_forceUpdate s actor(SourceForceMark k([],[])))",
+      "sha256": "5657badfb7cdd962b5f737906ff4e4d8bc424245ef602b6b77dc0001f4e66d87"
+    },
+    {
+      "name": "SOURCE_FORCE_RUN_APPEND",
+      "statement": "!xs ys n sync s out.source_forceRun n sync(APPEND xs ys)s out <=>\n   ?mid.source_forceRun n sync xs s mid /\\ source_forceRun n sync ys mid out",
+      "sha256": "6dc4b40f36bd26249a2e9c59c0921178095c825971cc8edc2e65afefc91bf287"
+    }
+  ],
+  "retained_core": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-small-prefix-v1/interface-nodebug-v1/hol_fast_inlined.ml",
+    "sha256": "e35a0b8515039c5ad3787abf4f1c2a4998ddb2ecefd8614acd4c454ecdf6710e"
+  },
+  "retained_core_excerpts": [
+    {
+      "first_line": 5608,
+      "last_line": 5641,
+      "text": "let (THEN),(THENL),then1_ =\n  let propagate_empty i [] = []\n  and propagate_thm th i [] = INSTANTIATE_ALL i th in\n  let compose_justs n just1 just2 insts2 i ths =\n    let ths1,ths2 = chop_list n ths in\n    (just1 (compose_insts insts2 i) ths1)::(just2 i ths2) in\n  let rec seqapply l1 l2 = match (l1,l2) with\n     ([],[]) -> null_meta,[],propagate_empty\n   | ((tac:tactic)::tacs),((goal:goal)::goals) ->\n            let ((mvs1,insts1),gls1,just1) = tac goal in\n            let goals' = map (inst_goal insts1) goals in\n            let ((mvs2,insts2),gls2,just2) = seqapply tacs goals' in\n            ((union mvs1 mvs2,compose_insts insts1 insts2),\n             (map (inst_goal insts2) gls1)@gls2,compose_justs (length gls1) just1 just2 insts2)\n   | _,_ -> failwith \"seqapply: Length mismatch\" in\n  let justsequence just1 just2 insts2 i ths =\n    just1 (compose_insts insts2 i) (just2 i ths) in\n  let tacsequence ((mvs1,insts1),gls1,just1) tacl =\n    let ((mvs2,insts2),gls2,just2) = seqapply tacl gls1 in\n    let jst = justsequence just1 just2 insts2 in\n    let just = if gls2 = [] then propagate_thm (jst null_inst []) else jst in\n    ((union mvs1 mvs2,compose_insts insts1 insts2),gls2,just) in\n  let (then_: tactic -> tactic -> tactic) =\n    fun tac1 tac2 g ->\n      let _,gls,_ as gstate = tac1 g in\n      tacsequence gstate (replicate tac2 (length gls))\n  and (thenl_: tactic -> tactic list -> tactic) =\n    fun tac1 tac2l g ->\n      let _,gls,_ as gstate = tac1 g in\n      if gls = [] then tacsequence gstate []\n      else tacsequence gstate tac2l in\n  then_,thenl_,(fun tac1 tac2 -> thenl_ tac1 [tac2]);;\n\nlet ((ORELSE): tactic -> tactic -> tactic) =\n",
+      "sha256": "ee970f1ac05af726cc20db23ae9f75df0e977d036b71472d55cbf59a18353ff9",
+      "purpose": "THEN applies the diagnostic independently to every residual goal."
+    },
+    {
+      "first_line": 5651,
+      "last_line": 5653,
+      "text": "let (ALL_TAC:tactic) =\n  fun g -> null_meta,[g],fun _ [th] -> th;;\n\n",
+      "sha256": "c0cb1b41818a47b4ace7b9ee5ee685a8abae7a016d361cb381adf24181b6fa49",
+      "purpose": "ALL_TAC preserves the input goal and theorem justification."
+    },
+    {
+      "first_line": 6243,
+      "last_line": 6275,
+      "text": "let (pp_print_goal:Format.formatter->goal->unit),\n    (pp_print_colored_goal:Format.formatter->goal->unit) =\n  let with_color (color_flag:bool) =\n    let string_of_int3 n =\n      if n < 10 then \"  \"^string_of_int n\n      else if n < 100 then \" \"^string_of_int n\n      else string_of_int n in\n    let print_hyp fmt n (s,th) =\n      pp_open_hbox fmt ();\n      Format.pp_print_string fmt (string_of_int3 n);\n      Format.pp_print_string fmt \" [\";\n      pp_open_hvbox fmt 0;\n      let old_max_boxes = pp_get_max_boxes fmt () in\n      (match !print_goal_hyp_max_boxes with\n      | None -> ()\n      | Some hb -> pp_set_max_boxes fmt hb);\n      (if color_flag then pp_print_colored_qterm else pp_print_qterm)\n        fmt (concl th);\n      pp_set_max_boxes fmt old_max_boxes;\n      pp_close_box fmt ();\n      Format.pp_print_string fmt \"]\";\n      (if not (s = \"\") then (Format.pp_print_string fmt (\" (\"^s^\")\")) else ());\n      pp_close_box fmt ();\n      Format.pp_print_newline fmt () in\n    let rec print_hyps fmt n asl =\n      if asl = [] then () else\n      (print_hyp fmt n (hd asl);\n      print_hyps fmt (n + 1) (tl asl)) in\n    fun fmt (asl,w) ->\n      Format.pp_print_newline fmt ();\n      if asl <> []\n      then (print_hyps fmt 0 (rev asl); Format.pp_print_newline fmt ())\n      else ();\n",
+      "sha256": "8191daa7734c80ece3b942b8b7b0717a3949324618bce2ca589dba17862d96fc",
+      "purpose": "The goal printer includes the existing hypotheses and conclusion."
+    },
+    {
+      "first_line": 6307,
+      "last_line": 6309,
+      "text": "let print_goal = pp_print_goal Format.std_formatter;;\nlet print_goalstack = pp_print_goalstack Format.std_formatter;;\nlet PRINT_GOAL_TAC: tactic = fun gl -> print_goal gl; ALL_TAC gl;;\n",
+      "sha256": "48a5696d2a223ca32818e3add9f8850ed29f6994e90baba1e958e6d3a5c94e16",
+      "purpose": "print_goal uses the standard formatter and PRINT_GOAL_TAC itself returns ALL_TAC."
+    },
+    {
+      "first_line": 6366,
+      "last_line": 6379,
+      "text": "let (TAC_PROOF : goal * tactic -> thm) =\n  fun (g,tac) ->\n    let gstate = mk_goalstate g in\n    let _,sgs,just = by tac gstate in\n    if sgs = [] then just null_inst []\n    else failwith \"TAC_PROOF: Unsolved goals\";;\n\nlet prove(t,tac) =\n  let th = TAC_PROOF(([],t),tac) in\n  let asl,t' = dest_thm th in\n  if asl <> [] then failwith \"prove: additional assumptions in result\"\n  else if t' = t then th else\n  try EQ_MP (ALPHA t' t) th\n  with Failure _ -> failwith \"prove: justification generated wrong theorem\";;\n",
+      "sha256": "97344dd8497c65acc0b80bdae8a86f49fead59a6624ad85f8de3f4cc99b58a5c",
+      "purpose": "TAC_PROOF rejects remaining goals and prove rejects additional assumptions or another conclusion."
+    }
+  ],
+  "scope": {
+    "only_changed_proof_body": "SOURCE_FORCE_STEP_GOOD",
+    "all_definitions_export_names_order_unchanged": true,
+    "old_tactics_are_unchanged": true,
+    "diagnostic_returns_ALL_TAC": true,
+    "no_axiom_or_assumption_introduced": true,
+    "residual_cannot_be_accepted_by_TAC_PROOF": true,
+    "new_possible_required_global": "Stdlib__Format; actual compiler descriptor must be reviewed before any initializer",
+    "no_proof_acceptance_claim": true
+  },
+  "diagnosis": {
+    "observed": "Initializer reached SOURCE_FORCE_STEP_GOOD, local search calls reported solved, then TAC_PROOF rejected unresolved goals. Target did not print the residual.",
+    "inference_only": "Because the local branch ends in ASM_MESON_TAC, a normally returned unresolved goal plausibly comes from one of the promise-branch ASM_REWRITE_TAC endings. This is not an observed branch identification.",
+    "next_check": "Print every actual remaining goal after the entire existing STEP_GOOD tactic; retain assumptions and conclusion, flush output, return the same goal. No broader search, changed premise, or limit increase."
+  },
+  "future_execution_requires_separate_review_and_slot": true
+}

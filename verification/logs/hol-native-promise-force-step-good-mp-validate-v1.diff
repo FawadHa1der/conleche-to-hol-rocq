@@ -1,0 +1,41 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-diagnostic-validate-v1.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-step-good-mp-validate-v1.py
+@@ -52,7 +52,7 @@
+  run=subprocess.run([sys.executable,str(ref(d['reviewer'])),'--output',str(out)],capture_output=True,text=True,timeout=180)
+  assert run.returncode==0,(run.stdout,run.stderr)
+  assert sha(out)==d['expected_report']['sha256'];parents=load(out)
+- assert parents['native_count']==15 and parents['linux_terminal_count']==48 and parents['force_executed_failure_count']==1
++ assert parents['native_count']==15 and parents['linux_terminal_count']==48 and parents['force_executed_failure_count']==2
+  assert any(e['identity']==sq['selected_parent_identity']and e['baseline_units']==433 for e in parents['native_parents'])
+  return parents
+ def source_actual(recipe,live=False):
+@@ -81,13 +81,16 @@
+  assert sq['selected_baseline_units']==oldsq['selected_baseline_units']and len(sq['selected_baseline_units'])==433
+  assert sq['available_globals']==oldsq['available_globals']and len(sq['available_globals'])==420
+  assert sq['forbidden_required_initialized_globals']==oldsq['forbidden_required_initialized_globals']and len(sq['forbidden_required_initialized_globals'])==13
+- diag=load(ref(plan['source_diagnostic_plan']));old=ref(diag['old_source']).read_text();source=ref(sq['source']).read_text()
+- assert diag['new_source']==sq['source']and old.count(diag['old_fragment'])==source.count(diag['new_fragment'])==1
+- assert old.replace(diag['old_fragment'],diag['new_fragment'])==source
++ repair=load(ref(plan['source_repair_plan']));old=ref(repair['original_source']).read_text();source=ref(sq['source']).read_text()
++ assert repair['new_source']==sq['source']and old.count(repair['old_body'])==source.count(repair['new_body'])==1
++ assert old.replace(repair['old_body'],repair['new_body'])==source
++ assert repair['unchanged_other_proof_bodies']==10 and repair['statement_count']==11 and repair['diagnostic_printing_absent']
++ target=ref(repair['diagnostic_target']).read_text();marker='[SOURCE FORCE STEP_GOOD RESIDUAL]'
++ assert target.count(marker)==2 and target[target.index(marker):target.index('[NATIVE PROMISE PROTOCOL FAIL]')]==repair['residual_text']
+  terms=re.findall(r'(?m)^let (SOURCE_\w+) = prove\s*\(\s*`([^`]*)`',source)
+  assert len(terms)==11 and [{'name':'Source_actual_promise_force.'+n,'text':t,'sha256':hashlib.sha256(t.encode()).hexdigest()}for n,t in terms]==plan['literal_conclusions']
+  assert not re.search(r'\b(new_axiom|mk_thm|CHEAT_TAC|Obj\.magic)\b',source)
+- assert 'print_goal g;'in diag['new_fragment']and 'ALL_TAC g'in diag['new_fragment']
++ assert 'print_goal'not in source and 'force_cache_guard'in repair['new_body']and 'force_phase_guard'in repair['new_body']
+  proto=load(ref(sq['protocol_source_receipt']))['new_source_outputs'][0];expected=dict(sb['expected_interface_crcs']);expected[proto['unit']]=proto['self_crc']
+  assert c['actual_source_receipt']==dict(path=plan['future_source_receipt'],sha256=None)
+  assert c['available_globals']==sorted(set(sq['available_globals'])|{'Source_actual_promise_force'})and c['parent_identity']==sq['selected_parent_identity']
+@@ -129,7 +132,7 @@
+  assert 'Stdlib__Format'in sq['available_globals']
+  for f in recipe['future_exclusive_paths']:assert not Path(f).exists(),('already used',f)
+  parents=boundary(recipe)if live else None
+- return dict(status='force_residual_source_controls_one_proof_static_passed_no_execution',pins=len(allpins),selected_crc_comparisons=count,selected_providers=selected,current15=parents,source_limits=SL,controls_limits=CL,proof_limits=PL,exact11_statements_and_other10_bodies_unchanged=True,diagnostic_cannot_discharge_remaining_goals=True,exact_three_axioms_and11_expected_conclusions=True,only_actual_receipt_hash_and_additive_pins_materialized=True,no_compiler_proof_fifo_signal_or_parent_action=True)
++ return dict(status='force_direct_MP_source_controls_one_proof_static_passed_no_execution',pins=len(allpins),selected_crc_comparisons=count,selected_providers=selected,current15=parents,source_limits=SL,controls_limits=CL,proof_limits=PL,exact11_statements_and_other10_bodies_unchanged=True,direct_kernel_MP_uses_actual_labelled_guards=True,exact_three_axioms_and11_expected_conclusions=True,only_actual_receipt_hash_and_additive_pins_materialized=True,no_compiler_proof_fifo_signal_or_parent_action=True)
+ def controls_actual(recipe,path,wrapper):
+  plan,c,p=inputs(recipe,actual=True);b=load(ref(c['base_proposal']));cp=load(path);w=load(wrapper);sq=load(ref(plan['source_proposal']));source=load(ref(plan['actual_source_receipt']))['new_source_outputs'][0];proto=load(ref(sq['protocol_source_receipt']))['new_source_outputs'][0]
+  assert w['helper_exit_code']==0 and w['helper_reaped']and w['remaining_helper_group']==[]and w['exception']is None and w['helper_group_readback_error']is None

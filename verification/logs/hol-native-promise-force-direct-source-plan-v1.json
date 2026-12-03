@@ -1,0 +1,130 @@
+{
+  "status": "source_only_force_step_and_return_trace_repairs_uncompiled",
+  "original_source": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_force.ml",
+    "sha256": "319df2a117b4c734065796620598ea3afff2ca0f2f6bf84af7a527d8802daf4a"
+  },
+  "new_source": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_force_direct.ml",
+    "sha256": "d07cbbbb6fc6103f193affc0b18db157893d7da6b5a7b325d945c84b4443a0ed"
+  },
+  "source_diff": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-direct-source-v1.diff",
+    "sha256": "33b06d7c2cecebdaa1cee872a35cfebfa869b651c3c66a2507274d3cd7ce7834"
+  },
+  "proof_body_changes": [
+    {
+      "name": "SOURCE_FORCE_STEP_GOOD",
+      "original_block": "let SOURCE_FORCE_STEP_GOOD = prove\n (`!n sync command s out.source_forceGood s /\\ source_forceStep n sync command s out ==>\n   source_forceGood out`,\n  REPEAT GEN_TAC THEN REWRITE_TAC[SOURCE_FORCE_STEP] THEN STRIP_TAC THEN\n  REPEAT(FIRST_X_ASSUM(DISJ_CASES_THEN STRIP_ASSUME_TAC)) THEN\n  ASM_REWRITE_TAC[SOURCE_FORCE_GOOD;SOURCE_FORCE_UPDATE;SOURCE_FORCE_PROMISES;\n   SOURCE_FORCE_OWNERS;SOURCE_FORCE_CACHE;SOURCE_FORCE_THREADS;SOURCE_PROMISE_REPLACE] THEN\n  REPEAT CONJ_TAC THEN REPEAT GEN_TAC THEN\n  REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[SOURCE_FORCE_VALUE_PHASE;distinctness \"option\";\n    injectivity \"option\";PAIR_EQ]) THEN\n  ASM_MESON_TAC[SOURCE_FORCE_GOOD;SOURCE_FORCE_VALUE_PHASE;SOURCE_PROMISE_STEP_GOOD;\n    SOURCE_FORCE_PROMISE_READ_STEP;distinctness \"option\"]);;",
+      "new_block": "let SOURCE_FORCE_STEP_GOOD = prove\n (`!n sync command s out.source_forceGood s /\\ source_forceStep n sync command s out ==>\n   source_forceGood out`,\n  REPEAT GEN_TAC THEN\n  DISCH_THEN(CONJUNCTS_THEN2 (LABEL_TAC \"force_before_good\") MP_TAC) THEN\n  REWRITE_TAC[SOURCE_FORCE_STEP] THEN\n  DISCH_THEN(DISJ_CASES_THEN2\n   (X_CHOOSE_THEN `pc:source_promise_command`\n    (X_CHOOSE_THEN `promises:source_promise_state` STRIP_ASSUME_TAC))\n   (LABEL_TAC \"force_local_step\")) THENL\n   [USE_THEN \"force_before_good\"\n     (STRIP_ASSUME_TAC o REWRITE_RULE[SOURCE_FORCE_GOOD]) THEN\n    MP_TAC(SPECL[`pc:source_promise_command`;`source_forcePromises s`;\n      `promises:source_promise_state`]SOURCE_PROMISE_STEP_GOOD) THEN\n    ANTS_TAC THENL\n     [ASM_REWRITE_TAC[];DISCH_THEN(ASSUME_TAC o CONJUNCT1)] THEN\n    ASM_REWRITE_TAC[SOURCE_FORCE_GOOD;SOURCE_FORCE_PROMISES;\n      SOURCE_FORCE_CACHE;SOURCE_FORCE_THREADS] THEN\n    CONJ_TAC THENL\n     [MAP_EVERY X_GEN_TAC[`k:num`;`value:source_promise_payload`] THEN\n      DISCH_TAC THEN\n      MATCH_MP_TAC(SPECL[`pc:source_promise_command`;`source_forcePromises s`;\n        `promises:source_promise_state`;`k:num`;`value:source_promise_payload`]\n        SOURCE_FORCE_PROMISE_READ_STEP) THEN ASM_REWRITE_TAC[] THEN\n      USE_THEN \"force_before_good\" (MP_TAC o\n       SPECL[`k:num`;`value:source_promise_payload`] o CONJUNCT1 o CONJUNCT2 o\n       REWRITE_RULE[SOURCE_FORCE_GOOD]) THEN ASM_REWRITE_TAC[];\n      MAP_EVERY X_GEN_TAC[`observer:num`;`k:num`;`value:source_promise_payload`] THEN\n      DISCH_TAC THEN\n      MATCH_MP_TAC(SPECL[`pc:source_promise_command`;`source_forcePromises s`;\n        `promises:source_promise_state`;`k:num`;`value:source_promise_payload`]\n        SOURCE_FORCE_PROMISE_READ_STEP) THEN ASM_REWRITE_TAC[] THEN\n      USE_THEN \"force_before_good\" (MP_TAC o\n       SPECL[`observer:num`;`k:num`;`value:source_promise_payload`] o\n       CONJUNCT2 o CONJUNCT2 o REWRITE_RULE[SOURCE_FORCE_GOOD]) THEN\n      ASM_REWRITE_TAC[]];\n    REMOVE_THEN \"force_before_good\"\n     (STRIP_ASSUME_TAC o REWRITE_RULE[SOURCE_FORCE_GOOD]) THEN\n    REMOVE_THEN \"force_local_step\" STRIP_ASSUME_TAC THEN\n    ASM_REWRITE_TAC[SOURCE_FORCE_GOOD;SOURCE_FORCE_UPDATE;SOURCE_FORCE_PROMISES;\n      SOURCE_FORCE_OWNERS;SOURCE_FORCE_CACHE;SOURCE_FORCE_THREADS;\n      SOURCE_PROMISE_REPLACE] THEN\n    REPEAT CONJ_TAC THEN REPEAT GEN_TAC THEN\n    REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[SOURCE_FORCE_VALUE_PHASE;\n      distinctness \"option\";injectivity \"option\";PAIR_EQ]) THEN\n    REPEAT STRIP_TAC THEN\n    ASM_MESON_TAC[SOURCE_FORCE_VALUE_PHASE;distinctness \"option\";\n      injectivity \"option\";PAIR_EQ]]);;"
+    },
+    {
+      "name": "SOURCE_FORCE_RETURN_TRACE",
+      "original_block": "let SOURCE_FORCE_RETURN_TRACE = prove\n (`!prefix n sync mid actor k value rest out.\n   source_forceRun n sync prefix source_forceInitial mid /\\ k<n /\\\n   source_forceRun n sync(CONS(SourceForceReturned actor k value)rest)mid out ==>\n   EL k(source_promiseSnapshot n(source_forcePromises out))=value`,\n  REWRITE_TAC[SOURCE_FORCE_RUN] THEN\n  MESON_TAC[SOURCE_FORCE_INITIAL_GOOD;SOURCE_FORCE_RUN_GOOD;SOURCE_FORCE_RETURN_FINAL]);;",
+      "new_block": "let SOURCE_FORCE_RETURN_TRACE = prove\n (`!prefix n sync mid actor k value rest out.\n   source_forceRun n sync prefix source_forceInitial mid /\\ k<n /\\\n   source_forceRun n sync(CONS(SourceForceReturned actor k value)rest)mid out ==>\n   EL k(source_promiseSnapshot n(source_forcePromises out))=value`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  MP_TAC(SPECL[`prefix:source_force_command list`;`n:num`;`sync:num->bool`;\n    `source_forceInitial`;`mid:source_force_state`]SOURCE_FORCE_RUN_GOOD) THEN\n  ANTS_TAC THENL\n   [ASM_REWRITE_TAC[SOURCE_FORCE_INITIAL_GOOD];\n    DISCH_THEN(ASSUME_TAC o CONJUNCT1)] THEN\n  UNDISCH_TAC\n   `source_forceRun n sync(CONS(SourceForceReturned actor k value)rest)mid out` THEN\n  REWRITE_TAC[SOURCE_FORCE_RUN] THEN\n  DISCH_THEN(X_CHOOSE_THEN `next:source_force_state` STRIP_ASSUME_TAC) THEN\n  MATCH_MP_TAC(SPECL[`n:num`;`sync:num->bool`;`mid:source_force_state`;\n    `next:source_force_state`;`out:source_force_state`;`actor:num`;`k:num`;\n    `value:source_promise_payload`;`rest:source_force_command list`]\n    SOURCE_FORCE_RETURN_FINAL) THEN ASM_REWRITE_TAC[]);;"
+    }
+  ],
+  "stage_labels": [
+    "SOURCE_FORCE_INITIAL_GOOD",
+    "SOURCE_FORCE_PROMISE_READ_STEP",
+    "SOURCE_FORCE_STEP_GOOD",
+    "SOURCE_FORCE_STEP_READ_STABLE",
+    "SOURCE_FORCE_RUN_GOOD",
+    "SOURCE_FORCE_RETURN_READ",
+    "SOURCE_FORCE_RETURN_FINAL",
+    "SOURCE_FORCE_RETURN_TRACE",
+    "SOURCE_FORCE_UNRESOLVED_NO_GET",
+    "SOURCE_FORCE_ABANDONED_GET",
+    "SOURCE_FORCE_RUN_APPEND"
+  ],
+  "all11_statements": [
+    {
+      "name": "SOURCE_FORCE_INITIAL_GOOD",
+      "sha256": "2f352f14b4424bf19a4be03cbd1f5876628491540c5db1026f2c2f2f16dc1b13"
+    },
+    {
+      "name": "SOURCE_FORCE_PROMISE_READ_STEP",
+      "sha256": "08366adca5033f1f9d933f26cec2c74963400fa93002a83d13bd1cab52d83fe8"
+    },
+    {
+      "name": "SOURCE_FORCE_STEP_GOOD",
+      "sha256": "e9e686e3556701a878d7a5f5dcb4cfc8f65f1170c79f2c2a4c739799abbb06e7"
+    },
+    {
+      "name": "SOURCE_FORCE_STEP_READ_STABLE",
+      "sha256": "69f78d0962f59b5d1ae364ad7f4334c5c9a1b70f6907708ef12d80076e02f9cf"
+    },
+    {
+      "name": "SOURCE_FORCE_RUN_GOOD",
+      "sha256": "9bb28e8b7e7e9c7922e1ea6bfa7a6f445454813eb51c5b232508f1cbde415eca"
+    },
+    {
+      "name": "SOURCE_FORCE_RETURN_READ",
+      "sha256": "bc6b4c899dba2050c1d89079c57e2f6020ed8605fa6c2fc9ee44cddf98083daa"
+    },
+    {
+      "name": "SOURCE_FORCE_RETURN_FINAL",
+      "sha256": "d995c78ca5d2f982fca36b85399b327b81e27af39e16b405d8b4087c4ecbe37c"
+    },
+    {
+      "name": "SOURCE_FORCE_RETURN_TRACE",
+      "sha256": "01d94c82c89e169ce1ea6a60b0ded8760b00d8eb639bf98c009a2d723d0052fb"
+    },
+    {
+      "name": "SOURCE_FORCE_UNRESOLVED_NO_GET",
+      "sha256": "22a558c629c9f3078c6d0e31011b92e288a06393d6e8439bf30d8b419df3d400"
+    },
+    {
+      "name": "SOURCE_FORCE_ABANDONED_GET",
+      "sha256": "5657badfb7cdd962b5f737906ff4e4d8bc424245ef602b6b77dc0001f4e66d87"
+    },
+    {
+      "name": "SOURCE_FORCE_RUN_APPEND",
+      "sha256": "6dc4b40f36bd26249a2e9c59c0921178095c825971cc8edc2e65afefc91bf287"
+    }
+  ],
+  "definitions_exports_order_and_other9_tactics_unchanged": true,
+  "stage_labels_are_diagnostic_only": true,
+  "retained_core": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-small-prefix-v1/interface-nodebug-v1/hol_fast_inlined.ml",
+    "sha256": "e35a0b8515039c5ad3787abf4f1c2a4998ddb2ecefd8614acd4c454ecdf6710e"
+  },
+  "core_tactic_excerpts": [
+    {
+      "marker": "let (REMOVE_THEN:",
+      "text": "let (REMOVE_THEN:string->thm_tactic->tactic) =\n  fun s ttac (asl,w) ->\n    let th = try assoc s asl with Failure _ ->\n             failwith(\"USE_TAC: didn't find assumption \"^s) in\n    let asl1,asl2 = chop_list(index s (map fst asl)) asl in\n    let asl' = asl1 @ tl asl2 in\n    ttac th (asl',w);;\n\n",
+      "start_line": 5765
+    },
+    {
+      "marker": "let STRIP_ASSUME_TAC =",
+      "text": "let STRIP_ASSUME_TAC =\n  let DISCARD_TAC th =\n    let tm = concl th in\n    fun (asl,w as g) ->\n       if exists (fun a -> aconv tm (concl(snd a))) asl then ALL_TAC g\n       else failwith \"DISCARD_TAC: not already present\" in\n  (REPEAT_TCL STRIP_THM_THEN)\n  (fun gth -> FIRST [CONTR_TAC gth; ACCEPT_TAC gth;\n                     DISCARD_TAC gth; ASSUME_TAC gth]);;\n\n",
+      "start_line": 6137
+    }
+  ],
+  "protocol_endpoint_report": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-endpoint-parser-review-v1.json",
+    "sha256": "c697c499b096bad3091290374a262ebb10a3e77ee89793e14556ccc535312eec"
+  },
+  "provider_parent": {
+    "pid": 36025,
+    "baseline_units": 433,
+    "root_endpoint_accepted_save_pending": true
+  },
+  "direct_imports": [
+    "Con_leche",
+    "Source_actual_promise_protocol"
+  ],
+  "proof_reasoning": [
+    "Split the single promise-step case from the finite eleven local force-instruction clauses.",
+    "Use the exact protocol STEP_GOOD once for the promise case, then transport the cached-value and phase-value reads using PROMISE_READ_STEP.",
+    "Remove the local disjunction and folded good labels before local-branch normalization; final local MESON sees only phase equations/option injectivity and already stripped branch facts, no step relation or recursive good definition.",
+    "RETURN_TRACE first obtains good at the prefix endpoint, destructs the actual Returned cons transition, then specializes RETURN_FINAL explicitly."
+  ],
+  "known_remaining_scope": [
+    "No native addresses/refcounts/ownership refinement.",
+    "TaskWait is an unresolved self-loop; no scheduler progress, wait_for/CV/pool or worker termination theorem.",
+    "The five recursive refinement premises in source_actual_promise_core_loop remain local induction obligations, not final callbacks.",
+    "Actual native task/IO to jointRun/pubControl and concrete pending callback execution remain unproved."
+  ],
+  "no_compile_proof_or_parent_action": true
+}

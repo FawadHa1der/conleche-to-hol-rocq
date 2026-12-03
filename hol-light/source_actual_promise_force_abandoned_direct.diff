@@ -1,0 +1,14 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_force_unresolved_direct.ml
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_force_abandoned_direct.ml
+@@ -221,7 +221,10 @@
+    source_forceStep n sync(SourceForceGet actor k([],[]))s
+     (source_forceUpdate s actor(SourceForceMark k([],[])))`,
+   REPEAT GEN_TAC THEN STRIP_TAC THEN REWRITE_TAC[SOURCE_FORCE_STEP] THEN
+-  ASM_MESON_TAC[SOURCE_PROMISE_READ]);;
++  DISJ2_TAC THEN DISJ2_TAC THEN DISJ2_TAC THEN DISJ2_TAC THEN DISJ1_TAC THEN
++  EXISTS_TAC `actor:num` THEN EXISTS_TAC `k:num` THEN
++  EXISTS_TAC `([],[]):source_promise_payload` THEN
++  ASM_REWRITE_TAC[SOURCE_PROMISE_READ]);;
+ let () = Printf.printf "[SOURCE FORCE STAGE] SOURCE_FORCE_RUN_APPEND\n%!";;
+ let SOURCE_FORCE_RUN_APPEND = prove
+  (`!xs ys n sync s out.source_forceRun n sync(APPEND xs ys)s out <=>

@@ -1,0 +1,11 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-prebuild-review-v1.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-prebuild-review-v2.py
+@@ -5,7 +5,7 @@
+ import argparse,ast,difflib,hashlib,json,re,stat,subprocess,sys,tempfile
+ R=Path(__file__).resolve().parents[3];L=R/'port/verification/logs'
+ def sha(p):
+- p=Path(p);assert stat.S_ISREG(p.lstat().st_mode)
++ p=Path(p).resolve(strict=True);assert stat.S_ISREG(p.lstat().st_mode)
+  return hashlib.sha256(p.read_bytes()).hexdigest()
+ def load(p):return json.loads(Path(p).read_text())
+ def ref(e):assert sha(e['path'])==e['sha256'];return Path(e['path'])

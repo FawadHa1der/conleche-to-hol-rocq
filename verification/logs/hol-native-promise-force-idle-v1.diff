@@ -1,0 +1,58 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-after-force-failure4-idle-v1.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-idle-v1.py
+@@ -114,12 +114,45 @@
+  assert fc['old_log_offset']==expected_force_offset and log[expected_force_offset:expected_force_offset+len(ftarget)]==ftarget
+  expected_force_offset+=len(ftarget)
+  force_failures.append(dict(plan_sha256=sha(F),checkpoint_sha256=f['checkpoint']['sha256'],wrapper_sha256=f['wrapper']['sha256'],failed_child=fc['child_identity'],helper_pid=fw['helper_pid'],child_exit_code=(None if deadline else 1),child_signal_OCaml=(-11 if deadline else None),deadline_cleanup=deadline,child_reaped_by_parent=True,helper_exit_code=1,helper_reaped=True,request_complete=True,request_bytes=644,old_log_offset=fc['old_log_offset'],target_log_sha256=fc['target_log_sha256'],new_parent_accepted=False,accepted_force_exports=0))
+-assert expected_force_offset==len(log),'unreviewed trailing force parent log data'
++# Authenticate the sole successful force append after all four preserved failures.
++FM=L/'hol-native-promise-force-endpoint-plan-v1.json';assert sha(FM)=='c4c0f5ae227fd7bf0b344a1d934a5a4e79672e57066160c03d470fa3dabd3229';fm=json.loads(regular_bytes(FM))
++fcp=loadref(fm['proof_checkpoint']);fq=loadref(fm['proof_proposal']);fp=loadref(fq['base_proposal']);fp.update(fq['overrides']);fp['limits']=fq['limits']
++assert fcp['status']=='native_promise_force_proof_ready_pending_independent_review'and fcp['new_parent_retained']and fcp['child_actual_exit_verified']and fcp['old_parent_never_signalled']
++assert fcp['proposal_sha256']==fm['proof_proposal']['sha256']and fcp['old_parent_identity']==new and fcp['new_parent_identity']==fm['expected_new_parent']
++assert fcp['guard_stop']is None and fcp['exception']is None and fcp['cleanup']==[]and fcp['closed_exports']==11 and fcp['source_axioms']==3
++assert fcp['limits']==fp['limits']==dict(seconds=180,group_rss_kib=1048576,host_free_kib=2097152,host_free_percent=20,prelaunch_free_kib=4194304)
++assert fcp['old_log_offset']==expected_force_offset
++ftarget=regular_bytes(fcp['target_log']);assert sha(fcp['target_log'])==fcp['target_log_sha256']and log[expected_force_offset:]==ftarget
++expected_force_offset+=len(ftarget);assert expected_force_offset==len(log),'unreviewed trailing force parent log data'
++ftext=ftarget.decode();fchild=fcp['child_identity'];fnew=fcp['new_parent_identity'];FN=Path(fp['new_session_directory'])
++assert fcp['acknowledged_identity']==fchild
++assert fcp['new_baseline_units']==fp['expected_baseline_units']and len(fcp['new_baseline_units'])==437
++assert sha(FN/'baseline-units.txt')==fcp['baseline_sha256']and(FN/'baseline-units.txt').read_text().splitlines()==fcp['new_baseline_units']
++assert (FN/'origin.txt').read_text().splitlines()==[str(fchild['pid']),str(fnew['pid']),str(fnew['pgid']),fp['nonce']]
++flog=regular_bytes(fcp['new_session_log']);assert len(flog)==fcp['new_session_log_bytes']==126 and hashlib.sha256(flog).hexdigest()==fcp['new_session_log_sha256']
++assert flog.decode()=='[NATIVE PROMISE FORCE BASELINE] units=437 nonce='+fp['nonce']+'\n[NATIVE PROMISE FORCE READY]\n'
++fnames=[x.split('.',1)[1]for x in fp['expected_exports']]
++assert len(fnames)==11 and re.findall(r'^\[SOURCE FORCE STAGE\] (\S+)$',ftext,re.M)==fnames
++assert re.findall(r'^\[SOURCE ACTUAL PROMISE FORCE VERIFIED\] (\S+)$',ftext,re.M)==fnames
++for marker in fp['required_fresh_log_markers']:assert ftext.count(marker)==1,marker
++for bad in fp['forbidden_markers']:assert bad not in ftext,bad
++fmks=['[NATIVE PROMISE FORCE ADMITTED] '+str(fchild['pid'])+' '+fp['nonce'],'[NATIVE PROMISE FORCE EXPORT AUDIT PASS] closed_exports=11 exactly_three_source_axioms=true','[NATIVE PROMISE FORCE SERVER STARTED] '+str(fnew['pid']),'[NATIVE PROMISE PROTOCOL PASS]','[NATIVE PROMISE PROTOCOL CHILD EXIT] 0','[NATIVE PROMISE PROTOCOL READY]']
++assert all(ftext.count(x)==1 for x in fmks)and [ftext.index(x)for x in fmks]==sorted(ftext.index(x)for x in fmks)
++assert ftext.endswith('[NATIVE PROMISE PROTOCOL CHILD EXIT] 0\n[NATIVE PROMISE PROTOCOL READY]\n')
++assert sha(fcp['export_ledger'])==fcp['export_ledger_sha256'];fledger=json.loads(regular_bytes(fcp['export_ledger']))
++fexports=re.findall(r'^\[NATIVE PROMISE FORCE EXPORT\] (\S+) ([0-9a-f]+)$',ftext,re.M)
++assert len(fexports)==11 and [x[0]for x in fexports]==[x['name']for x in fledger]==fp['expected_exports']
++for item,(name,value)in zip(fledger,fexports):
++ assert item['name']==name and item['hypotheses']==[]and item['encoding']=='native_export_term-v1'and item['conclusion_hex']==value
++ assert hashlib.sha256(bytes.fromhex(value)).hexdigest()==item['conclusion_sha256']
++assert ftext.index('[NATIVE PROMISE FORCE EXPORT] '+fp['expected_exports'][-1]+' ')<ftext.index(fmks[1])
++force_success=dict(checkpoint_sha256=fm['proof_checkpoint']['sha256'],new_parent=fnew,old_parent=new,child_identity=fchild,baseline_units=437,closed_exports=11,source_axioms=3,no_active_child=True,complete_success_suffix_sha256=fcp['target_log_sha256'],ledger_sha256=fcp['export_ledger_sha256'])
++
+ force_failure=force_failures[-1]
+ oldlog=(O/'session.log').read_bytes();assert oldlog[c['old_log_offset']:]==tail.encode()
+ raw=subprocess.check_output(['/bin/ps','-axo','pid=,ppid=,pgid=,rss=,state=,comm='],text=True,timeout=10)
+ rows=[dict(pid=int(s[0]),ppid=int(s[1]),pgid=int(s[2]),rss_kib=int(s[3]),state=s[4],command=s[5])for line in raw.splitlines()if len(s:=line.split(None,5))==6]
+-for ident,D in [(old,O),(new,N)]:
++for ident,D in [(old,O),(new,N),(fnew,FN)]:
+  pid=ident['pid'];assert (D/'server.pid').read_text()==str(pid)+'\n'and not(D/'active.pid').exists()and stat.S_ISFIFO((D/'queue').stat().st_mode)
+  group=[x for x in rows if x['pgid']==ident['pgid']];assert len(group)==1 and group[0]['pid']==pid and group[0]['state'].startswith('S'),group
+  assert not any(x['ppid']==pid for x in rows)
+@@ -132,4 +165,6 @@
+  assert not[x for x in rows if x['pgid']==ident['pgid']]
+  if any(x['pid']==ident['pid']for x in rows):assert subprocess.check_output(['/bin/ps','-p',str(ident['pid']),'-o','lstart='],text=True,timeout=10).strip()!=ident['start_lstart']
+  assert not[x for x in rows if x['pid']==failure['helper_pid']or x['pgid']==failure['helper_pid']]
+-print(json.dumps(dict(status='native_promise_protocol_exact_parents_idle_after_force_failure4_verified',force_failure=force_failure,force_failure_chain=force_failures,current36025_log_sha256=hashlib.sha256(log).hexdigest(),plan_sha256=sha(M),checkpoint_sha256=m['proof_checkpoint']['sha256'],new_parent=new,old_parent=old,baseline_units=433,closed_exports=21,source_axioms=3,no_active_child=True,complete_success_suffix_sha256=c['target_log_sha256'],no_unreviewed_trailing_log=True,read_only=True),sort_keys=True))
++assert not[x for x in rows if x['pgid']==fchild['pgid']]
++if any(x['pid']==fchild['pid']for x in rows):assert subprocess.check_output(['/bin/ps','-p',str(fchild['pid']),'-o','lstart='],text=True,timeout=10).strip()!=fchild['start_lstart']
++print(json.dumps(dict(status='native_promise_force11_exact_parents_idle_verified',force_success=force_success,force_failure=force_failure,force_failure_chain=force_failures,current36025_log_sha256=hashlib.sha256(log).hexdigest(),plan_sha256=sha(M),checkpoint_sha256=m['proof_checkpoint']['sha256'],new_parent=new,old_parent=old,baseline_units=433,closed_exports=21,source_axioms=3,no_active_child=True,complete_success_suffix_sha256=c['target_log_sha256'],no_unreviewed_trailing_log=True,read_only=True),sort_keys=True))

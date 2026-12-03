@@ -1,0 +1,31 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-unresolved-direct-run-v1.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-run-v1.py
+@@ -11,7 +11,7 @@
+  with Path(p).open('x')as f:json.dump(d,f,indent=2);f.write('\n')
+ def pin(p):return dict(path=str(p),sha256=sha(p))
+ ap=argparse.ArgumentParser();ap.add_argument('--recipe-sha256',required=True);ap.add_argument('--run-reviewed',action='store_true');args=ap.parse_args()
+-P=L/'hol-native-promise-force-unresolved-direct-recipe-v1.json';assert sha(P)==args.recipe_sha256;recipe=load(P)
++P=L/'hol-native-promise-force-abandoned-direct-recipe-v1.json';assert sha(P)==args.recipe_sha256;recipe=load(P)
+ assert sha(__file__)==recipe['orchestrator']['sha256']
+ V=Path(recipe['validator']['path']);assert sha(V)==recipe['validator']['sha256'];spec=importlib.util.spec_from_file_location('recipe_validator',V);v=importlib.util.module_from_spec(spec);spec.loader.exec_module(v)
+ assert args.run_reviewed,'execution requires explicit root-reviewed recipe grant'
+@@ -55,7 +55,7 @@
+      f=raw.parent/name
+      if f.exists():
+       assert stat.S_ISREG(f.lstat().st_mode)
+-      dest=L/('hol-native-promise-force-proof-attempt4-'+name)
++      dest=L/('hol-native-promise-force-proof-attempt5-'+name)
+       with dest.open('xb')as out:out.write(f.read_bytes())
+       result['archived_raw_files'].append(dict(path=str(dest),sha256=sha(dest),original=str(f)))
+   else:result['raw_checkpoint_absent']=True
+@@ -106,8 +106,8 @@
+  put(recipe['preproof_boundary'],dict(exit_code=boundary.returncode,stdout=boundary.stdout,stderr=boundary.stderr))
+  assert boundary.returncode==0,(boundary.stdout,boundary.stderr)
+  b=json.loads(boundary.stdout);assert b['baseline_units']==433 and b['source_axioms']==3 and b['native_count']==15 and b['linux_terminal_count']==48
+- assert b['preservation_report_sha256']=='068f91b4d2d960e825c60a2aa46f90d8a0b6f253d6ff35e128a6c855da34b3d0'
+- put(recipe['materialization_report'],dict(status='measured_source_controls_ABI_before_one_unresolved_direct_proof',source_receipt=pin(sr),controls_receipt=pin(cr),generated_proof_proposal=pin(recipe['future_proof_proposal']),controls_review=pin(recipe['controls_artifact_review']),proof_limits=actual['limits'],no_proof_run_yet=True))
++ assert b['preservation_report_sha256']=='ef41579fff4ec662fc76474fcc9faa887df50fb8c3d718c84d7f552d348468ff'
++ put(recipe['materialization_report'],dict(status='measured_source_controls_ABI_before_one_abandoned_direct_proof',source_receipt=pin(sr),controls_receipt=pin(cr),generated_proof_proposal=pin(recipe['future_proof_proposal']),controls_review=pin(recipe['controls_artifact_review']),proof_limits=actual['limits'],no_proof_run_yet=True))
+  pr,pw=run_helper(stages[2],[sys.executable,actual['runner'],'--proposal-sha256',sha(recipe['future_proof_proposal']),'--run-reviewed'])
+  result['stages'].append(dict(name='proof',receipt=pin(pr),wrapper=pin(pw)))
+  proof=load(pr);assert proof['status']=='native_promise_force_proof_ready_pending_independent_review'and proof['child_actual_exit_verified']and proof['new_parent_retained']and proof['closed_exports']==11 and proof['source_axioms']==3

@@ -1,0 +1,62 @@
+{
+  "status": "source_only_three_cache_retention_proofs_uncompiled_unexecuted",
+  "source": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_force_cache.ml",
+    "sha256": "9022140cd7e6ec05cbda72059aa3a40cf5495b2efd67e08663b34a04e842c06c"
+  },
+  "corrected_plan": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-cache-composition-plan-v2.json",
+    "sha256": "ea4e405a58cdef8c35fca7002fc9b6ba06f3998fe6504beb4f2b641f3b41929c"
+  },
+  "preserved_bad_plan": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-cache-composition-plan-v1.json",
+    "sha256": "bf03d5da261f3caef0e9547737f5643640db532468bbf02b624f214459c3afbd"
+  },
+  "statements": [
+    {
+      "name": "SOURCE_FORCE_STEP_CACHE_RETAINS",
+      "statement": "!n sync command s out k value.\n source_forceStep n sync command s out /\\ source_forceCache s k=SOME value ==>\n source_forceCache out k=SOME value",
+      "proof": "Eliminate each literal SOURCE_FORCE_STEP disjunct. All branches preserve cache except CacheStore. In CacheStore split k=storedKey: equal contradicts the required NONE premise and the old SOME; unequal unfolds source_promiseReplace. No GOOD or semantic cache premise is required.",
+      "statement_sha256": "65ce4dc8cdc6924ad8fc2b8c418d1ddb9e94c2249cf2d40dc2de5d167ee58eaa"
+    },
+    {
+      "name": "SOURCE_FORCE_RUN_CACHE_RETAINS",
+      "statement": "!commands n sync s out k value.\n source_forceRun n sync commands s out /\\ source_forceCache s k=SOME value ==>\n source_forceCache out k=SOME value",
+      "proof": "List induction on commands, explicitly retain the intermediate-state witness; compose STEP_CACHE_RETAINS with the IH. No search over the whole transition relation.",
+      "statement_sha256": "45ae818ad780189f621c5d43f1d3ba41be06a09651ca95e0055bced44029df1b"
+    },
+    {
+      "name": "SOURCE_FORCE_CACHE_TRACE_FINAL",
+      "statement": "!prefix n sync before k value rest final.\n source_forceRun n sync prefix source_forceInitial before /\\\n source_forceCache before k=SOME value /\\ k<n /\\\n source_forceRun n sync rest before final ==>\n source_forceCache final k=SOME value /\\\n EL k(source_promiseSnapshot n(source_forcePromises final))=value",
+      "proof": "Derive before/final GOOD from INITIAL_GOOD and RUN_GOOD. RUN_CACHE_RETAINS supplies final cache. Specialize the final GOOD cache conjunct and apply kernel MP to this actual cache equality; rewrite the snapshot at k<n. Preserves the complete pair payload, including abandonment empty payload.",
+      "statement_sha256": "22f708bb92179a3bdbca2f60b364100238f242ab3a63b32c67b58b76036047f7"
+    }
+  ],
+  "direct_providers": [
+    "Con_leche",
+    "Source_actual_promise_protocol",
+    "Source_actual_promise_force"
+  ],
+  "provider_status": "protocol accepted; force remains unaccepted after four initializer failures; current5th proof not launched after source-admission stop",
+  "definitions_added": 0,
+  "export_count": 3,
+  "no_semantic_callback_added": true,
+  "proof_methods": [
+    "A local functional replacement fact uses the actual NONE/SOME guard contradiction; literal force cases then preserve cache.",
+    "List induction explicitly retains the actual intermediate state and specializes the IH.",
+    "INITIAL_GOOD and RUN_GOOD derive final GOOD; kernel MP specializes its actual cache conjunct, then snapshot indexing."
+  ],
+  "remaining_boundaries": [
+    "No native scheduler realization, atomic ownership, wait_for/CV/pool accounting, or progress follows from source_forceRun.",
+    "The completed forceSlotRun premise is a local operational trace and still requires a native completion/control refinement.",
+    "Whole-result cache equality is not source_cachedOK. Input cache validity and actual worker-index provenance must be derived separately.",
+    "SOURCE_JOINT_CONTROL_FUELED still requires source_jointRun, matching source_pubControl and actual pending callback execution; none are native end-to-end conclusions yet.",
+    "No source draft, dependency count, or printed stage is counted as a checked theorem."
+  ],
+  "current_force_preservation": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-parent-preservation-after-force-failure4-parser-review-v1.json",
+    "sha256": "ef41579fff4ec662fc76474fcc9faa887df50fb8c3d718c84d7f552d348468ff"
+  },
+  "no_compiler_or_proof_run": true,
+  "no_existing_source_changed": true
+}

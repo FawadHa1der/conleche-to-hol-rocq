@@ -1,0 +1,51 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-controls-build-v3.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-512m-controls-build-v1.py
+@@ -9,13 +9,15 @@
+  return h.hexdigest()
+ ap=argparse.ArgumentParser();ap.add_argument('--proposal-sha256',required=True)
+ ap.add_argument('--build-reviewed',action='store_true');a=ap.parse_args()
+-proposal=L/'hol-native-promise-force-controls-build-proposal-v3.json'
++proposal=L/'hol-native-promise-force-512m-controls-build-proposal-v1.json'
+ assert sha(proposal)==a.proposal_sha256
+ # Additive reference to the reviewed v3 compiler/ABI/resource map; no weakening.
+ q=json.loads(proposal.read_text());assert sha(__file__)==q['builder_sha256']
+ base=Path(q['base_proposal']['path']);assert base==L/'hol-native-promise-protocol-controls-build-proposal-v3.json'
+ assert sha(base)==q['base_proposal']['sha256']=='968ac7cf54a7a99dbd39dc052a634c5245d180384476097092ee73eec78784d5'
+-d=json.loads(base.read_text());assert d['limits']==q['limits']and len(d['new_sources'])==len(q['controls'])==3
++d=json.loads(base.read_text());assert len(d['new_sources'])==len(q['controls'])==3
++assert d['limits']==dict(seconds_per_command=30,group_rss_kib=1048576,host_free_kib=2097152,host_free_percent=20,prelaunch_free_kib=3145728)
++assert q['limits']==dict(d['limits'],group_rss_kib=524288,prelaunch_free_kib=2621440);d['limits']=dict(q['limits'])
+ old_directory=d['build_directory'];old_receipt=json.loads(Path(d['actual_fresh_source_build']).read_text())
+ old_source_directory=str(Path(old_receipt['new_source_outputs'][0]['cmo']).parent)
+ assert sha(q['actual_source_receipt']['path'])==q['actual_source_receipt']['sha256']
+@@ -42,7 +44,7 @@
+  if path in d['pinned_files']:assert d['pinned_files'][path]==h,('pin override forbidden',path)
+  d['pinned_files'][path]=h
+ for item in items:assert d['pinned_files'][item['source']]==item['source_sha256']
+-assert d['limits']==dict(seconds_per_command=30,group_rss_kib=1048576,host_free_kib=2097152,host_free_percent=20,prelaunch_free_kib=3145728)
++assert d['limits']==dict(seconds_per_command=30,group_rss_kib=524288,host_free_kib=2097152,host_free_percent=20,prelaunch_free_kib=2621440)
+ for p,h in d['pinned_files'].items():assert sha(p)==h,('changed input',p)
+ 
+ # Explicit revised preservation gate: original61 is historical, not a current liveness claim.
+@@ -77,8 +79,8 @@
+     return [dict(pid=int(s[0]),ppid=int(s[1]),pgid=int(s[2]),rss_kib=int(s[3]),command=s[4])
+             for line in raw.splitlines() if len(s:=line.split(None,4))==5 and int(s[2])==pgid]
+ 
+-def preflight(minimum_free_kib=3145728):
+-    assert minimum_free_kib==3145728
++def preflight(minimum_free_kib=2621440):
++    assert minimum_free_kib==2621440
+     h=host();assert h['free_kib']>=minimum_free_kib and h['free_percent']>=20,h
+     assert group(os.getpgrp()),'monitor visibility absent'
+     return h
+@@ -107,8 +109,8 @@
+ def expired(signum,frame):raise TimeoutError('strict reviewed native command deadline')
+ signal.signal(signal.SIGTERM,interrupt);signal.signal(signal.SIGALRM,expired)
+ 
+-def run(label,cmd,seconds,cap=1048576,prelaunch=3145728):
+-    assert (seconds,cap,prelaunch)==(30,1048576,3145728)
++def run(label,cmd,seconds,cap=524288,prelaunch=2621440):
++    assert (seconds,cap,prelaunch)==(30,524288,2621440)
+     fresh=preflight(prelaunch);p=None;err=None;stop=None;peak=0;floor=fresh['free_kib'];pct=fresh['free_percent']
+     start=time.monotonic();log=B/(label+'.log');identity=None;cleanup=[]
+     signal.setitimer(signal.ITIMER_REAL,seconds)

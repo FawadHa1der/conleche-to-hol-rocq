@@ -1,0 +1,13 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-unresolved-direct-artifact-review-v1.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-artifact-review-v1.py
+@@ -8,8 +8,8 @@
+ def load(p):return json.loads(Path(p).read_text())
+ def ref(e):assert sha(e['path'])==e['sha256'];return Path(e['path'])
+ ap=argparse.ArgumentParser();ap.add_argument('--output',required=True);ap.add_argument('--live-readback',action='store_true');a=ap.parse_args();out=Path(a.output);assert not out.exists()
+-P=L/'hol-native-promise-force-build-proposal-v5.json';assert sha(P)=='3926e1e884b3b23ff214248d2dd59310b45750953fc625ab482c4c5b1daab0b3';q=load(P);b=load(ref(q['base_proposal']))
+-assert sha(q['builder'])==q['builder_sha256']=='6a2fe8eadb339927530e2666be68b57ada8fdd97ff49d2707df9b68543764862'
++P=L/'hol-native-promise-force-build-proposal-v6.json';assert sha(P)=='59dcd2020edd8b9e95c09ac939f61f25f8677227c5d13bc7f456794503b83d69';q=load(P);b=load(ref(q['base_proposal']))
++assert sha(q['builder'])==q['builder_sha256']=='eff922f81cab6dda6b90d666ac026d2e608a529454a3a42713a452382a18ea70'
+ pins=dict(b['pinned_files'])
+ for p,h in q['additional_pins'].items():
+  if p in pins:assert pins[p]==h

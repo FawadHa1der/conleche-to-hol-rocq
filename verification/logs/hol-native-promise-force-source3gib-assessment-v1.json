@@ -1,0 +1,79 @@
+{
+  "status": "cohort_specific_source_compile_admission_proposal_unlaunched",
+  "original_source_builder": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-build-v6.py",
+    "sha256": "eff922f81cab6dda6b90d666ac026d2e608a529454a3a42713a452382a18ea70"
+  },
+  "original_source_proposal": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-build-proposal-v6.json",
+    "sha256": "59dcd2020edd8b9e95c09ac939f61f25f8677227c5d13bc7f456794503b83d69"
+  },
+  "preserved_prelaunch_stop": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-source-prelaunch5-plan-v1.json",
+    "sha256": "fbe197ef2f6d067ef2fbdbab2423fcbaea9d4ca3fde3167f052997c800fcb32f"
+  },
+  "historical_samples": [
+    {
+      "attempt": 3,
+      "checkpoint": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-build-attempt3-checkpoint.json",
+        "sha256": "f9f9a2799ba448d8ca59b677fb1f667fa3229b0055297aab60c22f1dad94fbd6"
+      },
+      "wrapper": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-build-attempt3-wrapper.json",
+        "sha256": "aa6522a59f85fa78521d4ac993d2e1e57c4191dab5ecc92dc84af46e32a6f260"
+      },
+      "compiler_pid": 53706,
+      "seconds": 0.183,
+      "sampled_peak_group_rss_kib": 2640,
+      "minimum_actual_free_kib": 6496496,
+      "minimum_free_percent": 83,
+      "all_original_runtime_limits_preserved": true
+    },
+    {
+      "attempt": 4,
+      "checkpoint": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-build-attempt4-checkpoint.json",
+        "sha256": "f04905aef7d85e3d41c7a2b1ee2b4dcc6182559c4315c5f54936cdc719768d00"
+      },
+      "wrapper": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-build-attempt4-wrapper.json",
+        "sha256": "bc1cdb2fb5100461ea842b0ad1abc43161c4d104b6cec6a604a7d3e0315e20f4"
+      },
+      "compiler_pid": 65379,
+      "seconds": 0.181,
+      "sampled_peak_group_rss_kib": 2784,
+      "minimum_actual_free_kib": 6394848,
+      "minimum_free_percent": 83,
+      "all_original_runtime_limits_preserved": true
+    }
+  ],
+  "proposed_limits": {
+    "seconds_per_command": 30,
+    "group_rss_kib": 1048576,
+    "host_free_kib": 2097152,
+    "host_free_percent": 20,
+    "prelaunch_free_kib": 3145728
+  },
+  "arithmetic": {
+    "group_cap_kib": 1048576,
+    "live_reserve_kib": 2097152,
+    "admission_kib": 3145728
+  },
+  "justification": [
+    "This source compile produces OCaml objects only; it does not execute HOL theorem initializers. The exact command/compiler/providers/source are pinned.",
+    "The compiler uses a new process group; every sampled group member is summed, including inherited-group parser/compiler subprocesses. Missing monitor visibility fails closed.",
+    "A fresh actual-free sample occurs after parent/artifact reads and again immediately before Popen. 3GiB equals unchanged1GiB group cap plus unchanged2GiB live reserve.",
+    "Runtime sample threshold,20%floor,30sdeadline,0.1sloop,exact-groupSIGTERM/SIGKILL/finallyreap and ABI validation remain byte-identical.",
+    "Two closest prior same-module compilations completed in0.183/0.181s with sampled2640/2784KiB peaks. These short-run samples support a modest cohort but are not hard maxima."
+  ],
+  "limitations": [
+    "This is a sampled stop cap, not a kernel-enforced hard allocation limit; memory can change between samples or due to unrelated host processes.",
+    "The exact pinned compiler command is expected not to detach children into new sessions; no process monitor is broadened or weakened.",
+    "No control/proof admission changes, global defaults, Main/X64 policy changes, or safety guarantee against all host pressure is claimed.",
+    "Any later compile failure/resource stop remains terminal; no automatic retry or raised cap."
+  ],
+  "unchanged_control_admission_kib": 3145728,
+  "unchanged_proof_admission_kib": 4194304,
+  "no_execution": true
+}

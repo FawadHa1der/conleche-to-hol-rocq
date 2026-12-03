@@ -1,0 +1,79 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-controls-build-v12.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-controls-build-v1.py
+@@ -9,7 +9,7 @@
+  return h.hexdigest()
+ ap=argparse.ArgumentParser();ap.add_argument('--proposal-sha256',required=True)
+ ap.add_argument('--build-reviewed',action='store_true');a=ap.parse_args()
+-proposal=L/'hol-native-promise-protocol-controls-build-proposal-v12.json'
++proposal=L/'hol-native-promise-force-controls-build-proposal-v1.json'
+ assert sha(proposal)==a.proposal_sha256
+ # Additive reference to the reviewed v3 compiler/ABI/resource map; no weakening.
+ q=json.loads(proposal.read_text());assert sha(__file__)==q['builder_sha256']
+@@ -20,17 +20,24 @@
+ old_source_directory=str(Path(old_receipt['new_source_outputs'][0]['cmo']).parent)
+ assert sha(q['actual_source_receipt']['path'])==q['actual_source_receipt']['sha256']
+ source_receipt=json.loads(Path(q['actual_source_receipt']['path']).read_text());source=source_receipt['new_source_outputs'][0]
+-assert source_receipt['status']=='native_promise_protocol_source_built_not_executed'and source_receipt['kernel_or_session_not_executed']
++assert source_receipt['status']=='native_promise_force_source_built_not_executed'and source_receipt['kernel_or_session_not_executed']
+ source_directory=str(Path(source['cmo']).parent)
+ items=[]
+ for old,control in zip(d['new_sources'],q['controls']):
+- assert old['unit']==control['unit'];item=dict(old)
++ assert old['unit'].replace('promise_protocol','promise_force')==control['unit'];item=dict(old)
++ item['unit']=control['unit'];item['compiled_name']=old['compiled_name'].replace('promise_protocol','promise_force')
++ item['available_globals']=q['available_globals']
+  item['source']=control['source']['path'];item['source_sha256']=control['source']['sha256']
+- item['command']=[arg.replace(old_directory,q['build_directory']).replace(old_source_directory,source_directory)for arg in old['command']]
++ item['command']=[arg.replace(old_directory,q['build_directory']).replace(old_source_directory,source_directory).replace('native_promise_protocol_','native_promise_force_')for arg in old['command']]
++ item['command']=item['command'][:1]+['-I',q['accepted_protocol_directory']]+item['command'][1:]
++ assert item['command']==control['command']
+  items.append(item)
+ d['new_sources']=items;d['build_directory']=q['build_directory']
+ d['expected_interface_crcs'][source['unit']]=source['self_crc']
+ d['active_preservation']=q['active_preservation']
++d['parent_identity']=q['parent_identity']
++d['forbidden_required_initialized_globals']=q['forbidden_required_initialized_globals']
++d['expected_interface_crcs']['Source_actual_promise_protocol']=q['accepted_protocol_self_crc']
+ for path,h in q['additional_pins'].items():
+  if path in d['pinned_files']:assert d['pinned_files'][path]==h,('pin override forbidden',path)
+  d['pinned_files'][path]=h
+@@ -39,7 +46,7 @@
+ for p,h in d['pinned_files'].items():assert sha(p)==h,('changed input',p)
+ 
+ # Explicit revised preservation gate: original61 is historical, not a current liveness claim.
+-# This read-only checker authenticates exact14 native identities and preserves48 terminal records.
++# This read-only checker authenticates exact15 native identities and preserves48 terminal records.
+ preservation=d['active_preservation']
+ preservation_dir=Path(tempfile.mkdtemp(prefix=preservation['observation_prefix']))
+ preservation_output=preservation_dir/'readback.json'
+@@ -51,7 +58,7 @@
+ assert preservation_run.returncode==0,preservation_run.stdout
+ assert sha(preservation_output)==preservation['expected_report_sha256']
+ preservation_readback=json.loads(preservation_output.read_text())
+-assert preservation_readback['native_count']==14 and preservation_readback['linux_terminal_count']==48
++assert preservation_readback['native_count']==15 and preservation_readback['linux_terminal_count']==48
+ assert preservation_readback['linux_live_count_claimed']==0
+ assert any(x['identity']==d['parent_identity'] and x['baseline_units']==preservation['selected_baseline_units']
+            for x in preservation_readback['native_parents'])
+@@ -179,7 +186,7 @@
+     kernel_or_session_not_executed=True,old_foundation_proofs_not_recompiled=True,
+     linux_parents_untouched=True,commands=[],new_source_outputs=[],
+     preservation_readback=str(preservation_output),preservation_readback_sha256=sha(preservation_output),
+-    native_live_retained=14,linux_terminal_historical=48,linux_liveness_or_restoration_claim=False)
++    native_live_retained=15,linux_terminal_historical=48,linux_liveness_or_restoration_claim=False)
+ try:
+     expected=dict(d['expected_interface_crcs'])
+     for item in d['new_sources']:
+@@ -206,10 +213,10 @@
+             imports=imports,descriptor=desc))
+     for p,h in d['pinned_files'].items():assert sha(p)==h,('changed input',p)
+     for item in d['new_sources']:assert sha(B/item['compiled_name'])==item['source_sha256']
+-    report.update(status='native_promise_protocol_controls_built_not_executed',
++    report.update(status='native_promise_force_controls_built_not_executed',
+         artifacts={str(p):sha(p)for p in B.rglob('*')if p.is_file()})
+ except BaseException:report['exception']=traceback.format_exc()
+ out=B/'build-checkpoint.json'
+ with out.open('x')as f:json.dump(report,f,indent=2);f.write('\n')
+ print(json.dumps(dict(status=report['status'],checkpoint=str(out),sha256=sha(out))),flush=True)
+-raise SystemExit(0 if report['status']=='native_promise_protocol_controls_built_not_executed' else 1)
++raise SystemExit(0 if report['status']=='native_promise_force_controls_built_not_executed' else 1)

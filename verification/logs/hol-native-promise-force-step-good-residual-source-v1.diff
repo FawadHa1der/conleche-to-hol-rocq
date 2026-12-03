@@ -1,0 +1,16 @@
+--- source_actual_promise_force_direct.ml
++++ source_actual_promise_force_step_good_residual.ml
+@@ -138,7 +138,12 @@
+       distinctness "option";injectivity "option";PAIR_EQ]) THEN
+     REPEAT STRIP_TAC THEN
+     ASM_MESON_TAC[SOURCE_FORCE_VALUE_PHASE;distinctness "option";
+-      injectivity "option";PAIR_EQ]]);;
++      injectivity "option";PAIR_EQ]] THEN
++  (fun g ->
++    Printf.printf "[SOURCE FORCE STEP_GOOD RESIDUAL]\n%!";
++    print_goal g;
++    Format.pp_print_flush Format.std_formatter ();
++    ALL_TAC g));;
+ let () = Printf.printf "[SOURCE FORCE STAGE] SOURCE_FORCE_STEP_READ_STABLE\n%!";;
+ let SOURCE_FORCE_STEP_READ_STABLE = prove
+  (`!n sync command s out k value.source_forceGood s /\ source_forceStep n sync command s out /\

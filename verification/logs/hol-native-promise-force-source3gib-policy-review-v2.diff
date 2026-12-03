@@ -1,0 +1,11 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-source3gib-policy-review-v1.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-source3gib-policy-review-v2.py
+@@ -3,7 +3,7 @@
+ import argparse,hashlib,json,stat,difflib,subprocess,tempfile,sys,ast
+ R=Path(__file__).resolve().parents[3];L=R/'port/verification/logs'
+ def sha(p):
+- p=Path(p);assert stat.S_ISREG(p.lstat().st_mode);return hashlib.sha256(p.read_bytes()).hexdigest()
++ p=Path(p).resolve(strict=True);assert stat.S_ISREG(p.lstat().st_mode);return hashlib.sha256(p.read_bytes()).hexdigest()
+ def ref(e):assert sha(e['path'])==e['sha256'];return Path(e['path'])
+ def load(p):return json.loads(Path(p).read_text())
+ a=argparse.ArgumentParser();a.add_argument('--output',required=True);a.add_argument('--live-readback',action='store_true');args=a.parse_args();out=Path(args.output);assert not out.exists()

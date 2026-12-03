@@ -1,0 +1,44 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-unresolved-direct-validate-v1.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-validate-v1.py
+@@ -52,7 +52,7 @@
+  run=subprocess.run([sys.executable,str(ref(d['reviewer'])),'--output',str(out)],capture_output=True,text=True,timeout=180)
+  assert run.returncode==0,(run.stdout,run.stderr)
+  assert sha(out)==d['expected_report']['sha256'];parents=load(out)
+- assert parents['native_count']==15 and parents['linux_terminal_count']==48 and parents['force_executed_failure_count']==3
++ assert parents['native_count']==15 and parents['linux_terminal_count']==48 and parents['force_executed_failure_count']==4
+  assert any(e['identity']==sq['selected_parent_identity']and e['baseline_units']==433 for e in parents['native_parents'])
+  return parents
+ def source_actual(recipe,live=False):
+@@ -85,17 +85,17 @@
+  assert repair['new_source']==sq['source']and old.count(repair['old_body'])==source.count(repair['new_body'])==1
+  assert old.replace(repair['old_body'],repair['new_body'])==source
+  assert repair['unchanged_other_proof_bodies']==10 and repair['statement_count']==11 and repair['definitions_export_names_order_unchanged']
+- core=ref(repair['retained_core']).read_text().splitlines()
+- for excerpt in repair['retained_core_excerpts']:
+-  text='\n'.join(core[excerpt['start']-1:excerpt['end']])+'\n'
+-  assert text==excerpt['text']and hashlib.sha256(text.encode()).hexdigest()==excerpt['sha256']
+  ref(repair['accepted_read_provider'])
+- assert 'SOURCE_PROMISE_READ_RESOLVED'in repair['new_body']and repair['new_body'].count('DISCH_THEN SUBST_ALL_TAC')==3
++ target=ref(repair['prior_target']).read_text();checkpoint=load(ref(repair['prior_checkpoint']))
++ assert checkpoint['guard_stop']is None and checkpoint['cleanup']==[]and checkpoint['elapsed_seconds']<180
++ assert 'Source_actual_promise_force.SOURCE_FORCE_ABANDONED_GET'in target and 'solve_goal: Too deep'in target
++ assert repair['new_body'].count('DISJ2_TAC')==4 and repair['new_body'].count('DISJ1_TAC')==1 and repair['new_body'].count('EXISTS_TAC')==3
++ assert 'EXISTS_TAC `([],[]):source_promise_payload`'in repair['new_body']and 'ASM_REWRITE_TAC[SOURCE_PROMISE_READ]'in repair['new_body']
+  assert not re.search(r'\b(ASM_MESON_TAC|MESON_TAC|METIS_TAC)\b',repair['new_body'])
+  terms=re.findall(r'(?m)^let (SOURCE_\w+) = prove\s*\(\s*`([^`]*)`',source)
+  assert len(terms)==11 and [{'name':'Source_actual_promise_force.'+n,'text':t,'sha256':hashlib.sha256(t.encode()).hexdigest()}for n,t in terms]==plan['literal_conclusions']
+  assert not re.search(r'\b(new_axiom|mk_thm|CHEAT_TAC|Obj\.magic)\b',source)
+- assert 'print_goal'not in source and 'SOURCE_PROMISE_READ_RESOLVED'in repair['new_body']
++ assert 'print_goal'not in source and 'ASM_REWRITE_TAC[SOURCE_PROMISE_READ]'in repair['new_body']
+  proto=load(ref(sq['protocol_source_receipt']))['new_source_outputs'][0];expected=dict(sb['expected_interface_crcs']);expected[proto['unit']]=proto['self_crc']
+  assert c['actual_source_receipt']==dict(path=plan['future_source_receipt'],sha256=None)
+  assert c['available_globals']==sorted(set(sq['available_globals'])|{'Source_actual_promise_force'})and c['parent_identity']==sq['selected_parent_identity']
+@@ -137,7 +137,7 @@
+  assert 'Stdlib__Format'in sq['available_globals']
+  for f in recipe['future_exclusive_paths']:assert not Path(f).exists(),('already used',f)
+  parents=boundary(recipe)if live else None
+- return dict(status='force_unresolved_direct_source_controls_one_proof_static_passed_no_execution',pins=len(allpins),selected_crc_comparisons=count,selected_providers=selected,current15=parents,source_limits=SL,controls_limits=CL,proof_limits=PL,exact11_statements_and_other10_bodies_unchanged=True,direct_constructor_equalities_and_resolved_read_contradiction=True,exact_three_axioms_and11_expected_conclusions=True,only_actual_receipt_hash_and_additive_pins_materialized=True,no_compiler_proof_fifo_signal_or_parent_action=True)
++ return dict(status='force_abandoned_direct_source_controls_one_proof_static_passed_no_execution',pins=len(allpins),selected_crc_comparisons=count,selected_providers=selected,current15=parents,source_limits=SL,controls_limits=CL,proof_limits=PL,exact11_statements_and_other10_bodies_unchanged=True,direct_Get_constructor_witnesses_and_abandoned_read=True,exact_three_axioms_and11_expected_conclusions=True,only_actual_receipt_hash_and_additive_pins_materialized=True,no_compiler_proof_fifo_signal_or_parent_action=True)
+ def controls_actual(recipe,path,wrapper):
+  plan,c,p=inputs(recipe,actual=True);b=load(ref(c['base_proposal']));cp=load(path);w=load(wrapper);sq=load(ref(plan['source_proposal']));source=load(ref(plan['actual_source_receipt']))['new_source_outputs'][0];proto=load(ref(sq['protocol_source_receipt']))['new_source_outputs'][0]
+  assert w['helper_exit_code']==0 and w['helper_reaped']and w['remaining_helper_group']==[]and w['exception']is None and w['helper_group_readback_error']is None

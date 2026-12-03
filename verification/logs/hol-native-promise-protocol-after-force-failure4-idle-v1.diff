@@ -1,0 +1,19 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-after-force-failure3-idle-v1.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-after-force-failure4-idle-v1.py
+@@ -45,8 +45,8 @@
+ # Preserve the accepted birth bytes and authenticate the one completed failed append.
+ def regular_bytes(path):
+  path=Path(path);assert stat.S_ISREG(path.lstat().st_mode),path;return path.read_bytes()
+-Chain=L/'hol-native-parent-preservation-after-force-failure3-plan-v1.json';assert sha(Chain)=='a8d5e657d5d93a54a6a934f4eb456a3305492b4f16348ec13bdd26dcc33e8512';chain=json.loads(regular_bytes(Chain))
+-assert len(chain['failure_plans'])==chain['force_failure_count']==3
++Chain=L/'hol-native-parent-preservation-after-force-failure4-plan-v1.json';assert sha(Chain)=='6cd8e0ecc596e22f72687a2412564738e0b41d1cfff1894eea2db3d76cd01a71';chain=json.loads(regular_bytes(Chain))
++assert len(chain['failure_plans'])==chain['force_failure_count']==4
+ for entry in chain['prior_boundary_evidence']:assert hashlib.sha256(regular_bytes(entry['path'])).hexdigest()==entry['sha256']
+ log=regular_bytes(c['new_session_log']);birth=log[:c['new_session_log_bytes']]
+ assert hashlib.sha256(birth).hexdigest()==c['new_session_log_sha256']
+@@ -132,4 +132,4 @@
+  assert not[x for x in rows if x['pgid']==ident['pgid']]
+  if any(x['pid']==ident['pid']for x in rows):assert subprocess.check_output(['/bin/ps','-p',str(ident['pid']),'-o','lstart='],text=True,timeout=10).strip()!=ident['start_lstart']
+  assert not[x for x in rows if x['pid']==failure['helper_pid']or x['pgid']==failure['helper_pid']]
+-print(json.dumps(dict(status='native_promise_protocol_exact_parents_idle_after_force_failure3_verified',force_failure=force_failure,force_failure_chain=force_failures,current36025_log_sha256=hashlib.sha256(log).hexdigest(),plan_sha256=sha(M),checkpoint_sha256=m['proof_checkpoint']['sha256'],new_parent=new,old_parent=old,baseline_units=433,closed_exports=21,source_axioms=3,no_active_child=True,complete_success_suffix_sha256=c['target_log_sha256'],no_unreviewed_trailing_log=True,read_only=True),sort_keys=True))
++print(json.dumps(dict(status='native_promise_protocol_exact_parents_idle_after_force_failure4_verified',force_failure=force_failure,force_failure_chain=force_failures,current36025_log_sha256=hashlib.sha256(log).hexdigest(),plan_sha256=sha(M),checkpoint_sha256=m['proof_checkpoint']['sha256'],new_parent=new,old_parent=old,baseline_units=433,closed_exports=21,source_axioms=3,no_active_child=True,complete_success_suffix_sha256=c['target_log_sha256'],no_unreviewed_trailing_log=True,read_only=True),sort_keys=True))

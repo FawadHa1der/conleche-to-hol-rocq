@@ -1,0 +1,22 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-residual-artifact-review-v2.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-step-good-mp-artifact-review-v1.py
+@@ -8,8 +8,8 @@
+ def load(p):return json.loads(Path(p).read_text())
+ def ref(e):assert sha(e['path'])==e['sha256'];return Path(e['path'])
+ ap=argparse.ArgumentParser();ap.add_argument('--output',required=True);ap.add_argument('--live-readback',action='store_true');a=ap.parse_args();out=Path(a.output);assert not out.exists()
+-P=L/'hol-native-promise-force-build-proposal-v3.json';assert sha(P)=='2a12d8424bf95499d22918af7b7a7c82b9e005f0c03de7093c0cb1aba587be9a';q=load(P);b=load(ref(q['base_proposal']))
+-assert sha(q['builder'])==q['builder_sha256']=='250f71b06d73ec1731f47d54f53989888e3126890ec5c9fc1c3e8ec192a8cb73'
++P=L/'hol-native-promise-force-build-proposal-v4.json';assert sha(P)=='eb195fbb851c86832204a8e7d11c930ff94a69e447de36839f2fc407914b6043';q=load(P);b=load(ref(q['base_proposal']))
++assert sha(q['builder'])==q['builder_sha256']=='c05d399a303d7a2c6fcc4553291af301dc6638b5ad178299176f3f5014899381'
+ pins=dict(b['pinned_files'])
+ for p,h in q['additional_pins'].items():
+  if p in pins:assert pins[p]==h
+@@ -38,7 +38,7 @@
+ v=L/'hol-native-promise-protocol-call-complete-recipe-validate-v1.py';assert sha(v)=='c64aba94f5917cc000de69aaf00eeaccab59b891473e3efb0f4336d4ed38eede'
+ sp=importlib.util.spec_from_file_location('accepted_read_only_abi',v);mod=importlib.util.module_from_spec(sp);sp.loader.exec_module(mod)
+ count,details=mod.objects_validate(b,[o],expected,set(q['forbidden_required_initialized_globals']))
+-required=o['descriptor']['required_initializers'];assert required==o['descriptor']['relocation_get_compunits']==['Hol_fast','Source_actual_promise_protocol','Stdlib','Stdlib__Format','Stdlib__List','Stdlib__Printf']
++required=o['descriptor']['required_initializers'];assert required==o['descriptor']['relocation_get_compunits']==['Hol_fast','Source_actual_promise_protocol','Stdlib','Stdlib__List','Stdlib__Printf']
+ assert set(required)<=set(q['available_globals'])and o['unit']not in q['selected_baseline_units']
+ assert o['imports'][proto['unit']]==proto['self_crc']and len(q['selected_baseline_units'])==433
+ parents=None

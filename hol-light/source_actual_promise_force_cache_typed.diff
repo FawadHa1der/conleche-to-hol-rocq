@@ -1,0 +1,11 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_force_cache.ml
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_force_cache_typed.ml
+@@ -16,7 +16,7 @@
+    (LABEL_TAC "force_cache_insert_keeps") THENL
+    [REPEAT GEN_TAC THEN STRIP_TAC THEN
+     ASM_CASES_TAC `k=stored:num` THENL
+-     [UNDISCH_TAC `cache k=SOME(value:source_promise_payload)` THEN
++     [UNDISCH_TAC `(cache:num->source_promise_payload option) k=SOME value` THEN
+       ASM_REWRITE_TAC[distinctness "option"];
+       ASM_REWRITE_TAC[SOURCE_PROMISE_REPLACE]];
+     ALL_TAC] THEN

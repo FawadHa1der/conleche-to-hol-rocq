@@ -1,0 +1,24 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-step-good-mp-artifact-review-v1.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-512m-artifact-review-v1.py
+@@ -8,8 +8,8 @@
+ def load(p):return json.loads(Path(p).read_text())
+ def ref(e):assert sha(e['path'])==e['sha256'];return Path(e['path'])
+ ap=argparse.ArgumentParser();ap.add_argument('--output',required=True);ap.add_argument('--live-readback',action='store_true');a=ap.parse_args();out=Path(a.output);assert not out.exists()
+-P=L/'hol-native-promise-force-build-proposal-v4.json';assert sha(P)=='eb195fbb851c86832204a8e7d11c930ff94a69e447de36839f2fc407914b6043';q=load(P);b=load(ref(q['base_proposal']))
+-assert sha(q['builder'])==q['builder_sha256']=='c05d399a303d7a2c6fcc4553291af301dc6638b5ad178299176f3f5014899381'
++P=L/'hol-native-promise-force-512m-build-proposal-v1.json';assert sha(P)=='fcb8c94166110a0b705c4ae9abae65efba54dc0685f8ddfda013fedc87766af9';q=load(P);b=load(ref(q['base_proposal']))
++assert sha(q['builder'])==q['builder_sha256']=='238f283908de1bed06580edeeac7184618d83a9dc654b202ad4a21863a5ad804'
+ pins=dict(b['pinned_files'])
+ for p,h in q['additional_pins'].items():
+  if p in pins:assert pins[p]==h
+@@ -28,8 +28,8 @@
+ assert len(cp['commands'])==len(cp['new_source_outputs'])==1
+ c=cp['commands'][0];assert c['command']==q['command']and c['passed']and c['exit_code']==0
+ assert c['remaining_group']==c['cleanup']==[]and c['guard_stop']is None and c['exception']is None
+-assert c['prelaunch_free_floor_kib']==6291456 and c['deadline_seconds']==30 and c['group_rss_cap_kib']==1048576
+-assert c['minimum_free_kib']>=2097152 and c['minimum_free_percent']>=20 and c['seconds']<=30 and c['peak_group_rss_kib']<=1048576
++assert c['prelaunch_free_floor_kib']==2621440 and c['deadline_seconds']==30 and c['group_rss_cap_kib']==524288
++assert c['minimum_free_kib']>=2097152 and c['minimum_free_percent']>=20 and c['seconds']<=30 and c['peak_group_rss_kib']<=524288
+ assert sha(c['log'])==c['log_sha256']
+ o=cp['new_source_outputs'][0];assert o['unit']=='Source_actual_promise_force'and dict(path=o['source'],sha256=o['source_sha256'])==q['source']
+ assert len(o['self_crc'])==32 # Self/import CRCs are measured and mutually validated below.

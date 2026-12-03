@@ -1,0 +1,18 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-admission-v4.ml
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-admission-v5.ml
+@@ -28,10 +28,10 @@
+      independently authenticate actual PGID=PID before acknowledgment. *)
+   let expected_pgid = pid in
+   if ppid <> 36025 then failwith "NATIVE ADMISSION: wrong parent";
+-  native_session_write_lines "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/promise-force-request-v4/child-identity.txt"
+-    [string_of_int pid; string_of_int ppid; "expected_pgid=" ^ string_of_int expected_pgid; "1ac34814ff0bcf8d963249ce8d61d6c9af65fd799d785715"];
+-  let input = open_in "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/promise-force-request-v4/ack" in
++  native_session_write_lines "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/promise-force-request-v5/child-identity.txt"
++    [string_of_int pid; string_of_int ppid; "expected_pgid=" ^ string_of_int expected_pgid; "480e69d96be5f3fe5110a9586a80484e4b2e65935d1d0e72"];
++  let input = open_in "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/promise-force-request-v5/ack" in
+   let ack = Fun.protect ~finally:(fun () -> close_in_noerr input) (fun () -> input_line input) in
+-  if ack <> "1ac34814ff0bcf8d963249ce8d61d6c9af65fd799d785715" ^ ":" ^ string_of_int pid then failwith "NATIVE ADMISSION: bad acknowledgment";
++  if ack <> "480e69d96be5f3fe5110a9586a80484e4b2e65935d1d0e72" ^ ":" ^ string_of_int pid then failwith "NATIVE ADMISSION: bad acknowledgment";
+   native_session_check_closed_state ();
+-  Printf.printf "[NATIVE PROMISE FORCE ADMITTED] %d %s\n%!" pid "1ac34814ff0bcf8d963249ce8d61d6c9af65fd799d785715"
++  Printf.printf "[NATIVE PROMISE FORCE ADMITTED] %d %s\n%!" pid "480e69d96be5f3fe5110a9586a80484e4b2e65935d1d0e72"

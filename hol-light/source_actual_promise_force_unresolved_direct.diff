@@ -1,0 +1,22 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_force_step_good_mp.ml
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_force_unresolved_direct.ml
+@@ -203,8 +203,17 @@
+ let SOURCE_FORCE_UNRESOLVED_NO_GET = prove
+  (`!n sync s out actor k value.source_promiseCells(source_forcePromises s)k=NONE ==>
+    ~source_forceStep n sync(SourceForceGet actor k value)s out`,
+-  REWRITE_TAC[SOURCE_FORCE_STEP;distinctness "source_force_command";injectivity "source_force_command";
+-    SOURCE_PROMISE_READ] THEN MESON_TAC[distinctness "option"]);;
++  REPEAT GEN_TAC THEN DISCH_TAC THEN
++  REWRITE_TAC[SOURCE_FORCE_STEP;distinctness "source_force_command";
++    injectivity "source_force_command"] THEN
++  DISCH_THEN(X_CHOOSE_THEN `a:num`
++   (X_CHOOSE_THEN `j:num`
++    (X_CHOOSE_THEN `v:source_promise_payload` STRIP_ASSUME_TAC))) THEN
++  UNDISCH_TAC `actor=a:num` THEN DISCH_THEN SUBST_ALL_TAC THEN
++  UNDISCH_TAC `k=j:num` THEN DISCH_THEN SUBST_ALL_TAC THEN
++  UNDISCH_TAC `value=v:source_promise_payload` THEN DISCH_THEN SUBST_ALL_TAC THEN
++  UNDISCH_TAC `source_promiseRead(source_forcePromises s)j=SOME v` THEN
++  ASM_REWRITE_TAC[SOURCE_PROMISE_READ_RESOLVED;distinctness "option"]);;
+ let () = Printf.printf "[SOURCE FORCE STAGE] SOURCE_FORCE_ABANDONED_GET\n%!";;
+ let SOURCE_FORCE_ABANDONED_GET = prove
+  (`!n sync s actor k.source_forceThreads s actor=SourceForceOwnerWait k /\

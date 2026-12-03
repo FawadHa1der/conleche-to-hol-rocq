@@ -1,0 +1,126 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-after-force-failure1-idle-v1.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-after-force-failure2-idle-v1.py
+@@ -45,54 +45,65 @@
+ # Preserve the accepted birth bytes and authenticate the one completed failed append.
+ def regular_bytes(path):
+  path=Path(path);assert stat.S_ISREG(path.lstat().st_mode),path;return path.read_bytes()
+-F=L/'hol-native-parent-preservation-after-force-failure1-plan-v1.json'
+-assert sha(F)=='034a20fa1004e7110add3a024383b3c3180f6e7220f7f9cd8fad1338ade3edfb';f=json.loads(regular_bytes(F))
+-for entry in f['evidence']+[f['prior15_manifest'],f['prior15_reviewer'],f['prior_protocol_idle'],f['accepted_protocol_endpoint'],f['failed_proposal']]:
+- assert hashlib.sha256(regular_bytes(entry['path'])).hexdigest()==entry['sha256']
+-fc=loadref(f['checkpoint']);fw=loadref(f['wrapper']);fq=loadref(f['failed_proposal']);fp=loadref(fq['base_proposal']);fp.update(fq['overrides']);fp['limits']=fq['limits']
+-assert sha(fq['runner'])==fq['runner_sha256']
+-failedpins=dict(fp['pinned_files'])
+-for path,h in fq['additional_pins'].items():
+- if path in failedpins:assert failedpins[path]==h
+- failedpins[path]=h
+-for path,h in failedpins.items():assert sha(path)==h,('changed failed force input',path)
+-assert fc['proposal_sha256']==f['failed_proposal']['sha256']and fc['old_parent_identity']==new==f['old_parent']==fp['old_parent_identity']
+-assert fc['status']=='native_promise_force_proof_failed_or_guarded'and fc['guard_stop']is None and fc['cleanup']==[]and fc['discovery_errors']==[]
+-assert fc['old_parent_never_signalled']and not fc['new_parent_retained']and not fc['old_active_file_exists']and fc['remaining_authenticated_new_processes']==[]
+-assert fc['request_sent']and fc['child_acknowledged']and fc['child_identity']==fc['acknowledged_identity']==f['failed_child']
+-assert fc['new_groups']=={str(fc['child_identity']['pgid']):fc['child_identity']}
+-assert fc['limits']==fp['limits']==f['limits']==dict(seconds=180,group_rss_kib=1048576,host_free_kib=2097152,host_free_percent=20,prelaunch_free_kib=4194304)
+-assert 0<fc['elapsed_seconds']<180 and fc['peak_new_groups_rss_kib']<1048576 and fc['minimum_actual_free_kib']>=2097152 and fc['minimum_pressure_free_percent']>=20
+-assert fw['status']=='single_recipe_helper_terminal'and fw['stage']=='proof'and fw['helper_exit_code']==1 and fw['helper_reaped']and fw['remaining_helper_group']==[]
+-assert fw['helper_group_readback_error']is None and fw['exception']is None and not fw['stop_forwarded_to_exact_helper']and not fw['automatic_retry_performed']and not fw['acceptance_promotion_performed']
+-assert fw['raw_checkpoint_sha256']==fw['durable_checkpoint_sha256']==f['checkpoint']['sha256']
+-assert hashlib.sha256(regular_bytes(fw['raw_checkpoint'])).hexdigest()==f['checkpoint']['sha256']
+-assert hashlib.sha256(regular_bytes(fw['stdoutstderr'])).hexdigest()==fw['stdoutstderr_sha256']
+-for entry in fw['archived_raw_files']:
+- assert regular_bytes(entry['original'])==regular_bytes(entry['path'])and sha(entry['path'])==entry['sha256']
+-state=fc['request_write_state'];assert state['offset']==fc['request_bytes']==fp['request_bytes']==644 and not state['events']and fc['pipe_buf']==512
+-position=0
+-for call in state['calls']:
+- assert call['offset']==position and 0<call['count']<=call['requested']<=fc['pipe_buf'];position+=call['count']
+-assert position==644
+-Q=Path(fp['request_directory']);D=Path(fp['new_session_directory'])
+-request=regular_bytes(Q/'request.txt');assert request==('\t'.join(fp['load_objects'])+'\n').encode()
+-assert hashlib.sha256(request).hexdigest()==fc['request_sha256']==fp['request_sha256']
+-ftarget=regular_bytes(fc['target_log']);assert hashlib.sha256(ftarget).hexdigest()==fc['target_log_sha256']==f['target_log']['sha256']
+-assert ftarget==regular_bytes(f['target_log']['path']);ftext=ftarget.decode()
+-markers=['[NATIVE PROMISE FORCE ADMITTED] '+str(fc['child_identity']['pid'])+' '+fp['nonce'],'[NATIVE PROMISE PROTOCOL FAIL]','[NATIVE PROMISE PROTOCOL CHILD EXIT] 1','[NATIVE PROMISE PROTOCOL READY]']
+-assert all(ftext.count(v)==1 for v in markers)and [ftext.index(v)for v in markers]==sorted(ftext.index(v)for v in markers)
+-assert f['expected_failure']in ftext and f['expected_binding']in ftext and ftext.endswith(markers[-2]+'\n'+markers[-1]+'\n')
+-assert re.findall(r'^\[SOURCE FORCE STAGE\] (\S+)$',ftext,re.M)==f['expected_stage_labels']
+-for absent in ['[SOURCE ACTUAL PROMISE FORCE VERIFIED]','[NATIVE PROMISE FORCE EXPORT]','[NATIVE PROMISE FORCE EXPORT AUDIT PASS]','[NATIVE PROMISE FORCE SERVER STARTED]','[NATIVE PROMISE PROTOCOL PASS]']:
+- assert absent not in ftext
+-assert D.is_dir()and not list(D.iterdir())and not(N/'active.pid').exists()
+-result=loadref(f['recipe_result']);assert result['status']=='recipe_stopped_no_retry'and not result['automatic_retry_performed']and not result['acceptance_promotion_performed']
++Chain=L/'hol-native-parent-preservation-after-force-failure2-plan-v1.json';assert sha(Chain)=='bd4a8c56c53cae3e44ab5523ba743c663027e7f5e0a56a4b4e4198cd9235bc87';chain=json.loads(regular_bytes(Chain))
++assert len(chain['failure_plans'])==chain['force_failure_count']==2
++for entry in chain['prior_boundary_evidence']:assert hashlib.sha256(regular_bytes(entry['path'])).hexdigest()==entry['sha256']
+ log=regular_bytes(c['new_session_log']);birth=log[:c['new_session_log_bytes']]
+ assert hashlib.sha256(birth).hexdigest()==c['new_session_log_sha256']
+ assert birth.decode()=='[NATIVE PROMISE PROTOCOL BASELINE] units=433 nonce='+p['nonce']+'\n[NATIVE PROMISE PROTOCOL READY]\n'
+-assert fc['old_log_offset']==len(birth)==132 and log[len(birth):]==ftarget
+-force_failure=dict(plan_sha256=sha(F),checkpoint_sha256=f['checkpoint']['sha256'],wrapper_sha256=f['wrapper']['sha256'],failed_child=fc['child_identity'],helper_pid=fw['helper_pid'],child_exit_code=1,child_reaped_by_parent=True,helper_exit_code=1,helper_reaped=True,request_complete=True,request_bytes=644,old_log_offset=132,target_log_sha256=fc['target_log_sha256'],current36025_log_sha256=hashlib.sha256(log).hexdigest(),new_parent_accepted=False,accepted_force_exports=0,no_unreviewed_trailing_log=True)
++expected_force_offset=len(birth);assert expected_force_offset==132
++force_failures=[]
++for fref in chain['failure_plans']:
++ F=Path(fref['path']);assert hashlib.sha256(regular_bytes(F)).hexdigest()==fref['sha256'];f=json.loads(regular_bytes(F))
++ for entry in f['evidence']+[f['prior15_manifest'],f['prior15_reviewer'],f['prior_protocol_idle'],f['accepted_protocol_endpoint'],f['failed_proposal']]:
++  assert hashlib.sha256(regular_bytes(entry['path'])).hexdigest()==entry['sha256']
++ fc=loadref(f['checkpoint']);fw=loadref(f['wrapper']);fq=loadref(f['failed_proposal']);fp=loadref(fq['base_proposal']);fp.update(fq['overrides']);fp['limits']=fq['limits']
++ assert sha(fq['runner'])==fq['runner_sha256']
++ failedpins=dict(fp['pinned_files'])
++ for path,h in fq['additional_pins'].items():
++  if path in failedpins:assert failedpins[path]==h
++  failedpins[path]=h
++ for path,h in failedpins.items():assert sha(path)==h,('changed failed force input',path)
++ assert fc['proposal_sha256']==f['failed_proposal']['sha256']and fc['old_parent_identity']==new==f['old_parent']==fp['old_parent_identity']
++ assert fc['status']=='native_promise_force_proof_failed_or_guarded'and fc['guard_stop']is None and fc['cleanup']==[]and fc['discovery_errors']==[]
++ assert fc['old_parent_never_signalled']and not fc['new_parent_retained']and not fc['old_active_file_exists']and fc['remaining_authenticated_new_processes']==[]
++ assert fc['request_sent']and fc['child_acknowledged']and fc['child_identity']==fc['acknowledged_identity']==f['failed_child']
++ assert fc['new_groups']=={str(fc['child_identity']['pgid']):fc['child_identity']}
++ assert fc['limits']==fp['limits']==f['limits']==dict(seconds=180,group_rss_kib=1048576,host_free_kib=2097152,host_free_percent=20,prelaunch_free_kib=4194304)
++ assert 0<fc['elapsed_seconds']<180 and fc['peak_new_groups_rss_kib']<1048576 and fc['minimum_actual_free_kib']>=2097152 and fc['minimum_pressure_free_percent']>=20
++ assert fw['status']=='single_recipe_helper_terminal'and fw['stage']=='proof'and fw['helper_exit_code']==1 and fw['helper_reaped']and fw['remaining_helper_group']==[]
++ assert fw['helper_group_readback_error']is None and fw['exception']is None and not fw['stop_forwarded_to_exact_helper']and not fw['automatic_retry_performed']and not fw['acceptance_promotion_performed']
++ assert fw['raw_checkpoint_sha256']==fw['durable_checkpoint_sha256']==f['checkpoint']['sha256']
++ assert hashlib.sha256(regular_bytes(fw['raw_checkpoint'])).hexdigest()==f['checkpoint']['sha256']
++ assert hashlib.sha256(regular_bytes(fw['stdoutstderr'])).hexdigest()==fw['stdoutstderr_sha256']
++ for entry in fw['archived_raw_files']:
++  assert regular_bytes(entry['original'])==regular_bytes(entry['path'])and sha(entry['path'])==entry['sha256']
++ state=fc['request_write_state'];assert state['offset']==fc['request_bytes']==fp['request_bytes']==644 and not state['events']and fc['pipe_buf']==512
++ position=0
++ for call in state['calls']:
++  assert call['offset']==position and 0<call['count']<=call['requested']<=fc['pipe_buf'];position+=call['count']
++ assert position==644
++ Q=Path(fp['request_directory']);D=Path(fp['new_session_directory'])
++ request=regular_bytes(Q/'request.txt');assert request==('\t'.join(fp['load_objects'])+'\n').encode()
++ assert hashlib.sha256(request).hexdigest()==fc['request_sha256']==fp['request_sha256']
++ ftarget=regular_bytes(fc['target_log']);assert hashlib.sha256(ftarget).hexdigest()==fc['target_log_sha256']==f['target_log']['sha256']
++ assert ftarget==regular_bytes(f['target_log']['path']);ftext=ftarget.decode()
++ markers=['[NATIVE PROMISE FORCE ADMITTED] '+str(fc['child_identity']['pid'])+' '+fp['nonce'],'[NATIVE PROMISE PROTOCOL FAIL]','[NATIVE PROMISE PROTOCOL CHILD EXIT] 1','[NATIVE PROMISE PROTOCOL READY]']
++ assert all(ftext.count(v)==1 for v in markers)and [ftext.index(v)for v in markers]==sorted(ftext.index(v)for v in markers)
++ assert f['expected_failure']in ftext and f['expected_binding']in ftext and ftext.endswith(markers[-2]+'\n'+markers[-1]+'\n')
++ assert re.findall(r'^\[SOURCE FORCE STAGE\] (\S+)$',ftext,re.M)==f['expected_stage_labels']
++ for absent in ['[SOURCE ACTUAL PROMISE FORCE VERIFIED]','[NATIVE PROMISE FORCE EXPORT]','[NATIVE PROMISE FORCE EXPORT AUDIT PASS]','[NATIVE PROMISE FORCE SERVER STARTED]','[NATIVE PROMISE PROTOCOL PASS]']:
++  assert absent not in ftext
++ assert D.is_dir()and not list(D.iterdir())and not(N/'active.pid').exists()
++ result=loadref(f['recipe_result']);assert result['status']=='recipe_stopped_no_retry'and not result['automatic_retry_performed']and not result['acceptance_promotion_performed']
++ if 'expected_residual'in f:
++  marker='[SOURCE FORCE STEP_GOOD RESIDUAL]';assert ftext.count(marker)==f['residual_count']==2
++  assert ftext[ftext.index(marker):ftext.index('[NATIVE PROMISE PROTOCOL FAIL]')]==f['expected_residual']
++ assert fc['old_log_offset']==expected_force_offset and log[expected_force_offset:expected_force_offset+len(ftarget)]==ftarget
++ expected_force_offset+=len(ftarget)
++ force_failures.append(dict(plan_sha256=sha(F),checkpoint_sha256=f['checkpoint']['sha256'],wrapper_sha256=f['wrapper']['sha256'],failed_child=fc['child_identity'],helper_pid=fw['helper_pid'],child_exit_code=1,child_reaped_by_parent=True,helper_exit_code=1,helper_reaped=True,request_complete=True,request_bytes=644,old_log_offset=fc['old_log_offset'],target_log_sha256=fc['target_log_sha256'],new_parent_accepted=False,accepted_force_exports=0))
++assert expected_force_offset==len(log),'unreviewed trailing force parent log data'
++force_failure=force_failures[-1]
+ oldlog=(O/'session.log').read_bytes();assert oldlog[c['old_log_offset']:]==tail.encode()
+ raw=subprocess.check_output(['/bin/ps','-axo','pid=,ppid=,pgid=,rss=,state=,comm='],text=True,timeout=10)
+ rows=[dict(pid=int(s[0]),ppid=int(s[1]),pgid=int(s[2]),rss_kib=int(s[3]),state=s[4],command=s[5])for line in raw.splitlines()if len(s:=line.split(None,5))==6]
+@@ -104,8 +115,9 @@
+  assert actual==ident
+ assert not[x for x in rows if x['pgid']==child['pgid']]
+ if any(x['pid']==child['pid']for x in rows):assert subprocess.check_output(['/bin/ps','-p',str(child['pid']),'-o','lstart='],text=True,timeout=10).strip()!=child['start_lstart']
+-for ident in [fc['child_identity']]:
++for failure in force_failures:
++ ident=failure['failed_child']
+  assert not[x for x in rows if x['pgid']==ident['pgid']]
+  if any(x['pid']==ident['pid']for x in rows):assert subprocess.check_output(['/bin/ps','-p',str(ident['pid']),'-o','lstart='],text=True,timeout=10).strip()!=ident['start_lstart']
+-assert not[x for x in rows if x['pid']==fw['helper_pid']or x['pgid']==fw['helper_pid']]
+-print(json.dumps(dict(status='native_promise_protocol_exact_parents_idle_after_force_failure1_verified',force_failure=force_failure,plan_sha256=sha(M),checkpoint_sha256=m['proof_checkpoint']['sha256'],new_parent=new,old_parent=old,baseline_units=433,closed_exports=21,source_axioms=3,no_active_child=True,complete_success_suffix_sha256=c['target_log_sha256'],no_unreviewed_trailing_log=True,read_only=True),sort_keys=True))
++ assert not[x for x in rows if x['pid']==failure['helper_pid']or x['pgid']==failure['helper_pid']]
++print(json.dumps(dict(status='native_promise_protocol_exact_parents_idle_after_force_failure2_verified',force_failure=force_failure,force_failure_chain=force_failures,current36025_log_sha256=hashlib.sha256(log).hexdigest(),plan_sha256=sha(M),checkpoint_sha256=m['proof_checkpoint']['sha256'],new_parent=new,old_parent=old,baseline_units=433,closed_exports=21,source_axioms=3,no_active_child=True,complete_success_suffix_sha256=c['target_log_sha256'],no_unreviewed_trailing_log=True,read_only=True),sort_keys=True))

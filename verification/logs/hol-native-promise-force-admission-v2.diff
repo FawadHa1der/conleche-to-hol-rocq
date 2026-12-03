@@ -1,0 +1,18 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-admission-v1.ml
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-admission-v2.ml
+@@ -28,10 +28,10 @@
+      independently authenticate actual PGID=PID before acknowledgment. *)
+   let expected_pgid = pid in
+   if ppid <> 36025 then failwith "NATIVE ADMISSION: wrong parent";
+-  native_session_write_lines "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/promise-force-request-v1/child-identity.txt"
+-    [string_of_int pid; string_of_int ppid; "expected_pgid=" ^ string_of_int expected_pgid; "cd3de708b8ef597552f549d9c5cc1a85a4b982d5cf09cd79"];
+-  let input = open_in "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/promise-force-request-v1/ack" in
++  native_session_write_lines "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/promise-force-request-v2/child-identity.txt"
++    [string_of_int pid; string_of_int ppid; "expected_pgid=" ^ string_of_int expected_pgid; "8180f4427c0f4bebf26702106b054b40f45aa106bf0587a9"];
++  let input = open_in "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/promise-force-request-v2/ack" in
+   let ack = Fun.protect ~finally:(fun () -> close_in_noerr input) (fun () -> input_line input) in
+-  if ack <> "cd3de708b8ef597552f549d9c5cc1a85a4b982d5cf09cd79" ^ ":" ^ string_of_int pid then failwith "NATIVE ADMISSION: bad acknowledgment";
++  if ack <> "8180f4427c0f4bebf26702106b054b40f45aa106bf0587a9" ^ ":" ^ string_of_int pid then failwith "NATIVE ADMISSION: bad acknowledgment";
+   native_session_check_closed_state ();
+-  Printf.printf "[NATIVE PROMISE FORCE ADMITTED] %d %s\n%!" pid "cd3de708b8ef597552f549d9c5cc1a85a4b982d5cf09cd79"
++  Printf.printf "[NATIVE PROMISE FORCE ADMITTED] %d %s\n%!" pid "8180f4427c0f4bebf26702106b054b40f45aa106bf0587a9"

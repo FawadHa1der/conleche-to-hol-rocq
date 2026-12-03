@@ -1,0 +1,50 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-build-v4.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-512m-build-v1.py
+@@ -9,12 +9,14 @@
+  return h.hexdigest()
+ ap=argparse.ArgumentParser();ap.add_argument('--proposal-sha256',required=True)
+ ap.add_argument('--build-reviewed',action='store_true');a=ap.parse_args()
+-proposal=L/'hol-native-promise-force-build-proposal-v4.json'
++proposal=L/'hol-native-promise-force-512m-build-proposal-v1.json'
+ assert sha(proposal)==a.proposal_sha256
+ q=json.loads(proposal.read_text());assert sha(__file__)==q['builder_sha256']
+ base=Path(q['base_proposal']['path']);assert base==L/'hol-native-promise-protocol-build-proposal-v4.json'
+ assert sha(base)==q['base_proposal']['sha256']=='22a02e254ace124de52c0b51c85f4a707e82504f43227991a12c1682ed6f907d'
+-d=json.loads(base.read_text());assert len(d['new_sources'])==1 and q['limits']==d['limits']
++d=json.loads(base.read_text());assert len(d['new_sources'])==1
++assert d['limits']==dict(seconds_per_command=30,group_rss_kib=1048576,host_free_kib=2097152,host_free_percent=20,prelaunch_free_kib=6291456)
++assert q['limits']==dict(d['limits'],group_rss_kib=524288,prelaunch_free_kib=2621440);d['limits']=dict(q['limits'])
+ assert sha(q['protocol_source_receipt']['path'])==q['protocol_source_receipt']['sha256']
+ provider=json.loads(Path(q['protocol_source_receipt']['path']).read_text())['new_source_outputs'][0]
+ assert provider['unit']=='Source_actual_promise_protocol'
+@@ -41,7 +43,7 @@
+  if path in d['pinned_files']:assert d['pinned_files'][path]==h,('pin override forbidden',path)
+  d['pinned_files'][path]=h
+ assert d['pinned_files'][item['source']]==item['source_sha256']and d['pinned_files'][d['current_boundary_verifier']]==d['current_boundary_verifier_sha256']
+-assert d['limits']==dict(seconds_per_command=30,group_rss_kib=1048576,host_free_kib=2097152,host_free_percent=20,prelaunch_free_kib=6291456)
++assert d['limits']==dict(seconds_per_command=30,group_rss_kib=524288,host_free_kib=2097152,host_free_percent=20,prelaunch_free_kib=2621440)
+ for p,h in d['pinned_files'].items():assert sha(p)==h,('changed input',p)
+ 
+ def host():
+@@ -58,8 +60,8 @@
+     return [dict(pid=int(s[0]),ppid=int(s[1]),pgid=int(s[2]),rss_kib=int(s[3]),command=s[4])
+             for line in raw.splitlines() if len(s:=line.split(None,4))==5 and int(s[2])==pgid]
+ 
+-def preflight(minimum_free_kib=6291456):
+-    assert minimum_free_kib==6291456
++def preflight(minimum_free_kib=2621440):
++    assert minimum_free_kib==2621440
+     h=host();assert h['free_kib']>=minimum_free_kib and h['free_percent']>=20,h
+     assert group(os.getpgrp()),'monitor visibility absent'
+     return h
+@@ -98,8 +100,8 @@
+ def expired(signum,frame):raise TimeoutError('strict reviewed native command deadline')
+ signal.signal(signal.SIGTERM,interrupt);signal.signal(signal.SIGALRM,expired)
+ 
+-def run(label,cmd,seconds,cap=1048576,prelaunch=6291456):
+-    assert (seconds,cap,prelaunch)==(30,1048576,6291456)
++def run(label,cmd,seconds,cap=524288,prelaunch=2621440):
++    assert (seconds,cap,prelaunch)==(30,524288,2621440)
+     fresh=preflight(prelaunch);p=None;err=None;stop=None;peak=0;floor=fresh['free_kib'];pct=fresh['free_percent']
+     start=time.monotonic();log=B/(label+'.log');identity=None;cleanup=[]
+     signal.setitimer(signal.ITIMER_REAL,seconds)

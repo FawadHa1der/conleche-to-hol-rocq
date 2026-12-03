@@ -1,0 +1,11 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-diagnostic-run-v1.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-diagnostic-run-v2.py
+@@ -11,7 +11,7 @@
+  with Path(p).open('x')as f:json.dump(d,f,indent=2);f.write('\n')
+ def pin(p):return dict(path=str(p),sha256=sha(p))
+ ap=argparse.ArgumentParser();ap.add_argument('--recipe-sha256',required=True);ap.add_argument('--run-reviewed',action='store_true');args=ap.parse_args()
+-P=L/'hol-native-promise-force-diagnostic-recipe-v1.json';assert sha(P)==args.recipe_sha256;recipe=load(P)
++P=L/'hol-native-promise-force-diagnostic-recipe-v2.json';assert sha(P)==args.recipe_sha256;recipe=load(P)
+ assert sha(__file__)==recipe['orchestrator']['sha256']
+ V=Path(recipe['validator']['path']);assert sha(V)==recipe['validator']['sha256'];spec=importlib.util.spec_from_file_location('recipe_validator',V);v=importlib.util.module_from_spec(spec);spec.loader.exec_module(v)
+ assert args.run_reviewed,'execution requires explicit root-reviewed recipe grant'

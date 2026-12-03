@@ -1,0 +1,97 @@
+{
+  "status": "source_only_direct_Get_witness_proof_uncompiled_unexecuted",
+  "original_source": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_force_unresolved_direct.ml",
+    "sha256": "a15515a3b73ddc5a093de273cba39a9b45aa5e71de6b1221320a69e61353609e"
+  },
+  "new_source": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_force_abandoned_direct.ml",
+    "sha256": "74465b7a7a73a4406ae29715af0352419209dc2382394ea6e1a7484cce99bbdf"
+  },
+  "diff": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_force_abandoned_direct.diff",
+    "sha256": "af76ae34be958db708afcd23638a981765197467a97901cea1900bb302fff3f8"
+  },
+  "old_body": "let SOURCE_FORCE_ABANDONED_GET = prove\n (`!n sync s actor k.source_forceThreads s actor=SourceForceOwnerWait k /\\\n   source_promiseCells(source_forcePromises s)k=SOME NONE ==>\n   source_forceStep n sync(SourceForceGet actor k([],[]))s\n    (source_forceUpdate s actor(SourceForceMark k([],[])))`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN REWRITE_TAC[SOURCE_FORCE_STEP] THEN\n  ASM_MESON_TAC[SOURCE_PROMISE_READ]);;\n",
+  "new_body": "let SOURCE_FORCE_ABANDONED_GET = prove\n (`!n sync s actor k.source_forceThreads s actor=SourceForceOwnerWait k /\\\n   source_promiseCells(source_forcePromises s)k=SOME NONE ==>\n   source_forceStep n sync(SourceForceGet actor k([],[]))s\n    (source_forceUpdate s actor(SourceForceMark k([],[])))`,\n  REPEAT GEN_TAC THEN STRIP_TAC THEN REWRITE_TAC[SOURCE_FORCE_STEP] THEN\n  DISJ2_TAC THEN DISJ2_TAC THEN DISJ2_TAC THEN DISJ2_TAC THEN DISJ1_TAC THEN\n  EXISTS_TAC `actor:num` THEN EXISTS_TAC `k:num` THEN\n  EXISTS_TAC `([],[]):source_promise_payload` THEN\n  ASM_REWRITE_TAC[SOURCE_PROMISE_READ]);;\n",
+  "statements": [
+    {
+      "name": "SOURCE_FORCE_INITIAL_GOOD",
+      "text": "source_forceGood source_forceInitial",
+      "sha256": "2f352f14b4424bf19a4be03cbd1f5876628491540c5db1026f2c2f2f16dc1b13"
+    },
+    {
+      "name": "SOURCE_FORCE_PROMISE_READ_STEP",
+      "text": "!pc before after k value.source_promiseGood before /\\ source_promiseStep pc before after /\\\n   source_promiseRead before k=SOME value ==> source_promiseRead after k=SOME value",
+      "sha256": "08366adca5033f1f9d933f26cec2c74963400fa93002a83d13bd1cab52d83fe8"
+    },
+    {
+      "name": "SOURCE_FORCE_STEP_GOOD",
+      "text": "!n sync command s out.source_forceGood s /\\ source_forceStep n sync command s out ==>\n   source_forceGood out",
+      "sha256": "e9e686e3556701a878d7a5f5dcb4cfc8f65f1170c79f2c2a4c739799abbb06e7"
+    },
+    {
+      "name": "SOURCE_FORCE_STEP_READ_STABLE",
+      "text": "!n sync command s out k value.source_forceGood s /\\ source_forceStep n sync command s out /\\\n   source_promiseRead(source_forcePromises s)k=SOME value ==>\n   source_promiseRead(source_forcePromises out)k=SOME value",
+      "sha256": "69f78d0962f59b5d1ae364ad7f4334c5c9a1b70f6907708ef12d80076e02f9cf"
+    },
+    {
+      "name": "SOURCE_FORCE_RUN_GOOD",
+      "text": "!commands n sync s out.source_forceGood s /\\ source_forceRun n sync commands s out ==>\n   source_forceGood out /\\\n   (!k value.source_promiseRead(source_forcePromises s)k=SOME value ==>\n    source_promiseRead(source_forcePromises out)k=SOME value)",
+      "sha256": "9bb28e8b7e7e9c7922e1ea6bfa7a6f445454813eb51c5b232508f1cbde415eca"
+    },
+    {
+      "name": "SOURCE_FORCE_RETURN_READ",
+      "text": "!n sync s out actor k value.source_forceGood s /\\\n   source_forceStep n sync(SourceForceReturned actor k value)s out ==>\n   source_promiseRead(source_forcePromises s)k=SOME value",
+      "sha256": "bc6b4c899dba2050c1d89079c57e2f6020ed8605fa6c2fc9ee44cddf98083daa"
+    },
+    {
+      "name": "SOURCE_FORCE_RETURN_FINAL",
+      "text": "!n sync s mid out actor k value rest.source_forceGood s /\\ k<n /\\\n   source_forceStep n sync(SourceForceReturned actor k value)s mid /\\\n   source_forceRun n sync rest mid out ==>\n   EL k(source_promiseSnapshot n(source_forcePromises out))=value",
+      "sha256": "d995c78ca5d2f982fca36b85399b327b81e27af39e16b405d8b4087c4ecbe37c"
+    },
+    {
+      "name": "SOURCE_FORCE_RETURN_TRACE",
+      "text": "!prefix n sync mid actor k value rest out.\n   source_forceRun n sync prefix source_forceInitial mid /\\ k<n /\\\n   source_forceRun n sync(CONS(SourceForceReturned actor k value)rest)mid out ==>\n   EL k(source_promiseSnapshot n(source_forcePromises out))=value",
+      "sha256": "01d94c82c89e169ce1ea6a60b0ded8760b00d8eb639bf98c009a2d723d0052fb"
+    },
+    {
+      "name": "SOURCE_FORCE_UNRESOLVED_NO_GET",
+      "text": "!n sync s out actor k value.source_promiseCells(source_forcePromises s)k=NONE ==>\n   ~source_forceStep n sync(SourceForceGet actor k value)s out",
+      "sha256": "22a558c629c9f3078c6d0e31011b92e288a06393d6e8439bf30d8b419df3d400"
+    },
+    {
+      "name": "SOURCE_FORCE_ABANDONED_GET",
+      "text": "!n sync s actor k.source_forceThreads s actor=SourceForceOwnerWait k /\\\n   source_promiseCells(source_forcePromises s)k=SOME NONE ==>\n   source_forceStep n sync(SourceForceGet actor k([],[]))s\n    (source_forceUpdate s actor(SourceForceMark k([],[])))",
+      "sha256": "5657badfb7cdd962b5f737906ff4e4d8bc424245ef602b6b77dc0001f4e66d87"
+    },
+    {
+      "name": "SOURCE_FORCE_RUN_APPEND",
+      "text": "!xs ys n sync s out.source_forceRun n sync(APPEND xs ys)s out <=>\n   ?mid.source_forceRun n sync xs s mid /\\ source_forceRun n sync ys mid out",
+      "sha256": "6dc4b40f36bd26249a2e9c59c0921178095c825971cc8edc2e65afefc91bf287"
+    }
+  ],
+  "statement_count": 11,
+  "unchanged_other_proof_bodies": 10,
+  "definitions_export_names_order_unchanged": true,
+  "prior_checkpoint": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-proof-attempt4-checkpoint.json",
+    "sha256": "37d788382f4ab6667d58defdee292079ce75be650f1f8fa05c33937d33b9d1e5"
+  },
+  "prior_target": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-proof-attempt4-target.log",
+    "sha256": "b6db1c7f7a8da5a0d2f150437480a06c1f9d2c97984458db22fe568b210c67a8"
+  },
+  "accepted_read_provider": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_protocol_call_complete_direct.ml",
+    "sha256": "9fc4a632405698045c02bfc05e306dcbd70e2b55a6eab7409063a2821f939f28"
+  },
+  "proof_structure": [
+    "SOURCE_FORCE_STEP is a right-associated disjunction; four right selections then the left select its fifth, literal Get arm.",
+    "Choose actor, k and the full empty pair payload ([],[]) exactly.",
+    "The supplied OwnerWait phase discharges the first guard. The supplied SOME NONE cell rewrites SOURCE_PROMISE_READ to SOME([],[]); command and state equalities are reflexive.",
+    "No MESON, whole step search, new hypothesis or payload simplification beyond the actual abandoned read."
+  ],
+  "no_execution": true,
+  "no_other_source_mutation": true
+}

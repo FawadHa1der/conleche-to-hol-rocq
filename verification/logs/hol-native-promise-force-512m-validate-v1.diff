@@ -1,0 +1,53 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-step-good-mp-validate-v1.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-512m-validate-v1.py
+@@ -9,9 +9,9 @@
+  return hashlib.sha256(p.read_bytes()).hexdigest()
+ def load(p):return json.loads(Path(p).read_text())
+ def ref(e):assert sha(e['path'])==e['sha256'];return Path(e['path'])
+-CL=dict(seconds_per_command=30,group_rss_kib=1048576,host_free_kib=2097152,host_free_percent=20,prelaunch_free_kib=3145728)
+-SL=dict(CL,prelaunch_free_kib=6291456)
+-PL=dict(seconds=180,group_rss_kib=1048576,host_free_kib=2097152,host_free_percent=20,prelaunch_free_kib=4194304)
++CL=dict(seconds_per_command=30,group_rss_kib=524288,host_free_kib=2097152,host_free_percent=20,prelaunch_free_kib=2621440)
++SL=dict(CL)
++PL=dict(seconds=180,group_rss_kib=524288,host_free_kib=2097152,host_free_percent=20,prelaunch_free_kib=2621440)
+ CRC=re.compile(r'^\s+([0-9a-f]{32})\s+(\S+)\s*$',re.M)
+ def pins(q,b):
+  result=dict(b['pinned_files'])
+@@ -63,7 +63,9 @@
+  return report
+ def static(recipe,live=False):
+  plan,c,p=inputs(recipe);sq=load(ref(plan['source_proposal']));sb=load(ref(sq['base_proposal']));cb=load(ref(c['base_proposal']));pb=load(ref(p['base_proposal']))
+- assert sq['limits']==SL and c['limits']==cb['limits']==CL and p['limits']==PL and pb['limits']==dict(PL,prelaunch_free_kib=6291456)
++ assert sq['limits']==SL and c['limits']==CL and p['limits']==PL
++ assert cb['limits']==dict(CL,group_rss_kib=1048576,prelaunch_free_kib=3145728)and pb['limits']==dict(PL,group_rss_kib=1048576,prelaunch_free_kib=6291456)
++ assert SL['prelaunch_free_kib']==CL['prelaunch_free_kib']==PL['prelaunch_free_kib']==SL['group_rss_kib']+SL['host_free_kib']
+  allpins={}
+  for q,b in [(sq,sb),(c,cb),(p,pb)]:
+   for path,h in pins(q,b).items():
+@@ -72,7 +74,7 @@
+  oldsq=load(ref(plan['original_source_proposal']));oldc=load(ref(plan['original_controls_proposal']));oldp=load(ref(plan['original_proof_template']))
+  # The original source compile monitor/env/ABI reader is byte-identical; only its proposal filename changes.
+  for key,name in [('source_builder_delta','builder'),('controls_builder_delta','builder'),('proof_runner_delta','runner')]:
+-  old,new=delta(plan[key]);assert len(plan[key]['replacements'])==1
++  old,new=delta(plan[key]);assert len(plan[key]['replacements'])in(5,7)
+   q={'source_builder_delta':sq,'controls_builder_delta':c,'proof_runner_delta':p}[key]
+   assert str(new)==q[name]and sha(new)==q[name+'_sha256']
+  delta(plan['native_boundary_delta']);delta(load(ref(recipe['source_artifact_delta'])))
+@@ -132,7 +134,7 @@
+  assert 'Stdlib__Format'in sq['available_globals']
+  for f in recipe['future_exclusive_paths']:assert not Path(f).exists(),('already used',f)
+  parents=boundary(recipe)if live else None
+- return dict(status='force_direct_MP_source_controls_one_proof_static_passed_no_execution',pins=len(allpins),selected_crc_comparisons=count,selected_providers=selected,current15=parents,source_limits=SL,controls_limits=CL,proof_limits=PL,exact11_statements_and_other10_bodies_unchanged=True,direct_kernel_MP_uses_actual_labelled_guards=True,exact_three_axioms_and11_expected_conclusions=True,only_actual_receipt_hash_and_additive_pins_materialized=True,no_compiler_proof_fifo_signal_or_parent_action=True)
++ return dict(status='force_512MiB_candidate_static_passed_no_execution',pins=len(allpins),selected_crc_comparisons=count,selected_providers=selected,current15=parents,source_limits=SL,controls_limits=CL,proof_limits=PL,exact11_statements_and_other10_bodies_unchanged=True,direct_kernel_MP_uses_actual_labelled_guards=True,exact_three_axioms_and11_expected_conclusions=True,only_actual_receipt_hash_and_additive_pins_materialized=True,no_compiler_proof_fifo_signal_or_parent_action=True)
+ def controls_actual(recipe,path,wrapper):
+  plan,c,p=inputs(recipe,actual=True);b=load(ref(c['base_proposal']));cp=load(path);w=load(wrapper);sq=load(ref(plan['source_proposal']));source=load(ref(plan['actual_source_receipt']))['new_source_outputs'][0];proto=load(ref(sq['protocol_source_receipt']))['new_source_outputs'][0]
+  assert w['helper_exit_code']==0 and w['helper_reaped']and w['remaining_helper_group']==[]and w['exception']is None and w['helper_group_readback_error']is None
+@@ -144,7 +146,7 @@
+  assert len(cp['commands'])==len(cp['new_source_outputs'])==3
+  for ctrl,cmd,v in zip(c['controls'],cp['commands'],cp['new_source_outputs']):
+   assert cmd['command']==ctrl['command']and cmd['passed']and cmd['exit_code']==0 and cmd['remaining_group']==cmd['cleanup']==[]and cmd['guard_stop']is None and cmd['exception']is None
+-  assert cmd['prelaunch_free_floor_kib']==3145728 and cmd['deadline_seconds']==30 and cmd['group_rss_cap_kib']==1048576 and cmd['minimum_free_kib']>=2097152 and cmd['minimum_free_percent']>=20
++  assert cmd['prelaunch_free_floor_kib']==2621440 and cmd['deadline_seconds']==30 and cmd['group_rss_cap_kib']==524288 and cmd['minimum_free_kib']>=2097152 and cmd['minimum_free_percent']>=20
+   assert sha(cmd['log'])==cmd['log_sha256']and v['unit']==ctrl['unit']and dict(path=v['source'],sha256=v['source_sha256'])==ctrl['source']
+  module=L/'hol-native-promise-protocol-call-complete-recipe-validate-v1.py';assert sha(module)=='c64aba94f5917cc000de69aaf00eeaccab59b891473e3efb0f4336d4ed38eede'
+  spec=importlib.util.spec_from_file_location('accepted_abi_reader',module);v=importlib.util.module_from_spec(spec);spec.loader.exec_module(v)

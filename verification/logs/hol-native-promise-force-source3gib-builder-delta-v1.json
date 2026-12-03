@@ -1,0 +1,36 @@
+{
+  "template": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-build-v6.py",
+    "sha256": "eff922f81cab6dda6b90d666ac026d2e608a529454a3a42713a452382a18ea70"
+  },
+  "current": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-source3gib-build-v1.py",
+    "sha256": "2d1bdfb38cd1da8a3ac7b616e6ce2cd6002401163b84c6496f2e59726cf3068b"
+  },
+  "diff": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-source3gib-build-v1.diff",
+    "sha256": "890715644464bd4bc511082d6b1db45df2a19453ccc402dcc8812e11db1b910a"
+  },
+  "replacements": [
+    {
+      "before": "hol-native-promise-force-build-proposal-v6.json",
+      "after": "hol-native-promise-force-source3gib-build-proposal-v1.json"
+    },
+    {
+      "before": "d=json.loads(base.read_text());assert len(d['new_sources'])==1 and q['limits']==d['limits']",
+      "after": "d=json.loads(base.read_text());assert len(d['new_sources'])==1\nassert d['limits']==dict(seconds_per_command=30,group_rss_kib=1048576,host_free_kib=2097152,host_free_percent=20,prelaunch_free_kib=6291456)\nassert q['limits']==dict(d['limits'],prelaunch_free_kib=3145728)\nd['limits']=dict(q['limits'])"
+    },
+    {
+      "before": "assert d['limits']==dict(seconds_per_command=30,group_rss_kib=1048576,host_free_kib=2097152,host_free_percent=20,prelaunch_free_kib=6291456)\nfor p,h",
+      "after": "assert d['limits']==dict(seconds_per_command=30,group_rss_kib=1048576,host_free_kib=2097152,host_free_percent=20,prelaunch_free_kib=3145728)\nfor p,h"
+    },
+    {
+      "before": "def preflight(minimum_free_kib=6291456):\n    assert minimum_free_kib==6291456",
+      "after": "def preflight(minimum_free_kib=3145728):\n    assert minimum_free_kib==3145728"
+    },
+    {
+      "before": "def run(label,cmd,seconds,cap=1048576,prelaunch=6291456):\n    assert (seconds,cap,prelaunch)==(30,1048576,6291456)",
+      "after": "def run(label,cmd,seconds,cap=1048576,prelaunch=3145728):\n    assert (seconds,cap,prelaunch)==(30,1048576,3145728)"
+    }
+  ]
+}

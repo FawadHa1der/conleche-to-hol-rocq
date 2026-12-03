@@ -1,0 +1,12 @@
+{
+  "status": "read_only_metadata_assertion_no_compiler_or_proof",
+  "reviewer_sha256": "22fb059e9fb24781a809c5c48242e0c90fa2e4e43dc59f75d1a51bdfbde8a5eb",
+  "cause": "Regular-file lstat rejected three already-pinned compiler/library symlinks, all of whose resolved targets are regular files.",
+  "locations": [
+    ".proof-native/opam/conleche-native/bin/ocamlc",
+    ".proof-native/opam/conleche-native/bin/ocamlobjinfo",
+    "/opt/homebrew/opt/zstd/lib/libzstd.1.dylib"
+  ],
+  "repair": "Separately named v2 resolves each pinned path strictly, then requires its terminal target to be a regular file before reading. FIFO, directory, device and missing targets remain rejected.",
+  "no_compiler_proof_fifo_or_parent_action": true
+}

@@ -1,0 +1,11 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-proof-v1.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-proof-v3.py
+@@ -12,7 +12,7 @@
+   for chunk in iter(lambda:f.read(1048576),b''):h.update(chunk)
+  return h.hexdigest()
+ ap=argparse.ArgumentParser();ap.add_argument('--proposal-sha256',required=True);ap.add_argument('--run-reviewed',action='store_true');a=ap.parse_args()
+-P=L/'hol-native-promise-force-proof-proposal-v1.json';assert sha(P)==a.proposal_sha256;q=json.loads(P.read_text());assert sha(__file__)==q['runner_sha256']
++P=L/'hol-native-promise-force-proof-proposal-v3.json';assert sha(P)==a.proposal_sha256;q=json.loads(P.read_text());assert sha(__file__)==q['runner_sha256']
+ base=Path(q['base_proposal']['path']);assert base==L/'hol-native-promise-protocol-proof-proposal-v2.json'
+ assert sha(base)==q['base_proposal']['sha256']=='f97fa207e62d92ddc1c968195be3d83ebc824ffe902c23984d56ce516c953e96'
+ d=json.loads(base.read_text())

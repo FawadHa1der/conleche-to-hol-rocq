@@ -1,0 +1,11 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-unresolved-direct-review-v1.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-review-v1.py
+@@ -4,7 +4,7 @@
+ R=Path(__file__).resolve().parents[3];L=R/'port/verification/logs'
+ sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ ap=argparse.ArgumentParser();ap.add_argument('--output',required=True);ap.add_argument('--live-readback',action='store_true');a=ap.parse_args();out=Path(a.output);assert not out.exists()
+-P=L/'hol-native-promise-force-unresolved-direct-recipe-v1.json';recipe=json.loads(P.read_text())
++P=L/'hol-native-promise-force-abandoned-direct-recipe-v1.json';recipe=json.loads(P.read_text())
+ assert recipe['reviewer']['sha256']==sha(__file__)
+ V=Path(recipe['validator']['path']);assert sha(V)==recipe['validator']['sha256']
+ s=importlib.util.spec_from_file_location('force_recipe_validator',V);v=importlib.util.module_from_spec(s);s.loader.exec_module(v)

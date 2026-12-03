@@ -1,0 +1,29 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-validate-v1.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-source3gib-validate-v1.py
+@@ -10,7 +10,7 @@
+ def load(p):return json.loads(Path(p).read_text())
+ def ref(e):assert sha(e['path'])==e['sha256'];return Path(e['path'])
+ CL=dict(seconds_per_command=30,group_rss_kib=1048576,host_free_kib=2097152,host_free_percent=20,prelaunch_free_kib=3145728)
+-SL=dict(CL,prelaunch_free_kib=6291456)
++SL=dict(CL)
+ PL=dict(seconds=180,group_rss_kib=1048576,host_free_kib=2097152,host_free_percent=20,prelaunch_free_kib=4194304)
+ CRC=re.compile(r'^\s+([0-9a-f]{32})\s+(\S+)\s*$',re.M)
+ def pins(q,b):
+@@ -72,7 +72,7 @@
+  oldsq=load(ref(plan['original_source_proposal']));oldc=load(ref(plan['original_controls_proposal']));oldp=load(ref(plan['original_proof_template']))
+  # The original source compile monitor/env/ABI reader is byte-identical; only its proposal filename changes.
+  for key,name in [('source_builder_delta','builder'),('controls_builder_delta','builder'),('proof_runner_delta','runner')]:
+-  old,new=delta(plan[key]);assert len(plan[key]['replacements'])==1
++  old,new=delta(plan[key]);assert len(plan[key]['replacements'])==(5 if key=='source_builder_delta'else 1)
+   q={'source_builder_delta':sq,'controls_builder_delta':c,'proof_runner_delta':p}[key]
+   assert str(new)==q[name]and sha(new)==q[name+'_sha256']
+  delta(plan['native_boundary_delta']);delta(load(ref(recipe['source_artifact_delta'])))
+@@ -137,7 +137,7 @@
+  assert 'Stdlib__Format'in sq['available_globals']
+  for f in recipe['future_exclusive_paths']:assert not Path(f).exists(),('already used',f)
+  parents=boundary(recipe)if live else None
+- return dict(status='force_abandoned_direct_source_controls_one_proof_static_passed_no_execution',pins=len(allpins),selected_crc_comparisons=count,selected_providers=selected,current15=parents,source_limits=SL,controls_limits=CL,proof_limits=PL,exact11_statements_and_other10_bodies_unchanged=True,direct_Get_constructor_witnesses_and_abandoned_read=True,exact_three_axioms_and11_expected_conclusions=True,only_actual_receipt_hash_and_additive_pins_materialized=True,no_compiler_proof_fifo_signal_or_parent_action=True)
++ return dict(status='force_source3GiB_controls_and_one_proof_static_passed_no_execution',pins=len(allpins),selected_crc_comparisons=count,selected_providers=selected,current15=parents,source_limits=SL,controls_limits=CL,proof_limits=PL,exact11_statements_and_other10_bodies_unchanged=True,direct_Get_constructor_witnesses_and_abandoned_read=True,exact_three_axioms_and11_expected_conclusions=True,only_actual_receipt_hash_and_additive_pins_materialized=True,no_compiler_proof_fifo_signal_or_parent_action=True)
+ def controls_actual(recipe,path,wrapper):
+  plan,c,p=inputs(recipe,actual=True);b=load(ref(c['base_proposal']));cp=load(path);w=load(wrapper);sq=load(ref(plan['source_proposal']));source=load(ref(plan['actual_source_receipt']))['new_source_outputs'][0];proto=load(ref(sq['protocol_source_receipt']))['new_source_outputs'][0]
+  assert w['helper_exit_code']==0 and w['helper_reaped']and w['remaining_helper_group']==[]and w['exception']is None and w['helper_group_readback_error']is None

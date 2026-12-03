@@ -1,0 +1,93 @@
+{
+  "status": "source_only_direct_MP_repair_uncompiled",
+  "original_source": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_force_direct.ml",
+    "sha256": "d07cbbbb6fc6103f193affc0b18db157893d7da6b5a7b325d945c84b4443a0ed"
+  },
+  "diagnostic_source": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_force_step_good_residual.ml",
+    "sha256": "ff7f9b0751e112d2c0cf12e4acf2514fe16302c7d32beaedacf5da922755fac8"
+  },
+  "new_source": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_force_step_good_mp.ml",
+    "sha256": "d38890203591909e6a679d968b08a28f1614edcef04a7621ed95a9fb02721e60"
+  },
+  "diff": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_force_step_good_mp.diff",
+    "sha256": "72eafc47344e237a8a4ae51ec3108f880f39de6e3b7f414fcdcfa484a3cc7d44"
+  },
+  "diagnostic_checkpoint": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-proof-attempt2-checkpoint.json",
+    "sha256": "3d775a10e1ab5629f67c83a0b1c4b801fd813e54d6b6ecec637c197a5bab597d"
+  },
+  "diagnostic_target": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-proof-attempt2-target.log",
+    "sha256": "e77615c3d54b8d9d08881ca0064b5cb42bf5fac66ddbc059d9a100462e78a94e"
+  },
+  "residual_text": "[SOURCE FORCE STEP_GOOD RESIDUAL]\n\n  0 [`source_forceGood s`] (force_before_good)\n  1 [`command = SourceForcePromise pc`]\n  2 [`source_promiseStep pc (source_forcePromises s) promises`]\n  3 [`out =\n      SourceForceState promises (source_forceOwners s) (source_forceCache s)\n      (source_forceThreads s)`]\n  4 [`source_promiseGood (source_forcePromises s)`]\n  5 [`forall k value.\n          source_forceCache s k = SOME value\n          ==> source_promiseRead (source_forcePromises s) k = SOME value`]\n  6 [`forall actor k value.\n          source_forceValuePhase (source_forceThreads s actor) =\n          SOME (k,value)\n          ==> source_promiseRead (source_forcePromises s) k = SOME value`]\n  7 [`source_promiseGood promises`]\n  8 [`source_forceCache s k = SOME value`]\n\n`source_promiseRead (source_forcePromises s) k = SOME value`\n[SOURCE FORCE STEP_GOOD RESIDUAL]\n\n  0 [`source_forceGood s`] (force_before_good)\n  1 [`command = SourceForcePromise pc`]\n  2 [`source_promiseStep pc (source_forcePromises s) promises`]\n  3 [`out =\n      SourceForceState promises (source_forceOwners s) (source_forceCache s)\n      (source_forceThreads s)`]\n  4 [`source_promiseGood (source_forcePromises s)`]\n  5 [`forall k value.\n          source_forceCache s k = SOME value\n          ==> source_promiseRead (source_forcePromises s) k = SOME value`]\n  6 [`forall actor k value.\n          source_forceValuePhase (source_forceThreads s actor) =\n          SOME (k,value)\n          ==> source_promiseRead (source_forcePromises s) k = SOME value`]\n  7 [`source_promiseGood promises`]\n  8 [`source_forceValuePhase (source_forceThreads s observer) =\n      SOME (k,value)`]\n\n`source_promiseRead (source_forcePromises s) k = SOME value`\n",
+  "old_body": "let SOURCE_FORCE_STEP_GOOD = prove\n (`!n sync command s out.source_forceGood s /\\ source_forceStep n sync command s out ==>\n   source_forceGood out`,\n  REPEAT GEN_TAC THEN\n  DISCH_THEN(CONJUNCTS_THEN2 (LABEL_TAC \"force_before_good\") MP_TAC) THEN\n  REWRITE_TAC[SOURCE_FORCE_STEP] THEN\n  DISCH_THEN(DISJ_CASES_THEN2\n   (X_CHOOSE_THEN `pc:source_promise_command`\n    (X_CHOOSE_THEN `promises:source_promise_state` STRIP_ASSUME_TAC))\n   (LABEL_TAC \"force_local_step\")) THENL\n   [USE_THEN \"force_before_good\"\n     (STRIP_ASSUME_TAC o REWRITE_RULE[SOURCE_FORCE_GOOD]) THEN\n    MP_TAC(SPECL[`pc:source_promise_command`;`source_forcePromises s`;\n      `promises:source_promise_state`]SOURCE_PROMISE_STEP_GOOD) THEN\n    ANTS_TAC THENL\n     [ASM_REWRITE_TAC[];DISCH_THEN(ASSUME_TAC o CONJUNCT1)] THEN\n    ASM_REWRITE_TAC[SOURCE_FORCE_GOOD;SOURCE_FORCE_PROMISES;\n      SOURCE_FORCE_CACHE;SOURCE_FORCE_THREADS] THEN\n    CONJ_TAC THENL\n     [MAP_EVERY X_GEN_TAC[`k:num`;`value:source_promise_payload`] THEN\n      DISCH_TAC THEN\n      MATCH_MP_TAC(SPECL[`pc:source_promise_command`;`source_forcePromises s`;\n        `promises:source_promise_state`;`k:num`;`value:source_promise_payload`]\n        SOURCE_FORCE_PROMISE_READ_STEP) THEN ASM_REWRITE_TAC[] THEN\n      USE_THEN \"force_before_good\" (MP_TAC o\n       SPECL[`k:num`;`value:source_promise_payload`] o CONJUNCT1 o CONJUNCT2 o\n       REWRITE_RULE[SOURCE_FORCE_GOOD]) THEN ASM_REWRITE_TAC[];\n      MAP_EVERY X_GEN_TAC[`observer:num`;`k:num`;`value:source_promise_payload`] THEN\n      DISCH_TAC THEN\n      MATCH_MP_TAC(SPECL[`pc:source_promise_command`;`source_forcePromises s`;\n        `promises:source_promise_state`;`k:num`;`value:source_promise_payload`]\n        SOURCE_FORCE_PROMISE_READ_STEP) THEN ASM_REWRITE_TAC[] THEN\n      USE_THEN \"force_before_good\" (MP_TAC o\n       SPECL[`observer:num`;`k:num`;`value:source_promise_payload`] o\n       CONJUNCT2 o CONJUNCT2 o REWRITE_RULE[SOURCE_FORCE_GOOD]) THEN\n      ASM_REWRITE_TAC[]];\n    REMOVE_THEN \"force_before_good\"\n     (STRIP_ASSUME_TAC o REWRITE_RULE[SOURCE_FORCE_GOOD]) THEN\n    REMOVE_THEN \"force_local_step\" STRIP_ASSUME_TAC THEN\n    ASM_REWRITE_TAC[SOURCE_FORCE_GOOD;SOURCE_FORCE_UPDATE;SOURCE_FORCE_PROMISES;\n      SOURCE_FORCE_OWNERS;SOURCE_FORCE_CACHE;SOURCE_FORCE_THREADS;\n      SOURCE_PROMISE_REPLACE] THEN\n    REPEAT CONJ_TAC THEN REPEAT GEN_TAC THEN\n    REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[SOURCE_FORCE_VALUE_PHASE;\n      distinctness \"option\";injectivity \"option\";PAIR_EQ]) THEN\n    REPEAT STRIP_TAC THEN\n    ASM_MESON_TAC[SOURCE_FORCE_VALUE_PHASE;distinctness \"option\";\n      injectivity \"option\";PAIR_EQ]]);;\n",
+  "new_body": "let SOURCE_FORCE_STEP_GOOD = prove\n (`!n sync command s out.source_forceGood s /\\ source_forceStep n sync command s out ==>\n   source_forceGood out`,\n  REPEAT GEN_TAC THEN\n  DISCH_THEN(CONJUNCTS_THEN2 (LABEL_TAC \"force_before_good\") MP_TAC) THEN\n  REWRITE_TAC[SOURCE_FORCE_STEP] THEN\n  DISCH_THEN(DISJ_CASES_THEN2\n   (X_CHOOSE_THEN `pc:source_promise_command`\n    (X_CHOOSE_THEN `promises:source_promise_state` STRIP_ASSUME_TAC))\n   (LABEL_TAC \"force_local_step\")) THENL\n   [USE_THEN \"force_before_good\"\n     (STRIP_ASSUME_TAC o REWRITE_RULE[SOURCE_FORCE_GOOD]) THEN\n    MP_TAC(SPECL[`pc:source_promise_command`;`source_forcePromises s`;\n      `promises:source_promise_state`]SOURCE_PROMISE_STEP_GOOD) THEN\n    ANTS_TAC THENL\n     [ASM_REWRITE_TAC[];DISCH_THEN(ASSUME_TAC o CONJUNCT1)] THEN\n    ASM_REWRITE_TAC[SOURCE_FORCE_GOOD;SOURCE_FORCE_PROMISES;\n      SOURCE_FORCE_CACHE;SOURCE_FORCE_THREADS] THEN\n    CONJ_TAC THENL\n     [MAP_EVERY X_GEN_TAC[`k:num`;`value:source_promise_payload`] THEN\n      DISCH_THEN(LABEL_TAC \"force_cache_guard\") THEN\n      MATCH_MP_TAC(SPECL[`pc:source_promise_command`;`source_forcePromises s`;\n        `promises:source_promise_state`;`k:num`;`value:source_promise_payload`]\n        SOURCE_FORCE_PROMISE_READ_STEP) THEN ASM_REWRITE_TAC[] THEN\n      USE_THEN \"force_before_good\" (fun good ->\n       USE_THEN \"force_cache_guard\" (fun premise ->\n        ACCEPT_TAC (MP\n         (SPECL[`k:num`;`value:source_promise_payload`]\n          (CONJUNCT1(CONJUNCT2(REWRITE_RULE[SOURCE_FORCE_GOOD]good))))\n         premise)));\n      MAP_EVERY X_GEN_TAC[`observer:num`;`k:num`;`value:source_promise_payload`] THEN\n      DISCH_THEN(LABEL_TAC \"force_phase_guard\") THEN\n      MATCH_MP_TAC(SPECL[`pc:source_promise_command`;`source_forcePromises s`;\n        `promises:source_promise_state`;`k:num`;`value:source_promise_payload`]\n        SOURCE_FORCE_PROMISE_READ_STEP) THEN ASM_REWRITE_TAC[] THEN\n      USE_THEN \"force_before_good\" (fun good ->\n       USE_THEN \"force_phase_guard\" (fun premise ->\n        ACCEPT_TAC (MP\n         (SPECL[`observer:num`;`k:num`;`value:source_promise_payload`]\n          (CONJUNCT2(CONJUNCT2(REWRITE_RULE[SOURCE_FORCE_GOOD]good))))\n         premise)))];\n    REMOVE_THEN \"force_before_good\"\n     (STRIP_ASSUME_TAC o REWRITE_RULE[SOURCE_FORCE_GOOD]) THEN\n    REMOVE_THEN \"force_local_step\" STRIP_ASSUME_TAC THEN\n    ASM_REWRITE_TAC[SOURCE_FORCE_GOOD;SOURCE_FORCE_UPDATE;SOURCE_FORCE_PROMISES;\n      SOURCE_FORCE_OWNERS;SOURCE_FORCE_CACHE;SOURCE_FORCE_THREADS;\n      SOURCE_PROMISE_REPLACE] THEN\n    REPEAT CONJ_TAC THEN REPEAT GEN_TAC THEN\n    REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[SOURCE_FORCE_VALUE_PHASE;\n      distinctness \"option\";injectivity \"option\";PAIR_EQ]) THEN\n    REPEAT STRIP_TAC THEN\n    ASM_MESON_TAC[SOURCE_FORCE_VALUE_PHASE;distinctness \"option\";\n      injectivity \"option\";PAIR_EQ]]);;\n",
+  "statement_count": 11,
+  "unchanged_other_proof_bodies": 10,
+  "all_definitions_export_names_order_unchanged": true,
+  "diagnostic_printing_absent": true,
+  "reason": "Both printed goals are exact consequents of the specialized saved GOOD conjunct. Label the actually discharged guard, then use kernel MP with that theorem and ACCEPT_TAC; no reconstructed ASSUME and no further search.",
+  "statements": [
+    {
+      "name": "SOURCE_FORCE_INITIAL_GOOD",
+      "text": "source_forceGood source_forceInitial",
+      "sha256": "2f352f14b4424bf19a4be03cbd1f5876628491540c5db1026f2c2f2f16dc1b13"
+    },
+    {
+      "name": "SOURCE_FORCE_PROMISE_READ_STEP",
+      "text": "!pc before after k value.source_promiseGood before /\\ source_promiseStep pc before after /\\\n   source_promiseRead before k=SOME value ==> source_promiseRead after k=SOME value",
+      "sha256": "08366adca5033f1f9d933f26cec2c74963400fa93002a83d13bd1cab52d83fe8"
+    },
+    {
+      "name": "SOURCE_FORCE_STEP_GOOD",
+      "text": "!n sync command s out.source_forceGood s /\\ source_forceStep n sync command s out ==>\n   source_forceGood out",
+      "sha256": "e9e686e3556701a878d7a5f5dcb4cfc8f65f1170c79f2c2a4c739799abbb06e7"
+    },
+    {
+      "name": "SOURCE_FORCE_STEP_READ_STABLE",
+      "text": "!n sync command s out k value.source_forceGood s /\\ source_forceStep n sync command s out /\\\n   source_promiseRead(source_forcePromises s)k=SOME value ==>\n   source_promiseRead(source_forcePromises out)k=SOME value",
+      "sha256": "69f78d0962f59b5d1ae364ad7f4334c5c9a1b70f6907708ef12d80076e02f9cf"
+    },
+    {
+      "name": "SOURCE_FORCE_RUN_GOOD",
+      "text": "!commands n sync s out.source_forceGood s /\\ source_forceRun n sync commands s out ==>\n   source_forceGood out /\\\n   (!k value.source_promiseRead(source_forcePromises s)k=SOME value ==>\n    source_promiseRead(source_forcePromises out)k=SOME value)",
+      "sha256": "9bb28e8b7e7e9c7922e1ea6bfa7a6f445454813eb51c5b232508f1cbde415eca"
+    },
+    {
+      "name": "SOURCE_FORCE_RETURN_READ",
+      "text": "!n sync s out actor k value.source_forceGood s /\\\n   source_forceStep n sync(SourceForceReturned actor k value)s out ==>\n   source_promiseRead(source_forcePromises s)k=SOME value",
+      "sha256": "bc6b4c899dba2050c1d89079c57e2f6020ed8605fa6c2fc9ee44cddf98083daa"
+    },
+    {
+      "name": "SOURCE_FORCE_RETURN_FINAL",
+      "text": "!n sync s mid out actor k value rest.source_forceGood s /\\ k<n /\\\n   source_forceStep n sync(SourceForceReturned actor k value)s mid /\\\n   source_forceRun n sync rest mid out ==>\n   EL k(source_promiseSnapshot n(source_forcePromises out))=value",
+      "sha256": "d995c78ca5d2f982fca36b85399b327b81e27af39e16b405d8b4087c4ecbe37c"
+    },
+    {
+      "name": "SOURCE_FORCE_RETURN_TRACE",
+      "text": "!prefix n sync mid actor k value rest out.\n   source_forceRun n sync prefix source_forceInitial mid /\\ k<n /\\\n   source_forceRun n sync(CONS(SourceForceReturned actor k value)rest)mid out ==>\n   EL k(source_promiseSnapshot n(source_forcePromises out))=value",
+      "sha256": "01d94c82c89e169ce1ea6a60b0ded8760b00d8eb639bf98c009a2d723d0052fb"
+    },
+    {
+      "name": "SOURCE_FORCE_UNRESOLVED_NO_GET",
+      "text": "!n sync s out actor k value.source_promiseCells(source_forcePromises s)k=NONE ==>\n   ~source_forceStep n sync(SourceForceGet actor k value)s out",
+      "sha256": "22a558c629c9f3078c6d0e31011b92e288a06393d6e8439bf30d8b419df3d400"
+    },
+    {
+      "name": "SOURCE_FORCE_ABANDONED_GET",
+      "text": "!n sync s actor k.source_forceThreads s actor=SourceForceOwnerWait k /\\\n   source_promiseCells(source_forcePromises s)k=SOME NONE ==>\n   source_forceStep n sync(SourceForceGet actor k([],[]))s\n    (source_forceUpdate s actor(SourceForceMark k([],[])))",
+      "sha256": "5657badfb7cdd962b5f737906ff4e4d8bc424245ef602b6b77dc0001f4e66d87"
+    },
+    {
+      "name": "SOURCE_FORCE_RUN_APPEND",
+      "text": "!xs ys n sync s out.source_forceRun n sync(APPEND xs ys)s out <=>\n   ?mid.source_forceRun n sync xs s mid /\\ source_forceRun n sync ys mid out",
+      "sha256": "6dc4b40f36bd26249a2e9c59c0921178095c825971cc8edc2e65afefc91bf287"
+    }
+  ],
+  "no_compiler_or_proof_execution": true
+}

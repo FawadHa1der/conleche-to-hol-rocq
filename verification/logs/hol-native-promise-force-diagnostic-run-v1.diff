@@ -1,0 +1,77 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-recipe-run-v1.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-diagnostic-run-v1.py
+@@ -1,4 +1,4 @@
+-"""Three reviewed controls, then one force proof. Reuse the compiled source; no retries.
++"""One diagnostic source, three reviewed controls, then one force proof; no retries.
+ Existing guarded builders/runner own all compiler/proof monitors and cleanup.
+ This coordinator only serializes them, authenticates measured artifacts, and archives.
+ """
+@@ -11,7 +11,7 @@
+  with Path(p).open('x')as f:json.dump(d,f,indent=2);f.write('\n')
+ def pin(p):return dict(path=str(p),sha256=sha(p))
+ ap=argparse.ArgumentParser();ap.add_argument('--recipe-sha256',required=True);ap.add_argument('--run-reviewed',action='store_true');args=ap.parse_args()
+-P=L/'hol-native-promise-force-recipe-v1.json';assert sha(P)==args.recipe_sha256;recipe=load(P)
++P=L/'hol-native-promise-force-diagnostic-recipe-v1.json';assert sha(P)==args.recipe_sha256;recipe=load(P)
+ assert sha(__file__)==recipe['orchestrator']['sha256']
+ V=Path(recipe['validator']['path']);assert sha(V)==recipe['validator']['sha256'];spec=importlib.util.spec_from_file_location('recipe_validator',V);v=importlib.util.module_from_spec(spec);spec.loader.exec_module(v)
+ assert args.run_reviewed,'execution requires explicit root-reviewed recipe grant'
+@@ -55,7 +55,7 @@
+      f=raw.parent/name
+      if f.exists():
+       assert stat.S_ISREG(f.lstat().st_mode)
+-      dest=L/('hol-native-promise-force-proof-attempt1-'+name)
++      dest=L/('hol-native-promise-force-proof-attempt2-'+name)
+       with dest.open('xb')as out:out.write(f.read_bytes())
+       result['archived_raw_files'].append(dict(path=str(dest),sha256=sha(dest),original=str(f)))
+   else:result['raw_checkpoint_absent']=True
+@@ -74,29 +74,41 @@
+     assert stat.S_ISREG(Path(f).lstat().st_mode)and sha(f)==h;result[f]=h
+  return result
+ 
+-result=dict(status='recipe_not_completed',recipe_sha256=sha(P),stages=[],automatic_retry_performed=False,acceptance_promotion_performed=False,source_recompiled=False)
++result=dict(status='recipe_not_completed',recipe_sha256=sha(P),stages=[],automatic_retry_performed=False,acceptance_promotion_performed=False,source_compile_count=0)
+ try:
+  initial=v.static(recipe,live=True);put(recipe['initial_review'],initial)
+- plan,c,p=v.inputs(recipe);stages=recipe['stages']
+- cr,cw=run_helper(stages[0],[sys.executable,c['builder'],'--proposal-sha256',plan['controls_proposal']['sha256'],'--build-reviewed'])
++ plan,c,p=v.inputs(recipe);sq=load(plan['source_proposal']['path']);stages=recipe['stages']
++ sr,sw=run_helper(stages[0],[sys.executable,sq['builder'],'--proposal-sha256',plan['source_proposal']['sha256'],'--build-reviewed'])
++ result['stages'].append(dict(name='source',receipt=pin(sr),wrapper=pin(sw)));result['source_compile_count']=1
++ sa=v.source_actual(recipe,live=True);put(recipe['source_artifact_review'],sa)
++ source_extra=dict(recipe['files']);source_extra[str(P)]=sha(P)
++ source_extra.update(additions(sr,sw,stages[0]['stdoutstderr'],recipe['source_artifact_review']))
++ actualc=json.loads(json.dumps(c));actualc['actual_source_receipt']['sha256']=sha(sr)
++ for f,h in source_extra.items():
++  if f in actualc['additional_pins']:assert actualc['additional_pins'][f]==h
++  actualc['additional_pins'][f]=h
++ assert v.controls_derivative(c,actualc,sr,source_extra)
++ put(recipe['future_controls_proposal'],actualc)
++ put(recipe['source_materialization_report'],dict(status='measured_source_ABI_validated_before_controls',source_receipt=pin(sr),source_review=pin(recipe['source_artifact_review']),generated_controls_proposal=pin(recipe['future_controls_proposal']),controls_limits=actualc['limits'],no_initializer_run=True))
++ cr,cw=run_helper(stages[1],[sys.executable,actualc['builder'],'--proposal-sha256',sha(recipe['future_controls_proposal']),'--build-reviewed'])
+  result['stages'].append(dict(name='controls',receipt=pin(cr),wrapper=pin(cw)))
+  ca=v.controls_actual(recipe,cr,cw);put(recipe['controls_artifact_review'],ca)
+- extra=dict(recipe['files']);extra[str(P)]=sha(P)
+- extra.update(additions(cr,cw,stages[0]['stdoutstderr'],recipe['controls_artifact_review']))
++ extra=dict(source_extra)
++ extra.update(additions(cr,cw,stages[1]['stdoutstderr'],recipe['controls_artifact_review'],recipe['future_controls_proposal'],recipe['source_materialization_report']))
+  actual=json.loads(json.dumps(p))
+  for f,h in extra.items():
+   if f in actual['additional_pins']:assert actual['additional_pins'][f]==h
+   actual['additional_pins'][f]=h
+- assert v.derivative(p,actual,extra)
++ assert v.additions_allowed(p,actual,extra)
+  put(recipe['future_proof_proposal'],actual)
+  v.source_actual(recipe,live=False);v.controls_actual(recipe,cr,cw)
+  boundary=subprocess.run([sys.executable,actual['overrides']['queue_boundary_verifier']],capture_output=True,text=True,timeout=180)
+  put(recipe['preproof_boundary'],dict(exit_code=boundary.returncode,stdout=boundary.stdout,stderr=boundary.stderr))
+  assert boundary.returncode==0,(boundary.stdout,boundary.stderr)
+  b=json.loads(boundary.stdout);assert b['baseline_units']==433 and b['source_axioms']==3 and b['native_count']==15 and b['linux_terminal_count']==48
+- assert b['preservation_report_sha256']=='81d09f1a2e682786c1964fc81a14163acf7a9ab55b064b9956d3de88c1ae5411'
+- put(recipe['materialization_report'],dict(status='actual_control_fields_only_before_one_force_proof',source_receipt=plan['actual_source_receipt'],controls_receipt=pin(cr),generated_proof_proposal=pin(recipe['future_proof_proposal']),controls_review=pin(recipe['controls_artifact_review']),proof_limits=actual['limits'],no_proof_run_yet=True))
+- pr,pw=run_helper(stages[1],[sys.executable,actual['runner'],'--proposal-sha256',sha(recipe['future_proof_proposal']),'--run-reviewed'])
++ assert b['preservation_report_sha256']=='564bf6ca748a27b505a22c1ff8be4699013ba60b572ab24129cbfbcb24817262'
++ put(recipe['materialization_report'],dict(status='measured_source_controls_ABI_before_one_diagnostic_proof',source_receipt=pin(sr),controls_receipt=pin(cr),generated_proof_proposal=pin(recipe['future_proof_proposal']),controls_review=pin(recipe['controls_artifact_review']),proof_limits=actual['limits'],no_proof_run_yet=True))
++ pr,pw=run_helper(stages[2],[sys.executable,actual['runner'],'--proposal-sha256',sha(recipe['future_proof_proposal']),'--run-reviewed'])
+  result['stages'].append(dict(name='proof',receipt=pin(pr),wrapper=pin(pw)))
+  proof=load(pr);assert proof['status']=='native_promise_force_proof_ready_pending_independent_review'and proof['child_actual_exit_verified']and proof['new_parent_retained']and proof['closed_exports']==11 and proof['source_axioms']==3
+  result.update(status='one_force_proof_returned_success_pending_independent_endpoint_review',new_parent_identity=proof['new_parent_identity'],independent_acceptance_not_performed=True)

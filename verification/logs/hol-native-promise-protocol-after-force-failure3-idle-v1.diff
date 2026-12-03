@@ -1,0 +1,67 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-after-force-failure2-idle-v1.py
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-after-force-failure3-idle-v1.py
+@@ -45,8 +45,8 @@
+ # Preserve the accepted birth bytes and authenticate the one completed failed append.
+ def regular_bytes(path):
+  path=Path(path);assert stat.S_ISREG(path.lstat().st_mode),path;return path.read_bytes()
+-Chain=L/'hol-native-parent-preservation-after-force-failure2-plan-v1.json';assert sha(Chain)=='bd4a8c56c53cae3e44ab5523ba743c663027e7f5e0a56a4b4e4198cd9235bc87';chain=json.loads(regular_bytes(Chain))
+-assert len(chain['failure_plans'])==chain['force_failure_count']==2
++Chain=L/'hol-native-parent-preservation-after-force-failure3-plan-v1.json';assert sha(Chain)=='a8d5e657d5d93a54a6a934f4eb456a3305492b4f16348ec13bdd26dcc33e8512';chain=json.loads(regular_bytes(Chain))
++assert len(chain['failure_plans'])==chain['force_failure_count']==3
+ for entry in chain['prior_boundary_evidence']:assert hashlib.sha256(regular_bytes(entry['path'])).hexdigest()==entry['sha256']
+ log=regular_bytes(c['new_session_log']);birth=log[:c['new_session_log_bytes']]
+ assert hashlib.sha256(birth).hexdigest()==c['new_session_log_sha256']
+@@ -65,12 +65,17 @@
+   failedpins[path]=h
+  for path,h in failedpins.items():assert sha(path)==h,('changed failed force input',path)
+  assert fc['proposal_sha256']==f['failed_proposal']['sha256']and fc['old_parent_identity']==new==f['old_parent']==fp['old_parent_identity']
+- assert fc['status']=='native_promise_force_proof_failed_or_guarded'and fc['guard_stop']is None and fc['cleanup']==[]and fc['discovery_errors']==[]
++ assert fc['status']=='native_promise_force_proof_failed_or_guarded'and fc['guard_stop']is None and fc['discovery_errors']==[]
++ deadline=f.get('deadline_failure',False)
++ if deadline:
++  assert f['force_executed_failed_requests']==3 and f['expected_failure']=='native warm180second deadline'and f['expected_failure']in fc['exception']
++  assert fc['cleanup']==[dict(identity=fc['child_identity'],signal='SIGTERM')]and fc['elapsed_seconds']>=180
++ else:assert fc['cleanup']==[]and 0<fc['elapsed_seconds']<180
+  assert fc['old_parent_never_signalled']and not fc['new_parent_retained']and not fc['old_active_file_exists']and fc['remaining_authenticated_new_processes']==[]
+  assert fc['request_sent']and fc['child_acknowledged']and fc['child_identity']==fc['acknowledged_identity']==f['failed_child']
+  assert fc['new_groups']=={str(fc['child_identity']['pgid']):fc['child_identity']}
+  assert fc['limits']==fp['limits']==f['limits']==dict(seconds=180,group_rss_kib=1048576,host_free_kib=2097152,host_free_percent=20,prelaunch_free_kib=4194304)
+- assert 0<fc['elapsed_seconds']<180 and fc['peak_new_groups_rss_kib']<1048576 and fc['minimum_actual_free_kib']>=2097152 and fc['minimum_pressure_free_percent']>=20
++ assert fc['peak_new_groups_rss_kib']<1048576 and fc['minimum_actual_free_kib']>=2097152 and fc['minimum_pressure_free_percent']>=20
+  assert fw['status']=='single_recipe_helper_terminal'and fw['stage']=='proof'and fw['helper_exit_code']==1 and fw['helper_reaped']and fw['remaining_helper_group']==[]
+  assert fw['helper_group_readback_error']is None and fw['exception']is None and not fw['stop_forwarded_to_exact_helper']and not fw['automatic_retry_performed']and not fw['acceptance_promotion_performed']
+  assert fw['raw_checkpoint_sha256']==fw['durable_checkpoint_sha256']==f['checkpoint']['sha256']
+@@ -88,9 +93,16 @@
+  assert hashlib.sha256(request).hexdigest()==fc['request_sha256']==fp['request_sha256']
+  ftarget=regular_bytes(fc['target_log']);assert hashlib.sha256(ftarget).hexdigest()==fc['target_log_sha256']==f['target_log']['sha256']
+  assert ftarget==regular_bytes(f['target_log']['path']);ftext=ftarget.decode()
+- markers=['[NATIVE PROMISE FORCE ADMITTED] '+str(fc['child_identity']['pid'])+' '+fp['nonce'],'[NATIVE PROMISE PROTOCOL FAIL]','[NATIVE PROMISE PROTOCOL CHILD EXIT] 1','[NATIVE PROMISE PROTOCOL READY]']
++ admitted='[NATIVE PROMISE FORCE ADMITTED] '+str(fc['child_identity']['pid'])+' '+fp['nonce']
++ if deadline:
++  markers=[admitted,f['expected_signal_line'],'[NATIVE PROMISE PROTOCOL READY]']
++  assert f['expected_signal_line']=='[NATIVE PROMISE PROTOCOL CHILD SIGNAL] -11'
++  assert '[NATIVE PROMISE PROTOCOL FAIL]'not in ftext and '[NATIVE PROMISE PROTOCOL CHILD EXIT]'not in ftext
++ else:
++  markers=[admitted,'[NATIVE PROMISE PROTOCOL FAIL]','[NATIVE PROMISE PROTOCOL CHILD EXIT] 1','[NATIVE PROMISE PROTOCOL READY]']
++  assert f['expected_failure']in ftext and f['expected_binding']in ftext
+  assert all(ftext.count(v)==1 for v in markers)and [ftext.index(v)for v in markers]==sorted(ftext.index(v)for v in markers)
+- assert f['expected_failure']in ftext and f['expected_binding']in ftext and ftext.endswith(markers[-2]+'\n'+markers[-1]+'\n')
++ assert ftext.endswith(markers[-2]+'\n'+markers[-1]+'\n')
+  assert re.findall(r'^\[SOURCE FORCE STAGE\] (\S+)$',ftext,re.M)==f['expected_stage_labels']
+  for absent in ['[SOURCE ACTUAL PROMISE FORCE VERIFIED]','[NATIVE PROMISE FORCE EXPORT]','[NATIVE PROMISE FORCE EXPORT AUDIT PASS]','[NATIVE PROMISE FORCE SERVER STARTED]','[NATIVE PROMISE PROTOCOL PASS]']:
+   assert absent not in ftext
+@@ -101,7 +113,7 @@
+   assert ftext[ftext.index(marker):ftext.index('[NATIVE PROMISE PROTOCOL FAIL]')]==f['expected_residual']
+  assert fc['old_log_offset']==expected_force_offset and log[expected_force_offset:expected_force_offset+len(ftarget)]==ftarget
+  expected_force_offset+=len(ftarget)
+- force_failures.append(dict(plan_sha256=sha(F),checkpoint_sha256=f['checkpoint']['sha256'],wrapper_sha256=f['wrapper']['sha256'],failed_child=fc['child_identity'],helper_pid=fw['helper_pid'],child_exit_code=1,child_reaped_by_parent=True,helper_exit_code=1,helper_reaped=True,request_complete=True,request_bytes=644,old_log_offset=fc['old_log_offset'],target_log_sha256=fc['target_log_sha256'],new_parent_accepted=False,accepted_force_exports=0))
++ force_failures.append(dict(plan_sha256=sha(F),checkpoint_sha256=f['checkpoint']['sha256'],wrapper_sha256=f['wrapper']['sha256'],failed_child=fc['child_identity'],helper_pid=fw['helper_pid'],child_exit_code=(None if deadline else 1),child_signal_OCaml=(-11 if deadline else None),deadline_cleanup=deadline,child_reaped_by_parent=True,helper_exit_code=1,helper_reaped=True,request_complete=True,request_bytes=644,old_log_offset=fc['old_log_offset'],target_log_sha256=fc['target_log_sha256'],new_parent_accepted=False,accepted_force_exports=0))
+ assert expected_force_offset==len(log),'unreviewed trailing force parent log data'
+ force_failure=force_failures[-1]
+ oldlog=(O/'session.log').read_bytes();assert oldlog[c['old_log_offset']:]==tail.encode()
+@@ -120,4 +132,4 @@
+  assert not[x for x in rows if x['pgid']==ident['pgid']]
+  if any(x['pid']==ident['pid']for x in rows):assert subprocess.check_output(['/bin/ps','-p',str(ident['pid']),'-o','lstart='],text=True,timeout=10).strip()!=ident['start_lstart']
+  assert not[x for x in rows if x['pid']==failure['helper_pid']or x['pgid']==failure['helper_pid']]
+-print(json.dumps(dict(status='native_promise_protocol_exact_parents_idle_after_force_failure2_verified',force_failure=force_failure,force_failure_chain=force_failures,current36025_log_sha256=hashlib.sha256(log).hexdigest(),plan_sha256=sha(M),checkpoint_sha256=m['proof_checkpoint']['sha256'],new_parent=new,old_parent=old,baseline_units=433,closed_exports=21,source_axioms=3,no_active_child=True,complete_success_suffix_sha256=c['target_log_sha256'],no_unreviewed_trailing_log=True,read_only=True),sort_keys=True))
++print(json.dumps(dict(status='native_promise_protocol_exact_parents_idle_after_force_failure3_verified',force_failure=force_failure,force_failure_chain=force_failures,current36025_log_sha256=hashlib.sha256(log).hexdigest(),plan_sha256=sha(M),checkpoint_sha256=m['proof_checkpoint']['sha256'],new_parent=new,old_parent=old,baseline_units=433,closed_exports=21,source_axioms=3,no_active_child=True,complete_success_suffix_sha256=c['target_log_sha256'],no_unreviewed_trailing_log=True,read_only=True),sort_keys=True))

@@ -1,0 +1,260 @@
+{
+  "status": "fixed_abandoned_direct_source_ABI_controls_ABI_one_proof_requires_root_grant",
+  "plan": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-plan-v1.json",
+    "sha256": "c3cce7808ebde0137ac6168e5b2e208b86d8c4a64a97c4bd3d92fd7b8a6d100a"
+  },
+  "validator": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-validate-v1.py",
+    "sha256": "4568369de41bfbfafca50e0d42814b72a4540b90a7bbd61050e20b76faf9be1f"
+  },
+  "orchestrator": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-run-v1.py",
+    "sha256": "04243a3f26ef4cd06be6d55f87b7eb6de26a4127bb109698980a3ce9aa4e2bfb"
+  },
+  "reviewer": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-review-v1.py",
+    "sha256": "4428c6b9c69edf3144b5524af8d896f8a1c1e16efaa188719bc61082010f066e"
+  },
+  "source_artifact_reviewer": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-artifact-review-v1.py",
+    "sha256": "98f4d3dc4c8d764a369c377759e22848f36fc777ecc5796122fa573a55460624"
+  },
+  "source_artifact_delta": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-artifact-delta-v1.json",
+    "sha256": "febb1d79be1772a7134f94d7586d5ecb93b191a949b1b3aed96cc1457fba70fe"
+  },
+  "validator_delta": {
+    "template": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-unresolved-direct-validate-v1.py",
+      "sha256": "0bd40836835f71e5f151153022604c52ff62d6000d95b6ffe1810e8509d2b0e9"
+    },
+    "current": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-validate-v1.py",
+      "sha256": "4568369de41bfbfafca50e0d42814b72a4540b90a7bbd61050e20b76faf9be1f"
+    },
+    "diff": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-validate-v1.diff",
+      "sha256": "a6bd0254b93836db2e9c8eb3d060065e3f6416079b2495b3964c60fde21f9707"
+    },
+    "replacements": [
+      {
+        "before": "parents['force_executed_failure_count']==3",
+        "after": "parents['force_executed_failure_count']==4"
+      },
+      {
+        "before": " core=ref(repair['retained_core']).read_text().splitlines()\n for excerpt in repair['retained_core_excerpts']:\n  text='\\n'.join(core[excerpt['start']-1:excerpt['end']])+'\\n'\n  assert text==excerpt['text']and hashlib.sha256(text.encode()).hexdigest()==excerpt['sha256']\n ref(repair['accepted_read_provider'])\n assert 'SOURCE_PROMISE_READ_RESOLVED'in repair['new_body']and repair['new_body'].count('DISCH_THEN SUBST_ALL_TAC')==3",
+        "after": " ref(repair['accepted_read_provider'])\n target=ref(repair['prior_target']).read_text();checkpoint=load(ref(repair['prior_checkpoint']))\n assert checkpoint['guard_stop']is None and checkpoint['cleanup']==[]and checkpoint['elapsed_seconds']<180\n assert 'Source_actual_promise_force.SOURCE_FORCE_ABANDONED_GET'in target and 'solve_goal: Too deep'in target\n assert repair['new_body'].count('DISJ2_TAC')==4 and repair['new_body'].count('DISJ1_TAC')==1 and repair['new_body'].count('EXISTS_TAC')==3\n assert 'EXISTS_TAC `([],[]):source_promise_payload`'in repair['new_body']and 'ASM_REWRITE_TAC[SOURCE_PROMISE_READ]'in repair['new_body']"
+      },
+      {
+        "before": " assert 'print_goal'not in source and 'SOURCE_PROMISE_READ_RESOLVED'in repair['new_body']",
+        "after": " assert 'print_goal'not in source and 'ASM_REWRITE_TAC[SOURCE_PROMISE_READ]'in repair['new_body']"
+      },
+      {
+        "before": "force_unresolved_direct_source_controls_one_proof_static_passed_no_execution",
+        "after": "force_abandoned_direct_source_controls_one_proof_static_passed_no_execution"
+      },
+      {
+        "before": "direct_constructor_equalities_and_resolved_read_contradiction=True",
+        "after": "direct_Get_constructor_witnesses_and_abandoned_read=True"
+      }
+    ]
+  },
+  "orchestrator_delta": {
+    "template": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-unresolved-direct-run-v1.py",
+      "sha256": "eaec040e9ea1ec0e5bf296f2cbe694ab6be7c4184796bd3b71dcd8d0d4457e85"
+    },
+    "current": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-run-v1.py",
+      "sha256": "04243a3f26ef4cd06be6d55f87b7eb6de26a4127bb109698980a3ce9aa4e2bfb"
+    },
+    "diff": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-run-v1.diff",
+      "sha256": "3a736c8388ca6a7931dc0245532869d7fb86815eae81b9e73057858532851328"
+    },
+    "replacements": [
+      {
+        "before": "hol-native-promise-force-unresolved-direct-recipe-v1.json",
+        "after": "hol-native-promise-force-abandoned-direct-recipe-v1.json"
+      },
+      {
+        "before": "hol-native-promise-force-proof-attempt4-",
+        "after": "hol-native-promise-force-proof-attempt5-"
+      },
+      {
+        "before": "068f91b4d2d960e825c60a2aa46f90d8a0b6f253d6ff35e128a6c855da34b3d0",
+        "after": "ef41579fff4ec662fc76474fcc9faa887df50fb8c3d718c84d7f552d348468ff"
+      },
+      {
+        "before": "measured_source_controls_ABI_before_one_unresolved_direct_proof",
+        "after": "measured_source_controls_ABI_before_one_abandoned_direct_proof"
+      }
+    ]
+  },
+  "reviewer_delta": {
+    "template": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-unresolved-direct-review-v1.py",
+      "sha256": "df8a5df45be04db079668f916489c6cdd82af22c8701481892e455bb0b312986"
+    },
+    "current": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-review-v1.py",
+      "sha256": "4428c6b9c69edf3144b5524af8d896f8a1c1e16efaa188719bc61082010f066e"
+    },
+    "diff": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-review-v1.diff",
+      "sha256": "79a0d458afbbe272e084a9f5ca87ce8d0d8b753483e72b1a8a1dc81091ce9fd4"
+    },
+    "replacements": [
+      {
+        "before": "hol-native-promise-force-unresolved-direct-recipe-v1.json",
+        "after": "hol-native-promise-force-abandoned-direct-recipe-v1.json"
+      }
+    ]
+  },
+  "source_limits": {
+    "seconds_per_command": 30,
+    "group_rss_kib": 1048576,
+    "host_free_kib": 2097152,
+    "host_free_percent": 20,
+    "prelaunch_free_kib": 6291456
+  },
+  "controls_limits": {
+    "seconds_per_command": 30,
+    "group_rss_kib": 1048576,
+    "host_free_kib": 2097152,
+    "host_free_percent": 20,
+    "prelaunch_free_kib": 3145728
+  },
+  "proof_limits": {
+    "seconds": 180,
+    "group_rss_kib": 1048576,
+    "host_free_kib": 2097152,
+    "host_free_percent": 20,
+    "prelaunch_free_kib": 4194304
+  },
+  "ordered_execution": [
+    "one_source_compile",
+    "actual_source_ABI",
+    "three_controls",
+    "actual_control_ABI_and_ordered_globals",
+    "one_proof"
+  ],
+  "one_source_compile_only": true,
+  "one_proof_only": true,
+  "automatic_retry_or_repair": false,
+  "acceptance_promotion": false,
+  "native_live_parents_preserved": 15,
+  "linux_terminal_historical": 48,
+  "success_requires_independent_endpoint_review_after_return": true,
+  "stages": [
+    {
+      "name": "source",
+      "stdoutstderr": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-build-attempt5-stdoutstderr.log",
+      "receipt": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-build-attempt5-checkpoint.json",
+      "wrapper": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-build-attempt5-wrapper.json",
+      "raw_receipt": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/promise-force-build-v5/build-checkpoint.json"
+    },
+    {
+      "name": "controls",
+      "stdoutstderr": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-controls-v5-build-attempt1-stdoutstderr.log",
+      "receipt": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-controls-v5-build-attempt1-checkpoint.json",
+      "wrapper": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-controls-v5-build-attempt1-wrapper.json",
+      "raw_receipt": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/promise-force-controls-build-v5/build-checkpoint.json"
+    },
+    {
+      "name": "proof",
+      "stdoutstderr": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-proof-attempt5-stdoutstderr.log",
+      "receipt": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-proof-attempt5-checkpoint.json",
+      "wrapper": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-proof-attempt5-wrapper.json",
+      "raw_receipt": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/promise-force-request-v5/checkpoint.json"
+    }
+  ],
+  "initial_review": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-attempt1-initial-review.json",
+  "source_artifact_review": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-attempt1-source-actual-review.json",
+  "controls_artifact_review": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-attempt1-controls-actual-review.json",
+  "preproof_boundary": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-attempt1-preproof-boundary.json",
+  "source_materialization_report": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-attempt1-source-materialization.json",
+  "materialization_report": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-attempt1-proof-materialization.json",
+  "result": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-attempt1-result.json",
+  "future_controls_proposal": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-controls-build-proposal-v5.json",
+  "future_proof_proposal": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-proof-proposal-v5.json",
+  "files": {
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-build-proposal-v6.json": "59dcd2020edd8b9e95c09ac939f61f25f8677227c5d13bc7f456794503b83d69",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-build-v1.py": "48ec569a9bc41bca04db043d36f0eb18a6f0f4cf20167dd136577490b0a5b0c3",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-build-v6.py": "eff922f81cab6dda6b90d666ac026d2e608a529454a3a42713a452382a18ea70",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-build-v6.diff": "08462548e884621cf57d16bd2c65e33e8ea68e75b2f95d21470324eda2687df5",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-controls-template-v5.json": "6ca8269a6f1d58c463e55845971c8da86d56e0477b5a307e779fd58a2a598c66",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-proof-template-v5.json": "245b144711cda5baf1c5616214bb83591350c67f488f879d902a7fe521420b6d",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-admission-v4.ml": "58cae62f710627a23668d7d204ad1aa93d280a7dd8a2aac6b96e128ec628e654",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-admission-v5.ml": "30a5ab8364540f3b31f930219a6f135edc37a1ee58b21a4b1a00124cb4394f9a",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-admission-v5.diff": "b5285b510b4506c17642c16d1012fd57f2c52b10ba7273642688c11cdfb11311",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-export-audit-v4.ml": "d740760a3a2bcbcb912a3d442512006b98c1e6c27daaab0d1daf67a7481e71f2",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-export-audit-v5.ml": "d740760a3a2bcbcb912a3d442512006b98c1e6c27daaab0d1daf67a7481e71f2",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-export-audit-v5.diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-server-v4.ml": "c00e33f98be8316e2ea22c63920f10b2e31ed1e10f856e66f68ec1861590399f",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-server-v5.ml": "a2ffd72c57c1622856fa59860198f1ba56a6b63607584c434e2618bc0431cc16",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-server-v5.diff": "25eab45173fcb06698018b29de32d51ce0baa89c8e3ae531ecb7ca29a252c4e0",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-controls-build-v1.py": "3474546b02c325546225e28e5538c706e4db01e44dd21c7c8b627879aee6668b",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-controls-build-v5.py": "4218b5f39d3043aa1ad892ff3089c0cac16f5df02712b1a2c7f832808375f373",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-controls-build-v5.diff": "2cadd74ca74bf16a4a7c4c4c175433767f90f48db103d6b94e19ed8b9ccc55f7",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-proof-v1.py": "08aff62d55efa58ec7c8c63af2e0a657f3130210638482b18cabe08900f442a8",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-proof-v5.py": "edcad43fa4205c991c96dd66a1d27837ee3fd6a4bc002c902721b292ef5c11be",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-proof-v5.diff": "42ffa794fffdd7d6d7be9d67fbe90df2bf152f60df5921332510889cb38a83e1",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-native-boundary-v5.py": "e55003548ee3853e03321c1904cc4c71caf33dcaffa9aeceb05675b8fb49aa9a",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-native-boundary-v4.py": "a5e7a7556184b697d9261c45a01ec40847dd94937909a0eb0c2ffcc7c5960adb",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-native-boundary-v5.diff": "c819f91c5d8a513a1fe90101e71cf16ce11ca173243a88126fd9c9637454f0ce",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-controls-proof-plan-v1.json": "032e24f6c4320fa4bb6c57cc9ac3155ce9dbffa3e0a1289fe95ffa3048c1a202",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-controls-build-proposal-v1.json": "f3773b694adbe911a1a60e34b55d4766f84f25a48fbd42f60fc1ae499799468d",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-proof-template-v1.json": "c877e201ad56f7ffd368805be03eaaf5097a03fb6b199e6487dc9afc75f754dd",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-build-proposal-v1.json": "91f30974d279e7c0c0582622f59d5b357d1cba85cf3ac488f942cdbe37cde8cc",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-source-plan-v1.json": "8c99d9fcb4c7080c24d9925610c4d17f9367451e5bf20e707ab5491020d60ce1",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-plan-v1.json": "c3cce7808ebde0137ac6168e5b2e208b86d8c4a64a97c4bd3d92fd7b8a6d100a",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-validate-v1.py": "4568369de41bfbfafca50e0d42814b72a4540b90a7bbd61050e20b76faf9be1f",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-run-v1.py": "04243a3f26ef4cd06be6d55f87b7eb6de26a4127bb109698980a3ce9aa4e2bfb",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-review-v1.py": "4428c6b9c69edf3144b5524af8d896f8a1c1e16efaa188719bc61082010f066e",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-artifact-review-v1.py": "98f4d3dc4c8d764a369c377759e22848f36fc777ecc5796122fa573a55460624",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-artifact-delta-v1.json": "febb1d79be1772a7134f94d7586d5ecb93b191a949b1b3aed96cc1457fba70fe",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-unresolved-direct-validate-v1.py": "0bd40836835f71e5f151153022604c52ff62d6000d95b6ffe1810e8509d2b0e9",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-validate-v1.diff": "a6bd0254b93836db2e9c8eb3d060065e3f6416079b2495b3964c60fde21f9707",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-unresolved-direct-run-v1.py": "eaec040e9ea1ec0e5bf296f2cbe694ab6be7c4184796bd3b71dcd8d0d4457e85",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-run-v1.diff": "3a736c8388ca6a7931dc0245532869d7fb86815eae81b9e73057858532851328",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-unresolved-direct-review-v1.py": "df8a5df45be04db079668f916489c6cdd82af22c8701481892e455bb0b312986",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-review-v1.diff": "79a0d458afbbe272e084a9f5ca87ce8d0d8b753483e72b1a8a1dc81091ce9fd4",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-unresolved-direct-artifact-review-v1.py": "82e4677b1113742415b82268aee37070f9490925bcb0a6fafcd596c86da71860",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-artifact-review-v1.diff": "f47a7583832a9290ba15605a87b303f0e0a42876b10976dd767624651229ca3e",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/hol-light/source_actual_promise_force_abandoned_direct.ml": "74465b7a7a73a4406ae29715af0352419209dc2382394ea6e1a7484cce99bbdf",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-parent-preservation-after-force-failure4-review-v1.py": "59e6af730f68a8a7e10cd87d7b7e3ed6c0fd8e6f0ecb5f72dd7cd9563e50e8b4",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-parent-preservation-after-force-failure4-parser-review-v1.json": "ef41579fff4ec662fc76474fcc9faa887df50fb8c3d718c84d7f552d348468ff",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-protocol-after-force-failure4-idle-v1.py": "146a855821b744299dc50711798ba897482f837cad6c46676da65defd1583c8f",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-unresolved-direct-recipe-v1.json": "aef3ec726695f8b39fff17a8ceefe750edfd34f43257096a428620f910a4c683"
+  },
+  "future_exclusive_paths": [
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/promise-force-build-v5",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/promise-force-controls-build-v5",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/promise-force-request-v5",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/promise-force-session-v5",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-controls-build-proposal-v5.json",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-proof-proposal-v5.json",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-build-attempt5-stdoutstderr.log",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-build-attempt5-checkpoint.json",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-build-attempt5-wrapper.json",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-controls-v5-build-attempt1-stdoutstderr.log",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-controls-v5-build-attempt1-checkpoint.json",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-controls-v5-build-attempt1-wrapper.json",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-proof-attempt5-stdoutstderr.log",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-proof-attempt5-checkpoint.json",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-proof-attempt5-wrapper.json",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-attempt1-initial-review.json",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-attempt1-source-actual-review.json",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-attempt1-controls-actual-review.json",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-attempt1-preproof-boundary.json",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-attempt1-source-materialization.json",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-attempt1-proof-materialization.json",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-abandoned-direct-attempt1-result.json",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-proof-attempt5-target.log",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-proof-attempt5-request.txt",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-proof-attempt5-child-identity.txt",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-promise-force-proof-attempt5-export-ledger.json"
+  ]
+}
