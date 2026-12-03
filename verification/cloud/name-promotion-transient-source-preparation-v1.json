@@ -1,0 +1,76 @@
+{
+  "recorded_utc": "2026-12-03T23:18:12.669094+00:00",
+  "author": "/root/obligation_audit",
+  "status": "independently_source_reviewed_uncompiled_additive_draft",
+  "ready": false,
+  "full_port_complete": false,
+  "proof_acceptance": false,
+  "compiler_jobs_run": false,
+  "kernel_jobs_run": false,
+  "source": {
+    "path": "rocq/AguaLArenaTypedNamePromotionWF.v",
+    "sha256": "2a537c2eb3928c55802e138a901199d1a4c2a3a5b6dcda9481d17bd14664b398",
+    "lines": 153,
+    "proof_qed_pairs": 7,
+    "frozen_copy": "verification/cloud/evidence/name-promotion-transient-source-v1/AguaLArenaTypedNamePromotionWF.v"
+  },
+  "independent_review": {
+    "path": "verification/cloud/typed-name-promotion-wf-source-review-v1.json",
+    "sha256": "0b6a2dcf711513a043b354a0bd2ee44319f3652d252602864856294a3ee0da1c"
+  },
+  "plan": {
+    "path": "verification/cloud/name-promotion-transient-linux-dependencies-v1.json",
+    "sha256": "0e3c849b335706dc5bc9b2b49b3bbe74f072d86274ad6314419da1c9442c4197",
+    "module_count": 492,
+    "baseline_prerequisite_count": 491,
+    "generated_sources": 0
+  },
+  "source_pins": {
+    "path": "verification/cloud/name-promotion-transient-linux-source-pins-v1.json",
+    "sha256": "56929eb163c5ea2e1556326b613822a1da43a031e9558aa9500c1b4f3432626a"
+  },
+  "upstream_sources": {
+    "/workspace/upstream-con-agua/vendor/con-ron/ConRon/Arena/WF.lean": "05bb9b1316f924ceb8fa78273b19d668f873bf234d983c7034be2da8fe2e265d",
+    "/workspace/upstream-con-agua/vendor/con-ron/ConRon/Arena/WFProofs.lean": "569ba729db56f67f1cf5a56d6c4a2b042f6b7172b10f0e32e0e00551345e57d9",
+    "/workspace/upstream-con-agua/vendor/con-ron/ConRon/Arena/Store.lean": "50debe5495062a876310838a45951f28235ed38cfb048debb836a23506153656",
+    "/workspace/upstream-con-agua/vendor/con-ron/ConRon/Arena/Promote.lean": "d5d661ab901a1c5ad7e91d42f262e5b00d4ae3e53385511a905a3e6e04a72bfc",
+    "/workspace/upstream-con-agua/ConAgua/Arena/PromoteTwin.lean": "cea6c600f3dac5218fb54e20a37cc1f2598f63536d83005e650bf39610a68a20",
+    "/workspace/upstream-con-agua/ConAgua/Arena/PromoteCopy.lean": "8665cc4006bba52fb910ef619538b1661c3070dcd55fa5a78b15847b0c5fe0ac",
+    "/workspace/upstream-con-agua/ConAgua/Arena/Promote.lean": "74ff2b90042c8274919f974e982e9167be57abe9e74c362355f852484f7367bd"
+  },
+  "derived_results": [
+    "Full NWFAt implies exactly the eleven-clause NWFAt-prime analogue.",
+    "Adding the original freshness condition to the transient invariant reconstructs unchanged full NWFAt.",
+    "Concrete nResetScratch/nDropScratch reconstruct full NWFAt from transient input, deriving scratch cons/freshness from genuinely empty reset tables.",
+    "Persistent canonical denotation survives nDropScratch, using accepted rank-based canonical-fuel theorem."
+  ],
+  "not_claimed": [
+    "Preservation of the transient invariant by source internPersistent/promoteN is not proved in this draft.",
+    "Physical pi_nstr clears then restores a saved flag and needs a separate bracket relation; NPromotionWFAt retains scrOff and cannot describe retained scratch rows while its flag is false.",
+    "No pool_alloc0, embedded copy0Loop, pool_copy0, actual scratch_reset, physical heap correspondence or whole promotion bracket is executed or proved here.",
+    "No accepted full invariant or historical source/checkpoint is weakened or edited."
+  ],
+  "scheduling_gate": [
+    "Wait for current push/writer879 kernel and scope review as instructed; no acceptance is inferred.",
+    "Only root may schedule the exclusive proof slot after current resource admission.",
+    "Actual coqdep, fresh compilation, recursive kernel audit and independent result review are mandatory."
+  ],
+  "prepared_command_not_run": [
+    "python3",
+    "verification/cloud/rocq_fresh.py",
+    "--plan",
+    "verification/cloud/name-promotion-transient-linux-dependencies-v1.json",
+    "--source-pins",
+    "verification/cloud/name-promotion-transient-linux-source-pins-v1.json",
+    "--prefix",
+    "/workspace/.proof-native/opam/conleche-linux",
+    "--build",
+    "/workspace/.proof-native/name-promotion-transient-linux-fresh-v1",
+    "--compile-rss-gib",
+    "12",
+    "--audit-rss-gib",
+    "16",
+    "--reserve-gib",
+    "7"
+  ]
+}

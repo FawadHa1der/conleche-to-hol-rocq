@@ -1,0 +1,281 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-03T23:17:09.467777+00:00",
+  "reviewer": "/root/obligation_audit/pending_caller_review",
+  "scope": "Independent read-only source review of additive promotion-window invariant and typed reset/drop lemmas; no compiler/kernel execution.",
+  "ready": false,
+  "proof_acceptance": false,
+  "full_port_complete": false,
+  "source_review_passed": true,
+  "source": {
+    "path": "rocq/AguaLArenaTypedNamePromotionWF.v",
+    "sha256": "2a537c2eb3928c55802e138a901199d1a4c2a3a5b6dcda9481d17bd14664b398",
+    "bytes": 7344
+  },
+  "expected_frozen_sha256": "2a537c2eb3928c55802e138a901199d1a4c2a3a5b6dcda9481d17bd14664b398",
+  "frozen_hash_matches": true,
+  "upstream_pins": [
+    {
+      "path": "/workspace/upstream-con-agua/vendor/con-ron/ConRon/Arena/WF.lean",
+      "sha256": "05bb9b1316f924ceb8fa78273b19d668f873bf234d983c7034be2da8fe2e265d",
+      "bytes": 25866
+    },
+    {
+      "path": "/workspace/upstream-con-agua/vendor/con-ron/ConRon/Arena/WFProofs.lean",
+      "sha256": "569ba729db56f67f1cf5a56d6c4a2b042f6b7172b10f0e32e0e00551345e57d9",
+      "bytes": 328747
+    },
+    {
+      "path": "/workspace/upstream-con-agua/vendor/con-ron/ConRon/Arena/Store.lean",
+      "sha256": "50debe5495062a876310838a45951f28235ed38cfb048debb836a23506153656",
+      "bytes": 70074
+    },
+    {
+      "path": "/workspace/upstream-con-agua/ConAgua/Arena/Promote.lean",
+      "sha256": "74ff2b90042c8274919f974e982e9167be57abe9e74c362355f852484f7367bd",
+      "bytes": 40985
+    },
+    {
+      "path": "/workspace/upstream-con-agua/ConAgua/Arena/PromoteCopy.lean",
+      "sha256": "8665cc4006bba52fb910ef619538b1661c3070dcd55fa5a78b15847b0c5fe0ac",
+      "bytes": 24908
+    },
+    {
+      "path": "/workspace/upstream-con-agua/ConAgua/Arena/PromoteTwin.lean",
+      "sha256": "cea6c600f3dac5218fb54e20a37cc1f2598f63536d83005e650bf39610a68a20",
+      "bytes": 12513
+    },
+    {
+      "path": "/workspace/upstream-con-agua/ConAgua/Arena/PromoteFlag.lean",
+      "sha256": "dccc8cb6c95a96de021d9ea193d9791a38dc2884b0f2764c3849716d94f03708",
+      "bytes": 4861
+    },
+    {
+      "path": "/workspace/upstream-con-agua/ConAgua/Arena/PromotePi.lean",
+      "sha256": "3a452753dc1e7fc23e20c95852aca8ecef126395db292ebfa4274f436c0e59eb",
+      "bytes": 36843
+    },
+    {
+      "path": "/workspace/upstream-con-agua/ConAgua/Arena/Scratch.lean",
+      "sha256": "8773de10af663cd33a9d0810c947d4c69a25f891e220f5823f048547cd05cb89",
+      "bytes": 15887
+    },
+    {
+      "path": "/workspace/upstream-con-agua/ConAgua/Arena/ScratchRefine.lean",
+      "sha256": "0b8943da02ab82f6935f1ff8e7cf4fad9cc8903c97aa58ca91f6477f6bb960d7",
+      "bytes": 47029
+    }
+  ],
+  "upstream_mapping": {
+    "NPromotionWFAt": "ConRon/Arena/WF.lean:362-379 NWFAt' (exact eleven source clauses, in order)",
+    "n_promotion_of_full": "WF.lean:481 NWFAt'.of_wf",
+    "n_promotion_reset_full": "WFProofs.lean:1891 NStore.wf_of_scr_empty specialized to the real nResetScratch definition",
+    "n_promotion_drop_full": "WFProofs.lean:7260 NStore.dropScratch_wfAt'",
+    "n_promotion_drop_denotation": "Promotion rank projection followed by existing n_denote_drop_persistent"
+  },
+  "source_checks": {
+    "field_names": [
+      "n_promotion_children",
+      "n_promotion_rank_p",
+      "n_promotion_rank_s",
+      "n_promotion_cons_p",
+      "n_promotion_cons_s",
+      "n_promotion_der_exact",
+      "n_promotion_sized_p",
+      "n_promotion_sized_s",
+      "n_promotion_cap_p",
+      "n_promotion_cap_s",
+      "n_promotion_scratch_off"
+    ],
+    "exact_full_NWFAt_fields_after_removing_only_fresh_and_renaming_prefix": true,
+    "all_twelve_original_full_NWFAt_fields_unchanged": true,
+    "reset_proof_matches_existing_n_reset_wf_at_after_projection_renaming": true,
+    "proof_script_count": 7,
+    "qed_count": 7,
+    "admission_or_axiom_directives": [],
+    "original_full_WF_source": {
+      "path": "rocq/AguaLArenaTypedNameWF.v",
+      "sha256": "6a948574907967b0c5401c456fe25e37c891b3c2db945fab58d9408e641e6a1c",
+      "bytes": 11504
+    },
+    "public_theorems": [
+      "n_promotion_of_full",
+      "n_promotion_with_fresh",
+      "n_promotion_rank",
+      "n_promotion_reset_full",
+      "n_promotion_drop_full",
+      "n_promotion_drop_store_wf",
+      "n_promotion_drop_denotation"
+    ],
+    "direct_prerequisite_count": 9,
+    "all_direct_prerequisite_sources_match_accepted5684": true,
+    "direct_prerequisite_pins": [
+      {
+        "module": "AguaLArenaHandle",
+        "path": "rocq/AguaLArenaHandle.v",
+        "sha256": "3b4a7f3531e81f470c372578c7ea27806cbbd3639f182d1c07f5bde6f8ca3729",
+        "bytes": 3170,
+        "accepted5684_source_sha256": "3b4a7f3531e81f470c372578c7ea27806cbbd3639f182d1c07f5bde6f8ca3729",
+        "source_matches": true
+      },
+      {
+        "module": "AguaLArenaTable",
+        "path": "rocq/AguaLArenaTable.v",
+        "sha256": "1f403eb3421219edb5ae572b286111b5ef915f0fd242c1a56c1aefb022ef8fbc",
+        "bytes": 2997,
+        "accepted5684_source_sha256": "1f403eb3421219edb5ae572b286111b5ef915f0fd242c1a56c1aefb022ef8fbc",
+        "source_matches": true
+      },
+      {
+        "module": "AguaLArenaTypedNameDenotation",
+        "path": "rocq/AguaLArenaTypedNameDenotation.v",
+        "sha256": "84d3281a8c83afbb935bae17d10602e63027e17843efd7eba6ca494e64190867",
+        "bytes": 5925,
+        "accepted5684_source_sha256": "84d3281a8c83afbb935bae17d10602e63027e17843efd7eba6ca494e64190867",
+        "source_matches": true
+      },
+      {
+        "module": "AguaLArenaTypedNameLevelStore",
+        "path": "rocq/AguaLArenaTypedNameLevelStore.v",
+        "sha256": "148705f4bbf6c9225417c20fc00a66a1133bce96f1166a6689f09b27ec58f28b",
+        "bytes": 10879,
+        "accepted5684_source_sha256": "148705f4bbf6c9225417c20fc00a66a1133bce96f1166a6689f09b27ec58f28b",
+        "source_matches": true
+      },
+      {
+        "module": "AguaLArenaTypedNameOperations",
+        "path": "rocq/AguaLArenaTypedNameOperations.v",
+        "sha256": "55b7e04258f7d3fe0bcb160da8823f08f81168ee19a1102a93819bf13106aae0",
+        "bytes": 6735,
+        "accepted5684_source_sha256": "55b7e04258f7d3fe0bcb160da8823f08f81168ee19a1102a93819bf13106aae0",
+        "source_matches": true
+      },
+      {
+        "module": "AguaLArenaTypedNameProjection",
+        "path": "rocq/AguaLArenaTypedNameProjection.v",
+        "sha256": "e08cc9b32ae7e4fdd6d764cd2ea412b64dc0b83522e30318a57392d9b7cad73b",
+        "bytes": 8739,
+        "accepted5684_source_sha256": "e08cc9b32ae7e4fdd6d764cd2ea412b64dc0b83522e30318a57392d9b7cad73b",
+        "source_matches": true
+      },
+      {
+        "module": "AguaLArenaTypedNameRank",
+        "path": "rocq/AguaLArenaTypedNameRank.v",
+        "sha256": "45b1ebf0b940394c8af28042f1ce6428540665a7c316a58b2599c87df6171dc6",
+        "bytes": 14484,
+        "accepted5684_source_sha256": "45b1ebf0b940394c8af28042f1ce6428540665a7c316a58b2599c87df6171dc6",
+        "source_matches": true
+      },
+      {
+        "module": "AguaLArenaTypedNameWF",
+        "path": "rocq/AguaLArenaTypedNameWF.v",
+        "sha256": "6a948574907967b0c5401c456fe25e37c891b3c2db945fab58d9408e641e6a1c",
+        "bytes": 11504,
+        "accepted5684_source_sha256": "6a948574907967b0c5401c456fe25e37c891b3c2db945fab58d9408e641e6a1c",
+        "source_matches": true
+      },
+      {
+        "module": "X64Words",
+        "path": "rocq/X64Words.v",
+        "sha256": "afb35a6e27a05570bcd72e4645f0e38c359c3bdc0d0db339d2a0ced74758c12d",
+        "bytes": 5457,
+        "accepted5684_source_sha256": "afb35a6e27a05570bcd72e4645f0e38c359c3bdc0d0db339d2a0ced74758c12d",
+        "source_matches": true
+      }
+    ]
+  },
+  "reasoning": [
+    "The new record retains child liveness/rank/persistent lifetime, both rank bounds, both cons equivalences, derived recurrence, both sizing/capacity bounds, and scratch-off. Only fresh is absent; the original NWFAt and all consumers are unchanged.",
+    "n_promotion_with_fresh is exactly the missing-clause reconstruction, not a promotion endpoint theorem. The reset/drop results do not assume freshness or final WF.",
+    "The reset proof reconstructs scratch cons/freshness from genuinely empty typed scratch tables; persistent child closure preserves derived recurrence. Rank projection supplies existing reset-rank and canonical persistent-denotation lemmas.",
+    "No execution, physical NameStores, payload validity, numeric fit, pi_nstr bracket, persistent interning preservation, recursive promoteN preservation or physical scratch_reset result is claimed."
+  ],
+  "next_obligations": [
+    {
+      "target": "Typed persistent interning preservation",
+      "source": "ConRon/Arena/Store.lean:1551 NStore.internPersistent; WFProofs.lean:6330 internPersistent_wf'",
+      "required": "Define the source operation with persistent lookup/append regardless of scratch flag; prove preservation of NPromotionWFAt plus persistent result, old view/derived/denotation extension, and unchanged scratch tables. Require live persistent children; derive actual strict capacity from successful execution when lifting. Do not assert full NWFAt until reset."
+    },
+    {
+      "target": "Saved-flag physical bracket",
+      "source": "ConAgua/Arena/PromoteTwin.lean:62 internPersistentN_eq and PromoteFlag.lean:37 ArenaR.flag",
+      "required": "Define a flag-only image that retains both typed tables. Prove the operation equation from definitions and persistent children, with nested flag synchrony for full AState. Relate set64 CTL[1] writes to full two-tier NameStores and NameStringSlices; retain exact saved flag and scratch contents in the bracket. Neither NWFAt nor NPromotionWFAt holds on the temporary off/nonempty-scratch image."
+    },
+    {
+      "target": "Reuse actual interner without false WF premise",
+      "source": "rocq/AguaLTypedNameStringInternActual.v:105 string_actual_typed",
+      "required": "This pending lemma needs physical stores/slices/query and off=>persistent offset, but no full or transient WF. Apply it to the flag-only image after copying a tier-1 query, then restore the flag and connect its exact checked result through the proven persistent operation equation. Do not apply string_intern_full or intern_nstr_raw to the temporary off state."
+    },
+    {
+      "target": "Actual pool_alloc0 and embedded copy0Loop",
+      "source": "ConAgua/Arena/PromoteCopy.lean:73 copy0Loop_spec,85 copy0Loop_step_spec,99 poolAlloc0_spec,114 poolCopy0_spec,358 copy0_facts",
+      "required": "Prove execution of exact pool_alloc0/Fn1312 and pool_copy0/Fn1314. copy0Loop is the embedded While statement, not a callable program entry; local j=0 comes from invocation locals initialization. Derive allocation guard/capacity and exact copy updates from success, then PoolGrow0, copied persistent StringQuery and PoolSlKeep. No supplied final store/readback/equivalence premise."
+    },
+    {
+      "target": "Actual promote/dropScratch bracket",
+      "source": "ConAgua/Arena/Scratch.lean:179 scratchReset; ScratchRefine.lean:648 scratchReset_dropScratch",
+      "required": "After recursive name promotion, prove actual reset counts, retained persistent tables, restored top and generation-dependent scratch slot invalidation, including epoch wrap. Compose with n_promotion_drop_full and persistent denotation. PoolSlKeep belongs to copies/promotion; scratch drop intentionally changes top and invalidates old scratch slices, so it is not a global post-drop invariant."
+    }
+  ],
+  "actual_entry_pins": [
+    {
+      "entry": "pool_alloc0",
+      "function": "AguaCheckerSourceFn1312",
+      "path": "/workspace/.proof-native/linux-generated/AguaCheckerSourcePart041.v",
+      "sha256": "9d0b9861f395ab48ac7342f0a442c700a31249a1396a62524ab90a7136c36044",
+      "bytes": 52944
+    },
+    {
+      "entry": "pool_copy0",
+      "function": "AguaCheckerSourceFn1314",
+      "path": "/workspace/.proof-native/linux-generated/AguaCheckerSourcePart041.v",
+      "sha256": "9d0b9861f395ab48ac7342f0a442c700a31249a1396a62524ab90a7136c36044",
+      "bytes": 52944
+    },
+    {
+      "entry": "pi_nstr",
+      "function": "AguaCheckerSourceFn1282",
+      "path": "/workspace/.proof-native/linux-generated/AguaCheckerSourcePart040.v",
+      "sha256": "718e738513c726d4e6960f9c14d9a1034e0074b37a1b068a73cdf7555d44be8d",
+      "bytes": 57042
+    },
+    {
+      "entry": "pn_arm",
+      "function": "AguaCheckerSourceFn1307",
+      "path": "/workspace/.proof-native/linux-generated/AguaCheckerSourcePart040.v",
+      "sha256": "718e738513c726d4e6960f9c14d9a1034e0074b37a1b068a73cdf7555d44be8d",
+      "bytes": 57042
+    },
+    {
+      "entry": "promote_n",
+      "function": "AguaCheckerSourceFn1347",
+      "path": "/workspace/.proof-native/linux-generated/AguaCheckerSourcePart042.v",
+      "sha256": "5e5d8b83f67e63e0eae90f65279ec35266a5abd2a0cce60ff6df6fd6b2e11226",
+      "bytes": 46386
+    },
+    {
+      "entry": "scratch_reset",
+      "function": "AguaCheckerSourceFn1503",
+      "path": "/workspace/.proof-native/linux-generated/AguaCheckerSourcePart046.v",
+      "sha256": "dac11cdb6855c92459a658b6cbcadba66d72d1e9e38a4cc60de4c601d61633dc",
+      "bytes": 128295
+    }
+  ],
+  "execution_claims": {
+    "compiler": false,
+    "coqdep": false,
+    "kernel": false,
+    "HOL": false,
+    "native": false
+  },
+  "existing_sources_modified_by_review": false,
+  "limitations": [
+    "Pure source review establishes correspondence of definitions and proof structure, not elaboration, compiler success or kernel acceptance.",
+    "Preceding push/writer/interner and frozen caller/promotion transport compiler/kernel gates remain pending."
+  ],
+  "supersedes": {
+    "path": "verification/cloud/typed-name-promotion-wf-source-review-v1.json",
+    "sha256": "0b6a2dcf711513a043b354a0bd2ee44319f3652d252602864856294a3ee0da1c",
+    "reason": "Corrected source line reference for PromoteCopy.copy0_facts from365 to358; no source, proof, or review outcome changed."
+  }
+}
