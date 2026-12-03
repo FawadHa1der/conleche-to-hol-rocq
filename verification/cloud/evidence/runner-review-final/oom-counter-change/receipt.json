@@ -1,0 +1,54 @@
+{
+  "children_peak_rss_kib": 20180,
+  "children_peak_scope": "Linux cumulative child rusage for this runner process",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-c",
+    "pass"
+  ],
+  "cwd": "/tmp/independent-runner-review-p5djesfs",
+  "elapsed_seconds": 0.09573623599999337,
+  "evidence_files": {
+    "admission.json": "e2d9325de110b400e9193b2cf20e83331ff4b6e8982313166f38edab4bcc6109",
+    "command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "final-memory.json": "cb9dd5ef5a4fd41d431527775c7d229355e2bbecc27ba2532eeb1d7f5e6b0d46",
+    "request.json": "47b0a8889fdb9c446a62f0b5d494a0a8f1ce8ac12815ac0bcb8b33f7b0950043",
+    "samples.jsonl": "3d9b6b5acfd3ab6361a5c0a2eeee953cc206a14d0b09c563706631a0e13fcaa8"
+  },
+  "executable": {
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7"
+  },
+  "exit_code": 0,
+  "expected_outputs": [],
+  "failure": "RuntimeError: cgroup OOM observed during run",
+  "finished_utc": "2026-12-03T21:51:31.867689+00:00",
+  "full_port_complete": false,
+  "inputs": {},
+  "leader": {
+    "pgrp": 10619,
+    "pid": 10619,
+    "ppid": 10608,
+    "rss_bytes": 0,
+    "start_ticks": 56198,
+    "state": "R"
+  },
+  "minimum_headroom_bytes": 26858827776,
+  "outputs": {},
+  "policy": {
+    "admission": "headroom >= RSS cap + reserve",
+    "live": "headroom >= reserve; summed process-group RSS <= cap",
+    "reserve_bytes": 2147483648,
+    "rss_cap_bytes": 1073741824,
+    "sampling_seconds": 0.03,
+    "timeout_seconds": 10,
+    "warning": "sampling is not an allocation reservation or hard cgroup limit"
+  },
+  "proof_acceptance": false,
+  "runner_sha256": "d6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6",
+  "sampled_peak_group_rss_bytes": 655360,
+  "schema": 1,
+  "scope": "command execution evidence only",
+  "started_utc": "2026-12-03T21:51:31.771852+00:00",
+  "status": "runner_failed"
+}

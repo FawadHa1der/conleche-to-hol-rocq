@@ -1,0 +1,29 @@
+{
+  "recorded_utc": "2026-12-03T21:48:45.899244+00:00",
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "verification/emit_rocq_usage.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "Rocq usage matches pinned Main.lean exactly\n",
+      "stderr": "",
+      "generator_sha256": "d01b65387cea6e9cbcd3b1b25faf0cd3d894c3e1b293e0106dd4866bbead8a62"
+    },
+    {
+      "command": [
+        "python3",
+        "verification/emit_rocq_nat_pins.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "Checked 24 Rocq pin data modules\n",
+      "stderr": "",
+      "generator_sha256": "bb2d7261bab148cde64290fe5949f67fdc4e6c5a793f6ab815545b035e7fc07f"
+    }
+  ],
+  "scope": "Pinned generated source checks only, not a proof replay",
+  "full_port_complete": false
+}

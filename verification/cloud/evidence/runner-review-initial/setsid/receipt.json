@@ -1,0 +1,72 @@
+{
+  "children_peak_rss_kib": 14020,
+  "children_peak_scope": "Linux cumulative child rusage for this runner process",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/tmp/runner-review-fixed-_d4rfed4/setsid/case.py",
+    "/tmp/runner-review-fixed-_d4rfed4/setsid/child.json",
+    "setsid"
+  ],
+  "cwd": "/tmp/runner-review-fixed-_d4rfed4/setsid",
+  "elapsed_seconds": 2.0856101550000403,
+  "evidence_files": {
+    "admission.json": "a2754830ad6c6db39281c9288872bb594587232fdb701d4b034ec8326bfff186",
+    "command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "request.json": "5ff16d3aba9d86fb5e7716da6c7980a39f9b3ddc0e0ac815b2dcf6c53e26469c",
+    "samples.jsonl": "c8230455f421e6a8f38936407f27e1e1ca5620bf4200e47609547a19b0659e2a"
+  },
+  "executable": {
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7"
+  },
+  "exit_code": -15,
+  "expected_outputs": [],
+  "failure": "RuntimeError: job escaped its process group",
+  "finished_utc": "2026-12-03T21:50:14.952958+00:00",
+  "full_port_complete": false,
+  "inputs": {
+    "/tmp/runner-review-fixed-_d4rfed4/setsid/case.py": "527054fb74649130b0d3257468d88eefec18736d40a264ec7de575dd5d015e30"
+  },
+  "leader": {
+    "pgrp": 9041,
+    "pid": 9041,
+    "ppid": 8906,
+    "rss_bytes": 0,
+    "start_ticks": 48307,
+    "state": "R"
+  },
+  "minimum_headroom_bytes": 26953564160,
+  "policy": {
+    "admission": "headroom >= RSS cap + reserve",
+    "live": "headroom >= reserve; summed process-group RSS <= cap",
+    "reserve_bytes": 2147483648,
+    "rss_cap_bytes": 134217728,
+    "sampling_seconds": 0.02,
+    "timeout_seconds": 0.3,
+    "warning": "sampling is not an allocation reservation or hard cgroup limit"
+  },
+  "proof_acceptance": false,
+  "runner_sha256": "3454324838d20e4c60ec5765ad01277a3ac054b3ab5dec994c31a16ffba454df",
+  "sampled_peak_group_rss_bytes": 917504,
+  "schema": 1,
+  "scope": "command execution evidence only",
+  "started_utc": "2026-12-03T21:50:12.867263+00:00",
+  "status": "runner_failed",
+  "stop_action": [
+    {
+      "pid": 9041,
+      "signal": 15,
+      "start_ticks": 48307
+    },
+    {
+      "pid": 9042,
+      "signal": 15,
+      "start_ticks": 48310
+    },
+    {
+      "pid": 9042,
+      "signal": 9,
+      "start_ticks": 48310
+    }
+  ]
+}

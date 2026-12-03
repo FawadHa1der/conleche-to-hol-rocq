@@ -1,0 +1,69 @@
+{
+  "children_peak_rss_kib": 20052,
+  "children_peak_scope": "Linux cumulative child rusage for this runner process",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-c",
+    "import os,signal,time\npid=os.fork()\nif pid==0:\n signal.signal(signal.SIGTERM,signal.SIG_IGN)\n open('child','w').write(str(os.getpid()))\n time.sleep(30)\nelse:time.sleep(30)\n"
+  ],
+  "cwd": "/tmp/independent-runner-review-p5djesfs",
+  "elapsed_seconds": 2.1267770969999447,
+  "evidence_files": {
+    "admission.json": "8d640268fb3638512e320dbe8e7204d5604b832d87b288d319466a24021e5b19",
+    "command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "request.json": "cbc11edd35398653b86b49c2a41b2863813e368cbbe71f7e1a80248d9eb94e33",
+    "samples.jsonl": "9f10a8a7c643f3219ade157a31d0736464f8c8981f2f31ab4b478b29f649e395"
+  },
+  "executable": {
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7"
+  },
+  "exit_code": -15,
+  "expected_outputs": [],
+  "failure": "RuntimeError: injected accounting failure",
+  "finished_utc": "2026-12-03T21:51:31.764799+00:00",
+  "full_port_complete": false,
+  "inputs": {},
+  "leader": {
+    "pgrp": 10614,
+    "pid": 10614,
+    "ppid": 10608,
+    "rss_bytes": 0,
+    "start_ticks": 55985,
+    "state": "R"
+  },
+  "minimum_headroom_bytes": 26877825024,
+  "policy": {
+    "admission": "headroom >= RSS cap + reserve",
+    "live": "headroom >= reserve; summed process-group RSS <= cap",
+    "reserve_bytes": 2147483648,
+    "rss_cap_bytes": 1073741824,
+    "sampling_seconds": 0.03,
+    "timeout_seconds": 10,
+    "warning": "sampling is not an allocation reservation or hard cgroup limit"
+  },
+  "proof_acceptance": false,
+  "runner_sha256": "d6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6",
+  "sampled_peak_group_rss_bytes": 11878400,
+  "schema": 1,
+  "scope": "command execution evidence only",
+  "started_utc": "2026-12-03T21:51:29.637825+00:00",
+  "status": "runner_failed",
+  "stop_action": [
+    {
+      "pid": 10614,
+      "signal": 15,
+      "start_ticks": 55985
+    },
+    {
+      "pid": 10615,
+      "signal": 15,
+      "start_ticks": 55987
+    },
+    {
+      "pid": 10615,
+      "signal": 9,
+      "start_ticks": 55987
+    }
+  ]
+}

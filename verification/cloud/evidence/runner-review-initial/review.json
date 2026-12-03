@@ -1,0 +1,36 @@
+{
+  "reviewed_runner_sha256": "3454324838d20e4c60ec5765ad01277a3ac054b3ab5dec994c31a16ffba454df",
+  "memory_fixture_checks": [
+    "nested cgroup and host minima",
+    "limiting ancestor remainder",
+    "reject escaping hierarchy path",
+    "missing ancestor accounting fails closed"
+  ],
+  "initial_blocker": "SIGTERM-ignoring child survived timed-out parent while receipt claimed group terminated; test-owned child killed after exact PID/start verification",
+  "remaining_review": "pidfd signaling and durable file flush changes requested; not yet approved",
+  "regressions": [
+    {
+      "case": "ignore-term",
+      "status": "resource_stopped",
+      "failure": "RuntimeError: wall time cap",
+      "live_child_after_return": false,
+      "attempt": "ignore-term"
+    },
+    {
+      "case": "parent-exits",
+      "status": "runner_failed",
+      "failure": "RuntimeError: leader exited with live workers",
+      "live_child_after_return": false,
+      "attempt": "parent-exits"
+    },
+    {
+      "case": "setsid",
+      "status": "runner_failed",
+      "failure": "RuntimeError: job escaped its process group",
+      "live_child_after_return": false,
+      "attempt": "setsid"
+    }
+  ],
+  "proof_acceptance": false,
+  "full_port_complete": false
+}

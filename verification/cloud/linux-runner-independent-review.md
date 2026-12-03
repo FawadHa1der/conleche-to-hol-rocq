@@ -1,0 +1,11 @@
+# Independent Linux runner review
+
+Reviewed `linux_job.py` SHA256 `d6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6`. Approved for serial, supervised command execution on the selected Linux cgroup-v2 machine. This review does not accept a proof, authorize larger per-proof limits, or establish full-port completion.
+
+The initial implementation could leave a SIGTERM-ignoring descendant alive after its leader exited and release the serial lock. An independent Python-only reproducer confirmed this while the receipt incorrectly claimed group termination. The original receipt, logs, samples and reproducer remain in `evidence/runner-review-initial/`. The test-owned survivor was terminated after PID/start-time verification.
+
+The repaired runner holds the leader unreaped with `waitid(WNOWAIT)`, becomes a child subreaper, tracks descendants including session escapes, uses pidfds for identity-safe signals, and retains its lock until no live owned worker remains. It rejects callers with pre-existing child processes. Failure evidence files and the attempt directory are flushed with fsync; receipts explicitly distinguish command success from proof acceptance.
+
+Validation on Linux passed all 18 tests in `test_linux_job.py`. Independent additional cases injected a mid-run accounting failure and an OOM-counter increase; both rejected success, and the accounting failure terminated/reaped the SIGTERM-ignoring child. Independent lifecycle cases also confirmed cleanup after leader exit and session escape. Fixture checks verified host/ancestor minima, a restrictive ancestor, hierarchy-escape rejection, and failure when accounting is missing. Exact results and logs are retained in `evidence/runner-review-final/` and `evidence/runner-review-initial/`.
+
+The admission calculation takes the minimum of host MemAvailable and each visible cgroup memory.max/memory.high remainder, without crediting speculative reclaim. Hidden cgroup ancestors cannot be observed. Sampling is not a hard allocation limit or a memory reservation; workload-specific RSS/time caps and the reserve still require root review. The lock coordinates cooperating runners only. Proof acceptance must separately check exact source/toolchain inputs, kernel output and assumption boundaries. No real compiler, kernel or HOL job ran in this review.

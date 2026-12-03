@@ -1,0 +1,60 @@
+test_nested_comments_and_strings (__main__.DependencyTests.test_nested_comments_and_strings) ... ok
+test_child_high (__main__.MemoryTests.test_child_high) ... ok
+test_escape_fails (__main__.MemoryTests.test_escape_fails) ... ok
+test_host_limit (__main__.MemoryTests.test_host_limit) ... ok
+test_missing_accounting_fails (__main__.MemoryTests.test_missing_accounting_fails) ... ok
+test_parent_limit (__main__.MemoryTests.test_parent_limit) ... ok
+test_v1_fails (__main__.MemoryTests.test_v1_fails) ... ok
+test_admission_refusal (__main__.RunnerTests.test_admission_refusal) ... ok
+test_changed_input_fails (__main__.RunnerTests.test_changed_input_fails) ... ok
+test_invalid_interval (__main__.RunnerTests.test_invalid_interval) ... ok
+test_lock_refusal (__main__.RunnerTests.test_lock_refusal) ... ok
+test_missing_output_fails (__main__.RunnerTests.test_missing_output_fails) ... ok
+test_nonzero_preserved (__main__.RunnerTests.test_nonzero_preserved) ... ok
+test_parent_exit_kills_child (__main__.RunnerTests.test_parent_exit_kills_child) ... ERROR
+test_session_escape_refused_and_cleaned (__main__.RunnerTests.test_session_escape_refused_and_cleaned) ... ok
+test_stale_output_refused (__main__.RunnerTests.test_stale_output_refused) ... ok
+test_success_is_not_acceptance (__main__.RunnerTests.test_success_is_not_acceptance) ... ok
+test_timeout_kills_ignoring_child (__main__.RunnerTests.test_timeout_kills_ignoring_child) ... ok
+
+======================================================================
+ERROR: test_parent_exit_kills_child (__main__.RunnerTests.test_parent_exit_kills_child)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/linux_job.py", line 270, in run
+    raise RuntimeError('leader exited with live workers')
+RuntimeError: leader exited with live workers
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/test_linux_job.py", line 145, in test_parent_exit_kills_child
+    _, result = self.run_code(code)
+                ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/test_linux_job.py", line 75, in run_code
+    return job.run(**options)
+           ^^^^^^^^^^^^^^^^^^
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/linux_job.py", line 299, in run
+    record['stop_action'] = stop_owned(proc, leader, existing_children, known)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/linux_job.py", line 159, in stop_owned
+    live = [p for p in owned_members(leader, existing_children, known) if p['state'] != 'Z']
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/linux_job.py", line 128, in owned_members
+    table = all_processes()
+            ^^^^^^^^^^^^^^^
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/linux_job.py", line 121, in all_processes
+    info = process_info(int(entry.name))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/linux_job.py", line 92, in process_info
+    raw = (proc / str(pid) / 'stat').read_text()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1028, in read_text
+    return f.read()
+           ^^^^^^^^
+ProcessLookupError: [Errno 3] No such process
+
+----------------------------------------------------------------------
+Ran 18 tests in 5.059s
+
+FAILED (errors=1)

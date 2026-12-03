@@ -1,0 +1,53 @@
+{
+  "children_peak_rss_kib": 12520,
+  "children_peak_scope": "Linux cumulative child rusage for this runner process",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/tmp/runner-review-5pvegi3a/case.py",
+    "/tmp/runner-review-5pvegi3a/child.json"
+  ],
+  "cwd": "/tmp/runner-review-5pvegi3a",
+  "elapsed_seconds": 0.3056556259999752,
+  "evidence_files": {
+    "admission.json": "c2740793c3f69fb0c96cac5f9cd8fd40fd1a7d04411084470a798f1cf41f88e2",
+    "command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "request.json": "6cacf00672cd97950ef1ee13573de3cdac1a60fcb48eb5a48badbcbff6ab9244",
+    "samples.jsonl": "a3abf46b406a8051fd9c363d35952d3ccd70181a4772256e76de4741452c2e03"
+  },
+  "executable": {
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7"
+  },
+  "exit_code": -15,
+  "expected_outputs": [],
+  "failure": "RuntimeError: wall time cap",
+  "finished_utc": "2026-12-03T21:48:13.712578+00:00",
+  "full_port_complete": false,
+  "inputs": {
+    "/tmp/runner-review-5pvegi3a/case.py": "011b10bb8eb6675c60e7fb1aaa6041cf4facb8044beb742edc94a31f3ab0d645"
+  },
+  "leader": {
+    "pgrp": 7142,
+    "pid": 7142,
+    "rss_bytes": 0,
+    "start_ticks": 36369
+  },
+  "minimum_headroom_bytes": 27133284352,
+  "policy": {
+    "admission": "headroom >= RSS cap + reserve",
+    "live": "headroom >= reserve; summed process-group RSS <= cap",
+    "reserve_bytes": 2147483648,
+    "rss_cap_bytes": 134217728,
+    "sampling_seconds": 0.02,
+    "timeout_seconds": 0.3,
+    "warning": "sampling is not an allocation reservation or hard cgroup limit"
+  },
+  "proof_acceptance": false,
+  "runner_sha256": "a099c80cdd80be1b187176abdc39bb9843e853578ca8c202e0ffcf5063d14216",
+  "sampled_peak_group_rss_bytes": 12931072,
+  "schema": 1,
+  "scope": "command execution evidence only",
+  "started_utc": "2026-12-03T21:48:13.406680+00:00",
+  "status": "resource_stopped",
+  "stop_action": "own verified process group terminated"
+}
