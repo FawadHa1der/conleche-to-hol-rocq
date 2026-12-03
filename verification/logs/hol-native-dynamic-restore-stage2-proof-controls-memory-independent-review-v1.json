@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-12-03T20:38:45.515474+00:00",
+  "status": "PASS independent source-only recommendation for exact controller/objinfo128MiB profile; implementation and launch reviews still required",
+  "reviewer": "/root/hol_full_endpoint_plan",
+  "reviewed_recommendation": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage2-proof-controls-memory-review-v1.json",
+    "sha256": "16afd98e34ca13599cf4cf612db9fe4776bfa04f53ace1b4e8433b4a0f088491"
+  },
+  "partial_attempt_archive": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage2-proof-controls-build-attempt1/archive-manifest.json",
+    "sha256": "162981bc64b9ab45f2d8a9532223771e456a17af61ed7c66875087650429b73c"
+  },
+  "original_helper": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage2-proof-controls-build-v3.py",
+    "sha256": "3a7f4d64113e86513d1d1d0250092a2a99da6b4a7043ff9402484624695fbdf0"
+  },
+  "original_proposal": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage2-proof-controls-build-proposal-v3.json",
+    "sha256": "2e6564a650300c6eacb0fcb613ea25e27bfb1d8faa96b063addac7b55a39a44c"
+  },
+  "independently_reverified_evidence": [
+    {
+      "receipt": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/dynamic-restore-stage1-proof-controls-build-v1/build-checkpoint.json",
+        "sha256": "2e09b5044a822a8d024a0b6b84aa562a016d246af84ab99e5827c926a557b585"
+      },
+      "commands": 69,
+      "compiler_commands": 2,
+      "sampled_peak_group_rss_kib": 4464,
+      "all_completed_command_log_hashes_reverified": true
+    },
+    {
+      "receipt": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/dynamic-restore-stage2-build-v8/build-checkpoint.json",
+        "sha256": "b7bad042ea470d05acc07e3ee5fbba6b025f163604008568f049d95b06cd823f"
+      },
+      "commands": 683,
+      "compiler_commands": 33,
+      "sampled_peak_group_rss_kib": 24784,
+      "all_completed_command_log_hashes_reverified": true
+    },
+    {
+      "receipt": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/dynamic-restore-stage2-proof-controls-build-v3/build-checkpoint.json",
+        "sha256": "d1a69b50cecbb0789402c3004b42816d6fde7230b2c85fa44b50893a28e8e6bd"
+      },
+      "commands": 3,
+      "compiler_commands": 1,
+      "sampled_peak_group_rss_kib": 6640,
+      "all_completed_command_log_hashes_reverified": true
+    }
+  ],
+  "completed_command_log_pins_reverified": 755,
+  "partial_archive_files_hashed_and_bytecompared": 696,
+  "partial_stop_characterization": {
+    "first_compile_plus_two_objinfo_commands_passed": true,
+    "complete_independent_controller_artifacts_accepted": 0,
+    "failure_before_next_command_launch": true,
+    "historical_free_kib": 3090944,
+    "historical_pressure_free_percent": 76,
+    "no_current_memory_or_liveness_claim": true,
+    "partial_objects_must_not_be_selected": true
+  },
+  "recommended_exact_profile": {
+    "seconds_per_command": 30,
+    "group_rss_kib": 131072,
+    "host_free_kib": 2097152,
+    "host_free_percent": 20,
+    "prelaunch_free_kib": 2228224
+  },
+  "original_exact_profile": {
+    "seconds_per_command": 30,
+    "group_rss_kib": 1048576,
+    "host_free_kib": 2097152,
+    "host_free_percent": 20,
+    "prelaunch_free_kib": 3145728
+  },
+  "unchanged_proof_profile": {
+    "seconds": 180,
+    "group_rss_kib": 1048576,
+    "host_free_kib": 2097152,
+    "host_free_percent": 20,
+    "prelaunch_free_kib": 6291456
+  },
+  "arithmetic": {
+    "live_floor_kib": 2097152,
+    "new_group_cap_kib": 131072,
+    "new_admission_kib": 2228224,
+    "old_admission_kib": 3145728,
+    "both_admissions_equal_live_floor_plus_group_cap": true,
+    "matched_allowance_and_admission_reduction_kib": 917504,
+    "new_cap_over_broadest_sampled_peak": 5.288573273079406,
+    "new_cap_over_partial_controller_sampled_peak": 19.73975903614458
+  },
+  "reasoned_assessment": [
+    "The scoped change is justified for exactly two small, plain OCaml controller compilation commands and their pinned ocamlobjinfo checks. No preprocessor, proof loading, linking or user-code execution is introduced.",
+    "The proposed process-group allowance is over5.28 times the broader measured maximum and over19.7 times the partial current-controller sample. Stage1 equivalent controllers completed both compilations and metadata validation at smaller observed peaks.",
+    "The startup reduction tracks the reduced allowed process-group budget exactly. It preserves the2GiB live free-memory floor,20percent pressure condition,30second deadlines,.1second group sampling, re-admission before every command and existing whole-process-group cleanup.",
+    "A lower cap can cause an honest early stop if the remaining stage2 controller work exceeds128MiB; it does not weaken compiler/interface/proof semantics or justify dropping validation."
+  ],
+  "scope_constraints": {
+    "only_exact_two_controller_sources": [
+      {
+        "unit": "Native_dynamic_restore_stage2_admission",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage2-proof-admission-v1.ml",
+          "sha256": "6e16cdf65357dc6b24a13d0cf60e680870998b6036adcee68dcb0438297cbae0"
+        },
+        "lines": 37,
+        "bytes": 2396,
+        "no_preprocessor": true
+      },
+      {
+        "unit": "Native_dynamic_restore_stage2_server",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage2-proof-server-v1.ml",
+          "sha256": "c35464af3c30a313b196651d3085eb2148cf04a5013d28ff83bc477deb3e3031"
+        },
+        "lines": 74,
+        "bytes": 4200,
+        "no_preprocessor": true
+      }
+    ],
+    "same688_selected_interfaces_and_strict_import_runtime_global_audits": true,
+    "source_units_HOL_initializers_and_proof_profiles_excluded": true,
+    "Rocq_compiler_and_kernel_profiles_excluded": true,
+    "new_isolated_build_both_controllers_recompiled": true,
+    "no_policy_change_in_this_review": true
+  },
+  "limitations": [
+    "RSS evidence is sampled, not a proven maximum; short peaks can be missed. The stage2 server and the complete stage2 controller metadata sequence have not yet completed under either profile.",
+    "The monitor enforces a sampled process-group cap, not an instantaneous OS memory reservation. Host activity and between-sample overshoot can still cross the unchanged live floor and require cleanup.",
+    "The2GiB reserve is a practical operational threshold, not a proof that all host memory demand is bounded. Fresh actual-free/pressure checks remain required before each command.",
+    "No actual memory-consumption reduction or general applicability to proof jobs is claimed. Historical refused admission is not a current capacity measurement."
+  ],
+  "required_implementation_review": [
+    "Use a fresh version; keep old helper/proposal/attempt/archive immutable.",
+    "Normalize only controller run/preflight defaults and asserts, top-level exact limit dictionary, call/default arguments and receipt values from1048576/3145728 to131072/2228224. Keep2097152/20/30/.1 and all cleanup/re-admission code exact.",
+    "Verify source commands, selected interfaces, runtime admission and strict CRC/parser checks unchanged; no partial output reuse.",
+    "Keep HOL proof6291456KiB startup and1048576KiB group cap byte-exact.",
+    "Root and independent reviewers must inspect the concrete implementation before fresh serial admission and actual launch."
+  ],
+  "findings": [],
+  "execution_claims": {
+    "policy_implementation": false,
+    "compiler": false,
+    "objinfo": false,
+    "HOL": false,
+    "helper_execution": false,
+    "host_memory_probe": false,
+    "ps": false,
+    "FIFO": false,
+    "process_control": false
+  },
+  "hash_method": "Darwin F_NOCACHE65536byte streamed SHA256 and F_NOCACHE source/archive reads.",
+  "full_port_complete": false
+}

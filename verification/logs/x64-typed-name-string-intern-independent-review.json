@@ -1,0 +1,566 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-12-03T20:26:21.015372+00:00",
+  "status": "PASS independent source/metadata correspondence review; five drafts remain uncompiled and kernel-unaccepted",
+  "reviewer": "/root/arena_operation_review",
+  "source_author": "/root/typed_arena_cache_state",
+  "source_checkpoint": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-intern-source-checkpoint.json",
+    "sha256": "49d3c806206091f5cb4c980d03980c65e5b763ff127215b01fce399cfe2b119c"
+  },
+  "reviewed_sources": [
+    {
+      "module": "AguaLTypedNameStringInternLifetime",
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLTypedNameStringInternLifetime.v",
+      "sha256": "e86117be4cd97c34553f478f6298a4ac8d0eefc3483a5bbd46e14cadc4353171",
+      "original": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-intern-originals/AguaLTypedNameStringInternLifetime.v",
+        "sha256": "e86117be4cd97c34553f478f6298a4ac8d0eefc3483a5bbd46e14cadc4353171"
+      },
+      "lines": 92,
+      "proof_scripts": 3,
+      "public_statements": [
+        {
+          "kind": "Theorem",
+          "name": "string_graph_selected_slice",
+          "line": 24,
+          "statement": "Theorem string_graph_selected_slice graph m offset length :\n NameStores graph m -> PoolSliceLive m offset length ->\n (scratchFlag m=W 0 -> U offset<1099511627776) ->\n RecordSliceLive m(nameTierWord(nameScratchOpen graph))offset length.",
+          "sha256": "f4ccf0143587aec6161ac1853028c68a16ea09871e9c394b00021f2fab231a0b"
+        },
+        {
+          "kind": "Theorem",
+          "name": "string_call_lifetime",
+          "line": 36,
+          "statement": "Theorem string_call_lifetime graph p name fuel state t pre offset length hash j d values final :\n NameStores graph(heap state) -> U t<2 ->\n RecordSliceLive(heap state)t offset length -> NameStringSlices(heap state) ->\n nameStringProbe(heap state)t pre offset length=[W 0;W 0;j;d] ->\n lookup p name=Some completeStringPush ->\n invoke p(exec p fuel)name[t;pre;offset;length;hash;j]state=Ok(values,final) ->\n NameStringSlices(heap final).",
+          "sha256": "4c3cc3ff80024ea5e7b7def294940922a963e19551fe2ca3f9a875e38721e6c5"
+        },
+        {
+          "kind": "Theorem",
+          "name": "string_push_call_lifetime_stores",
+          "line": 55,
+          "statement": "Theorem string_push_call_lifetime_stores graph p name fuel state scratch d r final dd :\n NameStores graph(heap state) -> nameScratchOpen graph=scratch ->\n PoolSliceLive(heap state)(locals state 1)(locals state 2) ->\n (scratchFlag(heap state)=W 0 -> U(locals state 1)<1099511627776) ->\n NameStringSlices(heap state) ->\n locals state 3=AguaLArenaNameStringHash.nameStringHash(locals state 0)\n  (namePoolBytes(heap state)(locals state 1)(locals state 2)) ->\n nameStringProbe(heap state)(nameTierWord scratch)(locals state 0)(locals state 1)(locals state 2)=\n  [W 0;W 0;locals state 7;d] ->\n lookup p name=Some completeStringPush ->\n step p(exec p fuel)(stringPushCall name(nameTierWord scratch))state=Ok(r,final) ->\n r=Normal /\\ locals final 6=count(constructorSchema CStr)(heap state)(nameTierWord scratch) /\\\n NameStores(stringAfter graph(heap state)scratch(locals state 0)\n  (namePoolBytes(heap state)(locals state 1)(locals state 2))dd)(heap final) /\\\n NameStringSlices(heap final) /\\ ConstructorFrame CStr(heap state)(heap final).",
+          "sha256": "adef39268fbdf96cfc4cca23a4b2cfca46af7e4e7f5309823b6c860ef8631fe9"
+        }
+      ]
+    },
+    {
+      "module": "AguaLTypedNameStringInternExecution",
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLTypedNameStringInternExecution.v",
+      "sha256": "624b66cef480058824961a46047a040105024c13f00c5d5f17f3e1f6c71b83c2",
+      "original": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-intern-originals/AguaLTypedNameStringInternExecution.v",
+        "sha256": "624b66cef480058824961a46047a040105024c13f00c5d5f17f3e1f6c71b83c2"
+      },
+      "lines": 200,
+      "proof_scripts": 4,
+      "public_statements": [
+        {
+          "kind": "Theorem",
+          "name": "string_scratch_actual",
+          "line": 50,
+          "statement": "Theorem string_scratch_actual graph p fuel findName matchName eqName pushName sb s r final dd :\n NameStores graph(heap s) -> nameScratchOpen graph=true ->\n PoolSliceLive(heap s)(locals s 1)(locals s 2) ->\n (scratchFlag(heap s)=W 0 -> U(locals s 1)<1099511627776) -> NameStringSlices(heap s) ->\n locals s 3=AguaLArenaNameStringHash.nameStringHash(locals s 0)\n  (namePoolBytes(heap s)(locals s 1)(locals s 2)) ->\n sb=makeHandle(constructorSchema CStr)(W 1)(W 0) ->\n lookup p eqName=Some exactLimbsEq -> lookup p matchName=Some(exactNameStringMatch eqName) ->\n lookup p findName=Some(exactStringFind matchName) -> lookup p pushName=Some completeStringPush ->\n step p(exec p fuel)(stringScratch findName pushName sb)s=Ok(r,final) ->\n exists value,r=Returned[value] /\\ ConstructorFrame CStr(heap s)(heap final) /\\\n NameStringSlices(heap final) /\\\n StringScratchOutcome graph(heap s)(locals s 0)(namePoolBytes(heap s)(locals s 1)(locals s 2))dd value(heap final).",
+          "sha256": "fbf3e3bdc4293466d711bf92639fc7218c4f907a84d0997a767609146803c978"
+        },
+        {
+          "kind": "Theorem",
+          "name": "string_tail_actual",
+          "line": 92,
+          "statement": "Theorem string_tail_actual graph p fuel findName matchName eqName pushName pb sb s r final dd :\n NameStores graph(heap s) -> WordBases(constructorSchema CStr)pb sb ->\n PoolSliceLive(heap s)(locals s 1)(locals s 2) ->\n (scratchFlag(heap s)=W 0 -> U(locals s 1)<1099511627776) -> NameStringSlices(heap s) ->\n locals s 3=AguaLArenaNameStringHash.nameStringHash(locals s 0)\n  (namePoolBytes(heap s)(locals s 1)(locals s 2)) ->\n lookup p eqName=Some exactLimbsEq -> lookup p matchName=Some(exactNameStringMatch eqName) ->\n lookup p findName=Some(exactStringFind matchName) -> lookup p pushName=Some completeStringPush ->\n step p(exec p fuel)(stringInternTail findName pushName pb sb)s=Ok(r,final) ->\n exists value,r=Returned[value] /\\ ConstructorFrame CStr(heap s)(heap final) /\\\n NameStringSlices(heap final) /\\\n StringActualOutcome graph(heap s)(locals s 0)(namePoolBytes(heap s)(locals s 1)(locals s 2))dd value(heap final).",
+          "sha256": "446bdc9b258be3241db1db89484fd787388e18a9e58577ee278cf9ffaf8928a1"
+        },
+        {
+          "kind": "Theorem",
+          "name": "string_body_actual",
+          "line": 148,
+          "statement": "Theorem string_body_actual graph p fuel hashName findName matchName eqName pushName pb sb s r final dd :\n NameStores graph(heap s) -> WordBases(constructorSchema CStr)pb sb ->\n PoolSliceLive(heap s)(locals s 1)(locals s 2) ->\n (scratchFlag(heap s)=W 0 -> U(locals s 1)<1099511627776) -> NameStringSlices(heap s) ->\n lookup p hashName=Some exactLitHash -> lookup p eqName=Some exactLimbsEq ->\n lookup p matchName=Some(exactNameStringMatch eqName) ->\n lookup p findName=Some(exactStringFind matchName) -> lookup p pushName=Some completeStringPush ->\n step p(exec p fuel)(stringInternBody hashName findName pushName pb sb)s=Ok(r,final) ->\n exists value,r=Returned[value] /\\ ConstructorFrame CStr(heap s)(heap final) /\\\n NameStringSlices(heap final) /\\\n StringActualOutcome graph(heap s)(locals s 0)(namePoolBytes(heap s)(locals s 1)(locals s 2))dd value(heap final).",
+          "sha256": "0b8c215d999f09e588e85ee5629ede1d322fb51e18932d0f4193eb8a78158d46"
+        },
+        {
+          "kind": "Theorem",
+          "name": "string_invoke_actual",
+          "line": 169,
+          "statement": "Theorem string_invoke_actual graph p fuel name hashName findName matchName eqName pushName pb sb\n state pre offset length values final dd :\n NameStores graph(heap state) -> WordBases(constructorSchema CStr)pb sb ->\n PoolSliceLive(heap state)offset length ->\n (scratchFlag(heap state)=W 0 -> U offset<1099511627776) -> NameStringSlices(heap state) ->\n lookup p hashName=Some exactLitHash -> lookup p eqName=Some exactLimbsEq ->\n lookup p matchName=Some(exactNameStringMatch eqName) ->\n lookup p findName=Some(exactStringFind matchName) -> lookup p pushName=Some completeStringPush ->\n lookup p name=Some(exactStringIntern hashName findName pushName pb sb) ->\n invoke p(exec p fuel)name[pre;offset;length]state=Ok(values,final) ->\n locals final=locals state /\\ exists value,values=[value] /\\\n ConstructorFrame CStr(heap state)(heap final) /\\ NameStringSlices(heap final) /\\\n StringActualOutcome graph(heap state)pre(namePoolBytes(heap state)offset length)dd value(heap final).",
+          "sha256": "f1c49ea28211df18b6ddbbdab5cc8e54ab357392f248e302dd5824d7732ab0b9"
+        },
+        {
+          "kind": "Definition",
+          "name": "StringScratchOutcome",
+          "line": 29,
+          "statement": "Definition StringScratchOutcome graph m pre payload dd value mf : Prop :=\n (exists i,value=makeHandle(constructorSchema CStr)(W 1)i /\\\n  U i<nodeCapacity(constructorSchema CStr) /\\\n  find nameStrEq(strRows(scratchNames graph))(pre,payload)=\n   Some(decode(makeHandle(constructorSchema CStr)(W 1)i)) /\\ mf=m) \\/\n (find nameStrEq(strRows(scratchNames graph))(pre,payload)=None /\\\n  value=makeHandle(constructorSchema CStr)(W 1)(count(constructorSchema CStr)m(W 1)) /\\\n  NameStores(stringAfter graph m true pre payload dd)mf).",
+          "sha256": "b74efdfa41531872e6205640026b19b6ebc1fc4f7d1b5f537eb6f0fc2feb14ad"
+        },
+        {
+          "kind": "Definition",
+          "name": "StringActualOutcome",
+          "line": 38,
+          "statement": "Definition StringActualOutcome graph m pre payload dd value mf : Prop :=\n (exists i,value=makeHandle(constructorSchema CStr)(W 0)i /\\\n  U i<nodeCapacity(constructorSchema CStr) /\\\n  find nameStrEq(strRows(persistentNames graph))(pre,payload)=\n   Some(decode(makeHandle(constructorSchema CStr)(W 0)i)) /\\ mf=m) \\/\n (find nameStrEq(strRows(persistentNames graph))(pre,payload)=None /\\\n  nameScratchOpen graph=true /\\ StringScratchOutcome graph m pre payload dd value mf) \\/\n (find nameStrEq(strRows(persistentNames graph))(pre,payload)=None /\\\n  nameScratchOpen graph=false /\\\n  value=makeHandle(constructorSchema CStr)(W 0)(count(constructorSchema CStr)m(W 0)) /\\\n  NameStores(stringAfter graph m false pre payload dd)mf).",
+          "sha256": "d2f60967c0cf696093503db3e557d6927621fcb0a926d4bc939c82fa957b5130"
+        }
+      ]
+    },
+    {
+      "module": "AguaLTypedNameStringInternActual",
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLTypedNameStringInternActual.v",
+      "sha256": "606b20fb3bc5569ac686cb88a5b4628d8b4d56aa25a018ed1c3c24c8d28dd841",
+      "original": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-intern-originals/AguaLTypedNameStringInternActual.v",
+        "sha256": "606b20fb3bc5569ac686cb88a5b4628d8b4d56aa25a018ed1c3c24c8d28dd841"
+      },
+      "lines": 136,
+      "proof_scripts": 6,
+      "public_statements": [
+        {
+          "kind": "Lemma",
+          "name": "string_find_persistent_projection",
+          "line": 31,
+          "statement": "Lemma string_find_persistent_projection st parent payload :\n find nameStrEq(strRows(persistentNames(nStoreGraph st)))(encode parent,payload)=\n nTableFind(nPers st)(NString parent payload).",
+          "sha256": "fe0f28834d8a61e8575b527d19ceccde3cd31ddd91145880092e7250a234cace"
+        },
+        {
+          "kind": "Lemma",
+          "name": "string_find_scratch_projection",
+          "line": 35,
+          "statement": "Lemma string_find_scratch_projection st parent payload :\n find nameStrEq(strRows(scratchNames(nStoreGraph st)))(encode parent,payload)=\n nTableFind(nScr st)(NString parent payload).",
+          "sha256": "297cbb3f3e4a78ff129bbd463f7d9f3b81b9d42306333ff05a3fb39651aaefe1"
+        },
+        {
+          "kind": "Lemma",
+          "name": "string_hit_typed",
+          "line": 40,
+          "statement": "Lemma string_hit_typed hashes st parent payload value m mf h :\n NameStores(nStoreGraph st)m -> nStoreFind st(NString parent payload)=Some h ->\n value=encode h -> mf=m -> StringTypedPost hashes st parent payload value mf.",
+          "sha256": "127161994f2a89e1a8b147eb888e48fd18710af5ef1de8d76b7eccd57e3c3e13"
+        },
+        {
+          "kind": "Lemma",
+          "name": "string_miss_typed",
+          "line": 49,
+          "statement": "Lemma string_miss_typed hashes st parent payload value m mf :\n NameStores(nStoreGraph st)m -> nStoreFind st(NString parent payload)=None ->\n value=makeHandle(constructorSchema CStr)(nameTierWord(nScratchOn st))\n  (count(constructorSchema CStr)m(nameTierWord(nScratchOn st))) ->\n NameStores(stringAfter(nStoreGraph st)m(nScratchOn st)(encode parent)payload\n  (nStoreDerOfView hashes st(NString parent payload)))mf ->\n StringTypedPost hashes st parent payload value mf.",
+          "sha256": "76f80487f620ab4366613a7f007df2a5aa3c6ed2d73a8896589f0f2512acdb6e"
+        },
+        {
+          "kind": "Theorem",
+          "name": "string_outcome_typed",
+          "line": 67,
+          "statement": "Theorem string_outcome_typed hashes st parent payload value m mf :\n NameStores(nStoreGraph st)m ->\n StringActualOutcome(nStoreGraph st)m(encode parent)payload\n  (nStoreDerOfView hashes st(NString parent payload))value mf ->\n StringTypedPost hashes st parent payload value mf.",
+          "sha256": "142a76cda7978a7b442b1c0e3b3482f521ac29fc74b6e7088c6d5b39c9181b15"
+        },
+        {
+          "kind": "Theorem",
+          "name": "string_actual_typed",
+          "line": 105,
+          "statement": "Theorem string_actual_typed hashes st parent payload p fuel name hashName findName matchName eqName pushName\n pb sb state offset length values final :\n NameStores(nStoreGraph st)(heap state) -> NameStringSlices(heap state) ->\n StringQuery(heap state)offset length payload ->\n (scratchFlag(heap state)=W 0 -> U offset<1099511627776) ->\n WordBases(constructorSchema CStr)pb sb ->\n lookup p hashName=Some exactLitHash -> lookup p eqName=Some exactLimbsEq ->\n lookup p matchName=Some(exactNameStringMatch eqName) ->\n lookup p findName=Some(exactStringFind matchName) -> lookup p pushName=Some completeStringPush ->\n lookup p name=Some(exactStringIntern hashName findName pushName pb sb) ->\n invoke p(exec p fuel)name[encode parent;offset;length]state=Ok(values,final) ->\n exists h ns,values=[encode h] /\\ locals final=locals state /\\\n nStoreIntern hashes st(NString parent payload)=(ns,h) /\\\n nStoreInternChecked hashes st(NString parent payload)=Some(h,ns) /\\\n NameStores(nStoreGraph ns)(heap final) /\\ NameStringSlices(heap final) /\\\n ConstructorFrame CStr(heap state)(heap final).",
+          "sha256": "31f183746361f0c0e77300a2c66d11a56183e0db7829b286d49deb964478b0e6"
+        },
+        {
+          "kind": "Definition",
+          "name": "StringTypedPost",
+          "line": 26,
+          "statement": "Definition StringTypedPost hashes st parent payload value mf : Prop :=\n exists h ns,nStoreIntern hashes st(NString parent payload)=(ns,h) /\\\n nStoreInternChecked hashes st(NString parent payload)=Some(h,ns) /\\\n value=encode h /\\ NameStores(nStoreGraph ns)mf.",
+          "sha256": "023f526f4b418cfeef25c2b86add4f417e1b0d00bd6fe2c7dd5bf546608b8552"
+        }
+      ]
+    },
+    {
+      "module": "AguaLTypedNameStringIntern",
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLTypedNameStringIntern.v",
+      "sha256": "7125be5243450a3e520917dee25c9591dc9dc2c694fd34d9ea5d05bdbaaa9a55",
+      "original": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-intern-originals/AguaLTypedNameStringIntern.v",
+        "sha256": "7125be5243450a3e520917dee25c9591dc9dc2c694fd34d9ea5d05bdbaaa9a55"
+      },
+      "lines": 121,
+      "proof_scripts": 2,
+      "public_statements": [
+        {
+          "kind": "Theorem",
+          "name": "string_intern_full",
+          "line": 57,
+          "statement": "Theorem string_intern_full hashes st rank parent payload p fuel name hashName findName matchName eqName pushName\n pb sb state offset length values final :\n NWFAt hashes st rank -> NStoreNumbersFit st -> NStoreStringsValid st ->\n NViewOK st(NString parent payload) -> NameStores(nStoreGraph st)(heap state) ->\n NameStringSlices(heap state) -> StringQuery(heap state)offset length payload ->\n (scratchFlag(heap state)=W 0 -> U offset<1099511627776) -> WordBases(constructorSchema CStr)pb sb ->\n lookup p hashName=Some exactLitHash -> lookup p eqName=Some exactLimbsEq ->\n lookup p matchName=Some(exactNameStringMatch eqName) ->\n lookup p findName=Some(exactStringFind matchName) -> lookup p pushName=Some completeStringPush ->\n lookup p name=Some(exactStringIntern hashName findName pushName pb sb) ->\n invoke p(exec p fuel)name[encode parent;offset;length]state=Ok(values,final) ->\n exists h ns,ConcreteStringIntern hashes st rank parent payload state values final h ns.",
+          "sha256": "be49dfdeb136a181593f9f7198a2be068f5b846a8ca4979c786067f2ef05b542"
+        },
+        {
+          "kind": "Theorem",
+          "name": "string_intern_am",
+          "line": 95,
+          "statement": "Theorem string_intern_am hashes a rank parent payload p fuel name hashName findName matchName eqName pushName\n pb sb state offset length values final :\n NWFAt hashes(eNames(arenaStore a))rank -> NStoreNumbersFit(eNames(arenaStore a)) ->\n NStoreStringsValid(eNames(arenaStore a)) -> NViewOK(eNames(arenaStore a))(NString parent payload) ->\n NameStores(nStoreGraph(eNames(arenaStore a)))(heap state) -> NameStringSlices(heap state) ->\n StringQuery(heap state)offset length payload ->\n (scratchFlag(heap state)=W 0 -> U offset<1099511627776) -> WordBases(constructorSchema CStr)pb sb ->\n lookup p hashName=Some exactLitHash -> lookup p eqName=Some exactLimbsEq ->\n lookup p matchName=Some(exactNameStringMatch eqName) ->\n lookup p findName=Some(exactStringFind matchName) -> lookup p pushName=Some completeStringPush ->\n lookup p name=Some(exactStringIntern hashName findName pushName pb sb) ->\n invoke p(exec p fuel)name[encode parent;offset;length]state=Ok(values,final) ->\n exists h ns,ConcreteStringIntern hashes(eNames(arenaStore a))rank parent payload state values final h ns /\\\n internNNode hashes(NString parent payload)a=ArenaOK(h,withArenaNames a ns).",
+          "sha256": "95541de3029d115cb006c41cac7b1a79131f0d10db5c8c7e48239ddfc31edf7e"
+        },
+        {
+          "kind": "Record",
+          "name": "ConcreteStringIntern",
+          "line": 32,
+          "statement": "Record ConcreteStringIntern hashes st rank parent payload state values final h ns : Prop := MakeConcreteStringIntern {\n nstr_returned:values=[encode h];\n nstr_locals:locals final=locals state;\n nstr_intern:nStoreIntern hashes st(NString parent payload)=(ns,h);\n nstr_checked:nStoreInternChecked hashes st(NString parent payload)=Some(h,ns);\n nstr_wf:NWFAt hashes ns(nInternRank st rank(NString parent payload));\n nstr_numbers:NStoreNumbersFit ns;\n nstr_strings:NStoreStringsValid ns;\n nstr_stores:NameStores(nStoreGraph ns)(heap final);\n nstr_slices:NameStringSlices(heap final);\n nstr_view:nStoreView ns h=Some(NString parent payload);\n nstr_derived:nStoreDerived ns h=nStoreDerOfView hashes st(NString parent payload);\n nstr_denotation:nDenote ns h=option_map(fun q=>Syntax.NStr q payload)(nDenote st parent);\n nstr_heap:denoteMemorySyntaxName(heap final)(Datatypes.S(nNodeCount ns))(encode h)=\n  option_map(fun q=>Syntax.NStr q payload)(nDenote st parent);\n nstr_semantics:exists parentName,nDenote st parent=Some parentName /\\\n  nDenote ns h=Some(Syntax.NStr parentName payload) /\\\n  denoteMemorySyntaxName(heap final)(Datatypes.S(nNodeCount ns))(encode h)=\n   Some(Syntax.NStr parentName payload) /\\ SourceNameStringsValid(Syntax.NStr parentName payload);\n nstr_old_views:forall i v,nStoreView st i=Some v -> nStoreView ns i=Some v;\n nstr_old_denotation:forall i,NLive st i -> nDenote ns i=nDenote st i;\n nstr_scratch:nScratchOn ns=nScratchOn st;\n nstr_frame:ConstructorFrame CStr(heap state)(heap final)\n}.",
+          "sha256": "a4a5b984b43e761aee9db91e29cd054b867d7679978f22ac5448eb21220b7dd2",
+          "fields": [
+            "nstr_returned",
+            "nstr_locals",
+            "nstr_intern",
+            "nstr_checked",
+            "nstr_wf",
+            "nstr_numbers",
+            "nstr_strings",
+            "nstr_stores",
+            "nstr_slices",
+            "nstr_view",
+            "nstr_derived",
+            "nstr_denotation",
+            "nstr_heap",
+            "nstr_semantics",
+            "nstr_old_views",
+            "nstr_old_denotation",
+            "nstr_scratch",
+            "nstr_frame"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "AguaLTypedNameStringInternLoaded",
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLTypedNameStringInternLoaded.v",
+      "sha256": "0e5ea4a04e453e40b84a3ba221fb0d0e05f8c64b03478ada9ec5d11f1713e578",
+      "original": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-intern-originals/AguaLTypedNameStringInternLoaded.v",
+        "sha256": "0e5ea4a04e453e40b84a3ba221fb0d0e05f8c64b03478ada9ec5d11f1713e578"
+      },
+      "lines": 111,
+      "proof_scripts": 5,
+      "public_statements": [
+        {
+          "kind": "Theorem",
+          "name": "intern_nstr",
+          "line": 24,
+          "statement": "Theorem intern_nstr hashes st rank parent payload fuel state offset length values final :\n NWFAt hashes st rank -> NStoreNumbersFit st -> NStoreStringsValid st ->\n NViewOK st(NString parent payload) -> NameStores(nStoreGraph st)(heap state) ->\n NameStringSlices(heap state) -> StringQuery(heap state)offset length payload ->\n (scratchFlag(heap state)=W 0 -> U offset<1099511627776) ->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)\"intern_nstr\"\n  [encode parent;offset;length]state=Ok(values,final) ->\n exists h ns,ConcreteStringIntern hashes st rank parent payload state values final h ns.",
+          "sha256": "d098bd7503e5762b57fa83dcef1f26a1266b734e711a27f823272c47474dfbf8"
+        },
+        {
+          "kind": "Theorem",
+          "name": "intern_nstr_raw",
+          "line": 42,
+          "statement": "Theorem intern_nstr_raw hashes st rank pre payload fuel state offset length values final :\n NWFAt hashes st rank -> NStoreNumbersFit st -> NStoreStringsValid st ->\n NViewOK st(NString(@decode NameKind pre)payload) -> NameStores(nStoreGraph st)(heap state) ->\n NameStringSlices(heap state) -> StringQuery(heap state)offset length payload ->\n (scratchFlag(heap state)=W 0 -> U offset<1099511627776) -> U pre<hmodulus ->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)\"intern_nstr\"\n  [pre;offset;length]state=Ok(values,final) ->\n exists h ns,ConcreteStringIntern hashes st rank(@decode NameKind pre)payload state values final h ns.",
+          "sha256": "34cd6e306ce06046feb7b9d9cf15c60c6c3815b45685bf97f25f272c5c539725"
+        },
+        {
+          "kind": "Theorem",
+          "name": "intern_nstr_mode",
+          "line": 56,
+          "statement": "Theorem intern_nstr_mode hashes st rank parent payload fuel state offset length values final :\n NWFAt hashes st rank -> NStoreNumbersFit st -> NStoreStringsValid st ->\n NViewOK st(NString parent payload) -> NameStores(nStoreGraph st)(heap state) ->\n NameStringSlices(heap state) -> StringQuery(heap state)offset length payload -> CoreModeOK(heap state) ->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)\"intern_nstr\"\n  [encode parent;offset;length]state=Ok(values,final) ->\n exists h ns,ConcreteStringIntern hashes st rank parent payload state values final h ns.",
+          "sha256": "76dee4e5a5046b4a888da94d6a43446ca87926a446d160a8f743be1f15241fa9"
+        },
+        {
+          "kind": "Theorem",
+          "name": "intern_nstr_am",
+          "line": 69,
+          "statement": "Theorem intern_nstr_am hashes a rank parent payload fuel state offset length values final :\n NWFAt hashes(eNames(arenaStore a))rank -> NStoreNumbersFit(eNames(arenaStore a)) ->\n NStoreStringsValid(eNames(arenaStore a)) -> NViewOK(eNames(arenaStore a))(NString parent payload) ->\n NameStores(nStoreGraph(eNames(arenaStore a)))(heap state) -> NameStringSlices(heap state) ->\n StringQuery(heap state)offset length payload ->\n (scratchFlag(heap state)=W 0 -> U offset<1099511627776) ->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)\"intern_nstr\"\n  [encode parent;offset;length]state=Ok(values,final) ->\n exists h ns,ConcreteStringIntern hashes(eNames(arenaStore a))rank parent payload state values final h ns /\\\n internNNode hashes(NString parent payload)a=ArenaOK(h,withArenaNames a ns).",
+          "sha256": "80b49a1172c1dbda39dffa4a0605ef55bef829190bbef5d7514d41daade47ebe"
+        },
+        {
+          "kind": "Theorem",
+          "name": "intern_nstr_raw_am",
+          "line": 89,
+          "statement": "Theorem intern_nstr_raw_am hashes a rank pre payload fuel state offset length values final :\n NWFAt hashes(eNames(arenaStore a))rank -> NStoreNumbersFit(eNames(arenaStore a)) ->\n NStoreStringsValid(eNames(arenaStore a)) -> NViewOK(eNames(arenaStore a))(NString(@decode NameKind pre)payload) ->\n NameStores(nStoreGraph(eNames(arenaStore a)))(heap state) -> NameStringSlices(heap state) ->\n StringQuery(heap state)offset length payload ->\n (scratchFlag(heap state)=W 0 -> U offset<1099511627776) -> U pre<hmodulus ->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)\"intern_nstr\"\n  [pre;offset;length]state=Ok(values,final) ->\n exists h ns,ConcreteStringIntern hashes(eNames(arenaStore a))rank(@decode NameKind pre)payload\n  state values final h ns /\\\n internNNode hashes(NString(@decode NameKind pre)payload)a=ArenaOK(h,withArenaNames a ns).",
+          "sha256": "d75d02ac20a7757544e91fc9999c14fa33e1a54b96e6a31f61245865dabd3eb7"
+        }
+      ]
+    }
+  ],
+  "source_totals": {
+    "modules": 5,
+    "lines": 660,
+    "proof_scripts": 20,
+    "public_statements_including_definitions_and_record": 24,
+    "endpoint_record_fields": 18
+  },
+  "accepted_baseline": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/x64/checker-typed-name-string-bridge-checkpoint.json",
+    "sha256": "008adb1b9df755664ed21377eec093c8ace38104b8301077c5929d074d5ed71a"
+  },
+  "accepted_direct_dependencies": {
+    "count": 54,
+    "modules": [
+      "X64Words",
+      "AguaL",
+      "AguaLArenaMemory",
+      "AguaLArenaSchema",
+      "AguaLArenaSchemas",
+      "AguaLArenaAppend",
+      "AguaLArenaPoolPrefix",
+      "AguaLCoreGrowth",
+      "AguaLArenaNameGraph",
+      "AguaLArenaNamePhysical",
+      "AguaLArenaNameFreshView",
+      "AguaLArenaNamePoolBytes",
+      "AguaLArenaNameStringHash",
+      "AguaLArenaNameStringRelation",
+      "AguaLArenaNameStores",
+      "AguaLArenaNameStringSlices",
+      "AguaLArenaNameStringSlicesAppend",
+      "AguaLArenaStringPushCode",
+      "AguaLArenaStringInternCode",
+      "AguaLArenaStringCallFrame",
+      "AguaLArenaStringFreshDenotation",
+      "AguaLArenaProtectedObservations",
+      "X64CompilerBin",
+      "AguaLStage",
+      "AguaLArenaHandle",
+      "AguaLArenaTable",
+      "AguaLArenaRelation",
+      "AguaLArenaWordInternModel",
+      "AguaLArenaNameGraphAppend",
+      "AguaLArenaStringReadCode",
+      "AguaLArenaStringFindCode",
+      "AguaLArenaStringInternControl",
+      "AguaLArenaStringInternFind",
+      "AguaLArenaStringInternHash",
+      "AguaLArenaProtectedMemory",
+      "AguaLArenaTypedNameLevelStore",
+      "AguaLArenaTypedNameOperations",
+      "AguaLArenaTypedNameProjection",
+      "AguaLArenaTypedNameInternAppend",
+      "AguaLArenaTypedNameIntern",
+      "Syntax",
+      "StringStorage",
+      "AguaLArenaNameMemorySyntax",
+      "AguaLArenaTypedNameDenotation",
+      "AguaLArenaTypedNameRank",
+      "AguaLArenaTypedNameWF",
+      "AguaLArenaTypedNameStringBytes",
+      "AguaLArenaTypedState",
+      "AguaLArenaTypedNameInternState",
+      "AguaCheckerSourceProgram",
+      "AguaCheckerStringRead",
+      "AguaCheckerStringFind",
+      "AguaCheckerStringPush",
+      "AguaCheckerStringIntern"
+    ],
+    "all_source_object_pins_rehashed": true
+  },
+  "pending_direct_dependencies": [
+    {
+      "module": "AguaLTypedNameStringInternPush",
+      "frozen_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-push-originals/AguaLTypedNameStringInternPush.v",
+        "sha256": "1aebe4f0c4b2b5e8a021fcaccb1d7eb1b9a5779e274e1a01484b1b7f749cc030"
+      },
+      "current_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLTypedNameStringInternPush.v",
+        "sha256": "1aebe4f0c4b2b5e8a021fcaccb1d7eb1b9a5779e274e1a01484b1b7f749cc030"
+      },
+      "current_hash_is_not_asserted_equal_to_old_frozen_hash": true
+    },
+    {
+      "module": "AguaLTypedNameStringInternSlices",
+      "frozen_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-push-originals/AguaLTypedNameStringInternSlices.v",
+        "sha256": "dc7bde788ef1d4a82b7bc1499fd93b9a55b24302d62e85fd15a99161a2926ca7"
+      },
+      "current_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLTypedNameStringInternSlices.v",
+        "sha256": "dc7bde788ef1d4a82b7bc1499fd93b9a55b24302d62e85fd15a99161a2926ca7"
+      },
+      "current_hash_is_not_asserted_equal_to_old_frozen_hash": true
+    },
+    {
+      "module": "AguaLTypedNameStringFind",
+      "frozen_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-projection-originals/AguaLTypedNameStringFind.v",
+        "sha256": "fabb28d07b03c61ab32edfd71b564249cf8ff5f1a5e3dca63ef94f9b9bd1b2a5"
+      },
+      "current_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLTypedNameStringFind.v",
+        "sha256": "fabb28d07b03c61ab32edfd71b564249cf8ff5f1a5e3dca63ef94f9b9bd1b2a5"
+      },
+      "current_hash_is_not_asserted_equal_to_old_frozen_hash": true
+    },
+    {
+      "module": "AguaLTypedNameStringProjection",
+      "frozen_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-projection-originals/AguaLTypedNameStringProjection.v",
+        "sha256": "30e887f3dc94016128da6a6d65c264511ca198a7b61a3ceb904108bdda7431ba"
+      },
+      "current_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLTypedNameStringProjection.v",
+        "sha256": "30e887f3dc94016128da6a6d65c264511ca198a7b61a3ceb904108bdda7431ba"
+      },
+      "current_hash_is_not_asserted_equal_to_old_frozen_hash": true
+    },
+    {
+      "module": "AguaLTypedNameStringQuery",
+      "frozen_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-projection-originals/AguaLTypedNameStringQuery.v",
+        "sha256": "2a16e58ab7faa10a98c1bdc5494888ee221c671a8828a4ff2f8814c1f6aa4408"
+      },
+      "current_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLTypedNameStringQuery.v",
+        "sha256": "88fc6bb3ce15784228c6722fa241f04e46ad6145c45414a86ec6e5e3e163740f"
+      },
+      "current_hash_is_not_asserted_equal_to_old_frozen_hash": true
+    },
+    {
+      "module": "AguaLTypedNameStringInternModel",
+      "frozen_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-push-originals/AguaLTypedNameStringInternModel.v",
+        "sha256": "8f667ba0f0a87fb8a0d27e5049d997d984d054ee15bd7bb0713832d8cdee5a24"
+      },
+      "current_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLTypedNameStringInternModel.v",
+        "sha256": "8f667ba0f0a87fb8a0d27e5049d997d984d054ee15bd7bb0713832d8cdee5a24"
+      },
+      "current_hash_is_not_asserted_equal_to_old_frozen_hash": true
+    }
+  ],
+  "namespace_correction_review": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-projection-namespace-independent-review-v2.json",
+    "sha256": "8a4b81b73623fa3ed30ca2506da64a307a43addb1c7fcfdb26ebb8eb609da19c"
+  },
+  "namespace_boundary": "The original checkpoint pins the pre-fix Query source. This review uses its preserved original plus the independently reviewed exact PoolPrefix Require/Import additions. Current in-progress prerequisite proof repairs are observed separately; no false old-current hash equality or compiler acceptance is asserted.",
+  "upstream_source_pins": [
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/lean-toolchain",
+      "sha256": "0816e18fa571a1477a94f003204969289f1903622cedc5b39dee12f4376f084a"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Arena/Pool.lean",
+      "sha256": "3929de219781c863e350d51da412736f7f441b8cd28cc837c008210d5e204e35"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Arena/LitRefine.lean",
+      "sha256": "0a0232aa939cb86adbc84d063a8ffc29eab95a0ae785c7a09bac47898d52d1bd"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Arena/NStrStore.lean",
+      "sha256": "800021e6a578caac5923c409b9dec23a681d929c3f068100b49b48838cc6f6f0"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Arena/NStrRefine.lean",
+      "sha256": "f7a601ee59b35aa0e91aeedfda2cd0a3f6869cc23bd0b7d28f2b5f128fac42c5"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Arena/ArenaRel.lean",
+      "sha256": "2e80fd046fb3b051600a2987d69fba236d203ee535f49c5d9314f929f9d28b8b"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/vendor/con-ron/ConRon/Arena/Store.lean",
+      "sha256": "50debe5495062a876310838a45951f28235ed38cfb048debb836a23506153656"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/vendor/con-ron/ConRon/Arena/WF.lean",
+      "sha256": "05bb9b1316f924ceb8fa78273b19d668f873bf234d983c7034be2da8fe2e265d"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/vendor/con-ron/ConRon/Arena/Denote.lean",
+      "sha256": "820e49b23cb8685c5bdd11df47ff95089fc78308820fcc8c4466c58e4f1ba2bb"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/vendor/con-ron/ConRon/Arena/Monad.lean",
+      "sha256": "f3a88164ac9102cc4d057eba639489c2ed407d9d2e96f1e2eaab592d0340f8ff"
+    }
+  ],
+  "staged_program": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/con-agua-hol-light/artifact/staged/checker.prog",
+    "sha256": "80d245634197fc34ed64228ed34f90619e3df50cd3133399542fff8a8a80c789",
+    "scope": "Exact pinned L source program, not native machine code"
+  },
+  "checks": [
+    {
+      "topic": "actual source control flow",
+      "result": "Persistent probe runs first. Scratch is probed only after persistent miss and when the scratch flag is open. Both successful hits retain exact memory. The two allocation paths append only to the selected tier. Returned values derive from the real found index or old count plus the literal constructor base; no caller-chosen branch is an endpoint premise.",
+      "sources": [
+        "AguaLTypedNameStringInternExecution.string_scratch_actual",
+        "AguaLTypedNameStringInternExecution.string_tail_actual",
+        "NStrStore.nstrCS",
+        "ConRon.Arena.NStore.intern"
+      ]
+    },
+    {
+      "topic": "physical hashing and exact comparison",
+      "result": "string_body_actual executes stringInternHash through actual lit_hash and the physical FNV prefix step. Physical find/match uses complete component words, with real probe-index bounds. Abstract NameHashPrimitives/derOfView are kept separate from the physical field3 fingerprint; no hash equality, hash injectivity or source String.hash realization is claimed."
+    },
+    {
+      "topic": "capacity and handles",
+      "result": "Global typed miss is derived by persistent and optional scratch probe projection. Strict selected-tier count<2^26 follows from successful append post-NameStores via string_after_typed_capacity. Hit branches do not require spare capacity. schema_handle_fit uses the retained actual hit index bound; fresh handle equality uses the actual pre-count and derived strict capacity. No global Nat-to-word injectivity or truncation shortcut."
+    },
+    {
+      "topic": "full NameStores and append framing",
+      "result": "Actual push calls supply post-NameStores, including persistent and scratch graph rows, complete anonymous/numeric/string store relations and layouts. The typed projection uses the actual fresh handle and full computed derived word. ConstructorFrame CStr preserves protected observations; optional slot growth is handled by the actual call frame. Poststore, append room and derived capacity are intermediate conclusions, not final endpoint premises."
+    },
+    {
+      "topic": "RSlice lifetime",
+      "result": "string_graph_selected_slice derives selected persistent tier=>flag0 and applies the genuine incoming flag0=>offset<2^40 condition. PoolSliceLive retains both top bound and saved persistent-frontier disjunction. Actual prefix supplies PushRoom, actual probe supplies the insertion index, and actual non-slot append equations preserve every old and new string slice through optional slot growth. CoreModeOK discharges the offset condition only in the ordinary-mode wrapper; promotion stays explicit.",
+      "sources": [
+        "AguaLTypedNameStringInternLifetime.string_call_lifetime",
+        "AguaLTypedNameStringInternLifetime.string_push_call_lifetime_stores",
+        "Pool.RSlice.intern"
+      ]
+    },
+    {
+      "topic": "UTF8 and source domain",
+      "result": "StringQuery requires exact pool words and strict StringStorage.Valid payload. Existing strict decoder/encoder bridge recovers the identical original bytes. NStoreStringsValid propagates through actual checked interning, preserving the complete UTF8 domain without ASCII restriction, overlong normalization or surrogate acceptance. Parser caller establishment of StringQuery remains open."
+    },
+    {
+      "topic": "full NWF and denotation",
+      "result": "The full NWFAt, actual NViewOK child liveness and checked result feed n_checked_spec. All twelve NWF clauses, exact view/derived column, existing live readback and scratch flag are retained. Parent total denotation is derived from NLive and concrete ranks. Canonical nodeCount+1 heap syntax readback follows n_denote_memory plus actual post-NameStores and preserved NStoreNumbersFit, not an assumed successful decoder."
+    },
+    {
+      "topic": "literal and AM endpoints",
+      "result": "Loaded wrappers discharge all six exact staged lookups, using P=67108864 and S=2214592512. Raw-word wrappers retain U pre<2^32. intern_nstr_am uses exact internNNode/withArenaNames update across the concrete enclosing arena record. This is not full enclosing L/Ls/E/Core WF or native ABI/ISA correctness."
+    }
+  ],
+  "incoming_obligations": [
+    "Full concrete NWFAt hashes st rank; NStoreNumbersFit and NStoreStringsValid.",
+    "NViewOK st (NString parent payload), the real structural child-liveness condition.",
+    "Full NameStores(nStoreGraph st)(heap state) and NameStringSlices(heap state).",
+    "StringQuery: actual pool words equal the exact valid UTF8 payload and full PoolSliceLive.",
+    "scratchFlag=0 -> offset<2^40, or CoreModeOK for the ordinary-mode wrapper; promotion remains explicit.",
+    "Actual successful finite invoke of the literal staged intern_nstr. Raw-word entry additionally needs U pre<hmodulus."
+  ],
+  "not_assumed_at_full_endpoint": [
+    "nStoreFind=None or a preselected hit branch",
+    "probe result or supplied source/physical hash equation",
+    "free capacity or poststore relation",
+    "successful parent/canonical readback or decoder correctness",
+    "global Nat-to-word injectivity, hash injectivity or physical FNV=opaque source hash"
+  ],
+  "conclusions": [
+    "nstr_returned",
+    "nstr_locals",
+    "nstr_intern",
+    "nstr_checked",
+    "nstr_wf",
+    "nstr_numbers",
+    "nstr_strings",
+    "nstr_stores",
+    "nstr_slices",
+    "nstr_view",
+    "nstr_derived",
+    "nstr_denotation",
+    "nstr_heap",
+    "nstr_semantics",
+    "nstr_old_views",
+    "nstr_old_denotation",
+    "nstr_scratch",
+    "nstr_frame"
+  ],
+  "scope_limits": [
+    "Successful finite AguaL invoke partial correctness only; no new termination or complete error/exhaustion correspondence theorem.",
+    "Full NameHashPrimitives are explicit quantified primitives; physical FNV matching does not realize native source String/hash/mixHash.",
+    "NStoreNumbersFit remains a genuine heap-representation bound for unbounded source Nat payloads; no unconditional numeric representation claim.",
+    "Caller/front-end reachability must establish incoming full NWF, NameStores, String validity, live query bytes and lifetime obligations.",
+    "Actual pool_copy0 promotion and scratch reset preservation remain separate.",
+    "Complete enclosing L/Ls/E/Core WF and recursive internName/caller integration remain separate.",
+    "The five drafts and six direct pending prerequisites still require serialized compiler/kernel checks; source review does not establish proof execution.",
+    "Native compiler/ABI/x64 execution, parser/checker/install/declaration-fold/HOL end-to-end integration and unrestricted inductive/quotient completion remain open."
+  ],
+  "substantive_findings": [],
+  "compile_findings": "No compiler executed. Proof elaboration may still require repair; only source-level correspondence is reviewed.",
+  "hash_method": "Darwin F_NOCACHE with65536-byte streaming SHA256; no bulk object read_bytes.",
+  "execution_claims": {
+    "source_reads": true,
+    "metadata_hashes": true,
+    "compiler": false,
+    "kernel": false,
+    "HOL": false,
+    "objinfo": false,
+    "process_control": false
+  },
+  "full_port_complete": false
+}

@@ -1,0 +1,391 @@
+{
+  "schema_version": 1,
+  "status": "PASS independent source and metadata review; three writer bridge drafts remain uncompiled and kernel-unaccepted",
+  "recorded_utc": "2026-12-03T20:34:00.992421+00:00",
+  "reviewer": "/root/arena_operation_review",
+  "author": "/root/typed_arena_cache_state",
+  "checkpoint": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-string-writer-source-checkpoint.json",
+    "sha256": "16e15317eb2db1d6c3ebbe4178e0d120eac218027c8b42877a5fc9382f28de9a"
+  },
+  "sources": [
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLFrontStringCoreGrowth.v",
+      "sha256": "45acc526fa88aa6b303978c65d4a50da5b13b67bba439e4c6db9dd34d2d6f6f7",
+      "bytes": 4525,
+      "lines": 90,
+      "proofs": 4,
+      "status": "FROZEN UNCOMPILED SOURCE",
+      "direct_imports": [
+        "AguaL",
+        "AguaLArenaMemory",
+        "AguaLArenaPool",
+        "AguaLArenaPoolAddress",
+        "AguaLArenaPoolPrefix",
+        "AguaLCoreGrowth",
+        "AguaLFrontEscapeLoopCode",
+        "AguaLFrontEscapeTail",
+        "AguaLFrontPoolFinish",
+        "AguaLFrontPoolRoom",
+        "AguaLFrontStrPutAllocation",
+        "AguaLFrontStrPutPool",
+        "AguaLFrontStringWriteFrame",
+        "X64Words"
+      ],
+      "public_declarations": [
+        {
+          "kind": "Theorem",
+          "name": "string_write_core_levels",
+          "line": 21,
+          "statement": "Theorem string_write_core_levels m final :\n StringWriteFrame m final -> CoreLvlCnt m final.",
+          "sha256": "22afe21878a1726919dee84b90b65f540bc0df1ec3b27f7e69ed348ac9abc2d7"
+        },
+        {
+          "kind": "Theorem",
+          "name": "string_append_core_growth",
+          "line": 32,
+          "statement": "Theorem string_append_core_growth m final count :\n PoolOK m -> StringWriteFrame m final ->\n poolTop final=add(poolTop m)count -> PoolRoom m(poolTop m)count ->\n PoolPrefixAgree m final(poolTop m) -> CorePoolGrew m final.",
+          "sha256": "acfa005056cb419dc434f220308770349137eef8768407b19eadf1d4639aee50"
+        },
+        {
+          "kind": "Theorem",
+          "name": "pool_growth_fresh_slice",
+          "line": 55,
+          "statement": "Theorem pool_growth_fresh_slice m final count :\n CorePoolGrew m final -> U(poolTop final)=U(poolTop m)+U count ->\n PoolSliceLive final(poolTop m)count.",
+          "sha256": "de82d3362107fa176c976d2eb73be292eae0d054da41f845c2e135367e37484c"
+        },
+        {
+          "kind": "Theorem",
+          "name": "str_put_core_growth",
+          "line": 63,
+          "statement": "Theorem str_put_core_growth p fuel classes name escapeName utf8Name state start ending values final :\n lookup p name=Some(exactStrPutEscape classes escapeName utf8Name) ->\n EscapeReadContract p escapeName -> EscapeWriteContract p utf8Name ->\n PoolOK(heap state) ->\n invoke p(exec p fuel)name[start;ending]state=Ok(values,final) ->\n exists count,values=[poolTop(heap state);count] /\\\n StringWriteFrame(heap state)(heap final) /\\\n poolTop(heap final)=add(poolTop(heap state))count /\\\n U(poolTop(heap final))=U(poolTop(heap state))+U count /\\\n CorePoolGrew(heap state)(heap final) /\\\n PoolSliceLive(heap final)(poolTop(heap state))count /\\ PoolOK(heap final).",
+          "sha256": "eaf96a46e0a5ba74744e71ca8ee802d0372c30996b5e6a40ad73270f6a6a73eb"
+        }
+      ],
+      "original": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-string-writer-originals/AguaLFrontStringCoreGrowth.v",
+        "sha256": "45acc526fa88aa6b303978c65d4a50da5b13b67bba439e4c6db9dd34d2d6f6f7",
+        "bytes": 4525
+      }
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLFrontTypedStringQuery.v",
+      "sha256": "565812ad073aca173a12934f350b09740dcad5d1f30c72c2284b798ee6801362",
+      "bytes": 6378,
+      "lines": 111,
+      "proofs": 4,
+      "status": "FROZEN UNCOMPILED SOURCE",
+      "direct_imports": [
+        "AguaL",
+        "AguaLArenaMemory",
+        "AguaLArenaNameGraph",
+        "AguaLArenaNameStores",
+        "AguaLArenaNameStringSlices",
+        "AguaLArenaPool",
+        "AguaLArenaPoolPrefix",
+        "AguaLCoreGrowth",
+        "AguaLFrontEscapeLoopCode",
+        "AguaLFrontEscapeTail",
+        "AguaLFrontInputList",
+        "AguaLFrontInputSlice",
+        "AguaLFrontSourceScanStringReadout",
+        "AguaLFrontSourceStrPutOutput",
+        "AguaLFrontSourceStringInterval",
+        "AguaLFrontStrPutExecution",
+        "AguaLFrontStringCoreGrowth",
+        "AguaLFrontStringNameFrame",
+        "AguaLFrontStringWriteFrame",
+        "AguaLTypedNameStringQuery",
+        "Scan",
+        "ScanTypes",
+        "ScanUtf8DecodeEncode",
+        "StringStorage",
+        "X64Words"
+      ],
+      "public_declarations": [
+        {
+          "kind": "Record",
+          "name": "TypedStringWrite",
+          "line": 28,
+          "statement": "Record TypedStringWrite m final count payload : Prop := MakeTypedStringWrite {\n typed_write_frame : StringWriteFrame m final;\n typed_write_growth : CorePoolGrew m final;\n typed_write_frontier : poolTop final=add(poolTop m)count;\n typed_write_unsigned : U(poolTop final)=U(poolTop m)+U count;\n typed_write_length : U count=Z.of_nat(List.length payload);\n typed_write_query : StringQuery final(poolTop m)count payload;\n typed_write_pool : PoolOK final\n}.",
+          "sha256": "af9779652d806c99a9cc881e0759f009f7917849b7abcf7c45f9034cabba16fb"
+        },
+        {
+          "kind": "Theorem",
+          "name": "typed_string_write_mode",
+          "line": 38,
+          "statement": "Theorem typed_string_write_mode m final count payload :\n TypedStringWrite m final count payload -> CoreModeOK m ->\n CoreModeOK final /\\ (scratchFlag final=W 0 -> U(poolTop m)<1099511627776).",
+          "sha256": "9b146483e3fc9d00b4d64ccb2b95f3ad53bfa41fe16060ef2f53ad3677fd7276"
+        },
+        {
+          "kind": "Theorem",
+          "name": "typed_string_write_names",
+          "line": 49,
+          "statement": "Theorem typed_string_write_names graph m final count payload :\n TypedStringWrite m final count payload -> NameStores graph m -> NameStringSlices m ->\n NameStores graph final /\\ NameStringSlices final.",
+          "sha256": "4ff9fcb47bd816abaf5d267ec5b684a27731641c022b7b8627334736a6223987"
+        },
+        {
+          "kind": "Theorem",
+          "name": "str_put_typed_query",
+          "line": 62,
+          "statement": "Theorem str_put_typed_query p fuel name escapeName utf8Name state start ending values final payload :\n lookup p name=Some(exactStrPutEscape escapeClasses escapeName utf8Name) ->\n EscapeReadContract p escapeName -> EscapeWriteContract p utf8Name ->\n PoolOK(heap state) ->\n Scan.unescape(frontRemaining(heap state)ending start)=Some payload ->\n Scan.validUTF8 payload=true ->\n invoke p(exec p fuel)name[start;ending]state=Ok(values,final) ->\n locals final=locals state /\\ exists count,values=[poolTop(heap state);count] /\\\n TypedStringWrite(heap state)(heap final)count payload.",
+          "sha256": "52dae1cef11e43aeaee8b8d8955ba266d14ace90947b2a9f92e0a22ba822a651"
+        },
+        {
+          "kind": "Theorem",
+          "name": "string_token_typed_query",
+          "line": 88,
+          "statement": "Theorem string_token_typed_query p fuel name escapeName utf8Name state index cursor values final :\n lookup p name=Some(exactStrPutEscape escapeClasses escapeName utf8Name) ->\n EscapeReadContract p escapeName -> EscapeWriteContract p utf8Name ->\n PoolOK(heap state) -> Z.of_nat(List.length(bytes(heap state)243))+4<wordModulus ->\n cursor=sourceScanString(heap state)index -> cursor<>W 0 ->\n invoke p(exec p fuel)name[add index(W 1);sub cursor(W 1)]state=Ok(values,final) ->\n locals final=locals state /\\ exists count payload,values=[poolTop(heap state);count] /\\\n Scan.naiveStr(skipn(Z.to_nat(U index))(frontInput(heap state)))=\n  ScanTypes.ok payload(skipn(Z.to_nat(U cursor))(frontInput(heap state))) /\\\n Scan.validUTF8 payload=true /\\ TypedStringWrite(heap state)(heap final)count payload.",
+          "sha256": "2b2ee6f382ab2efc2506ff1f554b7c3730973b31ef0675a33c4c5c18f07640ea"
+        }
+      ],
+      "original": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-string-writer-originals/AguaLFrontTypedStringQuery.v",
+        "sha256": "565812ad073aca173a12934f350b09740dcad5d1f30c72c2284b798ee6801362",
+        "bytes": 6378
+      }
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLFrontTypedStringLoaded.v",
+      "sha256": "6f783da17319b69935c04afd3df1fda5bff5b561033ee1bf8500609b1c39a3ec",
+      "bytes": 5207,
+      "lines": 85,
+      "proofs": 3,
+      "status": "FROZEN UNCOMPILED SOURCE",
+      "direct_imports": [
+        "AguaCheckerFrontEscapeLoop",
+        "AguaCheckerFrontScanString",
+        "AguaCheckerFrontStrPut",
+        "AguaCheckerSourceProgram",
+        "AguaL",
+        "AguaLArenaNameGraph",
+        "AguaLArenaNameStores",
+        "AguaLArenaNameStringSlices",
+        "AguaLArenaPool",
+        "AguaLCoreGrowth",
+        "AguaLFrontEscapeLoopCode",
+        "AguaLFrontInputList",
+        "AguaLFrontInputSlice",
+        "AguaLFrontTypedStringQuery",
+        "Scan",
+        "ScanTypes",
+        "X64Words"
+      ],
+      "public_declarations": [
+        {
+          "kind": "Theorem",
+          "name": "str_put_query",
+          "line": 21,
+          "statement": "Theorem str_put_query fuel state start ending values final payload :\n PoolOK(heap state) ->\n Scan.unescape(frontRemaining(heap state)ending start)=Some payload ->\n Scan.validUTF8 payload=true ->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)\"str_put_esc\"\n  [start;ending]state=Ok(values,final) ->\n locals final=locals state /\\ exists count,values=[poolTop(heap state);count] /\\\n TypedStringWrite(heap state)(heap final)count payload.",
+          "sha256": "6f19f1e4adfa87d154d4153c6d7ab0c7e1ba90e20c86fa32a583bf591ddb570f"
+        },
+        {
+          "kind": "Theorem",
+          "name": "string_token_query",
+          "line": 35,
+          "statement": "Theorem string_token_query scanFuel putFuel state index cursor checked values final :\n PoolOK(heap state) -> Z.of_nat(List.length(bytes(heap state)243))+4<wordModulus ->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram scanFuel)\"scan_string\"\n  [index]state=Ok([cursor],checked) -> cursor<>W 0 ->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram putFuel)\"str_put_esc\"\n  [add index(W 1);sub cursor(W 1)]checked=Ok(values,final) ->\n checked=state /\\ locals final=locals state /\\ exists count payload,\n values=[poolTop(heap state);count] /\\\n Scan.naiveStr(skipn(Z.to_nat(U index))(frontInput(heap state)))=\n  ScanTypes.ok payload(skipn(Z.to_nat(U cursor))(frontInput(heap state))) /\\\n Scan.validUTF8 payload=true /\\ TypedStringWrite(heap state)(heap final)count payload.",
+          "sha256": "ce4fd073cbea11a9a7a601a8903cf5fd3938d8bc447c6c5cf4eeec55952a4918"
+        },
+        {
+          "kind": "Theorem",
+          "name": "string_token_query_mode_names",
+          "line": 55,
+          "statement": "Theorem string_token_query_mode_names graph scanFuel putFuel state index cursor checked values final :\n PoolOK(heap state) -> CoreModeOK(heap state) ->\n NameStores graph(heap state) -> NameStringSlices(heap state) ->\n Z.of_nat(List.length(bytes(heap state)243))+4<wordModulus ->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram scanFuel)\"scan_string\"\n  [index]state=Ok([cursor],checked) -> cursor<>W 0 ->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram putFuel)\"str_put_esc\"\n  [add index(W 1);sub cursor(W 1)]checked=Ok(values,final) ->\n checked=state /\\ locals final=locals state /\\ exists count payload,\n values=[poolTop(heap state);count] /\\\n Scan.naiveStr(skipn(Z.to_nat(U index))(frontInput(heap state)))=\n  ScanTypes.ok payload(skipn(Z.to_nat(U cursor))(frontInput(heap state))) /\\\n Scan.validUTF8 payload=true /\\ TypedStringWrite(heap state)(heap final)count payload /\\\n NameStores graph(heap final) /\\ NameStringSlices(heap final) /\\ CoreModeOK(heap final) /\\\n (scratchFlag(heap final)=W 0 -> U(poolTop(heap state))<1099511627776).",
+          "sha256": "cb2e885499b1778597717d51c8928116f1b29fac23c0e2623f56ae10e08aadf1"
+        }
+      ],
+      "original": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-string-writer-originals/AguaLFrontTypedStringLoaded.v",
+        "sha256": "6f783da17319b69935c04afd3df1fda5bff5b561033ee1bf8500609b1c39a3ec",
+        "bytes": 5207
+      }
+    }
+  ],
+  "source_counts": {
+    "modules": 3,
+    "lines": 286,
+    "proof_scripts": 11,
+    "public_declarations": 12,
+    "record_fields": 7
+  },
+  "accepted_baseline": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/x64/checker-typed-name-string-bridge-checkpoint.json",
+    "sha256": "008adb1b9df755664ed21377eec093c8ace38104b8301077c5929d074d5ed71a",
+    "bytes": 4306836
+  },
+  "accepted_direct_and_query_prerequisite_pairs": 42,
+  "accepted_prerequisites": [
+    "AguaCheckerFrontEscapeLoop",
+    "AguaCheckerFrontScanString",
+    "AguaCheckerFrontStrPut",
+    "AguaCheckerSourceProgram",
+    "AguaL",
+    "AguaLArenaMemory",
+    "AguaLArenaNameGraph",
+    "AguaLArenaNameStores",
+    "AguaLArenaNameStringSlices",
+    "AguaLArenaPool",
+    "AguaLArenaPoolAddress",
+    "AguaLArenaPoolPrefix",
+    "AguaLCoreGrowth",
+    "AguaLFrontEscapeLoopCode",
+    "AguaLFrontEscapeTail",
+    "AguaLFrontInputList",
+    "AguaLFrontInputSlice",
+    "AguaLFrontPoolFinish",
+    "AguaLFrontPoolRoom",
+    "AguaLFrontSourceScanStringReadout",
+    "AguaLFrontSourceStrPutOutput",
+    "AguaLFrontSourceStringInterval",
+    "AguaLFrontStrPutAllocation",
+    "AguaLFrontStrPutExecution",
+    "AguaLFrontStrPutPool",
+    "AguaLFrontStringNameFrame",
+    "AguaLFrontStringWriteFrame",
+    "Scan",
+    "ScanTypes",
+    "ScanUtf8DecodeEncode",
+    "StringStorage",
+    "X64Words",
+    "AguaLArenaHandle",
+    "AguaLArenaNamePhysical",
+    "AguaLArenaNamePoolBytes",
+    "AguaLArenaNameStringHash",
+    "AguaLArenaNameStringRecord",
+    "AguaLArenaPoolHash",
+    "AguaLArenaPoolReadback",
+    "AguaLArenaSchema",
+    "AguaLArenaSchemas",
+    "AguaLArenaTypedNameStringBytes"
+  ],
+  "pending_prerequisites": [
+    "AguaLTypedNameStringQuery"
+  ],
+  "namespace_correction": {
+    "module": "AguaLTypedNameStringQuery",
+    "original": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-projection-originals/AguaLTypedNameStringQuery.v",
+      "sha256": "2a16e58ab7faa10a98c1bdc5494888ee221c671a8828a4ff2f8814c1f6aa4408",
+      "bytes": 3790
+    },
+    "reviewed_corrected": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-projection-namespace-originals-v2/AguaLTypedNameStringQuery.v",
+      "sha256": "88fc6bb3ce15784228c6722fa241f04e46ad6145c45414a86ec6e5e3e163740f",
+      "bytes": 3832
+    },
+    "actual_current": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLTypedNameStringQuery.v",
+      "sha256": "88fc6bb3ce15784228c6722fa241f04e46ad6145c45414a86ec6e5e3e163740f",
+      "bytes": 3832
+    },
+    "correction": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-projection-namespace-correction-v2.json",
+      "sha256": "9443e24ace6b797c58ed8122701e0bae1264bccde9ea3568711a681fb8224d98",
+      "bytes": 7586
+    },
+    "independent_review": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-projection-namespace-independent-review-v2.json",
+      "sha256": "8a4b81b73623fa3ed30ca2506da64a307a43addb1c7fcfdb26ebb8eb609da19c",
+      "bytes": 14018
+    },
+    "exact_delta_verified": "Only add AguaLArenaPoolPrefix to Require and Import; all statements/definitions/proofs unchanged. Actual current source equals reviewed corrected snapshot byte-for-byte.",
+    "author_changed_prior_source": false,
+    "parent_report": "All four lookup bridge compiler passes recovered; no kernel acceptance inferred by this source-only record."
+  },
+  "unique_pins_rehashed": 142,
+  "upstream_source_pins": [
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Front/Unescape.lean",
+      "sha256": "8d3df99554f70cd869a3b2852c4b16eee81f6d87b424201112fbb9f04ef1a490",
+      "bytes": 25824
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Front/UnescapeLink.lean",
+      "sha256": "0679d7a7e28f96faa2b255f8832ccbdee7dabf8d39465b13a7867b9b304f6e1b",
+      "bytes": 37630
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Scan/Str.lean",
+      "sha256": "0f1e6046bf69624eeff1acd042d6074fb27e63104146a9e7979605c2bc5ada14",
+      "bytes": 31685
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Scan/StrLink.lean",
+      "sha256": "f6e8a6f8924527256fc42ea7e63f94ca8ea11df9c4f5d4198c3114b7d4e1e63e",
+      "bytes": 37953
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Arena/Pool.lean",
+      "sha256": "3929de219781c863e350d51da412736f7f441b8cd28cc837c008210d5e204e35",
+      "bytes": 60562
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Arena/WhnfBase.lean",
+      "sha256": "03d6fe8ee953790dfb649b053f34f20abbae758f78c84486fdc5b0b7b93171b5",
+      "bytes": 49897
+    }
+  ],
+  "review": [
+    {
+      "topic": "complete concrete pool growth",
+      "conclusion": "StringWriteFrame supplies unchanged scratch flag and every level-count cell. Actual checked writer allocation supplies room and no-wrap addition. Exact pool capacities, old prefix, same-tier bound and saved persistent frontier produce all six CorePoolGrew fields. No invocation theorem assumes resulting growth, room, or output store."
+    },
+    {
+      "topic": "fresh full slice lifetime",
+      "conclusion": "pool_growth_fresh_slice proves the complete PoolSliceLive predicate, retaining bound plus low-top/high-offset/saved-frontier alternatives. It covers empty strings and does not treat a saved-frontier bound as redundant. The persistent offset condition follows separately from incoming CoreModeOK and derived growth."
+    },
+    {
+      "topic": "exact escaped bytes and strict UTF8",
+      "conclusion": "The source interval is recovered from the actual nonzero scanner cursor and real input size+4<2^64. Source unescape fixes the exact payload; writer output fixes count and byte cells. ScanUtf8DecodeEncode.valid_iff yields StringStorage.Valid without normalization, ASCII restriction or a preselected payload at the concrete token endpoint."
+    },
+    {
+      "topic": "literal source execution",
+      "conclusion": "Loaded scan_string and str_put_esc wrappers discharge generic read/write contracts with accepted concrete esc_one/utf8_put helper proofs and exact staged lookups. checked=state and locals preservation are derived. These are successful finite source-interpreter executions, not native machine execution or a totality result."
+    },
+    {
+      "topic": "name-store framing",
+      "conclusion": "Pre NameStores and full NameStringSlices imply old record slice bounds. Actual frame plus old pool-prefix agreement preserves complete physical NameStores at the same graph and every existing record lifetime. No poststate relation or semantic decoder oracle appears as an endpoint premise."
+    },
+    {
+      "topic": "true upstream and scope",
+      "conclusion": "Matches ordinary Pool.Grows/WhnfBase.PoolGrew and Front.UnescapeLink behavior. Pool-copy0 promotion, scratch reset epochs, Core/global reachability, enclosing typed L/Ls/E invariants and whole apply_str/apply_nstr/apply_rec integration remain separate."
+    }
+  ],
+  "incoming_conditions": {
+    "generic_writer": "Exact lookup plus independently provable escape read/write contracts, pre PoolOK, actual successful writer invoke. str_put_typed_query additionally takes real source-span decoding and validUTF8; string_token_typed_query derives both from a successful nonzero sourceScanString cursor.",
+    "concrete_token": "Only pre PoolOK, input byte size+4<2^64, actual successful scan_string and str_put_esc calls at their explicit fuels, nonzero scanner cursor. No supplied payload, decoder callback, query validity, room, capacity, slice, readback or poststore premise.",
+    "mode_and_name_frame_wrapper": "Also genuine incoming CoreModeOK, full physical NameStores and NameStringSlices. These are retained prestate invariants; no initialized/global reachability theorem is claimed."
+  },
+  "derived_facts": [
+    "Exact unchanged scanner state and restored writer locals",
+    "Return=[oldTop,count] with count=payload length",
+    "Exact mathematical frontier addition without wrap and complete PoolOK",
+    "Complete CorePoolGrew and fresh full PoolSliceLive",
+    "StringQuery containing strict valid bytes and exact actual pool word sequence",
+    "Full physical NameStores and existing RSlice overlays preserved",
+    "Output mode and flag0->persistent offset bound derived"
+  ],
+  "substantive_findings": [],
+  "compiler_observations": "No compiler or helper executed; proof elaboration remains pending and source review does not establish proof execution.",
+  "remaining_limits": [
+    "Sources uncompiled and unchecked by kernel; all11 proof scripts await parent serial checks",
+    "Actual apply_str/apply_nstr/apply_rec composition and parent-handle lookup integration remain later work",
+    "No actual pool_copy0 promotion or scratch_reset proof; their different Grow0/SlKeep/epoch behavior is deliberately outside this batch",
+    "Full concrete initialization/reachability and nested L/Ls/E/cache/CoreWF remain open",
+    "Source String/hash primitives remain distinct from physical FNV; no native runtime String representation claim",
+    "Results concern successful finite-fuel source interpreter calls, not termination/resource sufficiency/full error correspondence or native x64 ISA/ABI execution",
+    "No full con-leche/con-agua end-to-end claim"
+  ],
+  "execution_claims": {
+    "source_metadata_reads": true,
+    "compiler": false,
+    "kernel": false,
+    "HOL": false,
+    "objinfo": false,
+    "host_probe": false,
+    "FIFO": false,
+    "process_control": false
+  },
+  "hash_method": "Darwin F_NOCACHE and65536-byte streaming SHA256.",
+  "full_port_complete": false
+}

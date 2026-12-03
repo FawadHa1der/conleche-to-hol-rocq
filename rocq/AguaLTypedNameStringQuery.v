@@ -7,12 +7,12 @@
     No equation concerns the opaque NameHashPrimitives.nameStringHash. *)
 From Stdlib Require Import Lists.List ZArith.ZArith.
 From ConLeche Require Import StringStorage X64Words AguaLArenaHandle
- AguaLArenaSchema AguaLArenaSchemas AguaLCoreGrowth AguaLArenaPoolReadback
+ AguaLArenaSchema AguaLArenaSchemas AguaLCoreGrowth AguaLArenaPoolReadback AguaLArenaPoolPrefix
  AguaLArenaPoolHash AguaLArenaNamePoolBytes AguaLArenaNameStringHash
  AguaLArenaNamePhysical AguaLArenaNameStringRecord AguaLArenaNameStringSlices
  AguaLArenaTypedNameStringBytes.
 Import ListNotations X64Words AguaLArenaHandle AguaLArenaSchema AguaLArenaSchemas
- AguaLCoreGrowth AguaLArenaPoolReadback AguaLArenaPoolHash AguaLArenaNamePoolBytes
+ AguaLCoreGrowth AguaLArenaPoolReadback AguaLArenaPoolPrefix AguaLArenaPoolHash AguaLArenaNamePoolBytes
  AguaLArenaNameStringHash AguaLArenaNamePhysical AguaLArenaNameStringRecord
  AguaLArenaNameStringSlices AguaLArenaTypedNameStringBytes.
 Unset Implicit Arguments.

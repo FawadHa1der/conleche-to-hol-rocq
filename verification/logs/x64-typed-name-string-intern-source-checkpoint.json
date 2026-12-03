@@ -1,0 +1,1293 @@
+{
+  "kind": "immutable full actual string interner source-only checkpoint",
+  "status": "FROZEN UNCOMPILED; independent review and serial compiler/kernel checks pending",
+  "author": "/root/typed_arena_cache_state",
+  "recorded_utc": "2026-12-03T20:12:21.233822+00:00",
+  "source_order": [
+    "AguaLTypedNameStringInternLifetime",
+    "AguaLTypedNameStringInternExecution",
+    "AguaLTypedNameStringInternActual",
+    "AguaLTypedNameStringIntern",
+    "AguaLTypedNameStringInternLoaded"
+  ],
+  "sources": {
+    "AguaLTypedNameStringInternLifetime": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLTypedNameStringInternLifetime.v",
+      "sha256": "e86117be4cd97c34553f478f6298a4ac8d0eefc3483a5bbd46e14cadc4353171",
+      "bytes": 5716,
+      "lines": 92,
+      "proofs": 3,
+      "status": "uncompiled source-only draft",
+      "original": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-intern-originals/AguaLTypedNameStringInternLifetime.v",
+        "sha256": "e86117be4cd97c34553f478f6298a4ac8d0eefc3483a5bbd46e14cadc4353171"
+      },
+      "direct_imports": [
+        "X64Words",
+        "AguaL",
+        "AguaLArenaMemory",
+        "AguaLArenaSchema",
+        "AguaLArenaSchemas",
+        "AguaLArenaAppend",
+        "AguaLArenaPoolPrefix",
+        "AguaLCoreGrowth",
+        "AguaLArenaNameGraph",
+        "AguaLArenaNamePhysical",
+        "AguaLArenaNameFreshView",
+        "AguaLArenaNamePoolBytes",
+        "AguaLArenaNameStringHash",
+        "AguaLArenaNameStringRelation",
+        "AguaLArenaNameStores",
+        "AguaLArenaNameStringSlices",
+        "AguaLArenaNameStringSlicesAppend",
+        "AguaLArenaStringPushCode",
+        "AguaLArenaStringInternCode",
+        "AguaLArenaStringCallFrame",
+        "AguaLArenaStringFreshDenotation",
+        "AguaLArenaProtectedObservations",
+        "AguaLTypedNameStringInternPush",
+        "AguaLTypedNameStringInternSlices"
+      ],
+      "exact_public_statements": [
+        {
+          "kind": "Theorem",
+          "name": "string_graph_selected_slice",
+          "line": 24,
+          "statement": "Theorem string_graph_selected_slice graph m offset length :\n NameStores graph m -> PoolSliceLive m offset length ->\n (scratchFlag m=W 0 -> U offset<1099511627776) ->\n RecordSliceLive m(nameTierWord(nameScratchOpen graph))offset length.",
+          "sha256": "f4ccf0143587aec6161ac1853028c68a16ea09871e9c394b00021f2fab231a0b"
+        },
+        {
+          "kind": "Theorem",
+          "name": "string_call_lifetime",
+          "line": 36,
+          "statement": "Theorem string_call_lifetime graph p name fuel state t pre offset length hash j d values final :\n NameStores graph(heap state) -> U t<2 ->\n RecordSliceLive(heap state)t offset length -> NameStringSlices(heap state) ->\n nameStringProbe(heap state)t pre offset length=[W 0;W 0;j;d] ->\n lookup p name=Some completeStringPush ->\n invoke p(exec p fuel)name[t;pre;offset;length;hash;j]state=Ok(values,final) ->\n NameStringSlices(heap final).",
+          "sha256": "4c3cc3ff80024ea5e7b7def294940922a963e19551fe2ca3f9a875e38721e6c5"
+        },
+        {
+          "kind": "Theorem",
+          "name": "string_push_call_lifetime_stores",
+          "line": 55,
+          "statement": "Theorem string_push_call_lifetime_stores graph p name fuel state scratch d r final dd :\n NameStores graph(heap state) -> nameScratchOpen graph=scratch ->\n PoolSliceLive(heap state)(locals state 1)(locals state 2) ->\n (scratchFlag(heap state)=W 0 -> U(locals state 1)<1099511627776) ->\n NameStringSlices(heap state) ->\n locals state 3=AguaLArenaNameStringHash.nameStringHash(locals state 0)\n  (namePoolBytes(heap state)(locals state 1)(locals state 2)) ->\n nameStringProbe(heap state)(nameTierWord scratch)(locals state 0)(locals state 1)(locals state 2)=\n  [W 0;W 0;locals state 7;d] ->\n lookup p name=Some completeStringPush ->\n step p(exec p fuel)(stringPushCall name(nameTierWord scratch))state=Ok(r,final) ->\n r=Normal /\\ locals final 6=count(constructorSchema CStr)(heap state)(nameTierWord scratch) /\\\n NameStores(stringAfter graph(heap state)scratch(locals state 0)\n  (namePoolBytes(heap state)(locals state 1)(locals state 2))dd)(heap final) /\\\n NameStringSlices(heap final) /\\ ConstructorFrame CStr(heap state)(heap final).",
+          "sha256": "adef39268fbdf96cfc4cca23a4b2cfca46af7e4e7f5309823b6c860ef8631fe9"
+        }
+      ]
+    },
+    "AguaLTypedNameStringInternExecution": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLTypedNameStringInternExecution.v",
+      "sha256": "624b66cef480058824961a46047a040105024c13f00c5d5f17f3e1f6c71b83c2",
+      "bytes": 13847,
+      "lines": 200,
+      "proofs": 4,
+      "status": "uncompiled source-only draft",
+      "original": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-intern-originals/AguaLTypedNameStringInternExecution.v",
+        "sha256": "624b66cef480058824961a46047a040105024c13f00c5d5f17f3e1f6c71b83c2"
+      },
+      "direct_imports": [
+        "X64Words",
+        "X64CompilerBin",
+        "AguaL",
+        "AguaLStage",
+        "AguaLArenaHandle",
+        "AguaLArenaSchema",
+        "AguaLArenaSchemas",
+        "AguaLArenaTable",
+        "AguaLArenaRelation",
+        "AguaLArenaWordInternModel",
+        "AguaLArenaPoolPrefix",
+        "AguaLCoreGrowth",
+        "AguaLArenaNameGraph",
+        "AguaLArenaNameGraphAppend",
+        "AguaLArenaNamePhysical",
+        "AguaLArenaNameFreshView",
+        "AguaLArenaNamePoolBytes",
+        "AguaLArenaNameStringHash",
+        "AguaLArenaNameStringRelation",
+        "AguaLArenaNameStores",
+        "AguaLArenaNameStringSlices",
+        "AguaLArenaStringFreshDenotation",
+        "AguaLArenaStringReadCode",
+        "AguaLArenaStringFindCode",
+        "AguaLArenaStringPushCode",
+        "AguaLArenaStringInternCode",
+        "AguaLArenaStringInternControl",
+        "AguaLArenaStringInternFind",
+        "AguaLArenaStringInternHash",
+        "AguaLArenaProtectedObservations",
+        "AguaLArenaProtectedMemory",
+        "AguaLTypedNameStringFind",
+        "AguaLTypedNameStringInternLifetime"
+      ],
+      "exact_public_statements": [
+        {
+          "kind": "Theorem",
+          "name": "string_scratch_actual",
+          "line": 50,
+          "statement": "Theorem string_scratch_actual graph p fuel findName matchName eqName pushName sb s r final dd :\n NameStores graph(heap s) -> nameScratchOpen graph=true ->\n PoolSliceLive(heap s)(locals s 1)(locals s 2) ->\n (scratchFlag(heap s)=W 0 -> U(locals s 1)<1099511627776) -> NameStringSlices(heap s) ->\n locals s 3=AguaLArenaNameStringHash.nameStringHash(locals s 0)\n  (namePoolBytes(heap s)(locals s 1)(locals s 2)) ->\n sb=makeHandle(constructorSchema CStr)(W 1)(W 0) ->\n lookup p eqName=Some exactLimbsEq -> lookup p matchName=Some(exactNameStringMatch eqName) ->\n lookup p findName=Some(exactStringFind matchName) -> lookup p pushName=Some completeStringPush ->\n step p(exec p fuel)(stringScratch findName pushName sb)s=Ok(r,final) ->\n exists value,r=Returned[value] /\\ ConstructorFrame CStr(heap s)(heap final) /\\\n NameStringSlices(heap final) /\\\n StringScratchOutcome graph(heap s)(locals s 0)(namePoolBytes(heap s)(locals s 1)(locals s 2))dd value(heap final).",
+          "sha256": "fbf3e3bdc4293466d711bf92639fc7218c4f907a84d0997a767609146803c978"
+        },
+        {
+          "kind": "Theorem",
+          "name": "string_tail_actual",
+          "line": 92,
+          "statement": "Theorem string_tail_actual graph p fuel findName matchName eqName pushName pb sb s r final dd :\n NameStores graph(heap s) -> WordBases(constructorSchema CStr)pb sb ->\n PoolSliceLive(heap s)(locals s 1)(locals s 2) ->\n (scratchFlag(heap s)=W 0 -> U(locals s 1)<1099511627776) -> NameStringSlices(heap s) ->\n locals s 3=AguaLArenaNameStringHash.nameStringHash(locals s 0)\n  (namePoolBytes(heap s)(locals s 1)(locals s 2)) ->\n lookup p eqName=Some exactLimbsEq -> lookup p matchName=Some(exactNameStringMatch eqName) ->\n lookup p findName=Some(exactStringFind matchName) -> lookup p pushName=Some completeStringPush ->\n step p(exec p fuel)(stringInternTail findName pushName pb sb)s=Ok(r,final) ->\n exists value,r=Returned[value] /\\ ConstructorFrame CStr(heap s)(heap final) /\\\n NameStringSlices(heap final) /\\\n StringActualOutcome graph(heap s)(locals s 0)(namePoolBytes(heap s)(locals s 1)(locals s 2))dd value(heap final).",
+          "sha256": "446bdc9b258be3241db1db89484fd787388e18a9e58577ee278cf9ffaf8928a1"
+        },
+        {
+          "kind": "Theorem",
+          "name": "string_body_actual",
+          "line": 148,
+          "statement": "Theorem string_body_actual graph p fuel hashName findName matchName eqName pushName pb sb s r final dd :\n NameStores graph(heap s) -> WordBases(constructorSchema CStr)pb sb ->\n PoolSliceLive(heap s)(locals s 1)(locals s 2) ->\n (scratchFlag(heap s)=W 0 -> U(locals s 1)<1099511627776) -> NameStringSlices(heap s) ->\n lookup p hashName=Some exactLitHash -> lookup p eqName=Some exactLimbsEq ->\n lookup p matchName=Some(exactNameStringMatch eqName) ->\n lookup p findName=Some(exactStringFind matchName) -> lookup p pushName=Some completeStringPush ->\n step p(exec p fuel)(stringInternBody hashName findName pushName pb sb)s=Ok(r,final) ->\n exists value,r=Returned[value] /\\ ConstructorFrame CStr(heap s)(heap final) /\\\n NameStringSlices(heap final) /\\\n StringActualOutcome graph(heap s)(locals s 0)(namePoolBytes(heap s)(locals s 1)(locals s 2))dd value(heap final).",
+          "sha256": "0b8c215d999f09e588e85ee5629ede1d322fb51e18932d0f4193eb8a78158d46"
+        },
+        {
+          "kind": "Theorem",
+          "name": "string_invoke_actual",
+          "line": 169,
+          "statement": "Theorem string_invoke_actual graph p fuel name hashName findName matchName eqName pushName pb sb\n state pre offset length values final dd :\n NameStores graph(heap state) -> WordBases(constructorSchema CStr)pb sb ->\n PoolSliceLive(heap state)offset length ->\n (scratchFlag(heap state)=W 0 -> U offset<1099511627776) -> NameStringSlices(heap state) ->\n lookup p hashName=Some exactLitHash -> lookup p eqName=Some exactLimbsEq ->\n lookup p matchName=Some(exactNameStringMatch eqName) ->\n lookup p findName=Some(exactStringFind matchName) -> lookup p pushName=Some completeStringPush ->\n lookup p name=Some(exactStringIntern hashName findName pushName pb sb) ->\n invoke p(exec p fuel)name[pre;offset;length]state=Ok(values,final) ->\n locals final=locals state /\\ exists value,values=[value] /\\\n ConstructorFrame CStr(heap state)(heap final) /\\ NameStringSlices(heap final) /\\\n StringActualOutcome graph(heap state)pre(namePoolBytes(heap state)offset length)dd value(heap final).",
+          "sha256": "f1c49ea28211df18b6ddbbdab5cc8e54ab357392f248e302dd5824d7732ab0b9"
+        },
+        {
+          "kind": "Definition",
+          "name": "StringScratchOutcome",
+          "line": 29,
+          "statement": "Definition StringScratchOutcome graph m pre payload dd value mf : Prop :=\n (exists i,value=makeHandle(constructorSchema CStr)(W 1)i /\\\n  U i<nodeCapacity(constructorSchema CStr) /\\\n  find nameStrEq(strRows(scratchNames graph))(pre,payload)=\n   Some(decode(makeHandle(constructorSchema CStr)(W 1)i)) /\\ mf=m) \\/\n (find nameStrEq(strRows(scratchNames graph))(pre,payload)=None /\\\n  value=makeHandle(constructorSchema CStr)(W 1)(count(constructorSchema CStr)m(W 1)) /\\\n  NameStores(stringAfter graph m true pre payload dd)mf).",
+          "sha256": "b74efdfa41531872e6205640026b19b6ebc1fc4f7d1b5f537eb6f0fc2feb14ad"
+        },
+        {
+          "kind": "Definition",
+          "name": "StringActualOutcome",
+          "line": 38,
+          "statement": "Definition StringActualOutcome graph m pre payload dd value mf : Prop :=\n (exists i,value=makeHandle(constructorSchema CStr)(W 0)i /\\\n  U i<nodeCapacity(constructorSchema CStr) /\\\n  find nameStrEq(strRows(persistentNames graph))(pre,payload)=\n   Some(decode(makeHandle(constructorSchema CStr)(W 0)i)) /\\ mf=m) \\/\n (find nameStrEq(strRows(persistentNames graph))(pre,payload)=None /\\\n  nameScratchOpen graph=true /\\ StringScratchOutcome graph m pre payload dd value mf) \\/\n (find nameStrEq(strRows(persistentNames graph))(pre,payload)=None /\\\n  nameScratchOpen graph=false /\\\n  value=makeHandle(constructorSchema CStr)(W 0)(count(constructorSchema CStr)m(W 0)) /\\\n  NameStores(stringAfter graph m false pre payload dd)mf).",
+          "sha256": "d2f60967c0cf696093503db3e557d6927621fcb0a926d4bc939c82fa957b5130"
+        }
+      ]
+    },
+    "AguaLTypedNameStringInternActual": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLTypedNameStringInternActual.v",
+      "sha256": "606b20fb3bc5569ac686cb88a5b4628d8b4d56aa25a018ed1c3c24c8d28dd841",
+      "bytes": 8147,
+      "lines": 136,
+      "proofs": 6,
+      "status": "uncompiled source-only draft",
+      "original": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-intern-originals/AguaLTypedNameStringInternActual.v",
+        "sha256": "606b20fb3bc5569ac686cb88a5b4628d8b4d56aa25a018ed1c3c24c8d28dd841"
+      },
+      "direct_imports": [
+        "X64Words",
+        "AguaL",
+        "AguaLArenaHandle",
+        "AguaLArenaSchema",
+        "AguaLArenaSchemas",
+        "AguaLCoreGrowth",
+        "AguaLArenaTable",
+        "AguaLArenaNameGraph",
+        "AguaLArenaNameGraphAppend",
+        "AguaLArenaNameFreshView",
+        "AguaLArenaNameStores",
+        "AguaLArenaNameStringSlices",
+        "AguaLArenaStringFreshDenotation",
+        "AguaLArenaWordInternModel",
+        "AguaLArenaStringReadCode",
+        "AguaLArenaStringFindCode",
+        "AguaLArenaStringPushCode",
+        "AguaLArenaStringInternCode",
+        "AguaLArenaProtectedObservations",
+        "AguaLArenaTypedNameLevelStore",
+        "AguaLArenaTypedNameOperations",
+        "AguaLArenaTypedNameProjection",
+        "AguaLArenaTypedNameInternAppend",
+        "AguaLArenaTypedNameIntern",
+        "AguaLTypedNameStringProjection",
+        "AguaLTypedNameStringQuery",
+        "AguaLTypedNameStringInternModel",
+        "AguaLTypedNameStringInternExecution"
+      ],
+      "exact_public_statements": [
+        {
+          "kind": "Lemma",
+          "name": "string_find_persistent_projection",
+          "line": 31,
+          "statement": "Lemma string_find_persistent_projection st parent payload :\n find nameStrEq(strRows(persistentNames(nStoreGraph st)))(encode parent,payload)=\n nTableFind(nPers st)(NString parent payload).",
+          "sha256": "fe0f28834d8a61e8575b527d19ceccde3cd31ddd91145880092e7250a234cace"
+        },
+        {
+          "kind": "Lemma",
+          "name": "string_find_scratch_projection",
+          "line": 35,
+          "statement": "Lemma string_find_scratch_projection st parent payload :\n find nameStrEq(strRows(scratchNames(nStoreGraph st)))(encode parent,payload)=\n nTableFind(nScr st)(NString parent payload).",
+          "sha256": "297cbb3f3e4a78ff129bbd463f7d9f3b81b9d42306333ff05a3fb39651aaefe1"
+        },
+        {
+          "kind": "Lemma",
+          "name": "string_hit_typed",
+          "line": 40,
+          "statement": "Lemma string_hit_typed hashes st parent payload value m mf h :\n NameStores(nStoreGraph st)m -> nStoreFind st(NString parent payload)=Some h ->\n value=encode h -> mf=m -> StringTypedPost hashes st parent payload value mf.",
+          "sha256": "127161994f2a89e1a8b147eb888e48fd18710af5ef1de8d76b7eccd57e3c3e13"
+        },
+        {
+          "kind": "Lemma",
+          "name": "string_miss_typed",
+          "line": 49,
+          "statement": "Lemma string_miss_typed hashes st parent payload value m mf :\n NameStores(nStoreGraph st)m -> nStoreFind st(NString parent payload)=None ->\n value=makeHandle(constructorSchema CStr)(nameTierWord(nScratchOn st))\n  (count(constructorSchema CStr)m(nameTierWord(nScratchOn st))) ->\n NameStores(stringAfter(nStoreGraph st)m(nScratchOn st)(encode parent)payload\n  (nStoreDerOfView hashes st(NString parent payload)))mf ->\n StringTypedPost hashes st parent payload value mf.",
+          "sha256": "76f80487f620ab4366613a7f007df2a5aa3c6ed2d73a8896589f0f2512acdb6e"
+        },
+        {
+          "kind": "Theorem",
+          "name": "string_outcome_typed",
+          "line": 67,
+          "statement": "Theorem string_outcome_typed hashes st parent payload value m mf :\n NameStores(nStoreGraph st)m ->\n StringActualOutcome(nStoreGraph st)m(encode parent)payload\n  (nStoreDerOfView hashes st(NString parent payload))value mf ->\n StringTypedPost hashes st parent payload value mf.",
+          "sha256": "142a76cda7978a7b442b1c0e3b3482f521ac29fc74b6e7088c6d5b39c9181b15"
+        },
+        {
+          "kind": "Theorem",
+          "name": "string_actual_typed",
+          "line": 105,
+          "statement": "Theorem string_actual_typed hashes st parent payload p fuel name hashName findName matchName eqName pushName\n pb sb state offset length values final :\n NameStores(nStoreGraph st)(heap state) -> NameStringSlices(heap state) ->\n StringQuery(heap state)offset length payload ->\n (scratchFlag(heap state)=W 0 -> U offset<1099511627776) ->\n WordBases(constructorSchema CStr)pb sb ->\n lookup p hashName=Some exactLitHash -> lookup p eqName=Some exactLimbsEq ->\n lookup p matchName=Some(exactNameStringMatch eqName) ->\n lookup p findName=Some(exactStringFind matchName) -> lookup p pushName=Some completeStringPush ->\n lookup p name=Some(exactStringIntern hashName findName pushName pb sb) ->\n invoke p(exec p fuel)name[encode parent;offset;length]state=Ok(values,final) ->\n exists h ns,values=[encode h] /\\ locals final=locals state /\\\n nStoreIntern hashes st(NString parent payload)=(ns,h) /\\\n nStoreInternChecked hashes st(NString parent payload)=Some(h,ns) /\\\n NameStores(nStoreGraph ns)(heap final) /\\ NameStringSlices(heap final) /\\\n ConstructorFrame CStr(heap state)(heap final).",
+          "sha256": "31f183746361f0c0e77300a2c66d11a56183e0db7829b286d49deb964478b0e6"
+        },
+        {
+          "kind": "Definition",
+          "name": "StringTypedPost",
+          "line": 26,
+          "statement": "Definition StringTypedPost hashes st parent payload value mf : Prop :=\n exists h ns,nStoreIntern hashes st(NString parent payload)=(ns,h) /\\\n nStoreInternChecked hashes st(NString parent payload)=Some(h,ns) /\\\n value=encode h /\\ NameStores(nStoreGraph ns)mf.",
+          "sha256": "023f526f4b418cfeef25c2b86add4f417e1b0d00bd6fe2c7dd5bf546608b8552"
+        }
+      ]
+    },
+    "AguaLTypedNameStringIntern": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLTypedNameStringIntern.v",
+      "sha256": "7125be5243450a3e520917dee25c9591dc9dc2c694fd34d9ea5d05bdbaaa9a55",
+      "bytes": 8483,
+      "lines": 121,
+      "proofs": 2,
+      "status": "uncompiled source-only draft",
+      "original": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-intern-originals/AguaLTypedNameStringIntern.v",
+        "sha256": "7125be5243450a3e520917dee25c9591dc9dc2c694fd34d9ea5d05bdbaaa9a55"
+      },
+      "direct_imports": [
+        "Syntax",
+        "StringStorage",
+        "X64Words",
+        "AguaL",
+        "AguaLArenaHandle",
+        "AguaLArenaSchema",
+        "AguaLArenaSchemas",
+        "AguaLCoreGrowth",
+        "AguaLArenaNameStores",
+        "AguaLArenaNameStringSlices",
+        "AguaLArenaNameMemorySyntax",
+        "AguaLArenaWordInternModel",
+        "AguaLArenaStringReadCode",
+        "AguaLArenaStringFindCode",
+        "AguaLArenaStringPushCode",
+        "AguaLArenaStringInternCode",
+        "AguaLArenaProtectedObservations",
+        "AguaLArenaTypedNameLevelStore",
+        "AguaLArenaTypedNameOperations",
+        "AguaLArenaTypedNameProjection",
+        "AguaLArenaTypedNameDenotation",
+        "AguaLArenaTypedNameRank",
+        "AguaLArenaTypedNameWF",
+        "AguaLArenaTypedNameInternAppend",
+        "AguaLArenaTypedNameIntern",
+        "AguaLArenaTypedNameStringBytes",
+        "AguaLArenaTypedState",
+        "AguaLArenaTypedNameInternState",
+        "AguaLTypedNameStringQuery",
+        "AguaLTypedNameStringInternModel",
+        "AguaLTypedNameStringInternActual"
+      ],
+      "exact_public_statements": [
+        {
+          "kind": "Theorem",
+          "name": "string_intern_full",
+          "line": 57,
+          "statement": "Theorem string_intern_full hashes st rank parent payload p fuel name hashName findName matchName eqName pushName\n pb sb state offset length values final :\n NWFAt hashes st rank -> NStoreNumbersFit st -> NStoreStringsValid st ->\n NViewOK st(NString parent payload) -> NameStores(nStoreGraph st)(heap state) ->\n NameStringSlices(heap state) -> StringQuery(heap state)offset length payload ->\n (scratchFlag(heap state)=W 0 -> U offset<1099511627776) -> WordBases(constructorSchema CStr)pb sb ->\n lookup p hashName=Some exactLitHash -> lookup p eqName=Some exactLimbsEq ->\n lookup p matchName=Some(exactNameStringMatch eqName) ->\n lookup p findName=Some(exactStringFind matchName) -> lookup p pushName=Some completeStringPush ->\n lookup p name=Some(exactStringIntern hashName findName pushName pb sb) ->\n invoke p(exec p fuel)name[encode parent;offset;length]state=Ok(values,final) ->\n exists h ns,ConcreteStringIntern hashes st rank parent payload state values final h ns.",
+          "sha256": "be49dfdeb136a181593f9f7198a2be068f5b846a8ca4979c786067f2ef05b542"
+        },
+        {
+          "kind": "Theorem",
+          "name": "string_intern_am",
+          "line": 95,
+          "statement": "Theorem string_intern_am hashes a rank parent payload p fuel name hashName findName matchName eqName pushName\n pb sb state offset length values final :\n NWFAt hashes(eNames(arenaStore a))rank -> NStoreNumbersFit(eNames(arenaStore a)) ->\n NStoreStringsValid(eNames(arenaStore a)) -> NViewOK(eNames(arenaStore a))(NString parent payload) ->\n NameStores(nStoreGraph(eNames(arenaStore a)))(heap state) -> NameStringSlices(heap state) ->\n StringQuery(heap state)offset length payload ->\n (scratchFlag(heap state)=W 0 -> U offset<1099511627776) -> WordBases(constructorSchema CStr)pb sb ->\n lookup p hashName=Some exactLitHash -> lookup p eqName=Some exactLimbsEq ->\n lookup p matchName=Some(exactNameStringMatch eqName) ->\n lookup p findName=Some(exactStringFind matchName) -> lookup p pushName=Some completeStringPush ->\n lookup p name=Some(exactStringIntern hashName findName pushName pb sb) ->\n invoke p(exec p fuel)name[encode parent;offset;length]state=Ok(values,final) ->\n exists h ns,ConcreteStringIntern hashes(eNames(arenaStore a))rank parent payload state values final h ns /\\\n internNNode hashes(NString parent payload)a=ArenaOK(h,withArenaNames a ns).",
+          "sha256": "95541de3029d115cb006c41cac7b1a79131f0d10db5c8c7e48239ddfc31edf7e"
+        },
+        {
+          "kind": "Record",
+          "name": "ConcreteStringIntern",
+          "line": 32,
+          "statement": "Record ConcreteStringIntern hashes st rank parent payload state values final h ns : Prop := MakeConcreteStringIntern {\n nstr_returned:values=[encode h];\n nstr_locals:locals final=locals state;\n nstr_intern:nStoreIntern hashes st(NString parent payload)=(ns,h);\n nstr_checked:nStoreInternChecked hashes st(NString parent payload)=Some(h,ns);\n nstr_wf:NWFAt hashes ns(nInternRank st rank(NString parent payload));\n nstr_numbers:NStoreNumbersFit ns;\n nstr_strings:NStoreStringsValid ns;\n nstr_stores:NameStores(nStoreGraph ns)(heap final);\n nstr_slices:NameStringSlices(heap final);\n nstr_view:nStoreView ns h=Some(NString parent payload);\n nstr_derived:nStoreDerived ns h=nStoreDerOfView hashes st(NString parent payload);\n nstr_denotation:nDenote ns h=option_map(fun q=>Syntax.NStr q payload)(nDenote st parent);\n nstr_heap:denoteMemorySyntaxName(heap final)(Datatypes.S(nNodeCount ns))(encode h)=\n  option_map(fun q=>Syntax.NStr q payload)(nDenote st parent);\n nstr_semantics:exists parentName,nDenote st parent=Some parentName /\\\n  nDenote ns h=Some(Syntax.NStr parentName payload) /\\\n  denoteMemorySyntaxName(heap final)(Datatypes.S(nNodeCount ns))(encode h)=\n   Some(Syntax.NStr parentName payload) /\\ SourceNameStringsValid(Syntax.NStr parentName payload);\n nstr_old_views:forall i v,nStoreView st i=Some v -> nStoreView ns i=Some v;\n nstr_old_denotation:forall i,NLive st i -> nDenote ns i=nDenote st i;\n nstr_scratch:nScratchOn ns=nScratchOn st;\n nstr_frame:ConstructorFrame CStr(heap state)(heap final)\n}.",
+          "sha256": "a4a5b984b43e761aee9db91e29cd054b867d7679978f22ac5448eb21220b7dd2",
+          "fields": [
+            "nstr_returned",
+            "nstr_locals",
+            "nstr_intern",
+            "nstr_checked",
+            "nstr_wf",
+            "nstr_numbers",
+            "nstr_strings",
+            "nstr_stores",
+            "nstr_slices",
+            "nstr_view",
+            "nstr_derived",
+            "nstr_denotation",
+            "nstr_heap",
+            "nstr_semantics",
+            "nstr_old_views",
+            "nstr_old_denotation",
+            "nstr_scratch",
+            "nstr_frame"
+          ]
+        }
+      ]
+    },
+    "AguaLTypedNameStringInternLoaded": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLTypedNameStringInternLoaded.v",
+      "sha256": "0e5ea4a04e453e40b84a3ba221fb0d0e05f8c64b03478ada9ec5d11f1713e578",
+      "bytes": 7131,
+      "lines": 111,
+      "proofs": 5,
+      "status": "uncompiled source-only draft",
+      "original": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-intern-originals/AguaLTypedNameStringInternLoaded.v",
+        "sha256": "0e5ea4a04e453e40b84a3ba221fb0d0e05f8c64b03478ada9ec5d11f1713e578"
+      },
+      "direct_imports": [
+        "X64Words",
+        "AguaL",
+        "AguaLArenaHandle",
+        "AguaLCoreGrowth",
+        "AguaLArenaNameStores",
+        "AguaLArenaNameStringSlices",
+        "AguaLArenaTypedNameLevelStore",
+        "AguaLArenaTypedNameOperations",
+        "AguaLArenaTypedNameProjection",
+        "AguaLArenaTypedNameWF",
+        "AguaLArenaTypedNameInternAppend",
+        "AguaLArenaTypedNameStringBytes",
+        "AguaLArenaTypedState",
+        "AguaLArenaTypedNameInternState",
+        "AguaLTypedNameStringQuery",
+        "AguaLTypedNameStringIntern",
+        "AguaCheckerSourceProgram",
+        "AguaCheckerStringRead",
+        "AguaCheckerStringFind",
+        "AguaCheckerStringPush",
+        "AguaCheckerStringIntern"
+      ],
+      "exact_public_statements": [
+        {
+          "kind": "Theorem",
+          "name": "intern_nstr",
+          "line": 24,
+          "statement": "Theorem intern_nstr hashes st rank parent payload fuel state offset length values final :\n NWFAt hashes st rank -> NStoreNumbersFit st -> NStoreStringsValid st ->\n NViewOK st(NString parent payload) -> NameStores(nStoreGraph st)(heap state) ->\n NameStringSlices(heap state) -> StringQuery(heap state)offset length payload ->\n (scratchFlag(heap state)=W 0 -> U offset<1099511627776) ->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)\"intern_nstr\"\n  [encode parent;offset;length]state=Ok(values,final) ->\n exists h ns,ConcreteStringIntern hashes st rank parent payload state values final h ns.",
+          "sha256": "d098bd7503e5762b57fa83dcef1f26a1266b734e711a27f823272c47474dfbf8"
+        },
+        {
+          "kind": "Theorem",
+          "name": "intern_nstr_raw",
+          "line": 42,
+          "statement": "Theorem intern_nstr_raw hashes st rank pre payload fuel state offset length values final :\n NWFAt hashes st rank -> NStoreNumbersFit st -> NStoreStringsValid st ->\n NViewOK st(NString(@decode NameKind pre)payload) -> NameStores(nStoreGraph st)(heap state) ->\n NameStringSlices(heap state) -> StringQuery(heap state)offset length payload ->\n (scratchFlag(heap state)=W 0 -> U offset<1099511627776) -> U pre<hmodulus ->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)\"intern_nstr\"\n  [pre;offset;length]state=Ok(values,final) ->\n exists h ns,ConcreteStringIntern hashes st rank(@decode NameKind pre)payload state values final h ns.",
+          "sha256": "34cd6e306ce06046feb7b9d9cf15c60c6c3815b45685bf97f25f272c5c539725"
+        },
+        {
+          "kind": "Theorem",
+          "name": "intern_nstr_mode",
+          "line": 56,
+          "statement": "Theorem intern_nstr_mode hashes st rank parent payload fuel state offset length values final :\n NWFAt hashes st rank -> NStoreNumbersFit st -> NStoreStringsValid st ->\n NViewOK st(NString parent payload) -> NameStores(nStoreGraph st)(heap state) ->\n NameStringSlices(heap state) -> StringQuery(heap state)offset length payload -> CoreModeOK(heap state) ->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)\"intern_nstr\"\n  [encode parent;offset;length]state=Ok(values,final) ->\n exists h ns,ConcreteStringIntern hashes st rank parent payload state values final h ns.",
+          "sha256": "76dee4e5a5046b4a888da94d6a43446ca87926a446d160a8f743be1f15241fa9"
+        },
+        {
+          "kind": "Theorem",
+          "name": "intern_nstr_am",
+          "line": 69,
+          "statement": "Theorem intern_nstr_am hashes a rank parent payload fuel state offset length values final :\n NWFAt hashes(eNames(arenaStore a))rank -> NStoreNumbersFit(eNames(arenaStore a)) ->\n NStoreStringsValid(eNames(arenaStore a)) -> NViewOK(eNames(arenaStore a))(NString parent payload) ->\n NameStores(nStoreGraph(eNames(arenaStore a)))(heap state) -> NameStringSlices(heap state) ->\n StringQuery(heap state)offset length payload ->\n (scratchFlag(heap state)=W 0 -> U offset<1099511627776) ->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)\"intern_nstr\"\n  [encode parent;offset;length]state=Ok(values,final) ->\n exists h ns,ConcreteStringIntern hashes(eNames(arenaStore a))rank parent payload state values final h ns /\\\n internNNode hashes(NString parent payload)a=ArenaOK(h,withArenaNames a ns).",
+          "sha256": "80b49a1172c1dbda39dffa4a0605ef55bef829190bbef5d7514d41daade47ebe"
+        },
+        {
+          "kind": "Theorem",
+          "name": "intern_nstr_raw_am",
+          "line": 89,
+          "statement": "Theorem intern_nstr_raw_am hashes a rank pre payload fuel state offset length values final :\n NWFAt hashes(eNames(arenaStore a))rank -> NStoreNumbersFit(eNames(arenaStore a)) ->\n NStoreStringsValid(eNames(arenaStore a)) -> NViewOK(eNames(arenaStore a))(NString(@decode NameKind pre)payload) ->\n NameStores(nStoreGraph(eNames(arenaStore a)))(heap state) -> NameStringSlices(heap state) ->\n StringQuery(heap state)offset length payload ->\n (scratchFlag(heap state)=W 0 -> U offset<1099511627776) -> U pre<hmodulus ->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)\"intern_nstr\"\n  [pre;offset;length]state=Ok(values,final) ->\n exists h ns,ConcreteStringIntern hashes(eNames(arenaStore a))rank(@decode NameKind pre)payload\n  state values final h ns /\\\n internNNode hashes(NString(@decode NameKind pre)payload)a=ArenaOK(h,withArenaNames a ns).",
+          "sha256": "d75d02ac20a7757544e91fc9999c14fa33e1a54b96e6a31f61245865dabd3eb7"
+        }
+      ]
+    }
+  },
+  "total_lines": 660,
+  "total_proofs": 20,
+  "record_fields": [
+    "nstr_returned",
+    "nstr_locals",
+    "nstr_intern",
+    "nstr_checked",
+    "nstr_wf",
+    "nstr_numbers",
+    "nstr_strings",
+    "nstr_stores",
+    "nstr_slices",
+    "nstr_view",
+    "nstr_derived",
+    "nstr_denotation",
+    "nstr_heap",
+    "nstr_semantics",
+    "nstr_old_views",
+    "nstr_old_denotation",
+    "nstr_scratch",
+    "nstr_frame"
+  ],
+  "plan": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-bridge-plan.json",
+    "sha256": "a762adb50e887edcfd013e3430b4068bc9222d49950c0db9d96e9c1b9e613d03"
+  },
+  "projection_checkpoint": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-projection-source-checkpoint.json",
+    "sha256": "8112fedd4d5e4899911a0649fc4560b5d6155785f2ac700428ab2d5d44905429"
+  },
+  "push_checkpoint": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-push-source-checkpoint.json",
+    "sha256": "4e7a859161491a3dfbe09388a734260be217c98253466accde9b2d09a7293441"
+  },
+  "push_independent_review": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-push-independent-review.json",
+    "sha256": "491f2294ce780e8556ec1aa305676728cf323e69642b72732209319ab57df970"
+  },
+  "direct_prerequisites": {
+    "X64Words": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/X64Words.v",
+      "sha256": "afb35a6e27a05570bcd72e4645f0e38c359c3bdc0d0db339d2a0ced74758c12d",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/X64Words.vo",
+        "sha256": "ccf78b4be0bad8199f74701d58f3844370fbe951c500a13b5053c2684fab65bb"
+      }
+    },
+    "AguaL": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaL.v",
+      "sha256": "80bf5a235dfc8ea1c4373488aaea995595132286814bfb2a4bc04478ec1f47a4",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaL.vo",
+        "sha256": "d03a7a6d4fdaaaa54edd93aa81702aba3448fb3d22dbed56c1f3ec2753f796ef"
+      }
+    },
+    "AguaLArenaMemory": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaMemory.v",
+      "sha256": "81f628e900636a09331a2b4d77995f42042f9a1f5b6caec41b9367e2e7875b28",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaMemory.vo",
+        "sha256": "a6772fb3d9c933346a8abad82f14be3d61220d4ea7b12c2c9d0973eeec41a2e0"
+      }
+    },
+    "AguaLArenaSchema": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaSchema.v",
+      "sha256": "2b7f445baafe8d0ac28c4cff3077e1bb2564d0dafa938eebc1ea6ef30dffd909",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaSchema.vo",
+        "sha256": "6e587d64dd96edce3f28b893635fd248a1464eaa3e559e4942768b3a5de03a5b"
+      }
+    },
+    "AguaLArenaSchemas": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaSchemas.v",
+      "sha256": "24d81fbe9759424d446fcf6879aa8290ef9a3e875a90009efe79708e93c5b47d",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaSchemas.vo",
+        "sha256": "8ad4204eafcc07c8a2dc823fd8e35f71bf72610a20a6e321741a4f3d3b3fc496"
+      }
+    },
+    "AguaLArenaAppend": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaAppend.v",
+      "sha256": "dfc1441f659dfd84c237ed7179f3513f522d0211e574eafc3060522cc5656512",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaAppend.vo",
+        "sha256": "20c4662add4fd67fc9061909ce10b7e4db4d029a61e9d761850d55e9e29bd47c"
+      }
+    },
+    "AguaLArenaPoolPrefix": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaPoolPrefix.v",
+      "sha256": "6dd2814cb394a46223b880d5626a20ef78b56559ca653c29f3d0b5a5e6c20009",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaPoolPrefix.vo",
+        "sha256": "dd9276f8363fb78e9e332ac0560d58aa7c4f1ff7b4ce284d7f8e92bde4a13fc3"
+      }
+    },
+    "AguaLCoreGrowth": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLCoreGrowth.v",
+      "sha256": "88eafbc2ff97b7ab1b19e1cf30b7f64c387883870485daf8b4e4481746391794",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-list-readability5581/AguaLCoreGrowth.vo",
+        "sha256": "fa7c687765cbd2223c1553835114cb32641bf70e68f24f663938484e0b13e584"
+      }
+    },
+    "AguaLArenaNameGraph": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaNameGraph.v",
+      "sha256": "8f83d1fe59c802dc702f3612ad6c83216a1c2672f9ca6a099a1fda64470eb084",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaNameGraph.vo",
+        "sha256": "5b7938f7ecec35af7295456c747554ce9b964bab3763215a81f298de5f8dd918"
+      }
+    },
+    "AguaLArenaNamePhysical": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaNamePhysical.v",
+      "sha256": "89a45053df5f09192ff5ae55a31dc5fc26e1b8dd0e7e9ed7ae28b84c5d3798f1",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaNamePhysical.vo",
+        "sha256": "e9a763a04c9d94c06cbe8ad9722f2d136854e77ac4100cf2c1a95be6583b827a"
+      }
+    },
+    "AguaLArenaNameFreshView": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaNameFreshView.v",
+      "sha256": "16006321d4ce6e252aee0c09523e9bf3f01eb5db75fb3232fd20ea5857d6a3d7",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaNameFreshView.vo",
+        "sha256": "c96abadae6be952461b72ed212911dbed8b4c298345cd753bd75c627e11a696b"
+      }
+    },
+    "AguaLArenaNamePoolBytes": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaNamePoolBytes.v",
+      "sha256": "453776d4e123443c7b972a59f047c8426be0fa25873c35702fefcbb62049915d",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaNamePoolBytes.vo",
+        "sha256": "619d724f0ebf6984f16db92425f2a189b112536fcb5deb5bb8aa7a7b554e9650"
+      }
+    },
+    "AguaLArenaNameStringHash": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaNameStringHash.v",
+      "sha256": "73456d05dc1733796cfc69abc9f24e5bf12ae741a0ba00a6949c1fa5b5d22cb7",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaNameStringHash.vo",
+        "sha256": "75ee0a8bbb438cc42cec30356be6ce86946aa8cfae6bed1ec3864af8aed8f1ac"
+      }
+    },
+    "AguaLArenaNameStringRelation": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaNameStringRelation.v",
+      "sha256": "fc6ab44b9ebee44752bbdbd0f68718456aee85dde2e4be4f27ef1b8462e9611e",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaNameStringRelation.vo",
+        "sha256": "3163096312cc3de581c58bace913bac23f1000aa240a5b9858485950fc13cb3b"
+      }
+    },
+    "AguaLArenaNameStores": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaNameStores.v",
+      "sha256": "3dc76decc731c8ad3ee3fb9d97a6d256143cf8c219f8caee74661172ebc6e960",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaNameStores.vo",
+        "sha256": "8ce551d204f9e0a4460413cf1716589db5a92be184827e72e95b309fca2fe96c"
+      }
+    },
+    "AguaLArenaNameStringSlices": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaNameStringSlices.v",
+      "sha256": "9deeeb0d098f9d6bf006fde9896970b81958110674ac5a065f7268b0e6229abb",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-typed-name-string-bridge5680/AguaLArenaNameStringSlices.vo",
+        "sha256": "57a4856de20a968f7cee19b9ac04b6b51ed9170ca54bb65e5e616b738562fe0b"
+      }
+    },
+    "AguaLArenaNameStringSlicesAppend": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaNameStringSlicesAppend.v",
+      "sha256": "a1afff708c308c83f545603a4a388f6b165fca01a9cb997695f192783e44bf1c",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-typed-name-string-bridge5680/AguaLArenaNameStringSlicesAppend.vo",
+        "sha256": "bed91a2c3cb1d15fd619c541f40942ac6d70fb6f8f15f7e6ebf534c8c329b7e7"
+      }
+    },
+    "AguaLArenaStringPushCode": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaStringPushCode.v",
+      "sha256": "afb00390586500736048950b65aea821731a5aa16d5e7d6a303b2cb970ede76b",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaStringPushCode.vo",
+        "sha256": "459f427c267135f7cffc9b0473537d44813ffca77c501a92a1adc4f24dbd2eb0"
+      }
+    },
+    "AguaLArenaStringInternCode": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaStringInternCode.v",
+      "sha256": "e52cdbdc038f2aee7c4c3789f824109bb5c96b6218f6fc51c36f8aa2e94ca0d0",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaStringInternCode.vo",
+        "sha256": "fff79fa16794f76226d933ada0baf24909c0731203b0596396b724a98c80ee24"
+      }
+    },
+    "AguaLArenaStringCallFrame": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaStringCallFrame.v",
+      "sha256": "a05fc84e592a2872967bba4a70837435ce3babc60ce0fe0814a73c60f4b7f19e",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaStringCallFrame.vo",
+        "sha256": "a78f2a154a03590f2489ab09d6b6ccab851ae9eda074c5183dc6300e6f1a9c6b"
+      }
+    },
+    "AguaLArenaStringFreshDenotation": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaStringFreshDenotation.v",
+      "sha256": "afab4a6899a1b3df83d5fab254ca9f35bf42986c5a702a780191c61a7d917968",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaStringFreshDenotation.vo",
+        "sha256": "eb9cc99763170b4117e329fa790f28471188c0f02c621bbf4b07bb6f1f0abda5"
+      }
+    },
+    "AguaLArenaProtectedObservations": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaProtectedObservations.v",
+      "sha256": "3da0e896e5a10de4f5f5c92f2655a9e8c63b06756d8c668008c9018757d72d87",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaProtectedObservations.vo",
+        "sha256": "3e2f9a493268b2e58a8973cd9db0da271234911f06285c230f78c689de516bfc"
+      }
+    },
+    "AguaLTypedNameStringInternPush": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLTypedNameStringInternPush.v",
+      "sha256": "1aebe4f0c4b2b5e8a021fcaccb1d7eb1b9a5779e274e1a01484b1b7f749cc030",
+      "accepted5680_source": false
+    },
+    "AguaLTypedNameStringInternSlices": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLTypedNameStringInternSlices.v",
+      "sha256": "dc7bde788ef1d4a82b7bc1499fd93b9a55b24302d62e85fd15a99161a2926ca7",
+      "accepted5680_source": false
+    },
+    "X64CompilerBin": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/X64CompilerBin.v",
+      "sha256": "f60b028d8dc0a6e063c69db9b8a7efe8843f3692ad166fbb87916968f63791bc",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/X64CompilerBin.vo",
+        "sha256": "5a0858d7d87b6f4fcd50de38295bfb7624c984331e208b24a5cd96ec981f1215"
+      }
+    },
+    "AguaLStage": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLStage.v",
+      "sha256": "787571ccbd78f340f0fbc36916375515f67c924bceb7c597b5662c5fc577710d",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLStage.vo",
+        "sha256": "5f9f538e3c443293a55ebe95dc09e1afc4928199a95d61f3053a7165874b2f26"
+      }
+    },
+    "AguaLArenaHandle": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaHandle.v",
+      "sha256": "3b4a7f3531e81f470c372578c7ea27806cbbd3639f182d1c07f5bde6f8ca3729",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaHandle.vo",
+        "sha256": "067f5d1c2a6a7c0bce0a30c4ba0766f124f9818135a9781e8ef95a554ddddc73"
+      }
+    },
+    "AguaLArenaTable": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaTable.v",
+      "sha256": "1f403eb3421219edb5ae572b286111b5ef915f0fd242c1a56c1aefb022ef8fbc",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaTable.vo",
+        "sha256": "57ff31739564a089e0869e71271a253fdf3397a5df205b8127b42706c87bd5bd"
+      }
+    },
+    "AguaLArenaRelation": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaRelation.v",
+      "sha256": "076208e98337e76b924cbe3291da390f64fd89221567bc52d2e68373044b88f3",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaRelation.vo",
+        "sha256": "89981b8fe8868824979c8c8fdc37e6e497548a1e824f54f02754383eedcec589"
+      }
+    },
+    "AguaLArenaWordInternModel": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaWordInternModel.v",
+      "sha256": "5a0560ef54529c0ff75943544777e8e1e158a7a04bb50e44b1212561dbf95899",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaWordInternModel.vo",
+        "sha256": "77f3b4d3680431d066035ea9656f7dc03302a799d688ef4e60b9b9ac48e29b70"
+      }
+    },
+    "AguaLArenaNameGraphAppend": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaNameGraphAppend.v",
+      "sha256": "063ec857537d86587311878b215f6134e4615ab0e2fd86c17cf1c88f94084559",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaNameGraphAppend.vo",
+        "sha256": "957220ab1fb9b2119fc24483c9f8694f9898c2a96201da06b72b3e4b0e9dc9f1"
+      }
+    },
+    "AguaLArenaStringReadCode": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaStringReadCode.v",
+      "sha256": "c88bddc98943adca27104423230a672db9c253f7c931fdf44cae99f643946303",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaStringReadCode.vo",
+        "sha256": "e81e216a91f961f62f571343ef5d7531127676d560e5da17cee0fd7fa2a1d06f"
+      }
+    },
+    "AguaLArenaStringFindCode": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaStringFindCode.v",
+      "sha256": "91d0ce2b5ead8b3a8759c069667e57f0c0acbdc83cc8c98cd29eeb9ae54df7bf",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaStringFindCode.vo",
+        "sha256": "6ed21aa352c53a7cf85a362320ed60cdbb73e83008ede10a1059ff908c96ec5b"
+      }
+    },
+    "AguaLArenaStringInternControl": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaStringInternControl.v",
+      "sha256": "b87fefd56c8a943ae3533e136d4c43e0f631b06c3c454e2b5a4199c8d0cf40c7",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaStringInternControl.vo",
+        "sha256": "bc19ae7a3d4ac7046aacae3e3034c4f350d503ee8c54c107140d968049bd4447"
+      }
+    },
+    "AguaLArenaStringInternFind": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaStringInternFind.v",
+      "sha256": "b794a5176504abe078ab4790d0a405c9edb7b3fee48df3ab8bc0e5e601f4ba8d",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaStringInternFind.vo",
+        "sha256": "6998c665a8b2af803cdb8e27b36e838104f856170ea682b7e059311b808e51c9"
+      }
+    },
+    "AguaLArenaStringInternHash": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaStringInternHash.v",
+      "sha256": "fefe7a1daf65e1748ab13941a35e73ecfee3a067aedcd3e4ed8b3e63b438eafc",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaStringInternHash.vo",
+        "sha256": "203d18331d26fb9cb97ab8f1b591038fe0ef3f695cc18c3dd2adb6dc0da63294"
+      }
+    },
+    "AguaLArenaProtectedMemory": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaProtectedMemory.v",
+      "sha256": "82a6dd1c2b95f9eb71290cf7dede4cefecbe6e93ddafc37046b4c586f58e6fd1",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaProtectedMemory.vo",
+        "sha256": "c72b3a4da3dcfd85617ac08f33b17d3d32348e239e246e091752bd799cc9402f"
+      }
+    },
+    "AguaLTypedNameStringFind": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLTypedNameStringFind.v",
+      "sha256": "fabb28d07b03c61ab32edfd71b564249cf8ff5f1a5e3dca63ef94f9b9bd1b2a5",
+      "accepted5680_source": false
+    },
+    "AguaLArenaTypedNameLevelStore": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaTypedNameLevelStore.v",
+      "sha256": "148705f4bbf6c9225417c20fc00a66a1133bce96f1166a6689f09b27ec58f28b",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-typed-arena5597/AguaLArenaTypedNameLevelStore.vo",
+        "sha256": "06ce3dbfe24c67732b55bfaa4268b7e2962ed5d1cd97a05b56f3356463a56f81"
+      }
+    },
+    "AguaLArenaTypedNameOperations": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaTypedNameOperations.v",
+      "sha256": "55b7e04258f7d3fe0bcb160da8823f08f81168ee19a1102a93819bf13106aae0",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-typed-store-wf5620/AguaLArenaTypedNameOperations.vo",
+        "sha256": "d4675f879161e6f0cf8d71cf607c2bbd0ee953962e4ee6881e68356cc4a8ea28"
+      }
+    },
+    "AguaLArenaTypedNameProjection": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaTypedNameProjection.v",
+      "sha256": "e08cc9b32ae7e4fdd6d764cd2ea412b64dc0b83522e30318a57392d9b7cad73b",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-concrete-denotation5611/AguaLArenaTypedNameProjection.vo",
+        "sha256": "1dab1f8caa502acf8d9b9043ea53e207d0d03cea08157af68ee10a5179204ba2"
+      }
+    },
+    "AguaLArenaTypedNameInternAppend": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaTypedNameInternAppend.v",
+      "sha256": "f910e28047d9712f2c205040da78f650366163609598aaa9d8e4c944ef9de1d0",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-typed-intern-bridge5629/AguaLArenaTypedNameInternAppend.vo",
+        "sha256": "99c622967be3d740e4e2f00d07c755c7354c9006f8e73f4be496aefab8d2182a"
+      }
+    },
+    "AguaLArenaTypedNameIntern": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaTypedNameIntern.v",
+      "sha256": "837732fca463c0e8785fdfbed3a18ae0bc62ed4169ef06938bb905408ce5895d",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-typed-intern-bridge5629/AguaLArenaTypedNameIntern.vo",
+        "sha256": "538584522f1c257a8be07c429ecc4086e4dcc57f3c4ce18e250ec524d892f422"
+      }
+    },
+    "AguaLTypedNameStringProjection": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLTypedNameStringProjection.v",
+      "sha256": "30e887f3dc94016128da6a6d65c264511ca198a7b61a3ceb904108bdda7431ba",
+      "accepted5680_source": false
+    },
+    "AguaLTypedNameStringQuery": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLTypedNameStringQuery.v",
+      "sha256": "2a16e58ab7faa10a98c1bdc5494888ee221c671a8828a4ff2f8814c1f6aa4408",
+      "accepted5680_source": false
+    },
+    "AguaLTypedNameStringInternModel": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLTypedNameStringInternModel.v",
+      "sha256": "8f667ba0f0a87fb8a0d27e5049d997d984d054ee15bd7bb0713832d8cdee5a24",
+      "accepted5680_source": false
+    },
+    "Syntax": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/Syntax.v",
+      "sha256": "9b0ddc0b37bc98869f79ec11c29857c9896fd2150317491b5529e8d9dcc071e7",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/Syntax.vo",
+        "sha256": "2765bde6172abb3fc8f5a497bf5d078ea4f666e3e7ae9f573293cb0fdf9ca845"
+      }
+    },
+    "StringStorage": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/StringStorage.v",
+      "sha256": "0993f4572d2e381fe7b3e40304c8a24cce8b473f43680b5cc1b22c27141ea583",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-string-utf8-converse5677/StringStorage.vo",
+        "sha256": "4a3fb79fc9a498656bae97215124437c89252c9ebaf9f2e2edcfec4e8423ea38"
+      }
+    },
+    "AguaLArenaNameMemorySyntax": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaNameMemorySyntax.v",
+      "sha256": "6922e20ccd34f82f7920e538a1f3ab114234db44a535b5641df9c206fcecaf83",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaNameMemorySyntax.vo",
+        "sha256": "a72df366feeba492ce00561e2e74dd295aa05ec5564da469a189a551bd683e84"
+      }
+    },
+    "AguaLArenaTypedNameDenotation": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaTypedNameDenotation.v",
+      "sha256": "84d3281a8c83afbb935bae17d10602e63027e17843efd7eba6ca494e64190867",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-concrete-denotation5611/AguaLArenaTypedNameDenotation.vo",
+        "sha256": "30b705c9b3fb76014c65dacb1e71764c002f0297cca58a1ef56f4b4e89e9f588"
+      }
+    },
+    "AguaLArenaTypedNameRank": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaTypedNameRank.v",
+      "sha256": "45b1ebf0b940394c8af28042f1ce6428540665a7c316a58b2599c87df6171dc6",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-concrete-denotation5611/AguaLArenaTypedNameRank.vo",
+        "sha256": "0131d92db9ade70f3a541d75c3b5285a81f267f2952590f91a9887a623e523d7"
+      }
+    },
+    "AguaLArenaTypedNameWF": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaTypedNameWF.v",
+      "sha256": "6a948574907967b0c5401c456fe25e37c891b3c2db945fab58d9408e641e6a1c",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-typed-store-wf5620/AguaLArenaTypedNameWF.vo",
+        "sha256": "06db42e0beaed94dd42d6cdc834b072a4d5e26ea6b77f453a4a709a144d62005"
+      }
+    },
+    "AguaLArenaTypedNameStringBytes": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaTypedNameStringBytes.v",
+      "sha256": "4dc02424b556f759848c239e202d0cb0053c697f6c085b7cd490cde90f59439a",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-typed-name-string-bridge5680/AguaLArenaTypedNameStringBytes.vo",
+        "sha256": "b99f23692f252347d680fd7a508b6dca28cd754160b5eea06170ed9b7d281e28"
+      }
+    },
+    "AguaLArenaTypedState": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaTypedState.v",
+      "sha256": "6aae90ee6416a94e2f25247cfa6132c9f7cfb5508e3a45ab52adfbe93229c9ba",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-typed-arena5597/AguaLArenaTypedState.vo",
+        "sha256": "cbd877a2ea5d89a809b0832c989bc6bba2e5cb25ddd54e8423a8b310be13c193"
+      }
+    },
+    "AguaLArenaTypedNameInternState": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaTypedNameInternState.v",
+      "sha256": "83f2770eeefc7ebdb58e690c1b30a89e614387d60a061db119d77bec5410bced",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-typed-intern-bridge5629/AguaLArenaTypedNameInternState.vo",
+        "sha256": "d48a260bf4bc79841b7238cd5570aca27c9290cf55bf86e3f9f0c231890c57ad"
+      }
+    },
+    "AguaCheckerSourceProgram": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaCheckerSourceProgram.v",
+      "sha256": "eda6ecdb4e21b01e8b02da71c8c679a5b083937fdbfcc585935e9ec86de9ba3e",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaCheckerSourceProgram.vo",
+        "sha256": "7b9ce903549851c4df1ab856aac19c460696c81458b149b8e2eb48133a9d92c2"
+      }
+    },
+    "AguaCheckerStringRead": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaCheckerStringRead.v",
+      "sha256": "660078c52da7b27779948185974e5f44cdff43d445b8507827cbd43481860350",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaCheckerStringRead.vo",
+        "sha256": "fa299a94d0a1ecc95341b3517a1e6c45514b6eec1f0b46f84132da0279e4032e"
+      }
+    },
+    "AguaCheckerStringFind": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaCheckerStringFind.v",
+      "sha256": "123e58fa15704d430cc4b72b5a6813d0df16f182ed94cf2600922169821915dc",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaCheckerStringFind.vo",
+        "sha256": "6ff666f7cb98306b9bcf652058e69f442b7fbde619894a65b09c43bbb9209973"
+      }
+    },
+    "AguaCheckerStringPush": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaCheckerStringPush.v",
+      "sha256": "acfd2624e8f10d7ebd288f2c124f4061e25558e6e00421db7fe384bd082a467b",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaCheckerStringPush.vo",
+        "sha256": "fe992b79f9b9d3bcadfd244f477703a0115d7c8391e7fe51b792f997209e287d"
+      }
+    },
+    "AguaCheckerStringIntern": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaCheckerStringIntern.v",
+      "sha256": "e371fa1873b5026d83231c75ac5b348abbdf846bcfdcfdc25e416e3dc9472f1c",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaCheckerStringIntern.vo",
+        "sha256": "fa874234a6a39882b57c238938747723c24df46cad2cd2bc28164c90949f9372"
+      }
+    }
+  },
+  "accepted_direct_prerequisite_count": 54,
+  "eleven_previous_sources": {
+    "AguaLTypedNameStringProjection": {
+      "frozen_original": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-projection-originals/AguaLTypedNameStringProjection.v",
+        "sha256": "30e887f3dc94016128da6a6d65c264511ca198a7b61a3ceb904108bdda7431ba"
+      },
+      "current_at_freeze": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLTypedNameStringProjection.v",
+        "sha256": "30e887f3dc94016128da6a6d65c264511ca198a7b61a3ceb904108bdda7431ba"
+      },
+      "authored_changes_in_this_task": false
+    },
+    "AguaLTypedNameStringQuery": {
+      "frozen_original": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-projection-originals/AguaLTypedNameStringQuery.v",
+        "sha256": "2a16e58ab7faa10a98c1bdc5494888ee221c671a8828a4ff2f8814c1f6aa4408"
+      },
+      "current_at_freeze": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLTypedNameStringQuery.v",
+        "sha256": "2a16e58ab7faa10a98c1bdc5494888ee221c671a8828a4ff2f8814c1f6aa4408"
+      },
+      "authored_changes_in_this_task": false
+    },
+    "AguaLTypedNameStringFind": {
+      "frozen_original": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-projection-originals/AguaLTypedNameStringFind.v",
+        "sha256": "fabb28d07b03c61ab32edfd71b564249cf8ff5f1a5e3dca63ef94f9b9bd1b2a5"
+      },
+      "current_at_freeze": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLTypedNameStringFind.v",
+        "sha256": "fabb28d07b03c61ab32edfd71b564249cf8ff5f1a5e3dca63ef94f9b9bd1b2a5"
+      },
+      "authored_changes_in_this_task": false
+    },
+    "AguaLTypedNameStringLoaded": {
+      "frozen_original": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-projection-originals/AguaLTypedNameStringLoaded.v",
+        "sha256": "4b51b228b7e2b3d920e5e81feddd90b9e814a813318cee799472c025e8b3b6d8"
+      },
+      "current_at_freeze": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLTypedNameStringLoaded.v",
+        "sha256": "4b51b228b7e2b3d920e5e81feddd90b9e814a813318cee799472c025e8b3b6d8"
+      },
+      "authored_changes_in_this_task": false
+    },
+    "AguaLTypedNameStringInternModel": {
+      "frozen_original": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-push-originals/AguaLTypedNameStringInternModel.v",
+        "sha256": "8f667ba0f0a87fb8a0d27e5049d997d984d054ee15bd7bb0713832d8cdee5a24"
+      },
+      "current_at_freeze": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLTypedNameStringInternModel.v",
+        "sha256": "8f667ba0f0a87fb8a0d27e5049d997d984d054ee15bd7bb0713832d8cdee5a24"
+      },
+      "authored_changes_in_this_task": false
+    },
+    "AguaLTypedNameStringInternPush": {
+      "frozen_original": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-push-originals/AguaLTypedNameStringInternPush.v",
+        "sha256": "1aebe4f0c4b2b5e8a021fcaccb1d7eb1b9a5779e274e1a01484b1b7f749cc030"
+      },
+      "current_at_freeze": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLTypedNameStringInternPush.v",
+        "sha256": "1aebe4f0c4b2b5e8a021fcaccb1d7eb1b9a5779e274e1a01484b1b7f749cc030"
+      },
+      "authored_changes_in_this_task": false
+    },
+    "AguaLTypedNameStringInternSlices": {
+      "frozen_original": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-push-originals/AguaLTypedNameStringInternSlices.v",
+        "sha256": "dc7bde788ef1d4a82b7bc1499fd93b9a55b24302d62e85fd15a99161a2926ca7"
+      },
+      "current_at_freeze": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLTypedNameStringInternSlices.v",
+        "sha256": "dc7bde788ef1d4a82b7bc1499fd93b9a55b24302d62e85fd15a99161a2926ca7"
+      },
+      "authored_changes_in_this_task": false
+    },
+    "AguaLTypedNameStringInternPushWF": {
+      "frozen_original": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-push-originals/AguaLTypedNameStringInternPushWF.v",
+        "sha256": "5737de783f0ca0898c1136505acd41a8d9a6bdd3f99c213e4567c2baa19731a9"
+      },
+      "current_at_freeze": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLTypedNameStringInternPushWF.v",
+        "sha256": "5737de783f0ca0898c1136505acd41a8d9a6bdd3f99c213e4567c2baa19731a9"
+      },
+      "authored_changes_in_this_task": false
+    },
+    "AguaLArenaTypedNameStringBytes": {
+      "frozen_original": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-bridge-originals/AguaLArenaTypedNameStringBytes.v",
+        "sha256": "2be2db19c5c5fb6248b3da11eada329c5a44356b68b803fdfd2913ce6bd578fe"
+      },
+      "current_at_freeze": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaTypedNameStringBytes.v",
+        "sha256": "4dc02424b556f759848c239e202d0cb0053c697f6c085b7cd490cde90f59439a"
+      },
+      "authored_changes_in_this_task": false
+    },
+    "AguaLArenaNameStringSlices": {
+      "frozen_original": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-bridge-originals/AguaLArenaNameStringSlices.v",
+        "sha256": "9deeeb0d098f9d6bf006fde9896970b81958110674ac5a065f7268b0e6229abb"
+      },
+      "current_at_freeze": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaNameStringSlices.v",
+        "sha256": "9deeeb0d098f9d6bf006fde9896970b81958110674ac5a065f7268b0e6229abb"
+      },
+      "authored_changes_in_this_task": false
+    },
+    "AguaLArenaNameStringSlicesAppend": {
+      "frozen_original": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-bridge-originals/AguaLArenaNameStringSlicesAppend.v",
+        "sha256": "a1afff708c308c83f545603a4a388f6b165fca01a9cb997695f192783e44bf1c"
+      },
+      "current_at_freeze": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaNameStringSlicesAppend.v",
+        "sha256": "a1afff708c308c83f545603a4a388f6b165fca01a9cb997695f192783e44bf1c"
+      },
+      "authored_changes_in_this_task": false
+    }
+  },
+  "eleven_previous_sources_authored_changes": false,
+  "namespace_correction_boundary": {
+    "module": "AguaLTypedNameStringQuery",
+    "original_sha256": "2a16e58ab7faa10a98c1bdc5494888ee221c671a8828a4ff2f8814c1f6aa4408",
+    "current_at_freeze": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLTypedNameStringQuery.v",
+      "sha256": "2a16e58ab7faa10a98c1bdc5494888ee221c671a8828a4ff2f8814c1f6aa4408"
+    },
+    "parent_report": "First Query compiler attempt reported PoolSliceLive unbound. Parent assigned another agent an explicit Require+Import AguaLArenaPoolPrefix correction preserving all31 prior public statements and5 definitions. Original and corrected namespace source pins/review must be reconciled separately before compilation of this batch.",
+    "observed_changed_sources": [],
+    "no_correction_hash_invented": true
+  },
+  "accepted_baseline": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/x64/checker-typed-name-string-bridge-checkpoint.json",
+    "sha256": "008adb1b9df755664ed21377eec093c8ace38104b8301077c5929d074d5ed71a"
+  },
+  "accepted_baseline_root_review": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-bridge-root-endpoint-review.json",
+    "sha256": "1d3e12c66261973c1923295604fadbbf9172d633ab7b7d0c73a00e53b6563fed"
+  },
+  "pending_scope": "Accepted boundary5680 verified from actual checkpoint. Projection/Query/finder/loaded and four allocating-push prerequisites remain separate source/firstcheck obligations; no acceptance is inferred for them.",
+  "upstream_commit": "25e131275d8e9df910c725eb770326f10a25a04e",
+  "upstream_source_pins": [
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/lean-toolchain",
+      "sha256": "0816e18fa571a1477a94f003204969289f1903622cedc5b39dee12f4376f084a"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Arena/Pool.lean",
+      "sha256": "3929de219781c863e350d51da412736f7f441b8cd28cc837c008210d5e204e35"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Arena/LitRefine.lean",
+      "sha256": "0a0232aa939cb86adbc84d063a8ffc29eab95a0ae785c7a09bac47898d52d1bd"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Arena/NStrStore.lean",
+      "sha256": "800021e6a578caac5923c409b9dec23a681d929c3f068100b49b48838cc6f6f0"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Arena/NStrRefine.lean",
+      "sha256": "f7a601ee59b35aa0e91aeedfda2cd0a3f6869cc23bd0b7d28f2b5f128fac42c5"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Arena/ArenaRel.lean",
+      "sha256": "2e80fd046fb3b051600a2987d69fba236d203ee535f49c5d9314f929f9d28b8b"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/vendor/con-ron/ConRon/Arena/Store.lean",
+      "sha256": "50debe5495062a876310838a45951f28235ed38cfb048debb836a23506153656"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/vendor/con-ron/ConRon/Arena/WF.lean",
+      "sha256": "05bb9b1316f924ceb8fa78273b19d668f873bf234d983c7034be2da8fe2e265d"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/vendor/con-ron/ConRon/Arena/Denote.lean",
+      "sha256": "820e49b23cb8685c5bdd11df47ff95089fc78308820fcc8c4466c58e4f1ba2bb"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/vendor/con-ron/ConRon/Arena/Monad.lean",
+      "sha256": "f3a88164ac9102cc4d057eba639489c2ed407d9d2e96f1e2eaab592d0340f8ff"
+    }
+  ],
+  "staged_program": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/con-agua-hol-light/artifact/staged/checker.prog",
+    "sha256": "80d245634197fc34ed64228ed34f90619e3df50cd3133399542fff8a8a80c789",
+    "scope": "Exact pinned L source program, not native machine code"
+  },
+  "generated_lookup_sources": {
+    "AguaCheckerSourceProgram": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaCheckerSourceProgram.v",
+      "sha256": "eda6ecdb4e21b01e8b02da71c8c679a5b083937fdbfcc585935e9ec86de9ba3e",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaCheckerSourceProgram.vo",
+        "sha256": "7b9ce903549851c4df1ab856aac19c460696c81458b149b8e2eb48133a9d92c2"
+      }
+    },
+    "AguaCheckerStringRead": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaCheckerStringRead.v",
+      "sha256": "660078c52da7b27779948185974e5f44cdff43d445b8507827cbd43481860350",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaCheckerStringRead.vo",
+        "sha256": "fa299a94d0a1ecc95341b3517a1e6c45514b6eec1f0b46f84132da0279e4032e"
+      }
+    },
+    "AguaCheckerStringFind": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaCheckerStringFind.v",
+      "sha256": "123e58fa15704d430cc4b72b5a6813d0df16f182ed94cf2600922169821915dc",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaCheckerStringFind.vo",
+        "sha256": "6ff666f7cb98306b9bcf652058e69f442b7fbde619894a65b09c43bbb9209973"
+      }
+    },
+    "AguaCheckerStringPush": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaCheckerStringPush.v",
+      "sha256": "acfd2624e8f10d7ebd288f2c124f4061e25558e6e00421db7fe384bd082a467b",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaCheckerStringPush.vo",
+        "sha256": "fe992b79f9b9d3bcadfd244f477703a0115d7c8391e7fe51b792f997209e287d"
+      }
+    },
+    "AguaCheckerStringIntern": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaCheckerStringIntern.v",
+      "sha256": "e371fa1873b5026d83231c75ac5b348abbdf846bcfdcfdc25e416e3dc9472f1c",
+      "accepted5680_source": true,
+      "accepted_object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaCheckerStringIntern.vo",
+        "sha256": "fa874234a6a39882b57c238938747723c24df46cad2cd2bc28164c90949f9372"
+      }
+    }
+  },
+  "source_mapping": [
+    {
+      "upstream": "ConAgua/Arena/Pool.lean:764,943-957; NStrRefine.lean:194-222",
+      "local": "InternLifetime.string_graph_selected_slice/string_call_lifetime/string_push_call_lifetime_stores",
+      "meaning": "Genuine live/persistent-offset slice premises and actual successful push produce complete RSlice overlay; room and non-slot arrays come from execution."
+    },
+    {
+      "upstream": "ConAgua/Arena/NStrStore.lean:109-138,140-165,246-253; real ConsLib generated intern/finder/push code",
+      "local": "InternExecution.string_scratch_actual/string_tail_actual/string_body_actual/string_invoke_actual",
+      "meaning": "Four branches: persistent hit, persistent miss plus scratch hit, scratch allocation, persistent allocation while scratch closed. Actual lit_hash+FNV step, exact probe/index bounds and exact resulting NameStores/slices/constructor frame retained."
+    },
+    {
+      "upstream": "ConAgua/Arena/NStrRefine.lean:35-75,255-270; NStore.find/intern and AM.internNNode",
+      "local": "InternActual.string_outcome_typed/string_actual_typed",
+      "meaning": "Full typed find misses derived from actual finder outcomes; exact checked success/poststore and encoded return. Capacity from actual enlarged physical tier. No supplied miss, capacity, poststore, or readback condition in endpoint."
+    },
+    {
+      "upstream": "ConRon/Arena/WF.lean:123-146; Store.lean:469-519; Denote.lean and Monad.lean:378-401",
+      "local": "ConcreteStringIntern/string_intern_full/string_intern_am",
+      "meaning": "All twelve NWFAt clauses with same source hash primitives, actual NameStores, valid UTF8/Rslice overlays, metadata, exact canonical typed and heap semantics, old views/denotation, exact withArenaNames AM update."
+    },
+    {
+      "upstream": "Pinned staged checker.prog: intern_nstr, lit_hash, limbs_eq, nstr_match, nstr_find, nstr_push",
+      "local": "InternLoaded.intern_nstr/intern_nstr_raw/intern_nstr_mode/intern_nstr_am/intern_nstr_raw_am",
+      "meaning": "Discharges all six literal lookups and both handle bases 0x04000000/0x84000000. Raw parent requires actual UInt32 bound; normal CoreModeOK discharges persistent-offset implication."
+    }
+  ],
+  "endpoint_incoming_premises": [
+    "Full concrete NWFAt hashes st rank; NStoreNumbersFit and NStoreStringsValid.",
+    "NViewOK st (NString parent payload), the real structural child-liveness condition.",
+    "Full NameStores(nStoreGraph st)(heap state) and NameStringSlices(heap state).",
+    "StringQuery: actual pool words equal the exact valid UTF8 payload and full PoolSliceLive.",
+    "scratchFlag=0 -> offset<2^40, or CoreModeOK for the ordinary-mode wrapper; promotion remains explicit.",
+    "Actual successful finite invoke of the literal staged intern_nstr. Raw-word entry additionally needs U pre<hmodulus."
+  ],
+  "not_endpoint_premises": [
+    "nStoreFind=None or a preselected hit branch",
+    "probe result or supplied source/physical hash equation",
+    "free capacity or poststore relation",
+    "successful parent/canonical readback or decoder correctness",
+    "global Nat-to-word injectivity, hash injectivity or physical FNV=opaque source hash"
+  ],
+  "derived_result": [
+    "Exact returned encode, restored caller locals, source intern pair and checked success.",
+    "Full NWFAt with source nInternRank, full physical NameStores and preserved NStoreNumbersFit/NStoreStringsValid/NameStringSlices.",
+    "Actual returned view/derived source metadata and canonical typed/heap semantics at exactly S(nNodeCount post).",
+    "Existence of parent/result semantic name from full rank/child liveness and valid UTF8 of the full returned name.",
+    "Preservation of all old views/denotation/scratch flag and physical ConstructorFrame.",
+    "Literal AM success with exact withArenaNames update; other concrete AState/cache/pin/memo/enclosing table fields are fixed by that real update definition."
+  ],
+  "hash_boundary": "Actual stringInternHash executes lit_hash and the physical FNV prefix step; this fingerprint is distinct from the complete typed derived column using quantified NameHashPrimitives. No primitive realization or hash-injectivity claim.",
+  "remaining_open_obligations": [
+    "All five source drafts are uncompiled/unaudited; compile errors or proof elaboration repairs may remain.",
+    "Finish pending prerequisite firstchecks/kernel audits, including exact Query namespace correction reconciliation.",
+    "Actual parser/front-end callers must establish query String validity, exact bytes and live slice; full enclosing state reachability remains open.",
+    "Actual pool_copy0 persistent promotion and scratch reset lifetime/invariant preservation.",
+    "Full source/native String/hash primitive realization, full L/Ls/E/Core WF, parser/inductive/quotient/checker/install/fold/HOL composition, compiler/ABI/ISA endpoint and final recursive audit.",
+    "These theorems are successful-execution partial correctness. They do not prove totality, termination, or complete failure/error correspondence."
+  ],
+  "author_self_review": {
+    "label": "author self-review only; independent source review required",
+    "all20_proofs_end_Qed": true,
+    "no_axioms_or_admissions_added": true,
+    "all_source_branches_and_literal_constants_checked": true,
+    "all_externally_imported_files_located_and_pinned": true,
+    "physical_heap_readback_is_actual_memory_not_graph_callback": true,
+    "full_canonical_fuel_not_shortened": true
+  },
+  "immutability_policy": "All five working sources and separate originals readonly; subsequent fixes require versioned evidence preserving these original bytes.",
+  "hash_method": "SHA256, F_NOCACHE, streaming65536-byte chunks.",
+  "execution_scope": {
+    "source_and_metadata_only": true,
+    "compiler_kernel_HOL_objinfo_jobs": false,
+    "process_control_or_Docker_actions": false,
+    "existing_eleven_sources_modified_by_author": false
+  },
+  "full_port_complete": false
+}
