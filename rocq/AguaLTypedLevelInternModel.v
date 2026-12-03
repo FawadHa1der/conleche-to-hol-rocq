@@ -52,7 +52,8 @@ Proof.
    { exact(level_fresh_projection(lScr st)v(HW 1)ltac:(change(0<=1<2);lia)Room). }
    rewrite Fresh;cbn[fst snd];unfold lStoreAppend,lStoreFresh,lSelected;rewrite On.
    cbn[lStoreGraph lPers lScr lScratchOn appendLevelGraph persistentLevels scratchLevels].
-   rewrite level_push_projection;reflexivity.
+   unfold lStoreGraph;cbn[lPers lScr lScratchOn levelScratchOpen].
+   rewrite level_push_projection,On;reflexivity.
  - assert(Miss:lStoreFind st v=None)by(unfold lStoreFind;rewrite P,On;reflexivity).
    pose proof(Cap Miss)as Room;unfold lStoreCapOK,lSelected in Room;rewrite On in Room.
    assert(Fresh:decode(makeHandle(constructorSchema(levelViewConstructor v))(W 0)
@@ -60,7 +61,8 @@ Proof.
    { exact(level_fresh_projection(lPers st)v(HW 0)ltac:(change(0<=0<2);lia)Room). }
    rewrite Fresh;cbn[fst snd];unfold lStoreAppend,lStoreFresh,lSelected;rewrite On.
    cbn[lStoreGraph lPers lScr lScratchOn appendLevelGraph persistentLevels scratchLevels].
-   rewrite level_push_projection;reflexivity.
+   unfold lStoreGraph;cbn[lPers lScr lScratchOn levelScratchOpen].
+   rewrite level_push_projection,On;reflexivity.
 Qed.
 
 Lemma param_model_graph st n dd :

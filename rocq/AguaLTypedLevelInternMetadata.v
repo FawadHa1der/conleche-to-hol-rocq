@@ -83,17 +83,38 @@ Qed.
 Theorem typed_succ_heap_metadata hashes st rank m u :
  LWFAt hashes st rank -> LevelStores(lStoreGraph st)m -> LViewOK st(LSuccView u) ->
  hpWord(lStoreDerOfView hashes st(LSuccView u))=levelHasParam arenaTagTable m(encode u).
-Proof. exact(typed_view_heap_metadata hashes st rank m(LSuccView u)). Qed.
+Proof.
+ intros WF Stores Valid.
+ transitivity(hpWord(lStoreDerived st u));[reflexivity|symmetry].
+ exact(typed_live_heap_flag hashes st rank m u WF Stores
+   (lvok_levels st(LSuccView u)Valid u(or_introl eq_refl))).
+Qed.
 
 Theorem typed_max_heap_metadata hashes st rank m u v :
  LWFAt hashes st rank -> LevelStores(lStoreGraph st)m -> LViewOK st(LMaxView u v) ->
  hpWord(lStoreDerOfView hashes st(LMaxView u v))=pairHasParam arenaTagTable m(encode u)(encode v).
-Proof. exact(typed_view_heap_metadata hashes st rank m(LMaxView u v)). Qed.
+Proof.
+ intros WF Stores Valid.
+ unfold pairHasParam.
+ rewrite(typed_live_heap_flag hashes st rank m u WF Stores
+   (lvok_levels st(LMaxView u v)Valid u(or_introl eq_refl))),
+   (typed_live_heap_flag hashes st rank m v WF Stores
+   (lvok_levels st(LMaxView u v)Valid v(or_intror(or_introl eq_refl)))).
+ cbn[lStoreDerOfView hpWord levelHasParameter];symmetry;apply bool_word_or.
+Qed.
 
 Theorem typed_imax_heap_metadata hashes st rank m u v :
  LWFAt hashes st rank -> LevelStores(lStoreGraph st)m -> LViewOK st(LIMaxView u v) ->
  hpWord(lStoreDerOfView hashes st(LIMaxView u v))=pairHasParam arenaTagTable m(encode u)(encode v).
-Proof. exact(typed_view_heap_metadata hashes st rank m(LIMaxView u v)). Qed.
+Proof.
+ intros WF Stores Valid.
+ unfold pairHasParam.
+ rewrite(typed_live_heap_flag hashes st rank m u WF Stores
+   (lvok_levels st(LIMaxView u v)Valid u(or_introl eq_refl))),
+   (typed_live_heap_flag hashes st rank m v WF Stores
+   (lvok_levels st(LIMaxView u v)Valid v(or_intror(or_introl eq_refl)))).
+ cbn[lStoreDerOfView hpWord levelHasParameter];symmetry;apply bool_word_or.
+Qed.
 
 End AguaLTypedLevelInternMetadata.
 Print Assumptions AguaLTypedLevelInternMetadata.typed_live_heap_flag.
