@@ -1,0 +1,54 @@
+{
+  "recorded_utc": "2026-12-03T15:22:30.407819+00:00",
+  "execution_decision": "Continue locally; no cloud provisioning or push.",
+  "accepted_checkpoint": "verification/x64/checker-typed-arena-checkpoint.json",
+  "accepted_checkpoint_sha256": "055921ac95998ba9cfe8c55df00cd36ba93c32d1d9580bf38bdec43657b9a2db",
+  "root_endpoint_review": "verification/logs/x64-typed-arena-root-endpoint-review.json",
+  "root_endpoint_review_sha256": "a9f20e3a0a1d960f4b76387df2c7a5a22b64ce6ab7f027e9e900ef043dde627b",
+  "accepted_source_pairs": 5597,
+  "new_kernel_checked_targets": [
+    "AguaLStrLs1TypedMetadata",
+    "AguaLStrLs1TypedOperation",
+    "AguaLArenaTypedCoreState",
+    "AguaLArenaTypedExprStore",
+    "AguaLArenaTypedLsStore",
+    "AguaLArenaTypedNameLevelStore",
+    "AguaLArenaTypedState",
+    "AguaLStrLs1ArenaOperation"
+  ],
+  "new_kernel_checked_target_count": 8,
+  "compiler_attempts": 18,
+  "compiler_successes": 8,
+  "ordinary_compiler_failures": 10,
+  "prelaunch_stops": 0,
+  "resource_stops": 0,
+  "monitor_errors": 0,
+  "kernel_exit_code": 0,
+  "kernel_seconds": 6.94,
+  "kernel_peak_rss_kib": 266320,
+  "kernel_all_four_assumption_categories_empty": true,
+  "pending_source_drafts": {
+    "rocq/AguaLArenaTypedLevelProjection.v": {
+      "sha256": "f14e15ef990d9cc17c91e6a5b97020d6044ac9569c2798ee1339766d3e08bf9e",
+      "compiled": false,
+      "kernel_checked": false
+    },
+    "rocq/AguaLArenaTypedLevelFlag.v": {
+      "sha256": "53990eeb3adb07ecb04d76865a9ae91c92cd980c99942d16f00e00f88598ab60",
+      "compiled": false,
+      "kernel_checked": false
+    }
+  },
+  "next_work": [
+    "Freeze and serially compile the typed level projection/flag drafts; use structural ConstT2 leaf constraints to derive the explicit LevelFlag premise.",
+    "Compose that derived flag into the concrete AState singleton call, retaining input/final structural invariants.",
+    "Connect complete concrete name/level denotation and every semantic CoreS/CoreRef field; finish enclosing guards and final declaration environment/fold.",
+    "Continue HOL/Main/primitive correspondence and actual compiler/ABI/ISA endpoint; perform all final recursive audits."
+  ],
+  "memory_estimate": "verification/logs/proof-vm-ram-estimate-20261203.json",
+  "memory_policy": "Unchanged serial small compiler:384MiB cap/1GiB actual-free reserve/50 percent pressure floor/45sec. Small kernel:768MiB cap/1GiB actual-free reserve/50 percent/600sec. No guards lowered.",
+  "main_cumulative_pairs": 4440,
+  "main_last_full_recursive_audit": 3299,
+  "x64_last_generic_recursive_audit": 2181,
+  "full_port_complete": false
+}

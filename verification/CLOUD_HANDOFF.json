@@ -8,13 +8,13 @@
   "upstream_lock": "UPSTREAM.lock.json",
   "accepted_boundaries": {
     "rocq_main": "logs/rocq-parallel-worker-claim-machine-closure-checkpoint.json",
-    "x64_literal_checker": "x64/checker-typed-list-checkpoint.json",
+    "x64_literal_checker": "x64/checker-typed-arena-checkpoint.json",
     "hol_native_promise_force_cache": "logs/hol-native-promise-force-cache-root-endpoint-review.json"
   },
   "accepted_counts": {
     "rocq_cumulative_target_checked": 4440,
     "rocq_last_full_recursive_audit": 3299,
-    "x64_source_cumulative_target_checked": 5589,
+    "x64_source_cumulative_target_checked": 5597,
     "x64_last_generic_recursive_audit": 2181
   },
   "pending_work": [
@@ -186,6 +186,30 @@
       "state": "Five additional targets independently kernel checked in 5589; this cohort has no uncompiled or unaudited target. Full AState/CoreRef still open.",
       "accepted_checkpoint": "verification/x64/checker-typed-list-checkpoint.json",
       "next_work": "Compose actual str_ls1 with typed checked interning and the derived semantic hasParam result; connect the real abstract derOfView/LStore/AState and every semantic CoreS/CoreRef field. Complete allocating guards/install/fold with sufficient fuel/bounds, HOL/Main/foundation correspondence, actual compiler/ABI/ISA endpoint and final recursive audits."
+    },
+    {
+      "scope": "Concrete typed arena and actual singleton operation",
+      "state": "Eight fresh targets independently kernel checked;5597 cumulative source pairs.",
+      "accepted_checkpoint": "verification/x64/checker-typed-arena-checkpoint.json",
+      "root_review": "verification/logs/x64-typed-arena-root-endpoint-review.json",
+      "endpoint_limit": "Full-field AState and LsStep correspondence under explicit child-level metadata invariant; not complete CoreS or native x64 execution."
+    },
+    {
+      "scope": "Typed-level representation and semantic flag",
+      "state": "Two source drafts, neither compiler nor kernel checked.",
+      "sources": {
+        "rocq/AguaLArenaTypedLevelProjection.v": {
+          "sha256": "f14e15ef990d9cc17c91e6a5b97020d6044ac9569c2798ee1339766d3e08bf9e",
+          "compiled": false,
+          "kernel_checked": false
+        },
+        "rocq/AguaLArenaTypedLevelFlag.v": {
+          "sha256": "53990eeb3adb07ecb04d76865a9ae91c92cd980c99942d16f00e00f88598ab60",
+          "compiled": false,
+          "kernel_checked": false
+        }
+      },
+      "next_work": "Freeze/check and discharge the explicit child flag using structural ConstT2 and existing constructed graph."
     }
   ],
   "remaining_main_work": [
@@ -224,7 +248,7 @@
     "Use verification/cloud/workspace.py to inspect requirements and optionally clone the exact upstream pins.",
     "Install the recorded Rocq/OCaml and HOL Light toolchains on the new host; verify versions and source pins before proof reuse.",
     "Set up serial, bounded Linux proof runners with host memory monitoring. Preserve all actual failures and exits.",
-    "The accepted cumulative source-checker boundary is now 5589 pairs: verification/x64/checker-typed-list-checkpoint.json. The 25-target and subsequent 8-target kernel audits both passed with empty assumption categories; preserve their exact source/object/runtime identities before reuse. Native x64 and final recursive acceptance remain open.",
+    "The accepted cumulative source-checker boundary is now5597 pairs: verification/x64/checker-typed-arena-checkpoint.json. All eight fresh concrete-arena/singleton targets passed independent kernel checking.",
     "Continue every remaining fidelity obligation. Existing verify_all.sh covers configured replay only; it is not the full end-to-end completion test."
   ],
   "publication_note": "The snapshot preserves source and evidence, including failed and uncompiled drafts. full_port_complete remains false.",
@@ -243,18 +267,21 @@
     "recent_main_kernel_peak_kib": 3097392,
     "complete_replay_peak": "Not yet measured.",
     "small_compiler_policy": "Recent interner and source-state modules use a 384 MiB compiler cap plus 1 GiB actual-free reserve, 50-percent host floor, 45-second deadline and 50ms serial monitoring. Nine new successful compiles peaked at at most 339760 KiB. Kernel guards remain unchanged.",
-    "scoped_small_kernel_policy": "Twenty-five target batch only: 768 MiB checker cap plus 1 GiB actually-free reserve, 50-percent host pressure floor, 50ms monitoring, unchanged 600-second deadline and proof acceptance rules. Main/HOL/final replay guards unchanged. See x64-list-readability-small-kernel-policy-review.json."
+    "scoped_small_kernel_policy": "Twenty-five target batch only: 768 MiB checker cap plus 1 GiB actually-free reserve, 50-percent host pressure floor, 50ms monitoring, unchanged 600-second deadline and proof acceptance rules. Main/HOL/final replay guards unchanged. See x64-list-readability-small-kernel-policy-review.json.",
+    "largest_located_compiler_peak_kib": 12467520,
+    "memory_estimate_record": "verification/logs/proof-vm-ram-estimate-20261203.json"
   },
-  "local_continuation_updated_utc": "2026-12-03T14:48:05.180120+00:00",
-  "local_pending_checkpoint": "verification/logs/x64-typed-list-local-checkpoint.json",
-  "local_pending_checkpoint_sha256": "9acf7592d8be72767ef24f4b82b55e504723691d46d03a50ee7375dfc7ee6b1c",
+  "local_continuation_updated_utc": "2026-12-03T15:22:30.407819+00:00",
+  "local_pending_checkpoint": "verification/logs/x64-typed-arena-local-checkpoint.json",
+  "local_pending_checkpoint_sha256": "5694e726c24c1f9b9c4849c1d2eb411b285bf859013ad2145673be0660f60163",
   "local_memory_estimate": "verification/logs/proof-vm-ram-estimate-20261203.json",
-  "latest_source_kernel_review": "verification/logs/x64-typed-list-root-endpoint-review.json",
+  "latest_source_kernel_review": "verification/logs/x64-typed-arena-root-endpoint-review.json",
   "local_resume_steps": [
-    "Continue in the existing local complete-upstream-port branch; inspect git status and the latest local checkpoint before edits.",
-    "Reuse only the exact accepted source/object/runtime identities from verification/x64/checker-typed-list-checkpoint.json and its root endpoint review.",
-    "Next compose actual str_ls1 execution with typed checked interning and its derived semantic hasParam result, then connect the real abstract derOfView/LStore/AState and every semantic CoreS/CoreRef field.",
-    "Preserve the full goal: allocating guards, complete installation/fuel/bounds, HOL/Main/foundation correspondence, actual compiler/ABI/ISA endpoint, and final recursive audits remain required.",
-    "Keep one proof/compiler job at a time under reviewed resource guards. No cloud provisioning or push has been requested for this local continuation."
+    "Continue locally on complete-upstream-port; inspect git status and the current local checkpoint.",
+    "Reuse only the exact accepted5597 source/object/runtime identities from verification/x64/checker-typed-arena-checkpoint.json and its root endpoint review.",
+    "Freeze/check the two typed-level projection/flag drafts and compose their derived flag with the actual singleton AState operation.",
+    "Complete concrete nested name/level denotation and all CoreS/CoreRef fields, allocating guards, final installed declaration/fold and sufficient fuel/bounds.",
+    "Retain the full HOL/Main/foundation and actual compiler/ABI/ISA endpoint goals and final recursive audits.",
+    "Keep one proof/compiler job at a time under the existing guards. No VM provisioned or push requested in this local continuation."
   ]
 }
