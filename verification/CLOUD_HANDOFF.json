@@ -20,14 +20,15 @@
   "pending_work": [
     {
       "scope": "Six CI-denotation modules",
-      "state": "All six compiled locally; independent kernel never launched. Prepared audit hit memory admission guard. Do not claim accepted.",
+      "state": "All six compiled locally. Included as fresh targets in the eight-module independent kernel check; still unaccepted pending that result.",
       "plan": "verification/logs/x64-install-ci-denotation-native-audit-proposal.json",
       "attempts": "verification/logs/x64-install-ci-denotation-native-firstcheck-attempts.json",
-      "runtime_stop": "verification/logs/x64-install-ci-denotation-root-audit-prelaunch-stop.json"
+      "runtime_stop": "verification/logs/x64-install-ci-denotation-root-audit-prelaunch-stop.json",
+      "next_plan": "verification/logs/x64-install-declaration-native-audit-proposal.json"
     },
     {
       "scope": "AguaLErecCiDeclarationMeaning",
-      "state": "Unfinished draft. Three ordinary compiler failures. Last error at HasValue proof line109; theorem statements have not been accepted.",
+      "state": "Compiler passed at attempt05 with closed global context. Earlier proof failures preserved. Independent kernel checking pending with seven related fresh modules.",
       "source": "rocq/AguaLErecCiDeclarationMeaning.v",
       "plan": "verification/logs/x64-install-ci-declaration-firstcheck-plan.json",
       "attempt_files": {
@@ -44,11 +45,26 @@
         "verification/logs/x64-install-ci-declaration-attempts/prelaunch-observations/AguaLErecCiDeclarationMeaning-sample002.json": "44762ce792337dd40e1f850d54107f167d1c506da10755463696500e95fb7bca",
         "verification/logs/x64-install-ci-declaration-attempts/prelaunch-observations/AguaLErecCiDeclarationMeaning-sample003.json": "0c75e42d5e0a5d8bd031b5727696bdb511cc7ab3f2b982b8d1dfae4af7a3b081",
         "verification/logs/x64-install-ci-declaration-attempts/original/AguaLErecCiDeclarationMeaning.v": "5bad29d6bba834e4ab99db2501ab58f32a65d9e747f578bca225b3cbb26b69fc"
-      }
+      },
+      "current_attempts": "verification/logs/x64-install-declaration-native-firstcheck-attempts.json"
     },
     {
       "scope": "Other unregistered source drafts",
       "state": "Included to preserve work; use verification/RESULTS.json and checkpoint records to distinguish accepted targets. Presence in this snapshot is not proof acceptance."
+    },
+    {
+      "scope": "Branch-derived ordinary declaration decoding",
+      "state": "Both modules compiled locally with closed global contexts; independent kernel acceptance pending. The actual loaded installer branch now derives the ordinary CI selection.",
+      "source_files": [
+        "rocq/AguaLErecCiDeclarationMeaning.v",
+        "rocq/AguaLInstallDeclarationMeaning.v"
+      ],
+      "next_check": "python3 verification/x64/verify_checker_install_declaration_native.py --audit",
+      "guard_status": "Reviewed small-compiler reserve is 1 GiB with unchanged 512 MiB process cap, 45-second deadline, 20-percent host floor, and 50ms monitoring. Independent-kernel guards unchanged: 1.2 GiB process cap plus 2 GiB actual-free reserve.",
+      "endpoint_limit": "CI output heap only; later allocating guards, push and final environment interpretation remain open.",
+      "memory_review": "verification/logs/x64-install-declaration-small-compiler-memory-review-v3.json",
+      "attempts": "verification/logs/x64-install-declaration-native-firstcheck-attempts.json",
+      "preaudit_review": "verification/logs/x64-install-declaration-root-preaudit-review.json"
     }
   ],
   "remaining_main_work": [
@@ -87,8 +103,27 @@
     "Use verification/cloud/workspace.py to inspect requirements and optionally clone the exact upstream pins.",
     "Install the recorded Rocq/OCaml and HOL Light toolchains on the new host; verify versions and source pins before proof reuse.",
     "Set up serial, bounded Linux proof runners with host memory monitoring. Preserve all actual failures and exits.",
-    "Independently kernel-check the six pending CI-denotation targets with their accepted dependencies, then finish the declaration draft.",
+    "Independently kernel-check all eight compiler-passed CI/declaration targets against their accepted dependencies; use the eight-target proposal and original kernel resource guards.",
     "Continue every remaining fidelity obligation. Existing verify_all.sh covers configured replay only; it is not the full end-to-end completion test."
   ],
-  "publication_note": "The snapshot preserves source and evidence, including failed and uncompiled drafts. full_port_complete remains false."
+  "publication_note": "The snapshot preserves source and evidence, including failed and uncompiled drafts. full_port_complete remains false.",
+  "execution_decision": {
+    "recorded_utc": "2026-12-03T11:52:42.128867+00:00",
+    "user_direction": "Keep working locally for now. VM RAM sizing requested for information only.",
+    "cloud_provisioning_authorized": false,
+    "active_execution_host": "local Mac",
+    "sizing_estimate_gib": {
+      "serial_likely_workable": 32,
+      "recommended_headroom": 64,
+      "parallel_jobs_headroom": 128
+    },
+    "sizing_not_established_minimum": true,
+    "recent_main_compiler_peak_kib": 9543264,
+    "recent_main_kernel_peak_kib": 3097392,
+    "complete_replay_peak": "Not yet measured.",
+    "small_compiler_policy": "Reduced reserve scoped to the two small declaration modules; observed successful peaks 307568 and 364416 KiB. One intervening resource stop was preserved; no kernel limit change."
+  },
+  "local_continuation_updated_utc": "2026-12-03T12:09:00.504622+00:00",
+  "local_pending_checkpoint": "verification/logs/x64-install-declaration-root-local-checkpoint.json",
+  "local_pending_checkpoint_sha256": "135aff57e08f6dfda506f2703e785bc2e517724b80f63c52d9a90db8e9055c5b"
 }

@@ -106,7 +106,9 @@ Proof.
  all:destruct Declaration as(cv0 & value0 & Constant & Form & Body).
  all:inversion Form;subst.
  - assert(HasValue:declHasValue(nth 0(declarationRow(heap s)index)(W 0))=true).
-   { cbn[declarationRow seq map nth];rewrite <-H;reflexivity. }
+   { change(declHasValue(readWord(heap s)(tier0 67)
+       (AguaLFrontDeclPushGeometry.AguaLFrontDeclPushGeometry.declField index 0))=true).
+     rewrite <-H;reflexivity. }
    pose proof(Body HasValue)as Value;rewrite row_words in Value;cbn[nth]in Value.
    destruct(value_fields names levels lists graph p fuel name allocName copyName index(W 1)
     s values final cv value Small Names Lists Expressions Constant Value Lookup AllocLookup CopyLookup Run)
