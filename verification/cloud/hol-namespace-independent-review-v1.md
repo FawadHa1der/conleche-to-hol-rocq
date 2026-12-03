@@ -1,0 +1,9 @@
+# Independent HOL source and namespace metadata review
+
+Approved the two manifest generators and their recorded outputs as source/namespace metadata only. Exact reviewed hashes are in `evidence/hol-independent-review/namespace-review-v1.json`. Both generators independently reproduced their existing JSON values in fresh temporary outputs; no compiler or HOL process ran.
+
+All fourteen historical input pins in the project manifest match the exact task starting commit. The historical 446 registry partitions without overlap or omission into 342 project mathematical units, 55 toolchain/core units, and 49 lifecycle/audit units. The pending stage2 project set contains 31 additional mathematical units. All 1,147 source references across the two manifests matched their recorded hashes, and the recorded runtime dependencies are accounted for within the declared historical sets.
+
+The pinned historical verify.sh and build_foundation.sh reconstruct the exact 774-unit compile-support order. Reviewed the actual shell command structure and independently expanded every recorded cumulative -open scope; all 774 scope hashes match. This set includes 320 historical baseline project units and 27 pending stage2 units, leaving 22 baseline and 4 stage2 source namespaces still to review.
+
+The boundary is explicit and appropriate: interface compilation is not theorem initialization, the 49 historical Mac lifecycle/audit units need a reviewed Linux correspondence, and no extra support object is authorized for runtime linking by these manifests. Historical required-initializer metadata does not establish a complete fresh compiler dependency graph. Actual export/state/kernel replay remains required before registry 446 correspondence or prospective stage2 acceptance. Source availability and namespace recovery do not advance accepted proof counts or full-port status.
