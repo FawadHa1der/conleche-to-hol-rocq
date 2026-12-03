@@ -1,0 +1,113 @@
+{
+  "status": "Explicit structural equality-chain proposal; no compiler retry launched",
+  "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLDlpCopyWords.v",
+  "before_sha256": "bc911a95c6176602da145d3a21e62c697bd1f4708be7ada909fb84040e954399",
+  "after_sha256": "4c2aa6be21016bba778fad21acbd09356d9215d6f2851e2fce5da0d052f7cd96",
+  "old_text": "   pose proof(IH _ _ _ _ _ Copy)as Tail;rewrite Tail,source_frame,(decrement amount Empty).\n   idtac \"DLP_WORDS model_words final conversion\".\n   remember (Z.to_nat(U(sub amount(W 1)))) as remaining eqn:Remaining.\n   cbn[sourceWords writeWords].\n   idtac \"DLP_WORDS model_words reduced count\".\n   Time reflexivity.\n   Show.",
+  "new_text": "   pose proof(IH _ _ _ _ _ Copy)as Tail.\n   assert(Layer:forall(memory:mem)(dst src:word)(count:nat),\n    writeWords memory dst(sourceWords memory src(Datatypes.S count))=\n    writeWords(set64 memory(tier0 136)dst(mask32(readWord memory(tier0 68)src)))\n     (add dst(W 1))(sourceWords memory(add src(W 1))count)).\n   { intros memory dst src count;reflexivity. }\n   pose proof(source_frame(Z.to_nat(U(sub amount(W 1))))m destination\n    (mask32(readWord m(tier0 68)source))(add source(W 1)))as SourceFrame.\n   pose proof(f_equal\n    (writeWords(set64 m(tier0 136)destination(mask32(readWord m(tier0 68)source)))\n     (add destination(W 1)))SourceFrame)as Framed.\n   pose proof(f_equal(fun count=>writeWords m destination(sourceWords m source count))\n    (decrement amount Empty))as CountStep.\n   idtac \"DLP_WORDS model_words explicit equality chain\".\n   exact(eq_trans Tail(eq_trans Framed(eq_sym(eq_trans CountStep\n    (Layer m destination source(Z.to_nat(U(sub amount(W 1))))))))).",
+  "diff": "/tmp/x64-erec-callees-dlp-words-equality-chain.diff",
+  "diff_sha256": "b90e709cf7c0c3fae1dae2be0c14ff13dcf2e8f1f1c383a4ebd64d0778e4b8c5",
+  "proof_structure": "A one-layer equation is proved for arbitrary memory/destination/source/count. Instantiate source_frame and lift it through the fixed writeWords function; lift decrement through the original sourceWords/writeWords function; compose Tail, Framed and the reversed count-plus-layer equation explicitly. No broad rewrite or symbolic word-count normalization.",
+  "outside_proof_qed_bytes_identical": true,
+  "preserved_failed_artifacts": {
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-erec-callees-firstchecks/AguaLDlpCopyWords-attempt01.v": "cf7760500ecc63afbecbe69d63adcef700885f68dfe37621a49d0ca955804969",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-erec-callees-firstchecks/AguaLDlpCopyWords-attempt01.log": "5312b93c2319c58e92e61e4f2e6da069b3f8e1f0863fa1d62479256eb2ee346d",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-erec-callees-firstchecks/AguaLDlpCopyWords-attempt01.json": "51262813cff7a44813684a41730ede2aa6ee84ffff95fcf1616a299d832794b7",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-erec-callees-firstchecks/AguaLDlpCopyWords-attempt02.v": "63004c177169e0bf3088ae271676a5d6285257139872e3054b774a73d8a66f34",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-erec-callees-firstchecks/AguaLDlpCopyWords-attempt02.log": "843f2c6d6634c21d1806db960b72e55a8d046e63321162b9c0f58d700b2f48e1",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-erec-callees-firstchecks/AguaLDlpCopyWords-attempt02.json": "52e1f36ed55038d1d6d7b36213ead2578e87f76bdedc78a2bf6dac67ebd7b823",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-erec-callees-firstchecks/AguaLDlpCopyWords-attempt03.v": "a528fb0be959d5d6a6efe5cdfc81c4dad3e700eb617d56f46a54e3ef01e6a244",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-erec-callees-firstchecks/AguaLDlpCopyWords-attempt03.log": "80d63a14454ac2b0d8cab45c7c27246c738b2c3281d253852a0729a0a2a10efc",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-erec-callees-firstchecks/AguaLDlpCopyWords-attempt03.json": "39c352778a048fba6c6ac7a959bcb2c9841d98a4a79d9d8314ccc6d88d52c0b7",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-erec-callees-firstchecks/AguaLDlpCopyWords-attempt04.v": "58bcaf3b50a787671902f40df59f1e70e6b8a7764146d9f311f393781a4c1fc6",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-erec-callees-firstchecks/AguaLDlpCopyWords-attempt04.log": "f390738fd1362e42d3c39ba573598183b370ed0e1ff26a8bc715ce07ccf5206d",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-erec-callees-firstchecks/AguaLDlpCopyWords-attempt04.json": "bb2e170a86b63ee3d8e3ddeadc6ace016dbac63f5bc9ba9c58d16593a42c5ce7",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-erec-callees-firstchecks/AguaLDlpCopyWords-attempt05.v": "bc911a95c6176602da145d3a21e62c697bd1f4708be7ada909fb84040e954399",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-erec-callees-firstchecks/AguaLDlpCopyWords-attempt05.log": "d03f2073b4bdee52aa5d245ed7bf8459be4fc6740b660c5265ac5d5564ddb1c1",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-erec-callees-firstchecks/AguaLDlpCopyWords-attempt05.json": "dca960acb411f173dd7568605160ef124c29cf1f8bafe1e596051cb11bb95513"
+  },
+  "successful_pairs": {
+    "AguaLErecAllocMeaning": {
+      "receipt": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-erec-callees-firstchecks/AguaLErecAllocMeaning-attempt01.json",
+      "receipt_sha256": "d2270c1ed74ec5b63ded47ad519c0b3d4f99ac4d7dfc5fb41c1df744e5e94abd",
+      "pair": {
+        "source_sha256": "65cf6081fa4f660eeec4b241d76e286c68c8573ac8e65c599a85a03f935d776a",
+        "object_sha256": "9a72ff171ac03ad615f915763bd1a870b3e7aaca656286a1333df9ab52668c61"
+      }
+    },
+    "AguaLErecAlloc": {
+      "receipt": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-erec-callees-firstchecks/AguaLErecAlloc-attempt01.json",
+      "receipt_sha256": "0b8fa28436e26da6865173530f690c2984236672b93c486136d408cf58a6c09a",
+      "pair": {
+        "source_sha256": "1a93274b01bb993595c9afaf35d57cb69d2fe1b02632626a1364cec4ec679dd8",
+        "object_sha256": "142a07a4d1398f4aa4cce2d2bcf960d772d7d849844e8a53f83af0ee0ee3a75d"
+      }
+    },
+    "AguaCheckerErecAlloc": {
+      "receipt": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-erec-callees-firstchecks/AguaCheckerErecAlloc-attempt01.json",
+      "receipt_sha256": "f19aa137d149847e4d1fdd8e8ecbb2922eb8ccd709827516dc37efa48d4550c3",
+      "pair": {
+        "source_sha256": "3269cbc7926246a8bba3c736ada6fde11450ed31e0a5dee167db8191f551242f",
+        "object_sha256": "b021ded66af0b782d8f34b95d2845ddad5a7c089ea699b8df08c8dd2269d6319"
+      }
+    },
+    "AguaLDlpCopy": {
+      "receipt": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-erec-callees-firstchecks/AguaLDlpCopy-attempt01.json",
+      "receipt_sha256": "4158b1d03538d62d9fba0364b2c490a243515eaece1ae38b2372e8938de306d8",
+      "pair": {
+        "source_sha256": "7e4de978a753eab411223c6bbef07d761f43a4281c9c25555391383bb742ce8c",
+        "object_sha256": "e47c671e2d8dd903527df90bc112832cb86eb3620bec034676e1716ac341eb35"
+      }
+    }
+  },
+  "unchanged_sources": {
+    "AguaLErecAlloc": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLErecAlloc.v",
+      "sha256": "1a93274b01bb993595c9afaf35d57cb69d2fe1b02632626a1364cec4ec679dd8"
+    },
+    "AguaLErecAllocMeaning": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLErecAllocMeaning.v",
+      "sha256": "65cf6081fa4f660eeec4b241d76e286c68c8573ac8e65c599a85a03f935d776a"
+    },
+    "AguaCheckerErecAlloc": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-erec-callees-generated/AguaCheckerErecAlloc.v",
+      "sha256": "3269cbc7926246a8bba3c736ada6fde11450ed31e0a5dee167db8191f551242f"
+    },
+    "AguaLDlpCopy": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLDlpCopy.v",
+      "sha256": "7e4de978a753eab411223c6bbef07d761f43a4281c9c25555391383bb742ce8c"
+    },
+    "AguaCheckerDlpCopy": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-erec-callees-generated/AguaCheckerDlpCopy.v",
+      "sha256": "1b776514a7d8a42b5c7976a59f49eecf28adcd531f13fd7f222284ba16c11319"
+    },
+    "AguaLErecWritePrefix": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLErecWritePrefix.v",
+      "sha256": "c87870193fbe198661161ddba2017c65ae2df2497eb94530b45cf0b267743e10"
+    },
+    "AguaLErecAllocCopy": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLErecAllocCopy.v",
+      "sha256": "40fbf20811489f8121b9e8f154a9e4fa88607cfacdbe34a98c96905b5e83cc2e"
+    }
+  },
+  "helper": "/tmp/x64-erec-callees-native-firstcheck.py",
+  "helper_sha256": "450f4a55a65ff335612ece8f7bf3a8a6d698d3ab6a4a44ad8d1e495f44a1e655",
+  "original_proposal": "/tmp/x64-erec-callees-native-firstcheck-proposal.json",
+  "original_proposal_sha256": "ea294b8fd669d085456b84313a6f3dccdbf4aeb66aaedbb888690273ad57bfa2",
+  "resource_guards": {
+    "seconds": 45,
+    "rss_kib": 1258291,
+    "host_actually_free_kib": 2097152,
+    "host_memory_free_percentage": 20,
+    "sampling_seconds": 0.05
+  },
+  "prelaunch_actual_free_kib": 3355443,
+  "command": [
+    "python3",
+    "/tmp/x64-erec-callees-native-firstcheck.py",
+    "--compile",
+    "AguaLDlpCopyWords"
+  ],
+  "remaining_three_held": true,
+  "full_port_complete": false
+}

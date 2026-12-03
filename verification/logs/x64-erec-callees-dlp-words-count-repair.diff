@@ -1,0 +1,12 @@
+--- preserved diagnostic attempt02
++++ local-count reduction repair
+@@ -54,6 +54,9 @@
+  - idtac "DLP_WORDS model_words nonempty".
+    pose proof(IH _ _ _ _ _ Copy)as Tail;rewrite Tail,source_frame,(decrement amount Empty).
+    idtac "DLP_WORDS model_words final conversion".
++   remember (Z.to_nat(U(sub amount(W 1)))) as remaining eqn:Remaining.
++   cbn[sourceWords writeWords].
++   idtac "DLP_WORDS model_words reduced count".
+    reflexivity.
+ Qed.
+ Theorem execution_words p fuel name s destination source amount values final:

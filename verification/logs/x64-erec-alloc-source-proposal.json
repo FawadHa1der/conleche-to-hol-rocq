@@ -1,0 +1,79 @@
+{
+  "status": "Three-source allocator draft; no compiler or kernel has been launched",
+  "modules_in_dependency_order": [
+    "AguaLErecAlloc",
+    "AguaLErecAllocMeaning",
+    "AguaCheckerErecAlloc"
+  ],
+  "manual_modules": [
+    "AguaLErecAlloc",
+    "AguaLErecAllocMeaning"
+  ],
+  "generated_modules": [
+    "AguaCheckerErecAlloc"
+  ],
+  "sources": {
+    "AguaLErecAlloc": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLErecAlloc.v",
+    "AguaLErecAllocMeaning": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLErecAllocMeaning.v",
+    "AguaCheckerErecAlloc": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-erec-alloc-generated/AguaCheckerErecAlloc.v"
+  },
+  "source_hashes": {
+    "AguaLErecAlloc": "1a93274b01bb993595c9afaf35d57cb69d2fe1b02632626a1364cec4ec679dd8",
+    "AguaLErecAllocMeaning": "65cf6081fa4f660eeec4b241d76e286c68c8573ac8e65c599a85a03f935d776a",
+    "AguaCheckerErecAlloc": "3269cbc7926246a8bba3c736ada6fde11450ed31e0a5dee167db8191f551242f"
+  },
+  "snapshot": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-erec-alloc-proposed-sources",
+  "generated_directory": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-erec-alloc-generated",
+  "generator": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/x64/erec_alloc_checker.py",
+  "generator_sha256": "57d23dd2eebf0275ac2c3cf02989e7d2372d7c7b23728a66dd492f550b7e16a9",
+  "generated_source_reproduced": true,
+  "direct_imports": {
+    "AguaLErecAlloc": [
+      "X64Words",
+      "X64CompilerBin",
+      "AguaL"
+    ],
+    "AguaLErecAllocMeaning": [
+      "X64Words",
+      "AguaL",
+      "AguaLArenaMemory",
+      "AguaLArenaWriteRecordValue",
+      "AguaLFrontIdGet",
+      "AguaLErecAlloc"
+    ],
+    "AguaCheckerErecAlloc": [
+      "X64Words",
+      "AguaL",
+      "AguaLErecAlloc",
+      "AguaLErecAllocMeaning",
+      "AguaCheckerSourceProgram",
+      "AguaCheckerSourcePart014"
+    ]
+  },
+  "additional_imports": 0,
+  "prior_checkpoint": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/x64/checker-install-selection-checkpoint.json",
+  "prior_checkpoint_sha256": "941c54611326c7fb3a3d2146a92e18106be0786ebc872d4f0658130cd7a709d6",
+  "prior_saved_commit": "7a9fdf2364c50b4df590aaed2817669002ce6179",
+  "pinned_program": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/con-agua-hol-light/artifact/staged/checker.prog",
+    "sha256": "80d245634197fc34ed64228ed34f90619e3df50cd3133399542fff8a8a80c789",
+    "function_index": 472,
+    "function": "erec_alloc"
+  },
+  "upstream": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Arena/IndIface.lean",
+    "sha256": "4389bb718eb16978536f2044f0203cabbce469bfb3b5018b0a156b58673c65f1",
+    "source_lines": [
+      371,
+      379
+    ]
+  },
+  "scope": "Actual successful erec_alloc derives both capacity inequalities, the bounded CTL[129] store, returned base, unwrapped next top, untouched EREC pool, and every word outside the header. Pool length below2^64 remains explicit. No supplied callee-correctness callback.",
+  "open_boundaries": [
+    "Derive PoolSmall from actual enclosing initialized stage.",
+    "Connect this checked allocator to dlp_copy, erec_ci and erec_vg actual executions.",
+    "Concrete header/value guards and env_push pending installation state.",
+    "Whole source checker, compiler/ISA/native artifact correspondence and final recursive audit."
+  ],
+  "full_port_complete": false
+}

@@ -1,0 +1,52 @@
+--- preserved DlpCopyWords attempt01
++++ diagnostic-only DlpCopyWords
+@@ -21,30 +21,39 @@
+ Lemma source_frame count m destination value source:
+  sourceWords(set64 m(tier0 136)destination value)source count=sourceWords m source count.
+ Proof.
++ idtac "DLP_WORDS source_frame start".
+  revert source;induction count as[|count IH];intro source;[reflexivity|].
++ idtac "DLP_WORDS source_frame reduction".
+  cbn[sourceWords];rewrite read_word_set64_other by discriminate;rewrite IH;reflexivity.
+ Qed.
+ Lemma decrement amount:X64Words.eqb amount(W 0)=false->
+  Z.to_nat(U amount)=Datatypes.S(Z.to_nat(U(sub amount(W 1)))).
+ Proof.
++ idtac "DLP_WORDS decrement start".
+  intro Nonzero;apply eqb_false in Nonzero.
+  assert(Positive:0<U amount).
+  { pose proof(U_range amount);assert(U amount<>0).
+    { intro Zero;apply Nonzero;apply U_injective;rewrite Zero;reflexivity. }
+    lia. }
++ idtac "DLP_WORDS decrement positivity complete".
+  assert(Value:U(sub amount(W 1))=U amount-1).
+  { rewrite sub_unsigned;change((U amount-1)mod wordModulus=U amount-1).
+    apply Z.mod_small;pose proof(U_range amount);lia. }
++ idtac "DLP_WORDS decrement conversion".
+  rewrite Value,<-Z2Nat.inj_succ by lia;f_equal;lia.
+ Qed.
+ Theorem model_words fuel m destination source amount after:
+  copyMemory fuel m destination source amount=Some after->
+  after=writeWords m destination(sourceWords m source(Z.to_nat(U amount))).
+ Proof.
++ idtac "DLP_WORDS model_words start".
+  revert m destination source amount after;induction fuel as[|fuel IH];intros m destination source amount after Copy;[discriminate|].
+  cbn[copyMemory]in Copy;destruct(X64Words.eqb amount(W 0))eqn:Empty.
+- - apply eqb_spec in Empty;subst amount;injection Copy as Final;subst after;reflexivity.
+- - pose proof(IH _ _ _ _ _ Copy)as Tail;rewrite Tail,source_frame,(decrement amount Empty).
++ - idtac "DLP_WORDS model_words empty".
++   apply eqb_spec in Empty;subst amount;injection Copy as Final;subst after;reflexivity.
++ - idtac "DLP_WORDS model_words nonempty".
++   pose proof(IH _ _ _ _ _ Copy)as Tail;rewrite Tail,source_frame,(decrement amount Empty).
++   idtac "DLP_WORDS model_words final conversion".
+    reflexivity.
+ Qed.
+ Theorem execution_words p fuel name s destination source amount values final:
+@@ -53,6 +62,7 @@
+  values=[W 0]/\locals final=locals s/\
+  heap final=writeWords(heap s)destination(sourceWords(heap s)source(Z.to_nat(U amount))).
+ Proof.
++ idtac "DLP_WORDS execution_words start".
+  intros Lookup Run;destruct(AguaLDlpCopy.execution p fuel name s destination source amount values final Lookup Run)
+  as[Values[Locals Copy]].
+  split;[exact Values|split;[exact Locals|eapply model_words;exact Copy]].

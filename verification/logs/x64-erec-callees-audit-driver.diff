@@ -1,0 +1,272 @@
+--- accepted5506
++++ proposed5514
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Audit eight installation dispatch proofs with four disjoint object stores.
++"""Audit eight allocator/copy proofs with five disjoint object stores.
+ Only --audit launches the independent kernel. There are no Docker actions.
+ """
+ import argparse, hashlib, json, os, platform, re, shutil, subprocess, time
+@@ -7,18 +7,19 @@
+ ROOT = Path(__file__).resolve().parents[2]
+ SCRIPTS = ROOT / 'verification/x64'
+ NATIVE = ROOT.parent / '.proof-native'
+-OBJECTS = NATIVE / 'x64-install-selected-calls5506'
+-WORK = NATIVE / 'x64-install-selected-calls-work'
++OBJECTS = NATIVE / 'x64-erec-callees5514'
++WORK = NATIVE / 'x64-erec-callees-work'
+ PRIOR_OBJECTS = NATIVE / 'x64-install-pins5377'
+ IMPORT_OBJECTS = NATIVE / 'x64-install-selection-main4418-imports'
+ SELECTION_OBJECTS = NATIVE / 'x64-install-selection5498'
+-PRIOR = SCRIPTS / 'checker-install-selection-checkpoint.json'
+-GENERATED = SCRIPTS / 'generated/install-selected-calls'
+-INPUTS = ROOT / 'verification/logs/x64-install-selected-calls-audit-input-map.json'
++DISPATCH_OBJECTS = NATIVE / 'x64-install-selected-calls5506'
++PRIOR = SCRIPTS / 'checker-install-selected-calls-checkpoint.json'
++GENERATED = SCRIPTS / 'generated/erec-callees'
++INPUTS = ROOT / 'verification/logs/x64-erec-callees-audit-input-map.json'
+ PROVENANCE = ROOT / 'verification/logs/rocq-native-toolchain-checkpoint.json'
+-PROPOSAL = ROOT / 'verification/logs/x64-install-selected-calls-native-audit-proposal.json'
+-ATTEMPTS = ROOT / 'verification/logs/x64-install-selected-calls-native-firstcheck-attempts.json'
+-TARGETS = ['AguaLInstallStepGoCode', 'AguaLInstallActions', 'AguaLInstallResultShape', 'AguaLInstallStepGoEntry', 'AguaCheckerInstallStepGoEntry', 'AguaLInstallSelectedCall', 'AguaLCheckerInstallDispatchEntryMeaning', 'AguaLCheckerInstallSelectedCalls']
++PROPOSAL = ROOT / 'verification/logs/x64-erec-callees-native-audit-proposal.json'
++ATTEMPTS = ROOT / 'verification/logs/x64-erec-callees-native-firstcheck-attempts.json'
++TARGETS = ['AguaLErecAlloc', 'AguaLErecAllocMeaning', 'AguaCheckerErecAlloc', 'AguaLDlpCopy', 'AguaLDlpCopyWords', 'AguaCheckerDlpCopy', 'AguaLErecWritePrefix', 'AguaLErecAllocCopy']
+ CATEGORIES = ['Axioms:', 'Constants/Inductives relying on type-in-type:',
+               'Constants/Inductives relying on unsafe (co)fixpoints:',
+               'Inductives whose positivity is assumed:']
+@@ -70,17 +71,17 @@
+         assert digest(ROOT / path) == expected, path
+ 
+ def prior_stores():
+-    assert digest(PRIOR) == '941c54611326c7fb3a3d2146a92e18106be0786ebc872d4f0658130cd7a709d6'
++    assert digest(PRIOR) == '3eea6cf79828f198f6fd676ce8e156d7c12e3092b9b2437c25554cdd060c13fe'
+     prior = json.loads(PRIOR.read_text())
+     assert not prior['audit_pending'] and prior['audit']['exit_code'] == 0
+     assert prior['audit']['all_four_assumption_categories_empty']
+     assert prior['audit']['resource_stop'] is None and prior['audit']['monitor_error'] is None
+     previous = {**prior['dependencies'], **prior['targets']}
+-    assert len(previous) == 5498 and len(prior['canonical_object_stores']) == 3
+-    expected_roots = [str(PRIOR_OBJECTS), str(IMPORT_OBJECTS), str(SELECTION_OBJECTS)]
++    assert len(previous) == 5506 and len(prior['canonical_object_stores']) == 4
++    expected_roots = [str(PRIOR_OBJECTS), str(IMPORT_OBJECTS), str(SELECTION_OBJECTS), str(DISPATCH_OBJECTS)]
+     assert prior['native_checked_object_roots'] == expected_roots
+     seen = set()
+-    for store, directory, count in zip(prior['canonical_object_stores'], expected_roots, [5377,120,1]):
++    for store, directory, count in zip(prior['canonical_object_stores'], expected_roots, [5377,120,1,8]):
+         assert store['directory'] == directory and len(store['pairs']) == count
+         assert not seen.intersection(store['pairs'])
+         seen.update(store['pairs'])
+@@ -95,50 +96,56 @@
+ 
+ def evidence():
+     archive = json.loads(ATTEMPTS.read_text())
+-    assert digest(ATTEMPTS) == 'e36354e169416ed125525e37a2fa0dd4a86eec3e88aa434ccb507b72d5876acf'
+-    assert (archive['attempt_count'], archive['successful_target_count'], archive['ordinary_failures']) == (15,8,7)
+-    assert (archive['resource_or_monitor_stops'], archive['raw_sample_count'], archive['no_launch_samples']) == (0,15,0)
++    assert digest(ATTEMPTS) == '7a3f5f548e4d54dc550f3860b672ddc788eecafa62ee9b3fe0099464d641e66f'
++    assert (archive['attempt_count'],archive['successful_target_count'],archive['ordinary_failures']) == (13,8,1)
++    assert (archive['resource_or_monitor_stops'],archive['raw_sample_count'],archive['no_launch_samples']) == (4,13,0)
+     assert archive['pending_targets'] == []
+-    for key in ['source_plan', 'driver', 'original_proposal']:
+-        raw = archive[key]
+-        assert hashlib.sha256(raw['raw_text'].encode()).hexdigest() == raw['sha256']
+-    assert archive['driver']['sha256'] == digest(SCRIPTS / 'compile_install_selected_calls_native.py') == '08c85beaa655986e7ac385709e58245aef05d7f14510bbfcebc2082728740068'
+-    original_limits = {'seconds':45, 'rss_kib':1258291, 'host_actually_free_kib':2097152,
+-                       'host_memory_free_percentage':20, 'sampling_seconds':0.05}
++    for key in ['source_plan','driver','original_proposal']:
++        raw=archive[key];assert hashlib.sha256(raw['raw_text'].encode()).hexdigest()==raw['sha256']
++    assert archive['driver']['sha256']==digest(SCRIPTS/'compile_erec_callees_native.py')=='450f4a55a65ff335612ece8f7bf3a8a6d698d3ab6a4a44ad8d1e495f44a1e655'
++    original=json.loads(archive['original_proposal']['raw_text'])
++    assert original['prior_pairs']==5498 and original['additional_imports']==0
++    limits={'seconds':45,'rss_kib':1258291,'host_actually_free_kib':2097152,'host_memory_free_percentage':20,'sampling_seconds':0.05}
+     targets, successful, records, samples = {}, [], [], []
++    stops, intentional = 0, 0
+     for attempt in archive['attempts']:
+         for key in ['receipt','source','log']:
+-            raw = attempt[key]
+-            assert hashlib.sha256(raw['raw_text'].encode()).hexdigest() == raw['sha256']
+-        r = json.loads(attempt['receipt']['raw_text'])
+-        assert attempt['module'] == r['module'] and r['module'] in TARGETS
+-        assert attempt['source']['sha256'] == r['source_sha256']
+-        assert attempt['log']['sha256'] == r['log_sha256']
+-        assert r['guards'] == original_limits and r['resource_stop'] is None and r['monitor_error'] is None
+-        assert r['environment']['OCAMLRUNPARAM'] == 'o=20'
++            raw=attempt[key];assert hashlib.sha256(raw['raw_text'].encode()).hexdigest()==raw['sha256']
++        r=json.loads(attempt['receipt']['raw_text'])
++        assert attempt['module']==r['module'] and r['module'] in TARGETS
++        assert attempt['source']['sha256']==r['source_sha256'] and attempt['log']['sha256']==r['log_sha256']
++        assert r['guards']==limits and r['monitor_error'] is None
++        assert r['environment']==original['environment']
+         records.append((r['module'],r['source_sha256']))
+-        if r['exit_code'] == 0:
++        if r['resource_stop'] is not None:
++            assert r['module']=='AguaLDlpCopyWords' and r['exit_code']==-15 and 45<=r['seconds']<46
++            assert r['peak_rss_kib']<=limits['rss_kib'] and r['minimum_host_actually_free_kib']>=limits['host_actually_free_kib']
++            assert r['minimum_host_memory_free_percentage']>=20
++            stops+=1
++        elif r['exit_code']!=0:
++            assert r['module']=='AguaLDlpCopyWords' and r['exit_code']==1
++            assert 'DLP_WORDS intended residual-goal diagnostic stop' in attempt['log']['raw_text']
++            intentional+=1
++        else:
+             assert r['module'] not in targets
+-            targets[r['module']] = {k:r[k] for k in ['source_sha256','object_sha256']}
+-            successful.append(r)
+-            assert archive['successful_targets'][r['module']]['receipt_sha256'] == attempt['receipt']['sha256']
+-            source = GENERATED / (r['module'] + '.v') if r['module'].startswith('AguaChecker') else ROOT / 'rocq' / (r['module'] + '.v')
+-            assert digest(source) == r['source_sha256']
+-    assert list(targets) == TARGETS and len(successful) == 8
+-    assert all(r['environment'] == successful[0]['environment'] and r['compiler_sha256'] == successful[0]['compiler_sha256'] for r in successful)
++            targets[r['module']]={k:r[k] for k in ['source_sha256','object_sha256']};successful.append(r)
++            assert archive['successful_targets'][r['module']]['receipt_sha256']==attempt['receipt']['sha256']
++            source=GENERATED/(r['module']+'.v') if r['module'].startswith('AguaChecker') else ROOT/'rocq'/(r['module']+'.v')
++            assert digest(source)==r['source_sha256']
++    assert (stops,intentional)==(4,1) and list(targets)==TARGETS
++    assert all(r['environment']==successful[0]['environment'] and r['compiler_sha256']==successful[0]['compiler_sha256'] for r in successful)
+     for raw in archive['observations']:
+-        assert hashlib.sha256(raw['raw_text'].encode()).hexdigest() == raw['sha256']
+-        observation = json.loads(raw['raw_text'])
+-        assert observation['captured_free_meets_floor'] and observation['captured_percentage_meets_floor']
+-        assert observation['helper_sha256'] == archive['driver']['sha256']
+-        assert observation['unchanged_limits'] == original_limits and observation['required_prelaunch_actually_free_kib'] == 3355443
+-        samples.append((observation['module'],observation['source_sha256']))
+-    assert sorted(records) == sorted(samples) and len(samples) == 15
++        assert hashlib.sha256(raw['raw_text'].encode()).hexdigest()==raw['sha256']
++        o=json.loads(raw['raw_text']);assert o['captured_free_meets_floor'] and o['captured_percentage_meets_floor']
++        assert o['helper_sha256']==archive['driver']['sha256'] and o['unchanged_limits']==limits and o['required_prelaunch_actually_free_kib']==3355443
++        samples.append((o['module'],o['source_sha256']))
++    assert sorted(records)==sorted(samples) and len(samples)==13
++    assert len(archive['helper_receipts'])==7
+     for raw in archive['helper_receipts']:
+-        assert hashlib.sha256(raw['raw_text'].encode()).hexdigest() == raw['sha256']
++        assert hashlib.sha256(raw['raw_text'].encode()).hexdigest()==raw['sha256']
+         assert json.loads(raw['raw_text'])['actual_wait_completed']
+-    check_pairs(WORK, targets)
+-    return archive, successful[0], targets
++    check_pairs(WORK,targets)
++    return archive,successful[0],targets
+ 
+ 
+ def prepare():
+@@ -148,9 +155,9 @@
+     assert not set(targets).intersection(previous)
+     assert successful['environment'] == prior['audit_environment']
+     files = {**prior['files'], **prior['supplemental_files']}
+-    assert digest(INPUTS) == 'a949fee97ef3eeaf9277b9d7612a4e1dedcd7ab96a171f26d4001c6aafed84b3'
++    assert digest(INPUTS) == 'fa28549b9f41a7f16ef32d2f0be705769d89efc8fdbfe0d21b9697066e33ba8f'
+     additions = json.loads(INPUTS.read_text())['files']
+-    assert len(additions) == 46
++    assert len(additions) == 44
+     for key, value in additions.items():
+         assert key not in files or files[key] == value
+         files[key] = value
+@@ -167,36 +174,36 @@
+             (OBJECTS / (name + ext)).chmod(0o444)
+     stores = prior['canonical_object_stores'] + [{'directory':str(OBJECTS), 'kind':'eight fresh firstchecked targets', 'pairs':targets}]
+     manifest = {
+-        'scope':'Eight fresh modules derive the actual original install_step_go reset/physical-load prefix and definition, theorem and opaque dispatch with exact flags, original pin_in calls and concrete check_decl/install_value invocation. SourceValueInstall guard Results remain concrete; guard success is not assumed or concluded. Initial declaration/name/pin representation and successful invocation premises remain explicit. Concrete callee semantics, live-record ownership and capacity, enclosing installation/checker fold, actual compiler/ABI/ISA/native artifact and final full recursive audit remain open.',
++        'scope':'Eight fresh modules connect actual original erec_alloc and recursive dlp_copy executions to bounded reservation, top update, ordered low32 DLP writes and preservation of EREC below the original top. No recursive callee-correctness callback is supplied. Successful actual invocation and PoolSmall remain explicit premises. Enclosing erec_ci/erec_vg must derive those invocations, sufficient fuel and initialized pool bounds/live-prefix ownership; global freshness is not proved by the local equations. Header checks, env_push, full installation/checker fold, actual compiler/ABI/ISA/native artifact and final full recursive audit remain open.',
+         'full_port_complete':False, 'audit_kind':'eight targets with exact audited dependency reuse; no new imports',
+-        'dependency_count':5498, 'dependencies':previous, 'prior_audited_pair_count':5498,
++        'dependency_count':5506, 'dependencies':previous, 'prior_audited_pair_count':5506,
+         'imported_module_count':0, 'imported_modules':{},
+-        'inherited_import_scope':'The120 main4418 imports are already part of saved5498; no inherited module is a fresh target.',
++        'inherited_import_scope':'All inherited imports and dispatch proofs are already in saved5506; no inherited module is a fresh target.',
+         'targets':targets, 'target_modules':TARGETS,
+         'manual_target_modules':[n for n in TARGETS if not n.startswith('AguaChecker')],
+-        'generated_target_modules':['AguaCheckerInstallStepGoEntry'],
++        'generated_target_modules':['AguaCheckerErecAlloc','AguaCheckerDlpCopy'],
+         'generated_source_directory':str(GENERATED.relative_to(ROOT)),
+         'canonical_object_stores':stores, 'native_checked_object_roots':[s['directory'] for s in stores],
+-        'object_store_scope':'Four disjoint stores; exact prior three unchanged, only eight new pairs copied. No canonical single-directory claim.',
++        'object_store_scope':'Five disjoint stores; exact prior four unchanged, only eight new pairs copied. No canonical single-directory claim.',
+         'linux_mirror_status':'Host-retained exact objects; no Docker or host-promotion step.',
+         'files':files, 'supplemental_files':{}, 'installed_library_inventory':prior['installed_library_inventory'],
+         'compilation':{'platform':{'system':platform.system(),'machine':platform.machine(),'macos':platform.mac_ver()[0]},
+             'compiler':successful['command'][0], 'compiler_sha256':successful['compiler_sha256'],
+             'environment':successful['environment'], 'attempt_archive':str(ATTEMPTS.relative_to(ROOT)),
+-            'attempt_archive_sha256':digest(ATTEMPTS), 'attempt_count':15, 'failed_attempts':7,
+-            'driver_helpers':{'verification/x64/compile_install_selected_calls_native.py':archive['driver']['sha256']},
++            'attempt_archive_sha256':digest(ATTEMPTS), 'attempt_count':13, 'failed_attempts':5, 'guard_stopped_attempts':4, 'intentional_diagnostic_failures':1, 'compiled_against_prior_pairs':5498,
++            'driver_helpers':{'verification/x64/compile_erec_callees_native.py':archive['driver']['sha256']},
+             'successful_targets':targets, 'inherited_imports_not_recompiled':{}},
+         'recursively_rechecked_standard_roots':prior['recursively_rechecked_standard_roots'],
+         'rocq_version':prior['rocq_version'], 'audit_pending':True,
+         'prior_checkpoint':str(PRIOR.relative_to(ROOT)), 'prior_checkpoint_sha256':digest(PRIOR),
+-        'prior_saved_commit':'7a9fdf2364c50b4df590aaed2817669002ce6179',
++        'prior_saved_commit':'f281d2cbace2a1fb9a81a6c3fe8b9bd9956154ab',
+         'final_recursive_audit_required':True}
+     write(OBJECTS / 'checkpoint.json', manifest)
+     write(OBJECTS / 'modules.json', list(previous) + TARGETS)
+     proposal = configuration(manifest, provenance)
+     proposal['preparation_host_memory'] = memory()
+     write(PROPOSAL, proposal)
+-    print('PREPARED_NATIVE5506_METADATA_ONLY',len(files),'inputs;5498 prior+8 new targets')
++    print('PREPARED_NATIVE5514_METADATA_ONLY',len(files),'inputs;5506 prior+8 new targets')
+ 
+ 
+ def identities():
+@@ -206,14 +213,14 @@
+     archive, successful, targets = evidence()
+     assert manifest['prior_checkpoint_sha256'] == digest(PRIOR)
+     assert manifest['dependencies'] == previous and manifest['targets'] == targets
+-    assert manifest['dependency_count'] == 5498 and manifest['imported_module_count'] == 0 and manifest['imported_modules'] == {}
++    assert manifest['dependency_count'] == 5506 and manifest['imported_module_count'] == 0 and manifest['imported_modules'] == {}
+     expected = prior['canonical_object_stores'] + [{'directory':str(OBJECTS),'kind':'eight fresh firstchecked targets','pairs':targets}]
+     assert manifest['canonical_object_stores'] == expected
+     assert manifest['native_checked_object_roots'] == [s['directory'] for s in expected]
+     for store in expected:
+         check_pairs(Path(store['directory']),store['pairs'])
+     names = json.loads((OBJECTS / 'modules.json').read_text())
+-    assert len(names) == len(set(names)) == 5506 and set(names) == set(previous) | set(targets)
++    assert len(names) == len(set(names)) == 5514 and set(names) == set(previous) | set(targets)
+     check_files(manifest['files'])
+     provenance = runtime(manifest['installed_library_inventory'])
+     return manifest, provenance
+@@ -222,15 +229,15 @@
+ def configuration(manifest, provenance):
+     prior = json.loads(PRIOR.read_text())
+     command = [str(Path(provenance['prefix']) / 'bin/coqchk'), '-silent', '-o', '-coqlib', str(NATIVE / 'linux-coqlib')]
+-    directories = [PRIOR_OBJECTS, IMPORT_OBJECTS, SELECTION_OBJECTS, OBJECTS]
++    directories = [PRIOR_OBJECTS, IMPORT_OBJECTS, SELECTION_OBJECTS, DISPATCH_OBJECTS, OBJECTS]
+     for directory in directories:
+         command += ['-R',str(directory),'ConLeche']
+     command += manifest['recursively_rechecked_standard_roots']
+     for name in TARGETS:
+         command += ['-norec','ConLeche.'+name]
+     assert platform.system() == 'Darwin' and platform.machine() == 'arm64'
+-    return {'status':'prepared for independent review; no checker launched','source_object_pairs':5506,
+-            'prior_pairs':5498,'audited_imported_pairs':0,'dependency_pairs':5498,'new_targets':TARGETS,
++    return {'status':'prepared for independent review; no checker launched','source_object_pairs':5514,
++            'prior_pairs':5506,'audited_imported_pairs':0,'dependency_pairs':5506,'new_targets':TARGETS,
+             'frozen_input_count':len(manifest['files']), 'candidate_manifest_sha256':digest(OBJECTS / 'checkpoint.json'),
+             'module_inventory_sha256':digest(OBJECTS / 'modules.json'),
+             'native_object_directories':[str(p) for p in directories],
+@@ -297,7 +304,7 @@
+                     process.wait()
+             code = process.wait()
+         elapsed = round(time.monotonic() - started, 2)
+-        print('X645506_NATIVE_KERNEL_CHECKER_EXIT=' + str(code) + '; exclusive hold may be released', flush=True)
++        print('X645514_NATIVE_KERNEL_CHECKER_EXIT=' + str(code) + '; exclusive hold may be released', flush=True)
+         log.write(f'EXIT {code} seconds {elapsed} peakRSSKiB {peak} minimumActuallyFreeKiB {minimum} minimumFreePercentage {min_percentage}\n')
+     text = log_path.read_text()
+     empty = all(re.search(re.escape(label) + r'\s*<none>', text) for label in CATEGORIES)
+@@ -318,7 +325,7 @@
+     if success:
+         review()
+     write(receipt, manifest)
+-    print('NATIVE5506_AUDIT_RESULT', json.dumps(manifest['audit'], sort_keys=True), flush=True)
++    print('NATIVE5514_AUDIT_RESULT', json.dumps(manifest['audit'], sort_keys=True), flush=True)
+     if not success:
+         raise SystemExit(1)
+ 
+@@ -333,7 +340,7 @@
+         prepare()
+     elif args.review_only:
+         review()
+-        print('REVIEWED_NATIVE5506_METADATA_ONLY;5506 exact pairs/703 libraries/3705 runtime artifacts; no checker launched')
++        print('REVIEWED_NATIVE5514_METADATA_ONLY;5514 exact pairs/703 libraries/3705 runtime artifacts; no checker launched')
+     else:
+         audit()
+ 

@@ -1,0 +1,32 @@
+--- preserved phase attempt05
++++ explicit structural equality chain
+@@ -52,13 +52,22 @@
+  - idtac "DLP_WORDS model_words empty".
+    apply eqb_spec in Empty;subst amount;injection Copy as Final;subst after;reflexivity.
+  - idtac "DLP_WORDS model_words nonempty".
+-   pose proof(IH _ _ _ _ _ Copy)as Tail;rewrite Tail,source_frame,(decrement amount Empty).
+-   idtac "DLP_WORDS model_words final conversion".
+-   remember (Z.to_nat(U(sub amount(W 1)))) as remaining eqn:Remaining.
+-   cbn[sourceWords writeWords].
+-   idtac "DLP_WORDS model_words reduced count".
+-   Time reflexivity.
+-   Show.
++   pose proof(IH _ _ _ _ _ Copy)as Tail.
++   assert(Layer:forall(memory:mem)(dst src:word)(count:nat),
++    writeWords memory dst(sourceWords memory src(Datatypes.S count))=
++    writeWords(set64 memory(tier0 136)dst(mask32(readWord memory(tier0 68)src)))
++     (add dst(W 1))(sourceWords memory(add src(W 1))count)).
++   { intros memory dst src count;reflexivity. }
++   pose proof(source_frame(Z.to_nat(U(sub amount(W 1))))m destination
++    (mask32(readWord m(tier0 68)source))(add source(W 1)))as SourceFrame.
++   pose proof(f_equal
++    (writeWords(set64 m(tier0 136)destination(mask32(readWord m(tier0 68)source)))
++     (add destination(W 1)))SourceFrame)as Framed.
++   pose proof(f_equal(fun count=>writeWords m destination(sourceWords m source count))
++    (decrement amount Empty))as CountStep.
++   idtac "DLP_WORDS model_words explicit equality chain".
++   exact(eq_trans Tail(eq_trans Framed(eq_sym(eq_trans CountStep
++    (Layer m destination source(Z.to_nat(U(sub amount(W 1))))))))).
+ Qed.
+ Theorem execution_words p fuel name s destination source amount values final:
+  lookup p name=Some(copyFunction name)->

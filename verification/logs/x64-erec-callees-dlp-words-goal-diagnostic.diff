@@ -1,0 +1,12 @@
+--- preserved count attempt03
++++ exact goal and context diagnostic
+@@ -57,7 +57,8 @@
+    remember (Z.to_nat(U(sub amount(W 1)))) as remaining eqn:Remaining.
+    cbn[sourceWords writeWords].
+    idtac "DLP_WORDS model_words reduced count".
+-   reflexivity.
++   Show.
++   fail 1 "DLP_WORDS intended residual-goal diagnostic stop".
+ Qed.
+ Theorem execution_words p fuel name s destination source amount values final:
+  lookup p name=Some(copyFunction name)->
