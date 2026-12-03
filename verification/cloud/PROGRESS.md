@@ -67,9 +67,16 @@ hashes have been reconstructed and checked; the latter required byte-exact
 recovery of 1,128 generated files. This is source recovery, not proof replay.
 
 The reviewed push/writer plan contains 879 modules: 872 prerequisite modules and
-seven pending targets. Its fresh replay is now running at
-`/workspace/.proof-native/linux-push-writer-v1`; inspect durable receipts and
-`/workspace/.proof-native/cloud-bootstrap/push-writer-v1.log` before resuming.
+seven pending targets. Its first replay stopped after 583 successful compiles
+at `AguaLFrontStringCoreGrowth.v:28` (`congruence failed`), within its resource
+limits. No recursive kernel audit ran. The failed source, original plan,
+identity, log, and command evidence are preserved in
+`evidence/push-writer-v1-failure/`; the original build at
+`/workspace/.proof-native/linux-push-writer-v1` must remain unchanged.
+Do not resume it with an edited source or overwrite its original plan.
+A tactic-only repair and a separately reviewed partial-certification driver
+are being prepared. The 583 compiled modules form a closed dependency set;
+they require an actual recursive kernel check before extension can reuse them.
 It uses `push-writer-linux-dependencies-v2.json`, the exact prefix above, and
 `/workspace/.proof-native/linux-generated`. The target caps remain 45 seconds
 and 384 MiB. No pending target has yet gained Cloud kernel acceptance. Full
@@ -77,6 +84,8 @@ intern, callers, promotion, and their composition remain open.
 
 The next HOL cohort is five checker/install modules and 40 exact exports; its
 Linux recipe and source review are ready in `checker5-linux-plan-v1.json`.
+Its first actual run is active at `/workspace/.proof-native/hol-linux-checker5-v1`
+with evidence at `/workspace/.proof-native/hol-linux-checker5-evidence-v1`.
 The 342 project units, support namespace recipes, 2,371-export
 catalog, prospective stage2 registry, and stage3 plan are source metadata only.
 
