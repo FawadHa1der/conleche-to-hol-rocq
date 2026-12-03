@@ -1,0 +1,69 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/x64/compile_install_value_protection_native.py
++++ /tmp/x64-install-return-records-native-firstcheck.py
+@@ -3,11 +3,11 @@
+ 
+ ROOT = Path('/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port')
+ NATIVE = ROOT.parent / '.proof-native'
+-BUILD = NATIVE / 'x64-install-value-protection-work'
++BUILD = NATIVE / 'x64-install-return-records-work'
+ PRIOR_OBJECTS = NATIVE / 'x64-install-pins5377'
+-GENERATED = NATIVE / 'x64-install-value-protection-generated'
+-LOGS = NATIVE / 'x64-install-value-protection-firstchecks'
+-PRIOR = ROOT / 'verification/x64/checker-erec-record-fields-checkpoint.json'
++GENERATED = NATIVE / 'x64-install-return-records-generated'
++LOGS = NATIVE / 'x64-install-return-records-firstchecks'
++PRIOR = ROOT / 'verification/x64/checker-install-value-protection-checkpoint.json'
+ PROVENANCE = ROOT / 'verification/logs/rocq-native-toolchain-checkpoint.json'
+ IMPORT_OBJECTS = NATIVE / 'x64-install-selection-main4418-imports'
+ SELECTION_OBJECTS = NATIVE / 'x64-install-selection5498'
+@@ -15,7 +15,8 @@
+ CALLEE_OBJECTS = NATIVE / 'x64-erec-callees5514'
+ ENCLOSING_OBJECTS = NATIVE / 'x64-erec-enclosing5522'
+ FIELDS_OBJECTS = NATIVE / 'x64-erec-record-fields5530'
+-MODULES = ['AguaLErecPreserved', 'AguaLErecProtectedIndex', 'AguaLErecProtection', 'AguaLErecProtectionCalls', 'AguaCheckerErecProtection', 'AguaLInstallValueCode', 'AguaLInstallValueGuard', 'AguaLInstallValueEntry', 'AguaLErecVgPool', 'AguaLInstallValueOwned', 'AguaCheckerInstallValueOwned']
++VALUE_OBJECTS = NATIVE / 'x64-install-value-protection5541'
++MODULES = ['AguaLErecStoredFields', 'AguaLErecCiPool', 'AguaLErecCiReadback', 'AguaLErecVgRecordReadback', 'AguaLInstallValueRecordReadback', 'AguaLConcreteInstallValueRecords', 'AguaLInstallDispatchRecords', 'AguaLInstallStepGoRecords']
+ LIMITS = {'seconds': 45, 'rss_kib': 1258291, 'host_actually_free_kib': 2097152,
+           'host_memory_free_percentage': 20, 'sampling_seconds': 0.05}
+ def sha(path):
+@@ -82,17 +83,17 @@
+ 
+ 
+ def verify():
+-    assert sha(PRIOR) == '2bf17f1637e940da82d1e485b02ee668d4560764265110b0750ded3bd1c53b98'
++    assert sha(PRIOR) == '12c337189450c6f3dad0a1cb21db864188f9a9fda2e07d69540d0c7d7896e75b'
+     prior = json.loads(PRIOR.read_text())
+     assert not prior['audit_pending'] and prior['audit']['exit_code'] == 0
+     assert prior['audit']['all_four_assumption_categories_empty']
+     assert prior['audit']['resource_stop'] is None and prior['audit']['monitor_error'] is None
+     pairs = {**prior['dependencies'], **prior['targets']}
+-    assert len(pairs) == 5530
+-    assert len(prior['canonical_object_stores']) == 7
+-    assert prior['native_checked_object_roots'] == [str(PRIOR_OBJECTS),str(IMPORT_OBJECTS),str(SELECTION_OBJECTS),str(CALL_OBJECTS),str(CALLEE_OBJECTS),str(ENCLOSING_OBJECTS),str(FIELDS_OBJECTS)]
++    assert len(pairs) == 5541
++    assert len(prior['canonical_object_stores']) == 8
++    assert prior['native_checked_object_roots'] == [str(PRIOR_OBJECTS),str(IMPORT_OBJECTS),str(SELECTION_OBJECTS),str(CALL_OBJECTS),str(CALLEE_OBJECTS),str(ENCLOSING_OBJECTS),str(FIELDS_OBJECTS),str(VALUE_OBJECTS)]
+     seen = set()
+-    for store, directory, count in zip(prior['canonical_object_stores'], [PRIOR_OBJECTS,IMPORT_OBJECTS,SELECTION_OBJECTS,CALL_OBJECTS,CALLEE_OBJECTS,ENCLOSING_OBJECTS,FIELDS_OBJECTS], [5377,120,1,8,8,8,8]):
++    for store, directory, count in zip(prior['canonical_object_stores'], [PRIOR_OBJECTS,IMPORT_OBJECTS,SELECTION_OBJECTS,CALL_OBJECTS,CALLEE_OBJECTS,ENCLOSING_OBJECTS,FIELDS_OBJECTS,VALUE_OBJECTS], [5377,120,1,8,8,8,8,11]):
+         assert store['directory'] == str(directory) and len(store['pairs']) == count
+         assert not seen.intersection(store['pairs'])
+         seen.update(store['pairs'])
+@@ -136,7 +137,7 @@
+     digest = sha(path)
+     shutil.copyfile(path, stem.with_suffix('.v'))
+     shutil.copyfile(path, BUILD / path.name)
+-    command = [str(compiler), '-coqlib', str(NATIVE / 'linux-coqlib'), '-R', str(PRIOR_OBJECTS), 'ConLeche', '-R', str(IMPORT_OBJECTS), 'ConLeche', '-R', str(SELECTION_OBJECTS), 'ConLeche', '-R', str(CALL_OBJECTS), 'ConLeche', '-R', str(CALLEE_OBJECTS), 'ConLeche', '-R', str(ENCLOSING_OBJECTS), 'ConLeche', '-R', str(FIELDS_OBJECTS), 'ConLeche', '-R', '.', 'ConLeche', path.name]
++    command = [str(compiler), '-coqlib', str(NATIVE / 'linux-coqlib'), '-R', str(PRIOR_OBJECTS), 'ConLeche', '-R', str(IMPORT_OBJECTS), 'ConLeche', '-R', str(SELECTION_OBJECTS), 'ConLeche', '-R', str(CALL_OBJECTS), 'ConLeche', '-R', str(CALLEE_OBJECTS), 'ConLeche', '-R', str(ENCLOSING_OBJECTS), 'ConLeche', '-R', str(FIELDS_OBJECTS), 'ConLeche', '-R', str(VALUE_OBJECTS), 'ConLeche', '-R', '.', 'ConLeche', path.name]
+     free, percentage = memory()
+     preserve_prelaunch_observation(name, digest, free, percentage)
+     assert free >= LIMITS['host_actually_free_kib'] + LIMITS['rss_kib'], 'prelaunch cap plus floor'
+@@ -199,7 +200,7 @@
+ prior, provenance = verify()
+ compiler, environment = configuration(provenance)
+ if not args.compile:
+-    print(json.dumps({'status': 'metadata only; no compiler launched', 'prior_pairs': 5530, 'prior_checkpoint_sha256': sha(PRIOR),
++    print(json.dumps({'status': 'metadata only; no compiler launched', 'prior_pairs': 5541, 'prior_checkpoint_sha256': sha(PRIOR),
+                      'compiler': str(compiler), 'compiler_sha256': sha(compiler), 'provenance_sha256': sha(PROVENANCE),
+                      'additional_imports': 0, 'prior_object_stores': [{'directory':store['directory'],'pair_count':len(store['pairs'])} for store in prior['canonical_object_stores']],
+                      'guards': LIMITS, 'source_hashes': {name: sha(source(name)) for name in MODULES},

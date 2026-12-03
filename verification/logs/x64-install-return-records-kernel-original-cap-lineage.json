@@ -1,0 +1,53 @@
+{
+  "status": "Prepared for one separately reviewed original-cap kernel retry; no checker launched",
+  "old_helper": "verification/x64/verify_checker_install_return_records_native.py",
+  "old_helper_sha256": "8996ab2e95da37f75ab4828fd4e474b15e47eacdfd691d82cd05edd9961f7e05",
+  "new_helper": "verification/x64/verify_checker_install_return_records_native_original_cap.py",
+  "new_helper_sha256": "0f32f75332bc06117d7f7165e8506332375247525576953fa8cea7928d6d1834",
+  "old_proposal": "verification/logs/x64-install-return-records-native-audit-proposal.json",
+  "old_proposal_sha256": "331834d4ea26c43d441eb40d4f67a6db01b7ce2931724e529554f9988f668026",
+  "new_proposal": "verification/logs/x64-install-return-records-native-audit-original-cap-proposal.json",
+  "new_proposal_sha256": "5b8c7060a510d701ee3eeee80fa804ea1e3e90675b0b2578ad2537536a119497",
+  "exact_helper_changes": [
+    [
+      "PROPOSAL = ROOT / 'verification/logs/x64-install-return-records-native-audit-proposal.json'",
+      "PROPOSAL = ROOT / 'verification/logs/x64-install-return-records-native-audit-original-cap-proposal.json'"
+    ],
+    [
+      "'rss_limit_kib': 524288",
+      "'rss_limit_kib': 1258291"
+    ]
+  ],
+  "helper_diff": "verification/logs/x64-install-return-records-kernel-original-cap-driver.diff",
+  "helper_diff_sha256": "55524ae137d8b1290eaa9f0bb08894dc921aa35cad05cb8e18cb7cd6997c36c9",
+  "all_function_ASTs_unchanged": true,
+  "candidate_sha256": "6c688fbacd9c55c6f874c968d12f2d69ac3bbba9bb5c51cf60c7fd5004656871",
+  "inventory_sha256": "d7b0bbda99b016e1c04ff59603f0c789b94db66bb4f03b94ce174e688cf6871c",
+  "next_kernel_log": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-return-records5549/native-kernel-attempt02.log",
+  "next_kernel_receipt": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-return-records5549/native-checkpoint-attempt02.json",
+  "stopped_receipt_sha256": "cac8ecc4b04003fb4271bb60592af38f3b4af62231bb9527937bcf91458e39ea",
+  "stopped_log_sha256": "df756f59cae639f031ce9acd5cec150fa41f21bc236580c99cf13d96936edbdc",
+  "terminal_evidence": "verification/logs/x64-install-return-records-native-kernel-stopped1-terminal.json",
+  "terminal_evidence_sha256": "682d22a4099486ea9df8ed46c285689ab7d450b44f4658ce01b6e5b08bdc4112",
+  "kernel_guard_delta": {
+    "old": {
+      "rss_limit_kib": 524288,
+      "host_actually_free_kib_floor": 2097152,
+      "host_memory_free_percentage_floor": 20,
+      "sampling_seconds": 0.2,
+      "additional_time_limit_seconds": 600
+    },
+    "new": {
+      "rss_limit_kib": 1258291,
+      "host_actually_free_kib_floor": 2097152,
+      "host_memory_free_percentage_floor": 20,
+      "sampling_seconds": 0.2,
+      "additional_time_limit_seconds": 600
+    }
+  },
+  "prelaunch_actual_free_kib": 3355443,
+  "successful_firstcheck_guard_profiles_unchanged": true,
+  "restoration_reason": "The tighter kernel cap safely stopped at524896KiB. Restore the original1258291KiB kernel cap, retaining2GiB reserve/20%/600s/.2 sampling/o20 and exact source/object/runtime identities. This changes neither the successful512MiB compiler profile nor global/Main/HOL caps.",
+  "execution_authorized": false,
+  "full_port_complete": false
+}

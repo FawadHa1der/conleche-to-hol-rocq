@@ -1,0 +1,54 @@
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-return-records-source/AguaLErecStoredFields.v
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLErecStoredFields.v
+@@ -63,7 +63,7 @@
+  { intros;apply(address base 6);assumption. }
+  unfold recordWords,groupFields,frozenMemory;cbn[seq map Z.of_nat fold_left].
+  rewrite add_zero.
+- repeat f_equal.
++ repeat apply (@f_equal2 word (list word) (list word) (@cons word)).
+  all:repeat first[
+   rewrite read_word_set64_index by
+    (intro Same;apply(f_equal U)in Same;repeat rewrite Address in Same by lia;lia)
+@@ -99,6 +99,11 @@
+  pose proof(f_equal(fun values=>nth 4 values(W 0))Fields)as TypeValue.
+  pose proof(f_equal(fun values=>nth 5 values(W 0))Fields)as Value.
+  cbn[nth]in Name,Slice,Amount,TypeValue,Value.
++ change(readWord record(tier0 136)(add pointer(W 1))=mask32(declWord source index 2))in Name.
++ change(readWord record(tier0 136)(add pointer(W 2))=slice)in Slice.
++ change(readWord record(tier0 136)(add pointer(W 3))=amount)in Amount.
++ change(readWord record(tier0 136)(add pointer(W 4))=mask32(declWord source index 5))in TypeValue.
++ change(readWord record(tier0 136)(add pointer(W 5))=mask32(declWord source index 6))in Value.
+  unfold groupFields,valueGroupFields;rewrite Name,Slice,Amount,TypeValue,Value;reflexivity.
+ Qed.
+ End AguaLErecStoredFields.
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-return-records-source/AguaLInstallDispatchRecords.v
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLInstallDispatchRecords.v
+@@ -31,7 +31,7 @@
+  destruct(pinned_execution p fuel pinName checkName valueName first last ciKind vgKind s signal final Run)
+   as[pinValues[called[Pin Action]]].
+  pose proof(call_pool p fuel pinName[locals s 3%nat;first;last]s pinValues called Pin Small)as CalledSmall.
+- pose proof(@invoke_locals p(exec p fuel)pinName[locals s 3%nat;first;last]s pinValues called Pin)as Locals.
++ pose proof(@ConLeche.AguaLStage.AguaLStage.invoke_locals p(exec p fuel)pinName[locals s 3%nat;first;last]s pinValues called Pin)as Locals.
+  exists(setLocs called[4%nat]pinValues),ciKind,vgKind,(X64Words.eqb(hd(W 0)pinValues)(W 0)).
+  split;[exact CalledSmall|split;[|split]].
+  - cbn[setLocs setLoc locals hd tl Nat.eqb];rewrite Locals;reflexivity.
+--- /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-return-records-source/AguaLInstallStepGoRecords.v
++++ /Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLInstallStepGoRecords.v
+@@ -33,7 +33,7 @@
+   as(k & resetValues & reset & tag & rawName & signal & last & Fuel & Reset & Tag & Name & Dispatch & Values & Final).
+  pose proof(call_pool AguaCheckerSourceProgram k "iw_reset"[]
+   (State(heap s)(localsInit[index;view]))resetValues reset Reset Small)as ResetSmall.
+- pose proof(@invoke_locals AguaCheckerSourceProgram(exec AguaCheckerSourceProgram k)"iw_reset"[]
++ pose proof(@ConLeche.AguaLStage.AguaLStage.invoke_locals AguaCheckerSourceProgram(exec AguaCheckerSourceProgram k)"iw_reset"[]
+   (State(heap s)(localsInit[index;view]))resetValues reset Reset)as Locals.
+  set(entry:=setLoc(setLoc(setLocs reset[6%nat]resetValues)2 tag)3(evalBin BAnd rawName(W 4294967295))).
+  assert(EntrySmall:PoolSmall(heap entry))by exact ResetSmall.
+@@ -54,7 +54,7 @@
+   [index;view]s=Ok(values,final)->
+  exists k,fuel=Datatypes.S k/\ReturnRecords k index view values(heap final).
+ Proof.
+- intros Checked Initialized Run;apply pool;[|exact Run].
++ intros Checked Initialized Run;apply(pool fuel index view s values final);[|exact Run].
+  exact(loaded_call_pool table input pins mode modeValue AguaCheckerSourceProgram initFuel initName initArgs
+   initialLocals initValues s Checked Initialized).
+ Qed.

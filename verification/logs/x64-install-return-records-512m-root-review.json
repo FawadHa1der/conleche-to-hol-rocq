@@ -1,0 +1,40 @@
+{
+  "status": "Prospective cohort-only tighter cap metadata passed; no compiler or guard mutation executed",
+  "proposal_sha256": "b4bda8330957ee86c5caa7b67b17754dc493b9945dd5ea74d28086d51a6fb5d4",
+  "original_helper_sha256": "1434bce4a6126a1675d77186dccbff2e55953557e5763d1939ff6da6aeb6661e",
+  "prospective_helper_sha256": "8d1325d15432f0aea4f94a094e25fafd19969f40429926bec7cfef3f19e6aeb4",
+  "all_driver_function_ASTs_unchanged": true,
+  "only_driver_delta": [
+    "'rss_kib': 1258291",
+    "'rss_kib': 524288"
+  ],
+  "six_successful_pairs_replayed": true,
+  "nine_attempt_peaks_replayed": [
+    240960,
+    220320,
+    215616,
+    215088,
+    211216,
+    211376,
+    206544,
+    255728,
+    219232
+  ],
+  "largest_completed_peak_kib": 240960,
+  "largest_any_attempt_peak_kib": 255728,
+  "prospective_guards": {
+    "seconds": 45,
+    "rss_kib": 524288,
+    "host_actually_free_kib": 2097152,
+    "host_memory_free_percentage": 20,
+    "sampling_seconds": 0.05
+  },
+  "prospective_admission_kib": 2621440,
+  "pending_modules": [
+    "AguaLInstallDispatchRecords",
+    "AguaLInstallStepGoRecords"
+  ],
+  "risk": "DispatchRecords has not completed and StepGoRecords has not been compiled. Their later proof/import elaboration could exceed524288 KiB; an earlier resource stop remains possible and must be preserved without automatic retry or widening. This is not a proven global memory bound and changes no Main/HOL/kernel guard.",
+  "sampling_caveat": "Sampled peaks, not a proven memory bound; brief peaks can be missed by unchanged 0.05s sampling.",
+  "full_port_complete": false
+}
