@@ -1,0 +1,44 @@
+--- frozen-v1/SourceParallelSignalWaitValue.v
++++ local-pass/SourceParallelSignalWaitValue.v
+@@ -28,7 +28,7 @@
+ (** No constant physical-cell premise: the reference's Good invariant
+     covers both an occupied cell and a value held by one reader. *)
+ Theorem one value before after:
+- S.Step mode fuel pins ds hash parts base gate jobs owner key before after->
++ S.Step owner key before after->
+  P.Good value(S.wait(S.machine before))->W.Safe nat unit None(S.wait(S.machine before))->
+  P.Good value(S.wait(S.machine after)) /\ W.Safe nat unit None(S.wait(S.machine after)).
+ Proof.
+@@ -43,7 +43,7 @@
+    split;assumption.
+ Qed.
+ Theorem history value before after:
+- S.Runs mode fuel pins ds hash parts base gate jobs owner key before after->
++ S.Runs owner key before after->
+  P.Good value(S.wait(S.machine before))->W.Safe nat unit None(S.wait(S.machine before))->
+  P.Good value(S.wait(S.machine after)) /\ W.Safe nat unit None(S.wait(S.machine after)).
+ Proof.
+@@ -57,11 +57,11 @@
+ Theorem armed_signals commitActor ticks armed old before after:
+  SourceTypedRefSwapCall.Call nat unit commitActor(S key)(P.initial 0)ticks armed old->
+  S.wait(S.machine before)=armed->
+- S.Runs mode fuel pins ds hash parts base gate jobs owner key before after->
++ S.Runs owner key before after->
+  P.Good(S key)(S.wait(S.machine after)) /\ W.Safe nat unit None(S.wait(S.machine after)).
+ Proof.
+- intros Set Bound Actual.
+- destruct(R.swap_initial nat unit 0(S key)commitActor ticks armed old Set)as[Good Available].
++ intros Write Bound Actual.
++ destruct(R.swap_initial nat unit 0(S key)commitActor ticks armed old Write)as[Good Available].
+  assert(Safe:W.Safe nat unit None armed)by(apply R.available_safe;exact Available).
+  eapply history;[exact Actual|rewrite Bound;exact Good|rewrite Bound;exact Safe].
+ Qed.
+@@ -73,7 +73,7 @@
+ Theorem installer_read_take s value:
+  P.threads(S.wait s)owner=P.WaitingGet->P.cell(S.wait s)=Some value->
+  exists out,
+- S.Step mode fuel pins ds hash parts base gate jobs owner key
++ S.Step owner key
+   (S.state s S.Waiting)(S.state out S.Waiting) /\
+  P.cell(S.wait out)=None /\ P.cell(S.wait out)<>P.cell(S.wait s) /\
+  (forall observer,observer<>owner->P.threads(S.wait out)observer=P.threads(S.wait s)observer).

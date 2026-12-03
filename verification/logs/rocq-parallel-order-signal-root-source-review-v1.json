@@ -1,0 +1,33 @@
+{
+  "status": "root_source_review_only_no_compile_acceptance",
+  "checkpoint_sha256": "b2d07312d4895a444c3da422f9f9cb487ea61389ea13700347283a819c6147fd",
+  "source_sha256": {
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelSpawnTaskOrder.v": "ea94ae48382f6b6c809ad6183342dd9c1f8090a9f8a6980290d1baa69bea0f15",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelSignalWaitValue.v": "010ab0f1d2fc8b341a098e7c0065fb0cdd32557c3a66025f794e631cc317f06b"
+  },
+  "signal_direct_and_obstacle_providers_checked": [
+    "Syntax",
+    "SourceTypedRefProtocol",
+    "SourceTypedRefHistory",
+    "SourceTypedRefSingleWriter",
+    "SourceTypedRefReadOnlyValue",
+    "SourceTypedRefThreadFrames",
+    "SourceTypedRefSwapCall",
+    "SourcePromiseSignalInstruction",
+    "SourceParallelRuntimeControlledWait",
+    "SourceParallelRuntimeControlledWaitReceipt",
+    "SourceParallelRuntimeControlledWaitState"
+  ],
+  "literal_signal_excerpt_verified": true,
+  "root_read_full_sources_and_relevant_accepted_providers": true,
+  "order_reasoning": "Layout preserves the ordered ledger/task list and lane count through the same joint Step history. ready_cell derives presence and origin from the accepted reachable-cell lemma; it need not be completed.",
+  "signal_reasoning": "Signal get invocations and ticks preserve Good and no-writer Safe; initial arming call derives these inputs. Owner-selected WaitingGet tick empties physical cell while tick_other preserves other phases. This refutes blanket pointwise erasure requiring physical-cell equality.",
+  "limitations": [
+    "No compilation or new kernel acceptance yet.",
+    "Signal history still permits chosen tick actors; global stored-PC provenance remains open.",
+    "Initial arming plus signal-only interval does not cover repeated main writes.",
+    "Local obstruction does not prove reachability of a complete combined native execution.",
+    "Actor/native identities, driver integration, marked installation, errors, fairness and termination remain open."
+  ],
+  "full_port_complete": false
+}

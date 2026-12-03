@@ -1,0 +1,181 @@
+{
+  "strict_builder": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/compile_rocq_native_increment_strict.py",
+  "strict_builder_sha256": "5d5f4fc2fa0cb9830101d0e866c76fe90a46bf6a2cc88de13fc1774aae88d5cb",
+  "guard_policy": {
+    "per_compiler_seconds": 300,
+    "compiler_rss_kib": 12582912,
+    "system_memory_free_percentage_floor": 20,
+    "actual_free_kib_admission_floor": null,
+    "OCAMLRUNPARAM": "o=1"
+  },
+  "firstcheck_only": true,
+  "independent_kernel_audit_required_before_acceptance": true,
+  "no_hol_6gib_or_control_3gib_guard_substitution": true,
+  "preserved_source_statement_and_proof_bytes": false,
+  "no_rebuild_of_prior_objects": true,
+  "no_automatic_retry": true,
+  "root_review_and_separate_sole_slot_grant_required": true,
+  "native_provenance": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-native-toolchain-checkpoint.json",
+  "native_provenance_sha256": "ed6731824795a69cc9aa684fd8aabb12a67aad855e0f83551a50248cea80fe3c",
+  "native_inventory_count": 3705,
+  "selected_compiler_runtime_sha256": {
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc": "603d85dfdba8006a0966e00b68a6dc1a3825a11049335fa4492cc31f091953c7",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/rocq": "49db9fbc4b2229067fb6ab1af836495d3de6e69dcf0bdc97f148ae5fc1d037eb",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/lib/rocq-runtime/rocqworker": "4a1124aefc097d657ac6c98e01c4e1dd53ddaf28b4df7f08b6a41ef681d53340",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlrun": "0d4c604eab27502d805bb4c68b980437842ff7448d8d36e2baa02ca8b46a6b14"
+  },
+  "recorded_versions": {
+    "ocaml": "5.4.1",
+    "rocq_runtime": "9.2.0",
+    "rocq_core": "9.2.0",
+    "rocq_stdlib": "9.2.0",
+    "rocq_version": "The Rocq Prover, version 9.2; compiled with OCaml 5.4.1"
+  },
+  "inherited_relevant_variables_expected": {
+    "OCAMLPATH": null,
+    "CAML_LD_LIBRARY_PATH": null,
+    "ROCQRUNTIMELIB": null,
+    "OCAMLRUNPARAM": null,
+    "OCAMLPARAM": null,
+    "COQPATH": null,
+    "COQLIB": null,
+    "COQBIN": null,
+    "ROCQPATH": null,
+    "ROCQLIB": null,
+    "ROCQBIN": null,
+    "OCAMLTOP_INCLUDE_PATH": null,
+    "DYLD_LIBRARY_PATH": null,
+    "DYLD_FALLBACK_LIBRARY_PATH": null,
+    "DYLD_INSERT_LIBRARIES": null,
+    "LD_LIBRARY_PATH": null,
+    "LD_PRELOAD": null,
+    "OCAMLLIB": null,
+    "CAMLLIB": null
+  },
+  "python_executable": {
+    "path": "/opt/homebrew/opt/python@3.13/bin/python3.13",
+    "sha256": "42f792544842512d02eb8a95a6009062591476558f09f07553c138661a0bca8e"
+  },
+  "full_port_complete": false,
+  "status": "prepared_parameter_only_signal_retry_no_launch",
+  "source_proposal": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-order-signal-firstcheck-source-binding-v2.json",
+  "source_proposal_sha256": "b8cd66f64341ef279e207b4ec042276705d6a43aa107e5843907fdb96a49eb95",
+  "independent_source_review": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-order-signal-root-source-review-v1.json",
+  "independent_source_review_sha256": "e664da0bb3637a0e04ad27418dbe817e246c3622a35256590eb91d22c0b0e6ab",
+  "root_source_review": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-order-signal-root-source-review-v1.json",
+  "root_source_review_sha256": "e664da0bb3637a0e04ad27418dbe817e246c3622a35256590eb91d22c0b0e6ab",
+  "prior_checkpoint": "verification/logs/rocq-parallel-spawn-task-closure-checkpoint.json",
+  "prior_checkpoint_sha256": "b2d07312d4895a444c3da422f9f9cb487ea61389ea13700347283a819c6147fd",
+  "prior_modules": 4426,
+  "prior_assumption_categories": "all four empty",
+  "new_modules": [
+    "SourceParallelSignalWaitValue"
+  ],
+  "sources": {
+    "SourceParallelSignalWaitValue": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelSignalWaitValue.v",
+      "sha256": "369cf98f32e91d01cd6704240796ee721b7977e7b944cdace3ed358686acd69d",
+      "source_text": "(** Source-only, uncompiled. The installer's literal commitWait.get can\n    temporarily empty the physical cell. Its logical value survives the\n    actual signal instructions after the commit's completed arming write.\n    This does not assert that every primitive step refines the older\n    ControlledWait.interleave, whose physical-cell equality is stronger.\n    Enclosing worker-PC selection, actor separation, native identities and\n    eventual completion remain separate obligations. *)\nFrom Stdlib Require Import Lists.List.\nFrom ConLeche Require Import Syntax.\nFrom ConLeche Require Import SourceTypedRefProtocol.\nFrom ConLeche Require Import SourceTypedRefHistory.\nFrom ConLeche Require Import SourceTypedRefSingleWriter.\nFrom ConLeche Require Import SourceTypedRefReadOnlyValue.\nFrom ConLeche Require Import SourceTypedRefThreadFrames.\nFrom ConLeche Require Import SourceTypedRefSwapCall.\nFrom ConLeche Require Import SourcePromiseSignalInstruction.\nUnset Implicit Arguments.\nModule SourceParallelSignalWaitValue.\nModule P:=SourceTypedRefProtocol.\nModule H:=SourceTypedRefHistory.\nModule W:=SourceTypedRefSingleWriter.\nModule R:=SourceTypedRefReadOnlyValue.\nModule S:=SourcePromiseSignalInstruction.\nSection Program.\nVariables(mode:CheckMode)(fuel:nat)(pins:list NatWfChecks.NatWfChecks.PinSet)\n (ds:list Declaration)(hash:Name->nat)(parts:nat)\n (base:SourceDeferredBase.SourceDeferredBase.BaseIdx)(gate jobs owner key:nat).\n(** No constant physical-cell premise: the reference's Good invariant\n    covers both an occupied cell and a value held by one reader. *)\nTheorem one value before after:\n S.Step owner key before after->\n P.Good value(S.wait(S.machine before))->W.Safe nat unit None(S.wait(S.machine before))->\n P.Good value(S.wait(S.machine after)) /\\ W.Safe nat unit None(S.wait(S.machine after)).\nProof.\n intro Actual;destruct Actual as[s raw Call|s phase actor raw event Tick|\n s observed Reply|s observed Different|s|s raw Begin|s raw Lock|s raw Unlock|\n s sleeper raw Wake|s Empty];intros Good Safe;try exact(conj Good Safe).\n - change(P.Good value raw /\\ W.Safe nat unit None raw);split.\n   + eapply H.invoke_valid;[exact Good|exact Call].\n   + eapply(W.invoked nat unit None owner H.Get(S.wait s)raw);[exact Safe|exact I|exact Call].\n - change(P.Good value raw /\\ W.Safe nat unit None raw).\n   destruct(R.tick nat unit value(S.wait s)actor raw event Good Safe Tick)as[Last[SafeOut Event]].\n   split;assumption.\nQed.\nTheorem history value before after:\n S.Runs owner key before after->\n P.Good value(S.wait(S.machine before))->W.Safe nat unit None(S.wait(S.machine before))->\n P.Good value(S.wait(S.machine after)) /\\ W.Safe nat unit None(S.wait(S.machine after)).\nProof.\n intro Actual;induction Actual as[s|s mid out First Rest IH];intros Good Safe.\n - split;assumption.\n - destruct(one value s mid First Good Safe)as[Middle SafeMid];apply IH;assumption.\nQed.\n(** Arming comes from the actual set/swap protocol on the initially-zero\n    commitWait reference. Good and absence of writer phases are conclusions,\n    rather than additional desired-output premises. *)\nTheorem armed_signals commitActor ticks armed old before after:\n SourceTypedRefSwapCall.Call nat unit commitActor(S key)(P.initial 0)ticks armed old->\n S.wait(S.machine before)=armed->\n S.Runs owner key before after->\n P.Good(S key)(S.wait(S.machine after)) /\\ W.Safe nat unit None(S.wait(S.machine after)).\nProof.\n intros Set Bound Actual.\n destruct(R.swap_initial nat unit 0(S key)commitActor ticks armed old Set)as[Good Available].\n assert(Safe:W.Safe nat unit None armed)by(apply R.available_safe;exact Available).\n eapply history;[exact Actual|rewrite Bound;exact Good|rewrite Bound;exact Safe].\nQed.\n(** Concrete obstruction to a blanket primitive-to-old-wait erasure.\n    This is the actual signal tick by its selected owner, not an arbitrary\n    ambient update. Every other observer's phase stays unchanged, but the\n    physical cell does not. The theorem does not claim a complete reachable\n    combined driver execution or a native runtime counterexample. *)\nTheorem installer_read_take s value:\n P.threads(S.wait s)owner=P.WaitingGet->P.cell(S.wait s)=Some value->\n exists out,\n S.Step owner key\n  (S.state s S.Waiting)(S.state out S.Waiting) /\\\n P.cell(S.wait out)=None /\\ P.cell(S.wait out)<>P.cell(S.wait s) /\\\n (forall observer,observer<>owner->P.threads(S.wait out)observer=P.threads(S.wait s)observer).\nProof.\n intros Waiting Cell.\n set(raw:=P.mkState None(P.replace(P.threads(S.wait s))owner(P.HeldGet value false))).\n assert(Tick:P.tick owner(S.wait s)=Some(raw,P.Silent)).\n { unfold P.tick;rewrite Waiting,Cell;reflexivity. }\n exists(S.reading s raw);split.\n - eapply S.tick;exact Tick.\n - change(P.cell raw=None /\\ P.cell raw<>P.cell(S.wait s) /\\\n    (forall observer,observer<>owner->P.threads raw observer=P.threads(S.wait s)observer)).\n   split;[reflexivity|split].\n   + rewrite Cell;discriminate.\n   + exact(SourceTypedRefThreadFrames.tick_other nat unit(S.wait s)owner raw P.Silent Tick).\nQed.\nEnd Program.\nEnd SourceParallelSignalWaitValue.\n",
+      "direct_imports": [
+        "Syntax",
+        "SourceTypedRefProtocol",
+        "SourceTypedRefHistory",
+        "SourceTypedRefSingleWriter",
+        "SourceTypedRefReadOnlyValue",
+        "SourceTypedRefThreadFrames",
+        "SourceTypedRefSwapCall",
+        "SourcePromiseSignalInstruction"
+      ],
+      "planned_theorems": [
+        "one",
+        "history",
+        "armed_signals",
+        "installer_read_take"
+      ]
+    }
+  },
+  "direct_local_imports": {
+    "SourceParallelSignalWaitValue": [
+      "Syntax",
+      "SourceTypedRefProtocol",
+      "SourceTypedRefHistory",
+      "SourceTypedRefSingleWriter",
+      "SourceTypedRefReadOnlyValue",
+      "SourceTypedRefThreadFrames",
+      "SourceTypedRefSwapCall",
+      "SourcePromiseSignalInstruction"
+    ]
+  },
+  "transitive_source_modules": 1353,
+  "old_provider_modules": 1352,
+  "missing_original_provider_modules": [],
+  "scope": "One SignalWaitValue compile only after correcting four dropped-Section-parameter applications. Successful Order source/VO is retained and not rebuilt; original4426 guards/providers unchanged. No added premise or operational-definition change, no independent kernel acceptance.",
+  "explicit_remaining_boundaries": [
+    "Only source-order and commitWait logical-value invariants; no new kernel acceptance at local compilation.",
+    "Full commit/driver transport beyond CommitReady and every nested foreign primitive selected by stored worker/main PCs remain open.",
+    "Signal arming is initial-zero plus a signal-only interval; repeated main writes are not included.",
+    "The physical-cell obstruction is a local owner-selected signal tick, not reachability of a complete native execution.",
+    "Native reference/task/shared-object identity, actor separation/native mapping, initialized runtime, marked installation, IO-error-producing workers, fairness and termination remain open.",
+    "The existing old ControlledWait relation is unchanged; no false physical-cell frame or blanket pointwise global erasure is claimed."
+  ],
+  "prior_wrapper": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-order-signal-firstcheck-v1.py",
+  "prior_wrapper_sha256": "b49d0f01ce1ddfda14b5d9767d272c8045599acdd70c47dff7c5dd144e4e624f",
+  "runtime_checks": "Original strict builder verifies4426 prior source/object pairs and703 copied libraries before and after, and forbids rebuilding prior modules. Explicit retained State/Reference verifier is called as a statement and returns None; no assert on its return value.",
+  "current_shared_HEAD_observed_by_root": "57dd247d6334af6f713710456a89b7e6aaa35289",
+  "head_not_used_as_compiler_baseline": "exact_saved_4426_checkpoint_is_authoritative",
+  "log": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-order-signal-firstcheck-attempt2.log",
+  "receipt": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-order-signal-firstcheck-attempt2-checkpoint.json",
+  "stdoutstderr": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-order-signal-firstcheck-attempt2-stdoutstderr.log",
+  "command": [
+    "python3",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/compile_rocq_native_increment_strict.py",
+    "--prior-checkpoint",
+    "verification/logs/rocq-parallel-spawn-task-closure-checkpoint.json",
+    "--log",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-order-signal-firstcheck-attempt2.log",
+    "--time",
+    "SourceParallelSignalWaitValue"
+  ],
+  "preserved_evidence": {
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-order-signal-firstcheck-source-binding-v1.json": "27d028ba607792a07fce7263390d40548dffd045c01272a2fd1db32fd3cc5b8c",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-spawn-task-order-source-proposal-v1.json": "d900354429b9d41fa78d00b881075ea67eab09944f17ad9f2e85f156fca45f94",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-signal-wait-value-source-proposal-v2.json": "e3c162e5a62cbd11d3f50a776f9e25172a7f9dad4c34fa5c9f50fd699a83fe72",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-order-signal-root-source-review-v1.json": "e664da0bb3637a0e04ad27418dbe817e246c3622a35256590eb91d22c0b0e6ab",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-signal-wait-value-source-proposal-v1.json": "6faa8439168aee15a8a347bff0d9d6d7fcae4ed44d369d2d820f221731c36340",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-signal-wait-value-source-v1.v": "f88eeff450079c265ca3dc2832a5e183b8d1c78575872f1503443c55c5110750",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-spawn-task-firstcheck-v1.py": "435acd8a323c0f91586e17c0ada91aff6cc2cb1ab154129512f4cf0990ddf656",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-spawn-task-firstcheck-v2.py": "9e2aeba047d79311d05f90e28eb90eb954393a208cea643ea1f479796f1cf250",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-spawn-task-firstcheck-attempt2-stdoutstderr.log": "a5c4f1440e81feec61aa8774b041ec9d9c4a89599e38d309a4e8a11fd9edc025",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-spawn-task-attempt2-terminal-review-v1.json": "2dfab3bbdb5d1ce0097bb70f334fc17835fbba1f757955708164aa56fe4fe73b",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-spawn-task-firstcheck-attempt1-checkpoint.json": "1f22b97601d82e04d5a2451326ae13e151fe57a515a4ae377043a396fcf3b495",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-order-signal-firstcheck-source-binding-v2.json": "b8cd66f64341ef279e207b4ec042276705d6a43aa107e5843907fdb96a49eb95",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-order-signal-firstcheck-proposal-v1.json": "d620c7f83960105475e57f0efc9cc1dbc1404e6acf124dfba57df80153c9c643",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-order-signal-firstcheck-v1.py": "b49d0f01ce1ddfda14b5d9767d272c8045599acdd70c47dff7c5dd144e4e624f",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-order-signal-firstcheck-attempt1-checkpoint.json": "cc802b0c740c2b833a8d547616fbce2f7671a181fe152e214f62d32f9a46ba52",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-order-signal-firstcheck-attempt1.log": "18bbb6c008e3a1ad3f88e9e349a7fc1e869e7ee15c8533d824e9cfa52e92920e",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-order-signal-firstcheck-attempt1-stdoutstderr.log": "09b34cf0e30f03e8dde5f0cacbb1c42118b3bb2e7fdabf4b9fe7384b90397b46",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-order-signal-signal-parameter-repair-v2.diff": "da0981dfb5d16fd71b673466805100bbdefdbb1e6f226ae71121e2fa4a7729c7",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-order-signal-attempt1-SourceParallelSpawnTaskOrder.v": "ea94ae48382f6b6c809ad6183342dd9c1f8090a9f8a6980290d1baa69bea0f15",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-order-signal-attempt1-SourceParallelSignalWaitValue.v": "010ab0f1d2fc8b341a098e7c0065fb0cdd32557c3a66025f794e631cc317f06b"
+  },
+  "retained_local_pairs": {
+    "SourceParallelSpawnTaskState": {
+      "source_sha256": "1e34e33ccd405a0943d8c84283187671b380edd98605b845629e415e8baac351",
+      "object_sha256": "d262686c7b5dcba506ff7090f25de1801976a2860d6e851e90a208877bc7522a"
+    },
+    "SourceParallelSpawnTaskReference": {
+      "source_sha256": "15e401611a714605c6dfea2e71baa9e064ed5d93e3f5e46a8f873b4e4a8654bd",
+      "object_sha256": "b6b8bbc6b3c389e5f1e45f173e9f12ccb84ba598c03be6c6303b13fc13b69657"
+    },
+    "SourceParallelSpawnTaskOrder": {
+      "source_sha256": "ea94ae48382f6b6c809ad6183342dd9c1f8090a9f8a6980290d1baa69bea0f15",
+      "object_sha256": "6b8563eb7fd1f89c103a39059ace4af0c8b0738d23b006f7a2a0c7f8aa7aa3bc"
+    }
+  },
+  "retained_verifier_contract": "Raises on mismatch, returns None on success; invoked as an expression statement before/after strict builder; never asserted.",
+  "metadata_generator": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-order-signal-retry-prepare-v2.py",
+  "metadata_generator_sha256": "8a9c055082e400798f54543ade8894786b22e8bb3dbda42d58454387eedd8532",
+  "retained_Order_snapshot": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/main4428-retained-order-firstcheck-v1",
+  "exact_parameter_only_correction": true,
+  "root_source_review_applies_to_preserved_original_bytes": true
+}

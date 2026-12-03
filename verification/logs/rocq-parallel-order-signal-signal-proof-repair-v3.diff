@@ -1,0 +1,13 @@
+--- attempt2
++++ attempt3
+@@ -60,8 +60,8 @@
+  S.Runs owner key before after->
+  P.Good(S key)(S.wait(S.machine after)) /\ W.Safe nat unit None(S.wait(S.machine after)).
+ Proof.
+- intros Set Bound Actual.
+- destruct(R.swap_initial nat unit 0(S key)commitActor ticks armed old Set)as[Good Available].
++ intros Write Bound Actual.
++ destruct(R.swap_initial nat unit 0(S key)commitActor ticks armed old Write)as[Good Available].
+  assert(Safe:W.Safe nat unit None armed)by(apply R.available_safe;exact Available).
+  eapply history;[exact Actual|rewrite Bound;exact Good|rewrite Bound;exact Safe].
+ Qed.

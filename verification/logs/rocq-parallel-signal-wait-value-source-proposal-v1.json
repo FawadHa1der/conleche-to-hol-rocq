@@ -1,0 +1,97 @@
+{
+  "status": "source_only_uncompiled_unsealed_no_execution",
+  "source": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelSignalWaitValue.v",
+  "source_sha256": "f88eeff450079c265ca3dc2832a5e183b8d1c78575872f1503443c55c5110750",
+  "source_text": "(** Source-only, uncompiled. The installer's literal commitWait.get can\n    temporarily empty the physical cell. Its logical value survives the\n    actual signal instructions after the commit's completed arming write.\n    This does not assert that every primitive step refines the older\n    ControlledWait.interleave, whose physical-cell equality is stronger.\n    Enclosing worker-PC selection, actor separation, native identities and\n    eventual completion remain separate obligations. *)\nFrom Stdlib Require Import Lists.List.\nFrom ConLeche Require Import Syntax.\nFrom ConLeche Require Import SourceTypedRefProtocol.\nFrom ConLeche Require Import SourceTypedRefHistory.\nFrom ConLeche Require Import SourceTypedRefSingleWriter.\nFrom ConLeche Require Import SourceTypedRefReadOnlyValue.\nFrom ConLeche Require Import SourceTypedRefThreadFrames.\nFrom ConLeche Require Import SourceTypedRefSwapCall.\nFrom ConLeche Require Import SourcePromiseSignalInstruction.\nUnset Implicit Arguments.\nModule SourceParallelSignalWaitValue.\nModule P:=SourceTypedRefProtocol.\nModule H:=SourceTypedRefHistory.\nModule W:=SourceTypedRefSingleWriter.\nModule R:=SourceTypedRefReadOnlyValue.\nModule S:=SourcePromiseSignalInstruction.\nSection Program.\nVariables(mode:CheckMode)(fuel:nat)(pins:list NatWfChecks.NatWfChecks.PinSet)\n (ds:list Declaration)(hash:Name->nat)(parts:nat)\n (base:SourceDeferredBase.SourceDeferredBase.BaseIdx)(gate jobs owner key:nat).\n(** No constant physical-cell premise: the reference's Good invariant\n    covers both an occupied cell and a value held by one reader. *)\nTheorem one value before after:\n S.Step mode fuel pins ds hash parts base gate jobs owner key before after->\n P.Good value(S.wait(S.machine before))->W.Safe nat unit None(S.wait(S.machine before))->\n P.Good value(S.wait(S.machine after)) /\\ W.Safe nat unit None(S.wait(S.machine after)).\nProof.\n intro Actual;destruct Actual as[s raw Call|s phase actor raw event Tick|\n s value Reply|s value Different|s|s raw Begin|s raw Lock|s raw Unlock|\n s sleeper raw Wake|s Empty];intros Good Safe;try exact(conj Good Safe).\n - change(P.Good value raw /\\ W.Safe nat unit None raw);split.\n   + eapply H.invoke_valid;[exact Good|exact Call].\n   + eapply(W.invoked nat unit None owner H.Get(S.wait s)raw);[exact Safe|exact I|exact Call].\n - change(P.Good value raw /\\ W.Safe nat unit None raw).\n   destruct(R.tick nat unit value(S.wait s)actor raw event Good Safe Tick)as[Last[SafeOut Event]].\n   split;assumption.\nQed.\nTheorem history value before after:\n S.Runs mode fuel pins ds hash parts base gate jobs owner key before after->\n P.Good value(S.wait(S.machine before))->W.Safe nat unit None(S.wait(S.machine before))->\n P.Good value(S.wait(S.machine after)) /\\ W.Safe nat unit None(S.wait(S.machine after)).\nProof.\n intro Actual;induction Actual as[s|s mid out First Rest IH];intros Good Safe.\n - split;assumption.\n - destruct(one value s mid First Good Safe)as[Middle SafeMid];apply IH;assumption.\nQed.\n(** Arming comes from the actual set/swap protocol on the initially-zero\n    commitWait reference. Good and absence of writer phases are conclusions,\n    rather than additional desired-output premises. *)\nTheorem armed_signals commitActor ticks armed old before after:\n SourceTypedRefSwapCall.Call nat unit commitActor(S key)(P.initial 0)ticks armed old->\n S.wait(S.machine before)=armed->\n S.Runs mode fuel pins ds hash parts base gate jobs owner key before after->\n P.Good(S key)(S.wait(S.machine after)) /\\ W.Safe nat unit None(S.wait(S.machine after)).\nProof.\n intros Set Bound Actual.\n destruct(R.swap_initial nat unit 0(S key)commitActor ticks armed old Set)as[Good Available].\n assert(Safe:W.Safe nat unit None armed)by(apply R.available_safe;exact Available).\n eapply history;[exact Actual|rewrite Bound;exact Good|rewrite Bound;exact Safe].\nQed.\n(** Concrete obstruction to a blanket primitive-to-old-wait erasure.\n    This is the actual signal tick by its selected owner, not an arbitrary\n    ambient update. Every other observer's phase stays unchanged, but the\n    physical cell does not. The theorem does not claim a complete reachable\n    combined driver execution or a native runtime counterexample. *)\nTheorem installer_read_take s value:\n P.threads(S.wait s)owner=P.WaitingGet->P.cell(S.wait s)=Some value->\n exists out,\n S.Step mode fuel pins ds hash parts base gate jobs owner key\n  (S.state s S.Waiting)(S.state out S.Waiting) /\\\n P.cell(S.wait out)=None /\\ P.cell(S.wait out)<>P.cell(S.wait s) /\\\n (forall observer,observer<>owner->P.threads(S.wait out)observer=P.threads(S.wait s)observer).\nProof.\n intros Waiting Cell.\n set(raw:=P.mkState None(P.replace(P.threads(S.wait s))owner(P.HeldGet value false))).\n assert(Tick:P.tick owner(S.wait s)=Some(raw,P.Silent)).\n { unfold P.tick;rewrite Waiting,Cell;reflexivity. }\n exists(S.reading s raw);split.\n - eapply S.tick;exact Tick.\n - change(P.cell raw=None /\\ P.cell raw<>P.cell(S.wait s) /\\\n    (forall observer,observer<>owner->P.threads raw observer=P.threads(S.wait s)observer)).\n   split;[reflexivity|split].\n   + rewrite Cell;discriminate.\n   + exact(SourceTypedRefThreadFrames.tick_other nat unit(S.wait s)owner raw P.Silent Tick).\nQed.\nEnd Program.\nEnd SourceParallelSignalWaitValue.\n",
+  "accepted_provider_checkpoint": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-main-stored-drain-closure-checkpoint.json",
+  "accepted_provider_checkpoint_sha256": "809b6b6f7e6d398274303fb229d64e7286142ab737e56587764acfc457969602",
+  "providers": {
+    "Syntax": {
+      "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/Syntax.v",
+      "source_sha256": "9b0ddc0b37bc98869f79ec11c29857c9896fd2150317491b5529e8d9dcc071e7",
+      "object_sha256": "2765bde6172abb3fc8f5a497bf5d078ea4f666e3e7ae9f573293cb0fdf9ca845"
+    },
+    "SourceTypedRefProtocol": {
+      "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceTypedRefProtocol.v",
+      "source_sha256": "d163c5c5ca174eb2ff9fd89678429854e247448fd429878c5ca0276c8c9a1dbc",
+      "object_sha256": "ccbbac21cf047af406bb0846080f209cb0194607186523da37fd21e568ab4064"
+    },
+    "SourceTypedRefHistory": {
+      "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceTypedRefHistory.v",
+      "source_sha256": "b36e1a12003105d0b4508a3018aa41a85a4b9866600b9e94ac46415e9dea059d",
+      "object_sha256": "034cf7d7e349d41b9f043fe3ca76c698150bddbaa9993c4f2cc61a0ab1c2d4eb"
+    },
+    "SourceTypedRefSingleWriter": {
+      "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceTypedRefSingleWriter.v",
+      "source_sha256": "91a5c30c61e296e577c5079a73f547179c5b13f54e204f3d065ecfdeb96aa847",
+      "object_sha256": "0e5d944da33da79d89b7eac70756c901c55e399d304cbdc310fd1e812a1af647"
+    },
+    "SourceTypedRefReadOnlyValue": {
+      "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceTypedRefReadOnlyValue.v",
+      "source_sha256": "b280a901b76203dec77f601e958e3b166fc848175f1069f06c9634ab09652689",
+      "object_sha256": "5e0d61e17bb1c9023f6540f9bbc11f3b5e0de996bd98e027e68204143d15440e"
+    },
+    "SourceTypedRefThreadFrames": {
+      "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceTypedRefThreadFrames.v",
+      "source_sha256": "0515adadda937433f9fef437aa35e94db11ac8a5295f8d1302114cacc0b27594",
+      "object_sha256": "7c4fdd05d8af5db1836f18ec18498531566ac0b884cc837f39cbb25855e136ef"
+    },
+    "SourceTypedRefSwapCall": {
+      "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceTypedRefSwapCall.v",
+      "source_sha256": "4f92048bad94944769db75d7a14375e2e23abbed3c40d0956407c3d02f9d82fc",
+      "object_sha256": "e0f0c26aba2e60b1fb2a9f42a4dd7213ce1f1ee6978c159818d44d62cae190ba"
+    },
+    "SourcePromiseSignalInstruction": {
+      "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourcePromiseSignalInstruction.v",
+      "source_sha256": "1ce2a409a75bb49a982481dbc17b805b060c6278d07c418aabfeb96f8665690d",
+      "object_sha256": "908532cc38b5ef27f396be2a72e261d5388735c1c13cc6c50d33d49b68d6721c"
+    },
+    "SourceParallelRuntimeControlledWait": {
+      "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelRuntimeControlledWait.v",
+      "source_sha256": "61e7342265862ef9d20b6b5e68c4a1bd93fb75b651f5e2a92184c15f8d393830",
+      "object_sha256": "41692762cc7287b3f76107a3a427d7339b9e7742845b7c856df96efe273d40ad"
+    },
+    "SourceParallelRuntimeControlledWaitReceipt": {
+      "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelRuntimeControlledWaitReceipt.v",
+      "source_sha256": "79ba85797594579683a8d5e49f8b3a487dedcdea5e689a8ff2f9e60b87ab44b9",
+      "object_sha256": "1af780dbb319a3cad01de6139703d0a2e69e796fe4656047b24f7c6cecd1ce52"
+    },
+    "SourceParallelRuntimeControlledWaitState": {
+      "source_path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourceParallelRuntimeControlledWaitState.v",
+      "source_sha256": "32c79e8177f1aca969651ab9ec60a394f896e1db6b2eefe670996fcbe0ab8d2c",
+      "object_sha256": "ba037ada068a762759f6496144e2b85b30f8c0b698112e9c726cc52e34af8fea"
+    }
+  },
+  "planned_exports": [
+    "one",
+    "history",
+    "armed_signals",
+    "installer_read_take"
+  ],
+  "literal_source": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-leche/ConLeche/Driver/ParInstall.lean",
+    "sha256": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787",
+    "first_line": 630,
+    "last_line": 646,
+    "text": "  | some st => st.set (.done q)\n  | none => pure ()\n  -- The handshake with `waitDone`: each side STORES (here the state,\n  -- there `commitWait`) and then LOADS the other's.  `IO.Ref`'s get and\n  -- set are sequentially consistent atomic exchanges (the runtime's\n  -- `lean_st_ref_get`/`_set` on a shared ref), so the two stores are\n  -- ordered and at least one side sees the other's: either the commit\n  -- thread sees `.done` and does not sleep, or this thread sees\n  -- `commitWait = k + 1` and signals.  The empty lock/unlock orders the\n  -- signal after the commit thread's own check under the lock, so the\n  -- signal cannot fall between that check and its `wait`.\n  if (\u2190 sh.commitWait.get) == k + 1 then\n    sh.commitLock.lock\n    sh.commitLock.unlock\n    sh.commitCv.notifyOne\n  let next \u2190 release sh.sched k\n  pure (q, next)\n"
+  },
+  "concrete_obstacle": {
+    "old_provider": "SourceParallelRuntimeControlledWait.interleave",
+    "old_required_frame": "cell (SignalInstruction.wait out) = cell (RuntimeWaitPrimitives.wait s)",
+    "literal_tick": "WaitingGet + Some value -> HeldGet value false + None",
+    "other_observer_phase": "unchanged when observer differs from selected reader",
+    "implication": "Even an owner-selected literal read tick need not satisfy the old physical-cell equality. No all-primitive erasure to old Runs is claimed."
+  },
+  "discharged_source_premise": "Given actual arming set from initial zero and actual signal instruction history, the logical reference value and absence of writer phases are derived at the endpoint. Physical emptiness is allowed by the existing Good invariant.",
+  "prospective_next_step": "A separately named finer blocked-wait source relation should use derived logical-value and observer-thread/mutex facts. Its runtime projection/receipt path must be proved; replacing the accepted old interleave premise in place is not authorized. Alternatively a source-proved macro compression must retain all other actor steps and cannot assume endpoint equality.",
+  "limitations": [
+    "The four bodies are source drafts, not compiled or kernel checked.",
+    "Safe is explicitly required by the general one/history lemmas and is derived from the actual arming call in armed_signals.",
+    "The arming theorem covers the initially-zero reference and a subsequent signal-only interval; arbitrary repeated main writes are not silently included.",
+    "SignalInstruction still permits a chosen tick actor; the global worker/main PC provenance remains unproved. The obstruction chooses the actual owner.",
+    "The obstruction is a local protocol transition, not a proved reachable complete native program execution.",
+    "No termination, fairness, actor-to-native identity, or complete driver result is asserted."
+  ],
+  "accepted_sources_edited": false,
+  "compiler_proof_parent_FIFO_Git_actions": false
+}
