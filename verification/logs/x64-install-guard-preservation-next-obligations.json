@@ -1,0 +1,34 @@
+{
+  "recorded_utc": "2026-12-03T12:37:47.208198+00:00",
+  "scope": "Read-only source review for continuation; no theorem or accepted boundary added by this report.",
+  "files": {
+    "rocq/AguaLArenaStoreProbe.v": "7100a0d1527871e930e1cebc264b2b4b59a12c9d8e19d57309f0dca8ffac6c8f",
+    "rocq/AguaLArenaProbeHit.v": "0af4c3e8bce77de6999f8b60ce070e72a42ca8c2592eb7f7bef603d4670d855e",
+    "rocq/AguaLArenaUniverseListInternFind.v": "58a2407d72a42e421bdb421e954c9c9de4847ad152b98802f9bacce4f6bb7cf2",
+    "rocq/AguaLArenaUniverseListInternTail.v": "37601666f7d1506e9b0ce6395f7f10d361646a4b80886fad0745a19dd8d1072d",
+    "rocq/AguaLArenaUniverseListInternScratch.v": "7028b08fe36436a56ae20d6b8aca7c5134163027e7e5b0a1a8fd1c4af4c5173d",
+    "rocq/AguaLArenaUniverseListPushPrefix.v": "af4b4d8680938cc2e51a82dc6471892f6b10e542e08e86bf961d79f43cc9f835",
+    "rocq/AguaLArenaUniverseListInternBounded.v": "3cc7afd22f531ecf4d733789302c5f696fe9d329bda2112281f75ec59552ffcd",
+    "rocq/AguaLFrontFullMemoryExprTable.v": "9b45d83c442f473a3a60d5269d9b6821d61429908ec419b177cb5bb03024196e",
+    "rocq/AguaLFrontFullTypeReadback.v": "122ac96d8ba87f93c4322ddc7e8204be1f83e8faa0abd2a03bfad2d2fac94373"
+  },
+  "next_proof_steps": [
+    {
+      "obligation": "Preserve old complete expression decoding after str_ls1",
+      "method": "Compose the new preservation theorem with full_memory_expr_readback, full_memory_expr_meaning_extend (same name/level/expression graphs, extended universe-list graph), and full_type_readback. This derives a post-readback fuel rather than assuming a post-state decoder."
+    },
+    {
+      "obligation": "Preserve live-slice bounds for repeated str_ls1 calls",
+      "method": "Derive nonwrapping one-word pool advance from incoming PoolOK; use string_write_pool_bounded, literal_pool_bounded_string, universe_list_pool_bounded_frame, universe_list_extra_name_bounded, universe_list_literal_bound, and the already-proven universe_list_intern_bounded for the actual source bindings."
+    },
+    {
+      "obligation": "Returned universe-list handle bound",
+      "method": "Extract the actual probe hit index bound from probe_hit and the complete TierRelation slot bound; retain it through both persistent and scratch hit branches. For push branches recover PushRoom from universe_list_push_prefix. Do not infer word equality or a numeric handle bound merely from decoded-handle equality."
+    },
+    {
+      "obligation": "Whole allocating guard closure",
+      "method": "Compose these leaf preservation proofs with the remaining expression/level constructor append proofs through install_header and install_value_guards, then prove final installed environment interpretation."
+    }
+  ],
+  "full_port_complete": false
+}
