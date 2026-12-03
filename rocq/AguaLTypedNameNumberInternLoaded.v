@@ -40,7 +40,7 @@ Theorem intern_nnum_raw hashes st rank pre num fuel s values final :
   Ok(values,final) ->
  exists h ns,ConcreteNumberIntern hashes st rank(@decode NameKind pre)num s values final h ns.
 Proof.
- intros WF Fits Valid Stores Pre Run;apply intern_nnum;try assumption.
+ intros WF Fits Valid Stores Pre Run;apply intern_nnum with(fuel:=fuel);try assumption.
  rewrite(encode_decode NameKind pre Pre);exact Run.
 Qed.
 
@@ -70,7 +70,7 @@ Theorem intern_nnum_raw_am hashes a rank pre num fuel s values final :
   s values final h ns /\
  internNNode hashes(numberQuery(@decode NameKind pre)num)a=ArenaOK(h,withArenaNames a ns).
 Proof.
- intros WF Fits Valid Stores Pre Run;apply intern_nnum_am;try assumption.
+ intros WF Fits Valid Stores Pre Run;apply intern_nnum_am with(fuel:=fuel);try assumption.
  rewrite(encode_decode NameKind pre Pre);exact Run.
 Qed.
 

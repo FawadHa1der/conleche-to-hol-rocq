@@ -50,9 +50,13 @@ Lemma number_probe_bound m t tb pre num i j d :
  nameNumberProbe m t pre num=[W 1;i;j;d] -> U i<nodeCapacity(constructorSchema CNum).
 Proof.
  intros Rel Layout Probe.
- exact(proj2(store_probe_hit_index_bounds(word*word)word NameKind(constructorSchema CNum)
+ Local Transparent nameNumberProbe.
+ unfold nameNumberProbe in Probe.
+ pose proof(proj2(store_probe_hit_index_bounds(word*word)word NameKind(constructorSchema CNum)
   pairEq NameNumberRecord nameNumberHash(fun m t i key=>key=nameNumberHash m t i)
-  m t tb(nameNumberMatch m t pre num)false(fnvPair pre num)(fnvPair pre num)i j d Rel Layout Probe)).
+  m t tb(nameNumberMatch m t pre num)false(fnvPair pre num)(fnvPair pre num)i j d Rel Layout Probe))as Bound.
+ exact Bound.
+
 Qed.
 
 Theorem number_scratch_actual graph p fuel findName pushName sb s r final dd :
@@ -64,6 +68,7 @@ Theorem number_scratch_actual graph p fuel findName pushName sb s r final dd :
  exists value,r=Returned[value] /\ ConstructorFrame CNum(heap s)(heap final) /\
  NumberScratchOutcome graph(heap s)(locals s 0)(locals s 1)dd value(heap final).
 Proof.
+ Local Opaque nameNumberProbe.
  intros Stores Mode Hash SB Find Push Run.
  pose proof Stores as[_[_[_[_[_[Persistent[Scratch[Layout0 Layout1]]]]]]]].
  unfold packedScratch in Run;cbn[step]in Run.
@@ -90,6 +95,7 @@ Proof.
    subst signal;rewrite packed_return in Run;injection Run as Signal Output;subst r final.
    exists(add sb(locals after 5));split;[reflexivity|split;[exact Frame|right]].
    split;[exact Miss|split;[rewrite Index,SB;symmetry;apply handle_from_base|exact Post]].
+
 Qed.
 
 Theorem number_body_actual graph p fuel findName pushName pb sb s r final dd :
@@ -143,6 +149,7 @@ Proof.
      split;[exact Miss|split;[symmetry;exact On|split]].
      * rewrite Index,PB;symmetry;apply handle_from_base.
      * exact Post.
+
 Qed.
 
 Theorem number_invoke_actual graph p fuel name findName pushName pb sb s pre num values final dd :
@@ -164,6 +171,7 @@ Proof.
   as[value[Signal[Frame Outcome]]].
  subst r;cbn[retVal]in Values;subst final;split;[reflexivity|].
  exists value;split;[exact Values|split;assumption].
+
 Qed.
 
 End AguaLTypedNameNumberInternExecution.

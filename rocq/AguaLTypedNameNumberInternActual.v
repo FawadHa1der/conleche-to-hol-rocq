@@ -83,7 +83,7 @@ Proof.
    + destruct Push as[MissS[Value Post]].
      rewrite(number_find_scratch_word hashes st rank parent num WF Fits)in MissS.
      apply number_miss_typed with(rank:=rank)(m:=m);try assumption.
-     * unfold nStoreFind;rewrite MissP,On;exact MissS.
+     * unfold nStoreFind,numberQuery;rewrite MissP,On;exact MissS.
      * rewrite On;exact Value.
      * rewrite On;exact Post.
  - destruct Push as[MissP[Off[Value Post]]].

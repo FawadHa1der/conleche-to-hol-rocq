@@ -1,0 +1,377 @@
+{
+  "schema_version": 1,
+  "status": "independent_source_review_complete_UNREADY_draft_with_two_required_future_corrections",
+  "reviewer": "/root/typed_arena_cache_state",
+  "independence": "Reviewer did not author or edit this package; source/metadata inspection and streaming hashes only.",
+  "reviewed_package_files": [
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage2-proof-draft-review-v1.json",
+      "sha256": "4a9c7d715ab7dcfbbdd4fd22fbb39b2133be3e7e137fb30c538eb9fa8eeb13fe"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage2-proof-parent-lineage-v1.json",
+      "sha256": "cde12e8dcd94dd3e34fe1a3f16f86c23c254dffe25e5c76e0b5aef131f88bbd6"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage2-proof-admission-v1.ml",
+      "sha256": "6e16cdf65357dc6b24a13d0cf60e680870998b6036adcee68dcb0438297cbae0"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage2-proof-server-v1.ml",
+      "sha256": "c35464af3c30a313b196651d3085eb2148cf04a5013d28ff83bc477deb3e3031"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage2-proof-v1.py",
+      "sha256": "5cfaf954ab0f2d68b1d63800a7fd039171250b2913738b85c97820579061a3b7"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage2-proof-proposal-v1.json",
+      "sha256": "14075e08e9e23049950f0cc1ee4c055a6c439f02364b506e68dde52172451463"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage2-proof-controls-build-v1.py",
+      "sha256": "275990766a9cefc66a04043ee59faa1ea3f993a098933027f2198b2b460e452a"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage2-proof-controls-build-proposal-v1.json",
+      "sha256": "99f6d89d4f985423ac21fd22b2779f390b0fe86a44c1fb9cebeee1c86e164835"
+    }
+  ],
+  "verdict": {
+    "current_UNREADY_fail_closed": true,
+    "ready_for_controller_build": false,
+    "ready_for_HOL_execution": false,
+    "automatic_acceptance_promotion": false,
+    "full_port_complete": false
+  },
+  "findings": [
+    {
+      "id": "HOLS2-REVIEW-GATE",
+      "priority": 2,
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage2-proof-v1.py",
+      "lines": [
+        18,
+        25
+      ],
+      "title": "Require the controller root artifact review before future proof launch",
+      "observation": "The runnable gate requires compiled_target_root_review but never references control_compiled_root_review. The latter exists in the frozen proposal and remains null. Thus a future proposal can satisfy the implemented gate while this declared review stage is absent.",
+      "impact": "No execution bypass in this frozen UNREADY proposal: its status check fails first. This is a missing readiness prerequisite for materializing the later runnable version.",
+      "required_correction": "Require control_compiled_root_review to be non-null before any identity/memory/FIFO work, validate its exact path/hash against immutable pinned inputs and link it to the same two-controller receipt/object set. Apply equivalent pin/reference validation to all required receipt/review fields in the materialized version.",
+      "evidence_kind": "Static control-flow/field-reference inspection only; no runner invocation."
+    },
+    {
+      "id": "HOLS2-STATE-ROWS",
+      "priority": 2,
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage2-proof-v1.py",
+      "lines": [
+        99,
+        159
+      ],
+      "title": "Reject unrecognized stage-2 protocol rows explicitly",
+      "observation": "rows_for counts only the exact requested label prefix. collect_state_ledger has no exhaustive scan of all rows beginning with [DYNAMIC RESTORE STAGE2 . An additional row with an unknown label is ignored while all expected counts and marker positions remain unchanged.",
+      "unexecuted_counterexample_schema": "Append a complete extra line such as [DYNAMIC RESTORE STAGE2 UNEXPECTED] 00 to an otherwise accepted tail. No existing known-label regex/count/order condition depends on that line.",
+      "impact": "The collector does preserve every row emitted by the currently pinned auditor, but its stated malformed/extra-record fail-closed scope is too broad. This does not itself establish an incorrect theorem or skip the mandatory independent semantic audit.",
+      "required_correction": "In a new version classify every stage-2 protocol line against the complete allowed label/grammar set, reject unknown labels and noncanonical delimiter variants, and ensure all classified rows are consumed exactly once. Keep non-protocol HOL progress output separate.",
+      "evidence_kind": "Static parser inspection; no collector, monitor, synthetic runner or HOL job executed."
+    }
+  ],
+  "checks": {
+    "package_integrity": {
+      "files": 8,
+      "all_expected_hashes_match": true,
+      "combined_proposal_unique_pins": 1820,
+      "all_combined_pins_rehashed_match": true,
+      "method": "F_NOCACHE streaming SHA256 of regular files/regular symlink targets; no FIFO opening. The union count1820 is independently reported rather than copying the author count1819."
+    },
+    "entry_gates": {
+      "proof_run_flag": "UNREADY status assertion at line18 precedes every identity/host/FIFO action.",
+      "proof_metadata_only": "UNREADY non-run path verifies pins and exits at lines28-30 before process queries.",
+      "builder_run_flag": "UNREADY status assertion at line18 precedes host/process/directory work.",
+      "builder_metadata_only": "Without --build-reviewed the helper exits at lines45-48 before preflight and mkdir.",
+      "unknown_output_handling": "All cmo_sha256,cmi_sha256,self_crc fields for 33 prerequisite outputs and two controller outputs are null; pending33 CMI hashes/CRCs also remain null. No missing hashes were invented or updated."
+    },
+    "lineage": {
+      "historical_parents": 18,
+      "unique_pids": 18,
+      "identities": [
+        {
+          "pid": 25967,
+          "pgid": 25967,
+          "start_lstart": "Wed Dec  2 12:03:09 2026",
+          "command": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlrun /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/session-build-v1/kernel /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/foundation17-session-v1"
+        },
+        {
+          "pid": 27106,
+          "pgid": 27106,
+          "start_lstart": "Wed Dec  2 06:29:40 2026",
+          "command": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlrun /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/session-build-v1/kernel /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/foundation17-session-v1"
+        },
+        {
+          "pid": 47285,
+          "pgid": 47285,
+          "start_lstart": "Wed Dec  2 07:51:24 2026",
+          "command": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlrun /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/session-build-v1/kernel /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/foundation17-session-v1"
+        },
+        {
+          "pid": 76030,
+          "pgid": 76030,
+          "start_lstart": "Wed Dec  2 06:45:51 2026",
+          "command": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlrun /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/session-build-v1/kernel /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/foundation17-session-v1"
+        },
+        {
+          "pid": 77581,
+          "pgid": 77581,
+          "start_lstart": "Wed Dec  2 08:58:21 2026",
+          "command": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlrun /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/session-build-v1/kernel /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/foundation17-session-v1"
+        },
+        {
+          "pid": 79117,
+          "pgid": 79117,
+          "start_lstart": "Wed Dec  2 05:42:43 2026",
+          "command": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlrun /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/session-build-v1/kernel /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/foundation17-session-v1"
+        },
+        {
+          "pid": 87910,
+          "pgid": 87910,
+          "start_lstart": "Wed Dec  2 09:45:52 2026",
+          "command": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlrun /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/session-build-v1/kernel /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/foundation17-session-v1"
+        },
+        {
+          "pid": 48610,
+          "pgid": 48610,
+          "start_lstart": "Wed Dec  2 13:02:15 2026",
+          "command": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlrun /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/session-build-v1/kernel /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/foundation17-session-v1"
+        },
+        {
+          "pid": 56530,
+          "pgid": 56530,
+          "start_lstart": "Wed Dec  2 13:25:27 2026",
+          "command": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlrun /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/session-build-v1/kernel /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/foundation17-session-v1"
+        },
+        {
+          "pid": 74134,
+          "pgid": 74134,
+          "start_lstart": "Wed Dec  2 13:45:48 2026",
+          "command": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlrun /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/session-build-v1/kernel /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/foundation17-session-v1"
+        },
+        {
+          "pid": 93467,
+          "pgid": 93467,
+          "start_lstart": "Wed Dec  2 14:20:54 2026",
+          "command": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlrun /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/session-build-v1/kernel /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/foundation17-session-v1"
+        },
+        {
+          "pid": 3731,
+          "pgid": 3731,
+          "start_lstart": "Wed Dec  2 14:42:47 2026",
+          "command": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlrun /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/session-build-v1/kernel /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/foundation17-session-v1"
+        },
+        {
+          "pid": 20636,
+          "pgid": 20636,
+          "start_lstart": "Wed Dec  2 15:16:27 2026",
+          "command": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlrun /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/session-build-v1/kernel /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/foundation17-session-v1"
+        },
+        {
+          "pid": 40878,
+          "pgid": 40878,
+          "start_lstart": "Wed Dec  2 17:22:51 2026",
+          "command": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlrun /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/session-build-v1/kernel /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/foundation17-session-v1"
+        },
+        {
+          "pid": 36025,
+          "pgid": 36025,
+          "start_lstart": "Wed Dec  2 20:39:56 2026",
+          "command": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlrun /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/session-build-v1/kernel /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/foundation17-session-v1"
+        },
+        {
+          "pid": 71438,
+          "pgid": 71438,
+          "start_lstart": "Wed Dec  2 22:25:41 2026",
+          "command": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlrun /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/session-build-v1/kernel /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/foundation17-session-v1"
+        },
+        {
+          "pid": 78987,
+          "pgid": 78987,
+          "start_lstart": "Wed Dec  2 22:55:03 2026",
+          "command": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlrun /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/session-build-v1/kernel /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/foundation17-session-v1"
+        },
+        {
+          "pid": 62504,
+          "pgid": 62504,
+          "start_lstart": "Thu Dec  3 13:15:48 2026",
+          "command": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlrun /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/session-build-v1/kernel /Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/hol-restoration-v1/foundation17-session-v1"
+        }
+      ],
+      "baseline_counts": [
+        282,
+        83,
+        185,
+        118,
+        199,
+        75,
+        223,
+        289,
+        324,
+        359,
+        394,
+        429,
+        434,
+        438,
+        433,
+        437,
+        441,
+        446
+      ],
+      "exact_sequence_matches_accepted_root17_plus_new_parent": true,
+      "prior17_match_previous_authentication": true,
+      "selected_parent_matches_accepted_endpoint": true,
+      "selected_pid": 62504,
+      "selected_pgid": 62504,
+      "selected_baseline_units": 446,
+      "fresh_liveness_checked": false,
+      "launch_obligation": "Actual runner must freshly authenticate all18 exact PID/PGID/start/full-command identities, idle groups/no children, unchanged metadata and selected baseline before request, and retain before/after identity records."
+    },
+    "load_set": {
+      "old_units": 446,
+      "new_loads": 35,
+      "new_units": 481,
+      "all_load_units_unique_and_disjoint_from_old": true,
+      "expected_baseline_is_exact_sorted_union": true,
+      "order": "admission; prestate; exact31 source units; export/state auditor; retained-server controller",
+      "load_objects_match_pending_output_sequence": true,
+      "request_bytes": 5589,
+      "request_sha256": "6bce0ae08b8def8374c157371c9fd9994950ad96cdc7bcc3a796a6f59bf41104"
+    },
+    "guards": {
+      "proof": {
+        "seconds": 180,
+        "group_rss_kib": 1048576,
+        "host_free_kib": 2097152,
+        "host_free_percent": 20,
+        "prelaunch_free_kib": 6291456
+      },
+      "compile": {
+        "seconds_per_command": 30,
+        "group_rss_kib": 1048576,
+        "host_free_kib": 2097152,
+        "host_free_percent": 20,
+        "prelaunch_free_kib": 3145728
+      },
+      "unchanged_from_accepted_templates": true,
+      "compile_selected_interfaces_existing": 430,
+      "compile_selected_interfaces_pending": 33,
+      "compile_selected_interfaces_future": 463,
+      "nostdlib": true,
+      "include_scope": "Only fresh controls build directory and its pinned interfaces directory."
+    },
+    "monitor_source_comparison": {
+      "runner_identical_function_ASTs": [
+        "sha",
+        "write_complete",
+        "host",
+        "rows",
+        "identity",
+        "complete_lines",
+        "present",
+        "interrupted",
+        "expired",
+        "record_new",
+        "frame_check"
+      ],
+      "runner_changes": {
+        "authenticate_retained_parents": "only17=>18",
+        "discover_for_cleanup": "only stage1=>stage2 target marker"
+      },
+      "new_function": "collect_state_ledger",
+      "builder_all11_function_ASTs_identical": true,
+      "builder_functions_include_nested_validate_import": true,
+      "strict_import_parser_unchanged": true,
+      "ML_controls_changes": "Only target parent PID, target directories, nonce and stage markers versus accepted controls; copied pure closed-state/write helpers unchanged."
+    },
+    "request_framing": {
+      "source_only_review": true,
+      "write_complete_AST_unchanged": true,
+      "handles_payload_larger_than_PIPE_BUF": true,
+      "mechanism": "Nonblocking chunks no larger than queried PIPE_BUF; records short writes, EINTR/EAGAIN, byte offsets and signal-masked completion accounting; checks unchanged resource/deadline/selected-parent conditions between chunks; incomplete request is unaccepted. No queue opened by this review."
+    },
+    "capture": {
+      "ordered_exports": 146,
+      "exact_original_export_quotations_match_metadata": true,
+      "ordered_declaration_pairs": 37,
+      "exact_declaration_quotations_and_close_flags_match_metadata": true,
+      "registration_witnesses": 46,
+      "exact_witness_names_and_order_match": true,
+      "source_axiom_pairs": 3,
+      "new_type_count": 3,
+      "new_type_names": [
+        "source_mode_memos",
+        "source_cached_state",
+        "source_major_branch"
+      ],
+      "new_definition_and_constant_counts": null,
+      "dynamic_registry_capture": "Pinned auditor snapshots actual prior registries, preserves old definition/rewrite conclusions and order, preserves old type/constant entries, emits every actual new definition conclusion and constant atom+type encoding and every new type. Parser captures exact dynamically counted arrays without inventing future hashes/counts.",
+      "hypotheses": "Actual pinned auditor checks empty hypotheses and closed exported/generated-definition conclusions; registration witnesses check empty hypotheses. No separate serialized hypothesis terms are claimed.",
+      "semantic_audit": "Native HOL aconv/closedness checks precede capture; independent structural term/registration audit remains explicitly pending. The runner never promotes the evidence to accepted."
+    },
+    "success_boundary": {
+      "actual_child_exit_zero_required": true,
+      "old_parent_PASS_then_EXIT0_then_READY_required": true,
+      "new_parent_baseline481_and_READY_required": true,
+      "new_parent_idle_group_and_origin_nonce_required": true,
+      "all18_retained_before_after_required": true,
+      "failure_cleanup_scope": "Only exact authenticated new child/warm groups; retained old parent is excluded. No cleanup/process action performed in review."
+    }
+  },
+  "additional_reviewed_inputs": [
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage2-prestate-v1.ml",
+      "sha256": "d4172c6b7f482f722e7fd6e62bd3d78a14c8930ec26fe28e5b0a471ffe96fddd"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage2-export-audit-v1.ml",
+      "sha256": "cd58e6c4da80256130cf12e44bcacca46b7284a68c757b644bd1f597e2126906"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage1-proof-v2.py",
+      "sha256": "4946c5b3bdd3950c762f80fa8c537f1896e7228e050054eb081925466641f28e"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage1-proof-controls-build-v1.py",
+      "sha256": "c71e373a8a5f0d1e2d550d184fc0521b17e0ac0daf1fd927ab003160cab3357d"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage1-root-postrun-identity-review.json",
+      "sha256": "03f78184eed1a85927b15656f15759641cdaafc34a0281da5fbb6716a7f3f758"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage1-proof-parent-auth-v1.json",
+      "sha256": "4af26bb5f57cb74ab555a45bd5398c6c97e393ebdd1645e23f60735a9f721c50"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/hol-native-dynamic-restore-stage1-root-endpoint-review.json",
+      "sha256": "c4cd65cbdf91e57e640331222dc666e77a7379af4cfcc3af5df39ebb57cc307a"
+    }
+  ],
+  "execution_performed": {
+    "compiler": false,
+    "kernel": false,
+    "HOL": false,
+    "runner_or_builder_invoked": false,
+    "collector_invoked": false,
+    "ps_or_process_liveness": false,
+    "FIFO_access": false,
+    "signals": false,
+    "new_parent_created": false
+  },
+  "current_build_information": "Root reported an ordinary prerequisite compilation failure at Source_inference_frame_atoms (SOURCE_LEVELS_RANGE unbound), with only five units completed. This review does not certify or consume those outputs; frozen draft33+2 actual hashes remain null.",
+  "required_next_steps": [
+    "Keep this eight-file draft frozen and UNREADY.",
+    "Address both findings in versioned runnable preparation; independently review the new versions.",
+    "Complete actual prerequisite compilation with any faithful source correction separately evidenced; audit all33 CMO/CMI/selfCRC/import/descriptor outputs.",
+    "Materialize and review463-interface controller build, compile/audit both controls under unchanged3GiB guards.",
+    "Materialize proof proposal with35 actual output pins and every required review, then unchanged6GiB admission and fresh18-parent authentication.",
+    "After actual HOL run independently parse original/export/declaration/registration terms and every generated registry delta; perform fresh19-parent endpoint review."
+  ],
+  "scope": "Independent review of frozen source/metadata draft only. No acceptance of future compiled artifacts, theorem executions, process liveness, full HOL port or native end-to-end endpoint."
+}

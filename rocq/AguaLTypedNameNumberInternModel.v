@@ -80,8 +80,8 @@ Proof.
  intros Stores Cap;rewrite(number_typed_count st m(nScratchOn st)parent num Stores).
  unfold nStoreFresh,nSelected,numberTypedTier,numberQuery,nStoreCapOK in *.
  destruct(nScratchOn st).
- - exact(number_fresh_word(nScr st)parent(Z.to_nat(U num))(HW 1)ltac:(rewrite HU_HW;split;reflexivity)Cap).
- - exact(number_fresh_word(nPers st)parent(Z.to_nat(U num))(HW 0)ltac:(rewrite HU_HW;split;reflexivity)Cap).
+ - exact(number_fresh_word(nScr st)parent(Z.to_nat(U num))(HW 1)ltac:(change(0<=1<2);lia)Cap).
+ - exact(number_fresh_word(nPers st)parent(Z.to_nat(U num))(HW 0)ltac:(change(0<=0<2);lia)Cap).
 Qed.
 
 Theorem number_after_typed_projection hashes st rank m parent num :

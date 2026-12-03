@@ -1,0 +1,953 @@
+{
+  "schema_version": 1,
+  "status": "PASS independent source review; uncompiled draft and additional dependency audit required",
+  "reviewer": "arena_operation_review",
+  "self_authored_target": false,
+  "recorded_utc": "2026-12-03T18:51:27.852407+00:00",
+  "source": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanUtf8DecodeEncode.v",
+    "sha256": "f3e1a6c9059b0833ef2d445729ff0518b3b161bb660c6356067f50039d8b568e"
+  },
+  "immutable_original": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-string-utf8-converse-originals/ScanUtf8DecodeEncode.v",
+    "sha256": "f3e1a6c9059b0833ef2d445729ff0518b3b161bb660c6356067f50039d8b568e"
+  },
+  "source_checkpoint": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-string-utf8-converse-source-checkpoint.json",
+    "sha256": "ab8da08a53b00accfc26a40da3b2142ac6a16dc1e4c225041b162cc67e4d0e56"
+  },
+  "source_matches_frozen_original": true,
+  "physical_line_count": 223,
+  "proof_scripts": 12,
+  "reviewed_statements": [
+    {
+      "name": "range_bounds",
+      "statement": "range_bounds lo hi a : Scan.inRange lo hi a=true -> lo<=a<=hi.",
+      "sha256": "deef546940e26cf2e2403b981481469957718ae1cf07b7821604371400494d7d"
+    },
+    {
+      "name": "encode_one",
+      "statement": "encode_one a : a<128 -> ScanUtf8Encode.encode a=[a].",
+      "sha256": "54d2a51218a9742c0c794e82f48fe58aff4e0b7450f57b360affb232a7b1d649"
+    },
+    {
+      "name": "encode_two",
+      "statement": "encode_two a b : Scan.inRange 194 223 a=true -> Scan.cont b=true ->\n  ScanUtf8Encode.encode((a-192)*64+b-128)=[a;b].",
+      "sha256": "66b3583a7601de74af951b8e49a8bf412790a6dcdf43ea13a2b12298e7763dc5"
+    },
+    {
+      "name": "encode_three",
+      "statement": "encode_three a b c : 224<=a<=239 ->\n  ScanUtf8CheckedRange.second3 a b=true -> Scan.cont c=true ->\n  ScanUtf8Encode.encode((a-224)*4096+(b-128)*64+c-128)=[a;b;c].",
+      "sha256": "4d0285b65b9b79e5422e8812250bf626b786f9811663b801843171ce3acca589"
+    },
+    {
+      "name": "encode_four",
+      "statement": "encode_four a b c d : Scan.inRange 240 244 a=true ->\n  ScanUtf8CheckedRange.second4 a b=true -> Scan.cont c=true -> Scan.cont d=true ->\n  ScanUtf8Encode.encode((a-240)*262144+(b-128)*4096+(c-128)*64+d-128)=[a;b;c;d].",
+      "sha256": "c9e86ebce8fdc410805fb7587e0bc3cb3b08369837f03bdfca8422f6f95c5199"
+    },
+    {
+      "name": "step_prefix",
+      "statement": "step_prefix bytes cp n : Forall(fun b=>b<256)bytes ->\n  ScanUtf8List.step bytes=Some(cp,n) ->\n  ScanUtf8Encode.encode cp=firstn n bytes.",
+      "sha256": "e415eae86378c9437edbbb4a662be323584d4202e66c3441433de07a08b3bbd2"
+    },
+    {
+      "name": "step_split",
+      "statement": "step_split bytes cp n : Forall(fun b=>b<256)bytes ->\n  ScanUtf8List.step bytes=Some(cp,n) ->\n  bytes=ScanUtf8Encode.encode cp++skipn n bytes.",
+      "sha256": "44232e296d6b3320da90b39ce07a3efb2e6a1e6a0f675f622249e4f41435ae76"
+    },
+    {
+      "name": "fuel_reencode",
+      "statement": "fuel_reencode fuel bytes scalars : Forall(fun b=>b<256)bytes ->\n  ScanUtf8List.decodeFuel fuel bytes=Some scalars ->\n  ScanUtf8Encode.encodeList scalars=bytes.",
+      "sha256": "90e8b1768cb61dc0ee89a71d7e812f7ade16bc7f12deded3de2362853300e902"
+    },
+    {
+      "name": "decoded",
+      "statement": "decoded bytes scalars : Scan.decodeUTF8 bytes=Some scalars ->\n  ScanUtf8Encode.encodeList scalars=bytes.",
+      "sha256": "46aa547ca095b2e770a3cee9ba58281a91056383a1c6bdb92acbd4392ce7681b"
+    },
+    {
+      "name": "decoded_iff",
+      "statement": "decoded_iff bytes scalars : Scan.decodeUTF8 bytes=Some scalars <->\n  Forall ScanUtf8Roundtrip.Scalar scalars /\\ bytes=ScanUtf8Encode.encodeList scalars.",
+      "sha256": "d4da3d4e872eee85e49764cd9e1049b60e74c808edb2c46ca3dcf1218ba87f14"
+    },
+    {
+      "name": "decoder_injective",
+      "statement": "decoder_injective left right scalars :\n  Scan.decodeUTF8 left=Some scalars -> Scan.decodeUTF8 right=Some scalars -> left=right.",
+      "sha256": "3d26593d08093161a52ff0a9f88e178b6c12577b2d0c1d4471f657781a045388"
+    },
+    {
+      "name": "valid_iff",
+      "statement": "valid_iff bytes : Scan.validUTF8 bytes=true <-> StringStorage.Valid bytes.",
+      "sha256": "baf7b3dfa45204567616c8207d1ec4a818111fcd0ac4d4af6605375dcfac5d2c"
+    }
+  ],
+  "checkpoint_referenced_pins_verified": [
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-bridge-plan.json",
+      "sha256": "a762adb50e887edcfd013e3430b4068bc9222d49950c0db9d96e9c1b9e613d03"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/Scan.v",
+      "sha256": "cb8e377fdf484e7c8735df85c539880e70306b4e23076eff318644a0a2188f9c"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanUtf8ByteClass.v",
+      "sha256": "16f027b975285959add2297273a62110f64bb8ef3022103152ad5b8496087b81"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanUtf8CheckedRange.v",
+      "sha256": "259b3d9d736434b512a1cedb29267f63512f726411fdf62070e859137d276ad8"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanUtf8Scalar.v",
+      "sha256": "d94854e3e8ff8170379bdd7c31a24c3e2fe36c82755fcc8a1a5a3556e46c912e"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanUtf8List.v",
+      "sha256": "506c153d06b01062d769e17915396a0170f19a3e99786b413c7bf7c5e9742300"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanUtf8Encode.v",
+      "sha256": "efbb7fdc42bcf68d17885c65687edabb516f2d30b73122037be3a5adc433577d"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanUtf8Roundtrip.v",
+      "sha256": "bfe4dbf6152eef88b7fab02bcb0f1a2283a634631675519f49bf02438b626c2a"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanDecodedBytes.v",
+      "sha256": "802073431dc82e06ca8f1d7e47eeda1104d050f32f4521ca43ce40527cea92de"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanDecodedScalars.v",
+      "sha256": "30b814684cb8991d7974c31524c7f5b6344fd29e39c789f5b20e1217a603ec03"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/StringStorage.v",
+      "sha256": "0993f4572d2e381fe7b3e40304c8a24cce8b473f43680b5cc1b22c27141ea583"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanUtf8Checked.v",
+      "sha256": "ab2f44d9f080d4cc54fc93628c9b48719cac24ba7352c887b98b0d56260d31d9"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanUtf8Assembly.v",
+      "sha256": "4c26ea2bbfc67a70b1d9b47b7377e372c89100ac4e940200fcc167809e43654d"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanUtf8Size.v",
+      "sha256": "97330f220cd76d03dd5987c6e662bbc977842f1485d3959778ba9b2851e476b8"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/lean-toolchain",
+      "sha256": "0816e18fa571a1477a94f003204969289f1903622cedc5b39dee12f4376f084a"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Arena/LitRefine.lean",
+      "sha256": "0a0232aa939cb86adbc84d063a8ffc29eab95a0ae785c7a09bac47898d52d1bd"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Arena/NStrRefine.lean",
+      "sha256": "f7a601ee59b35aa0e91aeedfda2cd0a3f6869cc23bd0b7d28f2b5f128fac42c5"
+    },
+    {
+      "path": "/Users/fawadhaider/.elan/toolchains/leanprover--lean4-nightly---nightly-2026-10-20/src/lean/Init/Prelude.lean",
+      "sha256": "3344cf9b303feb42a03da1c25e397c452829f4fa326cd0a8ba96b778f753ba97"
+    },
+    {
+      "path": "/Users/fawadhaider/.elan/toolchains/leanprover--lean4-nightly---nightly-2026-10-20/src/lean/Init/Data/String/Decode.lean",
+      "sha256": "023556bfa2af353c37fef915f723c21e167ae671b1ecb07be2729d26cdb58d43"
+    }
+  ],
+  "upstream_commit_verified": "25e131275d8e9df910c725eb770326f10a25a04e",
+  "accepted_dependency_reference": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/x64/checker-typed-level-physical-intern-checkpoint.json",
+    "sha256": "97d4bb5dce2196c17bfe8968d4745b8c7aa3d61287caf904a06bb809c688fcf2"
+  },
+  "dependency_closure": {
+    "module_count": 37,
+    "accepted_5653_pair_count": 23,
+    "canonical_source_and_object_hashes_rechecked": true,
+    "not_in_accepted_5653": [
+      "DisplayAccumulator",
+      "DisplayEscape",
+      "DisplayIdentifier",
+      "DisplayName",
+      "DisplayStringCursor",
+      "ScanDecimalRender",
+      "ScanDecodedBytes",
+      "ScanDecodedScalars",
+      "ScanUtf8Cursor",
+      "ScanUtf8DecodeEncode",
+      "ScanUtf8Library",
+      "ScanUtf8Size",
+      "StringCursorFold",
+      "StringStorage"
+    ],
+    "modules": [
+      {
+        "module": "DisplayAccumulator",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/DisplayAccumulator.v",
+          "sha256": "27140bb1280667c2abd3b1e7185d613f50dc7c585491b8be6701dbdbbd085ea0"
+        },
+        "imports": [
+          "ScanTypes",
+          "ScanDecimalRender"
+        ],
+        "in_accepted_5653": false
+      },
+      {
+        "module": "DisplayEscape",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/DisplayEscape.v",
+          "sha256": "eba5c3a401d7c6740b9acfab336de3e0a6b7319c41906c5fb0baf2a90da9c23d"
+        },
+        "imports": [
+          "ScanTypes",
+          "ScanDecimalRender",
+          "DisplayAccumulator"
+        ],
+        "in_accepted_5653": false
+      },
+      {
+        "module": "DisplayIdentifier",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/DisplayIdentifier.v",
+          "sha256": "92a46e6759bb081763537ed31c67527228240a7c0f1f5282ffd08694aede0254"
+        },
+        "imports": [
+          "DisplayEscape"
+        ],
+        "in_accepted_5653": false
+      },
+      {
+        "module": "DisplayName",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/DisplayName.v",
+          "sha256": "fcdf81203fc835f8f3ad67153b18c1dcfd586ce6b2e74fb210f540a73dc4ea2a"
+        },
+        "imports": [
+          "Syntax",
+          "ScanTypes",
+          "Scan",
+          "ScanDecimalRender",
+          "DisplayAccumulator",
+          "DisplayEscape",
+          "DisplayIdentifier"
+        ],
+        "in_accepted_5653": false
+      },
+      {
+        "module": "DisplayStringCursor",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/DisplayStringCursor.v",
+          "sha256": "5260998693ef4235ac659b76e016a59f6e65a80338e4252b60a6af37ce628fcc"
+        },
+        "imports": [
+          "Scan",
+          "ScanUtf8Library",
+          "StringCursorFold",
+          "DisplayAccumulator",
+          "DisplayEscape",
+          "DisplayIdentifier",
+          "DisplayName"
+        ],
+        "in_accepted_5653": false
+      },
+      {
+        "module": "ScalarBitPacking",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScalarBitPacking.v",
+          "sha256": "da91a7b25bffef82529735a90636578357e3db50eb381d1f4cb73a1d08a1644b"
+        },
+        "imports": [],
+        "in_accepted_5653": true,
+        "canonical_source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScalarBitPacking.v",
+          "sha256": "da91a7b25bffef82529735a90636578357e3db50eb381d1f4cb73a1d08a1644b"
+        },
+        "canonical_object": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScalarBitPacking.vo",
+          "sha256": "7d5f37b05e2daead6f202aa8f3e24f87fd610d30d48148ec480d12f9b6c6a0a3"
+        }
+      },
+      {
+        "module": "Scan",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/Scan.v",
+          "sha256": "cb8e377fdf484e7c8735df85c539880e70306b4e23076eff318644a0a2188f9c"
+        },
+        "imports": [
+          "ScanTypes"
+        ],
+        "in_accepted_5653": true,
+        "canonical_source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/Scan.v",
+          "sha256": "cb8e377fdf484e7c8735df85c539880e70306b4e23076eff318644a0a2188f9c"
+        },
+        "canonical_object": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/Scan.vo",
+          "sha256": "85d6181d61f94b0d4eade47a52c55610edd64f5466966a6dc325b90bf75ac6cb"
+        }
+      },
+      {
+        "module": "ScanCursor",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanCursor.v",
+          "sha256": "b1689ea93b98513e543f32cbf8f315f3f9200d349827652c27a5e9f8e0c0879b"
+        },
+        "imports": [
+          "ScanTypes",
+          "Scan"
+        ],
+        "in_accepted_5653": true,
+        "canonical_source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanCursor.v",
+          "sha256": "b1689ea93b98513e543f32cbf8f315f3f9200d349827652c27a5e9f8e0c0879b"
+        },
+        "canonical_object": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanCursor.vo",
+          "sha256": "1a024092a434b04a279c7a985496c9a51370cb45480fa8f941f06d134deb5d12"
+        }
+      },
+      {
+        "module": "ScanDecimalRender",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanDecimalRender.v",
+          "sha256": "915ffaf04afdfc7ebb6c585dcec18eeab3c35a094b0d40a069901b62f23feb37"
+        },
+        "imports": [
+          "ScanUtf8Encode"
+        ],
+        "in_accepted_5653": false
+      },
+      {
+        "module": "ScanDecodedBytes",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanDecodedBytes.v",
+          "sha256": "802073431dc82e06ca8f1d7e47eeda1104d050f32f4521ca43ce40527cea92de"
+        },
+        "imports": [
+          "Scan"
+        ],
+        "in_accepted_5653": false
+      },
+      {
+        "module": "ScanDecodedScalars",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanDecodedScalars.v",
+          "sha256": "30b814684cb8991d7974c31524c7f5b6344fd29e39c789f5b20e1217a603ec03"
+        },
+        "imports": [
+          "Scan",
+          "ScanUtf8ByteClass",
+          "ScanUtf8Assembly",
+          "ScanUtf8Checked",
+          "ScanUtf8List",
+          "ScanUtf8Size",
+          "ScanDecodedBytes",
+          "ScanUtf8Roundtrip"
+        ],
+        "in_accepted_5653": false
+      },
+      {
+        "module": "ScanEscapeStep",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanEscapeStep.v",
+          "sha256": "31719c4cca03d623d9c7d72a11981e22f040da2735dabc3ffb21ed49c50211f0"
+        },
+        "imports": [
+          "ScanTypes",
+          "Scan"
+        ],
+        "in_accepted_5653": true,
+        "canonical_source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanEscapeStep.v",
+          "sha256": "31719c4cca03d623d9c7d72a11981e22f040da2735dabc3ffb21ed49c50211f0"
+        },
+        "canonical_object": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanEscapeStep.vo",
+          "sha256": "d3bb30b7555917993d8312c555b317dcdd33f4541c6ad1f4f68554734f73b766"
+        }
+      },
+      {
+        "module": "ScanEscapeStepFacts",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanEscapeStepFacts.v",
+          "sha256": "db00036fbe2e3bdefd08a751db2c33cc6a0f66d0b46ac02579d637008a9d69dd"
+        },
+        "imports": [
+          "ScanTypes",
+          "Scan",
+          "ScanEscapeStep"
+        ],
+        "in_accepted_5653": true,
+        "canonical_source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanEscapeStepFacts.v",
+          "sha256": "db00036fbe2e3bdefd08a751db2c33cc6a0f66d0b46ac02579d637008a9d69dd"
+        },
+        "canonical_object": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanEscapeStepFacts.vo",
+          "sha256": "bf3c66f2d60fe5d2d427780b0774553fcca139523c7bea28935a9cd359eaab0b"
+        }
+      },
+      {
+        "module": "ScanFastEscapeOne",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanFastEscapeOne.v",
+          "sha256": "0c9b24a608f3130a2956c243f4cc4484c74ba018444dd117e9352225c845383c"
+        },
+        "imports": [
+          "ScanTypes",
+          "Scan",
+          "ScanCursor",
+          "ScanFastHexWord",
+          "ScanFastSurrogateWord"
+        ],
+        "in_accepted_5653": true,
+        "canonical_source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanFastEscapeOne.v",
+          "sha256": "0c9b24a608f3130a2956c243f4cc4484c74ba018444dd117e9352225c845383c"
+        },
+        "canonical_object": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanFastEscapeOne.vo",
+          "sha256": "972add29a64edf39eb308dc327555907c689e4d63092f4204838e14de67bf48b"
+        }
+      },
+      {
+        "module": "ScanFastEscapeRange",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanFastEscapeRange.v",
+          "sha256": "b0b54741a6205483d450a61518291e6a7019a438de250ea2941b31e4037b0c13"
+        },
+        "imports": [
+          "ScanTypes",
+          "Scan",
+          "ScanEscapeStep",
+          "ScanEscapeStepFacts",
+          "ScanFastHexWord",
+          "ScanFastHexSlice",
+          "ScanFastSurrogateWord",
+          "ScanFastEscapeOne"
+        ],
+        "in_accepted_5653": true,
+        "canonical_source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanFastEscapeRange.v",
+          "sha256": "b0b54741a6205483d450a61518291e6a7019a438de250ea2941b31e4037b0c13"
+        },
+        "canonical_object": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanFastEscapeRange.vo",
+          "sha256": "8f3ecd9a540e70d25e7437f29d1fffaf20ca07ab85808983a599d019ecf2c98c"
+        }
+      },
+      {
+        "module": "ScanFastEscapeScalarValid",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanFastEscapeScalarValid.v",
+          "sha256": "2ca65afa14cae5a58d5e1b36e86284dd9ca87b0142b2269863585653141bd506"
+        },
+        "imports": [
+          "ScanTypes",
+          "ScanCursor",
+          "ScanFastHexWord",
+          "ScanFastSurrogateWord",
+          "ScanFastEscapeOne",
+          "ScanFastEscapeRange"
+        ],
+        "in_accepted_5653": true,
+        "canonical_source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanFastEscapeScalarValid.v",
+          "sha256": "2ca65afa14cae5a58d5e1b36e86284dd9ca87b0142b2269863585653141bd506"
+        },
+        "canonical_object": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanFastEscapeScalarValid.vo",
+          "sha256": "ded91f586b2e27bc2dae91070c982e67f1569d215c0a8f110996afe632d971f3"
+        }
+      },
+      {
+        "module": "ScanFastHexSlice",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanFastHexSlice.v",
+          "sha256": "4f6574f478083fa66843018c7e980733fd7c8ba0c3761e5a24547a68a0f670a6"
+        },
+        "imports": [
+          "ScanTypes",
+          "Scan",
+          "ScanCursor",
+          "ScanEscapeStepFacts",
+          "ScanFastHexWord"
+        ],
+        "in_accepted_5653": true,
+        "canonical_source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanFastHexSlice.v",
+          "sha256": "4f6574f478083fa66843018c7e980733fd7c8ba0c3761e5a24547a68a0f670a6"
+        },
+        "canonical_object": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanFastHexSlice.vo",
+          "sha256": "a91b684f4aee99b9ce93cf2e7495305207a7772d884b710199e91534483673f3"
+        }
+      },
+      {
+        "module": "ScanFastHexWord",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanFastHexWord.v",
+          "sha256": "3a8b152d375677622a4556dc99fbd2d6d32a5e6534e5fc61a900cf1368a2002e"
+        },
+        "imports": [
+          "ScanTypes",
+          "Scan",
+          "ScanCursor",
+          "ScalarBitPacking"
+        ],
+        "in_accepted_5653": true,
+        "canonical_source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanFastHexWord.v",
+          "sha256": "3a8b152d375677622a4556dc99fbd2d6d32a5e6534e5fc61a900cf1368a2002e"
+        },
+        "canonical_object": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanFastHexWord.vo",
+          "sha256": "dfa19fb71d6fdd50c27e4a96a8fc6aa53e5ec10ce3fccebc39d05302e3c1add5"
+        }
+      },
+      {
+        "module": "ScanFastSurrogateWord",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanFastSurrogateWord.v",
+          "sha256": "750c395f114d9a0d0fd089c684dad9e5b1ecf1fe4b83218745354f592fa01205"
+        },
+        "imports": [
+          "ScanFastHexWord"
+        ],
+        "in_accepted_5653": true,
+        "canonical_source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanFastSurrogateWord.v",
+          "sha256": "750c395f114d9a0d0fd089c684dad9e5b1ecf1fe4b83218745354f592fa01205"
+        },
+        "canonical_object": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanFastSurrogateWord.vo",
+          "sha256": "f83dc128e0d79b67ed4b13ab569792b366a1986d77bba620856649dda30d2287"
+        }
+      },
+      {
+        "module": "ScanTypes",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanTypes.v",
+          "sha256": "3e0780b029b04c303c96d4fe2c39ef576a32e22d8cd8227451f50ab06b530874"
+        },
+        "imports": [],
+        "in_accepted_5653": true,
+        "canonical_source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanTypes.v",
+          "sha256": "3e0780b029b04c303c96d4fe2c39ef576a32e22d8cd8227451f50ab06b530874"
+        },
+        "canonical_object": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanTypes.vo",
+          "sha256": "e94befd6cb114710b42ec782472026cee4dd992539ef3c995cb4cdebaa01d616"
+        }
+      },
+      {
+        "module": "ScanUtf8Assembly",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanUtf8Assembly.v",
+          "sha256": "4c26ea2bbfc67a70b1d9b47b7377e372c89100ac4e940200fcc167809e43654d"
+        },
+        "imports": [
+          "ScanUtf8ByteClass",
+          "ScanFastHexWord"
+        ],
+        "in_accepted_5653": true,
+        "canonical_source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanUtf8Assembly.v",
+          "sha256": "4c26ea2bbfc67a70b1d9b47b7377e372c89100ac4e940200fcc167809e43654d"
+        },
+        "canonical_object": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanUtf8Assembly.vo",
+          "sha256": "93d95d08e1a3b8f024a05fbfb2304d4298e7efe5b33602635c127540418e8e22"
+        }
+      },
+      {
+        "module": "ScanUtf8ByteClass",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanUtf8ByteClass.v",
+          "sha256": "16f027b975285959add2297273a62110f64bb8ef3022103152ad5b8496087b81"
+        },
+        "imports": [
+          "Scan"
+        ],
+        "in_accepted_5653": true,
+        "canonical_source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanUtf8ByteClass.v",
+          "sha256": "16f027b975285959add2297273a62110f64bb8ef3022103152ad5b8496087b81"
+        },
+        "canonical_object": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanUtf8ByteClass.vo",
+          "sha256": "d4ea89e9409e732edf9e9a5c7b4ae8e7ddd734d40f488c543230b14ebb83dc46"
+        }
+      },
+      {
+        "module": "ScanUtf8Checked",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanUtf8Checked.v",
+          "sha256": "ab2f44d9f080d4cc54fc93628c9b48719cac24ba7352c887b98b0d56260d31d9"
+        },
+        "imports": [
+          "ScanUtf8ByteClass",
+          "ScanUtf8Assembly"
+        ],
+        "in_accepted_5653": true,
+        "canonical_source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanUtf8Checked.v",
+          "sha256": "ab2f44d9f080d4cc54fc93628c9b48719cac24ba7352c887b98b0d56260d31d9"
+        },
+        "canonical_object": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanUtf8Checked.vo",
+          "sha256": "571a5c7a0518366c40ed28f19b3913baf909568f812d850288c69c051d749273"
+        }
+      },
+      {
+        "module": "ScanUtf8CheckedRange",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanUtf8CheckedRange.v",
+          "sha256": "259b3d9d736434b512a1cedb29267f63512f726411fdf62070e859137d276ad8"
+        },
+        "imports": [
+          "Scan",
+          "ScanUtf8ByteClass",
+          "ScanUtf8Assembly",
+          "ScanUtf8Checked"
+        ],
+        "in_accepted_5653": true,
+        "canonical_source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanUtf8CheckedRange.v",
+          "sha256": "259b3d9d736434b512a1cedb29267f63512f726411fdf62070e859137d276ad8"
+        },
+        "canonical_object": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanUtf8CheckedRange.vo",
+          "sha256": "2a58a9f06b0f78da8fefb4939bfdd2f422fd94e2b89e5cf39c1c7e5400b7e9a7"
+        }
+      },
+      {
+        "module": "ScanUtf8Cursor",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanUtf8Cursor.v",
+          "sha256": "0be9dd97cc579932f1a92daf61c78edda974da178502488de2b8b352ca1fac20"
+        },
+        "imports": [
+          "ScanCursor",
+          "ScanFastHexSlice",
+          "ScanUtf8ByteClass",
+          "ScanUtf8Checked",
+          "ScanUtf8List"
+        ],
+        "in_accepted_5653": false
+      },
+      {
+        "module": "ScanUtf8DecodeEncode",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanUtf8DecodeEncode.v",
+          "sha256": "f3e1a6c9059b0833ef2d445729ff0518b3b161bb660c6356067f50039d8b568e"
+        },
+        "imports": [
+          "Scan",
+          "ScanUtf8ByteClass",
+          "ScanUtf8CheckedRange",
+          "ScanUtf8Scalar",
+          "ScanUtf8List",
+          "ScanUtf8Encode",
+          "ScanUtf8Roundtrip",
+          "ScanDecodedBytes",
+          "ScanDecodedScalars",
+          "StringStorage"
+        ],
+        "in_accepted_5653": false
+      },
+      {
+        "module": "ScanUtf8Encode",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanUtf8Encode.v",
+          "sha256": "efbb7fdc42bcf68d17885c65687edabb516f2d30b73122037be3a5adc433577d"
+        },
+        "imports": [
+          "Scan",
+          "ScanFastEscapeOne",
+          "ScanFastEscapeRange",
+          "ScanFastEscapeScalarValid"
+        ],
+        "in_accepted_5653": true,
+        "canonical_source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanUtf8Encode.v",
+          "sha256": "efbb7fdc42bcf68d17885c65687edabb516f2d30b73122037be3a5adc433577d"
+        },
+        "canonical_object": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanUtf8Encode.vo",
+          "sha256": "67f2a04613816f63c4906a88459d387ec2355ed6bc04a04bc07db44dc951967a"
+        }
+      },
+      {
+        "module": "ScanUtf8Library",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanUtf8Library.v",
+          "sha256": "25e15c33eacb9838eed7861fff616c476fe022388f994888f152ff45e16b806a"
+        },
+        "imports": [
+          "Scan",
+          "ScanCursor",
+          "ScanUtf8Checked",
+          "ScanUtf8List",
+          "ScanUtf8Cursor",
+          "ScanUtf8Size"
+        ],
+        "in_accepted_5653": false
+      },
+      {
+        "module": "ScanUtf8List",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanUtf8List.v",
+          "sha256": "506c153d06b01062d769e17915396a0170f19a3e99786b413c7bf7c5e9742300"
+        },
+        "imports": [
+          "Scan",
+          "ScanUtf8ByteClass",
+          "ScanUtf8Checked",
+          "ScanUtf8CheckedRange",
+          "ScanUtf8Scalar"
+        ],
+        "in_accepted_5653": true,
+        "canonical_source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanUtf8List.v",
+          "sha256": "506c153d06b01062d769e17915396a0170f19a3e99786b413c7bf7c5e9742300"
+        },
+        "canonical_object": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanUtf8List.vo",
+          "sha256": "76dd8b8a30c390f0f1eef975960fe67c148195427f4a440db5b497239718e8d4"
+        }
+      },
+      {
+        "module": "ScanUtf8Prefix",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanUtf8Prefix.v",
+          "sha256": "568db1d5df8d79d24d8b558b047caa29e731b2e13fe0342e25795b70461c0e2c"
+        },
+        "imports": [
+          "Scan",
+          "ScanUtf8List"
+        ],
+        "in_accepted_5653": true,
+        "canonical_source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanUtf8Prefix.v",
+          "sha256": "568db1d5df8d79d24d8b558b047caa29e731b2e13fe0342e25795b70461c0e2c"
+        },
+        "canonical_object": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanUtf8Prefix.vo",
+          "sha256": "630526010e5fd8bbdc3de0ac739e5cc505e71be1d54cb77cf3ca826027323f97"
+        }
+      },
+      {
+        "module": "ScanUtf8Roundtrip",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanUtf8Roundtrip.v",
+          "sha256": "bfe4dbf6152eef88b7fab02bcb0f1a2283a634631675519f49bf02438b626c2a"
+        },
+        "imports": [
+          "Scan",
+          "ScanUtf8Encode",
+          "ScanUtf8Prefix",
+          "ScanUtf8List"
+        ],
+        "in_accepted_5653": true,
+        "canonical_source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanUtf8Roundtrip.v",
+          "sha256": "bfe4dbf6152eef88b7fab02bcb0f1a2283a634631675519f49bf02438b626c2a"
+        },
+        "canonical_object": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanUtf8Roundtrip.vo",
+          "sha256": "e0917df3ee7cec52129909386a9186927823430630391d346c3985aaf4b149e5"
+        }
+      },
+      {
+        "module": "ScanUtf8Scalar",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanUtf8Scalar.v",
+          "sha256": "d94854e3e8ff8170379bdd7c31a24c3e2fe36c82755fcc8a1a5a3556e46c912e"
+        },
+        "imports": [
+          "Scan",
+          "ScanUtf8Assembly",
+          "ScanUtf8Checked",
+          "ScanUtf8CheckedRange"
+        ],
+        "in_accepted_5653": true,
+        "canonical_source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanUtf8Scalar.v",
+          "sha256": "d94854e3e8ff8170379bdd7c31a24c3e2fe36c82755fcc8a1a5a3556e46c912e"
+        },
+        "canonical_object": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanUtf8Scalar.vo",
+          "sha256": "879511f37122eec676455db295967d9ec74fb93a3855bf1a43688f310b39ed1d"
+        }
+      },
+      {
+        "module": "ScanUtf8Size",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanUtf8Size.v",
+          "sha256": "97330f220cd76d03dd5987c6e662bbc977842f1485d3959778ba9b2851e476b8"
+        },
+        "imports": [
+          "ScanUtf8ByteClass",
+          "ScanUtf8Assembly",
+          "ScanUtf8Checked",
+          "ScanUtf8List"
+        ],
+        "in_accepted_5653": false
+      },
+      {
+        "module": "SetTheory",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SetTheory.v",
+          "sha256": "d05631b783be53c3912874b2b6ddd7b2610e7a8474688f4d92d15ecde58c4723"
+        },
+        "imports": [],
+        "in_accepted_5653": true,
+        "canonical_source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/SetTheory.v",
+          "sha256": "d05631b783be53c3912874b2b6ddd7b2610e7a8474688f4d92d15ecde58c4723"
+        },
+        "canonical_object": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/SetTheory.vo",
+          "sha256": "d3dcec14b103eaddcb282414e849df7b00bf41a462351edeb3ac75d8aa2fb5e0"
+        }
+      },
+      {
+        "module": "StringCursorFold",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/StringCursorFold.v",
+          "sha256": "4799c9f1a89b49619c0d5f089a39239572ec576c30d8a44a9f95ce7ef3ea1098"
+        },
+        "imports": [
+          "Scan",
+          "ScanCursor",
+          "ScanUtf8List",
+          "ScanUtf8Cursor",
+          "ScanUtf8Size"
+        ],
+        "in_accepted_5653": false
+      },
+      {
+        "module": "StringStorage",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/StringStorage.v",
+          "sha256": "0993f4572d2e381fe7b3e40304c8a24cce8b473f43680b5cc1b22c27141ea583"
+        },
+        "imports": [
+          "Scan",
+          "ScanUtf8Encode",
+          "ScanUtf8Roundtrip",
+          "DisplayStringCursor"
+        ],
+        "in_accepted_5653": false
+      },
+      {
+        "module": "Syntax",
+        "source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/Syntax.v",
+          "sha256": "9b0ddc0b37bc98869f79ec11c29857c9896fd2150317491b5529e8d9dcc071e7"
+        },
+        "imports": [
+          "SetTheory"
+        ],
+        "in_accepted_5653": true,
+        "canonical_source": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/Syntax.v",
+          "sha256": "9b0ddc0b37bc98869f79ec11c29857c9896fd2150317491b5529e8d9dcc071e7"
+        },
+        "canonical_object": {
+          "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/Syntax.vo",
+          "sha256": "2765bde6172abb3fc8f5a497bf5d078ea4f666e3e7ae9f573293cb0fdf9ca845"
+        }
+      }
+    ]
+  },
+  "correspondence_review": [
+    {
+      "subject": "Strict source decoder",
+      "result": "PASS",
+      "evidence": "Scan.v:44-75; ScanUtf8CheckedRange.second3/second4 and verify2/3/4; ScanUtf8Scalar.assemble2/3/4; ScanUtf8List.scan_step/source. New step_prefix case-splits the existing classified decoder and rewrites those exact guard equations."
+    },
+    {
+      "subject": "One- and two-byte reconstruction",
+      "result": "PASS",
+      "evidence": "encode_one proves [a] only under a<128. encode_two retains lead 194..223 and continuation 128..191, derives scalar 128..2047, and inverts quotient/remainder using digits64. C0/C1 are excluded; no low-byte truncation is used to restore equality."
+    },
+    {
+      "subject": "Three-byte reconstruction",
+      "result": "PASS",
+      "evidence": "encode_three retains lead 224..239 and second3, including E0/A0..BF shortest form and ED/80..9F surrogate rejection. Scalar 2048..65535 determines encoding length and digits64 determines all original bytes. Its arithmetic bound need not separately use the surrogate exclusion: the original guard remains in the statement and step proof; decoded scalar validity is proved separately."
+    },
+    {
+      "subject": "Four-byte reconstruction",
+      "result": "PASS",
+      "evidence": "encode_four requires lead F0..F4, second4 (F0/90..BF and F4/80..8F), and both remaining continuations. It derives 65536<=scalar<1114112 and inverts all four digits. F5..F7 may enter the classified branch but fail the original lead guard; F8..FF are invalid."
+    },
+    {
+      "subject": "Exact prefix and tail",
+      "result": "PASS",
+      "evidence": "step_prefix uses returned cp and n, not an arbitrary size. step_split and fuel_reencode join firstn n with skipn n of the same original list. No normalization or extra successful decoder hypothesis is introduced."
+    },
+    {
+      "subject": "Fuel",
+      "result": "PASS",
+      "evidence": "fuel_reencode universally quantifies the actual supplied fuel. Zero fuel is impossible under success; nonzero empty input succeeds with []; nonempty input uses exactly the recursive fuel and original skipn suffix. No monotonicity or canonical-fuel substitution is assumed."
+    },
+    {
+      "subject": "Byte-bounds discharge",
+      "result": "PASS",
+      "evidence": "Low-level step_prefix/step_split/fuel_reencode require byte bounds because first/assembly mask UInt8 models over nat. Public decoded derives Forall (<256) bytes from ScanDecodedBytes.decoded, then applies ScanUtf8List.source at its actual length+1 decoder fuel. Public decoded, decoded_iff, decoder_injective and valid_iff do not assume external byte bounds."
+    },
+    {
+      "subject": "Partial decoder injectivity and validity",
+      "result": "PASS",
+      "evidence": "decoder_injective concerns two successful decodings of the same scalar list; it does not claim failed decodings are injective. decoded_iff requires both scalar validity and exact original-byte equality. Forward scalar validity uses ScanDecodedScalars.decoded; reverse uses the pre-existing strict list_roundtrip. valid_iff supplies exactly StringStorage.Valid encoding witness, including empty input."
+    },
+    {
+      "subject": "Pinned Lean String representation",
+      "result": "PASS at pure source representation scope",
+      "evidence": "Prelude.lean:3649-3681 encodes scalar characters with the same four cases and UInt8.ofNat modulo; 3688-3693 defines validity by an encoding witness; 3703-3709 stores bytes plus that witness; 3733-3738 compares exact byte lists. Decode.lean:602-608,746-754,911-919 rejects overlong, surrogate and out-of-range codepoints; 1275-1276 and 1318-1322 state exact prefix/suffix reconstruction."
+    },
+    {
+      "subject": "Future arena applicability",
+      "result": "PASS as prerequisite only",
+      "evidence": "Pinned LitRefine.strWords is exact String byte-list mapped by UInt8.toUInt64 and strWords_inj uses that bounded mapping injectivity. NStrRefine.NsRecRel also requires RSlice, prefix word and stored physical hash. This module establishes only pure byte validity/reconstruction; it does not discharge those additional clauses or assert String.hash equals FNV."
+    }
+  ],
+  "edge_cases_reviewed_without_execution": [
+    "Empty input: decoded [] = Some [] and encoded [] = [].",
+    "Isolated continuations, truncated prefixes, C0/C1, E0 with second byte below A0, ED with second byte above 9F, F0 with second byte below90, F4 with second byte above8F, and lead aboveF4 retain strict rejection.",
+    "Unicode noncharacters remain permitted scalars; this module does not add a noncharacter filter.",
+    "NUL and EF BF BD are valid scalar encodings, with no replacement-character normalization inserted.",
+    "Non-byte nat input such as [256] is rejected by Scan.decodeUTF8; it is not a counterexample to the bounded low-level or success-only public statements."
+  ],
+  "findings": [],
+  "acceptance_caveats": [
+    "This source review does not execute the 12 proof scripts or validate tactic elaboration, kernel terms or runtime resource requirements.",
+    "The current accepted5653 native closure includes23 of37 imported local modules. Besides the new target,13 prerequisites are absent from that accepted native inventory. Prior separate proof receipts may exist, but no such receipts were substituted for native acceptance here; compile/replay or explicitly reviewed import evidence is required.",
+    "No new assumption/admission/unsafe proof-cast marker was found in the uncommented target. Print Assumptions commands have not been executed by this reviewer."
+  ],
+  "scope_limits": [
+    "No native String/Char extern, byte-array implementation, compiled ABI or machine-code proof.",
+    "No String/RSlice typed-name conversion record, pool slice lifecycle, actual string allocation/interner, hash realization, full ArenaR/CoreS, parser/checker or final end-to-end port theorem."
+  ],
+  "execution_scope": {
+    "metadata_and_source_only": true,
+    "F_NOCACHE_streaming_hashes": true,
+    "hash_chunk_bytes": 65536,
+    "compiler_jobs": 0,
+    "kernel_jobs": 0,
+    "HOL_jobs": 0,
+    "runtime_driver_execution": false,
+    "process_or_FIFO_operations": false,
+    "host_memory_probes": false,
+    "frozen_source_edits": false,
+    "full_port_complete": false
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "kind": "source-only strict UTF-8 decoder converse draft and author self-review",
+  "status": "frozen; uncompiled; not independently reviewed or kernel checked",
+  "module": "ScanUtf8DecodeEncode",
+  "source": "rocq/ScanUtf8DecodeEncode.v",
+  "source_sha256": "f3e1a6c9059b0833ef2d445729ff0518b3b161bb660c6356067f50039d8b568e",
+  "immutable_original": "verification/logs/x64-string-utf8-converse-originals/ScanUtf8DecodeEncode.v",
+  "original_sha256": "f3e1a6c9059b0833ef2d445729ff0518b3b161bb660c6356067f50039d8b568e",
+  "source_plan": {
+    "path": "verification/logs/x64-typed-name-string-bridge-plan.json",
+    "sha256": "a762adb50e887edcfd013e3430b4068bc9222d49950c0db9d96e9c1b9e613d03"
+  },
+  "direct_import_pins": [
+    {
+      "module": "Scan",
+      "path": "rocq/Scan.v",
+      "sha256": "cb8e377fdf484e7c8735df85c539880e70306b4e23076eff318644a0a2188f9c"
+    },
+    {
+      "module": "ScanUtf8ByteClass",
+      "path": "rocq/ScanUtf8ByteClass.v",
+      "sha256": "16f027b975285959add2297273a62110f64bb8ef3022103152ad5b8496087b81"
+    },
+    {
+      "module": "ScanUtf8CheckedRange",
+      "path": "rocq/ScanUtf8CheckedRange.v",
+      "sha256": "259b3d9d736434b512a1cedb29267f63512f726411fdf62070e859137d276ad8"
+    },
+    {
+      "module": "ScanUtf8Scalar",
+      "path": "rocq/ScanUtf8Scalar.v",
+      "sha256": "d94854e3e8ff8170379bdd7c31a24c3e2fe36c82755fcc8a1a5a3556e46c912e"
+    },
+    {
+      "module": "ScanUtf8List",
+      "path": "rocq/ScanUtf8List.v",
+      "sha256": "506c153d06b01062d769e17915396a0170f19a3e99786b413c7bf7c5e9742300"
+    },
+    {
+      "module": "ScanUtf8Encode",
+      "path": "rocq/ScanUtf8Encode.v",
+      "sha256": "efbb7fdc42bcf68d17885c65687edabb516f2d30b73122037be3a5adc433577d"
+    },
+    {
+      "module": "ScanUtf8Roundtrip",
+      "path": "rocq/ScanUtf8Roundtrip.v",
+      "sha256": "bfe4dbf6152eef88b7fab02bcb0f1a2283a634631675519f49bf02438b626c2a"
+    },
+    {
+      "module": "ScanDecodedBytes",
+      "path": "rocq/ScanDecodedBytes.v",
+      "sha256": "802073431dc82e06ca8f1d7e47eeda1104d050f32f4521ca43ce40527cea92de"
+    },
+    {
+      "module": "ScanDecodedScalars",
+      "path": "rocq/ScanDecodedScalars.v",
+      "sha256": "30b814684cb8991d7974c31524c7f5b6344fd29e39c789f5b20e1217a603ec03"
+    },
+    {
+      "module": "StringStorage",
+      "path": "rocq/StringStorage.v",
+      "sha256": "0993f4572d2e381fe7b3e40304c8a24cce8b473f43680b5cc1b22c27141ea583"
+    }
+  ],
+  "additional_semantic_pins": [
+    {
+      "path": "rocq/ScanUtf8Checked.v",
+      "sha256": "ab2f44d9f080d4cc54fc93628c9b48719cac24ba7352c887b98b0d56260d31d9"
+    },
+    {
+      "path": "rocq/ScanUtf8Assembly.v",
+      "sha256": "4c26ea2bbfc67a70b1d9b47b7377e372c89100ac4e940200fcc167809e43654d"
+    },
+    {
+      "path": "rocq/ScanUtf8Size.v",
+      "sha256": "97330f220cd76d03dd5987c6e662bbc977842f1485d3959778ba9b2851e476b8"
+    }
+  ],
+  "upstream_commit": "25e131275d8e9df910c725eb770326f10a25a04e",
+  "upstream_pins": [
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/lean-toolchain",
+      "sha256": "0816e18fa571a1477a94f003204969289f1903622cedc5b39dee12f4376f084a"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Arena/LitRefine.lean",
+      "sha256": "0a0232aa939cb86adbc84d063a8ffc29eab95a0ae785c7a09bac47898d52d1bd"
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Arena/NStrRefine.lean",
+      "sha256": "f7a601ee59b35aa0e91aeedfda2cd0a3f6869cc23bd0b7d28f2b5f128fac42c5"
+    },
+    {
+      "path": "/Users/fawadhaider/.elan/toolchains/leanprover--lean4-nightly---nightly-2026-10-20/src/lean/Init/Prelude.lean",
+      "sha256": "3344cf9b303feb42a03da1c25e397c452829f4fa326cd0a8ba96b778f753ba97"
+    },
+    {
+      "path": "/Users/fawadhaider/.elan/toolchains/leanprover--lean4-nightly---nightly-2026-10-20/src/lean/Init/Data/String/Decode.lean",
+      "sha256": "023556bfa2af353c37fef915f723c21e167ae671b1ecb07be2729d26cdb58d43"
+    }
+  ],
+  "source_correspondence": [
+    "Pinned Prelude defines ByteArray.IsValidUTF8 by an encoding witness; String stores the bytes with that witness. This module establishes that exact witness for successfully decoded original bytes.",
+    "Existing ScanUtf8Scalar.assemble2/3/4 equate the masked checked library assembly with Scan strict lead/continuation guards; they retain overlong rejection, surrogate exclusion and the upper scalar bound.",
+    "Existing ScanUtf8List.source equates finite library decoding with Scan.decodeUTF8 on byte-bounded inputs. Existing ScanDecodedBytes derives those byte bounds from successful source decoding.",
+    "Existing ScanDecodedScalars derives only Unicode scalars from successful decoding. The new converse supplies exact re-encoding of the original bytes, the missing direction beyond the pre-existing scalar encoding roundtrip."
+  ],
+  "api": [
+    {
+      "name": "range_bounds",
+      "statement": "Scan.inRange lo hi a=true -> lo<=a<=hi"
+    },
+    {
+      "name": "encode_one/two/three/four",
+      "statement": "Each actual successful lead/continuation guard reconstructs exactly the original 1/2/3/4-byte prefix from its decoded scalar arithmetic."
+    },
+    {
+      "name": "step_prefix",
+      "statement": "Forall (fun b=>b<256) bytes -> ScanUtf8List.step bytes=Some(cp,n) -> ScanUtf8Encode.encode cp=firstn n bytes"
+    },
+    {
+      "name": "step_split",
+      "statement": "Forall (fun b=>b<256) bytes -> ScanUtf8List.step bytes=Some(cp,n) -> bytes=ScanUtf8Encode.encode cp++skipn n bytes"
+    },
+    {
+      "name": "fuel_reencode",
+      "statement": "Forall (fun b=>b<256) bytes -> ScanUtf8List.decodeFuel fuel bytes=Some scalars -> ScanUtf8Encode.encodeList scalars=bytes"
+    },
+    {
+      "name": "decoded",
+      "statement": "Scan.decodeUTF8 bytes=Some scalars -> ScanUtf8Encode.encodeList scalars=bytes"
+    },
+    {
+      "name": "decoded_iff",
+      "statement": "Scan.decodeUTF8 bytes=Some scalars <-> Forall ScanUtf8Roundtrip.Scalar scalars /\\ bytes=ScanUtf8Encode.encodeList scalars"
+    },
+    {
+      "name": "decoder_injective",
+      "statement": "Scan.decodeUTF8 left=Some scalars -> Scan.decodeUTF8 right=Some scalars -> left=right"
+    },
+    {
+      "name": "valid_iff",
+      "statement": "Scan.validUTF8 bytes=true <-> StringStorage.Valid bytes"
+    }
+  ],
+  "author_self_review": {
+    "label": "Author source inspection only, not an independent review or proof check.",
+    "proof_strategy": "Exact arithmetic inversion of each consumed UTF-8 prefix using digits64 division/remainder equations; finite-fuel induction composes those prefixes with exactly skipn n bytes; source success yields byte bounds and is transferred through the existing source equation.",
+    "checks": [
+      "Every lead range is the existing actual checked branch; no permissive replacement decoder is introduced.",
+      "The two-byte branch excludes 0xc0/0xc1 through the 0xc2 lower bound.",
+      "The three-byte branch preserves E0 second-byte>=A0 and ED second-byte<=9F, retaining shortest-form/surrogate checks.",
+      "The four-byte branch preserves F0 second-byte>=90, F4 second-byte<=8F and lead<=F4, retaining shortest-form/scalar upper checks.",
+      "Prefix reconstruction uses the actual cp and n returned by step. The finite-fuel theorem keeps the exact supplied fuel.",
+      "The final theorem reconstructs the original bytes, not merely some normalized valid encoding.",
+      "Scalar validity in decoded_iff comes from the existing strict-decoder theorem; it is not inferred solely from numerical upper bounds.",
+      "No compiler, kernel, HOL or proof execution was run. Static counts found 12 Proof/Qed pairs and no axiom/admission/parameter declaration."
+    ],
+    "why_step_byte_bound_is_essential": "ScanUtf8ByteClass.first and assembly are UInt8-mask models. On unconstrained Nat lists a leading 256 is masked as ASCII and step can return (256,1), whose encoding is not the one-element list [256]. Thus the low-level step/fuel statements retain byte bounds. Scan.decodeUTF8 rejects such an input and ScanDecodedBytes derives bounds for the public theorem.",
+    "remaining_risks": [
+      "All proof scripts remain uncompiled and may need proof-only elaboration or tactic repairs.",
+      "Large numeral arithmetic is factored through existing digits64 equations, but serial compiler time/memory must still be measured under the unchanged parent guards.",
+      "No original/accepted source, decoder or existing theorem was changed."
+    ]
+  },
+  "scope_limits": [
+    "Pure source UTF-8 representation only; no native String runtime/extern correctness claim.",
+    "No pool SliceOK/RSlice, concrete name interner, String hash realization or whole checker endpoint is proved by this module.",
+    "The six frozen numeric allocating-interner sources remain unchanged."
+  ]
+}
