@@ -1,0 +1,92 @@
+--- statement-baseline-v2/SourcePromiseRecordReplyShape.v
++++ local-pass/SourcePromiseRecordReplyShape.v
+@@ -76,15 +76,26 @@
+  SourcePromiseFineRecordAction.run(SourcePromiseRecordCall.action command owner)cell=Some(next,event)->
+  Kind command(SourceTypedRefProtocol.threads(SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet next)owner).
+ Proof.
+- destruct command;cbn[SourcePromiseRecordCall.action SourcePromiseFineRecordAction.run
+-  SourceInstallPublicationControl.get SourceInstallPublicationControl.take].
+- - destruct(SourceTypedRefHistory.invoke _ bool owner SourceTypedRefHistory.Get
+-    (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell))as[raw|]eqn:Run;[|discriminate].
+-   intro Equal;injection Equal as Next Event;subst next event;cbn[SourceInstallPublicationControl.kept SourceInstallPublicationControl.reference].
++ destruct command;intro Call.
++ - change(option_map(fun out=>(out,SourceTypedRefProtocol.Silent))
++    (option_map(SourceInstallPublicationControl.kept SourceParallelInstallBody.Packet cell)
++     (SourceTypedRefHistory.invoke _ bool owner SourceTypedRefHistory.Get
++      (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell)))=Some(next,event))in Call.
++   destruct(SourceTypedRefHistory.invoke _ bool owner SourceTypedRefHistory.Get
++    (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell))as[raw|]eqn:Run;
++    cbn[option_map]in Call;[|discriminate].
++   injection Call as Next Event;subst next event.
++   change(Kind SourcePromiseRecordCall.Peek(SourceTypedRefProtocol.threads raw owner)).
+    rewrite(SourceTypedRefThreadFrames.invoke_owner _ bool _ owner _ raw Run);exact I.
+- - destruct(SourceTypedRefHistory.invoke _ bool owner(SourceTypedRefHistory.ModifyGet(SourceInstallRecordState.take SourceParallelInstallBody.Packet))
+-    (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell))as[raw|]eqn:Run;[|discriminate].
+-   intro Equal;injection Equal as Next Event;subst next event;cbn[SourceInstallPublicationControl.kept SourceInstallPublicationControl.reference].
++ - change(option_map(fun out=>(out,SourceTypedRefProtocol.Silent))
++    (option_map(SourceInstallPublicationControl.kept SourceParallelInstallBody.Packet cell)
++     (SourceTypedRefHistory.invoke _ bool owner(SourceTypedRefHistory.ModifyGet(SourceInstallRecordState.take SourceParallelInstallBody.Packet))
++      (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell)))=Some(next,event))in Call.
++   destruct(SourceTypedRefHistory.invoke _ bool owner(SourceTypedRefHistory.ModifyGet(SourceInstallRecordState.take SourceParallelInstallBody.Packet))
++    (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell))as[raw|]eqn:Run;
++    cbn[option_map]in Call;[|discriminate].
++   injection Call as Next Event;subst next event.
++   change(Kind SourcePromiseRecordCall.Take(SourceTypedRefProtocol.threads raw owner)).
+    rewrite(SourceTypedRefThreadFrames.invoke_owner _ bool _ owner _ raw Run);exact I.
+ Qed.
+ Lemma foreign_action command observer actor action cell next event:
+@@ -95,22 +106,42 @@
+ Proof.
+  intros Different Calls Run Before;destruct action as[who|who|who packet|who];
+  cbn[SourcePromiseRecordInvocation.callers]in Calls;try discriminate;
+- injection Calls as Equal;subst who;
+- cbn[SourcePromiseFineRecordAction.run SourceInstallPublicationControl.get
+-  SourceInstallPublicationControl.take SourceInstallPublicationControl.publish]in Run.
+- - destruct(SourceTypedRefHistory.invoke _ bool actor SourceTypedRefHistory.Get
+-    (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell))as[raw|]eqn:Invoke;[|discriminate].
+-   injection Run as Next Event;subst next event;cbn[SourceInstallPublicationControl.kept SourceInstallPublicationControl.reference].
++ injection Calls as Equal;subst who.
++ - change(option_map(fun out=>(out,SourceTypedRefProtocol.Silent))
++    (option_map(SourceInstallPublicationControl.kept SourceParallelInstallBody.Packet cell)
++     (SourceTypedRefHistory.invoke _ bool actor SourceTypedRefHistory.Get
++      (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell)))=Some(next,event))in Run.
++   destruct(SourceTypedRefHistory.invoke _ bool actor SourceTypedRefHistory.Get
++    (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell))as[raw|]eqn:Invoke;
++    cbn[option_map]in Run;[|discriminate].
++   injection Run as Next Event;subst next event.
++   change(Kind command(SourceTypedRefProtocol.threads raw observer)).
+    rewrite(SourceTypedRefThreadFrames.invoke_other _ bool _ actor _ raw Invoke observer Different);exact Before.
+- - destruct(SourceTypedRefHistory.invoke _ bool actor(SourceTypedRefHistory.ModifyGet(SourceInstallRecordState.take SourceParallelInstallBody.Packet))
+-    (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell))as[raw|]eqn:Invoke;[|discriminate].
+-   injection Run as Next Event;subst next event;cbn[SourceInstallPublicationControl.kept SourceInstallPublicationControl.reference].
++ - change(option_map(fun out=>(out,SourceTypedRefProtocol.Silent))
++    (option_map(SourceInstallPublicationControl.kept SourceParallelInstallBody.Packet cell)
++     (SourceTypedRefHistory.invoke _ bool actor(SourceTypedRefHistory.ModifyGet(SourceInstallRecordState.take SourceParallelInstallBody.Packet))
++      (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell)))=Some(next,event))in Run.
++   destruct(SourceTypedRefHistory.invoke _ bool actor(SourceTypedRefHistory.ModifyGet(SourceInstallRecordState.take SourceParallelInstallBody.Packet))
++    (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell))as[raw|]eqn:Invoke;
++    cbn[option_map]in Run;[|discriminate].
++   injection Run as Next Event;subst next event.
++   change(Kind command(SourceTypedRefProtocol.threads raw observer)).
+    rewrite(SourceTypedRefThreadFrames.invoke_other _ bool _ actor _ raw Invoke observer Different);exact Before.
+- - destruct(SourceInstallPublicationControl.ticket SourceParallelInstallBody.Packet cell)as[|holder|holder|];try discriminate.
++ - change(option_map(fun out=>(out,SourceTypedRefProtocol.Silent))
++    (match SourceInstallPublicationControl.ticket SourceParallelInstallBody.Packet cell with
++     |SourceInstallPublicationControl.Held holder=>if holder=?actor then
++       option_map(fun raw=>SourceInstallPublicationControl.mkState SourceParallelInstallBody.Packet raw
++        (SourceInstallPublicationControl.Publishing actor)(SourceInstallPublicationControl.completed SourceParallelInstallBody.Packet cell))
++        (SourceTypedRefHistory.invoke _ bool actor(SourceTypedRefHistory.Swap(SourceInstallRecordState.Done SourceParallelInstallBody.Packet packet))
++         (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell))else None
++     |_=>None end)=Some(next,event))in Run.
++   destruct(SourceInstallPublicationControl.ticket SourceParallelInstallBody.Packet cell)as[|holder|holder|];try discriminate.
+    destruct(holder=?actor);[|discriminate].
+    destruct(SourceTypedRefHistory.invoke _ bool actor(SourceTypedRefHistory.Swap(SourceInstallRecordState.Done SourceParallelInstallBody.Packet packet))
+-    (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell))as[raw|]eqn:Invoke;[|discriminate].
+-   injection Run as Next Event;subst next event;cbn[SourceInstallPublicationControl.reference].
++    (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell))as[raw|]eqn:Invoke;
++    cbn[option_map]in Run;[|discriminate].
++   injection Run as Next Event;subst next event.
++   change(Kind command(SourceTypedRefProtocol.threads raw observer)).
+    rewrite(SourceTypedRefThreadFrames.invoke_other _ bool _ actor _ raw Invoke observer Different);exact Before.
+ Qed.
+ Lemma replace_at command owner key records index cell next:

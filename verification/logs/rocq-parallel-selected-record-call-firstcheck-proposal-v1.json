@@ -1,0 +1,263 @@
+{
+  "strict_builder": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/compile_rocq_native_increment_strict.py",
+  "strict_builder_sha256": "5d5f4fc2fa0cb9830101d0e866c76fe90a46bf6a2cc88de13fc1774aae88d5cb",
+  "guard_policy": {
+    "per_compiler_seconds": 300,
+    "compiler_rss_kib": 12582912,
+    "system_memory_free_percentage_floor": 20,
+    "actual_free_kib_admission_floor": null,
+    "OCAMLRUNPARAM": "o=1"
+  },
+  "firstcheck_only": true,
+  "independent_kernel_audit_required_before_acceptance": true,
+  "no_hol_6gib_or_control_3gib_guard_substitution": true,
+  "preserved_source_statement_and_proof_bytes": true,
+  "no_rebuild_of_prior_objects": true,
+  "no_automatic_retry": true,
+  "root_review_and_separate_sole_slot_grant_required": true,
+  "native_provenance": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-native-toolchain-checkpoint.json",
+  "native_provenance_sha256": "ed6731824795a69cc9aa684fd8aabb12a67aad855e0f83551a50248cea80fe3c",
+  "native_inventory_count": 3705,
+  "selected_compiler_runtime_sha256": {
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/coqc": "603d85dfdba8006a0966e00b68a6dc1a3825a11049335fa4492cc31f091953c7",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/rocq": "49db9fbc4b2229067fb6ab1af836495d3de6e69dcf0bdc97f148ae5fc1d037eb",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/lib/rocq-runtime/rocqworker": "4a1124aefc097d657ac6c98e01c4e1dd53ddaf28b4df7f08b6a41ef681d53340",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/opam/conleche-native/bin/ocamlrun": "0d4c604eab27502d805bb4c68b980437842ff7448d8d36e2baa02ca8b46a6b14"
+  },
+  "recorded_versions": {
+    "ocaml": "5.4.1",
+    "rocq_runtime": "9.2.0",
+    "rocq_core": "9.2.0",
+    "rocq_stdlib": "9.2.0",
+    "rocq_version": "The Rocq Prover, version 9.2; compiled with OCaml 5.4.1"
+  },
+  "inherited_relevant_variables_expected": {
+    "OCAMLPATH": null,
+    "CAML_LD_LIBRARY_PATH": null,
+    "ROCQRUNTIMELIB": null,
+    "OCAMLRUNPARAM": null,
+    "OCAMLPARAM": null,
+    "COQPATH": null,
+    "COQLIB": null,
+    "COQBIN": null,
+    "ROCQPATH": null,
+    "ROCQLIB": null,
+    "ROCQBIN": null,
+    "OCAMLTOP_INCLUDE_PATH": null,
+    "DYLD_LIBRARY_PATH": null,
+    "DYLD_FALLBACK_LIBRARY_PATH": null,
+    "DYLD_INSERT_LIBRARIES": null,
+    "LD_LIBRARY_PATH": null,
+    "LD_PRELOAD": null,
+    "OCAMLLIB": null,
+    "CAMLLIB": null
+  },
+  "python_executable": {
+    "path": "/opt/homebrew/opt/python@3.13/bin/python3.13",
+    "sha256": "42f792544842512d02eb8a95a6009062591476558f09f07553c138661a0bca8e"
+  },
+  "full_port_complete": false,
+  "status": "prepared_two_typed_reply_local_firstchecks_only_no_launch",
+  "source_proposal": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-selected-record-call-firstcheck-source-binding-v1.json",
+  "source_proposal_sha256": "bfc7629adc467ef3ec724974561bdb0b878eeb18c70246e8270661f3977c8e8b",
+  "prior_checkpoint": "verification/logs/rocq-parallel-concrete-record-closure-checkpoint.json",
+  "prior_checkpoint_sha256": "82c6719b8426d9deab5699a48d2fef1d61a21447dea1d390d5868e773efa9d9d",
+  "prior_modules": 4430,
+  "prior_assumption_categories": "all four empty",
+  "new_modules": [
+    "SourcePromiseRecordReplyShape",
+    "SourcePromiseSelectedRecordCall"
+  ],
+  "sources": {
+    "SourcePromiseRecordReplyShape": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourcePromiseRecordReplyShape.v",
+      "sha256": "d4683f92037eabfe28439ceed6b7b8bbfe6ce2755ec483e12a7439125ded7630",
+      "source_text": "(** Source-only reply-shape invariant used to project selected record PCs.\n    Shape follows from the actual invocation and physical reference ticks;\n    no expected answer, completed call, or semantic history is assumed.\n    This does not prove termination or native reference identity. *)\nFrom Stdlib Require Import Lists.List.\nFrom Stdlib Require Import Arith.PeanoNat.\nFrom ConLeche Require Import Syntax.\nFrom ConLeche Require Import SourceDeferredBase.\nFrom ConLeche Require Import SourcePromiseRecordCall.\nFrom ConLeche Require Import SourcePromiseFineRecordAction.\nFrom ConLeche Require Import SourcePromiseRecordInvocation.\nFrom ConLeche Require Import SourcePromiseCallerScheduler.\nFrom ConLeche Require Import SourcePromiseCallerForeign.\nFrom ConLeche Require Import SourcePromiseFineSchedulerExecution.\nFrom ConLeche Require Import SourceParallelInstallBody.\nFrom ConLeche Require Import SourceInstallPublicationControl.\nFrom ConLeche Require Import SourceInstallPublicationArray.\nFrom ConLeche Require Import SourceInstallRecordState.\nFrom ConLeche Require Import SourceTypedRefProtocol.\nFrom ConLeche Require Import SourceTypedRefHistory.\nFrom ConLeche Require Import SourceTypedRefThreadFrames.\nFrom ConLeche Require Import SourceSchedulerQueueActorPacketOrigin.\nFrom ConLeche Require Import ExportRoundsSet.\nImport ListNotations.\nUnset Implicit Arguments.\nModule SourcePromiseRecordReplyShape.\nDefinition Kind command (phase:SourceTypedRefProtocol.Phase\n (SourceInstallRecordState.RecordState SourceParallelInstallBody.Packet) bool):Prop:=\n match command,phase with\n |SourcePromiseRecordCall.Peek,SourceTypedRefProtocol.WaitingGet\n |SourcePromiseRecordCall.Peek,SourceTypedRefProtocol.HeldGet _ _\n |SourcePromiseRecordCall.Peek,SourceTypedRefProtocol.Returned(inl _)\n |SourcePromiseRecordCall.Take,SourceTypedRefProtocol.WaitingModify _\n |SourcePromiseRecordCall.Take,SourceTypedRefProtocol.HeldModify _ _\n |SourcePromiseRecordCall.Take,SourceTypedRefProtocol.Returned(inr _)=>True\n |_,_=>False end.\nDefinition At command owner key (records:list(SourceInstallPublicationControl.State SourceParallelInstallBody.Packet)):=\n exists cell,nth_error records key=Some cell /\\\n Kind command(SourceTypedRefProtocol.threads(SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell)owner).\nLemma tick_kind command raw owner actor out event:\n SourceTypedRefProtocol.tick actor raw=Some(out,event)->\n Kind command(SourceTypedRefProtocol.threads raw owner)->\n Kind command(SourceTypedRefProtocol.threads out owner).\nProof.\n intros Run Before;destruct(Nat.eq_dec owner actor)as[Equal|Different].\n - subst actor;destruct command;\n   destruct(SourceTypedRefProtocol.threads raw owner)as[| |f|value copied|f value|reply|value]eqn:Phase;\n   cbn[Kind]in Before;try contradiction;\n   unfold SourceTypedRefProtocol.tick in Run;rewrite Phase in Run;try discriminate.\n   + destruct(SourceTypedRefProtocol.cell raw);injection Run as Equal Event;subst out event;\n     [cbn[SourceTypedRefProtocol.threads];rewrite SourceTypedRefProtocol.same;exact I|rewrite Phase;exact I].\n   + destruct copied;injection Run as Equal Event;subst out event;\n     cbn[SourceTypedRefProtocol.update SourceTypedRefProtocol.threads];rewrite SourceTypedRefProtocol.same;exact I.\n   + destruct(SourceTypedRefProtocol.cell raw);injection Run as Equal Event;subst out event;\n     [cbn[SourceTypedRefProtocol.threads];rewrite SourceTypedRefProtocol.same;exact I|rewrite Phase;exact I].\n   + injection Run as Equal Event;subst out event;\n     cbn[SourceTypedRefProtocol.threads];rewrite SourceTypedRefProtocol.same;exact I.\n - rewrite(SourceTypedRefThreadFrames.tick_other\n    (SourceInstallRecordState.RecordState SourceParallelInstallBody.Packet)bool raw actor out event Run owner Different).\n   exact Before.\nQed.\nLemma advance_kind command cell owner actor out event:\n SourceInstallPublicationControl.advance SourceParallelInstallBody.Packet actor cell=Some(out,event)->\n Kind command(SourceTypedRefProtocol.threads(SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell)owner)->\n Kind command(SourceTypedRefProtocol.threads(SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet out)owner).\nProof.\n unfold SourceInstallPublicationControl.advance;\n destruct(SourceTypedRefProtocol.tick actor(SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell))as[[raw effect]|]eqn:Run;[|discriminate].\n intros Equal Before;injection Equal as Out Event;subst out event.\n assert(Next:Kind command(SourceTypedRefProtocol.threads raw owner))by(eapply tick_kind;[exact Run|exact Before]).\n destruct effect as[|who value|who old answer value|who old value];\n cbn[SourceInstallPublicationControl.observed SourceInstallPublicationControl.kept SourceInstallPublicationControl.reference];try exact Next.\n destruct answer;exact Next.\nQed.\nLemma invoked_kind command owner cell next event:\n SourcePromiseFineRecordAction.run(SourcePromiseRecordCall.action command owner)cell=Some(next,event)->\n Kind command(SourceTypedRefProtocol.threads(SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet next)owner).\nProof.\n destruct command;cbn[SourcePromiseRecordCall.action SourcePromiseFineRecordAction.run\n  SourceInstallPublicationControl.get SourceInstallPublicationControl.take].\n - destruct(SourceTypedRefHistory.invoke _ bool owner SourceTypedRefHistory.Get\n    (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell))as[raw|]eqn:Run;[|discriminate].\n   intro Equal;injection Equal as Next Event;subst next event;cbn[SourceInstallPublicationControl.kept SourceInstallPublicationControl.reference].\n   rewrite(SourceTypedRefThreadFrames.invoke_owner _ bool _ owner _ raw Run);exact I.\n - destruct(SourceTypedRefHistory.invoke _ bool owner(SourceTypedRefHistory.ModifyGet(SourceInstallRecordState.take SourceParallelInstallBody.Packet))\n    (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell))as[raw|]eqn:Run;[|discriminate].\n   intro Equal;injection Equal as Next Event;subst next event;cbn[SourceInstallPublicationControl.kept SourceInstallPublicationControl.reference].\n   rewrite(SourceTypedRefThreadFrames.invoke_owner _ bool _ owner _ raw Run);exact I.\nQed.\nLemma foreign_action command observer actor action cell next event:\n observer<>actor->SourcePromiseRecordInvocation.callers action=[actor]->\n SourcePromiseFineRecordAction.run action cell=Some(next,event)->\n Kind command(SourceTypedRefProtocol.threads(SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell)observer)->\n Kind command(SourceTypedRefProtocol.threads(SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet next)observer).\nProof.\n intros Different Calls Run Before;destruct action as[who|who|who packet|who];\n cbn[SourcePromiseRecordInvocation.callers]in Calls;try discriminate;\n injection Calls as Equal;subst who;\n cbn[SourcePromiseFineRecordAction.run SourceInstallPublicationControl.get\n  SourceInstallPublicationControl.take SourceInstallPublicationControl.publish]in Run.\n - destruct(SourceTypedRefHistory.invoke _ bool actor SourceTypedRefHistory.Get\n    (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell))as[raw|]eqn:Invoke;[|discriminate].\n   injection Run as Next Event;subst next event;cbn[SourceInstallPublicationControl.kept SourceInstallPublicationControl.reference].\n   rewrite(SourceTypedRefThreadFrames.invoke_other _ bool _ actor _ raw Invoke observer Different);exact Before.\n - destruct(SourceTypedRefHistory.invoke _ bool actor(SourceTypedRefHistory.ModifyGet(SourceInstallRecordState.take SourceParallelInstallBody.Packet))\n    (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell))as[raw|]eqn:Invoke;[|discriminate].\n   injection Run as Next Event;subst next event;cbn[SourceInstallPublicationControl.kept SourceInstallPublicationControl.reference].\n   rewrite(SourceTypedRefThreadFrames.invoke_other _ bool _ actor _ raw Invoke observer Different);exact Before.\n - destruct(SourceInstallPublicationControl.ticket SourceParallelInstallBody.Packet cell)as[|holder|holder|];try discriminate.\n   destruct(holder=?actor);[|discriminate].\n   destruct(SourceTypedRefHistory.invoke _ bool actor(SourceTypedRefHistory.Swap(SourceInstallRecordState.Done SourceParallelInstallBody.Packet packet))\n    (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell))as[raw|]eqn:Invoke;[|discriminate].\n   injection Run as Next Event;subst next event;cbn[SourceInstallPublicationControl.reference].\n   rewrite(SourceTypedRefThreadFrames.invoke_other _ bool _ actor _ raw Invoke observer Different);exact Before.\nQed.\nLemma replace_at command owner key records index cell next:\n nth_error records index=Some cell->At command owner key records->\n (Kind command(SourceTypedRefProtocol.threads(SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell)owner)->\n  Kind command(SourceTypedRefProtocol.threads(SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet next)owner))->\n At command owner key(ExportRoundsSet.set(SourceInstallPublicationControl.State SourceParallelInstallBody.Packet)records index next).\nProof.\n intros Lookup[old[Before Shape]] Preserve;destruct(Nat.eq_dec key index)as[Equal|Different].\n - subst index;rewrite Before in Lookup;injection Lookup as Equal;subst cell;exists next;split.\n   + eapply SourceInstallPublicationArray.same;exact Before.\n   + apply Preserve;exact Shape.\n - exists old;split;[rewrite SourceInstallPublicationArray.other by exact Different;exact Before|exact Shape].\nQed.\nSection Scheduler.\nVariables(mode:CheckMode)(fuel:nat)(pins:list NatWfChecks.NatWfChecks.PinSet)\n (ds:list Declaration)(hash:Name->nat)(parts:nat)(base:SourceDeferredBase.SourceDeferredBase.BaseIdx)(gate jobs observer:nat).\nTheorem foreign command key before after:\n SourcePromiseCallerForeign.Step mode fuel pins ds hash parts base gate jobs observer before after->\n At command observer key(SourcePromiseFineSchedulerExecution.records(SourcePromiseCallerScheduler.shared before))->\n At command observer key(SourcePromiseFineSchedulerExecution.records(SourcePromiseCallerScheduler.shared after)).\nProof.\n intro Run;destruct Run as[s out Foreign Records|\n s actor index cell action next event scheduler Different Calls Free Lookup Allowed Call Physical Records|\n s actor index cell next event scheduler Lookup Call Physical Records|\n s actor index cell reply Different Pending Lookup Reply];intro Before.\n - cbn[SourcePromiseCallerScheduler.shared];rewrite Records;exact Before.\n - change(At command observer key(SourceSchedulerQueueActorPacketOrigin.records SourceParallelInstallBody.Packet scheduler));rewrite Records.\n   eapply replace_at;[exact Lookup|exact Before|].\n   eapply foreign_action;[exact Different|exact Calls|exact Call].\n - change(At command observer key(SourceSchedulerQueueActorPacketOrigin.records SourceParallelInstallBody.Packet scheduler));rewrite Records.\n   eapply replace_at;[exact Lookup|exact Before|].\n   eapply advance_kind;exact Call.\n - exact Before.\nQed.\nEnd Scheduler.\nTheorem returned command owner key records cell reply:\n At command owner key records->nth_error records key=Some cell->\n SourceTypedRefProtocol.threads(SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell)owner=SourceTypedRefProtocol.Returned reply->\n match command with\n |SourcePromiseRecordCall.Peek=>exists value,reply=inl value\n |SourcePromiseRecordCall.Take=>exists answer,reply=inr answer end.\nProof.\n intros[old[Lookup Shape]] Cell Reply;rewrite Cell in Lookup;injection Lookup as Equal;subst old.\n rewrite Reply in Shape;destruct command,reply;cbn[Kind]in Shape;try contradiction;eexists;reflexivity.\nQed.\nEnd SourcePromiseRecordReplyShape.\n",
+      "direct_imports": [
+        "Syntax",
+        "SourceDeferredBase",
+        "SourcePromiseRecordCall",
+        "SourcePromiseFineRecordAction",
+        "SourcePromiseRecordInvocation",
+        "SourcePromiseCallerScheduler",
+        "SourcePromiseCallerForeign",
+        "SourcePromiseFineSchedulerExecution",
+        "SourceParallelInstallBody",
+        "SourceInstallPublicationControl",
+        "SourceInstallPublicationArray",
+        "SourceInstallRecordState",
+        "SourceTypedRefProtocol",
+        "SourceTypedRefHistory",
+        "SourceTypedRefThreadFrames",
+        "SourceSchedulerQueueActorPacketOrigin",
+        "ExportRoundsSet"
+      ],
+      "planned_theorems": [
+        "tick_kind",
+        "advance_kind",
+        "invoked_kind",
+        "foreign_action",
+        "replace_at",
+        "foreign",
+        "returned"
+      ]
+    },
+    "SourcePromiseSelectedRecordCall": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/SourcePromiseSelectedRecordCall.v",
+      "sha256": "0dee56b9783657dcdaa75e78c08e1730e311d56b76d772337880b7dd524aab07",
+      "source_text": "(** Source-only consumer of the stored record-PC primitive machine.\n    A finite interval starts with the owner's actual invocation, permits\n    selected physical steps while that owner waits, and ends when that\n    owner consumes the actual reply. The old typed RecordCall trace and\n    worker Claim are derived. No completed call, expected answer, ambient\n    step or output-record equation is an input.\n    This is not a liveness theorem. The enclosing nextReady/worker/Main PC\n    must still enter this interval and consume its result; native identity\n    and complete driver initialization remain separate. *)\nFrom Stdlib Require Import Lists.List.\nFrom Stdlib Require Import Arith.PeanoNat.\nFrom ConLeche Require Import Syntax.\nFrom ConLeche Require Import SourceDeferredBase.\nFrom ConLeche Require Import SourcePromiseSelectedRecordInstructions.\nFrom ConLeche Require Import SourcePromiseConcreteRecordStep.\nFrom ConLeche Require Import SourcePromiseRecordReplyShape.\nFrom ConLeche Require Import SourcePromiseRecordCall.\nFrom ConLeche Require Import SourcePromiseCallerScheduler.\nFrom ConLeche Require Import SourcePromiseCallerForeign.\nFrom ConLeche Require Import SourcePromiseFineSchedulerExecution.\nFrom ConLeche Require Import SourcePromiseFineRecordAction.\nFrom ConLeche Require Import SourceParallelInstallBody.\nFrom ConLeche Require Import SourceInstallCallerControl.\nFrom ConLeche Require Import SourceInstallPublicationControl.\nFrom ConLeche Require Import SourceInstallPublicationArray.\nFrom ConLeche Require Import SourceInstallRecordState.\nFrom ConLeche Require Import SourceTypedRefProtocol.\nFrom ConLeche Require Import SourceSchedulerQueueActorPacketOrigin.\nFrom ConLeche Require Import SourceParallelCallerMachine.\nFrom ConLeche Require Import SourceParallelReadWorkerProgram.\nImport ListNotations.\nUnset Implicit Arguments.\nModule SourcePromiseSelectedRecordCall.\nDefinition operation command:=match command with\n |SourcePromiseRecordCall.Peek=>SourcePromiseSelectedRecordInstructions.ReadRecord\n |SourcePromiseRecordCall.Take=>SourcePromiseSelectedRecordInstructions.ClaimRecord end.\nDefinition view s control:=SourcePromiseRecordCall.state(SourcePromiseSelectedRecordInstructions.machine s)control.\nDefinition waiting s owner command key:=\n SourcePromiseSelectedRecordInstructions.controls s owner=SourcePromiseSelectedRecordInstructions.Waiting(operation command)key.\nSection Program.\nVariables(mode:CheckMode)(fuel:nat)(pins:list NatWfChecks.NatWfChecks.PinSet)\n (ds:list Declaration)(hash:Name->nat)(parts:nat)(base:SourceDeferredBase.BaseIdx)(gate jobs owner key:nat).\nLemma invoked command before after:\n SourcePromiseSelectedRecordInstructions.Step ds hash base gate jobs before owner after->\n SourcePromiseSelectedRecordInstructions.controls before owner=SourcePromiseSelectedRecordInstructions.Invoke(operation command)key->\n SourcePromiseRecordCall.Step mode fuel pins ds hash parts base gate jobs owner key\n  (view before(SourcePromiseRecordCall.Begin command))(view after(SourcePromiseRecordCall.Waiting command)) /\\\n waiting after owner command key /\\\n SourcePromiseCallerScheduler.pending(SourcePromiseSelectedRecordInstructions.machine after)owner=Some key /\\\n SourcePromiseRecordReplyShape.At command owner key\n  (SourcePromiseFineSchedulerExecution.records(SourcePromiseCallerScheduler.shared(SourcePromiseSelectedRecordInstructions.machine after))).\nProof.\n intro Run;destruct Run as[s actor op index action scheduler At Select Free Physical|\n s actor op index scheduler At Pending Physical|s actor op index cell reply At Pending Cell Answer];intro Begin.\n - rewrite Begin in At;injection At as Op Key;subst op index.\n   assert(Action:action=SourcePromiseRecordCall.action command actor).\n   { destruct command;cbn[operation SourcePromiseSelectedRecordInstructions.choose]in Select;\n     injection Select as Equal;subst action;reflexivity. }\n   subst action.\n   destruct(SourcePromiseConcreteRecordStep.records ds hash base gate jobs key\n    (SourcePromiseRecordCall.action command actor)\n    (SourceParallelInstallBody.scheduler(SourcePromiseFineSchedulerExecution.body(SourcePromiseCallerScheduler.shared(SourcePromiseSelectedRecordInstructions.machine s))))scheduler Physical)\n    as[cell[next[event[Cell[Call Records]]]]].\n   split.\n   + unfold view;cbn[SourcePromiseSelectedRecordInstructions.machine SourcePromiseSelectedRecordInstructions.advanced].\n     eapply SourcePromiseRecordCall.invoke;[exact Free|exact Cell|exact Call|eapply SourcePromiseConcreteRecordStep.actual;exact Physical|exact Records].\n   + split;[unfold waiting;apply SourcePromiseSelectedRecordInstructions.put_same|split].\n     * apply SourceInstallCallerControl.same.\n     * change(SourcePromiseRecordReplyShape.At command actor key\n        (SourceSchedulerQueueActorPacketOrigin.records SourceParallelInstallBody.Packet scheduler)).\n       rewrite Records;exists next;split.\n       -- eapply SourceInstallPublicationArray.same;exact Cell.\n       -- eapply SourcePromiseRecordReplyShape.invoked_kind;exact Call.\n - rewrite Begin in At;discriminate.\n - rewrite Begin in At;discriminate.\nQed.\nLemma waiting_foreign command before actor after:\n SourcePromiseSelectedRecordInstructions.Step ds hash base gate jobs before actor after->\n waiting before owner command key->waiting after owner command key->\n SourcePromiseCallerForeign.Step mode fuel pins ds hash parts base gate jobs owner\n  (SourcePromiseSelectedRecordInstructions.machine before)(SourcePromiseSelectedRecordInstructions.machine after).\nProof.\n intros Run Before After;pose proof Run as Saved;destruct Run as[\n s actor op index action scheduler At Select Free Physical|\n s actor op index scheduler At Pending Physical|\n s actor op index cell reply At Pending Cell Answer].\n - assert(Different:owner<>actor).\n   { intro Equal;subst actor;unfold waiting in Before;rewrite Before in At;discriminate. }\n   eapply SourcePromiseSelectedRecordInstructions.foreign;[exact Saved|exact Different].\n - eapply SourcePromiseConcreteRecordStep.foreign_tick;exact Physical.\n - assert(Different:owner<>actor).\n   { intro Equal;subst actor;unfold waiting in After;\n     change(SourcePromiseSelectedRecordInstructions.put(SourcePromiseSelectedRecordInstructions.controls s)owner\n      (SourcePromiseSelectedRecordInstructions.Replied op index reply)owner=\n      SourcePromiseSelectedRecordInstructions.Waiting(operation command)key)in After.\n     rewrite SourcePromiseSelectedRecordInstructions.put_same in After;discriminate. }\n   eapply SourcePromiseSelectedRecordInstructions.foreign;[exact Saved|exact Different].\nQed.\nInductive Interval(command:SourcePromiseRecordCall.Command):\n SourcePromiseSelectedRecordInstructions.State->SourcePromiseSelectedRecordInstructions.State->Prop:=\n |done:forall s,waiting s owner command key->Interval command s s\n |more:forall s actor mid out,\n   waiting s owner command key->\n   SourcePromiseSelectedRecordInstructions.Step ds hash base gate jobs s actor mid->\n   waiting mid owner command key->Interval command mid out->Interval command s out.\nTheorem interval command before after:Interval command before after->\n SourcePromiseCallerScheduler.pending(SourcePromiseSelectedRecordInstructions.machine before)owner=Some key->\n SourcePromiseRecordReplyShape.At command owner key\n  (SourcePromiseFineSchedulerExecution.records(SourcePromiseCallerScheduler.shared(SourcePromiseSelectedRecordInstructions.machine before)))->\n SourcePromiseRecordCall.Runs mode fuel pins ds hash parts base gate jobs owner key\n  (view before(SourcePromiseRecordCall.Waiting command))(view after(SourcePromiseRecordCall.Waiting command)) /\\\n waiting after owner command key /\\\n SourcePromiseCallerScheduler.pending(SourcePromiseSelectedRecordInstructions.machine after)owner=Some key /\\\n SourcePromiseRecordReplyShape.At command owner key\n  (SourcePromiseFineSchedulerExecution.records(SourcePromiseCallerScheduler.shared(SourcePromiseSelectedRecordInstructions.machine after))).\nProof.\n intro Run;induction Run as[s Waiting|s actor mid out Before Primitive Mid Rest IH];intros Pending Shape.\n - split;[constructor|split;[exact Waiting|split;assumption]].\n - pose proof(waiting_foreign command s actor mid Primitive Before Mid)as Foreign.\n   assert(MidPending:SourcePromiseCallerScheduler.pending(SourcePromiseSelectedRecordInstructions.machine mid)owner=Some key).\n   { rewrite(SourcePromiseCallerForeign.pending mode fuel pins ds hash parts base gate jobs owner _ _ Foreign);exact Pending. }\n   assert(MidShape:SourcePromiseRecordReplyShape.At command owner key\n    (SourcePromiseFineSchedulerExecution.records(SourcePromiseCallerScheduler.shared(SourcePromiseSelectedRecordInstructions.machine mid)))).\n   { eapply SourcePromiseRecordReplyShape.foreign;[exact Foreign|exact Shape]. }\n   destruct(IH MidPending MidShape)as[Tail[Last[LastPending LastShape]]];split.\n   + eapply SourcePromiseRecordCall.more;[|exact Tail].\n     eapply SourcePromiseRecordCall.interleave.\n     * eapply SourcePromiseCallerForeign.actual;exact Foreign.\n     * exact Pending.\n     * exact MidPending.\n     * eapply SourcePromiseCallerForeign.shared;exact Foreign.\n   + split;[exact Last|split;assumption].\nQed.\nLemma returned command before after raw:\n SourcePromiseSelectedRecordInstructions.Step ds hash base gate jobs before owner after->\n waiting before owner command key->\n SourcePromiseSelectedRecordInstructions.controls after owner=SourcePromiseSelectedRecordInstructions.Replied(operation command)key raw->\n SourcePromiseRecordReplyShape.At command owner key\n  (SourcePromiseFineSchedulerExecution.records(SourcePromiseCallerScheduler.shared(SourcePromiseSelectedRecordInstructions.machine before)))->\n exists answer,\n SourcePromiseRecordCall.Step mode fuel pins ds hash parts base gate jobs owner key\n  (view before(SourcePromiseRecordCall.Waiting command))(view after(SourcePromiseRecordCall.Done answer)) /\\\n match command with\n |SourcePromiseRecordCall.Peek=>exists value,raw=inl value /\\ answer=SourcePromiseRecordCall.Peeked(SourceInstallRecordState.peek SourceParallelInstallBody.Packet value)\n |SourcePromiseRecordCall.Take=>exists value,raw=inr value /\\ answer=SourcePromiseRecordCall.Taken value end.\nProof.\n intro Run;destruct Run as[s actor op index action scheduler At Select Free Physical|\n s actor op index scheduler At Pending Physical|s actor op index cell reply At Pending Cell Answer];\n intros Before Last Shape;unfold waiting in Before.\n - rewrite Before in At;discriminate.\n - change(SourcePromiseSelectedRecordInstructions.put(SourcePromiseSelectedRecordInstructions.controls s)actor\n    (SourcePromiseSelectedRecordInstructions.Waiting op index)actor=\n    SourcePromiseSelectedRecordInstructions.Replied(operation command)key raw)in Last.\n   rewrite SourcePromiseSelectedRecordInstructions.put_same in Last;discriminate.\n - rewrite Before in At;injection At as Op Key;subst op index.\n   change(SourcePromiseSelectedRecordInstructions.put(SourcePromiseSelectedRecordInstructions.controls s)actor\n    (SourcePromiseSelectedRecordInstructions.Replied(operation command)key reply)actor=\n    SourcePromiseSelectedRecordInstructions.Replied(operation command)key raw)in Last.\n   rewrite SourcePromiseSelectedRecordInstructions.put_same in Last;injection Last as Equal;subst reply.\n   pose proof(SourcePromiseRecordReplyShape.returned command actor key _ cell raw Shape Cell Answer)as Kind.\n   destruct command;destruct Kind as[value Equal];subst raw.\n   + exists(SourcePromiseRecordCall.Peeked(SourceInstallRecordState.peek SourceParallelInstallBody.Packet value));split.\n     * eapply SourcePromiseRecordCall.peek_returned;[exact Pending|exact Cell|exact Answer].\n     * exists value;split;reflexivity.\n   + exists(SourcePromiseRecordCall.Taken value);split.\n     * eapply SourcePromiseRecordCall.take_returned;[exact Pending|exact Cell|exact Answer].\n     * exists value;split;reflexivity.\nQed.\nTheorem completed command before invokedState awaiting after raw:\n SourcePromiseSelectedRecordInstructions.controls before owner=SourcePromiseSelectedRecordInstructions.Invoke(operation command)key->\n SourcePromiseSelectedRecordInstructions.Step ds hash base gate jobs before owner invokedState->\n Interval command invokedState awaiting->\n SourcePromiseSelectedRecordInstructions.Step ds hash base gate jobs awaiting owner after->\n SourcePromiseSelectedRecordInstructions.controls after owner=SourcePromiseSelectedRecordInstructions.Replied(operation command)key raw->\n exists answer,\n SourcePromiseRecordCall.Runs mode fuel pins ds hash parts base gate jobs owner key\n  (view before(SourcePromiseRecordCall.Begin command))(view after(SourcePromiseRecordCall.Done answer)) /\\\n match command with\n |SourcePromiseRecordCall.Peek=>exists value,raw=inl value /\\ answer=SourcePromiseRecordCall.Peeked(SourceInstallRecordState.peek SourceParallelInstallBody.Packet value)\n |SourcePromiseRecordCall.Take=>exists value,raw=inr value /\\ answer=SourcePromiseRecordCall.Taken value end.\nProof.\n intros Begin First Middle Last Replied.\n destruct(invoked command before invokedState First Begin)as[Entry[Waiting[Pending Shape]]].\n destruct(interval command invokedState awaiting Middle Pending Shape)as[Body[At[PendingOut ShapeOut]]].\n destruct(returned command awaiting after raw Last At Replied ShapeOut)as[answer[Finish Value]].\n exists answer;split;[|exact Value].\n eapply SourcePromiseRecordCall.more;[exact Entry|].\n assert(Append:forall s mid out,SourcePromiseRecordCall.Runs mode fuel pins ds hash parts base gate jobs owner key s mid->\n  SourcePromiseRecordCall.Step mode fuel pins ds hash parts base gate jobs owner key mid out->\n  SourcePromiseRecordCall.Runs mode fuel pins ds hash parts base gate jobs owner key s out).\n { intros s mid out Run;induction Run;intro Final.\n   - eapply SourcePromiseRecordCall.more;[exact Final|constructor].\n   - eapply SourcePromiseRecordCall.more;[exact H|apply IHRun;exact Final]. }\n eapply Append;[exact Body|exact Finish].\nQed.\n(** The outer runtime keeps its exact non-caller fields by scheduled; the\n    boolean is read from the actual stored Replied PC, not supplied as a\n    desired semantic result. No lane parameter occurs in Claim itself. *)\nTheorem worker_claim before invokedState awaiting after raw runtime:\n SourceParallelCallerMachine.caller SourceParallelReadWorkerProgram.Value runtime=\n  SourcePromiseSelectedRecordInstructions.machine before->\n SourcePromiseSelectedRecordInstructions.controls before owner=SourcePromiseSelectedRecordInstructions.Invoke SourcePromiseSelectedRecordInstructions.ClaimRecord key->\n SourcePromiseSelectedRecordInstructions.Step ds hash base gate jobs before owner invokedState->\n Interval SourcePromiseRecordCall.Take invokedState awaiting->\n SourcePromiseSelectedRecordInstructions.Step ds hash base gate jobs awaiting owner after->\n SourcePromiseSelectedRecordInstructions.controls after owner=SourcePromiseSelectedRecordInstructions.Replied SourcePromiseSelectedRecordInstructions.ClaimRecord key raw->\n exists answer,raw=inr answer /\\\n SourceParallelReadWorkerProgram.Claim mode fuel pins ds hash parts base gate jobs owner key runtime\n  (SourceParallelCallerMachine.scheduled SourceParallelReadWorkerProgram.Value runtime(SourcePromiseSelectedRecordInstructions.machine after))answer.\nProof.\n intros Same Begin First Middle Last Replied.\n destruct(completed SourcePromiseRecordCall.Take before invokedState awaiting after raw Begin First Middle Last Replied)\n  as[answer[Run[value[Raw Value]]]];subst answer.\n exists value;split;[exact Raw|split].\n - change(SourcePromiseRecordCall.Runs mode fuel pins ds hash parts base gate jobs owner key\n    (SourcePromiseRecordCall.state(SourceParallelCallerMachine.caller SourceParallelReadWorkerProgram.Value runtime)(SourcePromiseRecordCall.Begin SourcePromiseRecordCall.Take))\n    (view after(SourcePromiseRecordCall.Done(SourcePromiseRecordCall.Taken value)))).\n   rewrite Same;exact Run.\n - reflexivity.\nQed.\n(** The literal absent-array branch returns false without fabricating a\n    reference reply or a selected physical operation. *)\nTheorem missing_claim runtime:\n nth_error(SourcePromiseFineSchedulerExecution.records(SourcePromiseCallerScheduler.shared\n  (SourceParallelCallerMachine.caller SourceParallelReadWorkerProgram.Value runtime)))key=None->\n SourceParallelReadWorkerProgram.Claim mode fuel pins ds hash parts base gate jobs owner key runtime runtime false.\nProof.\n intro Missing;split.\n - eapply SourcePromiseRecordCall.more.\n   + apply SourcePromiseRecordCall.missing;exact Missing.\n   + constructor.\n - symmetry;apply SourceParallelCallerMachine.same.\nQed.\nEnd Program.\nEnd SourcePromiseSelectedRecordCall.\n",
+      "direct_imports": [
+        "Syntax",
+        "SourceDeferredBase",
+        "SourcePromiseSelectedRecordInstructions",
+        "SourcePromiseConcreteRecordStep",
+        "SourcePromiseRecordReplyShape",
+        "SourcePromiseRecordCall",
+        "SourcePromiseCallerScheduler",
+        "SourcePromiseCallerForeign",
+        "SourcePromiseFineSchedulerExecution",
+        "SourcePromiseFineRecordAction",
+        "SourceParallelInstallBody",
+        "SourceInstallCallerControl",
+        "SourceInstallPublicationControl",
+        "SourceInstallPublicationArray",
+        "SourceInstallRecordState",
+        "SourceTypedRefProtocol",
+        "SourceSchedulerQueueActorPacketOrigin",
+        "SourceParallelCallerMachine",
+        "SourceParallelReadWorkerProgram"
+      ],
+      "planned_theorems": [
+        "invoked",
+        "waiting_foreign",
+        "interval",
+        "returned",
+        "completed",
+        "worker_claim",
+        "missing_claim"
+      ]
+    }
+  },
+  "direct_local_imports": {
+    "SourcePromiseRecordReplyShape": [
+      "Syntax",
+      "SourceDeferredBase",
+      "SourcePromiseRecordCall",
+      "SourcePromiseFineRecordAction",
+      "SourcePromiseRecordInvocation",
+      "SourcePromiseCallerScheduler",
+      "SourcePromiseCallerForeign",
+      "SourcePromiseFineSchedulerExecution",
+      "SourceParallelInstallBody",
+      "SourceInstallPublicationControl",
+      "SourceInstallPublicationArray",
+      "SourceInstallRecordState",
+      "SourceTypedRefProtocol",
+      "SourceTypedRefHistory",
+      "SourceTypedRefThreadFrames",
+      "SourceSchedulerQueueActorPacketOrigin",
+      "ExportRoundsSet"
+    ],
+    "SourcePromiseSelectedRecordCall": [
+      "Syntax",
+      "SourceDeferredBase",
+      "SourcePromiseSelectedRecordInstructions",
+      "SourcePromiseConcreteRecordStep",
+      "SourcePromiseRecordReplyShape",
+      "SourcePromiseRecordCall",
+      "SourcePromiseCallerScheduler",
+      "SourcePromiseCallerForeign",
+      "SourcePromiseFineSchedulerExecution",
+      "SourcePromiseFineRecordAction",
+      "SourceParallelInstallBody",
+      "SourceInstallCallerControl",
+      "SourceInstallPublicationControl",
+      "SourceInstallPublicationArray",
+      "SourceInstallRecordState",
+      "SourceTypedRefProtocol",
+      "SourceSchedulerQueueActorPacketOrigin",
+      "SourceParallelCallerMachine",
+      "SourceParallelReadWorkerProgram"
+    ]
+  },
+  "transitive_source_modules": 1607,
+  "old_provider_modules": 1605,
+  "missing_original_provider_modules": [],
+  "scope": "Two firstchecks only: actual reference reply shape and the selected record-PC interval derive typed RecordCall.Runs and worker Claim. Outer nextReady/worker/Main entry and full driver integration remain open.",
+  "explicit_remaining_boundaries": [
+    "These proof bodies are source-only and may contain elaboration or tactic errors; no compilation or kernel acceptance claimed.",
+    "An actual outer worker/main PC must enter Invoke at the right source branch and consume Replied; nextReady selection-to-entry is not yet derived.",
+    "Interval is a finite observed call segment, not a theorem that all executions terminate, that a scheduler is fair, or that a completed segment always exists.",
+    "Only selected record instructions interleave in this fragment. Live/stop/self/counter and other driver primitives must enter the combined global machine and provide their own frames.",
+    "The worker_claim output runtime is the exact scheduled lift of this record-only interval. It is not an assertion about arbitrary full-driver endpoints or unrelated reference effects.",
+    "Initial controls, native task/ref/shared-object identity, actor allocation/thread mapping, marked installer provenance, worker error production and the whole driver/ControlledWait connection remain open."
+  ],
+  "prior_wrapper": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-concrete-record-firstcheck-v1.py",
+  "prior_wrapper_sha256": "cccf14cd7fa7c795b4931b865bfba310ecafb43f4df707a6af506c54d7a9209f",
+  "runtime_checks": "Strict builder verifies4430 exact prior pairs and703 libraries before/after and forbids prior rebuilds; void retained verifier remains called, never asserted.",
+  "current_shared_HEAD_observed_by_root": "adbb0635fd5d3b95f6eb56535b5c08d0dadb401b",
+  "head_not_used_as_compiler_baseline": "exact_saved_4430_checkpoint_is_authoritative",
+  "log": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-selected-record-call-firstcheck-attempt1.log",
+  "receipt": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-selected-record-call-firstcheck-attempt1-checkpoint.json",
+  "stdoutstderr": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-selected-record-call-firstcheck-attempt1-stdoutstderr.log",
+  "command": [
+    "python3",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/compile_rocq_native_increment_strict.py",
+    "--prior-checkpoint",
+    "verification/logs/rocq-parallel-concrete-record-closure-checkpoint.json",
+    "--log",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-selected-record-call-firstcheck-attempt1.log",
+    "--time",
+    "SourcePromiseRecordReplyShape",
+    "SourcePromiseSelectedRecordCall"
+  ],
+  "preserved_evidence": {
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-concrete-record-firstcheck-proposal-v1.json": "7022d13317fb82b14334c12e0931341a747499283c30e1154978ffc3a35cac87",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-concrete-record-firstcheck-v1.py": "cccf14cd7fa7c795b4931b865bfba310ecafb43f4df707a6af506c54d7a9209f",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-selected-record-call-draft-v1-SourcePromiseRecordReplyShape.v": "d4683f92037eabfe28439ceed6b7b8bbfe6ce2755ec483e12a7439125ded7630",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-selected-record-call-draft-v1-SourcePromiseSelectedRecordCall.v": "82f6ada13573dbe50e189c7265e42ef50a2457be2c3f3a5f7a885733cf0bbeaf",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-selected-record-call-draft-v2-SourcePromiseSelectedRecordCall.v": "0dee56b9783657dcdaa75e78c08e1730e311d56b76d772337880b7dd524aab07",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-selected-record-call-firstcheck-prepare-v1.py": "7f83743a624a26a45632d3669860b55f42a9e64e8fa457fb16ea32b953267688",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-selected-record-call-firstcheck-source-binding-v1.json": "bfc7629adc467ef3ec724974561bdb0b878eeb18c70246e8270661f3977c8e8b",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-selected-record-call-section-parameters-v2.diff": "396c3637a8c6fc648f36a7ba79ad338ce06756d89b1c2b2380fb2111a0fd6301",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-selected-record-call-source-fidelity-review-v1.json": "4f7478707e63384305f538e3797430aaa6b51a8fde2c49e1fdae0ae6d0f30914",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-selected-record-call-source-proposal-v1.json": "1e265e213adacf821a37952604f0a300d7c51d061cee156f373c11060067e66b",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-selected-record-call-source-proposal-v2.json": "4d7039610fb84b4762435011807e808afdea071fdb7d3108b6ead72d0211686b",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-spawn-task-attempt2-terminal-review-v1.json": "2dfab3bbdb5d1ce0097bb70f334fc17835fbba1f757955708164aa56fe4fe73b",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-spawn-task-firstcheck-attempt2-stdoutstderr.log": "a5c4f1440e81feec61aa8774b041ec9d9c4a89599e38d309a4e8a11fd9edc025",
+    "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-spawn-task-firstcheck-v2.py": "9e2aeba047d79311d05f90e28eb90eb954393a208cea643ea1f479796f1cf250"
+  },
+  "retained_local_pairs": {
+    "SourceParallelSpawnTaskState": {
+      "source_sha256": "1e34e33ccd405a0943d8c84283187671b380edd98605b845629e415e8baac351",
+      "object_sha256": "d262686c7b5dcba506ff7090f25de1801976a2860d6e851e90a208877bc7522a"
+    },
+    "SourceParallelSpawnTaskReference": {
+      "source_sha256": "15e401611a714605c6dfea2e71baa9e064ed5d93e3f5e46a8f873b4e4a8654bd",
+      "object_sha256": "b6b8bbc6b3c389e5f1e45f173e9f12ccb84ba598c03be6c6303b13fc13b69657"
+    },
+    "SourceParallelSpawnTaskOrder": {
+      "source_sha256": "ea94ae48382f6b6c809ad6183342dd9c1f8090a9f8a6980290d1baa69bea0f15",
+      "object_sha256": "6b8563eb7fd1f89c103a39059ace4af0c8b0738d23b006f7a2a0c7f8aa7aa3bc"
+    },
+    "SourceParallelSignalWaitValue": {
+      "source_sha256": "932c7c484b1d47436ccad0cdd1cd23db4a56ad74cc044ae67cb3e005e64bdb56",
+      "object_sha256": "d051bb523c4f17957b2251063e09540d8b4398fed176a2cf0858ec3274d96784"
+    },
+    "SourcePromiseConcreteRecordStep": {
+      "source_sha256": "8b3a5fc34fae3b970a2497961f6e51532e336c847b9b8b2fc51322b10672a21b",
+      "object_sha256": "20d80b5ed983e6c4f75c1caea293e961620c8d04c17bc560aac3dc9ec1b53cce"
+    },
+    "SourcePromiseSelectedRecordInstructions": {
+      "source_sha256": "f863c1390073d25ef283d80c9b76d4a454aab3d2fce3af6004f73c5b74f2c32f",
+      "object_sha256": "ab0f5c5c0ee7c1ead35efd9a9e99a8d2f0458da956c7a0a49eca9501f5a9c49d"
+    }
+  },
+  "retained_verifier_contract": "Raises on mismatch, returns None on success; invoked as an expression statement before/after strict builder; never asserted.",
+  "metadata_generator": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-selected-record-call-firstcheck-prepare-v1.py",
+  "metadata_generator_sha256": "7f83743a624a26a45632d3669860b55f42a9e64e8fa457fb16ea32b953267688",
+  "source_fidelity_review": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-selected-record-call-source-fidelity-review-v1.json",
+  "source_fidelity_review_sha256": "4f7478707e63384305f538e3797430aaa6b51a8fde2c49e1fdae0ae6d0f30914",
+  "predecessor_proposal": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/rocq-parallel-concrete-record-firstcheck-proposal-v1.json",
+  "predecessor_proposal_sha256": "7022d13317fb82b14334c12e0931341a747499283c30e1154978ffc3a35cac87"
+}

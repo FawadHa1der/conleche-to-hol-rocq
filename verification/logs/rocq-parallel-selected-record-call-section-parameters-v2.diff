@@ -1,0 +1,62 @@
+--- draft-v1/SourcePromiseSelectedRecordCall.v
++++ draft-v2/SourcePromiseSelectedRecordCall.v
+@@ -41,7 +41,7 @@
+ Variables(mode:CheckMode)(fuel:nat)(pins:list NatWfChecks.NatWfChecks.PinSet)
+  (ds:list Declaration)(hash:Name->nat)(parts:nat)(base:SourceDeferredBase.BaseIdx)(gate jobs owner key:nat).
+ Lemma invoked command before after:
+- SourcePromiseSelectedRecordInstructions.Step mode fuel pins ds hash parts base gate jobs before owner after->
++ SourcePromiseSelectedRecordInstructions.Step ds hash base gate jobs before owner after->
+  SourcePromiseSelectedRecordInstructions.controls before owner=SourcePromiseSelectedRecordInstructions.Invoke(operation command)key->
+  SourcePromiseRecordCall.Step mode fuel pins ds hash parts base gate jobs owner key
+   (view before(SourcePromiseRecordCall.Begin command))(view after(SourcePromiseRecordCall.Waiting command)) /\
+@@ -75,7 +75,7 @@
+  - rewrite Begin in At;discriminate.
+ Qed.
+ Lemma waiting_foreign command before actor after:
+- SourcePromiseSelectedRecordInstructions.Step mode fuel pins ds hash parts base gate jobs before actor after->
++ SourcePromiseSelectedRecordInstructions.Step ds hash base gate jobs before actor after->
+  waiting before owner command key->waiting after owner command key->
+  SourcePromiseCallerForeign.Step mode fuel pins ds hash parts base gate jobs owner
+   (SourcePromiseSelectedRecordInstructions.machine before)(SourcePromiseSelectedRecordInstructions.machine after).
+@@ -101,7 +101,7 @@
+  |done:forall s,waiting s owner command key->Interval command s s
+  |more:forall s actor mid out,
+    waiting s owner command key->
+-   SourcePromiseSelectedRecordInstructions.Step mode fuel pins ds hash parts base gate jobs s actor mid->
++   SourcePromiseSelectedRecordInstructions.Step ds hash base gate jobs s actor mid->
+    waiting mid owner command key->Interval command mid out->Interval command s out.
+ Theorem interval command before after:Interval command before after->
+  SourcePromiseCallerScheduler.pending(SourcePromiseSelectedRecordInstructions.machine before)owner=Some key->
+@@ -132,7 +132,7 @@
+    + split;[exact Last|split;assumption].
+ Qed.
+ Lemma returned command before after raw:
+- SourcePromiseSelectedRecordInstructions.Step mode fuel pins ds hash parts base gate jobs before owner after->
++ SourcePromiseSelectedRecordInstructions.Step ds hash base gate jobs before owner after->
+  waiting before owner command key->
+  SourcePromiseSelectedRecordInstructions.controls after owner=SourcePromiseSelectedRecordInstructions.Replied(operation command)key raw->
+  SourcePromiseRecordReplyShape.At command owner key
+@@ -168,9 +168,9 @@
+ Qed.
+ Theorem completed command before invokedState awaiting after raw:
+  SourcePromiseSelectedRecordInstructions.controls before owner=SourcePromiseSelectedRecordInstructions.Invoke(operation command)key->
+- SourcePromiseSelectedRecordInstructions.Step mode fuel pins ds hash parts base gate jobs before owner invokedState->
++ SourcePromiseSelectedRecordInstructions.Step ds hash base gate jobs before owner invokedState->
+  Interval command invokedState awaiting->
+- SourcePromiseSelectedRecordInstructions.Step mode fuel pins ds hash parts base gate jobs awaiting owner after->
++ SourcePromiseSelectedRecordInstructions.Step ds hash base gate jobs awaiting owner after->
+  SourcePromiseSelectedRecordInstructions.controls after owner=SourcePromiseSelectedRecordInstructions.Replied(operation command)key raw->
+  exists answer,
+  SourcePromiseRecordCall.Runs mode fuel pins ds hash parts base gate jobs owner key
+@@ -200,9 +200,9 @@
+  SourceParallelCallerMachine.caller SourceParallelReadWorkerProgram.Value runtime=
+   SourcePromiseSelectedRecordInstructions.machine before->
+  SourcePromiseSelectedRecordInstructions.controls before owner=SourcePromiseSelectedRecordInstructions.Invoke SourcePromiseSelectedRecordInstructions.ClaimRecord key->
+- SourcePromiseSelectedRecordInstructions.Step mode fuel pins ds hash parts base gate jobs before owner invokedState->
++ SourcePromiseSelectedRecordInstructions.Step ds hash base gate jobs before owner invokedState->
+  Interval SourcePromiseRecordCall.Take invokedState awaiting->
+- SourcePromiseSelectedRecordInstructions.Step mode fuel pins ds hash parts base gate jobs awaiting owner after->
++ SourcePromiseSelectedRecordInstructions.Step ds hash base gate jobs awaiting owner after->
+  SourcePromiseSelectedRecordInstructions.controls after owner=SourcePromiseSelectedRecordInstructions.Replied SourcePromiseSelectedRecordInstructions.ClaimRecord key raw->
+  exists answer,raw=inr answer /\
+  SourceParallelReadWorkerProgram.Claim mode fuel pins ds hash parts base gate jobs owner key runtime

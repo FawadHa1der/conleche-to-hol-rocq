@@ -1,0 +1,154 @@
+--- original-v1/SourcePromiseRecordReplyShape.v
++++ local-pass/SourcePromiseRecordReplyShape.v
+@@ -76,15 +76,26 @@
+  SourcePromiseFineRecordAction.run(SourcePromiseRecordCall.action command owner)cell=Some(next,event)->
+  Kind command(SourceTypedRefProtocol.threads(SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet next)owner).
+ Proof.
+- destruct command;cbn[SourcePromiseRecordCall.action SourcePromiseFineRecordAction.run
+-  SourceInstallPublicationControl.get SourceInstallPublicationControl.take].
+- - destruct(SourceTypedRefHistory.invoke _ bool owner SourceTypedRefHistory.Get
+-    (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell))as[raw|]eqn:Run;[|discriminate].
+-   intro Equal;injection Equal as Next Event;subst next event;cbn[SourceInstallPublicationControl.kept SourceInstallPublicationControl.reference].
++ destruct command;intro Call.
++ - change(option_map(fun out=>(out,SourceTypedRefProtocol.Silent))
++    (option_map(SourceInstallPublicationControl.kept SourceParallelInstallBody.Packet cell)
++     (SourceTypedRefHistory.invoke _ bool owner SourceTypedRefHistory.Get
++      (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell)))=Some(next,event))in Call.
++   destruct(SourceTypedRefHistory.invoke _ bool owner SourceTypedRefHistory.Get
++    (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell))as[raw|]eqn:Run;
++    cbn[option_map]in Call;[|discriminate].
++   injection Call as Next Event;subst next event.
++   change(Kind SourcePromiseRecordCall.Peek(SourceTypedRefProtocol.threads raw owner)).
+    rewrite(SourceTypedRefThreadFrames.invoke_owner _ bool _ owner _ raw Run);exact I.
+- - destruct(SourceTypedRefHistory.invoke _ bool owner(SourceTypedRefHistory.ModifyGet(SourceInstallRecordState.take SourceParallelInstallBody.Packet))
+-    (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell))as[raw|]eqn:Run;[|discriminate].
+-   intro Equal;injection Equal as Next Event;subst next event;cbn[SourceInstallPublicationControl.kept SourceInstallPublicationControl.reference].
++ - change(option_map(fun out=>(out,SourceTypedRefProtocol.Silent))
++    (option_map(SourceInstallPublicationControl.kept SourceParallelInstallBody.Packet cell)
++     (SourceTypedRefHistory.invoke _ bool owner(SourceTypedRefHistory.ModifyGet(SourceInstallRecordState.take SourceParallelInstallBody.Packet))
++      (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell)))=Some(next,event))in Call.
++   destruct(SourceTypedRefHistory.invoke _ bool owner(SourceTypedRefHistory.ModifyGet(SourceInstallRecordState.take SourceParallelInstallBody.Packet))
++    (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell))as[raw|]eqn:Run;
++    cbn[option_map]in Call;[|discriminate].
++   injection Call as Next Event;subst next event.
++   change(Kind SourcePromiseRecordCall.Take(SourceTypedRefProtocol.threads raw owner)).
+    rewrite(SourceTypedRefThreadFrames.invoke_owner _ bool _ owner _ raw Run);exact I.
+ Qed.
+ Lemma foreign_action command observer actor action cell next event:
+@@ -95,22 +106,42 @@
+ Proof.
+  intros Different Calls Run Before;destruct action as[who|who|who packet|who];
+  cbn[SourcePromiseRecordInvocation.callers]in Calls;try discriminate;
+- injection Calls as Equal;subst who;
+- cbn[SourcePromiseFineRecordAction.run SourceInstallPublicationControl.get
+-  SourceInstallPublicationControl.take SourceInstallPublicationControl.publish]in Run.
+- - destruct(SourceTypedRefHistory.invoke _ bool actor SourceTypedRefHistory.Get
+-    (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell))as[raw|]eqn:Invoke;[|discriminate].
+-   injection Run as Next Event;subst next event;cbn[SourceInstallPublicationControl.kept SourceInstallPublicationControl.reference].
++ injection Calls as Equal;subst who.
++ - change(option_map(fun out=>(out,SourceTypedRefProtocol.Silent))
++    (option_map(SourceInstallPublicationControl.kept SourceParallelInstallBody.Packet cell)
++     (SourceTypedRefHistory.invoke _ bool actor SourceTypedRefHistory.Get
++      (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell)))=Some(next,event))in Run.
++   destruct(SourceTypedRefHistory.invoke _ bool actor SourceTypedRefHistory.Get
++    (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell))as[raw|]eqn:Invoke;
++    cbn[option_map]in Run;[|discriminate].
++   injection Run as Next Event;subst next event.
++   change(Kind command(SourceTypedRefProtocol.threads raw observer)).
+    rewrite(SourceTypedRefThreadFrames.invoke_other _ bool _ actor _ raw Invoke observer Different);exact Before.
+- - destruct(SourceTypedRefHistory.invoke _ bool actor(SourceTypedRefHistory.ModifyGet(SourceInstallRecordState.take SourceParallelInstallBody.Packet))
+-    (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell))as[raw|]eqn:Invoke;[|discriminate].
+-   injection Run as Next Event;subst next event;cbn[SourceInstallPublicationControl.kept SourceInstallPublicationControl.reference].
++ - change(option_map(fun out=>(out,SourceTypedRefProtocol.Silent))
++    (option_map(SourceInstallPublicationControl.kept SourceParallelInstallBody.Packet cell)
++     (SourceTypedRefHistory.invoke _ bool actor(SourceTypedRefHistory.ModifyGet(SourceInstallRecordState.take SourceParallelInstallBody.Packet))
++      (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell)))=Some(next,event))in Run.
++   destruct(SourceTypedRefHistory.invoke _ bool actor(SourceTypedRefHistory.ModifyGet(SourceInstallRecordState.take SourceParallelInstallBody.Packet))
++    (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell))as[raw|]eqn:Invoke;
++    cbn[option_map]in Run;[|discriminate].
++   injection Run as Next Event;subst next event.
++   change(Kind command(SourceTypedRefProtocol.threads raw observer)).
+    rewrite(SourceTypedRefThreadFrames.invoke_other _ bool _ actor _ raw Invoke observer Different);exact Before.
+- - destruct(SourceInstallPublicationControl.ticket SourceParallelInstallBody.Packet cell)as[|holder|holder|];try discriminate.
++ - change(option_map(fun out=>(out,SourceTypedRefProtocol.Silent))
++    (match SourceInstallPublicationControl.ticket SourceParallelInstallBody.Packet cell with
++     |SourceInstallPublicationControl.Held holder=>if holder=?actor then
++       option_map(fun raw=>SourceInstallPublicationControl.mkState SourceParallelInstallBody.Packet raw
++        (SourceInstallPublicationControl.Publishing actor)(SourceInstallPublicationControl.completed SourceParallelInstallBody.Packet cell))
++        (SourceTypedRefHistory.invoke _ bool actor(SourceTypedRefHistory.Swap(SourceInstallRecordState.Done SourceParallelInstallBody.Packet packet))
++         (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell))else None
++     |_=>None end)=Some(next,event))in Run.
++   destruct(SourceInstallPublicationControl.ticket SourceParallelInstallBody.Packet cell)as[|holder|holder|];try discriminate.
+    destruct(holder=?actor);[|discriminate].
+    destruct(SourceTypedRefHistory.invoke _ bool actor(SourceTypedRefHistory.Swap(SourceInstallRecordState.Done SourceParallelInstallBody.Packet packet))
+-    (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell))as[raw|]eqn:Invoke;[|discriminate].
+-   injection Run as Next Event;subst next event;cbn[SourceInstallPublicationControl.reference].
++    (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell))as[raw|]eqn:Invoke;
++    cbn[option_map]in Run;[|discriminate].
++   injection Run as Next Event;subst next event.
++   change(Kind command(SourceTypedRefProtocol.threads raw observer)).
+    rewrite(SourceTypedRefThreadFrames.invoke_other _ bool _ actor _ raw Invoke observer Different);exact Before.
+ Qed.
+ Lemma replace_at command owner key records index cell next:
+--- original-v1/SourcePromiseSelectedRecordCall.v
++++ local-pass/SourcePromiseSelectedRecordCall.v
+@@ -41,7 +41,7 @@
+ Variables(mode:CheckMode)(fuel:nat)(pins:list NatWfChecks.NatWfChecks.PinSet)
+  (ds:list Declaration)(hash:Name->nat)(parts:nat)(base:SourceDeferredBase.BaseIdx)(gate jobs owner key:nat).
+ Lemma invoked command before after:
+- SourcePromiseSelectedRecordInstructions.Step mode fuel pins ds hash parts base gate jobs before owner after->
++ SourcePromiseSelectedRecordInstructions.Step ds hash base gate jobs before owner after->
+  SourcePromiseSelectedRecordInstructions.controls before owner=SourcePromiseSelectedRecordInstructions.Invoke(operation command)key->
+  SourcePromiseRecordCall.Step mode fuel pins ds hash parts base gate jobs owner key
+   (view before(SourcePromiseRecordCall.Begin command))(view after(SourcePromiseRecordCall.Waiting command)) /\
+@@ -75,7 +75,7 @@
+  - rewrite Begin in At;discriminate.
+ Qed.
+ Lemma waiting_foreign command before actor after:
+- SourcePromiseSelectedRecordInstructions.Step mode fuel pins ds hash parts base gate jobs before actor after->
++ SourcePromiseSelectedRecordInstructions.Step ds hash base gate jobs before actor after->
+  waiting before owner command key->waiting after owner command key->
+  SourcePromiseCallerForeign.Step mode fuel pins ds hash parts base gate jobs owner
+   (SourcePromiseSelectedRecordInstructions.machine before)(SourcePromiseSelectedRecordInstructions.machine after).
+@@ -101,7 +101,7 @@
+  |done:forall s,waiting s owner command key->Interval command s s
+  |more:forall s actor mid out,
+    waiting s owner command key->
+-   SourcePromiseSelectedRecordInstructions.Step mode fuel pins ds hash parts base gate jobs s actor mid->
++   SourcePromiseSelectedRecordInstructions.Step ds hash base gate jobs s actor mid->
+    waiting mid owner command key->Interval command mid out->Interval command s out.
+ Theorem interval command before after:Interval command before after->
+  SourcePromiseCallerScheduler.pending(SourcePromiseSelectedRecordInstructions.machine before)owner=Some key->
+@@ -132,7 +132,7 @@
+    + split;[exact Last|split;assumption].
+ Qed.
+ Lemma returned command before after raw:
+- SourcePromiseSelectedRecordInstructions.Step mode fuel pins ds hash parts base gate jobs before owner after->
++ SourcePromiseSelectedRecordInstructions.Step ds hash base gate jobs before owner after->
+  waiting before owner command key->
+  SourcePromiseSelectedRecordInstructions.controls after owner=SourcePromiseSelectedRecordInstructions.Replied(operation command)key raw->
+  SourcePromiseRecordReplyShape.At command owner key
+@@ -168,9 +168,9 @@
+ Qed.
+ Theorem completed command before invokedState awaiting after raw:
+  SourcePromiseSelectedRecordInstructions.controls before owner=SourcePromiseSelectedRecordInstructions.Invoke(operation command)key->
+- SourcePromiseSelectedRecordInstructions.Step mode fuel pins ds hash parts base gate jobs before owner invokedState->
++ SourcePromiseSelectedRecordInstructions.Step ds hash base gate jobs before owner invokedState->
+  Interval command invokedState awaiting->
+- SourcePromiseSelectedRecordInstructions.Step mode fuel pins ds hash parts base gate jobs awaiting owner after->
++ SourcePromiseSelectedRecordInstructions.Step ds hash base gate jobs awaiting owner after->
+  SourcePromiseSelectedRecordInstructions.controls after owner=SourcePromiseSelectedRecordInstructions.Replied(operation command)key raw->
+  exists answer,
+  SourcePromiseRecordCall.Runs mode fuel pins ds hash parts base gate jobs owner key
+@@ -200,9 +200,9 @@
+  SourceParallelCallerMachine.caller SourceParallelReadWorkerProgram.Value runtime=
+   SourcePromiseSelectedRecordInstructions.machine before->
+  SourcePromiseSelectedRecordInstructions.controls before owner=SourcePromiseSelectedRecordInstructions.Invoke SourcePromiseSelectedRecordInstructions.ClaimRecord key->
+- SourcePromiseSelectedRecordInstructions.Step mode fuel pins ds hash parts base gate jobs before owner invokedState->
++ SourcePromiseSelectedRecordInstructions.Step ds hash base gate jobs before owner invokedState->
+  Interval SourcePromiseRecordCall.Take invokedState awaiting->
+- SourcePromiseSelectedRecordInstructions.Step mode fuel pins ds hash parts base gate jobs awaiting owner after->
++ SourcePromiseSelectedRecordInstructions.Step ds hash base gate jobs awaiting owner after->
+  SourcePromiseSelectedRecordInstructions.controls after owner=SourcePromiseSelectedRecordInstructions.Replied SourcePromiseSelectedRecordInstructions.ClaimRecord key raw->
+  exists answer,raw=inr answer /\
+  SourceParallelReadWorkerProgram.Claim mode fuel pins ds hash parts base gate jobs owner key runtime

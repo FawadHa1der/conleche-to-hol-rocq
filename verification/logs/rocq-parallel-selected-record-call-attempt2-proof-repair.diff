@@ -1,0 +1,46 @@
+--- failed-attempt1/SourcePromiseRecordReplyShape.v
++++ staged-unfold/SourcePromiseRecordReplyShape.v
+@@ -76,13 +76,14 @@
+  SourcePromiseFineRecordAction.run(SourcePromiseRecordCall.action command owner)cell=Some(next,event)->
+  Kind command(SourceTypedRefProtocol.threads(SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet next)owner).
+ Proof.
+- destruct command;cbn[SourcePromiseRecordCall.action SourcePromiseFineRecordAction.run
+-  SourceInstallPublicationControl.get SourceInstallPublicationControl.take].
+- - destruct(SourceTypedRefHistory.invoke _ bool owner SourceTypedRefHistory.Get
++ destruct command;unfold SourcePromiseRecordCall.action,SourcePromiseFineRecordAction.run.
++ - unfold SourceInstallPublicationControl.get.
++   destruct(SourceTypedRefHistory.invoke _ bool owner SourceTypedRefHistory.Get
+     (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell))as[raw|]eqn:Run;[|discriminate].
+    intro Equal;injection Equal as Next Event;subst next event;cbn[SourceInstallPublicationControl.kept SourceInstallPublicationControl.reference].
+    rewrite(SourceTypedRefThreadFrames.invoke_owner _ bool _ owner _ raw Run);exact I.
+- - destruct(SourceTypedRefHistory.invoke _ bool owner(SourceTypedRefHistory.ModifyGet(SourceInstallRecordState.take SourceParallelInstallBody.Packet))
++ - unfold SourceInstallPublicationControl.take.
++   destruct(SourceTypedRefHistory.invoke _ bool owner(SourceTypedRefHistory.ModifyGet(SourceInstallRecordState.take SourceParallelInstallBody.Packet))
+     (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell))as[raw|]eqn:Run;[|discriminate].
+    intro Equal;injection Equal as Next Event;subst next event;cbn[SourceInstallPublicationControl.kept SourceInstallPublicationControl.reference].
+    rewrite(SourceTypedRefThreadFrames.invoke_owner _ bool _ owner _ raw Run);exact I.
+@@ -96,17 +97,19 @@
+  intros Different Calls Run Before;destruct action as[who|who|who packet|who];
+  cbn[SourcePromiseRecordInvocation.callers]in Calls;try discriminate;
+  injection Calls as Equal;subst who;
+- cbn[SourcePromiseFineRecordAction.run SourceInstallPublicationControl.get
+-  SourceInstallPublicationControl.take SourceInstallPublicationControl.publish]in Run.
+- - destruct(SourceTypedRefHistory.invoke _ bool actor SourceTypedRefHistory.Get
++ unfold SourcePromiseFineRecordAction.run in Run.
++ - unfold SourceInstallPublicationControl.get in Run.
++   destruct(SourceTypedRefHistory.invoke _ bool actor SourceTypedRefHistory.Get
+     (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell))as[raw|]eqn:Invoke;[|discriminate].
+    injection Run as Next Event;subst next event;cbn[SourceInstallPublicationControl.kept SourceInstallPublicationControl.reference].
+    rewrite(SourceTypedRefThreadFrames.invoke_other _ bool _ actor _ raw Invoke observer Different);exact Before.
+- - destruct(SourceTypedRefHistory.invoke _ bool actor(SourceTypedRefHistory.ModifyGet(SourceInstallRecordState.take SourceParallelInstallBody.Packet))
++ - unfold SourceInstallPublicationControl.take in Run.
++   destruct(SourceTypedRefHistory.invoke _ bool actor(SourceTypedRefHistory.ModifyGet(SourceInstallRecordState.take SourceParallelInstallBody.Packet))
+     (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell))as[raw|]eqn:Invoke;[|discriminate].
+    injection Run as Next Event;subst next event;cbn[SourceInstallPublicationControl.kept SourceInstallPublicationControl.reference].
+    rewrite(SourceTypedRefThreadFrames.invoke_other _ bool _ actor _ raw Invoke observer Different);exact Before.
+- - destruct(SourceInstallPublicationControl.ticket SourceParallelInstallBody.Packet cell)as[|holder|holder|];try discriminate.
++ - unfold SourceInstallPublicationControl.publish in Run.
++   destruct(SourceInstallPublicationControl.ticket SourceParallelInstallBody.Packet cell)as[|holder|holder|];try discriminate.
+    destruct(holder=?actor);[|discriminate].
+    destruct(SourceTypedRefHistory.invoke _ bool actor(SourceTypedRefHistory.Swap(SourceInstallRecordState.Done SourceParallelInstallBody.Packet packet))
+     (SourceInstallPublicationControl.reference SourceParallelInstallBody.Packet cell))as[raw|]eqn:Invoke;[|discriminate].
