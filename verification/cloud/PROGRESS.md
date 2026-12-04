@@ -813,3 +813,19 @@ All five raw attempt files and the outer log are retained, and group absence
 05b8e369 confirms no remaining worker-group member. SeparateV3 validators must
 authenticate the exact mandatory sidecar without admitting arbitrary members;
 the original archive and V2 validators remain frozen. Full completionfalse.
+
+### 2026-12-04 frozen F4 review and repaired694 source successor
+
+F4 memo source passed independent6645cf5d and root87e61b98: five modules,
+698 lines,58 scripts and855/8369 source closure. Root explicitly resolves the
+one historical NameLiveSliceFrame hash through its retained snapshot; current
+canonical3e78d1fa is recorded separately. The old855 plan is not launchable.
+F5 exact reader source work is authorized; F6-F9 and all actual checks remain open.
+
+New694 source/request packet668b73a4 passed independent8fc5d8a6 and root665ad559.
+All694 current sources, including three generated sources, were rehashed.
+Only the name-kind annotation changes a source row; order/edges/targets and
+resources are unchanged. The request changes only plan/pins/build paths,
+retaining577 original583 reuse candidates and117 fresh compiles. A separately
+reviewed outer launcher and actual resource admission are still required.
+Neither source clearance accepts a proof or sets full_port_complete=true.

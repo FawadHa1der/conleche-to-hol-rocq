@@ -1,0 +1,443 @@
+{
+  "AguaLArenaNamePromotionMemoCalls": {
+    "direct_imports": [
+      "AguaCheckerSourcePart040",
+      "AguaL",
+      "AguaLArenaHandle",
+      "AguaLArenaMemoFindCode",
+      "AguaLArenaMemoFindFunction",
+      "AguaLArenaMemoFreshMemory",
+      "AguaLArenaMemoGrowCode",
+      "AguaLArenaMemoGrowModel",
+      "AguaLArenaMemoLayout",
+      "AguaLArenaMemoLogicalHit",
+      "AguaLArenaMemoLogicalMiss",
+      "AguaLArenaMemoProbe",
+      "AguaLArenaMemoPutCode",
+      "AguaLArenaMemoRelation",
+      "AguaLArenaMemoValueWrite",
+      "AguaLArenaMemory",
+      "AguaLArenaNamePromotionMemoCodec",
+      "AguaLArenaNamePromotionMemoFrames",
+      "AguaLArenaNamePromotionMemoPhysical",
+      "AguaLArenaNamePromotionMemoSound",
+      "AguaLArenaNameStores",
+      "AguaLArenaNameStringSlices",
+      "AguaLArenaPool",
+      "AguaLArenaPoolGrow0",
+      "AguaLArenaProtectedMemory",
+      "AguaLFrontIdSparseRelation",
+      "AguaLFrontMemoPutInvoke",
+      "AguaLFrontSparsePutHit",
+      "AguaLFrontTableOverwrite",
+      "X64Words"
+    ],
+    "line_count": 188,
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionMemoCalls.v",
+    "print_assumptions_targets": [
+      "AguaLArenaNamePromotionMemoCalls.pn_find_literal",
+      "AguaLArenaNamePromotionMemoCalls.pn_put_literal",
+      "AguaLArenaNamePromotionMemoCalls.name_memo_model_cases",
+      "AguaLArenaNamePromotionMemoCalls.name_memo_model_hit",
+      "AguaLArenaNamePromotionMemoCalls.name_memo_model_miss",
+      "AguaLArenaNamePromotionMemoCalls.pn_find_actual",
+      "AguaLArenaNamePromotionMemoCalls.pn_find_sound_hit",
+      "AguaLArenaNamePromotionMemoCalls.name_memo_put_effect_frame",
+      "AguaLArenaNamePromotionMemoCalls.pn_put_actual",
+      "AguaLArenaNamePromotionMemoCalls.pn_find_put_actual"
+    ],
+    "proof_qed_pairs": 10,
+    "sha256": "520323823e418221210fca127e17b7eaedb5d1b247680618de21a162bbe1bc6c",
+    "statements": {
+      "name_memo_model_cases": {
+        "sha256": "41448790de9a2ac39a948ccdedfebd2d73645e06fb0fcea511129eac42cb2303",
+        "text": "Lemma name_memo_model_cases m(key:handle NameKind) :\n memoFindModel namePromotionMemoSchema m(encode key)(W 0)=[] \\/\n exists slot steps,memoFindModel namePromotionMemoSchema m(encode key)(W 0)=[W 0;slot;steps] \\/\n memoFindModel namePromotionMemoSchema m(encode key)(W 0)=[W 1;slot;steps]."
+      },
+      "name_memo_model_hit": {
+        "sha256": "e3d582d0a29b94ccca8b24ad56b8e539797d7521764d78e1d9d3b12fb04afe6d",
+        "text": "Lemma name_memo_model_hit m memo key slot steps :\n NamePromotionMemoPhysical m memo ->\n memoFindModel namePromotionMemoSchema m(encode key)(W 0)=[W 1;slot;steps] ->\n exists result,memo key=Some result /\\ memoValue namePromotionMemoSchema m slot=encode result."
+      },
+      "name_memo_model_miss": {
+        "sha256": "20581251ff557bffa2e4b264ef8f7e824aa948c411f82f37b4aae1b075c94f34",
+        "text": "Lemma name_memo_model_miss m memo key slot steps :\n NamePromotionMemoPhysical m memo ->\n memoFindModel namePromotionMemoSchema m(encode key)(W 0)=[W 0;slot;steps] -> memo key=None."
+      },
+      "name_memo_put_effect_frame": {
+        "sha256": "2720b7a804c97cec67b0b65d41af73ab2eb9f8c13a6b782462b9ecd9fd62439e",
+        "text": "Lemma name_memo_put_effect_frame m key result found slot final :\n NameMemoPutEffect m key result found slot final -> NameMemoWriteFrame m final."
+      },
+      "pn_find_actual": {
+        "sha256": "9924d92d4e09e635406207170d1933a8e5facbcec4dd88a9fe183a9496598dc0",
+        "text": "Theorem pn_find_actual p fuel state key values final memo :\n lookup p \"pn_find\"=Some AguaCheckerSourceFn1310 ->\n NamePromotionMemoPhysical(heap state)memo ->\n invoke p(exec p fuel)\"pn_find\"[encode key;W 0]state=Ok(values,final) ->\n final=state /\\ exists slot steps,\n (values=[W 0;slot;steps] /\\ memo key=None) \\/\n (values=[W 1;slot;steps] /\\ exists result,memo key=Some result /\\\n  memoValue namePromotionMemoSchema(heap state)slot=encode result)."
+      },
+      "pn_find_literal": {
+        "sha256": "b0ce089fb2c7c9579ed4457941f0951366699ec36dd85bf250a53decb3579cd6",
+        "text": "Theorem pn_find_literal : exactMemoFind namePromotionMemoSchema=AguaCheckerSourceFn1310."
+      },
+      "pn_find_put_actual": {
+        "sha256": "42f35f9ddf690fc0f574354467c22247849a463a2164e7498e0e6aa3691bdcb1",
+        "text": "Theorem pn_find_put_actual p findFuel putFuel state key result found slot steps probed values final memo :\n lookup p \"pn_find\"=Some AguaCheckerSourceFn1310 -> lookup p \"pn_put\"=Some AguaCheckerSourceFn1311 ->\n NamePromotionMemoPhysical(heap state)memo ->\n invoke p(exec p findFuel)\"pn_find\"[encode key;W 0]state=Ok([found;slot;steps],probed) ->\n invoke p(exec p putFuel)\"pn_put\"[encode key;W 0;encode result;found;slot]probed=Ok(values,final) ->\n probed=state /\\ values=[W 0] /\\ locals final=locals state /\\\n NamePromotionMemoPhysical(heap final)(namePromotionMemoBind memo key result) /\\\n NameMemoPutEffect(heap state)key result found slot(heap final) /\\ NameMemoWriteFrame(heap state)(heap final) /\\\n (forall graph,NameStores graph(heap state) -> NameStores graph(heap final)) /\\\n (NameStringSlices(heap state) -> NameStringSlices(heap final)) /\\\n (PoolOK(heap state) -> PoolOK(heap final)) /\\ PoolSlKeep(heap state)(heap final)."
+      },
+      "pn_find_sound_hit": {
+        "sha256": "6e9749d2a1b7b2b086b7820f50423aba4d8ef89a2c3ee6cbdb9409953e707608",
+        "text": "Theorem pn_find_sound_hit st memo p fuel state key slot steps final :\n NamePromotionMemoSound st memo -> NamePromotionMemoPhysical(heap state)memo ->\n lookup p \"pn_find\"=Some AguaCheckerSourceFn1310 ->\n invoke p(exec p fuel)\"pn_find\"[encode key;W 0]state=Ok([W 1;slot;steps],final) ->\n final=state /\\ exists result,memo key=Some result /\\\n memoValue namePromotionMemoSchema(heap state)slot=encode result /\\ NamePromotionMemoEntry st key result."
+      },
+      "pn_put_actual": {
+        "sha256": "56e9b2ca1b934753a1f6ea49c90f7741a5fdd8f25186baf30535cb0a5b1774c8",
+        "text": "Theorem pn_put_actual p fuel state key result found slot steps values final memo :\n lookup p \"pn_put\"=Some AguaCheckerSourceFn1311 -> NamePromotionMemoPhysical(heap state)memo ->\n memoFindModel namePromotionMemoSchema(heap state)(encode key)(W 0)=[found;slot;steps] ->\n invoke p(exec p fuel)\"pn_put\"[encode key;W 0;encode result;found;slot]state=Ok(values,final) ->\n values=[W 0] /\\ locals final=locals state /\\\n NamePromotionMemoPhysical(heap final)(namePromotionMemoBind memo key result) /\\\n NameMemoPutEffect(heap state)key result found slot(heap final) /\\ NameMemoWriteFrame(heap state)(heap final)."
+      },
+      "pn_put_literal": {
+        "sha256": "ceff5efa4937f4ea536be356370a6f80976ae6a234183daea461421212b9d627",
+        "text": "Theorem pn_put_literal : exactMemoPut namePromotionMemoSchema(memoGrowBlock namePromotionMemoSchema)=AguaCheckerSourceFn1311."
+      }
+    }
+  },
+  "AguaLArenaNamePromotionMemoCodec": {
+    "direct_imports": [
+      "AguaL",
+      "AguaLArenaHandle",
+      "AguaLArenaMemoLayout",
+      "AguaLArenaMemoRelation",
+      "AguaLArenaTypedInternProjection",
+      "AguaLArenaTypedNameOperations",
+      "AguaLFrontTableOverwrite",
+      "X64Words"
+    ],
+    "line_count": 92,
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionMemoCodec.v",
+    "print_assumptions_targets": [
+      "AguaLArenaNamePromotionMemoCodec.name_memo_encoded_fit",
+      "AguaLArenaNamePromotionMemoCodec.name_memo_bounded_not_tombstone",
+      "AguaLArenaNamePromotionMemoCodec.name_memo_key_allowed",
+      "AguaLArenaNamePromotionMemoCodec.name_memo_codec_roundtrip",
+      "AguaLArenaNamePromotionMemoCodec.name_memo_codec_not_tombstone",
+      "AguaLArenaNamePromotionMemoCodec.name_memo_words_encoded",
+      "AguaLArenaNamePromotionMemoCodec.name_memo_words_some",
+      "AguaLArenaNamePromotionMemoCodec.name_memo_words_empty",
+      "AguaLArenaNamePromotionMemoCodec.name_memo_bind_here",
+      "AguaLArenaNamePromotionMemoCodec.name_memo_bind_other",
+      "AguaLArenaNamePromotionMemoCodec.name_memo_words_bind"
+    ],
+    "proof_qed_pairs": 11,
+    "sha256": "810a851a808e5e16ec3291f7bbaa297db6b62d8e521632d1ffa85f9f720de9b7",
+    "statements": {
+      "name_memo_bind_here": {
+        "sha256": "6d2c761f7e76c068e2bb1d66b8dd715cecbdc5c49bfc06d1171cd6a34de63b0b",
+        "text": "Theorem name_memo_bind_here memo key result : namePromotionMemoBind memo key result key=Some result."
+      },
+      "name_memo_bind_other": {
+        "sha256": "c6bf292cab8bb06148b9ca4d0e39a0093fa61d843d71838dfdfa4bbad80d0a4a",
+        "text": "Theorem name_memo_bind_other memo key result other : other<>key ->\n namePromotionMemoBind memo key result other=memo other."
+      },
+      "name_memo_bounded_not_tombstone": {
+        "sha256": "66dbb474fd8768125dd4fbd77442933395250f2f75f9e38d319fe9f4324d42e6",
+        "text": "Lemma name_memo_bounded_not_tombstone w : U w<hmodulus -> w<>tombstone."
+      },
+      "name_memo_codec_not_tombstone": {
+        "sha256": "2ef5388c0ba0839c07d5fc93197e40d588f419e67297a68de97312c980438bfa",
+        "text": "Lemma name_memo_codec_not_tombstone a b : U a<hmodulus /\\ b=W 0 -> a<>tombstone."
+      },
+      "name_memo_codec_roundtrip": {
+        "sha256": "7d6c67fe14645372905aa17642d6e50d97eeb2f888c9d7c797fdbd5d96b4c214",
+        "text": "Lemma name_memo_codec_roundtrip a b : U a<hmodulus /\\ b=W 0 ->\n (encode(@decode NameKind a),W 0)=(a,b)."
+      },
+      "name_memo_encoded_fit": {
+        "sha256": "67daa524962b044888cb47d084b85f48ca966ff1fa430a7bca75f666cfb0f0e4",
+        "text": "Lemma name_memo_encoded_fit (h:handle NameKind) : U(encode h)<hmodulus."
+      },
+      "name_memo_key_allowed": {
+        "sha256": "034b73a66c8e129e81117112cdc58a177abda493116479a9f98efdb1c6535daa",
+        "text": "Lemma name_memo_key_allowed (h:handle NameKind) : encode h<>tombstone."
+      },
+      "name_memo_words_bind": {
+        "sha256": "4b2af9083c9970eec1fe9049e0a037eed2a271401c61cca4a3434dda3eb1a435",
+        "text": "Theorem name_memo_words_bind memo key result wordKey :\n namePromotionMemoWords(namePromotionMemoBind memo key result)wordKey=\n bindFront(namePromotionMemoWords memo)(encode key)(encode result)wordKey."
+      },
+      "name_memo_words_empty": {
+        "sha256": "a0af6a5cd5f3efa5a64eac3e01eec501d4090be15bea9dfc4b2a57853780ed44",
+        "text": "Theorem name_memo_words_empty key : namePromotionMemoWords namePromotionMemoEmpty key=None."
+      },
+      "name_memo_words_encoded": {
+        "sha256": "db1d0b10de190a1d21609dc00b881fcaadb1af722a8d5907d7f3d69f284cbe36",
+        "text": "Theorem name_memo_words_encoded memo (key:handle NameKind) :\n namePromotionMemoWords memo(encode key)=option_map encode(memo key)."
+      },
+      "name_memo_words_some": {
+        "sha256": "58ec8bb12f135b4931a0687f322c875e80952f64e532f024a64ffa3bfcdc6d1f",
+        "text": "Theorem name_memo_words_some memo key value : namePromotionMemoWords memo key=Some value ->\n U key<hmodulus /\\ exists result,memo(decode key)=Some result /\\ value=encode result."
+      }
+    }
+  },
+  "AguaLArenaNamePromotionMemoFrames": {
+    "direct_imports": [
+      "AguaL",
+      "AguaLArenaGrowthFrame",
+      "AguaLArenaMemoFrameRelation",
+      "AguaLArenaMemoFreshMemory",
+      "AguaLArenaMemoGrowModel",
+      "AguaLArenaMemoLayout",
+      "AguaLArenaMemoRehashFrame",
+      "AguaLArenaMemoRehashModel",
+      "AguaLArenaMemoRelation",
+      "AguaLArenaMemoValueWrite",
+      "AguaLArenaMemory",
+      "AguaLArenaNamePromotionMemoCodec",
+      "AguaLArenaNamePromotionMemoPhysical",
+      "AguaLArenaNameStores",
+      "AguaLArenaNameStringSlices",
+      "AguaLArenaPool",
+      "AguaLArenaPoolAlloc0",
+      "AguaLArenaPoolCopy0Loop",
+      "AguaLArenaPoolCopy0Memory",
+      "AguaLArenaPoolGrow0",
+      "AguaLArenaProtectedMemory",
+      "AguaLArenaProtectedMemos",
+      "AguaLArenaProtectedObservations",
+      "AguaLArenaReadFrameStores",
+      "AguaLArenaSchema",
+      "AguaLArenaSchemaArrays",
+      "AguaLArenaSchemas",
+      "AguaLArenaSlots",
+      "AguaLArenaStoreReadFrame",
+      "AguaLArenaStoreReflag",
+      "AguaLArenaWriteRecord",
+      "X64CompilerBin",
+      "X64Words"
+    ],
+    "line_count": 229,
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionMemoFrames.v",
+    "print_assumptions_targets": [
+      "AguaLArenaNamePromotionMemoFrames.name_memo_word_frame",
+      "AguaLArenaNamePromotionMemoFrames.name_memo_counter_frame",
+      "AguaLArenaNamePromotionMemoFrames.name_memo_value_frame",
+      "AguaLArenaNamePromotionMemoFrames.name_memo_fresh_frame",
+      "AguaLArenaNamePromotionMemoFrames.name_memo_growth_frame",
+      "AguaLArenaNamePromotionMemoFrames.name_memo_grow_header_frame",
+      "AguaLArenaNamePromotionMemoFrames.name_memo_grow_at_frame",
+      "AguaLArenaNamePromotionMemoFrames.name_memo_store_read_frame",
+      "AguaLArenaNamePromotionMemoFrames.name_memo_pool_arrays",
+      "AguaLArenaNamePromotionMemoFrames.name_memo_pool_fields",
+      "AguaLArenaNamePromotionMemoFrames.name_memo_name_stores",
+      "AguaLArenaNamePromotionMemoFrames.name_memo_name_slices",
+      "AguaLArenaNamePromotionMemoFrames.name_memo_pool_keep",
+      "AguaLArenaNamePromotionMemoFrames.name_memo_pool_ok",
+      "AguaLArenaNamePromotionMemoFrames.name_memo_constructor_frame",
+      "AguaLArenaNamePromotionMemoFrames.name_memo_reflag_frame",
+      "AguaLArenaNamePromotionMemoFrames.name_memo_copy_frame",
+      "AguaLArenaNamePromotionMemoFrames.name_memo_physical_frame",
+      "AguaLArenaNamePromotionMemoFrames.name_memo_frame_trans",
+      "AguaLArenaNamePromotionMemoFrames.name_memo_top_frame",
+      "AguaLArenaNamePromotionMemoFrames.name_memo_alloc0_frame",
+      "AguaLArenaNamePromotionMemoFrames.name_memo_cp0W_frame",
+      "AguaLArenaNamePromotionMemoFrames.name_memo_copy0_memory_frame"
+    ],
+    "proof_qed_pairs": 23,
+    "sha256": "c2972905b6352969de1bb29d6392d17d1424abda726e655e57671c54ccdf8c56",
+    "statements": {
+      "name_memo_alloc0_frame": {
+        "sha256": "6467fd5bae36bfbde36833304c5a7b81c7cac22805316baaf68db7295e8ccb70",
+        "text": "Theorem name_memo_alloc0_frame m length : MemoFrame namePromotionMemoSchema m(alloc0Mem m length)."
+      },
+      "name_memo_constructor_frame": {
+        "sha256": "8f83a2e19fee137374f6aaedbe9752b2c44fb801ec785654714d0a80c86b8897",
+        "text": "Theorem name_memo_constructor_frame c m final : ConstructorFrame c m final ->\n MemoFrame namePromotionMemoSchema m final."
+      },
+      "name_memo_copy0_memory_frame": {
+        "sha256": "bd38f5a512cf77bab0b51cd18ebc80d097b1c3a07367ed961b3933c5f8aee69c",
+        "text": "Theorem name_memo_copy0_memory_frame m offset length :\n MemoFrame namePromotionMemoSchema m\n  (cp0W(alloc0Mem m length)(alloc0Q m)offset length(W 0))."
+      },
+      "name_memo_copy_frame": {
+        "sha256": "d763f6ed7c09b1002e9dc63a43fadd97e2ba1974929fc7b3eb0a3f504811e9b4",
+        "text": "Theorem name_memo_copy_frame m final : PoolCopyFrame m final -> MemoFrame namePromotionMemoSchema m final."
+      },
+      "name_memo_counter_frame": {
+        "sha256": "b44fad4b9f59402172e4ecc8d269c0c9f1a7cfd3a888b12d529cff911895f205",
+        "text": "Lemma name_memo_counter_frame m value :\n NameMemoWriteFrame m(set64 m(tier0 1)(add(W 140)(W 1))value)."
+      },
+      "name_memo_cp0W_frame": {
+        "sha256": "f31d28d8bdf5747052b6a3d27d0f6080444919c5b3ea70ee716434e2a4d15bc1",
+        "text": "Theorem name_memo_cp0W_frame m q offset length cursor :\n MemoFrame namePromotionMemoSchema m(cp0W m q offset length cursor)."
+      },
+      "name_memo_frame_trans": {
+        "sha256": "73d873944478d3669577646418f6f1997cb803fc74b8d9164d1a17cb06c72322",
+        "text": "Theorem name_memo_frame_trans m middle final :\n MemoFrame namePromotionMemoSchema m middle -> MemoFrame namePromotionMemoSchema middle final ->\n MemoFrame namePromotionMemoSchema m final."
+      },
+      "name_memo_fresh_frame": {
+        "sha256": "85692976a169208b165cd153302d36ece4cdc8895cac9356ec21f26c1f00b8d0",
+        "text": "Theorem name_memo_fresh_frame m slot epoch key1 key2 value count :\n NameMemoWriteFrame m(memoFreshMemory namePromotionMemoSchema m slot epoch key1 key2 value count)."
+      },
+      "name_memo_grow_at_frame": {
+        "sha256": "9e5a96dc325a672612843954c0c6567c4121271479faeaa0fbe114aeae56a660",
+        "text": "Theorem name_memo_grow_at_frame epoch base count m final moved :\n memoGrowAt namePromotionMemoSchema epoch base count m=Some(final,moved) -> NameMemoWriteFrame m final."
+      },
+      "name_memo_grow_header_frame": {
+        "sha256": "353bc93c4b02a2a5eb55214db4b51ffc9d18969ef8814f7fbf7f2230bcfa4fc6",
+        "text": "Lemma name_memo_grow_header_frame m epoch base count live :\n NameMemoWriteFrame m(memoGrowMemory namePromotionMemoSchema m epoch base count live)."
+      },
+      "name_memo_growth_frame": {
+        "sha256": "232c21f7acf83995b15a3d69d42eac4f7aa417ab7930b9993a514ccc004dd385",
+        "text": "Lemma name_memo_growth_frame m final :\n GrowthFrame(tier0 146)m final -> NameMemoWriteFrame m final."
+      },
+      "name_memo_name_slices": {
+        "sha256": "d371431d4b18277289ce26487dbfe6ea437dde2588f1afb22677829180e788af",
+        "text": "Theorem name_memo_name_slices m final : NameMemoWriteFrame m final ->\n NameStringSlices m -> NameStringSlices final."
+      },
+      "name_memo_name_stores": {
+        "sha256": "1ee55ab3bc9e5c23a7615856f9c3312043924c08627c99d619f2afcf86e69ef6",
+        "text": "Theorem name_memo_name_stores graph m final : NameMemoWriteFrame m final ->\n NameStores graph m -> NameStores graph final."
+      },
+      "name_memo_physical_frame": {
+        "sha256": "81c2e03cd94b527ae37667a411a883bc2bf9de91a89f2d385f04f23a5d7e81e8",
+        "text": "Theorem name_memo_physical_frame m final memo : MemoFrame namePromotionMemoSchema m final ->\n NamePromotionMemoPhysical m memo -> NamePromotionMemoPhysical final memo."
+      },
+      "name_memo_pool_arrays": {
+        "sha256": "cbf8530a754e9f21a5173bd5194421084e41595208c689fd61e9ebf050ecca41",
+        "text": "Theorem name_memo_pool_arrays m final : NameMemoWriteFrame m final ->\n words final(tier0 0)=words m(tier0 0) /\\\n words final(Tiered 0 true)=words m(Tiered 0 true) /\\\n words final(tier0 62)=words m(tier0 62)."
+      },
+      "name_memo_pool_fields": {
+        "sha256": "f15e1a121c987d18f9310031835c884848f17acc7e9ab6cb22a36cb8baa3d115",
+        "text": "Theorem name_memo_pool_fields m final : NameMemoWriteFrame m final ->\n poolTop final=poolTop m /\\ poolSavedTop final=poolSavedTop m /\\ scratchFlag final=scratchFlag m."
+      },
+      "name_memo_pool_keep": {
+        "sha256": "f14fd3a2ca18334f6dd69eeb54a0abf5f3aedfe46b3b39277dc7e5a97e97e1e3",
+        "text": "Theorem name_memo_pool_keep m final : NameMemoWriteFrame m final -> PoolSlKeep m final."
+      },
+      "name_memo_pool_ok": {
+        "sha256": "0bc10ebcf5c959e08c5cebc179cd33af8fa8ccba2fe2f10505bbfc5003e066aa",
+        "text": "Theorem name_memo_pool_ok m final : NameMemoWriteFrame m final -> PoolOK m -> PoolOK final."
+      },
+      "name_memo_reflag_frame": {
+        "sha256": "8be93de2b7e21d686b723a7a46ef23d8c283a87a726afde41fdf0b17ec6e782b",
+        "text": "Theorem name_memo_reflag_frame m saved : MemoFrame namePromotionMemoSchema m(reflagMemory m saved)."
+      },
+      "name_memo_store_read_frame": {
+        "sha256": "100211d156a57cde9406f522c5255b70e9a620c116eb10fa0f3eb851cd41429b",
+        "text": "Theorem name_memo_store_read_frame c m final :\n NameMemoWriteFrame m final -> StoreReadFrame(constructorSchema c)m final."
+      },
+      "name_memo_top_frame": {
+        "sha256": "ae8d7b4f8c717bd7b289336226f3b351aa400ff4c2a3c38c063d2a5f6c296027",
+        "text": "Theorem name_memo_top_frame m top : MemoFrame namePromotionMemoSchema m(set64 m(tier0 1)(W 0)top)."
+      },
+      "name_memo_value_frame": {
+        "sha256": "5070737913663ae28828040d9ecfe83999efe57d6a1d99e71ff6cc1edb1aa1ba",
+        "text": "Theorem name_memo_value_frame m slot value :\n NameMemoWriteFrame m(memoSetValue namePromotionMemoSchema m slot value)."
+      },
+      "name_memo_word_frame": {
+        "sha256": "8c77ff72ddcea2319394ef7143f5d3635de90d65eff03a9878e05b769c4eac2b",
+        "text": "Lemma name_memo_word_frame m i value :\n NameMemoWriteFrame m(set64 m(tier0 146)i value)."
+      }
+    }
+  },
+  "AguaLArenaNamePromotionMemoPhysical": {
+    "direct_imports": [
+      "AguaL",
+      "AguaLArenaHandle",
+      "AguaLArenaMemoAtPointwise",
+      "AguaLArenaMemoLayout",
+      "AguaLArenaMemoRelation",
+      "AguaLArenaMemory",
+      "AguaLArenaNamePromotionMemoCodec",
+      "AguaLFrontIdSparseRelation",
+      "AguaLFrontTableOverwrite",
+      "X64Words"
+    ],
+    "line_count": 106,
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionMemoPhysical.v",
+    "print_assumptions_targets": [
+      "AguaLArenaNamePromotionMemoPhysical.name_memo_physical_to_front",
+      "AguaLArenaNamePromotionMemoPhysical.name_memo_physical_from_front",
+      "AguaLArenaNamePromotionMemoPhysical.name_memo_physical_bind_from_front",
+      "AguaLArenaNamePromotionMemoPhysical.name_memo_physical_empty_from_front",
+      "AguaLArenaNamePromotionMemoPhysical.name_memo_physical_zero",
+      "AguaLArenaNamePromotionMemoPhysical.name_memo_physical_pointwise"
+    ],
+    "proof_qed_pairs": 6,
+    "sha256": "86da89803ec0e0666affc172f09bc456eed4d4f678486b78490f6d39f69c82eb",
+    "statements": {
+      "name_memo_physical_bind_from_front": {
+        "sha256": "75a5ca560f36eb9b100f920c7faaae37fc3b4f1703aa126fa04c6b498715cc53",
+        "text": "Theorem name_memo_physical_bind_from_front m memo key result :\n FrontSparseRelation namePromotionMemoSchema m\n  (bindFront(namePromotionMemoWords memo)(encode key)(encode result)) ->\n NamePromotionMemoPhysical m(namePromotionMemoBind memo key result)."
+      },
+      "name_memo_physical_empty_from_front": {
+        "sha256": "816867d333b0d9b315c47eb49c67734e07f3b9488ad32b7ad315a4fa10e3fa78",
+        "text": "Theorem name_memo_physical_empty_from_front m :\n FrontSparseRelation namePromotionMemoSchema m(fun _=>None) ->\n NamePromotionMemoPhysical m namePromotionMemoEmpty."
+      },
+      "name_memo_physical_from_front": {
+        "sha256": "e4d02289c6e69ea341e1e125e8dac01931ee925269f4f13c27e45f38767cc7df",
+        "text": "Theorem name_memo_physical_from_front m memo sparse :\n (forall key,sparse key=namePromotionMemoWords memo key) ->\n FrontSparseRelation namePromotionMemoSchema m sparse -> NamePromotionMemoPhysical m memo."
+      },
+      "name_memo_physical_pointwise": {
+        "sha256": "6f86ce940773f9d747d9b6facdc148c0b2e5d2acc831700abf7e49d70379e1df",
+        "text": "Theorem name_memo_physical_pointwise m before after :\n (forall key,before key=after key) -> NamePromotionMemoPhysical m before -> NamePromotionMemoPhysical m after."
+      },
+      "name_memo_physical_to_front": {
+        "sha256": "f5bdd11643d7ba972f1c1a0d053f3aed1d3a2693c870ad2dc93507ee09b6540b",
+        "text": "Theorem name_memo_physical_to_front m memo : NamePromotionMemoPhysical m memo ->\n FrontSparseRelation namePromotionMemoSchema m(namePromotionMemoWords memo)."
+      },
+      "name_memo_physical_zero": {
+        "sha256": "accfc584b79e75c2ed5859f0f1d9426503ec7f6ce8938fa1b0aa8474cf9dd472",
+        "text": "Theorem name_memo_physical_zero m :\n U(memoControl namePromotionMemoSchema)+2<=Z.of_nat(List.length(words m(tier0 1))) ->\n (forall x,readWord m(tier0 1)x=W 0) ->\n (forall x,readWord m(tier0(memoArray namePromotionMemoSchema))x=W 0) ->\n NamePromotionMemoPhysical m namePromotionMemoEmpty."
+      }
+    }
+  },
+  "AguaLArenaNamePromotionMemoSound": {
+    "direct_imports": [
+      "AguaLArenaHandle",
+      "AguaLArenaNamePromotionMemoCodec",
+      "AguaLArenaTypedNameDenotation",
+      "AguaLArenaTypedNameLevelStore",
+      "AguaLArenaTypedNameOperations",
+      "AguaLArenaTypedNamePersistentDenotation",
+      "AguaLArenaTypedNamePersistentOps",
+      "AguaLArenaTypedNameProjection",
+      "AguaLArenaTypedNameRank",
+      "X64Words"
+    ],
+    "line_count": 83,
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionMemoSound.v",
+    "print_assumptions_targets": [
+      "AguaLArenaNamePromotionMemoSound.name_memo_sound_empty",
+      "AguaLArenaNamePromotionMemoSound.name_memo_sound_hit",
+      "AguaLArenaNamePromotionMemoSound.name_memo_entry_identity",
+      "AguaLArenaNamePromotionMemoSound.name_memo_sound_bind",
+      "AguaLArenaNamePromotionMemoSound.name_memo_entry_append",
+      "AguaLArenaNamePromotionMemoSound.name_memo_sound_append",
+      "AguaLArenaNamePromotionMemoSound.name_memo_sound_checked",
+      "AguaLArenaNamePromotionMemoSound.name_memo_sound_pointwise"
+    ],
+    "proof_qed_pairs": 8,
+    "sha256": "6250a7102eb77a4444d4ae9a0808dbf3a486152621381b2489046e10e896c7d8",
+    "statements": {
+      "name_memo_entry_append": {
+        "sha256": "d0eb731ba6ef560167b1fa103b123340da4ec343b6f89df60582ef9c4a73b6da",
+        "text": "Theorem name_memo_entry_append hashes st rank view key result :\n NRankAt st rank -> NamePromotionMemoEntry st key result ->\n NamePromotionMemoEntry(nPersistentAppend hashes st view)key result."
+      },
+      "name_memo_entry_identity": {
+        "sha256": "d8e9c35f72ac6ebad215b1f6a2b5f730988fb5b99127f2b3aa8a6ed0cb9edbde",
+        "text": "Theorem name_memo_entry_identity st key : NLive st key -> persistent key=true ->\n NamePromotionMemoEntry st key key."
+      },
+      "name_memo_sound_append": {
+        "sha256": "3499c2b2a969826a8dc018f7244fb212e0d79b59673e36b9df6a4ee1c27a578c",
+        "text": "Theorem name_memo_sound_append hashes st rank view memo :\n NRankAt st rank -> NamePromotionMemoSound st memo ->\n NamePromotionMemoSound(nPersistentAppend hashes st view)memo."
+      },
+      "name_memo_sound_bind": {
+        "sha256": "c8e3ee25ef52d4fda1229e3b5512ffefd02a3c036f59f416cd54017a7913bb93",
+        "text": "Theorem name_memo_sound_bind st memo key result :\n NamePromotionMemoSound st memo -> NamePromotionMemoEntry st key result ->\n NamePromotionMemoSound st(namePromotionMemoBind memo key result)."
+      },
+      "name_memo_sound_checked": {
+        "sha256": "749bb6853f1c91e0d2ae19bfcb0c7a18857675911b84628ec6c3df68b2e36048",
+        "text": "Theorem name_memo_sound_checked hashes st rank view returned after memo :\n NRankAt st rank -> NamePromotionMemoSound st memo ->\n nPersistentInternChecked hashes st view=Some(returned,after) ->\n NamePromotionMemoSound after memo."
+      },
+      "name_memo_sound_empty": {
+        "sha256": "7d5ed36cc1aa5d38e344a240582830a270e68c50e48531164c7f33b1bfe9f3af",
+        "text": "Theorem name_memo_sound_empty st : NamePromotionMemoSound st namePromotionMemoEmpty."
+      },
+      "name_memo_sound_hit": {
+        "sha256": "7dd49c75984cb2b93896b08ae4719ef1a4bbe3274f987a5c373fbf821b64881c",
+        "text": "Theorem name_memo_sound_hit st memo key result :\n NamePromotionMemoSound st memo -> memo key=Some result ->\n NLive st key /\\ NLive st result /\\ persistent result=true /\\ nDenote st result=nDenote st key."
+      },
+      "name_memo_sound_pointwise": {
+        "sha256": "43492efe656b2845c70185a14b9ace8178d11131b1d6d0e6ede3d75b87771584",
+        "text": "Theorem name_memo_sound_pointwise st before after :\n (forall key,before key=after key) -> NamePromotionMemoSound st before -> NamePromotionMemoSound st after."
+      }
+    }
+  }
+}
