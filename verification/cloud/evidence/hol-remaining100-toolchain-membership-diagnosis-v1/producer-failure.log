@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/rebuild_hol_remaining100_v2.py", line 91, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/rebuild_hol_remaining100_v2.py", line 40, in main
+    before=Snapshot();plan,data,sources,expected,previous,commands,prior=prepare(before,build)
+                                                                         ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/rebuild_hol_remaining100_v2.py", line 23, in prepare
+    previous,core,_=evidence.predecessor(snapshot,data)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/hol_remaining100_evidence_v2.py", line 253, in predecessor
+    require(target in static['inputs'] or str(root/rel)in static['inputs'],'unrecorded selected-toolchain artifact')
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/hol_remaining100_contract_v1.py", line 21, in require
+    raise ValueError(message)
+ValueError: unrecorded selected-toolchain artifact

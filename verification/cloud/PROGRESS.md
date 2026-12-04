@@ -873,3 +873,86 @@ The inherited suite's session4388exit0 was collected and checked separately by
 root after peer review. No actual V3 preparation has run. New concrete recipes,
 actual preparation/3-command checks, certificate audit and future consumer
 review remain required; usable_as_origin/proof_acceptance/full_port_complete=false.
+
+### 2026-12-04 second694 failure, preservation and explicit argument repair
+
+ActualV2 session84318 was collected exit1 at09:36:12UTC. The NameKind repair
+compiled, then module615 AguaLArenaTypedNamePersistentOps failed because apply
+could not infer w. There were614 successful markers:577 original copies and37
+fresh compiles, with no kernel run. The40 receipt groups were absent afterward.
+Preservation session63652 exited0; manifest8d8b0b68 binds the complete12,325-member,
+26,576,934-byte archivef42bbd25 with unchanged originals and full gzip/tar checks.
+
+Only the failing proof application was made explicit (d8881152 to805e7aaf);
+statements/imports/definitions are unchanged. Fresh694V3 source packetb1648a6a
+passed peerfb9495bb and root613c733f. Topology694/6675,577 original reuse/117
+fresh compiles and resources remain unchanged. A new outer/source review and
+fresh serial admission are required; the corrected source is not yet compiled.
+
+### 2026-12-04 F5 source clearance and F6 development
+
+Three reader modules376lines/22scripts passed peerc3bcaff9 and root2d81efb6.
+The861/8464 source closure and16 literal Fn1307 reader contexts are checked.
+The old F5 map remains historical: PersistentOps d888 is resolved by its frozen
+snapshot, while the later805e repair is separately bound. Root authorized only
+F6 typed name recursion source development, retaining zero-fuel ordering,
+explicit initial memo soundness, existential rank and denotation transport.
+F7-F9 and actual compilation/kernel/full correspondence remain open.
+
+### 2026-12-04 HOL100 pre-command failure and toolchain-scope diagnosis
+
+Strict outerV5 passed peerdd7d9233/root109967e9; root additionally checked newer
+serial outcomes. Actualsession18897 passed resource admission, then exited1
+at09:52:01UTC, collected09:54:59UTC. It failed in predecessor validation with
+unrecorded selected-toolchain artifact before creating build/evidence roots:
+zero of106 recipe commands ran. Root29f7270e preserves exact terminal/log/source
+evidence and a174-row scan with79 historical groups absent. No HOL child group
+identity was recorded; none is invented. Accepted HOL remains242 units.
+
+Diagnosiseff13eca retains two equal9935-entry current bin/lib metadata scans.
+The old bootstrap input map intentionally covered selected library directories;
+the new check mistakenly required it to cover all lib files. All7186 missing
+entries are regular files; current first mismatch is findlib.conf, distinguished
+from the original traceback which did not name a path. A separate installed
+full-toolchain inventoryd84dda8a already records9733 payload hashes. A versioned
+correction must authenticate that complete frame, preserve old static inputs,
+and retain exact full membership checks; no theorem repair or old-map rewrite.
+
+### 2026-12-04 fresh1713 preparation and native source reviews
+
+Concrete prefix recipesV2 passed peer33c82b41/rootc7e01d00. Root launched only
+preparation session28530 at09:59:51UTC with28,278,353,920bytes headroom and
+35,431,448,576bytes free disk; its2GiB/1800s/7GiB policy is unchanged. At this
+entry it is running, with no execute/kernel/certificate acceptance. Actual
+preparation provenance review and a separate concrete execute record remain.
+
+Native failure-preserverV4 passed80author/8peer cases; peerc7efa88d/rootb44e8581
+clear its lexical source-scope repair. Concrete archival request preparation
+is authorized, but no actual native whole archive has run. ObserverV2's four
+missing environment names are repaired: peer45344766/root636f9dfb clear only
+the design correction. Actual runtime/provider/CLI/stage/resource gates remain.
+
+Native Challenge source investigationf13051e4, peera4257073 and root9e97afd4
+support design of a separately named fresh explicit-target workflow. The old
+default attempt remains failed and old prerequisiteD remains unmet. Complete
+header-byte census, facets/providers, fresh stage, nightly MainTheorem typed
+aliases/axiom and compiled trust checks require new evidence. No admission
+waiver, source-pin change or substitute full-port acceptance is authorized.
+All full_port_complete flags remain false.
+
+### 2026-12-04 prefix1713 preparation completed and reverified
+
+Preparation28530 finished10:05:32UTC and was collected exit0 at10:05:54UTC.
+Receiptc33cb4e6 reports340.887s, sampled398,172,160-byte peak; all80 historical
+groups were absent in178 raw rows. Request27815364, preflight041e4bea and
+environment8c0d5b5c bind the new copied generation. Eight runner output hashes
+alone do not establish complete copy/provenance coverage.
+
+Separate read-only audit38403 used frozen commonV3.verify_prepared and a
+peer-reviewed worker80b91110 (reviewed3f12b6). It finished10:13:23UTC, collected
+exit0 at10:13:42UTC; receipt72d48284 and report1cf33d2f bind39,669metadata and
+22,021artifact checks, complete original reconstruction,1,713 source/object
+pairs,copy records and18,973 origin snapshots. It took184.860s with sampled
+281,022,464-byte peak. The subsequent181-row scan found all81 historical groups
+absent. This is preparation verification only: zero new dependency/compiler/
+kernel commands and usable_as_origin/proof_acceptance/full_port_complete=false.
