@@ -178,7 +178,7 @@ Theorem returned_protocol hash base gate ds jobs q value:
 Proof.
  intros[Good[Quiet[Hold[Idle[At Others]]]]]observer Active.
  destruct(Nat.eq_dec observer who)as[Same|Different].
- - subst observer;rewrite At in Active;contradiction.
+ - subst observer;change(Q.actors V q who=Q.Ready(next value))in At;rewrite At in Active;contradiction.
  - exact(Others observer Different Active).
 Qed.
 
