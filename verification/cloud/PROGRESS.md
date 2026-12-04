@@ -1125,3 +1125,46 @@ Actual HOL42729 is still running. Root lower-bound record24e7d85d pins its
 first8 successful guarded commands, preventing a future pre-command-zero
 account of that session; this is not its full receipt list or terminal result.
 Accepted HOL remains242 and full_port_complete=false.
+
+
+F8-B2/B3 source passed independent review 854fc760 and root eb06d6d8.
+F8-B4 passed peer 67240c2d and root c2f0ca3b. The latter derives the full
+successor context from actual interner calls, preserving physical and semantic
+memo facts separately. Its complete source closure contains 875 modules,
+8,696 dependency edges and 40 targets. These are source reviews; the modules
+have not compiled or passed a kernel audit. Additive ActualPost and ActualEvents
+composition sources are now under independent review while the paired actual
+promotion induction is being implemented. F9 remains open.
+
+Prefix1713 preparation outer V3 passed independent review 4e55f19c and root
+ea81b509. Its frozen recipe and external guard retain the original lineage,
+resources and exclusive destinations. Activation still requires the complete
+collected HOL42729 history, every later actual job, and a fresh canonical root
+one-shot gate. A successful preparation must then receive a full independent
+preparation audit before execution. The 694 V4 recipe and outer V6 also have
+source clearance; its separate pre-import guard is under independent review.
+No successor actual job has been launched while HOL42729 owns the serial slot.
+
+Native theorem transport M1 passed independent review b5c7682d and root
+56c1e005. All 424 author cases and 70 independent cases passed. The consumer
+checks supplied byte-stream, declaration, alias, graph and ACK consistency;
+it does not authenticate reported kernel results or the collector. The Lean
+emitter, independently authenticated environment/provider contracts, all ten
+compiled-trust gates and original requirement D remain open. Frozen M1 source
+and reviews are preserved in commit 24dd0bf7.
+
+E7 finite source capture V1 succeeded for 61 leaves. V2 stopped during its
+exclusive snapshot stage and remains preserved, including partial copies;
+its historical failure cause is not attributed. The V3 retry kept all seven
+identity fields strict, added precise diagnostics and successfully captured
+the same 236 leaves. Root clearance aaf1bf17 then authorized exactly 486
+additional inventory-bound leaves. V4 succeeded with full original rereads
+and copy readbacks (result 8b5820fa, manifest 5406f2dc). These are source captures,
+not proof/archive jobs or compiled-provider observations. The retained-source
+frontier is being recomputed; no closure claim follows yet.
+
+HOL actual session 42729 remains running. Root observed at least 35 completed
+successful command receipts through 2026-12-04T11:48:01Z. This is a partial
+observation, not a complete receipt list or terminal collection. Accepted HOL
+remains 242. No additional Rocq, native or x64 proof acceptance is asserted.
+full_port_complete=false.
