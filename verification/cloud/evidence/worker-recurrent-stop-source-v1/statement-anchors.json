@@ -1,0 +1,87 @@
+{
+  "actual_call": {
+    "line": 187,
+    "statement": "Theorem actual_call s events raw answer:G.Call bool unit who(S.reference s)events raw answer->\n exists visits,SourceParallelRuntimeMachine.Trace W.Value mode fuel pins ds hash parts base gate jobs\n  (W.common s)visits(W.common(E.with_stop s raw)).",
+    "statement_sha256": "f26b87a1bb94917f6771873701617b16b08b5318a8b3502205b15fe8944832ca"
+  },
+  "after_zero_resume": {
+    "line": 154,
+    "statement": "Theorem after_zero_resume before value events raw answer queue visits out:\n P.Good value(S.reference before)->G.Call bool unit who(S.reference before)events raw answer->\n Z.Runs who(Z.state(D.runtime(D.next who(E.with_queue(E.with_stop before raw)queue)0))Z.Sleeping)\n  visits(Z.state out Z.StopAgain)->\n exists fresh rawout replyValue,\n G.Call bool unit who(S.reference out)fresh rawout replyValue /\\ length fresh<=5 /\\\n S(S(length fresh))<=7 /\\\n Runs(S(S(length fresh)))(state out StopBegin)(branch(E.with_stop out rawout)replyValue) /\\\n P.threads rawout who=P.Returned(inl replyValue) /\\\n (exists last,P.Good last rawout) /\\ Frames out(E.with_stop out rawout).",
+    "statement_sha256": "5dcb273f48d8c436e4fc6e279d3e43d47a905ff2494d03e541c93b4cf44a5d07"
+  },
+  "append": {
+    "line": 77,
+    "statement": "Theorem append n before middle m after:Runs n before middle->Runs m middle after->Runs(n+m)before after.",
+    "statement_sha256": "593ec11b45babfb0fc6d0f0c678900546db014252e9c8e4e3a5583c1babdefb8"
+  },
+  "branch_control": {
+    "line": 130,
+    "statement": "Theorem branch_control n low high s answer:\n NC.advance n(control low high StopBegin)(NC.ReadStop answer)=\n Some(control low high(phase(branch s answer))).",
+    "statement_sha256": "b0cfdeb48fe7188fa71c043b03997ef03cee77b336528bc33a8042a0041e2ffd"
+  },
+  "caller": {
+    "line": 177,
+    "statement": "Theorem caller before event after:Step before event after->\n W.common(runtime after)=W.common(runtime before) \\/\n C.Step W.Value mode fuel pins ds hash parts base gate jobs\n  (W.common(runtime before))(W.common(runtime after)).",
+    "statement_sha256": "498ea0a72b62d922af62a2eecf0b04947b00d5700e9ca8d0357b32e6579b1998"
+  },
+  "complete": {
+    "line": 111,
+    "statement": "Theorem complete s value:P.Good value(S.reference s)->G.Available bool unit who(S.reference s)->\n exists events raw answer,\n G.Call bool unit who(S.reference s)events raw answer /\\ length events<=5 /\\\n S(S(length events))<=7 /\\\n Runs(S(S(length events)))(state s StopBegin)(branch(E.with_stop s raw)answer) /\\\n P.threads raw who=P.Returned(inl answer) /\\\n (exists last,P.Good last raw) /\\ Frames s(E.with_stop s raw).",
+    "statement_sha256": "402da1abfdb906d041adbe98f289d8634a3c50b895b0ec515ec4ed53c02c4d22"
+  },
+  "control_step": {
+    "line": 91,
+    "statement": "Theorem control_step n low high before event after:Step before event after->\n match event with\n |None=>control low high(phase before)=control low high(phase after)\n |Some observed=>NC.advance n(control low high(phase before))observed=\n   Some(control low high(phase after)) end.",
+    "statement_sha256": "44f1eeff5e14824fffcbb34e391c89d7dc4712853f504d6434f61e91f02d8d0e"
+  },
+  "frames": {
+    "line": 100,
+    "statement": "Theorem frames before event after:Step before event after->Frames(runtime before)(runtime after).",
+    "statement_sha256": "b6f1e9af7137451e1ab7c041f3e4e223979be2301e6c4f3e1a91a653c66beb57"
+  },
+  "initialized_after_wait": {
+    "line": 203,
+    "statement": "Theorem initialized_after_wait stride programs actors s birth timing low high:\n W.Runs ds hash base gate jobs sharedId noMark\n  (W.initial ds hash base gate jobs stride programs)actors s->\n W.workers s who=Some(W.task birth(W.WaitBoundary timing low high))->\n exists requested,M.begin who(B.mutex s)=Some requested /\\\n forall acquired,M.acquire who requested=Some acquired->exists events raw answer,\n G.Call bool unit who(S.reference s)events raw answer /\\ length events<=5 /\\\n (answer=false->exists n queue countValue before,\n  n<=9 /\\\n  F.Runs who ds hash base gate jobs sharedId noMark(5+length events+n)\n   (F.embed(E.state s E.OldPrefix))(F.state before(F.Reading(L.DoneRead countValue))) /\\\n  W.scheduler before=queue /\\\n  W.workers before who=Some(W.task birth(W.WaitBoundary timing low high)) /\\\n  D.Resources who hash base gate ds jobs before countValue /\\\n  D.Step who(F.state before(F.Reading(L.DoneRead countValue)))(D.next who before countValue) /\\\n  (countValue=0->\n   Z.Valid who hash base gate ds jobs(D.runtime(D.next who before 0))Z.Sleeping /\\\n   forall visits out,\n   Z.Runs who(Z.state(D.runtime(D.next who before 0))Z.Sleeping)visits(Z.state out Z.StopAgain)->\n   exists fresh rawout replyValue,\n    G.Call bool unit who(S.reference out)fresh rawout replyValue /\\ length fresh<=5 /\\\n    S(S(length fresh))<=7 /\\\n    Runs(S(S(length fresh)))(state out StopBegin)(branch(E.with_stop out rawout)replyValue) /\\\n    P.threads rawout who=P.Returned(inl replyValue) /\\\n    (exists last,P.Good last rawout) /\\ Frames out(E.with_stop out rawout))).",
+    "statement_sha256": "20c9ad463e6cc0f58e97c3ff0a8e5d13ed1a55abfedcabb818e9f6bdfc08de45"
+  },
+  "prior_call_resources": {
+    "line": 138,
+    "statement": "Theorem prior_call_resources before value events raw answer:\n P.Good value(S.reference before)->G.Call bool unit who(S.reference before)events raw answer->\n (exists last,P.Good last raw) /\\ G.Available bool unit who raw.",
+    "statement_sha256": "50d21a195b1eec5463719d801cf208a11d1d4635f8ffed351681f7e3ce444175"
+  },
+  "resume_reference": {
+    "line": 148,
+    "statement": "Theorem resume_reference before events after:Z.Runs who before events after->\n S.reference(Z.runtime after)=S.reference(Z.runtime before).",
+    "statement_sha256": "124c921bd998974f37ce922bb106f63c5fbd17ea811028fdc3035708284db329"
+  },
+  "stop_count": {
+    "line": 58,
+    "statement": "Lemma stop_count s raw:B.count_reference(E.with_stop s raw)=B.count_reference s.",
+    "statement_sha256": "5cca862bd234fba546b05299e420559f67cd57011b29d853e586abf60aeb73f6"
+  },
+  "stop_frames": {
+    "line": 54,
+    "statement": "Lemma stop_frames s raw:Frames s(E.with_stop s raw).",
+    "statement_sha256": "fa26c7388455802e351b9c06fe2aabf02b8132562d0d68e76fd59717fd39e773"
+  },
+  "stop_mutex": {
+    "line": 56,
+    "statement": "Lemma stop_mutex s raw:B.mutex(E.with_stop s raw)=B.mutex s.",
+    "statement_sha256": "6d3ac1af018dfcad1925bbd33ec470417df4284052da3f6df701992df5496ce1"
+  },
+  "stop_resources": {
+    "line": 60,
+    "statement": "Lemma stop_resources who hash base gate ds jobs s pc raw:\n Z.Valid who hash base gate ds jobs s pc->Z.Valid who hash base gate ds jobs(E.with_stop s raw)pc.",
+    "statement_sha256": "42d4f1dfc1c503dbc1d76d2f7e1202ea23111db8ff5c3449061ee1842622e34d"
+  },
+  "stopagain_entry": {
+    "line": 105,
+    "statement": "Theorem stopagain_entry s:embed(Z.state s Z.StopAgain)=Some(state s StopBegin).",
+    "statement_sha256": "1e3096ade9b3d89ef5c5f21a1c33800cfcb1bc005d53180046f3bcef0206b35a"
+  },
+  "ticks": {
+    "line": 82,
+    "statement": "Theorem ticks raw events out:T.Runs bool unit raw events out->forall s,S.reference s=raw->\n Runs(length events)(state s StopPending)(state(E.with_stop s out)StopPending).",
+    "statement_sha256": "5e56a13987ded7a2c5235f9eec27a4426262ed0700df30a581dd2b450f232ac2"
+  }
+}

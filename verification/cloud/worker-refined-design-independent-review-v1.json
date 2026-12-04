@@ -1,0 +1,59 @@
+{
+  "compiler_or_kernel_or_proof_job_executed": false,
+  "design_implementation_authorized": false,
+  "existing_files_modified": false,
+  "findings": [
+    "E.branch false changes the selected caller queue-local residual from returned control to the held ReadCount program. It is not common-caller equality or an old Free queue-entry step.",
+    "E.idle_physical and stop_physical cover individual primitives. L.actual/projection and F.read_actual/read_caller cover the already-entered read body, not every E/F combined step or initialized overlay history.",
+    "ControlledLockedRead.Call starts its body at enter; RuntimeReadMachine.locked_read is an explicit extended whole-call transition. Neither supplies an old C.Step for the new entry.",
+    "The proposed refined machine must explicitly select and interpret held entry, preserve physical/shared/publication/pending state, and prove a source-selected composition theorem. The design states these as missing obligations.",
+    "A single authoritative refined control table and legacy_view avoid claiming that new WaitBoundary exits were old W.Step transitions. Phase-indexed global invariants, actual foreign tick owner dispatch, notification-wide control updates, protected reply coherence and conditional finite scheduling are all explicitly required."
+  ],
+  "full_port_complete": false,
+  "input_sha256": {
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRuntimeReadMachine.v": "c8d68ffe768d95d920c67c354f8cc0e84c071b29ba2567533c14f24962e2ad9a",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelWorkerCountDecision.v": "d5f6baa2457b9172882bef98ac017ed4fc899f49e563fa924986ba8919ab7544",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelWorkerHeldCountContinuation.v": "04a55ea5df393ed66f7dfe41279627c03a91113c0ef601479540db724fb99d95",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelWorkerQueueMutexAvailability.v": "fb07e024922de49bbb5a14d7a76cb87bb44902ebb277e2e37d4b7b05915a53e4",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelWorkerStopAvailability.v": "484c1340ebb6fd1d82b784ed52c9390412b71e0ce6b08349e988321beb7db3cb",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelWorkerWaitEntryPhases.v": "b3c3329f48366e8b05fa3d770cdf342abb458b5708248e57c3491900553a61e9",
+    "/workspace/conleche-to-hol-rocq/rocq/SourcePromiseCallerLockedRead.v": "d61cf9e0966b47368f274c8d4298da7a02e1bad18e37b6ec775542b70e9bf90d",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerControlledLockedRead.v": "2df3ddc19e2f23f4cdfe4e3b5d030b89b048a775105b07779e78617f89f5e968",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorAmbientExecution.v": "3ad2fc3f83d3a079ad9920758edd204139b72373e08a573d7aa7a91721c722c1",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorHeldReadPhases.v": "9efdaae1fa7e2f453fce1e6ebd99975db6e19d18d38ec0d8d733f3759f9c134d",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorHeldReadValue.v": "2d7bc0788ff7080dcc54948d39acf5bc3b1ccb5b3d442d29ea21886ee8a8efa8",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorIdleRead.v": "cef9e49e796b23593e894e6e2a6fd9418d4232fc9ad7a59ea1df43c3badbf667",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/WORKER_HELD_ENTRY_PHYSICAL_SCOPE_AUDIT_V1.md": "f1876a76e7137c116dde1d354b784819eeb96d9ddc7fad27a9f0440f80d5da03",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/WORKER_REFINED_MACHINE_DESIGN_V1.md": "4c84d86025eb0a66cab32424ae104dd52cfa6c70e5b24ca36667a19e624adf6d",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/worker-count-decision-linux-dependencies-v2.json": "d0c8604262c3186588dfef9c214d0a5d804f348a79125913946eefe08626c34e",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/worker-held-entry-physical-scope-audit-v1.json": "b8176052d1a3850e5f1a11df3a35ef5c5e07e6942d34a651522b884fb6e86ced"
+  },
+  "proof_acceptance": false,
+  "proof_lock_acquired": false,
+  "ready": false,
+  "recorded_utc": "2026-12-04T03:34:43.149490+00:00",
+  "reviewer": "/root/obligation_audit/store_reflag",
+  "schema": "worker_refined_design_independent_source_review_v1",
+  "scope_exclusions": [
+    "No whole E/F Runs to old C.Step or caller trace composition is accepted.",
+    "No old W.Runs recurrence, foreign outer-PC authorization, arbitrary-interference freshness, fairness or native identity is accepted.",
+    "No implementation is authorized by this review.",
+    "No active Main build or terminal evidence was accessed."
+  ],
+  "source_binding_checks": {
+    "all_checked_inputs_rehashed_after_review": true,
+    "all_recorded_hashes_headers_lines_rechecked": true,
+    "exact_statement_headers": 33,
+    "related_sources": 5,
+    "seven_target_sources": 7
+  },
+  "status": "design_and_held_entry_scope_reviewed_with_minor_wording_note",
+  "substantive_scope_blockers": [],
+  "wording_note": {
+    "frozen_document_changed": false,
+    "location": "WORKER_REFINED_MACHINE_DESIGN_V1.md representation paragraph beginning A new actual unlock transition",
+    "precise_scope": "The existing W.stop_reply selects W.Returning timing low high and retains statistics; actual return completion is not a W.Step result. A later document revision should say selects existing Returning control, retaining statistics.",
+    "severity": "minor",
+    "text": "true stop returns the existing statistics"
+  }
+}

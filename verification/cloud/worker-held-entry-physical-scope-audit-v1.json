@@ -1,0 +1,226 @@
+{
+  "active_Main_evidence_accessed": false,
+  "entry_changes_caller_queue_local": true,
+  "entry_is_old_caller_stutter": false,
+  "frozen1722_plan_sha256": "d0c8604262c3186588dfef9c214d0a5d804f348a79125913946eefe08626c34e",
+  "full_old_worker_recurrence_proved": false,
+  "full_port_complete": false,
+  "individual_primitive_and_entered_body_projection_statements_exclude_the_entry_gap": true,
+  "note_sha256": "f1876a76e7137c116dde1d354b784819eeb96d9ddc7fad27a9f0440f80d5da03",
+  "proof_acceptance": false,
+  "proof_tools_executed": false,
+  "recorded_utc": "2026-12-04T03:30:43.148726+00:00",
+  "related_source_sha256": {
+    "rocq/SourceParallelRuntimeReadMachine.v": "c8d68ffe768d95d920c67c354f8cc0e84c071b29ba2567533c14f24962e2ad9a",
+    "rocq/SourcePromiseCallerLockedRead.v": "d61cf9e0966b47368f274c8d4298da7a02e1bad18e37b6ec775542b70e9bf90d",
+    "rocq/SourceSchedulerControlledLockedRead.v": "2df3ddc19e2f23f4cdfe4e3b5d030b89b048a775105b07779e78617f89f5e968",
+    "rocq/SourceSchedulerQueueActorAmbientExecution.v": "3ad2fc3f83d3a079ad9920758edd204139b72373e08a573d7aa7a91721c722c1",
+    "rocq/SourceSchedulerQueueActorIdleRead.v": "cef9e49e796b23593e894e6e2a6fd9418d4232fc9ad7a59ea1df43c3badbf667"
+  },
+  "schema": "worker_held_entry_physical_scope_source_audit_v1",
+  "source_modified": false,
+  "sources_and_exact_statements": {
+    "SourceParallelWorkerCountDecision": {
+      "source_sha256": "d5f6baa2457b9172882bef98ac017ed4fc899f49e563fa924986ba8919ab7544",
+      "statements": {
+        "ambient": {
+          "line": 112,
+          "statement": "Theorem ambient hash base gate ds jobs s value:Resources hash base gate ds jobs s value->\n SourceSchedulerQueueActorAmbientExecution.Step Packet hash base gate ds jobs\n  (W.scheduler s)(W.scheduler(runtime(next s value))).",
+          "statement_sha256": "f9aaf9e51e643ba75f9efa019490cf229f333696147b60362ea0c04d030f57de"
+        },
+        "caller": {
+          "line": 157,
+          "statement": "Theorem caller s value:Resources hash base gate ds jobs s value->\n C.Step W.Value mode fuel pins ds hash parts base gate jobs(W.common s)(W.common(runtime(next s value))).",
+          "statement_sha256": "0f56f80d95b940404524e4445cabebcf32c58cde4d0d8b90610509ab80b42dbe"
+        },
+        "complete_decision": {
+          "line": 128,
+          "statement": "Theorem complete_decision s:\n L.Invariant Packet who hash base gate ds jobs(L.mkState Packet(W.scheduler s)L.ReadyRead)->\n P.threads(S.reference s)who=P.Returned(inl false)->exists n queue value,\n n<=9 /\\\n F.Runs who ds hash base gate jobs sharedId noMark n(F.state s(F.Reading L.ReadyRead))\n  (F.state(E.with_queue s queue)(F.Reading(L.DoneRead value))) /\\\n Resources hash base gate ds jobs(E.with_queue s queue)value /\\\n value=V.value Packet queue /\\\n value=SourceTreeCore.size(D.tree(K.queue(N.control(X.raw Packet queue)))) /\\\n P.Good value(L.ref Packet queue) /\\\n P.threads(L.ref Packet queue)who=P.Returned(inl value) /\\\n Step(F.state(E.with_queue s queue)(F.Reading(L.DoneRead value)))(next(E.with_queue s queue)value) /\\\n Valid hash base gate ds jobs(W.scheduler(runtime(next(E.with_queue s queue)value))).",
+          "statement_sha256": "7fcd46347cd48b586ce7ad1fa2a15d90c297eeb48893389c20fedcc89e9f95a7"
+        },
+        "initialized_decision": {
+          "line": 169,
+          "statement": "Theorem initialized_decision stride programs actors s birth timing low high:\n W.Runs ds hash base gate jobs sharedId noMark\n (W.initial ds hash base gate jobs stride programs)actors s->\n W.workers s who=Some(W.task birth(W.WaitBoundary timing low high))->\n exists requested,M.begin who(B.mutex s)=Some requested /\\\n forall acquired,M.acquire who requested=Some acquired->exists events raw answer,\n G.Call bool unit who(S.reference s)events raw answer /\\ length events<=5 /\\\n (answer=false->exists n queue value before,\n  5+length events+n+1<=20 /\\\n  F.Runs who ds hash base gate jobs sharedId noMark(5+length events+n)\n   (F.embed(E.state s E.OldPrefix))(F.state before(F.Reading(L.DoneRead value))) /\\\n  W.scheduler before=queue /\\ value=V.value Packet queue /\\\n  value=SourceTreeCore.size(D.tree(K.queue(N.control(X.raw Packet queue)))) /\\\n  P.Good value(L.ref Packet queue) /\\\n  P.threads(S.reference before)who=P.Returned(inl false) /\\\n  P.threads(L.ref Packet queue)who=P.Returned(inl value) /\\\n  W.workers before who=Some(W.task birth(W.WaitBoundary timing low high)) /\\\n  Step(F.state before(F.Reading(L.DoneRead value)))(next before value) /\\\n  Valid hash base gate ds jobs(W.scheduler(runtime(next before value)))).",
+          "statement_sha256": "be88c771f56a074a8ae83beefc868804583c76808832c42d4e9c4ae5eaa688bd"
+        }
+      }
+    },
+    "SourceParallelWorkerHeldCountContinuation": {
+      "source_sha256": "04a55ea5df393ed66f7dfe41279627c03a91113c0ef601479540db724fb99d95",
+      "statements": {
+        "complete": {
+          "line": 139,
+          "statement": "Theorem complete s:\n Invariant hash base gate ds jobs(state s(Reading L.ReadyRead))->exists n out value,\n n<=9 /\\ Runs n(state s(Reading L.ReadyRead))(state out(Reading(L.DoneRead value))) /\\\n Invariant hash base gate ds jobs(state out(Reading(L.DoneRead value))) /\\\n P.threads(L.ref Packet(W.scheduler out))who=P.Returned(inl value) /\\\n Frames s out /\\ A.Valid Packet(W.scheduler out) /\\\n X.Runs Packet hash base gate ds jobs(W.scheduler s)(W.scheduler out) /\\\n SourceSchedulerReadFramedProgress.Stable Packet(Q.shared Packet(W.scheduler s))(Q.shared Packet(W.scheduler out)) /\\\n (forall observer,observer<>who->Q.actors Packet(W.scheduler out)observer=Q.actors Packet(W.scheduler s)observer).",
+          "statement_sha256": "d2ca857fd7c1a7021aee265b23656556fb04371c673096053f8691a1f7bc3867"
+        },
+        "initialized_count": {
+          "line": 177,
+          "statement": "Theorem initialized_count stride programs actors s birth timing low high:\n W.Runs ds hash base gate jobs sharedId noMark\n (W.initial ds hash base gate jobs stride programs)actors s->\n W.workers s who=Some(W.task birth(W.WaitBoundary timing low high))->\n exists requested,M.begin who(B.mutex s)=Some requested /\\\n forall acquired,M.acquire who requested=Some acquired->exists events raw answer,\n G.Call bool unit who(S.reference s)events raw answer /\\ length events<=5 /\\\n Runs(5+length events)(embed(E.state s E.OldPrefix))\n  (embed(E.branch who(E.with_stop(E.with_mutex(E.with_mutex s requested)acquired)raw)answer)) /\\\n (answer=false->exists n out value,\n  n<=9 /\\ 5+length events+n<=19 /\\\n  Runs(5+length events+n)(embed(E.state s E.OldPrefix))(state out(Reading(L.DoneRead value))) /\\\n  Invariant hash base gate ds jobs(state out(Reading(L.DoneRead value))) /\\\n  P.threads(S.reference out)who=P.Returned(inl false) /\\\n  P.threads(L.ref Packet(W.scheduler out))who=P.Returned(inl value) /\\\n  W.workers out who=Some(W.task birth(W.WaitBoundary timing low high)) /\\\n  Frames(E.runtime(E.branch who(E.with_stop(E.with_mutex(E.with_mutex s requested)acquired)raw)false))out /\\\n  A.Valid Packet(W.scheduler out)).",
+          "statement_sha256": "c812481d62c5fc2428fe60bdabe658f8f7b7e2d6cbd5889ab8d2202080426695"
+        },
+        "outer_history": {
+          "line": 110,
+          "statement": "Theorem outer_history n before after:E.Runs who ds hash base gate jobs sharedId noMark n before after->\n Runs n(embed before)(embed after).",
+          "statement_sha256": "5c01a5cb7e884ec2559599e2c41c727a66a52570167a49fa2b2b013f66ad03d8"
+        },
+        "read_actual": {
+          "line": 75,
+          "statement": "Theorem read_actual hash base gate ds jobs before after:ReadStep before after->\n X.Step Packet hash base gate ds jobs(W.scheduler(runtime before))(W.scheduler(runtime after)).",
+          "statement_sha256": "8d3772a4f0d9b4131c1148c02827b4d712ee0597838638a515f376f1a502011c"
+        },
+        "read_caller": {
+          "line": 161,
+          "statement": "Theorem read_caller before after:ReadStep before after->\n C.Step W.Value mode fuel pins ds hash parts base gate jobs(W.common(runtime before))(W.common(runtime after)).",
+          "statement_sha256": "a2c4bf3a14e1af7d1b02c7492e64059531d207cbd3dcc47480c7fa0924efb967"
+        }
+      }
+    },
+    "SourceParallelWorkerQueueMutexAvailability": {
+      "source_sha256": "fb07e024922de49bbb5a14d7a76cb87bb44902ebb277e2e37d4b7b05915a53e4",
+      "statements": {
+        "cursor_frame": {
+          "line": 58,
+          "statement": "Theorem cursor_frame V ds actor before after:\n SourcePromiseSelectedCursorPrimitives.Step V ds actor before after->Framed V before after.",
+          "statement_sha256": "957733624031a7aca31d78245928e8fd8fa4193ac33b01a8f7f07bbca276e21b"
+        },
+        "pop_primitive": {
+          "line": 61,
+          "statement": "Theorem pop_primitive V hash base gate ds jobs actor before after:\n SourcePromiseSelectedQueuePrimitives.Step V hash base gate ds jobs actor before after->\n SourceSchedulerQueueActorExecution.Step V hash base gate ds jobs before after.",
+          "statement_sha256": "5fda751a6d451edfcbf5ec41dcf2ecf3d9f6a7ea35165e7f0ca3d6d59ade4ba6"
+        },
+        "protocol_step": {
+          "line": 142,
+          "statement": "Theorem protocol_step before actor after:\n W.Step ds hash base gate jobs sharedId noMark before actor after->Protocol before->Protocol after.",
+          "statement_sha256": "1964a2522b1013dda71d70004c90cff923ee683a6768a77d9c7fcb2c22abed49"
+        },
+        "record_frame": {
+          "line": 50,
+          "statement": "Theorem record_frame ds hash base gate jobs key action before after:\n SourcePromiseConcreteRecordStep.run ds hash base gate jobs key action before=Some after->\n Framed Packet before after.",
+          "statement_sha256": "38ca4a24cb96c8d96a865928de33691c88174f7413565e22fb8884bfb9d64299"
+        },
+        "tracked_step": {
+          "line": 184,
+          "statement": "Theorem tracked_step before actor after:\n W.Step ds hash base gate jobs sharedId noMark before actor after->\n SourceParallelWorkerClaimAllocation.Future before->Tracked before->Tracked after.",
+          "statement_sha256": "214288728976b726091cfee8361d3ff201b1de391ddaa7945dec6b76b64cad2d"
+        }
+      }
+    },
+    "SourceParallelWorkerStopAvailability": {
+      "source_sha256": "484c1340ebb6fd1d82b784ed52c9390412b71e0ce6b08349e988321beb7db3cb",
+      "statements": {
+        "history": {
+          "line": 181,
+          "statement": "Theorem history before actors after:\n W.Runs ds hash base gate jobs sharedId noMark before actors after->\n exists events,H.Runs bool unit(reference before)events(reference after).",
+          "statement_sha256": "8fb9de3b155dce2a5a534a6ac614cd72874064f732794bdfc16227d0fbb39188"
+        },
+        "projection": {
+          "line": 173,
+          "statement": "Theorem projection before actor after:\n W.Step ds hash base gate jobs sharedId noMark before actor after->\n reference after=reference before \\/ exists event,H.Step bool unit(reference before)event(reference after).",
+          "statement_sha256": "caff1e289891771ba938c4e859e13e4811cd6b17ea43a35b84b3f3745c214e25"
+        },
+        "selected_complete": {
+          "line": 249,
+          "statement": "Theorem selected_complete stride programs actors s actor birth timing low high:\n W.Runs ds hash base gate jobs sharedId noMark\n (W.initial ds hash base gate jobs stride programs)actors s->\n W.workers s actor=Some(W.task birth(W.StopBegin timing low high))->\n exists events after answer,\n W.Runs ds hash base gate jobs sharedId noMark s(actor::map fst events++[actor])after /\\\n length events<=5 /\\ G.Call bool unit actor(reference s)events(reference after)answer /\\\n W.workers after actor=Some(W.task birth(if answer then W.Returning timing low high else W.PopBoundary timing low high)) /\\\n (forall observer,observer<>actor->W.workers after observer=W.workers s observer).",
+          "statement_sha256": "cbaadc7fe7ecbfb5dbf6ad13a5053f6529aa160c61ebf7aea7bc69d5636446ef"
+        },
+        "selected_tick": {
+          "line": 204,
+          "statement": "Theorem selected_tick s actor raw event:\n Tracked s->P.tick actor(reference s)=Some(raw,event)->exists after,\n W.Step ds hash base gate jobs sharedId noMark s actor after /\\\n reference after=raw /\\ (forall observer,W.workers after observer=W.workers s observer) /\\ Tracked after.",
+          "statement_sha256": "ecf1515ff4caceac3fa22236985199eb3239e4e982609ce9d6d0defd68244e84"
+        },
+        "ticks": {
+          "line": 224,
+          "statement": "Theorem ticks raw events out:\n T.Runs bool unit raw events out->forall s,reference s=raw->Tracked s->exists after,\n W.Runs ds hash base gate jobs sharedId noMark s(map fst events)after /\\\n reference after=out /\\ (forall observer,W.workers after observer=W.workers s observer) /\\ Tracked after.",
+          "statement_sha256": "3309b28dcbb423ecaa60609215c2e2623ceda930c7318049ebc3d244a7d97935"
+        }
+      }
+    },
+    "SourceParallelWorkerWaitEntryPhases": {
+      "source_sha256": "b3c3329f48366e8b05fa3d770cdf342abb458b5708248e57c3491900553a61e9",
+      "statements": {
+        "count_entry": {
+          "line": 89,
+          "statement": "Theorem count_entry hash base gate ds jobs s:\n Locked hash base gate ds jobs s->\n L.Invariant Packet who hash base gate ds jobs\n (L.mkState Packet(W.scheduler(runtime(branch s false)))L.ReadyRead).",
+          "statement_sha256": "63939ef8da53b008038b72457a21da8c4ad8a4ba400f87a6f0c25ed826d7a480"
+        },
+        "idle_physical": {
+          "line": 191,
+          "statement": "Theorem idle_physical s operation mutex answer:\n Q.actors Packet(W.scheduler s)who=Q.Ready(D.Return answer)->\n A.Allowed operation(R.raw Packet(Q.shared Packet(W.scheduler s)))->\n A.run operation who(B.mutex s)=Some mutex->\n C.Step W.Value mode fuel pins ds hash parts base gate jobs\n (W.common s)(W.common(with_mutex s mutex)).",
+          "statement_sha256": "97fb526b29db780d3fcce090d9ea05709ab715685a8a84d0a11c4fbacf8113bd"
+        },
+        "initialized_ordered": {
+          "line": 213,
+          "statement": "Theorem initialized_ordered stride programs actors s birth timing low high:\n W.Runs ds hash base gate jobs sharedId noMark\n (W.initial ds hash base gate jobs stride programs)actors s->\n W.workers s who=Some(W.task birth(W.WaitBoundary timing low high))->\n exists requested,M.begin who(B.mutex s)=Some requested /\\\n forall acquired,M.acquire who requested=Some acquired->exists events raw answer,\n G.Call bool unit who(S.reference s)events raw answer /\\ length events<=5 /\\\n Runs(5+length events)(state s OldPrefix)\n  (branch(with_stop(with_mutex(with_mutex s requested)acquired)raw)answer) /\\\n Locked hash base gate ds jobs(with_stop(with_mutex(with_mutex s requested)acquired)raw) /\\\n (answer=false->L.Invariant Packet who hash base gate ds jobs\n  (L.mkState Packet(W.scheduler(runtime\n   (branch(with_stop(with_mutex(with_mutex s requested)acquired)raw)answer)))L.ReadyRead)).",
+          "statement_sha256": "9c0a16a3cb4fc5554c682f5baf0b492830c6738dc943414c1882799a27309036"
+        },
+        "stop_complete": {
+          "line": 163,
+          "statement": "Theorem stop_complete hash0 base0 gate0 ds0 jobs0 s value:\n Locked hash0 base0 gate0 ds0 jobs0 s->P.Good value(S.reference s)->\n G.Available bool unit who(S.reference s)->exists events raw answer,\n G.Call bool unit who(S.reference s)events raw answer /\\ length events<=5 /\\\n Runs(S(S(length events)))(state s StopBegin)(branch(with_stop s raw)answer) /\\\n Locked hash0 base0 gate0 ds0 jobs0(with_stop s raw) /\\\n (answer=false->L.Invariant Packet who hash0 base0 gate0 ds0 jobs0\n  (L.mkState Packet(W.scheduler(runtime(branch(with_stop s raw)answer)))L.ReadyRead)).",
+          "statement_sha256": "e1b1754abd6212c17d89dd7b882ad6ed013188fc92d307d528bb38d4d1091ddc"
+        },
+        "stop_physical": {
+          "line": 205,
+          "statement": "Theorem stop_physical s raw event:H.Step bool unit(S.reference s)event raw->\n C.Step W.Value mode fuel pins ds hash parts base gate jobs(W.common s)(W.common(with_stop s raw)).",
+          "statement_sha256": "6a965aaf06ae7a6a33939fd867484749069d19d096d602b2b999d2238e582935"
+        }
+      }
+    },
+    "SourceSchedulerQueueActorHeldReadPhases": {
+      "source_sha256": "9efdaae1fa7e2f453fce1e6ebd99975db6e19d18d38ec0d8d733f3759f9c134d",
+      "statements": {
+        "acquired_entry": {
+          "line": 202,
+          "statement": "Theorem acquired_entry hash base gate ds jobs q answer acquired:\n Q.Valid V hash base gate ds jobs q->Q.Quiet V q->A.Valid V q->\n Q.actors V q who=Q.Ready(P.Return answer)->M.acquire who(mutex q)=Some acquired->\n Invariant hash base gate ds jobs(enter(IM.apply_mutex V q acquired)).",
+          "statement_sha256": "8a6ddc28a96866b2bfe108d4369a27c1097d6d26e94ae9ccfe64c4ad735a1207"
+        },
+        "actual": {
+          "line": 90,
+          "statement": "Theorem actual hash base gate ds jobs before after:\n Step before after->\n E.Step V hash base gate ds jobs(runtime before)(runtime after).",
+          "statement_sha256": "d59989ccabc6cbe4b283d9ffbcf1e2d2ca897ac30650b5ab92b208684560fb09"
+        },
+        "complete": {
+          "line": 309,
+          "statement": "Theorem complete hash base gate ds jobs q:\n Invariant hash base gate ds jobs(mkState q ReadyRead)->exists n out value,\n n<=9 /\\ Runs n(mkState q ReadyRead)(mkState out(DoneRead value)) /\\\n Invariant hash base gate ds jobs(mkState out(DoneRead value)) /\\\n T.threads(ref out)who=T.Returned(inl value) /\\\n E.Runs V hash base gate ds jobs q out /\\\n SourceSchedulerReadFramedProgress.Stable V(Q.shared V q)(Q.shared V out) /\\\n (forall observer,observer<>who->Q.actors V out observer=Q.actors V q observer).",
+          "statement_sha256": "49e349d676e8c019a0d3ffc89c46a092ecdc1ea75d21c153a8f56ceff43e67be"
+        },
+        "entered": {
+          "line": 185,
+          "statement": "Theorem entered hash base gate ds jobs q answer:\n Q.Valid V hash base gate ds jobs q->Q.Quiet V q->A.Valid V q->\n Q.actors V q who=Q.Ready(P.Return answer)->Held q->R.transaction V(Q.shared V q)=None->\n Invariant hash base gate ds jobs(enter q).",
+          "statement_sha256": "45e55bc13e7d1e1f5a5a4b28584dafda48b83eb6c3b3c913dba1a2306e308803"
+        },
+        "projection": {
+          "line": 228,
+          "statement": "Theorem projection hash base gate ds jobs n before after:\n Runs n before after->E.Runs V hash base gate ds jobs(runtime before)(runtime after).",
+          "statement_sha256": "0bc049773475e3efd37a70efe345faa817068e9fa4ef56bd1427e5f58c5fbcf0"
+        }
+      }
+    },
+    "SourceSchedulerQueueActorHeldReadValue": {
+      "source_sha256": "2d7bc0788ff7080dcc54948d39acf5bc3b1ccb5b3d442d29ea21886ee8a8efa8",
+      "statements": {
+        "coherent_history": {
+          "line": 96,
+          "statement": "Theorem coherent_history hash base gate ds jobs n before after:L.Runs V who n before after->\n L.Invariant V who hash base gate ds jobs before->Coherent before->Coherent after.",
+          "statement_sha256": "81f458f5f786c7882e597dfead19a33c643cbb24bfda5c96e61b7bc75b92fbe8"
+        },
+        "idle_size": {
+          "line": 125,
+          "statement": "Theorem idle_size hash base gate ds jobs s:L.Invariant V who hash base gate ds jobs s->\n value(L.runtime V s)=SourceTreeCore.size(C.tree(K.queue(N.control(E.raw V(L.runtime V s))))).",
+          "statement_sha256": "63a7b59911aa6605d529f378e8664c94a3695a3a0a6b9397ff764bf6d63d39ab"
+        },
+        "returned_current": {
+          "line": 112,
+          "statement": "Theorem returned_current hash base gate ds jobs n q out answer:\n L.Invariant V who hash base gate ds jobs(L.mkState V q L.ReadyRead)->\n L.Runs V who n(L.mkState V q L.ReadyRead)(L.mkState V out(L.DoneRead answer))->\n answer=value out /\\ value out=value q /\\ P.Good answer(L.ref V out).",
+          "statement_sha256": "638f173008d292fee7a71e12401c47dcfdb9085f0f0b0ddd9066059a5f591479"
+        },
+        "value_history": {
+          "line": 102,
+          "statement": "Theorem value_history hash base gate ds jobs n before after:L.Runs V who n before after->\n L.Invariant V who hash base gate ds jobs before->value(L.runtime V after)=value(L.runtime V before).",
+          "statement_sha256": "a46b1c92b109d2c9872ff14d00b62b227b91441d1a8c3d3f3b9fadc81092757a"
+        }
+      }
+    }
+  },
+  "status": "source_scope_boundary_identified_no_theorem_invalidity_claim",
+  "whole_entry_or_combined_runs_to_C_Step_composition_proved": false
+}

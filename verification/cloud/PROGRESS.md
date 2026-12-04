@@ -357,6 +357,44 @@ The same advice was repeated after the independent audit's bulk reads, again
 preserving every original file signature; see the separately named v2 receipt.
 The con-agua default build has not run.
 
+## Reviewed follow-on work and remaining control boundary
+
+The active Main 1,722-module extension has not produced an accepted terminal
+result. The separately reviewed 1,723-module wait-resume and 1,724-module
+recurrent-stop maps preserve all preceding source pins. Recurrent stop builds
+a new actual Get and retained reply before branching; it does not infer a fresh
+reply from an earlier observation. Neither follow-on has run.
+
+The seven-target held-entry scope audit identifies an essential composition
+gap: the false locked-stop branch installs a held-read queue residual, changing
+caller-local state. This is not an old caller stutter or a Free queue entry.
+Existing physical projections cover individual primitives and the entered
+body; they do not establish whole initialized overlay histories as old caller
+traces or old worker recurrence. Any bounded Main acceptance must retain these
+exclusions. See `WORKER_HELD_ENTRY_PHYSICAL_SCOPE_AUDIT_V1.md` and its source-
+hashed audit. Root and independent review of
+`WORKER_REFINED_MACHINE_DESIGN_V2.md` authorize only separate source development
+of an actual refined control table, explicit held-entry rule and phase-indexed
+invariant. Mixed-actor authorization, notification-wide waiter updates, full
+worker execution and fairness remain open.
+
+A separate Main-origin certificate issuer v2 passed independent source review
+and 39 synthetic checks. The first candidate's late-hash and hardlink failures
+remain preserved. The new issuer requires an actually successful Main result,
+reproduced independent audit, exact bounded scope acceptance, collected outer
+exit and observed kernel-group absence, plus a separately reviewed concrete
+consumer. No certificate has been issued. Old producers, auditors and origin
+eligibility remain unchanged; the future consumer is source work in progress.
+
+The native follow-on fixture catalogue and pure outcome contracts are reviewed.
+They distinguish 681 logical fixtures, expected-code checks, broader comparison
+lanes, abnormal reference behavior and actual native crashes. Runtime and
+classifier candidates remain separate source-only work. The reviewed helper
+isolation design uses fresh source-only checkouts and private caches to build
+explicit helper closures; accepted default-build trees must remain unchanged
+and re-auditable. No helper staging or native follow-on execution has occurred.
+The missing con-agua default build and actual audit remain prerequisites.
+
 ## Resume discipline
 
 Inspect current processes and durable receipts before launching anything. Run
