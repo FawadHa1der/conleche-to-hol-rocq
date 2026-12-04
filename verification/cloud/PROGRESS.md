@@ -1086,3 +1086,42 @@ pn_put_actual at the real caller state. The string interner frame must be
 derived from its retained preparation/bracket, not assumed. Old source records
 and historical maps remain frozen; F9 and all actual proof acceptance stay open.
 Full-port remains false.
+
+
+Expanded native projection source passed independent review cc186130 and root
+aae6ff4f. The peer independently reconstructed exact lossless raw hashes, all
+1493 contexts, 52,406 branch artifact rows and 315 nightly log recipes; 40 pure
+fixtures passed. Root rehashed3376 inputs and committed portable14MB/53MB
+lossless indexes, preserving119MB/223MB original raw files locally unchanged.
+Storage record native-explicit-projection-portable-storage-v1.json explains
+exact reconstruction on a fresh checkout. No current capability/provider or
+complete installed/private closure follows from the symbolic maps.
+
+Native theorem/compiled-trust source spec961ff220 passed peer1a247d07 and
+root1cfcb5d9 (3385 inputs). The alias-only candidate has no emitter. Complete
+transport/emitter source implementation is separately authorized, including
+compound checks for exact universes, lambda domains/binder visibility and
+nonfinite JSON. Initializer inventory, csimp history, PtrEq representations,
+compiled providers and actual audit evidence remain open. E7 source closure
+is separate; root7a9c9b83 authorized only61 exact inventory-bound source leaves
+(59 stopped imports plus2 semantic controls),1,027,281bytes, with no recursive
+acquisition authority or provider reads.
+
+F8-B1 actual interner memo-frame source passed peer6b508ea8 and rootbe762596.
+One184-line module/3 scripts extends the source closure to872/8601/37 targets,
+with only the separately approved PersistentOps repair changing an old row.
+The string frame comes from the same actual cleared call and actual endpoint;
+new observed typed witnesses do not replace the old success record. B2/B3
+291-line/10-script source is frozen for peer review; B4 source work continues.
+No new F8 source has compiled or passed a kernel audit.
+
+The additive whole-goal ledger3d80c859 preserves57 input identities and an
+immutable PROGRESS snapshot. It retains established compiler/inlining1819,
+sequential ca_start/AbiCall and exact Fast-error boundaries while naming real
+composition/runtime/ISA/final-audit gaps. HOL100 includes none of the separate
+stage2/3 source units. Original native D remains unmet and unwaived; its final
+goal mapping is explicit open work. Ledger conclusions add no acceptance.
+Actual HOL42729 is still running. Root lower-bound record24e7d85d pins its
+first8 successful guarded commands, preventing a future pre-command-zero
+account of that session; this is not its full receipt list or terminal result.
+Accepted HOL remains242 and full_port_complete=false.
