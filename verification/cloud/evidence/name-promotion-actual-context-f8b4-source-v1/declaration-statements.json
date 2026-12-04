@@ -1,0 +1,92 @@
+{
+  "AguaLArenaNamePromotionActualContext": {
+    "declarations": {
+      "PNCode": {
+        "sha256": "1abf940ff5d04a0e9b30801e6eb32a0ab5062170498d8accbc5d40f795252a29",
+        "text": "Record PNCode p growth : Prop := {\n pn_code_outer:lookup p \"promote_n\"=Some AguaCheckerSourceFn1347;\n pn_code_arm:lookup p \"pn_arm\"=Some AguaCheckerSourceFn1307;\n pn_code_find:lookup p \"pn_find\"=Some AguaCheckerSourceFn1310;\n pn_code_put:lookup p \"pn_put\"=Some AguaCheckerSourceFn1311;\n pn_code_anon:lookup p \"pi_nanon\"=Some AguaCheckerSourceFn1280;\n pn_code_number:lookup p \"pi_nnum\"=Some AguaCheckerSourceFn1281;\n pn_code_string:lookup p \"pi_nstr\"=Some AguaCheckerSourceFn1282;\n pn_code_copy:lookup p \"pool_copy0\"=Some AguaCheckerSourceFn1314;\n pn_code_alloc:lookup p \"pool_alloc0\"=Some AguaCheckerSourceFn1312;\n pn_code_anon_find:lookup p \"nanon_find\"=Some(exactNullaryFind 34);\n pn_code_anon_push:lookup p \"nanon_push\"=Some(exactNullaryPush 33 34(W 34)growth);\n pn_code_anon_intern:lookup p \"intern_nanon\"=Some(exactNullaryIntern \"nanon_find\" \"nanon_push\");\n pn_code_number_find:lookup p \"nnum_find\"=Some exactNumberFind;\n pn_code_number_push:lookup p \"nnum_push\"=Some completeNumberPush;\n pn_code_number_intern:lookup p \"intern_nnum\"=Some(exactNumberIntern \"nnum_find\" \"nnum_push\"(W 134217728)(W 2281701376));\n pn_code_hash:lookup p \"lit_hash\"=Some exactLitHash;\n pn_code_equal:lookup p \"limbs_eq\"=Some exactLimbsEq;\n pn_code_match:lookup p \"nstr_match\"=Some(exactNameStringMatch \"limbs_eq\");\n pn_code_string_find:lookup p \"nstr_find\"=Some(exactStringFind \"nstr_match\");\n pn_code_string_push:lookup p \"nstr_push\"=Some completeStringPush;\n pn_code_string_intern:lookup p \"intern_nstr\"=Some(exactStringIntern \"lit_hash\" \"nstr_find\" \"nstr_push\"(W 67108864)(W 2214592512));\n pn_code_number_bases:WordBases(constructorSchema CNum)(W 134217728)(W 2281701376);\n pn_code_string_bases:WordBases(constructorSchema CStr)(W 67108864)(W 2214592512)\n}."
+      },
+      "PNContext": {
+        "sha256": "3c93ca4e796a6da80b6f61e0c22a5df28df24aea863fd3c4bf4b064f944d9aa0",
+        "text": "Record PNContext hashes st rank memo m : Prop := {\n pn_context_wf:NPromotionWFAt hashes st rank;\n pn_context_numbers:NStoreNumbersFit st;\n pn_context_strings:NStoreStringsValid st;\n pn_context_stores:NameStores(nStoreGraph st)m;\n pn_context_slices:NameStringSlices m;\n pn_context_pool:PoolOK m;\n pn_context_physical:NamePromotionMemoPhysical m memo;\n pn_context_sound:NamePromotionMemoSound st memo\n}."
+      },
+      "PNInternerPost": {
+        "sha256": "38c4fd24a61acf71a9f9490738172a9ca422e2529ece3f9d2912b9f72477c47a",
+        "text": "Record PNInternerPost hashes st rank memo view state values final result after : Prop := {\n pn_interner_values:values=[encode result];\n pn_interner_locals:locals final=locals state;\n pn_interner_checked:nPersistentInternChecked hashes st view=Some(result,after);\n pn_interner_context:PNContext hashes after(nPersistentInternRank st rank view)memo(heap final);\n pn_interner_extension:NPromotionExtension st rank after(nPersistentInternRank st rank view);\n pn_interner_persistent:persistent result=true;\n pn_interner_view:nStoreView after result=Some view;\n pn_interner_keep:PoolSlKeep(heap state)(heap final);\n pn_interner_flag:scratchFlag(heap final)=scratchFlag(heap state)\n}."
+      },
+      "pn_anon_context_success": {
+        "sha256": "57037e1375c81457c68d11e3484af97bc996380bd8ef32950730b8c8056b1ac6",
+        "text": "Theorem pn_anon_context_success hashes st rank memo p growth totalFuel state values final :\n PNCode p growth -> PNContext hashes st rank memo(heap state) ->\n invoke p(exec p totalFuel)\"pi_nanon\"[]state=Ok(values,final) ->\n exists result after,PNInternerPost hashes st rank memo NAnonymous state values final result after."
+      },
+      "pn_number_context_success": {
+        "sha256": "dbdaa88c968ea29ca15ed965be999cbac1aea4793529ae82f0f488c32e703177",
+        "text": "Theorem pn_number_context_success hashes st rank memo parent num p growth totalFuel state values final :\n PNCode p growth -> PNContext hashes st rank memo(heap state) ->\n NLive st parent -> persistent parent=true ->\n invoke p(exec p totalFuel)\"pi_nnum\"[encode parent;num]state=Ok(values,final) ->\n exists result after,PNInternerPost hashes st rank memo(numberQuery parent num)state values final result after."
+      },
+      "pn_string_context_success": {
+        "sha256": "ffae8c2e6a566f507d5482c11b6f47620e9d2cef702ee2762fea7ff6acc9e6d6",
+        "text": "Theorem pn_string_context_success hashes st rank memo parent payload p growth totalFuel state offset length values final :\n PNCode p growth -> PNContext hashes st rank memo(heap state) ->\n NLive st parent -> persistent parent=true -> StringQuery(heap state)offset length payload ->\n invoke p(exec p totalFuel)\"pi_nstr\"[encode parent;offset;length]state=Ok(values,final) ->\n exists result after,PNInternerPost hashes st rank memo(NString parent payload)state values final result after."
+      }
+    },
+    "imports": [
+      "AguaCheckerSourcePart040",
+      "AguaCheckerSourcePart041",
+      "AguaCheckerSourcePart042",
+      "AguaL",
+      "AguaLArenaFindCode",
+      "AguaLArenaHandle",
+      "AguaLArenaMemory",
+      "AguaLArenaNameGraph",
+      "AguaLArenaNamePromotionInternerMemo",
+      "AguaLArenaNamePromotionMemoCodec",
+      "AguaLArenaNamePromotionMemoFrames",
+      "AguaLArenaNamePromotionMemoPhysical",
+      "AguaLArenaNamePromotionMemoSound",
+      "AguaLArenaNameReflag",
+      "AguaLArenaNameStores",
+      "AguaLArenaNameStringPromotionBracket",
+      "AguaLArenaNameStringPromotionPreparation",
+      "AguaLArenaNameStringSlices",
+      "AguaLArenaNullaryInternCode",
+      "AguaLArenaNullaryPushCode",
+      "AguaLArenaNumberFindCode",
+      "AguaLArenaNumberInternCode",
+      "AguaLArenaNumberPushCode",
+      "AguaLArenaPersistentAnonPromotion",
+      "AguaLArenaPersistentNumberPromotion",
+      "AguaLArenaPersistentStringPromotion",
+      "AguaLArenaPool",
+      "AguaLArenaPoolGrow0",
+      "AguaLArenaProtectedMemos",
+      "AguaLArenaProtectedObservations",
+      "AguaLArenaSchema",
+      "AguaLArenaSchemas",
+      "AguaLArenaSlots",
+      "AguaLArenaStoreReflag",
+      "AguaLArenaStringFindCode",
+      "AguaLArenaStringInternCode",
+      "AguaLArenaStringPushCode",
+      "AguaLArenaStringReadCode",
+      "AguaLArenaTypedNameIntern",
+      "AguaLArenaTypedNameLevelStore",
+      "AguaLArenaTypedNameNumberKeys",
+      "AguaLArenaTypedNameOperations",
+      "AguaLArenaTypedNamePersistentOps",
+      "AguaLArenaTypedNamePersistentOverlays",
+      "AguaLArenaTypedNameProjection",
+      "AguaLArenaTypedNamePromotionExtension",
+      "AguaLArenaTypedNamePromotionMeaning",
+      "AguaLArenaTypedNamePromotionWF",
+      "AguaLArenaTypedNameRank",
+      "AguaLArenaTypedNameStringBytes",
+      "AguaLArenaWordInternModel",
+      "AguaLCoreGrowth",
+      "AguaLTypedNameNumberInternModel",
+      "AguaLTypedNameStringInternActual",
+      "AguaLTypedNameStringQuery",
+      "X64Words"
+    ],
+    "lines": 233,
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionActualContext.v",
+    "proofs": 3,
+    "sha256": "0e4f4aeb13161e9219cc1ba0368897985f13632536a1d1d1cefa6a25cf54eae4"
+  }
+}

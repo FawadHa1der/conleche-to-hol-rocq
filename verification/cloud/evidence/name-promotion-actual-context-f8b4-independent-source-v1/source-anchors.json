@@ -1,0 +1,223 @@
+{
+  "anchors": [
+    {
+      "excerpt": "Record PNContext hashes st rank memo m : Prop := {\n pn_context_wf:NPromotionWFAt hashes st rank;\n pn_context_numbers:NStoreNumbersFit st;\n pn_context_strings:NStoreStringsValid st;\n pn_context_stores:NameStores(nStoreGraph st)m;\n pn_context_slices:NameStringSlices m;\n pn_context_pool:PoolOK m;\n pn_context_physical:NamePromotionMemoPhysical m memo;\n pn_context_sound:NamePromotionMemoSound st memo\n}.\n",
+      "excerpt_sha256": "7bb1b75418a4f484175272c3277f72c183d7464ee090c3001a17b0744ece7202",
+      "first_line": 50,
+      "last_line": 59,
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionActualContext.v",
+      "purpose": "eight initial context fields",
+      "whole_file_sha256": "0e4f4aeb13161e9219cc1ba0368897985f13632536a1d1d1cefa6a25cf54eae4"
+    },
+    {
+      "excerpt": "Record PNCode p growth : Prop := {\n pn_code_outer:lookup p \"promote_n\"=Some AguaCheckerSourceFn1347;\n pn_code_arm:lookup p \"pn_arm\"=Some AguaCheckerSourceFn1307;\n pn_code_find:lookup p \"pn_find\"=Some AguaCheckerSourceFn1310;\n pn_code_put:lookup p \"pn_put\"=Some AguaCheckerSourceFn1311;\n pn_code_anon:lookup p \"pi_nanon\"=Some AguaCheckerSourceFn1280;\n pn_code_number:lookup p \"pi_nnum\"=Some AguaCheckerSourceFn1281;\n pn_code_string:lookup p \"pi_nstr\"=Some AguaCheckerSourceFn1282;\n pn_code_copy:lookup p \"pool_copy0\"=Some AguaCheckerSourceFn1314;\n pn_code_alloc:lookup p \"pool_alloc0\"=Some AguaCheckerSourceFn1312;\n pn_code_anon_find:lookup p \"nanon_find\"=Some(exactNullaryFind 34);\n pn_code_anon_push:lookup p \"nanon_push\"=Some(exactNullaryPush 33 34(W 34)growth);\n pn_code_anon_intern:lookup p \"intern_nanon\"=Some(exactNullaryIntern \"nanon_find\" \"nanon_push\");\n pn_code_number_find:lookup p \"nnum_find\"=Some exactNumberFind;\n pn_code_number_push:lookup p \"nnum_push\"=Some completeNumberPush;\n pn_code_number_intern:lookup p \"intern_nnum\"=Some(exactNumberIntern \"nnum_find\" \"nnum_push\"(W 134217728)(W 2281701376));\n pn_code_hash:lookup p \"lit_hash\"=Some exactLitHash;\n pn_code_equal:lookup p \"limbs_eq\"=Some exactLimbsEq;\n pn_code_match:lookup p \"nstr_match\"=Some(exactNameStringMatch \"limbs_eq\");\n pn_code_string_find:lookup p \"nstr_find\"=Some(exactStringFind \"nstr_match\");\n pn_code_string_push:lookup p \"nstr_push\"=Some completeStringPush;\n pn_code_string_intern:lookup p \"intern_nstr\"=Some(exactStringIntern \"lit_hash\" \"nstr_find\" \"nstr_push\"(W 67108864)(W 2214592512));\n pn_code_number_bases:WordBases(constructorSchema CNum)(W 134217728)(W 2281701376);\n pn_code_string_bases:WordBases(constructorSchema CStr)(W 67108864)(W 2214592512)\n}.\n",
+      "excerpt_sha256": "2b519fd2ca3bd7f748e514d38e77f5b6be941cd80470272962d2ad8dc816c424",
+      "first_line": 61,
+      "last_line": 85,
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionActualContext.v",
+      "purpose": "21 lookups and two WordBases clauses",
+      "whole_file_sha256": "0e4f4aeb13161e9219cc1ba0368897985f13632536a1d1d1cefa6a25cf54eae4"
+    },
+    {
+      "excerpt": "Record PNInternerPost hashes st rank memo view state values final result after : Prop := {\n pn_interner_values:values=[encode result];\n pn_interner_locals:locals final=locals state;\n pn_interner_checked:nPersistentInternChecked hashes st view=Some(result,after);\n pn_interner_context:PNContext hashes after(nPersistentInternRank st rank view)memo(heap final);\n pn_interner_extension:NPromotionExtension st rank after(nPersistentInternRank st rank view);\n pn_interner_persistent:persistent result=true;\n pn_interner_view:nStoreView after result=Some view;\n pn_interner_keep:PoolSlKeep(heap state)(heap final);\n pn_interner_flag:scratchFlag(heap final)=scratchFlag(heap state)\n}.\n",
+      "excerpt_sha256": "c6b3a0754e7f7cfe0e5a5d9d345b380305c28a67d9ae6a44a9a53c48ce521249",
+      "first_line": 87,
+      "last_line": 97,
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionActualContext.v",
+      "purpose": "nine derived post fields",
+      "whole_file_sha256": "0e4f4aeb13161e9219cc1ba0368897985f13632536a1d1d1cefa6a25cf54eae4"
+    },
+    {
+      "excerpt": "Theorem pn_anon_context_success hashes st rank memo p growth totalFuel state values final :\n PNCode p growth -> PNContext hashes st rank memo(heap state) ->\n invoke p(exec p totalFuel)\"pi_nanon\"[]state=Ok(values,final) ->\n exists result after,PNInternerPost hashes st rank memo NAnonymous state values final result after.\nProof.\n intros Code Context Run.\n destruct Code as[Outer Arm FindMemo PutMemo Anon Num Str Copy Alloc AnonFind AnonPush AnonIntern\n  NumFind NumPush NumIntern Hash Eq Match StrFind StrPush StrIntern NumBases StrBases].\n destruct Context as[WF Fits Strings Stores Slices Pool Physical Sound].\n destruct(pi_nanon_persistent_memo_success hashes st rank memo p totalFuel state values final growth\n  WF Stores Slices Pool Physical Anon AnonFind AnonPush AnonIntern Run)\n as[result[after[fuel[saved[offAfter[interAfter[Post[MemoFrame PhysicalAfter]]]]]]]].\n pose proof(@persistent_anon_values hashes st rank p totalFuel state values final\n  result after fuel saved offAfter interAfter Post)as Values.\n pose proof(@persistent_anon_locals hashes st rank p totalFuel state values final\n  result after fuel saved offAfter interAfter Post)as Locals.\n pose proof(@persistent_anon_checked hashes st rank p totalFuel state values final\n  result after fuel saved offAfter interAfter Post)as Checked.\n pose proof(@persistent_anon_stores hashes st rank p totalFuel state values final\n  result after fuel saved offAfter interAfter Post)as StoresAfter.\n pose proof(@persistent_anon_slices hashes st rank p totalFuel state values final\n  result after fuel saved offAfter interAfter Post)as SlicesAfter.\n pose proof(@persistent_anon_pool hashes st rank p totalFuel state values final\n  result after fuel saved offAfter interAfter Post)as PoolAfter.\n pose proof(@persistent_anon_keep hashes st rank p totalFuel state values final\n  result after fuel saved offAfter interAfter Post)as Keep.\n pose proof(@persistent_anon_saved_flag hashes st rank p totalFuel state values final\n  result after fuel saved offAfter interAfter Post)as SavedFlag.\n destruct(n_promotion_anon_view_ok st)as[ViewValid ViewPersistent].\n destruct(n_promotion_checked_state hashes st rank NAnonymous result after WF Fits Strings\n  ViewValid ViewPersistent I I Checked)\n as[AfterWF[Extension[AfterFits[AfterStrings[ResultPersistent ResultView]]]]].\n assert(SoundAfter:NamePromotionMemoSound after memo).\n { exact(name_memo_sound_checked hashes st rank NAnonymous result after memo\n    (n_promotion_rank hashes st rank WF)Sound Checked). }\n assert(ContextAfter:PNContext hashes after(nPersistentInternRank st rank NAnonymous)memo(heap final)).\n { constructor;assumption. }\n assert(Flag:scratchFlag(heap final)=scratchFlag(heap state)).\n { destruct SavedFlag as[Restored Saved];rewrite Restored;exact Saved. }\n exists result,after;constructor;assumption.\nQed.\n",
+      "excerpt_sha256": "853c32a2fe0a2c3cc4cbd9a866dc1040eca4c40a2ba1918acc3e926e02be72c7",
+      "first_line": 99,
+      "last_line": 139,
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionActualContext.v",
+      "purpose": "anonymous actual success and context derivation",
+      "whole_file_sha256": "0e4f4aeb13161e9219cc1ba0368897985f13632536a1d1d1cefa6a25cf54eae4"
+    },
+    {
+      "excerpt": "Theorem pn_number_context_success hashes st rank memo parent num p growth totalFuel state values final :\n PNCode p growth -> PNContext hashes st rank memo(heap state) ->\n NLive st parent -> persistent parent=true ->\n invoke p(exec p totalFuel)\"pi_nnum\"[encode parent;num]state=Ok(values,final) ->\n exists result after,PNInternerPost hashes st rank memo(numberQuery parent num)state values final result after.\nProof.\n intros Code Context ParentLive ParentPersistent Run.\n destruct Code as[Outer Arm FindMemo PutMemo Anon Num Str Copy Alloc AnonFind AnonPush AnonIntern\n  NumFind NumPush NumIntern Hash Eq Match StrFind StrPush StrIntern NumBases StrBases].\n destruct Context as[WF Fits Strings Stores Slices Pool Physical Sound].\n destruct(pi_nnum_persistent_memo_success hashes st rank memo parent num p totalFuel state values final\n  WF Fits ParentLive ParentPersistent Stores Slices Pool Physical Num NumBases NumFind NumPush NumIntern Run)\n as[result[after[fuel[saved[offAfter[interAfter[Post[MemoFrame PhysicalAfter]]]]]]]].\n pose proof(@persistent_number_values hashes st rank p totalFuel state parent num values final\n  result after fuel saved offAfter interAfter Post)as Values.\n pose proof(@persistent_number_locals hashes st rank p totalFuel state parent num values final\n  result after fuel saved offAfter interAfter Post)as Locals.\n pose proof(@persistent_number_checked hashes st rank p totalFuel state parent num values final\n  result after fuel saved offAfter interAfter Post)as Checked.\n pose proof(@persistent_number_stores hashes st rank p totalFuel state parent num values final\n  result after fuel saved offAfter interAfter Post)as StoresAfter.\n pose proof(@persistent_number_slices hashes st rank p totalFuel state parent num values final\n  result after fuel saved offAfter interAfter Post)as SlicesAfter.\n pose proof(@persistent_number_pool hashes st rank p totalFuel state parent num values final\n  result after fuel saved offAfter interAfter Post)as PoolAfter.\n pose proof(@persistent_number_keep hashes st rank p totalFuel state parent num values final\n  result after fuel saved offAfter interAfter Post)as Keep.\n pose proof(@persistent_number_saved_flag hashes st rank p totalFuel state parent num values final\n  result after fuel saved offAfter interAfter Post)as SavedFlag.\n destruct(n_promotion_number_view_ok st parent(Z.to_nat(U num))ParentLive ParentPersistent)\n  as[ViewValid ViewPersistent].\n destruct(n_promotion_checked_state hashes st rank (numberQuery parent num) result after WF Fits Strings\n  ViewValid ViewPersistent (word_number_fits num) I Checked)\n as[AfterWF[Extension[AfterFits[AfterStrings[ResultPersistent ResultView]]]]].\n assert(SoundAfter:NamePromotionMemoSound after memo).\n { exact(name_memo_sound_checked hashes st rank (numberQuery parent num) result after memo\n    (n_promotion_rank hashes st rank WF)Sound Checked). }\n assert(ContextAfter:PNContext hashes after(nPersistentInternRank st rank (numberQuery parent num))memo(heap final)).\n { constructor;assumption. }\n assert(Flag:scratchFlag(heap final)=scratchFlag(heap state)).\n { destruct SavedFlag as[Restored Saved];rewrite Restored;exact Saved. }\n exists result,after;constructor;assumption.\nQed.\n",
+      "excerpt_sha256": "f13a0bb02c13d952306099e8b0bf6f6485838ecc1a88a2f28e170efa0c39145e",
+      "first_line": 141,
+      "last_line": 183,
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionActualContext.v",
+      "purpose": "number actual success and context derivation",
+      "whole_file_sha256": "0e4f4aeb13161e9219cc1ba0368897985f13632536a1d1d1cefa6a25cf54eae4"
+    },
+    {
+      "excerpt": "Theorem pn_string_context_success hashes st rank memo parent payload p growth totalFuel state offset length values final :\n PNCode p growth -> PNContext hashes st rank memo(heap state) ->\n NLive st parent -> persistent parent=true -> StringQuery(heap state)offset length payload ->\n invoke p(exec p totalFuel)\"pi_nstr\"[encode parent;offset;length]state=Ok(values,final) ->\n exists result after,PNInternerPost hashes st rank memo(NString parent payload)state values final result after.\nProof.\n intros Code Context ParentLive ParentPersistent Query Run.\n destruct Code as[Outer Arm FindMemo PutMemo Anon Num Str Copy Alloc AnonFind AnonPush AnonIntern\n  NumFind NumPush NumIntern Hash Eq Match StrFind StrPush StrIntern NumBases StrBases].\n destruct Context as[WF Fits Strings Stores Slices Pool Physical Sound].\n destruct(pi_nstr_persistent_memo_success hashes st rank memo parent payload p totalFuel state offset length values final\n  WF ParentLive ParentPersistent Stores Slices Pool Query Physical Str Copy Alloc StrBases Hash Eq Match StrFind StrPush StrIntern Run)\n as[result[after[fuel[ready[saved[offAfter[interAfter[Post[MemoFrame PhysicalAfter]]]]]]]]].\n pose proof(@persistent_string_values hashes st rank p totalFuel state parent offset length payload\n  values final result after fuel ready saved offAfter interAfter Post)as Values.\n pose proof(@persistent_string_locals hashes st rank p totalFuel state parent offset length payload\n  values final result after fuel ready saved offAfter interAfter Post)as Locals.\n pose proof(@persistent_string_checked hashes st rank p totalFuel state parent offset length payload\n  values final result after fuel ready saved offAfter interAfter Post)as Checked.\n pose proof(@persistent_string_stores hashes st rank p totalFuel state parent offset length payload\n  values final result after fuel ready saved offAfter interAfter Post)as StoresAfter.\n pose proof(@persistent_string_slices hashes st rank p totalFuel state parent offset length payload\n  values final result after fuel ready saved offAfter interAfter Post)as SlicesAfter.\n pose proof(@persistent_string_pool hashes st rank p totalFuel state parent offset length payload\n  values final result after fuel ready saved offAfter interAfter Post)as PoolAfter.\n pose proof(@persistent_string_keep hashes st rank p totalFuel state parent offset length payload\n  values final result after fuel ready saved offAfter interAfter Post)as Keep.\n pose proof(@persistent_string_saved_flag hashes st rank p totalFuel state parent offset length payload\n  values final result after fuel ready saved offAfter interAfter Post)as SavedFlag.\n destruct(n_promotion_string_view_ok st parent payload ParentLive ParentPersistent)\n  as[ViewValid ViewPersistent].\n pose proof(proj1(proj2 Query))as PayloadValid.\n destruct(n_promotion_checked_state hashes st rank (NString parent payload) result after WF Fits Strings\n  ViewValid ViewPersistent I PayloadValid Checked)\n as[AfterWF[Extension[AfterFits[AfterStrings[ResultPersistent ResultView]]]]].\n assert(SoundAfter:NamePromotionMemoSound after memo).\n { exact(name_memo_sound_checked hashes st rank (NString parent payload) result after memo\n    (n_promotion_rank hashes st rank WF)Sound Checked). }\n assert(ContextAfter:PNContext hashes after(nPersistentInternRank st rank (NString parent payload))memo(heap final)).\n { constructor;assumption. }\n assert(Flag:scratchFlag(heap final)=scratchFlag(heap state)).\n { destruct SavedFlag as[Restored Saved];rewrite Restored;exact Saved. }\n exists result,after;constructor;assumption.\nQed.\n",
+      "excerpt_sha256": "022daaf78a23cc0cce7757761412cc38e9218b24183f69a4ec214ffa7f5dc0ba",
+      "first_line": 185,
+      "last_line": 228,
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionActualContext.v",
+      "purpose": "string actual success and context derivation",
+      "whole_file_sha256": "0e4f4aeb13161e9219cc1ba0368897985f13632536a1d1d1cefa6a25cf54eae4"
+    },
+    {
+      "excerpt": "Theorem pi_nanon_persistent_memo_success hashes st rank memo p totalFuel state returned final growth :\n NPromotionWFAt hashes st rank ->\n NameStores(nStoreGraph st)(heap state) -> NameStringSlices(heap state) -> PoolOK(heap state) ->\n NamePromotionMemoPhysical(heap state)memo ->\n lookup p \"pi_nanon\"=Some AguaCheckerSourceFn1280 ->\n lookup p \"nanon_find\"=Some(exactNullaryFind 34) ->\n lookup p \"nanon_push\"=Some(exactNullaryPush 33 34(W 34)growth) ->\n lookup p \"intern_nanon\"=Some(exactNullaryIntern \"nanon_find\" \"nanon_push\") ->\n invoke p(exec p totalFuel)\"pi_nanon\"[]state=Ok(returned,final) ->\n exists h ns fuel saved offAfter interAfter,\n PersistentAnonPromotion hashes st rank p totalFuel state returned final\n  h ns fuel saved offAfter interAfter /\\\n MemoFrame namePromotionMemoSchema(heap state)(heap final) /\\\n NamePromotionMemoPhysical(heap final)memo.\n",
+      "excerpt_sha256": "8ef3d7a9466c41f7869503cd979e4b640ed8dc3e17273f7c62c715597d1f1a26",
+      "first_line": 43,
+      "last_line": 56,
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionInternerMemo.v",
+      "purpose": "B1 anonymous actual memo success",
+      "whole_file_sha256": "b4751218a815f912428a969af4f670b8f3ac5ce730833d7db95ac6f67198e570"
+    },
+    {
+      "excerpt": "Theorem pi_nnum_persistent_memo_success hashes st rank memo parent num p totalFuel state returned final :\n NPromotionWFAt hashes st rank -> NStoreNumbersFit st ->\n NLive st parent -> persistent parent=true ->\n NameStores(nStoreGraph st)(heap state) -> NameStringSlices(heap state) -> PoolOK(heap state) ->\n NamePromotionMemoPhysical(heap state)memo ->\n lookup p \"pi_nnum\"=Some AguaCheckerSourceFn1281 ->\n WordBases(constructorSchema CNum)(W 134217728)(W 2281701376) ->\n lookup p \"nnum_find\"=Some exactNumberFind -> lookup p \"nnum_push\"=Some completeNumberPush ->\n lookup p \"intern_nnum\"=Some(exactNumberIntern \"nnum_find\" \"nnum_push\"(W 134217728)(W 2281701376)) ->\n invoke p(exec p totalFuel)\"pi_nnum\"[encode parent;num]state=Ok(returned,final) ->\n exists h ns fuel saved offAfter interAfter,\n PersistentNumberPromotion hashes st rank p totalFuel state parent num returned final\n  h ns fuel saved offAfter interAfter /\\\n MemoFrame namePromotionMemoSchema(heap state)(heap final) /\\\n NamePromotionMemoPhysical(heap final)memo.\n",
+      "excerpt_sha256": "6b02ee9c68c9ac581408e031193c1e4516aafe751a60690ec4c333a38294927a",
+      "first_line": 78,
+      "last_line": 92,
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionInternerMemo.v",
+      "purpose": "B1 number actual memo success",
+      "whole_file_sha256": "b4751218a815f912428a969af4f670b8f3ac5ce730833d7db95ac6f67198e570"
+    },
+    {
+      "excerpt": "Theorem pi_nstr_persistent_memo_success hashes st rank memo parent payload p totalFuel state offset length returned final :\n NPromotionWFAt hashes st rank -> NLive st parent -> persistent parent=true ->\n NameStores(nStoreGraph st)(heap state) -> NameStringSlices(heap state) ->\n PoolOK(heap state) -> StringQuery(heap state)offset length payload ->\n NamePromotionMemoPhysical(heap state)memo ->\n lookup p \"pi_nstr\"=Some AguaCheckerSourceFn1282 ->\n lookup p \"pool_copy0\"=Some AguaCheckerSourceFn1314 ->\n lookup p \"pool_alloc0\"=Some AguaCheckerSourceFn1312 ->\n WordBases(constructorSchema CStr)(W 67108864)(W 2214592512) ->\n lookup p \"lit_hash\"=Some exactLitHash -> lookup p \"limbs_eq\"=Some exactLimbsEq ->\n lookup p \"nstr_match\"=Some(exactNameStringMatch \"limbs_eq\") ->\n lookup p \"nstr_find\"=Some(exactStringFind \"nstr_match\") ->\n lookup p \"nstr_push\"=Some completeStringPush ->\n lookup p \"intern_nstr\"=Some(exactStringIntern \"lit_hash\" \"nstr_find\" \"nstr_push\"(W 67108864)(W 2214592512)) ->\n invoke p(exec p totalFuel)\"pi_nstr\"[encode parent;offset;length]state=Ok(returned,final) ->\n exists h ns fuel ready saved offAfter interAfter,\n PersistentStringPromotion hashes st rank p totalFuel state parent offset length payload\n  returned final h ns fuel ready saved offAfter interAfter /\\\n MemoFrame namePromotionMemoSchema(heap state)(heap final) /\\\n NamePromotionMemoPhysical(heap final)memo.\n",
+      "excerpt_sha256": "eb30fd34835afc61b783a490edf9d8427c5708e2163b6251d22b1d6484c0f685",
+      "first_line": 114,
+      "last_line": 133,
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionInternerMemo.v",
+      "purpose": "B1 string actual memo success",
+      "whole_file_sha256": "b4751218a815f912428a969af4f670b8f3ac5ce730833d7db95ac6f67198e570"
+    },
+    {
+      "excerpt": "Record PersistentAnonPromotion hashes st rank p totalFuel state returned final\n h ns fuel saved offAfter interAfter : Prop := {\n persistent_anon_fuel:totalFuel=Datatypes.S fuel;\n persistent_anon_bracket:PiNAnonBracket p(exec p fuel)\n  (State(heap state)(localsInit[]))saved[encode h]interAfter;\n persistent_anon_off_checked:nStoreInternChecked hashes(nReflag st false)NAnonymous =Some(h,offAfter);\n persistent_anon_off_frame:ConstructorFrame CAnon(reflagMemory(heap state)(W 0))(heap interAfter);\n persistent_anon_restored_store:ns=nReflag offAfter(nScratchOn st);\n persistent_anon_final_memory:heap final=reflagMemory(heap interAfter)saved;\n persistent_anon_values:returned=[encode h];\n persistent_anon_locals:locals final=locals state;\n persistent_anon_checked:nPersistentInternChecked hashes st NAnonymous =Some(h,ns);\n persistent_anon_typed_result:\n  NPromotionWFAt hashes ns(nPersistentInternRank st rank NAnonymous) /\\\n  persistent h=true /\\ nStoreView ns h=Some NAnonymous /\\\n  nStoreDerived ns h=nStoreDerOfView hashes st NAnonymous /\\\n  nScr ns=nScr st /\\ nScratchOn ns=nScratchOn st /\\\n  (forall i out,nStoreView st i=Some out -> nStoreView ns i=Some out) /\\\n  (forall i,NLive st i -> nStoreDerived ns i=nStoreDerived st i);\n persistent_anon_miss: nTableFind(nPers st)NAnonymous=None ->\n  ns=nPersistentAppend hashes st NAnonymous /\\ h=nPersistentFresh st NAnonymous /\\\n  index h=0 /\\ encode h=W 0 /\\ nTableSizeOf(nPers st)NAnonymous=0%nat /\\\n  nTableSizeOf(nPers ns)NAnonymous=1%nat;\n persistent_anon_numbers_fit:NStoreNumbersFit st -> NStoreNumbersFit ns;\n persistent_anon_strings_valid:NStoreStringsValid st -> NStoreStringsValid ns;\n persistent_anon_old_meanings:forall i,NLive st i ->\n  nPersistentInternRank st rank NAnonymous i=rank i /\\ nDenote ns i=nDenote st i;\n persistent_anon_stores:NameStores(nStoreGraph ns)(heap final);\n persistent_anon_slices:NameStringSlices(heap final);\n persistent_anon_pool:PoolOK(heap final);\n persistent_anon_keep:PoolSlKeep(heap state)(heap final);\n persistent_anon_queries:forall offset length payload,StringQuery(heap state)offset length payload ->\n  StringQuery(heap final)offset length payload;\n persistent_anon_saved_flag:scratchFlag(heap final)=saved /\\ saved=scratchFlag(heap state)\n}.\n",
+      "excerpt_sha256": "b0ff1820a69129136a4ac8976fbf5af269570e937fcc5f0e9410555bc2bde4a8",
+      "first_line": 40,
+      "last_line": 74,
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaPersistentAnonPromotion.v",
+      "purpose": "original anonymous success record",
+      "whole_file_sha256": "e2beb93347ef5362b7244068ee635577c812412884f97eebec5be0a780acd8e1"
+    },
+    {
+      "excerpt": "Record PersistentNumberPromotion hashes st rank p totalFuel state parent num returned final\n h ns fuel saved offAfter interAfter : Prop := {\n persistent_number_fuel:totalFuel=Datatypes.S fuel;\n persistent_number_bracket:PiNNumBracket p(exec p fuel)\n  (State(heap state)(localsInit[encode parent;num]))saved[encode h]interAfter;\n persistent_number_off_checked:nStoreInternChecked hashes(nReflag st false)(numberQuery parent num)=Some(h,offAfter);\n persistent_number_off_frame:ConstructorFrame CNum(reflagMemory(heap state)(W 0))(heap interAfter);\n persistent_number_restored_store:ns=nReflag offAfter(nScratchOn st);\n persistent_number_final_memory:heap final=reflagMemory(heap interAfter)saved;\n persistent_number_values:returned=[encode h];\n persistent_number_locals:locals final=locals state;\n persistent_number_checked:nPersistentInternChecked hashes st(numberQuery parent num)=Some(h,ns);\n persistent_number_typed_result:\n  NPromotionWFAt hashes ns(nPersistentInternRank st rank(numberQuery parent num)) /\\\n  persistent h=true /\\ nStoreView ns h=Some(numberQuery parent num) /\\\n  nStoreDerived ns h=nStoreDerOfView hashes st(numberQuery parent num) /\\\n  nScr ns=nScr st /\\ nScratchOn ns=nScratchOn st /\\\n  (forall i out,nStoreView st i=Some out -> nStoreView ns i=Some out) /\\\n  (forall i,NLive st i -> nStoreDerived ns i=nStoreDerived st i);\n persistent_number_numbers_fit:NStoreNumbersFit ns;\n persistent_number_strings_valid:NStoreStringsValid st -> NStoreStringsValid ns;\n persistent_number_old_meanings:forall i,NLive st i ->\n  nPersistentInternRank st rank(numberQuery parent num)i=rank i /\\ nDenote ns i=nDenote st i;\n persistent_number_stores:NameStores(nStoreGraph ns)(heap final);\n persistent_number_slices:NameStringSlices(heap final);\n persistent_number_pool:PoolOK(heap final);\n persistent_number_keep:PoolSlKeep(heap state)(heap final);\n persistent_number_queries:forall offset length payload,StringQuery(heap state)offset length payload ->\n  StringQuery(heap final)offset length payload;\n persistent_number_saved_flag:scratchFlag(heap final)=saved /\\ saved=scratchFlag(heap state)\n}.\n",
+      "excerpt_sha256": "65adfe39c7aeb8535e9432f2ce333577ad94c3e25adf44922c42d1d0ed30855e",
+      "first_line": 42,
+      "last_line": 72,
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaPersistentNumberPromotion.v",
+      "purpose": "original number success record",
+      "whole_file_sha256": "ef938202970c8a28341c1cc9996b932582c6d7e81fb93a37f14a74ceb5ff0470"
+    },
+    {
+      "excerpt": "Record PersistentStringPromotion hashes st rank p totalFuel state parent offset length payload\n returned final h ns fuel ready saved offAfter interAfter:Prop:={\n persistent_string_fuel:totalFuel=Datatypes.S fuel;\n persistent_string_copy:PiNStrCopyReady p(exec p fuel)\n  (State(heap state)(localsInit[encode parent;offset;length]))ready;\n persistent_string_preparation:PiNStrPreparation(nStoreGraph st)(heap state)offset length payload ready;\n persistent_string_arguments:locals ready 0=encode parent /\\ locals ready 2=length;\n persistent_string_bracket:PiNStrBracket p(exec p fuel)ready saved[encode h]interAfter;\n persistent_string_off_checked:nStoreInternChecked hashes(nReflag st false)(NString parent payload)=Some(h,offAfter);\n persistent_string_restored_store:ns=nReflag offAfter(nScratchOn st);\n persistent_string_final_memory:heap final=reflagMemory(heap interAfter)saved;\n persistent_string_values:returned=[encode h];\n persistent_string_locals:locals final=locals state;\n persistent_string_checked:nPersistentInternChecked hashes st(NString parent payload)=Some(h,ns);\n persistent_string_typed_result:\n  NPromotionWFAt hashes ns(nPersistentInternRank st rank(NString parent payload)) /\\\n  persistent h=true /\\ nStoreView ns h=Some(NString parent payload) /\\\n  nStoreDerived ns h=nStoreDerOfView hashes st(NString parent payload) /\\\n  nScr ns=nScr st /\\ nScratchOn ns=nScratchOn st /\\\n  (forall i out,nStoreView st i=Some out->nStoreView ns i=Some out) /\\\n  (forall i,NLive st i->nStoreDerived ns i=nStoreDerived st i);\n persistent_string_stores:NameStores(nStoreGraph ns)(heap final);\n persistent_string_slices:NameStringSlices(heap final);\n persistent_string_pool:PoolOK(heap final);\n persistent_string_keep:PoolSlKeep(heap state)(heap final);\n persistent_string_original_query:StringQuery(heap final)offset length payload;\n persistent_string_low_query:StringQuery(heap final)(locals ready 1)length payload;\n persistent_string_saved_flag:scratchFlag(heap final)=saved /\\ saved=scratchFlag(heap state)\n}.\n",
+      "excerpt_sha256": "97154b74ad1363c79802353d2dbac0d3761c5e9e9f286b70f3678cf9cb982204",
+      "first_line": 39,
+      "last_line": 67,
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaPersistentStringPromotion.v",
+      "purpose": "original string success record",
+      "whole_file_sha256": "6efc3afc35608e8998dcd9fe69773022cb6870fa799284428eaab307e5a3a995"
+    },
+    {
+      "excerpt": "Record NPromotionWFAt (hashes:NameHashPrimitives) (st:NStore)\n (rank:handle NameKind->nat) : Prop := MakeNPromotionWFAt {\n n_promotion_children:forall h v,nStoreView st h=Some v -> forall c,In c(nChildren v) ->\n  NLive st c /\\ (rank c<rank h)%nat /\\ (persistent h=true -> persistent c=true);\n n_promotion_rank_p:forall h,persistent h=true -> NLive st h ->\n  (rank h<nTableCount(nPers st))%nat;\n n_promotion_rank_s:forall h,persistent h=false -> NLive st h ->\n  (rank h<nNodeCount st)%nat;\n n_promotion_cons_p:forall v h,nTableFind(nPers st)v=Some h <->\n  (nStoreView st h=Some v /\\ persistent h=true);\n n_promotion_cons_s:forall v h,nTableFind(nScr st)v=Some h <->\n  (nStoreView st h=Some v /\\ persistent h=false);\n n_promotion_der_exact:forall h v,nStoreView st h=Some v ->\n  nStoreDerived st h=nStoreDerOfView hashes st v;\n n_promotion_sized_p:NTablesSized(nPers st);\n n_promotion_sized_s:NTablesSized(nScr st);\n n_promotion_cap_p:forall v,Z.of_nat(nTableSizeOf(nPers st)v)<=nameIndexCap;\n n_promotion_cap_s:forall v,Z.of_nat(nTableSizeOf(nScr st)v)<=nameIndexCap;\n n_promotion_scratch_off:nScratchOn st=false -> nScr st=nTablesEmpty\n}.\n",
+      "excerpt_sha256": "dd9ad58e70535345699b22e4d0a51365b1b85d580f3e0d68c6f23476599fe066",
+      "first_line": 23,
+      "last_line": 42,
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNamePromotionWF.v",
+      "purpose": "original eleven-clause WF",
+      "whole_file_sha256": "2a537c2eb3928c55802e138a901199d1a4c2a3a5b6dcda9481d17bd14664b398"
+    },
+    {
+      "excerpt": "Theorem n_promotion_rank hashes st rank :\n NPromotionWFAt hashes st rank -> NRankAt st rank.\nProof.\n intro WF;constructor.\n - exact(n_promotion_children hashes st rank WF).\n - exact(n_promotion_rank_p hashes st rank WF).\n - exact(n_promotion_rank_s hashes st rank WF).\n - exact(n_promotion_scratch_off hashes st rank WF).\nQed.\n",
+      "excerpt_sha256": "58876684523bf05ea8861a7cb22cdadafcc15e62b2b06481e57c855b3b4776c6",
+      "first_line": 84,
+      "last_line": 92,
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNamePromotionWF.v",
+      "purpose": "rank from original WF",
+      "whole_file_sha256": "2a537c2eb3928c55802e138a901199d1a4c2a3a5b6dcda9481d17bd14664b398"
+    },
+    {
+      "excerpt": "Record NPromotionExtension (before:NStore)(beforeRank:handle NameKind->nat)\n (after:NStore)(afterRank:handle NameKind->nat) : Prop := {\n n_promotion_ext_view:forall h view,nStoreView before h=Some view -> nStoreView after h=Some view;\n n_promotion_ext_derived:forall h,NLive before h -> nStoreDerived after h=nStoreDerived before h;\n n_promotion_ext_scratch:nScr after=nScr before;\n n_promotion_ext_flag:nScratchOn after=nScratchOn before;\n n_promotion_ext_rank:forall h,NLive before h -> afterRank h=beforeRank h;\n n_promotion_ext_aux:forall fuel h,NLive before h -> nDenoteAux after fuel h=nDenoteAux before fuel h;\n n_promotion_ext_denote:forall h,NLive before h -> nDenote after h=nDenote before h\n}.\n",
+      "excerpt_sha256": "625313fb0ac26a382c2c12c14f69fc8d2088d210c59ec350902245c846c0ca46",
+      "first_line": 22,
+      "last_line": 31,
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNamePromotionExtension.v",
+      "purpose": "typed semantic extension fields",
+      "whole_file_sha256": "6a72bde5118d500116f6f5391b5ddf8844e6927ed2e75eee5f22f220553a8f72"
+    },
+    {
+      "excerpt": "Theorem n_promotion_checked_extension hashes st rank view result after :\n NPromotionWFAt hashes st rank -> NViewOK st view -> NViewPersistent view ->\n nPersistentInternChecked hashes st view=Some(result,after) ->\n NPromotionWFAt hashes after(nPersistentInternRank st rank view) /\\\n NPromotionExtension st rank after(nPersistentInternRank st rank view) /\\\n persistent result=true /\\ nStoreView after result=Some view.\nProof.\n intros WF Valid Persistent Checked.\n destruct(n_persistent_checked_spec hashes st rank view result after WF Valid Persistent Checked)\n  as[AfterWF[ResultPersistent[ResultView[Derived[Scratch[Flag[Views OldDerived]]]]]]].\n split;[exact AfterWF|split;[|split;assumption]].\n constructor.\n - exact Views.\n - exact OldDerived.\n - exact Scratch.\n - exact Flag.\n - intros h Live;exact(n_persistent_checked_rank_old hashes st rank view result after h Checked Live).\n - exact(n_persistent_checked_denote_aux_old hashes st rank view result after\n    (n_promotion_rank hashes st rank WF)Checked).\n - exact(n_persistent_checked_denote_old hashes st rank view result after\n    (n_promotion_rank hashes st rank WF)Checked).\nQed.\n\nTheorem n_promotion_checked_state hashes st rank view result after :\n NPromotionWFAt hashes st rank -> NStoreNumbersFit st -> NStoreStringsValid st ->\n NViewOK st view -> NViewPersistent view -> NViewNumbersFit view -> NViewStringsValid view ->\n nPersistentInternChecked hashes st view=Some(result,after) ->\n NPromotionWFAt hashes after(nPersistentInternRank st rank view) /\\\n NPromotionExtension st rank after(nPersistentInternRank st rank view) /\\\n NStoreNumbersFit after /\\ NStoreStringsValid after /\\\n persistent result=true /\\ nStoreView after result=Some view.\nProof.\n intros WF Fits Strings Valid Persistent ViewFits ViewStrings Checked.\n destruct(n_promotion_checked_extension hashes st rank view result after WF Valid Persistent Checked)\n  as[AfterWF[Extension[ResultPersistent ResultView]]].\n destruct(n_persistent_checked_overlays hashes st view result after Fits Strings\n  (fun _=>conj ViewFits ViewStrings)Checked)as[AfterFits AfterStrings].\n split;[exact AfterWF|split;[exact Extension|split;[exact AfterFits|]]].\n split;[exact AfterStrings|split;assumption].\nQed.\n\n",
+      "excerpt_sha256": "332d658a8ffa0e844818cdf7079be3b9b6efda903f725129a7d6bd9682377830",
+      "first_line": 70,
+      "last_line": 110,
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNamePromotionExtension.v",
+      "purpose": "extension and overlays from checked operation",
+      "whole_file_sha256": "6a72bde5118d500116f6f5391b5ddf8844e6927ed2e75eee5f22f220553a8f72"
+    },
+    {
+      "excerpt": "Theorem n_promotion_anon_view_ok st :\n NViewOK st NAnonymous /\\ NViewPersistent NAnonymous.\nProof.\n split;intros child Child;cbn[nChildren]in Child;contradiction.\nQed.\n\nTheorem n_promotion_string_view_ok st parent payload :\n NLive st parent -> persistent parent=true ->\n NViewOK st(NString parent payload) /\\ NViewPersistent(NString parent payload).\nProof.\n intros Live Persistent;split.\n - intros child Child;cbn[nChildren]in Child.\n   destruct Child as[Same|Impossible];[subst child;exact Live|contradiction].\n - intros child Child;cbn[nChildren]in Child.\n   destruct Child as[Same|Impossible];[subst child;exact Persistent|contradiction].\nQed.\n\nTheorem n_promotion_number_view_ok st parent number :\n NLive st parent -> persistent parent=true ->\n NViewOK st(NNumber parent number) /\\ NViewPersistent(NNumber parent number).\nProof.\n intros Live Persistent;split.\n - intros child Child;cbn[nChildren]in Child.\n   destruct Child as[Same|Impossible];[subst child;exact Live|contradiction].\n - intros child Child;cbn[nChildren]in Child.\n   destruct Child as[Same|Impossible];[subst child;exact Persistent|contradiction].\nQed.\n",
+      "excerpt_sha256": "c0edc0523d4fb29a5b182801b0648b7329fd0d39b27c9ed8ee8f1f255fd6d907",
+      "first_line": 18,
+      "last_line": 44,
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNamePromotionMeaning.v",
+      "purpose": "three valid persistent query views",
+      "whole_file_sha256": "9431576e6972655e26085cf21df19dbd055cd0768ddc382d7e2f650932827aac"
+    },
+    {
+      "excerpt": "Theorem word_number_fits num : NameNumberFits(Z.to_nat(U num)).\nProof.\n unfold NameNumberFits;rewrite Z2Nat.id by(exact(proj1(U_range num))).\n exact(proj2(U_range num)).\nQed.\nTheorem word_number_encode num : W(Z.of_nat(Z.to_nat(U num)))=num.\nProof. rewrite Z2Nat.id by(exact(proj1(U_range num)));apply W_U. Qed.\n",
+      "excerpt_sha256": "5b267acfd32773f3ec7b86d62556ee685c427561ee983b215db1f3ff79d16947",
+      "first_line": 39,
+      "last_line": 45,
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNameNumberKeys.v",
+      "purpose": "unsigned machine-word number fits",
+      "whole_file_sha256": "65279dae7c78d73f06e844cdafb900016fb553ebafe2a099d49da11bf8c99f10"
+    },
+    {
+      "excerpt": "Definition numberQuery parent num := NNumber parent(Z.to_nat(U num)).\n",
+      "excerpt_sha256": "39fec5f211ecbca38cb2cefdcbc44ea0705aa8d29f148fc3e03068e447556575",
+      "first_line": 26,
+      "last_line": 26,
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLTypedNameNumberInternModel.v",
+      "purpose": "exact number query",
+      "whole_file_sha256": "b97dc93d3fedb7af809beb647cd78bc24ab8b0b16fdef2a4602e7606d6d22d41"
+    },
+    {
+      "excerpt": "Definition StringQuery m offset length payload : Prop :=\n PoolSliceLive m offset length /\\ StringStorage.Valid payload /\\\n poolWords m offset length=nameStringWords payload.\n",
+      "excerpt_sha256": "3f6ab38108402bb0d8c3120188d8997b4c41eca9673815d665847c8e39bc4b6a",
+      "first_line": 33,
+      "last_line": 35,
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLTypedNameStringQuery.v",
+      "purpose": "live valid exact string query",
+      "whole_file_sha256": "88fc6bb3ce15784228c6722fa241f04e46ad6145c45414a86ec6e5e3e163740f"
+    },
+    {
+      "excerpt": "Definition NamePromotionMemoPhysical m memo :=\n MemoRelation(handle NameKind)(handle NameKind)namePromotionMemoSchema\n  namePromotionMemoCodec NamePromotionMemoValue m memo.\n",
+      "excerpt_sha256": "44ca40c4872727f5d4275fc5a7cc538a213505eab67743efbaa8210a59fe1423",
+      "first_line": 16,
+      "last_line": 18,
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionMemoPhysical.v",
+      "purpose": "physical typed memo relation",
+      "whole_file_sha256": "86da89803ec0e0666affc172f09bc456eed4d4f678486b78490f6d39f69c82eb"
+    },
+    {
+      "excerpt": "Definition NamePromotionMemoEntry st key result : Prop :=\n NLive st key /\\ NLive st result /\\ persistent result=true /\\ nDenote st result=nDenote st key.\nDefinition NamePromotionMemoSound st (memo:NamePromotionMemo) : Prop :=\n forall key result,memo key=Some result -> NamePromotionMemoEntry st key result.\n",
+      "excerpt_sha256": "9054f12613677db093a190f2149814f027da76778761c1742994fa7638a656cb",
+      "first_line": 19,
+      "last_line": 22,
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionMemoSound.v",
+      "purpose": "separate semantic memo relation",
+      "whole_file_sha256": "6250a7102eb77a4444d4ae9a0808dbf3a486152621381b2489046e10e896c7d8"
+    },
+    {
+      "excerpt": "Theorem name_memo_sound_checked hashes st rank view returned after memo :\n NRankAt st rank -> NamePromotionMemoSound st memo ->\n nPersistentInternChecked hashes st view=Some(returned,after) ->\n NamePromotionMemoSound after memo.\nProof.\n intros Ranked Sound Checked;unfold nPersistentInternChecked in Checked.\n destruct(nTableFind(nPers st)view)as[found|]eqn:Find.\n - injection Checked as Handle Store;subst after;exact Sound.\n - destruct(Z.of_nat(nTableSizeOf(nPers st)view)<?nameIndexCap);[|discriminate].\n   injection Checked as Handle Store;subst after.\n   exact(name_memo_sound_append hashes st rank view memo Ranked Sound).\n",
+      "excerpt_sha256": "838dfff3d73a3d143ffe1ae153da8f523500cfb7b5a81aa509acb83d9ae0e79d",
+      "first_line": 59,
+      "last_line": 69,
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionMemoSound.v",
+      "purpose": "semantic memo soundness under checked extension",
+      "whole_file_sha256": "6250a7102eb77a4444d4ae9a0808dbf3a486152621381b2489046e10e896c7d8"
+    },
+    {
+      "excerpt": "Record PoolSlKeep (m final:mem) : Prop := {\n slkeep_top:poolTop final=poolTop m;\n slkeep_above:forall x,U(poolTop m)<=Z.of_nat x -> Z.of_nat x<2199023255552 ->\n   (Z.of_nat x<1099511627776 <-> U(poolTop m)<1099511627776) ->\n   poolVirtualAt final x=poolVirtualAt m x;\n slkeep_live:forall o l,PoolSliceLive m o l -> PoolSliceLive final o l /\\\n   forall k,(k<Z.to_nat(U l))%nat ->\n",
+      "excerpt_sha256": "e5065551b7961754ae07aae3d6fdb3bec101fa9657d905ca3da6e51f91f5b7fb",
+      "first_line": 45,
+      "last_line": 51,
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaPoolGrow0.v",
+      "purpose": "pool slice preservation record",
+      "whole_file_sha256": "5ba711544a5e4da5c59760870136e604326c7b51044e446c074d616b246aae75"
+    }
+  ],
+  "full_port_complete": false,
+  "proof_acceptance": false,
+  "schema": "name_promotion_actual_context_f8b4_independent_source_anchors_v1"
+}

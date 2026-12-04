@@ -1,0 +1,14 @@
+{
+  "schema": "pure_fixture_attempt_v1",
+  "result": {
+    "chunk_id": "da2896",
+    "wall_time_seconds": 0.000045343,
+    "exit_code": 1,
+    "original_token_count": 405,
+    "output": "Traceback (most recent call last):\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/test-prefix1713-preparation-outer-v3-flow-guard.py\", line 171, in <module>\n    good('external-guard-exact-buffer-only',guard_case)\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/test-prefix1713-preparation-outer-v3-flow-guard.py\", line 26, in good\n    def good(label,fn):fn();cases.append({'case':label,'accepted':True})\n                       ^^^^\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/test-prefix1713-preparation-outer-v3-flow-guard.py\", line 164, in guard_case\n    try:exec(compile(ast.Module(body=guard_nodes,type_ignores=[]),'<fake-external-guard>','exec'),local)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<fake-external-guard>\", line 39, in <module>\n  File \"<fake-external-guard>\", line 19, in bind\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/test-prefix1713-preparation-outer-v3-flow-guard.py\", line 127, in __init__\n    def __init__(self,value):self.value=str(value);self.real=Path(value)\n                                                             ^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1162, in __init__\n    super().__init__(*args)\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 373, in __init__\n    raise TypeError(\nTypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'FakePath'\n"
+  },
+  "diagnosis": "FakePath constructor did not accept an already fictional FakePath; no actual launcher imported or invoked",
+  "actual_job_launched": false,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}
