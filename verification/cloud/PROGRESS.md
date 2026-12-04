@@ -62,8 +62,16 @@ progress is not claimed restored by that mapping.
 - The next five HOL install/checker units passed all 40 exact exports, followed
   by the next 32 frontend units and their 440 exact exports. Both actual runs
   passed independent source/receipt/state audits. The fresh mathematical prefix
-  now has 54 units, three standard axioms, 1,050 definitions and 34 rewrites.
+  reached 54 units, three standard axioms, 1,050 definitions and 34 rewrites.
   This does not recreate the historical 446-entry registry or accept stage2.
+- The following 64 HOL units passed all 419 exact closed exports and independent
+  receipt/state review. The fresh mathematical prefix now contains 118 units,
+  three standard axioms, 1,222 definitions and 34 rewrites. The measured new
+  definition delta was 172. All 70 commands passed; the runtime took 191 seconds
+  with sampled group RSS below 195 MiB. The full 626-file build/evidence archive
+  and its readback manifest are `evidence/hol-base64-v1-actual*`; independent
+  review is in `evidence/hol-base64-v1-review/`. Historical registry identity,
+  stage2, correspondence acceptance and full-port completion remain open.
 
 ## Prepared work, not yet accepted
 
@@ -81,28 +89,33 @@ identity, log, and command evidence are preserved in
 Do not resume it with an edited source or overwrite its original plan.
 A tactic-only repair is prepared at source SHA256
 `474f628bb1ce52b8516d00ce180870f6f5ab426a4c2ed649797dddaf16d6e20a`, with the
-new complete plan/pins in `push-writer-repair-linux-*-v2.json`. It remains
-uncompiled. The 583 completed modules formed a closed dependency set and have
+new complete plan/pins in `push-writer-repair-linux-*-v2.json`. It has not yet
+completed compilation. The 583 completed modules formed a closed dependency set and have
 now passed a separate recursive kernel audit and independent actual review.
 That certificate is `/workspace/.proof-native/linux-push-writer-partial583-v1/partial-result.json`,
 SHA256 `66f46c735d8d13b1565851f8d26a5ce6fa25e976f2dcf450d5b5e37cc2102ec3`.
 All four unsafe categories were empty. Every original pending target is excluded.
 See `evidence/partial583-independent-v1/actual-review-v1.json`.
 The reviewed `rocq_extend.py` accepts complete fresh origins only. A separately
-named `rocq_extend_partial.py` is being prepared and must pass source review
-before using this partial certificate to compile the remaining 296 modules
-and recursively audit all seven repaired push/writer targets.
-It uses `push-writer-linux-dependencies-v2.json`, the exact prefix above, and
-`/workspace/.proof-native/linux-generated`. The target caps remain 45 seconds
-and 384 MiB. No pending target has yet gained Cloud kernel acceptance. Full
+named `rocq_extend_partial.py` passed independent source review and used this
+partial certificate in fresh build `/workspace/.proof-native/linux-push-writer-repair-v2`.
+Both dependency checks passed and all 583 certified objects were reused. Its
+first new compile stopped at the 384 MiB process cap, with sampled group RSS
+394.63 MiB after 1.882 seconds, an empty compiler log and ample container
+headroom. No new compilation passed and no final kernel ran. Preserve this
+whole stopped attempt in `evidence/push-writer-repair-v2-resource-stop-v1/`.
+The separate `rocq_extend_partial_v2.py` is under independent review for one
+exact-source exception: the repaired CoreGrowth hash above receives 512 MiB,
+still 45 seconds. The other six pending targets retain 384 MiB/45 seconds;
+ordinary compiles and the kernel retain 4 GiB and the reserve remains 7 GiB.
+No proof source or statement changed for this resource stop. The complete
+`push-writer-repair-linux-dependencies-v2.json` and corresponding source pins
+must be used in a fresh destination after source review.
+No pending target has yet gained Cloud kernel acceptance. Full
 intern, callers, promotion, and their composition remain open.
 
-The next HOL cohort is 64 modules and 419 exact exports, with an independently
-reviewed 480-second replay limit based on measured prefix runtimes. Its actual
-first run is active at `/workspace/.proof-native/hol-linux-base64-v1`, with
-evidence at `/workspace/.proof-native/hol-linux-base64-evidence-v1` and outer log
-`/workspace/.proof-native/cloud-bootstrap/hol-base64-v1.log`. Inspect its actual
-result before scheduling another proof job.
+The next HOL cohort in the historical sequence is relational11, with 22 exact
+exports. Its Linux recipe is being prepared; no actual replay has run.
 The 342 project units, support namespace recipes, 2,371-export
 catalog, prospective stage2 registry, and stage3 plan are source metadata only.
 
