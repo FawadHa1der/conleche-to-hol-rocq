@@ -43,8 +43,8 @@ Proof.
     end)=Ok(signal,t))in Run.
  destruct(step p(exec p fuel)copy0Loop ready)as[[loopSignal after]|error]eqn:Loop;
  cbn[bind]in Run;[|discriminate].
- change(exec p(S fuel)copy0Loop ready=Ok(loopSignal,after))in Loop.
- destruct(copy0_loop_success p(S fuel)ready loopSignal after Loop)
+ change(exec p(Datatypes.S fuel)copy0Loop ready=Ok(loopSignal,after))in Loop.
+ destruct(copy0_loop_success p(Datatypes.S fuel)ready loopSignal after Loop)
    as[Signal[LoopMemory Frame]];subst loopSignal.
  injection Run as Signal State;subst signal t.
  split.
@@ -70,7 +70,7 @@ Proof.
  intros Copy Alloc Run;rewrite <-pool_copy0_literal in Copy;rewrite <-pool_alloc0_literal in Alloc.
  destruct fuel as[|fuel];[unfold invoke in Run;rewrite Copy in Run;discriminate|].
  unfold invoke in Run;rewrite Copy in Run;cbn[exactPoolCopy0 body]in Run.
- destruct(exec p(S fuel)poolCopy0Body(State(heap s)(localsInit[offset;length])))
+ destruct(exec p(Datatypes.S fuel)poolCopy0Body(State(heap s)(localsInit[offset;length])))
    as[[signal after]|error]eqn:Body;cbn[bind]in Run;[|discriminate].
  change(step p(exec p fuel)poolCopy0Body(State(heap s)(localsInit[offset;length]))
    =Ok(signal,after))in Body.

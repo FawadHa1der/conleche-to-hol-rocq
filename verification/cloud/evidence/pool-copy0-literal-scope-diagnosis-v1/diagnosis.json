@@ -1,0 +1,174 @@
+{
+  "created_utc": "2026-12-04T06:18:54.484571+00:00",
+  "scope": "Repository-source diagnosis and proposed patch only; no live-build/output reads, no compiler/kernel job, no lock manipulation, no source mutation or frozen-plan mutation.",
+  "full_port_complete": false,
+  "proof_acceptance": false,
+  "failure_report": {
+    "provenance": "Parent agent message; not independently read from live output",
+    "module": "AguaLArenaPoolCopy0Loop",
+    "line": 23,
+    "reported_error": "[2] has type list Z where list nat expected",
+    "batch": "628 Pool/reflag",
+    "successful_compilations_or_reuses_reported": 618,
+    "reused_reported": 577,
+    "newly_compiled_reported": 41,
+    "final_kernel_audit": "not run"
+  },
+  "diagnosis": "Z_scope makes the polymorphic list literal [2] select a Z element, but AguaL.Call requires list nat. Explicit 2%nat resolves the register index. Separately, imported X64Words.S is word -> Z, so the six unqualified natural-successor occurrences are avoidable namespace hazards; all six are proposed for explicit Datatypes.S qualification without claiming they have already failed compilation.",
+  "type_evidence": [
+    {
+      "file": "rocq/AguaL.v",
+      "line": 38,
+      "declaration": "Call : list nat -> string -> list expr -> stmt"
+    },
+    {
+      "file": "rocq/X64Words.v",
+      "line": 74,
+      "declaration": "Definition S (x : word) : Z"
+    },
+    {
+      "file": "rocq/AguaL.v",
+      "line": 184,
+      "declaration": "exec uses Datatypes.S in its fuel match"
+    },
+    {
+      "file": "rocq/AguaLArenaNameStringPromotionBracket.v",
+      "line": 23,
+      "declaration": "Call[1%nat] already qualifies its natural register destination"
+    }
+  ],
+  "proposed_edits": [
+    {
+      "module": "AguaLArenaPoolCopy0Loop",
+      "line": 23,
+      "before": "Seq(Call[2]\"pool_alloc0\"[Var 1])",
+      "after": "Seq(Call[2%nat]\"pool_alloc0\"[Var 1])",
+      "kind": "definition term: explicit natural Call destination",
+      "compiler_status": "unattempted proposed repair"
+    },
+    {
+      "module": "AguaLArenaPoolCopy0Loop",
+      "line": 34,
+      "before": " | S count=>copy0Words",
+      "after": " | Datatypes.S count=>copy0Words",
+      "kind": "definition pattern: explicit natural successor constructor",
+      "compiler_status": "unattempted proposed repair"
+    },
+    {
+      "module": "AguaLArenaPoolCopy0Loop",
+      "line": 65,
+      "before": "=S(Z.to_nat(U length-U(add j(W 1)))))",
+      "after": "=Datatypes.S(Z.to_nat(U length-U(add j(W 1)))))",
+      "kind": "proof-local assertion: explicit natural successor",
+      "compiler_status": "unattempted proposed repair"
+    },
+    {
+      "module": "AguaLArenaPoolCopy0Memory",
+      "line": 55,
+      "before": "Copy0Room(S count)m q j",
+      "after": "Copy0Room(Datatypes.S count)m q j",
+      "kind": "theorem statement: explicit natural successor",
+      "compiler_status": "unattempted proposed repair"
+    },
+    {
+      "module": "AguaLArenaPoolCopy0",
+      "line": 46,
+      "before": "exec p(S fuel)copy0Loop",
+      "after": "exec p(Datatypes.S fuel)copy0Loop",
+      "kind": "proof term: explicit fuel successor",
+      "compiler_status": "unattempted proposed repair"
+    },
+    {
+      "module": "AguaLArenaPoolCopy0",
+      "line": 47,
+      "before": "copy0_loop_success p(S fuel)ready",
+      "after": "copy0_loop_success p(Datatypes.S fuel)ready",
+      "kind": "proof term: explicit fuel successor",
+      "compiler_status": "unattempted proposed repair"
+    },
+    {
+      "module": "AguaLArenaPoolCopy0",
+      "line": 73,
+      "before": "exec p(S fuel)poolCopy0Body",
+      "after": "exec p(Datatypes.S fuel)poolCopy0Body",
+      "kind": "proof term: explicit fuel successor",
+      "compiler_status": "unattempted proposed repair"
+    }
+  ],
+  "nonproof_text_changed": true,
+  "nonproof_changes": [
+    "poolCopy0Body destination numeral annotation",
+    "copy0Words successor pattern qualification",
+    "copy0_step_room theorem premise successor qualification"
+  ],
+  "logical_scope": "Intended destination remains natural register 2; intended successor remains the nat constructor. No hypotheses, conclusions, execution predicates, bounds, graph conditions, or theorem counts are weakened. The original failed declaration has no accepted elaboration here, so neither textual identity nor kernel-established definitional equality is claimed.",
+  "additional_same_class_sites": "No other unannotated bare-numeral nat list found in the scanned source cohort. PromotionBracket Call/setLocs lists already use %nat. Word/expression return or argument lists contain typed constructors/variables; direct Var/Assign/FunDecl/tiered numeric arguments have concrete nat domains, so no blanket scope edit is proposed.",
+  "scanned_sources": {
+    "rocq/AguaLArenaPoolGrow0.v": {
+      "sha256": "5ba711544a5e4da5c59760870136e604326c7b51044e446c074d616b246aae75",
+      "lines": 250
+    },
+    "rocq/AguaLArenaPoolAlloc0.v": {
+      "sha256": "16eca8f2566c7702453ce4531684f68e34dfec2a1878d066015f5875508d1be2",
+      "lines": 219
+    },
+    "rocq/AguaLArenaPoolCopy0Loop.v": {
+      "sha256": "ea711a581a09d26c3ba49ef664ce2c6f82e3db5bc243d7ca4b962368bcf3d5e4",
+      "lines": 145
+    },
+    "rocq/AguaLArenaPoolCopy0Memory.v": {
+      "sha256": "6c812659bbf94bc0734de67301c38d841e28aefd0adb505284b5fc2605991a36",
+      "lines": 183
+    },
+    "rocq/AguaLArenaPoolCopy0.v": {
+      "sha256": "630aa38711dbace9bb222db304a7290e04a48f44023152c546145787c5c2ace3",
+      "lines": 86
+    },
+    "rocq/AguaLArenaPoolCopy0Facts.v": {
+      "sha256": "269705911895d5c9930bf0b9af1a944c8bd8b00ef2683eddd3978eb0d3fcc980",
+      "lines": 166
+    },
+    "rocq/AguaLArenaNameLiveSliceFrame.v": {
+      "sha256": "bccf4d56c8ac60dd1d999ee49ec982baf29b27998cc66a7008d47a109c21dc94",
+      "lines": 279
+    },
+    "rocq/AguaLArenaPoolCopy0StringQuery.v": {
+      "sha256": "414969e1f3ad75be802fa4832d29cdc9c4ac481931479dc0e6a9e586688d4a99",
+      "lines": 94
+    },
+    "rocq/AguaLArenaStoreReflag.v": {
+      "sha256": "8dea6af5c2b4a9ed205fb86b695b0df6e9fffc7c78a1c3fece64118d88798561",
+      "lines": 229
+    },
+    "rocq/AguaLArenaNameReflag.v": {
+      "sha256": "ad51b4c87a78c9b3972d475612da67df63e069a7d95b7ab34dc3bfa79cb9c781",
+      "lines": 214
+    },
+    "rocq/AguaLArenaNameStringPromotionBracket.v": {
+      "sha256": "3e0651fecbcf6d86bb04452e452651bc8bb9b47a400382a82670fb1288810304",
+      "lines": 180
+    },
+    "rocq/AguaLArenaNameStringPromotionPreparation.v": {
+      "sha256": "a7debe5c5dd6c16bbbd344cb089bb72ce6bd52c17e6045a00dec6a70964f0f4e",
+      "lines": 140
+    },
+    "rocq/AguaL.v": {
+      "sha256": "80bf5a235dfc8ea1c4373488aaea995595132286814bfb2a4bc04478ec1f47a4",
+      "lines": 205
+    },
+    "rocq/X64Words.v": {
+      "sha256": "afb35a6e27a05570bcd72e4645f0e38c359c3bdc0d0db339d2a0ced74758c12d",
+      "lines": 135
+    }
+  },
+  "patch_sha256": "01f08739fa710ac7f5493fcfe1678f507c971e16f46e4f590ab096db82165d92",
+  "unperformed": [
+    "compilation",
+    "kernel checking",
+    "accepted boundary update",
+    "source edits",
+    "full generation archival",
+    "candidate plan creation"
+  ],
+  "next_gate": "Root completes and verifies whole failed-generation archive, then explicitly authorizes source mutation. Review the nonproof annotation/qualification changes, build a new pinned generation, compile and independently recursively kernel-check before any accepted count change."
+}

@@ -20,7 +20,7 @@ Definition copy0Body :=
  (Assign 3(Binary BAdd(Var 3)(Const(W 1)))).
 Definition copy0Loop := While(Compare Ult(Var 3)(Var 1))copy0Body.
 Definition poolCopy0Body :=
- Seq(Call[2]"pool_alloc0"[Var 1])(Seq copy0Loop(Return[Var 2])).
+ Seq(Call[2%nat]"pool_alloc0"[Var 1])(Seq copy0Loop(Return[Var 2])).
 Definition exactPoolCopy0 := FunDecl 2 4 poolCopy0Body.
 Theorem pool_copy0_literal : exactPoolCopy0=AguaCheckerSourceFn1314.
 Proof. reflexivity. Qed.
@@ -31,7 +31,7 @@ Definition copy0Cell m q o j :=
  set64 m(tier0 0)(add q j)(poolRead m(add o j)).
 Fixpoint copy0Words count m q o j := match count with
  | O=>m
- | S count=>copy0Words count(copy0Cell m q o j)q o(add j(W 1))
+ | Datatypes.S count=>copy0Words count(copy0Cell m q o j)q o(add j(W 1))
  end.
 Definition cp0W m q o length j :=
  copy0Words(Z.to_nat(U length-U j))m q o j.
@@ -62,7 +62,7 @@ Lemma cp0W_step m q o length j : U j<U length ->
  cp0W(copy0Cell m q o j)q o length(add j(W 1)).
 Proof.
  intro Inside;unfold cp0W.
- assert(Count:Z.to_nat(U length-U j)=S(Z.to_nat(U length-U(add j(W 1))))).
+ assert(Count:Z.to_nat(U length-U j)=Datatypes.S(Z.to_nat(U length-U(add j(W 1))))).
  { rewrite(copy0_increment length j Inside).
    rewrite <-Z2Nat.inj_succ by lia;f_equal;lia. }
  rewrite Count;reflexivity.

@@ -52,7 +52,7 @@ Proof.
  apply read_word_set64_other;discriminate.
 Qed.
 
-Lemma copy0_step_room count m q o j : Copy0Room(S count)m q j ->
+Lemma copy0_step_room count m q o j : Copy0Room(Datatypes.S count)m q j ->
  U(add q j)=U q+U j /\ U(add j(W 1))=U j+1 /\
  bound(add q j)(words m(tier0 0))=true /\
  Copy0Room count(copy0Cell m q o j)q(add j(W 1)).

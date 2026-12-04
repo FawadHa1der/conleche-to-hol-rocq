@@ -1,0 +1,394 @@
+{
+  "authorized_patch_sha256": "01f08739fa710ac7f5493fcfe1678f507c971e16f46e4f590ab096db82165d92",
+  "changed_modules": [
+    "AguaLArenaPoolCopy0Loop",
+    "AguaLArenaPoolCopy0Memory",
+    "AguaLArenaPoolCopy0"
+  ],
+  "declaration_classification": [
+    {
+      "after": {
+        "declaration": "Definition poolCopy0Body :=\n Seq(Call[2%nat]\"pool_alloc0\"[Var 1])(Seq copy0Loop(Return[Var 2])).",
+        "proof": null
+      },
+      "before": {
+        "declaration": "Definition poolCopy0Body :=\n Seq(Call[2]\"pool_alloc0\"[Var 1])(Seq copy0Loop(Return[Var 2])).",
+        "proof": null
+      },
+      "changed_part": "declaration",
+      "edit_count": 1,
+      "kind": "Definition",
+      "module": "AguaLArenaPoolCopy0Loop",
+      "name": "poolCopy0Body"
+    },
+    {
+      "after": {
+        "declaration": "Fixpoint copy0Words count m q o j := match count with\n | O=>m\n | Datatypes.S count=>copy0Words count(copy0Cell m q o j)q o(add j(W 1))\n end.",
+        "proof": null
+      },
+      "before": {
+        "declaration": "Fixpoint copy0Words count m q o j := match count with\n | O=>m\n | S count=>copy0Words count(copy0Cell m q o j)q o(add j(W 1))\n end.",
+        "proof": null
+      },
+      "changed_part": "declaration",
+      "edit_count": 1,
+      "kind": "Fixpoint",
+      "module": "AguaLArenaPoolCopy0Loop",
+      "name": "copy0Words"
+    },
+    {
+      "after": {
+        "declaration": "Lemma cp0W_step m q o length j : U j<U length ->\n cp0W m q o length j=\n cp0W(copy0Cell m q o j)q o length(add j(W 1)).",
+        "proof": "Proof.\n intro Inside;unfold cp0W.\n assert(Count:Z.to_nat(U length-U j)=Datatypes.S(Z.to_nat(U length-U(add j(W 1))))).\n { rewrite(copy0_increment length j Inside).\n   rewrite <-Z2Nat.inj_succ by lia;f_equal;lia. }\n rewrite Count;reflexivity.\nQed."
+      },
+      "before": {
+        "declaration": "Lemma cp0W_step m q o length j : U j<U length ->\n cp0W m q o length j=\n cp0W(copy0Cell m q o j)q o length(add j(W 1)).",
+        "proof": "Proof.\n intro Inside;unfold cp0W.\n assert(Count:Z.to_nat(U length-U j)=S(Z.to_nat(U length-U(add j(W 1))))).\n { rewrite(copy0_increment length j Inside).\n   rewrite <-Z2Nat.inj_succ by lia;f_equal;lia. }\n rewrite Count;reflexivity.\nQed."
+      },
+      "changed_part": "proof",
+      "edit_count": 1,
+      "kind": "Lemma",
+      "module": "AguaLArenaPoolCopy0Loop",
+      "name": "cp0W_step"
+    },
+    {
+      "after": {
+        "declaration": "Lemma copy0_step_room count m q o j : Copy0Room(Datatypes.S count)m q j ->\n U(add q j)=U q+U j /\\ U(add j(W 1))=U j+1 /\\\n bound(add q j)(words m(tier0 0))=true /\\\n Copy0Room count(copy0Cell m q o j)q(add j(W 1)).",
+        "proof": "Proof.\n intros[Room Small];rewrite Nat2Z.inj_succ in Room.\n pose proof(U_range q)as Q;pose proof(U_range j)as J.\n assert(Address:U(add q j)=U q+U j).\n { rewrite add_unsigned;apply Z.mod_small;unfold wordModulus;lia. }\n assert(Next:U(add j(W 1))=U j+1).\n { rewrite add_unsigned,one_unsigned;apply Z.mod_small;unfold wordModulus;lia. }\n split;[exact Address|split;[exact Next|split]].\n - unfold bound;apply Z.ltb_lt;rewrite Address;lia.\n - unfold Copy0Room,copy0Cell;rewrite size_set64,Next;split;lia.\nQed."
+      },
+      "before": {
+        "declaration": "Lemma copy0_step_room count m q o j : Copy0Room(S count)m q j ->\n U(add q j)=U q+U j /\\ U(add j(W 1))=U j+1 /\\\n bound(add q j)(words m(tier0 0))=true /\\\n Copy0Room count(copy0Cell m q o j)q(add j(W 1)).",
+        "proof": "Proof.\n intros[Room Small];rewrite Nat2Z.inj_succ in Room.\n pose proof(U_range q)as Q;pose proof(U_range j)as J.\n assert(Address:U(add q j)=U q+U j).\n { rewrite add_unsigned;apply Z.mod_small;unfold wordModulus;lia. }\n assert(Next:U(add j(W 1))=U j+1).\n { rewrite add_unsigned,one_unsigned;apply Z.mod_small;unfold wordModulus;lia. }\n split;[exact Address|split;[exact Next|split]].\n - unfold bound;apply Z.ltb_lt;rewrite Address;lia.\n - unfold Copy0Room,copy0Cell;rewrite size_set64,Next;split;lia.\nQed."
+      },
+      "changed_part": "declaration",
+      "edit_count": 1,
+      "kind": "Lemma",
+      "module": "AguaLArenaPoolCopy0Memory",
+      "name": "copy0_step_room"
+    },
+    {
+      "after": {
+        "declaration": "Theorem pool_copy0_body_success p fuel s signal t :\n lookup p \"pool_alloc0\"=Some exactPoolAlloc0 ->\n step p(exec p fuel)poolCopy0Body s=Ok(signal,t) ->\n signal=Returned[alloc0Q(heap s)] /\\\n PoolAlloc0Facts(heap s)(locals s 1)[alloc0Q(heap s)]\n   (alloc0Mem(heap s)(locals s 1)) /\\\n heap t=cp0W(alloc0Mem(heap s)(locals s 1))(alloc0Q(heap s))\n   (locals s 0)(locals s 1)(locals s 3).",
+        "proof": "Proof.\n intros Lookup Run;cbn[poolCopy0Body step evalArgs evalE bind]in Run.\n destruct(invoke p(exec p fuel)\"pool_alloc0\"[locals s 1]s)\n   as[[values mid]|error]eqn:Call;cbn[bind]in Run;[|discriminate].\n destruct(pool_alloc0_success p fuel \"pool_alloc0\" s(locals s 1)values mid Lookup Call)\n   as[Locals Facts].\n pose proof(alloc0_returned _ _ _ _ Facts)as Returned;subst values.\n pose proof(alloc0_memory _ _ _ _ Facts)as Memory.\n assert(Mid:mid=State(alloc0Mem(heap s)(locals s 1))(locals s)).\n { destruct mid as[hm ls];cbn[heap locals]in Locals,Memory;subst hm ls;reflexivity. }\n subst mid;cbn[setLocs hd tl]in Run.\n set(ready:=setLoc(State(alloc0Mem(heap s)(locals s 1))(locals s))2(alloc0Q(heap s))).\n change(bind(step p(exec p fuel)copy0Loop ready)\n   (fun outcome=>let '(outSignal,after):=outcome in\n    match outSignal with\n    | Normal=>Ok(Returned[locals after 2],after)\n    | _=>Ok(outSignal,after)\n    end)=Ok(signal,t))in Run.\n destruct(step p(exec p fuel)copy0Loop ready)as[[loopSignal after]|error]eqn:Loop;\n cbn[bind]in Run;[|discriminate].\n change(exec p(Datatypes.S fuel)copy0Loop ready=Ok(loopSignal,after))in Loop.\n destruct(copy0_loop_success p(Datatypes.S fuel)ready loopSignal after Loop)\n   as[Signal[LoopMemory Frame]];subst loopSignal.\n injection Run as Signal State;subst signal t.\n split.\n - unfold Copy0Frame in Frame;rewrite(Frame 2%nat ltac:(discriminate)).\n   unfold ready;reflexivity.\n - split;[exact Facts|].\n   unfold copy0At,ready in LoopMemory.\n   cbn[heap locals setLoc Nat.eqb]in LoopMemory;exact LoopMemory.\nQed."
+      },
+      "before": {
+        "declaration": "Theorem pool_copy0_body_success p fuel s signal t :\n lookup p \"pool_alloc0\"=Some exactPoolAlloc0 ->\n step p(exec p fuel)poolCopy0Body s=Ok(signal,t) ->\n signal=Returned[alloc0Q(heap s)] /\\\n PoolAlloc0Facts(heap s)(locals s 1)[alloc0Q(heap s)]\n   (alloc0Mem(heap s)(locals s 1)) /\\\n heap t=cp0W(alloc0Mem(heap s)(locals s 1))(alloc0Q(heap s))\n   (locals s 0)(locals s 1)(locals s 3).",
+        "proof": "Proof.\n intros Lookup Run;cbn[poolCopy0Body step evalArgs evalE bind]in Run.\n destruct(invoke p(exec p fuel)\"pool_alloc0\"[locals s 1]s)\n   as[[values mid]|error]eqn:Call;cbn[bind]in Run;[|discriminate].\n destruct(pool_alloc0_success p fuel \"pool_alloc0\" s(locals s 1)values mid Lookup Call)\n   as[Locals Facts].\n pose proof(alloc0_returned _ _ _ _ Facts)as Returned;subst values.\n pose proof(alloc0_memory _ _ _ _ Facts)as Memory.\n assert(Mid:mid=State(alloc0Mem(heap s)(locals s 1))(locals s)).\n { destruct mid as[hm ls];cbn[heap locals]in Locals,Memory;subst hm ls;reflexivity. }\n subst mid;cbn[setLocs hd tl]in Run.\n set(ready:=setLoc(State(alloc0Mem(heap s)(locals s 1))(locals s))2(alloc0Q(heap s))).\n change(bind(step p(exec p fuel)copy0Loop ready)\n   (fun outcome=>let '(outSignal,after):=outcome in\n    match outSignal with\n    | Normal=>Ok(Returned[locals after 2],after)\n    | _=>Ok(outSignal,after)\n    end)=Ok(signal,t))in Run.\n destruct(step p(exec p fuel)copy0Loop ready)as[[loopSignal after]|error]eqn:Loop;\n cbn[bind]in Run;[|discriminate].\n change(exec p(S fuel)copy0Loop ready=Ok(loopSignal,after))in Loop.\n destruct(copy0_loop_success p(S fuel)ready loopSignal after Loop)\n   as[Signal[LoopMemory Frame]];subst loopSignal.\n injection Run as Signal State;subst signal t.\n split.\n - unfold Copy0Frame in Frame;rewrite(Frame 2%nat ltac:(discriminate)).\n   unfold ready;reflexivity.\n - split;[exact Facts|].\n   unfold copy0At,ready in LoopMemory.\n   cbn[heap locals setLoc Nat.eqb]in LoopMemory;exact LoopMemory.\nQed."
+      },
+      "changed_part": "proof",
+      "edit_count": 2,
+      "kind": "Theorem",
+      "module": "AguaLArenaPoolCopy0",
+      "name": "pool_copy0_body_success"
+    },
+    {
+      "after": {
+        "declaration": "Theorem pool_copy0_literal_success p fuel s offset length returned final :\n lookup p \"pool_copy0\"=Some AguaCheckerSourceFn1314 ->\n lookup p \"pool_alloc0\"=Some AguaCheckerSourceFn1312 ->\n invoke p(exec p fuel)\"pool_copy0\"[offset;length]s=Ok(returned,final) ->\n locals final=locals s /\\\n PoolAlloc0Facts(heap s)length[alloc0Q(heap s)](alloc0Mem(heap s)length) /\\\n returned=[alloc0Q(heap s)] /\\\n heap final=cp0W(alloc0Mem(heap s)length)(alloc0Q(heap s))offset length(W 0).",
+        "proof": "Proof.\n intros Copy Alloc Run;rewrite <-pool_copy0_literal in Copy;rewrite <-pool_alloc0_literal in Alloc.\n destruct fuel as[|fuel];[unfold invoke in Run;rewrite Copy in Run;discriminate|].\n unfold invoke in Run;rewrite Copy in Run;cbn[exactPoolCopy0 body]in Run.\n destruct(exec p(Datatypes.S fuel)poolCopy0Body(State(heap s)(localsInit[offset;length])))\n   as[[signal after]|error]eqn:Body;cbn[bind]in Run;[|discriminate].\n change(step p(exec p fuel)poolCopy0Body(State(heap s)(localsInit[offset;length]))\n   =Ok(signal,after))in Body.\n destruct(pool_copy0_body_success p fuel(State(heap s)(localsInit[offset;length]))\n   signal after Alloc Body)as[Signal[Facts Memory]].\n rewrite Signal in Run;cbn[retVal heap locals localsInit nth]in Run,Facts,Memory.\n injection Run as Returned Final;subst returned final.\n split;[reflexivity|split;[exact Facts|split;[reflexivity|exact Memory]]].\nQed."
+      },
+      "before": {
+        "declaration": "Theorem pool_copy0_literal_success p fuel s offset length returned final :\n lookup p \"pool_copy0\"=Some AguaCheckerSourceFn1314 ->\n lookup p \"pool_alloc0\"=Some AguaCheckerSourceFn1312 ->\n invoke p(exec p fuel)\"pool_copy0\"[offset;length]s=Ok(returned,final) ->\n locals final=locals s /\\\n PoolAlloc0Facts(heap s)length[alloc0Q(heap s)](alloc0Mem(heap s)length) /\\\n returned=[alloc0Q(heap s)] /\\\n heap final=cp0W(alloc0Mem(heap s)length)(alloc0Q(heap s))offset length(W 0).",
+        "proof": "Proof.\n intros Copy Alloc Run;rewrite <-pool_copy0_literal in Copy;rewrite <-pool_alloc0_literal in Alloc.\n destruct fuel as[|fuel];[unfold invoke in Run;rewrite Copy in Run;discriminate|].\n unfold invoke in Run;rewrite Copy in Run;cbn[exactPoolCopy0 body]in Run.\n destruct(exec p(S fuel)poolCopy0Body(State(heap s)(localsInit[offset;length])))\n   as[[signal after]|error]eqn:Body;cbn[bind]in Run;[|discriminate].\n change(step p(exec p fuel)poolCopy0Body(State(heap s)(localsInit[offset;length]))\n   =Ok(signal,after))in Body.\n destruct(pool_copy0_body_success p fuel(State(heap s)(localsInit[offset;length]))\n   signal after Alloc Body)as[Signal[Facts Memory]].\n rewrite Signal in Run;cbn[retVal heap locals localsInit nth]in Run,Facts,Memory.\n injection Run as Returned Final;subst returned final.\n split;[reflexivity|split;[exact Facts|split;[reflexivity|exact Memory]]].\nQed."
+      },
+      "changed_part": "proof",
+      "edit_count": 1,
+      "kind": "Theorem",
+      "module": "AguaLArenaPoolCopy0",
+      "name": "pool_copy0_literal_success"
+    }
+  ],
+  "definition_edits": 2,
+  "diagnostic_inputs": {
+    "rocq/AguaL.v": {
+      "after_sha256": "80bf5a235dfc8ea1c4373488aaea995595132286814bfb2a4bc04478ec1f47a4",
+      "before_sha256": "80bf5a235dfc8ea1c4373488aaea995595132286814bfb2a4bc04478ec1f47a4",
+      "changed": false
+    },
+    "rocq/AguaLArenaNameLiveSliceFrame.v": {
+      "after_sha256": "bccf4d56c8ac60dd1d999ee49ec982baf29b27998cc66a7008d47a109c21dc94",
+      "before_sha256": "bccf4d56c8ac60dd1d999ee49ec982baf29b27998cc66a7008d47a109c21dc94",
+      "changed": false
+    },
+    "rocq/AguaLArenaNameReflag.v": {
+      "after_sha256": "ad51b4c87a78c9b3972d475612da67df63e069a7d95b7ab34dc3bfa79cb9c781",
+      "before_sha256": "ad51b4c87a78c9b3972d475612da67df63e069a7d95b7ab34dc3bfa79cb9c781",
+      "changed": false
+    },
+    "rocq/AguaLArenaNameStringPromotionBracket.v": {
+      "after_sha256": "3e0651fecbcf6d86bb04452e452651bc8bb9b47a400382a82670fb1288810304",
+      "before_sha256": "3e0651fecbcf6d86bb04452e452651bc8bb9b47a400382a82670fb1288810304",
+      "changed": false
+    },
+    "rocq/AguaLArenaNameStringPromotionPreparation.v": {
+      "after_sha256": "a7debe5c5dd6c16bbbd344cb089bb72ce6bd52c17e6045a00dec6a70964f0f4e",
+      "before_sha256": "a7debe5c5dd6c16bbbd344cb089bb72ce6bd52c17e6045a00dec6a70964f0f4e",
+      "changed": false
+    },
+    "rocq/AguaLArenaPoolAlloc0.v": {
+      "after_sha256": "16eca8f2566c7702453ce4531684f68e34dfec2a1878d066015f5875508d1be2",
+      "before_sha256": "16eca8f2566c7702453ce4531684f68e34dfec2a1878d066015f5875508d1be2",
+      "changed": false
+    },
+    "rocq/AguaLArenaPoolCopy0.v": {
+      "after_sha256": "31b28fa5d3ce18ed663188c376c601727b74afc568075b0997d8c0092a0dc280",
+      "before_sha256": "630aa38711dbace9bb222db304a7290e04a48f44023152c546145787c5c2ace3",
+      "changed": true
+    },
+    "rocq/AguaLArenaPoolCopy0Facts.v": {
+      "after_sha256": "269705911895d5c9930bf0b9af1a944c8bd8b00ef2683eddd3978eb0d3fcc980",
+      "before_sha256": "269705911895d5c9930bf0b9af1a944c8bd8b00ef2683eddd3978eb0d3fcc980",
+      "changed": false
+    },
+    "rocq/AguaLArenaPoolCopy0Loop.v": {
+      "after_sha256": "5bad3e10542268a6987daba1ef9b764848120fa87b06d6d1fc3dc94e49f29e3f",
+      "before_sha256": "ea711a581a09d26c3ba49ef664ce2c6f82e3db5bc243d7ca4b962368bcf3d5e4",
+      "changed": true
+    },
+    "rocq/AguaLArenaPoolCopy0Memory.v": {
+      "after_sha256": "35005378f818aef9635d8afab363e56c9aadb0127cad59b9cd97f24587651653",
+      "before_sha256": "6c812659bbf94bc0734de67301c38d841e28aefd0adb505284b5fc2605991a36",
+      "changed": true
+    },
+    "rocq/AguaLArenaPoolCopy0StringQuery.v": {
+      "after_sha256": "414969e1f3ad75be802fa4832d29cdc9c4ac481931479dc0e6a9e586688d4a99",
+      "before_sha256": "414969e1f3ad75be802fa4832d29cdc9c4ac481931479dc0e6a9e586688d4a99",
+      "changed": false
+    },
+    "rocq/AguaLArenaPoolGrow0.v": {
+      "after_sha256": "5ba711544a5e4da5c59760870136e604326c7b51044e446c074d616b246aae75",
+      "before_sha256": "5ba711544a5e4da5c59760870136e604326c7b51044e446c074d616b246aae75",
+      "changed": false
+    },
+    "rocq/AguaLArenaStoreReflag.v": {
+      "after_sha256": "8dea6af5c2b4a9ed205fb86b695b0df6e9fffc7c78a1c3fece64118d88798561",
+      "before_sha256": "8dea6af5c2b4a9ed205fb86b695b0df6e9fffc7c78a1c3fece64118d88798561",
+      "changed": false
+    },
+    "rocq/X64Words.v": {
+      "after_sha256": "afb35a6e27a05570bcd72e4645f0e38c359c3bdc0d0db339d2a0ced74758c12d",
+      "before_sha256": "afb35a6e27a05570bcd72e4645f0e38c359c3bdc0d0db339d2a0ced74758c12d",
+      "changed": false
+    }
+  },
+  "edit_count": 7,
+  "full_port_complete": false,
+  "interpretation": "Explicit nat register destination 2 and Datatypes.S successor constructor. Two definition texts and one theorem premise text change; four edits are within proofs. Exact authorized diff adds no premise or conclusion and weakens no endpoint condition. The original failed declaration has no accepted elaboration here; intended meaning is a source-level assessment, not a kernel result.",
+  "kernel_established_definitional_equality_to_failed_old_source_claimed": false,
+  "nonproof_text_changed": true,
+  "observed_prior_error": "Only the list Z versus list nat error at Loop line23 was observed. The other six qualifications address source-diagnosed S name resolution hazards, not six observed compiler errors.",
+  "plan_delta": {
+    "exactly_three_source_hash_changes": {
+      "AguaLArenaPoolCopy0": {
+        "after": "31b28fa5d3ce18ed663188c376c601727b74afc568075b0997d8c0092a0dc280",
+        "before": "630aa38711dbace9bb222db304a7290e04a48f44023152c546145787c5c2ace3"
+      },
+      "AguaLArenaPoolCopy0Loop": {
+        "after": "5bad3e10542268a6987daba1ef9b764848120fa87b06d6d1fc3dc94e49f29e3f",
+        "before": "ea711a581a09d26c3ba49ef664ce2c6f82e3db5bc243d7ca4b962368bcf3d5e4"
+      },
+      "AguaLArenaPoolCopy0Memory": {
+        "after": "35005378f818aef9635d8afab363e56c9aadb0127cad59b9cd97f24587651653",
+        "before": "6c812659bbf94bc0734de67301c38d841e28aefd0adb505284b5fc2605991a36"
+      }
+    },
+    "import_edges": 5776,
+    "module_count": 628,
+    "new_sha256": "3634487922c10dde4324cc64e185cbd77136ff55a301393474d7de34ff98dee4",
+    "old_sha256": "5478c9e4ee053625b71e2ca53aaf8c35e3abe597cc05b07625f671c9a485ce78",
+    "same_order_paths_imports_targets_and_all_other_fields": true
+  },
+  "preparation_script_sha256": "de0317bfb2c72fc12b8d45b9ffc3ccf867b622e2c2c0f03826c62471728e2d70",
+  "proof_acceptance": false,
+  "proof_local_edits": 4,
+  "proof_lock_acquired": false,
+  "proof_tools_executed": false,
+  "schema": "pool_copy0_explicit_nat_source_classification_v2",
+  "source_edits_performed_by_preparer": false,
+  "status": "source_only_preparation_for_independent_review",
+  "textual_identity_claimed": false,
+  "theorem_statement_edits": 1,
+  "unchanged_declaration_and_assumptions_inventories": {
+    "AguaLArenaPoolCopy0": {
+      "declarations": [
+        [
+          "Theorem",
+          "pool_copy0_body_success"
+        ],
+        [
+          "Theorem",
+          "pool_copy0_literal_success"
+        ]
+      ],
+      "print_assumptions": [
+        "Print Assumptions AguaLArenaPoolCopy0.pool_copy0_body_success.",
+        "Print Assumptions AguaLArenaPoolCopy0.pool_copy0_literal_success."
+      ]
+    },
+    "AguaLArenaPoolCopy0Loop": {
+      "declarations": [
+        [
+          "Definition",
+          "copy0Body"
+        ],
+        [
+          "Definition",
+          "copy0Loop"
+        ],
+        [
+          "Definition",
+          "poolCopy0Body"
+        ],
+        [
+          "Definition",
+          "exactPoolCopy0"
+        ],
+        [
+          "Theorem",
+          "pool_copy0_literal"
+        ],
+        [
+          "Definition",
+          "copy0Cell"
+        ],
+        [
+          "Fixpoint",
+          "copy0Words"
+        ],
+        [
+          "Definition",
+          "cp0W"
+        ],
+        [
+          "Definition",
+          "copy0At"
+        ],
+        [
+          "Definition",
+          "Copy0Frame"
+        ],
+        [
+          "Definition",
+          "copy0Load"
+        ],
+        [
+          "Lemma",
+          "copy0_increment"
+        ],
+        [
+          "Lemma",
+          "cp0W_end"
+        ],
+        [
+          "Lemma",
+          "cp0W_step"
+        ],
+        [
+          "Lemma",
+          "copy0_load_value"
+        ],
+        [
+          "Theorem",
+          "copy0_body_success"
+        ],
+        [
+          "Lemma",
+          "copy0_model_step"
+        ],
+        [
+          "Theorem",
+          "copy0_loop_success"
+        ]
+      ],
+      "print_assumptions": [
+        "Print Assumptions AguaLArenaPoolCopy0Loop.pool_copy0_literal.",
+        "Print Assumptions AguaLArenaPoolCopy0Loop.copy0_body_success.",
+        "Print Assumptions AguaLArenaPoolCopy0Loop.copy0_loop_success."
+      ]
+    },
+    "AguaLArenaPoolCopy0Memory": {
+      "declarations": [
+        [
+          "Definition",
+          "Copy0Room"
+        ],
+        [
+          "Theorem",
+          "copy0_words_other"
+        ],
+        [
+          "Theorem",
+          "copy0_words_size"
+        ],
+        [
+          "Theorem",
+          "copy0_words_bytes"
+        ],
+        [
+          "Theorem",
+          "copy0_words_globals"
+        ],
+        [
+          "Lemma",
+          "copy0_cell_high_read"
+        ],
+        [
+          "Lemma",
+          "copy0_step_room"
+        ],
+        [
+          "Lemma",
+          "copy0_cell_nth_other"
+        ],
+        [
+          "Theorem",
+          "copy0_words_below"
+        ],
+        [
+          "Theorem",
+          "copy0_words_below_read"
+        ],
+        [
+          "Theorem",
+          "copy0_words_payload"
+        ],
+        [
+          "Lemma",
+          "cp0W_initial_room"
+        ],
+        [
+          "Theorem",
+          "cp0W_old_prefix"
+        ],
+        [
+          "Theorem",
+          "cp0W_other"
+        ],
+        [
+          "Theorem",
+          "cp0W_size"
+        ],
+        [
+          "Theorem",
+          "cp0W_bytes"
+        ],
+        [
+          "Theorem",
+          "cp0W_globals"
+        ],
+        [
+          "Theorem",
+          "cp0W_original_payload"
+        ],
+        [
+          "Lemma",
+          "pool_read_low"
+        ]
+      ],
+      "print_assumptions": [
+        "Print Assumptions AguaLArenaPoolCopy0Memory.copy0_words_below.",
+        "Print Assumptions AguaLArenaPoolCopy0Memory.copy0_words_payload.",
+        "Print Assumptions AguaLArenaPoolCopy0Memory.cp0W_original_payload."
+      ]
+    }
+  }
+}
