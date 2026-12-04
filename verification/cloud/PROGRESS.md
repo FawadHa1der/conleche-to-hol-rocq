@@ -244,14 +244,25 @@ Two further source-reviewed drafts derive fresh held-read values and the actual
 count conditional. The repaired seven-target 1,722-module continuation started
 at 2026-12-04T02:19:46Z in
 `/workspace/.proof-native/worker-count-decision-main-partial-v1`, from the
-certified partial269 origin only: 269 reused objects and 1,453 fresh compilations,
-followed by the required whole-target recursive kernel. The frozen Main driver
+certified partial269 origin only, with 269 reused objects and 1,453 planned fresh
+compilations followed by the required whole-target recursive kernel. The frozen Main driver
 uses 12 GiB/300 seconds for ordinary compilation, 16 GiB/3600 seconds for the
-kernel, and 7 GiB reserve. The run is active; no final result is claimed.
+kernel, and 7 GiB reserve. The run stopped at 2026-12-04T05:59:47Z with collected
+outer exit 1: 1,713 completed markers comprise 269 reused and 1,444 compiled
+modules. `SourceParallelWorkerQueueMutexAvailability.v:302`, module 1,714,
+failed to rewrite the selected actor in its quietness invariant. This is a proof
+script failure, not a memory stop. Only StopAvailability of the seven new
+targets compiled; no final kernel ran. The entire failed generation and all
+1,722 original sources/controls were archived and read back before any repair:
+`evidence/worker-count-decision-main-failure-v1/archive-manifest.json`, archive
+SHA256 `b8d4cc78325b2f375dfc9fd94f491fdf2559fcae33c61cffc76046e690968e1c`.
+No successful-Main audit, reusable-origin certificate or correspondence
+acceptance is derived from this failure. A minimal proof-only repair is under
+source review; final additive source-map freezing is paused.
 The additive `SourceParallelWorkerWaitResumePhases.v` draft passed independent
 and root source review. Its 16 proofs connect explicit wake/notification, actual
 successful reacquisition and derived unlock to the next stop-test boundary.
-Its 1,723-module source map preserves every active 1,722-module row. It remains
+Its 1,723-module source map preserves every original 1,722-module row. It remains
 uncompiled; external scheduler placement/interleavings, fairness, native
 refinement and recursive-call completion are explicitly open. No completed
 extension result has been authorized as a reusable origin.
@@ -340,8 +351,16 @@ the type name `condition`). The full failed attempt is preserved in
 past that point, then v2 stopped at a missing explicit labels argument at line
 212. All 531 files were archived and read back before a single-application proof
 repair. That v3 repair preserves all 22 statements and has passed independent
-and root source review. Its fresh attempt is queued behind the active Main run;
-no unified-memory kernel result is claimed.
+and root source review. Its fresh v3 attempt completed with collected outer
+exit zero at 2026-12-04T06:04:04Z: six certified origin objects reused, both
+targets compiled, and the whole eight-module recursive kernel passed in
+31.74 seconds with sampled peak group RSS 1,097,994,240 bytes. All four unsafe
+categories are empty. The frozen independent completed-evidence auditor passed
+with report SHA256 `194e38d1828245be27ae8c2b65137dc0acf46d329bbadb00075c58238a7dfaac`.
+Whole-attempt preservation and bounded correspondence review are underway;
+this does not establish hardware, ELF loading, compiler or whole-checker
+correspondence. See `evidence/x64-decline-unified-actual-launch-v3/` and
+`evidence/x64-decline-unified-completed-audit-v1/`.
 
 The two full native Lean default-build workers passed root and independent
 source review (`NATIVE_CORE_BUILDS.md`). The con-leche default build and its
@@ -363,14 +382,14 @@ bytes before Main admission; see `evidence/native-conleche-cache-release-v1/`.
 The same advice was repeated after the independent audit's bulk reads, again
 preserving every original file signature; see the separately named v2 receipt.
 The con-agua default build has not run. Its exact frozen second-phase command
-is queued after the active Main run, the small x64 retry, the 628-module
-pool/reflag closure and HOL static32. It precedes another long Rocq closure.
+is queued after the currently running 628-module pool/reflag closure and HOL
+static32. It precedes another long Rocq closure.
 See `native-conagua-root-serial-launch-plan-v1.json`; admission still requires
 23 GiB of actual memory headroom and 20 GiB free disk immediately before launch.
 
 ## Reviewed follow-on work and remaining control boundary
 
-The active Main 1,722-module extension has not produced an accepted terminal
+The failed Main 1,722-module extension produced no accepted terminal
 result. The separately reviewed 1,723-module wait-resume and 1,724-module
 recurrent-stop maps preserve all preceding source pins. Recurrent stop builds
 a new actual Get and retained reply before branching; it does not infer a fresh

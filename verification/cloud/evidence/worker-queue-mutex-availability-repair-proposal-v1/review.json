@@ -1,0 +1,87 @@
+{
+  "actual_build_or_prefix_read": false,
+  "all_text_outside_selected_proof_body_identical": true,
+  "compiler_executed": false,
+  "completed_success_audit_performed": false,
+  "coqdep_executed": false,
+  "derivation": [
+    "W.initialized_scheduler returns AmbientExecution.Valid for W.scheduler s. Its conjunction is Q.Valid /\\ Q.Quiet /\\ ActiveProtocol.Valid /\\ Only /\\ Finite; proj1(proj2 Physical) is therefore the correct Q.Quiet invariant.",
+    "Q.Quiet is forall who, ActorQuiet.Valid Packet who (Q.caller Packet who scheduler). Specializing actor yields the needed local invariant, independent of mutex ownership or any count value.",
+    "Q.caller is definitionally Q.assemble shared (Q.actors scheduler actor). The proposed change supplies this exact convertible presentation explicitly. ReturnedControl then rewrites the literal Q.actors expression to Q.Ready(Return answer).",
+    "Q.assemble on Q.Ready reduces to DeferredCallerState.Ready with the same shared scheduler. The second conjunct of ActorQuiet.Valid is CountReady, which on Ready reduces to TypedRefQuiet.Quiet of the actual count-reference thread.",
+    "countPhase on Ready is threads (D.count_ref (R.raw Packet (Q.shared Packet (W.scheduler s)))) actor. TypedRefQuiet.Quiet is Idle or some Returned reply, definitionally identical to G.Available nat unit actor (count_reference s). Thus exact(proj2 Quiet) discharges the unchanged goal."
+  ],
+  "diagnostic_limit": "The preserved log establishes the rewrite found no matching actor subterm after unfold. Without a compiler/proof-state replay this review does not claim the precise printed intermediate reduction or successful tactic execution; the explicit convertible change avoids depending on that representation.",
+  "execution_authorization": false,
+  "full_port_complete": false,
+  "import_changes": [],
+  "kernel_executed": false,
+  "old_proof_line": " unfold Q.caller in Quiet;rewrite ReturnedControl in Quiet;exact(proj2 Quiet).",
+  "original_source": {
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelWorkerQueueMutexAvailability.v",
+    "sha256": "fb07e024922de49bbb5a14d7a76cb87bb44902ebb277e2e37d4b7b05915a53e4"
+  },
+  "premise_changes": [],
+  "preservation_metadata_review": {
+    "archive_manifest_sha256": "9568538503f506ae93d26401756d30fd37c6ef820fbb88d435453cd235748957",
+    "archive_payload_opened_or_rehashed_by_this_review": false,
+    "archive_reported_sha256": "b8d4cc78325b2f375dfc9fd94f491fdf2559fcae33c61cffc76046e690968e1c",
+    "archive_size_stat_checked": 290140226,
+    "before_after_inventory_bytes_equal": true,
+    "external_files": 1764,
+    "generation_counts": {
+      "directory": 1736,
+      "file": 21128
+    },
+    "inventory_sha256": "a97c8efe2fef9804496ada3a4e26d5bac1a57094c1f37f9d32e4d12b0966778b",
+    "member_count": 24629,
+    "regular_bytes_reported_and_inventory_sum": 659590433,
+    "reported_stream_readback_and_completeness_checks_source_reviewed": true,
+    "scope": "Source review of preserve.py and metadata/hash/count/collection consistency; trusts recorded archive streaming readback, not an independent reread or completed-success audit.",
+    "source_and_dependencies_match_failed_generation_metadata": true
+  },
+  "proof_acceptance": false,
+  "proof_lock_acquired": false,
+  "proposed_in_memory_source_sha256": "a0cd01bf4a4a17b8cb6295ea0b54e0ad6cb5cf764c511c9fc7e44f239466f4da",
+  "proposed_patch": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/worker-queue-mutex-availability-repair-proposal-v1/proposed-proof-only.patch",
+    "sha256": "00252d56cbd4e6a9b97b5e1ffd62df8b909bfd3f62b4a6df62a52682e53162f8"
+  },
+  "ready": false,
+  "recorded_utc": "2026-12-04T06:14:25.851268+00:00",
+  "remaining_checks": [
+    "Independent source review of the proposed explicit-change repair.",
+    "Only root may apply a reviewed proof-only change, prepare a fresh source map and schedule a new compile/kernel attempt.",
+    "No conclusion about uncompiled modules after position 1714 or full Main correspondence follows."
+  ],
+  "replacement_proof_lines": " change(SourceSchedulerActorQuiet.Valid Packet actor\n  (Q.assemble Packet(Q.shared Packet(W.scheduler s))\n   (Q.actors Packet(W.scheduler s)actor)))in Quiet.\n rewrite ReturnedControl in Quiet;exact(proj2 Quiet).",
+  "reviewer": "/root/hol_audit",
+  "schema": "worker_queue_mutex_availability_source_repair_proposal_v1",
+  "source_and_metadata_pins": {
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelInstallBody.v": "c72c8b5676c2cf3b9dd6ebcfb7d54d578d4ce36d3366eb94f44932e924986795",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelWorkerClaimMachine.v": "50a02d9d10d55b6d65f960bfa5bdf2ba3916ca12b615fb59d568cb77fc443669",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceParallelWorkerQueueMutexAvailability.v": "fb07e024922de49bbb5a14d7a76cb87bb44902ebb277e2e37d4b7b05915a53e4",
+    "/workspace/conleche-to-hol-rocq/rocq/SourcePromiseCallerPhysical.v": "816127ee410426d68feebff52766a861fdcb97b05b3c2ce9c706b32ac2a9b789",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerActorQuiet.v": "deca5554947ca861a2f0ba005a81700fe4217e0fdb4ff95641f61e8bd0257f74",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerDeferredCallerState.v": "bf7d72ddf215202322774fb1f9bd07f13fc6dfe662159c41211ee639156d30a3",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorAmbientExecution.v": "3ad2fc3f83d3a079ad9920758edd204139b72373e08a573d7aa7a91721c722c1",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorExecution.v": "e973d2a080fc4512f1c7c982b2d3298eec54f6e2eb128310e64d6fbd4f7f29bd",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorState.v": "6821360ca7c1be0337afed19c11397ac346db36c36e2cd650b1e950540272ce9",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceTypedRefGetCall.v": "d8f2870dca73b439303b539e72d92a1a50ba95ecd170de4d87f0d63263ad003f",
+    "/workspace/conleche-to-hol-rocq/rocq/SourceTypedRefQuiet.v": "7d59e2dbd3351ac44e75d2e4bf9a2d9e95b061cb7a3210d424a88b84bbd7f60d",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/worker-count-decision-main-failure-v1/archive-manifest.json": "9568538503f506ae93d26401756d30fd37c6ef820fbb88d435453cd235748957",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/worker-count-decision-main-failure-v1/failure-scope.json": "1a76295da32558fe1e22ba450ab2ee17cdb27def3e2934821e4eb3c33b951d80",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/worker-count-decision-main-failure-v1/inventory-after.json": "a97c8efe2fef9804496ada3a4e26d5bac1a57094c1f37f9d32e4d12b0966778b",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/worker-count-decision-main-failure-v1/inventory-before.json": "a97c8efe2fef9804496ada3a4e26d5bac1a57094c1f37f9d32e4d12b0966778b",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/worker-count-decision-main-failure-v1/preservation-collection.json": "980b95a51d4a86094cd1e7381e5f16f086f80df01d27bac046aca21a3bb38311",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/worker-count-decision-main-failure-v1/preservation.log": "f9ceffcc22521bfa610710a3217d5fd9329c6c44ae060ce09430217f52e8d749",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/worker-count-decision-main-failure-v1/preserve.py": "5acdd4ee5dbd5fb7bb6f5bfb9fb7d010af245c7ab743f502bfb2dce8c7eab919",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/worker-count-decision-main-terminal-v1/outer-session-collection.json": "fbc591cc69f14183246054a7a33de69a1c04a4430acb8d3fa2c6dc09eeb8568d",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/worker-queue-mutex-availability-repair-proposal-v1/prepare-review.py": "6d3889159ce1228f98d7cbf4722efe833296416ef33c2d503670121cb6531c5e"
+  },
+  "source_map_created": false,
+  "source_modified": false,
+  "statement_changes": [],
+  "status": "minimal_proof_only_repair_proposed_not_applied_or_compiled",
+  "theorem_statement_sha256": "18480ba7ffec4dd73242d2add14875c86014fd8e4f4343e3fabddd4a5d829bff"
+}

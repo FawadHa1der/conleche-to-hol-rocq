@@ -299,7 +299,10 @@ Proof.
  destruct(selected_returned stride programs actors s actor birth pc History At Kind)as[answer ReturnedControl].
  pose proof(W.initialized_scheduler mode fuel pins ds hash parts base gate jobs sharedId noMark stride programs actors s History)as Physical.
  pose proof(proj1(proj2 Physical)actor)as Quiet.
- unfold Q.caller in Quiet;rewrite ReturnedControl in Quiet;exact(proj2 Quiet).
+ change(SourceSchedulerActorQuiet.Valid Packet actor
+  (Q.assemble Packet(Q.shared Packet(W.scheduler s))
+   (Q.actors Packet(W.scheduler s)actor)))in Quiet.
+ rewrite ReturnedControl in Quiet;exact(proj2 Quiet).
 Qed.
 (** These are available resources in one actual initialized WaitBoundary
     state. No count call is executed before lock acquisition/stop testing,
