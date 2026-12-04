@@ -1,0 +1,79 @@
+{
+  "AguaLArenaNamePromotionActualPost": {
+    "declarations": {
+      "PNActualPost": {
+        "sha256": "db308419de842224e1ee4529d979af6c2df22ca23b705622edbaaafe7454e471",
+        "text": "Record PNActualPost hashes st rank h state values final nextMemo result after afterRank : Prop := {\n pn_actual_values:values=[encode result];\n pn_actual_locals:locals final=locals state;\n pn_actual_semantic:NPromotionPost hashes st rank h nextMemo result after afterRank;\n pn_actual_stores:NameStores(nStoreGraph after)(heap final);\n pn_actual_slices:NameStringSlices(heap final);\n pn_actual_pool:PoolOK(heap final);\n pn_actual_memo:NamePromotionMemoPhysical(heap final)nextMemo;\n pn_actual_keep:PoolSlKeep(heap state)(heap final);\n pn_actual_flag:scratchFlag(heap final)=scratchFlag(heap state)\n}."
+      },
+      "PNPhysical": {
+        "sha256": "3893b800cb0b07ab452742840548b9a3865d9cff577d041c8a90978eaa92997c",
+        "text": "Record PNPhysical before after memo final : Prop := {\n pn_physical_stores:NameStores(nStoreGraph after)final;\n pn_physical_slices:NameStringSlices final;\n pn_physical_pool:PoolOK final;\n pn_physical_memo:NamePromotionMemoPhysical final memo;\n pn_physical_keep:PoolSlKeep before final;\n pn_physical_flag:scratchFlag final=scratchFlag before\n}."
+      },
+      "pn_actual_context": {
+        "sha256": "5ae79f33bbc5b211f2ae2fbc599215f24b28833bedad09865e3c54e7d0ca28e2",
+        "text": "Lemma pn_actual_context hashes st rank h state values final nextMemo result after afterRank :\n PNActualPost hashes st rank h state values final nextMemo result after afterRank ->\n PNContext hashes after afterRank nextMemo(heap final)."
+      },
+      "pn_actual_from_arm": {
+        "sha256": "fae8c676e64c0c8085775e4183e190b190672bedf568ed553c5afa3baa48dc21",
+        "text": "Lemma pn_actual_from_arm hashes fuel st rank memo h state values final nextMemo result after :\n PNContext hashes st rank memo(heap state) -> NLive st h ->\n nPromoteArmChecked hashes fuel memo st h=Some(nextMemo,result,after) ->\n values=[encode result] -> locals final=locals state ->\n PNPhysical(heap state)after nextMemo(heap final) ->\n exists afterRank,PNActualPost hashes st rank h state values final nextMemo result after afterRank."
+      },
+      "pn_actual_from_outer": {
+        "sha256": "a46a4e054da8ac5d58317e3607c98ad4567bd3a3f5c817648fc11f5b07addec4",
+        "text": "Lemma pn_actual_from_outer hashes fuel st rank memo h state values final nextMemo result after :\n PNContext hashes st rank memo(heap state) -> NLive st h ->\n nPromoteChecked hashes fuel memo st h=Some(nextMemo,result,after) ->\n values=[encode result] -> locals final=locals state ->\n PNPhysical(heap state)after nextMemo(heap final) ->\n exists afterRank,PNActualPost hashes st rank h state values final nextMemo result after afterRank."
+      },
+      "pn_actual_physical": {
+        "sha256": "4f67fdc712f9e86afdc1d0dbd808555ada0b9e293462b952a1b9108f55b15c52",
+        "text": "Lemma pn_actual_physical hashes st rank h state values final nextMemo result after afterRank :\n PNActualPost hashes st rank h state values final nextMemo result after afterRank ->\n PNPhysical(heap state)after nextMemo(heap final)."
+      },
+      "pn_assigned_put_physical": {
+        "sha256": "4745def10589b34146cd2e4039ce7104511cd65a99cfd1ab8a93969c55eea615",
+        "text": "Theorem pn_assigned_put_physical before st memo p findFuel putFuel state\n (key result:handle NameKind)probeValues probeMiddle values final :\n lookup p \"pn_find\"=Some AguaCheckerSourceFn1310 ->\n lookup p \"pn_put\"=Some AguaCheckerSourceFn1311 ->\n PNPhysical before st memo(heap state) ->\n invoke p(exec p findFuel)\"pn_find\"[encode key;W 0]state=Ok(probeValues,probeMiddle) ->\n invoke p(exec p putFuel)\"pn_put\"\n  [encode key;W 0;encode result;hd(W 0)probeValues;hd(W 0)(tl probeValues)]\n  (setLocs probeMiddle[2;3;4]probeValues)=Ok(values,final) ->\n values=[W 0] /\\ locals final=locals(setLocs probeMiddle[2;3;4]probeValues) /\\\n PNPhysical before st(namePromotionMemoBind memo key result)(heap final)."
+      },
+      "pn_physical_initial": {
+        "sha256": "637622586abe090d447727a4a192b33e618db2366ffd4fab64839d52abd6074a",
+        "text": "Lemma pn_physical_initial hashes st rank memo m :\n PNContext hashes st rank memo m -> PNPhysical m st memo m."
+      },
+      "pn_physical_interner": {
+        "sha256": "3ac6d878cd38afccafb1b0b2b0fa5c27f50b72b64349a056c424a4c3744d4079",
+        "text": "Lemma pn_physical_interner hashes st rank memo view state values final result after :\n PNInternerPost hashes st rank memo view state values final result after ->\n PNPhysical(heap state)after memo(heap final)."
+      },
+      "pn_physical_trans": {
+        "sha256": "2c87532096e1a71b8392342da9e14e1c7df2275030588a9c5cbbf48b8467a07e",
+        "text": "Lemma pn_physical_trans before middle final middleStore middleMemo after memo :\n PNPhysical before middleStore middleMemo middle -> PNPhysical middle after memo final ->\n PNPhysical before after memo final."
+      }
+    },
+    "imports": [
+      "AguaCheckerSourcePart040",
+      "AguaL",
+      "AguaLArenaHandle",
+      "AguaLArenaMemory",
+      "AguaLArenaNamePromotionActualContext",
+      "AguaLArenaNamePromotionActualReads",
+      "AguaLArenaNamePromotionMemoCalls",
+      "AguaLArenaNamePromotionMemoCodec",
+      "AguaLArenaNamePromotionMemoFrames",
+      "AguaLArenaNamePromotionMemoPhysical",
+      "AguaLArenaNamePromotionMemoSound",
+      "AguaLArenaNameStores",
+      "AguaLArenaNameStringSlices",
+      "AguaLArenaPool",
+      "AguaLArenaPoolGrow0",
+      "AguaLArenaTypedNameLevelStore",
+      "AguaLArenaTypedNamePersistentOps",
+      "AguaLArenaTypedNamePersistentOverlays",
+      "AguaLArenaTypedNameProjection",
+      "AguaLArenaTypedNamePromotionArm",
+      "AguaLArenaTypedNamePromotionChecked",
+      "AguaLArenaTypedNamePromotionExtension",
+      "AguaLArenaTypedNamePromotionSuccess",
+      "AguaLArenaTypedNamePromotionWF",
+      "AguaLArenaTypedNameRank",
+      "AguaLArenaTypedNameStringBytes",
+      "X64Words"
+    ],
+    "lines": 162,
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionActualPost.v",
+    "proofs": 8,
+    "sha256": "a9dc8488842b1fb4c21331208cfbca5dcfcc2287d4bfde81f9663ff52446276f"
+  }
+}

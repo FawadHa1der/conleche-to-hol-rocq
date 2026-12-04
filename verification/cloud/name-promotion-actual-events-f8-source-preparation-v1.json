@@ -1,0 +1,100 @@
+{
+  "F9_claimed": false,
+  "actual_coqdep_compiler_kernel_native_process_or_lock": false,
+  "actual_saved_string_query_derived": true,
+  "actual_typed_constructor_branch_derived": true,
+  "all876_previous_rows_and_order_targets_preserved": true,
+  "all_source_and_controls_before_after_equal": true,
+  "current_PersistentOps_sha256": "7c53986f3a8f471ec65aa63705cbcbf99858dfd045bfdc79306bc3c738f44349",
+  "exact_word_and_natural_number_roundtrip_derived": true,
+  "execution_authorization": false,
+  "existing_source_or_frozen_map_edits": false,
+  "full_port_complete": false,
+  "generated_source_resolution": {
+    "/workspace/.proof-native/linux-generated/AguaCheckerSourceData.v": {
+      "expected_sha256": "1a277005e04ca398437fa3caada056f75e3ec4e7b28ba939df5af27481c4b335",
+      "live_source_read": false,
+      "retained_snapshot": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/name-promotion-control-f7-independent-source-v2/generated-source-snapshots/AguaCheckerSourceData.v"
+    },
+    "/workspace/.proof-native/linux-generated/AguaCheckerSourcePart040.v": {
+      "expected_sha256": "718e738513c726d4e6960f9c14d9a1034e0074b37a1b068a73cdf7555d44be8d",
+      "live_source_read": false,
+      "retained_snapshot": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/name-promotion-control-f7-independent-source-v2/generated-source-snapshots/AguaCheckerSourcePart040.v"
+    },
+    "/workspace/.proof-native/linux-generated/AguaCheckerSourcePart041.v": {
+      "expected_sha256": "9d0b9861f395ab48ac7342f0a442c700a31249a1396a62524ab90a7136c36044",
+      "live_source_read": false,
+      "retained_snapshot": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/name-promotion-control-f7-independent-source-v2/generated-source-snapshots/AguaCheckerSourcePart041.v"
+    },
+    "/workspace/.proof-native/linux-generated/AguaCheckerSourcePart042.v": {
+      "expected_sha256": "5e5d8b83f67e63e0eae90f65279ec35266a5abd2a0cce60ff6df6fd6b2e11226",
+      "live_source_read": false,
+      "retained_snapshot": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/name-promotion-control-f7-independent-source-v2/generated-source-snapshots/AguaCheckerSourcePart042.v"
+    }
+  },
+  "local_edges": 8743,
+  "new_proof_scripts": 4,
+  "new_source_lines": 122,
+  "pins": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/name-promotion-actual-events-f8-linux-source-pins-v1.json",
+    "sha256": "1e95d884bb9841155e99481328a8c848edc7362f77e7bbf8c025d8161ce7e137"
+  },
+  "plan": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/name-promotion-actual-events-f8-linux-dependencies-v1.json",
+    "sha256": "8bcd7d9ed92ce12f0814a9b14da15bac0141bb4ee45e99129d2942f2e0b83d85"
+  },
+  "proof_acceptance": false,
+  "recursive_actual_F8_theorem_claimed": false,
+  "recursive_call_events_derived_not_semantic_callbacks": true,
+  "schema": "name_promotion_actual_events_f8_source_preparation_v1",
+  "source_lexical_import_topology_checks_only": true,
+  "source_modules": 877,
+  "sources": {
+    "AguaLArenaNamePromotionActualEvents": {
+      "declarations": {
+        "pn_arm_typed_path": {
+          "sha256": "0fc7c31381110aa41927f9046f1ba788cc01f063402b7518f2bef86d3d1f8bec",
+          "text": "Theorem pn_arm_typed_path p fuel st h state value final :\n NameStores(nStoreGraph st)(heap state) -> NLive st h -> locals state 1=encode h ->\n PNArmPath p fuel state value final ->\n exists ready,\n heap ready=heap state /\\ locals ready 0=locals state 0 /\\ locals ready 1=encode h /\\\n locals ready 3=handleTierWord(encode h) /\\ locals ready 4=handleIndexWord(encode h) /\\\n match nStoreView st h with\n |Some NAnonymous=>PNAnonPath p fuel ready value final\n |Some(NString _ _)=>PNStringPath p fuel ready value final\n |Some(NNumber _ _)=>PNNumberPath p fuel ready value final\n |None=>False end."
+        },
+        "pn_distinct_name_tags": {
+          "sha256": "a8d261a3b0639154a56287f36b87643d7382b1a81886af62cd04e414dac166ec",
+          "text": "Lemma pn_distinct_name_tags :\n eqb(W 0)(W 1)=false /\\ eqb(W 0)(W 2)=false /\\\n eqb(W 1)(W 0)=false /\\ eqb(W 1)(W 2)=false /\\\n eqb(W 2)(W 0)=false /\\ eqb(W 2)(W 1)=false."
+        },
+        "pn_number_typed_calls": {
+          "sha256": "5998b6ff7f22bdbc5814d835c214fa23e95980ef6e15d6d24916aba439851dd8",
+          "text": "Theorem pn_number_typed_calls p fuel st h parent number state value final :\n NameStores(nStoreGraph st)(heap state) -> NStoreNumbersFit st ->\n nStoreView st h=Some(NNumber parent number) ->\n locals state 3=handleTierWord(encode h) -> locals state 4=handleIndexWord(encode h) ->\n PNNumberPath p fuel state value final ->\n exists num childValues childMiddle internValues internMiddle,\n let saved:=setLoc(setLoc state 5(encode parent))6 num in\n let promoted:=setLocs childMiddle[5]childValues in\n num=W(Z.of_nat number) /\\ Z.to_nat(U num)=number /\\\n invoke p(exec p fuel)\"promote_n\"[locals state 0;encode parent]saved=Ok(childValues,childMiddle) /\\\n invoke p(exec p fuel)\"pi_nnum\"[hd(W 0)childValues;num]promoted=Ok(internValues,internMiddle) /\\\n value=hd(W 0)internValues /\\ final=setLocs internMiddle[8]internValues."
+        },
+        "pn_string_typed_calls": {
+          "sha256": "0500722b529f3fbeac792783d0c27fc6c3b1b567a43df5c2e596710f58e9bc4f",
+          "text": "Theorem pn_string_typed_calls p fuel st h parent payload state value final :\n NameStores(nStoreGraph st)(heap state) -> NStoreStringsValid st -> NameStringSlices(heap state) ->\n nStoreView st h=Some(NString parent payload) ->\n locals state 3=handleTierWord(encode h) -> locals state 4=handleIndexWord(encode h) ->\n PNStringPath p fuel state value final ->\n exists offset length childValues childMiddle internValues internMiddle,\n let saved:=setLoc(setLoc(setLoc state 5(encode parent))6 offset)7 length in\n let promoted:=setLocs childMiddle[5]childValues in\n StringQuery(heap state)offset length payload /\\\n invoke p(exec p fuel)\"promote_n\"[locals state 0;encode parent]saved=Ok(childValues,childMiddle) /\\\n invoke p(exec p fuel)\"pi_nstr\"[hd(W 0)childValues;offset;length]promoted=Ok(internValues,internMiddle) /\\\n value=hd(W 0)internValues /\\ final=setLocs internMiddle[8]internValues."
+        }
+      },
+      "imports": [
+        "AguaL",
+        "AguaLArenaHandle",
+        "AguaLArenaHandleFields",
+        "AguaLArenaLevelColumnCode",
+        "AguaLArenaMemory",
+        "AguaLArenaNameGraph",
+        "AguaLArenaNamePromotionActualReads",
+        "AguaLArenaNamePromotionArmTrace",
+        "AguaLArenaNamePromotionControl",
+        "AguaLArenaNamePromotionReaderExpr",
+        "AguaLArenaNamePromotionSavedCalls",
+        "AguaLArenaNameStores",
+        "AguaLArenaNameStringSlices",
+        "AguaLArenaTypedNameLevelStore",
+        "AguaLArenaTypedNameProjection",
+        "AguaLArenaTypedNamePromotionReaders",
+        "AguaLArenaTypedNameRank",
+        "AguaLArenaTypedNameStringBytes",
+        "AguaLTypedNameStringQuery",
+        "X64Words"
+      ],
+      "lines": 122,
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionActualEvents.v",
+      "proofs": 4,
+      "sha256": "7fa9f87439062c00560764b8043853553daf51f47e671da1dc4ebc5d7a07d526"
+    }
+  }
+}

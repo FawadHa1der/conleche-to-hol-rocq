@@ -1,0 +1,122 @@
+{
+  "pn_actual_context": {
+    "first_line": 86,
+    "last_line": 93,
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionActualPost.v",
+    "proof": "Proof.\n intros[Values Locals Semantic Stores Slices Pool Physical Keep Flag].\n destruct Semantic as[WF Extension Fits Strings Sound Live Persistent Meaning].\n constructor;assumption.\nQed.",
+    "proof_sha256": "5f32d73f0f5a1467ee48048b080a1fce37ab06687fb8a2b47f549e55160bead2",
+    "statement": "Lemma pn_actual_context hashes st rank h state values final nextMemo result after afterRank :\n PNActualPost hashes st rank h state values final nextMemo result after afterRank ->\n PNContext hashes after afterRank nextMemo(heap final).",
+    "statement_end_line": 89,
+    "statement_sha256": "5ae79f33bbc5b211f2ae2fbc599215f24b28833bedad09865e3c54e7d0ca28e2"
+  },
+  "pn_actual_from_arm": {
+    "first_line": 111,
+    "last_line": 123,
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionActualPost.v",
+    "proof": "Proof.\n intros[WF Fits Strings Stores Slices Pool Physical Sound]Live Run Values Locals\n  [AfterStores AfterSlices AfterPool AfterPhysical Keep Flag].\n destruct(n_promote_arm_checked_success hashes fuel memo st rank h nextMemo result after\n  WF Fits Strings Sound Live Run)as[afterRank Semantic].\n exists afterRank;constructor;assumption.\nQed.",
+    "proof_sha256": "1018c8b17827fe7b6e1e8d6a67af7b3baf8ac5e4ee1ba7a2835273e7b70a2947",
+    "statement": "Lemma pn_actual_from_arm hashes fuel st rank memo h state values final nextMemo result after :\n PNContext hashes st rank memo(heap state) -> NLive st h ->\n nPromoteArmChecked hashes fuel memo st h=Some(nextMemo,result,after) ->\n values=[encode result] -> locals final=locals state ->\n PNPhysical(heap state)after nextMemo(heap final) ->\n exists afterRank,PNActualPost hashes st rank h state values final nextMemo result after afterRank.",
+    "statement_end_line": 117,
+    "statement_sha256": "fae8c676e64c0c8085775e4183e190b190672bedf568ed553c5afa3baa48dc21"
+  },
+  "pn_actual_from_outer": {
+    "first_line": 97,
+    "last_line": 109,
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionActualPost.v",
+    "proof": "Proof.\n intros[WF Fits Strings Stores Slices Pool Physical Sound]Live Run Values Locals\n  [AfterStores AfterSlices AfterPool AfterPhysical Keep Flag].\n destruct(n_promote_checked_success hashes fuel memo st rank h nextMemo result after\n  WF Fits Strings Sound Live Run)as[afterRank Semantic].\n exists afterRank;constructor;assumption.\nQed.",
+    "proof_sha256": "09329373e512c24944f03d74b4c6ff13e8d18ee4d6c071d78205309063e1afb3",
+    "statement": "Lemma pn_actual_from_outer hashes fuel st rank memo h state values final nextMemo result after :\n PNContext hashes st rank memo(heap state) -> NLive st h ->\n nPromoteChecked hashes fuel memo st h=Some(nextMemo,result,after) ->\n values=[encode result] -> locals final=locals state ->\n PNPhysical(heap state)after nextMemo(heap final) ->\n exists afterRank,PNActualPost hashes st rank h state values final nextMemo result after afterRank.",
+    "statement_end_line": 103,
+    "statement_sha256": "a46a4e054da8ac5d58317e3607c98ad4567bd3a3f5c817648fc11f5b07addec4"
+  },
+  "pn_actual_physical": {
+    "first_line": 81,
+    "last_line": 84,
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionActualPost.v",
+    "proof": "Proof. intros[Values Locals Semantic Stores Slices Pool Physical Keep Flag];constructor;assumption. Qed.",
+    "proof_sha256": "e67f93bdb2753a5f7b39c40150e2505b2db495c56a98f1f687649a297aabbef8",
+    "statement": "Lemma pn_actual_physical hashes st rank h state values final nextMemo result after afterRank :\n PNActualPost hashes st rank h state values final nextMemo result after afterRank ->\n PNPhysical(heap state)after nextMemo(heap final).",
+    "statement_end_line": 84,
+    "statement_sha256": "4f67fdc712f9e86afdc1d0dbd808555ada0b9e293462b952a1b9108f55b15c52"
+  },
+  "pn_arm_typed_path": {
+    "first_line": 33,
+    "last_line": 66,
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionActualEvents.v",
+    "proof": "Proof.\n intros Stores[node View]Handle[tag[tier[index[TagRun[TierRun[IndexRun[Width[Closed Branches]]]]]]]].\n pose proof(proj1(pn_arm_handle_expr_reads state tag TagRun))as Tag.\n rewrite Handle in Tag.\n change(Ok(handleTierWord(locals state 1))=Ok tier)in TierRun.\n change(Ok(handleIndexWord(locals state 1))=Ok index)in IndexRun.\n injection TierRun as Tier;injection IndexRun as Index.\n rewrite Handle in Tier,Index;subst tier index.\n destruct(name_arm_typed_read st(heap state)h node Stores View)\n as[Fit[Wide[Bound[Opened[TypedTag Rest]]]]].\n assert(TagValue:tag=W(nameNodeTag(nNodeWords node)))by(rewrite Tag;exact TypedTag).\n set(ready:=setLoc(setLoc(setLoc state 2 tag)3(handleTierWord(encode h)))\n  4(handleIndexWord(encode h))).\n exists ready.\n destruct(pn_arm_ready_fields state tag(handleTierWord(encode h))(handleIndexWord(encode h)))\n as[Heap[Fuel[SameHandle[ReadyTier ReadyIndex]]]].\n split;[exact Heap|split;[exact Fuel|split;[rewrite SameHandle;exact Handle|]]].\n split;[exact ReadyTier|split;[exact ReadyIndex|rewrite View]].\n destruct pn_distinct_name_tags as[Z1[Z2[O0[O2[T0 T1]]]]].\n destruct node as[|parent payload|parent number];\n  cbn[nNodeWords nameNodeTag]in TagValue;subst tag;unfold ready in *;\n  rewrite ?eqb_refl,?Z1,?Z2,?O0,?O2,?T0,?T1 in Branches;tauto.\nQed.",
+    "proof_sha256": "30131621de6983423d419eb181b880789109e46a5fea1604a940f5c7c470804b",
+    "statement": "Theorem pn_arm_typed_path p fuel st h state value final :\n NameStores(nStoreGraph st)(heap state) -> NLive st h -> locals state 1=encode h ->\n PNArmPath p fuel state value final ->\n exists ready,\n heap ready=heap state /\\ locals ready 0=locals state 0 /\\ locals ready 1=encode h /\\\n locals ready 3=handleTierWord(encode h) /\\ locals ready 4=handleIndexWord(encode h) /\\\n match nStoreView st h with\n |Some NAnonymous=>PNAnonPath p fuel ready value final\n |Some(NString _ _)=>PNStringPath p fuel ready value final\n |Some(NNumber _ _)=>PNNumberPath p fuel ready value final\n |None=>False end.",
+    "statement_end_line": 44,
+    "statement_sha256": "0fc7c31381110aa41927f9046f1ba788cc01f063402b7518f2bef86d3d1f8bec"
+  },
+  "pn_assigned_put_physical": {
+    "first_line": 128,
+    "last_line": 152,
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionActualPost.v",
+    "proof": "Proof.\n intros FindLookup PutLookup[Stores Slices Pool Physical Keep Flag]FindRun PutRun.\n destruct(pn_put_after_assigned_probe p findFuel putFuel state key result probeValues probeMiddle\n  values final memo FindLookup PutLookup Physical FindRun PutRun)\n as[found[slot[steps[Shape[Found[Middle[Model[Values[Locals[After[Effect Frame]]]]]]]]]]].\n split;[exact Values|split;[exact Locals|constructor]].\n - exact(name_memo_name_stores(nStoreGraph st)(heap state)(heap final)Frame Stores).\n - exact(name_memo_name_slices(heap state)(heap final)Frame Slices).\n - exact(name_memo_pool_ok(heap state)(heap final)Frame Pool).\n - exact After.\n - exact(slkeep_trans before(heap state)(heap final)Keep\n    (name_memo_pool_keep(heap state)(heap final)Frame)).\n - rewrite(proj2(proj2(name_memo_pool_fields(heap state)(heap final)Frame)));exact Flag.\nQed.",
+    "proof_sha256": "1f466d9bd1a83647eca303bf4fdf680c5d67d8442d8167e3092d6f2e8c1bc302",
+    "statement": "Theorem pn_assigned_put_physical before st memo p findFuel putFuel state\n (key result:handle NameKind)probeValues probeMiddle values final :\n lookup p \"pn_find\"=Some AguaCheckerSourceFn1310 ->\n lookup p \"pn_put\"=Some AguaCheckerSourceFn1311 ->\n PNPhysical before st memo(heap state) ->\n invoke p(exec p findFuel)\"pn_find\"[encode key;W 0]state=Ok(probeValues,probeMiddle) ->\n invoke p(exec p putFuel)\"pn_put\"\n  [encode key;W 0;encode result;hd(W 0)probeValues;hd(W 0)(tl probeValues)]\n  (setLocs probeMiddle[2;3;4]probeValues)=Ok(values,final) ->\n values=[W 0] /\\ locals final=locals(setLocs probeMiddle[2;3;4]probeValues) /\\\n PNPhysical before st(namePromotionMemoBind memo key result)(heap final).",
+    "statement_end_line": 139,
+    "statement_sha256": "4745def10589b34146cd2e4039ce7104511cd65a99cfd1ab8a93969c55eea615"
+  },
+  "pn_distinct_name_tags": {
+    "first_line": 26,
+    "last_line": 30,
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionActualEvents.v",
+    "proof": "Proof. vm_compute;tauto. Qed.",
+    "proof_sha256": "b99494eb3c553dd536588bad5eec0fa70cdbc0f08daec8e4ecfe5a1ed1f64e5e",
+    "statement": "Lemma pn_distinct_name_tags :\n eqb(W 0)(W 1)=false /\\ eqb(W 0)(W 2)=false /\\\n eqb(W 1)(W 0)=false /\\ eqb(W 1)(W 2)=false /\\\n eqb(W 2)(W 0)=false /\\ eqb(W 2)(W 1)=false.",
+    "statement_end_line": 30,
+    "statement_sha256": "a8d261a3b0639154a56287f36b87643d7382b1a81886af62cd04e414dac166ec"
+  },
+  "pn_number_typed_calls": {
+    "first_line": 93,
+    "last_line": 116,
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionActualEvents.v",
+    "proof": "Proof.\n intros Stores Fits View Tier Index Path.\n destruct(pn_number_saved_calls p fuel state value final Path)\n as[q[num[childValues[childMiddle[internValues[internMiddle Events]]]]]].\n cbn zeta in Events.\n destruct Events as[Parent[Number[Child[ChildLocals[PromotedFuel[SavedNumber[Intern[Value Final]]]]]]]].\n destruct(pn_arm_number_expr_reads st state h parent number q num\n  Stores Fits View Tier Index Parent Number)as[ParentValue[NumberValue Roundtrip]].\n subst q;exists num,childValues,childMiddle,internValues,internMiddle;cbn zeta.\n split;[exact NumberValue|split;[exact Roundtrip|split;[exact Child|]]].\n split;[exact Intern|split;assumption].\nQed.",
+    "proof_sha256": "6ab11b950fea5e444cbde36a85a7e9936c59f1cb6f51abe8a327f842906e1e20",
+    "statement": "Theorem pn_number_typed_calls p fuel st h parent number state value final :\n NameStores(nStoreGraph st)(heap state) -> NStoreNumbersFit st ->\n nStoreView st h=Some(NNumber parent number) ->\n locals state 3=handleTierWord(encode h) -> locals state 4=handleIndexWord(encode h) ->\n PNNumberPath p fuel state value final ->\n exists num childValues childMiddle internValues internMiddle,\n let saved:=setLoc(setLoc state 5(encode parent))6 num in\n let promoted:=setLocs childMiddle[5]childValues in\n num=W(Z.of_nat number) /\\ Z.to_nat(U num)=number /\\\n invoke p(exec p fuel)\"promote_n\"[locals state 0;encode parent]saved=Ok(childValues,childMiddle) /\\\n invoke p(exec p fuel)\"pi_nnum\"[hd(W 0)childValues;num]promoted=Ok(internValues,internMiddle) /\\\n value=hd(W 0)internValues /\\ final=setLocs internMiddle[8]internValues.",
+    "statement_end_line": 105,
+    "statement_sha256": "5998b6ff7f22bdbc5814d835c214fa23e95980ef6e15d6d24916aba439851dd8"
+  },
+  "pn_physical_initial": {
+    "first_line": 55,
+    "last_line": 60,
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionActualPost.v",
+    "proof": "Proof.\n intros[WF Fits Strings Stores Slices Pool Physical Sound].\n constructor;try assumption;[apply slkeep_refl|reflexivity].\nQed.",
+    "proof_sha256": "01a90609c9ef35f0b6f955271328ec4214502a3c5488c1e3c307ad3977ff5338",
+    "statement": "Lemma pn_physical_initial hashes st rank memo m :\n PNContext hashes st rank memo m -> PNPhysical m st memo m.",
+    "statement_end_line": 57,
+    "statement_sha256": "637622586abe090d447727a4a192b33e618db2366ffd4fab64839d52abd6074a"
+  },
+  "pn_physical_interner": {
+    "first_line": 62,
+    "last_line": 69,
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionActualPost.v",
+    "proof": "Proof.\n intros[Values Locals Checked Context Extension Persistent View Keep Flag].\n destruct Context as[WF Fits Strings Stores Slices Pool Physical Sound].\n constructor;assumption.\nQed.",
+    "proof_sha256": "db9d2ecd4ca6fa4024b37ca522585ade65b2c10c01beaacac0d4f68631bb80cf",
+    "statement": "Lemma pn_physical_interner hashes st rank memo view state values final result after :\n PNInternerPost hashes st rank memo view state values final result after ->\n PNPhysical(heap state)after memo(heap final).",
+    "statement_end_line": 65,
+    "statement_sha256": "3ac6d878cd38afccafb1b0b2b0fa5c27f50b72b64349a056c424a4c3744d4079"
+  },
+  "pn_physical_trans": {
+    "first_line": 71,
+    "last_line": 79,
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionActualPost.v",
+    "proof": "Proof.\n intros[MS ML MP MM FirstKeep FirstFlag][Stores Slices Pool Physical LastKeep LastFlag].\n constructor;try assumption.\n - exact(slkeep_trans before middle final FirstKeep LastKeep).\n - rewrite LastFlag;exact FirstFlag.\nQed.",
+    "proof_sha256": "464e8d9648027df54dd2890ee3d63da15d3dbdf61bec94514413beb416dbb112",
+    "statement": "Lemma pn_physical_trans before middle final middleStore middleMemo after memo :\n PNPhysical before middleStore middleMemo middle -> PNPhysical middle after memo final ->\n PNPhysical before after memo final.",
+    "statement_end_line": 74,
+    "statement_sha256": "2c87532096e1a71b8392342da9e14e1c7df2275030588a9c5cbbf48b8467a07e"
+  },
+  "pn_string_typed_calls": {
+    "first_line": 68,
+    "last_line": 91,
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionActualEvents.v",
+    "proof": "Proof.\n intros Stores Strings Slices View Tier Index Path.\n destruct(pn_string_saved_calls p fuel state value final Path)\n as[q[offset[length[childValues[childMiddle[internValues[internMiddle Events]]]]]]].\n cbn zeta in Events.\n destruct Events as[Parent[Offset[Length[Child[ChildLocals[PromotedFuel[SavedOffset[SavedLength\n  [Intern[Value Final]]]]]]]]]].\n destruct(pn_arm_string_expr_reads st state h parent payload q offset length\n  Stores Strings Slices View Tier Index Parent Offset Length)as[ParentValue Query].\n subst q;exists offset,length,childValues,childMiddle,internValues,internMiddle;cbn zeta.\n split;[exact Query|split;[exact Child|split;[exact Intern|split;assumption]]].\nQed.",
+    "proof_sha256": "628f99a5ec7bee6be4bac7b51b11c10263edd9739cd53b5d9ad5067321c50a18",
+    "statement": "Theorem pn_string_typed_calls p fuel st h parent payload state value final :\n NameStores(nStoreGraph st)(heap state) -> NStoreStringsValid st -> NameStringSlices(heap state) ->\n nStoreView st h=Some(NString parent payload) ->\n locals state 3=handleTierWord(encode h) -> locals state 4=handleIndexWord(encode h) ->\n PNStringPath p fuel state value final ->\n exists offset length childValues childMiddle internValues internMiddle,\n let saved:=setLoc(setLoc(setLoc state 5(encode parent))6 offset)7 length in\n let promoted:=setLocs childMiddle[5]childValues in\n StringQuery(heap state)offset length payload /\\\n invoke p(exec p fuel)\"promote_n\"[locals state 0;encode parent]saved=Ok(childValues,childMiddle) /\\\n invoke p(exec p fuel)\"pi_nstr\"[hd(W 0)childValues;offset;length]promoted=Ok(internValues,internMiddle) /\\\n value=hd(W 0)internValues /\\ final=setLocs internMiddle[8]internValues.",
+    "statement_end_line": 80,
+    "statement_sha256": "0500722b529f3fbeac792783d0c27fc6c3b1b567a43df5c2e596710f58e9bc4f"
+  }
+}

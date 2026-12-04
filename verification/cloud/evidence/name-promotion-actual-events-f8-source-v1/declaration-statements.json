@@ -1,0 +1,48 @@
+{
+  "AguaLArenaNamePromotionActualEvents": {
+    "declarations": {
+      "pn_arm_typed_path": {
+        "sha256": "0fc7c31381110aa41927f9046f1ba788cc01f063402b7518f2bef86d3d1f8bec",
+        "text": "Theorem pn_arm_typed_path p fuel st h state value final :\n NameStores(nStoreGraph st)(heap state) -> NLive st h -> locals state 1=encode h ->\n PNArmPath p fuel state value final ->\n exists ready,\n heap ready=heap state /\\ locals ready 0=locals state 0 /\\ locals ready 1=encode h /\\\n locals ready 3=handleTierWord(encode h) /\\ locals ready 4=handleIndexWord(encode h) /\\\n match nStoreView st h with\n |Some NAnonymous=>PNAnonPath p fuel ready value final\n |Some(NString _ _)=>PNStringPath p fuel ready value final\n |Some(NNumber _ _)=>PNNumberPath p fuel ready value final\n |None=>False end."
+      },
+      "pn_distinct_name_tags": {
+        "sha256": "a8d261a3b0639154a56287f36b87643d7382b1a81886af62cd04e414dac166ec",
+        "text": "Lemma pn_distinct_name_tags :\n eqb(W 0)(W 1)=false /\\ eqb(W 0)(W 2)=false /\\\n eqb(W 1)(W 0)=false /\\ eqb(W 1)(W 2)=false /\\\n eqb(W 2)(W 0)=false /\\ eqb(W 2)(W 1)=false."
+      },
+      "pn_number_typed_calls": {
+        "sha256": "5998b6ff7f22bdbc5814d835c214fa23e95980ef6e15d6d24916aba439851dd8",
+        "text": "Theorem pn_number_typed_calls p fuel st h parent number state value final :\n NameStores(nStoreGraph st)(heap state) -> NStoreNumbersFit st ->\n nStoreView st h=Some(NNumber parent number) ->\n locals state 3=handleTierWord(encode h) -> locals state 4=handleIndexWord(encode h) ->\n PNNumberPath p fuel state value final ->\n exists num childValues childMiddle internValues internMiddle,\n let saved:=setLoc(setLoc state 5(encode parent))6 num in\n let promoted:=setLocs childMiddle[5]childValues in\n num=W(Z.of_nat number) /\\ Z.to_nat(U num)=number /\\\n invoke p(exec p fuel)\"promote_n\"[locals state 0;encode parent]saved=Ok(childValues,childMiddle) /\\\n invoke p(exec p fuel)\"pi_nnum\"[hd(W 0)childValues;num]promoted=Ok(internValues,internMiddle) /\\\n value=hd(W 0)internValues /\\ final=setLocs internMiddle[8]internValues."
+      },
+      "pn_string_typed_calls": {
+        "sha256": "0500722b529f3fbeac792783d0c27fc6c3b1b567a43df5c2e596710f58e9bc4f",
+        "text": "Theorem pn_string_typed_calls p fuel st h parent payload state value final :\n NameStores(nStoreGraph st)(heap state) -> NStoreStringsValid st -> NameStringSlices(heap state) ->\n nStoreView st h=Some(NString parent payload) ->\n locals state 3=handleTierWord(encode h) -> locals state 4=handleIndexWord(encode h) ->\n PNStringPath p fuel state value final ->\n exists offset length childValues childMiddle internValues internMiddle,\n let saved:=setLoc(setLoc(setLoc state 5(encode parent))6 offset)7 length in\n let promoted:=setLocs childMiddle[5]childValues in\n StringQuery(heap state)offset length payload /\\\n invoke p(exec p fuel)\"promote_n\"[locals state 0;encode parent]saved=Ok(childValues,childMiddle) /\\\n invoke p(exec p fuel)\"pi_nstr\"[hd(W 0)childValues;offset;length]promoted=Ok(internValues,internMiddle) /\\\n value=hd(W 0)internValues /\\ final=setLocs internMiddle[8]internValues."
+      }
+    },
+    "imports": [
+      "AguaL",
+      "AguaLArenaHandle",
+      "AguaLArenaHandleFields",
+      "AguaLArenaLevelColumnCode",
+      "AguaLArenaMemory",
+      "AguaLArenaNameGraph",
+      "AguaLArenaNamePromotionActualReads",
+      "AguaLArenaNamePromotionArmTrace",
+      "AguaLArenaNamePromotionControl",
+      "AguaLArenaNamePromotionReaderExpr",
+      "AguaLArenaNamePromotionSavedCalls",
+      "AguaLArenaNameStores",
+      "AguaLArenaNameStringSlices",
+      "AguaLArenaTypedNameLevelStore",
+      "AguaLArenaTypedNameProjection",
+      "AguaLArenaTypedNamePromotionReaders",
+      "AguaLArenaTypedNameRank",
+      "AguaLArenaTypedNameStringBytes",
+      "AguaLTypedNameStringQuery",
+      "X64Words"
+    ],
+    "lines": 122,
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionActualEvents.v",
+    "proofs": 4,
+    "sha256": "7fa9f87439062c00560764b8043853553daf51f47e671da1dc4ebc5d7a07d526"
+  }
+}

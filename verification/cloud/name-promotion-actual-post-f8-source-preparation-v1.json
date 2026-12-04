@@ -1,0 +1,133 @@
+{
+  "F9_claimed": false,
+  "actual_coqdep_compiler_kernel_native_process_or_lock": false,
+  "actual_second_probe_model_and_write_frame_derived": true,
+  "all875_previous_rows_and_order_targets_preserved": true,
+  "all_source_and_controls_before_after_equal": true,
+  "current_PersistentOps_sha256": "7c53986f3a8f471ec65aa63705cbcbf99858dfd045bfdc79306bc3c738f44349",
+  "earlier_lexical_extra_closing_bracket_corrected_before_freeze": true,
+  "exact_approved_nine_field_PNActualPost": true,
+  "execution_authorization": false,
+  "existing_source_or_frozen_map_edits": false,
+  "full_port_complete": false,
+  "generated_source_resolution": {
+    "/workspace/.proof-native/linux-generated/AguaCheckerSourceData.v": {
+      "expected_sha256": "1a277005e04ca398437fa3caada056f75e3ec4e7b28ba939df5af27481c4b335",
+      "live_source_read": false,
+      "retained_snapshot": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/name-promotion-control-f7-independent-source-v2/generated-source-snapshots/AguaCheckerSourceData.v"
+    },
+    "/workspace/.proof-native/linux-generated/AguaCheckerSourcePart040.v": {
+      "expected_sha256": "718e738513c726d4e6960f9c14d9a1034e0074b37a1b068a73cdf7555d44be8d",
+      "live_source_read": false,
+      "retained_snapshot": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/name-promotion-control-f7-independent-source-v2/generated-source-snapshots/AguaCheckerSourcePart040.v"
+    },
+    "/workspace/.proof-native/linux-generated/AguaCheckerSourcePart041.v": {
+      "expected_sha256": "9d0b9861f395ab48ac7342f0a442c700a31249a1396a62524ab90a7136c36044",
+      "live_source_read": false,
+      "retained_snapshot": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/name-promotion-control-f7-independent-source-v2/generated-source-snapshots/AguaCheckerSourcePart041.v"
+    },
+    "/workspace/.proof-native/linux-generated/AguaCheckerSourcePart042.v": {
+      "expected_sha256": "5e5d8b83f67e63e0eae90f65279ec35266a5abd2a0cce60ff6df6fd6b2e11226",
+      "live_source_read": false,
+      "retained_snapshot": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/name-promotion-control-f7-independent-source-v2/generated-source-snapshots/AguaCheckerSourcePart042.v"
+    }
+  },
+  "internal_six_field_PNPhysical_not_capstone_premise": true,
+  "local_edges": 8723,
+  "new_proof_scripts": 8,
+  "new_source_lines": 162,
+  "pins": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/name-promotion-actual-post-f8-linux-source-pins-v1.json",
+    "sha256": "db7dac924b8ec4babc551cd5a2fdc715001f96312566cb45d4b271a5a612a734"
+  },
+  "plan": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/name-promotion-actual-post-f8-linux-dependencies-v1.json",
+    "sha256": "116533c90268838567ae689e78e66d936f8ce6f3c9c685f624f11441ec01aef6"
+  },
+  "proof_acceptance": false,
+  "raw_flag_and_pool_keep_composed": true,
+  "recursive_actual_F8_theorem_claimed": false,
+  "schema": "name_promotion_actual_post_f8_source_preparation_v1",
+  "second_probe_hit_and_miss_both_retained": true,
+  "source_lexical_import_topology_checks_only": true,
+  "source_modules": 876,
+  "sources": {
+    "AguaLArenaNamePromotionActualPost": {
+      "declarations": {
+        "PNActualPost": {
+          "sha256": "db308419de842224e1ee4529d979af6c2df22ca23b705622edbaaafe7454e471",
+          "text": "Record PNActualPost hashes st rank h state values final nextMemo result after afterRank : Prop := {\n pn_actual_values:values=[encode result];\n pn_actual_locals:locals final=locals state;\n pn_actual_semantic:NPromotionPost hashes st rank h nextMemo result after afterRank;\n pn_actual_stores:NameStores(nStoreGraph after)(heap final);\n pn_actual_slices:NameStringSlices(heap final);\n pn_actual_pool:PoolOK(heap final);\n pn_actual_memo:NamePromotionMemoPhysical(heap final)nextMemo;\n pn_actual_keep:PoolSlKeep(heap state)(heap final);\n pn_actual_flag:scratchFlag(heap final)=scratchFlag(heap state)\n}."
+        },
+        "PNPhysical": {
+          "sha256": "3893b800cb0b07ab452742840548b9a3865d9cff577d041c8a90978eaa92997c",
+          "text": "Record PNPhysical before after memo final : Prop := {\n pn_physical_stores:NameStores(nStoreGraph after)final;\n pn_physical_slices:NameStringSlices final;\n pn_physical_pool:PoolOK final;\n pn_physical_memo:NamePromotionMemoPhysical final memo;\n pn_physical_keep:PoolSlKeep before final;\n pn_physical_flag:scratchFlag final=scratchFlag before\n}."
+        },
+        "pn_actual_context": {
+          "sha256": "5ae79f33bbc5b211f2ae2fbc599215f24b28833bedad09865e3c54e7d0ca28e2",
+          "text": "Lemma pn_actual_context hashes st rank h state values final nextMemo result after afterRank :\n PNActualPost hashes st rank h state values final nextMemo result after afterRank ->\n PNContext hashes after afterRank nextMemo(heap final)."
+        },
+        "pn_actual_from_arm": {
+          "sha256": "fae8c676e64c0c8085775e4183e190b190672bedf568ed553c5afa3baa48dc21",
+          "text": "Lemma pn_actual_from_arm hashes fuel st rank memo h state values final nextMemo result after :\n PNContext hashes st rank memo(heap state) -> NLive st h ->\n nPromoteArmChecked hashes fuel memo st h=Some(nextMemo,result,after) ->\n values=[encode result] -> locals final=locals state ->\n PNPhysical(heap state)after nextMemo(heap final) ->\n exists afterRank,PNActualPost hashes st rank h state values final nextMemo result after afterRank."
+        },
+        "pn_actual_from_outer": {
+          "sha256": "a46a4e054da8ac5d58317e3607c98ad4567bd3a3f5c817648fc11f5b07addec4",
+          "text": "Lemma pn_actual_from_outer hashes fuel st rank memo h state values final nextMemo result after :\n PNContext hashes st rank memo(heap state) -> NLive st h ->\n nPromoteChecked hashes fuel memo st h=Some(nextMemo,result,after) ->\n values=[encode result] -> locals final=locals state ->\n PNPhysical(heap state)after nextMemo(heap final) ->\n exists afterRank,PNActualPost hashes st rank h state values final nextMemo result after afterRank."
+        },
+        "pn_actual_physical": {
+          "sha256": "4f67fdc712f9e86afdc1d0dbd808555ada0b9e293462b952a1b9108f55b15c52",
+          "text": "Lemma pn_actual_physical hashes st rank h state values final nextMemo result after afterRank :\n PNActualPost hashes st rank h state values final nextMemo result after afterRank ->\n PNPhysical(heap state)after nextMemo(heap final)."
+        },
+        "pn_assigned_put_physical": {
+          "sha256": "4745def10589b34146cd2e4039ce7104511cd65a99cfd1ab8a93969c55eea615",
+          "text": "Theorem pn_assigned_put_physical before st memo p findFuel putFuel state\n (key result:handle NameKind)probeValues probeMiddle values final :\n lookup p \"pn_find\"=Some AguaCheckerSourceFn1310 ->\n lookup p \"pn_put\"=Some AguaCheckerSourceFn1311 ->\n PNPhysical before st memo(heap state) ->\n invoke p(exec p findFuel)\"pn_find\"[encode key;W 0]state=Ok(probeValues,probeMiddle) ->\n invoke p(exec p putFuel)\"pn_put\"\n  [encode key;W 0;encode result;hd(W 0)probeValues;hd(W 0)(tl probeValues)]\n  (setLocs probeMiddle[2;3;4]probeValues)=Ok(values,final) ->\n values=[W 0] /\\ locals final=locals(setLocs probeMiddle[2;3;4]probeValues) /\\\n PNPhysical before st(namePromotionMemoBind memo key result)(heap final)."
+        },
+        "pn_physical_initial": {
+          "sha256": "637622586abe090d447727a4a192b33e618db2366ffd4fab64839d52abd6074a",
+          "text": "Lemma pn_physical_initial hashes st rank memo m :\n PNContext hashes st rank memo m -> PNPhysical m st memo m."
+        },
+        "pn_physical_interner": {
+          "sha256": "3ac6d878cd38afccafb1b0b2b0fa5c27f50b72b64349a056c424a4c3744d4079",
+          "text": "Lemma pn_physical_interner hashes st rank memo view state values final result after :\n PNInternerPost hashes st rank memo view state values final result after ->\n PNPhysical(heap state)after memo(heap final)."
+        },
+        "pn_physical_trans": {
+          "sha256": "2c87532096e1a71b8392342da9e14e1c7df2275030588a9c5cbbf48b8467a07e",
+          "text": "Lemma pn_physical_trans before middle final middleStore middleMemo after memo :\n PNPhysical before middleStore middleMemo middle -> PNPhysical middle after memo final ->\n PNPhysical before after memo final."
+        }
+      },
+      "imports": [
+        "AguaCheckerSourcePart040",
+        "AguaL",
+        "AguaLArenaHandle",
+        "AguaLArenaMemory",
+        "AguaLArenaNamePromotionActualContext",
+        "AguaLArenaNamePromotionActualReads",
+        "AguaLArenaNamePromotionMemoCalls",
+        "AguaLArenaNamePromotionMemoCodec",
+        "AguaLArenaNamePromotionMemoFrames",
+        "AguaLArenaNamePromotionMemoPhysical",
+        "AguaLArenaNamePromotionMemoSound",
+        "AguaLArenaNameStores",
+        "AguaLArenaNameStringSlices",
+        "AguaLArenaPool",
+        "AguaLArenaPoolGrow0",
+        "AguaLArenaTypedNameLevelStore",
+        "AguaLArenaTypedNamePersistentOps",
+        "AguaLArenaTypedNamePersistentOverlays",
+        "AguaLArenaTypedNameProjection",
+        "AguaLArenaTypedNamePromotionArm",
+        "AguaLArenaTypedNamePromotionChecked",
+        "AguaLArenaTypedNamePromotionExtension",
+        "AguaLArenaTypedNamePromotionSuccess",
+        "AguaLArenaTypedNamePromotionWF",
+        "AguaLArenaTypedNameRank",
+        "AguaLArenaTypedNameStringBytes",
+        "X64Words"
+      ],
+      "lines": 162,
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionActualPost.v",
+      "proofs": 8,
+      "sha256": "a9dc8488842b1fb4c21331208cfbca5dcfcc2287d4bfde81f9663ff52446276f"
+    }
+  }
+}
