@@ -5,12 +5,12 @@
     embedded While, copied-query validity, promotion and reset remain open. *)
 From Stdlib Require Import Lists.List Strings.String ZArith.ZArith Bool.Bool micromega.Lia.
 From ConLeche Require Import X64Words X64CompilerBin AguaL AguaLBceState
- AguaLArenaMemory AguaLArenaWriteRecord AguaLArenaWriteRecordValue
+ AguaLArenaMemory AguaLArenaSlots AguaLArenaWriteRecord AguaLArenaWriteRecordValue
  AguaLArenaPool AguaLArenaPoolAddress AguaLArenaPoolPrefix
  AguaLArenaNameStringSlices AguaLArenaPoolGrow0 AguaLFrontStrPutPool
  AguaLFrontIdGet AguaCheckerSourcePart041.
 Import ListNotations X64Words X64CompilerBin AguaL AguaLBceState
- AguaLArenaMemory AguaLArenaWriteRecord AguaLArenaWriteRecordValue
+ AguaLArenaMemory AguaLArenaSlots AguaLArenaWriteRecord AguaLArenaWriteRecordValue
  AguaLArenaPool AguaLArenaPoolAddress AguaLArenaPoolPrefix
  AguaLArenaNameStringSlices AguaLArenaPoolGrow0 AguaLFrontStrPutPool AguaLFrontIdGet.
 Open Scope string_scope.

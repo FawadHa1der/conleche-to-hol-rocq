@@ -5,9 +5,9 @@
     promotion, reset, termination, or native correspondence. *)
 From Stdlib Require Import Lists.List Strings.String ZArith.ZArith Bool.Bool micromega.Lia.
 From ConLeche Require Import X64Words X64CompilerBin AguaL AguaLBceState
- AguaLArenaMemory AguaLArenaPool AguaLFrontIdGet AguaCheckerSourcePart041.
+ AguaLArenaMemory AguaLArenaSlots AguaLArenaPool AguaLFrontIdGet AguaCheckerSourcePart041.
 Import ListNotations X64Words X64CompilerBin AguaL AguaLBceState
- AguaLArenaMemory AguaLArenaPool AguaLFrontIdGet.
+ AguaLArenaMemory AguaLArenaSlots AguaLArenaPool AguaLFrontIdGet.
 Open Scope string_scope.
 Open Scope Z_scope.
 Unset Implicit Arguments.

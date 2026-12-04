@@ -1,0 +1,62 @@
+--- AguaLArenaPoolGrow0.v1
++++ AguaLArenaPoolGrow0.v3
+@@ -9,11 +9,11 @@
+     It is NOT nth_error of a backing physical array.  No actual pool_copy0
+     execution, interner, temporary flag change or scratch reset is claimed. *)
+ From Stdlib Require Import Lists.List ZArith.ZArith Bool.Bool micromega.Lia.
+-From ConLeche Require Import X64Words AguaL AguaLArenaMemory AguaLArenaPool
++From ConLeche Require Import X64Words AguaL AguaLArenaMemory AguaLArenaSlots AguaLArenaPool
+  AguaLArenaPoolAddress AguaLArenaPoolPrefix AguaLArenaPoolReadback
+  AguaLArenaNamePoolBytes AguaLArenaHandleBitOps AguaLCoreGrowth
+  AguaLArenaNameStringSlices AguaLFrontStrPutPool.
+-Import ListNotations X64Words AguaL AguaLArenaMemory AguaLArenaPool
++Import ListNotations X64Words AguaL AguaLArenaMemory AguaLArenaSlots AguaLArenaPool
+  AguaLArenaPoolAddress AguaLArenaPoolPrefix AguaLArenaPoolReadback
+  AguaLArenaNamePoolBytes AguaLArenaHandleBitOps AguaLCoreGrowth
+  AguaLArenaNameStringSlices AguaLFrontStrPutPool.
+--- AguaLArenaPoolAlloc0.v1
++++ AguaLArenaPoolAlloc0.v3
+@@ -5,12 +5,12 @@
+     embedded While, copied-query validity, promotion and reset remain open. *)
+ From Stdlib Require Import Lists.List Strings.String ZArith.ZArith Bool.Bool micromega.Lia.
+ From ConLeche Require Import X64Words X64CompilerBin AguaL AguaLBceState
+- AguaLArenaMemory AguaLArenaWriteRecord AguaLArenaWriteRecordValue
++ AguaLArenaMemory AguaLArenaSlots AguaLArenaWriteRecord AguaLArenaWriteRecordValue
+  AguaLArenaPool AguaLArenaPoolAddress AguaLArenaPoolPrefix
+  AguaLArenaNameStringSlices AguaLArenaPoolGrow0 AguaLFrontStrPutPool
+  AguaLFrontIdGet AguaCheckerSourcePart041.
+ Import ListNotations X64Words X64CompilerBin AguaL AguaLBceState
+- AguaLArenaMemory AguaLArenaWriteRecord AguaLArenaWriteRecordValue
++ AguaLArenaMemory AguaLArenaSlots AguaLArenaWriteRecord AguaLArenaWriteRecordValue
+  AguaLArenaPool AguaLArenaPoolAddress AguaLArenaPoolPrefix
+  AguaLArenaNameStringSlices AguaLArenaPoolGrow0 AguaLFrontStrPutPool AguaLFrontIdGet.
+ Open Scope string_scope.
+--- AguaLArenaPoolCopy0Loop.v1
++++ AguaLArenaPoolCopy0Loop.v3
+@@ -5,9 +5,9 @@
+     promotion, reset, termination, or native correspondence. *)
+ From Stdlib Require Import Lists.List Strings.String ZArith.ZArith Bool.Bool micromega.Lia.
+ From ConLeche Require Import X64Words X64CompilerBin AguaL AguaLBceState
+- AguaLArenaMemory AguaLArenaPool AguaLFrontIdGet AguaCheckerSourcePart041.
++ AguaLArenaMemory AguaLArenaSlots AguaLArenaPool AguaLFrontIdGet AguaCheckerSourcePart041.
+ Import ListNotations X64Words X64CompilerBin AguaL AguaLBceState
+- AguaLArenaMemory AguaLArenaPool AguaLFrontIdGet.
++ AguaLArenaMemory AguaLArenaSlots AguaLArenaPool AguaLFrontIdGet.
+ Open Scope string_scope.
+ Open Scope Z_scope.
+ Unset Implicit Arguments.
+--- AguaLArenaPoolCopy0Memory.v1
++++ AguaLArenaPoolCopy0Memory.v3
+@@ -4,10 +4,10 @@
+     Optional old-prefix reads are preserved without defaulting None to zero. *)
+ From Stdlib Require Import Lists.List ZArith.ZArith Bool.Bool micromega.Lia.
+ From ConLeche Require Import X64Words AguaL AguaLArrayWrites AguaLBceState
+- AguaLArenaMemory AguaLArenaWriteRecord AguaLArenaWriteRecordValue
++ AguaLArenaMemory AguaLArenaSlots AguaLArenaWriteRecord AguaLArenaWriteRecordValue
+  AguaLArenaPool AguaLArenaPoolAddress AguaLArenaPoolGrow0 AguaLArenaPoolCopy0Loop.
+ Import ListNotations X64Words AguaL AguaLArrayWrites AguaLBceState
+- AguaLArenaMemory AguaLArenaWriteRecord AguaLArenaWriteRecordValue
++ AguaLArenaMemory AguaLArenaSlots AguaLArenaWriteRecord AguaLArenaWriteRecordValue
+  AguaLArenaPool AguaLArenaPoolAddress AguaLArenaPoolGrow0 AguaLArenaPoolCopy0Loop.
+ Open Scope Z_scope.
+ Unset Implicit Arguments.

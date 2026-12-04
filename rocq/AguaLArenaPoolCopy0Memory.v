@@ -4,10 +4,10 @@
     Optional old-prefix reads are preserved without defaulting None to zero. *)
 From Stdlib Require Import Lists.List ZArith.ZArith Bool.Bool micromega.Lia.
 From ConLeche Require Import X64Words AguaL AguaLArrayWrites AguaLBceState
- AguaLArenaMemory AguaLArenaWriteRecord AguaLArenaWriteRecordValue
+ AguaLArenaMemory AguaLArenaSlots AguaLArenaWriteRecord AguaLArenaWriteRecordValue
  AguaLArenaPool AguaLArenaPoolAddress AguaLArenaPoolGrow0 AguaLArenaPoolCopy0Loop.
 Import ListNotations X64Words AguaL AguaLArrayWrites AguaLBceState
- AguaLArenaMemory AguaLArenaWriteRecord AguaLArenaWriteRecordValue
+ AguaLArenaMemory AguaLArenaSlots AguaLArenaWriteRecord AguaLArenaWriteRecordValue
  AguaLArenaPool AguaLArenaPoolAddress AguaLArenaPoolGrow0 AguaLArenaPoolCopy0Loop.
 Open Scope Z_scope.
 Unset Implicit Arguments.

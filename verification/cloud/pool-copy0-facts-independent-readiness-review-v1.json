@@ -1,0 +1,155 @@
+{
+  "compiler_executed": false,
+  "coqdep_executed": false,
+  "created_at_utc": "2026-12-04T01:58:24.771001+00:00",
+  "execution_authorization": false,
+  "existing_plans_or_evidence_modified": false,
+  "frozen_manifests": [
+    {
+      "all_files_match": true,
+      "files_checked": 9,
+      "path": "verification/cloud/evidence/pool-copy0-facts-source-v1/manifest.json",
+      "sha256": "3370643e5424b31d9a80064d5119316796d38d9abe7f333a66c607a4eed4f5ac"
+    },
+    {
+      "all_files_match": true,
+      "files_checked": 7,
+      "path": "verification/cloud/evidence/pool-copy0-source-v1/manifest.json",
+      "sha256": "9f074783acfbf3f381961b88460815b19dc302f8def515332b2e5cae03e96150"
+    }
+  ],
+  "full_port_complete": false,
+  "hash_bindings": {
+    "Facts": {
+      "path": "rocq/AguaLArenaPoolCopy0Facts.v",
+      "sha256": "269705911895d5c9930bf0b9af1a944c8bd8b00ef2683eddd3978eb0d3fcc980"
+    },
+    "Memory": {
+      "path": "rocq/AguaLArenaPoolCopy0Memory.v",
+      "sha256": "771d07b5953e08cbc418587c6bf231a5e678fcb572d78d825186f44e7151db12"
+    },
+    "complete589_pins": {
+      "path": "verification/cloud/pool-copy0-facts-linux-source-pins-v1.json",
+      "sha256": "159489450bc0c6ef7e54a1ef2cedf1eaec2fbd1ce91efd99c30a0554dd7a4729"
+    },
+    "exact589_plan": {
+      "path": "verification/cloud/pool-copy0-facts-linux-dependencies-v1.json",
+      "sha256": "4da4b33af509ff2837ee84db2be22ce08ea1b8c2886b88be35b8a838a7996906"
+    },
+    "old587_launch": {
+      "path": "verification/cloud/pool-copy0-root-reviewed-launch-plan-v1.json",
+      "sha256": "fb3897994c63f5a4da0f681f542c3a458cf9e2434d4a1b4564d7833b994c9fbf"
+    },
+    "old587_plan": {
+      "path": "verification/cloud/pool-copy0-linux-dependencies-v1.json",
+      "sha256": "b7d6580a7778bbab0519a990539c27fbdc8109b6dca6298c60ae51b21338c62b"
+    },
+    "partial583_source_plan": {
+      "path": "/workspace/.proof-native/linux-push-writer-partial583-v1/source-plan.json",
+      "sha256": "1d1094b580e3b4969a13772085fbb64d854def8a7eaeff74695dd84458d13f14"
+    },
+    "peer_review": {
+      "path": "verification/cloud/pool-copy0-facts-independent-source-review-v1.json",
+      "sha256": "8512bbf01529c95f08851d751a59f3e70b962d62648c7089031722ae13d557e2"
+    },
+    "preparation": {
+      "path": "verification/cloud/pool-copy0-facts-source-preparation-v1.json",
+      "sha256": "07c4f4116d39a94865adb40011682e614f72d3e9ccdadc3f96c8ccd55ec46564"
+    },
+    "upstream": {
+      "path": "/workspace/upstream-con-agua/ConAgua/Arena/PromoteCopy.lean",
+      "sha256": "8665cc4006bba52fb910ef619538b1661c3070dcd55fa5a78b15847b0c5fe0ac"
+    }
+  },
+  "hol_executed": false,
+  "kernel_executed": false,
+  "lean_executed": false,
+  "native_executed": false,
+  "open_scope_limits": [
+    "termination and fuel sufficiency",
+    "copied UTF-8/query validity integration",
+    "persistent interning",
+    "whole promotion/reset",
+    "native correspondence",
+    "full-port completion"
+  ],
+  "partial583_source_topology": {
+    "full_origin_chain_revalidated": false,
+    "method": "A module is a source-level reuse candidate only when its source hash and imports match the partial source plan and all dependencies are already candidates in topological order.",
+    "objects_or_receipts_revalidated": false,
+    "potential_compile": 12,
+    "potential_compile_modules": [
+      "AguaLFlowState",
+      "AguaLInitialFlow",
+      "AguaLPhysicalMemory",
+      "AguaLMinimumTableCheck",
+      "AguaCheckerSourceData",
+      "AguaCheckerSourcePart041",
+      "AguaLArenaPoolGrow0",
+      "AguaLArenaPoolAlloc0",
+      "AguaLArenaPoolCopy0Loop",
+      "AguaLArenaPoolCopy0",
+      "AguaLArenaPoolCopy0Memory",
+      "AguaLArenaPoolCopy0Facts"
+    ],
+    "potential_reuse": 577,
+    "reuse_is_provisional": true
+  },
+  "proof_acceptance": false,
+  "proof_jobs_started": 0,
+  "proof_lock_acquired": false,
+  "public_scope_spot_check": [
+    "The public whole-call theorem assumes exact Fn1314/Fn1312 lookups, successful invocation, initial PoolOK, scratch-top lower bound, live source slice, and source-high lower bound. It does not take final heap, growth/keep, payload equality, nonoverlap oracle, or successful-callee-contract premises.",
+    "Allocator facts are premises of the fixed pure-model helper and are derived by the public whole-call theorem.",
+    "The frozen Memory/Facts sources and scope document honestly limit the result to cursor-zero scratch copying with optional old-prefix preservation and original payload equality; the complete arbitrary-index optional cp0W equation and distinct tpool/full ArenaD relations remain open.",
+    "This is a scope spot-check and does not repeat the independent peer mathematical review."
+  ],
+  "readiness_boundary": {
+    "execution_checks_still_required": [
+      "full origin/object/receipt chain validation by the launch workflow",
+      "actual coqdep reconciliation",
+      "ordinary Rocq elaboration",
+      "recursive kernel audit",
+      "root scope acceptance"
+    ],
+    "existing_launch_covers_exact589": false,
+    "existing_launch_expected_compile": 10,
+    "existing_launch_expected_reuse": 577,
+    "existing_launch_plan_modules": 587,
+    "required_for_future589_launch": "A new root-reviewed hash-bound launch decision for exact589 plan and complete589 pins, plus the root serial slot and live admission; this receipt grants none of these."
+  },
+  "ready": false,
+  "remaining_source_map_blockers": [],
+  "review_artifact_only": true,
+  "review_kind": "Independent source-map, freeze, and launch-readiness inspection; public theorem scope spot-check only",
+  "reviewer": "/root/obligation_audit/pool_facts_map_review",
+  "schema": "pool_copy0_facts_independent_readiness_review_v1",
+  "source_files_modified": false,
+  "source_graph": {
+    "all_current_source_hashes_match_plan_and_pins": true,
+    "all_local_source_imports_independently_parsed_and_match": true,
+    "complete_pins": 589,
+    "complete_unique_topological_order": true,
+    "exact_target_reachability": true,
+    "existing_module_order_note": "The new target changes traversal order; preservation was checked per path/hash/import row and every dependency edge, not by requiring the old order to be a subsequence.",
+    "historical_checkpoint": {
+      "path": "verification/x64/checker-typed-name-string-projection-checkpoint.json",
+      "sha256": "29e092855e613083e25bba4efc3be18712504b3565cddda538dd30a835b925b5"
+    },
+    "historical_checkpoint_source_hash_matches": 583,
+    "historical_count_note": "583 historical source matches are distinct from the 577 reusable-source candidates in the partial583 source-plan topology.",
+    "modules": 589,
+    "new_modules": [
+      "AguaLArenaPoolCopy0Facts",
+      "AguaLArenaPoolCopy0Memory"
+    ],
+    "old587_path_hash_import_rows_unchanged": true,
+    "old587_plan_file_unchanged": true,
+    "parser_method": "Independent lexical pass removing nested comments and strings, splitting vernacular commands, and validating From ConLeche Require Import/Export directives; library imports excluded. This is not coqdep.",
+    "source_import_edges": 5375,
+    "statement_hashes_recomputed_and_matched": 21,
+    "unsafe_new_source_declaration_tokens_found": false
+  },
+  "source_map_check_pass": true,
+  "status": "source_map_consistent; exact589_root_launch_binding_and_execution_validation_remain_open"
+}

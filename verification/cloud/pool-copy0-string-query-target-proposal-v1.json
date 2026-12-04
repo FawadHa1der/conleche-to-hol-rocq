@@ -1,0 +1,125 @@
+{
+  "anticipated_dependency_scope": {
+    "existing_union_count": 622,
+    "existing_union_targets": [
+      "AguaLArenaPoolCopy0Facts",
+      "AguaLArenaNameLiveSliceFrame"
+    ],
+    "expected_with_one_new_module": 623,
+    "not_a_frozen_new_plan": true
+  },
+  "compiler_executed": false,
+  "existing_theorems_reused": [
+    "AguaLArenaPoolCopy0Facts.pool_copy0_literal_scratch",
+    "AguaLArenaPoolCopy0Facts.scratch_copy_words",
+    "AguaLArenaPoolCopy0Facts.scratch_copy_new_slice",
+    "AguaLArenaNameLiveSliceFrame.grow0_name_stores",
+    "AguaLArenaNameLiveSliceFrame.grow0_string_query"
+  ],
+  "full_port_complete": false,
+  "kernel_executed": false,
+  "later_actual_wrapper": {
+    "literal": "AguaCheckerSourceFn1282",
+    "literal_text_sha256": "c4b2aab70585fe9c27e49e96442c77b73d4553c14882ce7d190dadfcb3a658b0",
+    "name": "pi_nstr",
+    "proved_in_proposal": false
+  },
+  "new_mathematical_source_written": false,
+  "no_extra_restrictions": [
+    "scratch-top bound is derived, not added to public premises",
+    "no NWF or full ArenaD premise merely to preserve the physical name context",
+    "validity is the original source payload validity, not a newly supplied output validity"
+  ],
+  "not_assumed": [
+    "final StringQuery",
+    "final NameStores",
+    "final NameStringSlices",
+    "Grow0",
+    "SlKeep",
+    "output payload equality",
+    "allocator endpoint",
+    "copy-loop endpoint"
+  ],
+  "preserved_589_launch_candidate": {
+    "path": "verification/cloud/pool-copy0-facts-launch-candidate-v1.json",
+    "sha256": "c3b0d377bc1b6eaca2a759ecbfadb2fe655ccc5f944fbd9a073efbbd76ca082e"
+  },
+  "proof_acceptance": false,
+  "proof_lock_acquired": false,
+  "proposed_module": "AguaLArenaPoolCopy0StringQuery",
+  "proposed_public_theorems": [
+    {
+      "derived_conclusions": [
+        "caller locals restored",
+        "returned=[poolSavedTop(original)]",
+        "U(poolSavedTop(original))<2^40",
+        "StringQuery final heap (poolSavedTop original) length payload",
+        "PoolOK final heap and PoolSlKeep original final"
+      ],
+      "initial_premises": [
+        "exact pool_copy0/Fn1314 and pool_alloc0/Fn1312 program lookups",
+        "actual successful invoke pool_copy0(offset,length)",
+        "PoolOK original heap",
+        "StringQuery original heap offset length payload",
+        "2^40 <= U(offset)"
+      ],
+      "name": "pool_copy0_literal_string_query",
+      "proof_steps": [
+        "derive 2^40<=original poolTop from source high, live-slice bound, and unsigned length nonnegativity",
+        "apply existing actual pool_copy0_literal_scratch",
+        "take destination live/low from scratch_copy_new_slice",
+        "retain original StringStorage.Valid payload; rewrite scratch_copy_words into original query word equality"
+      ]
+    },
+    {
+      "additional_initial_premises": [
+        "NameStores graph original heap",
+        "NameStringSlices original heap"
+      ],
+      "derived_conclusions": [
+        "all preceding copied-query conclusions",
+        "NameStores same graph final heap",
+        "NameStringSlices final heap",
+        "every old StringQuery remains true at its original offset/length with identical payload"
+      ],
+      "name": "pool_copy0_literal_name_context",
+      "proof_steps": [
+        "derive growth from actual call via the first theorem or its shared scratch result",
+        "apply grow0_name_stores to the same original graph",
+        "apply grow0_string_query to each old query; no successful readback or final context assumed"
+      ]
+    }
+  ],
+  "recorded_utc": "2026-12-04T01:58:51.719993+00:00",
+  "remaining_after_this_target": [
+    "ordinary elaboration and fresh recursive kernel checks of all new source",
+    "pi_nstr literal control-flow and exact copy/flag/callee/restore fuel linkage",
+    "flag clearing/restoration with transient typed-name invariant and physical relations",
+    "persistent interning without incorrectly requiring cross-tier freshness after copy",
+    "recursive promote_n/memoization and concrete scratch reset",
+    "full ArenaD and native correspondence/final audit"
+  ],
+  "schema": "pool_copy0_string_query_target_proposal_v1",
+  "source_sha256": {
+    "/workspace/.proof-native/linux-generated/AguaCheckerSourcePart040.v": "718e738513c726d4e6960f9c14d9a1034e0074b37a1b068a73cdf7555d44be8d",
+    "/workspace/upstream-con-agua/ConAgua/Arena/Promote.lean": "74ff2b90042c8274919f974e982e9167be57abe9e74c362355f852484f7367bd",
+    "/workspace/upstream-con-agua/ConAgua/Arena/PromoteCopy.lean": "8665cc4006bba52fb910ef619538b1661c3070dcd55fa5a78b15847b0c5fe0ac",
+    "/workspace/upstream-con-agua/ConAgua/Arena/PromoteN.lean": "47b1a0a2c08eb2e849085f81a646200041ddf927ce6dc041dbad9ce77da1c5de",
+    "/workspace/upstream-con-agua/ConAgua/Arena/PromotePi.lean": "3a452753dc1e7fc23e20c95852aca8ecef126395db292ebfa4274f436c0e59eb",
+    "rocq/AguaLArenaNameLiveSliceFrame.v": "bccf4d56c8ac60dd1d999ee49ec982baf29b27998cc66a7008d47a109c21dc94",
+    "rocq/AguaLArenaNameStringSlices.v": "9deeeb0d098f9d6bf006fde9896970b81958110674ac5a065f7268b0e6229abb",
+    "rocq/AguaLArenaPoolCopy0Facts.v": "269705911895d5c9930bf0b9af1a944c8bd8b00ef2683eddd3978eb0d3fcc980",
+    "rocq/AguaLArenaPoolPrefix.v": "6dd2814cb394a46223b880d5626a20ef78b56559ca653c29f3d0b5a5e6c20009",
+    "rocq/AguaLArenaTypedNamePromotionWF.v": "2a537c2eb3928c55802e138a901199d1a4c2a3a5b6dcda9481d17bd14664b398",
+    "rocq/AguaLTypedNameStringInternLoaded.v": "0e5ea4a04e453e40b84a3ba221fb0d0e05f8c64b03478ada9ec5d11f1713e578",
+    "rocq/AguaLTypedNameStringQuery.v": "88fc6bb3ce15784228c6722fa241f04e46ad6145c45414a86ec6e5e3e163740f"
+  },
+  "status": "proposed_to_root_before_any_new_source_draft",
+  "upstream_commit": "25e131275d8e9df910c725eb770326f10a25a04e",
+  "upstream_mapping": {
+    "PromoteCopy.lean:358 copy0_facts": "new copied live persistent slice and original word payload",
+    "PromotePi.lean:292 pc_cases": "copy branch retains arena observations and SlKeep, feeds persistent slice to piW",
+    "PromotePi.lean:379 piNStr_rel0": "persistent string interner requires low live slice carrying exact string words",
+    "PromotePi.lean:423 piNStr_rel": "slice equality transports the same original string into piNStr_rel0"
+  }
+}
