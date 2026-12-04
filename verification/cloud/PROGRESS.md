@@ -829,3 +829,19 @@ resources are unchanged. The request changes only plan/pins/build paths,
 retaining577 original583 reuse candidates and117 fresh compiles. A separately
 reviewed outer launcher and actual resource admission are still required.
 Neither source clearance accepts a proof or sets full_port_complete=true.
+
+### 2026-12-04 native archival V3 and observer V1 source rejections
+
+Failure-only archiverV3 passed64 author and6 independent parser checks, but
+peer57bb4d50/rootec60654f preserve two synthetic scope escapes: generic
+extra_controls can copy a tool-distribution file or unrelated generation while
+the manifest claims neither was copied. No actual archive ran. V4 must apply
+one scope gate before every caller-controlled read; the narrow approved scope
+and all previous gzip/tar/identity protections remain binding.
+
+Observer-interfaceV1 was rejected by peerc8054091/root53a04135. Both retained
+Lake Env.vars definitions emit four LAKE_CACHE_* assignments absent from the
+closed child observation schema, so complete forwarding cannot be checked.
+SeparateV2 design correction is authorized; actual probes, resources, loader
+provider authentication and successful-default prerequisites remain open.
+The existing upstream admissions are not waived. Full completionfalse.

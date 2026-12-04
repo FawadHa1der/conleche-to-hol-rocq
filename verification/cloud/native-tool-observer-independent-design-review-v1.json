@@ -1,0 +1,161 @@
+{
+  "actual_bindings": null,
+  "actual_capabilities": null,
+  "actual_observation": false,
+  "actual_registry": null,
+  "actual_tool_facts": null,
+  "binary_or_proc_reads": false,
+  "candidate_modified": false,
+  "child_agents_spawned": false,
+  "commit_created": false,
+  "compiler_isa_correspondence": false,
+  "design_cleared": false,
+  "disposition": "changes_required",
+  "evidence": [
+    {
+      "bytes": 6803,
+      "path": "verification/cloud/evidence/native-tool-observer-independent-design-review-v1/check_metadata.py",
+      "sha256": "bfbc178a70d04fdacac64d0052f92f1cef23076ac2803cb3b73d758322cfcbf3"
+    },
+    {
+      "bytes": 20030,
+      "path": "verification/cloud/evidence/native-tool-observer-independent-design-review-v1/metadata-check.json",
+      "sha256": "760ab00166a70ca467b4d365470a683f1083b20c22b66144e8e634e54199afa7"
+    },
+    {
+      "bytes": 6910,
+      "path": "verification/cloud/evidence/native-tool-observer-independent-design-review-v1/REVIEW.md",
+      "sha256": "7b495039944e13407cd6296c44d56a4973c9128db1c7763fcf28485c660ae57b"
+    }
+  ],
+  "execution_authorized": false,
+  "findings": [
+    {
+      "demonstration": "Four synthetic pairs of distinct full maps have identical B projections; no live observer or parser acceptance was tested.",
+      "document_anchor": "verification/cloud/NATIVE_TOOL_OBSERVER_INTERFACE_V1.md:129",
+      "id": "OBS-V1-01",
+      "impact": "The closed B report cannot support the promised complete Env.vars forwarding comparison with exact unset-versus-set semantics for these four names.",
+      "required_change": "Publish a separately reviewed correction, preserving frozen V1, which observes all four names with expected null values under the selected map, or narrows the claim and independently authenticates their absence.",
+      "schema_locations": [
+        "raw_schema.types.EnvProjection.assignments.exact_selected_linux_name_order",
+        "raw_schema.types.Environment.exact_names_order",
+        "raw_schema.lake_child_additional_fields"
+      ],
+      "severity": "blocking_design_inconsistency",
+      "source_anchors": {
+        "conagua": {
+          "LAKE_CACHE_ARTIFACT_ENDPOINT": {
+            "line": 298,
+            "text": "(\"LAKE_CACHE_ARTIFACT_ENDPOINT\", env.cacheArtifactEndpoint?),"
+          },
+          "LAKE_CACHE_KEY": {
+            "line": 297,
+            "text": "(\"LAKE_CACHE_KEY\", env.cacheKey?),"
+          },
+          "LAKE_CACHE_REVISION_ENDPOINT": {
+            "line": 299,
+            "text": "(\"LAKE_CACHE_REVISION_ENDPOINT\", env.cacheRevisionEndpoint?),"
+          },
+          "LAKE_CACHE_SERVICE": {
+            "line": 300,
+            "text": "(\"LAKE_CACHE_SERVICE\", env.cacheService?.map (\u00b7.toString)),"
+          }
+        },
+        "conleche": {
+          "LAKE_CACHE_ARTIFACT_ENDPOINT": {
+            "line": 298,
+            "text": "(\"LAKE_CACHE_ARTIFACT_ENDPOINT\", env.cacheArtifactEndpoint?),"
+          },
+          "LAKE_CACHE_KEY": {
+            "line": 297,
+            "text": "(\"LAKE_CACHE_KEY\", env.cacheKey?),"
+          },
+          "LAKE_CACHE_REVISION_ENDPOINT": {
+            "line": 299,
+            "text": "(\"LAKE_CACHE_REVISION_ENDPOINT\", env.cacheRevisionEndpoint?),"
+          },
+          "LAKE_CACHE_SERVICE": {
+            "line": 300,
+            "text": "(\"LAKE_CACHE_SERVICE\", env.cacheService?.map (\u00b7.toString)),"
+          }
+        }
+      },
+      "title": "Closed B environment report omits four source-emitted Env.vars assignments",
+      "unobserved_assignments": [
+        "LAKE_CACHE_KEY",
+        "LAKE_CACHE_ARTIFACT_ENDPOINT",
+        "LAKE_CACHE_REVISION_ENDPOINT",
+        "LAKE_CACHE_SERVICE"
+      ]
+    }
+  ],
+  "full_port_complete": false,
+  "integrity": {
+    "candidate_identity_verified": true,
+    "input_hashes_unchanged_after_check": true,
+    "manifest_files_verified": 58,
+    "nonlocal_lists_match_frozen_projection": {
+      "4.35.0": 16,
+      "4.37.0-nightly-2026-10-20": 34
+    },
+    "repository_pins_verified": 17,
+    "saved_inventory_metadata_verified": 2,
+    "source_definition_anchors_verified": 96,
+    "source_snapshots_verified": {
+      "conagua": 27,
+      "conleche": 27
+    }
+  },
+  "lock_acquisition": false,
+  "native_or_proof_commands_run": false,
+  "native_output_reads": false,
+  "observer_implementation": false,
+  "parent_reported_native_conagua_failure": {
+    "both_successful_defaults_gate_satisfied": false,
+    "bypass_authorized": false,
+    "fact": "Pinned upstream Challenge proof audit failed at two sorrys.",
+    "independently_reread": false
+  },
+  "proof_acceptance": false,
+  "resource_approved": false,
+  "reviewed_candidate_inputs": {
+    "verification/cloud/NATIVE_TOOL_OBSERVER_INTERFACE_V1.md": {
+      "bytes": 19533,
+      "sha256": "8110b69c0e93dc74a0f76415f2d35e838f0ae548422ce9e64e5abe1f4af2ecc2"
+    },
+    "verification/cloud/evidence/native-tool-observer-interface-v1/manifest.json": {
+      "bytes": 9859,
+      "sha256": "24d68326794955187d947ebec345ae9e4b91e1dff964bbdb1b3f123ba2288fd6"
+    },
+    "verification/cloud/native-helper-build-worker-root-design-review-v1.json": {
+      "bytes": 17097,
+      "sha256": "290b63c8555b2bae7c10facf6a1565678d1405b8417df677af5a1eaabc28a6c5"
+    },
+    "verification/cloud/native-tool-observer-interface-design-v1.json": {
+      "bytes": 55829,
+      "sha256": "e596b94cfec869687d3f44a6cdce047beff47dff79ce9543c6c28ed46b87f77d"
+    }
+  },
+  "reviewer": "independent agent native_observer_review",
+  "runtime_acceptance": false,
+  "schema": "native_tool_observer_independent_design_review_v1",
+  "scope": "SOURCE-ONLY DESIGN; repository snapshots and metadata only",
+  "source_review_conclusions": [
+    "Primitive getters and wrapper return types match the design; opaque values were not observed.",
+    "Collocated no-Elan installation branch and ordered FFI/Env projections match selected source; actual branch endpoints and bytes remain unauthenticated.",
+    "Explicit absent .toml selects config-free lake env branch without loadWorkspace; concrete startup path/--run behavior remains open.",
+    "B must not recompute Env.compute under forwarded values.",
+    "Fixed nonlocal lists match source projection; root selection then deep-file absence fails without later-root fallback.",
+    "Companion loading and later workspace shadowing must be authenticated separately.",
+    "Raw schema, primitive typing, bounded strict parser, single JSON/LF and ACK are requirements only; no executable implementation was tested.",
+    "B child values do not directly observe Lake capability/version/target; provider equivalence gate stays open.",
+    "Worker process-group and final filesystem closure requirements retain sampled/persistent observation limits."
+  ],
+  "unmet_prerequisites": [
+    "Both successful default audits and actual V2 stage audit before observer output creation.",
+    "Exact separately hashed and reviewed four probe sources/imports and Lean CLI --run startup/output semantics.",
+    "Source-reviewed loader/provider reconstruction or separately reviewed bounded observation method.",
+    "Concrete private roots, complete constructed environment/endpoint inventory and full current installation authentication.",
+    "Actual measurements, exact resource plan and launch review."
+  ]
+}

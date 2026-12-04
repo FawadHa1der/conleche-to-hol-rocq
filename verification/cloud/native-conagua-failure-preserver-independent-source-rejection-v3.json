@@ -1,0 +1,163 @@
+{
+  "actual_archive_created": false,
+  "actual_execution_authorized": false,
+  "actual_job_or_lock": false,
+  "actual_native_tool_proc_terminal_or_log_reads": false,
+  "actual_preservation_request_or_certificate_created": false,
+  "build_integrity_accepted": false,
+  "finding": {
+    "counterexamples": [
+      {
+        "case": "extra_controls_native_tools_scope_escape",
+        "selected_tool_file_copied_despite_false_scope_flag": true,
+        "undesired_behavior_reproduced": true
+      },
+      {
+        "case": "extra_controls_unrelated_generation_scope_escape",
+        "undesired_behavior_reproduced": true,
+        "unrelated_generation_file_copied_despite_false_scope_flag": true
+      }
+    ],
+    "id": "V3-SCOPE-1",
+    "issue": "The protected-prefix rejection applies to root diagnosis references but not to generic extra_controls. Explicit extra control paths under the selected tool distribution or an unrelated native generation are read and archived, yet the manifest reports selected_distribution_or_unrelated_generations_copied=false.",
+    "required_repair": "Apply a centralized source-scope gate to every caller-controlled preservation input before opening it. Reject selected tool prefixes and unrelated native generations, while allowing only the three selected original trees, explicitly scoped repository/source/evidence controls and the exact recorded Python leaf alias/target exception. Keep immutable diagnosis snapshots and required frozen controls usable; add before-read refusal tests.",
+    "root_scope_decision": "Root confirmed that per-file selected-distribution/unrelated-generation copies are outside the approved failure-preservation scope; the scope and false flags must be preserved.",
+    "severity": "blocker",
+    "source_lines": "377-391; 795-798; 424-464; 834"
+  },
+  "frozen_sources_modified": false,
+  "full_port_complete": false,
+  "independent_evidence_manifest": {
+    "bytes": 2085,
+    "path": "verification/cloud/evidence/native-conagua-failure-preserver-independent-review-v3/manifest.json",
+    "sha256": "f3c9bbf5c95e9a55750abfa6e897911eddb106df5d0be671ac04243b2c7f6b68"
+  },
+  "limitations_and_next_step": [
+    "The reviewer read source, approved source contracts and saved preparation metadata only. The author separately disclosed authorized actual terminal diagnostic reads; those were not repeated by this reviewer.",
+    "The twelve literal digests were compared to the approved proposal, not to live terminal/phase/artifact/log files. No actual failed-generation evidence was independently authenticated here.",
+    "V3 remains frozen and unapproved for actual preservation. Root requested a separate V4 source repair of this scope gap, preserving V1/V2/V3 and every diagnostic.",
+    "Actual resource/disk admission, scheduling, terminal request freezing and archive execution remain separate root decisions. Source review grants no successful build, audit, certificate, helper, proof or full-port acceptance."
+  ],
+  "original_native_sources_modified": false,
+  "preserved_and_source_contract_anchors_rechecked": [
+    {
+      "bytes": 10070,
+      "path": "verification/cloud/NATIVE_CONAGUA_FAILURE_PRESERVATION_CONTRACT_V3_PROPOSAL.md",
+      "sha256": "4988ac751a620fc4af199eae37bae7f435054e48600bd0bcdbd5f55d3466f082"
+    },
+    {
+      "bytes": 1726,
+      "path": "verification/cloud/native-conagua-failure-preservation-root-contract-review-v3.json",
+      "sha256": "dc02488c2679aae4f0082cbebca4b29af7ef3d282d7f1f9373d5a66d44277e27"
+    },
+    {
+      "bytes": 8283,
+      "path": "verification/cloud/native-conagua-preserver-independent-source-rejection-v2.json",
+      "sha256": "10be9e94548bcdcd258426456d2a3e53fdcdc2b83493019247c626a209b82db4"
+    },
+    {
+      "bytes": 21379,
+      "path": "verification/cloud/preserve_native_conagua_v1.py",
+      "sha256": "1dca6fd610a85830c81c3ab39950005487258c8d1a5d4b317bf1be877770fa7f"
+    },
+    {
+      "bytes": 32858,
+      "path": "verification/cloud/preserve_native_conagua_v2.py",
+      "sha256": "17412a583fabfa7261f8991d1025b6bcfc661dcc1f50405b9701b4881337454e"
+    },
+    {
+      "bytes": 26354,
+      "path": "verification/cloud/test_preserve_native_conagua_v2.py",
+      "sha256": "c2be3c50f5279ac676368fc73b0e74396f7fb1e9e9e2b806484adf61c8596cc2"
+    },
+    {
+      "bytes": 17738,
+      "path": "verification/cloud/linux_job.py",
+      "sha256": "d6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6"
+    },
+    {
+      "bytes": 28457,
+      "path": "verification/cloud/build_native_lean_core.py",
+      "sha256": "f858d008d70dd93310332ecf31040f1ac9b18c3e8d22e1cbef8e898c65c4af88"
+    }
+  ],
+  "proof_acceptance": false,
+  "reviewer": "/root/toolchain/copy_facts_review",
+  "schema": "native_conagua_failure_preserver_independent_source_rejection_v3",
+  "source_clearance": false,
+  "source_freeze": {
+    "bytes": 2343,
+    "path": "verification/cloud/evidence/native-conagua-failure-preserver-source-v3/source-freeze.json",
+    "sha256": "453512bd4a0a17501428048f4a061e547887b546003429e89c3d24667845fd62"
+  },
+  "source_preparation": {
+    "bytes": 3349,
+    "path": "verification/cloud/evidence/native-conagua-failure-preserver-source-v3/source-preparation.json",
+    "sha256": "dcf15839ff49e0be733a866f452752155b99a33df1d14f3d0cdf13c1f467b2bd"
+  },
+  "source_snapshot_pairs": [
+    {
+      "equal": true,
+      "snapshot": {
+        "bytes": 9626,
+        "path": "verification/cloud/evidence/native-conagua-failure-preserver-source-v3/NATIVE_CONAGUA_FAILURE_PRESERVATION_V3.md",
+        "sha256": "e2148e403c774890fcc3ef4f043a01350e4a618455500dac1dc1476f30c83c1a"
+      },
+      "source": {
+        "bytes": 9626,
+        "path": "verification/cloud/NATIVE_CONAGUA_FAILURE_PRESERVATION_V3.md",
+        "sha256": "e2148e403c774890fcc3ef4f043a01350e4a618455500dac1dc1476f30c83c1a"
+      }
+    },
+    {
+      "equal": true,
+      "snapshot": {
+        "bytes": 49419,
+        "path": "verification/cloud/evidence/native-conagua-failure-preserver-source-v3/preserve_native_conagua_failure_v3.py",
+        "sha256": "e10a93f12535f3f973e645160496e8ed407f636b4ab80cbb0e6d01b80b1fc2d0"
+      },
+      "source": {
+        "bytes": 49419,
+        "path": "verification/cloud/preserve_native_conagua_failure_v3.py",
+        "sha256": "e10a93f12535f3f973e645160496e8ed407f636b4ab80cbb0e6d01b80b1fc2d0"
+      }
+    },
+    {
+      "equal": true,
+      "snapshot": {
+        "bytes": 38306,
+        "path": "verification/cloud/evidence/native-conagua-failure-preserver-source-v3/test_preserve_native_conagua_failure_v3.py",
+        "sha256": "397296cacaded041fd5e70b2b577ff64cba4a83c4169d52fa429ff878b965b3a"
+      },
+      "source": {
+        "bytes": 38306,
+        "path": "verification/cloud/test_preserve_native_conagua_failure_v3.py",
+        "sha256": "397296cacaded041fd5e70b2b577ff64cba4a83c4169d52fa429ff878b965b3a"
+      }
+    }
+  ],
+  "status": "narrow_scope_rejection_frozen_v3_preserved",
+  "successful_native_audit_run": false,
+  "twelve_failure_digest_literals_match_approved_proposal": true,
+  "validated_v3_repairs_and_boundaries": [
+    "The full six-field leader matches frozen linux_job.py and succeeds in a synthetic failed-attempt roundtrip.",
+    "The failure gate binds exactly twelve digest literals from the approved proposal, retains exit one/failed statuses and admitted-warning diagnosis, and does not invent a successful audit or output hashes in the failed receipt.",
+    "Same-buffer input parsing, inode/ancestor ownership, Git/payload exclusion, hardlink topology and retained output closure remain present; all old attack regressions pass.",
+    "StrictGzipReader validates a single fixed-header gzip stream through CRC/ISIZE and physical EOF and rejects appended members or even zero compressed suffixes.",
+    "Independent physical tar framing consumes decompressed bytes, validates record/padding/end structure and bounded PAX metadata, and agrees with semantic payload member count.",
+    "Embedded inventory metadata is checked and archive owner names are empty, preserving numeric ownership semantics.",
+    "Independent long UTF-8/PAX path, long symlink target and internal hardlink roundtrip succeeds while failure/build/audit acceptance flags remain false.",
+    "Tiny 17-byte stream chunk probes reproduce the original bytes with bounded reader state; malformed headers, partial tar data and duplicate/unsupported/nonfinite PAX values refuse."
+  ],
+  "validation": {
+    "all_v1_and_v2_regressions_in_author_suite": true,
+    "author_exit_code": 0,
+    "author_tests_independently_rerun": 64,
+    "independent_cases": 8,
+    "independent_exit_code": 0,
+    "original_spec_freeze_and_source_files_modified": false,
+    "positive_or_refusal_checks": 6,
+    "real_process_network_lock_and_nonfixture_byte_fd_reads_blocked_in_fixtures": true,
+    "undesired_scope_behaviors_reproduced": 2
+  }
+}
