@@ -1,0 +1,117 @@
+{
+  "busy_other": {
+    "line": 38,
+    "statement": "Lemma busy_other table actor t observer:observer<>actor->busy(R.put table actor t)observer=busy table observer.",
+    "statement_sha256": "458f33123aad1ccd5094b307abd783c4dc80cd5810cef8fd6a0c1157d3dd273b"
+  },
+  "busy_same": {
+    "line": 36,
+    "statement": "Lemma busy_same table actor t:busy(R.put table actor t)actor=pending(R.taskPC t).",
+    "statement_sha256": "33e3b07d026ecf467b7516a40c8e2ad17d5639e23ced617aec8478c101fb2264"
+  },
+  "common_frame": {
+    "line": 40,
+    "statement": "Lemma common_frame s runtime:R.ref(R.common_changed s runtime)=R.ref s->Invariant s->Invariant(R.common_changed s runtime).",
+    "statement_sha256": "5b6da61ddcc388687a7cffeba0a20039a136ed4919548eb0d57f868df1677579"
+  },
+  "embedded_busy": {
+    "line": 220,
+    "statement": "Lemma embedded_busy s actor:busy(R.tasks(R.embed s))actor=S.busy(W.workers s)actor.",
+    "statement_sha256": "f461fce856205ab0e786856d2d50e48af22bf6cd2bcf1c151fbd7ace412809aa"
+  },
+  "embedded_initialized": {
+    "line": 224,
+    "statement": "Theorem embedded_initialized stride programs actors after:\n W.Runs ds hash base gate jobs sharedId noMark(W.initial ds hash base gate jobs stride programs)actors after->Invariant(R.embed after).",
+    "statement_sha256": "76231fa7ab15a1e291d8ae45945324e6fa8a9d2f579668a24cdd04bf95afa5e0"
+  },
+  "good_history": {
+    "line": 255,
+    "statement": "Theorem good_history before actors after value:R.Runs before actors after->P.Good value(R.ref before)->\n exists last,P.Good last(R.ref after).",
+    "statement_sha256": "8459937e7a5f717fef1e69781e148af48b9de29afdfff44d2d2e5bcff1ba8ffb"
+  },
+  "initialized_history": {
+    "line": 265,
+    "statement": "Theorem initialized_history stride programs oldActors boundary actors after:\n W.Runs ds hash base gate jobs sharedId noMark(W.initial ds hash base gate jobs stride programs)oldActors boundary->\n R.Runs(R.embed boundary)actors after->\n Invariant after /\\ exists value,P.Good value(R.ref after).",
+    "statement_sha256": "445d5dd9db63a997fd36d1466ad4cd82369e997369344acf6be8f61ee4709da8"
+  },
+  "invoked": {
+    "line": 59,
+    "statement": "Lemma invoked s actor t runtime raw:\n Invariant s->pending(R.taskPC t)=true->H.invoke bool unit actor H.Get(R.ref s)=Some raw->\n R.ref(R.updated s actor t runtime)=raw->Invariant(R.updated s actor t runtime).",
+    "statement_sha256": "14463361ea58ab17c3905a37e86ce1f4dc987d45e2e4f604f3d0e02b1a2e51c1"
+  },
+  "old_history": {
+    "line": 214,
+    "statement": "Theorem old_history before actors after:W.Runs ds hash base gate jobs sharedId noMark before actors after->\n OldFits before->OldFits after.",
+    "statement_sha256": "e3c22aea5f5854c1c45371542374eee5f8269b3b0bd1875652bddfb688278c1e"
+  },
+  "old_initialized": {
+    "line": 217,
+    "statement": "Theorem old_initialized stride programs actors after:\n W.Runs ds hash base gate jobs sharedId noMark(W.initial ds hash base gate jobs stride programs)actors after->OldFits after.",
+    "statement_sha256": "84d57309e8b04ab0d30cfaf0a25afd636a5bd4ed13fdd2788797af1a62795d59"
+  },
+  "old_nonpending": {
+    "line": 132,
+    "statement": "Lemma old_nonpending s actor t runtime:\n OldFits s->S.expected(W.workerPC t)=false->S.reference(W.updated s actor t runtime)=S.reference s->\n OldFits(W.updated s actor t runtime).",
+    "statement_sha256": "a854262bc5c13d3008e29700f603c28d6e3104cfe7d0b30d70d2fcd20ac879b1"
+  },
+  "old_pending": {
+    "line": 142,
+    "statement": "Lemma old_pending s actor birth timing low high runtime:\n OldFits s->Fits(S.reference(W.updated s actor(W.task birth(W.StopWaiting timing low high))runtime))actor->\n (forall observer,observer<>actor->\n  P.threads(S.reference(W.updated s actor(W.task birth(W.StopWaiting timing low high))runtime))observer=\n  P.threads(S.reference s)observer)->\n OldFits(W.updated s actor(W.task birth(W.StopWaiting timing low high))runtime).",
+    "statement_sha256": "5c8a4f766e0fbbcf0113ec94bc414e489af8caa1fe52a058765f9e34576d3d82"
+  },
+  "old_step": {
+    "line": 160,
+    "statement": "Theorem old_step before actor after:W.Step ds hash base gate jobs sharedId noMark before actor after->\n OldFits before->OldFits after.",
+    "statement_sha256": "414f68654ed21998af3b47690a30575b7e0de893b8b0a3f026f22ec68afb537c"
+  },
+  "pending_true": {
+    "line": 31,
+    "statement": "Lemma pending_true pc:R.StopPending pc->pending pc=true.",
+    "statement_sha256": "bda272123bd4259f5a6886e47b99fa0957629f7e3c7f48c90b6d60dfe6f48611"
+  },
+  "preserved": {
+    "line": 125,
+    "statement": "Theorem preserved before actors after:R.Runs before actors after->Invariant before->Invariant after.",
+    "statement_sha256": "926709957f22393b1f65dc811e81ea449b3a43177fc0b8be9f5f5cf319454f7c"
+  },
+  "preserved_step": {
+    "line": 89,
+    "statement": "Theorem preserved_step before actor after:R.Step before actor after->Invariant before->Invariant after.",
+    "statement_sha256": "469f497ce873ab1ba472671563a3a4506aaa46aba9f1986f02fa522c98fcb4ce"
+  },
+  "projection": {
+    "line": 238,
+    "statement": "Theorem projection before actor after:R.Step before actor after->\n R.ref after=R.ref before \\/ exists event,H.Step bool unit(R.ref before)event(R.ref after).",
+    "statement_sha256": "196be57ff1213621baa0337aa51fe90a19f284c0616bcb7946fa91cf4dd33dd9"
+  },
+  "reference_history": {
+    "line": 246,
+    "statement": "Theorem reference_history before actors after:R.Runs before actors after->\n exists events,H.Runs bool unit(R.ref before)events(R.ref after).",
+    "statement_sha256": "fd056a6ef274d2a8fd15d76ebfa551b90e739de43b4d9368ac3b070bb0b76cb7"
+  },
+  "required_frame": {
+    "line": 33,
+    "statement": "Lemma required_frame need before after actor:\n P.threads after actor=P.threads before actor->Required need before actor->Required need after actor.",
+    "statement_sha256": "d6a5b9bbd7443a26e599e5a63fc0c59203d0b627bd90ffafc6e58149e5c006f2"
+  },
+  "returned": {
+    "line": 67,
+    "statement": "Lemma returned s actor t runtime answer:\n Invariant s->pending(R.taskPC t)=false->\n P.threads(R.ref(R.updated s actor t runtime))actor=P.Returned(inl answer)->\n (forall observer,observer<>actor->P.threads(R.ref(R.updated s actor t runtime))observer=P.threads(R.ref s)observer)->\n Invariant(R.updated s actor t runtime).",
+    "statement_sha256": "2e0a6788f769cfd1078873d88c4418f199f2fe9a4f5ce9306973b67adffba868"
+  },
+  "tick": {
+    "line": 76,
+    "statement": "Lemma tick s actor t raw event:\n R.tasks s actor=Some t->R.StopPending(R.taskPC t)->P.tick actor(R.ref s)=Some(raw,event)->\n Invariant s->Invariant(R.common_changed s(W.stopped(R.common s)raw)).",
+    "statement_sha256": "7cbd941fe813329cc9f060ca57292aa5f9f2098d7f242ac284dee0f427c8b1c7"
+  },
+  "unchanged_kind": {
+    "line": 52,
+    "statement": "Lemma unchanged_kind s actor old next runtime:\n R.tasks s actor=Some old->Invariant s->pending(R.taskPC old)=pending(R.taskPC next)->\n R.ref(R.updated s actor next runtime)=R.ref s->Invariant(R.updated s actor next runtime).",
+    "statement_sha256": "1edd729612b27b8d09993890215706db90ff0b447359f18fa2f51627f8f329b5"
+  },
+  "updated": {
+    "line": 42,
+    "statement": "Lemma updated s actor t runtime:\n Invariant s->Required(pending(R.taskPC t))(R.ref(R.updated s actor t runtime))actor->\n (forall observer,observer<>actor->P.threads(R.ref(R.updated s actor t runtime))observer=P.threads(R.ref s)observer)->\n Invariant(R.updated s actor t runtime).",
+    "statement_sha256": "f3443ce34bb348c7ef1415bb1b437167db8428f55f29318ce1279aab70de9991"
+  }
+}

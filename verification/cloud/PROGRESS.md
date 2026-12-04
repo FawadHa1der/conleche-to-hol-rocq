@@ -387,6 +387,12 @@ establish the old overlay-to-caller claim. Unlock selects a real refined
 are represented. Actual compilation, all-actor invariants, mixed-step
 preservation, source-authorized notifications and remaining worker/main controls
 are still open. See `WORKER_REFINED_FOUNDATION_SCOPE_V1.md`.
+The separately reviewed stop-reference slice adds 23 proof drafts and a complete
+1,727-module map. It checks all sixteen refined transitions and all twenty-four
+old worker constructors to derive actual Get fit, availability, reference history
+and preserved `Good` from initialized execution. This closes only the proposed
+stop slice at source-review level; actual proof checking and the queue/count
+and notification invariants remain pending.
 
 A separate Main-origin certificate issuer v2 passed independent source review
 and 39 synthetic checks. The first candidate's late-hash and hardlink failures
@@ -394,7 +400,11 @@ remain preserved. The new issuer requires an actually successful Main result,
 reproduced independent audit, exact bounded scope acceptance, collected outer
 exit and observed kernel-group absence, plus a separately reviewed concrete
 consumer. No certificate has been issued. Old producers, auditors and origin
-eligibility remain unchanged; the future consumer is source work in progress.
+eligibility remain unchanged. The first consumer was rejected after independent
+synthetic tests demonstrated late compiler-log mutation and an extra evidence
+attempt being accepted. Its source and diagnostics are preserved. A separate
+issuer/consumer version pair is being prepared to retain complete final evidence
+and inventory checks through publication; no actual reuse is authorized yet.
 
 The native follow-on fixture catalogue and pure outcome contracts are reviewed.
 They distinguish 681 logical fixtures, expected-code checks, broader comparison
