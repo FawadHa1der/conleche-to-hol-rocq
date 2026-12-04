@@ -1,0 +1,165 @@
+--- frozen-e654-rocq_extend_partial.py
++++ rocq_extend_partial_v2.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Fresh extension from a strictly verified partial Linux kernel certificate.
++"""Versioned partial extension with one exact-source Linux RSS exception.
+ 
+ Separate format and entrypoint: frozen full-origin extension and partial
+ certification helpers are imported by exact hash, never edited or monkeypatched.
+@@ -36,6 +36,54 @@
+     ext.verify_code()
+     partial.code_guard()
+ code_guard()
++
++# This profile preserves the actual stopped Linux attempt except for the single
++# exact (module, source) pair below. It grants no statement/correspondence status.
++EXCEPTION = {
++    'module': 'AguaLFrontStringCoreGrowth',
++    'source_sha256': '474f628bb1ce52b8516d00ce180870f6f5ab426a4c2ed649797dddaf16d6e20a',
++    'original_rss_cap_bytes': 384 * 1024 ** 2,
++    'rss_cap_bytes': 512 * 1024 ** 2,
++    'timeout_seconds': 45,
++    'nonmatching_source_policy': 'retain original historical 384 MiB / 45 seconds',
++}
++PROFILE = {'compile_seconds': 300, 'compile_rss_gib': 4,
++           'audit_seconds': 3600, 'audit_rss_gib': 4, 'reserve_gib': 7}
++
++def runner_policy(seconds, rss):
++    return {'timeout_seconds': seconds, 'rss_cap_bytes': rss,
++            'reserve_bytes': 7 * linux_job.GIB, 'sampling_seconds': 0.1,
++            'admission': 'headroom >= RSS cap + reserve',
++            'live': 'headroom >= reserve; summed process-group RSS <= cap',
++            'warning': 'sampling is not an allocation reservation or hard cgroup limit'}
++
++def compile_policy(name, source_sha):
++    partial.anchor(source_sha)
++    if name == EXCEPTION['module'] and source_sha == EXCEPTION['source_sha256']:
++        return runner_policy(45, 512 * 1024 ** 2)
++    if name in ext.fresh.PUSH + ext.fresh.WRITER:
++        return runner_policy(45, 384 * 1024 ** 2)
++    return runner_policy(300, 4 * linux_job.GIB)
++
++def resource_contract():
++    return {'schema': 'rocq_partial_extension_linux_profile_v2',
++            'fixed_arguments': dict(PROFILE), 'exact_source_exception': dict(EXCEPTION),
++            'dependency_policy': runner_policy(120, linux_job.GIB),
++            'baseline_compile_policy': runner_policy(300, 4 * linux_job.GIB),
++            'historical_compile_policy': runner_policy(45, 384 * 1024 ** 2),
++            'recursive_kernel_policy': runner_policy(3600, 4 * linux_job.GIB)}
++
++def verify_policy(receipt, expected):
++    if receipt.get('policy') != expected:
++        raise RuntimeError('command receipt differs from expected resource policy')
++
++def verify_dependency_policies(build):
++    for filename in ('coqdep.json', 'dependency-adjacency.json'):
++        ref = ext.read(build / filename)
++        receipt = ext.read(ref['receipt'])
++        if sha(ref['receipt']) != ref['receipt_sha256']:
++            raise RuntimeError('dependency policy receipt changed')
++        verify_policy(receipt, runner_policy(120, linux_job.GIB))
+ 
+ def verify_origin(certificate_path, certificate_sha, prefix):
+     """The explicit result SHA binds preflight, old identity and new kernel."""
+@@ -133,8 +181,12 @@
+             if marker['kind'] != 'compiled':
+                 raise RuntimeError('new or changed module was not compiled')
+             inputs = [source] + [build / (d + '.vo') for d in plan['modules'][name]['imports']] + controls
+-            ext.verify_receipt(marker, [str(tools['coqc']), '-q', '-R', '.', 'ConLeche', name + '.v'], build,
++            receipt, _ = ext.verify_receipt(marker, [str(tools['coqc']), '-q', '-R', '.', 'ConLeche', name + '.v'], build,
+                                inputs, [obj], origin['tool_sha256']['coqc'], evidence)
++            expected = compile_policy(name, plan['modules'][name]['sha256'])
++            verify_policy(receipt, expected)
++            if marker.get('resource_policy') != expected:
++                raise RuntimeError('compile marker differs from expected resource policy')
+     evidence.recheck()
+ 
+ def main():
+@@ -146,17 +198,24 @@
+     parser.add_argument('--compile-seconds', type=float, default=300)
+     parser.add_argument('--compile-rss-gib', type=float, default=4)
+     parser.add_argument('--audit-seconds', type=float, default=3600)
+-    parser.add_argument('--audit-rss-gib', type=float, default=16)
++    parser.add_argument('--audit-rss-gib', type=float, default=4)
+     parser.add_argument('--reserve-gib', type=float, default=7)
+     args = parser.parse_args()
+     code_guard()
++    for key, expected in PROFILE.items():
++        if getattr(args, key) != expected:
++            raise RuntimeError('fixed reviewed resource profile required: ' + key)
++    contract = resource_contract()
+     prefix, build = args.prefix.resolve(strict=True), args.build.resolve()
+     build.mkdir(parents=True, exist_ok=False)
+-    result = {'schema': 'rocq_partial_extension_result_v1', 'status': 'not_passed', 'driver_sha256': SELF_SHA,
++    result = {'schema': 'rocq_partial_extension_result_v2', 'status': 'not_passed', 'driver_sha256': SELF_SHA,
+               'partial_certificate_sha256': args.partial_result_sha256, 'commands': [],
++              'resource_contract': contract,
+               'proof_acceptance': False, 'full_port_complete': False,
+               'scope': 'fresh partial-origin extension execution only; independent source/correspondence acceptance required'}
+-    partial.write_json(build / 'request.json', {k: str(v) if isinstance(v, Path) else [str(p) for p in v] if isinstance(v, list) else v for k, v in vars(args).items()})
++    request = {k: str(v) if isinstance(v, Path) else [str(p) for p in v] if isinstance(v, list) else v for k, v in vars(args).items()}
++    request['resource_contract'] = contract
++    partial.write_json(build / 'request.json', request)
+     try:
+         for name in ('COQPATH', 'ROCQPATH', 'OCAMLPARAM', 'OCAMLRUNPARAM'):
+             if os.environ.get(name):
+@@ -195,7 +254,8 @@
+             'partial_preflight_sha256': origin['preflight_sha256'], 'partial_kernel_receipt': origin['partial_kernel_receipt'],
+             'original_build': origin['original_build'], 'original_identity_sha256': origin['original_identity_sha256'],
+             'metadata': snapshots, 'origin_artifacts': origin['artifacts'], 'all_origin_generations_must_remain_unchanged': True})
+-        identity = {'schema': 'rocq_partial_extension_identity_v1', 'driver_sha256': SELF_SHA,
++        identity = {'schema': 'rocq_partial_extension_identity_v2', 'driver_sha256': SELF_SHA,
++            'resource_contract': contract, 'request_sha256': sha(build / 'request.json'),
+             'pinned_helpers': {**PINNED, **ext.FROZEN}, 'plan_sha256': plan_sha, 'source_pins_sha256': pins_sha,
+             'partial_certificate_sha256': origin['certificate_sha256'], 'partial_preflight_sha256': origin['preflight_sha256'],
+             'original_identity_sha256': origin['original_identity_sha256'], 'origin_index_sha256': sha(build / 'origin-index.json'),
+@@ -203,7 +263,7 @@
+             'reused_modules': sorted(reused), 'compile_modules': [n for n in order if n not in reused],
+             'proof_acceptance': False, 'full_port_complete': False}
+         partial.write_json(build / 'identity.json', identity)
+-        controls = [build / name for name in ('identity.json', 'source-plan.json', 'source-pins.json', 'origin-index.json')]
++        controls = [build / name for name in ('identity.json', 'request.json', 'source-plan.json', 'source-pins.json', 'origin-index.json')]
+         controls += [plan_path, pins_path, Path(origin['certificate']), Path(origin['build']) / 'preflight.json',
+                      Path(__file__), *[CLOUD / name for name in [*PINNED, *ext.FROZEN]]]
+         controls = list(dict.fromkeys(p.resolve(strict=True) for p in controls))
+@@ -224,6 +284,7 @@
+             guard()
+             if receipt['status'] != 'command_passed_not_proof_accepted':
+                 raise RuntimeError(label + ' failed: ' + str(attempt))
++            verify_policy(receipt, runner_policy(seconds, rss))
+             return attempt, ref
+         dep_inputs = [build / (n + '.v') for n in order]
+         command = [str(tools['coqdep']), '-sort', '-R', '.', 'ConLeche'] + [n + '.v' for n in order]
+@@ -255,10 +316,9 @@
+             else:
+                 inputs = [source] + [build / (dep + '.vo') for dep in entries[name]['imports']]
+                 command = [str(tools['coqc']), '-q', '-R', '.', 'ConLeche', name + '.v']
+-                historical_cap = name in ext.fresh.PUSH + ext.fresh.WRITER
+-                _, ref = execute('compile_' + name, command, inputs, [obj], 45 if historical_cap else args.compile_seconds,
+-                                 384 * 1024 ** 2 if historical_cap else int(args.compile_rss_gib * linux_job.GIB))
+-                marker.update(kind='compiled', object_sha256=sha(obj), **ref)
++                policy = compile_policy(name, entries[name]['sha256'])
++                _, ref = execute('compile_' + name, command, inputs, [obj], policy['timeout_seconds'], policy['rss_cap_bytes'])
++                marker.update(kind='compiled', object_sha256=sha(obj), resource_policy=policy, **ref)
+             partial.write_json(build / 'compiled' / (name + '.json'), marker)
+             print(f'{index + 1}/{len(order)} {name}: {marker["kind"]}', flush=True)
+         def final_guard():
+@@ -272,6 +332,7 @@
+                 if sha(sources[name]) != entries[name]['sha256'] or sha(build / (name + '.v')) != entries[name]['sha256']:
+                     raise RuntimeError('new source changed during extension')
+             ext.verify_dependency_receipts(plan, build, prefix, controls, origin['tool_sha256'])
++            verify_dependency_policies(build)
+             verify_modules(plan, build, origin, reused, tools, controls)
+         final_guard()
+         command = [str(tools['coqchk']), '-silent', '-o', '-R', '.', 'ConLeche'] + ['ConLeche.' + n for n in targets]
+@@ -280,7 +341,8 @@
+         summary = ext.fresh.kernel_summary((attempt / 'command.log').read_text())
+         final_guard()
+         evidence = ext.Evidence()
+-        ext.verify_receipt(ref, command, build, inputs + controls, [], origin['tool_sha256']['coqchk'], evidence)
++        receipt, _ = ext.verify_receipt(ref, command, build, inputs + controls, [], origin['tool_sha256']['coqchk'], evidence)
++        verify_policy(receipt, runner_policy(3600, 4 * linux_job.GIB))
+         evidence.recheck()
+         guard()
+         result.update(status='partial_origin_extension_recursive_kernel_check_passed', targets=targets,
