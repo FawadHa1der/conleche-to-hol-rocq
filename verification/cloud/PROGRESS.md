@@ -97,6 +97,11 @@ progress is not claimed restored by that mapping.
   isolated tests. Its 32 sources and 137 exact exports are queued for actual
   replay under a predeclared 840-second cumulative cap, 1 GiB RSS and 7 GiB
   reserve. See `static32-root-launch-plan-v1.json`; no result is claimed.
+  Its first completed-result auditor was rejected before use: shared hash
+  memoization could miss a late source/object/executable mutation. All three
+  counterexamples and the unchanged candidate are preserved in
+  `evidence/static32-validator-independent-v1/`. A separate revised auditor
+  must pass source and tampering review before actual acceptance.
 
 ## Reconstruction and remaining work
 
@@ -231,6 +236,13 @@ certified partial269 origin only: 269 reused objects and 1,453 fresh compilation
 followed by the required whole-target recursive kernel. The frozen Main driver
 uses 12 GiB/300 seconds for ordinary compilation, 16 GiB/3600 seconds for the
 kernel, and 7 GiB reserve. The run is active; no final result is claimed.
+The additive `SourceParallelWorkerWaitResumePhases.v` draft passed independent
+and root source review. Its 16 proofs connect explicit wake/notification, actual
+successful reacquisition and derived unlock to the next stop-test boundary.
+Its 1,723-module source map preserves every active 1,722-module row. It remains
+uncompiled; external scheduler placement/interleavings, fairness, native
+refinement and recursive-call completion are explicitly open. No completed
+extension result has been authorized as a reusable origin.
 Full worker wait/count/mutex phases, runtime identity, installation, and fairness
 remain open; accepted invariants have not been weakened.
 
