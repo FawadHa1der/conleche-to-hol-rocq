@@ -1,0 +1,239 @@
+"""Synthetic transport fixtures only; positive rows are NOT Lean proofs."""
+import builtins
+import copy
+import hashlib
+import json
+from pathlib import Path
+import socket
+import subprocess
+import sys
+from types import SimpleNamespace
+from unittest.mock import patch
+
+HERE = Path(__file__).resolve().parent
+OLD = HERE.parent / 'native-explicit-theorem-audit-source-v1'
+model_ns = {}
+exec(compile((OLD / 'source_spec_model.py').read_bytes(), 'pinned structural fixture model', 'exec'), model_ns)
+m = SimpleNamespace(**model_ns)
+consumer_ns = {}
+exec(compile((HERE / 'transport_consumer.py').read_bytes(), 'transport consumer candidate', 'exec'), consumer_ns)
+c = SimpleNamespace(**consumer_ns)
+RESULT = HERE / sys.argv[1]
+if RESULT.parent != HERE or RESULT.exists():
+    raise ValueError('new result basename required')
+
+
+def ok(x): return {'tag': 'ok', 'value': x}
+def application(head, args):
+    for arg in args: head = ['app', head, arg]
+    return head
+def binders(tag, arity, body):
+    for i in reversed(range(arity)):
+        body = [tag, m.name('binder' + str(i)), ['sort', ['zero']], body,
+                'instImplicit' if i == 1 else 'default']
+    return body
+
+
+def fixture(extra=None):
+    roots = c.expected_roots(m)
+    constants = [['axiomInfo', {'name': n, 'levelParams': [], 'type': ['sort', ['zero']], 'isUnsafe': False}]
+                 for n in m.EXPECTED_AXIOMS]
+    proof = application(['const', m.EXPECTED_AXIOMS[0], []],
+                        [['const', n, []] for n in m.EXPECTED_AXIOMS[1:]])
+    for i, n in enumerate(roots):
+        arity = 6 if i % 2 == 0 else 5
+        body = proof if i < 2 else application(['const', roots[i % 2], [['param', m.name('w')]]],
+                                               [['bvar', str(k)] for k in reversed(range(arity))])
+        constants.append(['thmInfo', {'name': n, 'levelParams': [m.name('w')],
+            'type': binders('forallE', arity, ['sort', ['zero']]),
+            'value': binders('lam', arity, body), 'all': [n]}])
+    if extra is not None: constants.append(extra)
+    constants.sort(key=lambda x: m.key(x[1]['name']))
+    by_name = {m.key(v[1]['name']): v for v in constants}
+    origin = {'tag': 'local', 'module': m.name('NativeExplicitAuditV1')}
+    contract = dict(schema='native_explicit_theorem_run_contract_v1', candidateSha256='1'*64,
+        emitterSha256='2'*64, runContractSha256='3'*64, nonce='4'*64, roots=roots,
+        authorities=[{'id': 'synthetic', 'kind': 'fixture-not-runtime', 'sha256': '5'*64}],
+        mainModule=m.name('NativeExplicitAuditV1'), universePolicy='ordered-alpha-only',
+        expectedConstantNames=[v[1]['name'] for v in constants],
+        providers=[dict(ref='fixture', origin=origin, identitySha256='6'*64,
+                        sourceSha256='7'*64, privateCompanionsSha256='8'*64)],
+        compiledObligationsSha256='9'*64, expectedStderrSha256=hashlib.sha256(b'').hexdigest(),
+        expectedStderrBytes='0')
+    header = {k: contract[k] for k in ('candidateSha256', 'emitterSha256', 'runContractSha256',
+        'nonce', 'roots', 'authorities', 'mainModule', 'universePolicy')}
+    header.update(schema=c.SCHEMA, kind='header', checkedConstantCount=str(len(constants)))
+    rows = [header] + [dict(kind='constant', index=str(i), info=v, origin=copy.deepcopy(origin),
+                          providerRef='fixture') for i, v in enumerate(constants)]
+    for i, n in enumerate(roots):
+        val = by_name[m.key(n)][1]
+        rows.append(dict(kind='root', name=n, original=roots[i % 2],
+            declaredTypeSha256=c.digest(val['type']), proofSha256=c.digest(val['value']),
+            levelParams=val['levelParams'], rawEquality=ok(True), alphaEquality=ok(True),
+            proofCheck=ok(val['type']), proofDefEq=ok(True), typeCheck=ok(['sort', ['succ', ['zero']]]),
+            pairDefEq=ok(True), aliasApplication=ok(True) if i >= 2 else None,
+            stockAxioms=m.EXPECTED_AXIOMS, uncachedAxioms=m.EXPECTED_AXIOMS,
+            expandedGraphSha256=c.digest(m.strict_graph(constants, [n], expanded=True)), errors=[]))
+    for v in constants:
+        s = c.safety(v)
+        rows.append(dict(kind='compiledView', name=v[1]['name'], safety=s,
+            isUnsafe=s == 'unsafe', isPartial=s == 'partial', externEntries=[],
+            implementedBy=['none'], computedField=False, csimp=[], regularInit=['none'],
+            builtinInit=['none'], isIOUnitRegular=False, isIOUnitBuiltin=False, origin=copy.deepcopy(origin)))
+    rows.append(dict(kind='compiledObligations', manifestSha256=contract['compiledObligationsSha256'],
+                     gates=[dict(id=k, status='open', detail='Synthetic unresolved obligation') for k in c.GATES]))
+    rows.append(dict(schema=c.SCHEMA, kind='footer', counts=dict(header='1', constant=str(len(constants)),
+        root='4', compiledView=str(len(constants)), compiledObligations='1'),
+        rootCompletion=[True]*4, errors=[], openGates=c.GATES, sourceAuditComplete=True))
+    return rows, contract
+
+
+def encode(rows): return b''.join(c.canonical(row) + b'\n' for row in rows)
+def ack(raw, contract):
+    return dict(schema='native_explicit_theorem_collector_ack_v1', nonce=contract['nonce'],
+        runContractSha256=contract['runContractSha256'], stdoutSha256=hashlib.sha256(raw).hexdigest(),
+        stdoutBytes=str(len(raw)), records=str(raw.count(b'\n')), stderrSha256=contract['expectedStderrSha256'],
+        stderrBytes=contract['expectedStderrBytes'], producerExit='0', collected=True, complete=True)
+
+
+results = []
+def check(label, operation, accepts=False, message=None):
+    try:
+        value = operation()
+        passed = accepts
+        detail = 'accepted synthetic consistency' if accepts else 'unexpected acceptance'
+        if accepts:
+            assert value['actual_audit_accepted'] is False and value['proof_acceptance'] is False
+            assert value['compiled_trust_accepted'] is False and value['full_port_complete'] is False
+    except (ValueError, UnicodeError) as exc:
+        passed = not accepts and (message is None or message in str(exc))
+        detail = str(exc)
+    except Exception as exc:
+        passed = False
+        detail = type(exc).__name__ + ': ' + str(exc)
+    results.append(dict(case=label, passed=passed, detail=detail))
+
+
+def run(rows, contract, raw=None, acknowledgment=None):
+    if raw is None: raw = encode(rows)
+    if acknowledgment is None: acknowledgment = ack(raw, contract)
+    return c.validate_stream(raw, acknowledgment, contract, m)
+
+
+def forbidden(*args, **kwargs): raise RuntimeError('side effect during pure fixture')
+
+
+with patch.object(builtins, 'open', forbidden), patch.object(subprocess, 'Popen', forbidden), \
+        patch.object(socket, 'socket', forbidden):
+    base, contract = fixture()
+    n = len(contract['expectedConstantNames'])
+    check('complete synthetic report is consistency only', lambda: run(base, contract), True)
+    # Every field of every transport row is mandatory; unknown fields also fail.
+    for i, row in enumerate(base):
+        for key in row:
+            changed = copy.deepcopy(base); del changed[i][key]
+            check(f'row {i} missing {key}', lambda x=changed: run(x, contract))
+        changed = copy.deepcopy(base); changed[i]['unexpected'] = None
+        check(f'row {i} unknown field', lambda x=changed: run(x, contract))
+    for key in contract:
+        changed = copy.deepcopy(contract); del changed[key]
+        check('contract missing ' + key, lambda x=changed: run(base, x))
+    a = ack(encode(base), contract)
+    for key in a:
+        changed = copy.deepcopy(a); del changed[key]
+        check('ACK missing ' + key, lambda x=changed: run(base, contract, acknowledgment=x))
+    for key, value in [('stdoutSha256', 'a'*64), ('stdoutBytes', '0'), ('records', '0'),
+                       ('stderrBytes', '1'), ('stderrSha256', 'b'*64), ('nonce', 'c'*64),
+                       ('runContractSha256', 'd'*64), ('producerExit', '1'),
+                       ('collected', False), ('complete', False)]:
+        changed = copy.deepcopy(a); changed[key] = value
+        check('ACK mismatch ' + key, lambda x=changed: run(base, contract, acknowledgment=x))
+    raw = encode(base)
+    for label, malformed in [('missing LF', raw[:-1]), ('BOM', b'\xef\xbb\xbf' + raw),
+                            ('prefix log', b'hello\n' + raw), ('suffix log', raw + b'hello\n'),
+                            ('blank record', raw + b'\n'), ('trailing footer', raw + c.canonical(base[-1]) + b'\n'),
+                            ('early prefix', b''.join(raw.splitlines(keepends=True)[:4])),
+                            ('invalid UTF8', raw.replace(b'fixture', b'\xff', 1)),
+                            ('whitespace', b' ' + raw),
+                            ('duplicate key', raw.replace(b'"kind":"header"', b'"kind":"header","kind":"header"', 1)),
+                            ('unpaired surrogate', raw.replace(b'fixture-not-runtime', b'\\ud800', 1))]:
+        check(label, lambda x=malformed: run(base, contract, raw=x))
+    for token in [b'1e999', b'-1e999', b'NaN', b'Infinity', b'-Infinity', b'0', b'1.0', b'-0']:
+        for i in [0, 1, 1+n, 5+n, len(base)-2, len(base)-1]:
+            fragments = raw.splitlines()
+            fragments[i] = fragments[i][:-1] + b',"overflow":' + token + b'}'
+            changed = b'\n'.join(fragments) + b'\n'
+            check(f'numeric token {token!r} row {i}', lambda x=changed: run(base, contract, raw=x))
+    for i in range(len(base)):
+        changed = copy.deepcopy(base); del changed[i]
+        check(f'row {i} omission with fresh ACK', lambda x=changed: run(x, contract))
+    changed = copy.deepcopy(base); changed[1], changed[2] = changed[2], changed[1]
+    check('constant reorder', lambda: run(changed, contract))
+    changed = copy.deepcopy(base); changed[1+n], changed[2+n] = changed[2+n], changed[1+n]
+    check('root reorder', lambda: run(changed, contract))
+    for field in ['rawEquality', 'alphaEquality', 'proofDefEq', 'pairDefEq']:
+        changed = copy.deepcopy(base); changed[1+n][field] = ok(False)
+        check('false ' + field, lambda x=changed: run(x, contract))
+    for field in ['proofCheck', 'typeCheck', 'pairDefEq', 'aliasApplication']:
+        changed = copy.deepcopy(base); changed[3+n][field] = dict(tag='error', error='synthetic failure')
+        check('error ' + field, lambda x=changed: run(x, contract))
+    for value in [[], [m.EXPECTED_AXIOMS[0]], m.EXPECTED_AXIOMS + [m.name('sorryAx')],
+                  m.EXPECTED_AXIOMS + [m.EXPECTED_AXIOMS[0]]]:
+        changed = copy.deepcopy(base); changed[1+n]['stockAxioms'] = value
+        check('bad stock axioms ' + str(len(value)), lambda x=changed: run(x, contract))
+    alias_i = next(i for i, row in enumerate(base) if row.get('kind') == 'constant'
+                   and row['info'][1]['name'] == contract['roots'][2])
+    for label, transform, message in [
+        ('lambda domain', lambda val: val['value'][2].__setitem__(1, ['succ', ['zero']]), 'domain disagreement'),
+        ('lambda visibility', lambda val: val['value'].__setitem__(4, 'implicit'), 'BinderInfo disagreement'),
+        ('unused universe', lambda val: val['levelParams'].append(m.name('v')), 'universe'),
+    ]:
+        changed = copy.deepcopy(base); val = changed[alias_i]['info'][1]; transform(val)
+        # Rebind all producer hashes and graph fields: rejection must be semantic.
+        constants = [r['info'] for r in changed if r.get('kind') == 'constant']
+        for r in changed:
+            if r.get('kind') == 'root':
+                v = next(v[1] for v in constants if v[1]['name'] == r['name'])
+                r['declaredTypeSha256'] = c.digest(v['type']); r['proofSha256'] = c.digest(v['value'])
+                r['levelParams'] = v['levelParams']
+                r['expandedGraphSha256'] = c.digest(m.strict_graph(constants, [r['name']], expanded=True))
+        check(label + ' rehashed', lambda x=changed: run(x, contract), message=message)
+    # Exact universe cardinality check independently closes alpha_type's omission.
+    val = copy.deepcopy(base[alias_i]['info'][1]); val['levelParams'].append(m.name('unused'))
+    check('unused universe direct combined alias', lambda: c.alias_check(m, val, contract['roots'][0], 6), message='ordered universe')
+    for field, value in [('sourceAuditComplete', False), ('errors', ['failure']),
+                         ('rootCompletion', [True]*3), ('openGates', [])]:
+        changed = copy.deepcopy(base); changed[-1][field] = value
+        check('footer ' + field, lambda x=changed: run(x, contract))
+    for status in ['closed', 'unknown', 'ok']:
+        changed = copy.deepcopy(base); changed[-2]['gates'][0]['status'] = status
+        check('gate not explicitly open ' + status, lambda x=changed: run(x, contract))
+    changed = copy.deepcopy(base); changed[5+n]['regularInit'] = ['some', ['anonymous']]
+    check('anonymous regular init not inferred as none', lambda: run(changed, contract))
+    changed[5+n]['isIOUnitRegular'] = True
+    check('anonymous regular initializer retained positive', lambda: run(changed, contract), True)
+    changed = copy.deepcopy(base); changed[5+n]['builtinInit'] = ['some', ['anonymous']]
+    changed[5+n]['isIOUnitBuiltin'] = True
+    check('anonymous builtin initializer retained positive', lambda: run(changed, contract), True)
+    for field in ['implementedBy', 'regularInit', 'builtinInit']:
+        changed = copy.deepcopy(base); changed[5+n][field] = ['some', m.name('missing')]
+        check('missing compiled target ' + field, lambda x=changed: run(x, contract))
+    changed = copy.deepcopy(base)
+    changed[-2]['gates'][0]['detail'] = 'Valid non-ASCII λ 🐈 and escaped \n detail'
+    check('canonical Unicode scalar positive', lambda: run(changed, contract), True)
+    # Partial/unsafe entries outside the logical graph remain visible and open.
+    for s in ['safe', 'unsafe', 'partial']:
+        extra = ['defnInfo', dict(name=m.name('unused'), levelParams=[], type=['sort', ['zero']],
+            value=['sort', ['zero']], hints=['opaque'], safety=s, all=[m.name('unused')])]
+        rs, ct = fixture(extra)
+        check('nonlogical ' + s + ' inventoried', lambda x=rs, y=ct: run(x, y), True)
+
+summary = dict(schema='native_theorem_transport_synthetic_cases_v1', cases=results,
+               total=len(results), passed=sum(x['passed'] for x in results),
+               failed=[x for x in results if not x['passed']],
+               actual_Lean_execution=False, actual_audit_accepted=False,
+               positive_fixtures_are_not_Lean_proofs=True, full_port_complete=False)
+with RESULT.open('x') as f:
+    json.dump(summary, f, sort_keys=True, indent=2); f.write('\n')
+print(json.dumps({k: summary[k] for k in ['total', 'passed', 'failed']}, indent=2))
+if summary['failed']: raise SystemExit(1)
