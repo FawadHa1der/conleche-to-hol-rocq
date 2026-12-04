@@ -1,0 +1,152 @@
+{
+  "actual_archive_created": false,
+  "actual_execution_authorized": false,
+  "actual_native_terminal_tree_toolprefix_proc_reads": false,
+  "actual_preservation_invoked": false,
+  "actual_preservation_request_prepared": false,
+  "anchors": {
+    "author_frozen_log": {
+      "bytes": 179,
+      "path": "verification/cloud/evidence/native-conagua-failure-preserver-source-v4/tests.log",
+      "sha256": "1cb670f2f49d50d8631b627ceab826719f8248aea086cd74ed67edd73d6552ec"
+    },
+    "author_tests": {
+      "bytes": 46898,
+      "path": "verification/cloud/test_preserve_native_conagua_failure_v4.py",
+      "sha256": "0dcb934c1a27f90915486fcdd3c8eac4994e9eb04b909874d030ec7953439b1e"
+    },
+    "contract": {
+      "bytes": 9162,
+      "path": "verification/cloud/NATIVE_CONAGUA_FAILURE_PRESERVATION_V4.md",
+      "sha256": "f0108d8115b94b57ce0ec3023f7b4c0084dc66d19573ad676dec243059d37511"
+    },
+    "preparation": {
+      "bytes": 3212,
+      "path": "verification/cloud/evidence/native-conagua-failure-preserver-source-v4/source-preparation.json",
+      "sha256": "32bafe17854b9aa93f740219a5f7a3a34cbaa1c498a4eb72fbf11e0a422f6d7b"
+    },
+    "source": {
+      "bytes": 52953,
+      "path": "verification/cloud/preserve_native_conagua_failure_v4.py",
+      "sha256": "1df64db44e02dbdcc1623926e10e109823126c3371ceaf89cd0c08d75639dc5b"
+    },
+    "source_freeze": {
+      "bytes": 2966,
+      "path": "verification/cloud/evidence/native-conagua-failure-preserver-source-v4/source-freeze.json",
+      "sha256": "58de3e12c88bea8bebfee965432016ccd1bf318b81276c0b872691da548a8f01"
+    }
+  },
+  "build_integrity_accepted": false,
+  "disposition": {
+    "limitations": [
+      "No actual request, terminal/receipt/group record, native tree, tool prefix or process table was read or revalidated by this review.",
+      "Scope checks establish path and retained identity/byte boundaries; they do not infer historical provenance of bytes placed into allowed source/metadata files.",
+      "The retained finite-observation contract is not an atomic filesystem snapshot and does not certify an accepted build, successful native audit, proof or full port.",
+      "Actual scheduling, disk/memory admission, exact request binding, collected process result and later-consumer reverification remain separate root-controlled gates. The existing multi-pass whole-tree and repeated compressed-output I/O costs are unchanged."
+    ],
+    "new_blockers": [],
+    "supersedes": "The V3 missing centralized source-scope blocker is repaired in separately named V4. V1/V2/V3 sources, diagnostics and rejection receipts remain historical unchanged evidence; no old rejection is rewritten."
+  },
+  "full_port_complete": false,
+  "independent_evidence": {
+    "bytes": 3211,
+    "path": "verification/cloud/evidence/native-conagua-failure-preserver-independent-review-v4/manifest.json",
+    "sha256": "37420e24eae370b3f99371d7d22ae2259842340029454948549192b840c11e96"
+  },
+  "proof_acceptance": false,
+  "proof_job_or_lock_invoked": false,
+  "recorded_utc": "2026-12-04T09:41:46.245459+00:00",
+  "reviewer": "/root/toolchain/copy_facts_review",
+  "schema": "native_conagua_failure_preserver_independent_source_review_v4",
+  "scope": "Independent review of the frozen V4 source-path repair and retained failure-only archive engine. Source and synthetic fixtures only; this is not an actual-input audit or authorization to run preservation.",
+  "source_review": {
+    "added_definition": "source_scope",
+    "current_and_snapshot_hashes_verified": true,
+    "diff_against_frozen_v3_reviewed": true,
+    "findings": [
+      {
+        "conclusion": "The pure lexical source policy allows only the three selected native trees, exact outer log, fixed Python alias/target, explicit source/control file families and named evidence directories. A caller hash or map entry cannot authorize another tool prefix or native generation.",
+        "location": "preserve_native_conagua_failure_v4.py:118"
+      },
+      {
+        "conclusion": "Observer.file invokes source_scope before ancestry, resolution or bytes; Observer.json inherits this. This reaches the specification, terminal references, launch plan and nested reviews, diagnosis references/snapshots, fixed controls, launch/receipt inputs and extra_controls.",
+        "location": "preserve_native_conagua_failure_v4.py:215"
+      },
+      {
+        "conclusion": "Ancestry is checked from root inward and requires real directories. The independent deep-alias case stops at the alias itself before descendant metadata.",
+        "location": "preserve_native_conagua_failure_v4.py:170"
+      },
+      {
+        "conclusion": "Retained input rechecks repeat the scope rule. Inventory registration applies it before tree/control reads, and write_archive repeats it before every original tar payload addition. Output-only reads remain governed separately by Outputs.",
+        "location": "preserve_native_conagua_failure_v4.py:241"
+      },
+      {
+        "conclusion": "The exact failure anchors, exit-1/failed phase contract, absent successful-audit branch and false acceptance flags remain in force. V4 only renames schemas/destination and repairs the input scope boundary.",
+        "location": "preserve_native_conagua_failure_v4.py:329"
+      }
+    ],
+    "unchanged_core_guards": [
+      "strict_json",
+      "leader_gate",
+      "collection_gate",
+      "group_gate",
+      "Outputs",
+      "TarEnvelope",
+      "StrictGzipReader",
+      "readback"
+    ],
+    "unchanged_definition_count": 23,
+    "v1_and_v2_independent_rejections_unchanged": true,
+    "v3_sources_contract_and_rejections_unchanged": true
+  },
+  "status": "source_and_isolated_fixture_review_clear_no_new_blocker",
+  "successful_native_audit_run": false,
+  "validation": {
+    "additional_cases": [
+      "47 allowed and 34 rejected lexical paths with all filesystem access blocked",
+      "retained-input recheck rejects injected forbidden anchor",
+      "archive source gate rejects injected forbidden original before tar.add",
+      "Git metadata cannot be registered as caller control",
+      "deep approved-directory alias stops at first alias",
+      "approved metadata/Python alias+target/exact outer log complete a synthetic archive round trip"
+    ],
+    "author_suite": {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "verification/cloud/test_preserve_native_conagua_failure_v4.py"
+      ],
+      "exit_code": 0,
+      "log": {
+        "bytes": 179,
+        "path": "verification/cloud/evidence/native-conagua-failure-preserver-independent-review-v4/author-suite-rerun.log",
+        "sha256": "0aa4dd17f68433aae303b3c444e25949086b9ed07bc0d647504cb62c002baf7b"
+      },
+      "tests": 80
+    },
+    "byte_reads_during_fixture_execution_restricted_to_temporary_fixtures_and_exact_preserver_source": true,
+    "independent_suite": {
+      "exit_code": 0,
+      "log": {
+        "bytes": 1214,
+        "path": "verification/cloud/evidence/native-conagua-failure-preserver-independent-review-v4/independent-checks.log",
+        "sha256": "014bdf9ee036c0ef33735ba23d7de1f1acecbe439f5ff8c58f4a37b2e1f8e922"
+      },
+      "result": {
+        "bytes": 1749,
+        "path": "verification/cloud/evidence/native-conagua-failure-preserver-independent-review-v4/independent-checks.json",
+        "sha256": "9e46dab5e646e9592d0ae8b0747cf2fe667b868960b57d43b13bb8eaef7921fa"
+      },
+      "source": {
+        "bytes": 12972,
+        "path": "verification/cloud/evidence/native-conagua-failure-preserver-independent-review-v4/independent_checks.py",
+        "sha256": "d135e954776fd52a69faa3c9e4009d4378958d93f0f7f2e1f764f5726924bc7d"
+      },
+      "tests": 8
+    },
+    "original_v3_counterexamples": "Both exact original synthetic extra_controls paths now refuse before metadata/open/resolve and before destination creation.",
+    "real_process_network_lock_operations_blocked_in_tests": true
+  }
+}
