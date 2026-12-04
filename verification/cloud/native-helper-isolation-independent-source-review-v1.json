@@ -1,0 +1,81 @@
+{
+  "schema": "native_helper_isolation_independent_source_review_v1",
+  "review_date_utc": "2026-12-04",
+  "reviewer": "/root/toolchain/copy_facts_review",
+  "status": "source_only_plan_review_complete_no_substantive_blocker",
+  "scope": "Independent source and metadata review of the proposed isolated helper staging/build layout. No staging implementation, actual checkout, build, prerequisite audit or runtime launch is cleared.",
+  "reviewed_plan": {
+    "path": "verification/cloud/native-helper-isolation-source-plan-v1.json",
+    "sha256": "3f9ea57c7c633be71b8c8f2ded9f8bb9284617a7f895ea5b28e71e8b4ebacab9"
+  },
+  "reviewed_document": {
+    "path": "verification/cloud/NATIVE_HELPER_ISOLATION_PLAN_V1.md",
+    "sha256": "8678f3371ae407f6204feed25593f22737cbd58cbbaaf947103643a172cd8d02"
+  },
+  "independent_pin_checks": {
+    "listed_source_pins_rehashed": 21,
+    "listed_preserved_control_pins_rehashed": 13,
+    "listed_helper_module_source_pins_rehashed": 8,
+    "plan_and_document_digests_rehashed": true,
+    "all_listed_hashes_match": true,
+    "full_distribution_inventories_read": false,
+    "mutable_native_build_outputs_read": false,
+    "frozen_source_inventory_metadata_hashed_only": true
+  },
+  "independent_source_checks": [
+    "The old worker selects fixed native-builds/v1 project paths; existing actual auditors fix evidence roots, default targets, commands and current inventory equality. The proposed new helper roots require separately reviewed worker/auditor code.",
+    "Both project manifests and Kraken's manifest match the plan: standalone conleche has no package dependency; conagua selects the pinned Kraken revision; Kraken has no transitive packages.",
+    "ConLecheTests is the TOML library test driver with srcDir=tests. Pinned Lake 4.35 CLI/Actions.lean:71-85 uses runBuild lib.fetch for this driver.",
+    "The eight listed helper module source paths and hashes match, including vendor/con-ron/ConRon/Dump/Pins.lean. The four executable targets resolve to ConAgua.Rom.Gen, ConAgua.E2E.Main, ConAgua.E2E.Ref and ConAgua.E2E.Diff.",
+    "The Lake and wrapper behavior recorded by the plan matches the earlier bounded source review: local trace reuse can survive relocation, rehash and no-build can write sidecars, wrapper cold mode still reconciles and publishes logs, and package build-cache and artifact-cache controls are distinct.",
+    "The layout isolates project, package, Git, build, cache, warning and environment state and forbids links or alternates into accepted state. All new project/package artifacts are initially absent.",
+    "The new checkouts retain exact source bytes and manifests but receive their own honest source-stat inventories. Installed distributions remain pinned immutable tool inputs, not fresh project outputs.",
+    "Exact helper target closures are distinguished from a second full default build. New trees remain mutable through recorded helper/generator phases and receive final immutable acceptance only after those phases.",
+    "The plan keeps generation outputs external and committed sources unchanged, requires root-reviewed concrete plans/resource profiles and both actual prerequisite audits, and leaves copied-artifact compatibility uncleared."
+  ],
+  "accepted_tree_contract_locations": {
+    "verification/cloud/build_native_lean_core.py": [
+      "388: fixed project root selection",
+      "257-297: project/package/warning artifact inventory",
+      "406-456: source stability and expected artifact contract"
+    ],
+    "verification/cloud/review_native_conleche_v2.py": [
+      "29: fixed evidence root",
+      "236: fixed project root",
+      "251-264: exact target and environment contract",
+      "279: current artifact inventory equality"
+    ],
+    "verification/cloud/review_native_conagua.py": [
+      "54: fixed evidence root",
+      "140-166: cold cache and warning-store linkage",
+      "247: fixed project root",
+      "266-279: exact target and environment contract",
+      "293: current artifact inventory equality"
+    ]
+  },
+  "initial_project_artifact_reuse_count": 0,
+  "artifact_copy_alternative_cleared": false,
+  "independent_clone_plan_consistent_with_preserving_default_audit_contracts": true,
+  "actual_default_audit_contracts_replayed": false,
+  "unresolved_source_plan_blockers": [],
+  "remaining_requirements": [
+    "Root-reviewed concrete canonical RUN paths, source acquisition/staging worker, explicit command/input/environment contracts and measured resource admission.",
+    "Both completed actual default-build audit chains, including the required conagua actual audit, revalidated before dependent output creation.",
+    "New helper producer and independent auditor covering complete tracked source bytes, manifests, package sources, selected tools, all inherited distribution inputs, target closures, transitions and final outputs.",
+    "Final helper/generation evidence review before freezing the new tree; further Lake invocations afterward require another explicit stage or reviewed transition."
+  ],
+  "source_plan_or_frozen_files_edited": false,
+  "source_clones_created": false,
+  "project_build_artifacts_copied": false,
+  "actual_auditors_run": false,
+  "builds_or_generators_run": false,
+  "tests_run": false,
+  "proof_lock_acquired": false,
+  "resource_profiles_approved": false,
+  "concrete_launch_plan_present": false,
+  "actual_evidence_authenticated": false,
+  "execution_authorization": false,
+  "ready": false,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}

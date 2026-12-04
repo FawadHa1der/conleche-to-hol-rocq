@@ -1,0 +1,127 @@
+{
+  "schema": "native_followon_runtime_independent_source_review_v1",
+  "review_date_utc": "2026-12-04",
+  "reviewer": "/root/toolchain/copy_facts_review",
+  "status": "bounded_runtime_source_and_synthetic_review_complete_no_remaining_source_blocker",
+  "scope": "Independent review of shared runtime contracts, one raw-outcome worker, prerequisite-only coordinator, their synthetic tests, and the new source-scope document. This is not an execution clearance or an actual evidence audit.",
+  "source_freeze": {
+    "path": "verification/cloud/evidence/native-followon-runtime-source-v1/manifest.json",
+    "sha256": "99906e259988b21f969a1b17f95f911dec6a8a4cdeb518d523dc2605c89a8ff1",
+    "current_files_checked": 9,
+    "snapshots_checked": 9,
+    "all_current_and_snapshot_bytes_equal_declared_hashes": true
+  },
+  "independently_reviewed_files_sha256": {
+    "verification/cloud/native_followon_runtime_v1.py": "c9d354c6e4269149c2cb17c3c563088230ca01dc7881e6caf8deb3a25d1852f1",
+    "verification/cloud/native_fixture_outcome_v1.py": "119c026ba5ae8195b00ae5f7913a168fb145778351c0e20d9202d213c1bae13a",
+    "verification/cloud/native_followon_coordinator_v1.py": "c9a934aa5e12e2421e0f051fe0c5bd33e3a695b0811102a1ea0c50fb6d33be0c",
+    "verification/cloud/test_native_followon_runtime_v1.py": "1615dfc3cd62a79a4def5a0f3ef96a606739e1ba2481d645ca80033d16a3a784",
+    "verification/cloud/NATIVE_SERIAL_HARNESS_SOURCE_V2.md": "5fc12b39a787068facbe7e85e6f06948b5d9cca8f639caac83772fcb12ba523d"
+  },
+  "independence_boundary": {
+    "reviewer_authored_classifier_and_its_tests": true,
+    "independent_classifier_semantic_review_claimed": false,
+    "classifier_snapshot_identity_only_in_this_review": {
+      "verification/cloud/native_followon_classifier_v1.py": "0dfa5286e099734fee6403bc1c65ecb20a6201b73a8f3e9a6de5f0597cd2702d",
+      "verification/cloud/test_native_followon_classifier_v1.py": "8a3c8773f7e644f5756e84c565454f25e2024bef8f395cfd515d58bbcecb8c38"
+    },
+    "separate_classifier_review_required": true
+  },
+  "source_checks": {
+    "exact_hashed_helper_bytes_executed": true,
+    "plan_and_audit_hashes_bind_same_parsed_buffer": true,
+    "request_hash_binds_same_parsed_buffer": true,
+    "catalogue_required_in_runner_inputs": true,
+    "fixed_single_child_argv_and_environment": true,
+    "full_canonical_runner_and_worker_argv_comparison": true,
+    "duplicate_abbreviated_and_equals_form_runner_switches_rejected_by_full_argv_identity": true,
+    "direct_parent_python_request_policy_inputs_outputs_and_lock_identity_checked": true,
+    "owned_parent_and_worker_start_identity_checked": true,
+    "sampled_descendant_checks_include_extra_live_zombie_adopted_and_owned_group_members": true,
+    "child_unreaped_during_final_descendant_check": true,
+    "pidfd_timer_requires_actual_negative_sigkill_return_code": true,
+    "outer_runner_stop_and_cleanup_remain_authoritative": true,
+    "raw_nonzero_child_exit_is_data_not_worker_success_or_verdict": true,
+    "log_capture_binds_original_exclusive_descriptor_and_named_path": true,
+    "log_capture_requires_regular_unsymlinked_single_link_file_and_matching_stat": true,
+    "log_hash_uses_same_descriptor_buffer_as_recorded_stdout_stderr": true,
+    "final_log_size_cap_checked": true,
+    "final_input_and_named_log_hashes_rechecked": true,
+    "exact_output_membership_and_original_empty_environment_directory_identities_required": true,
+    "missing_conagua_blocks_prerequisite_replay_and_output_creation": true,
+    "coordinator_replays_pinned_auditors_and_requires_exact_anchored_report_equality": true,
+    "coordinator_has_no_native_phase_dispatcher": true,
+    "runtime_does_not_authenticate_artifact_preflight_semantics": true,
+    "source_document_matches_bounded_implementation_scope": true
+  },
+  "repaired_findings": [
+    "Replaced path-hash/second-read helper execution with execution of the exact hashed source buffer.",
+    "Replaced plan and audit verify-then-parse rereads with hash-bound metadata buffers; request identity now hashes the parsed buffer.",
+    "Required the pinned fixture catalogue in the runner input contract.",
+    "Added exact output membership and checks that environment directories remain real, empty, and retain their original identities.",
+    "Bound captured log paths to their original open descriptors, rejected replacements/symlinks/hard links, enforced final size, and hashed the same bytes recorded."
+  ],
+  "synthetic_validation": {
+    "independently_rerun_command": [
+      "python3",
+      "-I",
+      "-B",
+      "verification/cloud/test_native_followon_runtime_v1.py"
+    ],
+    "cwd": "/workspace/conleche-to-hol-rocq",
+    "independent_test_count": 23,
+    "independent_exit_code": 0,
+    "independent_reported_elapsed_seconds": 0.928,
+    "test_guards_source_reviewed": true,
+    "real_process_launch_signal_wait_pidfd_lock_proc_and_actual_reaudit_calls_blocked": true,
+    "only_explicit_synthetic_fakes_replace_blocked_calls": true,
+    "temporary_nonfixture_file_tests_used": true,
+    "preparer_final_runtime_log": {
+      "path": "verification/cloud/evidence/native-followon-runtime-source-v1/runtime-synthetic-tests.log",
+      "sha256": "0f89f5249f0d3dc90364cc23b349a4663eb068acf393b6c7e94ca1694e8dc0d4",
+      "recorded_tests": 23,
+      "terminal_result": "OK"
+    },
+    "preparer_classifier_log_identity_only": {
+      "path": "verification/cloud/evidence/native-followon-runtime-source-v1/classifier-synthetic-tests.log",
+      "sha256": "5e0161171c32a910211489bb84a25d95a97cd6555c7fbd91df2c7d70179f7da4",
+      "recorded_tests": 25,
+      "terminal_result": "OK",
+      "independent_classifier_review_claimed": false
+    }
+  },
+  "preserved_file_hashes_checked": {
+    "verification/cloud/linux_job.py": "d6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6",
+    "verification/cloud/native_followon_protocol_v1.py": "f6ae07ce209123cdcf7daf26965cd8810f33b6d4694a730616f7d65e9b20f73c",
+    "verification/cloud/native-followon-fixture-catalogue-v1.json": "e1fcff44fde168e54f0b2831208f265182dc35cd1f705c650bfe2014fd71e962",
+    "verification/cloud/NATIVE_FOLLOWON_RECIPE_V1.md": "6bb55aec22e432e794e5a17e1ee018c2be76d9551de299b456d12134cd0c8af4",
+    "verification/cloud/NATIVE_SERIAL_HARNESS_DESIGN_V1.md": "8c56493c5ae5788d495ca26372306d635c7c73b622ecf4c20071b8d237c884fc",
+    "verification/cloud/native-full-workflow-plan-v1.json": "4fb5b310122aa5de05d7ecf7d91d2dfb2f41526f714107837b00b9714d30f725",
+    "verification/cloud/evidence/native-followon-protocol-source-v1/manifest.json": "8520692380481eff4d4afc9bef8d5b90d36e566bca227974d8e66f09a6ec83c4"
+  },
+  "remaining_source_blockers_in_reviewed_scope": [],
+  "limitations_and_required_later_work": [
+    "The process checks are sampled observations, not OS isolation or a hard no-fork guarantee.",
+    "The raw worker checks anchored audit summaries but does not itself revalidate their actual chains; actual use still requires prerequisite replay and independently authenticated concrete plan inputs.",
+    "No actual prerequisite auditor was replayed by this review; the required actual conagua default-build audit remains a prerequisite.",
+    "Root must approve a concrete launch plan and resource profiles with fresh measured admission before any execution.",
+    "Later helper/generator/ELF/fixture producers, their actual provenance audits, a serial phase dispatcher, and a separate completed fixture evidence auditor remain required.",
+    "No synthetic test result authenticates a native artifact, runner receipt, fixture outcome, or semantic correspondence."
+  ],
+  "source_edits_by_reviewer_during_runtime_review": false,
+  "native_jobs_run": false,
+  "lean_jobs_run": false,
+  "compiler_jobs_run": false,
+  "fixture_test_jobs_run": false,
+  "fixture_payloads_extracted_or_written": false,
+  "actual_prerequisite_replay": false,
+  "actual_chain_revalidated": false,
+  "actual_evidence_authenticated": false,
+  "proof_lock_acquired": false,
+  "resource_profiles_approved": false,
+  "concrete_launch_plan_present": false,
+  "execution_authorization": false,
+  "ready": false,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}

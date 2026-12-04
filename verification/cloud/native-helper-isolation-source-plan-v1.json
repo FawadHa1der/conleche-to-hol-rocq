@@ -1,0 +1,269 @@
+{
+  "actual_auditors_run": false,
+  "actual_build_trees_copied": false,
+  "audit_boundary": [
+    "Accepted default current-tree inventories remain unchanged and separately re-auditable; no commands or permission changes in those roots",
+    "New source copies have their own inode/stat stability records; source bytes/commits match originals, metadata equality is not fabricated",
+    "New helper workspace stays at built absolute path; all helper/generation phases finish before final immutable current-tree audit",
+    "Intermediate inventory transitions are explicit; generator outputs external, committed sources remain unchanged",
+    "Future separate helper worker/auditor required because frozen default paths/commands/target counts are fixed",
+    "Helper closure is not presented as another full default-target build"
+  ],
+  "before_output_gate": [
+    "Both externally anchored completed default-build audit chains reproduced read-only by reviewed auditors",
+    "Conagua actual full build and audit must exist; currently unrun",
+    "Fresh canonical root and selected byte-pinned clone/staging/helper worker plan reviewed by root"
+  ],
+  "builds_or_generators_run": false,
+  "command_templates": {
+    "conagua": [
+      "PINNED_PYTHON -I -B NEW_CONAGUA/scripts/lake --no-cache --rehash --verbose build ConAgua.Checker.Prog ConAgua.Checker.ProgTab ConAgua.Checker.ProgI ConAgua.Compiler.Run ConAgua.Compiler.Abi ConAgua.AsmFile.CrossCheck ConAgua.E2E.Check ConRon.Dump.Pins romgen e2e-l e2e-ref e2e-diff",
+      "PINNED_PYTHON -I -B NEW_CONAGUA/scripts/lake --no-cache --no-build --rehash build ConAgua.Checker.Prog ConAgua.Checker.ProgTab ConAgua.Checker.ProgI ConAgua.Compiler.Run ConAgua.Compiler.Abi ConAgua.AsmFile.CrossCheck ConAgua.E2E.Check ConRon.Dump.Pins romgen e2e-l e2e-ref e2e-diff"
+    ],
+    "conleche": [
+      "PINNED_LAKE --no-cache --rehash --verbose build ConLecheTests",
+      "PINNED_LAKE --no-cache --no-build --rehash build ConLecheTests"
+    ]
+  },
+  "command_templates_runnable": false,
+  "copy_reuse_alternative": {
+    "cleared": false,
+    "impossible": false,
+    "requirements": [
+      "Separate inherited-artifact provenance/compatibility audit",
+      "Exact successful origin and all copied output families/hash/trace bytes",
+      "No hardlink to accepted state",
+      "Explicit setup/import/plugin/dynlib/path/link context validation",
+      "No rewriting old captions or counting reused traces as fresh compilations"
+    ]
+  },
+  "dispatcher_implemented": false,
+  "document": {
+    "path": "verification/cloud/NATIVE_HELPER_ISOLATION_PLAN_V1.md",
+    "sha256": "8678f3371ae407f6204feed25593f22737cbd58cbbaaf947103643a172cd8d02"
+  },
+  "execution_authorization": false,
+  "frozen_sources_modified": false,
+  "full_port_complete": false,
+  "helper_module_source_pins": {
+    "ConAgua.AsmFile.CrossCheck": {
+      "path": "ConAgua/AsmFile/CrossCheck.lean",
+      "sha256": "2fc4d9f10193e60ef0f9a5c0e81e08384860609b76c5f5ffc20e5d02be24de5c"
+    },
+    "ConAgua.Checker.Prog": {
+      "path": "ConAgua/Checker/Prog.lean",
+      "sha256": "f0af3516f60c72052c0738b5e7c61898b2d80ebe058eacbe0bfd6c2fbbac3872"
+    },
+    "ConAgua.Checker.ProgI": {
+      "path": "ConAgua/Checker/ProgI.lean",
+      "sha256": "3621e731ad3ed3b1462d3963e41e97b3d2d78e1dfd8d63ba030da30b9ac9873e"
+    },
+    "ConAgua.Checker.ProgTab": {
+      "path": "ConAgua/Checker/ProgTab.lean",
+      "sha256": "0a9b084155e1ba4451007e11843807f5ba8ac3d1ea1fdff48b333c9bc5da370b"
+    },
+    "ConAgua.Compiler.Abi": {
+      "path": "ConAgua/Compiler/Abi.lean",
+      "sha256": "47f0a58a7ac03bb19e4a19d692ac8f99aa9b15da2ec8900ee04e7ce033a5a482"
+    },
+    "ConAgua.Compiler.Run": {
+      "path": "ConAgua/Compiler/Run.lean",
+      "sha256": "c4d35e936205a9ccc476e9457fc493f2e268c662b478763bd5cce2a8c7382ee4"
+    },
+    "ConAgua.E2E.Check": {
+      "path": "ConAgua/E2E/Check.lean",
+      "sha256": "ac9a433fc42d98f2005e2233b3c3722a737d47eb9f19dfbc02424f167e028139"
+    },
+    "ConRon.Dump.Pins": {
+      "path": "vendor/con-ron/ConRon/Dump/Pins.lean",
+      "sha256": "141d0b4c2ee8eb19c283936e0f01106f5ff99d470f49e614239b848e8e4ec040"
+    }
+  },
+  "independent_source_observation_peer": "/root/toolchain/copy_facts_review",
+  "initial_project_artifact_reuse_count": 0,
+  "lake_observations": [
+    {
+      "finding": "hash mix uses hash fields, not captions; matching hash+existence is a freshness check, not a blanket relocated-path provenance proof",
+      "lines": "366-380",
+      "source": "Build/Trace.lean"
+    },
+    {
+      "finding": "input hashes include source/imports/options/module/package-name; setup includes import/dynlib/plugin paths; local copied trace can be reused with cache disabled",
+      "lines": "677-683;718-729;1192-1245",
+      "source": "nightly Build/Module.lean"
+    },
+    {
+      "finding": "no-build may write .nobuild, rehash writes .hash, selected weak -I/-L path args excluded from dependency hash",
+      "lines": "307-318; nightly414-421 /4.35 401-408;848-851",
+      "source": "Build/Common.lean"
+    },
+    {
+      "finding": "package identity is a name; each package has separate source/build/library/IR paths",
+      "lines": "159-161;228-229;355-391",
+      "source": "Config/Package.lean"
+    },
+    {
+      "finding": "package build-cache download flag and artifact read/write flags are separate",
+      "lines": "38-44;176-178;192-203",
+      "source": "Config/Env.lean; Config/Monad.lean"
+    },
+    {
+      "finding": "snapshot omits manifest and nested package sources; root-private cache override, env artifact-flag removal, unconditional reconciliation/deletion, local lock and cold warning publication",
+      "lines": "70-82;104-148;196;207-209;221;228;286-287",
+      "source": "pinned conagua scripts/lake"
+    }
+  ],
+  "new_root_template": "/workspace/.proof-native/native-followon-builds/v1/RUN",
+  "new_root_template_is_not_a_launch_path": true,
+  "preserved_control_pins": {
+    "verification/cloud/NATIVE_FOLLOWON_RECIPE_V1.md": "6bb55aec22e432e794e5a17e1ee018c2be76d9551de299b456d12134cd0c8af4",
+    "verification/cloud/NATIVE_SERIAL_HARNESS_DESIGN_V1.md": "8c56493c5ae5788d495ca26372306d635c7c73b622ecf4c20071b8d237c884fc",
+    "verification/cloud/NATIVE_SERIAL_HARNESS_SOURCE_V2.md": "5fc12b39a787068facbe7e85e6f06948b5d9cca8f639caac83772fcb12ba523d",
+    "verification/cloud/build_native_lean_core.py": "f858d008d70dd93310332ecf31040f1ac9b18c3e8d22e1cbef8e898c65c4af88",
+    "verification/cloud/evidence/native-core-worker-source-v1/build_native_lean_core-frozen-v1.py": "f858d008d70dd93310332ecf31040f1ac9b18c3e8d22e1cbef8e898c65c4af88",
+    "verification/cloud/evidence/native-followon-protocol-source-v1/manifest.json": "8520692380481eff4d4afc9bef8d5b90d36e566bca227974d8e66f09a6ec83c4",
+    "verification/cloud/evidence/native-followon-runtime-source-v1/manifest.json": "99906e259988b21f969a1b17f95f911dec6a8a4cdeb518d523dc2605c89a8ff1",
+    "verification/cloud/evidence/native-staging-v1/con-agua-source-inventory.json": "fdcb61b9a5433c409e8b70871ca791206855c9e514c558bd93ec33aae3e38e1b",
+    "verification/cloud/evidence/native-staging-v1/con-leche-source-inventory.json": "f088528b30af5e866ad998f6f78a4257b84cae267aa738c2b17aa9bf3a647c36",
+    "verification/cloud/evidence/native-staging-v1/kraken-source-inventory.json": "0d235d72f627ee4a6913f2b8f7c7cc501fe44e09b3c25a95ed8ed4ca95db96cb",
+    "verification/cloud/native-core-build-plan-v1.json": "d6f9aae51ddb4b3b84d184cdbec306ca98c8e6dc3b4114b46ece6f455953ec28",
+    "verification/cloud/review_native_conagua.py": "d6822f2384f38d50c82b0cfd4e1c4ac2da865e3a7f455fbb20d65b0cd226798c",
+    "verification/cloud/review_native_conleche_v2.py": "df7e701cee75170e43471118bd8307778a8b910861f3453c219cb3e6225e62dc"
+  },
+  "private_state": [
+    "separate source checkout and Git dir per project",
+    "Kraken source clone in new conagua/.lake/packages/Kraken",
+    "absent project+Kraken build/config/trace/hash/archive artifacts",
+    "real private _tmp without symlinks",
+    "private HOME/TMPDIR/XDG/wrapper/log roots",
+    "no shared artifact maps/restoration/hardlinks"
+  ],
+  "proof_acceptance": false,
+  "proof_lock_acquired": false,
+  "protected_default_roots": [
+    "/workspace/.proof-native/native-builds/v1/con-leche",
+    "/workspace/.proof-native/native-builds/v1/con-agua"
+  ],
+  "ready": false,
+  "recommendation": "New source-only isolated clones; rebuild exact helper/test root closures independently; zero inherited project build artifacts.",
+  "recorded_utc": "2026-12-04T03:32:38.997043+00:00",
+  "resource_profiles_approved": false,
+  "schema": "native_helper_isolation_source_plan_v1",
+  "shared_environment_policy": {
+    "CLANG_NO_DEFAULT_CONFIG": "1",
+    "LAKE_ARTIFACT_CACHE": "false",
+    "LAKE_CACHE_DIR": "new private path; conagua wrapper overrides to its own new-root/_tmp/lake-cache-v2",
+    "LAKE_COLD": "1 for conagua wrapper",
+    "LAKE_RESTORE_ARTIFACTS": "false",
+    "LEAN_NUM_THREADS": "1"
+  },
+  "source_acquisition_proposal": "Independent local Git transport clone with --no-local --no-hardlinks --no-checkout and exact detached commit; reject alternates/shared gitdir/build artifacts, recheck complete tracked paths+source bytes and honest local acquisition provenance. No clone performed.",
+  "source_clones_created": false,
+  "source_pins": {
+    "/workspace/.proof-native/native-builds/v1/con-agua/.lake/packages/Kraken/lake-manifest.json": {
+      "sha256": "db51a3a80296f33075d6a48b94b66b6b66f632a085790a952edc7d79d6ca96f9"
+    },
+    "/workspace/.proof-native/native-builds/v1/con-agua/lake-manifest.json": {
+      "sha256": "d03137e78b5a2c82e19e8488fbcc100398da6c2e48ceab7d76a92d83e405fe44"
+    },
+    "/workspace/.proof-native/native-builds/v1/con-agua/lakefile.toml": {
+      "sha256": "45d4f09ea76766fc3907be4930b5f20e441bfb0c9a346d305b55891e7d96fdd2"
+    },
+    "/workspace/.proof-native/native-builds/v1/con-agua/scripts/lake": {
+      "sha256": "3feee0e9c44e4867bd10c64ec872b7ebea6c38f26157a10fcbcd0c988529fff9"
+    },
+    "/workspace/.proof-native/native-builds/v1/con-leche/lake-manifest.json": {
+      "sha256": "36e38308ab8d5fd21e88911976fbd9b7b6ba6d841e91bdf71e4189a0e1772a3e"
+    },
+    "/workspace/.proof-native/native-builds/v1/con-leche/lakefile.toml": {
+      "sha256": "bdafd35d76fc15e61e06dbdfd6776f120f5389ccd6c33d6ef72288c19a126d40"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Build/Actions.lean": {
+      "phase": "conleche",
+      "sha256": "9c7d7101f89eb1d0618d8a76b86c30d628932ed2d2088db29792fdf88fb1e870"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Build/Common.lean": {
+      "phase": "conleche",
+      "sha256": "ac4245ce6f64078d0204503c0340d27572e331c2a3df452b29432b463fe2fccd"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Build/Module.lean": {
+      "phase": "conleche",
+      "sha256": "c67fff2c7bd95671b49ea64482c4f843f55fefdc4c038858f22a269f0b070b69"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Build/Trace.lean": {
+      "phase": "conleche",
+      "sha256": "1e8c5fc3965fa87a215ff707b536b40372eb3edbb7807a68e6fddaa86af1f738"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/CLI/Actions.lean": {
+      "lines": "71-85 library testDriver uses runBuild lib.fetch",
+      "phase": "conleche",
+      "sha256": "6bf40d09e59f84f1a213065e8e65794ed4735001e2d07d1656e8096914b2269b"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Config/Env.lean": {
+      "phase": "conleche",
+      "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Config/Monad.lean": {
+      "phase": "conleche",
+      "sha256": "8e879d44bd8b5e894212a2b994e51a53d9db7997a6b44fe7509bfeb1441b1d78"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Config/Package.lean": {
+      "phase": "conleche",
+      "sha256": "b169692835dd0ca683c99452c919d173c7726c9a91f32b20c7d021a1a0b7e6a9"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Build/Actions.lean": {
+      "phase": "conagua",
+      "sha256": "8a58ef487257e2f709567a544867ee16503a95b41e560f865a5d373897f24b98"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Build/Common.lean": {
+      "phase": "conagua",
+      "sha256": "653f29fa0b07ef75ee9f097f76d7183d2f508dfca1343c40cb648df7b11896e6"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Build/Module.lean": {
+      "phase": "conagua",
+      "sha256": "5bdf258922fb5b630e7342f0b67add3093219a8ab7b42f1b52d971a0ecfa25fc"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Build/Trace.lean": {
+      "phase": "conagua",
+      "sha256": "1e8c5fc3965fa87a215ff707b536b40372eb3edbb7807a68e6fddaa86af1f738"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Config/Env.lean": {
+      "phase": "conagua",
+      "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Config/Monad.lean": {
+      "phase": "conagua",
+      "sha256": "8e879d44bd8b5e894212a2b994e51a53d9db7997a6b44fe7509bfeb1441b1d78"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Config/Package.lean": {
+      "phase": "conagua",
+      "sha256": "b169692835dd0ca683c99452c919d173c7726c9a91f32b20c7d021a1a0b7e6a9"
+    }
+  },
+  "source_revisions": {
+    "Kraken": "ba12834902fd19e837c97d0e5ea585d41348ee7e",
+    "conagua": "25e131275d8e9df910c725eb770326f10a25a04e",
+    "conleche": "e3fd221f1e43826653e210ff725fb2cc3e0d93f0"
+  },
+  "status": "proposed_source_only_independent_rebuild_plan_pending_root_review",
+  "targets": {
+    "conagua": [
+      "ConAgua.Checker.Prog",
+      "ConAgua.Checker.ProgTab",
+      "ConAgua.Checker.ProgI",
+      "ConAgua.Compiler.Run",
+      "ConAgua.Compiler.Abi",
+      "ConAgua.AsmFile.CrossCheck",
+      "ConAgua.E2E.Check",
+      "ConRon.Dump.Pins",
+      "romgen",
+      "e2e-l",
+      "e2e-ref",
+      "e2e-diff"
+    ],
+    "conleche": [
+      "ConLecheTests"
+    ]
+  },
+  "toolchain_distribution_artifacts": "Allowed only as complete byte-pinned immutable selected tool inputs; not called fresh project compilation."
+}
