@@ -81,13 +81,22 @@ progress is not claimed restored by that mapping.
   `evidence/hol-relational11-v1-review/` and `hol-relational11-linux-reconstruction-v1.md`.
 - The 56-unit checked-parts cohort passed all 62 commands and 250 exact closed
   exports. Independent strict receipt/statement review and root raw-ledger and
-  resource corroboration passed. The fresh mathematical prefix is now 206 units,
+  resource corroboration passed. The fresh mathematical prefix reached 206 units,
   with three standard axioms, 1,521 definitions and 34 rewrites; 91 new
   definitions were measured. Runtime was 337.61 seconds and sampled peak RSS
   249,319,424 bytes. The full 594-member archive was read back and checked. See
   `hol-checked-parts56-actual-milestone-v1.md`. Historical registry identity,
-  stage2 and full correspondence remain open. The next four-source/nine-export
-  recipe is bound to this actual predecessor and source-reviewed, not executed.
+  stage2 and full correspondence remain open.
+- The following four-source cohort passed ten commands and all nine exact closed
+  exports. Strict recursive receipt review and independent raw-ledger/resource
+  corroboration passed. The fresh mathematical prefix is now 210 units, with
+  three axioms, 1,523 definitions and 34 rewrites. Runtime was 339.61 seconds,
+  sampled peak RSS 251,662,336 bytes. The complete 131-file archive passed
+  readback verification; see `hol-checked-parts4-actual-milestone-v1.md`.
+  The next static32 recipe passed root and independent source review and 13
+  isolated tests. Its 32 sources and 137 exact exports are queued for actual
+  replay under a predeclared 840-second cumulative cap, 1 GiB RSS and 7 GiB
+  reserve. See `static32-root-launch-plan-v1.json`; no result is claimed.
 
 ## Reconstruction and remaining work
 
@@ -167,10 +176,8 @@ The whole 239-file build/evidence archive and full readback manifest are
 `evidence/hol-table21-v1-actual*`.
 The 342 project units, support namespace recipes, 2,371-export
 catalog, prospective stage2 registry, and stage3 plan are source metadata only.
-The next checked_parts56 recipe passed root and independent source review and
-13 synthetic checks: 56 sources, 250 expected exports, 62 commands, a 600-second
-runtime cap, 1 GiB RSS and the unchanged 7 GiB reserve. Its actual replay is
-queued; see `checked-parts56-linux-plan-v1.json`.
+The checked_parts56 and following checked_parts4 actual replays are now audited
+as recorded above. Their source recipes and historical plans remain unchanged.
 
 `rocq/SourceParallelWorkerStopAvailability.v` and
 `rocq/SourceParallelWorkerQueueMutexAvailability.v` are separately named,
@@ -206,13 +213,24 @@ Its separate recursive kernel passed in 145.42 seconds, with sampled peak RSS
 2,181,656,576 bytes and all four unsafe-assumption categories empty. Root
 collected outer exit zero. Certificate SHA256 is
 `6f76e7cf89c9b267157ff9d9119d181968ef3a2856c1e745004a4fae4ab676a2`;
-independent completed-certificate review remains required before reuse.
+independent completed-certificate review passed, including all 269 source/object
+chains, raw kernel/resource receipts and ultimate original provenance. See
+`evidence/worker-held-count-partial269-independent-actual-v1/`. Its complete
+build archive was read back and verified.
 Two subsequent source-reviewed drafts,
 `SourceParallelWorkerWaitEntryPhases.v` and
 `SourceParallelWorkerHeldCountContinuation.v`, add ordered acquisition/second
 stop-read entry and lift physical count steps into the same combined runtime.
 Their five-target 1,717-module plan preserves the original 1,715-module plan;
-neither subsequent draft has compiled.
+neither subsequent draft has completed its kernel audit.
+Two further source-reviewed drafts derive fresh held-read values and the actual
+count conditional. The repaired seven-target 1,722-module continuation started
+at 2026-12-04T02:19:46Z in
+`/workspace/.proof-native/worker-count-decision-main-partial-v1`, from the
+certified partial269 origin only: 269 reused objects and 1,453 fresh compilations,
+followed by the required whole-target recursive kernel. The frozen Main driver
+uses 12 GiB/300 seconds for ordinary compilation, 16 GiB/3600 seconds for the
+kernel, and 7 GiB reserve. The run is active; no final result is claimed.
 Full worker wait/count/mutex phases, runtime identity, installation, and fairness
 remain open; accepted invariants have not been weakened.
 
@@ -244,7 +262,14 @@ remain pending. See `pool-copy0-facts-root-launch-plan-v1.json`.
 The first actual 589-module attempt reused 577 certified objects and stopped
 at `AguaLArenaPoolGrow0.v:83` because `zero_unsigned` was not in scope. No new
 compile or final kernel passed. The complete attempt is preserved in
-`evidence/pool-copy0-facts-failure-v1/`; a minimal import repair is being reviewed.
+`evidence/pool-copy0-facts-failure-v1/`. The reviewed four-import repair was then
+tested in v3: seven new compilations passed, including `AguaLArenaPoolGrow0`,
+before `AguaLArenaPoolAlloc0.v:81` stopped at a proof tactic. All 11,256 build
+files and 34 controls were archived and read back before edits. A minimal
+selector-normalization repair and complete v4 maps preserve all six allocator
+statements. Independent and root source reviews passed, including complete
+589/623 maps and the whole failure archive. The v4 retry is queued behind Main;
+actual execution and kernel acceptance remain required.
 The old intern/caller/promotion v1 plans remain preserved. The combined v2
 follow-on map contains 1,216 modules and pins the repaired writer; independent
 and root source-map reviews passed. The seven-target audit now satisfies its
@@ -277,8 +302,12 @@ plan passed independent source review.
 Its first actual run compiled the byte-proof target, then stopped in
 `X64DeclineUnified.v:185` at an autogenerated tactic binder (`condition0` versus
 the type name `condition`). The full failed attempt is preserved in
-`evidence/x64-decline-unified-failure-v1/`. A tactic-only explicit-binder repair
-is being prepared; no new unified-memory kernel result is claimed.
+`evidence/x64-decline-unified-failure-v1/`. The explicit-binder repair compiled
+past that point, then v2 stopped at a missing explicit labels argument at line
+212. All 531 files were archived and read back before a single-application proof
+repair. That v3 repair preserves all 22 statements and has passed independent
+and root source review. Its fresh attempt is queued behind the active Main run;
+no unified-memory kernel result is claimed.
 
 The two full native Lean default-build workers passed root and independent
 source review (`NATIVE_CORE_BUILDS.md`). The con-leche default build and its

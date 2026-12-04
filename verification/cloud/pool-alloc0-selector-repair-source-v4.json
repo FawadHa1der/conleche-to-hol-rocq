@@ -1,0 +1,84 @@
+{
+  "compiler_executed": false,
+  "coqdep_executed": false,
+  "diagnosis": "The actual failure is an ordinary tactic failure at the false store-bound discriminate. The earlier tier test chooses local2; the later Ite independently tests the same preserved local1 after guard reductions. Without rewriting this exposed selector, Run can still contain a conditional instead of a primitive Error-versus-Ok equality.",
+  "edit_scope": "Two identical three-line tactic insertions; refold the second, newly exposed store selector and rewrite the already established Low equation before each bound split.",
+  "failed_v3_objects_not_reused": true,
+  "failure_archive_sha256": "0f49f2b7ffd41627241c3ce400aa8934e513eb3256dbbd9486c7049fb205d19c",
+  "failure_manifest_sha256": "1c21bde99107e7da3a65ff3991a209be2cdcdc978d585a54de5aa0d6d47d1b21",
+  "fixed_resource_profile": {
+    "audit_rss_gib": 4,
+    "audit_seconds": 3600,
+    "compile_rss_gib": 4,
+    "compile_seconds": 300,
+    "reserve_gib": 7
+  },
+  "frozen35c_launch_parser_passed": true,
+  "full_port_complete": false,
+  "kernel_executed": false,
+  "launch_candidate_sha256": "0ceea3948d95f691e17326e28552b9acca839a02626043100e2e6e9ddee88171",
+  "new589_exact_submap_of623": true,
+  "no_statement_definition_premise_or_upstream_body_changes": true,
+  "old_v3_source_freeze_sha256": "5756f8f74f33a7e5348a7037e8c558a4912aadadc6d353afcdf83d7e8366f55c",
+  "only_changed_proof": "pool_alloc0_success",
+  "original_partial583_is_only_reuse_origin": true,
+  "plans": {
+    "pool-copy0-facts": {
+      "all_imports_targets_order_unchanged": true,
+      "edges": 5379,
+      "modules": 589,
+      "only_changed_source": "AguaLArenaPoolAlloc0",
+      "path": "verification/cloud/pool-copy0-facts-linux-dependencies-v4.json",
+      "pins_path": "verification/cloud/pool-copy0-facts-linux-source-pins-v4.json",
+      "pins_sha256": "22ca1ebd2031c1afdb6813de0092ff36d5c2d6d4a356d50a98d2d22b45cd1c02",
+      "prior_v3_plan_sha256": "0a3d0751eb8356968bcabfb7eb0c4c73fbda8bc91602aef4791cabf78bb8da94",
+      "sha256": "a5606490749bfea7cc910256b40fc774f7e362e4d750077676853793bc2c0986"
+    },
+    "pool-copy0-string-query": {
+      "all_imports_targets_order_unchanged": true,
+      "edges": 5700,
+      "modules": 623,
+      "only_changed_source": "AguaLArenaPoolAlloc0",
+      "path": "verification/cloud/pool-copy0-string-query-linux-dependencies-v4.json",
+      "pins_path": "verification/cloud/pool-copy0-string-query-linux-source-pins-v4.json",
+      "pins_sha256": "b649d3447e0f425eb438f294cd30fa4631f6aded1d7b55bda4898adfa21a0575",
+      "prior_v3_plan_sha256": "a7b23e24977f049eb6571873f3f76d4da2c0595154ff991e61760dfc2a98ce4b",
+      "sha256": "b2001a663326fe1641f41361068f33db1003a4a136f5d42564a264a31243b6a3"
+    }
+  },
+  "proof_acceptance": false,
+  "proof_lock_acquired": false,
+  "ready": false,
+  "schema": "pool_alloc0_selector_repair_source_v4",
+  "six_statements_and_all_nonproof_bytes_identical": true,
+  "source_after_sha256": "16eca8f2566c7702453ce4531684f68e34dfec2a1878d066015f5875508d1be2",
+  "source_before_sha256": "445cf5bc476078562115931143285404cf6cb22487a707e84377569941506268",
+  "source_review_limit": "No compiler or kernel has checked these new proof tactics; successful invocation semantics and existing mathematical obligations remain unchanged.",
+  "statements": {
+    "alloc0_scratch_branch": {
+      "sha256": "ea7a54266ed2d20429e87eca6bd3bfe1abdf15c36b8c65b443a6cf191bd63315",
+      "text": "Lemma alloc0_scratch_branch m : PoolOK m ->\n 1099511627776<=U(poolTop m) -> alloc0Low(poolTop m)=false."
+    },
+    "pool_alloc0_geometry": {
+      "sha256": "b85c55aee5847c36a2705cd4cffb39f9eeb5b92b99167f695e33d2a1d62dc506",
+      "text": "Theorem pool_alloc0_geometry m length returned final :\n PoolSmall m -> PoolAlloc0Facts m length returned final ->\n U(alloc0Q m)+U length<=Z.of_nat(List.length(words m(tier0 0))) /\\\n U(add(alloc0Q m)length)=U(alloc0Q m)+U length /\\\n U(alloc0Q m)<1099511627776 /\\ U(add(alloc0Q m)length)<1099511627776."
+    },
+    "pool_alloc0_literal": {
+      "sha256": "d597bbce06eb7daa15f218e1de6b6b9bb71634731f5e45550e261af75fab44d9",
+      "text": "Theorem pool_alloc0_literal : exactPoolAlloc0=AguaCheckerSourceFn1312."
+    },
+    "pool_alloc0_literal_scratch": {
+      "sha256": "d6df61d3b616f1dfa1a9e47214606704ca6e65da066b0a8299ab525ba536bdea",
+      "text": "Theorem pool_alloc0_literal_scratch p fuel s length returned final :\n lookup p \"pool_alloc0\"=Some AguaCheckerSourceFn1312 ->\n PoolOK(heap s) -> 1099511627776<=U(poolTop(heap s)) ->\n invoke p(exec p fuel)\"pool_alloc0\"[length]s=Ok(returned,final) ->\n locals final=locals s /\\ returned=[poolSavedTop(heap s)] /\\\n heap final=set64(heap s)(tier0 62)(W 0)(add(poolSavedTop(heap s))length) /\\\n U(poolSavedTop(heap final))=U(poolSavedTop(heap s))+U length /\\\n bytes(heap final)=bytes(heap s) /\\ globals(heap final)=globals(heap s) /\\\n PoolGrow0(heap s)(heap final) /\\ PoolSlKeep(heap s)(heap final) /\\ PoolOK(heap final) /\\\n RecordSliceLive(heap final)(W 0)(poolSavedTop(heap s))length."
+    },
+    "pool_alloc0_scratch_growth": {
+      "sha256": "5741dbd43af818c17d6bc85a38764cf8f79666d43825283dc095c6e22863bbe2",
+      "text": "Theorem pool_alloc0_scratch_growth m length returned final :\n PoolOK m -> 1099511627776<=U(poolTop m) ->\n PoolAlloc0Facts m length returned final ->\n returned=[poolSavedTop m] /\\\n final=set64 m(tier0 62)(W 0)(add(poolSavedTop m)length) /\\\n U(poolSavedTop final)=U(poolSavedTop m)+U length /\\\n bytes final=bytes m /\\ globals final=globals m /\\\n PoolGrow0 m final /\\ PoolSlKeep m final /\\ PoolOK final /\\\n RecordSliceLive final(W 0)(poolSavedTop m)length."
+    },
+    "pool_alloc0_success": {
+      "sha256": "ee6f8b6c5327cb2d4437057d1de6566de0fd4686570f0b250bc32681d77069eb",
+      "text": "Theorem pool_alloc0_success p fuel name s length returned final :\n lookup p name=Some exactPoolAlloc0 ->\n invoke p(exec p fuel)name[length]s=Ok(returned,final) ->\n locals final=locals s /\\ PoolAlloc0Facts(heap s)length returned(heap final)."
+    }
+  },
+  "status": "source_frozen_for_independent_review_no_proof_execution"
+}

@@ -76,6 +76,9 @@ Proof.
      with(sub(len64(heap s)(tier0 0))(poolTop(heap s)))in Run.
    destruct(U(sub(len64(heap s)(tier0 0))(poolTop(heap s)))<?U length)eqn:Room;
    cbn[bind setLoc locals heap localsInit nth Nat.eqb]in Run;[discriminate|].
+   change(evalBin BShr(poolTop(heap s))(W 40))with(poolTier(poolTop(heap s)))in Run.
+   change(eqb(poolTier(poolTop(heap s)))(W 0))with(alloc0Low(poolTop(heap s)))in Run.
+   rewrite Low in Run;cbn[bind]in Run.
    change(evalBin BAdd(poolTop(heap s))length)with(add(poolTop(heap s))length)in Run.
    destruct(bound(W 0)(words(heap s)(tier0 1)))eqn:Store;
    cbn[bind setHeap setLoc locals heap localsInit nth Nat.eqb retVal]in Run;[|discriminate].
@@ -97,6 +100,9 @@ Proof.
      with(sub(len64(heap s)(tier0 0))(poolSavedTop(heap s)))in Run.
    destruct(U(sub(len64(heap s)(tier0 0))(poolSavedTop(heap s)))<?U length)eqn:Room;
    cbn[bind setLoc locals heap localsInit nth Nat.eqb]in Run;[discriminate|].
+   change(evalBin BShr(poolTop(heap s))(W 40))with(poolTier(poolTop(heap s)))in Run.
+   change(eqb(poolTier(poolTop(heap s)))(W 0))with(alloc0Low(poolTop(heap s)))in Run.
+   rewrite Low in Run;cbn[bind]in Run.
    change(evalBin BAdd(poolSavedTop(heap s))length)with(add(poolSavedTop(heap s))length)in Run.
    destruct(bound(W 0)(words(heap s)(tier0 62)))eqn:Store;
    cbn[bind setHeap setLoc locals heap localsInit nth Nat.eqb retVal]in Run;[|discriminate].
