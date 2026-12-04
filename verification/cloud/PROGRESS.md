@@ -857,3 +857,19 @@ bypasses. V3/V4 remain frozen and unexecuted. SeparateV5 must validate raw
 identity/state/domains and refuse incomplete scans while preserving rejected
 reports. The acceptedHOL242 origin,100-source/516-export/106-command replay
 and exact resources remain unchanged. Full completionfalse.
+
+### 2026-12-04 prefix1713 archive-sidecar correction source clearance
+
+V3 commonf25b01ef/producere366955c/auditora59f36b2 passed independent95294d54
+and root4a1f0f92. Only the mandatory exact inventory sidecar changes verifier
+semantics; source/hash/schema renames preserve the rest of the producer and
+auditor. The sidecar must have pinned bytes, exact metadata and canonical
+unique membership; arbitrary archive additions still fail. The historical PAX
+mtime uses Python's float representation, with separate live nanosecond identity
+binding. No precision stronger than that archive writer is claimed.
+
+All18 new and101 inherited author tests plus8 independent cases passed.
+The inherited suite's session4388exit0 was collected and checked separately by
+root after peer review. No actual V3 preparation has run. New concrete recipes,
+actual preparation/3-command checks, certificate audit and future consumer
+review remain required; usable_as_origin/proof_acceptance/full_port_complete=false.

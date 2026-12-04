@@ -1,0 +1,36 @@
+--- test_rocq_failed_main_prefix_common_v2.py
++++ test_rocq_failed_main_prefix_common_v3.py
+@@ -18,8 +18,8 @@
+ import unittest
+ from unittest.mock import patch
+ 
+-import rocq_failed_main_prefix_common_v2 as common
+-from failed_main_prefix_test_support_v2 import FailedMainFixture, fake_only, readonly, sha
++import rocq_failed_main_prefix_common_v3 as common
++from failed_main_prefix_test_support_v3 import FailedMainFixture, fake_only, readonly, sha
+ 
+ 
+ class FailedMainOriginTests(unittest.TestCase):
+@@ -203,14 +203,17 @@
+         fixture = self.case()
+         missing = 'external' + fixture.plan['modules']['FixtureC']['path']
+         new_archive = fixture.archive_root / 'pruned.tar.gz'
+-        with tarfile.open(fixture.archive_path, 'r:gz') as source, tarfile.open(new_archive, 'w:gz') as target:
+-            for member in source:
+-                if member.name != missing:
+-                    target.addfile(member, io.BytesIO(source.extractfile(member).read()) if member.isfile() else None)
+-        fixture.archive_path = new_archive
+         fixture.inventory['entries'].pop(missing)
+         fixture.put(fixture.inventory_before, fixture.inventory)
+         fixture.put(fixture.inventory_after, fixture.inventory)
++        # Bind the pruned inventory sidecar consistently, so the intended
++        # missing historical-source provenance check is still exercised.
++        with tarfile.open(fixture.archive_path, 'r:gz') as source, tarfile.open(new_archive, 'w:gz', format=tarfile.PAX_FORMAT) as target:
++            for member in source:
++                if member.name not in (missing, 'preservation/inventory-before.json'):
++                    target.addfile(member, io.BytesIO(source.extractfile(member).read()) if member.isfile() else None)
++            target.add(fixture.inventory_before, arcname='preservation/inventory-before.json', recursive=False)
++        fixture.archive_path = new_archive
+         manifest = common.ext.read(fixture.archive_manifest)
+         manifest['archive'].update(path=str(new_archive), sha256=sha(new_archive), bytes=new_archive.stat().st_size)
+         manifest['inventory_before'] = fixture.binding(fixture.inventory_before)

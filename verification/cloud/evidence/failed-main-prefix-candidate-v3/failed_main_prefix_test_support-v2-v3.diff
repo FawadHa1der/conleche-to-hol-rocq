@@ -1,0 +1,29 @@
+--- failed_main_prefix_test_support_v2.py
++++ failed_main_prefix_test_support_v3.py
+@@ -292,11 +292,17 @@
+         with tarfile.open(self.archive_path, 'w:gz', format=tarfile.PAX_FORMAT, dereference=False) as archive:
+             for name, path in sorted(members.items()):
+                 archive.add(path, arcname=name, recursive=False)
++            archive.add(self.inventory_before, arcname='preservation/inventory-before.json', recursive=False)
+         checked = set()
+         with tarfile.open(self.archive_path, 'r:gz') as archive:
+             for member in archive:
+                 assert member.name not in checked, member.name
+                 checked.add(member.name)
++                if member.name == 'preservation/inventory-before.json':
++                    assert member.isfile() and member.size == self.inventory_before.stat().st_size
++                    with archive.extractfile(member) as stream:
++                        assert hashlib.file_digest(stream, 'sha256').hexdigest() == sha(self.inventory_before)
++                    continue
+                 expected = self.inventory['entries'][member.name]
+                 if expected['kind'] == 'file':
+                     assert member.isfile() and member.size == expected['size'], member.name
+@@ -304,7 +310,7 @@
+                         assert hashlib.file_digest(stream, 'sha256').hexdigest() == expected['sha256'], member.name
+                 else:
+                     assert member.isdir(), member.name
+-        assert checked == set(members)
++        assert checked == set(members) | {'preservation/inventory-before.json'}
+         self.archive_manifest = self.archive_root / 'archive-manifest.json'
+         put(self.archive_manifest, {'schema': 'whole_failed_main_generation_archive_manifest_v1',
+             'archive': {'path': str(self.archive_path), 'sha256': sha(self.archive_path),

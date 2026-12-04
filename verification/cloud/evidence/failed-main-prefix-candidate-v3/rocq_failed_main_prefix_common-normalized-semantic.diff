@@ -1,0 +1,55 @@
+--- rocq_failed_main_prefix_common_v2.py
++++ rocq_failed_main_prefix_common_v3.normalized.py
+@@ -499,6 +499,16 @@
+     entries = before.get('entries')
+     if type(entries) is not dict:
+         fail('archive entries required')
++    # The pinned historical writer adds this inventory after walking the
++    # generation and external inputs. It is deliberately not self-inventoried.
++    # No other unlisted member or preservation namespace is supported.
++    sidecar_name = 'preservation/inventory-before.json'
++    if sidecar_name in entries:
++        fail('inventory sidecar must not be an ordinary inventory entry')
++    sidecar_path = ref(bindings['inventory_before'], audit)
++    sidecar_stat = sidecar_path.lstat()
++    if not stat.S_ISREG(sidecar_stat.st_mode) or sidecar_stat.st_nlink != 1:
++        fail('inventory sidecar source must be a singly linked regular file')
+     historical = {str(ext.ROOT / row['path']): row['sha256'] for row in plan['modules'].values()}
+     wanted = {'external' + path: digest for path, digest in historical.items()}
+     seen, found, generation_files, generation_dirs = set(), set(), set(), set()
+@@ -515,6 +525,22 @@
+             if name in seen or PurePosixPath(name).is_absolute() or '..' in PurePosixPath(name).parts:
+                 fail('duplicate or unsafe archive member')
+             seen.add(name)
++            if name == sidecar_name:
++                # Match precisely the PAX representation produced by the
++                # historical tarfile.add call. Python's writer serializes the
++                # stat mtime float as a decimal string; it does not retain all
++                # nanoseconds. Do not claim a stronger timestamp precision.
++                if (member.name != sidecar_name or member.type != tarfile.REGTYPE or member.linkname or member.sparse is not None or
++                        member.size != sidecar_stat.st_size or member.mode != stat.S_IMODE(sidecar_stat.st_mode) or
++                        member.uid != sidecar_stat.st_uid or member.gid != sidecar_stat.st_gid or
++                        member.mtime != sidecar_stat.st_mtime or
++                        member.pax_headers != {'mtime': str(sidecar_stat.st_mtime)}):
++                    fail('inventory sidecar archive type/size/metadata differs')
++                with stream.extractfile(member) as handle:
++                    digest = hashlib.file_digest(handle, 'sha256').hexdigest()
++                if digest != bindings['inventory_before']['sha256']:
++                    fail('inventory sidecar bytes differ from pinned before inventory')
++                continue
+             if name == 'generation' and member.isdir() and name not in entries:
+                 continue
+             row = entries.get(name)
+@@ -553,8 +579,11 @@
+                     audit.remember(original, digest, True)
+             else:
+                 fail('unsupported archive namespace')
+-    if seen - {'generation'} != set(entries) - {'generation'} or found != set(wanted):
++    if seen - {'generation'} != (set(entries) - {'generation'}) | {sidecar_name} or found != set(wanted):
+         fail('complete archive member/provenance set differs')
++    # Binding checks retain inode, bytes and nanosecond stat identity across
++    # the whole audit, separately from the writer's coarser PAX timestamp.
++    audit.bind(sidecar_path)
+     audit.tree(build, generation_files)
+     if {str(p) for p in build.rglob('*') if p.is_dir()} != generation_dirs:
+         fail('complete frozen generation directory set differs')
