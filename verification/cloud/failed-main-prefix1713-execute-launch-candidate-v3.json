@@ -1,0 +1,286 @@
+{
+  "actual_execution": false,
+  "actual_path_absence_or_alias_checks_performed": false,
+  "actual_prefix_or_failed_build_read": false,
+  "actual_preparation": false,
+  "actual_runtime_environment_manifest_sha256": null,
+  "build": "/workspace/.proof-native/worker-count-decision-prefix1713-v3",
+  "certificate_exists": false,
+  "command_argv": null,
+  "command_argv_template": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "-I",
+    "-B",
+    "-c",
+    "import sys, os, hashlib, runpy\nfrom pathlib import Path\nif not sys.flags.isolated or not sys.flags.ignore_environment or not sys.flags.no_user_site or sys.flags.optimize != 0 or not sys.dont_write_bytecode:\n    raise RuntimeError(\"isolated unoptimized Python with bytecode disabled required\")\nexpected_python = '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12'\nexpected_python_sha = 'fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7'\nactual_python = Path(sys.executable).resolve(strict=True)\nif str(actual_python) != expected_python or hashlib.sha256(actual_python.read_bytes()).hexdigest() != expected_python_sha:\n    raise RuntimeError(\"reviewed Python interpreter changed\")\nfor name, value in os.environ.items():\n    if value and (name in (\"PYTHONPATH\", \"PYTHONHOME\", \"PYTHONSTARTUP\", \"COQPATH\", \"ROCQPATH\", \"OCAMLPARAM\", \"OCAMLRUNPARAM\", \"GLIBC_TUNABLES\", \"PYTHONOPTIMIZE\") or name.startswith((\"LD_\", \"DYLD_\"))):\n        raise RuntimeError(\"unsupported active launch override: \" + name)\nallowed = {'/workspace/conleche-to-hol-rocq/verification/cloud/linux_job.py': 'd6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6', '/workspace/conleche-to-hol-rocq/verification/cloud/rocq_failed_main_prefix_v4.py': '376c8d0a735f6815c970611c8229c7d079b71dad87c886d8de5cd5815c4275c6', '/workspace/conleche-to-hol-rocq/verification/cloud/review_rocq_failed_main_prefix_v4.py': '0cca100b6a3024c0d3a690ed29bef17153d831fa39f036208052cf578186cea2'}\nif len(sys.argv) < 3 or sys.argv[1] not in allowed or sys.argv[2] != allowed[sys.argv[1]]:\n    raise RuntimeError(\"exact reviewed script and digest required\")\nscript = Path(sys.argv[1])\nif script.resolve(strict=True) != script or hashlib.sha256(script.read_bytes()).hexdigest() != sys.argv[2]:\n    raise RuntimeError(\"reviewed script path or bytes changed\")\nsys.argv = [str(script), *sys.argv[3:]]\nsys.path.insert(0, str(script.parent))\nrunpy.run_path(str(script), run_name=\"__main__\")\n",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/rocq_failed_main_prefix_v4.py",
+    "376c8d0a735f6815c970611c8229c7d079b71dad87c886d8de5cd5815c4275c6",
+    "execute",
+    "--build",
+    "/workspace/.proof-native/worker-count-decision-prefix1713-v3",
+    "--request-sha256",
+    {
+      "requires": "actual_verified_request_sha256"
+    },
+    "--preflight-sha256",
+    {
+      "requires": "actual_verified_preflight_sha256"
+    }
+  ],
+  "completed_auditor": {
+    "future_origin_consumer_authorized": false,
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/review_rocq_failed_main_prefix_v4.py",
+    "required_before_any_certificate_disposition": true,
+    "sha256": "0cca100b6a3024c0d3a690ed29bef17153d831fa39f036208052cf578186cea2"
+  },
+  "completed_auditor_argv_template": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "-I",
+    "-B",
+    "-c",
+    "import sys, os, hashlib, runpy\nfrom pathlib import Path\nif not sys.flags.isolated or not sys.flags.ignore_environment or not sys.flags.no_user_site or sys.flags.optimize != 0 or not sys.dont_write_bytecode:\n    raise RuntimeError(\"isolated unoptimized Python with bytecode disabled required\")\nexpected_python = '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12'\nexpected_python_sha = 'fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7'\nactual_python = Path(sys.executable).resolve(strict=True)\nif str(actual_python) != expected_python or hashlib.sha256(actual_python.read_bytes()).hexdigest() != expected_python_sha:\n    raise RuntimeError(\"reviewed Python interpreter changed\")\nfor name, value in os.environ.items():\n    if value and (name in (\"PYTHONPATH\", \"PYTHONHOME\", \"PYTHONSTARTUP\", \"COQPATH\", \"ROCQPATH\", \"OCAMLPARAM\", \"OCAMLRUNPARAM\", \"GLIBC_TUNABLES\", \"PYTHONOPTIMIZE\") or name.startswith((\"LD_\", \"DYLD_\"))):\n        raise RuntimeError(\"unsupported active launch override: \" + name)\nallowed = {'/workspace/conleche-to-hol-rocq/verification/cloud/linux_job.py': 'd6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6', '/workspace/conleche-to-hol-rocq/verification/cloud/rocq_failed_main_prefix_v4.py': '376c8d0a735f6815c970611c8229c7d079b71dad87c886d8de5cd5815c4275c6', '/workspace/conleche-to-hol-rocq/verification/cloud/review_rocq_failed_main_prefix_v4.py': '0cca100b6a3024c0d3a690ed29bef17153d831fa39f036208052cf578186cea2'}\nif len(sys.argv) < 3 or sys.argv[1] not in allowed or sys.argv[2] != allowed[sys.argv[1]]:\n    raise RuntimeError(\"exact reviewed script and digest required\")\nscript = Path(sys.argv[1])\nif script.resolve(strict=True) != script or hashlib.sha256(script.read_bytes()).hexdigest() != sys.argv[2]:\n    raise RuntimeError(\"reviewed script path or bytes changed\")\nsys.argv = [str(script), *sys.argv[3:]]\nsys.path.insert(0, str(script.parent))\nrunpy.run_path(str(script), run_name=\"__main__\")\n",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/review_rocq_failed_main_prefix_v4.py",
+    "0cca100b6a3024c0d3a690ed29bef17153d831fa39f036208052cf578186cea2",
+    "--result",
+    "/workspace/.proof-native/worker-count-decision-prefix1713-v3/failed-main-prefix-result.json",
+    "--result-sha256",
+    {
+      "requires": "actual_successful_result_sha256"
+    },
+    "--request-sha256",
+    {
+      "requires": "actual_verified_request_sha256"
+    },
+    "--preflight-sha256",
+    {
+      "requires": "actual_verified_preflight_sha256"
+    }
+  ],
+  "cwd": "/workspace/conleche-to-hol-rocq",
+  "dependency_policy": {
+    "reserve_bytes": 7516192768,
+    "rss_cap_bytes": 1073741824,
+    "timeout_seconds": 120
+  },
+  "exact_roles": [
+    "coqdep_sort",
+    "coqdep_adjacency",
+    "recursive_kernel"
+  ],
+  "expected_runtime_environment": {
+    "CAML_LD_LIBRARY_PATH": "/workspace/.proof-native/opam/conleche-linux/lib/stublibs",
+    "COQLIB": "/workspace/.proof-native/opam/conleche-linux/lib/coq",
+    "HOME": "/workspace/.proof-native/worker-count-decision-prefix1713-v3/runtime-home",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "OCAMLLIB": "/workspace/.proof-native/opam/conleche-linux/lib/ocaml",
+    "OCAMLPATH": "/workspace/.proof-native/opam/conleche-linux/lib",
+    "PATH": "/workspace/.proof-native/opam/conleche-linux/bin",
+    "ROCQLIB": "/workspace/.proof-native/opam/conleche-linux/lib/coq",
+    "ROCQRUNTIMELIB": "/workspace/.proof-native/opam/conleche-linux/lib/rocq-runtime",
+    "TMPDIR": "/workspace/.proof-native/worker-count-decision-prefix1713-v3/runtime-tmp",
+    "TZ": "UTC"
+  },
+  "failed_prefix_v2_is_an_origin": false,
+  "failed_prefix_v2_resumable": false,
+  "fresh_V4_generation_required": true,
+  "full_port_complete": false,
+  "future_steps": [
+    "Root separately gates and collects successful fresh V4 preparation, then independent read-only verification of actual request/preflight and all copies.",
+    "Freeze a new concrete execute successor only after actual anchors exist; preserve this template with null anchors.",
+    "Root again gates all intervening collected jobs and fresh124-plus group absence; direct isolated producer has no outer shared lock.",
+    "Mandatory actual coqdep_sort and exact adjacency then full1713 recursive kernel under unchanged policies.",
+    "V4 result binds actual parsed sort list; separately run independent completed auditor and collect outer terminal plus post-exit group absence.",
+    "No original issuer/consumer or future reuse authority is changed by either recipe."
+  ],
+  "guard_program": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/failed-main-prefix1713-launch-source-v3/guard-program-v3.py",
+    "sha256": "bd3a51e264f46d0382589c61a492d198266b05b02df99349276a315005599967"
+  },
+  "independent_source_clearance": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/failed-main-prefix-independent-source-review-v4.json",
+    "sha256": "91de9821f2d9821eacd0d6ccadc0e07f9661709ef1d9c42a60fa083deb462c85"
+  },
+  "inner_evidence": "/workspace/.proof-native/worker-count-decision-prefix1713-v3/evidence",
+  "kernel_policy": {
+    "reserve_bytes": 7516192768,
+    "rss_cap_bytes": 17179869184,
+    "timeout_seconds": 3600
+  },
+  "launchable": false,
+  "lock_reason": "Dedicated producer invokes three unchanged shared-runner children in sequence; an outer shared lock would deadlock/refuse those inner acquisitions.",
+  "maximum_measured_admission_requirement_bytes": 24696061952,
+  "new_preflight_sha256": null,
+  "new_request_schema": "rocq_failed_main_prefix_request_v4",
+  "new_request_sha256": null,
+  "no_automatic_retry_or_resume": true,
+  "not_a_literal_command_until_both_anchors_are_actual": true,
+  "origin_input_schema_unchanged": "rocq_failed_main_prefix_origin_v2",
+  "origin_spec": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/failed-main-prefix1713-origin-spec-v1.json",
+    "sha256": "8cc9b30e4bf298de5221141418685f2e2c809fadddbce5035c1f609606b78abf"
+  },
+  "outer_launch_evidence": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/failed-main-prefix1713-execute-actual-v3",
+  "outer_lock": null,
+  "outer_log": "/workspace/.proof-native/cloud-bootstrap/main-prefix1713-execute-v3.log",
+  "outer_shared_runner": null,
+  "prefix": "/workspace/.proof-native/opam/conleche-linux",
+  "preparation_candidate": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/failed-main-prefix1713-preparation-launch-candidate-v3.json",
+    "sha256": "fc0a88924b5a3b0a0df8e4e660df63f45067ce9cd252982b87a80183b8a514a0"
+  },
+  "preserved_predecessor_recipes": {
+    "execute": {
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/failed-main-prefix1713-execute-launch-candidate-v1.json",
+      "sha256": "0c89784ce01edb069bc5973eb4d43948d0aa13317a44fcbc060a8dccda094dd9"
+    },
+    "prepare": {
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/failed-main-prefix1713-preparation-launch-candidate-v1.json",
+      "sha256": "29458bba2de7a8f7ece7feae536cdb9012aa65cc7982ca7f4f26afacda370558"
+    },
+    "root_review": {
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/failed-main-prefix1713-root-launch-candidate-review-v1.json",
+      "sha256": "e4c1a4b2d7df63ee8a07a7a8bcf8cb7adcec09aafa1e267649c3fa23dc0e810b"
+    },
+    "v2_execute": {
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/failed-main-prefix1713-execute-launch-candidate-v2.json",
+      "sha256": "2faa588b160086eb5036b2a87171c233233dd8594e0eccd320b5ad7d303d23cd"
+    },
+    "v2_prepare": {
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/failed-main-prefix1713-preparation-launch-candidate-v2.json",
+      "sha256": "09637735e469535121e814f809dd8d5b1537af2b1936e7b3e306d37d0bd49908"
+    },
+    "v2_root_review": {
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/failed-main-prefix1713-root-launch-candidate-review-v2.json",
+      "sha256": "c7e01d0080d77dfd839b0bb4d398c6be16b591752da02f63bed030ca99b014e3"
+    }
+  },
+  "proof_acceptance": false,
+  "proof_lock_acquired": false,
+  "python": {
+    "current_executable_read": false,
+    "flags": [
+      "-I",
+      "-B"
+    ],
+    "origin": "unchanged pinned historical interpreter descriptor; actual recheck remains deferred",
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "required_optimization_level": 0,
+    "sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7"
+  },
+  "resource_sufficiency_claimed": false,
+  "root_scheduling_gate": {
+    "actual_root_wrapper_or_gate_created": false,
+    "all_intervening_jobs_and_command_receipts_must_be_listed": true,
+    "canonical_gate_must_equal_lexical_path_inside_repository_evidence": true,
+    "fresh_raw_absence_must_cover124_baseline_and_all_later_recorded_groups": true,
+    "future_HOL_V6_session": null,
+    "future_HOL_V6_terminal_known": false,
+    "gate_path": null,
+    "gate_sha256": null,
+    "issuer": "root",
+    "latest_known_session_at_preparation": 2664,
+    "no_readiness_inferred_from_source_clearance": true,
+    "one_shot_serial_slot_required": true,
+    "required": true
+  },
+  "root_source_clearance": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/failed-main-prefix-root-source-review-v4.json",
+    "sha256": "50d09bf6918831c63666962732fe460823112d29e4b81e9a14f8b7ec3530c1fa"
+  },
+  "scheduling_predecessor": {
+    "all_later_jobs_require_explicit_terminal_collection_receipts_and_fresh_group_absence": true,
+    "collected_exit_code": 0,
+    "controls": {
+      "outer-outcome.json": {
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation3-preservation-actual-v1/outer-outcome.json",
+        "sha256": "37801e358b98e929296f0c53d0eb772d338134ee05a30b310989e842107e4937"
+      },
+      "outer-session-collection.json": {
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation3-preservation-actual-v1/outer-session-collection.json",
+        "sha256": "d457a4917097f8348e66bd50d332aa2ee3255965b97fd09453bc7d8987a11f22"
+      },
+      "post-terminal-group-absence.json": {
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation3-preservation-actual-v1/post-terminal-group-absence.json",
+        "sha256": "bbae26e12420f3905915467258ca50090e588c4e55d4d457aba678141d05b159"
+      },
+      "raw-preservation-attempt/admission.json": {
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation3-preservation-actual-v1/raw-preservation-attempt/admission.json",
+        "sha256": "ebe3af67ca70e48578d586c2f5ee03eb0cad0f00e971df8f5717f1aa51d9731d"
+      },
+      "raw-preservation-attempt/command.log": {
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation3-preservation-actual-v1/raw-preservation-attempt/command.log",
+        "sha256": "0d95a3f426bb0756ce364910c5c3061c8eb636095117f1dd5e9369ec66b830e2"
+      },
+      "raw-preservation-attempt/final-memory.json": {
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation3-preservation-actual-v1/raw-preservation-attempt/final-memory.json",
+        "sha256": "c9a4f681af22c868723748885ddcd7e880de7be58439f3b07568a63e17e6a846"
+      },
+      "raw-preservation-attempt/receipt.json": {
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation3-preservation-actual-v1/raw-preservation-attempt/receipt.json",
+        "sha256": "6c93ba72016261cc1133d132d8554e62c43058369afe0c284ee11e93966b804d"
+      },
+      "raw-preservation-attempt/request.json": {
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation3-preservation-actual-v1/raw-preservation-attempt/request.json",
+        "sha256": "81169a73050cf0bfb6bca4482d1fd29fbb1047dd6beafcd90eafc5e98f4d8e6d"
+      },
+      "raw-preservation-attempt/samples.jsonl": {
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation3-preservation-actual-v1/raw-preservation-attempt/samples.jsonl",
+        "sha256": "28f2b1df1be39044edd580bdedf3414ad1cc22cf2dc929585b86237a5dcec0c8"
+      },
+      "root-terminal-observation.json": {
+        "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/persistent-string-promotion-generation3-preservation-actual-v1/root-terminal-observation.json",
+        "sha256": "8d0eff187ccea7bdee754e17af6342e5decf75cfc420fa6ac7cca24f8c331070"
+      }
+    },
+    "full_port_complete": false,
+    "group_count": 124,
+    "historical_boundary_is_current_authorization": false,
+    "last_leader": {
+      "pgrp": 226895,
+      "pid": 226895,
+      "ppid": 226892,
+      "rss_bytes": 0,
+      "start_ticks": 4727975,
+      "state": "R"
+    },
+    "last_receipt_identity": {
+      "path": "/workspace/.proof-native/persistent-string-promotion-generation3-preservation-jobs-v1/20261204T105009-d6b44c7ae35e45b082bf33d91e516e2e/receipt.json",
+      "sha256": "6c93ba72016261cc1133d132d8554e62c43058369afe0c284ee11e93966b804d"
+    },
+    "latest_absence_finished": "2026-12-04T10:51:14.121369+00:00",
+    "proof_acceptance": false,
+    "raw_observation_count": 189,
+    "recorded_launcher_pid": 226892,
+    "schema": "prefix1713_source_known_scheduling_boundary_v3",
+    "session_id": 2664,
+    "usable_as_origin": false
+  },
+  "schema": "failed_main_prefix1713_execute_launch_candidate_v3",
+  "source_pins": {
+    "linux_job.py": "d6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6",
+    "review_rocq_extension_v3.py": "35c6196546c0394ee37eb7136a9f73b9d28b31b411d77eb90c2d5aa242778281",
+    "review_rocq_failed_main_prefix_v3.py": "a59f36b262d0b9f249a20c3c1c3db6fddee844d8b12ce19e9a1404c89dfb3551",
+    "review_rocq_failed_main_prefix_v4.py": "0cca100b6a3024c0d3a690ed29bef17153d831fa39f036208052cf578186cea2",
+    "review_rocq_main_extension.py": "573652ed38905ccb81738244aac410e0e2ecffe7197f6281414ffb1d31becd44",
+    "rocq_dependencies.py": "e2edb01b96f53cdc9a9111367ea007a1b89ba282a8e94b59baebb14d6ee4145c",
+    "rocq_extend.py": "d68c6f2a844f83e35fccb12ae2877a0035f6c9ec4de7c3344fe8f9a3676b5aaa",
+    "rocq_extend_main_certified_v3.py": "d7396223ad510c021be1fc245c0976fd93bb1d92b8bbf63de7ef500467a63953",
+    "rocq_extend_main_partial.py": "1b44c32cb467adc288cc06d108c9eb6cc33251a1c5f862f091884d71f2a88ad2",
+    "rocq_extend_partial_v3.py": "0e7ad07f9dd7793d0dafed45026bcf71df2aff287386f9954a8e5a60d3590417",
+    "rocq_failed_main_prefix_common_v3.py": "f25b01ef11fd2512b8c3d0295a6ed765f63ad65c81d3f15987a9bf91b1b17e79",
+    "rocq_failed_main_prefix_common_v4.py": "e29444b642f49d15ecfc71e6d59ec28da6a77dad09b7bffb362c5f870d8d0b71",
+    "rocq_failed_main_prefix_v3.py": "e366955caf431a3edc988dfeec8b02f7290b7dce6c52697f11294deac472f5ae",
+    "rocq_failed_main_prefix_v4.py": "376c8d0a735f6815c970611c8229c7d079b71dad87c886d8de5cd5815c4275c6",
+    "rocq_fresh.py": "b640fdbc3a6027ef85de1561dd918f8cf225321e6c39f4fd38bc48d046ce826f",
+    "rocq_main_origin_certificate_v5.py": "f8ecf4fd3143d4e01d5b7872d38a07e70929aadcff08cc906e8fe2f778ae7304",
+    "rocq_partial.py": "5172bd4bfc24d8d70fcff0f4a0382ac4424b2a06a602edb71ac5de16b36ab271"
+  },
+  "status": "source_candidate_not_authorized_or_launched",
+  "terminal_elapsed_must_not_exceed_unchanged_role_cap": true,
+  "usable_as_origin": false,
+  "whole_recursive_kernel_modules": 1713,
+  "whole_recursive_kernel_targets": [
+    "SourceParallelWorkerStopAvailability"
+  ]
+}

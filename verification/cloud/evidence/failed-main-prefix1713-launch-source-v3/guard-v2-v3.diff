@@ -1,0 +1,14 @@
+--- /workspace/conleche-to-hol-rocq/verification/cloud/evidence/failed-main-prefix1713-launch-source-v2/guard-program-v2.py
++++ /workspace/conleche-to-hol-rocq/verification/cloud/evidence/failed-main-prefix1713-launch-source-v3/guard-program-v3.py
+@@ -8,9 +8,9 @@
+ if str(actual_python) != expected_python or hashlib.sha256(actual_python.read_bytes()).hexdigest() != expected_python_sha:
+     raise RuntimeError("reviewed Python interpreter changed")
+ for name, value in os.environ.items():
+-    if value and (name in ("COQPATH", "ROCQPATH", "OCAMLPARAM", "OCAMLRUNPARAM", "GLIBC_TUNABLES", "PYTHONOPTIMIZE") or name.startswith(("LD_", "DYLD_"))):
++    if value and (name in ("PYTHONPATH", "PYTHONHOME", "PYTHONSTARTUP", "COQPATH", "ROCQPATH", "OCAMLPARAM", "OCAMLRUNPARAM", "GLIBC_TUNABLES", "PYTHONOPTIMIZE") or name.startswith(("LD_", "DYLD_"))):
+         raise RuntimeError("unsupported active launch override: " + name)
+-allowed = {'/workspace/conleche-to-hol-rocq/verification/cloud/linux_job.py': 'd6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6', '/workspace/conleche-to-hol-rocq/verification/cloud/rocq_failed_main_prefix_v3.py': 'e366955caf431a3edc988dfeec8b02f7290b7dce6c52697f11294deac472f5ae'}
++allowed = {'/workspace/conleche-to-hol-rocq/verification/cloud/linux_job.py': 'd6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6', '/workspace/conleche-to-hol-rocq/verification/cloud/rocq_failed_main_prefix_v4.py': '376c8d0a735f6815c970611c8229c7d079b71dad87c886d8de5cd5815c4275c6', '/workspace/conleche-to-hol-rocq/verification/cloud/review_rocq_failed_main_prefix_v4.py': '0cca100b6a3024c0d3a690ed29bef17153d831fa39f036208052cf578186cea2'}
+ if len(sys.argv) < 3 or sys.argv[1] not in allowed or sys.argv[2] != allowed[sys.argv[1]]:
+     raise RuntimeError("exact reviewed script and digest required")
+ script = Path(sys.argv[1])
