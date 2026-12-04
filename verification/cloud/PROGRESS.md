@@ -743,3 +743,44 @@ mutation occurred. V1 remains frozen; separate V2 correction and review are
 authorized, including the known pinned Python leaf alias. Native session2970
 remains independently running; actual terminal and strict audit are required
 before preservation. Full completionfalse.
+
+### 2026-12-04 native helper worker design and F3 source review
+
+Helper-worker design passed independent review and root record
+`native-helper-build-worker-root-design-review-v1.json` (290b63c8), with the
+worker job PGID explicitly distinguished from the runner's own group.
+Implementation, actual tool observations, resources and launch remain pending.
+F3 anonymous promotion passed independent ecba8ec8 and root 02bb10cf:
+five modules, 562 lines, 17 scripts, preserving the 739/696/694 source maps in
+the new 751-module map. Actual compilation and kernel checks remain pending.
+Only the additive F4 memo source increment is authorized next.
+
+### 2026-12-04 ConAgua preserver V2 rejected before use
+
+Independent 10be9e94 and root 2d97a671 retain five new synthetic counterexamples:
+the actual six-field runner leader is rejected; truncated or corrupt gzip
+trailers and a second gzip member can pass; embedded inventory metadata is
+unchecked. All 43 author tests passed but missed these cases. V2 remains
+frozen and unexecuted; a separate V3 correction and review are required.
+
+### 2026-12-04 actual native ConAgua default failed on upstream admissions
+
+Session 2970's exact outer exit 1 was collected at 08:33:22 UTC. The build
+and no-build freshness commands both exited 0 (4,248 jobs); the frozen worker
+then correctly refused two existing `sorry` declarations in pinned vendored
+`ConLeche/Challenge.lean`: `model_exists` and `no_False_declaration`.
+The original source hash 1168e264 matches the frozen source inventory.
+No warning waiver or successful native audit is claimed.
+
+Root observation 26f8abad in
+`evidence/native-conagua-default-failure-v1/root-failure-observation.json`
+binds 11 preserved diagnostic snapshots. Receipt db73551a records 7,531 seconds,
+peak group RSS 10,757,148,672 bytes, and minimum headroom 16,064,487,424 bytes;
+there was no resource cutoff. Full raw process enumeration 82f959d6 found no
+remaining worker-group members or errors. The worker recorded equal source
+and tool metadata before/after, no missing expected artifacts, and 21 warnings.
+Whole-generation preservation is still pending; diagnostic preservation alone
+does not accept the build. The successful-default prerequisite for helper
+staging remains unmet. The old 694/HOL launchers require native success and
+remain unrun; separate scheduling successors must retain this failed outcome.
+`proof_acceptance=false`, `full_port_complete=false`.

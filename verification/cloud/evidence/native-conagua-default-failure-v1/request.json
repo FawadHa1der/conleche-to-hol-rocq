@@ -1,0 +1,52 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-core-worker-source-v1/build_native_lean_core-frozen-v1.py",
+    "--phase",
+    "conagua",
+    "--repository",
+    "/workspace/conleche-to-hol-rocq",
+    "--proof-root",
+    "/workspace/.proof-native",
+    "--output",
+    "/workspace/.proof-native/native-core-attempts/conagua-default-v1"
+  ],
+  "cwd": "/workspace/conleche-to-hol-rocq",
+  "executable": {
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7"
+  },
+  "exit_code": null,
+  "expected_outputs": [
+    "/workspace/.proof-native/native-core-attempts/conagua-default-v1/phase.json",
+    "/workspace/.proof-native/native-core-attempts/conagua-default-v1/artifacts.json"
+  ],
+  "failure": null,
+  "full_port_complete": false,
+  "inputs": {
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-core-worker-source-v1/build_native_lean_core-frozen-v1.py": "f858d008d70dd93310332ecf31040f1ac9b18c3e8d22e1cbef8e898c65c4af88",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-staging-v1/con-agua-source-inventory.json": "fdcb61b9a5433c409e8b70871ca791206855c9e514c558bd93ec33aae3e38e1b",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-staging-v1/kraken-source-inventory.json": "0d235d72f627ee4a6913f2b8f7c7cc501fe44e09b3c25a95ed8ed4ca95db96cb",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-toolchain-v1/install-20261203T230454Z-ud4m4adg/conagua-inventory.json.gz": "085277597d0c720120b81d3876047a82be1f07212e8927134c526f6071f702f4",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-toolchain-v1/install-20261203T230454Z-ud4m4adg/receipt.json": "c91f3b5a0dc29c4ad13dd0a5e86bcd9ff006d0faacffdd4a0a48e70dee6db009",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/linux_job.py": "d6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6"
+  },
+  "policy": {
+    "admission": "headroom >= RSS cap + reserve",
+    "live": "headroom >= reserve; summed process-group RSS <= cap",
+    "reserve_bytes": 7516192768,
+    "rss_cap_bytes": 17179869184,
+    "sampling_seconds": 0.1,
+    "timeout_seconds": 43200.0,
+    "warning": "sampling is not an allocation reservation or hard cgroup limit"
+  },
+  "proof_acceptance": false,
+  "runner_sha256": "d6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6",
+  "schema": 1,
+  "scope": "command execution evidence only",
+  "started_utc": "2026-12-04T06:27:20.432487+00:00",
+  "status": "not_started"
+}
