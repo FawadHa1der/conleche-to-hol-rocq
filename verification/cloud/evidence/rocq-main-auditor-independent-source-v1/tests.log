@@ -1,0 +1,62 @@
+test_alias_retarget_after_last_inventory_refused (test_review_rocq_main_extension.MainAuditTests.test_alias_retarget_after_last_inventory_refused) ... ok
+test_all_reused_still_requires_whole_kernel (test_review_rocq_main_extension.MainAuditTests.test_all_reused_still_requires_whole_kernel) ... ok
+test_changed_copy_lineage_refused (test_review_rocq_main_extension.MainAuditTests.test_changed_copy_lineage_refused) ... ok
+test_changed_current_source_refused (test_review_rocq_main_extension.MainAuditTests.test_changed_current_source_refused) ... ok
+test_changed_origin_identity_and_certificate_refused (test_review_rocq_main_extension.MainAuditTests.test_changed_origin_identity_and_certificate_refused) ... ok
+test_changed_staged_source_refused (test_review_rocq_main_extension.MainAuditTests.test_changed_staged_source_refused) ... ok
+test_compiled_directory_alias_retarget_after_origin_refused (test_review_rocq_main_extension.MainAuditTests.test_compiled_directory_alias_retarget_after_origin_refused) ... ok
+test_complete_main_chain_no_writes_or_acceptance (test_review_rocq_main_extension.MainAuditTests.test_complete_main_chain_no_writes_or_acceptance) ... ok
+test_current_request_reanchor_cannot_change_fixed_main_profile (test_review_rocq_main_extension.MainAuditTests.test_current_request_reanchor_cannot_change_fixed_main_profile) ... ok
+test_current_source_alias_retarget_after_origin_refused (test_review_rocq_main_extension.MainAuditTests.test_current_source_alias_retarget_after_origin_refused) ... ok
+test_duplicate_result_keys_and_nonfinite_json_refused (test_review_rocq_main_extension.MainAuditTests.test_duplicate_result_keys_and_nonfinite_json_refused) ... ok
+test_explicit_three_anchors_required (test_review_rocq_main_extension.MainAuditTests.test_explicit_three_anchors_required) ... ok
+test_extra_objects_markers_and_hidden_attempts_refused (test_review_rocq_main_extension.MainAuditTests.test_extra_objects_markers_and_hidden_attempts_refused) ... ok
+test_inherited_external_provenance_alias_is_bound_and_rechecked (test_review_rocq_main_extension.MainAuditTests.test_inherited_external_provenance_alias_is_bound_and_rechecked) ... ok
+test_kernel_target_subset_refused (test_review_rocq_main_extension.MainAuditTests.test_kernel_target_subset_refused) ... ok
+test_missing_frozen_baseline_input_refused (test_review_rocq_main_extension.MainAuditTests.test_missing_frozen_baseline_input_refused) ... ok
+test_old_producer_and_main_schema_forgery_refused (test_review_rocq_main_extension.MainAuditTests.test_old_producer_and_main_schema_forgery_refused) ... ok
+test_self_consistent_compile_receipt_and_marker_policy_forgery (test_review_rocq_main_extension.MainAuditTests.test_self_consistent_compile_receipt_and_marker_policy_forgery) ... ok
+test_self_consistent_kernel_policy_forgery (test_review_rocq_main_extension.MainAuditTests.test_self_consistent_kernel_policy_forgery) ... ok
+test_source_or_prerequisite_control_omission_refused (test_review_rocq_main_extension.MainAuditTests.test_source_or_prerequisite_control_omission_refused) ... ok
+test_tool_inventory_growth_after_final_origin_refused (test_review_rocq_main_extension.MainAuditTests.test_tool_inventory_growth_after_final_origin_refused) ... ok
+test_unsafe_kernel_log_even_when_rehashed_refused (test_review_rocq_main_extension.MainAuditTests.test_unsafe_kernel_log_even_when_rehashed_refused) ... ok
+test_independent_forged_dependency_adjacency_even_rehashed_refused (__main__.IndependentMainAuditTests.test_independent_forged_dependency_adjacency_even_rehashed_refused) ... ok
+test_independent_late_partial_object_change_refused (__main__.IndependentMainAuditTests.test_independent_late_partial_object_change_refused) ... ERROR
+test_independent_resume_request_field_refused (__main__.IndependentMainAuditTests.test_independent_resume_request_field_refused) ... ok
+
+======================================================================
+ERROR: test_independent_late_partial_object_change_refused (__main__.IndependentMainAuditTests.test_independent_late_partial_object_change_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/rocq-main-auditor-independent-source-v1/run_tests.py", line 51, in test_independent_late_partial_object_change_refused
+    c.audit()
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/test_review_rocq_main_extension.py", line 95, in audit
+    return review.verify_completed_main_extension(self.result_path, *self.anchors, self.prefix)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/review_rocq_main_extension.py", line 246, in verify_completed_main_extension
+    if verify_origin() != origin:
+       ^^^^^^^^^^^^^^^
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/review_rocq_main_extension.py", line 118, in verify_origin
+    return partial.verify_origin(path_arg(request['partial_result']), request['partial_result_sha256'], prefix)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1204, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/test_review_rocq_main_extension.py", line 240, in changing
+    if count==2:action()
+                ^^^^^^^^
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/rocq-main-auditor-independent-source-v1/run_tests.py", line 48, in change
+    with original_open(path, 'wb') as stream:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/tmp/synthetic-main-readonly-mb4e6lxr/partial/FixtureA.vo'
+
+----------------------------------------------------------------------
+Ran 25 tests in 42.171s
+
+FAILED (errors=1)
