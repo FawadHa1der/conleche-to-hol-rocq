@@ -1,0 +1,21 @@
+{
+  "schema": "name_promotion_reader_f5_independent_audit_attempt01_tool_collection_v1",
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python3 -I -B verification/cloud/evidence/review-name-promotion-reader-f5-independent-source-v1.py",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "yield_time_ms": 1000,
+    "max_output_tokens": 2500
+  },
+  "result": {
+    "chunk_id": "730438",
+    "wall_time_seconds": 0.259393805,
+    "exit_code": 1,
+    "original_token_count": 241,
+    "output": "Traceback (most recent call last):\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/review-name-promotion-reader-f5-independent-source-v1.py\", line 261, in <module>\n    print(json.dumps(audit(), sort_keys=True))\n                     ^^^^^^^\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/review-name-promotion-reader-f5-independent-source-v1.py\", line 170, in audit\n    data = read(row['path'], row['sha256']); source_imports = imports(data.decode())\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/review-name-promotion-reader-f5-independent-source-v1.py\", line 23, in read\n    need(path.is_absolute(), 'absolute source path required')\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/review-name-promotion-reader-f5-independent-source-v1.py\", line 18, in need\n    raise RuntimeError(message)\nRuntimeError: absolute source path required\n"
+  },
+  "candidate_or_proof_failure_claimed": false,
+  "proof_tools_executed": false,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}
