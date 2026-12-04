@@ -1,0 +1,377 @@
+{
+  "actual_acceptance": false,
+  "enum_types": [
+    "BinderInfo",
+    "DefinitionSafety",
+    "QuotKind"
+  ],
+  "full_port_complete": false,
+  "record_types": [
+    "AxiomVal",
+    "CSimpEntry",
+    "ConstructorVal",
+    "DefinitionVal",
+    "InductiveVal",
+    "KVEntry",
+    "OpaqueVal",
+    "QuotVal",
+    "RecursorRule",
+    "RecursorVal",
+    "SubstringRaw",
+    "TheoremVal"
+  ],
+  "representation": "tagged arrays and exact-key records; integer values are canonical ASCII strings",
+  "schema": "native_explicit_raw_constructor_grammar_v1",
+  "transport_record_validator_implemented": false,
+  "types": {
+    "AxiomVal": {
+      "isUnsafe": "Bool",
+      "levelParams": [
+        "Name"
+      ],
+      "name": "Name",
+      "type": "Expr"
+    },
+    "BinderInfo": [
+      "default",
+      "implicit",
+      "strictImplicit",
+      "instImplicit"
+    ],
+    "CSimpEntry": {
+      "fromDeclName": "Name",
+      "thmName": "Name",
+      "toDeclName": "Name"
+    },
+    "ConstantInfo": {
+      "axiomInfo": [
+        "AxiomVal"
+      ],
+      "ctorInfo": [
+        "ConstructorVal"
+      ],
+      "defnInfo": [
+        "DefinitionVal"
+      ],
+      "inductInfo": [
+        "InductiveVal"
+      ],
+      "opaqueInfo": [
+        "OpaqueVal"
+      ],
+      "quotInfo": [
+        "QuotVal"
+      ],
+      "recInfo": [
+        "RecursorVal"
+      ],
+      "thmInfo": [
+        "TheoremVal"
+      ]
+    },
+    "ConstructorVal": {
+      "cidx": "Nat",
+      "induct": "Name",
+      "isUnsafe": "Bool",
+      "levelParams": [
+        "Name"
+      ],
+      "name": "Name",
+      "numFields": "Nat",
+      "numParams": "Nat",
+      "type": "Expr"
+    },
+    "DataValue": {
+      "ofBool": [
+        "Bool"
+      ],
+      "ofInt": [
+        "Int"
+      ],
+      "ofName": [
+        "Name"
+      ],
+      "ofNat": [
+        "Nat"
+      ],
+      "ofString": [
+        "String"
+      ],
+      "ofSyntax": [
+        "Syntax"
+      ]
+    },
+    "DefinitionSafety": [
+      "unsafe",
+      "safe",
+      "partial"
+    ],
+    "DefinitionVal": {
+      "all": [
+        "Name"
+      ],
+      "hints": "ReducibilityHints",
+      "levelParams": [
+        "Name"
+      ],
+      "name": "Name",
+      "safety": "DefinitionSafety",
+      "type": "Expr",
+      "value": "Expr"
+    },
+    "Expr": {
+      "app": [
+        "Expr",
+        "Expr"
+      ],
+      "bvar": [
+        "Nat"
+      ],
+      "const": [
+        "Name",
+        [
+          "Level"
+        ]
+      ],
+      "forallE": [
+        "Name",
+        "Expr",
+        "Expr",
+        "BinderInfo"
+      ],
+      "fvar": [
+        "Name"
+      ],
+      "lam": [
+        "Name",
+        "Expr",
+        "Expr",
+        "BinderInfo"
+      ],
+      "letE": [
+        "Name",
+        "Expr",
+        "Expr",
+        "Expr",
+        "Bool"
+      ],
+      "lit": [
+        "Literal"
+      ],
+      "mdata": [
+        "MData",
+        "Expr"
+      ],
+      "mvar": [
+        "Name"
+      ],
+      "proj": [
+        "Name",
+        "Nat",
+        "Expr"
+      ],
+      "sort": [
+        "Level"
+      ]
+    },
+    "ExternEntry": {
+      "adhoc": [
+        "Name"
+      ],
+      "inline": [
+        "Name",
+        "String"
+      ],
+      "opaque": [],
+      "standard": [
+        "Name",
+        "String"
+      ]
+    },
+    "InductiveVal": {
+      "all": [
+        "Name"
+      ],
+      "ctors": [
+        "Name"
+      ],
+      "isRec": "Bool",
+      "isReflexive": "Bool",
+      "isUnsafe": "Bool",
+      "levelParams": [
+        "Name"
+      ],
+      "name": "Name",
+      "numIndices": "Nat",
+      "numNested": "Nat",
+      "numParams": "Nat",
+      "type": "Expr"
+    },
+    "KVEntry": {
+      "key": "Name",
+      "value": "DataValue"
+    },
+    "Level": {
+      "imax": [
+        "Level",
+        "Level"
+      ],
+      "max": [
+        "Level",
+        "Level"
+      ],
+      "mvar": [
+        "Name"
+      ],
+      "param": [
+        "Name"
+      ],
+      "succ": [
+        "Level"
+      ],
+      "zero": []
+    },
+    "Literal": {
+      "natVal": [
+        "Nat"
+      ],
+      "strVal": [
+        "String"
+      ]
+    },
+    "MData": [
+      "KVEntry"
+    ],
+    "Name": {
+      "anonymous": [],
+      "num": [
+        "Name",
+        "Nat"
+      ],
+      "str": [
+        "Name",
+        "String"
+      ]
+    },
+    "OpaqueVal": {
+      "all": [
+        "Name"
+      ],
+      "isUnsafe": "Bool",
+      "levelParams": [
+        "Name"
+      ],
+      "name": "Name",
+      "type": "Expr",
+      "value": "Expr"
+    },
+    "Preresolved": {
+      "decl": [
+        "Name",
+        [
+          "String"
+        ]
+      ],
+      "namespace": [
+        "Name"
+      ]
+    },
+    "QuotKind": [
+      "type",
+      "ctor",
+      "lift",
+      "ind"
+    ],
+    "QuotVal": {
+      "kind": "QuotKind",
+      "levelParams": [
+        "Name"
+      ],
+      "name": "Name",
+      "type": "Expr"
+    },
+    "RecursorRule": {
+      "ctor": "Name",
+      "nfields": "Nat",
+      "rhs": "Expr"
+    },
+    "RecursorVal": {
+      "all": [
+        "Name"
+      ],
+      "isUnsafe": "Bool",
+      "k": "Bool",
+      "levelParams": [
+        "Name"
+      ],
+      "name": "Name",
+      "numIndices": "Nat",
+      "numMinors": "Nat",
+      "numMotives": "Nat",
+      "numParams": "Nat",
+      "rules": [
+        "RecursorRule"
+      ],
+      "type": "Expr"
+    },
+    "ReducibilityHints": {
+      "abbrev": [],
+      "opaque": [],
+      "regular": [
+        "UInt32"
+      ]
+    },
+    "SourceInfo": {
+      "none": [],
+      "original": [
+        "SubstringRaw",
+        "Nat",
+        "SubstringRaw",
+        "Nat"
+      ],
+      "synthetic": [
+        "Nat",
+        "Nat",
+        "Bool"
+      ]
+    },
+    "SubstringRaw": {
+      "startPos": "Nat",
+      "stopPos": "Nat",
+      "str": "String"
+    },
+    "Syntax": {
+      "atom": [
+        "SourceInfo",
+        "String"
+      ],
+      "ident": [
+        "SourceInfo",
+        "SubstringRaw",
+        "Name",
+        [
+          "Preresolved"
+        ]
+      ],
+      "missing": [],
+      "node": [
+        "SourceInfo",
+        "Name",
+        [
+          "Syntax"
+        ]
+      ]
+    },
+    "TheoremVal": {
+      "all": [
+        "Name"
+      ],
+      "levelParams": [
+        "Name"
+      ],
+      "name": "Name",
+      "type": "Expr",
+      "value": "Expr"
+    }
+  }
+}

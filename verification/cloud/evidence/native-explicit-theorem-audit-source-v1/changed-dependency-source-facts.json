@@ -1,0 +1,75 @@
+{
+  "additional_wrapper": {
+    "bytes": 2658,
+    "path": "verification/cloud/evidence/native-explicit-header-census-v1/sources/conagua/vendor/con-leche/ConLeche/Util/PtrEq.lean",
+    "sha256": "8300dd0e5c1d2583c56a3002f66faa59c519dc4f25f6dcc58e132fe384005272",
+    "source": "module\n\npublic import Init.Util\n\npublic section\n\n/-!\n# Vendored `withPtrEq` (the pre-2026-09-21 safe shape)\n\ncon-agua's toolchain (`leanprover/lean4:nightly-2026-10-20`) carries a change,\ndated 2026-09-21 upstream, that deprecates the old `Init.Util.withPtrEq` and\nreplaces it with an `unsafe def withPtrEq ... := withPtrEqUnsafe a b k h` — no\nlonger definitionally `k ()`, so it can't be used in a kernel-checked\ndeclaration, and `ConLeche`'s proofs that relied on that definitional equality\n(`Name.beqPtr_eq`, `OwnerParse`'s `sameB_eq`, `ParInstall`'s slot check) stop\nelaborating. See `vendor/README.md` for the three call sites and what broke.\n\nThis file restores the *old* shape under our own name, verbatim as it reads in\n`leanprover/lean4:v4.35.0`'s `src/lean/Init/Util.lean:126-130` (before the\ndeprecation): a genuinely safe `def withPtrEq ... := k ()`, `@[implemented_by]`\nthe still-public, still-unsafe `withPtrEqUnsafe` for the compiled/runtime\nversion. `withPtrEqUnsafe` itself is unchanged upstream (still `public`, still\ntakes the same `{α : Type u} (a b : α) (k) (h)` shape; nightly-2026-10-20's\n`Init/Util.lean:156-158` gates it the same way).\n\nUnlike `Init.Util`'s own (now-deprecated) version, ours is `@[expose]`: the\nthree call sites need its body (`k ()`) visible to unfold through an ordinary\n`public import`, with no `import all` trick, because each call site is itself\na `public` declaration and a public declaration may not depend on a privately\nimported name (Lean's module system rejects that with \"Unknown identifier …\nis imported privately\").\n\nSoundness is exactly as before: `withPtrEq` is unsound *in general* (the classic\n`Prop`/erased-data counterexample is in `withPtrEqUnsafe`'s own docstring), so\nevery call site must independently justify that pointer-equality implies\nlogical equality for its own type — which is exactly what con-leche's three\ncall sites already do (`Name`, `OwnerParse`'s key type, `ParInstall`'s `CacheInfo`\nare all ordinary non-`Prop` inductives). We are not changing that trust\nboundary, only restoring the old upstream shape under our own name.\n-/\n\n/-- See the module docstring: the old (pre-2026-09-21) safe `withPtrEq`,\n`@[implemented_by]` `Init.Util.withPtrEqUnsafe` for the compiled version.\n\nDeclared as `ConLeche.withPtrEq` (not bare `withPtrEq`) because the root name\nis already taken by `Init.Util`'s now-`unsafe` one; call sites use the\nqualified name `ConLeche.withPtrEq` to avoid any ambiguity with that root\ndeclaration. -/\n@[expose, implemented_by withPtrEqUnsafe]\ndef ConLeche.withPtrEq {α : Type u} (a b : α) (k : Unit → Bool) (h : a = b → k () = true) : Bool := k ()\n"
+  },
+  "changed_main_dependencies": [
+    {
+      "module": "ConLeche.Kernel.Expr",
+      "nightly": {
+        "path": "verification/cloud/evidence/native-explicit-header-census-v1/sources/conagua/vendor/con-leche/ConLeche/Kernel/Expr.lean",
+        "sha256": "42e9c0ba90812f8f360b45a5b6f0702c937a978669252367f5f50e7a3425f486"
+      },
+      "standalone": {
+        "path": "verification/cloud/evidence/native-explicit-header-census-v1/sources/conleche/ConLeche/Kernel/Expr.lean",
+        "sha256": "54bdf1c15bc3d5a033619dead54ef109739595550b23da63db84776f25a550c2"
+      },
+      "unified_diff": "--- standalone\n+++ nightly\n@@ -9,7 +9,7 @@\n relays, so no importer needs it, and the executed `Level.beq` and\n `Expr.beq` stay the plain `decide (· = ·)` that the kernel can still\n reduce. -/\n-import all Init.Util\n+public import ConLeche.Util.PtrEq\n \n /-!\n # Kernel expressions\n@@ -62,7 +62,7 @@\n implementation of `Level.beq`; `Level.beqPtr_eq` proves both guards\n redundant. -/\n @[inline] def Level.beqPtr (a b : Level) : Bool :=\n-  withPtrEq a b (fun _ => a.hashData == b.hashData && decide (a = b))\n+  ConLeche.withPtrEq a b (fun _ => a.hashData == b.hashData && decide (a = b))\n     (fun h => by subst h; simp)\n \n /-- Both guards are redundant (see `Name.beqPtr_eq`). -/\n@@ -742,7 +742,7 @@\n /-- Identity, decided: the pointer test at runtime, the derived\n structural decision in the pure model. -/\n @[inline] def ptrDec (a b : Expr) : Decidable (a = b) :=\n-  withPtrEqDecEq a b (fun _ => instDecidableEqExpr a b)\n+  withPtrEqDecEq ConLeche.withPtrEq (fun _ _ _ _ => rfl) a b (fun _ => instDecidableEqExpr a b)\n \n /-- Does the entry at `key` identify the pair `(a, b)`?  The stored\n addresses are the filter; the stored objects, tested by identity, are\n@@ -948,7 +948,7 @@\n memoised descent.  The implementation of `beq`; `beqMemo_eq` proves\n it is `decide (a = b)`. -/\n @[inline] def beqMemo (a b : Expr) : Bool :=\n-  withPtrEq a b (fun _ => if a.data == b.data then @decide (a = b) (beqDec a b) else false)\n+  ConLeche.withPtrEq a b (fun _ => if a.data == b.data then @decide (a = b) (beqDec a b) else false)\n     (fun h => by subst h; simp)\n \n /-- The executed equality is the specification: `withPtrEq a b k h`\n"
+    },
+    {
+      "module": "ConLeche.Kernel.Name",
+      "nightly": {
+        "path": "verification/cloud/evidence/native-explicit-header-census-v1/sources/conagua/vendor/con-leche/ConLeche/Kernel/Name.lean",
+        "sha256": "7492bff18b6be8e218b1bb3b3149c2976bf88af0c48384aa68f47b3a8f3f87b5"
+      },
+      "standalone": {
+        "path": "verification/cloud/evidence/native-explicit-header-census-v1/sources/conleche/ConLeche/Kernel/Name.lean",
+        "sha256": "a686507d5d5dfeff2f5c0fc16c1a4827ce52c7524617974f7031b2657e8e1f75"
+      },
+      "unified_diff": "--- standalone\n+++ nightly\n@@ -7,7 +7,7 @@\n this module only**; that theorem is the public relay, so no importer\n needs it, and the executed `Name.beq` stays the plain\n `decide (· = ·)` that the kernel can still reduce. -/\n-import all Init.Util\n+public import ConLeche.Util.PtrEq\n \n /-!\n # Hierarchical names\n@@ -55,7 +55,7 @@\n *implementation* of `Name.beq`; `Name.beqPtr_eq` proves the two guards\n redundant. -/\n @[inline] def Name.beqPtr (a b : Name) : Bool :=\n-  withPtrEq a b (fun _ => a.hashData == b.hashData && decide (a = b))\n+  ConLeche.withPtrEq a b (fun _ => a.hashData == b.hashData && decide (a = b))\n     (fun h => by subst h; simp)\n \n /-- Both guards are redundant: `withPtrEq a b k h` is *defined* as\n"
+    },
+    {
+      "module": "ConLeche.Verify.Cached.DiscC3",
+      "nightly": {
+        "path": "verification/cloud/evidence/native-explicit-header-census-v1/sources/conagua/vendor/con-leche/ConLeche/Verify/Cached/DiscC3.lean",
+        "sha256": "75946d6d513a88cef01bbe039d034c893617928c48964ba678587cce522b17a0"
+      },
+      "standalone": {
+        "path": "verification/cloud/evidence/native-explicit-header-census-v1/sources/conleche/ConLeche/Verify/Cached/DiscC3.lean",
+        "sha256": "6e340640a3884b5880b955d5bdae01e832feb8e11e20dd7436ca141a47dfbbcb"
+      },
+      "unified_diff": "--- standalone\n+++ nightly\n@@ -892,7 +892,7 @@\n       iotaCertGate_of hμ, → EnvWF.rules_ok henv] =>\n     vcgen [iotaRecI_eq, certAtI, mkAppNM, prepareMajorC_spec hμ ih,\n       iotaCertC_spec ih henv (mode := mode) (env := env),\n-      ruleRhsAtM_spec (mode := mode) (env := env)] <;> finish\n+      ruleRhsAtM_spec (mode := mode) (env := env)] <;> finish [Expr.WScoped.of_not_hasFvar]\n \n end Walks\n \n"
+    },
+    {
+      "module": "ConLeche.Verify.Cached.KnotC",
+      "nightly": {
+        "path": "verification/cloud/evidence/native-explicit-header-census-v1/sources/conagua/vendor/con-leche/ConLeche/Verify/Cached/KnotC.lean",
+        "sha256": "0123d183a31a69fc46536a7ec4454a3b33b2fd771d053fda3656938b364ffb17"
+      },
+      "standalone": {
+        "path": "verification/cloud/evidence/native-explicit-header-census-v1/sources/conleche/ConLeche/Verify/Cached/KnotC.lean",
+        "sha256": "a6e6b43121d870dc848cb2c6913d5f450fefc62cc16325ea80e1816744355d57"
+      },
+      "unified_diff": "--- standalone\n+++ nightly\n@@ -64,6 +64,14 @@\n   exact ⟨⟨F, hrun⟩, whnfCore_WScoped henv F hrun hw⟩\n grind_pattern [conleche_grind] CSOK.whnfCore_hit =>\n   CSOK mode env s, s.whnfCoreC[i]?, Runs ((fueledFns mode env).whnfCore false d i) r\n+-- con-agua patch (nightly-2026-10-06+, lean4#15487): `vcgen` now splits the\n+-- postcondition's `∧`, so the `WScoped` VC no longer contains the `Runs` term\n+-- that triggers `CSOK.whnfCore_hit`; this conjunct gets its own trigger.\n+theorem CSOK.whnfCore_hit_ws (henv : EnvWF env) {s : CState} {d : Nat} {i r : Expr}\n+    (hs : CSOK mode env s) (hl : s.whnfCoreC[i]? = some r) (hw : Expr.WScoped d i) :\n+    Expr.WScoped d r := (CSOK.whnfCore_hit henv hs hl hw).2\n+grind_pattern [conleche_grind] CSOK.whnfCore_hit_ws =>\n+  CSOK mode env s, s.whnfCoreC[i]?, Expr.WScoped d r\n \n /-- A cheap whnfCore memo hit answers the fueled cheap whnfCore. -/\n theorem CSOK.whnfCoreCheap_hit (henv : EnvWF env) {s : CState} {d : Nat} {i r : Expr}\n@@ -74,6 +82,14 @@\n   exact ⟨⟨F, hrun⟩, whnfCore_WScoped henv F hrun hw⟩\n grind_pattern [conleche_grind] CSOK.whnfCoreCheap_hit =>\n   CSOK mode env s, s.whnfCoreCheapC[i]?, Runs ((fueledFns mode env).whnfCore true d i) r\n+-- con-agua patch (nightly-2026-10-06+, lean4#15487): `vcgen` now splits the\n+-- postcondition's `∧`, so the `WScoped` VC no longer contains the `Runs` term\n+-- that triggers `CSOK.whnfCoreCheap_hit`; this conjunct gets its own trigger.\n+theorem CSOK.whnfCoreCheap_hit_ws (henv : EnvWF env) {s : CState} {d : Nat} {i r : Expr}\n+    (hs : CSOK mode env s) (hl : s.whnfCoreCheapC[i]? = some r) (hw : Expr.WScoped d i) :\n+    Expr.WScoped d r := (CSOK.whnfCoreCheap_hit henv hs hl hw).2\n+grind_pattern [conleche_grind] CSOK.whnfCoreCheap_hit_ws =>\n+  CSOK mode env s, s.whnfCoreCheapC[i]?, Expr.WScoped d r\n \n /-- A body answer is a whnfCore answer one fuel up. -/\n theorem Runs.whnfCore_of_body {c : Bool} {d : Nat} {i r : Expr}\n@@ -140,6 +156,14 @@\n   exact ⟨⟨F, hrun⟩, whnf_WScoped henv F hrun hw⟩\n grind_pattern [conleche_grind] CSOK.whnf_hit =>\n   CSOK mode env s, s.whnfC[i]?, Runs ((fueledFns mode env).whnf d i) r\n+-- con-agua patch (nightly-2026-10-06+, lean4#15487): `vcgen` now splits the\n+-- postcondition's `∧`, so the `WScoped` VC no longer contains the `Runs` term\n+-- that triggers `CSOK.whnf_hit`; this conjunct gets its own trigger.\n+theorem CSOK.whnf_hit_ws (henv : EnvWF env) {s : CState} {d : Nat} {i r : Expr}\n+    (hs : CSOK mode env s) (hl : s.whnfC[i]? = some r) (hw : Expr.WScoped d i) :\n+    Expr.WScoped d r := (CSOK.whnf_hit henv hs hl hw).2\n+grind_pattern [conleche_grind] CSOK.whnf_hit_ws =>\n+  CSOK mode env s, s.whnfC[i]?, Expr.WScoped d r\n \n /-- A body answer is a whnf answer one fuel up. -/\n theorem Runs.whnf_of_body {d : Nat} {i r : Expr}\n@@ -192,6 +216,14 @@\n   exact ⟨⟨F, hrun⟩, inferTypeCore_WScoped henv F hrun hw⟩\n grind_pattern [conleche_grind] CSOK.infer_hit =>\n   CSOK mode env s, s.inferC[i]?, Runs ((fueledFns mode env).infer d i) r\n+-- con-agua patch (nightly-2026-10-06+, lean4#15487): `vcgen` now splits the\n+-- postcondition's `∧`, so the `WScoped` VC no longer contains the `Runs` term\n+-- that triggers `CSOK.infer_hit`; this conjunct gets its own trigger.\n+theorem CSOK.infer_hit_ws (henv : EnvWF env) {s : CState} {d : Nat} {i r : Expr}\n+    (hs : CSOK mode env s) (hl : s.inferC[i]? = some r) (hw : Expr.WScoped d i) :\n+    Expr.WScoped d r := (CSOK.infer_hit henv hs hl hw).2\n+grind_pattern [conleche_grind] CSOK.infer_hit_ws =>\n+  CSOK mode env s, s.inferC[i]?, Expr.WScoped d r\n \n /-- A body answer is an infer answer one fuel up. -/\n theorem Runs.infer_of_body {d : Nat} {i r : Expr}\n@@ -249,6 +281,14 @@\n   exact ⟨⟨F, hrun⟩, inferTypeIO_WScoped henv F hrun hw⟩\n grind_pattern [conleche_grind] CSOK.inferIO_hit =>\n   CSOK mode env s, s.inferIOC[i]?, Runs ((fueledFns mode env).inferIO d i) r\n+-- con-agua patch (nightly-2026-10-06+, lean4#15487): `vcgen` now splits the\n+-- postcondition's `∧`, so the `WScoped` VC no longer contains the `Runs` term\n+-- that triggers `CSOK.inferIO_hit`; this conjunct gets its own trigger.\n+theorem CSOK.inferIO_hit_ws (henv : EnvWF env) {s : CState} {d : Nat} {i r : Expr}\n+    (hs : CSOK mode env s) (hl : s.inferIOC[i]? = some r) (hw : Expr.WScoped d i) :\n+    Expr.WScoped d r := (CSOK.inferIO_hit henv hs hl hw).2\n+grind_pattern [conleche_grind] CSOK.inferIO_hit_ws =>\n+  CSOK mode env s, s.inferIOC[i]?, Expr.WScoped d r\n \n /-- An io body answer is an io-slot answer one fuel up. -/\n theorem Runs.inferIO_of_body {d : Nat} {i r : Expr}\n"
+    },
+    {
+      "module": "ConLeche.Verify.Cached.ParInstall",
+      "nightly": {
+        "path": "verification/cloud/evidence/native-explicit-header-census-v1/sources/conagua/vendor/con-leche/ConLeche/Verify/Cached/ParInstall.lean",
+        "sha256": "4c26f711ef1f57415bfcfad17b10a0a8adf711ce0bc10b8e489f02c597e8ef00"
+      },
+      "standalone": {
+        "path": "verification/cloud/evidence/native-explicit-header-census-v1/sources/conleche/ConLeche/Verify/Cached/ParInstall.lean",
+        "sha256": "51356b447c3264f9d5976bc67b194dde698078e4040c971b05281a2db7e32131"
+      },
+      "unified_diff": "--- standalone\n+++ nightly\n@@ -6,7 +6,7 @@\n *defined* through it and `slotIs_spec` needs its body (`k ()`), which\n `import all` makes visible in this module only (the `Init.Util`\n exception CLAUDE.md lists). -/\n-import all Init.Util\n+public import ConLeche.Util.PtrEq\n \n /-!\n # The parallel install's commit step (task #329)\n@@ -221,7 +221,7 @@\n (`slotIs_spec`). -/\n def slotIs (S : Slots) (k j : Nat) (ci : ConstantInfo) : Bool :=\n   match slotGet S k j with\n-  | some ci' => withPtrEq ci' ci (fun _ => decide (ci' = ci)) (fun h => by simp [h])\n+  | some ci' => ConLeche.withPtrEq ci' ci (fun _ => decide (ci' = ci)) (fun h => by simp [h])\n   | none => false\n \n theorem slotIs_spec {S : Slots} {k j : Nat} {ci : ConstantInfo}\n"
+    }
+  ],
+  "changes_are_not_runtime_correspondence": true,
+  "full_project_source_census_rehashed": true,
+  "nightly_proof_check_observed": false,
+  "pointer_representation_obligations_closed": false,
+  "schema": "native_explicit_audit_changed_source_facts_v1"
+}

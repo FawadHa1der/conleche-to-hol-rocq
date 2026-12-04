@@ -1,0 +1,47 @@
+tree 22859efb9ae2fc92162eb7f0f14bb3fbc22f6788
+parent 40b1e71e23b7b6908a0027fdda7c5e2e64922e81
+author Leonardo de Moura <leomoura@amazon.com> 1792461881 +0000
+committer GitHub <noreply@github.com> 1792461881 +0000
+gpgsig -----BEGIN PGP SIGNATURE-----
+ 
+ wsFcBAABCAAQBQJq1sxJCRC1aQ7uu5UhlAAAQj8QAHd0QSoXN+VavfwqXS6C0qqU
+ gtFqKLM7AIteNOc7+EOKTCSe5iP9/T7x7ceWS3jck7T2LIOsIidWRLtMXGAaVeQV
+ RUlwLT3PMhpsIZh9yvrNrewbp/cgJ3L7EgibmBUCjwwLy+/KiWpqvjNqCxlMLtRS
+ 5BT58df0PBEs5b34N5t1GBeaYJVw/pzQlobrUvXXtwXof2teCFMWfjslVhBF9e+N
+ pPAvlcRhLDTb33tuoElqD1UFon0Zw1ynDCMi50ucmopuqRZh6ZzmjL65DiuGzaNL
+ Tc2MGmpJvcvhM207vdrIfmK/ob6bEuke2SKnb9lVPgGhZlr1uOr8sIMIPd9/utHk
+ /sEHI2LSnNe3MpLGQvQNvJVJHw9owBu8XpymAdx4ADppgdoEOXHEeYGhpEg6nbj0
+ XH1dtgk86W98b+XkJR9+S9MYpnBksb1H3owgpI0mtg9pwfEXseCYbBPC1snJz0XA
+ kTKMfT5jSF8thSLMKBrCmaWRTIHqxR7lMJD8Lh9W+f/gO/Uv5p+U9PayK8DQBjHT
+ EC3zRvcQkp4GCIdG6ob7IBamk3e6tYvZYZMmFyjHP9NfNI+4Zy3ZfdP3g6Z5BZzn
+ 0Tp/FZgbWVmikcSf2duz+eaNGZD6RzH15fdBzf1HHDf7R3zno8qSaIeaeP/dVz6v
+ si6Bud3Ypj87vuV4csy1
+ =nDYS
+ -----END PGP SIGNATURE-----
+ 
+
+feat: leave finite rings alone in the `Sym.simp` `grind` normalizer unless `maxChar` allows them (#15804)
+
+This PR adds the `grind` option `maxChar` (default `0`). The
+`Sym.simp`-based normalizer now puts arithmetic terms in normal form
+only over types whose characteristic is unknown or at most `maxChar`, so
+terms over `BitVec`, `Fin n`, `UIntN`, and `IntN` are left as written by
+default, as the legacy normalizer does. Before, `x - y` over `BitVec 64`
+became `x + 18446744073709551615 * y`, which hid the subtraction from
+`[grind =]` rules keyed on `x - y` and from the translation of
+`BitVec`/`UIntN` terms into `Nat`.
+
+In a ring with a known nonzero characteristic the normal form reduces
+coefficients modulo the characteristic, and this happens before
+E-matching and the `[grind hom]` translation see the terms.
+`Sym.Arith.normalize?` takes an optional limit and skips a structure
+whose `IsCharP` characteristic is a numeral above it or is not a numeral
+(`BitVec w`, `Fin n`); the classifier records the latter case. Casts of
+numerals are still rewritten to the carrier's numeral on such
+structures. The normal-form solving of equations over `Fin 5` or `UInt8`
+is still available with `grind (maxChar := 256)`, and the `grind_norm`
+tests record it that way.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+Co-authored-by: Claude Fable 5.1 <noreply@anthropic.com>

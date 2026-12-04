@@ -1,0 +1,10 @@
+/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-explicit-theorem-audit-source-v1/acquire_git_cli_source.py:61: SyntaxWarning: invalid decimal literal
+  assert target.read_bytes()==blob and target.stat().st_nlink==1and not target.is_symlink()
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-explicit-theorem-audit-source-v1/acquire_git_cli_source.py", line 42, in <module>
+    run(common+['fetch','--no-tags','--depth=1','--filter=blob:none','origin',COMMIT])
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-explicit-theorem-audit-source-v1/acquire_git_cli_source.py", line 34, in run
+    if p.returncode:raise RuntimeError('source Git command failed: '+str(args)+': '+p.stderr.decode(errors='replace'))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: source Git command failed: ['--git-dir=/tmp/native-audit-cli-source-ta_c0h0m/checkout.git', 'fetch', '--no-tags', '--depth=1', '--filter=blob:none', 'origin', 'c260aee449e6bda694d253413ba713249803b4cb']: fatal: unable to access 'https://github.com/leanprover/lean4.git/': Could not resolve host: github.com
+
