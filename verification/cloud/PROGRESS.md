@@ -145,8 +145,12 @@ The next HOL cohort is table21, with 122 exact exports. Its Linux recipe passed
 root and independent source review; all 27 actual commands then passed in
 `/workspace/.proof-native/hol-linux-table21-v1`. The runtime audit took 209.83
 seconds with sampled group RSS 206,917,632 bytes. The result hash is
-`793bf1c9da007b8fcc544fd570b7783819912d982bd601e30b648c0b14d23016`;
-independent actual review is pending before accepting the 150-unit prefix.
+`793bf1c9da007b8fcc544fd570b7783819912d982bd601e30b648c0b14d23016`.
+Strict actual review passed all receipts and 122 exact closed exports, preserving
+the same-process prior 129-unit ledger. The 150-unit mathematical prefix has
+three axioms, 1,430 definitions and 34 rewrites, with a measured definition
+delta of 188. See `evidence/hol-table21-v1-review/`. A second independent
+corroboration is in progress; historical registry identity and stage2 stay open.
 The whole 239-file build/evidence archive and full readback manifest are
 `evidence/hol-table21-v1-actual*`.
 The 342 project units, support namespace recipes, 2,371-export
@@ -188,11 +192,18 @@ placeholder. All failures and exact repairs are archived; the 140 bytes and
 `2561ecbd08e81e07dbec2340d597db168d078917297345e9adbcfd87f0db399e`, reused six
 certified artifact54 prerequisites, compiled the new target and passed a
 30.30-second recursive kernel audit with all four unsafe categories empty.
-Independent actual-chain/scope review remains pending. See
+Independent actual-chain/scope review passed, accepting this bounded byte-backed
+scalar-model decline result. It rechecked the full artifact54 origin, all
+9,733 toolchain files, exact aliases, current/archive evidence, launch-policy
+binding and unchanged 22 statement texts; see
+`x64-decline-byte-actual-independent-review-v4.json`. See also
 `x64-decline-byte-linux-reconstruction-v1.md` and
 `evidence/x64-decline-byte-kernel-pass-v4/`. This proves only the modeled decline
 path; hardware, unified code/data memory, ELF loading and whole-checker
-correspondence remain open.
+correspondence remain open. The separately named `X64DeclineUnified.v` draft
+derives current-memory instruction fetches from one exact 140-byte loading
+condition and preserves that image along the read-only path. Its eight-module
+plan remains uncompiled and awaits independent source review.
 
 The two full native Lean default-build workers passed root and independent
 source review (`NATIVE_CORE_BUILDS.md`). The con-leche worker is now running
