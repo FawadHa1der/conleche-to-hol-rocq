@@ -412,8 +412,12 @@ preserve count-read phases under actual ticks and frame foreign requests with
 their exact returned-local and distinct-actor guards. Its conservative
 1,728-module map preserves every preceding row. It does not authorize refined
 steps or supply the outer stop-reply frame. The concrete eleven-definition
-queue/count invariant and nine interfaces have separately passed statement
-review; implementation of preservation over all sixteen rules is in progress.
+queue/count invariant and nine interfaces now have a source implementation
+with 46 proof scripts across two modules. Independent proof-source and map
+reviews, followed by root review, passed. The complete 1,730-module map retains
+all preceding rows and contains 19,872 import edges. Preservation covers the
+existing sixteen rules and initialization from an actual old worker run;
+notification, missing legacy/main transitions and full recurrence remain open.
 See `WORKER_HELD_COUNT_INTERFERENCE_SCOPE_V1.md` and
 `WORKER_REFINED_QUEUE_COUNT_STATEMENTS_V1.md`. None of these additions has run.
 
@@ -479,8 +483,11 @@ semantic endpoint or fuel bound. The arbitrary-fuel premise audit found existing
 broad kit/declaration/history source drafts and identified a narrower missing
 composition: derive the representative and assignment value from the same
 accepted recursor row, discharging its grading and former metadata internally.
-The exact statement passed independent and root design review; additive source
-implementation is authorized. Fresh replay, consistent selection of the literal
+The exact statement and additive source implementation passed independent and
+root review, with 27 pure contract checks. Its 2,171-source map preserves the
+prior 2,160 rows and adds ten unchanged prerequisites plus the new theorem.
+The first attempt omitted those prerequisites and is preserved as a rejected
+preflight. Fresh replay, consistent selection of the literal
 history repair, and whole GraphRecKit/fold correspondence remain open. See
 `HOL_ANYFUEL_PREMISE_AUDIT_AND_ROW_TAG_PROPOSAL_V1.md`.
 

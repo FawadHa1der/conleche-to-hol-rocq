@@ -1,0 +1,282 @@
+{
+  "SourceParallelRefinedQueueCore": [
+    {
+      "line": 42,
+      "name": "core_shared",
+      "sha256": "7d8064284c8186db37a4eb396c7541fa9c2f5da698f45c84b5e9ef3ba7d01744",
+      "statement": "Theorem core_shared hash base gate ds jobs s:\n Core hash base gate ds jobs s->Raw.Valid Packet hash base gate ds jobs(Q.shared Packet(R.queue s))."
+    },
+    {
+      "line": 46,
+      "name": "core_mutex_valid",
+      "sha256": "44b9bb2a5d9da835bd5ffcf6d31f5e870d80dbc4d7d692796902cd0f663cb131",
+      "statement": "Theorem core_mutex_valid hash base gate ds jobs s:\n Core hash base gate ds jobs s->M.Valid(R.mutex s)."
+    },
+    {
+      "line": 53,
+      "name": "core_of_queue",
+      "sha256": "c70bbcdc71491726d3a685c2360adba6f7dda20bfcdf5d1ddc8d555ffb07532d",
+      "statement": "Lemma core_of_queue hash base gate ds jobs s q:\n R.queue s=q->Q.Valid Packet hash base gate ds jobs q->Q.Quiet Packet q->\n TO.Only(X.raw Packet q)->FM.Good(L.mutex Packet q)->Core hash base gate ds jobs s."
+    },
+    {
+      "line": 62,
+      "name": "queue_frame",
+      "sha256": "a61e2dda3e3e2a66d2154b95f24bcd49829fefd4fe19cf7cd1f6b8402c934488",
+      "statement": "Lemma queue_frame hash base gate ds jobs before after:\n R.queue after=R.queue before->Core hash base gate ds jobs before->Core hash base gate ds jobs after."
+    },
+    {
+      "line": 70,
+      "name": "physical",
+      "sha256": "e08884bf72e7055d15ac2a6f3acd871b0f6b0cade70c825c30997af1fcb22686",
+      "statement": "Theorem physical hash base gate ds jobs before after:\n X.Step Packet hash base gate ds jobs(R.queue before)(R.queue after)->\n Core hash base gate ds jobs before->Core hash base gate ds jobs after."
+    },
+    {
+      "line": 85,
+      "name": "idle",
+      "sha256": "7da28ee65f3de22361fb1db9b220ae4f9f81d4210af4c3db455b9fb2b8cad08a",
+      "statement": "Theorem idle hash base gate ds jobs before after operation actor answer mutex:\n Core hash base gate ds jobs before->\n Q.actors Packet(R.queue before)actor=Q.Ready(DP.Return answer)->\n IA.Allowed operation(X.raw Packet(R.queue before))->\n IA.run operation actor(R.mutex before)=Some mutex->\n R.queue after=IM.apply_mutex Packet(R.queue before)mutex->\n Core hash base gate ds jobs after."
+    },
+    {
+      "line": 100,
+      "name": "entry",
+      "sha256": "8db1d218127c5548a1731624e1c67ff6ca01244a767f09fe8f55ab0ae4fc1a42",
+      "statement": "Theorem entry hash base gate ds jobs before after actor answer:\n Core hash base gate ds jobs before->\n Q.actors Packet(R.queue before)actor=Q.Ready(DP.Return answer)->\n R.queue after=IR.enter Packet actor(R.queue before)->Core hash base gate ds jobs after."
+    },
+    {
+      "line": 111,
+      "name": "preserved_step",
+      "sha256": "eb859a6dfc99f57338e2473853fa2cb55824afac73e1253bb23487314fff10e4",
+      "statement": "Theorem preserved_step hash base gate ds jobs before actor after:\n R.Step before actor after->Core hash base gate ds jobs before->Core hash base gate ds jobs after."
+    },
+    {
+      "line": 156,
+      "name": "preserved",
+      "sha256": "5389031024178006a3b9d05e806cf0f16317e31e0c6d451ab298d1f910abb5e0",
+      "statement": "Theorem preserved hash base gate ds jobs before actors after:\n R.Runs before actors after->Core hash base gate ds jobs before->Core hash base gate ds jobs after."
+    }
+  ],
+  "SourceParallelRefinedQueueCountInvariant": [
+    {
+      "line": 85,
+      "name": "task_at",
+      "sha256": "48f06ab16cf6dfa3c6d52dcc9d27374703a8f417d9c20f9d429ed71b951a327c",
+      "statement": "Lemma task_at s actor task:R.tasks s actor=Some task->TaskFit s actor->PCFit s actor(R.taskPC task)."
+    },
+    {
+      "line": 87,
+      "name": "updated_fit",
+      "sha256": "0e8644776494bb7c9ba5e4488ae8c5986d04eab92e3ebcd1ab2dc70394851745",
+      "statement": "Lemma updated_fit s actor task runtime:\n PCFit(R.updated s actor task runtime)actor(R.taskPC task)->TaskFit(R.updated s actor task runtime)actor."
+    },
+    {
+      "line": 90,
+      "name": "local_cases",
+      "sha256": "41ab5e40f9ea4268014d720f03b1c3ec82cb26fde9667385a3aa5a8598010a01",
+      "statement": "Lemma local_cases s actor:TaskFit s actor->Returned s actor \\/\n CP.Valid Packet actor(R.queue s) \\/ exists phase,HeldRead s actor phase."
+    },
+    {
+      "line": 99,
+      "name": "mutex_valid",
+      "sha256": "ef6b0a768854bc9fb5a19c4161876a0ced52ad69f87adeb18b957e304010c52f",
+      "statement": "Lemma mutex_valid hash base gate ds jobs s:Invariant hash base gate ds jobs s->M.Valid(R.mutex s)."
+    },
+    {
+      "line": 104,
+      "name": "held_owner",
+      "sha256": "d1e4fc048cffd6d8d439e2c484c4d6bdfdefcf278cf7ade8866f013a8d53eb08",
+      "statement": "Theorem held_owner hash base gate ds jobs s actor:\n Invariant hash base gate ds jobs s->Protected s actor->M.owner(R.mutex s)=Some actor."
+    },
+    {
+      "line": 107,
+      "name": "held_unique",
+      "sha256": "e401404a2c5e10561a601a06b813696f886653b1d86ae8fded742255f37f3f97",
+      "statement": "Theorem held_unique hash base gate ds jobs s first second:\n Invariant hash base gate ds jobs s->Protected s first->Protected s second->first=second."
+    },
+    {
+      "line": 113,
+      "name": "held_invariant",
+      "sha256": "7f30b1af45665c2603726bd9e1ad2fb23f80def0e8962479ef2caa6e8acce5af",
+      "statement": "Lemma held_invariant hash base gate ds jobs s actor phase:\n Invariant hash base gate ds jobs s->HeldRead s actor phase->\n L.Invariant Packet actor hash base gate ds jobs(L.mkState Packet(R.queue s)phase)."
+    },
+    {
+      "line": 127,
+      "name": "selected_read",
+      "sha256": "3c16184a57aa358d187e8bfe4a7166626a119935e78ea5a4fbe13ad76fbbb198",
+      "statement": "Theorem selected_read hash base gate ds jobs s actor birth timing low high phase:\n Invariant hash base gate ds jobs s->\n R.tasks s actor=Some(R.task birth(R.Idle timing low high(R.HeldCount phase)))->\n L.Invariant Packet actor hash base gate ds jobs(L.mkState Packet(R.queue s)phase) /\\\n V.Coherent Packet actor(L.mkState Packet(R.queue s)phase) /\\\n I.Retained Packet actor(L.mkState Packet(R.queue s)phase) /\\ FalseStop s actor."
+    },
+    {
+      "line": 137,
+      "name": "active_when_returned_owner",
+      "sha256": "6a7f12a8f32c75bb526246448f1ecc82b838e0b87039a70c4c99b688e063017d",
+      "statement": "Lemma active_when_returned_owner hash base gate ds jobs s actor:\n Invariant hash base gate ds jobs s->Protected s actor->Returned s actor->AP.Valid Packet(R.queue s)."
+    },
+    {
+      "line": 147,
+      "name": "locked_ambient",
+      "sha256": "089ea559d6af2a256b76c894894bbc9ca89552b6a47ed17ef188f3599e23ad60",
+      "statement": "Theorem locked_ambient hash base gate ds jobs s actor birth timing low high pc:\n Invariant hash base gate ds jobs s->R.tasks s actor=Some(R.task birth(R.Idle timing low high pc))->\n (pc=R.LockedStopBegin \\/ pc=R.LockedStopPending \\/ pc=R.UnlockBegin)->\n AM.Valid Packet hash base gate ds jobs(R.queue s)."
+    },
+    {
+      "line": 171,
+      "name": "returned_frame",
+      "sha256": "135ba16d0db67326e56b9fbd5fe2a3a80c1899c88685de555e785e2a69f3b303",
+      "statement": "Lemma returned_frame before after actor:BasicFrame before after actor->Returned before actor->Returned after actor."
+    },
+    {
+      "line": 173,
+      "name": "free_frame",
+      "sha256": "1c68fcc65ff0a0f7900646a6e8fab7b33487e5a9cc60b016f759d3442eacbc7a",
+      "statement": "Lemma free_frame before after actor:BasicFrame before after actor->Free before actor->Free after actor."
+    },
+    {
+      "line": 175,
+      "name": "protected_frame",
+      "sha256": "09a8174b7688179fca1f026eeb2c11f8d6b815f3e891c68db921c946ea159713",
+      "statement": "Lemma protected_frame before after actor:BasicFrame before after actor->Protected before actor->Protected after actor."
+    },
+    {
+      "line": 180,
+      "name": "protocol_frame",
+      "sha256": "c82d40373f6ce7f02b81833a38e6f428a9931fba6b010fb55e79e6cdd7e64b7d",
+      "statement": "Lemma protocol_frame before after actor:BasicFrame before after actor->\n CP.Valid Packet actor(R.queue before)->CP.Valid Packet actor(R.queue after)."
+    },
+    {
+      "line": 189,
+      "name": "held_frame",
+      "sha256": "f335bfd768512c58960b88cd281afd1b9770eb84d1af0984f5105c6c93dced73",
+      "statement": "Lemma held_frame before after actor phase:ActorFrame before after actor->HeldRead before actor phase->HeldRead after actor phase."
+    },
+    {
+      "line": 200,
+      "name": "pcfit_transport",
+      "sha256": "7f3bca2def14310722abcbee70746ccd7f2ebef41b77593ef16ef62726adfa73",
+      "statement": "Lemma pcfit_transport before after actor pc:BasicFrame before after actor->\n (forall phase,HeldRead before actor phase->HeldRead after actor phase)->PCFit before actor pc->PCFit after actor pc."
+    },
+    {
+      "line": 213,
+      "name": "task_transport",
+      "sha256": "ffa1267c90daed25c4c4dab45da52bd06586712b191f19d1cb546d8ae0ad2bc5",
+      "statement": "Lemma task_transport before after actor:R.tasks after actor=R.tasks before actor->BasicFrame before after actor->\n (forall phase,HeldRead before actor phase->HeldRead after actor phase)->TaskFit before actor->TaskFit after actor."
+    },
+    {
+      "line": 220,
+      "name": "task_frame",
+      "sha256": "c136e7b7f74159c096763242dd1898709a989593e7d147032935aa3b47773d22",
+      "statement": "Lemma task_frame before after actor:R.tasks after actor=R.tasks before actor->ActorFrame before after actor->\n TaskFit before actor->TaskFit after actor."
+    },
+    {
+      "line": 227,
+      "name": "raw_same_frame",
+      "sha256": "611220f0afdab2262b8b2a64fbf5a24662424dabf624a33db0363027943976bd",
+      "statement": "Lemma raw_same_frame before after actor:\n Q.actors Packet(R.queue after)actor=Q.actors Packet(R.queue before)actor->\n X.raw Packet(R.queue after)=X.raw Packet(R.queue before)->\n Raw.transaction Packet(Q.shared Packet(R.queue after))=Raw.transaction Packet(Q.shared Packet(R.queue before))->\n T.threads(R.ref after)actor=T.threads(R.ref before)actor->ActorFrame before after actor."
+    },
+    {
+      "line": 240,
+      "name": "queue_frame",
+      "sha256": "672dd3f432345b836dc8cba8686809a2c51c5f2b17e69d15fb0f2280a80bc27c",
+      "statement": "Lemma queue_frame before after actor:R.queue after=R.queue before->\n T.threads(R.ref after)actor=T.threads(R.ref before)actor->ActorFrame before after actor."
+    },
+    {
+      "line": 243,
+      "name": "common_frame",
+      "sha256": "d99ff28c110dadcf38b6a5cf192c94a573b4de4657c9d234c75cc4133716fb0b",
+      "statement": "Lemma common_frame before after actor:R.common after=R.common before->ActorFrame before after actor."
+    },
+    {
+      "line": 248,
+      "name": "mutex_frame",
+      "sha256": "0033b247a1f84da3d912db49eaed51ada3bea1abe6cabb5e411991fd2cae2de3",
+      "statement": "Lemma mutex_frame before after actor mutex:\n R.queue after=IM.apply_mutex Packet(R.queue before)mutex->\n M.threads mutex actor=M.threads(R.mutex before)actor->\n T.threads(R.ref after)actor=T.threads(R.ref before)actor->ActorFrame before after actor."
+    },
+    {
+      "line": 258,
+      "name": "entry_frame",
+      "sha256": "70871110ee7cfd53e3a6e48cbde80eb8b408e49f49c897e991f89b541131f31d",
+      "statement": "Lemma entry_frame before after selected observer:\n R.queue after=IR.enter Packet selected(R.queue before)->observer<>selected->\n T.threads(R.ref after)observer=T.threads(R.ref before)observer->ActorFrame before after observer."
+    },
+    {
+      "line": 268,
+      "name": "resume_frame",
+      "sha256": "19d50f6f0cb81c719ed749c71ad5143971c127e205f3b3360abef19a4973eeb2",
+      "statement": "Lemma resume_frame before after selected observer value:\n R.queue after=L.resumed Packet selected(R.queue before)value->observer<>selected->\n T.threads(R.ref after)observer=T.threads(R.ref before)observer->ActorFrame before after observer."
+    },
+    {
+      "line": 278,
+      "name": "nonpending_fields",
+      "sha256": "1c2bb6675ad381ae210cce4394da48e9f4ff7c8910a60212207f7e76a7df90fb",
+      "statement": "Lemma nonpending_fields selected before after:\n L.Step Packet selected before after->L.phase Packet before<>L.PendingRead->\n K.active(N.control(X.raw Packet(L.runtime Packet after)))=K.active(N.control(X.raw Packet(L.runtime Packet before))) /\\\n V.value Packet(L.runtime Packet after)=V.value Packet(L.runtime Packet before) /\\\n forall observer,observer<>selected->\n T.threads(L.ref Packet(L.runtime Packet after))observer=T.threads(L.ref Packet(L.runtime Packet before))observer."
+    },
+    {
+      "line": 294,
+      "name": "local_read_frame",
+      "sha256": "0c8853303568d917bc1b9adde7a6b7ece4b5453d2ce0d6830976a56299949161",
+      "statement": "Lemma local_read_frame before after selected observer pc out:\n L.Step Packet selected(L.mkState Packet(R.queue before)pc)out->pc<>L.PendingRead->\n R.queue after=L.runtime Packet out->observer<>selected->\n T.threads(R.ref after)observer=T.threads(R.ref before)observer->ActorFrame before after observer."
+    },
+    {
+      "line": 311,
+      "name": "selected_held_after",
+      "sha256": "17c4961382eee27308a0e6c96061a287ee956a048c9afb41f66d2a959b8bf10d",
+      "statement": "Lemma selected_held_after hash base gate ds jobs before after selected phase:\n R.queue after=L.runtime Packet before->\n L.Invariant Packet selected hash base gate ds jobs before->\n L.phase Packet before=phase->V.Coherent Packet selected before->I.Retained Packet selected before->\n FalseStop after selected->HeldRead after selected phase."
+    },
+    {
+      "line": 325,
+      "name": "count_basic_frame",
+      "sha256": "69bee08a884aacee1116757eb2f6a38bb66e0fc89666c144902d3c5422c7ee7a",
+      "statement": "Lemma count_basic_frame s actor raw event next:\n N.observe_count(X.raw Packet(R.queue s))raw event=Some next->\n BasicFrame s(R.common_changed s(R.queue_common s(X.refresh Packet(R.queue s)next)))actor."
+    },
+    {
+      "line": 334,
+      "name": "count_held_after",
+      "sha256": "181c4327a3f9bbfc36f02575f84273ec0df90060c4ed2b0263f0c428dbad27da",
+      "statement": "Lemma count_held_after hash base gate ds jobs s reader phase ticker raw event next:\n Invariant hash base gate ds jobs s->HeldRead s reader phase->\n T.tick ticker(L.ref Packet(R.queue s))=Some(raw,event)->\n N.observe_count(X.raw Packet(R.queue s))raw event=Some next->\n HeldRead(R.common_changed s(R.queue_common s(X.refresh Packet(R.queue s)next)))reader phase."
+    },
+    {
+      "line": 348,
+      "name": "updated_preserved",
+      "sha256": "9b6ff6fa87473a597bdb324347cf348c867349070d3ec452c563a45336af3898",
+      "statement": "Lemma updated_preserved hash base gate ds jobs s actor task runtime:\n R.Step s actor(R.updated s actor task runtime)->Invariant hash base gate ds jobs s->\n PCFit(R.updated s actor task runtime)actor(R.taskPC task)->\n (forall observer,observer<>actor->ActorFrame s(R.updated s actor task runtime)observer)->\n Invariant hash base gate ds jobs(R.updated s actor task runtime)."
+    },
+    {
+      "line": 360,
+      "name": "acquired_protected",
+      "sha256": "aff9990f367f8ce427aa311ab315a35c9a07c5c74130d5c07a6fcce4ec10f888",
+      "statement": "Lemma acquired_protected hash base gate ds jobs before after actor acquired:\n Q.Valid Packet hash base gate ds jobs(R.queue before)->M.acquire actor(R.mutex before)=Some acquired->\n R.queue after=IM.apply_mutex Packet(R.queue before)acquired->Protected after actor."
+    },
+    {
+      "line": 371,
+      "name": "count_preserved",
+      "sha256": "89032b09bbc1665a54cca275690efde0c05dd029c8ec014346c6e83fe235ecb7",
+      "statement": "Lemma count_preserved hash base gate ds jobs s ticker raw event next:\n Invariant hash base gate ds jobs s->T.tick ticker(L.ref Packet(R.queue s))=Some(raw,event)->\n N.observe_count(X.raw Packet(R.queue s))raw event=Some next->\n Invariant hash base gate ds jobs(R.common_changed s(R.queue_common s(X.refresh Packet(R.queue s)next)))."
+    },
+    {
+      "line": 382,
+      "name": "preserved_step",
+      "sha256": "bf5d4f633632821fcde19251f232b7a5f42c6a453b7dfe6799d98a44dc0b5d11",
+      "statement": "Theorem preserved_step hash base gate ds jobs before actor after:\n R.Step before actor after->Invariant hash base gate ds jobs before->Invariant hash base gate ds jobs after."
+    },
+    {
+      "line": 478,
+      "name": "preserved",
+      "sha256": "6fd23ce7da14922686a4b3d92ad882f2719afdd7d4965c6c723597ea1e64eb70",
+      "statement": "Theorem preserved hash base gate ds jobs before actors after:\n R.Runs before actors after->Invariant hash base gate ds jobs before->Invariant hash base gate ds jobs after."
+    },
+    {
+      "line": 482,
+      "name": "embedded_initialized",
+      "sha256": "1eb7c2bb80a3205ed89e7529e5c7128f7a9d44c7ad8af1b347c9e93228a25cf2",
+      "statement": "Theorem embedded_initialized\n (mode:CheckMode)(fuel:nat)(pins:list NatWfChecks.NatWfChecks.PinSet)\n (ds:list Declaration)(hash:Name->nat)(parts:nat)(base:SourceDeferredBase.SourceDeferredBase.BaseIdx)\n (gate jobs sharedId:nat)(noMark:bool)stride programs actors old:\n W.Runs ds hash base gate jobs sharedId noMark(W.initial ds hash base gate jobs stride programs)actors old->\n Invariant hash base gate ds jobs(R.embed old)."
+    },
+    {
+      "line": 510,
+      "name": "initialized_history",
+      "sha256": "27458b82f26c5eb2c672c78108f90115bb762b130cc642a37b55d83ed4eec15b",
+      "statement": "Theorem initialized_history\n (mode:CheckMode)(fuel:nat)(pins:list NatWfChecks.NatWfChecks.PinSet)\n (ds:list Declaration)(hash:Name->nat)(parts:nat)(base:SourceDeferredBase.SourceDeferredBase.BaseIdx)\n (gate jobs sharedId:nat)(noMark:bool)stride programs prior old later after:\n W.Runs ds hash base gate jobs sharedId noMark(W.initial ds hash base gate jobs stride programs)prior old->\n R.Runs(R.embed old)later after->Invariant hash base gate ds jobs after."
+    },
+    {
+      "line": 520,
+      "name": "done_read_facts",
+      "sha256": "1e397b56f839ba3a903175de9500387cff1a25c31d4ffa7e90e26a009de3a9e7",
+      "statement": "Theorem done_read_facts hash base gate ds jobs s actor birth timing low high value:\n Invariant hash base gate ds jobs s->\n R.tasks s actor=Some(R.task birth(R.Idle timing low high(R.HeldCount(L.DoneRead value))))->\n value=V.value Packet(R.queue s) /\\ T.threads(L.ref Packet(R.queue s))actor=T.Returned(inl value) /\\\n FalseStop s actor /\\ Protected s actor /\\\n value=SourceTreeCore.size(SourceDeferredCriticalStages.tree(K.queue(N.control(X.raw Packet(R.queue s)))))."
+    }
+  ]
+}

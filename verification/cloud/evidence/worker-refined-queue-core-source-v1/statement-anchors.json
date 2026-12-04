@@ -1,0 +1,47 @@
+{
+  "core_mutex_valid": {
+    "line": 46,
+    "sha256": "44b9bb2a5d9da835bd5ffcf6d31f5e870d80dbc4d7d692796902cd0f663cb131",
+    "statement": "Theorem core_mutex_valid hash base gate ds jobs s:\n Core hash base gate ds jobs s->M.Valid(R.mutex s)."
+  },
+  "core_of_queue": {
+    "line": 53,
+    "sha256": "c70bbcdc71491726d3a685c2360adba6f7dda20bfcdf5d1ddc8d555ffb07532d",
+    "statement": "Lemma core_of_queue hash base gate ds jobs s q:\n R.queue s=q->Q.Valid Packet hash base gate ds jobs q->Q.Quiet Packet q->\n TO.Only(X.raw Packet q)->FM.Good(L.mutex Packet q)->Core hash base gate ds jobs s."
+  },
+  "core_shared": {
+    "line": 42,
+    "sha256": "7d8064284c8186db37a4eb396c7541fa9c2f5da698f45c84b5e9ef3ba7d01744",
+    "statement": "Theorem core_shared hash base gate ds jobs s:\n Core hash base gate ds jobs s->Raw.Valid Packet hash base gate ds jobs(Q.shared Packet(R.queue s))."
+  },
+  "entry": {
+    "line": 100,
+    "sha256": "8db1d218127c5548a1731624e1c67ff6ca01244a767f09fe8f55ab0ae4fc1a42",
+    "statement": "Theorem entry hash base gate ds jobs before after actor answer:\n Core hash base gate ds jobs before->\n Q.actors Packet(R.queue before)actor=Q.Ready(DP.Return answer)->\n R.queue after=IR.enter Packet actor(R.queue before)->Core hash base gate ds jobs after."
+  },
+  "idle": {
+    "line": 85,
+    "sha256": "7da28ee65f3de22361fb1db9b220ae4f9f81d4210af4c3db455b9fb2b8cad08a",
+    "statement": "Theorem idle hash base gate ds jobs before after operation actor answer mutex:\n Core hash base gate ds jobs before->\n Q.actors Packet(R.queue before)actor=Q.Ready(DP.Return answer)->\n IA.Allowed operation(X.raw Packet(R.queue before))->\n IA.run operation actor(R.mutex before)=Some mutex->\n R.queue after=IM.apply_mutex Packet(R.queue before)mutex->\n Core hash base gate ds jobs after."
+  },
+  "physical": {
+    "line": 70,
+    "sha256": "e08884bf72e7055d15ac2a6f3acd871b0f6b0cade70c825c30997af1fcb22686",
+    "statement": "Theorem physical hash base gate ds jobs before after:\n X.Step Packet hash base gate ds jobs(R.queue before)(R.queue after)->\n Core hash base gate ds jobs before->Core hash base gate ds jobs after."
+  },
+  "preserved": {
+    "line": 156,
+    "sha256": "5389031024178006a3b9d05e806cf0f16317e31e0c6d451ab298d1f910abb5e0",
+    "statement": "Theorem preserved hash base gate ds jobs before actors after:\n R.Runs before actors after->Core hash base gate ds jobs before->Core hash base gate ds jobs after."
+  },
+  "preserved_step": {
+    "line": 111,
+    "sha256": "eb859a6dfc99f57338e2473853fa2cb55824afac73e1253bb23487314fff10e4",
+    "statement": "Theorem preserved_step hash base gate ds jobs before actor after:\n R.Step before actor after->Core hash base gate ds jobs before->Core hash base gate ds jobs after."
+  },
+  "queue_frame": {
+    "line": 62,
+    "sha256": "a61e2dda3e3e2a66d2154b95f24bcd49829fefd4fe19cf7cd1f6b8402c934488",
+    "statement": "Lemma queue_frame hash base gate ds jobs before after:\n R.queue after=R.queue before->Core hash base gate ds jobs before->Core hash base gate ds jobs after."
+  }
+}

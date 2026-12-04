@@ -1,0 +1,48 @@
+PROPOSED STATEMENT ONLY: SOURCE_ANYFUEL_CONTAINER_HISTORY_ROW_TAG_REPRESENTATIVE
+No ML implementation, tactic execution, or HOL acceptance is supplied.
+
+`!S priorval priorBlocks cval env blocks current mode anyFuel fe p isRec q tys
+  g np phi incoming gens rows recOf envR j row prefix i v.
+ let rd=source_passReading q in
+ let c=source_getDefault(source_readClasses rd)j 0 in
+ let tag=source_callRecursor rd c in
+ let data=source_storedClassData blocks g rd in
+ let levels=source_storedClassLevels blocks g rd phi in
+ let params=source_storedClassParams S cval env phi(\i. st_empty S)prefix g rd in
+ let member=source_storedClassMember blocks g rd in
+ let D=data tag in let m=member tag in
+ let domain=source_fittedClassUnion S(LENGTH(source_readClasses rd))data levels params member in
+ SetTheory S /\ source_containerHistoryState S cval env /\ source_verifiedChecks mode /\
+ env=source_consBlockCtors np(source_passCtors q)(source_flattenEnv(source_passEnv q)) /\
+ source_lfpContainerReadingState S(source_flattenEnv fe)priorval priorBlocks /\
+ source_lfpShapeCoverage priorBlocks /\
+ blocks=APPEND priorBlocks[current] /\ source_lfpNames current=source_memberNames(source_passShape q) /\
+ source_checkBlockPass(source_pureKnot mode anyFuel)fe p isRec=INR q /\
+ source_nameNodup(source_memberNames p) /\ source_blockLevelParams p /\
+ source_classesNfs(source_pureKnot mode anyFuel)env(source_passShape q)tys
+  (source_passTable q)(source_passClasses q)=INR(source_genClasses g) /\
+ source_resultMapM(source_classFormerTy env(source_passFormers q))(source_genClasses g)=
+  INR(source_genFormerTys g) /\
+ source_lfpContainerSupportedState S env cval blocks /\ source_lfpShapeCoverage blocks /\
+ source_generationReady g /\ source_genSlots g=source_readSlots rd /\
+ source_classRecTysOk(source_pureKnot mode anyFuel)env g(source_blockK(source_passShape q))
+  (source_bs_recs(source_passShape q))incoming(source_readClasses rd)=INR gens /\
+ source_classRecsRulesOk(source_pureKnot mode anyFuel)env envR g recOf gens
+  (source_readClasses rd)=INR rows /\
+ source_nthOption rows j=SOME row /\
+ source_spineFit S cval env phi(\i. st_empty S)(source_readFields 0(source_genPrefix g))prefix /\
+ st_mem S(c_unionTagged(st_core S)tag i v)domain ==>
+ ?fvs major indices.
+  source_nthOption(source_readClasses rd)j=SOME c /\
+  source_genMajor g c(LENGTH(source_genPrefix g))=SOME(fvs,major) /\
+  source_classGenRecTy g c=SOME(cv_type(FST row)) /\
+  i=source_classPoint S data levels member tag indices /\
+  LENGTH prefix=LENGTH(source_genPrefix g) /\ LENGTH indices=LENGTH fvs /\
+  source_spineFit S(source_lfpFrozenValues D)(source_lfpFrozenEnv D)
+   (levels tag)(params tag)(source_lfpIndices D m)indices /\
+  source_spineFit S cval env phi(\i. st_empty S)(source_recursorFields g fvs major)
+   (APPEND prefix(APPEND indices[v])) /\
+  spine_apps S(source_graphRecAssignment S cval env blocks g rd j(FST row)phi)
+   (APPEND prefix(APPEND indices[v]))=
+   source_fittedGraphAt S cval env blocks phi(\i. st_empty S)g rd prefix
+    (c_unionTagged(st_core S)tag i v)`
