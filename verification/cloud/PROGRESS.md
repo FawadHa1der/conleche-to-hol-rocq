@@ -72,6 +72,13 @@ progress is not claimed restored by that mapping.
   and its readback manifest are `evidence/hol-base64-v1-actual*`; independent
   review is in `evidence/hol-base64-v1-review/`. Historical registry identity,
   stage2, correspondence acceptance and full-port completion remain open.
+- The next eleven HOL relational units passed all 22 exact closed exports and
+  independent receipt/state review. The fresh mathematical prefix is now 129
+  units, with three axioms, 1,242 definitions and 34 rewrites; the measured new
+  definition delta was 20. All 17 commands passed and runtime was 191.55 seconds.
+  This cohort uses an explicitly reconstructed compiler namespace; original
+  compiler argument identity is not claimed. See
+  `evidence/hol-relational11-v1-review/` and `hol-relational11-linux-reconstruction-v1.md`.
 
 ## Prepared work, not yet accepted
 
@@ -104,18 +111,29 @@ first new compile stopped at the 384 MiB process cap, with sampled group RSS
 394.63 MiB after 1.882 seconds, an empty compiler log and ample container
 headroom. No new compilation passed and no final kernel ran. Preserve this
 whole stopped attempt in `evidence/push-writer-repair-v2-resource-stop-v1/`.
-The separate `rocq_extend_partial_v2.py` is under independent review for one
+The separate `rocq_extend_partial_v2.py` passed independent review for one
 exact-source exception: the repaired CoreGrowth hash above receives 512 MiB,
 still 45 seconds. The other six pending targets retain 384 MiB/45 seconds;
 ordinary compiles and the kernel retain 4 GiB and the reserve remains 7 GiB.
-No proof source or statement changed for this resource stop. The complete
+Its fresh writer build v3 completed 153 new compiles, including CoreGrowth
+(3.21 seconds, 435.89 MiB sampled RSS), then stopped at the next pending writer,
+`AguaLFrontTypedStringQuery`, at the inherited 384 MiB limit. Its sampled peak
+was 394.62 MiB after 0.72 seconds, with an empty compiler log. The 736 markers
+comprise 583 certified copies plus 153 compiles; no final kernel ran. The whole
+attempt is preserved in `evidence/push-writer-repair-v3-resource-stop-v1/`.
+The separate `rocq_extend_partial_v3.py` passed root and independent review:
+six exact pending source hashes receive 1 GiB/45 seconds, while CoreGrowth
+retains 512 MiB/45 seconds. Ordinary compile/kernel limits and the 7 GiB reserve
+are unchanged. Its next fresh attempt must again use the certified partial583
+origin, not the uncertified extension objects. No proof source or statement
+changed for either resource stop. The complete
 `push-writer-repair-linux-dependencies-v2.json` and corresponding source pins
 must be used in a fresh destination after source review.
 No pending target has yet gained Cloud kernel acceptance. Full
 intern, callers, promotion, and their composition remain open.
 
-The next HOL cohort in the historical sequence is relational11, with 22 exact
-exports. Its Linux recipe is being prepared; no actual replay has run.
+The next HOL cohort is table21, with 122 exact exports. Its Linux recipe is
+being prepared; no actual replay has run.
 The 342 project units, support namespace recipes, 2,371-export
 catalog, prospective stage2 registry, and stage3 plan are source metadata only.
 
@@ -124,7 +142,10 @@ catalog, prospective stage2 registry, and stage3 plan are source metadata only.
 independently reviewed source drafts. Their combined plan
 `worker-wait-prerequisites-linux-dependencies-v1.json` contains 1,714 modules:
 1,712 shared historical prerequisites and the two new targets. Neither new
-module has compiled.
+module has compiled. A third independently reviewed draft,
+`SourceSchedulerQueueActorHeldReadPhases.v`, adds a faithful five-phase held
+count-read interval with a constructive bounded completion proof. Its new
+three-target plan contains 1,715 modules; it too remains uncompiled.
 Full worker wait/count/mutex phases, runtime identity, installation, and fairness
 remain open; accepted invariants have not been weakened.
 
@@ -132,8 +153,21 @@ The separately named `AguaLArenaTypedNamePromotionWF.v` draft ports the exact
 upstream eleven-clause transient invariant and proves typed reset/drop
 restoration in source. Its 492-module plan is source-reviewed, not compiled;
 physical promotion, allocation/copy and saved-flag execution remain open.
-The prepared intern/caller/promotion v1 plans still pin the old writer bytes;
-preserve them and prepare new versions for the repaired writer before execution.
+The old intern/caller/promotion v1 plans remain preserved. The combined v2
+follow-on map contains 1,216 modules and pins the repaired writer; independent
+and root source-map reviews passed. It remains gated on the seven-target audit.
+
+`X64DeclineBytes.v` is a new draft deriving six instruction fetches from the
+exact preserved native ELF's 140-byte small-region decline image. Independent
+encoding and extraction review passed. Its first fresh compiler attempt reused
+six certified artifact54 prerequisites, then failed at line 40 because a string
+notation scope shadowed numeric comparison. No kernel ran; a minimal scope
+repair and versioned source plan are being prepared. This draft addresses only
+the modeled decline path, not hardware, ELF loading or whole-checker behavior.
+
+The two full native Lean default-build workers passed root and independent
+source review (`NATIVE_CORE_BUILDS.md`); neither has run. Root must schedule
+them under the shared lock after measuring current memory and disk capacity.
 
 ## Resume discipline
 
