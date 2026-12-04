@@ -1056,3 +1056,33 @@ both second-probe put routes and saved locals. Root read all source and resolved
 historicalPersistentOps805e through the peer's exact snapshot after its later
 repair. Source-onlyF8simultaneous actual correctness design is authorized;
 F9physicalreset/fourstore, actualproofchecks and fullcorrespondence remain open.
+
+
+HOL outer V6 passed 428 source/pure cases; peer f6c9f05e and root 8b6de596
+bind its unchanged V3 producer and complete-toolchain source contract. Root gate
+41413327 records all later actual sessions 12663, 27377 and 2664 with 1/40/1
+receipts and a fresh strict absence of 124 groups in 188 raw rows. Exact-buffer
+pre-import guard 031b2aaa launched actual session 42729 at 11:07 UTC. Outer
+preflight recorded 23,626,027,008 bytes effective headroom under the 32 GiB
+cgroup limit and 28,886,409,216 free disk bytes. The producer is still running;
+no terminal or completed audit is inferred. Accepted HOL remains 242.
+
+Fresh 694 V4 recipe passed independent source review 05c4a8cb and root
+fc74773e (986 bound inputs). It retains 694 modules / 6675 edges, original583
+only, 577 reuse / 117 fresh, exact resources and request aa31fc63. Only the
+future PersistentOps map changes from 805e to the uncompiled repair 7c53986f.
+Fresh prefix1713 V3 recipes passed 131 author + 5 independent pure cases;
+peer 7169b8b5 and root 882da036 bind 198 prepare argv elements, 74 inputs,
+eight bounded outer outputs and unchanged complete lineage/copy verification.
+Execute/auditor actual anchors remain null. Separate outer source work for
+both recipes must account for session42729 and every later actual job.
+
+F8 exact source design passed independent review e15a1bc0 and root360d2962.
+The public simultaneous actual promote_n / pn_arm goal assumes only explicit
+initial invariants/code and actual success. B1-B4 remain proof obligations;
+additive source implementation is now authorized. The second probe must recover
+memoFindModel through memo_find_invoke, carry it across actual setLocs, and apply
+pn_put_actual at the real caller state. The string interner frame must be
+derived from its retained preparation/bracket, not assumed. Old source records
+and historical maps remain frozen; F9 and all actual proof acceptance stay open.
+Full-port remains false.
