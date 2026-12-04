@@ -657,3 +657,15 @@ No remaining100 proof has run. The serial queue remains current ConAgua default,
 then the frozen694 promotion, then remaining100 if launch controls pass.
 Historical446, stage2, all cross-system correspondence and `full_port_complete`
 remain unaccepted/false.
+
+### 2026-12-04 native helper staging plan builder source review
+
+The pure staging-only builder c47a1cb1 and its explicitly incomplete candidate
+bee410fc passed independent17 guarded checks and root source review.
+`native-helper-staging-plan-builder-root-source-review-v1.json` binds the exact
+source and review inputs. ConAgua terminal/audit, actual tool/configuration
+bindings, fresh destination/parent checks and root resource approval remain
+pending. No runtime plan, staging, helper build, capability, artifact registry
+or fixture acceptance exists; `full_port_complete=false`. The rejected V1
+staging auditor remains historical metadata only; actual completed staging
+must use the separately bound V2 auditor.
