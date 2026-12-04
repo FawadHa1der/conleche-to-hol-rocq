@@ -1,0 +1,1088 @@
+# Cloud continuation progress
+
+This is the current Cloud continuation record. Read it after `CONTINUE.md` and
+`../CLOUD_HANDOFF.json`; those historical handoff records and accepted
+checkpoints remain unchanged. **`full_port_complete=false`.**
+
+The continuation started at `385e64f150e4ddb0a415c9cd060a5988fcdbda72` on
+`complete-upstream-port`. Local progress commits have not been pushed.
+
+## Capacity and setup
+
+The initial machine measurement found approximately 32 GiB available host RAM,
+a 32 GiB cgroup memory limit, no swap, four CPUs of quota, and about 60 GiB free
+disk. Measure current availability before every expensive admission. The serial
+Linux runner uses the shared `/workspace/.proof-linux/proof.lock` and a 7 GiB
+reserve for actual proof jobs. No paid external machine has been provisioned.
+
+The exact OCaml 5.4.1 / Rocq 9.2.0 / Camlp5 8.05.03 / Zarith 1.14 /
+camlp-streams 5.0.1 toolchain is installed at
+`/workspace/.proof-native/opam/conleche-linux`. Its pinned installer passed twice;
+see `linux-toolchain-ready-v1.json` and `toolchain-logs/`. The tested installer and
+startup instructions were saved and read back as environment draft revision 4;
+revision 5 adds the exact native installer and current startup instructions,
+again with exact readback. The combined saved shell has not run as a whole.
+Publication and a new-task restore have not been established. The two exact
+Lean distributions are installed separately. Their compilation/evaluation
+smokes, the C23 `#embed` check, and actual committed native checker build and
+`make check` passed. The final native installer was validated against the
+existing archive/extraction cache; its cold-download path has not run as one
+complete script. See `native-toolchain-ready-v1.json` and `NATIVE_WORKFLOW.md`.
+The con-agua Lean project build, regeneration, and formal native correspondence
+remain pending. The saved repository mapping still names `main`; unpublished local
+progress is not claimed restored by that mapping.
+
+## Fresh proof evidence
+
+- `X64Words` passed fresh compilation and recursive kernel checking. Its older
+  driver lacks the later dependency-helper pin, as recorded explicitly.
+- The exact assembly artifact's 54-module `X64ArtifactAbi` closure passed fresh
+  compilation and recursive kernel checking. All four unsafe-assumption
+  categories were empty. The independent audit reconstructed all 453 embedded
+  chunks into the exact pinned `checker.s` bytes. This proves assembly parsing
+  certificates and a small-region decline theorem with explicit Host premises;
+  compiler/encoding/ISA and whole-checker correspondence remain open. See
+  `x64-linux-replay-independent-review-v1.md` and `evidence/x64artifact-v1/`.
+  The outer session status was lost on reconnect; the durable kernel child
+  receipt and final result survived, and no outer exit code is inferred.
+- HOL core attempt v1 stopped before compilation because findlib omits the
+  camlp-streams version. The corrected preflight checks exact installed package
+  metadata and artifacts. Attempt v2 stopped at ledger compilation because
+  HOL uppercase values require the pinned parser. These failures are preserved.
+  Fresh core v3 passed all nine commands and two independent receipt/term
+  reviews: three standard axioms, 112 definitions, 34 rewrites, and the closed
+  reflexivity witness. See `hol-core-v3-independent-review-v1.md`.
+- The 17-module HOL foundation passed its actual replay and independent
+  receipt/statement audit: 416 exact ordered exports, no hypotheses or free
+  variables, unchanged three axioms and 34 rewrites, and 163 measured new
+  definitions. See `evidence/hol-foundation-v1-review/`. Raw builds, failed
+  attempts, and successful receipts were archived with full readback checks.
+  This establishes the foundation only; the historical 446-entry runtime and
+  stage2 still need reconstruction and actual auditing.
+- The next five HOL install/checker units passed all 40 exact exports, followed
+  by the next 32 frontend units and their 440 exact exports. Both actual runs
+  passed independent source/receipt/state audits. The fresh mathematical prefix
+  reached 54 units, three standard axioms, 1,050 definitions and 34 rewrites.
+  This does not recreate the historical 446-entry registry or accept stage2.
+- The following 64 HOL units passed all 419 exact closed exports and independent
+  receipt/state review. The fresh mathematical prefix now contains 118 units,
+  three standard axioms, 1,222 definitions and 34 rewrites. The measured new
+  definition delta was 172. All 70 commands passed; the runtime took 191 seconds
+  with sampled group RSS below 195 MiB. The full 626-file build/evidence archive
+  and its readback manifest are `evidence/hol-base64-v1-actual*`; independent
+  review is in `evidence/hol-base64-v1-review/`. Historical registry identity,
+  stage2, correspondence acceptance and full-port completion remain open.
+- The next eleven HOL relational units passed all 22 exact closed exports and
+  independent receipt/state review. The fresh mathematical prefix is now 129
+  units, with three axioms, 1,242 definitions and 34 rewrites; the measured new
+  definition delta was 20. All 17 commands passed and runtime was 191.55 seconds.
+  This cohort uses an explicitly reconstructed compiler namespace; original
+  compiler argument identity is not claimed. See
+  `evidence/hol-relational11-v1-review/` and `hol-relational11-linux-reconstruction-v1.md`.
+- The 56-unit checked-parts cohort passed all 62 commands and 250 exact closed
+  exports. Independent strict receipt/statement review and root raw-ledger and
+  resource corroboration passed. The fresh mathematical prefix reached 206 units,
+  with three standard axioms, 1,521 definitions and 34 rewrites; 91 new
+  definitions were measured. Runtime was 337.61 seconds and sampled peak RSS
+  249,319,424 bytes. The full 594-member archive was read back and checked. See
+  `hol-checked-parts56-actual-milestone-v1.md`. Historical registry identity,
+  stage2 and full correspondence remain open.
+- The following four-source cohort passed ten commands and all nine exact closed
+  exports. Strict recursive receipt review and independent raw-ledger/resource
+  corroboration passed. The fresh mathematical prefix is now 210 units, with
+  three axioms, 1,523 definitions and 34 rewrites. Runtime was 339.61 seconds,
+  sampled peak RSS 251,662,336 bytes. The complete 131-file archive passed
+  readback verification; see `hol-checked-parts4-actual-milestone-v1.md`.
+  The next static32 recipe passed root and independent source review and 13
+  isolated tests, then completed all 38 actual commands with collected outer
+  exit zero. Strict and independent raw audits accepted all 137 closed exports
+  and exact prior state. The fresh mathematical prefix is now 242 units, with
+  three axioms, 1,555 definitions and 34 rewrites; 32 definitions were added.
+  Runtime was 321.63 seconds, sampled peak RSS 256,397,312 bytes. All 749 archive
+  members passed readback checks. See `hol-static32-actual-milestone-v1.json`.
+  Its first completed-result auditor was rejected before use: shared hash
+  memoization could miss a late source/object/executable mutation. All three
+  counterexamples and the unchanged candidate are preserved in
+  `evidence/static32-validator-independent-v1/`. The second candidate closed
+  that defect but missed additions beneath nested directory symlinks; its
+  counterexample is also preserved. Separate v3 passed root and independent
+  source review, 65 supplied and five independent tests. It rehashes all bound
+  evidence at the end and rejects nested directory symlinks. The actual replay
+  gate binds this verifier explicitly in `static32-root-execution-gate-v1.json`;
+  the actual cohort subsequently passed that verifier and a separate raw
+  term/resource/archive review. Historical registry446 and stage2 are not accepted.
+  The source-only reconstruction map after this prospective prefix now binds
+  all 516 exports from 100 remaining mathematical sources. Its first version
+  missed ten unqualified stage1-success names and was rejected. Version 2
+  derives ownership from the exact historical producer selections, preserves
+  the printed names, and passes fourteen pure checks plus root source review.
+  This is a future reconstruction map, not an accepted replay or a resolution
+  of historical registry identity. See `hol-after-242-reconstruction-design-v2.md`.
+  The first 100-source replay implementation remains unexecuted and was rejected
+  in independent review. Its source ownership, 516 exports, 106-command recipe,
+  prior-state checks and corrected terminal inventories passed source review,
+  but raw receipt parsing accepted boolean/float aliases for integer fields and
+  duplicate JSON keys. All synthetic counterexamples and the earlier terminal
+  inventory draft are preserved. A separate v2 correction is authorized; no
+  additional HOL replay or acceptance follows from these tests. See
+  `hol-remaining100-root-source-disposition-v1.json`.
+
+## Reconstruction and remaining work
+
+All 4,440 historical Main source hashes and all 5,684 historical con-agua source
+hashes have been reconstructed and checked; the latter required byte-exact
+recovery of 1,128 generated files. This is source recovery, not proof replay.
+
+The reviewed push/writer plan contains 879 modules: 872 prerequisite modules and
+seven pending targets. Its first replay stopped after 583 successful compiles
+at `AguaLFrontStringCoreGrowth.v:28` (`congruence failed`), within its resource
+limits. No recursive kernel audit ran. The failed source, original plan,
+identity, log, and command evidence are preserved in
+`evidence/push-writer-v1-failure/`; the original build at
+`/workspace/.proof-native/linux-push-writer-v1` must remain unchanged.
+Do not resume it with an edited source or overwrite its original plan.
+A tactic-only repair is prepared at source SHA256
+`474f628bb1ce52b8516d00ce180870f6f5ab426a4c2ed649797dddaf16d6e20a`, with the
+new complete plan/pins in `push-writer-repair-linux-*-v2.json`. The 583 completed modules formed a closed dependency set and have
+now passed a separate recursive kernel audit and independent actual review.
+That certificate is `/workspace/.proof-native/linux-push-writer-partial583-v1/partial-result.json`,
+SHA256 `66f46c735d8d13b1565851f8d26a5ce6fa25e976f2dcf450d5b5e37cc2102ec3`.
+All four unsafe categories were empty. Every original pending target is excluded.
+See `evidence/partial583-independent-v1/actual-review-v1.json`.
+The reviewed `rocq_extend.py` accepts complete fresh origins only. A separately
+named `rocq_extend_partial.py` passed independent source review and used this
+partial certificate in fresh build `/workspace/.proof-native/linux-push-writer-repair-v2`.
+Both dependency checks passed and all 583 certified objects were reused. Its
+first new compile stopped at the 384 MiB process cap, with sampled group RSS
+394.63 MiB after 1.882 seconds, an empty compiler log and ample container
+headroom. No new compilation passed and no final kernel ran. Preserve this
+whole stopped attempt in `evidence/push-writer-repair-v2-resource-stop-v1/`.
+The separate `rocq_extend_partial_v2.py` passed independent review for one
+exact-source exception: the repaired CoreGrowth hash above receives 512 MiB,
+still 45 seconds. The other six pending targets retain 384 MiB/45 seconds;
+ordinary compiles and the kernel retain 4 GiB and the reserve remains 7 GiB.
+Its fresh writer build v3 completed 153 new compiles, including CoreGrowth
+(3.21 seconds, 435.89 MiB sampled RSS), then stopped at the next pending writer,
+`AguaLFrontTypedStringQuery`, at the inherited 384 MiB limit. Its sampled peak
+was 394.62 MiB after 0.72 seconds, with an empty compiler log. The 736 markers
+comprise 583 certified copies plus 153 compiles; no final kernel ran. The whole
+attempt is preserved in `evidence/push-writer-repair-v3-resource-stop-v1/`.
+The separate `rocq_extend_partial_v3.py` passed root and independent review:
+six exact pending source hashes receive 1 GiB/45 seconds, while CoreGrowth
+retains 512 MiB/45 seconds. Ordinary compile/kernel limits and the 7 GiB reserve
+are unchanged. Its next fresh attempt must again use the certified partial583
+origin, not the uncertified extension objects. No proof source or statement
+changed for either resource stop. The complete
+`push-writer-repair-linux-dependencies-v2.json` and corresponding source pins
+must be used in a fresh destination after source review.
+The fresh v4 build is now at
+`/workspace/.proof-native/linux-push-writer-repair-v4`, with outer log
+`/workspace/.proof-native/cloud-bootstrap/push-writer-repair-v4.log`. All 879
+modules have compiled (583 verified copies and 296 new compiles); its recursive
+kernel audit passed in 180.83 seconds, with sampled group RSS 1,644,150,784 bytes
+and all four unsafe categories empty. Query passed at 546.76 MiB/13.95 seconds,
+and Loaded at 599.06 MiB/22.07 seconds. The terminal result is SHA256
+`43b544cd301bbc6629d37b94683619ab585bf22e6d28d777166d86ca357d1ae7`.
+The full 14,454-file archive and readback manifest are preserved in
+`evidence/push-writer-repair-v4-kernel-pass-v1/`. Independent actual-chain and
+bounded correspondence review passed for all seven targets. The additive
+`typed-string-push-writer-cloud-milestone-v1.json` records that acceptance;
+historical checkpoints and counts are unchanged. Full
+intern, callers, promotion, and their composition remain open.
+
+The next HOL cohort is table21, with 122 exact exports. Its Linux recipe passed
+root and independent source review; all 27 actual commands then passed in
+`/workspace/.proof-native/hol-linux-table21-v1`. The runtime audit took 209.83
+seconds with sampled group RSS 206,917,632 bytes. The result hash is
+`793bf1c9da007b8fcc544fd570b7783819912d982bd601e30b648c0b14d23016`.
+Strict actual review passed all receipts and 122 exact closed exports, preserving
+the same-process prior 129-unit ledger. The 150-unit mathematical prefix has
+three axioms, 1,430 definitions and 34 rewrites, with a measured definition
+delta of 188. See `evidence/hol-table21-v1-review/`. A second independent
+corroboration also passed all 239 archived files and 2,084 resource samples;
+historical registry identity and stage2 stay open.
+The whole 239-file build/evidence archive and full readback manifest are
+`evidence/hol-table21-v1-actual*`.
+The 342 project units, support namespace recipes, 2,371-export
+catalog, prospective stage2 registry, and stage3 plan are source metadata only.
+The checked_parts56 and following checked_parts4 actual replays are now audited
+as recorded above. Their source recipes and historical plans remain unchanged.
+
+`rocq/SourceParallelWorkerStopAvailability.v` and
+`rocq/SourceParallelWorkerQueueMutexAvailability.v` are separately named,
+independently reviewed source drafts. Their combined plan
+`worker-wait-prerequisites-linux-dependencies-v1.json` contains 1,714 modules:
+1,712 shared historical prerequisites and the two new targets. Neither new
+module has compiled. A third independently reviewed draft,
+`SourceSchedulerQueueActorHeldReadPhases.v`, adds a faithful five-phase held
+count-read interval with a constructive bounded completion proof. Its new
+three-target plan contains 1,715 modules; it too remains uncompiled.
+The exact three-target fresh replay stopped in
+`/workspace/.proof-native/worker-held-count-phases-linux-fresh-v1`, using the
+frozen `rocq_fresh.py`, 12 GiB/300-second compiler limits, 16 GiB/3,600-second
+kernel limits and a 7 GiB reserve. Admission measured 28,916,826,112 bytes of
+cgroup headroom and 44,952,272,896 bytes of free disk. Root collected outer exit
+one. After 269 successful compiles, `SourceSchedulerQueueActorHeldReadPhases.v`
+failed at line 181 because `rewrite At in Active` did not normalize a runtime
+projection. The failing command used 1,532,555,264 bytes sampled group RSS in
+8.14 seconds; this was a proof-tactic failure within its limits. No final kernel
+audit ran. Preserve the original build unchanged; a tactic-only repair and a
+separate certificate for the closed successful subset are being prepared.
+The complete failed build and exact control/source snapshots are archived in
+`evidence/worker-held-count-phases-failure-v1/`. The one-line projection
+normalization repair is source SHA256
+`9efdaae1fa7e2f453fce1e6ebd99975db6e19d18d38ec0d8d733f3759f9c134d`;
+independent review confirmed unchanged statements, definitions, imports and
+premises. Both complete v2 source maps preserve every other source hash.
+The separate 269-module preparation at
+`/workspace/.proof-native/worker-held-count-partial269-v1` passed independent
+source/object/copy/receipt review, with preflight SHA256
+`7ccfeb7b7416011a8ffae1e222f22d10fe4448f3661e8f9c397fdf41fef46522`.
+Its separate recursive kernel passed in 145.42 seconds, with sampled peak RSS
+2,181,656,576 bytes and all four unsafe-assumption categories empty. Root
+collected outer exit zero. Certificate SHA256 is
+`6f76e7cf89c9b267157ff9d9119d181968ef3a2856c1e745004a4fae4ab676a2`;
+independent completed-certificate review passed, including all 269 source/object
+chains, raw kernel/resource receipts and ultimate original provenance. See
+`evidence/worker-held-count-partial269-independent-actual-v1/`. Its complete
+build archive was read back and verified.
+Two subsequent source-reviewed drafts,
+`SourceParallelWorkerWaitEntryPhases.v` and
+`SourceParallelWorkerHeldCountContinuation.v`, add ordered acquisition/second
+stop-read entry and lift physical count steps into the same combined runtime.
+Their five-target 1,717-module plan preserves the original 1,715-module plan;
+neither subsequent draft has completed its kernel audit.
+Two further source-reviewed drafts derive fresh held-read values and the actual
+count conditional. The repaired seven-target 1,722-module continuation started
+at 2026-12-04T02:19:46Z in
+`/workspace/.proof-native/worker-count-decision-main-partial-v1`, from the
+certified partial269 origin only, with 269 reused objects and 1,453 planned fresh
+compilations followed by the required whole-target recursive kernel. The frozen Main driver
+uses 12 GiB/300 seconds for ordinary compilation, 16 GiB/3600 seconds for the
+kernel, and 7 GiB reserve. The run stopped at 2026-12-04T05:59:47Z with collected
+outer exit 1: 1,713 completed markers comprise 269 reused and 1,444 compiled
+modules. `SourceParallelWorkerQueueMutexAvailability.v:302`, module 1,714,
+failed to rewrite the selected actor in its quietness invariant. This is a proof
+script failure, not a memory stop. Only StopAvailability of the seven new
+targets compiled; no final kernel ran. The entire failed generation and all
+1,722 original sources/controls were archived and read back before any repair:
+`evidence/worker-count-decision-main-failure-v1/archive-manifest.json`, archive
+SHA256 `b8d4cc78325b2f375dfc9fd94f491fdf2559fcae33c61cffc76046e690968e1c`.
+No successful-Main audit, reusable-origin certificate or correspondence
+acceptance is derived from this failure. The minimal proof-only repair passed
+independent and root source review and was applied only after preservation.
+Its source SHA256 is `a0cd01bf4a4a17b8cb6295ea0b54e0ad6cb5cf764c511c9fc7e44f239466f4da`.
+It explicitly presents the existing caller invariant before rewriting; all
+statements and outside-proof text are unchanged. The later 1,736-module map
+records this sole prior-row exception; no failed-prefix certificate exists.
+The separate failed-Main closed-prefix design and clarifying addendum passed
+independent and root design review. They propose verifying all original
+compilation/copy lineages, copying the exact dependency-closed 1,713-module
+prefix to a fresh generation, running two mandatory dependency commands, then
+a new whole-prefix recursive kernel. The design binds an explicit child
+environment and keeps historical staged/archive bytes distinct from the
+repaired working tree. Implementation and guarded synthetic tests are now
+authorized; actual preparation, execution, acceptance and later reuse remain
+separate gates. No successful-Main verifier or origin rule is relaxed. See
+`rocq-failed-main-closed-prefix-root-design-review-v1.json`.
+The additive `SourceParallelWorkerWaitResumePhases.v` draft passed independent
+and root source review. Its 16 proofs connect explicit wake/notification, actual
+successful reacquisition and derived unlock to the next stop-test boundary.
+Its 1,723-module source map preserves every original 1,722-module row. It remains
+uncompiled; external scheduler placement/interleavings, fairness, native
+refinement and recursive-call completion are explicitly open. No completed
+extension result has been authorized as a reusable origin.
+Full worker wait/count/mutex phases, runtime identity, installation, and fairness
+remain open; accepted invariants have not been weakened.
+
+The separately named `AguaLArenaTypedNamePromotionWF.v` draft ports the exact
+upstream eleven-clause transient invariant and proves typed reset/drop
+restoration in source. Its 492-module plan is source-reviewed, not compiled;
+physical promotion, allocation/copy and saved-flag execution remain open.
+The new `AguaLArenaPoolAlloc0.v` draft passed root and independent source
+review. Its exact successful-call theorem derives the checked loads, capacity
+guards and single header write; scratch allocation yields `PoolGrow0` and
+preserves old live slices. Its 585-module plan can reuse 577 modules from the
+certified partial583 origin and compile eight, then requires a whole recursive
+audit. No allocator compilation or payload-copy result is claimed yet. See
+`pool-alloc0-root-reviewed-launch-plan-v1.json`.
+The separately frozen embedded-loop and whole-call companions now also passed
+independent source review. Their combined 587-module plan can reuse 577
+certified partial583 sources/objects if the strict runtime checks pass, then
+compile ten and perform a full recursive audit. The model copies from the
+current heap in order, matching upstream even with overlap; original payload,
+query validity, whole-copy `Grow0`, and promotion remain separate. See
+`pool-copy0-root-reviewed-launch-plan-v1.json`.
+The subsequent `AguaLArenaPoolCopy0Memory.v` and
+`AguaLArenaPoolCopy0Facts.v` drafts derive old-live preservation, whole-copy
+growth from the original memory, and original-source payload equality under
+the explicit upstream high-source condition. All 21 proposed proofs passed
+independent source review. Their 589-module plan and concrete root launch
+record preserve the older 587-module recipe; actual compilation/kernel checking
+remain pending. See `pool-copy0-facts-root-launch-plan-v1.json`.
+The first actual 589-module attempt reused 577 certified objects and stopped
+at `AguaLArenaPoolGrow0.v:83` because `zero_unsigned` was not in scope. No new
+compile or final kernel passed. The complete attempt is preserved in
+`evidence/pool-copy0-facts-failure-v1/`. The reviewed four-import repair was then
+tested in v3: seven new compilations passed, including `AguaLArenaPoolGrow0`,
+before `AguaLArenaPoolAlloc0.v:81` stopped at a proof tactic. All 11,256 build
+files and 34 controls were archived and read back before edits. A minimal
+selector-normalization repair and complete v4 maps preserve all six allocator
+statements. Independent and root source reviews passed, including complete
+589/623 maps and the whole failure archive. The 589-module v4 launch remains
+preserved and unexecuted. The fresh 628-module closure includes those
+repaired copy proofs, string-query transport, exact successful `pi_nstr`
+copy/save/clear/intern/restore decomposition, and physical reflag transport.
+All 626/628 sources passed independent and root source review. Reflagging
+reconstructs the unchanged full `NameStores` at an explicitly updated mode,
+retaining both tables; it does not claim NWF or scratch reset. The independently
+reviewed launch uses only original partial583, with 577 reused objects and 51
+fresh compilations, followed by a whole628 recursive kernel under unchanged
+4 GiB/300-second compilation, 4 GiB/3600-second kernel and 7 GiB reserve.
+Actual v1 stopped with collected outer exit 1 at module 619:
+`AguaLArenaPoolCopy0Loop.v:23` parsed `[2]` as `list Z`, but `Call` requires
+`list nat`. Its 618 completed markers comprise 577 certified reused objects and
+41 new compiles, including the repaired allocator and both reflag modules.
+No final kernel ran. The whole attempt and all 628 original sources were
+archived and read back (`evidence/name-physical-reflag-failure-v1/`, archive
+SHA256 `87beb5ab44282f24ab2a8bab0a95bf3de62bbd52752cf5340680198ad0c07a2c`).
+After preservation, the root applied `[2%nat]` and six explicit `Datatypes.S`
+qualifications across three files. Two definition texts, one theorem-premise
+text and four proof lines change; textual identity or accepted elaboration of
+the old ill-typed source is not claimed. The separate complete 628-module v2
+map and launch passed independent and root source review. It remains preserved
+and unexecuted; the reviewed larger 694-module launch below supersedes it in
+the queue. Both use original partial583 only and the same resource policies; see
+`name-physical-reflag-root-launch-plan-v2.json`.
+Four additive persistent-string promotion modules now passed independent and
+root source review: 31 proof scripts, with a complete 694-module map containing
+6,675 import edges. The map preserves all 628 repaired rows and adds 62 existing
+prerequisites plus the four new modules. The proposed theorem derives the actual
+successful persistent-only string-intern call, all eleven typed name invariants,
+full physical name stores, pool/slice/query preservation and exact saved-flag
+restoration. Recursive parent promotion, failure restoration, scratch reset and
+a stronger raw scratch-byte frame remain open. None of these sources has run.
+See `persistent-string-promotion-root-source-review-v1.json`. A concrete launch
+candidate passed independent and root launch review and replaces the unexecuted
+628v2 retry in the queue after the native default build, with this larger closure,
+using the same original partial583 certificate: 577 reused and 117 fresh modules,
+then a whole-closure kernel. The 117 fresh compilations comprise 114 baseline
+4 GiB/300-second jobs and three existing exact-source 1 GiB/45-second exceptions;
+the kernel remains 4 GiB/3600 seconds with the unchanged 7 GiB reserve. Current
+origin verification and resource admission remain mandatory at startup. See
+`persistent-string-promotion-root-launch-plan-v1.json`.
+Its first unexecuted outer launcher was rejected because Python optimization
+could remove assertion gates. The separately named v2 adds an ordinary startup
+guard before those gates; independent source review and eight isolated guard
+checks passed. The selected launcher and preserved rejection are bound in
+`persistent-string-promotion-root-launcher-selection-v2.json`.
+A separate recursive name-promotion design passed independent and root source
+review. It distinguishes interpreter fuel from source word fuel, requires an
+explicit live/equal-denotation memo invariant, and preserves the second memo
+probe and overwrite branch. The next authorized source increment is limited
+to denotation and numeric/string-validity companions for concrete persistent
+checked operations. Numeric/anonymous physical brackets, memo frames, actual
+recursive calls and empty-memo entry remain unimplemented. All 694 queued
+sources remain unchanged; see `recursive-name-promotion-root-design-review-v1.json`.
+The old intern/caller/promotion v1 plans remain preserved. The combined v2
+follow-on map contains 1,216 modules and pins the repaired writer; independent
+and root source-map reviews passed. The seven-target audit now satisfies its
+mathematical prerequisite gate. The separately recorded
+`typed-string-followon-gate-after-writer879-v1.json` revalidates the 1,216-module
+follow-on and 492-module transient-promotion maps. Both require a fresh run from
+the same certified partial583 origin, then a full kernel and scope audit.
+
+`X64DeclineBytes.v` is a new draft deriving six instruction fetches from the
+exact preserved native ELF's 140-byte small-region decline image. Independent
+encoding and extraction review passed. Its first three attempts failed on
+numeric notation scope, a reserved binder name, and an unresolved tactic
+placeholder. All failures and exact repairs are archived; the 140 bytes and
+22 theorem statements stayed textually unchanged. Fresh v4, with source SHA256
+`2561ecbd08e81e07dbec2340d597db168d078917297345e9adbcfd87f0db399e`, reused six
+certified artifact54 prerequisites, compiled the new target and passed a
+30.30-second recursive kernel audit with all four unsafe categories empty.
+Independent actual-chain/scope review passed, accepting this bounded byte-backed
+scalar-model decline result. It rechecked the full artifact54 origin, all
+9,733 toolchain files, exact aliases, current/archive evidence, launch-policy
+binding and unchanged 22 statement texts; see
+`x64-decline-byte-actual-independent-review-v4.json`. See also
+`x64-decline-byte-linux-reconstruction-v1.md` and
+`evidence/x64-decline-byte-kernel-pass-v4/`. This proves only the modeled decline
+path; hardware, unified code/data memory, ELF loading and whole-checker
+correspondence remain open. The separately named `X64DeclineUnified.v` draft
+derives current-memory instruction fetches from one exact 140-byte loading
+condition and preserves that image along the read-only path. Its eight-module
+plan passed independent source review.
+Its first actual run compiled the byte-proof target, then stopped in
+`X64DeclineUnified.v:185` at an autogenerated tactic binder (`condition0` versus
+the type name `condition`). The full failed attempt is preserved in
+`evidence/x64-decline-unified-failure-v1/`. The explicit-binder repair compiled
+past that point, then v2 stopped at a missing explicit labels argument at line
+212. All 531 files were archived and read back before a single-application proof
+repair. That v3 repair preserves all 22 statements and has passed independent
+and root source review. Its fresh v3 attempt completed with collected outer
+exit zero at 2026-12-04T06:04:04Z: six certified origin objects reused, both
+targets compiled, and the whole eight-module recursive kernel passed in
+31.74 seconds with sampled peak group RSS 1,097,994,240 bytes. All four unsafe
+categories are empty. The frozen independent completed-evidence auditor passed
+with report SHA256 `194e38d1828245be27ae8c2b65137dc0acf46d329bbadb00075c58238a7dfaac`.
+Whole-attempt preservation and independent bounded correspondence review passed.
+The latter rechecked all five new command chains, 348 resource samples, the exact
+140 ELF bytes, 22 unchanged theorem headers and all 654 archive members. Root
+review accepts the exact modeled decline result under its four explicit loading,
+address-range, small-region and return-word premises. Fetch and return now read
+the same current memory; the read-only path preserves that memory. Hardware,
+ELF loading, compiler and whole-checker correspondence remain open. See
+`x64-decline-unified-cloud-milestone-v1.json`; no reusable origin is issued.
+
+The two full native Lean default-build workers passed root and independent
+source review (`NATIVE_CORE_BUILDS.md`). The con-leche default build and its
+`--no-build --rehash` freshness check passed with no missing artifacts or reported
+warnings: 9,250 artifact files, 1,114.10 seconds, sampled peak group RSS
+1,527,721,984 bytes. Root collected outer exit zero. The final runner receipt is
+SHA256 `acb9a711172ebf73e7e9ee60bd1901c4a4acc06af95c4441451fd144e4ca4e33`.
+All outputs, phase records, logs and receipts are preserved in the fully
+readback-verified split archive `evidence/native-conleche-default-v1-actual/`.
+Independent completed-build review passed, rechecking all 9,250 artifacts,
+17,938 tool entries, 1,585 source files, exact default targets and 10,639 resource
+samples without warnings. See `evidence/native-conleche-actual-review-v2/`.
+This is not compiler/port correspondence. The original native audit candidate
+was rejected during source review and preserved; the revised verifier passed
+root and independent checks before its actual use.
+Task-owned completed native file-cache advice preserved all file
+metadata and reduced observed cgroup usage from 9,891,209,216 to 5,503,303,680
+bytes before Main admission; see `evidence/native-conleche-cache-release-v1/`.
+The same advice was repeated after the independent audit's bulk reads, again
+preserving every original file signature; see the separately named v2 receipt.
+The con-agua default build started at 2026-12-04T06:27:20Z using the unchanged
+frozen second-phase command. Actual admission measured 26,938,331,136 bytes of
+memory headroom and 41,174,474,752 bytes free disk, exceeding the unchanged
+23 GiB and 20 GiB requirements. Root session 2970 owns the active serial job;
+no result is claimed. See `evidence/native-conagua-default-actual-launch-v1/`.
+
+## Reviewed follow-on work and remaining control boundary
+
+The failed Main 1,722-module extension produced no accepted terminal
+result. The separately reviewed 1,723-module wait-resume and 1,724-module
+recurrent-stop maps preserve all preceding source pins. Recurrent stop builds
+a new actual Get and retained reply before branching; it does not infer a fresh
+reply from an earlier observation. Neither follow-on has run.
+
+The seven-target held-entry scope audit identifies an essential composition
+gap: the false locked-stop branch installs a held-read queue residual, changing
+caller-local state. This is not an old caller stutter or a Free queue entry.
+Existing physical projections cover individual primitives and the entered
+body; they do not establish whole initialized overlay histories as old caller
+traces or old worker recurrence. Any bounded Main acceptance must retain these
+exclusions. See `WORKER_HELD_ENTRY_PHYSICAL_SCOPE_AUDIT_V1.md` and its source-
+hashed audit. Root and independent review of
+`WORKER_REFINED_MACHINE_DESIGN_V2.md` authorize only separate source development
+of an actual refined control table, explicit held-entry rule and phase-indexed
+invariant. Mixed-actor authorization, notification-wide waiter updates, full
+worker execution and fairness remain open.
+
+Two separate refined-foundation sources now passed independent and root source
+review: 37 proof drafts, sixteen source-selected rules, and a complete
+1,726-module map preserving all earlier rows. The new held-entry runtime is an
+explicit semantic extension. Its finite trace projection does not retroactively
+establish the old overlay-to-caller claim. Unlock selects a real refined
+`StopBegin`; true-stop and nonzero-count branches and retained-read resumption
+are represented. Actual compilation, all-actor invariants, mixed-step
+preservation, source-authorized notifications and remaining worker/main controls
+are still open. See `WORKER_REFINED_FOUNDATION_SCOPE_V1.md`.
+The separately reviewed stop-reference slice adds 23 proof drafts and a complete
+1,727-module map. It checks all sixteen refined transitions and all twenty-four
+old worker constructors to derive actual Get fit, availability, reference history
+and preserved `Good` from initialized execution. This closes only the proposed
+stop slice at source-review level; actual proof checking and the queue/count
+and notification invariants remain pending.
+The queue/count design v2 now explicitly requires a returned queue local,
+distinct actors and the actual mutex request for its foreign-request frame.
+The local interference source now passed independent and root source review:
+21 proof drafts identify pending requests, exclude active writers while held,
+preserve count-read phases under actual ticks and frame foreign requests with
+their exact returned-local and distinct-actor guards. Its conservative
+1,728-module map preserves every preceding row. It does not authorize refined
+steps or supply the outer stop-reply frame. The concrete eleven-definition
+queue/count invariant and nine interfaces now have a source implementation
+with 46 proof scripts across two modules. Independent proof-source and map
+reviews, followed by root review, passed. The complete 1,730-module map retains
+all preceding rows and contains 19,872 import edges. Preservation covers the
+existing sixteen rules and initialization from an actual old worker run;
+notification, missing legacy/main transitions and full recurrence remain open.
+The notification design now passed independent and root source review. It
+authorizes only additive transport lemmas relating actual sleeping threads to
+the authoritative task table and preserving the queue/count and stop fits.
+Source-selected release/defer/stop providers, actor 0's main lock and Swap-true
+phases, and their enclosing source entry remain separate gaps. The two additive
+transport modules now passed independent and root source review: 52 proof
+scripts, eight public interfaces and a complete 1,732-module source map with
+19,910 import edges. No notification theorem has compiled or passed a kernel
+check. Four separate stop-suffix modules now passed independent and root source
+review: 76 proposed proofs and a complete 1,736-module map with 19,979 edges.
+They keep actor 0 absent from the worker table, use main-specific queue/Swap
+fits, preserve all sixteen worker rules during the explicit stop suffix, and
+transport actual notifyAll across the whole task table. Old invariants are
+recovered only in compatible phases. Logical entry fit is not an actual
+commit/catch/report entry edge; cleanup after `Next` remains open, and the
+projection targets the extended held-entry runtime. The map preserves every
+old row except the exact reviewed QueueMutexAvailability repair. Separate
+Pool edits are recorded in an additive cross-lane note and affect no Main row.
+See `worker-stop-suffix-root-source-review-v1.json`; no new launch or origin
+certificate is authorized by source review.
+See `WORKER_HELD_COUNT_INTERFERENCE_SCOPE_V1.md` and
+`WORKER_REFINED_QUEUE_COUNT_STATEMENTS_V1.md`. None of these additions has run.
+
+A separate Main-origin certificate issuer v2 passed independent source review
+and 39 synthetic checks. The first candidate's late-hash and hardlink failures
+remain preserved. The new issuer requires an actually successful Main result,
+reproduced independent audit, exact bounded scope acceptance, collected outer
+exit and observed kernel-group absence, plus a separately reviewed concrete
+consumer. No certificate has been issued. Old producers, auditors and origin
+eligibility remain unchanged. The first consumer was rejected after independent
+synthetic tests demonstrated late compiler-log mutation and an extra evidence
+attempt being accepted. Its source and diagnostics are preserved. A separate
+issuer/consumer version pair is being prepared to retain complete final evidence
+and inventory checks through publication; no actual reuse is authorized yet.
+The second consumer also failed independent tests: its separate final kernel
+observer omitted raw kernel evidence from the retained closure, and a directory
+symlink added before startup could expose a toolchain file omitted by the old
+inventory. Both counterexamples are preserved. They also qualify the inherited
+issuer v3 inventory claim. Issuer v4 then failed six independent terminal
+mutations: late nested directory aliases and unlisted regular files could
+escape after its early inventory checks. Those failures remain preserved.
+Separate issuer v5 retains all early guards and ends each public path with a
+type and exact anchored file-membership scan after provenance callbacks.
+Its 49 author and 18 independent synthetic tests passed, including all six old
+attacks. The separate consumer v3 now passed root and independent source review,
+with 60 author and 12 independent synthetic tests. Its final observer retains
+dependency/compiler/kernel raw evidence together and checks anchored prefix
+membership after callbacks. Its separate read-only completed-result auditor
+also passed root and independent source review, with 52 author tests and 15
+independent cases. Both complete reconstructions retain one observer for raw
+compiler/kernel evidence and inventories; the report cannot serve as an origin
+or attest the outer process exit. No actual certificate, consumer authorization,
+completed certified-extension audit or reuse exists.
+These finite filesystem observations do not claim an atomic snapshot.
+
+The native follow-on fixture catalogue and pure outcome contracts are reviewed.
+They distinguish 681 logical fixtures, expected-code checks, broader comparison
+lanes, abnormal reference behavior and actual native crashes. Runtime and
+classifier sources passed independent and root review; their 48 supplied tests
+exercise the runtime and pure classifier, not actual fixture correspondence.
+The reviewed helper
+isolation design uses fresh source-only checkouts and private caches to build
+explicit helper closures; accepted default-build trees must remain unchanged
+and re-auditable. No helper staging or native follow-on execution has occurred.
+The missing con-agua default build and actual audit remain prerequisites.
+The first staging auditor was rejected after persistent late source, Git, log,
+layout and returned-anchor mutations escaped its final checks. Its frozen
+source and 36 counterexamples are preserved. A separate auditor v2 retains
+the complete source/tool/default-evidence closure through a final filesystem
+pass and passed independent and root source review, with eight guarded tests
+covering 72 late mutations. Staging resource approval,
+concrete helper-build dispatch and actual fixture execution remain pending.
+The four-phase helper build/freshness transition design passed independent and
+root review. It distinguishes historical fresh-stage evidence from the current
+post-build inventory, keeps defaults immutable and permits only explicit
+artifact/cache and metadata deltas. The pure artifact/facet and transition
+contract v2 passed root and independent source review, with 19 author and 18
+independent tests. V1's missing-sidecar false rejection and review limitation
+remain preserved. V2's synthetic missing-sidecar allowance cannot excuse any
+change from an accepted predecessor inventory. Exact-commit Lean runtime hash
+sources and source-derived test vectors are preserved; no native hash behavior
+or LLVM capability is inferred from them. Source-only context resolution now
+derives one context for each of the selected 560/442 helper modules, corroborated
+by an independent breadth-first reconstruction. The separate pure setup/trace
+model v3 passed root and independent source review and 27 guarded synthetic
+tests, retaining 23 source-derived hash vectors. Rejected v1/v2 models and their
+counterexamples remain preserved: captured-root import traversal, typed trace
+captions, and two header-parser cases required correction. The restricted model
+uses copied buffers and hypothetical paths/facts; it does not authenticate
+actual outputs. The source-corpus projection now covers all 1,002 selected
+modules with hypothetical setup paths and no runtime operations. Independent
+review reconciled all source/context rows; root additionally rehashed and
+size-checked all 3,311 retained source/control buffers and recomputed all setup
+hashes. The complete compressed report passed readback verification. See
+`native-helper-setup-source-projection-root-review-v1.json`. Actual
+setup/trace validation, inventory authentication and runtime evidence remain
+unfinished; see `native-helper-setup-trace-root-source-review-v3.json`.
+Runtime dispatch, resource caps, actual staging and build
+acceptance remain unapproved.
+See `NATIVE_HELPER_BUILD_TRANSITION_DESIGN_V1.md`.
+
+The additive HOL fitted-tag representative now passed independent and root
+source review, with fourteen pure contract checks and a conservative
+2,160-source map. It remains uncompiled and the map is not an executable recipe.
+It derives a fitting index-list representative and concrete graph-value
+application from fitted-union membership, retaining exact generated/stored
+metadata premises. It assumes no tuple injectivity, completed recursion kit,
+semantic endpoint or fuel bound. The arbitrary-fuel premise audit found existing
+broad kit/declaration/history source drafts and identified a narrower missing
+composition: derive the representative and assignment value from the same
+accepted recursor row, discharging its grading and former metadata internally.
+The exact statement and additive source implementation passed independent and
+root review, with 27 pure contract checks. Its 2,171-source map preserves the
+prior 2,160 rows and adds ten unchanged prerequisites plus the new theorem.
+The first attempt omitted those prerequisites and is preserved as a rejected
+preflight. Fresh replay, consistent selection of the literal
+history repair, and whole GraphRecKit/fold correspondence remain open. See
+`HOL_ANYFUEL_PREMISE_AUDIT_AND_ROW_TAG_PROPOSAL_V1.md`.
+
+## Resume discipline
+
+Inspect current processes and durable receipts before launching anything. Run
+one actual compiler, kernel, HOL, or native build at a time; the root coordinator
+owns scheduling. Preserve failed attempts and freeze drivers during execution.
+New successful replays require independent statement, dependency, source/object,
+toolchain, receipt, and kernel audits before changing acceptance boundaries.
+
+Continue all parser/checker/model/recursor/quotient/runtime/fairness and actual
+x64 correspondence obligations in the original handoff and detailed status
+records. Historical cumulative counts are unchanged and are not percentages.
+The configured proof replay is not the full completion gate.
+
+### 2026-12-04 HOL remaining100 V2 source disposition
+
+Root source review `hol-remaining100-root-source-review-v2.json`
+(`5e7da58cf72debb4b3f3a8df56eba8356271c8c0da09e413b09fd3315e88ba07`)
+rehashed 1,700 inputs after independent V2 review `b37a1b64…`: 161 fictional
+tests passed (70 author and 91 additional). Exact primitive runner fields,
+duplicate-key/nonfinite JSON refusal, and type-preserving comparisons correct
+the preserved V1 parser failures without changing the 100 mathematical sources,
+516 exports, 106 commands, observer guards, or accepted prefix242.
+The proposed 1 GiB RSS/7 GiB reserve and 90/30/1200-second command limits are
+root approved; actual admission and separate outer launch review remain pending.
+No remaining100 proof has run. The serial queue remains current ConAgua default,
+then the frozen694 promotion, then remaining100 if launch controls pass.
+Historical446, stage2, all cross-system correspondence and `full_port_complete`
+remain unaccepted/false.
+
+### 2026-12-04 native helper staging plan builder source review
+
+The pure staging-only builder c47a1cb1 and its explicitly incomplete candidate
+bee410fc passed independent17 guarded checks and root source review.
+`native-helper-staging-plan-builder-root-source-review-v1.json` binds the exact
+source and review inputs. ConAgua terminal/audit, actual tool/configuration
+bindings, fresh destination/parent checks and root resource approval remain
+pending. No runtime plan, staging, helper build, capability, artifact registry
+or fixture acceptance exists; `full_port_complete=false`. The rejected V1
+staging auditor remains historical metadata only; actual completed staging
+must use the separately bound V2 auditor.
+
+### 2026-12-04 failed-Main prefix implementation V1 rejected
+
+Independent review a291c756 preserves22 fictional cases and three blockers:
+original launch-path aliases were not retained;13 malformed new runner
+request/receipt/raw-evidence shapes were accepted; an external runtime-HOME
+directory alias was accepted. Author65 fictional checks had passed but did
+not cover these gaps. Root disposition
+`rocq-failed-main-prefix-root-source-disposition-v1.json` rejects actual
+preparation and authorizes only a separate V2 correction and fresh review.
+V1 sources, prior diagnostics and all reproduced failures remain preserved.
+No certificate or origin eligibility exists; `full_port_complete=false`.
+
+### 2026-12-04 persistent-name F1 source review
+
+Two new F1 companions (183lines,11scripts) passed independent semantic/source
+review7a928638 and root review `persistent-name-f1-root-source-review-v1.json`.
+They retain finite-fuel and canonical denotation of old live handles under
+concrete persistent operations and preserve numeric/string overlays with
+explicit miss-payload obligations. The696/6692 map retains every694 row,
+source, order and target. No actual dependency/compiler/kernel check has run;
+the queued694 batch remains unchanged. Root authorizes only the separately
+named F2 numeric physical-call source increment next. F3-F9, recursive and
+end-to-end correspondences and final audit remain open; full completionfalse.
+
+### 2026-12-04 HOL100 V2 outer launch review
+
+Conditional launcher96dadd8a and plan082231cc passed independent40 guarded
+checks (26 author,14 additional), peer58a0422f and root
+`hol-remaining100-root-outer-launch-review-v2.json`. The first peer fixture
+aliasing mistake and its corrected test are preserved; candidate code unchanged.
+The exact106-command HOL replay is queued only after actual native and694
+terminal zero collections and complete group absence, with actual8GiB memory
+and4GiB disk admission. No actual remaining100 preflight/run has occurred.
+Scheduling completion is separate from predecessor or new proof acceptance;
+`full_port_complete=false`.
+
+### 2026-12-04 persistent-number F2 source review
+
+Four F2 modules449lines/15scripts passed independent78d7ecb5 and root
+`persistent-number-f2-root-source-review-v1.json`. The exact Fn1281 successful
+call derives its WF-free nested numeric execution, actual miss capacity,
+checked successor, original eleven clauses and full physical NameStores after
+restoring the identical arbitrary flag. Pool/slice/query and F1 consequences
+are derived; live persistent parent and successful finite execution remain
+explicit restrictions.739/7282 adds39 existing prerequisites and4 new modules,
+retaining all696/694 source rows/order/targets. No actual proof check or queue
+change. F3 anonymous source-only increment is authorized next; F4-F9 and full
+correspondence/final audit remain open, `full_port_complete=false`.
+
+### 2026-12-04 failed-Main prefix V2 source clearance
+
+V2 commonae042635/producer33a25d05/auditoref85ceb2 passed independented269ad3
+and root `rocq-failed-main-prefix-root-source-review-v2.json`. All three V1
+blockers and four later numeric/duration diagnostics are closed.101 author
+tests and35 independent cases passed; the80-case wrapper exit1 after tests
+is preserved as a directory-fsync bookkeeping failure with separate recovery,
+not reported as a clean outer exit. Historical success-only validators remain
+unchanged. Concrete source-only origin/preparation/execute planning is next;
+no actual1713 preparation/kernel/certificate or futureconsumer exists.
+`usable_as_origin=false`, `proof_acceptance=false`, `full_port_complete=false`.
+
+### 2026-12-04 ConAgua preserver V1 rejected before use
+
+Independentc89cca28 and root
+`native-conagua-preserver-root-source-disposition-v1.json` preserve13 synthetic
+counterexamples across7 blocker groups: excluded Git payload aliases/inode
+ownership, unsafe ancestor/output aliases, false tar hardlinks, unretained
+final output anchors, separate hash/parse buffers, terminal/scan primitive and
+raw-stat mismatches, and exponent-overflow JSON. No actual archive or source
+mutation occurred. V1 remains frozen; separate V2 correction and review are
+authorized, including the known pinned Python leaf alias. Native session2970
+remains independently running; actual terminal and strict audit are required
+before preservation. Full completionfalse.
+
+### 2026-12-04 native helper worker design and F3 source review
+
+Helper-worker design passed independent review and root record
+`native-helper-build-worker-root-design-review-v1.json` (290b63c8), with the
+worker job PGID explicitly distinguished from the runner's own group.
+Implementation, actual tool observations, resources and launch remain pending.
+F3 anonymous promotion passed independent ecba8ec8 and root 02bb10cf:
+five modules, 562 lines, 17 scripts, preserving the 739/696/694 source maps in
+the new 751-module map. Actual compilation and kernel checks remain pending.
+Only the additive F4 memo source increment is authorized next.
+
+### 2026-12-04 ConAgua preserver V2 rejected before use
+
+Independent 10be9e94 and root 2d97a671 retain five new synthetic counterexamples:
+the actual six-field runner leader is rejected; truncated or corrupt gzip
+trailers and a second gzip member can pass; embedded inventory metadata is
+unchecked. All 43 author tests passed but missed these cases. V2 remains
+frozen and unexecuted; a separate V3 correction and review are required.
+
+### 2026-12-04 actual native ConAgua default failed on upstream admissions
+
+Session 2970's exact outer exit 1 was collected at 08:33:22 UTC. The build
+and no-build freshness commands both exited 0 (4,248 jobs); the frozen worker
+then correctly refused two existing `sorry` declarations in pinned vendored
+`ConLeche/Challenge.lean`: `model_exists` and `no_False_declaration`.
+The original source hash 1168e264 matches the frozen source inventory.
+No warning waiver or successful native audit is claimed.
+
+Root observation 26f8abad in
+`evidence/native-conagua-default-failure-v1/root-failure-observation.json`
+binds 11 preserved diagnostic snapshots. Receipt db73551a records 7,531 seconds,
+peak group RSS 10,757,148,672 bytes, and minimum headroom 16,064,487,424 bytes;
+there was no resource cutoff. Full raw process enumeration 82f959d6 found no
+remaining worker-group members or errors. The worker recorded equal source
+and tool metadata before/after, no missing expected artifacts, and 21 warnings.
+Whole-generation preservation is still pending; diagnostic preservation alone
+does not accept the build. The successful-default prerequisite for helper
+staging remains unmet. The old 694/HOL launchers require native success and
+remain unrun; separate scheduling successors must retain this failed outcome.
+`proof_acceptance=false`, `full_port_complete=false`.
+
+### 2026-12-04 actual 694-module promotion failure preserved
+
+Session 58410 exited 1 after 577 original-partial copies and 34 fresh compiles.
+Module612, `AguaLArenaNameLiveSliceFrame`, could not infer the handle kind in
+`grow0_name_memory`; no kernel phase ran. All37 recorded groups were absent.
+The complete stopped generation was archived before any source repair:
+manifest be1fa089, archive04226413 (26,443,220 bytes,12,290 members), with full
+gzip/tar and member/metadata readback. Preservation session30695 exited0.
+The first preservation precheck's wrong `status` field lookup failed before
+output creation and remains retained alongside the corrected `kind` lookup.
+
+The sole canonical source change explicitly types `(h:handle NameKind)`;
+proof script and conclusion text are unchanged. Repair record a152d5a8 binds
+oldbccf4d56 and new3e78d1fa. The old statement never elaborated. Old frozen
+plans and failed-build bytes remain unchanged; new compilation/kernel checks
+and versioned source plans are required. No failed generation becomes an origin.
+
+### 2026-12-04 actual prefix1713 preparation failed before copying
+
+Session21440's collected exit1 and root diagnosis65e2d9a are preserved under
+`evidence/failed-main-prefix1713-preparation-actual-v1`. The guarded preparation
+ran21.7 seconds, then refused the existing archive's own exact
+`preservation/inventory-before.json` sidecar as unlisted. The future build
+directory was never created; no dependency/compiler/kernel tool ran.
+All five raw attempt files and the outer log are retained, and group absence
+05b8e369 confirms no remaining worker-group member. SeparateV3 validators must
+authenticate the exact mandatory sidecar without admitting arbitrary members;
+the original archive and V2 validators remain frozen. Full completionfalse.
+
+### 2026-12-04 frozen F4 review and repaired694 source successor
+
+F4 memo source passed independent6645cf5d and root87e61b98: five modules,
+698 lines,58 scripts and855/8369 source closure. Root explicitly resolves the
+one historical NameLiveSliceFrame hash through its retained snapshot; current
+canonical3e78d1fa is recorded separately. The old855 plan is not launchable.
+F5 exact reader source work is authorized; F6-F9 and all actual checks remain open.
+
+New694 source/request packet668b73a4 passed independent8fc5d8a6 and root665ad559.
+All694 current sources, including three generated sources, were rehashed.
+Only the name-kind annotation changes a source row; order/edges/targets and
+resources are unchanged. The request changes only plan/pins/build paths,
+retaining577 original583 reuse candidates and117 fresh compiles. A separately
+reviewed outer launcher and actual resource admission are still required.
+Neither source clearance accepts a proof or sets full_port_complete=true.
+
+### 2026-12-04 native archival V3 and observer V1 source rejections
+
+Failure-only archiverV3 passed64 author and6 independent parser checks, but
+peer57bb4d50/rootec60654f preserve two synthetic scope escapes: generic
+extra_controls can copy a tool-distribution file or unrelated generation while
+the manifest claims neither was copied. No actual archive ran. V4 must apply
+one scope gate before every caller-controlled read; the narrow approved scope
+and all previous gzip/tar/identity protections remain binding.
+
+Observer-interfaceV1 was rejected by peerc8054091/root53a04135. Both retained
+Lake Env.vars definitions emit four LAKE_CACHE_* assignments absent from the
+closed child observation schema, so complete forwarding cannot be checked.
+SeparateV2 design correction is authorized; actual probes, resources, loader
+provider authentication and successful-default prerequisites remain open.
+The existing upstream admissions are not waived. Full completionfalse.
+
+### 2026-12-04 HOL100 outerV4 rejected before launch
+
+Independent8dd09f1f and root9514a20f retain seven synthetic fresh process-scan
+counterexamples: two disappearing-entry cases and five invalid raw PID/state/
+numeric-domain cases. The 80 author cases passed; the independent review added
+67 cases and checked333 pinned historical raw-stat rows. Historical record
+mutations that require bypassing fixed hashes are explicitly not actual hash
+bypasses. V3/V4 remain frozen and unexecuted. SeparateV5 must validate raw
+identity/state/domains and refuse incomplete scans while preserving rejected
+reports. The acceptedHOL242 origin,100-source/516-export/106-command replay
+and exact resources remain unchanged. Full completionfalse.
+
+### 2026-12-04 prefix1713 archive-sidecar correction source clearance
+
+V3 commonf25b01ef/producere366955c/auditora59f36b2 passed independent95294d54
+and root4a1f0f92. Only the mandatory exact inventory sidecar changes verifier
+semantics; source/hash/schema renames preserve the rest of the producer and
+auditor. The sidecar must have pinned bytes, exact metadata and canonical
+unique membership; arbitrary archive additions still fail. The historical PAX
+mtime uses Python's float representation, with separate live nanosecond identity
+binding. No precision stronger than that archive writer is claimed.
+
+All18 new and101 inherited author tests plus8 independent cases passed.
+The inherited suite's session4388exit0 was collected and checked separately by
+root after peer review. No actual V3 preparation has run. New concrete recipes,
+actual preparation/3-command checks, certificate audit and future consumer
+review remain required; usable_as_origin/proof_acceptance/full_port_complete=false.
+
+### 2026-12-04 second694 failure, preservation and explicit argument repair
+
+ActualV2 session84318 was collected exit1 at09:36:12UTC. The NameKind repair
+compiled, then module615 AguaLArenaTypedNamePersistentOps failed because apply
+could not infer w. There were614 successful markers:577 original copies and37
+fresh compiles, with no kernel run. The40 receipt groups were absent afterward.
+Preservation session63652 exited0; manifest8d8b0b68 binds the complete12,325-member,
+26,576,934-byte archivef42bbd25 with unchanged originals and full gzip/tar checks.
+
+Only the failing proof application was made explicit (d8881152 to805e7aaf);
+statements/imports/definitions are unchanged. Fresh694V3 source packetb1648a6a
+passed peerfb9495bb and root613c733f. Topology694/6675,577 original reuse/117
+fresh compiles and resources remain unchanged. A new outer/source review and
+fresh serial admission are required; the corrected source is not yet compiled.
+
+### 2026-12-04 F5 source clearance and F6 development
+
+Three reader modules376lines/22scripts passed peerc3bcaff9 and root2d81efb6.
+The861/8464 source closure and16 literal Fn1307 reader contexts are checked.
+The old F5 map remains historical: PersistentOps d888 is resolved by its frozen
+snapshot, while the later805e repair is separately bound. Root authorized only
+F6 typed name recursion source development, retaining zero-fuel ordering,
+explicit initial memo soundness, existential rank and denotation transport.
+F7-F9 and actual compilation/kernel/full correspondence remain open.
+
+### 2026-12-04 HOL100 pre-command failure and toolchain-scope diagnosis
+
+Strict outerV5 passed peerdd7d9233/root109967e9; root additionally checked newer
+serial outcomes. Actualsession18897 passed resource admission, then exited1
+at09:52:01UTC, collected09:54:59UTC. It failed in predecessor validation with
+unrecorded selected-toolchain artifact before creating build/evidence roots:
+zero of106 recipe commands ran. Root29f7270e preserves exact terminal/log/source
+evidence and a174-row scan with79 historical groups absent. No HOL child group
+identity was recorded; none is invented. Accepted HOL remains242 units.
+
+Diagnosiseff13eca retains two equal9935-entry current bin/lib metadata scans.
+The old bootstrap input map intentionally covered selected library directories;
+the new check mistakenly required it to cover all lib files. All7186 missing
+entries are regular files; current first mismatch is findlib.conf, distinguished
+from the original traceback which did not name a path. A separate installed
+full-toolchain inventoryd84dda8a already records9733 payload hashes. A versioned
+correction must authenticate that complete frame, preserve old static inputs,
+and retain exact full membership checks; no theorem repair or old-map rewrite.
+
+### 2026-12-04 fresh1713 preparation and native source reviews
+
+Concrete prefix recipesV2 passed peer33c82b41/rootc7e01d00. Root launched only
+preparation session28530 at09:59:51UTC with28,278,353,920bytes headroom and
+35,431,448,576bytes free disk; its2GiB/1800s/7GiB policy is unchanged. At this
+entry it is running, with no execute/kernel/certificate acceptance. Actual
+preparation provenance review and a separate concrete execute record remain.
+
+Native failure-preserverV4 passed80author/8peer cases; peerc7efa88d/rootb44e8581
+clear its lexical source-scope repair. Concrete archival request preparation
+is authorized, but no actual native whole archive has run. ObserverV2's four
+missing environment names are repaired: peer45344766/root636f9dfb clear only
+the design correction. Actual runtime/provider/CLI/stage/resource gates remain.
+
+Native Challenge source investigationf13051e4, peera4257073 and root9e97afd4
+support design of a separately named fresh explicit-target workflow. The old
+default attempt remains failed and old prerequisiteD remains unmet. Complete
+header-byte census, facets/providers, fresh stage, nightly MainTheorem typed
+aliases/axiom and compiled trust checks require new evidence. No admission
+waiver, source-pin change or substitute full-port acceptance is authorized.
+All full_port_complete flags remain false.
+
+### 2026-12-04 prefix1713 preparation completed and reverified
+
+Preparation28530 finished10:05:32UTC and was collected exit0 at10:05:54UTC.
+Receiptc33cb4e6 reports340.887s, sampled398,172,160-byte peak; all80 historical
+groups were absent in178 raw rows. Request27815364, preflight041e4bea and
+environment8c0d5b5c bind the new copied generation. Eight runner output hashes
+alone do not establish complete copy/provenance coverage.
+
+Separate read-only audit38403 used frozen commonV3.verify_prepared and a
+peer-reviewed worker80b91110 (reviewed3f12b6). It finished10:13:23UTC, collected
+exit0 at10:13:42UTC; receipt72d48284 and report1cf33d2f bind39,669metadata and
+22,021artifact checks, complete original reconstruction,1,713 source/object
+pairs,copy records and18,973 origin snapshots. It took184.860s with sampled
+281,022,464-byte peak. The subsequent181-row scan found all81 historical groups
+absent. This is preparation verification only: zero new dependency/compiler/
+kernel commands and usable_as_origin/proof_acceptance/full_port_complete=false.
+
+
+### 2026-12-04 prefix dependency-order refusal and source corrections
+
+Independent preparation review289afdc3 cleared the complete recorded preparation.
+Actual prefix execution53314 ran10:21:12–10:24:11UTC, outer exit1 collected from
+its retained tool result at10:29:05UTC. Only coqdep_sort ran and returned0;
+receipt9a6cc71e, result a3085690 and root observation0adf0e2e preserve the refusal.
+All82 recorded groups were absent in183 raw rows. Adjacency and kernel never ran.
+Independent diagnosisbaa0b864 establishes exact1713unique modules and19485edges
+in both valid topological orders, with1320 differing positions. The redundant
+historical tie-order equality caused the refusal. Separate V4 source work may
+retain exact closure/edges, historical plan/kernel argv and record the actual
+sort order; failed V3 and its generation remain immutable and unusable as origin.
+The raw coqdep log's trailing space is preserved; only that exact raw file was
+excluded from commit185dd1bc whitespace checking.
+
+F6 typed name recursion source passed peer8c114317/root1523d8c9: four modules,
+482lines/22proofscripts,865modules/8505edges. The statement retains initial memo
+soundness and actual typed-evaluator success, with fuel induction and canonical
+meaning transport. Physical source-call/four-store correspondence remains open.
+F7 literal actual-call decomposition is authorized source work only; no new
+compilation/kernel acceptance is claimed.
+
+HOL remaining100 V3 passed97author and14additional independent fixtures,
+peer1ca0175d/rootb8da367c. Its complete frame selects9733 installed payload paths,
+5current aliases and202directories, preserving accepted242 selective receipts,
+100sources/516exports/106commands/resources. Current payload authentication and
+actual replay/audit are pending; a separate outer source candidate is in work.
+
+### 2026-12-04 native failure preservation and expanded target design
+
+Concrete native failure archiveV4 passed peer7639378d/rootd1c546a7. Root wrapper
+1ac2d513 binds collected53314 and82absent groups. Actual session12663 started
+10:32:34UTC with28,172,161,024bytes conservative headroom and34,493,972,480bytes
+free disk; unchanged2GiB/3600s/7GiB archival policy. It is running at this entry.
+No preservation completion or native acceptance is inferred from its start.
+Original native default receipt remains failed for admitted declarations.
+
+Complete native header census retained3209plain source snapshots/60,307,599bytes;
+all3207headers passed both selected Python source models. Independent review
+c2e8b6a6 reconstructed all headers/closures; rootd7d99220 read the full design
+and rehashed3263retained inputs. New explicit-target design is clear only as
+source scope, preserving oldD/defaultfailure. Next authorized pure work is the
+expanded context/facet/registry for both hypothetical capabilities and exact
+external nightly type/axiom/compiled-trust audit specification. Actual providers,
+ToolFacts, source stage, build/freshness/audit/physical correspondence remain open.
+All proof_acceptance/origin/runtime/full_port_complete claims stay false except
+previously and separately accepted bounded milestones.
+
+
+### 2026-12-04 native archive completed and promotion generation3 preserved
+
+Native archive12663 finished10:37:29UTC, collected exit0 at10:37:47UTC.
+Receipt2e43d8b0 reports294.126s,271,257,600-byte sampled peak and19,036,155,904-byte
+minimum headroom. Manifest7bedcf72 records39,133tar members, full gzip/physical
+EOF/readback and unchanged original inventorieseb859643. Archivee79e4888 is
+1,643,007,214bytes with25ordered64MiB-or-smaller parts. Root8d7e87a3 streamed all
+archive/part hashes, sizes, offsets and concatenation, checked raw receipts and
+output membership, and attributed complete tar payload validation to the frozen
+actual preserver. It did not repeat decompression. All83groups were absent in
+190raw rows.109Git metadata nodes were hashed but excluded from archive payload;
+no completeGit or nativebuild acceptance is claimed. Whole archive is retained
+locally; all transport parts and manifests are committed. Original default stays
+failed and full_port_complete=false.
+
+694 outerV5 passed337purecases, peer5410b879/root791cc88e. Root additionally
+verified canonical gate containment, exact latest collections and83groups.
+Actual694generation3 session27377 started10:43:14UTC with19,759,689,728bytes
+headroom and30,973,820,928bytes disk; finished10:45:08UTC, collected exit1 at
+10:45:12UTC. It again reached614markers/577reuse/37fresh and40commands. The
+previous line52explicit-argument repair compiled, then PersistentOps line60
+failed to rewrite the nPersistentFresh wrapper. No kernel ran. Root4433a290
+retains all40receipt metadata, exact failure/source/terminal logs and123groups
+absent in197raw rows. An initial collector-only atime comparison refusal is
+preserved; explicit stable metadata-field comparison corrected it before output.
+
+Whole failed-generation preservation2664 completed exit0 at10:50:19UTC,
+collected10:50:43UTC. Receipt6c93ba72, manifest5e7682d3 and root8d0eff18 bind
+12,328members and26,585,289-byte archivefeafae61 with unchanged source805e and
+full gzip/tar readback. All124historical groups were absent in189raw rows.
+Only then root applied exact two-hunk proof proposal7c53986f: explicit existing
+n_table_push_new and n_at_new_handle applications avoid wrapper rewrite matching.
+Roote2004467 verifies all nonproof bytes and23scripts unchanged. The repair is
+not yet compiled; oldF5/F6/F7and694V1-V3 maps remain immutable. Fresh694V4source
+recipe is being prepared from the original583origin.
+
+PrefixV4 source passed125author+4independent probes, peer91de9821/root50d09bf6.
+It retains exact1713module/19485edge checks and historical kernel order, records
+actual sorted order and checks it against both completed-auditor replays. New
+concrete freshV4recipes are source work only. FailedprefixV2 is untouched and
+unusable as origin; original1722archive remains the fresh preparation source.
+
+F7 literal control decomposition passed30independent source checks,
+peer6affa5d4/root5facfcac. Five modules653lines23proposed proofs and871/8554closure
+preserve raw child returns/default assignment, source/interpreter fuel distinction,
+both second-probe put routes and saved locals. Root read all source and resolved
+historicalPersistentOps805e through the peer's exact snapshot after its later
+repair. Source-onlyF8simultaneous actual correctness design is authorized;
+F9physicalreset/fourstore, actualproofchecks and fullcorrespondence remain open.
+
+
+HOL outer V6 passed 428 source/pure cases; peer f6c9f05e and root 8b6de596
+bind its unchanged V3 producer and complete-toolchain source contract. Root gate
+41413327 records all later actual sessions 12663, 27377 and 2664 with 1/40/1
+receipts and a fresh strict absence of 124 groups in 188 raw rows. Exact-buffer
+pre-import guard 031b2aaa launched actual session 42729 at 11:07 UTC. Outer
+preflight recorded 23,626,027,008 bytes effective headroom under the 32 GiB
+cgroup limit and 28,886,409,216 free disk bytes. The producer is still running;
+no terminal or completed audit is inferred. Accepted HOL remains 242.
+
+Fresh 694 V4 recipe passed independent source review 05c4a8cb and root
+fc74773e (986 bound inputs). It retains 694 modules / 6675 edges, original583
+only, 577 reuse / 117 fresh, exact resources and request aa31fc63. Only the
+future PersistentOps map changes from 805e to the uncompiled repair 7c53986f.
+Fresh prefix1713 V3 recipes passed 131 author + 5 independent pure cases;
+peer 7169b8b5 and root 882da036 bind 198 prepare argv elements, 74 inputs,
+eight bounded outer outputs and unchanged complete lineage/copy verification.
+Execute/auditor actual anchors remain null. Separate outer source work for
+both recipes must account for session42729 and every later actual job.
+
+F8 exact source design passed independent review e15a1bc0 and root360d2962.
+The public simultaneous actual promote_n / pn_arm goal assumes only explicit
+initial invariants/code and actual success. B1-B4 remain proof obligations;
+additive source implementation is now authorized. The second probe must recover
+memoFindModel through memo_find_invoke, carry it across actual setLocs, and apply
+pn_put_actual at the real caller state. The string interner frame must be
+derived from its retained preparation/bracket, not assumed. Old source records
+and historical maps remain frozen; F9 and all actual proof acceptance stay open.
+Full-port remains false.
