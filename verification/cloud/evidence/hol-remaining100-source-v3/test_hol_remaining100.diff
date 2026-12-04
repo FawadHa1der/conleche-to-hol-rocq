@@ -1,0 +1,214 @@
+--- test_hol_remaining100_v2.py
++++ test_hol_remaining100_v3.py
+@@ -12,10 +12,11 @@
+ from unittest.mock import patch
+ 
+ import hol_remaining100_contract_v1 as c
+-import hol_remaining100_evidence_v2 as e
++import hol_remaining100_evidence_v3 as e
++import hol_remaining100_toolchain_frame_v1 as toolchain
+ from hol_remaining100_snapshot_v2 import Snapshot
+ import hol_remaining100_snapshot_v2 as snapshot_module
+-import review_hol_remaining100_v2 as audit
++import review_hol_remaining100_v3 as audit
+ 
+ 
+ def hx(s):return s.encode().hex()
+@@ -235,7 +236,7 @@
+         link=rows[-3]['command'];self.assertEqual(link[link.index('zarith.cma')+1:link.index('zarith.cma')+1+len(prior)],prior)
+         self.assertEqual(rows[-1]['seconds'],1200)
+     def test_no_producer_import_in_auditor_pure_closure(self):
+-        for name in ['review_hol_remaining100_v2.py','hol_remaining100_snapshot_v2.py','hol_remaining100_contract_v1.py','hol_remaining100_evidence_v2.py','hol_export_ownership_v1.py']:
++        for name in ['review_hol_remaining100_v3.py','hol_remaining100_snapshot_v2.py','hol_remaining100_contract_v1.py','hol_remaining100_evidence_v3.py','hol_remaining100_toolchain_frame_v1.py','hol_export_ownership_v1.py']:
+             tree=ast.parse((c.CLOUD/name).read_text())
+             imports=[n.module for n in ast.walk(tree)if isinstance(n,ast.ImportFrom)]+[a.name for n in ast.walk(tree)if isinstance(n,ast.Import)for a in n.names]
+             self.assertFalse(any('rebuild_'in str(x)or x in ('subprocess','linux_job')for x in imports))
+@@ -256,7 +257,10 @@
+         (build/'runtime-home').mkdir();(build/'runtime-tmp').mkdir()
+         prefix=self.root/'prefix';(prefix/'bin').mkdir(parents=True)
+         for name in ('ocamlc','ocamlobjinfo','ocamlrun','camlp5r'):(prefix/'bin'/name).write_text(name)
+-        for name in ['rebuild_hol_remaining100_v2.py','hol_remaining100_snapshot_v2.py','hol_remaining100_contract_v1.py','hol_remaining100_evidence_v2.py','hol_export_ownership_v1.py',*c.CONTROL_NAMES]:
++        (prefix/'lib').mkdir();(prefix/'lib/findlib.conf').write_text('fictional complete-frame extra')
++        fixture_frame,fixture_inventory=frame_fixture(prefix)
++        toolchain.validate_definition(fixture_frame,fixture_inventory)
++        for name in ['rebuild_hol_remaining100_v3.py','hol_remaining100_snapshot_v2.py','hol_remaining100_contract_v1.py','hol_remaining100_evidence_v3.py','hol_remaining100_toolchain_frame_v1.py','hol_export_ownership_v1.py',*c.CONTROL_NAMES]:
+             (cloud/name).write_text(name)
+         source=cloud/'source.ml';source.write_text('fixture source')
+         sources=[{'unit':'Fixture','opens':[],'compiled_filename':'fixture.ml','source':str(source)}]
+@@ -265,14 +269,15 @@
+         previous={'inputs':{str(p):sha(p)for p in (prefix/'bin').iterdir()},'replay_attempt':str(old)}
+         (old/'static32-result.json').write_text('old result');(old/'static32-ledger.json').write_text('old ledger')
+         data={'sources':sources,'prefix':str(prefix),'ancestor_builds':[],'static32_build':str(old),'pin_paths':{str(old/'static32-result.json'):sha(old/'static32-result.json'),str(old/'static32-ledger.json'):sha(old/'static32-ledger.json')}}
+-        pins={str(p):sha(p)for p in cloud.iterdir()if p.name!='rebuild_hol_remaining100_v2.py'}
++        pins={str(p):sha(p)for p in cloud.iterdir()if p.name!='rebuild_hol_remaining100_v3.py'}
+         commands=[]
+         for i in range(106):
+             outputs=[str(build/f'unit{i}.cmo')]if i<104 else []
+             commands.append({'label':str(i),'command':[str(prefix/'bin/ocamlc'),str(i)],'underlying_executable':str(prefix/'bin/ocamlc'),'child_environment':{},'outputs':outputs,'seconds':1200 if i==105 else 30 if i==104 else 90})
+-        plan={'source_and_helper_pins':pins,'build_dir':str(build),'evidence_dir':str(dest),'recipe':commands}
+-        js(cloud/'remaining100-linux-plan-v2.json',plan);plansha=sha(cloud/'remaining100-linux-plan-v2.json');driversha=sha(cloud/'rebuild_hol_remaining100_v2.py')
+-        base={**previous['inputs'],**data['pin_paths'],**pins,str(cloud/'rebuild_hol_remaining100_v2.py'):driversha,str(cloud/'remaining100-linux-plan-v2.json'):plansha}
++        plan={'source_and_helper_pins':pins,'build_dir':str(build),'evidence_dir':str(dest),'recipe':commands,'toolchain_frame':toolchain.boundary()}
++        js(cloud/'remaining100-linux-plan-v3.json',plan);plansha=sha(cloud/'remaining100-linux-plan-v3.json');driversha=sha(cloud/'rebuild_hol_remaining100_v3.py')
++        base={**previous['inputs'],**data['pin_paths'],**pins,str(cloud/'rebuild_hol_remaining100_v3.py'):driversha,str(cloud/'remaining100-linux-plan-v3.json'):plansha}
++        base[str(prefix/'lib/findlib.conf')]=sha(prefix/'lib/findlib.conf')
+         for name in ['fixture.ml',*c.CONTROL_NAMES]:base[str(build/name)]=sha(build/name)
+         environment={'fixture':'cleared'}
+         with patch.object(audit,'PLAN_SHA',plansha),patch.object(c,'child_environment',return_value=environment):
+@@ -301,10 +306,12 @@
+             e.check_policy(r,expected['seconds']);return r,n
+         def predecessor(s,d):
+             for p,h in {**previous['inputs'],**data['pin_paths']}.items():s.file(p,h)
+-            s.file(priorlog);return previous,{}, {'accepted_command_count':0,'resource_samples':0}
++            s.file(priorlog);return previous,{}, {'accepted_command_count':0,'resource_samples':0,
++                'toolchain_frame_inputs':toolchain.authenticate(s,d)}
+         patches=[patch.object(c,'CLOUD',cloud),patch.object(c,'load_contract',return_value=data),patch.object(c,'source_contract',return_value=(sources,EXPECTED)),
+           patch.object(c,'recipe',return_value=commands),patch.object(c,'child_environment',return_value=environment),patch.object(c,'read_prior',return_value=PRIOR),
+-          patch.object(e,'predecessor',side_effect=predecessor),patch.object(e,'verify_command',side_effect=command),patch.object(audit,'PLAN_SHA',plansha),patch.object(audit,'PRODUCER_SHA',driversha)]
++          patch.object(e,'predecessor',side_effect=predecessor),patch.object(e,'verify_command',side_effect=command),patch.object(audit,'PLAN_SHA',plansha),patch.object(audit,'PRODUCER_SHA',driversha),
++          patch.object(toolchain,'load_definition',return_value=(fixture_frame,{}))]
+         return cloud,build,dest,patches
+     def run_fixture(self,mutate=None):
+         cloud,build,dest,patches=self.fixture()
+@@ -348,6 +355,16 @@
+     def test_late_ledger_after_last_parser_callback(self):
+         def mutation(cloud,build,dest):(build/'remaining100-ledger.json').write_text('{}')
+         with self.assertRaises(ValueError):self.run_fixture(mutation)
++    def test_late_toolchain_extra_after_last_parser_callback(self):
++        def mutation(cloud,build,dest):(self.root/'prefix/lib/findlib.conf').write_text('changed late config')
++        with self.assertRaises(ValueError):self.run_fixture(mutation)
++    def test_late_unrecorded_toolchain_file_after_last_parser_callback(self):
++        def mutation(cloud,build,dest):(self.root/'prefix/lib/unrecorded.cmi').write_text('late')
++        with self.assertRaises(ValueError):self.run_fixture(mutation)
++    def test_late_unrecorded_toolchain_directory_after_last_parser_callback(self):
++        def mutation(cloud,build,dest):(self.root/'prefix/lib/empty-extra').mkdir()
++        with self.assertRaises(ValueError):self.run_fixture(mutation)
++
+     def test_late_nested_alias_after_last_parser_callback(self):
+         def mutation(cloud,build,dest):(build/'runtime-tmp/pkg').symlink_to(self.root/'prefix',target_is_directory=True)
+         with self.assertRaises(ValueError):self.run_fixture(mutation)
+@@ -448,10 +465,123 @@
+ 
+ 
+ 
++def frame_fixture(prefix):
++    files={};directories=[]
++    for root in ('bin','lib'):
++        for p in sorted((prefix/root).rglob('*')):
++            name=str(p.relative_to(prefix))
++            if p.is_dir()and not p.is_symlink():directories.append(name);continue
++            files[name]={'kind':'symlink'if p.is_symlink()else'regular',
++                'canonical_relative':str(p.resolve().relative_to(prefix)),
++                'link_target':os.readlink(p)if p.is_symlink()else None,'sha256':sha(p)}
++    inv={'prefix':str(prefix),'full_port_complete':False,'sha256':{n:r['sha256']for n,r in files.items()}}
++    frame={'schema':'hol_remaining100_selected_toolchain_frame_v1','prefix':str(prefix),
++        'roots':['bin','lib'],'directories':sorted(directories),'files':files,
++        'installation_inventory':{'path':'/FICTIONAL/inventory.json','sha256':'a'*64},
++        'provenance':{'path':'/FICTIONAL/provenance.json','sha256':'b'*64},
++        'historical_alias_identity_claimed':False,'current_full_payload_authentication':False,
++        'actual_payload_capture':None,'proof_acceptance':False,'full_port_complete':False}
++    return frame,inv
++
++class ToolchainFrameTests(Isolated):
++    def fixture(self):
++        prefix=self.root/'prefix';(prefix/'bin').mkdir(parents=True);(prefix/'lib/pkg').mkdir(parents=True)
++        (prefix/'bin/tool.opt').write_text('fictional tool bytes')
++        (prefix/'bin/tool').symlink_to('tool.opt')
++        (prefix/'lib/findlib.conf').write_text('fictional config')
++        (prefix/'lib/pkg/unit.cmi').write_text('fictional interface bytes')
++        f,i=frame_fixture(prefix);toolchain.validate_definition(f,i)
++        return prefix,f,i
++    def test_valid_complete_frame(self):
++        p,f,i=self.fixture();s=Snapshot();inputs=toolchain.check_frame(s,f);s.finish()
++        self.assertEqual(len(inputs),3);self.assertEqual(len(s.trees),2)
++    def test_historical_input_conflict_not_overwritten(self):
++        self.assertRaises(ValueError,toolchain.merge_inputs,{'x':'a'*64},{'x':'b'*64})
++        self.assertEqual(toolchain.merge_inputs({'x':'a'*64},{'x':'a'*64,'y':'b'*64}),{'x':'a'*64,'y':'b'*64})
++    def test_expected_inventory_digest_mismatch(self):
++        p,f,i=self.fixture();f['files']['lib/findlib.conf']['sha256']='0'*64
++        with self.assertRaises(ValueError):toolchain.validate_definition(f,i)
++    def test_expected_inventory_omission(self):
++        p,f,i=self.fixture();del f['files']['lib/findlib.conf']
++        with self.assertRaises(ValueError):toolchain.validate_definition(f,i)
++    def test_expected_unknown_field(self):
++        p,f,i=self.fixture();f['ok']=True
++        with self.assertRaises(ValueError):toolchain.validate_definition(f,i)
++    def test_expected_acceptance_type_coercion(self):
++        p,f,i=self.fixture();f['proof_acceptance']=0
++        with self.assertRaises(ValueError):toolchain.validate_definition(f,i)
++    def test_expected_alias_chain_and_escape(self):
++        p,f,i=self.fixture()
++        for target in ('bin/tool','../outside','/absolute'):
++            bad=copy.deepcopy(f);bad['files']['bin/tool']['canonical_relative']=target
++            with self.assertRaises(ValueError):toolchain.validate_definition(bad,i)
++    def test_expected_extra_empty_directory(self):
++        p,f,i=self.fixture();f['directories'].append('lib/extra');f['directories'].sort()
++        with self.assertRaises(ValueError):toolchain.validate_definition(f,i)
++    def test_expected_duplicate_directory(self):
++        p,f,i=self.fixture();f['directories']*=2
++        with self.assertRaises(ValueError):toolchain.validate_definition(f,i)
++    def test_current_wrong_bytes(self):
++        p,f,i=self.fixture();(p/'lib/findlib.conf').write_text('changed')
++        with self.assertRaises(ValueError):toolchain.check_frame(Snapshot(),f)
++    def test_current_missing_file(self):
++        p,f,i=self.fixture();(p/'lib/findlib.conf').unlink()
++        with self.assertRaises(ValueError):toolchain.check_frame(Snapshot(),f)
++    def test_current_extra_file_refused_before_payload_read(self):
++        p,f,i=self.fixture();(p/'lib/unknown.cmi').write_text('extra')
++        with patch.object(Snapshot,'open_regular',side_effect=AssertionError('payload read before membership refusal')):
++            with self.assertRaises(ValueError):toolchain.check_frame(Snapshot(),f)
++    def test_current_extra_empty_directory(self):
++        p,f,i=self.fixture();(p/'lib/extra').mkdir()
++        with patch.object(Snapshot,'open_regular',side_effect=AssertionError('payload read before directory refusal')):
++            with self.assertRaises(ValueError):toolchain.check_frame(Snapshot(),f)
++    def test_current_symlink_replaced_by_same_bytes_regular(self):
++        p,f,i=self.fixture();(p/'bin/tool').unlink();(p/'bin/tool').write_bytes((p/'bin/tool.opt').read_bytes())
++        with patch.object(Snapshot,'open_regular',side_effect=AssertionError('payload read before type refusal')):
++            with self.assertRaises(ValueError):toolchain.check_frame(Snapshot(),f)
++    def test_current_regular_replaced_by_same_bytes_alias(self):
++        p,f,i=self.fixture();(p/'lib/findlib.conf').unlink();(p/'lib/findlib.conf').symlink_to('../bin/tool.opt')
++        with patch.object(Snapshot,'open_regular',side_effect=AssertionError('payload read before type refusal')):
++            with self.assertRaises(ValueError):toolchain.check_frame(Snapshot(),f)
++    def test_current_alias_target_text_changed_same_target(self):
++        p,f,i=self.fixture();(p/'bin/tool').unlink();(p/'bin/tool').symlink_to('./tool.opt')
++        with patch.object(Snapshot,'open_regular',side_effect=AssertionError('payload read before alias text refusal')):
++            with self.assertRaises(ValueError):toolchain.check_frame(Snapshot(),f)
++    def test_current_external_alias_refused_before_payload_read(self):
++        p,f,i=self.fixture();outside=self.root/'outside';outside.write_text('fictional tool bytes')
++        (p/'bin/tool').unlink();(p/'bin/tool').symlink_to(outside)
++        with patch.object(Snapshot,'open_regular',side_effect=AssertionError('outside payload must not be read')):
++            with self.assertRaises(ValueError):toolchain.check_frame(Snapshot(),f)
++    def test_current_directory_alias_refused_before_payload_read(self):
++        p,f,i=self.fixture();(p/'lib/alias').symlink_to(p/'lib/pkg',target_is_directory=True)
++        with patch.object(Snapshot,'open_regular',side_effect=AssertionError('directory alias payload read')):
++            with self.assertRaises(ValueError):toolchain.check_frame(Snapshot(),f)
++    def test_current_root_alias_refused_before_payload_read(self):
++        p,f,i=self.fixture();(p/'lib').rename(p/'otherlib');(p/'lib').symlink_to('otherlib',target_is_directory=True)
++        with patch.object(Snapshot,'open_regular',side_effect=AssertionError('root alias payload read')):
++            with self.assertRaises(ValueError):toolchain.check_frame(Snapshot(),f)
++    def test_current_fifo_refused_before_open(self):
++        p,f,i=self.fixture();(p/'lib/findlib.conf').unlink();os.mkfifo(p/'lib/findlib.conf')
++        with patch.object(Snapshot,'open_regular',side_effect=AssertionError('FIFO must not be opened')):
++            with self.assertRaises(ValueError):toolchain.check_frame(Snapshot(),f)
++    def test_late_payload_mutation_rejected(self):
++        p,f,i=self.fixture();s=Snapshot();toolchain.check_frame(s,f);(p/'lib/findlib.conf').write_text('late')
++        with self.assertRaises(ValueError):s.finish()
++    def test_late_alias_replacement_rejected(self):
++        p,f,i=self.fixture();s=Snapshot();toolchain.check_frame(s,f);(p/'bin/tool').unlink();(p/'bin/tool').symlink_to('tool.opt')
++        with self.assertRaises(ValueError):s.finish()
++    def test_late_empty_directory_rejected(self):
++        p,f,i=self.fixture();s=Snapshot();toolchain.check_frame(s,f);(p/'lib/extra').mkdir()
++        with self.assertRaises(ValueError):s.finish()
++    def test_retained_provenance_only_loader(self):
++        s=Snapshot();data=c.load_contract(s);frame,metadata=toolchain.load_definition(s,data);s.finish()
++        self.assertEqual(len(frame['files']),9733);self.assertEqual(len(frame['directories']),202)
++        self.assertTrue(all(str(c.CLOUD)in p for p in metadata))
++
+ def load_tests(loader, tests, pattern):
+     # Shared fixtures use inheritance; run each concrete test body once.
+     classes=(SnapshotTests,ParserTests,ReceiptTests,SourceTests,CompletedPipelineTests,
+-             StrictJSONTests,StrictReceiptTests,StrictCompletedPipelineTests)
++             StrictJSONTests,StrictReceiptTests,StrictCompletedPipelineTests,ToolchainFrameTests)
+     return unittest.TestSuite(cls(name)for cls in classes for name in sorted(cls.__dict__)if name.startswith('test_'))
+ 
+ 

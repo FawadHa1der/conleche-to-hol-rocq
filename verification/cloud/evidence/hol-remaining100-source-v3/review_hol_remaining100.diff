@@ -1,0 +1,71 @@
+--- review_hol_remaining100_v2.py
++++ review_hol_remaining100_v3.py
+@@ -14,10 +14,11 @@
+ 
+ from hol_remaining100_snapshot_v2 import Snapshot, absolute, same_json
+ import hol_remaining100_contract_v1 as contract
+-import hol_remaining100_evidence_v2 as evidence
++import hol_remaining100_evidence_v3 as evidence
++import hol_remaining100_toolchain_frame_v1 as toolchain
+ 
+-PLAN_SHA = 'd0d6e83a47c761ca4a45a6f505fdf665643a3870c4a0b1a56f47788dafe3ffd1'
+-PRODUCER_SHA = '572038866784027b717091ae66103c4bde36f55113b48d0e8606e5df9665b93d'
++PLAN_SHA = 'ded34f2e5ebca4530f85a2d726be09531d1e3fe101abc5571d471c9652037ca1'
++PRODUCER_SHA = '1852e383b43603108164c4af5525afd8f4b6d0d233d0e562cec87645f4a9f011'
+ 
+ 
+ def expected_members(files, directories=()):
+@@ -37,7 +38,7 @@
+ 
+ 
+ def boundary(data,build,evidence_dir,plan):
+-    return {'full_port_complete':False,'port_proof_acceptance':False,'historical_registry_identity_claimed':False,
++    return {**toolchain.boundary(),'full_port_complete':False,'port_proof_acceptance':False,'historical_registry_identity_claimed':False,
+         'historical_mathematical_compile_argv_recovered':False,'baseline_project_units_replayed_if_passed':342,
+         'new_mathematical_units':100,'new_exact_exports':516,'source_contract_sha256':contract.CONTRACT_SHA,
+         'plan_sha256':PLAN_SHA,'scope':contract.SCOPE,'prefix':data['prefix'],'static32_build':data['static32_build'],
+@@ -53,13 +54,14 @@
+     snapshot.bind(build);snapshot.bind(evidence_dir)
+     build=Path(build).resolve(strict=True);evidence_dir=Path(evidence_dir).resolve(strict=True)
+     snapshot.file(__file__)
+-    plan=snapshot.json(contract.CLOUD/'remaining100-linux-plan-v2.json',PLAN_SHA)
+-    snapshot.file(contract.CLOUD/'rebuild_hol_remaining100_v2.py',PRODUCER_SHA)
++    plan=snapshot.json(contract.CLOUD/'remaining100-linux-plan-v3.json',PLAN_SHA)
++    contract.require(plan['toolchain_frame']==toolchain.boundary(),'wrong selected toolchain frame binding')
++    snapshot.file(contract.CLOUD/'rebuild_hol_remaining100_v3.py',PRODUCER_SHA)
+     for path,digest in plan['source_and_helper_pins'].items():snapshot.file(path,digest)
+     # Verify every imported local pure helper; no dynamic producer import or
+     # producer-owned parser, recipe builder, callback, or acceptance function.
+     for name in ('hol_remaining100_snapshot_v2.py','hol_remaining100_contract_v1.py',
+-                 'hol_remaining100_evidence_v2.py','hol_export_ownership_v1.py'):
++                 'hol_remaining100_evidence_v3.py','hol_remaining100_toolchain_frame_v1.py','hol_export_ownership_v1.py'):
+         path=contract.CLOUD/name
+         contract.require(str(path)in plan['source_and_helper_pins'],'unbound imported pure helper')
+         snapshot.file(path,plan['source_and_helper_pins'][str(path)])
+@@ -76,11 +78,11 @@
+     contract.require(result.get('status')==contract.STATUS and 'exception'not in result,'generation failed')
+     stage={r['compiled_filename']:Path(r['source'])for r in sources}
+     stage.update({n:contract.CLOUD/n for n in contract.CONTROL_NAMES})
+-    base=dict(previous['inputs'])
++    base=toolchain.merge_inputs(previous['inputs'],prior_summary['toolchain_frame_inputs'])
+     base.update({str(Path(p).resolve()):h for p,h in data['pin_paths'].items()})
+     base.update({str(Path(p).resolve()):h for p,h in plan['source_and_helper_pins'].items()})
+-    base[str((contract.CLOUD/'rebuild_hol_remaining100_v2.py').resolve())]=PRODUCER_SHA
+-    base[str((contract.CLOUD/'remaining100-linux-plan-v2.json').resolve())]=PLAN_SHA
++    base[str((contract.CLOUD/'rebuild_hol_remaining100_v3.py').resolve())]=PRODUCER_SHA
++    base[str((contract.CLOUD/'remaining100-linux-plan-v3.json').resolve())]=PLAN_SHA
+     for name,path in stage.items():
+         digest=snapshot.file(path);snapshot.file(build/name,digest);base[str(build/name)]=digest
+     initial=snapshot.json(build/'inputs.json')
+@@ -123,7 +125,10 @@
+         'prior242_audit_lines_sha256':ledger['prior_audit_lines_sha256'],'prior242_audit_line_count':ledger['prior_audit_line_count'],
+         'result_sha256':snapshot.files[str(build/'remaining100-result.json')],'ledger_sha256':result['ledger_sha256'],
+         'producer_sha256':PRODUCER_SHA,'reviewer_sha256':snapshot.files[str(Path(__file__).absolute())],'plan_sha256':PLAN_SHA,
+-        'prior_chain':prior_summary,'new_resource_samples':samples,'terminal_observations':bindings,
++        'prior_chain':{k:v for k,v in prior_summary.items()if k!='toolchain_frame_inputs'},
++        'selected_toolchain_frame_sha256':requiredboundary['selected_toolchain_frame_sha256'],
++        'selected_toolchain_installation_inventory_sha256':requiredboundary['selected_toolchain_installation_inventory_sha256'],
++        'new_resource_samples':samples,'terminal_observations':bindings,
+         'all_new_receipt_hashes':[e['receipt_sha256']for e in result['commands']],
+         'maximum_sampled_group_rss_bytes':max(r['sampled_peak_group_rss_bytes']for r in receipts),
+         'minimum_effective_headroom_bytes':min(r['minimum_headroom_bytes']for r in receipts),

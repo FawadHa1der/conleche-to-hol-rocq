@@ -1,0 +1,78 @@
+--- rebuild_hol_remaining100_v2.py
++++ rebuild_hol_remaining100_v3.py
+@@ -10,23 +10,25 @@
+ import hol_evidence
+ from hol_remaining100_snapshot_v2 import Snapshot
+ import hol_remaining100_contract_v1 as contract
+-import hol_remaining100_evidence_v2 as evidence
++import hol_remaining100_evidence_v3 as evidence
++import hol_remaining100_toolchain_frame_v1 as toolchain
+ 
+-PLAN_SHA = 'd0d6e83a47c761ca4a45a6f505fdf665643a3870c4a0b1a56f47788dafe3ffd1'
++PLAN_SHA = 'ded34f2e5ebca4530f85a2d726be09531d1e3fe101abc5571d471c9652037ca1'
+ 
+ 
+ def prepare(snapshot,build):
+-    plan=snapshot.json(contract.CLOUD/'remaining100-linux-plan-v2.json',PLAN_SHA)
++    plan=snapshot.json(contract.CLOUD/'remaining100-linux-plan-v3.json',PLAN_SHA)
++    contract.require(plan['toolchain_frame']==toolchain.boundary(),'wrong selected toolchain frame binding')
+     for path,digest in plan['source_and_helper_pins'].items():snapshot.file(path,digest)
+     data=contract.load_contract(snapshot)
+     sources,expected=contract.source_contract(snapshot,data)
+-    previous,core,_=evidence.predecessor(snapshot,data)
++    previous,core,prior_summary=evidence.predecessor(snapshot,data)
+     commands=contract.recipe(data,build,core)
+     contract.require(commands==plan['recipe'] and str(build)==plan['build_dir'],'wrong reviewed build/recipe')
+     prior_log=Path(previous['replay_attempt'])/'command.log'
+     prior=contract.read_prior(snapshot,prior_log)
+     snapshot.finish()
+-    return plan,data,sources,expected,previous,commands,prior
++    return plan,data,sources,expected,previous,commands,prior,prior_summary
+ 
+ 
+ def main():
+@@ -37,16 +39,16 @@
+     args=parser.parse_args();sys.setrecursionlimit(10000)
+     build=args.build_dir.absolute();destination=args.evidence.absolute()
+     contract.require(not build.exists() and not destination.exists(),'fresh absent build and evidence roots required')
+-    before=Snapshot();plan,data,sources,expected,previous,commands,prior=prepare(before,build)
++    before=Snapshot();plan,data,sources,expected,previous,commands,prior,prior_summary=prepare(before,build)
+     contract.require(str(destination)==plan['evidence_dir'],'wrong reviewed evidence root')
+     build.mkdir(parents=True)
+     (build/'runtime-home').mkdir();(build/'runtime-tmp').mkdir()
+     stage={r['compiled_filename']:Path(r['source'])for r in sources}
+     stage.update({n:contract.CLOUD/n for n in contract.CONTROL_NAMES})
+-    inputs=dict(previous['inputs'])
++    inputs=toolchain.merge_inputs(previous['inputs'],prior_summary['toolchain_frame_inputs'])
+     inputs.update({str(Path(p).resolve()):h for p,h in data['pin_paths'].items()})
+     inputs.update({str(Path(p).resolve()):h for p,h in plan['source_and_helper_pins'].items()})
+-    for p in [Path(__file__),contract.CLOUD/'remaining100-linux-plan-v2.json']:
++    for p in [Path(__file__),contract.CLOUD/'remaining100-linux-plan-v3.json']:
+         inputs[str(p.resolve())]=linux_job.sha(p)
+     for name,path in stage.items():
+         # No post-validation unguarded copy: compare bytes again with the
+@@ -56,6 +58,7 @@
+         inputs[str((build/name).resolve())]=linux_job.sha(build/name)
+     initial={
+         'status':'not_passed','full_port_complete':False,'port_proof_acceptance':False,
++        **toolchain.boundary(),
+         'historical_registry_identity_claimed':False,'historical_mathematical_compile_argv_recovered':False,
+         'baseline_project_units_replayed_if_passed':342,'new_mathematical_units':100,'new_exact_exports':516,
+         'source_contract_sha256':contract.CONTRACT_SHA,'plan_sha256':PLAN_SHA,'scope':contract.SCOPE,
+@@ -70,12 +73,15 @@
+         for row in commands:
+             guard=Snapshot()
+             contract.check_tool_identities(guard,data)
++            contract.require(toolchain.authenticate(guard,data)==prior_summary['toolchain_frame_inputs'],'toolchain frame changed before command')
+             for path,digest in inputs.items():guard.file(path,digest)
+             guard.finish()
+             attempt,receipt=linux_job.run(row['command'],build,destination,list(inputs),[Path(p)for p in row['outputs']],row['seconds'],2**30,7*2**30)
+             result['commands'].append(hol_evidence.command_record(row['label'],attempt,receipt))
+             contract.require(receipt['status']=='command_passed_not_proof_accepted','command failed: '+row['label'])
+-            after=Snapshot();contract.check_tool_identities(after,data);after.finish()
++            after=Snapshot();contract.check_tool_identities(after,data)
++            contract.require(toolchain.authenticate(after,data)==prior_summary['toolchain_frame_inputs'],'toolchain frame changed after command')
++            after.finish()
+             inputs.update(receipt['outputs'])
+         attempt=Path(result['commands'][-1]['attempt'])
+         guard=Snapshot();ledger=contract.audit_log(guard,attempt/'command.log',expected,prior,initial['static32_ledger_sha256']);guard.finish()

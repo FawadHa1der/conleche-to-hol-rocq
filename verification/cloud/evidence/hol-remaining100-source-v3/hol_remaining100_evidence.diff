@@ -1,0 +1,28 @@
+--- hol_remaining100_evidence_v2.py
++++ hol_remaining100_evidence_v3.py
+@@ -7,6 +7,7 @@
+ from pathlib import Path
+ from hol_remaining100_contract_v1 import require, mapping_sha, RUNNER_SHA
+ from hol_remaining100_snapshot_v2 import strict_json_loads, same_json
++import hol_remaining100_toolchain_frame_v1 as toolchain
+ 
+ def natural(value, name, positive=False):
+     if type(value) is not int or value < (1 if positive else 0):
+@@ -246,12 +247,11 @@
+         for path in files:members.update(str(p)for p in Path(path).parents if str(p)!='.')
+         require(set(snapshot.trees[str(build)])==members,'unrecorded inherited compiler-include member')
+     prefix=Path(data['prefix'])
+-    for root in (prefix/'bin',prefix/'lib'):
+-        tree=snapshot.tree(root)
+-        for rel,(kind,target)in tree.items():
+-            if kind!=__import__('stat').S_IFDIR:
+-                require(target in static['inputs'] or str(root/rel)in static['inputs'],'unrecorded selected-toolchain artifact')
++    # Historical static inputs are selective; a separate frozen complete frame
++    # authenticates every current bin/lib path, kind, alias and installed hash.
++    toolchain_inputs=toolchain.authenticate(snapshot,data)
+     core=accepted[0][0]
+     for path in [core['stdlib'],*core['package_dirs'].values()]:
+         _,actual=snapshot.bind(path);require(prefix.resolve(strict=True)in actual.parents,'toolchain directory escapes prefix')
+-    return static,core,{'accepted_command_count':sum(len(x[1])for x in accepted),'resource_samples':samples}
++    return static,core,{'accepted_command_count':sum(len(x[1])for x in accepted),'resource_samples':samples,
++        **toolchain.boundary(),'toolchain_frame_inputs':toolchain_inputs}

@@ -956,3 +956,52 @@ pairs,copy records and18,973 origin snapshots. It took184.860s with sampled
 281,022,464-byte peak. The subsequent181-row scan found all81 historical groups
 absent. This is preparation verification only: zero new dependency/compiler/
 kernel commands and usable_as_origin/proof_acceptance/full_port_complete=false.
+
+
+### 2026-12-04 prefix dependency-order refusal and source corrections
+
+Independent preparation review289afdc3 cleared the complete recorded preparation.
+Actual prefix execution53314 ran10:21:12–10:24:11UTC, outer exit1 collected from
+its retained tool result at10:29:05UTC. Only coqdep_sort ran and returned0;
+receipt9a6cc71e, result a3085690 and root observation0adf0e2e preserve the refusal.
+All82 recorded groups were absent in183 raw rows. Adjacency and kernel never ran.
+Independent diagnosisbaa0b864 establishes exact1713unique modules and19485edges
+in both valid topological orders, with1320 differing positions. The redundant
+historical tie-order equality caused the refusal. Separate V4 source work may
+retain exact closure/edges, historical plan/kernel argv and record the actual
+sort order; failed V3 and its generation remain immutable and unusable as origin.
+The raw coqdep log's trailing space is preserved; only that exact raw file was
+excluded from commit185dd1bc whitespace checking.
+
+F6 typed name recursion source passed peer8c114317/root1523d8c9: four modules,
+482lines/22proofscripts,865modules/8505edges. The statement retains initial memo
+soundness and actual typed-evaluator success, with fuel induction and canonical
+meaning transport. Physical source-call/four-store correspondence remains open.
+F7 literal actual-call decomposition is authorized source work only; no new
+compilation/kernel acceptance is claimed.
+
+HOL remaining100 V3 passed97author and14additional independent fixtures,
+peer1ca0175d/rootb8da367c. Its complete frame selects9733 installed payload paths,
+5current aliases and202directories, preserving accepted242 selective receipts,
+100sources/516exports/106commands/resources. Current payload authentication and
+actual replay/audit are pending; a separate outer source candidate is in work.
+
+### 2026-12-04 native failure preservation and expanded target design
+
+Concrete native failure archiveV4 passed peer7639378d/rootd1c546a7. Root wrapper
+1ac2d513 binds collected53314 and82absent groups. Actual session12663 started
+10:32:34UTC with28,172,161,024bytes conservative headroom and34,493,972,480bytes
+free disk; unchanged2GiB/3600s/7GiB archival policy. It is running at this entry.
+No preservation completion or native acceptance is inferred from its start.
+Original native default receipt remains failed for admitted declarations.
+
+Complete native header census retained3209plain source snapshots/60,307,599bytes;
+all3207headers passed both selected Python source models. Independent review
+c2e8b6a6 reconstructed all headers/closures; rootd7d99220 read the full design
+and rehashed3263retained inputs. New explicit-target design is clear only as
+source scope, preserving oldD/defaultfailure. Next authorized pure work is the
+expanded context/facet/registry for both hypothetical capabilities and exact
+external nightly type/axiom/compiled-trust audit specification. Actual providers,
+ToolFacts, source stage, build/freshness/audit/physical correspondence remain open.
+All proof_acceptance/origin/runtime/full_port_complete claims stay false except
+previously and separately accepted bounded milestones.
