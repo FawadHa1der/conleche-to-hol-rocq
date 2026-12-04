@@ -422,8 +422,13 @@ The notification design now passed independent and root source review. It
 authorizes only additive transport lemmas relating actual sleeping threads to
 the authoritative task table and preserving the queue/count and stop fits.
 Source-selected release/defer/stop providers, actor 0's main lock and Swap-true
-phases, and their enclosing source entry remain separate gaps. Implementation
-is underway; no notification theorem has compiled or passed a kernel check.
+phases, and their enclosing source entry remain separate gaps. The two additive
+transport modules now passed independent and root source review: 52 proof
+scripts, eight public interfaces and a complete 1,732-module source map with
+19,910 import edges. No notification theorem has compiled or passed a kernel
+check. A separate main stop-suffix design is being prepared; it must use new
+main-specific fits rather than assume the old all-actor invariant through main
+lock or Swap phases.
 See `WORKER_HELD_COUNT_INTERFERENCE_SCOPE_V1.md` and
 `WORKER_REFINED_QUEUE_COUNT_STATEMENTS_V1.md`. None of these additions has run.
 

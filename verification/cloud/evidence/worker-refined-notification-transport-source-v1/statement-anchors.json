@@ -1,0 +1,318 @@
+{
+  "SourceParallelRefinedNotificationTransport": [
+    {
+      "line": 58,
+      "name": "transport_queue",
+      "sha256": "792d74dd88cd5ffa148aef78aeb363ba1021b14d24ef140285f7b30452aed88c",
+      "statement": "Lemma transport_queue s table mutex:\n R.queue(transport s table mutex)=IM.apply_mutex Packet(R.queue s)mutex."
+    },
+    {
+      "line": 61,
+      "name": "transport_mutex",
+      "sha256": "02426eee3268aa9b6230cf8832194376b091239df6385e073c97bcdef14a19ec",
+      "statement": "Lemma transport_mutex s table mutex:R.mutex(transport s table mutex)=mutex."
+    },
+    {
+      "line": 63,
+      "name": "transport_stop",
+      "sha256": "39bf04f1c955e947e9a996606fa0459eb57c0a5c334491e219dd94f39afb931e",
+      "statement": "Lemma transport_stop s table mutex:R.ref(transport s table mutex)=R.ref s."
+    },
+    {
+      "line": 65,
+      "name": "wake_one_same",
+      "sha256": "a2ca1ff596d4d63915f1338c59fe02e87de820848d52bcaff59b9ad753bfdc73",
+      "statement": "Lemma wake_one_same table sleeper:wake_one_table table sleeper sleeper=option_map wake_task(table sleeper)."
+    },
+    {
+      "line": 67,
+      "name": "wake_one_other",
+      "sha256": "356484b05e56c3e151f0c68c705f20d25b2bc1bc0322ca489ec547760f6f1cc5",
+      "statement": "Lemma wake_one_other table sleeper observer:observer<>sleeper->wake_one_table table sleeper observer=table observer."
+    },
+    {
+      "line": 70,
+      "name": "ordinary_awake",
+      "sha256": "f1b5d0ff38077ff3106bdf3bebd91ed4ec87d27644eabb7655d1b9382bcfb66e",
+      "statement": "Lemma ordinary_awake s actor:CP.Valid Packet actor(R.queue s)->M.threads(R.mutex s)actor<>M.Sleeping."
+    },
+    {
+      "line": 75,
+      "name": "task_sleeping",
+      "sha256": "608d4c79cc96cb59c7da724b681b8acdfab98ae4f962c3ef23b79882dcadac53",
+      "statement": "Lemma task_sleeping s actor:G.TaskFit s actor->M.threads(R.mutex s)actor=M.Sleeping->\n exists birth timing low high,R.tasks s actor=Some(R.task birth(R.Idle timing low high R.Sleeping))."
+    },
+    {
+      "line": 95,
+      "name": "sleeping_iff",
+      "sha256": "3bfbb3db35ffe77b2cc8436fda6c6f88d8712f85eb11315f085f366e6c19d048",
+      "statement": "Theorem sleeping_iff hash base gate ds jobs s actor:G.Invariant hash base gate ds jobs s->\n (M.threads(R.mutex s)actor=M.Sleeping<->exists birth timing low high,\n  R.tasks s actor=Some(R.task birth(R.Idle timing low high R.Sleeping)))."
+    },
+    {
+      "line": 103,
+      "name": "wake_task_awake",
+      "sha256": "fa322c9127af0243465d180eee8c572fbfd2c98db6474df2696664d16e89d13d",
+      "statement": "Lemma wake_task_awake s actor t:R.tasks s actor=Some t->G.TaskFit s actor->\n M.threads(R.mutex s)actor<>M.Sleeping->wake_task t=t."
+    },
+    {
+      "line": 110,
+      "name": "all_table_awake",
+      "sha256": "1fa1d747116d06f32f65d4d48f8b4d890580b9d59a60b4262edd5677382518a8",
+      "statement": "Lemma all_table_awake s actor:G.TaskFit s actor->M.threads(R.mutex s)actor<>M.Sleeping->\n wake_all_table(R.tasks s)actor=R.tasks s actor."
+    },
+    {
+      "line": 116,
+      "name": "wake_raw",
+      "sha256": "1cbf5f45cb7eb8c1b52fa4d3abfbfc48e2020662b69b6c8a455b37f93b19bfe8",
+      "statement": "Lemma wake_raw s sleeper mutex:M.wake sleeper s=Some mutex->\n M.threads s sleeper=M.Sleeping /\\ mutex=M.local s sleeper M.Reacquiring."
+    },
+    {
+      "line": 122,
+      "name": "wake_owner",
+      "sha256": "efc2c5a83b47570edee2be4375c71522f302530227432efd73b671fdd0bbd8d6",
+      "statement": "Lemma wake_owner s sleeper mutex:M.wake sleeper s=Some mutex->M.owner mutex=M.owner s."
+    },
+    {
+      "line": 124,
+      "name": "wake_selected",
+      "sha256": "2c202ef6420aba9800fe9849c45aa4bba7e4824933300fe6a23bc333a688b2b0",
+      "statement": "Lemma wake_selected s sleeper mutex:M.wake sleeper s=Some mutex->M.threads mutex sleeper=M.Reacquiring."
+    },
+    {
+      "line": 126,
+      "name": "wake_other",
+      "sha256": "c87ff42058e7ff6812799809e7c077d5448c9d6bc7ba92e7e63d70685713f652",
+      "statement": "Lemma wake_other s sleeper mutex observer:M.wake sleeper s=Some mutex->observer<>sleeper->\n M.threads mutex observer=M.threads s observer."
+    },
+    {
+      "line": 130,
+      "name": "wake_one_tasks",
+      "sha256": "cf32d91c8ede662f0fc4abb1211737fa442e684fe3347d130d7e6fe595b7b514",
+      "statement": "Theorem wake_one_tasks hash base gate ds jobs s sleeper mutex:\n G.Invariant hash base gate ds jobs s->M.wake sleeper(R.mutex s)=Some mutex->\n exists birth timing low high,\n R.tasks s sleeper=Some(R.task birth(R.Idle timing low high R.Sleeping)) /\\\n R.tasks(wake_one_state s sleeper mutex)sleeper=Some(R.task birth(R.Idle timing low high R.Reacquiring)) /\\\n M.owner(R.mutex(wake_one_state s sleeper mutex))=M.owner(R.mutex s) /\\\n M.threads(R.mutex(wake_one_state s sleeper mutex))sleeper=M.Reacquiring /\\\n forall observer,observer<>sleeper->R.tasks(wake_one_state s sleeper mutex)observer=R.tasks s observer."
+    },
+    {
+      "line": 148,
+      "name": "all_selected",
+      "sha256": "1233de12f85f340a442374f0ca6fcd542cc7c21d2d287a0cd946424cafcc8b47",
+      "statement": "Lemma all_selected s actor birth timing low high:\n R.tasks s actor=Some(R.task birth(R.Idle timing low high R.Sleeping))->\n R.tasks(wake_all_state s)actor=Some(R.task birth(R.Idle timing low high R.Reacquiring))."
+    },
+    {
+      "line": 152,
+      "name": "all_physical_awake",
+      "sha256": "e48c38c4a0fcc4c1108ba1bdd4ec40c8721019f15fa3941d2700d50a5e565d0e",
+      "statement": "Lemma all_physical_awake mutex actor:M.threads(M.notify_all mutex)actor<>M.Sleeping."
+    },
+    {
+      "line": 154,
+      "name": "all_tasks_awake",
+      "sha256": "c497fd8a8af10b90137e65e7db7b9a49cdafaf6c6c4b7aec29e74a94d6267a7d",
+      "statement": "Lemma all_tasks_awake s actor birth timing low high:\n R.tasks(wake_all_state s)actor<>Some(R.task birth(R.Idle timing low high R.Sleeping))."
+    },
+    {
+      "line": 160,
+      "name": "wake_all_tasks",
+      "sha256": "ce9ea96cbf2730fda6d2f058c7746cf53bc93878904bde46d580f365b50417d2",
+      "statement": "Theorem wake_all_tasks hash base gate ds jobs s:G.Invariant hash base gate ds jobs s->\n (forall actor birth timing low high,\n  R.tasks s actor=Some(R.task birth(R.Idle timing low high R.Sleeping))->\n  R.tasks(wake_all_state s)actor=Some(R.task birth(R.Idle timing low high R.Reacquiring))) /\\\n (forall actor,M.threads(R.mutex s)actor<>M.Sleeping->R.tasks(wake_all_state s)actor=R.tasks s actor) /\\\n (forall actor,M.threads(R.mutex(wake_all_state s))actor<>M.Sleeping) /\\\n (forall actor birth timing low high,R.tasks(wake_all_state s)actor<>Some(R.task birth(R.Idle timing low high R.Sleeping))) /\\\n M.owner(R.mutex(wake_all_state s))=M.owner(R.mutex s)."
+    },
+    {
+      "line": 193,
+      "name": "notification_frames",
+      "sha256": "6987fec56c2796f26ebfe4f9ed239b1e2715e3c7e9dbc33571ecdffb5c2b1403",
+      "statement": "Theorem notification_frames s table mutex:Frames s(transport s table mutex)."
+    },
+    {
+      "line": 196,
+      "name": "awake_frame",
+      "sha256": "1cfad340d918bcbe4739f5183e00b90d2138794216475877c316fa85da4ce264",
+      "statement": "Lemma awake_frame s table mutex actor:M.threads mutex actor=M.threads(R.mutex s)actor->\n G.ActorFrame s(transport s table mutex)actor."
+    },
+    {
+      "line": 200,
+      "name": "core_wake",
+      "sha256": "a6905553c1b4781ae8128cfbd9d83e9d344fc76ac82c959a669cf8069d679fc2",
+      "statement": "Lemma core_wake hash base gate ds jobs s table sleeper mutex:\n G.Core hash base gate ds jobs s->M.wake sleeper(R.mutex s)=Some mutex->\n G.Core hash base gate ds jobs(transport s table mutex)."
+    },
+    {
+      "line": 209,
+      "name": "core_all",
+      "sha256": "60f2eda1fb5a4bc9bf6c63585e7fddca50efc748f85bef8e8ee6746a53c97196",
+      "statement": "Lemma core_all hash base gate ds jobs s:\n G.Core hash base gate ds jobs s->G.Core hash base gate ds jobs(wake_all_state s)."
+    },
+    {
+      "line": 217,
+      "name": "wake_one_invariant",
+      "sha256": "b783b02c704cca3de76e4b8df0978c92859faf168616a577be5a9cee41c398b4",
+      "statement": "Theorem wake_one_invariant hash base gate ds jobs s sleeper mutex:\n G.Invariant hash base gate ds jobs s->M.wake sleeper(R.mutex s)=Some mutex->\n G.Invariant hash base gate ds jobs(wake_one_state s sleeper mutex)."
+    },
+    {
+      "line": 235,
+      "name": "wake_all_invariant",
+      "sha256": "948aec48dee6690e9c3d332ce95bbf8377c807063245fabd15dbf54d0567ea70",
+      "statement": "Theorem wake_all_invariant hash base gate ds jobs s:\n G.Invariant hash base gate ds jobs s->G.Invariant hash base gate ds jobs(wake_all_state s)."
+    },
+    {
+      "line": 253,
+      "name": "wake_pending",
+      "sha256": "f54e794da366a98aeb649eabe6b1f486fb1067804f3b49849e9fc9ddd4a550fc",
+      "statement": "Lemma wake_pending t:S.pending(R.taskPC(wake_task t))=S.pending(R.taskPC t)."
+    },
+    {
+      "line": 255,
+      "name": "one_busy",
+      "sha256": "e8279faa10b1d0801a04bff29481cb434634563a001973c763f1404d2c986bcb",
+      "statement": "Lemma one_busy table sleeper actor:S.busy(wake_one_table table sleeper)actor=S.busy table actor."
+    },
+    {
+      "line": 260,
+      "name": "all_busy",
+      "sha256": "2cba96825b9480fbfb4c0a03438e1653faafa40220a0ebf856dea75f6634b22b",
+      "statement": "Lemma all_busy table actor:S.busy(wake_all_table table)actor=S.busy table actor."
+    },
+    {
+      "line": 262,
+      "name": "stop_fit_transport",
+      "sha256": "49f52cdac3e2fe60014436e70dcf7bae9b62cff9afd0a90601d814287518e915",
+      "statement": "Theorem stop_fit_transport s:S.Invariant s->\n (forall sleeper mutex,S.Invariant(wake_one_state s sleeper mutex)) /\\ S.Invariant(wake_all_state s)."
+    },
+    {
+      "line": 276,
+      "name": "finite_notification_choice",
+      "sha256": "1c1e99462445e348d86f70022412c93893873fc10dc8708051097e51de01d96a",
+      "statement": "Theorem finite_notification_choice hash base gate ds jobs s:G.Invariant hash base gate ds jobs s->\n (exists sleeper mutex birth timing low high,\n  M.wake sleeper(R.mutex s)=Some mutex /\\\n  R.tasks s sleeper=Some(R.task birth(R.Idle timing low high R.Sleeping)) /\\\n  R.tasks(wake_one_state s sleeper mutex)sleeper=Some(R.task birth(R.Idle timing low high R.Reacquiring)) /\\\n  G.Invariant hash base gate ds jobs(wake_one_state s sleeper mutex)) \\/\n ((forall actor,M.threads(R.mutex s)actor<>M.Sleeping) /\\\n  (forall actor,R.tasks(wake_all_state s)actor=R.tasks s actor /\\\n    M.threads(R.mutex(wake_all_state s))actor=M.threads(R.mutex s)actor))."
+    }
+  ],
+  "SourceSchedulerQueueActorNotificationTransport": [
+    {
+      "line": 36,
+      "name": "shared",
+      "sha256": "790248e35a5bb25743ffad829fca266564b8e066b05809b5c79a363709779476",
+      "statement": "Lemma shared s out:\n Q.shared V(IM.apply_mutex V s out)=A.sync V(Q.shared V s)out."
+    },
+    {
+      "line": 39,
+      "name": "locals",
+      "sha256": "6de0c4ee1d74445794568bd13e0307e53cac473e9f55bb485bf57927bc6ccf3f",
+      "statement": "Lemma locals s out observer:\n Q.actors V(IM.apply_mutex V s out)observer=Q.actors V s observer."
+    },
+    {
+      "line": 42,
+      "name": "routing",
+      "sha256": "0fc10c22f4e58e2ac06fac134072392ba6bb23e6f20bdc85585e76563861e1c4",
+      "statement": "Lemma routing s out:\n Raw.routing V(Q.shared V(IM.apply_mutex V s out))=Raw.routing V(Q.shared V s)."
+    },
+    {
+      "line": 45,
+      "name": "tree_reference",
+      "sha256": "4657b9a60455db65fd1e45ec83fb96d782621534b348dc2e3c72b621c5009bc9",
+      "statement": "Lemma tree_reference s out:\n N.tree_ref(raw(IM.apply_mutex V s out))=N.tree_ref(raw s)."
+    },
+    {
+      "line": 48,
+      "name": "count_reference",
+      "sha256": "4641b4f1d1fd4cb90dc4f41e20d648352158a8720355fa2c13549a5be26957a0",
+      "statement": "Lemma count_reference s out:\n N.count_ref(raw(IM.apply_mutex V s out))=N.count_ref(raw s)."
+    },
+    {
+      "line": 51,
+      "name": "queue_control",
+      "sha256": "53d4acb5b19455aa07596b4b855e70987063f5587415fef5fa7696c867a34e71",
+      "statement": "Lemma queue_control s out:\n K.queue(N.control(raw(IM.apply_mutex V s out)))=K.queue(N.control(raw s))."
+    },
+    {
+      "line": 54,
+      "name": "active",
+      "sha256": "c13751ac855d3092704f6b168ab8eab4fb46157ba0bdbcc3d93b1819efb59524",
+      "statement": "Lemma active s out:\n K.active(N.control(raw(IM.apply_mutex V s out)))=K.active(N.control(raw s))."
+    },
+    {
+      "line": 57,
+      "name": "transaction",
+      "sha256": "d41a1f489995179b3954c4e465555815bee7cf2534beb384077ea7dc4b708714",
+      "statement": "Lemma transaction s out:\n Raw.transaction V(Q.shared V(IM.apply_mutex V s out))=Raw.transaction V(Q.shared V s)."
+    },
+    {
+      "line": 60,
+      "name": "mutex_after",
+      "sha256": "028620bd4f0f898637aca173ad66d95ee08a06ca55eb72cb9390102f126b6ba0",
+      "statement": "Lemma mutex_after s out:mutex(IM.apply_mutex V s out)=out."
+    },
+    {
+      "line": 62,
+      "name": "tree_only",
+      "sha256": "04b92466291b0b3cd39fb301b4b9d0b9bd4b7a2be1ac0b23dfe31788922011ac",
+      "statement": "Theorem tree_only s out:TO.Only(raw s)->TO.Only(raw(IM.apply_mutex V s out))."
+    },
+    {
+      "line": 65,
+      "name": "references",
+      "sha256": "d65669062aafd619d0b0b3e549e7c3acb77cfb14f1874a40dd64943abf1890cc",
+      "statement": "Lemma references s out observer:\n RB.Phases V observer(Caller.shared V(Q.caller V observer s))(A.sync V(Q.shared V s)out)."
+    },
+    {
+      "line": 72,
+      "name": "rebase_preserved",
+      "sha256": "2778944ab198570c46dac90fa9984190825f2937a404b95b0b74e2f39d3a3afe",
+      "statement": "Lemma rebase_preserved hash base gate ds jobs s out:\n Raw.Valid V hash base gate ds jobs(A.sync V(Q.shared V s)out)->\n (forall observer,M.threads(mutex s)observer=M.Acquiring->M.threads out observer=M.Acquiring)->\n Q.Valid V hash base gate ds jobs s->Q.Quiet V s->\n Q.Valid V hash base gate ds jobs(IM.apply_mutex V s out) /\\ Q.Quiet V(IM.apply_mutex V s out)."
+    },
+    {
+      "line": 89,
+      "name": "wake_acquiring",
+      "sha256": "0a6ed750264c20fbbd2145c520f4de9b98212721ffb160472c913e79cbb00802",
+      "statement": "Theorem wake_acquiring s sleeper out observer:\n M.wake sleeper(mutex s)=Some out->M.threads(mutex s)observer=M.Acquiring->\n M.threads out observer=M.Acquiring."
+    },
+    {
+      "line": 94,
+      "name": "notify_all_acquiring",
+      "sha256": "e22057f1494cb6cce60be5f059116aec45cfc54c8d54e107dbef0ab2f9f657f9",
+      "statement": "Theorem notify_all_acquiring s observer:\n M.threads(mutex s)observer=M.Acquiring->\n M.threads(M.notify_all(mutex s))observer=M.Acquiring."
+    },
+    {
+      "line": 103,
+      "name": "wake_physical",
+      "sha256": "76437ac6dffa3259d9711227c16fd376c06372ed0c23c362680c858486a60493",
+      "statement": "Theorem wake_physical hash base gate ds jobs s sleeper out:\n M.wake sleeper(mutex s)=Some out->\n RX.Step V hash base gate ds jobs(Q.shared V s)(Q.shared V(IM.apply_mutex V s out))."
+    },
+    {
+      "line": 111,
+      "name": "notify_all_physical",
+      "sha256": "373f3dc6f78bf35d2113890c8fcf3f7d9687869f7e1053326c50d63214a264ff",
+      "statement": "Theorem notify_all_physical hash base gate ds jobs s:\n RX.Step V hash base gate ds jobs(Q.shared V s)\n  (Q.shared V(IM.apply_mutex V s(M.notify_all(mutex s))))."
+    },
+    {
+      "line": 118,
+      "name": "wake_preserved",
+      "sha256": "156712f8aed732f3e0a747236357da153c2dec711452d3753a631bc5bebef950",
+      "statement": "Theorem wake_preserved hash base gate ds jobs s sleeper out:\n Q.Valid V hash base gate ds jobs s->Q.Quiet V s->M.wake sleeper(mutex s)=Some out->\n Q.Valid V hash base gate ds jobs(IM.apply_mutex V s out) /\\ Q.Quiet V(IM.apply_mutex V s out)."
+    },
+    {
+      "line": 130,
+      "name": "notify_all_preserved",
+      "sha256": "fd7160899f733ef91887f0790d91e1c6603826c3a25ef70a25f6ea3883cd4277",
+      "statement": "Theorem notify_all_preserved hash base gate ds jobs s:\n Q.Valid V hash base gate ds jobs s->Q.Quiet V s->\n Q.Valid V hash base gate ds jobs(IM.apply_mutex V s(M.notify_all(mutex s))) /\\\n Q.Quiet V(IM.apply_mutex V s(M.notify_all(mutex s)))."
+    },
+    {
+      "line": 143,
+      "name": "wake_finite",
+      "sha256": "a61934574b4cab1bb31af381b5308fdd73ab3da2276b2efe60edbf03d9241653",
+      "statement": "Theorem wake_finite s sleeper out:\n FM.Good(mutex s)->M.wake sleeper(mutex s)=Some out->FM.Good(mutex(IM.apply_mutex V s out))."
+    },
+    {
+      "line": 149,
+      "name": "notify_all_finite",
+      "sha256": "2021d7cc422edaa6cb58ba21f4af6a55acd10e75e6568c0c1b9d0be1d13da23c",
+      "statement": "Theorem notify_all_finite s:\n FM.Good(mutex s)->FM.Good(mutex(IM.apply_mutex V s(M.notify_all(mutex s))))."
+    },
+    {
+      "line": 155,
+      "name": "wake_core",
+      "sha256": "986444e07eb1dfa5564e88222b73f89f5aa8df99f2484012b1e3f2561c426df5",
+      "statement": "Theorem wake_core hash base gate ds jobs s sleeper out:\n Q.Valid V hash base gate ds jobs s->Q.Quiet V s->TO.Only(raw s)->FM.Good(mutex s)->\n M.wake sleeper(mutex s)=Some out->\n Q.Valid V hash base gate ds jobs(IM.apply_mutex V s out) /\\ Q.Quiet V(IM.apply_mutex V s out) /\\\n TO.Only(raw(IM.apply_mutex V s out)) /\\ FM.Good(mutex(IM.apply_mutex V s out))."
+    },
+    {
+      "line": 166,
+      "name": "notify_all_core",
+      "sha256": "2c7c5c15d6cb6fa4f3f0f5d201db2f2e07245b10895d5fd464591ade5d6e41d7",
+      "statement": "Theorem notify_all_core hash base gate ds jobs s:\n Q.Valid V hash base gate ds jobs s->Q.Quiet V s->TO.Only(raw s)->FM.Good(mutex s)->\n Q.Valid V hash base gate ds jobs(IM.apply_mutex V s(M.notify_all(mutex s))) /\\\n Q.Quiet V(IM.apply_mutex V s(M.notify_all(mutex s))) /\\\n TO.Only(raw(IM.apply_mutex V s(M.notify_all(mutex s)))) /\\\n FM.Good(mutex(IM.apply_mutex V s(M.notify_all(mutex s))))."
+    }
+  ]
+}

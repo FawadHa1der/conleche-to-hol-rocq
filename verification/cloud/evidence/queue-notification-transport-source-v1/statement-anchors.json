@@ -1,0 +1,134 @@
+[
+  {
+    "line": 36,
+    "name": "shared",
+    "sha256": "790248e35a5bb25743ffad829fca266564b8e066b05809b5c79a363709779476",
+    "statement": "Lemma shared s out:\n Q.shared V(IM.apply_mutex V s out)=A.sync V(Q.shared V s)out."
+  },
+  {
+    "line": 39,
+    "name": "locals",
+    "sha256": "6de0c4ee1d74445794568bd13e0307e53cac473e9f55bb485bf57927bc6ccf3f",
+    "statement": "Lemma locals s out observer:\n Q.actors V(IM.apply_mutex V s out)observer=Q.actors V s observer."
+  },
+  {
+    "line": 42,
+    "name": "routing",
+    "sha256": "0fc10c22f4e58e2ac06fac134072392ba6bb23e6f20bdc85585e76563861e1c4",
+    "statement": "Lemma routing s out:\n Raw.routing V(Q.shared V(IM.apply_mutex V s out))=Raw.routing V(Q.shared V s)."
+  },
+  {
+    "line": 45,
+    "name": "tree_reference",
+    "sha256": "4657b9a60455db65fd1e45ec83fb96d782621534b348dc2e3c72b621c5009bc9",
+    "statement": "Lemma tree_reference s out:\n N.tree_ref(raw(IM.apply_mutex V s out))=N.tree_ref(raw s)."
+  },
+  {
+    "line": 48,
+    "name": "count_reference",
+    "sha256": "4641b4f1d1fd4cb90dc4f41e20d648352158a8720355fa2c13549a5be26957a0",
+    "statement": "Lemma count_reference s out:\n N.count_ref(raw(IM.apply_mutex V s out))=N.count_ref(raw s)."
+  },
+  {
+    "line": 51,
+    "name": "queue_control",
+    "sha256": "53d4acb5b19455aa07596b4b855e70987063f5587415fef5fa7696c867a34e71",
+    "statement": "Lemma queue_control s out:\n K.queue(N.control(raw(IM.apply_mutex V s out)))=K.queue(N.control(raw s))."
+  },
+  {
+    "line": 54,
+    "name": "active",
+    "sha256": "c13751ac855d3092704f6b168ab8eab4fb46157ba0bdbcc3d93b1819efb59524",
+    "statement": "Lemma active s out:\n K.active(N.control(raw(IM.apply_mutex V s out)))=K.active(N.control(raw s))."
+  },
+  {
+    "line": 57,
+    "name": "transaction",
+    "sha256": "d41a1f489995179b3954c4e465555815bee7cf2534beb384077ea7dc4b708714",
+    "statement": "Lemma transaction s out:\n Raw.transaction V(Q.shared V(IM.apply_mutex V s out))=Raw.transaction V(Q.shared V s)."
+  },
+  {
+    "line": 60,
+    "name": "mutex_after",
+    "sha256": "028620bd4f0f898637aca173ad66d95ee08a06ca55eb72cb9390102f126b6ba0",
+    "statement": "Lemma mutex_after s out:mutex(IM.apply_mutex V s out)=out."
+  },
+  {
+    "line": 62,
+    "name": "tree_only",
+    "sha256": "04b92466291b0b3cd39fb301b4b9d0b9bd4b7a2be1ac0b23dfe31788922011ac",
+    "statement": "Theorem tree_only s out:TO.Only(raw s)->TO.Only(raw(IM.apply_mutex V s out))."
+  },
+  {
+    "line": 65,
+    "name": "references",
+    "sha256": "d65669062aafd619d0b0b3e549e7c3acb77cfb14f1874a40dd64943abf1890cc",
+    "statement": "Lemma references s out observer:\n RB.Phases V observer(Caller.shared V(Q.caller V observer s))(A.sync V(Q.shared V s)out)."
+  },
+  {
+    "line": 72,
+    "name": "rebase_preserved",
+    "sha256": "2778944ab198570c46dac90fa9984190825f2937a404b95b0b74e2f39d3a3afe",
+    "statement": "Lemma rebase_preserved hash base gate ds jobs s out:\n Raw.Valid V hash base gate ds jobs(A.sync V(Q.shared V s)out)->\n (forall observer,M.threads(mutex s)observer=M.Acquiring->M.threads out observer=M.Acquiring)->\n Q.Valid V hash base gate ds jobs s->Q.Quiet V s->\n Q.Valid V hash base gate ds jobs(IM.apply_mutex V s out) /\\ Q.Quiet V(IM.apply_mutex V s out)."
+  },
+  {
+    "line": 89,
+    "name": "wake_acquiring",
+    "sha256": "0a6ed750264c20fbbd2145c520f4de9b98212721ffb160472c913e79cbb00802",
+    "statement": "Theorem wake_acquiring s sleeper out observer:\n M.wake sleeper(mutex s)=Some out->M.threads(mutex s)observer=M.Acquiring->\n M.threads out observer=M.Acquiring."
+  },
+  {
+    "line": 94,
+    "name": "notify_all_acquiring",
+    "sha256": "e22057f1494cb6cce60be5f059116aec45cfc54c8d54e107dbef0ab2f9f657f9",
+    "statement": "Theorem notify_all_acquiring s observer:\n M.threads(mutex s)observer=M.Acquiring->\n M.threads(M.notify_all(mutex s))observer=M.Acquiring."
+  },
+  {
+    "line": 103,
+    "name": "wake_physical",
+    "sha256": "76437ac6dffa3259d9711227c16fd376c06372ed0c23c362680c858486a60493",
+    "statement": "Theorem wake_physical hash base gate ds jobs s sleeper out:\n M.wake sleeper(mutex s)=Some out->\n RX.Step V hash base gate ds jobs(Q.shared V s)(Q.shared V(IM.apply_mutex V s out))."
+  },
+  {
+    "line": 111,
+    "name": "notify_all_physical",
+    "sha256": "373f3dc6f78bf35d2113890c8fcf3f7d9687869f7e1053326c50d63214a264ff",
+    "statement": "Theorem notify_all_physical hash base gate ds jobs s:\n RX.Step V hash base gate ds jobs(Q.shared V s)\n  (Q.shared V(IM.apply_mutex V s(M.notify_all(mutex s))))."
+  },
+  {
+    "line": 118,
+    "name": "wake_preserved",
+    "sha256": "156712f8aed732f3e0a747236357da153c2dec711452d3753a631bc5bebef950",
+    "statement": "Theorem wake_preserved hash base gate ds jobs s sleeper out:\n Q.Valid V hash base gate ds jobs s->Q.Quiet V s->M.wake sleeper(mutex s)=Some out->\n Q.Valid V hash base gate ds jobs(IM.apply_mutex V s out) /\\ Q.Quiet V(IM.apply_mutex V s out)."
+  },
+  {
+    "line": 130,
+    "name": "notify_all_preserved",
+    "sha256": "fd7160899f733ef91887f0790d91e1c6603826c3a25ef70a25f6ea3883cd4277",
+    "statement": "Theorem notify_all_preserved hash base gate ds jobs s:\n Q.Valid V hash base gate ds jobs s->Q.Quiet V s->\n Q.Valid V hash base gate ds jobs(IM.apply_mutex V s(M.notify_all(mutex s))) /\\\n Q.Quiet V(IM.apply_mutex V s(M.notify_all(mutex s)))."
+  },
+  {
+    "line": 143,
+    "name": "wake_finite",
+    "sha256": "a61934574b4cab1bb31af381b5308fdd73ab3da2276b2efe60edbf03d9241653",
+    "statement": "Theorem wake_finite s sleeper out:\n FM.Good(mutex s)->M.wake sleeper(mutex s)=Some out->FM.Good(mutex(IM.apply_mutex V s out))."
+  },
+  {
+    "line": 149,
+    "name": "notify_all_finite",
+    "sha256": "2021d7cc422edaa6cb58ba21f4af6a55acd10e75e6568c0c1b9d0be1d13da23c",
+    "statement": "Theorem notify_all_finite s:\n FM.Good(mutex s)->FM.Good(mutex(IM.apply_mutex V s(M.notify_all(mutex s))))."
+  },
+  {
+    "line": 155,
+    "name": "wake_core",
+    "sha256": "986444e07eb1dfa5564e88222b73f89f5aa8df99f2484012b1e3f2561c426df5",
+    "statement": "Theorem wake_core hash base gate ds jobs s sleeper out:\n Q.Valid V hash base gate ds jobs s->Q.Quiet V s->TO.Only(raw s)->FM.Good(mutex s)->\n M.wake sleeper(mutex s)=Some out->\n Q.Valid V hash base gate ds jobs(IM.apply_mutex V s out) /\\ Q.Quiet V(IM.apply_mutex V s out) /\\\n TO.Only(raw(IM.apply_mutex V s out)) /\\ FM.Good(mutex(IM.apply_mutex V s out))."
+  },
+  {
+    "line": 166,
+    "name": "notify_all_core",
+    "sha256": "2c7c5c15d6cb6fa4f3f0f5d201db2f2e07245b10895d5fd464591ade5d6e41d7",
+    "statement": "Theorem notify_all_core hash base gate ds jobs s:\n Q.Valid V hash base gate ds jobs s->Q.Quiet V s->TO.Only(raw s)->FM.Good(mutex s)->\n Q.Valid V hash base gate ds jobs(IM.apply_mutex V s(M.notify_all(mutex s))) /\\\n Q.Quiet V(IM.apply_mutex V s(M.notify_all(mutex s))) /\\\n TO.Only(raw(IM.apply_mutex V s(M.notify_all(mutex s)))) /\\\n FM.Good(mutex(IM.apply_mutex V s(M.notify_all(mutex s))))."
+  }
+]

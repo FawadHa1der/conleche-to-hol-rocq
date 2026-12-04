@@ -1,0 +1,50 @@
+[
+  {
+    "line": 95,
+    "name": "sleeping_iff",
+    "sha256": "3bfbb3db35ffe77b2cc8436fda6c6f88d8712f85eb11315f085f366e6c19d048",
+    "statement": "Theorem sleeping_iff hash base gate ds jobs s actor:G.Invariant hash base gate ds jobs s->\n (M.threads(R.mutex s)actor=M.Sleeping<->exists birth timing low high,\n  R.tasks s actor=Some(R.task birth(R.Idle timing low high R.Sleeping)))."
+  },
+  {
+    "line": 130,
+    "name": "wake_one_tasks",
+    "sha256": "cf32d91c8ede662f0fc4abb1211737fa442e684fe3347d130d7e6fe595b7b514",
+    "statement": "Theorem wake_one_tasks hash base gate ds jobs s sleeper mutex:\n G.Invariant hash base gate ds jobs s->M.wake sleeper(R.mutex s)=Some mutex->\n exists birth timing low high,\n R.tasks s sleeper=Some(R.task birth(R.Idle timing low high R.Sleeping)) /\\\n R.tasks(wake_one_state s sleeper mutex)sleeper=Some(R.task birth(R.Idle timing low high R.Reacquiring)) /\\\n M.owner(R.mutex(wake_one_state s sleeper mutex))=M.owner(R.mutex s) /\\\n M.threads(R.mutex(wake_one_state s sleeper mutex))sleeper=M.Reacquiring /\\\n forall observer,observer<>sleeper->R.tasks(wake_one_state s sleeper mutex)observer=R.tasks s observer."
+  },
+  {
+    "line": 160,
+    "name": "wake_all_tasks",
+    "sha256": "ce9ea96cbf2730fda6d2f058c7746cf53bc93878904bde46d580f365b50417d2",
+    "statement": "Theorem wake_all_tasks hash base gate ds jobs s:G.Invariant hash base gate ds jobs s->\n (forall actor birth timing low high,\n  R.tasks s actor=Some(R.task birth(R.Idle timing low high R.Sleeping))->\n  R.tasks(wake_all_state s)actor=Some(R.task birth(R.Idle timing low high R.Reacquiring))) /\\\n (forall actor,M.threads(R.mutex s)actor<>M.Sleeping->R.tasks(wake_all_state s)actor=R.tasks s actor) /\\\n (forall actor,M.threads(R.mutex(wake_all_state s))actor<>M.Sleeping) /\\\n (forall actor birth timing low high,R.tasks(wake_all_state s)actor<>Some(R.task birth(R.Idle timing low high R.Sleeping))) /\\\n M.owner(R.mutex(wake_all_state s))=M.owner(R.mutex s)."
+  },
+  {
+    "line": 217,
+    "name": "wake_one_invariant",
+    "sha256": "b783b02c704cca3de76e4b8df0978c92859faf168616a577be5a9cee41c398b4",
+    "statement": "Theorem wake_one_invariant hash base gate ds jobs s sleeper mutex:\n G.Invariant hash base gate ds jobs s->M.wake sleeper(R.mutex s)=Some mutex->\n G.Invariant hash base gate ds jobs(wake_one_state s sleeper mutex)."
+  },
+  {
+    "line": 235,
+    "name": "wake_all_invariant",
+    "sha256": "948aec48dee6690e9c3d332ce95bbf8377c807063245fabd15dbf54d0567ea70",
+    "statement": "Theorem wake_all_invariant hash base gate ds jobs s:\n G.Invariant hash base gate ds jobs s->G.Invariant hash base gate ds jobs(wake_all_state s)."
+  },
+  {
+    "line": 193,
+    "name": "notification_frames",
+    "sha256": "6987fec56c2796f26ebfe4f9ed239b1e2715e3c7e9dbc33571ecdffb5c2b1403",
+    "statement": "Theorem notification_frames s table mutex:Frames s(transport s table mutex)."
+  },
+  {
+    "line": 262,
+    "name": "stop_fit_transport",
+    "sha256": "49f52cdac3e2fe60014436e70dcf7bae9b62cff9afd0a90601d814287518e915",
+    "statement": "Theorem stop_fit_transport s:S.Invariant s->\n (forall sleeper mutex,S.Invariant(wake_one_state s sleeper mutex)) /\\ S.Invariant(wake_all_state s)."
+  },
+  {
+    "line": 276,
+    "name": "finite_notification_choice",
+    "sha256": "1c1e99462445e348d86f70022412c93893873fc10dc8708051097e51de01d96a",
+    "statement": "Theorem finite_notification_choice hash base gate ds jobs s:G.Invariant hash base gate ds jobs s->\n (exists sleeper mutex birth timing low high,\n  M.wake sleeper(R.mutex s)=Some mutex /\\\n  R.tasks s sleeper=Some(R.task birth(R.Idle timing low high R.Sleeping)) /\\\n  R.tasks(wake_one_state s sleeper mutex)sleeper=Some(R.task birth(R.Idle timing low high R.Reacquiring)) /\\\n  G.Invariant hash base gate ds jobs(wake_one_state s sleeper mutex)) \\/\n ((forall actor,M.threads(R.mutex s)actor<>M.Sleeping) /\\\n  (forall actor,R.tasks(wake_all_state s)actor=R.tasks s actor /\\\n    M.threads(R.mutex(wake_all_state s))actor=M.threads(R.mutex s)actor))."
+  }
+]
