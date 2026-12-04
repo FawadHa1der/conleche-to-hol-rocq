@@ -1,0 +1,239 @@
+{
+  "schema": "rocq_main_origin_certificate_independent_source_review_v5",
+  "recorded_utc": "2026-12-04T04:47:45.544409+00:00",
+  "reviewer": "/root/obligation_audit/store_reflag",
+  "status": "source_and_isolated_fake_fixture_review_pass_pending_root_authorization",
+  "candidate": {
+    "path": "verification/cloud/rocq_main_origin_certificate_v5.py",
+    "sha256": "f8ecf4fd3143d4e01d5b7872d38a07e70929aadcff08cc906e8fe2f778ae7304"
+  },
+  "contract": {
+    "path": "verification/cloud/ROCQ_MAIN_ORIGIN_CERTIFICATE_CONTRACT_V5.md",
+    "sha256": "4edd57fa9ef7f6c14a4bfb768922ce03fa0dfb6fcb88d47f9de21fb86c47433c"
+  },
+  "source_freeze": {
+    "path": "verification/cloud/evidence/main-origin-certificate-source-v5/source-freeze.json",
+    "sha256": "8fdf6f7674aed08b5da925550b3e3926886c8fa3ad6fae82cc5a05dbffeda152"
+  },
+  "independent_script": {
+    "path": "verification/cloud/evidence/main-origin-certificate-independent-v5/review.py",
+    "sha256": "9b31b8becfc52d75d7f4bd23b8f180e6f0b9494e59113ef9ec96d9cd0cfce706"
+  },
+  "independent_results": {
+    "path": "verification/cloud/evidence/main-origin-certificate-independent-v5/results.json",
+    "sha256": "ebd18b0b8080bed93f3509c797211416944ca32d7b1767cf3b67c72bf6e0a9b0"
+  },
+  "independent_log": {
+    "path": "verification/cloud/evidence/main-origin-certificate-independent-v5/tests.log",
+    "sha256": "d49238628cc5f13e09309088f3783d22b4ae3527717efdee87e53dba751c7b04"
+  },
+  "independent_tests": {
+    "total": 18,
+    "inherited_lineage_roundtrip_anchor_version_cases": 6,
+    "topology_version_cases": 5,
+    "independent_exact_old_terminal_counterexamples": 6,
+    "additional_metadata_membership_alias_deletion_case": 1,
+    "failures": 0,
+    "errors": 0,
+    "elapsed_seconds": 108.5538036709986
+  },
+  "independent_exact_attack_outcomes": [
+    {
+      "point": "gather",
+      "kind": "alias",
+      "hook_code_calls": 2,
+      "rejected": true,
+      "reason": "unsupported nested toolchain directory alias: /tmp/independent-issuer-v5-hsnb51tq/prefix/lib/late-directory-alias",
+      "incomplete_destination_preserved": false
+    },
+    {
+      "point": "gather",
+      "kind": "file",
+      "hook_code_calls": 2,
+      "rejected": true,
+      "reason": "terminal toolchain file membership differs from anchored inventory",
+      "incomplete_destination_preserved": false
+    },
+    {
+      "point": "issuer",
+      "kind": "alias",
+      "hook_code_calls": 9,
+      "rejected": true,
+      "reason": "unsupported nested toolchain directory alias: /tmp/independent-issuer-v5-qo9cskwd/prefix/lib/late-directory-alias",
+      "incomplete_destination_preserved": true
+    },
+    {
+      "point": "issuer",
+      "kind": "file",
+      "hook_code_calls": 9,
+      "rejected": true,
+      "reason": "terminal toolchain file membership differs from anchored inventory",
+      "incomplete_destination_preserved": true
+    },
+    {
+      "point": "validator",
+      "kind": "alias",
+      "hook_code_calls": 4,
+      "rejected": true,
+      "reason": "unsupported nested toolchain directory alias: /tmp/independent-issuer-v5-7s963yk4/prefix/lib/late-directory-alias",
+      "incomplete_destination_preserved": false
+    },
+    {
+      "point": "validator",
+      "kind": "file",
+      "hook_code_calls": 4,
+      "rejected": true,
+      "reason": "terminal toolchain file membership differs from anchored inventory",
+      "incomplete_destination_preserved": false
+    }
+  ],
+  "author_tests": {
+    "record": {
+      "path": "verification/cloud/evidence/main-origin-certificate-source-v5/author-test-results.json",
+      "sha256": "a3a28c08f33c72aa50ba3a17f24f887857d3b22fadcd9e40bcad4715f263712a"
+    },
+    "total": 49,
+    "base_cases": 32,
+    "topology_terminal_cases": 17,
+    "both_exit_zero": true,
+    "logs_hashes_rechecked": true,
+    "author_results_not_claimed_as_independent_execution": true
+  },
+  "source_findings": [
+    "The full 465-line candidate, v4-to-v5 diff, old contract/rejection reports and both original six-attack scripts were read. Four function ASTs change; the other sixteen function ASTs are identical. The three issuer/request/verified schemas use v5 while the concrete future consumer remains separately named v3.",
+    "All seven pre-byte supported-prefix scans remain. Nested directory aliases are rejected without descending them; dangling/cyclic links and nonregular nodes/targets reject. Prefix, ancestor, bin/lib-root aliases and regular-file symlinks retain their supported semantics under original byte/path binding checks.",
+    "The metadata scanner now collects every regular-file or supported regular-file-symlink lexical relative path below bin/lib and compares exactly to the already anchored payload library_sha256 keys. It does not read bytes, replace the inventory baseline, or claim byte identity from membership.",
+    "verify_request, verify_certificate and issue each end their provenance work with the anchored type/membership scan immediately before their plain return. Original byte, code, path-binding, snapshot exclusivity, source/object/dependency, full recursive kernel and resource checks are unchanged.",
+    "The exact original gather final-code-guard(2), validator final-binding hook armed by code-guard(4), and issuer post-validator code-guard(9) were each tested with both a nested directory alias and an ordinary unlisted file. All six reject at the terminal scan; fake issuer incomplete destinations remain preserved.",
+    "Positive fake lineage gathering and complete issue/strict-validate round trips retain the originally validated certificate anchor. All-reused lineage still requires the full Main kernel. Immediate and older request/certificate formats and old consumer names remain rejected.",
+    "No change grants automatic proof acceptance or completion, chaining, resume, relocation, skipped final recursive kernel, or a consumer authorization. Explicit independently anchored bounded acceptance, terminal collection/group observation and concrete consumer review remain required."
+  ],
+  "limitations": [
+    "This is source/fake-fixture clearance, not actual Main acceptance, actual certificate issuance, or permission to execute a future consumer.",
+    "The checks are finite observations under immutable-input coordination, not an atomic filesystem snapshot. The terminal scan verifies types and exact membership, not repeated file bytes or prevention of mutation after an observed byte/path check. Existing byte/path anchors remain mandatory.",
+    "The future consumer_v3 must be separately implemented and reviewed, bind this exact issuer SHA and its own authorization, retain dependency/compiler/kernel raw records in one final complete Audit, run terminal supported-prefix membership verification, and require a new full recursive kernel. No future baseline is accepted by this receipt."
+  ],
+  "blocking_findings": [],
+  "consumer_v3_exists": false,
+  "candidate_or_frozen_helpers_modified": false,
+  "actual_main_evidence_or_prefix_accessed": false,
+  "actual_certificate_issued": false,
+  "actual_consumer_authorization_created": false,
+  "actual_future_baseline_prepared": false,
+  "compiler_or_kernel_executed": false,
+  "proof_lock_acquired": false,
+  "temporary_fake_fixtures_only": true,
+  "execution_authorization": false,
+  "proof_acceptance": false,
+  "full_port_complete": false,
+  "verified_source_and_evidence_inputs": {
+    "verification/cloud/evidence/main-origin-certificate-source-v5/source-freeze.json": {
+      "sha256": "8fdf6f7674aed08b5da925550b3e3926886c8fa3ad6fae82cc5a05dbffeda152",
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/main-origin-certificate-source-v5/source-freeze.json"
+    },
+    "verification/cloud/evidence/main-origin-certificate-independent-v5/results.json": {
+      "sha256": "ebd18b0b8080bed93f3509c797211416944ca32d7b1767cf3b67c72bf6e0a9b0",
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/main-origin-certificate-independent-v5/results.json"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/main-origin-certificate-source-v5/source-freeze.json": {
+      "sha256": "8fdf6f7674aed08b5da925550b3e3926886c8fa3ad6fae82cc5a05dbffeda152",
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/main-origin-certificate-source-v5/source-freeze.json"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/ROCQ_MAIN_ORIGIN_CERTIFICATE_CONTRACT_V5.md": {
+      "sha256": "4edd57fa9ef7f6c14a4bfb768922ce03fa0dfb6fcb88d47f9de21fb86c47433c",
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/ROCQ_MAIN_ORIGIN_CERTIFICATE_CONTRACT_V5.md"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/main-origin-certificate-source-v5/ROCQ_MAIN_ORIGIN_CERTIFICATE_CONTRACT_V5.md": {
+      "sha256": "4edd57fa9ef7f6c14a4bfb768922ce03fa0dfb6fcb88d47f9de21fb86c47433c",
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/main-origin-certificate-source-v5/ROCQ_MAIN_ORIGIN_CERTIFICATE_CONTRACT_V5.md"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/rocq_main_origin_certificate_v5.py": {
+      "sha256": "f8ecf4fd3143d4e01d5b7872d38a07e70929aadcff08cc906e8fe2f778ae7304",
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/rocq_main_origin_certificate_v5.py"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/main-origin-certificate-source-v5/rocq_main_origin_certificate_v5.py": {
+      "sha256": "f8ecf4fd3143d4e01d5b7872d38a07e70929aadcff08cc906e8fe2f778ae7304",
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/main-origin-certificate-source-v5/rocq_main_origin_certificate_v5.py"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/test_rocq_main_origin_certificate_v5.py": {
+      "sha256": "c1a0726bf786454ccc2319e98aaf61b617036cc51be2683c3b6aeba6b1a306fb",
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/test_rocq_main_origin_certificate_v5.py"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/main-origin-certificate-source-v5/test_rocq_main_origin_certificate_v5.py": {
+      "sha256": "c1a0726bf786454ccc2319e98aaf61b617036cc51be2683c3b6aeba6b1a306fb",
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/main-origin-certificate-source-v5/test_rocq_main_origin_certificate_v5.py"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/test_rocq_main_origin_certificate_v5_terminal.py": {
+      "sha256": "e30f92d4f1ad8a493b7516ee08cc22889dd73ab87c95feb29bc3bfbad31aa8a9",
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/test_rocq_main_origin_certificate_v5_terminal.py"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/main-origin-certificate-source-v5/test_rocq_main_origin_certificate_v5_terminal.py": {
+      "sha256": "e30f92d4f1ad8a493b7516ee08cc22889dd73ab87c95feb29bc3bfbad31aa8a9",
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/main-origin-certificate-source-v5/test_rocq_main_origin_certificate_v5_terminal.py"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/test_rocq_main_origin_certificate_v5_topology.py": {
+      "sha256": "2cd2ea8c726270cc5ad04e95d8ad19018f5ec0b64077060cbd423b0fd2197d28",
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/test_rocq_main_origin_certificate_v5_topology.py"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/main-origin-certificate-source-v5/test_rocq_main_origin_certificate_v5_topology.py": {
+      "sha256": "2cd2ea8c726270cc5ad04e95d8ad19018f5ec0b64077060cbd423b0fd2197d28",
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/main-origin-certificate-source-v5/test_rocq_main_origin_certificate_v5_topology.py"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/main-origin-certificate-source-v5/issuer-v4-to-v5.diff": {
+      "sha256": "d81d527f45cf9c758b4e5610a6b7f6ab5e460a59cb8800328c1d15320732b628",
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/main-origin-certificate-source-v5/issuer-v4-to-v5.diff"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/rocq-main-origin-certificate-independent-fileset-review-v4.json": {
+      "sha256": "11d73230cdc825a0ad3e4f4ec95e5dbca7df3e52b1712ee959825c18a9729b23",
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/rocq-main-origin-certificate-independent-fileset-review-v4.json"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/main-origin-certificate-source-v4/source-preparation.json": {
+      "sha256": "b1775f81e6669a2a0fcfbaf0f24f1938d08b9c4f1ac9571dbbbb4f806c468e4a",
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/main-origin-certificate-source-v4/source-preparation.json"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/rocq-main-origin-certificate-independent-source-review-v4.json": {
+      "sha256": "4f1c90f95b31c902c318339c26c41797b8eb50ef75ebf92aca7c5667ea740c30",
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/rocq-main-origin-certificate-independent-source-review-v4.json"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/rocq_main_origin_certificate_v4.py": {
+      "sha256": "fdd68a50d550ba4dd392fb0af28e6c005d388b61849c83553fa2f25960ae7de2",
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/rocq_main_origin_certificate_v4.py"
+    },
+    "verification/cloud/evidence/main-origin-certificate-independent-v5/review.py": {
+      "sha256": "9b31b8becfc52d75d7f4bd23b8f180e6f0b9494e59113ef9ec96d9cd0cfce706",
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/main-origin-certificate-independent-v5/review.py"
+    },
+    "verification/cloud/evidence/main-origin-certificate-independent-v5/tests.log": {
+      "sha256": "d49238628cc5f13e09309088f3783d22b4ae3527717efdee87e53dba751c7b04",
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/main-origin-certificate-independent-v5/tests.log"
+    },
+    "verification/cloud/evidence/main-origin-certificate-source-v5/author-test-results.json": {
+      "sha256": "a3a28c08f33c72aa50ba3a17f24f887857d3b22fadcd9e40bcad4715f263712a",
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/main-origin-certificate-source-v5/author-test-results.json"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/main-origin-certificate-source-v5/base-tests.log": {
+      "sha256": "0800ef8b3c625cb283612550434b41cc311f12a2e187f3ef0d294d517d1d2dfd",
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/main-origin-certificate-source-v5/base-tests.log"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/main-origin-certificate-source-v5/topology-terminal-tests.log": {
+      "sha256": "6707774eab93574c2358fad5e15bc0f904b07b0de6368ed88fb54f873e79f2b9",
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/main-origin-certificate-source-v5/topology-terminal-tests.log"
+    },
+    "verification/cloud/evidence/main-origin-certificate-independent-v4/terminal-topology-diagnostic.py": {
+      "sha256": "9e9f4a73faed217a4a9f797bb22686f510d95101aa8602cc7434a48fd9718f77",
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/main-origin-certificate-independent-v4/terminal-topology-diagnostic.py"
+    },
+    "verification/cloud/evidence/main-origin-certificate-independent-v4-file-set/regular-file-diagnostic.py": {
+      "sha256": "f0c898477d1d469186a4f2cb8ecaca424474e527fc4b6eae968014d6c37ce7f8",
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/main-origin-certificate-independent-v4-file-set/regular-file-diagnostic.py"
+    },
+    "verification/cloud/ROCQ_MAIN_ORIGIN_CERTIFICATE_CONTRACT_V4.md": {
+      "sha256": "4a5305211a1256fdfea63f81bb49f99351ea9dfef4e7d89f33984fc071b1922b",
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/ROCQ_MAIN_ORIGIN_CERTIFICATE_CONTRACT_V4.md"
+    },
+    "verification/cloud/review_rocq_main_extension.py": {
+      "sha256": "573652ed38905ccb81738244aac410e0e2ecffe7197f6281414ffb1d31becd44",
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/review_rocq_main_extension.py"
+    }
+  }
+}

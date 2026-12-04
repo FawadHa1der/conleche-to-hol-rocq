@@ -1,0 +1,439 @@
+{
+  "actual_audits_run": false,
+  "actual_copies_or_builds_run": false,
+  "actual_resources_approved": false,
+  "design": {
+    "bytes": 17208,
+    "path": "verification/cloud/NATIVE_HELPER_BUILD_TRANSITION_DESIGN_V1.md",
+    "sha256": "04b377a4de0dd463cb78c05220ef4606befac5494c5102105ab8d740a3619270"
+  },
+  "execution_authorization": false,
+  "full_port_complete": false,
+  "independent_review": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/native-helper-build-transition-independent-design-review-v1.json",
+    "sha256": "7e20d6a9c5c53d384ddb6b1aec91adee6d721c7a376196f352f1481a7e2ea921"
+  },
+  "next_scope": "Implement and independently review pure source-owned artifact/facet registry and before/after transition contract with isolated fixtures; no actual staging/build/audits or dispatcher implementation yet.",
+  "proof_acceptance": false,
+  "recorded_utc": "2026-12-04T04:54:00.931696+00:00",
+  "reviewer": "/root",
+  "root_review": [
+    "Read the complete final design and independent report; rehashed all 74 pinned small sources, 20 controls and source/snapshot references.",
+    "S0 becomes historical after S1; current predecessor inventories and retained historical evidence are distinct. Defaults and stage controls remain immutable.",
+    "Finite exact version/package/module/library/facet path registry, name mangling, backend and hash/trace semantics must be concrete before dispatch implementation. No suffix wildcard substitution.",
+    "Four separately guarded build/freshness transitions; explicit narrow metadata deltas; exact pre-reap child Z sentinel then observed cleanup. Finite process and filesystem checks do not imply exhaustive isolation or atomic snapshots."
+  ],
+  "root_tests_rerun": false,
+  "schema": "native_helper_build_transition_root_design_review_v1",
+  "source_plan": {
+    "path": "verification/cloud/native-helper-build-transition-source-plan-v1.json",
+    "sha256": "e793785913b20e63a24bfc11f158649bc6ffbbf7f59b9753d9a90b023bf635d6"
+  },
+  "status": "design_cleared_for_pure_exact_artifact_contract_implementation",
+  "verified_inputs": {
+    "/workspace/.proof-native/native-builds/v1/con-agua/.lake/packages/Kraken/lake-manifest.json": {
+      "resolved_path": "/workspace/.proof-native/native-builds/v1/con-agua/.lake/packages/Kraken/lake-manifest.json",
+      "sha256": "db51a3a80296f33075d6a48b94b66b6b66f632a085790a952edc7d79d6ca96f9"
+    },
+    "/workspace/.proof-native/native-builds/v1/con-agua/.lake/packages/Kraken/lakefile.toml": {
+      "resolved_path": "/workspace/.proof-native/native-builds/v1/con-agua/.lake/packages/Kraken/lakefile.toml",
+      "sha256": "f642079bdd4691ea98744860e12d6d2054bc816d150a7c09ecb2901a261789c3"
+    },
+    "/workspace/.proof-native/native-builds/v1/con-agua/.lake/packages/Kraken/lean-toolchain": {
+      "resolved_path": "/workspace/.proof-native/native-builds/v1/con-agua/.lake/packages/Kraken/lean-toolchain",
+      "sha256": "0816e18fa571a1477a94f003204969289f1903622cedc5b39dee12f4376f084a"
+    },
+    "/workspace/.proof-native/native-builds/v1/con-agua/ConAgua/AsmFile/CrossCheck.lean": {
+      "resolved_path": "/workspace/.proof-native/native-builds/v1/con-agua/ConAgua/AsmFile/CrossCheck.lean",
+      "sha256": "2fc4d9f10193e60ef0f9a5c0e81e08384860609b76c5f5ffc20e5d02be24de5c"
+    },
+    "/workspace/.proof-native/native-builds/v1/con-agua/ConAgua/Checker/Prog.lean": {
+      "resolved_path": "/workspace/.proof-native/native-builds/v1/con-agua/ConAgua/Checker/Prog.lean",
+      "sha256": "f0af3516f60c72052c0738b5e7c61898b2d80ebe058eacbe0bfd6c2fbbac3872"
+    },
+    "/workspace/.proof-native/native-builds/v1/con-agua/ConAgua/Checker/ProgI.lean": {
+      "resolved_path": "/workspace/.proof-native/native-builds/v1/con-agua/ConAgua/Checker/ProgI.lean",
+      "sha256": "3621e731ad3ed3b1462d3963e41e97b3d2d78e1dfd8d63ba030da30b9ac9873e"
+    },
+    "/workspace/.proof-native/native-builds/v1/con-agua/ConAgua/Checker/ProgTab.lean": {
+      "resolved_path": "/workspace/.proof-native/native-builds/v1/con-agua/ConAgua/Checker/ProgTab.lean",
+      "sha256": "0a9b084155e1ba4451007e11843807f5ba8ac3d1ea1fdff48b333c9bc5da370b"
+    },
+    "/workspace/.proof-native/native-builds/v1/con-agua/ConAgua/Compiler/Abi.lean": {
+      "resolved_path": "/workspace/.proof-native/native-builds/v1/con-agua/ConAgua/Compiler/Abi.lean",
+      "sha256": "47f0a58a7ac03bb19e4a19d692ac8f99aa9b15da2ec8900ee04e7ce033a5a482"
+    },
+    "/workspace/.proof-native/native-builds/v1/con-agua/ConAgua/Compiler/Run.lean": {
+      "resolved_path": "/workspace/.proof-native/native-builds/v1/con-agua/ConAgua/Compiler/Run.lean",
+      "sha256": "c4d35e936205a9ccc476e9457fc493f2e268c662b478763bd5cce2a8c7382ee4"
+    },
+    "/workspace/.proof-native/native-builds/v1/con-agua/ConAgua/E2E/Check.lean": {
+      "resolved_path": "/workspace/.proof-native/native-builds/v1/con-agua/ConAgua/E2E/Check.lean",
+      "sha256": "ac9a433fc42d98f2005e2233b3c3722a737d47eb9f19dfbc02424f167e028139"
+    },
+    "/workspace/.proof-native/native-builds/v1/con-agua/ConAgua/E2E/Diff.lean": {
+      "resolved_path": "/workspace/.proof-native/native-builds/v1/con-agua/ConAgua/E2E/Diff.lean",
+      "sha256": "04a8d36a498c03dad9ab2db648905f2eed5c8b62073feb554dd0e40366d2c21a"
+    },
+    "/workspace/.proof-native/native-builds/v1/con-agua/ConAgua/E2E/Main.lean": {
+      "resolved_path": "/workspace/.proof-native/native-builds/v1/con-agua/ConAgua/E2E/Main.lean",
+      "sha256": "4bc0807e1152454c6b61ae14ec40748c927d59057c579a579380cfb28c96ab27"
+    },
+    "/workspace/.proof-native/native-builds/v1/con-agua/ConAgua/E2E/Ref.lean": {
+      "resolved_path": "/workspace/.proof-native/native-builds/v1/con-agua/ConAgua/E2E/Ref.lean",
+      "sha256": "c33abaf3c2fd7657bfaa518c37a65cb736407dfaeeb2a394b332d71cb0a6ad9f"
+    },
+    "/workspace/.proof-native/native-builds/v1/con-agua/ConAgua/Rom/Gen.lean": {
+      "resolved_path": "/workspace/.proof-native/native-builds/v1/con-agua/ConAgua/Rom/Gen.lean",
+      "sha256": "eea4b81608c05d84823922293f587fc8849c8e5a1463eefd96e06bb429e95ae5"
+    },
+    "/workspace/.proof-native/native-builds/v1/con-agua/lake-manifest.json": {
+      "resolved_path": "/workspace/.proof-native/native-builds/v1/con-agua/lake-manifest.json",
+      "sha256": "d03137e78b5a2c82e19e8488fbcc100398da6c2e48ceab7d76a92d83e405fe44"
+    },
+    "/workspace/.proof-native/native-builds/v1/con-agua/lakefile.toml": {
+      "resolved_path": "/workspace/.proof-native/native-builds/v1/con-agua/lakefile.toml",
+      "sha256": "45d4f09ea76766fc3907be4930b5f20e441bfb0c9a346d305b55891e7d96fdd2"
+    },
+    "/workspace/.proof-native/native-builds/v1/con-agua/lean-toolchain": {
+      "resolved_path": "/workspace/.proof-native/native-builds/v1/con-agua/lean-toolchain",
+      "sha256": "0816e18fa571a1477a94f003204969289f1903622cedc5b39dee12f4376f084a"
+    },
+    "/workspace/.proof-native/native-builds/v1/con-agua/scripts/lake": {
+      "resolved_path": "/workspace/.proof-native/native-builds/v1/con-agua/scripts/lake",
+      "sha256": "3feee0e9c44e4867bd10c64ec872b7ebea6c38f26157a10fcbcd0c988529fff9"
+    },
+    "/workspace/.proof-native/native-builds/v1/con-agua/scripts/lean_warnings.py": {
+      "resolved_path": "/workspace/.proof-native/native-builds/v1/con-agua/scripts/lean_warnings.py",
+      "sha256": "617ab998c34274c6f6b381a5fa8902f041dadc853a2d8691530d8491be5c1dc7"
+    },
+    "/workspace/.proof-native/native-builds/v1/con-agua/vendor/con-ron/ConRon/Dump/Pins.lean": {
+      "resolved_path": "/workspace/.proof-native/native-builds/v1/con-agua/vendor/con-ron/ConRon/Dump/Pins.lean",
+      "sha256": "141d0b4c2ee8eb19c283936e0f01106f5ff99d470f49e614239b848e8e4ec040"
+    },
+    "/workspace/.proof-native/native-builds/v1/con-leche/lake-manifest.json": {
+      "resolved_path": "/workspace/.proof-native/native-builds/v1/con-leche/lake-manifest.json",
+      "sha256": "36e38308ab8d5fd21e88911976fbd9b7b6ba6d841e91bdf71e4189a0e1772a3e"
+    },
+    "/workspace/.proof-native/native-builds/v1/con-leche/lakefile.toml": {
+      "resolved_path": "/workspace/.proof-native/native-builds/v1/con-leche/lakefile.toml",
+      "sha256": "bdafd35d76fc15e61e06dbdfd6776f120f5389ccd6c33d6ef72288c19a126d40"
+    },
+    "/workspace/.proof-native/native-builds/v1/con-leche/lean-toolchain": {
+      "resolved_path": "/workspace/.proof-native/native-builds/v1/con-leche/lean-toolchain",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "/workspace/.proof-native/native-builds/v1/con-leche/tests/ConLecheTests.lean": {
+      "resolved_path": "/workspace/.proof-native/native-builds/v1/con-leche/tests/ConLecheTests.lean",
+      "sha256": "1ecc6fe1e4398b0cd7b4cf7ec861bfd7191b28e2178b4f1b033cdd7a6e55314d"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Build/Actions.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Build/Actions.lean",
+      "sha256": "9c7d7101f89eb1d0618d8a76b86c30d628932ed2d2088db29792fdf88fb1e870"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Build/Common.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Build/Common.lean",
+      "sha256": "ac4245ce6f64078d0204503c0340d27572e331c2a3df452b29432b463fe2fccd"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Build/Context.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Build/Context.lean",
+      "sha256": "2aa6b7bbd3ddc9ffb5b852ebff0233adaf8483c99a9b97c22571634e32d65c97"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Build/Executable.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Build/Executable.lean",
+      "sha256": "f6765e4f9525870627c1fed22f64fab6dd6a821026e70dae3537c43a56e57307"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Build/InputFile.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Build/InputFile.lean",
+      "sha256": "f1cb189f7b810589be539bdb4abec5a8ed7179ba08d122764fc6e41dcbf89779"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Build/Library.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Build/Library.lean",
+      "sha256": "2bde5b64d8be502719d1e37d765ec20ea15467e64324e04f7b4c92643725cf69"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Build/Module.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Build/Module.lean",
+      "sha256": "c67fff2c7bd95671b49ea64482c4f843f55fefdc4c038858f22a269f0b070b69"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Build/Run.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Build/Run.lean",
+      "sha256": "5fa858b9ced499937ef703e32db31fad00118ca4982bf8ad0e250c435ce5e08c"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Build/Trace.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Build/Trace.lean",
+      "sha256": "1e8c5fc3965fa87a215ff707b536b40372eb3edbb7807a68e6fddaa86af1f738"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/CLI/Actions.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/CLI/Actions.lean",
+      "sha256": "6bf40d09e59f84f1a213065e8e65794ed4735001e2d07d1656e8096914b2269b"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Config/Defaults.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Config/Defaults.lean",
+      "sha256": "ea447fdf16e6814982293323caae5f7018b55ce649bf94a6c521b8ea77343b82"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Config/Env.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Config/Env.lean",
+      "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Config/LeanConfig.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Config/LeanConfig.lean",
+      "sha256": "757480071e2e62ae4da9460cb05bfd4ebc59dee29b97a8ca8048e2b898a05302"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Config/LeanExe.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Config/LeanExe.lean",
+      "sha256": "f5259e1e080c1e1ed62f7526e736091a22dd94eb68c82b9c62759e7f65c4842f"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Config/LeanLib.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Config/LeanLib.lean",
+      "sha256": "a798e814329123ae224dd6875319fcc5d33380366607e543ebe8156d5a1664a3"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Config/Module.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Config/Module.lean",
+      "sha256": "87c14d8552b5115d2c1e0f22436ae6f7b5d03b8ccec125d2991327dc55535455"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Config/Monad.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Config/Monad.lean",
+      "sha256": "8e879d44bd8b5e894212a2b994e51a53d9db7997a6b44fe7509bfeb1441b1d78"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Config/Package.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Config/Package.lean",
+      "sha256": "b169692835dd0ca683c99452c919d173c7726c9a91f32b20c7d021a1a0b7e6a9"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Load/Config.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Load/Config.lean",
+      "sha256": "7292223420baa665c49a71a022191bddf8507243e310161d10b52a83f3238e4b"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Load/Lean/Elab.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Load/Lean/Elab.lean",
+      "sha256": "5b3d30d5a9001514e7ff3d8c95a71bd0b29a79777e12c441e79563af0acb1674"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Load/Materialize.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Load/Materialize.lean",
+      "sha256": "d5383864d2f105e37d230964ffa54d462c6434dc1feb0d9b8e73ff2fb87fd17b"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Load/Package.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Load/Package.lean",
+      "sha256": "a4547c5fbe45bb7c38762dd8036f1897576599930d541b4121f4cb45808f63dd"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Load/Toml.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Load/Toml.lean",
+      "sha256": "55591d25e5c281fc34c63fbc8938c58ee64cbcea83a36e35e61fd5e14a1fe21e"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Load/Workspace.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Load/Workspace.lean",
+      "sha256": "dd23a173478243833d443dae8ffd28695f9a9b0ca00dd03ee88d039d1f6dd129"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Util/Git.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.35.0-linux/src/lean/lake/Lake/Util/Git.lean",
+      "sha256": "d1e31870d66649534c3fa53d5c9e8516f8d8e07a11e06a134ff24703bdd6d466"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Build/Actions.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Build/Actions.lean",
+      "sha256": "8a58ef487257e2f709567a544867ee16503a95b41e560f865a5d373897f24b98"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Build/Common.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Build/Common.lean",
+      "sha256": "653f29fa0b07ef75ee9f097f76d7183d2f508dfca1343c40cb648df7b11896e6"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Build/Context.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Build/Context.lean",
+      "sha256": "2aa6b7bbd3ddc9ffb5b852ebff0233adaf8483c99a9b97c22571634e32d65c97"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Build/Executable.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Build/Executable.lean",
+      "sha256": "f6765e4f9525870627c1fed22f64fab6dd6a821026e70dae3537c43a56e57307"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Build/InputFile.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Build/InputFile.lean",
+      "sha256": "f1cb189f7b810589be539bdb4abec5a8ed7179ba08d122764fc6e41dcbf89779"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Build/Library.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Build/Library.lean",
+      "sha256": "d7c818932b72763ba0defa045dddc1b4f18943e0410673601441fba9091625fe"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Build/Module.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Build/Module.lean",
+      "sha256": "5bdf258922fb5b630e7342f0b67add3093219a8ab7b42f1b52d971a0ecfa25fc"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Build/Run.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Build/Run.lean",
+      "sha256": "5fa858b9ced499937ef703e32db31fad00118ca4982bf8ad0e250c435ce5e08c"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Build/Trace.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Build/Trace.lean",
+      "sha256": "1e8c5fc3965fa87a215ff707b536b40372eb3edbb7807a68e6fddaa86af1f738"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/CLI/Actions.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/CLI/Actions.lean",
+      "sha256": "6bf40d09e59f84f1a213065e8e65794ed4735001e2d07d1656e8096914b2269b"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Config/Defaults.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Config/Defaults.lean",
+      "sha256": "ea447fdf16e6814982293323caae5f7018b55ce649bf94a6c521b8ea77343b82"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Config/Env.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Config/Env.lean",
+      "sha256": "bc976a2f9ae4806676adb3a29c83828161767f5eeae496f8ebbc0af5c6304739"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Config/LeanConfig.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Config/LeanConfig.lean",
+      "sha256": "757480071e2e62ae4da9460cb05bfd4ebc59dee29b97a8ca8048e2b898a05302"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Config/LeanExe.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Config/LeanExe.lean",
+      "sha256": "f5259e1e080c1e1ed62f7526e736091a22dd94eb68c82b9c62759e7f65c4842f"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Config/LeanLib.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Config/LeanLib.lean",
+      "sha256": "a798e814329123ae224dd6875319fcc5d33380366607e543ebe8156d5a1664a3"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Config/Module.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Config/Module.lean",
+      "sha256": "4a58af8e364691776de2b54317565d8c2339bfbb36a248ac6588c0b1ea875422"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Config/Monad.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Config/Monad.lean",
+      "sha256": "8e879d44bd8b5e894212a2b994e51a53d9db7997a6b44fe7509bfeb1441b1d78"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Config/Package.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Config/Package.lean",
+      "sha256": "b169692835dd0ca683c99452c919d173c7726c9a91f32b20c7d021a1a0b7e6a9"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Load/Config.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Load/Config.lean",
+      "sha256": "7292223420baa665c49a71a022191bddf8507243e310161d10b52a83f3238e4b"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Load/Lean/Elab.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Load/Lean/Elab.lean",
+      "sha256": "b8761c25c5b425d678e327e92f61e7665062a7367ca12476d2278d85990e3508"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Load/Materialize.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Load/Materialize.lean",
+      "sha256": "d5383864d2f105e37d230964ffa54d462c6434dc1feb0d9b8e73ff2fb87fd17b"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Load/Package.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Load/Package.lean",
+      "sha256": "a4547c5fbe45bb7c38762dd8036f1897576599930d541b4121f4cb45808f63dd"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Load/Toml.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Load/Toml.lean",
+      "sha256": "55591d25e5c281fc34c63fbc8938c58ee64cbcea83a36e35e61fd5e14a1fe21e"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Load/Workspace.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Load/Workspace.lean",
+      "sha256": "dd23a173478243833d443dae8ffd28695f9a9b0ca00dd03ee88d039d1f6dd129"
+    },
+    "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Util/Git.lean": {
+      "resolved_path": "/workspace/.proof-native/native-tools/lean/lean-4.37.0-nightly-2026-10-20-linux/src/lean/lake/Lake/Util/Git.lean",
+      "sha256": "d1e31870d66649534c3fa53d5c9e8516f8d8e07a11e06a134ff24703bdd6d466"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/NATIVE_HELPER_BUILD_TRANSITION_DESIGN_V1.md": {
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/NATIVE_HELPER_BUILD_TRANSITION_DESIGN_V1.md",
+      "sha256": "04b377a4de0dd463cb78c05220ef4606befac5494c5102105ab8d740a3619270"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/NATIVE_HELPER_ISOLATION_PLAN_V1.md": {
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/NATIVE_HELPER_ISOLATION_PLAN_V1.md",
+      "sha256": "8678f3371ae407f6204feed25593f22737cbd58cbbaaf947103643a172cd8d02"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/build_native_lean_core.py": {
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/build_native_lean_core.py",
+      "sha256": "f858d008d70dd93310332ecf31040f1ac9b18c3e8d22e1cbef8e898c65c4af88"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-helper-build-transition-design-v1/NATIVE_HELPER_BUILD_TRANSITION_DESIGN_V1.md": {
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-helper-build-transition-design-v1/NATIVE_HELPER_BUILD_TRANSITION_DESIGN_V1.md",
+      "sha256": "04b377a4de0dd463cb78c05220ef4606befac5494c5102105ab8d740a3619270"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-helper-build-transition-design-v1/manifest.json": {
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-helper-build-transition-design-v1/manifest.json",
+      "sha256": "e0e2e87b159cac786669a61002c780169606dc45f2986538ee488416db94d88f"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-helper-build-transition-design-v1/native-helper-build-transition-source-plan-v1.json": {
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-helper-build-transition-design-v1/native-helper-build-transition-source-plan-v1.json",
+      "sha256": "e793785913b20e63a24bfc11f158649bc6ffbbf7f59b9753d9a90b023bf635d6"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-helper-build-transition-design-v1/source-pin-checks.json": {
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-helper-build-transition-design-v1/source-pin-checks.json",
+      "sha256": "a12a07fdd6f1ab1ded5af2299b30992ab653ccba26f6d1fed5d25b6e38ebd72f"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-helper-stage-auditor-source-v2/manifest.json": {
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-helper-stage-auditor-source-v2/manifest.json",
+      "sha256": "3e3d687067378e9ad04b9c019ac3003745ea27493eee54d7fdbde95da09ec3b9"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-staging-v1/con-agua-source-inventory.json": {
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-staging-v1/con-agua-source-inventory.json",
+      "sha256": "fdcb61b9a5433c409e8b70871ca791206855c9e514c558bd93ec33aae3e38e1b"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-staging-v1/con-leche-source-inventory.json": {
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-staging-v1/con-leche-source-inventory.json",
+      "sha256": "f088528b30af5e866ad998f6f78a4257b84cae267aa738c2b17aa9bf3a647c36"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-staging-v1/kraken-source-inventory.json": {
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-staging-v1/kraken-source-inventory.json",
+      "sha256": "0d235d72f627ee4a6913f2b8f7c7cc501fe44e09b3c25a95ed8ed4ca95db96cb"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/hol_evidence.py": {
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/hol_evidence.py",
+      "sha256": "d64aff2e146cdeee8f11af1d85c46eb8d8847d69efbf90264862847a4f12efaa"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/linux_job.py": {
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/linux_job.py",
+      "sha256": "d6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/native-core-build-plan-v1.json": {
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/native-core-build-plan-v1.json",
+      "sha256": "d6f9aae51ddb4b3b84d184cdbec306ca98c8e6dc3b4114b46ece6f455953ec28"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/native-core-worker-independent-review-v1.json": {
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/native-core-worker-independent-review-v1.json",
+      "sha256": "f3f5b0e851cc6287fc915daf20698ec4ea18fe029f0ae9e8af4de7d98bf70068"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/native-helper-build-transition-independent-design-review-v1.json": {
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/native-helper-build-transition-independent-design-review-v1.json",
+      "sha256": "7e20d6a9c5c53d384ddb6b1aec91adee6d721c7a376196f352f1481a7e2ea921"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/native-helper-build-transition-source-plan-v1.json": {
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/native-helper-build-transition-source-plan-v1.json",
+      "sha256": "e793785913b20e63a24bfc11f158649bc6ffbbf7f59b9753d9a90b023bf635d6"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/native-helper-isolation-independent-source-review-v1.json": {
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/native-helper-isolation-independent-source-review-v1.json",
+      "sha256": "1be3111e169d87460e50cffc0e71956dd8c2bf8673c57465d4083473b41038e4"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/native-helper-isolation-source-plan-v1.json": {
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/native-helper-isolation-source-plan-v1.json",
+      "sha256": "3f9ea57c7c633be71b8c8f2ded9f8bb9284617a7f895ea5b28e71e8b4ebacab9"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/native-helper-stage-auditor-independent-source-review-v2.json": {
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/native-helper-stage-auditor-independent-source-review-v2.json",
+      "sha256": "b7ca1e8fa40a4e33871f063fcffed2e6190672caf1a3199aa0b171db87696a67"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/native-helper-stage-auditor-root-source-review-v2.json": {
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/native-helper-stage-auditor-root-source-review-v2.json",
+      "sha256": "645cf0a5888d85cf34aa0ae7a5e803dfbe3616347d46ad28209afbc7bfa340f9"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/native_helper_stage_contract_v1.py": {
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/native_helper_stage_contract_v1.py",
+      "sha256": "84559942a3000d2c50d71c43147222d889b50e62601bfd291e2a104b894d7575"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/prepare_native_helper_stage_v1.py": {
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/prepare_native_helper_stage_v1.py",
+      "sha256": "1af08e7ca9cb4aeefad334a3a22a33f39164f732d6b2c1d6a7f4ad98e4e5aa08"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/review_native_conagua.py": {
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/review_native_conagua.py",
+      "sha256": "d6822f2384f38d50c82b0cfd4e1c4ac2da865e3a7f455fbb20d65b0cd226798c"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/review_native_conleche_v2.py": {
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/review_native_conleche_v2.py",
+      "sha256": "df7e701cee75170e43471118bd8307778a8b910861f3453c219cb3e6225e62dc"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/review_native_helper_stage_v2.py": {
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/review_native_helper_stage_v2.py",
+      "sha256": "f2c1c481fdce107296c853153fd6ee15f5309bca854652bb10499fb73e9fa432"
+    },
+    "/workspace/conleche-to-hol-rocq/verification/cloud/stage_native_helpers_v1.py": {
+      "resolved_path": "/workspace/conleche-to-hol-rocq/verification/cloud/stage_native_helpers_v1.py",
+      "sha256": "f5c3ae6baec932ac9267f65f4cb92524c718feddab701cb9cacb1a1b1d04228e"
+    }
+  }
+}

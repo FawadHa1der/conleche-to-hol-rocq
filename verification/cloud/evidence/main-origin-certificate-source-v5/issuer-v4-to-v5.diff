@@ -1,0 +1,93 @@
+--- rejected-fdd/rocq_main_origin_certificate_v4.py
++++ separate-v5/rocq_main_origin_certificate_v5.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Version 4 one-generation Main reference certificate; never compiles or checks proofs.
++"""Version 5 one-generation Main reference certificate; never compiles or checks proofs.
+ 
+ Requires explicit independently reviewed anchors and a concrete separately
+ reviewed consumer. Old verifiers and their no-chaining contracts stay frozen.
+@@ -26,8 +26,8 @@
+     raise RuntimeError('frozen Main auditor changed')
+ import review_rocq_main_extension as main_audit
+ 
+-SCHEMA = 'rocq_main_origin_certificate_v4'
+-REQUEST_SCHEMA = 'rocq_main_origin_certificate_request_v4'
++SCHEMA = 'rocq_main_origin_certificate_v5'
++REQUEST_SCHEMA = 'rocq_main_origin_certificate_request_v5'
+ CONSUMER_SOURCE = CLOUD / 'rocq_extend_main_certified_v3.py'
+ FLAGS = {'proof_acceptance': False, 'full_port_complete': False}
+ REF_KEYS = {'result', 'identity', 'request', 'audit', 'acceptance', 'terminal', 'launch',
+@@ -42,21 +42,25 @@
+         fail('certificate issuer or frozen auditor changed')
+     main_audit.code_guard()
+ 
+-def supported_prefix_topology(prefix):
++def supported_prefix_topology(prefix, expected_library_sha256=None):
+     """Metadata-only guard for the frozen bin/lib rglob inventory domain.
+ 
+     Prefix, ancestors and the bin/lib scan roots keep their existing alias
+     semantics. Below those roots, a directory alias would hide descendants
+     from the frozen inventory; refuse it rather than follow it. File aliases
+     must resolve to regular files and remain subject to existing byte/path pins.
++    An anchored inventory optionally supplies the exact final file membership;
++    this metadata check never substitutes for existing byte identity checks.
+     """
++    prefix = Path(prefix)
++    files = set()
+     def visit(directory):
+         for path in directory.iterdir():
+             mode = path.lstat().st_mode
+             if stat.S_ISDIR(mode):
+                 visit(path)
+             elif stat.S_ISREG(mode):
+-                continue
++                files.add(str(path.relative_to(prefix)))
+             elif stat.S_ISLNK(mode):
+                 try:
+                     target_mode = path.stat().st_mode
+@@ -66,6 +70,7 @@
+                     fail('unsupported nested toolchain directory alias: ' + str(path))
+                 if not stat.S_ISREG(target_mode):
+                     fail('unsupported nonregular toolchain alias target: ' + str(path))
++                files.add(str(path.relative_to(prefix)))
+             else:
+                 fail('unsupported nonregular toolchain node: ' + str(path))
+     for name in ('bin', 'lib'):
+@@ -77,6 +82,10 @@
+         if not stat.S_ISDIR(mode):
+             fail('toolchain scan root must resolve to a directory: ' + str(root))
+         visit(root)
++    if expected_library_sha256 is not None:
++        if type(expected_library_sha256) is not dict or files != set(expected_library_sha256):
++            fail('terminal toolchain file membership differs from anchored inventory')
++    return files
+ 
+ def exact(row, expected, label):
+     # JSON equality alone equates bool with int and ignores some type mistakes.
+@@ -294,6 +303,7 @@
+         'consumer': bindings['consumer_source'], 'consumer_review': bindings['consumer_review'],
+         'all_original_generations_required': True, 'future_full_recursive_kernel_required': True,
+         'supports_origin_chaining': False, 'supports_resume': False, 'supports_relocation': False, **FLAGS}
++    supported_prefix_topology(prefix, payload['library_sha256'])
+     return spec, payload
+ 
+ def snapshots_for(payload, destination):
+@@ -381,6 +391,7 @@
+         fail('certificate changed after complete validation')
+     exact(exclusive_file_identity(path), certificate_identity, 'certificate identity after validation')
+     # Return only the anchor that the complete verifier actually checked.
++    supported_prefix_topology(Path(payload['prefix']), payload['library_sha256'])
+     return {'certificate': verified['certificate'],
+             'certificate_sha256': verified['certificate_sha256'], **FLAGS}
+ 
+@@ -427,7 +438,8 @@
+     for owned_path, identity in owned.items():
+         exact(exclusive_file_identity(owned_path), identity, 'final certificate/snapshot identity')
+     audit.check_bindings()
+-    return {'schema': 'verified_main_origin_certificate_v4', 'certificate': str(path),
++    supported_prefix_topology(Path(payload['prefix']), payload['library_sha256'])
++    return {'schema': 'verified_main_origin_certificate_v5', 'certificate': str(path),
+         'certificate_sha256': expected_sha, 'certificate_identity': certificate_identity,
+         'issuer_sha256': SELF_SHA, 'payload': payload,
+         'metadata_sha256': audit.metadata, 'artifact_sha256': audit.artifacts,
