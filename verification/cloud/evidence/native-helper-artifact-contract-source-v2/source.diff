@@ -1,0 +1,27 @@
+--- frozen-v1
++++ frozen-v2
+@@ -648,10 +648,14 @@
+         require(type(data) is bytes and len(data) == nodes[path]["size"] and sha256(data) == nodes[path]["sha256"], "payload not inventory-bound")
+ 
+ 
+-def validate_artifacts(catalog, model, nodes, payloads):
++def validate_artifacts(catalog, model, nodes, payloads, *, allow_missing_hashes=False):
++    exact_bool(allow_missing_hashes, "allow_missing_hashes")
+     artifacts = model["artifacts"]
+     require(model["runtime_acceptance"] is False, "pure model status")
+     for path, spec in artifacts.items():
++        if allow_missing_hashes and spec.kind == "hash" and path not in nodes and path not in payloads:
++            require(spec.target in nodes and nodes[spec.target]["kind"] == "file" and spec.target in payloads, "missing sidecar target artifact")
++            continue
+         require(path in nodes and nodes[path]["kind"] == "file" and path in payloads, "missing artifact/payload: " + path)
+         require(nodes[path]["size"] > 0, "empty artifact: " + path)
+         data = payloads[path]
+@@ -718,7 +722,7 @@
+             build = package["root"] + "/.lake/build"
+             require(not any(p == build or p.startswith(build + "/") for p in before), "cold build inherited build directory")
+     else:
+-        validate_artifacts(catalog, model, before, before_payloads)
++        validate_artifacts(catalog, model, before, before_payloads, allow_missing_hashes=True)
+     new = set(after) - set(before)
+     allowed_files = set(artifacts)
+     lock = None

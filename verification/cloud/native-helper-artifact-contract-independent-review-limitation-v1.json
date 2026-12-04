@@ -1,0 +1,32 @@
+{
+  "actual_audits_executed": false,
+  "actual_capability_observed": false,
+  "actual_evidence_authenticated": false,
+  "anchors": {
+    "verification/cloud/NATIVE_HELPER_ARTIFACT_CONTRACT_V1.md": "ee5e03b8afae66f9fe5d0c2b88442312efa43321c34d3234e0fabf8a2e410f58",
+    "verification/cloud/evidence/native-helper-artifact-contract-source-v1/manifest.json": "5b6f21dd1a7ad6fbef383284ec6918791412a82c1716d36a1802d29c08da061c",
+    "verification/cloud/native-helper-artifact-contract-independent-source-review-v1.json": "0143e27caaa2b0d78a0e6062fe6cda66a92762ed96c7ae269575b3c23ee9df39",
+    "verification/cloud/native_helper_artifact_contract_v1.py": "30b4c9c2b86e1991a2f5328d7200aa133debde9a0bcc3da6bc0eedb515860f69"
+  },
+  "classification": "Unsupported intended valid transition / false rejection, not evidence that V1 admits unauthenticated runtime outcomes.",
+  "diagnostic_tests_executed_for_this_addendum": false,
+  "discovery": "Root identified the advertised missing-sidecar freshness support mismatch immediately after the independent V1 receipt was issued; author confirmed it.",
+  "execution_authorization": false,
+  "finding": "In V1, freshness calls validate_artifacts on the predecessor and that function requires every registered artifact including every .hash. Consequently a missing recognized predecessor sidecar is rejected before the later freshness branch permitting its creation is reached.",
+  "full_port_complete": false,
+  "native_or_compiler_jobs_executed": false,
+  "proof_acceptance": false,
+  "proof_lock_acquired": false,
+  "recorded_utc": "2026-12-04T05:21:21.213662+00:00",
+  "requested_separate_correction": "V2 may permit absent recognized .hash files only during BEFORE-freshness validation when their registered targets exist. AFTER remains complete and all existing sidecars remain checked; missing non-hash artifacts remain rejected. Independent positive and negative fixtures and review are pending.",
+  "reviewer": "/root/toolchain/copy_facts_review",
+  "runtime_acceptance": false,
+  "schema": "native_helper_artifact_contract_independent_review_limitation_v1",
+  "setup_semantics_validated": false,
+  "source_and_pure_review_clear_for_complete_advertised_v1_contract": false,
+  "source_reasoning": "For any registered hash path absent from BEFORE, validate_artifacts fails its path-in-nodes requirement. Thus no such pre-state can reach the recognized-new-hash branch even when the hashed target exists and AFTER contains the correct complete sidecar set.",
+  "supersession": "The V1 independent receipt remains preserved as historical evidence, but its no-remaining-blocker disposition is superseded for the advertised complete freshness contract. Its hash/pin checks and bounded test observations remain historical facts; no unqualified V1 source clearance is current.",
+  "trace_dependency_hash_recomputed": false,
+  "v1_frozen_files_or_receipt_modified": false,
+  "v2_review_complete": false
+}
