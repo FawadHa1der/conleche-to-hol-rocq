@@ -1,0 +1,2282 @@
+{
+  "AguaLArenaNameAnonPromotionBracket": {
+    "declarations": {
+      "PiNAnonBracket": {
+        "kind": "Record",
+        "line": 29,
+        "sha256": "0635bb82359da598d0f25b93577db369a15aca3b64c31680cdd9f03159adb8c8",
+        "statement_or_definition": "Record PiNAnonBracket p k ready saved values after : Prop := {\n pi_nanon_saved_load:ld64(heap ready)(tier0 1)(W 1)=Ok saved;\n pi_nanon_clear_bound:bound(W 1)(words(heap ready)(tier0 1))=true;\n pi_nanon_actual_intern:invoke p k \"intern_nanon\"[]\n  (piNAnonCleared ready saved)=Ok(values,after);\n pi_nanon_restore_bound:bound(W 1)(words(heap after)(tier0 1))=true\n}.\nLocal Opaque word byte U W ld64 set64 bound."
+      },
+      "exactPiNAnon": {
+        "kind": "Definition",
+        "line": 21,
+        "sha256": "9e05809156b91145866231f60bc2f9b055025280ad39a259243b750fc57f6f9c",
+        "statement_or_definition": "Definition exactPiNAnon := FunDecl 0 2 piNAnonBody."
+      },
+      "piNAnonBody": {
+        "kind": "Definition",
+        "line": 16,
+        "sha256": "85397143e9ef3772b2de086abcdff1a8113a3c8b6633d8df3795bcb119c8f69a",
+        "statement_or_definition": "Definition piNAnonBody :=\n Seq(Assign 0(Ld64 1(Const(W 1))))\n (Seq(St64 1(Const(W 1))(Const(W 0)))\n (Seq(Call[1%nat]\"intern_nanon\"[])\n (Seq(St64 1(Const(W 1))(Var 0))(Return[Var 1]))))."
+      },
+      "piNAnonCleared": {
+        "kind": "Definition",
+        "line": 25,
+        "sha256": "941dabe94c3912b2264508df3e812bd408ef78e433e0cebdcee323e7e0f6107f",
+        "statement_or_definition": "Definition piNAnonCleared s saved :=\n setHeap(setLoc s 0 saved)(set64(heap s)(tier0 1)(W 1)(W 0))."
+      },
+      "piNAnonRestored": {
+        "kind": "Definition",
+        "line": 27,
+        "sha256": "52329a1c54f86c5ea83ed8d7bab32667afc03e865ee1ab32932ed7183aa6d37a",
+        "statement_or_definition": "Definition piNAnonRestored after values saved :=\n setHeap(setLocs after[1%nat]values)(set64(heap after)(tier0 1)(W 1)saved)."
+      },
+      "pi_nanon_body_success": {
+        "kind": "Theorem",
+        "line": 38,
+        "sha256": "63cda30e7f6570df61975282ac1d16186d6a64fb8c0fb9e302ce0b4099c70f7b",
+        "statement_or_definition": "Theorem pi_nanon_body_success p k ready signal final :\n step p k piNAnonBody ready=Ok(signal,final) ->\n exists saved values after,PiNAnonBracket p k ready saved values after /\\\n signal=Returned[hd(W 0)values] /\\ final=piNAnonRestored after values saved."
+      },
+      "pi_nanon_bracket_words": {
+        "kind": "Theorem",
+        "line": 65,
+        "sha256": "a4a47410eeeb17a9a8dcb116068bb0e06aafb43bf4fc51c8351308b9ce2f5eb8",
+        "statement_or_definition": "Theorem pi_nanon_bracket_words p k ready saved values after :\n PiNAnonBracket p k ready saved values after ->\n scratchFlag(heap ready)=saved /\\\n scratchFlag(heap(piNAnonCleared ready saved))=W 0 /\\\n scratchFlag(heap(piNAnonRestored after values saved))=saved."
+      },
+      "pi_nanon_literal": {
+        "kind": "Theorem",
+        "line": 22,
+        "sha256": "aa5169688e2676084f56034b3c6801b2d8294d6ee0439c526a41d12e59fb0746",
+        "statement_or_definition": "Theorem pi_nanon_literal : exactPiNAnon=AguaCheckerSourceFn1280."
+      },
+      "pi_nanon_literal_success": {
+        "kind": "Theorem",
+        "line": 77,
+        "sha256": "66c0d650000230ada1fe1c485278806c7c9c13cdf06dd0644267a61bb7944612",
+        "statement_or_definition": "Theorem pi_nanon_literal_success p totalFuel state returned final :\n lookup p \"pi_nanon\"=Some AguaCheckerSourceFn1280 ->\n invoke p(exec p totalFuel)\"pi_nanon\"[]state=Ok(returned,final) ->\n locals final=locals state /\\ exists fuel saved values after,totalFuel=Datatypes.S fuel /\\\n PiNAnonBracket p(exec p fuel)(State(heap state)(localsInit[]))saved values after /\\\n returned=[hd(W 0)values] /\\ heap final=set64(heap after)(tier0 1)(W 1)saved."
+      }
+    },
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNameAnonPromotionBracket.v",
+    "sha256": "51ab61372337b04e9329c17842b5ed28a36539f7623685c45d3cab4235cb93ca"
+  },
+  "AguaLArenaNameLiveSliceFrame": {
+    "declarations": {
+      "grow0_constructor_field": {
+        "kind": "Theorem",
+        "line": 97,
+        "sha256": "73762cbe4e666ab41b7cb01c99e2360ba149139b5deeee94c6cba03c9b7b2058",
+        "statement_or_definition": "Theorem grow0_constructor_field c m final t i f : PoolGrow0 m final ->\n field(constructorSchema c)final t i f=field(constructorSchema c)m t i f."
+      },
+      "grow0_name_anon_store": {
+        "kind": "Theorem",
+        "line": 199,
+        "sha256": "08bc61460da999693b8fbf59101f59c73992a15acd5170ef622dcb8610995c03",
+        "statement_or_definition": "Theorem grow0_name_anon_store m final on persistent scratch : PoolGrow0 m final ->\n NullaryStore unit word NameKind(constructorSchema CAnon)m on persistent scratch ->\n NullaryStore unit word NameKind(constructorSchema CAnon)final on persistent scratch."
+      },
+      "grow0_name_memory": {
+        "kind": "Theorem",
+        "line": 239,
+        "sha256": "b7975d035165689900a9b55a583fb78493e3085fbb66d7af1ef1080605463d5f",
+        "statement_or_definition": "Theorem grow0_name_memory st m final fuel (h:handle NameKind) : NStoreNumbersFit st ->\n PoolOK m -> PoolGrow0 m final -> NameStringSlices m -> NameStores(nStoreGraph st)m ->\n denoteMemorySyntaxName final fuel(encode h)=denoteMemorySyntaxName m fuel(encode h)."
+      },
+      "grow0_name_memory_canonical": {
+        "kind": "Theorem",
+        "line": 248,
+        "sha256": "b089d1b5f59bbc6c42c08656352ee0adde50b13b1e01fe53a89d329750a63a30",
+        "statement_or_definition": "Theorem grow0_name_memory_canonical st m final h : NStoreNumbersFit st ->\n PoolOK m -> PoolGrow0 m final -> NameStringSlices m -> NameStores(nStoreGraph st)m ->\n denoteMemorySyntaxName final(Datatypes.S(nNodeCount st))(encode h)=nDenote st h."
+      },
+      "grow0_name_number_store": {
+        "kind": "Theorem",
+        "line": 186,
+        "sha256": "adb835b668f0e402079a126247ab77a63bc567bbdaf93b4c36b9c0154fb975e8",
+        "statement_or_definition": "Theorem grow0_name_number_store m final on persistent scratch : PoolGrow0 m final ->\n NameNumberStore m on persistent scratch -> NameNumberStore final on persistent scratch."
+      },
+      "grow0_name_observed": {
+        "kind": "Theorem",
+        "line": 163,
+        "sha256": "293420677428f33b50451122eb13ad38afac56048643698b11ba7a6217d0bb3c",
+        "statement_or_definition": "Theorem grow0_name_observed graph m final : PoolOK m -> PoolGrow0 m final ->\n NameStringSlices m -> NameObserved graph m -> NameObserved graph final."
+      },
+      "grow0_name_slices": {
+        "kind": "Theorem",
+        "line": 102,
+        "sha256": "7b6448cd2cdb5e0ef7c1bdc4d696ce42250ebaa6150b2f157fb1f940f1d4558c",
+        "statement_or_definition": "Theorem grow0_name_slices m final : PoolGrow0 m final ->\n NameStringSlices m -> NameStringSlices final."
+      },
+      "grow0_name_stores": {
+        "kind": "Theorem",
+        "line": 211,
+        "sha256": "af7cfa659951026b3d450c23f3340864264464cf9fb53532631fd5d683bdc46c",
+        "statement_or_definition": "Theorem grow0_name_stores graph m final : PoolOK m -> PoolGrow0 m final ->\n NameStringSlices m -> NameStores graph m -> NameStores graph final /\\ NameStringSlices final."
+      },
+      "grow0_name_string_cons_live": {
+        "kind": "Theorem",
+        "line": 120,
+        "sha256": "417e4d73ac92adcd251b029dd0bea77b4e92b81f8381423f6444851b8e9c5cc6",
+        "statement_or_definition": "Theorem grow0_name_string_cons_live m final t i key : PoolOK m -> PoolGrow0 m final ->\n NameStringSlices m -> U t<2 -> U i<U(count(constructorSchema CStr)m t) ->\n NameStringConsRecord m t i key -> NameStringConsRecord final t i key."
+      },
+      "grow0_name_string_record": {
+        "kind": "Theorem",
+        "line": 111,
+        "sha256": "c9fb963b3ecf069eecd4e42fa989fc732d1f9dbde9cbc4884773712135291b85",
+        "statement_or_definition": "Theorem grow0_name_string_record m final t i key : PoolOK m -> PoolGrow0 m final ->\n PoolSliceLive m(field(constructorSchema CStr)m t i(W 1))\n  (field(constructorSchema CStr)m t i(W 2)) ->\n NameStringRecord m t i key -> NameStringRecord final t i key."
+      },
+      "grow0_name_string_store": {
+        "kind": "Theorem",
+        "line": 172,
+        "sha256": "61e605c7be03d9d7bfb67504e2d0414094d6410a3a17881fbfdef2439ee63c0c",
+        "statement_or_definition": "Theorem grow0_name_string_store m final on persistent scratch : PoolOK m -> PoolGrow0 m final ->\n NameStringSlices m -> NameStringStore m on persistent scratch ->\n NameStringStore final on persistent scratch."
+      },
+      "grow0_name_tier_observed": {
+        "kind": "Theorem",
+        "line": 143,
+        "sha256": "731602d2d29b9e5b6126496b1aa2e038131ca3d0de1e1e12ee50eeca2c09d46e",
+        "statement_or_definition": "Theorem grow0_name_tier_observed rows m final t : U t<2 -> PoolOK m -> PoolGrow0 m final ->\n NameStringSlices m -> NameTierObserved rows m t -> NameTierObserved rows final t."
+      },
+      "grow0_source_string_record": {
+        "kind": "Theorem",
+        "line": 130,
+        "sha256": "2927ff9d26cb7b409a6169b24576c0bf98b8da132667a5731d0f5ddbea5c43eb",
+        "statement_or_definition": "Theorem grow0_source_string_record m final t i parent payload :\n PoolOK m -> PoolGrow0 m final -> SourceStringRecord m t i parent payload ->\n SourceStringRecord final t i parent payload."
+      },
+      "grow0_store_read_frame": {
+        "kind": "Theorem",
+        "line": 86,
+        "sha256": "05870f25eefc795b7083165a219c33e17cf161aa85c40c189aa9d9d015cbcec3",
+        "statement_or_definition": "Theorem grow0_store_read_frame c m final : PoolGrow0 m final ->\n StoreReadFrame(constructorSchema c)m final."
+      },
+      "grow0_string_query": {
+        "kind": "Theorem",
+        "line": 221,
+        "sha256": "a73c96d3cd7bf701e7dde45599713cdfca690e5847b4932a0550e54d0f388fed",
+        "statement_or_definition": "Theorem grow0_string_query m final offset length payload : PoolOK m -> PoolGrow0 m final ->\n StringQuery m offset length payload -> StringQuery final offset length payload."
+      },
+      "grow0_typed_names": {
+        "kind": "Theorem",
+        "line": 260,
+        "sha256": "5f9edee1bc3f3bf25a2fd5fd8fa07ee0f487a667ca7dbfdbeef40961340d5d47",
+        "statement_or_definition": "Theorem grow0_typed_names hashes st rank m final :\n NWFAt hashes st rank -> NStoreNumbersFit st -> NStoreStringsValid st ->\n PoolOK m -> PoolGrow0 m final -> NameStringSlices m -> NameStores(nStoreGraph st)m ->\n NWFAt hashes st rank /\\ NStoreNumbersFit st /\\ NStoreStringsValid st /\\\n PoolOK final /\\ PoolSlKeep m final /\\ NameStores(nStoreGraph st)final /\\ NameStringSlices final."
+      },
+      "read_framed_store_live": {
+        "kind": "Theorem",
+        "line": 66,
+        "sha256": "80fdff9e5b6749d6e4cebe2186b8bfd9c3d6fb5be1dad49fb3a331a84ff668a3",
+        "statement_or_definition": "Theorem read_framed_store_live A D kind schema eq R hash KP m final on persistent scratch :\n StoreReadFrame schema m final ->\n (forall t i a,U t<2 -> U i<U(count schema m t) -> R m t i a -> R final t i a) ->\n (forall t i,hash final t i=hash m t i) ->\n (forall t i key,KP m t i key -> KP final t i key) ->\n StoreRelation A D kind schema eq R hash KP m on persistent scratch ->\n StoreRelation A D kind schema eq R hash KP final on persistent scratch."
+      },
+      "read_framed_tier_live": {
+        "kind": "Theorem",
+        "line": 40,
+        "sha256": "bf45faa27cef66af06422837ba941add34d9619e2e17731f4cf40098f59fe244",
+        "statement_or_definition": "Theorem read_framed_tier_live A D kind schema eq R hash KP m final t tb :\n U t<2 -> StoreReadFrame schema m final ->\n (forall i a,U i<U(count schema m t) -> R m t i a -> R final t i a) ->\n (forall i,hash final t i=hash m t i) ->\n (forall i key,KP m t i key -> KP final t i key) ->\n TierRelation A D kind schema eq R hash KP m t tb ->\n TierRelation A D kind schema eq R hash KP final t tb."
+      },
+      "slkeep_string_query": {
+        "kind": "Theorem",
+        "line": 228,
+        "sha256": "fe83b4af3d7fbdda4fed971515ef5e036a0bb4b3487ef5d4ab0d9730c737acbb",
+        "statement_or_definition": "Theorem slkeep_string_query m final offset length payload : PoolOK m -> PoolSlKeep m final ->\n StringQuery m offset length payload -> StringQuery final offset length payload."
+      }
+    },
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNameLiveSliceFrame.v",
+    "sha256": "3e78d1fa9113b13d221a9d20afe18c8d2170bdaf3ed6fbe0bbbb7799e35b4d1d"
+  },
+  "AguaLArenaNameNumberPromotionBracket": {
+    "declarations": {
+      "PiNNumBracket": {
+        "kind": "Record",
+        "line": 29,
+        "sha256": "0279c436cd1be1abe26c84b46e05d284002c4a3440f19bc68917954a5a5ad308",
+        "statement_or_definition": "Record PiNNumBracket p k ready saved values after : Prop := {\n pi_nnum_saved_load:ld64(heap ready)(tier0 1)(W 1)=Ok saved;\n pi_nnum_clear_bound:bound(W 1)(words(heap ready)(tier0 1))=true;\n pi_nnum_actual_intern:invoke p k \"intern_nnum\"[locals ready 0;locals ready 1]\n  (piNNumCleared ready saved)=Ok(values,after);\n pi_nnum_restore_bound:bound(W 1)(words(heap after)(tier0 1))=true\n}.\nLocal Opaque word byte U W ld64 set64 bound."
+      },
+      "exactPiNNum": {
+        "kind": "Definition",
+        "line": 21,
+        "sha256": "ebc3d9a3171c6524704c501cdc866a36e85324d7f7fddf116a655844ffed246d",
+        "statement_or_definition": "Definition exactPiNNum := FunDecl 2 4 piNNumBody."
+      },
+      "piNNumBody": {
+        "kind": "Definition",
+        "line": 16,
+        "sha256": "b14769f6f907615c0c3abaa311fe27fe030c9b31738ffebdba5721de5bfc5a09",
+        "statement_or_definition": "Definition piNNumBody :=\n Seq(Assign 2(Ld64 1(Const(W 1))))\n (Seq(St64 1(Const(W 1))(Const(W 0)))\n (Seq(Call[3%nat]\"intern_nnum\"[Var 0;Var 1])\n (Seq(St64 1(Const(W 1))(Var 2))(Return[Var 3]))))."
+      },
+      "piNNumCleared": {
+        "kind": "Definition",
+        "line": 25,
+        "sha256": "0ea07289edf23713e745993dbfd4ceabf14bb5488485a96d63b1616997902ae9",
+        "statement_or_definition": "Definition piNNumCleared s saved :=\n setHeap(setLoc s 2 saved)(set64(heap s)(tier0 1)(W 1)(W 0))."
+      },
+      "piNNumRestored": {
+        "kind": "Definition",
+        "line": 27,
+        "sha256": "8bce994e41501b97b45c8b5f5882df7138edffafaca4c72e2f03fc58f868cdae",
+        "statement_or_definition": "Definition piNNumRestored after values saved :=\n setHeap(setLocs after[3%nat]values)(set64(heap after)(tier0 1)(W 1)saved)."
+      },
+      "pi_nnum_body_success": {
+        "kind": "Theorem",
+        "line": 38,
+        "sha256": "f241bfc364af7e3cc7e30c28ca0ebe5fc5d6b52b89175d4a656e2d25bf2f1a57",
+        "statement_or_definition": "Theorem pi_nnum_body_success p k ready signal final :\n step p k piNNumBody ready=Ok(signal,final) ->\n exists saved values after,PiNNumBracket p k ready saved values after /\\\n signal=Returned[hd(W 0)values] /\\ final=piNNumRestored after values saved."
+      },
+      "pi_nnum_bracket_words": {
+        "kind": "Theorem",
+        "line": 65,
+        "sha256": "6d6839b4c82d546f25806e25bdc721f78f6dd100208a31036344415a87bab88c",
+        "statement_or_definition": "Theorem pi_nnum_bracket_words p k ready saved values after :\n PiNNumBracket p k ready saved values after ->\n scratchFlag(heap ready)=saved /\\\n scratchFlag(heap(piNNumCleared ready saved))=W 0 /\\\n scratchFlag(heap(piNNumRestored after values saved))=saved."
+      },
+      "pi_nnum_literal": {
+        "kind": "Theorem",
+        "line": 22,
+        "sha256": "0d13550d45132bf49b7df662a752d09a7e68994a090eeb7be3a31188d9279cef",
+        "statement_or_definition": "Theorem pi_nnum_literal : exactPiNNum=AguaCheckerSourceFn1281."
+      },
+      "pi_nnum_literal_success": {
+        "kind": "Theorem",
+        "line": 77,
+        "sha256": "cabdd1b41e1d15c48b36242be94f480223c203586c81b33331a8c214bc8fb1eb",
+        "statement_or_definition": "Theorem pi_nnum_literal_success p totalFuel state parent num returned final :\n lookup p \"pi_nnum\"=Some AguaCheckerSourceFn1281 ->\n invoke p(exec p totalFuel)\"pi_nnum\"[parent;num]state=Ok(returned,final) ->\n locals final=locals state /\\ exists fuel saved values after,totalFuel=Datatypes.S fuel /\\\n PiNNumBracket p(exec p fuel)(State(heap state)(localsInit[parent;num]))saved values after /\\\n returned=[hd(W 0)values] /\\ heap final=set64(heap after)(tier0 1)(W 1)saved."
+      }
+    },
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNameNumberPromotionBracket.v",
+    "sha256": "53f55dee8fcdfa3b02d9cd9ce68d7e4af76c3fd0958d5d3af1988f0a535df62b"
+  },
+  "AguaLArenaNamePromotionArmTrace": {
+    "declarations": {
+      "PNAnonPath": {
+        "kind": "Definition",
+        "line": 15,
+        "sha256": "c1eb71ff25e64c8d57dd639ada4e0a8984e80025758a30ab4b6940288c6cb47e",
+        "statement_or_definition": "Definition PNAnonPath p fuel s value final : Prop :=\n evalC(pnCountGuard(W 34))s=Ok false /\\\n exists returned middle,\n PNCall p fuel \"pi_nanon\"[][8]s returned middle(setLocs middle[8]returned) /\\\n value=locals(setLocs middle[8]returned)8 /\\ final=setLocs middle[8]returned."
+      },
+      "PNArmPath": {
+        "kind": "Definition",
+        "line": 48,
+        "sha256": "0d8761aa775568a8d44b0fc2721b681fd762e7ee953d398489216addd8c0b1c9",
+        "statement_or_definition": "Definition PNArmPath p fuel s value final : Prop :=\n exists tag tier index,\n evalE pnArmTagRead s=Ok tag /\\\n evalE pnArmTierRead(setLoc s 2 tag)=Ok tier /\\\n evalE pnArmIndexRead(setLoc(setLoc s 2 tag)3 tier)=Ok index /\\\n let ready:=setLoc(setLoc(setLoc s 2 tag)3 tier)4 index in\n evalC pnArmWidthGuard ready=Ok false /\\\n evalC pnArmClosedGuard ready=Ok false /\\\n ((eqb tag(W 0)=true /\\ PNAnonPath p fuel ready value final) \\/\n  (eqb tag(W 0)=false /\\ eqb tag(W 1)=true /\\ PNStringPath p fuel ready value final) \\/\n  (eqb tag(W 0)=false /\\ eqb tag(W 1)=false /\\ eqb tag(W 2)=true /\\ PNNumberPath p fuel ready value final))."
+      },
+      "PNNumberPath": {
+        "kind": "Definition",
+        "line": 35,
+        "sha256": "11a7f68787b4d0fd8609e0ab11d92bd68f6f34cd3a9d9079b4c749f794ad8088",
+        "statement_or_definition": "Definition PNNumberPath p fuel s value final : Prop :=\n evalC(pnCountGuard(W 38))s=Ok false /\\\n exists parent number childValues childMiddle internValues internMiddle,\n evalE pnArmNumberParent s=Ok parent /\\\n evalE pnArmNumberValue(setLoc s 5 parent)=Ok number /\\\n let saved:=setLoc(setLoc s 5 parent)6 number in\n let promoted:=setLocs childMiddle[5]childValues in\n let interned:=setLocs internMiddle[8]internValues in\n PNCall p fuel \"promote_n\"[locals saved 0;locals saved 5][5]saved childValues childMiddle promoted /\\\n PNCall p fuel \"pi_nnum\"[locals promoted 5;locals promoted 6]\n  [8]promoted internValues internMiddle interned /\\\n value=locals interned 8 /\\ final=interned."
+      },
+      "PNStringPath": {
+        "kind": "Definition",
+        "line": 21,
+        "sha256": "3fa245763dd60ee36fc32613ce34e441e673a9502d2d434d40cacc398eae9e1e",
+        "statement_or_definition": "Definition PNStringPath p fuel s value final : Prop :=\n evalC(pnCountGuard(W 36))s=Ok false /\\\n exists parent offset length childValues childMiddle internValues internMiddle,\n evalE pnArmStringParent s=Ok parent /\\\n evalE pnArmStringOffset(setLoc s 5 parent)=Ok offset /\\\n evalE pnArmStringLength(setLoc(setLoc s 5 parent)6 offset)=Ok length /\\\n let saved:=setLoc(setLoc(setLoc s 5 parent)6 offset)7 length in\n let promoted:=setLocs childMiddle[5]childValues in\n let interned:=setLocs internMiddle[8]internValues in\n PNCall p fuel \"promote_n\"[locals saved 0;locals saved 5][5]saved childValues childMiddle promoted /\\\n PNCall p fuel \"pi_nstr\"[locals promoted 5;locals promoted 6;locals promoted 7]\n  [8]promoted internValues internMiddle interned /\\\n value=locals interned 8 /\\ final=interned."
+      },
+      "pn_anon_body_step": {
+        "kind": "Theorem",
+        "line": 60,
+        "sha256": "8ee45324199fc4228f53c66728d6920afe5459b926d39f2e8c043c2ff300f77f",
+        "statement_or_definition": "Theorem pn_anon_body_step p fuel s signal final :\n step p(exec p fuel)pnAnonBody s=Ok(signal,final) ->\n exists value,signal=Returned[value] /\\ PNAnonPath p fuel s value final."
+      },
+      "pn_arm_body_step": {
+        "kind": "Theorem",
+        "line": 125,
+        "sha256": "9f84ab83447e3b6767d4d77b592ddca19e8eab779e2ac63d1152343e3567ce82",
+        "statement_or_definition": "Theorem pn_arm_body_step p fuel s signal final :\n step p(exec p fuel)pnArmBody s=Ok(signal,final) ->\n exists value,signal=Returned[value] /\\ PNArmPath p fuel s value final."
+      },
+      "pn_arm_finite_decomposition": {
+        "kind": "Theorem",
+        "line": 174,
+        "sha256": "095d126291826a6ebb97d7b05e1c81cd3a91ccc5d75e4a74fdb1cd8b28bff28a",
+        "statement_or_definition": "Theorem pn_arm_finite_decomposition p fuel state f h values final :\n lookup p \"pn_arm\"=Some AguaCheckerSourceFn1307 ->\n invoke p(exec p fuel)\"pn_arm\"[f;h]state=Ok(values,final) ->\n locals final=locals state /\\ exists rest value last,\n fuel=Datatypes.S rest /\\ values=[value] /\\ final=State(heap last)(locals state) /\\\n PNArmPath p rest(State(heap state)(localsInit[f;h]))value last."
+      },
+      "pn_number_body_step": {
+        "kind": "Theorem",
+        "line": 100,
+        "sha256": "06f3fb8a21ea68f7d7ea36ef34b1828b41eea87d5ecd9983b84afdccf1aa4831",
+        "statement_or_definition": "Theorem pn_number_body_step p fuel s signal final :\n step p(exec p fuel)pnNumberBody s=Ok(signal,final) ->\n exists value,signal=Returned[value] /\\ PNNumberPath p fuel s value final."
+      },
+      "pn_string_body_step": {
+        "kind": "Theorem",
+        "line": 74,
+        "sha256": "12cdcad89cb8db51ca527f302c322845948581a0ff40234fd568f4137757d11e",
+        "statement_or_definition": "Theorem pn_string_body_step p fuel s signal final :\n step p(exec p fuel)pnStringBody s=Ok(signal,final) ->\n exists value,signal=Returned[value] /\\ PNStringPath p fuel s value final."
+      }
+    },
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionArmTrace.v",
+    "sha256": "90341e9bed28176630e311ec2627375908a40b417a6a7abeda5c168654866ab2"
+  },
+  "AguaLArenaNamePromotionControl": {
+    "declarations": {
+      "PNCall": {
+        "kind": "Definition",
+        "line": 58,
+        "sha256": "fee0857ba08ca017a95c83743bf325057afaa30035ff604fa83c9be6e99a687d",
+        "statement_or_definition": "Definition PNCall p fuel name args destinations before returned middle after : Prop :=\n invoke p(exec p fuel)name args before=Ok(returned,middle) /\\\n locals middle=locals before /\\ after=setLocs middle destinations returned."
+      },
+      "exactPnArm": {
+        "kind": "Definition",
+        "line": 38,
+        "sha256": "c007bd2ec4bf851eb1af130e9ff7771cfdac69a30fe658521c54efcf6c3e4ac4",
+        "statement_or_definition": "Definition exactPnArm := FunDecl 2 9 pnArmBody."
+      },
+      "exactPromoteN": {
+        "kind": "Definition",
+        "line": 49,
+        "sha256": "be7cb439f9ddf807b4ece863a4721ee4ce2db20307bfea88732377b08aacd1c1",
+        "statement_or_definition": "Definition exactPromoteN := FunDecl 2 7 pnOuterBody."
+      },
+      "pnAbortGuard": {
+        "kind": "Definition",
+        "line": 15,
+        "sha256": "acf0330478a96e1a5180d96f8df742a4eb1db8a076804f002410f5de45d01457",
+        "statement_or_definition": "Definition pnAbortGuard c := Ite c(Stop(Const(W 0)))Skip."
+      },
+      "pnAnonBody": {
+        "kind": "Definition",
+        "line": 17,
+        "sha256": "082a6b5fdb8702056f43b03718567b9daeb16f578c0ebf82b48a3dcfb495e7e7",
+        "statement_or_definition": "Definition pnAnonBody := Seq(pnAbortGuard(pnCountGuard(W 34)))\n (Seq(Call[8]\"pi_nanon\"[])(Return[Var 8]))."
+      },
+      "pnArmBody": {
+        "kind": "Definition",
+        "line": 30,
+        "sha256": "9e87f3270dacf3dcd4fa5a97da3db59ae03ad3fc9b151883d8d31df8475754a6",
+        "statement_or_definition": "Definition pnArmBody := Seq(Assign 2 pnArmTagRead)\n (Seq(Assign 3 pnArmTierRead)\n (Seq(Assign 4 pnArmIndexRead)\n (Seq(pnAbortGuard pnArmWidthGuard)\n (Seq(pnAbortGuard pnArmClosedGuard)\n (Seq(Ite(Compare Eq(Var 2)(Const(W 0)))pnAnonBody Skip)\n (Seq(Ite(Compare Eq(Var 2)(Const(W 1)))pnStringBody Skip)\n (Seq(Ite(Compare Eq(Var 2)(Const(W 2)))pnNumberBody Skip)(Stop(Const(W 0))))))))))."
+      },
+      "pnCountGuard": {
+        "kind": "Definition",
+        "line": 16,
+        "sha256": "4a87be4a46c18159dff879ee889d00057b33a43bdb90bc2ab7cf97a674f07d44",
+        "statement_or_definition": "Definition pnCountGuard base := Compare Ule(Ld64 1(Binary BAdd(Const base)(Var 3)))(Var 4)."
+      },
+      "pnMemoValueExpr": {
+        "kind": "Definition",
+        "line": 40,
+        "sha256": "4098e243b0cb23b1959a186718063c3414101a27cd4afee73dec040c443735c2",
+        "statement_or_definition": "Definition pnMemoValueExpr := Ld64 146\n (Binary BAdd(Binary BMul(Var 3)(Const(W 4)))(Const(W 3)))."
+      },
+      "pnNumberBody": {
+        "kind": "Definition",
+        "line": 25,
+        "sha256": "207abef57a4c782b485fc5a374be9d1e29247049f0fd333770d1d698f03375b8",
+        "statement_or_definition": "Definition pnNumberBody := Seq(pnAbortGuard(pnCountGuard(W 38)))\n (Seq(Assign 5 pnArmNumberParent)\n (Seq(Assign 6 pnArmNumberValue)\n (Seq(Call[5]\"promote_n\"[Var 0;Var 5])\n (Seq(Call[8]\"pi_nnum\"[Var 5;Var 6])(Return[Var 8])))))."
+      },
+      "pnOuterBody": {
+        "kind": "Definition",
+        "line": 45,
+        "sha256": "a61c482a47f20f0207593ffe53b2a46aa9d1b8d0cb13161e633eef6f7018f7c3",
+        "statement_or_definition": "Definition pnOuterBody := Seq(pnAbortGuard(Compare Eq(Var 0)(Const(W 0))))\n (Seq(Ite(Compare Eq(handleTierExpr(Var 1))(Const(W 0)))(Return[Var 1])Skip)\n (Seq(Call[2;3;4]\"pn_find\"[Var 1;Const(W 0)])\n (Seq(Ite(Compare Ne(Var 2)(Const(W 0)))(Return[pnMemoValueExpr])Skip)pnOuterTail)))."
+      },
+      "pnOuterTail": {
+        "kind": "Definition",
+        "line": 42,
+        "sha256": "cba9aa043b9ae5ac0bc40889bdbe210d168753cfd43668179d75cae9128079ac",
+        "statement_or_definition": "Definition pnOuterTail := Seq(Call[5]\"pn_arm\"[Binary BSub(Var 0)(Const(W 1));Var 1])\n (Seq(Call[2;3;4]\"pn_find\"[Var 1;Const(W 0)])\n (Seq(Call[6]\"pn_put\"[Var 1;Const(W 0);Var 5;Var 2;Var 3])(Return[Var 5])))."
+      },
+      "pnStringBody": {
+        "kind": "Definition",
+        "line": 19,
+        "sha256": "fd4b971d6baf5b092cfaede8db04327dc42eed6ec50bec8f37b263a87acec07a",
+        "statement_or_definition": "Definition pnStringBody := Seq(pnAbortGuard(pnCountGuard(W 36)))\n (Seq(Assign 5 pnArmStringParent)\n (Seq(Assign 6 pnArmStringOffset)\n (Seq(Assign 7 pnArmStringLength)\n (Seq(Call[5]\"promote_n\"[Var 0;Var 5])\n (Seq(Call[8]\"pi_nstr\"[Var 5;Var 6;Var 7])(Return[Var 8]))))))."
+      },
+      "pn_arm_full_literal": {
+        "kind": "Theorem",
+        "line": 51,
+        "sha256": "ed2c1b7cd1d449b6dfbe33a3fbe767837b9c695edd3f4d21990eb2a258bdd2b4",
+        "statement_or_definition": "Theorem pn_arm_full_literal : exactPnArm=AguaCheckerSourceFn1307."
+      },
+      "pn_call_assigned_one": {
+        "kind": "Theorem",
+        "line": 84,
+        "sha256": "24768694b615060a69b099d6ddd345d2da5bd7fca17f247f915af316e69b83af",
+        "statement_or_definition": "Theorem pn_call_assigned_one p fuel name args destination before returned middle after :\n PNCall p fuel name args[destination]before returned middle after ->\n locals after destination=hd(W 0)returned."
+      },
+      "pn_call_assigned_probe": {
+        "kind": "Theorem",
+        "line": 91,
+        "sha256": "c4717fcf5eec2b1c867bddef67a4aa16db9ea1d474d874b3649e9c4aa2f2fcbf",
+        "statement_or_definition": "Theorem pn_call_assigned_probe p fuel before returned middle after :\n PNCall p fuel \"pn_find\"[locals before 1;W 0][2;3;4]before returned middle after ->\n locals after 2=hd(W 0)returned /\\\n locals after 3=hd(W 0)(tl returned) /\\\n locals after 4=hd(W 0)(tl(tl returned))."
+      },
+      "pn_call_observation": {
+        "kind": "Lemma",
+        "line": 62,
+        "sha256": "bcd5c3f488c262b2c172949f5c11934396b04dc6a2d127274426cbea731ee4b8",
+        "statement_or_definition": "Lemma pn_call_observation p fuel name args destinations before returned middle :\n invoke p(exec p fuel)name args before=Ok(returned,middle) ->\n PNCall p fuel name args destinations before returned middle(setLocs middle destinations returned)."
+      },
+      "pn_call_saved_local": {
+        "kind": "Theorem",
+        "line": 76,
+        "sha256": "7664dfceb9a3f2ab584c9ae361eb5ba5510467379baa4464ccde0284f3dcc8dd",
+        "statement_or_definition": "Theorem pn_call_saved_local p fuel name args destinations before returned middle after x :\n PNCall p fuel name args destinations before returned middle after -> ~In x destinations ->\n locals after x=locals before x."
+      },
+      "pn_set_locs_unchanged": {
+        "kind": "Lemma",
+        "line": 67,
+        "sha256": "97730f10a10e664df84e9d37486d6e87be18441bf22e58a6d8f2816f33a43fde",
+        "statement_or_definition": "Lemma pn_set_locs_unchanged s destinations returned x :\n ~In x destinations -> locals(setLocs s destinations returned)x=locals s x."
+      },
+      "pn_source_predecessor": {
+        "kind": "Theorem",
+        "line": 98,
+        "sha256": "7b6d7c949601436f757f1171cc023f26e5053ef590fe525632b8fbcb077ca816",
+        "statement_or_definition": "Theorem pn_source_predecessor f : eqb f(W 0)=false ->\n f<>W 0 /\\ U(sub f(W 1))=U f-1 /\\\n Z.to_nat(U f)=Datatypes.S(Z.to_nat(U(sub f(W 1))))."
+      },
+      "promote_n_full_literal": {
+        "kind": "Theorem",
+        "line": 53,
+        "sha256": "ee327a11bf97f8de736f8613e1f9bd56ae3ae47e16adda33733394450eee57af",
+        "statement_or_definition": "Theorem promote_n_full_literal : exactPromoteN=AguaCheckerSourceFn1347."
+      }
+    },
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionControl.v",
+    "sha256": "7242bed0b4bb1cf88203ae9a3ef67564c52eb5bb62d36e6d7469ee1f41012b47"
+  },
+  "AguaLArenaNamePromotionMemoCalls": {
+    "declarations": {
+      "NameMemoPutEffect": {
+        "kind": "Definition",
+        "line": 99,
+        "sha256": "0bc49d3d5952619b0fbd774555c9abad5d8c1ac3705dc97cf5a0b888ee020530",
+        "statement_or_definition": "Definition NameMemoPutEffect m(key result:handle NameKind)found slot final : Prop :=\n (found=W 1 /\\ final=memoSetValue namePromotionMemoSchema m slot(encode result)) \\/\n (found=W 0 /\\ exists before newslot count,\n  final=memoFreshMemory namePromotionMemoSchema before newslot(memoStamp namePromotionMemoSchema before)\n   (encode key)(W 0)(encode result)count /\\\n  (before=m \\/ exists moved,memoGrowAt namePromotionMemoSchema(memoStamp namePromotionMemoSchema m)\n   (memoBase namePromotionMemoSchema m)(memoCount namePromotionMemoSchema m)m=Some(before,moved)))."
+      },
+      "name_memo_model_cases": {
+        "kind": "Lemma",
+        "line": 35,
+        "sha256": "41448790de9a2ac39a948ccdedfebd2d73645e06fb0fcea511129eac42cb2303",
+        "statement_or_definition": "Lemma name_memo_model_cases m(key:handle NameKind) :\n memoFindModel namePromotionMemoSchema m(encode key)(W 0)=[] \\/\n exists slot steps,memoFindModel namePromotionMemoSchema m(encode key)(W 0)=[W 0;slot;steps] \\/\n memoFindModel namePromotionMemoSchema m(encode key)(W 0)=[W 1;slot;steps]."
+      },
+      "name_memo_model_hit": {
+        "kind": "Lemma",
+        "line": 40,
+        "sha256": "e3d582d0a29b94ccca8b24ad56b8e539797d7521764d78e1d9d3b12fb04afe6d",
+        "statement_or_definition": "Lemma name_memo_model_hit m memo key slot steps :\n NamePromotionMemoPhysical m memo ->\n memoFindModel namePromotionMemoSchema m(encode key)(W 0)=[W 1;slot;steps] ->\n exists result,memo key=Some result /\\ memoValue namePromotionMemoSchema m slot=encode result."
+      },
+      "name_memo_model_miss": {
+        "kind": "Lemma",
+        "line": 52,
+        "sha256": "20581251ff557bffa2e4b264ef8f7e824aa948c411f82f37b4aae1b075c94f34",
+        "statement_or_definition": "Lemma name_memo_model_miss m memo key slot steps :\n NamePromotionMemoPhysical m memo ->\n memoFindModel namePromotionMemoSchema m(encode key)(W 0)=[W 0;slot;steps] -> memo key=None."
+      },
+      "name_memo_put_effect_frame": {
+        "kind": "Lemma",
+        "line": 107,
+        "sha256": "2720b7a804c97cec67b0b65d41af73ab2eb9f8c13a6b782462b9ecd9fd62439e",
+        "statement_or_definition": "Lemma name_memo_put_effect_frame m key result found slot final :\n NameMemoPutEffect m key result found slot final -> NameMemoWriteFrame m final."
+      },
+      "pn_find_actual": {
+        "kind": "Theorem",
+        "line": 63,
+        "sha256": "9924d92d4e09e635406207170d1933a8e5facbcec4dd88a9fe183a9496598dc0",
+        "statement_or_definition": "Theorem pn_find_actual p fuel state key values final memo :\n lookup p \"pn_find\"=Some AguaCheckerSourceFn1310 ->\n NamePromotionMemoPhysical(heap state)memo ->\n invoke p(exec p fuel)\"pn_find\"[encode key;W 0]state=Ok(values,final) ->\n final=state /\\ exists slot steps,\n (values=[W 0;slot;steps] /\\ memo key=None) \\/\n (values=[W 1;slot;steps] /\\ exists result,memo key=Some result /\\\n  memoValue namePromotionMemoSchema(heap state)slot=encode result)."
+      },
+      "pn_find_literal": {
+        "kind": "Theorem",
+        "line": 30,
+        "sha256": "b0ce089fb2c7c9579ed4457941f0951366699ec36dd85bf250a53decb3579cd6",
+        "statement_or_definition": "Theorem pn_find_literal : exactMemoFind namePromotionMemoSchema=AguaCheckerSourceFn1310."
+      },
+      "pn_find_put_actual": {
+        "kind": "Theorem",
+        "line": 153,
+        "sha256": "42f35f9ddf690fc0f574354467c22247849a463a2164e7498e0e6aa3691bdcb1",
+        "statement_or_definition": "Theorem pn_find_put_actual p findFuel putFuel state key result found slot steps probed values final memo :\n lookup p \"pn_find\"=Some AguaCheckerSourceFn1310 -> lookup p \"pn_put\"=Some AguaCheckerSourceFn1311 ->\n NamePromotionMemoPhysical(heap state)memo ->\n invoke p(exec p findFuel)\"pn_find\"[encode key;W 0]state=Ok([found;slot;steps],probed) ->\n invoke p(exec p putFuel)\"pn_put\"[encode key;W 0;encode result;found;slot]probed=Ok(values,final) ->\n probed=state /\\ values=[W 0] /\\ locals final=locals state /\\\n NamePromotionMemoPhysical(heap final)(namePromotionMemoBind memo key result) /\\\n NameMemoPutEffect(heap state)key result found slot(heap final) /\\ NameMemoWriteFrame(heap state)(heap final) /\\\n (forall graph,NameStores graph(heap state) -> NameStores graph(heap final)) /\\\n (NameStringSlices(heap state) -> NameStringSlices(heap final)) /\\\n (PoolOK(heap state) -> PoolOK(heap final)) /\\ PoolSlKeep(heap state)(heap final)."
+      },
+      "pn_find_sound_hit": {
+        "kind": "Theorem",
+        "line": 84,
+        "sha256": "6e9749d2a1b7b2b086b7820f50423aba4d8ef89a2c3ee6cbdb9409953e707608",
+        "statement_or_definition": "Theorem pn_find_sound_hit st memo p fuel state key slot steps final :\n NamePromotionMemoSound st memo -> NamePromotionMemoPhysical(heap state)memo ->\n lookup p \"pn_find\"=Some AguaCheckerSourceFn1310 ->\n invoke p(exec p fuel)\"pn_find\"[encode key;W 0]state=Ok([W 1;slot;steps],final) ->\n final=state /\\ exists result,memo key=Some result /\\\n memoValue namePromotionMemoSchema(heap state)slot=encode result /\\ NamePromotionMemoEntry st key result."
+      },
+      "pn_put_actual": {
+        "kind": "Theorem",
+        "line": 117,
+        "sha256": "56e9b2ca1b934753a1f6ea49c90f7741a5fdd8f25186baf30535cb0a5b1774c8",
+        "statement_or_definition": "Theorem pn_put_actual p fuel state key result found slot steps values final memo :\n lookup p \"pn_put\"=Some AguaCheckerSourceFn1311 -> NamePromotionMemoPhysical(heap state)memo ->\n memoFindModel namePromotionMemoSchema(heap state)(encode key)(W 0)=[found;slot;steps] ->\n invoke p(exec p fuel)\"pn_put\"[encode key;W 0;encode result;found;slot]state=Ok(values,final) ->\n values=[W 0] /\\ locals final=locals state /\\\n NamePromotionMemoPhysical(heap final)(namePromotionMemoBind memo key result) /\\\n NameMemoPutEffect(heap state)key result found slot(heap final) /\\ NameMemoWriteFrame(heap state)(heap final)."
+      },
+      "pn_put_literal": {
+        "kind": "Theorem",
+        "line": 32,
+        "sha256": "ceff5efa4937f4ea536be356370a6f80976ae6a234183daea461421212b9d627",
+        "statement_or_definition": "Theorem pn_put_literal : exactMemoPut namePromotionMemoSchema(memoGrowBlock namePromotionMemoSchema)=AguaCheckerSourceFn1311."
+      }
+    },
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionMemoCalls.v",
+    "sha256": "520323823e418221210fca127e17b7eaedb5d1b247680618de21a162bbe1bc6c"
+  },
+  "AguaLArenaNamePromotionMemoCodec": {
+    "declarations": {
+      "NamePromotionMemo": {
+        "kind": "Definition",
+        "line": 17,
+        "sha256": "e89fdf4e29765dc641517924db7ab2394da740bd6d9f54888c2fea9bb707f934",
+        "statement_or_definition": "Definition NamePromotionMemo := handle NameKind -> option(handle NameKind)."
+      },
+      "NamePromotionMemoValue": {
+        "kind": "Definition",
+        "line": 23,
+        "sha256": "5aee63bbe4495d0081d7bcee4e58a1d25d106e2409cc356b21668d4da1e58860",
+        "statement_or_definition": "Definition NamePromotionMemoValue (_:mem)(stored:word)(result:handle NameKind) : Prop :=\n stored=encode result."
+      },
+      "namePromotionMemoBind": {
+        "kind": "Definition",
+        "line": 19,
+        "sha256": "442dbaff7100a9d380f415fec3e4b2fe016a611387cf0bca842a7d17e7e22020",
+        "statement_or_definition": "Definition namePromotionMemoBind (memo:NamePromotionMemo)(key result:handle NameKind) : NamePromotionMemo :=\n fun other=>if nParentEq other key then Some result else memo other."
+      },
+      "namePromotionMemoCodec": {
+        "kind": "Definition",
+        "line": 39,
+        "sha256": "9367bd1e22d031045b199bbc54ec77fea457a95f861dd752be78f06b7fe65b41",
+        "statement_or_definition": "Definition namePromotionMemoCodec : memoCodec(handle NameKind) :=\n MemoCodec(handle NameKind)(fun a _=>decode a)(fun h=>(encode h,W 0))\n  (fun a b=>U a<hmodulus /\\ b=W 0)name_memo_codec_roundtrip name_memo_codec_not_tombstone."
+      },
+      "namePromotionMemoEmpty": {
+        "kind": "Definition",
+        "line": 18,
+        "sha256": "040d4c36ea366b1a3367863900a45edddb1986681732cf5c81c5146f129ee206",
+        "statement_or_definition": "Definition namePromotionMemoEmpty : NamePromotionMemo := fun _=>None."
+      },
+      "namePromotionMemoSchema": {
+        "kind": "Definition",
+        "line": 16,
+        "sha256": "15c1636cd0fc2c09af90dadf63f80dd7037f06cb65351128556d7cf8242bc865",
+        "statement_or_definition": "Definition namePromotionMemoSchema := MemoSchema 146(W 140)."
+      },
+      "namePromotionMemoWords": {
+        "kind": "Definition",
+        "line": 21,
+        "sha256": "90e431314aa0442c8f74aca224b93178a971ac19316b099b840086da0b5a5527",
+        "statement_or_definition": "Definition namePromotionMemoWords (memo:NamePromotionMemo)(key:word) : option word :=\n if U key <? hmodulus then option_map encode(memo(decode key))else None."
+      },
+      "name_memo_bind_here": {
+        "kind": "Theorem",
+        "line": 58,
+        "sha256": "6d2c761f7e76c068e2bb1d66b8dd715cecbdc5c49bfc06d1171cd6a34de63b0b",
+        "statement_or_definition": "Theorem name_memo_bind_here memo key result : namePromotionMemoBind memo key result key=Some result."
+      },
+      "name_memo_bind_other": {
+        "kind": "Theorem",
+        "line": 60,
+        "sha256": "c6bf292cab8bb06148b9ca4d0e39a0093fa61d843d71838dfdfa4bbad80d0a4a",
+        "statement_or_definition": "Theorem name_memo_bind_other memo key result other : other<>key ->\n namePromotionMemoBind memo key result other=memo other."
+      },
+      "name_memo_bounded_not_tombstone": {
+        "kind": "Lemma",
+        "line": 28,
+        "sha256": "66dbb474fd8768125dd4fbd77442933395250f2f75f9e38d319fe9f4324d42e6",
+        "statement_or_definition": "Lemma name_memo_bounded_not_tombstone w : U w<hmodulus -> w<>tombstone."
+      },
+      "name_memo_codec_not_tombstone": {
+        "kind": "Lemma",
+        "line": 37,
+        "sha256": "2ef5388c0ba0839c07d5fc93197e40d588f419e67297a68de97312c980438bfa",
+        "statement_or_definition": "Lemma name_memo_codec_not_tombstone a b : U a<hmodulus /\\ b=W 0 -> a<>tombstone."
+      },
+      "name_memo_codec_roundtrip": {
+        "kind": "Lemma",
+        "line": 34,
+        "sha256": "7d6c67fe14645372905aa17642d6e50d97eeb2f888c9d7c797fdbd5d96b4c214",
+        "statement_or_definition": "Lemma name_memo_codec_roundtrip a b : U a<hmodulus /\\ b=W 0 ->\n (encode(@decode NameKind a),W 0)=(a,b)."
+      },
+      "name_memo_encoded_fit": {
+        "kind": "Lemma",
+        "line": 26,
+        "sha256": "67daa524962b044888cb47d084b85f48ca966ff1fa430a7bca75f666cfb0f0e4",
+        "statement_or_definition": "Lemma name_memo_encoded_fit (h:handle NameKind) : U(encode h)<hmodulus."
+      },
+      "name_memo_key_allowed": {
+        "kind": "Lemma",
+        "line": 32,
+        "sha256": "034b73a66c8e129e81117112cdc58a177abda493116479a9f98efdb1c6535daa",
+        "statement_or_definition": "Lemma name_memo_key_allowed (h:handle NameKind) : encode h<>tombstone."
+      },
+      "name_memo_words_bind": {
+        "kind": "Theorem",
+        "line": 66,
+        "sha256": "4b2af9083c9970eec1fe9049e0a037eed2a271401c61cca4a3434dda3eb1a435",
+        "statement_or_definition": "Theorem name_memo_words_bind memo key result wordKey :\n namePromotionMemoWords(namePromotionMemoBind memo key result)wordKey=\n bindFront(namePromotionMemoWords memo)(encode key)(encode result)wordKey."
+      },
+      "name_memo_words_empty": {
+        "kind": "Theorem",
+        "line": 56,
+        "sha256": "a0af6a5cd5f3efa5a64eac3e01eec501d4090be15bea9dfc4b2a57853780ed44",
+        "statement_or_definition": "Theorem name_memo_words_empty key : namePromotionMemoWords namePromotionMemoEmpty key=None."
+      },
+      "name_memo_words_encoded": {
+        "kind": "Theorem",
+        "line": 43,
+        "sha256": "db1d0b10de190a1d21609dc00b881fcaadb1af722a8d5907d7f3d69f284cbe36",
+        "statement_or_definition": "Theorem name_memo_words_encoded memo (key:handle NameKind) :\n namePromotionMemoWords memo(encode key)=option_map encode(memo key)."
+      },
+      "name_memo_words_some": {
+        "kind": "Theorem",
+        "line": 48,
+        "sha256": "58ec8bb12f135b4931a0687f322c875e80952f64e532f024a64ffa3bfcdc6d1f",
+        "statement_or_definition": "Theorem name_memo_words_some memo key value : namePromotionMemoWords memo key=Some value ->\n U key<hmodulus /\\ exists result,memo(decode key)=Some result /\\ value=encode result."
+      }
+    },
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionMemoCodec.v",
+    "sha256": "810a851a808e5e16ec3291f7bbaa297db6b62d8e521632d1ffa85f9f720de9b7"
+  },
+  "AguaLArenaNamePromotionMemoFrames": {
+    "declarations": {
+      "NameMemoWriteFrame": {
+        "kind": "Definition",
+        "line": 30,
+        "sha256": "e21c29710012f834fb95744d7696c9dc1fce1aa84c21ae7cfa922a275dd87730",
+        "statement_or_definition": "Definition NameMemoWriteFrame := StoreFrame 146 146(W 140)."
+      },
+      "name_memo_alloc0_frame": {
+        "kind": "Theorem",
+        "line": 180,
+        "sha256": "6467fd5bae36bfbde36833304c5a7b81c7cac22805316baaf68db7295e8ccb70",
+        "statement_or_definition": "Theorem name_memo_alloc0_frame m length : MemoFrame namePromotionMemoSchema m(alloc0Mem m length)."
+      },
+      "name_memo_constructor_frame": {
+        "kind": "Theorem",
+        "line": 145,
+        "sha256": "8f83a2e19fee137374f6aaedbe9752b2c44fb801ec785654714d0a80c86b8897",
+        "statement_or_definition": "Theorem name_memo_constructor_frame c m final : ConstructorFrame c m final ->\n MemoFrame namePromotionMemoSchema m final."
+      },
+      "name_memo_copy0_memory_frame": {
+        "kind": "Theorem",
+        "line": 194,
+        "sha256": "bd38f5a512cf77bab0b51cd18ebc80d097b1c3a07367ed961b3933c5f8aee69c",
+        "statement_or_definition": "Theorem name_memo_copy0_memory_frame m offset length :\n MemoFrame namePromotionMemoSchema m\n  (cp0W(alloc0Mem m length)(alloc0Q m)offset length(W 0))."
+      },
+      "name_memo_copy_frame": {
+        "kind": "Theorem",
+        "line": 162,
+        "sha256": "d763f6ed7c09b1002e9dc63a43fadd97e2ba1974929fc7b3eb0a3f504811e9b4",
+        "statement_or_definition": "Theorem name_memo_copy_frame m final : PoolCopyFrame m final -> MemoFrame namePromotionMemoSchema m final."
+      },
+      "name_memo_counter_frame": {
+        "kind": "Lemma",
+        "line": 38,
+        "sha256": "b44fad4b9f59402172e4ecc8d269c0c9f1a7cfd3a888b12d529cff911895f205",
+        "statement_or_definition": "Lemma name_memo_counter_frame m value :\n NameMemoWriteFrame m(set64 m(tier0 1)(add(W 140)(W 1))value)."
+      },
+      "name_memo_cp0W_frame": {
+        "kind": "Theorem",
+        "line": 187,
+        "sha256": "f31d28d8bdf5747052b6a3d27d0f6080444919c5b3ea70ee716434e2a4d15bc1",
+        "statement_or_definition": "Theorem name_memo_cp0W_frame m q offset length cursor :\n MemoFrame namePromotionMemoSchema m(cp0W m q offset length cursor)."
+      },
+      "name_memo_frame_trans": {
+        "kind": "Theorem",
+        "line": 168,
+        "sha256": "73d873944478d3669577646418f6f1997cb803fc74b8d9164d1a17cb06c72322",
+        "statement_or_definition": "Theorem name_memo_frame_trans m middle final :\n MemoFrame namePromotionMemoSchema m middle -> MemoFrame namePromotionMemoSchema middle final ->\n MemoFrame namePromotionMemoSchema m final."
+      },
+      "name_memo_fresh_frame": {
+        "kind": "Theorem",
+        "line": 45,
+        "sha256": "85692976a169208b165cd153302d36ece4cdc8895cac9356ec21f26c1f00b8d0",
+        "statement_or_definition": "Theorem name_memo_fresh_frame m slot epoch key1 key2 value count :\n NameMemoWriteFrame m(memoFreshMemory namePromotionMemoSchema m slot epoch key1 key2 value count)."
+      },
+      "name_memo_grow_at_frame": {
+        "kind": "Theorem",
+        "line": 73,
+        "sha256": "9e5a96dc325a672612843954c0c6567c4121271479faeaa0fbe114aeae56a660",
+        "statement_or_definition": "Theorem name_memo_grow_at_frame epoch base count m final moved :\n memoGrowAt namePromotionMemoSchema epoch base count m=Some(final,moved) -> NameMemoWriteFrame m final."
+      },
+      "name_memo_grow_header_frame": {
+        "kind": "Lemma",
+        "line": 65,
+        "sha256": "353bc93c4b02a2a5eb55214db4b51ffc9d18969ef8814f7fbf7f2230bcfa4fc6",
+        "statement_or_definition": "Lemma name_memo_grow_header_frame m epoch base count live :\n NameMemoWriteFrame m(memoGrowMemory namePromotionMemoSchema m epoch base count live)."
+      },
+      "name_memo_growth_frame": {
+        "kind": "Lemma",
+        "line": 54,
+        "sha256": "232c21f7acf83995b15a3d69d42eac4f7aa417ab7930b9993a514ccc004dd385",
+        "statement_or_definition": "Lemma name_memo_growth_frame m final :\n GrowthFrame(tier0 146)m final -> NameMemoWriteFrame m final."
+      },
+      "name_memo_name_slices": {
+        "kind": "Theorem",
+        "line": 120,
+        "sha256": "d371431d4b18277289ce26487dbfe6ea437dde2588f1afb22677829180e788af",
+        "statement_or_definition": "Theorem name_memo_name_slices m final : NameMemoWriteFrame m final ->\n NameStringSlices m -> NameStringSlices final."
+      },
+      "name_memo_name_stores": {
+        "kind": "Theorem",
+        "line": 112,
+        "sha256": "1ee55ab3bc9e5c23a7615856f9c3312043924c08627c99d619f2afcf86e69ef6",
+        "statement_or_definition": "Theorem name_memo_name_stores graph m final : NameMemoWriteFrame m final ->\n NameStores graph m -> NameStores graph final."
+      },
+      "name_memo_physical_frame": {
+        "kind": "Theorem",
+        "line": 199,
+        "sha256": "81c2e03cd94b527ae37667a411a883bc2bf9de91a89f2d385f04f23a5d7e81e8",
+        "statement_or_definition": "Theorem name_memo_physical_frame m final memo : MemoFrame namePromotionMemoSchema m final ->\n NamePromotionMemoPhysical m memo -> NamePromotionMemoPhysical final memo."
+      },
+      "name_memo_pool_arrays": {
+        "kind": "Theorem",
+        "line": 98,
+        "sha256": "cbf8530a754e9f21a5173bd5194421084e41595208c689fd61e9ebf050ecca41",
+        "statement_or_definition": "Theorem name_memo_pool_arrays m final : NameMemoWriteFrame m final ->\n words final(tier0 0)=words m(tier0 0) /\\\n words final(Tiered 0 true)=words m(Tiered 0 true) /\\\n words final(tier0 62)=words m(tier0 62)."
+      },
+      "name_memo_pool_fields": {
+        "kind": "Theorem",
+        "line": 103,
+        "sha256": "f15e1a121c987d18f9310031835c884848f17acc7e9ab6cb22a36cb8baa3d115",
+        "statement_or_definition": "Theorem name_memo_pool_fields m final : NameMemoWriteFrame m final ->\n poolTop final=poolTop m /\\ poolSavedTop final=poolSavedTop m /\\ scratchFlag final=scratchFlag m."
+      },
+      "name_memo_pool_keep": {
+        "kind": "Theorem",
+        "line": 130,
+        "sha256": "f14fd3a2ca18334f6dd69eeb54a0abf5f3aedfe46b3b39277dc7e5a97e97e1e3",
+        "statement_or_definition": "Theorem name_memo_pool_keep m final : NameMemoWriteFrame m final -> PoolSlKeep m final."
+      },
+      "name_memo_pool_ok": {
+        "kind": "Theorem",
+        "line": 136,
+        "sha256": "0bc10ebcf5c959e08c5cebc179cd33af8fa8ccba2fe2f10505bbfc5003e066aa",
+        "statement_or_definition": "Theorem name_memo_pool_ok m final : NameMemoWriteFrame m final -> PoolOK m -> PoolOK final."
+      },
+      "name_memo_reflag_frame": {
+        "kind": "Theorem",
+        "line": 154,
+        "sha256": "8be93de2b7e21d686b723a7a46ef23d8c283a87a726afde41fdf0b17ec6e782b",
+        "statement_or_definition": "Theorem name_memo_reflag_frame m saved : MemoFrame namePromotionMemoSchema m(reflagMemory m saved)."
+      },
+      "name_memo_store_read_frame": {
+        "kind": "Theorem",
+        "line": 86,
+        "sha256": "100211d156a57cde9406f522c5255b70e9a620c116eb10fa0f3eb851cd41429b",
+        "statement_or_definition": "Theorem name_memo_store_read_frame c m final :\n NameMemoWriteFrame m final -> StoreReadFrame(constructorSchema c)m final."
+      },
+      "name_memo_top_frame": {
+        "kind": "Theorem",
+        "line": 174,
+        "sha256": "ae8d7b4f8c717bd7b289336226f3b351aa400ff4c2a3c38c063d2a5f6c296027",
+        "statement_or_definition": "Theorem name_memo_top_frame m top : MemoFrame namePromotionMemoSchema m(set64 m(tier0 1)(W 0)top)."
+      },
+      "name_memo_value_frame": {
+        "kind": "Theorem",
+        "line": 42,
+        "sha256": "5070737913663ae28828040d9ecfe83999efe57d6a1d99e71ff6cc1edb1aa1ba",
+        "statement_or_definition": "Theorem name_memo_value_frame m slot value :\n NameMemoWriteFrame m(memoSetValue namePromotionMemoSchema m slot value)."
+      },
+      "name_memo_word_frame": {
+        "kind": "Lemma",
+        "line": 32,
+        "sha256": "8c77ff72ddcea2319394ef7143f5d3635de90d65eff03a9878e05b769c4eac2b",
+        "statement_or_definition": "Lemma name_memo_word_frame m i value :\n NameMemoWriteFrame m(set64 m(tier0 146)i value)."
+      }
+    },
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionMemoFrames.v",
+    "sha256": "c2972905b6352969de1bb29d6392d17d1424abda726e655e57671c54ccdf8c56"
+  },
+  "AguaLArenaNamePromotionMemoPhysical": {
+    "declarations": {
+      "NamePromotionMemoPhysical": {
+        "kind": "Definition",
+        "line": 16,
+        "sha256": "21dd34c3217acda7d147c6a61bb83435ee4d9daf2e6fad0e6bb1baf46dfcaddf",
+        "statement_or_definition": "Definition NamePromotionMemoPhysical m memo :=\n MemoRelation(handle NameKind)(handle NameKind)namePromotionMemoSchema\n  namePromotionMemoCodec NamePromotionMemoValue m memo."
+      },
+      "name_memo_physical_bind_from_front": {
+        "kind": "Theorem",
+        "line": 67,
+        "sha256": "75a5ca560f36eb9b100f920c7faaae37fc3b4f1703aa126fa04c6b498715cc53",
+        "statement_or_definition": "Theorem name_memo_physical_bind_from_front m memo key result :\n FrontSparseRelation namePromotionMemoSchema m\n  (bindFront(namePromotionMemoWords memo)(encode key)(encode result)) ->\n NamePromotionMemoPhysical m(namePromotionMemoBind memo key result)."
+      },
+      "name_memo_physical_empty_from_front": {
+        "kind": "Theorem",
+        "line": 76,
+        "sha256": "816867d333b0d9b315c47eb49c67734e07f3b9488ad32b7ad315a4fa10e3fa78",
+        "statement_or_definition": "Theorem name_memo_physical_empty_from_front m :\n FrontSparseRelation namePromotionMemoSchema m(fun _=>None) ->\n NamePromotionMemoPhysical m namePromotionMemoEmpty."
+      },
+      "name_memo_physical_from_front": {
+        "kind": "Theorem",
+        "line": 43,
+        "sha256": "e4d02289c6e69ea341e1e125e8dac01931ee925269f4f13c27e45f38767cc7df",
+        "statement_or_definition": "Theorem name_memo_physical_from_front m memo sparse :\n (forall key,sparse key=namePromotionMemoWords memo key) ->\n FrontSparseRelation namePromotionMemoSchema m sparse -> NamePromotionMemoPhysical m memo."
+      },
+      "name_memo_physical_pointwise": {
+        "kind": "Theorem",
+        "line": 93,
+        "sha256": "6f86ce940773f9d747d9b6facdc148c0b2e5d2acc831700abf7e49d70379e1df",
+        "statement_or_definition": "Theorem name_memo_physical_pointwise m before after :\n (forall key,before key=after key) -> NamePromotionMemoPhysical m before -> NamePromotionMemoPhysical m after."
+      },
+      "name_memo_physical_to_front": {
+        "kind": "Theorem",
+        "line": 20,
+        "sha256": "f5bdd11643d7ba972f1c1a0d053f3aed1d3a2693c870ad2dc93507ee09b6540b",
+        "statement_or_definition": "Theorem name_memo_physical_to_front m memo : NamePromotionMemoPhysical m memo ->\n FrontSparseRelation namePromotionMemoSchema m(namePromotionMemoWords memo)."
+      },
+      "name_memo_physical_zero": {
+        "kind": "Theorem",
+        "line": 86,
+        "sha256": "accfc584b79e75c2ed5859f0f1d9426503ec7f6ce8938fa1b0aa8474cf9dd472",
+        "statement_or_definition": "Theorem name_memo_physical_zero m :\n U(memoControl namePromotionMemoSchema)+2<=Z.of_nat(List.length(words m(tier0 1))) ->\n (forall x,readWord m(tier0 1)x=W 0) ->\n (forall x,readWord m(tier0(memoArray namePromotionMemoSchema))x=W 0) ->\n NamePromotionMemoPhysical m namePromotionMemoEmpty."
+      }
+    },
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionMemoPhysical.v",
+    "sha256": "86da89803ec0e0666affc172f09bc456eed4d4f678486b78490f6d39f69c82eb"
+  },
+  "AguaLArenaNamePromotionMemoSound": {
+    "declarations": {
+      "NamePromotionMemoEntry": {
+        "kind": "Definition",
+        "line": 19,
+        "sha256": "a68c1d0ec9c48784d4475afa0f1985cc186af2e4dc0d31c6938da516fd6b8959",
+        "statement_or_definition": "Definition NamePromotionMemoEntry st key result : Prop :=\n NLive st key /\\ NLive st result /\\ persistent result=true /\\ nDenote st result=nDenote st key."
+      },
+      "NamePromotionMemoSound": {
+        "kind": "Definition",
+        "line": 21,
+        "sha256": "084a3ce7afe6f0135469e7a6f872b427321e4f7483c024de82cd1b268829db40",
+        "statement_or_definition": "Definition NamePromotionMemoSound st (memo:NamePromotionMemo) : Prop :=\n forall key result,memo key=Some result -> NamePromotionMemoEntry st key result."
+      },
+      "name_memo_entry_append": {
+        "kind": "Theorem",
+        "line": 42,
+        "sha256": "d0eb731ba6ef560167b1fa103b123340da4ec343b6f89df60582ef9c4a73b6da",
+        "statement_or_definition": "Theorem name_memo_entry_append hashes st rank view key result :\n NRankAt st rank -> NamePromotionMemoEntry st key result ->\n NamePromotionMemoEntry(nPersistentAppend hashes st view)key result."
+      },
+      "name_memo_entry_identity": {
+        "kind": "Theorem",
+        "line": 30,
+        "sha256": "d8e9c35f72ac6ebad215b1f6a2b5f730988fb5b99127f2b3aa8a6ed0cb9edbde",
+        "statement_or_definition": "Theorem name_memo_entry_identity st key : NLive st key -> persistent key=true ->\n NamePromotionMemoEntry st key key."
+      },
+      "name_memo_sound_append": {
+        "kind": "Theorem",
+        "line": 52,
+        "sha256": "3499c2b2a969826a8dc018f7244fb212e0d79b59673e36b9df6a4ee1c27a578c",
+        "statement_or_definition": "Theorem name_memo_sound_append hashes st rank view memo :\n NRankAt st rank -> NamePromotionMemoSound st memo ->\n NamePromotionMemoSound(nPersistentAppend hashes st view)memo."
+      },
+      "name_memo_sound_bind": {
+        "kind": "Theorem",
+        "line": 33,
+        "sha256": "c8e3ee25ef52d4fda1229e3b5512ffefd02a3c036f59f416cd54017a7913bb93",
+        "statement_or_definition": "Theorem name_memo_sound_bind st memo key result :\n NamePromotionMemoSound st memo -> NamePromotionMemoEntry st key result ->\n NamePromotionMemoSound st(namePromotionMemoBind memo key result)."
+      },
+      "name_memo_sound_checked": {
+        "kind": "Theorem",
+        "line": 59,
+        "sha256": "749bb6853f1c91e0d2ae19bfcb0c7a18857675911b84628ec6c3df68b2e36048",
+        "statement_or_definition": "Theorem name_memo_sound_checked hashes st rank view returned after memo :\n NRankAt st rank -> NamePromotionMemoSound st memo ->\n nPersistentInternChecked hashes st view=Some(returned,after) ->\n NamePromotionMemoSound after memo."
+      },
+      "name_memo_sound_empty": {
+        "kind": "Theorem",
+        "line": 24,
+        "sha256": "7d5ed36cc1aa5d38e344a240582830a270e68c50e48531164c7f33b1bfe9f3af",
+        "statement_or_definition": "Theorem name_memo_sound_empty st : NamePromotionMemoSound st namePromotionMemoEmpty."
+      },
+      "name_memo_sound_hit": {
+        "kind": "Theorem",
+        "line": 26,
+        "sha256": "7dd49c75984cb2b93896b08ae4719ef1a4bbe3274f987a5c373fbf821b64881c",
+        "statement_or_definition": "Theorem name_memo_sound_hit st memo key result :\n NamePromotionMemoSound st memo -> memo key=Some result ->\n NLive st key /\\ NLive st result /\\ persistent result=true /\\ nDenote st result=nDenote st key."
+      },
+      "name_memo_sound_pointwise": {
+        "kind": "Theorem",
+        "line": 71,
+        "sha256": "43492efe656b2845c70185a14b9ace8178d11131b1d6d0e6ede3d75b87771584",
+        "statement_or_definition": "Theorem name_memo_sound_pointwise st before after :\n (forall key,before key=after key) -> NamePromotionMemoSound st before -> NamePromotionMemoSound st after."
+      }
+    },
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionMemoSound.v",
+    "sha256": "6250a7102eb77a4444d4ae9a0808dbf3a486152621381b2489046e10e896c7d8"
+  },
+  "AguaLArenaNamePromotionOuterTrace": {
+    "declarations": {
+      "PNOuterMiss": {
+        "kind": "Definition",
+        "line": 16,
+        "sha256": "8a9b8770a9eaa182933396f0684f66d44148177e17effc52a525476b96a69d86",
+        "statement_or_definition": "Definition PNOuterMiss p fuel s value final : Prop :=\n exists armValues armMiddle probeValues probeMiddle putValues putMiddle,\n let armed:=setLocs armMiddle[5]armValues in\n let probed:=setLocs probeMiddle[2;3;4]probeValues in\n let put:=setLocs putMiddle[6]putValues in\n PNCall p fuel \"pn_arm\"[sub(locals s 0)(W 1);locals s 1][5]s armValues armMiddle armed /\\\n PNCall p fuel \"pn_find\"[locals armed 1;W 0][2;3;4]armed probeValues probeMiddle probed /\\\n PNCall p fuel \"pn_put\"[locals probed 1;W 0;locals probed 5;locals probed 2;locals probed 3]\n  [6]probed putValues putMiddle put /\\\n PNPutPath p fuel probed(locals probed 1)(locals probed 5)(locals probed 2)(locals probed 3)\n  putValues putMiddle /\\\n value=locals put 5 /\\ final=put."
+      },
+      "PNOuterPath": {
+        "kind": "Definition",
+        "line": 29,
+        "sha256": "9e04182f787cca75fdb438fe81866419c85f5a9691b5f9ce36834c2223ba237f",
+        "statement_or_definition": "Definition PNOuterPath p fuel s value final : Prop :=\n eqb(locals s 0)(W 0)=false /\\\n ((eqb(handleTierWord(locals s 1))(W 0)=true /\\ value=locals s 1 /\\ final=s) \\/\n  (eqb(handleTierWord(locals s 1))(W 0)=false /\\\n   exists foundValues foundMiddle,\n   let found:=setLocs foundMiddle[2;3;4]foundValues in\n   PNCall p fuel \"pn_find\"[locals s 1;W 0][2;3;4]s foundValues foundMiddle found /\\\n   ((eqb(locals found 2)(W 0)=false /\\ evalE pnMemoValueExpr found=Ok value /\\ final=found) \\/\n    (eqb(locals found 2)(W 0)=true /\\ PNOuterMiss p fuel found value final))))."
+      },
+      "pn_outer_body_step": {
+        "kind": "Theorem",
+        "line": 66,
+        "sha256": "c0869cd55b0b71f6c29a9cbdd722a4444579f04917db9bde7db802111d183dbf",
+        "statement_or_definition": "Theorem pn_outer_body_step p fuel s signal final :\n lookup p \"pn_put\"=Some AguaCheckerSourceFn1311 ->\n step p(exec p fuel)pnOuterBody s=Ok(signal,final) ->\n exists value,signal=Returned[value] /\\ PNOuterPath p fuel s value final."
+      },
+      "pn_outer_miss_saved": {
+        "kind": "Theorem",
+        "line": 95,
+        "sha256": "045e5814d65d1fca843e9c0c4a4498e71a08030b6ecd109b5ae50e4034584059",
+        "statement_or_definition": "Theorem pn_outer_miss_saved p fuel s value final : PNOuterMiss p fuel s value final ->\n locals final 0=locals s 0 /\\ locals final 1=locals s 1 /\\\n exists armValues armMiddle,\n invoke p(exec p fuel)\"pn_arm\"[sub(locals s 0)(W 1);locals s 1]s=Ok(armValues,armMiddle) /\\\n value=hd(W 0)armValues."
+      },
+      "pn_outer_miss_step": {
+        "kind": "Theorem",
+        "line": 39,
+        "sha256": "560e70559f4d0261dd9633555c0619bba93881fc2162b47aab9c734ab1623f07",
+        "statement_or_definition": "Theorem pn_outer_miss_step p fuel s signal final :\n lookup p \"pn_put\"=Some AguaCheckerSourceFn1311 ->\n step p(exec p fuel)pnOuterTail s=Ok(signal,final) ->\n exists value,signal=Returned[value] /\\ PNOuterMiss p fuel s value final."
+      },
+      "promote_n_finite_decomposition": {
+        "kind": "Theorem",
+        "line": 118,
+        "sha256": "af05686e4adc976da7b083fb496030af6478bb109e2eeaef7c5fd4877f51131d",
+        "statement_or_definition": "Theorem promote_n_finite_decomposition p fuel state f h values final :\n lookup p \"promote_n\"=Some AguaCheckerSourceFn1347 ->\n lookup p \"pn_put\"=Some AguaCheckerSourceFn1311 ->\n invoke p(exec p fuel)\"promote_n\"[f;h]state=Ok(values,final) ->\n locals final=locals state /\\ exists rest value last,\n fuel=Datatypes.S rest /\\ values=[value] /\\\n final=State(heap last)(locals state) /\\\n PNOuterPath p rest(State(heap state)(localsInit[f;h]))value last /\\\n f<>W 0 /\\ U(sub f(W 1))=U f-1 /\\\n Z.to_nat(U f)=Datatypes.S(Z.to_nat(U(sub f(W 1))))."
+      },
+      "promote_n_zero_source_fuel_refused": {
+        "kind": "Theorem",
+        "line": 142,
+        "sha256": "6e6dbed3435fcebafdd0aef13bad19b62a5e3c9dec60ad361beccb147193a359",
+        "statement_or_definition": "Theorem promote_n_zero_source_fuel_refused p fuel state h values final :\n lookup p \"promote_n\"=Some AguaCheckerSourceFn1347 ->\n invoke p(exec p fuel)\"promote_n\"[W 0;h]state<>Ok(values,final)."
+      }
+    },
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionOuterTrace.v",
+    "sha256": "35e9d36e9cfdd61439859323e22739769b310e15051f25f2d5dfa0402109e5b2"
+  },
+  "AguaLArenaNamePromotionPutTrace": {
+    "declarations": {
+      "PNPutPath": {
+        "kind": "Definition",
+        "line": 21,
+        "sha256": "293281ec3c3e9237bdc1b90160c5de6921b6522ab23697410cb49ccdbca6c426",
+        "statement_or_definition": "Definition PNPutPath p fuel state key value found slot values final : Prop :=\n exists rest signal last,\n fuel=Datatypes.S rest /\\ values=retVal signal /\\\n final=State(heap last)(locals state) /\\\n let entered:=State(heap state)(localsInit[key;W 0;value;found;slot])in\n ((eqb found(W 0)=true /\\ exists freshSignal fresh,\n   step p(exec p rest)pnPutFreshBody entered=Ok(freshSignal,fresh) /\\\n   ((freshSignal=Normal /\\ step p(exec p rest)pnPutValueTail fresh=Ok(signal,last)) \\/\n    (freshSignal<>Normal /\\ signal=freshSignal /\\ last=fresh))) \\/\n  (eqb found(W 0)=false /\\ step p(exec p rest)pnPutValueTail entered=Ok(signal,last)))."
+      },
+      "pnPutFreshBody": {
+        "kind": "Definition",
+        "line": 20,
+        "sha256": "75fdd50e1c28565eafeb3ba53c25d6fa11572dd47aeaf3ba4d6a81bdcb7a951d",
+        "statement_or_definition": "Definition pnPutFreshBody := memoPutFresh namePromotionMemoSchema(memoGrowBlock namePromotionMemoSchema)."
+      },
+      "pnPutValueTail": {
+        "kind": "Definition",
+        "line": 17,
+        "sha256": "80e76750d483a83fe0337b86eadf9d06a576d806e8215c99ca15838fa9f9e08f",
+        "statement_or_definition": "Definition pnPutValueTail := Seq\n (St64 146(Binary BAdd(Binary BMul(Var 4)(Const(W 4)))(Const(W 3)))(Var 2))\n (Return[Const(W 0)])."
+      },
+      "pn_put_finite_decomposition": {
+        "kind": "Theorem",
+        "line": 32,
+        "sha256": "7eacd0b80501fb1b550683a70839ce42259a4f5eb94e5338f0a650cc9b687a99",
+        "statement_or_definition": "Theorem pn_put_finite_decomposition p fuel state key value found slot values final :\n lookup p \"pn_put\"=Some AguaCheckerSourceFn1311 ->\n invoke p(exec p fuel)\"pn_put\"[key;W 0;value;found;slot]state=Ok(values,final) ->\n locals final=locals state /\\ PNPutPath p fuel state key value found slot values final."
+      }
+    },
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionPutTrace.v",
+    "sha256": "db3ccaaaca5f5a1374610653e2fe9d30b9427fbe7ced355802b48704e76b2612"
+  },
+  "AguaLArenaNamePromotionReadback": {
+    "declarations": {
+      "NameArmFields": {
+        "kind": "Definition",
+        "line": 22,
+        "sha256": "39adf32ec651c583c061a040a9dd9ab22521b524f30c0f895b0c80663adc9c67",
+        "statement_or_definition": "Definition NameArmFields m t i node : Prop := match node with\n |NodeAnon=>True\n |NodeStr parent payload=>\n   field(constructorSchema CStr)m t i(W 0)=parent /\\\n   namePoolBytes m(field(constructorSchema CStr)m t i(W 1))\n    (field(constructorSchema CStr)m t i(W 2))=payload\n |NodeNum parent number=>\n   field(constructorSchema CNum)m t i(W 0)=parent /\\\n   field(constructorSchema CNum)m t i(W 1)=number\n end."
+      },
+      "NameArmRecord": {
+        "kind": "Definition",
+        "line": 32,
+        "sha256": "d86ae2e9c65642ee917ad6f5cda2dc63faec596fb99dedcefa18268cc913f3cc",
+        "statement_or_definition": "Definition NameArmRecord m t i node : Prop :=\n U i<U(count(constructorSchema(nameArmConstructor node))m t) /\\\n NameArmFields m t i node.\n\nLocal Opaque U W field count eqb readWord."
+      },
+      "nameArmConstructor": {
+        "kind": "Definition",
+        "line": 20,
+        "sha256": "653139ee803410f099c34c4a563eeb52eec66da6b1d52b0148277d772be522b6",
+        "statement_or_definition": "Definition nameArmConstructor node := match node with\n |NodeAnon=>CAnon|NodeStr _ _=>CStr|NodeNum _ _=>CNum end."
+      },
+      "name_arm_node_read": {
+        "kind": "Theorem",
+        "line": 37,
+        "sha256": "7bf73788e5e59a45ed9ff22ee8092a936b2ec1f1c3abd085355a106a456aea4b",
+        "statement_or_definition": "Theorem name_arm_node_read m t g i node : physicalNameNode m t g i=Some node ->\n g=nameNodeTag node /\\ NameArmRecord m t i node."
+      },
+      "name_arm_physical_read": {
+        "kind": "Theorem",
+        "line": 57,
+        "sha256": "e89b3535dd8d3eddf67befe0797b07808952bf3ac61cf0096ec9d22876424fcd",
+        "statement_or_definition": "Theorem name_arm_physical_read m raw node : physicalNameView m raw=Some node ->\n U raw<hmodulus /\\ isWide(@decode NameKind raw)=false /\\\n U(handleTierWord raw)<2 /\\\n (handleTierWord raw<>W 0 -> readWord m(tier0 1)(W 1)<>W 0) /\\\n handleTagWord arenaTagTable raw=W(nameNodeTag node) /\\\n handleTierWord raw=W(tier(@decode NameKind raw)) /\\\n handleIndexWord raw=W(index(@decode NameKind raw)) /\\\n NameArmRecord m(handleTierWord raw)(handleIndexWord raw)node."
+      },
+      "name_arm_raw_roundtrip": {
+        "kind": "Theorem",
+        "line": 87,
+        "sha256": "1e4b95847d9a2d721a02e1213817e81e269b3d1aadac54eaad7ba8b4b1553f17",
+        "statement_or_definition": "Theorem name_arm_raw_roundtrip raw : U raw<hmodulus ->\n encode(@decode NameKind raw)=raw."
+      }
+    },
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionReadback.v",
+    "sha256": "b7440cb61f31b1c8340761e6f9e40256a4e316d1d214e8709f5ec80e90113375"
+  },
+  "AguaLArenaNamePromotionReaderExpr": {
+    "declarations": {
+      "pnArmClosedGuard": {
+        "kind": "Definition",
+        "line": 26,
+        "sha256": "2a1e38cce331ab4d0af2ef86e56b812cdf842119950fce4e9ffb23c563e1d342",
+        "statement_or_definition": "Definition pnArmClosedGuard := CAnd(Compare Ne(Var 3)(Const(W 0)))\n (Compare Eq(Ld64 1(Const(W 1)))(Const(W 0)))."
+      },
+      "pnArmCountGuard": {
+        "kind": "Definition",
+        "line": 30,
+        "sha256": "360ea420206fb1e33ddd2b1bbe62220b37383cc95400215da4f135391e235d36",
+        "statement_or_definition": "Definition pnArmCountGuard node := Compare Ule(pnArmCountRead node)(Var 4)."
+      },
+      "pnArmCountRead": {
+        "kind": "Definition",
+        "line": 28,
+        "sha256": "dc466a944e1fcf75160d490409a42dcedd81d9d97f5ec591c48764833e4c5a0a",
+        "statement_or_definition": "Definition pnArmCountRead node := Ld64 1(Binary BAdd\n (Const(countAddress(constructorSchema(nameArmConstructor node))))(Var 3))."
+      },
+      "pnArmIndexRead": {
+        "kind": "Definition",
+        "line": 24,
+        "sha256": "93b3a3d44d02699d602d8dffb482511a3e47d16ae07c8872c8f7b3debd7cad2b",
+        "statement_or_definition": "Definition pnArmIndexRead := handleIndexExpr(Var 1)."
+      },
+      "pnArmNumberParent": {
+        "kind": "Definition",
+        "line": 36,
+        "sha256": "bcb361e62708a8f7fa98e315775eb2261596d05b5f50b898859157493a87f0ae",
+        "statement_or_definition": "Definition pnArmNumberParent := Ld64T 37(Var 3)(Binary BMul(Var 4)(Const(W 2)))."
+      },
+      "pnArmNumberValue": {
+        "kind": "Definition",
+        "line": 37,
+        "sha256": "860c3ce388b7d5c8645cd0d8ebf837fa01139b95a568cd616b869af8866ad4b3",
+        "statement_or_definition": "Definition pnArmNumberValue := Ld64T 37(Var 3)\n (Binary BAdd(Binary BMul(Var 4)(Const(W 2)))(Const(W 1)))."
+      },
+      "pnArmStringLength": {
+        "kind": "Definition",
+        "line": 34,
+        "sha256": "ca6cbed2cc37d50185d258548649641c9f50cdcd4753b4b05bc950ac98d127fa",
+        "statement_or_definition": "Definition pnArmStringLength := Ld64T 35(Var 3)\n (Binary BAdd(Binary BMul(Var 4)(Const(W 4)))(Const(W 2)))."
+      },
+      "pnArmStringOffset": {
+        "kind": "Definition",
+        "line": 32,
+        "sha256": "e96f7d8b684d14cd9ea962ecb254c43726f02d118c30b3658e2f4539ed103189",
+        "statement_or_definition": "Definition pnArmStringOffset := Ld64T 35(Var 3)\n (Binary BAdd(Binary BMul(Var 4)(Const(W 4)))(Const(W 1)))."
+      },
+      "pnArmStringParent": {
+        "kind": "Definition",
+        "line": 31,
+        "sha256": "afd189324bbb00c9dcc04f688b382f5e9e8f1a95f144f0e72aaff7653b0909a1",
+        "statement_or_definition": "Definition pnArmStringParent := Ld64T 35(Var 3)(Binary BMul(Var 4)(Const(W 4)))."
+      },
+      "pnArmTagRead": {
+        "kind": "Definition",
+        "line": 22,
+        "sha256": "7d8df2928cdd27c63fd5298021e7fbb76c670580527d56c376a77c01c6ffe4fe",
+        "statement_or_definition": "Definition pnArmTagRead := Ldc AguaCheckerSourceData0000(handleTagExpr(Var 1))."
+      },
+      "pnArmTierRead": {
+        "kind": "Definition",
+        "line": 23,
+        "sha256": "c0968c84e9397e02f0f98f06ae2f54f78a5fbf94b823afe6307ee2dbb4dd04d7",
+        "statement_or_definition": "Definition pnArmTierRead := handleTierExpr(Var 1)."
+      },
+      "pnArmWidthGuard": {
+        "kind": "Definition",
+        "line": 25,
+        "sha256": "e2f9703745112647f553eef67e83189dd0f4ace342faf17a2d4544d7458d06d9",
+        "statement_or_definition": "Definition pnArmWidthGuard := Compare Ult(Const(W 4294967295))(Var 1)."
+      },
+      "pn_arm_add_read": {
+        "kind": "Lemma",
+        "line": 111,
+        "sha256": "9dbdf504db4a75fc0934e3c5fbd9c5030f206bfb290dc23ede1dacbd850186b4",
+        "statement_or_definition": "Lemma pn_arm_add_read s a width slot value :\n evalE(Ld64T a(Var 3)(Binary BAdd(Binary BMul(Var 4)(Const width))(Const slot)))s=Ok value ->\n readWord(heap s)(tierA a(locals s 3))(add(mul(locals s 4)width)slot)=value."
+      },
+      "pn_arm_checked_read": {
+        "kind": "Lemma",
+        "line": 49,
+        "sha256": "85e92c3b393b923db1995c8be9bb45bc920ac7f6ffee293b144239b90e387a31",
+        "statement_or_definition": "Lemma pn_arm_checked_read m a i value : ld64 m a i=Ok value -> readWord m a i=value."
+      },
+      "pn_arm_closed_guard": {
+        "kind": "Theorem",
+        "line": 77,
+        "sha256": "08d216d78948f467fe5603660b347bf58eae4d458c2c8c86c87e12d0e4c8aee0",
+        "statement_or_definition": "Theorem pn_arm_closed_guard s :\n (locals s 3<>W 0 -> readWord(heap s)(tier0 1)(W 1)<>W 0) ->\n forall b,evalC pnArmClosedGuard s=Ok b -> b=false."
+      },
+      "pn_arm_count_guard": {
+        "kind": "Theorem",
+        "line": 96,
+        "sha256": "7a2a8ced3de7cb90d0efe25f4179ef831c6ab123231b0d4abc08e06ab234e80d",
+        "statement_or_definition": "Theorem pn_arm_count_guard s node b :\n NameArmRecord(heap s)(locals s 3)(locals s 4)node ->\n evalC(pnArmCountGuard node)s=Ok b -> b=false."
+      },
+      "pn_arm_count_read": {
+        "kind": "Theorem",
+        "line": 90,
+        "sha256": "75a7d284d8cd4526065d452cb04d2b39bd54e16efc34985d65bf0b8b0a11b986",
+        "statement_or_definition": "Theorem pn_arm_count_read s node value : evalE(pnArmCountRead node)s=Ok value ->\n value=count(constructorSchema(nameArmConstructor node))(heap s)(locals s 3)."
+      },
+      "pn_arm_handle_expr_reads": {
+        "kind": "Theorem",
+        "line": 56,
+        "sha256": "5398e4a0628fbb4df0ce79322373337a3cec3833dd1da207dadd6b32462c59db",
+        "statement_or_definition": "Theorem pn_arm_handle_expr_reads s g : evalE pnArmTagRead s=Ok g ->\n g=handleTagWord arenaTagTable(locals s 1) /\\\n evalE pnArmTierRead s=Ok(handleTierWord(locals s 1)) /\\\n evalE pnArmIndexRead s=Ok(handleIndexWord(locals s 1))."
+      },
+      "pn_arm_literal_count_reads": {
+        "kind": "Theorem",
+        "line": 40,
+        "sha256": "acbf80a6e6453439e513b3c513f7613fbb490cb72956b7edeb30dc62e97926cd",
+        "statement_or_definition": "Theorem pn_arm_literal_count_reads parent payload number :\n pnArmCountRead NodeAnon=Ld64 1(Binary BAdd(Const(W 34))(Var 3)) /\\\n pnArmCountRead(NodeStr parent payload)=Ld64 1(Binary BAdd(Const(W 36))(Var 3)) /\\\n pnArmCountRead(NodeNum parent number)=Ld64 1(Binary BAdd(Const(W 38))(Var 3))."
+      },
+      "pn_arm_literal_tag_table": {
+        "kind": "Theorem",
+        "line": 46,
+        "sha256": "ec8f998e41e8168347117e59fd372c7a33790ba59191152d77b3351e571745b0",
+        "statement_or_definition": "Theorem pn_arm_literal_tag_table : AguaCheckerSourceData0000=arenaTagTable."
+      },
+      "pn_arm_mul_read": {
+        "kind": "Lemma",
+        "line": 107,
+        "sha256": "e35f56e235d776b707cb2b7d80ccfdb0406bcfddc170e8f3e1148fa33b42f161",
+        "statement_or_definition": "Lemma pn_arm_mul_read s a width value :\n evalE(Ld64T a(Var 3)(Binary BMul(Var 4)(Const width)))s=Ok value ->\n readWord(heap s)(tierA a(locals s 3))(mul(locals s 4)width)=value."
+      },
+      "pn_arm_number_expr_reads": {
+        "kind": "Theorem",
+        "line": 134,
+        "sha256": "3034104ddf217d55bc6d652d3605fdf4c2edaae622a649179c81bba518097dcc",
+        "statement_or_definition": "Theorem pn_arm_number_expr_reads st s h parent number q value :\n NameStores(nStoreGraph st)(heap s) -> NStoreNumbersFit st ->\n nStoreView st h=Some(NNumber parent number) ->\n locals s 3=handleTierWord(encode h) -> locals s 4=handleIndexWord(encode h) ->\n evalE pnArmNumberParent s=Ok q -> evalE pnArmNumberValue s=Ok value ->\n q=encode parent /\\ value=W(Z.of_nat number) /\\ Z.to_nat(U value)=number."
+      },
+      "pn_arm_string_expr_reads": {
+        "kind": "Theorem",
+        "line": 116,
+        "sha256": "9bf2457a01ba142929f4f6473a6078d5914481861402a726b1a96bbcacb93303",
+        "statement_or_definition": "Theorem pn_arm_string_expr_reads st s h parent payload q offset length :\n NameStores(nStoreGraph st)(heap s) -> NStoreStringsValid st -> NameStringSlices(heap s) ->\n nStoreView st h=Some(NString parent payload) ->\n locals s 3=handleTierWord(encode h) -> locals s 4=handleIndexWord(encode h) ->\n evalE pnArmStringParent s=Ok q -> evalE pnArmStringOffset s=Ok offset ->\n evalE pnArmStringLength s=Ok length ->\n q=encode parent /\\ StringQuery(heap s)offset length payload."
+      },
+      "pn_arm_width_guard": {
+        "kind": "Theorem",
+        "line": 68,
+        "sha256": "081d75b6393eb553dd7163d6f0eecda853ecfa3c2ebc938ab109a8d24a9022a4",
+        "statement_or_definition": "Theorem pn_arm_width_guard s h : locals s 1=encode(h:handle NameKind) ->\n evalC pnArmWidthGuard s=Ok false."
+      }
+    },
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionReaderExpr.v",
+    "sha256": "c68e6fe568d8dd971efb4464078ee55809abb7937851521d18fa9010b4b3f0eb"
+  },
+  "AguaLArenaNamePromotionSavedCalls": {
+    "declarations": {
+      "pn_anon_zero_remaining": {
+        "kind": "Theorem",
+        "line": 101,
+        "sha256": "1cb6f9187d9e1ba6ce3a575781b7da435b762cdbb2b034100ba3ac49bfe99cb9",
+        "statement_or_definition": "Theorem pn_anon_zero_remaining p fuel s signal final : locals s 0=W 0 ->\n step p(exec p fuel)pnAnonBody s=Ok(signal,final) ->\n exists value,signal=Returned[value] /\\ PNAnonPath p fuel s value final."
+      },
+      "pn_number_saved_calls": {
+        "kind": "Theorem",
+        "line": 74,
+        "sha256": "6572193240b7a83847ee668c94fde129f0350b6f0b0ede02816154dd5bf0476f",
+        "statement_or_definition": "Theorem pn_number_saved_calls p fuel s value final : PNNumberPath p fuel s value final ->\n exists parent number childValues childMiddle internValues internMiddle,\n let saved:=setLoc(setLoc s 5 parent)6 number in\n let promoted:=setLocs childMiddle[5]childValues in\n evalE pnArmNumberParent s=Ok parent /\\ evalE pnArmNumberValue s=Ok number /\\\n invoke p(exec p fuel)\"promote_n\"[locals s 0;parent]saved=Ok(childValues,childMiddle) /\\\n locals childMiddle=locals saved /\\ locals promoted 0=locals s 0 /\\ locals promoted 6=number /\\\n invoke p(exec p fuel)\"pi_nnum\"[hd(W 0)childValues;number]promoted=Ok(internValues,internMiddle) /\\\n value=hd(W 0)internValues /\\ final=setLocs internMiddle[8]internValues."
+      },
+      "pn_second_probe_saved_call": {
+        "kind": "Theorem",
+        "line": 16,
+        "sha256": "80e5d30dc82183f2851b5b26b5f20ac45736d9d20635a4ab8c60297581504a40",
+        "statement_or_definition": "Theorem pn_second_probe_saved_call p fuel s value final : PNOuterMiss p fuel s value final ->\n exists armValues armMiddle probeValues probeMiddle putValues putMiddle,\n let armed:=setLocs armMiddle[5]armValues in\n let probed:=setLocs probeMiddle[2;3;4]probeValues in\n invoke p(exec p fuel)\"pn_arm\"[sub(locals s 0)(W 1);locals s 1]s=Ok(armValues,armMiddle) /\\\n invoke p(exec p fuel)\"pn_find\"[locals s 1;W 0]armed=Ok(probeValues,probeMiddle) /\\\n invoke p(exec p fuel)\"pn_put\"\n  [locals s 1;W 0;hd(W 0)armValues;hd(W 0)probeValues;hd(W 0)(tl probeValues)]\n  probed=Ok(putValues,putMiddle) /\\\n PNPutPath p fuel probed(locals s 1)(hd(W 0)armValues)(hd(W 0)probeValues)\n  (hd(W 0)(tl probeValues))putValues putMiddle /\\\n value=hd(W 0)armValues /\\ final=setLocs putMiddle[6]putValues."
+      },
+      "pn_string_saved_calls": {
+        "kind": "Theorem",
+        "line": 46,
+        "sha256": "f9e3358e1d550f593db81aa354beba1f4e3ed9af6b479172d28930773431290f",
+        "statement_or_definition": "Theorem pn_string_saved_calls p fuel s value final : PNStringPath p fuel s value final ->\n exists parent offset length childValues childMiddle internValues internMiddle,\n let saved:=setLoc(setLoc(setLoc s 5 parent)6 offset)7 length in\n let promoted:=setLocs childMiddle[5]childValues in\n evalE pnArmStringParent s=Ok parent /\\ evalE pnArmStringOffset s=Ok offset /\\\n evalE pnArmStringLength s=Ok length /\\\n invoke p(exec p fuel)\"promote_n\"[locals s 0;parent]saved=Ok(childValues,childMiddle) /\\\n locals childMiddle=locals saved /\\\n locals promoted 0=locals s 0 /\\ locals promoted 6=offset /\\ locals promoted 7=length /\\\n invoke p(exec p fuel)\"pi_nstr\"[hd(W 0)childValues;offset;length]promoted=Ok(internValues,internMiddle) /\\\n value=hd(W 0)internValues /\\ final=setLocs internMiddle[8]internValues."
+      }
+    },
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionSavedCalls.v",
+    "sha256": "230ddd76ecfc4708c189efbd4a7e91526f7a72a7b11cc7eb4da6926d935e901b"
+  },
+  "AguaLArenaNameStringPromotionBracket": {
+    "declarations": {
+      "PiNStrBracket": {
+        "kind": "Record",
+        "line": 48,
+        "sha256": "fc90a3c489a250d151b84e0f6c2e4834a26832ec4669a9aaa25b884d41b82021",
+        "statement_or_definition": "Record PiNStrBracket p k ready saved values after : Prop := {\n pi_nstr_saved_load : ld64(heap ready)(tier0 1)(W 1)=Ok saved;\n pi_nstr_clear_bound : bound(W 1)(words(heap ready)(tier0 1))=true;\n pi_nstr_actual_intern :\n  invoke p k \"intern_nstr\"[locals ready 0;locals ready 1;locals ready 2]\n   (piNStrCleared ready saved)=Ok(values,after);\n pi_nstr_restore_bound : bound(W 1)(words(heap after)(tier0 1))=true\n}.\nLocal Opaque word byte U W ld64 set64 bound poolTier."
+      },
+      "PiNStrCopyReady": {
+        "kind": "Inductive",
+        "line": 42,
+        "sha256": "041ec676ad574b0af987ff8936d642a055f324796594f4da37f1ff1093053320",
+        "statement_or_definition": "Inductive PiNStrCopyReady p k s : state->Prop :=\n| PiNStrCopySkipped : piNStrLow(locals s 1)=true -> PiNStrCopyReady p k s s\n| PiNStrCopyTaken values after : piNStrLow(locals s 1)=false ->\n   invoke p k \"pool_copy0\"[locals s 1;locals s 2]s=Ok(values,after) ->\n   PiNStrCopyReady p k s(setLocs after[1%nat]values)."
+      },
+      "exactPiNStr": {
+        "kind": "Definition",
+        "line": 30,
+        "sha256": "97100428ee06097481b607f3b463c3ac7fd2da278f46b0bece693a2cf2cf8b36",
+        "statement_or_definition": "Definition exactPiNStr := FunDecl 3 5 piNStrBody."
+      },
+      "piNStrBody": {
+        "kind": "Definition",
+        "line": 29,
+        "sha256": "c59c572ea4d8d93d6dcfdc2931524e1d9e55e41d71d316daaa7f116b668be963",
+        "statement_or_definition": "Definition piNStrBody := Seq piNStrCopyHead piNStrTail."
+      },
+      "piNStrCleared": {
+        "kind": "Definition",
+        "line": 35,
+        "sha256": "eba287ac70b65a9d85bcb1a3f45eb090ea43f637c892cb79d366e3fd166e9c9e",
+        "statement_or_definition": "Definition piNStrCleared s saved :=\n setHeap(setLoc s 3 saved)(set64(heap s)(tier0 1)(W 1)(W 0))."
+      },
+      "piNStrCopyHead": {
+        "kind": "Definition",
+        "line": 21,
+        "sha256": "ce727f0571728dbd5d5577247aaf26f6fb46d8cfb139fb9511876198cd204fa9",
+        "statement_or_definition": "Definition piNStrCopyHead :=\n Ite(Compare Ne(Binary BShr(Var 1)(Const(W 40)))(Const(W 0)))\n   (Call[1%nat]\"pool_copy0\"[Var 1;Var 2])Skip."
+      },
+      "piNStrLow": {
+        "kind": "Definition",
+        "line": 34,
+        "sha256": "991560370bfce58bbccfaa87d70345512466a3178644780e1d4870cf3ce3754f",
+        "statement_or_definition": "Definition piNStrLow offset := eqb(poolTier offset)(W 0)."
+      },
+      "piNStrRestored": {
+        "kind": "Definition",
+        "line": 37,
+        "sha256": "710343a38c4ae047f74f745fdb800e35790de17eed86fb1ef3769f5604331aa3",
+        "statement_or_definition": "Definition piNStrRestored after values saved :=\n setHeap(setLocs after[4%nat]values)(set64(heap after)(tier0 1)(W 1)saved).\n\n(** These cases are observations of the actual copy-head execution.\n    In the taken case the complete successful invocation is retained. *)"
+      },
+      "piNStrTail": {
+        "kind": "Definition",
+        "line": 24,
+        "sha256": "e70bd88cfecb3bc18dc2efb269b15b03d977ff590a79f21bd3767a81db1bffbf",
+        "statement_or_definition": "Definition piNStrTail :=\n Seq(Assign 3(Ld64 1(Const(W 1))))\n (Seq(St64 1(Const(W 1))(Const(W 0)))\n (Seq(Call[4%nat]\"intern_nstr\"[Var 0;Var 1;Var 2])\n (Seq(St64 1(Const(W 1))(Var 3))(Return[Var 4]))))."
+      },
+      "pi_nstr_body_success": {
+        "kind": "Theorem",
+        "line": 124,
+        "sha256": "305dea8cde45ddae1034ac52f591284eea4275be985cfb8fdc3d9a425c545a04",
+        "statement_or_definition": "Theorem pi_nstr_body_success p k s signal final :\n step p k piNStrBody s=Ok(signal,final) ->\n exists ready saved values after,PiNStrCopyReady p k s ready /\\\n PiNStrBracket p k ready saved values after /\\\n signal=Returned[hd(W 0)values] /\\ final=piNStrRestored after values saved."
+      },
+      "pi_nstr_bracket_words": {
+        "kind": "Theorem",
+        "line": 112,
+        "sha256": "0799a702e2e93a2f902024dc24e93394bd2a42739efc3bd304f48c32c6e6e078",
+        "statement_or_definition": "Theorem pi_nstr_bracket_words p k ready saved values after :\n PiNStrBracket p k ready saved values after ->\n scratchFlag(heap ready)=saved /\\\n scratchFlag(heap(piNStrCleared ready saved))=W 0 /\\\n scratchFlag(heap(piNStrRestored after values saved))=saved."
+      },
+      "pi_nstr_copy_caller_fields": {
+        "kind": "Theorem",
+        "line": 74,
+        "sha256": "495ee9f6c093e2e973cfd6d9e22b043993d8579541d0d11ee7ab6891cfb340a0",
+        "statement_or_definition": "Theorem pi_nstr_copy_caller_fields p k s ready : PiNStrCopyReady p k s ready ->\n locals ready 0=locals s 0 /\\ locals ready 2=locals s 2."
+      },
+      "pi_nstr_copy_head_success": {
+        "kind": "Theorem",
+        "line": 58,
+        "sha256": "bd616a3be3af9414125f2d541889283786e28b5d8d1eb651aa2ee3f2753a7a1a",
+        "statement_or_definition": "Theorem pi_nstr_copy_head_success p k s signal ready :\n step p k piNStrCopyHead s=Ok(signal,ready) ->\n signal=Normal /\\ PiNStrCopyReady p k s ready."
+      },
+      "pi_nstr_literal": {
+        "kind": "Theorem",
+        "line": 31,
+        "sha256": "912df7ea394e97e1aca88b93ae1e84acb5c55b581ccbecd0d4a2d39c7b2e6f00",
+        "statement_or_definition": "Theorem pi_nstr_literal : exactPiNStr=AguaCheckerSourceFn1282."
+      },
+      "pi_nstr_literal_success": {
+        "kind": "Theorem",
+        "line": 146,
+        "sha256": "792e70f6580316acb2d8b57b7be41505f6d02afad0ab64ee002800d67e4cae9b",
+        "statement_or_definition": "Theorem pi_nstr_literal_success p totalFuel state parent offset length returned final :\n lookup p \"pi_nstr\"=Some AguaCheckerSourceFn1282 ->\n invoke p(exec p totalFuel)\"pi_nstr\"[parent;offset;length]state=Ok(returned,final) ->\n locals final=locals state /\\\n exists fuel ready saved values after,totalFuel=Datatypes.S fuel /\\\n PiNStrCopyReady p(exec p fuel)(State(heap state)(localsInit[parent;offset;length]))ready /\\\n PiNStrBracket p(exec p fuel)ready saved values after /\\\n locals ready 0=parent /\\ locals ready 2=length /\\\n returned=[hd(W 0)values] /\\\n heap final=set64(heap after)(tier0 1)(W 1)saved."
+      },
+      "pi_nstr_tail_success": {
+        "kind": "Theorem",
+        "line": 82,
+        "sha256": "bc48c95b76a70b3074f69298393d5a0b5bb0ff0a9402a2e2e5fa389accc0a795",
+        "statement_or_definition": "Theorem pi_nstr_tail_success p k ready signal final :\n step p k piNStrTail ready=Ok(signal,final) ->\n exists saved values after,PiNStrBracket p k ready saved values after /\\\n signal=Returned[hd(W 0)values] /\\ final=piNStrRestored after values saved."
+      }
+    },
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNameStringPromotionBracket.v",
+    "sha256": "3e0651fecbcf6d86bb04452e452651bc8bb9b47a400382a82670fb1288810304"
+  },
+  "AguaLArenaNameStringPromotionPreparation": {
+    "declarations": {
+      "PiNStrPreparation": {
+        "kind": "Record",
+        "line": 47,
+        "sha256": "b2db2ab3a8c14703fc66d28b74a9ea2bbcb6fa4d5d8696456f9c7a0bfe270fa8",
+        "statement_or_definition": "Record PiNStrPreparation graph original offset length payload ready : Prop := {\n pi_prepared_low : U(locals ready 1)<1099511627776;\n pi_prepared_query : StringQuery(heap ready)(locals ready 1)length payload;\n pi_prepared_stores : NameStores graph(heap ready);\n pi_prepared_slices : NameStringSlices(heap ready);\n pi_prepared_pool : PoolOK(heap ready);\n pi_prepared_frame : PoolCopyFrame original(heap ready);\n pi_prepared_keep : PoolSlKeep original(heap ready);\n pi_prepared_flag : scratchFlag(heap ready)=scratchFlag original;\n pi_prepared_kind : (heap ready=original /\\ locals ready 1=offset) \\/\n   ScratchCopy0Result original offset length(heap ready)\n}."
+      },
+      "pi_nstr_copy_name_context": {
+        "kind": "Theorem",
+        "line": 60,
+        "sha256": "ede4abb8f5778f8b261542d9f8608ad1eae48a6f6fdecea0ef60251afd2fa5ac",
+        "statement_or_definition": "Theorem pi_nstr_copy_name_context graph p fuel state ready payload :\n lookup p \"pool_copy0\"=Some AguaCheckerSourceFn1314 ->\n lookup p \"pool_alloc0\"=Some AguaCheckerSourceFn1312 ->\n PoolOK(heap state) -> StringQuery(heap state)(locals state 1)(locals state 2)payload ->\n NameStringSlices(heap state) -> NameStores graph(heap state) ->\n PiNStrCopyReady p(exec p fuel)state ready ->\n PiNStrPreparation graph(heap state)(locals state 1)(locals state 2)payload ready."
+      },
+      "pi_nstr_literal_prepared": {
+        "kind": "Theorem",
+        "line": 102,
+        "sha256": "1bf7f42416a519216129989aea3c2957380acf993e26bde34aae01a894189bf5",
+        "statement_or_definition": "Theorem pi_nstr_literal_prepared graph p totalFuel state parent offset length payload returned final :\n lookup p \"pi_nstr\"=Some AguaCheckerSourceFn1282 ->\n lookup p \"pool_copy0\"=Some AguaCheckerSourceFn1314 ->\n lookup p \"pool_alloc0\"=Some AguaCheckerSourceFn1312 ->\n PoolOK(heap state) -> StringQuery(heap state)offset length payload ->\n NameStringSlices(heap state) -> NameStores graph(heap state) ->\n invoke p(exec p totalFuel)\"pi_nstr\"[parent;offset;length]state=Ok(returned,final) ->\n locals final=locals state /\\\n exists fuel ready saved values after,totalFuel=Datatypes.S fuel /\\\n PiNStrCopyReady p(exec p fuel)(State(heap state)(localsInit[parent;offset;length]))ready /\\\n PiNStrBracket p(exec p fuel)ready saved values after /\\\n PiNStrPreparation graph(heap state)offset length payload ready /\\\n locals ready 0=parent /\\ locals ready 2=length /\\\n returned=[hd(W 0)values] /\\\n heap final=set64(heap after)(tier0 1)(W 1)saved /\\\n saved=scratchFlag(heap state) /\\ scratchFlag(heap final)=scratchFlag(heap state)."
+      },
+      "pi_nstr_low_false": {
+        "kind": "Lemma",
+        "line": 40,
+        "sha256": "ee35fb170e4855fdff00b9b783fd47178e6725db6ab9c177d224dde17255175d",
+        "statement_or_definition": "Lemma pi_nstr_low_false offset : piNStrLow offset=false -> 1099511627776<=U offset."
+      },
+      "pi_nstr_low_true": {
+        "kind": "Lemma",
+        "line": 32,
+        "sha256": "e1a945767d1eb309d0badcfb5d92f600b62b339b38dae6bd5d6ac605d48acf78",
+        "statement_or_definition": "Lemma pi_nstr_low_true offset : piNStrLow offset=true -> U offset<1099511627776."
+      }
+    },
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNameStringPromotionPreparation.v",
+    "sha256": "a7debe5c5dd6c16bbbd344cb089bb72ce6bd52c17e6045a00dec6a70964f0f4e"
+  },
+  "AguaLArenaNullaryPushCode": {
+    "declarations": {
+      "exactNullaryPush": {
+        "kind": "Definition",
+        "line": 30,
+        "sha256": "4a6a66a3afd9ef683bf77cf761113b39b4882acc1ca617b96227a16685ac65fc",
+        "statement_or_definition": "Definition exactNullaryPush ra sa ca growth := FunDecl 2 25 (nullaryPushBody ra sa ca growth)."
+      },
+      "nullaryGrowCondition": {
+        "kind": "Definition",
+        "line": 25,
+        "sha256": "0ad366151d179084da47e4dfdb5fa5729aab56aa6ac8af4be56e02874cf3772b",
+        "statement_or_definition": "Definition nullaryGrowCondition :=\n  Compare Ult (Binary BMul (Binary BAdd (Var 5) (Const (W 8))) (Const (W 3)))\n    (Binary BMul (Binary BAdd (Var 2) (Const (W 1))) (Const (W 4)))."
+      },
+      "nullaryPushBody": {
+        "kind": "Definition",
+        "line": 28,
+        "sha256": "27a708fcdfbe5e6d7cddbf7e8f81098e37d4898f73b458529cd8ca1ca92114ec",
+        "statement_or_definition": "Definition nullaryPushBody ra sa ca growth := nullaryPushHead ra sa ca\n  (nullaryPushInsert ra sa ca (Seq (Ite nullaryGrowCondition growth Skip) (Return [Var 2])))."
+      },
+      "nullaryPushHead": {
+        "kind": "Definition",
+        "line": 9,
+        "sha256": "b5e972dfce9cffe3ad8b97c7ae00f649e6fab0a8d4ca55ffac64c4475fa5485a",
+        "statement_or_definition": "Definition nullaryPushHead ra sa ca tail :=\n  Seq (Assign 2 (Ld64 1 (Binary BAdd (Const ca) (Var 0))))\n    (Seq (Ite (Compare Ule (Const (W 67108864)) (Var 2)) (Stop (Const (W 0))) Skip)\n      (Seq (Ite (Compare Ule (Len64T ra (Var 0)) (Var 2)) (Stop (Const (W 560))) Skip)\n        (Seq (Assign 3 (Var 2)) (Seq (Assign 5 (Ld64T sa (Var 0) (Const (W 0)))) tail))))."
+      },
+      "nullaryPushInsert": {
+        "kind": "Definition",
+        "line": 19,
+        "sha256": "537dec3409d1f9ed0cb9d76022d0d9fa6b7cc2cee9697286bdd40f5f186a387f",
+        "statement_or_definition": "Definition nullaryPushInsert ra sa ca tail :=\n  Seq (St64T ra (Var 0) (Var 3) (Const (W 0)))\n    (Seq (Assign 6 (Const (W 0)))\n      (Seq (nullaryPushSlot sa)\n        (Seq (St64 1 (Binary BAdd (Const ca) (Binary BAnd (Var 0) (Const (W 1))))\n          (Binary BAdd (Var 2) (Const (W 1)))) tail)))."
+      },
+      "nullaryPushSlot": {
+        "kind": "Definition",
+        "line": 14,
+        "sha256": "c945963837045c172100aadea48ceecad7f483a6d2f52629610e99567ed409e6",
+        "statement_or_definition": "Definition nullaryPushSlot sa :=\n  Seq (Assign 7 (Binary BAdd (Ld64T sa (Var 0) (Const (W 1))) (Const (W 2))))\n    (Seq (St64T sa (Var 0) (Binary BAdd (Var 7) (Binary BMul (Var 1) (Const (W 2))))\n      (Binary BAdd (Binary BAdd (Binary BMul (Ld64 1 (Const (W 62))) (Var 0)) (Var 2)) (Const (W 1))))\n      (St64T sa (Var 0) (Binary BAdd (Binary BAdd (Var 7) (Binary BMul (Var 1) (Const (W 2)))) (Const (W 1))) (Var 6)))."
+      }
+    },
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNullaryPushCode.v",
+    "sha256": "a7f85bf48cc30cb30481181c8035689cfbd99d854ebc9dc5027877583fdf1339"
+  },
+  "AguaLArenaPersistentAnonPromotion": {
+    "declarations": {
+      "PersistentAnonPromotion": {
+        "kind": "Record",
+        "line": 40,
+        "sha256": "e664dc553f06c9161b47624fdff8cbdea06dd9fda56aa371422754691d93d07c",
+        "statement_or_definition": "Record PersistentAnonPromotion hashes st rank p totalFuel state returned final\n h ns fuel saved offAfter interAfter : Prop := {\n persistent_anon_fuel:totalFuel=Datatypes.S fuel;\n persistent_anon_bracket:PiNAnonBracket p(exec p fuel)\n  (State(heap state)(localsInit[]))saved[encode h]interAfter;\n persistent_anon_off_checked:nStoreInternChecked hashes(nReflag st false)NAnonymous =Some(h,offAfter);\n persistent_anon_off_frame:ConstructorFrame CAnon(reflagMemory(heap state)(W 0))(heap interAfter);\n persistent_anon_restored_store:ns=nReflag offAfter(nScratchOn st);\n persistent_anon_final_memory:heap final=reflagMemory(heap interAfter)saved;\n persistent_anon_values:returned=[encode h];\n persistent_anon_locals:locals final=locals state;\n persistent_anon_checked:nPersistentInternChecked hashes st NAnonymous =Some(h,ns);\n persistent_anon_typed_result:\n  NPromotionWFAt hashes ns(nPersistentInternRank st rank NAnonymous) /\\\n  persistent h=true /\\ nStoreView ns h=Some NAnonymous /\\\n  nStoreDerived ns h=nStoreDerOfView hashes st NAnonymous /\\\n  nScr ns=nScr st /\\ nScratchOn ns=nScratchOn st /\\\n  (forall i out,nStoreView st i=Some out -> nStoreView ns i=Some out) /\\\n  (forall i,NLive st i -> nStoreDerived ns i=nStoreDerived st i);\n persistent_anon_miss: nTableFind(nPers st)NAnonymous=None ->\n  ns=nPersistentAppend hashes st NAnonymous /\\ h=nPersistentFresh st NAnonymous /\\\n  index h=0 /\\ encode h=W 0 /\\ nTableSizeOf(nPers st)NAnonymous=0%nat /\\\n  nTableSizeOf(nPers ns)NAnonymous=1%nat;\n persistent_anon_numbers_fit:NStoreNumbersFit st -> NStoreNumbersFit ns;\n persistent_anon_strings_valid:NStoreStringsValid st -> NStoreStringsValid ns;\n persistent_anon_old_meanings:forall i,NLive st i ->\n  nPersistentInternRank st rank NAnonymous i=rank i /\\ nDenote ns i=nDenote st i;\n persistent_anon_stores:NameStores(nStoreGraph ns)(heap final);\n persistent_anon_slices:NameStringSlices(heap final);\n persistent_anon_pool:PoolOK(heap final);\n persistent_anon_keep:PoolSlKeep(heap state)(heap final);\n persistent_anon_queries:forall offset length payload,StringQuery(heap state)offset length payload ->\n  StringQuery(heap final)offset length payload;\n persistent_anon_saved_flag:scratchFlag(heap final)=saved /\\ saved=scratchFlag(heap state)\n}."
+      },
+      "pi_nanon_persistent_success": {
+        "kind": "Theorem",
+        "line": 76,
+        "sha256": "9dcada690b69a12b931d77d81be691964c78bc1b186fee01789624579d7b194b",
+        "statement_or_definition": "Theorem pi_nanon_persistent_success hashes st rank p totalFuel state returned final growth :\n NPromotionWFAt hashes st rank ->\n NameStores(nStoreGraph st)(heap state) -> NameStringSlices(heap state) -> PoolOK(heap state) ->\n lookup p \"pi_nanon\"=Some AguaCheckerSourceFn1280 ->\n lookup p \"nanon_find\"=Some(exactNullaryFind 34) ->\n lookup p \"nanon_push\"=Some(exactNullaryPush 33 34(W 34)growth) ->\n lookup p \"intern_nanon\"=Some(exactNullaryIntern \"nanon_find\" \"nanon_push\") ->\n invoke p(exec p totalFuel)\"pi_nanon\"[]state=Ok(returned,final) ->\n exists h ns fuel saved offAfter interAfter,\n  PersistentAnonPromotion hashes st rank p totalFuel state returned final\n   h ns fuel saved offAfter interAfter."
+      }
+    },
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaPersistentAnonPromotion.v",
+    "sha256": "e2beb93347ef5362b7244068ee635577c812412884f97eebec5be0a780acd8e1"
+  },
+  "AguaLArenaPersistentNumberPromotion": {
+    "declarations": {
+      "PersistentNumberPromotion": {
+        "kind": "Record",
+        "line": 42,
+        "sha256": "d96415b21520b7e10a424338912cab84e0748c8198cfb0129d5fe5f05c531cdc",
+        "statement_or_definition": "Record PersistentNumberPromotion hashes st rank p totalFuel state parent num returned final\n h ns fuel saved offAfter interAfter : Prop := {\n persistent_number_fuel:totalFuel=Datatypes.S fuel;\n persistent_number_bracket:PiNNumBracket p(exec p fuel)\n  (State(heap state)(localsInit[encode parent;num]))saved[encode h]interAfter;\n persistent_number_off_checked:nStoreInternChecked hashes(nReflag st false)(numberQuery parent num)=Some(h,offAfter);\n persistent_number_off_frame:ConstructorFrame CNum(reflagMemory(heap state)(W 0))(heap interAfter);\n persistent_number_restored_store:ns=nReflag offAfter(nScratchOn st);\n persistent_number_final_memory:heap final=reflagMemory(heap interAfter)saved;\n persistent_number_values:returned=[encode h];\n persistent_number_locals:locals final=locals state;\n persistent_number_checked:nPersistentInternChecked hashes st(numberQuery parent num)=Some(h,ns);\n persistent_number_typed_result:\n  NPromotionWFAt hashes ns(nPersistentInternRank st rank(numberQuery parent num)) /\\\n  persistent h=true /\\ nStoreView ns h=Some(numberQuery parent num) /\\\n  nStoreDerived ns h=nStoreDerOfView hashes st(numberQuery parent num) /\\\n  nScr ns=nScr st /\\ nScratchOn ns=nScratchOn st /\\\n  (forall i out,nStoreView st i=Some out -> nStoreView ns i=Some out) /\\\n  (forall i,NLive st i -> nStoreDerived ns i=nStoreDerived st i);\n persistent_number_numbers_fit:NStoreNumbersFit ns;\n persistent_number_strings_valid:NStoreStringsValid st -> NStoreStringsValid ns;\n persistent_number_old_meanings:forall i,NLive st i ->\n  nPersistentInternRank st rank(numberQuery parent num)i=rank i /\\ nDenote ns i=nDenote st i;\n persistent_number_stores:NameStores(nStoreGraph ns)(heap final);\n persistent_number_slices:NameStringSlices(heap final);\n persistent_number_pool:PoolOK(heap final);\n persistent_number_keep:PoolSlKeep(heap state)(heap final);\n persistent_number_queries:forall offset length payload,StringQuery(heap state)offset length payload ->\n  StringQuery(heap final)offset length payload;\n persistent_number_saved_flag:scratchFlag(heap final)=saved /\\ saved=scratchFlag(heap state)\n}."
+      },
+      "pi_nnum_persistent_success": {
+        "kind": "Theorem",
+        "line": 74,
+        "sha256": "075a253541b3eb8cb83413f7c0b0c33a09e815b608b6ab8522fb77830e353755",
+        "statement_or_definition": "Theorem pi_nnum_persistent_success hashes st rank parent num p totalFuel state returned final :\n NPromotionWFAt hashes st rank -> NStoreNumbersFit st ->\n NLive st parent -> persistent parent=true ->\n NameStores(nStoreGraph st)(heap state) -> NameStringSlices(heap state) -> PoolOK(heap state) ->\n lookup p \"pi_nnum\"=Some AguaCheckerSourceFn1281 ->\n WordBases(constructorSchema CNum)(W 134217728)(W 2281701376) ->\n lookup p \"nnum_find\"=Some exactNumberFind -> lookup p \"nnum_push\"=Some completeNumberPush ->\n lookup p \"intern_nnum\"=Some(exactNumberIntern \"nnum_find\" \"nnum_push\"(W 134217728)(W 2281701376)) ->\n invoke p(exec p totalFuel)\"pi_nnum\"[encode parent;num]state=Ok(returned,final) ->\n exists h ns fuel saved offAfter interAfter,\n  PersistentNumberPromotion hashes st rank p totalFuel state parent num returned final\n   h ns fuel saved offAfter interAfter."
+      }
+    },
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaPersistentNumberPromotion.v",
+    "sha256": "ef938202970c8a28341c1cc9996b932582c6d7e81fb93a37f14a74ceb5ff0470"
+  },
+  "AguaLArenaPersistentStringPromotion": {
+    "declarations": {
+      "PersistentStringPromotion": {
+        "kind": "Record",
+        "line": 39,
+        "sha256": "5718bd87f9c0e58b10c066ca686fbceca025ab4fd01db4bd925061a5144a57b9",
+        "statement_or_definition": "Record PersistentStringPromotion hashes st rank p totalFuel state parent offset length payload\n returned final h ns fuel ready saved offAfter interAfter:Prop:={\n persistent_string_fuel:totalFuel=Datatypes.S fuel;\n persistent_string_copy:PiNStrCopyReady p(exec p fuel)\n  (State(heap state)(localsInit[encode parent;offset;length]))ready;\n persistent_string_preparation:PiNStrPreparation(nStoreGraph st)(heap state)offset length payload ready;\n persistent_string_arguments:locals ready 0=encode parent /\\ locals ready 2=length;\n persistent_string_bracket:PiNStrBracket p(exec p fuel)ready saved[encode h]interAfter;\n persistent_string_off_checked:nStoreInternChecked hashes(nReflag st false)(NString parent payload)=Some(h,offAfter);\n persistent_string_restored_store:ns=nReflag offAfter(nScratchOn st);\n persistent_string_final_memory:heap final=reflagMemory(heap interAfter)saved;\n persistent_string_values:returned=[encode h];\n persistent_string_locals:locals final=locals state;\n persistent_string_checked:nPersistentInternChecked hashes st(NString parent payload)=Some(h,ns);\n persistent_string_typed_result:\n  NPromotionWFAt hashes ns(nPersistentInternRank st rank(NString parent payload)) /\\\n  persistent h=true /\\ nStoreView ns h=Some(NString parent payload) /\\\n  nStoreDerived ns h=nStoreDerOfView hashes st(NString parent payload) /\\\n  nScr ns=nScr st /\\ nScratchOn ns=nScratchOn st /\\\n  (forall i out,nStoreView st i=Some out->nStoreView ns i=Some out) /\\\n  (forall i,NLive st i->nStoreDerived ns i=nStoreDerived st i);\n persistent_string_stores:NameStores(nStoreGraph ns)(heap final);\n persistent_string_slices:NameStringSlices(heap final);\n persistent_string_pool:PoolOK(heap final);\n persistent_string_keep:PoolSlKeep(heap state)(heap final);\n persistent_string_original_query:StringQuery(heap final)offset length payload;\n persistent_string_low_query:StringQuery(heap final)(locals ready 1)length payload;\n persistent_string_saved_flag:scratchFlag(heap final)=saved /\\ saved=scratchFlag(heap state)\n}."
+      },
+      "pi_nstr_persistent_success": {
+        "kind": "Theorem",
+        "line": 69,
+        "sha256": "848f1c155b6b97102b2f6ad205c1a3b82b810ded968913b7db3975ff3906d3f9",
+        "statement_or_definition": "Theorem pi_nstr_persistent_success hashes st rank parent payload p totalFuel state offset length returned final:\n NPromotionWFAt hashes st rank->NLive st parent->persistent parent=true->\n NameStores(nStoreGraph st)(heap state)->NameStringSlices(heap state)->\n PoolOK(heap state)->StringQuery(heap state)offset length payload->\n lookup p \"pi_nstr\"=Some AguaCheckerSourceFn1282->\n lookup p \"pool_copy0\"=Some AguaCheckerSourceFn1314->\n lookup p \"pool_alloc0\"=Some AguaCheckerSourceFn1312->\n WordBases(constructorSchema CStr)(W 67108864)(W 2214592512)->\n lookup p \"lit_hash\"=Some exactLitHash->lookup p \"limbs_eq\"=Some exactLimbsEq->\n lookup p \"nstr_match\"=Some(exactNameStringMatch \"limbs_eq\")->\n lookup p \"nstr_find\"=Some(exactStringFind \"nstr_match\")->\n lookup p \"nstr_push\"=Some completeStringPush->\n lookup p \"intern_nstr\"=Some(exactStringIntern \"lit_hash\" \"nstr_find\" \"nstr_push\"(W 67108864)(W 2214592512))->\n invoke p(exec p totalFuel)\"pi_nstr\"[encode parent;offset;length]state=Ok(returned,final)->\n exists h ns fuel ready saved offAfter interAfter,\n  PersistentStringPromotion hashes st rank p totalFuel state parent offset length payload\n   returned final h ns fuel ready saved offAfter interAfter."
+      }
+    },
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaPersistentStringPromotion.v",
+    "sha256": "6efc3afc35608e8998dcd9fe69773022cb6870fa799284428eaab307e5a3a995"
+  },
+  "AguaLArenaPoolGrow0": {
+    "declarations": {
+      "PoolCopyFrame": {
+        "kind": "Record",
+        "line": 27,
+        "sha256": "143e450aa0460635ca160911a6749e5e5255ad639f17352297ad2b5b7d27933c",
+        "statement_or_definition": "Record PoolCopyFrame (m final:mem) : Prop := {\n copy_frame_arrays:forall a,a<>tier0 0 -> a<>tier0 62 -> a<>tier0 1 ->\n   words final a=words m a;\n copy_frame_controls:forall i,readWord final(tier0 1)i=readWord m(tier0 1)i;\n copy_frame_sizes:forall a,List.length(words final a)=List.length(words m a)\n}."
+      },
+      "PoolGrow0": {
+        "kind": "Record",
+        "line": 33,
+        "sha256": "65f2094f0f7f07962a499974d1e83e817d5e61193b925bf14db09df950426790",
+        "statement_or_definition": "Record PoolGrow0 (m final:mem) : Prop := {\n grow0_frame:PoolCopyFrame m final;\n grow0_low:forall k,(k<Z.to_nat(U(poolSavedTop m)))%nat ->\n   nth_error(words final(tier0 0))k=nth_error(words m(tier0 0))k;\n grow0_saved_le:U(poolSavedTop m)<=U(poolSavedTop final);\n grow0_saved_cap:U(poolSavedTop final)<=Z.of_nat(List.length(words final(tier0 0)));\n grow0_scratch_top:1099511627776<=U(poolTop m)\n}."
+      },
+      "PoolSlKeep": {
+        "kind": "Record",
+        "line": 45,
+        "sha256": "5af5d55942ada419c0706df05dad63dd05004378a6de7763378f47d61435a0b7",
+        "statement_or_definition": "Record PoolSlKeep (m final:mem) : Prop := {\n slkeep_top:poolTop final=poolTop m;\n slkeep_above:forall x,U(poolTop m)<=Z.of_nat x -> Z.of_nat x<2199023255552 ->\n   (Z.of_nat x<1099511627776 <-> U(poolTop m)<1099511627776) ->\n   poolVirtualAt final x=poolVirtualAt m x;\n slkeep_live:forall o l,PoolSliceLive m o l -> PoolSliceLive final o l /\\\n   forall k,(k<Z.to_nat(U l))%nat ->\n    poolVirtualRead final(Z.to_nat(U o)+k)=poolVirtualRead m(Z.to_nat(U o)+k)\n}.\nLocal Opaque word byte U W add poolTier poolIndex."
+      },
+      "copy_frame_refl": {
+        "kind": "Theorem",
+        "line": 56,
+        "sha256": "c6586aad516f83926ee91a82457ff830032efbc4ceb22785a1fc81167623ae9b",
+        "statement_or_definition": "Theorem copy_frame_refl m : PoolCopyFrame m m."
+      },
+      "copy_frame_trans": {
+        "kind": "Theorem",
+        "line": 58,
+        "sha256": "e9ed64b5cfbf9ad2e0549a1b73a618d1b2b717f531cbc3fe2e393f07263775c8",
+        "statement_or_definition": "Theorem copy_frame_trans m middle final :\n PoolCopyFrame m middle -> PoolCopyFrame middle final -> PoolCopyFrame m final."
+      },
+      "grow0_capacity": {
+        "kind": "Theorem",
+        "line": 71,
+        "sha256": "e7a7c8325d643ec40e7db73db06ed5ec5f2540717ba9d6158fa86f559fb1c819",
+        "statement_or_definition": "Theorem grow0_capacity m final : PoolGrow0 m final -> poolCapacity final=poolCapacity m."
+      },
+      "grow0_flag": {
+        "kind": "Theorem",
+        "line": 69,
+        "sha256": "73367334f72686a1b48df96dad601f780c95f6768934a97767f8229c08ca7f6e",
+        "statement_or_definition": "Theorem grow0_flag m final : PoolGrow0 m final -> scratchFlag final=scratchFlag m."
+      },
+      "grow0_high_array": {
+        "kind": "Theorem",
+        "line": 75,
+        "sha256": "599afc98c2beed213140ecb62eb7de0723f71008587a2d7d6659536c38a9f12f",
+        "statement_or_definition": "Theorem grow0_high_array m final : PoolGrow0 m final ->\n words final(Tiered 0 true)=words m(Tiered 0 true)."
+      },
+      "grow0_live_bytes": {
+        "kind": "Theorem",
+        "line": 143,
+        "sha256": "e0393a55cb51a938e7c49623f363ae55c87d65307626fdb686da689b21e12b06",
+        "statement_or_definition": "Theorem grow0_live_bytes m final o l : PoolOK m -> PoolGrow0 m final ->\n PoolSliceLive m o l -> namePoolBytes final o l=namePoolBytes m o l."
+      },
+      "grow0_live_read": {
+        "kind": "Theorem",
+        "line": 120,
+        "sha256": "0b0b095cf97d51da8bbe01a59eac5098e23c07a01a9680511b77476f6238d9b9",
+        "statement_or_definition": "Theorem grow0_live_read m final o l k : PoolOK m -> PoolGrow0 m final ->\n PoolSliceLive m o l -> (k<Z.to_nat(U l))%nat ->\n poolRead final(add o(W(Z.of_nat k)))=poolRead m(add o(W(Z.of_nat k)))."
+      },
+      "grow0_live_words": {
+        "kind": "Theorem",
+        "line": 135,
+        "sha256": "080fe3f719cbb45e0248f6b56c793ec178418f85b608e92ee13c4eb35e0dc2dd",
+        "statement_or_definition": "Theorem grow0_live_words m final o l : PoolOK m -> PoolGrow0 m final ->\n PoolSliceLive m o l -> poolWords final o l=poolWords m o l."
+      },
+      "grow0_pool_ok": {
+        "kind": "Theorem",
+        "line": 148,
+        "sha256": "5538ed10d516d03445c81eae7788102a7374a530277a5926215495700a7b9467",
+        "statement_or_definition": "Theorem grow0_pool_ok m final : PoolOK m -> PoolGrow0 m final -> PoolOK final."
+      },
+      "grow0_pool_read": {
+        "kind": "Theorem",
+        "line": 91,
+        "sha256": "b47849a4f590164b5de7516e2cd168ecce804e9a4b99bc3a6a8a71ce2896d5de",
+        "statement_or_definition": "Theorem grow0_pool_read m final a : PoolOK m -> PoolGrow0 m final ->\n U a<U(poolTop m) -> (U a<1099511627776 -> U a<U(poolSavedTop m)) ->\n poolRead final a=poolRead m a."
+      },
+      "grow0_record_slice": {
+        "kind": "Theorem",
+        "line": 115,
+        "sha256": "9b636b8336c2da30e6c1fba1f8b4bca5417b03d736e57cf038c74f3f6e18a582",
+        "statement_or_definition": "Theorem grow0_record_slice m final t o l : PoolGrow0 m final ->\n RecordSliceLive m t o l -> RecordSliceLive final t o l."
+      },
+      "grow0_slice": {
+        "kind": "Theorem",
+        "line": 108,
+        "sha256": "78d2cbe1748826e292f375cd5bdb8489d7d878c8cf6244feada577683ef17484",
+        "statement_or_definition": "Theorem grow0_slice m final o l : PoolGrow0 m final ->\n PoolSliceLive m o l -> PoolSliceLive final o l."
+      },
+      "grow0_slkeep": {
+        "kind": "Theorem",
+        "line": 206,
+        "sha256": "59b2560b5792773b6f7b25d1edea96e2d0c74feb8ae853264d9b54060b708bdd",
+        "statement_or_definition": "Theorem grow0_slkeep m final : PoolOK m -> PoolGrow0 m final -> PoolSlKeep m final."
+      },
+      "grow0_top": {
+        "kind": "Theorem",
+        "line": 67,
+        "sha256": "46edc8406b4a8b6e33224fc6dd10f5ac3bd19b27485d0f86d253df72a7051b22",
+        "statement_or_definition": "Theorem grow0_top m final : PoolGrow0 m final -> poolTop final=poolTop m."
+      },
+      "poolVirtualAt": {
+        "kind": "Definition",
+        "line": 41,
+        "sha256": "05fee4311d467960ce77a081c42c69e86ede2df49b518a3b58118eba4e81a812",
+        "statement_or_definition": "Definition poolVirtualAt m (i:nat) : option word :=\n if Z.of_nat i<?2199023255552 then Some(poolRead m(W(Z.of_nat i))) else None."
+      },
+      "poolVirtualRead": {
+        "kind": "Definition",
+        "line": 43,
+        "sha256": "ea1c4d203a222b4302f01b7535f7af2c40c80da35478cdef04f0ce3c786190a6",
+        "statement_or_definition": "Definition poolVirtualRead m i := match poolVirtualAt m i with\n | Some value=>value | None=>W 0 end."
+      },
+      "pool_tier_high": {
+        "kind": "Theorem",
+        "line": 86,
+        "sha256": "c201f3c62d4fb5aea5e3591ce6de286d345c41e8323fda99c2e7254f75f14595",
+        "statement_or_definition": "Theorem pool_tier_high a : 1099511627776<=U a<2199023255552 -> poolTier a=W 1."
+      },
+      "pool_tier_low": {
+        "kind": "Theorem",
+        "line": 81,
+        "sha256": "f31cc5af113210da2bdc1e8cd62a1b8403f620a9893fbc7ca86caaad69a83a13",
+        "statement_or_definition": "Theorem pool_tier_low a : U a<1099511627776 -> poolTier a=W 0."
+      },
+      "pool_virtual_at_inside": {
+        "kind": "Theorem",
+        "line": 158,
+        "sha256": "15a8f6acff40f4298a7b17a22da7dfd08c667112d6a634c5e1a9f15a6ab9619c",
+        "statement_or_definition": "Theorem pool_virtual_at_inside m i : Z.of_nat i<2199023255552 ->\n poolVirtualAt m i=Some(poolRead m(W(Z.of_nat i)))."
+      },
+      "pool_virtual_read_address": {
+        "kind": "Theorem",
+        "line": 164,
+        "sha256": "2f3ebc7c7955b4ec3cc98517aa683fdb44fbd46aecdab179975bc3df297a25e9",
+        "statement_or_definition": "Theorem pool_virtual_read_address m o k : U o+Z.of_nat k<2199023255552 ->\n poolVirtualRead m(Z.to_nat(U o)+k)=poolRead m(add o(W(Z.of_nat k)))."
+      },
+      "pool_virtual_read_inside": {
+        "kind": "Theorem",
+        "line": 161,
+        "sha256": "03344efee86b16ae357efe511927a1075eeb33cf6133f8956328856d9bc4cd6a",
+        "statement_or_definition": "Theorem pool_virtual_read_inside m i : Z.of_nat i<2199023255552 ->\n poolVirtualRead m i=poolRead m(W(Z.of_nat i))."
+      },
+      "slkeep_live_bytes": {
+        "kind": "Theorem",
+        "line": 239,
+        "sha256": "7bd5d27282a5d1475f2d298af9a51e399821e659fd8a7dc13a038f3976c1816d",
+        "statement_or_definition": "Theorem slkeep_live_bytes m final o l : PoolOK m -> PoolSlKeep m final ->\n PoolSliceLive m o l -> namePoolBytes final o l=namePoolBytes m o l."
+      },
+      "slkeep_live_words": {
+        "kind": "Theorem",
+        "line": 227,
+        "sha256": "d9f5e0298d136092c612b08bd1614722ea1c09235c08bcbefdd16194282596ec",
+        "statement_or_definition": "Theorem slkeep_live_words m final o l : PoolOK m -> PoolSlKeep m final ->\n PoolSliceLive m o l -> poolWords final o l=poolWords m o l."
+      },
+      "slkeep_pool_frame": {
+        "kind": "Theorem",
+        "line": 179,
+        "sha256": "40752c9b8450dc193b796d8f9eccaef114783823a2e1c801363eab4d9f3d4a10",
+        "statement_or_definition": "Theorem slkeep_pool_frame m final :\n words final(tier0 0)=words m(tier0 0) ->\n words final(Tiered 0 true)=words m(Tiered 0 true) ->\n poolTop final=poolTop m -> poolSavedTop final=poolSavedTop m -> PoolSlKeep m final."
+      },
+      "slkeep_refl": {
+        "kind": "Theorem",
+        "line": 174,
+        "sha256": "d49bf4788ea9bbe48859d59b72e2ea3b2af12a9736538f7c388aaeacc331565d",
+        "statement_or_definition": "Theorem slkeep_refl m : PoolSlKeep m m."
+      },
+      "slkeep_trans": {
+        "kind": "Theorem",
+        "line": 192,
+        "sha256": "269b6b78a1edbec636b5e8e282bf1d72c304eefa7fb10874bcfe0055e8d13d9c",
+        "statement_or_definition": "Theorem slkeep_trans m middle final :\n PoolSlKeep m middle -> PoolSlKeep middle final -> PoolSlKeep m final."
+      }
+    },
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaPoolGrow0.v",
+    "sha256": "5ba711544a5e4da5c59760870136e604326c7b51044e446c074d616b246aae75"
+  },
+  "AguaLArenaProtectedMemos": {
+    "declarations": {
+      "MemoFrame": {
+        "kind": "Definition",
+        "line": 25,
+        "sha256": "5d2609ff8ee14909561328cdfdedd9fbb7258aee64b63ddd64d10f5e831ebd87",
+        "statement_or_definition": "Definition MemoFrame s m m' := words m' (tier0 (memoArray s))=words m (tier0 (memoArray s)) /\\\n  readWord m' (tier0 1) (memoControl s)=readWord m (tier0 1) (memoControl s) /\\\n  List.length (words m' (tier0 1))=List.length (words m (tier0 1))."
+      },
+      "constructor_memo_array": {
+        "kind": "Lemma",
+        "line": 13,
+        "sha256": "1c0c9e41c49ec88c2caea7e2ec080f206418e1ac7390f6c9934cacfd17806aa7",
+        "statement_or_definition": "Lemma constructor_memo_array c s : In s walkMemos ->\n  memoArray s<>recordArray (constructorSchema c) /\\ memoArray s<>slotArray (constructorSchema c) /\\ memoArray s<>1%nat."
+      },
+      "constructor_memo_counter": {
+        "kind": "Lemma",
+        "line": 19,
+        "sha256": "07479a33bc52d7dbf6c5769b586e6208690171f053204efebf8613fd94b010f2",
+        "statement_or_definition": "Lemma constructor_memo_counter c s : In s walkMemos ->\n  memoControl s<>countAddress (constructorSchema c) /\\ memoControl s<>add (countAddress (constructorSchema c)) (W 1)."
+      },
+      "memo_frame_empty": {
+        "kind": "Theorem",
+        "line": 58,
+        "sha256": "05a11d9e181ed338251dc6fd306438268d2d86c5d7314da7b1be3e0f5973e0c8",
+        "statement_or_definition": "Theorem memo_frame_empty K V s codec VR m m' : MemoFrame s m m' ->\n  MemoRelation K V s codec VR m (fun _=>None) -> MemoRelation K V s codec VR m' (fun _=>None)."
+      },
+      "memo_frame_entries": {
+        "kind": "Theorem",
+        "line": 44,
+        "sha256": "f754a0b02fff2e88dcd4245e73c9d1ef097d7a06db11ab36d53ae3ecbb2c68b8",
+        "statement_or_definition": "Theorem memo_frame_entries s m m' : MemoFrame s m m' -> forall j,\n  memoSlotStamp s m' j=memoSlotStamp s m j /\\ memoKey1 s m' j=memoKey1 s m j /\\\n  memoKey2 s m' j=memoKey2 s m j /\\ memoValue s m' j=memoValue s m j."
+      },
+      "memo_frame_header": {
+        "kind": "Theorem",
+        "line": 38,
+        "sha256": "f1e3af60527ee568dbea9b98e9b7da740f945a72b241be7cf40dc1c8e2d3bd9e",
+        "statement_or_definition": "Theorem memo_frame_header s m m' : MemoFrame s m m' ->\n  memoStamp s m'=memoStamp s m /\\ memoBase s m'=memoBase s m /\\ memoCount s m'=memoCount s m /\\ memoSlots s m'=memoSlots s m."
+      },
+      "memo_frame_region": {
+        "kind": "Theorem",
+        "line": 51,
+        "sha256": "3a8cfa43eaecf61e8293b5a44e9200c7fb88ca9585b1b9b8f39032f60494ee0b",
+        "statement_or_definition": "Theorem memo_frame_region s m m' : MemoFrame s m m' -> MemoRegionOK s m -> MemoRegionOK s m'."
+      },
+      "protected_empty_walk_memos": {
+        "kind": "Theorem",
+        "line": 79,
+        "sha256": "431100bf8d1b1c68c4e637912f2965e195a6ce1f8a09ee42498f76ef2316579c",
+        "statement_or_definition": "Theorem protected_empty_walk_memos c m m' : ConstructorFrame c m m' -> EmptyWalkMemos m -> EmptyWalkMemos m'."
+      },
+      "protected_memo_frame": {
+        "kind": "Theorem",
+        "line": 28,
+        "sha256": "f8099367fc7150db569078518f3d0173dd19d2b542281841e22eac57954bcdfa",
+        "statement_or_definition": "Theorem protected_memo_frame c s m m' : In s walkMemos -> ConstructorFrame c m m' -> MemoFrame s m m'."
+      }
+    },
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaProtectedMemos.v",
+    "sha256": "4be0f973beb89f7c937432060d652c60b50fa037f87b71180e719f775c7c7558"
+  },
+  "AguaLArenaTypedNamePersistentDenotation": {
+    "declarations": {
+      "n_persistent_append_denote_aux_old": {
+        "kind": "Theorem",
+        "line": 19,
+        "sha256": "bec5ff3ef576f9b495eb286b2d161362d6113e3f582d5f4f6ab67d8871a17c22",
+        "statement_or_definition": "Theorem n_persistent_append_denote_aux_old hashes st rank v :\n NRankAt st rank -> forall fuel h,NLive st h ->\n nDenoteAux(nPersistentAppend hashes st v)fuel h=nDenoteAux st fuel h."
+      },
+      "n_persistent_append_denote_old": {
+        "kind": "Theorem",
+        "line": 33,
+        "sha256": "e4ac91fda101b26fa4ba4932efbea93d98a83c2ab0cd73b70abb27d5f7c9d26c",
+        "statement_or_definition": "Theorem n_persistent_append_denote_old hashes st rank v h :\n NRankAt st rank -> NLive st h ->\n nDenote(nPersistentAppend hashes st v)h=nDenote st h."
+      },
+      "n_persistent_checked_denote_aux_old": {
+        "kind": "Theorem",
+        "line": 46,
+        "sha256": "0dce94f21a0744898bf5f41fcde2a6ef4c680e3de2a8363eb74e7804372f1f43",
+        "statement_or_definition": "Theorem n_persistent_checked_denote_aux_old hashes st rank v result after :\n NRankAt st rank -> nPersistentInternChecked hashes st v=Some(result,after) ->\n forall fuel h,NLive st h -> nDenoteAux after fuel h=nDenoteAux st fuel h."
+      },
+      "n_persistent_checked_denote_old": {
+        "kind": "Theorem",
+        "line": 58,
+        "sha256": "341062d66edcf6d35fe2c1f90b17dc59b06e616105076e2f78ec10eed34132cf",
+        "statement_or_definition": "Theorem n_persistent_checked_denote_old hashes st rank v result after :\n NRankAt st rank -> nPersistentInternChecked hashes st v=Some(result,after) ->\n forall h,NLive st h -> nDenote after h=nDenote st h."
+      },
+      "n_persistent_checked_rank_old": {
+        "kind": "Theorem",
+        "line": 70,
+        "sha256": "6ddb79cd0fa767cd632f0f41f98216eec758c4fec70a4dd7f2b2ebf71dec6fb7",
+        "statement_or_definition": "Theorem n_persistent_checked_rank_old hashes st rank v result after h :\n nPersistentInternChecked hashes st v=Some(result,after) -> NLive st h ->\n nPersistentInternRank st rank v h=rank h."
+      }
+    },
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNamePersistentDenotation.v",
+    "sha256": "77742e81a5dec8a631c5f824d6d4912dad91a5429e0c0c5ba35db8c8b72d76d6"
+  },
+  "AguaLArenaTypedNamePersistentOps": {
+    "declarations": {
+      "NViewPersistent": {
+        "kind": "Definition",
+        "line": 36,
+        "sha256": "b3f4048987c807d3a6c1d0bac37966b1769946e143e661754c39f3daa94eecca",
+        "statement_or_definition": "Definition NViewPersistent (v:NNodeView):Prop:=forall c,In c(nChildren v)->persistent c=true."
+      },
+      "nPersistentAppend": {
+        "kind": "Definition",
+        "line": 21,
+        "sha256": "5db4c1f830dc2b7886608d1a2cda3510bede398ef155f6c265b5fea2ecb71802",
+        "statement_or_definition": "Definition nPersistentAppend (hashes:NameHashPrimitives)(st:NStore)(v:NNodeView):NStore:=\n MakeNStore(nTablePush(nPers st)v(nStoreDerOfView hashes st v)(nPersistentFresh st v))\n  (nScr st)(nScratchOn st)."
+      },
+      "nPersistentAppendRank": {
+        "kind": "Definition",
+        "line": 37,
+        "sha256": "efbfb575aa8933ee955f175db14d411c29de43f1a6143e9feeab47f0bc006a6f",
+        "statement_or_definition": "Definition nPersistentAppendRank (st:NStore)(rank:handle NameKind->nat)(h:handle NameKind):nat:=\n match nStoreView st h with Some _=>rank h|None=>nTableCount(nPers st)end."
+      },
+      "nPersistentCapOK": {
+        "kind": "Definition",
+        "line": 28,
+        "sha256": "0fb09c192d6bfb954603863a94803723cc9739f90de9836286439b5ffbabbfc0",
+        "statement_or_definition": "Definition nPersistentCapOK (st:NStore)(v:NNodeView):Prop:=\n Z.of_nat(nTableSizeOf(nPers st)v)<nameIndexCap."
+      },
+      "nPersistentFresh": {
+        "kind": "Definition",
+        "line": 19,
+        "sha256": "86a970123f413bd561a04c430eeaa962e486393a0b50ac96a05e49867fee903a",
+        "statement_or_definition": "Definition nPersistentFresh (st:NStore)(v:NNodeView):handle NameKind:=\n nFreshHandle(nPers st)v(HW 0)."
+      },
+      "nPersistentIntern": {
+        "kind": "Definition",
+        "line": 24,
+        "sha256": "69d51a7e0969a00ac13fcc99646779427ee5412a31da27e9746242ed2f2ba437",
+        "statement_or_definition": "Definition nPersistentIntern (hashes:NameHashPrimitives)(st:NStore)(v:NNodeView):NStore*handle NameKind:=\n match nTableFind(nPers st)v with\n |Some h=>(st,h)\n |None=>(nPersistentAppend hashes st v,nPersistentFresh st v)end."
+      },
+      "nPersistentInternChecked": {
+        "kind": "Definition",
+        "line": 30,
+        "sha256": "452b60cbb5db68a73d073c7e783d9026eb7ea8c971b94324abe431bf42ffb155",
+        "statement_or_definition": "Definition nPersistentInternChecked (hashes:NameHashPrimitives)(st:NStore)(v:NNodeView)\n :option(handle NameKind*NStore):=\n match nTableFind(nPers st)v with\n |Some h=>Some(h,st)\n |None=>if Z.of_nat(nTableSizeOf(nPers st)v)<?nameIndexCap\n   then Some(nPersistentFresh st v,nPersistentAppend hashes st v)else None end."
+      },
+      "nPersistentInternRank": {
+        "kind": "Definition",
+        "line": 39,
+        "sha256": "818fd69cb6d6bf1954024fb83657b401bc8faea69ed70aa4d80cab5d4238764f",
+        "statement_or_definition": "Definition nPersistentInternRank (st:NStore)(rank:handle NameKind->nat)(v:NNodeView):handle NameKind->nat:=\n match nTableFind(nPers st)v with Some _=>rank|None=>nPersistentAppendRank st rank end."
+      },
+      "n_persistent_append_cap": {
+        "kind": "Lemma",
+        "line": 116,
+        "sha256": "ebaf5b2db67cadb1eccb07bf48c33722a5a312737d2f54c6e6fe6677d78e6150",
+        "statement_or_definition": "Lemma n_persistent_append_cap hashes st v:\n (forall out,Z.of_nat(nTableSizeOf(nPers st)out)<=nameIndexCap)->nPersistentCapOK st v->\n forall out,Z.of_nat(nTableSizeOf(nPers(nPersistentAppend hashes st v))out)<=nameIndexCap."
+      },
+      "n_persistent_append_count": {
+        "kind": "Lemma",
+        "line": 107,
+        "sha256": "56f0d4ec31c481a556c541769be2ef273ee08eea0373000e7341ee8a6c0b7941",
+        "statement_or_definition": "Lemma n_persistent_append_count hashes st v:\n nTableCount(nPers(nPersistentAppend hashes st v))=Datatypes.S(nTableCount(nPers st))."
+      },
+      "n_persistent_append_der_of_view": {
+        "kind": "Lemma",
+        "line": 96,
+        "sha256": "e867f903cc0ca0ddcdeeff941dd46a4c352c313588fbcced146a466aafa31fb5",
+        "statement_or_definition": "Lemma n_persistent_append_der_of_view hashes st v out:\n NTablesSized(nPers st)->NViewOK st out->\n nStoreDerOfView hashes(nPersistentAppend hashes st v)out=nStoreDerOfView hashes st out."
+      },
+      "n_persistent_append_derived_new": {
+        "kind": "Lemma",
+        "line": 89,
+        "sha256": "4f882dc1043f7fd2319aadfbc67e3a5fa1b3fe806cf4232a599c68d9d72be7ac",
+        "statement_or_definition": "Lemma n_persistent_append_derived_new hashes st v:\n NTablesSized(nPers st)->nPersistentCapOK st v->\n nStoreDerived(nPersistentAppend hashes st v)(nPersistentFresh st v)=nStoreDerOfView hashes st v."
+      },
+      "n_persistent_append_derived_old": {
+        "kind": "Lemma",
+        "line": 81,
+        "sha256": "e897bef8e6011476f4103c32f163ecc293eb351a54d538d3c6a640e7dc0c8d8d",
+        "statement_or_definition": "Lemma n_persistent_append_derived_old hashes st v h:\n NTablesSized(nPers st)->NLive st h->\n nStoreDerived(nPersistentAppend hashes st v)h=nStoreDerived st h."
+      },
+      "n_persistent_append_find": {
+        "kind": "Lemma",
+        "line": 103,
+        "sha256": "40d4a38b0bba44bb53dc8c0784cc61cbb1536a478dbce47f69eae17d571b3b09",
+        "statement_or_definition": "Lemma n_persistent_append_find hashes st v out:\n nTableFind(nPers(nPersistentAppend hashes st v))out=\n if nViewEq out v then Some(nPersistentFresh st v)else nTableFind(nPers st)out."
+      },
+      "n_persistent_append_flag_image": {
+        "kind": "Lemma",
+        "line": 133,
+        "sha256": "8fc98569f83dfa20768158f2c9637a78444f4cb014dec91181a847ab4252e78e",
+        "statement_or_definition": "Lemma n_persistent_append_flag_image hashes st v:NViewPersistent v->\n nReflag(nStoreAppend hashes(nReflag st false)v)(nScratchOn st)=nPersistentAppend hashes st v."
+      },
+      "n_persistent_append_live_mono": {
+        "kind": "Lemma",
+        "line": 67,
+        "sha256": "7c06aa30cde24d4de4f3b4bc481f360fbaafee3b61f1a9211ba83950648108a4",
+        "statement_or_definition": "Lemma n_persistent_append_live_mono hashes st v h:NLive st h->NLive(nPersistentAppend hashes st v)h."
+      },
+      "n_persistent_append_new_view": {
+        "kind": "Lemma",
+        "line": 55,
+        "sha256": "29f2669b063c959a613adcf15418b31ae034a67ac99d184a3d9968f33d153b09",
+        "statement_or_definition": "Lemma n_persistent_append_new_view hashes st v:nPersistentCapOK st v->\n nStoreView(nPersistentAppend hashes st v)(nPersistentFresh st v)=Some v."
+      },
+      "n_persistent_append_node_count": {
+        "kind": "Lemma",
+        "line": 110,
+        "sha256": "fc4a1eca435e66b03ce605aaaebfe4ddf73fa986b55fb04d5cf9bc1f06ed8197",
+        "statement_or_definition": "Lemma n_persistent_append_node_count hashes st v:\n nNodeCount(nPersistentAppend hashes st v)=Datatypes.S(nNodeCount st)."
+      },
+      "n_persistent_append_sized": {
+        "kind": "Lemma",
+        "line": 113,
+        "sha256": "e63841101750d7d6e1c937988515111b8cf3f5d40cbfbf6954976d0ecbd400ba",
+        "statement_or_definition": "Lemma n_persistent_append_sized hashes st v:NTablesSized(nPers st)->\n NTablesSized(nPers(nPersistentAppend hashes st v))."
+      },
+      "n_persistent_append_view_inv": {
+        "kind": "Lemma",
+        "line": 69,
+        "sha256": "18f1527f9fc8c01c4a88aafaf6a8deeb29c07f54dfbd0961e481c7bdcc87331b",
+        "statement_or_definition": "Lemma n_persistent_append_view_inv hashes st v h out:nPersistentCapOK st v->\n nStoreView(nPersistentAppend hashes st v)h=Some out->\n nStoreView st h=Some out \\/ (h=nPersistentFresh st v /\\ out=v)."
+      },
+      "n_persistent_append_view_mono": {
+        "kind": "Lemma",
+        "line": 61,
+        "sha256": "74004826b93c7ba44cdc0fd5902df3ef8704e050562be0c4e3099f58720f5f3e",
+        "statement_or_definition": "Lemma n_persistent_append_view_mono hashes st v h old:nStoreView st h=Some old->\n nStoreView(nPersistentAppend hashes st v)h=Some old."
+      },
+      "n_persistent_checked_flag_image": {
+        "kind": "Theorem",
+        "line": 142,
+        "sha256": "6f34e67f402dc48561d22d95c007e282514c005db820ed51b87cf78afb512369",
+        "statement_or_definition": "Theorem n_persistent_checked_flag_image hashes st v:NViewPersistent v->\n nPersistentInternChecked hashes st v=\n option_map(fun result=>let '(h,offAfter):=result in(h,nReflag offAfter(nScratchOn st)))\n  (nStoreInternChecked hashes(nReflag st false)v)."
+      },
+      "n_persistent_checked_from_off": {
+        "kind": "Theorem",
+        "line": 157,
+        "sha256": "75c04927aa52eaeb9ff478179742a4da21f6b5de11ac10907490a9679c833852",
+        "statement_or_definition": "Theorem n_persistent_checked_from_off hashes st v h offAfter:NViewPersistent v->\n nStoreInternChecked hashes(nReflag st false)v=Some(h,offAfter)->\n nPersistentInternChecked hashes st v=Some(h,nReflag offAfter(nScratchOn st))."
+      },
+      "n_persistent_checked_result": {
+        "kind": "Theorem",
+        "line": 168,
+        "sha256": "1a07b5102e5602881aba8a0d5b25605907813e61f5bae2d558f1364b29b24e92",
+        "statement_or_definition": "Theorem n_persistent_checked_result hashes st v h after:\n nPersistentInternChecked hashes st v=Some(h,after)->nPersistentIntern hashes st v=(after,h)."
+      },
+      "n_persistent_checked_scratch": {
+        "kind": "Theorem",
+        "line": 161,
+        "sha256": "28e1ffe086327997886fc5b137024285a48fd5ad4c1f68e34e5476805e6646f3",
+        "statement_or_definition": "Theorem n_persistent_checked_scratch hashes st v h after:\n nPersistentInternChecked hashes st v=Some(h,after)->nScr after=nScr st /\\ nScratchOn after=nScratchOn st."
+      },
+      "n_persistent_der_reflag": {
+        "kind": "Lemma",
+        "line": 127,
+        "sha256": "16f74ce96fc79336e318ae69e21b73e9bd8c6da0be746d9497c24998b1ef366b",
+        "statement_or_definition": "Lemma n_persistent_der_reflag hashes st v:NViewPersistent v->\n nStoreDerOfView hashes(nReflag st false)v=nStoreDerOfView hashes st v."
+      },
+      "n_persistent_fresh_absent": {
+        "kind": "Lemma",
+        "line": 49,
+        "sha256": "276a799472ab0e8f028cfff5432d477affcd126dbf9d56639e1bd6c8dc06e658",
+        "statement_or_definition": "Lemma n_persistent_fresh_absent st v:nPersistentCapOK st v->nStoreView st(nPersistentFresh st v)=None."
+      },
+      "n_persistent_fresh_persistent": {
+        "kind": "Lemma",
+        "line": 44,
+        "sha256": "66ff5cc66dab88d30065e58f48904fd76703d131b5673d276558d08fb3f39364",
+        "statement_or_definition": "Lemma n_persistent_fresh_persistent st v:nPersistentCapOK st v->persistent(nPersistentFresh st v)=true."
+      },
+      "n_persistent_rank_new": {
+        "kind": "Lemma",
+        "line": 122,
+        "sha256": "c56f5d15d0e9b9f55962859f3e7da50d54ec3f9ae7a17c971a694805f0b400c1",
+        "statement_or_definition": "Lemma n_persistent_rank_new st rank v:nPersistentCapOK st v->\n nPersistentAppendRank st rank(nPersistentFresh st v)=nTableCount(nPers st)."
+      },
+      "n_persistent_rank_old": {
+        "kind": "Lemma",
+        "line": 120,
+        "sha256": "6c0b184c577cc2a6a6ba9b10fe89964ac292a9450a84ca1d58e8cf2668d647c9",
+        "statement_or_definition": "Lemma n_persistent_rank_old st rank h:NLive st h->nPersistentAppendRank st rank h=rank h."
+      },
+      "n_persistent_tier": {
+        "kind": "Lemma",
+        "line": 42,
+        "sha256": "7be6eff4fe5be91799e4a6d7a338470e10fc036e7e38e959bd2963d1a240c642",
+        "statement_or_definition": "Lemma n_persistent_tier:0<=HU(HW 0)<2."
+      }
+    },
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNamePersistentOps.v",
+    "sha256": "7c53986f3a8f471ec65aa63705cbcbf99858dfd045bfdc79306bc3c738f44349"
+  },
+  "AguaLArenaTypedNamePersistentOverlays": {
+    "declarations": {
+      "NViewNumbersFit": {
+        "kind": "Definition",
+        "line": 19,
+        "sha256": "bb172c739c6e92f173351f946cf49c5339b95aead160c060cddab3c7b88824d4",
+        "statement_or_definition": "Definition NViewNumbersFit (v:NNodeView) : Prop := match v with\n | NAnonymous=>True | NString _ _=>True | NNumber _ number=>NameNumberFits number end."
+      },
+      "n_persistent_append_numbers_fit": {
+        "kind": "Theorem",
+        "line": 36,
+        "sha256": "3d1f3a90f92912e933999fd9ea4dc027755e516067d4ebd2ea106ce484ba2c45",
+        "statement_or_definition": "Theorem n_persistent_append_numbers_fit hashes st v :\n NStoreNumbersFit st -> NViewNumbersFit v ->\n NStoreNumbersFit(nPersistentAppend hashes st v)."
+      },
+      "n_persistent_append_strings_valid": {
+        "kind": "Theorem",
+        "line": 45,
+        "sha256": "c00f115ecc70f7669d2ae3afc8b8e21e87a5b5dd83ff27c603c03d964ef19d5a",
+        "statement_or_definition": "Theorem n_persistent_append_strings_valid hashes st v :\n NStoreStringsValid st -> NViewStringsValid v ->\n NStoreStringsValid(nPersistentAppend hashes st v)."
+      },
+      "n_persistent_checked_numbers_fit": {
+        "kind": "Theorem",
+        "line": 54,
+        "sha256": "7412558a7307c0b1d73257a856ebf3443c1356cef10d0d269503011858b84e7b",
+        "statement_or_definition": "Theorem n_persistent_checked_numbers_fit hashes st v h after :\n NStoreNumbersFit st ->\n (nTableFind(nPers st)v=None -> NViewNumbersFit v) ->\n nPersistentInternChecked hashes st v=Some(h,after) -> NStoreNumbersFit after."
+      },
+      "n_persistent_checked_overlays": {
+        "kind": "Theorem",
+        "line": 80,
+        "sha256": "19f4f0f1252375d888b385e07499537cae74ab3bcf8d634d32386f9d518cea0e",
+        "statement_or_definition": "Theorem n_persistent_checked_overlays hashes st v h after :\n NStoreNumbersFit st -> NStoreStringsValid st ->\n (nTableFind(nPers st)v=None -> NViewNumbersFit v /\\ NViewStringsValid v) ->\n nPersistentInternChecked hashes st v=Some(h,after) ->\n NStoreNumbersFit after /\\ NStoreStringsValid after."
+      },
+      "n_persistent_checked_strings_valid": {
+        "kind": "Theorem",
+        "line": 67,
+        "sha256": "f30185e1cc608287a9d8ddd79adb68f80fc341a1ea544c7719b5f6344206a2b9",
+        "statement_or_definition": "Theorem n_persistent_checked_strings_valid hashes st v h after :\n NStoreStringsValid st ->\n (nTableFind(nPers st)v=None -> NViewStringsValid v) ->\n nPersistentInternChecked hashes st v=Some(h,after) -> NStoreStringsValid after."
+      },
+      "n_table_push_numbers_fit": {
+        "kind": "Lemma",
+        "line": 22,
+        "sha256": "2d55585c7a98498a44dac1cf1f606f376f427ec7a3eb0eed4cb03e9004b69a1e",
+        "statement_or_definition": "Lemma n_table_push_numbers_fit tb v d h :\n NTableNumbersFit tb -> NViewNumbersFit v -> NTableNumbersFit(nTablePush tb v d h)."
+      }
+    },
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNamePersistentOverlays.v",
+    "sha256": "05b465d4ca216ef5756f137a72c7678546ed3555964caebe5ea2f7ed1dce2ade"
+  },
+  "AguaLArenaTypedNamePersistentWF": {
+    "declarations": {
+      "n_persistent_append_wf_at": {
+        "kind": "Theorem",
+        "line": 18,
+        "sha256": "4e7b4bbeeea279b22d0fc74d949d2733cfb98058d584de92cc125a26e383a9ec",
+        "statement_or_definition": "Theorem n_persistent_append_wf_at hashes st rank v:\n NPromotionWFAt hashes st rank->NViewOK st v->NViewPersistent v->\n nPersistentCapOK st v->nTableFind(nPers st)v=None->\n NPromotionWFAt hashes(nPersistentAppend hashes st v)(nPersistentAppendRank st rank)."
+      },
+      "n_persistent_checked_spec": {
+        "kind": "Theorem",
+        "line": 102,
+        "sha256": "ce7c1341948b0c40b10a3328da832585c31782d980a8e388fd6da85e1683c38b",
+        "statement_or_definition": "Theorem n_persistent_checked_spec hashes st rank v h after:\n NPromotionWFAt hashes st rank->NViewOK st v->NViewPersistent v->\n nPersistentInternChecked hashes st v=Some(h,after)->\n NPromotionWFAt hashes after(nPersistentInternRank st rank v) /\\\n persistent h=true /\\ nStoreView after h=Some v /\\\n nStoreDerived after h=nStoreDerOfView hashes st v /\\\n nScr after=nScr st /\\ nScratchOn after=nScratchOn st /\\\n (forall i out,nStoreView st i=Some out->nStoreView after i=Some out) /\\\n (forall i,NLive st i->nStoreDerived after i=nStoreDerived st i)."
+      }
+    },
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNamePersistentWF.v",
+    "sha256": "2e54293eca472d4b11e6d76b4d550bda359c0715d602ee682a3eb0e276e25acc"
+  },
+  "AguaLArenaTypedNamePromotionChecked": {
+    "declarations": {
+      "nPromoteChecked": {
+        "kind": "Fixpoint",
+        "line": 23,
+        "sha256": "6295bd466c24882b0d72960e255a4d914baa2da475020d9336631310395a88fe",
+        "statement_or_definition": "Fixpoint nPromoteChecked (hashes:NameHashPrimitives)(fuel:nat)\n (memo:NamePromotionMemo)(st:NStore)(h:handle NameKind)\n : option(NamePromotionMemo*handle NameKind*NStore) :=\n match fuel with\n |O=>None\n |Datatypes.S rest=>\n  if persistent h then Some(memo,h,st) else\n  match memo h with\n  |Some result=>Some(memo,result,st)\n  |None=>match nStoreView st h with\n   |None=>None\n   |Some NAnonymous=>nPromoteFinish hashes memo st h NAnonymous\n   |Some(NString parent payload)=>\n    match nPromoteChecked hashes rest memo st parent with\n    |Some(nextMemo,promoted,middle)=>nPromoteFinish hashes nextMemo middle h(NString promoted payload)\n    |None=>None end\n   |Some(NNumber parent number)=>\n    match nPromoteChecked hashes rest memo st parent with\n    |Some(nextMemo,promoted,middle)=>nPromoteFinish hashes nextMemo middle h(NNumber promoted number)\n    |None=>None end\n   end\n  end\n end."
+      },
+      "nPromoteFinish": {
+        "kind": "Definition",
+        "line": 17,
+        "sha256": "9a850605b70843ac0232f2b1e0108ef9a92e3c5a1c33329dfd07be2d776ec290",
+        "statement_or_definition": "Definition nPromoteFinish hashes memo st original view\n : option(NamePromotionMemo*handle NameKind*NStore) :=\n match nPersistentInternChecked hashes st view with\n |Some(result,after)=>Some(namePromotionMemoBind memo original result,result,after)\n |None=>None end."
+      },
+      "n_promote_anon_zero_remaining": {
+        "kind": "Theorem",
+        "line": 56,
+        "sha256": "f80d3b7d5365730edaa7813c45f7f6b34ab32ad7f2b1d4b16af752ebfe61dab4",
+        "statement_or_definition": "Theorem n_promote_anon_zero_remaining hashes memo st h :\n persistent h=false -> memo h=None -> nStoreView st h=Some NAnonymous ->\n nPromoteChecked hashes(Datatypes.S O)memo st h=nPromoteFinish hashes memo st h NAnonymous."
+      },
+      "n_promote_finish_bind_here": {
+        "kind": "Theorem",
+        "line": 87,
+        "sha256": "4240814f6e04c73028b98fd0c5687d2429409dbfe3736eb117fdc9bf5f76df12",
+        "statement_or_definition": "Theorem n_promote_finish_bind_here hashes memo st original view nextMemo result after :\n nPromoteFinish hashes memo st original view=Some(nextMemo,result,after) -> nextMemo original=Some result."
+      },
+      "n_promote_finish_success": {
+        "kind": "Theorem",
+        "line": 77,
+        "sha256": "77289a26679ab53dbeb8102a41f0f7fc5d5172bf2cb3c4b34aca923dc3a7a985",
+        "statement_or_definition": "Theorem n_promote_finish_success hashes memo st original view nextMemo result after :\n nPromoteFinish hashes memo st original view=Some(nextMemo,result,after) ->\n nPersistentInternChecked hashes st view=Some(result,after) /\\\n nextMemo=namePromotionMemoBind memo original result."
+      },
+      "n_promote_memo_hit": {
+        "kind": "Theorem",
+        "line": 52,
+        "sha256": "46f8d3193d5843e4c118de672d5a9f8787b5105fcf703a934f5e5201edcdcfdd",
+        "statement_or_definition": "Theorem n_promote_memo_hit hashes fuel memo st h result : persistent h=false -> memo h=Some result ->\n nPromoteChecked hashes(Datatypes.S fuel)memo st h=Some(memo,result,st)."
+      },
+      "n_promote_number_miss": {
+        "kind": "Theorem",
+        "line": 69,
+        "sha256": "f0e380e04e01941bfb64f7aa21040b7fd18d1d732ba913c30806cdaab29ee9ce",
+        "statement_or_definition": "Theorem n_promote_number_miss hashes fuel memo st h parent number :\n persistent h=false -> memo h=None -> nStoreView st h=Some(NNumber parent number) ->\n nPromoteChecked hashes(Datatypes.S fuel)memo st h=\n match nPromoteChecked hashes fuel memo st parent with\n |Some(nextMemo,promoted,middle)=>nPromoteFinish hashes nextMemo middle h(NNumber promoted number)\n |None=>None end."
+      },
+      "n_promote_persistent": {
+        "kind": "Theorem",
+        "line": 49,
+        "sha256": "b0b1be69625603b0aef88370a0497146e6d4f040a67430b45e3e689a2aca2a11",
+        "statement_or_definition": "Theorem n_promote_persistent hashes fuel memo st h : persistent h=true ->\n nPromoteChecked hashes(Datatypes.S fuel)memo st h=Some(memo,h,st)."
+      },
+      "n_promote_string_miss": {
+        "kind": "Theorem",
+        "line": 61,
+        "sha256": "e5fa19323a04d039fa76cecbe1fe6981b16f630f15fa9fe1e6c8be7cc5b657ec",
+        "statement_or_definition": "Theorem n_promote_string_miss hashes fuel memo st h parent payload :\n persistent h=false -> memo h=None -> nStoreView st h=Some(NString parent payload) ->\n nPromoteChecked hashes(Datatypes.S fuel)memo st h=\n match nPromoteChecked hashes fuel memo st parent with\n |Some(nextMemo,promoted,middle)=>nPromoteFinish hashes nextMemo middle h(NString promoted payload)\n |None=>None end."
+      },
+      "n_promote_zero": {
+        "kind": "Theorem",
+        "line": 47,
+        "sha256": "28b154e049d697656448bfbae3b090cae91a489d6e9c8daa10a20fa156475471",
+        "statement_or_definition": "Theorem n_promote_zero hashes memo st h : nPromoteChecked hashes O memo st h=None."
+      }
+    },
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNamePromotionChecked.v",
+    "sha256": "58209cfc67bde1360eafac2f8c3ba06b8cd040c14ba54c1c981f4345caf87c77"
+  },
+  "AguaLArenaTypedNamePromotionExtension": {
+    "declarations": {
+      "NPromotionExtension": {
+        "kind": "Record",
+        "line": 22,
+        "sha256": "41e5916adbd070fd8eed4593adc635ceaf05b5ff81216f6a23d1a9eb4c8df35b",
+        "statement_or_definition": "Record NPromotionExtension (before:NStore)(beforeRank:handle NameKind->nat)\n (after:NStore)(afterRank:handle NameKind->nat) : Prop := {\n n_promotion_ext_view:forall h view,nStoreView before h=Some view -> nStoreView after h=Some view;\n n_promotion_ext_derived:forall h,NLive before h -> nStoreDerived after h=nStoreDerived before h;\n n_promotion_ext_scratch:nScr after=nScr before;\n n_promotion_ext_flag:nScratchOn after=nScratchOn before;\n n_promotion_ext_rank:forall h,NLive before h -> afterRank h=beforeRank h;\n n_promotion_ext_aux:forall fuel h,NLive before h -> nDenoteAux after fuel h=nDenoteAux before fuel h;\n n_promotion_ext_denote:forall h,NLive before h -> nDenote after h=nDenote before h\n}."
+      },
+      "n_promotion_checked_extension": {
+        "kind": "Theorem",
+        "line": 70,
+        "sha256": "8a29e5d20a9d1b04de46870855fae6ddf5c1fe834b3c4f9516b206d57f30c772",
+        "statement_or_definition": "Theorem n_promotion_checked_extension hashes st rank view result after :\n NPromotionWFAt hashes st rank -> NViewOK st view -> NViewPersistent view ->\n nPersistentInternChecked hashes st view=Some(result,after) ->\n NPromotionWFAt hashes after(nPersistentInternRank st rank view) /\\\n NPromotionExtension st rank after(nPersistentInternRank st rank view) /\\\n persistent result=true /\\ nStoreView after result=Some view."
+      },
+      "n_promotion_checked_state": {
+        "kind": "Theorem",
+        "line": 93,
+        "sha256": "aa14edd702c4efd672fe260c44e58d0ecfbc4049a5c00d4ef071d1a083ead22d",
+        "statement_or_definition": "Theorem n_promotion_checked_state hashes st rank view result after :\n NPromotionWFAt hashes st rank -> NStoreNumbersFit st -> NStoreStringsValid st ->\n NViewOK st view -> NViewPersistent view -> NViewNumbersFit view -> NViewStringsValid view ->\n nPersistentInternChecked hashes st view=Some(result,after) ->\n NPromotionWFAt hashes after(nPersistentInternRank st rank view) /\\\n NPromotionExtension st rank after(nPersistentInternRank st rank view) /\\\n NStoreNumbersFit after /\\ NStoreStringsValid after /\\\n persistent result=true /\\ nStoreView after result=Some view."
+      },
+      "n_promotion_extension_live": {
+        "kind": "Theorem",
+        "line": 36,
+        "sha256": "67c89d623bf843c0d4c5eb346b5ccecb5ff531343b8f582edeec151518caa431",
+        "statement_or_definition": "Theorem n_promotion_extension_live before beforeRank after afterRank :\n NPromotionExtension before beforeRank after afterRank ->\n forall h,NLive before h -> NLive after h."
+      },
+      "n_promotion_extension_refl": {
+        "kind": "Theorem",
+        "line": 33,
+        "sha256": "6b299099fe65fc660ca95d41bf34f4833fa558530dfa41b7f438013edf65b8fd",
+        "statement_or_definition": "Theorem n_promotion_extension_refl st rank : NPromotionExtension st rank st rank."
+      },
+      "n_promotion_extension_trans": {
+        "kind": "Theorem",
+        "line": 44,
+        "sha256": "38532f948281a91d504ba66736ee30a294e8589d6ca515fc2177da4b8b0c62b3",
+        "statement_or_definition": "Theorem n_promotion_extension_trans first firstRank middle middleRank last lastRank :\n NPromotionExtension first firstRank middle middleRank ->\n NPromotionExtension middle middleRank last lastRank ->\n NPromotionExtension first firstRank last lastRank."
+      }
+    },
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNamePromotionExtension.v",
+    "sha256": "6a72bde5118d500116f6f5391b5ddf8844e6927ed2e75eee5f22f220553a8f72"
+  },
+  "AguaLArenaTypedNamePromotionMeaning": {
+    "declarations": {
+      "n_promotion_anon_view_ok": {
+        "kind": "Theorem",
+        "line": 18,
+        "sha256": "cda441ff76d0f810e0aec42298ad51e545333ef28cbbb08d0d3a6a6cedbe4988",
+        "statement_or_definition": "Theorem n_promotion_anon_view_ok st :\n NViewOK st NAnonymous /\\ NViewPersistent NAnonymous."
+      },
+      "n_promotion_number_view_ok": {
+        "kind": "Theorem",
+        "line": 35,
+        "sha256": "212e65e5b8e0b97c9bb5f9c19da9467decb99d5f8ea7fdec93db88cb9ab43304",
+        "statement_or_definition": "Theorem n_promotion_number_view_ok st parent number :\n NLive st parent -> persistent parent=true ->\n NViewOK st(NNumber parent number) /\\ NViewPersistent(NNumber parent number)."
+      },
+      "n_promotion_rebuilt_anon": {
+        "kind": "Theorem",
+        "line": 46,
+        "sha256": "130ac90945f82e1ecb3ac2ac8e08a1250d61aa30c2d782b0a3026b5232f79a83",
+        "statement_or_definition": "Theorem n_promotion_rebuilt_anon before after beforeRank afterRank original returned :\n NRankAt before beforeRank -> NRankAt after afterRank ->\n nStoreView before original=Some NAnonymous ->\n nStoreView after returned=Some NAnonymous ->\n nDenote after returned=nDenote before original."
+      },
+      "n_promotion_rebuilt_number": {
+        "kind": "Theorem",
+        "line": 72,
+        "sha256": "74e7552d97b3e892d0114e6ae451c919f83f07e095d8e51d52a9683c37733c2b",
+        "statement_or_definition": "Theorem n_promotion_rebuilt_number before after beforeRank afterRank original returned\n parent promoted number :\n NRankAt before beforeRank -> NRankAt after afterRank ->\n nStoreView before original=Some(NNumber parent number) ->\n nStoreView after returned=Some(NNumber promoted number) ->\n nDenote after promoted=nDenote before parent ->\n nDenote after returned=nDenote before original."
+      },
+      "n_promotion_rebuilt_string": {
+        "kind": "Theorem",
+        "line": 58,
+        "sha256": "c1897bb135461ece1e7ecd8c36a6e8053342c3334efbc94b0c87c6fae30085e9",
+        "statement_or_definition": "Theorem n_promotion_rebuilt_string before after beforeRank afterRank original returned\n parent promoted payload :\n NRankAt before beforeRank -> NRankAt after afterRank ->\n nStoreView before original=Some(NString parent payload) ->\n nStoreView after returned=Some(NString promoted payload) ->\n nDenote after promoted=nDenote before parent ->\n nDenote after returned=nDenote before original."
+      },
+      "n_promotion_string_view_ok": {
+        "kind": "Theorem",
+        "line": 24,
+        "sha256": "5334cee176d4f14ef0ccece5e3105275dc97e67487800952592de197fcb3ac4d",
+        "statement_or_definition": "Theorem n_promotion_string_view_ok st parent payload :\n NLive st parent -> persistent parent=true ->\n NViewOK st(NString parent payload) /\\ NViewPersistent(NString parent payload)."
+      }
+    },
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNamePromotionMeaning.v",
+    "sha256": "9431576e6972655e26085cf21df19dbd055cd0768ddc382d7e2f650932827aac"
+  },
+  "AguaLArenaTypedNamePromotionReaders": {
+    "declarations": {
+      "name_arm_number_child": {
+        "kind": "Theorem",
+        "line": 89,
+        "sha256": "38f9f0200ea02d077e65ff9bc0dc26b9fe6704b8966b15936c2572eb34cd2c45",
+        "statement_or_definition": "Theorem name_arm_number_child hashes st rank h parent number :\n NPromotionWFAt hashes st rank -> nStoreView st h=Some(NNumber parent number) ->\n NLive st parent /\\ (rank parent<rank h)%nat /\\\n (persistent h=true -> persistent parent=true)."
+      },
+      "name_arm_number_read": {
+        "kind": "Theorem",
+        "line": 66,
+        "sha256": "6f4e1f6c0e81a33b0a82714243282f4445c72076038e07a525a59d3ae59383c9",
+        "statement_or_definition": "Theorem name_arm_number_read st m h parent number : NameStores(nStoreGraph st)m ->\n NStoreNumbersFit st -> nStoreView st h=Some(NNumber parent number) ->\n let t:=handleTierWord(encode h) in let i:=handleIndexWord(encode h) in\n field(constructorSchema CNum)m t i(W 0)=encode parent /\\\n field(constructorSchema CNum)m t i(W 1)=W(Z.of_nat number) /\\\n Z.to_nat(U(field(constructorSchema CNum)m t i(W 1)))=number."
+      },
+      "name_arm_saved_string_query": {
+        "kind": "Theorem",
+        "line": 101,
+        "sha256": "d91daabdcae8deb5c8dea65a6e123d5c3f8129dab181f286761fda0931f7ad51",
+        "statement_or_definition": "Theorem name_arm_saved_string_query st m later h parent payload :\n NameStores(nStoreGraph st)m -> NStoreStringsValid st -> NameStringSlices m ->\n nStoreView st h=Some(NString parent payload) -> PoolOK m -> PoolSlKeep m later ->\n StringQuery later\n  (field(constructorSchema CStr)m(handleTierWord(encode h))(handleIndexWord(encode h))(W 1))\n  (field(constructorSchema CStr)m(handleTierWord(encode h))(handleIndexWord(encode h))(W 2))payload."
+      },
+      "name_arm_string_child": {
+        "kind": "Theorem",
+        "line": 80,
+        "sha256": "44abc47add97637e1156609850aef05001074277c660547cb8cbedcd229b64cf",
+        "statement_or_definition": "Theorem name_arm_string_child hashes st rank h parent payload :\n NPromotionWFAt hashes st rank -> nStoreView st h=Some(NString parent payload) ->\n NLive st parent /\\ (rank parent<rank h)%nat /\\\n (persistent h=true -> persistent parent=true)."
+      },
+      "name_arm_string_query": {
+        "kind": "Theorem",
+        "line": 49,
+        "sha256": "8988e6ba26c9bb0992ecdebc10a2e8d7eb9d55f96fbb3b94fa59591142441f8a",
+        "statement_or_definition": "Theorem name_arm_string_query st m h parent payload : NameStores(nStoreGraph st)m ->\n NStoreStringsValid st -> NameStringSlices m ->\n nStoreView st h=Some(NString parent payload) ->\n let t:=handleTierWord(encode h) in let i:=handleIndexWord(encode h) in\n field(constructorSchema CStr)m t i(W 0)=encode parent /\\\n StringQuery m(field(constructorSchema CStr)m t i(W 1))\n  (field(constructorSchema CStr)m t i(W 2))payload."
+      },
+      "name_arm_typed_physical": {
+        "kind": "Theorem",
+        "line": 27,
+        "sha256": "de22704d6b0c4cd2bac92c2e3b094d9db844330fdff9653467e9151d8ae37605",
+        "statement_or_definition": "Theorem name_arm_typed_physical st m h node : NameStores(nStoreGraph st)m ->\n nStoreView st h=Some node -> physicalNameView m(encode h)=Some(nNodeWords node)."
+      },
+      "name_arm_typed_read": {
+        "kind": "Theorem",
+        "line": 35,
+        "sha256": "3eaae370fe3553a1e42c191085044e626174b1fa9e3c97ce8720c8a30c47c3b7",
+        "statement_or_definition": "Theorem name_arm_typed_read st m h node : NameStores(nStoreGraph st)m ->\n nStoreView st h=Some node ->\n U(encode h)<hmodulus /\\ isWide h=false /\\ U(handleTierWord(encode h))<2 /\\\n (handleTierWord(encode h)<>W 0 -> readWord m(tier0 1)(W 1)<>W 0) /\\\n handleTagWord arenaTagTable(encode h)=W(nameNodeTag(nNodeWords node)) /\\\n handleTierWord(encode h)=W(tier h) /\\\n handleIndexWord(encode h)=W(index h) /\\\n NameArmRecord m(handleTierWord(encode h))(handleIndexWord(encode h))(nNodeWords node)."
+      }
+    },
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNamePromotionReaders.v",
+    "sha256": "44e50f6f355a7114a82c25ff92614ec0b943985f4a77d7f22317fff31d674af8"
+  },
+  "AguaLArenaTypedNamePromotionSuccess": {
+    "declarations": {
+      "NPromotionPost": {
+        "kind": "Record",
+        "line": 27,
+        "sha256": "71817618ea2cb9ffaca1ca726cdedb38bd853daf7d5f51b79018c45b1aabab0d",
+        "statement_or_definition": "Record NPromotionPost hashes (before:NStore)(beforeRank:handle NameKind->nat)\n (original:handle NameKind)(memo:NamePromotionMemo)(result:handle NameKind)\n (after:NStore)(afterRank:handle NameKind->nat) : Prop := {\n n_promote_post_wf:NPromotionWFAt hashes after afterRank;\n n_promote_post_extension:NPromotionExtension before beforeRank after afterRank;\n n_promote_post_numbers:NStoreNumbersFit after;\n n_promote_post_strings:NStoreStringsValid after;\n n_promote_post_memo:NamePromotionMemoSound after memo;\n n_promote_post_live:NLive after result;\n n_promote_post_persistent:persistent result=true;\n n_promote_post_meaning:nDenote after result=nDenote before original\n}."
+      },
+      "n_promote_checked_denotes": {
+        "kind": "Theorem",
+        "line": 155,
+        "sha256": "12ab68560ce780584b102bb88198cf173bad9af6484e4aa71b656309d85244db",
+        "statement_or_definition": "Theorem n_promote_checked_denotes hashes fuel memo st rank h nextMemo result after :\n NPromotionWFAt hashes st rank -> NStoreNumbersFit st -> NStoreStringsValid st ->\n NamePromotionMemoSound st memo -> NLive st h ->\n nPromoteChecked hashes fuel memo st h=Some(nextMemo,result,after) ->\n exists name,nDenote st h=Some name /\\ nDenote after result=Some name."
+      },
+      "n_promote_checked_empty_success": {
+        "kind": "Theorem",
+        "line": 145,
+        "sha256": "84b3dca21c7093da83f193d13f7f21f4b653c45c9d32160afad9e9b32c043716",
+        "statement_or_definition": "Theorem n_promote_checked_empty_success hashes fuel st rank h nextMemo result after :\n NPromotionWFAt hashes st rank -> NStoreNumbersFit st -> NStoreStringsValid st -> NLive st h ->\n nPromoteChecked hashes fuel namePromotionMemoEmpty st h=Some(nextMemo,result,after) ->\n exists afterRank,NPromotionPost hashes st rank h nextMemo result after afterRank."
+      },
+      "n_promote_checked_success": {
+        "kind": "Theorem",
+        "line": 40,
+        "sha256": "e3e6a0a9da8ad6d2b5d3cd5b152b3d920059ea49bc9973c4414eec683af23a9f",
+        "statement_or_definition": "Theorem n_promote_checked_success hashes fuel :\n forall memo st rank h nextMemo result after,\n NPromotionWFAt hashes st rank -> NStoreNumbersFit st -> NStoreStringsValid st ->\n NamePromotionMemoSound st memo -> NLive st h ->\n nPromoteChecked hashes fuel memo st h=Some(nextMemo,result,after) ->\n exists afterRank,NPromotionPost hashes st rank h nextMemo result after afterRank."
+      }
+    },
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNamePromotionSuccess.v",
+    "sha256": "395c3a697c689d64da7742ff647c67246fce617d24f34fc1811ad6759d78745f"
+  },
+  "AguaLArenaTypedNamePromotionWF": {
+    "declarations": {
+      "NPromotionWF": {
+        "kind": "Definition",
+        "line": 44,
+        "sha256": "9098c28abf9bfb3761e8dc313e33b58c2f3a2ee5906624cfdd0a88f550512010",
+        "statement_or_definition": "Definition NPromotionWF hashes st : Prop := exists rank,NPromotionWFAt hashes st rank."
+      },
+      "NPromotionWFAt": {
+        "kind": "Record",
+        "line": 23,
+        "sha256": "c0b6ca0bc33d057b99cf824a75779ffb3d83879c2f575ea74205f60d7e9dd488",
+        "statement_or_definition": "Record NPromotionWFAt (hashes:NameHashPrimitives) (st:NStore)\n (rank:handle NameKind->nat) : Prop := MakeNPromotionWFAt {\n n_promotion_children:forall h v,nStoreView st h=Some v -> forall c,In c(nChildren v) ->\n  NLive st c /\\ (rank c<rank h)%nat /\\ (persistent h=true -> persistent c=true);\n n_promotion_rank_p:forall h,persistent h=true -> NLive st h ->\n  (rank h<nTableCount(nPers st))%nat;\n n_promotion_rank_s:forall h,persistent h=false -> NLive st h ->\n  (rank h<nNodeCount st)%nat;\n n_promotion_cons_p:forall v h,nTableFind(nPers st)v=Some h <->\n  (nStoreView st h=Some v /\\ persistent h=true);\n n_promotion_cons_s:forall v h,nTableFind(nScr st)v=Some h <->\n  (nStoreView st h=Some v /\\ persistent h=false);\n n_promotion_der_exact:forall h v,nStoreView st h=Some v ->\n  nStoreDerived st h=nStoreDerOfView hashes st v;\n n_promotion_sized_p:NTablesSized(nPers st);\n n_promotion_sized_s:NTablesSized(nScr st);\n n_promotion_cap_p:forall v,Z.of_nat(nTableSizeOf(nPers st)v)<=nameIndexCap;\n n_promotion_cap_s:forall v,Z.of_nat(nTableSizeOf(nScr st)v)<=nameIndexCap;\n n_promotion_scratch_off:nScratchOn st=false -> nScr st=nTablesEmpty\n}."
+      },
+      "n_promotion_drop_denotation": {
+        "kind": "Theorem",
+        "line": 141,
+        "sha256": "8ec329c0fbcd047065b5754c7b3aec48fe5e64f74b9811f2bcdd1151f58d7179",
+        "statement_or_definition": "Theorem n_promotion_drop_denotation hashes st rank h :\n NPromotionWFAt hashes st rank -> persistent h=true ->\n nDenote(nDropScratch st)h=nDenote st h."
+      },
+      "n_promotion_drop_full": {
+        "kind": "Theorem",
+        "line": 133,
+        "sha256": "b319dcd8763cfac6769f0c9a27ff79f2a93aa9ce6fb34d50980ff2522900f303",
+        "statement_or_definition": "Theorem n_promotion_drop_full hashes st rank :\n NPromotionWFAt hashes st rank -> NWFAt hashes(nDropScratch st)rank."
+      },
+      "n_promotion_drop_store_wf": {
+        "kind": "Theorem",
+        "line": 137,
+        "sha256": "a01e12e187e48faa9efc951ec6af255925b4638345c4dff1afa654d5da56ba5d",
+        "statement_or_definition": "Theorem n_promotion_drop_store_wf hashes st :\n NPromotionWF hashes st -> NStoreWF hashes(nDropScratch st)."
+      },
+      "n_promotion_of_full": {
+        "kind": "Theorem",
+        "line": 46,
+        "sha256": "93b1035d02bbc11bb56ec463c0c5c7b6e4ef151b15cf8cb7b00f4f71d5d18bd0",
+        "statement_or_definition": "Theorem n_promotion_of_full hashes st rank :\n NWFAt hashes st rank -> NPromotionWFAt hashes st rank."
+      },
+      "n_promotion_rank": {
+        "kind": "Theorem",
+        "line": 84,
+        "sha256": "fb42b9677f4fd7cc52c1b9a0c949bd569666275b8fad5aa09bfaf0b1934f954f",
+        "statement_or_definition": "Theorem n_promotion_rank hashes st rank :\n NPromotionWFAt hashes st rank -> NRankAt st rank."
+      },
+      "n_promotion_reset_full": {
+        "kind": "Theorem",
+        "line": 94,
+        "sha256": "a24521d1c440c8be7710cf11f377bc96eeaccdba02ee15e3dd4d79c44a910648",
+        "statement_or_definition": "Theorem n_promotion_reset_full hashes st rank on :\n NPromotionWFAt hashes st rank -> NWFAt hashes(nResetScratch st on)rank."
+      },
+      "n_promotion_with_fresh": {
+        "kind": "Theorem",
+        "line": 64,
+        "sha256": "a49b86fde1ac022c58bba06e7576811d718c757a87f6c2e4bd71dce8100f7b46",
+        "statement_or_definition": "Theorem n_promotion_with_fresh hashes st rank :\n NPromotionWFAt hashes st rank ->\n (forall v h,nTableFind(nScr st)v=Some h -> nTableFind(nPers st)v=None) ->\n NWFAt hashes st rank."
+      }
+    },
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNamePromotionWF.v",
+    "sha256": "2a537c2eb3928c55802e138a901199d1a4c2a3a5b6dcda9481d17bd14664b398"
+  },
+  "AguaLTypedNameStringInternActual": {
+    "declarations": {
+      "StringTypedPost": {
+        "kind": "Definition",
+        "line": 26,
+        "sha256": "023f526f4b418cfeef25c2b86add4f417e1b0d00bd6fe2c7dd5bf546608b8552",
+        "statement_or_definition": "Definition StringTypedPost hashes st parent payload value mf : Prop :=\n exists h ns,nStoreIntern hashes st(NString parent payload)=(ns,h) /\\\n nStoreInternChecked hashes st(NString parent payload)=Some(h,ns) /\\\n value=encode h /\\ NameStores(nStoreGraph ns)mf."
+      },
+      "string_actual_typed": {
+        "kind": "Theorem",
+        "line": 105,
+        "sha256": "31f183746361f0c0e77300a2c66d11a56183e0db7829b286d49deb964478b0e6",
+        "statement_or_definition": "Theorem string_actual_typed hashes st parent payload p fuel name hashName findName matchName eqName pushName\n pb sb state offset length values final :\n NameStores(nStoreGraph st)(heap state) -> NameStringSlices(heap state) ->\n StringQuery(heap state)offset length payload ->\n (scratchFlag(heap state)=W 0 -> U offset<1099511627776) ->\n WordBases(constructorSchema CStr)pb sb ->\n lookup p hashName=Some exactLitHash -> lookup p eqName=Some exactLimbsEq ->\n lookup p matchName=Some(exactNameStringMatch eqName) ->\n lookup p findName=Some(exactStringFind matchName) -> lookup p pushName=Some completeStringPush ->\n lookup p name=Some(exactStringIntern hashName findName pushName pb sb) ->\n invoke p(exec p fuel)name[encode parent;offset;length]state=Ok(values,final) ->\n exists h ns,values=[encode h] /\\ locals final=locals state /\\\n nStoreIntern hashes st(NString parent payload)=(ns,h) /\\\n nStoreInternChecked hashes st(NString parent payload)=Some(h,ns) /\\\n NameStores(nStoreGraph ns)(heap final) /\\ NameStringSlices(heap final) /\\\n ConstructorFrame CStr(heap state)(heap final)."
+      },
+      "string_find_persistent_projection": {
+        "kind": "Lemma",
+        "line": 31,
+        "sha256": "fe0f28834d8a61e8575b527d19ceccde3cd31ddd91145880092e7250a234cace",
+        "statement_or_definition": "Lemma string_find_persistent_projection st parent payload :\n find nameStrEq(strRows(persistentNames(nStoreGraph st)))(encode parent,payload)=\n nTableFind(nPers st)(NString parent payload)."
+      },
+      "string_find_scratch_projection": {
+        "kind": "Lemma",
+        "line": 35,
+        "sha256": "297cbb3f3e4a78ff129bbd463f7d9f3b81b9d42306333ff05a3fb39651aaefe1",
+        "statement_or_definition": "Lemma string_find_scratch_projection st parent payload :\n find nameStrEq(strRows(scratchNames(nStoreGraph st)))(encode parent,payload)=\n nTableFind(nScr st)(NString parent payload)."
+      },
+      "string_hit_typed": {
+        "kind": "Lemma",
+        "line": 40,
+        "sha256": "127161994f2a89e1a8b147eb888e48fd18710af5ef1de8d76b7eccd57e3c3e13",
+        "statement_or_definition": "Lemma string_hit_typed hashes st parent payload value m mf h :\n NameStores(nStoreGraph st)m -> nStoreFind st(NString parent payload)=Some h ->\n value=encode h -> mf=m -> StringTypedPost hashes st parent payload value mf."
+      },
+      "string_miss_typed": {
+        "kind": "Lemma",
+        "line": 49,
+        "sha256": "76f80487f620ab4366613a7f007df2a5aa3c6ed2d73a8896589f0f2512acdb6e",
+        "statement_or_definition": "Lemma string_miss_typed hashes st parent payload value m mf :\n NameStores(nStoreGraph st)m -> nStoreFind st(NString parent payload)=None ->\n value=makeHandle(constructorSchema CStr)(nameTierWord(nScratchOn st))\n  (count(constructorSchema CStr)m(nameTierWord(nScratchOn st))) ->\n NameStores(stringAfter(nStoreGraph st)m(nScratchOn st)(encode parent)payload\n  (nStoreDerOfView hashes st(NString parent payload)))mf ->\n StringTypedPost hashes st parent payload value mf."
+      },
+      "string_outcome_typed": {
+        "kind": "Theorem",
+        "line": 67,
+        "sha256": "142a76cda7978a7b442b1c0e3b3482f521ac29fc74b6e7088c6d5b39c9181b15",
+        "statement_or_definition": "Theorem string_outcome_typed hashes st parent payload value m mf :\n NameStores(nStoreGraph st)m ->\n StringActualOutcome(nStoreGraph st)m(encode parent)payload\n  (nStoreDerOfView hashes st(NString parent payload))value mf ->\n StringTypedPost hashes st parent payload value mf."
+      }
+    },
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLTypedNameStringInternActual.v",
+    "sha256": "606b20fb3bc5569ac686cb88a5b4628d8b4d56aa25a018ed1c3c24c8d28dd841"
+  }
+}
