@@ -342,9 +342,9 @@ After preservation, the root applied `[2%nat]` and six explicit `Datatypes.S`
 qualifications across three files. Two definition texts, one theorem-premise
 text and four proof lines change; textual identity or accepted elaboration of
 the old ill-typed source is not claimed. The separate complete 628-module v2
-map and launch passed independent and root source review. It remains queued
-after the running native con-agua default build, using original partial583
-only and the same resource policies; see
+map and launch passed independent and root source review. It remains preserved
+and unexecuted; the reviewed larger 694-module launch below supersedes it in
+the queue. Both use original partial583 only and the same resource policies; see
 `name-physical-reflag-root-launch-plan-v2.json`.
 Four additive persistent-string promotion modules now passed independent and
 root source review: 31 proof scripts, with a complete 694-module map containing
@@ -355,9 +355,14 @@ full physical name stores, pool/slice/query preservation and exact saved-flag
 restoration. Recursive parent promotion, failure restoration, scratch reset and
 a stronger raw scratch-byte frame remain open. None of these sources has run.
 See `persistent-string-promotion-root-source-review-v1.json`. A concrete launch
-candidate proposes replacing the unexecuted 628v2 retry with this larger closure,
+candidate passed independent and root launch review and replaces the unexecuted
+628v2 retry in the queue after the native default build, with this larger closure,
 using the same original partial583 certificate: 577 reused and 117 fresh modules,
-then a whole-closure kernel. Independent launch review remains pending.
+then a whole-closure kernel. The 117 fresh compilations comprise 114 baseline
+4 GiB/300-second jobs and three existing exact-source 1 GiB/45-second exceptions;
+the kernel remains 4 GiB/3600 seconds with the unchanged 7 GiB reserve. Current
+origin verification and resource admission remain mandatory at startup. See
+`persistent-string-promotion-root-launch-plan-v1.json`.
 The old intern/caller/promotion v1 plans remain preserved. The combined v2
 follow-on map contains 1,216 modules and pins the repaired writer; independent
 and root source-map reviews passed. The seven-target audit now satisfies its

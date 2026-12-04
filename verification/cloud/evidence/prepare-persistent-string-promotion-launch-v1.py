@@ -1,0 +1,324 @@
+#!/usr/bin/env python3
+"""Freeze a source-only 694-module candidate from reviewed partial583 metadata.
+
+No live origin, prefix, build, object, archive blob, proof tool or lock is read
+or used. The real producer must replay its original certificate verifier later.
+"""
+import argparse
+import ast
+import copy
+from datetime import datetime, timezone
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+sys.dont_write_bytecode = True
+ROOT = Path(__file__).resolve().parents[3]
+CLOUD = ROOT / 'verification/cloud'
+DEST = CLOUD / 'evidence/persistent-string-promotion-launch-source-v1'
+PLAN = CLOUD / 'persistent-string-promotion-linux-dependencies-v1.json'
+PINS = CLOUD / 'persistent-string-promotion-linux-source-pins-v1.json'
+CANDIDATE = CLOUD / 'persistent-string-promotion-launch-candidate-v1.json'
+BUILD = Path('/workspace/.proof-native/linux-persistent-string-promotion-v1')
+ORIGIN = Path('/workspace/.proof-native/linux-push-writer-partial583-v1')
+GENERATED = Path('/workspace/.proof-native/linux-generated')
+DRIVER = CLOUD / 'rocq_extend_partial_v3.py'
+OLD = CLOUD / 'name-physical-reflag-launch-candidate-v2.json'
+ANCHORS = {
+    'persistent-string-promotion-linux-dependencies-v1.json': '14148af783dbc1a0e3ba20bba62814054593725bce09fa2fd44030deb24d2fcb',
+    'persistent-string-promotion-linux-source-pins-v1.json': 'b9e253015bb7cc778edb6a4f19435ff458835f933da23ce9b14c5a23e1fdd73e',
+    'persistent-string-promotion-root-source-review-v1.json': '7f3d24b0af25a1b419276a43cc3af4654be3f98797aa597715efc7d86121e53a',
+    'persistent-string-promotion-independent-source-review-v1.json': '064678b8236af98c9f5b3defaf1f5e9a7982c116a0c1a2df380d3ad1187dfb76',
+    'persistent-string-promotion-independent-map-review-v1.json': '2d4df64744cf37764dbc542f29acbdf94ddc5d83d8e6d4b9ac391de320f8eec9',
+    'evidence/persistent-string-promotion-source-v1/manifest.json': 'f1f2aa974e625f5bbb21392ab1ce33ac9005158c05629c57f281fccb715a510b',
+    'persistent-string-promotion-source-preparation-v1.json': 'c2d04adee650b0b4f2de4a595304adf10df75e6945f2bacf3f9d141d72a883a6',
+    'name-physical-reflag-linux-dependencies-v2.json': '3634487922c10dde4324cc64e185cbd77136ff55a301393474d7de34ff98dee4',
+    'name-physical-reflag-linux-source-pins-v2.json': '8145e657f18f48ad2c55dd696ed5218d9d39b7babd3bd064a8d4c20dfc0ec7ba',
+    'name-physical-reflag-launch-candidate-v2.json': '317ba489b8e9be22f113ecbee44e84f44ad11ff0c0239da3e820c47efcfd6306',
+    'name-physical-reflag-root-launch-plan-v2.json': 'a78dce863293c2ecb1ce79963e8e6ea99d7bae7b9b1a491da3db5685fe2c8928',
+    'name-physical-reflag-launch-independent-review-v2.json': '3a17b3d3ecee4d924620322ebd4718924309f328cdf656f1967a2d0b4a3216f9',
+    'name-physical-reflag-launch-v2-original-anchor-addendum-v1.json': 'b10264082de4a1fb342c339511b0f70932fe37cca3bb8f63808a9f96240a1d72',
+    'evidence/name-physical-reflag-launch-source-v2/manifest.json': '631a8cb22e2ca80e48ff3901e57a74601fde86d4b86457b220c06ac9954f48c4',
+    'evidence/partial583-independent-v1/actual-review-v1.json': '83513e12f0a1c6be369c5250eb8d4f07266a078b26bca1af81a158d1b24ed332',
+}
+
+
+def need(ok, message):
+    if not ok:
+        raise RuntimeError(message)
+
+
+def sha(path):
+    with Path(path).open('rb') as handle:
+        return hashlib.file_digest(handle, 'sha256').hexdigest()
+
+
+def read(path):
+    return json.loads(Path(path).read_bytes())
+
+
+def encoded(value):
+    return (json.dumps(value, indent=2, sort_keys=True) + '\n').encode()
+
+
+def write(path, value):
+    with Path(path).open('xb') as handle:
+        handle.write(encoded(value))
+        handle.flush()
+        os.fsync(handle.fileno())
+
+
+def blocked(*args, **kwargs):
+    raise RuntimeError('proof process, live verifier, or proof lock forbidden in source-only preparation')
+
+
+def main():
+    subprocess.Popen = blocked
+    fcntl.flock = blocked
+    for path in (DEST, CANDIDATE):
+        need(not path.exists() and not path.is_symlink(), 'new evidence destination exists')
+    controls = {str(CLOUD / name): digest for name, digest in ANCHORS.items()}
+    for path, digest in controls.items():
+        need(sha(path) == digest, 'anchor changed: ' + path)
+    old = read(OLD)
+    # Keep external original-certificate anchors as historical references only.
+    external_anchors = {}
+    for path, digest in old['reviewed_controls_sha256'].items():
+        if Path(path).is_relative_to(ROOT):
+            controls[path] = digest
+        else:
+            need(Path(path).parent == ORIGIN, 'unexpected external historical anchor')
+            external_anchors[path] = digest
+    for manifest in (
+        CLOUD / 'evidence/name-physical-reflag-launch-source-v1/manifest.json',
+        CLOUD / 'evidence/name-physical-reflag-launch-source-v2/manifest.json',
+        CLOUD / 'evidence/persistent-string-promotion-source-v1/manifest.json',
+    ):
+        need(sha(manifest) == controls[str(manifest)], 'manifest anchor changed')
+        for relative, digest in read(manifest)['files'].items():
+            path = ROOT / relative
+            need(path.is_relative_to(ROOT), 'manifest escaped repository')
+            need(str(path) not in controls or controls[str(path)] == digest, 'inconsistent control pin')
+            controls[str(path)] = digest
+    controls[str(Path(__file__))] = sha(__file__)
+    for path, digest in controls.items():
+        need(sha(path) == digest, 'frozen control changed: ' + path)
+
+    sys.path.insert(0, str(CLOUD))
+    import review_rocq_extension_v3 as reviewer
+    import rocq_dependencies as deps
+    import linux_job
+    linux_job.run = blocked
+    driver, extension = reviewer.partial, reviewer.full
+    for module in (driver, extension, driver.partial, extension.fresh):
+        module.main = blocked
+    extension.execute = blocked
+    driver.verify_origin = blocked
+    driver.partial.verify_certificate = blocked
+    need(sha(DRIVER) == '0e7ad07f9dd7793d0dafed45026bcf71df2aff287386f9954a8e5a60d3590417', 'wrong frozen producer')
+
+    plan, pins = read(PLAN), read(PINS)
+    prior_plan = read(CLOUD / 'name-physical-reflag-linux-dependencies-v2.json')
+    extension.validate_plan(plan)
+    need(len(plan['order']) == len(plan['modules']) == len(pins) == plan['module_count'] == 694, 'wrong closure size')
+    need(pins == {name: row['sha256'] for name, row in plan['modules'].items()}, 'incomplete source pins')
+    need(plan['order'][:628] == prior_plan['order'], 'old628 order changed')
+    need(all(plan['modules'][name] == row for name, row in prior_plan['modules'].items()), 'old628 row changed')
+    need(plan['targets'][:len(prior_plan['targets'])] == prior_plan['targets'], 'old628 target prefix changed')
+    edges = sum(len(row['imports']) for row in plan['modules'].values())
+    need(edges == 6675, 'wrong import count')
+    before = {}
+    for name in plan['order']:
+        row = plan['modules'][name]
+        path = (ROOT / row['path']).resolve(strict=True)
+        need(path.is_relative_to(ROOT / 'rocq') or path.is_relative_to(ROOT / 'verification/x64/generated')
+             or (path.is_relative_to(GENERATED) and path.suffix == '.v'), 'unexpected current source path')
+        need(sha(path) == row['sha256'] and deps.imports(path) == row['imports'], 'current source/import changed')
+        before[str(path)] = row['sha256']
+    need(deps.plan(plan['targets'], extra_roots=[GENERATED]) == plan, 'current complete source topology changed')
+
+    # Reviewed metadata alone: all583 source/object chains, the complete old
+    # selected577 inventory, and old independently reviewed imports. Identical
+    # source bytes plus the old select_reuse review witness the import bridge.
+    origin_review = read(CLOUD / 'evidence/partial583-independent-v1/actual-review-v1.json')
+    origin_rows = origin_review['all_source_object_copy_compilation_chains']
+    need(origin_review['source_modules'] == len(origin_rows) == 583, 'wrong reviewed origin scope')
+    need(origin_review['certificate_sha256'] == old['partial_certificate_sha256'], 'wrong original certificate')
+    addendum = read(CLOUD / 'name-physical-reflag-launch-v2-original-anchor-addendum-v1.json')
+    need(addendum['new1154_entry_origin_inventory_equal_to_old'] and addendum['old_inventory_bound_to_old_independent_manifest'], 'original inventory not independently anchored')
+    original_inventory = read(CLOUD / 'evidence/name-physical-reflag-launch-source-v2/verified-origin-source-object-hashes.json')
+    need(len(original_inventory) == 1154, 'wrong historical byte inventory size')
+    origin_candidates, excluded, inventory_expected = {}, {}, {}
+    for name, row in origin_rows.items():
+        if name not in plan['modules']:
+            excluded[name] = 'absent_from694_source_closure'
+            continue
+        need(row['source_sha256'] == pins[name], 'reviewed original source no longer matches')
+        need(name in prior_plan['modules'] and name in old['source_topology_reuse_candidates'], 'missing reviewed import bridge')
+        origin_candidates[name] = {'source_sha256': row['source_sha256'], 'object_sha256': row['object_sha256'],
+                                   'imports': prior_plan['modules'][name]['imports']}
+        for suffix, key in (('.v', 'source_sha256'), ('.vo', 'object_sha256')):
+            inventory_expected[str(ORIGIN / (name + suffix))] = row[key]
+    need(inventory_expected == original_inventory, 'metadata inventory differs from original reviewed inventory')
+    reused = extension.select_reuse(origin_candidates, plan)
+    recomputed = set()
+    for name in plan['order']:
+        if name in origin_candidates and set(plan['modules'][name]['imports']) <= recomputed:
+            recomputed.add(name)
+    fresh = [name for name in plan['order'] if name not in reused]
+    need(reused == recomputed == set(origin_candidates) == set(old['source_topology_reuse_candidates']), 'reuse closure mismatch')
+    need(len(reused) == 577 and len(fresh) == 117 and len(excluded) == 6, 'wrong derived reuse/fresh counts')
+    need(fresh[:51] == old['fresh_compile_in_order'], 'prior51 fresh order changed')
+
+    argv = copy.deepcopy(old['command_argv'])
+    for flag, value in (('--plan', PLAN), ('--source-pins', PINS), ('--build', BUILD)):
+        argv[argv.index(flag) + 1] = str(value)
+    parsed = reviewer.parse_launch_argv(argv, True)
+    main_ast = next(node for node in ast.parse(DRIVER.read_text()).body if isinstance(node, ast.FunctionDef) and node.name == 'main')
+    parser_nodes = []
+    for node in main_ast.body:
+        if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'args' for t in node.targets):
+            break
+        parser_nodes.append(node)
+    namespace = {'argparse': argparse, 'Path': Path, '__doc__': driver.__doc__}
+    exec(compile(ast.Module(body=parser_nodes, type_ignores=[]), '<frozen-producer-argparse-only>', 'exec'), namespace)
+    args = namespace['parser'].parse_args(argv[2:])
+    request = {key: str(value) if isinstance(value, Path) else [str(p) for p in value] if isinstance(value, list) else value
+               for key, value in vars(args).items()}
+    request['resource_contract'] = driver.resource_contract()
+    need(request == parsed and all(type(request[key]) is float for key in reviewer.NUMERIC), 'producer/reviewer parser mismatch')
+    normalized = copy.deepcopy(request)
+    for key in ('plan', 'source_pins', 'build'):
+        normalized[key] = old['outer_request_expected'][key]
+    need(normalized == old['outer_request_expected'], 'unexpected literal launch request delta')
+    need(driver.PROFILE == {'compile_seconds': 300, 'compile_rss_gib': 4, 'audit_seconds': 3600, 'audit_rss_gib': 4, 'reserve_gib': 7}, 'fixed profile changed')
+    need(request['resource_contract'] == old['resource_contract'], 'resource contract or old exact-source exceptions changed')
+    policies = {name: {'source_sha256': pins[name], 'policy': driver.compile_policy(name, pins[name])} for name in fresh}
+    baseline = driver.runner_policy(300, 4 * linux_job.GIB)
+    exceptional = {name: row for name, row in policies.items() if row['policy'] != baseline}
+    need(set(exceptional) == {'AguaLTypedNameStringInternPush', 'AguaLTypedNameStringInternSlices', 'AguaLTypedNameStringInternModel'}, 'unexpected policy exceptions')
+    need(all(row['policy'] == driver.runner_policy(45, linux_job.GIB) for row in exceptional.values()), 'exception policy changed')
+    python_which = shutil.which('python3')
+    need(python_which is not None, 'python3 unavailable')
+    python_path = Path(python_which).resolve(strict=True)
+    python = {'command_token': 'python3', 'which_path': python_which, 'resolved_path': str(python_path), 'sha256': sha(python_path)}
+    need(python == old['python'], 'literal interpreter identity changed')
+
+    DEST.mkdir(exist_ok=False)
+    write(DEST / 'expected-request.json', request)
+    write(DEST / 'current-source-hashes-before.json', before)
+    write(DEST / 'reviewed-controls-before.json', controls)
+    write(DEST / 'fresh-source-compile-policies.json', policies)
+    reuse = {
+        'schema': 'persistent_string_promotion_source_only_original583_reuse_derivation_v1',
+        'reviewed_origin_metadata': str(CLOUD / 'evidence/partial583-independent-v1/actual-review-v1.json'),
+        'reviewed_origin_metadata_sha256': sha(CLOUD / 'evidence/partial583-independent-v1/actual-review-v1.json'),
+        'original_anchor_addendum_sha256': sha(CLOUD / 'name-physical-reflag-launch-v2-original-anchor-addendum-v1.json'),
+        'original_partial583_certificate_sha256': old['partial_certificate_sha256'],
+        'historical_external_anchors_not_read': external_anchors,
+        'original_reviewed_modules': 583, 'source_matching_candidates': len(origin_candidates),
+        'excluded_original_modules': excluded, 'origin_candidate_metadata': origin_candidates,
+        'import_provenance': 'Each candidate is in the original independently reviewed577 reuse set. Its source hash and old628 import row are unchanged in694; the old selected closure and original source/object inventory are bound by the independent b1026 anchor addendum. No current origin-info, certificate, object or source artifact was read.',
+        'frozen_select_reuse_and_separate_topological_recomputation_equal': True,
+        'reuse_in_new_topological_order': [name for name in plan['order'] if name in reused],
+        'fresh_compile_in_order': fresh, 'source_topology_reuse_candidates': sorted(reused),
+        'original1154_entry_inventory_exactly_equal': True,
+        'actual_origin_receipt_chain_replayed': False, 'current_original_artifact_bytes_rehashed': False,
+        'failed628_object_or_archive_blob_read': False, 'failed_extension_reuse_authorized': False,
+        'proof_acceptance': False, 'full_port_complete': False,
+    }
+    write(DEST / 'original583-reuse-derivation.json', reuse)
+    after = {path: sha(path) for path in before}
+    after_controls = {path: sha(path) for path in controls}
+    need(before == after and controls == after_controls, 'bound source/control bytes changed during preparation')
+    write(DEST / 'current-source-hashes-after.json', after)
+    write(DEST / 'reviewed-controls-after.json', after_controls)
+    need(shutil.which('python3') == python_which and Path(python_which).resolve(strict=True) == python_path
+         and sha(python_path) == python['sha256'], 'interpreter changed during preparation')
+    candidate = {
+        'schema': 'persistent_string_promotion_partial583_launch_candidate_v1',
+        'status': 'source_only694_launch_candidate_pending_independent_and_root_launch_review',
+        'recorded_utc': datetime.now(timezone.utc).isoformat(),
+        'cwd': str(ROOT), 'command_argv': argv, 'python': python,
+        'launcher_environment': old['launcher_environment'], 'driver_sha256': sha(DRIVER),
+        'partial_certificate_sha256': old['partial_certificate_sha256'], 'origin_info_sha256': old['origin_info_sha256'],
+        'origin_scope': old['origin_scope'], 'original_partial583_independent_review_sha256': old['original_partial583_independent_review_sha256'],
+        'plan_sha256': sha(PLAN), 'source_pins_sha256': sha(PINS), 'targets': plan['targets'],
+        'source_modules': 694, 'import_edges': edges, 'expected_reuse': len(reused), 'expected_compile': len(fresh),
+        'expected_recursive_kernel_modules': 694, 'source_topology_reuse_candidates': sorted(reused),
+        'fresh_compile_in_order': fresh, 'resource_contract': request['resource_contract'],
+        'fresh_compile_policy': {'baseline_modules': 114, 'baseline': baseline,
+            'exact_source_exception_modules': 3, 'exceptions': exceptional,
+            'per_source_schedule': str((DEST / 'fresh-source-compile-policies.json').relative_to(ROOT)),
+            'per_source_schedule_sha256': sha(DEST / 'fresh-source-compile-policies.json')},
+        'kernel_policy': request['resource_contract']['recursive_kernel_policy'],
+        'outer_request_expected': request,
+        'outer_request_expected_file': str((DEST / 'expected-request.json').relative_to(ROOT)),
+        'outer_request_expected_sha256': sha(DEST / 'expected-request.json'),
+        'outer_request_serialization': old['outer_request_serialization'],
+        'reviewed_controls_sha256': controls,
+        'historical_original_anchors_not_reopened': external_anchors,
+        'reuse_derivation': {'path': str((DEST / 'original583-reuse-derivation.json').relative_to(ROOT)),
+                            'sha256': sha(DEST / 'original583-reuse-derivation.json')},
+        'preparation_script_sha256': sha(__file__),
+        'source_delta_from628v2': {'prior_plan_sha256': sha(CLOUD / 'name-physical-reflag-linux-dependencies-v2.json'),
+            'all628_rows_and_order_prefix_and_targets_retained': True, 'additional_existing_prerequisites': 62,
+            'additional_new_modules': 4, 'new31_proofs_source_only': True,
+            'prior_pool_nat_repairs_retained_without_further_source_edits': True},
+        'queue_proposal': {'only_after': 'native conagua default actual job',
+            'supersedes_unexecuted628v2_if_root_approves': True,
+            'preserved628v2_root_launch_path': str(CLOUD / 'name-physical-reflag-root-launch-plan-v2.json'),
+            'preserved628v2_root_launch_sha256': ANCHORS['name-physical-reflag-root-launch-plan-v2.json'],
+            'reason': 'Complete694 includes every628v2 target and repaired source plus four new persistent string promotion modules and62 existing prerequisites.',
+            'candidate_does_not_assign_or_acquire_serial_slot': True},
+        'preparation_checks': {'all694_current_sources_and_complete_import_graph_checked': True,
+            'before_after_source_and_control_hashes_equal': True,
+            'original583_metadata_derives577_reuse_and117_fresh': True,
+            'frozen_reviewer_and_producer_argparse_match_with_exact_float_types': True,
+            'unchanged_complete_resource_contract_including_exceptions': True,
+            'current_origin_build_prefix_artifact_reads': False, 'coqdep_compiler_kernel_or_native_executed': False,
+            'actual_origin_receipt_chain_replayed': False, 'future_build_path_created_or_inspected': False},
+        'prelaunch_requirements': [
+            'Independent launch-candidate review and root launch review are required; source review alone is not execution approval.',
+            'Only root can replace the unexecuted628v2 queue entry and assign the serial slot after native conagua default.',
+            'Root must recheck every pinned control/source, exact original partial583 certificate, absent fresh build path, and live resource admission.',
+            'Recheck literal python3 PATH resolution, resolved interpreter and SHA; reject COQPATH/ROCQPATH/OCAMLPARAM/OCAMLRUNPARAM overrides.',
+            'The frozen0e producer must replay its complete original partial583 certificate/runtime/receipt verifier before reuse. Metadata-only preparation is not a current artifact verification.',
+            'After execution, bind actual result, identity and request; require the exact expected request bytes/hash,577 original copies,114 baseline fresh compiles and3 exact-source exception compiles, both dependency passes and the whole694 recursive kernel.',
+            'No source, object or result from failed628v1 or any failed/completed extension is a reusable origin; all117 non-original modules compile fresh.',
+            'Final independent actual evidence review and correspondence review remain required; recursive promoteN, physical scratch reset, native and full-port claims remain open.',
+        ],
+        'proof_tools_executed': False, 'proof_lock_acquired': False, 'actual_job_started': False,
+        'execution_authorization': False, 'ready': False, 'proof_acceptance': False, 'full_port_complete': False,
+    }
+    write(CANDIDATE, candidate)
+    files = [Path(__file__), CANDIDATE, *sorted(path for path in DEST.rglob('*') if path.is_file())]
+    manifest = {'schema': 'persistent_string_promotion_launch_source_freeze_v1',
+        'files': {str(path.relative_to(ROOT)): sha(path) for path in files},
+        'source_plan_sha256': sha(PLAN), 'source_pins_sha256': sha(PINS),
+        'source_modules': 694, 'expected_reuse': 577, 'expected_compile': 117,
+        'proof_tools_executed': False, 'proof_lock_acquired': False, 'execution_authorization': False,
+        'proof_acceptance': False, 'full_port_complete': False}
+    write(DEST / 'manifest.json', manifest)
+    for path in [Path(__file__), CANDIDATE, *[path for path in DEST.rglob('*') if path.is_file()]]:
+        path.chmod(0o444)
+    for directory in (DEST, CLOUD):
+        fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+    print(json.dumps({'candidate_sha256': sha(CANDIDATE), 'expected_request_sha256': sha(DEST / 'expected-request.json'),
+        'manifest_sha256': sha(DEST / 'manifest.json'), 'reuse_derivation_sha256': sha(DEST / 'original583-reuse-derivation.json'),
+        'source_modules': 694, 'expected_reuse': 577, 'expected_compile': 117,
+        'fresh_baseline4GiB300s': 114, 'fresh_existing_exact_source1GiB45s': 3,
+        'proof_tools_executed': False, 'full_port_complete': False}, indent=2))
+
+
+if __name__ == '__main__':
+    main()
