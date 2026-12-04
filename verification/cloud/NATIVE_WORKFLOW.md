@@ -88,3 +88,13 @@ as the project references. `--no-perf` skips only performance counters; perf
 benchmarks, extra Lean toolchain matrices, and the optional lean4lean/Mathlib
 bridge are separate from initial native readiness. No external service is
 required for the committed checker, generators, or local proof builds.
+
+Fresh build checkouts, exact Kraken sources, and the correct vendored fixture
+archive are staged separately under `../.proof-native/native-builds/v1`.
+`native-full-workflow-plan-v1.json` records future commands; none has run.
+The complete `tests/arena.sh` gate has additional prerequisites beyond a normal
+Lean build: `pindump`/`natop-matrix` require elan and extra toolchains for a run
+without skips, and selfcheck needs an exactly selected exporter and review of
+its hardcoded eight-worker invocation. `native-extra-tools-plan-v1.json` records
+exact prospective tool pins and the unresolved historical exporter/toolchain
+patch-version mismatch. No extra toolchain archive has been downloaded.

@@ -1,0 +1,33 @@
+{
+  "recorded_utc": "2026-12-04T00:12:17.255822+00:00",
+  "status": "root_source_clearance_for_serial_guarded_core_builds",
+  "files_sha256": {
+    "build_native_lean_core.py": "f858d008d70dd93310332ecf31040f1ac9b18c3e8d22e1cbef8e898c65c4af88",
+    "native-core-build-plan-v1.json": "d6f9aae51ddb4b3b84d184cdbec306ca98c8e6dc3b4114b46ece6f455953ec28",
+    "native-core-worker-independent-review-v1.json": "f3f5b0e851cc6287fc915daf20698ec4ea18fe029f0ae9e8af4de7d98bf70068",
+    "native-core-worker-adversarial-source-review-v1.json": "a6c9d3695062ada25090d9eb13d74a139649b9a9b259119cca80874bfe8d8827",
+    "test_native_lean_core.py": "61958c506ec094082143b497a70c0d82030ae474f8a7dfd154f0112395b0c844"
+  },
+  "review_scope": [
+    "fullworker source and exact argument-array plan",
+    "independent15-test result and adversarial source review",
+    "fresh input/cache guards, exact source/toolchain verification, direct-parent shared-lock contract",
+    "authentic trace/output validation, no-build rehash probe and before/after source/toolchain binding"
+  ],
+  "limits": {
+    "conleche": {
+      "rss_gib": 12,
+      "timeout_seconds": 28800
+    },
+    "conagua": {
+      "rss_gib": 16,
+      "timeout_seconds": 43200
+    },
+    "reserve_gib": 7
+  },
+  "resource_conditions": "Measure actual cgroup headroom and at least20GiB free disk before each root launch. Full Linux build peaks are unknown; shared runner remains authoritative. No other actual compiler/kernel/HOL/native job may run.",
+  "scope": "default native builds only; fixtures and whole compiler/ABI/ISA proof chain are separate",
+  "actual_jobs_run_by_this_review": false,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}

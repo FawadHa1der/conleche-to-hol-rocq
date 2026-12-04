@@ -1,0 +1,83 @@
+{
+  "recorded_utc": "2026-12-03T23:17:43.361106+00:00",
+  "full_port_complete": false,
+  "status": "metadata/source plan only; no additional archive download, extraction, installation, or build performed",
+  "priority": "Core ConAgua/con-leche Lean builds, generation and pinned committed fixture runs precede optional extra pin/fixture-regeneration gates",
+  "elan": {
+    "tag": "v4.5.0",
+    "archive": "elan-x86_64-unknown-linux-gnu.tar.gz",
+    "bytes": 5350019,
+    "digest": "sha256:797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4",
+    "url": "https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz",
+    "proposed_home": "/workspace/.proof-native/native-tools/elan-home",
+    "remaining_review": [
+      "Extract verified archive in separate prefix and inspect real dynamic dependencies.",
+      "Use official elan registration/linking mechanism for exact already-verified Lean directories; verify toolchain list names and elan run sysroot/version before any gate.",
+      "Do not change global shell profile/default toolchain or existing proof prefix.",
+      "Record actual registration semantics; do not assume untested custom-name links satisfy upstream exact-name checks."
+    ]
+  },
+  "lean4export": {
+    "selfcheck_matching_4_35_0": {
+      "commit": "5a9a355dc6c5fd82b69058d433e2ae2e8dfbf8fe",
+      "source_selection": "Latest commit changing lean-toolchain to exact v4.35.0 in fetched official file history; preserve exact SHA for replay",
+      "lean_toolchain": "leanprover/lean4:v4.35.0",
+      "manifest_packages": [],
+      "clone_or_build_performed": false
+    },
+    "historical_fixture_exporter": {
+      "commit": "caccfbebbc99077962b3321125b2375bb3fa22db",
+      "upstream_script_fixture_toolchain": "leanprover/lean4:v4.29.1",
+      "exporter_commit_own_toolchain": "leanprover/lean4:v4.29.0",
+      "open_issue": "Exact exporter build recipe must account for patch-version mismatch before claiming fixture regeneration. No silent toolchain override or generation performed."
+    },
+    "natop_matrix": "Source prefers target SYSROOT/bin/leanexport when present; installed4.35.0 has it. If absent on extra older tools, script falls back to dynamically selected lean4export; pin any selected source and documented target-toolchain adaptation before running."
+  },
+  "extra_lean_archives": [
+    {
+      "repository": "leanprover/lean4",
+      "tag": "v4.33.0",
+      "name": "lean-4.33.0-linux.tar.zst",
+      "bytes": 574882764,
+      "digest": "sha256:4b3fb03c29a1e0a253fb1d11f9bae3725f19a0dc6fc09b3ea16d2c9df3349e2c",
+      "url": "https://github.com/leanprover/lean4/releases/download/v4.33.0/lean-4.33.0-linux.tar.zst",
+      "archive_downloaded": false
+    },
+    {
+      "repository": "leanprover/lean4",
+      "tag": "v4.34.0-rc2",
+      "name": "lean-4.34.0-rc2-linux.tar.zst",
+      "bytes": 580281129,
+      "digest": "sha256:3d011041203acacf300d343a39673f7d233743397993797c941346ae9e5df1a8",
+      "url": "https://github.com/leanprover/lean4/releases/download/v4.34.0-rc2/lean-4.34.0-rc2-linux.tar.zst",
+      "archive_downloaded": false
+    },
+    {
+      "repository": "leanprover/lean4-nightly",
+      "tag": "nightly-2026-09-10",
+      "name": "lean-4.35.0-nightly-2026-09-10-linux.tar.zst",
+      "bytes": 577920004,
+      "digest": "sha256:970b215438c7ee7604a4027dfbb7a89ed45726f50bb01eeda8636f9702837501",
+      "url": "https://github.com/leanprover/lean4-nightly/releases/download/nightly-2026-09-10/lean-4.35.0-nightly-2026-09-10-linux.tar.zst",
+      "archive_downloaded": false
+    },
+    {
+      "repository": "leanprover/lean4",
+      "tag": "v4.29.1",
+      "name": "lean-4.29.1-linux.tar.zst",
+      "bytes": 539658447,
+      "digest": "sha256:bf062d29556d655685fb287563c249ad6a8fde34352c18b5e32568a595c1aec1",
+      "url": "https://github.com/leanprover/lean4/releases/download/v4.29.1/lean-4.29.1-linux.tar.zst",
+      "archive_downloaded": false
+    }
+  ],
+  "capacity": {
+    "three_no_skip_pinner_archive_bytes": 1733083897,
+    "including_optional_historical_fixture_archive_bytes": 2272742344,
+    "expanded_sizes": "Not measured; do not infer these from compressed sizes. Current two native distributions occupy about6.1GB plus1.2GB archives.",
+    "current_disk_free_report": "df -h observed45G available before final metadata-only reads",
+    "memory": "Read-cache eviction receipt records actual15,291,334,656\u21927,616,471,040bytes; no speculative reclaim credited. Future full tool verification reads may repopulate about7.54GB native distribution/archive cache.",
+    "rule": "No bulk downloads/extractions while another proof job holds slot; inspect actual cgroup headroom and disk before each addition."
+  },
+  "full_arena_serial_issue": "scripts/selfcheck.sh invokes checker --jobs=8; prepare a reviewed serial replay of its export/check stages with exact source hashes instead of silently editing upstream or claiming a skipped subgate as full success."
+}

@@ -1,0 +1,38 @@
+{
+  "recorded_utc": "2026-12-03T23:23:08.620647+00:00",
+  "reviewer": "/root/obligation_audit",
+  "status": "revised_future_workflow_source_plan_reviewed; execution_worker_still_required",
+  "ready": false,
+  "proof_acceptance": false,
+  "full_port_complete": false,
+  "reviewer_executed_compilers_or_native_jobs": false,
+  "full_workflow_plan_sha256": "4fb5b310122aa5de05d7ecf7d91d2dfb2f41526f714107837b00b9714d30f725",
+  "extra_tools_plan_sha256": "d153cf79c660dd1fda64bb1f202687279b0cfd458dd9898c0f7ddc5d2921873c",
+  "staging_manifest_sha256": "18afa7d39e3e8e74a5bf21531f7be39183c38da8f4066f09271cc018e5fe037d",
+  "manifest_files_checked": 36,
+  "staged_source_files_checked": 5065,
+  "optional_release_metadata_assets_checked": 5,
+  "phase_compiler_wrapper_sha256": "59f386c66f7b4cf5104aac8612c0344049167e79e8df9948f0ff43c8030c1f4d",
+  "original_installed_compiler_wrapper_unchanged_sha256": "71ef600bf42f516c081a4a80f1d735682047bd5389df4a0ac402f80ce87799b6",
+  "observations_receipt": "verification/cloud/native-full-workflow-source-observations-v1.json",
+  "observations_receipt_sha256": "0e3277a36568b0c6cb458527d9dfd5ba1f84a118616dfd895cdf092ee84827dc",
+  "resolved_plan_requirements": [
+    "Separate e2e compiler wrapper has --no-default-config, fixed verified nightly headers and correct \"$@\" forwarding; installed receipt-bound wrapper remains unchanged.",
+    "e2e command rejects an existing phase cache directory; plan distinguishes disabled Lake caches from fresh diagnostic cache writes.",
+    "Unchecked fixture/tool selectors are explicitly rejected and all810 staged fixture hashes must be checked before/after.",
+    "e2e scope explicitly states default24 differential/12 interpreter samples and >20000byte exclusions.",
+    "Plan states e2e exit0 only means report completion; actual binary outputs, fixture counts, classifications and coverage require result audit."
+  ],
+  "remaining_execution_requirements": [
+    "Freeze and independently review a worker implementing these preconditions, exact input/output/tool hashes and per-phase resource caps; the plan alone is not launch clearance.",
+    "Reverify exact source inventories, package manifest and complete tool distributions before/after any scheduled execution.",
+    "Run only in root-granted exclusive slot with actual resource admission.",
+    "Record/report partial coverage, missing tools, warnings and result classes; do not equate native/source build success with formal correspondence."
+  ],
+  "upstream_provenance_checks": [
+    "Three clean detached staged repositories match exact pinned revisions and tracked source inventories.",
+    "All810 extracted fixture files match pinned revision inventory.",
+    "All five optional asset names, sizes, digests and URLs match preserved official release metadata; no archive download/install is inferred.",
+    "Historical exporter4.29.0 versus fixture4.29.1 mismatch remains explicit and unresolved."
+  ]
+}

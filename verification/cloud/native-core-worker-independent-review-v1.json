@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-03T23:47:30.497805+00:00",
+  "status": "source_and_synthetic_review_passed; actual execution remains root scheduled",
+  "full_port_complete": false,
+  "proof_acceptance": false,
+  "actual_compiler_or_kernel_jobs_run": false,
+  "shared_proof_lock_acquired": false,
+  "reviewer": "obligation_audit",
+  "files_sha256": {
+    "verification/cloud/build_native_lean_core.py": "f858d008d70dd93310332ecf31040f1ac9b18c3e8d22e1cbef8e898c65c4af88",
+    "verification/cloud/evidence/native-core-worker-source-v1/build_native_lean_core-frozen-v1.py": "f858d008d70dd93310332ecf31040f1ac9b18c3e8d22e1cbef8e898c65c4af88",
+    "verification/cloud/native-core-build-plan-v1.json": "d6f9aae51ddb4b3b84d184cdbec306ca98c8e6dc3b4114b46ece6f455953ec28",
+    "verification/cloud/test_native_lean_core.py": "61958c506ec094082143b497a70c0d82030ae474f8a7dfd154f0112395b0c844",
+    "verification/cloud/evidence/native-core-worker-source-v1/compiler-config-source-provenance.json": "7ef5d077a2e92a9c1b43fd3aeaca00e27eb252e78410661ffc9b5460d7dacb28",
+    "verification/cloud/evidence/native-core-worker-independent-v1/synthetic-tests.log": "ab0058ef7cd80fde3b0e043043e5917ebb1001d48e6a9683476cbe6ee93d4ed6"
+  },
+  "synthetic_tests": {
+    "count": 15,
+    "exit_code": 0,
+    "scope": "synthetic files, fake clang argv logger, mocked /proc and lock identity; no Lean/C compiler, actual job runner or proof lock"
+  },
+  "phases": [
+    {
+      "phase": "conleche",
+      "source_files": 1585,
+      "expected_modules": 10,
+      "baseline_artifact_paths": 41,
+      "tool_inventory_entries": 17938,
+      "command_inputs_sha256": {
+        "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-core-worker-source-v1/build_native_lean_core-frozen-v1.py": "f858d008d70dd93310332ecf31040f1ac9b18c3e8d22e1cbef8e898c65c4af88",
+        "/workspace/conleche-to-hol-rocq/verification/cloud/linux_job.py": "d6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6",
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+        "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-staging-v1/con-leche-source-inventory.json": "f088528b30af5e866ad998f6f78a4257b84cae267aa738c2b17aa9bf3a647c36",
+        "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-toolchain-v1/install-20261203T230454Z-ud4m4adg/receipt.json": "c91f3b5a0dc29c4ad13dd0a5e86bcd9ff006d0faacffdd4a0a48e70dee6db009",
+        "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-toolchain-v1/install-20261203T230454Z-ud4m4adg/conleche-inventory.json.gz": "9a280560dfcf2f3e34e32b828f9a421430db64f1cd0ff8541b351a5d612b43ea"
+      },
+      "command_outputs_absent": true,
+      "fresh_cache_source_preflight": true,
+      "rss_gib": 12,
+      "timeout_seconds": 28800,
+      "reserve_gib": 7
+    },
+    {
+      "phase": "conagua",
+      "source_files": 2458,
+      "expected_modules": 1721,
+      "baseline_artifact_paths": 6884,
+      "tool_inventory_entries": 18290,
+      "command_inputs_sha256": {
+        "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-core-worker-source-v1/build_native_lean_core-frozen-v1.py": "f858d008d70dd93310332ecf31040f1ac9b18c3e8d22e1cbef8e898c65c4af88",
+        "/workspace/conleche-to-hol-rocq/verification/cloud/linux_job.py": "d6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6",
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+        "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-staging-v1/con-agua-source-inventory.json": "fdcb61b9a5433c409e8b70871ca791206855c9e514c558bd93ec33aae3e38e1b",
+        "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-toolchain-v1/install-20261203T230454Z-ud4m4adg/receipt.json": "c91f3b5a0dc29c4ad13dd0a5e86bcd9ff006d0faacffdd4a0a48e70dee6db009",
+        "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-toolchain-v1/install-20261203T230454Z-ud4m4adg/conagua-inventory.json.gz": "085277597d0c720120b81d3876047a82be1f07212e8927134c526f6071f702f4",
+        "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-staging-v1/kraken-source-inventory.json": "0d235d72f627ee4a6913f2b8f7c7cc501fe44e09b3c25a95ed8ed4ca95db96cb"
+      },
+      "command_outputs_absent": true,
+      "fresh_cache_source_preflight": true,
+      "rss_gib": 16,
+      "timeout_seconds": 43200,
+      "reserve_gib": 7
+    }
+  ],
+  "reviewed_guards": [
+    "Exact complete source inventories include tracked manifests and all actual untracked/ignored source files outside explicitly checked work roots; source hashes/stat metadata checked before and after.",
+    "Selected Lean distribution complete inventory and release installation chain checked before and after; compiler wrapper pinned and ambient build overrides rejected.",
+    "Parent runner exact source hash, direct parent lock ownership, canonical unique singleton options, at least7GiB reserve, explicit required input/output evidence bindings.",
+    "Fresh main/dependency build directories and shared caches required; symlinked work/cache roots rejected.",
+    "Exact default roots/globs expand to41 and6884 baseline paths; module-mode auxiliary artifacts, valid nonsynthetic trace schema, authentic no-build/rehash probe and complete output hashes.",
+    "Both command logs are SHA-bound; admitted-declaration warnings fail; other warnings require review.",
+    "Empty pinned dependency package sets stay empty; con-agua retains exactly pinned Kraken.",
+    "Failure directories are preserved; resource-stop runner receipt remains authoritative even if worker phase is unfinished."
+  ],
+  "limitations": [
+    "Source and synthetic clearance does not establish actual default build success, LLVM code generation correctness, formal correspondence or final assumption audit.",
+    "12/16GiB caps and8/12h timeouts are proposed supervised budgets, not measured full replay requirements; root must check live headroom and disk and schedule serially.",
+    "No new full installed distribution byte scan was run in this review; runtime worker verifies the complete selected inventory before and after the actual build.",
+    "On interruption, root must preserve/hash all partial phase logs and outputs after runner cleanup before a separately reviewed retry."
+  ]
+}

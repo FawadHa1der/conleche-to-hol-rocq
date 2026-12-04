@@ -1,0 +1,49 @@
+{
+  "recorded_utc": "2026-12-03T23:21:39.937776+00:00",
+  "reviewer": "/root/obligation_audit",
+  "status": "source_plan_review_with_concrete_prelaunch_requirements",
+  "ready": false,
+  "proof_acceptance": false,
+  "full_port_complete": false,
+  "reviewer_executed_build_jobs": false,
+  "plans": {
+    "verification/cloud/native-full-workflow-plan-v1.json": "4fb5b310122aa5de05d7ecf7d91d2dfb2f41526f714107837b00b9714d30f725",
+    "verification/cloud/native-extra-tools-plan-v1.json": "d153cf79c660dd1fda64bb1f202687279b0cfd458dd9898c0f7ddc5d2921873c"
+  },
+  "staging_manifest_sha256": "bdbbb6f07b9f9662afaad0248bb11bdc4031a3ea0e3c5de5c6ac5b0b50f009e3",
+  "staging_manifest_entries_rehashed": 34,
+  "staged_source_files_rehashed": {
+    "con-leche": 1585,
+    "con-agua": 2458,
+    "Kraken": 212,
+    "pinned-fixtures": 810
+  },
+  "exact_three_clone_revisions_and_tracked_cleanliness_verified": true,
+  "optional_release_metadata_asset_records_checked": 5,
+  "observations": [
+    "Core declared Lake build/test and generator commands match exact pinned scripts and target names; --no-cache is recognized by pinned Lake.",
+    "Complete source/fixture inventories and metadata-only optional archive pins match; no additional archives or builds are claimed.",
+    "e2e.py compile_entry invokes literal cc without --no-default-config. Its phase needs a separately frozen wrapper/config-suppression mechanism before execution; existing receipt-bound wrapper should be preserved.",
+    "conleche_tests.py explicitly trusts CON_LECHE_TESTS. Future phase wrapper must reject that selector and rehash exact extracted fixture cache before and after.",
+    "e2e.py reads/writes refcache.json and tracecache.json regardless Lake cold-cache flags; require fresh cache paths or explicitly audited reuse and narrow the current global cache=false description.",
+    "e2e.py has no failure-based final exit policy: exit0 can accompany disagreement, missing coverage or compile errors. Actual results.json/e2e.md, binary outputs, fixture counts and classifications must be independently inspected.",
+    "Default e2e differential/interpreter coverage is sampled (24 and12 eligible fixtures, each <=20000bytes), so it cannot establish a full differential suite.",
+    "Optional Rust/performance and historical exporter/toolchain mismatch remain correctly listed as pending.",
+    "All phases still need concrete frozen worker/input-output bindings, environment checks and root-chosen resource caps before launch."
+  ],
+  "reviewed_source_hashes": {
+    "/workspace/.proof-native/native-builds/v1/con-agua/Makefile": "d9eff82d4d0aa9c4f6bb9212260e6b792a2ff824618be0758771c9499c6c90ac",
+    "/workspace/.proof-native/native-builds/v1/con-agua/lakefile.toml": "45d4f09ea76766fc3907be4930b5f20e441bfb0c9a346d305b55891e7d96fdd2",
+    "/workspace/.proof-native/native-builds/v1/con-agua/scripts/asm_file.py": "96f02438bceb9013bc57ff1f78d37cd05d9d619e901d1d6ae20ab29d1f3a8f59",
+    "/workspace/.proof-native/native-builds/v1/con-agua/scripts/conleche_tests.py": "188a80e519ebd777b7f3fb426ad73006e3e324ef3778d9c42f27b06520f3c0ff",
+    "/workspace/.proof-native/native-builds/v1/con-agua/scripts/diff-e2e.py": "ead31c3e13acf445643a2ad3b3e04f5a4ca9343720435a87d1e19b2512be3319",
+    "/workspace/.proof-native/native-builds/v1/con-agua/scripts/e2e.py": "87138ee93516d0ea6ec78dc90753c6f534b35f49e0815dd26f5eafbeb7cf6209",
+    "/workspace/.proof-native/native-builds/v1/con-agua/scripts/lake": "3feee0e9c44e4867bd10c64ec872b7ebea6c38f26157a10fcbcd0c988529fff9",
+    "/workspace/.proof-native/native-builds/v1/con-agua/scripts/reasons.py": "d30930c883b10e9f510ef7f8d71b72fbad42853e68dc2819a280ce7344a7ccaf",
+    "/workspace/.proof-native/native-builds/v1/con-leche/lakefile.toml": "bdafd35d76fc15e61e06dbdfd6776f120f5389ccd6c33d6ef72288c19a126d40",
+    "/workspace/.proof-native/native-builds/v1/con-leche/scripts/natop-matrix.sh": "e34b900912d55dcae437db158bcc99323c4dc52203db9e9fbf54d3d83d2a9b53",
+    "/workspace/.proof-native/native-builds/v1/con-leche/scripts/selfcheck.sh": "7d30e183b446f0a0a8e10145ed238f0f2c5bb425f936abeec51e13a57af10e71",
+    "/workspace/.proof-native/native-builds/v1/con-leche/tests/ConLecheTests.lean": "1ecc6fe1e4398b0cd7b4cf7ec861bfd7191b28e2178b4f1b033cdd7a6e55314d"
+  },
+  "current_scope": "Source/command planning only. This is not approval of an unreviewed execution worker and not evidence any planned build or differential suite passed."
+}
