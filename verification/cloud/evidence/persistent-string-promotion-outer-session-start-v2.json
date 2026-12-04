@@ -1,0 +1,19 @@
+{
+  "schema": "persistent_string_promotion_actual_outer_session_start_v2",
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -I -B - <<'PY'\nimport os,sys,hashlib,json,datetime\nfrom pathlib import Path\nbase=Path('/workspace/conleche-to-hol-rocq/verification/cloud')\nsource=base/'evidence/launch-persistent-string-promotion-actual-v4.py'\nexpected='708420dc7a07a29ebb5c5a17572b568b4a525f24eef7815d25c9ec5975ad6c0e'\nblocked={'PYTHONPATH','PYTHONHOME','PYTHONSTARTUP','PYTHONOPTIMIZE','COQPATH','ROCQPATH','OCAMLPARAM','OCAMLRUNPARAM','GLIBC_TUNABLES'}\nactive=sorted(k for k,v in os.environ.items() if v and (k in blocked or k.startswith(('LD_','DYLD_'))))\nif active:raise RuntimeError('unsupported launch override names: '+','.join(active))\nif hashlib.sha256(source.read_bytes()).hexdigest()!=expected:raise RuntimeError('launcher bytes changed')\nif Path(sys.executable).resolve()!=Path('/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12'):raise RuntimeError('Python identity changed')\nrecord={'schema':'persistent_string_promotion_root_environment_guard_v2','recorded_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'active_override_names':active,'checked_exact_names':sorted(blocked),'checked_prefixes':['LD_','DYLD_'],'launcher_sha256':expected,'root_selection_sha256':'f63f10cbb24285821842de097220e722728b7249e4f4dd6d94ce548d43e0ac0b','proof_acceptance':False,'full_port_complete':False}\nwith (base/'evidence/persistent-string-promotion-root-environment-guard-v2.json').open('x') as f:json.dump(record,f,indent=2,sort_keys=True);f.write('\\n');f.flush();os.fsync(f.fileno())\nos.execv(sys.executable,[sys.executable,'-I','-B',str(source)])\nPY",
+    "workdir": "/workspace/conleche-to-hol-rocq",
+    "yield_time_ms": 1000,
+    "max_output_tokens": 4000
+  },
+  "tool_result": {
+    "chunk_id": "b9b8c9",
+    "wall_time_seconds": 1.001469742,
+    "session_id": 84318,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "proof_acceptance": false,
+  "full_port_complete": false
+}
