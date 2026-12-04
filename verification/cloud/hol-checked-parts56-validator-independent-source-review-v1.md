@@ -1,0 +1,11 @@
+The frozen checked-parts56 result verifier is cleared for read-only use after the actual replay terminates successfully. This review establishes no actual checked-parts56 proof acceptance.
+
+Reviewed verifier SHA256 `3f28eaab71b2da9de0885cbedf8ef7ed6145dc6efc83b576875d2a83255377d7` and its six-test file SHA256 `5cedb1b8876fa177286966205ad8a803e957543728302754cf8dfe3a82b99e3f`. The verifier binds the exact `f820516d…` replay recipe and `20652971…` table21 predecessor validator. Root's earlier source review was located and hashed as `1b2cf1fec1ac39d59201e837d3a2c3ac213289dc4ee8576a5e4f5bf9b44e4467`.
+
+The source review followed the complete 62-command reconstruction, staged source equality, full inherited and growing input inventory, exact command/output/cwd requirements, and common receipt/request/executable/artifact/evidence-file verification. The final runtime log is linked to the last actual receipt. The parser requires the exact 250 ordered historical statements and closed exports, re-audits table21 and every prior embedded ledger in the same process, preserves ordered axioms/rewrites and the prior definition tail, and requires existing type/constant entries to remain unchanged. Definition growth is measured dynamically. The receipt policy remains 1 GiB sampled group RSS, 7 GiB headroom, 0.1-second sampling, and the recipe's individual deadlines, including the 600-second cumulative replay deadline.
+
+The result must explicitly retain false completion, historical-registry-identity, and historical-argv-recovery claims. Its mathematical scope is prefix206 after the exact accepted prefix150; registry446 and stage2 are not accepted by this verifier.
+
+All 31 relevant tests passed: six verifier-boundary tests, 13 checked-parts parser/source/recipe tests, and 12 common evidence tests. `subprocess.Popen`, `fcntl.flock`, and `linux_job.run` were blocked and remained uncalled. All ten reviewed source/test hashes were unchanged afterward. The active run/result was not accessed and the actual verifier was not invoked.
+
+Evidence: `evidence/checked-parts56-validator-independent-source-v1/review.json`, SHA256 `e5bd7cf93c7f37f499c24dfafc2274d811aca159167e61bf8973a838496af8de`; test log SHA256 `710902f42460e5acebfab965bc4f960792d3640823dde497ed2b9047909901e9`.

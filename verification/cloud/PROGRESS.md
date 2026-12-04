@@ -28,8 +28,8 @@ smokes, the C23 `#embed` check, and actual committed native checker build and
 `make check` passed. The final native installer was validated against the
 existing archive/extraction cache; its cold-download path has not run as one
 complete script. See `native-toolchain-ready-v1.json` and `NATIVE_WORKFLOW.md`.
-Full Lean project builds, regeneration, and formal native correspondence remain
-pending. The saved repository mapping still names `main`; unpublished local
+The con-agua Lean project build, regeneration, and formal native correspondence
+remain pending. The saved repository mapping still names `main`; unpublished local
 progress is not claimed restored by that mapping.
 
 ## Fresh proof evidence
@@ -79,6 +79,15 @@ progress is not claimed restored by that mapping.
   This cohort uses an explicitly reconstructed compiler namespace; original
   compiler argument identity is not claimed. See
   `evidence/hol-relational11-v1-review/` and `hol-relational11-linux-reconstruction-v1.md`.
+- The 56-unit checked-parts cohort passed all 62 commands and 250 exact closed
+  exports. Independent strict receipt/statement review and root raw-ledger and
+  resource corroboration passed. The fresh mathematical prefix is now 206 units,
+  with three standard axioms, 1,521 definitions and 34 rewrites; 91 new
+  definitions were measured. Runtime was 337.61 seconds and sampled peak RSS
+  249,319,424 bytes. The full 594-member archive was read back and checked. See
+  `hol-checked-parts56-actual-milestone-v1.md`. Historical registry identity,
+  stage2 and full correspondence remain open. The next four-source/nine-export
+  recipe is bound to this actual predecessor and source-reviewed, not executed.
 
 ## Reconstruction and remaining work
 
@@ -183,6 +192,21 @@ projection. The failing command used 1,532,555,264 bytes sampled group RSS in
 8.14 seconds; this was a proof-tactic failure within its limits. No final kernel
 audit ran. Preserve the original build unchanged; a tactic-only repair and a
 separate certificate for the closed successful subset are being prepared.
+The complete failed build and exact control/source snapshots are archived in
+`evidence/worker-held-count-phases-failure-v1/`. The one-line projection
+normalization repair is source SHA256
+`9efdaae1fa7e2f453fce1e6ebd99975db6e19d18d38ec0d8d733f3759f9c134d`;
+independent review confirmed unchanged statements, definitions, imports and
+premises. Both complete v2 source maps preserve every other source hash.
+The separate 269-module preparation at
+`/workspace/.proof-native/worker-held-count-partial269-v1` passed independent
+source/object/copy/receipt review, with preflight SHA256
+`7ccfeb7b7416011a8ffae1e222f22d10fe4448f3661e8f9c397fdf41fef46522`.
+Its separate recursive kernel passed in 145.42 seconds, with sampled peak RSS
+2,181,656,576 bytes and all four unsafe-assumption categories empty. Root
+collected outer exit zero. Certificate SHA256 is
+`6f76e7cf89c9b267157ff9d9119d181968ef3a2856c1e745004a4fae4ab676a2`;
+independent completed-certificate review remains required before reuse.
 Two subsequent source-reviewed drafts,
 `SourceParallelWorkerWaitEntryPhases.v` and
 `SourceParallelWorkerHeldCountContinuation.v`, add ordered acquisition/second
@@ -210,6 +234,17 @@ compile ten and perform a full recursive audit. The model copies from the
 current heap in order, matching upstream even with overlap; original payload,
 query validity, whole-copy `Grow0`, and promotion remain separate. See
 `pool-copy0-root-reviewed-launch-plan-v1.json`.
+The subsequent `AguaLArenaPoolCopy0Memory.v` and
+`AguaLArenaPoolCopy0Facts.v` drafts derive old-live preservation, whole-copy
+growth from the original memory, and original-source payload equality under
+the explicit upstream high-source condition. All 21 proposed proofs passed
+independent source review. Their 589-module plan and concrete root launch
+record preserve the older 587-module recipe; actual compilation/kernel checking
+remain pending. See `pool-copy0-facts-root-launch-plan-v1.json`.
+The first actual 589-module attempt reused 577 certified objects and stopped
+at `AguaLArenaPoolGrow0.v:83` because `zero_unsigned` was not in scope. No new
+compile or final kernel passed. The complete attempt is preserved in
+`evidence/pool-copy0-facts-failure-v1/`; a minimal import repair is being reviewed.
 The old intern/caller/promotion v1 plans remain preserved. The combined v2
 follow-on map contains 1,216 modules and pins the repaired writer; independent
 and root source-map reviews passed. The seven-target audit now satisfies its
@@ -238,7 +273,12 @@ path; hardware, unified code/data memory, ELF loading and whole-checker
 correspondence remain open. The separately named `X64DeclineUnified.v` draft
 derives current-memory instruction fetches from one exact 140-byte loading
 condition and preserves that image along the read-only path. Its eight-module
-plan passed independent source review and remains uncompiled.
+plan passed independent source review.
+Its first actual run compiled the byte-proof target, then stopped in
+`X64DeclineUnified.v:185` at an autogenerated tactic binder (`condition0` versus
+the type name `condition`). The full failed attempt is preserved in
+`evidence/x64-decline-unified-failure-v1/`. A tactic-only explicit-binder repair
+is being prepared; no new unified-memory kernel result is claimed.
 
 The two full native Lean default-build workers passed root and independent
 source review (`NATIVE_CORE_BUILDS.md`). The con-leche default build and its
