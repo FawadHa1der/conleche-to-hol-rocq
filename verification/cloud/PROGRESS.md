@@ -1005,3 +1005,54 @@ external nightly type/axiom/compiled-trust audit specification. Actual providers
 ToolFacts, source stage, build/freshness/audit/physical correspondence remain open.
 All proof_acceptance/origin/runtime/full_port_complete claims stay false except
 previously and separately accepted bounded milestones.
+
+
+### 2026-12-04 native archive completed and promotion generation3 preserved
+
+Native archive12663 finished10:37:29UTC, collected exit0 at10:37:47UTC.
+Receipt2e43d8b0 reports294.126s,271,257,600-byte sampled peak and19,036,155,904-byte
+minimum headroom. Manifest7bedcf72 records39,133tar members, full gzip/physical
+EOF/readback and unchanged original inventorieseb859643. Archivee79e4888 is
+1,643,007,214bytes with25ordered64MiB-or-smaller parts. Root8d7e87a3 streamed all
+archive/part hashes, sizes, offsets and concatenation, checked raw receipts and
+output membership, and attributed complete tar payload validation to the frozen
+actual preserver. It did not repeat decompression. All83groups were absent in
+190raw rows.109Git metadata nodes were hashed but excluded from archive payload;
+no completeGit or nativebuild acceptance is claimed. Whole archive is retained
+locally; all transport parts and manifests are committed. Original default stays
+failed and full_port_complete=false.
+
+694 outerV5 passed337purecases, peer5410b879/root791cc88e. Root additionally
+verified canonical gate containment, exact latest collections and83groups.
+Actual694generation3 session27377 started10:43:14UTC with19,759,689,728bytes
+headroom and30,973,820,928bytes disk; finished10:45:08UTC, collected exit1 at
+10:45:12UTC. It again reached614markers/577reuse/37fresh and40commands. The
+previous line52explicit-argument repair compiled, then PersistentOps line60
+failed to rewrite the nPersistentFresh wrapper. No kernel ran. Root4433a290
+retains all40receipt metadata, exact failure/source/terminal logs and123groups
+absent in197raw rows. An initial collector-only atime comparison refusal is
+preserved; explicit stable metadata-field comparison corrected it before output.
+
+Whole failed-generation preservation2664 completed exit0 at10:50:19UTC,
+collected10:50:43UTC. Receipt6c93ba72, manifest5e7682d3 and root8d0eff18 bind
+12,328members and26,585,289-byte archivefeafae61 with unchanged source805e and
+full gzip/tar readback. All124historical groups were absent in189raw rows.
+Only then root applied exact two-hunk proof proposal7c53986f: explicit existing
+n_table_push_new and n_at_new_handle applications avoid wrapper rewrite matching.
+Roote2004467 verifies all nonproof bytes and23scripts unchanged. The repair is
+not yet compiled; oldF5/F6/F7and694V1-V3 maps remain immutable. Fresh694V4source
+recipe is being prepared from the original583origin.
+
+PrefixV4 source passed125author+4independent probes, peer91de9821/root50d09bf6.
+It retains exact1713module/19485edge checks and historical kernel order, records
+actual sorted order and checks it against both completed-auditor replays. New
+concrete freshV4recipes are source work only. FailedprefixV2 is untouched and
+unusable as origin; original1722archive remains the fresh preparation source.
+
+F7 literal control decomposition passed30independent source checks,
+peer6affa5d4/root5facfcac. Five modules653lines23proposed proofs and871/8554closure
+preserve raw child returns/default assignment, source/interpreter fuel distinction,
+both second-probe put routes and saved locals. Root read all source and resolved
+historicalPersistentOps805e through the peer's exact snapshot after its later
+repair. Source-onlyF8simultaneous actual correctness design is authorized;
+F9physicalreset/fourstore, actualproofchecks and fullcorrespondence remain open.

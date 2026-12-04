@@ -1,0 +1,27 @@
+--- rocq/AguaLArenaTypedNamePersistentOps.v
++++ rocq/AguaLArenaTypedNamePersistentOps.v
+@@ -56,8 +56,7 @@
+  nStoreView(nPersistentAppend hashes st v)(nPersistentFresh st v)=Some v.
+ Proof.
+  intro Cap;unfold nStoreView;rewrite(n_persistent_fresh_persistent st v Cap).
+- cbn[nPersistentAppend nPers];rewrite n_table_get_push.
+- rewrite(n_fresh_at_new(nPers st)v(HW 0)n_persistent_tier Cap);reflexivity.
++ exact(n_table_push_new(nPers st)v(nStoreDerOfView hashes st v)(HW 0)n_persistent_tier Cap).
+ Qed.
+ Lemma n_persistent_append_view_mono hashes st v h old:nStoreView st h=Some old->
+  nStoreView(nPersistentAppend hashes st v)h=Some old.
+@@ -75,12 +74,9 @@
+  destruct(persistent h)eqn:Pers;[|left;exact View].
+  destruct(n_table_push_inv(nPers st)v(nStoreDerOfView hashes st v)(nPersistentFresh st v)h out View)
+  as[Old|[At Same]];[left;exact Old|right;split;[|exact Same]].
+- apply n_at_new_handle.
+- - exact n_persistent_tier.
+- - exact Cap.
++ refine(n_at_new_handle(nPers st)v(HW 0)h n_persistent_tier Cap _ At _).
+  - eapply n_table_get_narrow;exact View.
+- - exact At.
+- - rewrite(n_persistent_fresh_persistent st v Cap);exact Pers.
++ - exact(eq_trans Pers(eq_sym(n_persistent_fresh_persistent st v Cap))).
+ Qed.
+ Lemma n_persistent_append_derived_old hashes st v h:
+  NTablesSized(nPers st)->NLive st h->

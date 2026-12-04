@@ -1,0 +1,21 @@
+{
+  "attempt": "/workspace/.proof-native/persistent-string-promotion-generation3-preservation-jobs-v1/20261204T105009-d6b44c7ae35e45b082bf33d91e516e2e",
+  "command_argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "-I",
+    "-B",
+    "-c",
+    "import hashlib,sys\nfrom pathlib import Path\np=Path(sys.argv[1]);h=sys.argv[2]\nif p.resolve(strict=True)!=p or not sys.flags.isolated or sys.flags.optimize or not sys.dont_write_bytecode:raise RuntimeError('guard flags/path')\nraw=p.read_bytes()\nif hashlib.sha256(raw).hexdigest()!=h:raise RuntimeError('guard hash')\nsys.argv=[str(p)]\nexec(compile(raw,str(p),'exec',dont_inherit=True,optimize=0),{'__name__':'__main__','__file__':str(p),'__package__':None,'__spec__':None})\n",
+    "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/preserve-persistent-string-promotion-generation3-failure-v1.py",
+    "9e19cd84afd8f23ba7663f218b66716dff8a80c38761192d1a44e49b0c056975"
+  ],
+  "finished_utc": "2026-12-04T10:50:19.594968+00:00",
+  "full_port_complete": false,
+  "outer_exit_code": 0,
+  "proof_acceptance": false,
+  "receipt_sha256": "6c93ba72016261cc1133d132d8554e62c43058369afe0c284ee11e93966b804d",
+  "runner_status": "command_passed_not_proof_accepted",
+  "schema": "promotion_generation3_preservation_outer_outcome_v1",
+  "started_utc": "2026-12-04T10:50:09.499737+00:00",
+  "usable_as_origin": false
+}

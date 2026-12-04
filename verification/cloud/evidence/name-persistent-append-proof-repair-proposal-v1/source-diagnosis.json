@@ -1,0 +1,57 @@
+{
+  "actual_failure_observed_from_pinned_log": "Line 60: no subterm nAtNew (nPers st) v (nFreshHandle (nPers st) v (HW 0))",
+  "all_nonproof_text_byte_preserved": true,
+  "archive_created": false,
+  "baseline_sha256": "805e7aaf0b864bbbebafe7e19dac2c90dfbd36c84af9e524b2be1891e8f785a9",
+  "canonical_source_mutated": false,
+  "canonical_source_sha_after": "805e7aaf0b864bbbebafe7e19dac2c90dfbd36c84af9e524b2be1891e8f785a9",
+  "canonical_source_sha_before": "805e7aaf0b864bbbebafe7e19dac2c90dfbd36c84af9e524b2be1891e8f785a9",
+  "checked_inputs": {
+    "/workspace/.proof-native/linux-persistent-string-promotion-v3/AguaLArenaTypedNamePersistentOps.v": "805e7aaf0b864bbbebafe7e19dac2c90dfbd36c84af9e524b2be1891e8f785a9",
+    "/workspace/.proof-native/linux-persistent-string-promotion-v3/evidence/20261204T104506-7e6bf1ca60aa4cd9bb6526458e3b4e3e/command.log": "55794356a44a76817a627f58ec1e8a730a5693b3035d2b783dd33a9cc81dbeb1",
+    "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNameInternAppend.v": "f910e28047d9712f2c205040da78f650366163609598aaa9d8e4c944ef9de1d0",
+    "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNameInternTables.v": "12a2f64d438d345d505d3cdfeb115fa1ee4e2b0c295386033a30f44432348b71",
+    "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNamePersistentOps.v": "805e7aaf0b864bbbebafe7e19dac2c90dfbd36c84af9e524b2be1891e8f785a9",
+    "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNameProjection.v": "e08cc9b32ae7e4fdd6d764cd2ea412b64dc0b83522e30318a57392d9b7cad73b"
+  },
+  "commit_created": false,
+  "diagnosis": "Rewriting n_fresh_at_new misses the nPersistentFresh wrapper after table-get rewrite. Existing n_table_push_new gives the exact goal by definitional conversion.",
+  "execution_authorization": false,
+  "existing_maps_or_statements_mutated": false,
+  "full_port_complete": false,
+  "kernel_executed": false,
+  "other_runtime_source_or_artifacts_read": false,
+  "other_source_review": "Read all 184 baseline lines. derived-new already uses explicit exact; remaining wrapper-facing find/count/sized/cap applications retain inferable parameters, with no analogous concrete fresh-handle rewrite found. This does not prove they elaborate.",
+  "parent_reported_execution_only": {
+    "commands": 40,
+    "compile_markers": 614,
+    "exit_code": 1,
+    "fresh": 37,
+    "generation": "694 V3",
+    "kernel_ran": false,
+    "reused": 577,
+    "session": 27377
+  },
+  "prefix_or_process_read": false,
+  "proof_acceptance": false,
+  "proof_lock_acquired": false,
+  "proof_qed_pairs": 23,
+  "proof_tools_executed": false,
+  "proposed_sha256": "7c53986f3a8f471ec65aa63705cbcbf99858dfd045bfdc79306bc3c738f44349",
+  "ready": false,
+  "recorded_utc": "2026-12-04T10:48:40.875157+00:00",
+  "replacements": [
+    {
+      "after": " exact(n_table_push_new(nPers st)v(nStoreDerOfView hashes st v)(HW 0)n_persistent_tier Cap).",
+      "before": " cbn[nPersistentAppend nPers];rewrite n_table_get_push.\n rewrite(n_fresh_at_new(nPers st)v(HW 0)n_persistent_tier Cap);reflexivity."
+    },
+    {
+      "after": " refine(n_at_new_handle(nPers st)v(HW 0)h n_persistent_tier Cap _ At _).\n - eapply n_table_get_narrow;exact View.\n - exact(eq_trans Pers(eq_sym(n_persistent_fresh_persistent st v Cap))).",
+      "before": " apply n_at_new_handle.\n - exact n_persistent_tier.\n - exact Cap.\n - eapply n_table_get_narrow;exact View.\n - exact At.\n - rewrite(n_persistent_fresh_persistent st v Cap);exact Pers."
+    }
+  ],
+  "schema": "name_persistent_append_proof_repair_proposal_v1",
+  "second_preventive_change": "n_at_new_handle introduces the unfolded fresh handle in its persistence premise; explicit arguments and transitivity of Pers with the symmetric existing persistent-fresh theorem avoid another wrapper-sensitive rewrite.",
+  "staged_source_mutated": false,
+  "status": "source_only_proposal_canonical_unchanged_pending_root_preservation_and_authorization"
+}
