@@ -1,0 +1,51 @@
+test_completion_requires_primitive_integer_exit (__main__.IndependentNativeAuditTests.test_completion_requires_primitive_integer_exit) ... FAIL
+test_error_classification_cannot_be_overwritten (__main__.IndependentNativeAuditTests.test_error_classification_cannot_be_overwritten) ... FAIL
+test_helper_import_writes_no_bytecode (__main__.IndependentNativeAuditTests.test_helper_import_writes_no_bytecode) ... FAIL
+test_inconsistent_empty_cgroup_admission_is_rejected (__main__.IndependentNativeAuditTests.test_inconsistent_empty_cgroup_admission_is_rejected) ... FAIL
+
+======================================================================
+FAIL: test_completion_requires_primitive_integer_exit (__main__.IndependentNativeAuditTests.test_completion_requires_primitive_integer_exit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-conleche-independent-audit-v1/test_independent_native_audit.py", line 64, in test_completion_requires_primitive_integer_exit
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_error_classification_cannot_be_overwritten (__main__.IndependentNativeAuditTests.test_error_classification_cannot_be_overwritten)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-conleche-independent-audit-v1/test_independent_native_audit.py", line 41, in test_error_classification_cannot_be_overwritten
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_helper_import_writes_no_bytecode (__main__.IndependentNativeAuditTests.test_helper_import_writes_no_bytecode)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-conleche-independent-audit-v1/test_independent_native_audit.py", line 78, in test_helper_import_writes_no_bytecode
+    self.assertEqual(list(root.glob('__pycache__/*.pyc')), [])
+AssertionError: Lists differ: [PosixPath('/tmp/synthetic-native-helper-w[49 chars]yc')] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+PosixPath('/tmp/synthetic-native-helper-wkfqxlj8/__pycache__/harmless_helper.cpython-312.pyc')
+
+- [PosixPath('/tmp/synthetic-native-helper-wkfqxlj8/__pycache__/harmless_helper.cpython-312.pyc')]
++ []
+
+======================================================================
+FAIL: test_inconsistent_empty_cgroup_admission_is_rejected (__main__.IndependentNativeAuditTests.test_inconsistent_empty_cgroup_admission_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/native-conleche-independent-audit-v1/test_independent_native_audit.py", line 56, in test_inconsistent_empty_cgroup_admission_is_rejected
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.066s
+
+FAILED (failures=4)

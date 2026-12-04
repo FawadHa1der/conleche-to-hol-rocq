@@ -1,0 +1,32 @@
+{
+  "actual_distribution_bytes_read": false,
+  "actual_phase_outputs_read": false,
+  "compiler_or_proof_job_launched": false,
+  "completion_gate": "Requires externally pinned successful final outer receipt before loading worker or reading phase/build/tool outputs.",
+  "cost_note": "Actual audit will reread the selected Lean distribution (~3GiB) and all build artifacts. Root must schedule it after completion; not run against mutable outputs.",
+  "files": {
+    "verification/cloud/evidence/native-conleche-audit-source-v1/review_native_conleche.py": "6b6e43ef761e59557fdf04c4c5f738b2e2de8c3fb21b3f581ee876fcab7fab1b",
+    "verification/cloud/evidence/native-conleche-audit-source-v1/synthetic-tests.log": "ba2ede405f8c0852c5adebdb16a669d549328999e818fe12efeafbd93045c0de",
+    "verification/cloud/evidence/native-conleche-audit-source-v1/test_review_native_conleche.py": "65d396e34f4d07a9e30dcca9208a5528074f458ba8f71b7afea702ebda0456d0",
+    "verification/cloud/native-core-build-plan-v1.json": "d6f9aae51ddb4b3b84d184cdbec306ca98c8e6dc3b4114b46ece6f455953ec28",
+    "verification/cloud/native-core-worker-independent-review-v1.json": "f3f5b0e851cc6287fc915daf20698ec4ea18fe029f0ae9e8af4de7d98bf70068",
+    "verification/cloud/review_native_conleche.py": "6b6e43ef761e59557fdf04c4c5f738b2e2de8c3fb21b3f581ee876fcab7fab1b",
+    "verification/cloud/test_review_native_conleche.py": "65d396e34f4d07a9e30dcca9208a5528074f458ba8f71b7afea702ebda0456d0"
+  },
+  "full_port_complete": false,
+  "proof_acceptance": false,
+  "review_scope": [
+    "exact reviewed runner/worker/input hashes and default target commands",
+    "outer receipt/request/evidence/output linkage",
+    "source revision/bytes/stat metadata before/after and current",
+    "full selected tool distribution bytes before/after record and current",
+    "exact compiler wrapper and clean environment",
+    "fresh authentic traces/required target facets/no-build rehash",
+    "every build artifact hash and no unexpected package dependencies",
+    "resource admission/samples/OOM and exact caps",
+    "raw warning lines and trace warnings; any nonempty warnings remain pending human scope review"
+  ],
+  "schema": "native_conleche_completed_audit_preparation_v1",
+  "status": "source_candidate_and_six_pure_tests_only; actual build still running and not inspected",
+  "tests": 6
+}

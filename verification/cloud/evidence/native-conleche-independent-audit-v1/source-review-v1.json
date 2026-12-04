@@ -1,0 +1,65 @@
+{
+  "schema": "native_conleche_independent_auditor_source_review_v1",
+  "status": "source_clearance_blocked",
+  "reviewer": "/root/runner_review/extension_verifier_review",
+  "candidate_sha256": "6b6e43ef761e59557fdf04c4c5f738b2e2de8c3fb21b3f581ee876fcab7fab1b",
+  "candidate_tests_sha256": "65d396e34f4d07a9e30dcca9208a5528074f458ba8f71b7afea702ebda0456d0",
+  "worker_sha256": "f858d008d70dd93310332ecf31040f1ac9b18c3e8d22e1cbef8e898c65c4af88",
+  "runtime_plan_sha256": "d6f9aae51ddb4b3b84d184cdbec306ca98c8e6dc3b4114b46ece6f455953ec28",
+  "execution_evidence_helper_sha256": "d64aff2e146cdeee8f11af1d85c46eb8d8847d69efbf90264862847a4f12efaa",
+  "blockers": [
+    {
+      "id": "warning-classification-overwrite",
+      "lines": [156, 157],
+      "finding": "The raw trace entry is expanded after the computed classification and may overwrite it. A level=error entry supplying classification=warning_requires_human_scope_review bypasses the intended fatal-error gate.",
+      "validation": "Independent pure test executes the exact original audit statements extracted from the AST; expected rejection is absent."
+    },
+    {
+      "id": "selected-receipt-sibling-split",
+      "lines": [67, 99, 100],
+      "finding": "The selected externally anchored path need not be receipt.json. The inherited command_record/verify_command routines instead hash and read its parent's receipt.json. Selected policy/completion/leader/resource fields and helper-validated raw evidence may therefore come from different receipts.",
+      "validation": "Source review of both audit and pinned hol_evidence call sites; no actual attempt inspected.",
+      "required_fix": "Require the exact canonical planned evidence receipt path and bind the caller anchor directly to the same bytes the inherited validator reads."
+    },
+    {
+      "id": "resource-memory-record-validation",
+      "lines": [160, 171],
+      "finding": "Admission and sample effective_headroom_bytes claims are not recomputed from host availability and every visible cgroup memory.max/memory.high remainder. Empty admission/final cgroups lists pass; sample cgroup paths are not compared with admission.",
+      "validation": "Exact AST-extracted resource block accepts a fake admission with claimed19GiB effective headroom, zero host available bytes and empty cgroups.",
+      "required_fix": "Validate primitive nonnegative memory fields, nonempty consistent visible hierarchy and recomputed conservative headroom; compare the complete frozen runner policy."
+    },
+    {
+      "id": "nonprimitive-completion-exit",
+      "lines": [43],
+      "finding": "exit_code=False is accepted as integer zero by Python equality.",
+      "validation": "Direct pure completed_receipt_gate regression accepts False; require primitive integer zero."
+    },
+    {
+      "id": "dynamic-import-bytecode-write",
+      "lines": [49, 53],
+      "finding": "The auditor does not disable helper bytecode-cache writes. Its dynamic loader can write __pycache__ under a default interpreter configuration.",
+      "validation": "Direct loader regression creates bytecode only for a harmless temporary helper; no frozen helper or real output was modified."
+    }
+  ],
+  "independent_validation": {
+    "tests_sha256": "ba01e205d0c1e84984834aa683b33fa3480bbd53f08e5aea134f2a51f8046790",
+    "log_sha256": "4aa9b5fed4ba5e1210fc811837c59d9ce55aa65431f8e7b4416c0ca88b0ce590",
+    "tests_run": 4,
+    "failures_to_reject_or_preserve_readonly": 4,
+    "test_process_exit_code": 1,
+    "elapsed_seconds": 0.066,
+    "actual_auditor_invocations": 0,
+    "actual_native_phase_outputs_read": false,
+    "bulk_installed_tool_distribution_read": false,
+    "proof_jobs_or_shared_locks": 0,
+    "candidate_worker_or_runtime_plan_modified": false
+  },
+  "review_notes": [
+    "The worker source/target/artifact/trace checks are reused read-only. verify_source invokes hardened read-only git commands; it does not invoke proof tools.",
+    "The intended phase scope is pinned upstream con-leche default targets only; warnings remain pending human scope review and no native correspondence or full-port acceptance is claimed.",
+    "The six candidate tests cover early completion and warning classification but do not exercise full success-shaped phase/resource reconstruction."
+  ],
+  "proof_acceptance": false,
+  "full_port_complete": false,
+  "actual_use_cleared": false
+}

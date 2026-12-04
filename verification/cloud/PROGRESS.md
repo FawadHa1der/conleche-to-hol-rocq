@@ -242,10 +242,17 @@ warnings: 9,250 artifact files, 1,114.10 seconds, sampled peak group RSS
 SHA256 `acb9a711172ebf73e7e9ee60bd1901c4a4acc06af95c4441451fd144e4ca4e33`.
 All outputs, phase records, logs and receipts are preserved in the fully
 readback-verified split archive `evidence/native-conleche-default-v1-actual/`.
-Independent completed-build review remains pending; this is not compiler/port
-correspondence. Task-owned completed native file-cache advice preserved all file
+Independent completed-build review passed, rechecking all 9,250 artifacts,
+17,938 tool entries, 1,585 source files, exact default targets and 10,639 resource
+samples without warnings. See `evidence/native-conleche-actual-review-v2/`.
+This is not compiler/port correspondence. The original native audit candidate
+was rejected during source review and preserved; the revised verifier passed
+root and independent checks before its actual use.
+Task-owned completed native file-cache advice preserved all file
 metadata and reduced observed cgroup usage from 9,891,209,216 to 5,503,303,680
 bytes before Main admission; see `evidence/native-conleche-cache-release-v1/`.
+The same advice was repeated after the independent audit's bulk reads, again
+preserving every original file signature; see the separately named v2 receipt.
 The con-agua default build has not run.
 
 ## Resume discipline
