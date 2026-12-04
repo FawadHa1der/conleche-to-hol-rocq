@@ -1,0 +1,58 @@
+{
+  "actual_certificate_issued": false,
+  "actual_main_or_native_evidence_read": false,
+  "additional_negative_checks": [
+    "Missing/unrecognized concrete consumer refused before full traversal.",
+    "Kernel finish after outer collection rejected.",
+    "Nonprimitive true consumer authorization rejected.",
+    "Changed anchored raw group observation evidence rejected."
+  ],
+  "blockers": [
+    {
+      "counterexample": "A temporary fake fixture wraps verify_certificate, lets the complete verifier succeed, then persistently changes certificate.reuse_scope before returning. issue() returns the altered file hash; a fresh strict validation under that returned hash rejects the record.",
+      "finding": "The returned hash is reread independently after verification, so it need not be the hash that was verified.",
+      "id": "issuer_return_anchor",
+      "location": "issue(): verify_certificate(path, sha(path)); return certificate_sha256=sha(path)",
+      "required_fix": "Return only the exact previously validated anchor, with a final byte/path check if practical; never refresh the claimed verified hash from new unverified bytes."
+    },
+    {
+      "counterexample": "Issue a purely synthetic certificate, create an additional hardlink outside its destination, and verify the original anchored path: nlink2 is accepted. Snapshot hardlinks are already rejected.",
+      "finding": "The contract promises exclusive certificate/file ownership, but the terminal certificate can have an external hardlink and still validate.",
+      "id": "terminal_certificate_exclusive_ownership",
+      "location": "verify_certificate(): st_nlink check applies to snapshots but not main-origin-certificate.json",
+      "required_fix": "Require the terminal certificate itself to remain a single-link regular exclusive file, including final recheck, or explicitly revise the contract before source clearance. A strict check is the smaller consistent correction."
+    }
+  ],
+  "consumer_implementation_or_work_authorized": false,
+  "contract_sha256": "11d38e16cd7f06b37696933a5f004f5a405f14011fe5fdc8143b96e0141dcebb",
+  "frozen_sources_and_helpers_unchanged": true,
+  "full_port_complete": false,
+  "issuer_sha256": "29d177e1f7e1f788b94eb4c5a43699e928dcd309b1461a32b4216470c288ba7f",
+  "proof_acceptance": false,
+  "real_proof_process_or_lock_used": false,
+  "recorded_utc": "2026-12-04T03:12:49.437648+00:00",
+  "reviewed_strengths": [
+    "Concrete separately named consumer plus independent issuer-specific source authorization is mandatory before origin traversal/output creation. No real consumer is implemented or authorized by this review.",
+    "Strict JSON/key/type checks and explicit request/result/identity/audit/acceptance/terminal/launch/consumer anchors remain intact. Outer collection and group observation are independent coordinator attestations bound to actual kernel leader and finish time, not fabricated process probes.",
+    "The independently anchored Main573652 audit is reproduced twice, retaining all originalb640 compiler, partial copy/kernel, Main copy/newcompile and mandatory whole-Main kernel lineage. Module map preserves distinct compiled/copied kinds and prerequisite hashes.",
+    "All current/staged sources, complete dependencies, runtime/toolchain inventory, fixed Main12/16/7 resource contract and inherited raw-policy limitation remain delegated to frozen full checks.",
+    "Snapshots are exclusive durable byte copies, source bytes remain in their original generations, changed controls/raw observations fail, and directory/file/path sets are rechecked. Frozen old full/partial gates reject the new distinct certificate schema.",
+    "No resume, relocation, general origin chaining, weakened source gates or new proof acceptance is granted. New certificate is a reference to an already separately accepted generation, not a new kernel proof."
+  ],
+  "reviewer": "/root/runner_review",
+  "schema": "rocq_main_origin_certificate_independent_source_review_v1",
+  "source_manifest_sha256": "9153ce47cb5007f28bc7116e1140379e3362610c903193e2218b50ccca8063be",
+  "status": "blocked_terminal_return_anchor_and_terminal_ownership",
+  "temporary_fake_certificate_fixtures_only": true,
+  "tests": {
+    "diagnostic_sha256": "26d47b31c4ae0ac49ecf8ca7899fc024a12d611127eb36cd42b6a193f5140a38",
+    "errors": 0,
+    "failures": 0,
+    "harness_sha256": "89313aa8715f982f562abad9df3c48ec1db66ab8db55c2dcea22f1e9adc0dd89",
+    "independent": 6,
+    "log_sha256": "32bb85249fa15174be6408603622f9a38e812a772a5909957cbb68104c822e63",
+    "supplied": 22,
+    "total": 28
+  },
+  "tests_sha256": "3b2e0abdb2bd3153891e848aa22dd8a24e5f2af8f5fe5579678b038f8a5c1261"
+}
