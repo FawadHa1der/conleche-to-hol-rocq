@@ -1,0 +1,305 @@
+{
+  "anchors": [
+    {
+      "declaration": "PersistentAnonPromotion",
+      "first_line": 40,
+      "last_line": 75,
+      "module": "AguaLArenaPersistentAnonPromotion",
+      "source": {
+        "bytes": 10012,
+        "path": "rocq/AguaLArenaPersistentAnonPromotion.v",
+        "sha256": "e2beb93347ef5362b7244068ee635577c812412884f97eebec5be0a780acd8e1"
+      },
+      "span_sha256": "369e6ef9189fb07b0a544508321f908393c9852d701ed35cb7dd33517a156f47",
+      "text": "Record PersistentAnonPromotion hashes st rank p totalFuel state returned final\n h ns fuel saved offAfter interAfter : Prop := {\n persistent_anon_fuel:totalFuel=Datatypes.S fuel;\n persistent_anon_bracket:PiNAnonBracket p(exec p fuel)\n  (State(heap state)(localsInit[]))saved[encode h]interAfter;\n persistent_anon_off_checked:nStoreInternChecked hashes(nReflag st false)NAnonymous =Some(h,offAfter);\n persistent_anon_off_frame:ConstructorFrame CAnon(reflagMemory(heap state)(W 0))(heap interAfter);\n persistent_anon_restored_store:ns=nReflag offAfter(nScratchOn st);\n persistent_anon_final_memory:heap final=reflagMemory(heap interAfter)saved;\n persistent_anon_values:returned=[encode h];\n persistent_anon_locals:locals final=locals state;\n persistent_anon_checked:nPersistentInternChecked hashes st NAnonymous =Some(h,ns);\n persistent_anon_typed_result:\n  NPromotionWFAt hashes ns(nPersistentInternRank st rank NAnonymous) /\\\n  persistent h=true /\\ nStoreView ns h=Some NAnonymous /\\\n  nStoreDerived ns h=nStoreDerOfView hashes st NAnonymous /\\\n  nScr ns=nScr st /\\ nScratchOn ns=nScratchOn st /\\\n  (forall i out,nStoreView st i=Some out -> nStoreView ns i=Some out) /\\\n  (forall i,NLive st i -> nStoreDerived ns i=nStoreDerived st i);\n persistent_anon_miss: nTableFind(nPers st)NAnonymous=None ->\n  ns=nPersistentAppend hashes st NAnonymous /\\ h=nPersistentFresh st NAnonymous /\\\n  index h=0 /\\ encode h=W 0 /\\ nTableSizeOf(nPers st)NAnonymous=0%nat /\\\n  nTableSizeOf(nPers ns)NAnonymous=1%nat;\n persistent_anon_numbers_fit:NStoreNumbersFit st -> NStoreNumbersFit ns;\n persistent_anon_strings_valid:NStoreStringsValid st -> NStoreStringsValid ns;\n persistent_anon_old_meanings:forall i,NLive st i ->\n  nPersistentInternRank st rank NAnonymous i=rank i /\\ nDenote ns i=nDenote st i;\n persistent_anon_stores:NameStores(nStoreGraph ns)(heap final);\n persistent_anon_slices:NameStringSlices(heap final);\n persistent_anon_pool:PoolOK(heap final);\n persistent_anon_keep:PoolSlKeep(heap state)(heap final);\n persistent_anon_queries:forall offset length payload,StringQuery(heap state)offset length payload ->\n  StringQuery(heap final)offset length payload;\n persistent_anon_saved_flag:scratchFlag(heap final)=saved /\\ saved=scratchFlag(heap state)\n}.\n\n"
+    },
+    {
+      "declaration": "pi_nanon_persistent_success",
+      "first_line": 76,
+      "last_line": 164,
+      "module": "AguaLArenaPersistentAnonPromotion",
+      "source": {
+        "bytes": 10012,
+        "path": "rocq/AguaLArenaPersistentAnonPromotion.v",
+        "sha256": "e2beb93347ef5362b7244068ee635577c812412884f97eebec5be0a780acd8e1"
+      },
+      "span_sha256": "ca068804432ee5d0c0b7554dfa9969346dc3960124b643e2f65580e38bae4b2a",
+      "text": "Theorem pi_nanon_persistent_success hashes st rank p totalFuel state returned final growth :\n NPromotionWFAt hashes st rank ->\n NameStores(nStoreGraph st)(heap state) -> NameStringSlices(heap state) -> PoolOK(heap state) ->\n lookup p \"pi_nanon\"=Some AguaCheckerSourceFn1280 ->\n lookup p \"nanon_find\"=Some(exactNullaryFind 34) ->\n lookup p \"nanon_push\"=Some(exactNullaryPush 33 34(W 34)growth) ->\n lookup p \"intern_nanon\"=Some(exactNullaryIntern \"nanon_find\" \"nanon_push\") ->\n invoke p(exec p totalFuel)\"pi_nanon\"[]state=Ok(returned,final) ->\n exists h ns fuel saved offAfter interAfter,\n  PersistentAnonPromotion hashes st rank p totalFuel state returned final\n   h ns fuel saved offAfter interAfter.\nProof.\n intros WF Stores Slices Pool Lookup Find Push InternLookup Run.\n destruct(pi_nanon_literal_success p totalFuel state returned final Lookup Run)\n  as[Locals[fuel[saved[values[interAfter[Fuel[Bracket[Values Memory]]]]]]]].\n pose proof(pi_nanon_bracket_words _ _ _ _ _ _ Bracket)as[Saved[Cleared Restored]].\n change(scratchFlag(heap state)=saved)in Saved.\n pose proof(typed_name_stores_reflag st(heap state)(W 0)Stores)as OffStores.\n rewrite X64Words.eqb_refl in OffStores;cbn[negb]in OffStores.\n pose proof(name_string_slices_reflag(heap state)(W 0)Slices)as OffSlices.\n pose proof(reflag_pool_ok(heap state)(W 0)Pool)as OffPool.\n pose proof(pi_nanon_actual_intern _ _ _ _ _ _ Bracket)as Intern.\n destruct(promotion_anon_actual_off hashes st rank p fuel \"intern_nanon\" \"nanon_find\" \"nanon_push\"\n  growth(piNAnonCleared(State(heap state)(localsInit[]))saved)\n  values interAfter WF OffStores Find Push InternLookup Intern)\n  as[h[offAfter[InternValues[InternLocals[OffChecked[AfterStores Frame]]]]]].\n subst values;cbn[hd]in Values.\n assert(Valid:NViewOK st NAnonymous).\n { intros c Child;inversion Child. }\n assert(Persistent:NViewPersistent NAnonymous).\n { intros c Child;inversion Child. }\n set(ns:=nReflag offAfter(nScratchOn st)).\n assert(Checked:nPersistentInternChecked hashes st NAnonymous =Some(h,ns)).\n { exact(n_persistent_checked_from_off hashes st NAnonymous h offAfter Persistent OffChecked). }\n pose proof(n_persistent_checked_spec hashes st rank NAnonymous h ns WF Valid Persistent Checked)as Typed.\n assert(SavedMode:negb(eqb saved(W 0))=nScratchOn st).\n { rewrite <-Saved;exact(proj1(proj1 Stores)). }\n change(heap final=reflagMemory(heap interAfter)saved)in Memory.\n assert(FinalStores:NameStores(nStoreGraph ns)(heap final)).\n { rewrite Memory;pose proof(typed_name_stores_reflag offAfter(heap interAfter)saved AfterStores)as RestoredStores.\n   rewrite SavedMode in RestoredStores;exact RestoredStores. }\n assert(FinalSlices:NameStringSlices(heap final)).\n { rewrite Memory;apply name_string_slices_reflag.\n   eapply other_constructor_name_string_slices with(c:=CAnon);[discriminate|exact Frame|exact OffSlices]. }\n assert(AfterPool:PoolOK(heap interAfter)).\n { eapply anon_constructor_pool_ok;[exact Frame|exact OffPool]. }\n assert(FinalPool:PoolOK(heap final)).\n { rewrite Memory;apply reflag_pool_ok;exact AfterPool. }\n assert(Keep:PoolSlKeep(heap state)(heap final)).\n { rewrite Memory;eapply slkeep_trans;[exact(reflag_pool_keep(heap state)(W 0))|].\n   eapply slkeep_trans;[apply anon_constructor_pool_keep;exact Frame|apply reflag_pool_keep]. }\n exists h,ns,fuel,saved,offAfter,interAfter;constructor.\n - exact Fuel.\n - exact Bracket.\n - exact OffChecked.\n - exact Frame.\n - reflexivity.\n - exact Memory.\n - exact Values.\n - exact Locals.\n - exact Checked.\n - exact Typed.\n - intro Miss.\n   destruct(promotion_anon_miss_successor hashes st rank WF Miss)as[MissChecked[Size Count]].\n   rewrite Checked in MissChecked;injection MissChecked as Handle Store.\n   destruct(promotion_anon_miss_fresh hashes st rank WF Miss)as[Cap[Fresh[Index Encoded]]].\n   split;[exact Store|split;[exact Handle|split]].\n   + rewrite Handle;exact Index.\n   + split;[rewrite Handle;exact Encoded|split].\n     * exact(promotion_anon_miss_size hashes st rank WF Miss).\n     * rewrite Store;exact Size.\n - intro Fits;apply(n_persistent_checked_numbers_fit hashes st NAnonymous h ns Fits);[|exact Checked].\n   intro Miss;exact I.\n - intro Strings;apply(n_persistent_checked_strings_valid hashes st NAnonymous h ns Strings);[|exact Checked].\n   intro Miss;exact I.\n - intros i Live;split.\n   + exact(n_persistent_checked_rank_old hashes st rank NAnonymous h ns i Checked Live).\n   + exact(n_persistent_checked_denote_old hashes st rank NAnonymous h ns\n      (n_promotion_rank hashes st rank WF)Checked i Live).\n - exact FinalStores.\n - exact FinalSlices.\n - exact FinalPool.\n - exact Keep.\n - intros offset length payload Query;exact(slkeep_string_query(heap state)(heap final)offset length payload Pool Keep Query).\n - split;[|symmetry;exact Saved].\n   rewrite Memory;unfold scratchFlag;apply reflag_flag_read.\n   exact(pi_nanon_restore_bound _ _ _ _ _ _ Bracket).\nQed.\n\n"
+    },
+    {
+      "declaration": "PersistentNumberPromotion",
+      "first_line": 42,
+      "last_line": 73,
+      "module": "AguaLArenaPersistentNumberPromotion",
+      "source": {
+        "bytes": 10199,
+        "path": "rocq/AguaLArenaPersistentNumberPromotion.v",
+        "sha256": "ef938202970c8a28341c1cc9996b932582c6d7e81fb93a37f14a74ceb5ff0470"
+      },
+      "span_sha256": "d722b0bd6cb12c512497a27934452e2148d3c4fdaa477414f715408a0562f91a",
+      "text": "Record PersistentNumberPromotion hashes st rank p totalFuel state parent num returned final\n h ns fuel saved offAfter interAfter : Prop := {\n persistent_number_fuel:totalFuel=Datatypes.S fuel;\n persistent_number_bracket:PiNNumBracket p(exec p fuel)\n  (State(heap state)(localsInit[encode parent;num]))saved[encode h]interAfter;\n persistent_number_off_checked:nStoreInternChecked hashes(nReflag st false)(numberQuery parent num)=Some(h,offAfter);\n persistent_number_off_frame:ConstructorFrame CNum(reflagMemory(heap state)(W 0))(heap interAfter);\n persistent_number_restored_store:ns=nReflag offAfter(nScratchOn st);\n persistent_number_final_memory:heap final=reflagMemory(heap interAfter)saved;\n persistent_number_values:returned=[encode h];\n persistent_number_locals:locals final=locals state;\n persistent_number_checked:nPersistentInternChecked hashes st(numberQuery parent num)=Some(h,ns);\n persistent_number_typed_result:\n  NPromotionWFAt hashes ns(nPersistentInternRank st rank(numberQuery parent num)) /\\\n  persistent h=true /\\ nStoreView ns h=Some(numberQuery parent num) /\\\n  nStoreDerived ns h=nStoreDerOfView hashes st(numberQuery parent num) /\\\n  nScr ns=nScr st /\\ nScratchOn ns=nScratchOn st /\\\n  (forall i out,nStoreView st i=Some out -> nStoreView ns i=Some out) /\\\n  (forall i,NLive st i -> nStoreDerived ns i=nStoreDerived st i);\n persistent_number_numbers_fit:NStoreNumbersFit ns;\n persistent_number_strings_valid:NStoreStringsValid st -> NStoreStringsValid ns;\n persistent_number_old_meanings:forall i,NLive st i ->\n  nPersistentInternRank st rank(numberQuery parent num)i=rank i /\\ nDenote ns i=nDenote st i;\n persistent_number_stores:NameStores(nStoreGraph ns)(heap final);\n persistent_number_slices:NameStringSlices(heap final);\n persistent_number_pool:PoolOK(heap final);\n persistent_number_keep:PoolSlKeep(heap state)(heap final);\n persistent_number_queries:forall offset length payload,StringQuery(heap state)offset length payload ->\n  StringQuery(heap final)offset length payload;\n persistent_number_saved_flag:scratchFlag(heap final)=saved /\\ saved=scratchFlag(heap state)\n}.\n\n"
+    },
+    {
+      "declaration": "pi_nnum_persistent_success",
+      "first_line": 74,
+      "last_line": 157,
+      "module": "AguaLArenaPersistentNumberPromotion",
+      "source": {
+        "bytes": 10199,
+        "path": "rocq/AguaLArenaPersistentNumberPromotion.v",
+        "sha256": "ef938202970c8a28341c1cc9996b932582c6d7e81fb93a37f14a74ceb5ff0470"
+      },
+      "span_sha256": "4ee78d19b5395cd33baf31abf28ddd53bc1476aeac68f25551297cbd58aa40e4",
+      "text": "Theorem pi_nnum_persistent_success hashes st rank parent num p totalFuel state returned final :\n NPromotionWFAt hashes st rank -> NStoreNumbersFit st ->\n NLive st parent -> persistent parent=true ->\n NameStores(nStoreGraph st)(heap state) -> NameStringSlices(heap state) -> PoolOK(heap state) ->\n lookup p \"pi_nnum\"=Some AguaCheckerSourceFn1281 ->\n WordBases(constructorSchema CNum)(W 134217728)(W 2281701376) ->\n lookup p \"nnum_find\"=Some exactNumberFind -> lookup p \"nnum_push\"=Some completeNumberPush ->\n lookup p \"intern_nnum\"=Some(exactNumberIntern \"nnum_find\" \"nnum_push\"(W 134217728)(W 2281701376)) ->\n invoke p(exec p totalFuel)\"pi_nnum\"[encode parent;num]state=Ok(returned,final) ->\n exists h ns fuel saved offAfter interAfter,\n  PersistentNumberPromotion hashes st rank p totalFuel state parent num returned final\n   h ns fuel saved offAfter interAfter.\nProof.\n intros WF Fits ParentLive ParentPersistent Stores Slices Pool Lookup Bases Find Push InternLookup Run.\n destruct(pi_nnum_literal_success p totalFuel state(encode parent)num returned final Lookup Run)\n  as[Locals[fuel[saved[values[interAfter[Fuel[Bracket[Values Memory]]]]]]]].\n pose proof(pi_nnum_bracket_words _ _ _ _ _ _ Bracket)as[Saved[Cleared Restored]].\n change(scratchFlag(heap state)=saved)in Saved.\n pose proof(typed_name_stores_reflag st(heap state)(W 0)Stores)as OffStores.\n rewrite X64Words.eqb_refl in OffStores;cbn[negb]in OffStores.\n pose proof(name_string_slices_reflag(heap state)(W 0)Slices)as OffSlices.\n pose proof(reflag_pool_ok(heap state)(W 0)Pool)as OffPool.\n pose proof(pi_nnum_actual_intern _ _ _ _ _ _ Bracket)as Intern.\n cbn[locals localsInit nth]in Intern.\n destruct(promotion_number_actual_off hashes st rank parent num p fuel \"intern_nnum\" \"nnum_find\" \"nnum_push\"\n  (W 134217728)(W 2281701376)(piNNumCleared(State(heap state)(localsInit[encode parent;num]))saved)\n  values interAfter WF Fits OffStores Bases Find Push InternLookup Intern)\n  as[h[offAfter[InternValues[InternLocals[OffChecked[AfterStores Frame]]]]]].\n subst values;cbn[hd]in Values.\n assert(Valid:NViewOK st(numberQuery parent num)).\n { intros c Child;cbn[numberQuery nChildren]in Child;destruct Child as[Same|Empty];\n   [subst c;exact ParentLive|contradiction]. }\n assert(Persistent:NViewPersistent(numberQuery parent num)).\n { intros c Child;cbn[numberQuery nChildren]in Child;destruct Child as[Same|Empty];\n   [subst c;exact ParentPersistent|contradiction]. }\n set(ns:=nReflag offAfter(nScratchOn st)).\n assert(Checked:nPersistentInternChecked hashes st(numberQuery parent num)=Some(h,ns)).\n { exact(n_persistent_checked_from_off hashes st(numberQuery parent num)h offAfter Persistent OffChecked). }\n pose proof(n_persistent_checked_spec hashes st rank(numberQuery parent num)h ns WF Valid Persistent Checked)as Typed.\n assert(SavedMode:negb(eqb saved(W 0))=nScratchOn st).\n { rewrite <-Saved;exact(proj1(proj1 Stores)). }\n change(heap final=reflagMemory(heap interAfter)saved)in Memory.\n assert(FinalStores:NameStores(nStoreGraph ns)(heap final)).\n { rewrite Memory;pose proof(typed_name_stores_reflag offAfter(heap interAfter)saved AfterStores)as RestoredStores.\n   rewrite SavedMode in RestoredStores;exact RestoredStores. }\n assert(FinalSlices:NameStringSlices(heap final)).\n { rewrite Memory;apply name_string_slices_reflag.\n   eapply other_constructor_name_string_slices with(c:=CNum);[discriminate|exact Frame|exact OffSlices]. }\n assert(AfterPool:PoolOK(heap interAfter)).\n { eapply number_constructor_pool_ok;[exact Frame|exact OffPool]. }\n assert(FinalPool:PoolOK(heap final)).\n { rewrite Memory;apply reflag_pool_ok;exact AfterPool. }\n assert(Keep:PoolSlKeep(heap state)(heap final)).\n { rewrite Memory;eapply slkeep_trans;[exact(reflag_pool_keep(heap state)(W 0))|].\n   eapply slkeep_trans;[apply number_constructor_pool_keep;exact Frame|apply reflag_pool_keep]. }\n exists h,ns,fuel,saved,offAfter,interAfter;constructor.\n - exact Fuel.\n - exact Bracket.\n - exact OffChecked.\n - exact Frame.\n - reflexivity.\n - exact Memory.\n - exact Values.\n - exact Locals.\n - exact Checked.\n - exact Typed.\n - apply(n_persistent_checked_numbers_fit hashes st(numberQuery parent num)h ns Fits);[|exact Checked].\n   intro Miss;apply word_number_fits.\n - intro Strings;apply(n_persistent_checked_strings_valid hashes st(numberQuery parent num)h ns Strings);[|exact Checked].\n   intro Miss;exact I.\n - intros i Live;split.\n   + exact(n_persistent_checked_rank_old hashes st rank(numberQuery parent num)h ns i Checked Live).\n   + exact(n_persistent_checked_denote_old hashes st rank(numberQuery parent num)h ns\n      (n_promotion_rank hashes st rank WF)Checked i Live).\n - exact FinalStores.\n - exact FinalSlices.\n - exact FinalPool.\n - exact Keep.\n - intros offset length payload Query;exact(slkeep_string_query(heap state)(heap final)offset length payload Pool Keep Query).\n - split;[|symmetry;exact Saved].\n   rewrite Memory;unfold scratchFlag;apply reflag_flag_read.\n   exact(pi_nnum_restore_bound _ _ _ _ _ _ Bracket).\nQed.\n\n"
+    },
+    {
+      "declaration": "PersistentStringPromotion",
+      "first_line": 39,
+      "last_line": 68,
+      "module": "AguaLArenaPersistentStringPromotion",
+      "source": {
+        "bytes": 10299,
+        "path": "rocq/AguaLArenaPersistentStringPromotion.v",
+        "sha256": "6efc3afc35608e8998dcd9fe69773022cb6870fa799284428eaab307e5a3a995"
+      },
+      "span_sha256": "aad9f49a6b8f237bc86d7e0ff34232f4143b830424e048e4f69b8ff28775c745",
+      "text": "Record PersistentStringPromotion hashes st rank p totalFuel state parent offset length payload\n returned final h ns fuel ready saved offAfter interAfter:Prop:={\n persistent_string_fuel:totalFuel=Datatypes.S fuel;\n persistent_string_copy:PiNStrCopyReady p(exec p fuel)\n  (State(heap state)(localsInit[encode parent;offset;length]))ready;\n persistent_string_preparation:PiNStrPreparation(nStoreGraph st)(heap state)offset length payload ready;\n persistent_string_arguments:locals ready 0=encode parent /\\ locals ready 2=length;\n persistent_string_bracket:PiNStrBracket p(exec p fuel)ready saved[encode h]interAfter;\n persistent_string_off_checked:nStoreInternChecked hashes(nReflag st false)(NString parent payload)=Some(h,offAfter);\n persistent_string_restored_store:ns=nReflag offAfter(nScratchOn st);\n persistent_string_final_memory:heap final=reflagMemory(heap interAfter)saved;\n persistent_string_values:returned=[encode h];\n persistent_string_locals:locals final=locals state;\n persistent_string_checked:nPersistentInternChecked hashes st(NString parent payload)=Some(h,ns);\n persistent_string_typed_result:\n  NPromotionWFAt hashes ns(nPersistentInternRank st rank(NString parent payload)) /\\\n  persistent h=true /\\ nStoreView ns h=Some(NString parent payload) /\\\n  nStoreDerived ns h=nStoreDerOfView hashes st(NString parent payload) /\\\n  nScr ns=nScr st /\\ nScratchOn ns=nScratchOn st /\\\n  (forall i out,nStoreView st i=Some out->nStoreView ns i=Some out) /\\\n  (forall i,NLive st i->nStoreDerived ns i=nStoreDerived st i);\n persistent_string_stores:NameStores(nStoreGraph ns)(heap final);\n persistent_string_slices:NameStringSlices(heap final);\n persistent_string_pool:PoolOK(heap final);\n persistent_string_keep:PoolSlKeep(heap state)(heap final);\n persistent_string_original_query:StringQuery(heap final)offset length payload;\n persistent_string_low_query:StringQuery(heap final)(locals ready 1)length payload;\n persistent_string_saved_flag:scratchFlag(heap final)=saved /\\ saved=scratchFlag(heap state)\n}.\n\n"
+    },
+    {
+      "declaration": "pi_nstr_persistent_success",
+      "first_line": 69,
+      "last_line": 155,
+      "module": "AguaLArenaPersistentStringPromotion",
+      "source": {
+        "bytes": 10299,
+        "path": "rocq/AguaLArenaPersistentStringPromotion.v",
+        "sha256": "6efc3afc35608e8998dcd9fe69773022cb6870fa799284428eaab307e5a3a995"
+      },
+      "span_sha256": "11de775bad8524bb2792e7f94b5ff8b6ee6b6f8c6c1a4a776b98238a582cd778",
+      "text": "Theorem pi_nstr_persistent_success hashes st rank parent payload p totalFuel state offset length returned final:\n NPromotionWFAt hashes st rank->NLive st parent->persistent parent=true->\n NameStores(nStoreGraph st)(heap state)->NameStringSlices(heap state)->\n PoolOK(heap state)->StringQuery(heap state)offset length payload->\n lookup p \"pi_nstr\"=Some AguaCheckerSourceFn1282->\n lookup p \"pool_copy0\"=Some AguaCheckerSourceFn1314->\n lookup p \"pool_alloc0\"=Some AguaCheckerSourceFn1312->\n WordBases(constructorSchema CStr)(W 67108864)(W 2214592512)->\n lookup p \"lit_hash\"=Some exactLitHash->lookup p \"limbs_eq\"=Some exactLimbsEq->\n lookup p \"nstr_match\"=Some(exactNameStringMatch \"limbs_eq\")->\n lookup p \"nstr_find\"=Some(exactStringFind \"nstr_match\")->\n lookup p \"nstr_push\"=Some completeStringPush->\n lookup p \"intern_nstr\"=Some(exactStringIntern \"lit_hash\" \"nstr_find\" \"nstr_push\"(W 67108864)(W 2214592512))->\n invoke p(exec p totalFuel)\"pi_nstr\"[encode parent;offset;length]state=Ok(returned,final)->\n exists h ns fuel ready saved offAfter interAfter,\n  PersistentStringPromotion hashes st rank p totalFuel state parent offset length payload\n   returned final h ns fuel ready saved offAfter interAfter.\nProof.\n intros WF ParentLive ParentPersistent Stores Slices Pool Query Lookup Copy Alloc Bases Hash Eq Match Find Push InternLookup Run.\n destruct(pi_nstr_literal_prepared(nStoreGraph st)p totalFuel state(encode parent)offset length payload returned final\n  Lookup Copy Alloc Pool Query Slices Stores Run)\n as[Locals[fuel[ready[saved[values[interAfter[Fuel[Path[Bracket[Prepared[Parent[Length[Values[Memory[Saved FinalFlag]]]]]]]]]]]]]]].\n pose proof(pi_prepared_stores _ _ _ _ _ _ Prepared)as ReadyStores.\n pose proof(pi_prepared_slices _ _ _ _ _ _ Prepared)as ReadySlices.\n pose proof(pi_prepared_query _ _ _ _ _ _ Prepared)as ReadyQuery.\n pose proof(pi_prepared_pool _ _ _ _ _ _ Prepared)as ReadyPool.\n pose proof(pi_prepared_low _ _ _ _ _ _ Prepared)as Low.\n pose proof(typed_name_stores_reflag st(heap ready)(W 0)ReadyStores)as OffStores.\n rewrite X64Words.eqb_refl in OffStores;cbn[negb]in OffStores.\n pose proof(name_string_slices_reflag(heap ready)(W 0)ReadySlices)as OffSlices.\n pose proof(string_query_reflag(heap ready)(W 0)(locals ready 1)length payload ReadyQuery)as OffQuery.\n pose proof(reflag_pool_ok(heap ready)(W 0)ReadyPool)as OffPool.\n pose proof(pi_nstr_actual_intern _ _ _ _ _ _ Bracket)as Intern.\n rewrite Parent,Length in Intern.\n destruct(string_actual_typed hashes(nReflag st false)parent payload p fuel\n  \"intern_nstr\" \"lit_hash\" \"nstr_find\" \"nstr_match\" \"limbs_eq\" \"nstr_push\"\n  (W 67108864)(W 2214592512)(piNStrCleared ready saved)(locals ready 1)length values interAfter\n  OffStores OffSlices OffQuery ltac:(intro Flag;exact Low)Bases Hash Eq Match Find Push InternLookup Intern)\n as[h[offAfter[InternValues[InternLocals[Pure[OffChecked[AfterStores[AfterSlices Frame]]]]]]]].\n subst values;cbn[hd]in Values.\n assert(Valid:NViewOK st(NString parent payload)).\n { intros c Child;cbn[nChildren]in Child;destruct Child as[Same|Empty];[subst c;exact ParentLive|contradiction]. }\n assert(Persistent:NViewPersistent(NString parent payload)).\n { intros c Child;cbn[nChildren]in Child;destruct Child as[Same|Empty];[subst c;exact ParentPersistent|contradiction]. }\n set(ns:=nReflag offAfter(nScratchOn st)).\n assert(Checked:nPersistentInternChecked hashes st(NString parent payload)=Some(h,ns)).\n { exact(n_persistent_checked_from_off hashes st(NString parent payload)h offAfter Persistent OffChecked). }\n pose proof(n_persistent_checked_spec hashes st rank(NString parent payload)h ns WF Valid Persistent Checked)as Typed.\n assert(SavedMode:negb(eqb saved(W 0))=nScratchOn st).\n { rewrite Saved;exact(proj1(proj1 Stores)). }\n change(heap final=reflagMemory(heap interAfter)saved)in Memory.\n assert(FinalStores:NameStores(nStoreGraph ns)(heap final)).\n { rewrite Memory;pose proof(typed_name_stores_reflag offAfter(heap interAfter)saved AfterStores)as Restored.\n   rewrite SavedMode in Restored;exact Restored. }\n assert(FinalSlices:NameStringSlices(heap final)).\n { rewrite Memory;apply name_string_slices_reflag;exact AfterSlices. }\n assert(AfterPool:PoolOK(heap interAfter)).\n { eapply string_constructor_pool_ok;[exact Frame|exact OffPool]. }\n assert(FinalPool:PoolOK(heap final)).\n { rewrite Memory;apply reflag_pool_ok;exact AfterPool. }\n assert(ReadyKeep:PoolSlKeep(heap ready)(heap final)).\n { rewrite Memory;eapply slkeep_trans;[exact(reflag_pool_keep(heap ready)(W 0))|].\n   eapply slkeep_trans;[apply string_constructor_pool_keep;exact Frame|apply reflag_pool_keep]. }\n assert(Keep:PoolSlKeep(heap state)(heap final)).\n { eapply slkeep_trans;[exact(pi_prepared_keep _ _ _ _ _ _ Prepared)|exact ReadyKeep]. }\n exists h,ns,fuel,ready,saved,offAfter,interAfter;constructor.\n - exact Fuel.\n - exact Path.\n - exact Prepared.\n - split;assumption.\n - exact Bracket.\n - exact OffChecked.\n - reflexivity.\n - exact Memory.\n - exact Values.\n - exact Locals.\n - exact Checked.\n - exact Typed.\n - exact FinalStores.\n - exact FinalSlices.\n - exact FinalPool.\n - exact Keep.\n - exact(slkeep_string_query(heap state)(heap final)offset length payload Pool Keep Query).\n - exact(slkeep_string_query(heap ready)(heap final)(locals ready 1)length payload ReadyPool ReadyKeep ReadyQuery).\n - split;[rewrite FinalFlag,<-Saved;reflexivity|exact Saved].\nQed.\n\n"
+    },
+    {
+      "declaration": "PiNStrPreparation",
+      "first_line": 47,
+      "last_line": 59,
+      "module": "AguaLArenaNameStringPromotionPreparation",
+      "source": {
+        "bytes": 7414,
+        "path": "rocq/AguaLArenaNameStringPromotionPreparation.v",
+        "sha256": "a7debe5c5dd6c16bbbd344cb089bb72ce6bd52c17e6045a00dec6a70964f0f4e"
+      },
+      "span_sha256": "401a65c0a65e0977972809959a5830c101e473bc0f32f358a04acc979eb54fed",
+      "text": "Record PiNStrPreparation graph original offset length payload ready : Prop := {\n pi_prepared_low : U(locals ready 1)<1099511627776;\n pi_prepared_query : StringQuery(heap ready)(locals ready 1)length payload;\n pi_prepared_stores : NameStores graph(heap ready);\n pi_prepared_slices : NameStringSlices(heap ready);\n pi_prepared_pool : PoolOK(heap ready);\n pi_prepared_frame : PoolCopyFrame original(heap ready);\n pi_prepared_keep : PoolSlKeep original(heap ready);\n pi_prepared_flag : scratchFlag(heap ready)=scratchFlag original;\n pi_prepared_kind : (heap ready=original /\\ locals ready 1=offset) \\/\n   ScratchCopy0Result original offset length(heap ready)\n}.\n\n"
+    },
+    {
+      "declaration": "piNStrCleared",
+      "first_line": 35,
+      "last_line": 36,
+      "module": "AguaLArenaNameStringPromotionBracket",
+      "source": {
+        "bytes": 9270,
+        "path": "rocq/AguaLArenaNameStringPromotionBracket.v",
+        "sha256": "3e0651fecbcf6d86bb04452e452651bc8bb9b47a400382a82670fb1288810304"
+      },
+      "span_sha256": "0dff6c9016210f49682fc946585f71ebc0995e199c7e9d7122c9e9431816db50",
+      "text": "Definition piNStrCleared s saved :=\n setHeap(setLoc s 3 saved)(set64(heap s)(tier0 1)(W 1)(W 0)).\n"
+    },
+    {
+      "declaration": "PiNStrBracket",
+      "first_line": 48,
+      "last_line": 57,
+      "module": "AguaLArenaNameStringPromotionBracket",
+      "source": {
+        "bytes": 9270,
+        "path": "rocq/AguaLArenaNameStringPromotionBracket.v",
+        "sha256": "3e0651fecbcf6d86bb04452e452651bc8bb9b47a400382a82670fb1288810304"
+      },
+      "span_sha256": "72834f3bbf0f392782333f2bf37a8d21feef09a7a9f669501d024f367642fc0c",
+      "text": "Record PiNStrBracket p k ready saved values after : Prop := {\n pi_nstr_saved_load : ld64(heap ready)(tier0 1)(W 1)=Ok saved;\n pi_nstr_clear_bound : bound(W 1)(words(heap ready)(tier0 1))=true;\n pi_nstr_actual_intern :\n  invoke p k \"intern_nstr\"[locals ready 0;locals ready 1;locals ready 2]\n   (piNStrCleared ready saved)=Ok(values,after);\n pi_nstr_restore_bound : bound(W 1)(words(heap after)(tier0 1))=true\n}.\nLocal Opaque word byte U W ld64 set64 bound poolTier.\n\n"
+    },
+    {
+      "declaration": "string_actual_typed",
+      "first_line": 105,
+      "last_line": 133,
+      "module": "AguaLTypedNameStringInternActual",
+      "source": {
+        "bytes": 8147,
+        "path": "rocq/AguaLTypedNameStringInternActual.v",
+        "sha256": "606b20fb3bc5569ac686cb88a5b4628d8b4d56aa25a018ed1c3c24c8d28dd841"
+      },
+      "span_sha256": "4c1af733b893c64644394ca8c8e7e95c4387b64e226ce2a6efb5b56f05b3656e",
+      "text": "Theorem string_actual_typed hashes st parent payload p fuel name hashName findName matchName eqName pushName\n pb sb state offset length values final :\n NameStores(nStoreGraph st)(heap state) -> NameStringSlices(heap state) ->\n StringQuery(heap state)offset length payload ->\n (scratchFlag(heap state)=W 0 -> U offset<1099511627776) ->\n WordBases(constructorSchema CStr)pb sb ->\n lookup p hashName=Some exactLitHash -> lookup p eqName=Some exactLimbsEq ->\n lookup p matchName=Some(exactNameStringMatch eqName) ->\n lookup p findName=Some(exactStringFind matchName) -> lookup p pushName=Some completeStringPush ->\n lookup p name=Some(exactStringIntern hashName findName pushName pb sb) ->\n invoke p(exec p fuel)name[encode parent;offset;length]state=Ok(values,final) ->\n exists h ns,values=[encode h] /\\ locals final=locals state /\\\n nStoreIntern hashes st(NString parent payload)=(ns,h) /\\\n nStoreInternChecked hashes st(NString parent payload)=Some(h,ns) /\\\n NameStores(nStoreGraph ns)(heap final) /\\ NameStringSlices(heap final) /\\\n ConstructorFrame CStr(heap state)(heap final).\nProof.\n intros Stores Slices Query Offset Bases Hash Eq Match Find Push Lookup Run.\n destruct(string_invoke_actual(nStoreGraph st)p fuel name hashName findName matchName eqName pushName\n  pb sb state(encode parent)offset length values final(nStoreDerOfView hashes st(NString parent payload))\n  Stores Bases(proj1 Query)Offset Slices Hash Eq Match Find Push Lookup Run)\n  as[Locals[value[Values[Frame[AfterSlices Outcome]]]]].\n rewrite(string_query_bytes(heap state)offset length payload Query)in Outcome.\n destruct(string_outcome_typed hashes st parent payload value(heap state)(heap final)Stores Outcome)\n  as[h[ns[Intern[Checked[Value Post]]]]].\n exists h,ns;split;[rewrite <-Value;exact Values|split;[exact Locals|split;[exact Intern|]]].\n split;[exact Checked|split;[exact Post|split;assumption]].\nQed.\n\n"
+    },
+    {
+      "declaration": "typed_name_stores_reflag",
+      "first_line": 206,
+      "last_line": 209,
+      "module": "AguaLArenaNameReflag",
+      "source": {
+        "bytes": 10069,
+        "path": "rocq/AguaLArenaNameReflag.v",
+        "sha256": "ad51b4c87a78c9b3972d475612da67df63e069a7d95b7ab34dc3bfa79cb9c781"
+      },
+      "span_sha256": "1394725c3073d9742960497f6ca7f955114cea49e86289bb240836f984ccb71f",
+      "text": "Theorem typed_name_stores_reflag st m w : NameStores(nStoreGraph st)m ->\n NameStores(nStoreGraph(nReflag st(negb(eqb w(W 0)))))(reflagMemory m w).\nProof. rewrite n_reflag_graph;apply name_stores_reflag. Qed.\n\n"
+    },
+    {
+      "declaration": "name_string_slices_reflag",
+      "first_line": 160,
+      "last_line": 170,
+      "module": "AguaLArenaNameReflag",
+      "source": {
+        "bytes": 10069,
+        "path": "rocq/AguaLArenaNameReflag.v",
+        "sha256": "ad51b4c87a78c9b3972d475612da67df63e069a7d95b7ab34dc3bfa79cb9c781"
+      },
+      "span_sha256": "cbe0db1ddfe2688542f4002413f932bdad6bc9d0101253fe4cab89221e32523c",
+      "text": "Theorem name_string_slices_reflag m w : NameStringSlices m -> NameStringSlices(reflagMemory m w).\nProof.\n intros Slices t i Tier Inside.\n pose proof(tier_small_cases t Tier)as Cases.\n rewrite(reflag_count(constructorSchema CStr)m w t(constructor_schema_wf CStr)Cases)in Inside.\n rewrite !(reflag_field(constructorSchema CStr)m w t i _ (constructor_schema_wf CStr)).\n apply(proj2(record_slice_congr m(reflagMemory m w)t _ _\n   (reflag_pool_top m w)(reflag_pool_saved_top m w))).\n exact(Slices t i Tier Inside).\nQed.\n\n"
+    },
+    {
+      "declaration": "string_query_reflag",
+      "first_line": 171,
+      "last_line": 176,
+      "module": "AguaLArenaNameReflag",
+      "source": {
+        "bytes": 10069,
+        "path": "rocq/AguaLArenaNameReflag.v",
+        "sha256": "ad51b4c87a78c9b3972d475612da67df63e069a7d95b7ab34dc3bfa79cb9c781"
+      },
+      "span_sha256": "001e98cf4908971adcfee808e96699977ca3ab5a559dd94afb8cc78c6b24adaa",
+      "text": "Theorem string_query_reflag m w offset length payload :\n StringQuery m offset length payload -> StringQuery(reflagMemory m w)offset length payload.\nProof.\n unfold StringQuery;rewrite reflag_pool_slice,reflag_pool_words;intro Query;exact Query.\nQed.\n\n"
+    },
+    {
+      "declaration": "MemoFrame",
+      "first_line": 25,
+      "last_line": 27,
+      "module": "AguaLArenaProtectedMemos",
+      "source": {
+        "bytes": 4917,
+        "path": "rocq/AguaLArenaProtectedMemos.v",
+        "sha256": "4be0f973beb89f7c937432060d652c60b50fa037f87b71180e719f775c7c7558"
+      },
+      "span_sha256": "db01117ec3b71c922c12000af9d6c486d3056c3b726eb8bd4d8ee0486976626b",
+      "text": "Definition MemoFrame s m m' := words m' (tier0 (memoArray s))=words m (tier0 (memoArray s)) /\\\n  readWord m' (tier0 1) (memoControl s)=readWord m (tier0 1) (memoControl s) /\\\n  List.length (words m' (tier0 1))=List.length (words m (tier0 1)).\n"
+    },
+    {
+      "declaration": "namePromotionMemoSchema",
+      "first_line": 16,
+      "last_line": 16,
+      "module": "AguaLArenaNamePromotionMemoCodec",
+      "source": {
+        "bytes": 5590,
+        "path": "rocq/AguaLArenaNamePromotionMemoCodec.v",
+        "sha256": "810a851a808e5e16ec3291f7bbaa297db6b62d8e521632d1ffa85f9f720de9b7"
+      },
+      "span_sha256": "62dc7120ec67935d2f916d22bfdd6044d72e0cfcd424ed2f8796d00aa651ddf2",
+      "text": "Definition namePromotionMemoSchema := MemoSchema 146(W 140).\n"
+    },
+    {
+      "declaration": "NamePromotionMemoValue",
+      "first_line": 23,
+      "last_line": 25,
+      "module": "AguaLArenaNamePromotionMemoCodec",
+      "source": {
+        "bytes": 5590,
+        "path": "rocq/AguaLArenaNamePromotionMemoCodec.v",
+        "sha256": "810a851a808e5e16ec3291f7bbaa297db6b62d8e521632d1ffa85f9f720de9b7"
+      },
+      "span_sha256": "a8f30cf1b7c301229868a1be7702afd25997bdf3d7e3c1561e9c086d33d9c53c",
+      "text": "Definition NamePromotionMemoValue (_:mem)(stored:word)(result:handle NameKind) : Prop :=\n stored=encode result.\n\n"
+    },
+    {
+      "declaration": "NamePromotionMemoPhysical",
+      "first_line": 16,
+      "last_line": 19,
+      "module": "AguaLArenaNamePromotionMemoPhysical",
+      "source": {
+        "bytes": 5689,
+        "path": "rocq/AguaLArenaNamePromotionMemoPhysical.v",
+        "sha256": "86da89803ec0e0666affc172f09bc456eed4d4f678486b78490f6d39f69c82eb"
+      },
+      "span_sha256": "f9b208133bd084b068a45339dd46fac9e789fea7846704eed570d2a7b8cca7af",
+      "text": "Definition NamePromotionMemoPhysical m memo :=\n MemoRelation(handle NameKind)(handle NameKind)namePromotionMemoSchema\n  namePromotionMemoCodec NamePromotionMemoValue m memo.\n\n"
+    },
+    {
+      "declaration": "name_memo_constructor_frame",
+      "first_line": 145,
+      "last_line": 153,
+      "module": "AguaLArenaNamePromotionMemoFrames",
+      "source": {
+        "bytes": 12382,
+        "path": "rocq/AguaLArenaNamePromotionMemoFrames.v",
+        "sha256": "c2972905b6352969de1bb29d6392d17d1424abda726e655e57671c54ccdf8c56"
+      },
+      "span_sha256": "075cbea931c4febd1fba3423de8c93fd834524d4335804011135a918be73bdae",
+      "text": "Theorem name_memo_constructor_frame c m final : ConstructorFrame c m final ->\n MemoFrame namePromotionMemoSchema m final.\nProof.\n intro Frame;split.\n - apply(frame_arrays _ _ _ _ _ Frame);destruct c;discriminate.\n - split.\n   + apply(frame_control _ _ _ _ _ Frame);destruct c;intro Same;apply(f_equal U)in Same;vm_compute in Same;discriminate.\n   + apply(frame_sizes _ _ _ _ _ Frame).\nQed.\n"
+    },
+    {
+      "declaration": "name_memo_reflag_frame",
+      "first_line": 154,
+      "last_line": 161,
+      "module": "AguaLArenaNamePromotionMemoFrames",
+      "source": {
+        "bytes": 12382,
+        "path": "rocq/AguaLArenaNamePromotionMemoFrames.v",
+        "sha256": "c2972905b6352969de1bb29d6392d17d1424abda726e655e57671c54ccdf8c56"
+      },
+      "span_sha256": "7c1da1d27d2549c17c6dce9e23895ff7de2966a1f9a87534ce465f03c21b9230",
+      "text": "Theorem name_memo_reflag_frame m saved : MemoFrame namePromotionMemoSchema m(reflagMemory m saved).\nProof.\n split.\n - unfold reflagMemory;apply words_set64_other;discriminate.\n - split.\n   + unfold reflagMemory;apply read_word_set64_index;intro Same;apply(f_equal U)in Same;vm_compute in Same;discriminate.\n   + unfold reflagMemory;apply size_set64.\nQed.\n"
+    },
+    {
+      "declaration": "name_memo_copy_frame",
+      "first_line": 162,
+      "last_line": 167,
+      "module": "AguaLArenaNamePromotionMemoFrames",
+      "source": {
+        "bytes": 12382,
+        "path": "rocq/AguaLArenaNamePromotionMemoFrames.v",
+        "sha256": "c2972905b6352969de1bb29d6392d17d1424abda726e655e57671c54ccdf8c56"
+      },
+      "span_sha256": "d1936f21170342576a29362d4f6d9d51a5b7ef514ec30f74ca7536a43d8f9ee6",
+      "text": "Theorem name_memo_copy_frame m final : PoolCopyFrame m final -> MemoFrame namePromotionMemoSchema m final.\nProof.\n intro Frame;split;[apply(copy_frame_arrays _ _ Frame);discriminate|split].\n - apply(copy_frame_controls _ _ Frame).\n - apply(copy_frame_sizes _ _ Frame).\nQed.\n"
+    },
+    {
+      "declaration": "name_memo_frame_trans",
+      "first_line": 168,
+      "last_line": 173,
+      "module": "AguaLArenaNamePromotionMemoFrames",
+      "source": {
+        "bytes": 12382,
+        "path": "rocq/AguaLArenaNamePromotionMemoFrames.v",
+        "sha256": "c2972905b6352969de1bb29d6392d17d1424abda726e655e57671c54ccdf8c56"
+      },
+      "span_sha256": "0bd4cc36ac915e3a5cd2e98ba14e28547de7a23463249479c0c03878558117a0",
+      "text": "Theorem name_memo_frame_trans m middle final :\n MemoFrame namePromotionMemoSchema m middle -> MemoFrame namePromotionMemoSchema middle final ->\n MemoFrame namePromotionMemoSchema m final.\nProof.\n intros[A[C S]][B[D T]];split;[rewrite B;exact A|split;[rewrite D;exact C|rewrite T;exact S]].\nQed.\n"
+    },
+    {
+      "declaration": "name_memo_physical_frame",
+      "first_line": 199,
+      "last_line": 205,
+      "module": "AguaLArenaNamePromotionMemoFrames",
+      "source": {
+        "bytes": 12382,
+        "path": "rocq/AguaLArenaNamePromotionMemoFrames.v",
+        "sha256": "c2972905b6352969de1bb29d6392d17d1424abda726e655e57671c54ccdf8c56"
+      },
+      "span_sha256": "ff8719ae390f57d3fa16e4db06e733febb37a1c446bedbfe96ac9d5051873fef",
+      "text": "Theorem name_memo_physical_frame m final memo : MemoFrame namePromotionMemoSchema m final ->\n NamePromotionMemoPhysical m memo -> NamePromotionMemoPhysical final memo.\nProof.\n intros Frame Physical;eapply memo_frame_relation;\n [exact Frame|intros w result Reading;exact Reading|exact Physical].\nQed.\n\n"
+    },
+    {
+      "declaration": "memo_frame_relation",
+      "first_line": 8,
+      "last_line": 35,
+      "module": "AguaLArenaMemoFrameRelation",
+      "source": {
+        "bytes": 2604,
+        "path": "rocq/AguaLArenaMemoFrameRelation.v",
+        "sha256": "bc97617a650279388d36bc8363eefa51f54565fa7c5108b073d2a3e4700dbfb8"
+      },
+      "span_sha256": "009cbc5ca51ea35d85116829c261008eab1ffe4702eb4c422526f5383005d4fc",
+      "text": "Theorem memo_frame_relation K V schema codec VR m final f : MemoFrame schema m final ->\n  (forall w v,VR m w v -> VR final w v) ->\n  MemoRelation K V schema codec VR m f -> MemoRelation K V schema codec VR final f.\nProof.\n  intros Frame Values [Room [Stamp [Region [At [Unique Reach]]]]].\n  destruct (memo_frame_header schema m final Frame) as [StampEq [Base [Count Slots]]].\n  unfold MemoRelation;split;[rewrite (proj2 (proj2 Frame));exact Room|].\n  split;[rewrite StampEq;exact Stamp|split;[apply memo_frame_region with (m:=m);assumption|]].\n  unfold MemoAt;rewrite StampEq,Base,Count;split.\n  - intros j Inside Live Allowed;destruct (memo_frame_entries schema m final Frame j) as [S [K1 [K2 Value]]].\n    rewrite S in Live;rewrite K1 in Allowed;rewrite K1,K2,Value.\n    destruct (At j Inside Live Allowed) as [Valid [v [Found Reading]]];split;[exact Valid|].\n    exists v;split;[exact Found|apply Values;exact Reading].\n  - split.\n    + intros j j' Inside Inside' Live Live' Allowed Same1 Same2.\n      destruct (memo_frame_entries schema m final Frame j) as [S [K1 [K2 Value]]].\n      destruct (memo_frame_entries schema m final Frame j') as [S' [K1' [K2' Value']]].\n      rewrite S in Live;rewrite S' in Live';rewrite K1 in Allowed;rewrite K1,K1' in Same1;rewrite K2,K2' in Same2.\n      exact (Unique j j' Inside Inside' Live Live' Allowed Same1 Same2).\n    + intros x v Found;destruct (Reach x v Found) as [Decode [Allowed [distance [Live [K1 [K2 Path]]]]]].\n      split;[exact Decode|split;[exact Allowed|exists distance]].\n      destruct (memo_frame_entries schema m final Frame (memoRun (memoBase schema m) (memoCount schema m)\n        (fst (encodeKey K codec x)) (snd (encodeKey K codec x)) distance)) as [S [Key1 [Key2 Value]]].\n      rewrite S,Key1,Key2;split;[exact Live|split;[exact K1|split;[exact K2|]]].\n      intros earlier Before;rewrite (proj1 (memo_frame_entries schema m final Frame\n        (memoRun (memoBase schema m) (memoCount schema m) (fst (encodeKey K codec x)) (snd (encodeKey K codec x)) earlier))).\n      exact (Path earlier Before).\nQed.\n"
+    }
+  ],
+  "schema": "name_promotion_interner_memo_f8b1_independent_anchors_v1",
+  "source_only": true
+}
