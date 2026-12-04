@@ -456,9 +456,12 @@ Its 49 author and 18 independent synthetic tests passed, including all six old
 attacks. The separate consumer v3 now passed root and independent source review,
 with 60 author and 12 independent synthetic tests. Its final observer retains
 dependency/compiler/kernel raw evidence together and checks anchored prefix
-membership after callbacks. Implementation of its separate completed-result
-auditor is authorized; that auditor still needs source review. No actual
-certificate, consumer authorization or reuse exists.
+membership after callbacks. Its separate read-only completed-result auditor
+also passed root and independent source review, with 52 author tests and 15
+independent cases. Both complete reconstructions retain one observer for raw
+compiler/kernel evidence and inventories; the report cannot serve as an origin
+or attest the outer process exit. No actual certificate, consumer authorization,
+completed certified-extension audit or reuse exists.
 These finite filesystem observations do not claim an atomic snapshot.
 
 The native follow-on fixture catalogue and pure outcome contracts are reviewed.
