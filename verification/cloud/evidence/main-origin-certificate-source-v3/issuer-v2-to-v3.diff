@@ -1,0 +1,31 @@
+--- frozen-ad1/rocq_main_origin_certificate_v2.py
++++ separate-v3/rocq_main_origin_certificate_v3.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Version 2 one-generation Main reference certificate; never compiles or checks proofs.
++"""Version 3 one-generation Main reference certificate; never compiles or checks proofs.
+ 
+ Requires explicit independently reviewed anchors and a concrete separately
+ reviewed consumer. Old verifiers and their no-chaining contracts stay frozen.
+@@ -26,9 +26,9 @@
+     raise RuntimeError('frozen Main auditor changed')
+ import review_rocq_main_extension as main_audit
+ 
+-SCHEMA = 'rocq_main_origin_certificate_v2'
+-REQUEST_SCHEMA = 'rocq_main_origin_certificate_request_v2'
+-CONSUMER_SOURCE = CLOUD / 'rocq_extend_main_certified_v1.py'
++SCHEMA = 'rocq_main_origin_certificate_v3'
++REQUEST_SCHEMA = 'rocq_main_origin_certificate_request_v3'
++CONSUMER_SOURCE = CLOUD / 'rocq_extend_main_certified_v2.py'
+ FLAGS = {'proof_acceptance': False, 'full_port_complete': False}
+ REF_KEYS = {'result', 'identity', 'request', 'audit', 'acceptance', 'terminal', 'launch',
+             'consumer_source', 'consumer_review'}
+@@ -384,7 +384,7 @@
+     for owned_path, identity in owned.items():
+         exact(exclusive_file_identity(owned_path), identity, 'final certificate/snapshot identity')
+     audit.check_bindings()
+-    return {'schema': 'verified_main_origin_certificate_v2', 'certificate': str(path),
++    return {'schema': 'verified_main_origin_certificate_v3', 'certificate': str(path),
+         'certificate_sha256': expected_sha, 'certificate_identity': certificate_identity,
+         'issuer_sha256': SELF_SHA, 'payload': payload,
+         'metadata_sha256': audit.metadata, 'artifact_sha256': audit.artifacts,
