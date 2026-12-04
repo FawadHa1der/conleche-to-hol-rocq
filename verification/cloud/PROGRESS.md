@@ -693,3 +693,15 @@ source, order and target. No actual dependency/compiler/kernel check has run;
 the queued694 batch remains unchanged. Root authorizes only the separately
 named F2 numeric physical-call source increment next. F3-F9, recursive and
 end-to-end correspondences and final audit remain open; full completionfalse.
+
+### 2026-12-04 HOL100 V2 outer launch review
+
+Conditional launcher96dadd8a and plan082231cc passed independent40 guarded
+checks (26 author,14 additional), peer58a0422f and root
+`hol-remaining100-root-outer-launch-review-v2.json`. The first peer fixture
+aliasing mistake and its corrected test are preserved; candidate code unchanged.
+The exact106-command HOL replay is queued only after actual native and694
+terminal zero collections and complete group absence, with actual8GiB memory
+and4GiB disk admission. No actual remaining100 preflight/run has occurred.
+Scheduling completion is separate from predecessor or new proof acceptance;
+`full_port_complete=false`.
