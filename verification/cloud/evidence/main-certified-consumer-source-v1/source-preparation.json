@@ -1,0 +1,96 @@
+{
+  "active_main_evidence_accessed": false,
+  "actual_certificate_issued": false,
+  "actual_compiler_or_kernel_executed": false,
+  "actual_consumer_authorization_created": false,
+  "actual_future_build_prepared": false,
+  "completed_result_auditor_implemented": false,
+  "distinct_synthetic_cases_passed": 39,
+  "files": {
+    "ROCQ_MAIN_CERTIFIED_COMPLETED_AUDIT_DESIGN_V1.md": {
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/ROCQ_MAIN_CERTIFIED_COMPLETED_AUDIT_DESIGN_V1.md",
+      "sha256": "73402256f232b1ba69232afc0dcf303c2a250e97801de3109785ed4463c3b055",
+      "snapshot": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/main-certified-consumer-source-v1/ROCQ_MAIN_CERTIFIED_COMPLETED_AUDIT_DESIGN_V1.md"
+    },
+    "ROCQ_MAIN_CERTIFIED_EXTENSION_V1.md": {
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/ROCQ_MAIN_CERTIFIED_EXTENSION_V1.md",
+      "sha256": "c520b74b0bd3c2ab21a1851b9a5798d082eeb685e2aa7dfa14e9068d0cdf879b",
+      "snapshot": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/main-certified-consumer-source-v1/ROCQ_MAIN_CERTIFIED_EXTENSION_V1.md"
+    },
+    "rocq_extend_main_certified_v1.py": {
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/rocq_extend_main_certified_v1.py",
+      "sha256": "7171a8be0c6d8cf91900eda9e0f98af9e915b10d548d5fe25daae126366d989e",
+      "snapshot": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/main-certified-consumer-source-v1/rocq_extend_main_certified_v1.py"
+    },
+    "test_rocq_extend_main_certified_v1.py": {
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/test_rocq_extend_main_certified_v1.py",
+      "sha256": "6fe9a168dfe37b28f67402fb1c1b9e7ad84ddbf0f187301c7cb5097155d51566",
+      "snapshot": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/main-certified-consumer-source-v1/test_rocq_extend_main_certified_v1.py"
+    },
+    "test_rocq_extend_main_certified_v1_extra.py": {
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/test_rocq_extend_main_certified_v1_extra.py",
+      "sha256": "3c4c058bcecf75cd6b77f47e269c79ca68c792a2dcf7bf4d89bd6bf8d927fe5a",
+      "snapshot": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/main-certified-consumer-source-v1/test_rocq_extend_main_certified_v1_extra.py"
+    }
+  },
+  "first_full_invocation_was_clean": false,
+  "full_port_complete": false,
+  "preserved_pins_rechecked": true,
+  "proof_acceptance": false,
+  "real_process_proof_and_lock_paths_blocked_in_tests": true,
+  "schema": "rocq_main_certified_consumer_source_preparation_v1",
+  "shared_proof_lock_acquired": false,
+  "source_freeze": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/main-certified-consumer-source-v1/source-freeze.json",
+    "sha256": "a49863e0f38355eee7ed536f7c003aa8fb80dae59f9c99df6681d26e3eb107fe"
+  },
+  "status": "source_frozen_39_distinct_synthetic_cases_passed_across_recorded_runs_independent_review_pending",
+  "temporary_fixture_only": true,
+  "test_logs": {
+    "extra-tests.log": {
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/main-certified-consumer-source-v1/extra-tests.log",
+      "sha256": "7338e19d449896e1f5efb3c18b576e146dd1392db6e70f63a333f4a3d1055b32"
+    },
+    "main-tests-initial.log": {
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/main-certified-consumer-source-v1/main-tests-initial.log",
+      "sha256": "02ab9c69673c73e1c978db2747d5f82bfd5fb7ef495ee137252f9a90d13c538a"
+    },
+    "stable-case-rerun.log": {
+      "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/main-certified-consumer-source-v1/stable-case-rerun.log",
+      "sha256": "f9cf0386669f5ad9a57d5d0da46b0c01eca14af2508357fbd6b8414d16a95390"
+    }
+  },
+  "test_runs": [
+    {
+      "diagnosis": "The author applied the source freeze read-only modes while this temporary fixture was inside issuer v2 issue/verify_certificate. The unchanged consumer bytes acquired a new ctime; frozen Audit.check_bindings correctly refused before the consumer run and intended old-source mutation. The full failed log is preserved.",
+      "error_case": "test_late_old_source_mutation_rejected",
+      "errors": 1,
+      "exit_code": 1,
+      "log": "main-tests-initial.log",
+      "passed_cases": 30,
+      "seconds": 682.074,
+      "test_count": 31,
+      "tool_session": 59338
+    },
+    {
+      "case": "test_late_old_source_mutation_rejected",
+      "errors": 0,
+      "exit_code": 0,
+      "log": "stable-case-rerun.log",
+      "passed_cases": 1,
+      "scope": "Rerun of the sole freeze-affected case with stable frozen file identities; no source edit.",
+      "seconds": 20.232,
+      "test_count": 1,
+      "tool_session": 22830
+    },
+    {
+      "errors": 0,
+      "exit_code": 0,
+      "log": "extra-tests.log",
+      "passed_cases": 8,
+      "seconds": 128.424,
+      "test_count": 8,
+      "tool_session": 86818
+    }
+  ]
+}
