@@ -1,0 +1,11 @@
+        let q? : Option (WRes mode ds B S vis) ← do
+          if let some q ← peekDone sh k then pure (some q)
+          else if ← tryTake sh k then
+            let tf0 ← IO.monoNanosNow
+            let (q, next, st) ← installTimed sh (sh.live.cur.size - 1) k (← sh.selfStats.get)
+            sh.selfStats.set st
+            if let some d := next then deferRecord sh.sched d
+            let tf1 ← IO.monoNanosNow
+            cst.modify fun a => (a.modify 2 (· + 1)).modify 3 (· + (tf1 - tf0))
+            pure (some q)
+          else waitDone sh cst k

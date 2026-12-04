@@ -1,0 +1,16 @@
+partial def nextReady (sc : Sched) (n : Nat) (lo hi : Nat) :
+    IO (Option Nat × Nat × Nat) := do
+  if ← sc.stop.get then return (none, lo, hi)
+  if let some d ← popDeferred sc then return (some d, lo, hi)
+  let (k, lo, hi) ← if lo < hi then pure (lo, lo + 1, hi) else
+    let lo' ← sc.cursor.modifyGet fun c => (c, min n (c + cursorBlockSize))
+    pure (lo', lo' + 1, min n (lo' + cursorBlockSize))
+  if k < n then
+    if ← decCount sc k then return (some k, lo, hi)
+    else nextReady sc n lo hi
+  else
+    sc.lock.lock
+    if !(← sc.stop.get) && (← sc.deferredN.get) == 0 then
+      sc.cv.wait sc.lock
+    sc.lock.unlock
+    nextReady sc n lo hi

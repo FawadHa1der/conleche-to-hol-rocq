@@ -1,0 +1,19 @@
+structure Shared (mode : CheckMode) (ds : Array Declaration) (B : BaseIdx) (S : Slots)
+    (vis : Array Nat) where
+  /-- record `k`'s published constants (`S` reads them): the one
+  promise per record, so that a lookup (pure code) can wait on it -/
+  slotP : Array (IO.Promise (Array ConstantInfo × List ProjTable))
+  /-- record `k`'s state, with its install result once done -/
+  state : Array (IO.Ref (RState (WRes mode ds B S vis)))
+  sched : Sched
+  noMark : Bool
+  /-- `k + 1` while the commit thread sleeps waiting for record `k`,
+  else `0` -/
+  commitWait : IO.Ref Nat
+  commitLock : Std.BaseMutex
+  commitCv : Std.Condvar
+  /-- the commit thread's own installs, timed (performance-only) -/
+  selfStats : IO.Ref WStats
+  /-- on the heartbeat lane, the record each worker is on (worker `w`
+  at `w`, the commit thread last); empty otherwise -/
+  live : Live

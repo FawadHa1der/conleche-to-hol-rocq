@@ -1,0 +1,6 @@
+def deferRecord (sc : Sched) (k : Nat) : IO Unit := do
+  sc.lock.lock
+  sc.deferred.modify (·.insert k)
+  sc.deferredN.modify (· + 1)
+  sc.lock.unlock
+  sc.cv.notifyOne

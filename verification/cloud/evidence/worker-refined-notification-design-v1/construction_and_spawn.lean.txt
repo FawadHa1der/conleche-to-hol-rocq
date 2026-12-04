@@ -1,0 +1,15 @@
+  let sched : ParInstall.Sched :=
+    { counts, dependents, cursor := ← IO.mkRef 0,
+      deferred := ← IO.mkRef ∅, deferredN := ← IO.mkRef 0,
+      stop := ← IO.mkRef false, lock := ← Std.BaseMutex.new, cv := ← Std.Condvar.new }
+  let selfStats ← IO.mkRef ({} : WStats)
+  let sh : ParInstall.Shared mode ds B S vis :=
+    { slotP, state, sched, noMark, commitWait := ← IO.mkRef 0,
+      commitLock := ← Std.BaseMutex.new, commitCv := ← Std.Condvar.new,
+      selfStats, live := ← Live.new (if stride > 0 then jobs + 1 else 0) }
+  let tD ← IO.monoMsNow
+  let tStart ← IO.monoNanosNow
+  let mut tasks := #[]
+  for w in [0:jobs] do
+    tasks := tasks.push
+      (← IO.asTask (prio := .dedicated) (ParInstall.workerLoop sh w {} none 0 0))

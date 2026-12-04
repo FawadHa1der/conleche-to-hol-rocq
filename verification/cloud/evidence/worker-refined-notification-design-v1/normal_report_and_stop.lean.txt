@@ -1,0 +1,27 @@
+  let tE ← IO.monoMsNow
+  -- the timing report, collected when the summary is printed, from the
+  -- workers that have finished by then.  It waits for none: after a
+  -- rejection the summary is printed before the verdict, right after the
+  -- commit, while a worker may still be inside an install past the
+  -- rejected record (one the serial run never starts, and as long as the
+  -- input makes it); a worker still running is left out of the report and
+  -- counted in its title, and the exit waits for it (`drain`).  (After an
+  -- accept the summary follows the check phase, and every worker has long
+  -- returned.)
+  rep.set do
+    let mut stats := #[]
+    let mut running := 0
+    for t in tasks do
+      if ← IO.hasFinished t then
+        if let .ok st ← IO.wait t then stats := stats.push st
+      else running := running + 1
+    stats := stats.push (← selfStats.get)
+    let name := if running == 0 then "install pool"
+      else s!"install pool ({running} still running, not counted)"
+    let r : PoolRep := { name, workers := jobs,
+                         helper := some "the commit thread", tStart, tEnd, stats }
+    return some r
+  -- (after a rejection the records past it may never be installed, and
+  -- a worker may be waiting on one of their slots)
+  ParInstall.stopWorkers sh (res matches .error _)
+  -- the workers are not joined here: once stopped they only exit, and

@@ -1,0 +1,19 @@
+def release (sc : Sched) (k : Nat) : IO (Option Nat) := do
+  match sc.dependents[k]? with
+  | none => return none
+  | some deps =>
+    let mut newly : Array Nat := #[]
+    for d in deps do
+      if ← decCount sc d then newly := newly.push d
+    match newly[0]? with
+    | none => return none
+    | some first =>
+      if newly.size > 1 then
+        let rest := newly.extract 1 newly.size
+        sc.lock.lock
+        sc.deferred.modify fun t => rest.foldl (fun t d => t.insert d) t
+        sc.deferredN.modify (· + rest.size)
+        sc.lock.unlock
+        for _ in rest do
+          sc.cv.notifyOne
+      return some first

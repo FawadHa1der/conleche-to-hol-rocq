@@ -1,0 +1,7 @@
+        (FEnv.markLinear_eq _ ▸ .nil _)
+        (FEnv.markLinear_eq _ ▸ Cached.IdxBelow.mkFEnv_empty)
+        (FEnv.markLinear_eq _ ▸ Cached.ViewAgrees.empty B S)
+    catch ex =>
+      ParInstall.stopWorkers sh true
+      throw ex
+  let tEnd ← IO.monoNanosNow

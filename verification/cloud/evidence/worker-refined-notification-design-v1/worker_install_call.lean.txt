@@ -1,0 +1,13 @@
+partial def workerLoop (sh : Shared mode ds B S vis) (w : Nat) (st : WStats)
+    (cont : Option Nat) (lo hi : Nat) : IO WStats := do
+  let (k?, lo, hi) ← match cont with
+    | some k => pure (some k, lo, hi)
+    | none => nextReady sh.sched ds.size lo hi
+  match k? with
+  | none => return st
+  | some k =>
+    if ← tryTake sh k then
+      let (_, next, st) ← installTimed sh w k st
+      workerLoop sh w st next lo hi
+    else
+      workerLoop sh w st none lo hi

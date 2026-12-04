@@ -1,0 +1,42 @@
+def installAndPublish (sh : Shared mode ds B S vis) (k : Nat) :
+    IO (WRes mode ds B S vis × Option Nat) := do
+  let r := workerRes mode ds B S vis k
+  let cs := slotOfRes r
+  if !sh.noMark then
+    -- The result is marked persistent although other threads may read it
+    -- concurrently later (the slot's readers, the commit thread).  That is
+    -- safe only while an install result reaches no object that is
+    -- ALREADY multi-threaded and that another thread is still counting:
+    -- the mark would turn such an object persistent (`lean_mark_persistent`
+    -- does not skip a multi-threaded object) while other threads still
+    -- decrement its count — a data race.  Today a result reaches only
+    -- objects that are persistent already (the records, earlier results)
+    -- or fresh ones of its own.  If a slot, a slot thunk, a promise or an
+    -- `FEnv` (whose base layer holds the slots) ever ends up inside a
+    -- `ConstantInfo` or a `ValueGroup`, this mark must go.
+    let _ ← unsafe Runtime.markPersistent r
+    let _ ← unsafe Runtime.markPersistent cs
+  match sh.slotP[k]? with
+  | some p => p.resolve cs
+  | none => pure ()
+  -- the commit's checks, here: the slot is resolved, its thunk reads it
+  let good := goodB ds B S vis k r
+  let q : WRes mode ds B S vis := ⟨(k, r, good), rfl, goodB_spec⟩
+  match sh.state[k]? with
+  | some st => st.set (.done q)
+  | none => pure ()
+  -- The handshake with `waitDone`: each side STORES (here the state,
+  -- there `commitWait`) and then LOADS the other's.  `IO.Ref`'s get and
+  -- set are sequentially consistent atomic exchanges (the runtime's
+  -- `lean_st_ref_get`/`_set` on a shared ref), so the two stores are
+  -- ordered and at least one side sees the other's: either the commit
+  -- thread sees `.done` and does not sleep, or this thread sees
+  -- `commitWait = k + 1` and signals.  The empty lock/unlock orders the
+  -- signal after the commit thread's own check under the lock, so the
+  -- signal cannot fall between that check and its `wait`.
+  if (← sh.commitWait.get) == k + 1 then
+    sh.commitLock.lock
+    sh.commitLock.unlock
+    sh.commitCv.notifyOne
+  let next ← release sh.sched k
+  pure (q, next)

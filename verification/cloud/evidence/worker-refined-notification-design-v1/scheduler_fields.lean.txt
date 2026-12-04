@@ -1,0 +1,9 @@
+structure Sched where
+  counts : Array (IO.Ref Nat)
+  dependents : Array (Array Nat)
+  cursor : IO.Ref Nat
+  deferred : IO.Ref (Std.TreeSet Nat compare)
+  deferredN : IO.Ref Nat
+  stop : IO.Ref Bool
+  lock : Std.BaseMutex
+  cv : Std.Condvar

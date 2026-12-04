@@ -1,0 +1,8 @@
+def stopWorkers (sh : Shared mode ds B S vis) (resolveAll : Bool) : IO Unit := do
+  sh.sched.stop.set true
+  sh.sched.lock.lock
+  sh.sched.lock.unlock
+  sh.sched.cv.notifyAll
+  if resolveAll then
+    for p in sh.slotP do
+      p.resolve (#[], [])

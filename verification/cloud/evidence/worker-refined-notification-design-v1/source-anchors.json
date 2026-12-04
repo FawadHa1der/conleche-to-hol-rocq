@@ -1,0 +1,2806 @@
+[
+  {
+    "bytes": 22416,
+    "declaration_anchors": [
+      {
+        "line": 44,
+        "text": "Definition Packet:=SourceParallelInstallBody.Packet."
+      },
+      {
+        "line": 45,
+        "text": "Inductive IdlePC:=LockBegin|LockPending|LockedStopBegin|LockedStopPending"
+      },
+      {
+        "line": 47,
+        "text": "Inductive PC:=Legacy(pc:W.WorkerPC)|Idle(timing:SourceStats.WStats)(low high:nat)(pc:IdlePC)."
+      },
+      {
+        "line": 48,
+        "text": "Record Task:=task{origin:SourceParallelInstallTaskOrigins.Origin;taskPC:PC}."
+      },
+      {
+        "line": 49,
+        "text": "Record State:=state{"
+      },
+      {
+        "line": 55,
+        "text": "Definition legacy_pc pc:=match pc with Legacy old=>old|Idle timing low high _=>W.WaitBoundary timing low high end."
+      },
+      {
+        "line": 56,
+        "text": "Definition legacy_task t:=W.task(origin t)(legacy_pc(taskPC t))."
+      },
+      {
+        "line": 57,
+        "text": "Definition legacy_view s:=W.state(common s)(fun actor=>option_map legacy_task(tasks s actor))"
+      },
+      {
+        "line": 59,
+        "text": "Definition embedded_task t:=task(W.origin t)(Legacy(W.workerPC t))."
+      },
+      {
+        "line": 60,
+        "text": "Definition embed s:=state(W.common s)(fun actor=>option_map embedded_task(W.workers s actor))"
+      },
+      {
+        "line": 62,
+        "text": "Definition put table actor value:=fun observer=>if observer=?actor then Some value else table observer."
+      },
+      {
+        "line": 63,
+        "text": "Definition updated s actor value runtime:=state runtime(put(tasks s)actor value)(origins s)(drainRef s)(mainPC s)."
+      },
+      {
+        "line": 64,
+        "text": "Definition common_changed s runtime:=state runtime(tasks s)(origins s)(drainRef s)(mainPC s)."
+      },
+      {
+        "line": 65,
+        "text": "Definition queue_common s queue:=W.queued(legacy_view s)queue."
+      },
+      {
+        "line": 66,
+        "text": "Definition mutex_common s mutex:=W.common(E.with_mutex(legacy_view s)mutex)."
+      },
+      {
+        "line": 67,
+        "text": "Definition ref s:=S.reference(legacy_view s)."
+      },
+      {
+        "line": 68,
+        "text": "Definition queue s:=W.scheduler(legacy_view s)."
+      },
+      {
+        "line": 69,
+        "text": "Definition mutex s:=B.mutex(legacy_view s)."
+      },
+      {
+        "line": 70,
+        "text": "Definition StopPending pc:=match pc with"
+      },
+      {
+        "line": 72,
+        "text": "Definition CountPending pc:=match pc with"
+      },
+      {
+        "line": 74,
+        "text": "Lemma view_common s:W.common(legacy_view s)=common s."
+      },
+      {
+        "line": 76,
+        "text": "Lemma view_task s actor t:tasks s actor=Some t->W.workers(legacy_view s)actor=Some(legacy_task t)."
+      },
+      {
+        "line": 78,
+        "text": "Lemma embedded_common s:common(embed s)=W.common s."
+      },
+      {
+        "line": 80,
+        "text": "Lemma embedded_task_at s actor t:W.workers s actor=Some t->tasks(embed s)actor=Some(embedded_task t)."
+      },
+      {
+        "line": 83,
+        "text": "Lemma embedded_view_at s actor:W.workers(legacy_view(embed s))actor=W.workers s actor."
+      },
+      {
+        "line": 85,
+        "text": "Lemma updated_same s actor t runtime:tasks(updated s actor t runtime)actor=Some t."
+      },
+      {
+        "line": 87,
+        "text": "Lemma updated_other s actor t runtime observer:observer<>actor->"
+      },
+      {
+        "line": 90,
+        "text": "Lemma updated_resources s actor t runtime:"
+      },
+      {
+        "line": 99,
+        "text": "Inductive Step:State->nat->State->Prop:="
+      },
+      {
+        "line": 178,
+        "text": "Inductive Runs:State->list nat->State->Prop:="
+      },
+      {
+        "line": 184,
+        "text": "Theorem step_resources before actor after:Step before actor after->"
+      },
+      {
+        "line": 187,
+        "text": "Theorem step_other before actor after:Step before actor after->forall observer,observer<>actor->"
+      },
+      {
+        "line": 190,
+        "text": "Theorem tick_authorized s actor t raw event:"
+      },
+      {
+        "line": 196,
+        "text": "Theorem invoked_get_fit s actor raw:H.invoke bool unit actor H.Get(ref s)=Some raw->"
+      },
+      {
+        "line": 199,
+        "text": "Theorem unlock_rejoins s actor birth timing low high released:"
+      },
+      {
+        "line": 208,
+        "text": "Lemma locked_stop_frame s observer actor t raw:"
+      },
+      {
+        "line": 212,
+        "text": "Lemma locked_tick_frame s observer raw:"
+      },
+      {
+        "line": 216,
+        "text": "Theorem acquisition_locked s actor birth timing low high previous acquired:"
+      },
+      {
+        "line": 226,
+        "text": "Theorem selected_entry_invariant s actor birth timing low high:"
+      },
+      {
+        "line": 247,
+        "text": "Theorem held_entry_extended s actor birth timing low high:"
+      },
+      {
+        "line": 253,
+        "text": "Theorem stop_tick_caller s actor raw event:P.tick actor(ref s)=Some(raw,event)->"
+      },
+      {
+        "line": 256,
+        "text": "Theorem invoke_caller s actor raw:H.invoke bool unit actor H.Get(ref s)=Some raw->"
+      },
+      {
+        "line": 259,
+        "text": "Theorem idle_caller s actor operation answer next:"
+      },
+      {
+        "line": 267,
+        "text": "Theorem read_local_caller s actor pc after:L.Step Packet actor(L.mkState Packet(queue s)pc)after->"
+      },
+      {
+        "line": 277,
+        "text": "Theorem count_tick_caller s actor raw event next:"
+      },
+      {
+        "line": 287,
+        "text": "Theorem read_resume_caller s actor value:"
+      },
+      {
+        "line": 297,
+        "text": "Theorem extended_or_local before actor after:Step before actor after->"
+      },
+      {
+        "line": 335,
+        "text": "Theorem extended_history before actors after:Runs before actors after->exists visits,"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelWorkerRefinedFoundation.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelWorkerRefinedFoundation.v",
+    "sha256": "d757ca16717ccbc3231bbf42156f20ed39eee84f15049c4187141201e8993828"
+  },
+  {
+    "bytes": 8664,
+    "declaration_anchors": [
+      {
+        "line": 35,
+        "text": "Definition Packet:=R.Packet."
+      },
+      {
+        "line": 37,
+        "text": "Definition Core hash base gate ds jobs(s:R.State):="
+      },
+      {
+        "line": 42,
+        "text": "Theorem core_shared hash base gate ds jobs s:"
+      },
+      {
+        "line": 46,
+        "text": "Theorem core_mutex_valid hash base gate ds jobs s:"
+      },
+      {
+        "line": 53,
+        "text": "Lemma core_of_queue hash base gate ds jobs s q:"
+      },
+      {
+        "line": 62,
+        "text": "Lemma queue_frame hash base gate ds jobs before after:"
+      },
+      {
+        "line": 70,
+        "text": "Theorem physical hash base gate ds jobs before after:"
+      },
+      {
+        "line": 85,
+        "text": "Theorem idle hash base gate ds jobs before after operation actor answer mutex:"
+      },
+      {
+        "line": 100,
+        "text": "Theorem entry hash base gate ds jobs before after actor answer:"
+      },
+      {
+        "line": 111,
+        "text": "Theorem preserved_step hash base gate ds jobs before actor after:"
+      },
+      {
+        "line": 156,
+        "text": "Theorem preserved hash base gate ds jobs before actors after:"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRefinedQueueCore.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRefinedQueueCore.v",
+    "sha256": "1566b041e2c31cd6a2dcdc875e60f3f13989ed7a59314870d0493ee39bb9bf5c"
+  },
+  {
+    "bytes": 34864,
+    "declaration_anchors": [
+      {
+        "line": 54,
+        "text": "Definition Packet:=R.Packet."
+      },
+      {
+        "line": 55,
+        "text": "Definition Returned(s:R.State)actor:=exists answer,"
+      },
+      {
+        "line": 57,
+        "text": "Definition Free(s:R.State)actor:=M.threads(R.mutex s)actor=M.Idle \\/ M.threads(R.mutex s)actor=M.Released."
+      },
+      {
+        "line": 58,
+        "text": "Definition Inactive(s:R.State):=K.active(N.control(X.raw Packet(R.queue s)))=None /\\"
+      },
+      {
+        "line": 60,
+        "text": "Definition Protected(s:R.State)actor:=M.threads(R.mutex s)actor=M.Held /\\ Inactive s."
+      },
+      {
+        "line": 61,
+        "text": "Definition FalseStop(s:R.State)actor:=T.threads(R.ref s)actor=T.Returned(inl false)."
+      },
+      {
+        "line": 62,
+        "text": "Definition HeldRead(s:R.State)actor phase:="
+      },
+      {
+        "line": 66,
+        "text": "Definition IdleFit(s:R.State)actor pc:=match pc with"
+      },
+      {
+        "line": 73,
+        "text": "Definition PCFit(s:R.State)actor pc:=match pc with"
+      },
+      {
+        "line": 77,
+        "text": "Definition TaskFit(s:R.State)actor:=match R.tasks s actor with"
+      },
+      {
+        "line": 79,
+        "text": "Definition Core hash base gate ds jobs(s:R.State):="
+      },
+      {
+        "line": 82,
+        "text": "Definition Invariant hash base gate ds jobs(s:R.State):="
+      },
+      {
+        "line": 85,
+        "text": "Lemma task_at s actor task:R.tasks s actor=Some task->TaskFit s actor->PCFit s actor(R.taskPC task)."
+      },
+      {
+        "line": 87,
+        "text": "Lemma updated_fit s actor task runtime:"
+      },
+      {
+        "line": 90,
+        "text": "Lemma local_cases s actor:TaskFit s actor->Returned s actor \\/"
+      },
+      {
+        "line": 99,
+        "text": "Lemma mutex_valid hash base gate ds jobs s:Invariant hash base gate ds jobs s->M.Valid(R.mutex s)."
+      },
+      {
+        "line": 104,
+        "text": "Theorem held_owner hash base gate ds jobs s actor:"
+      },
+      {
+        "line": 107,
+        "text": "Theorem held_unique hash base gate ds jobs s first second:"
+      },
+      {
+        "line": 113,
+        "text": "Lemma held_invariant hash base gate ds jobs s actor phase:"
+      },
+      {
+        "line": 127,
+        "text": "Theorem selected_read hash base gate ds jobs s actor birth timing low high phase:"
+      },
+      {
+        "line": 137,
+        "text": "Lemma active_when_returned_owner hash base gate ds jobs s actor:"
+      },
+      {
+        "line": 147,
+        "text": "Theorem locked_ambient hash base gate ds jobs s actor birth timing low high pc:"
+      },
+      {
+        "line": 162,
+        "text": "Definition BasicFrame(before after:R.State)actor:="
+      },
+      {
+        "line": 167,
+        "text": "Definition ActorFrame(before after:R.State)actor:=BasicFrame before after actor /\\"
+      },
+      {
+        "line": 171,
+        "text": "Lemma returned_frame before after actor:BasicFrame before after actor->Returned before actor->Returned after actor."
+      },
+      {
+        "line": 173,
+        "text": "Lemma free_frame before after actor:BasicFrame before after actor->Free before actor->Free after actor."
+      },
+      {
+        "line": 175,
+        "text": "Lemma protected_frame before after actor:BasicFrame before after actor->Protected before actor->Protected after actor."
+      },
+      {
+        "line": 180,
+        "text": "Lemma protocol_frame before after actor:BasicFrame before after actor->"
+      },
+      {
+        "line": 189,
+        "text": "Lemma held_frame before after actor phase:ActorFrame before after actor->HeldRead before actor phase->HeldRead after actor phase."
+      },
+      {
+        "line": 200,
+        "text": "Lemma pcfit_transport before after actor pc:BasicFrame before after actor->"
+      },
+      {
+        "line": 213,
+        "text": "Lemma task_transport before after actor:R.tasks after actor=R.tasks before actor->BasicFrame before after actor->"
+      },
+      {
+        "line": 220,
+        "text": "Lemma task_frame before after actor:R.tasks after actor=R.tasks before actor->ActorFrame before after actor->"
+      },
+      {
+        "line": 227,
+        "text": "Lemma raw_same_frame before after actor:"
+      },
+      {
+        "line": 240,
+        "text": "Lemma queue_frame before after actor:R.queue after=R.queue before->"
+      },
+      {
+        "line": 243,
+        "text": "Lemma common_frame before after actor:R.common after=R.common before->ActorFrame before after actor."
+      },
+      {
+        "line": 248,
+        "text": "Lemma mutex_frame before after actor mutex:"
+      },
+      {
+        "line": 258,
+        "text": "Lemma entry_frame before after selected observer:"
+      },
+      {
+        "line": 268,
+        "text": "Lemma resume_frame before after selected observer value:"
+      },
+      {
+        "line": 278,
+        "text": "Lemma nonpending_fields selected before after:"
+      },
+      {
+        "line": 294,
+        "text": "Lemma local_read_frame before after selected observer pc out:"
+      },
+      {
+        "line": 311,
+        "text": "Lemma selected_held_after hash base gate ds jobs before after selected phase:"
+      },
+      {
+        "line": 325,
+        "text": "Lemma count_basic_frame s actor raw event next:"
+      },
+      {
+        "line": 334,
+        "text": "Lemma count_held_after hash base gate ds jobs s reader phase ticker raw event next:"
+      },
+      {
+        "line": 348,
+        "text": "Lemma updated_preserved hash base gate ds jobs s actor task runtime:"
+      },
+      {
+        "line": 360,
+        "text": "Lemma acquired_protected hash base gate ds jobs before after actor acquired:"
+      },
+      {
+        "line": 371,
+        "text": "Lemma count_preserved hash base gate ds jobs s ticker raw event next:"
+      },
+      {
+        "line": 382,
+        "text": "Theorem preserved_step hash base gate ds jobs before actor after:"
+      },
+      {
+        "line": 478,
+        "text": "Theorem preserved hash base gate ds jobs before actors after:"
+      },
+      {
+        "line": 482,
+        "text": "Theorem embedded_initialized"
+      },
+      {
+        "line": 510,
+        "text": "Theorem initialized_history"
+      },
+      {
+        "line": 520,
+        "text": "Theorem done_read_facts hash base gate ds jobs s actor birth timing low high value:"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRefinedQueueCountInvariant.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRefinedQueueCountInvariant.v",
+    "sha256": "59a766fd3b33dee77505956bfc3e0bb73bd940f7efc092e7c9c8e16235468544"
+  },
+  {
+    "bytes": 17310,
+    "declaration_anchors": [
+      {
+        "line": 24,
+        "text": "Definition Fits raw actor:=A.Fits bool unit(A.Get bool unit)(P.threads raw actor)."
+      },
+      {
+        "line": 25,
+        "text": "Definition pending pc:=match pc with"
+      },
+      {
+        "line": 27,
+        "text": "Definition busy(table:nat->option R.Task)actor:=match table actor with"
+      },
+      {
+        "line": 29,
+        "text": "Definition Required(need:bool)raw actor:=if need then Fits raw actor else G.Available bool unit actor raw."
+      },
+      {
+        "line": 30,
+        "text": "Definition Invariant s:=forall actor,Required(busy(R.tasks s)actor)(R.ref s)actor."
+      },
+      {
+        "line": 31,
+        "text": "Lemma pending_true pc:R.StopPending pc->pending pc=true."
+      },
+      {
+        "line": 33,
+        "text": "Lemma required_frame need before after actor:"
+      },
+      {
+        "line": 36,
+        "text": "Lemma busy_same table actor t:busy(R.put table actor t)actor=pending(R.taskPC t)."
+      },
+      {
+        "line": 38,
+        "text": "Lemma busy_other table actor t observer:observer<>actor->busy(R.put table actor t)observer=busy table observer."
+      },
+      {
+        "line": 40,
+        "text": "Lemma common_frame s runtime:R.ref(R.common_changed s runtime)=R.ref s->Invariant s->Invariant(R.common_changed s runtime)."
+      },
+      {
+        "line": 42,
+        "text": "Lemma updated s actor t runtime:"
+      },
+      {
+        "line": 52,
+        "text": "Lemma unchanged_kind s actor old next runtime:"
+      },
+      {
+        "line": 59,
+        "text": "Lemma invoked s actor t runtime raw:"
+      },
+      {
+        "line": 67,
+        "text": "Lemma returned s actor t runtime answer:"
+      },
+      {
+        "line": 76,
+        "text": "Lemma tick s actor t raw event:"
+      },
+      {
+        "line": 89,
+        "text": "Theorem preserved_step before actor after:R.Step before actor after->Invariant before->Invariant after."
+      },
+      {
+        "line": 125,
+        "text": "Theorem preserved before actors after:R.Runs before actors after->Invariant before->Invariant after."
+      },
+      {
+        "line": 131,
+        "text": "Definition OldFits s:=forall actor,S.busy(W.workers s)actor=true->Fits(S.reference s)actor."
+      },
+      {
+        "line": 132,
+        "text": "Lemma old_nonpending s actor t runtime:"
+      },
+      {
+        "line": 142,
+        "text": "Lemma old_pending s actor birth timing low high runtime:"
+      },
+      {
+        "line": 160,
+        "text": "Theorem old_step before actor after:W.Step ds hash base gate jobs sharedId noMark before actor after->"
+      },
+      {
+        "line": 214,
+        "text": "Theorem old_history before actors after:W.Runs ds hash base gate jobs sharedId noMark before actors after->"
+      },
+      {
+        "line": 217,
+        "text": "Theorem old_initialized stride programs actors after:"
+      },
+      {
+        "line": 220,
+        "text": "Lemma embedded_busy s actor:busy(R.tasks(R.embed s))actor=S.busy(W.workers s)actor."
+      },
+      {
+        "line": 224,
+        "text": "Theorem embedded_initialized stride programs actors after:"
+      },
+      {
+        "line": 238,
+        "text": "Theorem projection before actor after:R.Step before actor after->"
+      },
+      {
+        "line": 246,
+        "text": "Theorem reference_history before actors after:R.Runs before actors after->"
+      },
+      {
+        "line": 255,
+        "text": "Theorem good_history before actors after value:R.Runs before actors after->P.Good value(R.ref before)->"
+      },
+      {
+        "line": 265,
+        "text": "Theorem initialized_history stride programs oldActors boundary actors after:"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRefinedStopInvariant.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRefinedStopInvariant.v",
+    "sha256": "fce43e41f24d35f10cf3efb581514a66fc18736d27ad70be7840f26836c3106e"
+  },
+  {
+    "bytes": 4514,
+    "declaration_anchors": [
+      {
+        "line": 10,
+        "text": "Definition ModePhase mode phase:=match mode with"
+      },
+      {
+        "line": 13,
+        "text": "Definition Running program phase:=exists mode,SourceDeferredCallerLockGrammar.Typed mode program /\\ ModePhase mode phase."
+      },
+      {
+        "line": 14,
+        "text": "Theorem awake program phase:Running program phase->phase<>SourceSchedulerMutex.Sleeping."
+      },
+      {
+        "line": 16,
+        "text": "Theorem lock_free next phase:Running(SourceDeferredCallerProgram.Lock next)phase->ModePhase SourceDeferredCallerLockGrammar.Free phase."
+      },
+      {
+        "line": 18,
+        "text": "Theorem lock_next next phase:Running(SourceDeferredCallerProgram.Lock next)phase->SourceDeferredCallerLockGrammar.Typed SourceDeferredCallerLockGrammar.Held next."
+      },
+      {
+        "line": 22,
+        "text": "Definition mutex(s:SourceSchedulerRawDeferredState.State V):=SourceSchedulerDeferredLock.mutex(SourceDeferredConcurrentRefs.control(SourceSchedulerRawDeferredState.raw V s))."
+      },
+      {
+        "line": 23,
+        "text": "Definition phase(s:SourceSchedulerRawDeferredState.State V):=SourceSchedulerMutex.threads(mutex s)who."
+      },
+      {
+        "line": 24,
+        "text": "Definition Valid(s:SourceSchedulerDeferredCallerState.State V):=match s with"
+      },
+      {
+        "line": 29,
+        "text": "Theorem not_sleeping s:Valid s->phase(SourceSchedulerDeferredCallerState.shared V s)<>SourceSchedulerMutex.Sleeping."
+      },
+      {
+        "line": 34,
+        "text": "Theorem rebase s shared:phase shared=phase(SourceSchedulerDeferredCallerState.shared V s)->Valid s->Valid(SourceSchedulerQueueActorState.rebase V s shared)."
+      },
+      {
+        "line": 39,
+        "text": "Theorem initialized hash base gate ds jobs program:SourceDeferredCallerLockGrammar.Typed SourceDeferredCallerLockGrammar.Free program->Valid(SourceSchedulerDeferredCallerState.Ready V(SourceSchedulerRawDeferredState.initial V hash base gate ds jobs)program)."
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorMutexProtocol.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorMutexProtocol.v",
+    "sha256": "cac5b1f987930e4bbaa938204bbb858f2ef4a54a4c3c6add3628cfc2748c5c94"
+  },
+  {
+    "bytes": 5895,
+    "declaration_anchors": [
+      {
+        "line": 15,
+        "text": "Definition Valid s:=SourceSchedulerQueueActorMutexProtocol.Valid V observer(SourceSchedulerQueueActorState.caller V observer s)."
+      },
+      {
+        "line": 16,
+        "text": "Theorem command who hash base gate ds jobs s out:"
+      },
+      {
+        "line": 27,
+        "text": "Theorem count_refresh s ref event next:SourceDeferredConcurrentRefs.observe_count(SourceSchedulerQueueActorExecution.raw V s)ref event=Some next->Valid s->Valid(SourceSchedulerQueueActorExecution.refresh V s next)."
+      },
+      {
+        "line": 34,
+        "text": "Theorem tree_refresh s ref event next:SourceDeferredConcurrentRefs.observe_tree(SourceSchedulerQueueActorExecution.raw V s)ref event=Some next->Valid s->Valid(SourceSchedulerQueueActorExecution.refresh V s next)."
+      },
+      {
+        "line": 41,
+        "text": "Theorem routing hash base gate ds jobs s out:SourceSchedulerQueueActorRouting.Step V hash base gate ds jobs s out->Valid s->Valid out."
+      },
+      {
+        "line": 46,
+        "text": "Theorem one hash base gate ds jobs s out:SourceSchedulerQueueActorExecution.Step V hash base gate ds jobs s out->Valid s->Valid out."
+      },
+      {
+        "line": 54,
+        "text": "Theorem history hash base gate ds jobs s out:SourceSchedulerQueueActorExecution.Runs V hash base gate ds jobs s out->Valid s->Valid out."
+      },
+      {
+        "line": 56,
+        "text": "Theorem returned s answer:Valid s->SourceSchedulerQueueActorState.actors V s observer=SourceSchedulerQueueActorState.Ready(SourceDeferredCallerProgram.Return answer)->"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorCallerProtocol.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorCallerProtocol.v",
+    "sha256": "67e50ccc97fc601500a868ea6cd1667129049ce41caa74144bb334fa9d12d3b4"
+  },
+  {
+    "bytes": 6945,
+    "declaration_anchors": [
+      {
+        "line": 10,
+        "text": "Inductive Phase:=Idle|Acquiring|Held|Sleeping|Reacquiring|Released."
+      },
+      {
+        "line": 11,
+        "text": "Record State:=mkState{owner:option nat;threads:nat->Phase}."
+      },
+      {
+        "line": 12,
+        "text": "Definition replace(ts:nat->Phase)who phase:=fun other=>if other=?who then phase else ts other."
+      },
+      {
+        "line": 13,
+        "text": "Definition initial:=mkState None(fun _=>Idle)."
+      },
+      {
+        "line": 14,
+        "text": "Definition local s who phase:=mkState(owner s)(replace(threads s)who phase)."
+      },
+      {
+        "line": 15,
+        "text": "Definition claim s who:=mkState(Some who)(replace(threads s)who Held)."
+      },
+      {
+        "line": 16,
+        "text": "Definition leave s who phase:=mkState None(replace(threads s)who phase)."
+      },
+      {
+        "line": 17,
+        "text": "Definition begin who s:=match threads s who with"
+      },
+      {
+        "line": 19,
+        "text": "Definition acquire who s:=match owner s,threads s who with"
+      },
+      {
+        "line": 21,
+        "text": "Definition unlock who s:=match owner s,threads s who with"
+      },
+      {
+        "line": 23,
+        "text": "Definition wait who s:=match owner s,threads s who with"
+      },
+      {
+        "line": 25,
+        "text": "Definition wake who s:=match threads s who with Sleeping=>Some(local s who Reacquiring)|_=>None end."
+      },
+      {
+        "line": 26,
+        "text": "Definition notify_all s:=mkState(owner s)(fun who=>match threads s who with Sleeping=>Reacquiring|phase=>phase end)."
+      },
+      {
+        "line": 27,
+        "text": "Definition Valid s:=forall who,owner s=Some who<->threads s who=Held."
+      },
+      {
+        "line": 28,
+        "text": "Lemma same ts who phase:replace ts who phase who=phase."
+      },
+      {
+        "line": 30,
+        "text": "Lemma other ts who phase index:index<>who->replace ts who phase index=ts index."
+      },
+      {
+        "line": 32,
+        "text": "Theorem initialized:Valid initial."
+      },
+      {
+        "line": 34,
+        "text": "Lemma quiet s who phase:Valid s->threads s who<>Held->phase<>Held->Valid(local s who phase)."
+      },
+      {
+        "line": 40,
+        "text": "Lemma claimed s who:Valid s->owner s=None->Valid(claim s who)."
+      },
+      {
+        "line": 48,
+        "text": "Lemma left s who phase:Valid s->owner s=Some who->phase<>Held->Valid(leave s who phase)."
+      },
+      {
+        "line": 55,
+        "text": "Theorem begun who s out:Valid s->begin who s=Some out->Valid out."
+      },
+      {
+        "line": 61,
+        "text": "Theorem acquired who s out:Valid s->acquire who s=Some out->Valid out."
+      },
+      {
+        "line": 66,
+        "text": "Theorem unlocked who s out:Valid s->unlock who s=Some out->Valid out."
+      },
+      {
+        "line": 72,
+        "text": "Theorem waited who s out:Valid s->wait who s=Some out->Valid out /\\ owner out=None /\\ threads out who=Sleeping."
+      },
+      {
+        "line": 78,
+        "text": "Theorem awakened who s out:Valid s->wake who s=Some out->Valid out /\\ owner out=owner s /\\ threads out who=Reacquiring."
+      },
+      {
+        "line": 83,
+        "text": "Theorem notified s:Valid s->Valid(notify_all s)."
+      },
+      {
+        "line": 88,
+        "text": "Inductive Step:State->State->Prop:="
+      },
+      {
+        "line": 97,
+        "text": "Inductive Runs:State->State->Prop:="
+      },
+      {
+        "line": 100,
+        "text": "Theorem one s out:Valid s->Step s out->Valid out."
+      },
+      {
+        "line": 112,
+        "text": "Theorem preserved s out:Runs s out->Valid s->Valid out."
+      },
+      {
+        "line": 114,
+        "text": "Theorem exclusive out:Runs initial out->forall first second,threads out first=Held->threads out second=Held->first=second."
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerMutex.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerMutex.v",
+    "sha256": "32025c299565250d74988ee3f6052cf40d71330e642d6ebe35e6835ad6ab6e31"
+  },
+  {
+    "bytes": 4302,
+    "declaration_anchors": [
+      {
+        "line": 9,
+        "text": "Definition Supports ids s:=forall who,~In who ids->SourceSchedulerMutex.threads s who=SourceSchedulerMutex.Idle."
+      },
+      {
+        "line": 10,
+        "text": "Definition Good s:=exists ids,Supports ids s."
+      },
+      {
+        "line": 11,
+        "text": "Theorem initialized:Good SourceSchedulerMutex.initial."
+      },
+      {
+        "line": 13,
+        "text": "Lemma changed ids s who phase owner:Supports ids s->"
+      },
+      {
+        "line": 20,
+        "text": "Theorem one s out:SourceSchedulerMutex.Step s out->Good s->Good out."
+      },
+      {
+        "line": 32,
+        "text": "Theorem history s out:SourceSchedulerMutex.Runs s out->Good s->Good out."
+      },
+      {
+        "line": 34,
+        "text": "Lemma sleepers ids s:"
+      },
+      {
+        "line": 45,
+        "text": "Theorem notify s:Good s->"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerMutexFinite.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerMutexFinite.v",
+    "sha256": "267d3fbe30665ed1b02fb9948258efa36910e37797490f7311d2852819cb4c49"
+  },
+  {
+    "bytes": 3332,
+    "declaration_anchors": [
+      {
+        "line": 8,
+        "text": "Theorem requested s who out:SourceSchedulerMutex.begin who s=Some out->forall observer,observer<>who->"
+      },
+      {
+        "line": 14,
+        "text": "Theorem acquired s who out:SourceSchedulerMutex.acquire who s=Some out->forall observer,observer<>who->"
+      },
+      {
+        "line": 20,
+        "text": "Theorem unlocked s who out:SourceSchedulerMutex.unlock who s=Some out->forall observer,observer<>who->"
+      },
+      {
+        "line": 27,
+        "text": "Theorem woke s sleeper out:SourceSchedulerMutex.wake sleeper s=Some out->forall observer,"
+      },
+      {
+        "line": 33,
+        "text": "Theorem notified_all s observer:SourceSchedulerMutex.threads s observer<>SourceSchedulerMutex.Sleeping->"
+      },
+      {
+        "line": 36,
+        "text": "Theorem acquiring s sleeper out observer:SourceSchedulerMutex.wake sleeper s=Some out->SourceSchedulerMutex.threads s observer=SourceSchedulerMutex.Acquiring->"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerMutexCallerFrames.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerMutexCallerFrames.v",
+    "sha256": "d94fa8d697be02ba9c6d616186fe8cd1ba3524ee5fa1ed62a703aedcb5e8a68b"
+  },
+  {
+    "bytes": 5621,
+    "declaration_anchors": [
+      {
+        "line": 14,
+        "text": "Definition apply_mutex s mutex:=SourceSchedulerQueueActorState.mkState V(SourceSchedulerDeferredActions.sync V(SourceSchedulerQueueActorState.shared V s)mutex)(SourceSchedulerQueueActorState.actors V s)."
+      },
+      {
+        "line": 15,
+        "text": "Theorem caller who s mutex:SourceSchedulerQueueActorState.caller V who(apply_mutex s mutex)=SourceSchedulerQueueActorState.rebase V(SourceSchedulerQueueActorState.caller V who s)(SourceSchedulerDeferredActions.sync V(SourceSchedulerQueueActorState.shared V s)mutex)."
+      },
+      {
+        "line": 17,
+        "text": "Theorem actual operation who s mutex hash base gate ds jobs:"
+      },
+      {
+        "line": 22,
+        "text": "Theorem preserved operation who s mutex answer hash base gate ds jobs:"
+      },
+      {
+        "line": 40,
+        "text": "Theorem other_protocol operation who s mutex observer:observer<>who->"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorIdleMutex.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorIdleMutex.v",
+    "sha256": "6b759ff6762222cc51c8f346344904ea1b9d4bbf532f7d59b08d9ed8e3f5430d"
+  },
+  {
+    "bytes": 7031,
+    "declaration_anchors": [
+      {
+        "line": 13,
+        "text": "Definition Phases(s out:SourceSchedulerRawDeferredState.State V):="
+      },
+      {
+        "line": 16,
+        "text": "Theorem references s out:SourceSchedulerFramedEntry.refs V s out->Phases s out."
+      },
+      {
+        "line": 18,
+        "text": "Definition Acquiring s:=SourceSchedulerMutex.threads(SourceSchedulerDeferredLock.mutex(SourceDeferredConcurrentRefs.control(SourceSchedulerRawDeferredState.raw V s)))who=SourceSchedulerMutex.Acquiring."
+      },
+      {
+        "line": 19,
+        "text": "Theorem quiet s out:Phases(SourceSchedulerDeferredCallerState.shared V s)out->"
+      },
+      {
+        "line": 27,
+        "text": "Theorem valid hash base gate ds jobs s out:"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorRebase.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorRebase.v",
+    "sha256": "64901ab69d608292aaa9bc4e95221ba557358199071b2fa561fbe1695c779863"
+  },
+  {
+    "bytes": 6439,
+    "declaration_anchors": [
+      {
+        "line": 15,
+        "text": "Inductive Step hash base gate ds jobs:SourceSchedulerRawDeferredState.State V->SourceSchedulerRawDeferredState.State V->Prop:="
+      },
+      {
+        "line": 25,
+        "text": "Theorem one hash base gate ds jobs s out:SourceSchedulerRawDeferredState.Valid V hash base gate ds jobs s->Step hash base gate ds jobs s out->SourceSchedulerRawDeferredState.Valid V hash base gate ds jobs out."
+      },
+      {
+        "line": 43,
+        "text": "Inductive Runs hash base gate ds jobs:SourceSchedulerRawDeferredState.State V->SourceSchedulerRawDeferredState.State V->Prop:="
+      },
+      {
+        "line": 46,
+        "text": "Theorem preserved hash base gate ds jobs s out:Runs hash base gate ds jobs s out->SourceSchedulerRawDeferredState.Valid V hash base gate ds jobs s->SourceSchedulerRawDeferredState.Valid V hash base gate ds jobs out."
+      },
+      {
+        "line": 48,
+        "text": "Theorem initialized hash base gate ds jobs out:Runs hash base gate ds jobs(SourceSchedulerRawDeferredState.initial V hash base gate ds jobs)out->SourceSchedulerRawDeferredState.Valid V hash base gate ds jobs out."
+      },
+      {
+        "line": 50,
+        "text": "Theorem unique_enqueues hash base gate ds jobs out:Runs hash base gate ds jobs(SourceSchedulerRawDeferredState.initial V hash base gate ds jobs)out->NoDup(SourceSchedulerRoutedState.queued V(SourceSchedulerRawDeferredState.routing V out))."
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerRawDeferredExecution.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerRawDeferredExecution.v",
+    "sha256": "6fc758d47b0c284a14025882fd5ce585f27e1b075a7d19ae342c469f0d191826"
+  },
+  {
+    "bytes": 8007,
+    "declaration_anchors": [
+      {
+        "line": 12,
+        "text": "Lemma lifted hash base gate ds jobs s next:SourceSchedulerRawDeferredState.Valid V hash base gate ds jobs s->SourceDeferredRawFrames.Body(SourceSchedulerRawDeferredState.raw V s)next->"
+      },
+      {
+        "line": 15,
+        "text": "Theorem read hash base gate ds jobs s who raw:SourceSchedulerRawDeferredState.Valid V hash base gate ds jobs s->"
+      },
+      {
+        "line": 19,
+        "text": "Theorem write_tree hash base gate ds jobs s who f raw:SourceSchedulerRawDeferredState.Valid V hash base gate ds jobs s->SourceDeferredStageCallbacks.tree_permit(SourceDeferredConcurrentRefs.control(SourceSchedulerRawDeferredState.raw V s))=Some(who,f)->"
+      },
+      {
+        "line": 23,
+        "text": "Theorem write_count hash base gate ds jobs s who f raw:SourceSchedulerRawDeferredState.Valid V hash base gate ds jobs s->SourceDeferredStageCallbacks.count_permit(SourceDeferredConcurrentRefs.control(SourceSchedulerRawDeferredState.raw V s))=Some(who,f)->"
+      },
+      {
+        "line": 27,
+        "text": "Theorem tree_ticked hash base gate ds jobs s who raw event:SourceSchedulerRawDeferredState.Valid V hash base gate ds jobs s->SourceTypedRefProtocol.tick who(SourceDeferredConcurrentRefs.tree_ref(SourceSchedulerRawDeferredState.raw V s))=Some(raw,event)->exists next,"
+      },
+      {
+        "line": 33,
+        "text": "Theorem count_ticked hash base gate ds jobs s who raw event:SourceSchedulerRawDeferredState.Valid V hash base gate ds jobs s->SourceTypedRefProtocol.tick who(SourceDeferredConcurrentRefs.count_ref(SourceSchedulerRawDeferredState.raw V s))=Some(raw,event)->exists next,"
+      },
+      {
+        "line": 39,
+        "text": "Definition sync(s:SourceSchedulerRawDeferredState.State V)mutex:=SourceSchedulerRawDeferredInterleave.raw V s(SourceDeferredConcurrentRefs.mkState(SourceSchedulerDeferredLock.sync(SourceDeferredConcurrentRefs.control(SourceSchedulerRawDeferredState.raw V s))mutex)(SourceDeferredConcurrentRefs.tree_ref(SourceSchedulerRawDeferredState.raw V s))(SourceDeferredConcurrentRefs.count_ref(SourceSchedulerRawDeferredState.raw V s)))."
+      },
+      {
+        "line": 40,
+        "text": "Theorem requested hash base gate ds jobs s who mutex:SourceSchedulerRawDeferredState.Valid V hash base gate ds jobs s->SourceSchedulerMutex.begin who(SourceSchedulerDeferredLock.mutex(SourceDeferredConcurrentRefs.control(SourceSchedulerRawDeferredState.raw V s)))=Some mutex->SourceSchedulerRawDeferredState.Valid V hash base gate ds jobs(sync s mutex)."
+      },
+      {
+        "line": 42,
+        "text": "Theorem acquired hash base gate ds jobs s who mutex:SourceSchedulerRawDeferredState.Valid V hash base gate ds jobs s->SourceSchedulerMutex.acquire who(SourceSchedulerDeferredLock.mutex(SourceDeferredConcurrentRefs.control(SourceSchedulerRawDeferredState.raw V s)))=Some mutex->SourceSchedulerRawDeferredState.Valid V hash base gate ds jobs(sync s mutex)."
+      },
+      {
+        "line": 44,
+        "text": "Theorem notified hash base gate ds jobs s who mutex:SourceSchedulerRawDeferredState.Valid V hash base gate ds jobs s->SourceSchedulerMutex.wake who(SourceSchedulerDeferredLock.mutex(SourceDeferredConcurrentRefs.control(SourceSchedulerRawDeferredState.raw V s)))=Some mutex->SourceSchedulerRawDeferredState.Valid V hash base gate ds jobs(sync s mutex)."
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerDeferredActions.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerDeferredActions.v",
+    "sha256": "a10e1d31fc765812024e7466999ac3f0c075fadc0aab6aa4dc9f3fab00b60d90"
+  },
+  {
+    "bytes": 4577,
+    "declaration_anchors": [
+      {
+        "line": 14,
+        "text": "Theorem complete hash base gate ds jobs s who answer:"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorNotifyAllFramed.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorNotifyAllFramed.v",
+    "sha256": "4cb3dfb3af998f5907856978100e10b4fcb0caa09f5a73b110e43eba89fcc3b7"
+  },
+  {
+    "bytes": 6546,
+    "declaration_anchors": [
+      {
+        "line": 15,
+        "text": "Theorem notify hash base gate ds jobs s next:"
+      },
+      {
+        "line": 39,
+        "text": "Theorem notifications hash base gate ds jobs amount next:forall s,"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorNotifyFrame.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorNotifyFrame.v",
+    "sha256": "2c372c755d9aa44026e564cfafc68998d021cdbe380c711c36cfce804433eeec"
+  },
+  {
+    "bytes": 8924,
+    "declaration_anchors": [
+      {
+        "line": 14,
+        "text": "Definition mutex s:=SourceSchedulerDeferredLock.mutex(SourceSchedulerQueueActorTreeTicks.stage V s)."
+      },
+      {
+        "line": 15,
+        "text": "Theorem finite_history hash base gate ds jobs s out:"
+      },
+      {
+        "line": 19,
+        "text": "Theorem unlock hash base gate ds jobs s answer next:"
+      },
+      {
+        "line": 44,
+        "text": "Theorem notify hash base gate ds jobs s next:"
+      },
+      {
+        "line": 63,
+        "text": "Theorem notifications hash base gate ds jobs amount next:forall s,"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorTailProgress.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorTailProgress.v",
+    "sha256": "69da6c7d9a15213852f935cc3b6c5f71d29ad04b8501723f6fd051d0072d595c"
+  },
+  {
+    "bytes": 6841,
+    "declaration_anchors": [
+      {
+        "line": 19,
+        "text": "Theorem notify hash base gate ds jobs s next:"
+      },
+      {
+        "line": 43,
+        "text": "Theorem notifications hash base gate ds jobs amount next:forall s,"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerReleaseQueueNotify.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerReleaseQueueNotify.v",
+    "sha256": "5e49ac18c3c8fb8d2fd715f55dc82113b9d28efec0da9dbc5158149a915f1a4e"
+  },
+  {
+    "bytes": 4635,
+    "declaration_anchors": [
+      {
+        "line": 11,
+        "text": "Theorem finish_step hash base gate ds jobs s out:SourceSchedulerRawDeferredState.Valid V hash base gate ds jobs s->SourceSchedulerRawDeferredFinish.finish V who s=Some out->SourceSchedulerRawDeferredExecution.Step V hash base gate ds jobs s out."
+      },
+      {
+        "line": 18,
+        "text": "Inductive Notify:SourceSchedulerRawDeferredState.State V->SourceSchedulerRawDeferredState.State V->Prop:="
+      },
+      {
+        "line": 21,
+        "text": "Theorem notified hash base gate ds jobs s out:SourceSchedulerRawDeferredState.Valid V hash base gate ds jobs s->Notify s out->"
+      },
+      {
+        "line": 30,
+        "text": "Theorem notification_primitive s out:Notify s out->SourceSchedulerMutex.Step(SourceSchedulerDeferredLock.mutex(SourceDeferredConcurrentRefs.control(SourceSchedulerRawDeferredState.raw V s)))(SourceSchedulerDeferredLock.mutex(SourceDeferredConcurrentRefs.control(SourceSchedulerRawDeferredState.raw V out)))."
+      },
+      {
+        "line": 36,
+        "text": "Inductive Step:SourceSchedulerRawDeferredState.State V->SourceDeferredCallerProgram.Program->SourceDeferredCallerProgram.Event->SourceSchedulerRawDeferredState.State V->SourceDeferredCallerProgram.Program->Prop:="
+      },
+      {
+        "line": 39,
+        "text": "Theorem one hash base gate ds jobs s program event out next:SourceSchedulerRawDeferredState.Valid V hash base gate ds jobs s->Step s program event out next->"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerDeferredTailCaller.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerDeferredTailCaller.v",
+    "sha256": "7b117df7362c6c1fc4d26ff3bd1b171c25fbee9d0d0a53f6539202b76a432234"
+  },
+  {
+    "bytes": 3770,
+    "declaration_anchors": [
+      {
+        "line": 9,
+        "text": "Inductive Program:=Return(answer:option nat)"
+      },
+      {
+        "line": 20,
+        "text": "Definition enqueue records answer notifications:="
+      },
+      {
+        "line": 22,
+        "text": "Definition release(local:list nat):=match local with"
+      },
+      {
+        "line": 25,
+        "text": "Definition defer key:=enqueue[key]None 1."
+      },
+      {
+        "line": 26,
+        "text": "Definition pop:=ReadCount(fun value=>if value=?0 then Return None else"
+      },
+      {
+        "line": 30,
+        "text": "Inductive Event:=CountRead(value:nat)|Locked|Inserted(records:list nat)"
+      },
+      {
+        "line": 32,
+        "text": "Inductive Step:Program->Event->Program->Prop:="
+      },
+      {
+        "line": 41,
+        "text": "Inductive Runs:Program->list Event->Program->Prop:="
+      },
+      {
+        "line": 44,
+        "text": "Lemma append p first mid second out:Runs p first mid->Runs mid second out->Runs p(first++second)out."
+      },
+      {
+        "line": 46,
+        "text": "Theorem notifications amount next:Runs(notify amount next)(repeat Notified amount)next."
+      },
+      {
+        "line": 48,
+        "text": "Theorem enqueued records answer notices:Runs(enqueue records answer notices)"
+      },
+      {
+        "line": 53,
+        "text": "Theorem zero_read:Runs pop[CountRead 0](Return None)."
+      },
+      {
+        "line": 55,
+        "text": "Theorem empty_pop value:value<>0->Runs pop[CountRead value;Locked;Removed None;Unlocked](Return None)."
+      },
+      {
+        "line": 60,
+        "text": "Theorem nonempty_pop value key:value<>0->Runs pop[CountRead value;Locked;Removed(Some key);Subtracted;Unlocked](Return(Some key))."
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceDeferredCallerProgram.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceDeferredCallerProgram.v",
+    "sha256": "f544428f0d883f96551ea0509e0f1b4f6b10d507249bd71d3a94be005535f350"
+  },
+  {
+    "bytes": 3943,
+    "declaration_anchors": [
+      {
+        "line": 12,
+        "text": "Inductive Plan:=Immediate(answer:option nat)|Queued(kept records:list nat)(answer:option nat)(notifications:nat)."
+      },
+      {
+        "line": 13,
+        "text": "Definition release(local:list nat):=match local with"
+      },
+      {
+        "line": 16,
+        "text": "Definition defer key:=Queued[][key]None 1."
+      },
+      {
+        "line": 17,
+        "text": "Theorem queued local kept records answer notifications:release local=Queued kept records answer notifications->"
+      },
+      {
+        "line": 24,
+        "text": "Theorem immediate local answer:release local=Immediate answer->answer=hd_error local /\\ length local<=1."
+      },
+      {
+        "line": 31,
+        "text": "Theorem release_locked hash base gate ds jobs s who mutex kept records answer notifications:"
+      },
+      {
+        "line": 41,
+        "text": "Theorem defer_locked hash base gate ds jobs s who mutex key:"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerDeferredReleasePlan.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerDeferredReleasePlan.v",
+    "sha256": "e36affab159df007dcb575fade3894a00dc43b193af6622bf6a2ee84b68acc34"
+  },
+  {
+    "bytes": 4575,
+    "declaration_anchors": [
+      {
+        "line": 12,
+        "text": "Inductive Call:=Pop|Defer(key:nat)|CollectedRelease."
+      },
+      {
+        "line": 15,
+        "text": "Definition program call who s:=match call with"
+      },
+      {
+        "line": 17,
+        "text": "Definition enter call who s:=SourceSchedulerQueueActorState.mkState V(SourceSchedulerQueueActorState.shared V s)(fun actor=>if actor=?who then SourceSchedulerQueueActorState.Ready(program call who s)else SourceSchedulerQueueActorState.actors V s actor)."
+      },
+      {
+        "line": 18,
+        "text": "Theorem typed call who s:SourceDeferredCallerLockGrammar.Typed SourceDeferredCallerLockGrammar.Free(program call who s)."
+      },
+      {
+        "line": 20,
+        "text": "Theorem selected call who s:SourceSchedulerQueueActorState.actors V(enter call who s)who=SourceSchedulerQueueActorState.Ready(program call who s)."
+      },
+      {
+        "line": 22,
+        "text": "Theorem selected_caller call who s:SourceSchedulerQueueActorState.caller V who(enter call who s)=SourceSchedulerDeferredCallerState.Ready V(SourceSchedulerQueueActorState.shared V s)(program call who s)."
+      },
+      {
+        "line": 24,
+        "text": "Theorem other call who s actor:actor<>who->SourceSchedulerQueueActorState.caller V actor(enter call who s)=SourceSchedulerQueueActorState.caller V actor s."
+      },
+      {
+        "line": 26,
+        "text": "Theorem valid call who s hash base gate ds jobs:"
+      },
+      {
+        "line": 33,
+        "text": "Theorem quiet call who s answer:SourceSchedulerQueueActorState.actors V s who=SourceSchedulerQueueActorState.Ready(SourceDeferredCallerProgram.Return answer)->"
+      },
+      {
+        "line": 40,
+        "text": "Theorem protocol call who s answer:SourceSchedulerQueueActorState.actors V s who=SourceSchedulerQueueActorState.Ready(SourceDeferredCallerProgram.Return answer)->"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorCallEntry.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorCallEntry.v",
+    "sha256": "82a872dc3df07604c8ee33160ab90faecf9688c14bb227c8443d03da2de05518"
+  },
+  {
+    "bytes": 8658,
+    "declaration_anchors": [
+      {
+        "line": 19,
+        "text": "Inductive Phase:=Begin|Collect|Waiting(key:nat)|QueueEntry|Queuing|Done(answer:option nat)."
+      },
+      {
+        "line": 22,
+        "text": "Record State:=state{physical:SourceSchedulerQueueActorState.State V;phase:Phase}."
+      },
+      {
+        "line": 28,
+        "text": "Inductive Step:State->State->Prop:="
+      },
+      {
+        "line": 75,
+        "text": "Theorem actual_one before after:Step before after->physical after=physical before\\/"
+      },
+      {
+        "line": 90,
+        "text": "Theorem record_frame before after:Step before after->records(physical after)=records(physical before)."
+      },
+      {
+        "line": 95,
+        "text": "Inductive Runs:State->State->Prop:="
+      },
+      {
+        "line": 98,
+        "text": "Theorem actual before after:Runs before after->"
+      },
+      {
+        "line": 108,
+        "text": "Theorem count_present s slot key:"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerReleaseControl.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerReleaseControl.v",
+    "sha256": "ef9db0d435155ad5ba4ab16e000143a6e1fe0213ed3c7f570f9be294cce6f9d0"
+  },
+  {
+    "bytes": 8424,
+    "declaration_anchors": [
+      {
+        "line": 18,
+        "text": "Inductive Step hash base gate ds jobs:"
+      },
+      {
+        "line": 32,
+        "text": "Inductive Runs hash base gate ds jobs:"
+      },
+      {
+        "line": 37,
+        "text": "Theorem actual_one hash base gate ds jobs s out:"
+      },
+      {
+        "line": 46,
+        "text": "Theorem actual hash base gate ds jobs s out:"
+      },
+      {
+        "line": 55,
+        "text": "Theorem append hash base gate ds jobs s mid out:"
+      },
+      {
+        "line": 63,
+        "text": "Theorem one hash base gate ds jobs s out:"
+      },
+      {
+        "line": 75,
+        "text": "Theorem history hash base gate ds jobs s out:"
+      },
+      {
+        "line": 87,
+        "text": "Theorem only hash base gate ds jobs s out:"
+      },
+      {
+        "line": 97,
+        "text": "Theorem finite_history hash base gate ds jobs s out:"
+      },
+      {
+        "line": 107,
+        "text": "Theorem control_one hash base gate ds jobs parent s out:"
+      },
+      {
+        "line": 118,
+        "text": "Theorem control hash base gate ds jobs parent s out:"
+      },
+      {
+        "line": 129,
+        "text": "Theorem finished hash base gate ds jobs parent s out answer:"
+      },
+      {
+        "line": 143,
+        "text": "Theorem record_frame hash base gate ds jobs s out:"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerReleaseQueueTrace.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerReleaseQueueTrace.v",
+    "sha256": "5d7049631f6669bf65fe81c08611d63474bc6ddf9dd9ce7513dcadfce219e2c3"
+  },
+  {
+    "bytes": 5342,
+    "declaration_anchors": [
+      {
+        "line": 15,
+        "text": "Definition Call hash base gate ds jobs who answer s out:=match answer with"
+      },
+      {
+        "line": 23,
+        "text": "Theorem actual hash base gate ds jobs who answer s out:"
+      },
+      {
+        "line": 35,
+        "text": "Theorem queue_records who hash base gate ds jobs s out:"
+      },
+      {
+        "line": 46,
+        "text": "Theorem records hash base gate ds jobs who answer s out:"
+      },
+      {
+        "line": 58,
+        "text": "Theorem complete hash base gate ds jobs s who answer:"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerControlledDefer.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerControlledDefer.v",
+    "sha256": "d65340ed4ad0eb5c078f472a7bedc503c7c7551b80db4f87149c6d72c91afe72"
+  },
+  {
+    "bytes": 4984,
+    "declaration_anchors": [
+      {
+        "line": 16,
+        "text": "Definition Call before after next:="
+      },
+      {
+        "line": 20,
+        "text": "Theorem actual before after next:Call before after next->exists visits,"
+      },
+      {
+        "line": 28,
+        "text": "Theorem complete stride programs prefix before next:"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRuntimeControlledDefer.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRuntimeControlledDefer.v",
+    "sha256": "84b9f232fdb843b780d4647d4a5f80e98b801ec9ba219e40cce1704a87138269"
+  },
+  {
+    "bytes": 5952,
+    "declaration_anchors": [
+      {
+        "line": 14,
+        "text": "Inductive Phase:=Start|Working(t0:nat)|Deferring(t0:nat)(packet:SourceParallelInstallBody.Packet)(next:option nat)"
+      },
+      {
+        "line": 17,
+        "text": "Record State:=state{runtime:SourceParallelCallerMachine.State SourceParallelRuntimeMixedLive.Value;phase:Phase}."
+      },
+      {
+        "line": 18,
+        "text": "Inductive Event:=ClockRead(now:nat)|SelfInstall(ts te:nat)|Defer|Counters."
+      },
+      {
+        "line": 19,
+        "text": "Definition CounterFrame before after:=SourceParallelCallerMachine.caller SourceParallelRuntimeMixedLive.Value after=SourceParallelCallerMachine.caller SourceParallelRuntimeMixedLive.Value before /\\"
+      },
+      {
+        "line": 24,
+        "text": "Inductive Step:State->Event->State->Prop:="
+      },
+      {
+        "line": 43,
+        "text": "Inductive Runs:State->list Event->State->Prop:="
+      },
+      {
+        "line": 46,
+        "text": "Theorem actual_one before event after:Step before event after->exists visits,"
+      },
+      {
+        "line": 56,
+        "text": "Theorem actual before events after:Runs before events after->exists visits,"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRuntimeCommitInstallControl.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRuntimeCommitInstallControl.v",
+    "sha256": "ff2aabd900346f8fca214b6d4788d92ae61a809ef07ffe5337276cd6b3bd67a9"
+  },
+  {
+    "bytes": 3731,
+    "declaration_anchors": [
+      {
+        "line": 11,
+        "text": "Definition Call owner before after:="
+      },
+      {
+        "line": 15,
+        "text": "Theorem caller owner before after:Call owner before after->"
+      },
+      {
+        "line": 18,
+        "text": "Theorem frame owner before after:Call owner before after->"
+      },
+      {
+        "line": 23,
+        "text": "Theorem written owner before after:Call owner before after->"
+      },
+      {
+        "line": 31,
+        "text": "Theorem complete owner before old:"
+      },
+      {
+        "line": 48,
+        "text": "Theorem actual owner before after:Call owner before after->exists visits,"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRuntimeControlledStopFlag.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRuntimeControlledStopFlag.v",
+    "sha256": "98c810594ecda63aa62e813aa7d77d0d13e77cdbb8f1d5c29c659865b4274f8c"
+  },
+  {
+    "bytes": 4822,
+    "declaration_anchors": [
+      {
+        "line": 13,
+        "text": "Definition Call who replacement s events out old:=exists start ready prefix,"
+      },
+      {
+        "line": 19,
+        "text": "Theorem actual who replacement s events out old:Call who replacement s events out old->"
+      },
+      {
+        "line": 27,
+        "text": "Theorem returned who replacement s events out old:Call who replacement s events out old->"
+      },
+      {
+        "line": 36,
+        "text": "Theorem complete who replacement s value:SourceTypedRefProtocol.Good value s->SourceTypedRefGetCall.Available V R who s->exists events out old,"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceTypedRefSwapFinishControl.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceTypedRefSwapFinishControl.v",
+    "sha256": "e2717cdbaec17b6c47318db0b59a5041e42ac7ee13429cc29153718ef4f1ae54"
+  },
+  {
+    "bytes": 5447,
+    "declaration_anchors": [
+      {
+        "line": 10,
+        "text": "Inductive Call:=Get|Modify(f:V->R*V)."
+      },
+      {
+        "line": 11,
+        "text": "Definition request(call:Call):SourceTypedRefHistory.Request V R:=match call with"
+      },
+      {
+        "line": 13,
+        "text": "Definition Fits(call:Call)(phase:Phase V R):Prop:=match call with"
+      },
+      {
+        "line": 16,
+        "text": "Theorem invoked call s who out:SourceTypedRefHistory.invoke V R who(request call)s=Some out->Fits call(threads out who)."
+      },
+      {
+        "line": 20,
+        "text": "Theorem ticked call s who out event:Fits call(threads s who)->tick who s=Some(out,event)->Fits call(threads out who)."
+      },
+      {
+        "line": 29,
+        "text": "Theorem invoked_other call s owner op out who:who<>owner->Fits call(threads s who)->"
+      },
+      {
+        "line": 34,
+        "text": "Theorem ticked_other call s owner out event who:who<>owner->Fits call(threads s who)->"
+      },
+      {
+        "line": 39,
+        "text": "Inductive Step(call:Call)(who:nat):State V R->State V R->Prop:="
+      },
+      {
+        "line": 43,
+        "text": "Theorem one call who s out:Step call who s out->Fits call(threads s who)->Fits call(threads out who)."
+      },
+      {
+        "line": 50,
+        "text": "Theorem get_reply s who reply:Fits Get(threads s who)->threads s who=Returned reply->exists value,reply=inl value."
+      },
+      {
+        "line": 52,
+        "text": "Theorem modify_reply f s who reply:Fits(Modify f)(threads s who)->threads s who=Returned reply->exists answer,reply=inr answer."
+      },
+      {
+        "line": 54,
+        "text": "Inductive Runs(call:Call)(who:nat):State V R->State V R->Prop:="
+      },
+      {
+        "line": 57,
+        "text": "Theorem preserved call who s out:Runs call who s out->Fits call(threads s who)->Fits call(threads out who)."
+      },
+      {
+        "line": 59,
+        "text": "Theorem returned_step call who s out reply:Step call who s out->threads s who=Returned reply->threads out who=Returned reply."
+      },
+      {
+        "line": 66,
+        "text": "Theorem returned_history call who s out reply:Runs call who s out->threads s who=Returned reply->threads out who=Returned reply."
+      },
+      {
+        "line": 68,
+        "text": "Theorem read_event(s:State V R)caller out who value:tick caller s=Some(out,Read who value)->"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceTypedRefAwait.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceTypedRefAwait.v",
+    "sha256": "3413da65b8389d8a85961abfe3e59c66bbd30878f577d0009f03918836838b7e"
+  },
+  {
+    "bytes": 4217,
+    "declaration_anchors": [
+      {
+        "line": 11,
+        "text": "Inductive Request:=Get|ModifyGet(f:V->R*V)|Swap(value:V)."
+      },
+      {
+        "line": 12,
+        "text": "Definition waiting(op:Request):Phase V R:=match op with"
+      },
+      {
+        "line": 14,
+        "text": "Definition invoke w op(s:State V R):=match threads s w with"
+      },
+      {
+        "line": 16,
+        "text": "Lemma quiet(value:V)(s:State V R)w(p:Phase V R):Good value s->owned(threads s w)=None->owned p=None->Good value(update s w p)."
+      },
+      {
+        "line": 28,
+        "text": "Theorem invoke_valid(value:V)(s:State V R)w op out:Good value s->invoke w op s=Some out->Good value out."
+      },
+      {
+        "line": 34,
+        "text": "Inductive Step:State V R->Event V R->State V R->Prop:="
+      },
+      {
+        "line": 37,
+        "text": "Inductive Runs:State V R->list(Event V R)->State V R->Prop:="
+      },
+      {
+        "line": 40,
+        "text": "Inductive Observations:V->list(Event V R)->V->Prop:="
+      },
+      {
+        "line": 44,
+        "text": "Theorem step_refinement value s event out:Step s event out->Good value s->"
+      },
+      {
+        "line": 51,
+        "text": "Theorem trace value s events out:Runs s events out->Good value s->"
+      },
+      {
+        "line": 60,
+        "text": "Theorem initialized value events out:Runs(initial value)events out->"
+      },
+      {
+        "line": 63,
+        "text": "Theorem modify_return value(s:State V R)w held(f:V->R*V):"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceTypedRefHistory.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceTypedRefHistory.v",
+    "sha256": "b36e1a12003105d0b4508a3018aa41a85a4b9866600b9e94ac46415e9dea059d"
+  },
+  {
+    "bytes": 2917,
+    "declaration_anchors": [
+      {
+        "line": 11,
+        "text": "Theorem invoke_other(s:State V R)owner op out:"
+      },
+      {
+        "line": 17,
+        "text": "Theorem invoke_owner(s:State V R)owner op out:"
+      },
+      {
+        "line": 23,
+        "text": "Theorem tick_other(s:State V R)owner out event:tick owner s=Some(out,event)->"
+      },
+      {
+        "line": 37,
+        "text": "Theorem modify_reply(s:State V R)owner out who old answer next:tick owner s=Some(out,Modify who old answer next)->"
+      },
+      {
+        "line": 44,
+        "text": "Theorem returned(s:State V R)owner reply:threads s owner=Returned reply->tick owner s=None."
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceTypedRefThreadFrames.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceTypedRefThreadFrames.v",
+    "sha256": "0515adadda937433f9fef437aa35e94db11ac8a5295f8d1302114cacc0b27594"
+  },
+  {
+    "bytes": 6456,
+    "declaration_anchors": [
+      {
+        "line": 13,
+        "text": "Inductive Control:=Request|Acquiring|Release|Notify|Done."
+      },
+      {
+        "line": 16,
+        "text": "Record State:=state{physical:SourceSchedulerQueueActorState.State V;control:Control}."
+      },
+      {
+        "line": 17,
+        "text": "Definition mutex s:=SourceSchedulerQueueActorMutexProtocol.mutex V(SourceSchedulerQueueActorState.shared V s)."
+      },
+      {
+        "line": 18,
+        "text": "Definition Ready who s:=exists answer,SourceSchedulerQueueActorState.actors V s who=SourceSchedulerQueueActorState.Ready(SourceDeferredCallerProgram.Return answer)."
+      },
+      {
+        "line": 19,
+        "text": "Definition Inactive s:=SourceSchedulerDeferredLock.active(SourceDeferredConcurrentRefs.control(SourceSchedulerRawDeferredState.raw V(SourceSchedulerQueueActorState.shared V s)))=None."
+      },
+      {
+        "line": 20,
+        "text": "Definition Safe s:=match control s with"
+      },
+      {
+        "line": 26,
+        "text": "Inductive Step:State->State->Prop:="
+      },
+      {
+        "line": 41,
+        "text": "Theorem one before after:Step before after->SourceSchedulerQueueActorAmbientExecution.Valid V hash base gate ds jobs(physical before)->Safe before->"
+      },
+      {
+        "line": 56,
+        "text": "Inductive Runs:State->State->Prop:=done:forall s,Runs s s|more:forall s mid out,Step s mid->Runs mid out->Runs s out."
+      },
+      {
+        "line": 57,
+        "text": "Theorem history before after:Runs before after->SourceSchedulerQueueActorAmbientExecution.Valid V hash base gate ds jobs(physical before)->Safe before->"
+      },
+      {
+        "line": 66,
+        "text": "Definition Call before after:=Runs(state before Request)(state after Done)."
+      },
+      {
+        "line": 67,
+        "text": "Theorem actual before after:Call before after->SourceSchedulerQueueActorAmbientExecution.Valid V hash base gate ds jobs before->"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerStopControl.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerStopControl.v",
+    "sha256": "ffcc7499d6b0d494d3a4bd2641e2204757c2a2245f25cdc79d048a4101f8e74d"
+  },
+  {
+    "bytes": 7681,
+    "declaration_anchors": [
+      {
+        "line": 15,
+        "text": "Definition mutex s:=SourceSchedulerQueueActorMutexProtocol.mutex V(SourceSchedulerQueueActorState.shared V s)."
+      },
+      {
+        "line": 16,
+        "text": "Definition run who s:=match SourceSchedulerMutex.begin who(mutex s)with"
+      },
+      {
+        "line": 23,
+        "text": "Definition Call who s out:=exists answer,"
+      },
+      {
+        "line": 25,
+        "text": "Theorem records hash base gate ds jobs who s out:"
+      },
+      {
+        "line": 55,
+        "text": "Theorem wakes who s out:Call who s out->"
+      },
+      {
+        "line": 69,
+        "text": "Theorem complete who s answer:"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerControlledStopNotify.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerControlledStopNotify.v",
+    "sha256": "3462a5378819042a27867e80b79a03ddd6fdc7389db098447d048c97087ffbea"
+  },
+  {
+    "bytes": 5073,
+    "declaration_anchors": [
+      {
+        "line": 13,
+        "text": "Definition changed before physical:=SourceParallelCallerMachine.scheduled T before"
+      },
+      {
+        "line": 15,
+        "text": "Definition Call owner before after:=exists physical,"
+      },
+      {
+        "line": 18,
+        "text": "Theorem frame owner before after:Call owner before after->"
+      },
+      {
+        "line": 24,
+        "text": "Theorem wakes owner before after:Call owner before after->"
+      },
+      {
+        "line": 34,
+        "text": "Theorem actual stride programs prefix owner before after:"
+      },
+      {
+        "line": 48,
+        "text": "Theorem complete owner before answer:"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRuntimeControlledStopNotify.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRuntimeControlledStopNotify.v",
+    "sha256": "85cb1dcd9f678efc23a31631bef12d3baf24c6b4ba3fc072eef2c471505a513d"
+  },
+  {
+    "bytes": 6607,
+    "declaration_anchors": [
+      {
+        "line": 16,
+        "text": "Definition changed before physical:=SourceParallelCallerMachine.scheduled T before"
+      },
+      {
+        "line": 21,
+        "text": "Definition Notify owner before after:=exists physical,"
+      },
+      {
+        "line": 25,
+        "text": "Definition Sync owner before after:=exists flagged,"
+      },
+      {
+        "line": 27,
+        "text": "Theorem notify_actual stride programs prefix owner before after:"
+      },
+      {
+        "line": 41,
+        "text": "Theorem actual stride programs prefix owner before after:"
+      },
+      {
+        "line": 54,
+        "text": "Theorem slots owner before after:Sync owner before after->"
+      },
+      {
+        "line": 62,
+        "text": "Theorem stopped owner before after:Sync owner before after->"
+      },
+      {
+        "line": 68,
+        "text": "Theorem awake stride programs prefix owner before after:"
+      },
+      {
+        "line": 82,
+        "text": "Theorem existing owner before after:"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRuntimeStopControl.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRuntimeStopControl.v",
+    "sha256": "c79528613a476312608a902321552ef1fbfd53b2877ea89144266c90ab6f196a"
+  },
+  {
+    "bytes": 6620,
+    "declaration_anchors": [
+      {
+        "line": 17,
+        "text": "Definition Run(resolveAll:bool)owner before after:=exists synced,"
+      },
+      {
+        "line": 20,
+        "text": "Theorem stopped resolveAll owner before after:Run resolveAll owner before after->"
+      },
+      {
+        "line": 29,
+        "text": "Theorem actual stride programs prefix resolveAll owner before after:"
+      },
+      {
+        "line": 44,
+        "text": "Theorem readable stride programs prefix owner before after:"
+      },
+      {
+        "line": 59,
+        "text": "Theorem finish stride programs prefix resolveAll owner before synced:"
+      },
+      {
+        "line": 86,
+        "text": "Theorem existing resolveAll owner before after:"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRuntimeStopControlCleanup.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelRuntimeStopControlCleanup.v",
+    "sha256": "4549c83f05a3783735771ce194a79fd2e48ef5702ac2cb4bb636d75eb37fa1f7"
+  },
+  {
+    "bytes": 5785,
+    "declaration_anchors": [
+      {
+        "line": 19,
+        "text": "Definition State:=SourceParallelCallerMachine.State SourceParallelRuntimeMixedLive.Value."
+      },
+      {
+        "line": 20,
+        "text": "Definition ReportState:=SourceTypedRefProtocol.State R.Report unit."
+      },
+      {
+        "line": 21,
+        "text": "Definition Result:=SourceDriverDiagnostic.Result CachedInstallDriver.Accumulator."
+      },
+      {
+        "line": 22,
+        "text": "Definition resolveAll result:=match SourceDiagnosticParallelCommit.public result with inl _=>true|inr _=>false end."
+      },
+      {
+        "line": 23,
+        "text": "Inductive Diagnostics times gate stride owner tE tF(value:Result):State->Trace->State->Outcome Result->Prop:="
+      },
+      {
+        "line": 29,
+        "text": "Theorem diagnostics_normal times gate stride owner tE tF value before events after returned:"
+      },
+      {
+        "line": 32,
+        "text": "Theorem diagnostics_stopped times gate stride owner tE tF value before events after out:"
+      },
+      {
+        "line": 44,
+        "text": "Inductive Run(program:SourcePromiseReportedProgram.Program)(before:State)(reportBefore:ReportState):"
+      },
+      {
+        "line": 60,
+        "text": "Theorem accepted program before reportBefore events after reportAfter calls installed:"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelPostCommitControl.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelPostCommitControl.v",
+    "sha256": "b7cd55f806ea6b5e5e558bdb71315428c6d692a714bc926c20f3169125059bbc"
+  },
+  {
+    "bytes": 2359,
+    "declaration_anchors": [
+      {
+        "line": 16,
+        "text": "Inductive Run(program:SourcePromiseReportedProgram.Program):"
+      },
+      {
+        "line": 29,
+        "text": "Theorem normal_loop program before events committed calls result:"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelCommitCatchProgram.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelCommitCatchProgram.v",
+    "sha256": "af8da8244609b992726b7455d2f6f5238c414963c9db6f65e46675f9b3f7b67b"
+  },
+  {
+    "bytes": 19516,
+    "declaration_anchors": [
+      {
+        "line": 39,
+        "text": "Definition zeros:SourceTypedRefProtocol.State(list nat)unit:="
+      },
+      {
+        "line": 41,
+        "text": "Definition countersNew(runtime:Runtime):="
+      },
+      {
+        "line": 43,
+        "text": "Inductive Phase:=Start|Spawning(tStart nextLane:nat)(tasks:list nat)"
+      },
+      {
+        "line": 47,
+        "text": "Record State:=state{runtime:Runtime;origins:Ledger;drainRef:DrainState;pc:Phase}."
+      },
+      {
+        "line": 48,
+        "text": "Definition initial common ledger drain:=state common ledger drain Start."
+      },
+      {
+        "line": 49,
+        "text": "Definition withRuntime s common:=state common(origins s)(drainRef s)(pc s)."
+      },
+      {
+        "line": 50,
+        "text": "Definition taskList phase:=match phase with"
+      },
+      {
+        "line": 52,
+        "text": "Definition DrainTicks:=list(nat*SourceTypedRefProtocol.Event Drain unit)."
+      },
+      {
+        "line": 53,
+        "text": "Inductive Event:=Nanos(value:nat)"
+      },
+      {
+        "line": 57,
+        "text": "Record Entry:=entry{entryStart:nat;entryTasks:list nat;entryRuntime:Runtime;"
+      },
+      {
+        "line": 59,
+        "text": "Definition atEntry e:=state(entryRuntime e)(entryOrigins e)(entryDrain e)"
+      },
+      {
+        "line": 61,
+        "text": "Definition postcommit times gate jobs stride e program:="
+      },
+      {
+        "line": 70,
+        "text": "Inductive SharedStep:Runtime->Runtime->Prop:="
+      },
+      {
+        "line": 95,
+        "text": "Theorem shared_counters before after:SharedStep before after->"
+      },
+      {
+        "line": 101,
+        "text": "Theorem shared_actual before after:SharedStep before after->"
+      },
+      {
+        "line": 116,
+        "text": "Inductive Step:State->Event->State->Prop:="
+      },
+      {
+        "line": 136,
+        "text": "Inductive Runs:State->list Event->State->Prop:="
+      },
+      {
+        "line": 140,
+        "text": "Definition PhaseGood s:=match pc s with"
+      },
+      {
+        "line": 149,
+        "text": "Definition Good initialLedger s:="
+      },
+      {
+        "line": 152,
+        "text": "Lemma initial_good common ledger drain:"
+      },
+      {
+        "line": 155,
+        "text": "Theorem one initialLedger before event after:"
+      },
+      {
+        "line": 180,
+        "text": "Theorem history initialLedger before events after:"
+      },
+      {
+        "line": 183,
+        "text": "Theorem ready common initialLedger initialDrain events e:"
+      },
+      {
+        "line": 194,
+        "text": "Theorem ready_lane common initialLedger initialDrain events e index h:"
+      },
+      {
+        "line": 206,
+        "text": "Theorem ready_handles common initialLedger initialDrain events e:"
+      },
+      {
+        "line": 226,
+        "text": "Lemma own_append first last:own(first++last)=own first++own last."
+      },
+      {
+        "line": 228,
+        "text": "Definition created tasks:=map(fun item=>TaskCreated(SourceParallelInstallTaskOrigins.handle item)"
+      },
+      {
+        "line": 230,
+        "text": "Definition head t tasks:=Nanos t::created tasks."
+      },
+      {
+        "line": 231,
+        "text": "Lemma created_snoc tasks h:created(tasks++[h])=created tasks++"
+      },
+      {
+        "line": 237,
+        "text": "Definition Shape phase events:=match phase with"
+      },
+      {
+        "line": 245,
+        "text": "Lemma shape_one initialLedger before event after past:"
+      },
+      {
+        "line": 261,
+        "text": "Theorem shape_history initialLedger before events after:"
+      },
+      {
+        "line": 272,
+        "text": "Theorem ready_order common initialLedger initialDrain events e:"
+      },
+      {
+        "line": 283,
+        "text": "Theorem postcommit_from_entry common initialLedger initialDrain events e times stride total"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelInstallSpawnPrefix.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelInstallSpawnPrefix.v",
+    "sha256": "00444cf793a443318ca728ad760799a5fdf5cbfb7d118cb4980399c593acfd43"
+  },
+  {
+    "bytes": 32845,
+    "declaration_anchors": [
+      {
+        "line": 56,
+        "text": "Definition Value:=SourceParallelReadWorkerProgram.Value."
+      },
+      {
+        "line": 57,
+        "text": "Inductive WorkerPC:="
+      },
+      {
+        "line": 73,
+        "text": "Record Task:=task{origin:SourceParallelInstallTaskOrigins.Origin;workerPC:WorkerPC}."
+      },
+      {
+        "line": 74,
+        "text": "Record State:=state{"
+      },
+      {
+        "line": 80,
+        "text": "Definition caller s:=SourceParallelCallerMachine.caller Value(common s)."
+      },
+      {
+        "line": 81,
+        "text": "Definition records s:=SourcePromiseFineSchedulerExecution.records(SourcePromiseCallerScheduler.shared(caller s))."
+      },
+      {
+        "line": 82,
+        "text": "Definition scheduler s:=SourceParallelInstallBody.scheduler"
+      },
+      {
+        "line": 84,
+        "text": "Definition cursor s:=SourceSchedulerQueueActorCursorEntry.cursor SourceParallelInstallBody.Packet(scheduler s)."
+      },
+      {
+        "line": 85,
+        "text": "Definition counts s:=SourceSchedulerGlobalState.counts SourceParallelInstallBody.Packet"
+      },
+      {
+        "line": 87,
+        "text": "Definition put(table:nat->option Task)(actor:nat)(value:Task):="
+      },
+      {
+        "line": 89,
+        "text": "Definition updated s actor value runtime:="
+      },
+      {
+        "line": 91,
+        "text": "Definition stopped runtime raw:=SourceParallelCallerMachine.state Value"
+      },
+      {
+        "line": 94,
+        "text": "Definition recorded s actor key action next:=SourceParallelCallerMachine.scheduled Value(common s)"
+      },
+      {
+        "line": 97,
+        "text": "Definition ticked s actor next:=SourceParallelCallerMachine.scheduled Value(common s)"
+      },
+      {
+        "line": 100,
+        "text": "Definition queued s next:=SourceParallelCallerMachine.scheduled Value(common s)"
+      },
+      {
+        "line": 102,
+        "text": "Definition resumed s actor:=SourceParallelCallerMachine.scheduled Value(common s)"
+      },
+      {
+        "line": 104,
+        "text": "Definition initial ds hash base gate jobs stride programs:=state"
+      },
+      {
+        "line": 108,
+        "text": "Lemma put_same table actor value:put table actor value actor=Some value."
+      },
+      {
+        "line": 110,
+        "text": "Lemma put_other table actor value observer:observer<>actor->"
+      },
+      {
+        "line": 113,
+        "text": "Lemma stopped_caller runtime raw:"
+      },
+      {
+        "line": 116,
+        "text": "Definition Waiting s observer key:=exists birth timing cont low high,"
+      },
+      {
+        "line": 122,
+        "text": "Inductive Step:State->nat->State->Prop:="
+      },
+      {
+        "line": 241,
+        "text": "Inductive Runs:State->list nat->State->Prop:="
+      },
+      {
+        "line": 247,
+        "text": "Theorem waiting_projection before actor after observer key:"
+      },
+      {
+        "line": 306,
+        "text": "Theorem caller_projection before actor after:"
+      },
+      {
+        "line": 370,
+        "text": "Theorem caller_history before actors after:Runs before actors after->"
+      },
+      {
+        "line": 378,
+        "text": "Theorem initialized_scheduler stride programs actors after:"
+      },
+      {
+        "line": 387,
+        "text": "Theorem initialized_counts stride programs actors after:"
+      },
+      {
+        "line": 396,
+        "text": "Theorem initialized_count_slot stride programs actors s key:"
+      },
+      {
+        "line": 408,
+        "text": "Theorem initial_reference_values stride programs actor:"
+      },
+      {
+        "line": 419,
+        "text": "Theorem actual_count_answer stride programs actors s actor key cell next index answer:"
+      },
+      {
+        "line": 429,
+        "text": "Theorem main_actor_absent before actor after:"
+      },
+      {
+        "line": 435,
+        "text": "Theorem reachable_main_separation stride programs actors after:"
+      },
+      {
+        "line": 443,
+        "text": "Theorem spawned_arguments s time lane handles:"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelWorkerClaimMachine.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelWorkerClaimMachine.v",
+    "sha256": "50a02d9d10d55b6d65f960bfa5bdf2ba3916ca12b615fb59d568cb77fc443669"
+  },
+  {
+    "bytes": 4350,
+    "declaration_anchors": [
+      {
+        "line": 10,
+        "text": "Inductive Priority:=Dedicated."
+      },
+      {
+        "line": 11,
+        "text": "Record Body:=body{shared:nat;noMark:bool;lane:nat;timing:SourceStats.WStats;"
+      },
+      {
+        "line": 13,
+        "text": "Definition worker sharedId marking laneId:="
+      },
+      {
+        "line": 15,
+        "text": "Record Origin:=origin{handle:nat;priority:Priority;code:Body}."
+      },
+      {
+        "line": 16,
+        "text": "Definition Ledger:=list Origin."
+      },
+      {
+        "line": 17,
+        "text": "Definition handles(ledger:Ledger):=map handle ledger."
+      },
+      {
+        "line": 18,
+        "text": "Definition Fresh h ledger:=~In h(handles ledger)."
+      },
+      {
+        "line": 19,
+        "text": "Definition allocate ledger h sharedId marking laneId:="
+      },
+      {
+        "line": 24,
+        "text": "Lemma ordered_handles sharedId marking first tasks:"
+      },
+      {
+        "line": 32,
+        "text": "Lemma ordered_snoc sharedId marking first tasks h:"
+      },
+      {
+        "line": 40,
+        "text": "Lemma ordered_nth sharedId marking first tasks index h:"
+      },
+      {
+        "line": 49,
+        "text": "Lemma snoc_nodup A(xs:list A)x:NoDup xs->~In x xs->NoDup(xs++[x])."
+      },
+      {
+        "line": 58,
+        "text": "Lemma appended_unique A(first last:list A):NoDup(first++last)->"
+      },
+      {
+        "line": 69,
+        "text": "Theorem allocation_fresh ledger h sharedId marking laneId:"
+      },
+      {
+        "line": 73,
+        "text": "Theorem allocation_retains ledger h sharedId marking laneId old:"
+      },
+      {
+        "line": 76,
+        "text": "Theorem ordered_lane sharedId marking tasks index h:"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelInstallTaskOrigins.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelInstallTaskOrigins.v",
+    "sha256": "3c0cbcaf6f461e88402c9291e067d50087d15b68303ae6420469d13e7044b046"
+  },
+  {
+    "bytes": 4261,
+    "declaration_anchors": [
+      {
+        "line": 15,
+        "text": "Definition Packet:=SourceDiagnosticInstallPacket.Packet."
+      },
+      {
+        "line": 16,
+        "text": "Record State:=mkState{"
+      },
+      {
+        "line": 24,
+        "text": "Definition Body who key s out packet continuation:="
+      },
+      {
+        "line": 27,
+        "text": "Definition Resources who s:="
+      },
+      {
+        "line": 33,
+        "text": "Theorem complete who key s cell:0<parts->key<length ds->"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelInstallBody.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelInstallBody.v",
+    "sha256": "c72c8b5676c2cf3b9dd6ebcfb7d54d578d4ce36d3366eb94f44932e924986795"
+  },
+  {
+    "bytes": 6199,
+    "declaration_anchors": [
+      {
+        "line": 10,
+        "text": "Inductive Control:=Begin|Waiting|Branch(value:nat)|LockRequest|Acquiring|Unlock|Notify|Done."
+      },
+      {
+        "line": 11,
+        "text": "Record State:=state{machine:SourcePromiseCallerScheduler.State;control:Control}."
+      },
+      {
+        "line": 12,
+        "text": "Definition wait s:=SourceParallelInstallBody.waiting(SourcePromiseFineSchedulerExecution.body(SourcePromiseCallerScheduler.shared s))."
+      },
+      {
+        "line": 13,
+        "text": "Definition mutex s:=SourceParallelInstallBody.mutex(SourcePromiseFineSchedulerExecution.body(SourcePromiseCallerScheduler.shared s))."
+      },
+      {
+        "line": 14,
+        "text": "Definition reading s raw:=SourcePromiseCallerScheduler.state(SourcePromiseFineSchedulerExecution.waiting(SourcePromiseCallerScheduler.shared s)raw)(SourcePromiseCallerScheduler.pending s)."
+      },
+      {
+        "line": 15,
+        "text": "Definition locking s raw:=SourcePromiseCallerScheduler.state(SourcePromiseFineSchedulerExecution.locked(SourcePromiseCallerScheduler.shared s)raw)(SourcePromiseCallerScheduler.pending s)."
+      },
+      {
+        "line": 19,
+        "text": "Inductive Step:State->State->Prop:="
+      },
+      {
+        "line": 30,
+        "text": "Theorem projected before after:Step before after->machine after=machine before \\/"
+      },
+      {
+        "line": 45,
+        "text": "Theorem pending before after:Step before after->SourcePromiseCallerScheduler.pending(machine after)=SourcePromiseCallerScheduler.pending(machine before)."
+      },
+      {
+        "line": 47,
+        "text": "Theorem scheduler before after:Step before after->SourceParallelInstallBody.scheduler(SourcePromiseFineSchedulerExecution.body(SourcePromiseCallerScheduler.shared(machine after)))=SourceParallelInstallBody.scheduler(SourcePromiseFineSchedulerExecution.body(SourcePromiseCallerScheduler.shared(machine before)))."
+      },
+      {
+        "line": 49,
+        "text": "Inductive Runs:State->State->Prop:=done:forall s,Runs s s|more:forall s mid out,Step s mid->Runs mid out->Runs s out."
+      },
+      {
+        "line": 50,
+        "text": "Theorem actual before after:Runs before after->SourcePromiseCallerScheduler.Runs mode fuel pins ds hash parts base gate jobs(machine before)(machine after)."
+      },
+      {
+        "line": 55,
+        "text": "Theorem pending_history before after:Runs before after->SourcePromiseCallerScheduler.pending(machine after)=SourcePromiseCallerScheduler.pending(machine before)."
+      },
+      {
+        "line": 57,
+        "text": "Theorem scheduler_history before after:Runs before after->SourceParallelInstallBody.scheduler(SourcePromiseFineSchedulerExecution.body(SourcePromiseCallerScheduler.shared(machine after)))=SourceParallelInstallBody.scheduler(SourcePromiseFineSchedulerExecution.body(SourcePromiseCallerScheduler.shared(machine before)))."
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourcePromiseSignalInstruction.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourcePromiseSignalInstruction.v",
+    "sha256": "1ce2a409a75bb49a982481dbc17b805b060c6278d07c418aabfeb96f8665690d"
+  },
+  {
+    "bytes": 3572,
+    "declaration_anchors": [
+      {
+        "line": 18,
+        "text": "Record State:=state{body:B.State;workers:nat->W.Phase}."
+      },
+      {
+        "line": 19,
+        "text": "Definition records s:=SourceSchedulerQueueActorPacketOrigin.records B.Packet(B.scheduler(body s))."
+      },
+      {
+        "line": 20,
+        "text": "Definition project s:=G.state(B.promises(body s))(workers s)(records s)."
+      },
+      {
+        "line": 21,
+        "text": "Definition working s owner out phase:=state(B.mkState out(B.scheduler(body s))(B.waiting(body s))(B.mutex(body s)))"
+      },
+      {
+        "line": 23,
+        "text": "Definition recorded s action scheduler:=state(B.mkState(B.promises(body s))scheduler(B.waiting(body s))(B.mutex(body s)))"
+      },
+      {
+        "line": 25,
+        "text": "Definition scheduled s scheduler:=state(B.mkState(B.promises(body s))scheduler(B.waiting(body s))(B.mutex(body s)))(workers s)."
+      },
+      {
+        "line": 26,
+        "text": "Definition waiting s out:=state(B.mkState(B.promises(body s))(B.scheduler(body s))out(B.mutex(body s)))(workers s)."
+      },
+      {
+        "line": 27,
+        "text": "Definition locked s out:=state(B.mkState(B.promises(body s))(B.scheduler(body s))(B.waiting(body s))out)(workers s)."
+      },
+      {
+        "line": 31,
+        "text": "Definition initial:=state(SourceParallelWorkerInitial.initial ds hash base gate jobs)(fun _=>W.Idle)."
+      },
+      {
+        "line": 32,
+        "text": "Inductive Step:State->State->Prop:="
+      },
+      {
+        "line": 45,
+        "text": "Inductive Trace:State->list State->State->Prop:="
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourcePromiseFineSchedulerExecution.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourcePromiseFineSchedulerExecution.v",
+    "sha256": "75429ca47f81421f912ec1dfae3b80c1c338cf37deb5280c54edda5ee64fff0a"
+  },
+  {
+    "bytes": 3079,
+    "declaration_anchors": [
+      {
+        "line": 10,
+        "text": "Definition scheduled s out:=SourcePromiseCallerScheduler.state(SourcePromiseFineSchedulerExecution.scheduled(SourcePromiseCallerScheduler.shared s)out)(SourcePromiseCallerScheduler.pending s)."
+      },
+      {
+        "line": 11,
+        "text": "Lemma same s:scheduled s(SourcePromiseCallerPhysical.scheduler s)=s."
+      },
+      {
+        "line": 16,
+        "text": "Theorem one before after:SourceSchedulerQueueActorAmbientExecution.Step SourceParallelInstallBody.Packet hash base gate ds jobs before after->"
+      },
+      {
+        "line": 27,
+        "text": "Theorem history before after:SourceSchedulerRecordTrace.Ambient SourceParallelInstallBody.Packet hash base gate ds jobs before after->"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourcePromiseCallerAmbient.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourcePromiseCallerAmbient.v",
+    "sha256": "3c7b848db7343a3072e402772e82edd48d8fdad0cf2eb543f049d000b63d85c1"
+  },
+  {
+    "bytes": 4219,
+    "declaration_anchors": [
+      {
+        "line": 14,
+        "text": "Record State:=state{caller:SourcePromiseCallerScheduler.State;live:SourceLiveMachine.State T;stop:SourceTypedRefProtocol.State bool unit;"
+      },
+      {
+        "line": 16,
+        "text": "Definition effect s:=SourceParallelEffectMachine.state T(SourcePromiseCallerScheduler.shared(caller s))(live s)(stop s)(self s)(counters s)."
+      },
+      {
+        "line": 17,
+        "text": "Definition scheduled s out:=state out(live s)(stop s)(self s)(counters s)."
+      },
+      {
+        "line": 18,
+        "text": "Lemma same s:scheduled s(caller s)=s."
+      },
+      {
+        "line": 20,
+        "text": "Definition initial ds hash base gate jobs stride programs:="
+      },
+      {
+        "line": 23,
+        "text": "Lemma initial_effect ds hash base gate jobs stride programs:"
+      },
+      {
+        "line": 29,
+        "text": "Inductive Step:State->State->Prop:="
+      },
+      {
+        "line": 35,
+        "text": "Inductive Trace:State->list State->State->Prop:=done:forall s,Trace s[s]s|more:forall s mid visits out,Step s mid->Trace mid visits out->Trace s(s::visits)out."
+      },
+      {
+        "line": 36,
+        "text": "Theorem caller_one before after:Step before after->caller after=caller before \\/ SourcePromiseCallerScheduler.Step mode fuel pins ds hash parts base gate jobs(caller before)(caller after)."
+      },
+      {
+        "line": 38,
+        "text": "Theorem callers before visits after:Trace before visits after->SourcePromiseCallerScheduler.Runs mode fuel pins ds hash parts base gate jobs(caller before)(caller after)."
+      },
+      {
+        "line": 43,
+        "text": "Theorem lift before after:SourcePromiseCallerScheduler.Runs mode fuel pins ds hash parts base gate jobs before after->forall s,caller s=before->"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelCallerMachine.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelCallerMachine.v",
+    "sha256": "bf28a34575655d65677538bc7dc709c7cbec6a2b7a27e5f7268de0716d3cb508"
+  },
+  {
+    "bytes": 14964,
+    "declaration_anchors": [
+      {
+        "line": 42,
+        "text": "Definition Packet:=SourceParallelInstallBody.Packet."
+      },
+      {
+        "line": 47,
+        "text": "Definition with_common s common:=W.state common(W.workers s)(W.origins s)(W.drainRef s)(W.mainPC s)."
+      },
+      {
+        "line": 48,
+        "text": "Definition with_queue s queue:=with_common s(W.queued s queue)."
+      },
+      {
+        "line": 49,
+        "text": "Definition with_stop s raw:=with_common s(W.stopped(W.common s)raw)."
+      },
+      {
+        "line": 50,
+        "text": "Definition with_mutex s mutex:=with_queue s(I.apply_mutex Packet(W.scheduler s)mutex)."
+      },
+      {
+        "line": 51,
+        "text": "Lemma queue_selected s queue:W.scheduler(with_queue s queue)=queue."
+      },
+      {
+        "line": 53,
+        "text": "Lemma stop_selected s raw:S.reference(with_stop s raw)=raw."
+      },
+      {
+        "line": 55,
+        "text": "Lemma stop_queue s raw:W.scheduler(with_stop s raw)=W.scheduler s."
+      },
+      {
+        "line": 57,
+        "text": "Lemma queue_stop s queue:S.reference(with_queue s queue)=S.reference s."
+      },
+      {
+        "line": 59,
+        "text": "Lemma mutex_count s mutex:B.count_reference(with_mutex s mutex)=B.count_reference s."
+      },
+      {
+        "line": 61,
+        "text": "Lemma stop_count s raw:B.count_reference(with_stop s raw)=B.count_reference s."
+      },
+      {
+        "line": 63,
+        "text": "Lemma stop_same s:with_stop s(S.reference s)=s."
+      },
+      {
+        "line": 65,
+        "text": "Lemma stop_twice s first second:with_stop(with_stop s first)second=with_stop s second."
+      },
+      {
+        "line": 68,
+        "text": "Inductive Phase:=OldPrefix|LockBegin|LockPending|StopBegin|StopPending|CountBegin|UnlockBegin."
+      },
+      {
+        "line": 69,
+        "text": "Record State:=state{runtime:W.State;phase:Phase}."
+      },
+      {
+        "line": 72,
+        "text": "Definition branch s(answer:bool):=if answer then state s UnlockBegin else"
+      },
+      {
+        "line": 74,
+        "text": "Lemma branch_count s answer:B.count_reference(runtime(branch s answer))=B.count_reference s."
+      },
+      {
+        "line": 76,
+        "text": "Lemma continuation_origin s requested acquired raw answer observer:"
+      },
+      {
+        "line": 82,
+        "text": "Definition Returned s:=exists answer,Q.actors Packet(W.scheduler s)who=Q.Ready(D.Return answer)."
+      },
+      {
+        "line": 83,
+        "text": "Definition Locked hash base gate ds jobs s:="
+      },
+      {
+        "line": 86,
+        "text": "Lemma locked_stop hash base gate ds jobs s raw:"
+      },
+      {
+        "line": 89,
+        "text": "Theorem count_entry hash base gate ds jobs s:"
+      },
+      {
+        "line": 98,
+        "text": "Theorem acquired_locked hash base gate ds jobs s answer acquired:"
+      },
+      {
+        "line": 120,
+        "text": "Inductive Step:State->State->Prop:="
+      },
+      {
+        "line": 136,
+        "text": "Inductive Runs:nat->State->State->Prop:="
+      },
+      {
+        "line": 139,
+        "text": "Theorem append n before middle m after:Runs n before middle->Runs m middle after->Runs(n+m)before after."
+      },
+      {
+        "line": 144,
+        "text": "Theorem old_prefix s actors out:W.Runs ds hash base gate jobs sharedId noMark s actors out->"
+      },
+      {
+        "line": 150,
+        "text": "Theorem stop_ticks raw events out:T.Runs bool unit raw events out->forall s,S.reference s=raw->"
+      },
+      {
+        "line": 163,
+        "text": "Theorem stop_complete hash0 base0 gate0 ds0 jobs0 s value:"
+      },
+      {
+        "line": 191,
+        "text": "Theorem idle_physical s operation mutex answer:"
+      },
+      {
+        "line": 205,
+        "text": "Theorem stop_physical s raw event:H.Step bool unit(S.reference s)event raw->"
+      },
+      {
+        "line": 213,
+        "text": "Theorem initialized_ordered stride programs actors s birth timing low high:"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelWorkerWaitEntryPhases.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceParallelWorkerWaitEntryPhases.v",
+    "sha256": "b3c3329f48366e8b05fa3d770cdf342abb458b5708248e57c3491900553a61e9"
+  },
+  {
+    "bytes": 10676,
+    "declaration_anchors": [
+      {
+        "line": 18,
+        "text": "Definition Executed before after continuation:=exists published signalled,"
+      },
+      {
+        "line": 22,
+        "text": "Theorem actual before after continuation:Executed before after continuation->"
+      },
+      {
+        "line": 30,
+        "text": "Theorem packet_exact before after continuation final:"
+      },
+      {
+        "line": 41,
+        "text": "Theorem complete before:"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourcePromiseInstallerControlledTail.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourcePromiseInstallerControlledTail.v",
+    "sha256": "a9a5b5178f16432ff1f516e3246eec5b1f4f005d791458f7ae3765ad0d5cb7f9"
+  },
+  {
+    "bytes": 19667,
+    "declaration_anchors": [
+      {
+        "line": 57,
+        "text": "Theorem tick_pending q ticker raw event:"
+      },
+      {
+        "line": 79,
+        "text": "Theorem tick_request_fit hash base gate ds jobs q ticker raw event:"
+      },
+      {
+        "line": 96,
+        "text": "Theorem acquired_resources hash base gate ds jobs q actor acquired:"
+      },
+      {
+        "line": 113,
+        "text": "Theorem protected_count hash base gate ds jobs q:"
+      },
+      {
+        "line": 124,
+        "text": "Lemma no_modify_tick q ticker callback raw event:"
+      },
+      {
+        "line": 134,
+        "text": "Theorem protected_tick_get hash base gate ds jobs q ticker raw event:"
+      },
+      {
+        "line": 149,
+        "text": "Theorem refresh_frames q raw event next:"
+      },
+      {
+        "line": 162,
+        "text": "Theorem refresh_control hash base gate ds jobs reader q phase ticker raw event next:"
+      },
+      {
+        "line": 173,
+        "text": "Theorem refresh_value hash base gate ds jobs reader q phase ticker raw event next:"
+      },
+      {
+        "line": 185,
+        "text": "Theorem refresh_invariant hash base gate ds jobs reader q phase ticker raw event next:"
+      },
+      {
+        "line": 200,
+        "text": "Theorem refresh_coherent hash base gate ds jobs reader q phase ticker raw event next:"
+      },
+      {
+        "line": 223,
+        "text": "Definition Retained reader(s:L.State Payload):Prop:=match L.phase Payload s with"
+      },
+      {
+        "line": 228,
+        "text": "Theorem invocation_clears q reader raw:"
+      },
+      {
+        "line": 235,
+        "text": "Theorem retained_one reader before after:"
+      },
+      {
+        "line": 244,
+        "text": "Lemma refresh_reply q ticker raw event next reader answer:"
+      },
+      {
+        "line": 256,
+        "text": "Theorem refresh_retained reader q phase ticker raw event next:"
+      },
+      {
+        "line": 265,
+        "text": "Theorem held_read_one hash base gate ds jobs reader before after:"
+      },
+      {
+        "line": 276,
+        "text": "Theorem held_refresh hash base gate ds jobs reader q phase ticker raw event next:"
+      },
+      {
+        "line": 295,
+        "text": "Theorem foreign_request_invariant hash base gate ds jobs reader q phase requester previous requested:"
+      },
+      {
+        "line": 316,
+        "text": "Lemma mutex_coherent reader q phase mutex:"
+      },
+      {
+        "line": 321,
+        "text": "Lemma mutex_retained reader q phase mutex:"
+      },
+      {
+        "line": 326,
+        "text": "Theorem held_foreign_request hash base gate ds jobs reader q phase requester previous requested:"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorHeldReadInterference.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerQueueActorHeldReadInterference.v",
+    "sha256": "a068a4c21202d8e3c57505fe536434457185900f1e7f28a98d7b4a9ed5976948"
+  },
+  {
+    "bytes": 4615,
+    "declaration_anchors": [
+      {
+        "line": 10,
+        "text": "Inductive Operation:=Request|Acquire|Release|Wait|Wake(sleeper:nat)|NotifyAll."
+      },
+      {
+        "line": 11,
+        "text": "Definition run operation who mutex:=match operation with"
+      },
+      {
+        "line": 14,
+        "text": "Definition Allowed operation s:Prop:=match operation with"
+      },
+      {
+        "line": 16,
+        "text": "Definition replace s mutex:=SourceDeferredConcurrentRefs.mkState(SourceSchedulerDeferredLock.sync(SourceDeferredConcurrentRefs.control s)mutex)(SourceDeferredConcurrentRefs.tree_ref s)(SourceDeferredConcurrentRefs.count_ref s)."
+      },
+      {
+        "line": 17,
+        "text": "Theorem raw operation who s mutex:Allowed operation s->run operation who(SourceSchedulerDeferredLock.mutex(SourceDeferredConcurrentRefs.control s))=Some mutex->SourceDeferredConcurrentExecution.Step s(replace s mutex)."
+      },
+      {
+        "line": 27,
+        "text": "Theorem waiting_other s who out:SourceSchedulerMutex.wait who s=Some out->forall observer,observer<>who->SourceSchedulerMutex.threads out observer=SourceSchedulerMutex.threads s observer."
+      },
+      {
+        "line": 33,
+        "text": "Theorem acquiring operation who s out observer:observer<>who->run operation who s=Some out->"
+      },
+      {
+        "line": 44,
+        "text": "Theorem other_awake operation who s out observer:observer<>who->run operation who s=Some out->"
+      }
+    ],
+    "path": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerIdleMutexActions.v",
+    "realpath": "/workspace/conleche-to-hol-rocq/rocq/SourceSchedulerIdleMutexActions.v",
+    "sha256": "26e582af14bb42f8fe31f92bab5c16f09b9af86277dcb9b02d73be2c659ba457"
+  }
+]

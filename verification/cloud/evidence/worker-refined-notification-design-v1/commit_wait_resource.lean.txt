@@ -1,0 +1,17 @@
+partial def waitDone (sh : Shared mode ds B S vis) (cst : IO.Ref (Array Nat)) (k : Nat) :
+    IO (Option (WRes mode ds B S vis)) := do
+  match sh.state[k]? with
+  | none => return none
+  | some st =>
+    if let .done q ← st.get then return some q
+    let t0 ← IO.monoNanosNow
+    sh.commitWait.set (k + 1)
+    sh.commitLock.lock
+    let rec sleep : IO (WRes mode ds B S vis) := do
+      if let .done q ← st.get then return q
+      sh.commitCv.wait sh.commitLock
+      sleep
+    let q ← sleep
+    sh.commitLock.unlock
+    sh.commitWait.set 0
+    let t1 ← IO.monoNanosNow
