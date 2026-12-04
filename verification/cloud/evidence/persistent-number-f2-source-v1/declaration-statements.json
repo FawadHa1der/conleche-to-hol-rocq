@@ -1,0 +1,215 @@
+{
+  "AguaLArenaNameNumberPromotionBracket": {
+    "direct_imports": [
+      "AguaCheckerSourcePart040",
+      "AguaL",
+      "AguaLArenaMemory",
+      "AguaLArenaPool",
+      "AguaLArenaWriteRecordValue",
+      "AguaLCoreGrowth",
+      "AguaLFrontIdGet",
+      "AguaLStage",
+      "X64Words"
+    ],
+    "line_count": 101,
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNameNumberPromotionBracket.v",
+    "print_assumptions_targets": [
+      "AguaLArenaNameNumberPromotionBracket.pi_nnum_literal",
+      "AguaLArenaNameNumberPromotionBracket.pi_nnum_body_success",
+      "AguaLArenaNameNumberPromotionBracket.pi_nnum_bracket_words",
+      "AguaLArenaNameNumberPromotionBracket.pi_nnum_literal_success"
+    ],
+    "proof_qed_pairs": 4,
+    "sha256": "53f55dee8fcdfa3b02d9cd9ce68d7e4af76c3fd0958d5d3af1988f0a535df62b",
+    "statements": {
+      "pi_nnum_body_success": {
+        "sha256": "f241bfc364af7e3cc7e30c28ca0ebe5fc5d6b52b89175d4a656e2d25bf2f1a57",
+        "text": "Theorem pi_nnum_body_success p k ready signal final :\n step p k piNNumBody ready=Ok(signal,final) ->\n exists saved values after,PiNNumBracket p k ready saved values after /\\\n signal=Returned[hd(W 0)values] /\\ final=piNNumRestored after values saved."
+      },
+      "pi_nnum_bracket_words": {
+        "sha256": "6d6839b4c82d546f25806e25bdc721f78f6dd100208a31036344415a87bab88c",
+        "text": "Theorem pi_nnum_bracket_words p k ready saved values after :\n PiNNumBracket p k ready saved values after ->\n scratchFlag(heap ready)=saved /\\\n scratchFlag(heap(piNNumCleared ready saved))=W 0 /\\\n scratchFlag(heap(piNNumRestored after values saved))=saved."
+      },
+      "pi_nnum_literal": {
+        "sha256": "0d13550d45132bf49b7df662a752d09a7e68994a090eeb7be3a31188d9279cef",
+        "text": "Theorem pi_nnum_literal : exactPiNNum=AguaCheckerSourceFn1281."
+      },
+      "pi_nnum_literal_success": {
+        "sha256": "cabdd1b41e1d15c48b36242be94f480223c203586c81b33331a8c214bc8fb1eb",
+        "text": "Theorem pi_nnum_literal_success p totalFuel state parent num returned final :\n lookup p \"pi_nnum\"=Some AguaCheckerSourceFn1281 ->\n invoke p(exec p totalFuel)\"pi_nnum\"[parent;num]state=Ok(returned,final) ->\n locals final=locals state /\\ exists fuel saved values after,totalFuel=Datatypes.S fuel /\\\n PiNNumBracket p(exec p fuel)(State(heap state)(localsInit[parent;num]))saved values after /\\\n returned=[hd(W 0)values] /\\ heap final=set64(heap after)(tier0 1)(W 1)saved."
+      }
+    }
+  },
+  "AguaLArenaPersistentNumberActual": {
+    "direct_imports": [
+      "AguaL",
+      "AguaLArenaHandle",
+      "AguaLArenaNameFreshView",
+      "AguaLArenaNameGraph",
+      "AguaLArenaNameGraphAppend",
+      "AguaLArenaNameReflag",
+      "AguaLArenaNameStores",
+      "AguaLArenaNumberFindCode",
+      "AguaLArenaNumberFreshDenotation",
+      "AguaLArenaNumberInternCode",
+      "AguaLArenaNumberPushCode",
+      "AguaLArenaPairFind",
+      "AguaLArenaProtectedObservations",
+      "AguaLArenaSchema",
+      "AguaLArenaSchemas",
+      "AguaLArenaTable",
+      "AguaLArenaTypedNameIntern",
+      "AguaLArenaTypedNameInternAppend",
+      "AguaLArenaTypedNameInternTables",
+      "AguaLArenaTypedNameLevelStore",
+      "AguaLArenaTypedNameNumberKeys",
+      "AguaLArenaTypedNameNumberProjection",
+      "AguaLArenaTypedNameOperations",
+      "AguaLArenaTypedNameProjection",
+      "AguaLArenaTypedNamePromotionWF",
+      "AguaLArenaTypedNameRank",
+      "AguaLArenaWordInternModel",
+      "AguaLTypedNameNumberInternExecution",
+      "AguaLTypedNameNumberInternModel",
+      "X64Words"
+    ],
+    "line_count": 141,
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaPersistentNumberActual.v",
+    "print_assumptions_targets": [
+      "AguaLArenaPersistentNumberActual.promotion_number_entries_fit_p",
+      "AguaLArenaPersistentNumberActual.promotion_number_find_off",
+      "AguaLArenaPersistentNumberActual.promotion_number_off_append_graph",
+      "AguaLArenaPersistentNumberActual.promotion_number_after_off_projection",
+      "AguaLArenaPersistentNumberActual.promotion_number_outcome_off",
+      "AguaLArenaPersistentNumberActual.promotion_number_actual_off"
+    ],
+    "proof_qed_pairs": 6,
+    "sha256": "bb22aa46f14098797776cb5c851d4a5add57a0fe2f4dde06e80f78af169ab339",
+    "statements": {
+      "promotion_number_actual_off": {
+        "sha256": "1359a90ed2563794b655d4f1d7cb262ecab9328123aea4781f6fcb5e08464a1f",
+        "text": "Theorem promotion_number_actual_off hashes st rank parent num p fuel name findName pushName pb sb s values final :\n NPromotionWFAt hashes st rank -> NStoreNumbersFit st ->\n NameStores(nStoreGraph(nReflag st false))(heap s) ->\n WordBases(constructorSchema CNum)pb sb ->\n lookup p findName=Some exactNumberFind -> lookup p pushName=Some completeNumberPush ->\n lookup p name=Some(exactNumberIntern findName pushName pb sb) ->\n invoke p(exec p fuel)name[encode parent;num]s=Ok(values,final) ->\n exists h offAfter,values=[encode h] /\\ locals final=locals s /\\\n nStoreInternChecked hashes(nReflag st false)(numberQuery parent num)=Some(h,offAfter) /\\\n NameStores(nStoreGraph offAfter)(heap final) /\\ ConstructorFrame CNum(heap s)(heap final)."
+      },
+      "promotion_number_after_off_projection": {
+        "sha256": "74aafa0a5ccf88d32d6a24569de2b301e86b2e852f480136147450548f916cb9",
+        "text": "Theorem promotion_number_after_off_projection hashes st rank m parent num :\n NPromotionWFAt hashes st rank -> NStoreNumbersFit st ->\n NameStores(nStoreGraph(nReflag st false))m ->\n nStoreCapOK(nReflag st false)(numberQuery parent num) ->\n numberAfter(nStoreGraph(nReflag st false))m false(encode parent)num\n  (nStoreDerOfView hashes(nReflag st false)(numberQuery parent num))=\n nStoreGraph(nStoreAppend hashes(nReflag st false)(numberQuery parent num))."
+      },
+      "promotion_number_entries_fit_p": {
+        "sha256": "8952e6ddb25c5fc2f93138e7f70b8f72ccbad01280fa6206024c9c71b84e90aa",
+        "text": "Theorem promotion_number_entries_fit_p hashes st rank :\n NPromotionWFAt hashes st rank -> NStoreNumbersFit st ->\n NumberEntriesFit(entries(nNums(nPers st)))."
+      },
+      "promotion_number_find_off": {
+        "sha256": "0d2cfee44dc3af342ef88892ca6520fb4e71b916c4c7aca2b9ef78e9ab5be9bf",
+        "text": "Theorem promotion_number_find_off hashes st rank parent num :\n NPromotionWFAt hashes st rank -> NStoreNumbersFit st ->\n find pairEq(numRows(persistentNames(nStoreGraph(nReflag st false))))(encode parent,num)=\n nTableFind(nPers st)(numberQuery parent num)."
+      },
+      "promotion_number_off_append_graph": {
+        "sha256": "a8f77f00bbec4e87ec060e1375d0d5d3f3f50bfc7ede69cd26436079254862b8",
+        "text": "Lemma promotion_number_off_append_graph hashes st parent num :\n NumberEntriesFit(entries(nNums(nPers st))) ->\n nStoreGraph(nStoreAppend hashes(nReflag st false)(numberQuery parent num))=\n appendNameGraph(nStoreGraph(nReflag st false))false(NodeNum(encode parent)num)\n  (nStoreDerOfView hashes(nReflag st false)(numberQuery parent num))\n  (nStoreFresh(nReflag st false)(numberQuery parent num))."
+      },
+      "promotion_number_outcome_off": {
+        "sha256": "c82421f3b8d66071a412015ee898cd409e9c06ab750f1aab395a4504acb01776",
+        "text": "Theorem promotion_number_outcome_off hashes st rank parent num value m mf :\n NPromotionWFAt hashes st rank -> NStoreNumbersFit st ->\n NameStores(nStoreGraph(nReflag st false))m ->\n NumberActualOutcome(nStoreGraph(nReflag st false))m(encode parent)num\n  (nStoreDerOfView hashes(nReflag st false)(numberQuery parent num))value mf ->\n PersistentNumberOffPost hashes st parent num value mf."
+      }
+    }
+  },
+  "AguaLArenaPersistentNumberPoolFrame": {
+    "direct_imports": [
+      "AguaL",
+      "AguaLArenaMemory",
+      "AguaLArenaPool",
+      "AguaLArenaPoolGrow0",
+      "AguaLArenaProtectedMemory",
+      "AguaLArenaProtectedObservations",
+      "AguaLArenaSchema",
+      "AguaLArenaSchemas",
+      "AguaLArenaSlots",
+      "X64Words"
+    ],
+    "line_count": 48,
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaPersistentNumberPoolFrame.v",
+    "print_assumptions_targets": [
+      "AguaLArenaPersistentNumberPoolFrame.number_constructor_pool_arrays",
+      "AguaLArenaPersistentNumberPoolFrame.number_constructor_pool_frontiers",
+      "AguaLArenaPersistentNumberPoolFrame.number_constructor_pool_keep",
+      "AguaLArenaPersistentNumberPoolFrame.number_constructor_pool_ok"
+    ],
+    "proof_qed_pairs": 4,
+    "sha256": "504cb9c3f257f9971b05f4131727faa644bb2a6e386048d77e30c651ea469e6d",
+    "statements": {
+      "number_constructor_pool_arrays": {
+        "sha256": "636eace2b5cdf8fe1de0cbc4f0b15446611ab111777b8137283cf4c1f31df70c",
+        "text": "Theorem number_constructor_pool_arrays m final:ConstructorFrame CNum m final ->\n words final(tier0 0)=words m(tier0 0) /\\\n words final(Tiered 0 true)=words m(Tiered 0 true) /\\\n words final(tier0 62)=words m(tier0 62)."
+      },
+      "number_constructor_pool_frontiers": {
+        "sha256": "1072a283c51850410e0ad2d4fbfeca2b7580c4574c281fc0e44bacabc5528f25",
+        "text": "Theorem number_constructor_pool_frontiers m final:ConstructorFrame CNum m final ->\n poolTop final=poolTop m /\\ poolSavedTop final=poolSavedTop m."
+      },
+      "number_constructor_pool_keep": {
+        "sha256": "af8fa9d8b6f6c028b04358237df5ac1464ec328be3c40d6863dd9f91d0076a6e",
+        "text": "Theorem number_constructor_pool_keep m final:ConstructorFrame CNum m final -> PoolSlKeep m final."
+      },
+      "number_constructor_pool_ok": {
+        "sha256": "f4490d8ea04c7a8efa294eecabd28c4dfb49460b8cb99cb26da06b7621cc81eb",
+        "text": "Theorem number_constructor_pool_ok m final:ConstructorFrame CNum m final -> PoolOK m -> PoolOK final."
+      }
+    }
+  },
+  "AguaLArenaPersistentNumberPromotion": {
+    "direct_imports": [
+      "AguaCheckerSourcePart040",
+      "AguaL",
+      "AguaLArenaHandle",
+      "AguaLArenaMemory",
+      "AguaLArenaNameGraph",
+      "AguaLArenaNameLiveSliceFrame",
+      "AguaLArenaNameNumberPromotionBracket",
+      "AguaLArenaNameReflag",
+      "AguaLArenaNameStores",
+      "AguaLArenaNameStringSlices",
+      "AguaLArenaNumberFindCode",
+      "AguaLArenaNumberInternCode",
+      "AguaLArenaNumberPushCode",
+      "AguaLArenaPersistentNumberActual",
+      "AguaLArenaPersistentNumberPoolFrame",
+      "AguaLArenaPool",
+      "AguaLArenaPoolGrow0",
+      "AguaLArenaProtectedObservations",
+      "AguaLArenaSchema",
+      "AguaLArenaSchemas",
+      "AguaLArenaSlots",
+      "AguaLArenaStoreReflag",
+      "AguaLArenaTypedNameDenotation",
+      "AguaLArenaTypedNameIntern",
+      "AguaLArenaTypedNameInternAppend",
+      "AguaLArenaTypedNameLevelStore",
+      "AguaLArenaTypedNameNumberKeys",
+      "AguaLArenaTypedNameOperations",
+      "AguaLArenaTypedNamePersistentDenotation",
+      "AguaLArenaTypedNamePersistentOps",
+      "AguaLArenaTypedNamePersistentOverlays",
+      "AguaLArenaTypedNamePersistentWF",
+      "AguaLArenaTypedNameProjection",
+      "AguaLArenaTypedNamePromotionWF",
+      "AguaLArenaTypedNameRank",
+      "AguaLArenaTypedNameStringBytes",
+      "AguaLArenaWordInternModel",
+      "AguaLCoreGrowth",
+      "AguaLTypedNameNumberInternModel",
+      "AguaLTypedNameStringQuery",
+      "X64Words"
+    ],
+    "line_count": 159,
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaPersistentNumberPromotion.v",
+    "print_assumptions_targets": [
+      "AguaLArenaPersistentNumberPromotion.pi_nnum_persistent_success"
+    ],
+    "proof_qed_pairs": 1,
+    "sha256": "ef938202970c8a28341c1cc9996b932582c6d7e81fb93a37f14a74ceb5ff0470",
+    "statements": {
+      "pi_nnum_persistent_success": {
+        "sha256": "075a253541b3eb8cb83413f7c0b0c33a09e815b608b6ab8522fb77830e353755",
+        "text": "Theorem pi_nnum_persistent_success hashes st rank parent num p totalFuel state returned final :\n NPromotionWFAt hashes st rank -> NStoreNumbersFit st ->\n NLive st parent -> persistent parent=true ->\n NameStores(nStoreGraph st)(heap state) -> NameStringSlices(heap state) -> PoolOK(heap state) ->\n lookup p \"pi_nnum\"=Some AguaCheckerSourceFn1281 ->\n WordBases(constructorSchema CNum)(W 134217728)(W 2281701376) ->\n lookup p \"nnum_find\"=Some exactNumberFind -> lookup p \"nnum_push\"=Some completeNumberPush ->\n lookup p \"intern_nnum\"=Some(exactNumberIntern \"nnum_find\" \"nnum_push\"(W 134217728)(W 2281701376)) ->\n invoke p(exec p totalFuel)\"pi_nnum\"[encode parent;num]state=Ok(returned,final) ->\n exists h ns fuel saved offAfter interAfter,\n  PersistentNumberPromotion hashes st rank p totalFuel state parent num returned final\n   h ns fuel saved offAfter interAfter."
+      }
+    }
+  }
+}
