@@ -107,6 +107,13 @@ progress is not claimed restored by that mapping.
   evidence at the end and rejects nested directory symlinks. The actual replay
   gate binds this verifier explicitly in `static32-root-execution-gate-v1.json`;
   no static32 proof result has been accepted.
+  The source-only reconstruction map after this prospective prefix now binds
+  all 516 exports from 100 remaining mathematical sources. Its first version
+  missed ten unqualified stage1-success names and was rejected. Version 2
+  derives ownership from the exact historical producer selections, preserves
+  the printed names, and passes fourteen pure checks plus root source review.
+  This is a future reconstruction map, not an accepted replay or a resolution
+  of historical registry identity. See `hol-after-242-reconstruction-design-v2.md`.
 
 ## Reconstruction and remaining work
 
@@ -393,6 +400,13 @@ old worker constructors to derive actual Get fit, availability, reference histor
 and preserved `Good` from initialized execution. This closes only the proposed
 stop slice at source-review level; actual proof checking and the queue/count
 and notification invariants remain pending.
+The queue/count design v2 now explicitly requires a returned queue local,
+distinct actors and the actual mutex request for its foreign-request frame.
+Root and independent review authorize six local source-development items:
+pending caller/request identification, acquisition exclusion, absent writers,
+phase-independent count refresh, and exact reply/request frames. These are
+not yet implemented or checked; full sixteen-rule preservation stays separate.
+See `WORKER_REFINED_QUEUE_COUNT_DESIGN_V2.md`.
 
 A separate Main-origin certificate issuer v2 passed independent source review
 and 39 synthetic checks. The first candidate's late-hash and hardlink failures
@@ -405,15 +419,38 @@ synthetic tests demonstrated late compiler-log mutation and an extra evidence
 attempt being accepted. Its source and diagnostics are preserved. A separate
 issuer/consumer version pair is being prepared to retain complete final evidence
 and inventory checks through publication; no actual reuse is authorized yet.
+The second consumer also failed independent tests: its separate final kernel
+observer omitted raw kernel evidence from the retained closure, and a directory
+symlink added before startup could expose a toolchain file omitted by the old
+inventory. Both counterexamples are preserved. They also qualify the inherited
+issuer v3 inventory claim. A separate issuer v4 and consumer v3 are under source
+development; no actual certificate or consumer authorization exists.
 
 The native follow-on fixture catalogue and pure outcome contracts are reviewed.
 They distinguish 681 logical fixtures, expected-code checks, broader comparison
 lanes, abnormal reference behavior and actual native crashes. Runtime and
-classifier candidates remain separate source-only work. The reviewed helper
+classifier sources passed independent and root review; their 48 supplied tests
+exercise the runtime and pure classifier, not actual fixture correspondence.
+The reviewed helper
 isolation design uses fresh source-only checkouts and private caches to build
 explicit helper closures; accepted default-build trees must remain unchanged
 and re-auditable. No helper staging or native follow-on execution has occurred.
 The missing con-agua default build and actual audit remain prerequisites.
+The first staging auditor was rejected after persistent late source, Git, log,
+layout and returned-anchor mutations escaped its final checks. Its frozen
+source and 36 counterexamples are preserved. A separate auditor v2 retains
+the complete source/tool/default-evidence closure through a final filesystem
+pass and passed independent and root source review, with eight guarded tests
+covering 72 late mutations. Staging resource approval,
+concrete helper-build dispatch and actual fixture execution remain pending.
+
+The additive HOL fitted-tag representative design has also passed root review.
+It derives a fitting index-list representative and concrete graph-value
+application from fitted-union membership, retaining exact generated/stored
+metadata premises. It assumes no tuple injectivity, completed recursion kit,
+semantic endpoint or fuel bound. Implementation and independent source review
+are in progress; fresh compilation and whole GraphRecKit/fold correspondence
+remain open. See `HOL_GRAPHREC_TAG_RETURN_PROPOSAL_V1.md`.
 
 ## Resume discipline
 
