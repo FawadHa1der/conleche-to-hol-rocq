@@ -1,0 +1,111 @@
+--- frozen355/rocq_main_origin_certificate_v3.py
++++ separate-v4/rocq_main_origin_certificate_v4.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Version 3 one-generation Main reference certificate; never compiles or checks proofs.
++"""Version 4 one-generation Main reference certificate; never compiles or checks proofs.
+ 
+ Requires explicit independently reviewed anchors and a concrete separately
+ reviewed consumer. Old verifiers and their no-chaining contracts stay frozen.
+@@ -26,9 +26,9 @@
+     raise RuntimeError('frozen Main auditor changed')
+ import review_rocq_main_extension as main_audit
+ 
+-SCHEMA = 'rocq_main_origin_certificate_v3'
+-REQUEST_SCHEMA = 'rocq_main_origin_certificate_request_v3'
+-CONSUMER_SOURCE = CLOUD / 'rocq_extend_main_certified_v2.py'
++SCHEMA = 'rocq_main_origin_certificate_v4'
++REQUEST_SCHEMA = 'rocq_main_origin_certificate_request_v4'
++CONSUMER_SOURCE = CLOUD / 'rocq_extend_main_certified_v3.py'
+ FLAGS = {'proof_acceptance': False, 'full_port_complete': False}
+ REF_KEYS = {'result', 'identity', 'request', 'audit', 'acceptance', 'terminal', 'launch',
+             'consumer_source', 'consumer_review'}
+@@ -41,6 +41,42 @@
+     if sha(__file__) != SELF_SHA or sha(CLOUD / 'review_rocq_main_extension.py') != AUDITOR_SHA:
+         fail('certificate issuer or frozen auditor changed')
+     main_audit.code_guard()
++
++def supported_prefix_topology(prefix):
++    """Metadata-only guard for the frozen bin/lib rglob inventory domain.
++
++    Prefix, ancestors and the bin/lib scan roots keep their existing alias
++    semantics. Below those roots, a directory alias would hide descendants
++    from the frozen inventory; refuse it rather than follow it. File aliases
++    must resolve to regular files and remain subject to existing byte/path pins.
++    """
++    def visit(directory):
++        for path in directory.iterdir():
++            mode = path.lstat().st_mode
++            if stat.S_ISDIR(mode):
++                visit(path)
++            elif stat.S_ISREG(mode):
++                continue
++            elif stat.S_ISLNK(mode):
++                try:
++                    target_mode = path.stat().st_mode
++                except (OSError, RuntimeError):
++                    fail('unsupported dangling/cyclic toolchain alias: ' + str(path))
++                if stat.S_ISDIR(target_mode):
++                    fail('unsupported nested toolchain directory alias: ' + str(path))
++                if not stat.S_ISREG(target_mode):
++                    fail('unsupported nonregular toolchain alias target: ' + str(path))
++            else:
++                fail('unsupported nonregular toolchain node: ' + str(path))
++    for name in ('bin', 'lib'):
++        root = Path(prefix) / name
++        try:
++            mode = root.stat().st_mode
++        except (OSError, RuntimeError):
++            fail('unsupported missing/cyclic toolchain scan root: ' + str(root))
++        if not stat.S_ISDIR(mode):
++            fail('toolchain scan root must resolve to a directory: ' + str(root))
++        visit(root)
+ 
+ def exact(row, expected, label):
+     # JSON equality alone equates bool with int and ignores some type mistakes.
+@@ -99,6 +135,7 @@
+     return parsed
+ 
+ def absorb_report(audit, report):
++    supported_prefix_topology(Path(report['prefix']))
+     for path, binding in report['path_bindings'].items():
+         audit.bind(path)
+         exact(audit.binding(Path(path)), binding, 'Main observed lexical binding')
+@@ -119,6 +156,7 @@
+     keys(spec['bindings'], REF_KEYS, 'certificate bindings')
+     bindings = spec['bindings']
+     prefix = main_audit.path_arg(spec['prefix'], audit)
++    supported_prefix_topology(prefix)
+     # Fail closed before origin traversal unless the selected concrete consumer
+     # exists and carries a separately anchored, issuer-specific source review.
+     consumer = ref(bindings['consumer_source'], audit)
+@@ -237,7 +275,9 @@
+         modules[name] = row
+     # A second complete audited reconstruction preserves all ultimate chains;
+     # no digest-only shortcut or mutable one-time baseline is substituted.
++    supported_prefix_topology(prefix)
+     exact(main_audit.verify_completed_main_extension(*args), report, 'second complete Main pass')
++    supported_prefix_topology(prefix)
+     audit.recheck()
+     code_guard()
+     audit.check_bindings()
+@@ -376,15 +416,18 @@
+     for lexical_path, binding in payload['path_bindings'].items():
+         audit.bind(lexical_path)
+         exact(audit.binding(Path(lexical_path)), binding, 'persistent origin path binding')
++    supported_prefix_topology(Path(payload['prefix']))
+     audit.absorb({'metadata': payload['metadata_sha256'], 'artifacts': payload['artifact_sha256']})
+     audit.recheck()
++    supported_prefix_topology(Path(payload['prefix']))
+     if main_audit.full.fresh.libraries(Path(payload['prefix'])) != payload['library_sha256']:
+         fail('complete toolchain changed after certificate verification')
++    supported_prefix_topology(Path(payload['prefix']))
+     code_guard()
+     for owned_path, identity in owned.items():
+         exact(exclusive_file_identity(owned_path), identity, 'final certificate/snapshot identity')
+     audit.check_bindings()
+-    return {'schema': 'verified_main_origin_certificate_v3', 'certificate': str(path),
++    return {'schema': 'verified_main_origin_certificate_v4', 'certificate': str(path),
+         'certificate_sha256': expected_sha, 'certificate_identity': certificate_identity,
+         'issuer_sha256': SELF_SHA, 'payload': payload,
+         'metadata_sha256': audit.metadata, 'artifact_sha256': audit.artifacts,

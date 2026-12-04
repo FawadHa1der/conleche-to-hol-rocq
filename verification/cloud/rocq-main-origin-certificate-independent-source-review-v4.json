@@ -1,0 +1,115 @@
+{
+  "schema": "rocq_main_origin_certificate_independent_source_review_v4",
+  "status": "rejected_terminal_topology_guard_order_in_three_public_paths",
+  "recorded_utc": "2026-12-04T04:32:29.287047+00:00",
+  "candidate": {
+    "path": "verification/cloud/rocq_main_origin_certificate_v4.py",
+    "sha256": "fdd68a50d550ba4dd392fb0af28e6c005d388b61849c83553fa2f25960ae7de2"
+  },
+  "contract": {
+    "path": "verification/cloud/ROCQ_MAIN_ORIGIN_CERTIFICATE_CONTRACT_V4.md",
+    "sha256": "4a5305211a1256fdfea63f81bb49f99351ea9dfef4e7d89f33984fc071b1922b"
+  },
+  "source_freeze": {
+    "path": "verification/cloud/evidence/main-origin-certificate-source-v4/source-freeze.json",
+    "sha256": "ddbca7ade30b80c31505f8e1491dd25a1475424fea4a6e86d9a2b766a6ec7c29"
+  },
+  "independent_diagnostic": {
+    "path": "verification/cloud/evidence/main-origin-certificate-independent-v4/diagnostic.json",
+    "sha256": "7a2e64bca4460791dc1be166de61440049672e6cdc06e03c9a7d1370a9a9f2b2"
+  },
+  "independent_script": {
+    "path": "verification/cloud/evidence/main-origin-certificate-independent-v4/terminal-topology-diagnostic.py",
+    "sha256": "9e9f4a73faed217a4a9f797bb22686f510d95101aa8602cc7434a48fd9718f77"
+  },
+  "independent_test_log": {
+    "path": "verification/cloud/evidence/main-origin-certificate-independent-v4/tests.log",
+    "sha256": "1ce3784a89b3c6d33fcb780babd08172bdf39716e9a2ae3c54f2878242925307"
+  },
+  "previous_inherited_inventory_finding": {
+    "path": "verification/cloud/rocq-main-certified-consumer-independent-source-review-v2.json",
+    "sha256": "e8ec61cd61188cab52a5b028cb1492fe4c388d09535aacbaeec87b4006e22011"
+  },
+  "independent_tests": {
+    "total": 8,
+    "positive_guard_cases": 5,
+    "blocking_counterexamples_reproduced": 3,
+    "failures": 0,
+    "errors": 0,
+    "elapsed_seconds": 36.48152726599801
+  },
+  "author_42_suite": "Reported running at this review; no terminal result asserted here.",
+  "positive_findings": [
+    "Metadata-only ordinary traversal succeeds while builtins.open and io.open are forbidden.",
+    "Prefix, ancestor, bin/lib scan-root and ordinary regular-file aliases retain supported semantics.",
+    "Observed nested directory alias is rejected without descendant traversal.",
+    "Direct FIFO and symlink-to-FIFO are rejected before any inventory byte read.",
+    "Alias added after fake certificate issuance is rejected at entry before the Main auditor can read inventory bytes."
+  ],
+  "blocking_findings": [
+    {
+      "id": "gather_terminal_topology_precedes_remaining_provenance",
+      "public_function": "verify_request",
+      "injection": "Add unsupported nested prefix alias after its final code_guard returns.",
+      "observed": "Returns gathered payload; library inventory omits the new file and unsupported alias remains.",
+      "correction": "Retain pre-byte safeguards and place a terminal topology scan after audit.recheck, code_guard and final audit.check_bindings, immediately before payload return."
+    },
+    {
+      "id": "validator_terminal_topology_precedes_final_binding_check",
+      "public_function": "verify_certificate",
+      "injection": "Add unsupported nested prefix alias after the final existing-path Audit.check_bindings returns.",
+      "observed": "Returns verified_main_origin_certificate_v4 although a new unsupported path was never among prior bindings.",
+      "correction": "Place terminal topology scan after final code_guard, owned-file identity checks and audit.check_bindings, immediately before verified return."
+    },
+    {
+      "id": "issuer_post_validator_work_has_no_terminal_topology_scan",
+      "public_function": "issue",
+      "injection": "Add unsupported nested prefix alias from its own final code_guard after verify_certificate has completed.",
+      "observed": "Returns the same previously validated certificate SHA. A subsequent strict certificate validation rejects the new topology. This is incorrect issuance success under changed inventory, not substitution of a different unverified certificate hash.",
+      "correction": "After the issuer compares returned path/hash/identity and finishes its own code/hash/identity work, run terminal topology scan before returning the already validated anchor."
+    }
+  ],
+  "counterexample_observations": [
+    {
+      "case": "issuer_final_code_guard",
+      "accepted": true,
+      "unsupported_alias_persists": true,
+      "subsequent_validator_rejects": true
+    },
+    {
+      "case": "validator_final_check_bindings",
+      "accepted": true,
+      "unsupported_alias_persists": true
+    },
+    {
+      "case": "gather_final_code_guard",
+      "accepted": true,
+      "unsupported_alias_persists": true
+    }
+  ],
+  "review_boundary": "These tests place persistent unsupported topology before remaining provenance/final-return work, so the final validation sequence omits that evidence class. The requested correction still provides finite observations, not an atomic snapshot or protection against mutation after the final observation.",
+  "consumer_followup": "The future corrected consumer must combine final kernel/dependency/compiler receipt/raw-file/inventory checks and finish its own terminal supported-topology check; issuer validation alone does not cover later consumer work.",
+  "preserved_source_and_evidence_sha256": {
+    "ROCQ_MAIN_ORIGIN_CERTIFICATE_CONTRACT_V4.md": "4a5305211a1256fdfea63f81bb49f99351ea9dfef4e7d89f33984fc071b1922b",
+    "rocq_main_origin_certificate_v4.py": "fdd68a50d550ba4dd392fb0af28e6c005d388b61849c83553fa2f25960ae7de2",
+    "test_rocq_main_origin_certificate_v4.py": "f498ad479fcd467ff286f0d9854b3440cd9435237444ec0a2644ae46fde5d9c3",
+    "test_rocq_main_origin_certificate_v4_topology.py": "f34397e6f6dbd10560fbccf840526fd9fcb47e5d63334903f07ee2aec4a3f8c8",
+    "rocq_extend_main_certified_v1.py": "7171a8be0c6d8cf91900eda9e0f98af9e915b10d548d5fe25daae126366d989e",
+    "rocq_extend_main_certified_v2.py": "03b350e7ca8cbdfe8a456a44847222f57db2cb43ecfbc548b67a3914161963ce",
+    "rocq_main_origin_certificate_v2.py": "ad1f49ef527c3b1b3758fe4322ee8c07a2cfec77e38628fa84275383fa6e8708",
+    "rocq_main_origin_certificate_v3.py": "355f70ba548bf4b2caa4a6403654af736742a2f3aef21526c4412d36bb307bb0",
+    "test_rocq_extend_main_certified_v2.py": "fb8633e7ff0df0791a4f1079716c3cf21f0d107d69a33135d80c95c02700846a",
+    "test_rocq_extend_main_certified_v2_extra.py": "9fa6b4931cc80955f32560f7e8d0e08b389a61a8b3801b32ce1967bf9134897e",
+    "test_rocq_extend_main_certified_v2_late.py": "defece82a35f4e43199606ea505891d4876abb531dd7dcb5efb5f3587b558ea6",
+    "test_rocq_main_origin_certificate_v3.py": "b469fc1abe66c09afd3a77841149905325202822a9dd721785872ccabcd203a0"
+  },
+  "candidate_or_frozen_helpers_modified": false,
+  "actual_main_evidence_or_prefix_accessed": false,
+  "actual_certificate_issued": false,
+  "actual_consumer_authorization_created": false,
+  "actual_future_baseline_prepared": false,
+  "compiler_or_kernel_executed": false,
+  "proof_lock_acquired": false,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}
