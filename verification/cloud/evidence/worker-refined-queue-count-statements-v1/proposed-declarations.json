@@ -1,0 +1,182 @@
+[
+  {
+    "implemented": false,
+    "kind": "Definition",
+    "line": 32,
+    "name": "Returned",
+    "proposed_text": "Definition Returned (s:R.State) actor := exists answer,\n  Q.actors Packet (R.queue s) actor = Q.Ready (DP.Return answer).",
+    "proved": false,
+    "sha256": "72f6c69131f661a436a63d676302b6004ff76c81e149be59ed6bc52ba66d7095"
+  },
+  {
+    "implemented": false,
+    "kind": "Definition",
+    "line": 35,
+    "name": "Free",
+    "proposed_text": "Definition Free (s:R.State) actor :=\n  M.threads (R.mutex s) actor = M.Idle \\/\n  M.threads (R.mutex s) actor = M.Released.",
+    "proved": false,
+    "sha256": "4cf5a24ac35f4483cead8a10a0a4e7693c6b2f15f9216d6d66482f9a5dc22a87"
+  },
+  {
+    "implemented": false,
+    "kind": "Definition",
+    "line": 39,
+    "name": "Inactive",
+    "proposed_text": "Definition Inactive (s:R.State) :=\n  K.active (N.control (X.raw Packet (R.queue s))) = None /\\\n  Raw.transaction Packet (Q.shared Packet (R.queue s)) = None.",
+    "proved": false,
+    "sha256": "9b068610ff82e1e896dc7dca5df7c04c2ee6c2c8b98c317643e1078de015b185"
+  },
+  {
+    "implemented": false,
+    "kind": "Definition",
+    "line": 43,
+    "name": "Protected",
+    "proposed_text": "Definition Protected (s:R.State) actor :=\n  M.threads (R.mutex s) actor = M.Held /\\ Inactive s.",
+    "proved": false,
+    "sha256": "39b6186cc4ed0b3f5704893f1da3b8997d89216efb0faf34c78f2b9a76ca391b"
+  },
+  {
+    "implemented": false,
+    "kind": "Definition",
+    "line": 46,
+    "name": "FalseStop",
+    "proposed_text": "Definition FalseStop (s:R.State) actor :=\n  T.threads (R.ref s) actor = T.Returned (inl false).",
+    "proved": false,
+    "sha256": "4f66b152ccc504f49fc4ec9017cccbff9f31092fabddaf2032b1e862d199c7e7"
+  },
+  {
+    "implemented": false,
+    "kind": "Definition",
+    "line": 49,
+    "name": "HeldRead",
+    "proposed_text": "Definition HeldRead (s:R.State) actor phase :=\n  Q.actors Packet (R.queue s) actor = L.wanted phase /\\\n  Protected s actor /\\\n  V.Coherent Packet actor (L.mkState Packet (R.queue s) phase) /\\\n  I.Retained Packet actor (L.mkState Packet (R.queue s) phase) /\\\n  FalseStop s actor.",
+    "proved": false,
+    "sha256": "f72a31b97afefc4d803065c83091d02d5874faaddd54a09bb8453d623673e99b"
+  },
+  {
+    "implemented": false,
+    "kind": "Definition",
+    "line": 56,
+    "name": "IdleFit",
+    "proposed_text": "Definition IdleFit (s:R.State) actor pc := match pc with\n| R.LockBegin => Returned s actor /\\ Free s actor\n| R.LockPending => Returned s actor /\\\n    M.threads (R.mutex s) actor = M.Acquiring\n| R.LockedStopBegin | R.LockedStopPending | R.UnlockBegin =>\n    Returned s actor /\\ Protected s actor\n| R.HeldCount phase => HeldRead s actor phase\n| R.Sleeping => Returned s actor /\\\n    M.threads (R.mutex s) actor = M.Sleeping\n| R.Reacquiring => Returned s actor /\\\n    M.threads (R.mutex s) actor = M.Reacquiring\nend.",
+    "proved": false,
+    "sha256": "a6ce82a7697a36739daddafafe96b848b647685c85dfe8e3d5087e29fe330072"
+  },
+  {
+    "implemented": false,
+    "kind": "Definition",
+    "line": 69,
+    "name": "PCFit",
+    "proposed_text": "Definition PCFit (s:R.State) actor pc := match pc with\n| R.Legacy (W.PopRunning _ _ _) => CP.Valid Packet actor (R.queue s)\n| R.Legacy _ => Returned s actor /\\ Free s actor\n| R.Idle _ _ _ idle => IdleFit s actor idle\nend.",
+    "proved": false,
+    "sha256": "05824cf996ab1e8815d5c10e9adfd8d2dec546ae773c688b0bc41d82631f8a7f"
+  },
+  {
+    "implemented": false,
+    "kind": "Definition",
+    "line": 75,
+    "name": "TaskFit",
+    "proposed_text": "Definition TaskFit (s:R.State) actor := match R.tasks s actor with\n| None => Returned s actor /\\ Free s actor\n| Some task => PCFit s actor (R.taskPC task)\nend.",
+    "proved": false,
+    "sha256": "f868a42cb89f59a1a00eddddeb0dce03481500761a62dcacff534b303d3a5594"
+  },
+  {
+    "implemented": false,
+    "kind": "Definition",
+    "line": 80,
+    "name": "Core",
+    "proposed_text": "Definition Core hash base gate ds jobs (s:R.State) :=\n  Q.Valid Packet hash base gate ds jobs (R.queue s) /\\\n  Q.Quiet Packet (R.queue s) /\\\n  TO.Only (X.raw Packet (R.queue s)) /\\ FM.Good (R.mutex s).",
+    "proved": false,
+    "sha256": "04f08045ea82a6645a0420952a7945d4431a33afc8a154da6fdac3f96fa63750"
+  },
+  {
+    "implemented": false,
+    "kind": "Definition",
+    "line": 85,
+    "name": "Invariant",
+    "proposed_text": "Definition Invariant hash base gate ds jobs (s:R.State) :=\n  Core hash base gate ds jobs s /\\ forall actor, TaskFit s actor.",
+    "proved": false,
+    "sha256": "aabbc8e513be52c2c19f0948789f44eae836777b727e4a36eab92986e65373c1"
+  },
+  {
+    "implemented": false,
+    "kind": "Theorem",
+    "line": 116,
+    "name": "held_owner",
+    "proposed_text": "Theorem held_owner hash base gate ds jobs s actor :\n  Invariant hash base gate ds jobs s -> Protected s actor ->\n  M.owner (R.mutex s) = Some actor.",
+    "proved": false,
+    "sha256": "ade222623de00e25ccfa0467cafb720d0039039faf69f60cb736cc319190eba0"
+  },
+  {
+    "implemented": false,
+    "kind": "Theorem",
+    "line": 120,
+    "name": "held_unique",
+    "proposed_text": "Theorem held_unique hash base gate ds jobs s first second :\n  Invariant hash base gate ds jobs s ->\n  Protected s first -> Protected s second -> first = second.",
+    "proved": false,
+    "sha256": "03539ab8ac2685f9b2953d9111f0cb4db05cb2b45e3ec584aa0ffa5278b5876b"
+  },
+  {
+    "implemented": false,
+    "kind": "Theorem",
+    "line": 124,
+    "name": "selected_read",
+    "proposed_text": "Theorem selected_read hash base gate ds jobs s actor birth timing low high phase :\n  Invariant hash base gate ds jobs s ->\n  R.tasks s actor = Some (R.task birth (R.Idle timing low high (R.HeldCount phase))) ->\n  L.Invariant Packet actor hash base gate ds jobs\n    (L.mkState Packet (R.queue s) phase) /\\\n  V.Coherent Packet actor (L.mkState Packet (R.queue s) phase) /\\\n  I.Retained Packet actor (L.mkState Packet (R.queue s) phase) /\\\n  FalseStop s actor.",
+    "proved": false,
+    "sha256": "9407aebf558f908a0fb9fe08033f831e868d81341dad2a3939cd124c11188ccd"
+  },
+  {
+    "implemented": false,
+    "kind": "Theorem",
+    "line": 133,
+    "name": "locked_ambient",
+    "proposed_text": "Theorem locked_ambient hash base gate ds jobs s actor birth timing low high pc :\n  Invariant hash base gate ds jobs s ->\n  R.tasks s actor = Some (R.task birth (R.Idle timing low high pc)) ->\n  (pc = R.LockedStopBegin \\/ pc = R.LockedStopPending \\/ pc = R.UnlockBegin) ->\n  AM.Valid Packet hash base gate ds jobs (R.queue s).",
+    "proved": false,
+    "sha256": "255254eecf353aa3fc854da4008c707fe5c832c272022ce63727c7e25b9e9b90"
+  },
+  {
+    "implemented": false,
+    "kind": "Theorem",
+    "line": 139,
+    "name": "preserved_step",
+    "proposed_text": "Theorem preserved_step hash base gate ds jobs before actor after :\n  R.Step before actor after -> Invariant hash base gate ds jobs before ->\n  Invariant hash base gate ds jobs after.",
+    "proved": false,
+    "sha256": "cc69c66fd8cc0554f32cb35cf4c68002c3b2aabb610fd0917698ca602a34eb54"
+  },
+  {
+    "implemented": false,
+    "kind": "Theorem",
+    "line": 143,
+    "name": "preserved",
+    "proposed_text": "Theorem preserved hash base gate ds jobs before actors after :\n  R.Runs before actors after -> Invariant hash base gate ds jobs before ->\n  Invariant hash base gate ds jobs after.",
+    "proved": false,
+    "sha256": "60985cd159abf1d0d16095feaf41d321cbe8f91cef04fb039afe1d83e3b61ba7"
+  },
+  {
+    "implemented": false,
+    "kind": "Theorem",
+    "line": 161,
+    "name": "embedded_initialized",
+    "proposed_text": "Theorem embedded_initialized\n  (mode:CheckMode) (fuel:nat) (pins:list NatWfChecks.NatWfChecks.PinSet)\n  (ds:list Declaration) (hash:Name->nat) (parts:nat)\n  (base:SourceDeferredBase.SourceDeferredBase.BaseIdx)\n  (gate jobs sharedId:nat) (noMark:bool) stride programs actors old :\n  W.Runs ds hash base gate jobs sharedId noMark\n    (W.initial ds hash base gate jobs stride programs) actors old ->\n  Invariant hash base gate ds jobs (R.embed old).",
+    "proved": false,
+    "sha256": "d59dfa768f725d615f84b7c3a8c29733b4762695d699c838b6d15070f7d71adf"
+  },
+  {
+    "implemented": false,
+    "kind": "Theorem",
+    "line": 170,
+    "name": "initialized_history",
+    "proposed_text": "Theorem initialized_history\n  (mode:CheckMode) (fuel:nat) (pins:list NatWfChecks.NatWfChecks.PinSet)\n  (ds:list Declaration) (hash:Name->nat) (parts:nat)\n  (base:SourceDeferredBase.SourceDeferredBase.BaseIdx)\n  (gate jobs sharedId:nat) (noMark:bool) stride programs prior old later after :\n  W.Runs ds hash base gate jobs sharedId noMark\n    (W.initial ds hash base gate jobs stride programs) prior old ->\n  R.Runs (R.embed old) later after ->\n  Invariant hash base gate ds jobs after.",
+    "proved": false,
+    "sha256": "67687d9b9957bf01deb31b60de3c0bd7f88354d71e4bfaf6b24ac2c1bb379fec"
+  },
+  {
+    "implemented": false,
+    "kind": "Theorem",
+    "line": 195,
+    "name": "done_read_facts",
+    "proposed_text": "Theorem done_read_facts hash base gate ds jobs s actor birth timing low high value :\n  Invariant hash base gate ds jobs s ->\n  R.tasks s actor = Some\n    (R.task birth (R.Idle timing low high (R.HeldCount (L.DoneRead value)))) ->\n  value = V.value Packet (R.queue s) /\\\n  T.threads (L.ref Packet (R.queue s)) actor = T.Returned (inl value) /\\\n  FalseStop s actor /\\ Protected s actor /\\\n  value = SourceTreeCore.size\n    (SourceDeferredCriticalStages.tree\n      (K.queue (N.control (X.raw Packet (R.queue s))))).",
+    "proved": false,
+    "sha256": "6f4edeecae165e8ca42aa6ebafa6a3178ffe0202484cbfb85f08151dc43f7dd9"
+  }
+]

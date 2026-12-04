@@ -1,0 +1,9 @@
+{
+  "declaration": "SourceDeferredRawFrames.count_observed",
+  "line": 23,
+  "scope": "actual observe_count preserves active field; whole control/value requires additional read-only reasoning",
+  "sha256": "bd22635d33c696e70c19d4e6ab034d32844c012a51be014dc153d64158bebee5",
+  "source": "rocq/SourceDeferredRawFrames.v",
+  "source_sha256": "77ff56ecde9b3f73ba591711f6361339304560e9207cacd68ea353b014c200ce",
+  "text": "Lemma count_observed s raw event out:SourceDeferredConcurrentRefs.observe_count s raw event=Some out->SourceSchedulerDeferredLock.active(SourceDeferredConcurrentRefs.control out)=SourceSchedulerDeferredLock.active(SourceDeferredConcurrentRefs.control s).\nProof.\n unfold SourceDeferredConcurrentRefs.observe_count;destruct event as[|owner value|owner old answer next|owner old next];\n try(intro Run;injection Run as Out;subst out;reflexivity).\n destruct(SourceSchedulerDeferredLock.advance owner(SourceDeferredConcurrentRefs.control s))as[control|]eqn:Advance;[|discriminate].\n intro Run;injection Run as Out;subst out;eapply advanced;exact Advance.\nQed."
+}
