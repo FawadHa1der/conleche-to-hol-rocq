@@ -1,0 +1,7 @@
+Source-only fixture generator first attempt failed before creating the test file:
+ValueError: substring not found at s.index("for label,descriptor,keys,value in [")
+The inherited fixture source uses spaces between tuple variables. The generator
+search was corrected to "for label, descriptor, keys, value in [". The subsequent
+base fixture run passed, then the expanded365-case and mocked29-case suites ran.
+No production candidate bytes changed due to this fixture preparation correction.
+No actual launcher import, runtime read, process, proof tool or lock occurred.
