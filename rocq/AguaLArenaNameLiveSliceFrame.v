@@ -236,7 +236,7 @@ Qed.
 (** These are exact option-valued heap readback equations at the same fuel,
     and at the canonical concrete name count plus one.  No successful
     denotation, arbitrary decoder, or post-store relation is a premise. *)
-Theorem grow0_name_memory st m final fuel h : NStoreNumbersFit st ->
+Theorem grow0_name_memory st m final fuel (h:handle NameKind) : NStoreNumbersFit st ->
  PoolOK m -> PoolGrow0 m final -> NameStringSlices m -> NameStores(nStoreGraph st)m ->
  denoteMemorySyntaxName final fuel(encode h)=denoteMemorySyntaxName m fuel(encode h).
 Proof.

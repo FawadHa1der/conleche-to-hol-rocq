@@ -784,3 +784,32 @@ does not accept the build. The successful-default prerequisite for helper
 staging remains unmet. The old 694/HOL launchers require native success and
 remain unrun; separate scheduling successors must retain this failed outcome.
 `proof_acceptance=false`, `full_port_complete=false`.
+
+### 2026-12-04 actual 694-module promotion failure preserved
+
+Session 58410 exited 1 after 577 original-partial copies and 34 fresh compiles.
+Module612, `AguaLArenaNameLiveSliceFrame`, could not infer the handle kind in
+`grow0_name_memory`; no kernel phase ran. All37 recorded groups were absent.
+The complete stopped generation was archived before any source repair:
+manifest be1fa089, archive04226413 (26,443,220 bytes,12,290 members), with full
+gzip/tar and member/metadata readback. Preservation session30695 exited0.
+The first preservation precheck's wrong `status` field lookup failed before
+output creation and remains retained alongside the corrected `kind` lookup.
+
+The sole canonical source change explicitly types `(h:handle NameKind)`;
+proof script and conclusion text are unchanged. Repair record a152d5a8 binds
+oldbccf4d56 and new3e78d1fa. The old statement never elaborated. Old frozen
+plans and failed-build bytes remain unchanged; new compilation/kernel checks
+and versioned source plans are required. No failed generation becomes an origin.
+
+### 2026-12-04 actual prefix1713 preparation failed before copying
+
+Session21440's collected exit1 and root diagnosis65e2d9a are preserved under
+`evidence/failed-main-prefix1713-preparation-actual-v1`. The guarded preparation
+ran21.7 seconds, then refused the existing archive's own exact
+`preservation/inventory-before.json` sidecar as unlisted. The future build
+directory was never created; no dependency/compiler/kernel tool ran.
+All five raw attempt files and the outer log are retained, and group absence
+05b8e369 confirms no remaining worker-group member. SeparateV3 validators must
+authenticate the exact mandatory sidecar without admitting arbitrary members;
+the original archive and V2 validators remain frozen. Full completionfalse.

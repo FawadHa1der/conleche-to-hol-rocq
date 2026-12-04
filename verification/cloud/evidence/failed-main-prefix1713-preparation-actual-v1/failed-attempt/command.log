@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "<string>", line 21, in <module>
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/rocq_failed_main_prefix_v2.py", line 206, in <module>
+    raise SystemExit(main_entry())
+                     ^^^^^^^^^^^^
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/rocq_failed_main_prefix_v2.py", line 199, in main_entry
+    result = prepare(args.origin_spec, args.origin_spec_sha256, args.build)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/rocq_failed_main_prefix_v2.py", line 46, in prepare
+    info, original_audit = common.verify_failed_origin(spec)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/rocq_failed_main_prefix_common_v2.py", line 657, in verify_failed_origin
+    archive = verify_archive(spec, build, plan, audit)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/rocq_failed_main_prefix_common_v2.py", line 522, in verify_archive
+    fail('unlisted archive member: ' + name)
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/rocq_failed_main_prefix_common_v2.py", line 20, in fail
+    raise RuntimeError(message)
+RuntimeError: unlisted archive member: preservation/inventory-before.json
