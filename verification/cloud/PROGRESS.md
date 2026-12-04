@@ -172,6 +172,17 @@ module has compiled. A third independently reviewed draft,
 `SourceSchedulerQueueActorHeldReadPhases.v`, adds a faithful five-phase held
 count-read interval with a constructive bounded completion proof. Its new
 three-target plan contains 1,715 modules; it too remains uncompiled.
+The exact three-target fresh replay is now running in
+`/workspace/.proof-native/worker-held-count-phases-linux-fresh-v1`, using the
+frozen `rocq_fresh.py`, 12 GiB/300-second compiler limits, 16 GiB/3,600-second
+kernel limits and a 7 GiB reserve. Admission measured 28,916,826,112 bytes of
+cgroup headroom and 44,952,272,896 bytes of free disk. Inspect the durable result
+before claiming acceptance. Two subsequent source-reviewed drafts,
+`SourceParallelWorkerWaitEntryPhases.v` and
+`SourceParallelWorkerHeldCountContinuation.v`, add ordered acquisition/second
+stop-read entry and lift physical count steps into the same combined runtime.
+Their five-target 1,717-module plan preserves the original 1,715-module plan;
+neither subsequent draft has compiled.
 Full worker wait/count/mutex phases, runtime identity, installation, and fairness
 remain open; accepted invariants have not been weakened.
 
@@ -186,6 +197,13 @@ preserves old live slices. Its 585-module plan can reuse 577 modules from the
 certified partial583 origin and compile eight, then requires a whole recursive
 audit. No allocator compilation or payload-copy result is claimed yet. See
 `pool-alloc0-root-reviewed-launch-plan-v1.json`.
+The separately frozen embedded-loop and whole-call companions now also passed
+independent source review. Their combined 587-module plan can reuse 577
+certified partial583 sources/objects if the strict runtime checks pass, then
+compile ten and perform a full recursive audit. The model copies from the
+current heap in order, matching upstream even with overlap; original payload,
+query validity, whole-copy `Grow0`, and promotion remain separate. See
+`pool-copy0-root-reviewed-launch-plan-v1.json`.
 The old intern/caller/promotion v1 plans remain preserved. The combined v2
 follow-on map contains 1,216 modules and pins the repaired writer; independent
 and root source-map reviews passed. The seven-target audit now satisfies its
@@ -217,11 +235,17 @@ condition and preserves that image along the read-only path. Its eight-module
 plan passed independent source review and remains uncompiled.
 
 The two full native Lean default-build workers passed root and independent
-source review (`NATIVE_CORE_BUILDS.md`). The con-leche worker is now running
-serially under the shared lock, at 12 GiB RSS / 7 GiB reserve. Its admission
-observed 29,487,169,536 bytes of cgroup headroom and 46,568,075,264 bytes of free
-disk. Inspect `/workspace/.proof-native/native-core-attempts/conleche-default-v1`
-and `/workspace/.proof-native/native-core-jobs-v1/conleche` for the final result.
+source review (`NATIVE_CORE_BUILDS.md`). The con-leche default build and its
+`--no-build --rehash` freshness check passed with no missing artifacts or reported
+warnings: 9,250 artifact files, 1,114.10 seconds, sampled peak group RSS
+1,527,721,984 bytes. Root collected outer exit zero. The final runner receipt is
+SHA256 `acb9a711172ebf73e7e9ee60bd1901c4a4acc06af95c4441451fd144e4ca4e33`.
+All outputs, phase records, logs and receipts are preserved in the fully
+readback-verified split archive `evidence/native-conleche-default-v1-actual/`.
+Independent completed-build review remains pending; this is not compiler/port
+correspondence. Task-owned completed native file-cache advice preserved all file
+metadata and reduced observed cgroup usage from 9,891,209,216 to 5,503,303,680
+bytes before Main admission; see `evidence/native-conleche-cache-release-v1/`.
 The con-agua default build has not run.
 
 ## Resume discipline
