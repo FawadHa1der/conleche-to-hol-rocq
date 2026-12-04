@@ -681,3 +681,15 @@ not cover these gaps. Root disposition
 preparation and authorizes only a separate V2 correction and fresh review.
 V1 sources, prior diagnostics and all reproduced failures remain preserved.
 No certificate or origin eligibility exists; `full_port_complete=false`.
+
+### 2026-12-04 persistent-name F1 source review
+
+Two new F1 companions (183lines,11scripts) passed independent semantic/source
+review7a928638 and root review `persistent-name-f1-root-source-review-v1.json`.
+They retain finite-fuel and canonical denotation of old live handles under
+concrete persistent operations and preserve numeric/string overlays with
+explicit miss-payload obligations. The696/6692 map retains every694 row,
+source, order and target. No actual dependency/compiler/kernel check has run;
+the queued694 batch remains unchanged. Root authorizes only the separately
+named F2 numeric physical-call source increment next. F3-F9, recursive and
+end-to-end correspondences and final audit remain open; full completionfalse.

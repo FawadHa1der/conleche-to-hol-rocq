@@ -1,0 +1,98 @@
+{
+  "AguaLArenaTypedNamePersistentDenotation": {
+    "direct_imports": [
+      "AguaLArenaHandle",
+      "AguaLArenaTypedNameDenotation",
+      "AguaLArenaTypedNameLevelStore",
+      "AguaLArenaTypedNameOperations",
+      "AguaLArenaTypedNamePersistentOps",
+      "AguaLArenaTypedNameProjection",
+      "AguaLArenaTypedNameRank",
+      "X64Words"
+    ],
+    "line_count": 84,
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNamePersistentDenotation.v",
+    "print_assumptions_targets": [
+      "AguaLArenaTypedNamePersistentDenotation.n_persistent_append_denote_aux_old",
+      "AguaLArenaTypedNamePersistentDenotation.n_persistent_append_denote_old",
+      "AguaLArenaTypedNamePersistentDenotation.n_persistent_checked_denote_aux_old",
+      "AguaLArenaTypedNamePersistentDenotation.n_persistent_checked_denote_old",
+      "AguaLArenaTypedNamePersistentDenotation.n_persistent_checked_rank_old"
+    ],
+    "proof_qed_pairs": 5,
+    "sha256": "77742e81a5dec8a631c5f824d6d4912dad91a5429e0c0c5ba35db8c8b72d76d6",
+    "statements": {
+      "n_persistent_append_denote_aux_old": {
+        "sha256": "bec5ff3ef576f9b495eb286b2d161362d6113e3f582d5f4f6ab67d8871a17c22",
+        "text": "Theorem n_persistent_append_denote_aux_old hashes st rank v :\n NRankAt st rank -> forall fuel h,NLive st h ->\n nDenoteAux(nPersistentAppend hashes st v)fuel h=nDenoteAux st fuel h."
+      },
+      "n_persistent_append_denote_old": {
+        "sha256": "e4ac91fda101b26fa4ba4932efbea93d98a83c2ab0cd73b70abb27d5f7c9d26c",
+        "text": "Theorem n_persistent_append_denote_old hashes st rank v h :\n NRankAt st rank -> NLive st h ->\n nDenote(nPersistentAppend hashes st v)h=nDenote st h."
+      },
+      "n_persistent_checked_denote_aux_old": {
+        "sha256": "0dce94f21a0744898bf5f41fcde2a6ef4c680e3de2a8363eb74e7804372f1f43",
+        "text": "Theorem n_persistent_checked_denote_aux_old hashes st rank v result after :\n NRankAt st rank -> nPersistentInternChecked hashes st v=Some(result,after) ->\n forall fuel h,NLive st h -> nDenoteAux after fuel h=nDenoteAux st fuel h."
+      },
+      "n_persistent_checked_denote_old": {
+        "sha256": "341062d66edcf6d35fe2c1f90b17dc59b06e616105076e2f78ec10eed34132cf",
+        "text": "Theorem n_persistent_checked_denote_old hashes st rank v result after :\n NRankAt st rank -> nPersistentInternChecked hashes st v=Some(result,after) ->\n forall h,NLive st h -> nDenote after h=nDenote st h."
+      },
+      "n_persistent_checked_rank_old": {
+        "sha256": "6ddb79cd0fa767cd632f0f41f98216eec758c4fec70a4dd7f2b2ebf71dec6fb7",
+        "text": "Theorem n_persistent_checked_rank_old hashes st rank v result after h :\n nPersistentInternChecked hashes st v=Some(result,after) -> NLive st h ->\n nPersistentInternRank st rank v h=rank h."
+      }
+    }
+  },
+  "AguaLArenaTypedNamePersistentOverlays": {
+    "direct_imports": [
+      "AguaLArenaHandle",
+      "AguaLArenaTable",
+      "AguaLArenaTypedNameInternTables",
+      "AguaLArenaTypedNameLevelStore",
+      "AguaLArenaTypedNameOperations",
+      "AguaLArenaTypedNamePersistentOps",
+      "AguaLArenaTypedNameProjection",
+      "AguaLArenaTypedNameStringBytes",
+      "X64Words"
+    ],
+    "line_count": 99,
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNamePersistentOverlays.v",
+    "print_assumptions_targets": [
+      "AguaLArenaTypedNamePersistentOverlays.n_table_push_numbers_fit",
+      "AguaLArenaTypedNamePersistentOverlays.n_persistent_append_numbers_fit",
+      "AguaLArenaTypedNamePersistentOverlays.n_persistent_append_strings_valid",
+      "AguaLArenaTypedNamePersistentOverlays.n_persistent_checked_numbers_fit",
+      "AguaLArenaTypedNamePersistentOverlays.n_persistent_checked_strings_valid",
+      "AguaLArenaTypedNamePersistentOverlays.n_persistent_checked_overlays"
+    ],
+    "proof_qed_pairs": 6,
+    "sha256": "05b465d4ca216ef5756f137a72c7678546ed3555964caebe5ea2f7ed1dce2ade",
+    "statements": {
+      "n_persistent_append_numbers_fit": {
+        "sha256": "3d1f3a90f92912e933999fd9ea4dc027755e516067d4ebd2ea106ce484ba2c45",
+        "text": "Theorem n_persistent_append_numbers_fit hashes st v :\n NStoreNumbersFit st -> NViewNumbersFit v ->\n NStoreNumbersFit(nPersistentAppend hashes st v)."
+      },
+      "n_persistent_append_strings_valid": {
+        "sha256": "c00f115ecc70f7669d2ae3afc8b8e21e87a5b5dd83ff27c603c03d964ef19d5a",
+        "text": "Theorem n_persistent_append_strings_valid hashes st v :\n NStoreStringsValid st -> NViewStringsValid v ->\n NStoreStringsValid(nPersistentAppend hashes st v)."
+      },
+      "n_persistent_checked_numbers_fit": {
+        "sha256": "7412558a7307c0b1d73257a856ebf3443c1356cef10d0d269503011858b84e7b",
+        "text": "Theorem n_persistent_checked_numbers_fit hashes st v h after :\n NStoreNumbersFit st ->\n (nTableFind(nPers st)v=None -> NViewNumbersFit v) ->\n nPersistentInternChecked hashes st v=Some(h,after) -> NStoreNumbersFit after."
+      },
+      "n_persistent_checked_overlays": {
+        "sha256": "19f4f0f1252375d888b385e07499537cae74ab3bcf8d634d32386f9d518cea0e",
+        "text": "Theorem n_persistent_checked_overlays hashes st v h after :\n NStoreNumbersFit st -> NStoreStringsValid st ->\n (nTableFind(nPers st)v=None -> NViewNumbersFit v /\\ NViewStringsValid v) ->\n nPersistentInternChecked hashes st v=Some(h,after) ->\n NStoreNumbersFit after /\\ NStoreStringsValid after."
+      },
+      "n_persistent_checked_strings_valid": {
+        "sha256": "f30185e1cc608287a9d8ddd79adb68f80fc341a1ea544c7719b5f6344206a2b9",
+        "text": "Theorem n_persistent_checked_strings_valid hashes st v h after :\n NStoreStringsValid st ->\n (nTableFind(nPers st)v=None -> NViewStringsValid v) ->\n nPersistentInternChecked hashes st v=Some(h,after) -> NStoreStringsValid after."
+      },
+      "n_table_push_numbers_fit": {
+        "sha256": "2d55585c7a98498a44dac1cf1f606f376f427ec7a3eb0eed4cb03e9004b69a1e",
+        "text": "Lemma n_table_push_numbers_fit tb v d h :\n NTableNumbersFit tb -> NViewNumbersFit v -> NTableNumbersFit(nTablePush tb v d h)."
+      }
+    }
+  }
+}

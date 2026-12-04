@@ -1,0 +1,196 @@
+{
+  "actual_coqdep_compiler_kernel_check_performed": false,
+  "added_local_import_edges": 17,
+  "all_bound_controls_match": true,
+  "bound_control_inventory_count": 781,
+  "candidate_manifest_sha256": "a3e8a8d98205025833fe1361dd0a5b62119d58d5caca346c2d5e9a2c7b8a4f1f",
+  "full_port_complete": false,
+  "local_import_edges": 6692,
+  "new696_plan_source_hashes_and_independently_parsed_imports_match": true,
+  "new_module_checks": [
+    {
+      "direct_imports": [
+        "AguaLArenaHandle",
+        "AguaLArenaTypedNameDenotation",
+        "AguaLArenaTypedNameLevelStore",
+        "AguaLArenaTypedNameOperations",
+        "AguaLArenaTypedNamePersistentOps",
+        "AguaLArenaTypedNameProjection",
+        "AguaLArenaTypedNameRank",
+        "X64Words"
+      ],
+      "exports": [
+        "n_persistent_append_denote_aux_old",
+        "n_persistent_append_denote_old",
+        "n_persistent_checked_denote_aux_old",
+        "n_persistent_checked_denote_old",
+        "n_persistent_checked_rank_old"
+      ],
+      "forbidden_source_token_scan_clear": true,
+      "frozen_statement_hashes_match": true,
+      "full_print_assumptions_coverage": true,
+      "lines": 84,
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNamePersistentDenotation.v",
+      "proofs": 5,
+      "sha256": "77742e81a5dec8a631c5f824d6d4912dad91a5429e0c0c5ba35db8c8b72d76d6"
+    },
+    {
+      "direct_imports": [
+        "AguaLArenaHandle",
+        "AguaLArenaTable",
+        "AguaLArenaTypedNameInternTables",
+        "AguaLArenaTypedNameLevelStore",
+        "AguaLArenaTypedNameOperations",
+        "AguaLArenaTypedNamePersistentOps",
+        "AguaLArenaTypedNameProjection",
+        "AguaLArenaTypedNameStringBytes",
+        "X64Words"
+      ],
+      "exports": [
+        "n_table_push_numbers_fit",
+        "n_persistent_append_numbers_fit",
+        "n_persistent_append_strings_valid",
+        "n_persistent_checked_numbers_fit",
+        "n_persistent_checked_strings_valid",
+        "n_persistent_checked_overlays"
+      ],
+      "forbidden_source_token_scan_clear": true,
+      "frozen_statement_hashes_match": true,
+      "full_print_assumptions_coverage": true,
+      "lines": 99,
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNamePersistentOverlays.v",
+      "proofs": 6,
+      "sha256": "05b465d4ca216ef5756f137a72c7678546ed3555964caebe5ea2f7ed1dce2ade"
+    }
+  ],
+  "new_proof_scripts": 11,
+  "new_source_lines": 183,
+  "order_old_prefix_plus_exact_two_new": true,
+  "prior694_module_rows_order_targets_and_source_hashes_unchanged": true,
+  "proof_acceptance": false,
+  "schema": "persistent_name_f1_independent_source_checks_v1",
+  "semantic_dependency_anchors": [
+    {
+      "excerpts": [
+        {
+          "end_line": 40,
+          "sha256": "ba387b857a67ef24c5c93c27ac9bcc93f2128efe0cb8c19070889fba31672783",
+          "start_line": 20,
+          "text": " nFreshHandle(nPers st)v(HW 0).\nDefinition nPersistentAppend (hashes:NameHashPrimitives)(st:NStore)(v:NNodeView):NStore:=\n MakeNStore(nTablePush(nPers st)v(nStoreDerOfView hashes st v)(nPersistentFresh st v))\n  (nScr st)(nScratchOn st).\nDefinition nPersistentIntern (hashes:NameHashPrimitives)(st:NStore)(v:NNodeView):NStore*handle NameKind:=\n match nTableFind(nPers st)v with\n |Some h=>(st,h)\n |None=>(nPersistentAppend hashes st v,nPersistentFresh st v)end.\nDefinition nPersistentCapOK (st:NStore)(v:NNodeView):Prop:=\n Z.of_nat(nTableSizeOf(nPers st)v)<nameIndexCap.\nDefinition nPersistentInternChecked (hashes:NameHashPrimitives)(st:NStore)(v:NNodeView)\n :option(handle NameKind*NStore):=\n match nTableFind(nPers st)v with\n |Some h=>Some(h,st)\n |None=>if Z.of_nat(nTableSizeOf(nPers st)v)<?nameIndexCap\n   then Some(nPersistentFresh st v,nPersistentAppend hashes st v)else None end.\nDefinition NViewPersistent (v:NNodeView):Prop:=forall c,In c(nChildren v)->persistent c=true.\nDefinition nPersistentAppendRank (st:NStore)(rank:handle NameKind->nat)(h:handle NameKind):nat:=\n match nStoreView st h with Some _=>rank h|None=>nTableCount(nPers st)end.\nDefinition nPersistentInternRank (st:NStore)(rank:handle NameKind->nat)(v:NNodeView):handle NameKind->nat:=\n match nTableFind(nPers st)v with Some _=>rank|None=>nPersistentAppendRank st rank end.\n"
+        },
+        {
+          "end_line": 61,
+          "sha256": "7e7510884ed2ac69d66d0f570c715977c70d9062d1d19a317fdea69c271e0259",
+          "start_line": 54,
+          "text": "Lemma n_persistent_append_new_view hashes st v:nPersistentCapOK st v->\n nStoreView(nPersistentAppend hashes st v)(nPersistentFresh st v)=Some v.\nProof.\n intro Cap;unfold nStoreView;rewrite(n_persistent_fresh_persistent st v Cap).\n cbn[nPersistentAppend nPers];rewrite n_table_get_push.\n rewrite(n_fresh_at_new(nPers st)v(HW 0)n_persistent_tier Cap);reflexivity.\nQed.\nLemma n_persistent_append_view_mono hashes st v h old:nStoreView st h=Some old->\n"
+        },
+        {
+          "end_line": 114,
+          "sha256": "363965a6a2b24e7ea81e199804225a0a3eb8a204c1622c8bfe71d56cb09cd07a",
+          "start_line": 109,
+          "text": "Proof. apply n_table_find_push. Qed.\nLemma n_persistent_append_count hashes st v:\n nTableCount(nPers(nPersistentAppend hashes st v))=Datatypes.S(nTableCount(nPers st)).\nProof. apply n_table_push_count. Qed.\nLemma n_persistent_append_node_count hashes st v:\n nNodeCount(nPersistentAppend hashes st v)=Datatypes.S(nNodeCount st).\n"
+        },
+        {
+          "end_line": 124,
+          "sha256": "5988b8a22b976301d443691ce70553c454d76ebc8d5ac7f2e61f214a9196bf9a",
+          "start_line": 123,
+          "text": "Lemma n_persistent_rank_old st rank h:NLive st h->nPersistentAppendRank st rank h=rank h.\nProof. intros[v View];unfold nPersistentAppendRank;rewrite View;reflexivity. Qed.\n"
+        }
+      ],
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNamePersistentOps.v",
+      "sha256": "d888115241b22c1cfad175bf0dd973c9343d11eab162e0fd7ad5042b5f1a289a"
+    },
+    {
+      "excerpts": [
+        {
+          "end_line": 54,
+          "sha256": "caaf083bb8999e8886590fe67c5c0c9aa26a00ffae5b567937a6b456fb0cd732",
+          "start_line": 29,
+          "text": "\nDefinition nChildren (v:NNodeView) : list(handle NameKind) := match v with\n | NAnonymous=>[] | NString p _ | NNumber p _=>[p]\n end.\nDefinition NLive (st:NStore) (h:handle NameKind) : Prop :=\n exists v,nStoreView st h=Some v.\n\nRecord NRankAt (st:NStore) (rank:handle NameKind->nat) : Prop := MakeNRankAt {\n n_rank_children:forall h v,nStoreView st h=Some v -> forall c,In c(nChildren v) ->\n  NLive st c /\\ (rank c<rank h)%nat /\\ (persistent h=true -> persistent c=true);\n n_rank_persistent:forall h,persistent h=true -> NLive st h ->\n  (rank h<nTableCount(nPers st))%nat;\n n_rank_scratch:forall h,persistent h=false -> NLive st h ->\n  (rank h<nNodeCount st)%nat;\n n_rank_scratch_off:nScratchOn st=false -> nScr st=nTablesEmpty\n}.\nDefinition NStoreRanked (st:NStore) : Prop := exists rank,NRankAt st rank.\n\nTheorem n_rank_below_node_count st rank h:\n NRankAt st rank -> NLive st h -> (rank h<nNodeCount st)%nat.\nProof.\n intros Ranked Live;destruct(persistent h)eqn:Tier.\n - pose proof(n_rank_persistent st rank Ranked h Tier Live)as Bound.\n   unfold nNodeCount;lia.\n - exact(n_rank_scratch st rank Ranked h Tier Live).\nQed.\n"
+        },
+        {
+          "end_line": 82,
+          "sha256": "4abcf2374d81d47e71a7661ba1f229eca8f767c505e8de7f29da26db3d179282",
+          "start_line": 74,
+          "text": "Theorem n_denote_aux_rank_canonical st rank h fuel:\n NRankAt st rank -> NLive st h -> (rank h<fuel)%nat ->\n nDenoteAux st fuel h=nDenote st h.\nProof.\n intros Ranked Live Enough;unfold nDenote.\n apply(n_denote_aux_congr st rank Ranked(Datatypes.S(rank h))h fuel(Datatypes.S(nNodeCount st)));\n  try lia.\n pose proof(n_rank_below_node_count st rank h Ranked Live);lia.\nQed.\n"
+        }
+      ],
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNameRank.v",
+      "sha256": "45b1ebf0b940394c8af28042f1ce6428540665a7c316a58b2599c87df6171dc6"
+    },
+    {
+      "excerpts": [
+        {
+          "end_line": 53,
+          "sha256": "bd3828415a672347e674eb2892f0505248aa4a7827944d51f52acbc36d8a8728",
+          "start_line": 41,
+          "text": "Fixpoint nDenoteAux (st:NStore) (fuel:nat) (h:handle NameKind) : option Syntax.Name :=\n match fuel with\n | O=>None\n | Datatypes.S rest=>match nStoreView st h with\n   | None=>None\n   | Some NAnonymous=>Some Syntax.NAnon\n   | Some(NString p s)=>option_map(fun q=>Syntax.NStr q s)(nDenoteAux st rest p)\n   | Some(NNumber p n)=>option_map(fun q=>Syntax.NNum q n)(nDenoteAux st rest p)\n   end\n end.\n\nDefinition nDenote (st:NStore) (h:handle NameKind) : option Syntax.Name :=\n nDenoteAux st (Datatypes.S(nNodeCount st)) h.\n"
+        }
+      ],
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNameDenotation.v",
+      "sha256": "84d3281a8c83afbb935bae17d10602e63027e17843efd7eba6ca494e64190867"
+    },
+    {
+      "excerpts": [
+        {
+          "end_line": 61,
+          "sha256": "de3e21aeea483a7eeff92484a05d861e89f148ebaf540159f2a44e12597c5adc",
+          "start_line": 46,
+          "text": "Definition nTableCount (tb:NTables) : nat :=\n (List.length(nodes(nAnons tb))+List.length(nodes(nStrs tb))+\n  List.length(nodes(nNums tb)))%nat.\nDefinition nNodeCount (st:NStore) : nat :=\n (nTableCount(nPers st)+nTableCount(nScr st))%nat.\nDefinition nameTableNodeCount (rows:nameTables) : nat :=\n (List.length(nodes(anonRows rows))+List.length(nodes(strRows rows))+\n  List.length(nodes(numRows rows)))%nat.\nDefinition nameGraphNodeCount (graph:nameGraph) : nat :=\n (nameTableNodeCount(persistentNames graph)+nameTableNodeCount(scratchNames graph))%nat.\n\nDefinition NameNumberFits (n:nat) : Prop := Z.of_nat n<wordModulus.\nDefinition NTableNumbersFit (tb:NTables) : Prop :=\n forall i p n,nth_error(nodes(nNums tb))i=Some(p,n)->NameNumberFits n.\nDefinition NStoreNumbersFit (st:NStore) : Prop :=\n NTableNumbersFit(nPers st) /\\ NTableNumbersFit(nScr st).\n"
+        }
+      ],
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNameProjection.v",
+      "sha256": "e08cc9b32ae7e4fdd6d764cd2ea412b64dc0b83522e30318a57392d9b7cad73b"
+    },
+    {
+      "excerpts": [
+        {
+          "end_line": 53,
+          "sha256": "a675d03b5fb10f696d944f362068b6b48162bda6abd4e5268b109aa900935a3d",
+          "start_line": 45,
+          "text": "Definition nTablePush (tb:NTables) (v:NNodeView) (d:word) (h:handle NameKind) : NTables :=\n match v with\n | NAnonymous=>MakeNTables(push(fun _ _ : unit=>true)(nAnons tb)tt d h)(nStrs tb)(nNums tb)\n | NString p s=>MakeNTables(nAnons tb)(push nStringKeyEq(nStrs tb)(p,s)d h)(nNums tb)\n | NNumber p n=>MakeNTables(nAnons tb)(nStrs tb)(push nNumberKeyEq(nNums tb)(p,n)d h)\n end.\nDefinition nTablesPush (tb:NTables) (v:NNodeView) (d:word) (tr:bits 32) : NTables*handle NameKind :=\n let h:=nFreshHandle tb v tr in(nTablePush tb v d h,h).\n\n"
+        },
+        {
+          "end_line": 86,
+          "sha256": "cb56ad09fea28f9d311864c314a8b4c98bdb35e4178d34e22562135a76521b6c",
+          "start_line": 79,
+          "text": "Lemma n_nth_error_append_one A (xs:list A) a i :\n nth_error(xs++[a])i=if Nat.eqb i(List.length xs)then Some a else nth_error xs i.\nProof.\n revert i;induction xs as[|x xs IH].\n - intros[|i];cbn[nth_error List.length Nat.eqb app];rewrite ?nth_error_nil;reflexivity.\n - intros[|i];cbn[nth_error List.length Nat.eqb app];[reflexivity|apply IH].\nQed.\nLemma n_nth_error_end A (xs:list A) : nth_error xs(List.length xs)=None.\n"
+        }
+      ],
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNameInternTables.v",
+      "sha256": "12a2f64d438d345d505d3cdfeb115fa1ee4e2b0c295386033a30f44432348b71"
+    },
+    {
+      "excerpts": [
+        {
+          "end_line": 120,
+          "sha256": "15928874a62a91d811cf60ada8ea7d69d9c64fb5b9824237799f29f2f0ab36af",
+          "start_line": 91,
+          "text": "Definition NTableStringsValid (tb:NTables) : Prop :=\n forall i parent payload,nth_error(nodes(nStrs tb))i=Some(parent,payload) ->\n StringStorage.Valid payload.\nDefinition NStoreStringsValid (st:NStore) : Prop :=\n NTableStringsValid(nPers st) /\\ NTableStringsValid(nScr st).\nDefinition NViewStringsValid (v:NNodeView) : Prop := match v with\n | NAnonymous=>True | NString _ bytes=>StringStorage.Valid bytes | NNumber _ _=>True end.\n\nTheorem n_table_strings_valid_empty : NTableStringsValid nTablesEmpty.\nProof.\n intros i parent payload Row;change(nth_error [] i=Some(parent,payload))in Row.\n rewrite nth_error_nil in Row;discriminate.\nQed.\nTheorem n_store_strings_valid_empty : NStoreStringsValid nStoreEmpty.\nProof. split;apply n_table_strings_valid_empty. Qed.\n\nTheorem n_table_push_strings_valid tb v d h :\n NTableStringsValid tb -> NViewStringsValid v ->\n NTableStringsValid(nTablePush tb v d h).\nProof.\n intros Before Query;destruct v as[|parent payload|parent number].\n - exact Before.\n - intros i p bytes Row.\n   change(nth_error(nodes(nStrs tb)++[(parent,payload)])i=Some(p,bytes))in Row.\n   rewrite n_nth_error_append_one in Row.\n   destruct(Nat.eqb i(List.length(nodes(nStrs tb)))).\n   + injection Row as Parent Bytes;subst p bytes;exact Query.\n   + exact(Before i p bytes Row).\n - exact Before.\nQed.\n"
+        }
+      ],
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNameStringBytes.v",
+      "sha256": "4dc02424b556f759848c239e202d0cb0053c697f6c085b7cd490cde90f59439a"
+    },
+    {
+      "excerpts": [
+        {
+          "end_line": 42,
+          "sha256": "dd9ad58e70535345699b22e4d0a51365b1b85d580f3e0d68c6f23476599fe066",
+          "start_line": 23,
+          "text": "Record NPromotionWFAt (hashes:NameHashPrimitives) (st:NStore)\n (rank:handle NameKind->nat) : Prop := MakeNPromotionWFAt {\n n_promotion_children:forall h v,nStoreView st h=Some v -> forall c,In c(nChildren v) ->\n  NLive st c /\\ (rank c<rank h)%nat /\\ (persistent h=true -> persistent c=true);\n n_promotion_rank_p:forall h,persistent h=true -> NLive st h ->\n  (rank h<nTableCount(nPers st))%nat;\n n_promotion_rank_s:forall h,persistent h=false -> NLive st h ->\n  (rank h<nNodeCount st)%nat;\n n_promotion_cons_p:forall v h,nTableFind(nPers st)v=Some h <->\n  (nStoreView st h=Some v /\\ persistent h=true);\n n_promotion_cons_s:forall v h,nTableFind(nScr st)v=Some h <->\n  (nStoreView st h=Some v /\\ persistent h=false);\n n_promotion_der_exact:forall h v,nStoreView st h=Some v ->\n  nStoreDerived st h=nStoreDerOfView hashes st v;\n n_promotion_sized_p:NTablesSized(nPers st);\n n_promotion_sized_s:NTablesSized(nScr st);\n n_promotion_cap_p:forall v,Z.of_nat(nTableSizeOf(nPers st)v)<=nameIndexCap;\n n_promotion_cap_s:forall v,Z.of_nat(nTableSizeOf(nScr st)v)<=nameIndexCap;\n n_promotion_scratch_off:nScratchOn st=false -> nScr st=nTablesEmpty\n}.\n"
+        },
+        {
+          "end_line": 94,
+          "sha256": "f4d51c4bb4f7d5fb68ecbc5cf0cfe27629e7bc1c84bf057bcc47d65e169d9ee4",
+          "start_line": 84,
+          "text": "Theorem n_promotion_rank hashes st rank :\n NPromotionWFAt hashes st rank -> NRankAt st rank.\nProof.\n intro WF;constructor.\n - exact(n_promotion_children hashes st rank WF).\n - exact(n_promotion_rank_p hashes st rank WF).\n - exact(n_promotion_rank_s hashes st rank WF).\n - exact(n_promotion_scratch_off hashes st rank WF).\nQed.\n\nTheorem n_promotion_reset_full hashes st rank on :\n"
+        }
+      ],
+      "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNamePromotionWF.v",
+      "sha256": "2a537c2eb3928c55802e138a901199d1a4c2a3a5b6dcda9481d17bd14664b398"
+    }
+  ],
+  "source_modules": 696,
+  "targets_old_prefix_plus_exact_two_new": true
+}
