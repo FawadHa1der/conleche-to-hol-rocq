@@ -1,0 +1,135 @@
+--- launch-hol-remaining100-actual-v2.py
++++ launch-hol-remaining100-actual-v3.py
+@@ -1,4 +1,4 @@
+-"""Conditional root launch of frozen HOL100 V2; no execution on import."""
++"""Conditional root launch of frozen HOL100 recipe, launcher V3; no execution on import."""
+ import os
+ import sys
+ 
+@@ -26,9 +26,9 @@
+ import hol_remaining100_contract_v1 as contract
+ import linux_job
+ 
+-PLAN = CLOUD / 'remaining100-root-outer-launch-plan-v2.json'
+-PLAN_SHA = '082231cc7cae36fa605ae9d0e39b009dbfac1f8b559a709972760bfad31db0e5'
+-OUT = CLOUD / 'evidence/hol-remaining100-actual-launch-v2'
++PLAN = CLOUD / 'remaining100-outer-launch-candidate-v3.json'
++PLAN_SHA = '69918ed5e7593a6ebdf5826b2bc0231c64f574db133bca65dd78e912a56f85ad'
++OUT = CLOUD / 'evidence/hol-remaining100-actual-launch-v3'
+ BUILD = Path('/workspace/.proof-native/hol-linux-remaining100-v2')
+ EVIDENCE = Path('/workspace/.proof-native/hol-linux-remaining100-evidence-v2')
+ LOG = Path('/workspace/.proof-native/cloud-bootstrap/hol-remaining100-v2.log')
+@@ -110,13 +110,69 @@
+     return receipt
+ 
+ 
++def failed_native(snapshot, gate):
++    """Pinned failure scheduling only; does not import another launcher."""
++    for path, digest in gate['failure_control_sha256'].items():snapshot.file(path, digest)
++    collection = snapshot.json(gate['collection_path'],gate['actual_terminal_collection_sha256'])
++    outcome = snapshot.json(gate['outcome_path'],gate['actual_terminal_outcome_sha256'])
++    require(collection['schema']==gate['collection_schema'],'wrong native collection schema')
++    integer(collection['session_id'],'native outer session',expected=2970)
++    returned=collection['tool_result']
++    integer(returned['exit_code'],'native collected exit',expected=1)
++    require(type(returned['chunk_id']) is str and returned['chunk_id'],'missing native terminal chunk')
++    require(type(returned['wall_time_seconds']) in (int,float) and 0<=returned['wall_time_seconds']<float('inf'),'invalid native terminal duration')
++    require(same_json(strict_json_loads(returned['output']),outcome),'native collected output differs')
++    require(outcome['schema']==gate['outcome_schema'] and outcome['command_argv']==gate['argv'] and outcome['outer_log']==gate['outer_log'],'native outcome identity differs')
++    integer(outcome['outer_exit_code'],'native outer exit',expected=1)
++    receipt=snapshot.json(gate['receipt_path'],gate['actual_terminal_receipt_sha256'])
++    integer(receipt['schema'],'native runner schema',expected=1)
++    integer(receipt['exit_code'],'native runner exit',expected=1)
++    require(receipt['status']=='command_failed' and receipt['failure']=='RuntimeError: nonzero command exit','wrong native failure')
++    require('outputs' not in receipt and 'stop_action' not in receipt and 'emergency_stop' not in receipt,'native failure is not expected worker refusal')
++    require(receipt['command']==gate['worker_argv'] and receipt['cwd']==str(ROOT) and receipt['runner_sha256']==contract.RUNNER_SHA,'native runner identity differs')
++    request=snapshot.json(Path(gate['receipt_path']).with_name('request.json'),receipt['evidence_files']['request.json'])
++    integer(request['schema'],'native request schema',expected=1)
++    require(request['status']=='not_started' and request['exit_code'] is None and request['failure'] is None,'wrong native initial request')
++    for key in ('command','cwd','inputs','expected_outputs','executable','runner_sha256','policy','started_utc','proof_acceptance','full_port_complete'):
++        require(same_json(request[key],receipt[key]),'native request/receipt mismatch: '+key)
++    phase=snapshot.json(gate['phase_path'],gate['failure_control_sha256'][gate['phase_path']])
++    integer(phase['schema'],'native phase schema',expected=1)
++    require(phase['phase']=='conagua' and phase['status']=='failed' and phase['error']=='RuntimeError: Compiler reported an admitted declaration','wrong native phase failure')
++    require(len(phase['commands'])==2,'wrong native command count')
++    for row,name in zip(phase['commands'],('build.log','freshness.log')):
++        integer(row['exit_code'],'native build/freshness exit',expected=0)
++        require(row['log']==name and row['log_sha256']==gate['failure_control_sha256'][str(Path(gate['phase_path']).parent/name)],'wrong native command log binding')
++    diagnosis=snapshot.json(gate['failure_diagnosis_path'],gate['failure_control_sha256'][gate['failure_diagnosis_path']])
++    require(diagnosis['schema']=='native_conagua_default_failure_root_observation_v1' and diagnosis['status']=='failed_on_upstream_admitted_declarations','wrong native root diagnosis')
++    integer(diagnosis['outer_exit_code'],'native diagnosis exit',expected=1)
++    integer(diagnosis['outer_session_id'],'native diagnosis session',expected=2970)
++    require(diagnosis['phase_error']==phase['error'] and same_json(diagnosis['build_and_no_build_freshness_exit_codes'],[0,0]),'native diagnosis mismatch')
++    require(diagnosis['receipt_path']==gate['receipt_path'] and diagnosis['receipt']['sha256']==gate['actual_terminal_receipt_sha256'],'native diagnosis receipt mismatch')
++    require(same_json(diagnosis['admitted_declarations'],[{'name':'ConLeche.model_exists','source_line':123},{'name':'ConLeche.no_False_declaration','source_line':132}]),'wrong native admissions')
++    require(diagnosis['build_integrity_accepted'] is False and diagnosis['successful_native_audit_run'] is False,'native failure is not accepted')
++    absence=snapshot.json(gate['recorded_absence_path'],gate['failure_control_sha256'][gate['recorded_absence_path']])
++    require(absence['schema']=='native_conagua_post_terminal_group_absence_v1','wrong native absence schema')
++    require(same_json(absence['receipt'],{'path':gate['receipt_path'],'sha256':gate['actual_terminal_receipt_sha256']}) and same_json(absence['leader'],receipt['leader']),'native absence identity mismatch')
++    leader=receipt['leader']
++    for key in ('pid','pgrp','start_ticks'):integer(leader[key],'native leader '+key,positive=True)
++    require(leader['pid']==leader['pgrp'],'native group leader differs')
++    require(absence['members']==[] and absence['errors']==[] and absence['disappeared']==[] and len(absence['observations'])==165,'native recorded group absence incomplete')
++    require(all(row['pgrp']!=leader['pgrp'] for row in absence['observations']),'native recorded member hidden')
++    times=[phase['finished_utc'],receipt['finished_utc'],outcome['finished_utc'],collection['recorded_utc'],absence['started_utc'],absence['finished_utc']]
++    times=[timestamp(value) for value in times]
++    require(times==sorted(times),'native terminal/absence chronology differs')
++    for row in (collection,outcome,receipt,request,phase,diagnosis,absence):
++        require(row['proof_acceptance'] is False and row['full_port_complete'] is False,'native scheduling record claims acceptance')
++    snapshot.file(gate['outer_log'])
++    return collection,outcome,receipt
++
++
+ def predecessors(snapshot, plan):
+     native = plan['predecessors']['native']
+     promotion = plan['predecessors']['promotion694']
+-    nc, no = collected(snapshot,native)
++    nc, no, nr = failed_native(snapshot,native)
+     pc, po = collected(snapshot,promotion)
+     require(timestamp(no['finished_utc']) <= timestamp(po['started_utc']), '694 outcome predates native completion')
+-    nr = terminal_receipt(snapshot,native['receipt_path'],native['worker_argv'],ROOT)
+     native_inputs={}
+     for path,digest in native['command_inputs_sha256'].items():
+         snapshot.file(path,digest); _,canonical=snapshot.bind(path);native_inputs[str(canonical)]=digest
+@@ -140,7 +196,9 @@
+     pr = terminal_receipt(snapshot,path,promotion['kernel_argv'],Path(promotion['build']),last['receipt_sha256'])
+     require(pr['inputs'].get(promotion['request_path'])==promotion['expected_request_sha256'], '694 kernel did not bind its original request')
+     require(pr['expected_outputs']==[] and pr['outputs']=={}, 'unexpected 694 kernel outputs')
+-    return {'native':{'collection':nc,'outcome':no,'receipt_path':native['receipt_path'],'leader':nr['leader']},
++    return {'native':{'collection':nc,'outcome':no,'receipt_path':native['receipt_path'],'leader':nr['leader'],
++                     'status':'failed_on_upstream_admitted_declarations','proof_acceptance':False,
++                     'scope':'Scheduling after exact failure; no native acceptance or retry.'},
+             'promotion694':{'collection':pc,'outcome':po,'receipt_path':str(path),'leader':pr['leader']}}
+ 
+ 
+@@ -197,7 +255,7 @@
+     fresh((BUILD,EVIDENCE,LOG))
+     for parent in (BUILD.parent,EVIDENCE.parent,LOG.parent,OUT.parent):snapshot.bind(parent)
+     bindings = snapshot.finish()
+-    return plan,env,{'schema':'hol_remaining100_actual_launch_preflight_v2','recorded_utc':utc(),
++    return plan,env,{'schema':'hol_remaining100_actual_launch_preflight_v3','recorded_utc':utc(),
+         'checked_inputs':snapshot.files,'terminal_observations':bindings,'predecessors':previous,'prior_group_scan':groups,
+         'memory':memory,'minimum_headroom_bytes':8*1024**3,'disk_free_bytes':disks,'minimum_disk_bytes':4*1024**3,
+         'command_argv':plan['argv'],'resource_policy':plan['resource_policy'],
+@@ -210,7 +268,7 @@
+     optimization_guard()
+     fresh((BUILD,EVIDENCE,LOG,OUT))
+     OUT.mkdir()
+-    save('launch-start.json',{'schema':'hol_remaining100_outer_start_v2','recorded_utc':utc(),
++    save('launch-start.json',{'schema':'hol_remaining100_outer_start_v3','recorded_utc':utc(),
+         'launcher_pid':os.getpid(),'proof_acceptance':False,'full_port_complete':False})
+     started=utc(); child_exit=None; plan=None
+     try:
+@@ -226,10 +284,10 @@
+     except BaseException:
+         status='launcher_refused_or_failed'
+         outer_exit=1
+-        save('launch-failure.json',{'schema':'hol_remaining100_outer_failure_v2','recorded_utc':utc(),
++        save('launch-failure.json',{'schema':'hol_remaining100_outer_failure_v3','recorded_utc':utc(),
+             'exception':traceback.format_exc(),'producer_exit_code':child_exit,
+             'proof_acceptance':False,'full_port_complete':False})
+-    terminal={'schema':'hol_remaining100_actual_outer_outcome_v2','started_utc':started,'finished_utc':utc(),
++    terminal={'schema':'hol_remaining100_actual_outer_outcome_v3','started_utc':started,'finished_utc':utc(),
+         'status':status,'outer_exit_code':outer_exit,'producer_exit_code':child_exit,'outer_log':str(LOG),
+         'command_argv':None if plan is None else plan['argv'],
+         'producer_plan_sha256':'d0d6e83a47c761ca4a45a6f505fdf665643a3870c4a0b1a56f47788dafe3ffd1',

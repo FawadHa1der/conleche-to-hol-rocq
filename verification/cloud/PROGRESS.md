@@ -845,3 +845,15 @@ closed child observation schema, so complete forwarding cannot be checked.
 SeparateV2 design correction is authorized; actual probes, resources, loader
 provider authentication and successful-default prerequisites remain open.
 The existing upstream admissions are not waived. Full completionfalse.
+
+### 2026-12-04 HOL100 outerV4 rejected before launch
+
+Independent8dd09f1f and root9514a20f retain seven synthetic fresh process-scan
+counterexamples: two disappearing-entry cases and five invalid raw PID/state/
+numeric-domain cases. The 80 author cases passed; the independent review added
+67 cases and checked333 pinned historical raw-stat rows. Historical record
+mutations that require bypassing fixed hashes are explicitly not actual hash
+bypasses. V3/V4 remain frozen and unexecuted. SeparateV5 must validate raw
+identity/state/domains and refuse incomplete scans while preserving rejected
+reports. The acceptedHOL242 origin,100-source/516-export/106-command replay
+and exact resources remain unchanged. Full completionfalse.

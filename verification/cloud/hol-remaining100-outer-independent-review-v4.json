@@ -1,0 +1,129 @@
+{
+  "actual_launcher_import_or_execution": false,
+  "actual_native_build_prefix_proc_or_memory_read": false,
+  "actual_preflight_executed": false,
+  "actual_producer_executed": false,
+  "author_cases_independently_rerun": 80,
+  "blocking_findings": [
+    {
+      "cases": [
+        "fresh-disappeared-file-not-found",
+        "fresh-disappeared-process-lookup"
+      ],
+      "id": "HOL-V4-01",
+      "impact": "A successful fresh absence report can contain a nonempty disappeared array, contradicting incomplete-observation refusal.",
+      "required_change": "Refuse nonempty disappeared, retaining the rejected observation; freeze and review a new candidate.",
+      "source_line": 281,
+      "title": "Fresh scan accepts disappeared entries"
+    },
+    {
+      "cases": [
+        "fresh-raw-pid-mismatch",
+        "fresh-raw-header-nonnumeric",
+        "fresh-raw-state-unknown",
+        "fresh-raw-negative-pgrp",
+        "fresh-raw-negative-start-ticks"
+      ],
+      "id": "HOL-V4-02",
+      "impact": "A fresh observation can admit mismatched/nonnumeric raw PID, unknown state, negative pgrp or start_ticks.",
+      "required_change": "Strictly bind raw PID to enumerated PID and validate state, shape and numeric domains; retain valid comm names containing spaces/parentheses.",
+      "source_line": 277,
+      "title": "Fresh scan accepts malformed raw stat identity, state and numeric domains"
+    }
+  ],
+  "candidate_freeze": {
+    "bytes": 19888,
+    "path": "verification/cloud/evidence/hol-remaining100-outer-source-v4/source-freeze.json",
+    "sha256": "ff176701a125f783e3e2f891d52f4f84d2ae1d4a34b9c19fa8f93d43408d3b1d"
+  },
+  "candidate_launcher": {
+    "bytes": 27581,
+    "path": "verification/cloud/evidence/launch-hol-remaining100-actual-v4.py",
+    "sha256": "f7c1233d704fa553f9595da13c10d0378bac5ac510afb70d30c2175d19034990"
+  },
+  "candidate_plan": {
+    "bytes": 37504,
+    "path": "verification/cloud/remaining100-outer-launch-candidate-v4.json",
+    "sha256": "6bb77664c89260ff432e9c3abf6ba3b29def7f5ddffc9b580d01243b8c111ab7"
+  },
+  "candidate_sources_modified": false,
+  "disposition": "changes_required",
+  "evidence": [
+    {
+      "bytes": 12899,
+      "path": "verification/cloud/evidence/hol-remaining100-outer-independent-source-v4/review_fixtures.py",
+      "sha256": "b3d097ea712fc8f296fb66a153b891b1ea8a2bdf6ef6d68847fe5d9e1d11da4b"
+    },
+    {
+      "bytes": 61679,
+      "path": "verification/cloud/evidence/hol-remaining100-outer-independent-source-v4/fixture-results.json",
+      "sha256": "315680c7565a032a53c5766e7172cae290de8b2f5e31305e55f5a657b40eab73"
+    },
+    {
+      "bytes": 5691,
+      "path": "verification/cloud/evidence/hol-remaining100-outer-independent-source-v4/REVIEW.md",
+      "sha256": "b1153545c558660270044e74e73773f9f79af94af9666ed96f8d1dc16a55a19e"
+    }
+  ],
+  "execution_authorized": false,
+  "fresh_scan_group_inputs": 38,
+  "full_port_complete": false,
+  "independent_case_outcomes": {
+    "accepted_valid_proc_cases": 2,
+    "correct_unequal_typed_comparisons": 4,
+    "digest_bypassed_record_semantic_acceptances": 8,
+    "rejected_negatives": 46,
+    "unexpected_fresh_acceptances": 7
+  },
+  "independent_cases": 67,
+  "input_verification": {
+    "earlier_candidate_pins": 5,
+    "selected_archive_metadata_copies": 41,
+    "source_freeze_checked_inputs": 77,
+    "unchanged_after_review": true,
+    "unique_files": 95
+  },
+  "limitations": [
+    "No real preflight, runtime process scan or resource observations.",
+    "External outer logs and current installed/runtime filesystem identities remain future actual-preflight obligations.",
+    "Finite filesystem/process observations and shared-lock cooperation are not atomic isolation or resource reservation.",
+    "Root launch selection and scheduling disposition remain required after a corrected source candidate passes review."
+  ],
+  "native_failure_controls_requested": 10,
+  "newer_prefix1713_boundary": {
+    "covered_by_v4": false,
+    "independently_read": false,
+    "parent_reported_after_candidate_freeze": true,
+    "parent_reported_collection_session": 21440,
+    "separate_root_serial_slot_disposition_required": true
+  },
+  "promotion_failure_controls_requested": 46,
+  "promotion_receipt_leaders_bound": 37,
+  "proof_acceptance": false,
+  "proof_lock_acquired": false,
+  "recorded_semantic_gap": {
+    "actual_hash_bypass": false,
+    "mutated_record_cases": 8,
+    "pinned_rows_checked": {
+      "native": 165,
+      "promotion694": 168
+    },
+    "scope": "FakeSnapshot deliberately bypasses immutable hashes; current pinned raw/structured rows independently validated."
+  },
+  "resource_approved_by_this_review": false,
+  "reviewer": "independent agent native_observer_review",
+  "schema": "hol_remaining100_outer_independent_source_review_v4",
+  "scope": "Frozen source, retained repository metadata/log copies, and AST-extracted pure fictional fixtures only.",
+  "source_review_passed": false,
+  "unchanged_scope": {
+    "accepted_HOL_mathematical_origin": 242,
+    "exact_exports": 516,
+    "failed694_usable_as_origin": false,
+    "native_failure_gate_ast_identical_to_v3": true,
+    "native_or_failed694_success_waiver": false,
+    "producer_commands": 106,
+    "producer_plan_sha256": "d0d6e83a47c761ca4a45a6f505fdf665643a3870c4a0b1a56f47788dafe3ffd1",
+    "resource_policy_unchanged": true,
+    "selected_sources": 100
+  }
+}
