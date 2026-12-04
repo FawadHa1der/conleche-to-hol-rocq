@@ -418,6 +418,12 @@ reviews, followed by root review, passed. The complete 1,730-module map retains
 all preceding rows and contains 19,872 import edges. Preservation covers the
 existing sixteen rules and initialization from an actual old worker run;
 notification, missing legacy/main transitions and full recurrence remain open.
+The notification design now passed independent and root source review. It
+authorizes only additive transport lemmas relating actual sleeping threads to
+the authoritative task table and preserving the queue/count and stop fits.
+Source-selected release/defer/stop providers, actor 0's main lock and Swap-true
+phases, and their enclosing source entry remain separate gaps. Implementation
+is underway; no notification theorem has compiled or passed a kernel check.
 See `WORKER_HELD_COUNT_INTERFERENCE_SCOPE_V1.md` and
 `WORKER_REFINED_QUEUE_COUNT_STATEMENTS_V1.md`. None of these additions has run.
 
@@ -470,9 +476,16 @@ concrete helper-build dispatch and actual fixture execution remain pending.
 The four-phase helper build/freshness transition design passed independent and
 root review. It distinguishes historical fresh-stage evidence from the current
 post-build inventory, keeps defaults immutable and permits only explicit
-artifact/cache and metadata deltas. Pure implementation of the exact versioned
-artifact/facet registry and transition contract is now authorized. Runtime
-dispatch, resource caps, actual staging and build acceptance remain unapproved.
+artifact/cache and metadata deltas. The pure artifact/facet and transition
+contract v2 passed root and independent source review, with 19 author and 18
+independent tests. V1's missing-sidecar false rejection and review limitation
+remain preserved. V2's synthetic missing-sidecar allowance cannot excuse any
+change from an accepted predecessor inventory. Exact-commit Lean runtime hash
+sources and source-derived test vectors are preserved; no native hash behavior
+or LLVM capability is inferred from them. Setup semantics, ordered dependency
+hash reconstruction, inventory authentication and actual runtime evidence
+remain unfinished. Runtime dispatch, resource caps, actual staging and build
+acceptance remain unapproved.
 See `NATIVE_HELPER_BUILD_TRANSITION_DESIGN_V1.md`.
 
 The additive HOL fitted-tag representative now passed independent and root
