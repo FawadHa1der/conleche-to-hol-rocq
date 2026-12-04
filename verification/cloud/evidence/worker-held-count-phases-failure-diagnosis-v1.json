@@ -1,0 +1,87 @@
+{
+  "affected_plans": {
+    "worker-count-decision-linux-dependencies-v1.json": {
+      "affected_transitive_modules": [
+        "SourceParallelWorkerCountDecision",
+        "SourceParallelWorkerHeldCountContinuation",
+        "SourceParallelWorkerWaitEntryPhases",
+        "SourceSchedulerQueueActorHeldReadPhases",
+        "SourceSchedulerQueueActorHeldReadValue"
+      ],
+      "graph_change_proposed": false,
+      "modules": 1722,
+      "sha256": "d0183f0177fa05493a193d3650a05b1631c3efae68cb9980d340fc2c1ea543c0",
+      "source_pin_change_proposed": [
+        "SourceSchedulerQueueActorHeldReadPhases"
+      ]
+    },
+    "worker-held-count-continuation-linux-dependencies-v1.json": {
+      "affected_transitive_modules": [
+        "SourceParallelWorkerHeldCountContinuation",
+        "SourceParallelWorkerWaitEntryPhases",
+        "SourceSchedulerQueueActorHeldReadPhases"
+      ],
+      "graph_change_proposed": false,
+      "modules": 1717,
+      "sha256": "7b347f9d77d69fac97f517c0ea3292d72ed625c9c2904e17ac4ebcafae7cef14",
+      "source_pin_change_proposed": [
+        "SourceSchedulerQueueActorHeldReadPhases"
+      ]
+    },
+    "worker-held-count-phases-linux-dependencies-v1.json": {
+      "affected_transitive_modules": [
+        "SourceSchedulerQueueActorHeldReadPhases"
+      ],
+      "graph_change_proposed": false,
+      "modules": 1715,
+      "sha256": "3cd695892c891c54cdac9b7b3602d54214e34b5c1fd032a74b2b88cc84bae58a",
+      "source_pin_change_proposed": [
+        "SourceSchedulerQueueActorHeldReadPhases"
+      ]
+    },
+    "worker-wait-entry-linux-dependencies-v1.json": {
+      "affected_transitive_modules": [
+        "SourceParallelWorkerWaitEntryPhases",
+        "SourceSchedulerQueueActorHeldReadPhases"
+      ],
+      "graph_change_proposed": false,
+      "modules": 1716,
+      "sha256": "d0da3aa83a3f314c24f9db633774f9e35c507756763cb20a0fc2fa19c6fcf44d",
+      "source_pin_change_proposed": [
+        "SourceSchedulerQueueActorHeldReadPhases"
+      ]
+    }
+  },
+  "diagnosis": "returned_protocol line181: At retains runtime/mkState/phase/wanted wrappers while Active contains Q.actors V q who; rewrite matching did not normalize that equality to the direct q expression.",
+  "elapsed_seconds": 8.139032549999683,
+  "exit_code": 1,
+  "failed_build": "/workspace/.proof-native/worker-held-count-phases-linux-fresh-v1",
+  "failed_build_modified": false,
+  "failed_evidence": "/workspace/.proof-native/worker-held-count-phases-linux-fresh-v1/evidence/20261204T014344-4b5c24f277fc4e9d8fccbb25f3796b39",
+  "failed_log": "File \"./SourceSchedulerQueueActorHeldReadPhases.v\", line 181, characters 18-38:\nError: Found no subterm matching\n\"Q.actors V (runtime {| runtime := q; phase := DoneRead value |}) who\"\nin Active.\n\n",
+  "failed_log_sha256": "d95cfa6bc4a55febcd3cd3fbc65d109220effcef0b6387bb2c1bcc0a976a96a2",
+  "failed_receipt_sha256": "e901a6af096724c13d14411d5b361eed5c3435335dd1c683b3a4bad0d33f8a87",
+  "failed_target_object_exists": false,
+  "failure": "RuntimeError: nonzero command exit",
+  "full_port_complete": false,
+  "independent_source_sanity_check": "obligation_audit agreed by message that explicit change normalizes a definitionally identical equality; no statement weakening is warranted.",
+  "other_draft_sources_need_changes": false,
+  "proof_acceptance": false,
+  "proof_tools_run": false,
+  "proposed_diff": "--- frozen-a29f248c/SourceSchedulerQueueActorHeldReadPhases.v\n+++ proposed-unapplied/SourceSchedulerQueueActorHeldReadPhases.v\n@@ -178,7 +178,7 @@\n Proof.\n  intros[Good[Quiet[Hold[Idle[At Others]]]]]observer Active.\n  destruct(Nat.eq_dec observer who)as[Same|Different].\n- - subst observer;rewrite At in Active;contradiction.\n+ - subst observer;change(Q.actors V q who=Q.Ready(next value))in At;rewrite At in Active;contradiction.\n  - exact(Others observer Different Active).\n Qed.\n \n",
+  "proposed_new_line": " - subst observer;change(Q.actors V q who=Q.Ready(next value))in At;rewrite At in Active;contradiction.",
+  "proposed_old_line": " - subst observer;rewrite At in Active;contradiction.",
+  "proposed_source_sha256_if_exact_patch_applied": "9efdaae1fa7e2f453fce1e6ebd99975db6e19d18d38ec0d8d733f3759f9c134d",
+  "recorded_utc": "2026-12-04T01:51:33.191365+00:00",
+  "remaining_uncertainty": "Proposed repair not applied or compiled; later proof scripts past line181 may expose additional elaboration issues. Compilation markers alone do not supply a completed full-origin kernel result.",
+  "repair_scope": "One change tactic within returned_protocol. The equality is definitionally identical. No definitions, theorem statements, premises, imports or dependency edges change.",
+  "schema": 1,
+  "shared_proof_lock_used": false,
+  "source_modified": false,
+  "staged_source_sha256": "a29f248cf38160b0f02708430e76fe36fe33ab62e56818168e4d895eced24f64",
+  "status": "read_only_failure_diagnosis_and_unapplied_tactic_only_repair_proposal",
+  "successful_compile_marker_count": 269,
+  "versioning_required": "Preserve failed old build and all v1 evidence/plans; after root authorization freeze repaired source and new versioned plans/pins. Old dependent plans intentionally remain pinned to a29f248c and cannot be silently reused with changed source.",
+  "working_and_staged_source_identical": true,
+  "working_source_sha256": "a29f248cf38160b0f02708430e76fe36fe33ab62e56818168e4d895eced24f64"
+}

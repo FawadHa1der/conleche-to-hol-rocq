@@ -1,0 +1,19 @@
+The generic fifth law has historical runtime evidence. The complete actual-pass extractor and its exact composition do not yet have matching execution receipts in the repository searches performed for this review.
+
+| Export | Historical boundary |
+| --- | --- |
+| `SOURCE_FITTED_ACTUAL_GRAPH_INDUCTION` | The 166-line generic theorem, with explicit static prerequisites. Checkpoint `hol-fitted-actual-graph-induction-checkpoint.json` SHA256 `356beab8b7c7aa5aba96d939d381cdeeae7037471ad473e9c9207fa891036dfe` records an actual successful child and this sole export. Its raw runtime log SHA256 is `5a40a1186873341f24ebba54cb49ba6bab9c43dcb498c9bdbced6757c1cd8415`. |
+| `SOURCE_ACTUAL_PASS_GRAPH_INDUCTION` | The distinct 503-line full endpoint. Its source SHA256 is `4d2e00ae3d26778a99bca8e0b14a396670e12a3ad4e793525d68b90602f535ab`. Historical catalog records compiler artifacts, but explicitly lists this module in `fresh_excluded`; the contract review calls it syntax-only until staged runtime checking. |
+| `SOURCE_ACTUAL_PASS_GRAPH_STATIC_INPUTS_EXACT` | Existing 598-line exact-context extractor, SHA256 `fd10159c20de34145e3c4e3297da56395fd8ff4f7c97a3ddb8598262f9b52629`. Source-only, uncompiled and unsealed in the exact-context repair and restoration plan. |
+| `SOURCE_ACTUAL_PASS_GRAPH_INDUCTION_FROM_INPUTS_EXACT` | Existing 121-line exact-context composition, SHA256 `57faf7f8c1ccfb3ef1ec1e83adbc2a336327ad16ebade3764d9a35d806c2e24b`. Source-only, uncompiled and unsealed. |
+| The two corresponding `SOURCE_ANYFUEL_…_EXACT` exports | Source-only and unsealed. Source packet `hol-forward-anyfuel-static-inputs-exact-source-v1.json` explicitly has `compiled=false` and `sealed=false`; its independent structural review explicitly disclaims HOL execution. |
+
+Both the generic module and the old full endpoint are present in the semantic dependency catalog. Only the old full endpoint is in `fresh_excluded`. Catalog membership alone is not theorem acceptance, and these names must not be interchanged.
+
+`hol-actual-static-extraction-seals-v4.json` SHA256 `99778cd172f4e8b0523a288fe146020c98d12657c91ef62631700bcec0db73f7` covers five supporting components: parameter-prefix fit, parameter shape, fitted parameters, root readback, and root inputs. Their checkpoints, source snapshots, raw logs, helper/preflight/bootstrap hashes, successful child status and exact theorem markers were rechecked here. Those seals do not include the complete 100-premise extractor.
+
+The already existing exact variants address a substantive local-context issue: the pinned `ABBREV_TAC` introduces expression=variable, whereas the earlier drafts requested the reverse equation through bare `ASSUME`. The exact helper derives symmetry and accesses actual local theorems fail-closed. This repair is preserved in `hol-forward-exact-context-repair-v1.json` SHA256 `a4e50a4a8af6b16e4f8adb7611ad2edff6a014d0843bb2f729dbc6c34ca5f887`; it supplies no new endpoint assumption or axiom. A new stylistic rewrite is unnecessary before replaying these existing files.
+
+Fresh dependency compilation/replay, actual extraction and composition, same-witness full GraphRecKit assembly, root/node all-fields correspondence, and installed declaration-fold/production joins remain required. The old generic receipt establishes historical target execution under its retained parent; it is not a fresh Linux structural term/state audit. No inaccessible historical objects or live parents are presumed available.
+
+The reproducible read-only checker is `evidence/hol-independent-review/audit-graph-static-historical-v1.py`. Its result is `evidence/hol-independent-review/graph-static-historical-review-v1.json`, SHA256 `ac6de1c59492feb575c8b865e8cee93d492458c679c42578e538079560b5a692`. It launched no proof tools, changed no proof source, and keeps `full_port_complete=false`.

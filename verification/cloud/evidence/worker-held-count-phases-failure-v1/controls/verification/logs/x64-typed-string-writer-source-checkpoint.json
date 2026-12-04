@@ -1,0 +1,1486 @@
+{
+  "kind": "typed_string_writer_source_checkpoint",
+  "status": "FROZEN UNCOMPILED; independent source review and serial compiler/kernel checks pending",
+  "author": "/root/typed_arena_cache_state",
+  "recorded_utc": "2026-12-03T20:32:21.480213+00:00",
+  "source_order": [
+    "AguaLFrontStringCoreGrowth",
+    "AguaLFrontTypedStringQuery",
+    "AguaLFrontTypedStringLoaded"
+  ],
+  "sources": {
+    "AguaLFrontStringCoreGrowth": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLFrontStringCoreGrowth.v",
+      "sha256": "45acc526fa88aa6b303978c65d4a50da5b13b67bba439e4c6db9dd34d2d6f6f7",
+      "bytes": 4525,
+      "lines": 90,
+      "proofs": 4,
+      "status": "FROZEN UNCOMPILED SOURCE",
+      "direct_imports": [
+        "AguaL",
+        "AguaLArenaMemory",
+        "AguaLArenaPool",
+        "AguaLArenaPoolAddress",
+        "AguaLArenaPoolPrefix",
+        "AguaLCoreGrowth",
+        "AguaLFrontEscapeLoopCode",
+        "AguaLFrontEscapeTail",
+        "AguaLFrontPoolFinish",
+        "AguaLFrontPoolRoom",
+        "AguaLFrontStrPutAllocation",
+        "AguaLFrontStrPutPool",
+        "AguaLFrontStringWriteFrame",
+        "X64Words"
+      ],
+      "public_declarations": [
+        {
+          "kind": "Theorem",
+          "name": "string_write_core_levels",
+          "line": 21,
+          "statement": "Theorem string_write_core_levels m final :\n StringWriteFrame m final -> CoreLvlCnt m final.",
+          "sha256": "22afe21878a1726919dee84b90b65f540bc0df1ec3b27f7e69ed348ac9abc2d7"
+        },
+        {
+          "kind": "Theorem",
+          "name": "string_append_core_growth",
+          "line": 32,
+          "statement": "Theorem string_append_core_growth m final count :\n PoolOK m -> StringWriteFrame m final ->\n poolTop final=add(poolTop m)count -> PoolRoom m(poolTop m)count ->\n PoolPrefixAgree m final(poolTop m) -> CorePoolGrew m final.",
+          "sha256": "acfa005056cb419dc434f220308770349137eef8768407b19eadf1d4639aee50"
+        },
+        {
+          "kind": "Theorem",
+          "name": "pool_growth_fresh_slice",
+          "line": 55,
+          "statement": "Theorem pool_growth_fresh_slice m final count :\n CorePoolGrew m final -> U(poolTop final)=U(poolTop m)+U count ->\n PoolSliceLive final(poolTop m)count.",
+          "sha256": "de82d3362107fa176c976d2eb73be292eae0d054da41f845c2e135367e37484c"
+        },
+        {
+          "kind": "Theorem",
+          "name": "str_put_core_growth",
+          "line": 63,
+          "statement": "Theorem str_put_core_growth p fuel classes name escapeName utf8Name state start ending values final :\n lookup p name=Some(exactStrPutEscape classes escapeName utf8Name) ->\n EscapeReadContract p escapeName -> EscapeWriteContract p utf8Name ->\n PoolOK(heap state) ->\n invoke p(exec p fuel)name[start;ending]state=Ok(values,final) ->\n exists count,values=[poolTop(heap state);count] /\\\n StringWriteFrame(heap state)(heap final) /\\\n poolTop(heap final)=add(poolTop(heap state))count /\\\n U(poolTop(heap final))=U(poolTop(heap state))+U count /\\\n CorePoolGrew(heap state)(heap final) /\\\n PoolSliceLive(heap final)(poolTop(heap state))count /\\ PoolOK(heap final).",
+          "sha256": "eaf96a46e0a5ba74744e71ca8ee802d0372c30996b5e6a40ad73270f6a6a73eb"
+        }
+      ],
+      "original": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-string-writer-originals/AguaLFrontStringCoreGrowth.v",
+        "sha256": "45acc526fa88aa6b303978c65d4a50da5b13b67bba439e4c6db9dd34d2d6f6f7",
+        "bytes": 4525
+      }
+    },
+    "AguaLFrontTypedStringQuery": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLFrontTypedStringQuery.v",
+      "sha256": "565812ad073aca173a12934f350b09740dcad5d1f30c72c2284b798ee6801362",
+      "bytes": 6378,
+      "lines": 111,
+      "proofs": 4,
+      "status": "FROZEN UNCOMPILED SOURCE",
+      "direct_imports": [
+        "AguaL",
+        "AguaLArenaMemory",
+        "AguaLArenaNameGraph",
+        "AguaLArenaNameStores",
+        "AguaLArenaNameStringSlices",
+        "AguaLArenaPool",
+        "AguaLArenaPoolPrefix",
+        "AguaLCoreGrowth",
+        "AguaLFrontEscapeLoopCode",
+        "AguaLFrontEscapeTail",
+        "AguaLFrontInputList",
+        "AguaLFrontInputSlice",
+        "AguaLFrontSourceScanStringReadout",
+        "AguaLFrontSourceStrPutOutput",
+        "AguaLFrontSourceStringInterval",
+        "AguaLFrontStrPutExecution",
+        "AguaLFrontStringCoreGrowth",
+        "AguaLFrontStringNameFrame",
+        "AguaLFrontStringWriteFrame",
+        "AguaLTypedNameStringQuery",
+        "Scan",
+        "ScanTypes",
+        "ScanUtf8DecodeEncode",
+        "StringStorage",
+        "X64Words"
+      ],
+      "public_declarations": [
+        {
+          "kind": "Record",
+          "name": "TypedStringWrite",
+          "line": 28,
+          "statement": "Record TypedStringWrite m final count payload : Prop := MakeTypedStringWrite {\n typed_write_frame : StringWriteFrame m final;\n typed_write_growth : CorePoolGrew m final;\n typed_write_frontier : poolTop final=add(poolTop m)count;\n typed_write_unsigned : U(poolTop final)=U(poolTop m)+U count;\n typed_write_length : U count=Z.of_nat(List.length payload);\n typed_write_query : StringQuery final(poolTop m)count payload;\n typed_write_pool : PoolOK final\n}.",
+          "sha256": "af9779652d806c99a9cc881e0759f009f7917849b7abcf7c45f9034cabba16fb"
+        },
+        {
+          "kind": "Theorem",
+          "name": "typed_string_write_mode",
+          "line": 38,
+          "statement": "Theorem typed_string_write_mode m final count payload :\n TypedStringWrite m final count payload -> CoreModeOK m ->\n CoreModeOK final /\\ (scratchFlag final=W 0 -> U(poolTop m)<1099511627776).",
+          "sha256": "9b146483e3fc9d00b4d64ccb2b95f3ad53bfa41fe16060ef2f53ad3677fd7276"
+        },
+        {
+          "kind": "Theorem",
+          "name": "typed_string_write_names",
+          "line": 49,
+          "statement": "Theorem typed_string_write_names graph m final count payload :\n TypedStringWrite m final count payload -> NameStores graph m -> NameStringSlices m ->\n NameStores graph final /\\ NameStringSlices final.",
+          "sha256": "4ff9fcb47bd816abaf5d267ec5b684a27731641c022b7b8627334736a6223987"
+        },
+        {
+          "kind": "Theorem",
+          "name": "str_put_typed_query",
+          "line": 62,
+          "statement": "Theorem str_put_typed_query p fuel name escapeName utf8Name state start ending values final payload :\n lookup p name=Some(exactStrPutEscape escapeClasses escapeName utf8Name) ->\n EscapeReadContract p escapeName -> EscapeWriteContract p utf8Name ->\n PoolOK(heap state) ->\n Scan.unescape(frontRemaining(heap state)ending start)=Some payload ->\n Scan.validUTF8 payload=true ->\n invoke p(exec p fuel)name[start;ending]state=Ok(values,final) ->\n locals final=locals state /\\ exists count,values=[poolTop(heap state);count] /\\\n TypedStringWrite(heap state)(heap final)count payload.",
+          "sha256": "52dae1cef11e43aeaee8b8d8955ba266d14ace90947b2a9f92e0a22ba822a651"
+        },
+        {
+          "kind": "Theorem",
+          "name": "string_token_typed_query",
+          "line": 88,
+          "statement": "Theorem string_token_typed_query p fuel name escapeName utf8Name state index cursor values final :\n lookup p name=Some(exactStrPutEscape escapeClasses escapeName utf8Name) ->\n EscapeReadContract p escapeName -> EscapeWriteContract p utf8Name ->\n PoolOK(heap state) -> Z.of_nat(List.length(bytes(heap state)243))+4<wordModulus ->\n cursor=sourceScanString(heap state)index -> cursor<>W 0 ->\n invoke p(exec p fuel)name[add index(W 1);sub cursor(W 1)]state=Ok(values,final) ->\n locals final=locals state /\\ exists count payload,values=[poolTop(heap state);count] /\\\n Scan.naiveStr(skipn(Z.to_nat(U index))(frontInput(heap state)))=\n  ScanTypes.ok payload(skipn(Z.to_nat(U cursor))(frontInput(heap state))) /\\\n Scan.validUTF8 payload=true /\\ TypedStringWrite(heap state)(heap final)count payload.",
+          "sha256": "2b2ee6f382ab2efc2506ff1f554b7c3730973b31ef0675a33c4c5c18f07640ea"
+        }
+      ],
+      "original": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-string-writer-originals/AguaLFrontTypedStringQuery.v",
+        "sha256": "565812ad073aca173a12934f350b09740dcad5d1f30c72c2284b798ee6801362",
+        "bytes": 6378
+      }
+    },
+    "AguaLFrontTypedStringLoaded": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLFrontTypedStringLoaded.v",
+      "sha256": "6f783da17319b69935c04afd3df1fda5bff5b561033ee1bf8500609b1c39a3ec",
+      "bytes": 5207,
+      "lines": 85,
+      "proofs": 3,
+      "status": "FROZEN UNCOMPILED SOURCE",
+      "direct_imports": [
+        "AguaCheckerFrontEscapeLoop",
+        "AguaCheckerFrontScanString",
+        "AguaCheckerFrontStrPut",
+        "AguaCheckerSourceProgram",
+        "AguaL",
+        "AguaLArenaNameGraph",
+        "AguaLArenaNameStores",
+        "AguaLArenaNameStringSlices",
+        "AguaLArenaPool",
+        "AguaLCoreGrowth",
+        "AguaLFrontEscapeLoopCode",
+        "AguaLFrontInputList",
+        "AguaLFrontInputSlice",
+        "AguaLFrontTypedStringQuery",
+        "Scan",
+        "ScanTypes",
+        "X64Words"
+      ],
+      "public_declarations": [
+        {
+          "kind": "Theorem",
+          "name": "str_put_query",
+          "line": 21,
+          "statement": "Theorem str_put_query fuel state start ending values final payload :\n PoolOK(heap state) ->\n Scan.unescape(frontRemaining(heap state)ending start)=Some payload ->\n Scan.validUTF8 payload=true ->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram fuel)\"str_put_esc\"\n  [start;ending]state=Ok(values,final) ->\n locals final=locals state /\\ exists count,values=[poolTop(heap state);count] /\\\n TypedStringWrite(heap state)(heap final)count payload.",
+          "sha256": "6f19f1e4adfa87d154d4153c6d7ab0c7e1ba90e20c86fa32a583bf591ddb570f"
+        },
+        {
+          "kind": "Theorem",
+          "name": "string_token_query",
+          "line": 35,
+          "statement": "Theorem string_token_query scanFuel putFuel state index cursor checked values final :\n PoolOK(heap state) -> Z.of_nat(List.length(bytes(heap state)243))+4<wordModulus ->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram scanFuel)\"scan_string\"\n  [index]state=Ok([cursor],checked) -> cursor<>W 0 ->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram putFuel)\"str_put_esc\"\n  [add index(W 1);sub cursor(W 1)]checked=Ok(values,final) ->\n checked=state /\\ locals final=locals state /\\ exists count payload,\n values=[poolTop(heap state);count] /\\\n Scan.naiveStr(skipn(Z.to_nat(U index))(frontInput(heap state)))=\n  ScanTypes.ok payload(skipn(Z.to_nat(U cursor))(frontInput(heap state))) /\\\n Scan.validUTF8 payload=true /\\ TypedStringWrite(heap state)(heap final)count payload.",
+          "sha256": "ce4fd073cbea11a9a7a601a8903cf5fd3938d8bc447c6c5cf4eeec55952a4918"
+        },
+        {
+          "kind": "Theorem",
+          "name": "string_token_query_mode_names",
+          "line": 55,
+          "statement": "Theorem string_token_query_mode_names graph scanFuel putFuel state index cursor checked values final :\n PoolOK(heap state) -> CoreModeOK(heap state) ->\n NameStores graph(heap state) -> NameStringSlices(heap state) ->\n Z.of_nat(List.length(bytes(heap state)243))+4<wordModulus ->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram scanFuel)\"scan_string\"\n  [index]state=Ok([cursor],checked) -> cursor<>W 0 ->\n invoke AguaCheckerSourceProgram(exec AguaCheckerSourceProgram putFuel)\"str_put_esc\"\n  [add index(W 1);sub cursor(W 1)]checked=Ok(values,final) ->\n checked=state /\\ locals final=locals state /\\ exists count payload,\n values=[poolTop(heap state);count] /\\\n Scan.naiveStr(skipn(Z.to_nat(U index))(frontInput(heap state)))=\n  ScanTypes.ok payload(skipn(Z.to_nat(U cursor))(frontInput(heap state))) /\\\n Scan.validUTF8 payload=true /\\ TypedStringWrite(heap state)(heap final)count payload /\\\n NameStores graph(heap final) /\\ NameStringSlices(heap final) /\\ CoreModeOK(heap final) /\\\n (scratchFlag(heap final)=W 0 -> U(poolTop(heap state))<1099511627776).",
+          "sha256": "cb2e885499b1778597717d51c8928116f1b29fac23c0e2623f56ae10e08aadf1"
+        }
+      ],
+      "original": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-string-writer-originals/AguaLFrontTypedStringLoaded.v",
+        "sha256": "6f783da17319b69935c04afd3df1fda5bff5b561033ee1bf8500609b1c39a3ec",
+        "bytes": 5207
+      }
+    }
+  },
+  "total_lines": 286,
+  "total_proofs": 11,
+  "total_public_declarations": 12,
+  "record_fields": {
+    "TypedStringWrite": [
+      "typed_write_frame",
+      "typed_write_growth",
+      "typed_write_frontier",
+      "typed_write_unsigned",
+      "typed_write_length",
+      "typed_write_query",
+      "typed_write_pool"
+    ]
+  },
+  "plan": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-caller-promotion-plan-v2.json",
+    "sha256": "a53ee541deefdee453162724b606686864f93eb118493878b084e67ccd3710a5",
+    "bytes": 58982
+  },
+  "accepted_baseline": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/x64/checker-typed-name-string-bridge-checkpoint.json",
+    "sha256": "008adb1b9df755664ed21377eec093c8ace38104b8301077c5929d074d5ed71a",
+    "bytes": 4306836
+  },
+  "accepted_baseline_root_review": {
+    "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-bridge-root-endpoint-review.json",
+    "sha256": "1d3e12c66261973c1923295604fadbbf9172d633ab7b7d0c73a00e53b6563fed",
+    "bytes": 7268
+  },
+  "direct_prerequisite_count": 33,
+  "direct_prerequisites": {
+    "AguaCheckerFrontEscapeLoop": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaCheckerFrontEscapeLoop.v",
+        "sha256": "e1b52b758b46b4dc5760e25f4f00dc3e743e0f44e5d1a920c2f9ac132aa5ef7f",
+        "bytes": 1914
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaCheckerFrontEscapeLoop.v",
+        "sha256": "e1b52b758b46b4dc5760e25f4f00dc3e743e0f44e5d1a920c2f9ac132aa5ef7f",
+        "bytes": 1914
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaCheckerFrontEscapeLoop.vo",
+        "sha256": "0b3e42947d2c8630ae16d8c4594805a1bdba4c627313f4557573ea5536696941",
+        "bytes": 17459
+      },
+      "accepted5680_pair": {
+        "source_sha256": "e1b52b758b46b4dc5760e25f4f00dc3e743e0f44e5d1a920c2f9ac132aa5ef7f",
+        "object_sha256": "0b3e42947d2c8630ae16d8c4594805a1bdba4c627313f4557573ea5536696941",
+        "audited_in": [
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct new-module import"
+    },
+    "AguaCheckerFrontScanString": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaCheckerFrontScanString.v",
+        "sha256": "eb516b87968929e319b2a2f9b5a14092853d0a0da7fd3bd76b0b1d09ea23a2d4",
+        "bytes": 4110
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaCheckerFrontScanString.v",
+        "sha256": "eb516b87968929e319b2a2f9b5a14092853d0a0da7fd3bd76b0b1d09ea23a2d4",
+        "bytes": 4110
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaCheckerFrontScanString.vo",
+        "sha256": "e88e0b46fd1f3278b12466622771ba2dbafcd71010fc94487cfc9ec8a149a469",
+        "bytes": 19931
+      },
+      "accepted5680_pair": {
+        "source_sha256": "eb516b87968929e319b2a2f9b5a14092853d0a0da7fd3bd76b0b1d09ea23a2d4",
+        "object_sha256": "e88e0b46fd1f3278b12466622771ba2dbafcd71010fc94487cfc9ec8a149a469",
+        "audited_in": [
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct new-module import"
+    },
+    "AguaCheckerFrontStrPut": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaCheckerFrontStrPut.v",
+        "sha256": "b05f51a7c64d0a425845016f01369409c0dff27d4c0bd241339d32cb4b9f89ca",
+        "bytes": 1707
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaCheckerFrontStrPut.v",
+        "sha256": "b05f51a7c64d0a425845016f01369409c0dff27d4c0bd241339d32cb4b9f89ca",
+        "bytes": 1707
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaCheckerFrontStrPut.vo",
+        "sha256": "f0ae0daf1972bf9221cb1a8e1d9e640d550cdcfd73b95cdacea8abcce893c11c",
+        "bytes": 6235
+      },
+      "accepted5680_pair": {
+        "source_sha256": "b05f51a7c64d0a425845016f01369409c0dff27d4c0bd241339d32cb4b9f89ca",
+        "object_sha256": "f0ae0daf1972bf9221cb1a8e1d9e640d550cdcfd73b95cdacea8abcce893c11c",
+        "audited_in": [
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct new-module import"
+    },
+    "AguaCheckerSourceProgram": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaCheckerSourceProgram.v",
+        "sha256": "eda6ecdb4e21b01e8b02da71c8c679a5b083937fdbfcc585935e9ec86de9ba3e",
+        "bytes": 3622
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaCheckerSourceProgram.v",
+        "sha256": "eda6ecdb4e21b01e8b02da71c8c679a5b083937fdbfcc585935e9ec86de9ba3e",
+        "bytes": 3622
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaCheckerSourceProgram.vo",
+        "sha256": "7b9ce903549851c4df1ab856aac19c460696c81458b149b8e2eb48133a9d92c2",
+        "bytes": 32905
+      },
+      "accepted5680_pair": {
+        "source_sha256": "eda6ecdb4e21b01e8b02da71c8c679a5b083937fdbfcc585935e9ec86de9ba3e",
+        "object_sha256": "7b9ce903549851c4df1ab856aac19c460696c81458b149b8e2eb48133a9d92c2",
+        "audited_in": [
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct new-module import"
+    },
+    "AguaL": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaL.v",
+        "sha256": "80bf5a235dfc8ea1c4373488aaea995595132286814bfb2a4bc04478ec1f47a4",
+        "bytes": 12528
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaL.v",
+        "sha256": "80bf5a235dfc8ea1c4373488aaea995595132286814bfb2a4bc04478ec1f47a4",
+        "bytes": 12528
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaL.vo",
+        "sha256": "d03a7a6d4fdaaaa54edd93aa81702aba3448fb3d22dbed56c1f3ec2753f796ef",
+        "bytes": 67598
+      },
+      "accepted5680_pair": {
+        "source_sha256": "80bf5a235dfc8ea1c4373488aaea995595132286814bfb2a4bc04478ec1f47a4",
+        "object_sha256": "d03a7a6d4fdaaaa54edd93aa81702aba3448fb3d22dbed56c1f3ec2753f796ef",
+        "audited_in": [
+          "generic2181",
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct new-module import"
+    },
+    "AguaLArenaMemory": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaMemory.v",
+        "sha256": "81f628e900636a09331a2b4d77995f42042f9a1f5b6caec41b9367e2e7875b28",
+        "bytes": 3296
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaMemory.v",
+        "sha256": "81f628e900636a09331a2b4d77995f42042f9a1f5b6caec41b9367e2e7875b28",
+        "bytes": 3296
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaMemory.vo",
+        "sha256": "a6772fb3d9c933346a8abad82f14be3d61220d4ea7b12c2c9d0973eeec41a2e0",
+        "bytes": 18925
+      },
+      "accepted5680_pair": {
+        "source_sha256": "81f628e900636a09331a2b4d77995f42042f9a1f5b6caec41b9367e2e7875b28",
+        "object_sha256": "a6772fb3d9c933346a8abad82f14be3d61220d4ea7b12c2c9d0973eeec41a2e0",
+        "audited_in": [
+          "generic2181",
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct new-module import"
+    },
+    "AguaLArenaNameGraph": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaNameGraph.v",
+        "sha256": "8f83d1fe59c802dc702f3612ad6c83216a1c2672f9ca6a099a1fda64470eb084",
+        "bytes": 1923
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaNameGraph.v",
+        "sha256": "8f83d1fe59c802dc702f3612ad6c83216a1c2672f9ca6a099a1fda64470eb084",
+        "bytes": 1923
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaNameGraph.vo",
+        "sha256": "5b7938f7ecec35af7295456c747554ce9b964bab3763215a81f298de5f8dd918",
+        "bytes": 9640
+      },
+      "accepted5680_pair": {
+        "source_sha256": "8f83d1fe59c802dc702f3612ad6c83216a1c2672f9ca6a099a1fda64470eb084",
+        "object_sha256": "5b7938f7ecec35af7295456c747554ce9b964bab3763215a81f298de5f8dd918",
+        "audited_in": [
+          "generic2181",
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct new-module import"
+    },
+    "AguaLArenaNameStores": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaNameStores.v",
+        "sha256": "3dc76decc731c8ad3ee3fb9d97a6d256143cf8c219f8caee74661172ebc6e960",
+        "bytes": 4044
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaNameStores.v",
+        "sha256": "3dc76decc731c8ad3ee3fb9d97a6d256143cf8c219f8caee74661172ebc6e960",
+        "bytes": 4044
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaNameStores.vo",
+        "sha256": "8ce551d204f9e0a4460413cf1716589db5a92be184827e72e95b309fca2fe96c",
+        "bytes": 13115
+      },
+      "accepted5680_pair": {
+        "source_sha256": "3dc76decc731c8ad3ee3fb9d97a6d256143cf8c219f8caee74661172ebc6e960",
+        "object_sha256": "8ce551d204f9e0a4460413cf1716589db5a92be184827e72e95b309fca2fe96c",
+        "audited_in": [
+          "generic2181",
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct new-module import"
+    },
+    "AguaLArenaNameStringSlices": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaNameStringSlices.v",
+        "sha256": "9deeeb0d098f9d6bf006fde9896970b81958110674ac5a065f7268b0e6229abb",
+        "bytes": 7953
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-typed-name-string-bridge5680/AguaLArenaNameStringSlices.v",
+        "sha256": "9deeeb0d098f9d6bf006fde9896970b81958110674ac5a065f7268b0e6229abb",
+        "bytes": 7953
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-typed-name-string-bridge5680/AguaLArenaNameStringSlices.vo",
+        "sha256": "57a4856de20a968f7cee19b9ac04b6b51ed9170ca54bb65e5e616b738562fe0b",
+        "bytes": 24017
+      },
+      "accepted5680_pair": {
+        "source_sha256": "9deeeb0d098f9d6bf006fde9896970b81958110674ac5a065f7268b0e6229abb",
+        "object_sha256": "57a4856de20a968f7cee19b9ac04b6b51ed9170ca54bb65e5e616b738562fe0b"
+      },
+      "dependency_role": "direct new-module import"
+    },
+    "AguaLArenaPool": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaPool.v",
+        "sha256": "4af1a199b89d76984fdc1a953655e5fe4a7a27538151d674d777cdc759640b3d",
+        "bytes": 3219
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaPool.v",
+        "sha256": "4af1a199b89d76984fdc1a953655e5fe4a7a27538151d674d777cdc759640b3d",
+        "bytes": 3219
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaPool.vo",
+        "sha256": "eeb1d1b43ae05c380d3088a2822b0f70add1ea64da74a9eae00c0892ff98b898",
+        "bytes": 16866
+      },
+      "accepted5680_pair": {
+        "source_sha256": "4af1a199b89d76984fdc1a953655e5fe4a7a27538151d674d777cdc759640b3d",
+        "object_sha256": "eeb1d1b43ae05c380d3088a2822b0f70add1ea64da74a9eae00c0892ff98b898",
+        "audited_in": [
+          "generic2181",
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct new-module import"
+    },
+    "AguaLArenaPoolAddress": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaPoolAddress.v",
+        "sha256": "80abbeaab78bbc7d43c763f4a03ce8d5bcbbb5747d1826ed207d8bfe629f9c24",
+        "bytes": 3205
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaPoolAddress.v",
+        "sha256": "80abbeaab78bbc7d43c763f4a03ce8d5bcbbb5747d1826ed207d8bfe629f9c24",
+        "bytes": 3205
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaPoolAddress.vo",
+        "sha256": "c8caad4a4a4ee048e06a0344b4e7f37db8601d59023a8771ae7c5bc5cd30f890",
+        "bytes": 12645
+      },
+      "accepted5680_pair": {
+        "source_sha256": "80abbeaab78bbc7d43c763f4a03ce8d5bcbbb5747d1826ed207d8bfe629f9c24",
+        "object_sha256": "c8caad4a4a4ee048e06a0344b4e7f37db8601d59023a8771ae7c5bc5cd30f890",
+        "audited_in": [
+          "generic2181",
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct new-module import"
+    },
+    "AguaLArenaPoolPrefix": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaPoolPrefix.v",
+        "sha256": "6dd2814cb394a46223b880d5626a20ef78b56559ca653c29f3d0b5a5e6c20009",
+        "bytes": 2492
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaPoolPrefix.v",
+        "sha256": "6dd2814cb394a46223b880d5626a20ef78b56559ca653c29f3d0b5a5e6c20009",
+        "bytes": 2492
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaPoolPrefix.vo",
+        "sha256": "dd9276f8363fb78e9e332ac0560d58aa7c4f1ff7b4ce284d7f8e92bde4a13fc3",
+        "bytes": 14388
+      },
+      "accepted5680_pair": {
+        "source_sha256": "6dd2814cb394a46223b880d5626a20ef78b56559ca653c29f3d0b5a5e6c20009",
+        "object_sha256": "dd9276f8363fb78e9e332ac0560d58aa7c4f1ff7b4ce284d7f8e92bde4a13fc3",
+        "audited_in": [
+          "generic2181",
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct new-module import"
+    },
+    "AguaLCoreGrowth": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLCoreGrowth.v",
+        "sha256": "88eafbc2ff97b7ab1b19e1cf30b7f64c387883870485daf8b4e4481746391794",
+        "bytes": 4755
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-list-readability5581/AguaLCoreGrowth.v",
+        "sha256": "88eafbc2ff97b7ab1b19e1cf30b7f64c387883870485daf8b4e4481746391794",
+        "bytes": 4755
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-list-readability5581/AguaLCoreGrowth.vo",
+        "sha256": "fa7c687765cbd2223c1553835114cb32641bf70e68f24f663938484e0b13e584",
+        "bytes": 26855
+      },
+      "accepted5680_pair": {
+        "source_sha256": "88eafbc2ff97b7ab1b19e1cf30b7f64c387883870485daf8b4e4481746391794",
+        "object_sha256": "fa7c687765cbd2223c1553835114cb32641bf70e68f24f663938484e0b13e584"
+      },
+      "dependency_role": "direct new-module import"
+    },
+    "AguaLFrontEscapeLoopCode": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLFrontEscapeLoopCode.v",
+        "sha256": "14cd2a7413462912c96ca3eb05d2969021fca1312472b7b23578a315787da913",
+        "bytes": 2213
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLFrontEscapeLoopCode.v",
+        "sha256": "14cd2a7413462912c96ca3eb05d2969021fca1312472b7b23578a315787da913",
+        "bytes": 2213
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLFrontEscapeLoopCode.vo",
+        "sha256": "cedff3d5bef28ff6f29007787510bfb90631752f750439236f4b51485d9f91d7",
+        "bytes": 7499
+      },
+      "accepted5680_pair": {
+        "source_sha256": "14cd2a7413462912c96ca3eb05d2969021fca1312472b7b23578a315787da913",
+        "object_sha256": "cedff3d5bef28ff6f29007787510bfb90631752f750439236f4b51485d9f91d7",
+        "audited_in": [
+          "generic2181",
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct new-module import"
+    },
+    "AguaLFrontEscapeTail": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLFrontEscapeTail.v",
+        "sha256": "46f9b875af764dba6d5df48287ca3d9a7e06e713f1258eafe7403d7a6cce2d6e",
+        "bytes": 4994
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLFrontEscapeTail.v",
+        "sha256": "46f9b875af764dba6d5df48287ca3d9a7e06e713f1258eafe7403d7a6cce2d6e",
+        "bytes": 4994
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLFrontEscapeTail.vo",
+        "sha256": "39482c4b996465cec8e5d82240a4320b827e9c52641dc884a1e11e082071d93d",
+        "bytes": 31406
+      },
+      "accepted5680_pair": {
+        "source_sha256": "46f9b875af764dba6d5df48287ca3d9a7e06e713f1258eafe7403d7a6cce2d6e",
+        "object_sha256": "39482c4b996465cec8e5d82240a4320b827e9c52641dc884a1e11e082071d93d",
+        "audited_in": [
+          "generic2181",
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct new-module import"
+    },
+    "AguaLFrontInputList": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLFrontInputList.v",
+        "sha256": "86cd0e2e32461eaed3aef3df77adbc8d9bdbf0add7835a9ab78b1be6c3fcd80e",
+        "bytes": 2577
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLFrontInputList.v",
+        "sha256": "86cd0e2e32461eaed3aef3df77adbc8d9bdbf0add7835a9ab78b1be6c3fcd80e",
+        "bytes": 2577
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLFrontInputList.vo",
+        "sha256": "a4c918f77fbbe5d2b1c20f3118e516954d1e5f38842aa6d525e340908fa0f373",
+        "bytes": 15824
+      },
+      "accepted5680_pair": {
+        "source_sha256": "86cd0e2e32461eaed3aef3df77adbc8d9bdbf0add7835a9ab78b1be6c3fcd80e",
+        "object_sha256": "a4c918f77fbbe5d2b1c20f3118e516954d1e5f38842aa6d525e340908fa0f373",
+        "audited_in": [
+          "generic2181",
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct new-module import"
+    },
+    "AguaLFrontInputSlice": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLFrontInputSlice.v",
+        "sha256": "4c26a85dc948e1d641bd730df247075c748edd792a1ddaa807363aa864d939f9",
+        "bytes": 1908
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLFrontInputSlice.v",
+        "sha256": "4c26a85dc948e1d641bd730df247075c748edd792a1ddaa807363aa864d939f9",
+        "bytes": 1908
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLFrontInputSlice.vo",
+        "sha256": "2905bc4f04a3b6b581ef768a62c3ad86476133cdd55ef7af597baaea6226ced8",
+        "bytes": 14492
+      },
+      "accepted5680_pair": {
+        "source_sha256": "4c26a85dc948e1d641bd730df247075c748edd792a1ddaa807363aa864d939f9",
+        "object_sha256": "2905bc4f04a3b6b581ef768a62c3ad86476133cdd55ef7af597baaea6226ced8",
+        "audited_in": [
+          "generic2181",
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct new-module import"
+    },
+    "AguaLFrontPoolFinish": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLFrontPoolFinish.v",
+        "sha256": "14865aa3c85f387934ed588efffe3de44a5604618bc7252d6aff908fa58dff39",
+        "bytes": 2667
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLFrontPoolFinish.v",
+        "sha256": "14865aa3c85f387934ed588efffe3de44a5604618bc7252d6aff908fa58dff39",
+        "bytes": 2667
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLFrontPoolFinish.vo",
+        "sha256": "791b05b32599b0c23713ab2f93757a246d39eb54884703666fc00aa8e417e947",
+        "bytes": 14183
+      },
+      "accepted5680_pair": {
+        "source_sha256": "14865aa3c85f387934ed588efffe3de44a5604618bc7252d6aff908fa58dff39",
+        "object_sha256": "791b05b32599b0c23713ab2f93757a246d39eb54884703666fc00aa8e417e947",
+        "audited_in": [
+          "generic2181",
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct new-module import"
+    },
+    "AguaLFrontPoolRoom": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLFrontPoolRoom.v",
+        "sha256": "5a5e50fa832f66472fc8ba7f3b6268abda422f372b2d82358ee356265093fbe5",
+        "bytes": 3293
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLFrontPoolRoom.v",
+        "sha256": "5a5e50fa832f66472fc8ba7f3b6268abda422f372b2d82358ee356265093fbe5",
+        "bytes": 3293
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLFrontPoolRoom.vo",
+        "sha256": "799f870d3284d7922b81e7134ffb658230dc169a3081af31d7cf4a51f0e2f45e",
+        "bytes": 18303
+      },
+      "accepted5680_pair": {
+        "source_sha256": "5a5e50fa832f66472fc8ba7f3b6268abda422f372b2d82358ee356265093fbe5",
+        "object_sha256": "799f870d3284d7922b81e7134ffb658230dc169a3081af31d7cf4a51f0e2f45e",
+        "audited_in": [
+          "generic2181",
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct new-module import"
+    },
+    "AguaLFrontSourceScanStringReadout": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLFrontSourceScanStringReadout.v",
+        "sha256": "ed7b78d509b99c8f8aa89fbdc4721578f36be52873433c897be4aa57bce3be52",
+        "bytes": 4496
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLFrontSourceScanStringReadout.v",
+        "sha256": "ed7b78d509b99c8f8aa89fbdc4721578f36be52873433c897be4aa57bce3be52",
+        "bytes": 4496
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLFrontSourceScanStringReadout.vo",
+        "sha256": "38ed0637927cb32b2811ccae60bdb1c8f18e3acf66f4ff468000aa77caadc548",
+        "bytes": 28515
+      },
+      "accepted5680_pair": {
+        "source_sha256": "ed7b78d509b99c8f8aa89fbdc4721578f36be52873433c897be4aa57bce3be52",
+        "object_sha256": "38ed0637927cb32b2811ccae60bdb1c8f18e3acf66f4ff468000aa77caadc548",
+        "audited_in": [
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct new-module import"
+    },
+    "AguaLFrontSourceStrPutOutput": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLFrontSourceStrPutOutput.v",
+        "sha256": "9caa205f2b17bf7bff4a40b91c0d73066e447c9492a048e4671f1bdf1b577fe5",
+        "bytes": 3959
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLFrontSourceStrPutOutput.v",
+        "sha256": "9caa205f2b17bf7bff4a40b91c0d73066e447c9492a048e4671f1bdf1b577fe5",
+        "bytes": 3959
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLFrontSourceStrPutOutput.vo",
+        "sha256": "a6a743148874cc5823c46e314b71fb05f8ba74f5a464518c0fdb8bd8a5950d39",
+        "bytes": 16690
+      },
+      "accepted5680_pair": {
+        "source_sha256": "9caa205f2b17bf7bff4a40b91c0d73066e447c9492a048e4671f1bdf1b577fe5",
+        "object_sha256": "a6a743148874cc5823c46e314b71fb05f8ba74f5a464518c0fdb8bd8a5950d39",
+        "audited_in": [
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct new-module import"
+    },
+    "AguaLFrontSourceStringInterval": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLFrontSourceStringInterval.v",
+        "sha256": "b1fc821f1fbe8d86bc70f26ccbc5ffe8773816dd295d9aa14ed74c688688add0",
+        "bytes": 2822
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLFrontSourceStringInterval.v",
+        "sha256": "b1fc821f1fbe8d86bc70f26ccbc5ffe8773816dd295d9aa14ed74c688688add0",
+        "bytes": 2822
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLFrontSourceStringInterval.vo",
+        "sha256": "404c7c221c9217cd1b1f53d6e3f6833c88f059fcfcf7083b73cdd5abe6b6a114",
+        "bytes": 26501
+      },
+      "accepted5680_pair": {
+        "source_sha256": "b1fc821f1fbe8d86bc70f26ccbc5ffe8773816dd295d9aa14ed74c688688add0",
+        "object_sha256": "404c7c221c9217cd1b1f53d6e3f6833c88f059fcfcf7083b73cdd5abe6b6a114",
+        "audited_in": [
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct new-module import"
+    },
+    "AguaLFrontStrPutAllocation": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLFrontStrPutAllocation.v",
+        "sha256": "91f09a09215ffac45451c1a3f7f53b43855bf63cf40fdce3714e30a744e83edb",
+        "bytes": 3830
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLFrontStrPutAllocation.v",
+        "sha256": "91f09a09215ffac45451c1a3f7f53b43855bf63cf40fdce3714e30a744e83edb",
+        "bytes": 3830
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLFrontStrPutAllocation.vo",
+        "sha256": "22011d763ea8cc076c273e383bb2108daae9f535b715f3b1a9576006b7b5149f",
+        "bytes": 13713
+      },
+      "accepted5680_pair": {
+        "source_sha256": "91f09a09215ffac45451c1a3f7f53b43855bf63cf40fdce3714e30a744e83edb",
+        "object_sha256": "22011d763ea8cc076c273e383bb2108daae9f535b715f3b1a9576006b7b5149f",
+        "audited_in": [
+          "generic2181",
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct new-module import"
+    },
+    "AguaLFrontStrPutExecution": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLFrontStrPutExecution.v",
+        "sha256": "d51d2d23eb5bd7136eb56f2242e297c7b9fb878bb84866cbd7c101f5c4121799",
+        "bytes": 4555
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLFrontStrPutExecution.v",
+        "sha256": "d51d2d23eb5bd7136eb56f2242e297c7b9fb878bb84866cbd7c101f5c4121799",
+        "bytes": 4555
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLFrontStrPutExecution.vo",
+        "sha256": "3e577cfcb43ac36e768b9c789e2d56f57b5a1523495d293808ebbd46b82ce680",
+        "bytes": 24604
+      },
+      "accepted5680_pair": {
+        "source_sha256": "d51d2d23eb5bd7136eb56f2242e297c7b9fb878bb84866cbd7c101f5c4121799",
+        "object_sha256": "3e577cfcb43ac36e768b9c789e2d56f57b5a1523495d293808ebbd46b82ce680",
+        "audited_in": [
+          "generic2181",
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct new-module import"
+    },
+    "AguaLFrontStrPutPool": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLFrontStrPutPool.v",
+        "sha256": "a43f1f5213ca926500600790b67c86da4651c259352aff95474ba519691b2300",
+        "bytes": 3663
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLFrontStrPutPool.v",
+        "sha256": "a43f1f5213ca926500600790b67c86da4651c259352aff95474ba519691b2300",
+        "bytes": 3663
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLFrontStrPutPool.vo",
+        "sha256": "8812f1f6bbfe42c7d768f6c86f56c0885139606818bc246616b689daadb3127f",
+        "bytes": 16602
+      },
+      "accepted5680_pair": {
+        "source_sha256": "a43f1f5213ca926500600790b67c86da4651c259352aff95474ba519691b2300",
+        "object_sha256": "8812f1f6bbfe42c7d768f6c86f56c0885139606818bc246616b689daadb3127f",
+        "audited_in": [
+          "generic2181",
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct new-module import"
+    },
+    "AguaLFrontStringNameFrame": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLFrontStringNameFrame.v",
+        "sha256": "7087bb307bd2dc6343f135396635e5f4fcd871e7e568a5a29a5b13460098ff2b",
+        "bytes": 5176
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLFrontStringNameFrame.v",
+        "sha256": "7087bb307bd2dc6343f135396635e5f4fcd871e7e568a5a29a5b13460098ff2b",
+        "bytes": 5176
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLFrontStringNameFrame.vo",
+        "sha256": "be44f02d9c0817a6188f839d6f06dd948ca740df6015fdbc498efc5ae1f7f167",
+        "bytes": 15784
+      },
+      "accepted5680_pair": {
+        "source_sha256": "7087bb307bd2dc6343f135396635e5f4fcd871e7e568a5a29a5b13460098ff2b",
+        "object_sha256": "be44f02d9c0817a6188f839d6f06dd948ca740df6015fdbc498efc5ae1f7f167",
+        "audited_in": [
+          "generic2181",
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct new-module import"
+    },
+    "AguaLFrontStringWriteFrame": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLFrontStringWriteFrame.v",
+        "sha256": "293a19b2ff3f622e7ecd6fb65c5ed7ca0d1d197265bc7003fe5436e35b7c061c",
+        "bytes": 2262
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLFrontStringWriteFrame.v",
+        "sha256": "293a19b2ff3f622e7ecd6fb65c5ed7ca0d1d197265bc7003fe5436e35b7c061c",
+        "bytes": 2262
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLFrontStringWriteFrame.vo",
+        "sha256": "71bc66e79550c3339d749b6c7055f655bd88005df398a12d8b96cd8777eadf61",
+        "bytes": 11235
+      },
+      "accepted5680_pair": {
+        "source_sha256": "293a19b2ff3f622e7ecd6fb65c5ed7ca0d1d197265bc7003fe5436e35b7c061c",
+        "object_sha256": "71bc66e79550c3339d749b6c7055f655bd88005df398a12d8b96cd8777eadf61",
+        "audited_in": [
+          "generic2181",
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct new-module import"
+    },
+    "AguaLTypedNameStringQuery": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLTypedNameStringQuery.v",
+        "sha256": "88fc6bb3ce15784228c6722fa241f04e46ad6145c45414a86ec6e5e3e163740f",
+        "bytes": 3832
+      },
+      "canonical_reviewed_reference": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-projection-namespace-originals-v2/AguaLTypedNameStringQuery.v",
+        "sha256": "88fc6bb3ce15784228c6722fa241f04e46ad6145c45414a86ec6e5e3e163740f",
+        "bytes": 3832
+      },
+      "status": "Reviewed exact namespace correction; parent reports all4 lookup compiler passes; kernel acceptance not inferred",
+      "accepted5680_pair": null,
+      "direct_imports": [
+        "AguaLArenaHandle",
+        "AguaLArenaNamePhysical",
+        "AguaLArenaNamePoolBytes",
+        "AguaLArenaNameStringHash",
+        "AguaLArenaNameStringRecord",
+        "AguaLArenaNameStringSlices",
+        "AguaLArenaPoolHash",
+        "AguaLArenaPoolPrefix",
+        "AguaLArenaPoolReadback",
+        "AguaLArenaSchema",
+        "AguaLArenaSchemas",
+        "AguaLArenaTypedNameStringBytes",
+        "AguaLCoreGrowth",
+        "StringStorage",
+        "X64Words"
+      ]
+    },
+    "Scan": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/Scan.v",
+        "sha256": "cb8e377fdf484e7c8735df85c539880e70306b4e23076eff318644a0a2188f9c",
+        "bytes": 37157
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/Scan.v",
+        "sha256": "cb8e377fdf484e7c8735df85c539880e70306b4e23076eff318644a0a2188f9c",
+        "bytes": 37157
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/Scan.vo",
+        "sha256": "85d6181d61f94b0d4eade47a52c55610edd64f5466966a6dc325b90bf75ac6cb",
+        "bytes": 387335
+      },
+      "accepted5680_pair": {
+        "source_sha256": "cb8e377fdf484e7c8735df85c539880e70306b4e23076eff318644a0a2188f9c",
+        "object_sha256": "85d6181d61f94b0d4eade47a52c55610edd64f5466966a6dc325b90bf75ac6cb",
+        "audited_in": [
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct new-module import"
+    },
+    "ScanTypes": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanTypes.v",
+        "sha256": "3e0780b029b04c303c96d4fe2c39ef576a32e22d8cd8227451f50ab06b530874",
+        "bytes": 4043
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanTypes.v",
+        "sha256": "3e0780b029b04c303c96d4fe2c39ef576a32e22d8cd8227451f50ab06b530874",
+        "bytes": 4043
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/ScanTypes.vo",
+        "sha256": "e94befd6cb114710b42ec782472026cee4dd992539ef3c995cb4cdebaa01d616",
+        "bytes": 50018
+      },
+      "accepted5680_pair": {
+        "source_sha256": "3e0780b029b04c303c96d4fe2c39ef576a32e22d8cd8227451f50ab06b530874",
+        "object_sha256": "e94befd6cb114710b42ec782472026cee4dd992539ef3c995cb4cdebaa01d616",
+        "audited_in": [
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct new-module import"
+    },
+    "ScanUtf8DecodeEncode": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/ScanUtf8DecodeEncode.v",
+        "sha256": "7e1c10dd1c1ebdb6246926d91b2f06f742b19f9d2204dfaf46911ea0c485e676",
+        "bytes": 11524
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-string-utf8-converse5677/ScanUtf8DecodeEncode.v",
+        "sha256": "7e1c10dd1c1ebdb6246926d91b2f06f742b19f9d2204dfaf46911ea0c485e676",
+        "bytes": 11524
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-string-utf8-converse5677/ScanUtf8DecodeEncode.vo",
+        "sha256": "011481e36609505e0bc1248317bdb9e9d77e7f4ec13f92d980e1e40a3144c1ea",
+        "bytes": 259632
+      },
+      "accepted5680_pair": {
+        "source_sha256": "7e1c10dd1c1ebdb6246926d91b2f06f742b19f9d2204dfaf46911ea0c485e676",
+        "object_sha256": "011481e36609505e0bc1248317bdb9e9d77e7f4ec13f92d980e1e40a3144c1ea"
+      },
+      "dependency_role": "direct new-module import"
+    },
+    "StringStorage": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/StringStorage.v",
+        "sha256": "0993f4572d2e381fe7b3e40304c8a24cce8b473f43680b5cc1b22c27141ea583",
+        "bytes": 1982
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-string-utf8-converse5677/StringStorage.v",
+        "sha256": "0993f4572d2e381fe7b3e40304c8a24cce8b473f43680b5cc1b22c27141ea583",
+        "bytes": 1982
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-string-utf8-converse5677/StringStorage.vo",
+        "sha256": "4a3fb79fc9a498656bae97215124437c89252c9ebaf9f2e2edcfec4e8423ea38",
+        "bytes": 8767
+      },
+      "accepted5680_pair": {
+        "source_sha256": "0993f4572d2e381fe7b3e40304c8a24cce8b473f43680b5cc1b22c27141ea583",
+        "object_sha256": "4a3fb79fc9a498656bae97215124437c89252c9ebaf9f2e2edcfec4e8423ea38"
+      },
+      "dependency_role": "direct new-module import"
+    },
+    "X64Words": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/X64Words.v",
+        "sha256": "afb35a6e27a05570bcd72e4645f0e38c359c3bdc0d0db339d2a0ced74758c12d",
+        "bytes": 5457
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/X64Words.v",
+        "sha256": "afb35a6e27a05570bcd72e4645f0e38c359c3bdc0d0db339d2a0ced74758c12d",
+        "bytes": 5457
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/X64Words.vo",
+        "sha256": "ccf78b4be0bad8199f74701d58f3844370fbe951c500a13b5053c2684fab65bb",
+        "bytes": 27599
+      },
+      "accepted5680_pair": {
+        "source_sha256": "afb35a6e27a05570bcd72e4645f0e38c359c3bdc0d0db339d2a0ced74758c12d",
+        "object_sha256": "ccf78b4be0bad8199f74701d58f3844370fbe951c500a13b5053c2684fab65bb",
+        "audited_in": [
+          "generic2181",
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct new-module import"
+    }
+  },
+  "corrected_query_additional_prerequisites": {
+    "AguaLArenaHandle": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaHandle.v",
+        "sha256": "3b4a7f3531e81f470c372578c7ea27806cbbd3639f182d1c07f5bde6f8ca3729",
+        "bytes": 3170
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaHandle.v",
+        "sha256": "3b4a7f3531e81f470c372578c7ea27806cbbd3639f182d1c07f5bde6f8ca3729",
+        "bytes": 3170
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaHandle.vo",
+        "sha256": "067f5d1c2a6a7c0bce0a30c4ba0766f124f9818135a9781e8ef95a554ddddc73",
+        "bytes": 18086
+      },
+      "accepted5680_pair": {
+        "source_sha256": "3b4a7f3531e81f470c372578c7ea27806cbbd3639f182d1c07f5bde6f8ca3729",
+        "object_sha256": "067f5d1c2a6a7c0bce0a30c4ba0766f124f9818135a9781e8ef95a554ddddc73",
+        "audited_in": [
+          "generic2181",
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct import of corrected Query"
+    },
+    "AguaLArenaNamePhysical": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaNamePhysical.v",
+        "sha256": "89a45053df5f09192ff5ae55a31dc5fc26e1b8dd0e7e9ed7ae28b84c5d3798f1",
+        "bytes": 4128
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaNamePhysical.v",
+        "sha256": "89a45053df5f09192ff5ae55a31dc5fc26e1b8dd0e7e9ed7ae28b84c5d3798f1",
+        "bytes": 4128
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaNamePhysical.vo",
+        "sha256": "e9a763a04c9d94c06cbe8ad9722f2d136854e77ac4100cf2c1a95be6583b827a",
+        "bytes": 22353
+      },
+      "accepted5680_pair": {
+        "source_sha256": "89a45053df5f09192ff5ae55a31dc5fc26e1b8dd0e7e9ed7ae28b84c5d3798f1",
+        "object_sha256": "e9a763a04c9d94c06cbe8ad9722f2d136854e77ac4100cf2c1a95be6583b827a",
+        "audited_in": [
+          "generic2181",
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct import of corrected Query"
+    },
+    "AguaLArenaNamePoolBytes": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaNamePoolBytes.v",
+        "sha256": "453776d4e123443c7b972a59f047c8426be0fa25873c35702fefcbb62049915d",
+        "bytes": 1615
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaNamePoolBytes.v",
+        "sha256": "453776d4e123443c7b972a59f047c8426be0fa25873c35702fefcbb62049915d",
+        "bytes": 1615
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaNamePoolBytes.vo",
+        "sha256": "619d724f0ebf6984f16db92425f2a189b112536fcb5deb5bb8aa7a7b554e9650",
+        "bytes": 5695
+      },
+      "accepted5680_pair": {
+        "source_sha256": "453776d4e123443c7b972a59f047c8426be0fa25873c35702fefcbb62049915d",
+        "object_sha256": "619d724f0ebf6984f16db92425f2a189b112536fcb5deb5bb8aa7a7b554e9650",
+        "audited_in": [
+          "generic2181",
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct import of corrected Query"
+    },
+    "AguaLArenaNameStringHash": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaNameStringHash.v",
+        "sha256": "73456d05dc1733796cfc69abc9f24e5bf12ae741a0ba00a6949c1fa5b5d22cb7",
+        "bytes": 1422
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaNameStringHash.v",
+        "sha256": "73456d05dc1733796cfc69abc9f24e5bf12ae741a0ba00a6949c1fa5b5d22cb7",
+        "bytes": 1422
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaNameStringHash.vo",
+        "sha256": "75ee0a8bbb438cc42cec30356be6ce86946aa8cfae6bed1ec3864af8aed8f1ac",
+        "bytes": 7141
+      },
+      "accepted5680_pair": {
+        "source_sha256": "73456d05dc1733796cfc69abc9f24e5bf12ae741a0ba00a6949c1fa5b5d22cb7",
+        "object_sha256": "75ee0a8bbb438cc42cec30356be6ce86946aa8cfae6bed1ec3864af8aed8f1ac",
+        "audited_in": [
+          "generic2181",
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct import of corrected Query"
+    },
+    "AguaLArenaNameStringRecord": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaNameStringRecord.v",
+        "sha256": "ab132db1fd5b58d381e9f58a7fde1e0e35ee1ae57643f4635307a7b2ea1ec3d3",
+        "bytes": 2006
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaNameStringRecord.v",
+        "sha256": "ab132db1fd5b58d381e9f58a7fde1e0e35ee1ae57643f4635307a7b2ea1ec3d3",
+        "bytes": 2006
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaNameStringRecord.vo",
+        "sha256": "721d7f65161e8f09fb338065b2fb9bc4294f1c0f244d098862cb7923b06975f6",
+        "bytes": 14643
+      },
+      "accepted5680_pair": {
+        "source_sha256": "ab132db1fd5b58d381e9f58a7fde1e0e35ee1ae57643f4635307a7b2ea1ec3d3",
+        "object_sha256": "721d7f65161e8f09fb338065b2fb9bc4294f1c0f244d098862cb7923b06975f6",
+        "audited_in": [
+          "generic2181",
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct import of corrected Query"
+    },
+    "AguaLArenaPoolHash": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaPoolHash.v",
+        "sha256": "0bb0e49b63c2d5ad4991d09ff73b4cae42e2db090c42901eb9d0cc9b4ba3ab34",
+        "bytes": 1661
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaPoolHash.v",
+        "sha256": "0bb0e49b63c2d5ad4991d09ff73b4cae42e2db090c42901eb9d0cc9b4ba3ab34",
+        "bytes": 1661
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaPoolHash.vo",
+        "sha256": "7ce192eb74f73ae6e6a05975b051a24c00e7b337387fb335fe92d4bcc4a337e0",
+        "bytes": 9224
+      },
+      "accepted5680_pair": {
+        "source_sha256": "0bb0e49b63c2d5ad4991d09ff73b4cae42e2db090c42901eb9d0cc9b4ba3ab34",
+        "object_sha256": "7ce192eb74f73ae6e6a05975b051a24c00e7b337387fb335fe92d4bcc4a337e0",
+        "audited_in": [
+          "generic2181",
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct import of corrected Query"
+    },
+    "AguaLArenaPoolReadback": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaPoolReadback.v",
+        "sha256": "9a37ca456c59e3a3c24149ee5badfb1a68ad37050a0f837c038412ed8115596f",
+        "bytes": 2044
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaPoolReadback.v",
+        "sha256": "9a37ca456c59e3a3c24149ee5badfb1a68ad37050a0f837c038412ed8115596f",
+        "bytes": 2044
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaPoolReadback.vo",
+        "sha256": "6383bae3ef4947ec3760bfb62cbaaf05757d69fe11af2973a86ea2e6d3962f11",
+        "bytes": 13822
+      },
+      "accepted5680_pair": {
+        "source_sha256": "9a37ca456c59e3a3c24149ee5badfb1a68ad37050a0f837c038412ed8115596f",
+        "object_sha256": "6383bae3ef4947ec3760bfb62cbaaf05757d69fe11af2973a86ea2e6d3962f11",
+        "audited_in": [
+          "generic2181",
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct import of corrected Query"
+    },
+    "AguaLArenaSchema": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaSchema.v",
+        "sha256": "2b7f445baafe8d0ac28c4cff3077e1bb2564d0dafa938eebc1ea6ef30dffd909",
+        "bytes": 3350
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaSchema.v",
+        "sha256": "2b7f445baafe8d0ac28c4cff3077e1bb2564d0dafa938eebc1ea6ef30dffd909",
+        "bytes": 3350
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaSchema.vo",
+        "sha256": "6e587d64dd96edce3f28b893635fd248a1464eaa3e559e4942768b3a5de03a5b",
+        "bytes": 39852
+      },
+      "accepted5680_pair": {
+        "source_sha256": "2b7f445baafe8d0ac28c4cff3077e1bb2564d0dafa938eebc1ea6ef30dffd909",
+        "object_sha256": "6e587d64dd96edce3f28b893635fd248a1464eaa3e559e4942768b3a5de03a5b",
+        "audited_in": [
+          "generic2181",
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct import of corrected Query"
+    },
+    "AguaLArenaSchemas": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaSchemas.v",
+        "sha256": "24d81fbe9759424d446fcf6879aa8290ef9a3e875a90009efe79708e93c5b47d",
+        "bytes": 2995
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaSchemas.v",
+        "sha256": "24d81fbe9759424d446fcf6879aa8290ef9a3e875a90009efe79708e93c5b47d",
+        "bytes": 2995
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-install-pins5377/AguaLArenaSchemas.vo",
+        "sha256": "8ad4204eafcc07c8a2dc823fd8e35f71bf72610a20a6e321741a4f3d3b3fc496",
+        "bytes": 45463
+      },
+      "accepted5680_pair": {
+        "source_sha256": "24d81fbe9759424d446fcf6879aa8290ef9a3e875a90009efe79708e93c5b47d",
+        "object_sha256": "8ad4204eafcc07c8a2dc823fd8e35f71bf72610a20a6e321741a4f3d3b3fc496",
+        "audited_in": [
+          "generic2181",
+          "expression5089"
+        ]
+      },
+      "dependency_role": "direct import of corrected Query"
+    },
+    "AguaLArenaTypedNameStringBytes": {
+      "source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLArenaTypedNameStringBytes.v",
+        "sha256": "4dc02424b556f759848c239e202d0cb0053c697f6c085b7cd490cde90f59439a",
+        "bytes": 9821
+      },
+      "canonical_source": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-typed-name-string-bridge5680/AguaLArenaTypedNameStringBytes.v",
+        "sha256": "4dc02424b556f759848c239e202d0cb0053c697f6c085b7cd490cde90f59439a",
+        "bytes": 9821
+      },
+      "object": {
+        "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/.proof-native/x64-typed-name-string-bridge5680/AguaLArenaTypedNameStringBytes.vo",
+        "sha256": "b99f23692f252347d680fd7a508b6dca28cd754160b5eea06170ed9b7d281e28",
+        "bytes": 31761
+      },
+      "accepted5680_pair": {
+        "source_sha256": "4dc02424b556f759848c239e202d0cb0053c697f6c085b7cd490cde90f59439a",
+        "object_sha256": "b99f23692f252347d680fd7a508b6dca28cd754160b5eea06170ed9b7d281e28"
+      },
+      "dependency_role": "direct import of corrected Query"
+    }
+  },
+  "prerequisite_binding_scope": "All direct ConLeche source imports and every direct import of the sole not-yet-kernel-accepted Query dependency are pinned. Every other current source, canonical source and object was rehashed and matches accepted5680. Their complete accepted transitive dependency pairs and installed standard-library inventory are bound by the exact accepted checkpoint/root-review pins; not independently rehashed transitively in this source-only freeze.",
+  "namespace_correction": {
+    "module": "AguaLTypedNameStringQuery",
+    "original": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-projection-originals/AguaLTypedNameStringQuery.v",
+      "sha256": "2a16e58ab7faa10a98c1bdc5494888ee221c671a8828a4ff2f8814c1f6aa4408",
+      "bytes": 3790
+    },
+    "reviewed_corrected": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-projection-namespace-originals-v2/AguaLTypedNameStringQuery.v",
+      "sha256": "88fc6bb3ce15784228c6722fa241f04e46ad6145c45414a86ec6e5e3e163740f",
+      "bytes": 3832
+    },
+    "actual_current": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/rocq/AguaLTypedNameStringQuery.v",
+      "sha256": "88fc6bb3ce15784228c6722fa241f04e46ad6145c45414a86ec6e5e3e163740f",
+      "bytes": 3832
+    },
+    "correction": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-projection-namespace-correction-v2.json",
+      "sha256": "9443e24ace6b797c58ed8122701e0bae1264bccde9ea3568711a681fb8224d98",
+      "bytes": 7586
+    },
+    "independent_review": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/verification/logs/x64-typed-name-string-projection-namespace-independent-review-v2.json",
+      "sha256": "8a4b81b73623fa3ed30ca2506da64a307a43addb1c7fcfdb26ebb8eb609da19c",
+      "bytes": 14018
+    },
+    "exact_delta_verified": "Only add AguaLArenaPoolPrefix to Require and Import; all statements/definitions/proofs unchanged. Actual current source equals reviewed corrected snapshot byte-for-byte.",
+    "author_changed_prior_source": false,
+    "parent_report": "All four lookup bridge compiler passes recovered; no kernel acceptance inferred by this source-only record."
+  },
+  "upstream_commit": "25e131275d8e9df910c725eb770326f10a25a04e",
+  "upstream_source_pins": [
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Front/Unescape.lean",
+      "sha256": "8d3df99554f70cd869a3b2852c4b16eee81f6d87b424201112fbb9f04ef1a490",
+      "bytes": 25824
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Front/UnescapeLink.lean",
+      "sha256": "0679d7a7e28f96faa2b255f8832ccbdee7dabf8d39465b13a7867b9b304f6e1b",
+      "bytes": 37630
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Scan/Str.lean",
+      "sha256": "0f1e6046bf69624eeff1acd042d6074fb27e63104146a9e7979605c2bc5ada14",
+      "bytes": 31685
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Scan/StrLink.lean",
+      "sha256": "f6e8a6f8924527256fc42ea7e63f94ca8ea11df9c4f5d4198c3114b7d4e1e63e",
+      "bytes": 37953
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Arena/Pool.lean",
+      "sha256": "3929de219781c863e350d51da412736f7f441b8cd28cc837c008210d5e204e35",
+      "bytes": 60562
+    },
+    {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/upstream-con-agua/ConAgua/Arena/WhnfBase.lean",
+      "sha256": "03d6fe8ee953790dfb649b053f34f20abbae758f78c84486fdc5b0b7b93171b5",
+      "bytes": 49897
+    }
+  ],
+  "upstream_mapping": [
+    {
+      "target": "string_write_core_levels",
+      "counterpart": "WhnfBase.LvlCnt.of_frame:156",
+      "detail": "Flag and every exact levelControls cell are unchanged by StringWriteFrame; counts therefore do not decrease."
+    },
+    {
+      "target": "string_append_core_growth / str_put_core_growth",
+      "counterpart": "Pool.Grows.write:814; WhnfBase.PoolGrew:163 and PoolGrew.of_grows:194",
+      "detail": "All6 CorePoolGrew fields derived: no-wrap top monotonicity, exact capacity, old pool prefix, level controls, same-tier condition, saved-top equality. Room derives from actual checked writer allocation, never a premise of invocation theorem."
+    },
+    {
+      "target": "pool_growth_fresh_slice",
+      "counterpart": "Pool.SliceOK.fresh:876",
+      "detail": "Both liveness clauses, including the full scratch/saved-top disjunction; empty strings included."
+    },
+    {
+      "target": "str_put_typed_query / string_token_typed_query",
+      "counterpart": "Front.UnescapeLink.strPutEsc_link:685 and strPutEsc_spec:720",
+      "detail": "Source unescape yields exact payload, strict UTF8 correctness supplies StringStorage.Valid, the actual writer emits the exact byte-word sequence at the old top. No normalizing substitute."
+    },
+    {
+      "target": "typed_string_write_mode",
+      "counterpart": "WhnfBase.ModeOK.poolGrew:200 and Pool.ModeOK.slice0:943",
+      "detail": "Incoming genuine mode invariant plus derived fresh full SliceOK implies output mode and flag0 offset<2^40."
+    },
+    {
+      "target": "typed_string_write_names",
+      "counterpart": "Pool.RSlice.grows:963 and pool-growth representation framing",
+      "detail": "Preserve full physical NameStores and every existing NameStringSlices record using exact frame/prefix; pre slice bounds derived from full RSlice, not supplied poststore facts."
+    }
+  ],
+  "loaded_entries": {
+    "program": "AguaCheckerSourceProgram",
+    "scanner": "scan_string",
+    "writer": "str_put_esc",
+    "concrete_helpers": [
+      "esc_one",
+      "utf8_put",
+      "byte_in",
+      "hex_val",
+      "hex3",
+      "hex4",
+      "esc_sur"
+    ],
+    "proofs_used": [
+      "checker_scan_string_source",
+      "checker_str_put_esc_lookup",
+      "checker_escape_read_contract",
+      "checker_escape_write_contract"
+    ],
+    "staged_program": {
+      "path": "/Users/fawadhaider/code/codex-verification-of-con-leche-holight/port/con-agua-hol-light/artifact/staged/checker.prog",
+      "sha256": "80d245634197fc34ed64228ed34f90619e3df50cd3133399542fff8a8a80c789",
+      "bytes": 1269530
+    }
+  },
+  "incoming_conditions": {
+    "generic_writer": "Exact lookup plus independently provable escape read/write contracts, pre PoolOK, actual successful writer invoke. str_put_typed_query additionally takes real source-span decoding and validUTF8; string_token_typed_query derives both from a successful nonzero sourceScanString cursor.",
+    "concrete_token": "Only pre PoolOK, input byte size+4<2^64, actual successful scan_string and str_put_esc calls at their explicit fuels, nonzero scanner cursor. No supplied payload, decoder callback, query validity, room, capacity, slice, readback or poststore premise.",
+    "mode_and_name_frame_wrapper": "Also genuine incoming CoreModeOK, full physical NameStores and NameStringSlices. These are retained prestate invariants; no initialized/global reachability theorem is claimed."
+  },
+  "derived_facts": [
+    "Exact unchanged scanner state and restored writer locals",
+    "Return=[oldTop,count] with count=payload length",
+    "Exact mathematical frontier addition without wrap and complete PoolOK",
+    "Complete CorePoolGrew and fresh full PoolSliceLive",
+    "StringQuery containing strict valid bytes and exact actual pool word sequence",
+    "Full physical NameStores and existing RSlice overlays preserved",
+    "Output mode and flag0->persistent offset bound derived"
+  ],
+  "remaining_limits": [
+    "Sources uncompiled and unchecked by kernel; all11 proof scripts await parent serial checks",
+    "Actual apply_str/apply_nstr/apply_rec composition and parent-handle lookup integration remain later work",
+    "No actual pool_copy0 promotion or scratch_reset proof; their different Grow0/SlKeep/epoch behavior is deliberately outside this batch",
+    "Full concrete initialization/reachability and nested L/Ls/E/cache/CoreWF remain open",
+    "Source String/hash primitives remain distinct from physical FNV; no native runtime String representation claim",
+    "Results concern successful finite-fuel source interpreter calls, not termination/resource sufficiency/full error correspondence or native x64 ISA/ABI execution",
+    "No full con-leche/con-agua end-to-end claim"
+  ],
+  "author_self_review": {
+    "label": "Author source/metadata review only",
+    "checked": "All source declarations,7record fields, exact source counterparts, complete lifetime disjunction, mode premise necessity, helper-contract discharge and namespace correction read manually. Delimiters and no Axiom/Admitted/Parameter/Abort mechanically checked as source text.",
+    "proof_execution": false
+  },
+  "existing_frozen_source_edits": [],
+  "compiler_kernel_HOL_objinfo_jobs_run": [],
+  "full_port_complete": false,
+  "hash_method": "SHA256 streaming with Darwin F_NOCACHE (48) and65536-byte chunks; new source originals exact and readonly"
+}
