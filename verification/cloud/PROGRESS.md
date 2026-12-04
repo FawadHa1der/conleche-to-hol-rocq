@@ -378,6 +378,16 @@ of an actual refined control table, explicit held-entry rule and phase-indexed
 invariant. Mixed-actor authorization, notification-wide waiter updates, full
 worker execution and fairness remain open.
 
+Two separate refined-foundation sources now passed independent and root source
+review: 37 proof drafts, sixteen source-selected rules, and a complete
+1,726-module map preserving all earlier rows. The new held-entry runtime is an
+explicit semantic extension. Its finite trace projection does not retroactively
+establish the old overlay-to-caller claim. Unlock selects a real refined
+`StopBegin`; true-stop and nonzero-count branches and retained-read resumption
+are represented. Actual compilation, all-actor invariants, mixed-step
+preservation, source-authorized notifications and remaining worker/main controls
+are still open. See `WORKER_REFINED_FOUNDATION_SCOPE_V1.md`.
+
 A separate Main-origin certificate issuer v2 passed independent source review
 and 39 synthetic checks. The first candidate's late-hash and hardlink failures
 remain preserved. The new issuer requires an actually successful Main result,

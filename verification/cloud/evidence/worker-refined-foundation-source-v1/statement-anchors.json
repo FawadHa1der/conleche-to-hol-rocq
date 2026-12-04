@@ -1,0 +1,191 @@
+{
+  "SourceParallelHeldEntryRuntime": {
+    "common_fields": {
+      "line": 48,
+      "statement": "Lemma common_fields who s:\n C.live W.Value(W.common(entered who s))=C.live W.Value(W.common s) /\\\n C.stop W.Value(W.common(entered who s))=C.stop W.Value(W.common s) /\\\n C.self W.Value(W.common(entered who s))=C.self W.Value(W.common s) /\\\n C.counters W.Value(W.common(entered who s))=C.counters W.Value(W.common s).",
+      "statement_sha256": "60eb8fc022fe816dc4c335f6650b4d97ce38f7829bdfe5e85913d5456bb73850"
+    },
+    "entered_invariant": {
+      "line": 58,
+      "statement": "Theorem entered_invariant who hash base gate ds jobs s:\n E.Locked who hash base gate ds jobs s->\n L.Invariant Packet who hash base gate ds jobs(L.mkState Packet(W.scheduler(entered who s))L.ReadyRead).",
+      "statement_sha256": "e7af7a741e00edb80b7ac866f04f93ff4a56633ba621064927f71de2e67f5808"
+    },
+    "included": {
+      "line": 72,
+      "statement": "Theorem included before visits after:C.Trace W.Value mode fuel pins ds hash parts base gate jobs before visits after->\n Trace before visits after.",
+      "statement_sha256": "1ed5c45f2af38134af981c3ef116aa629d439372f64f905ddb699829fe7f8c4d"
+    },
+    "locked_ready": {
+      "line": 33,
+      "statement": "Lemma locked_ready who hash base gate ds jobs s:\n E.Locked who hash base gate ds jobs s->\n P.threads(S.reference s)who=P.Returned(inl false)->Ready who s.",
+      "statement_sha256": "8b1033f8b0fa70988551e65bb523f42005c7f15ad60331ca16a6020666d9ce37"
+    },
+    "other": {
+      "line": 39,
+      "statement": "Lemma other who s observer:observer<>who->\n Q.actors Packet(W.scheduler(entered who s))observer=Q.actors Packet(W.scheduler s)observer.",
+      "statement_sha256": "0d4a01c71bb6f8bef6fd1090c57076c2a195158d5a576929949c51b1cfb72518"
+    },
+    "outer": {
+      "line": 44,
+      "statement": "Lemma outer who s:\n W.workers(entered who s)=W.workers s /\\ W.origins(entered who s)=W.origins s /\\\n W.drainRef(entered who s)=W.drainRef s /\\ W.mainPC(entered who s)=W.mainPC s.",
+      "statement_sha256": "d588fa3842bb5ebd163ee65cadd52b19666863c8314378f3ccb13d6343313a32"
+    },
+    "pending_frame": {
+      "line": 54,
+      "statement": "Lemma pending_frame who s:\n SourcePromiseCallerScheduler.project(W.caller(entered who s))=\n SourcePromiseCallerScheduler.project(W.caller s).",
+      "statement_sha256": "c72a2a1836f77999bbf77a787bda9334bdec8780fa907fa7e233a09b32d213fa"
+    },
+    "pending_history": {
+      "line": 88,
+      "statement": "Theorem pending_history before visits after:Trace before visits after->\n SourceInstallCallerControl.Valid Packet(SourcePromiseCallerScheduler.project(C.caller W.Value before))->\n SourceInstallCallerControl.Valid Packet(SourcePromiseCallerScheduler.project(C.caller W.Value after)).",
+      "statement_sha256": "b6fcfd4c3fa036c6e472bfda25ea34ecf198b42774e7c52d7d3f12a0314b010b"
+    },
+    "pending_step": {
+      "line": 77,
+      "statement": "Theorem pending_step before after:Step before after->\n SourceInstallCallerControl.Valid Packet(SourcePromiseCallerScheduler.project(C.caller W.Value before))->\n SourceInstallCallerControl.Valid Packet(SourcePromiseCallerScheduler.project(C.caller W.Value after)).",
+      "statement_sha256": "a690af73c0681da6ee0f5bee4ea21abdffaab2b921293d9f528331ad1e159287"
+    },
+    "selected": {
+      "line": 37,
+      "statement": "Lemma selected who s:Q.actors Packet(W.scheduler(entered who s))who=Q.Ready(L.program).",
+      "statement_sha256": "e829f70d53dd4f343574dd364ae03e9187e918019b07bf716370b28fd1e4e27f"
+    },
+    "shared": {
+      "line": 42,
+      "statement": "Lemma shared who s:Q.shared Packet(W.scheduler(entered who s))=Q.shared Packet(W.scheduler s).",
+      "statement_sha256": "adb04eac9d2c26b318fa03647ec00f89257e2a8ac48bcbbedb90a12dbabed0fc"
+    }
+  },
+  "SourceParallelWorkerRefinedFoundation": {
+    "acquisition_locked": {
+      "line": 216,
+      "statement": "Theorem acquisition_locked s actor birth timing low high previous acquired:\n A.Valid Packet hash base gate ds jobs(queue s)->\n Q.actors Packet(queue s)actor=Q.Ready(SourceDeferredCallerProgram.Return previous)->\n M.acquire actor(mutex s)=Some acquired->\n E.Locked actor hash base gate ds jobs\n  (legacy_view(updated s actor(task birth(Idle timing low high LockedStopBegin))(mutex_common s acquired))).",
+      "statement_sha256": "47d0c8341b78979db24e5b978a5fc81b7437441de3ff5927b1c5cb7d8e73d756"
+    },
+    "count_tick_caller": {
+      "line": 277,
+      "statement": "Theorem count_tick_caller s actor raw event next:\n P.tick actor(L.ref Packet(queue s))=Some(raw,event)->\n N.observe_count(X.raw Packet(queue s))raw event=Some next->\n C.Step W.Value mode fuel pins ds hash parts base gate jobs(common s)(queue_common s(X.refresh Packet(queue s)next)).",
+      "statement_sha256": "5974fc4c78fa1e6e4b02cfbb215973c9222ba363d4dfd289066e03152268974a"
+    },
+    "embedded_common": {
+      "line": 78,
+      "statement": "Lemma embedded_common s:common(embed s)=W.common s.",
+      "statement_sha256": "167f519674fb068aea1ab2cf644fe0c52b6fb1884f42bdf9c63081b3e3c425ad"
+    },
+    "embedded_task_at": {
+      "line": 80,
+      "statement": "Lemma embedded_task_at s actor t:W.workers s actor=Some t->tasks(embed s)actor=Some(embedded_task t).",
+      "statement_sha256": "e10bcd1824ea65f605cd0145588e1f8e21d70ef9fb4b34de4f4b3d7471ccec7b"
+    },
+    "embedded_view_at": {
+      "line": 83,
+      "statement": "Lemma embedded_view_at s actor:W.workers(legacy_view(embed s))actor=W.workers s actor.",
+      "statement_sha256": "9e8b73a5dbe9c6be5d60778810f38aba92ff140fca0a6f448582b381ecdc672f"
+    },
+    "extended_history": {
+      "line": 335,
+      "statement": "Theorem extended_history before actors after:Runs before actors after->exists visits,\n HE.Trace mode fuel pins ds hash parts base gate jobs(common before)visits(common after).",
+      "statement_sha256": "aebc977f0fae62c43a44545c1f9fee734641e2de924764b402f00eb3317b7e5e"
+    },
+    "extended_or_local": {
+      "line": 297,
+      "statement": "Theorem extended_or_local before actor after:Step before actor after->\n common after=common before \\/\n HE.Step mode fuel pins ds hash parts base gate jobs(common before)(common after).",
+      "statement_sha256": "cde0fb3a186d968f44b7893c68ba01360041e391f78d0ccc4a15d4f4b090dda4"
+    },
+    "held_entry_extended": {
+      "line": 247,
+      "statement": "Theorem held_entry_extended s actor birth timing low high:\n HE.Ready actor(legacy_view s)->\n HE.Step mode fuel pins ds hash parts base gate jobs(common s)\n  (common(updated s actor(task birth(Idle timing low high(HeldCount L.ReadyRead)))\n    (W.common(HE.entered actor(legacy_view s))))).",
+      "statement_sha256": "f802d9f3c4827398494292aa6cb7937974a0e9c2b1d8538b9b091e20d1ad337f"
+    },
+    "idle_caller": {
+      "line": 259,
+      "statement": "Theorem idle_caller s actor operation answer next:\n Q.actors Packet(queue s)actor=Q.Ready(SourceDeferredCallerProgram.Return answer)->\n O.Allowed operation(X.raw Packet(queue s))->O.run operation actor(mutex s)=Some next->\n C.Step W.Value mode fuel pins ds hash parts base gate jobs(common s)(mutex_common s next).",
+      "statement_sha256": "ad06c5dcd6f44225aeabded189bb2c6e839c8cd2936f624cdaf44130a12e11fb"
+    },
+    "invoke_caller": {
+      "line": 256,
+      "statement": "Theorem invoke_caller s actor raw:H.invoke bool unit actor H.Get(ref s)=Some raw->\n C.Step W.Value mode fuel pins ds hash parts base gate jobs(common s)(W.stopped(common s)raw).",
+      "statement_sha256": "669b91ab08768c4f34208226e6a6276f3367be613f7ff38d1d308cc6fa99a2c1"
+    },
+    "invoked_get_fit": {
+      "line": 196,
+      "statement": "Theorem invoked_get_fit s actor raw:H.invoke bool unit actor H.Get(ref s)=Some raw->\n AW.Fits bool unit(AW.Get bool unit)(P.threads raw actor).",
+      "statement_sha256": "e62f36f912ac901e0ca927eb885a22a1e1dcfba9c933639eb1cddb30c3f29a29"
+    },
+    "locked_stop_frame": {
+      "line": 208,
+      "statement": "Lemma locked_stop_frame s observer actor t raw:\n E.Locked observer hash base gate ds jobs(legacy_view s)->\n E.Locked observer hash base gate ds jobs(legacy_view(updated s actor t(W.stopped(common s)raw))).",
+      "statement_sha256": "098fda23a18bafe3ecfca815f6b441d8f886ca923fb44d27737528c58603fece"
+    },
+    "locked_tick_frame": {
+      "line": 212,
+      "statement": "Lemma locked_tick_frame s observer raw:\n E.Locked observer hash base gate ds jobs(legacy_view s)->\n E.Locked observer hash base gate ds jobs(legacy_view(common_changed s(W.stopped(common s)raw))).",
+      "statement_sha256": "a6331a5c982bfc2cbb4c4c09d62deaf97b396b24fb051a7d8edb5acdf9612b78"
+    },
+    "read_local_caller": {
+      "line": 267,
+      "statement": "Theorem read_local_caller s actor pc after:L.Step Packet actor(L.mkState Packet(queue s)pc)after->\n C.Step W.Value mode fuel pins ds hash parts base gate jobs(common s)(queue_common s(L.runtime Packet after)).",
+      "statement_sha256": "1e799e20d152a1b25558d9f688bf089fe52b68606b05bf18a88dfa3b76f1edf8"
+    },
+    "read_resume_caller": {
+      "line": 287,
+      "statement": "Theorem read_resume_caller s actor value:\n Q.actors Packet(queue s)actor=Q.Reading(SourceSchedulerCountReadCaller.Pending L.next)->\n P.threads(L.ref Packet(queue s))actor=P.Returned(inl value)->\n C.Step W.Value mode fuel pins ds hash parts base gate jobs(common s)(queue_common s(L.resumed Packet actor(queue s)value)).",
+      "statement_sha256": "4cee316b18cc609cd38feedd5ba1f62bd34a2f41a7250b4314ec8a7d4f8d2d71"
+    },
+    "selected_entry_invariant": {
+      "line": 226,
+      "statement": "Theorem selected_entry_invariant s actor birth timing low high:\n tasks s actor=Some(task birth(Idle timing low high LockedStopPending))->\n E.Locked actor hash base gate ds jobs(legacy_view s)->\n P.threads(ref s)actor=P.Returned(inl false)->\n exists out,Step s actor out /\\\n tasks out actor=Some(task birth(Idle timing low high(HeldCount L.ReadyRead))) /\\\n L.Invariant Packet actor hash base gate ds jobs(L.mkState Packet(queue out)L.ReadyRead).",
+      "statement_sha256": "db4d1ec168d775a8184471a324af6fdcb688eccc621b8908d88c7932795f08cc"
+    },
+    "step_other": {
+      "line": 187,
+      "statement": "Theorem step_other before actor after:Step before actor after->forall observer,observer<>actor->\n tasks after observer=tasks before observer.",
+      "statement_sha256": "e80df5f143df4b16bd9ff973f15af9ef78ba53e2134fdb5d3abe45cd441d36f9"
+    },
+    "step_resources": {
+      "line": 184,
+      "statement": "Theorem step_resources before actor after:Step before actor after->\n origins after=origins before /\\ drainRef after=drainRef before /\\ mainPC after=mainPC before.",
+      "statement_sha256": "48acabeec44f4608e748bb5952aa9487fd6750dcdd5a0276f33ae39bc8b5dec2"
+    },
+    "stop_tick_caller": {
+      "line": 253,
+      "statement": "Theorem stop_tick_caller s actor raw event:P.tick actor(ref s)=Some(raw,event)->\n C.Step W.Value mode fuel pins ds hash parts base gate jobs(common s)(W.stopped(common s)raw).",
+      "statement_sha256": "5f238988aeb6b8c0c9ccd2633087da374b50772e158c2a1fc12cd7b2f1240c58"
+    },
+    "tick_authorized": {
+      "line": 190,
+      "statement": "Theorem tick_authorized s actor t raw event:\n tasks s actor=Some t->StopPending(taskPC t)->\n AW.Fits bool unit(AW.Get bool unit)(P.threads(ref s)actor)->\n P.tick actor(ref s)=Some(raw,event)->\n AW.Fits bool unit(AW.Get bool unit)(P.threads(ref(common_changed s(W.stopped(common s)raw)))actor).",
+      "statement_sha256": "2c865132d6dad09a1daef08d84f74367ce16a9e097cedead537985b1df4ebcca"
+    },
+    "unlock_rejoins": {
+      "line": 199,
+      "statement": "Theorem unlock_rejoins s actor birth timing low high released:\n tasks(updated s actor(task birth(Legacy(W.StopBegin timing low high)))(mutex_common s released))actor=\n Some(task birth(Legacy(W.StopBegin timing low high))) /\\\n W.workers(legacy_view(updated s actor(task birth(Legacy(W.StopBegin timing low high)))(mutex_common s released)))actor=\n Some(W.task birth(W.StopBegin timing low high)).",
+      "statement_sha256": "f9f86b0c1a1adadd924ad7eb7874efaef2420a5d0dd6c9d0f31e22aa5c05eb4c"
+    },
+    "updated_other": {
+      "line": 87,
+      "statement": "Lemma updated_other s actor t runtime observer:observer<>actor->\n tasks(updated s actor t runtime)observer=tasks s observer.",
+      "statement_sha256": "464fde4573cddc14f4b47aa3c5276d8b5c0844466062e151742e0b08214235e2"
+    },
+    "updated_resources": {
+      "line": 90,
+      "statement": "Lemma updated_resources s actor t runtime:\n origins(updated s actor t runtime)=origins s /\\ drainRef(updated s actor t runtime)=drainRef s /\\\n mainPC(updated s actor t runtime)=mainPC s.",
+      "statement_sha256": "cbb21f1e65f1e5a35c43b5f967fd322976a6ebc0e99dd5497132c09379eb6903"
+    },
+    "updated_same": {
+      "line": 85,
+      "statement": "Lemma updated_same s actor t runtime:tasks(updated s actor t runtime)actor=Some t.",
+      "statement_sha256": "5a0e3fefdf54e12edfb72d051a9324bc160cc89b03cdeeb237c2a702943a6b61"
+    },
+    "view_common": {
+      "line": 74,
+      "statement": "Lemma view_common s:W.common(legacy_view s)=common s.",
+      "statement_sha256": "7215e308e983fa64156826530fc86e73208bce05dd34630688193b726b812f41"
+    },
+    "view_task": {
+      "line": 76,
+      "statement": "Lemma view_task s actor t:tasks s actor=Some t->W.workers(legacy_view s)actor=Some(legacy_task t).",
+      "statement_sha256": "8d0bd47d95d47b42529d9aa1bb8ca9ba34c3ebd6cf2b8bd17b4e68c328e00cee"
+    }
+  }
+}
