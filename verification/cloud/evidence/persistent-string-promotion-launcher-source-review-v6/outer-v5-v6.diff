@@ -1,0 +1,268 @@
+--- outer-v5.py
++++ outer-v6.py
+@@ -1,4 +1,4 @@
+-"""Separate 694 V3 outer launcher V5; root-issued one-shot scheduling only."""
++"""Separate 694 V4 outer launcher V6; root-issued one-shot scheduling only."""
+ import datetime
+ import hashlib
+ import json
+@@ -6,17 +6,18 @@
+ from pathlib import Path
+ import re
+ import shutil
++import stat
+ import subprocess
+ import sys
+ import traceback
+ 
+ ROOT = Path('/workspace/conleche-to-hol-rocq')
+ CLOUD = ROOT / 'verification/cloud'
+-PLAN = CLOUD / 'persistent-string-promotion-launcher-candidate-v5.json'
+-PLAN_SHA = '81c8394e9b3b879bbad3e795ab00ac3d607d7872426212a32e27c2f024b5e673'
+-OUT = CLOUD / 'evidence/persistent-string-promotion-actual-launch-v3'
+-BUILD = Path('/workspace/.proof-native/linux-persistent-string-promotion-v3')
+-LOG = Path('/workspace/.proof-native/cloud-bootstrap/persistent-string-promotion-v3.log')
++PLAN = CLOUD / 'persistent-string-promotion-launcher-candidate-v6.json'
++PLAN_SHA = '05d2c445927b22f3e89b2cdd2d86f2598ca6d637ca2483edd8dad52c199ad9be'
++OUT = CLOUD / 'evidence/persistent-string-promotion-actual-launch-v4'
++BUILD = Path('/workspace/.proof-native/linux-persistent-string-promotion-v4')
++LOG = Path('/workspace/.proof-native/cloud-bootstrap/persistent-string-promotion-v4.log')
+ RUNNER_SHA = 'd6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6'
+ SNAPSHOT_SHA = '33f8e49a9fa0b7e3e96d9e05004236a213bf418c6bcf3a8879bc64ec384a35aa'
+ 
+@@ -541,7 +542,7 @@
+     return {'collection':collection,'outcome':outcome,'leader':receipt['leader'],'leaders':[receipt['leader']],'absence_finished':absence['finished_utc'],'proof_acceptance':False,'usable_as_origin':False}
+ 
+ 
+-def predecessors(snapshot, plan):
++def historical_predecessors(snapshot, plan):
+     previous=legacy_predecessors(snapshot,plan)
+     legacy_leaders=[leader for row in previous.values() for leader in row['leaders']]
+     gate=plan['predecessors']['promotion694v2'];collection,outcome,receipt,leaders=failed_promotion_v2(snapshot,gate);preservation=preserved_v2(snapshot,gate)
+@@ -558,28 +559,7 @@
+     return {'legacy':previous,'failed694v2':{'collection':collection,'outcome':outcome,'leaders':leaders,'preservation':preservation,'proof_acceptance':False},'hol18897':hol,'prefix28530':prep,'audit38403':audit,'leaders':all_leaders,'required_absent_pids':[hol['launcher_pid']],'latest_absence_finished':audit['absence_finished'],'proof_acceptance':False,'full_port_complete':False}
+ 
+ 
+-def verify_recipe(snapshot, plan):
+-    recipe=snapshot.json(plan['recipe']['path'],plan['recipe']['sha256']);peer=snapshot.json(plan['independent_recipe_review']['path'],plan['independent_recipe_review']['sha256']);review=snapshot.json(plan['root_recipe_review']['path'],plan['root_recipe_review']['sha256'])
+-    require(recipe['schema']=='persistent_string_promotion_partial583_launch_candidate_v3','wrong V3 recipe')
+-    require(review['schema']=='persistent_string_promotion_launch_root_source_review_v3' and review['source_review_passed'] is True and review['actual_compiler_or_kernel_check'] is False,'wrong root V3 source review')
+-    require(peer['source_review_pass'] is True and peer['candidate_sha256']==plan['recipe']['sha256'],'wrong independent V3 source review')
+-    for record in (recipe,peer,review):require(record['execution_authorization'] is False,'source review claims authorization')
+-    for record in (recipe,peer):require(record['actual_job_started'] is False,'source packet claims actual execution')
+-    false_flags(recipe,peer,review)
+-    integer(review['checked_inputs'],'root current input count',expected=864);require(len(review['checked_files'])==864,'wrong root current map')
+-    for path,digest in review['checked_files'].items():
+-        p=Path(path);snapshot.file(p if p.is_absolute() else ROOT/p,digest)
+-    request=recipe['outer_request_expected'];require(same_json(recipe['command_argv'],plan['command_argv']) and recipe['cwd']==str(ROOT),'V3 producer argv differs')
+-    require(request['build']==str(BUILD) and recipe['driver_sha256']==plan['driver_sha256'],'V3 build/driver differs')
+-    encoded=(json.dumps(request,indent=2,sort_keys=True,allow_nan=False)+'\n').encode();digest=hashlib.sha256(encoded).hexdigest()
+-    require(digest==recipe['outer_request_expected_sha256']==review['expected_request_sha256']==peer['expected_request_sha256']==plan['expected_request_sha256'],'V3 exact request differs')
+-    require(same_json(request['resource_contract'],plan['resource_contract']) and same_json(recipe['resource_contract'],plan['resource_contract']),'V3 resources differ')
+-    require(request['partial_result_sha256']==recipe['partial_certificate_sha256']==plan['partial_certificate_sha256'],'original583 origin differs')
+-    snapshot.file(request['partial_result'],plan['partial_certificate_sha256']);snapshot.file(recipe['command_argv'][1],plan['driver_sha256']);snapshot.file(request['plan'],recipe['plan_sha256']);snapshot.file(request['source_pins'],recipe['source_pins_sha256'])
+-    integer(recipe['source_modules'],'recipe module count',expected=694)
+-    for record in (review,peer):integer(record['module_count'],'review module count',expected=694)
+-    require(recipe['expected_reuse']==review['expected_reuse']==peer['expected_reuse']==577 and recipe['expected_compile']==review['expected_fresh']==peer['expected_fresh_compiles']==117,'V3 reuse/fresh partition differs')
+-    return recipe
++
+ 
+ 
+ def descriptor(snapshot, value):
+@@ -589,24 +569,41 @@
+     return snapshot.json(value['path'],value['sha256'])
+ 
+ 
++def canonical_gate_path(snapshot, path):
++    require(type(path)is str and Path(path).is_absolute() and str(Path(path))==path and '..'not in Path(path).parts,
++            'root gate must have a canonical absolute lexical spelling')
++    lexical=Path(path);root=CLOUD/'evidence'
++    require(lexical.is_relative_to(root) and lexical!=root,'root gate must be inside repository evidence')
++    for parent in reversed(lexical.parents):
++        require(stat.S_ISDIR(parent.lstat().st_mode) and not parent.is_symlink() and parent.resolve(strict=True)==parent,
++                'root gate ancestor must be a real canonical directory')
++    leaf=lexical.lstat()
++    require(stat.S_ISREG(leaf.st_mode) and leaf.st_nlink==1 and lexical.resolve(strict=True)==lexical,
++            'root gate must be an exclusive regular canonical file')
++    _,canonical=snapshot.bind(lexical)
++    require(canonical==lexical,'root gate alias refused')
++    return lexical
++
++
+ def root_scheduling_gate(snapshot, plan, path, digest, previous):
+     require(type(digest) is str and re.fullmatch('[0-9a-f]{64}',digest) is not None,'root scheduling gate SHA required')
+-    require(Path(path).is_absolute() and Path(path).is_relative_to(CLOUD/'evidence'),'root gate must be explicit repository evidence')
++    path=canonical_gate_path(snapshot,path)
+     gate=snapshot.json(path,digest)
+-    keys={'schema','issuer','one_shot','serial_slot_assigned','all_intervening_jobs_listed','issued_utc','plan','launcher','recipe_sha256','expected_request_sha256','destinations','baseline_audit_absence','intervening_jobs','fresh_root_absence','proof_acceptance','full_port_complete'}
++    keys={'schema','issuer','one_shot','serial_slot_assigned','all_intervening_jobs_listed','issued_utc','plan','launcher','recipe_sha256','expected_request_sha256','concrete_recipe','command_argv','resource_contract','destinations','baseline_preservation_absence','intervening_jobs','fresh_root_absence','proof_acceptance','full_port_complete'}
+     require(type(gate) is dict and set(gate)==keys,'root scheduling gate fields differ')
+-    require(gate['schema']=='persistent_string_promotion_root_one_shot_schedule_v1' and gate['issuer']=='root','root-only scheduling gate required')
++    require(gate['schema']=='persistent_string_promotion_root_one_shot_schedule_v2' and gate['issuer']=='root','root-only scheduling gate required')
+     require(gate['one_shot'] is True and gate['serial_slot_assigned'] is True and gate['all_intervening_jobs_listed'] is True,'root must explicitly assign latest one-shot slot')
+     require(same_json(gate['plan'],{'path':str(PLAN),'sha256':PLAN_SHA}),'root gate selects another plan')
+     require(type(gate['launcher']) is dict and gate['launcher'].get('path')==str(Path(__file__).absolute()) and set(gate['launcher'])=={'path','sha256'},'root gate selects another launcher')
+     require(type(gate['launcher']['sha256']) is str and re.fullmatch('[0-9a-f]{64}',gate['launcher']['sha256']) is not None,'root launcher SHA invalid');snapshot.file(__file__,gate['launcher']['sha256'])
+     require(gate['recipe_sha256']==plan['recipe']['sha256'] and gate['expected_request_sha256']==plan['expected_request_sha256'],'root gate recipe/request differs')
++    require(same_json(gate['concrete_recipe'],plan['concrete_recipe']) and same_json(gate['command_argv'],plan['command_argv']) and same_json(gate['resource_contract'],plan['resource_contract']),'root gate concrete argv/resources differ')
+     require(same_json(gate['destinations'],{'build':str(BUILD),'log':str(LOG),'outer_evidence':str(OUT)}),'root gate destinations differ')
+-    baseline=plan['predecessors']['audit38403'];require(same_json(gate['baseline_audit_absence'],{'path':baseline['absence'],'sha256':baseline['pins'][baseline['absence']]}),'root gate baseline differs')
++    baseline=plan['predecessors']['preservation2664'];require(same_json(gate['baseline_preservation_absence'],{'path':baseline['absence'],'sha256':baseline['pins'][baseline['absence']]}),'root gate baseline differs')
+     require(type(gate['intervening_jobs']) is list,'root later-job list is required')
+     leaders=list(previous['leaders']);absent_pids=list(previous['required_absent_pids']);last=timestamp(previous['latest_absence_finished']);sessions=set()
+     for job in gate['intervening_jobs']:
+-        require(type(job) is dict and set(job)=={'session_id','collection','outcome','collection_schema','outcome_schema','exit_code','receipt_refs','unrecorded_child_group_identity','launcher_pid','all_command_receipts_listed'},'later-job contract differs')
++        require(type(job) is dict and set(job)=={'session_id','collection','outcome','collection_schema','outcome_schema','exit_code','receipt_refs','unrecorded_child_group_identity','launcher_pid','all_command_receipts_listed','actual_command_count','root_precommand_diagnosis'},'later-job contract differs')
+         require(job['all_command_receipts_listed'] is True,'root must enumerate every later command receipt')
+         session=integer(job['session_id'],'later root session',positive=True);require(session not in sessions,'duplicate later session');sessions.add(session)
+         exit_code=integer(job['exit_code'],'later root exit');require(exit_code in (0,1),'later-job exit outside reviewed scheduling contract')
+@@ -619,26 +616,114 @@
+         require(same_json(strict_json_loads(collection['tool_result']['output']),outcome),'later collected output differs');false_flags(collection,outcome)
+         require(last<=timestamp(outcome['started_utc'])<=timestamp(outcome['finished_utc'])<=prefix_timestamp(collection['recorded_utc']),'later job chronology differs');last=prefix_timestamp(collection['recorded_utc'])
+         require(type(job['receipt_refs']) is list and type(job['unrecorded_child_group_identity']) is bool,'later group record types differ')
++        integer(job['actual_command_count'],'actual later command count');require(job['actual_command_count']==len(job['receipt_refs']),'later actual command/receipt count differs')
+         if job['receipt_refs']:
++            require(job['root_precommand_diagnosis']is None,'started job also claims precommand refusal')
+             require(job['unrecorded_child_group_identity'] is False,'recorded group marked unrecorded')
+             for ref in job['receipt_refs']:
+                 receipt=descriptor(snapshot,ref);integer(receipt['schema'],'later runner schema',expected=1);integer(receipt['exit_code'],'later runner exit')
++                require(receipt['runner_sha256']==RUNNER_SHA and receipt['scope']=='command execution evidence only','later receipt wrong runner scope')
+                 require(receipt['status'] in ('command_passed_not_proof_accepted','command_failed','resource_stopped'),'later runner has no terminal status')
+                 require((receipt['exit_code']==0)==(receipt['status']=='command_passed_not_proof_accepted'),'later receipt status/exit differs')
+                 require(timestamp(outcome['started_utc'])<=timestamp(receipt['started_utc'])<=timestamp(receipt['finished_utc'])<=timestamp(outcome['finished_utc']),'later receipt chronology differs')
+                 validate_leader(receipt['leader']);leaders.append(receipt['leader']);false_flags(receipt)
+-        else:require(job['unrecorded_child_group_identity'] is True,'missing later receipt identity must be explicit')
++        else:
++            require(job['unrecorded_child_group_identity']is True and exit_code==1,'zero-receipt boundary must be an explicit failed precommand refusal')
++            precommand_refusal(snapshot,job['root_precommand_diagnosis'],job)
+         integer(job['launcher_pid'],'later launcher pid',positive=True);absent_pids.append(job['launcher_pid'])
+     require(set(plan['root_gate_contract']['required_intervening_sessions'])<=sessions,'known intervening session remains uncollected')
+     leader_union(leaders)
+     absence=descriptor(snapshot,gate['fresh_root_absence'])
+-    require(absence['schema']=='persistent_string_promotion_root_one_shot_absence_v1','wrong root fresh absence schema');exact_leaders(absence['leaders'],leaders)
++    require(absence['schema']=='persistent_string_promotion_root_one_shot_absence_v2','wrong root fresh absence schema');exact_leaders(absence['leaders'],leaders)
+     require(type(absence['observations']) is list and len(absence['observations'])>0,'empty root absence');validate_absence(absence,leaders,len(absence['observations']))
+     require(same_json(absence['groups'],sorted(row['pgrp'] for row in leaders)),'root absence groups differ')
+     require(all(row['pid'] not in absent_pids for row in absence['observations']),'prior launcher PID observed in root absence')
+     require(last<=timestamp(absence['started_utc'])<=timestamp(absence['finished_utc'])<=timestamp(gate['issued_utc']),'root gate issued before latest collection/absence')
+     false_flags(gate,absence)
+     return {'gate':{'path':str(path),'sha256':digest},'issued_utc':gate['issued_utc'],'intervening_sessions':sorted(sessions),'leaders':leaders,'required_absent_pids':absent_pids,'root_assertion_scope':'Only root can attest complete intervening-job enumeration and assign this one-shot slot; no automatic readiness inference.','proof_acceptance':False,'full_port_complete':False}
++
++
++def preservation_boundary2664(snapshot, plan, previous):
++    """Root-retained completed boundary; archived generations are descriptors only."""
++    gate=plan['predecessors']['preservation2664']
++    for path,digest in gate['pins'].items():snapshot.file(path,digest)
++    collection,outcome=collected_pair(snapshot,gate['collection'],gate['pins'][gate['collection']],gate['outcome'],gate['pins'][gate['outcome']],2664,0,'promotion_generation3_preservation_outer_session_collection_v1','promotion_generation3_preservation_outer_outcome_v1')
++    receipt=snapshot.json(gate['receipt'],gate['pins'][gate['receipt']]);initial=snapshot.json(gate['request'],gate['pins'][gate['request']]);terminal=snapshot.json(gate['terminal'],gate['pins'][gate['terminal']]);absence=snapshot.json(gate['absence'],gate['pins'][gate['absence']])
++    for row in (receipt,initial):integer(row['schema'],'2664 runner schema',expected=1)
++    integer(receipt['exit_code'],'2664 runner exit',expected=0)
++    require(receipt['status']==outcome['runner_status']=='command_passed_not_proof_accepted' and receipt['failure'] is None,'2664 not passed preservation')
++    require(receipt['runner_sha256']==RUNNER_SHA and receipt['scope']=='command execution evidence only','2664 wrong runner')
++    require('stop_action' not in receipt and 'emergency_stop' not in receipt,'2664 resource stop')
++    require(initial['status']=='not_started' and initial['exit_code']is None and initial['failure']is None,'2664 initial request differs')
++    for key in ('command','cwd','inputs','expected_outputs','executable','runner_sha256','policy','started_utc','proof_acceptance','full_port_complete'):
++        require(same_json(receipt[key],initial[key]),'2664 request/receipt mismatch: '+key)
++    require(same_json(receipt['command'],gate['expected_argv']) and same_json(outcome['command_argv'],gate['expected_argv']) and receipt['cwd']==str(ROOT),'2664 command identity differs')
++    for field,expected in (('policy','receipt_policy'),('inputs','receipt_inputs'),('outputs','receipt_outputs'),('expected_outputs','receipt_expected_outputs'),('evidence_files','raw_evidence_sha256')):
++        require(same_json(receipt[field],gate[expected]),'2664 receipt descriptor differs: '+field)
++    require(terminal['schema']=='promotion_generation3_preservation_root_observation_v1' and absence['schema']=='promotion_generation3_preservation_terminal_absence_v1','2664 terminal/absence schema differs')
++    integer(terminal['session_id'],'2664 diagnosed session',expected=2664);integer(terminal['outer_exit_code'],'2664 diagnosed exit',expected=0)
++    require(terminal['whole_generation_preservation_verified']is True and terminal['usable_as_origin']is False and outcome['usable_as_origin']is False,'2664 preservation not an origin')
++    require(same_json(terminal['receipt'],gate['receipt_identity']) and same_json(absence['receipt'],gate['receipt_identity']) and outcome['receipt_sha256']==gate['receipt_identity']['sha256']==gate['pins'][gate['receipt']] and str(Path(outcome['attempt'])/'receipt.json')==gate['receipt_identity']['path'],'2664 receipt identity differs')
++    for name,digest in receipt['evidence_files'].items():require(gate['pins'][str(Path(gate['receipt']).with_name(name))]==digest,'2664 raw evidence pin differs')
++    require(same_json(absence['leader'],receipt['leader']),'2664 last leader differs')
++    leaders=gate['leaders'];require(type(leaders)is list and len(leaders)==124,'2664 full124 leaders required');exact_leaders(absence['leaders'],leaders)
++    inherited=leader_union(previous['leaders']);current=leader_union(leaders)
++    require(all(pid in current and same_json(current[pid],leader)for pid,leader in inherited.items()),'2664 omits/changes a checked historical leader')
++    require(receipt['leader']['pid']in current and same_json(current[receipt['leader']['pid']],receipt['leader']),'2664 last receipt group absent')
++    validate_absence(absence,leaders,gate['observation_count']);require(same_json(absence['groups'],sorted(row['pgrp']for row in leaders)),'2664 group vector differs')
++    integer(absence['launcher_pid'],'2664 launcher pid',positive=True)
++    require(absence['launcher_pid']==gate['launcher_pid'] and absence['launcher_pid_absent']is True,'2664 launcher identity differs')
++    absent_pids=previous['required_absent_pids']+[absence['launcher_pid']]
++    require(all(row['pid']not in absent_pids for row in absence['observations']),'historical launcher observed at2664 boundary')
++    times=[timestamp(previous['latest_absence_finished']),timestamp(outcome['started_utc']),timestamp(receipt['started_utc']),timestamp(receipt['finished_utc']),timestamp(outcome['finished_utc']),prefix_timestamp(collection['recorded_utc']),timestamp(absence['started_utc']),timestamp(absence['finished_utc']),timestamp(terminal['recorded_utc'])]
++    require(times==sorted(times),'2664 terminal/absence chronology differs');false_flags(receipt,initial,terminal,absence)
++    return {**previous,'preservation2664':{'collection':collection,'outcome':outcome,'root_observation':terminal,'proof_acceptance':False,'usable_as_origin':False},'leaders':leaders,'required_absent_pids':absent_pids,'latest_absence_finished':absence['finished_utc']}
++
++
++def predecessors(snapshot,plan):
++    return preservation_boundary2664(snapshot,plan,historical_predecessors(snapshot,plan))
++
++
++def verify_recipe(snapshot,plan):
++    recipe=snapshot.json(plan['recipe']['path'],plan['recipe']['sha256']);peer=snapshot.json(plan['independent_recipe_review']['path'],plan['independent_recipe_review']['sha256']);review=snapshot.json(plan['root_recipe_review']['path'],plan['root_recipe_review']['sha256']);concrete=snapshot.json(plan['concrete_recipe']['path'],plan['concrete_recipe']['sha256'])
++    require(recipe['schema']=='persistent_string_promotion_partial583_launch_candidate_v4','wrong V4 recipe')
++    require(review['schema']=='persistent_string_promotion_launch_root_source_review_v4' and review['source_review_passed']is True and review['current_runtime_or_origin_artifacts_reverified_by_this_review']is False,'wrong root V4 source review')
++    require(peer['schema']=='persistent_string_promotion694_v4_independent_launch_recipe_review_v1' and peer['source_review_pass']is True and peer['candidate_sha256']==plan['recipe']['sha256'],'wrong peer V4 source review')
++    for record in (recipe,peer,review,concrete):require(record['execution_authorization']is False,'source recipe claims authorization')
++    require(recipe['actual_job_started']is False and recipe['proof_tools_executed']is False and peer['actual_origin_artifact_or_archive_replay']is False and peer['outer_launcher_approved']is False,'source record claims actual/outer clearance')
++    integer(peer['actual_jobs_launched'],'peer actual jobs',expected=0);false_flags(recipe,peer,review,concrete)
++    integer(review['checked_inputs'],'root current inputs',expected=986);require(len(review['checked_files'])==986,'wrong root current map')
++    for path,digest in review['checked_files'].items():
++        p=Path(path);snapshot.file(p if p.is_absolute()else ROOT/p,digest)
++    for key in ('all_resources_and_original_verifier_unchanged','exact694_modules6675_edges','known_failed_generations_not_reused','original583_only_577_reuse117_fresh','separate_outer_source_review_and_latest_root_gate_required','source_recipe_not_actual_compilation_or_kernel_acceptance'):
++        require(review[key]is True,'root V4 scope differs: '+key)
++    request=recipe['outer_request_expected'];require(same_json(recipe['command_argv'],plan['command_argv']) and recipe['cwd']==str(ROOT),'V4 literal producer argv differs')
++    require(request['build']==str(BUILD) and recipe['driver_sha256']==plan['driver_sha256'],'V4 build/driver differs')
++    encoded=(json.dumps(request,indent=2,sort_keys=True,allow_nan=False)+'\n').encode();digest=hashlib.sha256(encoded).hexdigest()
++    require(digest==recipe['outer_request_expected_sha256']==review['expected_request_sha256']==peer['expected_request_sha256']==plan['expected_request_sha256'],'V4 exact request differs')
++    require(same_json(request['resource_contract'],plan['resource_contract']) and same_json(recipe['resource_contract'],plan['resource_contract']),'V4 resource contract differs')
++    require(request['partial_result_sha256']==recipe['partial_certificate_sha256']==plan['partial_certificate_sha256'],'original583 origin differs')
++    snapshot.file(request['partial_result'],plan['partial_certificate_sha256']);snapshot.file(recipe['command_argv'][1],plan['driver_sha256']);snapshot.file(request['plan'],recipe['plan_sha256']);snapshot.file(request['source_pins'],recipe['source_pins_sha256'])
++    for record,key in ((recipe,'source_modules'),(peer,'module_count')):integer(record[key],'module count',expected=694)
++    for record in (recipe,peer):integer(record['import_edges'],'import edges',expected=6675)
++    integer(recipe['expected_reuse'],'original reuse',expected=577);integer(recipe['expected_compile'],'fresh compiles',expected=117);integer(peer['expected_original_reuse'],'peer original reuse',expected=577);integer(peer['expected_fresh_compile'],'peer fresh compiles',expected=117)
++    require(concrete['schema']=='persistent_string_promotion_v4_inert_recipe_v1' and concrete['ready']is False and concrete['serial_slot_assigned']is False and concrete['outer_launcher_created']is False and concrete['fresh_paths_inspected_or_created']is False,'concrete recipe scope differs')
++    require(same_json(concrete['producer_argv'],plan['command_argv']) and concrete['cwd']==str(ROOT) and concrete['fresh_build']==str(BUILD) and concrete['proposed_outer_log']==str(LOG),'concrete recipe argv/path differs')
++    require(same_json(concrete['producer'],{'path':recipe['command_argv'][1],'sha256':plan['driver_sha256']}) and same_json(concrete['plan'],{'path':request['plan'],'sha256':recipe['plan_sha256']}) and same_json(concrete['pins'],{'path':request['source_pins'],'sha256':recipe['source_pins_sha256']}),'concrete producer/control descriptors differ')
++    require(same_json(concrete['expected_request'],{'path':str(ROOT/recipe['outer_request_expected_file']),'sha256':digest}) and same_json(concrete['environment'],{'PYTHONDONTWRITEBYTECODE':'1'}) and same_json(concrete['python_historical_identity'],recipe['python']),'concrete request/environment identity differs')
++    require(same_json(snapshot.json(concrete['expected_request']['path'],digest),request),'expected request bytes decode differently')
++    return recipe
++
++
++def precommand_refusal(snapshot,descriptor_value,job):
++    diagnosis=descriptor(snapshot,descriptor_value)
++    fields={'schema','issuer','session_id','outer_collection','outer_outcome','launcher_pid','actual_commands_started','actual_command_receipts','child_group_identity','precommand_refusal','proof_acceptance','full_port_complete'}
++    require(type(diagnosis)is dict and set(diagnosis)==fields and diagnosis['schema']=='persistent_string_promotion_root_precommand_refusal_v1' and diagnosis['issuer']=='root','explicit root precommand diagnosis required')
++    integer(diagnosis['session_id'],'refusal session',expected=job['session_id']);integer(diagnosis['launcher_pid'],'refusal launcher',expected=job['launcher_pid']);integer(diagnosis['actual_commands_started'],'refusal commands',expected=0)
++    require(same_json(diagnosis['outer_collection'],job['collection']) and same_json(diagnosis['outer_outcome'],job['outcome']),'refusal does not bind exact collected terminal')
++    require(same_json(diagnosis['actual_command_receipts'],[]) and diagnosis['child_group_identity']is None and diagnosis['precommand_refusal']is True,'refusal invents/omits a started command')
++    false_flags(diagnosis);return diagnosis
++
+ 
+ 
+ def preflight(snapshot, linux_job, gate_path, gate_sha):
+@@ -660,18 +745,18 @@
+     scan=scan_groups(gate['leaders'])
+     if any(row['pid'] in gate['required_absent_pids'] for row in scan['observations']):
+         error=ValueError('prior launcher PID present in final live scan');error.scan_report=scan;raise error
+-    return plan,env,{'schema':'persistent_string_promotion_actual_launch_preflight_v3','recorded_utc':utc(),'checked_inputs':snapshot.files,'terminal_observations':bindings,'predecessors':previous,'root_scheduling_gate':gate,'prior_group_scan':scan,'source_modules':694,'expected_reuse':577,'expected_fresh':117,'memory':memory,'minimum_headroom_bytes':11*1024**3,'disk_free_bytes':disks,'minimum_disk_bytes':4*1024**3,'command_argv':plan['command_argv'],'expected_request_sha256':plan['expected_request_sha256'],'original_live_origin_chain_delegated_to_frozen_producer':True,'proof_acceptance':False,'full_port_complete':False,'scope':'One-shot root scheduling only; collected preparation or audit does not confer proof or reusable-origin acceptance.'}
++    return plan,env,{'schema':'persistent_string_promotion_actual_launch_preflight_v4','recorded_utc':utc(),'checked_inputs':snapshot.files,'terminal_observations':bindings,'predecessors':previous,'root_scheduling_gate':gate,'prior_group_scan':scan,'source_modules':694,'expected_reuse':577,'expected_fresh':117,'memory':memory,'minimum_headroom_bytes':11*1024**3,'disk_free_bytes':disks,'minimum_disk_bytes':4*1024**3,'command_argv':plan['command_argv'],'expected_request_sha256':plan['expected_request_sha256'],'original_live_origin_chain_delegated_to_frozen_producer':True,'proof_acceptance':False,'full_port_complete':False,'scope':'One-shot root scheduling only; collected preparation or audit does not confer proof or reusable-origin acceptance.'}
+ 
+ 
+ def main():
+     optimization_guard()
+     import argparse
+-    parser=argparse.ArgumentParser();parser.add_argument('--root-scheduling-gate',type=Path,required=True);parser.add_argument('--root-scheduling-gate-sha256',required=True);args=parser.parse_args()
++    parser=argparse.ArgumentParser();parser.add_argument('--root-scheduling-gate',required=True);parser.add_argument('--root-scheduling-gate-sha256',required=True);args=parser.parse_args()
+     snapshot_module,linux_job=load_helpers()
+     global strict_json_loads,same_json
+     strict_json_loads,same_json=snapshot_module.strict_json_loads,snapshot_module.same_json
+     fresh((BUILD,LOG,OUT));OUT.mkdir()
+-    save('launch-start.json',{'schema':'persistent_string_promotion_outer_start_v3','recorded_utc':utc(),'launcher_pid':os.getpid(),'root_gate_path':str(args.root_scheduling_gate),'root_gate_sha256':args.root_scheduling_gate_sha256,'proof_acceptance':False,'full_port_complete':False})
++    save('launch-start.json',{'schema':'persistent_string_promotion_outer_start_v4','recorded_utc':utc(),'launcher_pid':os.getpid(),'root_gate_path':str(args.root_scheduling_gate),'root_gate_sha256':args.root_scheduling_gate_sha256,'proof_acceptance':False,'full_port_complete':False})
+     started=utc();plan=None;child_exit=None
+     try:
+         plan,env,record=preflight(snapshot_module.Snapshot(),linux_job,args.root_scheduling_gate,args.root_scheduling_gate_sha256)
+@@ -681,8 +766,8 @@
+         integer(child_exit,'producer exit');outer_exit=child_exit;status='producer_exited_zero_not_proof_accepted' if child_exit==0 else 'producer_failed'
+     except BaseException as error:
+         status='launcher_refused_or_failed';outer_exit=1
+-        save('launch-failure.json',{'schema':'persistent_string_promotion_outer_failure_v3','recorded_utc':utc(),'exception':traceback.format_exc(),'failed_group_scan':getattr(error,'scan_report',None),'producer_exit_code':child_exit,'proof_acceptance':False,'full_port_complete':False})
+-    terminal={'schema':'persistent_string_promotion_actual_outer_outcome_v3','started_utc':started,'finished_utc':utc(),'status':status,'outer_exit_code':outer_exit,'producer_exit_code':child_exit,'outer_log':str(LOG),'command_argv':None if plan is None else plan['command_argv'],'expected_request_sha256':None if plan is None else plan['expected_request_sha256'],'root_gate_path':str(args.root_scheduling_gate),'root_gate_sha256':args.root_scheduling_gate_sha256,'proof_acceptance':False,'full_port_complete':False}
++        save('launch-failure.json',{'schema':'persistent_string_promotion_outer_failure_v4','recorded_utc':utc(),'exception':traceback.format_exc(),'failed_group_scan':getattr(error,'scan_report',None),'producer_exit_code':child_exit,'proof_acceptance':False,'full_port_complete':False})
++    terminal={'schema':'persistent_string_promotion_actual_outer_outcome_v4','started_utc':started,'finished_utc':utc(),'status':status,'outer_exit_code':outer_exit,'producer_exit_code':child_exit,'outer_log':str(LOG),'command_argv':None if plan is None else plan['command_argv'],'expected_request_sha256':None if plan is None else plan['expected_request_sha256'],'root_gate_path':str(args.root_scheduling_gate),'root_gate_sha256':args.root_scheduling_gate_sha256,'proof_acceptance':False,'full_port_complete':False}
+     save('outer-outcome.json',terminal);print(json.dumps(terminal,allow_nan=False),flush=True);raise SystemExit(outer_exit)
+ 
+ 
