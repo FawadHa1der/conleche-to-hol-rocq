@@ -209,7 +209,7 @@ Proof.
   intros Fits Loaded Located Next.
   destruct (decline_fetch_readonly Fits Loaded Located) as [i [successor [Fetch ReadOnlyInstruction]]].
   unfold unifiedStep, unifiedExecute in *; rewrite Fetch in *; cbn [All] in *.
-  pose proof (readonly_interp_frame ReadOnlyInstruction Next) as Framed.
+  pose proof (@readonly_interp_frame (imageLabels loadBias) successor i (machine s) Q ReadOnlyInstruction Next) as Framed.
   eapply All_mono; [|exact Framed]. intros t [Memory Result].
   split; [exact Memory|]. split; [now rewrite Memory|exact Result].
 Qed.
