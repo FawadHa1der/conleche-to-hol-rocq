@@ -1,0 +1,111 @@
+--- verification/cloud/rocq_main_origin_certificate.py
++++ verification/cloud/rocq_main_origin_certificate_v2.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""One-generation Main reference certificate; never compiles or checks proofs.
++"""Version 2 one-generation Main reference certificate; never compiles or checks proofs.
+ 
+ Requires explicit independently reviewed anchors and a concrete separately
+ reviewed consumer. Old verifiers and their no-chaining contracts stay frozen.
+@@ -11,6 +11,7 @@
+ import hashlib
+ import json
+ import os
++import stat
+ from pathlib import Path
+ 
+ CLOUD = Path(__file__).resolve().parent
+@@ -25,8 +26,8 @@
+     raise RuntimeError('frozen Main auditor changed')
+ import review_rocq_main_extension as main_audit
+ 
+-SCHEMA = 'rocq_main_origin_certificate_v1'
+-REQUEST_SCHEMA = 'rocq_main_origin_certificate_request_v1'
++SCHEMA = 'rocq_main_origin_certificate_v2'
++REQUEST_SCHEMA = 'rocq_main_origin_certificate_request_v2'
+ CONSUMER_SOURCE = CLOUD / 'rocq_extend_main_certified_v1.py'
+ FLAGS = {'proof_acceptance': False, 'full_port_complete': False}
+ REF_KEYS = {'result', 'identity', 'request', 'audit', 'acceptance', 'terminal', 'launch',
+@@ -301,6 +302,15 @@
+     finally:
+         os.close(fd)
+ 
++def exclusive_file_identity(path):
++    """Capture the regular single-link leaf without following a leaf alias."""
++    row = Path(path).lstat()
++    if not stat.S_ISREG(row.st_mode) or row.st_nlink != 1:
++        fail('certificate/snapshot must remain an exclusive single-link regular file')
++    return {'device': row.st_dev, 'inode': row.st_ino, 'mode': row.st_mode,
++            'uid': row.st_uid, 'gid': row.st_gid, 'nlink': row.st_nlink,
++            'size': row.st_size, 'mtime_ns': row.st_mtime_ns, 'ctime_ns': row.st_ctime_ns}
++
+ def issue(request_path, request_sha, destination):
+     _, payload = verify_request(request_path, request_sha)
+     destination = check_destination(destination, payload)
+@@ -313,12 +323,26 @@
+     record_value = certificate_record(request_path, request_sha, payload, destination)
+     # Read every copied byte before the terminal certificate is written.
+     for row in record_value['snapshots'].values():
+-        if sha(row['snapshot']) != row['sha256'] or Path(row['snapshot']).stat().st_nlink != 1:
++        identity = exclusive_file_identity(row['snapshot'])
++        if sha(row['snapshot']) != row['sha256']:
+             fail('copied snapshot bytes or exclusive ownership differ')
++        exact(exclusive_file_identity(row['snapshot']), identity, 'copied snapshot identity')
+     path = destination / 'main-origin-certificate.json'
+     durable_json(path, record_value)
+-    verify_certificate(path, sha(path))
+-    return {'certificate': str(path), 'certificate_sha256': sha(path), **FLAGS}
++    certificate_identity = exclusive_file_identity(path)
++    certificate_sha = sha(path)
++    verified = verify_certificate(path, certificate_sha)
++    exact({'path': verified['certificate'], 'sha256': verified['certificate_sha256'],
++           'identity': verified['certificate_identity']},
++          {'path': str(path), 'sha256': certificate_sha, 'identity': certificate_identity},
++          'validated certificate return anchor and identity')
++    code_guard()
++    if sha(path) != certificate_sha:
++        fail('certificate changed after complete validation')
++    exact(exclusive_file_identity(path), certificate_identity, 'certificate identity after validation')
++    # Return only the anchor that the complete verifier actually checked.
++    return {'certificate': verified['certificate'],
++            'certificate_sha256': verified['certificate_sha256'], **FLAGS}
+ 
+ def verify_certificate(path, expected_sha):
+     """Read-only gate for the one explicitly reviewed future consumer."""
+@@ -326,6 +350,7 @@
+     code_guard()
+     audit = main_audit.Audit()
+     lexical = Path(path).absolute()
++    certificate_identity = exclusive_file_identity(lexical)
+     path = audit.bind(lexical)
+     if path.name != 'main-origin-certificate.json' or path != lexical:
+         fail('explicit canonical certificate path required; no relocation')
+@@ -337,11 +362,11 @@
+     exact(certificate, certificate_record(request_path, certificate['request']['sha256'], payload, path.parent),
+           'complete certificate and persistent origin bindings')
+     files = {str(path)}
++    owned = {str(path): certificate_identity}
+     for source, row in certificate['snapshots'].items():
++        owned[row['snapshot']] = exclusive_file_identity(row['snapshot'])
+         audit.remember(source, row['sha256'], True)
+         audit.remember(row['snapshot'], row['sha256'], True)
+-        if Path(row['snapshot']).stat().st_nlink != 1:
+-            fail('snapshot is no longer an exclusive byte copy')
+         files.add(row['snapshot'])
+     audit.tree(path.parent, files)
+     if {str(p) for p in path.parent.rglob('*')} != files | {str(path.parent / 'snapshots')}:
+@@ -356,9 +381,12 @@
+     if main_audit.full.fresh.libraries(Path(payload['prefix'])) != payload['library_sha256']:
+         fail('complete toolchain changed after certificate verification')
+     code_guard()
++    for owned_path, identity in owned.items():
++        exact(exclusive_file_identity(owned_path), identity, 'final certificate/snapshot identity')
+     audit.check_bindings()
+-    return {'schema': 'verified_main_origin_certificate_v1', 'certificate': str(path),
+-        'certificate_sha256': expected_sha, 'issuer_sha256': SELF_SHA, 'payload': payload,
++    return {'schema': 'verified_main_origin_certificate_v2', 'certificate': str(path),
++        'certificate_sha256': expected_sha, 'certificate_identity': certificate_identity,
++        'issuer_sha256': SELF_SHA, 'payload': payload,
+         'metadata_sha256': audit.metadata, 'artifact_sha256': audit.artifacts,
+         'path_bindings': audit.bindings, 'usable_only_by': payload['consumer'],
+         'compiler_or_kernel_executed': False, **FLAGS}
