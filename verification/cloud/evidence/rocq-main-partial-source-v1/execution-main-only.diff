@@ -1,0 +1,55 @@
+--- frozen-0e-main
++++ Main-profile-main
+@@ -5,9 +5,9 @@
+     parser.add_argument('--partial-result-sha256', required=True)
+     parser.add_argument('--source-root', type=Path, action='append', default=[])
+     parser.add_argument('--compile-seconds', type=float, default=300)
+-    parser.add_argument('--compile-rss-gib', type=float, default=4)
++    parser.add_argument('--compile-rss-gib', type=float, default=12)
+     parser.add_argument('--audit-seconds', type=float, default=3600)
+-    parser.add_argument('--audit-rss-gib', type=float, default=4)
++    parser.add_argument('--audit-rss-gib', type=float, default=16)
+     parser.add_argument('--reserve-gib', type=float, default=7)
+     args = parser.parse_args()
+     code_guard()
+@@ -17,11 +17,11 @@
+     contract = resource_contract()
+     prefix, build = args.prefix.resolve(strict=True), args.build.resolve()
+     build.mkdir(parents=True, exist_ok=False)
+-    result = {'schema': 'rocq_partial_extension_result_v3', 'status': 'not_passed', 'driver_sha256': SELF_SHA,
++    result = {'schema': 'rocq_main_partial_extension_result_v1', 'status': 'not_passed', 'driver_sha256': SELF_SHA,
+               'partial_certificate_sha256': args.partial_result_sha256, 'commands': [],
+               'resource_contract': contract,
+               'proof_acceptance': False, 'full_port_complete': False,
+-              'scope': 'fresh partial-origin extension execution only; independent source/correspondence acceptance required'}
++              'scope': 'fresh Main partial-origin extension execution only; independent source/correspondence acceptance required'}
+     request = {k: str(v) if isinstance(v, Path) else [str(p) for p in v] if isinstance(v, list) else v for k, v in vars(args).items()}
+     request['resource_contract'] = contract
+     partial.write_json(build / 'request.json', request)
+@@ -63,7 +63,7 @@
+             'partial_preflight_sha256': origin['preflight_sha256'], 'partial_kernel_receipt': origin['partial_kernel_receipt'],
+             'original_build': origin['original_build'], 'original_identity_sha256': origin['original_identity_sha256'],
+             'metadata': snapshots, 'origin_artifacts': origin['artifacts'], 'all_origin_generations_must_remain_unchanged': True})
+-        identity = {'schema': 'rocq_partial_extension_identity_v3', 'driver_sha256': SELF_SHA,
++        identity = {'schema': 'rocq_main_partial_extension_identity_v1', 'driver_sha256': SELF_SHA,
+             'resource_contract': contract, 'request_sha256': sha(build / 'request.json'),
+             'pinned_helpers': {**PINNED, **ext.FROZEN}, 'plan_sha256': plan_sha, 'source_pins_sha256': pins_sha,
+             'partial_certificate_sha256': origin['certificate_sha256'], 'partial_preflight_sha256': origin['preflight_sha256'],
+@@ -151,7 +151,7 @@
+         final_guard()
+         evidence = ext.Evidence()
+         receipt, _ = ext.verify_receipt(ref, command, build, inputs + controls, [], origin['tool_sha256']['coqchk'], evidence)
+-        verify_policy(receipt, runner_policy(3600, 4 * linux_job.GIB))
++        verify_policy(receipt, runner_policy(3600, 16 * linux_job.GIB))
+         evidence.recheck()
+         guard()
+         result.update(status='partial_origin_extension_recursive_kernel_check_passed', targets=targets,
+@@ -164,7 +164,7 @@
+         result['exception'] = traceback.format_exc()
+         raise
+     finally:
+-        partial.write_json(build / 'partial-extension-result.json', result)
++        partial.write_json(build / 'main-partial-extension-result.json', result)
+ 
+ if __name__ == '__main__':
+     main()

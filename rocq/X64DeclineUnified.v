@@ -178,11 +178,11 @@ Lemma readonly_interp_frame labels successor i d Q : ReadOnly i ->
     (interp labels successor i d
       (fun next => Done (State next successor)) (fun address next => Done (State next address))).
 Proof.
-  intros ReadOnlyInstruction. destruct ReadOnlyInstruction; intro Next.
+  intros ReadOnlyInstruction. destruct ReadOnlyInstruction as [r z|r t|cc target|]; intro Next.
   - cbn [interp readOp] in *. rewrite writeReg64 in *. split; [reflexivity|exact Next].
   - cbn [interp] in *. rewrite readReg64 in *.
     cbn [readOp] in *. rewrite readReg64 in *. split; [reflexivity|exact Next].
-  - cbn [interp] in *. destruct (test condition (status d)); split; [reflexivity|exact Next|reflexivity|exact Next].
+  - cbn [interp] in *. destruct (test cc (status d)); split; [reflexivity|exact Next|reflexivity|exact Next].
   - cbn [interp] in *. unfold readMem in *.
     destruct (load 8 (dmem d) (regs d RSP)); cbn [All] in *;
       [split; [reflexivity|exact Next]|contradiction].

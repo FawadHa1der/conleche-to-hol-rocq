@@ -1,0 +1,66 @@
+{
+  "elaboration_status": "No definite mathematical, syntax or elaboration blocker identified by source inspection; tactics, generated implicit arguments, actual assumptions and the recursive audit remain untested for this new source.",
+  "findings": [],
+  "frozen_source_manifest_verified": true,
+  "full_port_complete": false,
+  "historical_full_origin_source_matches": [
+    "X64",
+    "X64Abi",
+    "X64Layout",
+    "X64Parse",
+    "X64Proofs",
+    "X64Words"
+  ],
+  "import_edges": 21,
+  "manual_review": [
+    "CodeImage states exactly 140 literal bytes at actual PIE addresses in scalar dmem; it is a loading condition, not a decoded-instruction or execution endpoint premise.",
+    "memoryBytes reads current optional byte memory; missing bytes return None. UB_B plus existing proved byte bounds establishes exact loaded bytes, not an arbitrary byte oracle.",
+    "The fetch width is min(10,140-offset); all six source windows cover their concrete instruction length, including the one-byte RET window. Other encodings remain unsupported.",
+    "ImageFits and existing image_pc_unsigned establish no-wrap address subtraction before the old decoder/resolver is invoked. Six window equalities are internal computational proofs.",
+    "unifiedExecute uses the same current dmem for every fetch and the existing scalar interpreter for data operations/RET. No separately immutable fetch memory is carried in state.",
+    "The All predicate preserves the original effect semantics: invalid and external memory operations cannot satisfy it, and access annotations are erased exactly as in the accepted model.",
+    "ReadOnly covers only immediate register moves, register/register compare, conditional jump and return. Its frame proof preserves all dmem; a missing return word produces ExternalLoad and cannot satisfy All.",
+    "The endpoint constructs actual six instruction steps and derives the taken branch from compared_below. Each fetch is justified by current-memory loading, which register/flag changes preserve definitionally.",
+    "The retained DeclineResult includes actual return PC/SP, RAX=0,RDX=1 and register/data/vector frames. CodeImage also holds at the final state.",
+    "No code/stack disjointness is silently assumed or proved; premises concern one consistent read-only memory. No loader existence theorem is claimed.",
+    "Eight-source closure deliberately anchors the full artifact54 result and identity, reuses only the six closed unchanged prerequisites, and recompiles old byte target plus new target. It does not chain from the byte extension result."
+  ],
+  "module_count": 8,
+  "native_program_run": false,
+  "new_compile_targets": [
+    "X64DeclineBytes",
+    "X64DeclineUnified"
+  ],
+  "origin_identity_sha256": "0a0fabf698e98a88fd091eb65f975ec2b0b26f6cb7a99ff4034ac724cf264ca8",
+  "origin_result_sha256": "a27fb2d04db2dccdde0c60ffd0783d3e7e79a8a035ba05a81c292594f3fdc02f",
+  "origin_review_scope": "Anchored metadata and six source hashes checked read-only here; full original receipt/toolchain/object chain was reviewed previously and must be revalidated by the frozen extension driver at launch. This review did not rerun that full origin validator.",
+  "proof_acceptance": false,
+  "proof_qed_pairs": 22,
+  "proof_tools_run": false,
+  "provisional_plan_recomputed_exactly": true,
+  "recorded_utc": "2026-12-04T01:16:33.729472+00:00",
+  "remaining": [
+    "Authoritative coqdep closure, two fresh compiles, full eight-module recursive kernel audit and actual receipt/source/object/toolchain review.",
+    "Hardware ISA adequacy, canonical addressing, permissions, faults, ELF loading/relocation, cache coherence and concurrent/self-modifying code.",
+    "All other encodings, the accepting path, C harness and full source/compiler/foundation checker correspondence."
+  ],
+  "review_script_sha256": "0bd9d2245a81d7c9426bf0351a088ccfe77a596c9ecfe47acc95ce3b829392c7",
+  "reviewed_inputs_sha256": {
+    "rocq/X64DeclineBytes.v": "2561ecbd08e81e07dbec2340d597db168d078917297345e9adbcfd87f0db399e",
+    "rocq/X64DeclineUnified.v": "53656916f17e86c9df199f59601cd27fd99650cf34c005e63a9a061ad2b336e9",
+    "verification/cloud/X64_DECLINE_UNIFIED_SCOPE_V1.md": "d3a2cff3d4b2762d41e47ed4ef6464c8d17a69742a32c7b350f62f94fa183426",
+    "verification/cloud/linux_job.py": "d6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6",
+    "verification/cloud/rocq_dependencies.py": "e2edb01b96f53cdc9a9111367ea007a1b89ba282a8e94b59baebb14d6ee4145c",
+    "verification/cloud/rocq_extend.py": "d68c6f2a844f83e35fccb12ae2877a0035f6c9ec4de7c3344fe8f9a3676b5aaa",
+    "verification/cloud/rocq_fresh.py": "b640fdbc3a6027ef85de1561dd918f8cf225321e6c39f4fd38bc48d046ce826f",
+    "verification/cloud/x64-decline-unified-linux-dependencies-v1.json": "0fa8a9c7371f5a7a1a97ab6b5cf2993729969bde3ebe47d5140b915c483f9f17",
+    "verification/cloud/x64-decline-unified-linux-source-pins-v1.json": "6480093cf95585aeb16fe2fda9722010a2f9d20a521391147429ce53e61d84f7",
+    "verification/cloud/x64-decline-unified-source-plan-v1.json": "23f69c6e8e4f9ab24c113f7dfcdd7eecf5439ad332053a3c673e634e271cf355"
+  },
+  "reviewer": "/root/worker_wait",
+  "root_review_sha256": "9ab294a91648b05eed9936852bb5224f0ce7c49df3cc1fbc74853002e56e0a32",
+  "schema": 1,
+  "shared_proof_lock_used": false,
+  "source_pin_map_exact": true,
+  "status": "independent_source_scope_review_cleared_for_root_scheduled_compilation"
+}
