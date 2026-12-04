@@ -80,7 +80,7 @@ progress is not claimed restored by that mapping.
   compiler argument identity is not claimed. See
   `evidence/hol-relational11-v1-review/` and `hol-relational11-linux-reconstruction-v1.md`.
 
-## Prepared work, not yet accepted
+## Reconstruction and remaining work
 
 All 4,440 historical Main source hashes and all 5,684 historical con-agua source
 hashes have been reconstructed and checked; the latter required byte-exact
@@ -138,7 +138,9 @@ and Loaded at 599.06 MiB/22.07 seconds. The terminal result is SHA256
 `43b544cd301bbc6629d37b94683619ab585bf22e6d28d777166d86ca357d1ae7`.
 The full 14,454-file archive and readback manifest are preserved in
 `evidence/push-writer-repair-v4-kernel-pass-v1/`. Independent actual-chain and
-correspondence acceptance remains pending; the historical counts are unchanged. Full
+bounded correspondence review passed for all seven targets. The additive
+`typed-string-push-writer-cloud-milestone-v1.json` records that acceptance;
+historical checkpoints and counts are unchanged. Full
 intern, callers, promotion, and their composition remain open.
 
 The next HOL cohort is table21, with 122 exact exports. Its Linux recipe passed
@@ -150,11 +152,16 @@ Strict actual review passed all receipts and 122 exact closed exports, preservin
 the same-process prior 129-unit ledger. The 150-unit mathematical prefix has
 three axioms, 1,430 definitions and 34 rewrites, with a measured definition
 delta of 188. See `evidence/hol-table21-v1-review/`. A second independent
-corroboration is in progress; historical registry identity and stage2 stay open.
+corroboration also passed all 239 archived files and 2,084 resource samples;
+historical registry identity and stage2 stay open.
 The whole 239-file build/evidence archive and full readback manifest are
 `evidence/hol-table21-v1-actual*`.
 The 342 project units, support namespace recipes, 2,371-export
 catalog, prospective stage2 registry, and stage3 plan are source metadata only.
+The next checked_parts56 recipe passed root and independent source review and
+13 synthetic checks: 56 sources, 250 expected exports, 62 commands, a 600-second
+runtime cap, 1 GiB RSS and the unchanged 7 GiB reserve. Its actual replay is
+queued; see `checked-parts56-linux-plan-v1.json`.
 
 `rocq/SourceParallelWorkerStopAvailability.v` and
 `rocq/SourceParallelWorkerQueueMutexAvailability.v` are separately named,
@@ -181,7 +188,11 @@ audit. No allocator compilation or payload-copy result is claimed yet. See
 `pool-alloc0-root-reviewed-launch-plan-v1.json`.
 The old intern/caller/promotion v1 plans remain preserved. The combined v2
 follow-on map contains 1,216 modules and pins the repaired writer; independent
-and root source-map reviews passed. It remains gated on the seven-target audit.
+and root source-map reviews passed. The seven-target audit now satisfies its
+mathematical prerequisite gate. The separately recorded
+`typed-string-followon-gate-after-writer879-v1.json` revalidates the 1,216-module
+follow-on and 492-module transient-promotion maps. Both require a fresh run from
+the same certified partial583 origin, then a full kernel and scope audit.
 
 `X64DeclineBytes.v` is a new draft deriving six instruction fetches from the
 exact preserved native ELF's 140-byte small-region decline image. Independent
@@ -203,7 +214,7 @@ path; hardware, unified code/data memory, ELF loading and whole-checker
 correspondence remain open. The separately named `X64DeclineUnified.v` draft
 derives current-memory instruction fetches from one exact 140-byte loading
 condition and preserves that image along the read-only path. Its eight-module
-plan remains uncompiled and awaits independent source review.
+plan passed independent source review and remains uncompiled.
 
 The two full native Lean default-build workers passed root and independent
 source review (`NATIVE_CORE_BUILDS.md`). The con-leche worker is now running
