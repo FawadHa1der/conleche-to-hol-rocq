@@ -1,0 +1,129 @@
+.......................F.FFF.FF.FF...F.F....E.......................................
+======================================================================
+ERROR: setUpModule (test_rocq_failed_main_prefix_regressions_v4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/test_rocq_failed_main_prefix_regressions_v4.py", line 40, in setUpModule
+    raise AssertionError('shared completed fixture failed: ' + result.get('exception', 'unknown'))
+AssertionError: shared completed fixture failed: Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/rocq_failed_main_prefix_v4.py", line 131, in execute
+    dedicated_context(prepared['environment'])
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/rocq_failed_main_prefix_v4.py", line 93, in dedicated_context
+    common.fail('execute requires isolated dedicated single-thread Python')
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/rocq_failed_main_prefix_common_v4.py", line 20, in fail
+    raise RuntimeError(message)
+RuntimeError: execute requires isolated dedicated single-thread Python
+
+
+======================================================================
+FAIL: test_added_kernel_raw_evidence_rejected_by_auditor (test_rocq_failed_main_prefix_v4.PrefixTests.test_added_kernel_raw_evidence_rejected_by_auditor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/test_rocq_failed_main_prefix_v4.py", line 144, in test_added_kernel_raw_evidence_rejected_by_auditor
+    c = self.case(); self.assertEqual(c.run()['status'], 'new_closed_prefix_recursive_kernel_passed')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'not_passed' != 'new_closed_prefix_recursive_kernel_passed'
+- not_passed
++ new_closed_prefix_recursive_kernel_passed
+
+
+======================================================================
+FAIL: test_auditor_final_callback_extra_attempt_refused (test_rocq_failed_main_prefix_v4.PrefixTests.test_auditor_final_callback_extra_attempt_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/test_rocq_failed_main_prefix_v4.py", line 219, in test_auditor_final_callback_extra_attempt_refused
+    c=self.case();self.assertEqual(c.run()['status'],'new_closed_prefix_recursive_kernel_passed')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'not_passed' != 'new_closed_prefix_recursive_kernel_passed'
+- not_passed
++ new_closed_prefix_recursive_kernel_passed
+
+
+======================================================================
+FAIL: test_bad_sort_prevents_adjacency_and_kernel (test_rocq_failed_main_prefix_v4.PrefixTests.test_bad_sort_prevents_adjacency_and_kernel)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/test_rocq_failed_main_prefix_v4.py", line 107, in test_bad_sort_prevents_adjacency_and_kernel
+    self.assertEqual(len(c.calls), 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_both_dependency_checks_mandatory_before_kernel (test_rocq_failed_main_prefix_v4.PrefixTests.test_both_dependency_checks_mandatory_before_kernel)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/test_rocq_failed_main_prefix_v4.py", line 101, in test_both_dependency_checks_mandatory_before_kernel
+    self.assertEqual(len(c.calls), 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_complete_mixed_lineage_three_commands_and_readonly_audit (test_rocq_failed_main_prefix_v4.PrefixTests.test_complete_mixed_lineage_three_commands_and_readonly_audit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/test_rocq_failed_main_prefix_v4.py", line 74, in test_complete_mixed_lineage_three_commands_and_readonly_audit
+    self.assertEqual(result['status'], 'new_closed_prefix_recursive_kernel_passed', result.get('exception'))
+AssertionError: 'not_passed' != 'new_closed_prefix_recursive_kernel_passed'
+- not_passed
++ new_closed_prefix_recursive_kernel_passed
+ : Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/rocq_failed_main_prefix_v4.py", line 131, in execute
+    dedicated_context(prepared['environment'])
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/rocq_failed_main_prefix_v4.py", line 93, in dedicated_context
+    common.fail('execute requires isolated dedicated single-thread Python')
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/rocq_failed_main_prefix_common_v4.py", line 20, in fail
+    raise RuntimeError(message)
+RuntimeError: execute requires isolated dedicated single-thread Python
+
+
+======================================================================
+FAIL: test_environment_mutation_after_runner_refuses_pass (test_rocq_failed_main_prefix_v4.PrefixTests.test_environment_mutation_after_runner_refuses_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/test_rocq_failed_main_prefix_v4.py", line 114, in test_environment_mutation_after_runner_refuses_pass
+    self.assertEqual(len(c.calls), 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_late_extra_kernel_raw_file_refused (test_rocq_failed_main_prefix_v4.PrefixTests.test_late_extra_kernel_raw_file_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/test_rocq_failed_main_prefix_v4.py", line 204, in test_late_extra_kernel_raw_file_refused
+    self.assertTrue(state['injected']);self.assertEqual(result['status'],'not_passed')
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_late_new_kernel_raw_mutation_after_last_code_guard_refused (test_rocq_failed_main_prefix_v4.PrefixTests.test_late_new_kernel_raw_mutation_after_last_code_guard_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/test_rocq_failed_main_prefix_v4.py", line 189, in test_late_new_kernel_raw_mutation_after_last_code_guard_refused
+    self.assertTrue(state['injected']);self.assertEqual(result['status'],'not_passed')
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_rehashed_wrong_new_kernel_policy_refused (test_rocq_failed_main_prefix_v4.PrefixTests.test_rehashed_wrong_new_kernel_policy_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/test_rocq_failed_main_prefix_v4.py", line 207, in test_rehashed_wrong_new_kernel_policy_refused
+    c=self.case();self.assertEqual(c.run()['status'],'new_closed_prefix_recursive_kernel_passed')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'not_passed' != 'new_closed_prefix_recursive_kernel_passed'
+- not_passed
++ new_closed_prefix_recursive_kernel_passed
+
+
+======================================================================
+FAIL: test_resume_and_origin_overlap_refused (test_rocq_failed_main_prefix_v4.PrefixTests.test_resume_and_origin_overlap_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/test_rocq_failed_main_prefix_v4.py", line 134, in test_resume_and_origin_overlap_refused
+    self.assertEqual(c.run()['status'], 'new_closed_prefix_recursive_kernel_passed')
+AssertionError: 'not_passed' != 'new_closed_prefix_recursive_kernel_passed'
+- not_passed
++ new_closed_prefix_recursive_kernel_passed
+
+
+----------------------------------------------------------------------
+Ran 83 tests in 271.645s
+
+FAILED (failures=10, errors=1)

@@ -1,0 +1,67 @@
+--- review_rocq_failed_main_prefix_v3.py
++++ review_rocq_failed_main_prefix_v4.py
+@@ -13,21 +13,21 @@
+ from pathlib import Path
+ 
+ CLOUD = Path(__file__).resolve().parent
+-COMMON_SHA = 'f25b01ef11fd2512b8c3d0295a6ed765f63ad65c81d3f15987a9bf91b1b17e79'
+-PRODUCER_SHA = 'e366955caf431a3edc988dfeec8b02f7290b7dce6c52697f11294deac472f5ae'
++COMMON_SHA = 'e29444b642f49d15ecfc71e6d59ec28da6a77dad09b7bffb362c5f870d8d0b71'
++PRODUCER_SHA = '376c8d0a735f6815c970611c8229c7d079b71dad87c886d8de5cd5815c4275c6'
+ def sha(path):
+     with Path(path).open('rb') as stream:
+         return hashlib.file_digest(stream, 'sha256').hexdigest()
+ SELF_SHA = sha(__file__)
+-for name, digest in (('rocq_failed_main_prefix_common_v3.py', COMMON_SHA), ('rocq_failed_main_prefix_v3.py', PRODUCER_SHA)):
++for name, digest in (('rocq_failed_main_prefix_common_v4.py', COMMON_SHA), ('rocq_failed_main_prefix_v4.py', PRODUCER_SHA)):
+     if sha(CLOUD / name) != digest:
+         raise RuntimeError('pinned failed-prefix completed-review source changed: ' + name)
+ if str(CLOUD) not in sys.path:
+     sys.path.insert(0, str(CLOUD))
+-import rocq_failed_main_prefix_common_v3 as common
++import rocq_failed_main_prefix_common_v4 as common
+ 
+ def code_guard():
+-    for name, digest in ((Path(__file__).name, SELF_SHA), ('rocq_failed_main_prefix_common_v3.py', COMMON_SHA), ('rocq_failed_main_prefix_v3.py', PRODUCER_SHA)):
++    for name, digest in ((Path(__file__).name, SELF_SHA), ('rocq_failed_main_prefix_common_v4.py', COMMON_SHA), ('rocq_failed_main_prefix_v4.py', PRODUCER_SHA)):
+         if sha(CLOUD / name) != digest:
+             common.fail('completed failed-prefix review source changed: ' + name)
+     common.code_guard()
+@@ -60,11 +60,12 @@
+     before, first = common.verify_prepared(build, request_sha, preflight_sha, PRODUCER_SHA)
+     common.merge_audit(audit, first)
+     summary = common.verify_commands(before, request_sha, preflight_sha, result.get('commands'), audit)
+-    expected = {'schema': 'rocq_failed_main_prefix_kernel_result_v3', 'status': 'new_closed_prefix_recursive_kernel_passed',
++    expected = {'schema': 'rocq_failed_main_prefix_kernel_result_v4', 'status': 'new_closed_prefix_recursive_kernel_passed',
+                 'producer_sha256': PRODUCER_SHA, 'common_sha256': COMMON_SHA,
+                 'request_sha256': request_sha, 'preflight_sha256': preflight_sha,
+                 'commands': result['commands'], 'boundary': before['info']['boundary'],
+-                'module_count': len(before['info']['modules']), 'assumption_categories': summary,
++                'module_count': len(before['info']['modules']), 'assumption_categories': summary['assumption_categories'],
++                'coqdep_sort_order': summary['coqdep_sort_order'],
+                 'recursive_kernel_checked': True, 'environment_sha256': before['request']['environment_sha256'], **common.FLAGS}
+     common.exact(result, expected, 'entire completed failed-prefix kernel result')
+     final_generation_inventory(audit, build, before)
+@@ -77,18 +78,19 @@
+     receipt = audit.json(kernel['receipt'], kernel['receipt_sha256'])
+     info = before['info']
+     code_guard()
+-    for name, digest in ((Path(__file__).name, SELF_SHA), ('rocq_failed_main_prefix_common_v3.py', COMMON_SHA), ('rocq_failed_main_prefix_v3.py', PRODUCER_SHA)):
++    for name, digest in ((Path(__file__).name, SELF_SHA), ('rocq_failed_main_prefix_common_v4.py', COMMON_SHA), ('rocq_failed_main_prefix_v4.py', PRODUCER_SHA)):
+         audit.remember(CLOUD / name, digest, True)
+     audit.recheck()
+     common.issuer.supported_prefix_topology(Path(info['prefix']), info['library_sha256'])
+-    return {'schema': 'rocq_failed_main_prefix_completed_review_v3', 'status': 'execution_evidence_verified',
++    return {'schema': 'rocq_failed_main_prefix_completed_review_v4', 'status': 'execution_evidence_verified',
+             'verifier_sha256': SELF_SHA, 'producer_sha256': PRODUCER_SHA, 'common_sha256': COMMON_SHA,
+             'build': str(build), 'prefix': info['prefix'],
+             'anchors': {'result_sha256': result_sha, 'request_sha256': request_sha, 'preflight_sha256': preflight_sha,
+                         'origin_spec_sha256': before['request']['origin_spec']['sha256']},
+             'boundary': info['boundary'], 'module_count': len(info['modules']),
+             'historical_kinds': {kind: sum(row['kind'] == kind for row in info['modules'].values()) for kind in ('compiled', 'reused_partial_certificate')},
+-            'commands': result['commands'], 'kernel_assumption_categories': summary,
++            'commands': result['commands'], 'kernel_assumption_categories': summary['assumption_categories'],
++            'coqdep_sort_order': summary['coqdep_sort_order'],
+             'kernel_receipt': kernel, 'kernel_leader': receipt.get('leader'),
+             'old_outer_exit_code': 1, 'new_outer_exit_code': None, 'new_post_exit_group_observation': None,
+             'resource_policies': {role: common.command_spec(role, before)[2] for role in common.ROLES},

@@ -1,0 +1,44 @@
+...FF.
+======================================================================
+FAIL: test_common_replay_accepts_actual_log_and_retains_historical_command_order (test_rocq_failed_main_prefix_order_v4.OrderTests.test_common_replay_accepts_actual_log_and_retains_historical_command_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/test_rocq_failed_main_prefix_order_v4.py", line 87, in test_common_replay_accepts_actual_log_and_retains_historical_command_order
+    if label=='coqdep_sort':self.assertEqual(command[6:],[n+'.v' for n in plan['order']])
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['Syntax.v', 'SourceDeferredBase.v', 'Source[50978 chars]y.v'] != ['SetTheory.v', 'Syntax.v', 'SourceDeferredB[50993 chars]y.v']
+
+First differing element 0:
+'Syntax.v'
+'SetTheory.v'
+
+Second list contains 1 additional elements.
+First extra element 1712:
+'SourceParallelWorkerStopAvailability.v'
+
+Diff is 56206 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_completed_auditor_rejects_tampered_claimed_sort_order (test_rocq_failed_main_prefix_order_v4.OrderTests.test_completed_auditor_rejects_tampered_claimed_sort_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/test_rocq_failed_main_prefix_order_v4.py", line 93, in test_completed_auditor_rejects_tampered_claimed_sort_order
+    c=Case(Path(tmp));result=c.run();self.assertEqual(result['status'],'new_closed_prefix_recursive_kernel_passed',result.get('exception'))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'not_passed' != 'new_closed_prefix_recursive_kernel_passed'
+- not_passed
++ new_closed_prefix_recursive_kernel_passed
+ : Traceback (most recent call last):
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/rocq_failed_main_prefix_v4.py", line 131, in execute
+    dedicated_context(prepared['environment'])
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/rocq_failed_main_prefix_v4.py", line 93, in dedicated_context
+    common.fail('execute requires isolated dedicated single-thread Python')
+  File "/workspace/conleche-to-hol-rocq/verification/cloud/rocq_failed_main_prefix_common_v4.py", line 20, in fail
+    raise RuntimeError(message)
+RuntimeError: execute requires isolated dedicated single-thread Python
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 8.515s
+
+FAILED (failures=2)

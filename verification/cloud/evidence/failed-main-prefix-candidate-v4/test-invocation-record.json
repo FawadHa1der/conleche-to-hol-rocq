@@ -1,0 +1,66 @@
+{
+  "actual_proof_jobs": 0,
+  "candidate_source_unchanged_during_test_corrections": true,
+  "corrected_python_argv": [
+    "python3",
+    "-I",
+    "-B",
+    "-c",
+    "import sys,unittest; sys.path.insert(0, repository_cloud); unittest.main(module=None, argv=explicit_fake_test_modules)"
+  ],
+  "full_port_complete": false,
+  "inherited_attempts": [
+    {
+      "log": "inherited-tests-attempt01.log",
+      "reason": "Fixture imported nonexistent inherited v4 extension test helper; no test body ran.",
+      "status": "test_import_error"
+    },
+    {
+      "log": "inherited-tests-attempt02.log",
+      "reason": "Correction script used wrong cwd and failed before writes; same import error.",
+      "status": "test_import_error"
+    },
+    {
+      "errors": 1,
+      "failures": 10,
+      "log": "inherited-tests-attempt03.log",
+      "reason": "All failures trace to correctly enforced dedicated Python isolation; regression setup failed for same reason.",
+      "session_id": 33398,
+      "status": "invalid_nonisolated_test_invocation",
+      "terminal_exit_code": 1,
+      "tests_reported": 83
+    },
+    {
+      "log": "inherited-tests-attempt04.log",
+      "session_id": 31970,
+      "status": "passed",
+      "terminal_exit_code": 0,
+      "tests_reported": 119
+    }
+  ],
+  "order_attempts": [
+    {
+      "log": "order-tests-attempt01.log",
+      "reason": "Off-by-one test argv indexes and missing -I in invocation; candidate unchanged.",
+      "session_id": 28399,
+      "terminal_exit_code": 1
+    },
+    {
+      "log": "order-tests-attempt02.log",
+      "reason": "Attempt to mutate synthetic read-only result without chmod; success and initial completed audit had passed.",
+      "session_id": 37997,
+      "terminal_exit_code": 1
+    },
+    {
+      "log": "order-tests-attempt03.log",
+      "session_id": 37505,
+      "status": "passed",
+      "terminal_exit_code": 0,
+      "tests_reported": 6
+    }
+  ],
+  "proof_acceptance": false,
+  "proof_failure": false,
+  "schema": "failed_main_prefix_v4_pure_test_invocations_v1",
+  "usable_as_origin": false
+}

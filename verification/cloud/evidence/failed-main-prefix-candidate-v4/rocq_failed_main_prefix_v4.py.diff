@@ -1,0 +1,91 @@
+--- rocq_failed_main_prefix_v3.py
++++ rocq_failed_main_prefix_v4.py
+@@ -17,20 +17,20 @@
+ import traceback
+ 
+ CLOUD = Path(__file__).resolve().parent
+-COMMON_SHA = 'f25b01ef11fd2512b8c3d0295a6ed765f63ad65c81d3f15987a9bf91b1b17e79'
++COMMON_SHA = 'e29444b642f49d15ecfc71e6d59ec28da6a77dad09b7bffb362c5f870d8d0b71'
+ def sha(path):
+     with Path(path).open('rb') as stream:
+         return hashlib.file_digest(stream, 'sha256').hexdigest()
+ SELF_SHA = sha(__file__)
+-if sha(CLOUD / 'rocq_failed_main_prefix_common_v3.py') != COMMON_SHA:
++if sha(CLOUD / 'rocq_failed_main_prefix_common_v4.py') != COMMON_SHA:
+     raise RuntimeError('pinned failed-prefix validators changed')
+ if str(CLOUD) not in sys.path:
+     sys.path.insert(0, str(CLOUD))
+-import rocq_failed_main_prefix_common_v3 as common
++import rocq_failed_main_prefix_common_v4 as common
+ linux_job = common.old.linux_job
+ 
+ def code_guard():
+-    if sha(__file__) != SELF_SHA or sha(CLOUD / 'rocq_failed_main_prefix_common_v3.py') != COMMON_SHA:
++    if sha(__file__) != SELF_SHA or sha(CLOUD / 'rocq_failed_main_prefix_common_v4.py') != COMMON_SHA:
+         common.fail('failed-prefix producer/common changed')
+     common.code_guard()
+ 
+@@ -60,7 +60,7 @@
+         interpreter = common.pin(Path(sys.executable).resolve(strict=True))
+         environment = common.environment_manifest(Path(info['prefix']), build, info, SELF_SHA, interpreter, input_audit)
+         write(build / 'runtime-environment.json', environment)
+-        request = {'schema': 'rocq_failed_main_prefix_request_v3', 'build': str(build),
++        request = {'schema': 'rocq_failed_main_prefix_request_v4', 'build': str(build),
+                    'origin_spec': {'path': str(origin_spec_path), 'sha256': origin_spec_sha},
+                    'environment_sha256': sha(build / 'runtime-environment.json'),
+                    'producer_sha256': SELF_SHA, 'common_sha256': COMMON_SHA, **common.FLAGS}
+@@ -84,7 +84,7 @@
+                 'request': {'path': str(build / 'request.json'), 'sha256': request_sha},
+                 'preflight': {'path': str(build / 'preflight.json'), 'sha256': preflight_sha}, **common.FLAGS}
+     except BaseException:
+-        write(build / 'preparation-failure.json', {'schema': 'rocq_failed_main_prefix_preparation_failure_v3',
++        write(build / 'preparation-failure.json', {'schema': 'rocq_failed_main_prefix_preparation_failure_v4',
+               'exception': traceback.format_exc(), 'producer_sha256': SELF_SHA, **common.FLAGS})
+         raise
+ 
+@@ -121,9 +121,10 @@
+     if any((build / name).exists() or (build / name).is_symlink() for name in ('evidence', 'environment-applications', 'environment-results', result_path.name, 'preparation-failure.json')):
+         common.fail('one-shot execution only; previous/partial attempt is not resumable')
+     prepared, original = common.verify_prepared(build, request_sha, preflight_sha, SELF_SHA)
+-    result = {'schema': 'rocq_failed_main_prefix_kernel_result_v3', 'status': 'not_passed',
++    result = {'schema': 'rocq_failed_main_prefix_kernel_result_v4', 'status': 'not_passed',
+               'producer_sha256': SELF_SHA, 'common_sha256': COMMON_SHA,
+-              'request_sha256': request_sha, 'preflight_sha256': preflight_sha, 'commands': [], **common.FLAGS}
++              'request_sha256': request_sha, 'preflight_sha256': preflight_sha, 'commands': [],
++              'coqdep_sort_order': None, **common.FLAGS}
+     saved_environment = dict(os.environ)
+     try:
+         common.reject_overrides()
+@@ -151,12 +152,13 @@
+             tool = 'coqchk' if label == 'recursive_kernel' else 'coqdep'
+             common.check_new_receipt(retained, row, command, build, inputs + [app], [], prepared['info']['tool_sha256'][tool], limits)
+             write(build / 'environment-results' / (label + '.json'), {
+-                'schema': 'rocq_failed_main_prefix_environment_result_v3', 'label': label,
++                'schema': 'rocq_failed_main_prefix_environment_result_v4', 'label': label,
+                 'application_sha256': sha(app), 'receipt': row['receipt'], 'receipt_sha256': row['receipt_sha256'],
+                 'environment_sha256': prepared['request']['environment_sha256'], 'post_environment_unchanged': True, **common.FLAGS})
+             text = (attempt / 'command.log').read_text()
+             if label == 'coqdep_sort':
+-                common.exact(common.ext.parse_sort(text, prepared['info']['subset_plan']), prepared['info']['subset_plan']['order'], 'new sorted subset')
++                # Validate exact closure and all edges, not a historical tie order.
++                result['coqdep_sort_order'] = common.ext.parse_sort(text, prepared['info']['subset_plan'])
+             elif label == 'coqdep_adjacency':
+                 common.ext.fresh.dependency_adjacency(text, prepared['info']['subset_plan']['modules'], build, Path(prepared['info']['prefix']))
+             else:
+@@ -165,6 +167,7 @@
+         after, completed = common.verify_prepared(build, request_sha, preflight_sha, SELF_SHA)
+         common.exact(after, prepared, 'full before/after prepared generation')
+         summary = common.verify_commands(after, request_sha, preflight_sha, result['commands'], completed)
++        common.exact(result['coqdep_sort_order'], summary['coqdep_sort_order'], 'actual new sort replay')
+         common.merge_audit(completed, retained)
+         final_generation_inventory(completed, build, after)
+         code_guard(); common.check_environment(prepared['environment']); original.recheck()
+@@ -174,7 +177,7 @@
+         common.issuer.supported_prefix_topology(Path(prepared['info']['prefix']), prepared['info']['library_sha256'])
+         result.update(status='new_closed_prefix_recursive_kernel_passed',
+                       boundary=prepared['info']['boundary'], module_count=len(prepared['info']['modules']),
+-                      assumption_categories=summary, recursive_kernel_checked=True,
++                      assumption_categories=summary['assumption_categories'], recursive_kernel_checked=True,
+                       environment_sha256=prepared['request']['environment_sha256'])
+     except BaseException:
+         result['exception'] = traceback.format_exc()

@@ -1,0 +1,103 @@
+--- rocq_failed_main_prefix_common_v3.py
++++ rocq_failed_main_prefix_common_v4.py
+@@ -235,10 +235,10 @@
+ def environment_manifest(prefix, build, info, producer_sha, interpreter, audit):
+     anchor(producer_sha)
+     python_path = ref(interpreter, audit, False)
+-    return {'schema': 'rocq_failed_main_prefix_environment_v3', 'prefix': str(prefix), 'build': str(build),
++    return {'schema': 'rocq_failed_main_prefix_environment_v4', 'prefix': str(prefix), 'build': str(build),
+             'environment': env_values(prefix, build),
+             'tools': {n: executable_record(prefix / 'bin' / n, info['tool_sha256'][n], audit) for n in ('coqdep', 'coqchk')},
+-            'producer': {'path': str(CLOUD / 'rocq_failed_main_prefix_v3.py'), 'sha256': producer_sha},
++            'producer': {'path': str(CLOUD / 'rocq_failed_main_prefix_v4.py'), 'sha256': producer_sha},
+             'producer_interpreter': {'path': str(python_path), 'sha256': interpreter['sha256'], 'isolated': True},
+             'common_sha256': SELF_SHA, 'runner_sha256': ext.FROZEN['linux_job.py'], **FLAGS}
+ 
+@@ -257,7 +257,7 @@
+     deps = {d: {'source_sha256': info['modules'][d]['source_sha256'],
+                 'object_sha256': info['modules'][d]['object_sha256'],
+                 'copy_sha256': sha(build / 'copies' / (d + '.json'))} for d in row['imports']}
+-    return {'schema': 'rocq_failed_main_prefix_copy_v3', 'module': name, 'kind': 'byte_copy_not_compilation',
++    return {'schema': 'rocq_failed_main_prefix_copy_v4', 'module': name, 'kind': 'byte_copy_not_compilation',
+             'origin_spec_sha256': origin_spec_sha, 'historical_kind': row['kind'],
+             'historical_marker': row['marker'], 'historical_lineage': row['lineage'],
+             'source': {'path': str(Path(info['build']) / (name + '.v')), 'sha256': row['source_sha256']},
+@@ -270,10 +270,10 @@
+ 
+ def controls(build, request):
+     return [build / n for n in CONTROL_NAMES] + [Path(request['origin_spec']['path']),
+-            CLOUD / 'rocq_failed_main_prefix_v3.py', Path(__file__), *[CLOUD / n for n in PINNED]]
++            CLOUD / 'rocq_failed_main_prefix_v4.py', Path(__file__), *[CLOUD / n for n in PINNED]]
+ 
+ def preflight_record(build, request_sha, request, info):
+-    return {'schema': 'rocq_failed_main_prefix_preflight_v3', 'status': 'prepared_no_kernel_execution',
++    return {'schema': 'rocq_failed_main_prefix_preflight_v4', 'status': 'prepared_no_kernel_execution',
+             'producer_sha256': request['producer_sha256'], 'common_sha256': SELF_SHA,
+             'request_sha256': request_sha, 'origin_spec_sha256': request['origin_spec']['sha256'],
+             'control_sha256': {n: sha(build / n) for n in CONTROL_NAMES if n != 'preflight.json'},
+@@ -290,10 +290,10 @@
+     request = audit.json(owned(build / 'request.json', audit), request_sha)
+     keys(request, {'schema', 'build', 'origin_spec', 'environment_sha256', 'producer_sha256', 'common_sha256', *FLAGS}, 'new request')
+     flags(request)
+-    if (request['schema'] != 'rocq_failed_main_prefix_request_v3' or request['build'] != str(build) or
++    if (request['schema'] != 'rocq_failed_main_prefix_request_v4' or request['build'] != str(build) or
+             request['producer_sha256'] != producer_sha or request['common_sha256'] != SELF_SHA):
+         fail('new prepared request identity differs')
+-    audit.remember(CLOUD / 'rocq_failed_main_prefix_v3.py', producer_sha, True)
++    audit.remember(CLOUD / 'rocq_failed_main_prefix_v4.py', producer_sha, True)
+     spec = record(request['origin_spec'], audit)
+     exact(audit.json(owned(build / 'origin-spec.json', audit), request['origin_spec']['sha256']), spec, 'copied origin specification')
+     info, origin_audit = verify_failed_origin(spec)
+@@ -424,7 +424,7 @@
+ 
+ def application_record(label, prepared, request_sha, preflight_sha):
+     command, _, _ = command_spec(label, prepared)
+-    return {'schema': 'rocq_failed_main_prefix_environment_application_v3', 'label': label,
++    return {'schema': 'rocq_failed_main_prefix_environment_application_v4', 'label': label,
+             'ordinal': ROLES.index(label), 'request_sha256': request_sha, 'preflight_sha256': preflight_sha,
+             'environment_sha256': prepared['request']['environment_sha256'],
+             'environment': prepared['environment']['environment'], 'command': command,
+@@ -436,6 +436,7 @@
+         fail('exactly two fresh dependency commands then new whole kernel required')
+     build, info = Path(prepared['build']), prepared['info']
+     summary = None
++    sort_order = None
+     for label, row in zip(ROLES, commands):
+         keys(row, {'label', 'receipt', 'receipt_sha256'}, 'new command reference')
+         if row['label'] != label:
+@@ -445,13 +446,15 @@
+         command, inputs, limits = command_spec(label, prepared)
+         tool = 'coqchk' if label == 'recursive_kernel' else 'coqdep'
+         receipt, attempt = check_new_receipt(audit, row, command, build, inputs + [app], [], info['tool_sha256'][tool], limits)
+-        post = {'schema': 'rocq_failed_main_prefix_environment_result_v3', 'label': label,
++        post = {'schema': 'rocq_failed_main_prefix_environment_result_v4', 'label': label,
+                 'application_sha256': sha(app), 'receipt': row['receipt'], 'receipt_sha256': row['receipt_sha256'],
+                 'environment_sha256': prepared['request']['environment_sha256'], 'post_environment_unchanged': True, **FLAGS}
+         exact(audit.json(owned(build / 'environment-results' / (label + '.json'), audit)), post, 'post-command environment linkage')
+         log = (attempt / 'command.log').read_text()
+         if label == 'coqdep_sort':
+-            exact(ext.parse_sort(log, info['subset_plan']), info['subset_plan']['order'], 'new complete sort')
++            # Valid topological orders can differ on independent modules.
++            # Retain the observed order without changing the historical plan.
++            sort_order = ext.parse_sort(log, info['subset_plan'])
+         elif label == 'coqdep_adjacency':
+             ext.fresh.dependency_adjacency(log, info['subset_plan']['modules'], build, Path(info['prefix']))
+         else:
+@@ -459,7 +462,7 @@
+     for directory in ('environment-applications', 'environment-results'):
+         audit.files(build / directory, '*', [build / directory / (n + '.json') for n in ROLES])
+     audit.files(build / 'evidence', '*', [Path(r['receipt']).parent for r in commands], directories=True)
+-    return summary
++    return {'assumption_categories': summary, 'coqdep_sort_order': sort_order}
+ 
+ def checked_plan(plan):
+     main.false_flags(plan)
+@@ -756,7 +759,7 @@
+     if not count or count >= len(order) or set(markers) != set(sorted_order[:count]) or not reused <= set(markers):
+         fail('first failed Main must follow complete contiguous successful prefix including reused copies')
+     subset = old.partial.subset_plan(plan, set(markers))
+-    subset['schema'] = 'rocq_failed_main_prefix_source_plan_v3'
++    subset['schema'] = 'rocq_failed_main_prefix_source_plan_v4'
+     subset['order'] = sorted_order[:count]
+     subset['targets'] = [n for n in subset['order'] if n in subset['targets']]
+     boundary = {'completed': subset['order'], 'failed': sorted_order[count], 'suffix': sorted_order[count:],
