@@ -1,0 +1,72 @@
+--- rocq_failed_main_prefix.py
++++ rocq_failed_main_prefix_v2.py
+@@ -17,20 +17,20 @@
+ import traceback
+ 
+ CLOUD = Path(__file__).resolve().parent
+-COMMON_SHA = 'c511f163d98d4df7a74b776bb74f8270f173cd93af5d29b588c60fdaf755983b'
++COMMON_SHA = 'ae042635698aee9868c7198e6b5c81ce59540519c7d9a7c7ce03192da4236125'
+ def sha(path):
+     with Path(path).open('rb') as stream:
+         return hashlib.file_digest(stream, 'sha256').hexdigest()
+ SELF_SHA = sha(__file__)
+-if sha(CLOUD / 'rocq_failed_main_prefix_common.py') != COMMON_SHA:
++if sha(CLOUD / 'rocq_failed_main_prefix_common_v2.py') != COMMON_SHA:
+     raise RuntimeError('pinned failed-prefix validators changed')
+ if str(CLOUD) not in sys.path:
+     sys.path.insert(0, str(CLOUD))
+-import rocq_failed_main_prefix_common as common
++import rocq_failed_main_prefix_common_v2 as common
+ linux_job = common.old.linux_job
+ 
+ def code_guard():
+-    if sha(__file__) != SELF_SHA or sha(CLOUD / 'rocq_failed_main_prefix_common.py') != COMMON_SHA:
++    if sha(__file__) != SELF_SHA or sha(CLOUD / 'rocq_failed_main_prefix_common_v2.py') != COMMON_SHA:
+         common.fail('failed-prefix producer/common changed')
+     common.code_guard()
+ 
+@@ -55,12 +55,12 @@
+     build.mkdir(parents=False, exist_ok=False)
+     try:
+         for directory in ('copies', 'runtime-home', 'runtime-tmp'):
+-            (build / directory).mkdir()
++            (build / directory).mkdir(mode=0o700 if directory.startswith('runtime-') else 0o755)
+         common.ext.copy_checked(origin_spec_path, build / 'origin-spec.json', origin_spec_sha)
+         interpreter = common.pin(Path(sys.executable).resolve(strict=True))
+         environment = common.environment_manifest(Path(info['prefix']), build, info, SELF_SHA, interpreter, input_audit)
+         write(build / 'runtime-environment.json', environment)
+-        request = {'schema': 'rocq_failed_main_prefix_request_v1', 'build': str(build),
++        request = {'schema': 'rocq_failed_main_prefix_request_v2', 'build': str(build),
+                    'origin_spec': {'path': str(origin_spec_path), 'sha256': origin_spec_sha},
+                    'environment_sha256': sha(build / 'runtime-environment.json'),
+                    'producer_sha256': SELF_SHA, 'common_sha256': COMMON_SHA, **common.FLAGS}
+@@ -84,7 +84,7 @@
+                 'request': {'path': str(build / 'request.json'), 'sha256': request_sha},
+                 'preflight': {'path': str(build / 'preflight.json'), 'sha256': preflight_sha}, **common.FLAGS}
+     except BaseException:
+-        write(build / 'preparation-failure.json', {'schema': 'rocq_failed_main_prefix_preparation_failure_v1',
++        write(build / 'preparation-failure.json', {'schema': 'rocq_failed_main_prefix_preparation_failure_v2',
+               'exception': traceback.format_exc(), 'producer_sha256': SELF_SHA, **common.FLAGS})
+         raise
+ 
+@@ -121,7 +121,7 @@
+     if any((build / name).exists() or (build / name).is_symlink() for name in ('evidence', 'environment-applications', 'environment-results', result_path.name, 'preparation-failure.json')):
+         common.fail('one-shot execution only; previous/partial attempt is not resumable')
+     prepared, original = common.verify_prepared(build, request_sha, preflight_sha, SELF_SHA)
+-    result = {'schema': 'rocq_failed_main_prefix_kernel_result_v1', 'status': 'not_passed',
++    result = {'schema': 'rocq_failed_main_prefix_kernel_result_v2', 'status': 'not_passed',
+               'producer_sha256': SELF_SHA, 'common_sha256': COMMON_SHA,
+               'request_sha256': request_sha, 'preflight_sha256': preflight_sha, 'commands': [], **common.FLAGS}
+     saved_environment = dict(os.environ)
+@@ -149,9 +149,9 @@
+             if receipt.get('status') != 'command_passed_not_proof_accepted':
+                 common.fail('new command did not pass: ' + label)
+             tool = 'coqchk' if label == 'recursive_kernel' else 'coqdep'
+-            common.main.check_receipt(retained, row, command, build, inputs + [app], [], prepared['info']['tool_sha256'][tool], limits)
++            common.check_new_receipt(retained, row, command, build, inputs + [app], [], prepared['info']['tool_sha256'][tool], limits)
+             write(build / 'environment-results' / (label + '.json'), {
+-                'schema': 'rocq_failed_main_prefix_environment_result_v1', 'label': label,
++                'schema': 'rocq_failed_main_prefix_environment_result_v2', 'label': label,
+                 'application_sha256': sha(app), 'receipt': row['receipt'], 'receipt_sha256': row['receipt_sha256'],
+                 'environment_sha256': prepared['request']['environment_sha256'], 'post_environment_unchanged': True, **common.FLAGS})
+             text = (attempt / 'command.log').read_text()

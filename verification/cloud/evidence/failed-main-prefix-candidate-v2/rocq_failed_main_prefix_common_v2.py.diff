@@ -1,0 +1,238 @@
+--- rocq_failed_main_prefix_common.py
++++ rocq_failed_main_prefix_common_v2.py
+@@ -32,7 +32,7 @@
+ anchor, exact, keys = main.anchor, issuer.exact, issuer.keys
+ FLAGS = {'proof_acceptance': False, 'full_port_complete': False, 'usable_as_origin': False}
+ GIB = main.GIB
+-ORIGIN_SCHEMA = 'rocq_failed_main_prefix_origin_v1'
++ORIGIN_SCHEMA = 'rocq_failed_main_prefix_origin_v2'
+ REF_NAMES = {'result', 'identity', 'request', 'launch', 'outer', 'archive_manifest',
+              'inventory_before', 'inventory_after', 'archive'}
+ 
+@@ -46,10 +46,40 @@
+     issuer.code_guard()
+ 
+ class Audit(main.Audit):
++    def __init__(self):
++        super().__init__()
++        self.private_directories = {}
++
+     def remember(self, path, expected=None, metadata=False):
+         if not stat.S_ISREG(Path(path).stat().st_mode):
+             fail('refuse nonregular evidence before byte read: ' + str(path))
+         return super().remember(path, expected, metadata)
++
++    def private_directory(self, path, build):
++        value = private_directory_record(path, build)
++        self.bind(path)
++        old = self.private_directories.get(str(path))
++        if old is not None:
++            exact(value, old, 'private directory identity')
++        self.private_directories[str(path)] = value
++
++    def check_bindings(self):
++        super().check_bindings()
++        for path, expected in self.private_directories.items():
++            exact(private_directory_record(Path(path), Path(path).parent), expected, 'retained private directory identity')
++
++def private_directory_record(path, build):
++    path, build = Path(path).absolute(), Path(build).absolute()
++    if path.parent != build or path.name not in ('runtime-home', 'runtime-tmp'):
++        fail('only literal build-local private runtime directories supported')
++    row = path.lstat()
++    if (not stat.S_ISDIR(row.st_mode) or path.resolve(strict=True) != path or
++            row.st_uid != os.getuid() or stat.S_IMODE(row.st_mode) != 0o700 or any(path.iterdir())):
++        fail('private runtime directory must be real canonical build-local owned0700 and empty')
++    # Temp creation/removal legitimately changes timestamps; leaf identity,
++    # permissions, owner and exact empty topology remain anchored instead.
++    return {'path': str(path), 'device': row.st_dev, 'inode': row.st_ino,
++            'mode': row.st_mode, 'uid': row.st_uid, 'gid': row.st_gid, 'nlink': row.st_nlink}
+ 
+ def flags(row):
+     main.false_flags(row)
+@@ -135,6 +165,10 @@
+     duration = receipt.get('elapsed_seconds')
+     if type(duration) not in (int, float) or not math.isfinite(duration) or duration < elapsed:
+         fail('terminal duration predates a sample')
++    # This is a conservative NEW-certificate condition. The frozen runner's
++    # terminal duration also includes post-loop verification and cleanup.
++    if duration > limits['timeout_seconds']:
++        fail('new certificate terminal elapsed cap exceeded')
+     final = audit.json(attempt / 'final-memory.json')
+     memory_headroom(final)
+     if [g['path'] for g in final['cgroups']] != [g['path'] for g in admission['cgroups']]:
+@@ -152,6 +186,9 @@
+     destination.file_sets.extend(source.file_sets)
+     destination.trees.extend(source.trees)
+     destination.topologies.extend(source.topologies)
++    for path, expected in getattr(source, 'private_directories', {}).items():
++        destination.private_directory(Path(path), Path(path).parent)
++        exact(destination.private_directories[path], expected, 'merged private directory identity')
+ 
+ def exact_snapshot_tree(audit, root, files):
+     root = Path(root)
+@@ -198,10 +235,10 @@
+ def environment_manifest(prefix, build, info, producer_sha, interpreter, audit):
+     anchor(producer_sha)
+     python_path = ref(interpreter, audit, False)
+-    return {'schema': 'rocq_failed_main_prefix_environment_v1', 'prefix': str(prefix), 'build': str(build),
++    return {'schema': 'rocq_failed_main_prefix_environment_v2', 'prefix': str(prefix), 'build': str(build),
+             'environment': env_values(prefix, build),
+             'tools': {n: executable_record(prefix / 'bin' / n, info['tool_sha256'][n], audit) for n in ('coqdep', 'coqchk')},
+-            'producer': {'path': str(CLOUD / 'rocq_failed_main_prefix.py'), 'sha256': producer_sha},
++            'producer': {'path': str(CLOUD / 'rocq_failed_main_prefix_v2.py'), 'sha256': producer_sha},
+             'producer_interpreter': {'path': str(python_path), 'sha256': interpreter['sha256'], 'isolated': True},
+             'common_sha256': SELF_SHA, 'runner_sha256': ext.FROZEN['linux_job.py'], **FLAGS}
+ 
+@@ -220,7 +257,7 @@
+     deps = {d: {'source_sha256': info['modules'][d]['source_sha256'],
+                 'object_sha256': info['modules'][d]['object_sha256'],
+                 'copy_sha256': sha(build / 'copies' / (d + '.json'))} for d in row['imports']}
+-    return {'schema': 'rocq_failed_main_prefix_copy_v1', 'module': name, 'kind': 'byte_copy_not_compilation',
++    return {'schema': 'rocq_failed_main_prefix_copy_v2', 'module': name, 'kind': 'byte_copy_not_compilation',
+             'origin_spec_sha256': origin_spec_sha, 'historical_kind': row['kind'],
+             'historical_marker': row['marker'], 'historical_lineage': row['lineage'],
+             'source': {'path': str(Path(info['build']) / (name + '.v')), 'sha256': row['source_sha256']},
+@@ -233,13 +270,14 @@
+ 
+ def controls(build, request):
+     return [build / n for n in CONTROL_NAMES] + [Path(request['origin_spec']['path']),
+-            CLOUD / 'rocq_failed_main_prefix.py', Path(__file__), *[CLOUD / n for n in PINNED]]
++            CLOUD / 'rocq_failed_main_prefix_v2.py', Path(__file__), *[CLOUD / n for n in PINNED]]
+ 
+ def preflight_record(build, request_sha, request, info):
+-    return {'schema': 'rocq_failed_main_prefix_preflight_v1', 'status': 'prepared_no_kernel_execution',
++    return {'schema': 'rocq_failed_main_prefix_preflight_v2', 'status': 'prepared_no_kernel_execution',
+             'producer_sha256': request['producer_sha256'], 'common_sha256': SELF_SHA,
+             'request_sha256': request_sha, 'origin_spec_sha256': request['origin_spec']['sha256'],
+             'control_sha256': {n: sha(build / n) for n in CONTROL_NAMES if n != 'preflight.json'},
++            'private_directories': {n: private_directory_record(build / n, build) for n in ('runtime-home', 'runtime-tmp')},
+             'boundary': info['boundary'], 'module_count': len(info['modules']),
+             'original_module_count': len(info['plan']['order']), 'environment_sha256': request['environment_sha256'], **FLAGS}
+ 
+@@ -252,10 +290,10 @@
+     request = audit.json(owned(build / 'request.json', audit), request_sha)
+     keys(request, {'schema', 'build', 'origin_spec', 'environment_sha256', 'producer_sha256', 'common_sha256', *FLAGS}, 'new request')
+     flags(request)
+-    if (request['schema'] != 'rocq_failed_main_prefix_request_v1' or request['build'] != str(build) or
++    if (request['schema'] != 'rocq_failed_main_prefix_request_v2' or request['build'] != str(build) or
+             request['producer_sha256'] != producer_sha or request['common_sha256'] != SELF_SHA):
+         fail('new prepared request identity differs')
+-    audit.remember(CLOUD / 'rocq_failed_main_prefix.py', producer_sha, True)
++    audit.remember(CLOUD / 'rocq_failed_main_prefix_v2.py', producer_sha, True)
+     spec = record(request['origin_spec'], audit)
+     exact(audit.json(owned(build / 'origin-spec.json', audit), request['origin_spec']['sha256']), spec, 'copied origin specification')
+     info, origin_audit = verify_failed_origin(spec)
+@@ -291,6 +329,7 @@
+         {'path': interpreter.get('path'), 'sha256': interpreter.get('sha256')}, audit)
+     exact(environment, expected_env, 'exact runtime environment manifest')
+     for name in ('runtime-home', 'runtime-tmp'):
++        audit.private_directory(build / name, build)
+         audit.files(build / name, '*', [])
+     preflight = audit.json(owned(build / 'preflight.json', audit), preflight_sha)
+     exact(preflight, preflight_record(build, request_sha, request, info), 'complete prepared preflight')
+@@ -320,9 +359,72 @@
+ 
+ ROLES = ('coqdep_sort', 'coqdep_adjacency', 'recursive_kernel')
+ 
++NEW_REQUEST_KEYS = {'schema', 'started_utc', 'command', 'cwd', 'runner_sha256',
++                    'full_port_complete', 'proof_acceptance', 'scope', 'policy',
++                    'status', 'exit_code', 'failure', 'executable', 'inputs', 'expected_outputs'}
++NEW_RECEIPT_KEYS = NEW_REQUEST_KEYS | {'minimum_headroom_bytes', 'sampled_peak_group_rss_bytes',
++                    'leader', 'outputs', 'finished_utc', 'elapsed_seconds', 'children_peak_rss_kib',
++                    'children_peak_scope', 'evidence_files'}
++NEW_RAW_FILES = {'request.json', 'admission.json', 'command.log', 'samples.jsonl', 'final-memory.json'}
++
++def check_new_receipt(audit, row, command, build, inputs, outputs, tool_hash, limits):
++    """Strict reconstruction for NEW runner records; old validators stay frozen."""
++    receipt, attempt = main.check_receipt(audit, row, command, build, inputs, outputs, tool_hash, limits)
++    request = audit.json(attempt / 'request.json')
++    keys(request, NEW_REQUEST_KEYS, 'new runner request')
++    keys(receipt, NEW_RECEIPT_KEYS, 'new runner receipt')
++    for record in (request, receipt):
++        exact(record['schema'], 1, 'new runner primitive schema')
++        exact(record['scope'], 'command execution evidence only', 'new runner scope')
++        issuer.utc(record['started_utc'])
++    # Historical helpers use Python equality (1 == 1.0). NEW requests and
++    # policies must match the reconstructed primitive representation exactly.
++    for field in NEW_REQUEST_KEYS - {'status', 'exit_code', 'failure'}:
++        exact(request[field], receipt[field], 'new exact shared request/receipt field ' + field)
++    exact(receipt['policy'], limits, 'new exact independently reconstructed policy')
++    exact(request['status'], 'not_started', 'new request startup status')
++    if request['exit_code'] is not None or request['failure'] is not None or receipt['failure'] is not None:
++        fail('new runner initial exit/failure and passed terminal failure must be null')
++    exact(request['started_utc'], receipt['started_utc'], 'new runner shared start timestamp')
++    if issuer.utc(receipt['finished_utc']) < issuer.utc(receipt['started_utc']):
++        fail('new runner finish precedes its recorded start')
++    if set(receipt['evidence_files']) != NEW_RAW_FILES:
++        fail('exact five new runner raw files required')
++    uint(receipt['children_peak_rss_kib'], 'new cumulative child rusage')
++    exact(receipt['children_peak_scope'], 'Linux cumulative child rusage for this runner process', 'new rusage scope')
++    def process_shape(record):
++        keys(record, {'pid', 'state', 'ppid', 'pgrp', 'start_ticks', 'rss_bytes'}, 'new recorded process')
++        for name in ('pid', 'ppid', 'pgrp', 'start_ticks', 'rss_bytes'):
++            uint(record[name], 'new process ' + name)
++        if type(record['state']) is not str or len(record['state']) != 1:
++            fail('new recorded process state must be one character')
++    def memory_shape(record):
++        keys(record, {'utc', 'host_total_bytes', 'host_available_bytes', 'cgroups', 'effective_headroom_bytes', 'scope'}, 'new memory sample')
++        issuer.utc(record['utc'])
++        exact(record['scope'], 'visible cgroup v2 ancestors; host ancestors outside namespace are unobservable', 'new memory observation scope')
++        if type(record['cgroups']) is not list:
++            fail('new cgroup ancestry must be a list')
++        for group in record['cgroups']:
++            keys(group, {'path', 'usage_bytes', 'limits_bytes', 'events'}, 'new cgroup sample')
++            if type(group['events']) is not dict:
++                fail('new cgroup events must be a mapping')
++    process_shape(receipt['leader'])
++    for name in ('admission.json', 'final-memory.json'):
++        memory_shape(audit.json(attempt / name))
++    for line in (attempt / 'samples.jsonl').read_text().splitlines():
++        sample = main.strict_json(line)
++        keys(sample, {'memory', 'members', 'elapsed_seconds'}, 'new process-group sample')
++        memory_shape(sample['memory'])
++        if type(sample['members']) is not list:
++            fail('new recorded process members must be a list')
++        for member in sample['members']:
++            process_shape(member)
++    verify_new_resources(audit, receipt, attempt, limits)
++    return receipt, attempt
++
+ def application_record(label, prepared, request_sha, preflight_sha):
+     command, _, _ = command_spec(label, prepared)
+-    return {'schema': 'rocq_failed_main_prefix_environment_application_v1', 'label': label,
++    return {'schema': 'rocq_failed_main_prefix_environment_application_v2', 'label': label,
+             'ordinal': ROLES.index(label), 'request_sha256': request_sha, 'preflight_sha256': preflight_sha,
+             'environment_sha256': prepared['request']['environment_sha256'],
+             'environment': prepared['environment']['environment'], 'command': command,
+@@ -342,9 +444,8 @@
+         exact(audit.json(owned(app, audit)), application_record(label, prepared, request_sha, preflight_sha), 'applied environment record')
+         command, inputs, limits = command_spec(label, prepared)
+         tool = 'coqchk' if label == 'recursive_kernel' else 'coqdep'
+-        receipt, attempt = main.check_receipt(audit, row, command, build, inputs + [app], [], info['tool_sha256'][tool], limits)
+-        verify_new_resources(audit, receipt, attempt, limits)
+-        post = {'schema': 'rocq_failed_main_prefix_environment_result_v1', 'label': label,
++        receipt, attempt = check_new_receipt(audit, row, command, build, inputs + [app], [], info['tool_sha256'][tool], limits)
++        post = {'schema': 'rocq_failed_main_prefix_environment_result_v2', 'label': label,
+                 'application_sha256': sha(app), 'receipt': row['receipt'], 'receipt_sha256': row['receipt_sha256'],
+                 'environment_sha256': prepared['request']['environment_sha256'], 'post_environment_unchanged': True, **FLAGS}
+         exact(audit.json(owned(build / 'environment-results' / (label + '.json'), audit)), post, 'post-command environment linkage')
+@@ -529,6 +630,9 @@
+     launch = record(b['launch'], audit)
+     main.false_flags(launch)
+     parsed = issuer.owned_argv(launch.get('command_argv'), audit)
++    # Preserve the literal launch-option spellings before canonical comparison;
++    # the actual request alone cannot retain an independently supplied alias.
++    main.validate_request(parsed, build, prefix, audit)
+     exact(main.reviewed.canonical_request(parsed), main.reviewed.canonical_request(request), 'literal Main launch/request')
+     for field in ('driver_sha256', 'plan_sha256', 'source_pins_sha256'):
+         exact(launch.get(field), identity[field], 'launch ' + field)
+@@ -623,7 +727,7 @@
+     if not count or count >= len(order) or set(markers) != set(sorted_order[:count]) or not reused <= set(markers):
+         fail('first failed Main must follow complete contiguous successful prefix including reused copies')
+     subset = old.partial.subset_plan(plan, set(markers))
+-    subset['schema'] = 'rocq_failed_main_prefix_source_plan_v1'
++    subset['schema'] = 'rocq_failed_main_prefix_source_plan_v2'
+     subset['order'] = sorted_order[:count]
+     subset['targets'] = [n for n in subset['order'] if n in subset['targets']]
+     boundary = {'completed': subset['order'], 'failed': sorted_order[count], 'suffix': sorted_order[count:],

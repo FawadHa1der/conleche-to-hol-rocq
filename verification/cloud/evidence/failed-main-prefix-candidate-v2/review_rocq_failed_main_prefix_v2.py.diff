@@ -1,0 +1,60 @@
+--- review_rocq_failed_main_prefix.py
++++ review_rocq_failed_main_prefix_v2.py
+@@ -13,21 +13,21 @@
+ from pathlib import Path
+ 
+ CLOUD = Path(__file__).resolve().parent
+-COMMON_SHA = 'c511f163d98d4df7a74b776bb74f8270f173cd93af5d29b588c60fdaf755983b'
+-PRODUCER_SHA = '1f883642c2c8c4c12b06296066cda634a1251ae6797b28ae48d04c000b690289'
++COMMON_SHA = 'ae042635698aee9868c7198e6b5c81ce59540519c7d9a7c7ce03192da4236125'
++PRODUCER_SHA = '33a25d05f7aad2d49dede3a1c4a4bd0e90beb88289be3d6a1a312d8a802f06be'
+ def sha(path):
+     with Path(path).open('rb') as stream:
+         return hashlib.file_digest(stream, 'sha256').hexdigest()
+ SELF_SHA = sha(__file__)
+-for name, digest in (('rocq_failed_main_prefix_common.py', COMMON_SHA), ('rocq_failed_main_prefix.py', PRODUCER_SHA)):
++for name, digest in (('rocq_failed_main_prefix_common_v2.py', COMMON_SHA), ('rocq_failed_main_prefix_v2.py', PRODUCER_SHA)):
+     if sha(CLOUD / name) != digest:
+         raise RuntimeError('pinned failed-prefix completed-review source changed: ' + name)
+ if str(CLOUD) not in sys.path:
+     sys.path.insert(0, str(CLOUD))
+-import rocq_failed_main_prefix_common as common
++import rocq_failed_main_prefix_common_v2 as common
+ 
+ def code_guard():
+-    for name, digest in ((Path(__file__).name, SELF_SHA), ('rocq_failed_main_prefix_common.py', COMMON_SHA), ('rocq_failed_main_prefix.py', PRODUCER_SHA)):
++    for name, digest in ((Path(__file__).name, SELF_SHA), ('rocq_failed_main_prefix_common_v2.py', COMMON_SHA), ('rocq_failed_main_prefix_v2.py', PRODUCER_SHA)):
+         if sha(CLOUD / name) != digest:
+             common.fail('completed failed-prefix review source changed: ' + name)
+     common.code_guard()
+@@ -60,7 +60,7 @@
+     before, first = common.verify_prepared(build, request_sha, preflight_sha, PRODUCER_SHA)
+     common.merge_audit(audit, first)
+     summary = common.verify_commands(before, request_sha, preflight_sha, result.get('commands'), audit)
+-    expected = {'schema': 'rocq_failed_main_prefix_kernel_result_v1', 'status': 'new_closed_prefix_recursive_kernel_passed',
++    expected = {'schema': 'rocq_failed_main_prefix_kernel_result_v2', 'status': 'new_closed_prefix_recursive_kernel_passed',
+                 'producer_sha256': PRODUCER_SHA, 'common_sha256': COMMON_SHA,
+                 'request_sha256': request_sha, 'preflight_sha256': preflight_sha,
+                 'commands': result['commands'], 'boundary': before['info']['boundary'],
+@@ -77,11 +77,11 @@
+     receipt = audit.json(kernel['receipt'], kernel['receipt_sha256'])
+     info = before['info']
+     code_guard()
+-    for name, digest in ((Path(__file__).name, SELF_SHA), ('rocq_failed_main_prefix_common.py', COMMON_SHA), ('rocq_failed_main_prefix.py', PRODUCER_SHA)):
++    for name, digest in ((Path(__file__).name, SELF_SHA), ('rocq_failed_main_prefix_common_v2.py', COMMON_SHA), ('rocq_failed_main_prefix_v2.py', PRODUCER_SHA)):
+         audit.remember(CLOUD / name, digest, True)
+     audit.recheck()
+     common.issuer.supported_prefix_topology(Path(info['prefix']), info['library_sha256'])
+-    return {'schema': 'rocq_failed_main_prefix_completed_review_v1', 'status': 'execution_evidence_verified',
++    return {'schema': 'rocq_failed_main_prefix_completed_review_v2', 'status': 'execution_evidence_verified',
+             'verifier_sha256': SELF_SHA, 'producer_sha256': PRODUCER_SHA, 'common_sha256': COMMON_SHA,
+             'build': str(build), 'prefix': info['prefix'],
+             'anchors': {'result_sha256': result_sha, 'request_sha256': request_sha, 'preflight_sha256': preflight_sha,
+@@ -96,6 +96,7 @@
+             'runtime_environment_sha256': before['request']['environment_sha256'],
+             'runtime_evidence_limit': 'Pinned dedicated producer source-enforcement plus input/application/receipt links; legacy runner has no OS environment attestation field.',
+             'metadata_sha256': dict(audit.metadata), 'artifact_sha256': dict(audit.artifacts), 'path_bindings': dict(audit.bindings),
++            'private_runtime_directory_bindings': dict(audit.private_directories),
+             'all_original_generations_required': True, 'finite_observation_not_atomic_snapshot': True,
+             'scope': 'NEW recursive kernel certification of copied closed prefix only; original Main remains failed, unfinished suffix excluded, source correspondence and any future reuse authorization separate.', **common.FLAGS}
+ 
