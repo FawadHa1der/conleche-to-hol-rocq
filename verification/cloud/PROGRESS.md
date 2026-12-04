@@ -442,10 +442,12 @@ escape after its early inventory checks. Those failures remain preserved.
 Separate issuer v5 retains all early guards and ends each public path with a
 type and exact anchored file-membership scan after provenance callbacks.
 Its 49 author and 18 independent synthetic tests passed, including all six old
-attacks; root source review cleared a separate consumer v3 implementation.
-The consumer must retain dependency/compiler/kernel raw evidence in one final
-audit and bind this exact issuer. A completed-result auditor remains a separate
-requirement. No actual certificate, consumer authorization or reuse exists.
+attacks. The separate consumer v3 now passed root and independent source review,
+with 60 author and 12 independent synthetic tests. Its final observer retains
+dependency/compiler/kernel raw evidence together and checks anchored prefix
+membership after callbacks. Implementation of its separate completed-result
+auditor is authorized; that auditor still needs source review. No actual
+certificate, consumer authorization or reuse exists.
 These finite filesystem observations do not claim an atomic snapshot.
 
 The native follow-on fixture catalogue and pure outcome contracts are reviewed.

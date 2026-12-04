@@ -1,0 +1,109 @@
+--- rejected03b/rocq_extend_main_certified_v2.py
++++ separate-v3/rocq_extend_main_certified_v3.py
+@@ -15,7 +15,7 @@
+ 
+ CLOUD = Path(__file__).resolve().parent
+ PINNED = {
+-    'rocq_main_origin_certificate_v3.py': '355f70ba548bf4b2caa4a6403654af736742a2f3aef21526c4412d36bb307bb0',
++    'rocq_main_origin_certificate_v5.py': 'f8ecf4fd3143d4e01d5b7872d38a07e70929aadcff08cc906e8fe2f778ae7304',
+     'review_rocq_main_extension.py': '573652ed38905ccb81738244aac410e0e2ecffe7197f6281414ffb1d31becd44',
+     'rocq_extend_main_partial.py': '1b44c32cb467adc288cc06d108c9eb6cc33251a1c5f862f091884d71f2a88ad2',
+     'review_rocq_extension_v3.py': '35c6196546c0394ee37eb7136a9f73b9d28b31b411d77eb90c2d5aa242778281',
+@@ -35,7 +35,7 @@
+ for name, digest in PINNED.items():
+     if sha(CLOUD / name) != digest:
+         raise RuntimeError('frozen certified consumer helper changed: ' + name)
+-import rocq_main_origin_certificate_v3 as issuer
++import rocq_main_origin_certificate_v5 as issuer
+ 
+ review = issuer.main_audit
+ ext, profile = review.full, review.partial
+@@ -43,7 +43,7 @@
+ FLAGS = {'proof_acceptance': False, 'full_port_complete': False}
+ PROFILE = dict(profile.PROFILE)
+ CONSUMER = {'path': str(Path(__file__).resolve()), 'sha256': SELF_SHA}
+-RESULT_NAME = 'certified-main-extension-v2-result.json'
++RESULT_NAME = 'certified-main-extension-v3-result.json'
+ 
+ def code_guard():
+     if sha(__file__) != SELF_SHA:
+@@ -54,18 +54,19 @@
+     issuer.code_guard()
+ 
+ def resource_contract():
+-    return {'schema': 'rocq_certified_main_extension_linux_profile_v2',
++    return {'schema': 'rocq_certified_main_extension_linux_profile_v3',
+             'fixed_main_profile': profile.resource_contract()}
+ 
+ def verify_origin(certificate, certificate_sha, prefix):
+     code_guard()
+     verified = issuer.verify_certificate(certificate, certificate_sha)
+     issuer.exact(verified['usable_only_by'], CONSUMER, 'concrete reviewed consumer')
+-    if verified['schema'] != 'verified_main_origin_certificate_v3' or verified['issuer_sha256'] != PINNED['rocq_main_origin_certificate_v3.py']:
++    if verified['schema'] != 'verified_main_origin_certificate_v5' or verified['issuer_sha256'] != PINNED['rocq_main_origin_certificate_v5.py']:
+         raise RuntimeError('only the frozen one-generation certificate is supported')
+     if verified['payload']['prefix'] != str(prefix) or verified['payload']['runtime'] != ext.runtime_paths(prefix):
+         raise RuntimeError('selected origin/runtime prefix differs')
+     code_guard()
++    issuer.supported_prefix_topology(prefix, verified['payload']['library_sha256'])
+     return verified
+ 
+ def origin_watch(origin):
+@@ -213,9 +214,10 @@
+         raise RuntimeError('no certified unchanged closure is reusable; use a fresh build')
+     inputs_watch.recheck()
+     build = check_destination(args.build, origin, [plan_path, pins_path, *sources.values()])
++    issuer.supported_prefix_topology(prefix, origin['payload']['library_sha256'])
+     build.mkdir(parents=True, exist_ok=False)
+-    result = {'schema': 'rocq_certified_main_extension_result_v2', 'status': 'not_passed',
+-        'driver_sha256': SELF_SHA, 'issuer_sha256': PINNED['rocq_main_origin_certificate_v3.py'],
++    result = {'schema': 'rocq_certified_main_extension_result_v3', 'status': 'not_passed',
++        'driver_sha256': SELF_SHA, 'issuer_sha256': PINNED['rocq_main_origin_certificate_v5.py'],
+         'origin_certificate_sha256': args.certificate_sha256, 'commands': [],
+         'resource_contract': resource_contract(), 'usable_as_origin': False, **FLAGS}
+     try:
+@@ -249,10 +251,10 @@
+             owned[row['snapshot']] = issuer.exclusive_file_identity(row['snapshot'])
+         check_snapshot_tree(build, snapshots)
+         directory_watch.topology(build / 'origin-evidence')
+-        index = {'schema': 'rocq_certified_main_origin_index_v2', 'verified_certificate': origin,
++        index = {'schema': 'rocq_certified_main_origin_index_v3', 'verified_certificate': origin,
+                  'metadata_snapshots': snapshots, 'all_original_generations_required': True, **FLAGS}
+         issuer.durable_json(build / 'origin-index.json', index)
+-        identity = {'schema': 'rocq_certified_main_extension_identity_v2', 'driver_sha256': SELF_SHA,
++        identity = {'schema': 'rocq_certified_main_extension_identity_v3', 'driver_sha256': SELF_SHA,
+             'pinned_helpers': PINNED, 'resource_contract': resource_contract(),
+             'request_sha256': sha(build / 'request.json'), 'plan_sha256': args.plan_sha256,
+             'source_pins_sha256': args.source_pins_sha256, 'origin_certificate_sha256': args.certificate_sha256,
+@@ -286,9 +288,11 @@
+                     raise RuntimeError('origin evidence snapshot changed')
+             for path, identity_row in owned.items():
+                 issuer.exact(issuer.exclusive_file_identity(path), identity_row, 'owned source/object/control identity')
++            issuer.supported_prefix_topology(prefix, origin['payload']['library_sha256'])
+             if ext.fresh.libraries(prefix) != origin['payload']['library_sha256']:
+                 raise RuntimeError('complete selected toolchain inventory changed')
+             directory_watch.check_bindings()
++            issuer.supported_prefix_topology(prefix, origin['payload']['library_sha256'])
+ 
+         def execute(label, command, inputs, outputs, policy):
+             immutable_guard()
+@@ -378,14 +382,16 @@
+         attempt, ref = execute('recursive_kernel', command, kernel_inputs, [], kernel_policy)
+         summary = ext.fresh.kernel_summary((attempt / 'command.log').read_text())
+         completed_closure = closure_guard()
+-        audit = review.Audit()
+-        review.check_receipt(audit, ref, command, build, kernel_inputs + controls, [],
++        # The kernel's receipt, raw files, path bindings and attempt file set
++        # belong to the SAME retained observer as every earlier command.
++        review.check_receipt(completed_closure, ref, command, build, kernel_inputs + controls, [],
+                              origin['payload']['tool_sha256']['coqchk'], kernel_policy)
+-        audit.recheck()
++        completed_closure.recheck()
+         immutable_guard()
+         # Keep the completed post-kernel raw-evidence and inventory observer
+         # through publication. The earlier pre-kernel attempt set must grow.
+         completed_closure.recheck()
++        issuer.supported_prefix_topology(prefix, origin['payload']['library_sha256'])
+         result.update(status='certified_main_extension_recursive_kernel_check_passed', targets=targets,
+             source_modules=len(order), reused_modules=len(reused), compiled_modules=len(order) - len(reused),
+             recursive_kernel_checked=True, assumption_categories=summary, kernel_receipt=ref,
