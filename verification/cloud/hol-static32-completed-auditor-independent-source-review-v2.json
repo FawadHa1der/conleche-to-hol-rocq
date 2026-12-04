@@ -1,0 +1,44 @@
+{
+  "actual_native_evidence_or_proof_process_or_lock": false,
+  "actual_static32_clearance": false,
+  "author_manifest_sha256": "2bbf5a7d4e0ec981e24c4de73f802826b0aef3af4d61b164df2450ae9f27b588",
+  "candidate_and_all_frozen_helpers_unchanged": true,
+  "candidate_sha256": "fc01b1c8a5f0d5176deaf7d0e93bbd9ff1a47129d73a09faa2f949b04812f135",
+  "full_port_complete": false,
+  "limitations": [
+    "Finite file observations remain non-atomic; no requirement to detect write-and-restore outside observations.",
+    "This review does not infer any mutation exists in the real prefix, and made no actual prefix or native evidence read."
+  ],
+  "original_blocker_closed": [
+    "Late persistent source/object/executable mutations now fail TerminalSnapshot.finish despite unchanged shared cache.",
+    "All original boundary/recipe/resource parsing functions are AST-identical to010a.",
+    "New controls/results/ledgers/receipts/raw resources, imported local helpers and external provenance files are watched and freshly hashed.",
+    "Supplied roots and lexical ancestors are bound before canonicalization; final alias checks detect persistent retargets.",
+    "CLI result/helper/ledger hashes derive from returned snapshot bindings with no fresh post-terminal hash/read."
+  ],
+  "prior_rejection_sha256": "e58dd14c4641d4581fc69fe2d61436fc57ce38e15f2cb62879df4789f5a26bb0",
+  "proof_acceptance": false,
+  "recorded_utc": "2026-12-04T02:49:05.297785+00:00",
+  "remaining_blocker": {
+    "component_counterexample": "With watch_tree alone, both persistent descendant-byte modification and an added descendant under a stable directory alias escape final checking.",
+    "finding": "Path.rglob does not traverse directory symlink descendants. The snapshot records only the stable directory alias; additions beneath its target are absent from both initial and final inventory.",
+    "full_collector_counterexample": "snapshot_evidence over a fake prefix/lib/pkg -> external directory includes and hashes the explicitly declared original.cma. Adding unlisted new.cmi under the same alias is accepted by finish. A later change to original.cma is correctly rejected, so the remaining defect is specifically complete inventory coverage, not failure of declared-input hashing.",
+    "location": "TerminalSnapshot.inventory root.rglob recursion and watch_tree",
+    "required_correction": "Preservefc01 and use a separately versioned guard that either rejects directory symlinks fail-closed or recursively inventories them with explicit cycle handling, lexical descendant binding, and final content/member-set checks."
+  },
+  "reviewer": "/root/runner_review",
+  "schema": "hol_static32_completed_auditor_independent_source_review_v2",
+  "scope_review": "Exact32 selected mathematical units/137 exports following accepted prefix210, prospective242 only; historical argv/registry446/stage2/full-port identity remain unclaimed. Mathematical/HOL resource checks inherited unchanged from010a review. No completed actual static32 result was read.",
+  "status": "blocked_incomplete_directory_symlink_inventory",
+  "test_source_sha256": "56288bfc0a0f421a8dcebdb99e926da52645796afd1d0d9317b9224113295d12",
+  "tests": {
+    "diagnostic_sha256": "a4560f42e02573c8f29e9c812f59b30c2febcb481766933ed59a34c0093a65fe",
+    "errors": 0,
+    "failures": 0,
+    "independent": 4,
+    "script_sha256": "cab3abd81c215608203bcee7639cbbfef979375e805084fd15f56d0aad71f315",
+    "supplied": 59,
+    "test_log_sha256": "29d25f17b3485ba34afba6751a4e49ee8065356c73e1a6f0a11dc86dfe9af8f4",
+    "total": 63
+  }
+}
