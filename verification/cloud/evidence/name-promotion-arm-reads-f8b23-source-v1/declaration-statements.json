@@ -1,0 +1,109 @@
+{
+  "AguaLArenaNamePromotionActualReads": {
+    "declarations": {
+      "pn_arm_ready_fields": {
+        "sha256": "80f6cfcfde0aab0ae689399b22f9282bb8b7a4c09d8e3b378fbd8433ee191783",
+        "text": "Lemma pn_arm_ready_fields s tag tier index :\n let ready:=setLoc(setLoc(setLoc s 2 tag)3 tier)4 index in\n heap ready=heap s /\\ locals ready 0=locals s 0 /\\ locals ready 1=locals s 1 /\\\n locals ready 3=tier /\\ locals ready 4=index."
+      },
+      "pn_find_assignment_model": {
+        "sha256": "f8290a40125e41f5da48b7c3b7134c28631dd9bdd2bf705ebd58bf525eef2dba",
+        "text": "Theorem pn_find_assignment_model p fuel state (key:handle NameKind) probeValues probeMiddle destinations :\n lookup p \"pn_find\"=Some AguaCheckerSourceFn1310 ->\n invoke p(exec p fuel)\"pn_find\"[encode key;W 0]state=Ok(probeValues,probeMiddle) ->\n probeMiddle=state /\\\n heap(setLocs probeMiddle destinations probeValues)=heap state /\\\n memoFindModel namePromotionMemoSchema(heap(setLocs probeMiddle destinations probeValues))\n  (encode key)(W 0)=probeValues /\\ probeValues<>[]."
+      },
+      "pn_heap_set_locs": {
+        "sha256": "6d5cb8216ee99224478f6a17b865b5012300456254091c57ae0be4734815e99b",
+        "text": "Lemma pn_heap_set_locs s destinations values : heap(setLocs s destinations values)=heap s."
+      },
+      "pn_memo_value_expr_read": {
+        "sha256": "c9fbdde2edb6440854f78f63e5f2885680c998597b3d6dce4a44167525868606",
+        "text": "Theorem pn_memo_value_expr_read s value : evalE pnMemoValueExpr s=Ok value ->\n value=memoValue namePromotionMemoSchema(heap s)(locals s 3)."
+      },
+      "pn_put_after_assigned_probe": {
+        "sha256": "13cf3006bde49daa6394f934425641ddb3d6d6ad18ad7d0b0de1ff6441ebdfaf",
+        "text": "Theorem pn_put_after_assigned_probe p findFuel putFuel state (key result:handle NameKind) probeValues probeMiddle\n values final memo :\n lookup p \"pn_find\"=Some AguaCheckerSourceFn1310 -> lookup p \"pn_put\"=Some AguaCheckerSourceFn1311 ->\n NamePromotionMemoPhysical(heap state)memo ->\n invoke p(exec p findFuel)\"pn_find\"[encode key;W 0]state=Ok(probeValues,probeMiddle) ->\n invoke p(exec p putFuel)\"pn_put\"\n  [encode key;W 0;encode result;hd(W 0)probeValues;hd(W 0)(tl probeValues)]\n  (setLocs probeMiddle[2;3;4]probeValues)=Ok(values,final) ->\n exists found slot steps,\n probeValues=[found;slot;steps] /\\ (found=W 0 \\/ found=W 1) /\\ probeMiddle=state /\\\n memoFindModel namePromotionMemoSchema(heap(setLocs probeMiddle[2;3;4]probeValues))\n  (encode key)(W 0)=[found;slot;steps] /\\\n values=[W 0] /\\ locals final=locals(setLocs probeMiddle[2;3;4]probeValues) /\\\n NamePromotionMemoPhysical(heap final)(namePromotionMemoBind memo key result) /\\\n NameMemoPutEffect(heap state)key result found slot(heap final) /\\\n NameMemoWriteFrame(heap state)(heap final)."
+      },
+      "pn_tier_test_persistent": {
+        "sha256": "472f1982031f79afa6845db0c74c4d13b2693aa9480a55ef043dcf3f1114a619",
+        "text": "Theorem pn_tier_test_persistent st m h :\n NameStores(nStoreGraph st)m -> NLive st h ->\n eqb(handleTierWord(encode h))(W 0)=persistent h."
+      }
+    },
+    "imports": [
+      "AguaCheckerSourcePart040",
+      "AguaL",
+      "AguaLArenaHandle",
+      "AguaLArenaHandleFields",
+      "AguaLArenaLevelColumnCode",
+      "AguaLArenaMemoFindCode",
+      "AguaLArenaMemoFindFunction",
+      "AguaLArenaMemoLayout",
+      "AguaLArenaMemoProbe",
+      "AguaLArenaMemory",
+      "AguaLArenaNamePromotionControl",
+      "AguaLArenaNamePromotionMemoCalls",
+      "AguaLArenaNamePromotionMemoCodec",
+      "AguaLArenaNamePromotionMemoFrames",
+      "AguaLArenaNamePromotionMemoPhysical",
+      "AguaLArenaNamePromotionReaderExpr",
+      "AguaLArenaNameStores",
+      "AguaLArenaTypedNameLevelStore",
+      "AguaLArenaTypedNameProjection",
+      "AguaLArenaTypedNamePromotionReaders",
+      "AguaLArenaTypedNameRank",
+      "X64Words"
+    ],
+    "lines": 121,
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaNamePromotionActualReads.v",
+    "proofs": 6,
+    "sha256": "938a5719f6c4a38d3f6a65c4d59b2966f0c667c174d833619714862b0ea21d36"
+  },
+  "AguaLArenaTypedNamePromotionArm": {
+    "declarations": {
+      "nPromoteArmChecked": {
+        "sha256": "99e3f009be4f8711656e6a6c2f5198c3d3b4a63ec84b7dcb6e84d227e6515d0a",
+        "text": "Definition nPromoteArmChecked hashes fuel memo st h\n : option(NamePromotionMemo*handle NameKind*NStore) :=\n match nStoreView st h with\n |None=>None\n |Some NAnonymous=>nPromoteArmFinish hashes memo st NAnonymous\n |Some(NString parent payload)=>\n  match nPromoteChecked hashes fuel memo st parent with\n  |Some(nextMemo,promoted,middle)=>nPromoteArmFinish hashes nextMemo middle(NString promoted payload)\n  |None=>None end\n |Some(NNumber parent number)=>\n  match nPromoteChecked hashes fuel memo st parent with\n  |Some(nextMemo,promoted,middle)=>nPromoteArmFinish hashes nextMemo middle(NNumber promoted number)\n  |None=>None end\n end."
+      },
+      "nPromoteArmFinish": {
+        "sha256": "c71daecc7906f56484e0ef9ff6b3a656db6707a2b98f88d069cee93e7e6533e4",
+        "text": "Definition nPromoteArmFinish hashes memo st view\n : option(NamePromotionMemo*handle NameKind*NStore) :=\n match nPersistentInternChecked hashes st view with\n |Some(result,after)=>Some(memo,result,after)\n |None=>None end."
+      },
+      "n_promote_arm_anon_zero": {
+        "sha256": "39b6d2a64cd7abec0f697105342490a4d816658588bcb522361b611cc053732d",
+        "text": "Theorem n_promote_arm_anon_zero hashes memo st h : nStoreView st h=Some NAnonymous ->\n nPromoteArmChecked hashes O memo st h=nPromoteArmFinish hashes memo st NAnonymous."
+      },
+      "n_promote_arm_checked_success": {
+        "sha256": "86aee16c522ee13fd36320b0b6477cb4553b0a7162ebe4eef94b5c85bd5337a7",
+        "text": "Theorem n_promote_arm_checked_success hashes fuel memo st rank h nextMemo result after :\n NPromotionWFAt hashes st rank -> NStoreNumbersFit st -> NStoreStringsValid st ->\n NamePromotionMemoSound st memo -> NLive st h ->\n nPromoteArmChecked hashes fuel memo st h=Some(nextMemo,result,after) ->\n exists afterRank,NPromotionPost hashes st rank h nextMemo result after afterRank."
+      },
+      "n_promote_arm_finish_success": {
+        "sha256": "d3c913f83564c29da9bb2f3bf2bc2934380f340f3fb2e61f274cfd8e9a451ee6",
+        "text": "Theorem n_promote_arm_finish_success hashes memo st view nextMemo result after :\n nPromoteArmFinish hashes memo st view=Some(nextMemo,result,after) ->\n nPersistentInternChecked hashes st view=Some(result,after) /\\ nextMemo=memo."
+      },
+      "n_promote_succ_arm": {
+        "sha256": "fb955ef8c755184a5683e43d993a8a671d6f53bba6f2f6e1ae562930b11c8145",
+        "text": "Theorem n_promote_succ_arm hashes fuel memo st h :\n nPromoteChecked hashes(Datatypes.S fuel)memo st h=\n if persistent h then Some(memo,h,st) else\n match memo h with\n |Some result=>Some(memo,result,st)\n |None=>match nPromoteArmChecked hashes fuel memo st h with\n  |Some(nextMemo,result,after)=>Some(namePromotionMemoBind nextMemo h result,result,after)\n  |None=>None end\n end."
+      }
+    },
+    "imports": [
+      "AguaLArenaHandle",
+      "AguaLArenaNamePromotionMemoCodec",
+      "AguaLArenaNamePromotionMemoSound",
+      "AguaLArenaTypedNameDenotation",
+      "AguaLArenaTypedNameInternAppend",
+      "AguaLArenaTypedNameLevelStore",
+      "AguaLArenaTypedNameOperations",
+      "AguaLArenaTypedNamePersistentOps",
+      "AguaLArenaTypedNamePersistentOverlays",
+      "AguaLArenaTypedNameProjection",
+      "AguaLArenaTypedNamePromotionChecked",
+      "AguaLArenaTypedNamePromotionExtension",
+      "AguaLArenaTypedNamePromotionMeaning",
+      "AguaLArenaTypedNamePromotionSuccess",
+      "AguaLArenaTypedNamePromotionWF",
+      "AguaLArenaTypedNameRank",
+      "AguaLArenaTypedNameStringBytes"
+    ],
+    "lines": 170,
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNamePromotionArm.v",
+    "proofs": 4,
+    "sha256": "da7a0af91e70647e77f23b49268417562fcd07897a6a2f5f8e6e519b3d5a6f81"
+  }
+}

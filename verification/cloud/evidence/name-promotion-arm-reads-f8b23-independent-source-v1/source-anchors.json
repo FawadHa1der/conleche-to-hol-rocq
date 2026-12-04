@@ -1,0 +1,344 @@
+{
+  "anchors": [
+    {
+      "declaration": "nPromoteFinish",
+      "first_line": 17,
+      "last_line": 22,
+      "module": "AguaLArenaTypedNamePromotionChecked",
+      "source": {
+        "bytes": 5494,
+        "path": "rocq/AguaLArenaTypedNamePromotionChecked.v",
+        "sha256": "58209cfc67bde1360eafac2f8c3ba06b8cd040c14ba54c1c981f4345caf87c77"
+      },
+      "span_sha256": "a5d2355225d97dedac548b811a7c9b69026ef9c1a39d7e15eeb90365b9a460c8",
+      "text": "Definition nPromoteFinish hashes memo st original view\n : option(NamePromotionMemo*handle NameKind*NStore) :=\n match nPersistentInternChecked hashes st view with\n |Some(result,after)=>Some(namePromotionMemoBind memo original result,result,after)\n |None=>None end.\n\n"
+    },
+    {
+      "declaration": "nPromoteChecked",
+      "first_line": 23,
+      "last_line": 46,
+      "module": "AguaLArenaTypedNamePromotionChecked",
+      "source": {
+        "bytes": 5494,
+        "path": "rocq/AguaLArenaTypedNamePromotionChecked.v",
+        "sha256": "58209cfc67bde1360eafac2f8c3ba06b8cd040c14ba54c1c981f4345caf87c77"
+      },
+      "span_sha256": "059b117b70ec460cae8d99bd581c52c127a04ac3a724679bcf3c7a4616b2fd95",
+      "text": "Fixpoint nPromoteChecked (hashes:NameHashPrimitives)(fuel:nat)\n (memo:NamePromotionMemo)(st:NStore)(h:handle NameKind)\n : option(NamePromotionMemo*handle NameKind*NStore) :=\n match fuel with\n |O=>None\n |Datatypes.S rest=>\n  if persistent h then Some(memo,h,st) else\n  match memo h with\n  |Some result=>Some(memo,result,st)\n  |None=>match nStoreView st h with\n   |None=>None\n   |Some NAnonymous=>nPromoteFinish hashes memo st h NAnonymous\n   |Some(NString parent payload)=>\n    match nPromoteChecked hashes rest memo st parent with\n    |Some(nextMemo,promoted,middle)=>nPromoteFinish hashes nextMemo middle h(NString promoted payload)\n    |None=>None end\n   |Some(NNumber parent number)=>\n    match nPromoteChecked hashes rest memo st parent with\n    |Some(nextMemo,promoted,middle)=>nPromoteFinish hashes nextMemo middle h(NNumber promoted number)\n    |None=>None end\n   end\n  end\n end.\n\n"
+    },
+    {
+      "declaration": "n_promote_zero",
+      "first_line": 47,
+      "last_line": 48,
+      "module": "AguaLArenaTypedNamePromotionChecked",
+      "source": {
+        "bytes": 5494,
+        "path": "rocq/AguaLArenaTypedNamePromotionChecked.v",
+        "sha256": "58209cfc67bde1360eafac2f8c3ba06b8cd040c14ba54c1c981f4345caf87c77"
+      },
+      "span_sha256": "d97c8e8c1fef20eddf2f588fddbc124dc9129f9e4422152b53496d0fceae8430",
+      "text": "Theorem n_promote_zero hashes memo st h : nPromoteChecked hashes O memo st h=None.\nProof. reflexivity. Qed.\n"
+    },
+    {
+      "declaration": "NPromotionPost",
+      "first_line": 27,
+      "last_line": 39,
+      "module": "AguaLArenaTypedNamePromotionSuccess",
+      "source": {
+        "bytes": 12280,
+        "path": "rocq/AguaLArenaTypedNamePromotionSuccess.v",
+        "sha256": "395c3a697c689d64da7742ff647c67246fce617d24f34fc1811ad6759d78745f"
+      },
+      "span_sha256": "3d36c5fc54c1417dbd7b23529857ec5466657a12a846d39e9ada354bb41eda30",
+      "text": "Record NPromotionPost hashes (before:NStore)(beforeRank:handle NameKind->nat)\n (original:handle NameKind)(memo:NamePromotionMemo)(result:handle NameKind)\n (after:NStore)(afterRank:handle NameKind->nat) : Prop := {\n n_promote_post_wf:NPromotionWFAt hashes after afterRank;\n n_promote_post_extension:NPromotionExtension before beforeRank after afterRank;\n n_promote_post_numbers:NStoreNumbersFit after;\n n_promote_post_strings:NStoreStringsValid after;\n n_promote_post_memo:NamePromotionMemoSound after memo;\n n_promote_post_live:NLive after result;\n n_promote_post_persistent:persistent result=true;\n n_promote_post_meaning:nDenote after result=nDenote before original\n}.\n\n"
+    },
+    {
+      "declaration": "n_promote_checked_success",
+      "first_line": 40,
+      "last_line": 144,
+      "module": "AguaLArenaTypedNamePromotionSuccess",
+      "source": {
+        "bytes": 12280,
+        "path": "rocq/AguaLArenaTypedNamePromotionSuccess.v",
+        "sha256": "395c3a697c689d64da7742ff647c67246fce617d24f34fc1811ad6759d78745f"
+      },
+      "span_sha256": "08edf50cb964ba588b251d0c38d5a1ddc902a83f03012604fee2e542af150d02",
+      "text": "Theorem n_promote_checked_success hashes fuel :\n forall memo st rank h nextMemo result after,\n NPromotionWFAt hashes st rank -> NStoreNumbersFit st -> NStoreStringsValid st ->\n NamePromotionMemoSound st memo -> NLive st h ->\n nPromoteChecked hashes fuel memo st h=Some(nextMemo,result,after) ->\n exists afterRank,NPromotionPost hashes st rank h nextMemo result after afterRank.\nProof.\n induction fuel as[|fuel IH];intros memo st rank h nextMemo result after WF Fits Strings Sound Live Run.\n - discriminate Run.\n - cbn[nPromoteChecked]in Run;destruct(persistent h)eqn:Persistent.\n   + injection Run as Memo Handle Store;subst nextMemo result after.\n     exists rank;constructor;try assumption;[apply n_promotion_extension_refl|reflexivity].\n   + destruct(memo h)as[found|]eqn:Hit.\n     * injection Run as Memo Handle Store;subst nextMemo result after.\n       destruct(name_memo_sound_hit st memo h found Sound Hit)as[KeyLive[ResultLive[ResultPersistent Meaning]]].\n       exists rank;constructor;try assumption;apply n_promotion_extension_refl.\n     * destruct(nStoreView st h)as[view|]eqn:View;[destruct view as[|parent payload|parent number]|discriminate].\n       -- destruct(n_promote_finish_success hashes memo st h NAnonymous nextMemo result after Run)\n           as[Checked Memo];subst nextMemo.\n          destruct(n_promotion_anon_view_ok st)as[Valid QueryPersistent].\n          destruct(n_promotion_checked_state hashes st rank NAnonymous result after WF Fits Strings\n           Valid QueryPersistent I I Checked)\n           as[AfterWF[Extension[AfterFits[AfterStrings[ResultPersistent ResultView]]]]].\n          assert(ResultLive:NLive after result)by(exists NAnonymous;exact ResultView).\n          assert(Meaning:nDenote after result=nDenote st h).\n          { apply(n_promotion_rebuilt_anon st after rank(nPersistentInternRank st rank NAnonymous)h result\n             (n_promotion_rank hashes st rank WF)\n             (n_promotion_rank hashes after(nPersistentInternRank st rank NAnonymous)AfterWF)View ResultView). }\n          assert(Entry:NamePromotionMemoEntry after h result).\n          { split;[exact(n_promotion_extension_live st rank after(nPersistentInternRank st rank NAnonymous)Extension h Live)|].\n            split;[exact ResultLive|split;[exact ResultPersistent|]].\n            rewrite(n_promotion_ext_denote st rank after(nPersistentInternRank st rank NAnonymous)Extension h Live).\n            exact Meaning. }\n          exists(nPersistentInternRank st rank NAnonymous);constructor;try assumption.\n          apply name_memo_sound_bind;[|exact Entry].\n          exact(name_memo_sound_checked hashes st rank NAnonymous result after memo\n           (n_promotion_rank hashes st rank WF)Sound Checked).\n       -- destruct(nPromoteChecked hashes fuel memo st parent)as[[[middleMemo promoted]middle]|]eqn:ChildRun;\n           [|discriminate].\n          assert(ParentLive:NLive st parent).\n          { exact(proj1(n_promotion_children hashes st rank WF h(NString parent payload)View parent(or_introl eq_refl))). }\n          destruct(IH memo st rank parent middleMemo promoted middle WF Fits Strings Sound ParentLive ChildRun)\n           as[middleRank[MiddleWF MiddleExtension MiddleFits MiddleStrings MiddleSound PromotedLive PromotedPersistent ParentMeaning]].\n          destruct(n_promote_finish_success hashes middleMemo middle h(NString promoted payload)nextMemo result after Run)\n           as[Checked Memo];subst nextMemo.\n          destruct(n_promotion_string_view_ok middle promoted payload PromotedLive PromotedPersistent)\n           as[Valid QueryPersistent].\n          pose proof(n_store_string_valid st h parent payload Strings View)as PayloadValid.\n          destruct(n_promotion_checked_state hashes middle middleRank(NString promoted payload)result after\n           MiddleWF MiddleFits MiddleStrings Valid QueryPersistent I PayloadValid Checked)\n           as[AfterWF[LastExtension[AfterFits[AfterStrings[ResultPersistent ResultView]]]]].\n          set(afterRank:=nPersistentInternRank middle middleRank(NString promoted payload)).\n          assert(Extension:NPromotionExtension st rank after afterRank).\n          { exact(n_promotion_extension_trans st rank middle middleRank after afterRank MiddleExtension LastExtension). }\n          assert(ResultLive:NLive after result)by(exists(NString promoted payload);exact ResultView).\n          assert(FinalParentMeaning:nDenote after promoted=nDenote st parent).\n          { rewrite(n_promotion_ext_denote middle middleRank after afterRank LastExtension promoted PromotedLive).\n            exact ParentMeaning. }\n          assert(Meaning:nDenote after result=nDenote st h).\n          { exact(n_promotion_rebuilt_string st after rank afterRank h result parent promoted payload\n             (n_promotion_rank hashes st rank WF)(n_promotion_rank hashes after afterRank AfterWF)\n             View ResultView FinalParentMeaning). }\n          assert(Entry:NamePromotionMemoEntry after h result).\n          { split;[exact(n_promotion_extension_live st rank after afterRank Extension h Live)|].\n            split;[exact ResultLive|split;[exact ResultPersistent|]].\n            rewrite(n_promotion_ext_denote st rank after afterRank Extension h Live);exact Meaning. }\n          exists afterRank;constructor;try assumption.\n          apply name_memo_sound_bind;[|exact Entry].\n          exact(name_memo_sound_checked hashes middle middleRank(NString promoted payload)result after middleMemo\n           (n_promotion_rank hashes middle middleRank MiddleWF)MiddleSound Checked).\n       -- destruct(nPromoteChecked hashes fuel memo st parent)as[[[middleMemo promoted]middle]|]eqn:ChildRun;\n           [|discriminate].\n          assert(ParentLive:NLive st parent).\n          { exact(proj1(n_promotion_children hashes st rank WF h(NNumber parent number)View parent(or_introl eq_refl))). }\n          destruct(IH memo st rank parent middleMemo promoted middle WF Fits Strings Sound ParentLive ChildRun)\n           as[middleRank[MiddleWF MiddleExtension MiddleFits MiddleStrings MiddleSound PromotedLive PromotedPersistent ParentMeaning]].\n          destruct(n_promote_finish_success hashes middleMemo middle h(NNumber promoted number)nextMemo result after Run)\n           as[Checked Memo];subst nextMemo.\n          destruct(n_promotion_number_view_ok middle promoted number PromotedLive PromotedPersistent)\n           as[Valid QueryPersistent].\n          pose proof(n_store_number_fits st h parent number Fits View)as NumberFits.\n          destruct(n_promotion_checked_state hashes middle middleRank(NNumber promoted number)result after\n           MiddleWF MiddleFits MiddleStrings Valid QueryPersistent NumberFits I Checked)\n           as[AfterWF[LastExtension[AfterFits[AfterStrings[ResultPersistent ResultView]]]]].\n          set(afterRank:=nPersistentInternRank middle middleRank(NNumber promoted number)).\n          assert(Extension:NPromotionExtension st rank after afterRank).\n          { exact(n_promotion_extension_trans st rank middle middleRank after afterRank MiddleExtension LastExtension). }\n          assert(ResultLive:NLive after result)by(exists(NNumber promoted number);exact ResultView).\n          assert(FinalParentMeaning:nDenote after promoted=nDenote st parent).\n          { rewrite(n_promotion_ext_denote middle middleRank after afterRank LastExtension promoted PromotedLive).\n            exact ParentMeaning. }\n          assert(Meaning:nDenote after result=nDenote st h).\n          { exact(n_promotion_rebuilt_number st after rank afterRank h result parent promoted number\n             (n_promotion_rank hashes st rank WF)(n_promotion_rank hashes after afterRank AfterWF)\n             View ResultView FinalParentMeaning). }\n          assert(Entry:NamePromotionMemoEntry after h result).\n          { split;[exact(n_promotion_extension_live st rank after afterRank Extension h Live)|].\n            split;[exact ResultLive|split;[exact ResultPersistent|]].\n            rewrite(n_promotion_ext_denote st rank after afterRank Extension h Live);exact Meaning. }\n          exists afterRank;constructor;try assumption.\n          apply name_memo_sound_bind;[|exact Entry].\n          exact(name_memo_sound_checked hashes middle middleRank(NNumber promoted number)result after middleMemo\n           (n_promotion_rank hashes middle middleRank MiddleWF)MiddleSound Checked).\nQed.\n\n"
+    },
+    {
+      "declaration": "NPromotionExtension",
+      "first_line": 22,
+      "last_line": 32,
+      "module": "AguaLArenaTypedNamePromotionExtension",
+      "source": {
+        "bytes": 6954,
+        "path": "rocq/AguaLArenaTypedNamePromotionExtension.v",
+        "sha256": "6a72bde5118d500116f6f5391b5ddf8844e6927ed2e75eee5f22f220553a8f72"
+      },
+      "span_sha256": "e1bce7cc0254767ce5de58dff544d5d71ba879d33765b67ca1469584c9074455",
+      "text": "Record NPromotionExtension (before:NStore)(beforeRank:handle NameKind->nat)\n (after:NStore)(afterRank:handle NameKind->nat) : Prop := {\n n_promotion_ext_view:forall h view,nStoreView before h=Some view -> nStoreView after h=Some view;\n n_promotion_ext_derived:forall h,NLive before h -> nStoreDerived after h=nStoreDerived before h;\n n_promotion_ext_scratch:nScr after=nScr before;\n n_promotion_ext_flag:nScratchOn after=nScratchOn before;\n n_promotion_ext_rank:forall h,NLive before h -> afterRank h=beforeRank h;\n n_promotion_ext_aux:forall fuel h,NLive before h -> nDenoteAux after fuel h=nDenoteAux before fuel h;\n n_promotion_ext_denote:forall h,NLive before h -> nDenote after h=nDenote before h\n}.\n\n"
+    },
+    {
+      "declaration": "n_promotion_extension_trans",
+      "first_line": 44,
+      "last_line": 69,
+      "module": "AguaLArenaTypedNamePromotionExtension",
+      "source": {
+        "bytes": 6954,
+        "path": "rocq/AguaLArenaTypedNamePromotionExtension.v",
+        "sha256": "6a72bde5118d500116f6f5391b5ddf8844e6927ed2e75eee5f22f220553a8f72"
+      },
+      "span_sha256": "36678a9c42aa901a71a282d11e35d730df3f1318097b168110b057cd5f92a90d",
+      "text": "Theorem n_promotion_extension_trans first firstRank middle middleRank last lastRank :\n NPromotionExtension first firstRank middle middleRank ->\n NPromotionExtension middle middleRank last lastRank ->\n NPromotionExtension first firstRank last lastRank.\nProof.\n intros First Last;constructor.\n - intros h view View;apply(n_promotion_ext_view middle middleRank last lastRank Last h view).\n   exact(n_promotion_ext_view first firstRank middle middleRank First h view View).\n - intros h Live;rewrite(n_promotion_ext_derived middle middleRank last lastRank Last h\n    (n_promotion_extension_live first firstRank middle middleRank First h Live)).\n   exact(n_promotion_ext_derived first firstRank middle middleRank First h Live).\n - rewrite(n_promotion_ext_scratch middle middleRank last lastRank Last).\n   exact(n_promotion_ext_scratch first firstRank middle middleRank First).\n - rewrite(n_promotion_ext_flag middle middleRank last lastRank Last).\n   exact(n_promotion_ext_flag first firstRank middle middleRank First).\n - intros h Live;rewrite(n_promotion_ext_rank middle middleRank last lastRank Last h\n    (n_promotion_extension_live first firstRank middle middleRank First h Live)).\n   exact(n_promotion_ext_rank first firstRank middle middleRank First h Live).\n - intros fuel h Live;rewrite(n_promotion_ext_aux middle middleRank last lastRank Last fuel h\n    (n_promotion_extension_live first firstRank middle middleRank First h Live)).\n   exact(n_promotion_ext_aux first firstRank middle middleRank First fuel h Live).\n - intros h Live;rewrite(n_promotion_ext_denote middle middleRank last lastRank Last h\n    (n_promotion_extension_live first firstRank middle middleRank First h Live)).\n   exact(n_promotion_ext_denote first firstRank middle middleRank First h Live).\nQed.\n\n"
+    },
+    {
+      "declaration": "n_promotion_checked_state",
+      "first_line": 93,
+      "last_line": 110,
+      "module": "AguaLArenaTypedNamePromotionExtension",
+      "source": {
+        "bytes": 6954,
+        "path": "rocq/AguaLArenaTypedNamePromotionExtension.v",
+        "sha256": "6a72bde5118d500116f6f5391b5ddf8844e6927ed2e75eee5f22f220553a8f72"
+      },
+      "span_sha256": "959d6499bcd214556103957fd545bcc597d790e9bf963c713348e409e5c22e82",
+      "text": "Theorem n_promotion_checked_state hashes st rank view result after :\n NPromotionWFAt hashes st rank -> NStoreNumbersFit st -> NStoreStringsValid st ->\n NViewOK st view -> NViewPersistent view -> NViewNumbersFit view -> NViewStringsValid view ->\n nPersistentInternChecked hashes st view=Some(result,after) ->\n NPromotionWFAt hashes after(nPersistentInternRank st rank view) /\\\n NPromotionExtension st rank after(nPersistentInternRank st rank view) /\\\n NStoreNumbersFit after /\\ NStoreStringsValid after /\\\n persistent result=true /\\ nStoreView after result=Some view.\nProof.\n intros WF Fits Strings Valid Persistent ViewFits ViewStrings Checked.\n destruct(n_promotion_checked_extension hashes st rank view result after WF Valid Persistent Checked)\n  as[AfterWF[Extension[ResultPersistent ResultView]]].\n destruct(n_persistent_checked_overlays hashes st view result after Fits Strings\n  (fun _=>conj ViewFits ViewStrings)Checked)as[AfterFits AfterStrings].\n split;[exact AfterWF|split;[exact Extension|split;[exact AfterFits|]]].\n split;[exact AfterStrings|split;assumption].\nQed.\n\n"
+    },
+    {
+      "declaration": "n_promotion_rebuilt_anon",
+      "first_line": 46,
+      "last_line": 57,
+      "module": "AguaLArenaTypedNamePromotionMeaning",
+      "source": {
+        "bytes": 4387,
+        "path": "rocq/AguaLArenaTypedNamePromotionMeaning.v",
+        "sha256": "9431576e6972655e26085cf21df19dbd055cd0768ddc382d7e2f650932827aac"
+      },
+      "span_sha256": "997f9911fd3ef14bb8e2e83739312d0308edf7afb212589a5ac5a2eab1960888",
+      "text": "Theorem n_promotion_rebuilt_anon before after beforeRank afterRank original returned :\n NRankAt before beforeRank -> NRankAt after afterRank ->\n nStoreView before original=Some NAnonymous ->\n nStoreView after returned=Some NAnonymous ->\n nDenote after returned=nDenote before original.\nProof.\n intros Before After Old New.\n rewrite(n_denote_unfold after afterRank returned NAnonymous After New),\n  (n_denote_unfold before beforeRank original NAnonymous Before Old).\n reflexivity.\nQed.\n\n"
+    },
+    {
+      "declaration": "n_promotion_rebuilt_string",
+      "first_line": 58,
+      "last_line": 71,
+      "module": "AguaLArenaTypedNamePromotionMeaning",
+      "source": {
+        "bytes": 4387,
+        "path": "rocq/AguaLArenaTypedNamePromotionMeaning.v",
+        "sha256": "9431576e6972655e26085cf21df19dbd055cd0768ddc382d7e2f650932827aac"
+      },
+      "span_sha256": "8622eda0dbfefe3742f4c74dd92e003553c07994965055c98143db36e7cf098a",
+      "text": "Theorem n_promotion_rebuilt_string before after beforeRank afterRank original returned\n parent promoted payload :\n NRankAt before beforeRank -> NRankAt after afterRank ->\n nStoreView before original=Some(NString parent payload) ->\n nStoreView after returned=Some(NString promoted payload) ->\n nDenote after promoted=nDenote before parent ->\n nDenote after returned=nDenote before original.\nProof.\n intros Before After Old New Parent.\n rewrite(n_denote_unfold after afterRank returned(NString promoted payload)After New),\n  (n_denote_unfold before beforeRank original(NString parent payload)Before Old).\n cbn[nDenoteView];rewrite Parent;reflexivity.\nQed.\n\n"
+    },
+    {
+      "declaration": "n_promotion_rebuilt_number",
+      "first_line": 72,
+      "last_line": 85,
+      "module": "AguaLArenaTypedNamePromotionMeaning",
+      "source": {
+        "bytes": 4387,
+        "path": "rocq/AguaLArenaTypedNamePromotionMeaning.v",
+        "sha256": "9431576e6972655e26085cf21df19dbd055cd0768ddc382d7e2f650932827aac"
+      },
+      "span_sha256": "92ad68fa9b4428aff770528daea05925f3ba304af17f040dd6bf0806a6922212",
+      "text": "Theorem n_promotion_rebuilt_number before after beforeRank afterRank original returned\n parent promoted number :\n NRankAt before beforeRank -> NRankAt after afterRank ->\n nStoreView before original=Some(NNumber parent number) ->\n nStoreView after returned=Some(NNumber promoted number) ->\n nDenote after promoted=nDenote before parent ->\n nDenote after returned=nDenote before original.\nProof.\n intros Before After Old New Parent.\n rewrite(n_denote_unfold after afterRank returned(NNumber promoted number)After New),\n  (n_denote_unfold before beforeRank original(NNumber parent number)Before Old).\n cbn[nDenoteView];rewrite Parent;reflexivity.\nQed.\n\n"
+    },
+    {
+      "declaration": "name_memo_sound_checked",
+      "first_line": 59,
+      "last_line": 70,
+      "module": "AguaLArenaNamePromotionMemoSound",
+      "source": {
+        "bytes": 4937,
+        "path": "rocq/AguaLArenaNamePromotionMemoSound.v",
+        "sha256": "6250a7102eb77a4444d4ae9a0808dbf3a486152621381b2489046e10e896c7d8"
+      },
+      "span_sha256": "8d2966943c7cd2adfbbe0dd9b20501d4bb2c88f1e232a221f1a13080e2d63506",
+      "text": "Theorem name_memo_sound_checked hashes st rank view returned after memo :\n NRankAt st rank -> NamePromotionMemoSound st memo ->\n nPersistentInternChecked hashes st view=Some(returned,after) ->\n NamePromotionMemoSound after memo.\nProof.\n intros Ranked Sound Checked;unfold nPersistentInternChecked in Checked.\n destruct(nTableFind(nPers st)view)as[found|]eqn:Find.\n - injection Checked as Handle Store;subst after;exact Sound.\n - destruct(Z.of_nat(nTableSizeOf(nPers st)view)<?nameIndexCap);[|discriminate].\n   injection Checked as Handle Store;subst after.\n   exact(name_memo_sound_append hashes st rank view memo Ranked Sound).\nQed.\n"
+    },
+    {
+      "declaration": "evalE",
+      "first_line": 94,
+      "last_line": 108,
+      "module": "AguaL",
+      "source": {
+        "bytes": 12528,
+        "path": "rocq/AguaL.v",
+        "sha256": "80bf5a235dfc8ea1c4373488aaea995595132286814bfb2a4bc04478ec1f47a4"
+      },
+      "span_sha256": "22ce1a704a0c0d87564a22e061891fe06fbbfefcc4832f911c22b00229d366d2",
+      "text": "Fixpoint evalE (e : expr) (s : state) : result word :=\n  match e with\n  | Const w=>Ok w | Var x=>Ok (locals s x)\n  | Binary op a b=>x <- evalE a s ;; y <- evalE b s ;; Ok (evalBin op x y)\n  | Ld8 a i=>j <- evalE i s ;; ld8 (heap s) a j\n  | Ld64 a i=>j <- evalE i s ;; ld64 (heap s) (tier0 a) j\n  | Len8 a=>Ok (len8 (heap s) a) | Len64 a=>Ok (len64 (heap s) (tier0 a))\n  | CmpW c a b=>x <- evalE a s ;; y <- evalE b s ;; Ok (if evalCmp c x y then W 1 else W 0)\n  | Ldc d i=>j <- evalE i s ;; ldc d j | Glob g=>Ok (globals (heap s) g)\n  | Ld64T a t i=>u <- evalE t s ;; j <- evalE i s ;; ld64 (heap s) (tierA a u) j\n  | Len64T a t=>u <- evalE t s ;; Ok (len64 (heap s) (tierA a u))\n  | Ld8x8 b i=>j <- evalE i s ;; ld8x8 (heap s) b j\n  | Ld32T a t i=>u <- evalE t s ;; j <- evalE i s ;; ld32 (heap s) (tierA a u) j\n  | Ld32H a t i high=>u <- evalE t s ;; j <- evalE i s ;; w <- ld64 (heap s) (tierA a u) j ;; Ok (half32b high w)\n  end.\n"
+    },
+    {
+      "declaration": "setLoc",
+      "first_line": 117,
+      "last_line": 117,
+      "module": "AguaL",
+      "source": {
+        "bytes": 12528,
+        "path": "rocq/AguaL.v",
+        "sha256": "80bf5a235dfc8ea1c4373488aaea995595132286814bfb2a4bc04478ec1f47a4"
+      },
+      "span_sha256": "ff1f847c138a53b0d84c14b6168d57cb58172b0b8559cebba773733d6a2309a2",
+      "text": "Definition setLoc s x v := State (heap s) (fun y=>if Nat.eqb y x then v else locals s y).\n"
+    },
+    {
+      "declaration": "setLocs",
+      "first_line": 119,
+      "last_line": 120,
+      "module": "AguaL",
+      "source": {
+        "bytes": 12528,
+        "path": "rocq/AguaL.v",
+        "sha256": "80bf5a235dfc8ea1c4373488aaea995595132286814bfb2a4bc04478ec1f47a4"
+      },
+      "span_sha256": "93bafb2212abbb53270ce375a5ed01933e31d767d54f888fee13a335095ed3d1",
+      "text": "Fixpoint setLocs s xs vs := match xs with\n  | []=>s | x::xs=>setLocs (setLoc s x (hd (W 0) vs)) xs (tl vs) end.\n"
+    },
+    {
+      "declaration": "pnMemoValueExpr",
+      "first_line": 40,
+      "last_line": 41,
+      "module": "AguaLArenaNamePromotionControl",
+      "source": {
+        "bytes": 6102,
+        "path": "rocq/AguaLArenaNamePromotionControl.v",
+        "sha256": "7242bed0b4bb1cf88203ae9a3ef67564c52eb5bb62d36e6d7469ee1f41012b47"
+      },
+      "span_sha256": "81b144d31b8ebb0fb76cbababb779b575a9f34aa3c505e3a106a9a342e90262e",
+      "text": "Definition pnMemoValueExpr := Ld64 146\n (Binary BAdd(Binary BMul(Var 3)(Const(W 4)))(Const(W 3))).\n"
+    },
+    {
+      "declaration": "pnOuterTail",
+      "first_line": 42,
+      "last_line": 44,
+      "module": "AguaLArenaNamePromotionControl",
+      "source": {
+        "bytes": 6102,
+        "path": "rocq/AguaLArenaNamePromotionControl.v",
+        "sha256": "7242bed0b4bb1cf88203ae9a3ef67564c52eb5bb62d36e6d7469ee1f41012b47"
+      },
+      "span_sha256": "5f874bb227e025ffa4618f5343d841ded17ce02eece9f3b068f28c37f40921e8",
+      "text": "Definition pnOuterTail := Seq(Call[5]\"pn_arm\"[Binary BSub(Var 0)(Const(W 1));Var 1])\n (Seq(Call[2;3;4]\"pn_find\"[Var 1;Const(W 0)])\n (Seq(Call[6]\"pn_put\"[Var 1;Const(W 0);Var 5;Var 2;Var 3])(Return[Var 5]))).\n"
+    },
+    {
+      "declaration": "PNCall",
+      "first_line": 58,
+      "last_line": 61,
+      "module": "AguaLArenaNamePromotionControl",
+      "source": {
+        "bytes": 6102,
+        "path": "rocq/AguaLArenaNamePromotionControl.v",
+        "sha256": "7242bed0b4bb1cf88203ae9a3ef67564c52eb5bb62d36e6d7469ee1f41012b47"
+      },
+      "span_sha256": "c09cb986cbc01fa3cdaad888b93746591e68fd6b134aef87967327138e20d380",
+      "text": "Definition PNCall p fuel name args destinations before returned middle after : Prop :=\n invoke p(exec p fuel)name args before=Ok(returned,middle) /\\\n locals middle=locals before /\\ after=setLocs middle destinations returned.\n\n"
+    },
+    {
+      "declaration": "pn_arm_checked_read",
+      "first_line": 49,
+      "last_line": 55,
+      "module": "AguaLArenaNamePromotionReaderExpr",
+      "source": {
+        "bytes": 8826,
+        "path": "rocq/AguaLArenaNamePromotionReaderExpr.v",
+        "sha256": "c68e6fe568d8dd971efb4464078ee55809abb7937851521d18fa9010b4b3f0eb"
+      },
+      "span_sha256": "5dddc31e6cf40c9ea9f1d1014b99aaa82ba7c3304aa0871036cc332d078d2e59",
+      "text": "Lemma pn_arm_checked_read m a i value : ld64 m a i=Ok value -> readWord m a i=value.\nProof.\n unfold ld64,readWord,getD;destruct(getZ(words m a)(U i));cbn[checked].\n - intro Read;injection Read as Eq;exact Eq.\n - discriminate.\nQed.\n\n"
+    },
+    {
+      "declaration": "name_arm_typed_read",
+      "first_line": 35,
+      "last_line": 48,
+      "module": "AguaLArenaTypedNamePromotionReaders",
+      "source": {
+        "bytes": 6448,
+        "path": "rocq/AguaLArenaTypedNamePromotionReaders.v",
+        "sha256": "44e50f6f355a7114a82c25ff92614ec0b943985f4a77d7f22317fff31d674af8"
+      },
+      "span_sha256": "f4dd947ca867fe435bd2e2cf388c40f82f92d8a00e73ab515f0a4b1cc6a27d16",
+      "text": "Theorem name_arm_typed_read st m h node : NameStores(nStoreGraph st)m ->\n nStoreView st h=Some node ->\n U(encode h)<hmodulus /\\ isWide h=false /\\ U(handleTierWord(encode h))<2 /\\\n (handleTierWord(encode h)<>W 0 -> readWord m(tier0 1)(W 1)<>W 0) /\\\n handleTagWord arenaTagTable(encode h)=W(nameNodeTag(nNodeWords node)) /\\\n handleTierWord(encode h)=W(tier h) /\\\n handleIndexWord(encode h)=W(index h) /\\\n NameArmRecord m(handleTierWord(encode h))(handleIndexWord(encode h))(nNodeWords node).\nProof.\n intros Stores View;pose proof(name_arm_physical_read m(encode h)(nNodeWords node)\n  (name_arm_typed_physical st m h node Stores View))as Read.\n rewrite decode_encode in Read;exact Read.\nQed.\n\n"
+    },
+    {
+      "declaration": "handle_tier_bound",
+      "first_line": 60,
+      "last_line": 64,
+      "module": "AguaLArenaHandleFields",
+      "source": {
+        "bytes": 3360,
+        "path": "rocq/AguaLArenaHandleFields.v",
+        "sha256": "24caaa51a63fe313e09968c5968c8adb37a990d36b0432f943a8f2437e2c0775"
+      },
+      "span_sha256": "99f9ca763ed0c80ea8d87aeb75ce2b2b9d30663d2c3dc085b8ec4c8aee5a02a6",
+      "text": "Theorem handle_tier_bound k (h:handle k) : 0<=tier h<2.\nProof.\n  pose proof (value_range k h) as Range; unfold tier,hmodulus in *.\n  split; [apply Z.div_pos; lia|apply Z.div_lt_upper_bound; lia].\nQed.\n"
+    },
+    {
+      "declaration": "pn_find_actual",
+      "first_line": 63,
+      "last_line": 83,
+      "module": "AguaLArenaNamePromotionMemoCalls",
+      "source": {
+        "bytes": 11843,
+        "path": "rocq/AguaLArenaNamePromotionMemoCalls.v",
+        "sha256": "520323823e418221210fca127e17b7eaedb5d1b247680618de21a162bbe1bc6c"
+      },
+      "span_sha256": "6ba666c27be8735bf3b8510a394e77ce4c45a03dba822287499a9840a0640c27",
+      "text": "Theorem pn_find_actual p fuel state key values final memo :\n lookup p \"pn_find\"=Some AguaCheckerSourceFn1310 ->\n NamePromotionMemoPhysical(heap state)memo ->\n invoke p(exec p fuel)\"pn_find\"[encode key;W 0]state=Ok(values,final) ->\n final=state /\\ exists slot steps,\n (values=[W 0;slot;steps] /\\ memo key=None) \\/\n (values=[W 1;slot;steps] /\\ exists result,memo key=Some result /\\\n  memoValue namePromotionMemoSchema(heap state)slot=encode result).\nProof.\n intros Lookup Physical Run;rewrite <-pn_find_literal in Lookup.\n destruct(memo_find_invoke p \"pn_find\" namePromotionMemoSchema fuel state(encode key)(W 0)values final Lookup Run)\n  as[Values[Memory Nonempty]].\n split;[exact Memory|].\n destruct(name_memo_model_cases(heap state)key)as[Empty|[slot[steps[Miss|Hit]]]].\n - rewrite Empty in Values;contradiction.\n - exists slot,steps;left;split;[rewrite Values;exact Miss|].\n   exact(name_memo_model_miss(heap state)memo key slot steps Physical Miss).\n - exists slot,steps;right;split;[rewrite Values;exact Hit|].\n   exact(name_memo_model_hit(heap state)memo key slot steps Physical Hit).\nQed.\n\n"
+    },
+    {
+      "declaration": "pn_put_actual",
+      "first_line": 117,
+      "last_line": 152,
+      "module": "AguaLArenaNamePromotionMemoCalls",
+      "source": {
+        "bytes": 11843,
+        "path": "rocq/AguaLArenaNamePromotionMemoCalls.v",
+        "sha256": "520323823e418221210fca127e17b7eaedb5d1b247680618de21a162bbe1bc6c"
+      },
+      "span_sha256": "65eace514ca28a8c540e0414350554e8693e1ecf841dc6f507e08e41d5b1b1b4",
+      "text": "Theorem pn_put_actual p fuel state key result found slot steps values final memo :\n lookup p \"pn_put\"=Some AguaCheckerSourceFn1311 -> NamePromotionMemoPhysical(heap state)memo ->\n memoFindModel namePromotionMemoSchema(heap state)(encode key)(W 0)=[found;slot;steps] ->\n invoke p(exec p fuel)\"pn_put\"[encode key;W 0;encode result;found;slot]state=Ok(values,final) ->\n values=[W 0] /\\ locals final=locals state /\\\n NamePromotionMemoPhysical(heap final)(namePromotionMemoBind memo key result) /\\\n NameMemoPutEffect(heap state)key result found slot(heap final) /\\ NameMemoWriteFrame(heap state)(heap final).\nProof.\n intros Lookup Physical Probe Run;rewrite <-pn_put_literal in Lookup.\n pose proof(name_memo_physical_to_front(heap state)memo Physical)as Sparse.\n destruct(name_memo_model_cases(heap state)key)as[Empty|[at[distance[Miss|Hit]]]].\n - rewrite Probe in Empty;discriminate.\n - rewrite Probe in Miss;injection Miss as Flag Slot Steps;subst found at distance.\n   destruct(front_memo_put_fresh_invoke p fuel \"pn_put\" namePromotionMemoSchema state(encode key)(encode result)\n    slot steps values final(namePromotionMemoWords memo)Lookup ltac:(discriminate)Sparse\n    (name_memo_key_allowed key)(name_memo_encoded_fit result)Probe Run)\n    as[Values[Locals[After[before[newslot[count[Memory Growth]]]]]]].\n   assert(Effect:NameMemoPutEffect(heap state)key result(W 0)slot(heap final)).\n   { right;split;[reflexivity|exists before,newslot,count;split;assumption]. }\n   split;[exact Values|split;[exact Locals|split]].\n   + apply name_memo_physical_bind_from_front;exact After.\n   + split;[exact Effect|eapply name_memo_put_effect_frame;exact Effect].\n - rewrite Probe in Hit;injection Hit as Flag Slot Steps;subst found at distance.\n   destruct(front_sparse_put_hit p fuel \"pn_put\" namePromotionMemoSchema(memoGrowBlock namePromotionMemoSchema)\n    state(encode key)(encode result)slot steps values final(namePromotionMemoWords memo)\n    Lookup ltac:(discriminate)Sparse(name_memo_key_allowed key)(name_memo_encoded_fit result)Probe Run)\n    as[Values[Locals[Memory After]]].\n   assert(Effect:NameMemoPutEffect(heap state)key result(W 1)slot(heap final)).\n   { left;split;[reflexivity|exact Memory]. }\n   split;[exact Values|split;[exact Locals|split]].\n   + apply name_memo_physical_bind_from_front;exact After.\n   + split;[exact Effect|eapply name_memo_put_effect_frame;exact Effect].\nQed.\n\n(** This is the fresh SECOND probe/put pair. Its input state is whatever\n    actual earlier work produced; no first-probe slot or miss is reused. *)\n"
+    },
+    {
+      "declaration": "NameMemoPutEffect",
+      "first_line": 99,
+      "last_line": 106,
+      "module": "AguaLArenaNamePromotionMemoCalls",
+      "source": {
+        "bytes": 11843,
+        "path": "rocq/AguaLArenaNamePromotionMemoCalls.v",
+        "sha256": "520323823e418221210fca127e17b7eaedb5d1b247680618de21a162bbe1bc6c"
+      },
+      "span_sha256": "46fe033ff6b987eec119538ddcd82e50cf18576c1d65b57e6cdfe0082624942f",
+      "text": "Definition NameMemoPutEffect m(key result:handle NameKind)found slot final : Prop :=\n (found=W 1 /\\ final=memoSetValue namePromotionMemoSchema m slot(encode result)) \\/\n (found=W 0 /\\ exists before newslot count,\n  final=memoFreshMemory namePromotionMemoSchema before newslot(memoStamp namePromotionMemoSchema before)\n   (encode key)(W 0)(encode result)count /\\\n  (before=m \\/ exists moved,memoGrowAt namePromotionMemoSchema(memoStamp namePromotionMemoSchema m)\n   (memoBase namePromotionMemoSchema m)(memoCount namePromotionMemoSchema m)m=Some(before,moved))).\n\n"
+    },
+    {
+      "declaration": "memo_find_invoke",
+      "first_line": 36,
+      "last_line": 48,
+      "module": "AguaLArenaMemoFindFunction",
+      "source": {
+        "bytes": 3356,
+        "path": "rocq/AguaLArenaMemoFindFunction.v",
+        "sha256": "eeea231c24e1ff5c9c048af0f2863e931ca31f97658c85c4d19fd679a4e21a8e"
+      },
+      "span_sha256": "9f3c7b6e1862e5449642921ecd376d023b59de7971b3431ff05abf87a9a139ad",
+      "text": "Theorem memo_find_invoke p name schema fuel s k1 k2 values final :\n  lookup p name=Some (exactMemoFind schema) ->\n  invoke p (exec p fuel) name [k1;k2] s=Ok(values,final) ->\n  values=memoFindModel schema (heap s) k1 k2 /\\ final=s /\\ values<>[].\nProof.\n  intros Lookup Run;apply invoke_body with (fd:=exactMemoFind schema) in Run;[|exact Lookup].\n  destruct Run as [r [last [Body [Values Output]]]];destruct fuel as [|fuel];[discriminate|].\n  change (step p (exec p fuel) (memoFindBody schema) (State (heap s) (localsInit [k1;k2]))=Ok(r,last)) in Body.\n  destruct (memo_find_body p fuel schema (State (heap s) (localsInit [k1;k2])) r last eq_refl Body)\n    as [Memory [returned [Signal [Model Nonempty]]]].\n  subst r;cbn [retVal] in Values;subst values;split;[symmetry;exact Model|].\n  split;[rewrite Memory in Output;destruct s;exact Output|exact Nonempty].\nQed.\n"
+    },
+    {
+      "declaration": "memoValue",
+      "first_line": 23,
+      "last_line": 23,
+      "module": "AguaLArenaMemoLayout",
+      "source": {
+        "bytes": 3619,
+        "path": "rocq/AguaLArenaMemoLayout.v",
+        "sha256": "9fc78bee8f6e8f7d70f840ac020d574b7f620321b0e08d62d30286d1349f9b4c"
+      },
+      "span_sha256": "584cf9ff66c1a79ee30c445a675dfaeb3c9d8e2098df8de1ea03e53ca7de77b4",
+      "text": "Definition memoValue s m j := readWord m (tier0 (memoArray s)) (add (mul j (W 4)) (W 3)).\n"
+    }
+  ],
+  "schema": "name_promotion_arm_reads_f8b23_independent_anchors_v1",
+  "source_only": true
+}
