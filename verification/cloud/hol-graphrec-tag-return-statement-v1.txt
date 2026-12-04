@@ -1,0 +1,41 @@
+PROPOSED STATEMENT ONLY: SOURCE_FITTED_TAG_RECURSOR_REPRESENTATIVE
+No ML theorem implementation, compilation, or HOL acceptance is supplied.
+
+`!S cval env blocks phi rho g rd c slot fvs major ty prefix cv caps i v.
+ let tag=source_callRecursor rd c in
+ let data=source_storedClassData blocks g rd in
+ let levels=source_storedClassLevels blocks g rd phi in
+ let params=source_storedClassParams S cval env phi rho prefix g rd in
+ let member=source_storedClassMember blocks g rd in
+ let D=data tag in let m=member tag in
+ let own=source_getDefault(source_genClasses g)c source_defaultMajor in
+ let domain=source_fittedClassUnion S(LENGTH(source_readClasses rd))data levels params member in
+ SetTheory S /\ EnvModel_pred S env cval /\
+ MEM c(source_readClasses rd) /\ source_generationReady g /\
+ source_genMajor g c(LENGTH(source_genPrefix g))=SOME(fvs,major) /\
+ source_motiveSlot(SourceClassRead(source_genSlots g)[])c=SOME slot /\
+ source_classGenRecTy g c=SOME ty /\
+ GradedDenoted S cval env(source_readAt 0 ty)phi rho /\
+ source_spineFit S cval env phi rho(source_readFields 0(source_genPrefix g))prefix /\
+ source_lfpFormerEntry D env m(source_majorInd own)cv caps /\
+ source_lfpFormerValues S D env cval /\
+ source_nthOption(source_lfpNames D)m=SOME(source_majorInd own) /\
+ source_retainedNames(source_lfpFrozenValues D)(source_lfpFrozenEnv D)cval env /\
+ cv_lparams cv=source_lfpLparams D /\
+ LENGTH(source_majorLevels own)=LENGTH(cv_lparams cv) /\
+ source_getDefault(source_genFormerTys g)c(EBVar 0)=
+  source_instantiateLevels(cv_lparams cv)(source_majorLevels own)(cv_type cv) /\
+ LENGTH(source_majorArgs own)=LENGTH(source_lfpParams D) /\
+ source_majorNumIndices own=LENGTH(source_lfpIndices D m) /\
+ st_mem S(c_unionTagged(st_core S)tag i v)domain ==>
+ ?indices.
+  i=source_classPoint S data levels member tag indices /\
+  LENGTH prefix=LENGTH(source_genPrefix g) /\ LENGTH indices=LENGTH fvs /\
+  source_spineFit S(source_lfpFrozenValues D)(source_lfpFrozenEnv D)
+   (levels tag)(params tag)(source_lfpIndices D m)indices /\
+  source_spineFit S cval env phi rho(source_recursorFields g fvs major)
+   (APPEND prefix(APPEND indices[v])) /\
+  spine_apps S(source_graphRecursorValue S cval env blocks phi rho g rd c fvs major)
+   (APPEND prefix(APPEND indices[v]))=
+   source_fittedGraphAt S cval env blocks phi rho g rd prefix
+    (c_unionTagged(st_core S)tag i v)`
