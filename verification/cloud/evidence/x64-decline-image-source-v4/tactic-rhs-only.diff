@@ -1,0 +1,12 @@
+--- frozen-v3-X64DeclineBytes.v
++++ frozen-v4-X64DeclineBytes.v
+@@ -181,7 +181,8 @@
+   intro Fits; cbn [imageExecutable fetch]; rewrite fetch_at, decode_branch by (try exact Fits; lia).
+   unfold resolveDecoded. change
+     ((if eqb (W (loadBias + startVirtual + 15 + 110)) (W (loadBias + startVirtual + 125))
+-      then Some (JumpIf CB "ca_drv_decline", imagePC loadBias 15) else None) = _).
++      then Some (JumpIf CB "ca_drv_decline", imagePC loadBias 15) else None) =
++      Some (JumpIf CB "ca_drv_decline", imagePC loadBias 15)).
+   replace (loadBias + startVirtual + 15 + 110) with (loadBias + startVirtual + 125) by lia.
+   now rewrite eqb_refl.
+ Qed.

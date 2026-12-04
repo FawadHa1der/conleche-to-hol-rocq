@@ -1,0 +1,155 @@
+{
+  "checked_existing_prerequisites": [
+    {
+      "compile_marker_sha256": "8bd4cb5d997055756b5e798e7087e87bf7f1d0d6c333347040d2ce8e871b4dcf",
+      "compile_receipt_sha256": "ebd05dd8c4558905bf701cc49f412a3e4fe4cf0f6bf5736715b812374b41d545",
+      "existing_source_object_and_receipt_binding_checked": true,
+      "module": "X64Words",
+      "object_sha256": "ec0081ef57b715aa987e0d64a3047538807f968b0bb5be5ce1f0fb4f7f14af22",
+      "source_sha256": "afb35a6e27a05570bcd72e4645f0e38c359c3bdc0d0db339d2a0ced74758c12d"
+    },
+    {
+      "compile_marker_sha256": "321608dfc9f068705bb357559672785113300244642af8d6f32f30189671b427",
+      "compile_receipt_sha256": "a46fa7e82a963e75b9e5b6421d0e00d8567e4f9c1f9463a04bf340488c78679e",
+      "existing_source_object_and_receipt_binding_checked": true,
+      "module": "X64",
+      "object_sha256": "2334ec7f694253edb2a788bba9582eabaa6599ae6554d4d6e0844c36a9927784",
+      "source_sha256": "cfa6d0144c13bd811c80d9de331865eec4004e1a5de79e57816ebdf77ad88c2d"
+    },
+    {
+      "compile_marker_sha256": "b0017adfff051b40a2a7647ba8d04f20f331e1be597adcfb07f3bb6ad071d510",
+      "compile_receipt_sha256": "a4daa4bc5e02a79bb55a41f446e99bd9da3cd5efaf5456f971516e006e7fa541",
+      "existing_source_object_and_receipt_binding_checked": true,
+      "module": "X64Parse",
+      "object_sha256": "4b85dfe981cfe1cfe24e9880b3406889094404b51d2e5c65f458a0e19c534a1c",
+      "source_sha256": "b9050cb51c0aaa8061193e8c5c35092bb1aec1f373f2d2ad112ff0cd691c29a0"
+    },
+    {
+      "compile_marker_sha256": "1082db84b45bcb3e367dfa0f2758b6b1300a513fc1c7cbf01dc83be6a2461b4d",
+      "compile_receipt_sha256": "21e07bdde18015aa9cdc880803ab10f4bc6f4b9fb8cf71bbfc91056a01eb8e21",
+      "existing_source_object_and_receipt_binding_checked": true,
+      "module": "X64Proofs",
+      "object_sha256": "30091f738930a5f2f5077f88cab3ccbee9e4b9171ce7a5cb2d3cb7d5cebfc5ee",
+      "source_sha256": "1085507512a7f9ba83de388e154aa039ee1224517d964f219986a619a351cefd"
+    },
+    {
+      "compile_marker_sha256": "1ca556fa3e1a03d91859c2e7a423ee31e59bf445479abe0b066324f4c6061c97",
+      "compile_receipt_sha256": "be500e4e7a087b5bf50bca075547b79fc2dc2d8b901b07fe90440fe2727644d0",
+      "existing_source_object_and_receipt_binding_checked": true,
+      "module": "X64Layout",
+      "object_sha256": "d699a467775dbd958c39d59e6b8e30d1dc937ff52ae6c58e36123fdcf5e46ec0",
+      "source_sha256": "50e2d708e1c7d04577d21acdbf6c879a4c84f3d37208d7412d239e4a108a9ff5"
+    },
+    {
+      "compile_marker_sha256": "b1e1a00e451a577e3345ccec44e707b927acd974ec293e009c73f8e821b7e19b",
+      "compile_receipt_sha256": "330774fb01a0e9ce17850cbadca9bbb0bfb61ae6470904961e56702579522f9c",
+      "existing_source_object_and_receipt_binding_checked": true,
+      "module": "X64Abi",
+      "object_sha256": "ab21724c7c9e6fd07f681d66702af7e8710afc73f8edeb39c013c55ebf3fa2cb",
+      "source_sha256": "7f12a1a50fe382815df5d8b8058c372b74a8ec7c4ca568d20cb885abcafc339e"
+    }
+  ],
+  "encoding_review": [
+    {
+      "hex": "48b810000000b0050000",
+      "interpretation": "REX.W + B8+RAX; imm64 little-endian6253472382992; Mov64 RAX (Imm driverNeed).",
+      "length": 10,
+      "offset": 0
+    },
+    {
+      "hex": "4939c1",
+      "interpretation": "REX.W=1,REX.B=1,REX.R=0; opcode39 /r; ModRM mod=3,reg=RAX,r/m=R9. Compare R9 minus RAX; operand order matches Cmp (Reg R9) (RM (Reg RAX)).",
+      "length": 3,
+      "offset": 10
+    },
+    {
+      "hex": "726e",
+      "interpretation": "JB rel8 tests CF; signed displacement110 is added to next offset15, yielding offset125. resolveDecoded checks this word address equals the concrete decline label before producing JumpIf CB.",
+      "length": 2,
+      "offset": 13
+    },
+    {
+      "hex": "48c7c000000000",
+      "interpretation": "REX.W C7 /0,register RAX; little-endian imm32 zero is sign-extended to64 through W.",
+      "length": 7,
+      "offset": 125
+    },
+    {
+      "hex": "48c7c201000000",
+      "interpretation": "REX.W C7 /0,register RDX; little-endian imm32 one is sign-extended to64 through W.",
+      "length": 7,
+      "offset": 132
+    },
+    {
+      "hex": "c3",
+      "interpretation": "Near RET; existing scalar semantics reads8 bytes at RSP, jumps to that word and advances RSP by8.",
+      "length": 1,
+      "offset": 139
+    }
+  ],
+  "endpoint_statement": "Theorem actual_image_declines_small_region loadBias d ra :\n  ImageFits loadBias -> U (regs d R9) < driverNeed ->\n  load 8 (dmem d) (regs d RSP) = Some ra ->\n  Eventually (imageExecutable loadBias) (DeclineResult d ra)\n    (State d (imagePC loadBias 0)).",
+  "full_port_complete": false,
+  "image_evidence": {
+    "all_seven_frozen_manifest_entries_checked": true,
+    "both_target_symbols_independently_confirmed": true,
+    "decline_offset": 125,
+    "directory": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/x64-decline-image-source-v1",
+    "elf_bytes": 2711704,
+    "elf_machine": "EM_X86_64",
+    "elf_path": "/workspace/.proof-native/native-tools/validation-v2/upstream-checker/checker",
+    "elf_sha256": "1f435d5f40e0648523c830f0c00c7e3c788df4f9b315cf17f76f24965f1fa9a6",
+    "elf_type": "ET_DYN",
+    "extractor_sha256": "37538875fb0b3f56286e3395460f2d2295778aaee02972f27c5d335785a3088c",
+    "file_start_decimal": 1670966,
+    "file_start_hex": "0x197f36",
+    "image_bytes": 140,
+    "image_sha256": "ed0500e3f9b4e5d361428de03b06276a344e0ec234a509970e1142ec7237796a",
+    "independent_read_method": "Separate Python struct parsing of ELF headers/program headers/section and symbol tables; no invocation or import of the candidate extractor and no disassembler/compiler/native execution.",
+    "literal_bytes_equal_preserved_image_and_actual_elf_slice": true,
+    "load_segment_file_offset": 1493968,
+    "load_segment_flags": 5,
+    "load_segment_virtual_address": 1498064,
+    "manifest_sha256": "bdea7229f29af471ea1cbf201b2cf416a343c1ba284ded15d9d4ba5d328f0eb6",
+    "receipt_sha256": "aebd5401bcbec26865ac076c5cd17daebb358cf2b74a8f5db477355615a16cae",
+    "relocation_entries_independently_checked": 35,
+    "relocation_targets_in_image": 0,
+    "virtual_end_exclusive_hex": "0x198fc2",
+    "virtual_start_hex": "0x198f36"
+  },
+  "limits": [
+    "The SHA-bound ELF extraction and literal comparison are external evidence, not a Rocq theorem about an ELF parser or loader.",
+    "The hand-written limited decoder and existing scalar instruction semantics are not proved refinements of Intel/AMD hardware; canonical addresses, page permissions, executable mappings and faults remain outside this theorem.",
+    "Code is an immutable image separate from modeled data memory. No OS/C-harness/physical-code-fetch correspondence is established.",
+    "Only the six-instruction small-region decline path is covered; bytes at unexecuted offsets15 through124 are preserved but not proved as a full driver path. There is no checker ACCEPT, complete driver, full compiler or foundation correspondence result.",
+    "The new target still needs its first compiler pass and actual recursive independent kernel check. Existing six prerequisite receipts were rechecked; the full previous54-module kernel audit was not rerun."
+  ],
+  "model_review": [
+    "readImmediate validates the full requested prefix length and byte bounds, then folds least-significant byte first. C7 immediates use the signed32 range split; JB uses signed8 displacement. The source contains concrete truncated/invalid/negative/unsupported decoding lemmas, pending kernel checking.",
+    "Each of the six fetch equations is a local lemma derived from imageBytes, decodeSmall, fetch_at and resolveDecoded. The endpoint does not assume a Host, decoded instruction equality, fetch equation, symbolic Contains block or successful endpoint.",
+    "ImageFits requires a nonnegative load bias and a strict no-wrap bound through successor offset140. image_pc_unsigned proves unsigned address arithmetic, and fetch_at computes the correct relative image offset. The load bias is an abstract model parameter, not evidence of an OS mapping.",
+    "Cmp operand order agrees with existing scalar subtraction flags; compared_below reduces the unsigned-size condition to CB/CF=true. The endpoint composes the existing six instruction-step lemmas and returned_result.",
+    "DeclineResult preserves data memory, vector registers and every GPR except RAX/RDX/RSP, sets RAX=0 and RDX=1, advances RSP by8 and returns to the loaded word. It does not claim condition flags are preserved.",
+    "No likely elaboration hazard was identified from source inspection. All22 Proof/Qed bodies remain uncompiled in this review."
+  ],
+  "native_binary_executed": false,
+  "plan": {
+    "frozen_plan_sha256": "ea9c8174c722911a9c9a6dccb68bc68afa31dd91d582a0058d08979ef7f4bc16",
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/x64-decline-byte-plan-v1.json",
+    "sha256": "ea9c8174c722911a9c9a6dccb68bc68afa31dd91d582a0058d08979ef7f4bc16"
+  },
+  "proof_acceptance": false,
+  "proof_tools_run": false,
+  "ready": false,
+  "recorded_utc": "2026-12-04T00:24:29.624643+00:00",
+  "reviewer": "/root/obligation_audit/pending_caller_review",
+  "schema": "x64-decline-byte-independent-source-review-v1",
+  "shared_lock_acquired": false,
+  "status": "Source and artifact inspection completed; no source-level defect found within the stated bounded scalar-model scope.",
+  "target": {
+    "axiom_admission_directives_found": false,
+    "frozen_source_sha256": "893504d47762595bb4d70be05ccc48411a0c7e3c82d81161cee9aa29e2496b85",
+    "path": "/workspace/conleche-to-hol-rocq/rocq/X64DeclineBytes.v",
+    "proof_qed_pairs": 22,
+    "sha256": "893504d47762595bb4d70be05ccc48411a0c7e3c82d81161cee9aa29e2496b85"
+  }
+}

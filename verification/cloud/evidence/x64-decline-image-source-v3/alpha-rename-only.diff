@@ -1,0 +1,13 @@
+--- frozen-v2-X64DeclineBytes.v
++++ frozen-v3-X64DeclineBytes.v
+@@ -136,8 +136,8 @@
+     then Some (JumpIf CB "ca_drv_decline", imagePC loadBias (offset + size))
+     else None
+   end.
+-Definition imageFetch loadBias (at : word) : option (instruction * word) :=
+-  let offset := U at - (loadBias + startVirtual) in
++Definition imageFetch loadBias (pc : word) : option (instruction * word) :=
++  let offset := U pc - (loadBias + startVirtual) in
+   if (0 <=? offset) && (offset <? 140) then
+     match decodeSmall (skipn (Z.to_nat offset) imageBytes) with
+     | Some d => resolveDecoded loadBias (Z.to_nat offset) d

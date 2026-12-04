@@ -129,6 +129,12 @@ origin, not the uncertified extension objects. No proof source or statement
 changed for either resource stop. The complete
 `push-writer-repair-linux-dependencies-v2.json` and corresponding source pins
 must be used in a fresh destination after source review.
+The fresh v4 build is now at
+`/workspace/.proof-native/linux-push-writer-repair-v4`, with outer log
+`/workspace/.proof-native/cloud-bootstrap/push-writer-repair-v4.log`. All 879
+modules have compiled (583 verified copies and 296 new compiles); its recursive
+kernel audit is running. Query passed at 546.76 MiB/13.95 seconds, and Loaded at
+599.06 MiB/22.07 seconds. Inspect the durable final result before advancing.
 No pending target has yet gained Cloud kernel acceptance. Full
 intern, callers, promotion, and their composition remain open.
 
@@ -159,11 +165,18 @@ and root source-map reviews passed. It remains gated on the seven-target audit.
 
 `X64DeclineBytes.v` is a new draft deriving six instruction fetches from the
 exact preserved native ELF's 140-byte small-region decline image. Independent
-encoding and extraction review passed. Its first fresh compiler attempt reused
-six certified artifact54 prerequisites, then failed at line 40 because a string
-notation scope shadowed numeric comparison. No kernel ran; a minimal scope
-repair and versioned source plan are being prepared. This draft addresses only
-the modeled decline path, not hardware, ELF loading or whole-checker behavior.
+encoding and extraction review passed. Its first three attempts failed on
+numeric notation scope, a reserved binder name, and an unresolved tactic
+placeholder. All failures and exact repairs are archived; the 140 bytes and
+22 theorem statements stayed textually unchanged. Fresh v4, with source SHA256
+`2561ecbd08e81e07dbec2340d597db168d078917297345e9adbcfd87f0db399e`, reused six
+certified artifact54 prerequisites, compiled the new target and passed a
+30.30-second recursive kernel audit with all four unsafe categories empty.
+Independent actual-chain/scope review remains pending. See
+`x64-decline-byte-linux-reconstruction-v1.md` and
+`evidence/x64-decline-byte-kernel-pass-v4/`. This proves only the modeled decline
+path; hardware, unified code/data memory, ELF loading and whole-checker
+correspondence remain open.
 
 The two full native Lean default-build workers passed root and independent
 source review (`NATIVE_CORE_BUILDS.md`); neither has run. Root must schedule
