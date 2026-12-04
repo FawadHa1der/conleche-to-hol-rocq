@@ -1,0 +1,55 @@
+{
+  "combined_targets": [
+    "SourceParallelWorkerStopAvailability",
+    "SourceParallelWorkerQueueMutexAvailability",
+    "SourceSchedulerQueueActorHeldReadPhases",
+    "SourceParallelWorkerWaitEntryPhases",
+    "SourceParallelWorkerHeldCountContinuation"
+  ],
+  "compiler_attempted": false,
+  "constructive_bounds": {
+    "count_microsteps_at_most": 9,
+    "ordered_entry_and_count_at_most": 19
+  },
+  "coqdep_attempted": false,
+  "dependency_plan_sha256": "7b347f9d77d69fac97f517c0ea3292d72ed625c9c2904e17ac4ebcafae7cef14",
+  "full_port_complete": false,
+  "historical_checkpoint_sha256": "e1dc5419c741e412f9c1c0631de22b3559946065bd3634b541bb48f346cdec7d",
+  "historical_main_sources_rehashed_unchanged": 4440,
+  "historical_prerequisite_source_matches": 1712,
+  "import_edges": 19598,
+  "kernel_attempted": false,
+  "limitations": [
+    "Conditional on actual successful mutex acquisition; no eventual acquisition or fairness.",
+    "Count completion is finite-schedule existence, not arbitrary interleaving or termination under all schedules.",
+    "Old WaitBoundary is a source origin marker; new Reading PCs are separate and do not establish all old worker invariants.",
+    "Foreign physical stop/count ticks remain unmapped to foreign outer task PCs.",
+    "No zero/nonzero decision, condition wait, wake/reacquire, unlock, recursive StopBegin or StopWait safety projection.",
+    "No native reference identity, hardware execution or final port correspondence.",
+    "No actual coqdep reconciliation, elaboration, assumptions audit or recursive kernel acceptance."
+  ],
+  "module_count": 1717,
+  "preparation_script_sha256": "8103db46642ca864745d99e2e48c67808178587f38f2e1a710b787003f0b15ab",
+  "previous_plan_rows_unchanged": 1716,
+  "previous_plan_sha256": "d0da3aa83a3f314c24f9db633774f9e35c507756763cb20a0fc2fa19c6fcf44d",
+  "proof_acceptance": false,
+  "proof_qed_pairs": 15,
+  "recorded_utc": "2026-12-04T01:21:55.325898+00:00",
+  "schema": 1,
+  "scope": "Additive same-runtime lift of exact held-count phases after constructed ordered false-stop branch. Every read step projects to accepted queue and caller primitives, retains outer fields, and ends with both retained false stop and actual count replies.",
+  "source": "rocq/SourceParallelWorkerHeldCountContinuation.v",
+  "source_dependency_helper_sha256": "e2edb01b96f53cdc9a9111367ea007a1b89ba282a8e94b59baebb14d6ee4145c",
+  "source_lines": 223,
+  "source_only_modules": {
+    "SourceParallelWorkerHeldCountContinuation": "04a55ea5df393ed66f7dfe41279627c03a91113c0ef601479540db724fb99d95",
+    "SourceParallelWorkerQueueMutexAvailability": "fb07e024922de49bbb5a14d7a76cb87bb44902ebb277e2e37d4b7b05915a53e4",
+    "SourceParallelWorkerStopAvailability": "484c1340ebb6fd1d82b784ed52c9390412b71e0ce6b08349e988321beb7db3cb",
+    "SourceParallelWorkerWaitEntryPhases": "b3c3329f48366e8b05fa3d770cdf342abb458b5708248e57c3491900553a61e9",
+    "SourceSchedulerQueueActorHeldReadPhases": "a29f248cf38160b0f02708430e76fe36fe33ab62e56818168e4d895eced24f64"
+  },
+  "source_pins_sha256": "e9d4130c1964597bc350387acd43512b8599040acba39c1b346142d657e9221f",
+  "source_sha256": "04a55ea5df393ed66f7dfe41279627c03a91113c0ef601479540db724fb99d95",
+  "status": "frozen_source_only_pending_independent_review_and_compilation",
+  "upstream_line": 562,
+  "upstream_standalone_commit": "e3fd221f1e43826653e210ff725fb2cc3e0d93f0"
+}

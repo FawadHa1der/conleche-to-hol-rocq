@@ -1,0 +1,59 @@
+{
+  "combined_targets": [
+    "SourceParallelWorkerStopAvailability",
+    "SourceParallelWorkerQueueMutexAvailability",
+    "SourceSchedulerQueueActorHeldReadPhases",
+    "SourceParallelWorkerWaitEntryPhases"
+  ],
+  "compiler_attempted": false,
+  "constructive_bound": {
+    "acquire": 1,
+    "enter": 1,
+    "request": 1,
+    "retained_reply_branch": 1,
+    "stop_invoke": 1,
+    "stop_ticks_at_most": 5,
+    "total_at_most": 10
+  },
+  "coqdep_attempted": false,
+  "dependency_plan_sha256": "d0da3aa83a3f314c24f9db633774f9e35c507756763cb20a0fc2fa19c6fcf44d",
+  "full_port_complete": false,
+  "historical_checkpoint_sha256": "e1dc5419c741e412f9c1c0631de22b3559946065bd3634b541bb48f346cdec7d",
+  "historical_main_sources_rehashed_unchanged": 4440,
+  "historical_prerequisite_sources_checked": 1712,
+  "import_edges": 19576,
+  "kernel_attempted": false,
+  "limitations": [
+    "Actual mutex acquisition is conditional on enabled primitive success; no eventual acquisition or fairness.",
+    "Physical foreign stop ticks are not yet mapped to foreign outer worker PCs.",
+    "The old WaitBoundary is retained as an origin marker; new phases are separate and do not establish preservation of every old worker invariant.",
+    "No arbitrary foreign queue/mutex/record/cursor/counter interleavings in the new continuation.",
+    "Stops at count entry or unlock entry; no count completion, condition wait, wake/reacquire, unlock, recursive StopBegin, StopWait safety projection, native identity or final audit.",
+    "Parser closure/source review is not coqdep reconciliation, elaboration or kernel acceptance."
+  ],
+  "module_count": 1716,
+  "proof_acceptance": false,
+  "proof_qed_pairs": 20,
+  "recorded_utc": "2026-12-04T01:14:06.852829+00:00",
+  "schema": 1,
+  "scope": "Separate ordered outer phases embed old prefixes and use the same combined scheduler/mutex/count/stop fields. Actual mutex acquisition derives Locked resources; the second stop Get is constructed from invocation and ticks, and only its retained false reply selects the exact held-count entry.",
+  "source": "rocq/SourceParallelWorkerWaitEntryPhases.v",
+  "source_dependency_helper_sha256": "e2edb01b96f53cdc9a9111367ea007a1b89ba282a8e94b59baebb14d6ee4145c",
+  "source_lines": 256,
+  "source_only_modules": {
+    "SourceParallelWorkerQueueMutexAvailability": "fb07e024922de49bbb5a14d7a76cb87bb44902ebb277e2e37d4b7b05915a53e4",
+    "SourceParallelWorkerStopAvailability": "484c1340ebb6fd1d82b784ed52c9390412b71e0ce6b08349e988321beb7db3cb",
+    "SourceParallelWorkerWaitEntryPhases": "b3c3329f48366e8b05fa3d770cdf342abb458b5708248e57c3491900553a61e9",
+    "SourceSchedulerQueueActorHeldReadPhases": "a29f248cf38160b0f02708430e76fe36fe33ab62e56818168e4d895eced24f64"
+  },
+  "source_pins_sha256": "83a7311a1e76b9e9d7bd4e36f88ba434c97249711a7aa8f6784115cc75ad9ebc",
+  "source_preparation_script_sha256": "694bb6e6d8b6e54390e52c67873e0ff126628709dc0d1d5cd3ab88deb1dd878e",
+  "source_sha256": "b3c3329f48366e8b05fa3d770cdf342abb458b5708248e57c3491900553a61e9",
+  "status": "frozen_source_only_pending_independent_review_and_compilation",
+  "upstream_lines": [
+    561,
+    562
+  ],
+  "upstream_source_sha256": "81cb17cb6680554b59f3b95d4ef2865814f32d7d714178612caa8d0a4d6df787",
+  "upstream_standalone_commit": "e3fd221f1e43826653e210ff725fb2cc3e0d93f0"
+}
