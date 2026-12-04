@@ -1,0 +1,201 @@
+{
+  "AguaLArenaTypedNamePromotionChecked": {
+    "direct_imports": [
+      "AguaLArenaHandle",
+      "AguaLArenaNamePromotionMemoCodec",
+      "AguaLArenaTypedNameLevelStore",
+      "AguaLArenaTypedNameOperations",
+      "AguaLArenaTypedNamePersistentOps"
+    ],
+    "line_count": 102,
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNamePromotionChecked.v",
+    "print_assumptions_targets": [
+      "AguaLArenaTypedNamePromotionChecked.n_promote_zero",
+      "AguaLArenaTypedNamePromotionChecked.n_promote_persistent",
+      "AguaLArenaTypedNamePromotionChecked.n_promote_memo_hit",
+      "AguaLArenaTypedNamePromotionChecked.n_promote_anon_zero_remaining",
+      "AguaLArenaTypedNamePromotionChecked.n_promote_string_miss",
+      "AguaLArenaTypedNamePromotionChecked.n_promote_number_miss",
+      "AguaLArenaTypedNamePromotionChecked.n_promote_finish_success",
+      "AguaLArenaTypedNamePromotionChecked.n_promote_finish_bind_here"
+    ],
+    "proof_qed_pairs": 8,
+    "sha256": "58209cfc67bde1360eafac2f8c3ba06b8cd040c14ba54c1c981f4345caf87c77",
+    "statements": {
+      "n_promote_anon_zero_remaining": {
+        "sha256": "f80d3b7d5365730edaa7813c45f7f6b34ab32ad7f2b1d4b16af752ebfe61dab4",
+        "text": "Theorem n_promote_anon_zero_remaining hashes memo st h :\n persistent h=false -> memo h=None -> nStoreView st h=Some NAnonymous ->\n nPromoteChecked hashes(Datatypes.S O)memo st h=nPromoteFinish hashes memo st h NAnonymous."
+      },
+      "n_promote_finish_bind_here": {
+        "sha256": "4240814f6e04c73028b98fd0c5687d2429409dbfe3736eb117fdc9bf5f76df12",
+        "text": "Theorem n_promote_finish_bind_here hashes memo st original view nextMemo result after :\n nPromoteFinish hashes memo st original view=Some(nextMemo,result,after) -> nextMemo original=Some result."
+      },
+      "n_promote_finish_success": {
+        "sha256": "77289a26679ab53dbeb8102a41f0f7fc5d5172bf2cb3c4b34aca923dc3a7a985",
+        "text": "Theorem n_promote_finish_success hashes memo st original view nextMemo result after :\n nPromoteFinish hashes memo st original view=Some(nextMemo,result,after) ->\n nPersistentInternChecked hashes st view=Some(result,after) /\\\n nextMemo=namePromotionMemoBind memo original result."
+      },
+      "n_promote_memo_hit": {
+        "sha256": "46f8d3193d5843e4c118de672d5a9f8787b5105fcf703a934f5e5201edcdcfdd",
+        "text": "Theorem n_promote_memo_hit hashes fuel memo st h result : persistent h=false -> memo h=Some result ->\n nPromoteChecked hashes(Datatypes.S fuel)memo st h=Some(memo,result,st)."
+      },
+      "n_promote_number_miss": {
+        "sha256": "f0e380e04e01941bfb64f7aa21040b7fd18d1d732ba913c30806cdaab29ee9ce",
+        "text": "Theorem n_promote_number_miss hashes fuel memo st h parent number :\n persistent h=false -> memo h=None -> nStoreView st h=Some(NNumber parent number) ->\n nPromoteChecked hashes(Datatypes.S fuel)memo st h=\n match nPromoteChecked hashes fuel memo st parent with\n |Some(nextMemo,promoted,middle)=>nPromoteFinish hashes nextMemo middle h(NNumber promoted number)\n |None=>None end."
+      },
+      "n_promote_persistent": {
+        "sha256": "b0b1be69625603b0aef88370a0497146e6d4f040a67430b45e3e689a2aca2a11",
+        "text": "Theorem n_promote_persistent hashes fuel memo st h : persistent h=true ->\n nPromoteChecked hashes(Datatypes.S fuel)memo st h=Some(memo,h,st)."
+      },
+      "n_promote_string_miss": {
+        "sha256": "e5fa19323a04d039fa76cecbe1fe6981b16f630f15fa9fe1e6c8be7cc5b657ec",
+        "text": "Theorem n_promote_string_miss hashes fuel memo st h parent payload :\n persistent h=false -> memo h=None -> nStoreView st h=Some(NString parent payload) ->\n nPromoteChecked hashes(Datatypes.S fuel)memo st h=\n match nPromoteChecked hashes fuel memo st parent with\n |Some(nextMemo,promoted,middle)=>nPromoteFinish hashes nextMemo middle h(NString promoted payload)\n |None=>None end."
+      },
+      "n_promote_zero": {
+        "sha256": "28b154e049d697656448bfbae3b090cae91a489d6e9c8daa10a20fa156475471",
+        "text": "Theorem n_promote_zero hashes memo st h : nPromoteChecked hashes O memo st h=None."
+      }
+    }
+  },
+  "AguaLArenaTypedNamePromotionExtension": {
+    "direct_imports": [
+      "AguaLArenaHandle",
+      "AguaLArenaTypedNameDenotation",
+      "AguaLArenaTypedNameInternAppend",
+      "AguaLArenaTypedNameLevelStore",
+      "AguaLArenaTypedNameOperations",
+      "AguaLArenaTypedNamePersistentDenotation",
+      "AguaLArenaTypedNamePersistentOps",
+      "AguaLArenaTypedNamePersistentOverlays",
+      "AguaLArenaTypedNamePersistentWF",
+      "AguaLArenaTypedNameProjection",
+      "AguaLArenaTypedNamePromotionWF",
+      "AguaLArenaTypedNameRank",
+      "AguaLArenaTypedNameStringBytes"
+    ],
+    "line_count": 116,
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNamePromotionExtension.v",
+    "print_assumptions_targets": [
+      "AguaLArenaTypedNamePromotionExtension.n_promotion_extension_refl",
+      "AguaLArenaTypedNamePromotionExtension.n_promotion_extension_live",
+      "AguaLArenaTypedNamePromotionExtension.n_promotion_extension_trans",
+      "AguaLArenaTypedNamePromotionExtension.n_promotion_checked_extension",
+      "AguaLArenaTypedNamePromotionExtension.n_promotion_checked_state"
+    ],
+    "proof_qed_pairs": 5,
+    "sha256": "6a72bde5118d500116f6f5391b5ddf8844e6927ed2e75eee5f22f220553a8f72",
+    "statements": {
+      "n_promotion_checked_extension": {
+        "sha256": "8a29e5d20a9d1b04de46870855fae6ddf5c1fe834b3c4f9516b206d57f30c772",
+        "text": "Theorem n_promotion_checked_extension hashes st rank view result after :\n NPromotionWFAt hashes st rank -> NViewOK st view -> NViewPersistent view ->\n nPersistentInternChecked hashes st view=Some(result,after) ->\n NPromotionWFAt hashes after(nPersistentInternRank st rank view) /\\\n NPromotionExtension st rank after(nPersistentInternRank st rank view) /\\\n persistent result=true /\\ nStoreView after result=Some view."
+      },
+      "n_promotion_checked_state": {
+        "sha256": "aa14edd702c4efd672fe260c44e58d0ecfbc4049a5c00d4ef071d1a083ead22d",
+        "text": "Theorem n_promotion_checked_state hashes st rank view result after :\n NPromotionWFAt hashes st rank -> NStoreNumbersFit st -> NStoreStringsValid st ->\n NViewOK st view -> NViewPersistent view -> NViewNumbersFit view -> NViewStringsValid view ->\n nPersistentInternChecked hashes st view=Some(result,after) ->\n NPromotionWFAt hashes after(nPersistentInternRank st rank view) /\\\n NPromotionExtension st rank after(nPersistentInternRank st rank view) /\\\n NStoreNumbersFit after /\\ NStoreStringsValid after /\\\n persistent result=true /\\ nStoreView after result=Some view."
+      },
+      "n_promotion_extension_live": {
+        "sha256": "67c89d623bf843c0d4c5eb346b5ccecb5ff531343b8f582edeec151518caa431",
+        "text": "Theorem n_promotion_extension_live before beforeRank after afterRank :\n NPromotionExtension before beforeRank after afterRank ->\n forall h,NLive before h -> NLive after h."
+      },
+      "n_promotion_extension_refl": {
+        "sha256": "6b299099fe65fc660ca95d41bf34f4833fa558530dfa41b7f438013edf65b8fd",
+        "text": "Theorem n_promotion_extension_refl st rank : NPromotionExtension st rank st rank."
+      },
+      "n_promotion_extension_trans": {
+        "sha256": "38532f948281a91d504ba66736ee30a294e8589d6ca515fc2177da4b8b0c62b3",
+        "text": "Theorem n_promotion_extension_trans first firstRank middle middleRank last lastRank :\n NPromotionExtension first firstRank middle middleRank ->\n NPromotionExtension middle middleRank last lastRank ->\n NPromotionExtension first firstRank last lastRank."
+      }
+    }
+  },
+  "AguaLArenaTypedNamePromotionMeaning": {
+    "direct_imports": [
+      "AguaLArenaHandle",
+      "AguaLArenaTypedNameDenotation",
+      "AguaLArenaTypedNameInternAppend",
+      "AguaLArenaTypedNameLevelStore",
+      "AguaLArenaTypedNamePersistentOps",
+      "AguaLArenaTypedNameRank",
+      "Syntax"
+    ],
+    "line_count": 92,
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNamePromotionMeaning.v",
+    "print_assumptions_targets": [
+      "AguaLArenaTypedNamePromotionMeaning.n_promotion_anon_view_ok",
+      "AguaLArenaTypedNamePromotionMeaning.n_promotion_string_view_ok",
+      "AguaLArenaTypedNamePromotionMeaning.n_promotion_number_view_ok",
+      "AguaLArenaTypedNamePromotionMeaning.n_promotion_rebuilt_anon",
+      "AguaLArenaTypedNamePromotionMeaning.n_promotion_rebuilt_string",
+      "AguaLArenaTypedNamePromotionMeaning.n_promotion_rebuilt_number"
+    ],
+    "proof_qed_pairs": 6,
+    "sha256": "9431576e6972655e26085cf21df19dbd055cd0768ddc382d7e2f650932827aac",
+    "statements": {
+      "n_promotion_anon_view_ok": {
+        "sha256": "cda441ff76d0f810e0aec42298ad51e545333ef28cbbb08d0d3a6a6cedbe4988",
+        "text": "Theorem n_promotion_anon_view_ok st :\n NViewOK st NAnonymous /\\ NViewPersistent NAnonymous."
+      },
+      "n_promotion_number_view_ok": {
+        "sha256": "212e65e5b8e0b97c9bb5f9c19da9467decb99d5f8ea7fdec93db88cb9ab43304",
+        "text": "Theorem n_promotion_number_view_ok st parent number :\n NLive st parent -> persistent parent=true ->\n NViewOK st(NNumber parent number) /\\ NViewPersistent(NNumber parent number)."
+      },
+      "n_promotion_rebuilt_anon": {
+        "sha256": "130ac90945f82e1ecb3ac2ac8e08a1250d61aa30c2d782b0a3026b5232f79a83",
+        "text": "Theorem n_promotion_rebuilt_anon before after beforeRank afterRank original returned :\n NRankAt before beforeRank -> NRankAt after afterRank ->\n nStoreView before original=Some NAnonymous ->\n nStoreView after returned=Some NAnonymous ->\n nDenote after returned=nDenote before original."
+      },
+      "n_promotion_rebuilt_number": {
+        "sha256": "74e7552d97b3e892d0114e6ae451c919f83f07e095d8e51d52a9683c37733c2b",
+        "text": "Theorem n_promotion_rebuilt_number before after beforeRank afterRank original returned\n parent promoted number :\n NRankAt before beforeRank -> NRankAt after afterRank ->\n nStoreView before original=Some(NNumber parent number) ->\n nStoreView after returned=Some(NNumber promoted number) ->\n nDenote after promoted=nDenote before parent ->\n nDenote after returned=nDenote before original."
+      },
+      "n_promotion_rebuilt_string": {
+        "sha256": "c1897bb135461ece1e7ecd8c36a6e8053342c3334efbc94b0c87c6fae30085e9",
+        "text": "Theorem n_promotion_rebuilt_string before after beforeRank afterRank original returned\n parent promoted payload :\n NRankAt before beforeRank -> NRankAt after afterRank ->\n nStoreView before original=Some(NString parent payload) ->\n nStoreView after returned=Some(NString promoted payload) ->\n nDenote after promoted=nDenote before parent ->\n nDenote after returned=nDenote before original."
+      },
+      "n_promotion_string_view_ok": {
+        "sha256": "5334cee176d4f14ef0ccece5e3105275dc97e67487800952592de197fcb3ac4d",
+        "text": "Theorem n_promotion_string_view_ok st parent payload :\n NLive st parent -> persistent parent=true ->\n NViewOK st(NString parent payload) /\\ NViewPersistent(NString parent payload)."
+      }
+    }
+  },
+  "AguaLArenaTypedNamePromotionSuccess": {
+    "direct_imports": [
+      "AguaLArenaHandle",
+      "AguaLArenaNamePromotionMemoCodec",
+      "AguaLArenaNamePromotionMemoSound",
+      "AguaLArenaTypedNameDenotation",
+      "AguaLArenaTypedNameInternAppend",
+      "AguaLArenaTypedNameLevelStore",
+      "AguaLArenaTypedNameOperations",
+      "AguaLArenaTypedNamePersistentOps",
+      "AguaLArenaTypedNamePersistentOverlays",
+      "AguaLArenaTypedNameProjection",
+      "AguaLArenaTypedNamePromotionChecked",
+      "AguaLArenaTypedNamePromotionExtension",
+      "AguaLArenaTypedNamePromotionMeaning",
+      "AguaLArenaTypedNamePromotionWF",
+      "AguaLArenaTypedNameRank",
+      "AguaLArenaTypedNameStringBytes"
+    ],
+    "line_count": 172,
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNamePromotionSuccess.v",
+    "print_assumptions_targets": [
+      "AguaLArenaTypedNamePromotionSuccess.n_promote_checked_success",
+      "AguaLArenaTypedNamePromotionSuccess.n_promote_checked_empty_success",
+      "AguaLArenaTypedNamePromotionSuccess.n_promote_checked_denotes"
+    ],
+    "proof_qed_pairs": 3,
+    "sha256": "395c3a697c689d64da7742ff647c67246fce617d24f34fc1811ad6759d78745f",
+    "statements": {
+      "n_promote_checked_denotes": {
+        "sha256": "12ab68560ce780584b102bb88198cf173bad9af6484e4aa71b656309d85244db",
+        "text": "Theorem n_promote_checked_denotes hashes fuel memo st rank h nextMemo result after :\n NPromotionWFAt hashes st rank -> NStoreNumbersFit st -> NStoreStringsValid st ->\n NamePromotionMemoSound st memo -> NLive st h ->\n nPromoteChecked hashes fuel memo st h=Some(nextMemo,result,after) ->\n exists name,nDenote st h=Some name /\\ nDenote after result=Some name."
+      },
+      "n_promote_checked_empty_success": {
+        "sha256": "84b3dca21c7093da83f193d13f7f21f4b653c45c9d32160afad9e9b32c043716",
+        "text": "Theorem n_promote_checked_empty_success hashes fuel st rank h nextMemo result after :\n NPromotionWFAt hashes st rank -> NStoreNumbersFit st -> NStoreStringsValid st -> NLive st h ->\n nPromoteChecked hashes fuel namePromotionMemoEmpty st h=Some(nextMemo,result,after) ->\n exists afterRank,NPromotionPost hashes st rank h nextMemo result after afterRank."
+      },
+      "n_promote_checked_success": {
+        "sha256": "e3e6a0a9da8ad6d2b5d3cd5b152b3d920059ea49bc9973c4414eec683af23a9f",
+        "text": "Theorem n_promote_checked_success hashes fuel :\n forall memo st rank h nextMemo result after,\n NPromotionWFAt hashes st rank -> NStoreNumbersFit st -> NStoreStringsValid st ->\n NamePromotionMemoSound st memo -> NLive st h ->\n nPromoteChecked hashes fuel memo st h=Some(nextMemo,result,after) ->\n exists afterRank,NPromotionPost hashes st rank h nextMemo result after afterRank."
+      }
+    }
+  }
+}

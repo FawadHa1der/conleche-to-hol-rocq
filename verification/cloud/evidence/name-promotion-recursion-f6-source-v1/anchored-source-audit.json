@@ -1,0 +1,88 @@
+{
+  "anonymous_child_calls": 0,
+  "branch_correspondence": [
+    {
+      "case": "fuel_zero_before_persistent",
+      "typed": "|O=>None",
+      "upstream": "| 0, _ => fail (.internal \"fuel exhausted: promoteN\")"
+    },
+    {
+      "case": "persistent_identity",
+      "typed": "if persistent h then Some(memo,h,st) else",
+      "upstream": "if h.isPersistent then pure (m, h)"
+    },
+    {
+      "case": "scratch_memo_hit_before_view",
+      "typed": "|Some result=>Some(memo,result,st)",
+      "upstream": "| some r => pure (m, r)"
+    },
+    {
+      "case": "anonymous_no_child_recursion",
+      "typed": "|Some NAnonymous=>nPromoteFinish hashes memo st h NAnonymous",
+      "upstream": "| .anonymous => do pure (m, \u2190 internPersistentN .anonymous)"
+    },
+    {
+      "case": "string_parent_predecessor_then_rebuild",
+      "typed": "nPromoteChecked hashes rest memo st parent; nPromoteFinish hashes nextMemo middle h(NString promoted payload)",
+      "upstream": "let (m, p) \u2190 promoteN m fuel p; internPersistentN (.str p s)"
+    },
+    {
+      "case": "number_parent_predecessor_then_rebuild",
+      "typed": "nPromoteChecked hashes rest memo st parent; nPromoteFinish hashes nextMemo middle h(NNumber promoted number)",
+      "upstream": "let (m, p) \u2190 promoteN m fuel p; internPersistentN (.num p n)"
+    },
+    {
+      "case": "override_original_key_in_returned_memo",
+      "typed": "Some(namePromotionMemoBind memo original result,result,after)",
+      "upstream": "pure ({ m with nM := m.nM.insert h r }, r)"
+    }
+  ],
+  "checked_finish": {
+    "text": "Definition nPromoteFinish hashes memo st original view\n : option(NamePromotionMemo*handle NameKind*NStore) :=\n match nPersistentInternChecked hashes st view with\n |Some(result,after)=>Some(namePromotionMemoBind memo original result,result,after)\n |None=>None end.",
+    "text_sha256": "9a850605b70843ac0232f2b1e0108ef9a92e3c5a1c33329dfd07be2d776ec290"
+  },
+  "compiler_coqdep_kernel_hol_native_or_runtime_used": false,
+  "exact_child_calls": 2,
+  "formal_upstream_correspondence_or_proof_acceptance": false,
+  "full_port_complete": false,
+  "model": {
+    "path": "/workspace/conleche-to-hol-rocq/rocq/AguaLArenaTypedNamePromotionChecked.v",
+    "sha256": "58209cfc67bde1360eafac2f8c3ba06b8cd040c14ba54c1c981f4345caf87c77",
+    "text": "Fixpoint nPromoteChecked (hashes:NameHashPrimitives)(fuel:nat)\n (memo:NamePromotionMemo)(st:NStore)(h:handle NameKind)\n : option(NamePromotionMemo*handle NameKind*NStore) :=\n match fuel with\n |O=>None\n |Datatypes.S rest=>\n  if persistent h then Some(memo,h,st) else\n  match memo h with\n  |Some result=>Some(memo,result,st)\n  |None=>match nStoreView st h with\n   |None=>None\n   |Some NAnonymous=>nPromoteFinish hashes memo st h NAnonymous\n   |Some(NString parent payload)=>\n    match nPromoteChecked hashes rest memo st parent with\n    |Some(nextMemo,promoted,middle)=>nPromoteFinish hashes nextMemo middle h(NString promoted payload)\n    |None=>None end\n   |Some(NNumber parent number)=>\n    match nPromoteChecked hashes rest memo st parent with\n    |Some(nextMemo,promoted,middle)=>nPromoteFinish hashes nextMemo middle h(NNumber promoted number)\n    |None=>None end\n   end\n  end\n end.",
+    "text_sha256": "6295bd466c24882b0d72960e255a4d914baa2da475020d9336631310395a88fe"
+  },
+  "ordered_model_markers": [
+    "|O=>None",
+    "|Datatypes.S rest=>",
+    "if persistent h then Some(memo,h,st) else",
+    "match memo h with",
+    "|Some result=>Some(memo,result,st)",
+    "|None=>match nStoreView st h with",
+    "|None=>None",
+    "|Some NAnonymous=>nPromoteFinish hashes memo st h NAnonymous",
+    "|Some(NString parent payload)=>",
+    "|Some(NNumber parent number)=>"
+  ],
+  "ordered_upstream_markers": [
+    "| 0, _ => fail (.internal \"fuel exhausted: promoteN\")",
+    "| fuel + 1, h => do",
+    "if h.isPersistent then pure (m, h)",
+    "match m.nM[h]? with",
+    "| some r => pure (m, r)",
+    "match \u2190 viewN h with",
+    "| .anonymous => do pure (m, \u2190 internPersistentN .anonymous)",
+    "| .str p s => do",
+    "| .num p n => do",
+    "pure ({ m with nM := m.nM.insert h r }, r)"
+  ],
+  "representation_boundary": "Name-component projection only: fixed-width typed handle keys, exact Nat number payload, established UTF8-byte name payload, concrete persistent checked interning and pointwise overriding memo. Option forgets source error identity; other PMemo/AState fields are outside this model.",
+  "schema": "name_promotion_recursion_f6_anchored_source_audit_v1",
+  "semantic_proof_boundary": "Main theorem derives child live/persistent/canonical result by fuel induction from initial eleven-clause WF, overlays, memo soundness and live input. Existential ranks and old-live transports are conclusions. No physical execution, capacities sufficient for totality, fuel/runtime equivalence, clear or reset claimed.",
+  "upstream": {
+    "first_line": 88,
+    "path": "/workspace/upstream-con-agua/vendor/con-ron/ConRon/Arena/Promote.lean",
+    "sha256": "d5d661ab901a1c5ad7e91d42f262e5b00d4ae3e53385511a905a3e6e04a72bfc",
+    "text": "def promoteN (m : PMemo) : Nat \u2192 NIdx \u2192 AM (PMemo \u00d7 NIdx)\n  | 0, _ => fail (.internal \"fuel exhausted: promoteN\")\n  | fuel + 1, h => do\n    if h.isPersistent then pure (m, h)\n    else\n      match m.nM[h]? with\n      | some r => pure (m, r)\n      | none => do\n        let (m, r) \u2190\n          match \u2190 viewN h with\n          | .anonymous => do pure (m, \u2190 internPersistentN .anonymous)\n          | .str p s => do\n            let (m, p) \u2190 promoteN m fuel p\n            pure (m, \u2190 internPersistentN (.str p s))\n          | .num p n => do\n            let (m, p) \u2190 promoteN m fuel p\n            pure (m, \u2190 internPersistentN (.num p n))\n        pure ({ m with nM := m.nM.insert h r }, r)\n\n",
+    "text_sha256": "751ff4b50a8c863ee7c138c1ce275b441600a27aa8dc01a128d1bd6bd8050565"
+  }
+}
