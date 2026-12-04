@@ -118,6 +118,14 @@ progress is not claimed restored by that mapping.
   the printed names, and passes fourteen pure checks plus root source review.
   This is a future reconstruction map, not an accepted replay or a resolution
   of historical registry identity. See `hol-after-242-reconstruction-design-v2.md`.
+  The first 100-source replay implementation remains unexecuted and was rejected
+  in independent review. Its source ownership, 516 exports, 106-command recipe,
+  prior-state checks and corrected terminal inventories passed source review,
+  but raw receipt parsing accepted boolean/float aliases for integer fields and
+  duplicate JSON keys. All synthetic counterexamples and the earlier terminal
+  inventory draft are preserved. A separate v2 correction is authorized; no
+  additional HOL replay or acceptance follows from these tests. See
+  `hol-remaining100-root-source-disposition-v1.json`.
 
 ## Reconstruction and remaining work
 
