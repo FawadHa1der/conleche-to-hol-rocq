@@ -94,9 +94,12 @@ progress is not claimed restored by that mapping.
   sampled peak RSS 251,662,336 bytes. The complete 131-file archive passed
   readback verification; see `hol-checked-parts4-actual-milestone-v1.md`.
   The next static32 recipe passed root and independent source review and 13
-  isolated tests. Its 32 sources and 137 exact exports are queued for actual
-  replay under a predeclared 840-second cumulative cap, 1 GiB RSS and 7 GiB
-  reserve. See `static32-root-launch-plan-v1.json`; no result is claimed.
+  isolated tests, then completed all 38 actual commands with collected outer
+  exit zero. Strict and independent raw audits accepted all 137 closed exports
+  and exact prior state. The fresh mathematical prefix is now 242 units, with
+  three axioms, 1,555 definitions and 34 rewrites; 32 definitions were added.
+  Runtime was 321.63 seconds, sampled peak RSS 256,397,312 bytes. All 749 archive
+  members passed readback checks. See `hol-static32-actual-milestone-v1.json`.
   Its first completed-result auditor was rejected before use: shared hash
   memoization could miss a late source/object/executable mutation. All three
   counterexamples and the unchanged candidate are preserved in
@@ -106,7 +109,8 @@ progress is not claimed restored by that mapping.
   source review, 65 supplied and five independent tests. It rehashes all bound
   evidence at the end and rejects nested directory symlinks. The actual replay
   gate binds this verifier explicitly in `static32-root-execution-gate-v1.json`;
-  no static32 proof result has been accepted.
+  the actual cohort subsequently passed that verifier and a separate raw
+  term/resource/archive review. Historical registry446 and stage2 are not accepted.
   The source-only reconstruction map after this prospective prefix now binds
   all 516 exports from 100 remaining mathematical sources. Its first version
   missed ten unqualified stage1-success names and was rejected. Version 2
