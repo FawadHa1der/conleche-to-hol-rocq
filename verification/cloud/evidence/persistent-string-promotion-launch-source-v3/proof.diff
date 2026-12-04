@@ -1,0 +1,12 @@
+--- historical/n_persistent_fresh_absent.v
++++ successor/n_persistent_fresh_absent.v
+@@ -49,7 +49,8 @@
+ Lemma n_persistent_fresh_absent st v:nPersistentCapOK st v->nStoreView st(nPersistentFresh st v)=None.
+ Proof.
+  intro Cap;unfold nStoreView;rewrite(n_persistent_fresh_persistent st v Cap).
+- apply n_at_new_absent;apply n_fresh_at_new;[exact n_persistent_tier|exact Cap].
++ exact(n_at_new_absent(nPers st)v(nPersistentFresh st v)
++  (n_fresh_at_new(nPers st)v(HW 0)n_persistent_tier Cap)).
+ Qed.
+ Lemma n_persistent_append_new_view hashes st v:nPersistentCapOK st v->
+  nStoreView(nPersistentAppend hashes st v)(nPersistentFresh st v)=Some v.
