@@ -1,0 +1,39 @@
+{
+  "schema": "prefix1713_preparation_controls_independent_review_attempt01",
+  "start": {
+    "tool": "exec_command",
+    "arguments": {
+      "cmd": "python3 -I -B verification/cloud/evidence/review-prefix1713-preparation-controls-v2.py",
+      "workdir": "/workspace/conleche-to-hol-rocq",
+      "yield_time_ms": 1000,
+      "max_output_tokens": 2500
+    },
+    "tool_result": {
+      "chunk_id": "869297",
+      "wall_time_seconds": 1.001220478,
+      "session_id": 23122,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  "terminal": {
+    "tool": "write_stdin",
+    "arguments": {
+      "session_id": 23122,
+      "chars": "",
+      "yield_time_ms": 1000,
+      "max_output_tokens": 2500
+    },
+    "tool_result": {
+      "chunk_id": "b3b666",
+      "wall_time_seconds": 0.000025694,
+      "exit_code": 1,
+      "original_token_count": 98,
+      "output": "Traceback (most recent call last):\n  File \"/workspace/conleche-to-hol-rocq/verification/cloud/evidence/review-prefix1713-preparation-controls-v2.py\", line 200, in <module>\n    need(row['pid']==int(text.split(' ',1)[0]) and row['state']==fields[0] and row['ppid']==int(fields[1]) and\n                                                                               ~~~^^^^^^^^\nKeyError: 'ppid'\n"
+    }
+  },
+  "diagnosis": "Reviewer-only schema error: saved new group scan rows contain pid/state/pgrp/start_ticks/raw_stat, not a separate ppid field. The checker stopped before output-directory creation after bounded control/receipt/resource checks. No preparation inconsistency or proof failure inferred.",
+  "candidate_or_proof_failure": false,
+  "proof_acceptance": false,
+  "full_port_complete": false
+}
