@@ -1,0 +1,59 @@
+{
+  "schema": "source_only_anyfuel_row_tag_exact_statement_peer_review_v1",
+  "status": "exact_statement_design_consistent_no_source_level_premise_mismatch_found",
+  "reviewer": "/root/hol_audit/anyfuel_premise_review",
+  "statement_sha256": "6d41afb488ed4b57fc90b0e33d333ff86de512a08fcb4fa352cf40ad58f04a13",
+  "quoted_term_sha256": "3db367e86684ebc8521a31d43513f6890455300291e17a61dcac3bc7a229c1c3",
+  "design_sha256": "6402d3d15ef406a7a7e1354c3ad67ac8b076c15229f6046ab291fb6ed01ec1f9",
+  "input_sha256": {
+    "verification/cloud/hol-anyfuel-row-tag-representative-statement-v1.txt": "6d41afb488ed4b57fc90b0e33d333ff86de512a08fcb4fa352cf40ad58f04a13",
+    "verification/cloud/HOL_ANYFUEL_PREMISE_AUDIT_AND_ROW_TAG_PROPOSAL_V1.md": "6402d3d15ef406a7a7e1354c3ad67ac8b076c15229f6046ab291fb6ed01ec1f9",
+    "hol-light/source_fitted_tag_recursor_representative.ml": "00237f249182193844a34a6632356d3f459e2aeb9b7ade82a4d6d2265a34f1f3",
+    "hol-light/source_anyfuel_container_history_services.ml": "2b9d4a1ccb4f9ea44e94c37420a34f15fffccb6b0b8f53fb4dfb265b40e9821f",
+    "hol-light/source_container_history_state.ml": "1702b4aa7f25a809e9218deb82dc2d0112ec025450dc4417853400dc6ca0b0ae",
+    "hol-light/graded_kernel.ml": "4f037d7be1a16a90111aa657548c979a6658a4b89a91586c8cbcb92164e2f5a7",
+    "hol-light/source_rec_selected_assignment.ml": "ffb0b451452e7055afaf8a8c01dd49637fb66570bb65ec6bd852134ebc7917c5",
+    "hol-light/source_rec_typecheck.ml": "f18b7ba55b0a1e561210c44b03bc37a258db86d30d35c9c046b1332e683cbec1",
+    "hol-light/source_rec_indices.ml": "24c8633f9cc2e03de72a0f7e272636d24785520b5bb5e45d0038e7d9c9e704f9",
+    "hol-light/source_anyfuel_container_history_graph_member.ml": "b84112576dce160f5dc6ccb1f8517e464ca8905d482dae1149b3262f8ce533f7",
+    "hol-light/source_selected_motive_run.ml": "b5282496e67203535998d75157f5e76fb517e171a124a13510dec304d4d645f1",
+    "hol-light/source_anyfuel_container_callee_metadata.ml": "3d55728221da5a5d2562a29e86f2e2db5a8a64ba14fcb3299d68938c2aa5b24b",
+    "hol-light/source_container_executed_call_member.ml": "bd09b17154b0abf2662a1b6c3559788ba76910774a7157dc8f551d5db972701b",
+    "hol-light/source_container_call_records.ml": "7555ad1786a548ee6981fbeff93fa2bc838672e73bcdadc1b56d29beff67ada0",
+    "hol-light/source_container_lfp_state.ml": "8fb526cd5173b95d07f955f51f3f52c2e4042fe5ce30fed4a21dd8c2488681b5",
+    "hol-light/source_stored_prior_records.ml": "9063f34be3025ea8041c8a605fbd5a7ff5ea87b94dd850621dc3af6d64c4034a",
+    "hol-light/source_stored_lfp_state.ml": "ead7a0bfb3dc545c385bbe763f40fe23bf6f57b40951807af36bf371c471ddb5",
+    "hol-light/source_graph_rec_assignment.ml": "a38a7ebb38377644ff1f55c6715542dcecc4a7dc157813b99b460bcb7e310c96"
+  },
+  "scope": "Source-level consistency/design review only. No theorem parser, tactic execution, compiler or proof kernel was invoked.",
+  "premise_checks": [
+    "The exact selected j,row and same type/rule loops yield a class whose getDefault equality identifies the statement c; generated major/type and selected class membership follow from SOURCE_STORED_REC_GENERATED_SIGNATURE.",
+    "Current containerHistoryState and verified mode suffice for arbitrary-current-fuel callsSound; current history also provides GradedEnvModel, hence EnvModel via GEM_LEGACY.",
+    "Selected classConstOk yields whole-type grading through SOURCE_CLASS_CONST_TYPE, and existing closedWithParams/readAt0 facts identify the quoted generated signature without a GradedDenoted premise.",
+    "Same pass, genSlots identity and class membership suffice for SOURCE_PASS_SELECTED_MOTIVE. No motive slot is assumed.",
+    "All premises of ANYFUEL_CONTAINER_SELECTED_CALLEE_METADATA are available, including prior and current shape, actual class/former runs, same current anyFuel and constructor environment identity.",
+    "CONTAINER_EXECUTED_CALL_MEMBER supplies named stored-member existence. Current supportedState unfolds to former records plus constructor coverage and hence lfpStoredRecords, satisfying CONTAINER_CLASS_CALL_RECORD with the exact cv/caps lookup returned by selected-callee metadata.",
+    "The selected record yields formerEntry, formerValues through FormerRecord, lparams equality, named membership and frozen-name retention at the same D,m. No independent cv/caps or unrelated former record is required.",
+    "All four semantic-base occurrences are the empty valuation, matching SOURCE_GRAPH_REC_ASSIGNMENT exactly. The outer i binder and inner lambda i are harmless lexical shadowing.",
+    "The generic representative supplies existential indices; generated-major SOME and c=getDefault readClasses j0 reduce the exact assignment application to its graph-value application."
+  ],
+  "scope_refinements_from_earlier_design": [
+    "Exact term replaces installedState bundles with historyState + supportedState + shape, and prior readingState + shape. No added static-state/positive-index bundle remains in its hypotheses.",
+    "The earlier peer review installed-state positivity caution is therefore resolved for this exact term; the old design review remains immutable as a record of the earlier proposal.",
+    "No classRecOf/name lookup or equal whole-list lengths is needed because an actual output row index is already a premise; positional alignment is supplied directly by the two successful loops."
+  ],
+  "mismatches": [],
+  "remaining_limits": [
+    "Current constructor history and stored-record support remain explicit genuine model hypotheses; the prospective actual-pass caller must instantiate them from its exact existing witness bundle.",
+    "This proposal is a local reverse domain-to-assignment composition, not whole-domain equality, all-fields transport, a new kit/fold endpoint or installed recursive lookup/equation.",
+    "The generic representative and upstream drafts remain source-only unless separately replayed and audited. This statement review supplies no proof acceptance."
+  ],
+  "implementation_authored": false,
+  "compiler_executed": false,
+  "HOL_executed": false,
+  "proof_lock_acquired": false,
+  "actual_build_or_evidence_read": false,
+  "proof_acceptance": false,
+  "full_port_complete": false,
+  "implementation_authorized_by_review": false
+}
