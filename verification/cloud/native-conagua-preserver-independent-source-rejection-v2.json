@@ -1,0 +1,159 @@
+{
+  "actual_archive_created": false,
+  "actual_execution_authorized": false,
+  "actual_native_tool_proc_or_terminal_records_read": false,
+  "actual_request_or_certificate_created": false,
+  "actual_runner_source": {
+    "bytes": 17738,
+    "path": "verification/cloud/linux_job.py",
+    "sha256": "d6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6"
+  },
+  "evidence_manifest": {
+    "bytes": 1919,
+    "path": "verification/cloud/evidence/native-conagua-preserver-independent-review-v2/manifest.json",
+    "sha256": "2e9b5e0947c2850b4ce454ad0808f47c3dc9e4b8612811c49c8e890ab3722d7d"
+  },
+  "findings": [
+    {
+      "case": "exact_frozen_runner_six_field_leader_rejected",
+      "id": "V2-1",
+      "issue": "The exact required leader schema is incompatible with the pinned actual runner. linux_job.process_info returns pid/state/ppid/pgrp/start_ticks/rss_bytes and stores that complete object; V2 requires exactly four keys, so real successful evidence is rejected.",
+      "preserver_lines": "193-197; 222; 290-292",
+      "repair": "Accept and validate the exact six-field runner leader, including allowed state and primitive nonnegative RSS. Retain exact equality with the group record; add a positive fixture derived from the frozen producer schema, not an abbreviated test leader.",
+      "runner_lines": "90-98; 241-244",
+      "severity": "blocker"
+    },
+    {
+      "cases": [
+        "truncated_gzip_trailer_published_as_verified",
+        "corrupt_gzip_checksum_published_as_verified",
+        "second_gzip_member_with_unlisted_tar_payload_accepted"
+      ],
+      "id": "V2-2",
+      "issue": "tarfile r|gz iteration can stop at the first tar end marker without validating the complete compressed stream. V2 publishes malformed gzip trailers/checksums and a second gzip member containing unlisted tar payload as fully read back.",
+      "preserver_lines": "475-508; 562-564",
+      "repair": "Validate the complete gzip envelope through EOF, checksum and length with an explicit supported-member/trailing-byte policy; validate every decompressed tar byte through the final end blocks/padding and reject unlisted or non-padding trailing payload. Keep streaming bounded and bind the resulting checks to the retained archive anchor.",
+      "severity": "blocker"
+    },
+    {
+      "case": "embedded_inventory_wrong_mode_owner_mtime_accepted",
+      "id": "V2-3",
+      "issue": "The embedded preservation/inventory-before.json branch checks only file type and digest then skips metadata validation. The same bytes with wrong mode, owner, group and mtime are accepted.",
+      "preserver_lines": "482-484",
+      "repair": "Pass the retained output inventory sidecar metadata into readback and validate its type, size, ownership, mode and timestamp with the same explicit rules as other archive payload members.",
+      "severity": "blocker"
+    }
+  ],
+  "freeze": {
+    "bytes": 2071,
+    "path": "verification/cloud/evidence/native-conagua-preservation-source-v2/source-freeze.json",
+    "sha256": "c8137533f07d7d76e211cd8b41dcb704077693dbae57c702ee91d84a7d100f78"
+  },
+  "frozen_sources_modified": false,
+  "full_port_complete": false,
+  "limitations_and_next_boundary": [
+    "Only source files, saved source-preparation controls and temporary synthetic fixture trees were read. No actual native trees, selected tools, process tables, terminal reports, actual audit or archive were accessed.",
+    "The root collection schemas remain planned schemas, not observations that native session 2970 has finished.",
+    "Retain all V1 and V2 sources, source packets and rejection evidence unchanged. Any correction must use a separately frozen V3.",
+    "No source review authorizes actual preservation, resource/disk admission, live terminal/audit collection, helper builds, certificates, proof or full-port acceptance."
+  ],
+  "original_native_sources_modified": false,
+  "preparation": {
+    "bytes": 3232,
+    "path": "verification/cloud/evidence/native-conagua-preservation-source-v2/source-preparation.json",
+    "sha256": "d004d152638889ca724ebb195753e4c0044c279d30f6cbff5ca94cf531934315"
+  },
+  "preserved_v1_anchors_rechecked": [
+    {
+      "bytes": 8160,
+      "path": "verification/cloud/NATIVE_CONAGUA_PRESERVATION_V1.md",
+      "sha256": "b70a62682241f29f7f46b3f183c745472ed3caca4ef684ebbb309dfabaee3993"
+    },
+    {
+      "bytes": 2637,
+      "path": "verification/cloud/evidence/native-conagua-preserver-independent-rejection-v1/manifest.json",
+      "sha256": "4fb8c95c4f986b1a5788c9ce2683eb1f881c1d2d6fd33594dea9a4a345a01c18"
+    },
+    {
+      "bytes": 9730,
+      "path": "verification/cloud/native-conagua-preserver-independent-source-rejection-v1.json",
+      "sha256": "c89cca28fb3b0d61ba27eeb6935f895f21c417be092c454b1b1b7a53d35bfe8d"
+    },
+    {
+      "bytes": 21379,
+      "path": "verification/cloud/preserve_native_conagua_v1.py",
+      "sha256": "1dca6fd610a85830c81c3ab39950005487258c8d1a5d4b317bf1be877770fa7f"
+    },
+    {
+      "bytes": 12395,
+      "path": "verification/cloud/test_preserve_native_conagua_v1.py",
+      "sha256": "5ed7b4adbbb0b2492d987cdea7fa078b00df1bfcfd94e0e4c6386028d20f23f3"
+    }
+  ],
+  "proof_acceptance": false,
+  "proof_lock_acquired": false,
+  "reviewer": "/root/toolchain/copy_facts_review",
+  "schema": "native_conagua_preserver_independent_source_rejection_v2",
+  "source_clearance": false,
+  "source_snapshot_pairs": [
+    {
+      "equal": true,
+      "snapshot": {
+        "bytes": 11862,
+        "path": "verification/cloud/evidence/native-conagua-preservation-source-v2/NATIVE_CONAGUA_PRESERVATION_V2.md",
+        "sha256": "299376fe73ec5f902ccc72f9e670e9cfc67ff12a0c4a50149613f1dd2ed24fc7"
+      },
+      "source": {
+        "bytes": 11862,
+        "path": "verification/cloud/NATIVE_CONAGUA_PRESERVATION_V2.md",
+        "sha256": "299376fe73ec5f902ccc72f9e670e9cfc67ff12a0c4a50149613f1dd2ed24fc7"
+      }
+    },
+    {
+      "equal": true,
+      "snapshot": {
+        "bytes": 32858,
+        "path": "verification/cloud/evidence/native-conagua-preservation-source-v2/preserve_native_conagua_v2.py",
+        "sha256": "17412a583fabfa7261f8991d1025b6bcfc661dcc1f50405b9701b4881337454e"
+      },
+      "source": {
+        "bytes": 32858,
+        "path": "verification/cloud/preserve_native_conagua_v2.py",
+        "sha256": "17412a583fabfa7261f8991d1025b6bcfc661dcc1f50405b9701b4881337454e"
+      }
+    },
+    {
+      "equal": true,
+      "snapshot": {
+        "bytes": 26354,
+        "path": "verification/cloud/evidence/native-conagua-preservation-source-v2/test_preserve_native_conagua_v2.py",
+        "sha256": "c2be3c50f5279ac676368fc73b0e74396f7fb1e9e9e2b806484adf61c8596cc2"
+      },
+      "source": {
+        "bytes": 26354,
+        "path": "verification/cloud/test_preserve_native_conagua_v2.py",
+        "sha256": "c2be3c50f5279ac676368fc73b0e74396f7fb1e9e9e2b806484adf61c8596cc2"
+      }
+    }
+  ],
+  "status": "rejected_frozen_v2_preserved_pending_separate_v3",
+  "validated_improvements_over_v1": [
+    "Same retained buffer supplies every JSON digest and parsed value; observer file identity/ancestor checks surround reads.",
+    "Excluded-Git inode sharing, external hardlink ownership and payload aliases into omitted Git are rejected by the reproduced regressions.",
+    "Canonical real ancestry and checked parent descriptors guard new output writes; old input/output ancestor attacks now refuse.",
+    "Hardlink topology is checked against original device/inode groups and supports legitimate internal links.",
+    "Archive and sidecar output anchors are retained through readback and final publication; late mutations, added outputs and changed parts are rejected.",
+    "Primitive outer exit/scope, known schemas, raw process-stat identity agreement and finite JSON floats are checked."
+  ],
+  "validation": {
+    "independent_author_suite_exit_code": 0,
+    "independent_author_suite_tests": 43,
+    "new_counterexample_exit_code": 0,
+    "new_counterexamples_all_reproduced": true,
+    "new_independent_counterexamples": 5,
+    "nonfixture_byte_and_fd_reads_blocked_in_fixtures": true,
+    "old_thirteen_failure_mechanisms_present_and_refused": true,
+    "real_process_network_lock_calls_blocked": true,
+    "source_model_and_fake_temporary_file_scope_only": true
+  }
+}

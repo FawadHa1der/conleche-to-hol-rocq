@@ -1,0 +1,44 @@
+{
+  "actual_native_paths_read": false,
+  "actual_process_lock_or_archive": false,
+  "all_reproduced": true,
+  "cases": [
+    {
+      "case": "second_gzip_member_with_unlisted_tar_payload_accepted",
+      "unread_trailing_payload_accepted": true
+    },
+    {
+      "case": "corrupt_gzip_checksum_published_as_verified",
+      "invalid_gzip_accepted": true
+    },
+    {
+      "case": "embedded_inventory_wrong_mode_owner_mtime_accepted",
+      "unvalidated_metadata_accepted": true
+    },
+    {
+      "case": "exact_frozen_runner_six_field_leader_rejected",
+      "fields": [
+        "pgrp",
+        "pid",
+        "ppid",
+        "rss_bytes",
+        "start_ticks",
+        "state"
+      ],
+      "unwanted_refusal": true
+    },
+    {
+      "case": "truncated_gzip_trailer_published_as_verified",
+      "invalid_gzip_accepted": true
+    }
+  ],
+  "full_port_complete": false,
+  "proof_acceptance": false,
+  "schema": "native_conagua_preserver_v2_additional_source_counterexamples",
+  "source_pins": {
+    "linux_job.py": "d6b55adeaba14a255d411e9fc37bad94a2850e5d0db41ea666de44f3a1c90de6",
+    "preserve_native_conagua_v2.py": "17412a583fabfa7261f8991d1025b6bcfc661dcc1f50405b9701b4881337454e",
+    "test_preserve_native_conagua_v2.py": "c2be3c50f5279ac676368fc73b0e74396f7fb1e9e9e2b806484adf61c8596cc2"
+  },
+  "temporary_fixture_archives_only": true
+}
