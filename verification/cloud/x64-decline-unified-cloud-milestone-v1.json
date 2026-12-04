@@ -1,0 +1,71 @@
+{
+  "actual_result": {
+    "path": "/workspace/.proof-native/linux-x64-decline-unified-v3/extension-result.json",
+    "sha256": "1ef44829529608bbe7241ecf904cca50c3b70638a0439081c97159e9a67e89b6"
+  },
+  "archive_sha256": "510a9b4a90b9bad9b2f2e7e7b09307cb073466a48eb7e444f9547c2e2d285e43",
+  "assumption_categories": {
+    "Axioms:": "empty",
+    "Constants/Inductives relying on type-in-type:": "empty",
+    "Constants/Inductives relying on unsafe (co)fixpoints:": "empty",
+    "Inductives whose positivity is assumed:": "empty"
+  },
+  "certificate_issued": false,
+  "compiled_modules": 2,
+  "completed_auditor_report_sha256": "194e38d1828245be27ae8c2b65137dc0acf46d329bbadb00075c58238a7dfaac",
+  "endpoint": {
+    "peer_header_encoding": "name plus exact text up to Proof., excluding Theorem keyword, retaining trailing newline",
+    "peer_header_sha256": "ffa824eb46fe06554642ff5d41645774c4c61030f582d5774814c2502d55da6d",
+    "statement": "Theorem actual_unified_declines_small_region loadBias d ra :\n  ImageFits loadBias -> CodeImage loadBias (dmem d) ->\n  U (regs d R9) < driverNeed -> load 8 (dmem d) (regs d RSP) = Some ra ->\n  UnifiedEventually loadBias\n    (fun final => DeclineResult d ra final /\\ CodeImage loadBias (dmem (machine final)))\n    (State d (imagePC loadBias 0)).\n",
+    "statement_sha256": "9cf894bda94aa17732bb87dfe76c58608a016c0bd9b09a59dbb68d7d003794d5"
+  },
+  "explicit_limits": [
+    "The full inherited origin, complete prefix inventory, and historical command provenance remain anchored to the actually completed frozen35c audit report; this independent review does not rerun that full audit.",
+    "ImageFits and CodeImage are external loading/address premises, not an established loader or operating-system mapping theorem. ELF extraction is external byte evidence, not a verified ELF parser.",
+    "No hardware/ISA validation, compiler correctness, canonical address, permission/fault, C harness, concurrent modification/cache coherence, other-path or accepting-checker correspondence is claimed.",
+    "No full-checker, HOL/Rocq source correspondence, end-to-end port completion, new reusable origin or success certificate is issued.",
+    "Historical source draft comments and prior plans remain unchanged; actual acceptance scope is stated only in this additive review.",
+    "Terminal content/path observations are finite, not atomic against concurrent write-and-restore; sampled RSS/headroom is not a hard memory reservation."
+  ],
+  "full_port_complete": false,
+  "historical_checkpoints_modified": false,
+  "historical_module_counts_modified": false,
+  "independent_review": {
+    "path": "/workspace/conleche-to-hol-rocq/verification/cloud/evidence/x64-unified-v3-independent-bounded-review-v1/review.json",
+    "sha256": "33bf66d631b695c40a6e0863914ffc195996560990834b5f2f17437cf1837d2e"
+  },
+  "kernel_receipt": {
+    "receipt": "/workspace/.proof-native/linux-x64-decline-unified-v3/evidence/20261204T060330-1ba1a62bc66a401294e363150f310054/receipt.json",
+    "receipt_sha256": "76dc72a788bd48c131dcdf9687000ec51adaf49b0948c19b411430dca93d3fd8"
+  },
+  "mathematical_scope": {
+    "conclusion": "Return pc W ra; RAX=0; RDX=1; RSP=old RSP+8 modulo word width; dmem and vector registers unchanged; every general register other than RAX/RDX/RSP unchanged; loaded image retained.",
+    "decoder_boundary": "Five supported encodings for six path instructions; fetch reads at most ten bytes and one at final RET, not a general ISA decoder.",
+    "derivation": "Six concrete offsets 0,10,13,125,132,139 are decoded from current dmem at every step. The comparison derives the below branch; all six instructions preserve dmem. RET reads its eight-byte return word from that same dmem. Finite UnifiedEventually yields the exact decline result and preserved CodeImage.",
+    "effect_boundary": "All rejects Invalid and external loads/stores, universally treats Undefined choices, and erases access requests. This is the existing scalar model, not hardware permissions or fault semantics.",
+    "premises": [
+      "ImageFits loadBias: nonnegative load bias and end+140 below wordModulus.",
+      "CodeImage loadBias (dmem d): exact 140 bytes already loaded in the same partial byte memory.",
+      "U(regs d R9) < driverNeed = 6253472382992.",
+      "load 8 (dmem d) (regs d RSP) = Some ra."
+    ],
+    "theorem": "X64DeclineUnified.actual_unified_declines_small_region"
+  },
+  "outer_exit_code": 0,
+  "outer_session": 22898,
+  "proof_acceptance": true,
+  "proof_acceptance_scope": "Only the exact22reviewed propositions of X64DeclineUnified in this8module closure, especially actual_unified_declines_small_region under the four explicit premises. Not full-port acceptance.",
+  "recorded_utc": "2026-12-04T06:23:25.238659+00:00",
+  "reused_modules": 6,
+  "root_read_scope": "Read entire current unified proof, byte decoder and literal image; verified same current dmem fetch/return use, finite six-step branch derivation and memory frame. Read full independent scope/limits and actual receipt metrics.",
+  "root_terminal_and_preservation_input_rehashes": 607,
+  "schema": "x64_decline_unified_bounded_cloud_milestone_v1",
+  "source": {
+    "object_sha256": "1c5153427282ac229d1de96dd4f0c20d7180d7ee3b8f554fc5bd62b82f5a13d5",
+    "path": "/workspace/conleche-to-hol-rocq/rocq/X64DeclineUnified.v",
+    "sha256": "c8bfc30986a75abaafc11d7351b3957cd509a18f79003bf6937655e9fcbecc0d"
+  },
+  "source_modules": 8,
+  "status": "bounded_modeled_current_memory_decline_theorem_accepted_after_actual_kernel_and_independent_review",
+  "usable_as_origin": false
+}

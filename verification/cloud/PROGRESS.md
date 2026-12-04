@@ -357,10 +357,14 @@ targets compiled, and the whole eight-module recursive kernel passed in
 31.74 seconds with sampled peak group RSS 1,097,994,240 bytes. All four unsafe
 categories are empty. The frozen independent completed-evidence auditor passed
 with report SHA256 `194e38d1828245be27ae8c2b65137dc0acf46d329bbadb00075c58238a7dfaac`.
-Whole-attempt preservation and bounded correspondence review are underway;
-this does not establish hardware, ELF loading, compiler or whole-checker
-correspondence. See `evidence/x64-decline-unified-actual-launch-v3/` and
-`evidence/x64-decline-unified-completed-audit-v1/`.
+Whole-attempt preservation and independent bounded correspondence review passed.
+The latter rechecked all five new command chains, 348 resource samples, the exact
+140 ELF bytes, 22 unchanged theorem headers and all 654 archive members. Root
+review accepts the exact modeled decline result under its four explicit loading,
+address-range, small-region and return-word premises. Fetch and return now read
+the same current memory; the read-only path preserves that memory. Hardware,
+ELF loading, compiler and whole-checker correspondence remain open. See
+`x64-decline-unified-cloud-milestone-v1.json`; no reusable origin is issued.
 
 The two full native Lean default-build workers passed root and independent
 source review (`NATIVE_CORE_BUILDS.md`). The con-leche default build and its
