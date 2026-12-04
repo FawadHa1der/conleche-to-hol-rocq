@@ -1,0 +1,62 @@
+--- verification/cloud/WORKER_REFINED_QUEUE_COUNT_DESIGN_V1.md
++++ verification/cloud/WORKER_REFINED_QUEUE_COUNT_DESIGN_V2.md
+@@ -1,11 +1,18 @@
+-# Refined worker queue/count invariant: source-only design v1
++# Refined worker queue/count invariant: source-only design v2
+ 
+ This is a proposal over the **unchanged sixteen rules** of
+ `SourceParallelWorkerRefinedFoundation`, not a proof implementation or an
+ execution result. `proof_acceptance`, `ready`, and `full_port_complete` remain
+ false. No compiler, coqdep, kernel, proof lock, or active Main evidence is used.
+-The accompanying `worker-refined-queue-count-design-v1.json` binds the exact
++The accompanying `worker-refined-queue-count-design-v2.json` binds the exact
+ source files and declaration locations on which this proposal depends.
++
++
++Revision v2 makes the foreign-request lemma's Returned-local guard explicit
++and distinguishes the PendingRead-only L.tick constructor from L.one and
++V.coherent_one, which cover any genuine L.Step. The frozen v1 design remains
++preserved. No proof-source statement, machine rule, or existing invariant is
++changed by these design clarifications.
+ 
+ The proposed next step is a small additive count-refresh/authorization module,
+ followed by a separately reviewed all-actor queue/count invariant. Neither step
+@@ -218,11 +225,19 @@
+    field to the premises of lemma 5 and transport it. For Resume/Done a self
+    tick contradicts the retained phase; otherwise `tick_other` retains the
+    exact physical reply. The stop reference is unchanged by count refresh.
+-   For a different actor's actual mutex request, use the real mutex setter,
+-   `MutexCallerFrames.requested`, unchanged references/locals/transaction,
+-   `IdleMutex.preserved`, and `CP`'s other-actor rebase to transport the held
+-   invariant, Coherent, and retained replies. Do not use `AM.one` with a
+-   fabricated global AM.Valid during a held read.
++   For a different actor's actual mutex request, require **all three** source
++   guards explicitly: `requester<>reader`,
++   `Q.actors q requester = Q.Ready (Return previous)`, and
++   `M.begin requester (L.mutex q) = Some requested`. These are the selected
++   `R.request` operation with the actor distinction, not an arbitrary raw
++   begin. Use the real mutex setter, `MutexCallerFrames.requested`, unchanged
++   references/locals/transaction, `IdleMutex.preserved`, and `CP`'s
++   other-actor rebase to transport the held invariant, Coherent, and retained
++   replies. The Returned premise is necessary: a successful raw begin at an
++   ordinary active `Ready (Lock ...)` local can change its mutex to Acquiring
++   without advancing that local, breaking its CP.Valid and hence the held
++   reader's OtherProtocol. Do not use `AM.one` with a fabricated global
++   AM.Valid during a held read.
+ 
+ These six items are the first reviewable implementation scope. Their local
+ guards are explicit; source scheduling authorization remains a separate
+@@ -272,9 +287,10 @@
+ The following work is still required before asserting even this queue/count
+ invariant, independently of later kernel checking:
+ 
+-* Prove the phase-independent refresh and explicit mutex frames. Existing
+-  L.tick/L.one/V.coherent_one cover a real selected PendingRead step only;
+-  they cannot discharge every mixed R.count_tick by a renamed state.
++* Prove the phase-independent refresh and explicit mutex frames. L.tick has
++  a PendingRead source phase; L.one and V.coherent_one apply to any genuine
++  L.Step. None discharges an arbitrary mixed R.count_tick merely by renaming
++  the selected reader's state.
+ * Prove actual count-owner/local/request linkage. Coarse CountPending and
+   P.Good by themselves are insufficient. Quietness and successful physical
+   tick provide the missing exclusion of nonpending locals.
